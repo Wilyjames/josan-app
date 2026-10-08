@@ -44,6 +44,11 @@ export function demoData(){
       // semaine — App.jsx copie les semaines avant que les semis tournent, un
       // magasin posé après ne l'atteindrait jamais.
       if(cfg.z)b.days[d].z=cfg.z;
+      // 08.10.2026 · Wortlaut 484 (clause 410) : la DATE du dernier changement
+      // d'une Schicht, `{ am, von }`. Comptée en heures AVANT le chargement,
+      // jamais en dur et jamais dans le futur : la démo ne vieillit pas, et le
+      // Schicht-Detail dit « geändert am … von Demo » au lieu de « unbekannt ».
+      if(cfg.vorStd!=null)b.days[d].stand={am:new Date(Date.now()-cfg.vorStd*3600000).toISOString(),von:"Demo"};
       (cfg.p||[]).forEach(([fn,who,auto])=>{const row=leereZeile();
         row.perDay[d]={funktion:fn,gemeldet:who,abgerechnet:"",auto:auto?"X":""};b.pers.push(row);});
       // Le cinquième élément est le nombre de Box, et `packWeek` ne le garde
@@ -78,7 +83,7 @@ export function demoData(){
         z:{betra:"Betra 4711/2026 — Gleis 1 gesperrt, Umfahrung über Gleis 3",
           sipla:"SiPla KL-2026-14 — Sicherung durch ATWS, Warnverantwortlicher vor Ort",
           artDerArbeit:"Oberbauarbeiten: Schienenwechsel Gleis 1, km 2,1 bis km 2,6"}},
-      1:{u:"07:00-17:00",k:"InfraGo",a:"A-2291",st:"Erfolgreich",p:[["100 SI","Dorian Hellmann",1],["150 SA","Fabian Nack"]],m:[["ATWS","1","auf Baustelle","Baustelle Gleis 1",4],["Handlampe","2","bei Mitarbeiter","Dorian Hellmann"]],
+      1:{u:"07:00-17:00",k:"InfraGo",a:"A-2291",st:"Erfolgreich",vorStd:52,p:[["100 SI","Dorian Hellmann",1],["150 SA","Fabian Nack"]],m:[["ATWS","1","auf Baustelle","Baustelle Gleis 1",4],["Handlampe","2","bei Mitarbeiter","Dorian Hellmann"]],
         z:{artDerArbeit:"Oberbauarbeiten: Stopfen und Richten Gleis 1"}},
       2:{u:"08:00-16:00",k:"InfraGo",a:"A-2291",p:[["325 BÜP","Dorian Hellmann",1]],m:[["ATWS","1","auf Baustelle","Baustelle Gleis 1",4]]}},"Hauptbahnhof Kaiserslautern",
       // L'Auftrag TRANCHÉ : la mesure est de Josan. Le champ n'est jamais
@@ -99,7 +104,7 @@ export function demoData(){
     B("Homburg (Saar)",{
       0:{u:"08:00-16:00",k:"Fwd",a:"A-2316",st:"Storniert",p:[["200 ARB","Milan Alder"]]}},"Bahnhof Homburg (Saar)"),
     B("Bf Bruchsal",{
-      2:{u:"22:00-06:00",k:"Fwd",a:"A-2288",st:"Kritisch",kr:"JA",tp:"BÜ km 4,2",ap:"Fr. Kaiser · 0151 2233445 · kaiser@fwd-bahn.de",p:[["300 SAS","Timon Neuber"],["100 SI","Dorian Hellmann",1]],
+      2:{u:"22:00-06:00",k:"Fwd",a:"A-2288",st:"Kritisch",vorStd:3,kr:"JA",tp:"BÜ km 4,2",ap:"Fr. Kaiser · 0151 2233445 · kaiser@fwd-bahn.de",p:[["300 SAS","Timon Neuber"],["100 SI","Dorian Hellmann",1]],
         m:[["ATWS","1","auf Baustelle","BÜ km 4,2",2]],
         z:{betra:"Betra 5120/2026 — Nachtsperrung BÜ km 4,2, 22:00 bis 06:00",
           artDerArbeit:"Bahnübergang: Erneuerung der Schrankenantriebe"}}},"Bahnhof Bruchsal"),
@@ -209,7 +214,11 @@ export function demoData(){
     {id:"demo1",typ:"urlaub",art:"Urlaub",name:"Timon Neuber",status:"genehmigt",erstellt:iso2(heute),von:isoDay(doNext),bis:isoDay(doNext),detail:"Urlaub – Demo"},
     {id:"demo2",typ:"krank",name:"Milan Alder",status:"eingereicht",erstellt:iso2(heute),von:isoDay(heute),bis:isoDay(heute),detail:"Krank "+isoDay(heute),fileId:"au-demo-milan",fname:"AU_Milan_Alder.pdf"},
     {id:"demo3",typ:"tausch",name:"Fabian Nack",status:"eingereicht",erstellt:iso2(heute),detail:"Tausch: Familientermin"},
-    {id:"demo4",typ:"vorschuss",name:"Bertil Bornemann",status:"genehmigt",erstellt:iso2(heute),betrag:300,detail:"Vorschuss"}],
+    {id:"demo4",typ:"vorschuss",name:"Bertil Bornemann",status:"genehmigt",erstellt:iso2(heute),betrag:300,detail:"Vorschuss"},
+    // 08.10.2026 · Wortlaut 484 : le Mitarbeiter de la démo (le premier compte) ouvrait son onglet
+    // « Anträge » sur « Noch keine Anträge ». Il demande un jour de congé le vendredi de la semaine
+    // prochaine, un jour sans Schicht : la demande attend la Disposition, sans conflit avec le plan.
+    {id:"demo5",typ:"urlaub",art:"Urlaub",name:"Dorian Hellmann",status:"eingereicht",erstellt:iso2(heute),von:isoDay(new Date(nm.getTime()+4*86400000)),bis:isoDay(new Date(nm.getTime()+4*86400000)),detail:"Urlaub: Familienfeier"}],
    msgs:[
     {id:"m-demo",maId:"dorian-hellmann",name:"Dorian Hellmann",from:"dispo",von:"Disposition",topic:"allgemein",text:"Willkommen in der neuen Josan-App! Bitte bestätige deinen Wochenplan. – Disposition",ts:iso2(heute),rd:true,rm:false},
     {id:"m-prob",maId:"timon-neuber",name:"Timon Neuber",from:"ma",topic:"allgemein",text:"Alles bereit für morgen — Material vollständig. Danke!",ts:iso2(heute),rd:false,rm:false},
