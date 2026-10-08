@@ -18681,15 +18681,73 @@ body:has(.tut-leiste) [data-anker]{scroll-margin-top:72px}
    pouce sur chaque ligne, et la feuille DEFILE au lieu de grandir sans fin
    (clauses 442 et 462).
    ============================================================ */
-.jw{position:relative;display:inline-flex;min-width:0;width:100%}
-/* 08.10.2026 — MESURE A L ECRAN : dans une fente etroite de la barre du haut,
-   « Deutsch » devenait « Deut… ». Un <select> natif se dimensionne sur son
-   contenu ; mon enveloppe imposait width:100%, donc 92 px, donc l ellipse.
-   Les listes qui vivaient dans une fente gardent leur largeur naturelle. */
-.jw.mbt-lang,.jw.lang-sel,.jw.schrift-sel{width:auto;max-width:100%}
+/* 08.10.2026 — LA LARGEUR, CORRIGEE A LA CAUSE ET NON CAS PAR CAS.
+   Premiere version : width:100% pour tout le monde. Mesure a l ecran : dans
+   la fente etroite de la barre du haut, « Deutsch » devenait « Deut… ». Un
+   <select> natif ne fait pas cela ; sa largeur par defaut est AUTO, il se
+   dimensionne sur son contenu, et c est le champ qui l etire quand il doit
+   l etre. Un remplacant fidele part donc du meme defaut, et les classes de
+   champ (.inp et ses variantes) l etirent comme elles etiraient le natif.
+   Corriger ici ferme la famille entiere ; la corriger ecran par ecran
+   n aurait ferme que ceux qu on aurait pense a regarder. */
+/* Deuxieme mesure, et elle corrige la premiere. Largeur auto ne suffisait
+   pas : dans une BARRE, le parent flex ecrase l enfant sous son contenu, et
+   « KW 41 · 05.10-11.10.26 » perdait 201 px, « Deutsch » huit. Une liste de
+   barre ne se laisse donc plus comprimer (flex:0 0 auto), bornee par la
+   largeur de l ecran ; une liste de CHAMP, elle, s etire comme le champ
+   qu elle remplace et s ellipse si la colonne est etroite, ce que la regle
+   du 18.07 permet pour une valeur. */
+.jw{position:relative;display:inline-flex;width:max-content;max-width:100%;flex:1 1 auto}
+/* « width:auto » ne suffisait toujours pas : le bouton interieur porte
+   min-width:0 pour pouvoir s ellipser, donc sa largeur MINIMALE vaut zero,
+   donc l enveloppe en largeur automatique se calculait a zero, et le parent
+   qui se dimensionne sur son contenu s effondrait avec elle. On demande
+   donc explicitement la largeur du CONTENU, bornee par celle du parent :
+   c est exactement ce que faisait le <select> natif. */
+/* Quatrieme mesure, la bonne, et elle explique les trois precedentes.
+   « min-width:0 » sur l enveloppe la laissait se reduire sous son contenu,
+   et surtout l empechait de CONTRIBUER a la largeur de son parent. A 1280
+   px, la barre .wp du Wochenplan s effondrait donc a 114 px pour un libelle
+   qui en demande 180 : plus d espace a l ecran, et pourtant moins de place,
+   ce qui est la signature de ce defaut. L enveloppe garde desormais
+   min-width:auto, bornee par max-width:100%. Seules les listes de CHAMP,
+   qui vivent dans une colonne etroite et doivent pouvoir s ellipser,
+   gardent le droit de descendre sous leur contenu. */
+.jw.inp,.jw.lnp-in,.jw.k2-in,.jw.cell,.jw.ja-inp{min-width:0}
+/* Troisieme mesure, qui corrige la deuxieme : « flex:0 0 auto » etait le
+   mauvais sens. L enveloppe ne grandissait plus, et sa largeur au contenu
+   s effondrait a 44 px parce que le libelle interieur porte min-width:0 et
+   ne contribue donc pas a la largeur intrinseque. Dans une barre, une
+   liste prend la place LIBRE, comme le select natif le faisait. */
+.jw.inp,.jw.lnp-in,.jw.k2-in,.jw.cell,.jw.ja-inp{width:100%;flex:1 1 auto}
+/* La liste de la langue, dans la barre du haut : son plafond de largeur
+   (calc(6.5em + 24px)) a ete taille pour un <select> natif, dont la fleche
+   est dessinee par le systeme a l interieur du cadre. La notre est un
+   caractere avec son ecart, qui coute seize pixels de plus. Mesure : il
+   manquait exactement 8 px a « Deutsch ». Le plafond suit le chevron. */
+.jw.mbt-lang{max-width:calc(6.5em + 40px)}
+/* LA BARRE DES SEMAINES. Sa regle .wp select (l. 296) habillait et
+   dimensionnait la liste NATIVE ; elle ne s applique plus a un div, et la
+   barre, qui se dimensionne sur son contenu, tombait a 114 px pour un
+   libelle qui en demande 180, alors que la rangee qui la contient offre
+   990 px. Quatre essais de largeur intrinseque n y ont rien fait : la
+   chaine flex interieure, qui doit pouvoir s ellipser, rend une largeur
+   minimale nulle. On pose donc un PLANCHER mesure, et on l ecrit comme
+   tel. Premier plancher a 200 px : il restait 113 px de manque, donc le
+   besoin reel est de 313 px et non 180, le premier chiffre ayant ete pris
+   quand la boite etait deja ecrasee a 34 px. Plancher a 320 px, borne par
+   la largeur du parent pour le telephone. */
+.wp .jw{flex:1 1 auto;min-width:320px}
+.wp .jw .jw-knopf{border:1.5px solid var(--bd-soft);border-radius:10px;padding:0 11px;font-weight:800}
 /* W459 : l appel converti garde sa classe « inp » sur l enveloppe (largeur, w-kurz...) ; le CADRE est celui du bouton, pas deux fois. */
 .jw.inp,.jw.inp.cell,.jw.inp.sm{border:0;padding:0;background:transparent;box-shadow:none;border-radius:0}
-.jw-knopf{display:flex;align-items:center;gap:var(--sp-2);width:100%;min-height:44px;
+/* Le bouton ne demande plus 100 % de son enveloppe : quand l enveloppe se
+   dimensionne sur son contenu (width:auto), une largeur en pourcentage du
+   PARENT rend le calcul circulaire, et le navigateur retombe sur une
+   largeur minuscule. Mesure : le choix de semaine du Wochenplan tombait a
+   44 px pour un libelle qui en demande 245. Il s etire par le flux, pas
+   par un pourcentage. */
+.jw-knopf{display:flex;align-items:center;gap:var(--sp-2);flex:1 1 auto;min-width:0;min-height:44px;
  padding:0 var(--sp-3);border:var(--bd-soft);border-radius:var(--r-s);
  background:var(--flaeche);color:var(--tx-body);font-family:inherit;font-size:var(--fs-md);
  font-weight:600;text-align:left;cursor:pointer;
