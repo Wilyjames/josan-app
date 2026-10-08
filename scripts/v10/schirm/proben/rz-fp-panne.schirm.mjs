@@ -96,7 +96,7 @@ const FENSTER = { von: "2026-11-26", bis: "2026-12-09" };
  *  (Kennzeichen OU nom) dont le typ est « Panne », datée dans la fenêtre
  *  du LAUF 3, ET qui porte déjà une pastille de cycle (`.kf-lt-akt
  *  .kf-chip`, présente seulement si `e.panneStatus` est posé). La marque.
- *  Rend { trouve, texte, panneStatusLabel } — jamais un panneStatus deviné :
+ *  Rend { trouve, texte, panneStatusLabel }, jamais un panneStatus deviné :
  *  la pastille EST le fait, lue telle quelle. */
 async function ereignisPanneAvecCycle(page, motifs) {
   return page.evaluate(({ motifs, von, bis }) => {
@@ -143,7 +143,7 @@ async function carteKlick(page, motifs, texteBouton) {
 }
 
 /** Pose une valeur dans le champ Kosten (`input.inp.w-betrag`) DANS la
- *  carte marquée — FuhrparkBereich.jsx l.1660-1663. */
+ *  carte marquée (FuhrparkBereich.jsx l.1660-1663). */
 async function kostenPoser(page, motifs, betrag) {
   return page.evaluate(({ betrag }) => {
     const cartes = [...document.querySelectorAll('[data-sonde="lot7-panne"]')];

@@ -12,8 +12,8 @@
 //  câblée) : { kategorie, kennzeichen, bezeichnung, betrag }.
 //
 //  PASS quand une ligne du tableau porte à la fois la catégorie, le
-//  véhicule (kennzeichen), la bezeichnung, le montant ET la date du geste —
-//  jamais un bouton cliqué sans erreur (doctrine « un banc n'est pas un
+//  véhicule (kennzeichen), la bezeichnung, le montant ET la date du geste,
+//  jamais sur un bouton cliqué sans erreur (doctrine « un banc n'est pas un
 //  navigateur »).
 //
 //  PIÈGE DE CHAMP (lu dans le JSX, pas deviné) : le champ « Betrag (€) » de

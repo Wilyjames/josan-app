@@ -257,7 +257,16 @@ export async function einquartierenL3(page, o, marker, { nom, von, bis = "", bet
   let da = false;
   for (let i = 0; i < 20 && !da; i++) { await warten(300); da = await belegFormDa(page); }
   if (!da) return { ok: false, grund: "le formulaire « + einquartieren » ne s'est pas ouvert dans la carte en 6 s" };
-  const scope = '[data-sonde="lot7-haus"]';
+  // Le formulaire LUI-MÊME (la grille qui porte « Einquartieren »), pas la
+  // carte : si « ✏️ Ändern » est ouvert, ses étiquettes « bis » et « Vertrag
+  // von » vivent dans la même carte, avant lui.
+  await page.evaluate(() => {
+    for (const x of document.querySelectorAll('[data-sonde="lot7-beleg"]')) x.removeAttribute("data-sonde");
+    const b = document.querySelector('[data-sonde="lot7-haus"] [data-anker="unterkunft.haeuser.belegen.speichern"]');
+    const f = b && b.closest(".fgrid");
+    if (f) f.setAttribute("data-sonde", "lot7-beleg");
+  });
+  const scope = '[data-sonde="lot7-beleg"]';
   const r1 = await labelFeld(page, "Name (frei oder aus der Liste)", nom, { innerhalb: scope });
   if (!r1.ok) return { ok: false, grund: `nom : ${r1.grund}` };
   const r2 = await labelFeld(page, "von", von, { innerhalb: scope });
