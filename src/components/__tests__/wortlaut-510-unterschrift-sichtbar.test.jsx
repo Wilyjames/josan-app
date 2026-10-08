@@ -195,13 +195,16 @@ describe("③ l'écran du document chez le Mitarbeiter", () => {
     expect(z).toBeTruthy();
     expect(z.art).toBe(ZU_ART.UNTERSCHREIBEN);
   });
-  it("sous « In voller Größe lesen », le geste « In der App unterschreiben » est câblé avec son motif sous le bouton", () => {
+  it("le geste « In der App unterschreiben » est câblé avec son motif sous le bouton ; depuis 513 il vit en tête de l'écran (dokument.unterschrift-leiste), AVANT l'aperçu du PDF", () => {
     const src = lies("src/modules/dateien/components/DokumentAnsicht.jsx");
     expect(src).toContain('data-anker="dokument.pdf-ansicht.unterschreiben"');
     expect(src).toContain('data-anker="dokument.pdf-ansicht.unterschreiben-grund"');
+    const leiste = src.indexOf('data-anker="dokument.unterschrift-leiste"');
     const lesen = src.indexOf('data-anker="dokument.pdf-ansicht.lesen"');
     const unter = src.indexOf('data-anker="dokument.pdf-ansicht.unterschreiben"');
-    expect(unter).toBeGreaterThan(lesen);
+    expect(leiste).toBeGreaterThan(0);
+    expect(unter).toBeGreaterThan(leiste);
+    expect(unter).toBeLessThan(lesen);
     expect(src).toContain("zonenVon(G, d)");
   });
   it("les phrases du motif existent en cinq langues", () => {

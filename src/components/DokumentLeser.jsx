@@ -95,6 +95,15 @@ export default function DokumentLeser({
   seiten = null, datei = null, feld = null, zoneLabel = "", titel = "",
   fehltText = KEIN_ORIGINAL_TEXT, onSchliessen = null, onUnterschreiben = null,
   unterschreibenText = "Hier unterschreiben", unterschreibenNein = "", startSeite = null, t = tt,
+  // 08.10.2026 · Wortlaut 513 — LE PAD PAR-DESSUS LA FEUILLE. L'hôte passe le
+  // pad déjà ouvert (nom, trait, « Fertig ») : il se pose sous la feuille au
+  // téléphone debout, à sa droite en paysage (bloc 513 de styles.js), et il
+  // remplace la barre « Hier unterschreiben ». Le lecteur ne sait pas ce
+  // que le pad fait : il le montre, et garde la feuille lisible au-dessus.
+  pad = null,
+  // 513 — le trait déjà tracé, montré DANS la case de la feuille pendant que
+  // le Bauüberwacher signe (comme VorlageUnterschrift le fait sur la vignette).
+  feldBild = null,
 }) {
   const liste = Array.isArray(seiten) ? seiten.filter(Boolean) : [];
   const zoneIdx = feld ? feldSeitenIndex(feld) : -1;
@@ -348,14 +357,19 @@ export default function DokumentLeser({
     </header>
   );
 
+  // Wortlaut 513 : le pad de l'hôte, quand il y en a un, dans sa boîte.
+  const padBox = pad
+    ? <div className="dle-pad" data-anker="dokument.leser-pad">{pad}</div> : null;
+
   if (!liste.length) {
     return (
       <Portal>
         <div className="dle-voile" role="dialog" aria-modal="true" aria-label={t("Dokument lesen")}
           data-anker="dokument.leser" data-seiten="0">
-          <div className="dle-rahmen">
+          <div className={"dle-rahmen" + (pad ? " dle-mit-pad" : "")}>
             {kopf()}
             <p className="dle-fehlt" role="status" data-anker="dokument.leser-ohne-original">{t(fehltText)}</p>
+            {padBox}
           </div>
         </div>
       </Portal>
@@ -366,13 +380,27 @@ export default function DokumentLeser({
     width: Math.max(1, PB * ansicht.s) + "px",
     height: Math.max(1, PH * ansicht.s) + "px",
   };
+  const flaeche = (
+    <div className="dle-flaeche" ref={flaecheRef} data-anker="dokument.leser-flaeche"
+      onPointerDown={runter} onPointerMove={bewegen} onPointerUp={hoch} onPointerCancel={hoch}>
+      <div className="dle-blatt" style={blattStil} data-anker="dokument.leser-blatt">
+        <img className="dle-bild" src={seite.bild} alt={`${t("Seite")} ${idx + 1}`} draggable={false} />
+        <div className="dle-scharf" key={idx} ref={scharfRef} aria-hidden="true" />
+        {feldHier &&
+          <div className={"dle-feld" + (feldBild ? " dle-feld-voll" : "")} data-anker="dokument.leser-feld" aria-hidden="true"
+            style={{ left: feldHier.left + "%", top: feldHier.top + "%", width: feldHier.width + "%", height: feldHier.height + "%" }}>
+            {feldBild ? <img src={feldBild} alt="" className="dle-strich" draggable={false} /> : null}
+          </div>}
+      </div>
+    </div>
+  );
 
   return (
     <Portal>
       <div className="dle-voile" role="dialog" aria-modal="true" aria-label={t("Dokument lesen")}
         data-anker="dokument.leser" data-seite={idx + 1} data-seiten={liste.length}
         data-skala={ansicht.s ? ansicht.s.toFixed(4) : "0"} data-zoom={aktiv} data-scharf={scharf}>
-        <div className="dle-rahmen">
+        <div className={"dle-rahmen" + (pad ? " dle-mit-pad" : "")}>
           {kopf(
           <div className="dle-leiste">
             <div className="dle-zoom" role="group" aria-label={t("Zoom")}>
@@ -405,17 +433,13 @@ export default function DokumentLeser({
           {querVorschlag &&
             <p className="dle-quer" role="status" data-anker="dokument.leser-quer">
               {t("Das Gerät quer halten: das Blatt wird größer und lässt sich Zeile für Zeile lesen.")}</p>}
-          <div className="dle-flaeche" ref={flaecheRef} data-anker="dokument.leser-flaeche"
-            onPointerDown={runter} onPointerMove={bewegen} onPointerUp={hoch} onPointerCancel={hoch}>
-            <div className="dle-blatt" style={blattStil} data-anker="dokument.leser-blatt">
-              <img className="dle-bild" src={seite.bild} alt={`${t("Seite")} ${idx + 1}`} draggable={false} />
-              <div className="dle-scharf" key={idx} ref={scharfRef} aria-hidden="true" />
-              {feldHier &&
-                <div className="dle-feld" data-anker="dokument.leser-feld" aria-hidden="true"
-                  style={{ left: feldHier.left + "%", top: feldHier.top + "%", width: feldHier.width + "%", height: feldHier.height + "%" }} />}
-            </div>
-          </div>
-          {(feld || typeof onUnterschreiben === "function") &&
+          {/* Wortlaut 513 : avec un pad, la feuille et le pad partagent le
+              corps (.dle-mitte : colonne debout, rangée en paysage) ; sans
+              pad, le corps de 507 tel quel. */}
+          {pad
+            ? <div className="dle-mitte">{flaeche}{padBox}</div>
+            : flaeche}
+          {!pad && (feld || typeof onUnterschreiben === "function") &&
             <footer className="dle-fuss">
               {feld && zoneLabel &&
                 <span className="dle-zone" data-anker="dokument.leser-zone">

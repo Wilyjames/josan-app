@@ -653,8 +653,10 @@ describe("SOURCE · MaDokument confie les trois gestes à la file hors ligne", (
     const fs = await import("node:fs");
     const { fileURLToPath } = await import("node:url");
     const src = fs.readFileSync(fileURLToPath(new URL("../../components/MaDokument.jsx", import.meta.url)), "utf8");
-    expect((src.match(/if \(inDieFile\(\)\)/g) || []).length).toBe(3);
-    expect((src.match(/gesteErfassen\(\{/g) || []).length).toBe(3);
+    // 08.10.2026 · 513 : le geste direct du Bauüberwacher (`kundenDirekt`) a
+    // sa propre branche hors ligne, la quatrième, vers la même file.
+    expect((src.match(/if \(inDieFile\(\)\)/g) || []).length).toBe(4);
+    expect((src.match(/gesteErfassen\(\{/g) || []).length).toBe(4);
     expect(src).toContain("ausstehend: wartetAufNetz(ausstehendeSchreibungen(), DOKUMENTE_KEY)");
   });
 });

@@ -53,7 +53,17 @@
 // ============================================================
 import { useEffect, useMemo, useRef, useState } from "react";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
-import { tt } from "../../../i18n.js";
+import { tt, ttFor } from "../../../i18n.js";
+// 08.10.2026 · Wortlaut 513 — la signature du Bauüberwacher, la plus simple
+// possible : la loi pure du geste (zone, état, nom proposé) et le pad du
+// Übergabeprotokoll, posé par-dessus la feuille dans le lecteur 475.
+import { bauueberwacherStand, BAUUEBERWACHER_TEXT } from "../../../lib/dokument/bauueberwacher.js";
+import SignaturPad from "../../../components/SignaturPad.jsx";
+import { ereignisKennungNeu } from "../../../lib/dokument/kundenmodus.js";
+/** Clause 393 : ce que le Bauüberwacher lit sur l'appareil de la Sakra est en
+ *  allemand d'office, quelle que soit la langue du téléphone (la même règle
+ *  que KundenModus.jsx, écrite ici pour ne pas tirer tout le mode). */
+const ttKunde = (s) => ttFor("de", s);
 import { frage } from "../../../lib/frage.js";
 import { clean, gleicherName } from "../../../lib/format.js";
 import { berlinDatum } from "../../../lib/dates.js";
@@ -226,6 +236,27 @@ export default function DokumentAnsicht({
   // voit que le document et sa zone. Sans ce fil (la Disposition), l'exception
   // d'avant reste : le pad s'ouvre ici, sous le nom tapé.
   onKundenModus,
+  // ============================================================
+  //  08.10.2026 · WORTLAUT 513 — LE GESTE DIRECT DU BAUÜBERWACHER.
+  //  « la signature du bauüberwacher doit etre le plus simple possible »
+  //  (Wilfrid, 16 h 40). Mesuré avant : huit taps, six écrans, 4 728 px à
+  //  dérouler, deux saisies au clavier (le nom, le mot de passe de la
+  //  Sakra). Attendu : un bouton en haut, le trait, « Fertig ».
+  //  Quand l'hôte câble `kundenDirekt`, le bouton « Bauüberwacher
+  //  unterschreiben lassen » est rendu à côté de « In der App
+  //  unterschreiben » et ouvre le lecteur 475 avec le pad de la zone du
+  //  Bauüberwacher déjà ouvert dessus ; le mode client s'ouvre et se ferme
+  //  SANS écran à lui (la session, le verrou de l'appareil et l'écriture
+  //  passent par les mêmes portes que le mode explicite).
+  //    kundenDirekt.ansprechpartner   le nom proposé (Kasten), ou ""
+  //    kundenDirekt.oeffnen(zone)     → { refus } | { sitzung, zone, felder }
+  //    kundenDirekt.unterschreiben({ sitzung, zone, bild, kundenName,
+  //      angaben, ereignisId, zeit }) → résultat de la porte
+  //    kundenDirekt.schliessen({ unterschrieben }) : le mode se termine
+  //  Sans ce fil (la Disposition), rien n'est rendu : un bouton sans porte
+  //  serait un geste mort.
+  // ============================================================
+  kundenDirekt = null,
   onSchliessen, toast,
 }) {
   const [laeuft, setLaeuft] = useState(false);
@@ -242,6 +273,12 @@ export default function DokumentAnsicht({
   // 08.10.2026 · Wortlaut 475 — le lecteur plein écran : `null` fermé, sinon
   // { zone } (la zone qu'il dessine et dont il ouvre le pad, ou `null`).
   const [leser, setLeser] = useState(null);
+  // Wortlaut 513 — le pad du Bauüberwacher ouvert sur la feuille : `null`
+  // fermé, sinon { zone, sitzung, felder, name, angaben, bild, fehler, geste }.
+  // Le refus du geste (une porte, ou la zone qui n'est pas ouverte) se lit
+  // sous le bouton, en une phrase.
+  const [kundePad, setKundePad] = useState(null);
+  const [bauueRefus, setBauueRefus] = useState("");
   const zumPad = useRef(false);
   const padRef = useRef(null);
   useEffect(() => {
@@ -319,8 +356,9 @@ export default function DokumentAnsicht({
     const pruef = !z.unterschrift && !z.papier && typeof unterschriftPruefen === "function"
       ? unterschriftPruefen(z, { kundenName: "" }) : null;
     const nein = pruef && pruef.code === "kunde_ohne_name" ? null : pruef;
-    // L5 — la zone du client part au mode protégé quand l'hôte l'a câblé.
-    const modus = kunde && typeof onKundenModus === "function";
+    // L5 — la zone du client part au mode protégé quand l'hôte l'a câblé ;
+    // 513 — ou au geste direct (le même mode, sans écran à lui).
+    const modus = kunde && (typeof onKundenModus === "function" || !!kundenDirekt);
     const kann = !z.unterschrift && !z.papier && !nein && !modus && typeof onUnterschreiben === "function";
     const kannModus = !z.unterschrift && !z.papier && !nein && modus;
     return { kunde, nein, modus, kann, kannModus };
@@ -365,6 +403,21 @@ export default function DokumentAnsicht({
     else { setZeichnen({ zone: m.zone.id, bild: null, kundenName: "" }); zumPad.current = true; }
   };
   const leserZone = leser && leser.zone ? stand.zonen.find((z) => z.id === leser.zone) || null : null;
+  // ------------------------------------------------------------
+  //  Wortlaut 513 — LA ZONE DU BAUÜBERWACHER ET CE QU'ELLE PORTE. Le motif
+  //  se calcule au rendu : une zone déjà signée le DIT sous le bouton (nom et
+  //  heure), avant tout clic ; un modèle sans zone client (Checkliste,
+  //  Kontrolle : zonenVon n'en déclare aucune) le dit aussi, et n'invente
+  //  rien (449, 451).
+  // ------------------------------------------------------------
+  const bauue = bauueberwacherStand(stand.zonen);
+  const bauueGrund = !bauue.zone ? tt(BAUUEBERWACHER_TEXT.keineZone)
+    : bauue.unterschrift ? `${tt(BAUUEBERWACHER_TEXT.schonUnterschrieben)}: ${unterschriftZeile(bauue.unterschrift)}` : "";
+  const bauueFelderWerte = (felder, angaben) => {
+    const out = {};
+    for (const f of Array.isArray(felder) ? felder : []) { const v = clean(angaben && angaben[f]); if (v) out[f] = v; }
+    return Object.keys(out).length ? out : null;
+  };
   // ------------------------------------------------------------
   //  01.10.2026 · palier 2 — TOUT CE QUI SUIT EST LU, PAS CALCULÉ ICI.
   // ------------------------------------------------------------
@@ -527,6 +580,56 @@ export default function DokumentAnsicht({
       ? tt("Alle Zonen unterschrieben — das Dokument ist abgeschlossen.")
       : tt("Unterschrift gespeichert."));
   });
+
+  // ------------------------------------------------------------
+  //  Wortlaut 513 — LES TROIS TEMPS DU GESTE DIRECT : ouvrir (la porte juge
+  //  et la session se fige, le verrou de l'appareil se pose), le trait dans
+  //  le pad par-dessus la feuille, « Fertig » (la porte écrit, datée, avec
+  //  la mention de l'appareil de la Sakra ; le mode se termine ; le
+  //  téléphone est de retour chez la Sakra avec « vom Bauüberwacher
+  //  unterschrieben »). Le ✕ du lecteur rend l'appareil sans signature.
+  // ------------------------------------------------------------
+  const bauueberwacherLassen = () => mitLauf(async () => {
+    if (!kundenDirekt || typeof kundenDirekt.oeffnen !== "function") return;
+    if (bauueGrund) { setBauueRefus(bauueGrund); toast && toast(bauueGrund, "warn"); return; }
+    const r = await kundenDirekt.oeffnen(bauue.zone);
+    if (!r || r.refus) {
+      const n = r && r.refus ? r.refus : null;
+      const text = n ? tt(n.text) + (Array.isArray(n.personen) && n.personen.length ? ` (${n.personen.join(", ")})` : "") : tt("Aktion fehlgeschlagen");
+      setBauueRefus(text); toast && toast(text, "warn"); return;
+    }
+    setBauueRefus(""); setRefusText("");
+    setKundePad({
+      zone: r.zone || bauue.zone, sitzung: r.sitzung, felder: Array.isArray(r.felder) ? r.felder : [],
+      name: clean(kundenDirekt.ansprechpartner) || "", angaben: {}, bild: null, fehler: "", geste: null,
+    });
+  });
+  const kundeFertig = () => mitLauf(async () => {
+    const k = kundePad;
+    if (!k || !k.bild || !clean(k.name) || !kundenDirekt || typeof kundenDirekt.unterschreiben !== "function") return;
+    // L'identifiant et l'heure sont tirés UNE fois par trait (§6.3) : un
+    // second « Fertig » après un refus rend le même événement à la porte.
+    const geste = k.geste || { ereignisId: ereignisKennungNeu(), zeit: new Date().toISOString() };
+    setKundePad((alt) => (alt ? { ...alt, geste, fehler: "" } : alt));
+    const r = await kundenDirekt.unterschreiben({
+      sitzung: k.sitzung, zone: k.zone.id, bild: k.bild, kundenName: clean(k.name),
+      angaben: bauueFelderWerte(k.felder, k.angaben), ereignisId: geste.ereignisId, zeit: geste.zeit,
+    });
+    if (!r || r.refus) {
+      // Le trait RESTE : rien n'est effacé, le motif se lit sous le pad.
+      setKundePad((alt) => (alt ? { ...alt, fehler: r && r.refus ? tt(r.refus.text) : DOKUMENT_REFUS.ohne_strich } : alt));
+      return;
+    }
+    setKundePad(null);
+    if (typeof kundenDirekt.schliessen === "function") kundenDirekt.schliessen({ unterschrieben: true });
+    const m = gesteMeldung(r, "unterschreiben", null);
+    const wer = `${tt(BAUUEBERWACHER_TEXT.vomBauueberwacher)} · ${clean(k.name)}`;
+    if (toast) toast(m.art ? `${wer} · ${tt(m.text)}` : wer, m.art || undefined);
+  });
+  const kundeAbbrechen = () => {
+    setKundePad(null);
+    if (kundenDirekt && typeof kundenDirekt.schliessen === "function") kundenDirekt.schliessen({ unterschrieben: false });
+  };
 
   // Wortlaut 263 ⑥ — le geste explicite du receveur. La porte tire le PDF
   // SIGNÉ, le range et sonne chez chaque profil qui tient les
@@ -774,6 +877,34 @@ export default function DokumentAnsicht({
         <p className="dka-hinweis" role="note" data-testid="dka-system-erzeugt" data-anker="dokument.system-erzeugt">
           ⚙️ {tt(SYSTEM_ERZEUGT_LABEL)}: {tt("Die abgelegte Ausgabe dieser Version wurde vom System erzeugt und zählt nicht zu den Dokumenten dieser Kategorie. Maßgeblich ist allein das Original, ausgefüllt.")}
         </p>}
+
+      {/* ---- Wortlaut 513 : LES DEUX GESTES DE SIGNATURE, EN TÊTE DE L'ÉCRAN,
+              visibles sans dérouler (mesuré avant : le geste de 510 vivait à
+              1 702 px du haut, sous l'aperçu du PDF, et la zone du
+              Bauüberwacher à 4 728 px). D'abord la Sakra (510, « In der App
+              unterschreiben »), puis le Bauüberwacher (décision 456 : elle
+              signe, puis elle tend l'appareil). Chacun est TOUJOURS rendu
+              quand l'hôte le câble, et dit son motif sous la rangée quand il
+              ne peut pas s'ouvrir (zone déjà signée, nom et heure ; aucune
+              zone sur ce modèle ; une porte qui refuse). Les ancres de 510
+              sont gardées : une sonde cherche par ancre. ---- */}
+      {(typeof onUnterschreiben === "function" || kundenDirekt) &&
+        <div className="dka-akt dka-unterschrift-leiste" data-anker="dokument.unterschrift-leiste">
+          {typeof onUnterschreiben === "function" &&
+            <button className="btn-prim" disabled={laeuft} onClick={inDerAppUnterschreiben}
+              title={tt("Das Dokument in voller Größe lesen und danach unterschreiben.")}
+              data-anker="dokument.pdf-ansicht.unterschreiben">✍ {tt("In der App unterschreiben")}</button>}
+          {kundenDirekt &&
+            <button className="btn-prim dka-bauue" disabled={laeuft} onClick={bauueberwacherLassen}
+              title={bauueGrund || tt("Das Gerät dem Bauüberwacher geben: er sieht das Blatt in voller Größe und unterschreibt mit dem Finger.")}
+              data-anker="dokument.pdf-ansicht.bauueberwacher"
+              data-stand={!bauue.zone ? "keine-zone" : bauue.unterschrift ? "unterschrieben" : "offen"}>
+              ✍ {tt(BAUUEBERWACHER_TEXT.geste)}</button>}
+          {meinRefus &&
+            <p className="dka-e-grund" role="status" data-anker="dokument.pdf-ansicht.unterschreiben-grund">{meinRefus}</p>}
+          {kundenDirekt && (bauueRefus || bauueGrund) &&
+            <p className="dka-e-grund" role="status" data-anker="dokument.pdf-ansicht.bauueberwacher-grund">{bauueRefus || bauueGrund}</p>}
+        </div>}
 
       {/* ---- les gestes. Un geste impossible n'est pas affiché grisé : il
               n'est pas là. Un geste possible dit ce qu'il fait. ---- */}
@@ -1044,15 +1175,11 @@ export default function DokumentAnsicht({
                 title={tt("Das Dokument in voller Größe lesen.")}
                 onClick={() => setLeser({ zone: signierbar.length === 1 ? signierbar[0].id : null })}
                 data-anker="dokument.pdf-ansicht.lesen">{tt("In voller Größe lesen")}</button>}
-            {/* Wortlaut 510 — le geste de signature, TOUJOURS là pour la
-                personne elle-même (l'hôte passe `onUnterschreiben`) ; son
-                refus se lit sous le bouton. */}
-            {typeof onUnterschreiben === "function" &&
-              <button className="btn-prim" disabled={laeuft} onClick={inDerAppUnterschreiben}
-                title={tt("Das Dokument in voller Größe lesen und danach unterschreiben.")}
-                data-anker="dokument.pdf-ansicht.unterschreiben">✍ {tt("In der App unterschreiben")}</button>}
-            {meinRefus &&
-              <p className="dka-e-grund" role="status" data-anker="dokument.pdf-ansicht.unterschreiben-grund">{meinRefus}</p>}
+            {/* Wortlaut 510 : le geste « In der App unterschreiben » vivait
+                ici, sous « In voller Größe lesen », à 1 700 px du haut de
+                l'écran ; depuis 513 les deux gestes de signature sont en
+                tête de l'écran (dokument.unterschrift-leiste), les ancres
+                gardées. */}
             <button className="btn-ghost" disabled={laeuft} onClick={() => setAnsicht(null)}
               data-anker="dokument.pdf-ansicht.schliessen">{tt("Ansicht schließen")}</button>
           </div>
@@ -1316,7 +1443,7 @@ export default function DokumentAnsicht({
                   {kannModus &&
                     <button className="btn-ghost" disabled={laeuft} data-anker="dokument.kundenmodus-oeffnen"
                       title={tt("Das Gerät an den Bauüberwacher geben: er sieht nur dieses Dokument und seine Zone.")}
-                      onClick={() => mitLauf(async () => { melde(await onKundenModus(z)); })}>
+                      onClick={() => (kundenDirekt ? bauueberwacherLassen() : mitLauf(async () => { melde(await onKundenModus(z)); }))}>
                       ✍ {tt(KUNDENMODUS_GESTE)}</button>}
                   {/* Wortlaut 475 : lire la feuille entière en grand, puis signer
                       depuis le lecteur. Sans feuille chargée, le pad seul, comme avant. */}
@@ -1402,6 +1529,23 @@ export default function DokumentAnsicht({
             zumPad.current = true;
           } : null} />}
 
+      {/* ---- Wortlaut 513 : LE LECTEUR AVEC LE PAD DU BAUÜBERWACHER DESSUS.
+              La feuille en pleine taille, la case dessinée, le trait qui s'y
+              pose pendant qu'il signe ; en allemand d'office (393). Sans
+              feuille peinte, le lecteur le dit et le pad reste. ---- */}
+      {kundePad &&
+        <DokumentLeser seiten={seitenDa ? ansicht.seiten : []} datei={seitenDa ? ansicht.datei || null : null}
+          titel={original ? "Formular im Original" : "PDF-Ansicht"} t={ttKunde}
+          feld={unterschriftFeld(d.vorlage, kundePad.zone.id)} feldBild={kundePad.bild}
+          zoneLabel={kundePad.zone.label}
+          onSchliessen={kundeAbbrechen}
+          pad={<KundePad zone={kundePad.zone} name={kundePad.name} vorgeschlagen={!!clean(kundenDirekt && kundenDirekt.ansprechpartner)}
+            onName={(v) => setKundePad((alt) => (alt ? { ...alt, name: v } : alt))}
+            felder={kundePad.felder} angaben={kundePad.angaben}
+            onAngabe={(f, v) => setKundePad((alt) => (alt ? { ...alt, angaben: { ...alt.angaben, [f]: v } } : alt))}
+            bild={kundePad.bild} onBild={(b) => setKundePad((alt) => (alt ? { ...alt, bild: b, geste: null } : alt))}
+            fehler={kundePad.fehler} laeuft={laeuft} onFertig={kundeFertig} />} />}
+
       {/* ---- le retour signé, et son rapprochement ---- */}
       <section className="dka-block" data-anker="dokument.rueckgabe">
         <h4>{tt("Unterschriebene Rückgabe")}</h4>
@@ -1469,4 +1613,46 @@ export default function DokumentAnsicht({
 
 /** Les états, exportés pour l'écran qui voudrait un filtre — une seule liste,
  *  celle de `objekt.js`, jamais une copie. */
+// ============================================================
+//  Wortlaut 513 — LE PAD DU BAUÜBERWACHER, posé par le lecteur sous la
+//  feuille (à sa droite en paysage). Le nom proposé depuis le Kasten, modifiable
+//  d'un tap ; les champs que le modèle demande en plus (InfraGO : la firme) ;
+//  le pad du Übergabeprotokoll ; UN bouton, « Fertig », qui dit pourquoi il
+//  attend tant qu'il attend. Pas de « Abbrechen » : le ✕ du lecteur rend
+//  l'appareil à la Sakra sans signature. Tout en allemand d'office (393).
+// ============================================================
+const KUNDEN_ANGABE_TEXT = { organisation: "Firma oder Organisation", funktion: "Funktion" };
+function KundePad({ zone, name, vorgeschlagen, onName, felder, angaben, onAngabe, bild, onBild, fehler, laeuft, onFertig }) {
+  // Clause 393 : l'allemand d'office pour le client ; le nom `tt` est gardé
+  // pour que le garde des cinq langues (F4) lise ces phrases comme les autres.
+  const tt = ttKunde;
+  const nameDa = !!clean(name);
+  return (
+    <div className="dka-kpad" data-anker="dokument.kunde-pad" data-zone={zone.id} lang="de">
+      <label className="dka-kpad-name">
+        <span>{tt(BAUUEBERWACHER_TEXT.name)}</span>
+        <input className="inp" value={name} autoCapitalize="characters" autoComplete="off"
+          aria-label={tt(BAUUEBERWACHER_TEXT.name)} data-anker="dokument.kunde-name" data-vorgeschlagen={vorgeschlagen ? "ja" : "nein"}
+          onChange={(e) => onName(e.target.value)} />
+        <small className="dka-e-grund" data-anker="dokument.kunde-name-hinweis">
+          {vorgeschlagen && nameDa ? tt("Den Namen antippen, um ihn zu ändern.") : tt("Zuerst den Namen des Bauüberwachers eintragen.")}</small>
+      </label>
+      {(Array.isArray(felder) ? felder : []).map((f) => (
+        <label className="dka-kpad-name" key={f}>
+          <span>{tt(KUNDEN_ANGABE_TEXT[f] || f)}</span>
+          <input className="inp" value={angaben[f] || ""} autoComplete="off" aria-label={tt(KUNDEN_ANGABE_TEXT[f] || f)}
+            data-anker="dokument.kunde-angabe" data-feld={f} onChange={(e) => onAngabe(f, e.target.value)} />
+        </label>))}
+      <SignaturPad onChange={onBild} height={110} t={tt} />
+      {fehler && <p className="dka-e-grund" role="alert" data-anker="dokument.kunde-fehler">{fehler}</p>}
+      <button className="btn-prim btn-prim-breit dka-kpad-fertig" disabled={laeuft || !bild || !nameDa}
+        title={laeuft ? tt("Wird gespeichert …")
+          : !bild ? tt("Zuerst im Feld darüber unterschreiben.")
+            : !nameDa ? tt("Zuerst den Namen des Bauüberwachers eintragen.")
+              : tt("Die Unterschrift speichern und das Gerät an den Sakra zurückgeben.")}
+        data-anker="dokument.kunde-fertig" onClick={onFertig}>{tt(BAUUEBERWACHER_TEXT.fertig)}</button>
+    </div>
+  );
+}
+
 export { DOKUMENT_ZUSTAENDE, Z_ARCHIVIERT };

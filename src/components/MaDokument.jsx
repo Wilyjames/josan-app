@@ -43,12 +43,14 @@ import { messeDokumentPdf, dokumentPdfDatenUrl } from "../lib/dokument/pdf.js";
 import { pdfAnsehen, pdfHerunterladen, pdfTeilen, linkOeffnen } from "../lib/dokument/geraet.js";
 import { dokumentBetreff, teilenText, whatsappLink, versandSperre } from "../lib/dokument/teilen.js";
 import { darfZoneUnterschreiben, zonenVon } from "../lib/dokument/unterschrift.js";
-import { einsaetzeDesDokuments } from "../lib/sakra-mappe.js";
+import { einsaetzeDesDokuments, kontakteDerSchicht, zusatzDerSchicht } from "../lib/sakra-mappe.js";
+// 08.10.2026 · Wortlaut 513 — le nom du Bauüberwacher proposé depuis le Kasten.
+import { ansprechpartnerVorschlag } from "../lib/dokument/bauueberwacher.js";
 import { fassungUeberholt } from "../lib/dokument/fassungStand.js";
 import DokumentAnsicht from "../modules/dateien/components/DokumentAnsicht.jsx";
 // L5 · 01.10.2026 — le mode client (§3.5).
 import {
-  kundenModusPruefen, kundenModusSitzung, kundenModusMerken, kundenModusSchreiben,
+  kundenModusPruefen, kundenModusSitzung, kundenModusMerken, kundenModusVergessen, kundenModusSchreiben,
   kundenModusGesteFehler, kundenZonen, wartetAufNetz, geraetHinweis,
 } from "../lib/dokument/kundenmodus.js";
 import KundenModus from "./KundenModus.jsx";
@@ -137,6 +139,19 @@ export default function MaDokument({
   // quand et par qui le plan a changé (fassungStand.js).
   const ueberholt = useMemo(
     () => (dokument ? fassungUeberholt(dokument, data && data.weeks) : null), [data, dokument]);
+  // 08.10.2026 · Wortlaut 513 — le nom proposé pour le Bauüberwacher : les
+  // contacts du Zusatz et l'Ansprechpartner de la cellule du Kasten, des
+  // Schichten de CE document. "" quand rien n'est connu : le champ se tape.
+  const ansprechpartner = useMemo(() => {
+    if (!Array.isArray(einsaetze)) return "";
+    const kontakte = [];
+    for (const e of einsaetze) {
+      const k = kontakteDerSchicht(e, zusatzDerSchicht(data, e));
+      if (k && k.gemessen && Array.isArray(k.liste)) kontakte.push(...k.liste);
+    }
+    const v = ansprechpartnerVorschlag({ einsaetze, kontakte });
+    return v ? v.name : "";
+  }, [data, einsaetze]);
 
   // 01.10.2026 · concept LN digital §3.4 — L'OUVERTURE CONSTATEE DANS L'APP :
   // un fait, pas une deduction. L'effet vit ici, avant les retours anticipes,
@@ -389,6 +404,59 @@ export default function MaDokument({
       kundenModusMerken(sitzung);
       setKunde({ sitzung, zone: r.zone, felder: r.felder, dokument, gabarit, einsaetze });
       return { sitzung };
+    },
+    // ------------------------------------------------------------
+    //  08.10.2026 · WORTLAUT 513 — LE MÊME MODE, SANS ÉCRAN À LUI. Le geste
+    //  direct de DokumentAnsicht passe par les MÊMES juges que le mode
+    //  explicite : `kundenModusPruefen` (zone client, zone ouverte, l'appareil
+    //  d'une Sakra de ces Schichten), `kundenModusSitzung` (figée), le verrou
+    //  de l'appareil (`kundenModusMerken` : un rechargement pendant que le
+    //  Bauüberwacher tient le téléphone retombe sur le verrou, pas sur la
+    //  Mappe), puis `kundenModusSchreiben` vers la porte, avec la mention
+    //  « auf dem Gerät des Sakra ». À « Fertig » ou au ✕ du lecteur, le verrou
+    //  part (`kundenModusVergessen`) : la sortie ne demande plus le mot de
+    //  passe (décision 456 : la Sakra est à côté, le geste dure un trait, et
+    //  c'est cette étape que Wilfrid a nommée trop longue). Hors ligne, le
+    //  geste part dans la file de l'appareil comme dans le mode explicite.
+    // ------------------------------------------------------------
+    kundenDirekt: {
+      ansprechpartner,
+      oeffnen: async () => {
+        if (ueberholt) return { refus: ueberholt };
+        const r = kundenModusPruefen({ dokument, gabarit, person, einsaetze });
+        if (r.refus) return r;
+        const sitzung = kundenModusSitzung({ dokument, zone: r.zone, person, am: new Date().toISOString() });
+        if (!sitzung) return { refus: refus("ohne_person") };
+        kundenModusMerken(sitzung);
+        return { sitzung, zone: r.zone, felder: r.felder };
+      },
+      unterschreiben: async ({ sitzung, bild, kundenName, angaben, ereignisId, zeit }) => {
+        if (!sitzung) return { refus: refus("ohne_person") };
+        if (inDieFile()) {
+          const zonen = kundenZonen(gabarit);
+          const zone = (zonen && zonen.find((z) => z.id === sitzung.zone)) || { id: sitzung.zone };
+          const nein = kundenModusGesteFehler(sitzung, { dokumentId: sitzung.dokumentId, zone, person, ereignisId });
+          if (nein) return { refus: nein };
+          const r = gesteErfassen({
+            ...gesteBasis(dokument, gabarit, einsaetze, GESTE_ART.UNTERSCHREIBEN, zeit),
+            ereignisId, zone: zone.id, zoneLabel: zone.label, bild, kundenName, angaben, kundenModus: sitzung,
+          });
+          if (r.refus) return r;
+          kundenModusVergessen();
+          return { ausstehend: true, lokal: true, wiederholung: r.wiederholung === true,
+            unterschrift: { zone: zone.id, name: kundenName, zeit, geraet: geraetHinweis(sitzung) } };
+        }
+        const r = await kundenModusSchreiben({
+          ablage: dokumentAblage, dokumentId: sitzung.dokumentId, gabarit, sitzung, person,
+          einsaetze: Array.isArray(einsaetze) ? einsaetze : [],
+          bild, kundenName, angaben, ereignisId, zeit,
+          warteschlange: ausstehendeSchreibungen, dokumenteKey: DOKUMENTE_KEY,
+        });
+        if (r && !r.refus) kundenModusVergessen();
+        frisch();
+        return r;
+      },
+      schliessen: () => { kundenModusVergessen(); frisch(); },
     },
   };
 

@@ -11,6 +11,16 @@ export default {
     "Zeilen mit Planzeiten": "lignes avec heures du plan",
     "Änderungsdatum der Schichten unbekannt.": "Date de modification des Schichten inconnue.",
     // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
+    "Auf diesem Dokument gibt es keine Zone für den Bauüberwacher.": "Sur ce document, il n'y a pas de zone pour le surveillant de chantier.",
+    "Der Bauüberwacher hat schon unterschrieben": "Le surveillant de chantier a déjà signé",
+    "Name des Bauüberwachers": "Nom du surveillant de chantier",
+    "Vom Bauüberwacher unterschrieben": "Signé par le surveillant de chantier",
+    "Das Gerät dem Bauüberwacher geben: er sieht das Blatt in voller Größe und unterschreibt mit dem Finger.": "Donner l'appareil au surveillant de chantier : il voit la feuille en pleine taille et signe au doigt.",
+    "Den Namen antippen, um ihn zu ändern.": "Toucher le nom pour le modifier.",
+    "Zuerst den Namen des Bauüberwachers eintragen.": "D'abord inscrire le nom du surveillant de chantier.",
+    "Die Unterschrift speichern und das Gerät an den Sakra zurückgeben.": "Enregistrer la signature et rendre l'appareil à la Sakra.",
+    "Ohne Unterschrift zum Sakra zurück.": "Retour à la Sakra sans signature.",
+    // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
     "Deine Unterschrift ist gesetzt. Die übrigen Zonen unterschreiben andere.": "Ta signature est posée. Les autres zones sont signées par d'autres personnes.",
     // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
     "Auf diesem Dokument gibt es keine Zone, die in der App unterschrieben wird.": "Sur ce document, aucune zone ne se signe dans l'application.",
@@ -13483,6 +13493,16 @@ export default {
     "Zeilen mit Planzeiten": "lines with planned times",
     "Änderungsdatum der Schichten unbekannt.": "Change date of the shifts unknown.",
     // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
+    "Auf diesem Dokument gibt es keine Zone für den Bauüberwacher.": "This document has no zone for the site supervisor.",
+    "Der Bauüberwacher hat schon unterschrieben": "The site supervisor has already signed",
+    "Name des Bauüberwachers": "Name of the site supervisor",
+    "Vom Bauüberwacher unterschrieben": "Signed by the site supervisor",
+    "Das Gerät dem Bauüberwacher geben: er sieht das Blatt in voller Größe und unterschreibt mit dem Finger.": "Hand the device to the site supervisor: he sees the sheet at full size and signs with his finger.",
+    "Den Namen antippen, um ihn zu ändern.": "Tap the name to change it.",
+    "Zuerst den Namen des Bauüberwachers eintragen.": "First enter the name of the site supervisor.",
+    "Die Unterschrift speichern und das Gerät an den Sakra zurückgeben.": "Save the signature and hand the device back to the Sakra.",
+    "Ohne Unterschrift zum Sakra zurück.": "Back to the Sakra without a signature.",
+    // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
     "Deine Unterschrift ist gesetzt. Die übrigen Zonen unterschreiben andere.": "Your signature is in place. The remaining zones are signed by others.",
     // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
     "Auf diesem Dokument gibt es keine Zone, die in der App unterschrieben wird.": "This document has no zone that is signed in the app.",
@@ -26934,6 +26954,16 @@ export default {
     "Zeilen mit Planzeiten": "satır plan saatli",
     "Änderungsdatum der Schichten unbekannt.": "Vardiyaların değişiklik tarihi bilinmiyor.",
     // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
+    "Auf diesem Dokument gibt es keine Zone für den Bauüberwacher.": "Bu belgede şantiye denetçisi için bir alan yok.",
+    "Der Bauüberwacher hat schon unterschrieben": "Şantiye denetçisi zaten imzaladı",
+    "Name des Bauüberwachers": "Şantiye denetçisinin adı",
+    "Vom Bauüberwacher unterschrieben": "Şantiye denetçisi tarafından imzalandı",
+    "Das Gerät dem Bauüberwacher geben: er sieht das Blatt in voller Größe und unterschreibt mit dem Finger.": "Cihazı şantiye denetçisine verin: sayfayı tam boyutta görür ve parmağıyla imzalar.",
+    "Den Namen antippen, um ihn zu ändern.": "Değiştirmek için ada dokunun.",
+    "Zuerst den Namen des Bauüberwachers eintragen.": "Önce şantiye denetçisinin adını girin.",
+    "Die Unterschrift speichern und das Gerät an den Sakra zurückgeben.": "İmzayı kaydedin ve cihazı Sakra'ya geri verin.",
+    "Ohne Unterschrift zum Sakra zurück.": "İmzasız Sakra'ya geri dön.",
+    // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
     "Deine Unterschrift ist gesetzt. Die übrigen Zonen unterschreiben andere.": "İmzan atıldı. Kalan alanları başkaları imzalar.",
     // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
     "Auf diesem Dokument gibt es keine Zone, die in der App unterschrieben wird.": "Bu belgede uygulamada imzalanan bir alan yok.",
@@ -40384,6 +40414,16 @@ export default {
     "Zeile mit Planzeiten": "wiersz z godzinami z planu",
     "Zeilen mit Planzeiten": "wierszy z godzinami z planu",
     "Änderungsdatum der Schichten unbekannt.": "Data zmiany zmian roboczych nieznana.",
+    // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
+    "Auf diesem Dokument gibt es keine Zone für den Bauüberwacher.": "Ten dokument nie ma strefy dla nadzorcy budowy.",
+    "Der Bauüberwacher hat schon unterschrieben": "Nadzorca budowy już podpisał",
+    "Name des Bauüberwachers": "Imię i nazwisko nadzorcy budowy",
+    "Vom Bauüberwacher unterschrieben": "Podpisane przez nadzorcę budowy",
+    "Das Gerät dem Bauüberwacher geben: er sieht das Blatt in voller Größe und unterschreibt mit dem Finger.": "Podaj urządzenie nadzorcy budowy: widzi arkusz w pełnym rozmiarze i podpisuje palcem.",
+    "Den Namen antippen, um ihn zu ändern.": "Dotknij nazwiska, aby je zmienić.",
+    "Zuerst den Namen des Bauüberwachers eintragen.": "Najpierw wpisz imię i nazwisko nadzorcy budowy.",
+    "Die Unterschrift speichern und das Gerät an den Sakra zurückgeben.": "Zapisz podpis i oddaj urządzenie Sakrze.",
+    "Ohne Unterschrift zum Sakra zurück.": "Powrót do Sakry bez podpisu.",
     // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
     "Deine Unterschrift ist gesetzt. Die übrigen Zonen unterschreiben andere.": "Twój podpis jest złożony. Pozostałe strefy podpisują inne osoby.",
     // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
@@ -53841,6 +53881,16 @@ export default {
     "Zeile mit Planzeiten": "rând cu ore din plan",
     "Zeilen mit Planzeiten": "rânduri cu ore din plan",
     "Änderungsdatum der Schichten unbekannt.": "Data modificării schimburilor necunoscută.",
+    // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
+    "Auf diesem Dokument gibt es keine Zone für den Bauüberwacher.": "Acest document nu are nicio zonă pentru supraveghetorul de șantier.",
+    "Der Bauüberwacher hat schon unterschrieben": "Supraveghetorul de șantier a semnat deja",
+    "Name des Bauüberwachers": "Numele supraveghetorului de șantier",
+    "Vom Bauüberwacher unterschrieben": "Semnat de supraveghetorul de șantier",
+    "Das Gerät dem Bauüberwacher geben: er sieht das Blatt in voller Größe und unterschreibt mit dem Finger.": "Dați aparatul supraveghetorului de șantier: vede foaia la dimensiune completă și semnează cu degetul.",
+    "Den Namen antippen, um ihn zu ändern.": "Atingeți numele pentru a-l modifica.",
+    "Zuerst den Namen des Bauüberwachers eintragen.": "Mai întâi introduceți numele supraveghetorului de șantier.",
+    "Die Unterschrift speichern und das Gerät an den Sakra zurückgeben.": "Salvați semnătura și dați aparatul înapoi Sakrei.",
+    "Ohne Unterschrift zum Sakra zurück.": "Înapoi la Sakra fără semnătură.",
     // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
     "Deine Unterschrift ist gesetzt. Die übrigen Zonen unterschreiben andere.": "Semnătura ta este pusă. Celelalte zone le semnează alte persoane.",
     // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
