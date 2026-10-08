@@ -356,6 +356,12 @@ export function lnwTypAusName(name) {
   if (/(^|[^A-Z0-9])INFRA\s?GO([^A-Z0-9]|$)/.test(n)) return LNW_INFRAGO;
   if (/(^|[^A-Z0-9])FWD([^A-Z0-9]|$)/.test(n)) return LNW_FWD;
   if (/(^|[^A-Z0-9])FSG([^A-Z0-9]|$)/.test(n)) return LNW_FSG;
+  // 516 : « Fahrwegdienste » EST le FWD (DB Fahrwegdienste GmbH) ; le nom
+  // écrit en toutes lettres dans le plan déduit le même gabarit que le sigle.
+  // Chaîne 15 : APRÈS le sigle FSG, jamais avant. Un sigle écrit gagne sur
+  // un métier écrit en toutes lettres (257) : « FSG GmbH (Fahrwegdienste) »
+  // reste FSG, sinon la feuille sortirait au nom d'une autre société.
+  if (/FAHRWEGDIENST/.test(n)) return LNW_FWD;
   return null;
 }
 

@@ -46,7 +46,26 @@ function quellDateien(dir, aus = []) {
   return aus;
 }
 
-const ZUGRIFF = /localStorage\s*\.\s*(?:setItem|getItem|removeItem)\s*\(\s*([^,)\n]+)/g;
+/** LE GESTE DE RANGER, PAS LE NOM DU MAGASIN (08.10.2026, clause 519).
+ *
+ *  Cette expression cherchait « localStorage.setItem( », c'est à dire un
+ *  NOM. Deux modules reçoivent leur magasin en PARAMÈTRE et écrivent
+ *  « speicher.setItem(MERK_KEY, …) » ; ils étaient invisibles, et leurs
+ *  clés sont ressorties sur l'écran de Wilfrid en « Schlüssel außerhalb
+ *  des Schemas ». Un garde qui surveille un nom se contourne sans le
+ *  vouloir, par une bonne pratique : injecter son magasin rend un module
+ *  testable, et le rendait muet ici.
+ *
+ *  Mesure du jour avant correction : 38 rangements échappaient au banc,
+ *  sous quatre noms injectés (speicher, s, lager, magazin), et QUINZE
+ *  clés vivaient hors schéma pendant que l'écran n'en montrait que deux
+ *  (il ne juge que les clés présentes sur CET appareil).
+ *
+ *  On accepte donc n'importe quel receveur. Le prix est des faux amis
+ *  possibles (un objet maison qui aurait une méthode `getItem`) : ils
+ *  tomberaient dans `DYNAMISCHE_STELLEN` ou dans les clés lues, et se
+ *  regardent à la main. Trop voir vaut mieux que ne pas voir. */
+const ZUGRIFF = /([A-Za-z_$][\w$]*)\s*\.\s*(?:setItem|getItem|removeItem)\s*\(\s*([^,)\n]+)/g;
 const LITERAL = /^\s*(?:"([^"]*)"|'([^']*)'|`([^`$]*))/;
 const BEZEICHNER = /^([A-Za-z_$][\w$]*)\s*(?:\(|\+|$)/;
 
@@ -101,6 +120,29 @@ function loeseAuf(ausdruck, text, datei) {
   return null;
 }
 
+/** LA LIGNE DU MATCH EST-ELLE UNE LIGNE DE COMMENTAIRE ?
+ *
+ *  Ce banc a accusé le 08.10 une ligne qui n'existe pas,
+ *  « modules/diagnose/sammler.js  » par expression régulière », parce qu'un
+ *  commentaire y CITAIT un appel de rangement pour l'expliquer. Un garde
+ *  qui lit les commentaires punit celui qui documente.
+ *
+ *  PREMIÈRE TENTATIVE, ÉCARTÉE, ET C'EST LA LEÇON : découper les
+ *  commentaires du fichier entier avec deux expressions régulières. Mesuré
+ *  aussitôt, ça MANGEAIT DU VRAI CODE — la ligne 136 de DiagnoseView.jsx,
+ *  `localStorage.getItem(k)`, disparaissait, parce qu'un `/*` vivant dans
+ *  une chaîne ou une expression régulière plus haut ouvrait un faux bloc.
+ *  Un découpeur naïf est plus dangereux que le faux positif qu'il corrige.
+ *
+ *  On ne découpe donc rien : on regarde la LIGNE où le match tombe, et on
+ *  l'écarte si elle commence par « // » ou par « * » (le corps d'un bloc).
+ *  C'est moins savant et ça ne peut rien détruire. */
+const istKommentarZeile = (text, index) => {
+  const debut = text.lastIndexOf("\n", index) + 1;
+  const zeile = text.slice(debut, index).trimStart();
+  return zeile.startsWith("//") || zeile.startsWith("*");
+};
+
 /** Les clés que l'app écrit elle-même, relevées dans le code source. */
 function selbstGeschriebeneSchluessel() {
   const gefunden = new Map();   // clé → où
@@ -111,8 +153,10 @@ function selbstGeschriebeneSchluessel() {
     let m;
     ZUGRIFF.lastIndex = 0;
     while ((m = ZUGRIFF.exec(text))) {
-      const schluessel = loeseAuf(m[1], text, datei);
-      if (schluessel == null) dynamisch.add(`${wo}  ${m[1].trim()}`);
+      // m[1] est le receveur (localStorage, speicher, s, lager…), m[2] la clé.
+      if (istKommentarZeile(text, m.index)) continue;
+      const schluessel = loeseAuf(m[2], text, datei);
+      if (schluessel == null) dynamisch.add(`${wo}  ${m[2].trim()}`);
       else if (!gefunden.has(schluessel)) gefunden.set(schluessel, wo);
     }
   }
@@ -125,7 +169,34 @@ function selbstGeschriebeneSchluessel() {
 // storage.js, qui ne servent que des clés du KV (state:, plan:, app:, …).
 // Aucun d'eux n'invente un magasin nouveau.
 const DYNAMISCHE_STELLEN = [
+  // 08.10.2026 — QUATRE DE PLUS, et ce ne sont pas des clés neuves : ce sont
+  // les endroits que le banc voyait enfin, le jour où il a cherché le GESTE
+  // de ranger au lieu du NOM « localStorage ». Chacun lu à la main :
+  //  · AuthGate `k` BALAIE des clés déjà présentes (`indexOf("josan_drole")`)
+  //    pour les retirer ; il n'en invente aucune.
+  //  · App.jsx `droleKey` vaut « josan_drole:<email> », préfixe « josan_ » de
+  //    l'ancien format, et vit dans sessionStorage, que la Diagnose ne lit
+  //    pas. Elle appartient au contrôle des migrations, pas à celui-ci.
+  //  · gedaechtnis.js `key` est le paramètre de deux aides génériques, et
+  //    ses SEULS appelants sont VERLAUF_KEY et FAVORITEN_KEY du même
+  //    fichier, tous deux sous « josan:assistent: », admis.
+  //  · sitzungsmagazin.js `k` balaie les clés de session déjà posées pour
+  //    les retirer en fin de session ; il n'en crée pas.
+  "AuthGate.jsx  k",
+  "legacy/App.jsx  droleKey",
   "legacy/App.jsx  k",
+  "lib/assistent/gedaechtnis.js  key",
+  "lib/sitzungsmagazin.js  k",
+  // 08.10.2026, arrivé avec le socle du jour : `lib/storage.js` balaie les
+  // tranches « spiegel:<préfixe> » qu'une version d'avant un correctif
+  // aurait pu recopier. Il parcourt des clés DÉJÀ posées pour les retirer,
+  // sur une copie de la liste, et n'en invente aucune.
+  // Chaîne 14, clause 480, la même entrée couvre un second endroit : `sGetPraefix`
+  // (storage.js) LIT `localStorage.getItem(k)` pour des clefs qu'il vient
+  // d'énumérer dans localStorage même, filtrées par le préfixe demandé. Il
+  // n'écrit rien et ne fabrique aucun nom : aucune clef neuve ne peut en
+  // sortir.
+  "lib/storage.js  k",
   "lib/storage.js  key",
   // 01.10.2026 · L6 — regardé à la main : `platteLesen`, `platteSchreiben` et
   // `platteLoeschen` ne reçoivent que les trois clés UNTERWEGS_* de
@@ -139,8 +210,14 @@ describe("Le contrôle des clés suit le code, pas une photo", () => {
     const { gefunden } = selbstGeschriebeneSchluessel();
     expect(gefunden.size, "le relevé n'a rien trouvé — le banc ne prouve alors rien")
       .toBeGreaterThan(5);
+    // L ANCIEN FORMAT N EST PAS UN DEFAUT DE SCHEMA, c est une migration
+    // (08.10.2026). `josan_demo` et `josan_tutorial` portent le prefixe
+    // « josan_ » de LEGACY_PREFIXE : les benir dans ERLAUBTE_PREFIXE les
+    // sortirait du controle ⑩ qui les suit et qui demande, lui, de les
+    // migrer. Une cle a UN proprietaire, et le leur n est pas ici.
     const hors = [...gefunden.entries()]
       .filter(([k]) => !ERLAUBTE_PREFIXE.some((p) => k.startsWith(p)))
+      .filter(([k]) => !LEGACY_PREFIXE.some((p) => k.startsWith(p)))
       .map(([k, wo]) => `${k}  (${wo})`);
     expect(hors, "l'app écrit ces clés et son propre contrôle les dénonce ;"
       + " ajoute-les à ERLAUBTE_PREFIXE — surtout pas l'inverse").toEqual([]);

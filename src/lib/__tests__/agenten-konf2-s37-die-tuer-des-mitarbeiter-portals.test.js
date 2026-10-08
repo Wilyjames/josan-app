@@ -176,7 +176,11 @@ describe("KONF2 · S37 ③④ — la porte qui existe, et le piege qui la fait r
 
   it("SECOND PIEGE : l'egalite stricte sur `innerText` rate toute entree SANS PHOTO", () => {
     // `naviZu` compare le libelle voulu au texte du bouton, A L'EGAL.
-    expect(NAVI).toMatch(/\.filter\(\(x\) => nu\(x\.innerText\) === nu\(e\)\)/);
+    // 08.10.2026, chaine 15 : le LAUF 3 (fde022a2e) ajoute une SECONDE branche
+    // apres l egalite stricte, pour l entree dont la parenthese est devenue
+    // infobulle (menue.js#ohneKlammer). L egalite stricte reste la PREMIERE
+    // branche, inchangee : c est elle que ce piege decrit.
+    expect(NAVI).toMatch(/\.filter\(\(x\) => nu\(x\.innerText\) === nu\(e\)(\)|\s*\|\|)/);
     // Or l'entree porte un Avatar AVANT le nom. Sans portrait, cet avatar
     // rend les INITIALES — du texte rendu, donc du `innerText`.
     const avatar = APP.slice(APP.indexOf("function Avatar({id,name,size=44})"),

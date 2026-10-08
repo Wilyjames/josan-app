@@ -62,7 +62,15 @@ describe("334 ② les traces ne font pas renaître un chantier orphelin", () => 
       expect(BACKUP_KEYS, `${k} n'est plus une clé de sauvegarde : retirer l'exclusion`).toContain(k);
       expect(QUELLEN_FUER_WAISEN).not.toContain(k);
     }
-    expect(QUELLEN_FUER_WAISEN.length).toBe(BACKUP_KEYS.length - SPUR_SPEICHER.length);
+    // 08.10.2026 · chaîne 14, clause 480 : le compteur de l'archive par
+    // tranches (`state:eventlog_archiv_stand`) est entré dans la sauvegarde.
+    // Il vit sous `state:eventlog_archiv_`, la famille que baustelleCascade.js
+    // sort du ramassage par préfixe (IST_SPUR) : un compteur ne nomme aucun
+    // chantier. Il sort donc aussi, et lui seul en plus des cinq.
+    const familie = BACKUP_KEYS.filter((k) => k.startsWith("state:eventlog_archiv_"));
+    expect(familie).toEqual(["state:eventlog_archiv_stand"]);
+    expect(QUELLEN_FUER_WAISEN).not.toContain("state:eventlog_archiv_stand");
+    expect(QUELLEN_FUER_WAISEN.length).toBe(BACKUP_KEYS.length - SPUR_SPEICHER.length - familie.length);
   });
   it("les magasins qui PORTENT des données de chantier restent balayés", () => {
     for (const k of ["state:fuhrpark", "state:material", "state:fuelreq", "state:unterkunft"]) {

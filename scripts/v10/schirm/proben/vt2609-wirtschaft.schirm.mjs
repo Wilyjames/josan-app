@@ -55,16 +55,33 @@ export const probe = {
     await o.attendre(1500);
     for (const key of KEYS) {
       const name = BAUSTELLE[key];
-      const wahl = await page.evaluate((n) => {
-        const sel = document.querySelector('[data-anker="wirtschaft.baustelle-wahl"]');
-        if (!sel) return false;
-        const op = [...sel.options].find((x) => x.value === n || x.textContent.includes(n));
-        if (!op) return false;
-        const set = Object.getOwnPropertyDescriptor(window.HTMLSelectElement.prototype, "value").set;
-        set.call(sel, op.value);
-        sel.dispatchEvent(new Event("change", { bubbles: true }));
+      // 08.10.2026 — LA LISTE NATIVE N'EXISTE PLUS (clause 459) : la
+      // Baustelle-Wahl est la feuille de la maison (JosanWahl.jsx). On ouvre
+      // son bouton, on attend la feuille `<ancre>.blatt` posée par portail, et
+      // on clique l'option `role="option"` qui porte le nom. Première lecture
+      // à l'écran sur CbCej41A : la version <select> ne trouvait rien.
+      const ouverte = await page.evaluate(() => {
+        const w = document.querySelector('[data-anker="wirtschaft.baustelle-wahl"]');
+        const k = w && (w.matches("button") ? w : w.querySelector("button.jw-knopf, button"));
+        if (!k) return false;
+        k.click();
         return true;
-      }, name);
+      });
+      let wahl = false;
+      if (ouverte) {
+        for (let t = 0; t < 10 && !wahl; t++) {
+          await o.attendre(300);
+          wahl = await page.evaluate((n) => {
+            const blatt = document.querySelector('[data-anker="wirtschaft.baustelle-wahl.blatt"]');
+            if (!blatt) return false;
+            const op = [...blatt.querySelectorAll('[role="option"]')].find((x) => (x.innerText || "").includes(n));
+            if (!op) return "absent";
+            op.click();
+            return true;
+          }, name);
+          if (wahl === "absent") { wahl = false; break; }
+        }
+      }
       o.ok(wahl, `${name} : sélectionnable dans la Baustelle-Wahl de Wirtschaft`);
       if (!wahl) continue;
       await o.attendre(900);

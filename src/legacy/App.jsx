@@ -1325,8 +1325,11 @@ export default function App({account,onSignOut}={}){
   // ============================================================
   const planFolgerLauf=useRef(false);
   const planFolgerSatzRef=useRef("");
+  // 516 : la dérivation part AU CHARGEMENT de toute session de la Disposition
+  // (data.weeks change de « rien » à « lu », l'effet part), pas seulement à
+  // un changement du plan, et pour tout compte dont la session lit le plan
+  // (PIN master compris, qui n'a pas de `account`) : la porte juge le droit.
   useEffect(()=>{
-    if(!account||account.role!=="disposition")return undefined;
     if(!session||session.role!=="dispo")return undefined;
     if(!data||!Array.isArray(data.weeks)||!data.weeks.length)return undefined;
     const id=setTimeout(()=>{
@@ -9152,13 +9155,24 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
     for(let d=0;d<7;d++){const pd=row.perDay&&row.perDay[d];if(!pd)continue;
       const n=clean(effektiveZelle(pd).name);
       if(n){tageMitName.push(d);if(!namen.includes(n))namen.push(n);}}
-    if(namen.length&&!await frage({titel:tt("Diese Personenzeile löschen?"),gefahr:true,text:namen.join(", "),
-      details:tt("Betroffene Tage")+": "+tageMitName.map(d=>tt(DAYS_S[d])).join(", "),
-      okLabel:tt("Zeile löschen")}))return;
+    // 08.10.2026 · LAUF 3 (Gate Sweep, G2) : une rangée qui porte des noms
+    // emporte leurs Bestätigungen ; le motif se demande ici, une fois, et
+    // voyage jusqu'à la porte (bestaetigungRepository.zeileEntfernt). Une
+    // rangée sans aucun nom n'a pas de réponse à perdre : le fait est écrit
+    // tel quel, en donnée, sans motif inventé.
+    let zeileGrund="leere Zeile";
+    if(namen.length){
+      const a=await frage({titel:tt("Diese Personenzeile löschen?"),gefahr:true,text:namen.join(", "),
+        details:tt("Betroffene Tage")+": "+tageMitName.map(d=>tt(DAYS_S[d])).join(", "),
+        okLabel:tt("Zeile löschen"),eingabe:{label:tt("Grund (Pflicht)"),pflicht:true}});
+      if(!(a&&a.ok))return;
+      zeileGrund=String(a.text||"").trim();
+      if(!zeileGrund)return;
+    }
     tageMitName.forEach(d=>{try{meldeAenderung(bi,d);}catch(err){console.warn("[plan] Änderungs-Notif",err);}});
     mut(w=>{w.blocks[bi].pers.splice(pi,1);});
     logEreignis({domaene:"plan",aktion:"personenzeile_geloescht",ref:week.tag,vorher:namen.join(", ")||null,nachher:null,
-      details:{bi,pi}}).catch(()=>{});
+      details:{bi,pi,grund:zeileGrund}}).catch(()=>{});
     toast(tt("Zeile gelöscht"));
     // Wortlaut 456 ③ (08.10.2026) : les rangées sous `pi` sont remontées d'un
     // cran ; leurs Bestätigungen et leurs constats de Durchführung, clés par
@@ -9168,7 +9182,8 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
     // échec se DIT, un décalage muet serait la faute qu'on répare.
     const tagW=week.tag;
     (async()=>{try{
-      await bestaetigungRepository.zeileEntfernt(tagW,bi,pi);
+      const rb=await bestaetigungRepository.zeileEntfernt(tagW,bi,pi,zeileGrund);
+      if(rb&&rb.refus)throw new Error("zeileEntfernt: "+rb.refus);
       const alt=await sGet("state:durchfuehrung",{});
       const r=nachZeilenLoeschungReindexieren({weekTag:tagW,speicher:{"state:durchfuehrung":alt||{}}},bi,pi);
       if(r.geaendert.length){const neu=r.speicher["state:durchfuehrung"];

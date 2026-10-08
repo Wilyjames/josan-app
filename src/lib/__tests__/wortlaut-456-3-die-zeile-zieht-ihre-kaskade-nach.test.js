@@ -67,7 +67,11 @@ describe("CÂBLAGE · le geste et la porte", () => {
   const corps = APP.slice(i0, APP.indexOf("const addP=(bi,d)=>", i0));
   it("après le splice, delPersonenZeile réindexe Bestätigungen et Durchführung", () => {
     const sp = corps.indexOf("splice(pi,1)");
-    expect(corps.indexOf("bestaetigungRepository.zeileEntfernt(tagW,bi,pi)")).toBeGreaterThan(sp);
+    // 08.10.2026 · LAUF 3 (Gate Sweep G2) : le motif demandé à l'écran voyage
+    // jusqu'à la porte, et un refus de la porte se dit (il lève dans le bloc
+    // dont le catch affiche le toast d'erreur).
+    expect(corps.indexOf("bestaetigungRepository.zeileEntfernt(tagW,bi,pi,zeileGrund)")).toBeGreaterThan(sp);
+    expect(corps).toMatch(/if\(rb&&rb\.refus\)throw new Error/);
     expect(corps.indexOf("nachZeilenLoeschungReindexieren({weekTag:tagW")).toBeGreaterThan(sp);
     expect(corps).toContain('sSeriell("state:durchfuehrung"');
   });
@@ -76,10 +80,18 @@ describe("CÂBLAGE · le geste et la porte", () => {
   });
   it("la porte du repository lit la règle pure et laisse sa trace", () => {
     const R = lis("src/modules/bestaetigung/repository.js");
-    const j = R.indexOf("async zeileEntfernt(tag, bi, pi)");
+    const j = R.indexOf("async zeileEntfernt(tag, bi, pi, grund");
     expect(j).toBeGreaterThan(0);
-    const k = R.slice(j, j + 900);
+    const k = R.slice(j, j + 1200);
     expect(k).toContain("nachZeilenLoeschungReindexieren");
     expect(k).toContain('aktion: "bestaetigungen_verschoben"');
+  });
+  it("la porte refuse d'effacer une réponse sans motif, et ne refuse pas un simple décalage (08.10, Gate Sweep G2)", () => {
+    const R = lis("src/modules/bestaetigung/repository.js");
+    const k = R.slice(R.indexOf("async zeileEntfernt(tag, bi, pi, grund"));
+    const refus = k.indexOf('if (r.zahl.entfernt && !sauberGrund) return { ...r.zahl, refus: "ohne_grund" }');
+    expect(refus).toBeGreaterThan(0);
+    // le refus tombe AVANT l'écriture : rien n'est écrit sans motif
+    expect(refus).toBeLessThan(k.indexOf("await sSet(CONF2_KEY"));
   });
 });

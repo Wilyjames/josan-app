@@ -9245,3 +9245,145 @@ Sécurisée sans être pénible : sécurité forte, mais sans multiplier inutile
 « pense egalement au seitenabdeckung...ensuite on va tester sur l ecran » (08.10.2026, Wilfrid, CEO, à 18 h 40, dans la fenêtre de coordination)
 
 [→ (517) LA SEITENABDECKUNG CONTINUE, PUIS WILFRID TESTE SUR L ÉCRAN. Reçu le 08.10.2026, après 473, 497 et 500. État : 674 PASS, 42 FAIL, 11 laissées (497), 38 braucht Staging (500), 94,1 % du jouable (lot H3, en ligne depuis la chaîne 11). Exécution : un lot H4 (agent Opus 5.5) reprend les 42 FAIL par leur cause nommée dans le rapport H3 : les défauts d app instruits (U-ZE-04 et 05 : une mesure saisie perd ses heures après « Planzeiten als Ist übernehmen » ; material-mitarbeiter-entfernt ; lnb-tankbeleg ; master-baustellen-waisen ; hoch474-wochenplan-reihe à 360 px après 502), les sondes à écrire en monde jetable, les sondes à réaligner, les états brefs, befehl-r1, et les signatures ou envois réels que les sondes refusent (tranchés sous 500 ou joués par le pad en monde jetable) ; mitarbeiter-push reste sans session de production. Chaque défaut d app corrigé a son banc ; le témoin est régénéré sur la tête fusionnée ; pose en chaîne 15 ou 16. Ensuite, le test sur l écran par Wilfrid, sur le serveur local relié à la production ou sur son téléphone.]
+
+[Clause 516, exécution, posée sur le socle le 08.10.2026 à 18 h 55 (avance rapide de origin/w516-ln-aus-echten-daten, 12807a01c, agent Fable 5.1). CAUSE MESURÉE grappe par grappe sur la copie des vraies données de la KW 42 (sauvegarde 377) et confirmée en production par la coordination : ① planFolger passait les grappes dont le Kunde n'était pas réglé (kunde_nicht_geregelt : « ( FSG ) Ludwigshafen » sans Kunde dans le plan, « Main KORIDOR » avec une Arge sans LNW-Typ) ou sans A-Nummer pour la Checkliste ; les huit autres dérivaient déjà ; ② les écrans Leistungsnachweise (liste et Baustellenboxen) et le Baustellen-Postfach ne lisaient que state:ln, l'ancien modèle des fichiers déposés, et ignoraient les documents dérivés de la Dokumentenablage : d'où « 35 OHNE LN », « Keine LN-Dateien », « Wartet auf den Leistungsnachweis des Sakra ». La dérivation partait bien au chargement, la porte ne refusait rien. CE QUI CHANGE : une précondition manquante s'écrit dans le document (« LNW-Typ des Kunden bestätigen », « Auftraggeber », « Sakra ») et ne bloque plus ; gabarit par le nom du Kunde (InfraGO, FWD, FSG, Fahrwegdienste = FWD), sinon FWD par défaut (seul gabarit dont l'Auftraggeber est un champ libre, 449) ; la Checkliste naît sans A-Nummer avec son manque ; la dérivation tourne pour toute session Disposition dès le chargement ; nouveau src/lib/dokument/abgeleitet.js, lu par la liste, les Boxen, le Postfach et la Checkliste : la carte du Kasten dit « Leistungsnachweis abgeleitet · Version n · Zur Unterschrift · Dokument öffnen », les trois gestes de l'upload ne restent que sans document, l'onglet Dateien liste les pièces dérivées ; sept phrases en cinq langues ; rien n'est libéré ni envoyé (507). Compteurs sur la copie de la KW 42 : avant 35 OHNE LN sur 35 ; après 0, 35 Schichten « abgeleitet », 10 LN et 10 Checklisten nés dont 2 avec Pflichtangabe ouverte, rejoué sans doublon ; « Komplett (LN & RE) » reste 0/35 parce que la Rechnung manque, dit tel quel. Preuve navigateur sur la démo : Dispo 1 280 x 900, dix cartes « abgeleitet », console uebersprungen vide ; Sakra 390 x 844, Zur Unterschrift, lecteur, pad, « 1 / 2 signé ». Bancs : 119 fichiers, 1 949 verts, banc neuf wortlaut-516 (14), 507 adapté ; eslint zéro. Reste dit : les Ausfallschichten sans ligne LN n'ont pas de sid et restent comptées « ohne LN » (quatre dans la démo), à trancher ; le Dossier LN (LnDossier) n'est pas rebranché ; le clic « Dokument öffnen » par Phase C non vérifié au clic. Chaîne 15.]
+
+« cegenre de longueur n a rien a voir dans l app..je t ai dit que tout les boxe , les tableaux comme ca dans l app doivent avoir une longueur standart selon leur info...quand c est assez long il doit avoir un systeme de scrolling » (08.10.2026, Wilfrid, CEO, dans la fenêtre du Wochenplan, avec une capture de l'Übersicht du Qualitätsmanager : la colonne « Einsatzbereitschaft » déroule treize cartes et sort de l'écran par le bas)
+
+« meme  ici ...une longueur normal et le systee de scrolling » (08.10.2026, Wilfrid, CEO, juste après, avec une seconde capture du même écran : la file d'attente « Zeigt die Warteschlange, gehört aber in keinen der sechs Räume » déroule dix-huit lignes « TÜV-Datum eines Fahrzeugs fehlt » et sort de l'écran)
+
+[→ (518) L'ÜBERSICHT DU QUALITÄTSMANAGER ENTRE DANS L'INVENTAIRE DU
+   DÉFILEMENT : SES SIX COLONNES ET SA FILE D'ATTENTE PRENNENT UNE HAUTEUR
+   BORNÉE ET LEUR DÉFILEMENT INTÉRIEUR. Reçu le 08.10.2026, TROISIÈME
+   énoncé de la même loi (442, puis 457 sur l'écran Material, maintenant
+   celui-ci) : « je t'ai dit » dit que la règle est connue et que c'est son
+   APPLICATION qui manque, écran par écran. La règle elle-même ne change
+   pas, et elle existe déjà dans la feuille sous le bloc « UN DEFILEMENT
+   PARTOUT, UNE TAILLE » : une borne en hauteur d'écran, un défilement
+   intérieur, un voile de fin de liste. Ce qui manquait, c'est que
+   `.qmu-liste` n'y figurait pas, alors que ce seul nom porte les trois
+   listes de l'écran (les six Räume, la file d'attente sans phase, et le
+   bandeau des phases en haut).
+   CE QUE LA CLAUSE NE DIT PAS DE FAIRE : raccourcir les données. Treize
+   cartes restent treize cartes ; c'est la BOÎTE qui prend une taille, pas
+   la liste qui perd des lignes. Un écran qui cacherait des faits pour
+   tenir dans sa hauteur serait un inconnu montré comme un fait (450).
+   LA LEÇON DE MÉTHODE, pour les prochains écrans : une loi posée une fois
+   ne s'applique pas toute seule aux écrans nés après elle. L'inventaire du
+   défilement est une LISTE NOMMÉE dans la feuille ; tout écran qui ajoute
+   une liste doit s'y inscrire, et c'est ce qu'un banc devrait vérifier au
+   lieu d'attendre une capture de Wilfrid.]
+
+« un mitarbeiter peut avoir plusieurs fonctions a la fois...update cela dans le zuordnung » puis « Et on peut rechanger ou modifier a tt moment » (08.10.2026, Wilfrid, CEO, dans la fenêtre du Wochenplan)
+
+[→ (519) UN MITARBEITER PORTE PLUSIEURS FONCTIONS À LA FOIS, ET SA ZUORDNUNG
+   SE MODIFIE À TOUT MOMENT, FONCTION PAR FONCTION. Reçu le 08.10.2026.
+   RELEVÉ AVANT DE CORRIGER, parce que la moitié existait déjà et qu'il ne
+   fallait pas la refaire :
+   ① LE MODÈLE EST DÉJÀ MULTIPLE. `funktionen` est un TABLEAU dans la fiche ;
+     la porte `funktionenBestaetigen({maId, codes})` prend une LISTE ; les
+     pastilles de l'écran les montrent toutes. Rien à changer là.
+   ② ON PEUT DÉJÀ EN AJOUTER. Le choix à la main (clause 393) écrit
+     `[...bestaetigt, code]` : il AJOUTE, il ne remplace pas, et le catalogue
+     n'offre que ce que la personne n'a pas déjà.
+   ③ CE QUI MANQUAIT, ET C'EST LA SECONDE PHRASE DE WILFRID : on ne pouvait
+     pas MODIFIER. Le seul chemin de retour de l'écran envoyait
+     `codes: null`, c'est à dire « retire TOUT » : un homme à trois fonctions
+     dont une seule est fausse devait les perdre toutes les trois et être
+     reclassé de zéro. « rechanger ou modifier » veut dire retirer CELLE qui
+     est fausse et garder les autres.
+   ④ LA PORTE SAVAIT DÉJÀ LE FAIRE, et elle le disait dans son propre
+     commentaire : « `codes: null` = TOUT reprendre ; une liste = ces
+     codes-là seulement. La nuance compte : corriger une seule ligne fausse
+     ne doit pas effacer les trois autres. » C'est l'ÉCRAN qui n'a jamais
+     demandé le retrait partiel.
+   CE QUI NE CHANGE PAS : un retrait exige toujours son MOTIF (une
+   qualification retirée sort un homme de ses Schichten) ; la pastille reste
+   une pastille et ne devient pas un bouton (charte 4B point 6, un état ne
+   se lit pas dans un bouton) ; le Verlauf garde le avant et le après ; la
+   cloche part à l'intéressé.
+   NE PAS CONFONDRE AVEC LA ZWEITFUNKTION (clause du 17.09) : celle-ci est
+   la paire portée par UNE CELLULE du plan, un jour donné, et la première
+   seule compte pour le Lohn. La Zuordnung, elle, dit ce que l'homme SAIT
+   faire. Les deux sont multiples et ne se mélangent pas.
+   RESTE NOMMÉ, NON FAIT : dans la Verwaltung, les fonctions d'une fiche
+   s'éditent en TEXTE LIBRE séparé par des virgules (`fnText.split(",")`),
+   sans catalogue ni garde visible. C'est multiple, donc conforme à la
+   demande, mais ce n'est pas la même qualité de saisie que la Zuordnung.
+   Décision à prendre, pas tranchée ici.]
+
+« corrige egalement ceci » (08.10.2026, Wilfrid, CEO, avec une capture du System-Health : « 🟠 2 Benachrichtigung(en) erreichen niemanden · TECHNISCH REPARIERBAR · → entfernen », puis la même dépliée sur les deux identifiants nx-1790956845992-zvnahv et nx-1791283054049-aju52d) puis « corrige » (avec une seconde capture : « 🟠 2 Schlüssel außerhalb des Schemas · → prüfen und umbenennen · josan:navigation · josan:tutorial:angeboten »)
+
+[→ (520) LA LISTE DES PRÉFIXES RATTRAPE LE CODE, ET « RÉPARER » DEVIENT UN
+   GESTE. Reçu le 08.10.2026, deux constats de l'écran System-Health.
+   ① LES CLÉS HORS SCHÉMA, QUATRIÈME RÉCIDIVE (08.08, 13.09, 24.09, puis
+     celle-ci), ALORS QU'UN BANC EXISTAIT DEPUIS LE 13.09 POUR L'EMPÊCHER.
+     Il cherchait « localStorage.setItem( », c'est à dire un NOM ; les deux
+     modules en cause reçoivent leur magasin en PARAMÈTRE et écrivent
+     « speicher.setItem(…) ». Le banc surveillait le nom du magasin, pas le
+     GESTE de ranger. Mesure après correction du regard : 38 rangements lui
+     échappaient sous quatre noms injectés, et QUINZE clés vivaient hors
+     schéma ; l'écran n'en montrait que deux parce qu'il ne juge que les
+     clés présentes sur CET appareil. Treize entrent dans la liste ; les
+     deux dernières portent le préfixe « josan_ » de l'ancien format et
+     appartiennent au contrôle des migrations, pas à celui-ci.
+   ② « TECHNISCH REPARIERBAR · → entfernen » N'ÉTAIT QU'UN MOT. L'écran
+     classait le constat comme réparable, nommait le geste, et n'offrait
+     aucun moyen de le faire ; le plan de réparation calculait même depuis
+     toujours la liste de ce qui se répare tout de suite, et seul son TEXTE
+     s'affichait. Un plan qu'on montre et qu'on n'exécute pas est une
+     promesse. Un bouton « Jetzt reparieren » apparaît maintenant, mais
+     SEULEMENT là où une porte existe : la classe « technique » dit la
+     NATURE du constat, pas qu'un geste existe, et promettre un bouton aux
+     autres referait la faute qu'on corrige. La réparation passe par la
+     porte que les sentinelles emploient déjà, demande son oui avant, et
+     dit combien.
+   LA LEÇON QUI VAUT POUR LES PROCHAINS GARDES : un garde qui surveille un
+   NOM se contourne sans le vouloir, par une bonne pratique. Celui-ci est
+   tombé parce qu'injecter son magasin rend un module testable. On surveille
+   le GESTE, jamais le nom de celui qui le fait.]
+
+[Coordination, 08.10.2026 vers 19 h 20. Incident des cinq comptes de test clos, sur l ordre de Wilfrid donné à la fenêtre du test d entreprise (« oui retire les 5 comptes ») : lecture seule d abord (aucune clé étrangère, aucune session, aucune ligne au journal ; seulement cinq auth.users, cinq identités, cinq profiles), sauvegarde des quinze lignes, retrait en une transaction gardée (exactement cinq profils role disposition et cinq comptes p-rolle-*@josan-test.invalid créés entre 16:15 et 16:16 UTC jamais connectés, sinon tout annulé), relecture : zéro compte p-*@josan-test.invalid en production ; rien d autre touché. L outil rollen-konten.mjs exige désormais --staging ou --prod et --help ne fait rien (778e85e60).]
+
+
+« On doit pouvoir  zuordnen  plusieurs foncrions a un meme mitarbeiter » (08.10.2026, Wilfrid, CEO, dans la fenêtre du Wochenplan, en redite de la clause 519)
+
+[→ (521) ON ASSIGNE PLUSIEURS FONCTIONS EN UN SEUL GESTE, PAS UNE PAR CLIC.
+   Reçu le 08.10.2026. LA REDITE EST LE RENSEIGNEMENT : la clause 519 avait
+   rendu la Zuordnung multiple et modifiable, et Wilfrid redemande la même
+   chose. Deux causes, et toutes deux vraies.
+   ① CE QUI ÉTAIT FAIT N'ÉTAIT PAS EN LIGNE. La 519 vit sur le socle et part
+     avec la chaîne ; l'app que Wilfrid regarde porte encore l'ancien écran.
+     « Non déployé = inexistant » vaut aussi pour ce qu'on vient de finir :
+     tant que ce n'est pas servi, répondre « c'est fait » est faux de son
+     point de vue, et c'est le sien qui compte.
+   ② ET LA 519 NE RÉPONDAIT QU'À MOITIÉ. L'écran assignait UNE fonction par
+     clic : choisir dans une liste déroulante, valider, recommencer. Trois
+     fonctions demandaient trois gestes. « Pouvoir en assigner plusieurs »
+     veut dire les cocher ensemble et les poser d'un coup. Une liste
+     déroulante ne rend qu'UNE valeur ; elle est remplacée par des cases.
+   UNE SEULE ÉCRITURE POUR TOUTE LA POIGNÉE, et ce n'est pas qu'un
+   raccourci : trois appels auraient fait trois lignes de Verlauf et trois
+   cloches pour UNE décision. La porte prend une liste depuis toujours ; on
+   la lui donne entière.
+   LA LISTE DES CASES ENTRE DANS L'INVENTAIRE DU DÉFILEMENT (442, 457, 510),
+   aux cinq endroits, le jour où elle naît : le catalogue grandit, la boîte
+   non. C'est la leçon de la 510 appliquée tout de suite au lieu d'attendre
+   une capture.
+   ET LA MÊME GARDE DES DEUX CÔTÉS. Le champ des fonctions de la Verwaltung
+   écrit la MÊME donnée en texte libre séparé par des virgules, sans
+   catalogue : « 100 SL » au lieu de « 100 SI » s'enregistrait puis tombait
+   au premier lecteur, et la personne croyait avoir classé un homme. Il
+   refuse désormais, et il NOMME ce qu'il refuse, comme la porte de la
+   Zuordnung le fait depuis toujours : « refuser vaut mieux que d'écrire une
+   liste raccourcie en silence ». C'était le reste nommé de la clause 519.]
+
+[Clauses 512, 513 et 480, exécution. CHAÎNE 14 FAITE : 03be75974 en ligne sur les deux mondes le 08.10.2026 à 20 h 11, paquet index-CbCej41A.js, Version IDs staging 40ecbd14-c4c2-4656-a9b5-35a34d755651 et production 65363493-d4ad-434c-9029-2e04d196fb9c, une seule commande deploy:beide, DEPLOY_EXIT=0, témoin .deploy-zeuge.json. Elle porte la largeur de toutes les listes (512), la signature du Bauüberwacher en trois gestes (513) et le correctif de la charge d'écriture du journal (480 : l'archive par tranches d'un jour). Suite complète sur 29ea16503 de 18 h 29 à 19 h 03 avec six agents du test d'entreprise à côté : 29 780 verts, 18 rouges dans six fichiers de la famille sauvegarde, restauration, Werksreset et liste des préfixes, qui lisaient l'ancienne forme de l'archive ; corrigés par l'agent (03be75974), rejoués seuls. Vérifié par la coordination à 20 h 13 : josan-cockpit.de et le staging servent index-CbCej41A.js. Rapport détaillé de l'agent à suivre. En ligne depuis la chaîne 6 : 7 bis, 8, 8 bis, 9, 10, 11, 12, 13, 14. Chaîne 15 lancée à 20 h 16 sur 7f9900394 avec 516, 519, 520, 521 et l3-gate-2.]
+
+[Clauses 480, 512 et 513, exécution. CHAÎNE 14, rapport détaillé de l'agent, reçu à 20 h 20. POINT GRAVE TROUVÉ ET CORRIGÉ (955a42335) : la porte window.storage.getPraefix de src/supabase.js refusait tout préfixe portant un « _ », or la seule famille qu'elle lit s'appelle state:eventlog_archiv_tag_ ; sans la correction, la production aurait refusé la sauvegarde, la sortie d'usine et l'effacement des protocoles, et le Verlauf aurait perdu tout ce qui s'archive après le déploiement ; les bancs ne le voyaient pas parce que leurs doublures de window.storage n'ont pas cette garde (banc neuf kette14-getpraefix-nimmt-den-unterstrich qui joue le vrai corps de la méthode ; « % » et « * » restent refusés, la réponse du serveur est ramenée à la famille exacte par startsWith). Même commit : le compteur state:eventlog_archiv_stand entre dans ZUSATZ_BACKUP_KEYS (une restauration remettait les tranches avec le compteur d'une autre archive) ; la démo globale photographie les tranches de jour et les vide de son espace (garde R25). Suite sur 29ea16503 : SUITE_EXIT=1, 6 fichiers et 18 tests rouges, 2 073 fichiers verts en 1 834 s ; rejeu des rouges et voisins, 571 fichiers, tous verts ; lint 41 fichiers, zéro ; le Gate Sweep n'a pas rougi, les deux portes intactes. Fusion fd5c2eef8 sur le socle, un conflit dans praefixliste, les deux motifs gardés ; l'arbre fusionné n'a pas été rejoué. Sondes à 20 h 16 : les deux mondes servent index-CbCej41A.js, sw.js au même md5 (b3766087db0552da04bcfde3a79a0bd8), 74 marques présentes, sorties identiques, 239 morceaux, 0 illisible ; 513, 512 et la chaîne eventlog_archiv_tag_ présentes ; porte du staging à 375 et 1 280 px sans select ni débordement. MESURES 480, n_tup_upd de app_state : production 6 360 à 16:29Z, 6 427 à 18:09Z avant le déploiement, 6 438 à 18:27Z quinze minutes après (0,67 puis 0,62 mise à jour par minute, taux qui dépend de l'activité, ne départage pas encore) ; staging 5 133, 5 133, 5 174. Preuve que la porte corrigée marche : en production, le compteur state:eventlog_archiv_stand vaut 4 465, semé à 18:26:18Z par la lecture par préfixe, et la tranche state:eventlog_archiv_tag_2026-10-07 existe ; au staging le compteur est horodaté 2026-11-30, horloge du LAUF 3. Témoins réécrits par la suite sauvegardés dans scratchpad/temoins-kette14 puis défaits. À dire à la fenêtre du LAUF 3, fait : la porte par préfixe ne marchait sur aucun monde avant 03be75974.]
+
+[Clauses 416 et 419, question de Wilfrid à 20 h 25 : « je t ai donner mes anforderung pour le kraffstoß profil as tu programmer? ». Réponse : oui, programmé dans la nuit (3539a5f9d, 08.10.2026 à 0 h 55, lots A à E : estimation par trajets du plan fois le véhicule attribué sinon la moyenne de la flotte, Schicht du jour proposée que le Mitarbeiter confirme, liste fermée des motifs plus Sonstiges avec un mot, seuil réglable à 20 % avec alerte du Leitstand et ligne du Prüfassistent, table par semaine du Leitstand et ligne du Mitarbeiter ; 22 fichiers, verbrauchSchaetzung.js, VerbrauchWoche.jsx, VerbrauchMeineWoche.jsx, six langues), en ligne sur les deux mondes depuis la chaîne 7 bis (7 h 31), raffiné par H2 (f99d4b17d, 48e9e714c, b10218a1c).]
+
+[Clauses 516, 519, 520 et 521, exécution. CHAÎNE 15 FAITE : 01d8ee6f1 en ligne sur les deux mondes le 08.10.2026 à 20 h 59, paquet index-CNNutkp9.js, Version IDs staging 48925213-5b87-41f5-a0d5-2ee799e223a1 et production b74c34fe-ec39-485b-a5ed-eb93687e45c8, une seule commande deploy:beide, DEPLOY_EXIT=0, témoin .deploy-zeuge.json (18:58:51Z). Elle porte le Leistungsnachweis dérivé des vraies données (516), les trois lots de la fenêtre QM (519 à 521 : liste de fonctions multiple, croix nommée, réparation), la porte l3-gate-2 et le compte QM. Suite complète sur 7f9900394 de 20 h 15 à 20 h 48 : 2 084 fichiers, 29 813 verts, 9 rouges dans quatre fichiers (window.confirm restant dans DiagnoseView, six clés i18n dont « zurückgezogen », titre muet du banc n163, FunktionsListe hors tt(), lnwTypAusName qui rendait FWD pour « FSG GmbH (Fahrwegdienste) », épinglage S37 et S02 de naviZu), corrigés par l'agent dans le code (a9a111173) et dans les bancs (01d8ee6f1). Vérifié par la coordination à 21 h 02 : josan-cockpit.de sert index-CNNutkp9.js ; la fenêtre QM a lu le même paquet sur le staging et y a trouvé ses trois marques (fnl-wahlliste, fnl-chip-weg, qmu-liste). Créneau de navigateur accordé à la fenêtre QM de 21 h 04 à 21 h 14, lecture seule sur la production, un seul Chrome. En ligne depuis la chaîne 6 : 7 bis, 8, 8 bis, 9, 10, 11, 12, 13, 14, 15. Rapport détaillé de l'agent à suivre. Chaîne 16 : 792e28afd (deux marqueurs « ======= » du 01.10 retirés de styles.js, ancres assistent.block et assistent.rueckfrage), b1471560c (scripts du LAUF 3), le lot H4 de la Seitenabdeckung et l'intégration LAUF 3 f14f20a73 quand ils seront posés.]
+
+[Clauses 516, 519 à 521, exécution. CHAÎNE 15, rapport détaillé de l'agent, reçu à 21 h 08. Suite sur 7f9900394 de 20 h 13 à 20 h 48, maxWorkers 2, 1 964 s, 29 826 tests, 9 rouges dans quatre fichiers, aucun assoupli. Corrections dans le code (a9a111173) : ① la règle « Fahrwegdienste donne FWD » du 516 dans src/lib/kunden.js se lisait avant le sigle FSG, donc « FSG GmbH (Fahrwegdienste) » sortait sur le gabarit FWD, au nom d'une autre société (257) ; elle passe après FSG, le sigle écrit gagne ; ② la réparation des cloches sans destinataire du 520 (DiagnoseView) demandait son accord par window.confirm, elle passe par frage(), la boîte de la maison, en danger, avec le nombre d'entrées (n124) ; ③ ses cinq phrases n'avaient aucune traduction, posées en fr, en, tr, pl, ro ; la croix « × » du 521 dans FunktionsListe passait hors tt(). Bancs adaptés (01d8ee6f1) : S37 et S02 épinglaient la ligne du filtre de _a9-navi.mjs, le LAUF 3 (fde022a2e) y a ajouté une branche pendant la suite ; la tête a bougé une fois après la suite par cette avance rapide, qui ne touche aucun fichier de src. Rejeu : 57 fichiers et 961 tests autour des rouges, 50 fichiers et 997 tests qui lisent les sondes d'écran, tous verts ; lint zéro. Sondes à 21 h 04 : les deux mondes servent index-CNNutkp9.js, sw.js au md5 e265dac02c1269e76166d84ba125c5e3 identique à dist, 84 marques présentes sur chaque monde, 239 morceaux, 0 illisible ; 516 (ln.kasten.abgeleitet, ln.kasten.abgeleitet-oeffnen, ln.dateien.abgeleitet, « abgeleitete Leistungsnachweise »), 521 (« Diese Funktionen in die Personalakte übernehmen », « Zuerst mindestens eine Funktion wählen. »), gate-2 (ohne_grund dans App et postfachAdapter), « Réparer maintenant » servi, plus aucun window.confirm dans le morceau de la réparation ; porte du staging à 375 et 1 280 px sans select ni débordement. Témoins défaits, arbre propre sur 01d8ee6f1. RESTE : la réparation 520 n'est vérifiée que par les bancs et dans le paquet, à tester à l'écran avec une vraie cloche sans destinataire (fenêtre QM) ; WORTLAUT-ABDECKUNG liste quatre règles sans preuve, 508, 509 (film, hors app par 491), 517 (lot H4 en cours) et 520 (fenêtre QM), à documenter par leurs fenêtres.]

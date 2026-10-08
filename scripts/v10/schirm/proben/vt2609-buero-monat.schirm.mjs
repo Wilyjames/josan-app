@@ -40,23 +40,65 @@ export const probe = {
     o.ok(ouvert, "l'onglet « Büro » du Lohn (automatisch) s'ouvre");
     if (!ouvert) return;
     await o.attendre(1200);
-    const bk = await page.evaluate(() => !!document.querySelector('[data-anker="bk"]'));
-    o.ok(bk, "le Büro-Kalender (bk) est rendu");
-    if (!bk) return;
+    // 08.10.2026 — PREMIÈRE LECTURE À L'ÉCRAN (paquet CbCej41A). Le Büro-Kalender
+    // n'est monté que sous l'onglet « Monatskalender » (BueroTab.jsx,
+    // `erfassungsArt === "kalender"`), pour un mois NON clos ; et le choix de
+    // l'homme est la feuille de la maison (JosanWahl, clause 459), plus une
+    // liste native. On choisit donc, pour chaque mois de l'oracle : le mois
+    // (le champ <input type=month> de l'onglet), l'onglet du calendrier, puis
+    // l'homme par sa feuille.
+    const monatSetzen = (m) => page.evaluate((mm) => {
+      const inp = [...document.querySelectorAll('input[type="month"]')].find((x) => x.closest(".sec, section, div"));
+      if (!inp) return false;
+      const set = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, "value").set;
+      set.call(inp, mm);
+      inp.dispatchEvent(new Event("input", { bubbles: true }));
+      inp.dispatchEvent(new Event("change", { bubbles: true }));
+      return true;
+    }, m);
+    const kalenderOeffnen = () => page.evaluate(() => {
+      const t = document.querySelector('[data-anker="buero-erfassung-kalender"]');
+      if (t && t.getAttribute("aria-selected") !== "true") t.click();
+      return !!t;
+    });
+    const mannWaehlen = async (n) => {
+      const auf = await page.evaluate(() => {
+        const w = document.querySelector('[data-anker="bk-mitarbeiter"]');
+        const k = w && (w.matches("button") ? w : w.querySelector("button.jw-knopf, button"));
+        if (!k) return false;
+        k.click();
+        return true;
+      });
+      if (!auf) return false;
+      for (let t = 0; t < 10; t++) {
+        await o.attendre(300);
+        const r = await page.evaluate((nn) => {
+          const blatt = document.querySelector('[data-anker="bk-mitarbeiter.blatt"]');
+          if (!blatt) return null;
+          const op = [...blatt.querySelectorAll('[role="option"]')].find((x) => (x.innerText || "").includes(nn));
+          if (!op) { document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true })); return false; }
+          op.click();
+          return true;
+        }, n);
+        if (r !== null) return r;
+      }
+      return false;
+    };
+    let bkJeVu = false;
     for (const [monat, parMann] of Object.entries(ORAKEL.bueroMonat)) {
       if (monat === "_") continue;
+      o.ok(await monatSetzen(monat), `le mois ${monat} se choisit dans l'onglet Büro`);
+      await o.attendre(900);
+      const tab = await kalenderOeffnen();
+      await o.attendre(900);
+      const bk = await page.evaluate(() => !!document.querySelector('[data-anker="bk"]'));
+      const geschlossen = await page.evaluate(() => !document.querySelector('[data-anker="buero-kalender-karte"]') && /geschlossen/i.test(document.body.innerText || ""));
+      o.mesure(`bk_${monat}_rendu`, { tab, bk, geschlossen });
+      if (!bk) continue;
+      bkJeVu = true;
       for (const [maId, ligne] of Object.entries(parMann)) {
         const nom = NAME[maId]; if (!nom) continue;
-        const choisi = await page.evaluate((n) => {
-          const sel = document.querySelector('[data-anker="bk-mitarbeiter"]');
-          if (!sel) return false;
-          const op = [...sel.options].find((x) => x.textContent.includes(n));
-          if (!op) return false;
-          const set = Object.getOwnPropertyDescriptor(window.HTMLSelectElement.prototype, "value").set;
-          set.call(sel, op.value);
-          sel.dispatchEvent(new Event("change", { bubbles: true }));
-          return true;
-        }, nom);
+        const choisi = await mannWaehlen(nom);
         if (!choisi) continue; // homme non listé comme Büro-Mitarbeiter : rien à y mesurer.
         await o.attendre(600);
         const lu = await lireBilan(page);
@@ -74,5 +116,6 @@ export const probe = {
         }
       }
     }
+    o.ok(bkJeVu, "le Büro-Kalender (bk) est rendu pour au moins un mois de l'oracle (sous l'onglet Monatskalender, mois non clos)");
   },
 };

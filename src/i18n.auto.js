@@ -1,6 +1,23 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    // 08.10.2026 - chaine 15 : la reparation des cloches sans destinataire (520), traduite
+    "zurückgezogen": "retirées",
+    "Nichts zurückgezogen — nichts wurde geschrieben.": "Rien retiré : rien n'a été écrit.",
+    "Diese Benachrichtigungen zurückziehen — sie erreichen niemanden": "Retirer ces notifications : elles n'atteignent personne",
+    "Diese Benachrichtigungen erreichen niemanden. Zurückziehen?": "Ces notifications n'atteignent personne. Les retirer ?",
+    "läuft …": "en cours …",
+    "Jetzt reparieren": "Réparer maintenant",
+    // 08.10.2026 - Wortlaut 516 : le Leistungsnachweis nait du plan sur les vraies donnees, ce qui manque s ecrit dedans
+    "Leistungsnachweis abgeleitet": "Justificatif de prestation dérivé",
+    "Dokument öffnen": "Ouvrir le document",
+    "LNW-Typ des Kunden bestätigen": "Confirmer le type de LN du client",
+    "Für diesen Kunden ist in den Stammdaten kein LNW-Typ geregelt. Der Nachweis wurde auf dem Standard-Vordruck angelegt; der Typ ist beim Kunden zu bestätigen.": "Aucun type de LN n'est réglé pour ce client dans les données de base. Le justificatif a été créé sur le formulaire standard ; le type est à confirmer chez le client.",
+    "Im Wochenplan trägt diese Baustelle keinen Kunden.": "Dans le planning hebdomadaire, ce chantier ne porte aucun client.",
+    "Auf keiner Schicht dieser Baustelle ist eine Sakra geplant. Der Nachweis geht an das ganze Team, bis eine Sakra eingetragen ist.": "Aucune Sakra n'est planifiée sur les postes de ce chantier. Le justificatif va à toute l'équipe jusqu'à ce qu'une Sakra soit inscrite.",
+    "Unterschrieben": "Signé",
+    "Aus dem Wochenplan abgeleitete Leistungsnachweise": "Justificatifs de prestation dérivés du planning hebdomadaire",
+    "Noch kein Leistungsnachweis aus dem Wochenplan abgeleitet.": "Aucun justificatif de prestation n'a encore été dérivé du planning hebdomadaire.",
     // 08.10.2026 - Wortlaut 514 : les heures du plan avertissent, elles ne bloquent plus
     "Zeile trägt noch Planzeiten.": "ligne porte encore des heures du plan.",
     "Zeilen tragen noch Planzeiten.": "lignes portent encore des heures du plan.",
@@ -4438,6 +4455,11 @@ export default {
     "Ihre Personalakte gibt es nicht mehr. Was hier steht, stammt allein aus dem Plan.": "Leur dossier du personnel n'existe plus. Ce qui est écrit ici vient du seul plan.",
     "Funktionen fehlen": "Les fonctions manquent",
     "Keine dieser Funktionen steht im Katalog": "Aucune de ces fonctions ne figure au catalogue",
+    "Zuerst mindestens eine Funktion wählen.": "Choisir d'abord au moins une fonction.",
+    "Diese Funktionen in die Personalakte übernehmen": "Reprendre ces fonctions dans le dossier du personnel",
+    "Diese Person trägt bereits jede Funktion des Katalogs.": "Cette personne porte déjà toutes les fonctions du catalogue.",
+    "Von Hand zugeordnet (mehrere)": "Attribuées à la main (plusieurs)",
+    "Diese Funktion zurücknehmen": "Retirer cette fonction",
     "Diese Personalakte gibt es nicht mehr": "Ce dossier du personnel n'existe plus",
   // 30.09.2026 — WORTLAUT 249 : aucune saisie ne refuse lettre par lettre.
   // Le champ qui attend (GeduldigesFeld) dit QUAND il jugera, pour que
@@ -13483,6 +13505,23 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Justificatifs qui expirent avant une vacation planifiée",
   },
   "en": {
+    // 08.10.2026 - chaine 15 : la reparation des cloches sans destinataire (520), traduite
+    "zurückgezogen": "withdrawn",
+    "Nichts zurückgezogen — nichts wurde geschrieben.": "Nothing withdrawn: nothing was written.",
+    "Diese Benachrichtigungen zurückziehen — sie erreichen niemanden": "Withdraw these notifications: they reach no one",
+    "Diese Benachrichtigungen erreichen niemanden. Zurückziehen?": "These notifications reach no one. Withdraw them?",
+    "läuft …": "running …",
+    "Jetzt reparieren": "Repair now",
+    // 08.10.2026 - Wortlaut 516 : le Leistungsnachweis nait du plan sur les vraies donnees, ce qui manque s ecrit dedans
+    "Leistungsnachweis abgeleitet": "Performance record derived",
+    "Dokument öffnen": "Open document",
+    "LNW-Typ des Kunden bestätigen": "Confirm the customer's LN type",
+    "Für diesen Kunden ist in den Stammdaten kein LNW-Typ geregelt. Der Nachweis wurde auf dem Standard-Vordruck angelegt; der Typ ist beim Kunden zu bestätigen.": "No LN type is set for this customer in the master data. The record was created on the standard form; the type must be confirmed for the customer.",
+    "Im Wochenplan trägt diese Baustelle keinen Kunden.": "In the weekly plan this site has no customer.",
+    "Auf keiner Schicht dieser Baustelle ist eine Sakra geplant. Der Nachweis geht an das ganze Team, bis eine Sakra eingetragen ist.": "No Sakra is planned on any shift of this site. The record goes to the whole team until a Sakra is entered.",
+    "Unterschrieben": "Signed",
+    "Aus dem Wochenplan abgeleitete Leistungsnachweise": "Performance records derived from the weekly plan",
+    "Noch kein Leistungsnachweis aus dem Wochenplan abgeleitet.": "No performance record has been derived from the weekly plan yet.",
     // 08.10.2026 - Wortlaut 514 : les heures du plan avertissent, elles ne bloquent plus
     "Zeile trägt noch Planzeiten.": "line still carries planned times.",
     "Zeilen tragen noch Planzeiten.": "lines still carry planned times.",
@@ -17917,6 +17956,11 @@ export default {
     "Ihre Personalakte gibt es nicht mehr. Was hier steht, stammt allein aus dem Plan.": "Their personnel file no longer exists. What is shown here comes from the plan alone.",
     "Funktionen fehlen": "Functions are missing",
     "Keine dieser Funktionen steht im Katalog": "None of these functions is in the catalogue",
+    "Zuerst mindestens eine Funktion wählen.": "Choose at least one function first.",
+    "Diese Funktionen in die Personalakte übernehmen": "Take these functions into the personnel file",
+    "Diese Person trägt bereits jede Funktion des Katalogs.": "This person already holds every function in the catalogue.",
+    "Von Hand zugeordnet (mehrere)": "Assigned by hand (several)",
+    "Diese Funktion zurücknehmen": "Withdraw this function",
     "Diese Personalakte gibt es nicht mehr": "This personnel file no longer exists",
   // 30.09.2026 — Wortlaut 249 (voir le bloc « fr »).
     "Wird geprüft, wenn das Feld verlassen wird": "Checked when you leave the field",
@@ -26944,6 +26988,23 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Certificates expiring before a planned shift",
   },
   "tr": {
+    // 08.10.2026 - chaine 15 : la reparation des cloches sans destinataire (520), traduite
+    "zurückgezogen": "geri çekildi",
+    "Nichts zurückgezogen — nichts wurde geschrieben.": "Hiçbir şey geri çekilmedi: hiçbir şey yazılmadı.",
+    "Diese Benachrichtigungen zurückziehen — sie erreichen niemanden": "Bu bildirimleri geri çek: kimseye ulaşmıyorlar",
+    "Diese Benachrichtigungen erreichen niemanden. Zurückziehen?": "Bu bildirimler kimseye ulaşmıyor. Geri çekilsin mi?",
+    "läuft …": "çalışıyor …",
+    "Jetzt reparieren": "Şimdi onar",
+    // 08.10.2026 - Wortlaut 516 : le Leistungsnachweis nait du plan sur les vraies donnees, ce qui manque s ecrit dedans
+    "Leistungsnachweis abgeleitet": "Hizmet belgesi türetildi",
+    "Dokument öffnen": "Belgeyi aç",
+    "LNW-Typ des Kunden bestätigen": "Müşterinin LN türünü onayla",
+    "Für diesen Kunden ist in den Stammdaten kein LNW-Typ geregelt. Der Nachweis wurde auf dem Standard-Vordruck angelegt; der Typ ist beim Kunden zu bestätigen.": "Bu müşteri için ana verilerde LN türü belirlenmemiş. Belge standart formda oluşturuldu; tür müşteride onaylanmalı.",
+    "Im Wochenplan trägt diese Baustelle keinen Kunden.": "Haftalık planda bu şantiyenin müşterisi yok.",
+    "Auf keiner Schicht dieser Baustelle ist eine Sakra geplant. Der Nachweis geht an das ganze Team, bis eine Sakra eingetragen ist.": "Bu şantiyenin hiçbir vardiyasında Sakra planlanmamış. Bir Sakra girilene kadar belge tüm ekibe gider.",
+    "Unterschrieben": "İmzalandı",
+    "Aus dem Wochenplan abgeleitete Leistungsnachweise": "Haftalık plandan türetilen hizmet belgeleri",
+    "Noch kein Leistungsnachweis aus dem Wochenplan abgeleitet.": "Haftalık plandan henüz hizmet belgesi türetilmedi.",
     // 08.10.2026 - Wortlaut 514 : les heures du plan avertissent, elles ne bloquent plus
     "Zeile trägt noch Planzeiten.": "satır hâlâ plan saatleri taşıyor.",
     "Zeilen tragen noch Planzeiten.": "satır hâlâ plan saatleri taşıyor.",
@@ -31377,6 +31438,11 @@ export default {
     "Ihre Personalakte gibt es nicht mehr. Was hier steht, stammt allein aus dem Plan.": "Personel dosyaları artık yok. Burada yazan yalnızca plandan geliyor.",
     "Funktionen fehlen": "Fonksiyonlar eksik",
     "Keine dieser Funktionen steht im Katalog": "Bu fonksiyonların hiçbiri katalogda yok",
+    "Zuerst mindestens eine Funktion wählen.": "Önce en az bir fonksiyon seçin.",
+    "Diese Funktionen in die Personalakte übernehmen": "Bu fonksiyonları personel dosyasına aktar",
+    "Diese Person trägt bereits jede Funktion des Katalogs.": "Bu kişi katalogdaki her fonksiyona zaten sahip.",
+    "Von Hand zugeordnet (mehrere)": "Elle atandı (birden fazla)",
+    "Diese Funktion zurücknehmen": "Bu fonksiyonu geri al",
     "Diese Personalakte gibt es nicht mehr": "Bu personel dosyası artık yok",
   // 30.09.2026 — Wortlaut 249 (voir le bloc « fr »).
     "Wird geprüft, wenn das Feld verlassen wird": "Alandan çıkınca denetlenir",
@@ -40405,6 +40471,23 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Planlanan bir vardiyadan önce süresi dolan belgeler",
   },
   "pl": {
+    // 08.10.2026 - chaine 15 : la reparation des cloches sans destinataire (520), traduite
+    "zurückgezogen": "wycofano",
+    "Nichts zurückgezogen — nichts wurde geschrieben.": "Nic nie wycofano: nic nie zostało zapisane.",
+    "Diese Benachrichtigungen zurückziehen — sie erreichen niemanden": "Wycofaj te powiadomienia: nie docierają do nikogo",
+    "Diese Benachrichtigungen erreichen niemanden. Zurückziehen?": "Te powiadomienia nie docierają do nikogo. Wycofać?",
+    "läuft …": "w toku …",
+    "Jetzt reparieren": "Napraw teraz",
+    // 08.10.2026 - Wortlaut 516 : le Leistungsnachweis nait du plan sur les vraies donnees, ce qui manque s ecrit dedans
+    "Leistungsnachweis abgeleitet": "Dowód wykonania wyprowadzony",
+    "Dokument öffnen": "Otwórz dokument",
+    "LNW-Typ des Kunden bestätigen": "Potwierdź typ LN klienta",
+    "Für diesen Kunden ist in den Stammdaten kein LNW-Typ geregelt. Der Nachweis wurde auf dem Standard-Vordruck angelegt; der Typ ist beim Kunden zu bestätigen.": "Dla tego klienta w danych podstawowych nie ustalono typu LN. Dokument utworzono na formularzu standardowym; typ należy potwierdzić u klienta.",
+    "Im Wochenplan trägt diese Baustelle keinen Kunden.": "W planie tygodniowym ta budowa nie ma klienta.",
+    "Auf keiner Schicht dieser Baustelle ist eine Sakra geplant. Der Nachweis geht an das ganze Team, bis eine Sakra eingetragen ist.": "Na żadnej zmianie tej budowy nie zaplanowano Sakry. Dokument trafia do całego zespołu, dopóki nie zostanie wpisana Sakra.",
+    "Unterschrieben": "Podpisano",
+    "Aus dem Wochenplan abgeleitete Leistungsnachweise": "Dowody wykonania wyprowadzone z planu tygodniowego",
+    "Noch kein Leistungsnachweis aus dem Wochenplan abgeleitet.": "Z planu tygodniowego nie wyprowadzono jeszcze żadnego dowodu wykonania.",
     // 08.10.2026 - Wortlaut 514 : les heures du plan avertissent, elles ne bloquent plus
     "Zeile trägt noch Planzeiten.": "wiersz nadal zawiera godziny z planu.",
     "Zeilen tragen noch Planzeiten.": "wierszy nadal zawiera godziny z planu.",
@@ -44838,6 +44921,11 @@ export default {
     "Ihre Personalakte gibt es nicht mehr. Was hier steht, stammt allein aus dem Plan.": "Ich akt osobowych już nie ma. To, co tu widać, pochodzi wyłącznie z planu.",
     "Funktionen fehlen": "Brakuje funkcji",
     "Keine dieser Funktionen steht im Katalog": "Żadna z tych funkcji nie występuje w katalogu",
+    "Zuerst mindestens eine Funktion wählen.": "Najpierw wybierz co najmniej jedną funkcję.",
+    "Diese Funktionen in die Personalakte übernehmen": "Przejmij te funkcje do akt osobowych",
+    "Diese Person trägt bereits jede Funktion des Katalogs.": "Ta osoba ma już każdą funkcję z katalogu.",
+    "Von Hand zugeordnet (mehrere)": "Przypisane ręcznie (kilka)",
+    "Diese Funktion zurücknehmen": "Cofnij tę funkcję",
     "Diese Personalakte gibt es nicht mehr": "Tych akt osobowych już nie ma",
   // 30.09.2026 — Wortlaut 249 (voir le bloc « fr »).
     "Wird geprüft, wenn das Feld verlassen wird": "Sprawdzane po opuszczeniu pola",
@@ -53872,6 +53960,23 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Dokumenty tracące ważność przed zaplanowaną zmianą",
   },
   "ro": {
+    // 08.10.2026 - chaine 15 : la reparation des cloches sans destinataire (520), traduite
+    "zurückgezogen": "retrase",
+    "Nichts zurückgezogen — nichts wurde geschrieben.": "Nimic retras: nu s-a scris nimic.",
+    "Diese Benachrichtigungen zurückziehen — sie erreichen niemanden": "Retrage aceste notificări: nu ajung la nimeni",
+    "Diese Benachrichtigungen erreichen niemanden. Zurückziehen?": "Aceste notificări nu ajung la nimeni. Le retragi?",
+    "läuft …": "în curs …",
+    "Jetzt reparieren": "Repară acum",
+    // 08.10.2026 - Wortlaut 516 : le Leistungsnachweis nait du plan sur les vraies donnees, ce qui manque s ecrit dedans
+    "Leistungsnachweis abgeleitet": "Dovadă de prestație derivată",
+    "Dokument öffnen": "Deschide documentul",
+    "LNW-Typ des Kunden bestätigen": "Confirmă tipul de LN al clientului",
+    "Für diesen Kunden ist in den Stammdaten kein LNW-Typ geregelt. Der Nachweis wurde auf dem Standard-Vordruck angelegt; der Typ ist beim Kunden zu bestätigen.": "Pentru acest client nu este stabilit niciun tip de LN în datele de bază. Documentul a fost creat pe formularul standard; tipul trebuie confirmat la client.",
+    "Im Wochenplan trägt diese Baustelle keinen Kunden.": "În planul săptămânal acest șantier nu are client.",
+    "Auf keiner Schicht dieser Baustelle ist eine Sakra geplant. Der Nachweis geht an das ganze Team, bis eine Sakra eingetragen ist.": "Pe nicio tură a acestui șantier nu este planificată o Sakra. Documentul merge la întreaga echipă până când este înscrisă o Sakra.",
+    "Unterschrieben": "Semnat",
+    "Aus dem Wochenplan abgeleitete Leistungsnachweise": "Dovezi de prestație derivate din planul săptămânal",
+    "Noch kein Leistungsnachweis aus dem Wochenplan abgeleitet.": "Nicio dovadă de prestație nu a fost încă derivată din planul săptămânal.",
     // 08.10.2026 - Wortlaut 514 : les heures du plan avertissent, elles ne bloquent plus
     "Zeile trägt noch Planzeiten.": "rând poartă încă ore din plan.",
     "Zeilen tragen noch Planzeiten.": "rânduri poartă încă ore din plan.",
@@ -58307,6 +58412,11 @@ export default {
     "Ihre Personalakte gibt es nicht mehr. Was hier steht, stammt allein aus dem Plan.": "Dosarul lor de personal nu mai există. Ce apare aici provine doar din plan.",
     "Funktionen fehlen": "Lipsesc funcțiile",
     "Keine dieser Funktionen steht im Katalog": "Niciuna dintre aceste funcții nu se află în catalog",
+    "Zuerst mindestens eine Funktion wählen.": "Alege mai întâi cel puțin o funcție.",
+    "Diese Funktionen in die Personalakte übernehmen": "Preia aceste funcții în dosarul de personal",
+    "Diese Person trägt bereits jede Funktion des Katalogs.": "Această persoană deține deja fiecare funcție din catalog.",
+    "Von Hand zugeordnet (mehrere)": "Atribuite manual (mai multe)",
+    "Diese Funktion zurücknehmen": "Retrage această funcție",
     "Diese Personalakte gibt es nicht mehr": "Acest dosar de personal nu mai există",
   // 30.09.2026 — Wortlaut 249 (voir le bloc « fr »).
     "Wird geprüft, wenn das Feld verlassen wird": "Verificat la ieșirea din câmp",

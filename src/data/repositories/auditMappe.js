@@ -298,8 +298,12 @@ const _roh = {
    *  versions, et n'accepte plus d'écriture jusqu'à ce qu'on la rétablisse.
    *  Sans motif, pas de retrait : un refus exige son motif, un retrait aussi. */
   async zurueckziehen({ id, basis = null, grund = "", von = null, jetzt = null } = {}) {
-    const g = txt(grund);
-    if (!g) return amRefus("ohne_grund");
+    // 08.10.2026 · LAUF 3 (Gate Sweep, motif G1) : la garde existait, sous un
+    // nom d'une lettre que le moteur ne lit pas (« une garde derrière un alias
+    // est invisible »). Même règle, nom qui dit ce qu'il garde.
+    const sauberGrund = txt(grund);
+    if (!sauberGrund) return amRefus("ohne_grund");
+    const g = sauberGrund;
     const r1 = await schreiben({ id, basis, von, jetzt, geste: "zurueckgezogen", auchZurueckgezogen: true },
       (alt, { person, am }) => (alt.zurueckgezogen
         ? amRefus("schon_zurueckgezogen")

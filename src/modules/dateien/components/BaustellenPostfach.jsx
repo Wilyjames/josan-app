@@ -626,7 +626,10 @@ export default function BaustellenPostfach(props) {
     const r = phaseCOeffnen({ schirm, baustelleKey: kasten && kasten.key });
     if (r && r.refus) setPhaseCFehler(tt(r.refus.text));
   };
-  const ln = useMemo(() => (week && kasten ? postfachLn(week, kasten.bi, lnState) : null), [week, kasten, lnState]);
+  // 516 : le volet LN lit aussi les Leistungsnachweise dérivés du plan (507),
+  // sous la clé de cache commune `["dokumente"]`.
+  const dokAbgQ = useQuery({ queryKey: ["dokumente"], queryFn: () => import("../../../lib/dokument/ablage.js").then((m) => m.dokumentAblage.liste()) });
+  const ln = useMemo(() => (week && kasten ? postfachLn(week, kasten.bi, lnState, dokAbgQ.data || null) : null), [week, kasten, lnState, dokAbgQ.data]);
   const kraftstoff = useMemo(() => postfachKraftstoff(fuelreq, kasten, tbZuordnung, sd && +sd.verbrauch), [fuelreq, kasten, tbZuordnung, sd]);
   // Suivi QR : matériel actuellement sorti sur CETTE Baustelle (lien Lager ↔ chantier).
   const matHook = useMaterial();

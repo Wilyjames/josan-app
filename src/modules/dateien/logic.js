@@ -21,6 +21,8 @@
 import { tagGeplant } from "../../lib/tagMarken.js";
 import { clean } from "../../lib/format.js";
 import { herkunftText } from "../../lib/herkunft.js";
+import { abgeleiteteLnIndex, abgeleiteterLn } from "../../lib/dokument/abgeleitet.js";
+import { sidFuer } from "../../lib/schichtId.js";
 import { dayDate } from "../../lib/dates.js";
 import { kraftstoffProBaustelle } from "../kraftstoff/logic.js";
 import { materialPlanStatus, keinMaterialAusgang } from "../material/logic.js";
@@ -186,16 +188,21 @@ export function baustelleAusKey(weeks, key) {
 }
 
 /** Volet LN/RE du dossier : par jour actif { d, dd, ln, re, status } + totaux. */
-export function postfachLn(week, bi, lnState = {}) {
+export function postfachLn(week, bi, lnState = {}, dokumente = null) {
   const b = week && week.blocks && week.blocks[bi];
   if (!b) return { tage: [], ohneLn: 0, ohneRe: 0, komplett: false };
   const isX = (v) => clean(v).toUpperCase() === "X";
+  // 516 : le Leistungsnachweis DÉRIVÉ du plan (507), rangé dans la
+  // Dokumentenablage, compte comme LN du jour, exactement comme chez le
+  // LN-Management (`lib/dokument/abgeleitet.js`, une lecture pour les deux).
+  const abgeleitete = abgeleiteteLnIndex(dokumente);
   const tage = [];
   for (let d = 0; d < 7; d++) {
     const D = (b.days && b.days[d]) || {};
     if (!(tagGeplant(D))) continue;
     const rec = lnState[`${week.tag}|${bi}|${d}`] || null;
-    const lnVor = isX(D.ln) || (rec && (rec.st === "geprueft" || rec.st === "akzeptiert"));
+    const abg = abgeleiteterLn(abgeleitete, sidFuer(D.sid, week.tag, bi, d));
+    const lnVor = isX(D.ln) || (rec && (rec.st === "geprueft" || rec.st === "akzeptiert")) || !!abg;
     tage.push({
       d, dd: dayDate(week.monday, d), uhrzeit: D.uhrzeit || "", anr: D.anr || "",
       // « Le volet LN du dossier réclame un Lieferschein pour un jour ANNULÉ »
@@ -209,7 +216,8 @@ export function postfachLn(week, bi, lnState = {}) {
       // divergence qui avait fait le n°262.
       storniert: tagStorniert(D),
       status: D.status || "", ln: !!lnVor, re: isX(D.re),
-      lnStatus: rec ? rec.st : "", lnDatei: rec ? rec.fileId || null : null, lnName: rec ? rec.fname || "" : "",
+      lnStatus: rec ? rec.st : (abg ? abg.lnStatus : ""), lnDatei: rec ? rec.fileId || null : null, lnName: rec ? rec.fname || "" : "",
+      lnDokument: abg ? abg.dokument : null,
       // Wortlaut 24.07 : « dans tout les zuordnung il doit avoir le nom et la date ».
       lnHerkunft: rec ? herkunftText(rec) : "",
     });

@@ -61,6 +61,9 @@ import { sGet } from "../../../lib/storage.js";
 import { AKTEN_KEY, aktenRegisterAus } from "../../../lib/akte.js";
 import { DOKUMENTATIONEN_KEY } from "../../dokumentation/archiv.js";
 import { projekteRepository } from "../../projekte/repository.js";
+// 516 : la carte du Kasten ouvre le Leistungsnachweis dérivé par la porte
+// Phase C, comme le dossier de la Baustelle.
+import { phaseCOeffnen, PHASEC_SCHIRME } from "../../../lib/phasec.js";
 
 // Mapping statut v2 → classe wchip (couleurs du design system, styles.js).
 const CHIP = { angefordert: "amber", eingereicht: "blue", abgelehnt: "red", akzeptiert: "green" };
@@ -824,6 +827,21 @@ export default function LnManagementView(props) {
             upload..comment est ce qe le systeme peut faire un vorschlag alors
             que le ln n existe pas? » — SANS upload, AUCUN Vorschlag : la box
             attend le LN du Sakra (avec son Zeitraum). */}
+        {/* 516 : le Leistungsnachweis DÉRIVÉ du plan (507) existe pour ce
+            Kasten : la carte le dit, l'ouvre, et les trois gestes de l'ancien
+            modèle (Sakra anschreiben, LN anfordern, LN selbst hochladen) ne
+            restent que là où aucun document n'existe (`box.needsLn`). */}
+        {box.dokument &&
+          <div className="ln-panel" style={{ borderColor: C.prim }} data-anker="ln.kasten.abgeleitet">
+            <div className="ln-panel-t">✍ {tt("Leistungsnachweis abgeleitet")} · {tt("Version")} {box.dokument.version} · {tt((LN_STATUS_META[box.lnStatus] || {}).label || "")}</div>
+            {box.dokument.offen > 0 &&
+              <div className="fns">{tt("Noch zu ergänzen")}: {box.dokument.offen}</div>}
+            <div className="rowbtns no-print">
+              <button className="btn-mini" data-anker="ln.kasten.abgeleitet-oeffnen"
+                onClick={() => { const r = phaseCOeffnen({ schirm: PHASEC_SCHIRME.DOKUMENT, dokumentId: box.dokument.id }); if (r && r.refus && toast) toast(tt(r.refus.text)); }}>
+                📄 {tt("Dokument öffnen")}</button>
+            </div>
+          </div>}
         {box.needsLn && !boxHatUpload(box) &&
           <div className="ln-panel">
             <div className="ln-panel-t">⏳ {tt("Wartet auf den Leistungsnachweis des Sakra")}</div>
@@ -1304,6 +1322,24 @@ export default function LnManagementView(props) {
                 <button className="linkbtn del" onClick={() => dateiLoeschenFragen(e)}>🗑 {tt("löschen")}</button>
               </div>))
             : <div className="empty">{tt("Keine LN-Dateien gespeichert.")}</div>}
+
+          {/* 516 : les Leistungsnachweise nés du Wochenplan (507), rangés dans
+              la Dokumentenablage : une ligne par pièce, son état, ce qui reste
+              à compléter. Ils se signent chez la Sakra (« Zur Unterschrift »). */}
+          <h4 className="ln-h4" data-anker="ln.dateien.abgeleitet">{tt("Aus dem Wochenplan abgeleitete Leistungsnachweise")}</h4>
+          {(() => {
+            const gesehen = new Set();
+            const zeilen = (mgmt.liste || []).filter((e) => e.dokument && !gesehen.has(e.dokument.id) && gesehen.add(e.dokument.id));
+            return zeilen.length
+              ? zeilen.map((e) => (
+                <div key={"abg-" + e.dokument.id} className="drow">
+                  <span className="b w150">{e.title}</span>
+                  <span>{e.dokument.zeitraum ? `${dateLabel(new Date(e.dokument.zeitraum.von + "T00:00:00"))} – ${dateLabel(new Date(e.dokument.zeitraum.bis + "T00:00:00"))}` : ""}</span>
+                  <span className="grow fns">✍ {tt((LN_STATUS_META[e.lnStatus] || {}).label || "")} · {tt("Version")} {e.dokument.version}
+                    {e.dokument.offen ? ` · ${tt("Noch zu ergänzen")}: ${e.dokument.offen}` : ""}</span>
+                </div>))
+              : <div className="empty">{tt("Noch kein Leistungsnachweis aus dem Wochenplan abgeleitet.")}</div>;
+          })()}
 
           {/* ============================================================
               04.09.2026 — LE PAPIERKORB DES NACHWEISE. Sans cette liste, la

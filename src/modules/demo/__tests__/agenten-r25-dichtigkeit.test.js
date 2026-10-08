@@ -503,6 +503,15 @@ describe("R25 · ce qui tient (protection)", () => {
     const b = readFileSync(BACKUP_JS, "utf8");
     const gesichert = new Set([...b.matchAll(/"(state:[a-zA-Z0-9_]+)"/g)].map((m) => m[1]));
     expect(benutzt.size, "des magasins state: ont bien ete trouves").toBeGreaterThan(40);
+    // 08.10.2026, chaine 14, clause 480 : deux litteraux sont des PREFIXES
+    // de famille (les tranches de jour du journal archive), pas des magasins.
+    // La photographie les copie par `archivScheiben` ; on ne les excuse qu a
+    // condition que cette passe existe dans global.js, et seulement eux.
+    const FAMILIEN = ["state:eventlog_archiv_", "state:eventlog_archiv_tag_"];
+    const g = readFileSync(GLOBAL_JS, "utf8");
+    expect(g, "la photographie de la demo copie les tranches du journal archive")
+      .toMatch(/await archivScheiben\(\);[\s\S]{0,300}for \(const z of zeilen\) \{ await sSet\("demo:" \+ z\.key/);
+    for (const k of FAMILIEN) benutzt.delete(k);
     expect([...benutzt].filter((k) => !gesichert.has(k)),
       "magasin jamais photographie → module vide en demo globale").toEqual([]);
   });

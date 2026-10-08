@@ -86,14 +86,24 @@ export const lnRelevant = (e) =>
 // ------------------------------------------------------------
 //  Cycle v2 & mapping depuis le rec v1
 // ------------------------------------------------------------
-export const LN_STATUS = ["angefordert", "eingereicht", "abgelehnt", "akzeptiert"];
+export const LN_STATUS = ["angefordert", "eingereicht", "abgelehnt", "akzeptiert", "abgeleitet", "unterschrieben"];
 
+// 516 : deux états neufs, lus dans la Dokumentenablage et non dans state:ln :
+// le Leistungsnachweis DÉRIVÉ du plan (507), à signer, et le même une fois
+// SIGNÉ dans l'app. Un rec de state:ln (fichier déposé, refusé, accepté)
+// garde la main ; ces deux états ne s'écrivent que là où state:ln se tait.
 export const LN_STATUS_META = {
   angefordert: { label: "Angefordert", farbe: "orange", ic: "📄" },
   eingereicht: { label: "Eingereicht", farbe: "blau", ic: "⏳" },
   abgelehnt:   { label: "Abgelehnt",   farbe: "rot",   ic: "✕" },
   akzeptiert:  { label: "Akzeptiert",  farbe: "gruen", ic: "✓" },
+  abgeleitet:  { label: "Zur Unterschrift", farbe: "blau", ic: "✍" },
+  unterschrieben: { label: "Unterschrieben", farbe: "gruen", ic: "✓" },
 };
+/** Un Leistungsnachweis EXISTE pour la Schicht (516) : accepté comme fichier,
+ *  ou dérivé du plan et rangé (signé ou à signer). « Ohne LN » ne compte
+ *  plus une Schicht dont le document est né. */
+export const lnVorhanden = (status) => status === "akzeptiert" || status === "abgeleitet" || status === "unterschrieben";
 export const lnFarbe = (status) => (LN_STATUS_META[status] || LN_STATUS_META.angefordert).farbe;
 
 // ------------------------------------------------------------

@@ -94,6 +94,8 @@ import GateSweepTafel from "./GateSweepTafel.jsx";
 // 24.09.2026 — le MÊME registre que le tableau ci-dessous : le contrôle ⑥ et
 //  la surface qui le montre lisent un seul fichier, jamais deux vérités.
 import GATE_SWEEP from "../../../diagnose/gate-sweep.json";
+// clause 519 : la porte qui retire une cloche, la MEME que les sentinelles.
+import { notificationsRepository } from "../../notifications/repository.js";
 
 // 05.09.2026, ronde PREMIUM — LA TEINTE DU FEU EST UNE CLASSE, PLUS UNE
 // COULEUR EN LIGNE. `farbe` reste (bordure, fond doux : deux propriétés que
@@ -167,10 +169,57 @@ function StatusKarte({ stufe, ic, titel, wert, hint, children }) {
 // ============================================================
 const SCHWERE_ICON = { fehler: "🔴", warnung: "🟠", hinweis: "🟢" };
 
-function AutoPruefung({ befunde }) {
+/** LES RÉPARATIONS QUI ONT VRAIMENT UNE PORTE (clause 519, 08.10.2026).
+ *
+ *  Une entrée par contrôle, et seulement quand le geste existe DÉJÀ
+ *  ailleurs : on ne fabrique pas une seconde mécanique de suppression pour
+ *  l'écran de diagnose. `meldungen_ohne_empfaenger` passe par
+ *  `zurueckziehenAlle`, la même porte que les sentinelles emploient pour
+ *  retirer une cloche périmée.
+ *
+ *  POURQUOI UNE LISTE ET PAS UN « SI TECHNIQUE ALORS BOUTON » : la classe
+ *  « technique » dit la NATURE du constat, pas qu'une porte existe. Les
+ *  autres constats techniques (synchro à rejouer, clés à renommer, format
+ *  ancien à migrer) n'ont pas de geste sûr en un clic ; leur promettre un
+ *  bouton serait refaire la faute qu'on corrige ici. */
+const REPARATUREN = {
+  meldungen_ohne_empfaenger: {
+    titel: "Diese Benachrichtigungen zurückziehen — sie erreichen niemanden",
+    frage: "Diese Benachrichtigungen erreichen niemanden. Zurückziehen?",
+    lauf: (ids) => notificationsRepository.zurueckziehenAlle(ids),
+  },
+};
+
+function AutoPruefung({ befunde, toast }) {
   const [detail, setDetail] = useState(null);
+  const [repariert, setRepariert] = useState("");
   if (!befunde) return null;
   const plan = reparaturPlan(befunde);
+
+  /** LA RÉPARATION DEMANDE SON OUI. Retirer des cloches est une écriture
+   *  qu'on ne défait pas : la question se pose AVANT, et elle dit combien. */
+  const reparieren = async (b) => {
+    const r = REPARATUREN[b.pruefung];
+    if (!r || repariert) return;
+    const ids = (b.betroffen || []).filter(Boolean);
+    if (!ids.length) return;
+    // Chaîne 15 : la boîte de la maison, pas la fenêtre système (n°124) ;
+    // invisible en WebView native, elle ne dirait pas ce qu'on perd.
+    if (!await frage({ titel: tt(r.frage), text: `${ids.length} ${tt("Einträge")}`,
+      details: tt(r.titel), gefahr: true, okLabel: tt("Zurückziehen") })) return;
+    setRepariert(b.pruefung);
+    try {
+      const res = await r.lauf(ids);
+      const n = (res && res.entfernt) || 0;
+      toast && toast(n
+        ? `✓ ${n} ${tt("zurückgezogen")}`
+        : `⛔ ${tt("Nichts zurückgezogen — nichts wurde geschrieben.")}`, n ? undefined : "err");
+    } catch (e) {
+      toast && toast("⛔ " + tt((e && e.message) || "Nicht möglich"), "err");
+    } finally {
+      setRepariert("");
+    }
+  };
   const gA = ampel(befunde.probleme.some((b) => b.schwere === "fehler") ? "kritisch"
     : befunde.probleme.length ? "warn" : "ok");
   return (
@@ -202,7 +251,35 @@ function AutoPruefung({ befunde }) {
                   </button>
                 )}
               </div>
-              {b.aktion && <div className="kf-item-z"><span>→ {tt(b.aktion)}</span></div>}
+              {/* 08.10.2026 · WORTLAUT 519 — UN ÉCRAN QUI NOMME UNE RÉPARATION
+                  DOIT POUVOIR LA FAIRE. Wilfrid, capture à l'appui : « 2
+                  Benachrichtigung(en) erreichen niemanden — TECHNISCH
+                  REPARIERBAR — → entfernen ». Le mot « entfernen » était un
+                  simple `span` : l'écran classait le constat comme réparable,
+                  nommait le geste, et n'offrait aucun moyen de le faire. Pire,
+                  `reparaturPlan` calcule depuis toujours la liste `sofort` de
+                  ce qui se répare tout de suite, et SEUL son texte était
+                  affiché. Un plan qu'on montre et qu'on n'exécute pas est une
+                  promesse.
+                  LE BOUTON N'APPARAÎT QUE LÀ OÙ UNE PORTE EXISTE (voir
+                  REPARATUREN) : ailleurs la phrase reste un conseil, et c'en
+                  est un honnête. Mieux vaut un conseil sans bouton qu'un
+                  bouton sans porte. */}
+              {b.aktion && (
+                <div className="kf-item-z dg-aktion">
+                  <span>→ {tt(b.aktion)}</span>
+                  {REPARATUREN[b.pruefung] && b.betroffen.length > 0 && (
+                    <button type="button" className="btn-ghost sm no-print"
+                      data-anker="dg.reparieren"
+                      data-testid={"dg-reparieren-" + b.pruefung}
+                      disabled={repariert === b.pruefung}
+                      title={tt(REPARATUREN[b.pruefung].titel)}
+                      onClick={() => reparieren(b)}>
+                      {repariert === b.pruefung ? tt("läuft …") : tt("Jetzt reparieren")}
+                    </button>
+                  )}
+                </div>
+              )}
               {detail === b.pruefung && (
                 <div className="kf-item-g dg-log">
                   {b.betroffen.slice(0, 50).map((x, i) => <div key={i} className="fns">{x}</div>)}
@@ -921,7 +998,7 @@ export default function DiagnoseView(props) {
   return (
     <div className="diagnose">
       {/* Konzept Optimierung 08.08 §13.2 — les douze auto-contrôles. */}
-      <AutoPruefung befunde={autoPruefung} bump={bump} />
+      <AutoPruefung befunde={autoPruefung} bump={bump} toast={toast} />
       {/* Bloc 6 (Wortlaut 41/42) : les interrupteurs du master. */}
       <section className="sec" data-anker="dg.master-schalter">
         <div className="sec-h"><span className="sec-n">🎛</span>

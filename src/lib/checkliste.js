@@ -356,7 +356,7 @@ export function postfachDerGruppe(weeks, gruppe, quellen = null) {
     if (txt(kasten.addr)) adressen.add(txt(kasten.addr));
 
     // --- volet LN, jour par jour, avec sa semaine en plus ---
-    const ln = postfachLn(week, bi, q.lnState || {});
+    const ln = postfachLn(week, bi, q.lnState || {}, q.dokumente || null);
     for (const t of ln.tage) {
       if (!zaehlt(t.d)) continue;
       lnTage.push({ ...t, weekTag: week.tag, bi });

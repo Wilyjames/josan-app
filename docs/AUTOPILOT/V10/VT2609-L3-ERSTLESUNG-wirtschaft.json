@@ -1,0 +1,440 @@
+{
+  "joue_le": "2026-10-08T18:26:11.038Z",
+  "rapport": "VT2609-L3-ERSTLESUNG-wirtschaft.json",
+  "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-master --filtre vt2609-wirtschaft",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "mode": "LOKAL",
+  "geplant": 1,
+  "sondes": [
+    {
+      "nom": "vt2609-wirtschaft",
+      "origine": "VT2609 · LAUF 3 · orakel.json wirtschaft (erloesStufenJeBaustelle, vollstaendigkeit, defizitUrteil) — concept §7, §9 phase 0 point 1",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session connectée"
+        },
+        {
+          "ok": true,
+          "phrase": "Administrator actif"
+        },
+        {
+          "ok": true,
+          "phrase": "écran Wirtschaft atteint"
+        },
+        {
+          "ok": true,
+          "phrase": "VT2609-B01 Frankfurt : sélectionnable dans la Baustelle-Wahl de Wirtschaft"
+        },
+        {
+          "ok": true,
+          "phrase": "VT2609-B01 Frankfurt : la carte « complétude » (wirtschaft.vollstaendigkeit) est rendue AVANT le verdict"
+        },
+        {
+          "ok": true,
+          "phrase": "VT2609-B01 Frankfurt : le verdict porte un mot exact (data-urteil), lu « kein_defizit »"
+        },
+        {
+          "ok": true,
+          "phrase": "VT2609-B01 Frankfurt · Erlöse fakturiert = 34400 € (oracle) — lu « 34400,00 € »"
+        },
+        {
+          "ok": true,
+          "phrase": "VT2609-B01 Frankfurt · Erlöse eingegangen = 34400 € (oracle) — lu « 34400,00 € »"
+        },
+        {
+          "ok": false,
+          "phrase": "VT2609-B01 Frankfurt · Kosten (Wirtschaft) = 18332.41 € (oracle statistik) — lu « 18657,75 € »"
+        },
+        {
+          "ok": false,
+          "phrase": "VT2609-B01 Frankfurt · Ergebnis (Wirtschaft) = 16067.59 € (oracle statistik) — lu « 15742,25 € »"
+        },
+        {
+          "ok": true,
+          "phrase": "VT2609-B02 Mannheim : sélectionnable dans la Baustelle-Wahl de Wirtschaft"
+        },
+        {
+          "ok": true,
+          "phrase": "VT2609-B02 Mannheim : la carte « complétude » (wirtschaft.vollstaendigkeit) est rendue AVANT le verdict"
+        },
+        {
+          "ok": true,
+          "phrase": "VT2609-B02 Mannheim : le verdict porte un mot exact (data-urteil), lu « kein_defizit »"
+        },
+        {
+          "ok": true,
+          "phrase": "VT2609-B02 Mannheim · Erlöse fakturiert = 27500 € (oracle) — lu « 27500,00 € »"
+        },
+        {
+          "ok": true,
+          "phrase": "VT2609-B02 Mannheim · Erlöse eingegangen = 27500 € (oracle) — lu « 27500,00 € »"
+        },
+        {
+          "ok": false,
+          "phrase": "VT2609-B02 Mannheim · Kosten (Wirtschaft) = 18339.9 € (oracle statistik) — lu « 18618,62 € »"
+        },
+        {
+          "ok": false,
+          "phrase": "VT2609-B02 Mannheim · Ergebnis (Wirtschaft) = 9160.1 € (oracle statistik) — lu « 8881,38 € »"
+        },
+        {
+          "ok": true,
+          "phrase": "VT2609-B03 Karlsruhe : sélectionnable dans la Baustelle-Wahl de Wirtschaft"
+        },
+        {
+          "ok": true,
+          "phrase": "VT2609-B03 Karlsruhe : la carte « complétude » (wirtschaft.vollstaendigkeit) est rendue AVANT le verdict"
+        },
+        {
+          "ok": true,
+          "phrase": "VT2609-B03 Karlsruhe : le verdict porte un mot exact (data-urteil), lu « kein_defizit »"
+        },
+        {
+          "ok": true,
+          "phrase": "VT2609-B03 Karlsruhe · Erlöse fakturiert = 30600 € (oracle) — lu « 30600,00 € »"
+        },
+        {
+          "ok": true,
+          "phrase": "VT2609-B03 Karlsruhe · Erlöse eingegangen = 30600 € (oracle) — lu « 30600,00 € »"
+        },
+        {
+          "ok": false,
+          "phrase": "VT2609-B03 Karlsruhe · Kosten (Wirtschaft) = 21832.84 € (oracle statistik) — lu « 21487,40 € »"
+        },
+        {
+          "ok": false,
+          "phrase": "VT2609-B03 Karlsruhe · Ergebnis (Wirtschaft) = 8767.16 € (oracle statistik) — lu « 9112,60 € »"
+        },
+        {
+          "ok": true,
+          "phrase": "VT2609-B04 Saarbrücken : sélectionnable dans la Baustelle-Wahl de Wirtschaft"
+        },
+        {
+          "ok": true,
+          "phrase": "VT2609-B04 Saarbrücken : la carte « complétude » (wirtschaft.vollstaendigkeit) est rendue AVANT le verdict"
+        },
+        {
+          "ok": true,
+          "phrase": "VT2609-B04 Saarbrücken : le verdict porte un mot exact (data-urteil), lu « defizit_bestaetigt »"
+        },
+        {
+          "ok": true,
+          "phrase": "B04 (chantier rouge du cahier) : le verdict affirme un déficit — lu « defizit_bestaetigt »"
+        },
+        {
+          "ok": true,
+          "phrase": "VT2609-B04 Saarbrücken · Erlöse fakturiert = 18500 € (oracle) — lu « 18500,00 € »"
+        },
+        {
+          "ok": true,
+          "phrase": "VT2609-B04 Saarbrücken · Erlöse eingegangen = 18500 € (oracle) — lu « 18500,00 € »"
+        },
+        {
+          "ok": false,
+          "phrase": "VT2609-B04 Saarbrücken · Kosten (Wirtschaft) = 20443.72 € (oracle statistik) — lu « 20373,67 € »"
+        },
+        {
+          "ok": false,
+          "phrase": "VT2609-B04 Saarbrücken · Ergebnis (Wirtschaft) = -1943.72 € (oracle statistik) — lu « -1873,67 € »"
+        },
+        {
+          "ok": true,
+          "phrase": "VT2609-B05 Darmstadt : sélectionnable dans la Baustelle-Wahl de Wirtschaft"
+        },
+        {
+          "ok": true,
+          "phrase": "VT2609-B05 Darmstadt : la carte « complétude » (wirtschaft.vollstaendigkeit) est rendue AVANT le verdict"
+        },
+        {
+          "ok": true,
+          "phrase": "VT2609-B05 Darmstadt : le verdict porte un mot exact (data-urteil), lu « kein_defizit »"
+        },
+        {
+          "ok": true,
+          "phrase": "VT2609-B05 Darmstadt · Erlöse fakturiert = 21000 € (oracle) — lu « 21000,00 € »"
+        },
+        {
+          "ok": true,
+          "phrase": "VT2609-B05 Darmstadt · Erlöse eingegangen = 21000 € (oracle) — lu « 21000,00 € »"
+        },
+        {
+          "ok": false,
+          "phrase": "VT2609-B05 Darmstadt · Kosten (Wirtschaft) = 12385.13 € (oracle statistik) — lu « 8747,53 € »"
+        },
+        {
+          "ok": false,
+          "phrase": "VT2609-B05 Darmstadt · Ergebnis (Wirtschaft) = 8614.87 € (oracle statistik) — lu « 12252,47 € »"
+        },
+        {
+          "ok": true,
+          "phrase": "VT2609-B06 Nürnberg : sélectionnable dans la Baustelle-Wahl de Wirtschaft"
+        },
+        {
+          "ok": true,
+          "phrase": "VT2609-B06 Nürnberg : la carte « complétude » (wirtschaft.vollstaendigkeit) est rendue AVANT le verdict"
+        },
+        {
+          "ok": true,
+          "phrase": "VT2609-B06 Nürnberg : le verdict porte un mot exact (data-urteil), lu « kein_defizit »"
+        },
+        {
+          "ok": true,
+          "phrase": "VT2609-B06 Nürnberg · Erlöse fakturiert = 38600 € (oracle) — lu « 38600,00 € »"
+        },
+        {
+          "ok": true,
+          "phrase": "VT2609-B06 Nürnberg · Erlöse eingegangen = 38600 € (oracle) — lu « 38600,00 € »"
+        },
+        {
+          "ok": false,
+          "phrase": "VT2609-B06 Nürnberg · Kosten (Wirtschaft) = 26956.27 € (oracle statistik) — lu « 27411,95 € »"
+        },
+        {
+          "ok": false,
+          "phrase": "VT2609-B06 Nürnberg · Ergebnis (Wirtschaft) = 11643.73 € (oracle statistik) — lu « 11188,05 € »"
+        },
+        {
+          "ok": true,
+          "phrase": "VT2609-B07 Kaiserslautern : sélectionnable dans la Baustelle-Wahl de Wirtschaft"
+        },
+        {
+          "ok": true,
+          "phrase": "VT2609-B07 Kaiserslautern : la carte « complétude » (wirtschaft.vollstaendigkeit) est rendue AVANT le verdict"
+        },
+        {
+          "ok": true,
+          "phrase": "VT2609-B07 Kaiserslautern : le verdict porte un mot exact (data-urteil), lu « kein_defizit »"
+        },
+        {
+          "ok": true,
+          "phrase": "VT2609-B07 Kaiserslautern · Erlöse fakturiert = 18700 € (oracle) — lu « 18700,00 € »"
+        },
+        {
+          "ok": true,
+          "phrase": "VT2609-B07 Kaiserslautern · Erlöse eingegangen = 18700 € (oracle) — lu « 18700,00 € »"
+        },
+        {
+          "ok": false,
+          "phrase": "VT2609-B07 Kaiserslautern · Kosten (Wirtschaft) = 12539.73 € (oracle statistik) — lu « 12493,81 € »"
+        },
+        {
+          "ok": false,
+          "phrase": "VT2609-B07 Kaiserslautern · Ergebnis (Wirtschaft) = 6160.27 € (oracle statistik) — lu « 6206,19 € »"
+        }
+      ],
+      "mesures": {
+        "build_beim_start": {
+          "serviert": "CbCej41A",
+          "seite": "CbCej41A",
+          "nachgeladen": 0
+        },
+        "sprache": {
+          "gesetzt": false,
+          "vorher": "de",
+          "nachher": "de",
+          "grund": "déjà dans cette langue"
+        },
+        "sw_ruhe": {
+          "ok": true,
+          "navigiert": false,
+          "s": 0.1,
+          "stand": {
+            "seite": "CbCej41A",
+            "marke": "mx3ikih9pvg2i",
+            "servi": "CbCej41A",
+            "sw": "da",
+            "aktiv": true,
+            "installing": false,
+            "waiting": false,
+            "build": "CbCej41A",
+            "kontrolliert": true
+          },
+          "servi": "CbCej41A",
+          "wie": "service worker au build de la page (CbCej41A)"
+        },
+        "ladewache_geschlossen": {
+          "geschlossen": true,
+          "wo": "anfang",
+          "seit_navigation_ms": 7658,
+          "geprueft": 1,
+          "x": 286,
+          "y": 106,
+          "ziel": "DIV.content",
+          "druck_auf": "DIV.content",
+          "unveraendert": {
+            "adresse": true,
+            "fokus": true,
+            "fenster": true
+          }
+        },
+        "navi_wahl_statistik_wirtschaft": {
+          "wo": "gruppe",
+          "imGruppe": 4,
+          "imMenu": 68
+        },
+        "wirtschaft_B01": {
+          "presente": true,
+          "vollTexte": "100 % Datenbild vollständig",
+          "urteilMot": "kein_defizit",
+          "urteilTexte": "Kein Defizit Ergebnis 15742,25 €.",
+          "fakturiert": "34400,00 €",
+          "eingegangen": "34400,00 €",
+          "erbracht": "0,00 €",
+          "kostenB": [
+            "18657,75 €",
+            "15742,25 €",
+            "45,8 %"
+          ]
+        },
+        "wirtschaft_B02": {
+          "presente": true,
+          "vollTexte": "100 % Datenbild vollständig",
+          "urteilMot": "kein_defizit",
+          "urteilTexte": "Kein Defizit Ergebnis 8881,38 €.",
+          "fakturiert": "27500,00 €",
+          "eingegangen": "27500,00 €",
+          "erbracht": "0,00 €",
+          "kostenB": [
+            "18618,62 €",
+            "8881,38 €",
+            "32,3 %"
+          ]
+        },
+        "wirtschaft_B03": {
+          "presente": true,
+          "vollTexte": "100 % Datenbild vollständig",
+          "urteilMot": "kein_defizit",
+          "urteilTexte": "Kein Defizit Ergebnis 9112,60 €.",
+          "fakturiert": "30600,00 €",
+          "eingegangen": "30600,00 €",
+          "erbracht": "0,00 €",
+          "kostenB": [
+            "21487,40 €",
+            "9112,60 €",
+            "29,8 %"
+          ]
+        },
+        "wirtschaft_B04": {
+          "presente": true,
+          "vollTexte": "100 % Datenbild vollständig",
+          "urteilMot": "defizit_bestaetigt",
+          "urteilTexte": "Defizit bestätigt Defizit 1873,67 € bei 100 % Datenvollständigkeit.",
+          "fakturiert": "18500,00 €",
+          "eingegangen": "18500,00 €",
+          "erbracht": "0,00 €",
+          "kostenB": [
+            "20373,67 €",
+            "-1873,67 €",
+            "-10,1 %"
+          ]
+        },
+        "wirtschaft_B05": {
+          "presente": true,
+          "vollTexte": "100 % Datenbild vollständig",
+          "urteilMot": "kein_defizit",
+          "urteilTexte": "Kein Defizit Ergebnis 12252,47 €.",
+          "fakturiert": "21000,00 €",
+          "eingegangen": "21000,00 €",
+          "erbracht": "0,00 €",
+          "kostenB": [
+            "8747,53 €",
+            "12252,47 €",
+            "58,3 %"
+          ]
+        },
+        "wirtschaft_B06": {
+          "presente": true,
+          "vollTexte": "100 % Datenbild vollständig",
+          "urteilMot": "kein_defizit",
+          "urteilTexte": "Kein Defizit Ergebnis 11188,05 €.",
+          "fakturiert": "38600,00 €",
+          "eingegangen": "38600,00 €",
+          "erbracht": "0,00 €",
+          "kostenB": [
+            "27411,95 €",
+            "11188,05 €",
+            "29 %"
+          ]
+        },
+        "wirtschaft_B07": {
+          "presente": true,
+          "vollTexte": "100 % Datenbild vollständig",
+          "urteilMot": "kein_defizit",
+          "urteilTexte": "Kein Defizit Ergebnis 6206,19 €.",
+          "fakturiert": "18700,00 €",
+          "eingegangen": "18700,00 €",
+          "erbracht": "0,00 €",
+          "kostenB": [
+            "12493,81 €",
+            "6206,19 €",
+            "33,2 %"
+          ]
+        }
+      },
+      "console_erreurs": [],
+      "ladungen": 2
+    }
+  ],
+  "verdict": "ROUGE",
+  "kamera": null,
+  "sitzung": "VIVANTE",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-master",
+  "sitzung_schirm": {
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
+    "zustand": "angemeldet",
+    "sekunden": 2,
+    "gesehen": {
+      "seitenleiste": true,
+      "maApp": false,
+      "maOhneAkte": false,
+      "profilwahl": false,
+      "anmeldeformular": false,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "? · Guten Abend 👋 · ✕"
+    },
+    "profilwahlDurchschritten": false,
+    "lesefehler": null,
+    "jetonLebt": true,
+    "geplant_sekunden": 150,
+    "ohneMessung": false,
+    "sprungGrund": null
+  },
+  "sitzung_befund": {
+    "lebt": true,
+    "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
+    "echeance": "2026-10-08T19:17:14.000Z",
+    "perime": false,
+    "relevable": true,
+    "motif": "jeton encore valide"
+  },
+  "anmeldung_im_fenster": {
+    "ja": false,
+    "code": "kein_couloir",
+    "grund": "ce profil ne porte AUCUNE carte de couloir (JOSAN-COULOIR.json) : c'est le profil MAITRE ou un profil inconnu. Sa connexion est le geste de Wilfrid (oeil/fenetre-anmeldung.mjs), jamais celui du coffre en automatique (K-1715 §2)",
+    "karte": "aucune carte de couloir (C:\\Users\\wilfr\\JosanV10\\profil-vt2609-master\\JOSAN-COULOIR.json absent)"
+  },
+  "profilwahl": {
+    "name": "Administrator",
+    "angetroffen": false,
+    "durchschritten": false,
+    "durch_die_garde": false,
+    "ladewache": null
+  },
+  "takt_couloir_a_min": 180,
+  "ladungen": {
+    "app": 3,
+    "garde": 1,
+    "fremd": 0,
+    "sondes_die_luden": 1,
+    "je_sonde": 2,
+    "hochrechnung_je_tag": 24,
+    "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
+    "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
+  }
+}

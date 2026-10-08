@@ -424,16 +424,26 @@ const _bestaetigungRepositoryRoh = {
   // d'un cran, celle de la rangée effacée part avec elle. La règle est pure
   // (lib/baustelleCascade.js `nachZeilenLoeschungReindexieren`) ; ici la
   // lecture, l'écriture sérialisée et la trace n°158.
-  /** Rend `{ verschoben, entfernt }`. */
-  async zeileEntfernt(tag, bi, pi) {
+  //
+  // 08.10.2026 · LAUF 3 (Gate Sweep, contrôle MISSING REASON, motif G2) — LE
+  // MOTIF DE LA SUPPRESSION VOYAGE JUSQU'ICI. La porte effaçait la
+  // Bestätigung de la rangée effacée sans motif : une réponse d'un Mitarbeiter
+  // disparaissait sans que personne ait dit pourquoi. Le motif est demandé une
+  // fois, à l'écran qui efface la rangée (`delPersonenZeile`, App.jsx), et il
+  // arrive ici ; sans lui, la porte refuse d'effacer une réponse. Une rangée
+  // dont rien ne part (seuls des décalages) n'a rien à justifier.
+  /** Rend `{ verschoben, entfernt }`, ou `{ ..., refus: "ohne_grund" }`. */
+  async zeileEntfernt(tag, bi, pi, grund = "") {
     if (!tag) return { verschoben: 0, entfernt: 0 };
+    const sauberGrund = String(grund ?? "").trim();
     const conf2 = await sGet(CONF2_KEY, {});
     const r = nachZeilenLoeschungReindexieren({ weekTag: tag, speicher: { [CONF2_KEY]: conf2 || {} } }, bi, pi);
     if (!r.geaendert.length) return r.zahl;
+    if (r.zahl.entfernt && !sauberGrund) return { ...r.zahl, refus: "ohne_grund" };
     await sSet(CONF2_KEY, r.speicher[CONF2_KEY]);
     await spure({ aktion: "bestaetigungen_verschoben", ref: tag,
       vorher: `b${bi}:p>=${pi}`, nachher: `b${bi}:p>=${pi}-1`,
-      details: { tag, block: bi, zeile: pi, ...r.zahl } });
+      details: { tag, block: bi, zeile: pi, ...r.zahl, ...(sauberGrund ? { grund: sauberGrund } : {}) } });
     return r.zahl;
   },
 };

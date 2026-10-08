@@ -155,7 +155,19 @@ describe("aucun magasin de module n'échappe à la sauvegarde", () => {
       if (f === "lib/backup.js") continue; // c'est la liste elle-même
       for (const k of clefsDe(lire(f))) if (!vues.has(k)) vues.set(k, f);
     }
-    const absents = [...vues].filter(([k]) => !BACKUP_KEYS.includes(k))
+    // 08.10.2026 · chaîne 14, clause 480 : DEUX LITTÉRAUX SONT DES PRÉFIXES
+    // DE FAMILLE, pas des magasins. `state:eventlog_archiv_tag_` nomme les
+    // tranches de jour du journal archivé, `state:eventlog_archiv_` la règle
+    // « jamais de copie locale » (storage.js) et le filtre des traces
+    // (baustelleCascade.js). Une famille dont les membres naissent en cours de
+    // route n'entre pas dans une liste écrite à la main : elle entre dans la
+    // photo par `archivScheiben`, comme `chat:konv:*` par son index. On ne
+    // l'excuse donc qu'à condition que cette passe existe bien (garde
+    // ci-dessous), et seulement ces deux noms-là.
+    const FAMILIEN = ["state:eventlog_archiv_", "state:eventlog_archiv_tag_"];
+    expect(lire("lib/backup.js"), "la photo emporte les tranches par leur famille")
+      .toMatch(/const \{ zeilen, abgeschnitten \} = await archivScheiben\(\);\s*if \(abgeschnitten\) \{\s*throw new Error\("sauvegarde refusée/);
+    const absents = [...vues].filter(([k]) => !BACKUP_KEYS.includes(k) && !FAMILIEN.includes(k))
       .map(([k, f]) => `${k} (${f})`);
     expect(absents,
       "un magasin non sauvegardé se perd sans bruit : la restauration "
