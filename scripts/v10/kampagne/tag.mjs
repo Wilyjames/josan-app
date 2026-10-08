@@ -181,7 +181,61 @@ const arg = (n, d) => { const i = process.argv.indexOf(n); return i >= 0 && proc
 // soir — voir MOMENT_PAR_FAMILIE dans spielen.mjs). Les trois sont optionnels
 // et composables avec `familie`, sans rien changer aux appels existants qui
 // ne les passent pas.
-function voie(tag, profil, familie = null, options = {}) {
+// ============================================================
+//  08.10.2026, 22 h 30 — LA MACHINE EST PARTAGÉE, ET L'ORCHESTRATEUR ATTEND.
+//  La fenêtre de coordination tient les chaînes de déploiement sur la même
+//  machine (7,4 Go). Trois choses lui prennent la mémoire et le navigateur :
+//  sa suite complète (`suite-<chaîne>.start` sans `.exit`), son build puis
+//  son `deploy:beide` (`build-<chaîne>.log` sans `deploy-<chaîne>.exit`, six à
+//  huit minutes, suivis d'une sonde de porte qui ouvre un Chrome headless).
+//  Avant CHAQUE voie, l'orchestrateur attend que les trois soient fermés et
+//  que la mémoire libre dépasse 500 Mo à trois lectures espacées
+//  ([[tout-en-fonction-de-la-ram]]). Un marqueur ouvert depuis plus d'une
+//  heure ne bloque pas : des chaînes anciennes ont laissé des `.log` sans
+//  leur `.exit` (la 16 a fini à 21 h 50 et son marqueur est resté), et une
+//  garde qui attendrait un fichier qui ne viendra jamais arrêterait le lauf
+//  pour toujours. Demande de la coordination, 08.10 à 22 h 25.
+// ============================================================
+export const SCRATCHPAD_COORDINATION = process.env.JOSAN_V10_SCRATCHPAD_COORDINATION
+  || "C:/Users/wilfr/AppData/Local/Temp/claude/C--Users-wilfr-josan-app/c6e9b8b8-429d-451f-8062-a7e44b853f79/scratchpad";
+export const MARQUEUR_FRAIS_MS = 60 * 60 * 1000;
+
+/** Pur : à partir des fichiers du scratchpad et de leur âge, ce qui retient la machine. */
+export function maschineBelegt(fichiers, ageMs) {
+  const noms = new Set(fichiers);
+  const frais = (n) => (ageMs[n] ?? Infinity) < MARQUEUR_FRAIS_MS;
+  const offen = [];
+  for (const n of fichiers) {
+    const s = n.match(/^suite-(.+)\.start$/);
+    if (s && !noms.has(`suite-${s[1]}.exit`) && frais(n)) offen.push(n);
+    const b = n.match(/^build-(.+)\.log$/);
+    if (b && !noms.has(`deploy-${b[1]}.exit`) && frais(n)) offen.push(n);
+  }
+  return offen;
+}
+
+async function maschineAbwarten() {
+  const { readdirSync, statSync } = await import("node:fs");
+  const { freemem } = await import("node:os");
+  for (;;) {
+    let fichiers = [];
+    const age = {};
+    try {
+      fichiers = readdirSync(SCRATCHPAD_COORDINATION);
+      for (const n of fichiers) { try { age[n] = Date.now() - statSync(`${SCRATCHPAD_COORDINATION}/${n}`).mtimeMs; } catch { /* disparu entre deux lectures */ } }
+    } catch { fichiers = []; }
+    const offen = maschineBelegt(fichiers, age);
+    if (offen.length) { console.log(`… la coordination tient la machine (${offen.join(", ")}), attente`); await new Promise((r) => setTimeout(r, 60_000)); continue; }
+    const lectures = [];
+    for (let i = 0; i < 3; i++) { lectures.push(freemem() / 1048576); if (i < 2) await new Promise((r) => setTimeout(r, 25_000)); }
+    if (lectures.every((m) => m > 500)) return;
+    console.log(`… mémoire libre ${lectures.map((m) => Math.round(m)).join("/")} Mo, attente`);
+    await new Promise((r) => setTimeout(r, 60_000));
+  }
+}
+
+async function voie(tag, profil, familie = null, options = {}) {
+  await maschineAbwarten();
   const { kette = null, maillon = null, moment = null } = options;
   const suffixe = [familie, kette && `${kette}-${maillon}`, moment].filter(Boolean).join("-");
   return new Promise((resolve) => {
