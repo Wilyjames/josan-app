@@ -147,4 +147,10 @@ Chaque lot est petit : il déclare des sources, il n'écrit pas d'écran de boî
    a) Lohn, Unterkunft, Fuhrpark, Verwaltung, Dispo, QM (recommandé : la paie d'abord, c'est le mois qui presse).
    b) Un autre ordre, que Wilfrid donne.
 
+8. Le Lohn-Postfach et les demandes « qui touchent la paie ». Mesuré par la fenêtre QM : rien dans le dépôt ne marque une demande comme touchant la paie ; le calcul de la paie ne lit que les demandes approuvées de type Urlaub et Krank (antragTage, règle n°111).
+   a) Urlaub et Krank seulement, tant qu'un Antrag ne porte pas une marque « lohnwirksam » décidée par la paie (recommandé : rien n'entre dans la boîte de la paie que personne n'a décidé).
+   b) Aussi les Vorschüsse et les Tankgeld refusés.
+   c) Aussi l'Unterkunft et la Zweitfunktion.
+   d) Une marque « lohnwirksam » posée par la Lohnbuchhaltung sur chaque demande, au cas par cas.
+
 Sans réponse, la coordination tranche selon la recommandation et écrit le motif (456).
