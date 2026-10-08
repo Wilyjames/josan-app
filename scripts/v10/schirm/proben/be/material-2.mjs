@@ -220,7 +220,8 @@ const materialDa = (page) => page.evaluate(() => {
   if (!tb) return null;
   const btns = [...tb.querySelectorAll(".seg2 button")];
   return { anzahl: btns.length, gewaehlt: btns.findIndex((b) => b.classList.contains("on")),
-    beschriftungen: btns.map((b) => n(b.innerText)), wochenwahl: !!document.querySelector(".wp select") };
+    beschriftungen: btns.map((b) => n(b.innerText)), // CLAUSE 459 : les DEUX formes comptent.
+    wochenwahl: !!document.querySelector(".wp select, .wp .jw-knopf") };
 });
 
 async function zumMaterial(page, o) {

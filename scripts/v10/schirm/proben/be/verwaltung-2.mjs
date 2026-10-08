@@ -249,6 +249,9 @@
 // ============================================================
 import { warten, maName, schreibungenAbwarten } from "../_vt2609-kampagne.mjs";
 import { naviZu } from "../_a9-navi.mjs";
+// CLAUSE 459 — le selecteur de la maison : il lit la FORME de la liste de
+// choix, joue le geste de cette forme, et la NOMME dans son verdict.
+import { waehlen } from "../_hauswahl.mjs";
 // 24.09.2026 — la lecture des mois clos (porte de retour mesuree AVANT de
 // poser), le temoin PNG au nom marque, et la sequence finale : le module
 // partage des quatre lots de la Verwaltung.
@@ -703,20 +706,17 @@ const zuUrlaub = (page, o) => zumBereich(page, o, "PERSONAL & KOSTEN", "Urlaub",
 /** Choisit le Mitarbeiter dans le select de la section 🗄️ (S21 : aucun homme
  *  n y est preselectionne, le choix est un geste). Rend ce que le select
  *  porte apres coup. */
-const maWaehlen = (page, name) => page.evaluate((name) => {
-  const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
-  const sec = [...document.querySelectorAll("section.sec")]
-    .find((s) => n((s.querySelector(".sec-n") || {}).innerText) === "🗄️");
-  if (!sec) return { ok: false, grund: "aucune section « 🗄️ » (Unterlagenkasten) sur l ecran" };
-  const sel = sec.querySelector(".sec-h select.inp");
-  if (!sel) return { ok: false, grund: "aucun select de Mitarbeiter dans l en-tete de la section 🗄️" };
-  const opt = [...sel.options].find((x) => n(x.text) === n(name));
-  if (!opt) return { ok: false, grund: `« ${name} » n est pas dans la liste`, angeboten: [...sel.options].map((x) => n(x.text)).slice(0, 20) };
-  const setter = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "value").set;
-  setter.call(sel, opt.value);
-  sel.dispatchEvent(new Event("change", { bubbles: true }));
-  return { ok: true, gewaehlt: n(opt.text), wert: opt.value };
-}, name);
+const KASTEN_KOPF_WURZEL = { sel: "section.sec", textSel: ".sec-n", text: "🗄️", innen: ".sec-h" };
+const maWaehlen = async (page, name) => {
+  // CLAUSE 459 — la liste de l en-tete est une JosanWahl : son nom se cherche
+  // par EGALITE (`genau`), jamais par inclusion — deux hommes peuvent porter
+  // le meme prenom et l un etre un prefixe de l autre.
+  const r = await waehlen(page, null, { innerhalb: KASTEN_KOPF_WURZEL, index: 0 }, name, { genau: true, marke: "vw2_unterlagen_ma" });
+  if (!r.ok) {
+    return { ok: false, art: r.art || null, grund: r.grund, angeboten: r.optionen || undefined };
+  }
+  return { ok: true, art: r.art, gewaehlt: r.text, wert: r.wert };
+};
 
 /** LE REGISTRE DES TYPES (section « 🗂️ »), lu par IDENTIFIANT et par etats non
  *  traduits. Chaque ligne vivante porte `[data-testid="dokumenttyp-stufen-<id>"]`
@@ -1067,27 +1067,52 @@ async function dokumentSicherstellen(page, o) {
     const form = sec && sec.querySelector(".kf-item.blau .fp-form");
     if (!form) return { ok: false, grund: "le formulaire (.kf-item.blau .fp-form de la section 🗄️) ne s est pas ouvert" };
     const poser = (el, v) => {
+      // CLAUSE 459 — une JosanWahl est un BOUTON : le setter de
+      // HTMLInputElement y poserait une propriete "value" que personne ne lit,
+      // et ce poseur rendrait VRAI pour un geste qui n a rien fait. On LEVE,
+      // avec le motif et le bon outil (_hauswahl.mjs).
+      if (el.classList && (el.classList.contains("jw-knopf") || el.classList.contains("jw"))) {
+        throw new Error("CLAUSE 459 : l element vise est une liste de choix de la maison (JosanWahl), pas un champ. "
+          + "Sa valeur ne se pose pas par un setter : il faut ouvrir sa feuille et cliquer une option. "
+          + "Appeler waehlen()/lireWahl() de scripts/v10/schirm/proben/_hauswahl.mjs.");
+      }
       const proto = el.tagName === "SELECT" ? HTMLSelectElement.prototype
         : el.tagName === "TEXTAREA" ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype;
       Object.getOwnPropertyDescriptor(proto, "value").set.call(el, String(v));
       el.dispatchEvent(new Event("input", { bubbles: true }));
       el.dispatchEvent(new Event("change", { bubbles: true }));
     };
-    const sel = form.querySelector("select.inp");
-    if (!sel) return { ok: false, grund: "aucun select « Dokumenttyp » dans le formulaire" };
-    const opt = [...sel.options].find((x) => ids.includes(x.value));
-    if (!opt) return { ok: false, grund: "aucun des types inoffensifs du registre n est offert au formulaire",
-      angeboten: [...sel.options].map((x) => ({ wert: x.value, text: n(x.text) })) };
-    poser(sel, opt.value);
+    // CLAUSE 459 — la liste « Dokumenttyp » est une JosanWahl : elle se pose
+    // hors de ce releve, par `typWahlen` juste apres.
     const daten = [...form.querySelectorAll("input[type=date]")];
     if (daten.length < 2) return { ok: false, grund: `le formulaire n a que ${daten.length} champ(s) de date` };
     poser(daten[1], ablauf);                       // Ablaufdatum (le 1er est « Ausgestellt am »)
     const ta = form.querySelector("textarea");
     if (ta) poser(ta, marke);
-    return { ok: true, typ: n(opt.text), typId: opt.value, notiz: !!ta };
+    return { ok: true, notiz: !!ta };
   }, { ablauf: DOK_ABLAUF, marke: DOK_MARKE, ids: harmlos.map((t) => t.id) });
   if (!gefuellt.ok) return { ok: false, grund: gefuellt.grund, diag: gefuellt };
   await warten(400);
+
+  // LE TYPE SE DESIGNE PAR SON ID **ET** PAR SON NOM. L id est la clef du
+  // registre, et le nom vient du MEME ecran (la cellule `td.b` de la ligne du
+  // type) : ce n est donc pas une traduction devinee. Sur un <select> natif
+  // c est l id qui sert, sur une JosanWahl le nom — et le verdict dit lequel.
+  const DOK_FORM_WURZEL = { sel: "section.sec", textSel: ".sec-n", text: "🗄️", innen: ".kf-item.blau .fp-form" };
+  let typWahl = null;
+  for (const t of harmlos) {
+    const r = await waehlen(page, o, { innerhalb: DOK_FORM_WURZEL, index: 0 }, { wert: t.id, text: t.text }, { genau: true, marke: "vw2_dokumenttyp" });
+    if (r.ok) { typWahl = { ...r, id: t.id }; break; }
+    typWahl = { ...r, id: t.id };
+  }
+  if (!typWahl || !typWahl.ok) {
+    return { ok: false, grund: `aucun des ${harmlos.length} type(s) inoffensif(s) du registre n est offert au formulaire 🗄️ : ${typWahl ? typWahl.grund : "aucun type a essayer"}`,
+      diag: { ...gefuellt, harmlos: harmlos.map((t) => ({ id: t.id, text: t.text })) } };
+  }
+  gefuellt.typ = typWahl.text;
+  gefuellt.typId = typWahl.id;
+  gefuellt.typ_art = typWahl.art;
+  await warten(300);
 
   const vorToasts = await toastWache(page);
   const gespeichert = await page.evaluate(() => {
@@ -1528,6 +1553,15 @@ async function schulungSicherstellen(page, o) {
     const form = sec && sec.querySelector(".kf-item.blau .fp-form");
     if (!form) return { ok: false, grund: "le formulaire (.kf-item.blau .fp-form de la section 🎓) ne s est pas ouvert" };
     const poser = (el, v) => {
+      // CLAUSE 459 — une JosanWahl est un BOUTON : le setter de
+      // HTMLInputElement y poserait une propriete "value" que personne ne lit,
+      // et ce poseur rendrait VRAI pour un geste qui n a rien fait. On LEVE,
+      // avec le motif et le bon outil (_hauswahl.mjs).
+      if (el.classList && (el.classList.contains("jw-knopf") || el.classList.contains("jw"))) {
+        throw new Error("CLAUSE 459 : l element vise est une liste de choix de la maison (JosanWahl), pas un champ. "
+          + "Sa valeur ne se pose pas par un setter : il faut ouvrir sa feuille et cliquer une option. "
+          + "Appeler waehlen()/lireWahl() de scripts/v10/schirm/proben/_hauswahl.mjs.");
+      }
       const proto = el.tagName === "SELECT" ? HTMLSelectElement.prototype
         : el.tagName === "TEXTAREA" ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype;
       Object.getOwnPropertyDescriptor(proto, "value").set.call(el, String(v));
@@ -1537,30 +1571,49 @@ async function schulungSicherstellen(page, o) {
     const txt = form.querySelector("input.inp:not([type=number])");
     if (!txt) return { ok: false, grund: "aucun champ « Thema » dans le formulaire" };
     poser(txt, thema);
-    // Les trois selects se NOMMENT au lieu de se compter : la Baustelle porte
-    // son `data-testid`, le paiement porte ses valeurs « offen »/« bezahlt »,
-    // et le Mitarbeiter est celui qui reste. Un ordre de JSX se reordonne.
-    const selects = [...form.querySelectorAll("select.inp")];
-    const selBaustelle = form.querySelector('select[data-testid="schulung-baustelle"]');
-    const selBezahlt = selects.find((s) => [...s.options].some((x) => x.value === "bezahlt"));
-    const selMa = selects.find((s) => s !== selBaustelle && s !== selBezahlt);
-    if (!selMa || !selBaustelle || !selBezahlt)
-      return { ok: false, grund: `les trois selects du formulaire ne se nomment pas (${selects.length} select(s) trouves)` };
-    const opt = [...selMa.options].find((x) => n(x.text) === n(ma));
-    if (!opt) return { ok: false, grund: `« ${ma} » n est pas dans la liste des Mitarbeiter`,
-      angeboten: [...selMa.options].map((x) => n(x.text)).slice(0, 20) };
-    poser(selMa, opt.value);
-    poser(selBaustelle, "");                      // Baustelle vide = cout GENERAL : aucun chantier n est charge
-    poser(selBezahlt, "offen");                   // le paiement se jouera par « ⏳ offen — bezahlt? »
+    // CLAUSE 459 — LES TROIS LISTES DU FORMULAIRE SONT DES JosanWahl
+    // (VerwaltungBereich.jsx l.1348, 1363, 1371) : elles se posent HORS de ce
+    // relevé, par `schulungWahlen` juste après, puisque leurs options
+    // n existent dans le DOM qu une fois la feuille ouverte.
     const daten = [...form.querySelectorAll("input[type=date]")];
     if (daten.length < 2) return { ok: false, grund: `le formulaire n a que ${daten.length} champ(s) de date` };
     poser(daten[0], von); poser(daten[1], bis);
     const kosten = form.querySelector("input[type=number]");
     if (kosten) poser(kosten, "0");
-    return { ok: true, mitarbeiter: n(opt.text) };
+    return { ok: true };
   }, { thema: SCHULUNG_THEMA, ma: maName(MA), von: SCHULUNG_VON, bis: SCHULUNG_BIS });
   if (!gefuellt.ok) return { ok: false, grund: gefuellt.grund, diag: gefuellt };
   await warten(400);
+
+  // ------------------------------------------------------------
+  //  LES TROIS LISTES, PAR LE SELECTEUR DE LA MAISON.
+  //
+  //  DEUX D ENTRE ELLES SE POSENT PAR LEUR RANG, ET C EST UN CHOIX ECRIT :
+  //  leur premiere option est la BONNE et son libelle est TRADUIT —
+  //  « — allgemeine Kosten — » pour la Baustelle (le cout general : aucun
+  //  chantier n est charge) et « offen — noch nicht bezahlt » pour le
+  //  paiement (VerwaltungBereich.jsx l.1365 et l.1373, tous deux dans `tt()`).
+  //  Les chercher par leur mot ferait rougir le lot des qu un compte de la
+  //  campagne rend une autre langue ([[un-mot-se-verifie-chez-celui-qui-le-lit]]).
+  //  Le Mitarbeiter, lui, se nomme : son nom vient du cahier, pas de l ecran.
+  // ------------------------------------------------------------
+  const FORM_WURZEL = { sel: "section.sec", textSel: ".sec-n", text: "🎓", innen: ".kf-item.blau .fp-form" };
+  const maWahl = await waehlen(page, o, { innerhalb: FORM_WURZEL, index: 0 }, maName(MA), { genau: true, marke: "schulung_mitarbeiter" });
+  if (!maWahl.ok) {
+    return { ok: false, grund: `la liste « Mitarbeiter » du formulaire 🎓 : ${maWahl.grund}`,
+      diag: { art: maWahl.art, optionen: maWahl.optionen } };
+  }
+  // La Baustelle se vise par son ANCRE (`data-testid`), la seule des trois qui
+  // en porte une ; son option de tete est le cout general.
+  const bstWahl = await waehlen(page, o, "schulung-baustelle", 0, { marke: "schulung_baustelle" });
+  if (!bstWahl.ok) return { ok: false, grund: `la liste « Baustelle » (schulung-baustelle) : ${bstWahl.grund}` };
+  const zahlWahl = await waehlen(page, o, { innerhalb: FORM_WURZEL, index: 2 }, 0, { marke: "schulung_bezahlt" });
+  if (!zahlWahl.ok) return { ok: false, grund: `la liste « Bezahlt? » du formulaire 🎓 : ${zahlWahl.grund}` };
+  gefuellt.mitarbeiter = maWahl.text;
+  gefuellt.baustelle_wahl = bstWahl.text;
+  gefuellt.bezahlt_wahl = zahlWahl.text;
+  gefuellt.wahl_art = { mitarbeiter: maWahl.art, baustelle: bstWahl.art, bezahlt: zahlWahl.art };
+  await warten(300);
 
   const vorToasts = await toastWache(page);
   const gespeichert = await page.evaluate(() => {
@@ -2549,23 +2602,24 @@ export const GESTE = {
       if (!auf.ok) return { statut: "BLOCKED", lu: { avant },
         grund: `la formation est deja « bezahlt » et sa fiche ne s ouvre pas pour la remettre a « offen » : ${auf.grund}` };
       await warten(600);
-      const zurueck = await page.evaluate(() => {
-        const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
-        // DANS SA SECTION : l ecran des Schulungen n en porte qu un, mais la
-        // regle du lot est la meme partout — un formulaire se cherche chez lui.
-        const sec = [...document.querySelectorAll("section.sec")]
-          .find((s) => n((s.querySelector(".sec-n") || {}).innerText) === "🎓");
-        const form = sec && sec.querySelector(".kf-item.blau .fp-form");
-        if (!form) return { ok: false, grund: "la fiche ne s est pas ouverte" };
-        const el = [...form.querySelectorAll("select.inp")]
-          .find((s) => [...s.options].some((x) => x.value === "bezahlt"));
-        if (!el) return { ok: false, grund: "aucun select « Bezahlt? » dans la fiche" };
-        Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "value").set.call(el, "offen");
-        el.dispatchEvent(new Event("change", { bubbles: true }));
-        const b = sec.querySelector(".kf-item.blau .kf-lt-akt button.btn-prim");
-        if (!b || b.disabled) return { ok: false, grund: "aucun bouton « Speichern » actif dans la fiche" };
-        b.click(); return { ok: true };
-      });
+      // CLAUSE 459 — la liste « Bezahlt? » est la TROISIEME du formulaire
+      // (VerwaltungBereich.jsx l.1348, 1363, 1371) et c est une JosanWahl. Ses
+      // deux libelles passent par `tt()` : « offen » se prend donc par son
+      // RANG (0), qui ne depend d aucune langue. On ne peut plus la
+      // reconnaitre a la valeur « bezahlt » de son autre option — cette
+      // valeur n existe pas dans la feuille.
+      const FICHE_WURZEL = { sel: "section.sec", textSel: ".sec-n", text: "🎓", innen: ".kf-item.blau .fp-form" };
+      const offenWahl = await waehlen(page, o, { innerhalb: FICHE_WURZEL, index: 2 }, 0, { marke: "vw2_bezahlt_zurueck" });
+      const zurueck = !offenWahl.ok
+        ? { ok: false, grund: `la liste « Bezahlt? » de la fiche 🎓 : ${offenWahl.grund}` }
+        : await page.evaluate(() => {
+          const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+          const sec = [...document.querySelectorAll("section.sec")]
+            .find((s) => n((s.querySelector(".sec-n") || {}).innerText) === "🎓");
+          const b = sec && sec.querySelector(".kf-item.blau .kf-lt-akt button.btn-prim");
+          if (!b || b.disabled) return { ok: false, grund: "aucun bouton « Speichern » actif dans la fiche" };
+          b.click(); return { ok: true };
+        });
       if (!zurueck.ok) return { statut: "BLOCKED", lu: { avant }, grund: zurueck.grund };
       const offen = await abwarten(page, (thema) => {
         const n = (s) => String(s || "").replace(/\s+/g, " ").trim();

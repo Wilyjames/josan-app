@@ -107,6 +107,8 @@ export function endeIso(tag, von, bis, plusMinuten = 0) {
   return `${isoTag(d)}T${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}:00+02:00`;
 }
 
+import { waehlen, wahlFinden, wahlOptionenLesen, wocheLesen, wocheSetzen } from "./_hauswahl.mjs";
+
 // ------------------------------------------------------------
 //  LES TOASTS. Un refus de la porte du plan (`zellenRefusText`) ne laisse
 //  RIEN dans le champ : il passe par un toast qui vit trois secondes. Sans
@@ -171,32 +173,150 @@ export async function toastsHolen(page) {
 //  setter natif du prototype. Les champs sont visés par SÉLECTEUR — les
 //  placeholders, eux, sont traduits et changent avec la langue du compte.
 // ------------------------------------------------------------
+// ------------------------------------------------------------
+//  08.10.2026 · CLAUSE 459 — CE CHAMP PEUT ÊTRE UNE LISTE DE LA MAISON.
+//
+//  `feldSetzen` est appelé par 45 sondes de la campagne. Depuis la clause 459
+//  une liste de choix de l'app est une JosanWahl : un BOUTON, et non un
+//  `<select>`. Deux choses cassaient ici, et la seconde en silence :
+//   ① un sélecteur qui nomme la balise (`.wp select`, `select.k2-in.st-sel`)
+//     ne trouve plus rien, et la fonction rendait `false` — « champ absent »
+//     pour un champ parfaitement présent ;
+//   ② un sélecteur qui trouve QUAND MÊME le bouton (par une classe, par une
+//     ancre) tombait dans la branche `HTMLInputElement` : le setter posait
+//     une propriété `value` sur un `<button>`, que personne ne lit, et la
+//     fonction rendait `true`. Un vrai « oui » pour un geste qui n'a rien
+//     fait — le pire des deux ([[un-pass-qui-commente-le-desastre]]).
+//
+//  LA FONCTION GARDE SON CONTRAT À TROIS VALEURS (true / false /
+//  "option-absente") : quarante-cinq appelants le lisent. Ce qu'elle ajoute :
+//  elle RECONNAÎT une JosanWahl et y joue le vrai geste, et quand la valeur
+//  demandée n'est pas un LIBELLÉ de la feuille elle rend "option-absente" au
+//  lieu de cliquer un voisin. Sur une JosanWahl la VALEUR d'une option
+//  n'existe pas dans le DOM (JosanWahl la garde dans son état React) : une
+//  sonde qui connaît une valeur et pas un libellé doit appeler `feldWaehlen`
+//  avec le RANG. Le motif de chaque refus est gardé (`feldGrund`), parce
+//  qu'un chiffre de retour ne porte pas de phrase.
+// ------------------------------------------------------------
+
+/** Le sélecteur équivalent quand la balise `select` a été remplacée par une
+ *  JosanWahl. Le composant pose `className` sur l'ENVELOPPE `.jw` et tout le
+ *  reste (id, `data-*`, `aria-*`) sur le BOUTON `.jw-knopf` : les classes
+ *  suivent donc l'enveloppe, les attributs suivent le bouton. Rend null quand
+ *  le sélecteur ne nomme aucune balise `select` (il n'y a alors rien à
+ *  traduire). PUR, pour le banc. */
+export function alsHauswahl(selektor) {
+  const teile = String(selektor || "").split(",").map((x) => x.trim()).filter(Boolean);
+  let getroffen = false;
+  const aus = teile.map((alt) => alt.split(/\s+/).map((tok) => {
+    const m = tok.match(/^select((?:[.#][^.#[]+|\[[^\]]*\])*)$/);
+    if (!m) return tok;
+    getroffen = true;
+    const stuecke = m[1].match(/[.#][^.#[]+|\[[^\]]*\]/g) || [];
+    const klassen = stuecke.filter((x) => x.startsWith("."));
+    const rest = stuecke.filter((x) => !x.startsWith("."));
+    const huelle = ".jw" + klassen.join("");
+    const knopf = ".jw-knopf" + rest.join("");
+    return klassen.length ? huelle + " > " + knopf : knopf;
+  }).join(" ")).join(", ");
+  return getroffen ? aus : null;
+}
+
+/** Le motif du dernier refus de `feldSetzen`, par sélecteur. Un retour
+ *  `false` ne porte pas de phrase ; celui-ci la garde, pour que la sonde la
+ *  recopie dans son verdict ([[refus-motif-obligatoire]]). */
+const FELD_GRUENDE = new Map();
+export const feldGrund = (selektor) => FELD_GRUENDE.get(String(selektor)) || null;
+
 /** Pose `wert` dans l'élément n° `nth` qui répond à `selektor` (dans
  *  `wurzel`, par défaut le document). Rend true, false (absent) ou
- *  "option-absente" pour un `<select>` sans cette valeur. */
+ *  "option-absente" pour une liste de choix — `<select>` natif ou JosanWahl —
+ *  qui n'offre pas cette valeur. */
 export async function feldSetzen(page, selektor, wert, { wurzel = null, nth = 0 } = {}) {
-  return page.evaluate(({ selektor, wert, wurzel, nth }) => {
+  const sagen = (grund) => { FELD_GRUENDE.set(String(selektor), grund); return grund; };
+  const r = await page.evaluate(({ selektor, wert, wurzel, nth }) => {
     const w = wurzel ? document.querySelector(wurzel) : document;
-    if (!w) return false;
-    const el = [...w.querySelectorAll(selektor)][nth];
-    if (!el) return false;
+    if (!w) return { code: "kein-wurzel" };
+    let alle;
+    try { alle = [...w.querySelectorAll(selektor)]; }
+    catch (e) { return { code: "selektor-abgelehnt", grund: String((e && e.message) || e).slice(0, 160) }; }
+    const el = alle[nth];
+    if (!el) return { code: "fehlt", anzahl: alle.length };
+    // CLAUSE 459 — une JosanWahl ne se remplit pas par un setter.
+    if (el.classList.contains("jw-knopf") || el.classList.contains("jw") || el.querySelector(".jw-knopf")) {
+      return { code: "hauswahl" };
+    }
     el.scrollIntoView({ block: "center", behavior: "instant" });
     const proto = el.tagName === "SELECT" ? HTMLSelectElement.prototype
       : el.tagName === "TEXTAREA" ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype;
     const setter = Object.getOwnPropertyDescriptor(proto, "value").set;
     if (el.tagName === "SELECT") {
       const opt = [...el.options].find((o) => o.value === String(wert) || (o.text || "").trim() === String(wert));
-      if (!opt) return "option-absente";
+      if (!opt) return { code: "option-absente", art: "nativ", optionen: [...el.options].map((o) => (o.text || "").trim()).slice(0, 20) };
       setter.call(el, opt.value);
       el.dispatchEvent(new Event("change", { bubbles: true }));
-      return true;
+      return { code: "ok", art: "nativ" };
     }
     el.focus();
     setter.call(el, String(wert));
     el.dispatchEvent(new Event("input", { bubbles: true }));
     el.dispatchEvent(new Event("change", { bubbles: true }));
-    return true;
+    return { code: "ok", art: "feld" };
   }, { selektor, wert, wurzel, nth });
+
+  if (r.code === "ok") { FELD_GRUENDE.delete(String(selektor)); return true; }
+  if (r.code === "kein-wurzel") { sagen("la racine " + wurzel + " est absente de la page"); return false; }
+  if (r.code === "selektor-abgelehnt") { sagen("le sélecteur « " + selektor + " » est refusé par le navigateur : " + r.grund); return false; }
+  if (r.code === "option-absente") {
+    sagen("le <select> " + selektor + " n'offre ni la valeur ni le libellé « " + wert + " » — options vues : " + JSON.stringify(r.optionen));
+    return "option-absente";
+  }
+
+  // ---- la liste de la maison : par le sélecteur tel quel, ou par sa
+  //      traduction quand le sélecteur nommait la balise `select`.
+  const ziel = r.code === "hauswahl" ? selektor : alsHauswahl(selektor);
+  if (!ziel) {
+    sagen("aucun élément " + selektor + (wurzel ? " dans " + wurzel : "") + " (n° " + nth + ", " + (r.anzahl || 0) + " trouvé(s)), et le sélecteur ne nomme pas de <select> à traduire en JosanWahl");
+    return false;
+  }
+  const f = await wahlFinden(page, { sel: ziel, innerhalb: wurzel, index: nth });
+  if (!f.ok) {
+    sagen(selektor + " est absent, et sa forme de la maison « " + ziel + " » non plus : " + f.grund);
+    return false;
+  }
+  if (f.art === "nativ") {
+    // Le sélecteur traduit a ramené un <select> : le geste natif, sans détour.
+    const g2 = await waehlen(page, null, { sel: ziel, innerhalb: wurzel, index: nth }, { wert, text: String(wert) });
+    if (!g2.ok) { sagen(ziel + " : " + g2.grund); return g2.grund && /absente du <select>/.test(g2.grund) ? "option-absente" : false; }
+    FELD_GRUENDE.delete(String(selektor));
+    return true;
+  }
+  // SUR UNE HAUSWAHL, SEUL LE LIBELLÉ EXACT VAUT. Un « contient » attraperait
+  // la semaine voisine quand la sonde croit poser un index.
+  const opts = await wahlOptionenLesen(page, { sel: ziel, innerhalb: wurzel, index: nth });
+  if (!opts.ok) { sagen("la feuille de " + ziel + " ne s'ouvre pas : " + opts.grund); return false; }
+  const nz = (x) => String(x === undefined || x === null ? "" : x).replace(/\s+/g, " ").trim();
+  const rang = opts.optionen.findIndex((o) => nz(o.text) === nz(wert));
+  if (rang < 0) {
+    sagen(ziel + " est une JosanWahl (clause 459) et « " + wert + " » n'est pas un LIBELLÉ de sa feuille. Sur cette forme la VALEUR d'une option n'existe pas dans le DOM : appeler feldWaehlen(page, « " + selektor + " », <rang ou libellé>). Libellés vus : " + JSON.stringify(opts.optionen.map((o) => o.text).slice(0, 20)));
+    return "option-absente";
+  }
+  const g = await waehlen(page, null, { sel: ziel, innerhalb: wurzel, index: nth }, rang);
+  if (!g.ok) { sagen(ziel + " : " + g.grund); return false; }
+  FELD_GRUENDE.delete(String(selektor));
+  return true;
+}
+
+/** LE GESTE NOMMÉ, pour le code neuf. `ziel` est un RANG (number), un libellé,
+ *  une liste de fragments, ou { wert, text }. Rend le verdict entier de
+ *  `waehlen` : `{ ok, art, grund, text, treffer }`. */
+export async function feldWaehlen(page, selektor, ziel, { wurzel = null, nth = 0 } = {}) {
+  const hw = alsHauswahl(selektor);
+  const erst = await waehlen(page, null, { sel: selektor, innerhalb: wurzel, index: nth }, ziel);
+  if (erst.ok || !hw) return erst;
+  const zweit = await waehlen(page, null, { sel: hw, innerhalb: wurzel, index: nth }, ziel);
+  return zweit.ok ? zweit
+    : { ...zweit, grund: "ni « " + selektor + " » (" + erst.grund + ") ni sa forme de la maison « " + hw + " » (" + zweit.grund + ")" };
 }
 
 /** Fait perdre le focus au champ visé (les `onBlur` de l'app écrivent :
@@ -276,20 +396,32 @@ export const wochenKopf = (page) => page.evaluate(() => {
     kw: kopf ? ((kopf.querySelector(".wm-kw") || {}).innerText || "").replace(/\s+/g, " ").trim() : "",
     spanne: kopf ? ((kopf.querySelector(".wm-range") || {}).innerText || "").replace(/\s+/g, " ").trim() : "",
     tage: cols.map((c) => Number(((c.querySelector(".wm-n") || {}).innerText || "").trim())),
-    wochen: [...document.querySelectorAll(".wp select option")].map((op) => (op.innerText || "").replace(/\s+/g, " ").trim()),
-    gewaehlt: (() => { const s = document.querySelector(".wp select"); return s ? s.selectedIndex : null; })(),
+    // CLAUSE 459 : les semaines ne se lisent plus ici — la feuille d'une
+    // JosanWahl n'existe pas feuille fermee. `wochenKopf` ne rend donc que ce
+    // que la PAGE montre ; les semaines sont jointes par `wochenKopfVoll`.
+    wochen: null,
+    gewaehlt: null,
     leer: /Noch keine Woche/i.test(document.body.innerText || ""),
   };
 });
 
 /** Amène le plan sur la semaine du jour `tag`. Crée la semaine si elle
  *  n'existe pas encore (`.addweek`, ou l'écran vide « Woche anlegen »). */
+/** L'en-tete du plan ET les semaines du selecteur. Deux tours de page : le
+ *  relevé pur (dans la page) et l'ouverture de la feuille de la maison. */
+export async function wochenKopfVoll(page) {
+  const k = await wochenKopf(page);
+  const w = await wocheLesen(page);
+  return { ...k, wochen: w.da ? w.optionen.map((o) => o.text) : [], gewaehlt: w.da ? w.gewaehlt : null,
+    wochenArt: w.art || null, wochenGrund: w.da ? null : w.grund };
+}
+
 export async function wocheSichern(page, o, tag) {
   const soll = wochenTage(tag);
   const montag = montagVon(tag);
   const passt = (k) => k.da && k.tage.length === 7 && k.tage.every((n, i) => n === soll[i]);
 
-  let kopf = await wochenKopf(page);
+  let kopf = await wochenKopfVoll(page);
   if (passt(kopf)) return { ok: true, wie: "déjà affichée", kopf };
 
   // 1) La semaine existe-t-elle dans le sélecteur ? On l'essaie option par
@@ -297,10 +429,14 @@ export async function wocheSichern(page, o, tag) {
   const anzahl = (kopf.wochen || []).length;
   for (let i = 0; i < anzahl; i++) {
     if (i === kopf.gewaehlt) continue;
-    const ok = await feldSetzen(page, ".wp select", String(i));
-    if (ok !== true) break;
+    // CLAUSE 459 — le selecteur de semaine est une JosanWahl : on pose le
+    // RANG, qui est ici le MEME nombre que l'ancienne valeur (`value={i}`,
+    // App.jsx l.3341). Un `feldSetzen` avec `String(i)` chercherait ce chiffre
+    // dans les LIBELLES et attraperait « KW 43 » en croyant poser l'index 3.
+    const ok = await wocheSetzen(page, i);
+    if (!ok.ok) break;
     await o.attendre(1200);
-    kopf = await wochenKopf(page);
+    kopf = await wochenKopfVoll(page);
     if (passt(kopf)) return { ok: true, wie: `sélecteur, option ${i}`, kopf };
   }
 

@@ -154,6 +154,9 @@ import {
   warten, texte, norm, schreibungenAbwarten, DATENSATZ, maName,
 } from "../_vt2609-kampagne.mjs";
 import { naviZu } from "../_a9-navi.mjs";
+// CLAUSE 459 — le selecteur de la maison : il lit la FORME de la liste de
+// choix et joue le geste de cette forme, en le NOMMANT dans son verdict.
+import { wocheLesen, wocheSetzen } from "../_hauswahl.mjs";
 // 24.09.2026 — la fenetre de la sequence finale (chaine S, gestes de masse).
 import { fensterPruefen, ketteSLesen, ketteSSchreiben } from "./_schluss-fenster.mjs";
 import {
@@ -508,12 +511,13 @@ const frageWeg = (page, sek = 10) => (async () => {
 // ------------------------------------------------------------
 const zumPlan = (page, o) => zuVue(page, o, "plan", { gruppe: "PLANUNG", label: "Wochenplan" });
 
-/** Choisit l option n° `i` du selecteur de semaine (`.wp select`, valeurs =
+/** Choisit l option n° `i` du selecteur de semaine (CLAUSE 459 : une
+ *  JosanWahl, `.wp` ; le RANG est l ancienne valeur, `value={i}`,
  *  index) et rend l en-tete relu. Les quantiemes des colonnes
  *  (`.wm-dh .wm-n`) sont des CHIFFRES : la seule lecture de la semaine qui
  *  ne depende d aucune langue. */
 async function wocheWaehlen(page, o, i) {
-  const gesetzt = await feldSetzen(page, ".wp select", String(i));
+  const gesetzt = await wocheSetzen(page, i);
   await o.attendre(1400);
   return { gesetzt, kopf: await wochenKopf(page) };
 }
@@ -1673,9 +1677,9 @@ const zuBestaetigungen = async (page, o) => {
   if (!nav.ok) return { ok: false, grund: `l ecran Bestätigungen n est pas atteint : ${nav.grund}` };
   // La semaine de ce board est celle du WeekPicker, partagee avec le plan.
   if (ZUSTAND.woche) {
-    const jetzt = await page.evaluate(() => { const s = document.querySelector(".wp select"); return s ? s.selectedIndex : null; });
+    const jetzt = (await wocheLesen(page)).gewaehlt;
     if (jetzt !== ZUSTAND.woche.index) {
-      await feldSetzen(page, ".wp select", String(ZUSTAND.woche.index));
+      await wocheSetzen(page, ZUSTAND.woche.index);
       await o.attendre(1600);
     }
   }
@@ -1687,7 +1691,7 @@ const zuBestaetigungen = async (page, o) => {
     await o.attendre(400);
   }
   await o.attendre(600);
-  return { ok: true, woche: await page.evaluate(() => { const s = document.querySelector(".wp select"); return s ? s.selectedIndex : null; }) };
+  return { ok: true, woche: (await wocheLesen(page)).gewaehlt };
 };
 
 const boardLesen = (page) => page.evaluate(() => {

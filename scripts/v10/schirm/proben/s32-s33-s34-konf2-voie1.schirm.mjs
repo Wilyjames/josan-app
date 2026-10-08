@@ -50,6 +50,15 @@ const BAU = "P-KETTE-KONF2-V1-S33-BAU";
 // ---------- primitives generiques (reprises/adaptees des sondes voisines) ----------
 async function setNativ(page, handle, valeur) {
   await page.evaluate((el, v) => {
+    // CLAUSE 459 — une JosanWahl est un BOUTON : le setter de
+    // HTMLInputElement y poserait une propriete "value" que personne ne lit,
+    // et ce poseur rendrait VRAI pour un geste qui n a rien fait. On LEVE,
+    // avec le motif et le bon outil (_hauswahl.mjs).
+    if (el.classList && (el.classList.contains("jw-knopf") || el.classList.contains("jw"))) {
+      throw new Error("CLAUSE 459 : l element vise est une liste de choix de la maison (JosanWahl), pas un champ. "
+        + "Sa valeur ne se pose pas par un setter : il faut ouvrir sa feuille et cliquer une option. "
+        + "Appeler waehlen()/lireWahl() de scripts/v10/schirm/proben/_hauswahl.mjs.");
+    }
     const proto = el.tagName === "SELECT" ? window.HTMLSelectElement.prototype
       : el.tagName === "TEXTAREA" ? window.HTMLTextAreaElement.prototype : window.HTMLInputElement.prototype;
     const setter = Object.getOwnPropertyDescriptor(proto, "value").set;
@@ -313,6 +322,15 @@ async function fahrtAnlegen(page, o) {
     const card = [...document.querySelectorAll(".uk-karte")].find((c) => norm(c.innerText).includes("Neue Fahrt"));
     if (!card) return { ok: false, motif: "carte «+ Neue Fahrt» introuvable" };
     const setNativeValue = (el, value) => {
+      // CLAUSE 459 — une JosanWahl est un BOUTON : le setter de
+      // HTMLInputElement y poserait une propriete "value" que personne ne lit,
+      // et ce poseur rendrait VRAI pour un geste qui n a rien fait. On LEVE,
+      // avec le motif et le bon outil (_hauswahl.mjs).
+      if (el.classList && (el.classList.contains("jw-knopf") || el.classList.contains("jw"))) {
+        throw new Error("CLAUSE 459 : l element vise est une liste de choix de la maison (JosanWahl), pas un champ. "
+          + "Sa valeur ne se pose pas par un setter : il faut ouvrir sa feuille et cliquer une option. "
+          + "Appeler waehlen()/lireWahl() de scripts/v10/schirm/proben/_hauswahl.mjs.");
+      }
       const proto = el.tagName === "SELECT" ? window.HTMLSelectElement.prototype : window.HTMLInputElement.prototype;
       const setter = Object.getOwnPropertyDescriptor(proto, "value").set;
       setter.call(el, value);
@@ -414,6 +432,15 @@ async function materialAusgeben(page, o) {
     const modal = document.querySelector(".mat-aktion-sheet");
     if (!modal) return { ok: false, motif: "sheet introuvable" };
     const setV = (el, value) => {
+      // CLAUSE 459 — une JosanWahl est un BOUTON : le setter de
+      // HTMLInputElement y poserait une propriete "value" que personne ne lit,
+      // et ce poseur rendrait VRAI pour un geste qui n a rien fait. On LEVE,
+      // avec le motif et le bon outil (_hauswahl.mjs).
+      if (el.classList && (el.classList.contains("jw-knopf") || el.classList.contains("jw"))) {
+        throw new Error("CLAUSE 459 : l element vise est une liste de choix de la maison (JosanWahl), pas un champ. "
+          + "Sa valeur ne se pose pas par un setter : il faut ouvrir sa feuille et cliquer une option. "
+          + "Appeler waehlen()/lireWahl() de scripts/v10/schirm/proben/_hauswahl.mjs.");
+      }
       const proto = el.tagName === "SELECT" ? window.HTMLSelectElement.prototype : window.HTMLInputElement.prototype;
       Object.getOwnPropertyDescriptor(proto, "value").set.call(el, value);
       el.dispatchEvent(new Event("input", { bubbles: true }));
@@ -438,6 +465,15 @@ async function materialAusgeben(page, o) {
     const modal = document.querySelector(".mat-aktion-sheet");
     if (!modal) return { ok: false };
     const setV = (el, value) => {
+      // CLAUSE 459 — une JosanWahl est un BOUTON : le setter de
+      // HTMLInputElement y poserait une propriete "value" que personne ne lit,
+      // et ce poseur rendrait VRAI pour un geste qui n a rien fait. On LEVE,
+      // avec le motif et le bon outil (_hauswahl.mjs).
+      if (el.classList && (el.classList.contains("jw-knopf") || el.classList.contains("jw"))) {
+        throw new Error("CLAUSE 459 : l element vise est une liste de choix de la maison (JosanWahl), pas un champ. "
+          + "Sa valeur ne se pose pas par un setter : il faut ouvrir sa feuille et cliquer une option. "
+          + "Appeler waehlen()/lireWahl() de scripts/v10/schirm/proben/_hauswahl.mjs.");
+      }
       const proto = el.tagName === "SELECT" ? window.HTMLSelectElement.prototype : window.HTMLInputElement.prototype;
       Object.getOwnPropertyDescriptor(proto, "value").set.call(el, value);
       el.dispatchEvent(new Event("input", { bubbles: true }));
