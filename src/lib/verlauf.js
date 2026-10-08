@@ -23,12 +23,69 @@
 //      dateien,                   — ids des documents/justificatifs associés
 //      ref, details }             — ancrage métier libre (semaine, bloc, id…)
 // ============================================================
-import { sGet, sSet, sSeriell, frischGelesen } from "./storage.js";
+import { sGet, sSet, sSeriell, frischGelesen, sGetPraefix } from "./storage.js";
 import { queryClient } from "../data/queryClient.js";
 import { DISPO_ALLOW, DROLE_LABEL } from "./roles.js";
 
 export const EVENTLOG_KEY = "state:eventlog";
 export const EVENTLOG_ARCHIV_KEY = "state:eventlog_archiv";
+
+// ============================================================
+//  08.10.2026 · clause 480 — L'ARCHIVE NE SE RÉÉCRIT PLUS EN ENTIER À CHAQUE
+//  ACTE. ELLE S'ÉCRIT PAR TRANCHES DE JOUR.
+//
+//  LE DÉFAUT, MESURÉ LE 08.10 (lecture seule, `pg_stat_user_tables` et
+//  `length(value::text)` sur les deux mondes) :
+//
+//    monde       state:eventlog_archiv       state:eventlog    app_state n_tup_upd
+//    production  1 494 867 o — 4 139 entrées 190 701 o — 500   5 486
+//    staging     3 543 896 o — 7 266 entrées 252 427 o — 500   4 952
+//
+//  Les deux fenêtres vives sont à 500 PILE, c'est-à-dire SATURÉES. Or le
+//  débordement se recalcule à chaque écriture : `alle` vaut 501, `neu` en
+//  garde 500, et il reste UNE entrée à archiver. Donc, depuis que la fenêtre
+//  est pleine — et elle l'est sur les deux mondes — CHAQUE acte de
+//  l'application relisait et RÉÉCRIVAIT l'archive entière pour y ajouter UNE
+//  ligne. Coût d'un seul acte : 1,46 Mo + 191 Ko en production, 3,54 Mo +
+//  252 Ko au staging. Et ce coût GRANDIT avec l'histoire, sans plafond.
+//  C'est la cause que la clause 480 cherche (« Supabase dit que l'app running
+//  out du disque » alors que les deux bases ne pèsent que 85 et 42 Mo) : ce
+//  n'est pas le volume STOCKÉ, c'est le volume ÉCRIT.
+//
+//  POURQUOI DES JOURS, ET PAS DES MOIS. Les tranches par mois étaient la
+//  première idée (concept §2 bis). La mesure l'a écartée : l'archive de
+//  production ne contient QUE le mois d'octobre, 4 139 entrées en sept jours,
+//  soit 590 par jour en moyenne (2 576 le 05.10). Une tranche mensuelle
+//  atteindrait ~17 700 entrées et ~6,8 Mo avant la fin du mois : on aurait
+//  déplacé le défaut, pas corrigé. La tranche de JOUR est bornée par ce qu'un
+//  jour d'entreprise produit, elle ne grandit jamais au-delà, et son nom se
+//  DÉDUIT de l'horodatage de l'entrée — aucun compteur à tenir, aucune clef
+//  d'index à maintenir, et deux fenêtres qui archivent le même jour visent la
+//  même tranche sans s'être concertées.
+//
+//  RIEN N'EST SUPPRIMÉ, RIEN N'EST MIGRÉ. L'ancienne clef unique garde ses
+//  4 139 (prod) et 7 266 (staging) entrées, elle se LIT encore, et elle ne
+//  sera plus jamais réécrite : elle est devenue la tranche des temps anciens.
+//  Aucune migration de données n'est requise au déploiement. La décision du
+//  02.09 (« rien n'est jeté en douce ») est intacte : la conservation ne
+//  change pas, seule la FAÇON D'ÉCRIRE change.
+// ============================================================
+export const EVENTLOG_ARCHIV_TAG_PRAEFIX = "state:eventlog_archiv_tag_";
+// LE COMPTEUR EST HORS DE LA FAMILLE DES TRANCHES, et c'est voulu : il porte
+// un OBJET, pas un tableau d'entrées, et la lecture par préfixe des tranches
+// ne doit pas le ramasser comme s'il en était une. Il reste sous
+// `state:eventlog_archiv_` pour hériter de la règle « jamais de copie locale »
+// (storage.js). Il ne pèse que quelques dizaines d'octets.
+export const EVENTLOG_ARCHIV_STAND_KEY = "state:eventlog_archiv_stand";
+/** La tranche où dort l'entrée horodatée `ts` : une par jour, en UTC comme
+ *  `ts` lui-même. Un horodatage illisible ne fait PAS perdre l'entrée — elle
+ *  rejoint la tranche « sans date », qui se lit comme les autres. */
+export function archivTagKey(ts) {
+  const s = typeof ts === "string" ? ts : "";
+  return EVENTLOG_ARCHIV_TAG_PRAEFIX
+    + (/^\d{4}-\d{2}-\d{2}/.test(s) ? s.slice(0, 10) : "ohne-datum");
+}
+
 const EVENTLOG_MAX = 500;   // fenêtre vive (lectures rapides, temps réel)
 // 02.09.2026 — décision de Wilfrid, les 245 : SEUIL D'ALERTE, plus une
 // guillotine. Au-delà, les archives continuent de tout garder et le journal
@@ -115,6 +172,51 @@ export function akteurPerson(a) {
   return ROLLEN_WORTE.has(s.toLowerCase()) ? null : s;
 }
 
+// ============================================================
+//  08.10.2026 · clause 480 — LE NOMBRE D'ENTRÉES ARCHIVÉES, SANS LIRE
+//  L'ARCHIVE.
+//
+//  Le seuil d'alerte de la décision du 02.09 a besoin du TOTAL. Avant, il
+//  tombait gratuitement de la lecture de l'archive entière ; c'est justement
+//  cette lecture qu'on supprime. Un compteur de quelques dizaines d'octets le
+//  porte donc, et il se SEMENCE tout seul la première fois, en comptant ce
+//  qui existe déjà : l'ancienne clef unique plus les tranches. Ce comptage
+//  coûte une lecture complète, UNE FOIS par monde, jamais ensuite.
+//
+//  `null` VEUT DIRE « JE NE SAIS PAS », et ne doit jamais se lire comme zéro
+//  (piège connu de la maison : une source absente et un zéro disent deux
+//  choses). L'appelant archive quand même et se tait sur le seuil : bloquer
+//  l'archivage sur un compteur illisible ferait grossir la fenêtre vive sans
+//  fin, ce qui serait plus grave que l'alerte manquée.
+// ============================================================
+async function archivStandLesen() {
+  try {
+    const stand = await sGet(EVENTLOG_ARCHIV_STAND_KEY, null);
+    if (!frischGelesen(EVENTLOG_ARCHIV_STAND_KEY)) return null;
+    const n = stand && Number(stand.anzahl);
+    if (Number.isFinite(n) && n >= 0) return n;
+    // Jamais écrit : on sème, en comptant ce qui est là.
+    const alt = await sGet(EVENTLOG_ARCHIV_KEY, []);
+    if (!frischGelesen(EVENTLOG_ARCHIV_KEY)) return null;
+    const { zeilen, abgeschnitten } = await sGetPraefix(EVENTLOG_ARCHIV_TAG_PRAEFIX);
+    if (abgeschnitten) return null;   // réponse tronquée : un total faux est pire que pas de total
+    return (Array.isArray(alt) ? alt.length : 0)
+      + zeilen.reduce((s, z) => s + (Array.isArray(z.wert) ? z.wert.length : 0), 0);
+  } catch { return null; }
+}
+
+/** 08.10.2026 · clause 480 — LES TRANCHES QUI EXISTENT, pour qui doit
+ *  connaître une famille dont le nombre de membres n'est écrit nulle part :
+ *  la SAUVEGARDE (une tranche hors de la photo serait une archive perdue à la
+ *  restauration) et la SORTIE D'USINE (une tranche oubliée ferait reparaître
+ *  un journal qu'on vient d'effacer). Rend `{ zeilen: [{key, wert}],
+ *  abgeschnitten }`. LÈVE si la lecture échoue : un appelant qui sauvegarde
+ *  ou qui efface doit savoir qu'il ne sait pas, et non recevoir une liste
+ *  vide qui se lirait « il n'y en a aucune ». */
+export async function archivScheiben() {
+  return sGetPraefix(EVENTLOG_ARCHIV_TAG_PRAEFIX);
+}
+
 /** Écrit UNE entrée de Verlauf. Sérialisé sur la clé : deux modules qui
  *  tracent au même instant ne s'écrasent pas (leçon du scénario 16). */
 export function logEreignis({ aktion, akteur, rolle, domaene = "app", ref = null, details = null,
@@ -146,15 +248,41 @@ export function logEreignis({ aktion, akteur, rolle, domaene = "app", ref = null
     // n'a pas été relue au serveur, RIEN ne sort de la fenêtre vive : elle
     // dépasse un moment sa borne, la prochaine écriture en ligne archive.
     if (ueberlauf.length) {
-      const archiv = await sGet(EVENTLOG_ARCHIV_KEY, []);
-      if (!frischGelesen(EVENTLOG_ARCHIV_KEY)) {
+      // 08.10.2026 · clause 480 — CHAQUE ENTRÉE VA DANS LA TRANCHE DE SON
+      // PROPRE JOUR. Normalement il n'y en a qu'une (celle d'aujourd'hui, une
+      // seule entrée débordant à chaque acte) ; s'il y en a plusieurs parce
+      // que l'archivage avait du retard, chaque jour reçoit ce qui lui
+      // revient — jamais tout dans la tranche du dernier.
+      const nachTag = new Map();
+      for (const e of ueberlauf) {
+        const k = archivTagKey(e && e.ts);
+        if (!nachTag.has(k)) nachTag.set(k, []);
+        nachTag.get(k).push(e);
+      }
+      // 24.09.2026, et la raison n'a pas bougé — ON N'ÉCRIT QUE SUR UNE
+      // LECTURE FRAÎCHE. Une tranche n'a pas de copie locale : hors ligne,
+      // `sGet` rend le repli `[]`, et l'écrire remplacerait le jour entier par
+      // le seul débordement. Tant qu'UNE des tranches visées n'a pas été relue
+      // au serveur, RIEN ne sort de la fenêtre vive : elle dépasse un moment
+      // sa borne, et la prochaine écriture en ligne archive.
+      const gelesen = new Map();
+      let frisch = true;
+      for (const k of nachTag.keys()) {
+        const t = await sGet(k, []);
+        if (!frischGelesen(k)) { frisch = false; break; }
+        gelesen.set(k, Array.isArray(t) ? t : []);
+      }
+      if (!frisch) {
         neu = alle;
         await sSet(EVENTLOG_KEY, neu);
         try { queryClient.invalidateQueries({ queryKey: ["eventlog"] }); } catch { /* hors React */ }
         return ev;
       }
-      const vorher = Array.isArray(archiv) ? archiv : [];
-      const zusammen = [...vorher, ...ueberlauf];
+      // Le total de l'archive, que plus aucune lecture ne donne gratuitement
+      // puisqu'on ne la lit plus en entier. `null` = « je ne sais pas » : on
+      // archive quand même (conserver passe avant alerter) et on se taira.
+      const standVorher = await archivStandLesen();
+      const standNachher = standVorher == null ? null : standVorher + ueberlauf.length;
       // 02.09.2026 — décision de Wilfrid, les 245 : RIEN N'EST JETÉ EN DOUCE,
       // au second seuil comme au premier. Ce qui est remplacé :
       // `[...archiv, ...ueberlauf].slice(-ARCHIV_MAX)` — la borne coupait par
@@ -167,7 +295,16 @@ export function logEreignis({ aktion, akteur, rolle, domaene = "app", ref = null
       // journalise pas est une faute — ici l'écriture EST le journal, sa
       // trace s'ajoute donc dans la même passe, jamais par un appel
       // récursif à logEreignis, qui se bloquerait sur `sSeriell`).
-      const marke = (vorher.length <= ARCHIV_MAX && zusammen.length > ARCHIV_MAX)
+      //
+      // 08.10.2026 · clause 480 — LE TOTAL NE SE LIT PLUS DANS LA VALEUR QU'ON
+      // ÉCRIT. Avant, `vorher.length` et `zusammen.length` tombaient de la
+      // lecture de l'archive entière ; c'est précisément cette lecture-écriture
+      // qu'on supprime. Le total vient donc du compteur
+      // (`EVENTLOG_ARCHIV_STAND_KEY`). Quand il est inconnu (`null`), on
+      // n'invente pas de franchissement : la marque se tait. Conserver passe
+      // avant alerter, et une alerte fausse serait pire que tardive.
+      const marke = (standVorher != null
+        && standVorher <= ARCHIV_MAX && standNachher > ARCHIV_MAX)
         ? [{
             // 03.09.2026 (17 h) — CE CODE A UN NOM, MAINTENANT. Écrit hors de
             // `logEreignis`, il échappait au balayage de K-1676 : aucun
@@ -178,10 +315,29 @@ export function logEreignis({ aktion, akteur, rolle, domaene = "app", ref = null
             id: rid(), ts: new Date().toISOString(), domaene: "system",
             aktion: "verlauf_archiv_grenze_ueberschritten",
             akteur: "System", rolle: null, ref: null,
-            details: { archiv: zusammen.length, grenze: ARCHIV_MAX }, demo: !!demo,
+            details: { archiv: standNachher, grenze: ARCHIV_MAX }, demo: !!demo,
           }]
         : [];
-      await sSet(EVENTLOG_ARCHIV_KEY, [...zusammen, ...marke]);
+      // 08.10.2026 · clause 480 — ON N'ÉCRIT QUE LES TRANCHES TOUCHÉES.
+      // C'est tout le correctif : une entrée qui déborde fait écrire LE JOUR
+      // de cette entrée, pas les quatre mille et quelques qui le précèdent.
+      // L'ancienne clef unique (`EVENTLOG_ARCHIV_KEY`) n'est plus écrite du
+      // tout — elle se lit encore, et elle ne bougera plus jamais.
+      // La marque de franchissement rejoint la DERNIÈRE tranche touchée :
+      // celle-là est lue et écrite de toute façon, donc elle ne coûte rien de
+      // plus, et la marque reste dans le même ordre qu'avant.
+      const tage = [...nachTag.keys()];
+      const letzte = tage[tage.length - 1];
+      for (const k of tage) {
+        const dazu = k === letzte ? [...nachTag.get(k), ...marke] : nachTag.get(k);
+        await sSet(k, [...gelesen.get(k), ...dazu]);
+      }
+      // Le compteur suit. Inconnu, il reste inconnu : le réécrire avec un
+      // chiffre deviné ferait mentir la seule source du seuil.
+      if (standNachher != null) {
+        await sSet(EVENTLOG_ARCHIV_STAND_KEY,
+          { anzahl: standNachher + marke.length, stand: new Date().toISOString() });
+      }
     }
     await sSet(EVENTLOG_KEY, neu);
     try { queryClient.invalidateQueries({ queryKey: ["eventlog"] }); } catch { /* hors React */ }
@@ -339,10 +495,51 @@ export async function verlaufListe(domaene = null) {
   return domaene ? arr.filter((e) => e.domaene === domaene) : arr;
 }
 
-/** Archives (entrées sorties de la fenêtre vive) — plus récent d'abord. */
+// ============================================================
+//  08.10.2026 · clause 480 — LA LECTURE RASSEMBLE LES DEUX FORMES.
+//
+//  Les quatre lecteurs de l'archive (VerlaufView, RichtigstellungMarke,
+//  erfahrung/lesen, dokumentation/repository) reçoivent EXACTEMENT ce qu'ils
+//  recevaient : un tableau d'entrées, le plus récent d'abord. Ils n'ont rien
+//  à changer, et c'est la condition posée au correctif.
+//
+//  DEUX SOURCES, parce qu'on ne migre aucune donnée : l'ancienne clef unique
+//  (4 139 entrées en production, 7 266 au staging, figées) ET les tranches de
+//  jour, ramenées en UN SEUL aller-retour par `sGetPraefix`. Les clefs des
+//  tranches portent la date, donc l'ordre alphabétique des clefs EST l'ordre
+//  chronologique — sauf `ohne-datum`, qui n'a pas de rang et se range à la
+//  fin, derrière tout ce qui est daté.
+//
+//  LE TRI EST PAR HORODATAGE, et c'est un changement assumé. L'ancienne clef
+//  rendait l'ordre d'écriture ; à la couture entre elle et la première
+//  tranche, cet ordre et l'ordre des dates ne coïncident plus forcément (la
+//  dernière entrée de l'ancienne archive et la première tranche datent du
+//  même jour). On trie donc sur `ts`, le seul rang que le cahier §1 reconnaît
+//  (« chaque événement doit être précisément daté »). Pour un tableau déjà
+//  chronologique, le résultat est celui d'avant.
+//
+//  UNE LECTURE TRONQUÉE NE SE TAIT PAS. Si le plafond du serveur a coupé la
+//  réponse, on le DIT à la console : une archive incomplète affichée comme
+//  entière est le piège « un inconnu montré comme un fait ». Et si la lecture
+//  par préfixe échoue tout court, on rend au moins l'ancienne clef : amputé
+//  valant mieux que vide, et jamais en silence.
+// ============================================================
 export async function verlaufArchiv(domaene = null) {
   const log = await sGet(EVENTLOG_ARCHIV_KEY, []);
-  const arr = (Array.isArray(log) ? log : []).slice().reverse();
+  const alt = Array.isArray(log) ? log : [];
+  let scheiben = [];
+  try {
+    const { zeilen, abgeschnitten } = await sGetPraefix(EVENTLOG_ARCHIV_TAG_PRAEFIX);
+    if (abgeschnitten) {
+      console.warn("[verlauf] archive tronquée par le plafond du serveur : "
+        + zeilen.length + " tranches lues, il y en a peut-être davantage");
+    }
+    for (const z of zeilen) if (Array.isArray(z.wert)) scheiben = scheiben.concat(z.wert);
+  } catch (e) {
+    console.warn("[verlauf] tranches de l'archive non lues ; seule l'archive ancienne est rendue", e);
+  }
+  const arr = [...alt, ...scheiben]
+    .sort((a, b) => String((b && b.ts) || "").localeCompare(String((a && a.ts) || "")));
   return domaene ? arr.filter((e) => e.domaene === domaene) : arr;
 }
 

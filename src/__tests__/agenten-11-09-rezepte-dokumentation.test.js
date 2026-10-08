@@ -599,14 +599,24 @@ describe("⑪ chaque recette est de la forme du contrat (REZEPTE §4)", () => {
   }
 
   it("les jours du monde viennent du monde, jamais d'une date écrite à la main", () => {
-    expect(KAMPAGNE_TAGE).toHaveLength(14);
-    expect(KAMPAGNE_TAGE[0]).toBe("2026-09-24");
-    expect(KAMPAGNE_TAGE[13]).toBe("2026-10-07");
-    expect(KAMPAGNE_MONAT).toBe("2026-09");
-    expect(KAMPAGNE_JAHR).toBe("2026");
-    // L'horloge de test est APRÈS la fenêtre du cahier (contrat §1).
-    expect(new Date("2026-10-08T09:00:00+02:00").getTime())
-      .toBeGreaterThan(new Date(`${KAMPAGNE_TAGE[13]}T23:59:59+02:00`).getTime());
+    // Chaîne 13 : le banc recopiait la fenêtre du LAUF 2 (24.09 au 07.10) en
+    // dur, alors que son titre dit le contraire ; la phase 0 du LAUF 3
+    // (e960b7ef2) a régénéré le monde src/__tests__/vt2609/welt/datensatz.json
+    // sur sa propre fenêtre, et le banc rougissait sans qu'aucune recette ait
+    // bougé. Il lit désormais la fenêtre là où les recettes la lisent : le
+    // monde. L'ancienne comparaison avec l'horloge 2026-10-08 des lignes de
+    // commande des recettes est retirée : cette horloge est celle du LAUF 2 ;
+    // l'horloge d'un passage du LAUF 3 se fixe avec ses décisions ouvertes
+    // (docs/KONZEPT-VOLLUNTERNEHMENSTEST-LAUF-3-2026-10-08.md).
+    const periode = JSON.parse(readFileSync("src/__tests__/vt2609/welt/datensatz.json", "utf8")).periode;
+    const tag = (s) => new Date(`${s}T12:00:00Z`).getTime();
+    expect(KAMPAGNE_TAGE).toHaveLength(Math.round((tag(periode.bis) - tag(periode.von)) / 86400000) + 1);
+    if (periode.tage) expect(KAMPAGNE_TAGE).toHaveLength(periode.tage);
+    expect(KAMPAGNE_TAGE[0]).toBe(periode.von);
+    expect(KAMPAGNE_TAGE[KAMPAGNE_TAGE.length - 1]).toBe(periode.bis);
+    for (let i = 1; i < KAMPAGNE_TAGE.length; i++) expect(tag(KAMPAGNE_TAGE[i]) - tag(KAMPAGNE_TAGE[i - 1])).toBe(86400000);
+    expect(KAMPAGNE_MONAT).toBe(periode.von.slice(0, 7));
+    expect(KAMPAGNE_JAHR).toBe(periode.von.slice(0, 4));
   });
 
   it("une seule table de mots, et chaque recette y puise", () => {

@@ -191,6 +191,48 @@ window.storage = {
     return data ? { value: data.value, version: null, da: true } : null;
   },
 
+  // ----------------------------------------------------------
+  //  08.10.2026 · clause 480 — LIRE UNE FAMILLE DE CLEFS EN UN SEUL
+  //  ALLER-RETOUR.
+  //
+  //  POURQUOI. Le journal archivé cesse de vivre dans UNE valeur géante
+  //  (`state:eventlog_archiv`, mesurée à 1,46 Mo en production et 3,54 Mo au
+  //  staging le 08.10) et s'écrit désormais par TRANCHES DE JOUR
+  //  (`lib/verlauf.js`). Une tranche par jour, c'est au bout d'un an trois
+  //  cent soixante-cinq clefs : les relire une par une par `get` ferait trois
+  //  cent soixante-cinq allers-retours à l'ouverture du Verlauf, et l'écran
+  //  paierait en latence ce que la base gagne en écritures. Un `like` sur la
+  //  clef les rend toutes en une requête, pour les mêmes octets qu'avant.
+  //
+  //  LE PLAFOND EST ÉCRIT, et c'est un piège connu de PostgREST : sans
+  //  `limit`, la réponse est tronquée au défaut du serveur (mille lignes) SANS
+  //  erreur — une archive muette à partir de la mille et unième tranche. On
+  //  demande donc explicitement de quoi tenir des années, et l'appelant
+  //  (`sGetPraefix`) sait dire quand le plafond a été atteint.
+  //
+  //  LECTURE SEULE, et aucune version : les tranches des jours passés ne sont
+  //  plus jamais réécrites. Seule la tranche du JOUR COURANT est écrite, et
+  //  celle-là passe par `sGet`/`sSet` comme n'importe quelle clef, avec sa
+  //  version, son compare-and-swap et sa garde de lecture fraîche.
+  // ----------------------------------------------------------
+  PRAEFIX_MAX: 20000,
+  async getPraefix(praefix) {
+    // `%` et `_` sont les jokers de `like` : une clef qui en porterait
+    // élargirait la famille sans le dire. Nos préfixes n'en ont pas, et on
+    // refuse plutôt que de rendre trop.
+    if (typeof praefix !== "string" || !praefix || /[%_]/.test(praefix)) {
+      throw new Error("getPraefix : préfixe vide ou portant un joker (% ou _) — " + praefix);
+    }
+    const { data, error, status } = await supabase
+      .from("app_state").select("key,value")
+      .like("key", praefix + "%")
+      .order("key", { ascending: true })
+      .limit(window.storage.PRAEFIX_MAX);
+    if (error) throw mitStatus(error, status);
+    const zeilen = Array.isArray(data) ? data : [];
+    return { zeilen, abgeschnitten: zeilen.length >= window.storage.PRAEFIX_MAX };
+  },
+
   /** Écrit la clé. `erwartung` = { da, v } tel que lu ; absent ou version
    *  inconnue → écriture inconditionnelle (comportement d'avant).
    *  Lève { kollision: true } quand quelqu'un a écrit entre-temps. */
