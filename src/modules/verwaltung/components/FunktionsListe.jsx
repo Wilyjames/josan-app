@@ -158,11 +158,34 @@ export default function FunktionsListe({
     rufen("uebernehmen", { maId: z.maId, codes: [...z.bestaetigt, v.code] });
 
   // ⑤ LE CHOIX À LA MAIN : la même porte, le motif dit d'où vient la fonction.
+  //
+  //  08.10.2026 · CLAUSE 521, WILFRID : « On doit pouvoir zuordnen plusieurs
+  //  fonctions a un meme mitarbeiter ». L'écran savait déjà en PORTER
+  //  plusieurs, et chaque clic en AJOUTAIT une ; mais il fallait trois
+  //  gestes pour trois fonctions, choisir, valider, recommencer. « Pouvoir
+  //  en assigner plusieurs » veut dire les cocher ensemble et les poser
+  //  d'un seul coup.
+  //
+  //  UNE SEULE ÉCRITURE POUR TOUTE LA POIGNÉE, et ce n'est pas qu'un
+  //  raccourci : trois appels auraient fait trois lignes de Verlauf et
+  //  trois cloches pour UNE décision, et la porte aurait relu la fiche
+  //  entre chacun. La porte prend une LISTE depuis toujours ; on la lui
+  //  donne entière.
+  const gewaehlte = (z) => (Array.isArray(wahl[z.maId]) ? wahl[z.maId] : []);
+  const umschalten = (z, code) => setWahl((w) => {
+    const vorher = Array.isArray(w[z.maId]) ? w[z.maId] : [];
+    return { ...w, [z.maId]: vorher.includes(code)
+      ? vorher.filter((c) => c !== code) : [...vorher, code] };
+  });
   const vonHand = async (z) => {
-    const code = clean(wahl[z.maId]);
-    if (!code) return;
-    await rufen("uebernehmen", { maId: z.maId, codes: [...z.bestaetigt, code], grund: "Von Hand zugeordnet" });
-    setWahl((w) => ({ ...w, [z.maId]: "" }));
+    const codes = gewaehlte(z).filter(Boolean);
+    if (!codes.length) return;
+    await rufen("uebernehmen", {
+      maId: z.maId,
+      codes: [...z.bestaetigt, ...codes],
+      grund: codes.length > 1 ? "Von Hand zugeordnet (mehrere)" : "Von Hand zugeordnet",
+    });
+    setWahl((w) => ({ ...w, [z.maId]: [] }));
   };
   // Le catalogue moins ce que la personne porte déjà (comparé par la forme
   // normalisée : « 150 SA » et « 150 » sont la même fonction).
@@ -343,25 +366,41 @@ export default function FunktionsListe({
             {!!z.maId && !z.ausgetreten &&
               <div className="fnl-vorschlaege" data-anker="funktionsliste.von-hand">
                 <h4 className="fnl-titel">{tt("Von Hand zuordnen")}</h4>
+                {/* CLAUSE 521 : ON EN COCHE PLUSIEURS, ON POSE UNE FOIS.
+                    Une liste déroulante ne rend qu'une valeur : elle forçait
+                    un geste par fonction. Des cases rendent une POIGNÉE, et
+                    la porte prend une liste depuis toujours.
+                    La liste est bornée et défile (clauses 442, 457, 510) :
+                    le catalogue grandit, la boîte non. Chaque case porte son
+                    étiquette, qui lui donne ses 44 px au doigt. */}
+                <div className="fnl-wahlliste" data-anker="funktionsliste.von-hand-wahl">
+                  {wahlListe(z).map((f) => (
+                    <label key={f} className="fnl-wahl-zeile"
+                      title={ohneRecht || codeTitel(f)}>
+                      <input type="checkbox"
+                        checked={gewaehlte(z).includes(f)}
+                        disabled={!darfSchreiben || laeuft !== ""}
+                        data-testid={"fnl-wahl-" + z.maId + "-" + f}
+                        onChange={() => umschalten(z, f)} />
+                      <span>{codeTitel(f)}</span>
+                    </label>
+                  ))}
+                  {!wahlListe(z).length &&
+                    <p className="fnl-nichts" data-testid={"fnl-alle-" + z.maId}>
+                      {tt("Diese Person trägt bereits jede Funktion des Katalogs.")}
+                    </p>}
+                </div>
                 <div className="fnl-vorschlag">
-                  <label className="field fnl-feld">
-                    <span>{tt("Funktion")}</span>
-                    <JosanWahl value={wahl[z.maId] || ""} disabled={!darfSchreiben || laeuft !== ""}
-                      title={ohneRecht || tt("Eine Funktion aus dem Katalog wählen")}
-                      data-testid={"fnl-wahl-" + z.maId} data-anker="funktionsliste.von-hand-wahl"
-                      onChange={(e) => { const v = e.target.value; setWahl((w) => ({ ...w, [z.maId]: v })); }}>
-                      <option value="">{tt("Funktion wählen")}</option>
-                      {wahlListe(z).map((f) => <option key={f} value={f}>{codeTitel(f)}</option>)}
-                    </JosanWahl>
-                  </label>
                   <button type="button" className="btn-ghost fnl-uebernehmen"
                     data-anker="funktionsliste.zuordnen" data-testid={"fnl-zuordnen-" + z.maId}
-                    disabled={!darfSchreiben || laeuft !== "" || !clean(wahl[z.maId])}
-                    title={ohneRecht || (!clean(wahl[z.maId])
-                      ? tt("Zuerst eine Funktion wählen.")
-                      : tt("Diese Funktion in die Personalakte übernehmen"))}
+                    disabled={!darfSchreiben || laeuft !== "" || !gewaehlte(z).length}
+                    title={ohneRecht || (!gewaehlte(z).length
+                      ? tt("Zuerst mindestens eine Funktion wählen.")
+                      : tt("Diese Funktionen in die Personalakte übernehmen"))}
                     onClick={() => vonHand(z)}>
-                    {tt("Zuordnen")}
+                    {gewaehlte(z).length > 1
+                      ? `${tt("Zuordnen")} (${gewaehlte(z).length})`
+                      : tt("Zuordnen")}
                   </button>
                 </div>
               </div>}
