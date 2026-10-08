@@ -74,7 +74,8 @@ export const probe = {
   origine: "VT2609 LAUF 3 · J0, correction à l'écran des deux TÜV que la fusion de semis-staging.mjs ne remplace pas (scalaire sur objet déjà semé)",
   joue: async (page, o) => {
     if (!(await anfang(page, o))) return;
-    const nav = await naviZu(page, o, "FUHRPARK", "Fuhrpark");
+    // 08.10.2026, premier jeu du J0 à l écran : l entrée s appelle « Fahrzeugliste » (NAVG, vue fzliste), pas « Fuhrpark ».
+    const nav = await naviZu(page, o, "FUHRPARK", "Fahrzeugliste", { vue: "fzliste" });
     if (!nav.ok) { gesteErgebnis(o, { id: "l3-j0-tuev|fuhrpark|0", tag: "2026-11-25", profil: "fuhrpark", text: "Fuhrpark inatteignable" }, "BLOCKED", null, `écran Fuhrpark inatteignable — ${nav.grund || nav.aktiv}`); return; }
     await warten(800);
     for (const c of CIBLES) {

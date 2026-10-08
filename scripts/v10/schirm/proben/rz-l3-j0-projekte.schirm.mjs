@@ -67,7 +67,8 @@ export const probe = {
   origine: "VT2609 LAUF 3 · J0, Leistungszeitraum et prix des sept Projekte (chaînes vides au staging, la fusion ne les remplace pas)",
   joue: async (page, o) => {
     if (!(await anfang(page, o))) return;
-    const nav = await naviZu(page, o, "VERWALTUNG", "Projekte");
+    // 08.10.2026 : l entrée est « Projekte & Nachträge » sous PROJEKTMANAGEMENT (NAVG, vue projekte).
+    const nav = await naviZu(page, o, "PROJEKTMANAGEMENT", "Projekte & Nachträge", { vue: "projekte" });
     if (!nav.ok) { gesteErgebnis(o, { id: "l3-j0-projekte|projektmanager|0", tag: "2026-11-25", profil: "projektmanager", text: "Projekte inatteignable" }, "BLOCKED", null, `écran Projekte inatteignable — ${nav.grund || nav.aktiv}`); return; }
     await warten(800);
     for (const p of PROJEKTE) {
