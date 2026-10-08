@@ -336,7 +336,10 @@ describe("n°339 — KETTE (sens 2) : les vrais consommateurs sont câblés à l
     expect([...SUPA.matchAll(/throw error;/g)].length,
       "un `throw error` nu est revenu : il perd le statut en route").toBe(0);
     expect([...SUPA.matchAll(/throw mitStatus\(error, status\)/g)].length,
-      "chaque jet de window.storage doit porter son statut").toBe(5);
+      // 08.10.2026, clause 480 : `getPraefix` (lecture des tranches de jour
+      // du journal archivé) est la sixième porte de window.storage qui jette,
+      // et elle jette avec son statut comme les cinq autres.
+      "chaque jet de window.storage doit porter son statut").toBe(6);
   });
 
   it("⑯ `AuthGate.jsx` lit le 401 AVANT d'accuser le câble", () => {

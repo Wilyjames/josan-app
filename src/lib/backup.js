@@ -332,6 +332,15 @@ export const ZUSATZ_BACKUP_KEYS = [
   //  et du même service : dans la SAUVEGARDE, et PAS dans `STATE_KEYS` — ce
   //  qu'un reset des tableaux détruit ne change pas ici.
   "state:lohnexporte",
+  // 08.10.2026 · chaîne 14, clause 480 : LE COMPTEUR DE L'ARCHIVE PAR
+  //  TRANCHES (`lib/verlauf.js`, EVENTLOG_ARCHIV_STAND_KEY). Les tranches de
+  //  jour entrent dans la photo par `archivScheiben` (sammleBackup) ; leur
+  //  compteur, lui, est une clef unique et se range ici. Hors de la photo, une
+  //  restauration rendrait les tranches de la sauvegarde avec le compteur de
+  //  la maison écrasée, et le seuil d'alerte compterait une autre archive.
+  //  Dans la SAUVEGARDE, PAS dans `STATE_KEYS` : la sortie d'usine et
+  //  l'effacement des protocoles le remettent à zéro par leur propre passe.
+  "state:eventlog_archiv_stand",
 ];
 
 /** Tout ce qu'une photo du KV doit emporter. */
