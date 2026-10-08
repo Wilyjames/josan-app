@@ -2635,7 +2635,7 @@ export function seedeDemoKraftstoff(weeks, jetzt = new Date()) {
 
   const a2 = { id: "kfa-demo-2", maId, name: "Dorian Hellmann",
     schichtId: null, schichtInfo: null,
-    besonderheit: true, besonderheitGrund: "Material vom Lager zur Baustelle Wörth bringen",
+    besonderheit: true, motiv: "materialabholung", besonderheitGrund: "Material vom Lager zur Baustelle Wörth bringen",
     fahrzeugId: "fz-caddy", fahrzeugTyp: "auto",
     startAdresse: "Musterweg 5, Flörsheim-Dalsheim",
     zielAdresse: "Hafenbahn Wörth", hinRueck: true, umwege: [],
@@ -2645,7 +2645,7 @@ export function seedeDemoKraftstoff(weeks, jetzt = new Date()) {
 
   const a3 = { id: "kfa-demo-3", maId, name: "Dorian Hellmann",
     schichtId: null, schichtInfo: null,
-    besonderheit: true, besonderheitGrund: "Privatfahrt zum Steuerberater",
+    besonderheit: true, motiv: "sonstiges", besonderheitGrund: "Privatfahrt zum Steuerberater",
     fahrzeugId: null, fahrzeugTyp: "auto",
     startAdresse: "Musterweg 5, Flörsheim-Dalsheim",
     zielAdresse: "Mainz Innenstadt", hinRueck: true, umwege: [],
@@ -2677,7 +2677,7 @@ export function seedeDemoKraftstoff(weeks, jetzt = new Date()) {
     status: "eingereicht", createdAt: vor(8), clientRequestId: "demo-kf-4" };
   const a5 = { id: "kfa-demo-5", maId: "fabian-nack", name: "Fabian Nack",
     schichtId: null, schichtInfo: null,
-    besonderheit: true, besonderheitGrund: "Werkzeug von der Baustelle zurück ins Lager bringen",
+    besonderheit: true, motiv: "materialabholung", besonderheitGrund: "Werkzeug von der Baustelle zurück ins Lager bringen",
     fahrzeugId: "fz-corsa", fahrzeugTyp: "auto",
     startAdresse: "Musterallee 12, Griesheim",
     zielAdresse: "Lager Rodgau", hinRueck: false,
@@ -2690,7 +2690,7 @@ export function seedeDemoKraftstoff(weeks, jetzt = new Date()) {
   sSet("file:kfd-demo-6", { name: "tankbeleg_timon.png", type: "image/png", data: DEMO_PNG });
   const a6 = { id: "kfa-demo-6", maId: "timon-neuber", name: "Timon Neuber",
     schichtId: null, schichtInfo: null,
-    besonderheit: true, besonderheitGrund: "Ersatzteile für die Sicherungstechnik abholen",
+    besonderheit: true, motiv: "werkstatt", besonderheitGrund: "Ersatzteile für die Sicherungstechnik abholen",
     fahrzeugId: "fz-crafter", fahrzeugTyp: "bus",
     startAdresse: "Beispielstraße 3, Messel",
     zielAdresse: "Fachhandel Mannheim", hinRueck: true, umwege: [],
