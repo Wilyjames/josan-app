@@ -8965,3 +8965,7 @@ Sécurisée sans être pénible : sécurité forte, mais sans multiplier inutile
 « C est top » (08.10.2026, Wilfrid, CEO, à 10 h 48, dans la fenêtre de coordination, devant les sept planches avant et après de l écran Mitarbeiter au téléphone, clause 495)
 
 [→ (498) L ÉCRAN MITARBEITER AU TÉLÉPHONE REDESSINÉ (495) EST VALIDÉ PAR WILFRID : « C est top ». Reçu le 08.10.2026. Il part avec la chaîne 9 et le film se tourne dessus.]
+
+« La video n a pa besoin d aller dans une chaine..ca n entre pas dans l app..on me donne ca ici je tellechatge..je vais lutiliser pour unterweisen les mitarbeiter sur whassap » (08.10.2026, Wilfrid, CEO, à 10 h 52, dans la fenêtre de coordination)
+
+[→ (499) LE FILM N EST DANS AUCUNE CHAÎNE : IL N ENTRE PAS DANS L APP, IL EST REMIS À WILFRID ICI EN TÉLÉCHARGEMENT, ET IL SERT À L UNTERWEISUNG DES MITARBEITER PAR WHATSAPP. Reçu le 08.10.2026, confirmation de 491 et 496. Conséquences : les chaînes ne portent que du code ; les vidéos (une par thème, allemand et turc, format WhatsApp 720 x 1280) sont livrées dans la fenêtre de coordination au fur et à mesure des rendus ; aucun créneau de chaîne ne dépend du film, seul le partage de la machine (un Chrome, pause pendant une suite complète) reste à coordonner.]
