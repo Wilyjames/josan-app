@@ -154,6 +154,35 @@ const zeileAnlegen = (page, abschnitt) => page.evaluate((abschnitt) => {
  *  pousser en fin de `pers`. `feld` vaut "funktion" (le `<select>`) ou
  *  "gemeldet" (le premier `input.k2-in.cell` de la ligne : le second est
  *  « Abgerechnet als »). */
+/** La même écriture, mais sur la ligne de RANG `zeile` (et non la dernière) :
+ *  pour achever une ligne qui existait déjà. `zeile = null` vise la dernière. */
+const zeileFeldSetzen = (page, abschnitt, zeile, feld, wert) => page.evaluate(({ abschnitt, zeile, feld, wert }) => {
+  const tg = [...document.querySelectorAll("#k2-detail .k2-day")][abschnitt];
+  if (!tg) return { ok: false, grund: `la section du jour n° ${abschnitt} manque au Kasten` };
+  const zeilen = [...tg.querySelectorAll("table.k2-team:not(.k2-mat) tbody tr")];
+  const tr = zeile == null ? zeilen[zeilen.length - 1] : zeilen[zeile];
+  if (!tr) return { ok: false, grund: `la ligne n° ${zeile} manque au Kasten (${zeilen.length} ligne(s))` };
+  const el = feld === "funktion" ? tr.querySelector("select.k2-in.cell")
+    : [...tr.querySelectorAll("input.k2-in.cell")][0];
+  if (!el) return { ok: false, grund: `le champ « ${feld} » manque à la ligne` };
+  el.scrollIntoView({ block: "center" });
+  if (el.tagName === "SELECT") {
+    const opt = [...el.options].find((o) => o.value === String(wert) || (o.text || "").trim() === String(wert));
+    if (!opt) {
+      return { ok: false, grund: `la fonction « ${wert} » n'est pas offerte par le sélecteur`,
+        angeboten: [...el.options].map((o) => o.value).filter(Boolean).slice(0, 20) };
+    }
+    Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "value").set.call(el, opt.value);
+    el.dispatchEvent(new Event("change", { bubbles: true }));
+    return { ok: true };
+  }
+  el.focus();
+  Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set.call(el, String(wert));
+  el.dispatchEvent(new Event("input", { bubbles: true }));
+  el.dispatchEvent(new Event("change", { bubbles: true }));
+  return { ok: true };
+}, { abschnitt, zeile, feld, wert });
+
 const zeileSetzen = (page, abschnitt, feld, wert) => page.evaluate(({ abschnitt, feld, wert }) => {
   const tg = [...document.querySelectorAll("#k2-detail .k2-day")][abschnitt];
   if (!tg) return { ok: false, grund: `la section du jour n° ${abschnitt} manque au Kasten` };
@@ -415,14 +444,49 @@ export const probe = {
       schritte.zeilen = [];
       for (const l of k.leute) {
         const vor = await kastenLesen(page, ab.index);
-        if ((vor.zeilen || []).some((z) => norm(z.gemeldet) === norm(l.nom))) {
-          schritte.zeilen.push({ nom: l.nom, schon_da: true });
+        // ============================================================
+        //  LAUF 3, jour 2026-11-26 — « DÉJÀ LÀ » DISAIT NOMMÉE, PAS COMPLÈTE.
+        //  Une ligne qui porte le nom attendu mais une fonction VIDE (ou une
+        //  autre) sortait d'ici en `schon_da`, et la recette ne touchait plus
+        //  jamais sa fonction : le geste se jugeait ensuite sur cette ligne et
+        //  rendait FAIL, tour après tour, sans qu'aucun rejeu puisse le
+        //  réparer. On achève donc la ligne trouvée, à SON rang, avant de
+        //  passer : le nom reconnaît la ligne, la fonction reste due.
+        // ============================================================
+        const daIndex = (vor.zeilen || []).findIndex((z) => norm(z.gemeldet) === norm(l.nom));
+        if (daIndex >= 0) {
+          const schon = vor.zeilen[daIndex];
+          if (norm(schon.funktion) === norm(l.code)) {
+            schritte.zeilen.push({ nom: l.nom, schon_da: true, funktion: schon.funktion });
+            continue;
+          }
+          const nachgetragen = await zeileFeldSetzen(page, ab.index, daIndex, "funktion", l.code);
+          await o.attendre(SCHREIBEN_MS);
+          const nachher2 = await kastenLesen(page, ab.index);
+          schritte.zeilen.push({ nom: l.nom, schon_da: true, funktion_vorher: schon.funktion,
+            funktion_nachgetragen: nachgetragen, funktion_jetzt: ((nachher2.zeilen || [])[daIndex] || {}).funktion });
           continue;
         }
         const neu = await zeileAnlegen(page, ab.index);
         if (!neu.ok) return { ok: false, beansprucht, schritte, grund: neu.grund };
         await o.attendre(900);
+        // ============================================================
+        //  LAUF 3, jour 2026-11-26 — DEUX ÉCRITURES DANS LE MÊME SOUFFLE, ET
+        //  LA PREMIÈRE DISPARAÎT. MESURE : sur une DEUXIÈME ligne d'un Kasten
+        //  déjà peuplé (M02 sur B05, M11 sur B03), la fonction revenait VIDE
+        //  après rechargement, le nom étant bien là ; sur un Kasten neuf à une
+        //  seule ligne, les deux tenaient. Or une cellule qui porte une
+        //  fonction SANS nom est, pour l'app, un EMPLACEMENT LIBRE (App.jsx
+        //  l.7727 et l.7812 : `clean(pd.funktion) && !clean(pd.gemeldet)`).
+        //  Écrire la fonction puis le nom sans reprendre son souffle laissait
+        //  donc, le temps d'un battement, une ligne que l'app pouvait lire
+        //  comme une réservation, et l'écriture du nom repartait d'un état
+        //  d'avant la fonction. Les deux gestes sont deux écritures, pas une :
+        //  on attend la fenêtre de repos ENTRE elles, comme la recette le fait
+        //  déjà partout où l'app doit relire avant d'écrire.
+        // ============================================================
         const funktion = await zeileSetzen(page, ab.index, "funktion", l.code);
+        await o.attendre(SCHREIBEN_MS);
         const gemeldet = await zeileSetzen(page, ab.index, "gemeldet", l.nom);
         await zeileVerlassen(page, ab.index);
         await o.attendre(SCHREIBEN_MS);

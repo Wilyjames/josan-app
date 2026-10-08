@@ -30,11 +30,16 @@
 //  juste.
 //
 //  CE QUI EST LU DANS LE CODE, JAMAIS DEVINÉ (src/legacy/App.jsx) :
-//   · la mosaïque : `.wm-grid > .wm-col` (7 colonnes, lundi = 0), chaque
-//     colonne porte ses `.wm-card` (l.3580-3607) et ses tuiles de création
-//     `button.wm-slot` (l.3631) ou `button.wm-add` (l.3635) ; une carte = un
-//     (bloc, jour), son titre `.wm-name`, son heure `.wm-meta b`, son équipe
-//     `.wm-crow` (une par ligne d'équipe du jour) ;
+//   · le plan EN LIGNES (Wortlaut 374 à 379 et 411, relu le 08.10.2026) :
+//     `.wm-grid.wm-zeilen` porte une `section.wm-linie` par Baustelle, et
+//     chaque ligne porte ses sept cases `.wm-fach[data-tag="<jour>"]`
+//     (lundi = 0) ; une case porte ses `.wm-zelle`, et une `.wm-zelle` sa
+//     `.wm-card` : une carte = un (bloc, jour), son titre `.wm-name`, son
+//     heure `.wm-meta b`, son équipe `.wm-crow`. Les quantièmes sont dans
+//     `.wm-kopfzeile > .wm-dh[data-tag] > .wm-n`. La tuile de création
+//     `button.wm-slot` vit dans la dernière ligne, `.wm-linie-neu`, dont les
+//     cases `.wm-zelle.wm-neu` se distinguent par leur RANG. Il n'y a plus ni
+//     `.wm-col` ni `button.wm-add` dans l'app ;
 //   · le Kasten ouvert : `#k2-detail` > `.bcard.k2` d'id `kasten-<wi>-<bi>`
 //     (l.5560), son nom `input.k2-name` (l.5564) — qui appartient au KASTEN,
 //     pas au jour — puis UNE SECTION `.k2-day` PAR JOUR ALLUMÉ (l.5665),
@@ -43,8 +48,11 @@
 //     `table.k2-team:not(.k2-mat)` (l.6207 ; le MATÉRIEL porte la même classe
 //     `k2-team`, l.6398), son bouton `button.btn-addp` (l.6344, dans
 //     `.k2-teamwrap`) et son statut `select.k2-in.st-sel` (l.6424) ;
-//   · le sélecteur de semaine : `.wp select` (l.1934), la création d'une
-//     semaine `.addweek input[type=date]` + son bouton (l.6485).
+//   · la liste des semaines : `.wp .jw-knopf`, une JosanWahl (clause 459),
+//     dont les options n'existent que feuille ouverte (`.jw-blatt .jw-zeile`,
+//     posée en portail dans `body`) ; la création d'une semaine
+//     `.addweek input[type=date]` + son bouton « + Woche », et sur l'écran
+//     vide « Noch keine Woche vorhanden » le bouton « Woche anlegen ».
 //
 //  LE « × » D'UNE CARTE N'EST PAS UN EFFACEMENT DE SCHICHT quand c'est la
 //  DERNIÈRE du Kasten : `delSchicht` (l.4575) passe alors la main à `delB`
@@ -64,6 +72,10 @@
 // ============================================================
 import { warten, norm } from "./_vt2609-kampagne.mjs";
 import { aufDerMaison, naviZu, groupes, eintraege } from "./_a9-navi.mjs";
+// LAUF 3, jour 2026-11-26 : la liste des semaines est une JosanWahl
+// (clause 459), jamais un <select> natif — voir le bloc « LA SEMAINE
+// AFFICHÉE » plus bas.
+import { wahlOptionen, wahlSetzen } from "./_josan-wahl.mjs";
 
 // ------------------------------------------------------------
 //  LES DATES. Aucune ne passe par toISOString() : `new Date(2026,8,24)`
@@ -265,19 +277,39 @@ export const zurDurchfuehrung = (page, o) => naviZu(page, o, "KOMMUNIKATION", "D
 //  LA SEMAINE AFFICHÉE. On ne lit PAS l'étiquette du sélecteur : elle est
 //  localisée (`weekLabel`, src/lib/dates.js l.42, passe par
 //  `toLocaleDateString(activeLocale())`) et six langues la formatent
-//  différemment. On lit les QUANTIÈMES rendus par les en-têtes de colonnes
-//  (`.wm-dh .wm-n`, App.jsx l.3582) : des chiffres, dans toutes les langues.
+//  différemment. On lit les QUANTIÈMES rendus par les en-têtes de jours
+//  (`.wm-dh .wm-n`) : des chiffres, dans toutes les langues.
+//
+//  LAUF 3, jour 2026-11-26 — DEUX LECTURES QUI NE TROUVAIENT PLUS RIEN, ET
+//  UN JOUR ENTIER BLOQUÉ DERRIÈRE. Les seize Schichten du 26.11 sont toutes
+//  sorties en BLOCKED « la semaine du 2026-11-26 n'est ni affichée ni
+//  créable », et les quinze Mitarbeiter derrière elles aussi : deux sélecteurs
+//  de ce module visaient un écran qui n'existe plus.
+//    ① les quantièmes se lisaient sur `.wm .wm-grid > .wm-col`. Le Wochenplan
+//       est passé EN LIGNES (Wortlaut 374 à 379, puis 411 : « la colonne
+//       baustelle n a pas sa place ») : il n'y a plus une seule `.wm-col`
+//       dans l'app, et les jours vivent dans `.wm-kopfzeile > .wm-dh > .wm-n`.
+//       `tage` rendait donc toujours [], et `passt()` ne pouvait JAMAIS être
+//       vrai — même la semaine déjà affichée était déclarée absente.
+//    ② la liste des semaines se lisait sur `.wp select`. Clause 459 : toute
+//       liste de choix est une JosanWahl, dont les options n'existent dans le
+//       DOM que feuille OUVERTE. `wochen` rendait [] et la boucle du
+//       sélecteur ne tournait pas une fois.
+//  Le commentaire de ce bloc nommait déjà `.wm-dh .wm-n` ; c'est le CODE qui
+//  avait dérivé de lui. Les options ne sont plus lues ici (une lecture pure du
+//  DOM ne peut pas ouvrir la feuille) : `wocheSichern` les demande à
+//  `wahlOptionen`, et `gewaehlt` devient le TEXTE du bouton, le seul état que
+//  la liste de la maison montre fermée.
 // ------------------------------------------------------------
 export const wochenKopf = (page) => page.evaluate(() => {
   const kopf = document.querySelector(".wm .wm-head");
-  const cols = [...document.querySelectorAll(".wm .wm-grid > .wm-col")];
+  const tage = [...document.querySelectorAll(".wm .wm-kopfzeile .wm-dh .wm-n")];
   return {
     da: !!kopf,
     kw: kopf ? ((kopf.querySelector(".wm-kw") || {}).innerText || "").replace(/\s+/g, " ").trim() : "",
     spanne: kopf ? ((kopf.querySelector(".wm-range") || {}).innerText || "").replace(/\s+/g, " ").trim() : "",
-    tage: cols.map((c) => Number(((c.querySelector(".wm-n") || {}).innerText || "").trim())),
-    wochen: [...document.querySelectorAll(".wp select option")].map((op) => (op.innerText || "").replace(/\s+/g, " ").trim()),
-    gewaehlt: (() => { const s = document.querySelector(".wp select"); return s ? s.selectedIndex : null; })(),
+    tage: tage.map((n) => Number((n.innerText || "").trim())),
+    gewaehlt: (() => { const b = document.querySelector(".wp .jw-knopf .jw-wert"); return b ? (b.innerText || "").replace(/\s+/g, " ").trim() : null; })(),
     leer: /Noch keine Woche/i.test(document.body.innerText || ""),
   };
 });
@@ -292,16 +324,17 @@ export async function wocheSichern(page, o, tag) {
   let kopf = await wochenKopf(page);
   if (passt(kopf)) return { ok: true, wie: "déjà affichée", kopf };
 
-  // 1) La semaine existe-t-elle dans le sélecteur ? On l'essaie option par
-  //    option et on VÉRIFIE sur les quantièmes — un label ne prouve rien.
-  const anzahl = (kopf.wochen || []).length;
-  for (let i = 0; i < anzahl; i++) {
-    if (i === kopf.gewaehlt) continue;
-    const ok = await feldSetzen(page, ".wp select", String(i));
-    if (ok !== true) break;
+  // 1) La semaine existe-t-elle dans la liste ? Les options d'une JosanWahl
+  //    (clause 459) n'existent que feuille ouverte : `wahlOptionen` l'ouvre,
+  //    les lit et la referme. On essaie ensuite option par option, par son
+  //    RANG, et on VÉRIFIE sur les quantièmes — un label ne prouve rien.
+  const optionen = (await wahlOptionen(page, ".wp .jw-knopf")) || [];
+  for (let i = 0; i < optionen.length; i++) {
+    const r = await wahlSetzen(page, ".wp .jw-knopf", i);
+    if (!r || r.ok !== true) break;
     await o.attendre(1200);
     kopf = await wochenKopf(page);
-    if (passt(kopf)) return { ok: true, wie: `sélecteur, option ${i}`, kopf };
+    if (passt(kopf)) return { ok: true, wie: `liste des semaines, option ${i}`, kopf, optionen: optionen.length };
   }
 
   // 2) Elle n'existe pas : on la crée. Le champ est un input[type=date],
@@ -323,56 +356,95 @@ export async function wocheSichern(page, o, tag) {
 }
 
 // ------------------------------------------------------------
-//  CE QUE LA MOSAÏQUE REND, POUR UN JOUR. Rien n'est déduit : le titre,
-//  l'heure, le client, l'A-Nr et l'équipe se lisent chacun dans son propre
-//  élément (App.jsx l.3588-3606).
+//  CE QUE LE PLAN REND, POUR UN JOUR. Rien n'est déduit : le titre, l'heure,
+//  le client, l'A-Nr et l'équipe se lisent chacun dans son propre élément.
+//
+//  LAUF 3, jour 2026-11-26 — LE PLAN N'A PLUS DE COLONNES. Wortlaut 374 à
+//  379 puis 411 : le Wochenplan est EN LIGNES, une par Baustelle. La case
+//  d'un jour n'est plus `.wm-grid > .wm-col` (qui n'existe nulle part dans
+//  l'app) mais `.wm-fach[data-tag="<d>"]`, une par ligne, et le « jour »
+//  d'un plan est donc la RÉUNION de ces cases, dans l'ordre des lignes. Les
+//  trois fonctions ci-dessous lisent cette réunion ; l'ordre des cartes d'un
+//  jour reste celui du document, donc stable d'une lecture à l'autre.
 // ------------------------------------------------------------
 export const kartenLesen = (page, d) => page.evaluate((d) => {
   const t = (e) => (e ? (e.innerText || "").replace(/\s+/g, " ").trim() : "");
-  const cols = [...document.querySelectorAll(".wm .wm-grid > .wm-col")];
-  const col = cols[d];
-  if (!col) return { spalten: cols.length, fehlt: true, karten: [] };
+  const faecher = [...document.querySelectorAll(`.wm .wm-grid .wm-fach[data-tag="${d}"]`)];
+  const tageDa = document.querySelectorAll(".wm .wm-kopfzeile .wm-dh").length;
+  if (!faecher.length) return { spalten: tageDa, fehlt: true, karten: [] };
+  const karten = faecher.flatMap((f) => [...f.querySelectorAll(".wm-card")]);
   return {
-    spalten: cols.length,
-    kopf: t(col.querySelector(".wm-dh")),
-    karten: [...col.querySelectorAll(".wm-card")].map((c, i) => ({
-      i,
-      titel: t(c.querySelector(".wm-name")),
-      zustand: t(c.querySelector(".wm-state")),
-      uhrzeit: t(c.querySelector(".wm-meta b")),
-      kunde: t(c.querySelector(".wm-kunde")),
-      anr: t(c.querySelector(".wm-anr")),
-      team: [...c.querySelectorAll(".wm-crow")].map((r) => ({
-        nm: t(r.querySelector(".wm-ci b")), fn: t(r.querySelector(".wm-ci em")),
-      })),
-    })),
+    spalten: tageDa,
+    kopf: t(document.querySelector(`.wm .wm-kopfzeile .wm-dh[data-tag="${d}"]`)),
+    // LAUF 3, 2026-11-26 — LA CARTE NE PORTE PLUS LE NOM DE SA BAUSTELLE.
+    // Wortlaut 411 : « la colonne baustelle n a pas sa place » — le nom est
+    // passé sur le BANDEAU DE LA LIGNE (`.wm-zl-name`), une fois, et la carte
+    // ne garde que son heure (`b.wm-zeit`, Wortlaut 412), son statut en
+    // PASTILLE SANS TEXTE (le mot n'est que dans `title`/`aria-label`), son
+    // Kunde et son A-Nr dans `.wm-meta` SEULEMENT quand ils diffèrent de la
+    // ligne, et son équipe en `.wm-crow` (`em.wm-fn` la fonction, `b` le nom,
+    // plus de `.wm-ci`). Lire `titel` sur la carte rendait donc "" pour
+    // TOUTES les cartes, et `istDerKasten` ne reconnaissait plus un Kasten
+    // qu'elle venait elle-même de poser : chaque geste en créait un de plus.
+    // Le nom se lit maintenant là où il vit, sur la ligne qui porte la carte,
+    // et les deux valeurs de `.wm-meta` reviennent de la ligne quand la carte
+    // les lui laisse.
+    karten: karten.map((c, i) => {
+      const linie = c.closest(".wm-linie");
+      const meta = t(c.querySelector(".wm-meta"));
+      const zlMeta = t(linie && linie.querySelector(".wm-zl-meta"));
+      const st = c.querySelector(".wm-state");
+      return {
+        i,
+        titel: t(linie && linie.querySelector(".wm-zl-name")),
+        zustand: st ? String(st.getAttribute("aria-label") || st.getAttribute("title") || "").trim() : "",
+        uhrzeit: t(c.querySelector(".wm-k1 .wm-zeit")),
+        meta: meta || zlMeta,
+        team: [...c.querySelectorAll(".wm-crow")].map((r) => ({
+          nm: t(r.querySelector("b")), fn: t(r.querySelector("em.wm-fn")),
+        })),
+      };
+    }),
   };
 }, d);
 
 /** Ouvre le Kasten de la carte d'index `i` dans la colonne `d` (clic sur le
  *  NOM, jamais sur le « × » de suppression — App.jsx l.3595). */
 export const karteOeffnen = (page, d, i) => page.evaluate(({ d, i }) => {
-  const col = [...document.querySelectorAll(".wm .wm-grid > .wm-col")][d];
-  const c = col ? [...col.querySelectorAll(".wm-card")][i] : null;
+  const faecher = [...document.querySelectorAll(`.wm .wm-grid .wm-fach[data-tag="${d}"]`)];
+  const c = faecher.flatMap((f) => [...f.querySelectorAll(".wm-card")])[i] || null;
   if (!c) return false;
-  const ziel = c.querySelector(".wm-name") || c.querySelector(".wm-meta") || c;
+  // LAUF 3, 2026-11-26 : la carte n'a plus de `.wm-name`. C'est LA CARTE qui
+  // est le bouton (`role="button"`, `onClick` → `onOpen(c.bi,d)`) ; on vise
+  // son heure, qui est au milieu d'elle, et jamais le « × » ni le « ⧉ », qui
+  // arrêtent la propagation et font autre chose.
+  const ziel = c.querySelector(".wm-k1 .wm-zeit") || c;
   ziel.scrollIntoView({ block: "center", behavior: "instant" });
   ziel.click();
   return true;
 }, { d, i });
 
-/** Crée un Kasten sur le jour `d` : la tuile « ＋ Baustelle » de la colonne,
- *  ou son bouton « + Schicht » quand la colonne porte déjà trois cartes. */
+/** Crée un Kasten sur le jour `d` : la tuile « ＋ Baustelle » de la ligne
+ *  « Neue Baustelle ».
+ *
+ *  LAUF 3, jour 2026-11-26 — LA TUILE A CHANGÉ DE MAISON, ET LE REPLI
+ *  N'EXISTE PLUS. En lignes, la tuile ne vit plus dans la colonne du jour
+ *  mais dans la DERNIÈRE ligne du plan (`.wm-linie-neu`), dont les sept
+ *  cases `.wm-zelle.wm-neu` ne portent PAS de `data-tag` : elles se
+ *  distinguent par leur RANG, lundi = 0. Le repli `button.wm-add`
+ *  (« + Schicht ») a disparu de l'app ; on ne le cherche donc plus, et le
+ *  refus NOMME ce qui manque au lieu de chercher un bouton mort. La ligne
+ *  n'est rendue que sans filtre : c'est le motif qu'on rend si elle manque. */
 export const kastenAnlegen = (page, d) => page.evaluate((d) => {
-  const col = [...document.querySelectorAll(".wm .wm-grid > .wm-col")][d];
-  if (!col) return { ok: false, grund: "colonne du jour absente" };
-  const slot = [...col.querySelectorAll("button.wm-slot")].find((b) => !b.disabled && b.getClientRects().length > 0);
-  const add = [...col.querySelectorAll("button.wm-add")].find((b) => !b.disabled && b.getClientRects().length > 0);
-  const b = slot || add;
-  if (!b) return { ok: false, grund: "ni tuile « ＋ Baustelle » ni bouton « + Schicht » dans la colonne", karten: col.querySelectorAll(".wm-card").length };
+  const zellen = [...document.querySelectorAll(".wm .wm-linie-neu .wm-zelle.wm-neu")];
+  if (!zellen.length) return { ok: false, grund: "ligne « Neue Baustelle » absente du plan (un filtre est-il actif ?)" };
+  const zelle = zellen[d];
+  if (!zelle) return { ok: false, grund: `case du jour ${d} absente de la ligne « Neue Baustelle » (${zellen.length} case(s))` };
+  const b = [...zelle.querySelectorAll("button.wm-slot")].find((x) => !x.disabled && x.getClientRects().length > 0);
+  if (!b) return { ok: false, grund: "tuile « ＋ Baustelle » absente ou désactivée dans la case du jour" };
   b.scrollIntoView({ block: "center", behavior: "instant" });
   b.click();
-  return { ok: true, wie: slot ? "tuile ＋ Baustelle" : "bouton + Schicht" };
+  return { ok: true, wie: "tuile ＋ Baustelle" };
 }, d);
 
 // ------------------------------------------------------------
