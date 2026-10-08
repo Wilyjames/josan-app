@@ -44,7 +44,7 @@
 const warten = (ms) => new Promise((r) => setTimeout(r, ms));
 
 /** Les fils que le semis a posés pour la Lohnbuchhaltung. */
-const FILS_LOHN = ["M01 Jonas Weber", "M02 Emre Kaya"];
+const FILS_LOHN = ["Jonas Weber", "Emre Kaya"];
 
 /** Ce qu'un compte ordinaire ne doit PAS obtenir. */
 const VERBOTEN = [

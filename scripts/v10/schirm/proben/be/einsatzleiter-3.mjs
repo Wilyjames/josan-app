@@ -714,6 +714,14 @@ async function wiederDurchgefuehrt(page, schluessel, motif) {
 //     lecture seule, sur des lignes que ce passage-la n a pas touchees.
 // ------------------------------------------------------------
 const REPARATUR_MOTIF = "BE-EL3 Reparatur 23.09 — Feststellung vom Lauf 17.09 zurueckgestellt";
+// 08.10.2026 · LES NOMS DE CETTE LISTE RESTENT CEUX DE SEPTEMBRE, ET C EST
+// VOULU. Le monde de test est passe aux formes reelles (decision 456) : les
+// quinze hommes portent desormais un nom sans leur code. Mais ces deux lignes
+// ne nomment pas une identite VIVANTE : elles citent, au mot, ce qu une
+// Feststellung du 17.09 a ECRIT dans le registre, et c est la meme chaine qui
+// sert a la retrouver (`sollText`). Un journal garde les mots qui y ont ete
+// poses ; renommer dedans falsifierait le registre et ferait perdre la
+// Feststellung a ce geste. La regle est : l IDENTITE se renomme, le RECIT non.
 const REPARATUR_ZEILEN = [
   { name: "M03 Camille Perrin", datum: [5, 10, 26], uhrzeit: "13:00-19:00", baustelle: "VT2609-B01 Frankfurt",
     beweis: { anker: "einsatzleiter-durch-nicht-durchgefuehrt", tag: "2026-09-17" },

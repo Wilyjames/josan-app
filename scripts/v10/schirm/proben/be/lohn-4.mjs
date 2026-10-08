@@ -2552,7 +2552,7 @@ export const GESTE = {
 // ============================================================
 const LOHN_SAAT_MARKE = "BE-LOHN4-M01";
 const LOHN_SAAT_DATEI = `${LOHN_SAAT_MARKE}-Probe-${ZIEL_MONAT}.pdf`;
-const LOHN_SAAT_MA = "M01 Jonas Weber";
+const LOHN_SAAT_MA = "Jonas Weber";
 const LOHN_SAAT_WARTE_S = 240;
 /** Un PDF d une page, valide et minuscule : il ne dit rien d autre que ce
  *  qu il est. Ecrit dans le dossier temporaire, jamais dans le depot. */
