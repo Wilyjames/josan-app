@@ -102,7 +102,7 @@ Les deux dernières colonnes comptent ce qui **reste** à convertir dans le fich
 | `be/material-3.mjs` | — | feldSetzen | 3 | 3 |
 | `be/material-4.mjs` | oui | feldSetzen | 1 | 1 |
 | `be/mitarbeiter-1.mjs` | — | _hauswahl | 0 | 0 |
-| `be/mitarbeiter-3.mjs` | oui | — | 6 | 1 |
+| `be/mitarbeiter-3.mjs` | oui | _hauswahl | 1 | 1 |
 | `be/mitarbeiter-4.mjs` | oui | — | 2 | 1 |
 | `be/statistiker-1.mjs` | — | feldSetzen | 1 | 6 |
 | `be/statistiker-2.mjs` | oui | feldSetzen | 5 | 5 |
@@ -165,6 +165,8 @@ Les deux dernières colonnes comptent ce qui **reste** à convertir dans le fich
 | `be/lohn-3.mjs` | `kondiLesen` (relevé) | idem | hauswahl | rend le LIBELLÉ quand la valeur n'est pas lisible, et dit sous quelle forme |
 | `be/lohn-3.mjs` | `nachweisWahl` (l'homme et LE MOIS) | `NachweisTab.jsx` l.295, 302 | hauswahl ×2 | l'homme : sa valeur EST son nom ; le mois : `monatSetzen` recalcule `monthLabel` dans les **six langues** de la maison et cherche l'égalité |
 | `be/lohn-3.mjs` | `verlaufWahl` | la barre du Mitarbeiter-Verlauf | hauswahl | la valeur EST le nom : le geste passe des deux côtés |
+| `be/mitarbeiter-3.mjs` | le formulaire du Schicht-Tausch | `MaSonstigeAntraege.jsx` l.224, 233 | hauswahl x2 | les options lues feuille ouverte, le choix par leur RANG, et le collegue RELU par son NOM (la valeur n est plus lisible) |
+| `be/mitarbeiter-3.mjs` | la feuille de Rueckgabe | `MaterialMaBereich.jsx` l.606, 614 | hauswahl x2 | le libelle de la Baustelle n est PAS sa valeur (« nom (quantite) ») : l option se trouve par un DEBUT de chaine, se pose par son rang, et la relecture compare le debut — jamais une inclusion, qui elirait B01 dans B012. Le Zustand par son rang 0 |
 | `be/material-1.mjs` | `wochenLesen` / `wocheWaehlen(i)` / `materialDa` | `.wp` | hauswahl | `wocheLesen` / `wocheSetzen` ; la présence lit **les deux** formes |
 | `be/material-2.mjs` | `wochenwahl` (présence) | `.wp` | hauswahl | lit `select, .jw-knopf` |
 | `be/mitarbeiter-1.mjs` | `heuteSpalteSichern` (parcourt les semaines) | `.wp` | hauswahl | les semaines lues **une fois**, le choix par rang |
