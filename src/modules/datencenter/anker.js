@@ -38,3 +38,21 @@ export const DC_PAKET_BAUTEIL = "DatencenterNachweisPaket";
  *  constante. C'est l'exception qu'on accepte, et elle est dite ici.
  */
 export const DC_PAKET_TOR = "datencenter.nachweis-paket-tor";
+
+/**
+ *  WORTLAUT 455, LOT D · 08.10.2026 : LES TROIS REGARDS, LA FILE DES ZEIGER
+ *  À CONFIRMER, LA RECHERCHE DANS LE TEXTE ET LA FICHE D'UNE PIÈCE (concept
+ *  §7, §8, §10, §11). Déclarées ici pour les mêmes trois lecteurs : l'écran,
+ *  le registre des écrans et le banc.
+ */
+export const DC_BLICK_ANKER = Object.freeze([
+  "datencenter.blicke", "datencenter.blick.dokumente", "datencenter.blick.dossiers", "datencenter.blick.situationen",
+  "datencenter.suche.volltext", "datencenter.suche.stand", "datencenter.suche.text-lesen", "datencenter.suche.gruende",
+  "datencenter.dossiers", "datencenter.dossiers.gruppe", "datencenter.dossiers.deckung",
+  "datencenter.dossiers.ohne-zeiger", "datencenter.dossiers.system",
+  "datencenter.situationen", "datencenter.situationen.quellen", "datencenter.vorschlaege", "datencenter.vorschlaege.suchen",
+  "datencenter.vorschlag", "datencenter.vorschlag.bestaetigen", "datencenter.vorschlag.verwerfen",
+  "datencenter.situationen.deckung", "datencenter.situationen.ohne-zeiger",
+  "datencenter.fiche.oeffnen", "datencenter.fiche", "datencenter.fiche.herkunft", "datencenter.fiche.versionen",
+  "datencenter.fiche.zeiger", "datencenter.fiche.geschlossen", "datencenter.fiche.anforderungen",
+]);

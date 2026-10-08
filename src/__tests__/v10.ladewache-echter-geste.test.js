@@ -551,6 +551,10 @@ describe("⑦ les ecouteurs globaux de l app sur le pointeur sont ceux qui ont e
       // Tutorial joue, dans le monde d exercice ; il LIT le toucher (phase de
       // capture, aucun preventDefault, aucun stopPropagation) et n en arrete aucun.
       "modules/tutorial/TutorialSpieler.jsx": ["click"],
+      // 08.10.2026 · Wortlaut 459 : la liste maison (JosanWahl). Pose seulement
+      // quand sa feuille est ouverte ; il LIT la cible du clic pour refermer la
+      // feuille, aucun preventDefault, aucun stopPropagation. Fond neutre relu.
+      "modules/gemeinsam/JosanWahl.jsx": ["mousedown"],
     });
   });
 });

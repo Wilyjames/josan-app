@@ -11,6 +11,7 @@
 //      Sichtbar nur für Disposition/Leitung — NIE für den Mitarbeiter (§3.4).
 // ============================================================
 import { useCallback, useMemo, useState } from "react";
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
 import { frage } from "../../../lib/frage.js";
 import { dateLabel } from "../../../lib/dates.js";
@@ -83,12 +84,12 @@ function Formular({ week, mitarbeiter, akteur, onSave, onClose }) {
           pastille retirable ; la liste ne propose que ceux qui restent. */}
       <div className="st-verursacher">
         <span className="lbl">{tt("Betroffene Mitarbeiter — die Schuldfrage wird danach einzeln entschieden")}</span>
-        <select className="inp no-print w-text" value=""
+        <JosanWahl className="inp no-print w-text" value=""
           onChange={(e) => { if (e.target.value) toggleV(e.target.value); }}>
           <option value="">{tt("Mitarbeiter auswählen …")}</option>
           {(mitarbeiter || []).filter((m) => !f.verursacher.includes(m.id))
             .map((m) => <option key={m.id} value={m.id}>{m.name}</option>)}
-        </select>
+        </JosanWahl>
         <div className="st-chips no-print">
           {f.verursacher.map((id) => (
             <button key={id} className="team-pill on" onClick={() => toggleV(id)}
@@ -875,11 +876,11 @@ export default function StellungnahmeBereich({ toast, akteur = "einsatzleiter", 
                 <b className="kf-item-t">☆ {tt("Noch keine Bewertungen.")} ({ohneNote.length})</b>
               </div>
               <div className="kf-lt-akt no-print st-akt">
-                <select className="inp no-print w-text" value={ersterMa}
+                <JosanWahl className="inp no-print w-text" value={ersterMa}
                   onChange={(e) => setErsterMa(e.target.value)}>
                   <option value="">{tt("Mitarbeiter auswählen …")}</option>
                   {ohneNote.map((m) => <option key={m.id} value={m.id}>{m.name}</option>)}
-                </select>
+                </JosanWahl>
                 {aktionen.map((a) => (
                   <button key={a.quelle} className="btn-ghost sm" disabled={!ersterMa}
                     title={tt(quelleLabel(a.quelle)) + " (" + a.delta + ")"}

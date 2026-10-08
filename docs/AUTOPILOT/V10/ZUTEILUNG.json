@@ -347,7 +347,12 @@
   "442": "FENSTER-Scroll (scroll442: Standardgroesse und Scrollen ueberall, Josan denkt mit eingeschlossen)",
   "443": "FENSTER-Scroll (scroll442: alles premium, ultra schoen, raffiniert)",
   "444": "FENSTER-Dispo (dispo444 und w444-mitarbeiter: Mitarbeiterkonto und Dispo neu gezeichnet)",
-  "445": "FENSTER-Koordination (die Widmung, im Kern als Quellkommentar)"
+  "445": "FENSTER-Koordination (die Widmung, im Kern als Quellkommentar)",
+  "464": "FENSTER-Import (w440-import: Helfer ATWS ist nicht HiB)",
+  "465": "FENSTER-Import (w440-import: Helfer ATWS ist weder HiB noch ATWS BED)",
+  "466": "FENSTER-Import (w440-import: Helfer ATWS ist Arbeiter, 200 ARB)",
+  "467": "FENSTER-Import (w440-import: der Arbeiter steigt nicht in den Leistungsnachweis, aber in den Lohn)",
+  "468": "FENSTER-Koordination (Lot A der Abdeckung annulliert)"
  },
  "defekte": {
   "n339": "R23",

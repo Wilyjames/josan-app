@@ -873,7 +873,9 @@ describe("UNIT · ce que le bloc P2 n écrit pas, et les trois plafonds", () => 
     // monter a 1771 en ecrivant quatre teintes dans ses regles ; elles sont
     // devenues les jetons --nacht-*, cites partout ou elles s ecrivaient. Un
     // plafond ne monte pas : il redescend sous celui de la veille.
-    expect((corps.match(/#[0-9a-fA-F]{3,8}\b/g) || []).length, "couleurs en dur").toBe(1764);
+    // 08.10.2026 · charte du menu (181549454) : DE 1764 A 1761, les trois bleus
+    // du degrade mort de « .side » sont partis avec le code mort.
+    expect((corps.match(/#[0-9a-fA-F]{3,8}\b/g) || []).length, "couleurs en dur").toBe(1761);
     // 30.09.2026 · P5 — LE PLAFOND DES `!important` DESCEND DE 105 À 103 (P5), PUIS À 102 (311, 01.10), et
     // c'est la mesure qui le dit. P3 a mesuré 103 le 29.09 en écrivant la
     // loupe ; P2 écrivait encore 105, le compte d'avant. Un plafond qui

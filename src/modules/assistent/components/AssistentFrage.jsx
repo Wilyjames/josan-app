@@ -27,10 +27,23 @@
 // ============================================================
 import { useEffect, useRef, useState } from "react";
 import { tt, ttFor } from "../../../i18n.js";
-import { frageStellen, frageSchluessel, FRAGEN, ansichtFuerFrage } from "../../../lib/assistent/faktenraum.js";
+import { frageStellen, frageSchluessel, FRAGEN, ansichtFuerFrage, woerterDerWelt } from "../../../lib/assistent/faktenraum.js";
+// Wortlaut 456 ④ et Wortlaut 455 lot C (08.10.2026) — les ordres appelés
+// depuis l'écran, leur retour en arrière, et l'onglet « Heute ».
+import { auftragAusSatz } from "../../../lib/assistent/auftragAusSatz.js";
+import { heuteLage } from "../../../lib/assistent/heute.js";
+import {
+  dauerauftraegeLesen, dauerauftragNeu, dauerauftragMerken, dauerauftragSetzen, dauerauftragGetan,
+} from "../../../lib/assistent/dauerauftraege.js";
+import AuftragKarte from "./AuftragKarte.jsx";
+import HeuteReiter from "./HeuteReiter.jsx";
 // SMART §7.3 (07.10.2026) — le relais entre profils, et le livre qui l'envoie.
 import { relaisVorschlagen, relaisAlsAuftrag, istRelaisAntwort } from "../../../lib/assistent/staffelstab.js";
-import { auftragAusfuehren } from "../../../lib/assistent/auftragLauf.js";
+import { auftragAusfuehren, rueckgaengigAusfuehren } from "../../../lib/assistent/auftragLauf.js";
+// Wortlaut 455, lot F (concept Planungsassistent §9) : « Plane Hanau am Montag … »
+// ouvre le brouillon du Planungsassistent, une seule vérité, deux entrées.
+import { planSatz } from "../../../lib/planung/planSatz.js";
+import { satzAblegen } from "../../../lib/planung/satzPost.js";
 import { formulieren } from "../../../lib/assistent/formulierung.js";
 import { gesteAusfuehren } from "../../../lib/assistent/geste.js";
 // LOT F et LOT M (02.10.2026, clause 340) — la liste des travaux et le retour
@@ -292,6 +305,9 @@ export default function AssistentFrage({
   // lui-même : il affiche celles que l'hôte lui donne, et seulement les
   // réponses d'un relais qu'il reconnaît par leur type et leur référence.
   meldungen = null,
+  // Wortlaut 455 lot C — le monde de la file (celui de la coque) et les
+  // reports du Kompass, pour l'onglet « Heute ». Absents : « nicht gemessen ».
+  fileWelt = null, aufschuebe = null,
   // Pour le banc : un stockage et une heure injectés.
   speicher = undefined, jetzt = undefined,
 }) {
@@ -335,6 +351,8 @@ export default function AssistentFrage({
   // « nicht gemessen » au lieu de « rien ».
   const [auftraege, setAuftraege] = useState(() => (gross ? auftraegeLesen(sp) : null));
   const [rueckmeldungen, setRueckmeldungen] = useState(() => rueckmeldungenLesen(sp));
+  // Wortlaut 455 lot C — les ordres permanents de l'appareil (`null` = non lus).
+  const [dauer, setDauer] = useState(() => (gross ? dauerauftraegeLesen(sp) : null));
   const diktat = useRef(null);
   const ende = useRef(null);
   const zaehler = useRef(0);
@@ -351,10 +369,25 @@ export default function AssistentFrage({
   const kannLesen = vorlesenVerfuegbar() === true;
   const kannDiktieren = dikatVerfuegbar() === true;
 
-  const stellen = (frage) => {
+  const stellen = (frage, { dauerId = null } = {}) => {
     const q = String(frage == null ? text : frage).trim();
     if (!q) return;
-    const e = frageStellen(q, kontext, weltJetzt());
+    const w0 = weltJetzt();
+    const e = frageStellen(q, kontext, w0);
+    // Wortlaut 456 ④ — UNE PHRASE QUI N'EST PAS UNE QUESTION PEUT ÊTRE UN ORDRE.
+    // Le Faktenraum garde la priorité ; sinon le catalogue des ordres la lit, et
+    // l'ordre attend son oui dans le fil, avec son aperçu.
+    const befehl = auftragAusSatz(q, { erkannt: !!e.erkannt, tueren, woerter: woerterDerWelt(w0), jetzt: (jetzt || new Date()).toISOString() });
+    if (befehl) {
+      zaehler.current += 1;
+      const eintragB = { id: `a${zaehler.current}`, text: q, befehl, stand: "offen", dauerId, zeit: (jetzt || new Date()).toISOString() };
+      setErgebnis(null);
+      setFaden((alt) => (gross ? [...alt, eintragB] : [eintragB]));
+      setText("");
+      setReiter("gespraech");
+      return;
+    }
+    if (dauerId) dauerGetan(dauerId);
     const f = formulieren(e, sprache);
     zaehler.current += 1;
     const eintrag = { id: `a${zaehler.current}`, text: q, e, f, zeit: (jetzt || new Date()).toISOString() };
@@ -367,6 +400,47 @@ export default function AssistentFrage({
     if (neu && gross) setVerlauf(neu);
   };
 
+
+  // ------------------------------------------------------------
+  //  Wortlaut 456 ④ — LE OUI, LE NON, ET LE RETOUR EN ARRIÈRE D'UN ORDRE.
+  //  Le oui passe par le livre des ordres (`auftragAusfuehren`), qui appelle
+  //  les portes de l'hôte ; le retour par `rueckgaengigAusfuehren`, avec son
+  //  propre oui. Rien ne s'écrit ici.
+  // ------------------------------------------------------------
+  const akteurJetzt = () => (kontext && kontext.person ? { name: kontext.person.name, rolle: kontext.drole || null } : null);
+  const fadenSetzen = (id, patch) => setFaden((alt) => alt.map((x) => (x.id === id ? { ...x, ...patch } : x)));
+  // Un ordre permanent présenté a reçu sa réponse (oui ou non) : le tour est
+  // fait, le suivant se pose. Jamais avant la réponse.
+  const dauerGetan = (id) => { const r = dauerauftragGetan(sp, id); if (r && r.liste) setDauer(r.liste); };
+  const befehlJa = async (x) => {
+    if (laeuft || !x || !x.befehl || !x.befehl.auftrag) return;
+    setLaeuft(true);
+    try {
+      const lauf = await auftragAusfuehren(x.befehl.auftrag, { akteur: akteurJetzt(), tueren, speicher: sp, frage: x.text });
+      fadenSetzen(x.id, { lauf, stand: "lauf" });
+      if (gross) setAuftraege(auftraegeLesen(sp));
+      if (x.dauerId) dauerGetan(x.dauerId);
+    } finally { setLaeuft(false); }
+  };
+  const befehlNein = (x) => { fadenSetzen(x.id, { stand: "nein" }); if (x.dauerId) dauerGetan(x.dauerId); };
+  const befehlZurueck = async (x) => {
+    if (laeuft || !x || !x.lauf) return;
+    setLaeuft(true);
+    try {
+      const zurueck = await rueckgaengigAusfuehren(x.lauf, { tueren, akteur: akteurJetzt() });
+      fadenSetzen(x.id, { zurueck, stand: "zurueck" });
+    } finally { setLaeuft(false); }
+  };
+  const dauerNeu = ({ satz, rhythmus }) => {
+    const a = dauerauftragNeu({ satz, rhythmus, person: kontext && kontext.person, jetzt: (jetzt || new Date()).toISOString() });
+    if (a.refus) return a.refus;
+    const liste = dauerauftragMerken(sp, a);
+    if (!liste) return { code: "ungelesen", text: "Die Liste wurde nicht gelesen: es wird nichts überschrieben." };
+    setDauer(liste);
+    return null;
+  };
+  const dauerStand = (id, stand) => { const r = dauerauftragSetzen(sp, id, stand, (jetzt || new Date()).toISOString()); if (r && r.liste) setDauer(r.liste); };
+  const fileWeltJetzt = () => (typeof fileWelt === "function" ? fileWelt() : fileWelt);
 
   const lesen = (eintrag) => {
     if (spricht === eintrag.id) { vorlesenStoppen(); setSpricht(null); return; }
@@ -497,7 +571,7 @@ export default function AssistentFrage({
 
       {gross ? (
         <nav className="ja-reiter" data-anker="assistent.reiter">
-          {[["gespraech", "Unterhaltung"], ["auftraege", "Aufträge"], ["favoriten", "Favoriten"], ["verlauf", "Verlauf"]].map(([id, label]) => (
+          {[["heute", "Heute"], ["gespraech", "Unterhaltung"], ["auftraege", "Aufträge"], ["favoriten", "Favoriten"], ["verlauf", "Verlauf"]].map(([id, label]) => (
             <button key={id} type="button" className={"ja-reit" + (reiter === id ? " ja-reit-an" : "")}
               data-anker={"assistent.reiter-" + id} aria-pressed={reiter === id} onClick={() => setReiter(id)}>
               {tt(label)}
@@ -509,6 +583,15 @@ export default function AssistentFrage({
       {gross && reiter === "auftraege" ? (
         <AuftraegeListe auftraege={auftraege} lage={auftraegeLage(auftraege, { jetzt: jetzt ? new Date(jetzt).toISOString() : null })}
           busy={laeuft} onAnnehmen={auftragAnnehmen} onVerwerfen={auftragVerwerfen} />
+      ) : null}
+
+      {gross && reiter === "heute" ? (
+        <HeuteReiter busy={laeuft}
+          lage={heuteLage({ profil: kontext && kontext.drole, welt: fileWeltJetzt() || null, auftraege,
+            dauerauftraege: dauer, aufschuebe, jetzt: (jetzt || new Date()).toISOString() })}
+          dauerListe={dauer}
+          onVorbereiten={(a) => stellen(a.satz, { dauerId: a.id })}
+          onNeu={dauerNeu} onStand={dauerStand} />
       ) : null}
 
       {gross && reiter === "favoriten" ? (
@@ -585,10 +668,24 @@ export default function AssistentFrage({
                     onClick={() => stern(x.text)}><span aria-hidden="true">{istFavorit(favoriten, x.text) ? "★" : "☆"}</span></button>
                 </div>
               ) : null}
-              <Antwort eintrag={x} sprache={sprache} laeuft={laeuft} kannLesen={kannLesen}
+              {x.befehl ? (
+                <AuftragKarte befehl={x.befehl} lauf={x.lauf || null} zurueck={x.zurueck || null} stand={x.stand} busy={laeuft}
+                  onJa={() => befehlJa(x)} onNein={() => befehlNein(x)} onZurueck={() => befehlZurueck(x)} />
+              ) : null}
+              {x.befehl ? null : <Antwort eintrag={x} sprache={sprache} laeuft={laeuft} kannLesen={kannLesen}
                 spricht={spricht === x.id} onLesen={() => lesen(x)} onVorschlag={vorschlag} onGeste={ausfuehren}
                 onKorrektur={(neu) => stellen(neu)}
-                relais={relaisFuer(x)} onRelais={relaisSenden} />
+                relais={relaisFuer(x)} onRelais={relaisSenden} />}
+              {/* Wortlaut 455, lot F (§9) : une phrase « Plane … » se reconnaît ici
+                  et s'ouvre dans le Planungsassistent, en brouillon. Le geste
+                  ne paraît que si l'hôte donne la porte de navigation. */}
+              {!x.briefing && tueren && typeof tueren.gehZu === "function" && planSatz(x.text).erkannt ? (
+                <div className="ja-gesten" data-anker="assistent.plan-satz">
+                  <button type="button" className="ja-btn ja-btn-stark" data-anker="assistent.plan-satz-oeffnen"
+                    onClick={() => { if (satzAblegen(x.text)) tueren.gehZu({ view: "plan" }); }}>
+                    {tt("Im Planungsassistenten als Entwurf öffnen")}</button>
+                </div>
+              ) : null}
               {/* LOT M — le retour se pose sous une REPONSE, jamais sous un
                   refus ni sous une question de precision : on ne demande pas
                   si une porte fermee a ete utile. L indicateur ne parait que

@@ -136,10 +136,22 @@ export function useDatencenter(weeks, { drole = "" } = {}) {
       filtereDokumente(basis, { suche, kategorie }),
       { feld: einst.sortFeld, richtung: einst.sortRichtung, kategorien: einst.kategorien });
   }, [meine, suche, kategorie, einst, nurOffen]);
+  // WORTLAUT 455, LOT D : la recherche avec les mots de la maison et le texte
+  // des pièces (`lib/dokument/suche.js`) filtre elle-même ; elle part de la
+  // même liste, SANS la sous-chaîne d'aujourd'hui (deux filtres en série
+  // auraient rendu « A-104 » introuvable dès que le nom ne le porte pas).
+  const sichtbarOhneSuche = useMemo(() => {
+    const basis = nurOffen
+      ? meine.filter((d) => d.bearbStatus === "neu" || d.bearbStatus === "in_bearbeitung")
+      : meine;
+    return sortiereDokumente(
+      filtereDokumente(basis, { suche: "", kategorie }),
+      { feld: einst.sortFeld, richtung: einst.sortRichtung, kategorien: einst.kategorien });
+  }, [meine, kategorie, einst, nurOffen]);
 
   return {
     laedt: einstQ.isLoading || quellenQ.isLoading,
-    alle, meine, sichtbar, zaehler, papierkorb, setPapierkorb, imPapierkorb,
+    alle, meine, sichtbar, sichtbarOhneSuche, zaehler, papierkorb, setPapierkorb, imPapierkorb,
     bilanz: zahlen, badge: datencenterBadge(aktive, drole),
     nurMeine, setNurMeine, nurOffen, setNurOffen,
     // 03.09.2026 — K-1725 : l'écran connaît déjà son profil (`drole`), il le
@@ -161,5 +173,9 @@ export function useDatencenter(weeks, { drole = "" } = {}) {
     sortSetzen: (feld, richtung) => datencenterRepository.einstellungenSpeichern({ sortFeld: feld, sortRichtung: richtung }),
     kategorienSetzen: (ids) => datencenterRepository.einstellungenSpeichern({ kategorien: ids }),
     refresh: () => { einstQ.refetch(); quellenQ.refetch(); },
+    // WORTLAUT 455, LOT D : les magasins bruts et la couche de suivi, pour que
+    // les trois regards lisent par le lecteur commun SANS relire les sources.
+    quellen: quellenQ.data || null,
+    statusOverlay: statusQ.data || null,
   };
 }

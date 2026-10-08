@@ -22,6 +22,7 @@
 // ============================================================
 import { sGet, sSet, DEMO, dualSchreiben, seriellesRepository } from "../../lib/storage.js";
 import { torWache } from "../../lib/torwache.js";
+import { nachZeilenLoeschungReindexieren } from "../../lib/schichtSpeicher.js";
 import { isoWeek } from "../../lib/dates.js";
 import { clean, gleicherName } from "../../lib/format.js";
 import { weekEinsaetze, setBestaetigungsTor } from "../../lib/woche.js";
@@ -407,6 +408,24 @@ const _bestaetigungRepositoryRoh = {
       vorher: `b>=${ab}`, nachher: `b>=${ab + 1}`,
       details: { tag, abBlock: ab, verschoben } });
     return verschoben;
+  },
+
+  // 08.10.2026 · Wortlaut 456 ③ — la rangée `pi` du Kasten `bi` a été effacée
+  // (`delPersonenZeile`) : les Bestätigungen des rangées suivantes remontent
+  // d'un cran, celle de la rangée effacée part avec elle. La règle est pure
+  // (lib/baustelleCascade.js `nachZeilenLoeschungReindexieren`) ; ici la
+  // lecture, l'écriture sérialisée et la trace n°158.
+  /** Rend `{ verschoben, entfernt }`. */
+  async zeileEntfernt(tag, bi, pi) {
+    if (!tag) return { verschoben: 0, entfernt: 0 };
+    const conf2 = await sGet(CONF2_KEY, {});
+    const r = nachZeilenLoeschungReindexieren({ weekTag: tag, speicher: { [CONF2_KEY]: conf2 || {} } }, bi, pi);
+    if (!r.geaendert.length) return r.zahl;
+    await sSet(CONF2_KEY, r.speicher[CONF2_KEY]);
+    await spure({ aktion: "bestaetigungen_verschoben", ref: tag,
+      vorher: `b${bi}:p>=${pi}`, nachher: `b${bi}:p>=${pi}-1`,
+      details: { tag, block: bi, zeile: pi, ...r.zahl } });
+    return r.zahl;
   },
 };
 // Écritures SÉRIALISÉES (25.07) : deux actions simultanées sur ce magasin

@@ -8,6 +8,7 @@
 //  s'en charge.
 // ============================================================
 import { useMemo, useState } from "react";
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
 import { unterkunftZuordnungRepository } from "../repository.js";
 // n°124 : la boîte de la maison remplace la fenêtre système —
@@ -273,11 +274,11 @@ export default function UnterkunftZuordnungen({ unterkuenfte = [], zuordnungen =
             <div className="uk-kopf"><b className="uk-name">+ {tt("Neue Zuordnung")}</b></div>
             <div className="fgrid" style={{ marginTop: 8 }}>
               <label>{tt("Unterkunft")}
-                <select className="inp" value={form.unterkunftId}
+                <JosanWahl className="inp" value={form.unterkunftId}
                   onChange={(e) => setForm({ ...form, unterkunftId: e.target.value })}>
                   <option value="">{tt("— wählen —")}</option>
                   {unterkuenfte.map((u) => <option key={u.id} value={u.id}>🏠 {u.name}</option>)}
-                </select></label>
+                </JosanWahl></label>
               <label>{tt("Baustelle")}
                 <input className="inp" list="ukz-baustellen" value={form.baustelle}
                   onChange={(e) => setForm({ ...form, baustelle: e.target.value })} /></label>

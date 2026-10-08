@@ -16,7 +16,7 @@ export function optionenVon(children) {
   const aus = [];
   React.Children.forEach(children, (k) => {
     if (!k || typeof k !== "object" || k.type !== "option") return;
-    const p = k.props || {};
+    const p = k.props;   // un élément React porte toujours ses props
     const text = typeof p.children === "string" ? p.children
       : Array.isArray(p.children) ? p.children.filter((x) => typeof x === "string" || typeof x === "number").join("")
         : p.children == null ? "" : String(p.children);

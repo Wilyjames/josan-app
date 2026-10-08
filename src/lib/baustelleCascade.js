@@ -9,6 +9,7 @@ import { logEreignis } from "./verlauf.js";
 import { clean, slug } from "./format.js";
 import { queryClient } from "../data/queryClient.js";
 import { blockHatEinsatz, aktiveBaustellenNamen } from "./woche.js";
+import { DUPLIKATION_SCHICHT_SPEICHER } from "./schichtSpeicher.js";
 // S77 (05.09.2026) : « ce qui est encore dehors » se compte avec l'autorite du
 // module Materiel, jamais avec une seconde arithmetique recopiee ici.
 import { MAT_ABGANG, mengeZahl } from "../modules/material/logic.js";
@@ -297,11 +298,11 @@ function remapRefRecord(value, plan) {
  *  déjà (l.731). Une clé de plus ici, et elle est réindexée des deux côtés. */
 export const DUPLIKATION_PIPE_SPEICHER = ["state:ln", "state:rechnungzuordnung",
   "state:baustellenfotos", "state:dateien_status", "state:elkontrolle"];
-/** Les magasins indexés `<weekTag>_<name>` → `b<bi>:t<d>[:p<pi>]`.
- *  `state:durchfuehrung` y est parce que le commentaire de la suppression le
- *  dit déjà : « sans réindexation, un "nicht durchgeführt" GLISSERAIT sur le
- *  chantier qui prend la place » — une paie coupée au mauvais homme. */
-export const DUPLIKATION_SCHICHT_SPEICHER = ["state:conf2", "state:durchfuehrung"];
+//  `DUPLIKATION_SCHICHT_SPEICHER`, les magasins indexés `<weekTag>_<name>` →
+//  `b<bi>:t<d>[:p<pi>]`. 08.10.2026 (Wortlaut 456 ③) : la liste vit dans lib/schichtSpeicher.js,
+//  module léger sans import, pour que le repository des Bestätigungen la lise
+//  sans tirer toute la cascade. Une seule définition, réexportée ici.
+export { DUPLIKATION_SCHICHT_SPEICHER, nachZeilenLoeschungReindexieren } from "./schichtSpeicher.js";
 
 /** Le décalage d'une insertion en `bi+1` : ce qui est avant ou à `bi` ne bouge
  *  pas, ce qui est après avance d'un rang. Écrit une seule fois. */
