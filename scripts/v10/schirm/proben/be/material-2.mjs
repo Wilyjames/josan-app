@@ -3018,7 +3018,23 @@ export const SAAT = {
 //  de « BE-MAT2 <jour> ») et `abwGrund` (le motif Pflicht d un destinataire
 //  hors plan) ; sans elles, rien ne change pour les ancres de ce lot.
 // ============================================================
+/** AUDIT DU 08.10.2026 (lot 1) : les Baustellen offertes par le formulaire
+ *  ouvert de la fiche, sous les deux formes. Sur la JosanWahl
+ *  (MaterialAktionSheet.jsx l.268 en Ausgabe), le rang 0 est l invite
+ *  « Baustelle wählen » et le libelle des autres EST le nom. Un <select>
+ *  natif garde sa lecture d avant (les valeurs non vides du premier). */
+async function sheetBaustellen(page) {
+  const hauswahl = await page.evaluate(() => !!document.querySelector(".modal.mat-aktion-sheet .fp-form .jw-knopf"));
+  if (!hauswahl) {
+    const f = await sheetLesen(page);
+    return (((f && f.selects) || [])[0] || { optionen: [] }).optionen.filter(Boolean);
+  }
+  const o = await wahlOptionenLesen(page, { innerhalb: ".modal.mat-aktion-sheet .fp-form", index: 0 });
+  return o.ok ? o.optionen.slice(1).map((x) => x.text).filter(Boolean) : [];
+}
+
 export {
   zumQr, qrReiter, QR, QR_SEK, abwarten, artikelSuche, sheetOeffnen, sheetModus, sheetLesen,
   sheetFeld, sheetSchliessen, empfaengerSetzen, ausgabeBuchen, journalLesen, journalAbwarten,
+  sheetBaustellen,
 };
