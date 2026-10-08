@@ -8569,3 +8569,10 @@ Sécurisée sans être pénible : sécurité forte, mais sans multiplier inutile
 [→ (471) LES ROUGES DE LA CHAÎNE 6 SE CORRIGENT ET LA CHAÎNE DÉPLOIE. Reçu le
    08.10.2026 ; l'agent de la chaîne 6 corrige en amont, rejoue seuls, pose,
    déploie sur les deux mondes et mesure ; la chaîne 7 suit (470).]
+
+« il doit ne doit pas freiner le deploiement...qu on ne l attende pas pour deploiyer..que son deploiement arrive a la fin quand tout est fini » (08.10.2026, Wilfrid, CEO, à 3 h 52, sur le lot H de la Seitenabdeckung)
+
+[→ (472) LE LOT H (SEITENABDECKUNG) NE FREINE AUCUN DÉPLOIEMENT : ON NE
+   L'ATTEND PAS ; SON TRAVAIL PART DANS LA DERNIÈRE CHAÎNE, QUAND TOUT EST
+   FINI. Reçu le 08.10.2026. Les chaînes 6 et 7 partent sur la tête du socle
+   sans la branche w455-lot-h ; elle se fusionne et se déploie en dernier.]
