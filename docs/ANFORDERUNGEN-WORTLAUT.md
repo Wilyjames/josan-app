@@ -9109,6 +9109,8 @@ Sécurisée sans être pénible : sécurité forte, mais sans multiplier inutile
 
 « regarde les erreur c est a corriger....il ya bcp d erreur comme ca dans l application » (08.10.2026, Wilfrid, CEO, à 16 h 25, dans la fenêtre de coordination, avec une capture du bureau en production : dans le Wochenplan, la liste des semaines « KW 41 · 05.10-11.10.26 » ouverte, et ses lignes rendues dans une colonne de quelques pixels de large, les caractères empilés verticalement, illisibles, la coche sur la ligne choisie)
 
+« regarde » (08.10.2026, Wilfrid, CEO, à 16 h 35, dans la fenêtre de coordination, avec une seconde capture du bureau : la modale « Sollbesetzung » d une Baustelle (Niederbrechen), la liste « Funktion hinzufügen » ouverte, chaque ligne une grande carte avec une pastille « 175 » puis « SA W » sur une deuxième ligne, « 200 / ARB », « 225 / ARB », lignes de plus de 60 px, texte replié, feuille coupée par le bord et la barre de défilement de la modale ; même famille que 512, ajoutée à la revue)
+
 [→ (512) LES LISTES DE L'APP RENDENT LEURS LIGNES ÉCRASÉES EN UNE COLONNE
    ILLISIBLE ; IL Y A BEAUCOUP D'ERREURS DE CE GENRE DANS L'APPLICATION, À
    CORRIGER. Reçu le 08.10.2026. Lecture de la coordination : la liste maison
