@@ -8721,3 +8721,13 @@ Sécurisée sans être pénible : sécurité forte, mais sans multiplier inutile
    nom réel ; le semis se vérifie écran par écran au navigateur sur les
    seize profils ; la démo reste séparée du monde réel (Werksreset, données
    de test gardées). Puis la chaîne 8 déploie.]
+
+« La chaine 9 sera donc le seitenabdeckung.. » (08.10.2026, Wilfrid, CEO, à 5 h 14, dans la fenêtre de coordination)
+
+[→ (485) L'ORDRE DES CHAÎNES : LA CHAÎNE 7 (EN COURS) PORTE LE SOCLE DE LA
+   NUIT SANS LA SEITENABDECKUNG ; LA CHAÎNE 8 PORTE LES DONNÉES DE DÉMO
+   (484) ; LA CHAÎNE 9 PORTE LA SEITENABDECKUNG À 100 % (473, 478). Reçu le
+   08.10.2026. Les lots revenus entre-temps (responsive en portrait 474,
+   lecture avant signature 475, notifications et migrations 477, la carte des
+   Entscheidungen, le film du Mitarbeiter) entrent dans la chaîne prête au
+   moment de leur pose.]
