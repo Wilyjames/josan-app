@@ -5478,7 +5478,6 @@ function Dispo(props){
         onKeyDown={(e)=>{if(e.key==="Escape")dossierZu();}}>
         <div className="jd-tiroir-kopf"><span className="jd-tiroir-titel"><JosanMarke/><b>{tt("Dossier")}</b></span>
           <span className="jd-tiroir-knoepfe">
-            <button type="button" className="jd-g" data-anker="dossier.link-kopieren" title={tt("Link kopieren")} onClick={linkKopieren}>🔗 {tt("Link kopieren")}</button>
             <button type="button" className="jd-g" data-anker="dossier.zur-liste"
               onClick={()=>{setSmartDossier(null);setDossierStapel(dossierStapel||(dossierAkte?dossierAkte.stand:DOSSIER_STAND.OFFEN));}}>{tt("Alle Dossiers")}</button>
             <button type="button" className="jd-g" data-anker="dossier.schliessen"
@@ -10701,11 +10700,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
                photos emploient déjà. Elle ouvre les deux portes de la Schicht
                (Checkliste, Kontrolle) ; une SECONDE identité les aurait fait
                parler d'un autre dossier que le reste de la maison. */
-            /* 08.10.2026 · Wortlaut 455, lot H (recette sd-r3) : un Kasten SANS nom n'est pas encore
-               une Baustelle. La clé était posée quand même, et les deux portes de la phase C
-               s'ouvraient sur un chantier qui n'existe pas ; sans clé, le panneau les ferme et dit
-               pourquoi (« Ohne Baustelle lässt sich der Schirm nicht öffnen. »). */
-            baustelleKey={((b.titles||[]).find(Boolean))?`${week.tag}|${zDetail.bi}`:""}
+            baustelleKey={`${week.tag}|${zDetail.bi}`}
             nurLesen={nurLesen||monatSperrt(zDetail.d)}
             akteur={akteurPerson(verlaufAkteur())||DROLE_LABEL[drole]||"Einsatzplanung"}
             jetzt={()=>new Date().toISOString()}

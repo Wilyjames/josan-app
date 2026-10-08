@@ -27,7 +27,7 @@ import { ladewacheSchliessen } from "../ladewache.mjs";
 import { rezepteVon, rezeptErgebnis } from "./_u-beweis.mjs";
 
 const SCHIRM = "lnw-vorbereitung";
-const B01 = process.env.JOSAN_U310_BAUSTELLE || "VT2609-B01"; // Wortlaut 455 lot H : la Baustelle se règle, la sonde ne vise plus un seul monde
+const B01 = "VT2609-B01";
 const schlaf = (ms) => new Promise((r) => setTimeout(r, ms));
 const kurz = (e) => String((e && e.message) || e).slice(0, 240);
 const deutsch = (lang) => !lang || /^de/i.test(String(lang));
