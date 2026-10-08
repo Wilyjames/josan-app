@@ -172,7 +172,8 @@ describe("n302 SOURCE — les trois écritures de lecture lisent enfin le drapea
     expect(BELL).not.toMatch(/quittiert && [^\n]*bestaetigen\(/);
     expect(BELL).not.toMatch(/quittiert && [^\n]*ablehnen\(/);
     // …ni le champ de langue du salarié n'a changé de main dans ce tick.
-    expect(APP).toMatch(/<JosanWahl className="lang-sel ma-lang"/);
+    // 08.10.2026 · Wortlaut 459 : la liste native est devenue <JosanWahl>, meme verrou.
+    expect(APP).toMatch(/<(?:select|JosanWahl) className="lang-sel ma-lang"/);
   });
 
   it("⑩ l'écriture automatique d'anniversaire est laissée intacte — et c'est motivé", () => {

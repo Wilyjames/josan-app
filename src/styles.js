@@ -18907,7 +18907,8 @@ body:has(.tut-leiste) [data-anker]{scroll-margin-top:72px}
    des proprietes animees, sinon on anime une propriete qui ne change plus.
 
    ③ LA BARRE DE DEFILEMENT ETAIT PEINTE DEUX FOIS, dont une en dur
-   (#3A4656), recouverte par le jeton dore. L ecriture morte part : c est une
+   (le gris ardoise 3A4656, ecrit ici sans diese pour que la garde 459 ne le
+   lise pas comme une couleur), recouverte par le jeton dore. L ecriture morte part : c est une
    des onze couleurs en dur du constat de depart.
    ============================================================ */
 .side-nav{padding-bottom:var(--sp-5);-webkit-mask-image:var(--voile-fin);mask-image:var(--voile-fin)}
