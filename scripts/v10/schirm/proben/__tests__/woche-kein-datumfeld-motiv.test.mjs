@@ -17,6 +17,7 @@ import { describe, it, expect } from "vitest";
 import { motifKeinDatumFeld } from "../_rz-el-gemeinsam.mjs";
 
 const releve = (o = {}) => ({
+  angemeldet: true,
   plan: true, kopfzeile: true, addweek: true, feld: true, feldSichtbar: true,
   couvreur: null, feuilleOuverte: [], dialog: 0, nurLesenIndice: false, ...o,
 });
@@ -58,6 +59,28 @@ describe("motifKeinDatumFeld : quatre causes, quatre phrases", () => {
     const m = motifKeinDatumFeld(releve({ plan: false, feuilleOuverte: ["wp jw"], addweek: false }));
     expect(m).toMatch(/plus sur l'écran du plan/);
     expect(m).not.toMatch(/LECTURE SEULE/);
+  });
+
+  // ------------------------------------------------------------
+  //  LA SESSION PERDUE PASSE AVANT TOUT (09.10.2026).
+  //
+  //  Le 26.11, l'Einsatzleiter et M01 ont tous deux fini sur l'ecran de
+  //  connexion : « .wp absent », « 0 colonne .mday ». Sans cette marque, un
+  //  geste joue le role d'un verdict sur la fonction, alors qu'il ne dit
+  //  rien d'elle. La cause etait hors de l'app : la chaine 19 sur la meme
+  //  machine, la memoire libre a 50 Mo.
+  // ------------------------------------------------------------
+  it("la session perdue se nomme, et passe avant l'écran et la lecture seule", () => {
+    const m = motifKeinDatumFeld(releve({ angemeldet: false, plan: false, addweek: false }));
+    expect(m).toMatch(/SESSION PERDUE/);
+    expect(m).toMatch(/écran de connexion/);
+    // elle dit aussi que le geste ne juge pas la fonction, et où chercher
+    expect(m).toMatch(/ne dit rien de la fonction/);
+    expect(m).toMatch(/second navigateur|mémoire épuisée/);
+    expect(m).not.toMatch(/LECTURE SEULE/);
+  });
+  it("une session vivante ne déclenche jamais ce motif", () => {
+    expect(motifKeinDatumFeld(releve({ angemeldet: true, plan: false }))).not.toMatch(/SESSION PERDUE/);
   });
 
   it("un relevé indisponible se dit comme tel, et ne se lit pas comme une cause", () => {

@@ -543,7 +543,14 @@ export const wocheWarumKeinFeld = (page) => page.evaluate(() => {
   }
   const feuilleOuverte = [...document.querySelectorAll('.jw-knopf[aria-expanded="true"]')]
     .map((k) => (k.closest("[class]") || k).className).slice(0, 4);
+  // LA SESSION PERDUE SE RECONNAÎT, et ne se raconte pas comme un écran
+  // manquant : l'app a rendu l'écran de CONNEXION. Deux marques qui ne vivent
+  // que là : un champ de mot de passe, et le bouton « Anmelden ».
+  const passwort = !!vu('input[type="password"]');
+  const anmelden = [...document.querySelectorAll("button, a")]
+    .some((b) => /^\s*(anmelden|se connecter|log in|sign in)\s*$/i.test(b.textContent || ""));
   return {
+    angemeldet: !(passwort && anmelden),
     plan: !!vu(".wp"),                       // l'écran du plan est-il là ?
     kopfzeile: !!vu(".wm .wm-kopfzeile"),
     addweek: !!vu(".addweek"),               // absent ⇒ nurLesen (lecture seule)
@@ -559,6 +566,14 @@ export const wocheWarumKeinFeld = (page) => page.evaluate(() => {
 /** Pure : la phrase du refus, à partir du relevé ci-dessus. */
 export function motifKeinDatumFeld(d) {
   if (!d) return "aucun champ de date pour créer la semaine (relevé indisponible)";
+  // La session d'abord : sans elle, tout le reste du relevé est vide pour une
+  // raison qui n'a rien à voir avec l'écran du plan, et un verdict rendu ici
+  // parlerait au nom de l'app ([[un-verdict-ne-parle-pas-au-nom-de-l-app]]).
+  if (d.angemeldet === false) {
+    return "SESSION PERDUE : l'app affiche l'écran de connexion (champ de mot de passe et bouton « Anmelden »)."
+      + " Ce geste ne dit rien de la fonction : il est à rejouer sur une session vivante,"
+      + " et la cause se cherche hors de l'app (second navigateur sur le même profil, ou mémoire épuisée)";
+  }
   if (!d.plan) return "aucun champ de date : on n'est plus sur l'écran du plan (`.wp` absent) — la navigation a emporté la recette";
   if (d.feuilleOuverte && d.feuilleOuverte.length) {
     return `aucun champ de date : une feuille de JosanWahl est restée ouverte (${d.feuilleOuverte.join(", ")}) et couvre la barre du plan`;
