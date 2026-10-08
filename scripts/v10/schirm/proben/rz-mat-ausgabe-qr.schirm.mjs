@@ -269,6 +269,12 @@ async function ficheFeld(page, debut, wert) {
     if (!l) return { ok: false, grund: `champ « ${debut} » introuvable dans la fiche` };
     const sel = l.querySelector("select"), inp = l.querySelector("input");
     const setze = (el, v) => {
+      // Clause 459 : une liste de la maison (JosanWahl) n'est pas un champ ; le
+      // setter rendrait vrai sur un bouton que personne ne lit. On lève.
+      if (el.classList && (el.classList.contains("jw-knopf") || el.classList.contains("jw"))) {
+        throw new Error("CLAUSE 459 : l element vise est une liste de choix de la maison (JosanWahl), pas un champ. "
+          + "Appeler wahlSetzen() ou waehlen() de scripts/v10/schirm/proben/_hauswahl.mjs.");
+      }
       const proto = el.tagName === "SELECT" ? HTMLSelectElement.prototype : HTMLInputElement.prototype;
       Object.getOwnPropertyDescriptor(proto, "value").set.call(el, String(v));
       el.dispatchEvent(new Event("input", { bubbles: true }));
