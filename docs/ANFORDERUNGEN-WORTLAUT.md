@@ -8880,3 +8880,28 @@ Sécurisée sans être pénible : sécurité forte, mais sans multiplier inutile
 « non le menu en bas du tel n es pas ok » (08.10.2026, Wilfrid, CEO, à 9 h 40, dans la fenêtre de coordination, devant les captures du film : la barre du bas du Mitarbeiter, Heute, Plan, Stunden, Chat, Material, Anträge, Profil)
 
 [→ (494) LE MENU DU BAS DU TÉLÉPHONE (LA BARRE DES ONGLETS DU MITARBEITER) N EST PAS BON. Reçu le 08.10.2026. Sur les captures refusées, la barre est coupée aux deux bords (« ute », « fil ») et serrée à sept entrées ; à vérifier sur l app en ligne à 360, 375 et 412 px avant de trancher si c est la capture ou l app. Lu avec 443 (menu mobile moins dense), 447 (compte Mitarbeiter redessiné) et 476 (respiration du menu).]
+
+« sur ton tel l app a l air trop serrer et touffu » (08.10.2026, Wilfrid, CEO, à 9 h 42, dans la fenêtre de coordination)
+
+« u dois corriger ca...sur ton tel tt doit etre moderne  et beau » (08.10.2026, Wilfrid, CEO, à 9 h 42, même sujet)
+
+« corrige ca... » (08.10.2026, Wilfrid, CEO, à 9 h 43, même sujet)
+
+[→ (495) SUR LE TÉLÉPHONE, L'APP DU MITARBEITER A L'AIR TROP SERRÉE ET
+   TOUFFUE : À CORRIGER, TOUT DOIT Y ÊTRE MODERNE ET BEAU. Reçu le
+   08.10.2026, devant les captures du film (prises à 4 h sur l'ancien paquet)
+   et confirmé comme ordre sur l'app elle-même. Lu avec 443 (menu mobile
+   trop serré, app Mitarbeiter trop touffue), 447 (compte Mitarbeiter
+   redessiné, lumière), 453 (charte des vingt principes), 474 (portrait),
+   476 (respiration du menu) et 494 (la barre du bas n'est pas bonne).
+   Exécution : un agent Fable 5.1, lancé par la coordination, mesure d'abord
+   l'app EN LIGNE (index-Ciki54au.js) au téléphone, profil Mitarbeiter en
+   démo, à 360, 375 et 412 px, et pose des captures « avant » ; puis
+   redessine l'écran du Mitarbeiter au téléphone : la barre du bas (sept
+   entrées serrées et coupées), la tête, les cartes, les espacements, la
+   hiérarchie typographique, les listes, sans rien retirer des fonctions ni
+   des ancres de recette ; jetons seulement, blocs de fin de styles.js
+   étiquetés WORTLAUT 495, bancs verts, empreinte avant et après ; captures
+   « après » soumises à Wilfrid. Ce lot passe AVANT le film (le film se tourne
+   sur l'app corrigée) et avant la Seitenabdeckung : il sera la chaîne 9,
+   la Seitenabdeckung glisse en chaîne 10.]
