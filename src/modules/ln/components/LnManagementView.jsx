@@ -13,6 +13,7 @@
 //  (passé en prop `klassisch`) — rien n'est cassé.
 // ============================================================
 import { useEffect, useRef, useState } from "react";
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { useQuery } from "@tanstack/react-query";
 import { tt, activeLocale } from "../../../i18n.js";
 // 04.09.2026 — la question de la maison : les deux 🗑 de cet écran retiraient
@@ -647,9 +648,9 @@ export default function LnManagementView(props) {
         {ablehnZiel === e.key &&
           <div className="ln-panel">
             <div className="ln-panel-t">✕ {tt("Ablehnungsgrund wählen")}</div>
-            <select className="inp" value={grundId} onChange={(ev) => setGrundId(ev.target.value)}>
+            <JosanWahl className="inp" value={grundId} onChange={(ev) => setGrundId(ev.target.value)}>
               {ABLEHNUNG_GRUENDE.map((g) => <option key={g.id} value={g.id}>{tt(g.label)}</option>)}
-            </select>
+            </JosanWahl>
             <textarea className="inp" rows={2} placeholder={tt("Notiz an den Sakra (was genau korrigieren?)")}
               value={note} onChange={(ev) => setNote(ev.target.value)} />
             <div className="rowbtns">
@@ -663,11 +664,11 @@ export default function LnManagementView(props) {
           <div className="ln-panel">
             <div className="ln-panel-t">↔ {tt("An welche Baustelle gehört dieser LN?")}</div>
             {ziele.length
-              ? <select className="inp" value={zielKey} onChange={(ev) => setZielKey(ev.target.value)}>
+              ? <JosanWahl className="inp" value={zielKey} onChange={(ev) => setZielKey(ev.target.value)}>
                   {ziele.map((z) => <option key={z.key} value={z.key}>
                     {`${tt(DAYS_S[z.d])} ${z.dd ? dateLabel(z.dd) : ""} · ${z.title}${z.hatLn ? " ✓" : ""}`}
                   </option>)}
-                </select>
+                </JosanWahl>
               : <div className="hint">{tt("Keine andere Baustelle in dieser Woche.")}</div>}
             <div className="rowbtns">
               {/* S38 — SOURCE UNIQUE : la phrase du `hint` qui remplace le
@@ -876,10 +877,10 @@ export default function LnManagementView(props) {
                 <div className="ln-panel-t">🔑 {tt("LN nach A-Nummer zuordnen")}</div>
                 <div className="fns">{tt("Die A-Nummer ist der universelle Schlüssel der Baustelle — alle Baustellenboxen mit dieser Auftragsnummer erhalten den LN.")}</div>
                 {liste.length
-                  ? <select className="inp" value={anrVal} onChange={(ev) => setAnrVal(ev.target.value)}>
+                  ? <JosanWahl className="inp" value={anrVal} onChange={(ev) => setAnrVal(ev.target.value)}>
                       <option value="">{tt("— A-Nummer wählen —")}</option>
                       {liste.map((a) => <option key={a.anr} value={a.anr}>{`🔑 ${a.anr} · ${a.anzahl} ${tt("Baustellen")}`}</option>)}
-                    </select>
+                    </JosanWahl>
                   : <div className="hint">{tt("Keine A-Nummer in dieser Woche.")}</div>}
                 <label className="fns" style={{ display: "block", margin: "6px 0" }}>
                   <input type="checkbox" checked={anrImZeitraum} onChange={(ev) => setAnrImZeitraum(ev.target.checked)} />
@@ -887,12 +888,12 @@ export default function LnManagementView(props) {
                 </label>
                 {anrImZeitraum &&
                   <div className="rowbtns">
-                    <label className="fns">{tt("Von")} <select className="inp" value={anrVon ?? box.vonD} onChange={(ev) => setAnrVon(+ev.target.value)}>
+                    <label className="fns">{tt("Von")} <JosanWahl className="inp" value={anrVon ?? box.vonD} onChange={(ev) => setAnrVon(+ev.target.value)}>
                       {wTage.map((t) => <option key={t.d} value={t.d}>{tt(DAYS_S[t.d])} {t.dd ? dateLabel(t.dd) : ""}</option>)}
-                    </select></label>
-                    <label className="fns">{tt("Bis")} <select className="inp" value={anrBis ?? box.bisD} onChange={(ev) => setAnrBis(+ev.target.value)}>
+                    </JosanWahl></label>
+                    <label className="fns">{tt("Bis")} <JosanWahl className="inp" value={anrBis ?? box.bisD} onChange={(ev) => setAnrBis(+ev.target.value)}>
                       {wTage.map((t) => <option key={t.d} value={t.d}>{tt(DAYS_S[t.d])} {t.dd ? dateLabel(t.dd) : ""}</option>)}
-                    </select></label>
+                    </JosanWahl></label>
                   </div>}
                 <div className="fns" style={{ margin: "4px 0" }}>{tt("Betroffene Baustellen")} ({covered.length}):</div>
                 <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
@@ -924,12 +925,12 @@ export default function LnManagementView(props) {
               <div className="ln-panel" style={{ borderColor: C.prim }}>
                 <div className="ln-panel-t">🗓 {tt("Leistungszeitraum einstellen → auf alle Baustellen der Periode")}</div>
                 <div className="rowbtns">
-                  <label className="fns">{tt("Von")} <select className="inp" value={von} onChange={(ev) => setAVon(+ev.target.value)}>
+                  <label className="fns">{tt("Von")} <JosanWahl className="inp" value={von} onChange={(ev) => setAVon(+ev.target.value)}>
                     {wTage.map((t) => <option key={t.d} value={t.d}>{tt(DAYS_S[t.d])} {t.dd ? dateLabel(t.dd) : ""}</option>)}
-                  </select></label>
-                  <label className="fns">{tt("Bis")} <select className="inp" value={bis} onChange={(ev) => setABis(+ev.target.value)}>
+                  </JosanWahl></label>
+                  <label className="fns">{tt("Bis")} <JosanWahl className="inp" value={bis} onChange={(ev) => setABis(+ev.target.value)}>
                     {wTage.map((t) => <option key={t.d} value={t.d}>{tt(DAYS_S[t.d])} {t.dd ? dateLabel(t.dd) : ""}</option>)}
-                  </select></label>
+                  </JosanWahl></label>
                 </div>
                 <div className="fns" style={{ margin: "4px 0" }}>
                   {tt("Betroffene Baustellen")} ({covered.length}):
@@ -957,12 +958,12 @@ export default function LnManagementView(props) {
           <div className="ln-panel">
             <div className="ln-panel-t">🗓 {tt("Leistungszeitraum anpassen")} — {box.title}</div>
             <div className="rowbtns">
-              <label className="fns">{tt("Von")} <select className="inp" value={mVon ?? box.vonD} onChange={(ev) => setMVon(+ev.target.value)}>
+              <label className="fns">{tt("Von")} <JosanWahl className="inp" value={mVon ?? box.vonD} onChange={(ev) => setMVon(+ev.target.value)}>
                 {tageOpts.map((d) => <option key={d} value={d}>{dLabel(d)}</option>)}
-              </select></label>
-              <label className="fns">{tt("Bis")} <select className="inp" value={mBis ?? box.bisD} onChange={(ev) => setMBis(+ev.target.value)}>
+              </JosanWahl></label>
+              <label className="fns">{tt("Bis")} <JosanWahl className="inp" value={mBis ?? box.bisD} onChange={(ev) => setMBis(+ev.target.value)}>
                 {tageOpts.map((d) => <option key={d} value={d}>{dLabel(d)}</option>)}
-              </select></label>
+              </JosanWahl></label>
             </div>
             <div className="rowbtns">
               <button className="btn-mini" onClick={() => zeitraumManuellSenden(box)}>{tt("Zuordnen")}</button>
@@ -1017,11 +1018,11 @@ export default function LnManagementView(props) {
               <div className="ln-panel">
                 <div className="ln-panel-t">↔ {tt("An welche Baustelle gehört dieser LN?")}</div>
                 {ziele.length
-                  ? <select className="inp" value={boxZielKey} onChange={(ev) => setBoxZielKey(ev.target.value)}>
+                  ? <JosanWahl className="inp" value={boxZielKey} onChange={(ev) => setBoxZielKey(ev.target.value)}>
                       {ziele.map((z) => <option key={z.key} value={z.key}>
                         {`${z.title} · ${z.von ? dateLabel(z.von) : ""}${z.bisD !== z.vonD ? "–" + (z.bis ? dateLabel(z.bis) : "") : ""}${!z.needsLn ? " ✓" : ""}`}
                       </option>)}
-                    </select>
+                    </JosanWahl>
                   : <div className="hint">{tt("Keine andere Baustelle in dieser Woche.")}</div>}
                 <div className="rowbtns">
                   {/* S38 — même refus, même phrase que le panneau jumeau. */}
@@ -1489,19 +1490,19 @@ function TankbelegZuordnung({ mgmt, kaesten = [], tankbelege = [], week = null, 
       </div>
 
       {modus === "manuell" && (kaesten.length
-        ? <select className="inp" value={pickKey} onChange={(ev) => setPickKey(ev.target.value)}>
+        ? <JosanWahl className="inp" value={pickKey} onChange={(ev) => setPickKey(ev.target.value)}>
             {kaesten.map((k) => <option key={k.key} value={k.key}>{k.title}</option>)}
-          </select>
+          </JosanWahl>
         : <div className="hint">{tt("Keine Baustelle in dieser Woche.")}</div>)}
 
       {modus === "zeitraum" && <>
         <div className="rowbtns">
-          <label className="fns">{tt("Von")} <select className="inp" value={tbVon ?? ""} onChange={(ev) => setTbVon(+ev.target.value)}>
+          <label className="fns">{tt("Von")} <JosanWahl className="inp" value={tbVon ?? ""} onChange={(ev) => setTbVon(+ev.target.value)}>
             {wTage.map((t) => <option key={t.d} value={t.d}>{tt(DAYS_S[t.d])} {t.dd ? dateLabel(t.dd) : ""}</option>)}
-          </select></label>
-          <label className="fns">{tt("Bis")} <select className="inp" value={tbBis ?? ""} onChange={(ev) => setTbBis(+ev.target.value)}>
+          </JosanWahl></label>
+          <label className="fns">{tt("Bis")} <JosanWahl className="inp" value={tbBis ?? ""} onChange={(ev) => setTbBis(+ev.target.value)}>
             {wTage.map((t) => <option key={t.d} value={t.d}>{tt(DAYS_S[t.d])} {t.dd ? dateLabel(t.dd) : ""}</option>)}
-          </select></label>
+          </JosanWahl></label>
         </div>
         <div className="fns" style={{ margin: "4px 0" }}>{tt("Betroffene Baustellen")} ({zeitraumCovered.length}):</div>
         <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
@@ -1513,10 +1514,10 @@ function TankbelegZuordnung({ mgmt, kaesten = [], tankbelege = [], week = null, 
 
       {modus === "anr" && <>
         {anrListe.length
-          ? <select className="inp" value={tbAnr} onChange={(ev) => setTbAnr(ev.target.value)}>
+          ? <JosanWahl className="inp" value={tbAnr} onChange={(ev) => setTbAnr(ev.target.value)}>
               <option value="">{tt("— A-Nummer wählen —")}</option>
               {anrListe.map((a) => <option key={a.anr} value={a.anr}>{`🔑 ${a.anr} · ${a.anzahl} ${tt("Baustellen")}`}</option>)}
-            </select>
+            </JosanWahl>
           : <div className="hint">{tt("Keine A-Nummer in dieser Woche.")}</div>}
         <label className="fns" style={{ display: "block", margin: "6px 0" }}>
           <input type="checkbox" checked={tbAnrImZeitraum} onChange={(ev) => setTbAnrImZeitraum(ev.target.checked)} />
@@ -1524,12 +1525,12 @@ function TankbelegZuordnung({ mgmt, kaesten = [], tankbelege = [], week = null, 
         </label>
         {tbAnrImZeitraum &&
           <div className="rowbtns">
-            <label className="fns">{tt("Von")} <select className="inp" value={tbVon ?? ""} onChange={(ev) => setTbVon(+ev.target.value)}>
+            <label className="fns">{tt("Von")} <JosanWahl className="inp" value={tbVon ?? ""} onChange={(ev) => setTbVon(+ev.target.value)}>
               {wTage.map((t) => <option key={t.d} value={t.d}>{tt(DAYS_S[t.d])} {t.dd ? dateLabel(t.dd) : ""}</option>)}
-            </select></label>
-            <label className="fns">{tt("Bis")} <select className="inp" value={tbBis ?? ""} onChange={(ev) => setTbBis(+ev.target.value)}>
+            </JosanWahl></label>
+            <label className="fns">{tt("Bis")} <JosanWahl className="inp" value={tbBis ?? ""} onChange={(ev) => setTbBis(+ev.target.value)}>
               {wTage.map((t) => <option key={t.d} value={t.d}>{tt(DAYS_S[t.d])} {t.dd ? dateLabel(t.dd) : ""}</option>)}
-            </select></label>
+            </JosanWahl></label>
           </div>}
         <div className="fns" style={{ margin: "4px 0" }}>{tt("Betroffene Baustellen")} ({anrCovered.length}):</div>
         <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>

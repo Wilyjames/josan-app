@@ -27,6 +27,7 @@
 //  pas de correspondance.
 // ============================================================
 import { useMemo, useRef, useState } from "react";
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
 import { clean } from "../../../lib/format.js";
@@ -386,7 +387,7 @@ export default function LnwTab({
     <section className="lnw-tab" aria-label={tt("LNW-Vorbereitung")} data-anker="lnw.schirm">
       <div className="lnw-wahl" data-anker="lnw.wahl">
         <label className="lbl" htmlFor="lnw-baustelle">{tt("Baustelle")}</label>
-        <select id="lnw-baustelle" className="inp" value={sel} data-anker="lnw.baustelle-waehlen"
+        <JosanWahl id="lnw-baustelle" className="inp" value={sel} data-anker="lnw.baustelle-waehlen"
           title={baustellen.length ? "" : tt("In dieser Woche gibt es keine Baustelle, für die etwas vorzubereiten wäre.")}
           onChange={(e) => setSel(e.target.value)}>
           <option value="">{tt("— Baustelle wählen —")}</option>
@@ -396,7 +397,7 @@ export default function LnwTab({
               {b.von ? ` · ${dateLabel(revDate(b.von))}` : ""}
             </option>
           ))}
-        </select>
+        </JosanWahl>
       </div>
 
       {/* L'ÉTAT VIDE DIT POURQUOI IL EST VIDE (charte 4B, point 4).

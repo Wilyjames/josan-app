@@ -7,6 +7,7 @@
 //  et l'ORDRE DES CATÉGORIES sont réglables et persistés.
 // ============================================================
 import { useEffect, useMemo, useState } from "react";
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { DROLE_LABEL } from "../../../lib/roles.js";
 import { akteurPerson, verlaufAkteur } from "../../../lib/verlauf.js";
 import { C } from "../../../styles.js";
@@ -35,7 +36,7 @@ import { DC_PAKET_TOR } from "../anker.js";
 // d'une pièce (§11). Logique pure dans `blicke.js`, lecture dans
 // `lesungHook.js`, chaque regard dans son composant.
 import { useDatencenterLesung } from "../lesungHook.js";
-import { BLICKE, BLICK_LABEL, blickNormal, zielNamen, dossiersAus, situationenAus, suchTrefferZeilen,
+import { BLICK_LABEL, blickNormal, zielNamen, dossiersAus, situationenAus, suchTrefferZeilen,
   textStandAnzeige, ficheAus, eintragZurZeile, abgedeckteAnforderungen, FUND_FELD_LABEL, SUCH_ART_LABEL } from "../blicke.js";
 import DatencenterDossiers from "./DatencenterDossiers.jsx";
 import DatencenterSituationen from "./DatencenterSituationen.jsx";
@@ -58,6 +59,18 @@ const datumLabel = (iso) => {
   return isNaN(d.getTime()) ? "—"
     : d.toLocaleDateString(activeLocale(), { day: "2-digit", month: "2-digit", year: "2-digit" });
 };
+
+/** Un onglet de regard. `anker` est posé tel quel en `data-anker`. */
+function BlickTab({ b, anker, blick, waehlen, zahl = null }) {
+  return (
+    <button role="tab" aria-selected={blick === b}
+      className={"dc-blick-tab dc-tap" + (blick === b ? " an" : "")}
+      data-anker={anker} onClick={() => waehlen(b)}>
+      {tt(BLICK_LABEL[b])}
+      {zahl != null && <span className="dc-zahl">{zahl}</span>}
+    </button>
+  );
+}
 
 export default function DatencenterView({ data, toast, drole = "", ziel = null }) {
   const dz = useDatencenter((data && data.weeks) || [], { drole });
@@ -92,6 +105,7 @@ export default function DatencenterView({ data, toast, drole = "", ziel = null }
   const weeks = useMemo(() => weeksRoh || [], [weeksRoh]);
   const stammdaten = (data && data.stammdaten) || null;
   const [blick, setBlick] = useState("dokumente");
+  const blickWaehlen = (b) => { setBlick(b); setAnsicht(null); };
   const [volltext, setVolltext] = useState(false);
   const [textLaeuft, setTextLaeuft] = useState(false);
   const [textStandNr, setTextStandNr] = useState(0); // l'index de l'appareil a changé : relire
@@ -371,16 +385,14 @@ export default function DatencenterView({ data, toast, drole = "", ziel = null }
               pas (« les menus existants ne bougent pas »). Le compte de
               « Zu klären » est celui des trois files qu'il porte. */}
           <div className="dc-blicke no-print" role="tablist" data-anker="datencenter.blicke">
-            {BLICKE.map((b) => (
-              <button key={b} role="tab" aria-selected={blick === b}
-                className={"dc-blick-tab dc-tap" + (blick === b ? " an" : "")}
-                data-anker={"datencenter.blick." + b}
-                onClick={() => { setBlick(b); setAnsicht(null); }}>
-                {tt(BLICK_LABEL[b])}
-                {b === "situationen" && situationen.anzahl > 0 && <span className="dc-zahl">{situationen.anzahl}</span>}
-                {b === "dossiers" && <span className="dc-zahl">{dossiers.gruppen.length}</span>}
-              </button>
-            ))}
+            {/* Une prise LITTÉRALE par onglet (`anker`) : chaque onglet est la
+                porte d'un regard au registre des écrans, et une porte se vise
+                par son nom écrit, jamais par un gabarit. */}
+            <BlickTab b="dokumente" anker="datencenter.blick.dokumente" blick={blick} waehlen={blickWaehlen} />
+            <BlickTab b="dossiers" anker="datencenter.blick.dossiers" blick={blick} waehlen={blickWaehlen}
+              zahl={dossiers.gruppen.length} />
+            <BlickTab b="situationen" anker="datencenter.blick.situationen" blick={blick} waehlen={blickWaehlen}
+              zahl={situationen.anzahl > 0 ? situationen.anzahl : null} />
           </div>
 
           {blick === "dossiers" && <DatencenterDossiers dossiers={dossiers} onFiche={ficheVonEintrag} />}
@@ -442,10 +454,10 @@ export default function DatencenterView({ data, toast, drole = "", ziel = null }
               title={tt("Versteht A-Nummer, AKTE, KW, Kennzeichen, Betrag, Belegnummer, Funktion und Person, und sucht im Text der Dateien.")}>
               ⌕ {tt("Hausbegriffe und Text")}</button>
             <label className="fns">{tt("Sortieren nach")}{" "}
-              <select className="inp" value={dz.einst.sortFeld}
+              <JosanWahl className="inp" value={dz.einst.sortFeld}
                 onChange={(e) => dz.sortSetzen(e.target.value, dz.einst.sortRichtung)}>
                 {SORT_FELDER.map((f) => <option key={f.id} value={f.id}>{tt(f.label)}</option>)}
-              </select></label>
+              </JosanWahl></label>
             <button className="btn-ghost sm"
               onClick={() => dz.sortSetzen(dz.einst.sortFeld, dz.einst.sortRichtung === "asc" ? "desc" : "asc")}>
               {dz.einst.sortRichtung === "asc" ? "↑ " + tt("aufsteigend") : "↓ " + tt("absteigend")}</button>
@@ -572,11 +584,11 @@ export default function DatencenterView({ data, toast, drole = "", ziel = null }
                     <td data-l={tt("Datum")}>{datumLabel(d.datum)}</td>
                     <td data-l={tt("Von")}>{d.wer || "—"}</td>
                     <td className="no-print" data-l={tt("Stand")}>
-                      <select className="inp sm" value={d.bearbStatus || "neu"}
+                      <JosanWahl className="inp sm" value={d.bearbStatus || "neu"}
                         onChange={(e) => standSetzen(d, e.target.value)}>
                         {BEARB_STATUS.map((st) =>
                           <option key={st} value={st}>{bearbMeta(st).ic + " " + tt(bearbMeta(st).label)}</option>)}
-                      </select>
+                      </JosanWahl>
                       {/* S68 — la note SE LIT sans ouvrir la boîte : une raison
                           qu'il faut aller chercher n'est pas une raison. */}
                       {d.bearbNotiz &&
@@ -761,10 +773,10 @@ export default function DatencenterView({ data, toast, drole = "", ziel = null }
                 <input className="inp" value={bearbeiten.name}
                   onChange={(e) => setBearbeiten({ ...bearbeiten, name: e.target.value })} /></label>
               <label className="lbl">{tt("Kategorie")}
-                <select className="inp" value={bearbeiten.kategorie}
+                <JosanWahl className="inp" value={bearbeiten.kategorie}
                   onChange={(e) => setBearbeiten({ ...bearbeiten, kategorie: e.target.value })}>
                   {KATEGORIEN.map((k) => <option key={k.id} value={k.id}>{k.ic} {tt(k.label)}</option>)}
-                </select></label>
+                </JosanWahl></label>
               <div className="hint" style={{ marginTop: 8 }}>
                 {tt("Gilt nur im Datencenter: das Originaldokument, seine Akte und alle Daten der App bleiben unverändert.")}</div>
               <div className="m-actions">

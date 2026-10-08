@@ -3462,11 +3462,11 @@
    ],
    "tueren": [
     {
-     "weg": "DATEN > Datencenter",
+     "weg": "DATEN > Datencenter > « Dokumente »",
      "sicht": "datencenter",
      "wirt": "src/modules/datencenter/components/DatencenterView.jsx",
      "anker": [
-      "datencenter.blicke"
+      "datencenter.blick.dokumente"
      ]
     }
    ],
@@ -3475,16 +3475,9 @@
     "datencenter.suche.volltext",
     "datencenter.suche.stand",
     "datencenter.suche.text-lesen",
-    "datencenter.suche.gruende",
-    "datencenter.fiche.oeffnen"
+    "datencenter.suche.gruende"
    ],
-   "ankerGabarit": [
-    {
-     "praefix": "datencenter.blick.",
-     "beispiel": "datencenter.blick.dossiers",
-     "was": "un onglet par regard : dokumente, dossiers, situationen"
-    }
-   ],
+   "ankerGabarit": [],
    "rezepte": [
     {
      "id": "dcb-r1",
@@ -3528,7 +3521,7 @@
      "sicht": "datencenter",
      "wirt": "src/modules/datencenter/components/DatencenterView.jsx",
      "anker": [
-      "datencenter.blicke"
+      "datencenter.blick.situationen"
      ]
     }
    ],
@@ -3595,7 +3588,7 @@
      "sicht": "datencenter",
      "wirt": "src/modules/datencenter/components/DatencenterView.jsx",
      "anker": [
-      "datencenter.blicke"
+      "datencenter.blick.dossiers"
      ]
     }
    ],

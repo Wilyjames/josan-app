@@ -13,6 +13,8 @@
 //    kasten-<bi>                 le Kasten d'une Baustelle dans le Wochenplan
 //    akte-kw<s>-<année>-<bi>     l'Akte de la Baustelle (porte de la phase C)
 //    dossier-<empreinte>         le dossier d'une décision de la file
+//    dossiers-<pile>             la liste des dossiers (Wortlaut 454) :
+//                                offen, aufgeschoben ou erledigt
 //    dc-<regard>                 un regard du Datencenter (Wortlaut 455, lot D) :
 //                                dc-dossiers, dc-situationen ; le regard des
 //                                documents est celui de l'écran nu
@@ -101,9 +103,14 @@ export function objektSegment(objekt) {
     if (dok) return `dc-dok-${empreinte(dok)}`;
     return DC_BLICKE_IM_PFAD.includes(objekt.blick) ? `dc-${objekt.blick}` : "";
   }
+  if (objekt.art === "dossiers") {
+    return DOSSIER_STAPEL.includes(objekt.stapel) ? `dossiers-${objekt.stapel}` : "dossiers-offen";
+  }
   return "";
 }
 
+/** Les trois piles de la liste des dossiers (Wortlaut 454). */
+export const DOSSIER_STAPEL = Object.freeze(["offen", "aufgeschoben", "erledigt"]);
 /** Les regards du Datencenter qui s'écrivent dans le chemin. Celui des
  *  documents est l'écran nu (`/datencenter`) : il n'a pas de segment. */
 export const DC_BLICKE_IM_PFAD = Object.freeze(["dossiers", "situationen"]);
@@ -119,6 +126,8 @@ export function objektLesen(segment) {
   if (m) return { art: "dossier", empreinte: m[1] };
   m = /^person-([0-9a-z]{1,8})$/.exec(s);
   if (m) return { art: "person", empreinte: m[1] };
+  m = /^dossiers-([a-z]{4,14})$/.exec(s);
+  if (m && DOSSIER_STAPEL.includes(m[1])) return { art: "dossiers", stapel: m[1] };
   m = /^dc-dok-([0-9a-z]{1,8})$/.exec(s);
   if (m) return { art: "datencenter", blick: "dokumente", empreinte: m[1] };
   m = /^dc-(dossiers|situationen)$/.exec(s);

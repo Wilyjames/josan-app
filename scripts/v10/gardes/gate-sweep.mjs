@@ -360,6 +360,18 @@ export function korpusVon(methode, zeilen, nz, objekte, funktionen) {
   const eigeneParams = parameterVon(eigen);
   let segment = 1;                                   // 0 = la façade elle-même
   const schonGesehen = new Set([methode.name]);
+  // 08.10.2026 (Wortlaut 455, rouge corrigé par le lot D) : UNE AIDE LOCALE
+  // QUI APPELLE L'OBJET INTERNE. `planungRepository.writeWeek` est devenue une
+  // façade de `wocheSchreiben` (Wortlaut 410 ①), qui appelle `kv.writeWeek` :
+  // la porte écrivait toujours, et le balayage, qui ne cherchait l'appel à
+  // l'objet que dans la façade, la lisait « nur Lesen » (onze contrôles verts
+  // perdus d'un coup). L'appel se cherche donc AUSSI dans le corps des aides
+  // locales que la façade appelle ; toujours un seul niveau.
+  const hilfsText = [...(funktionen || [])]
+    .filter(([n, fn]) => n !== methode.name && !(fn.zeile >= methode.zeile && fn.zeile <= methode.zeile + eigen.length)
+      && new RegExp(BS + "b" + n + BS + "s*" + BS + "(").test(fassade))
+    .map(([, fn]) => nz.slice(fn.zeile - 1, fn.bis).join(String.fromCharCode(10))).join(String.fromCharCode(10));
+  const nachHilfe = [];
   for (const [objName, methoden] of objekte) {
     for (const [mName, me] of methoden) {
       if (schonGesehen.has(objName + "." + mName)) continue;
@@ -368,9 +380,13 @@ export function korpusVon(methode, zeilen, nz, objekte, funktionen) {
       const tische = [...tabellen].filter(([, mitglieder]) => mitglieder.has(objName)).map(([t]) => t);
       const ruft = new RegExp("\\b" + objName + "\\s*\\.\\s*" + mName + "\\s*\\("
         + tische.map((t) => "|\\b" + t + "\\s*\\[[^\\]]*\\]\\s*\\.\\s*" + mName + "\\s*\\(").join(""));
-      if (!ruft.test(fassade)) continue;
+      const direkt = ruft.test(fassade);
+      if (!direkt && !(hilfsText && ruft.test(hilfsText))) continue;
       if (me.zeile === methode.zeile) continue;         // la porte elle-même
       schonGesehen.add(objName + "." + mName);
+      // Appelé par l'aide seulement : son corps vient APRÈS celui de l'aide,
+      // dans l'ordre où le geste se déroule (le droit de l'aide d'abord).
+      if (!direkt) { nachHilfe.push(me); continue; }
       const zeilenDerTiefe = zeilenVon(me, zeilen, nz);
       // La façade passe-t-elle SES arguments à cette implémentation ? Si oui,
       // la signature de l'implémentation EST le contrat de la porte (voir
@@ -410,6 +426,10 @@ export function korpusVon(methode, zeilen, nz, objekte, funktionen) {
     for (let i = fn.zeile - 1; i < fn.bis && i < zeilen.length; i++)
       raus.push({ nr: i + 1, txt: zeilen[i], code: nz[i], seg: segment,
         ...(durch && i === fn.zeile - 1 ? { kopf: true } : {}) });
+    segment++;
+  }
+  for (const me of nachHilfe) {
+    raus.push(...zeilenVon(me, zeilen, nz).map((z) => ({ ...z, seg: segment })));
     segment++;
   }
   return raus;

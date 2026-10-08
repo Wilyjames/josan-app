@@ -20,6 +20,7 @@
 import { describe, it, expect, beforeEach } from "vitest";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
+import process from "node:process";
 import { MEM, setDemo } from "../../../lib/storage.js";
 import { verlaufListe, setVerlaufAkteur } from "../../../lib/verlauf.js";
 import { darfSchreiben, schreibRechteAktuell, DROLE_LABEL, istProfil } from "../../../lib/roles.js";
@@ -282,10 +283,9 @@ describe("SOURCE · l'écran appelle les portes et porte ses ancres", () => {
 
   it("chaque ancre déclarée est posée", () => {
     for (const a of DC_BLICK_ANKER) {
-      const direkt = quelle.includes(`data-anker="${a}"`);
-      // Les trois onglets se posent par leur nom de regard.
-      const tab = a.startsWith("datencenter.blick.") && quelle.includes('data-anker={"datencenter.blick." + b}');
-      expect(direkt || tab, a).toBe(true);
+      // Les trois onglets portent leur prise par la propriété `anker`.
+      const direkt = quelle.includes(`data-anker="${a}"`) || quelle.includes(`anker="${a}"`);
+      expect(direkt, a).toBe(true);
     }
   });
 

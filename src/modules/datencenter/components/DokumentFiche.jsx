@@ -48,7 +48,7 @@ export default function DokumentFiche({ fiche, zielName }) {
           : !fiche.versionen.length ? <div className="fns">{tt("Keine Version gefunden.")}</div>
             : <ol className="dc-unterliste dka-versionen">
               {fiche.versionen.map((v) => (
-                <li key={v.versionId} className="fns">v{v.version}{v.zustand ? ` · ${v.zustand}` : ""}
+                <li key={v.versionId} className="fns">{tt("Version")} {v.version}{v.zustand ? ` · ${v.zustand}` : ""}
                   {v.versionId === fiche.eintrag.aktuelleVersionId ? ` · ${tt("gilt heute")}` : ""}</li>
               ))}
             </ol>}

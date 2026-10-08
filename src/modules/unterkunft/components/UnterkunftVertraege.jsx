@@ -8,6 +8,7 @@
 //  · Regeln : les seuils du module, réglés ICI, jamais codés en dur (§17).
 // ============================================================
 import { useState } from "react";
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
 import { euro } from "../../../lib/format.js";
 import { monthKey, heuteIso as heute } from "../../../lib/dates.js";
@@ -295,11 +296,11 @@ export default function UnterkunftVertraege({ unterkuenfte = [], vertraege = [],
             <div className="uk-kopf"><b className="uk-name">+ {tt("Neuer Vertrag")}</b></div>
             <div className="fgrid" style={{ marginTop: 8 }}>
               <label>{tt("Unterkunft")}
-                <select className="inp" value={form.unterkunftId}
+                <JosanWahl className="inp" value={form.unterkunftId}
                   onChange={(e) => setForm({ ...form, unterkunftId: e.target.value })}>
                   <option value="">{tt("— wählen —")}</option>
                   {unterkuenfte.map((u) => <option key={u.id} value={u.id}>🏠 {u.name}</option>)}
-                </select></label>
+                </JosanWahl></label>
               <label>{tt("Vertragspartner")}
                 <input className="inp" value={form.partner} onChange={(e) => setForm({ ...form, partner: e.target.value })} /></label>
               <label>{tt("von")}
@@ -313,9 +314,9 @@ export default function UnterkunftVertraege({ unterkuenfte = [], vertraege = [],
               <label>{tt("Kaution €")}
                 <input className="inp" type="number" step="0.01" value={form.kaution} onChange={(e) => setForm({ ...form, kaution: e.target.value })} /></label>
               <label>{tt("Zyklus")}
-                <select className="inp" value={form.zyklus} onChange={(e) => setForm({ ...form, zyklus: e.target.value })}>
+                <JosanWahl className="inp" value={form.zyklus} onChange={(e) => setForm({ ...form, zyklus: e.target.value })}>
                   {VERTRAG_ZYKLEN.map((z) => <option key={z} value={z}>{tt(ZYKLUS_WORT[z] || z)}</option>)}
-                </select></label>
+                </JosanWahl></label>
               <label>{tt("Kündigungsfrist (Tage)")}
                 <input className="inp" type="number" min="0" value={form.kuendigungsfristTage}
                   onChange={(e) => setForm({ ...form, kuendigungsfristTage: e.target.value })} /></label>
@@ -345,11 +346,11 @@ export default function UnterkunftVertraege({ unterkuenfte = [], vertraege = [],
               </div>
             : <div className="fgrid no-print" style={{ marginTop: 8 }}>
                 <label>{tt("Bedarf ab Entfernung")}
-                  <select className="inp" value={regelForm.bedarfAbStufe}
+                  <JosanWahl className="inp" value={regelForm.bedarfAbStufe}
                     onChange={(e) => setRegelForm({ ...regelForm, bedarfAbStufe: e.target.value })}>
                     <option value="fern">{tt("fern (andere Region)")}</option>
                     <option value="mittel">{tt("mittel (schon Nachbarort)")}</option>
-                  </select></label>
+                  </JosanWahl></label>
                 <label>{tt("Warnung unterbelegt unter (0–1)")}
                   <input className="inp" type="number" step="0.05" min="0.05" max="1" value={regelForm.warnAuslastung}
                     onChange={(e) => setRegelForm({ ...regelForm, warnAuslastung: +e.target.value })} /></label>

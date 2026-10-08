@@ -8,6 +8,7 @@
 //  Verwaltungsregel §B.9 se règlent ici, jamais dans le code.
 // ============================================================
 import { useEffect, useMemo, useState } from "react";
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
 import { euro, clean, prozent } from "../../../lib/format.js";
@@ -443,13 +444,13 @@ export default function WirtschaftCockpit({ ctx }) {
                   <input className="inp" type="number" min="0" max="100" value={regelForm.qualitaetMin}
                     onChange={(e) => setRegelForm({ ...regelForm, qualitaetMin: +e.target.value })} /></label>
                 <label>{tt("Verwaltungs-Methode")}
-                  <select className="inp" value={regelForm.verwaltungMethode}
+                  <JosanWahl className="inp" value={regelForm.verwaltungMethode}
                     onChange={(e) => setRegelForm({ ...regelForm, verwaltungMethode: e.target.value })}>
                     <option value="keine">{tt("keine")}</option>
                     <option value="prozent_erloes">{tt("% vom Erlös")}</option>
                     <option value="je_schicht">{tt("Betrag je Schicht")}</option>
                     <option value="je_monat">{tt("Betrag im Monat")}</option>
-                  </select></label>
+                  </JosanWahl></label>
                 <label>{tt("Verwaltungs-Wert")}
                   <input className="inp" type="number" step="0.5" min="0" value={regelForm.verwaltungWert}
                     onChange={(e) => setRegelForm({ ...regelForm, verwaltungWert: +e.target.value })} /></label>
@@ -807,10 +808,10 @@ function BaustellenDetail({ row, alle, entscheidungen, regeln, toast, akteur, dr
               <label>{tt("Verantwortlich (Pflicht)")}
                 <input className="inp" value={neuForm.verantwortlich} onChange={(e) => setNeuForm({ ...neuForm, verantwortlich: e.target.value })} /></label>
               <label>{tt("Bereich")}
-                <select className="inp" value={neuForm.bereich} onChange={(e) => setNeuForm({ ...neuForm, bereich: e.target.value })}>
+                <JosanWahl className="inp" value={neuForm.bereich} onChange={(e) => setNeuForm({ ...neuForm, bereich: e.target.value })}>
                   {["lohn", "kraftstoff", "fuhrpark", "unterkunft", "material", "erloes", "sonstiges"].map((b) =>
                     <option key={b} value={b}>{b}</option>)}
-                </select></label>
+                </JosanWahl></label>
               <label>{tt("Ersparnis-Potenzial €/Monat")}
                 <input className="inp" type="number" value={neuForm.potenzialKosten}
                   onChange={(e) => setNeuForm({ ...neuForm, potenzialKosten: e.target.value })} /></label>
@@ -821,12 +822,12 @@ function BaustellenDetail({ row, alle, entscheidungen, regeln, toast, akteur, dr
                 <input className="inp" type="number" value={neuForm.kostenAktuell}
                   onChange={(e) => setNeuForm({ ...neuForm, kostenAktuell: e.target.value })} /></label>
               <label>{tt("Vertrauen")}
-                <select className="inp" value={neuForm.vertrauen}
+                <JosanWahl className="inp" value={neuForm.vertrauen}
                   onChange={(e) => setNeuForm({ ...neuForm, vertrauen: e.target.value })}>
                   <option value="hoch">{tt("hoch")}</option>
                   <option value="mittel">{tt("mittel")}</option>
                   <option value="niedrig">{tt("niedrig")}</option>
-                </select></label>
+                </JosanWahl></label>
               <label>{tt("Frist")}
                 <DatumFeld className="inp" value={neuForm.frist}
                   onChange={(e) => setNeuForm({ ...neuForm, frist: e.target.value })} /></label>
@@ -856,16 +857,16 @@ function BaustellenDetail({ row, alle, entscheidungen, regeln, toast, akteur, dr
             <label className="lbl">{tt("Betrag")} (€)
               <input className="inp w-betrag" type="number" placeholder="€"
                 value={simForm.betrag} onChange={(e) => setSimForm({ ...simForm, betrag: e.target.value })} /></label>
-            <select className="inp w-kurz" value={simForm.art}
+            <JosanWahl className="inp w-kurz" value={simForm.art}
               onChange={(e) => setSimForm({ ...simForm, art: e.target.value })}>
               <option value="kosten">{tt("Ersparnis (Kosten −)")}</option>
               <option value="erloes">{tt("Mehrerlös (+)")}</option>
-            </select>
-            <select className="inp w-kurz" value={simForm.bereich || "sonstiges"}
+            </JosanWahl>
+            <JosanWahl className="inp w-kurz" value={simForm.bereich || "sonstiges"}
               onChange={(e) => setSimForm({ ...simForm, bereich: e.target.value })}>
               {["lohn", "kraftstoff", "fuhrpark", "unterkunft", "material", "erloes", "sonstiges"].map((b) =>
                 <option key={b} value={b}>{b}</option>)}
-            </select>
+            </JosanWahl>
             <button className="btn-ghost sm" onClick={() => {
               if (!simForm.label.trim() || !(+simForm.betrag > 0)) return;
               setMassnahmen([...massnahmen, simForm.art === "kosten"

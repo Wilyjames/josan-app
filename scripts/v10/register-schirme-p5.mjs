@@ -1516,7 +1516,7 @@ if (dcPaketGemountet) schirme.push({
 // ------------------------------------------------------------
 const DC_BLICK = (praefix) => DC_BLICK_ANKER.filter((a) => a.startsWith(praefix));
 const DC_VIEW_EIGEN = ["datencenter.blicke", "datencenter.suche.volltext", "datencenter.suche.stand",
-  "datencenter.suche.text-lesen", "datencenter.suche.gruende", "datencenter.fiche.oeffnen"]
+  "datencenter.suche.text-lesen", "datencenter.suche.gruende"]
   .filter((a) => DC_BLICK_ANKER.includes(a));
 const DC_LOT_D_PROFILE = ["master", "chefin", "teamleiter", "lnb", "verwaltung"];
 schirme.push({
@@ -1527,10 +1527,11 @@ schirme.push({
   phase: "Lot D de l'inventaire 455 (concept Datencenter §10 « Retrouver », §11 « trois regards »)",
   datei: DC_VIEW,
   profile: DC_LOT_D_PROFILE,
-  tueren: [{ weg: "DATEN > Datencenter", sicht: "datencenter", wirt: DC_VIEW, anker: ["datencenter.blicke"] }],
+  // L'écran EST son hôte (il vit dans DatencenterView) ; sa porte est
+  // l'onglet « Dokumente », les deux autres onglets sont celles des regards.
+  tueren: [{ weg: "DATEN > Datencenter > « Dokumente »", sicht: "datencenter", wirt: DC_VIEW, anker: ["datencenter.blick.dokumente"] }],
   anker: DC_VIEW_EIGEN,
-  ankerGabarit: [{ praefix: "datencenter.blick.", beispiel: "datencenter.blick.dossiers",
-    was: "un onglet par regard : dokumente, dossiers, situationen" }],
+  ankerGabarit: [],
   rezepte: [
     {
       id: "dcb-r1",
@@ -1554,7 +1555,7 @@ schirme.push({
   phase: "Lot D de l'inventaire 455",
   datei: "src/modules/datencenter/components/DatencenterSituationen.jsx",
   profile: DC_LOT_D_PROFILE,
-  tueren: [{ weg: "DATEN > Datencenter > « Zu klären »", sicht: "datencenter", wirt: DC_VIEW, anker: ["datencenter.blicke"] }],
+  tueren: [{ weg: "DATEN > Datencenter > « Zu klären »", sicht: "datencenter", wirt: DC_VIEW, anker: ["datencenter.blick.situationen"] }],
   anker: [...DC_BLICK("datencenter.situationen"), ...DC_BLICK("datencenter.vorschlag")],
   ankerGabarit: [],
   rezepte: [
@@ -1586,7 +1587,7 @@ schirme.push({
   phase: "Lot D de l'inventaire 455 (concept Datencenter §8 et §11)",
   datei: "src/modules/datencenter/components/DatencenterDossiers.jsx",
   profile: DC_LOT_D_PROFILE,
-  tueren: [{ weg: "DATEN > Datencenter > « Dossiers »", sicht: "datencenter", wirt: DC_VIEW, anker: ["datencenter.blicke"] }],
+  tueren: [{ weg: "DATEN > Datencenter > « Dossiers »", sicht: "datencenter", wirt: DC_VIEW, anker: ["datencenter.blick.dossiers"] }],
   anker: DC_BLICK("datencenter.dossiers"),
   ankerGabarit: [],
   rezepte: [

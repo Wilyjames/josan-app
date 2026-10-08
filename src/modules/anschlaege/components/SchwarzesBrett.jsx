@@ -7,6 +7,7 @@
 //  lecture + accusé « gelesen ».
 // ============================================================
 import { useMemo, useRef, useState } from "react";
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt, activeLocale } from "../../../i18n.js";
 import { frage } from "../../../lib/frage.js";
 import { prepFile, saveFile, getFile } from "../../../lib/files.js";
@@ -250,9 +251,9 @@ export default function SchwarzesBrett({ leser = {}, darfVerwalten = false, gesa
             <textarea className="inp" rows={3} placeholder={tt("Text der Ankündigung …")} value={text} onChange={(e) => setText(e.target.value)} />
             <div className="an-form-row">
               <label className="an-lbl">{tt("Zielgruppe")}
-                <select className="inp" value={Array.isArray(zielgruppe) ? zielgruppe[0] : zielgruppe} onChange={(e) => setZielgruppe(e.target.value)}>
+                <JosanWahl className="inp" value={Array.isArray(zielgruppe) ? zielgruppe[0] : zielgruppe} onChange={(e) => setZielgruppe(e.target.value)}>
                   {ZIELGRUPPEN.map((z) => <option key={z.id} value={z.id}>{tt(z.label)}</option>)}
-                </select>
+                </JosanWahl>
               </label>
               <label className="an-lbl">{tt("Gültig bis")}
                 <DatumFeld className="inp" value={gueltigBis} onChange={(e) => setGueltigBis(e.target.value)} />
@@ -349,10 +350,10 @@ export default function SchwarzesBrett({ leser = {}, darfVerwalten = false, gesa
                           {/* Le MÊME <select> que la création (l.97) : une
                               seule liste de Zielgruppen, jamais deux. */}
                           <label className="an-lbl">{tt("Zielgruppe")}
-                            <select className="inp" value={bearb.zielgruppe}
+                            <JosanWahl className="inp" value={bearb.zielgruppe}
                               onChange={(e) => setBearb({ ...bearb, zielgruppe: e.target.value })}>
                               {ZIELGRUPPEN.map((z) => <option key={z.id} value={z.id}>{tt(z.label)}</option>)}
-                            </select>
+                            </JosanWahl>
                           </label>
                           <label className="an-lbl">{tt("Gültig bis")}
                             <DatumFeld className="inp" value={bearb.gueltigBis || ""}

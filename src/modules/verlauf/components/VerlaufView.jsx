@@ -16,6 +16,7 @@
 //  Lecture SEULE — un journal ne se corrige pas.
 // ============================================================
 import { useEffect, useMemo, useRef, useState } from "react";
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
 import { verlaufListe, verlaufArchiv, gedeckteTage } from "../../../lib/verlauf.js";
 import { berlinZeit, berlinDatum, DAYS, isoDay, heuteIso, monthKey } from "../../../lib/dates.js";
@@ -433,10 +434,10 @@ export default function VerlaufView({ toast, nurDomaenen = null }) {
           <div className="vlf-filter no-print">
             <label className="vlf-f grow">
               <span className="lbl">{tt("Bereich")}</span>
-              <select className="inp" data-anker="verlauf.filter-bereich" value={fDomaene} onChange={(e) => setFDomaene(e.target.value)}>
+              <JosanWahl className="inp" data-anker="verlauf.filter-bereich" value={fDomaene} onChange={(e) => setFDomaene(e.target.value)}>
                 <option value="">{tt("alle Bereiche")}</option>
                 {domaenen.map((d) => <option key={d} value={d}>{dIc(d)} {dLabel(d)}</option>)}
-              </select>
+              </JosanWahl>
             </label>
             <label className="vlf-f grow">
               <span className="lbl">{tt("Wer")}</span>
@@ -445,13 +446,13 @@ export default function VerlaufView({ toast, nurDomaenen = null }) {
             </label>
             <label className="vlf-f grow">
               <span className="lbl">{tt("Zeitraum")}</span>
-              <select className="inp vlf-einheit" data-anker="verlauf.filter-zeitraum" value={fPeriode} onChange={(e) => setFPeriode(e.target.value)}>
+              <JosanWahl className="inp vlf-einheit" data-anker="verlauf.filter-zeitraum" value={fPeriode} onChange={(e) => setFPeriode(e.target.value)}>
                 <option value="tag">{tt("Tag")}</option>
                 <option value="woche">{tt("Woche (KW)")}</option>
                 <option value="monat">{tt("Monat")}</option>
                 <option value="jahr">{tt("Jahr")}</option>
                 <option value="alle">{tt("alles")}</option>
-              </select>
+              </JosanWahl>
             </label>
             {/* S69 — l'unité nomme UNE période du calendrier, et le champ qui
                 suit dit LAQUELLE. Il n'a pas d'étiquette à lui : le sélecteur

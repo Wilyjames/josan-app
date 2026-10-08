@@ -33,6 +33,7 @@
 //  une seule couleur en dur.
 // ============================================================
 import { useMemo, useState } from "react";
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
 import { euro, clean, prozent } from "../../../lib/format.js";
@@ -296,12 +297,12 @@ function WirtschaftInhalt({ ctx }) {
           <h2 className="wis-titel">{tt("Wirtschaft")}</h2>
           <label className="wis-wahl">
             <span className="wis-wahl-w">{tt("Baustelle")}</span>
-            <select className="inp" value={sel} onChange={(e) => setSel(e.target.value)}
+            <JosanWahl className="inp" value={sel} onChange={(e) => setSel(e.target.value)}
               data-anker="wirtschaft.baustelle-wahl">
               {zeilen.map((z) => (
                 <option key={z.baustelle} value={z.baustelle}>{z.baustelle}</option>
               ))}
-            </select>
+            </JosanWahl>
           </label>
         </div>
 
@@ -542,11 +543,11 @@ function WirtschaftInhalt({ ctx }) {
               onCommit={(v) => setForm((f) => ({ ...f, titel: v }))}
               className="inp" data-anker="wirtschaft.befund.titel" /></label>
           <label className="field"><span>{tt("Eigentümer")}</span>
-            <select className="inp" value={form.besitzerRolle}
+            <JosanWahl className="inp" value={form.besitzerRolle}
               onChange={(e) => setForm((f) => ({ ...f, besitzerRolle: e.target.value }))}
               data-anker="wirtschaft.befund.besitzer">
               {BESITZER.map((r) => <option key={r} value={r}>{tt(r)}</option>)}
-            </select></label>
+            </JosanWahl></label>
           <label className="field"><span>{tt("Frist")}</span>
             <DatumFeld value={form.frist} data-anker="wirtschaft.befund.frist"
               onChange={(e) => setForm((f) => ({ ...f, frist: e.target.value }))} /></label>
