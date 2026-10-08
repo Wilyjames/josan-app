@@ -384,15 +384,67 @@ describe("④ l'écran est dessiné : téléphone, bureau, deux thèmes", () => 
   it("le sombre est complet, et aucune couleur n'est écrite hors du thème", () => {
     const bloc = bisNaechsterBlock(CSS);
     // CHAQUE surface qui pose une couleur a ses DEUX états (charte 4B, point
-    // 10). `.ef-chip` n'y figure pas : elle ne porte que de la géométrie —
+    // 10). `.ef-chip` n'y figure pas : elle ne porte que de la géométrie,
     // ce sont ses trois variantes de statut qui portent la couleur.
+    //
+    // 08.10.2026 · CETTE GARDE EXIGEAIT LE MÉCANISME AU LIEU DE LA RÈGLE, et
+    // elle a rougi sur une correction qui la SERVAIT. Elle demandait à dix
+    // surfaces une jumelle « [data-theme=dark] », ce qui était la bonne
+    // façon tant que ces surfaces ÉCRIVAIENT une couleur : une valeur n'a
+    // qu'un thème, il en faut donc une seconde. Quatre d'entre elles sont
+    // passées aux JETONS (lot 444 ②), et un jeton porte DÉJÀ les deux
+    // thèmes : leur jumelle ne disait plus que la même chose en d'autres
+    // valeurs, donc une seconde vérité à maintenir, et c'est elle qui
+    // gagnait par sa spécificité sur toute correction posée plus bas.
+    //
+    // LA RÈGLE, ÉCRITE COMME RÈGLE : une surface qui écrit une couleur
+    // AILLEURS QUE DANS UN JETON doit avoir son état sombre ; une surface
+    // qui ne cite que des jetons n'en a pas besoin. La garde n'a rien perdu
+    // de ses dents : une couleur en dur ou une constante JavaScript sans
+    // jumelle la fait toujours rougir, et le témoin positif ci-dessous le
+    // prouve.
+    //
+    // MESURE DU JOUR, et c'est une dichotomie exacte : les six qui gardent
+    // leur jumelle (.ef-e, .ef-rot, .ef-orange, .ef-grau, .ef-zahl, .ef-obj)
+    // écrivent toutes un « background » hors jeton ; les quatre qui l'ont
+    // perdue (.ef-btn, .ef-box, .ef-kopf, .ef-leer) n'écrivent AUCUNE
+    // couleur hors jeton.
+    //
+    // ON LIT LE BRUT, PAS LE RENDU : ce banc remplace les « ${…} » par le
+    // mot JETON, ce qui fait passer une constante JavaScript pour un jeton
+    // de thème alors que ce sont deux choses opposées (le jeton suit le
+    // thème, la constante non). La distinction ne se voit que dans CSS_ROH.
+    const blocRoh = bisNaechsterBlock(CSS_ROH);
+    const PORTE_COULEUR = /^(background|background-color|color|border|border-color|border-(top|right|bottom|left)(-color)?|box-shadow|outline|outline-color|fill|stroke|accent-color|caret-color)$/;
+    /** Les propriétés de couleur que ce sélecteur écrit hors d'un jeton. */
+    const couleursHorsJeton = (src, nom) => {
+      const m = src.match(new RegExp("(?:^|\\n)" + nom.replace(/\./g, "\\.") + "\\{([^}]*)\\}"));
+      if (!m) return null;                       // règle absente : on ne juge pas
+      const out = [];
+      for (const d of m[1].split(";")) {
+        const i = d.indexOf(":");
+        if (i < 0) continue;
+        const prop = d.slice(0, i).trim();
+        if (!PORTE_COULEUR.test(prop)) continue;
+        if (/#[0-9a-fA-F]{3,8}|\$\{|rgba?\(|hsla?\(/.test(d.slice(i + 1))) out.push(prop);
+      }
+      return out;
+    };
     for (const nom of [".ef-e", ".ef-btn", ".ef-box", ".ef-kopf", ".ef-leer",
       ".ef-rot", ".ef-orange", ".ef-grau", ".ef-zahl", ".ef-obj"]) {
+      const dures = couleursHorsJeton(blocRoh, nom);
+      expect(dures, `${nom} n'a plus de règle dans le bloc D1`).not.toBeNull();
+      if (dures.length === 0) continue;          // tout aux jetons : pas de jumelle due
       // Le sélecteur peut fermer la règle (`{`) ou en partager une avec ses
       // voisins (`,`) : les deux disent qu'il a bien son état sombre.
-      expect(bloc, `${nom} n'a pas son état sombre`)
+      expect(bloc, `${nom} écrit une couleur hors jeton (${dures.join(", ")}) sans état sombre`)
         .toMatch(new RegExp("\\[data-theme=dark\\][^\\n]*\\" + nom + "[,{]"));
     }
+    // TÉMOIN POSITIF — la garde sait encore dire non. Une surface à qui on
+    // écrit une couleur en dur, et qui n'a pas de jumelle, doit être vue.
+    const faux = blocRoh.replace(".ef-btn{", ".ef-btn{background:#ABCDEF;");
+    expect(couleursHorsJeton(faux, ".ef-btn"), "le détecteur de couleur hors jeton est aveugle")
+      .toEqual(["background"]);
     expect(regel(".ef-chip"), ".ef-chip pose une couleur sans état sombre")
       .not.toMatch(/(background|color):/);
     // Aucune couleur hexadécimale écrite en dur dans le bloc SOURCE (les
