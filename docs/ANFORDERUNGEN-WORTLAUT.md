@@ -8705,3 +8705,19 @@ Sécurisée sans être pénible : sécurité forte, mais sans multiplier inutile
    les deux mondes identiques ; les agents en cours finissent leurs lots, la
    coordination juge, fusionne et enchaîne les chaînes jusqu'à ce que tout
    soit en ligne.]
+
+« Comme chaine 8 tu update les données demos pour toutes les nouvelles fonctions..et meme celles qui n en avait pas..les donnèes demo doivent expliquer tt l app » (08.10.2026, Wilfrid, CEO, à 5 h 12, dans la fenêtre de coordination)
+
+[→ (484) LA CHAÎNE 8 MET À JOUR LES DONNÉES DE DÉMO POUR TOUTES LES FONCTIONS
+   NOUVELLES, ET MÊME CELLES QUI N'EN AVAIENT PAS : LES DONNÉES DE DÉMO
+   EXPLIQUENT TOUTE L'APP. Reçu le 08.10.2026. Chaque écran, chaque profil,
+   chaque geste né cette nuit (dossiers, bilan, tiroir Josan, ordres de
+   l'Assistant, Audit-Mappe, Datencenter à trois regards, Kraftstoff
+   estimation et seuil, cloches FG et Unterkunft, signature sur l'original,
+   Checkliste et Kontrolle originaux, dernier état daté, import, listes
+   maison, favoris et raccourcis) et chaque écran ancien qui montrait un sol
+   vide en démo reçoivent un semis qui raconte un cas vrai, cohérent avec le
+   monde de démo (mêmes personnes, chantiers, semaines), rejouable, sans
+   nom réel ; le semis se vérifie écran par écran au navigateur sur les
+   seize profils ; la démo reste séparée du monde réel (Werksreset, données
+   de test gardées). Puis la chaîne 8 déploie.]
