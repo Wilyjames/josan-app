@@ -137,6 +137,27 @@ export function kompiliere() {
   const zeilen = [];
   const ohneBeweis = [];
   const mehrdeutig = [];
+  // 08.10.2026 . H7 — « AU MOINS UNE PREUVE » RECOUVRAIT DEUX CHOSES TRES
+  // DIFFERENTES, ET LE DOCUMENT LES APLATISSAIT.
+  //
+  // Mesure du 08.10 : sur 501 entrees jugeables, 132 ne tiennent a RIEN de
+  // verifiable — ni une citation au code, ni un dossier — mais seulement a un
+  // nom inscrit dans ZUTEILUNG.json. La phrase « 501 portent au moins une
+  // preuve » etait vraie au sens que ce programme donne au mot preuve, et un
+  // lecteur y entendait quelque chose qu'il peut aller lire.
+  //
+  // CE QU ON NE FAIT PAS, ET POURQUOI. Exiger qu une revendication nomme un
+  // chemin ferait naitre 130 dettes d un coup (mesure : 130 des 132 ne
+  // nomment ni chemin ni le mot Beweis), tres au-dela du plafond de dix, et
+  // accuserait a tort tout le travail qui vit HORS de src — le film, dont la
+  // clause 491 dit qu il n entre ni dans l app ni dans le depot. Une
+  // revendication est alors la seule preuve possible, et elle est legitime.
+  //
+  // CE QU ON FAIT. La doctrine de la maison : nommer et compter, ni accuser
+  // ni taire, comme la section des numeros ambigus de la lecon G4. Aucune
+  // entree ne devient une dette ; la colonne `preuve` dit de QUELLE sorte
+  // elle est, et une section dediee donne le compte et la liste.
+  const nurRevier = [];
   for (const e of eintraege) {
     if (parNummer.get(e.n) > 1) { mehrdeutig.push(e); continue; }
     const c = code.get(e.n) || new Set();
@@ -144,7 +165,11 @@ export function kompiliere() {
     const r = zuteilung[String(e.n)] || "";
     const beweise = c.size + d.size;
     if (!beweise && !r) ohneBeweis.push(e);
-    zeilen.push(`| ${e.n} | ${e.titel.replace(/\|/g, "/")} | ${r || "—"} | ${c.size} | ${d.size ? [...d].join(" ") : "—"} |`);
+    if (!beweise && r) nurRevier.push(e);
+    const art = beweise
+      ? (c.size && d.size ? "code+dossier" : c.size ? "code" : "dossier")
+      : (r ? "Revier seul" : "aucune");
+    zeilen.push(`| ${e.n} | ${e.titel.replace(/\|/g, "/")} | ${art} | ${r || "—"} | ${c.size} | ${d.size ? [...d].join(" ") : "—"} |`);
   }
 
   const nackt = moduleOhneGesetz();
@@ -162,6 +187,12 @@ autres, ${eintraege.length - mehrdeutig.length - ohneBeweis.length} portent au m
 livre, Revier a la table, dossier) ; ${ohneBeweis.length} n'en portent AUCUNE : la
 premiere dette de la Campagne Zero, listee ci-dessous.
 
+Et sur ces ${eintraege.length - mehrdeutig.length - ohneBeweis.length}, ${nurRevier.length} ne tiennent qu'a une REVENDICATION de Revier,
+sans une seule citation au code ni un dossier. Ce n'est pas une dette (le
+travail hors de src, clause 491, n'a pas d'autre preuve possible), mais ce
+n'est pas la meme chose qu'une preuve qu'on peut aller lire : elles ont leur
+section, et la colonne "preuve" de la table le dit entree par entree.
+
 ## Les regles sans preuve
 
 ${ohneBeweis.length ? ohneBeweis.map((e) => `${e.n} : ${e.titel}`).join("\n") : "(aucune)"}
@@ -177,14 +208,25 @@ ${mehrdeutig.map((e) => `(${e.n}) ${e.titel}`).join("\n")}
 Modules de src/modules sans UNE citation du Wortlaut :
 ${nackt.length ? nackt.join(", ") : "(aucun)"}
 
+## Les regles prouvees SEULEMENT par une revendication de Revier
+
+Un nom dans ZUTEILUNG.json, et rien d'autre : ni citation au code, ni
+dossier. Ce n'est pas une dette — le travail qui vit hors de src (clause 491)
+n'a pas d'autre preuve possible — mais ce n'est pas une preuve qu'on peut
+aller lire, et le compte ne doit pas monter en silence.
+
+${nurRevier.length ? nurRevier.map((e) => `${e.n} · ${e.titel}`).join("\n") : "(aucune)"}
+
 ## La table, entree par entree
 
-| n | titre (tronque) | Revier | fichiers de code | dossiers |
-|---|---|---|---|---|
+| n | titre (tronque) | preuve | Revier | fichiers de code | dossiers |
+|---|---|---|---|---|---|
 ${zeilen.join("\n")}
 `;
   writeFileSync(join(repo, "docs", "AUTOPILOT", "V10", "WORTLAUT-ABDECKUNG.md"), doc, "utf8");
-  return { eintraege: eintraege.length, ohneBeweis: ohneBeweis.length, moduleOhneGesetz: nackt };
+  return { eintraege: eintraege.length, ohneBeweis: ohneBeweis.length,
+    nurRevier: nurRevier.length, nurRevierNummern: nurRevier.map((e) => e.n),
+    moduleOhneGesetz: nackt };
 }
 
 // 03.09.2026 (Supervision, K-1799) : point d'entree par chemin resolu,
@@ -193,5 +235,6 @@ ${zeilen.join("\n")}
 if (istEinstieg(import.meta.url, process.argv[1])) {
   const r = kompiliere();
   console.log(`ABDECKUNG: ${r.eintraege} entrees, ${r.ohneBeweis} sans preuve, `
+    + `${r.nurRevier} par revendication de Revier SEULE, `
     + `${r.moduleOhneGesetz.length} module(s) sans loi (${r.moduleOhneGesetz.join(", ") || "aucun"}).`);
 }
