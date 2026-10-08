@@ -149,7 +149,8 @@ const ZUSATZ_REZEPT = {
     "Cliquer dokument.pdf-ansehen : dokument.pdf-ansicht paraît avec les pages peintes du VRAI PDF, et dokument.pdf-ansicht.herunterladen descend CETTE pièce-là, pas une seconde fabriquée après coup (Wortlaut 258).",
     "Sur un Leistungsnachweis InfraGO reçu, ouvrir dokument.unterschrift-oeffnen de la zone SAKRA, tracer dans dokument.unterschrift-pad, puis dokument.unterschrift-speichern : la zone porte le nom et l'heure ; une zone qui n'est pas la sienne reste fermée AVEC son motif (Wortlaut 260).",
     "Sur ce même document, avant toute signature, dokument.zurueck-an-manager est grisé ET son title dit « Ohne Unterschrift geht nichts an den Leistungsnachweis-Manager zurück. » ; après la signature, le cliquer renvoie le PDF signé et la cloche part chez chaque profil qui tient la vue « ln » (Wortlaut 263 ⑥).",
-    "Sur un Leistungsnachweis dont une Pflichtangabe manque, dokument.freigeben est grisé ET son title nomme la vérification qui refuse ; après avoir complété, le cliquer pose « Bereit zur Unterschrift » dans sa pastille, avec le nom de qui a libéré et l'heure (concept LN digital §3.3).",
+    // Wortlaut 473, lot H2 : premisse corrigee. Decision de Wilfrid du 02.10.2026 (« des que le LN-Manager freigeben, ca doit etre considere comme complet », vertrauen.js freigabePflichtPruefen) : une Pflichtangabe ouverte ne refuse plus la liberation.
+    "Sur un Leistungsnachweis dont une Pflichtangabe manque, dokument.freigeben reste actif (décision de Wilfrid du 02.10 : la libération du LN-Manager vaut complétude) ; le cliquer pose « Bereit zur Unterschrift » dans sa pastille, avec le nom de qui a libéré et l'heure, et la Pflichtangabe reste nommée « Noch zu ergänzen » (concept LN digital §3.3).",
     // 01.10.2026 — même correction que la recette r9 : on nomme l'ancre
     // d'ÉCRAN qu'on observe, pas l'ancre de porte du bouton.
     "Puis changer une cellule par le bouton de correction : dans dokument.kopf la pastille « Bereit zur Unterschrift » DISPARAÎT, et le Verlauf porte « Freigabe zur Unterschrift zurückgenommen » (§3.3).",
@@ -1564,7 +1565,10 @@ schirme.push({
       id: "dcb-r2",
       titel: "La recherche comprend les mots de la maison et dit ce qu'elle n'a pas lu",
       gesten: ["Presser datencenter.suche.volltext, taper « AKTE-2026-0001 » puis un mot libre dans le champ de recherche."],
-      lesen: ["datencenter.suche.stand dit « Verstanden: AKTE-2026-0001 (Akte) » ; chaque ligne trouvée porte datencenter.suche.gruende « Gefunden über » ; pour un mot libre, la ligne dit « Text der Dateien nicht gelesen » tant que datencenter.suche.text-lesen n'a pas été pressé, jamais « rien trouvé » en silence."],
+      // WORTLAUT 473, LOT H2 (08.10.2026) — LECTURE PRÉCISÉE : l'écran dit le texte non lu de deux façons,
+      // « Text der Dateien nicht gelesen » quand aucune pièce n'a de texte, « Text gelesen: 0 / n » quand n
+      // pièces sont là sans texte lu ; les deux disent le manque, aucune ne dit « rien trouvé ».
+      lesen: ["datencenter.suche.stand dit « Verstanden: AKTE-2026-0001 (Akte) » ; chaque ligne trouvée porte datencenter.suche.gruende « Gefunden über » ; pour un mot libre, la ligne dit « Text der Dateien nicht gelesen » ou « Text gelesen: 0 / n » tant que datencenter.suche.text-lesen n'a pas été pressé, jamais « rien trouvé » en silence."],
     },
   ],
 });
@@ -2167,7 +2171,7 @@ if (lageGemountet) schirme.push({
       // La recette lit donc ce que l'app montre vraiment d'une file non lue : l'inconnu de chaque
       // source, nommé à part et compté nulle part.
       gesten: ["Ouvrir lage.schirm au premier chargement, quand une source de la file n'a pas encore répondu (la coque passe toujours un monde ; ses sources se taisent une à une)."],
-      lesen: ["Chaque source muette se range dans kompass-stumm (« nicht gemessen ») et n'entre dans aucun compte de lage.horizont ; une dimension sans source porte lage.dimension.stumm et non zéro ; lage.nicht-gelesen est réservé au monde absent, que la coque ne passe pas (banc de lageFuer)."],
+      lesen: ["Chaque source muette se range dans kompass-stumm, chacune dite « nicht gemessen », à part des tâches comptées ; aucune lage.dimension ne porte à la fois un compte et le mot de son manque ; lage.nicht-gelesen est réservé au monde absent, que la coque ne passe pas (banc de lageFuer)."],
     },
     {
       id: "lage-r2",
