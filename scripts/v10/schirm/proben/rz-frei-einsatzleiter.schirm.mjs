@@ -1,10 +1,21 @@
 // ============================================================
 //  VT2609 · GESTES LIBRES — EINSATZLEITER (11.09.2026, joués à la main).
-//  Quatre gestes frei (FREIE-GESTEN.md) : la relecture du plan + Reminder
-//  (24.09), le dimanche stellvertretend (27.09), le Planungsassistent dans
-//  le monde perturbé (01.10), le Feiertag et son Ausfall (03.10).
+//  Cinq sous-faits (FREIE-GESTEN.md) :
+//    plan-abschnitte     — la relecture du plan des trois Abschnitte + Reminder.
+//    sonntag-reminder    — le dimanche stellvertretend.
+//    planungsassistent   — le Planungsassistent dans le monde perturbé de l'acte 2.
+//    tagesbilanz-ausfall — la journée du samedi : douze au travail, Durchführung,
+//                          nicht durchgeführt, et l'Ausfall que la prose demande.
+//    anker               — un geste de couverture, lu par ses ancres.
 //  Sonde JETABLE (REZEPTE.md §8.2) : un geste = un bloc dédié, aucune
 //  généralisation en famille — ces textes ne se rejouent qu'une fois.
+//
+//  08.10.2026 (LAUF 3) — L'AIGUILLAGE PAR IDENTIFIANT ÉCRIT NE TROUVAIT PLUS
+//  RIEN. Cette recette cherchait `parId["2026-09-24|einsatzleiter|21"]` : une
+//  clef que la fenêtre de novembre ne produit plus, et dont même le RANG avait
+//  bougé (le geste du premier jour y porte l'index 23). Les quatre blocs
+//  s'appellent maintenant par le SOUS-FAIT que le câblage a nommé, et chacun
+//  prend son jour dans son geste, jamais dans une date écrite.
 // ============================================================
 import { gestenLesen, gesteErgebnis, texte, warten, DATENSATZ } from "./_vt2609-kampagne.mjs";
 import {
@@ -13,6 +24,10 @@ import {
   klickSelektor, toastsHorchen, toastsHolen, norm, warten as w2,
 } from "./_rz-el-gemeinsam.mjs";
 import { naviZu } from "./_a9-navi.mjs";
+import { gesteSpielen } from "./_vt2609-l3-anker.mjs";
+import { sousFaitInconnu } from "./_vt2609-l3-recours-verdikt.mjs";
+import { berlin, uhrSetzen } from "./_vt2609-kampagne.mjs";
+import { schichtenDesTages, tagKurz, eindeutig } from "./_vt2609-l3-recours.mjs";
 
 const NAME = Object.fromEntries((DATENSATZ.mitarbeiter || []).map((m) => [m.id, m.name]));
 
@@ -45,25 +60,43 @@ export const probe = {
   origine: "VT2609 · gestes libres, profil einsatzleiter (FREIE-GESTEN.md, joué à la main)",
   joue: async (page, o) => {
     const gesten = gestenLesen();
-    const parId = Object.fromEntries(gesten.map((g) => [g.id, g]));
+    // LE GESTE SE TROUVE PAR SON SOUS-FAIT, jamais par son identifiant. Un
+    // identifiant porte le jour et le rang du geste dans son cahier : les deux
+    // changent d'un lauf à l'autre. Le sous-fait, lui, est le FAIT, et il ne
+    // change pas. Deux gestes du même sous-fait dans un même lancement ne se
+    // trancheraient pas dans l'ombre : `eindeutig` le dirait (ce qui n'arrive
+    // pas, le joueur groupant un jour à la fois).
+    const parSousFait = {};
+    for (const g of gesten) {
+      const w = (g.params || {}).was;
+      if (w) (parSousFait[w] = parSousFait[w] || []).push(g);
+    }
+    const unDe = (was) => {
+      const l = parSousFait[was] || [];
+      if (!l.length) return null;
+      const e = eindeutig(l, `geste « ${was} »`, (x) => x.id);
+      if (!e.ok) { for (const g of l) gesteErgebnis(o, g, "BLOCKED", { was }, e.grund); return null; }
+      return e.wahl;
+    };
     const start = await anfangEinsatzleitung(page, o);
     o.ok(start.ok, `session Einsatzleitung vivante${start.ok ? "" : " — " + start.grund}`);
     if (!start.ok) { for (const g of gesten) gesteErgebnis(o, g, "BLOCKED", null, `session absente : ${start.grund}`); return; }
 
     // ============================================================
-    //  GESTE 1 (2026-09-24|einsatzleiter|21) — le plan des trois
-    //  Leistungsabschnitte relu (Kasten, heures, pauses, Material/Auto),
-    //  Bestätigungen de la semaine demandées, Reminder.
+    //  SOUS-FAIT « plan-abschnitte » — le plan des trois Leistungsabschnitte
+    //  relu (Kasten, heures, pauses, Material/Auto), Bestätigungen de la
+    //  semaine demandées, Reminder.
     // ============================================================
-    const g1 = parId["2026-09-24|einsatzleiter|21"];
+    const g1 = unDe("plan-abschnitte");
     if (g1) {
       try {
+        await uhrSetzen(page, berlin(g1.tag, (g1.params || {}).stunde || "09:00"));
         const nav = await zumWochenplan(page, o);
-        const woche = nav.ok ? await wocheSichern(page, o, "2026-09-24") : { ok: false, wie: nav.grund || nav.aktiv };
+        const woche = nav.ok ? await wocheSichern(page, o, g1.tag) : { ok: false, wie: nav.grund || nav.aktiv };
         if (!nav.ok || !woche.ok) {
-          gesteErgebnis(o, g1, "BLOCKED", { nav, woche }, `Wochenplan de la semaine du 24.09 non atteint : ${woche.wie || nav.grund}`);
+          gesteErgebnis(o, g1, "BLOCKED", { nav, woche }, `Wochenplan de la semaine du ${g1.tag} non atteint : ${woche.wie || nav.grund}`);
         } else {
-          const d = tagIndex("2026-09-24");
+          const d = tagIndex(g1.tag);
           const cartes = await kartenLesen(page, d);
           // On ouvre la première carte du jour pour lire le détail (heures,
           // équipe, chips Auto/Matériel du bloc).
@@ -138,15 +171,15 @@ export const probe = {
     }
 
     // ============================================================
-    //  GESTE 2 (2026-09-27|einsatzleiter|15) — Dimanche (SZ) : Reminder de
+    //  SOUS-FAIT « sonntag-reminder » — Dimanche (SZ) : Reminder de
     //  Bestätigung, stellvertretend pour une Schicht.
     // ============================================================
-    const g2 = parId["2026-09-27|einsatzleiter|15"];
+    const g2 = unDe("sonntag-reminder");
     if (g2) {
       try {
-        await page.evaluate(() => window.__josanUhr && window.__josanUhr.setzen("2026-09-27T09:00:00+02:00"));
+        await uhrSetzen(page, berlin(g2.tag, (g2.params || {}).stunde || "09:00"));
         const nav = await zumWochenplan(page, o);
-        const woche = nav.ok ? await wocheSichern(page, o, "2026-09-27") : { ok: false, wie: nav.grund };
+        const woche = nav.ok ? await wocheSichern(page, o, g2.tag) : { ok: false, wie: nav.grund };
         const navB = await naviZu(page, o, "KOMMUNIKATION", "Bestätigungen");
         await warten(1200);
         if (!navB.ok) {
@@ -240,19 +273,19 @@ export const probe = {
     }
 
     // ============================================================
-    //  GESTE 3 (2026-10-01|einsatzleiter|18) — Planungsassistent dans le
+    //  SOUS-FAIT « planungsassistent » — Planungsassistent dans le
     //  monde perturbé ; nuit de M03 et M14 ; Ersatzplanung.
     // ============================================================
-    const g3 = parId["2026-10-01|einsatzleiter|18"];
+    const g3 = unDe("planungsassistent");
     if (g3) {
       try {
-        await page.evaluate(() => window.__josanUhr && window.__josanUhr.setzen("2026-10-01T09:00:00+02:00"));
+        await uhrSetzen(page, berlin(g3.tag, (g3.params || {}).stunde || "09:00"));
         const nav = await zumWochenplan(page, o);
-        const woche = nav.ok ? await wocheSichern(page, o, "2026-10-01") : { ok: false, wie: nav.grund };
+        const woche = nav.ok ? await wocheSichern(page, o, g3.tag) : { ok: false, wie: nav.grund };
         if (!nav.ok || !woche.ok) {
           gesteErgebnis(o, g3, "BLOCKED", { nav, woche }, `Wochenplan de la semaine du 01.10 non atteint : ${woche.wie || nav.grund}`);
         } else {
-          const d = tagIndex("2026-10-01");
+          const d = tagIndex(g3.tag);
           const cartes = await kartenLesen(page, d);
           // REPRISE D'UN JEU ANTERIEUR (11.09, 17 h 30) : un premier jeu de
           // cette recette avait pose M06 dans le Kasten « VT2609-B05
@@ -317,10 +350,18 @@ export const probe = {
           }
           // La nuit de M03 et M14 (Schicht traversant/franchissant la soirée) :
           // simple relecture des cartes déjà lues plus haut, aucune saisie.
-          const nomM03 = (DATENSATZ.mitarbeiter || []).find((m) => m.id === "m03");
-          const nomM14 = (DATENSATZ.mitarbeiter || []).find((m) => m.id === "m14");
+          // 08.10.2026 · LA CARTE SE CHERCHE PAR CE QUE LE SOL ECRIT, pas par
+          // le code. Le monde est passe aux formes reelles (decision 456) : le
+          // nom d affichage de m03 et m14 ne porte plus « M03 » ni « M14 ». La
+          // fiche garde son code, et l ecran peut montrer l un ou l autre : on
+          // retient donc la carte qui nomme le NOM DU SOL ou le code de la
+          // fiche. Deux hommes nommes ici, et aucun autre : la garde reste la
+          // meme, ce qui a change c est l etiquette qu on y lit.
+          const maM03 = (DATENSATZ.mitarbeiter || []).find((m) => m.id === "m03");
+          const maM14 = (DATENSATZ.mitarbeiter || []).find((m) => m.id === "m14");
+          const nennt = (nm, ma, code) => !!ma && (String(nm || "").includes(ma.name) || String(nm || "").includes(code));
           const nuit = (cartes.karten || []).filter((k) => (k.team || []).some((t) =>
-            (nomM03 && t.nm.includes("M03")) || (nomM14 && t.nm.includes("M14"))))
+            nennt(t.nm, maM03, "M03") || nennt(t.nm, maM14, "M14")))
             .map((k) => ({ titel: k.titel, uhrzeit: k.uhrzeit, team: k.team.map((t) => t.nm) }));
 
           // Ersatzplanung : sur le premier Kasten qui offrait un poste ouvert
@@ -396,21 +437,31 @@ export const probe = {
     }
 
     // ============================================================
-    //  GESTE 4 (2026-10-03|einsatzleiter|16) — Feiertag (FZ) : douze
-    //  hommes au travail, Durchführung, nicht durchgeführt, Ausfall (M13).
+    //  SOUS-FAIT « tagesbilanz-ausfall » — la journée nommée par le cahier :
+    //  douze hommes au travail, Durchführung, nicht durchgeführt, et l'Ausfall
+    //  que la prose demande sur un homme que le SOL fait travailler.
+    //
+    //  08.10.2026 (LAUF 3) — « 03.10 » ÉTAIT ÉCRIT QUATRE FOIS DANS CE BLOC :
+    //  dans l'horloge, dans la semaine du Wochenplan, et DEUX FOIS dans la
+    //  recherche des cartes à l'écran (`innerText.includes("03.10")`). Appelé
+    //  sur un samedi de décembre, ce bloc comptait donc zéro carte et lisait la
+    //  journée d'un jour absent de la fenêtre. Le libellé court de la carte
+    //  vient maintenant du jour du geste (`tagKurz`), et la Schicht de l'homme
+    //  que la prose veut mettre en Ausfall se lit DANS LE SOL
+    //  (datensatz.json#kalender), au lieu d'être décrite dans une phrase.
     // ============================================================
-    const g4 = parId["2026-10-03|einsatzleiter|16"];
+    const g4 = unDe("tagesbilanz-ausfall");
     if (g4) {
       try {
-        await page.evaluate(() => window.__josanUhr && window.__josanUhr.setzen("2026-10-03T19:00:00+02:00"));
+        await uhrSetzen(page, berlin(g4.tag, (g4.params || {}).stunde || "19:00"));
         // La semaine se choisit TOUJOURS depuis le Wochenplan (`.wp select` /
         // `input[type=date]` n'existent que là) — jamais depuis Durchführung,
         // qui partage le même état de semaine mais n'a pas ces champs.
         const navW = await zumWochenplan(page, o);
-        const woche = navW.ok ? await wocheSichern(page, o, "2026-10-03") : { ok: false, wie: navW.grund };
+        const woche = navW.ok ? await wocheSichern(page, o, g4.tag) : { ok: false, wie: navW.grund };
         const navD = await zurDurchfuehrung(page, o);
         if (!navW.ok || !woche.ok || !navD.ok) {
-          gesteErgebnis(o, g4, "BLOCKED", { navW, woche, navD }, `écran Durchführung (semaine du 03.10) non atteint : ${woche.wie || navD.grund || navW.grund}`);
+          gesteErgebnis(o, g4, "BLOCKED", { navW, woche, navD }, `écran Durchführung (semaine du ${g4.tag}) non atteint : ${woche.wie || navD.grund || navW.grund}`);
         } else {
           await warten(1200);
           // Par défaut le board ne montre que les Schichten « offen » — M13
@@ -430,21 +481,34 @@ export const probe = {
           });
           o.mesure(`geste:${g4.id}:etat`, etat);
           // 11.09.2026, DECISION DU PUPITRE (REZEPTE.md §7.10) — LE MONDE FAIT
-          // FOI SUR LA PROSE. La phrase du Drehbuch nomme « Ausfall (M13,
-          // Klarung AH) », mais le sol du monde FAIT TRAVAILLER M13 ce jour la
-          // (Schicht « 250 BE », 06:00-18:00, cas FEIERTAG vers FZ), et
-          // l'oracle compte sa majoration de 577,50 EUR. Un premier jeu de
-          // cette recette a pose l'Ausfall et detruit 1 039,50 EUR a
-          // Saarbrucken. Ce bloc ne pose donc PLUS RIEN : il lit la carte de
-          // M13 au 03.10, compte les hommes au travail, et rend BLOCKED avec
-          // le motif. Le pupitre tranche.
-          const m13 = NAME.m13 || "M13";
-          const carteM13 = await page.evaluate((nom) => {
+          // FOI SUR LA PROSE. La phrase du Drehbuch nomme un Ausfall, mais le
+          // sol du monde FAIT TRAVAILLER cet homme ce jour-la, et l'oracle
+          // compte sa majoration. Un premier jeu de cette recette a pose
+          // l'Ausfall et detruit 1 039,50 EUR a Saarbrucken. Ce bloc ne pose
+          // donc PLUS RIEN : il lit la carte de l'homme nomme, compte les
+          // hommes au travail, et rend BLOCKED avec le motif. Le pupitre
+          // tranche.
+          //
+          // L'HOMME SE LIT DANS LA PHRASE, SA SCHICHT DANS LE SOL. « M13 »
+          // etait ecrit ici ; il est maintenant tire de la phrase du geste, et
+          // sa Schicht du jour vient du kalender. Quand la phrase ne nomme
+          // personne, ce bloc ne devine pas : il le dit.
+          const maIdDerPhrase = ((String(g4.text || "").match(/Ausfall de (M\d\d)/) || [])[1] || "").toLowerCase() || null;
+          const m13 = maIdDerPhrase ? (NAME[maIdDerPhrase] || maIdDerPhrase.toUpperCase()) : null;
+          const tagLabelKurz = tagKurz(g4.tag);
+          // La Schicht du sol pour cet homme ce jour : le producteur du monde,
+          // jamais une phrase recopiee. Deux Schichten le meme jour ne se
+          // trancheraient pas dans l'ombre.
+          const schichtDesSols = maIdDerPhrase
+            ? eindeutig(schichtenDesTages(g4.tag, maIdDerPhrase), `Schicht de ${maIdDerPhrase.toUpperCase()} le ${g4.tag}`,
+              (x) => `${x.funktion} ${x.von}-${x.bis} ${x.baustelle}`)
+            : { ok: false, code: "leer", grund: "la phrase du geste ne nomme aucun homme en Ausfall" };
+          const carteM13 = m13 ? await page.evaluate(({ nom, label }) => {
             const n = (s) => (s || "").replace(/\s+/g, " ").trim();
             const items = [...document.querySelectorAll(".kf-item")];
-            const idx = items.findIndex((c) => n(c.innerText).includes(nom) && n(c.innerText).includes("03.10"));
+            const idx = items.findIndex((c) => n(c.innerText).includes(nom) && n(c.innerText).includes(label));
             return idx >= 0 ? { idx, texte: n(items[idx].innerText).slice(0, 400) } : null;
-          }, m13);
+          }, { nom: m13, label: tagLabelKurz }) : null;
           // Les cartes du 03.10 : combien portent un constat positif, combien
           // un Ausfall. Lecture seule, aucune ecriture.
           // LE STATUT SE LIT DANS SA PASTILLE, JAMAIS DANS UN BOUTON (leçon du
@@ -454,29 +518,58 @@ export const probe = {
           // boutons. Le vrai statut est la CLASSE de la carte
           // (DurchfuehrungBoard l.492 : `.kf-item.gruen` = durchgeführt,
           // `.kf-item.rot` = nicht durchgeführt).
-          const journee = await page.evaluate(() => {
+          const journee = await page.evaluate((label) => {
             const n = (s) => (s || "").replace(/\s+/g, " ").trim();
-            const cartes = [...document.querySelectorAll(".kf-item")].filter((c) => n(c.innerText).includes("03.10"));
+            const cartes = [...document.querySelectorAll(".kf-item")].filter((c) => n(c.innerText).includes(label));
             return {
-              cartes_du_0310: cartes.length,
+              cartes_du_tages: cartes.length,
               durchgefuehrt: cartes.filter((c) => c.classList.contains("gruen")).length,
               nicht_durchgefuehrt: cartes.filter((c) => c.classList.contains("rot")).length,
               ohne_status: cartes.filter((c) => !c.classList.contains("gruen") && !c.classList.contains("rot")).length,
               extrait: cartes.slice(0, 20).map((c) => n(c.innerText).slice(0, 160)),
             };
-          });
-          await page.screenshot({ path: "v10-rz-frei-el-0310-feiertag.jpeg" });
+          }, tagLabelKurz);
+          await page.screenshot({ path: `v10-rz-frei-el-${g4.tag}-tagesbilanz.jpeg` });
           const ausfallDejaPose = !!(carteM13 && (carteM13.texte.includes("⛔") || /war nicht dabei/i.test(carteM13.texte)));
+          const sol = schichtDesSols.ok ? schichtDesSols.wahl : null;
+          const solSatz = sol
+            ? `Schicht ${sol.maId.toUpperCase()} · ${sol.baustelle} · ${sol.funktion} · ${sol.von}-${sol.bis}${sol.fall ? " · " + sol.fall : ""} (datensatz.json#kalender, ${g4.tag})`
+            : `aucune Schicht du sol pour cet homme le ${g4.tag} — ${schichtDesSols.grund}`;
           const lu = {
-            etat_total: etat.total, journee, carte_m13: carteM13,
+            etat_total: etat.total, journee, carte_der_phrase: carteM13,
+            ma_der_phrase: maIdDerPhrase, tag_label: tagLabelKurz,
             ausfall_deja_pose_par_un_jeu_precedent: ausfallDejaPose,
-            sol_du_monde: "Schicht M13 · VT2609-B04 Saarbrücken · 250 BE · 06:00-18:00 · FEIERTAG → FZ (Drehbuch, 2026-10-03)",
+            sol_du_monde: solSatz, schicht_des_sols: schichtDesSols,
           };
           gesteErgebnis(o, g4, "BLOCKED", lu, ausfallDejaPose
-            ? "REZEPTE §7.10 : la prose demande un Ausfall de M13 que le sol du monde REFUSE (il travaille le 03.10, 250 BE, 06:00-18:00, majoration 577,50 € comptée par l'oracle). L'Ausfall posé par un jeu antérieur de cette recette se relit ENCORE à l'écran (« war nicht dabei ») : il faut le reprendre par un constat positif avant l'oracle, geste du pupitre. Rien n'a été posé par ce jeu-ci."
-            : "REZEPTE §7.10 : la prose demande un Ausfall de M13 que le sol du monde REFUSE (il travaille le 03.10, 250 BE, 06:00-18:00). Le geste est donc joué en lecture seule : la journée du Feiertag se relit à l'écran, aucun Ausfall n'est posé. Le pupitre tranche sur la clause « Ausfall (M13, Klärung AH) » du Drehbuch.");
+            ? `REZEPTE §7.10 : la prose demande un Ausfall que le sol du monde REFUSE (${solSatz}). L'Ausfall posé par un jeu antérieur de cette recette se relit ENCORE à l'écran (« war nicht dabei ») : il faut le reprendre par un constat positif avant l'oracle, geste du pupitre. Rien n'a été posé par ce jeu-ci.`
+            : `REZEPTE §7.10 : la prose demande un Ausfall que le sol du monde REFUSE (${solSatz}). Le geste est donc joué en lecture seule : la journée se relit à l'écran (${journee.cartes_du_tages} carte(s) le ${tagLabelKurz}), aucun Ausfall n'est posé. Le pupitre tranche sur la clause « Ausfall » du Drehbuch.`);
         }
       } catch (e) { gesteErgebnis(o, g4, "FAIL", null, String((e && e.message) || e).slice(0, 200)); }
+    }
+
+    // ============================================================
+    //  CE QUI RESTE : LES AUTRES SOUS-FAITS, ET AUCUN SILENCE.
+    //
+    //  Les quatre blocs ci-dessus ne prennent qu'un geste chacun. Les gestes
+    //  de COUVERTURE (« Couverture · … ») partent à la lecture par ancre, chez
+    //  ce profil ; tout autre sous-fait que cette recette ne connaît pas rend
+    //  un refus qui NOMME la phrase. Un geste conduit ici et laissé sans
+    //  verdict se lirait « la recette n'a pas rendu de verdict » — la forme
+    //  exacte de la leçon du 13.09, et la pire des trois.
+    // ============================================================
+    const joues = new Set([g1, g2, g3, g4].filter(Boolean).map((g) => g.id));
+    for (const g of gesten) {
+      if (joues.has(g.id)) continue;
+      const p = g.params || {};
+      try {
+        if (p.was === "anker") await gesteSpielen(page, o, g, { stunde: p.stunde || "09:00" });
+        else if (["plan-abschnitte", "sonntag-reminder", "planungsassistent", "tagesbilanz-ausfall"].includes(p.was)) {
+          // Un second geste du même sous-fait dans le même lancement : `unDe`
+          // l'a déjà refusé en nommant les deux, rien à ajouter ici.
+          continue;
+        } else sousFaitInconnu(o, g, "rz-frei-einsatzleiter");
+      } catch (e) { gesteErgebnis(o, g, "FAIL", null, String((e && e.message) || e).slice(0, 200)); }
     }
   },
 };

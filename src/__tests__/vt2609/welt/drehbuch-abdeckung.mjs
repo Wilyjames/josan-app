@@ -110,6 +110,46 @@ export const AUSGESCHLOSSEN = {
   },
 };
 
+// ============================================================
+//  08.10.2026 (couverture 2) — LE REGISTRE DE COUVERTURE EXCLUT ONZE
+//  FONCTIONS PAR ÉCRIT, ET LA PASSE DE COUVERTURE LES REPRENAIT TOUTES.
+//
+//  CE QUE J'AI MESURÉ. Le lot H a écrit dans src/diagnose/seiten-abdeckung.json
+//  un champ `ausgelassen: { klausel, motif }` sur onze fonctions du Master, au
+//  titre de la clause 497 (« ce qui ne peut pas se faire est laissé, NOMMÉ »).
+//  Cinq sont destructives sur le monde PARTAGÉ du staging (Werksreset, backfill,
+//  restauration d'une sauvegarde, son annulation, libération du stockage) ; six
+//  envoient un VRAI courriel à une VRAIE personne (invitation, rôle, mot de
+//  passe, activation, suppression de compte, invitation du compte d'un
+//  Mitarbeiter). La passe de couverture ci-dessous balaye les fonctions d'un
+//  écran en bloc : elle leur donnait un geste, et le Drehbuch demandait donc
+//  d'effacer le monde que le lauf est en train de prouver, ou d'écrire à
+//  quelqu'un. C'est exactement la faute que la table AUSGESCHLOSSEN ci-dessus
+//  existe pour empêcher, à la onzième puissance.
+//
+//  POURQUOI DÉRIVÉ ET NON RECOPIÉ (clause 482, je tranche et j'écris le motif).
+//  Recopier les onze identifiants ici en ferait une seconde liste à tenir à
+//  jour : le jour où le registre en exclut une douzième, le Drehbuch lui
+//  donnerait un geste en silence. La décision vit chez SON écrivain — le
+//  registre de couverture — et ce fichier la LIT. Le Werksreset garde en plus
+//  son entrée littérale ci-dessus (décision 217, antérieure au registre et
+//  indépendante de sa fraîcheur) : deux gardes, jamais une.
+// ============================================================
+export function ausgeschlosseneFunktionen(abdeckung) {
+  const aus = { ...AUSGESCHLOSSEN };
+  for (const z of (abdeckung && abdeckung.zeilen) || []) {
+    if (!z.szenario || !z.ausgelassen) continue;
+    const cle = `funktion:${z.szenario}`;
+    if (aus[cle]) continue;   // la décision littérale l'emporte sur la dérivée
+    aus[cle] = {
+      motif: "ausgeschlossen",
+      decision: String(z.ausgelassen.klausel || "497"),
+      texte: `${z.funktion} : le registre de couverture l'a laissée de côté, nommée, au titre de la clause ${z.ausgelassen.klausel || "497"} — ${z.ausgelassen.motif}`,
+    };
+  }
+  return aus;
+}
+
 /** Le registre nomme le compte « chefin » ; le Drehbuch l'appelle « gf ». */
 const profilDesDrehbuchs = (liste, connus) => (liste || []).find((x) => connus.has(x))
   || ((liste || []).includes("chefin") ? "gf" : "master");
@@ -125,6 +165,8 @@ const profilDesDrehbuchs = (liste, connus) => (liste || []).find((x) => connus.h
 export function abdeckungsGesten({ abdeckung, struktur, repere, dejaDeckt, profilsConnus }) {
   const gesten = [];
   const connus = new Set(profilsConnus);
+  // Les exclusions écrites : la décision 217 et celles que le registre porte.
+  const EXCLUES = ausgeschlosseneFunktionen(abdeckung);
 
   // L'enrichisseur : ancre et écran, par identifiant de fonction.
   const registre = new Map();
@@ -134,7 +176,7 @@ export function abdeckungsGesten({ abdeckung, struktur, repere, dejaDeckt, profi
   const groupes = new Map();
   for (const el of struktur.elemente || []) {
     if (el.art !== "funktion" || dejaDeckt.has(`funktion:${el.id}`)) continue;
-    if (AUSGESCHLOSSEN[`funktion:${el.id}`]) continue;
+    if (EXCLUES[`funktion:${el.id}`]) continue;
     const z = registre.get(el.id) || null;
     // L'écran : l'identifiant « U|<écran>|<ancre> » le nomme lui-même, sinon
     // le registre, sinon rien (une fonction ancienne du bloc BE).
@@ -154,27 +196,58 @@ export function abdeckungsGesten({ abdeckung, struktur, repere, dejaDeckt, profi
   // ordre : les verdicts du registre sont indexés par la POSITION du geste.
   const ordre = [...groupes.values()].sort((a, b) => a.profil.localeCompare(b.profil) || a.bereich.localeCompare(b.bereich));
 
-  // Le tour de la passe de régression, compté PAR PROFIL : le premier groupe
-  // ancien d'un profil va au jour 1, le deuxième au jour 2, et ainsi de suite.
-  const tour = {};
+  // ============================================================
+  //  08.10.2026 (rattrapage LAUF 3) — LA CHARGE DE L'ACTE 1 S'ÉQUILIBRE, ELLE
+  //  NE SE SUBIT PLUS.
+  //
+  //  MESURÉ AVANT CE CORRECTIF : 181 gestes au 26.11 (J1) contre 46 au 08.12 —
+  //  deux causes, toutes deux dans ce fichier. ① TAG_JE_SCHIRM épingle
+  //  vingt-quatre écrans sur le seul J1 (« le plan se pose le premier
+  //  jour »...), ce qui est juste pour le PREMIER jour POSSIBLE de chacun
+  //  mais ne dit pas qu'il faut TOUS les jouer ce jour-là : rien n'empêche de
+  //  jouer un de ces groupes le 27, le 28, le 29 ou le 30.11, l'objet existe
+  //  toujours. ② les sections ②③④ (vues du menu, onglets du Mitarbeiter,
+  //  écrans P5 orphelins) redémarraient leur compteur de paquets à zéro à
+  //  CHAQUE groupe, et REGRESSION[0] = J1 : le premier paquet de chacun des
+  //  seize profils retombait donc systématiquement sur J1.
+  //
+  //  LE CORRECTIF : un compteur de charge PARTAGÉ entre les quatre sections
+  //  (`CHARGE`), et un paquet part sur le jour le MOINS chargé PARMI CEUX OÙ
+  //  SON OBJET EXISTE DÉJÀ — jamais avant son premier jour possible
+  //  (TAG_JE_SCHIRM), jamais hors de la fenêtre de régression (REGRESSION,
+  //  J1..J5) pour un écran régressé. Aucune fonction n'est déplacée hors de
+  //  sa fenêtre légitime : elle est seulement CHOISIE, parmi les jours où
+  //  elle est déjà légitime, pour équilibrer la charge. Déterministe : la
+  //  même liste d'entrée, dans le même ordre, rend toujours la même
+  //  affectation (`ordre` est trié, et à charge égale le jour le plus tôt
+  //  l'emporte), donc les verdicts du registre restent indexés à la même
+  //  position d'un Drehbuch à l'autre.
+  //
+  //  CE QUE CE CORRECTIF NE TOUCHE PAS : un `clefSchirm` HORS de REGRESSION
+  //  (J6, J9, J10, J13, J14 — actes 2 et 3) reste un jour FIXE, littéral,
+  //  jamais équilibré : la demande (concept, point 3 du rattrapage du 08.10)
+  //  ne porte que sur « les cinq jours de l'acte 1 ».
+  // ============================================================
+  const CHARGE = Object.fromEntries(REGRESSION.map((j) => [j, 0]));
+  const jourEquilibre = (minJour, taille) => {
+    const iMin = Math.max(0, REGRESSION.indexOf(minJour || REGRESSION[0]));
+    let meilleur = iMin;
+    for (let i = iMin + 1; i < REGRESSION.length; i++) if (CHARGE[REGRESSION[i]] < CHARGE[REGRESSION[meilleur]]) meilleur = i;
+    CHARGE[REGRESSION[meilleur]] += taille;
+    return REGRESSION[meilleur];
+  };
 
   for (const g of ordre) {
     const clefSchirm = g.schirm && TAG_JE_SCHIRM[g.schirm];
-    let repereJour;
-    if (clefSchirm) {
-      repereJour = clefSchirm;
-    } else {
-      tour[g.profil] = tour[g.profil] || 0;
-      repereJour = REGRESSION[tour[g.profil] % REGRESSION.length];
-      tour[g.profil] += 1;
-    }
-    const tag = repere[repereJour];
-    if (!tag) throw new Error(`repère de jour inconnu : ${repereJour}`);
+    const horsRegression = clefSchirm && !REGRESSION.includes(clefSchirm);
 
     for (let i = 0; i < g.elemente.length; i += 8) {
       const paquet = g.elemente.slice(i, i + 8);
       const nPaquets = Math.ceil(g.elemente.length / 8);
       const suffixe = nPaquets > 1 ? ` (${Math.floor(i / 8) + 1}/${nPaquets})` : "";
+      const repereJour = horsRegression ? clefSchirm : jourEquilibre(clefSchirm, paquet.length);
+      const tag = repere[repereJour];
+      if (!tag) throw new Error(`repère de jour inconnu : ${repereJour}`);
       const deckt = paquet.map((x) => `funktion:${x.id}`);
       // L'écran du registre P5 est couvert par le premier paquet de son groupe.
       if (g.schirm && i === 0 && !dejaDeckt.has(`schirm-p5:${g.schirm}`)) deckt.push(`schirm-p5:${g.schirm}`);
@@ -207,8 +280,11 @@ export function abdeckungsGesten({ abdeckung, struktur, repere, dejaDeckt, profi
       const paquet = ids.slice(i, i + 8);
       const nPaquets = Math.ceil(ids.length / 8);
       const suffixe = nPaquets > 1 ? ` (${Math.floor(i / 8) + 1}/${nPaquets})` : "";
+      // Aucune contrainte de premier jour ici (une vue du menu existe depuis
+      // J1) : le paquet part sur le jour le moins chargé de toute la fenêtre,
+      // au lieu de redémarrer à J1 pour chaque profil (cause ② ci-dessus).
       gesten.push({
-        tag: repere[REGRESSION[Math.floor(i / 8) % REGRESSION.length]],
+        tag: repere[jourEquilibre(null, paquet.length)],
         profil,
         text: `Couverture · les vues du menu de ce profil${suffixe} : chacune s'ouvre et rend son écran (jamais « Wird geladen » ni un écran vide) — ${paquet.join(", ")}`,
         anker: paquet.map((id) => `navg.${id}`),
@@ -223,7 +299,7 @@ export function abdeckungsGesten({ abdeckung, struktur, repere, dejaDeckt, profi
     const paquet = tabs.slice(i, i + 8);
     const nPaquets = Math.ceil(tabs.length / 8);
     gesten.push({
-      tag: repere[REGRESSION[Math.floor(i / 8) % REGRESSION.length]],
+      tag: repere[jourEquilibre(null, paquet.length)],
       profil: "mitarbeiter",
       text: `Couverture · les onglets de l'app Mitarbeiter${nPaquets > 1 ? ` (${Math.floor(i / 8) + 1}/${nPaquets})` : ""} : chacun s'ouvre et rend son contenu — ${paquet.join(", ")}`,
       anker: paquet.map((id) => `ma-tab.${id}`),
@@ -240,8 +316,10 @@ export function abdeckungsGesten({ abdeckung, struktur, repere, dejaDeckt, profi
   for (const el of (struktur.elemente || []).filter((e) => e.art === "schirm-p5")) {
     const id = `schirm-p5:${el.id}`;
     if (dejaDeckt.has(id) || dejaMitGeste.has(id)) continue;
+    const clefSchirm = TAG_JE_SCHIRM[el.id] || "J1";
+    const repereJour = REGRESSION.includes(clefSchirm) ? jourEquilibre(clefSchirm, 1) : clefSchirm;
     gesten.push({
-      tag: repere[TAG_JE_SCHIRM[el.id] || "J1"],
+      tag: repere[repereJour],
       profil: profilDesDrehbuchs(el.profile, connus),
       text: `Couverture · l'écran « ${el.titel} » du registre P5, qu'aucune fonction déclarée ne porte encore : il s'ouvre, rend son contenu et ses ancres se relèvent`,
       anker: [el.id],

@@ -1,20 +1,28 @@
 // ============================================================
-//  VT2609 · sonde MANUELLE (11.09.2026) — les sept gestes « frei » du profil
-//  master/Administrator (FREIE-GESTEN.md) :
-//    2026-09-24 : Diagnose D0 rejouée ; contrôle 29 comptes ; Rechte-Matrix.
-//    2026-09-28 : Diagnose fin de l'acte 1.
-//    2026-09-30 : CAS — deux navigateurs, aucun écrasement silencieux.
-//    2026-10-01 : Diagnose après Offline/CAS.
-//    2026-10-04 : Diagnose avant Lohnabschluss (lohn_cent).
-//    2026-10-05 : Diagnose après Austritt/Baustelle (dead refs).
-//    2026-10-07 : Gate Sweep + coverage (BANC, jamais un geste à l'écran) ;
-//                 Diagnose zéro résidu jouée pour ce qu'elle vaut.
+//  VT2609 · sonde MANUELLE (11.09.2026) — les gestes « frei » du profil
+//  master/Administrator (FREIE-GESTEN.md). Six sous-faits :
+//    d0                   — Diagnose D0 rejouée ; comptes de test ; Rechte-Matrix.
+//    diagnose             — une Diagnose nommée par son contexte (« : fin de
+//                           l'acte 1 », « : après Offline/CAS », …).
+//    cas                  — deux navigateurs, aucun écrasement silencieux.
+//    gate-sweep           — réservé au pupitre (rz-master-gate-sweep).
+//    monat-wieder-oeffnen — le mois clos rouvert par le Master puis refermé.
+//    anker                — un geste de couverture, lu par ses ancres.
+//
+//  08.10.2026 (LAUF 3) — L'AIGUILLAGE NE LIT PLUS UNE DATE. Il lisait
+//  `g.tag === "2026-09-24"` et rendait « jour 2026-11-26 non couvert » pour
+//  les quinze gestes du Drehbuch v3. Il lit maintenant le SOUS-FAIT que le
+//  câblage a nommé (`g.params.was`, _vt2609-l3-recours.mjs) ; le contexte du
+//  jour (phase, Abschnitt, mois du lauf) voyage avec le geste.
+//
 //  Rezept "manuell" (REZEPTE.md §8). SEUL bouton jamais touché sur l'écran
 //  Diagnose : « ↻ neu prüfen » — aucun des leviers dangereux (Werksreset,
 //  Demo, Dashboards zurücksetzen, Backup/Wiederherstellen…) n'est cliqué.
 // ============================================================
 import { gestenLesen, gesteErgebnis, uhrSetzen, berlin, texte, warten, schreibungenAbwarten } from "./_vt2609-kampagne.mjs";
 import { naviZu, aufDerMaison, assurerAdministrator } from "./_a9-navi.mjs";
+import { gesteSpielen } from "./_vt2609-l3-anker.mjs";
+import { sansCorps, sousFaitInconnu } from "./_vt2609-l3-recours-verdikt.mjs";
 
 const norm = (t) => String(t || "").replace(/\s+/g, " ").trim();
 
@@ -117,13 +125,26 @@ async function diagnoseLire(page, o) {
   };
 }
 
-async function gesteDiagnoseSimple(page, o, g, contexte) {
+/** Le contexte d'une Diagnose se LIT DANS LA PHRASE, jamais dans une table de
+ *  dates. « Diagnose : après Offline/CAS (synchro) » porte son contexte après
+ *  son deux-points : c'est le seul endroit où il est juste, parce qu'il suit
+ *  le cahier quand le cahier change. À défaut, la phase du jour, qui vient du
+ *  sol. */
+const diagnoseEtikett = (g) => {
+  const m = String(g.text || "").match(/^Diagnose\s*:\s*(.+)$/);
+  if (m) return m[1].trim();
+  const ph = (g.params || {}).phase;
+  return ph ? `acte ${ph.id} — ${ph.name}` : "sans contexte nommé";
+};
+
+async function gesteDiagnoseSimple(page, o, g) {
+  const contexte = diagnoseEtikett(g);
   const lu = await diagnoseLire(page, o);
-  return gesteErgebnis(o, g, lu.ok ? "PASS" : "FAIL", lu,
+  return gesteErgebnis(o, g, lu.ok ? "PASS" : "FAIL", { ...lu, kontext: contexte },
     lu.ok ? "" : (lu.grund || `l'écran Diagnose ne relit pas son état après « neu prüfen » (${contexte})`));
 }
 
-// ---------- 2026-09-24 : Diagnose D0 + 29 comptes + Rechte-Matrix ----------
+// ---------- sous-fait « d0 » : Diagnose D0 + comptes de test + Rechte-Matrix ----------
 async function gesteD0(page, o, g) {
   const diag = await diagnoseLire(page, o);
 
@@ -169,7 +190,7 @@ async function gesteD0(page, o, g) {
     ok ? "" : (!diag.ok ? "Diagnose D0 ne se relit pas" : `comptes/matrice : ${JSON.stringify(comptes).slice(0, 200)}`));
 }
 
-// ---------- 2026-09-30 : CAS, deux navigateurs, un seul écrivain gagne ----------
+// ---------- sous-fait « cas » : deux navigateurs, un seul écrivain gagne ----------
 async function selectDansLabel(page, marqueLabel, valeurOuTexte) {
   return page.evaluate(({ marqueLabel, valeurOuTexte }) => {
     const n = (s) => String(s || "").replace(/\s+/g, " ").trim().toLowerCase().replace(/ß/g, "ss");
@@ -404,7 +425,7 @@ async function gesteCAS(page, o, g) {
   return resultat;
 }
 
-// ---------- 2026-10-07 : Gate Sweep (BANC) + Diagnose zéro résidu ----------
+// ---------- sous-fait « gate-sweep » : le banc des portes, réservé au pupitre ----------
 async function gesteGateSweep(page, o, g) {
   // 11.09 (F3) : ce geste est RÉSERVÉ AU PUPITRE, qui le joue en dernier avec
   // rz-master-gate-sweep. Rien n'est touché ici, pas même la Diagnose.
@@ -430,20 +451,20 @@ export const probe = {
     page.on("console", (m) => { if (m.type() === "error") console.log("SONDE-DIAG console.error:", m.text().slice(0, 300)); });
     if (!(await anfangMaster(page, o))) return;
     const einGeste = async (g) => {
-      await uhrSetzen(page, berlin(g.tag, "07:00"));
-      if (g.tag === "2026-09-24") return gesteD0(page, o, g);
-      if (g.tag === "2026-09-28") return gesteDiagnoseSimple(page, o, g, "fin de l'acte 1");
-      if (g.tag === "2026-09-30") return gesteCAS(page, o, g);
-      if (g.tag === "2026-10-01") return gesteDiagnoseSimple(page, o, g, "après Offline/CAS");
-      if (g.tag === "2026-10-04") return gesteDiagnoseSimple(page, o, g, "avant Lohnabschluss");
-      if (g.tag === "2026-10-05") return gesteDiagnoseSimple(page, o, g, "après Austritt/Baustelle");
-      if (g.tag === "2026-10-07") return gesteGateSweep(page, o, g);
-      return gesteErgebnis(o, g, "BLOCKED", null, `jour ${g.tag} non couvert par cette sonde manuelle`);
+      const p = g.params || {};
+      await uhrSetzen(page, berlin(g.tag, p.stunde || "07:00"));
+      if (p.was === "d0") return gesteD0(page, o, g);
+      if (p.was === "diagnose") return gesteDiagnoseSimple(page, o, g);
+      if (p.was === "cas") return gesteCAS(page, o, g);
+      if (p.was === "gate-sweep") return gesteGateSweep(page, o, g);
+      if (p.was === "anker") return gesteSpielen(page, o, g, { stunde: p.stunde || "07:00" });
+      if (p.was === "monat-wieder-oeffnen") return sansCorps(o, g, "rz-frei-master");
+      return sousFaitInconnu(o, g, "rz-frei-master");
     };
     for (const g of gestenLesen()) {
-      // Le geste réservé au pupitre ne touche à rien, pas même à la page :
+      // Le sous-fait réservé au pupitre ne touche à rien, pas même à la page :
       // pas de stabilisation, pas d'horloge, pas de navigation.
-      if (g.tag === "2026-10-07") { await gesteGateSweep(page, o, g); continue; }
+      if ((g.params || {}).was === "gate-sweep") { await gesteGateSweep(page, o, g); continue; }
       try {
         await stabil(page, o);
         await einGeste(g);

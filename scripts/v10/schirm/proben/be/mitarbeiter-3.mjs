@@ -2255,8 +2255,8 @@ const LOHN_M01_MARKE = "BE-LOHN4-M01";
 /** Les noms tels que les Stammdaten les rendent (des DONNEES du monde). M02
  *  est le collegue que le Tausch du lot nomme : un homme qui a un JOUEUR
  *  (profil Chrome profil-vt2609-m02), donc quelqu un qui peut repondre. */
-const M01_NAME = (((DATENSATZ.mitarbeiter || []).find((m) => m.id === "m01")) || {}).name || "M01 Jonas Weber";
-const M02_NAME = (((DATENSATZ.mitarbeiter || []).find((m) => m.id === "m02")) || {}).name || "M02 Emre Kaya";
+const M01_NAME = (((DATENSATZ.mitarbeiter || []).find((m) => m.id === "m01")) || {}).name || "Jonas Weber";
+const M02_NAME = (((DATENSATZ.mitarbeiter || []).find((m) => m.id === "m02")) || {}).name || "Emre Kaya";
 
 /** « Anträge » › « 🔄 Schicht-Tausch » : la vue du Tausch, sa section
  *  rendue. Le meme chemin que « mitarbeiter-tausch ». */

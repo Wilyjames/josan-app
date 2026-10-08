@@ -1,7 +1,7 @@
 {
  "_": "Les ancres que le Drehbuch v3 attend et qu'AUCUNE des trois sources de l'app ne connaît. Elles ne sont pas écrites comme des ancres (champ `ankerVorschlag`, jamais `anker`) : une recette ne doit pas chercher ce qui n'existe pas. À chacune, la fenêtre des recettes nomme l'ancre réelle, ou l'app la pose.",
  "erzeugt": "2026-10-08",
- "anzahl": 138,
+ "anzahl": 134,
  "vorschlaege": [
   {
    "anker": "akte",
@@ -70,33 +70,9 @@
    ]
   },
   {
-   "anker": "datencenter-blicke-suche",
-   "gesten": [
-    "2026-12-04|master"
-   ]
-  },
-  {
-   "anker": "datencenter-dossiers",
-   "gesten": [
-    "2026-12-04|master"
-   ]
-  },
-  {
-   "anker": "datencenter-fiche",
-   "gesten": [
-    "2026-12-04|master"
-   ]
-  },
-  {
    "anker": "datencenter-nachweis-paket",
    "gesten": [
     "2026-11-30|master|T1 11"
-   ]
-  },
-  {
-   "anker": "datencenter-zu-klaeren",
-   "gesten": [
-    "2026-12-04|master"
    ]
   },
   {
@@ -378,7 +354,7 @@
   {
    "anker": "ma-tab.zeit",
    "gesten": [
-    "2026-11-27|mitarbeiter"
+    "2026-11-28|mitarbeiter"
    ]
   },
   {
@@ -504,25 +480,25 @@
   {
    "anker": "navg.datencenter",
    "gesten": [
-    "2026-11-26|master"
+    "2026-11-29|master"
    ]
   },
   {
    "anker": "navg.defizit",
    "gesten": [
-    "2026-11-26|master"
+    "2026-11-29|master"
    ]
   },
   {
    "anker": "navg.finanzen",
    "gesten": [
-    "2026-11-26|master"
+    "2026-11-29|master"
    ]
   },
   {
    "anker": "navg.kosten",
    "gesten": [
-    "2026-11-28|master"
+    "2026-11-26|master"
    ]
   },
   {
@@ -552,13 +528,13 @@
   {
    "anker": "navg.monat",
    "gesten": [
-    "2026-11-26|master"
+    "2026-11-29|master"
    ]
   },
   {
    "anker": "navg.plan",
    "gesten": [
-    "2026-11-26|master"
+    "2026-11-29|master"
    ]
   },
   {
@@ -570,13 +546,13 @@
   {
    "anker": "navg.quartal",
    "gesten": [
-    "2026-11-26|master"
+    "2026-11-29|master"
    ]
   },
   {
    "anker": "navg.rentab",
    "gesten": [
-    "2026-11-26|master"
+    "2026-11-29|master"
    ]
   },
   {
@@ -588,7 +564,7 @@
   {
    "anker": "navg.ueberwachung",
    "gesten": [
-    "2026-11-26|master"
+    "2026-11-29|master"
    ]
   },
   {

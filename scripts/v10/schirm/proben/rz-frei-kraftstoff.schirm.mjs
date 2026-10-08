@@ -1,6 +1,13 @@
 // ============================================================
 //  VT2609 · GESTES LIBRES — KRAFTSTOFF (11.09.2026, joués à la main).
-//  Six gestes frei (FREIE-GESTEN.md), du 25.09 au 04.10. Sonde jetable
+//  Sept sous-faits (FREIE-GESTEN.md) : multi-files, beleg-inferieur,
+//  belege-rappel, ocr-papierkorb, confirmed-shift, offline-ohne-km, anker.
+//
+//  08.10.2026 (LAUF 3) — L'AIGUILLAGE PAR IDENTIFIANT ÉCRIT NE TROUVAIT PLUS
+//  RIEN (`parId["2026-09-25|kraftstoff|3"]`), et chacun des six blocs posait
+//  l'horloge sur une date de septembre ÉCRITE. Les blocs s'appellent par leur
+//  sous-fait, et l'horloge se pose au jour du geste, à l'heure que la table
+//  des sous-faits déclare. Sonde jetable
 //  (REZEPTE.md §8.2), un bloc par jour, ordre chronologique (une seule
 //  session, l'horloge avance, jamais ne recule — §2.4).
 //
@@ -26,6 +33,9 @@
 // ============================================================
 import { gestenLesen, gesteErgebnis, texte, warten, maName, baustelleName, hatBetrag, eur, DATENSATZ, schreibungenAbwarten } from "./_vt2609-kampagne.mjs";
 import { naviZu, aufDerMaison } from "./_a9-navi.mjs";
+import { gesteSpielen } from "./_vt2609-l3-anker.mjs";
+import { sousFaitInconnu } from "./_vt2609-l3-recours-verdikt.mjs";
+import { eindeutig } from "./_vt2609-l3-recours.mjs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -89,17 +99,31 @@ export const probe = {
   origine: "VT2609 · gestes libres, profil kraftstoff (FREIE-GESTEN.md, joué à la main)",
   joue: async (page, o) => {
     const gesten = gestenLesen();
-    const parId = Object.fromEntries(gesten.map((g) => [g.id, g]));
+    // LE GESTE SE TROUVE PAR SON SOUS-FAIT, jamais par son identifiant : un
+    // identifiant porte le jour et le rang du geste dans son cahier, et les
+    // deux changent d'un lauf à l'autre.
+    const parSousFait = {};
+    for (const g of gesten) { const w = (g.params || {}).was; if (w) (parSousFait[w] = parSousFait[w] || []).push(g); }
+    const unDe = (was) => {
+      const l = parSousFait[was] || [];
+      if (!l.length) return null;
+      const e = eindeutig(l, `geste « ${was} »`, (x) => x.id);
+      if (!e.ok) { for (const g of l) gesteErgebnis(o, g, "BLOCKED", { was }, e.grund); return null; }
+      return e.wahl;
+    };
+    /** L'instant du geste : son jour, et l'heure que sa table déclare. */
+    const stunde = (g, repli) => (g.params || {}).stunde || repli;
+    const instant = (g, hhmm) => `${g.tag}T${hhmm}:00+02:00`;
     if (!(await connecte(page, o))) { for (const g of gesten) gesteErgebnis(o, g, "BLOCKED", null, "session absente"); return; }
 
     // ============================================================
-    //  GESTE 1 (2026-09-25|kraftstoff|3) — Multi-files, clientRequestId,
+    //  SOUS-FAIT « multi-files » — Multi-files, clientRequestId,
     //  brouillon persistant (M14, nr 32), refus « adresse invalide » (nr 28).
     // ============================================================
-    const g1 = parId["2026-09-25|kraftstoff|3"];
+    const g1 = unDe("multi-files");
     if (g1) {
       try {
-        const j = await jour(page, o, "2026-09-25T09:00:00+02:00");
+        const j = await jour(page, o, instant(g1, stunde(g1, "09:00")));
         if (!j.ok) { gesteErgebnis(o, g1, "BLOCKED", { uhr: j.uhr }, "écran Kraftstoff (Leitstand) non atteint"); }
         else {
           await onglet(page, "⛽");
@@ -125,14 +149,14 @@ export const probe = {
     }
 
     // ============================================================
-    //  GESTE 2 (2026-09-26|kraftstoff|9) — Beleg inférieur → dette au
+    //  SOUS-FAIT « beleg-inferieur » — Beleg inférieur → dette au
     //  Kraftstoff-Konto (nr 1, nr 6) ; la retenue se propose au Lohn
     //  (décision n°7 : jamais de Rückzahlung pour un écart de Beleg).
     // ============================================================
-    const g2 = parId["2026-09-26|kraftstoff|9"];
+    const g2 = unDe("beleg-inferieur");
     if (g2) {
       try {
-        const j = await jour(page, o, "2026-09-26T18:00:00+02:00");
+        const j = await jour(page, o, instant(g2, stunde(g2, "18:00")));
         if (!j.ok) { gesteErgebnis(o, g2, "BLOCKED", { uhr: j.uhr }, "écran Kraftstoff (Leitstand) non atteint"); }
         else {
           await onglet(page, "🧾");
@@ -230,14 +254,14 @@ export const probe = {
     }
 
     // ============================================================
-    //  GESTE 3 (2026-09-28|kraftstoff|8) — Tankbelege > 3 Tage : rappel.
+    //  SOUS-FAIT « belege-rappel » — Tankbelege > 3 Tage : rappel.
     //  Le bouton « 🔔 Erinnern » vit sur toute carte en phase freigegeben ;
     //  la preuve est SON COMPTEUR après le clic, pas le badge du retard.
     // ============================================================
-    const g3 = parId["2026-09-28|kraftstoff|8"];
+    const g3 = unDe("belege-rappel");
     if (g3) {
       try {
-        const j = await jour(page, o, "2026-09-28T18:00:00+02:00");
+        const j = await jour(page, o, instant(g3, stunde(g3, "18:00")));
         if (!j.ok) { gesteErgebnis(o, g3, "BLOCKED", { uhr: j.uhr }, "écran Kraftstoff (Leitstand) non atteint"); }
         else {
           await onglet(page, "🧾");
@@ -281,7 +305,9 @@ export const probe = {
             }
             apres.toasts_vus = [...new Set(toasts)];
             if (!(apres.knopf && /erinnert/i.test(apres.knopf))) {
-              const r = await jour(page, o, "2026-09-28T18:30:00+02:00");
+              // Une demi-heure plus tard, LE MÊME JOUR : un rechargement pour
+              // relire le bouton, pas un autre jour.
+              const r = await jour(page, o, instant(g3, "18:30"));
               if (r.ok) {
                 await onglet(page, "🧾");
                 await warten(2000);
@@ -308,7 +334,7 @@ export const probe = {
     }
 
     // ============================================================
-    //  GESTE 4 (2026-10-02|kraftstoff|4) — OCR faux (nr 7), Beleg illisible
+    //  SOUS-FAIT « ocr-papierkorb » — OCR faux (nr 7), Beleg illisible
     //  puis nachgereicht (nr 19), Beleg multiple (nr 4, 23), Tankbeleg
     //  direct Postfach, detach Zuordnung, Papierkorb, recover ; le mot
     //  « unwiderruflich » comparé.
@@ -327,10 +353,10 @@ export const probe = {
     //  OUVERTE et LUE (c'est le second terme de la comparaison), puis
     //  ANNULÉE.
     // ============================================================
-    const g4 = parId["2026-10-02|kraftstoff|4"];
+    const g4 = unDe("ocr-papierkorb");
     if (g4) {
       try {
-        const j = await jour(page, o, "2026-10-02T18:00:00+02:00");
+        const j = await jour(page, o, instant(g4, stunde(g4, "18:00")));
         if (!j.ok) { gesteErgebnis(o, g4, "BLOCKED", { uhr: j.uhr }, "écran Kraftstoff (Leitstand) non atteint"); }
         else {
           await onglet(page, "🧾");
@@ -453,7 +479,7 @@ export const probe = {
           o.mesure(`geste:${g4.id}:detache`, detache);
 
           // --- ③ Le Papierkorb du Leitstand, et la restauration. ---
-          const j2 = await jour(page, o, "2026-10-02T19:00:00+02:00");
+          const j2 = await jour(page, o, instant(g4, "19:00"));
           let korb = { ecran: j2.ok, present: false };
           if (j2.ok) {
             await onglet(page, "🧾");
@@ -542,13 +568,13 @@ export const probe = {
     }
 
     // ============================================================
-    //  GESTE 5 (2026-10-03|kraftstoff|4) — Confirmed shift obligatoire :
+    //  SOUS-FAIT « confirmed-shift » — Confirmed shift obligatoire :
     //  refus (nr 30) ; Tankbelege > 3 Tage traités.
     // ============================================================
-    const g5 = parId["2026-10-03|kraftstoff|4"];
+    const g5 = unDe("confirmed-shift");
     if (g5) {
       try {
-        const j = await jour(page, o, "2026-10-03T18:00:00+02:00");
+        const j = await jour(page, o, instant(g5, stunde(g5, "18:00")));
         if (!j.ok) { gesteErgebnis(o, g5, "BLOCKED", { uhr: j.uhr }, "écran Kraftstoff (Leitstand) non atteint"); }
         else {
           await onglet(page, "⛽");
@@ -588,12 +614,12 @@ export const probe = {
     }
 
     // ============================================================
-    //  GESTE 6 (2026-10-04|kraftstoff|4) — Offline sans km : refus (nr 31).
+    //  SOUS-FAIT « offline-ohne-km » — Offline sans km : refus (nr 31).
     // ============================================================
-    const g6 = parId["2026-10-04|kraftstoff|4"];
+    const g6 = unDe("offline-ohne-km");
     if (g6) {
       try {
-        const j = await jour(page, o, "2026-10-04T18:00:00+02:00");
+        const j = await jour(page, o, instant(g6, stunde(g6, "18:00")));
         if (!j.ok) { gesteErgebnis(o, g6, "BLOCKED", { uhr: j.uhr }, "écran Kraftstoff (Leitstand) non atteint"); }
         else {
           await onglet(page, "⛽");
@@ -613,10 +639,29 @@ export const probe = {
           const ok = !!(diag.carte && /ABGELEHNT/i.test(diag.carte) && /offline/i.test(diag.carte));
           const lu = { carte31: diag.carte, diag };
           gesteErgebnis(o, g6, ok ? "PASS" : "BLOCKED", lu, ok
-            ? "note : le refus nr 31 est déjà PASS au registre par la famille ks-ablehnen (04.10) — il est ici RELU, pas reposé"
-            : `le refus « offline sans km » (nr 31, ${nom31} · ${b31} · ${m31.datum}) ne se relit pas sur l'écran Anfragen au 04.10 (${diag.total_nom} carte(s) au nom de ${nom31}, ${diag.sur_bs} sur ${b31}, ${diag.refusees} refusée(s))`);
+            ? "note : ce refus est déjà PASS au registre par la famille ks-ablehnen — il est ici RELU, pas reposé"
+            : `le refus « offline sans km » (nr 31, ${nom31} · ${b31} · ${m31.datum}) ne se relit pas sur l'écran Anfragen au ${g6.tag} (${diag.total_nom} carte(s) au nom de ${nom31}, ${diag.sur_bs} sur ${b31}, ${diag.refusees} refusée(s))`);
         }
       } catch (e) { gesteErgebnis(o, g6, "FAIL", null, String((e && e.message) || e).slice(0, 200)); }
+    }
+
+    // ============================================================
+    //  CE QUI RESTE : LES AUTRES SOUS-FAITS, ET AUCUN SILENCE.
+    //  Un geste conduit ici et laissé sans verdict se lirait « la recette n'a
+    //  pas rendu de verdict » (leçon du 13.09). Les gestes de couverture
+    //  partent à la lecture par ancre, chez ce profil ; tout autre sous-fait
+    //  inconnu rend un refus qui NOMME la phrase.
+    // ============================================================
+    const joues = new Set([g1, g2, g3, g4, g5, g6].filter(Boolean).map((g) => g.id));
+    const connusIci = ["multi-files", "beleg-inferieur", "belege-rappel", "ocr-papierkorb", "confirmed-shift", "offline-ohne-km"];
+    for (const g of gesten) {
+      if (joues.has(g.id)) continue;
+      const p = g.params || {};
+      if (connusIci.includes(p.was)) continue; // déjà refusé par `unDe`, motif nommé
+      try {
+        if (p.was === "anker") await gesteSpielen(page, o, g, { stunde: p.stunde || "09:00" });
+        else sousFaitInconnu(o, g, "rz-frei-kraftstoff");
+      } catch (e) { gesteErgebnis(o, g, "FAIL", null, String((e && e.message) || e).slice(0, 200)); }
     }
 
     // La dernière écriture part avant que l'onglet se referme (§7.16).

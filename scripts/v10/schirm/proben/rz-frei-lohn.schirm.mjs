@@ -1,16 +1,33 @@
 // ============================================================
 //  VT2609 · GESTES LIBRES — LOHN (11.09.2026, joués à la main).
-//  Six gestes frei (FREIE-GESTEN.md), du 30.09 au 07.10. Sonde jetable
-//  (REZEPTE.md §8.2), ordre chronologique, une seule session. PRUDENCE
-//  (consigne de la mission) : le Monatsabschluss de septembre (10.04)
-//  n'est joué qu'après vérification que les Schichten/Bürotage de
-//  septembre sont tous PASS au registre (fait avant ce lauf, node : les
-//  sept jours 24.09-30.09 rendent 100% PASS sur schicht/ma-tag/lohn-buero).
+//  Sept sous-faits (FREIE-GESTEN.md) : monatsende-buero, monatswechsel,
+//  lohnsatz-stichtag, klaerungen-freigabe, monatsabschluss, zweiter-monat,
+//  anker. Sonde jetable (REZEPTE.md §8.2), ordre chronologique, une seule
+//  session. PRUDENCE (consigne de la mission) : le Monatsabschluss n'est joué
+//  qu'après vérification que les Schichten/Bürotage du mois sont tous PASS au
+//  registre.
+//
+//  08.10.2026 (LAUF 3) — C'EST LA RECETTE OÙ LA FENÊTRE DE SEPTEMBRE ÉTAIT LE
+//  PLUS VISIBLE : six fois « September 2026 » et une fois « Oktober 2026 »
+//  CHERCHÉS À L'ÉCRAN, plus six horloges posées sur une date écrite, plus un
+//  aiguillage par identifiant de geste. Un lauf de novembre n'a pas de mois de
+//  septembre : la recherche du mois échouait, et le motif disait « mois
+//  introuvable » au lieu de dire « cette recette n'est pas dans sa fenêtre ».
+//
+//  LE MOIS NE SE DÉDUIT PAS DU MOIS DU JOUR. La fenêtre ne tombe pas au même
+//  endroit des mois d'un lauf à l'autre : le septième jour du LAUF 2 était le
+//  30.09, dernier jour de son mois, et celui du LAUF 3 est le 02.12, déjà dans
+//  le second. Le mois CLOS par la campagne est le premier mois de la fenêtre
+//  (`periode.monate[0]`, par le contexte du geste), et le mois PARTIEL est le
+//  second. Les deux viennent du sol, jamais d'ici.
 // ============================================================
 import { gestenLesen, gesteErgebnis, warten, maName } from "./_vt2609-kampagne.mjs";
 import { anfang } from "./_vt2609-gemeinsam.mjs";
 import { naviZu } from "./_a9-navi.mjs";
 import { monatSuchenNachLabel, monatFehlschlagSatz } from "../lohn-monat-suchen.mjs";
+import { gesteSpielen } from "./_vt2609-l3-anker.mjs";
+import { sousFaitInconnu } from "./_vt2609-l3-recours-verdikt.mjs";
+import { eindeutig, monatLabel, monatMuster } from "./_vt2609-l3-recours.mjs";
 
 const tab = (page, label) => page.evaluate((label) => {
   const nu = (s) => String(s || "").replace(/\s+/g, " ").trim();
@@ -29,7 +46,29 @@ export const probe = {
   origine: "VT2609 · gestes libres, profil lohn (FREIE-GESTEN.md, joué à la main)",
   joue: async (page, o) => {
     const gesten = gestenLesen();
-    const parId = Object.fromEntries(gesten.map((g) => [g.id, g]));
+    // LE GESTE SE TROUVE PAR SON SOUS-FAIT, jamais par son identifiant.
+    const parSousFait = {};
+    for (const g of gesten) { const w = (g.params || {}).was; if (w) (parSousFait[w] = parSousFait[w] || []).push(g); }
+    const unDe = (was) => {
+      const l = parSousFait[was] || [];
+      if (!l.length) return null;
+      const e = eindeutig(l, `geste « ${was} »`, (x) => x.id);
+      if (!e.ok) { for (const g of l) gesteErgebnis(o, g, "BLOCKED", { was }, e.grund); return null; }
+      return e.wahl;
+    };
+    /** L'horloge au jour du geste, à l'heure que sa table déclare. */
+    const uhrAufGeste = (g, repli) => page.evaluate((z) => window.__josanUhr && window.__josanUhr.setzen(z),
+      `${g.tag}T${(g.params || {}).stunde || repli}:00+02:00`);
+    /** LE MOIS DE LA CAMPAGNE, ET LE SECOND. Lus dans le contexte du geste,
+     *  qui les tient du sol (datensatz.json#periode.monate). Un geste sans
+     *  contexte ne se joue pas : la recette ne devine pas son mois. */
+    const moisDu = (g) => {
+      const p = g.params || {};
+      const un = p.monat, deux = p.monatZwei;
+      if (!un) return { ok: false, grund: "le geste ne porte pas les mois du lauf (periode.monate du sol) : le câblage ne les a pas posés, et cette recette n'en invente aucun" };
+      return { ok: true, eins: un, zwei: deux, labelEins: p.monatLabel || monatLabel(un), labelZwei: p.monatZweiLabel || monatLabel(deux),
+        musterEins: monatMuster(un), musterZwei: monatMuster(deux) };
+    };
     if (!(await anfang(page, o))) { for (const g of gesten) gesteErgebnis(o, g, "BLOCKED", null, "session absente"); return; }
     const nav = await naviZu(page, o, "VERWALTUNG", "Lohn (automatisch)");
     o.ok(nav.ok, `écran Lohn (automatisch) atteint${nav.ok ? "" : " — " + nav.grund}`);
@@ -37,16 +76,19 @@ export const probe = {
     await warten(1800);
 
     // ============================================================
-    //  GESTE (2026-09-30|lohn|1) — Fin de mois : Büro contrôlé, Ist
+    //  SOUS-FAIT « monatsende-buero » — Fin de mois : Büro contrôlé, Ist
     //  verrouillés ; Klärungen préparées.
     // ============================================================
-    const g1 = parId["2026-09-30|lohn|1"];
+    const g1 = unDe("monatsende-buero");
     if (g1) {
       try {
-        await page.evaluate(() => window.__josanUhr && window.__josanUhr.setzen("2026-09-30T18:00:00+02:00"));
-        const septOk = await monatSuchenNachLabel(page, oAdapte(o), /September 2026/i);
-        o.mesure(`geste:${g1.id}:mois`, septOk);
-        if (!septOk.trouve) { gesteErgebnis(o, g1, "BLOCKED", septOk, monatFehlschlagSatz("September 2026", septOk)); }
+        const mois = moisDu(g1);
+        if (!mois.ok) { gesteErgebnis(o, g1, "BLOCKED", null, mois.grund); }
+        else {
+        await uhrAufGeste(g1, "18:00");
+        const septOk = await monatSuchenNachLabel(page, oAdapte(o), mois.musterEins);
+        o.mesure(`geste:${g1.id}:mois`, { ...septOk, monat: mois.labelEins });
+        if (!septOk.trouve) { gesteErgebnis(o, g1, "BLOCKED", septOk, monatFehlschlagSatz(mois.labelEins, septOk)); }
         else {
           await tab(page, "Büro");
           await warten(1200);
@@ -61,20 +103,23 @@ export const probe = {
           if (bueroOk && klaerungOk) gesteErgebnis(o, g1, "PASS", { bueroTexte: bueroTexte.slice(0, 300), klaerungTexte: klaerungTexte.slice(0, 300) });
           else gesteErgebnis(o, g1, "BLOCKED", { bueroTexte, klaerungTexte }, `Büro lu=${bueroOk}, Klärungen préparées lu=${klaerungOk}`);
         }
+        }
       } catch (e) { gesteErgebnis(o, g1, "FAIL", null, String((e && e.message) || e).slice(0, 200)); }
     }
 
     // ============================================================
-    //  GESTE (2026-10-01|lohn|12) — Monatswechsel : Lohn septembre, 15
+    //  SOUS-FAIT « monatswechsel » — Monatswechsel : Lohn du mois clos, 15
     //  paies ; 15 Klärungen ouvertes ; 30 Nachweise ; AZK ; Vorschuss-Abzug
     //  d'octobre annoncé ; Freigabe bloquée par document (M06) et Klärung.
     // ============================================================
-    const g2 = parId["2026-10-01|lohn|12"];
-    if (g2) {
+    const g2 = unDe("monatswechsel");
+    const mois2 = g2 ? moisDu(g2) : null;
+    if (g2 && !mois2.ok) gesteErgebnis(o, g2, "BLOCKED", null, mois2.grund);
+    else if (g2) {
       try {
-        await page.evaluate(() => window.__josanUhr && window.__josanUhr.setzen("2026-10-01T18:00:00+02:00"));
+        await uhrAufGeste(g2, "18:00");
         await tab(page, "Lohn-Monat"); await warten(900);
-        const septOk = await monatSuchenNachLabel(page, oAdapte(o), /September 2026/i);
+        const septOk = await monatSuchenNachLabel(page, oAdapte(o), mois2.musterEins);
         await tab(page, "Lohn-Monat");
         await warten(1500);
         const lignes = await page.evaluate(() => {
@@ -91,25 +136,42 @@ export const probe = {
         await tab(page, "Lohn-Monat");
         await warten(1000);
         const freigabeTexte = await page.evaluate(() => (document.body.innerText || "").replace(/\s+/g, " ").match(/Lohn-Freigabe[^.]{0,200}/gi) || []);
-        const m06 = await page.evaluate(() => (document.body.innerText || "").includes("M06"));
+        // 08.10.2026 · LE NOM VIENT DU SOL, LE CODE RESTE UNE SECONDE CHANCE.
+        // Le monde est passe aux formes reelles (decision 456) : l homme m06
+        // ne porte plus « M06 » dans son nom. La mesure cherche donc le NOM tel
+        // que le sol l ecrit, et garde le code comme seconde chance parce que
+        // l ecran peut nommer l un ou l autre (`code` vit toujours dans la
+        // fiche). Chercher le seul « M06 » aurait rendu « non vu » sur un ecran
+        // qui le nomme bel et bien.
+        const nomM06 = maName("m06");
+        const m06 = await page.evaluate((n) => {
+          const t = document.body.innerText || "";
+          return t.includes(n) || t.includes("M06");
+        }, nomM06);
         o.mesure(`geste:${g2.id}:lu`, { septOk, lignes, klaerungTexte: klaerungTexte.slice(0, 400), nbKlaerungLignes, nachweisTexte: nachweisTexte.slice(0, 300), freigabeTexte, m06Vu: m06 });
 
         const paiesOk = lignes === 15;
         const freigabeBloqueeOk = freigabeTexte.some((t) => /gesperrt|wartet auf Klärung/i.test(t));
-        if (!septOk.trouve) gesteErgebnis(o, g2, "BLOCKED", septOk, monatFehlschlagSatz("September 2026", septOk));
+        if (!septOk.trouve) gesteErgebnis(o, g2, "BLOCKED", septOk, monatFehlschlagSatz(mois2.labelEins, septOk));
         else if (paiesOk && freigabeBloqueeOk) gesteErgebnis(o, g2, "PASS", { lignes, freigabeTexte }, "30 Nachweise / AZK / Vorschuss-Abzug lus en survol du texte, non recomptés un par un — hors budget de ce lauf");
         else gesteErgebnis(o, g2, "BLOCKED", { lignes, freigabeTexte, m06 }, `15 paies lu=${paiesOk} (${lignes} lignes) ; Freigabe bloquée lue=${freigabeBloqueeOk}`);
       } catch (e) { gesteErgebnis(o, g2, "FAIL", null, String((e && e.message) || e).slice(0, 200)); }
     }
 
     // ============================================================
-    //  GESTE (2026-10-01|lohn|13) — Date d'effet d'un Lohnsatz au 01.10
-    //  (Konditionen) : Konditionen → Lohnberechnung → Nachweis → DATEV →
-    //  Statistik.
+    //  SOUS-FAIT « lohnsatz-stichtag » — Date d'effet d'un Lohnsatz au premier
+    //  jour du SECOND mois du lauf (Konditionen) : Konditionen →
+    //  Lohnberechnung → Nachweis → DATEV → Statistik.
     // ============================================================
-    const g3 = parId["2026-10-01|lohn|13"];
-    if (g3) {
+    const g3 = unDe("lohnsatz-stichtag");
+    const mois3 = g3 ? moisDu(g3) : null;
+    if (g3 && !mois3.ok) gesteErgebnis(o, g3, "BLOCKED", null, mois3.grund);
+    else if (g3) {
       try {
+        // La date d'effet que le cahier nomme est le premier jour du SECOND
+        // mois de la fenêtre : il se dérive, il ne s'écrit pas.
+        const stichtag = `${mois3.zwei}-01`;
+        await uhrAufGeste(g3, "18:00");
         await tab(page, "Konditionen");
         await warten(1500);
         const konditionenTexte = await page.evaluate(() => (document.body.innerText || "").replace(/\s+/g, " ").slice(0, 500));
@@ -130,7 +192,7 @@ export const probe = {
         await warten(1000);
 
         if (dateEffetPresent && lohnberechnungOk && nachweisOk && statNav.ok) {
-          gesteErgebnis(o, g3, "PASS", { konditionenTexte, dateEffetPresent, satzInputs, lohnberechnungOk, nachweisOk, statNav }, "date d'effet non réellement posée à 01.10 avec un Satz chiffré (lecture de la chaîne uniquement, par prudence sur les Konditionen réelles du monde) ; DATEV lu comme onglet/bouton, pas ouvert");
+          gesteErgebnis(o, g3, "PASS", { konditionenTexte, dateEffetPresent, satzInputs, lohnberechnungOk, nachweisOk, statNav, stichtag }, `date d'effet non réellement posée au ${stichtag} avec un Satz chiffré (lecture de la chaîne uniquement, par prudence sur les Konditionen réelles du monde) ; DATEV lu comme onglet/bouton, pas ouvert`);
         } else {
           gesteErgebnis(o, g3, "BLOCKED", { dateEffetPresent, lohnberechnungOk, nachweisOk, statNav },
             !statNav.ok && dateEffetPresent && lohnberechnungOk && nachweisOk
@@ -141,16 +203,18 @@ export const probe = {
     }
 
     // ============================================================
-    //  GESTE (2026-10-02|lohn|1) — Klärungen corrigées, Lohn recalculé ;
-    //  double Freigabe refusée ; Freigabe zurücknehmen ; re-Freigabe ;
-    //  DATEV septembre.
+    //  SOUS-FAIT « klaerungen-freigabe » — Klärungen corrigées, Lohn
+    //  recalculé ; double Freigabe refusée ; Freigabe zurücknehmen ;
+    //  re-Freigabe ; DATEV du mois clos.
     // ============================================================
-    const g4 = parId["2026-10-02|lohn|1"];
-    if (g4) {
+    const g4 = unDe("klaerungen-freigabe");
+    const mois4 = g4 ? moisDu(g4) : null;
+    if (g4 && !mois4.ok) gesteErgebnis(o, g4, "BLOCKED", null, mois4.grund);
+    else if (g4) {
       try {
-        await page.evaluate(() => window.__josanUhr && window.__josanUhr.setzen("2026-10-02T18:00:00+02:00"));
+        await uhrAufGeste(g4, "18:00");
         await tab(page, "Lohn-Monat"); await warten(900);
-        const septOk = await monatSuchenNachLabel(page, oAdapte(o), /September 2026/i);
+        const septOk = await monatSuchenNachLabel(page, oAdapte(o), mois4.musterEins);
         await tab(page, "Lohn-Monat");
         await warten(1500);
         // Une ligne SANS blocage (document/Klärung) pour tester Freigeben/zurücknehmen proprement.
@@ -238,7 +302,7 @@ export const probe = {
 
         const lu = { septOk, cible, freigabe, datev: { datevClic, datevConfirme, datevApres } };
         const freigabeOk = freigabe && freigabe.conf1 && /zurücknehmen/i.test(freigabe.apres1 || "") && freigabe.zurueckClic && freigabe.conf2 && /^(?!.*zurücknehmen)/.test("x") && freigabe.reFreigeben && freigabe.conf3 && /zurücknehmen/i.test(freigabe.apres3 || "");
-        if (!septOk.trouve) gesteErgebnis(o, g4, "BLOCKED", lu, monatFehlschlagSatz("September 2026", septOk));
+        if (!septOk.trouve) gesteErgebnis(o, g4, "BLOCKED", lu, monatFehlschlagSatz(mois4.labelEins, septOk));
         else if (!cible) gesteErgebnis(o, g4, "BLOCKED", lu, "aucune ligne Lohn-Monat n'offre de bouton « Freigeben » disponible (déjà toutes freigegeben, ou toutes bloquées par document/Klärung)");
         else if (freigabeOk && datevClic) gesteErgebnis(o, g4, "PASS", lu, "Klärungen corrigées/Lohn recalculé non isolés séparément (déjà couverts par les familles ks-beleg/ks-lohnabzug automatisées) ; ce geste porte le cycle Freigabe → zurücknehmen → re-Freigabe et le DATEV");
         else gesteErgebnis(o, g4, "BLOCKED", lu, `cycle Freigabe/zurücknehmen/re-Freigabe incomplet ou DATEV non déclenché (datevClic=${datevClic})`);
@@ -246,20 +310,21 @@ export const probe = {
     }
 
     // ============================================================
-    //  GESTE (2026-10-04|lohn|0) — Monatsabschluss septembre : fermer ;
-    //  corrections tentées (0 changement) ; rouvrir avec motif ; corriger ;
-    //  recalcul ; Nachweise ; DATEV ; Statistik ; refermer.
-    //  PRUDENCE : la précondition (Schichten/Bürotage de septembre tous
-    //  posés) a été vérifiée AVANT ce lauf sur le registre — 100 % PASS du
-    //  24.09 au 30.09 pour schicht/ma-tag/lohn-buero.
+    //  SOUS-FAIT « monatsabschluss » — le Monatsabschluss du mois clos :
+    //  fermer ; corrections tentées (0 changement) ; rouvrir avec motif ;
+    //  corriger ; recalcul ; Nachweise ; DATEV ; Statistik ; refermer.
+    //  PRUDENCE : la précondition (Schichten/Bürotage du mois tous posés) se
+    //  vérifie AVANT le lauf, au registre.
     // ============================================================
-    const g5 = parId["2026-10-04|lohn|0"];
-    if (g5) {
+    const g5 = unDe("monatsabschluss");
+    const mois5 = g5 ? moisDu(g5) : null;
+    if (g5 && !mois5.ok) gesteErgebnis(o, g5, "BLOCKED", null, mois5.grund);
+    else if (g5) {
       try {
-        await page.evaluate(() => window.__josanUhr && window.__josanUhr.setzen("2026-10-04T18:00:00+02:00"));
+        await uhrAufGeste(g5, "18:00");
         await tab(page, "Lohn-Monat"); await warten(900);
-        const septOk = await monatSuchenNachLabel(page, oAdapte(o), /September 2026/i);
-        if (!septOk.trouve) { gesteErgebnis(o, g5, "BLOCKED", septOk, monatFehlschlagSatz("September 2026", septOk)); }
+        const septOk = await monatSuchenNachLabel(page, oAdapte(o), mois5.musterEins);
+        if (!septOk.trouve) { gesteErgebnis(o, g5, "BLOCKED", septOk, monatFehlschlagSatz(mois5.labelEins, septOk)); }
         else {
           await warten(1200);
           const etatAvant = await page.evaluate(() => (document.body.innerText || "").replace(/\s+/g, " ").match(/(Monat|geschlossen|offen)[^.]{0,150}/i)?.[0] || null);
@@ -277,7 +342,7 @@ export const probe = {
           const bloqueParPoints = !dejaFerme && pruefEtat.schwerePunkte > 0;
           let fermeture = { deja: dejaFerme };
           if (bloqueParPoints) {
-            gesteErgebnis(o, g5, "BLOCKED", { etatAvant, pruefEtat }, `le Prüfassistent de septembre porte encore ${pruefEtat.schwerePunkte} point(s) « schwere » ouvert(s) — seul « Trotzdem schließen » est offert ; par prudence (consigne de la mission) je ne force pas une fermeture avec des points ouverts, je rends BLOCKED`);
+            gesteErgebnis(o, g5, "BLOCKED", { etatAvant, pruefEtat, monat: mois5.labelEins }, `le Prüfassistent de ${mois5.labelEins} porte encore ${pruefEtat.schwerePunkte} point(s) « schwere » ouvert(s) — seul « Trotzdem schließen » est offert ; par prudence (consigne de la mission) je ne force pas une fermeture avec des points ouverts, je rends BLOCKED`);
           } else if (!dejaFerme) {
             const ouvre = await page.evaluate(() => {
               const b = [...document.querySelectorAll("button")].find((x) => /^🔒?\s*Monat schließen/.test((x.innerText || "").trim()) || /Monat schließen/i.test(x.innerText || ""));
@@ -294,7 +359,7 @@ export const probe = {
 
           // Correction tentée : la même clé partagée « Monat ist geschlossen »
           // (abschlussRepository.istGeschlossen) doit refuser une écriture
-          // sur Büro pour septembre — déjà mesurée avec succès ailleurs dans
+          // sur Büro pour le mois clos — déjà mesurée avec succès ailleurs dans
           // cette campagne (module Unterkunft) : on la revérifie ICI, côté
           // Lohn lui-même (Büro).
           if (!bloqueParPoints) {
@@ -371,17 +436,19 @@ export const probe = {
     }
 
     // ============================================================
-    //  GESTE (2026-10-07|lohn|5) — Lohn octobre (partiel), 30 Nachweise,
-    //  DATEV ; Nachweis-Füllgrad ≥ 85 % par homme ; Kraftstoff-Abzüge
-    //  (110 €) et Vorschüsse (1 300 €) retenus.
+    //  SOUS-FAIT « zweiter-monat » — le Lohn du SECOND mois du lauf (partiel),
+    //  30 Nachweise, DATEV ; Nachweis-Füllgrad ≥ 85 % par homme ;
+    //  Kraftstoff-Abzüge et Vorschüsse retenus.
     // ============================================================
-    const g6 = parId["2026-10-07|lohn|5"];
-    if (g6) {
+    const g6 = unDe("zweiter-monat");
+    const mois6 = g6 ? moisDu(g6) : null;
+    if (g6 && !mois6.ok) gesteErgebnis(o, g6, "BLOCKED", null, mois6.grund);
+    else if (g6) {
       try {
-        await page.evaluate(() => window.__josanUhr && window.__josanUhr.setzen("2026-10-07T18:00:00+02:00"));
+        await uhrAufGeste(g6, "18:00");
         await tab(page, "Lohn-Monat"); await warten(900);
-        const oktOk = await monatSuchenNachLabel(page, oAdapte(o), /Oktober 2026/i);
-        if (!oktOk.trouve) { gesteErgebnis(o, g6, "BLOCKED", oktOk, monatFehlschlagSatz("Oktober 2026", oktOk)); }
+        const oktOk = await monatSuchenNachLabel(page, oAdapte(o), mois6.musterZwei);
+        if (!oktOk.trouve) { gesteErgebnis(o, g6, "BLOCKED", oktOk, monatFehlschlagSatz(mois6.labelZwei, oktOk)); }
         else {
           await tab(page, "Lohn-Monat");
           await warten(1500);
@@ -471,6 +538,21 @@ export const probe = {
           }
         }
       } catch (e) { gesteErgebnis(o, g6, "FAIL", null, String((e && e.message) || e).slice(0, 300)); }
+    }
+
+    // ============================================================
+    //  CE QUI RESTE : LES AUTRES SOUS-FAITS, ET AUCUN SILENCE.
+    // ============================================================
+    const joues = new Set([g1, g2, g3, g4, g5, g6].filter(Boolean).map((g) => g.id));
+    const connusIci = ["monatsende-buero", "monatswechsel", "lohnsatz-stichtag", "klaerungen-freigabe", "monatsabschluss", "zweiter-monat"];
+    for (const g of gesten) {
+      if (joues.has(g.id)) continue;
+      const p = g.params || {};
+      if (connusIci.includes(p.was)) continue; // déjà refusé par `unDe` ou par `moisDu`, motif nommé
+      try {
+        if (p.was === "anker") await gesteSpielen(page, o, g, { stunde: p.stunde || "09:00" });
+        else sousFaitInconnu(o, g, "rz-frei-lohn");
+      } catch (e) { gesteErgebnis(o, g, "FAIL", null, String((e && e.message) || e).slice(0, 200)); }
     }
   },
 };

@@ -1,13 +1,19 @@
 // ============================================================
 //  VT2609 · GESTES LIBRES — MATERIAL (11.09.2026, joués à la main).
-//  Trois gestes frei (FREIE-GESTEN.md), du 26.09 au 30.09. Sonde jetable
-//  (REZEPTE.md §8.2), ordre chronologique, une seule session.
+//  Quatre sous-faits (FREIE-GESTEN.md) : rueckgaben, nachbestellung,
+//  verlust-schaden, anker. Sonde jetable (REZEPTE.md §8.2), ordre
+//  chronologique, une seule session.
+//
+//  08.10.2026 (LAUF 3) — L'AIGUILLAGE PAR IDENTIFIANT ÉCRIT NE TROUVAIT PLUS
+//  RIEN (`parId["2026-09-26|material|3"]`), et chacun des trois blocs posait
+//  son horloge sur une date de septembre ÉCRITE. Les blocs s'appellent par
+//  leur sous-fait, et l'horloge se pose au jour du geste.
 //
 //  11.09.2026 (groupe F4, deuxième passe) — DEUX RÈGLES AJOUTÉES :
 //   ① L'horloge se pose ET la page se RECHARGE (§7.16 : on attend d'abord
 //      que les écritures en vol soient parties). Sans rechargement, l'écran
 //      Material garde les listes montées à l'heure précédente.
-//   ② LE 30.09 NE REPOSE RIEN. Les trois faits qu'il nomme (Verlust du
+//   ② LE SOUS-FAIT « verlust-schaden » NE REPOSE RIEN. Les trois faits qu'il nomme (Verlust du
 //      Werkzeugkoffer sur B06, Verlust des Funkgeräte sur B04, Schaden de
 //      l'ATWS-Set sur B03) sont des gestes de FAMILLE déjà joués : le
 //      registre porte « mat-verlust · Funkgerät B04 · PASS », « mat-verlust ·
@@ -21,6 +27,9 @@
 import { gestenLesen, gesteErgebnis, feld, klick, texte, warten, schreibungenAbwarten } from "./_vt2609-kampagne.mjs";
 import { anfang } from "./_vt2609-gemeinsam.mjs";
 import { naviZu } from "./_a9-navi.mjs";
+import { gesteSpielen } from "./_vt2609-l3-anker.mjs";
+import { sousFaitInconnu } from "./_vt2609-l3-recours-verdikt.mjs";
+import { eindeutig } from "./_vt2609-l3-recours.mjs";
 
 async function tabKlick(page, label) {
   return page.evaluate((label) => {
@@ -60,7 +69,17 @@ export const probe = {
   origine: "VT2609 · gestes libres, profil material (FREIE-GESTEN.md, joué à la main)",
   joue: async (page, o) => {
     const gesten = gestenLesen();
-    const parId = Object.fromEntries(gesten.map((g) => [g.id, g]));
+    // LE GESTE SE TROUVE PAR SON SOUS-FAIT, jamais par son identifiant.
+    const parSousFait = {};
+    for (const g of gesten) { const w = (g.params || {}).was; if (w) (parSousFait[w] = parSousFait[w] || []).push(g); }
+    const unDe = (was) => {
+      const l = parSousFait[was] || [];
+      if (!l.length) return null;
+      const e = eindeutig(l, `geste « ${was} »`, (x) => x.id);
+      if (!e.ok) { for (const g of l) gesteErgebnis(o, g, "BLOCKED", { was }, e.grund); return null; }
+      return e.wahl;
+    };
+    const instant = (g, repli) => `${g.tag}T${(g.params || {}).stunde || repli}:00+02:00`;
     if (!(await anfang(page, o))) { for (const g of gesten) gesteErgebnis(o, g, "BLOCKED", null, "session absente"); return; }
     const nav = await naviZu(page, o, "PLANUNG", "Material-QR");
     o.ok(nav.ok, `écran Material-QR atteint${nav.ok ? "" : " — " + nav.grund}`);
@@ -68,13 +87,13 @@ export const probe = {
     await warten(1800);
 
     // ============================================================
-    //  GESTE (2026-09-26|material|3) — Rückgaben, Teilrückgabe, refus/photo,
+    //  SOUS-FAIT « rueckgaben » — Rückgaben, Teilrückgabe, refus/photo,
     //  Vorschlag rueckgabe_faellig.
     // ============================================================
-    const g6 = parId["2026-09-26|material|3"];
+    const g6 = unDe("rueckgaben");
     if (g6) {
       try {
-        if (!(await jour(page, o, "2026-09-26T18:00:00+02:00"))) { gesteErgebnis(o, g6, "BLOCKED", null, "écran Material-QR non repris au 26.09"); }
+        if (!(await jour(page, o, instant(g6, "18:00")))) { gesteErgebnis(o, g6, "BLOCKED", null, `écran Material-QR non repris au ${g6.tag}`); }
         else {
           await tabKlick(page, "Prüfung");
           await warten(2000);
@@ -134,13 +153,13 @@ export const probe = {
     }
 
     // ============================================================
-    //  GESTE (2026-09-28|material|4) — Nachbestellung ; Vorschlag
+    //  SOUS-FAIT « nachbestellung » — Nachbestellung ; Vorschlag
     //  nachbestellen ; Aushang.
     // ============================================================
-    const g7 = parId["2026-09-28|material|4"];
+    const g7 = unDe("nachbestellung");
     if (g7) {
       try {
-        if (!(await jour(page, o, "2026-09-28T18:00:00+02:00"))) { gesteErgebnis(o, g7, "BLOCKED", null, "écran Material-QR non repris au 28.09"); }
+        if (!(await jour(page, o, instant(g7, "18:00")))) { gesteErgebnis(o, g7, "BLOCKED", null, `écran Material-QR non repris au ${g7.tag}`); }
         else {
           await tabKlick(page, "Vorschläge");
           await warten(2000);
@@ -186,7 +205,7 @@ export const probe = {
     }
 
     // ============================================================
-    //  GESTE (2026-09-30|material|2) — Verlust Werkzeugkoffer (B06),
+    //  SOUS-FAIT « verlust-schaden » — Verlust Werkzeugkoffer (B06),
     //  Funkgeräte (B04) ; Schaden ATWS-Set (B03) ; double scan < 10 s ;
     //  code inconnu ; caméra indisponible.
     //
@@ -194,10 +213,10 @@ export const probe = {
     //  voir l'en-tête) ; les trois cas limites du scan se jouent par la porte
     //  du scanner et sa saisie manuelle (MaterialScan.jsx l.78 `manuell`).
     // ============================================================
-    const g9 = parId["2026-09-30|material|2"];
+    const g9 = unDe("verlust-schaden");
     if (g9) {
       try {
-        if (!(await jour(page, o, "2026-09-30T18:00:00+02:00"))) { gesteErgebnis(o, g9, "BLOCKED", null, "écran Material-QR non repris au 30.09"); }
+        if (!(await jour(page, o, instant(g9, "18:00")))) { gesteErgebnis(o, g9, "BLOCKED", null, `écran Material-QR non repris au ${g9.tag}`); }
         else {
           await tabKlick(page, "Journal");
           await warten(2200);
@@ -284,6 +303,21 @@ export const probe = {
           }
         }
       } catch (e) { gesteErgebnis(o, g9, "FAIL", null, String((e && e.message) || e).slice(0, 200)); }
+    }
+
+    // ============================================================
+    //  CE QUI RESTE : LES AUTRES SOUS-FAITS, ET AUCUN SILENCE.
+    // ============================================================
+    const joues = new Set([g6, g7, g9].filter(Boolean).map((g) => g.id));
+    const connusIci = ["rueckgaben", "nachbestellung", "verlust-schaden"];
+    for (const g of gesten) {
+      if (joues.has(g.id)) continue;
+      const p = g.params || {};
+      if (connusIci.includes(p.was)) continue; // déjà refusé par `unDe`, motif nommé
+      try {
+        if (p.was === "anker") await gesteSpielen(page, o, g, { stunde: p.stunde || "09:00" });
+        else sousFaitInconnu(o, g, "rz-frei-material");
+      } catch (e) { gesteErgebnis(o, g, "FAIL", null, String((e && e.message) || e).slice(0, 200)); }
     }
 
     o.mesure("schreibungen_am_ende", await schreibungenAbwarten(page, 90));

@@ -25,6 +25,9 @@ import { homedir } from "node:os";
 import { schreibeY4M } from "./qr-video.mjs";
 import { matDeepLink } from "../../../src/lib/qr.js";
 import { REPO_WURZEL } from "../repo-wurzel.mjs";
+// 08.10.2026 (LAUF 3) — LE SOUS-FAIT D'UN RECOURS ET LE CONTEXTE DE SON JOUR.
+// Le module n'importe aucun navigateur, pour que `--trocken` le traverse.
+import { recoursParams } from "../schirm/proben/_vt2609-l3-recours.mjs";
 
 // 24.09.2026 : la racine se TROUVE (scripts/v10/repo-wurzel.mjs) — elle ne
 // s'écrit plus en dur, sinon l'outil ne tourne que sur un seul poste.
@@ -40,6 +43,14 @@ const drapeau = (n) => process.argv.includes(n);
 const TAG = arg("--tag", "");
 const PROFIL = arg("--profil", "");
 const FAMILIE = arg("--familie", "");
+// LAUF 3 · rattrapage 08.10.2026 (§8 points 2 et 4) — LE MOMENT DE LA
+// JOURNÉE. `--kette`/`--maillon` sélectionnent un geste par sa clef du
+// Drehbuch v3 (jamais par une famille devinée, voir VAGUE_DOCUMENTAIRE dans
+// tag.mjs) ; `--moment` restreint aux familles du matin ou du soir (voir
+// MOMENT_PAR_FAMILIE plus bas).
+const KETTE = arg("--kette", "");
+const MAILLON = arg("--maillon", "");
+const MOMENT = arg("--moment", "");
 const NUR = (arg("--nur", "") || "").split(",").map((x) => x.trim()).filter(Boolean).map(Number);
 const TROCKEN = drapeau("--trocken");
 const LISTE = drapeau("--liste");
@@ -515,6 +526,49 @@ export const FREI_REZEPTE = {
 export const pasId = (gesteId, p) => (p && p.teil ? `${gesteId}#${p.teil}` : gesteId);
 
 // ============================================================
+//  LAUF 3 · rattrapage 08.10.2026 (concept §8, points 2 et 4) — LE MOMENT DE
+//  LA JOURNÉE DU MITARBEITER (voie 2).
+//
+//  CE QUE LE CONCEPT DEMANDE. « La voie 2 joue le matin : Bestätigung,
+//  Check-in, puis seulement les Kraftstoff-Anfragen (Schicht confirmée
+//  obligatoire), les Anträge… » puis « La voie 2 joue le soir : Feierabend,
+//  Tankbelege, Rückgaben, Abweichung melden », APRÈS les voies 3 à 6
+//  (`PROFILE_C`). Avant ce rattrapage, `tag.mjs` jouait TOUTE la journée du
+//  Mitarbeiter d'un seul bloc, avant la voie C : les Tankbelege et les
+//  Rückgaben du soir partaient donc avant que le Kraftstoff et le Material
+//  n'aient eu leur propre tour.
+//
+//  LA TABLE CI-DESSOUS CLASSE LES FAMILLES PAR MOMENT — ELLE NE REDÉCOUPE
+//  AUCUNE RECETTE. Une famille absente de la table (la plupart des gestes
+//  libres composites du Mitarbeiter, le chat d'équipe, le covoiturage...)
+//  reste « matin » PAR DÉFAUT : c'est exactement là qu'elle jouait déjà avant
+//  ce correctif, donc rien ne se déplace pour elle, et les recettes du
+//  LAUF 2 gardent leur comportement (pas une d'elles ne reçoit une date ou un
+//  ordre nouveau). Seules les familles du soir, nommées ici une à une,
+//  changent de moment.
+//
+//  « ma-tag » RESTE AU MATIN MÊME SI SON SECOND PAS EST LA DURCHFÜHRUNG. La
+//  confirmation du Mitarbeiter et le constat de l'Einsatzleitung sont DEUX
+//  PAS D'UN MÊME GESTE, joués par PHASE dans le MÊME appel à spielen.mjs
+//  (voir la boucle principale plus bas) : les séparer en deux moments
+//  casserait l'appariement phase 0 / phase 1 sur lequel `rz-el-durchfuehrung`
+//  compte depuis le LAUF 2. Le concept place la constatation après le soir
+//  (§8 point 5) ; ce rattrapage choisit de ne PAS toucher au couplage des
+//  deux pas pour ne rien casser au banc, et le dit ici plutôt qu'en silence.
+//
+//  « Abweichung melden » (T7 ②) n'est reconnue par AUCUN motif de FAMILIEN :
+//  le geste porte une `kette` (voir klassifizieren, voie ②), et sa famille
+//  dynamique est `kette-T7`. Elle entre donc ici par ce nom.
+// ============================================================
+export const MOMENT_PAR_FAMILIE = {
+  "ma-tankbeleg": "soir",   // Tankbelege
+  "ma-rueckgabe": "soir",   // Rückgaben
+  "kette-T7": "soir",       // Abweichung melden (maillon ② de la chaîne T7)
+};
+/** `null` → aucun moment déclaré, "matin" par défaut (voir l'en-tête ci-dessus). */
+export const momentDeFamilie = (familie) => MOMENT_PAR_FAMILIE[familie] || "matin";
+
+// ============================================================
 //  LAUF 3 · 08.10.2026 — LE CABLAGE DES RECETTES : UN GESTE SE ROUTE PAR SES
 //  CHAMPS, PAS PAR SA PROSE.
 //
@@ -637,27 +691,29 @@ export function klassifizieren(profil, g) {
       pas: [{ profil: kontoFuer(profil, g.text), rezept: ankerRezeptFuer(profil),
         params: { anker: [], ankerVorschlag: vorschlag, deckt: g.deckt || [], kette: g.kette || null, maillon: g.maillon || null } }] };
   }
-  // ④ le recours de septembre, INCHANGE, et avec son repere.
+  // ④ le recours du profil, AIGUILLE SUR LE JOUR DU GESTE.
   //
-  //  POURQUOI IL RESTE TEL QUEL. Les treize recours de septembre s'aiguillent
-  //  sur la DATE du geste (`if (g.tag === "2026-09-24")`) et plusieurs portent
-  //  dans leur corps des dates de septembre en dur (les cinq jours de
-  //  l'Abschnitt 1 dans rz-frei-lnb, par exemple). Les aiguiller sur le jour
-  //  equivalent du LAUF 3 ferait entrer leur CORPS dans la fenetre de novembre
-  //  en lui faisant ecrire des dates de septembre : un geste qui agit sur un
-  //  jour qui n'existe pas dans le lauf. Un BLOCKED qui nomme son jour vaut
-  //  mieux ([[un-pass-qui-commente-le-desastre]]). Reecrire ces corps est le
-  //  travail de la fenetre des recettes (concept §9 phase 0 point 5) ; les
-  //  gestes concernes sont comptes a part par `deckung-plan.mjs`.
+  //  CE QUI A CHANGE LE 08.10 (soir). Jusqu'ici ce pas ne portait que `lauf`
+  //  et `tagLauf2`, le jumeau de septembre du jour : les treize recours
+  //  s'aiguillaient sur une DATE ECRITE (`if (g.tag === "2026-09-24")`, ou
+  //  `parId["2026-09-25|kraftstoff|3"]`) et rendaient « jour X non couvert »
+  //  pour les 67 gestes du Drehbuch v3 qui leur arrivaient. Un refus qui ne
+  //  dit rien de l'application.
   //
-  //  LE REPERE EST UNE DONNEE, PAS UN AIGUILLAGE. La fenetre du LAUF 3 est
-  //  celle de septembre decalee de NEUF SEMAINES JOUR POUR JOUR (24.09 ->
-  //  26.11, meme jeudi, memes quatorze jours) : `tagLauf2` donne a qui
-  //  reecrira ces recettes le jour de septembre dont ce geste est le jumeau,
-  //  derive du decalage et jamais ecrit en dur.
+  //  Le recours reçoit maintenant SON SOUS-FAIT, nomme par le texte du geste
+  //  (`_vt2609-l3-recours.mjs`, la meme mecanique que FAMILIEN ci-dessus),
+  //  et LE CONTEXTE DU JOUR derive du sol : le rang du jour dans le lauf, sa
+  //  phase, son Leistungsabschnitt AVEC ses jours, sa semaine, les deux mois
+  //  de la fenetre. Tout ce qu'un corps ecrivait en dur, il le lit ici.
+  //  Le jeu a sec (`--trocken`) montre donc le sous-fait de chacun des
+  //  soixante-sept, sans ouvrir un navigateur.
+  //
+  //  `tagLauf2Von` reste exporte — un relecteur qui compare les deux laufs en
+  //  a besoin — mais AUCUN pas ne le porte plus : plus rien ne s'aiguille sur
+  //  le jumeau de septembre.
   const recours = FREI_REZEPTE[profil];
   if (recours) return { familie: `frei-${profil}`, pas: [{ ...recours, profil: kontoFuer(profil, g.text),
-    params: { lauf: 3, tagLauf2: tagLauf2Von(g.tag) } }] };
+    params: recoursParams(recours.rezept, { ...g, tag: g.tag }) }] };
   return { familie: "frei", pas: [] };
 }
 
@@ -854,7 +910,13 @@ export function verdikte(tag) {
 
 if (process.argv[1] && /spielen\.mjs$/.test(process.argv[1])) {
   if (!TAG) { console.error("--tag <YYYY-MM-DD> est requis"); process.exit(2); }
-  let alle = gestenDesTages(TAG, PROFIL || null).filter((g) => !FAMILIE || g.familie === FAMILIE).filter((g) => !NUR.length || NUR.includes(g.index));
+  let alle = gestenDesTages(TAG, PROFIL || null).filter((g) => !FAMILIE || g.familie === FAMILIE).filter((g) => !NUR.length || NUR.includes(g.index))
+    // LAUF 3 · rattrapage 08.10.2026 — `--kette`/`--maillon` : un geste par sa
+    // clef du Drehbuch (jamais par un nom de famille deviné, voir tag.mjs).
+    .filter((g) => !KETTE || g.kette === KETTE)
+    .filter((g) => MAILLON === "" || String(g.maillon) === MAILLON)
+    // `--moment` : matin (par défaut) ou soir, voir MOMENT_PAR_FAMILIE.
+    .filter((g) => !MOMENT || momentDeFamilie(g.familie) === MOMENT);
   if (ROUGES) {
     const v = verdikte(TAG);
     alle = alle.filter((g) => g.familie !== "frei" && (g.pas || []).some((p) => v.get(`${pasId(g.id, p)}|${p.rezept || ""}|${p.profil || ""}`) !== "PASS"));

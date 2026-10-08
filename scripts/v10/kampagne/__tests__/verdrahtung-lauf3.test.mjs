@@ -194,10 +194,29 @@ describe("LAUF 3 · le jumeau de septembre se derive, il ne s'ecrit pas en dur",
     expect(tagLauf2Von(null)).toBe(null);
   });
 
-  it("tout pas du recours de septembre porte son repere", () => {
-    const recours = TOUS.flatMap((g) => (g.pas || []).filter((p) => /^rz-frei-/.test(p.rezept || "") && g.familie.startsWith("frei-")));
+  // ============================================================
+  //  08.10.2026 (soir) — LA CLAUSE DE CE CAS A CHANGE, ET SON MOTIF EST ECRIT.
+  //
+  //  Ce cas exigeait que tout pas de recours porte `tagLauf2`, le jumeau de
+  //  septembre de son jour. C'etait la trace d'une decision qui ne tient plus :
+  //  les recours RESTAIENT en septembre, et le repere disait a qui les
+  //  reecrirait quel jour de septembre regarder. Ils sont reecrits (les treize
+  //  s'aiguillent sur le SOUS-FAIT du geste, _vt2609-l3-recours.mjs) : plus
+  //  rien ne s'aiguille sur le jumeau, et aucun pas ne le porte.
+  //
+  //  Un banc qui garde une clause abandonnee rougit pour la bonne raison, et
+  //  se corrige a sa CAUSE : la nouvelle clause est que tout pas de recours
+  //  porte son sous-fait NOMME. `tagLauf2Von` reste exporte et garde son cas
+  //  ci-dessus — un relecteur qui compare les deux laufs s'en sert.
+  // ============================================================
+  it("tout pas de recours porte son sous-fait nomme, et plus aucun jumeau de septembre", () => {
+    const recours = TOUS.flatMap((g) => (g.pas || []).filter((p) => /^rz-(frei|fp-frei)/.test(p.rezept || "") && g.familie.startsWith("frei-")));
     expect(recours.length).toBeGreaterThan(0);
-    for (const p of recours) expect(p.params.tagLauf2, p.rezept).toMatch(/^2026-(09|10)-\d\d$/);
+    for (const p of recours) {
+      expect(p.params.was, `${p.rezept} — ${p.params.grund || "sans motif"}`).toBeTruthy();
+      expect(p.params.stunde, p.rezept).toMatch(/^\d\d:\d\d$/);
+      expect(p.params.tagLauf2, p.rezept).toBeUndefined();
+    }
   });
 });
 
@@ -348,6 +367,55 @@ describe("LAUF 3 · le pont entre une sonde d'ecran et le registre de la campagn
     // appelee ici n'importe rien qui ecrive, et elle est exportee a part.
     expect(typeof kampagneAnschreiben).toBe("function");
     expect(kampagneAnschreiben.length).toBe(4);
+  });
+});
+
+// 08.10.2026 (relecture de la phase 0) — UNE SONDE QUI ECRIT LE DIT.
+// `vt2609-nachweis-paket` etait annoncee « aucune ecriture serveur ». C'est
+// faux : son clic sur `datencenter.nachweis-paket.vorbereiten` appelle
+// `nachweisPaketVorbereiten`, qui appelle `katalogBeobachten`, qui fait un
+// `sSet` et un `logEreignis` des que la version du catalogue a change. Le
+// probleme n'est pas l'ecriture, qui est voulue du cote de l'app : c'est
+// l'etiquette. Un ordre « ne joue que des lectures » aurait pris cette sonde
+// pour une lecture. Ce bloc garde la CHAINE et l'AVEU, chacun chez son
+// producteur ([[lire-la-forme-chez-son-producteur]]).
+describe("LAUF 3 · la sonde du Nachweis-Paket avoue ce qu'elle ecrit", () => {
+  const lireSrc = (p) => readFileSync(join(REPO, p), "utf8");
+  const SONDE = lireSrc("scripts/v10/schirm/proben/vt2609-nachweis-paket.schirm.mjs");
+  const VORBEREITEN = lireSrc("src/modules/datencenter/nachweisPaketVorbereiten.js");
+  const KATALOG = lireSrc("src/modules/datencenter/katalogRepository.js");
+  /** Le corps de `katalogBeobachten`, de sa signature a l'accolade de la methode suivante. */
+  const corpsBeobachten = KATALOG.slice(KATALOG.indexOf("async katalogBeobachten")).split("\n  },")[0];
+
+  it("la chaine existe vraiment : le clic appelle la preparation, qui note le catalogue", () => {
+    expect(SONDE).toContain('data-anker="datencenter.nachweis-paket.vorbereiten"');
+    expect(VORBEREITEN).toContain("katalogBeobachten");
+    expect(corpsBeobachten.length, "le corps de katalogBeobachten doit se lire").toBeGreaterThan(100);
+  });
+
+  it("et cette note est une ECRITURE : sSet dans le magasin, plus une ligne de journal", () => {
+    expect(corpsBeobachten).toMatch(/\bsSet\(/);
+    expect(corpsBeobachten).toContain("logEreignis");
+    expect(corpsBeobachten).toContain("dokumentkatalog_beobachtet");
+  });
+
+  it("temoin contraire : la meme lecture, faite sur une methode voisine qui ne lit QUE, n'y trouve pas d'ecriture", () => {
+    // `historie` et `am` sont declarees `nurLesen` par le repository lui-meme :
+    // si le motif ci-dessus les accusait aussi, il n'accuserait rien.
+    expect(KATALOG).toContain('nurLesen: ["historie", "am"]');
+    const corpsHistorie = KATALOG.slice(KATALOG.indexOf("async historie")).split("\n  },")[0];
+    if (corpsHistorie && KATALOG.includes("async historie")) {
+      expect(/\bsSet\(/.test(corpsHistorie), "une methode en lecture seule n'ecrit pas").toBe(false);
+    }
+  });
+
+  it("l'en-tete de la sonde NE promet PLUS la lecture seule, et il nomme ce qui s'ecrit", () => {
+    const entete = SONDE.slice(0, SONDE.indexOf("// ====", 40) + 1) || SONDE.slice(0, 2500);
+    expect(/aucune\s+ecriture\s+serveur|aucune\s+écriture\s+serveur/i.test(entete),
+      "l'ancienne promesse « aucune ecriture serveur » etait fausse : elle ne doit pas revenir").toBe(false);
+    expect(entete).toContain("katalogBeobachten");
+    expect(entete).toContain("logEreignis");
+    expect(/staging/i.test(entete), "l'en-tete doit dire ou cette sonde se joue").toBe(true);
   });
 });
 

@@ -373,7 +373,12 @@ describe("⑤ l'homme choisi et le régime de blocage viennent du sol, pas d'un 
     const m = mannWaehlen(DATENSATZ);
     expect(m, "le monde doit offrir au moins un homme à deux fonctions").toBeTruthy();
     expect(m.maId).toBe("m02");
-    expect(m.name).toBe("M02 Emre Kaya");
+    // 08.10.2026 (LAUF 3, décision 456 de la coordination) : les personnes du
+    // monde portent un nom sans chiffre, le code M02 reste dans l'id. Le nom se
+    // lit donc dans le sol, jamais recopié ici ; et il ne porte plus de chiffre.
+    expect(m.name).toBe(DATENSATZ.mitarbeiter.find((x) => x.id === "m02").name);
+    expect(m.name).toMatch(/Emre Kaya/);
+    expect(m.name).not.toMatch(/\d/);
     expect(m.offen).toBe("100");
     expect(m.gesperrt).toBe("375");
     const ablaufend = (DATENSATZ.dokumente.ablaufend || []).map((a) => a.maId);

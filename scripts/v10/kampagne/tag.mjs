@@ -21,6 +21,10 @@ import { spawn } from "node:child_process";
 import { readFileSync, writeFileSync, mkdirSync, createWriteStream, existsSync } from "node:fs";
 import { REPO_WURZEL } from "../repo-wurzel.mjs";
 import { sql } from "../balayage/sql-mondes.mjs";
+// LAUF 3 · rattrapage 08.10.2026 (chaîne 11, clause 452 et 516) — la pause
+// AVANT laquelle les documents dérivés du plan n'ont pas encore de quoi
+// exister, lue chez son producteur (jamais recopiée en dur ici).
+import { PLANFOLGER_PAUSE_MS } from "../../../src/lib/dokument/planFolger.js";
 
 // 24.09.2026 : la racine se TROUVE (scripts/v10/repo-wurzel.mjs) — elle ne
 // s'écrit plus en dur, sinon l'outil ne tourne que sur un seul poste.
@@ -39,15 +43,27 @@ export function lireDrehbuch(dossier = DOSSIER) {
   return JSON.parse(readFileSync(dossier + "/DREHBUCH-14-TAGE.json", "utf8"));
 }
 
+// 08.10.2026 (relecture de la phase 0) — LES DEUX BORNES NE SUFFISENT PAS.
+// Le premier écrit ne contrôlait que `effVon` et `effBis` ; les jours
+// DÉRIVÉS entre les deux étaient déroulés par le calendrier et rendus sans
+// être cherchés dans `tage`. Un Drehbuch dont la liste des jours sauterait un
+// jour de sa propre période (des dimanches écartés, par exemple) aurait donc
+// rendu un jour que le lauf ne joue pas, sous un nom que l'outil déclare
+// vérifié : exactement le registre d'un autre lauf relu sous ce nom, que
+// cette garde existe pour refuser. Tout jour rendu est maintenant un jour de
+// `tage`, borne ou non.
 export function periodeEtJours(drehbuch, { tag, von, bis } = {}) {
   const joursDuDrehbuch = new Set(drehbuch.tage.map((t) => t.datum));
   const effVon = tag || von || drehbuch.periode.von;
   const effBis = tag || bis || drehbuch.periode.bis;
-  for (const j of [effVon, effBis]) {
-    if (!joursDuDrehbuch.has(j)) throw new Error(`jour ${j} absent du Drehbuch (periode ${drehbuch.periode.von} à ${drehbuch.periode.bis}) — un registre d'un autre lauf ne se relit jamais sous ce nom`);
-  }
+  const refus = (j, quoi) => new Error(`jour ${j} absent du Drehbuch (${quoi} ; periode ${drehbuch.periode.von} à ${drehbuch.periode.bis}) — un registre d'un autre lauf ne se relit jamais sous ce nom`);
+  for (const j of [effVon, effBis]) if (!joursDuDrehbuch.has(j)) throw refus(j, "borne demandée");
   const out = [];
-  for (let d = new Date(effVon + "T12:00:00Z"); d.toISOString().slice(0, 10) <= effBis; d.setUTCDate(d.getUTCDate() + 1)) out.push(d.toISOString().slice(0, 10));
+  for (let d = new Date(effVon + "T12:00:00Z"); d.toISOString().slice(0, 10) <= effBis; d.setUTCDate(d.getUTCDate() + 1)) {
+    const j = d.toISOString().slice(0, 10);
+    if (!joursDuDrehbuch.has(j)) throw refus(j, "jour dérivé de l'intervalle, jamais listé dans `tage`");
+    out.push(j);
+  }
   return out;
 }
 
@@ -59,24 +75,127 @@ export function periodeEtJours(drehbuch, { tag, von, bis } = {}) {
 //   VAGUE_DOCUMENTAIRE : les quatre pas de la vague documentaire (§8 point 6),
 //     joués après B1 (Durchführungen) et avant la vague parallèle.
 export const PROFILE_C = ["gf", "lohn", "verwaltung", "material", "kraftstoff", "fuhrpark", "lnb", "master", "teamleiter", "projektmanager", "fahrgemeinschaft", "unterkunft", "qm", "statistiker"];
+// ============================================================
+//  LAUF 3 · rattrapage 08.10.2026 — LA VAGUE DOCUMENTAIRE SE SÉLECTIONNE PAR
+//  SA CLEF DU DREHBUCH (`kette` + `maillon`), PLUS UN NOM DE FAMILLE DEVINÉ.
+//
+//  CE QUI ÉTAIT MESURÉ. Les quatre entrées ci-dessous portaient un `familie`
+//  deviné (« lnw-vorbereitung », « sakra-unterschrift »…) et RIEN D'AUTRE.
+//  Or `klassifizieren` (spielen.mjs) classe un geste qui porte une `kette` du
+//  Drehbuch v3 sous `kette-<kette>` (voie ②, « la lecture par ancre ») — le
+//  geste T1 ⑦ (LNW-Vorbereitung) se classe donc `kette-T1`, jamais
+//  `lnw-vorbereitung`. Le filtre `--familie lnw-vorbereitung` de spielen.mjs
+//  ne trouvait donc RIEN, tous les jours, et ne le disait nulle part : un nom
+//  qui ne joue rien restait un silence, exactement le défaut nommé par la
+//  coordination.
+//
+//  LA CORRECTION : chaque entrée porte maintenant `kette` et `maillon`, lus
+//  une fois dans le Drehbuch (`vagueDocumentaireTrouvee`, pur, testable) pour
+//  savoir à QUEL JOUR elle existe, et spielen.mjs la joue par `--kette
+//  --maillon` (jamais plus par nom de famille deviné). `familieDevine` reste
+//  ÉCRIT ici pour mémoire — c'est le nom qui ne jouait rien — et sert de
+//  repli si jamais kette/maillon venaient à manquer un jour.
+//
+//  LE BLOCKED N'EST PLUS UN SILENCE. `preflightVagueDocumentaire` (appelée
+//  une fois avant la boucle des jours) cherche, dans TOUT le Drehbuch, le
+//  jour où chaque (kette, maillon) existe réellement ; une entrée absente du
+//  Drehbuch entier lève un avertissement NOMMÉ avant même de lancer le
+//  premier jour, au lieu de tenter quatorze fois une sélection qui ne
+//  trouvera jamais rien.
+// ============================================================
 export const VAGUE_DOCUMENTAIRE = [
-  { profil: "lnb", familie: "lnw-vorbereitung" },
-  { profil: "mitarbeiter", familie: "sakra-unterschrift" },
-  { profil: "lnb", familie: "postfach-zuordnung" },
-  { profil: "master", familie: "nachweis-paket" },
+  { profil: "lnb", kette: "T1", maillon: 7, familieDevine: "lnw-vorbereitung" },
+  { profil: "mitarbeiter", kette: "T1", maillon: 9, familieDevine: "sakra-unterschrift" },
+  { profil: "lnb", kette: "T1", maillon: 10, familieDevine: "postfach-zuordnung" },
+  { profil: "master", kette: "T1", maillon: 11, familieDevine: "nachweis-paket" },
 ];
+
+// 08.10.2026 (relecture de la phase 0) — LE PLAFOND DES VOIES, ET LA LOI QUI
+// VIT DANS SON ARITHMÉTIQUE. Deux défauts se tenaient dans le découpage en
+// paquets, et aucun ne se voyait :
+//   ① `Number(process.env.JOSAN_V10_VOIES || 3)` rend NaN pour toute valeur
+//      qui n'est pas un nombre (« drei », « 3 voies », une espace). Le
+//      `slice(i, i + NaN)` rendait alors un paquet VIDE et `i += NaN` sortait
+//      de la boucle au premier tour : les quatorze profils de la vague
+//      parallèle n'étaient JAMAIS joués, et la journée se terminait sans
+//      aucune ligne « C », sans un mot. Un zéro silencieux
+//      ([[une-source-absente-et-un-zero-disent-deux-choses]]).
+//   ② la loi « le Statistiker ferme la marche, après le Fuhrpark » n'était
+//      écrite que dans l'ORDRE de PROFILE_C, que le banc relisait. Mais la loi
+//      réelle est que les deux ne tombent pas dans le MÊME paquet, et cela
+//      dépend du plafond : au-delà de 9 voies, fuhrpark (rang 6) et
+//      statistiker (dernier) repartent ensemble, et le Statistiker relit de
+//      nouveau un écran vide. Une loi écrite en arithmétique dérive
+//      ([[une-loi-ecrite-en-arithmetique-derive]]).
+// Le plafond se lit donc ici, borné à PLAFOND_MAX, et il REFUSE plutôt que de
+// retomber en silence sur 3 : une valeur qu'on n'a pas comprise ne se devine
+// pas. La clause 198 fixe le pool à 3 pour les deux fenêtres ensemble ; le
+// concept §8 raisonne « quel que soit le nombre de voies (≤ 6) ».
+export const PLAFOND_DEFAUT = 3;
+export const PLAFOND_MAX = 6;
+
+export function plafondDesVoies(brut) {
+  if (brut === undefined || brut === null || String(brut).trim() === "") return PLAFOND_DEFAUT;
+  const n = Number(String(brut).trim());
+  if (!Number.isInteger(n) || n < 1 || n > PLAFOND_MAX)
+    throw new Error(`JOSAN_V10_VOIES = « ${brut} » : attendu un entier de 1 à ${PLAFOND_MAX} (clause 198 : trois Chrome à la fois ; concept §8 : le Statistiker ferme la marche quel que soit le nombre de voies ≤ ${PLAFOND_MAX})`);
+  return n;
+}
+
+/** Les paquets joués en parallèle, de `plafond` voies au plus, dans l'ordre. */
+export function paquets(profils, plafond) {
+  const p = plafondDesVoies(plafond);
+  const out = [];
+  for (let i = 0; i < profils.length; i += p) out.push(profils.slice(i, i + p));
+  return out;
+}
+
+/** Le jour (datum) où une entrée de VAGUE_DOCUMENTAIRE existe réellement
+ *  dans le Drehbuch, cherché par (profil, kette, maillon) — jamais par un
+ *  nom de famille, qui ne correspond à aucune classification dynamique.
+ *  Pur ; rend `null` si l'entrée n'existe nulle part (le geste a changé de
+ *  rang, ou n'a jamais été écrit). */
+export function vagueDocumentaireTrouvee(drehbuch, entry) {
+  for (const t of drehbuch.tage || []) {
+    const gs = (t.profile && t.profile[entry.profil]) || [];
+    if (gs.some((g) => g.kette === entry.kette && g.maillon === entry.maillon)) return t.datum;
+  }
+  return null;
+}
+
+/** Vérifie les quatre entrées AVANT la boucle des jours ; rend la liste des
+ *  entrées introuvables (jamais un silence — voir l'en-tête ci-dessus). */
+export function preflightVagueDocumentaire(drehbuch, entries = VAGUE_DOCUMENTAIRE) {
+  const manquantes = [];
+  for (const entry of entries) {
+    const jour = vagueDocumentaireTrouvee(drehbuch, entry);
+    if (!jour) manquantes.push(entry);
+  }
+  return manquantes;
+}
 
 const arg = (n, d) => { const i = process.argv.indexOf(n); return i >= 0 && process.argv[i + 1] && !process.argv[i + 1].startsWith("--") ? process.argv[i + 1] : d; };
 
-function voie(tag, profil, familie = null) {
+// LAUF 3 · rattrapage 08.10.2026 — `options` porte `kette`/`maillon` (vague
+// documentaire, sélection par clef du Drehbuch) et `moment` (voie 2, matin ou
+// soir — voir MOMENT_PAR_FAMILIE dans spielen.mjs). Les trois sont optionnels
+// et composables avec `familie`, sans rien changer aux appels existants qui
+// ne les passent pas.
+function voie(tag, profil, familie = null, options = {}) {
+  const { kette = null, maillon = null, moment = null } = options;
+  const suffixe = [familie, kette && `${kette}-${maillon}`, moment].filter(Boolean).join("-");
   return new Promise((resolve) => {
     mkdirSync(LAUF, { recursive: true });
-    const log = createWriteStream(`${LAUF}/${tag}-${profil}${familie ? "-" + familie : ""}.log`, { flags: "a" });
-    const args = [REPO + "/scripts/v10/kampagne/spielen.mjs", "--tag", tag, "--profil", profil, ...(familie ? ["--familie", familie] : [])];
+    const log = createWriteStream(`${LAUF}/${tag}-${profil}${suffixe ? "-" + suffixe : ""}.log`, { flags: "a" });
+    const args = [REPO + "/scripts/v10/kampagne/spielen.mjs", "--tag", tag, "--profil", profil,
+      ...(familie ? ["--familie", familie] : []),
+      ...(kette ? ["--kette", kette] : []),
+      ...(maillon != null ? ["--maillon", String(maillon)] : []),
+      ...(moment ? ["--moment", moment] : [])];
     const t0 = Date.now();
     const p = spawn(process.execPath, args, { cwd: REPO, env: process.env });
     p.stdout.pipe(log, { end: false }); p.stderr.pipe(log, { end: false });
-    p.on("close", (code) => { log.end(); resolve({ profil, familie, code, s: Math.round((Date.now() - t0) / 1000) }); });
+    p.on("close", (code) => { log.end(); resolve({ profil, familie, kette, maillon, moment, code, s: Math.round((Date.now() - t0) / 1000) }); });
   });
 }
 
@@ -109,14 +228,39 @@ function bilan(tag) {
 // clefs les plus lourdes. Une lecture qui échoue SE DIT dans le JSON
 // (`erreur`) ; elle ne devient jamais un zéro silencieux
 // ([[une-source-absente-et-un-zero-disent-deux-choses]]).
+// 08.10.2026 (relecture de la phase 0) — LES REQUÊTES SONT DES DONNÉES,
+// ET LA LECTURE SEULE SE PROUVE. `sql()` de sql-mondes.mjs exécute la chaîne
+// qu'on lui donne, quelle qu'elle soit : rien, dans la porte, n'empêche une
+// écriture. La promesse « SELECT, jamais d'écriture » ne vivait donc que dans
+// un commentaire. Les requêtes sortent ici en constante nommée, pour qu'un banc
+// les relise mot pour mot et refuse tout verbe d'écriture — la garde est écrite
+// là où le processus l'est ([[ecrire-le-garde-comme-s-il-etait-le-processus]]).
+//
+// LAUF 3 · rattrapage 08.10.2026 (chaîne 11 ; clauses 452 et 516) — LES
+// DOCUMENTS DÉRIVÉS DU PLAN SE DISTINGUENT PAR LEUR CLEF, PAS SEULEMENT PAR
+// LEUR PRÉFIXE. `planFolger.js` range Leistungsnachweise et Checklisten dans
+// UNE clef, `state:dokumente` (lue chez son producteur) ; le `par_prefixe` les
+// noie sous `state`. La mesure du jour la nomme donc à part. Une clef absente
+// rend `octets: null` et `absent: true`, jamais un zéro
+// ([[une-source-absente-et-un-zero-disent-deux-choses]]).
+const DOKUMENTE_KEY = "state:dokumente";
+export const REQUETES_VOLUME = {
+  total: "select pg_total_relation_size('public.app_state') as octets;",
+  par_prefixe: "select split_part(key, ':', 1) as prefixe, sum(octet_length(value)) as octets, count(*) as lignes from public.app_state group by 1 order by 2 desc;",
+  dix_plus_lourdes: "select key, octet_length(value) as octets from public.app_state order by octets desc limit 10;",
+  documents_derives: `select key, octet_length(value) as octets from public.app_state where key = '${DOKUMENTE_KEY}';`,
+};
+
 async function mesurerVolume() {
   try {
-    const [total] = await sql("staging", "select pg_total_relation_size('public.app_state') as octets;");
-    const parPrefixe = await sql("staging",
-      "select split_part(key, ':', 1) as prefixe, sum(octet_length(value)) as octets, count(*) as lignes from public.app_state group by 1 order by 2 desc;");
-    const dixPlusLourdes = await sql("staging",
-      "select key, octet_length(value) as octets from public.app_state order by octets desc limit 10;");
-    return { octets_total: Number(total.octets), par_prefixe: parPrefixe, dix_plus_lourdes: dixPlusLourdes };
+    const [total] = await sql("staging", REQUETES_VOLUME.total);
+    const parPrefixe = await sql("staging", REQUETES_VOLUME.par_prefixe);
+    const dixPlusLourdes = await sql("staging", REQUETES_VOLUME.dix_plus_lourdes);
+    const [docs] = await sql("staging", REQUETES_VOLUME.documents_derives);
+    return {
+      octets_total: Number(total.octets), par_prefixe: parPrefixe, dix_plus_lourdes: dixPlusLourdes,
+      documents_derives: docs ? { clef: docs.key, octets: Number(docs.octets) } : { clef: DOKUMENTE_KEY, octets: null, absent: true },
+    };
   } catch (e) {
     return { erreur: String(e && e.message || e) };
   }
@@ -131,8 +275,8 @@ function ecrireVolume(tag, cle, mesure) {
   return fichier;
 }
 
-async function avecAssistant(tag, profil, familie = null) {
-  const r = await voie(tag, profil, familie);
+async function avecAssistant(tag, profil, familie = null, options = {}) {
+  const r = await voie(tag, profil, familie, options);
   const ra = await voie(tag, profil, "assistant");
   return { r, ra };
 }
@@ -147,6 +291,15 @@ if (process.argv[1] && /tag\.mjs$/.test(process.argv[1].replace(/\\/g, "/"))) {
   const BIS = arg("--bis", "");
   const DREHBUCH_TAG = lireDrehbuch();
   const JOURS = periodeEtJours(DREHBUCH_TAG, { tag: TAG, von: VON, bis: BIS });
+  // LAUF 3 · rattrapage 08.10.2026 — LE BLOCKED SE DIT AVANT LE PREMIER JOUR,
+  // PAS APRÈS LE QUATORZIÈME. Un nom de famille deviné qui ne joue jamais
+  // rien se découvrait auparavant seulement en lisant quatorze journaux vides
+  // ; la vérification se fait maintenant une fois, ici, et s'affiche en
+  // tête — un silence ne vaut jamais mieux qu'un motif nommé.
+  const manquantes = preflightVagueDocumentaire(DREHBUCH_TAG);
+  for (const m of manquantes) {
+    console.error(`BLOCKED  vague documentaire · ${m.profil}/${m.kette} maillon ${m.maillon} (devinée « ${m.familieDevine} ») : introuvable dans tout le Drehbuch — le rang de la chaîne a changé, ou le maillon n'a jamais été écrit sous ce profil`);
+  }
   await executerLesJours(JOURS);
 }
 
@@ -159,30 +312,27 @@ for (const tag of jours) {
   console.log(`volume début ${tag} : ${volDebut.erreur ? "ERREUR : " + volDebut.erreur : volDebut.octets_total + " octets"}`);
   const { r: a, ra: aAssist } = await avecAssistant(tag, "einsatzleiter", "schicht");
   console.log(`A  einsatzleiter/schicht : exit ${a.code} (${a.s} s) ; assistant : exit ${aAssist.code} (${aAssist.s} s)`);
-  // 11.09.2026 — L'ORDRE DE LA MATINÉE, MESURÉ LE PREMIER JOUR. La demande de
-  // carburant exige une Schicht CONFIRMÉE (bloc 17 : « confirmed shift
-  // obligatoire ») : jouée avant la Bestätigung, elle est refusée six fois sur
-  // six, et l'app a raison. Le Mitarbeiter confirme d'abord, il demande ensuite.
-  const { r: b1, ra: b1Assist } = await avecAssistant(tag, "mitarbeiter");
-  console.log(`B1 mitarbeiter (journées, Anträge, Belege, Rückgaben, puis Durchführungen) : exit ${b1.code} (${b1.s} s) ; assistant : exit ${b1Assist.code} (${b1Assist.s} s)`);
+  // ============================================================
+  //  LAUF 3 · rattrapage 08.10.2026 (concept §8, points 2 et 4) — LE MATIN ET
+  //  LE SOIR DU MITARBEITER (voie 2).
+  //
+  //  AVANT CE CORRECTIF : « B1 mitarbeiter » jouait TOUTE la journée (dont les
+  //  Tankbelege et les Rückgaben) en un seul bloc, avant même la voie C — le
+  //  Kraftstoff et le Material n'avaient pas encore eu leur propre tour que
+  //  le Mitarbeiter avait déjà déposé ses Belege et rendu son matériel.
+  //
+  //  MAINTENANT : B1-matin (Bestätigung, Check-in, Anträge, Vorschuss — et la
+  //  Durchführung, bundlée au même pas que la confirmation, voir l'en-tête de
+  //  MOMENT_PAR_FAMILIE dans spielen.mjs pour le motif de ce choix) joue ICI,
+  //  avant la voie C ; B2 (Kraftstoff-Anfrage, Schicht confirmée obligatoire)
+  //  juste après, comme avant. B1-soir (Tankbelege, Rückgaben, Abweichung
+  //  melden) est déplacé APRÈS la voie C (plus bas), pour jouer une fois que
+  //  le Kraftstoff, le Material et la Statistik ont eu leur tour.
+  // ============================================================
+  const { r: b1, ra: b1Assist } = await avecAssistant(tag, "mitarbeiter", null, { moment: "matin" });
+  console.log(`B1-matin mitarbeiter (Bestätigung, Check-in, Anträge, puis Durchführungen) : exit ${b1.code} (${b1.s} s) ; assistant : exit ${b1Assist.code} (${b1Assist.s} s)`);
   const { r: b2, ra: b2Assist } = await avecAssistant(tag, "einsatzleiter", "ks-anfrage");
   console.log(`B2 Anfragen de carburant (posées par le Mitarbeiter, Schicht confirmée) : exit ${b2.code} (${b2.s} s) ; assistant : exit ${b2Assist.code} (${b2Assist.s} s)`);
-
-  // 08.10.2026 (LAUF 3, §8 point 6) — VAGUE DOCUMENTAIRE, APRÈS LES
-  // DURCHFÜHRUNGEN. Le concept la place après que la voie 1 constate les
-  // Durchführungen (fait au sein même du pas B1 : `ma-tag` joue dans la même
-  // phase la confirmation du Mitarbeiter ET la Durchführung de
-  // l'Einsatzleiter, cf. FAMILIEN dans spielen.mjs) et avant la vague
-  // Statistiker. Les quatre familles visées (LNW-Vorbereitung, signature de
-  // la Sakra, Postfach et Zuordnung, Nachweis-Paket) n'existent pas encore
-  // dans le Drehbuch de septembre : les noms de famille ci-dessous suivent
-  // la convention déjà en usage (`stat-zuordnung`) et seront à confirmer par
-  // l'agent du Drehbuch v3 qui les écrira ; en attendant, l'appel ne rend
-  // rien à jouer et ne rejoue donc jamais une famille déjà close.
-  for (const { profil, familie } of VAGUE_DOCUMENTAIRE) {
-    const d = await voie(tag, profil, familie);
-    console.log(`D  ${profil}/${familie} : exit ${d.code} (${d.s} s)`);
-  }
 
   // 11.09.2026 — TROIS NAVIGATEURS À LA FOIS, PAS TREIZE. Chaque voie ouvre
   // son Chrome ; la machine a 7,2 Go et l'écluse d'origine existait justement
@@ -197,17 +347,53 @@ for (const tag of jours) {
   // Fuhrpark pose LE MÊME JOUR (« Vorschlag offen ») ; joué dans le même paquet, il
   // lisait un écran vide (huit BLOCKED le 30.09). Il ferme donc la marche : dernier
   // du dernier paquet, après le Fuhrpark quel que soit le nombre de voies (≤ 6).
-  const PLAFOND = Number(process.env.JOSAN_V10_VOIES || 3);
+  const PLAFOND = plafondDesVoies(process.env.JOSAN_V10_VOIES);
   const c = [];
-  for (let i = 0; i < PROFILE_C.length; i += PLAFOND) {
-    const paquet = await Promise.all(PROFILE_C.slice(i, i + PLAFOND).map((p) => voie(tag, p)));
+  for (const groupe of paquets(PROFILE_C, PLAFOND)) {
+    const paquet = await Promise.all(groupe.map((p) => voie(tag, p)));
     for (const r of paquet) { c.push(r); console.log(`C  ${r.profil.padEnd(16)} : exit ${r.code} (${r.s} s)`); }
-    const assist = await Promise.all(PROFILE_C.slice(i, i + PLAFOND).map((p) => voie(tag, p, "assistant")));
+    const assist = await Promise.all(groupe.map((p) => voie(tag, p, "assistant")));
     for (const r of assist) console.log(`C  ${r.profil.padEnd(16)} (assistant) : exit ${r.code} (${r.s} s)`);
   }
+
+  // LAUF 3 · rattrapage 08.10.2026 (concept §8 point 4) — B1-SOIR, APRÈS LA
+  // VOIE C : Tankbelege, Rückgaben, Abweichung melden (voir l'en-tête plus
+  // haut pour le motif du déplacement).
+  const { r: b1Soir, ra: b1SoirAssist } = await avecAssistant(tag, "mitarbeiter", null, { moment: "soir" });
+  console.log(`B1-soir mitarbeiter (Tankbelege, Rückgaben, Abweichung melden) : exit ${b1Soir.code} (${b1Soir.s} s) ; assistant : exit ${b1SoirAssist.code} (${b1SoirAssist.s} s)`);
+
+  // ============================================================
+  //  08.10.2026 (LAUF 3, §8 point 6), rattrapage du 08.10 — VAGUE
+  //  DOCUMENTAIRE, SÉLECTIONNÉE PAR KETTE ET MAILLON (voir l'en-tête de
+  //  VAGUE_DOCUMENTAIRE dans ce fichier). Chaque entrée ne joue QUE le jour où
+  //  son (kette, maillon) existe réellement dans le Drehbuch — le préflight
+  //  (avant la boucle des jours) a déjà dit, une fois pour toutes, si l'une
+  //  d'elles n'existe NULLE PART ; ici, ne rien jouer un jour donné est
+  //  normal pour les treize jours où le maillon n'a pas lieu.
+  //
+  //  CHAÎNE 11 (08.10, 14 h 31) — LES DOCUMENTS DÉRIVÉS DU PLAN. Le premier
+  //  maillon joué ici (T1 ⑦, LNW-Vorbereitung, lnb) est celui qui PROUVE que
+  //  `planFolger` a dérivé le Leistungsnachweis et la Checkliste du
+  //  Wochenplan : on attend sa pause (`PLANFOLGER_PAUSE_MS`, lue chez
+  //  `planFolger.js`) avant de le jouer, pour laisser le document NAÎTRE
+  //  plutôt que de le créer à sa place — le geste et la recette ATTENDENT et
+  //  COMPTENT le document, ils ne le posent plus eux-mêmes.
+  // ============================================================
+  for (const entry of VAGUE_DOCUMENTAIRE) {
+    if (entry.kette === "T1" && entry.maillon === 7) {
+      console.log(`D  attente de planFolger (${PLANFOLGER_PAUSE_MS} ms) avant de lire la LNW-Vorbereitung dérivée du plan…`);
+      await new Promise((r) => setTimeout(r, PLANFOLGER_PAUSE_MS));
+    }
+    const d = await voie(tag, entry.profil, null, { kette: entry.kette, maillon: entry.maillon });
+    console.log(`D  ${entry.profil}/${entry.kette}·${entry.maillon} (devinée « ${entry.familieDevine} ») : exit ${d.code} (${d.s} s)`);
+  }
+  // La mesure du volume de fin COMPTE les documents dérivés (clef et octets,
+  // voir mesurerVolume) : elle vient après la vague documentaire, jamais
+  // avant, sinon elle photographierait l'état d'HIER.
   const volFin = await mesurerVolume();
   ecrireVolume(tag, "fin", volFin);
-  console.log(`volume fin ${tag} : ${volFin.erreur ? "ERREUR : " + volFin.erreur : volFin.octets_total + " octets"}`);
+  console.log(`volume fin ${tag} : ${volFin.erreur ? "ERREUR : " + volFin.erreur : volFin.octets_total + " octets"}`
+    + (volFin.documents_derives ? ` (dont ${volFin.documents_derives.clef} : ${volFin.documents_derives.octets} octets${volFin.documents_derives.absent ? ", absente" : ""})` : ""));
   const bl = bilan(tag);
   console.log(`bilan ${tag} : ${JSON.stringify(bl.compte || {})} sur ${bl.total} pas, en ${Math.round((Date.now() - t0) / 60000)} min`);
   for (const r of (bl.rouges || []).slice(0, 40)) console.log(`   ${r.statut.padEnd(7)} ${r.id}  ${String(r.text).slice(0, 60)}  — ${String(r.grund).slice(0, 120)}`);

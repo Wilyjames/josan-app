@@ -1,8 +1,14 @@
 // ============================================================
-//  VT2609 · GESTE LIBRE — VERWALTUNG (11.09.2026, joué à la main).
-//  Un seul geste frei pour ce profil sur les quatre jours clos :
-//    2026-09-24|verwaltung|0 — « Dossiers des quinze relus ; radar
-//    J-60 / J-30 / J-7 ; Schulung planifiée ; Urlaubskonto ».
+//  VT2609 · GESTES LIBRES — VERWALTUNG (11.09.2026, joué à la main).
+//  Sept sous-faits, dont quatre portent un corps :
+//    dossiers            — « Dossiers des quinze relus ; radar J-60 / J-30 /
+//                          J-7 ; Schulung planifiée ; Urlaubskonto » ;
+//    psa                 — la Bestellung PSA livrée, stock ET Kostenposition ;
+//    au                  — le palier J+3 d'une AU, relancée puis reçue ;
+//    radar               — le palier J+7 et l'échéance à venir ;
+//    anker               — un geste de couverture, lu par ses ancres.
+//  Et trois NOMMÉS SANS CORPS, nés avec le Drehbuch v3 (voir l'aiguillage) :
+//    dokument-anfordern, dokument-abgelaufen, austritt.
 //
 //  LA PHRASE NOMME QUATRE FAITS, ET §8.4 DU CONTRAT EXIGE QUE TOUT SOIT
 //  POSÉ ET RELU POUR UN PASS. Chacun reçoit donc sa propre mesure :
@@ -30,13 +36,29 @@
 import { gestenLesen, gesteErgebnis, uhrSetzen, berlin, warten, feld, klick, DATENSATZ } from "./_vt2609-kampagne.mjs";
 import { naviZu, aufDerMaison } from "./_a9-navi.mjs";
 import { sektionsTitel, toasts, frageLesen, frageMitGrund, aufFaktWarten } from "./rz-frei-f1-gemeinsam.mjs";
+import { gesteSpielen } from "./_vt2609-l3-anker.mjs";
+import { sansCorps, sousFaitInconnu } from "./_vt2609-l3-recours-verdikt.mjs";
+// La fenêtre du lauf, pour poser la Schulung HORS d'elle sans écrire un jour.
+import { PERIODE } from "./_vt2609-l3-recours.mjs";
 
 const norm = (t) => String(t || "").replace(/\s+/g, " ").trim();
 const NAMEN = (DATENSATZ.mitarbeiter || []).map((m) => m.name);
 
 const THEMA_PLAN = "VT2609 Jahresunterweisung (geplant)";
-const SCHULUNG_VON = "2026-11-10";     // hors des 14 jours du cahier : aucun UP ajouté au mois joué
-const SCHULUNG_BIS = "2026-11-10";
+// ------------------------------------------------------------------
+//  LA SCHULUNG SE POSE APRÈS LE CAHIER, ET CE « APRÈS » SE CALCULE.
+//
+//  08.10.2026 (LAUF 3) — CETTE DATE ÉTAIT ÉCRITE, ET ELLE AVAIT CHANGÉ DE
+//  CÔTÉ. « 2026-11-10 » était choisie pour tomber APRÈS les quatorze jours du
+//  LAUF 2 (24.09 au 07.10) ; la fenêtre du LAUF 3 commence le 26.11, et la
+//  même date écrite tombe donc AVANT le cahier. L'intention — ne poser aucun
+//  jour d'UP dans la fenêtre jouée, « le sol fait foi » (REZEPTE §7.10) — ne
+//  tient que si le jour se DÉRIVE du dernier jour du lauf. Une semaine après
+//  la clôture : hors de la fenêtre, et hors de doute.
+// ------------------------------------------------------------------
+const nachDemLauf = (tage) => new Date(Date.parse(`${PERIODE.bis}T00:00:00Z`) + tage * 86400000).toISOString().slice(0, 10);
+const SCHULUNG_VON = nachDemLauf(7);
+const SCHULUNG_BIS = SCHULUNG_VON;
 
 /** Le texte d'une section repérée par son titre `.sec-t`. */
 const sektion = (page, titel) => page.evaluate((titel) => {
@@ -322,7 +344,7 @@ async function gestePsaBestellung(page, o, g) {
  *  POSTÉRIEURE aux deux échéances, où l'ancien exemplaire est mort et où seul
  *  le neuf peut tenir l'homme ouvert. Il ne pose rien, il lit. */
 async function gesteRadarNachErneuerung(page, o, g) {
-  const noms = (g.params || {}).namen || ["M06 Andrei Popescu", "M12 Ioana Dumitru"];
+  const noms = (g.params || {}).namen || ["Andrei Popescu", "Ioana Dumitru"];
   const nav = await naviZu(page, o, "PERSONAL & KOSTEN", "Dokumente & Scheine");
   await warten(2600);
   if (!nav.ok) return { statut: "BLOCKED", lu: { sektionen: await sektionsTitel(page) }, grund: `écran « Dokumente & Scheine » hors d'atteinte : ${nav.grund || nav.aktiv}` };
@@ -434,20 +456,38 @@ export const probe = {
     o.ok(maison.ok, `session Verwaltung connectée${maison.ok ? "" : " — " + maison.grund}`);
     if (!maison.ok) { for (const g of gesten) gesteErgebnis(o, g, "BLOCKED", null, "session absente : " + maison.grund); return; }
 
+    // ============================================================
+    //  L'AIGUILLAGE PAR SOUS-FAIT (11.09.2026 lot F1 ; étendu le 08.10.2026).
+    //
+    //  Cette recette avait déjà le bon mécanisme — elle lisait `g.params.was`
+    //  et non une date — mais PERSONNE NE LE REMPLISSAIT : le câblage ne
+    //  posait que `{ lauf, tagLauf2 }`, et les sept gestes du Drehbuch v3
+    //  prenaient tous le chemin par défaut (« dossiers24 »), celui des
+    //  dossiers des quinze. Un aiguillage dont la clef est toujours absente
+    //  est un aiguillage qui n'existe pas ([[declencheur-manquant]]). Le
+    //  sous-fait vient maintenant de la table (_vt2609-l3-recours.mjs), et le
+    //  nom par défaut, qui portait un jour de septembre, a disparu.
+    //
+    //  TROIS SOUS-FAITS SONT NOMMÉS ET N'ONT PAS DE CORPS : ils sont nés avec
+    //  le Drehbuch v3 (le Dokument demandé à J-7, le Dokument expiré avec ses
+    //  PSA-Kosten, l'Austritt et ses cascades). Ils rendent un refus qui dit
+    //  LEQUEL manque, et le pupitre les compte.
+    // ============================================================
     for (const g of gesten) {
-      // 11.09.2026 (lot F1) — L'AIGUILLAGE. Cette recette portait UN geste
-      // (les dossiers du 24.09) ; elle en porte trois, et chacun a son écran.
-      // Un geste sans `was` garde l'ancien chemin, mot pour mot.
-      const was = (g.params || {}).was || "dossiers24";
-      if (was !== "dossiers24") {
+      const was = (g.params || {}).was;
+      if (was !== "dossiers") {
         try {
+          if (was === "anker") { await gesteSpielen(page, o, g, { stunde: (g.params || {}).stunde || "09:00" }); continue; }
+          if (!was) { sousFaitInconnu(o, g, "rz-frei-verwaltung"); continue; }
+          if (["dokument-anfordern", "dokument-abgelaufen", "austritt"].includes(was)) { sansCorps(o, g, "rz-frei-verwaltung"); continue; }
           await uhrSetzen(page, berlin(g.tag, (g.params || {}).stunde || "09:00"));
           await page.reload({ waitUntil: "domcontentloaded" });
           await warten(3200);
           const r = was === "psa" ? await gestePsaBestellung(page, o, g)
             : was === "au" ? await gesteAuStufe(page, o, g)
               : was === "radar" ? await gesteRadarNachErneuerung(page, o, g)
-                : { statut: "BLOCKED", grund: `geste « ${was} » inconnu de cette recette` };
+                : null;
+          if (!r) { sousFaitInconnu(o, g, "rz-frei-verwaltung"); continue; }
           gesteErgebnis(o, g, r.statut, r.lu === undefined ? null : r.lu, r.grund || "");
         } catch (e) {
           gesteErgebnis(o, g, "FAIL", null, String((e && e.message) || e).slice(0, 300));
@@ -458,7 +498,7 @@ export const probe = {
       const fehlt = [];
       const lu = {};
       try {
-        await uhrSetzen(page, berlin(g.tag, "09:00"));
+        await uhrSetzen(page, berlin(g.tag, (g.params || {}).stunde || "09:00"));
 
         // ---------- ① les dossiers des quinze ----------
         const nav1 = await naviZu(page, o, "PERSONAL & KOSTEN", "Dokumente & Scheine");

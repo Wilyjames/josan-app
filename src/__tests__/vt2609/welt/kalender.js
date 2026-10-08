@@ -25,7 +25,6 @@
 import { vi } from "vitest";
 import { sGet, sSet } from "../../../lib/storage.js";
 import { isoDay, weekTagFor, dayDate } from "../../../lib/dates.js";
-import { netMinutes } from "../../../lib/lohn.js";
 import { emptyBlock, leererTag, weekEinsaetze, schnappschuss,
   setBestaetigungsTor, setDurchfuehrung } from "../../../lib/woche.js";
 import { planungRepository } from "../../../data/repositories/planung.js";
@@ -39,7 +38,10 @@ import { kraftstoffRepository } from "../../../modules/kraftstoff/repository.js"
 import { materialRepository } from "../../../modules/material/repository.js";
 import { fuhrparkRepository } from "../../../modules/fuhrpark/repository.js";
 import { statistikRepository } from "../../../modules/statistik/repository.js";
-import { AKTEURE, DATENSATZ, KALENDER, alsAkteur, baustelleName, baustelleVon, maVon,
+// 08.10.2026 — `KALENDER` n'est plus lu ici : le dépliage du calendrier a
+// déménagé dans `entfalten.js`, qui lit le sol lui-même. Le nom restait
+// importé sans lecteur, et le lint le disait.
+import { AKTEURE, DATENSATZ, alsAkteur, baustelleName, baustelleVon, maVon,
   rechnungenSchreiben } from "./welt.js";
 
 export const IST_KEY = "state:ist";
@@ -47,56 +49,29 @@ export const MATERIAL_FOTO = "file:vt2609-material-foto";
 
 const D = (iso) => new Date(`${iso}T00:00:00`);
 const wochentag = (iso) => (D(iso).getDay() + 6) % 7;
-const werktag = (iso) => wochentag(iso) <= 4;
 const montagVon = (iso) => { const d = D(iso); d.setDate(d.getDate() - wochentag(iso)); return d; };
 const plusTage = (iso, n) => { const d = D(iso); d.setDate(d.getDate() + n); return isoDay(d); };
 /** Une date jamais au-delà de la fenêtre : ce qui devrait tomber après le 07.10 tombe le 07.10. */
 const imFenster = (iso) => (iso > DATENSATZ.periode.bis ? DATENSATZ.periode.bis : iso);
-const plusMin = (hhmm, min) => {
-  const [h, m] = hhmm.split(":").map(Number);
-  const t = (h * 60 + m + min) % 1440;
-  return `${String(Math.floor(t / 60)).padStart(2, "0")}:${String(t % 60).padStart(2, "0")}`;
-};
-/** L'heure de fin qui rend EXACTEMENT `netto` minutes payées, Pausenregel comprise. */
-export const bisFuerNetto = (von, netto) => {
-  for (let brut = netto; brut <= netto + 180; brut++) {
-    if (netMinutes(von, plusMin(von, brut)) === netto) return plusMin(von, brut);
-  }
-  throw new Error(`Ausgleich: keine Brutto-Zeit ergibt ${netto} Netto-Minuten`);
-};
-function absenzTage(a) {
-  const out = [];
-  for (let d = D(a.von); isoDay(d) <= a.bis; d.setDate(d.getDate() + 1)) if (werktag(isoDay(d))) out.push(isoDay(d));
-  return out;
-}
-
 // ------------------------------------------------------------
-//  ① Le calendrier DÉPLIÉ — pur.
+//  ① Le calendrier DÉPLIÉ — pur, et il a DÉMÉNAGÉ (08.10.2026, lot des sondes
+//  manquantes du LAUF 3). Le dépliage vit dans `entfalten.js`, qui n'importe
+//  ni `vitest` ni un repository, pour que la sonde `vt2609-zeiterfassung`
+//  (node, hors banc) lise la MÊME vérité que ce rejeu. Rien de ce qui
+//  importait `kalenderEntfalten` ou `bisFuerNetto` d'ici ne change de chemin :
+//  les deux sont ré-exportées, et il n'en existe qu'une.
+//
+//  08.10.2026 — POURQUOI IL Y A UN `import` EN PLUS DU `export … from`.
+//  Un ré-export (`export { x } from "…"`) ne crée AUCUNE liaison locale : il
+//  branche le nom sur la sortie du module, et rien de plus. `kalenderSpielen`
+//  appelle `kalenderEntfalten()` dans SON corps ; avec le seul ré-export, le
+//  banc maître rendait « ReferenceError: kalenderEntfalten is not defined » et
+//  ses vingt-deux cas étaient SAUTÉS — un module qui s'importe « OK » et dont
+//  une fonction ne trouve pas son propre nom. On importe donc pour soi, et on
+//  ré-exporte pour les autres ; le dépliage reste unique.
 // ------------------------------------------------------------
-export function kalenderEntfalten() {
-  const schichten = []; const abwesenheiten = []; const schulungen = []; const buero = [];
-  for (const [maId, spec] of Object.entries(KALENDER.mitarbeiter)) {
-    for (const s of spec.sonder || []) {
-      let bis = s.bis;
-      // La Schicht justierbar : son delta de minutes est une inconnue dérivée.
-      if (s.justierbar && +s.delta) bis = bisFuerNetto(s.von, netMinutes(s.von, s.bis) + (+s.delta));
-      schichten.push({ ...s, bis, maId });
-    }
-    for (const a of spec.abwesenheit || []) {
-      abwesenheiten.push({ ...a, maId });
-      if (a.typ === "up") schulungen.push({ maId, von: a.von, bis: a.bis, thema: a.grund || "Sicherheitsunterweisung (UP)" });
-    }
-    for (const b of spec.buero || []) buero.push({ ...b, maId });
-    for (const g of spec.ausgleich || []) {
-      if (!(+g.minuten > 0)) continue;
-      schichten.push({ datum: g.datum, funktion: g.funktion, von: g.von,
-        bis: bisFuerNetto(g.von, +g.minuten), baustelle: g.baustelle,
-        fall: `Ausgleich (dérivé — cellule ${g.zelle})`, maId });
-    }
-  }
-  schichten.sort((a, b) => a.datum.localeCompare(b.datum) || a.maId.localeCompare(b.maId) || a.von.localeCompare(b.von));
-  return { schichten, abwesenheiten, schulungen, buero, absenzTage };
-}
+import { bisFuerNetto, kalenderEntfalten, absenzTage } from "./entfalten.js";
+export { bisFuerNetto, kalenderEntfalten, absenzTage };
 
 // ------------------------------------------------------------
 //  ② Les semaines du plan — un Kasten par (semaine, Baustelle, homme).

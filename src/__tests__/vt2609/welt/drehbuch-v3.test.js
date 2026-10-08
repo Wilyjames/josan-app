@@ -13,9 +13,11 @@
 //  ne dit rien.
 // ============================================================
 import { describe, it, expect } from "vitest";
-import { readFileSync } from "node:fs";
+import { readFileSync, existsSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 
 const lire = (p) => JSON.parse(readFileSync(new URL(p, import.meta.url), "utf8"));
+const auDepot = (p) => fileURLToPath(new URL("../../../../" + p, import.meta.url));
 const DREHBUCH = lire("../../../../docs/AUTOPILOT/VT2609/DREHBUCH-14-TAGE.json");
 const STRUKTUR = lire("../../../../docs/AUTOPILOT/VT2609/APP-STRUKTUR-LAUF-3.json");
 const MOTIVE = lire("../../../../docs/AUTOPILOT/VT2609/DECKUNG-MOTIVE-LAUF-3.json");
@@ -156,8 +158,38 @@ describe("VT2609 · la couverture des 1 300 éléments (concept §5 bis)", () =>
   for (const g of GESTEN) for (const d of g.deckt || []) gedeckt.add(d);
   const motifsParId = new Map(MOTIVE.map((m) => [m.id, m]));
 
-  it("l'inventaire porte bien 1 300 éléments, et chacun a un geste OU un motif, jamais aucun des deux", () => {
-    expect(ids.size).toBe(1300);
+  // ============================================================
+  //  08.10.2026 (couverture 2) — TROIS NOMBRES ÉTAIENT ÉCRITS EN DUR, ET UNE
+  //  LOI ÉCRITE EN ARITHMÉTIQUE DÉRIVE ([[une-loi-ecrite-en-arithmetique-derive]]).
+  //
+  //  Ce banc épinglait « 1 300 éléments », « 688 fonctions » et « la photo
+  //  s'arrête à la clause 485 ». Les trois étaient vrais le 08.10 à 02 h 08 et
+  //  faux huit heures plus tard : l'inventaire régénéré sur la tête du lot H
+  //  porte 1 415 éléments, 765 fonctions et va jusqu'à la clause 521. Un banc
+  //  qui garde un chiffre périmé ne mesure plus la règle, il mesure la date de
+  //  sa dernière lecture ([[un-banc-qui-garde-un-chiffre-perime]]).
+  //
+  //  CE QUI REMPLACE LE CHIFFRE N'EST PAS « RIEN », C'EST UN SECOND LECTEUR.
+  //  L'inventaire écrit ses totaux DEUX fois, par deux chemins : la liste
+  //  `elemente` et le bloc `summe`, écrit par un compteur séparé dans
+  //  app-struktur.mjs. Les confronter prouve la règle sans épingler l'année :
+  //  si les deux divergent, l'inventaire s'est écrit de travers, et le banc le
+  //  dit. Un plancher garde en plus contre un inventaire VIDE, qui passerait
+  //  toutes les égalités : zéro élément, zéro orphelin
+  //  ([[une-source-absente-et-un-zero-disent-deux-choses]]).
+  // ============================================================
+  it("l'inventaire se compte LUI-MÊME deux fois sans se contredire, et chacun de ses éléments a un geste OU un motif, jamais aucun des deux", () => {
+    // ① aucun identifiant deux fois : `art:id` est la clef, et elle est unique.
+    expect(ids.size, "deux éléments portent le même art:id").toBe(STRUKTUR.elemente.length);
+    // ② le bloc `summe` de l'inventaire et sa liste disent le même nombre.
+    const parArt = {};
+    for (const e of STRUKTUR.elemente) parArt[e.art] = (parArt[e.art] || 0) + 1;
+    const clefDeSumme = { ansicht: "ansicht", "ma-tab": "maTab", "schirm-p5": "schirmP5", funktion: "funktion", komponente: "komponente", klausel: "klausel" };
+    for (const [art, clef] of Object.entries(clefDeSumme)) {
+      expect(STRUKTUR.summe[clef].gesamt, `l'inventaire se contredit sur l'art ${art}`).toBe(parArt[art] || 0);
+    }
+    // ③ et il n'est pas vide : un inventaire vide passerait les deux égalités.
+    expect(ids.size, "un inventaire presque vide n'est pas une mesure de l'app").toBeGreaterThan(1000);
     const orphelins = [...ids].filter((x) => !gedeckt.has(x) && !motifsParId.has(x));
     expect(orphelins.slice(0, 20)).toEqual([]);
   });
@@ -167,13 +199,30 @@ describe("VT2609 · la couverture des 1 300 éléments (concept §5 bis)", () =>
     expect(doubles.slice(0, 20)).toEqual([]);
   });
 
-  it("les 688 fonctions de l'app ont toutes un geste, sauf celles qu'une DÉCISION ÉCRITE exclut", () => {
+  it("TOUTES les fonctions de l'app ont un geste, sauf celles qu'une DÉCISION ÉCRITE exclut", () => {
     // Une fonction se joue à l'écran : elle n'a pas de motif de « processus »
-    // ni de « banc ». La SEULE exception admise est une décision écrite, et
-    // elle doit être nommée ici, une par une, jamais par une exemption en bloc.
-    const EXCLUES = { "funktion:BE|master|master-werksreset": "217" };
+    // ni de « banc ». La SEULE exception admise est une décision écrite.
+    //
+    // 08.10.2026 (couverture 2) — LA LISTE DES EXCLUSIONS SE LIT CHEZ SON
+    // ÉCRIVAIN. Elle ne portait que le Werksreset (décision 217) ; le registre
+    // de couverture en écrit onze, par son champ `ausgelassen: {klausel,
+    // motif}`, au titre de la clause 497 (« ce qui ne peut pas se faire est
+    // laissé, NOMMÉ »). Les recopier ici en ferait une seconde liste à tenir,
+    // et un désaccord entre les deux passerait pour une vérité : le banc lit
+    // donc le registre, et il exige en plus que la décision 217 y soit TOUJOURS
+    // (une exclusion antérieure au registre ne doit pas disparaître avec lui).
+    const ABDECKUNG = lire("../../../../src/diagnose/seiten-abdeckung.json");
+    const EXCLUES = {};
+    for (const z of ABDECKUNG.zeilen || []) {
+      if (z.szenario && z.ausgelassen) EXCLUES[`funktion:${z.szenario}`] = String(z.ausgelassen.klausel);
+    }
+    EXCLUES["funktion:BE|master|master-werksreset"] = "217";
+    expect(Object.keys(EXCLUES).length, "le registre doit porter ses exclusions écrites").toBeGreaterThan(1);
     const fonctions = STRUKTUR.elemente.filter((e) => e.art === "funktion").map((e) => `funktion:${e.id}`);
-    expect(fonctions.length).toBe(688);
+    // Le nombre de fonctions n'est plus épinglé : il se CONFRONTE au compteur
+    // séparé que l'inventaire écrit lui-même (voir le cas précédent).
+    expect(fonctions.length).toBe(STRUKTUR.summe.funktion.gesamt);
+    expect(fonctions.length, "un inventaire sans fonctions ne mesure rien").toBeGreaterThan(500);
     const sans = fonctions.filter((x) => !gedeckt.has(x));
     // chaque fonction sans geste est exactement une des exclusions nommées…
     expect(sans.sort()).toEqual(Object.keys(EXCLUES).sort());
@@ -203,6 +252,86 @@ describe("VT2609 · la couverture des 1 300 éléments (concept §5 bis)", () =>
       const art = String(x).split(":")[0];
       expect(arts, `${x} : art inconnu`).toContain(art);
     }
+  });
+
+  // 08.10.2026 (relecture de la phase 0) — L'ART NE SUFFIT PAS, L'IDENTIFIANT
+  // COMPTE. Le cas ci-dessus ne lisait que le PRÉFIXE : un geste pouvait donc
+  // couvrir un élément que l'inventaire ne contient pas, et rien ne le disait.
+  // Il y en a quatre, et ils ne sont PAS une faute : l'inventaire est une PHOTO
+  // prise le 08.10 à 02 h 08, arrêtée à la clause 485, et le registre des
+  // ordres a continué. Un geste qui couvre une clause plus récente que la photo
+  // est un bien. Mais l'aveu ne vivait que dans un `console.log` du générateur,
+  // qui disparaît avec la sortie du terminal : ici il devient une DETTE
+  // NOMMÉE, et la liste ne peut plus grandir en silence
+  // ([[une-source-absente-et-un-zero-disent-deux-choses]]).
+  // 08.10.2026 (couverture 2) — LA DERNIÈRE CLAUSE DE LA PHOTO ÉTAIT ÉCRITE EN
+  // DUR ELLE AUSSI (« la photo s'arrête à la clause 485 »), et avec elle la
+  // liste des quatre dettes. L'inventaire régénéré va jusqu'à la 521 : les
+  // quatre dettes sont désormais DANS la photo, et la liste en dur rendait le
+  // banc rouge pour un rattrapage réussi. La RÈGLE, elle, ne change pas et
+  // c'est elle qu'on écrit : un geste peut couvrir une clause plus récente que
+  // la photo — c'est un bien — mais JAMAIS un identifiant que le registre des
+  // ordres ne porte pas, et jamais un élément d'un autre art.
+  it("un geste ne couvre hors de la photo que des clauses POSTÉRIEURES à elle, et chacune existe vraiment au registre", () => {
+    const hors = [...gedeckt].filter((x) => !ids.has(x)).sort();
+    const WORTLAUT = readFileSync(auDepot("docs/ANFORDERUNGEN-WORTLAUT.md"), "utf8");
+    // La dernière clause que la photo porte : lue dans la photo, jamais écrite.
+    const num = STRUKTUR.elemente.filter((e) => e.art === "klausel").map((e) => Number(e.id)).filter((n) => !Number.isNaN(n));
+    expect(num.length, "la photo doit porter des clauses").toBeGreaterThan(100);
+    const derniere = Math.max(...num);
+    for (const x of hors) {
+      // ① seule une CLAUSE peut être hors de la photo : une vue, un onglet, un
+      // écran P5, une fonction ou un composant hors inventaire serait un
+      // fantôme, et le geste le couvrirait pour rien.
+      expect(x.split(":")[0], `${x} : seul un art « klausel » peut être hors de la photo`).toBe("klausel");
+      // ② elle est POSTÉRIEURE à la photo : une clause antérieure et absente
+      // voudrait dire que la photo en a perdu une.
+      const n = Number(x.split(":")[1]);
+      expect(n, `${x} doit être postérieure à la dernière clause de la photo (${derniere})`).toBeGreaterThan(derniere);
+      // ③ et elle existe au registre des ordres, pas seulement dans un geste.
+      expect(new RegExp(`\\(${n}[),\\s]`).test(WORTLAUT), `${x} : aucune clause de ce numéro dans ANFORDERUNGEN-WORTLAUT.md`).toBe(true);
+    }
+  });
+
+  it("témoin contraire : un identifiant qui n'est NI dans la photo NI une clause du registre serait vu", () => {
+    const WORTLAUT = readFileSync(auDepot("docs/ANFORDERUNGEN-WORTLAUT.md"), "utf8");
+    expect(ids.has("klausel:9999")).toBe(false);
+    expect(/\(9999[),\s]/.test(WORTLAUT)).toBe(false);
+  });
+
+  it("le fichier des motifs porte une file par clef : aucun identifiant deux fois, aucun motif sur un élément que l'inventaire ne contient pas", () => {
+    // `new Map(MOTIVE.map(...))` écrase en silence un doublon : la clef perdrait
+    // un écrivain ([[une-file-par-cle-tous-les-ecrivains]]). Et un motif posé
+    // sur un identifiant absent de l'inventaire excuserait un fantôme.
+    const vus = new Set(); const doubles = [];
+    for (const m of MOTIVE) { if (vus.has(m.id)) doubles.push(m.id); vus.add(m.id); }
+    expect(doubles).toEqual([]);
+    expect(MOTIVE.filter((m) => !ids.has(m.id)).map((m) => m.id)).toEqual([]);
+    expect(MOTIVE.length).toBe(vus.size);
+  });
+
+  it("un motif « banc » nomme un banc QUI EXISTE sur le disque — un nom de leçon n'est pas un fichier", () => {
+    // LE DÉFAUT QUE CE CAS GARDE. La clause 308 portait
+    // « src/__tests__/banc-cascade-css-hors-ligne », qui est le nom de la LEÇON
+    // en mémoire, pas un chemin : aucun fichier de ce nom n'existe. Le cas
+    // d'à côté ne vérifiait que la PRÉSENCE du champ, jamais sa vérité ; un
+    // motif « banc » dont le banc est introuvable dit seulement qu'on a cru
+    // prouver quelque part ([[un-banc-cite-sa-source]]).
+    const manquants = [];
+    for (const m of MOTIVE.filter((x) => x.motif === "banc")) {
+      const chemins = [...String(m.banc).matchAll(/(src\/[\w./-]*?\.test\.(?:js|jsx|mjs))/g)].map((x) => x[1]);
+      if (!chemins.length) { manquants.push(`${m.id} : « ${m.banc} » ne nomme aucun chemin de banc`); continue; }
+      for (const c of chemins) if (!existsSync(auDepot(c))) manquants.push(`${m.id} : ${c} absent du disque`);
+    }
+    expect(manquants).toEqual([]);
+  });
+
+  it("témoin contraire : le garde ci-dessus sait reconnaître un banc absent et un nom de leçon", () => {
+    const chemins = (s) => [...String(s).matchAll(/(src\/[\w./-]*?\.test\.(?:js|jsx|mjs))/g)].map((x) => x[1]);
+    expect(chemins("src/__tests__/banc-cascade-css-hors-ligne (le balayage du conteneur)")).toEqual([]);
+    expect(chemins("src/__tests__/ce-banc-n-existe-pas.test.js")).toEqual(["src/__tests__/ce-banc-n-existe-pas.test.js"]);
+    expect(existsSync(auDepot("src/__tests__/ce-banc-n-existe-pas.test.js"))).toBe(false);
+    expect(existsSync(auDepot("src/__tests__/wortlaut-308-die-textspalte-hat-wieder-einen-boden.test.js"))).toBe(true);
   });
 
   it("le Werksreset porte son motif d'exclusion, et aucun geste ne le joue", () => {

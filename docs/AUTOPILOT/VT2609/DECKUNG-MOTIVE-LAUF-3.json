@@ -8,6 +8,86 @@
   "texte": "Diagnose › MASTER-SCHALTER › Werksreset ausführen : irréversible, jamais jouée en test ([[werksreset-portee]]). Le geste existe à l'écran et reste hors du lauf avec ce motif ; le reste du groupe « Diagnose » du Master se joue normalement."
  },
  {
+  "id": "funktion:BE|master|master-backfill-tables",
+  "art": "funktion",
+  "titel": "Diagnose › SYNCHRO › Tables aus KV befüllen (Backfill)",
+  "motif": "ausgeschlossen",
+  "decision": "497",
+  "texte": "Diagnose › SYNCHRO › Tables aus KV befüllen (Backfill) : le registre de couverture l'a laissée de côté, nommée, au titre de la clause 497 — L'Edge Function backfill supprime des Schichten et des zuweisungen du staging partagé (index.ts) : destructif pour les autres essais."
+ },
+ {
+  "id": "funktion:BE|master|master-backup-restaurer",
+  "art": "funktion",
+  "titel": "Diagnose › DATENSICHERUNG › Aus Datei wiederherstellen",
+  "motif": "ausgeschlossen",
+  "decision": "497",
+  "texte": "Diagnose › DATENSICHERUNG › Aus Datei wiederherstellen : le registre de couverture l'a laissée de côté, nommée, au titre de la clause 497 — La restauration recharge l'app : le monde de démo local meurt au rechargement et la preuve avec lui ; sur le staging elle écrase le monde partagé."
+ },
+ {
+  "id": "funktion:BE|master|master-backup-rueckgaengig",
+  "art": "funktion",
+  "titel": "Diagnose › DATENSICHERUNG › Letzte Wiederherstellung rückgängig",
+  "motif": "ausgeschlossen",
+  "decision": "497",
+  "texte": "Diagnose › DATENSICHERUNG › Letzte Wiederherstellung rückgängig : le registre de couverture l'a laissée de côté, nommée, au titre de la clause 497 — Suit une restauration (même rechargement) : le point de retour vit dans le monde qui meurt."
+ },
+ {
+  "id": "funktion:BE|master|master-einladen",
+  "art": "funktion",
+  "titel": "Mein Konto › Team & Rollen › Einladen",
+  "motif": "ausgeschlossen",
+  "decision": "497",
+  "texte": "Mein Konto › Team & Rollen › Einladen : le registre de couverture l'a laissée de côté, nommée, au titre de la clause 497 — L'invitation envoie un vrai courriel (inviteUserByEmail) : aucune adresse de test ne le reçoit sans écrire à une personne réelle."
+ },
+ {
+  "id": "funktion:BE|master|master-rollen-editer",
+  "art": "funktion",
+  "titel": "Mein Konto › Team & Rollen › ✎ Rollen (changer les profils d'un compte)",
+  "motif": "ausgeschlossen",
+  "decision": "497",
+  "texte": "Mein Konto › Team & Rollen › ✎ Rollen (changer les profils d'un compte) : le registre de couverture l'a laissée de côté, nommée, au titre de la clause 497 — Exige un compte invité : même courriel réel que master-einladen."
+ },
+ {
+  "id": "funktion:BE|master|master-passwort-reset",
+  "art": "funktion",
+  "titel": "Mein Konto › Team & Rollen › Passwort zurücksetzen",
+  "motif": "ausgeschlossen",
+  "decision": "497",
+  "texte": "Mein Konto › Team & Rollen › Passwort zurücksetzen : le registre de couverture l'a laissée de côté, nommée, au titre de la clause 497 — Exige un compte invité et envoie un courriel de réinitialisation réel."
+ },
+ {
+  "id": "funktion:BE|master|master-aktivieren-deaktivieren",
+  "art": "funktion",
+  "titel": "Mein Konto › Team & Rollen › Aktivieren / Deaktivieren",
+  "motif": "ausgeschlossen",
+  "decision": "497",
+  "texte": "Mein Konto › Team & Rollen › Aktivieren / Deaktivieren : le registre de couverture l'a laissée de côté, nommée, au titre de la clause 497 — Exige un compte invité : même courriel réel que master-einladen."
+ },
+ {
+  "id": "funktion:BE|master|master-compte-supprimer",
+  "art": "funktion",
+  "titel": "Mein Konto › Team & Rollen › Löschen (supprimer un accès)",
+  "motif": "ausgeschlossen",
+  "decision": "497",
+  "texte": "Mein Konto › Team & Rollen › Löschen (supprimer un accès) : le registre de couverture l'a laissée de côté, nommée, au titre de la clause 497 — Exige un compte invité : même courriel réel que master-einladen."
+ },
+ {
+  "id": "funktion:BE|master|master-ma-konto-einladen",
+  "art": "funktion",
+  "titel": "Stammdaten › Mitarbeiter › Konto › Einladen (compte du Mitarbeiter)",
+  "motif": "ausgeschlossen",
+  "decision": "497",
+  "texte": "Stammdaten › Mitarbeiter › Konto › Einladen (compte du Mitarbeiter) : le registre de couverture l'a laissée de côté, nommée, au titre de la clause 497 — L'invitation du compte d'un Mitarbeiter envoie un vrai courriel."
+ },
+ {
+  "id": "funktion:BE|master|master-speicher-freigeben",
+  "art": "funktion",
+  "titel": "Speicher › libérer les fichiers (LN, AU, Lohn)",
+  "motif": "ausgeschlossen",
+  "decision": "497",
+  "texte": "Speicher › libérer les fichiers (LN, AU, Lohn) : le registre de couverture l'a laissée de côté, nommée, au titre de la clause 497 — Libère (efface) des fichiers LN, AU et Lohn du stockage du staging partagé : destructif."
+ },
+ {
   "id": "komponente:src/modules/abschluss/components/MonatsAbschluss.jsx",
   "art": "komponente",
   "titel": "MonatsAbschluss",
@@ -363,6 +443,14 @@
   "id": "komponente:src/modules/einsatzsteuerung/components/BaustelleEigentum.jsx",
   "art": "komponente",
   "titel": "BaustelleEigentum",
+  "motif": "teil-von",
+  "cible": "ansicht:plan",
+  "texte": "Composant du module « einsatzsteuerung » : il n'est pas un écran, il est monté dans ansicht:plan, qui a son geste."
+ },
+ {
+  "id": "komponente:src/modules/einsatzsteuerung/components/DispoFalten.jsx",
+  "art": "komponente",
+  "titel": "DispoFalten",
   "motif": "teil-von",
   "cible": "ansicht:plan",
   "texte": "Composant du module « einsatzsteuerung » : il n'est pas un écran, il est monté dans ansicht:plan, qui a son geste."
@@ -1834,7 +1922,7 @@
   "art": "klausel",
   "titel": "CE QUI PARAÎT SOIXANTE ENDROITS EST UNE LIGNE, ET UN INSTRUMENT LA TROUVERA PARTOUT. La capture montre une phrase du Baustellen-Postfach écrasée en une colonne d'un caractère, coupée au milieu des mots, pendant que les d",
   "motif": "banc",
-  "banc": "src/__tests__/banc-cascade-css-hors-ligne (le balayage du conteneur)",
+  "banc": "src/__tests__/wortlaut-308-die-textspalte-hat-wieder-einen-boden.test.js et src/__tests__/flex-zeilen.sweep.test.js (le balayage du conteneur)",
   "texte": "« .grow{flex:1} » puis « .drow .grow{min-width:0} » laissait une colonne de texte se comprimer jusqu'à une lettre. La cause est une règle de la feuille de style, et c'est la cascade hors ligne qui la trouve PARTOUT ([[banc-cascade-css-hors-ligne]]) ; l'écran n'en voit qu'un endroit à la fois. Le symptôme, lui, est mesuré par la passe d'expérience."
  },
  {
@@ -2312,5 +2400,170 @@
   "titel": "L'ORDRE DES CHAÎNES : LA CHAÎNE 7 (EN COURS) PORTE LE SOCLE DE LA NUIT SANS LA SEITENABDECKUNG ; LA CHAÎNE 8 PORTE LES DONNÉES DE DÉMO (484) ; LA CHAÎNE 9 PORTE LA SEITENABDECKUNG À 100 % (473, 478).",
   "motif": "prozess",
   "texte": "L'ordre des chaînes 7, 8 et 9 : un ordre de chaînes."
+ },
+ {
+  "id": "klausel:486",
+  "art": "klausel",
+  "titel": "LE FILM VIDÉO DU MITARBEITER NE FAIT PAS PARTIE DE LA CHAÎNE 7 NI DE LA CHAÎNE 7 BIS : IL VIENT EN AVANT-DERNIÈRE POSITION, JUSTE AVANT LA SEITENABDECKUNG.",
+  "motif": "prozess",
+  "texte": "Le film vidéo du Mitarbeiter vient en avant-dernière position, juste avant la Seitenabdeckung : un ordre de chaînes."
+ },
+ {
+  "id": "klausel:487",
+  "art": "klausel",
+  "titel": "DÈS QUE LA CHAÎNE EST VERTE, ELLE PART EN PRODUCTION.",
+  "motif": "prozess",
+  "texte": "Dès qu'une chaîne est verte, elle part en production : une cadence de déploiement."
+ },
+ {
+  "id": "klausel:488",
+  "art": "klausel",
+  "titel": "LA CHAÎNE 7 BIS SE DÉPLOIE VITE.",
+  "motif": "prozess",
+  "texte": "La chaîne 7 bis se déploie vite : un ordre de chaînes."
+ },
+ {
+  "id": "klausel:491",
+  "art": "klausel",
+  "titel": "LE FILM DU MITARBEITER NE VA PAS DANS L'APP : IL EST RETIRÉ DES PROFILS, ET LES VIDÉOS SONT REMISES À WILFRID ICI, EN TÉLÉCHARGEMENT.",
+  "motif": "prozess",
+  "texte": "Le film du Mitarbeiter ne va PAS dans l'app : il est retiré des profils et remis à Wilfrid en téléchargement. La clause ÔTE un écran au lieu d'en poser un ; il n'y a donc rien à jouer, et c'est la clause elle-même qui le dit."
+ },
+ {
+  "id": "klausel:492",
+  "art": "klausel",
+  "titel": "LE FILM DU MITARBEITER EST À REFAIRE : LES CAPTURES D'ÉCRAN SONT LAIDES ET NON PROFESSIONNELLES, ELLES SE REPRENNENT ; L'APPLICATION EST MODERNE ET BELLE, LES CAPTURES DOIVENT L'ÊTRE AUSSI, MODERNES ET PREMIUM ; LE FILM ",
+  "motif": "prozess",
+  "texte": "Le film est à refaire, captures premium, une vidéo par thème, avec Fable 5.1 : un ordre de production vidéo, hors de l'app (clause 491)."
+ },
+ {
+  "id": "klausel:493",
+  "art": "klausel",
+  "titel": "TOUS LES FILMS VIDÉO SE FONT AVEC FABLE 5.1 ; LES CAPTURES SONT PREMIUM ET RAFFINÉES ; LE TÉLÉPHONE MONTRÉ EST MODERNE ; LA DISPOSITION DE L'APP À L'ÉCRAN EST RAFFINÉE ET MODERNE, PREMIUM, CHIC.",
+  "motif": "prozess",
+  "texte": "Tous les films se font avec Fable 5.1, captures raffinées, téléphone moderne : un ordre de production vidéo. Ce que la clause exige de l'APP (disposition raffinée, moderne, premium) est mesuré par la passe d'expérience de l'acte 3."
+ },
+ {
+  "id": "klausel:496",
+  "art": "klausel",
+  "titel": "LE FILM DU MITARBEITER RESTE À LA FENÊTRE DU FILM, QUI CONTINUE JUSQU'À LA FIN : TOUTES LES FONCTIONS DU MITARBEITER Y COMPRIS L'ONGLET LEISTUNGSNACHWEIS ET LA CHECKLISTE, AUTANT DE VIDÉOS QU'IL FAUT, MÊME QUINZE, CHACUN",
+  "motif": "prozess",
+  "texte": "Le film reste à la fenêtre du film, autant de vidéos qu'il faut, voix douce, musique premium : un ordre de production vidéo. Les fonctions du Mitarbeiter qu'il montre (l'onglet Leistungsnachweis, la Checkliste) ont chacune leur geste dans T1 et T2."
+ },
+ {
+  "id": "klausel:497",
+  "art": "klausel",
+  "titel": "LA SEITENABDECKUNG VA À 100 % DE CE QUI PEUT SE JOUER, SELON LA RECOMMANDATION DE LA COORDINATION ; CE QUI NE PEUT PAS SE FAIRE EST LAISSÉ, NOMMÉ.",
+  "motif": "prozess",
+  "texte": "La Seitenabdeckung va à 100 % de ce qui PEUT se jouer, et ce qui ne peut pas est laissé, NOMMÉ : c'est la règle de conduite de la couverture, pas un geste d'écran. Elle s'applique ici même : les onze fonctions que le registre a laissées de côté portent toutes le motif `ausgeschlossen` avec leur numéro et leur raison."
+ },
+ {
+  "id": "klausel:498",
+  "art": "klausel",
+  "titel": "L ÉCRAN MITARBEITER AU TÉLÉPHONE REDESSINÉ (495) EST VALIDÉ PAR WILFRID : « C est top ».",
+  "motif": "teil-von",
+  "cible": "klausel:495",
+  "texte": "L'écran Mitarbeiter au téléphone redessiné est VALIDÉ par Wilfrid (« C est top »). La validation n'est pas un acte de plus : l'écran lui-même est la clause 495, mesurée par la passe d'expérience de l'acte 3 (téléphone vertical à 375 px)."
+ },
+ {
+  "id": "klausel:499",
+  "art": "klausel",
+  "titel": "LE FILM N EST DANS AUCUNE CHAÎNE : IL N ENTRE PAS DANS L APP, IL EST REMIS À WILFRID ICI EN TÉLÉCHARGEMENT, ET IL SERT À L UNTERWEISUNG DES MITARBEITER PAR WHATSAPP.",
+  "motif": "prozess",
+  "texte": "Le film n'est dans aucune chaîne, il n'entre pas dans l'app et sert à l'Unterweisung par WhatsApp : un ordre de diffusion, hors de l'app."
+ },
+ {
+  "id": "klausel:500",
+  "art": "klausel",
+  "titel": "LA SEITENABDECKUNG NE PEUT PAS ÊTRE À 100 %, PARCE QUE DES RECETTES ONT BESOIN DES SEMIS QUI SONT SUR LE STAGING ; DONC ON NE LA FORCE PAS.",
+  "motif": "prozess",
+  "texte": "La Seitenabdeckung ne peut pas être à 100 % parce que des recettes ont besoin des semis du staging, et on ne la force pas : une règle de conduite de la couverture. Le registre compte 38 fonctions `brauchtStaging`, et le lauf est précisément ce qui leur donne leur sol."
+ },
+ {
+  "id": "klausel:501",
+  "art": "klausel",
+  "titel": "LA CHAÎNE 9 PART TOUT DE SUITE, SANS ATTENDRE LES CAPTURES DU FILM.",
+  "motif": "prozess",
+  "texte": "La chaîne 9 part tout de suite, sans attendre les captures du film : un ordre de chaînes."
+ },
+ {
+  "id": "klausel:502",
+  "art": "klausel",
+  "titel": "AU TÉLÉPHONE, LES PANNEAUX DE LA DISPO DU WOCHENPLAN VONT EN HAUT, AU-DESSUS DU PLAN, PAS EN BAS. PERSONNE NE L'A DEMANDÉ AUTREMENT.",
+  "motif": "teil-von",
+  "cible": "schirm-p5:telefon-hochformat-474",
+  "texte": "Au téléphone, les panneaux de la Dispo du Wochenplan vont EN HAUT, au-dessus du plan. C'est le point que l'écran « telefon-hochformat-474 » du registre P5 mesure, ancre par ancre (la Dispo repliée au-dessus de la grille) : il a son geste, et cette clause en est la règle."
+ },
+ {
+  "id": "klausel:503",
+  "art": "klausel",
+  "titel": "LE FILM DU MITARBEITER REVIENT À LA COORDINATION, QUI LE FAIT FAIRE PAR FABLE 5.1 : LES CAPTURES SONT REFAITES, ULTRA PREMIUM, AU MAXIMUM DE CAPTURES PAR VIDÉO ET PAR THÈME ; LE RÉSULTAT DOIT ÊTRE HYPER PREMIUM.",
+  "motif": "prozess",
+  "texte": "Le film revient à la coordination, captures refaites ultra premium : un ordre de production vidéo."
+ },
+ {
+  "id": "klausel:504",
+  "art": "klausel",
+  "titel": "LE FILM : LES CAPTURES EXISTANTES SERVENT, ON Y AJOUTE CE QU IL FAUT POUR QUE LA VIDÉO SOIT LA PLUS EXPLICATIVE POSSIBLE ; EN URGENCE LES DEUX VIDÉOS (ALLEMAND, TURC) DU PREMIER THÈME ; PUIS LE DEUXIÈME THÈME ; PUIS TOUT",
+  "motif": "prozess",
+  "texte": "Le film : les captures existantes servent, deux vidéos du premier thème en urgence, puis le reste : un ordre de production vidéo."
+ },
+ {
+  "id": "klausel:505",
+  "art": "klausel",
+  "titel": "LE FILM NE SE FAIT PAS PAR UN AGENT FABLE 5.1 : IL SE FAIT ICI, DANS LA FENÊTRE DE COORDINATION, PAR ELLE-MÊME (FABLE 5.1).",
+  "motif": "prozess",
+  "texte": "Le film se fait dans la fenêtre de coordination elle-même : une coordination de fenêtres, levée par la clause 506."
+ },
+ {
+  "id": "klausel:506",
+  "art": "klausel",
+  "titel": "LE FILM SE FAIT PAR UN AGENT FABLE 5.1 PILOTÉ DEPUIS LA FENÊTRE DE COORDINATION, POUR MÉNAGER L USAGE DE WILFRID ; 505 EST LEVÉE.",
+  "motif": "prozess",
+  "texte": "Le film se fait par un agent Fable 5.1 piloté depuis la coordination, et 505 est levée : une coordination d'agents."
+ },
+ {
+  "id": "klausel:508",
+  "art": "klausel",
+  "titel": "À PARTIR DE MAINTENANT, LE FILM NE SE FAIT QU EN ALLEMAND.",
+  "motif": "prozess",
+  "texte": "À partir de maintenant le film ne se fait qu'en allemand : une règle de production vidéo. La LANGUE de l'app, elle, est jouée par l'Einführung Mitarbeiter en trois langues (T6 ⑧)."
+ },
+ {
+  "id": "klausel:509",
+  "art": "klausel",
+  "titel": "LE FILM CONTINUE AVEC UN AGENT OPUS 5, DANS LE MÊME SENS.",
+  "motif": "prozess",
+  "texte": "Le film continue avec un agent Opus 5, dans le même sens : une coordination d'agents."
+ },
+ {
+  "id": "klausel:512",
+  "art": "klausel",
+  "titel": "LES LISTES DE L'APP RENDENT LEURS LIGNES ÉCRASÉES EN UNE COLONNE ILLISIBLE ; IL Y A BEAUCOUP D'ERREURS DE CE GENRE DANS L'APPLICATION, À CORRIGER.",
+  "motif": "banc",
+  "banc": "src/__tests__/flex-zeilen.sweep.test.js (le balayage du conteneur) et src/__tests__/wortlaut-308-die-textspalte-hat-wieder-einen-boden.test.js",
+  "texte": "Les lignes des listes écrasées en une colonne illisible, « beaucoup d'erreurs de ce genre dans l'application ». Un écran en montre un endroit ; le balayage de la cascade hors ligne les montre tous, rangée par rangée, colonne par colonne, et le registre src/diagnose/flex-zeilen.json les garde. Le symptôme visible est repris par la passe d'expérience (aucun texte coupé, aucune colonne sans plancher de lecture)."
+ },
+ {
+  "id": "klausel:515",
+  "art": "klausel",
+  "titel": "SUPPRIMER COMPLÈTEMENT TOUTE LA PLANIFICATION DE LA KW 41 EN PRODUCTION : TOUTES LES BAUSTELLEN ET TOUT CE QUI S'Y RÉFÈRE.",
+  "motif": "prozess",
+  "texte": "Effacer toute la planification de la KW 41 en PRODUCTION, Baustellen comprises : un geste d'écriture en production, hors du lauf, de la même famille que les clauses 432 et 433. La RÈGLE d'effacement en cascade qu'il exerce est jouée par T2 ⑧ (une ligne, puis une Baustelle partout, la confirmation qui nomme ce qui part)."
+ },
+ {
+  "id": "klausel:516",
+  "art": "klausel",
+  "titel": "EN PRODUCTION, SUR LES VRAIES DONNÉES, IL N'Y A TOUJOURS PAS D'ÉCRAN POUR SIGNER : CE QUI MARCHE NE MARCHE QU'EN DÉMO.",
+  "motif": "teil-von",
+  "cible": "klausel:510",
+  "texte": "« En production, sur les vraies données, il n'y a toujours pas d'écran pour signer : ce qui marche ne marche qu'en démo. » C'est le MÊME défaut que la clause 510, redit après un essai : un seul geste le constate, celui du 510, et il se joue sur un LN né du lauf et non d'un semis de démo ([[demo-semee-cache-le-geste-manquant]])."
+ },
+ {
+  "id": "klausel:517",
+  "art": "klausel",
+  "titel": "LA SEITENABDECKUNG CONTINUE, PUIS WILFRID TESTE SUR L ÉCRAN.",
+  "motif": "prozess",
+  "texte": "La Seitenabdeckung continue, puis Wilfrid teste à l'écran : un ordre de travail et une vérification humaine, pas un geste du lauf."
  }
 ]

@@ -13,6 +13,9 @@
 import { klickText } from "../../gemeinsam.mjs";
 import { naviZu } from "./_a9-navi.mjs";
 import { ORAKEL, NAME, MA_IDS, eur, norm, anfang } from "./_vt2609-gemeinsam.mjs";
+// 08.10.2026 — les deux lecteurs du Stundenzettel (poser l homme et le mois,
+// relire Lohnkosten-Gesamt) ont demenage dans `_vt2609-leser.mjs`.
+import { stundenzettelWaehlen, stundenzettelLohnkosten } from "./_vt2609-leser.mjs";
 
 async function versNachweis(page, o) {
   for (let versuch = 0; versuch < 2; versuch++) {
@@ -26,28 +29,6 @@ async function versNachweis(page, o) {
   }
   return false;
 }
-const waehle = (page, name, monat) => page.evaluate((name, monat) => {
-  const s = [...document.querySelectorAll("section.sec")].find((x) => /STUNDENZETTEL/.test((x.querySelector(".sec-t") || {}).innerText || ""));
-  if (!s) return { section: false };
-  const sels = [...s.querySelectorAll(".kf-lt-akt select")];
-  if (sels.length < 2) return { section: true, selects: sels.length };
-  const setter = Object.getOwnPropertyDescriptor(window.HTMLSelectElement.prototype, "value").set;
-  const opt = (sel, v) => [...sel.options].some((o) => o.value === v);
-  const nomOffert = opt(sels[0], name), moisOffert = opt(sels[1], monat);
-  setter.call(sels[0], name); sels[0].dispatchEvent(new Event("change", { bubbles: true }));
-  setter.call(sels[1], monat); sels[1].dispatchEvent(new Event("change", { bubbles: true }));
-  return { section: true, nomOffert, moisOffert, nomPose: sels[0].value, moisPose: sels[1].value };
-}, name, monat);
-const lohnkosten = (page) => page.evaluate(() => {
-  const s = [...document.querySelectorAll("section.sec")].find((x) => /STUNDENZETTEL/.test((x.querySelector(".sec-t") || {}).innerText || ""));
-  if (!s) return null;
-  const panel = [...s.querySelectorAll(".ln-panel")].find((p) => /^Lohnkosten$/.test((p.querySelector(".ln-panel-t") || {}).innerText || ""));
-  if (!panel) return null;
-  const tr = [...panel.querySelectorAll("tbody tr")].find((r) => ((r.querySelector("td") || {}).innerText || "").trim() === "Lohnkosten-Gesamt");
-  const tds = tr ? tr.querySelectorAll("td") : null;
-  return tds ? tds[tds.length - 1].innerText.trim() : null;
-});
-
 export const probe = {
   nom: "vt2609-nachweis-oracle",
   braucht: "sitzung",
@@ -61,12 +42,12 @@ export const probe = {
     o.ok(await versNachweis(page, o), "l'onglet Nachweis (Stundenzettel) s'ouvre");
     for (const id of MA_IDS) {
       for (const monat of ORAKEL.periode.monate) {
-        const w = await waehle(page, NAME[id], monat);
+        const w = await stundenzettelWaehlen(page, NAME[id], monat);
         o.mesure(`wahl_${id}_${monat}`, w);
         o.ok(w.section && w.nomOffert && w.moisOffert && w.nomPose === NAME[id] && w.moisPose === monat,
           `${NAME[id]} · ${monat} : le Stundenzettel se pose sur l'homme et le mois`);
         await o.attendre(1200);
-        const lu = await lohnkosten(page);
+        const lu = await stundenzettelLohnkosten(page);
         const soll = eur(ORAKEL.nachweis.stdUndZulagen[id][monat]);
         o.mesure(`lohnkosten_${id}_${monat}`, lu);
         o.ok(norm(lu) === norm(soll), `${NAME[id]} · ${monat} : Lohnkosten-Gesamt = ${soll} (oracle) — lu ${lu}`);

@@ -1,13 +1,20 @@
 // ============================================================
-//  VT2609 · sonde MANUELLE (11.09.2026) — les deux gestes « frei » du
-//  profil projektmanager (FREIE-GESTEN.md) :
-//    2026-09-25 : Soll des 7 Projekte relu ; premières Abweichungen surveillées.
-//    2026-10-04 : Nachträge eingereicht (Stunden über Soll, zusätzliches
-//                 Fahrzeug, Material über geplant…) → GF.
+//  VT2609 · sonde MANUELLE (11.09.2026) — les gestes « frei » du profil
+//  projektmanager (FREIE-GESTEN.md). Trois sous-faits :
+//    soll     — Soll des 7 Projekte relu ; premières Abweichungen surveillées.
+//    nachtrag — Nachträge eingereicht (Stunden über Soll, zusätzliches
+//               Fahrzeug, Material über geplant…) → GF.
+//    anker    — un geste de couverture, lu par ses ancres.
+//
+//  08.10.2026 (LAUF 3) — L'AIGUILLAGE NE LIT PLUS UNE DATE. Il lisait
+//  `g.tag === "2026-09-25"` ; il lit le SOUS-FAIT que le câblage a nommé
+//  (`g.params.was`, _vt2609-l3-recours.mjs).
 //  Rezept "manuell" (REZEPTE.md §8) : jouée à la main, pas une famille câblée.
 // ============================================================
 import { gestenLesen, gesteErgebnis, uhrSetzen, berlin, texte, warten, schreibungenAbwarten } from "./_vt2609-kampagne.mjs";
 import { naviZu, aufDerMaison } from "./_a9-navi.mjs";
+import { gesteSpielen } from "./_vt2609-l3-anker.mjs";
+import { sousFaitInconnu } from "./_vt2609-l3-recours-verdikt.mjs";
 
 const norm = (t) => String(t || "").replace(/\s+/g, " ").trim();
 
@@ -32,13 +39,13 @@ async function projekteListeLire(page) {
 // jamais recopiées à la main : le Projektmanager les relie par leur A-Nummer,
 // exactement comme un vrai Projektmanager le ferait à l'ouverture du chantier.
 const BAUSTELLEN_MONDE = [
-  { key: "B01", name: "VT2609-B01 Frankfurt", kunde: "DB InfraGO · RB Mitte", anr: "A-VT2609-9001" },
-  { key: "B02", name: "VT2609-B02 Mannheim", kunde: "DB InfraGO · RB Südwest", anr: "A-VT2609-9002" },
-  { key: "B03", name: "VT2609-B03 Karlsruhe", kunde: "AVG Karlsruhe", anr: "A-VT2609-9003" },
-  { key: "B04", name: "VT2609-B04 Saarbrücken", kunde: "Saarbahn GmbH", anr: "A-VT2609-9004" },
-  { key: "B05", name: "VT2609-B05 Darmstadt", kunde: "HEAG mobilo", anr: "A-VT2609-9005" },
-  { key: "B06", name: "VT2609-B06 Nürnberg", kunde: "DB InfraGO · RB Süd", anr: "A-VT2609-9006" },
-  { key: "B07", name: "VT2609-B07 Kaiserslautern", kunde: "DB InfraGO · RB Südwest", anr: "A-VT2609-9007" },
+  { key: "B01", name: "VT2609-B01 Frankfurt", kunde: "DB InfraGO · RB Mitte", anr: "A9001001" },
+  { key: "B02", name: "VT2609-B02 Mannheim", kunde: "DB InfraGO · RB Südwest", anr: "A9001002" },
+  { key: "B03", name: "VT2609-B03 Karlsruhe", kunde: "AVG Karlsruhe", anr: "A9001003" },
+  { key: "B04", name: "VT2609-B04 Saarbrücken", kunde: "Saarbahn GmbH", anr: "A9001004" },
+  { key: "B05", name: "VT2609-B05 Darmstadt", kunde: "HEAG mobilo", anr: "A9001005" },
+  { key: "B06", name: "VT2609-B06 Nürnberg", kunde: "DB InfraGO · RB Süd", anr: "A9001006" },
+  { key: "B07", name: "VT2609-B07 Kaiserslautern", kunde: "DB InfraGO · RB Südwest", anr: "A9001007" },
 ];
 
 async function neuesProjektAnlegen(page, b) {
@@ -322,15 +329,17 @@ async function gesteNachtrag(page, o, g) {
 export const probe = {
   nom: "rz-frei-projektmanager",
   braucht: "sitzung",
-  origine: "VT2609 · gestes frei du profil projektmanager (FREIE-GESTEN.md, 2026-09-25 et 2026-10-04)",
+  origine: "VT2609 · gestes frei du profil projektmanager (FREIE-GESTEN.md ; sous-faits soll, nachtrag, anker)",
   joue: async (page, o) => {
     if (!(await anfangPM(page, o))) return;
     for (const g of gestenLesen()) {
       try {
-        await uhrSetzen(page, berlin(g.tag, "09:00"));
-        if (g.tag === "2026-09-25") await gesteSoll(page, o, g);
-        else if (g.tag === "2026-10-04") await gesteNachtrag(page, o, g);
-        else gesteErgebnis(o, g, "BLOCKED", null, `jour ${g.tag} non couvert par cette sonde manuelle`);
+        const p = g.params || {};
+        await uhrSetzen(page, berlin(g.tag, p.stunde || "09:00"));
+        if (p.was === "soll") await gesteSoll(page, o, g);
+        else if (p.was === "nachtrag") await gesteNachtrag(page, o, g);
+        else if (p.was === "anker") await gesteSpielen(page, o, g, { stunde: p.stunde || "09:00" });
+        else sousFaitInconnu(o, g, "rz-frei-projektmanager");
       } catch (e) {
         gesteErgebnis(o, g, "FAIL", null, String((e && e.message) || e).slice(0, 200));
       }

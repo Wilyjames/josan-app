@@ -14,9 +14,22 @@
 //  §7) est respecté en gardant les deux lecteurs séparés plutôt qu'en
 //  fusionnant deux comptages différents sous un seul chiffre.
 //
-//  ATTENTION : « Nachweis-Paket vorbereiten » déclenche un téléchargement
-//  local (nachweisPaketHerunterladen) — aucune écriture serveur, mais un
-//  fichier tombe dans le dossier de téléchargement du profil Chrome.
+//  ATTENTION — CETTE SONDE N'EST PAS EN LECTURE SEULE, ET C'EST UNE CORRECTION
+//  DU 08.10.2026 (relecture de la phase 0). L'en-tête disait « aucune écriture
+//  serveur » : c'est FAUX. Le clic sur « Nachweis-Paket vorbereiten » appelle
+//  `nachweisPaketVorbereiten` (src/modules/datencenter/), qui appelle
+//  `dokumentkatalogRepository.katalogBeobachten` — et celui-là, dès que la
+//  version du catalogue des exigences diffère de la dernière notée, ÉCRIT :
+//  `sSet(KATALOG_KEY, historie)` plus un `logEreignis`
+//  (« dokumentkatalog_beobachtet », domaine « dateien »). C'est voulu du côté
+//  de l'app — le catalogue est NOTÉ avant d'être jugé, et c'est ce qui rend le
+//  manifeste relisible plus tard — mais une sonde doit dire ce qu'elle laisse
+//  derrière elle. Deux conséquences pour qui l'ordonne :
+//    · ne la jouer que sur le staging, jamais en production ;
+//    · ne pas la compter parmi les lectures : sur un monde dont le catalogue
+//      vient de changer, elle ajoute une ligne d'historique et un événement.
+//  Et, en plus, un fichier tombe dans le dossier de téléchargement du profil
+//  Chrome (`nachweisPaketHerunterladen`).
 // ============================================================
 import { naviZu } from "./_a9-navi.mjs";
 import { anfang } from "./_vt2609-gemeinsam.mjs";
