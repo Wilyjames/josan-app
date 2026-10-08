@@ -128,7 +128,10 @@ Deno.serve(async (req) => {
     }
 
     const an = clean(b?.an);
-    const titel = clean(b?.titel).slice(0, 200);
+    // 08.10.2026, lot 522 : la cloche de la maison admet un avis qui n a
+    // qu un texte ; le refuser ici en 400 perdait un avis legitime. Le titre
+    // manquant se prend au texte, comme le client le fait desormais.
+    const titel = (clean(b?.titel) || clean(b?.text)).slice(0, 200);
     if (!an || !titel) return json({ error: "an/titel fehlen" }, 400);
 
     // LA DIFFUSION A TOUS LES SALARIES RESTE A LA DISPOSITION — et le controle

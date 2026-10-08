@@ -210,16 +210,30 @@ const _projekteRepositoryRoh = {
     return neu;
   },
 
+  // 08.10.2026, lot 522 (LAUF 3, jour zéro) : « Zeitraum von » puis « bis »,
+  // deux blurs rapprochés, et la seconde date effaçait la première. L'écran
+  // composait `{ ...projekt.zeitraum, bis }` sur le projet de SON DERNIER
+  // RENDU : quand le second blur part avant que la première écriture soit
+  // relue, ce rendu ne porte pas encore `von`, et la file sérielle écrivait
+  // fidèlement un objet périmé. La file ne sauve rien si ce qu'on lui confie
+  // est déjà faux.
+  //
+  // `patch` peut donc être une FONCTION de l'état courant : elle est appelée
+  // DANS la file, sur le projet relu au magasin juste avant l'écriture. Tout
+  // champ composé (objet ou liste qu'on complète) passe par cette forme ; un
+  // objet simple reste admis pour un champ entier qui ne dépend de rien.
   async aendern(id, patch, akteur) {
+    let teil = null;
     await sSeriell(PROJEKTE_KEY, async () => {
       const alle = await sGet(PROJEKTE_KEY, []);
       const i = alle.findIndex((p) => p.id === id);
       if (i < 0) throw new Error("Projekt nicht gefunden");
-      alle[i] = { ...alle[i], ...patch, geaendert: new Date().toISOString() };
+      teil = typeof patch === "function" ? (patch(alle[i]) || {}) : (patch || {});
+      alle[i] = { ...alle[i], ...teil, geaendert: new Date().toISOString() };
       await sSet(PROJEKTE_KEY, alle);
     });
     await logEreignis({ domaene: "projekte", aktion: "projekt_geaendert", akteur,
-      ref: { projektId: id, felder: Object.keys(patch || {}) } });
+      ref: { projektId: id, felder: Object.keys(teil || {}) } });
     invalidiere();
   },
 
