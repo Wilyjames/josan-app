@@ -10464,7 +10464,15 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
                         title={detail}>⛽ {tt("Unterkunft prüfen")}</span>
                       {sig.kurz&&<span className="wp-uk-grund" data-anker="wochenplan.unterkunft-pruefen.grund"
                         title={detail}>{sig.kurz}</span>}</span>;})()}</td>
-                <td className="c k2-auto"><input type="checkbox" checked={isX(pd.auto)} disabled={nurLesen&&!kannAuto} onChange={e=>setP(bi,pi,d,"auto",e.target.checked?"X":"")}/>{(()=>{
+                {/* LA CIBLE D UNE CASE, C EST SON ETIQUETTE (08.10.2026). Cette case
+                    vivait NUE dans son TD : la feuille donne 44 px a
+                    `label:has(> input[type=checkbox])`, et une case sans etiquette
+                    n en profite pas — elle restait a 24 px, cinq fois dans un
+                    Kasten de cinq Mitarbeiter. L etiquette porte son nom, parce que
+                    l en-tete de la colonne n est qu un pictogramme. Le jeton de
+                    Fahrgemeinschaft reste DEHORS : c est une information qui se lit,
+                    pas une surface qui coche. */}
+                <td className="c k2-auto"><label aria-label={tt("Auto")}><input type="checkbox" checked={isX(pd.auto)} disabled={nurLesen&&!kannAuto} onChange={e=>setP(bi,pi,d,"auto",e.target.checked?"X":"")}/></label>{(()=>{
                   // Konzept FG §20 : Fahrer / Mitfahrer / Problem, à côté du Auto-Häkchen.
                   const c=fgChipVon(nmw,dd);
                   return c?<span className="wchip fg" title={c.titel} style={{background:c.farbe,color:"#fff",marginLeft:2}}>🚗{c.txt}</span>:null;})()}</td>
@@ -15312,9 +15320,11 @@ function ZuschlagConfig({sd,setStammdaten}){
             « zuschlag-regel geaendert » — la clé souligné existait déjà côté
             `journal(…)`. Un acte, une clé ; le balayage lit `spur`/`pauseSpur`. */}
         <tbody>{Z.regeln.map((r,i)=>(<tr key={r.id||i}>
-          <td><input type="checkbox" checked={!!r.aktiv} onChange={e=>{
+          {/* Meme defaut, meme remede (08.10.2026) : la case etait nue dans son
+              TD, donc 24 px. L etiquette reprend le mot de l en-tete. */}
+          <td><label aria-label={tt("Aktiv")}><input type="checkbox" checked={!!r.aktiv} onChange={e=>{
             journal("zuschlag_regel_geaendert",{regel:r.name||"—",feld:"aktiv"},r.aktiv?"an":"aus",e.target.checked?"an":"aus");
-            upd(i,"aktiv",e.target.checked);}}/></td>
+            upd(i,"aktiv",e.target.checked);}}/></label></td>
           <td><input className="inp cell" value={r.name} {...spur(`zr|${r.id||i}|name`,"zuschlag_regel_geaendert",{regel:r.name||"—",feld:"name"})} onChange={e=>upd(i,"name",e.target.value)}/></td>
           <td className="r"><input className="inp cell lohn" type="number" value={r.proz} {...spur(`zr|${r.id||i}|proz`,"zuschlag_regel_geaendert",{regel:r.name||"—",feld:"prozent"})} onChange={e=>upd(i,"proz",e.target.value===""?"":+e.target.value)}/></td>
           <td><JosanWahl className="inp cell" value={r.typ} onChange={e=>{
@@ -17334,7 +17344,11 @@ function KontoView({account,drole,data,toast,demoOn,dispoProfiles,setDispoProfil
         <div className="kf-item-h"><b className="kf-item-t">🎭 {tt("Rollen / Profile")} — {rollenEdit.email}</b></div>
         <div className="hint">{tt("Wähle alle Profile dieses Kontos. Das erste ist die Standardrolle; bei mehreren erscheint nach dem Login eine Profil-Auswahl.")}</div>
         <div style={{display:"flex",flexWrap:"wrap",gap:8,margin:"10px 0"}}>
-          {ALLE_DROLES.map(d=>(<label key={d} style={{display:"inline-flex",alignItems:"center",gap:6,padding:"7px 11px",minHeight:40,boxSizing:"border-box",
+          {/* 08.10.2026 : 40 px ECRITS DANS L ATTRIBUT battaient les 44 px de la
+              feuille, parce qu un style en ligne gagne toujours. La seule facon
+              de respecter le plancher du doigt ici est de l ecrire au meme
+              endroit que ce qui le violait. */}
+          {ALLE_DROLES.map(d=>(<label key={d} style={{display:"inline-flex",alignItems:"center",gap:6,padding:"7px 11px",minHeight:44,boxSizing:"border-box",
             border:"1.5px solid "+(rollenSel.includes(d)?C.prim:C.line),borderRadius:11,cursor:"pointer",
             background:rollenSel.includes(d)?C.primPale:"transparent",fontSize:"var(--fs-md)",fontWeight:700}}>
             <input type="checkbox" checked={rollenSel.includes(d)} onChange={()=>toggleRolle(d)}/>
