@@ -13,6 +13,11 @@
 //    kasten-<bi>                 le Kasten d'une Baustelle dans le Wochenplan
 //    akte-kw<s>-<année>-<bi>     l'Akte de la Baustelle (porte de la phase C)
 //    dossier-<empreinte>         le dossier d'une décision de la file
+//    dc-<regard>                 un regard du Datencenter (Wortlaut 455, lot D) :
+//                                dc-dossiers, dc-situationen ; le regard des
+//                                documents est celui de l'écran nu
+//    dc-dok-<empreinte>          la fiche d'une pièce du Datencenter, par
+//                                l'EMPREINTE de l'identifiant de sa ligne
 //    person-<empreinte>          la Personalakte d'un Mitarbeiter (lot N3), par
 //                                l'EMPREINTE de son id : mesuré au navigateur,
 //                                un id peut être le nom lui-même
@@ -89,8 +94,19 @@ export function objektSegment(objekt) {
     const id = String(objekt.id || "").trim();
     return id ? `person-${empreinte(id)}` : "";
   }
+  if (objekt.art === "datencenter") {
+    // La fiche d'abord : elle s'ouvre par-dessus n'importe quel regard, et
+    // c'est elle qu'un lien copié doit rouvrir.
+    const dok = String(objekt.dok || "").trim();
+    if (dok) return `dc-dok-${empreinte(dok)}`;
+    return DC_BLICKE_IM_PFAD.includes(objekt.blick) ? `dc-${objekt.blick}` : "";
+  }
   return "";
 }
+
+/** Les regards du Datencenter qui s'écrivent dans le chemin. Celui des
+ *  documents est l'écran nu (`/datencenter`) : il n'a pas de segment. */
+export const DC_BLICKE_IM_PFAD = Object.freeze(["dossiers", "situationen"]);
 
 /** Lit un segment de chose ; `null` quand ce n'en est pas un. */
 export function objektLesen(segment) {
@@ -103,6 +119,10 @@ export function objektLesen(segment) {
   if (m) return { art: "dossier", empreinte: m[1] };
   m = /^person-([0-9a-z]{1,8})$/.exec(s);
   if (m) return { art: "person", empreinte: m[1] };
+  m = /^dc-dok-([0-9a-z]{1,8})$/.exec(s);
+  if (m) return { art: "datencenter", blick: "dokumente", empreinte: m[1] };
+  m = /^dc-(dossiers|situationen)$/.exec(s);
+  if (m) return { art: "datencenter", blick: m[1] };
   return null;
 }
 
@@ -149,7 +169,8 @@ export function adresseNormal(a) {
   if (!a || !SICHT_RE.test(String(a.view || ""))) return "/";
   const o = a.objekt;
   const seg = !o ? "" : o.art === "dossier" ? `dossier-${o.empreinte}`
-    : o.art === "person" ? `person-${o.empreinte}` : objektSegment(o);
+    : o.art === "person" ? `person-${o.empreinte}`
+    : o.art === "datencenter" && o.empreinte ? `dc-dok-${o.empreinte}` : objektSegment(o);
   return "/" + [a.view, a.kw, seg].filter(Boolean).join("/");
 }
 

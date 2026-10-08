@@ -19518,4 +19518,73 @@ div.amp-warn{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}
 .dg-err-zahl{margin:0 0 var(--sp-2);color:var(--tx-muted)}
 /* ---- fin WORTLAUT 442 et 443 ---- */
 
+/* ============================================================
+   WORTLAUT 455, LOT D . 08.10.2026 - LES TROIS REGARDS DU DATENCENTER,
+   LA FILE DES ZEIGER A CONFIRMER, LA RECHERCHE DANS LE TEXTE, LA FICHE.
+   Concept Datencenter 2026-09-30, paragraphes 7, 8, 10 et 11. Onglets
+   sobres (un filet sous le regard ouvert, aucun aplat), files bornees en
+   hauteur d ecran et defilant a l interieur (clauses 442 et 457, meme
+   recette que le bloc WORTLAUT 442), 44 px au doigt sur telephone.
+   Jetons seulement, aucune couleur en dur, aucun !important.
+   ============================================================ */
+.dc-blicke{display:flex;gap:var(--sp-1);margin:var(--sp-2) 0 var(--sp-3);border-bottom:1px solid var(--linie);
+ overflow-x:auto;scrollbar-width:none}
+.dc-blick-tab{flex:0 0 auto;display:inline-flex;align-items:center;gap:var(--sp-1);padding:var(--sp-2) var(--sp-3);
+ background:none;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;color:var(--tx-muted);
+ font:inherit;font-weight:var(--fw-text);cursor:pointer;transition:color var(--tr),border-color var(--tr)}
+.dc-blick-tab:hover{color:var(--tinte)}
+.dc-blick-tab.an{color:var(--tinte);border-bottom-color:var(--akzent);font-weight:var(--fw-stark)}
+.dc-blick-tab:focus-visible{outline:2px solid var(--fokus);outline-offset:2px}
+.dc-zahl{display:inline-block;min-width:1.6em;padding:0 var(--sp-1);border:1px solid var(--linie);border-radius:var(--r-voll);
+ color:var(--tx-muted);font-size:var(--t-mikro);font-variant-numeric:tabular-nums;text-align:center}
+.dc-blick{display:flex;flex-direction:column;gap:var(--sp-3)}
+.dc-teil{border:1px solid var(--linie);border-radius:var(--r-m);background:var(--flaeche);padding:var(--sp-2) var(--sp-3)}
+.dc-teil-h{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap;padding:var(--sp-1) 0 var(--sp-2)}
+.dc-teil-h b{color:var(--tinte);font-weight:var(--fw-stark)}
+.dc-quellen{border-left:2px solid var(--st-warn);padding-left:var(--sp-2)}
+.dc-liste,.dc-unterliste{list-style:none;margin:0;padding:0}
+.dc-zeile{padding:var(--sp-2) 0;border-top:1px solid var(--linie-weich)}
+.dc-zeile:first-child{border-top:0}
+.dc-zeile-eng{padding:var(--sp-1) 0}
+.dc-zeile-kopf{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}
+.dc-name{flex:1 1 12em;min-width:0;color:var(--tinte);overflow-wrap:break-word}
+.dc-indizien{list-style:none;margin:var(--sp-1) 0 0;padding:0 0 0 var(--sp-2);border-left:1px solid var(--linie)}
+.dc-akt{display:flex;gap:var(--sp-2);flex-wrap:wrap;margin-top:var(--sp-2)}
+.dc-dossier{border:1px solid var(--linie);border-radius:var(--r-m);background:var(--flaeche);margin-bottom:var(--sp-2)}
+.dc-dossier-kopf{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap;padding:var(--sp-2) var(--sp-3);
+ cursor:pointer;list-style:none}
+.dc-dossier-kopf::-webkit-details-marker{display:none}
+.dc-dossier[open]>.dc-dossier-kopf{border-bottom:1px solid var(--linie-weich)}
+.dc-art{color:var(--tx-muted);font-size:var(--t-mikro);letter-spacing:.08em;text-transform:uppercase;min-width:5.5em}
+.dc-dossier>.dc-unterliste,.dc-dossier>.dc-luecken,.dc-dossier>.dc-leer-zeile{padding:var(--sp-1) var(--sp-3)}
+.dc-luecken{list-style:none;margin:0;border-left:2px solid var(--st-gefahr)}
+.dc-leer-zeile{color:var(--tx-muted)}
+.dc-fiche{display:flex;flex-direction:column;gap:var(--sp-2);margin-top:var(--sp-3)}
+.dc-fiche-teil{border-top:1px solid var(--linie-weich);padding-top:var(--sp-2)}
+.dc-fiche-h{display:flex;align-items:center;gap:var(--sp-2);color:var(--tinte);font-weight:var(--fw-stark);margin-bottom:var(--sp-1)}
+.dc-umfang{color:var(--tx-muted)}
+.dc-suchstand{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap;margin:0 0 var(--sp-2);color:var(--tx-muted)}
+.dc-gruende{color:var(--tx-muted)}
+/* Les files bornees : en-tete hors du defilement, voile de fin de liste. */
+.dc-liste,.dc-dossiers,.dc-unterliste{overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable;
+ scrollbar-width:thin;scrollbar-color:var(--linie-stark) transparent;padding-bottom:var(--sp-5);
+ -webkit-mask-image:var(--voile-fin);mask-image:var(--voile-fin)}
+@media (min-width:621px){
+ .dc-liste{max-height:min(52vh,520px)}
+ .dc-dossiers{max-height:min(64vh,640px)}
+ .dc-unterliste{max-height:min(40vh,400px)}
+}
+@media (max-width:620px){
+ .dc-liste{max-height:min(64vh,560px)}
+ .dc-dossiers{max-height:min(70vh,620px)}
+ .dc-unterliste{max-height:min(56vh,480px)}
+ .dc-tap{min-height:var(--tap);min-width:var(--tap)}
+ .dc-blick-tab{min-height:var(--tap)}
+ .dc-akt>button{flex:1 1 auto}
+}
+@media print{
+ .dc-liste,.dc-dossiers,.dc-unterliste{max-height:none;overflow:visible;padding-bottom:0;-webkit-mask-image:none;mask-image:none}
+}
+/* ---- fin WORTLAUT 455 LOT D ---- */
+
 `;

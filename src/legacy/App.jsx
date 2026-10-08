@@ -3934,6 +3934,7 @@ function Dispo(props){
   },[menuOpen]);
   const[planZiel,setPlanZiel]=useState(null); // deep-link cloche → ouvrir un Kasten « en grand » (Wortlaut 18.07)
   const[personZiel,setPersonZiel]=useState(null); // clause 407, N3 : la Personalakte d'un homme ({id,t})
+  const[dcZiel,setDcZiel]=useState(null); // Wortlaut 455, lot D : le regard et la fiche du Datencenter ({blick,empreinte,t})
   // Test final 10.08 · S-082 : deep-link cloche → LE Leistungsnachweis, pas la liste.
   const[lnZiel,setLnZiel]=useState(null);
   // 04.09.2026 (20 h 05) — deep-link cloche → LE fil de chantier visé, pas la
@@ -4531,6 +4532,7 @@ function Dispo(props){
     if(pc&&pc.schirm==="akte"&&pc.baustelleKey){const o=akteObjekt(data.weeks,pc.baustelleKey);if(o)return o;}
     if(view==="plan"&&ortDerSchirme.kasten!=null)return{art:"kasten",bi:ortDerSchirme.kasten};
     if(view==="bestaetigungen"&&ortDerSchirme.person)return{art:"person",id:ortDerSchirme.person};
+    if(view==="datencenter"&&ortDerSchirme.datencenter)return{art:"datencenter",...ortDerSchirme.datencenter};
     return null;})();
   const ortPfad=adresseBauen({view,montag:data.weeks[wi]&&data.weeks[wi].monday,objekt:ortObjekt});
   const ortPfadRef=useRef(ortPfad);
@@ -4549,7 +4551,8 @@ function Dispo(props){
     const pc=phaseCStand();
     if(pc&&pc.schirm==="akte"&&ausser!=="akte")phaseCSchliessen();
     if(ortDerSchirme.kasten!=null&&ausser!=="kasten")setPlanZiel({zu:true,t:Date.now()});
-    if(ortDerSchirme.person&&ausser!=="person")setPersonZiel({id:"",t:Date.now()});};
+    if(ortDerSchirme.person&&ausser!=="person")setPersonZiel({id:"",t:Date.now()});
+    if(ortDerSchirme.datencenter&&ausser!=="datencenter")setDcZiel({blick:"dokumente",empreinte:null,t:Date.now()});};
   const ortAnwenden=(a)=>{
     if(!a)return;
     const zielPfad=adresseNormal(a);
@@ -4579,7 +4582,10 @@ function Dispo(props){
     else if(o.art==="person"){
       // Par l'empreinte de l'id, jamais par l'id : un id peut être le nom.
       const id=idZurEmpreinte((data.stammdaten.mitarbeiter||[]).map(m=>m&&m.id),o.empreinte);
-      if(id)setPersonZiel({id,t:Date.now()});else nichtMehr();}};
+      if(id)setPersonZiel({id,t:Date.now()});else nichtMehr();}
+    // Wortlaut 455, lot D : le regard, et la fiche par l'EMPREINTE de sa
+    // ligne ; l'écran la retrouve parmi ses pièces, ou dit « nicht mehr ».
+    else if(o.art==="datencenter"){setDcZiel({blick:o.blick,empreinte:o.empreinte||null,t:Date.now()});}};
   // Le dossier se retrouve par son empreinte parmi les décisions du profil ;
   // tant que la file n'est pas lue, il attend (effet ci-dessous).
   const ortDossierAufloesen=()=>{const e=ortDossierWartet.current;if(!e||!menueWelt)return;
@@ -4624,6 +4630,7 @@ function Dispo(props){
     if(o.art==="akte"){const k=akteSchluessel(data.weeks,o);const i=k?data.weeks.findIndex(w=>w.tag===k.split("|")[0]):-1;
       const t=i>=0?blockTitel(data.weeks[i],o.bi):"";return{art:"akte",text:t?tt("Akte")+" · "+t:tt("Akte")};}
     if(o.art==="person"){const m=(data.stammdaten.mitarbeiter||[]).find(x=>x&&String(x.id)===o.id);return{art:"person",text:m?m.name:""};}
+    if(o.art==="datencenter")return{art:"datencenter",text:o.dok?tt("Dokument"):o.blick==="situationen"?tt("Zu klären"):tt("Dossiers")};
     return null;})();
   const navFaden=fadenBauen({navg:NAVG,view,
     woche:WOCHEN_SICHTEN.includes(view)&&data.weeks[wi]?kwText(data.weeks[wi].monday,tt("KW")):"",
@@ -5512,7 +5519,7 @@ function Dispo(props){
           klassisch={<LNView {...props} week={week} drole={drole} nurLesen onDossier={oeffneZiel}/>}/>}
         {/* Wortlaut 24.07 (15) : DATENCENTER — tous les documents de l'app en un
             seul endroit, classés AUTOMATIQUEMENT par catégorie, tri modifiable. */}
-        {view==="datencenter"&&<DatencenterView data={data} toast={props.toast} drole={drole}/>}
+        {view==="datencenter"&&<DatencenterView data={data} toast={props.toast} drole={drole} ziel={dcZiel}/>}
         {view==="speicher"&&<SpeicherView {...props}/>}
         {/* P6 : Baustellen-Postfach — dossier complet du chantier (LN, RE, Tankbelege,
             conso carburant, matériel, photos, Ereignisse, communication) en LECTURE. */}
