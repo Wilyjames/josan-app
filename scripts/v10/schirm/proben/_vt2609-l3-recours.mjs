@@ -154,6 +154,32 @@ export function schichtenDesTages(tag, maId = null) {
 }
 
 /** ------------------------------------------------------------------
+ *  L'HOMME D'UN CODE, LU DANS LE SOL.
+ *
+ *  Les phrases du cahier nomment les hommes par leur CODE (« Dokument M06 à
+ *  J-7 », « Austritt M15 »), et les écrans de l'app les nomment par leur NOM
+ *  — depuis la décision 456, le staging ne porte plus le code dans le nom. Le
+ *  pont entre les deux est le sol, et lui seul : une recette qui écrirait
+ *  « Andrei Popescu » à côté de « M06 » tiendrait le même fait à deux endroits
+ *  ([[un-plafond-vit-a-deux-endroits]]).
+ *
+ *  `codesAusText` lit les codes DANS la phrase du geste : le cahier est le
+ *  producteur de ce que le geste visé. Une phrase qui n'en nomme aucun rend une
+ *  liste vide, et l'appelant refuse — il n'en devine pas un.
+ *  ------------------------------------------------------------------ */
+export const MITARBEITER = SOL.mitarbeiter || [];
+/** L'homme d'un code (« M06 »), ou `{ ok:false }` quand le sol n'en nomme pas
+ *  exactement un. La règle « deux objets ne se tranchent pas » s'applique ici
+ *  comme ailleurs : deux fiches au même code sont une ambiguïté, pas un choix. */
+export function maVonCode(code) {
+  const c = String(code || "").toUpperCase();
+  const l = MITARBEITER.filter((m) => String(m.code || m.testRolle || m.nr || "").toUpperCase() === c);
+  return eindeutig(l, `Mitarbeiter « ${c} » du sol`, (m) => `${m.id} ${m.name}`);
+}
+/** Les codes de Mitarbeiter qu'une phrase du cahier nomme, dans son ordre. */
+export const codesAusText = (text) => [...new Set((String(text || "").match(/\bM\d\d\b/g) || []))];
+
+/** ------------------------------------------------------------------
  *  DEUX OBJETS QUI RÉPONDENT NE SE TRANCHENT PAS.
  *
  *  Un sous-fait qui AGIT (poser un refus, storner une Rechnung, fermer un
@@ -224,7 +250,7 @@ export const SOUS_FAITS = {
     { was: "d0", re: /^Diagnose D0 \(baseline\)/, stunde: "07:00", corps: true },
     { was: "diagnose", re: /^Diagnose\s*:/, stunde: "07:00", corps: true },
     { was: "cas", re: /^CAS\s*:\s*deux navigateurs/, stunde: "07:00", corps: true },
-    { was: "monat-wieder-oeffnen", re: /est ROUVERT avec motif par le Master/, stunde: "07:00", corps: false },
+    { was: "monat-wieder-oeffnen", re: /est ROUVERT avec motif par le Master/, stunde: "07:00", corps: true },
     { was: "gate-sweep", re: /^Gate Sweep des/, stunde: "07:00", corps: true },
   ],
   "rz-frei-gf": [
@@ -248,10 +274,13 @@ export const SOUS_FAITS = {
   ],
   "rz-frei-verwaltung": [
     { was: "dossiers", re: /^Dossiers des quinze relus/, stunde: "09:00", corps: true },
-    { was: "dokument-anfordern", re: /^Dokument M\d\d à J-\d+/, stunde: "09:00", corps: false },
-    { was: "dokument-abgelaufen", re: /^Dokument M\d\d EXPIRÉ/, stunde: "09:00", corps: false },
+    // 08.10.2026 (soir) — LES TROIS CORPS SONT ÉCRITS. Ils étaient nommés sans
+    // corps depuis le matin ; `corps: true` dit maintenant la vérité, et le
+    // pupitre ne les compte plus comme des faits qui attendent leur main.
+    { was: "dokument-anfordern", re: /^Dokument M\d\d à J-\d+/, stunde: "09:00", corps: true },
+    { was: "dokument-abgelaufen", re: /^Dokument M\d\d EXPIRÉ/, stunde: "09:00", corps: true },
     { was: "au", re: /^AU J\+\d+ de M\d\d/, stunde: "09:00", corps: true },
-    { was: "austritt", re: /^Austritt M\d\d/, stunde: "09:00", corps: false },
+    { was: "austritt", re: /^Austritt M\d\d/, stunde: "09:00", corps: true },
     { was: "psa", re: /^Bestellung PSA livrée/, stunde: "09:00", corps: true },
     { was: "radar", re: /^Palier J\+\d+ de M\d\d/, stunde: "09:00", corps: true },
   ],

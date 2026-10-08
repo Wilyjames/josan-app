@@ -29,7 +29,7 @@ import {
   SOL, DREHBUCH, TAGE, PERIODE, MONATE, SOUS_FAITS, SOUS_FAIT_ANKER,
   rangVon, tagDesRangs, abschnittVon, phaseVon, wocheVon, monatLabel, monatMuster,
   tagLabels, tagKurz, schichtenDesTages, eindeutig, sousFaitVon, kontextVon, recoursParams,
-  RECHNUNGEN, rechnungFuerBaustelle, rechnungVonNummer,
+  RECHNUNGEN, rechnungFuerBaustelle, rechnungVonNummer, maVonCode, codesAusText,
 } from "../_vt2609-l3-recours.mjs";
 import { gestenDesTages, FREI_REZEPTE } from "../../../kampagne/spielen.mjs";
 
@@ -468,20 +468,171 @@ describe("LAUF 3 · un recours appelé sur un jour du lauf 3 vise l'objet du lau
     expect(ecarts, `sous-fait(s) posé(s) hors de la table :\n${ecarts.join("\n")}`).toEqual([]);
   });
 
-  it("témoin positif — les sous-faits NOMMÉS SANS CORPS sont comptés, pas cachés", () => {
+  it("témoin positif — PLUS AUCUN sous-fait n'est nommé sans corps, et les quatre derniers ont le leur", () => {
     const sansCorps = gestesDeRecours()
       .filter((g) => g.pas[0].params.corps === false)
       .map((g) => `${g.pas[0].rezept}/${g.pas[0].params.was}`)
       .sort();
-    // Quatre phrases du Drehbuch v3 n'ont pas encore de main à l'écran. Elles
-    // rendent un refus qui les NOMME (sansCorps, _vt2609-l3-recours-verdikt.mjs),
-    // jamais « jour non couvert ». Le pupitre les voit, et ce banc les tient.
-    expect(sansCorps).toEqual([
-      "rz-frei-master/monat-wieder-oeffnen",
-      "rz-frei-verwaltung/austritt",
-      "rz-frei-verwaltung/dokument-abgelaufen",
-      "rz-frei-verwaltung/dokument-anfordern",
-    ]);
+    // 08.10.2026 (soir) — LES QUATRE DERNIERS CORPS SONT ÉCRITS. Ce banc
+    // attendait exactement ces quatre noms ce matin, et c'était juste : ils
+    // rendaient un refus qui les NOMMAIT, jamais « jour non couvert ». Il
+    // attend maintenant la liste VIDE, et nomme à part les quatre qui l'ont
+    // quittée — un banc qui garde un chiffre périmé passerait au vert sur un
+    // corps effacé ([[un-banc-qui-garde-un-chiffre-perime]]).
+    expect(sansCorps).toEqual([]);
+    // ET LES QUATRE SONT TOUJOURS ATTEINTS. Sans ce témoin, retirer leurs
+    // motifs de la table rendrait la liste vide pour une autre raison.
+    const parSousFait = {};
+    for (const g of gestesDeRecours()) {
+      const p = g.pas[0];
+      parSousFait[`${p.rezept}/${p.params.was}`] = (parSousFait[`${p.rezept}/${p.params.was}`] || 0) + 1;
+    }
+    for (const clef of ["rz-frei-master/monat-wieder-oeffnen", "rz-frei-verwaltung/dokument-anfordern",
+      "rz-frei-verwaltung/dokument-abgelaufen", "rz-frei-verwaltung/austritt"]) {
+      expect(parSousFait[clef], `${clef} : le cahier ne lui conduit plus de geste`).toBe(1);
+      const [rezept, was] = clef.split("/");
+      const s = (SOUS_FAITS[rezept] || []).find((x) => x.was === was);
+      expect(s, clef).toBeTruthy();
+      expect(s.corps, `${clef} : sa table doit dire que son corps est écrit`).not.toBe(false);
+    }
+  });
+});
+
+// ============================================================
+//  08.10.2026 (LAUF 3, soir) — LES QUATRE CORPS ÉCRITS CE SOIR.
+//
+//  Ils ne se jouent qu'à l'écran, dans un navigateur, et ce banc n'en ouvre
+//  aucun. Ce qu'il tient est donc ce qui se tient SANS navigateur, et c'est
+//  précisément là que les défauts de ces corps se cachent : un homme nommé par
+//  un code que le sol ne porte pas, un jour dérivé d'une phrase, une ancre
+//  inventée, un libellé pris pour une ancre.
+// ============================================================
+describe("LAUF 3 · les quatre corps du 08.10 au soir", () => {
+  const QUATRE = [
+    { rezept: "rz-frei-master", was: "monat-wieder-oeffnen", fonction: "gesteMonatWiederOeffnen" },
+    { rezept: "rz-frei-verwaltung", was: "dokument-anfordern", fonction: "gesteDokumentAnfordern" },
+    { rezept: "rz-frei-verwaltung", was: "dokument-abgelaufen", fonction: "gesteDokumentAbgelaufen" },
+    { rezept: "rz-frei-verwaltung", was: "austritt", fonction: "gesteAustritt" },
+  ];
+
+  it("témoin positif — chaque sous-fait a sa fonction, et l'aiguillage y mène", () => {
+    for (const q of QUATRE) {
+      const src = sourceDe(q.rezept) || "";
+      expect(src, `${q.rezept} : ${q.fonction} absente`).toContain(`async function ${q.fonction}(`);
+      // L'AIGUILLAGE Y MÈNE VRAIMENT. Une fonction écrite que rien n'appelle
+      // est un corps qui n'existe pas ([[declencheur-manquant]]) — et c'est
+      // exactement ce qu'un `sansCorps` oublié laisserait croire le contraire.
+      const apres = src.slice(src.indexOf("joue: async"));
+      expect(apres, `${q.rezept} : rien n'appelle ${q.fonction} dans l'aiguillage`).toContain(q.fonction);
+      // Et `sansCorps` ne nomme plus ce sous-fait nulle part.
+      for (const { n, texte } of lignesDeCode(src)) {
+        if (!/sansCorps\s*\(/.test(texte)) continue;
+        expect(texte.includes(q.was), `${q.rezept}:${n} — sansCorps nomme encore « ${q.was} » alors que son corps est écrit`).toBe(false);
+      }
+    }
+  });
+
+  it("témoin positif — l'homme d'un sous-fait se résout à UN SEUL, et par la part de phrase du sous-fait", () => {
+    // LE DÉFAUT MESURÉ AU JEU À SEC : « Dokument M06 à J-7 … ; l'AU de M10 … »
+    // nomme DEUX hommes, qui appartiennent à deux faits. Lire les codes dans la
+    // phrase ENTIÈRE rendait `choix_ambigu` sur un geste parfaitement clair.
+    // La part que le MOTIF du sous-fait a mordue est la bonne source.
+    for (const g of gestesDeRecours()) {
+      const p = g.pas[0];
+      if (!["dokument-anfordern", "dokument-abgelaufen", "austritt"].includes(p.params.was)) continue;
+      const s = (SOUS_FAITS[p.rezept] || []).find((x) => x.was === p.params.was);
+      const m = s.re.exec(String(g.text));
+      expect(m, `${p.params.was} : son propre motif ne reconnaît plus sa phrase`).toBeTruthy();
+      const codes = [...new Set(m[0].match(/\bM\d\d\b/g) || [])];
+      expect(codes.length, `${p.params.was} : la part « ${m[0]} » nomme ${codes.length} homme(s)`).toBe(1);
+      // Et le sol a sa fiche : le code vient de la phrase, le nom du sol.
+      const fiche = maVonCode(codes[0]);
+      expect(fiche.ok, `${p.params.was} : ${fiche.grund || ""}`).toBe(true);
+      expect(fiche.wahl.name, `${p.params.was} : la fiche du sol n'a pas de nom`).toBeTruthy();
+      // TÉMOIN NÉGATIF, sur la phrase ENTIÈRE du même geste : au moins l'un
+      // des trois en nomme deux, et c'est bien le défaut que l'on a corrigé.
+      if (p.params.was === "dokument-anfordern") {
+        expect([...new Set(String(g.text).match(/\bM\d\d\b/g) || [])].length,
+          "la phrase entière de « dokument-anfordern » doit bien nommer deux hommes — sinon ce banc ne prouve rien").toBeGreaterThan(1);
+      }
+    }
+  });
+
+  it("témoin positif et négatif — un code que le sol ne porte pas est refusé, pas deviné", () => {
+    expect(maVonCode("M06").ok).toBe(true);
+    expect(maVonCode("m06").ok, "la casse ne doit pas décider").toBe(true);
+    for (const faux of ["M99", "M0", "", null, "Jonas Weber"]) {
+      const r = maVonCode(faux);
+      expect(r.ok, `« ${faux} » ne doit pas se résoudre`).toBe(false);
+      expect(r.grund, `« ${faux} » : un refus sans motif`).toBeTruthy();
+    }
+  });
+
+  it("témoin positif — le jour d'échéance se dérive de la phrase ET des mois du lauf, jamais écrit", () => {
+    const g = gestesDeRecours().find((x) => x.pas[0].params.was === "dokument-abgelaufen");
+    expect(g, "le cahier ne conduit plus de geste « dokument-abgelaufen »").toBeTruthy();
+    const p = g.pas[0].params;
+    const m = String(g.text).match(/\((\d\d)\.(\d\d)\.?\)/);
+    expect(m, "la phrase ne porte plus la forme courte (jj.mm.) de l'échéance").toBeTruthy();
+    const jours = (p.monate || []).filter((ym) => ym.slice(5, 7) === m[2]).map((ym) => `${ym}-${m[1]}`);
+    const un = eindeutig(jours, "jour", (d) => d);
+    expect(un.ok, `${jours.length} jour(s) candidat(s) : ${jours.join(", ")}`).toBe(true);
+    // Le jour tombe DANS la fenêtre du lauf, et son lendemain aussi ou juste
+    // après : la sonde lit le lendemain, parce que le jour d'échéance compte
+    // encore comme valable (logic.js#maPlanbar).
+    expect(un.wahl >= PERIODE.von && un.wahl <= PERIODE.bis,
+      `${un.wahl} hors de la fenêtre ${PERIODE.von}–${PERIODE.bis}`).toBe(true);
+    const lendemain = new Date(Date.parse(`${un.wahl}T00:00:00Z`) + 86400000).toISOString().slice(0, 10);
+    expect(lendemain > un.wahl).toBe(true);
+    // TÉMOIN NÉGATIF : une phrase sans forme courte, ou un mois hors du lauf,
+    // ne rend aucun jour — et le corps refuse au lieu d'en inventer un.
+    expect(String("Dokument M06 EXPIRÉ : nicht planbar").match(/\((\d\d)\.(\d\d)\.?\)/)).toBeNull();
+    expect((p.monate || []).filter((ym) => ym.slice(5, 7) === "07")).toEqual([]);
+  });
+
+  it("témoin positif — aucun des quatre corps n'écrit une date, un nom d'homme ou un montant", () => {
+    const fautes = [];
+    for (const rezept of ["rz-frei-master", "rz-frei-verwaltung"]) {
+      const src = sourceDe(rezept) || "";
+      for (const { n, texte } of lignesDeCode(src)) {
+        // Une date complète écrite dans le code AGIT (les commentaires sont
+        // déjà écartés par `lignesDeCode`).
+        if (/\b20\d\d-\d\d-\d\d\b/.test(texte)) fautes.push(`${rezept}:${n} date écrite — ${texte.trim().slice(0, 90)}`);
+        // Et un nom des quinze écrit en dur serait le pont code→nom fait à la
+        // main, alors que le sol le porte (décision 456).
+        for (const m of (SOL.mitarbeiter || [])) {
+          if (m.name && texte.includes(m.name)) fautes.push(`${rezept}:${n} nom écrit « ${m.name} » — ${texte.trim().slice(0, 70)}`);
+        }
+      }
+    }
+    expect(fautes, `écriture(s) en dur :\n${fautes.join("\n")}`).toEqual([]);
+  });
+
+  it("témoin positif — le corps de l'Austritt ne clique AUCUNE porte destructrice", () => {
+    // LA DÉCISION, TENUE PAR UN BANC. Le seul chemin de l'app est
+    // « Mitarbeiter entfernen? » avec le mot LÖSCHEN à taper, et il détruirait
+    // l'un des quinze hommes du monde de test. Ce corps le LIT et ne le clique
+    // pas ; sans ce banc, une main pourrait réécrire le corps et le clic
+    // repasserait au vert ([[donnees-de-test-ne-pas-effacer]]).
+    const src = sourceDe("rz-frei-verwaltung") || "";
+    const i = src.indexOf("async function gesteAustritt(");
+    expect(i, "gesteAustritt absente").toBeGreaterThan(0);
+    const fin = src.indexOf("\nexport const probe", i);
+    const corps = src.slice(i, fin > i ? fin : undefined);
+    // Il ne tape jamais le mot, et il ne confirme jamais une question.
+    expect(corps).not.toContain("LÖSCHEN");
+    expect(corps).not.toContain("frageMitGrund");
+    expect(/\.m-actions\s*\.?btn-prim|btn-prim["')]/.test(corps),
+      "le corps de l'Austritt confirme une question").toBe(false);
+    // Il lit la porte, et son verdict la nomme — un refus exige son motif.
+    expect(corps).toContain("porte_du_retrait");
+    expect(corps).toContain("JE NE JOUE PAS CE RETRAIT");
+    expect(corps).toContain("donnees-de-test-ne-pas-effacer");
+    // TÉMOIN CONTRAIRE : un corps qui AGIT, lui, confirme bien ses questions —
+    // sinon ce banc passerait au vert sur une recette qui ne fait rien.
+    const j = src.indexOf("async function gesteDokumentAnfordern(");
+    const corpsActif = src.slice(j, src.indexOf("async function gesteDokumentAbgelaufen(", j));
+    expect(corpsActif).toContain("frageMitGrund");
   });
 });
 
