@@ -90,6 +90,82 @@ pruefe_registre "docs/TEST-ULTIME/FRAGEN-WILFRID.md" "fragen-register.mjs" \
   "le registre des questions" \
   "la plus RECENTE bouge, jamais la plus ancienne, et ses citations la suivent." || exit 1
 
+# ============================================================
+#  H8 (08.10.2026) — LE DOCUMENT CALCULE SUIT SON REGISTRE, PAR CONSTRUCTION.
+#
+#  CE QUI A ETE MESURE, ET CE QUI NE L'A PAS ETE. J'ai d'abord CRU mesurer une
+#  derive (registre a 507, document a 506) ; c'etait faux, je lisais ma propre
+#  regeneration d'avant la fusion. Verifie ensuite : le document committe dit
+#  507 comme sa source, la chaine 18 l'avait regenere, et le seul ecart etait
+#  la ligne d'horodatage. AUCUNE derive n'a eu lieu.
+#
+#  CE QUI EST VRAI QUAND MEME, et c'est le motif de ce crochet : RIEN
+#  n'oblige a regenerer apres avoir inscrit une clause. Ce soir une fenetre
+#  l'a fait a la main ; une inscription arrive toutes les vingt minutes la
+#  nuit, et un document qui dit de lui-meme « ne pas editer a la main : ce
+#  fichier est un CALCUL » ne doit pas dependre d'une main qui se souvient.
+#
+#  ON SUPPRIME LA CAUSE ICI, ET ON GARDE LE CONSTAT AILLEURS. Le banc
+#  v10.loi ③c refuse un document qui a derive, mais un banc qui rougit toutes
+#  les vingt minutes apprend a etre contourne : le crochet fait que la derive
+#  N'ARRIVE PLUS, et le banc reste la garde pour les arbres ou ce crochet
+#  n'est pas arme (un worktree d'agent qui a reecrit core.hooksPath). Deux
+#  gardes, jamais une.
+#
+#  IL NE PEUT PAS ARRETER UN COMMIT, meme discipline que les gardes
+#  ci-dessus : outillage absent ou compilateur en echec = avertissement
+#  VISIBLE et sortie 0. Le banc le dira de toute facon.
+#
+#  CE QU'IL NE PRETEND PAS. Le compilateur lit l'ARBRE DE TRAVAIL (il balaye
+#  src par `git grep`), pas l'index. Sur un commit partiel, le document posé
+#  decrit donc l'arbre et non exactement le commit. C'est assume : sur un
+#  commit partiel aucun instantane coherent n'existe, et le banc ne juge que
+#  sur un arbre propre, pour ne jamais accuser a tort.
+# ============================================================
+regeneriere_abdeckung() {
+  DOK="docs/AUTOPILOT/V10/WORTLAUT-ABDECKUNG.md"
+
+  # 1. Rien a faire si le registre n'est pas dans ce commit.
+  if ! git diff --cached --name-only --diff-filter=ACMR -- "docs/ANFORDERUNGEN-WORTLAUT.md" | grep -q .; then
+    return 0
+  fi
+
+  TOP=$(git rev-parse --show-toplevel 2>/dev/null) || return 0
+  KOMP="$TOP/scripts/v10/loi/wortlaut-abdeckung.mjs"
+
+  # 2. Portes ouvertes : outillage absent = avertissement VISIBLE, jamais un blocage.
+  if [ ! -f "$KOMP" ]; then
+    echo "abdeckung : $KOMP introuvable — document NON regenere sur ce commit." >&2
+    return 0
+  fi
+  if ! command -v node >/dev/null 2>&1; then
+    echo "abdeckung : node absent du PATH — document NON regenere sur ce commit." >&2
+    return 0
+  fi
+  if ! node "$KOMP" >/dev/null 2>&1; then
+    echo "abdeckung : le compilateur a echoue — document NON regenere, le banc le dira." >&2
+    return 0
+  fi
+
+  # 3. L'HORODATAGE NE SALIT PAS L'HISTOIRE. Le document porte sa date de
+  #    compilation, donc toute regeneration produit un diff MEME quand rien
+  #    n'a change de fond. Si le seul ecart avec la version committee est
+  #    cette ligne, on remet la version committee : un commit par vingt
+  #    minutes avec pour seul contenu une heure apprendrait a etre ignore.
+  ECART=$(git -C "$TOP" diff -U0 HEAD -- "$DOK" 2>/dev/null \
+    | grep -E '^[+-][^+-]' | grep -v '^[+-]Compile le ')
+  if [ -z "$ECART" ]; then
+    git -C "$TOP" checkout HEAD -- "$DOK" 2>/dev/null || true
+    return 0
+  fi
+
+  # 4. Il entre dans CE commit, sinon il derive d'un cran des la prochaine lecture.
+  git -C "$TOP" add -- "$DOK" 2>/dev/null \
+    && echo "abdeckung : $DOK regenere (le fond a change) et ajoute au commit." >&2
+  return 0
+}
+regeneriere_abdeckung
+
 
 # ============================================================
 #  LES FICHIERS DE WILFRID (29.08) — LA REGLE EXISTAIT, RIEN NE L'APPLIQUAIT.
