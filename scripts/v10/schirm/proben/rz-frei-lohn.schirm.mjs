@@ -91,7 +91,18 @@ export const probe = {
         await tab(page, "Lohn-Monat");
         await warten(1000);
         const freigabeTexte = await page.evaluate(() => (document.body.innerText || "").replace(/\s+/g, " ").match(/Lohn-Freigabe[^.]{0,200}/gi) || []);
-        const m06 = await page.evaluate(() => (document.body.innerText || "").includes("M06"));
+        // 08.10.2026 · LE NOM VIENT DU SOL, LE CODE RESTE UNE SECONDE CHANCE.
+        // Le monde est passe aux formes reelles (decision 456) : l homme m06
+        // ne porte plus « M06 » dans son nom. La mesure cherche donc le NOM tel
+        // que le sol l ecrit, et garde le code comme seconde chance parce que
+        // l ecran peut nommer l un ou l autre (`code` vit toujours dans la
+        // fiche). Chercher le seul « M06 » aurait rendu « non vu » sur un ecran
+        // qui le nomme bel et bien.
+        const nomM06 = maName("m06");
+        const m06 = await page.evaluate((n) => {
+          const t = document.body.innerText || "";
+          return t.includes(n) || t.includes("M06");
+        }, nomM06);
         o.mesure(`geste:${g2.id}:lu`, { septOk, lignes, klaerungTexte: klaerungTexte.slice(0, 400), nbKlaerungLignes, nachweisTexte: nachweisTexte.slice(0, 300), freigabeTexte, m06Vu: m06 });
 
         const paiesOk = lignes === 15;

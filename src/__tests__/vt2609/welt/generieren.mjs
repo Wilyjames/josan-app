@@ -98,19 +98,19 @@ const ganzeCent = (code) => ZUSATZ[code] !== 0.8;
 //  LES 7 BAUSTELLEN (CAHIER §4 F) — Erlös, Kosten par source (§5 I)
 // ------------------------------------------------------------
 const BAUSTELLEN = [
-  { key: "B01", name: "VT2609-B01 Frankfurt", ort: "Frankfurt", anr: "A-VT2609-9001", kunde: "DB InfraGO · RB Mitte", adresse: "Im Hauptbahnhof, 60329 Frankfurt", erloes: 34400, rolle: "Très rentable",
+  { key: "B01", name: "VT2609-B01 Frankfurt", ort: "Frankfurt", anr: "A9001001", kunde: "DB InfraGO · RB Mitte", adresse: "Im Hauptbahnhof, 60329 Frankfurt", erloes: 34400, rolle: "Très rentable",
     lohn: 14800, fuel: 1100, material: 650, unterkunft: 0, fuhrpark: 350, verwaltung: 700, statistik: 732.41, kosten: 18332.41, ergebnis: 16067.59, marge: 46.71 },
-  { key: "B02", name: "VT2609-B02 Mannheim", ort: "Mannheim", anr: "A-VT2609-9002", kunde: "DB InfraGO · RB Südwest", adresse: "Willy-Brandt-Platz 17, 68161 Mannheim", erloes: 27500, rolle: "Normal",
+  { key: "B02", name: "VT2609-B02 Mannheim", ort: "Mannheim", anr: "A9001002", kunde: "DB InfraGO · RB Südwest", adresse: "Willy-Brandt-Platz 17, 68161 Mannheim", erloes: 27500, rolle: "Normal",
     lohn: 13600, fuel: 1300, material: 900, unterkunft: 1100, fuhrpark: 400, verwaltung: 700, statistik: 339.90, kosten: 18339.90, ergebnis: 9160.10, marge: 33.31 },
-  { key: "B03", name: "VT2609-B03 Karlsruhe", ort: "Karlsruhe", anr: "A-VT2609-9003", kunde: "AVG Karlsruhe", adresse: "Bahnhofplatz 1a, 76137 Karlsruhe", erloes: 30600, rolle: "Nachtrag + Schulung",
+  { key: "B03", name: "VT2609-B03 Karlsruhe", ort: "Karlsruhe", anr: "A9001003", kunde: "AVG Karlsruhe", adresse: "Bahnhofplatz 1a, 76137 Karlsruhe", erloes: 30600, rolle: "Nachtrag + Schulung",
     lohn: 14900, fuel: 1500, material: 1200, unterkunft: 1200, fuhrpark: 500, verwaltung: 1200, statistik: 1332.84, kosten: 21832.84, ergebnis: 8767.16, marge: 28.65 },
-  { key: "B04", name: "VT2609-B04 Saarbrücken", ort: "Saarbrücken", anr: "A-VT2609-9004", kunde: "Saarbahn GmbH", adresse: "Am Hauptbahnhof 6-12, 66111 Saarbrücken", erloes: 18500, rolle: "Déficitaire",
+  { key: "B04", name: "VT2609-B04 Saarbrücken", ort: "Saarbrücken", anr: "A9001004", kunde: "Saarbahn GmbH", adresse: "Am Hauptbahnhof 6-12, 66111 Saarbrücken", erloes: 18500, rolle: "Déficitaire",
     lohn: 12400, fuel: 1200, material: 800, unterkunft: 1500, fuhrpark: 350, verwaltung: 1600, statistik: 2593.72, kosten: 20443.72, ergebnis: -1943.72, marge: -10.51 },
-  { key: "B05", name: "VT2609-B05 Darmstadt", ort: "Darmstadt", anr: "A-VT2609-9005", kunde: "HEAG mobilo", adresse: "Am Hauptbahnhof 20, 64293 Darmstadt", erloes: 21000, rolle: "Rechnung initialement absente",
+  { key: "B05", name: "VT2609-B05 Darmstadt", ort: "Darmstadt", anr: "A9001005", kunde: "HEAG mobilo", adresse: "Am Hauptbahnhof 20, 64293 Darmstadt", erloes: 21000, rolle: "Rechnung initialement absente",
     lohn: 10200, fuel: 600, material: 400, unterkunft: 0, fuhrpark: 450, verwaltung: 400, statistik: 335.13, kosten: 12385.13, ergebnis: 8614.87, marge: 41.02 },
-  { key: "B06", name: "VT2609-B06 Nürnberg", ort: "Nürnberg", anr: "A-VT2609-9006", kunde: "DB InfraGO · RB Süd", adresse: "Bahnhofsplatz 9, 90443 Nürnberg", erloes: 38600, rolle: "Panne/Fuhrpark coûteux",
+  { key: "B06", name: "VT2609-B06 Nürnberg", ort: "Nürnberg", anr: "A9001006", kunde: "DB InfraGO · RB Süd", adresse: "Bahnhofsplatz 9, 90443 Nürnberg", erloes: 38600, rolle: "Panne/Fuhrpark coûteux",
     lohn: 16700, fuel: 1900, material: 1300, unterkunft: 1900, fuhrpark: 2200, verwaltung: 2190, statistik: 766.27, kosten: 26956.27, ergebnis: 11643.73, marge: 30.17 },
-  { key: "B07", name: "VT2609-B07 Kaiserslautern", ort: "Kaiserslautern", anr: "A-VT2609-9007", kunde: "DB InfraGO · RB Südwest", adresse: "Bahnhofstr. 1, 67655 Kaiserslautern", erloes: 18700, rolle: "Unvollständig, puis rentable",
+  { key: "B07", name: "VT2609-B07 Kaiserslautern", ort: "Kaiserslautern", anr: "A9001007", kunde: "DB InfraGO · RB Südwest", adresse: "Bahnhofstr. 1, 67655 Kaiserslautern", erloes: 18700, rolle: "Unvollständig, puis rentable",
     lohn: 8900, fuel: 800, material: 700, unterkunft: 800, fuhrpark: 660, verwaltung: 500, statistik: 179.73, kosten: 12539.73, ergebnis: 6160.27, marge: 32.94 },
 ];
 const BS = Object.fromEntries(BAUSTELLEN.map((b) => [b.key, b]));
@@ -136,21 +136,21 @@ const BS = Object.fromEntries(BAUSTELLEN.map((b) => [b.key, b]));
 // M07). Rien de l'argent ne dépend d'une adresse : les Anfragen de carburant
 // portent leur montant, elles ne le calculent pas.
 const MITARBEITER = [
-  { id: "m01", nr: "M01", name: "M01 Jonas Weber", startpunkt: "Rheinstr. 5, 64293 Darmstadt", sprache: "de", lohnkosten: 6500, funktionen: [100, 150, 250, 300, 325], zellen: { H: ["B05", 4000], S: ["B01", 2500] }, vertrag: "vollzeit_168", steuerklasse: "1" },
-  { id: "m02", nr: "M02", name: "M02 Emre Kaya", startpunkt: "Am Hauptbahnhof 20, 64293 Darmstadt", sprache: "tr", lohnkosten: 6200, funktionen: [100, 175, 250, 350, 375], zellen: { H: ["B05", 6200] }, vertrag: "vollzeit_168", steuerklasse: "3" },
-  { id: "m03", nr: "M03", name: "M03 Camille Perrin", startpunkt: "Im Hauptbahnhof, 60329 Frankfurt", sprache: "fr", lohnkosten: 6100, funktionen: [150, 200, 275, 325, 400], zellen: { H: ["B01", 6100] }, vertrag: "vollzeit_168", steuerklasse: "1" },
-  { id: "m04", nr: "M04", name: "M04 Oliver Grant", startpunkt: "Kaiserstr. 50, 60329 Frankfurt", sprache: "en", lohnkosten: 6400, funktionen: [175, 225, 250, 300, 425], zellen: { H: ["B01", 3000], S: ["B07", 3400] }, vertrag: "vollzeit_168", steuerklasse: "4" },
-  { id: "m05", nr: "M05", name: "M05 Lukas Brandt", startpunkt: "Mainzer Landstr. 10, 60329 Frankfurt", sprache: "de", lohnkosten: 6000, funktionen: [100, 150, 275, 350, 400], zellen: { H: ["B01", 3200], S: ["B07", 2800] }, vertrag: "vollzeit_168", steuerklasse: "1" },
-  { id: "m06", nr: "M06", name: "M06 Andrei Popescu", startpunkt: "Neckarauer Str. 3, 68161 Mannheim", sprache: "ro", lohnkosten: 5900, funktionen: [200, 225, 250, 325, 375], zellen: { H: ["B02", 5900] }, vertrag: "vollzeit_168", steuerklasse: "5" },
-  { id: "m07", nr: "M07", name: "M07 Kamil Nowak", startpunkt: "Bahnhofstr. 12, 90443 Nürnberg", sprache: "pl", lohnkosten: 6800, funktionen: [100, 175, 300, 350, 425], zellen: { H: ["B06", 5200], S: ["B07", 1600] }, vertrag: "vollzeit_168", steuerklasse: "1" },
-  { id: "m08", nr: "M08", name: "M08 Léa Martin", startpunkt: "Kaiserstr. 100, 76137 Karlsruhe", sprache: "fr", lohnkosten: 6100, funktionen: [150, 200, 275, 325, 400], zellen: { H: ["B03", 6100] }, vertrag: "vollzeit_168", steuerklasse: "1" },
-  { id: "m09", nr: "M09", name: "M09 Mehmet Yıldız", startpunkt: "Willy-Brandt-Platz 17, 68161 Mannheim", sprache: "tr", lohnkosten: 5800, funktionen: [175, 225, 250, 375, 425], zusaetze: { 425: 2.4 }, zellen: { H: ["B02", 4900], S: ["B04", 900] }, vertrag: "vollzeit_168", steuerklasse: "1" },
-  { id: "m10", nr: "M10", name: "M10 Tobias Reim", startpunkt: "Schwetzinger Str. 8, 68161 Mannheim", sprache: "de", lohnkosten: 6000, funktionen: [100, 150, 200, 300, 325], zellen: { H: ["B02", 2800], S: ["B03", 3200] }, vertrag: "vollzeit_168", steuerklasse: "1" },
-  { id: "m11", nr: "M11", name: "M11 Sarah Collins", startpunkt: "Bahnhofplatz 1a, 76137 Karlsruhe", sprache: "en", lohnkosten: 6700, funktionen: [175, 250, 275, 350, 400], zellen: { H: ["B03", 5600], S: ["B07", 1100] }, vertrag: "vollzeit_168", steuerklasse: "1" },
-  { id: "m12", nr: "M12", name: "M12 Ioana Dumitru", startpunkt: "Bahnhofstr. 9, 66111 Saarbrücken", sprache: "ro", lohnkosten: 5900, funktionen: [100, 200, 225, 300, 375], zellen: { H: ["B04", 5900] }, vertrag: "teilzeit_100", steuerklasse: "1" },
-  { id: "m13", nr: "M13", name: "M13 Piotr Zieliński", startpunkt: "Am Hauptbahnhof 6-12, 66111 Saarbrücken", sprache: "pl", lohnkosten: 5600, funktionen: [150, 175, 250, 325, 425], zusaetze: { 425: 2.4 }, zellen: { H: ["B04", 5600] }, vertrag: "vollzeit_168", steuerklasse: "1" },
-  { id: "m14", nr: "M14", name: "M14 Stefan Huber", startpunkt: "Bahnhofsplatz 9, 90443 Nürnberg", sprache: "de", lohnkosten: 7200, funktionen: [100, 225, 275, 350, 400], zusaetze: { 275: 1.2 }, zellen: { H: ["B06", 7200] }, vertrag: "vollzeit_168", steuerklasse: "3" },
-  { id: "m15", nr: "M15", name: "M15 Burak Şahin", startpunkt: "Marienstr. 4, 90443 Nürnberg", sprache: "tr", lohnkosten: 4300, funktionen: [150, 200, 250, 375, 425], zellen: { H: ["B06", 4300] }, vertrag: "vollzeit_168", steuerklasse: "1", austritt: "2026-12-07" },
+  { id: "m01", nr: "M01", name: "Jonas Weber", startpunkt: "Rheinstr. 5, 64293 Darmstadt", sprache: "de", lohnkosten: 6500, funktionen: [100, 150, 250, 300, 325], zellen: { H: ["B05", 4000], S: ["B01", 2500] }, vertrag: "vollzeit_168", steuerklasse: "1" },
+  { id: "m02", nr: "M02", name: "Emre Kaya", startpunkt: "Am Hauptbahnhof 20, 64293 Darmstadt", sprache: "tr", lohnkosten: 6200, funktionen: [100, 175, 250, 350, 375], zellen: { H: ["B05", 6200] }, vertrag: "vollzeit_168", steuerklasse: "3" },
+  { id: "m03", nr: "M03", name: "Camille Perrin", startpunkt: "Im Hauptbahnhof, 60329 Frankfurt", sprache: "fr", lohnkosten: 6100, funktionen: [150, 200, 275, 325, 400], zellen: { H: ["B01", 6100] }, vertrag: "vollzeit_168", steuerklasse: "1" },
+  { id: "m04", nr: "M04", name: "Oliver Grant", startpunkt: "Kaiserstr. 50, 60329 Frankfurt", sprache: "en", lohnkosten: 6400, funktionen: [175, 225, 250, 300, 425], zellen: { H: ["B01", 3000], S: ["B07", 3400] }, vertrag: "vollzeit_168", steuerklasse: "4" },
+  { id: "m05", nr: "M05", name: "Lukas Brandt", startpunkt: "Mainzer Landstr. 10, 60329 Frankfurt", sprache: "de", lohnkosten: 6000, funktionen: [100, 150, 275, 350, 400], zellen: { H: ["B01", 3200], S: ["B07", 2800] }, vertrag: "vollzeit_168", steuerklasse: "1" },
+  { id: "m06", nr: "M06", name: "Andrei Popescu", startpunkt: "Neckarauer Str. 3, 68161 Mannheim", sprache: "ro", lohnkosten: 5900, funktionen: [200, 225, 250, 325, 375], zellen: { H: ["B02", 5900] }, vertrag: "vollzeit_168", steuerklasse: "5" },
+  { id: "m07", nr: "M07", name: "Kamil Nowak", startpunkt: "Bahnhofstr. 12, 90443 Nürnberg", sprache: "pl", lohnkosten: 6800, funktionen: [100, 175, 300, 350, 425], zellen: { H: ["B06", 5200], S: ["B07", 1600] }, vertrag: "vollzeit_168", steuerklasse: "1" },
+  { id: "m08", nr: "M08", name: "Léa Martin", startpunkt: "Kaiserstr. 100, 76137 Karlsruhe", sprache: "fr", lohnkosten: 6100, funktionen: [150, 200, 275, 325, 400], zellen: { H: ["B03", 6100] }, vertrag: "vollzeit_168", steuerklasse: "1" },
+  { id: "m09", nr: "M09", name: "Mehmet Yıldız", startpunkt: "Willy-Brandt-Platz 17, 68161 Mannheim", sprache: "tr", lohnkosten: 5800, funktionen: [175, 225, 250, 375, 425], zusaetze: { 425: 2.4 }, zellen: { H: ["B02", 4900], S: ["B04", 900] }, vertrag: "vollzeit_168", steuerklasse: "1" },
+  { id: "m10", nr: "M10", name: "Tobias Reim", startpunkt: "Schwetzinger Str. 8, 68161 Mannheim", sprache: "de", lohnkosten: 6000, funktionen: [100, 150, 200, 300, 325], zellen: { H: ["B02", 2800], S: ["B03", 3200] }, vertrag: "vollzeit_168", steuerklasse: "1" },
+  { id: "m11", nr: "M11", name: "Sarah Collins", startpunkt: "Bahnhofplatz 1a, 76137 Karlsruhe", sprache: "en", lohnkosten: 6700, funktionen: [175, 250, 275, 350, 400], zellen: { H: ["B03", 5600], S: ["B07", 1100] }, vertrag: "vollzeit_168", steuerklasse: "1" },
+  { id: "m12", nr: "M12", name: "Ioana Dumitru", startpunkt: "Bahnhofstr. 9, 66111 Saarbrücken", sprache: "ro", lohnkosten: 5900, funktionen: [100, 200, 225, 300, 375], zellen: { H: ["B04", 5900] }, vertrag: "teilzeit_100", steuerklasse: "1" },
+  { id: "m13", nr: "M13", name: "Piotr Zieliński", startpunkt: "Am Hauptbahnhof 6-12, 66111 Saarbrücken", sprache: "pl", lohnkosten: 5600, funktionen: [150, 175, 250, 325, 425], zusaetze: { 425: 2.4 }, zellen: { H: ["B04", 5600] }, vertrag: "vollzeit_168", steuerklasse: "1" },
+  { id: "m14", nr: "M14", name: "Stefan Huber", startpunkt: "Bahnhofsplatz 9, 90443 Nürnberg", sprache: "de", lohnkosten: 7200, funktionen: [100, 225, 275, 350, 400], zusaetze: { 275: 1.2 }, zellen: { H: ["B06", 7200] }, vertrag: "vollzeit_168", steuerklasse: "3" },
+  { id: "m15", nr: "M15", name: "Burak Şahin", startpunkt: "Marienstr. 4, 90443 Nürnberg", sprache: "tr", lohnkosten: 4300, funktionen: [150, 200, 250, 375, 425], zellen: { H: ["B06", 4300] }, vertrag: "vollzeit_168", steuerklasse: "1", austritt: "2026-12-07" },
 ];
 
 // ------------------------------------------------------------
@@ -745,7 +745,7 @@ const datensatz = {
     { id: "statistiker", drole: "statistiker", name: "VT2609 Statistik · Jonas Reuter", email: "vt2609.statistik@josan.de" },
     { id: "lnb", drole: "lnb", name: "VT2609 LN-Management · Carla Ihde", email: "vt2609.ln@josan.de" },
     { id: "projektmanager", drole: "projektmanager", name: "VT2609 Projektmanager · Ruben Alt", email: "vt2609.projekte@josan.de" },
-    { id: "sakra", drole: "mitarbeiter", name: "M01 Jonas Weber", email: "vt2609.m01@josan.de", maId: "m01" },
+    { id: "sakra", drole: "mitarbeiter", name: "Jonas Weber", email: "vt2609.m01@josan.de", maId: "m01" },
   ],
   mitarbeiter: MITARBEITER.map((m) => ({
     id: m.id, testRolle: m.nr, code: m.nr, name: m.name, personalnr: `P-VT2609-${m.nr}`, startpunkt: m.startpunkt,

@@ -29,7 +29,7 @@
 import { warten } from "./_vt2609-kampagne.mjs";
 import { naviZu, aufDerMaison } from "./_a9-navi.mjs";
 
-const NOM = process.env.JOSAN_KS_NOM || "M11 Sarah Collins";
+const NOM = process.env.JOSAN_KS_NOM || "Sarah Collins";
 const CHANTIER = process.env.JOSAN_KS_BAUSTELLE || "VT2609-B03 Karlsruhe";
 
 /** L'onglet dont le libelle COMMENCE par ce pictogramme, et la preuve qu'il

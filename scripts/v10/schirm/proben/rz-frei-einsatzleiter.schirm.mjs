@@ -317,10 +317,18 @@ export const probe = {
           }
           // La nuit de M03 et M14 (Schicht traversant/franchissant la soirée) :
           // simple relecture des cartes déjà lues plus haut, aucune saisie.
-          const nomM03 = (DATENSATZ.mitarbeiter || []).find((m) => m.id === "m03");
-          const nomM14 = (DATENSATZ.mitarbeiter || []).find((m) => m.id === "m14");
+          // 08.10.2026 · LA CARTE SE CHERCHE PAR CE QUE LE SOL ECRIT, pas par
+          // le code. Le monde est passe aux formes reelles (decision 456) : le
+          // nom d affichage de m03 et m14 ne porte plus « M03 » ni « M14 ». La
+          // fiche garde son code, et l ecran peut montrer l un ou l autre : on
+          // retient donc la carte qui nomme le NOM DU SOL ou le code de la
+          // fiche. Deux hommes nommes ici, et aucun autre : la garde reste la
+          // meme, ce qui a change c est l etiquette qu on y lit.
+          const maM03 = (DATENSATZ.mitarbeiter || []).find((m) => m.id === "m03");
+          const maM14 = (DATENSATZ.mitarbeiter || []).find((m) => m.id === "m14");
+          const nennt = (nm, ma, code) => !!ma && (String(nm || "").includes(ma.name) || String(nm || "").includes(code));
           const nuit = (cartes.karten || []).filter((k) => (k.team || []).some((t) =>
-            (nomM03 && t.nm.includes("M03")) || (nomM14 && t.nm.includes("M14"))))
+            nennt(t.nm, maM03, "M03") || nennt(t.nm, maM14, "M14")))
             .map((k) => ({ titel: k.titel, uhrzeit: k.uhrzeit, team: k.team.map((t) => t.nm) }));
 
           // Ersatzplanung : sur le premier Kasten qui offrait un poste ouvert
