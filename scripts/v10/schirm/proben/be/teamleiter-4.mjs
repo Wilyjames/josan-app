@@ -125,6 +125,29 @@ import {
   tagAbschnitt, feldSetzen, toastsHorchen, toastsHolen,
 } from "../_rz-el-gemeinsam.mjs";
 import { naviZu } from "../_a9-navi.mjs";
+import { waehlen, lireWahl, wahlOptionenLesen } from "../_hauswahl.mjs";
+
+// 09.10.2026, audit lot 1 : LA ZIELGRUPPE EST UNE JOSANWAHL
+// (SchwarzesBrett.jsx l.254). `f.querySelector("select.inp")` ne trouvait
+// plus rien : « le champ zielgruppe manque » et le geste sortait BLOCKED.
+// Sa valeur n est plus dans le DOM ; le RANG la porte, dans l ordre de
+// ZIELGRUPPEN (anschlaege/logic.js l.26 a l.31), et la relecture compare le
+// libelle du bouton a celui de ce rang dans la feuille.
+const TL4_ZIELGRUPPEN = ["alle", "mitarbeiter", "sakra", "dispo"];
+const TL4_ZIEL_WAHL = { innerhalb: "section.anschlaege .sec-b > .an-form:not(.an-bearb)", index: 0 };
+const tl4ZielJw = (page) => page.evaluate(() => {
+  const sec = document.querySelector("section.sec.anschlaege, section.anschlaege");
+  const f = sec && sec.querySelector(".sec-b > .an-form:not(.an-bearb)");
+  return !!(f && !f.querySelector("select.inp") && f.querySelector(".jw-knopf"));
+});
+/** La valeur de la Zielgruppe, lue au bouton puis ramenee a son rang. */
+async function tl4ZielWert(page) {
+  const w = await lireWahl(page, TL4_ZIEL_WAHL);
+  if (!w.ok) return null;
+  const o2 = await wahlOptionenLesen(page, TL4_ZIEL_WAHL);
+  const i = o2.ok ? (o2.optionen || []).findIndex((x) => String(x.text || "").trim() === String(w.text || "").trim()) : -1;
+  return i >= 0 ? TL4_ZIELGRUPPEN[i] || null : null;
+}
 
 // ------------------------------------------------------------
 //  LE SOL DU GESTE. Le Kasten de ce lot ne porte AUCUNE identité empruntée au
@@ -545,7 +568,7 @@ const brettForm = (page) => page.evaluate(() => {
     titel_feld: !!f.querySelector("input.inp"),
     text_feld: !!f.querySelector("textarea.inp"),
     datum_feld: !!f.querySelector(".datum-feld input[type=date]"),
-    zielgruppe: (() => { const s = f.querySelector("select.inp"); return s ? { da: true, wert: s.value, werte: [...s.options].map((o) => o.value) } : { da: false }; })(),
+    zielgruppe: (() => { const s = f.querySelector("select.inp"); return s ? { da: true, wert: s.value, werte: [...s.options].map((o) => o.value) } : (f.querySelector(".jw-knopf") ? { da: true, art: "hauswahl", text: String((f.querySelector(".jw-knopf .jw-wert") || {}).textContent || "").trim() } : { da: false }); })(),
     knopf: !!prim,
     knopf_gesperrt: !!prim && !!prim.disabled,
     anschlaege: sec.querySelectorAll(".an-item").length,
@@ -558,7 +581,12 @@ const brettForm = (page) => page.evaluate(() => {
  *  main même quand React ne l'a pas prise, et l'Aushang partirait alors à
  *  « alle » — donc aux quinze ouvriers d'un monde fermé. On relit donc APRÈS
  *  un tour de boucle d'événements, avant de cliquer. */
-const brettWerte = (page) => page.evaluate(() => {
+const brettWerte = async (page) => {
+  const r = await brettWerteRoh(page);
+  if (r.form && r.zielgruppe == null && (await tl4ZielJw(page))) r.zielgruppe = await tl4ZielWert(page);
+  return r;
+};
+const brettWerteRoh = (page) => page.evaluate(() => {
   const sec = document.querySelector("section.sec.anschlaege, section.anschlaege");
   const f = sec && sec.querySelector(".sec-b > .an-form:not(.an-bearb)");
   if (!f) return { form: false };
@@ -577,7 +605,14 @@ const brettWerte = (page) => page.evaluate(() => {
 
 /** Écrit un champ DU FORMULAIRE DE PUBLICATION (jamais du panneau `.an-bearb`).
  *  `was` vaut "titel", "text", "zielgruppe" ou "gueltig". */
-const brettFeld = (page, was, wert) => page.evaluate(({ was, wert }) => {
+const brettFeld = async (page, was, wert) => {
+  if (was !== "zielgruppe" || !(await tl4ZielJw(page))) return brettFeldRoh(page, was, wert);
+  const i = TL4_ZIELGRUPPEN.indexOf(String(wert));
+  if (i < 0) return { ok: false, grund: `la Zielgruppe « ${wert} » n'est pas dans ZIELGRUPPEN`, angeboten: TL4_ZIELGRUPPEN };
+  const r = await waehlen(page, null, TL4_ZIEL_WAHL, i, { marke: "tl4-zielgruppe" });
+  return r.ok ? { ok: true, art: "hauswahl", text: r.text } : { ok: false, grund: r.grund };
+};
+const brettFeldRoh = (page, was, wert) => page.evaluate(({ was, wert }) => {
   const sec = document.querySelector("section.sec.anschlaege, section.anschlaege");
   const f = sec && sec.querySelector(".sec-b > .an-form:not(.an-bearb)");
   if (!f) return { ok: false, grund: "le formulaire de publication n'est pas rendu" };
