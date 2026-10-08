@@ -144,9 +144,17 @@ export const ERLAUBTE_SCHLUESSEL = Object.freeze([
 
 /** LE RÉCIT ET LES SAUVEGARDES, nommés POUR MÉMOIRE : cet outil ne les touche
  *  pas, et c'est un choix, pas un oubli. Lire le motif en tête de fichier. */
+//  Les clefs du journal sont celles que leur PRODUCTEUR nomme, src/lib/verlauf.js
+//  (`EVENTLOG_KEY`, `EVENTLOG_ARCHIV_KEY`, `EVENTLOG_ARCHIV_TAG_PRAEFIX`,
+//  `EVENTLOG_ARCHIV_STAND_KEY`) : depuis la clause 480 l'archive se découpe en
+//  tranches par jour, et une liste qui ne connaîtrait que les deux anciennes
+//  clefs se lirait comme un oubli. Elles ne sont de toute façon pas dans la
+//  liste blanche ci-dessus, donc jamais touchées ; ce qui se joue ici est
+//  l'HONNÊTETÉ de ce que l'outil déclare ne pas toucher.
 export const ERZAEHLUNG_UNBERUEHRT = Object.freeze([
-  "backup:*", "state:eventlog", "state:eventlog_archiv", "state:notifv2",
-  "state:msgs", "chat:konv:*",
+  "backup:*", "state:eventlog", "state:eventlog_archiv",
+  "state:eventlog_archiv_tag_*", "state:eventlog_archiv_stand",
+  "state:notifv2", "state:msgs", "chat:konv:*",
 ]);
 
 /** La clef est-elle de celles que l'on touche ? */

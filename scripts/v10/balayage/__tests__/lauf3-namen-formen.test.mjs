@@ -83,9 +83,18 @@ describe("LAUF 3 · le passage du staging aux formes réelles", () => {
 
   it("③ le récit et les sauvegardes ne bougent pas, et c'est la liste blanche qui le dit", () => {
     const phrase = JSON.stringify([{ text: "M01 Jonas Weber hat die Schicht bestätigt (A-VT2609-9001)" }]);
-    for (const key of ["state:eventlog", "state:eventlog_archiv", "state:notifv2", "state:msgs",
-      "chat:konv:b_21-09-27-09-26_b0", `${PRAEFIX}:app:stammdaten:2026-10-08T00-00-00-000Z`,
-      "backup:admin_reset:latest", "backup:semis-staging:app:stammdaten:x"]) {
+    // Les deux clefs de l'archive par tranches de jour, nées de la clause 480,
+    // sont du RÉCIT comme le journal lui-même ; leurs noms se lisent chez leur
+    // producteur (src/lib/verlauf.js : `EVENTLOG_ARCHIV_TAG_PRAEFIX` et
+    // `EVENTLOG_ARCHIV_STAND_KEY`), jamais devinés.
+    for (const key of ["state:eventlog", "state:eventlog_archiv",
+      "state:eventlog_archiv_tag_2026-12-01", "state:eventlog_archiv_stand",
+      "state:notifv2", "state:msgs",
+      "chat:konv:b_21-09-27-09-26_b0",
+      "chat:konv:d_b_28-09-04-10-26_b0_m01-jonas-weber__m02-emre-kaya",
+      `${PRAEFIX}:app:stammdaten:2026-10-08T00-00-00-000Z`,
+      "backup:admin_reset:latest", "backup:semis-staging:app:stammdaten:x",
+      "backup:vor_wiederherstellung:t:state:material"]) {
       expect(schluesselErlaubt(key), `${key} ne doit pas être permise`).toBe(false);
       expect(planFuerSchluessel(key, phrase, TABELLE), `${key} ne doit produire aucun plan`).toBeNull();
     }
@@ -96,6 +105,8 @@ describe("LAUF 3 · le passage du staging aux formes réelles", () => {
     expect(schluesselErlaubt("state:une_clef_que_personne_n_a_prevue")).toBe(false);
     // Et le récit reste NOMMÉ dans le fichier, pour que le choix se lise.
     expect(ERZAEHLUNG_UNBERUEHRT).toContain("state:eventlog");
+    expect(ERZAEHLUNG_UNBERUEHRT).toContain("state:eventlog_archiv_tag_*");
+    expect(ERZAEHLUNG_UNBERUEHRT).toContain("state:eventlog_archiv_stand");
     expect(ERZAEHLUNG_UNBERUEHRT).toContain("backup:*");
     expect(ERLAUBTE_SCHLUESSEL.length).toBeGreaterThan(10);
   });
