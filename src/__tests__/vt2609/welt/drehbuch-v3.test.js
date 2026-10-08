@@ -15,6 +15,7 @@
 import { describe, it, expect } from "vitest";
 import { readFileSync, existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
+import { ankerWelt, ankerBekannt } from "./drehbuch-anker.mjs";
 
 const lire = (p) => JSON.parse(readFileSync(new URL(p, import.meta.url), "utf8"));
 const auDepot = (p) => fileURLToPath(new URL("../../../../" + p, import.meta.url));
@@ -380,6 +381,62 @@ describe("VT2609 · les ancres", () => {
   it("témoin contraire : les propositions existent bien, et elles sont écrites sous `ankerVorschlag`", () => {
     const avec = GESTEN.filter((g) => g.ankerVorschlag && g.ankerVorschlag.length);
     expect(avec.length).toBeGreaterThan(0);
+  });
+
+  // ------------------------------------------------------------
+  //  LES GABARITS DE FAMILLE (08.10.2026, passe ANCRES 3)
+  //
+  //  L'app écrit certaines ancres en les CONSTRUISANT : une par entrée du menu
+  //  (`"menue-eintrag-"+id`, src/legacy/App.jsx:5262), une par onglet du
+  //  Mitarbeiter (`"ma-tab-"+id`, App.jsx:19327), une par zone de refus d'une
+  //  NamensWahl (`${anker}-refus`, NamensWahl.jsx:274). Le balayage des
+  //  littéraux ne les voit pas, et `drehbuch-anker.mjs` lit donc aussi la
+  //  partie FIXE de ces expressions. Ce garde-fou a un prix — il confirme une
+  //  FAMILLE, pas un membre — et les deux témoins ci-dessous mesurent où
+  //  s'arrête sa permissivité : sans eux il garderait tout, donc rien
+  //  ([[garde-fou-cache-manque]]).
+  // ------------------------------------------------------------
+  it("un gabarit confirme un membre de sa famille, et la famille est lue chez son producteur", () => {
+    const { set, gabarit } = ankerWelt(auDepot(""));
+    expect(gabarit.praefixe, "le préfixe des entrées du menu").toContain("menue-eintrag-");
+    expect(gabarit.praefixe, "celui des onglets du Mitarbeiter").toContain("ma-tab-");
+    expect(gabarit.suffixe, "le suffixe de refus d'une NamensWahl").toContain("-refus");
+    expect(ankerBekannt("menue-eintrag-plan", set, gabarit)).toBe(true);
+    expect(ankerBekannt("ma-tab-plan", set, gabarit)).toBe(true);
+    expect(set.has("k2-gemeldet"), "la base du refus est elle-même une ancre connue").toBe(true);
+    expect(ankerBekannt("k2-gemeldet-refus", set, gabarit)).toBe(true);
+  });
+
+  it("témoin contraire : ni le préfixe nu, ni un suffixe sur une base inconnue, ni une famille à un seul séparateur", () => {
+    const { set, gabarit } = ankerWelt(auDepot(""));
+    expect(ankerBekannt("menue-eintrag-", set, gabarit), "le préfixe nu n'est pas une ancre").toBe(false);
+    expect(set.has("jamais-ecrit-nulle-part"), "la base du témoin n'existe nulle part").toBe(false);
+    expect(ankerBekannt("jamais-ecrit-nulle-part-refus", set, gabarit), "un suffixe sur une base inconnue ne confirme rien").toBe(false);
+    // `dokument-` est une famille de l'app à UN seul séparateur : trop large
+    // pour confirmer quoi que ce soit, donc elle n'est pas retenue.
+    expect(gabarit.praefixe).not.toContain("dokument-");
+    expect(ankerBekannt("dokument-nimportequoi", set, gabarit)).toBe(false);
+  });
+
+  it("les vues du menu et les onglets du Mitarbeiter sont CONFIRMÉS, et plus seulement proposés", () => {
+    const vorschlaege = lire("../../../../docs/AUTOPILOT/VT2609/DREHBUCH-ANKER-VORSCHLAEGE.json");
+    const proposees = vorschlaege.vorschlaege.map((v) => v.anker);
+    expect(proposees.filter((a) => a.startsWith("navg.") || a.startsWith("ma-tab."))).toEqual([]);
+    const ancres = GESTEN.flatMap((g) => g.anker || []);
+    expect(ancres.filter((a) => a.startsWith("menue-eintrag-")).length, "les entrées du menu sont jouées par leur ancre d'item").toBeGreaterThan(0);
+    expect(ancres.filter((a) => a.startsWith("ma-tab-")).length, "les onglets du Mitarbeiter aussi").toBeGreaterThan(0);
+  });
+
+  it("chaque ancre encore PROPOSÉE est nommée à la coordination, avec l'endroit où elle manque", () => {
+    const vorschlaege = lire("../../../../docs/AUTOPILOT/VT2609/DREHBUCH-ANKER-VORSCHLAEGE.json");
+    const fehlen = lire("../../../../docs/AUTOPILOT/VT2609/ANKER-FEHLEN-FUER-KOORDINATION.json");
+    const nommees = new Set(Object.keys(fehlen.absentes || {}));
+    const orphelines = vorschlaege.vorschlaege.map((v) => v.anker).filter((a) => !nommees.has(a));
+    expect(orphelines, "une proposition sans son manque écrit est un manque qui se tait").toEqual([]);
+    // Un manque sans adresse ne se répare pas : chaque absence dit OÙ.
+    for (const [nom, e] of Object.entries(fehlen.absentes || {})) {
+      expect(typeof e.ou === "string" && e.ou.length > 20, `${nom} : le manque doit nommer son endroit`).toBe(true);
+    }
   });
 });
 

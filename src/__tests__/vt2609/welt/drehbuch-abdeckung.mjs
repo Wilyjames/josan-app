@@ -328,7 +328,20 @@ export function abdeckungsGesten({ abdeckung, struktur, repere, dejaDeckt, profi
         tag: repere[jourEquilibre(null)],
         profil,
         text: `Couverture · les vues du menu de ce profil${suffixe} : chacune s'ouvre et rend son écran (jamais « Wird geladen » ni un écran vide) — ${paquet.join(", ")}`,
-        anker: paquet.map((id) => `navg.${id}`),
+        // 08.10.2026, passe ANCRES 3 — L'ANCRE D'UNE ENTRÉE DE MENU EXISTE, ET
+        // ELLE N'EST PAS CELLE DU GROUPE. Ces gestes écrivaient `navg.<id>`,
+        // un nom que personne n'écrit : les dix-sept tombaient en propositions,
+        // et une passe précédente a conclu qu'il fallait une ancre d'item « à
+        // poser par l'app ». L'app la pose depuis le 06.09 :
+        // `data-anker={"menue-eintrag-"+id}` sur CHAQUE entrée, avec son
+        // `data-view={id}` (src/legacy/App.jsx:5262). L'ancre du GROUPE
+        // (`menue-gruppe-<NOM>`) aurait été un faux couvert : deux entrées
+        // portent le même libellé — `unbest` sous KOMMUNIKATION et
+        // `bestaetigungen` sous PERSONAL & KOSTEN s'appellent toutes deux
+        // « Bestätigungen » — et plusieurs items vivent dans un même groupe.
+        // L'id de la vue, lui, est unique par construction (`go(id)`,
+        // `view===id`), donc l'ancre d'item l'est aussi.
+        anker: paquet.map((id) => `menue-eintrag-${id}`),
         deckt: paquet.map((id) => `ansicht:${id}`),
       });
     }
@@ -343,7 +356,11 @@ export function abdeckungsGesten({ abdeckung, struktur, repere, dejaDeckt, profi
       tag: repere[jourEquilibre(null)],
       profil: "mitarbeiter",
       text: `Couverture · les onglets de l'app Mitarbeiter${nPaquets > 1 ? ` (${Math.floor(i / 8) + 1}/${nPaquets})` : ""} : chacun s'ouvre et rend son contenu — ${paquet.join(", ")}`,
-      anker: paquet.map((id) => `ma-tab.${id}`),
+      // 08.10.2026, passe ANCRES 3 — même correction que pour le menu : la
+      // barre d'onglets du Mitarbeiter porte UNE ancre PAR ONGLET,
+      // `data-anker={"ma-tab-"+id}` (src/legacy/App.jsx:19327), sous la barre
+      // `ma-tabbar`. Le point de `ma-tab.<id>` n'était écrit nulle part.
+      anker: paquet.map((id) => `ma-tab-${id}`),
       deckt: paquet.map((id) => `ma-tab:${id}`),
     });
   }

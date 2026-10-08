@@ -1,39 +1,227 @@
 {
-  "_": "Ancres attendues par le Drehbuch v3 qu'aucune des trois sources de l'app ne porte aujourd'hui. Pour chacune, le fichier et la ligne ou l'ancre manque, ou une piste a verifier par la coordination avant decision. Rien ici n'est invente comme ancre d'app : une entree 'piste' nomme un candidat trouve par grep, encore a confronter au geste exact du Drehbuch avant de l'ecrire dans les tables sources.",
-  "erzeugt": "2026-10-08",
-  "suite_de": "docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json (28 ancres resolues sur 53 gestes, 08.10 matin)",
-  "absentes_confirmees": {
-    "authgate": {
-      "ou": "src/AuthGate.jsx",
-      "constat": "Zero data-anker, data-testid ou id dans tout le fichier (verifie par lecture integrale des attributs).",
-      "motif_de_ne_pas_poser": "AuthGate a deja ete touche une fois malgre un refus ecrit ailleurs (memoire 'le motif d un refus voyage avec le lot', 08.10). Ne pas reconvertir sans ordre explicite de la coordination."
-    },
-    "master-monat-oeffnen": {
-      "ou": "src/modules/abschluss/components/MonatsAbschluss.jsx:420-421 (bouton 'Monat wieder oeffnen'), :432-433 (bouton de confirmation 'Oeffnen')",
-      "constat": "Zero ancre dans tout le fichier (522 lignes)."
-    },
-    "datencenter-zu-klaeren": {
-      "ou": "src/modules/datencenter/anker.js",
-      "constat": "Aucune entree 'klaeren' dans DC_BLICK_ANKER ni DC_PAKET_ANKER ni DC_PAKET_TOR. Pas d'ecran de clarification identifie sous Datencenter.",
-      "a_faire": "Localiser l'ecran reel, peut vivre sous un autre module que celui attendu."
-    },
-    "push": {
-      "ou": "src/modules/notifications/components/PushOptIn.jsx:76,98 (push.aktif, push.aktivieren)",
-      "constat": "Le geste (T13 9, mitarbeiter, 2026-12-09) mesure la reception d'une notification push sur l'appareil au temps reel, hors de l'horloge de test : ce n'est pas un element d'ecran mais un evenement du systeme d'exploitation. Les seules ancres du module couvrent l'OPT-IN, pas la RECEPTION.",
-      "recommandation": "Rendre ce geste a un process nomme plutot qu'a une ancre approximative."
-    }
+ "_": "Les ancres que le Drehbuch v3 attend et qu'AUCUN élément de l'app ne porte aujourd'hui. Pour chacune : le geste, le fichier et la ligne où l'ancre manque, et ce que l'ancre doit nommer. Rien ici n'est inventé : une ancre absente reste écrite sous `ankerVorschlag` et jamais sous `anker`, pour qu'aucune recette ne cherche ce qui n'existe pas. L'app pose l'ancre, ou la coordination rend le geste à un process nommé.",
+ "erzeugt": "2026-10-08",
+ "passe": "ANCRES 3 (l3-anker3), les 134 propositions reprises une par une",
+ "suite_de": "docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json et la première passe de ce même fichier (l3-anker2, 2f5471403)",
+ "bilan": {
+  "propositions_au_depart": 134,
+  "resolues_par_une_ancre_reelle_de_l_app": 96,
+  "absentes_de_l_app": 38,
+  "propositions_restantes_hors_absences": 0
+ },
+ "ce_que_la_passe_a_corrige_d_une_passe_precedente": {
+  "navg_dix_sept_items": "TRANCHÉ, et dans l'autre sens : l'ancre d'ITEM existe déjà. src/legacy/App.jsx:5262 pose `data-anker={\"menue-eintrag-\"+id}` sur CHAQUE entrée du menu, à côté de son `data-view={id}`, et src/lib/tutorial/welt.js:105 nomme la convention de la maison (`\"ma-tab-\"` pour le Mitarbeiter, `\"menue-eintrag-\"` pour les autres). Les dix-sept `navg.*` passent donc à `menue-eintrag-<id>`, et les dix-sept ids sont bien des entrées réelles de NAVS (src/legacy/App.jsx:3366-3425, vérifié un par un). L'ancre de GROUPE aurait été un faux couvert, et la passe précédente avait raison là-dessus : deux entrées portent le libellé « Bestätigungen » (`unbest` sous KOMMUNIKATION, `bestaetigungen` sous PERSONAL & KOSTEN). Mais il n'y avait rien à poser par l'app : il y avait un instrument qui ne lisait que les littéraux et ne voyait donc pas une ancre construite. Corrigé dans src/__tests__/vt2609/welt/drehbuch-anker.mjs, § des GABARITS de famille.",
+  "ma_tab_neuf_onglets": "Même correction : `ma-tab.<id>` devient `ma-tab-<id>`, posé par src/legacy/App.jsx:19327 sous la barre `ma-tabbar`.",
+  "kraftstoff_verbrauch_woche": "La passe précédente rendait `kraftstoff-verbrauch-woche` ET `kraftstoff-meine-woche` à la MÊME ancre (`kraftstoff.meine-woche`). Ce sont DEUX écrans et deux profils : VerbrauchMeineWoche.jsx est celui du Mitarbeiter, VerbrauchWoche.jsx celui du Leitstand, avec ses propres ancres (`kraftstoff.verbrauch`, `kraftstoff.verbrauch-woche-wahl`). Les deux gestes auraient visé le même élément, donc l'un des deux aurait été un vert menteur.",
+  "neue_version": "La passe précédente rendait `neue-version` à `dokument.neue-version` (src/modules/dateien/components/DokumentAnsicht.jsx:1001). C'est la nouvelle version d'un DOCUMENT ; le geste T13 ⑥ parle de la mise à jour de l'APPLICATION pendant une saisie. Faux couvert retiré : le geste rejoint les absences, avec sa recommandation.",
+  "bilanz_et_lohn_monat": "`bilanz` et `lohn-monat` étaient rendus à des noms qu'aucune source ne peut confirmer (`bilanz` n'a aucun séparateur et ne passe donc pas la forme d'une ancre ; « classe .lm-det » n'est pas une ancre mais une classe CSS). Les ancres réelles sont `bilanz.wochen` et `bilanz-liste` d'un côté, `lm-volet-zeit` (src/legacy/App.jsx:16107, l'onglet Zeiterfassung du Lohn-Monat) de l'autre."
+ },
+ "absentes": {
+  "authgate": {
+   "geste": "2026-11-26|mitarbeiter · PORTE D'ENTRÉE, clause 205",
+   "ou": "src/AuthGate.jsx — zéro data-anker, data-testid ou id dans tout le fichier ; le bouton « Anmelden » est à la ligne 932",
+   "a_nommer": "l'écran de connexion, le bouton Anmelden, la pastille de bascule de profil, le choix de langue",
+   "reserve": "AuthGate a déjà été touché une fois malgré un refus écrit ailleurs (mémoire « le motif d un refus voyage avec le lot », 08.10). Ne pas y poser d'ancre sans un ordre explicite de la coordination."
   },
-  "navg_dix_sept_items": {
-    "constat": "src/legacy/App.jsx:5202-5221 : chaque groupe NAVG porte un data-anker dynamique 'menue-gruppe-'+NOM_DU_GROUPE (ex. KOMMUNIKATION, PERSONAL & KOSTEN, STATISTIK). Les 17 propositions navg.* nomment des ITEMS (unbest, bestaetigungen, kosten, defizit, finanzen, loehne, lohn, lohnauto, material, monat, plan, projekte, quartal, rentab, stamm, ueberwachung, lohn...) et non des groupes.",
-    "pourquoi_l_ancre_de_groupe_ne_suffit_pas": "Plusieurs items vivent dans le meme groupe (ex. 'bestaetigungen' et 'kosten' sont tous deux dans PERSONAL & KOSTEN) et au moins deux ecrans partagent le meme libelle d'item ('Bestaetigungen' existe a la fois dans KOMMUNIKATION sous l'id 'unbest' et dans PERSONAL & KOSTEN sous l'id 'bestaetigungen'). Assigner l'ancre de groupe a un geste qui vise un item precis creerait un FAUX COUVERT.",
-    "recommandation": "Il faut une ancre d'ITEM, pas de groupe, pour les 17 navg.*. A poser par l'app (menu NAVG), pas a inventer en table."
+  "einsatzleiter-antrag-krank": {
+   "geste": "2026-12-01|einsatzleiter|T5 ⑤ · l'Einsatzleitung DÉCIDE une Krankmeldung",
+   "ou": "src/legacy/App.jsx:13040 — le bouton « Bestätigen » / « Genehmigen » de l'écran des Anträge ; aucune ancre entre les lignes 12600 et 13100",
+   "a_nommer": "la décision d'un Antrag et son type"
   },
-  "pistes_a_verifier_par_la_coordination": {
-    "_": "Candidats trouves par grep sur le code de l'app pour une partie des 81 ancres restees non tranchees (liste 'non_tranches_par_manque_de_temps' du fichier ANKER-RESOLUTION-LAUF3.json). Chaque piste doit encore etre confrontee au geste precis du Drehbuch (DREHBUCH-ANKER-VORSCHLAEGE.json) avant toute ecriture en table source : un grep trouve des ancres voisines, pas forcement la bonne maille.",
-    "machbarkeit": "src/modules/projekte/components/MachbarkeitPanel.jsx porte des ancres fines (machbarkeit.panel l.103/124, machbarkeit.anfrage l.129, machbarkeit.pruefen l.169, machbarkeit.tabelle l.245, machbarkeit.varianten l.406...) et src/modules/projekte/components/ProjekteBereich.jsx:743 (machbarkeit.tor), mais aucune ancre nommee exactement 'machbarkeit'. A trancher : le geste vise-t-il l'ouverture du panneau (machbarkeit.tor) ou le panneau lui-meme (machbarkeit.panel) ?",
-    "dokumentation": "src/modules/dokumentation/components/DokumentationBereich.jsx porte des ancres fines (dokumentation.schritte l.252, dokumentation.wahl l.261, dokumentation.meta l.299, dokumentation.aktion l.333, dokumentation.anzeigen l.334, dokumentation.vorschau l.341, dokumentation.archiv l.403, dokumentation.blatt l.488) mais aucune ancre nommee exactement 'dokumentation'. A trancher selon ce que le geste observe.",
-    "menue": "src/legacy/App.jsx porte menue-tutorial (l.5171), menue-favoriten (l.5186), menue-ordnung (l.5273), menue-ordnung-schalter (l.5274), menue-oeffnen (l.5414) mais aucune ancre nommee exactement 'menue'. A trancher selon ce que le geste observe (ouverture du menu = menue-oeffnen est le candidat le plus proche du libelle du geste).",
-    "statistik_defizit": "src/modules/statistik/components/StatistikBereich.jsx:1896 porte data-anker=\"statistik.wirtschaft\" pour la vue 'defizit' : a confronter aux propositions statistik.fuhrpark / statistik.kosten / statistik.material / statistik.quellen / statistik.unterkunft (noms de vue probablement differents, non retrouves par ce grep ; a chercher par 'view ===' dans le meme fichier).",
-    "non_retrouvees_par_ce_grep": "assistent.profile, audit-mappe, baustellen-checkliste.material, cas-zwei-sitzungen, dokument-regel, einsatzleiter-antrag-krank, einsatzleiter-durchfuehrung, fg-startpunkt, fuhrpark-ereignis, fuhrpark-kosten, fuhrpark-nachuntersuchung, fuhrpark-postfach, fuhrpark-tuev, fuhrpark-zuordnung, gf-vorschuss, gf-ziele, kraftstoff-anfrage-motiv, kraftstoff-lohnabzug, lnb-rechnung, lnw-vorbereitung.bemerkung, lohn-absenzen, lohn-abzuege, lohn-azk, lohn-datev, lohn-konditionen, lohn-sigles, lohn-vorschuss-abzug, ma-chat, ma-tab.*, master-diagnose, master-gate-sweep, material-qr, material-schaden, material-storno, material-verlust, mitarbeiter-au-upload, mitarbeiter-krankmeldung, mitarbeiter-rueckgabe, mitarbeiter-tankbeleg, monatsabschluss.*, nachweis-panel, nk-register, nk-register.schritte, notation, planungsassistent, planungsassistent.woche, pruefassistent, rechte-live, schwarzes-brett, sitzungswache, statistik-zuordnung, statistik.fuhrpark, statistik.kosten, statistik.material, statistik.quellen, statistik.unterkunft, tankgeld.alarm, teamleiter-aufgaben, unterkunft-auszug, unterkunft-belegung, unterkunft-vertrag, unterkunft.monatssperre, unterkunft.waechter, verwaltung-dokument-erneuern, verwaltung-dokumente, verwaltung-einladen, verwaltung-pruefungsschein, wochenplan.import, wochenplan.refus-dokument, zeiterfassung.tabelle, neue-version-NOTE, datencenter-blicke-suche-NOTE : aucune n'a ete retrouvee par le motif de grep large employe dans cette passe (recherche groupee par prefixe de module). Chacune demande une recherche ciblee par module (fichier par fichier), non faite faute de temps dans cette passe."
+  "gf-vorschuss": {
+   "geste": "2026-11-27|gf|T5 ⑧ · la Geschäftsführung DÉCIDE le Vorschuss, avec son motif",
+   "ou": "src/legacy/App.jsx:13040 — même écran, même bouton, sans ancre",
+   "a_nommer": "la décision d'un Vorschuss et son motif"
+  },
+  "fuhrpark-zuordnung": {
+   "geste": "2026-11-26|fuhrpark|T10 ① · la Zuordnung d'un véhicule à un homme, avec son Übergabe-Protokoll signé",
+   "ou": "src/modules/fuhrpark/components/FuhrparkBereich.jsx:1360 — la section « ZUORDNUNG — AUTO ↔ MITARBEITER » (vue fzzuord) n'a pas de data-anker",
+   "a_nommer": "la section de la Zuordnung et la carte d'un véhicule",
+   "pourquoi_pas_une_ancre_voisine": "`fp.uebergabe` existe (ligne 1212) mais vit dans la vue fzprotokoll, un AUTRE écran : l'y rendre serait un faux couvert."
+  },
+  "fuhrpark-kosten": {
+   "geste": "2026-11-30|fuhrpark|T10 ② · les Kfz-Kosten du jour sont saisis avec leur Baustelle",
+   "ou": "src/modules/fuhrpark/components/FuhrparkBereich.jsx:1939 — la section « KFZ-KOSTEN » (vue fzkosten) n'a pas de data-anker",
+   "a_nommer": "la section des Kfz-Kosten et la ligne d'une position"
+  },
+  "fuhrpark-ereignis": {
+   "geste": "2026-12-01|fuhrpark|T10 ④ · une PANNE parcourt ses quatre états",
+   "ou": "src/modules/fuhrpark/components/FuhrparkBereich.jsx:1637 — la section « EREIGNISSE » (vue fzereignis) n'a pas de data-anker",
+   "a_nommer": "la section des Ereignisse et l'état d'un événement"
+  },
+  "fuhrpark-nachuntersuchung": {
+   "geste": "2026-12-07|fuhrpark|T10 ⑦ · la TÜV-Nachuntersuchung est posée, le véhicule redevient utilisable le jour même",
+   "ou": "src/modules/fuhrpark/components/FuhrparkBereich.jsx:1637 — la Nachuntersuchung se pose comme un Ereignis de type tuev, et cette section n'a pas d'ancre",
+   "a_nommer": "l'Ereignis de type tuev et son effet sur la Nutzungssperre",
+   "note_de_concept": "Le mot « Nachuntersuchung » n'existe NULLE PART dans l'app (vérifié sur tout src hors bancs et hors i18n) : le geste nomme une notion que l'app ne porte pas sous ce nom. À trancher par la coordination avant de poser une ancre."
+  },
+  "fuhrpark-postfach": {
+   "geste": "2026-12-07|fuhrpark|T10 ⑧ · le Fahrzeugpostfach reçoit la pièce ADAC, les Fahrten se lisent par jour, semaine, mois et tout",
+   "ou": "src/modules/fuhrpark/components/FuhrparkBereich.jsx:1268 (la section « FAHRZEUGPOSTFACH — JE FAHRZEUG ») et 1002 (le composant FahrzeugPostfach lui-même) — aucune ancre dans les deux",
+   "a_nommer": "le Postfach d'un véhicule et la liste de ses pièces"
+  },
+  "lnb-rechnung": {
+   "geste": "2026-12-08|lnb|T1 ⑭ · la Rechnung porte le Leistungszeitraum qui contient la Schicht, et son montant se retrouve au DATEV",
+   "ou": "src/modules/ln/components/RechnungAbgleich.jsx:166 — zéro data-anker et zéro data-testid dans tout le fichier",
+   "a_nommer": "l'écran de l'Abgleich, la ligne d'une Rechnung, son Leistungszeitraum et son montant"
+  },
+  "lohn-absenzen": {
+   "geste": "2026-12-03|lohn|T5 ⑧ · le Lohn paie ou ne paie pas l'absence SELON LA VERTRAGSART, et la ligne dit laquelle",
+   "ou": "src/modules/lohn/components/LohnBereich.jsx:1866-1893 — la grille « Absenz × Vertragsart » ; le fichier entier ne porte qu'UNE ancre (`lohn.export-gesamt`, ligne 966)",
+   "a_nommer": "la grille Absenz × Vertragsart et la cellule d'une règle"
+  },
+  "lohn-azk": {
+   "geste": "2026-12-09|lohn|T8 ⑪ · décembre reprend le VORMONAT AZK de novembre, et le Lohn-Monat Dezember est partiel et le dit",
+   "ou": "src/modules/lohn/components/NachweisTab.jsx:139 (le champ du Vormonat AZK) — zéro ancre dans tout le fichier",
+   "a_nommer": "le champ du Vormonat AZK, sa source (saisi à la main ou calculé) et la mention « partiel »"
+  },
+  "lohn-datev": {
+   "geste": "2026-12-06|lohn|T8 ⑩ · le DATEV de novembre sort après la refermeture, aux mêmes montants que le Lohn-Monat",
+   "ou": "src/modules/lohn/components/LohnBereich.jsx:963 — le bouton « DATEV » n'a pas d'ancre, alors que son voisin « Gesamt » (ligne 966) en a une",
+   "a_nommer": "le bouton d'export DATEV"
+  },
+  "lohn-sigles": {
+   "geste": "2026-12-03|lohn|T14 ⑤ · la paie lit les sigles PAR CODE et non par leur nom (BAE 250, ATWS BED 400)",
+   "ou": "src/legacy/App.jsx:13530 — la ligne de détail `tr.lm-det` porte une CLASSE CSS, pas une ancre, et la cellule du montant par fonction n'en a aucune",
+   "a_nommer": "la cellule d'un montant avec le CODE de sa fonction en attribut — c'est le code qui fait foi, pas le nom (mémoire « sigle renommé, code gardé »)"
+  },
+  "master-monat-oeffnen": {
+   "geste": "2026-12-06|master|T8 ⑨ · le Master ROUVRE le mois de novembre avec son motif, puis le referme",
+   "ou": "src/modules/abschluss/components/MonatsAbschluss.jsx:313-315 (les deux boutons de fermeture et de réouverture) ; zéro ancre dans tout le fichier",
+   "a_nommer": "le panneau du Monatsabschluss, le bouton de réouverture et le champ du motif"
+  },
+  "monatsabschluss.oktober": {
+   "geste": "2026-11-27|lohn|T8 ① · octobre est DÉJÀ clos et refuse toute saisie en nommant son motif",
+   "ou": "src/modules/abschluss/components/MonatsAbschluss.jsx — zéro ancre dans tout le fichier",
+   "a_nommer": "l'état verrouillé d'un mois et le refus qui le nomme"
+  },
+  "monatsabschluss.lohn": {
+   "geste": "2026-12-03|lohn|T8 ③ · le Lohn-Monat NOVEMBER est posé puis VERROUILLÉ",
+   "ou": "src/modules/abschluss/components/MonatsAbschluss.jsx:313 — zéro ancre",
+   "a_nommer": "le verrou du domaine Lohn et son état"
+  },
+  "monatsabschluss.buero": {
+   "geste": "2026-12-03|lohn|T8 ④ · le Büro-Monat de novembre est verrouillé avec lui",
+   "ou": "src/modules/abschluss/components/MonatsAbschluss.jsx:313 — zéro ancre",
+   "a_nommer": "le verrou du domaine Büro et son état"
+  },
+  "monatsabschluss.statistik": {
+   "geste": "2026-12-03|statistiker|T8 ⑤ · la Statistik et les Rechnungen de novembre se verrouillent, une Kostenzuordnung de novembre refuse avec son motif",
+   "ou": "src/modules/abschluss/components/MonatsAbschluss.jsx:313 — zéro ancre",
+   "a_nommer": "le verrou du domaine Statistik et son état",
+   "note_commune_aux_quatre": "Les quatre `monatsabschluss.*` demandent une ancre PAR DOMAINE (lohn, buero, statistik) plus une pour le mois : une ancre unique sur le panneau créerait un faux couvert entre quatre gestes qui parlent de quatre verrous différents."
+  },
+  "material-qr": {
+   "geste": "2026-11-26|material|T4 ① · Ausgabe par QR, la permission de l'appareil est demandée AU MOMENT où elle sert, et un refus se distingue d'un « pas encore demandé » (clause 460)",
+   "ou": "src/modules/material/components/MaterialVerfolgung.jsx:300 — l'ouverture du scan ; le fichier entier ne porte qu'UNE ancre (`material.journal.liste`, ligne 1206) et aucune ne nomme la caméra ni sa permission",
+   "a_nommer": "l'ouverture du scan, la demande de permission, et les TROIS états de la permission (accordée, refusée, pas encore demandée) — la clause 460 exige que le refus se distingue de l'absence de demande, donc une ancre qui PORTE l'état, pas une ancre muette"
+  },
+  "material-verlust": {
+   "geste": "2026-12-02|material|T4 ⑤ · un Verlust est consigné avec son motif et son porteur",
+   "ou": "src/modules/material/components/MaterialVerfolgung.jsx:1502 — le bouton « ✖ Verlust » n'a pas d'ancre",
+   "a_nommer": "le geste du Verlust, son motif et son porteur"
+  },
+  "material-schaden": {
+   "geste": "2026-12-02|mitarbeiter|T4 ④ · un Schaden est rendu (DEFEKT, photo) : ce n'est PAS un Verlust",
+   "ou": "src/modules/material/components/MaterialVerfolgung.jsx:1504 — le bouton « 💥 Schaden » n'a pas d'ancre",
+   "a_nommer": "le geste du Schaden, DISTINCT de celui du Verlust — c'est la distinction même que le geste mesure, donc deux ancres et jamais une"
+  },
+  "mitarbeiter-rueckgabe": {
+   "geste": "2026-11-28|mitarbeiter|T4 ③ · Rückgabe complète puis Teilrückgabe : le reste demeure « noch bei mir »",
+   "ou": "src/modules/material/components/MaterialMaBereich.jsx:415 — le bouton « Ins Lager zurückbringen » n'a pas d'ancre (le fichier n'en porte qu'une, `ma-material-scan`, ligne 183)",
+   "a_nommer": "le geste de la Rückgabe et la quantité qui reste chez l'homme"
+  },
+  "mitarbeiter-tankbeleg": {
+   "geste": "2026-11-27|mitarbeiter|T3 ④ · le Tankbeleg de la même demande est déposé, photo comprise",
+   "ou": "src/modules/kraftstoff/components/MeineAnfragen.jsx:117 (« Beleg oder PDF hinzufügen ») et 36 (le composant BelegUpload) — zéro ancre dans tout le fichier",
+   "a_nommer": "le dépôt d'un Beleg, la pièce déposée, et la demande à laquelle elle se rattache"
+  },
+  "mitarbeiter-au-upload": {
+   "geste": "2026-11-30|mitarbeiter|T5 ④ · au J+3 M10 TÉLÉVERSE son AU, le palier « ERINNERT · 3 TAGE » s'éteint et le dossier se ferme",
+   "ou": "src/legacy/App.jsx:21325 — le champ de fichier de l'AntragModal (ligne 21208) ; aucune ancre dans le modal",
+   "a_nommer": "le dépôt de l'AU et le palier de rappel qui s'éteint"
+  },
+  "unterkunft-auszug": {
+   "geste": "2026-12-07|unterkunft|T9 ⑧ · l'Auszug est posé puis repris, et l'économie RÉELLE se compare à la prévue (jamais « −0 »)",
+   "ou": "src/modules/unterkunft/components/UnterkunftHaeuser.jsx:523-532 — le bouton « Auszug zurücknehmen » n'a pas d'ancre, alors que ses voisins de la même carte en ont (`unterkunft.haeuser.karte.einquartieren`, `unterkunft.haeuser.karte.zahlung`)",
+   "a_nommer": "le geste de l'Auszug, celui de sa reprise, et l'économie réalisée face à l'économie prévue"
+  },
+  "verwaltung-einladen": {
+   "geste": "2026-12-09|verwaltung · COMPTES, clauses 390 et 391",
+   "ou": "src/legacy/App.jsx:17481 (le bouton « Einladen » de KontoView, qui commence ligne 17186) — aucune ancre dans tout l'écran du compte",
+   "a_nommer": "l'invitation, la réinvitation, et les quatre gestes refusés avec leur motif (setRole, resetPassword, setActive, delete)",
+   "note": "Ce geste dépend en plus d'un déploiement qui n'est pas le nôtre (fonction serveur admin-accounts, clause 409) : il sort BLOCKED s'il ne peut pas se jouer."
+  },
+  "notation": {
+   "geste": "2026-12-06|gf|T11 ⑤ · la Notation et la Schuldfrage sont posées sur un fait du lauf, avec la Stellungnahme de l'intéressé",
+   "ou": "src/modules/notation/components/StellungnahmeBereich.jsx — zéro data-anker et zéro data-testid dans TOUT le module notation (quatre fichiers : StellungnahmeBereich.jsx, MaStellungnahme.jsx, StellungnahmeBanner.jsx, AushangWarnung.jsx)",
+   "a_nommer": "l'écran de la Notation, la Schuldfrage, et la Stellungnahme de l'intéressé"
+  },
+  "schwarzes-brett": {
+   "geste": "2026-11-27|gf|T11 ④ · le Schwarzes Brett publie un Aushang, « gelesen & verstanden » est demandé et se compte",
+   "ou": "src/modules/anschlaege/components/SchwarzesBrett.jsx — zéro ancre dans tout le fichier ; le compteur des lectures est à la ligne 275",
+   "a_nommer": "la publication d'un Aushang, sa cible, sa pièce jointe, et le compte des « gelesen & verstanden »",
+   "note": "Le côté Mitarbeiter est déjà ancré (`sakra-mappe-aushang`, src/modules/anschlaege/components/MappeAushaenge.jsx:42) : le manque est du côté de celui qui PUBLIE."
+  },
+  "statistik.kosten": {
+   "geste": "2026-12-03|statistiker|T1 ⑬ · la Statistik rend les mêmes heures et le même coût de main d'œuvre pour la même Baustelle",
+   "ou": "src/modules/statistik/components/StatistikBereich.jsx:1351 (KostenTab, vue statkosten) — tout l'écran de la Statistik ne porte qu'UNE ancre, `statistik.wirtschaft` (ligne 1896), qui est celle de la vue defizit",
+   "a_nommer": "l'écran des Kosten, et la ligne d'une Baustelle avec ses heures et son coût de main d'œuvre"
+  },
+  "statistik.quellen": {
+   "geste": "2026-12-03|statistiker|T3 ⑪ · Σ Belege à 8 400 € par la source kraftstoff, le Leitstand rend Σ LIBÉRÉ, et les deux se lisent",
+   "ou": "src/modules/statistik/components/StatistikBereich.jsx:1594 — la section « KOSTEN AUS DEN ABTEILUNGEN », sans ancre",
+   "a_nommer": "la somme PAR SOURCE, avec le nom de la source en attribut"
+  },
+  "statistik.material": {
+   "geste": "2026-12-03|statistiker|T4 ⑦ · 5 950 € par la source material, et la Kostenzuordnung dit par quelle Baustelle",
+   "ou": "src/modules/statistik/components/StatistikBereich.jsx:1594 — même section, sans ancre",
+   "a_nommer": "la même somme par source, lisible pour material"
+  },
+  "statistik.unterkunft": {
+   "geste": "2026-12-03|statistiker|T9 ⑦ · 6 500 € par la source unterkunft, par chantier",
+   "ou": "src/modules/statistik/components/StatistikBereich.jsx:1594 — même section, sans ancre",
+   "a_nommer": "la même somme par source, lisible pour unterkunft"
+  },
+  "statistik.fuhrpark": {
+   "geste": "2026-12-03|statistiker|T10 ⑥ · 4 910 € par la source fuhrpark, chaque position sur SA Baustelle",
+   "ou": "src/modules/statistik/components/StatistikBereich.jsx:1594 — même section, sans ancre",
+   "a_nommer": "la même somme par source, lisible pour fuhrpark",
+   "note_commune_aux_quatre": "UNE seule ancre sur la section ne suffit pas : les quatre gestes lisent quatre SOURCES différentes sur le même écran, et une ancre unique les rendrait tous verts ensemble. Il faut l'ancre de la section PLUS un attribut de source par ligne — la maison le fait déjà ailleurs, `data-beleg-art` dans src/modules/statistik/components/Wirtschaft.jsx:109."
+  },
+  "statistik-zuordnung": {
+   "geste": "2026-11-30|statistiker|T10 ③ · le Statistiker AFFECTE les mêmes Kfz-Kosten le jour même, dans une vague séparée",
+   "ou": "src/modules/statistik/components/StatistikBereich.jsx:530 — la section « KOSTEN-ZUORDNUNG — VORSCHLÄGE » (vue statzuord), sans ancre ; l'inventaire au-dessus d'elle (src/modules/statistik/components/KostenInventar.jsx:248) n'en a pas davantage",
+   "a_nommer": "la file des Vorschläge de Zuordnung, la ligne d'une position et sa source"
+  },
+  "master-gate-sweep": {
+   "geste": "2026-11-29|master|T14 ② · une porte nouvelle est poussée sous le MAUVAIS ACTEUR, une fois par famille nouvelle, et le refus NOMME son motif à l'écran",
+   "ou": "aucun fichier unique : le refus n'est pas un élément, c'est un comportement réparti. La maison a une ancre de refus PAR ÉCRAN (`nk.refus` NkRegister.jsx:228, `dokument.refus` DokumentAnsicht.jsx:870, `kontrolle.refus` KontrolleVorbereiten.jsx:277, `ln-postfach.refus` LnPostfach.jsx:844, `lnw-bearbeiten.refus` LnwBearbeiten.jsx:171, `kunden.refus` KundenStammdaten.jsx:201, `funktionsliste.refus` FunktionsListe.jsx:281, et le gabarit `${anker}-refus` de NamensWahl.jsx:274), et le refus de navigation sort en toast (src/legacy/App.jsx:4597).",
+   "recommandation": "Rendre ce geste à un PROCESS nommé plutôt qu'à une ancre : écrire l'une des ancres de refus ci-dessus serait un faux couvert pour toutes les autres familles que le geste doit pousser. Même décision qu'au geste `push`."
+  },
+  "rechte-live": {
+   "geste": "2026-12-01|gf|T14 ③ · un droit est RETIRÉ en session vivante : l'action refuse SANS rechargement, le droit rendu, la même action passe",
+   "ou": "src/legacy/App.jsx:4569 (`rechtNochDa`) et 4597 (le refus) — le refus sort en toast, et un toast ne porte aucune ancre dans cette app",
+   "recommandation": "Soit l'app donne une ancre au toast de refus de navigation, qui est le refus le plus emprunté de la maison, soit le geste se rend à un process nommé. À trancher par la coordination : donner une ancre à un toast est une décision d'écran, pas une décision de banc."
+  },
+  "neue-version": {
+   "geste": "2026-12-04|mitarbeiter|T13 ⑥ · la MISE À JOUR de l'app arrive PENDANT une saisie : elle se fait seule, sans que personne l'accepte, et la saisie survit (clause 371)",
+   "ou": "aucun élément : le geste mesure justement qu'AUCUN écran ne paraît. Il n'y a rien à ancrer, et `dokument.neue-version` (DokumentAnsicht.jsx:1001) parle de la version d'un DOCUMENT, pas de celle de l'application.",
+   "recommandation": "Rendre ce geste à un process nommé — le Service Worker et la survie de la saisie — comme `push`."
+  },
+  "push": {
+   "geste": "2026-12-09|mitarbeiter|T13 ⑨ · le PUSH vers l'appareil se mesure AU TEMPS RÉEL, hors de l'horloge de test",
+   "ou": "src/modules/notifications/components/PushOptIn.jsx:76,98 (`push.aktiv`, `push.aktivieren`) — ces deux ancres couvrent l'OPT-IN, pas la RÉCEPTION",
+   "recommandation": "La réception d'une notification sur l'appareil est un événement du système d'exploitation, pas un élément d'écran. Rendre ce geste à un process nommé plutôt qu'à une ancre approximative."
   }
+ },
+ "manques_fins_sous_une_ancre_qui_existe": {
+  "_": "Ces gestes SONT résolus : ils ont une ancre réelle. Mais l'élément précis qu'ils touchent n'en a pas encore une à lui. Rien n'est bloqué ; c'est la finesse qui manque, et elle se note pour la prochaine passe d'ancres de l'app.",
+  "baustellen-checkliste.material": "Résolu par `checkliste.schirm` et `checkliste.teil-a` (src/modules/projekte/components/Checkliste.jsx:222 et 340). La table « A.4 Material », objet exact du geste T4 ②, est une Kontrolltabelle sans ancre propre (ligne 354).",
+  "dokumentation.bautagebuch": "Résolu par `dokumentation.wahl` et `dokumentation.blatt`. Le bouton « Für den Auftraggeber (PDF) », la variante même que le geste T11 ⑦ demande, n'a pas d'ancre (src/modules/dokumentation/components/DokumentationBereich.jsx:384).",
+  "unterkunft.monatssperre": "Résolu par `unterkunft.haeuser.karte.zahlung` et `unterkunft.haeuser.zahlung.speichern`, le geste qui REFUSE. Le refus lui-même vient de `monatSperrePruefen` (src/modules/unterkunft/repository.js:56) et sort en toast, sans ancre.",
+  "qm-lohn-lesen": "Résolu par `menue-eintrag-loehne` et `menue-eintrag-lohnauto`, les deux vues que le geste T7 ⑨ nomme. Aucune des deux ne porte de marque d'écran « lecture seule » ancrée : le seul endroit où « schreibgeschützt » se lit est l'infobulle de `lohn.export-gesamt` (src/modules/lohn/components/LohnBereich.jsx:966).",
+  "master-diagnose": "Résolu par `dg.pruefungen` et `dg.system-health` (src/modules/diagnose/components/DiagnoseView.jsx:223 et 1049). La table du Gate Sweep elle-même n'a aucune ancre (src/modules/diagnose/components/GateSweepTafel.jsx:52).",
+  "wochenplan.refus-dokument": "Résolu par `k2-gemeldet-refus`, instancié par NamensWahl (anker=\"k2-gemeldet\", src/legacy/App.jsx:10476 ; la zone du refus est à NamensWahl.jsx:274). C'est une ancre de GABARIT : elle n'est confirmée que parce que sa base `k2-gemeldet` est elle-même une ancre connue."
+ }
 }

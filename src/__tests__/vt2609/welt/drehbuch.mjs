@@ -548,7 +548,7 @@ const akteVon = (iso) => (akt1.find((p) => iso >= p.von && iso <= p.bis) || {}).
 // Une ancre que l'app n'écrit nulle part n'est pas une ancre attendue, c'est
 // une promesse : elle passe sous `ankerVorschlag` et jamais sous `anker`.
 const ANKER = ankerWelt(process.cwd());
-const PRUEFUNG = ankerPruefen(tage, ANKER.set);
+const PRUEFUNG = ankerPruefen(tage, ANKER.set, ANKER.gabarit);
 
 const J0 = plusTage(DATENSATZ.periode.von, -1);
 let md = `# VT2609 : le Drehbuch des 14 jours, jour par jour et profil par profil\n\n`;
@@ -590,7 +590,7 @@ const nKette = KETTEN.length;
 const gedeckt = new Set();
 for (const t of json.tage) for (const gs of Object.values(t.profile)) for (const g of gs) for (const d of g.deckt || []) gedeckt.add(d);
 console.log(`VT2609 · Drehbuch v3 écrit — ${TAGE.length} jours, ${ORDNUNG.length} profils, ${n} gestes, ${nKette} maillons de chaîne, ${gedeckt.size} éléments couverts par un geste (${ZIEL})`);
-console.log(`VT2609 · ancres — ${ANKER.set.size} ancres connues de l'app (trois sources : registre de couverture, registre P5, code), ${PRUEFUNG.bestaetigt} ancres de geste CONFIRMÉES, ${PRUEFUNG.vorschlaege.size} seulement PROPOSÉES`);
+console.log(`VT2609 · ancres — ${ANKER.set.size} ancres connues de l'app (trois sources : registre de couverture, registre P5, code) et ${ANKER.quellen.gabarit} gabarit(s) de famille (${ANKER.gabarit.praefixe.length} préfixe(s), ${ANKER.gabarit.suffixe.length} suffixe(s)), ${PRUEFUNG.bestaetigt} ancres de geste CONFIRMÉES, ${PRUEFUNG.vorschlaege.size} seulement PROPOSÉES`);
 if (PRUEFUNG.vorschlaege.size) {
   const liste = [...PRUEFUNG.vorschlaege.entries()].sort();
   writeFileSync(join(ZIEL, "DREHBUCH-ANKER-VORSCHLAEGE.json"), JSON.stringify(

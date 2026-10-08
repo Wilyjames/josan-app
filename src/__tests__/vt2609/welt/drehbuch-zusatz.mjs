@@ -51,7 +51,7 @@ export function zusatzGesten({ repere, ketten, profils }) {
       deckt: ["schirm-p5:import-vorschau", "klausel:463", "klausel:466", "klausel:464", "klausel:465", "klausel:397", "klausel:440", "klausel:250", "klausel:224"] });
   g(repere.J3, "einsatzleiter",
     "Import RÉEL du classeur DISPO-LAUF3-KW49.xlsx dans le Wochenplan : la semaine du 30.11 au 06.12 entre par l'import, et ses 73 lignes de plan se retrouvent dans la grille, puis dans le Lohn et dans le Leistungsnachweis. Un réimport du même classeur ne duplique rien et n'écrase aucune correction humaine (règle 31 du Wortlaut 223)",
-    { anker: ["wochenplan.import"], kette: "T2", deckt: ["klausel:220", "klausel:434", "klausel:433", "klausel:377", "klausel:414"] });
+    { anker: ["plan.import-vorschau", "import-vorschau.fuss.bestaetigen"], kette: "T2", deckt: ["klausel:220", "klausel:434", "klausel:433", "klausel:377", "klausel:414"] });
 
   // ----------------------------------------------------------
   //  3. LA PASSE D'EXPÉRIENCE, UN PROFIL À LA FOIS (§4 point 3)
@@ -71,7 +71,7 @@ export function zusatzGesten({ repere, ketten, profils }) {
     const jours = [repere.J11, repere.J12, repere.J13, repere.J14];
     g(jours[i % jours.length], profil,
       `EXPÉRIENCE · les écrans de ce profil sont mesurés à TROIS réglages, par les instruments de la maison et jamais à l'œil : téléphone vertical à 375 px, mode sombre (prefers-color-scheme), police au cran 140 %. La règle : aucun défilement horizontal de la page, aucun texte coupé ni chevauchant, aucune hauteur qui suit les données sans borne, chaque panneau défile dans son cadre avec son en-tête hors du défilement, et le menu reste tenu au cran 140 %`,
-      { anker: ["erfahrung-karte"],
+      { anker: ["erfahrung.wirt", "erfahrung.karte"],
         deckt: i === 0 ? ["schirm-p5:erfahrung-karte", "klausel:403", "klausel:405", "klausel:474", "klausel:441", "klausel:442", "klausel:443", "klausel:453", "klausel:457", "klausel:462", "klausel:307", "klausel:412", "klausel:418", "klausel:421", "klausel:425", "klausel:437", "klausel:459", "klausel:202", "klausel:206", "klausel:207", "klausel:208", "klausel:228", "klausel:338", "klausel:343", "klausel:344", "klausel:399", "klausel:430", "klausel:444", "klausel:447", "klausel:489", "klausel:495"] : undefined });
   });
 
@@ -87,7 +87,7 @@ export function zusatzGesten({ repere, ketten, profils }) {
   // ----------------------------------------------------------
   g(repere.J14, "master",
     "SESSION DE 25 MINUTES · au TEMPS RÉEL, hors de l'horloge de test, une seule fois et seule sur le pool : une session ouverte reste inactive vingt-cinq minutes, l'avertissement de la dernière minute paraît, puis la session se ferme d'elle-même ; un mouvement de souris pendant l'attente la prolonge, et une horloge illisible ou qui recule ne déconnecte PAS",
-    { anker: ["sitzungswache"], deckt: ["klausel:395"] });
+    { anker: ["sitzung.warnung", "sitzung.bleiben"], deckt: ["klausel:395"] });
 
   // ----------------------------------------------------------
   //  5. LES CLOCHES DE CHAQUE MAILLON, CHEZ LE BON PROFIL (§4 point 5)
@@ -113,7 +113,7 @@ export function zusatzGesten({ repere, ketten, profils }) {
   [...parEmpfaenger.entries()].sort().forEach(([empfaenger, liste], i) => {
     g(repere.J14, empfaenger,
       `CLOCHES · ce profil relit les cloches que les maillons de chaîne lui ont envoyées (${liste.join(", ")}) : chacune est ARRIVÉE, elle nomme son objet, elle s'ouvre sur lui, et elle se retire une fois lue. Une cloche attendue qui manque est un défaut, et une cloche arrivée chez le mauvais profil aussi`,
-      { anker: ["glocke"], deckt: i === 0 ? ["ansicht:postfach", "klausel:477"] : undefined });
+      { anker: ["schale-glocke", "schale-glocke-panel"], deckt: i === 0 ? ["ansicht:postfach", "klausel:477"] : undefined });
   });
 
   // ----------------------------------------------------------
