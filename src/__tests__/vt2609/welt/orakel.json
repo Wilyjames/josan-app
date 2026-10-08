@@ -895,5 +895,527 @@
     "rechnungen": 8,
     "phasen": 3,
     "tage": 14
+  },
+  "wirtschaft": {
+    "_": "Les trois niveaux d'Erlös et la complétude AVANT le mot déficit, par Baustelle (Wirtschaft.jsx) — dérivés de erloesStufenJeBaustelle/vollstaendigkeit/defizitUrteil, jamais recalculés ici.",
+    "B01": {
+      "fakturiert": {
+        "wert": 34400,
+        "fest": true
+      },
+      "eingegangen": {
+        "wert": 34400,
+        "fest": true
+      },
+      "erbrachtOffen": {
+        "fest": true,
+        "schaetzung": 0
+      },
+      "vollstaendigkeit": {
+        "prozent": 100,
+        "stufe": "vollstaendig",
+        "luecken": 0
+      },
+      "urteil": {
+        "urteil": "kein_defizit",
+        "wort": "Kein Defizit"
+      }
+    },
+    "B02": {
+      "fakturiert": {
+        "wert": 27500,
+        "fest": true
+      },
+      "eingegangen": {
+        "wert": 27500,
+        "fest": true
+      },
+      "erbrachtOffen": {
+        "fest": true,
+        "schaetzung": 0
+      },
+      "vollstaendigkeit": {
+        "prozent": 100,
+        "stufe": "vollstaendig",
+        "luecken": 0
+      },
+      "urteil": {
+        "urteil": "kein_defizit",
+        "wort": "Kein Defizit"
+      }
+    },
+    "B03": {
+      "fakturiert": {
+        "wert": 30600,
+        "fest": true
+      },
+      "eingegangen": {
+        "wert": 30600,
+        "fest": true
+      },
+      "erbrachtOffen": {
+        "fest": true,
+        "schaetzung": 0
+      },
+      "vollstaendigkeit": {
+        "prozent": 100,
+        "stufe": "vollstaendig",
+        "luecken": 0
+      },
+      "urteil": {
+        "urteil": "kein_defizit",
+        "wort": "Kein Defizit"
+      }
+    },
+    "B04": {
+      "fakturiert": {
+        "wert": 18500,
+        "fest": true
+      },
+      "eingegangen": {
+        "wert": 18500,
+        "fest": true
+      },
+      "erbrachtOffen": {
+        "fest": true,
+        "schaetzung": 0
+      },
+      "vollstaendigkeit": {
+        "prozent": 100,
+        "stufe": "vollstaendig",
+        "luecken": 0
+      },
+      "urteil": {
+        "urteil": "defizit_bestaetigt",
+        "wort": "Defizit bestätigt"
+      }
+    },
+    "B05": {
+      "fakturiert": {
+        "wert": 21000,
+        "fest": true
+      },
+      "eingegangen": {
+        "wert": 21000,
+        "fest": true
+      },
+      "erbrachtOffen": {
+        "fest": true,
+        "schaetzung": 0
+      },
+      "vollstaendigkeit": {
+        "prozent": 100,
+        "stufe": "vollstaendig",
+        "luecken": 0
+      },
+      "urteil": {
+        "urteil": "kein_defizit",
+        "wort": "Kein Defizit"
+      }
+    },
+    "B06": {
+      "fakturiert": {
+        "wert": 38600,
+        "fest": true
+      },
+      "eingegangen": {
+        "wert": 38600,
+        "fest": true
+      },
+      "erbrachtOffen": {
+        "fest": true,
+        "schaetzung": 0
+      },
+      "vollstaendigkeit": {
+        "prozent": 100,
+        "stufe": "vollstaendig",
+        "luecken": 0
+      },
+      "urteil": {
+        "urteil": "kein_defizit",
+        "wort": "Kein Defizit"
+      }
+    },
+    "B07": {
+      "fakturiert": {
+        "wert": 18700,
+        "fest": true
+      },
+      "eingegangen": {
+        "wert": 18700,
+        "fest": true
+      },
+      "erbrachtOffen": {
+        "fest": true,
+        "schaetzung": 0
+      },
+      "vollstaendigkeit": {
+        "prozent": 100,
+        "stufe": "vollstaendig",
+        "luecken": 0
+      },
+      "urteil": {
+        "urteil": "kein_defizit",
+        "wort": "Kein Defizit"
+      }
+    }
+  },
+  "bueroMonat": {
+    "_": "La photo bueroLohnMonat() par mois et par homme de bureau — heures ERFASST, heures qui FONT FOI (geprueft), Bürolohn ou salaire fixe, Soll de la configuration (bueroSoll). Un homme sans ligne de bureau ce mois-là est ABSENT de la section, jamais un zéro inventé.",
+    "2026-11": {
+      "m01": {
+        "erfasst": 4,
+        "stunden": 4,
+        "betrag": 235.2,
+        "fix": false,
+        "soll": {
+          "tag": null,
+          "woche": null,
+          "monat": null
+        }
+      },
+      "m02": {
+        "erfasst": 4,
+        "stunden": 4,
+        "betrag": 211.2,
+        "fix": false,
+        "soll": {
+          "tag": null,
+          "woche": null,
+          "monat": null
+        }
+      },
+      "m03": {
+        "erfasst": 4,
+        "stunden": 4,
+        "betrag": 206.4,
+        "fix": false,
+        "soll": {
+          "tag": null,
+          "woche": null,
+          "monat": null
+        }
+      },
+      "m04": {
+        "erfasst": 4,
+        "stunden": 4,
+        "betrag": 240,
+        "fix": false,
+        "soll": {
+          "tag": null,
+          "woche": null,
+          "monat": null
+        }
+      },
+      "m05": {
+        "erfasst": 4,
+        "stunden": 4,
+        "betrag": 201.6,
+        "fix": false,
+        "soll": {
+          "tag": null,
+          "woche": null,
+          "monat": null
+        }
+      },
+      "m06": {
+        "erfasst": 4,
+        "stunden": 4,
+        "betrag": 196.8,
+        "fix": false,
+        "soll": {
+          "tag": null,
+          "woche": null,
+          "monat": null
+        }
+      },
+      "m07": {
+        "erfasst": 4,
+        "stunden": 4,
+        "betrag": 244.8,
+        "fix": false,
+        "soll": {
+          "tag": null,
+          "woche": null,
+          "monat": null
+        }
+      },
+      "m08": {
+        "erfasst": 4,
+        "stunden": 4,
+        "betrag": 206.4,
+        "fix": false,
+        "soll": {
+          "tag": null,
+          "woche": null,
+          "monat": null
+        }
+      },
+      "m09": {
+        "erfasst": 4,
+        "stunden": 4,
+        "betrag": 206.4,
+        "fix": false,
+        "soll": {
+          "tag": null,
+          "woche": null,
+          "monat": null
+        }
+      },
+      "m10": {
+        "erfasst": 4,
+        "stunden": 4,
+        "betrag": 240,
+        "fix": false,
+        "soll": {
+          "tag": null,
+          "woche": null,
+          "monat": null
+        }
+      },
+      "m11": {
+        "erfasst": 4,
+        "stunden": 4,
+        "betrag": 230.4,
+        "fix": false,
+        "soll": {
+          "tag": null,
+          "woche": null,
+          "monat": null
+        }
+      },
+      "m12": {
+        "erfasst": 4,
+        "stunden": 4,
+        "betrag": 196.8,
+        "fix": false,
+        "soll": {
+          "tag": null,
+          "woche": null,
+          "monat": null
+        }
+      },
+      "m13": {
+        "erfasst": 4,
+        "stunden": 4,
+        "betrag": 187.2,
+        "fix": false,
+        "soll": {
+          "tag": null,
+          "woche": null,
+          "monat": null
+        }
+      },
+      "m14": {
+        "erfasst": 4,
+        "stunden": 4,
+        "betrag": 273.6,
+        "fix": false,
+        "soll": {
+          "tag": null,
+          "woche": null,
+          "monat": null
+        }
+      },
+      "m15": {
+        "erfasst": 4,
+        "stunden": 4,
+        "betrag": 201.6,
+        "fix": false,
+        "soll": {
+          "tag": null,
+          "woche": null,
+          "monat": null
+        }
+      }
+    },
+    "2026-12": {
+      "m01": {
+        "erfasst": 4,
+        "stunden": 4,
+        "betrag": 235.2,
+        "fix": false,
+        "soll": {
+          "tag": null,
+          "woche": null,
+          "monat": null
+        }
+      },
+      "m02": {
+        "erfasst": 4,
+        "stunden": 4,
+        "betrag": 211.2,
+        "fix": false,
+        "soll": {
+          "tag": null,
+          "woche": null,
+          "monat": null
+        }
+      },
+      "m03": {
+        "erfasst": 4,
+        "stunden": 4,
+        "betrag": 206.4,
+        "fix": false,
+        "soll": {
+          "tag": null,
+          "woche": null,
+          "monat": null
+        }
+      },
+      "m04": {
+        "erfasst": 4,
+        "stunden": 4,
+        "betrag": 240,
+        "fix": false,
+        "soll": {
+          "tag": null,
+          "woche": null,
+          "monat": null
+        }
+      },
+      "m05": {
+        "erfasst": 4,
+        "stunden": 4,
+        "betrag": 201.6,
+        "fix": false,
+        "soll": {
+          "tag": null,
+          "woche": null,
+          "monat": null
+        }
+      },
+      "m06": {
+        "erfasst": 4,
+        "stunden": 4,
+        "betrag": 196.8,
+        "fix": false,
+        "soll": {
+          "tag": null,
+          "woche": null,
+          "monat": null
+        }
+      },
+      "m07": {
+        "erfasst": 4,
+        "stunden": 4,
+        "betrag": 244.8,
+        "fix": false,
+        "soll": {
+          "tag": null,
+          "woche": null,
+          "monat": null
+        }
+      },
+      "m08": {
+        "erfasst": 4,
+        "stunden": 4,
+        "betrag": 206.4,
+        "fix": false,
+        "soll": {
+          "tag": null,
+          "woche": null,
+          "monat": null
+        }
+      },
+      "m09": {
+        "erfasst": 4,
+        "stunden": 4,
+        "betrag": 206.4,
+        "fix": false,
+        "soll": {
+          "tag": null,
+          "woche": null,
+          "monat": null
+        }
+      },
+      "m10": {
+        "erfasst": 4,
+        "stunden": 4,
+        "betrag": 240,
+        "fix": false,
+        "soll": {
+          "tag": null,
+          "woche": null,
+          "monat": null
+        }
+      },
+      "m11": {
+        "erfasst": 4,
+        "stunden": 4,
+        "betrag": 230.4,
+        "fix": false,
+        "soll": {
+          "tag": null,
+          "woche": null,
+          "monat": null
+        }
+      },
+      "m12": {
+        "erfasst": 4,
+        "stunden": 4,
+        "betrag": 196.8,
+        "fix": false,
+        "soll": {
+          "tag": null,
+          "woche": null,
+          "monat": null
+        }
+      },
+      "m13": {
+        "erfasst": 4,
+        "stunden": 4,
+        "betrag": 187.2,
+        "fix": false,
+        "soll": {
+          "tag": null,
+          "woche": null,
+          "monat": null
+        }
+      },
+      "m14": {
+        "erfasst": 4,
+        "stunden": 4,
+        "betrag": 273.6,
+        "fix": false,
+        "soll": {
+          "tag": null,
+          "woche": null,
+          "monat": null
+        }
+      },
+      "m15": {
+        "erfasst": 4,
+        "stunden": 4,
+        "betrag": 201.6,
+        "fix": false,
+        "soll": {
+          "tag": null,
+          "woche": null,
+          "monat": null
+        }
+      }
+    }
+  },
+  "tankgeldSeuil": {
+    "standard": {
+      "tankAufmerksamkeitAbEuro": 150,
+      "tankAufmerksamkeitAbTagen": 2,
+      "tankHochAbEuro": 400,
+      "ruheHinweisAbTagenInFolge": 5,
+      "ruheMitfahrerFaktor": 2
+    },
+    "redefini": false,
+    "aktuell": {
+      "tankAufmerksamkeitAbEuro": 150,
+      "tankAufmerksamkeitAbTagen": 2,
+      "tankHochAbEuro": 400,
+      "ruheHinweisAbTagenInFolge": 5,
+      "ruheMitfahrerFaktor": 2
+    }
+  },
+  "lohnkonditionenDatiert": {
+    "seme": false,
+    "konditionen": []
   }
 }
