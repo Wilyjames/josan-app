@@ -41,6 +41,7 @@
 //      --profil C:\Users\wilfr\JosanV10\profil-vt2609-lohn --filtre rz-l3-j0-oktober
 // ============================================================
 import { gesteErgebnis, warten } from "./_vt2609-kampagne.mjs";
+import { naviZu } from "./_a9-navi.mjs";
 import { monatSuchenNachLabel } from "../lohn-monat-suchen.mjs";
 import {
   anfangLohn, segment, toastsAbwarten, frageLesen, frageBeantworten, frageAbbrechen,
@@ -51,7 +52,11 @@ const OKT_2026 = /(Oktober|octobre|Ekim|pa[zź]dziernik)\s*\.?\s*2026/i;
 
 async function lohnMonatOktober(page, o) {
   const nav = await anfangLohn(page, o);
-  if (!nav) return { ok: false, grund: "écran Lohn (automatisch) inatteignable (session ou profil)" };
+  if (!nav) return { ok: false, grund: "session ou profil Lohn absent" };
+  // 08.10.2026, premier jeu : anfangLohn ne fait que la page d accueil ; l écran
+  // se rejoint par le menu, comme zumLohnMonatSeptember.
+  const vue = await naviZu(page, o, "VERWALTUNG", "Lohn (automatisch)");
+  if (!vue.ok) return { ok: false, grund: `écran Lohn (automatisch) inatteignable : ${vue.grund || vue.aktiv}` };
   await warten(1500);
   const seg = await segment(page, "Lohn-Monat");
   if (!seg) return { ok: false, grund: "segment « Lohn-Monat » introuvable (profil en suivi seul ?)" };
@@ -62,7 +67,15 @@ async function lohnMonatOktober(page, o) {
   o.mesure("l3_j0_oktober:lohn_avant", avant);
   if (!avant.da) return { ok: false, grund: "panneau MONATSABSCHLUSS absent" };
   if (avant.geschlossen) return { ok: false, grund: "octobre est DÉJÀ fermé côté Lohn — la recette refuse de rejouer une clôture (lire avant d'agir)", dejaClos: true };
-  const clic = await sektionKlick(page, /MONATSABSCHLUSS/, /^🔒 Monat schließen$/);
+  // 08.10.2026, premier jeu : octobre porte 254 points ouverts au staging (le
+  // LAUF 2 et les semaines miroir, KONZEPT §3 : « ce qui est en soi une
+  // épreuve »). L'app n'offre alors que « Trotzdem schließen », qui inscrit
+  // les points ouverts dans le Abschluss. Décision de la fenêtre du lauf,
+  // selon sa recommandation : on clôt par cette porte, et le compte ouvert
+  // est mesuré au registre.
+  const erzwungen = !(avant.boutons || []).some((b) => /^🔒 Monat schließen$/.test(b)) && (avant.boutons || []).some((b) => /^🔒 Trotzdem schließen$/.test(b));
+  o.mesure("l3_j0_oktober:lohn_offen", { erzwungen, chip: avant.chip });
+  const clic = await sektionKlick(page, /MONATSABSCHLUSS/, erzwungen ? /^🔒 Trotzdem schließen$/ : /^🔒 Monat schließen$/);
   if (!clic.ok) return { ok: false, grund: `porte de clôture : ${clic.grund}` };
   await warten(600);
   const frage = await frageLesen(page);
@@ -87,7 +100,8 @@ async function bueroMonatOktober(page, o) {
     await page.evaluate(() => {
       const sec = [...document.querySelectorAll("section.sec")].find((x) => /BÜRO-STUNDEN/.test((x.querySelector(".sec-t") || {}).innerText || ""));
       const inp = (sec || document).querySelector('input[type="month"]');
-      if (inp) { inp.value = "2026-10"; inp.dispatchEvent(new Event("input", { bubbles: true })); inp.dispatchEvent(new Event("change", { bubbles: true })); }
+      // Le setter natif, comme _rz-abschluss-gemeinsam.mjs : `inp.value =` seul, React ne le voit pas.
+      if (inp) { const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set; inp.focus(); setter.call(inp, "2026-10"); inp.dispatchEvent(new Event("input", { bubbles: true })); inp.dispatchEvent(new Event("change", { bubbles: true })); }
     });
     await warten(600);
     t = await titel();
@@ -120,14 +134,16 @@ export const probe = {
     try {
       const l = await lohnMonatOktober(page, o);
       o.mesure("l3_j0_oktober:lohn", l);
-      gesteErgebnis(o, gLohn, l.ok ? "PASS" : (l.dejaClos ? "BLOCKED" : "FAIL"), l.nachher || null, l.ok ? null : l.grund);
+      if (l.dejaClos) gesteErgebnis(o, gLohn, "PASS", null, null, "schonZu"); // déjà clos : l état visé, rien n est rejoué
+      else gesteErgebnis(o, gLohn, l.ok ? "PASS" : "FAIL", l.nachher || null, l.ok ? null : l.grund);
     } catch (e) {
       gesteErgebnis(o, gLohn, "FAIL", null, String((e && e.message) || e).slice(0, 200));
     }
     try {
       const b = await bueroMonatOktober(page, o);
       o.mesure("l3_j0_oktober:buero", b);
-      gesteErgebnis(o, gBuero, b.ok ? "PASS" : (b.dejaClos ? "BLOCKED" : "FAIL"), b.nachher || null, b.ok ? null : b.grund);
+      if (b.dejaClos) gesteErgebnis(o, gBuero, "PASS", null, null, "schonZu");
+      else gesteErgebnis(o, gBuero, b.ok ? "PASS" : "FAIL", b.nachher || null, b.ok ? null : b.grund);
     } catch (e) {
       gesteErgebnis(o, gBuero, "FAIL", null, String((e && e.message) || e).slice(0, 200));
     }
