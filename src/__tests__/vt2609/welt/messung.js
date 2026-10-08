@@ -25,7 +25,14 @@ import { kalenderSpielen } from "./kalender.js";
 
 export const KEYS = DATENSATZ.baustellen.map((b) => b.key);
 export const MONATE = DATENSATZ.periode.monate;
-export const ANKER = new Date(2026, 9, 15);
+/** Le jour d'où la Rentabilität regarde l'année : le DERNIER jour de la fenêtre, lu dans le sol.
+ *  08.10.2026 · LAUF 3 : il était écrit en dur au 15.10.2026, un jour de la fenêtre de septembre.
+ *  La période « jahr » couvrant toute l'année 2026, l'oracle fermait quand même — et c'est
+ *  précisément ce qui rend une date périmée dangereuse : elle ne rougit pas, elle vieillit.
+ *  Découpée en mois ou en semaines, la même ancre aurait mesuré un mois qui n'est pas celui du lauf.
+ *  `new Date(a, m - 1, j)` et non une chaîne ISO : minuit LOCAL, jamais UTC. */
+const [annee, mois, jour] = DATENSATZ.periode.bis.split("-").map(Number);
+export const ANKER = new Date(annee, mois - 1, jour);
 export const E2 = (x) => Math.round((+x || 0) * 100) / 100;
 
 export async function mondeJusqua(bis) {

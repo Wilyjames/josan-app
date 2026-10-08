@@ -37,7 +37,7 @@ function photographie() {
 
 describe("VT2609 · export du monde pour le semis staging", () => {
   it(VOLL ? "photographie le monde COMPLET (stock + mouvement)" : "photographie le J0 (le stock seul)", async () => {
-    vi.useFakeTimers({ now: new Date(2026, 8, 23), toFake: ["Date"] });
+    vi.useFakeTimers({ now: new Date(2026, 10, 25), toFake: ["Date"] });
     const welt = await weltBauen();
     if (VOLL) await kalenderSpielen(DATENSATZ.periode.bis);
     vi.useRealTimers();
@@ -49,7 +49,7 @@ describe("VT2609 · export du monde pour le semis staging", () => {
     const datei = VOLL ? "WELT-VOLL-DUMP.json" : "WELT-D0-DUMP.json";
     writeFileSync(join(ZIEL, datei), JSON.stringify({
       erzeugt: new Date().toISOString(), runId: DATENSATZ.runId,
-      stand: VOLL ? DATENSATZ.periode.bis : "J0 · 2026-09-23", ids: welt && welt.ids, clefs: clefs.length, dump,
+      stand: VOLL ? DATENSATZ.periode.bis : "J0 · 2026-11-25", ids: welt && welt.ids, clefs: clefs.length, dump,
     }, null, 1));
     console.log(`VT2609 · ${clefs.length} clefs exportées dans ${datei} : ${clefs.join(", ")}`);
   }, 300000);
