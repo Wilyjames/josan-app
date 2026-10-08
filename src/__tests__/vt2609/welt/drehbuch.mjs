@@ -530,7 +530,14 @@ for (const z of zusatzGesten({ repere: REPERE, ketten: KETTEN, profils: ORDNUNG 
 // ce qu'une chaîne joue déjà n'est pas rejoué par une passe de couverture.
 const DEJA_DECKT = new Set();
 for (const iso of TAGE) for (const g of tage[iso].gesten) for (const d of g.deckt || []) DEJA_DECKT.add(d);
-for (const a of abdeckungsGesten({ abdeckung: ABDECKUNG, struktur: STRUKTUR, repere: REPERE, dejaDeckt: DEJA_DECKT, profilsConnus: ORDNUNG })) {
+// 08.10.2026 (jour 1 et soir) — LA CHARGE DÉJÀ POSÉE, COMPTÉE ICI ET PASSÉE À
+// LA PASSE DE COUVERTURE. Elle équilibrait ses paquets sur un jour dont elle ne
+// voyait pas le reste (le sol, le cahier, le covoiturage, le chat, les
+// maillons) : elle ajoutait donc le plus au jour qui en portait déjà le plus.
+// Le compte se fait là où les gestes sont posés — une valeur, un écrivain.
+const VORLAST = {};
+Object.entries(REPERE).forEach(([rep, iso]) => { VORLAST[rep] = (tage[iso] ? tage[iso].gesten.length : 0); });
+for (const a of abdeckungsGesten({ abdeckung: ABDECKUNG, struktur: STRUKTUR, repere: REPERE, dejaDeckt: DEJA_DECKT, profilsConnus: ORDNUNG, vorlast: VORLAST })) {
   geste(a.tag, a.profil, a.text, null, { anker: a.anker, deckt: a.deckt });
 }
 

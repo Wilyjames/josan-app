@@ -4,12 +4,13 @@
 //  Joue un jour du Drehbuch par les voies, dans l'ordre des dépendances
 //  (KAMPAGNE.md §4) :
 //    A. l'Einsatzleitung pose les Schichten du jour ;
-//    B. les Mitarbeiter, un compte après l'autre : Anfragen Kraftstoff,
-//       journées (Bestätigung, Check-in, Feierabend), Anträge, Vorschüsse,
-//       Tankbelege, Rückgaben ; puis l'Einsatzleitung constate les
-//       Durchführungen (second pas de ma-tag) ;
+//    B. les Mitarbeiter, un compte après l'autre : journées du matin
+//       (Bestätigung, Check-in, Anträge, Vorschüsse), Anfragen Kraftstoff ;
 //    C. en parallèle, un processus par profil : gf, lohn, verwaltung,
-//       material, kraftstoff, fuhrpark, statistiker, lnb.
+//       material, kraftstoff, fuhrpark, statistiker, lnb ;
+//    B1-soir, après C : Tankbelege, Rückgaben, Abweichung melden ;
+//    B3, après le soir (concept §8 point 5) : l'Einsatzleitung constate les
+//       Durchführungen à l'heure de fin — jamais avant le soir de l'homme.
 //  Chaque voie est un `spielen.mjs --tag <jour> --profil <profil>` ; les
 //  gestes « frei » sont inscrits FREI au registre pour l'agent de la voie.
 //
@@ -310,8 +311,11 @@ for (const tag of jours) {
   const volDebut = await mesurerVolume();
   ecrireVolume(tag, "debut", volDebut);
   console.log(`volume début ${tag} : ${volDebut.erreur ? "ERREUR : " + volDebut.erreur : volDebut.octets_total + " octets"}`);
-  const { r: a, ra: aAssist } = await avecAssistant(tag, "einsatzleiter", "schicht");
-  console.log(`A  einsatzleiter/schicht : exit ${a.code} (${a.s} s) ; assistant : exit ${aAssist.code} (${aAssist.s} s)`);
+  // `moment: "matin"` sur la vague A : la famille « schicht » porte, pour les
+  // vingt-deux Ausgleich, un troisième pas qui est le CONSTAT (§8 point 5). Il
+  // ne part donc pas ici mais dans la vague B3, avec les autres constats.
+  const { r: a, ra: aAssist } = await avecAssistant(tag, "einsatzleiter", "schicht", { moment: "matin" });
+  console.log(`A  einsatzleiter/schicht (pose du plan, sans les constats) : exit ${a.code} (${a.s} s) ; assistant : exit ${aAssist.code} (${aAssist.s} s)`);
   // ============================================================
   //  LAUF 3 · rattrapage 08.10.2026 (concept §8, points 2 et 4) — LE MATIN ET
   //  LE SOIR DU MITARBEITER (voie 2).
@@ -321,16 +325,20 @@ for (const tag of jours) {
   //  Kraftstoff et le Material n'avaient pas encore eu leur propre tour que
   //  le Mitarbeiter avait déjà déposé ses Belege et rendu son matériel.
   //
-  //  MAINTENANT : B1-matin (Bestätigung, Check-in, Anträge, Vorschuss — et la
-  //  Durchführung, bundlée au même pas que la confirmation, voir l'en-tête de
-  //  MOMENT_PAR_FAMILIE dans spielen.mjs pour le motif de ce choix) joue ICI,
-  //  avant la voie C ; B2 (Kraftstoff-Anfrage, Schicht confirmée obligatoire)
-  //  juste après, comme avant. B1-soir (Tankbelege, Rückgaben, Abweichung
-  //  melden) est déplacé APRÈS la voie C (plus bas), pour jouer une fois que
-  //  le Kraftstoff, le Material et la Statistik ont eu leur tour.
+  //  MAINTENANT : B1-matin (Bestätigung, Check-in, Anträge, Vorschuss) joue
+  //  ICI, avant la voie C ; B2 (Kraftstoff-Anfrage, Schicht confirmée
+  //  obligatoire) juste après, comme avant. B1-soir (Tankbelege, Rückgaben,
+  //  Abweichung melden) est déplacé APRÈS la voie C (plus bas), pour jouer une
+  //  fois que le Kraftstoff, le Material et la Statistik ont eu leur tour.
+  //
+  //  08.10.2026 (jour 1 et soir) — LA DURCHFÜHRUNG N'EST PLUS DANS CETTE
+  //  VAGUE. Elle était « bundlée au même pas que la confirmation » et partait
+  //  donc au matin, alors que le §8 point 5 la place APRÈS le soir. Le moment
+  //  est devenu un attribut du PAS (`MOMENT_PAR_REZEPT` dans spielen.mjs) :
+  //  les constats forment la vague B3, plus bas.
   // ============================================================
   const { r: b1, ra: b1Assist } = await avecAssistant(tag, "mitarbeiter", null, { moment: "matin" });
-  console.log(`B1-matin mitarbeiter (Bestätigung, Check-in, Anträge, puis Durchführungen) : exit ${b1.code} (${b1.s} s) ; assistant : exit ${b1Assist.code} (${b1Assist.s} s)`);
+  console.log(`B1-matin mitarbeiter (Bestätigung, Check-in, Anträge, Vorschuss) : exit ${b1.code} (${b1.s} s) ; assistant : exit ${b1Assist.code} (${b1Assist.s} s)`);
   const { r: b2, ra: b2Assist } = await avecAssistant(tag, "einsatzleiter", "ks-anfrage");
   console.log(`B2 Anfragen de carburant (posées par le Mitarbeiter, Schicht confirmée) : exit ${b2.code} (${b2.s} s) ; assistant : exit ${b2Assist.code} (${b2Assist.s} s)`);
 
@@ -361,6 +369,28 @@ for (const tag of jours) {
   // haut pour le motif du déplacement).
   const { r: b1Soir, ra: b1SoirAssist } = await avecAssistant(tag, "mitarbeiter", null, { moment: "soir" });
   console.log(`B1-soir mitarbeiter (Tankbelege, Rückgaben, Abweichung melden) : exit ${b1Soir.code} (${b1Soir.s} s) ; assistant : exit ${b1SoirAssist.code} (${b1SoirAssist.s} s)`);
+
+  // ============================================================
+  //  LAUF 3 · 08.10.2026 (jour 1 et soir) — B3, LE CONSTAT, APRÈS LE SOIR.
+  //
+  //  Concept §8 : « 4. La voie 2 joue le soir : Feierabend, Tankbelege,
+  //  Rückgaben, Abweichung melden. 5. La voie 1 constate les Durchführungen à
+  //  l'heure de fin, puis la Zeiterfassung. » Le constat est donc ICI : après
+  //  B1-soir, avant la vague documentaire (point 6, plus bas), qui lit les
+  //  documents que le constat a rendus complets.
+  //
+  //  DEUX APPELS, PARCE QUE DEUX FAMILLES PORTENT UN CONSTAT. La famille
+  //  « ma-tag » (geste rangé sous le profil mitarbeiter, 140 Schichten) et la
+  //  famille « schicht » pour ses vingt-deux Ausgleich (geste rangé sous le
+  //  profil einsatzleiter). Le JOUEUR est l'Einsatzleitung dans les deux cas :
+  //  `--profil` nomme le profil du GESTE au Drehbuch, pas celui qui joue.
+  //  Un jour sans Ausgleich ne rend rien à jouer pour le second, et c'est
+  //  normal — spielen.mjs sort proprement.
+  // ============================================================
+  const b3 = await voie(tag, "mitarbeiter", null, { moment: "konstat" });
+  console.log(`B3-konstat einsatzleiter constate les Durchführungen des Schichten (§8 point 5) : exit ${b3.code} (${b3.s} s)`);
+  const b3a = await voie(tag, "einsatzleiter", "schicht", { moment: "konstat" });
+  console.log(`B3-konstat einsatzleiter constate les Ausgleich du jour : exit ${b3a.code} (${b3a.s} s)`);
 
   // ============================================================
   //  08.10.2026 (LAUF 3, §8 point 6), rattrapage du 08.10 — VAGUE

@@ -32,7 +32,7 @@ import { recoursParams } from "../schirm/proben/_vt2609-l3-recours.mjs";
 // 24.09.2026 : la racine se TROUVE (scripts/v10/repo-wurzel.mjs) — elle ne
 // s'écrit plus en dur, sinon l'outil ne tourne que sur un seul poste.
 const REPO = REPO_WURZEL;
-const DREHBUCH = JSON.parse(readFileSync(REPO + "/docs/AUTOPILOT/VT2609/DREHBUCH-14-TAGE.json", "utf8"));
+export const DREHBUCH = JSON.parse(readFileSync(REPO + "/docs/AUTOPILOT/VT2609/DREHBUCH-14-TAGE.json", "utf8"));
 const REGISTRE = REPO + "/docs/AUTOPILOT/VT2609";
 const URL = process.env.JOSAN_V10_URL || "https://josan-app-staging.josan-cockpit.workers.dev";
 const PROFILE = join(homedir(), "JosanV10");
@@ -46,8 +46,9 @@ const FAMILIE = arg("--familie", "");
 // LAUF 3 · rattrapage 08.10.2026 (§8 points 2 et 4) — LE MOMENT DE LA
 // JOURNÉE. `--kette`/`--maillon` sélectionnent un geste par sa clef du
 // Drehbuch v3 (jamais par une famille devinée, voir VAGUE_DOCUMENTAIRE dans
-// tag.mjs) ; `--moment` restreint aux familles du matin ou du soir (voir
-// MOMENT_PAR_FAMILIE plus bas).
+// tag.mjs) ; `--moment` restreint aux PAS du matin, du soir ou du constat
+// (matin, soir, konstat — voir MOMENT_PAR_FAMILIE et MOMENT_PAR_REZEPT plus
+// bas). Sans `--moment`, tous les pas se jouent, comme avant.
 const KETTE = arg("--kette", "");
 const MAILLON = arg("--maillon", "");
 const MOMENT = arg("--moment", "");
@@ -526,6 +527,39 @@ export const FREI_REZEPTE = {
 export const pasId = (gesteId, p) => (p && p.teil ? `${gesteId}#${p.teil}` : gesteId);
 
 // ============================================================
+//  08.10.2026 (jour 1 et soir) — LE REGROUPEMENT DES PAS SORT DE LA BOUCLE
+//  PRINCIPALE, PARCE QU'UNE RECETTE EN DÉPEND ET QU'IL FAUT POUVOIR LE PROUVER.
+//
+//  Les pas, par PHASE (tous les premiers pas, puis tous les seconds), puis
+//  rassemblés par (profil joueur, recette) dans l'ordre du Drehbuch : c'est de
+//  ce rassemblement que `rz-el-durchfuehrung` dépend — elle reçoit tous les
+//  constats du jour en UN appel, prend la plus tardive de leurs fins d'heure et
+//  n'avance l'horloge qu'une fois. Le code était écrit dans la boucle
+//  principale, donc injouable au banc : un banc ne pouvait que le recopier, et
+//  une copie dérive. Il vit ici, pur, et la boucle l'appelle.
+//
+//  LE MOMENT N'Y ENTRE PAS : la liste reçue est déjà celle de la vague
+//  (`pasDuMoment` a filtré), et les phases se renumérotent naturellement sur
+//  ce qui reste.
+// ============================================================
+export function gruppieren(gesten, tag) {
+  const phases = [];
+  for (const g of gesten || []) {
+    (g.pas || []).forEach((p, i) => {
+      (phases[i] ||= []).push({ profil: p.profil, rezept: p.rezept,
+        geste: { id: pasId(g.id, p), tag: tag || g.tag, profil: g.profil, text: g.text, ref: g.ref, familie: g.familie, params: p.params } });
+    });
+  }
+  const groupes = [];
+  for (const phase of phases) for (const p of phase) {
+    const dernier = groupes[groupes.length - 1];
+    if (dernier && dernier.profil === p.profil && dernier.rezept === p.rezept) dernier.gesten.push(p.geste);
+    else groupes.push({ profil: p.profil, rezept: p.rezept, gesten: [p.geste] });
+  }
+  return groupes;
+}
+
+// ============================================================
 //  LAUF 3 · rattrapage 08.10.2026 (concept §8, points 2 et 4) — LE MOMENT DE
 //  LA JOURNÉE DU MITARBEITER (voie 2).
 //
@@ -547,15 +581,6 @@ export const pasId = (gesteId, p) => (p && p.teil ? `${gesteId}#${p.teil}` : ges
 //  ordre nouveau). Seules les familles du soir, nommées ici une à une,
 //  changent de moment.
 //
-//  « ma-tag » RESTE AU MATIN MÊME SI SON SECOND PAS EST LA DURCHFÜHRUNG. La
-//  confirmation du Mitarbeiter et le constat de l'Einsatzleitung sont DEUX
-//  PAS D'UN MÊME GESTE, joués par PHASE dans le MÊME appel à spielen.mjs
-//  (voir la boucle principale plus bas) : les séparer en deux moments
-//  casserait l'appariement phase 0 / phase 1 sur lequel `rz-el-durchfuehrung`
-//  compte depuis le LAUF 2. Le concept place la constatation après le soir
-//  (§8 point 5) ; ce rattrapage choisit de ne PAS toucher au couplage des
-//  deux pas pour ne rien casser au banc, et le dit ici plutôt qu'en silence.
-//
 //  « Abweichung melden » (T7 ②) n'est reconnue par AUCUN motif de FAMILIEN :
 //  le geste porte une `kette` (voir klassifizieren, voie ②), et sa famille
 //  dynamique est `kette-T7`. Elle entre donc ici par ce nom.
@@ -567,6 +592,119 @@ export const MOMENT_PAR_FAMILIE = {
 };
 /** `null` → aucun moment déclaré, "matin" par défaut (voir l'en-tête ci-dessus). */
 export const momentDeFamilie = (familie) => MOMENT_PAR_FAMILIE[familie] || "matin";
+
+// ============================================================
+//  LAUF 3 · 08.10.2026 (jour 1 et soir) — LE MOMENT EST CELUI D'UN PAS, PAS
+//  SEULEMENT CELUI D'UNE FAMILLE : LA DURCHFÜHRUNG PASSE APRÈS LE SOIR.
+//
+//  CE QUE LE CONCEPT DEMANDE, MOT POUR MOT (§8, l'ordre des dépendances dans
+//  la journée) : « 4. La voie 2 joue le soir : Feierabend, Tankbelege,
+//  Rückgaben, Abweichung melden. 5. La voie 1 constate les Durchführungen à
+//  l'heure de fin, puis la Zeiterfassung. » Le constat vient donc APRÈS le
+//  soir, jamais avant : c'est le constat d'une journée finie.
+//
+//  CE QUI ÉTAIT EN PLACE, ET POURQUOI CE N'ÉTAIT PAS OK. La table
+//  MOMENT_PAR_FAMILIE ci-dessus classe une FAMILLE, et le filtre `--moment`
+//  retenait ou jetait le GESTE entier. Or la famille « ma-tag » porte DEUX
+//  pas — ① `rz-ma-schicht` (le Mitarbeiter confirme, pointe, Feierabend) et
+//  ② `rz-el-durchfuehrung` (l'Einsatzleitung constate) — et le moment d'une
+//  famille ne peut pas en décrire deux. Le rattrapage précédent l'a écrit noir
+//  sur blanc et a laissé la Durchführung au MATIN pour ne pas casser
+//  l'appariement de la boucle principale. Résultat : le constat partait dans la
+//  vague B1-matin, avant la voie C et avant le soir du Mitarbeiter, c'est-à-dire
+//  l'inverse du point 5.
+//
+//  CE DONT L'APPARIEMENT DÉPEND VRAIMENT, VÉRIFIÉ EN LISANT LA RECETTE EN
+//  ENTIER (rz-el-durchfuehrung.schirm.mjs, 382 lignes). Ce n'est PAS le
+//  couplage des deux pas, c'est le REGROUPEMENT des phases : la boucle
+//  principale range le i-ème pas de chaque geste dans la phase i, puis
+//  rassemble les pas voisins de même (joueur, recette) en UN SEUL appel de
+//  recette. La recette dépend de ce rassemblement, et de lui seul — elle
+//  reçoit les quinze gestes du jour d'un coup (`gestenLesen`), prend la plus
+//  TARDIVE de leurs fins (`zielIso`), avance l'horloge de la page une seule
+//  fois et constate les quinze. Du pas ① elle n'exige RIEN : son en-tête le
+//  dit (« Il n'exige AUCUNE Bestätigung préalable » ; `arbeitsliste` ne filtre
+//  que sur « la Schicht est terminée » et « elle n'est pas annulée »), et elle
+//  ouvre sa propre session (`anfangEinsatzleitung`).
+//
+//  LA CORRECTION : le moment devient un attribut du PAS. Un pas dont la
+//  RECETTE est nommée ci-dessous porte ce moment ; tous les autres gardent
+//  celui de leur famille, et rien ne bouge pour eux. `--moment` ne jette plus
+//  un geste : il ne retient que les PAS de ce moment, et les phases se
+//  renumérotent sur ce qui reste. Le rassemblement par (joueur, recette) est
+//  donc intact, et la recette reçoit toujours tous les constats du jour en un
+//  appel, avec la même horloge et le même verdict qu'avant.
+//
+//  CE QUE LE DÉPLACEMENT GAGNE EN PLUS. Le commentaire du 11.09 dans la
+//  recette nomme un défaut mesuré au jour 2 du LAUF 2 : quatre Ist-Zeiten
+//  relues « —–— » parce que « le Feierabend de l'homme à la même heure de
+//  test » refusait l'écriture en compare-and-swap. Constater APRÈS le soir
+//  écarte cette concurrence au lieu de la contourner.
+//
+//  L'ORDRE DES MOMENTS EST UNE DONNÉE, lue par le banc comme par
+//  l'orchestrateur, et il vient du §8 : matin (point 2), soir (point 4),
+//  konstat (point 5).
+// ============================================================
+export const ORDRE_DES_MOMENTS = ["matin", "soir", "konstat"];
+export const REZEPT_BESTAETIGUNG = "rz-ma-schicht";
+export const REZEPT_KONSTAT = "rz-el-durchfuehrung";
+export const MOMENT_PAR_REZEPT = {
+  [REZEPT_KONSTAT]: "konstat",   // §8 point 5 : le constat à l'heure de fin, après le soir
+};
+/** Le moment d'un PAS : celui de sa recette quand elle est nommée, sinon celui
+ *  de sa famille. Pur, donc au banc. */
+export const momentDuPas = (familie, rezept) => MOMENT_PAR_REZEPT[rezept] || momentDeFamilie(familie);
+
+/**
+ * Les pas d'un geste qui appartiennent à `moment` ; `null` quand le geste n'a
+ * rien à jouer à ce moment-là (il sort alors de la vague). Sans moment demandé,
+ * tous les pas. Un geste SANS aucun pas (famille « frei », inscrite FREI au
+ * registre) n'a pas de pas à classer : c'est sa famille qui décide, comme avant.
+ * Pur, donc au banc.
+ */
+export function pasDuMoment(geste, moment) {
+  if (!moment) return geste.pas || [];
+  if (!(geste.pas || []).length) return momentDeFamilie(geste.familie) === moment ? [] : null;
+  const gardes = (geste.pas || []).filter((p) => momentDuPas(geste.familie, p.rezept) === moment);
+  return gardes.length ? gardes : null;
+}
+
+/**
+ * LA LOI DU §8 POINT 5, ÉCRITE COMME UNE FONCTION PURE : dans un geste qui
+ * porte à la fois la journée du Mitarbeiter (`rz-ma-schicht`, la Bestätigung,
+ * le Check-in et le Feierabend) et le constat de l'Einsatzleitung
+ * (`rz-el-durchfuehrung`), le constat ne passe JAMAIS avant la Bestätigung du
+ * même homme. Rend la liste des manquements, vide quand la loi tient.
+ *
+ * ELLE SE JUGE SUR DEUX CHOSES, et les deux comptent : le MOMENT de la journée
+ * (l'ordre des vagues, matin puis soir puis konstat) et, à moment égal, le RANG
+ * du pas dans le geste (les phases d'un même appel). Le jour n'a pas à se
+ * comparer : les deux pas naissent du MÊME geste, qui est celui d'un seul jour
+ * (`gestenDesTages` ne lit qu'un `datum`), et c'est précisément pourquoi la loi
+ * se juge geste par geste — un constat ne peut pas emprunter la Bestätigung
+ * d'un autre jour.
+ */
+export function konstatNachBestaetigung(gesten, { ordre = ORDRE_DES_MOMENTS } = {}) {
+  const rang = (m) => { const i = ordre.indexOf(m); return i < 0 ? ordre.length : i; };
+  const manquements = [];
+  for (const g of gesten || []) {
+    const pas = (g.pas || []).map((p, i) => ({ i, rezept: p.rezept, maId: (p.params || {}).maId,
+      moment: momentDuPas(g.familie, p.rezept) }));
+    for (const k of pas.filter((p) => p.rezept === REZEPT_KONSTAT)) {
+      const b = pas.find((p) => p.rezept === REZEPT_BESTAETIGUNG && p.maId === k.maId);
+      if (!b) {
+        manquements.push({ geste: g.id || null, tag: g.tag || null, maId: k.maId || null,
+          grund: `le constat (${REZEPT_KONSTAT}) n'a aucune Bestätigung (${REZEPT_BESTAETIGUNG}) pour le même homme dans le même geste` });
+        continue;
+      }
+      if (rang(k.moment) < rang(b.moment) || (rang(k.moment) === rang(b.moment) && k.i < b.i)) {
+        manquements.push({ geste: g.id || null, tag: g.tag || null, maId: k.maId || null,
+          grund: `le constat passe au moment « ${k.moment} » (pas ${k.i}) alors que la Bestätigung est au moment « ${b.moment} » (pas ${b.i})` });
+      }
+    }
+  }
+  return manquements;
+}
 
 // ============================================================
 //  LAUF 3 · 08.10.2026 — LE CABLAGE DES RECETTES : UN GESTE SE ROUTE PAR SES
@@ -915,8 +1053,12 @@ if (process.argv[1] && /spielen\.mjs$/.test(process.argv[1])) {
     // clef du Drehbuch (jamais par un nom de famille deviné, voir tag.mjs).
     .filter((g) => !KETTE || g.kette === KETTE)
     .filter((g) => MAILLON === "" || String(g.maillon) === MAILLON)
-    // `--moment` : matin (par défaut) ou soir, voir MOMENT_PAR_FAMILIE.
-    .filter((g) => !MOMENT || momentDeFamilie(g.familie) === MOMENT);
+    // `--moment` : matin, soir ou konstat (§8 points 2, 4 et 5). IL NE RETIENT
+    // PLUS UN GESTE MAIS SES PAS : la famille « ma-tag » porte la journée du
+    // Mitarbeiter et le constat de l'Einsatzleitung, qui ne sont pas du même
+    // moment. Voir l'en-tête de MOMENT_PAR_REZEPT.
+    .map((g) => { const pas = pasDuMoment(g, MOMENT); return pas ? { ...g, pas } : null; })
+    .filter(Boolean);
   if (ROUGES) {
     const v = verdikte(TAG);
     alle = alle.filter((g) => g.familie !== "frei" && (g.pas || []).some((p) => v.get(`${pasId(g.id, p)}|${p.rezept || ""}|${p.profil || ""}`) !== "PASS"));
@@ -931,25 +1073,12 @@ if (process.argv[1] && /spielen\.mjs$/.test(process.argv[1])) {
     }
     process.exit(0);
   }
-  // Les pas, par PHASE (tous les premiers pas, puis tous les seconds : les quinze
-  // Durchführungen d'un jour se jouent en un lancement, après les quinze journées
-  // des Mitarbeiter), puis regroupés par (profil joueur, recette) dans l'ordre du Drehbuch.
-  const groupes = [];
-  const phases = [];
   for (const g of alle) {
     if (g.familie === "frei") {
       registrieren(TAG, [{ id: g.id, tag: TAG, profil_geste: g.profil, spieler: null, rezept: null, familie: "frei", text: g.text, ref: g.ref, statut: "FREI", grund: "sans recette : à jouer par l'agent de la voie", zeit: new Date().toISOString() }]);
-      continue;
     }
-    g.pas.forEach((p, i) => {
-      (phases[i] ||= []).push({ profil: p.profil, rezept: p.rezept, geste: { id: pasId(g.id, p), tag: TAG, profil: g.profil, text: g.text, ref: g.ref, familie: g.familie, params: p.params } });
-    });
   }
-  for (const phase of phases) for (const p of phase) {
-    const dernier = groupes[groupes.length - 1];
-    if (dernier && dernier.profil === p.profil && dernier.rezept === p.rezept) dernier.gesten.push(p.geste);
-    else groupes.push({ profil: p.profil, rezept: p.rezept, gesten: [p.geste] });
-  }
+  const groupes = gruppieren(alle.filter((g) => g.familie !== "frei"), TAG);
   let pass = 0, total = 0;
   for (const grp of groupes) {
     console.log(`▶ ${grp.rezept} sous ${grp.profil} : ${grp.gesten.length} geste(s)`);
