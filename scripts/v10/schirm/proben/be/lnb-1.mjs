@@ -538,13 +538,24 @@ const zumVerlauf = (page, o) => segWaehlen(page, o, 8, "⟲"); // « Verlauf »
  *  semaine ouverte ; on ne la deplace que vers l avant, et seulement quand le
  *  libelle se laisse lire. L application ouvre d elle-meme la semaine du jour
  *  de l horloge : dans un lauf sain, rien ne bouge ici. */
+// LAUF 3, jour 2026-11-26 : le WeekPicker n est plus un `<select>` natif.
+// Clause 459 — c est une JosanWahl, dont le bouton porte la semaine ouverte
+// dans `.jw-wert` et dont les OPTIONS n existent dans le DOM que feuille
+// ouverte. Lu a l ancien endroit, `da` valait toujours false et ce lot
+// refusait un ecran qui etait la. On ne lit ici que ce qu une liste FERMEE
+// montre : sa valeur. `index` et `anzahl` ne sont plus connus et valent null,
+// jamais un zero qui mentirait.
 const wocheLesen = (page) => ev(page, () => {
   const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
   const sel = document.querySelector(".wp select");
-  if (!sel) return { da: false };
-  const opt = sel.options[sel.selectedIndex];
-  return { da: true, text: opt ? n(opt.text) : "", index: sel.selectedIndex, anzahl: sel.options.length,
-    alle: [...sel.options].map((x) => n(x.text)).slice(0, 30) };
+  if (sel) {
+    const opt = sel.options[sel.selectedIndex];
+    return { da: true, text: opt ? n(opt.text) : "", index: sel.selectedIndex, anzahl: sel.options.length,
+      alle: [...sel.options].map((x) => n(x.text)).slice(0, 30) };
+  }
+  const wert = document.querySelector(".wp .jw-knopf .jw-wert");
+  if (!wert) return { da: false };
+  return { da: true, text: n(wert.innerText), index: null, anzahl: null, alle: null, haus: true };
 });
 
 /** « KW 41 · 05.10-11.10.26 » → la fenetre [debut, fin] en ISO, ou null. */
@@ -563,7 +574,7 @@ function wochenFenster(text) {
  *  Monatssperre), il constate et le dit. */
 async function wochePruefen(page) {
   const w = await wocheLesen(page);
-  if (!w.da) return { ...w, deckt: null, grund: "le selecteur de semaine (.wp select) est absent de l ecran" };
+  if (!w.da) return { ...w, deckt: null, grund: "le selecteur de semaine (.wp : ni <select> natif ni JosanWahl) est absent de l ecran" };
   const f = wochenFenster(w.text);
   if (!f) return { ...w, deckt: null, grund: `libelle de semaine illisible dans cette langue : « ${w.text} »` };
   return { ...w, fenster: f, deckt: TAG_ISO >= f.von && TAG_ISO <= f.bis };

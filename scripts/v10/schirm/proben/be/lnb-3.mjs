@@ -233,6 +233,9 @@
 // ============================================================
 import { warten, hatBetrag, eur, baustelleName, DATENSATZ, schreibungenAbwarten, tagLabelsVon } from "../_vt2609-kampagne.mjs";
 import { naviZu } from "../_a9-navi.mjs";
+// LAUF 3, jour 2026-11-26 : le selecteur de semaine est une JosanWahl
+// (clause 459), jamais un <select> natif.
+import { wahlOptionen, wahlSetzen } from "../_josan-wahl.mjs";
 import { writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, basename } from "node:path";
@@ -752,15 +755,37 @@ async function reiter(page, cle) {
   return { ok: true, wie: `onglet n° ${r.i + 1} « ${k.text} »`, name: r.name };
 }
 
-/** Le selecteur de semaine, tel que l ecran le rend. */
-const wochenLesen = (page) => page.evaluate(() => {
+/** Le selecteur de semaine, tel que l ecran le rend.
+ *
+ *  LAUF 3, jour 2026-11-26 : ce n est plus un `<select>` natif (clause 459,
+ *  JosanWahl). La valeur ouverte se lit sur le bouton (`.jw-wert`), les
+ *  OPTIONS n existent dans le DOM que feuille ouverte — `wahlOptionen` l ouvre,
+ *  les lit et la referme. Lu a l ancien endroit, `da` valait toujours false :
+ *  ce lot refusait un ecran present, et le controle « ALLE WOCHEN » se
+ *  comparait a lui-meme. `gewaehlt` se retrouve par le TEXTE du bouton, le
+ *  seul etat qu une liste fermee montre, et vaut -1 quand il ne s y retrouve
+ *  pas, jamais 0 par defaut. */
+const wochenLesen = async (page) => {
   const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
-  const sel = document.querySelector(".wp select");
-  if (!sel) return { da: false };
-  return { da: true, gewaehlt: sel.selectedIndex,
-    aktuell: n((sel.options[sel.selectedIndex] || {}).text),
-    optionen: [...sel.options].map((op, i) => ({ i, wert: op.value, text: n(op.text) })) };
-});
+  const nativ = await page.evaluate(() => {
+    const n2 = (s) => String(s || "").replace(/\s+/g, " ").trim();
+    const sel = document.querySelector(".wp select");
+    if (!sel) return null;
+    return { da: true, gewaehlt: sel.selectedIndex,
+      aktuell: n2((sel.options[sel.selectedIndex] || {}).text),
+      optionen: [...sel.options].map((op, i) => ({ i, wert: op.value, text: n2(op.text) })) };
+  });
+  if (nativ) return nativ;
+  const aktuell = await page.evaluate(() => {
+    const w = document.querySelector(".wp .jw-knopf .jw-wert");
+    return w ? String(w.innerText || "") : null;
+  });
+  if (aktuell == null) return { da: false };
+  const opts = (await wahlOptionen(page, ".wp .jw-knopf")) || [];
+  const optionen = opts.map((o, i) => ({ i, wert: i, text: n(o.text) }));
+  const jetzt = n(aktuell);
+  return { da: true, haus: true, aktuell: jetzt, gewaehlt: optionen.findIndex((o) => o.text === jetzt), optionen };
+};
 
 /** « KW 41 · 05.10-11.10.26 » couvre-t-il ce jour-la ? Le libelle est lu
  *  (weekLabel, lib/dates.js l.42-44), jamais devine. */
@@ -776,22 +801,25 @@ function wocheDeckt(text, tagISO) {
   return cible >= debut && cible <= fin;
 }
 
-/** Amene l ecran sur la semaine qui couvre `tagISO`. Le `<select>` est vise par
- *  sa CLASSE (`.wp select`) : son `aria-label` passe par `tt()`. */
+/** Amene l ecran sur la semaine qui couvre `tagISO`. La liste est visee par sa
+ *  CLASSE (`.wp`, bouton `.jw-knopf`) : son `aria-label` passe par `tt()`. */
 async function wocheWaehlen(page, tagISO) {
   const av = await wochenLesen(page);
-  if (!av.da) return { ok: false, grund: "le selecteur de semaine « .wp select » est absent de l ecran" };
+  if (!av.da) return { ok: false, grund: "le selecteur de semaine « .wp » (ni <select> natif ni JosanWahl) est absent de l ecran" };
   if (wocheDeckt(av.aktuell, tagISO)) return { ok: true, woche: av.aktuell, wie: "deja affichee" };
   const ziel = av.optionen.find((op) => wocheDeckt(op.text, tagISO));
   if (!ziel) {
     return { ok: false, grund: `aucune option du selecteur ne couvre le ${tagISO} (${av.optionen.length} semaines, de « ${(av.optionen[0] || {}).text} » a « ${(av.optionen[av.optionen.length - 1] || {}).text} »)` };
   }
-  await page.evaluate((v) => {
-    const sel = document.querySelector(".wp select");
-    const setter = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "value").set;
-    setter.call(sel, v);
-    sel.dispatchEvent(new Event("change", { bubbles: true }));
-  }, ziel.wert);
+  if (av.haus) await wahlSetzen(page, ".wp .jw-knopf", ziel.i);
+  else {
+    await page.evaluate((v) => {
+      const sel = document.querySelector(".wp select");
+      const setter = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "value").set;
+      setter.call(sel, v);
+      sel.dispatchEvent(new Event("change", { bubbles: true }));
+    }, ziel.wert);
+  }
   const w = await abwarten(() => wochenLesen(page), (x) => x && x.da && wocheDeckt(x.aktuell, tagISO), 15);
   if (!w.ok) return { ok: false, grund: `le selecteur n a pas pris la semaine « ${ziel.text} » (il affiche « ${w.wert && w.wert.aktuell} »)` };
   return { ok: true, woche: w.wert.aktuell, wie: `selecteur, option ${ziel.i}` };
@@ -4635,13 +4663,16 @@ export const GESTE = {
     const wl = await wochenLesen(page);
     if (wl.da && wl.optionen.length > 1) {
       const andere = wl.optionen.find((op) => op.i !== wl.gewaehlt);
-      await page.evaluate((v) => {
-        const sel = document.querySelector(".wp select");
-        if (!sel) return;
-        const setter = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "value").set;
-        setter.call(sel, v);
-        sel.dispatchEvent(new Event("change", { bubbles: true }));
-      }, andere.wert);
+      if (wl.haus) await wahlSetzen(page, ".wp .jw-knopf", andere.i);
+      else {
+        await page.evaluate((v) => {
+          const sel = document.querySelector(".wp select");
+          if (!sel) return;
+          const setter = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "value").set;
+          setter.call(sel, v);
+          sel.dispatchEvent(new Event("change", { bubbles: true }));
+        }, andere.wert);
+      }
       await warten(1600);
       // LA SEMAINE A-T-ELLE VRAIMENT CHANGE ? Sans ce controle, un selecteur
       // absent ou un `change` avale laissait le tableau se comparer A

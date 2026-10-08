@@ -206,7 +206,10 @@ const materialDa = (page) => page.evaluate(() => {
     anzahl: btns.length,
     gewaehlt: btns.findIndex((b) => b.classList.contains("on")),
     beschriftungen: btns.map((b) => (b.innerText || "").replace(/\s+/g, " ").trim()),
-    wochenwahl: !!document.querySelector(".wp select"),
+    // LAUF 3, 2026-11-26 : la liste des semaines est une JosanWahl
+    // (clause 459) ; « .wp select » ne trouve plus rien, et ce temoin disait
+    // absent un selecteur bien present.
+    wochenwahl: !!document.querySelector(".wp select, .wp .jw-knopf"),
   };
 });
 
