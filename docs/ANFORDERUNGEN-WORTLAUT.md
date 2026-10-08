@@ -8635,3 +8635,18 @@ Sécurisée sans être pénible : sécurité forte, mais sans multiplier inutile
    vingt-sept et quinze justifiées par la cascade, la respiration, le voile
    de fin de liste, plus aucune cible qui se déplace sous le doigt, et
    l'entrée active distinguée par quatre signes avec un contraste de 17,98.]
+
+« tu doisaussi untersuchen le systeme de notification...et les migration si tout es ok sinon tu les verbessern et les optimise » (08.10.2026, Wilfrid, CEO, à 4 h 34, dans la fenêtre de coordination)
+
+[→ (477) LE SYSTÈME DE NOTIFICATION ET LES MIGRATIONS SONT EXAMINÉS ; SI TOUT
+   EST BON, RIEN NE BOUGE ; SINON ILS SONT AMÉLIORÉS ET OPTIMISÉS. Reçu le
+   08.10.2026. Notifications : la chaîne entière (cloches en app, file,
+   lecteurs par profil, retrait, push vers l'appareil, fonction serveur,
+   abonnements, permissions, Android installé et navigateur) auditée en
+   source puis en direct, avec ses mesures ; ce qui est muet, doublé, perdu
+   ou lent se répare. Migrations : le registre des migrations contre l'état
+   réel des deux bases (staging et production, lecture seule), les
+   migrations non appliquées ou appliquées sans trace, les politiques RLS,
+   les fonctions security definer, les index manquants sur les lectures
+   fréquentes ; staging corrigé par l'agent, production préparée et remise
+   à Wilfrid commande par commande (décision du 08.08, classifieur).]
