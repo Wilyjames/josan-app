@@ -8,6 +8,7 @@
 // ============================================================
 import { BACKUP_KEYS } from "../../lib/backup.js";
 import { UI_LOKAL_KEY, LOGIN_SPRACHE_KEY, PROFIL_OFFLINE_KEY, PUSH_INHABER_KEY, KUNDENMODUS_KEY, WOCHENPLAN_DICHTE_KEY } from "../../lib/geraete-schluessel.js";
+import { MERK_KEY } from "../../lib/navigation/merkliste.js";
 import { weekEinsaetze } from "../../lib/woche.js";
 import { dayDate, isoDay } from "../../lib/dates.js";
 import { clean } from "../../lib/format.js";
@@ -83,6 +84,41 @@ export const ERLAUBTE_PREFIXE = [
   // Mappe du jour, la file des gestes sans réseau et leur panier
   // (lib/geraete-schluessel.js, UNTERWEGS_*).
   "unterwegs:",           // le terrain sans réseau (concept LN digital §8)
+  // ============================================================
+  //  QUATRIÈME RÉCIDIVE, 08.10.2026, VUE PAR WILFRID SUR SON ÉCRAN :
+  //  « 🟠 2 Schlüssel außerhalb des Schemas — josan:navigation,
+  //  josan:tutorial:angeboten ».
+  //
+  //  ET LE BANC AURAIT DÛ L'EMPÊCHER. Il existe depuis le 13.09 justement
+  //  pour ça, il lit le code au lieu de geler une photo. Il cherchait
+  //  pourtant « localStorage.setItem( » par expression régulière, c'est à
+  //  dire un NOM, quand ces deux modules reçoivent leur magasin en
+  //  PARAMÈTRE et écrivent « speicher.setItem(MERK_KEY, …) ». Le banc
+  //  surveillait le nom du magasin, pas le GESTE de ranger.
+  //
+  //  MESURE DU JOUR, après avoir cherché le geste et non le nom : 38
+  //  rangements lui échappaient, sous quatre noms injectés (speicher, s,
+  //  lager, magazin), et QUINZE clés vivaient hors schéma. L'écran de
+  //  Wilfrid n'en montrait que deux parce qu'il ne juge que les clés
+  //  réellement présentes sur SON appareil : les treize autres attendaient
+  //  leur tour chez quelqu'un d'autre. Deux des quinze sont de l'ancien
+  //  format (josan_demo, josan_tutorial, préfixe « josan_ ») et ne se
+  //  bénissent donc pas : elles appartiennent au contrôle des migrations,
+  //  qui les suit déjà.
+  //
+  //  Le banc est élargi au geste dans le même commit : sans lui, cette
+  //  liste reprendra du retard au prochain magasin injecté.
+  "josan:assistent:",     // l'assistant : ordres, veilles, voix, retours
+  "josan:tutorial:",      // le Tutorial : proposé une fois, progression
+  "josan:smart:",         // SMART : les ajournements de cet appareil
+  "statistik:",           // la Statistik : période et défizit choisis ici
+  MERK_KEY,               // la navigation mémorisée (lib/navigation/merkliste.js)
+  // Deux clés uniques dont la constante n'est pas exportée ; elles
+  // s'écrivent donc ici en toutes lettres, avec leur adresse. La dérive
+  // n'est pas un risque : le banc lit le code, et une clé renommée
+  // ressortirait aussitôt hors schéma.
+  "josan:plan-satz",         // lib/planung/satzPost.js (SCHLUESSEL)
+  "josan-chunk-neuladung",   // lib/neuladung.js (MARKE)
 ];
 /** Anciennes clés d'avant la bascule KV — leur présence appelle une migration. */
 export const LEGACY_PREFIXE = ["josan_", "jw_", "v15_", "plan_"];

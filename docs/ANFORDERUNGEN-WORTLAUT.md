@@ -9247,3 +9247,100 @@ Sécurisée sans être pénible : sécurité forte, mais sans multiplier inutile
 [→ (517) LA SEITENABDECKUNG CONTINUE, PUIS WILFRID TESTE SUR L ÉCRAN. Reçu le 08.10.2026, après 473, 497 et 500. État : 674 PASS, 42 FAIL, 11 laissées (497), 38 braucht Staging (500), 94,1 % du jouable (lot H3, en ligne depuis la chaîne 11). Exécution : un lot H4 (agent Opus 5.5) reprend les 42 FAIL par leur cause nommée dans le rapport H3 : les défauts d app instruits (U-ZE-04 et 05 : une mesure saisie perd ses heures après « Planzeiten als Ist übernehmen » ; material-mitarbeiter-entfernt ; lnb-tankbeleg ; master-baustellen-waisen ; hoch474-wochenplan-reihe à 360 px après 502), les sondes à écrire en monde jetable, les sondes à réaligner, les états brefs, befehl-r1, et les signatures ou envois réels que les sondes refusent (tranchés sous 500 ou joués par le pad en monde jetable) ; mitarbeiter-push reste sans session de production. Chaque défaut d app corrigé a son banc ; le témoin est régénéré sur la tête fusionnée ; pose en chaîne 15 ou 16. Ensuite, le test sur l écran par Wilfrid, sur le serveur local relié à la production ou sur son téléphone.]
 
 [Clause 516, exécution, posée sur le socle le 08.10.2026 à 18 h 55 (avance rapide de origin/w516-ln-aus-echten-daten, 12807a01c, agent Fable 5.1). CAUSE MESURÉE grappe par grappe sur la copie des vraies données de la KW 42 (sauvegarde 377) et confirmée en production par la coordination : ① planFolger passait les grappes dont le Kunde n'était pas réglé (kunde_nicht_geregelt : « ( FSG ) Ludwigshafen » sans Kunde dans le plan, « Main KORIDOR » avec une Arge sans LNW-Typ) ou sans A-Nummer pour la Checkliste ; les huit autres dérivaient déjà ; ② les écrans Leistungsnachweise (liste et Baustellenboxen) et le Baustellen-Postfach ne lisaient que state:ln, l'ancien modèle des fichiers déposés, et ignoraient les documents dérivés de la Dokumentenablage : d'où « 35 OHNE LN », « Keine LN-Dateien », « Wartet auf den Leistungsnachweis des Sakra ». La dérivation partait bien au chargement, la porte ne refusait rien. CE QUI CHANGE : une précondition manquante s'écrit dans le document (« LNW-Typ des Kunden bestätigen », « Auftraggeber », « Sakra ») et ne bloque plus ; gabarit par le nom du Kunde (InfraGO, FWD, FSG, Fahrwegdienste = FWD), sinon FWD par défaut (seul gabarit dont l'Auftraggeber est un champ libre, 449) ; la Checkliste naît sans A-Nummer avec son manque ; la dérivation tourne pour toute session Disposition dès le chargement ; nouveau src/lib/dokument/abgeleitet.js, lu par la liste, les Boxen, le Postfach et la Checkliste : la carte du Kasten dit « Leistungsnachweis abgeleitet · Version n · Zur Unterschrift · Dokument öffnen », les trois gestes de l'upload ne restent que sans document, l'onglet Dateien liste les pièces dérivées ; sept phrases en cinq langues ; rien n'est libéré ni envoyé (507). Compteurs sur la copie de la KW 42 : avant 35 OHNE LN sur 35 ; après 0, 35 Schichten « abgeleitet », 10 LN et 10 Checklisten nés dont 2 avec Pflichtangabe ouverte, rejoué sans doublon ; « Komplett (LN & RE) » reste 0/35 parce que la Rechnung manque, dit tel quel. Preuve navigateur sur la démo : Dispo 1 280 x 900, dix cartes « abgeleitet », console uebersprungen vide ; Sakra 390 x 844, Zur Unterschrift, lecteur, pad, « 1 / 2 signé ». Bancs : 119 fichiers, 1 949 verts, banc neuf wortlaut-516 (14), 507 adapté ; eslint zéro. Reste dit : les Ausfallschichten sans ligne LN n'ont pas de sid et restent comptées « ohne LN » (quatre dans la démo), à trancher ; le Dossier LN (LnDossier) n'est pas rebranché ; le clic « Dokument öffnen » par Phase C non vérifié au clic. Chaîne 15.]
+
+« cegenre de longueur n a rien a voir dans l app..je t ai dit que tout les boxe , les tableaux comme ca dans l app doivent avoir une longueur standart selon leur info...quand c est assez long il doit avoir un systeme de scrolling » (08.10.2026, Wilfrid, CEO, dans la fenêtre du Wochenplan, avec une capture de l'Übersicht du Qualitätsmanager : la colonne « Einsatzbereitschaft » déroule treize cartes et sort de l'écran par le bas)
+
+« meme  ici ...une longueur normal et le systee de scrolling » (08.10.2026, Wilfrid, CEO, juste après, avec une seconde capture du même écran : la file d'attente « Zeigt die Warteschlange, gehört aber in keinen der sechs Räume » déroule dix-huit lignes « TÜV-Datum eines Fahrzeugs fehlt » et sort de l'écran)
+
+[→ (518) L'ÜBERSICHT DU QUALITÄTSMANAGER ENTRE DANS L'INVENTAIRE DU
+   DÉFILEMENT : SES SIX COLONNES ET SA FILE D'ATTENTE PRENNENT UNE HAUTEUR
+   BORNÉE ET LEUR DÉFILEMENT INTÉRIEUR. Reçu le 08.10.2026, TROISIÈME
+   énoncé de la même loi (442, puis 457 sur l'écran Material, maintenant
+   celui-ci) : « je t'ai dit » dit que la règle est connue et que c'est son
+   APPLICATION qui manque, écran par écran. La règle elle-même ne change
+   pas, et elle existe déjà dans la feuille sous le bloc « UN DEFILEMENT
+   PARTOUT, UNE TAILLE » : une borne en hauteur d'écran, un défilement
+   intérieur, un voile de fin de liste. Ce qui manquait, c'est que
+   `.qmu-liste` n'y figurait pas, alors que ce seul nom porte les trois
+   listes de l'écran (les six Räume, la file d'attente sans phase, et le
+   bandeau des phases en haut).
+   CE QUE LA CLAUSE NE DIT PAS DE FAIRE : raccourcir les données. Treize
+   cartes restent treize cartes ; c'est la BOÎTE qui prend une taille, pas
+   la liste qui perd des lignes. Un écran qui cacherait des faits pour
+   tenir dans sa hauteur serait un inconnu montré comme un fait (450).
+   LA LEÇON DE MÉTHODE, pour les prochains écrans : une loi posée une fois
+   ne s'applique pas toute seule aux écrans nés après elle. L'inventaire du
+   défilement est une LISTE NOMMÉE dans la feuille ; tout écran qui ajoute
+   une liste doit s'y inscrire, et c'est ce qu'un banc devrait vérifier au
+   lieu d'attendre une capture de Wilfrid.]
+
+« un mitarbeiter peut avoir plusieurs fonctions a la fois...update cela dans le zuordnung » puis « Et on peut rechanger ou modifier a tt moment » (08.10.2026, Wilfrid, CEO, dans la fenêtre du Wochenplan)
+
+[→ (519) UN MITARBEITER PORTE PLUSIEURS FONCTIONS À LA FOIS, ET SA ZUORDNUNG
+   SE MODIFIE À TOUT MOMENT, FONCTION PAR FONCTION. Reçu le 08.10.2026.
+   RELEVÉ AVANT DE CORRIGER, parce que la moitié existait déjà et qu'il ne
+   fallait pas la refaire :
+   ① LE MODÈLE EST DÉJÀ MULTIPLE. `funktionen` est un TABLEAU dans la fiche ;
+     la porte `funktionenBestaetigen({maId, codes})` prend une LISTE ; les
+     pastilles de l'écran les montrent toutes. Rien à changer là.
+   ② ON PEUT DÉJÀ EN AJOUTER. Le choix à la main (clause 393) écrit
+     `[...bestaetigt, code]` : il AJOUTE, il ne remplace pas, et le catalogue
+     n'offre que ce que la personne n'a pas déjà.
+   ③ CE QUI MANQUAIT, ET C'EST LA SECONDE PHRASE DE WILFRID : on ne pouvait
+     pas MODIFIER. Le seul chemin de retour de l'écran envoyait
+     `codes: null`, c'est à dire « retire TOUT » : un homme à trois fonctions
+     dont une seule est fausse devait les perdre toutes les trois et être
+     reclassé de zéro. « rechanger ou modifier » veut dire retirer CELLE qui
+     est fausse et garder les autres.
+   ④ LA PORTE SAVAIT DÉJÀ LE FAIRE, et elle le disait dans son propre
+     commentaire : « `codes: null` = TOUT reprendre ; une liste = ces
+     codes-là seulement. La nuance compte : corriger une seule ligne fausse
+     ne doit pas effacer les trois autres. » C'est l'ÉCRAN qui n'a jamais
+     demandé le retrait partiel.
+   CE QUI NE CHANGE PAS : un retrait exige toujours son MOTIF (une
+   qualification retirée sort un homme de ses Schichten) ; la pastille reste
+   une pastille et ne devient pas un bouton (charte 4B point 6, un état ne
+   se lit pas dans un bouton) ; le Verlauf garde le avant et le après ; la
+   cloche part à l'intéressé.
+   NE PAS CONFONDRE AVEC LA ZWEITFUNKTION (clause du 17.09) : celle-ci est
+   la paire portée par UNE CELLULE du plan, un jour donné, et la première
+   seule compte pour le Lohn. La Zuordnung, elle, dit ce que l'homme SAIT
+   faire. Les deux sont multiples et ne se mélangent pas.
+   RESTE NOMMÉ, NON FAIT : dans la Verwaltung, les fonctions d'une fiche
+   s'éditent en TEXTE LIBRE séparé par des virgules (`fnText.split(",")`),
+   sans catalogue ni garde visible. C'est multiple, donc conforme à la
+   demande, mais ce n'est pas la même qualité de saisie que la Zuordnung.
+   Décision à prendre, pas tranchée ici.]
+
+« corrige egalement ceci » (08.10.2026, Wilfrid, CEO, avec une capture du System-Health : « 🟠 2 Benachrichtigung(en) erreichen niemanden · TECHNISCH REPARIERBAR · → entfernen », puis la même dépliée sur les deux identifiants nx-1790956845992-zvnahv et nx-1791283054049-aju52d) puis « corrige » (avec une seconde capture : « 🟠 2 Schlüssel außerhalb des Schemas · → prüfen und umbenennen · josan:navigation · josan:tutorial:angeboten »)
+
+[→ (520) LA LISTE DES PRÉFIXES RATTRAPE LE CODE, ET « RÉPARER » DEVIENT UN
+   GESTE. Reçu le 08.10.2026, deux constats de l'écran System-Health.
+   ① LES CLÉS HORS SCHÉMA, QUATRIÈME RÉCIDIVE (08.08, 13.09, 24.09, puis
+     celle-ci), ALORS QU'UN BANC EXISTAIT DEPUIS LE 13.09 POUR L'EMPÊCHER.
+     Il cherchait « localStorage.setItem( », c'est à dire un NOM ; les deux
+     modules en cause reçoivent leur magasin en PARAMÈTRE et écrivent
+     « speicher.setItem(…) ». Le banc surveillait le nom du magasin, pas le
+     GESTE de ranger. Mesure après correction du regard : 38 rangements lui
+     échappaient sous quatre noms injectés, et QUINZE clés vivaient hors
+     schéma ; l'écran n'en montrait que deux parce qu'il ne juge que les
+     clés présentes sur CET appareil. Treize entrent dans la liste ; les
+     deux dernières portent le préfixe « josan_ » de l'ancien format et
+     appartiennent au contrôle des migrations, pas à celui-ci.
+   ② « TECHNISCH REPARIERBAR · → entfernen » N'ÉTAIT QU'UN MOT. L'écran
+     classait le constat comme réparable, nommait le geste, et n'offrait
+     aucun moyen de le faire ; le plan de réparation calculait même depuis
+     toujours la liste de ce qui se répare tout de suite, et seul son TEXTE
+     s'affichait. Un plan qu'on montre et qu'on n'exécute pas est une
+     promesse. Un bouton « Jetzt reparieren » apparaît maintenant, mais
+     SEULEMENT là où une porte existe : la classe « technique » dit la
+     NATURE du constat, pas qu'un geste existe, et promettre un bouton aux
+     autres referait la faute qu'on corrige. La réparation passe par la
+     porte que les sentinelles emploient déjà, demande son oui avant, et
+     dit combien.
+   LA LEÇON QUI VAUT POUR LES PROCHAINS GARDES : un garde qui surveille un
+   NOM se contourne sans le vouloir, par une bonne pratique. Celui-ci est
+   tombé parce qu'injecter son magasin rend un module testable. On surveille
+   le GESTE, jamais le nom de celui qui le fait.]
+
+[Coordination, 08.10.2026 vers 19 h 20. Incident des cinq comptes de test clos, sur l ordre de Wilfrid donné à la fenêtre du test d entreprise (« oui retire les 5 comptes ») : lecture seule d abord (aucune clé étrangère, aucune session, aucune ligne au journal ; seulement cinq auth.users, cinq identités, cinq profiles), sauvegarde des quinze lignes, retrait en une transaction gardée (exactement cinq profils role disposition et cinq comptes p-rolle-*@josan-test.invalid créés entre 16:15 et 16:16 UTC jamais connectés, sinon tout annulé), relecture : zéro compte p-*@josan-test.invalid en production ; rien d autre touché. L outil rollen-konten.mjs exige désormais --staging ou --prod et --help ne fait rien (778e85e60).]
