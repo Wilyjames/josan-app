@@ -8650,3 +8650,13 @@ Sécurisée sans être pénible : sécurité forte, mais sans multiplier inutile
    les fonctions security definer, les index manquants sur les lectures
    fréquentes ; staging corrigé par l'agent, production préparée et remise
    à Wilfrid commande par commande (décision du 08.08, classifieur).]
+
+« j ai dit que le seitenabdeckung n est pas dans la chaine 7...ca partira a part » (08.10.2026, Wilfrid, CEO, à 4 h 48, dans la fenêtre de coordination)
+
+[→ (478) LA SEITENABDECKUNG N'EST PAS DANS LA CHAÎNE 7 : ELLE PART À PART, PAR
+   SA PROPRE CHAÎNE, QUAND ELLE EST À 100 % (473). Reçu le 08.10.2026,
+   précision de la clause 472 que la coordination avait mal lue. La chaîne 7
+   en cours est arrêtée ; la fusion du lot H (ee288d01b et ses deux
+   correctifs) est défaite sur le socle par un revert, et la chaîne 7 repart
+   sur cette tête ; le lot H et le lot H2 continuent sur leurs branches et
+   seront reposés d'un bloc, par un revert du revert, pour leur chaîne.]
