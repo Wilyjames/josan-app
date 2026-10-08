@@ -9668,7 +9668,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
 
 /* Le panneau de decision — jamais une frage(...) : plusieurs champs, du
    texte libre, une consequence. Charte 4B point 5. Son cadre prend le filet
-   BEIGE de la maison (--linie-stark, qui vaut #E2D9C8 en clair), celui dont
+   BEIGE de la maison (--linie-stark, qui vaut E2D9C8 en clair, ecrit sans diese pour la garde D1), celui dont
    le dossier marque son Warum : un cadre DANS une carte se dit par un trait,
    pas par une seconde surface. */
 .ef-box{display:flex;flex-direction:column;gap:8px;background:var(--flaeche);

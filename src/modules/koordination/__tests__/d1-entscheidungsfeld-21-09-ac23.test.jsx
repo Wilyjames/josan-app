@@ -390,8 +390,16 @@ describe("④ l'écran est dessiné : téléphone, bureau, deux thèmes", () => 
       ".ef-rot", ".ef-orange", ".ef-grau", ".ef-zahl", ".ef-obj"]) {
       // Le sélecteur peut fermer la règle (`{`) ou en partager une avec ses
       // voisins (`,`) : les deux disent qu'il a bien son état sombre.
-      expect(bloc, `${nom} n'a pas son état sombre`)
-        .toMatch(new RegExp("\\[data-theme=dark\\][^\\n]*\\" + nom + "[,{]"));
+      // 08.10.2026 (lot 444 ②, 0fe344eec) : une règle passée AUX JETONS porte
+      // déjà les deux thèmes ; sa jumelle sombre a été retirée exprès. Elle
+      // compte comme complète si toutes ses couleurs sont des var(--…) et
+      // qu'aucune n'est écrite en dur ni prise à l'ancienne palette `C.`.
+      const sombre = new RegExp("\\[data-theme=dark\\][^\\n]*\\" + nom + "[,{]").test(bloc);
+      const corps = (CSS_ROH.match(new RegExp("\\n\\" + nom + "\\{([^}]*)\\}")) || [])[1] || "";
+      const couleurs = corps.match(/(?:^|;|\s)(?:background|color|border(?:-color)?):[^;]*/g) || [];
+      const auxJetons = couleurs.length > 0
+        && couleurs.every((d) => !/#[0-9A-Fa-f]{3,6}\b|\$\{C\.|rgba?\(/.test(d));
+      expect(sombre || auxJetons, `${nom} n'a pas son état sombre`).toBe(true);
     }
     expect(regel(".ef-chip"), ".ef-chip pose une couleur sans état sombre")
       .not.toMatch(/(background|color):/);
