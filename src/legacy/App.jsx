@@ -372,7 +372,7 @@ import { treffpunktTeile, treffpunktRoute, treffpunktLinkLabel } from "../lib/tr
 import { planungRepository } from "../data/repositories/planung.js";
 import { queryClient } from "../data/queryClient.js";
 import { useQuery } from "@tanstack/react-query";
-import { NotificationBell, PushOptIn } from "../modules/notifications/index.js";
+import { NotificationBell, PushOptIn, NotifyAbweisung } from "../modules/notifications/index.js";
 // W5 (30.09.2026, clause 241 ①) : `zuweisungIstNeuAufDerZelle` n'est plus
 // importée ici. Elle répondait « le destinataire a-t-il changé ? » en balayant
 // les deux colonnes — `empfaengerWechsel` répond à la MÊME question, mais par
@@ -5463,6 +5463,9 @@ function Dispo(props){
           {/* Sentinelle TÜV (Wortlaut 23.07) : Meldungen 2 Monate / 1 Monat /
               1 Woche vor Ablauf — Fuhrpark + Leitung, ids déterministes. */}
           <FuhrparkWaechter/>
+          {/* Lot 522 : un refus de la fonction `notify` (miroir push) se dit
+              en toast, avec son motif, au lieu de mourir dans l'onglet réseau. */}
+          <NotifyAbweisung toast={props.toast}/>
           {/* Sentinelle du Tankbeleg manquant (25.07) : la relance existait mais
               exigeait qu'un humain y pense — donc elle n'arrivait jamais quand
               tout le monde est occupé. 3 / 7 / 14 jours, ids déterministes. */}

@@ -201,6 +201,9 @@ import { writeFileSync } from "node:fs";
 import { join, basename } from "node:path";
 import { warten, schreibungenAbwarten, DATENSATZ } from "../_vt2609-kampagne.mjs";
 import { naviZu, evaluateGeduldig } from "../_a9-navi.mjs";
+// CLAUSE 459 — le selecteur de la maison : il lit la FORME de la liste de
+// choix et joue le geste de cette forme, en le NOMMANT dans son verdict.
+import { wocheLesen as hwWocheLesen, wocheSetzen } from "../_hauswahl.mjs";
 // 24.09.2026 — LES BOXES DE LA FAMILLE lnb (tour 6c : 1/15 PASS, dix BLOCKED
 // « aucune box ou deposer un temoin »). Chaque ancre qui CONSOMME une box a
 // desormais la sienne, « BE-EL2 LNB-<role> <jour> », posee neuve a chaque tour
@@ -538,14 +541,14 @@ const zumVerlauf = (page, o) => segWaehlen(page, o, 8, "⟲"); // « Verlauf »
  *  semaine ouverte ; on ne la deplace que vers l avant, et seulement quand le
  *  libelle se laisse lire. L application ouvre d elle-meme la semaine du jour
  *  de l horloge : dans un lauf sain, rien ne bouge ici. */
-const wocheLesen = (page) => ev(page, () => {
-  const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
-  const sel = document.querySelector(".wp select");
-  if (!sel) return { da: false };
-  const opt = sel.options[sel.selectedIndex];
-  return { da: true, text: opt ? n(opt.text) : "", index: sel.selectedIndex, anzahl: sel.options.length,
-    alle: [...sel.options].map((x) => n(x.text)).slice(0, 30) };
-});
+async function wocheLesen(page) {
+  // CLAUSE 459 — `.wp select` est une JosanWahl (App.jsx l.3339) : le libelle
+  // se lit sur le BOUTON, et les semaines dans sa feuille, qu il faut ouvrir.
+  const w = hwWocheLesen ? await hwWocheLesen(page) : null;
+  if (!w || !w.da) return { da: false, grund: w ? w.grund : "lecture impossible" };
+  return { da: true, art: w.art, text: w.aktuell, index: w.gewaehlt, anzahl: w.optionen.length,
+    alle: w.optionen.map((x) => x.text).slice(0, 30) };
+}
 
 /** « KW 41 · 05.10-11.10.26 » → la fenetre [debut, fin] en ISO, ou null. */
 function wochenFenster(text) {
@@ -563,7 +566,7 @@ function wochenFenster(text) {
  *  Monatssperre), il constate et le dit. */
 async function wochePruefen(page) {
   const w = await wocheLesen(page);
-  if (!w.da) return { ...w, deckt: null, grund: "le selecteur de semaine (.wp select) est absent de l ecran" };
+  if (!w.da) return { ...w, deckt: null, grund: `le selecteur de semaine (.wp) n est pas lisible : ${w.grund}` };
   const f = wochenFenster(w.text);
   if (!f) return { ...w, deckt: null, grund: `libelle de semaine illisible dans cette langue : « ${w.text} »` };
   return { ...w, fenster: f, deckt: TAG_ISO >= f.von && TAG_ISO <= f.bis };

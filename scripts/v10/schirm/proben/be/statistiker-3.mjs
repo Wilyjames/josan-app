@@ -124,6 +124,9 @@ import {
 } from "../_vt2609-kampagne.mjs";
 import { naviZu } from "../_a9-navi.mjs";
 import { toastsHorchen, toastsHolen } from "../_rz-el-gemeinsam.mjs";
+// CLAUSE 459 — le selecteur de la maison : il lit la FORME de la liste de
+// choix et joue le geste de cette forme, en le NOMMANT dans son verdict.
+import { wocheSetzen } from "../_hauswahl.mjs";
 
 // ------------------------------------------------------------
 //  LES CONSTANTES DU LOT
@@ -1705,7 +1708,11 @@ export const GESTE = {
         // ailleurs, que le Statistiker lit le carburant de la semaine.
         kostenZellen: [...s.querySelectorAll("table.tbl td.pet")].map((td) => nu(td.innerText)).slice(0, 60),
       }));
+      // CLAUSE 459 — la liste de semaine peut etre une JosanWahl : on lit
+      // alors la LIGNE AFFICHEE, et `anzahl` vaut null (la feuille est fermee,
+      // ses options n existent pas ; ce releve n ouvre rien).
       const wp = document.querySelector(".wp select");
+      const wpKnopf = wp ? null : document.querySelector(".wp .jw-knopf");
       const vier = secs.find((s) => s.n === "04") || null;
       return {
         bloecke: secs.filter((s) => /^0\d$/.test(s.n)).map((s) => ({ n: s.n, t: s.t })),
@@ -1713,7 +1720,8 @@ export const GESTE = {
         vierText: vier ? vier.text : null,
         vierBody: vier ? vier.body : null,
         vierKosten: vier ? vier.kostenZellen : null,
-        woche: wp ? { wert: wp.value, label: nu([...wp.options].find((x) => x.value === wp.value) ? [...wp.options].find((x) => x.value === wp.value).text : ""), anzahl: wp.options.length } : null,
+        woche: wp ? { art: "nativ", wert: wp.value, label: nu([...wp.options].find((x) => x.value === wp.value) ? [...wp.options].find((x) => x.value === wp.value).text : ""), anzahl: wp.options.length }
+          : (wpKnopf ? { art: "hauswahl", wert: null, label: nu((wpKnopf.querySelector(".jw-wert") || wpKnopf).innerText), anzahl: null } : null),
         kpis: (secs.find((s) => s.n === "01") || {}).text || null,
       };
     });
@@ -2061,7 +2069,9 @@ export const GESTE = {
         const hints = [...document.querySelectorAll(".hint")].map((x) => nu(x.innerText));
         return {
           erreicht: true,
-          woche: nu((document.querySelector(".wp select option:checked") || {}).innerText) || null,
+          // CLAUSE 459 : `option:checked` n existe pas dans une JosanWahl —
+          // la semaine affichee se lit sur le bouton.
+          woche: nu((document.querySelector(".wp select option:checked") || document.querySelector(".wp .jw-wert") || {}).innerText) || null,
           kaesten: document.querySelectorAll(".k2, .k2-karte, .plan-kasten").length,
           zeilen: document.querySelectorAll("table tbody tr").length,
           schloss: hints.find((h) => h.startsWith("🔒")) || null,
@@ -2162,11 +2172,8 @@ function hatEuro(text) {
 
 /** Choisit la semaine n° `i` dans le selecteur `.wp`. Etat d affichage : rien
  *  n est ecrit dans le monde. */
-const wocheWaehlen = (page, i) => page.evaluate((i) => {
-  const sel = document.querySelector(".wp select");
-  if (!sel || !sel.options[i]) return false;
-  const setter = Object.getOwnPropertyDescriptor(window.HTMLSelectElement.prototype, "value").set;
-  setter.call(sel, sel.options[i].value);
-  sel.dispatchEvent(new Event("change", { bubbles: true }));
-  return true;
-}, i);
+const wocheWaehlen = async (page, i) => {
+  // CLAUSE 459 — par le RANG, qui vaut sous les deux formes.
+  const r = await wocheSetzen(page, i);
+  return r.ok;
+};

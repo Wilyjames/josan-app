@@ -1,6 +1,8 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    // 08.10.2026 - lot 522 : le refus de la fonction notify se dit a l ecran
+    "Push-Benachrichtigung nicht zugestellt, die Glocke in der App hat sie": "Notification push non distribuée, la cloche de l'application l'a reçue",
     // 08.10.2026 - chaine 15 : la reparation des cloches sans destinataire (520), traduite
     "zurückgezogen": "retirées",
     "Nichts zurückgezogen — nichts wurde geschrieben.": "Rien retiré : rien n'a été écrit.",
@@ -13505,6 +13507,8 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Justificatifs qui expirent avant une vacation planifiée",
   },
   "en": {
+    // 08.10.2026 - lot 522 : le refus de la fonction notify se dit a l ecran
+    "Push-Benachrichtigung nicht zugestellt, die Glocke in der App hat sie": "Push notification not delivered, the in-app bell has it",
     // 08.10.2026 - chaine 15 : la reparation des cloches sans destinataire (520), traduite
     "zurückgezogen": "withdrawn",
     "Nichts zurückgezogen — nichts wurde geschrieben.": "Nothing withdrawn: nothing was written.",
@@ -26988,6 +26992,8 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Certificates expiring before a planned shift",
   },
   "tr": {
+    // 08.10.2026 - lot 522 : le refus de la fonction notify se dit a l ecran
+    "Push-Benachrichtigung nicht zugestellt, die Glocke in der App hat sie": "Anlık bildirim iletilemedi, uygulamadaki zil bildirimi aldı",
     // 08.10.2026 - chaine 15 : la reparation des cloches sans destinataire (520), traduite
     "zurückgezogen": "geri çekildi",
     "Nichts zurückgezogen — nichts wurde geschrieben.": "Hiçbir şey geri çekilmedi: hiçbir şey yazılmadı.",
@@ -40471,6 +40477,8 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Planlanan bir vardiyadan önce süresi dolan belgeler",
   },
   "pl": {
+    // 08.10.2026 - lot 522 : le refus de la fonction notify se dit a l ecran
+    "Push-Benachrichtigung nicht zugestellt, die Glocke in der App hat sie": "Powiadomienie push nie zostało dostarczone, dzwonek w aplikacji je ma",
     // 08.10.2026 - chaine 15 : la reparation des cloches sans destinataire (520), traduite
     "zurückgezogen": "wycofano",
     "Nichts zurückgezogen — nichts wurde geschrieben.": "Nic nie wycofano: nic nie zostało zapisane.",
@@ -53960,6 +53968,8 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Dokumenty tracące ważność przed zaplanowaną zmianą",
   },
   "ro": {
+    // 08.10.2026 - lot 522 : le refus de la fonction notify se dit a l ecran
+    "Push-Benachrichtigung nicht zugestellt, die Glocke in der App hat sie": "Notificarea push nu a fost livrată, clopoțelul din aplicație o are",
     // 08.10.2026 - chaine 15 : la reparation des cloches sans destinataire (520), traduite
     "zurückgezogen": "retrase",
     "Nichts zurückgezogen — nichts wurde geschrieben.": "Nimic retras: nu s-a scris nimic.",

@@ -623,6 +623,15 @@ const karteSchreiben = (page, marke, selektor, wert) =>
     const el = [...c.querySelectorAll(selektor)].filter((e) => e.getClientRects().length > 0)[0];
     if (!el) return { ok: false, grund: `champ « ${selektor} » absent ou invisible dans la carte` };
     el.scrollIntoView({ block: "center", behavior: "instant" });
+    // CLAUSE 459 — une JosanWahl est un BOUTON : le setter de
+    // HTMLInputElement y poserait une propriete "value" que personne ne lit,
+    // et ce poseur rendrait VRAI pour un geste qui n a rien fait. On LEVE,
+    // avec le motif et le bon outil (_hauswahl.mjs).
+    if (el.classList && (el.classList.contains("jw-knopf") || el.classList.contains("jw"))) {
+      throw new Error("CLAUSE 459 : l element vise est une liste de choix de la maison (JosanWahl), pas un champ. "
+        + "Sa valeur ne se pose pas par un setter : il faut ouvrir sa feuille et cliquer une option. "
+        + "Appeler waehlen()/lireWahl() de scripts/v10/schirm/proben/_hauswahl.mjs.");
+    }
     const proto = el.tagName === "SELECT" ? HTMLSelectElement.prototype
       : el.tagName === "TEXTAREA" ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype;
     const setter = Object.getOwnPropertyDescriptor(proto, "value").set;
@@ -939,6 +948,15 @@ const neueFahrtFuellen = (page, daten) => page.evaluate((d) => {
   const karte = document.querySelector(".uk-karte.no-print");
   if (!karte) return { ok: false, grund: "la carte « + Neue Fahrt » (.uk-karte.no-print) n est pas rendue" };
   const setV = (el, v) => {
+    // CLAUSE 459 — une JosanWahl est un BOUTON : le setter de
+    // HTMLInputElement y poserait une propriete "value" que personne ne lit,
+    // et ce poseur rendrait VRAI pour un geste qui n a rien fait. On LEVE,
+    // avec le motif et le bon outil (_hauswahl.mjs).
+    if (el.classList && (el.classList.contains("jw-knopf") || el.classList.contains("jw"))) {
+      throw new Error("CLAUSE 459 : l element vise est une liste de choix de la maison (JosanWahl), pas un champ. "
+        + "Sa valeur ne se pose pas par un setter : il faut ouvrir sa feuille et cliquer une option. "
+        + "Appeler waehlen()/lireWahl() de scripts/v10/schirm/proben/_hauswahl.mjs.");
+    }
     const proto = el.tagName === "SELECT" ? HTMLSelectElement.prototype : HTMLInputElement.prototype;
     const setter = Object.getOwnPropertyDescriptor(proto, "value").set;
     el.scrollIntoView({ block: "center", behavior: "instant" });

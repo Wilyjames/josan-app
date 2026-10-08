@@ -4,73 +4,58 @@
 //  Clause 459 : toute liste de choix de l'app est une JosanWahl
 //  (src/modules/gemeinsam/JosanWahl.jsx), jamais un <select> natif. Son ancre
 //  data-anker est posée sur le BOUTON (.jw-knopf) et ses options n'existent
-//  dans le DOM que feuille ouverte (.jw-blatt .jw-zeile). Les sondes écrites
-//  avant lisaient `[...select.options]` : sur le bouton, `.options` vaut
-//  undefined et la recette tombait en BLOCKED « introuvable » alors que
-//  l'écran était là. Ces deux outils ouvrent la feuille, lisent ou choisissent,
-//  et la referment ; un <select> natif reste servi comme avant.
+//  dans le DOM que feuille ouverte (.jw-blatt [role=option]). Les sondes
+//  écrites avant lisaient `[...select.options]` : sur le bouton, `.options`
+//  vaut undefined et la recette tombait en BLOCKED « introuvable » alors que
+//  l'écran était là.
+//
+//  ------------------------------------------------------------
+//  08.10.2026, PLUS TARD DANS LA JOURNÉE — CE FICHIER N'EST PLUS QU'UNE PORTE.
+//
+//  Sa loi vit maintenant dans `./_hauswahl.mjs`, le sélecteur partagé du
+//  LAUF 3, et pour trois raisons mesurées :
+//   ① LA FEUILLE SE CHERCHAIT PAR `.jw-blatt` TOUT COURT. La feuille vit
+//     dans `body` (clause 511), hors de l'enveloppe du bouton : un
+//     `document.querySelector(".jw-blatt")` ramasse la feuille d'une AUTRE
+//     liste restée ouverte, et le clic pose une valeur dans un autre champ
+//     sans que rien ne le dise. `_hauswahl` la cherche par
+//     `<ancre>.blatt`, sinon par l'`aria-controls` du bouton OUVERT (le
+//     composant ne pose cet attribut qu'à l'ouverture), et NOMME la voie
+//     employée.
+//   ② LA FEUILLE ÉTAIT SUPPOSÉE, PAS ATTENDUE : 250 ms de sommeil fixe
+//     rendent vrai un jour et faux le jour où la machine est chargée
+//     ([[le-chargement-se-paie-avant-la-montre]]). `_hauswahl` l'attend, et
+//     il RELIT le choix sur le bouton après le clic : un clic qui part n'est
+//     pas un choix qui tient.
+//   ③ LE VERDICT NE DISAIT PAS À QUELLE FORME IL AVAIT PARLÉ. Une recette
+//     verte ne distinguait pas « posé sur le `<select>` natif » de « cliqué
+//     dans la feuille de la maison » — et le jour où un écran repasse d'une
+//     forme à l'autre, personne ne l'aurait appris de la mesure.
+//
+//  LES NEUF SONDES QUI IMPORTENT `wahlSetzen`/`wahlOptionen` ne changent pas
+//  d'une lettre : les deux fonctions gardent exactement leur signature et la
+//  forme de leur résultat ({ ok, text } / { ok:false, grund, optionen }, et
+//  [{ wert, text }]). Elles gagnent seulement `art`, et la justesse.
+//  Le code NEUF appelle `_hauswahl.mjs` directement : il y trouve le rang,
+//  les fragments multiples, la relecture du choix et le verdict nommé.
 // ============================================================
+import { waehlen, wahlOptionenLesen } from "./_hauswahl.mjs";
 
-/** Les options d'une liste (`sel` vise le bouton à ancre, l'enveloppe .jw, ou un <select>).
- *  Rend [{ wert: null|string, text }] ou null si rien n'est trouvé. */
+/** Les options d'une liste (`sel` vise le bouton à ancre, l'enveloppe .jw, ou
+ *  un `<select>` ; une ancre nue est acceptée aussi).
+ *  Rend `[{ wert, text, gesperrt }]` — `wert` vaut null sur une JosanWahl,
+ *  puisque la feuille ne porte pas la valeur de ses options — ou null quand
+ *  rien n'est trouvé, comme avant. */
 export async function wahlOptionen(page, sel) {
-  const nativ = await page.evaluate((s) => {
-    const e = document.querySelector(s);
-    if (!e) return { da: false };
-    if (e.tagName === "SELECT") return { da: true, opts: [...e.options].map((o) => ({ wert: o.value, text: (o.textContent || "").trim() })) };
-    return { da: true, opts: null };
-  }, sel);
-  if (!nativ.da) return null;
-  if (nativ.opts) return nativ.opts;
-  const auf = await page.evaluate((s) => {
-    const e = document.querySelector(s);
-    const k = e.matches(".jw-knopf") ? e : (e.matches(".jw") ? e : e.querySelector(".jw"))?.querySelector(".jw-knopf");
-    if (!k) return false;
-    if (k.getAttribute("aria-expanded") !== "true") k.click();
-    return true;
-  }, sel);
-  if (!auf) return null;
-  await new Promise((r) => setTimeout(r, 250));
-  const opts = await page.evaluate(() => [...document.querySelectorAll(".jw-blatt .jw-zeile")]
-    .map((z) => ({ wert: null, text: (z.querySelector(".jw-zeile-t")?.textContent || "").trim(), gesperrt: !!z.disabled })));
-  await page.keyboard.press("Escape").catch(() => null);
-  await new Promise((r) => setTimeout(r, 150));
-  return opts;
+  const r = await wahlOptionenLesen(page, sel);
+  return r.ok ? r.optionen : null;
 }
 
-/** Choisit l'option dont le texte CONTIENT `teil` (ou, si `teil` est un nombre, l'option de ce rang).
- *  Rend { ok, text } ou { ok:false, grund, optionen }. */
+/** Choisit l'option dont le texte CONTIENT `teil` (ou, si `teil` est un
+ *  nombre, l'option de ce rang).
+ *  Rend `{ ok, text, art }` ou `{ ok:false, grund, optionen, art }`. */
 export async function wahlSetzen(page, sel, teil) {
-  const nativ = await page.evaluate((s, t) => {
-    const e = document.querySelector(s);
-    if (!e) return { ok: false, grund: `aucun élément ${s}` };
-    if (e.tagName !== "SELECT") return null;
-    const opts = [...e.options];
-    const o = typeof t === "number" ? opts[t] : opts.find((x) => (x.textContent || "").includes(t));
-    if (!o) return { ok: false, grund: `option « ${t} » absente`, optionen: opts.map((x) => (x.textContent || "").trim().slice(0, 50)).slice(0, 12) };
-    Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "value").set.call(e, o.value);
-    e.dispatchEvent(new Event("change", { bubbles: true }));
-    return { ok: true, text: (o.textContent || "").trim() };
-  }, sel, teil);
-  if (nativ) return nativ;
-  const auf = await page.evaluate((s) => {
-    const e = document.querySelector(s);
-    const k = e.matches(".jw-knopf") ? e : (e.matches(".jw") ? e : e.querySelector(".jw"))?.querySelector(".jw-knopf");
-    if (!k) return false;
-    if (k.getAttribute("aria-expanded") !== "true") k.click();
-    return true;
-  }, sel);
-  if (!auf) return { ok: false, grund: `${sel} n est ni un <select> ni une JosanWahl` };
-  await new Promise((r) => setTimeout(r, 250));
-  const r = await page.evaluate((t) => {
-    const z = [...document.querySelectorAll(".jw-blatt .jw-zeile")];
-    const o = typeof t === "number" ? z[t] : z.find((x) => (x.querySelector(".jw-zeile-t")?.textContent || "").includes(t));
-    if (!o) return { ok: false, grund: `option « ${t} » absente de la JosanWahl`, optionen: z.map((x) => (x.textContent || "").trim().slice(0, 50)).slice(0, 12) };
-    if (o.disabled) return { ok: false, grund: `option « ${t} » gesperrt` };
-    const text = (o.querySelector(".jw-zeile-t")?.textContent || "").trim();
-    o.click();
-    return { ok: true, text };
-  }, teil);
-  if (!r.ok) await page.keyboard.press("Escape").catch(() => null);
-  return r;
+  const r = await waehlen(page, null, sel, teil);
+  if (r.ok) return { ok: true, text: r.text, art: r.art, treffer: r.treffer };
+  return { ok: false, grund: r.grund, optionen: r.optionen || undefined, art: r.art || null };
 }
