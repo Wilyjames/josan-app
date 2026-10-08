@@ -13,7 +13,7 @@
 //
 //  Registre : docs/AUTOPILOT/VT2609/BEWEIS-<tag>.jsonl, une ligne par pas.
 // ============================================================
-import { readFileSync, appendFileSync, mkdirSync, existsSync, statSync } from "node:fs";
+import { readFileSync, appendFileSync, mkdirSync, existsSync, statSync, readdirSync } from "node:fs";
 import { spawnSync } from "node:child_process";
 import { join } from "node:path";
 import { homedir } from "node:os";
@@ -514,6 +514,95 @@ export const FREI_REZEPTE = {
 // ============================================================
 export const pasId = (gesteId, p) => (p && p.teil ? `${gesteId}#${p.teil}` : gesteId);
 
+// ============================================================
+//  LAUF 3 · 08.10.2026 — LE CABLAGE DES RECETTES : UN GESTE SE ROUTE PAR SES
+//  CHAMPS, PAS PAR SA PROSE.
+//
+//  CE QUI A ETE MESURE SUR LE DREHBUCH V3. 441 gestes sur 1 153 (38 %) ne sont
+//  reconnus par AUCUN motif de `FAMILIEN` : les 130 maillons des quatorze
+//  chaines du concept §6, et les gestes des trente-deux ecrans nes depuis le
+//  11.09. Pire que « frei » : treize de ces profils ont un recours ecrit POUR
+//  SEPTEMBRE, qui cherche un geste par son identifiant exact
+//  (« 2026-09-25|fahrgemeinschaft|0 ») — mort dans la fenetre du 26.11 au
+//  09.12. Le joueur trouvait la recette, la recette ne trouvait pas le geste,
+//  et le registre inscrivait « la recette n'a pas rendu de verdict ». La forme
+//  exacte de la lecon du 13.09, a l'envers.
+//
+//  POURQUOI PAR LES CHAMPS ET NON PAR LE TEXTE. Ecrire 441 motifs de prose
+//  aurait fabrique 441 valeurs a deux ecrivains : le Drehbuch reecrit sa prose
+//  a chaque regeneration (sept des quatorze chaines ont deja change de rang le
+//  08.10), et un motif derive en silence des qu'une phrase bouge. Le Drehbuch
+//  v3 porte, LUI, des champs faits pour cela : `kette`, `maillon`, `anker`,
+//  `deckt`. L'agent qui l'a ecrit le dit dans son rapport : « le JSON porte
+//  `kette` et `maillon` : c'est une clef plus sure que le texte ». Les motifs
+//  de prose de `FAMILIEN` restent et passent TOUJOURS les premiers : ils
+//  portent l'acte metier, qui vaut plus qu'une lecture.
+//
+//  DEUX VOIES, DANS CET ORDRE, ET CHACUNE DIT CE QU'ELLE PROUVE.
+//   ① LA SONDE D'ECRAN. Le `deckt` du geste nomme un ecran du registre P5
+//      (`schirm-p5:<id>`) pour lequel une sonde `u-<id>` existe sur le disque :
+//      c'est elle qui joue, avec TOUTES les recettes que le registre donne a
+//      cet ecran. C'est exactement ce que le concept §4 demande (« les sondes
+//      u-* deviennent des recettes de campagne appelees au jour ou l'objet
+//      existe ») et ce que la lecon du 01.10 a paye : jouees sur un sol vide,
+//      81 de ces 130 recettes etaient sorties BLOCKED faute d'objet a lire.
+//      Elle tourne SOUS MASTER, parce qu'elle est ecrite ainsi
+//      (`assurerAdministrator`) et parce que le concept §10 point 2 range la
+//      lecture d'ecran sous master et les onze controles de porte au banc.
+//   ② LA LECTURE PAR ANCRE. Le geste porte au moins une ancre CONFIRMEE : on
+//      ouvre son ecran SOUS SON PROPRE PROFIL et on relit ses ancres
+//      (`_vt2609-l3-anker.mjs`). C'est un verdict de LECTURE, et son `lu` le
+//      dit ; il ne remplace pas l'acte metier des familles nommees.
+//  Puis seulement le recours de septembre, inchange.
+//
+//  UNE PROPOSITION D'ANCRE N'EST PAS UNE ANCRE. Les 138 `ankerVorschlag` du
+//  Drehbuch ne routent rien : le geste part au recours par ancre, qui rend
+//  BLOCKED en NOMMANT la proposition a resoudre. Aucune recette ne cherchera ce
+//  qui n'existe pas.
+// ============================================================
+
+/** Les sondes d'ecran presentes SUR LE DISQUE, lues la ou elles vivent — un
+ *  cablage vers une recette absente se lit comme une recette muette (13.09). */
+export const U_SONDEN = (() => {
+  try {
+    return new Set(readdirSync(REPO + "/scripts/v10/schirm/proben")
+      .filter((f) => /^u-.+\.schirm\.mjs$/.test(f))
+      .map((f) => f.replace(/^u-/, "").replace(/\.schirm\.mjs$/, "")));
+  } catch { return new Set(); }
+})();
+
+/** Le compte Chrome qui joue pour un profil du Drehbuch.
+ *  `gf` s'appelle `chefin` (comme dans gf-antrag) ; le mitarbeiter n'a pas de
+ *  compte a lui — c'est l'homme que le texte nomme, et m01 quand le cahier ne
+ *  nomme personne, convention ecrite pour les neuf gestes composites du
+ *  13.09 et reprise telle quelle. */
+export function kontoFuer(profil, text) {
+  if (profil === "gf") return "chefin";
+  if (profil === "mitarbeiter") {
+    const m = String(text || "").match(/\bM(\d\d)\b/);
+    return m ? `m${m[1]}` : "m01";
+  }
+  return profil;
+}
+
+/** Le recours PAR ANCRE d'un profil. Les trois profils que le plan de
+ *  couverture nommait comme trous (mitarbeiter, qm, statistiker) ont leur
+ *  fichier a leur nom, parce que c'est sous ce nom que `FREI_REZEPTE` les
+ *  appelle ; les treize autres partagent `rz-l3-anker`. Le corps est le meme
+ *  pour les quatre (un seul ecrivain). */
+export const ANKER_REZEPT = { mitarbeiter: "rz-frei-mitarbeiter", qm: "rz-frei-qm", statistiker: "rz-frei-statistiker" };
+export const ankerRezeptFuer = (profil) => ANKER_REZEPT[profil] || "rz-l3-anker";
+
+/** La voie ① : l'ecran du registre P5, quand UN SEUL de ceux que le geste
+ *  couvre a sa sonde. Quand le geste en couvre plusieurs, une seule sonde ne
+ *  prouverait pas le geste : il part en voie ②, et le choix n'est pas fait au
+ *  hasard dans l'ombre. */
+export function uSchirmeVon(g) {
+  return [...new Set(((g && g.deckt) || [])
+    .filter((x) => String(x).startsWith("schirm-p5:")).map((x) => String(x).slice(10)))]
+    .filter((id) => U_SONDEN.has(id)).sort();
+}
+
 /** Classe un geste ; rend { familie, pas[] } ou { familie: "frei", pas: [] }. */
 export function klassifizieren(profil, g) {
   for (const f of FAMILIEN) {
@@ -521,10 +610,69 @@ export function klassifizieren(profil, g) {
     const m = String(g.text).match(f.re);
     if (m) return { familie: f.familie, pas: f.pas(g, m) };
   }
+  // ① les sondes des ecrans que le geste couvre
+  const schirme = uSchirmeVon(g);
+  if (schirme.length) {
+    // UN GESTE QUI COUVRE DEUX ECRANS RECOIT DEUX PAS, ET DEUX VERDICTS. Le
+    // `teil` leur donne deux identifiants (`<geste>#<ecran>`) : sans lui, le
+    // second verdict ecraserait le premier au registre, qui se classe par
+    // `id|recette|joueur` — le defaut mesure le 13.09 sur les gestes
+    // composites du Mitarbeiter.
+    return { familie: schirme.length === 1 ? `u-${schirme[0]}` : "u-schirme",
+      pas: schirme.map((schirm) => ({ profil: "master", rezept: `u-${schirm}`, teil: schirm,
+        params: { schirm, teil: schirm, kette: g.kette || null, maillon: g.maillon || null, fuerProfil: profil } })) };
+  }
+  // ② la lecture par ancre, sous le compte du profil du geste
+  const anker = [].concat(g.anker || []).filter(Boolean);
+  if (anker.length) {
+    return { familie: g.kette ? `kette-${g.kette}` : `anker-${profil}`,
+      pas: [{ profil: kontoFuer(profil, g.text), rezept: ankerRezeptFuer(profil),
+        params: { anker, ankerVorschlag: [].concat(g.ankerVorschlag || []).filter(Boolean),
+          deckt: g.deckt || [], kette: g.kette || null, maillon: g.maillon || null } }] };
+  }
+  // ③ une proposition d'ancre seule : le recours la NOMME et rend BLOCKED
+  const vorschlag = [].concat(g.ankerVorschlag || []).filter(Boolean);
+  if (vorschlag.length) {
+    return { familie: g.kette ? `kette-${g.kette}` : `anker-${profil}`,
+      pas: [{ profil: kontoFuer(profil, g.text), rezept: ankerRezeptFuer(profil),
+        params: { anker: [], ankerVorschlag: vorschlag, deckt: g.deckt || [], kette: g.kette || null, maillon: g.maillon || null } }] };
+  }
+  // ④ le recours de septembre, INCHANGE, et avec son repere.
+  //
+  //  POURQUOI IL RESTE TEL QUEL. Les treize recours de septembre s'aiguillent
+  //  sur la DATE du geste (`if (g.tag === "2026-09-24")`) et plusieurs portent
+  //  dans leur corps des dates de septembre en dur (les cinq jours de
+  //  l'Abschnitt 1 dans rz-frei-lnb, par exemple). Les aiguiller sur le jour
+  //  equivalent du LAUF 3 ferait entrer leur CORPS dans la fenetre de novembre
+  //  en lui faisant ecrire des dates de septembre : un geste qui agit sur un
+  //  jour qui n'existe pas dans le lauf. Un BLOCKED qui nomme son jour vaut
+  //  mieux ([[un-pass-qui-commente-le-desastre]]). Reecrire ces corps est le
+  //  travail de la fenetre des recettes (concept §9 phase 0 point 5) ; les
+  //  gestes concernes sont comptes a part par `deckung-plan.mjs`.
+  //
+  //  LE REPERE EST UNE DONNEE, PAS UN AIGUILLAGE. La fenetre du LAUF 3 est
+  //  celle de septembre decalee de NEUF SEMAINES JOUR POUR JOUR (24.09 ->
+  //  26.11, meme jeudi, memes quatorze jours) : `tagLauf2` donne a qui
+  //  reecrira ces recettes le jour de septembre dont ce geste est le jumeau,
+  //  derive du decalage et jamais ecrit en dur.
   const recours = FREI_REZEPTE[profil];
-  if (recours) return { familie: `frei-${profil}`, pas: [{ ...recours, params: {} }] };
+  if (recours) return { familie: `frei-${profil}`, pas: [{ ...recours, profil: kontoFuer(profil, g.text),
+    params: { lauf: 3, tagLauf2: tagLauf2Von(g.tag) } }] };
   return { familie: "frei", pas: [] };
 }
+
+/** Le jumeau de septembre d'un jour du LAUF 3 : 63 jours (neuf semaines) en
+ *  arriere. Le decalage se LIT dans le Drehbuch (`periode.von` du v3 contre le
+ *  premier jour du LAUF 2) plutot que de s'ecrire en dur, pour qu'une autre
+ *  fenetre ne le laisse pas derivé. */
+export const LAUF2_VON = "2026-09-24";
+export const tagLauf2Von = (tag) => {
+  const von = (DREHBUCH.periode && DREHBUCH.periode.von) || (DREHBUCH.tage[0] && DREHBUCH.tage[0].datum);
+  if (!von || !tag) return null;
+  const jour = 86400000;
+  const decalage = Math.round((Date.parse(von + "T00:00:00Z") - Date.parse(LAUF2_VON + "T00:00:00Z")) / jour);
+  return new Date(Date.parse(tag + "T00:00:00Z") - decalage * jour).toISOString().slice(0, 10);
+};
 
 export function gestenDesTages(tag, profil = null) {
   const t = DREHBUCH.tage.find((x) => x.datum === tag);
@@ -539,7 +687,14 @@ export function gestenDesTages(tag, profil = null) {
     // `2026-09-24|mitarbeiter|17` : `{"aktion":"krankmeldung_sans_au"}`, sans
     // `datumIso`. On lui donne le jour ; aucune regle existante ne lisait
     // `g.tag`, l'ajout est purement additif.
-    gs.forEach((g, i) => out.push({ id: `${tag}|${prof}|${i}`, tag, profil: prof, index: i, text: g.text, ref: g.ref, ...klassifizieren(prof, { ...g, tag }) }));
+    // 08.10.2026 (LAUF 3) — LES CHAMPS DU DREHBUCH V3 VOYAGENT AVEC LE GESTE.
+    // `kette`, `maillon`, `anker`, `ankerVorschlag` et `deckt` servent au
+    // cablage (voir klassifizieren) ET au bilan par chaine du concept §6 : le
+    // geste les porte, pour qu'aucun lecteur n'aille les rechercher dans le
+    // Drehbuch par un rapprochement de texte.
+    gs.forEach((g, i) => out.push({ id: `${tag}|${prof}|${i}`, tag, profil: prof, index: i, text: g.text, ref: g.ref,
+      kette: g.kette || null, maillon: g.maillon || null, anker: g.anker || null, ankerVorschlag: g.ankerVorschlag || null, deckt: g.deckt || null,
+      ...klassifizieren(prof, { ...g, tag }) }));
   }
   return out;
 }

@@ -55,6 +55,9 @@ export function planDeCouverture({
   drehbuch = lireJson(DOSSIER + "/DREHBUCH-14-TAGE.json", { tage: [] }),
   struktur = lireJson(DOSSIER + "/APP-STRUKTUR-LAUF-3.json", { elemente: [] }),
   motifs = lireJson(DOSSIER + "/DECKUNG-MOTIVE-LAUF-3.json", []),
+  // Le registre P5 des ecrans : il porte les ancres de chaque ecran, et c est
+  // par elles qu une sonde `u-*` prouve qu elle touche une fonction nommee.
+  p5 = lireJson(REPO + "/src/diagnose/schirme-nach-abbildung.json", { schirme: [] }),
   rezepteExistants = null,   // injecté par les bancs ; sinon lu sur disque plus bas
 } = {}) {
   // ---- 1. le vocabulaire que l'orchestre connaît déjà ----------------
@@ -88,22 +91,44 @@ export function planDeCouverture({
   const sourceSpielen = readFileSync(REPO + "/scripts/v10/kampagne/spielen.mjs", "utf8");
   for (const m of sourceSpielen.matchAll(/rezept:\s*"([^"]+)"/g)) rezeptsDesFamilien.add(m[1]);
 
-  // ---- 2. liste 3 : familles sans recette existante sur disque -------
-  const existe = rezeptsExistants(rezepteExistants);
-  const famillesSansRecette = [...rezeptsDesFamilien].filter((r) => !existe(r)).sort();
-
-  // ---- 3. liste 2 : gestes sans famille (klassifizieren rend frei, pas vide) --
+  // ============================================================
+  //  08.10.2026 (soir, cablage) — LA SONDE NE VOYAIT PAS UNE RECETTE NOMMEE
+  //  PAR UN GABARIT, ET C'EST LE RISQUE QUE SON AUTEUR AVAIT ECRIT.
+  //
+  //  Le rapport de l'agent de l'orchestre le nommait le matin meme : « une
+  //  recette nommee dynamiquement (template string construit a l'execution)
+  //  resterait invisible aux deux methodes. Aucun cas de ce type trouve a ce
+  //  jour, mais ce n'est pas une preuve d'exhaustivite. » Le cablage du soir en
+  //  a cree vingt-huit : `rezept: `u-${schirm}`` pour les sondes d'ecran, et
+  //  `rezept: ankerRezeptFuer(profil)` pour la lecture par ancre. Ni la sonde a
+  //  faux match (ces routes ne sont pas dans FAMILIEN) ni la relecture des
+  //  litteraux `rezept: "…"` ne les voient.
+  //
+  //  LA CAUSE N'EST PAS LE GABARIT, C'EST LA SOURCE. On sondait le CLASSEUR
+  //  avec de faux gestes, alors que les VRAIS gestes sont sous la main : le
+  //  Drehbuch est deja relu juste en dessous pour la liste 2. Un classement des
+  //  1 153 gestes reels nomme exactement les recettes que le lauf va lancer,
+  //  sans faux match et sans gabarit invisible. La sonde a faux match et la
+  //  relecture des litteraux RESTENT : elles couvrent les familles qu'aucun
+  //  geste du Drehbuch d'aujourd'hui ne reveille, et dont la recette doit
+  //  exister tout de meme.
+  // ============================================================
   const gestesSansFamille = [];
   for (const t of drehbuch.tage || []) {
     for (const [profil, gestes] of Object.entries(t.profile || {})) {
       gestes.forEach((g, i) => {
-        const k = klassifizieren(profil, g);
+        const k = klassifizieren(profil, { ...g, tag: t.datum });
+        for (const p of k.pas || []) if (p && p.rezept) rezeptsDesFamilien.add(p.rezept);
         if (k.familie === "frei" && (!k.pas || k.pas.length === 0)) {
           gestesSansFamille.push({ id: `${t.datum}|${profil}|${i}`, tag: t.datum, profil, text: g.text });
         }
       });
     }
   }
+
+  // ---- liste 3 : familles sans recette existante sur disque -------
+  const existe = rezeptsExistants(rezepteExistants);
+  const famillesSansRecette = [...rezeptsDesFamilien].filter((r) => !existe(r)).sort();
 
   // 08.10.2026 — UN IDENTIFIANT D'ÉLÉMENT EST `art:id`, ET `deckt` EST UNE
   // LISTE. Deux corrections d'un même défaut de lecture : ① les identifiants
@@ -168,6 +193,82 @@ export function planDeCouverture({
     .flatMap((e) => e.profile || [])
     .filter((p) => !profilsOrchestres.has(p) && p !== "chefin"))].sort();
 
+  // ============================================================
+  //  08.10.2026 (soir, cablage) — « COUVERT » N'EST PAS « TOUCHE » : LA
+  //  CINQUIEME LISTE, CELLE DES FAUX COUVERTS POSSIBLES.
+  //
+  //  Le champ `deckt` est une DECLARATION du Drehbuch : « ce geste nomme cette
+  //  fonction ». Il ne dit pas que la recette vers laquelle le geste est route
+  //  touche vraiment cette fonction. Une fonction nommee par un geste dont la
+  //  recette ne la touche pas est pire qu'une fonction sans geste : elle sort
+  //  du compte des trous en se declarant couverte, et le lauf partirait en
+  //  croyant la prouver ([[garde-fou-cache-manque]]).
+  //
+  //  CE QUI SE LIT ICI, ET CE QUI NE SE LIT PAS. Trois liens se verifient par
+  //  identite, sans ouvrir un navigateur :
+  //    ① PAR L'ANCRE — le geste porte, dans son champ `anker`, l'ancre que le
+  //       registre de couverture donne a cette fonction. La recette de lecture
+  //       par ancre la cherchera litteralement.
+  //    ② PAR L'ECRAN — le geste est route vers une sonde `u-<ecran>` et le
+  //       registre P5 donne cette ancre a cet ecran. La sonde joue toutes les
+  //       recettes de l'ecran.
+  //    ③ PAR UNE FAMILLE D'ACTE — le geste tombe dans un motif nomme de
+  //       FAMILIEN. Celles-la POSENT puis RELISENT (c'est leur doctrine) ; le
+  //       lien vit dans le corps de la recette et ne se lit pas d'ici. On ne
+  //       le compte donc PAS comme prouve : on le compte a part, et on le dit.
+  //  Ce qui ne tombe dans aucun des trois est un faux couvert POSSIBLE, nomme
+  //  fonction par fonction. Le mot « possible » est exact : une recette d'acte
+  //  peut toucher une fonction sans qu'aucun champ ne le dise.
+  //
+  //  POURQUOI CETTE LISTE NE REFUSE PAS LE DEPART. Elle ne juge pas un trou,
+  //  elle mesure une incertitude : la transformer en condition de depart
+  //  ferait refuser le lauf pour des liens qui existent et que ce fichier ne
+  //  sait pas lire. Elle se COMPTE, et le pupitre la lit avant le J0.
+  // ============================================================
+  const nommeesParFamille = new Set();
+  const ankerDesGestes = new Map();      // id d'element -> [ancres des gestes qui le couvrent]
+  const uSchirmeDesGestes = new Map();   // id d'element -> [ecrans sondes des gestes qui le couvrent]
+  for (const t of drehbuch.tage || []) {
+    for (const [profil, gestes] of Object.entries(t.profile || {})) {
+      for (const g of gestes) {
+        const cles = (Array.isArray(g.deckt) ? g.deckt : g.deckt ? [g.deckt] : []);
+        if (!cles.length) continue;
+        const k = klassifizieren(profil, { ...g, tag: t.datum });
+        const parFamilleNommee = !/^(frei|u-|kette-|anker-)/.test(k.familie);
+        const ankern = [].concat(g.anker || []).filter(Boolean).map(String);
+        const schirme = (k.pas || []).map((x) => x && x.params && x.params.schirm).filter(Boolean);
+        for (const cle of cles) {
+          if (parFamilleNommee) nommeesParFamille.add(cle);
+          if (ankern.length) ankerDesGestes.set(cle, [...(ankerDesGestes.get(cle) || []), ...ankern]);
+          if (schirme.length) uSchirmeDesGestes.set(cle, [...(uSchirmeDesGestes.get(cle) || []), ...schirme]);
+        }
+      }
+    }
+  }
+  const ankerDesSchirme = new Map();
+  for (const sc of (p5.schirme || [])) {
+    ankerDesSchirme.set(sc.id, new Set([...(sc.anker || []), ...((sc.tueren || []).flatMap((x) => x.anker || []))].map(String)));
+  }
+  const lienProuveParAnker = [], lienProuveParSchirm = [], lienDansUneRecetteDActe = [], fauxCouvertsPossibles = [], sansAnkerAuRegistre = [];
+  for (const e of struktur.elemente || []) {
+    if (e.art !== "funktion") continue;
+    const cle = `funktion:${e.id}`;
+    if (!idsCouvertsParGeste.has(cle)) continue;
+    const z = ankerJeFunktion.get(e.id);
+    const anker = z && z.anker ? String(z.anker) : null;
+    // SANS LIGNE AU REGISTRE, AUCUN LIEN NE SE LIT, ET ON NE L'OUBLIE PAS.
+    // L'inventaire des 1 300 et le registre de couverture sont deux lecteurs de
+    // l'app, et deux listes : une fonction de l'inventaire que le registre ne
+    // connait pas n'a pas d'ancre a confronter. Ce n'est NI un faux couvert NI
+    // un lien prouve — c'est une ancre qui manque, et elle se COMPTE, sans quoi
+    // le total ne ferme pas et personne ne s'en apercoit.
+    if (!anker) { sansAnkerAuRegistre.push(e.id); continue; }
+    if ((ankerDesGestes.get(cle) || []).includes(anker)) { lienProuveParAnker.push(e.id); continue; }
+    if ((uSchirmeDesGestes.get(cle) || []).some((sc) => (ankerDesSchirme.get(sc) || new Set()).has(anker))) { lienProuveParSchirm.push(e.id); continue; }
+    if (nommeesParFamille.has(cle)) { lienDansUneRecetteDActe.push(e.id); continue; }
+    fauxCouvertsPossibles.push({ id: e.id, anker, funktion: e.titel, profil: (e.profile || [])[0] || null });
+  }
+
   // ---- 5. exclusions motivées (décisions connues, écrites ici) -------
   // 08.10.2026 (clause 482) — deux exclusions tranchées par avance, avant même
   // que DECKUNG-MOTIVE-LAUF-3.json existe : le Werksreset (décision 217,
@@ -205,6 +306,15 @@ export function planDeCouverture({
   }
 
   const ok = fonctionsSansGeste.length === 0 && gestesSansFamille.length === 0 && famillesSansRecette.length === 0 && elementsSansGesteNiMotif.length === 0;
+  // La cinquieme liste MESURE et ne refuse pas : voir son en-tete.
+  const liens = {
+    prouve_par_anker: lienProuveParAnker.length,
+    prouve_par_schirm: lienProuveParSchirm.length,
+    dans_une_recette_d_acte: lienDansUneRecetteDActe.length,
+    faux_couverts_possibles: fauxCouvertsPossibles.length,
+    sans_anker_au_registre: sansAnkerAuRegistre.length,
+    total: lienProuveParAnker.length + lienProuveParSchirm.length + lienDansUneRecetteDActe.length + fauxCouvertsPossibles.length + sansAnkerAuRegistre.length,
+  };
 
   return {
     erzeugtAm: new Date().toISOString(),
@@ -214,6 +324,9 @@ export function planDeCouverture({
     profilsSansVoie,
     gestesSansFamille,
     famillesSansRecette,
+    liens,
+    fauxCouvertsPossibles,
+    fonctionsCouvertesSansAnkerAuRegistre: sansAnkerAuRegistre,
     elements1300: {
       total: (struktur.elemente || []).length,
       couvertsParGeste: idsCouvertsParGeste.size,
@@ -249,6 +362,7 @@ if (process.argv[1] && /deckung-plan\.mjs$/.test(process.argv[1].replace(/\\/g, 
     console.log(`profils sans aucune voie orchestrée : ${plan.profilsSansVoie.length}${plan.profilsSansVoie.length ? " — " + plan.profilsSansVoie.join(", ") : ""}`);
     console.log(`gestes sans famille : ${plan.gestesSansFamille.length}`);
     console.log(`familles sans recette sur disque : ${plan.famillesSansRecette.length}`);
+  console.log(`liens geste → fonction : ${plan.liens.prouve_par_anker} prouvés par l'ancre, ${plan.liens.prouve_par_schirm} par l'écran sondé, ${plan.liens.dans_une_recette_d_acte} dans une recette d'acte (non lisible ici), ${plan.liens.faux_couverts_possibles} faux couvert(s) possible(s), ${plan.liens.sans_anker_au_registre} sans ancre au registre (sur ${plan.liens.total} fonctions couvertes)`);
     console.log(`éléments (1300) : ${plan.elements1300.couvertsParGeste} couverts par geste, ${JSON.stringify(plan.elements1300.parMotif)}, ${plan.elements1300.elementsSansGesteNiMotif.length} sans geste ni motif`);
   } else {
     console.log(JSON.stringify(plan));

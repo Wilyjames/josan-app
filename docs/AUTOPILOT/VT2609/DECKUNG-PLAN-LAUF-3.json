@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-10-08T10:51:52.532Z",
+ "erzeugtAm": "2026-10-08T12:01:07.547Z",
  "drehbuchLu": {
   "tage": 14,
   "version": 3
@@ -17,10 +17,69 @@
  ],
  "profilsSansVoie": [],
  "gestesSansFamille": [],
- "famillesSansRecette": [
-  "rz-frei-mitarbeiter",
-  "rz-frei-qm",
-  "rz-frei-statistiker"
+ "famillesSansRecette": [],
+ "liens": {
+  "prouve_par_anker": 635,
+  "prouve_par_schirm": 0,
+  "dans_une_recette_d_acte": 0,
+  "faux_couverts_possibles": 0,
+  "sans_anker_au_registre": 52,
+  "total": 687
+ },
+ "fauxCouvertsPossibles": [],
+ "fonctionsCouvertesSansAnkerAuRegistre": [
+  "BE|mitarbeiter|mitarbeiter-erstlogin",
+  "BE|mitarbeiter|mitarbeiter-sans-fiche",
+  "BE|einsatzleiter|einsatzleiter-cockpit-ist-zeiten",
+  "BE|gf|chefin-kosten-zuordnung",
+  "BE|teamleiter|teamleiter-praesenz-kontrolle",
+  "BE|lohn|lohn-abzuege-kraftstoff-decide",
+  "BE|lohn|lohn-abschluss-schliessen",
+  "BE|verwaltung|verwaltung-sperrregel",
+  "BE|material|material-mitarbeiter-entfernt",
+  "BE|kraftstoff|kraftstoff-tankbeleg-pruefen",
+  "BE|kraftstoff|kraftstoff-pruefung-wieder-oeffnen",
+  "BE|kraftstoff|kraftstoff-lohnabzug-vorschlagen",
+  "BE|kraftstoff|kraftstoff-zuordnung-auto",
+  "BE|statistiker|statistiker-alle-zuruecksetzen",
+  "BE|lnb|lnb-rechnung-abgleich",
+  "BE|lnb|lnb-tankbeleg",
+  "BE|master|master-backup-mois-reouvert",
+  "BE|master|master-schreibrecht-case",
+  "BE|master|master-schreibrecht-standard",
+  "BE|master|master-sperrregel",
+  "BE|master|master-mitarbeiter-crud",
+  "BE|master|master-mois-reouvrir",
+  "Kraftstoff — la semaine estimée, ce qui s'en défalque, le hors planning et le seuil › La semaine estimée par Mitarbeiter, et la source de la consommation dite",
+  "Kraftstoff — la semaine estimée, ce qui s'en défalque, le hors planning et le seuil › Un Tankgeld pour une Schicht se défalque, un motif hors planning compte à part",
+  "Kraftstoff — la semaine estimée, ce qui s'en défalque, le hors planning et le seuil › Au-delà du seuil, l'alerte se lit, rien n'est bloqué",
+  "Kraftstoff — la ligne de la semaine du Mitarbeiter, sur son profil › Le Mitarbeiter lit sa semaine : estimation, décaissé, reste, hors planning",
+  "Kraftstoff-Anfrage, étape ① — la Schicht du jour proposée, et la liste fermée des motifs › La Schicht du jour est proposée, le Mitarbeiter confirme",
+  "Kraftstoff-Anfrage, étape ① — la Schicht du jour proposée, et la liste fermée des motifs › « Sonstiges » exige un mot, les autres motifs non",
+  "La loupe étendue — écrans du profil, chose trouvée ouverte, passage à Josan › Les écrans du profil se trouvent par leur nom ou leur groupe",
+  "La loupe étendue — écrans du profil, chose trouvée ouverte, passage à Josan › Une personne s'ouvre sur sa Personalakte, et l'adresse ne porte pas son nom",
+  "La loupe étendue — écrans du profil, chose trouvée ouverte, passage à Josan › Quand rien ne répond, la phrase passe à Josan",
+  "Le groupe « Favoriten » — au-dessus des quinze groupes du menu, une copie › L'étoile retient l'endroit, chose comprise, au-dessus des quinze groupes",
+  "Le groupe « Favoriten » — au-dessus des quinze groupes du menu, une copie › Un favori rouvre l'endroit, et un huitième ne s'ajoute pas",
+  "La feuille des raccourcis — ouverte par « ? » › « ? » ouvre la feuille, qui ne montre que les écrans du profil",
+  "La feuille des raccourcis — ouverte par « ? » › « G puis W » ouvre le Wochenplan ; dans un champ, rien ne part",
+  "Datencenter : les trois regards et la recherche avec les mots de la maison et le texte des pièces › Les trois regards s'ouvrent, et le chemin les porte",
+  "Datencenter : les trois regards et la recherche avec les mots de la maison et le texte des pièces › La recherche comprend les mots de la maison et dit ce qu'elle n'a pas lu",
+  "Datencenter : « Zu klären », la file des Zeiger à confirmer, les exigences ouvertes, les pièces sans Zeiger › Confirmer une proposition la retire de la file et la compte comme preuve",
+  "Datencenter : « Zu klären », la file des Zeiger à confirmer, les exigences ouvertes, les pièces sans Zeiger › Écarter exige un motif, et un profil hors du domaine est refusé avec le sien",
+  "Datencenter : « Zu klären », la file des Zeiger à confirmer, les exigences ouvertes, les pièces sans Zeiger › Une source absente se dit absente",
+  "Datencenter : les dossiers par objet, avec la couverture des personnes et la rubrique « Vom System erzeugt » › Un dossier par objet, la couverture d'une personne dite ou « nicht gemessen »",
+  "Datencenter : les dossiers par objet, avec la couverture des personnes et la rubrique « Vom System erzeugt » › Clause 451 : les pièces du système sont à part et restent lisibles",
+  "Datencenter : la fiche d'une pièce, origine, versions, « qui s'en sert », liens clos, exigences couvertes › La fiche s'ouvre même sans fichier, et son adresse se copie",
+  "Audit-Mappe — préparer un audit de la DB, de la chaîne des preuves au paquet › Un monde non lu n'est pas une Mappe vide",
+  "Audit-Mappe — préparer un audit de la DB, de la chaîne des preuves au paquet › La Mappe choisie montre sa version et sa chaîne",
+  "Was hat Josan verhindert ? — la semaine choisie et sa photo de la file › La première ouverture de la semaine pose la photo, une seule",
+  "Was hat Josan verhindert ? — la semaine choisie et sa photo de la file › Sans photo, aucun bilan inventé",
+  "Was hat Josan verhindert ? — les cinq listes de la boucle fermée › Cinq listes, chacune lue ou dite non lue",
+  "Le tiroir de Josan — le contexte de l'écran, ce que Josan y voit, la question sur place › La pastille compte CET écran, le tiroir s'ouvre sur lui",
+  "Le tiroir de Josan — le contexte de l'écran, ce que Josan y voit, la question sur place › Échap ferme, et l'écran n'a pas bougé",
+  "L'onglet « Heute » de l'assistant — le matin, le soir, les ordres permanents › Un ordre permanent dû se prépare et attend son oui",
+  "Un ordre appelé depuis l'écran de l'assistant, et son retour en arrière › Plane, puis rückgängig : la cellule redevient libre et la personne est prévenue"
  ],
  "elements1300": {
   "total": 1300,
@@ -1565,5 +1624,5 @@
   },
   "elementsSansGesteNiMotif": []
  },
- "ok": false
+ "ok": true
 }
