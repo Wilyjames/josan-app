@@ -8816,3 +8816,21 @@ Sécurisée sans être pénible : sécurité forte, mais sans multiplier inutile
 [Clauses 484 et 485, exécution. CHAÎNE 8 FAITE : 8f6c693bd en ligne sur les deux mondes le 08.10.2026 à 8 h 41, paquet index-CTXytXpQ.js, Version IDs staging b44045ba-e06d-4578-a8af-50bbc43e3e95 et production e49128eb-f3f0-4474-946f-9d62b56ffeef, une seule commande deploy:beide, DEPLOY_EXIT=0, témoin .deploy-zeuge.json. Tête testée : fa432604b (démo 484, portrait 474, garde D1 et budget f2, notifications 477, dossier) ; suite complète de 8 h 03 à 8 h 28, seule sur la machine, 2 rouges sur 29 533 : flex-zeilen.sweep (code du 474 : le titre pa2-zeile>dispo-falte-titel sans plancher de lecture, corrigé par min-width:min(100%,14ch) dans styles.js, registre flex-zeilen.json régénéré) et smart-beifahrer-plan (banc qui épinglait une fin de signature, élargi avec motif) ; correction 8f6c693bd, son équivalent rebasé sur le socle 67549a312 ; rejoués seuls 3 bancs puis 43 bancs des planchers, 1 017 tests verts ; lint zéro sur 26 fichiers. 489 et 490 (cockpit, Planungsassistent replié) posés à 8 h 06 et 8 h 15, APRÈS le départ de la suite : NON déployés, selon l'ordre « après le démarrage, tu ne bouges plus de tête » ; le banc wortlaut-474-portrait qui exigeait le bloc 474 en dernier accepte désormais des blocs WORTLAUT de numéro supérieur (bb2cb8f61). Sondes à partir de 8 h 45 : les deux mondes servent index-CTXytXpQ.js et sw.js le porte ; 39 marques sur 39 sur les deux mondes, 235 morceaux, 0 illisible (sonde marken-lesen-kette8.mjs, liste corrigée : nurOriginal retiré, nav.link-kopieren) ; démo 484 et portrait 474 lus dans le paquet servi ; porte du staging dans un profil neuf à 375 et 1 280 px : 0 select, mot de passe présent, pas de débordement. Vérifié par la coordination à 8 h 47 : josan-cockpit.de et le staging servent index-CTXytXpQ.js. Prochaine bascule, chaîne 8 bis : 489, 490, bb2cb8f61 et le film du Mitarbeiter (486), avec leur suite complète.]
 
 [Clauses 486, 489 et 490, coordination, 08.10.2026 à 8 h 55. CHAÎNE 8 BIS LANCÉE sur la tête du socle (au moins 3ad335c2f) avec le cockpit 489, le Planungsassistent replié 490, les rouges rebasés 67549a312 et le banc du portrait bb2cb8f61 : suite complète seule, build, deploy:beide, sondes. Décision (456) : le cockpit validé par Wilfrid (« super genau muss es sein et ca ne doit plus changer ») n attend pas le film, dont la pose est annoncée vers 10 h 30 (DE 2/3 rendus à 8 h 49, TR à suivre) ; le film devient la CHAÎNE 8 TER, toujours en avant-dernière position avant la Seitenabdeckung (486 tenu). Pose du film acceptée dans le dépôt : six mp4 (trois parties par langue, de et tr, chacun sous 25 Mo, 60 à 70 Mo au total) et deux posters, en UN commit à part du lecteur, pour qu'une réécriture future vers un stockage objet (R2) puisse l'ôter ; la dette R2 est nommée, aucun bucket sans Wilfrid.]
+
+« Bon enleve cela dws profil..donne les mois juste ixi en tellechargement » (08.10.2026, Wilfrid, CEO, à 9 h 05, dans la fenêtre de coordination, en réponse à la question du stockage des six vidéos du film du Mitarbeiter)
+
+« Ca va peser pour rien dans l app » (08.10.2026, Wilfrid, CEO, à 9 h 06, dans la fenêtre de coordination, même sujet)
+
+« Les videos u me les donnes juste ici sans les mettres dans l app chez les mitarbeiter » (08.10.2026, Wilfrid, CEO, à 9 h 08, dans la fenêtre de coordination, même sujet)
+
+[→ (491) LE FILM DU MITARBEITER NE VA PAS DANS L'APP : IL EST RETIRÉ DES
+   PROFILS, ET LES VIDÉOS SONT REMISES À WILFRID ICI, EN TÉLÉCHARGEMENT.
+   Reçu le 08.10.2026. Conséquences : aucun lecteur vidéo, aucun bouton,
+   aucune clé i18n, aucun mp4 ni poster n'entrent dans le dépôt ni dans un
+   paquet déployé ; la chaîne 8 ter (film) est annulée, la chaîne 9
+   (Seitenabdeckung) suit directement la 8 bis ; la question R2 tombe. Les
+   fichiers mp4 (trois parties par langue, allemand et turc) sont livrés à
+   Wilfrid en téléchargement par la fenêtre vidéo, au fur et à mesure des
+   rendus. Le concept docs/KONZEPT-VIDEO-MITARBEITER-2026-10-08.md reste
+   comme chronique ; le Tutorial et les livrets du Mitarbeiter ne sont pas
+   remplacés par le film dans l'app.]
