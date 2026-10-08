@@ -71,7 +71,10 @@ function gelesenNamen(knoten) {
     if (n.type === "Identifier") { namen.push({ name: n.name, zeile: n.loc && n.loc.start.line }); return; }
     // Une propriété d'objet (`a.istGruen`) ou une clé (`{ istGruen: 1 }`)
     // n'est pas une lecture de variable.
-    if (n.type === "MemberExpression") { gehe(n.object); if (n.computed) gehe(n.property); return; }
+    // 08.10.2026 (chaine 7b) : `x?.id` est un OptionalMemberExpression ; sa
+    // propriete n'est pas plus une lecture que celle de `x.id`. Le banc lisait
+    // « id » dans `maByName(…)?.id` et accusait une const declaree plus bas.
+    if (n.type === "MemberExpression" || n.type === "OptionalMemberExpression") { gehe(n.object); if (n.computed) gehe(n.property); return; }
     if (n.type === "ObjectProperty") { if (n.computed) gehe(n.key); gehe(n.value); return; }
     for (const k of Object.keys(n)) {
       if (k === "loc" || k === "start" || k === "end" || k === "leadingComments"
