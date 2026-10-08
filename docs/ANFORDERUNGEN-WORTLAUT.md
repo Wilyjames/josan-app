@@ -9342,3 +9342,5 @@ Sécurisée sans être pénible : sécurité forte, mais sans multiplier inutile
    NOM se contourne sans le vouloir, par une bonne pratique. Celui-ci est
    tombé parce qu'injecter son magasin rend un module testable. On surveille
    le GESTE, jamais le nom de celui qui le fait.]
+
+[Coordination, 08.10.2026 vers 19 h 20. Incident des cinq comptes de test clos, sur l ordre de Wilfrid donné à la fenêtre du test d entreprise (« oui retire les 5 comptes ») : lecture seule d abord (aucune clé étrangère, aucune session, aucune ligne au journal ; seulement cinq auth.users, cinq identités, cinq profiles), sauvegarde des quinze lignes, retrait en une transaction gardée (exactement cinq profils role disposition et cinq comptes p-rolle-*@josan-test.invalid créés entre 16:15 et 16:16 UTC jamais connectés, sinon tout annulé), relecture : zéro compte p-*@josan-test.invalid en production ; rien d autre touché. L outil rollen-konten.mjs exige désormais --staging ou --prod et --help ne fait rien (778e85e60).]
