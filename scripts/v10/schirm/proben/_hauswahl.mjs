@@ -28,7 +28,8 @@
 //  AUCUN VERDICT MUET. Toute sortie porte `{ ok, art, grund }` ; `grund` est
 //  rempli dès que `ok` est faux, et jamais « false » tout court
 //  ([[refus-motif-obligatoire]]). Une option introuvable REFERME la feuille
-//  (Échap) et rend la liste des options VUES : un refus qui ne dit pas ce
+//  (par un second clic sur son bouton, `blattZu` ; Échap n'atteignait pas
+//  la feuille, voir plus bas) et rend la liste des options VUES : un refus qui ne dit pas ce
 //  qu'il a vu oblige à rejouer la recette pour le savoir.
 //
 //  LA FEUILLE SE CHERCHE PAR SON ANCRE, jamais par `.jw-blatt` tout court.
@@ -352,6 +353,39 @@ export async function lireWahl(page, cible, opts = {}) {
 //  ③ LE CHOIX — le geste, de la forme que l'élément a.
 // ------------------------------------------------------------
 
+/** REFERME LA FEUILLE PAR SON BOUTON, jamais par Échap.
+ *
+ *  AUDIT DU 09.10.2026 (lot 9). La première écriture refermait par
+ *  `page.keyboard.press("Escape")`. Or JosanWahl n'écoute Échap que sur le
+ *  bouton et sur la feuille (`onKeyDown={taste}`, JosanWahl.jsx l.212 et
+ *  l.235), et le bouton n'a JAMAIS le focus ici : il est ouvert par
+ *  `element.click()` depuis la page, qui ne déplace pas le focus. La touche
+ *  partait donc vers `document.body`, la feuille restait ouverte, et le geste
+ *  suivant ramassait une feuille d'une autre liste ; pire, un écouteur Échap
+ *  posé sur le document par une boîte modale aurait refermé la BOÎTE.
+ *  Le composant referme sur un second clic du bouton (`basculer`, l.170) :
+ *  c'est ce geste qui est joué, seulement si le bouton se dit ouvert, puis
+ *  relu. Rend `{ zu, grund }` ; `zu` faux dit qu'elle est restée ouverte. */
+export async function blattZu(page, weg, { ms = 1500 } = {}) {
+  const t0 = Date.now();
+  let geklickt = false;
+  for (;;) {
+    const r = await page.evaluate((w, schon) => {
+      const k = document.querySelector(w);
+      if (!k) return { zu: true, weg: true };
+      const offen = k.getAttribute("aria-expanded") === "true";
+      if (offen && !schon) { k.click(); return { zu: false, geklickt: true }; }
+      return { zu: !offen };
+    }, weg, geklickt);
+    if (r.geklickt) geklickt = true;
+    if (r.zu) return { zu: true, grund: null };
+    if (Date.now() - t0 > ms) {
+      return { zu: false, grund: `la feuille de ${weg} est restée ouverte ${Math.round((Date.now() - t0) / 100) / 10} s après le second clic sur son bouton` };
+    }
+    await schlaf(100);
+  }
+}
+
 /** Le rang de l'option qui correspond à `texte`, et le NIVEAU de la
  *  correspondance. Les niveaux vont du strict au large, et celui qui a servi
  *  est rendu : un « contient » qui se lirait comme un « égale » cacherait un
@@ -534,20 +568,20 @@ export async function waehlen(page, o, cible, texte, opts = {}) {
       grund: `la feuille ${blattWeg} (voie « ${blattWegArt} ») n'est pas apparue en ${s} s après le clic sur ${f.weg} — le bouton dit aria-expanded="${auf.schon ? "true (déjà ouverte)" : "?"}"` });
   }
   if (blatt.zeilen === 0) {
-    await page.keyboard.press("Escape").catch(() => null);
+    await blattZu(page, f.weg).catch(() => null);
     return sagen({ ok: false, art: "hauswahl", weg: f.weg, blattWegArt: blattWegArt, treffer: null, text: null, wert: null, optionen: [],
       grund: `la feuille de ${f.weg} est ouverte et VIDE (« Nichts zur Auswahl. ») : l'écran ne propose rien, ce n'est pas une option manquante` });
   }
 
   const t = treffer(blatt.optionen, texte, "hauswahl");
   if (t.i >= 0 && zuWeit(t.niveau)) {
-    await page.keyboard.press("Escape").catch(() => null);
+    await blattZu(page, f.weg).catch(() => null);
     return sagen({ ok: false, art: "hauswahl", weg: f.weg, blattWegArt: blattWegArt, treffer: null, text: null, wert: null,
       optionen: blatt.optionen.map((x) => x.text),
       grund: `l'appel exige une égalité (opts.genau) et « ${typeof texte === "object" ? JSON.stringify(texte) : texte} » ne correspond à « ${blatt.optionen[t.i].text} » que par inclusion : la feuille a été refermée sans rien choisir` });
   }
   if (t.i < 0) {
-    await page.keyboard.press("Escape").catch(() => null);
+    await blattZu(page, f.weg).catch(() => null);
     const quoi = typeof texte === "object" && texte !== null && texte.wert !== undefined && !texte.text
       ? `la valeur « ${texte.wert} » ne se cherche PAS dans une JosanWahl : la valeur d'une option n'existe pas dans le DOM de la feuille (JosanWahl la garde dans son état React). Donne le texte affiché`
       : `option « ${typeof texte === "object" ? JSON.stringify(texte) : texte} » absente de la feuille de ${f.weg}`;
@@ -556,7 +590,7 @@ export async function waehlen(page, o, cible, texte, opts = {}) {
       grund: `${quoi} — options vues (${blatt.zeilen}) : ${JSON.stringify(blatt.optionen.map((x) => x.text).slice(0, 20))}` });
   }
   if (blatt.optionen[t.i].gesperrt) {
-    await page.keyboard.press("Escape").catch(() => null);
+    await blattZu(page, f.weg).catch(() => null);
     return sagen({ ok: false, art: "hauswahl", weg: f.weg, blattWegArt: blattWegArt, treffer: t.niveau, text: blatt.optionen[t.i].text, wert: null,
       grund: `l'option « ${blatt.optionen[t.i].text} » de ${f.weg} est gesperrt : la feuille la montre et la refuse` });
   }
@@ -582,7 +616,7 @@ export async function waehlen(page, o, cible, texte, opts = {}) {
     return { ok: true, text };
   }, blattWeg, t.i);
   if (!klick.ok) {
-    await page.keyboard.press("Escape").catch(() => null);
+    await blattZu(page, f.weg).catch(() => null);
     return sagen({ ok: false, art: "hauswahl", weg: f.weg, blattWegArt: blattWegArt, treffer: t.niveau, text: null, wert: null, boite: klick.boite || null, grund: klick.grund });
   }
 
@@ -659,12 +693,15 @@ export async function wahlOptionenLesen(page, cible, opts = {}) {
     if (Date.now() - t0 > ms) break;
     await schlaf(120);
   }
-  await page.keyboard.press("Escape").catch(() => null);
+  const zu = await blattZu(page, f.weg).catch((e) => ({ zu: false, grund: String((e && e.message) || e).slice(0, 160) }));
   if (!blatt) {
     return { ok: false, art: "hauswahl", optionen: null, weg: f.weg, blattWegArt: bArt,
       grund: `la feuille ${bWeg} (voie « ${bArt} ») n'est pas apparue en ${Math.round((Date.now() - t0) / 100) / 10} s après le clic sur ${f.weg}` };
   }
-  return { ok: true, art: "hauswahl", optionen: blatt.optionen, weg: f.weg, blattWegArt: bArt, grund: null };
+  // `blattOffen` : une feuille restée ouverte est un FAIT que l'appelant doit
+  // pouvoir lire ; la lecture des options, elle, reste juste.
+  return { ok: true, art: "hauswahl", optionen: blatt.optionen, weg: f.weg, blattWegArt: bArt, grund: null,
+    ...(zu.zu ? {} : { blattOffen: true, blattGrund: zu.grund }) };
 }
 
 // ------------------------------------------------------------

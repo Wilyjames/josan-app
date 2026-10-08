@@ -139,11 +139,13 @@ export const probe = {
         continue;
       }
       await o.attendre(2200);
-      const a = await assistentAntwortLesen(page);
+      // `nurNeu` (audit du lot 9) : la réponse de la question PRÉCÉDENTE,
+      // restée à l'écran, ne se lit plus comme celle de celle-ci.
+      const a = await assistentAntwortLesen(page, { nurNeu: true });
       o.mesure(`antwort_${t.datum}`, a);
       if (!a) {
         ohne += 1;
-        o.ohneMessung(`« ${frage} » : aucune réponse rendue dans le fil (ni assistent.antwort, ni .praezisierung, ni .refus) après 2,2 s`);
+        o.ohneMessung(`« ${frage} » : aucune réponse NOUVELLE rendue dans le fil (ni assistent.antwort, ni .praezisierung, ni .refus) après 2,2 s`);
         continue;
       }
       if (a.art !== "antwort") {
@@ -206,7 +208,7 @@ export const probe = {
     const poseEuro = await assistentFragen(page, euroFrage);
     if (poseEuro.gestellt) {
       await o.attendre(2200);
-      const a = await assistentAntwortLesen(page);
+      const a = await assistentAntwortLesen(page, { nurNeu: true });
       o.mesure("euro_frage", { frage: euroFrage, antwort: a });
       o.ohneMessung(`les lignes du §7 qui nomment l'Assistant comme lecteur d'un EURO (Lohn d'un homme, Erlös, résultat) ne se mesurent pas : le Faktenraum ne porte aucune famille de question d'argent (FRAGEN : WER_KANN, LN_VORBEREITEN, WAS_FEHLT, ABWEICHUNGEN, TAGESLAGE). Posée à l'écran, « ${euroFrage} » a rendu « ${a ? a.art : "aucune réponse"} » : ${a ? (a.kopf || a.rueckfrage || a.text || "").slice(0, 160) : "—"}`);
     } else {

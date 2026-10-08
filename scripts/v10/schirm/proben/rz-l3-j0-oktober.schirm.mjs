@@ -134,7 +134,9 @@ export const probe = {
     try {
       const l = await lohnMonatOktober(page, o);
       o.mesure("l3_j0_oktober:lohn", l);
-      if (l.dejaClos) gesteErgebnis(o, gLohn, "PASS", null, null, "schonZu"); // déjà clos : l état visé, rien n est rejoué
+      // déjà clos : l état visé, rien n est rejoué. « schonZu » se dit dans
+      // `lu`, pas au sixième argument, qui est la liste des ANCRES (lot 9).
+      if (l.dejaClos) gesteErgebnis(o, gLohn, "PASS", { schonZu: true }, null);
       else gesteErgebnis(o, gLohn, l.ok ? "PASS" : "FAIL", l.nachher || null, l.ok ? null : l.grund);
     } catch (e) {
       gesteErgebnis(o, gLohn, "FAIL", null, String((e && e.message) || e).slice(0, 200));
@@ -142,7 +144,7 @@ export const probe = {
     try {
       const b = await bueroMonatOktober(page, o);
       o.mesure("l3_j0_oktober:buero", b);
-      if (b.dejaClos) gesteErgebnis(o, gBuero, "PASS", null, null, "schonZu");
+      if (b.dejaClos) gesteErgebnis(o, gBuero, "PASS", { schonZu: true }, null);
       else gesteErgebnis(o, gBuero, b.ok ? "PASS" : "FAIL", b.nachher || null, b.ok ? null : b.grund);
     } catch (e) {
       gesteErgebnis(o, gBuero, "FAIL", null, String((e && e.message) || e).slice(0, 200));

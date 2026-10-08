@@ -522,6 +522,31 @@ async function wocheWaehlen(page, o, i) {
   return { gesetzt, kopf: await wochenKopf(page) };
 }
 
+/** LE RANG DE LA SEMAINE AFFICHÉE, sous les deux formes du sélecteur.
+ *
+ *  AUDIT DU 09.10.2026 (lot 9, reporté du lot 2). `wochenKopf().gewaehlt`
+ *  est le `selectedIndex` d'un `<select>` natif ; sur la JosanWahl de `.wp`
+ *  (clause 459) il vaut null, et ce lot l'employait comme un NOMBRE : la
+ *  semaine retenue devenait `index: null`, et le rang n'était jamais rejoué.
+ *  Sur la JosanWahl, le rang se retrouve par le libellé AFFICHÉ
+ *  (`gewaehltText`) parmi les lignes de la feuille : c'est ce que fait
+ *  `wocheLesen` de _hauswahl.mjs (égalité du texte du bouton et d'une ligne).
+ *  Le rang de la feuille est l'ancienne valeur (`value={i}`). */
+async function wochenIndex(page, kopf) {
+  if (kopf && typeof kopf.gewaehlt === "number" && kopf.gewaehlt >= 0) return kopf.gewaehlt;
+  const w = await wocheLesen(page);
+  return w.da && typeof w.gewaehlt === "number" ? w.gewaehlt : null;
+}
+
+/** Le nombre de semaines du sélecteur, sous les deux formes : `wochenKopf`
+ *  ne lit la liste que d'un `<select>` (sur la JosanWahl, les lignes
+ *  n'existent que feuille ouverte). */
+async function wochenAnzahl(page, kopf) {
+  if (kopf && kopf.wahlArt === "select") return (kopf.wochen || []).length;
+  const w = await wocheLesen(page);
+  return w.da ? w.optionen.length : 0;
+}
+
 const kartenZahl = (page) => page.evaluate(() => document.querySelectorAll(".wm .wm-grid .wm-card").length);
 
 // ------------------------------------------------------------
@@ -592,13 +617,14 @@ async function offenePosten(page) {
  *  coute quelques secondes et evite de deviner. */
 async function wochenUebersicht(page, o) {
   const k0 = await wochenKopf(page);
-  const n = (k0.wochen || []).length;
+  const zurueck = await wochenIndex(page, k0);
+  const n = await wochenAnzahl(page, k0);
   const liste = [];
   for (let i = 0; i < n; i++) {
     const w = await wocheWaehlen(page, o, i);
     liste.push({ index: i, tage: w.kopf.tage, kw: w.kopf.kw, karten: await kartenZahl(page) });
   }
-  return { anzahl: n, liste, zurueck: k0.gewaehlt };
+  return { anzahl: n, liste, zurueck };
 }
 
 // ------------------------------------------------------------
@@ -747,13 +773,14 @@ async function wocheKopieren(page, o, g) {
     const zielPosten = await offenePosten(page);
     const zielSpalten = [];
     for (let d = 0; d < 7; d++) zielSpalten.push(await kartenLesen(page, d));
-    const zielIndex = (await wochenKopf(page)).gewaehlt;
+    const zielIndex = await wochenIndex(page, await wochenKopf(page));
     return {
       ok: true, schritte,
       quelle: vorher,
       ziel: { index: zielIndex, tage: nachher.tage, kw: nachher.kw, karten: zielKarten, spalten: zielSpalten, posten: zielPosten },
       toasts, alleTexte,
-      wochen_vorher: (ueb.liste || []).length, wochen_nachher: (nachher.wochen || []).length,
+      // `wochenAnzahl` : sur la JosanWahl, `nachher.wochen` est vide (lot 9).
+      wochen_vorher: (ueb.liste || []).length, wochen_nachher: await wochenAnzahl(page, nachher),
     };
   }
   return { ok: false, schritte, grund: letzterGrund };
@@ -777,7 +804,7 @@ async function arbeitsWoche(page, o, g) {
   await o.attendre(700);
   let kopf = await wochenKopf(page);
   if (gleicheTage(kopf.tage, soll)) {
-    ZUSTAND.woche = { index: kopf.gewaehlt, tage: soll, kw: kopf.kw, montag };
+    ZUSTAND.woche = { index: await wochenIndex(page, kopf), tage: soll, kw: kopf.kw, montag };
     return { ok: true, ...ZUSTAND.woche, wie: "deja affichee" };
   }
   // L index retenu d abord (un seul changement de selecteur), la liste
@@ -1685,7 +1712,7 @@ const zuBestaetigungen = async (page, o) => {
   const nav = await zuVue(page, o, "unbest", { gruppe: "KOMMUNIKATION", label: "Bestätigungen" });
   if (!nav.ok) return { ok: false, grund: `l ecran Bestätigungen n est pas atteint : ${nav.grund}` };
   // La semaine de ce board est celle du WeekPicker, partagee avec le plan.
-  if (ZUSTAND.woche) {
+  if (ZUSTAND.woche && ZUSTAND.woche.index != null) {
     const jetzt = (await wocheLesen(page)).gewaehlt;
     if (jetzt !== ZUSTAND.woche.index) {
       await wocheSetzen(page, ZUSTAND.woche.index);

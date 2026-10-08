@@ -34,6 +34,7 @@
 import { gestenLesen, gesteErgebnis, uhrSetzen, berlin, warten } from "./_vt2609-kampagne.mjs";
 import { naviZu, aufDerMaison } from "./_a9-navi.mjs";
 import { sektion, sektionsTitel, selectParText, wertSetzen, knoepfe, N } from "./rz-frei-f1-gemeinsam.mjs";
+import { waehlen, wahlOptionenLesen, lireWahl } from "./_hauswahl.mjs";
 
 /** Les sept libellés du catalogue, tels que l'écran les écrit (logic.js
  *  WIRKUNG_META) — comparés sur un fragment stable, jamais sur la phrase
@@ -57,13 +58,6 @@ const eigeneKosten = (page) => page.evaluate(() => {
   return [...sec.querySelectorAll(".kf-liste > .kf-item")].map((e) => n(e.innerText).slice(0, 300));
 });
 
-/** Les options d'un `<select>` visible, par sélecteur CSS. */
-const optionen = (page, selecteur, nth = 0) => page.evaluate(({ selecteur, nth }) => {
-  const els = [...document.querySelectorAll(selecteur)].filter((e) => e.getBoundingClientRect().height > 0);
-  const el = els[nth];
-  if (!el) return null;
-  return [...el.options].map((o) => String(o.text || "").replace(/\s+/g, " ").trim());
-}, { selecteur, nth });
 
 export const probe = {
   nom: "rz-frei-statistiker-umlage",
@@ -111,15 +105,28 @@ export const probe = {
         if (!lu.teile_vier_dezimalen) manque.push("aucune part d'Umlage ne se relit avec QUATRE décimales à l'écran");
 
         // ---------- ③ les sept modes, dans les deux écrans qui les portent ----------
-        const verteilung = await optionen(page, "select.inp", 0);
-        // Le sélecteur « Verteilung » n'est pas le premier `select` de l'écran :
-        // on le repère par son contenu, jamais par sa position.
-        const tousSelects = await page.evaluate(() => [...document.querySelectorAll("select")]
-          .filter((e) => e.getBoundingClientRect().height > 0)
-          .map((e, i) => ({ i, klasse: String(e.className || ""), options: [...e.options].map((o) => String(o.text || "").replace(/\s+/g, " ").trim()) })));
-        const sel = tousSelects.find((s) => s.options.some((t) => /Auf mehrere Baustellen verteilen/.test(t)));
-        lu.verteilung_optionen = sel ? sel.options : verteilung;
-        lu.verteilung_index = sel ? sel.i : null;
+        // AUDIT DU 09.10.2026 (lot 9, reporté du lot 3). Le sélecteur
+        // « Verteilung » est une JosanWahl (StatistikBereich.jsx l.1429-1440) :
+        // `document.querySelectorAll("select")` ne le trouvait plus, son rang
+        // parmi les `<select>` n'existait pas, et ③ comme ④ se taisaient. Il
+        // se trouve maintenant par SON ÉTIQUETTE (le `<label>` de `.st-form`
+        // dont le texte propre est « Verteilung »), sous ses deux formes, et
+        // ses options se lisent par `_hauswahl.mjs` (feuille ouverte puis
+        // refermée).
+        const verteilungDa = await page.evaluate(() => {
+          for (const x of document.querySelectorAll('[data-sonde="umlage-verteilung"]')) x.removeAttribute("data-sonde");
+          const eigen = (l) => [...l.childNodes].filter((c) => c.nodeType === 3).map((c) => c.textContent).join(" ").replace(/\s+/g, " ").trim();
+          const l = [...document.querySelectorAll(".st-form label")].find((x) => eigen(x) === "Verteilung");
+          if (!l) return false;
+          l.setAttribute("data-sonde", "umlage-verteilung");
+          return true;
+        });
+        const VERTEILUNG = '[data-sonde="umlage-verteilung"]';
+        const vOpt = verteilungDa ? await wahlOptionenLesen(page, VERTEILUNG) : { ok: false, grund: "aucune étiquette « Verteilung » dans .st-form" };
+        const sel = vOpt.ok && vOpt.optionen.some((x) => /Auf mehrere Baustellen verteilen/.test(x.text)) ? { art: vOpt.art } : null;
+        lu.verteilung_optionen = vOpt.ok ? vOpt.optionen.map((x) => x.text) : null;
+        lu.verteilung_art = vOpt.ok ? vOpt.art : null;
+        if (!vOpt.ok) lu.verteilung_grund = vOpt.grund;
         const fehlendeModi = SIEBEN.filter((m) => !(lu.verteilung_optionen || []).some((t) => t.includes(m.stueck))).map((m) => m.cle);
         lu.modi_fehlend_im_formular = fehlendeModi;
         if (fehlendeModi.length) manque.push(`le sélecteur « Verteilung » n'offre pas ${fehlendeModi.join(", ")}`);
@@ -127,7 +134,8 @@ export const probe = {
 
         // ---------- ④ la mesure de bonus : quatre décimales dans le formulaire ----------
         if (sel) {
-          const pose = await selectParText(page, "select", "Auf mehrere Baustellen verteilen", { nth: sel.i });
+          const w = await waehlen(page, o, VERTEILUNG, "Auf mehrere Baustellen verteilen", { marke: "umlage_verteilung" });
+          const pose = w.ok ? { ok: true, art: w.art, gewaehlt: w.text, treffer: w.treffer } : { ok: false, art: w.art || null, grund: w.grund };
           lu.form_aufteilen = pose;
           if (pose.ok) {
             await warten(700);
@@ -161,7 +169,7 @@ export const probe = {
             });
             // On repart SANS enregistrer : le mode revient au défaut, les
             // lignes de ventilation partent avec lui.
-            await selectParText(page, "select", "nach Einsatztagen", { nth: sel.i });
+            lu.form_zurueck = (await waehlen(page, o, VERTEILUNG, "nach Einsatztagen", { marke: "umlage_verteilung_zurueck" })).ok;
             await warten(400);
             lu.form_zurueckgesetzt = await page.evaluate(() => document.querySelectorAll(".st-aufteilung .drow").length === 0);
           }
@@ -177,21 +185,33 @@ export const probe = {
         const navInv = await naviZu(page, o, "STATISTIK", "Kosten-Zuordnung");
         await warten(2500);
         lu.navi_inventar = navInv.ok ? "Kosten-Zuordnung" : `inatteignable : ${navInv.grund || navInv.aktiv}`;
-        const inventar = await page.evaluate(() => {
+        // Audit du lot 9 : la liste de chaque ligne est une JosanWahl
+        // (KostenInventar.jsx l.165, `className="inp ki-wahl"` posé sur
+        // l'enveloppe `.jw`) : `select.ki-wahl` rendait zéro option partout.
+        // La ligne se lit par la page, ses options par `_hauswahl.mjs`.
+        const inventarBasis = await page.evaluate(() => {
           const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
-          const zeilen = [...document.querySelectorAll(".ki-zeile")];
-          return zeilen.map((z) => ({
+          return [...document.querySelectorAll(".ki-zeile")].map((z) => ({
             kategorie: n((z.querySelector(".ki-kat b") || {}).innerText),
-            gewaehlt: n((z.querySelector("select.ki-wahl") || {}).selectedOptions ? z.querySelector("select.ki-wahl").selectedOptions[0].text : ""),
-            optionen_n: (z.querySelector("select.ki-wahl") || { options: [] }).options.length,
             ergebnis: n((z.querySelector(".ki-wirkt-t") || {}).innerText),
           }));
         });
+        const inventar = [];
+        for (let i = 0; i < inventarBasis.length; i++) {
+          const ziel = { sel: ".ki-zeile .ki-wahl", index: i };
+          const l = await lireWahl(page, ziel);
+          const opts = l.ok && !l.gesperrt ? await wahlOptionenLesen(page, ziel) : null;
+          inventar.push({ ...inventarBasis[i], gewaehlt: l.ok ? l.text : "", art: l.art || null,
+            optionen_n: opts && opts.ok ? opts.optionen.length : (l.ok && l.art === "nativ" ? (l.optionen || []).length : null),
+            ...(l.ok ? (l.gesperrt ? { gesperrt: true } : {}) : { grund: l.grund }) });
+        }
         lu.inventar = inventar;
         lu.inventar_zeilen = inventar.length;
         lu.inventar_alle_sieben = inventar.length > 0 && inventar.every((z) => z.optionen_n === 7);
         if (!inventar.length) manque.push("l'inventaire par catégorie (KostenInventar) ne rend aucune ligne");
-        else if (!lu.inventar_alle_sieben) manque.push(`une ligne de l'inventaire n'offre pas les sept modes (lu : ${inventar.map((z) => z.optionen_n).join("/")})`);
+        // Une liste DÉSACTIVÉE (`disabled={busy || !darf}`) ne s'ouvre pas : son
+        // compte n'est pas lu, et le motif le dit au lieu d'un zéro.
+        else if (!lu.inventar_alle_sieben) manque.push(`une ligne de l'inventaire n'offre pas les sept modes (lu : ${inventar.map((z) => (z.optionen_n === null ? (z.gesperrt ? "gesperrt" : "illisible") : z.optionen_n)).join("/")})`);
 
         try { await page.screenshot({ path: `v10-rz-frei-stat-umlage-${g.tag}.jpeg`, type: "jpeg", quality: 60 }); } catch { /* confort */ }
 

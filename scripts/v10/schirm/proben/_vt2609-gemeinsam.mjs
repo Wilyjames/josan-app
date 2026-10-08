@@ -400,15 +400,49 @@ export async function warteschlangeLeeren(page, o) {
   return res;
 }
 
-/** Les lignes d'une table dont l'en-tête contient `kopfMuster` : chaque ligne = cellules texte. */
-export const tabelleLesen = (page, kopfMuster) => page.evaluate((muster) => {
+/** Les lignes d'une table dont l'en-tête contient `kopfMuster` : chaque ligne = cellules texte.
+ *
+ *  AUDIT DU 09.10.2026 (lot 9, reporté du lot 5). La PREMIÈRE table de toute
+ *  la page dont l'en-tête correspond était prise : un écran qui porte deux
+ *  tables au même en-tête (une table de détail sous la table principale, le
+ *  Journal d'un autre dépôt) faisait lire l'autre. `innerhalb` (facultatif,
+ *  un sélecteur CSS de conteneur) borne la recherche ; un conteneur absent
+ *  rend null, comme une table absente. */
+export const tabelleLesen = (page, kopfMuster, { innerhalb = null } = {}) => page.evaluate((muster, innerhalb) => {
   const re = new RegExp(muster, "i");
-  const t = [...document.querySelectorAll("table")].find((x) => re.test((x.querySelector("thead") || {}).innerText || ""));
+  let wurzel = document;
+  if (innerhalb) {
+    try { wurzel = document.querySelector(innerhalb); } catch { wurzel = null; }
+    if (!wurzel) return null;
+  }
+  const t = [...wurzel.querySelectorAll("table")].find((x) => re.test((x.querySelector("thead") || {}).innerText || ""));
   if (!t) return null;
   const kopf = [...t.querySelectorAll("thead th")].map((th) => th.innerText.replace(/\s+/g, " ").trim());
   const zeilen = [...t.querySelectorAll("tbody tr")].map((tr) => [...tr.querySelectorAll("td,th")].map((td) => td.innerText.replace(/\s+/g, " ").trim()));
   return { kopf, zeilen };
-}, kopfMuster);
+}, kopfMuster, innerhalb);
+
+/** Un filtre PAR COLONNE pour `tabelleAbwarten` : `{ "<motif d'en-tête>":
+ *  attendu }`, où `attendu` est un texte (ÉGALITÉ de la cellule, espaces
+ *  normalisés), une RegExp, ou une fonction de la cellule. Toutes les
+ *  colonnes nommées doivent tenir. Une colonne dont l'en-tête est introuvable
+ *  ne tient jamais : un filtre qui ne trouve pas sa colonne ne laisse rien
+ *  passer, il ne devient pas « tout ».
+ *  POURQUOI. Un filtre « une cellule contient » trompe sur les nombres : la
+ *  date « 03.12.2026 » contient le « 3 » d'une Menge, et le « 12 » aussi. */
+export function spaltenFilter(spec) {
+  const eintraege = Object.entries(spec || {});
+  const nn = (s) => String(s === undefined || s === null ? "" : s).replace(/\s+/g, " ").trim();
+  return (zeile, kopf) => eintraege.length > 0 && eintraege.every(([muster, soll]) => {
+    const re = new RegExp(muster, "i");
+    const i = (kopf || []).findIndex((k) => re.test(k));
+    if (i < 0) return false;
+    const zelle = nn(zeile[i]);
+    if (soll instanceof RegExp) return soll.test(zelle);
+    if (typeof soll === "function") return !!soll(zelle);
+    return zelle === nn(soll);
+  });
+}
 
 /** Relit une table EN BOUCLE jusqu'à ce que `filtre` y trouve au moins une ligne, ou
  *  jusqu'au plafond. Doctrine B (10.09) : la saisie reste et attend, la file réessaie,
@@ -417,14 +451,21 @@ export const tabelleLesen = (page, kopfMuster) => page.evaluate((muster) => {
  *  « Ausgabe verbindlich buchen » rendait FAIL pour une Ausgabe qui existait, relue à
  *  l'écran dix-sept minutes plus tard. Rend { t, zeilen, gewartet_s } : `zeilen` = les
  *  lignes filtrées (vide si rien n'est venu), `t` = la dernière table lue (null si
- *  aucune table ne porte cet en-tête), `gewartet_s` = le temps réellement attendu. */
-export async function tabelleAbwarten(page, kopfMuster, filtre, { sekunden = 15, pas = 1000 } = {}) {
+ *  aucune table ne porte cet en-tête), `gewartet_s` = le temps réellement attendu.
+ *
+ *  AUDIT DU 09.10.2026 (lot 9) : `filtre` peut être, en plus d'une fonction
+ *  de la ligne (qui reçoit maintenant aussi l'en-tête en second argument),
+ *  un objet `{ "<motif d'en-tête>": attendu }` lu par `spaltenFilter` : la
+ *  cellule de CETTE colonne, et non une cellule quelconque. `innerhalb`
+ *  borne la table à un conteneur (voir `tabelleLesen`). */
+export async function tabelleAbwarten(page, kopfMuster, filtre, { sekunden = 15, pas = 1000, innerhalb = null } = {}) {
   const depart = Date.now();
   const fin = depart + sekunden * 1000;
+  const praed = typeof filtre === "function" ? filtre : spaltenFilter(filtre);
   let t = null, zeilen = [];
   for (;;) {
-    t = await tabelleLesen(page, kopfMuster);
-    zeilen = t ? t.zeilen.filter(filtre) : [];
+    t = await tabelleLesen(page, kopfMuster, { innerhalb });
+    zeilen = t ? t.zeilen.filter((z) => praed(z, t.kopf)) : [];
     if (zeilen.length || Date.now() >= fin) break;
     await new Promise((r) => setTimeout(r, pas));
   }

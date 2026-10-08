@@ -30,6 +30,7 @@
 // ============================================================
 import { gestenLesen, gesteErgebnis, klick, texte, baustelleName, warten, hatBetrag } from "./_vt2609-kampagne.mjs";
 import { naviZu, aufDerMaison } from "./_a9-navi.mjs";
+import { waehlen, wahlOptionenLesen } from "./_hauswahl.mjs";
 
 const norm = (t) => String(t || "").replace(/\s+/g, " ").trim();
 
@@ -66,26 +67,29 @@ async function jwKnoepfeSichtbar(page) {
 }
 /** Ouvre la i-ème JosanWahl visible (hors semaine), cherche la ligne voulue,
  *  la choisit ou referme. Rend le texte choisi, ou null. */
+//
+// AUDIT DU 09.10.2026 (lot 9, reporté du lot 3), CONTRE RechnungAbgleich.jsx
+// l.181-213. Les deux listes du mode Manuel sont bien des JosanWahl ; leurs
+// options s'écrivent « Nr. <nr> · <montant> · <Kunde>… » (l.186) et
+// « 🏗 <title> · Nr. <rechnr>? · <n> Tage » (l.211) : les deux motifs de
+// `choisirOptionContenant` (« ^Nr. <nr>( ·|$) », « ^🏗 <Baustelle>( ·|$) »)
+// collent à ces écritures. Trois défauts restaient dans le geste :
+//  ① la feuille cherchée par `.jw-blatt` TOUT COURT : une feuille restée
+//    ouverte d'une autre liste prêtait ses lignes ;
+//  ② une feuille sans la ligne voulue se refermait par Échap, qui ne
+//    l'atteint pas (le bouton n'a pas le focus) : elle restait ouverte ;
+//  ③ le choix n'était pas relu sur le bouton.
+// Le geste passe maintenant par `_hauswahl.mjs` : la feuille de CE bouton
+// (ancre ou `aria-controls`), refermée par un second clic, et le choix relu.
 async function jwChoisir(page, i, pruefen) {
-  const auf = await page.evaluate((i) => {
-    const k = [...document.querySelectorAll(".jw-knopf")]
-      .filter((x) => x.getBoundingClientRect().width > 0 && x.getAttribute("aria-label") !== "Woche wählen")[i];
-    if (!k || k.disabled) return false;
-    if (k.getAttribute("aria-expanded") !== "true") k.click();
-    return true;
-  }, i);
-  if (!auf) return null;
-  await warten(300);
-  const r = await page.evaluate(({ quelle, flags }) => {
-    const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
-    const re = new RegExp(quelle, flags);
-    const z = [...document.querySelectorAll(".jw-blatt .jw-zeile")].find((x) => re.test(n((x.querySelector(".jw-zeile-t") || x).textContent)));
-    if (!z || z.disabled) return null;
-    const t = n((z.querySelector(".jw-zeile-t") || z).textContent);
-    z.click(); return t;
-  }, { quelle: pruefen.source, flags: pruefen.flags });
-  if (!r) { await page.keyboard.press("Escape").catch(() => null); await warten(200); }
-  return r;
+  const cible = { sel: '.jw-knopf:not([aria-label="Woche wählen"])', index: i, sichtbar: true };
+  const alle = await wahlOptionenLesen(page, cible);
+  if (!alle.ok) return null;
+  const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+  const idx = alle.optionen.findIndex((x) => !x.gesperrt && pruefen.test(n(x.text)));
+  if (idx < 0) return null;
+  const r = await waehlen(page, null, cible, idx, { marke: "rechnung_manuell" });
+  return r.ok ? r.text : null;
 }
 const reEchap = (s) => String(s).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
@@ -160,7 +164,14 @@ async function semaineJwWaehlen(page, tagISO) {
     }
     return { ok: false, grund: `aucune semaine de la liste ne couvre ${tagISO} (${zeilen.length} lignes)` };
   }, tagISO);
-  if (!r.ok) await page.keyboard.press("Escape").catch(() => null);
+  // Audit du lot 9 : Échap n'atteint pas la feuille ; un second clic sur le
+  // bouton la referme.
+  if (!r.ok) {
+    await page.evaluate(() => {
+      const k = document.querySelector('.jw-knopf[aria-label="Woche wählen"]');
+      if (k && k.getAttribute("aria-expanded") === "true") k.click();
+    }).catch(() => null);
+  }
   return r;
 }
 

@@ -109,6 +109,16 @@ const MA_TAB_PROFIL = "profil";
 //  vide tant que ce lien manque. La porte de DÉPÔT, elle, n'existe toujours
 //  pas côté Mitarbeiter : un bouton « Unterweisung » dans Anträge reste un
 //  FAIL à instruire.
+//
+//  09.10.2026, AUDIT DU LOT 9 : LE LIEN QUI MANQUAIT EST POSÉ. La chaîne 19
+//  de la coordination (lot 523, déployée le 09.10 à 0 h 26) a changé la
+//  SOURCE de la section : `lib/eigene-unterweisungen.js` lit désormais ce
+//  que la Verwaltung écrit, `state:verwaltung`, filtré sur le dossier de
+//  l'homme (`unterweisung-zeilen.js`), et la table `public.schulungen` n'est
+//  plus qu'un complément sans doublon. Le motif du BLOCKED parlait encore de
+//  la table « qu'aucun écran n'écrit » : il nomme maintenant la source vraie.
+//  La logique du PASS ne change pas : une ligne du jour du geste qui nomme
+//  l'Unterweisung.
 // ============================================================
 async function sectionUnterweisungen(page, iso) {
   return page.evaluate((iso) => {
@@ -190,7 +200,8 @@ export const probe = {
           + `Anträge n'ouvre que ${boutons.length} porte(s) (${boutons.join(" · ") || "aucune"}), aucune UP `
           + `(ANTRAG_META ne porte pas la clé « up ») ; la section 🛡 du Profil `
           + (uw.da ? `dit « ${uw.text || "rien"} » (${(uw.zeilen || []).length} ligne(s), aucune du ${iso})` : "est absente de l'écran")
-          + `. Elle lit la table public.schulungen, qu'aucun écran n'écrit (constat BEFUNDE-AUDIT-6.jsonl du 08.10) ; `
+          + `. Depuis le lot 523 (chaîne 19, 09.10), elle lit les Unterweisungen que la Verwaltung pose dans state:verwaltung, filtrées sur le dossier de cet homme (lib/eigene-unterweisungen.js), la table public.schulungen n'étant qu'un complément : `
+          + `aucune ligne du ${iso} veut dire que l'UP n'est pas posée au dossier de cet homme ce jour-là, ou que la source n'a pas pu être lue (la section le dit alors elle-même) ; `
           + `le fait est posé et relu côté Verwaltung par rz-vw-schulung.schirm.mjs (famille vw-schulung).`);
       } catch (e) {
         gesteErgebnis(o, g, "FAIL", null, String((e && e.message) || e).slice(0, 200));

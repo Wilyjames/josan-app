@@ -24,7 +24,7 @@
 //      limites du scan que le Drehbuch ajoute (code inconnu, double scan,
 //      caméra indisponible) par la porte du scanner (MaterialScan.jsx).
 // ============================================================
-import { gestenLesen, gesteErgebnis, feld, klick, texte, warten, schreibungenAbwarten } from "./_vt2609-kampagne.mjs";
+import { gestenLesen, gesteErgebnis, feld, klick, texte, warten, schreibungenAbwarten, berlin } from "./_vt2609-kampagne.mjs";
 import { anfang } from "./_vt2609-gemeinsam.mjs";
 import { naviZu } from "./_a9-navi.mjs";
 import { gesteSpielen } from "./_vt2609-l3-anker.mjs";
@@ -79,7 +79,9 @@ export const probe = {
       if (!e.ok) { for (const g of l) gesteErgebnis(o, g, "BLOCKED", { was }, e.grund); return null; }
       return e.wahl;
     };
-    const instant = (g, repli) => `${g.tag}T${(g.params || {}).stunde || repli}:00+02:00`;
+    // Audit du lot 9 (09.10) : l'heure de Berlin de la DATE du geste (le
+    // LAUF 3 est en heure d'hiver, +01:00), jamais « +02:00 » d'office.
+    const instant = (g, repli) => berlin(g.tag, (g.params || {}).stunde || repli);
     if (!(await anfang(page, o))) { for (const g of gesten) gesteErgebnis(o, g, "BLOCKED", null, "session absente"); return; }
     const nav = await naviZu(page, o, "PLANUNG", "Material-QR");
     o.ok(nav.ok, `écran Material-QR atteint${nav.ok ? "" : " — " + nav.grund}`);
