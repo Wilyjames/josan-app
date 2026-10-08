@@ -595,7 +595,14 @@ export function ZuordnungTab({ st, data, toast, drole, schreibRechte = null }) {
 
 function ZuordnungItem({ kp, namen, onEntscheide, erledigt, darf = true, gewaehlt = null, onWaehlen = null }) {
   const [manuell, setManuell] = useState(false);
-  const [bs, setBs] = useState(kp.zielBaustelle || (namen[0] || ""));
+  // LOT 524 (09.10.2026, audit LAUF 3, classe C) : AUCUNE PRESELECTION. La
+  // valeur de depart etait `namen[0]` : la premiere Baustelle de la liste,
+  // que personne n'avait choisie, et un clic sur « Zuordnen » imputait
+  // l'argent a ce chantier. Seule une Zuordnung deja decidee (zielBaustelle)
+  // revient ; sinon le champ demande son choix et « Zuordnen » refuse avec
+  // son motif. Meme famille que la Materialausgabe du lot 523.
+  const [bs, setBs] = useState(kp.zielBaustelle || "");
+  const bsGueltig = !!bs && namen.includes(bs);
   const chip = zuordnungStatusInfo(kp.status);
   // n°414 : la source se lit sur le coût (Fuhrpark, Kraftstoff, Material…),
   // jamais un booléen qui ne connaît que deux Abteilungen.
@@ -644,14 +651,18 @@ function ZuordnungItem({ kp, namen, onEntscheide, erledigt, darf = true, gewaehl
       )}
       {manuell && (
         <div className="st-actions">
-          <JosanWahl className="inp" value={bs} onChange={(e) => setBs(e.target.value)}>
+          <JosanWahl className="inp" value={bsGueltig ? bs : ""} onChange={(e) => setBs(e.target.value)}>
+            <option value="">{tt("Baustelle wählen")}</option>
             {namen.map((n) => <option key={n} value={n}>{n}</option>)}
           </JosanWahl>
           {/* S38 (11.09.2026) — le sélecteur peut être vide (aucun nom à
-              proposer) : le bouton nomme ce qui manque au lieu de griser. */}
-          <button className="btn ok" disabled={!bs} title={bs ? "" : tt("Zuerst eine Baustelle wählen")}
-            onClick={() => { onEntscheide(kp, "manuell", bs); setManuell(false); }}>{tt("Zuordnen")}</button>
+              proposer) : le bouton nomme ce qui manque au lieu de griser.
+              LOT 524 : la serrure se lit aussi sous le bouton, pas seulement
+              dans une bulle que le doigt ne voit pas. */}
+          <button className="btn ok" disabled={!bsGueltig} title={bsGueltig ? "" : tt("Zuerst eine Baustelle wählen")}
+            onClick={() => { if (!bsGueltig) return; onEntscheide(kp, "manuell", bs); setManuell(false); }}>{tt("Zuordnen")}</button>
           <button className="btn ghost" onClick={() => setManuell(false)}>{tt("Abbrechen")}</button>
+          {!bsGueltig && <div className="warnrow">{tt("Zuerst eine Baustelle wählen")}</div>}
         </div>
       )}
     </div>

@@ -59,8 +59,13 @@ async function monatSperrePruefen(monat, was) {
   let geschlossen;
   try { geschlossen = await abschlussRepository.istGeschlossen(m); }
   catch { return; }
-  if (geschlossen)
-    throw new Error(`Monat ${m} ist geschlossen — ${was} nicht mehr möglich. Erst den Monatsabschluss öffnen.`);
+  if (geschlossen) {
+    // LOT 524 : le refus porte le mois qu'il nomme, pour qu'un appelant qui
+    // parcourt plusieurs mois (planErzeugen) le distingue d'une autre panne.
+    const fehler = new Error(`Monat ${m} ist geschlossen — ${was} nicht mehr möglich. Erst den Monatsabschluss öffnen.`);
+    fehler.monatGeschlossen = m;
+    throw fehler;
+  }
 }
 
 const rid = () =>
@@ -1363,12 +1368,28 @@ const _zahlungenNeu = {
     const v = (await _vertraege.liste()).find((x) => x.id === vertragId);
     if (!v) throw new Error("Vertrag nicht gefunden.");
     const proxy = { vertragsBeginn: v.von, vertragsEnde: v.bis, belegungen: [], zahlungen: [] };
+    // LOT 524 (09.10.2026, audit LAUF 3, classe B) : LE MOIS CLOS EST SAUTE,
+    // PAS LA SUITE. Mesure au code : `planen` refuse un mois clos (verrou du
+    // mois, juste), et ce refus sortait de la boucle ; les mois OUVERTS qui
+    // suivaient ne recevaient jamais leur echeance, sans que personne le
+    // sache. Desormais le mois clos est nomme avec son motif et la boucle
+    // continue ; toute autre panne s'arrete comme avant. Le retour reste la
+    // liste des echeances (ses appelants lisent `.length`) et porte en plus
+    // `uebersprungen` : [{ monat, grund }].
     const erzeugt = [];
+    const uebersprungen = [];
     for (const monat of monateVon(proxy, bisMonat)) {
-      const z = await _zahlungenNeu.planen({ unterkunftId: v.unterkunftId, vertragId: v.id,
-        monat, faelligAm: `${monat}-01`, betragSoll: (+v.betrag || 0) + (+v.nebenkosten || 0) }, akteur);
+      let z;
+      try {
+        z = await _zahlungenNeu.planen({ unterkunftId: v.unterkunftId, vertragId: v.id,
+          monat, faelligAm: `${monat}-01`, betragSoll: (+v.betrag || 0) + (+v.nebenkosten || 0) }, akteur);
+      } catch (e) {
+        if (e && e.monatGeschlossen) { uebersprungen.push({ monat, grund: e.message }); continue; }
+        throw e;
+      }
       erzeugt.push(z);
     }
+    Object.defineProperty(erzeugt, "uebersprungen", { value: uebersprungen, enumerable: false });
     return erzeugt;
   },
 

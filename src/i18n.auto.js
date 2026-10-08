@@ -1,6 +1,9 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    // 09.10.2026 - lot 524 : le mois clos saute et nomme, le montant refuse dit son motif
+    "Monat geschlossen, keine Fälligkeit angelegt": "Mois clôturé, aucune échéance créée",
+    "Der Betrag muss größer als 0 sein, nichts wurde gespeichert.": "Le montant doit être supérieur à 0, rien n'a été enregistré.",
     // 08.10.2026 - lot 523 : Unterweisungen du MA lues chez la Verwaltung, Schicht du Beleg
     "Dein Konto ist mit keinem Mitarbeiter-Profil verknüpft, die Schulungen der Verwaltung lassen sich dir nicht zuordnen.": "Ton compte n'est lié à aucun profil de collaborateur, les formations de l'administration ne peuvent pas t'être attribuées.",
     "Die Ablage der Verwaltung (Schulungen) ist von diesem Gerät aus nicht lesbar.": "Le classement de l'administration (formations) n'est pas lisible depuis cet appareil.",
@@ -13513,6 +13516,9 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Justificatifs qui expirent avant une vacation planifiée",
   },
   "en": {
+    // 09.10.2026 - lot 524 : le mois clos saute et nomme, le montant refuse dit son motif
+    "Monat geschlossen, keine Fälligkeit angelegt": "Month closed, no due payment created",
+    "Der Betrag muss größer als 0 sein, nichts wurde gespeichert.": "The amount must be greater than 0, nothing was saved.",
     // 08.10.2026 - lot 523 : Unterweisungen du MA lues chez la Verwaltung, Schicht du Beleg
     "Dein Konto ist mit keinem Mitarbeiter-Profil verknüpft, die Schulungen der Verwaltung lassen sich dir nicht zuordnen.": "Your account is not linked to an employee profile, so the administration's trainings cannot be assigned to you.",
     "Die Ablage der Verwaltung (Schulungen) ist von diesem Gerät aus nicht lesbar.": "The administration's records (trainings) cannot be read from this device.",
@@ -27004,6 +27010,9 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Certificates expiring before a planned shift",
   },
   "tr": {
+    // 09.10.2026 - lot 524 : le mois clos saute et nomme, le montant refuse dit son motif
+    "Monat geschlossen, keine Fälligkeit angelegt": "Ay kapatıldı, vade oluşturulmadı",
+    "Der Betrag muss größer als 0 sein, nichts wurde gespeichert.": "Tutar 0'dan büyük olmalıdır, hiçbir şey kaydedilmedi.",
     // 08.10.2026 - lot 523 : Unterweisungen du MA lues chez la Verwaltung, Schicht du Beleg
     "Dein Konto ist mit keinem Mitarbeiter-Profil verknüpft, die Schulungen der Verwaltung lassen sich dir nicht zuordnen.": "Hesabın hiçbir çalışan profiline bağlı değil, yönetimin eğitimleri sana atanamıyor.",
     "Die Ablage der Verwaltung (Schulungen) ist von diesem Gerät aus nicht lesbar.": "Yönetimin kayıtları (eğitimler) bu cihazdan okunamıyor.",
@@ -40495,6 +40504,9 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Planlanan bir vardiyadan önce süresi dolan belgeler",
   },
   "pl": {
+    // 09.10.2026 - lot 524 : le mois clos saute et nomme, le montant refuse dit son motif
+    "Monat geschlossen, keine Fälligkeit angelegt": "Miesiąc zamknięty, nie utworzono raty",
+    "Der Betrag muss größer als 0 sein, nichts wurde gespeichert.": "Kwota musi być większa niż 0, nic nie zostało zapisane.",
     // 08.10.2026 - lot 523 : Unterweisungen du MA lues chez la Verwaltung, Schicht du Beleg
     "Dein Konto ist mit keinem Mitarbeiter-Profil verknüpft, die Schulungen der Verwaltung lassen sich dir nicht zuordnen.": "Twoje konto nie jest powiązane z żadnym profilem pracownika, szkoleń administracji nie można ci przypisać.",
     "Die Ablage der Verwaltung (Schulungen) ist von diesem Gerät aus nicht lesbar.": "Rejestru administracji (szkolenia) nie można odczytać z tego urządzenia.",
@@ -53992,6 +54004,9 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Dokumenty tracące ważność przed zaplanowaną zmianą",
   },
   "ro": {
+    // 09.10.2026 - lot 524 : le mois clos saute et nomme, le montant refuse dit son motif
+    "Monat geschlossen, keine Fälligkeit angelegt": "Lună închisă, nu a fost creată nicio scadență",
+    "Der Betrag muss größer als 0 sein, nichts wurde gespeichert.": "Suma trebuie să fie mai mare decât 0, nu s-a salvat nimic.",
     // 08.10.2026 - lot 523 : Unterweisungen du MA lues chez la Verwaltung, Schicht du Beleg
     "Dein Konto ist mit keinem Mitarbeiter-Profil verknüpft, die Schulungen der Verwaltung lassen sich dir nicht zuordnen.": "Contul tău nu este legat de niciun profil de angajat, instruirile administrației nu îți pot fi atribuite.",
     "Die Ablage der Verwaltung (Schulungen) ist von diesem Gerät aus nicht lesbar.": "Registrul administrației (instruiri) nu poate fi citit de pe acest dispozitiv.",
