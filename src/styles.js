@@ -19661,6 +19661,49 @@ div.amp-warn{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}
 .lage-dossier-knopf{min-width:0}
 .lage-dossier-knopf .sm-chip{white-space:normal;max-width:100%;overflow-wrap:anywhere;text-align:left}
 /* ---- fin WORTLAUT 454 ---- */
+/* ---- WORTLAUT 455, LOT E ET F (08.10.2026) ----
+   Le Wochenplan en lignes, les restes du concept : la Nacht qui passe minuit
+   dit " bis Di 06:00 " sous l heure (concept 3.4) ; la case choisie pour
+   Ctrl+D se voit d un lisere fin (concept 5.1). Le Planungsassistent : la
+   rangee des jours de " Tag vorschlagen ", les blocs de l onglet
+   Einstellungen. Jetons seulement, le dessin de LA FINITION reste. */
+.wm-linien .wm-bis{display:block;margin:0 var(--sp-2);font-size:var(--t-mikro);color:var(--tx-muted);
+ font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wm-linien .wm-card.wm-gewaehlt{outline:1px solid var(--akzent);outline-offset:1px}
+.pa2-tage{display:flex;flex-wrap:wrap;gap:var(--sp-1);margin:var(--sp-1) 0}
+.pa2-frei{display:flex;flex-direction:column;gap:var(--sp-1);padding:var(--sp-2) 0;border-top:1px solid var(--linie-weich)}
+.pa2-zwilling{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--sp-2);padding:var(--sp-2) var(--sp-3);
+ border:1px solid var(--linie);border-left:2px solid var(--akzent);border-radius:var(--r-m);background:var(--flaeche);color:var(--tinte)}
+.pa2-zwilling-verbote{flex-basis:100%;margin:0;font-size:var(--t-mikro);color:var(--tx-muted)}
+@media (max-width:620px){
+ .pa2-tage .pa2-chip,.pa2-frei .pa2-chip{min-height:var(--tap)}
+}
+/* WORTLAUT 469 (08.10.2026, 2 h 24) : " chaque baustellnkasten (miniature)
+   doivent avoir la meme taille ", et " si il ya plus demitarbeitr il doit
+   avoir un systeme de scrolling dans la miniature ". La case d un jour a la
+   hauteur FIXE de sa densite, au bureau ET au telephone, carte vide comprise
+   (la ligne " + Baustelle " n est pas une miniature et garde la sienne).
+   L heure, le titre et le pied restent hors du defilement ; seule l equipe
+   defile, avec la recette de 442 et 443 : barre fine aux jetons, voile de
+   fin rattrape par un rembourrage egal, overscroll-behavior:contain. */
+.wm-linien .wm-linie:not(.wm-linie-neu) .wm-zelle{height:var(--wm-karte-h);min-height:var(--wm-karte-h);max-height:var(--wm-karte-h);overflow:hidden}
+.wm-linien .wm-linie:not(.wm-linie-neu) .wm-card{height:100%;min-height:0;max-height:100%}
+.wm-linien .wm-linie:not(.wm-linie-neu) .wm-card .wm-k1,.wm-linien .wm-linie:not(.wm-linie-neu) .wm-card .wm-foot,
+.wm-linien .wm-linie:not(.wm-linie-neu) .wm-card .wm-bis,.wm-linien .wm-linie:not(.wm-linie-neu) .wm-card .wm-kopie{flex:0 0 auto}
+.wm-linien .wm-linie:not(.wm-linie-neu) .wm-crew{flex:1 1 0;min-height:0;overflow-y:auto;overflow-x:hidden;
+ overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--linie-stark) transparent;
+ padding-bottom:var(--sp-3);-webkit-mask-image:linear-gradient(to bottom,var(--flaeche) calc(100% - var(--sp-3)),transparent);
+ mask-image:linear-gradient(to bottom,var(--flaeche) calc(100% - var(--sp-3)),transparent)}
+.wm-linien .wm-linie:not(.wm-linie-neu) .wm-mat{flex:0 1 auto;min-height:0;overflow:hidden}
+@media (max-width:620px){
+ .wm-grid.wm-zeilen.wm-linien{--wm-karte-h:176px}
+ .wm-dichte-normal .wm-grid.wm-zeilen.wm-linien{--wm-karte-h:148px}
+ .wm-dichte-uebersicht .wm-grid.wm-zeilen.wm-linien{--wm-karte-h:88px}
+}
+/* Le bandeau des dossiers de la Lage (454) portait une classe sans regle
+   (design.klassen-existieren rouge) : un flux en colonne aux jetons. */
+.lage-dossiers{display:flex;flex-direction:column;gap:var(--sp-2)}
+/* ---- fin WORTLAUT 455, LOT E ET F ---- */
 
 /* ============================================================
    WORTLAUT 455, LOT D . 08.10.2026 - LES TROIS REGARDS DU DATENCENTER,
@@ -19709,7 +19752,7 @@ div.amp-warn{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}
 .dc-fiche-h{display:flex;align-items:center;gap:var(--sp-2);color:var(--tinte);font-weight:var(--fw-stark);margin-bottom:var(--sp-1)}
 .dc-umfang{color:var(--tx-muted)}
 .dc-suchstand{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap;margin:0 0 var(--sp-2);color:var(--tx-muted)}
-.dc-gruende{color:var(--tx-muted)}
+.dc-gruende,.dc-textstand{color:var(--tx-muted)}
 /* Les files bornees : en-tete hors du defilement, voile de fin de liste. */
 .dc-liste,.dc-dossiers,.dc-unterliste{overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable;
  scrollbar-width:thin;scrollbar-color:var(--linie-stark) transparent;padding-bottom:var(--sp-5);

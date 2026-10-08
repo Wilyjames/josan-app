@@ -355,6 +355,7 @@ export const AKTION_LABEL = {
   // K-1676 ②) : l'effacement d'une ligne de personne au Wochenplan
   // (App.jsx) et la règle de seuil du Kraftstoff (clauses 416 et 419).
   personenzeile_geloescht: "Personenzeile gelöscht",
+  zeile_verschoben: "Zeile im Wochenplan verschoben", // 08.10 (Wortlaut 455, lot E)
   verbrauch_schwelle_gespeichert: "Verbrauchsschwelle gespeichert",
   // 01.10.2026 · S5 — LE REGISTRE DES NICHTKONFORMITÄTEN (concept DB R13,
   // lib/audit/nichtkonformitaeten.js). Les neuf gestes des six étapes ; une
