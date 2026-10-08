@@ -46,6 +46,7 @@ import { quelleWort, schichtWort, herkunftTeile } from "../../../lib/smart/quell
 // d'aucun geste qu'elle offre, elle montre ceux que la règle rend.
 import { DOSSIER_STAND, DOSSIER_STAND_WORT, dossierGesten } from "../../../lib/smart/dossierBestand.js";
 import { berlinZeit, berlinDatum } from "../../../lib/dates.js";
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 
 /** Une section repliable. Fermée d'office quand elle n'a rien à montrer : on
  *  ne fait pas déplier une liste vide à quelqu'un qui cherche un fait.

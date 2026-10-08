@@ -8554,3 +8554,12 @@ Sécurisée sans être pénible : sécurité forte, mais sans multiplier inutile
    même hauteur ; au téléphone comme au bureau ; mesuré au navigateur.]
 
 « ca semble pas encore le cas sur le telephone les tailles des miniatures » (08.10.2026, Wilfrid, CEO, à 2 h 27, sur la clause 469 ; le téléphone sert alors la cinquième chaîne, 779d41e7a, antérieure à l'ordre : la clause 469 n'est pas encore en ligne, elle part avec la chaîne qui suit le sha mesuré de l'agent du Wochenplan)
+
+« lance la chaine 7 des que la 6 est finie » (08.10.2026, Wilfrid, CEO, à 3 h 34, dans la fenêtre de coordination)
+
+[→ (470) LA CHAÎNE 7 PART DÈS QUE LA CHAÎNE 6 EST FINIE. Reçu le 08.10.2026 :
+   sur la tête du socle du moment (f45a2b6b1 ou plus, le lot H s'il est
+   rendu), même protocole (rouges corrigés en amont, build, lint, suite
+   complète seule sur la machine, deploy:beide par &&, sonde des deux
+   mondes), avec en plus l'ouverture de la porte d'entrée (AuthGate) sur le
+   staging en navigation privée, sans toucher au compte de Wilfrid.]
