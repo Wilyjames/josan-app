@@ -17435,6 +17435,7 @@ body:has(.tut-leiste) [data-anker]{scroll-margin-top:72px}
  margin:0 calc(-1 * var(--sp-4));padding:var(--sp-3) var(--sp-4);
  background:var(--grund);border-bottom:1px solid var(--linie-weich);
  font-size:var(--t-text);font-weight:var(--fw-stark)}
+.jd-tiroir-gesten{display:inline-flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap;justify-content:flex-end}
 .jd-tiroir-titel{display:inline-flex;align-items:center;gap:var(--sp-2);color:var(--akzent-tx);
  font-size:var(--t-mikro);letter-spacing:.14em;text-transform:uppercase}
 .jd-tiroir-titel .jd-marke{color:var(--akzent)}

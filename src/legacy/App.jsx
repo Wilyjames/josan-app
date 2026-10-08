@@ -5279,7 +5279,12 @@ function Dispo(props){
       {smartDossier&&<aside className="jd-tiroir" data-anker="dossier.tor" aria-label={tt("Dossier")}
         onKeyDown={(e)=>{if(e.key==="Escape")setSmartDossier(null);}}>
         <div className="jd-tiroir-kopf"><span className="jd-tiroir-titel"><JosanMarke/><b>{tt("Dossier")}</b></span>
-          <button type="button" className="jd-g" data-anker="dossier.schliessen" onClick={()=>setSmartDossier(null)}>{tt("Dossier schließen")}</button></div>
+          {/* 08.10.2026 · Wortlaut 455, lot H — LE TIROIR COUVRE LA BARRE DU HAUT. Le dossier a sa propre
+              adresse (/dossier-<empreinte>) mais son voile plein écran recouvre « Link kopieren » du fil
+              (nav.link-kopieren) : joué à la souris, le toucher tombait sur l'en-tête du tiroir. Le même
+              geste vit donc dans l'en-tête du tiroir, sur la même fonction. */}
+          <span className="jd-tiroir-gesten"><button type="button" className="jd-g" data-anker="dossier.link-kopieren" title={tt("Link kopieren")} onClick={linkKopieren}>🔗 {tt("Link kopieren")}</button>
+          <button type="button" className="jd-g" data-anker="dossier.schliessen" onClick={()=>setSmartDossier(null)}>{tt("Dossier schließen")}</button></span></div>
         <DossierSchirm dossier={dossierFuer(smartDossier,{welt:menueWelt,profil:drole,aufschuebe:smartAufschuebe,jetzt:new Date().toISOString()})}
           onGehZu={(z)=>{setSmartDossier(null);go(z.view,z.anker?{anker:z.anker}:undefined);}}/>
       </aside>}
@@ -10343,7 +10348,11 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
                photos emploient déjà. Elle ouvre les deux portes de la Schicht
                (Checkliste, Kontrolle) ; une SECONDE identité les aurait fait
                parler d'un autre dossier que le reste de la maison. */
-            baustelleKey={`${week.tag}|${zDetail.bi}`}
+            /* 08.10.2026 · Wortlaut 455, lot H (recette sd-r3) : un Kasten SANS nom n'est pas encore
+               une Baustelle. La clé était posée quand même, et les deux portes de la phase C
+               s'ouvraient sur un chantier qui n'existe pas ; sans clé, le panneau les ferme et dit
+               pourquoi (« Ohne Baustelle lässt sich der Schirm nicht öffnen. »). */
+            baustelleKey={((b.titles||[]).find(Boolean))?`${week.tag}|${zDetail.bi}`:""}
             nurLesen={nurLesen||monatSperrt(zDetail.d)}
             akteur={akteurPerson(verlaufAkteur())||DROLE_LABEL[drole]||"Einsatzplanung"}
             jetzt={()=>new Date().toISOString()}

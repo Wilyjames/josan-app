@@ -29,7 +29,7 @@ import { ladewacheSchliessen } from "../ladewache.mjs";
 import { rezepteVon, rezeptErgebnis } from "./_u-beweis.mjs";
 
 const SCHIRM = "lnw-bearbeiten";
-const B01 = "VT2609-B01";
+const B01 = process.env.JOSAN_U310_BAUSTELLE || "VT2609-B01"; // Wortlaut 455 lot H : la Baustelle se règle, la sonde ne vise plus un seul monde
 // La marque de la sonde : jamais une donnee personnelle, jamais enregistree.
 const MARQUE = "U310-Probe";
 const schlaf = (ms) => new Promise((r) => setTimeout(r, ms));
