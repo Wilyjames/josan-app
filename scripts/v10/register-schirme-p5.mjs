@@ -1456,6 +1456,27 @@ const maAbweichungGemountet = appQuelle.includes("<MaAbweichungMelden")
 const lageGemountet = appQuelle.includes("<LageSchirm")
   && appQuelle.includes('view==="lage"') && appQuelle.includes('data-anker="lage.tor"');
 
+// 08.10.2026 · chaîne 6 (clause 396, lot Q6) — L'AUDIT-MAPPE. Même règle que
+// la QM-Übersicht : elle n'entre que si la coque la monte sous sa vue, avec
+// l'ancre de sa porte à l'hôte.
+const auditMappeGemountet = appQuelle.includes("<AuditMappe")
+  && appQuelle.includes('view==="auditmappe"')
+  && appQuelle.includes('data-anker="auditmappe.tor"');
+
+// Les ancres FIXES de l'écran (src/modules/audit/components/AuditMappe.jsx).
+// Les pastilles d'état reçoivent leur ancre par paramètre : elles ne sont pas
+// listées ici, une recette ne les cite pas.
+const Q6_AMP = [
+  "auditmappe.schirm", "auditmappe.ungelesen", "auditmappe.laedt", "auditmappe.kopf",
+  "auditmappe.wahl", "auditmappe.version", "auditmappe.meldung", "auditmappe.nurlesen",
+  "auditmappe.anlegen", "auditmappe.leer", "auditmappe.umfang", "auditmappe.ziehen",
+  "auditmappe.kette", "auditmappe.glied", "auditmappe.luecken", "auditmappe.luecke",
+  "auditmappe.paket", "auditmappe.paket.summe", "auditmappe.versionen",
+  "auditmappe.zurueckziehen", "auditmappe.wiederherstellen",
+  "auditmappe.gleis", "auditmappe.gleis.erwartet", "auditmappe.gleis.vorhanden",
+  "auditmappe.gleis.posten", "auditmappe.gleis.person", "auditmappe.gleis.speichern",
+];
+
 const qmUebersichtGemountet = appQuelle.includes("<QmUebersicht")
   && appQuelle.includes('view==="qmcockpit"')
   // L ANCRE DE LA PORTE EST A L HOTE : une recette clique la porte avant que
@@ -2230,6 +2251,36 @@ if (qmUebersichtGemountet) schirme.push({
       titel: "Un fait ouvert mene a l ecran ou il se traite",
       gesten: ["Cliquer qm.fakt.oeffnen sur un fait d un espace."],
       lesen: ["L ecran change pour la vue que la regle donne a CE profil, et le fait y est."],
+    },
+  ],
+});
+
+if (auditMappeGemountet) schirme.push({
+  id: "audit-mappe",
+  titel: "Audit-Mappe — préparer un audit de la DB, de la chaîne des preuves au paquet",
+  geboren: "2026-10-08",
+  klausel: "396 (lot Q6, l'Audit-Mappe)",
+  phase: "Q6",
+  datei: "src/modules/audit/components/AuditMappe.jsx",
+  profile: ["qm", "chefin", "master"],
+  tueren: [{
+    weg: "QUALITÄT > Audit-Mappe",
+    sicht: "auditmappe", wirt: "src/legacy/App.jsx", anker: ["auditmappe.tor"],
+  }],
+  anker: Q6_AMP,
+  ankerGabarit: [],
+  rezepte: [
+    {
+      id: "amp-r1",
+      titel: "Un monde non lu n'est pas une Mappe vide",
+      gesten: ["Ouvrir auditmappe.schirm avant que le magasin ait répondu."],
+      lesen: ["auditmappe.laedt ou auditmappe.ungelesen est rendu ; aucune auditmappe.kette n'est peinte."],
+    },
+    {
+      id: "amp-r2",
+      titel: "La Mappe choisie montre sa version et sa chaîne",
+      gesten: ["Ouvrir auditmappe.schirm avec le profil Qualitätsmanagement, une Mappe existante, la choisir dans auditmappe.wahl."],
+      lesen: ["auditmappe.version porte la version de la Mappe ; auditmappe.kette porte ses auditmappe.glied."],
     },
   ],
 });

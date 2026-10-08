@@ -1,38 +1,28 @@
 {
- "erzeugtAm": "2026-10-07T19:58:44.526Z",
+ "erzeugtAm": "2026-10-08T00:45:02.700Z",
  "quelle": "scripts/v10/gardes/flex-zeilen-sweep.mjs",
  "vokabular": {
-  "reihen": 428,
-  "wachsend": 227,
+  "reihen": 453,
+  "wachsend": 242,
   "festeBreiten": 11
  },
  "summe": {
   "ohneBoden": 1,
   "feldOhneBoden": 0,
-  "ohneBelang": 1,
+  "ohneBelang": 0,
   "festeBreite": 0,
   "nichtGelesen": 7,
   "dateien": 1,
-  "gelesene": 194
+  "gelesene": 200
  },
  "proDatei": {
   "src/modules/smart/components/DossierSchirm.jsx": 1
  },
  "faelle": [
   {
-   "art": "ohne_belang",
-   "datei": "src/legacy/App.jsx",
-   "zeile": 6066,
-   "reihe": "wm-top",
-   "spalte": "wm-warn",
-   "knoepfe": 2,
-   "text": "{c.warn&&<span className=\"wm-warn\" title={tt(\"Hinweis: Zertifikat / Arbeitszeit prüfen\")}>",
-   "urteil": "sans objet : le contenu tient en un signe, il ne s ecrase pas"
-  },
-  {
    "art": "ohne_boden",
    "datei": "src/modules/smart/components/DossierSchirm.jsx",
-   "zeile": 162,
+   "zeile": 383,
    "reihe": "ds-zeile",
    "spalte": "ds-text",
    "knoepfe": 1,
