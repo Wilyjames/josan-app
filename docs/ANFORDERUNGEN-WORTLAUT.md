@@ -8696,3 +8696,12 @@ Sécurisée sans être pénible : sécurité forte, mais sans multiplier inutile
    Statistiker, gel du paquet au J0, données gardées à la fin, lest non
    supprimé. Restent à Wilfrid les gestes sur les comptes et sur la
    production.]
+
+« u deploie egalement en production et tu continue » (08.10.2026, Wilfrid, CEO, à 5 h 02, dans la fenêtre de coordination)
+
+[→ (483) CHAQUE CHAÎNE DÉPLOIE AUSSI EN PRODUCTION, ET LA COORDINATION
+   CONTINUE SANS S'ARRÊTER. Reçu le 08.10.2026, confirmation des clauses 386,
+   428 et 429 : deploy:beide, staging puis production dans la même commande,
+   les deux mondes identiques ; les agents en cours finissent leurs lots, la
+   coordination juge, fusionne et enchaîne les chaînes jusqu'à ce que tout
+   soit en ligne.]
