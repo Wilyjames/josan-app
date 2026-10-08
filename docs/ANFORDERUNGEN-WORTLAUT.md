@@ -9009,3 +9009,7 @@ Sécurisée sans être pénible : sécurité forte, mais sans multiplier inutile
 « Pas ub agent fabie..ici sur la fenetre.. » (08.10.2026, Wilfrid, CEO, à 10 h 58, dans la fenêtre de coordination)
 
 [→ (505) LE FILM NE SE FAIT PAS PAR UN AGENT FABLE 5.1 : IL SE FAIT ICI, DANS LA FENÊTRE DE COORDINATION, PAR ELLE-MÊME (FABLE 5.1). Reçu le 08.10.2026, précise 503 et 504. L agent film lancé à 10 h 52 est arrêté ; la fenêtre de coordination tient le lot elle-même, dans l ordre 504 (thème 1 DE et TR en urgence, thème 2, puis le reste), tout en gardant la coordination des chaînes.]
+
+« U veux finir mn nutzung? » (08.10.2026, Wilfrid, CEO, à 11 h 02, dans la fenêtre de coordination, quand la coordination allait faire le film elle-même) puis « 1 » (à 11 h 05, en réponse au choix proposé : 1, un agent Fable 5.1 piloté d ici, moins cher ; 2, ici même, plus cher)
+
+[→ (506) LE FILM SE FAIT PAR UN AGENT FABLE 5.1 PILOTÉ DEPUIS LA FENÊTRE DE COORDINATION, POUR MÉNAGER L USAGE DE WILFRID ; 505 EST LEVÉE. Reçu le 08.10.2026. Agent lancé à 11 h 06 avec l ordre 504 (thème 1 Start DE et TR en urgence, puis Heute, puis tout le reste), la passation complète (UEBERGABE.md et UEBERGABE-2.md) et le diagnostic de la vidéo 1 refusée (page de téléchargement capturée en navigateur de bureau, une image pour vingt secondes de voix, zones trop petites, flou trop large, musique un peu basse). Chaque vidéo est remise à Wilfrid dans la fenêtre de coordination dès qu elle existe.]
