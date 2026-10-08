@@ -1,0 +1,39 @@
+{
+  "_": "Ancres attendues par le Drehbuch v3 qu'aucune des trois sources de l'app ne porte aujourd'hui. Pour chacune, le fichier et la ligne ou l'ancre manque, ou une piste a verifier par la coordination avant decision. Rien ici n'est invente comme ancre d'app : une entree 'piste' nomme un candidat trouve par grep, encore a confronter au geste exact du Drehbuch avant de l'ecrire dans les tables sources.",
+  "erzeugt": "2026-10-08",
+  "suite_de": "docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json (28 ancres resolues sur 53 gestes, 08.10 matin)",
+  "absentes_confirmees": {
+    "authgate": {
+      "ou": "src/AuthGate.jsx",
+      "constat": "Zero data-anker, data-testid ou id dans tout le fichier (verifie par lecture integrale des attributs).",
+      "motif_de_ne_pas_poser": "AuthGate a deja ete touche une fois malgre un refus ecrit ailleurs (memoire 'le motif d un refus voyage avec le lot', 08.10). Ne pas reconvertir sans ordre explicite de la coordination."
+    },
+    "master-monat-oeffnen": {
+      "ou": "src/modules/abschluss/components/MonatsAbschluss.jsx:420-421 (bouton 'Monat wieder oeffnen'), :432-433 (bouton de confirmation 'Oeffnen')",
+      "constat": "Zero ancre dans tout le fichier (522 lignes)."
+    },
+    "datencenter-zu-klaeren": {
+      "ou": "src/modules/datencenter/anker.js",
+      "constat": "Aucune entree 'klaeren' dans DC_BLICK_ANKER ni DC_PAKET_ANKER ni DC_PAKET_TOR. Pas d'ecran de clarification identifie sous Datencenter.",
+      "a_faire": "Localiser l'ecran reel, peut vivre sous un autre module que celui attendu."
+    },
+    "push": {
+      "ou": "src/modules/notifications/components/PushOptIn.jsx:76,98 (push.aktif, push.aktivieren)",
+      "constat": "Le geste (T13 9, mitarbeiter, 2026-12-09) mesure la reception d'une notification push sur l'appareil au temps reel, hors de l'horloge de test : ce n'est pas un element d'ecran mais un evenement du systeme d'exploitation. Les seules ancres du module couvrent l'OPT-IN, pas la RECEPTION.",
+      "recommandation": "Rendre ce geste a un process nomme plutot qu'a une ancre approximative."
+    }
+  },
+  "navg_dix_sept_items": {
+    "constat": "src/legacy/App.jsx:5202-5221 : chaque groupe NAVG porte un data-anker dynamique 'menue-gruppe-'+NOM_DU_GROUPE (ex. KOMMUNIKATION, PERSONAL & KOSTEN, STATISTIK). Les 17 propositions navg.* nomment des ITEMS (unbest, bestaetigungen, kosten, defizit, finanzen, loehne, lohn, lohnauto, material, monat, plan, projekte, quartal, rentab, stamm, ueberwachung, lohn...) et non des groupes.",
+    "pourquoi_l_ancre_de_groupe_ne_suffit_pas": "Plusieurs items vivent dans le meme groupe (ex. 'bestaetigungen' et 'kosten' sont tous deux dans PERSONAL & KOSTEN) et au moins deux ecrans partagent le meme libelle d'item ('Bestaetigungen' existe a la fois dans KOMMUNIKATION sous l'id 'unbest' et dans PERSONAL & KOSTEN sous l'id 'bestaetigungen'). Assigner l'ancre de groupe a un geste qui vise un item precis creerait un FAUX COUVERT.",
+    "recommandation": "Il faut une ancre d'ITEM, pas de groupe, pour les 17 navg.*. A poser par l'app (menu NAVG), pas a inventer en table."
+  },
+  "pistes_a_verifier_par_la_coordination": {
+    "_": "Candidats trouves par grep sur le code de l'app pour une partie des 81 ancres restees non tranchees (liste 'non_tranches_par_manque_de_temps' du fichier ANKER-RESOLUTION-LAUF3.json). Chaque piste doit encore etre confrontee au geste precis du Drehbuch (DREHBUCH-ANKER-VORSCHLAEGE.json) avant toute ecriture en table source : un grep trouve des ancres voisines, pas forcement la bonne maille.",
+    "machbarkeit": "src/modules/projekte/components/MachbarkeitPanel.jsx porte des ancres fines (machbarkeit.panel l.103/124, machbarkeit.anfrage l.129, machbarkeit.pruefen l.169, machbarkeit.tabelle l.245, machbarkeit.varianten l.406...) et src/modules/projekte/components/ProjekteBereich.jsx:743 (machbarkeit.tor), mais aucune ancre nommee exactement 'machbarkeit'. A trancher : le geste vise-t-il l'ouverture du panneau (machbarkeit.tor) ou le panneau lui-meme (machbarkeit.panel) ?",
+    "dokumentation": "src/modules/dokumentation/components/DokumentationBereich.jsx porte des ancres fines (dokumentation.schritte l.252, dokumentation.wahl l.261, dokumentation.meta l.299, dokumentation.aktion l.333, dokumentation.anzeigen l.334, dokumentation.vorschau l.341, dokumentation.archiv l.403, dokumentation.blatt l.488) mais aucune ancre nommee exactement 'dokumentation'. A trancher selon ce que le geste observe.",
+    "menue": "src/legacy/App.jsx porte menue-tutorial (l.5171), menue-favoriten (l.5186), menue-ordnung (l.5273), menue-ordnung-schalter (l.5274), menue-oeffnen (l.5414) mais aucune ancre nommee exactement 'menue'. A trancher selon ce que le geste observe (ouverture du menu = menue-oeffnen est le candidat le plus proche du libelle du geste).",
+    "statistik_defizit": "src/modules/statistik/components/StatistikBereich.jsx:1896 porte data-anker=\"statistik.wirtschaft\" pour la vue 'defizit' : a confronter aux propositions statistik.fuhrpark / statistik.kosten / statistik.material / statistik.quellen / statistik.unterkunft (noms de vue probablement differents, non retrouves par ce grep ; a chercher par 'view ===' dans le meme fichier).",
+    "non_retrouvees_par_ce_grep": "assistent.profile, audit-mappe, baustellen-checkliste.material, cas-zwei-sitzungen, dokument-regel, einsatzleiter-antrag-krank, einsatzleiter-durchfuehrung, fg-startpunkt, fuhrpark-ereignis, fuhrpark-kosten, fuhrpark-nachuntersuchung, fuhrpark-postfach, fuhrpark-tuev, fuhrpark-zuordnung, gf-vorschuss, gf-ziele, kraftstoff-anfrage-motiv, kraftstoff-lohnabzug, lnb-rechnung, lnw-vorbereitung.bemerkung, lohn-absenzen, lohn-abzuege, lohn-azk, lohn-datev, lohn-konditionen, lohn-sigles, lohn-vorschuss-abzug, ma-chat, ma-tab.*, master-diagnose, master-gate-sweep, material-qr, material-schaden, material-storno, material-verlust, mitarbeiter-au-upload, mitarbeiter-krankmeldung, mitarbeiter-rueckgabe, mitarbeiter-tankbeleg, monatsabschluss.*, nachweis-panel, nk-register, nk-register.schritte, notation, planungsassistent, planungsassistent.woche, pruefassistent, rechte-live, schwarzes-brett, sitzungswache, statistik-zuordnung, statistik.fuhrpark, statistik.kosten, statistik.material, statistik.quellen, statistik.unterkunft, tankgeld.alarm, teamleiter-aufgaben, unterkunft-auszug, unterkunft-belegung, unterkunft-vertrag, unterkunft.monatssperre, unterkunft.waechter, verwaltung-dokument-erneuern, verwaltung-dokumente, verwaltung-einladen, verwaltung-pruefungsschein, wochenplan.import, wochenplan.refus-dokument, zeiterfassung.tabelle, neue-version-NOTE, datencenter-blicke-suche-NOTE : aucune n'a ete retrouvee par le motif de grep large employe dans cette passe (recherche groupee par prefixe de module). Chacune demande une recherche ciblee par module (fichier par fichier), non faite faute de temps dans cette passe."
+  }
+}
