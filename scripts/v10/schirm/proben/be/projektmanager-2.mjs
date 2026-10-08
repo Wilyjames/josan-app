@@ -104,6 +104,7 @@
 import { warten, schreibungenAbwarten, DATENSATZ } from "../_vt2609-kampagne.mjs";
 import { feldSetzen, klickSelektor, toastsHorchen, toastsHolen } from "../_rz-el-gemeinsam.mjs";
 import { naviZu } from "../_a9-navi.mjs";
+import { waehlen, lireWahl, wahlOptionenLesen } from "../_hauswahl.mjs";
 
 // ------------------------------------------------------------
 //  LE TAMPON DE CE LANCEMENT, ET CE QUE LE LOT FABRIQUE.
@@ -121,6 +122,22 @@ const AUSHANG_TEXT_KORR = `${AUSHANG_TEXT} Korrigierte Fassung.`;
 /** La cible : voir le point 3 de l en-tete. « dispo » est la VALEUR de
  *  l option (anschlaege/logic.js, ZIELGRUPPEN), pas son libelle traduit. */
 const ZIELGRUPPE = "dispo";
+// 09.10.2026, audit lot 1 : la Zielgruppe est une JosanWahl
+// (SchwarzesBrett.jsx l.254) depuis la clause 459. Ses valeurs ne sont plus
+// dans le DOM : `select.inp` n existait plus, le poseur partage rendait FAUX
+// et le geste restait BLOCKED. Le RANG porte la valeur, dans l ordre de
+// `ZIELGRUPPEN` (anschlaege/logic.js l.26 a l.31), et les libelles traduits
+// se lisent dans la feuille.
+const ZIELGRUPPEN_IDS = ["alle", "mitarbeiter", "sakra", "dispo"];
+const AN_FORM = "section.sec.anschlaege .an-form:not(.an-bearb)";
+const ZIEL_WAHL = { innerhalb: AN_FORM, index: 0 };
+/** Les options de la Zielgruppe, `{ wert, text }`, la valeur prise au rang. */
+async function zielgruppeOptionen(page) {
+  const r = await wahlOptionenLesen(page, ZIEL_WAHL);
+  if (!r.ok) return [];
+  if (r.art === "nativ") return (r.optionen || []).map((x) => ({ wert: x.wert, text: x.text }));
+  return (r.optionen || []).map((x, i) => ({ wert: ZIELGRUPPEN_IDS[i] || null, text: x.text }));
+}
 /** Une validite qui couvre la fenetre du lauf (horloge posee au 07.10.2026) :
  *  `istGueltig` compare a minuit du jour courant, l annonce reste donc visible
  *  et l accuse de lecture reste reclamable. */
@@ -525,7 +542,10 @@ async function aushangVeroeffentlichen(page, { titel, text }) {
   await warten(350);
   gesetzt.text = await feldSetzen(page, `${F} textarea.inp`, text);
   await warten(350);
-  gesetzt.zielgruppe = await feldSetzen(page, `${F} select.inp`, ZIELGRUPPE);
+  {
+    const r = await waehlen(page, null, ZIEL_WAHL, ZIELGRUPPEN_IDS.indexOf(ZIELGRUPPE), { marke: "pm-zielgruppe" });
+    gesetzt.zielgruppe = r.ok ? true : (r.grund || false);
+  }
   await warten(350);
   gesetzt.gueltigBis = await feldSetzen(page, `${F} .datum-feld input[type=date]`, GUELTIG_BIS);
   await warten(350);
@@ -550,10 +570,16 @@ async function aushangVeroeffentlichen(page, { titel, text }) {
   // <select> controle par React redit la valeur qu on vient d y poser, la
   // doctrine le dit — on PROTEGE : si le selecteur ne porte meme pas « dispo »
   // dans le DOM, il est certain que l avis partirait ailleurs.
-  const ziel = await page.evaluate((sel) => {
-    const s = document.querySelector(sel);
-    return s ? { wert: s.value, label: String((s.options[s.selectedIndex] || {}).text || "").replace(/\s+/g, " ").trim() } : null;
-  }, `${F} select.inp`);
+  // 09.10.2026 : le bouton de la JosanWahl dit le LIBELLE ; la valeur se
+  // retrouve par le rang de ce libelle dans la feuille.
+  const ziel = await (async () => {
+    const w = await lireWahl(page, ZIEL_WAHL);
+    if (!w.ok) return null;
+    if (w.art === "nativ") return { wert: w.wert, label: w.text };
+    const opts = await zielgruppeOptionen(page);
+    const t = opts.find((x) => x.text === w.text);
+    return { wert: t ? t.wert : null, label: w.text };
+  })();
   if (!ziel || ziel.wert !== ZIELGRUPPE) {
     return { ok: false, gesetzt, ziel,
       grund: `le selecteur de Zielgruppe porte « ${ziel ? ziel.wert : "aucun selecteur"} » et non « ${ZIELGRUPPE} » : `
@@ -687,7 +713,11 @@ const postfachLesen = (page) => page.evaluate(() => {
   return {
     da: true,
     leer: n(wurzel.querySelector(":scope > .empty")) || null,
-    auswahl: sel ? { wert: sel.value, text: n([...sel.options].find((o) => o.value === sel.value)), anzahl: sel.options.length } : null,
+    // 09.10.2026 : sous la JosanWahl, le libelle seul (le nombre d options
+    // n est pas dans le DOM ferme).
+    auswahl: sel ? { wert: sel.value, text: n([...sel.options].find((o) => o.value === sel.value)), anzahl: sel.options.length }
+      : (wurzel.querySelector(".plan-toolbar .jw-knopf .jw-wert")
+        ? { wert: null, text: n(wurzel.querySelector(".plan-toolbar .jw-knopf .jw-wert")), anzahl: null } : null),
     kasten: karte ? {
       titel: n(karte.querySelector(".ln-card-t")),
       kopfzeile: n(karte.querySelector(".ln-card-g")),
@@ -713,6 +743,28 @@ const postfachLesen = (page) => page.evaluate(() => {
  *  l un des noms donnes. L option porte « <titre> · <date> · <client> » : on
  *  compare donc en SOUS-CHAINE, jamais a l egalite. */
 async function postfachWaehlen(page, namen) {
+  // 09.10.2026, audit lot 1 : le choix de la Baustelle est une JosanWahl
+  // (clause 459), dans le label « 🗂 Baustelle » de `.plan-toolbar` ; la
+  // voie native ci dessous ne trouvait plus rien et le geste restait
+  // BLOCKED. Meme loi qu avant : la premiere option qui CONTIENT un nom.
+  const PF_BST = { innerhalb: { sel: ".ln-mgmt .plan-toolbar label", hat: "select, .jw-knopf", text: "🗂", genau: false, selbst: true }, index: 0 };
+  const jw = await page.evaluate(() => !document.querySelector(".ln-mgmt .plan-toolbar select.inp") && !!document.querySelector(".ln-mgmt .plan-toolbar .jw-knopf"));
+  if (jw) {
+    const alle = await wahlOptionenLesen(page, PF_BST);
+    if (!alle.ok) return { ok: false, grund: `le selecteur de Baustelle ne se lit pas : ${alle.grund}` };
+    const optionen = (alle.optionen || []).map((x) => ({ wert: null, text: nn(x.text) }));
+    const vorher = await lireWahl(page, PF_BST);
+    for (const gesucht of namen) {
+      const i = optionen.findIndex((x) => x.text.includes(gesucht));
+      if (i < 0) continue;
+      if (vorher.ok && nn(vorher.text) === optionen[i].text) return { ok: true, gewaehlt: optionen[i], wie: "deja choisie" };
+      const r = await waehlen(page, null, PF_BST, i, { marke: "pm-postfach-baustelle" });
+      if (!r.ok) return { ok: false, grund: r.grund };
+      return { ok: true, gewaehlt: { wert: null, text: nn(r.text) }, wie: "choisie" };
+    }
+    return { ok: false, grund: "aucune des Baustellen du monde VT2609 n est dans le selecteur",
+      optionen: optionen.slice(0, 10).map((x) => x.text) };
+  }
   return page.evaluate((liste) => {
     const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
     const sel = document.querySelector(".ln-mgmt .plan-toolbar select.inp");
@@ -824,6 +876,13 @@ export const GESTE = {
 
     const vorher = await brettLesen(page);
     if (!vorher.da) return { statut: "BLOCKED", lu: null, grund: "aucune `section.sec.anschlaege` sur l ecran Mitteilungen" };
+    // Les options de la JosanWahl ne sont pas dans le DOM ferme : on les lit
+    // dans sa feuille, AVANT toute ecriture, comme le faisait la lecture native.
+    if (vorher.felder && !(vorher.felder.zielgruppe || []).length) {
+      const z = await zielgruppeOptionen(page);
+      vorher.felder.zielgruppe = z.map((x) => x.wert);
+      vorher.felder.zielgruppeOptionen = z;
+    }
     if (!vorher.formular) {
       return { statut: "BLOCKED", lu: vorher,
         grund: "le formulaire de publication (`.an-form`, « Titel des Anschlags » + « Veröffentlichen ») n est pas rendu. "

@@ -168,6 +168,10 @@
 // ============================================================
 import { warten, schreibungenAbwarten } from "../_vt2609-kampagne.mjs";
 import { naviZu } from "../_a9-navi.mjs";
+// 09.10.2026, audit lot 1 : les listes de l ecran Dokumente sont des
+// JosanWahl (clause 459) ; le choix du Mitarbeiter, la Kategorie du
+// registre et le Dokumenttyp du depot passent par la liste de la maison.
+import { waehlen, lireWahl, wahlOptionenLesen } from "../_hauswahl.mjs";
 // 24.09.2026 — la SEQUENCE FINALE (levee du 23.09 : sauvegarde relue,
 // destructeurs, restauration relue — staging seulement). Voir le geste de la
 // Sperrregel : c est la seule fenetre ou la bascule de toute la maison se joue.
@@ -448,7 +452,7 @@ async function zuDokumente(page, o) {
   if (!nav.ok) return nav;
   const pret = await bis(page, () => ({
     register: !!document.querySelector('[data-testid^="dokumenttyp-stufen-"]'),
-    kasten: !!document.querySelector("section.sec .sec-h .sec-act select.inp.w-text"),
+    kasten: !!document.querySelector("section.sec .sec-h .sec-act select.inp.w-text, section.sec .sec-h .sec-act .jw.w-text"),
     skelett: !!document.querySelector(".vw-skel"),
   }), null, (x) => !x.skelett && (x.register || x.kasten), 30);
   return pret.ok ? { ok: true, wie: nav.wie }
@@ -1101,7 +1105,7 @@ const registerLesen = (page) => page.evaluate(() => {
  *  documents deposes. On ne garde que la liste du milieu. */
 const kastenLesen = (page) => page.evaluate(() => {
   const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
-  const sel = document.querySelector("section.sec .sec-h .sec-act select.inp.w-text");
+  const sel = document.querySelector("section.sec .sec-h .sec-act select.inp.w-text, section.sec .sec-h .sec-act .jw.w-text");
   if (!sel) return null;
   const sec = sel.closest("section.sec");
   const zeile = sec.querySelector(".sec-b .kf-item-z");
@@ -1110,10 +1114,17 @@ const kastenLesen = (page) => page.evaluate(() => {
   const dokKarten = [...sec.querySelectorAll(".kf-liste")]
     .filter((l) => l.getAttribute("data-testid") !== "funktions-lage" && !l.closest("details"))
     .flatMap((l) => [...l.querySelectorAll(":scope > .kf-item")]);
+  // 09.10.2026, audit lot 1 : sous la JosanWahl (`verwaltung.ma-wahl`,
+  // VerwaltungBereich.jsx l.395), l id n est plus dans le DOM : `gewaehlt`
+  // porte le NOM lu au bouton, vide quand le bouton dit l option vide
+  // (« — Mitarbeiter wählen — », la seule qui commence par un tiret long),
+  // et les options ne se lisent que feuille ouverte (`optionen: null`).
+  const jwText = sel.tagName === "SELECT" ? null : n((sel.querySelector(".jw-wert") || {}).textContent);
+  const jwLeer = jwText != null && (/^—/.test(jwText) || !!sel.querySelector(".jw-wert.jw-leer"));
   return {
-    gewaehlt: sel.value || "",
-    gewaehltName: n(((sel.selectedOptions && sel.selectedOptions[0]) || {}).text),
-    optionen: [...sel.options].map((oo) => ({ wert: oo.value, text: n(oo.text) })).slice(0, 40),
+    gewaehlt: sel.tagName === "SELECT" ? (sel.value || "") : (jwLeer ? "" : jwText),
+    gewaehltName: sel.tagName === "SELECT" ? n(((sel.selectedOptions && sel.selectedOptions[0]) || {}).text) : (jwLeer ? "" : jwText),
+    optionen: sel.tagName === "SELECT" ? [...sel.options].map((oo) => ({ wert: oo.value, text: n(oo.text) })).slice(0, 40) : null,
     funktionenZeile: zeile ? n(zeile.innerText) : null,
     lage: [...sec.querySelectorAll('[data-testid="funktions-lage"] .kf-item')].map((k) => n(k.innerText).slice(0, 160)),
     formOffen: !!sec.querySelector(".kf-item.blau"),
@@ -1385,9 +1396,24 @@ async function probeTypAnlegen(page, basis, warnung) {
     setze(warnFeld, warn);
     const pflicht = f.querySelector("label.chk input[type=checkbox]");
     if (pflicht && pflicht.checked) pflicht.click();   // un type d essai ne ferme personne
-    return { ok: true, kategorie: kat ? kat.value : null, pflicht: pflicht ? pflicht.checked : null };
+    // 09.10.2026, audit lot 1 : sous la JosanWahl (VerwaltungBereich.jsx
+    // l.619), la Kategorie se pose hors de cet appel ; le formulaire recoit
+    // son repere.
+    const jw = !kat && f.querySelector("label.lbl .jw-knopf");
+    if (jw) {
+      document.querySelectorAll("[data-be-ziel=\"vw1-typ-form\"]").forEach((x) => x.removeAttribute("data-be-ziel"));
+      f.setAttribute("data-be-ziel", "vw1-typ-form");
+    }
+    return { ok: true, kategorie: kat ? kat.value : (jw ? "hauswahl" : null), pflicht: pflicht ? pflicht.checked : null };
   }, { nom: name, warn: warnung });
   if (!rempli.ok) return { ok: false, grund: rempli.grund };
+  if (rempli.kategorie === "hauswahl") {
+    // « schein » : rang 0 de DOKUMENT_KATEGORIEN (verwaltung/logic.js l.41).
+    await warten(300);
+    const k = await waehlen(page, null, { innerhalb: "[data-be-ziel=\"vw1-typ-form\"]", index: 0 }, 0, { marke: "vw1-typ-kategorie" });
+    if (!k.ok) return { ok: false, grund: `la Kategorie « schein » ne se pose pas : ${k.grund}` };
+    rempli.kategorie = "schein";
+  }
   await warten(300);
 
   // LA GUETTE S ARME AVANT LE CLIC. Le toast « ✓ Dokumenttyp gespeichert »
@@ -1570,6 +1596,40 @@ async function probeTypSicherstellen(page, o, basis, warnung = "60, 30, 7") {
 async function kastenOeffnen(page, o, name) {
   const nav = await zuDokumente(page, o);
   if (!nav.ok) return { ok: false, grund: nav.grund };
+  // 09.10.2026, audit lot 1 : le choix du Mitarbeiter est une JosanWahl
+  // (`verwaltung.ma-wahl`, VerwaltungBereich.jsx l.395). Les deux temps
+  // restent les memes (vider, puis choisir l homme) ; ils passent par la
+  // feuille, l option vide au rang 0, l homme par son NOM exact, et la
+  // preuve relit le nom au bouton (l id n est plus dans le DOM).
+  if (await page.evaluate(() => !!document.querySelector('.jw-knopf[data-anker="verwaltung.ma-wahl"]'))) {
+    const MA = "verwaltung.ma-wahl";
+    const leer = await waehlen(page, null, MA, 0, { marke: "vw1-ma-leer" });
+    if (!leer.ok) return { ok: false, grund: `le choix du Mitarbeiter ne se remet pas a vide : ${leer.grund}` };
+    const zu = await bis(page, () => {
+      const k = document.querySelector('.jw-knopf[data-anker="verwaltung.ma-wahl"]');
+      const sec = k && k.closest("section.sec");
+      return { kasten: !!(sec && sec.querySelector(".sec-b .kf-item-z")) };
+    }, null, (x) => !x.kasten, 15);
+    if (!zu.ok) {
+      return { ok: false,
+        grund: "l Unterlagenkasten garde un dossier ouvert alors que le choix a ete remis a vide : React ne suit pas le selecteur, et rien ne prouverait ensuite QUEL dossier est rendu" };
+    }
+    const alle = await wahlOptionenLesen(page, MA);
+    const texte = alle.ok ? (alle.optionen || []).map((x) => String(x.text || "").replace(/\s+/g, " ").trim()) : [];
+    const i = texte.indexOf(String(name).replace(/\s+/g, " ").trim());
+    if (i < 1) return { ok: false, grund: alle.ok ? `« ${name} » n est pas dans la liste du selecteur` : `la liste des Mitarbeiter ne se lit pas : ${alle.grund}`, optionen: texte.slice(0, 25) };
+    const w = await waehlen(page, null, MA, i, { marke: "vw1-ma" });
+    if (!w.ok) return { ok: false, grund: `« ${name} » ne se choisit pas : ${w.grund}` };
+    const offen = await bis(page, (nom) => {
+      const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+      const k = document.querySelector('.jw-knopf[data-anker="verwaltung.ma-wahl"]');
+      const sec = k && k.closest("section.sec");
+      const text = n(((k && k.querySelector(".jw-wert")) || {}).textContent);
+      return { gewaehlt: text, text, kasten: !!(sec && sec.querySelector(".sec-b .kf-item-z")), w: nom };
+    }, texte[i], (x) => x.gewaehlt === x.w && x.kasten, 20);
+    return offen.ok ? { ok: true, maId: null, name, gewaehltName: offen.lu.text, erneut_gerendert: true, art: "hauswahl" }
+      : { ok: false, grund: `l Unterlagenkasten de « ${name} » ne se rouvre pas en 20 s apres avoir ete remis a vide (lu : ${JSON.stringify(offen.lu)})` };
+  }
   // ① Le tiroir se referme, sous le regard de React.
   const leeren = await page.evaluate(() => {
     const setze = (el, wert) => {
@@ -1577,7 +1637,7 @@ async function kastenOeffnen(page, o, name) {
       el.dispatchEvent(new Event("input", { bubbles: true }));
       el.dispatchEvent(new Event("change", { bubbles: true }));
     };
-    const sel = document.querySelector("section.sec .sec-h .sec-act select.inp.w-text");
+    const sel = document.querySelector("section.sec .sec-h .sec-act select.inp.w-text, section.sec .sec-h .sec-act .jw.w-text");
     if (!sel) return false;
     const leer = [...sel.options].find((oo) => oo.value === "");
     if (!leer) return false;
@@ -1587,7 +1647,7 @@ async function kastenOeffnen(page, o, name) {
   });
   if (!leeren) return { ok: false, grund: "l Unterlagenkasten n a pas de selecteur de Mitarbeiter, ou pas d option vide (« — Mitarbeiter wählen — »)" };
   const zu = await bis(page, () => {
-    const sel = document.querySelector("section.sec .sec-h .sec-act select.inp.w-text");
+    const sel = document.querySelector("section.sec .sec-h .sec-act select.inp.w-text, section.sec .sec-h .sec-act .jw.w-text");
     const sec = sel && sel.closest("section.sec");
     return { kasten: !!(sec && sec.querySelector(".sec-b .kf-item-z")) };
   }, null, (x) => !x.kasten, 15);
@@ -1603,7 +1663,7 @@ async function kastenOeffnen(page, o, name) {
       el.dispatchEvent(new Event("input", { bubbles: true }));
       el.dispatchEvent(new Event("change", { bubbles: true }));
     };
-    const sel = document.querySelector("section.sec .sec-h .sec-act select.inp.w-text");
+    const sel = document.querySelector("section.sec .sec-h .sec-act select.inp.w-text, section.sec .sec-h .sec-act .jw.w-text");
     if (!sel) return { ok: false, grund: "l Unterlagenkasten n a pas de selecteur de Mitarbeiter" };
     const opt = [...sel.options].find((oo) => n(oo.text) === nom);
     if (!opt) return { ok: false, grund: `« ${nom} » n est pas dans la liste du selecteur`, optionen: [...sel.options].map((oo) => n(oo.text)).slice(0, 25) };
@@ -1614,7 +1674,7 @@ async function kastenOeffnen(page, o, name) {
   if (!gewaehlt.ok) return gewaehlt;
   const offen = await bis(page, (w) => {
     const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
-    const sel = document.querySelector("section.sec .sec-h .sec-act select.inp.w-text");
+    const sel = document.querySelector("section.sec .sec-h .sec-act select.inp.w-text, section.sec .sec-h .sec-act .jw.w-text");
     const sec = sel && sel.closest("section.sec");
     return {
       gewaehlt: sel ? sel.value : "",
@@ -2946,7 +3006,7 @@ export const GESTE = {
     if (!avant) return { statut: "BLOCKED", lu: null, grund: "l Unterlagenkasten n est pas rendu (aucun select.inp.w-text dans un .sec-h .sec-act)" };
 
     const ouvrir = await page.evaluate(() => {
-      const sel = document.querySelector("section.sec .sec-h .sec-act select.inp.w-text");
+      const sel = document.querySelector("section.sec .sec-h .sec-act select.inp.w-text, section.sec .sec-h .sec-act .jw.w-text");
       const sec = sel && sel.closest("section.sec");
       const zeile = sec && sec.querySelector(".sec-b .kf-item-z");
       const b = zeile && zeile.querySelector("button.linkbtn");
@@ -3003,7 +3063,7 @@ export const GESTE = {
 
     const nach = await bis(page, () => {
       const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
-      const sel = document.querySelector("section.sec .sec-h .sec-act select.inp.w-text");
+      const sel = document.querySelector("section.sec .sec-h .sec-act select.inp.w-text, section.sec .sec-h .sec-act .jw.w-text");
       const sec = sel && sel.closest("section.sec");
       const zeile = sec && sec.querySelector(".sec-b .kf-item-z");
       return { text: zeile ? n(zeile.innerText) : null,
@@ -3106,7 +3166,7 @@ export const GESTE = {
     // registre des Dokumenttypen, le plus souvent — capterait toutes les
     // visees globales. On refuse d avancer plutot que d ecrire chez lui.
     const fremdesFormular = await page.evaluate(() => {
-      const sel = document.querySelector("section.sec .sec-h .sec-act select.inp.w-text");
+      const sel = document.querySelector("section.sec .sec-h .sec-act select.inp.w-text, section.sec .sec-h .sec-act .jw.w-text");
       const sec = sel && sel.closest("section.sec");
       if (!sec) return { ok: false, grund: "kein_kasten" };
       const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
@@ -3124,7 +3184,7 @@ export const GESTE = {
     }
 
     const ouvrir = await page.evaluate(() => {
-      const sel = document.querySelector("section.sec .sec-h .sec-act select.inp.w-text");
+      const sel = document.querySelector("section.sec .sec-h .sec-act select.inp.w-text, section.sec .sec-h .sec-act .jw.w-text");
       const sec = sel && sel.closest("section.sec");
       const akt = [...sec.querySelectorAll(".sec-b .kf-lt-akt")].find((a) => !a.closest(".kf-lt-form") && !a.closest(".kf-item"));
       const b = akt && akt.querySelector("button.btn-ghost.sm");
@@ -3137,15 +3197,15 @@ export const GESTE = {
     if (!ouvrir) return { statut: "BLOCKED", lu: avant, grund: "le bouton « ＋ Dokument hinzufügen » n a pas pu etre clique" };
     // Le formulaire est cherche DANS la section, jamais dans le document.
     const form = await bis(page, () => {
-      const sel = document.querySelector("section.sec .sec-h .sec-act select.inp.w-text");
+      const sel = document.querySelector("section.sec .sec-h .sec-act select.inp.w-text, section.sec .sec-h .sec-act .jw.w-text");
       const sec = sel && sel.closest("section.sec");
-      return { offen: !!(sec && sec.querySelector(".sec-b .kf-item.blau .fp-form select.inp")) };
+      return { offen: !!(sec && sec.querySelector(".sec-b .kf-item.blau .fp-form select.inp, .sec-b .kf-item.blau .fp-form .jw-knopf")) };
     }, null, (x) => x.offen, 12);
     if (!form.ok) return { statut: "FAIL", lu: avant, grund: "le formulaire du depot ne s ouvre pas (.kf-item.blau .fp-form select.inp absent de l Unterlagenkasten en 12 s)" };
 
     // ① LE BORD : « Speichern » sans type choisi ne doit RIEN ecrire.
     const sansTyp = await page.evaluate(() => {
-      const sel = document.querySelector("section.sec .sec-h .sec-act select.inp.w-text");
+      const sel = document.querySelector("section.sec .sec-h .sec-act select.inp.w-text, section.sec .sec-h .sec-act .jw.w-text");
       const sec = sel && sel.closest("section.sec");
       const b = sec && sec.querySelector(".sec-b .kf-item.blau .kf-lt-akt .btn-prim");
       if (!b || b.disabled) return false;
@@ -3194,28 +3254,48 @@ export const GESTE = {
         el.dispatchEvent(new Event("input", { bubbles: true }));
         el.dispatchEvent(new Event("change", { bubbles: true }));
       };
-      const s0 = document.querySelector("section.sec .sec-h .sec-act select.inp.w-text");
+      const s0 = document.querySelector("section.sec .sec-h .sec-act select.inp.w-text, section.sec .sec-h .sec-act .jw.w-text");
       const sec = s0 && s0.closest("section.sec");
       const f = sec && sec.querySelector(".sec-b .kf-item.blau .fp-form");
       if (!f) return { ok: false, grund: "le formulaire du depot a disparu de l Unterlagenkasten" };
       const sel = f.querySelector("select.inp");
-      if (!sel) return { ok: false, grund: "le formulaire n a pas de selecteur de Dokumenttyp" };
-      const opt = [...sel.options].find((oo) => n(oo.text).replace(/\s*🔒$/, "") === nom);
-      if (!opt) return { ok: false, grund: `le type « ${nom} » n est pas dans la liste du formulaire`, optionen: [...sel.options].map((oo) => n(oo.text)).slice(0, 30) };
-      setze(sel, opt.value);
+      // 09.10.2026, audit lot 1 : le Dokumenttyp est une JosanWahl
+      // (VerwaltungBereich.jsx l.1131) ; le formulaire recoit son repere et
+      // le type se choisit hors de cet appel, par son nom.
+      const jw = !sel && f.querySelector(".jw-knopf");
+      if (jw) {
+        document.querySelectorAll("[data-be-ziel=\"vw1-dok-form\"]").forEach((x) => x.removeAttribute("data-be-ziel"));
+        f.setAttribute("data-be-ziel", "vw1-dok-form");
+      }
+      if (!sel && !jw) return { ok: false, grund: "le formulaire n a pas de selecteur de Dokumenttyp" };
+      const opt = sel ? [...sel.options].find((oo) => n(oo.text).replace(/\s*🔒$/, "") === nom) : null;
+      if (sel && !opt) return { ok: false, grund: `le type « ${nom} » n est pas dans la liste du formulaire`, optionen: [...sel.options].map((oo) => n(oo.text)).slice(0, 30) };
+      if (sel) setze(sel, opt.value);
       const daten = [...f.querySelectorAll('input[type="date"]')];
       if (daten[0]) setze(daten[0], von);
       if (daten[1]) setze(daten[1], bisIso);
       const ta = f.querySelector("textarea.inp");
       if (!ta) return { ok: false, grund: "le formulaire n a pas de champ Notiz (textarea.inp) : la marque du lauf ne peut pas etre posee" };
       setze(ta, `${marke} · piece d essai du bloc BE (verwaltung lot 1)`);
-      return { ok: true, typId: opt.value, datumsfelder: daten.length };
+      return { ok: true, typId: opt ? opt.value : null, hauswahl: !!jw, datumsfelder: daten.length };
     }, { nom: typ.name, von: AUSGESTELLT, bisIso: ABLAUF, marke: MARKE });
+    if (rempli.ok && rempli.hauswahl) {
+      // Rang 0 « — wählen — », puis les types dans l ordre du registre, le
+      // nom suivi de « 🔒 » pour un type medical (l.1133).
+      const Z = { innerhalb: "[data-be-ziel=\"vw1-dok-form\"]", index: 0 };
+      const alle = await wahlOptionenLesen(page, Z);
+      const texte = alle.ok ? (alle.optionen || []).map((x) => String(x.text || "").replace(/\s+/g, " ").trim().replace(/\s*🔒$/, "")) : [];
+      const i = texte.findIndex((x, k) => k > 0 && x === typ.name);
+      if (i < 0) return { statut: "FAIL", lu: { refus, rempli, optionen: texte.slice(0, 30) }, grund: alle.ok ? `le type « ${typ.name} » n est pas dans la liste du formulaire` : `la liste des Dokumenttypen ne se lit pas : ${alle.grund}` };
+      await warten(300);
+      const w = await waehlen(page, null, Z, i, { marke: "vw1-dok-typ" });
+      if (!w.ok) return { statut: "FAIL", lu: { refus, rempli }, grund: `le type « ${typ.name} » ne se choisit pas : ${w.grund}` };
+    }
     if (!rempli.ok) return { statut: "FAIL", lu: { refus, rempli }, grund: rempli.grund };
     await warten(500);
 
     const speichern = await page.evaluate(() => {
-      const sel = document.querySelector("section.sec .sec-h .sec-act select.inp.w-text");
+      const sel = document.querySelector("section.sec .sec-h .sec-act select.inp.w-text, section.sec .sec-h .sec-act .jw.w-text");
       const sec = sel && sel.closest("section.sec");
       const b = sec && sec.querySelector(".sec-b .kf-item.blau .kf-lt-akt .btn-prim");
       if (!b) return { ok: false, grund: "le bouton « Speichern » du formulaire de depot est absent" };
@@ -3231,7 +3311,7 @@ export const GESTE = {
     // tour precedent porte deja ce nom-la.
     const nach = await bis(page, (arg) => {
       const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
-      const sel = document.querySelector("section.sec .sec-h .sec-act select.inp.w-text");
+      const sel = document.querySelector("section.sec .sec-h .sec-act select.inp.w-text, section.sec .sec-h .sec-act .jw.w-text");
       const sec = sel && sel.closest("section.sec");
       const karten = sec ? [...sec.querySelectorAll(".kf-liste")]
         .filter((l) => l.getAttribute("data-testid") !== "funktions-lage" && !l.closest("details"))

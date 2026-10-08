@@ -123,6 +123,7 @@ import {
   warten, texte, verlauf, norm, schreibungenAbwarten, maName,
 } from "../_vt2609-kampagne.mjs";
 import { naviZu } from "../_a9-navi.mjs";
+import { waehlen } from "../_hauswahl.mjs";
 import {
   zumWochenplan, wocheSichern, toastsHorchen, toastsHolen,
   kartenLesen, tagIndex, kastenSchliessen,
@@ -602,7 +603,10 @@ async function wiederDurchgefuehrt(page, schluessel, motif) {
     const f = zeilen[i] ? zeilen[i].querySelector(".kf-lt-form") : null;
     if (!f) return { da: false };
     const ta = f.querySelector("textarea");
-    if (!ta || f.querySelector("select")) return { da: true, ok: false, grund: `le formulaire ouvert n'est pas celui de la correction (« ${t(f.querySelector(".kf-k"))} »)` };
+    // AUDIT DU 08.10.2026 (lot 1) : la liste du motif est une JosanWahl
+    // (DurchfuehrungBoard.jsx l.569) ; `select` seul ne la voyait plus, et les
+    // DEUX formulaires portent un textarea : la garde ne distinguait plus rien.
+    if (!ta || f.querySelector("select, .jw-knopf")) return { da: true, ok: false, grund: `le formulaire ouvert n'est pas celui de la correction (« ${t(f.querySelector(".kf-k"))} »)` };
     Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, "value").set.call(ta, String(motif));
     ta.dispatchEvent(new Event("input", { bubbles: true }));
     ta.dispatchEvent(new Event("change", { bubbles: true }));
@@ -901,7 +905,8 @@ const korrekturFormular = (page, s, motif = null) => page.evaluate(({ s, motif }
   const f = z[0].querySelector(":scope > .kf-lt-form");
   if (!f) return { da: false, zeilen: 1 };
   const ta = f.querySelector("textarea");
-  if (!ta || f.querySelector("select")) return { da: true, korrektur: false, etikett: t(f.querySelector(".kf-k")) };
+  // Audit lot 1 : la liste du motif est une JosanWahl (voir plus haut).
+  if (!ta || f.querySelector("select, .jw-knopf")) return { da: true, korrektur: false, etikett: t(f.querySelector(".kf-k")) };
   if (motif != null) {
     Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, "value").set.call(ta, String(motif));
     ta.dispatchEvent(new Event("input", { bubbles: true }));
@@ -2221,14 +2226,19 @@ export const GESTE = {
       if (!f) return { da: false };
       const b = f.querySelector("button.bst-ok");
       const s = f.querySelector("select.inp");
+      const jw = f.querySelector(".jw-knopf .jw-wert");
+      // Audit lot 1 : un repere pose sur CE formulaire, pour que la liste de
+      // la maison se vise dans la bonne ligne et nulle part ailleurs.
+      document.querySelectorAll("[data-be-ziel=\"durch-grund\"]").forEach((x) => x.removeAttribute("data-be-ziel"));
+      f.setAttribute("data-be-ziel", "durch-grund");
       return {
         da: true,
         etikett: t(f.querySelector(".kf-k")),
         knopf: t(b),
         knopfAus: !!(b && b.disabled),
         knopfTitel: (b && b.title) || "",
-        auswahl: s ? s.value : null,
-        gruende: s ? [...s.options].map((x) => ({ v: x.value, l: (x.text || "").trim() })) : [],
+        auswahl: s ? s.value : (jw ? t(jw) : null),
+        gruende: s ? [...s.options].map((x) => ({ v: x.value, l: (x.text || "").trim() })) : null,
       };
     }, { i: kandidat.i });
     if (!bord.da) {
@@ -2236,26 +2246,30 @@ export const GESTE = {
     }
 
     // Le motif le plus neutre du catalogue, et une note qui dit d'où vient le geste.
-    const posiert = await page.evaluate(({ i, grund, notiz }) => {
-      const t = (e) => (e ? (e.innerText || "").replace(/\s+/g, " ").trim() : "");
-      const zeilen = [...document.querySelectorAll(".kf-item")]
-        .filter((x) => /^👤/.test(t(x.querySelector(".kf-item-t"))));
-      const f = zeilen[i] ? zeilen[i].querySelector(".kf-lt-form") : null;
+    // AUDIT DU 08.10.2026 (lot 1) : le motif est une JosanWahl
+    // (DurchfuehrungBoard.jsx l.569-572) : rang 0 = « — Grund wählen — »,
+    // puis AUSFALL_GRUENDE dans l'ordre de durchfuehrung/logic.js l.48 ;
+    // « sonstiges » est le sixième, donc le rang 6. Les libellés passent par
+    // tt() : le rang est la seule clef sûre dans les six langues. Choix
+    // d'abord, note ensuite, dans deux appels (la note est un StabilesFeld).
+    const GRUND_RANG_SONSTIGES = 6;
+    const wahl = await waehlen(page, null, { innerhalb: "[data-be-ziel=\"durch-grund\"]", index: 0 }, GRUND_RANG_SONSTIGES, { marke: "durch-grund" });
+    if (!wahl.ok) return { statut: "FAIL", lu: { kandidat, bord, wahl }, grund: `le motif obligatoire n'a pas pu être choisi : ${wahl.grund}` };
+    await warten(400);
+    const posiert = await page.evaluate(({ notiz }) => {
+      const f = document.querySelector("[data-be-ziel=\"durch-grund\"]");
       if (!f) return { ok: false, grund: "le formulaire s'est refermé" };
-      const s = f.querySelector("select.inp");
-      if (!s) return { ok: false, grund: "aucun sélecteur de motif dans le formulaire" };
-      const opt = [...s.options].find((x) => x.value === grund);
-      if (!opt) return { ok: false, grund: `le catalogue des motifs ne porte pas « ${grund} » (${[...s.options].map((x) => x.value).join(", ")})` };
-      Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "value").set.call(s, opt.value);
-      s.dispatchEvent(new Event("change", { bubbles: true }));
       const ta = f.querySelector("textarea");
       if (ta) {
         Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, "value").set.call(ta, notiz);
         ta.dispatchEvent(new Event("input", { bubbles: true }));
         ta.dispatchEvent(new Event("change", { bubbles: true }));
       }
-      return { ok: true, grundWert: s.value, grundText: (opt.text || "").trim(), notiz: ta ? ta.value : null };
-    }, { i: kandidat.i, grund: "sonstiges", notiz: `${MOTIF} — wird unmittelbar zurückgenommen` });
+      return { ok: true, notiz: ta ? ta.value : null };
+    }, { notiz: `${MOTIF} — wird unmittelbar zurückgenommen` });
+    posiert.grundWert = "sonstiges";
+    posiert.grundText = wahl.text;
+    posiert.grundArt = wahl.art;
     if (!posiert.ok) return { statut: "FAIL", lu: { kandidat, bord }, grund: `le motif obligatoire n'a pas pu être choisi : ${posiert.grund}` };
     await warten(600);
 
@@ -2336,7 +2350,7 @@ export const GESTE = {
     const lu = {
       woche: an.woche.spanne,
       zeile: { name: kandidat.name, kopf: kandidat.kopf, chip_vorher: kandidat.chip, stand_vorher: ursprung },
-      bord_ohne_grund: { etikett: bord.etikett, knopf: bord.knopf, aus: bord.knopfAus, titel: bord.knopfTitel, auswahl_leer: bord.auswahl === "" },
+      bord_ohne_grund: { etikett: bord.etikett, knopf: bord.knopf, aus: bord.knopfAus, titel: bord.knopfTitel, auswahl_leer: bord.auswahl === "" || bord.auswahl === "— Grund wählen —" },
       gruende: bord.gruende,
       gewaehlt: posiert,
       bord_mit_grund: bordNach,

@@ -287,6 +287,7 @@ import {
 } from "../_vt2609-kampagne.mjs";
 import { naviZu } from "../_a9-navi.mjs";
 import { toastsHorchen, toastsHolen } from "../_rz-el-gemeinsam.mjs";
+import { waehlen } from "../_hauswahl.mjs";
 
 // ------------------------------------------------------------
 //  LES CONSTANTES DU LOT
@@ -850,7 +851,40 @@ async function plusOeffnen(page, o) {
  *  champ est FACULTATIF ici : l edition (✎) ne doit toucher QUE le montant —
  *  reposer le select du vehicule deplacerait la depense d une voiture a
  *  l autre sans que personne ne l ait demande. */
-const kostenFormularFuellen = (page, w) => page.evaluate((w) => {
+//  AUDIT DU 08.10.2026 (lot 1) : Kostenart et Fahrzeug sont des JosanWahl
+//  (FuhrparkBereich.jsx l.1965 et l.1969) ; « 0 select(s) » refusait meme
+//  l EDITION qui ne touche que le montant. La Kostenart se pose par son rang
+//  dans KFZ_KOSTEN_ART (fuhrpark/logic.js l.569) ; le Fahrzeug « flotte » est
+//  le rang 0 (« — kein Fahrzeug (Flotte) — »), « erstes » le rang 1 (la
+//  premiere plaque). Les champs texte suivent dans l ancien poseur.
+const KFZ_KOSTEN_ART = ["kfz_steuer", "versicherung", "leasing", "reparatur", "sonstiges"];
+async function kostenFormularFuellen(page, w) {
+  const form = await page.evaluate(() => {
+    const box = document.querySelector(".kf-item.blau");
+    return box ? { da: true, nativ: box.querySelectorAll(".fp-form select").length, hauswahl: box.querySelectorAll(".fp-form .jw-knopf").length } : { da: false };
+  });
+  if (!form.da) return { ok: false, grund: "formulaire introuvable (.kf-item.blau absent)" };
+  if (form.nativ >= 2 || form.hauswahl < 2) return kostenFormularFuellenRoh(page, w);
+  const res = {};
+  const manque = [];
+  if (w.art != null) {
+    const rang = KFZ_KOSTEN_ART.indexOf(String(w.art));
+    const a = rang < 0 ? { ok: false } : await waehlen(page, null, { innerhalb: ".kf-item.blau .fp-form", index: 0 }, rang, { marke: "fp-kosten-art" });
+    res.art = a.ok ? { wert: String(w.art), text: a.text } : null;
+    if (!res.art) manque.push("art");
+  }
+  if (w.fahrzeug === "erstes" || w.fahrzeug === "flotte") {
+    const f = await waehlen(page, null, { innerhalb: ".kf-item.blau .fp-form", index: 1 }, w.fahrzeug === "flotte" ? 0 : 1, { marke: "fp-kosten-fahrzeug" });
+    res.fahrzeug = f.ok ? { wert: w.fahrzeug === "flotte" ? "" : null, text: f.text } : null;
+    if (!res.fahrzeug) manque.push("fahrzeug");
+  }
+  const t = await kostenFormularFuellenRoh(page, { ...w, art: undefined, fahrzeug: undefined, ohneListen: true });
+  if (!t.ok && t.grund) manque.push(t.grund);
+  return { ...t, ...res, ok: !manque.length,
+    grund: manque.length ? `champ(s) que le formulaire n offre pas : ${manque.join(", ")}` : undefined };
+}
+
+const kostenFormularFuellenRoh = (page, w) => page.evaluate((w) => {
   const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
   const box = document.querySelector(".kf-item.blau");
   if (!box) return { ok: false, grund: "formulaire introuvable (.kf-item.blau absent)" };
@@ -872,7 +906,7 @@ const kostenFormularFuellen = (page, w) => page.evaluate((w) => {
     return { wert: opt.value, text: n(opt.textContent) };
   };
   const selects = [...box.querySelectorAll(".fp-form select")];
-  if (selects.length < 2) {
+  if (!w.ohneListen && selects.length < 2) {
     return { ok: false, grund: `${selects.length} select(s) dans le formulaire, 2 attendus (Kostenart, Fahrzeug)` };
   }
   const inputs = [...box.querySelectorAll(".fp-form input")];
@@ -1054,12 +1088,21 @@ const anfrageBoxLesen = (page) => page.evaluate(() => {
   const ta = document.getElementById("ma-anfrage-grund");
   if (!ta) return null;
   const box = ta.closest(".modal") || ta.closest(".modal-bg");
-  const sel = document.getElementById("ma-anfrage-fz");
+  // AUDIT DU 08.10.2026 (lot 1) : `#ma-anfrage-fz` est une JosanWahl
+  // (App.jsx l.19790) ; l `id` est passe a son BOUTON, qui n a pas
+  // d `options` : `sel.options.length` levait une TypeError et toute la
+  // lecture tombait. Sur cette forme, les options (libelles seulement, la
+  // valeur f.id n est pas dans le DOM) ne se lisent que feuille ouverte.
+  const el = document.getElementById("ma-anfrage-fz");
+  const sel = el && el.tagName === "SELECT" ? el : null;
+  const jw = el && !sel ? el : null;
   const ok = box ? box.querySelector(".m-actions button.btn-prim") : null;
   const abbr = box ? box.querySelector(".m-actions button.btn-ghost") : null;
   return {
     titel: n(((box || document).querySelector(".modal-h b") || {}).innerText),
-    select_da: !!sel,
+    select_da: !!(sel || jw),
+    form: sel ? "nativ" : (jw ? "hauswahl" : null),
+    gewaehlt_text: jw ? n((jw.querySelector(".jw-wert") || {}).innerText) : null,
     erste_option_leer: sel && sel.options.length ? !sel.options[0].value : null,
     optionen: sel ? [...sel.options].map((o) => ({ wert: o.value, text: n(o.textContent) })) : [],
     grund_wert: ta.value || "",
@@ -1203,7 +1246,26 @@ async function sheetSegment(page, idx) {
 /** Pose un champ de la fiche. On vise le TYPE et le RANG dans `.fp-form`,
  *  jamais un label traduit : `input[type=number]` = Kilometerstand,
  *  `select` = Tankstand, `textarea` n° 0 = Zustand, n° 1 = Mängel. */
-const sheetFelder = (page, { km, tank, zustand, maengel, checks }) => page.evaluate(
+//  AUDIT DU 08.10.2026 (lot 1) : le Tankstand est une JosanWahl
+//  (FahrzeugProtokollSheet.jsx l.147, options TANKSTAND dont le libelle EST la
+//  valeur) ; `form.querySelector("select")` ne la trouvait plus et toute fiche
+//  rendait « manque: tank ». Il se choisit apres les autres champs, en
+//  egalite, et se relit sur le bouton.
+async function sheetFelder(page, w) {
+  const hauswahl = await page.evaluate(() => {
+    const m = document.querySelector(".modal.ma-mat-sheet");
+    const form = m ? (m.querySelector(".fp-form") || m) : null;
+    return !!(form && !form.querySelector("select") && form.querySelector(".jw-knopf"));
+  });
+  if (!hauswahl || w.tank == null) return sheetFelderRoh(page, w);
+  const r = await sheetFelderRoh(page, { ...w, tank: null });
+  const t = await waehlen(page, null, { innerhalb: ".modal.ma-mat-sheet", index: 0 }, String(w.tank), { genau: true, marke: "fp-tank" });
+  if (t.ok) return { ...r, tank: t.text };
+  const grund = [r.grund, `tank (${t.grund})`].filter(Boolean).join(" ; ");
+  return { ...r, ok: false, grund: `champ(s) que la fiche n offre pas : ${grund}` };
+}
+
+const sheetFelderRoh = (page, { km, tank, zustand, maengel, checks }) => page.evaluate(
   ({ km, tank, zustand, maengel, checks }) => {
     const m = document.querySelector(".modal.ma-mat-sheet");
     if (!m) return { ok: false, grund: "la fiche n est pas ouverte" };
@@ -2266,10 +2328,18 @@ export const GESTE = {
     // un (« Ersatz dafür », le cas meme de S46) ; sinon on laisse le vide,
     // qui est la premiere option et la valeur par defaut.
     if (sektion.hat_fahrzeug && sektion.kennzeichen) {
-      const opt = auf.box.optionen.find((x) => x.wert && x.text.includes(sektion.kennzeichen));
-      if (opt) {
-        lu.fahrzeug_gewaehlt = await anfrageFahrzeugSetzen(page, opt.wert);
-        lu.fahrzeug_gewaehlt_text = opt.text;
+      if (auf.box.form === "hauswahl") {
+        // Audit lot 1 : la plaque se cherche dans le LIBELLE de l option
+        // (« <plaque> · <nom> · <modell> », App.jsx l.19798).
+        const r = await waehlen(page, null, "#ma-anfrage-fz", [sektion.kennzeichen], { marke: "ma-anfrage-fz" });
+        lu.fahrzeug_gewaehlt = r.ok ? { ok: true, text: r.text, art: r.art } : { ok: false, grund: r.grund };
+        lu.fahrzeug_gewaehlt_text = r.ok ? r.text : null;
+      } else {
+        const opt = auf.box.optionen.find((x) => x.wert && x.text.includes(sektion.kennzeichen));
+        if (opt) {
+          lu.fahrzeug_gewaehlt = await anfrageFahrzeugSetzen(page, opt.wert);
+          lu.fahrzeug_gewaehlt_text = opt.text;
+        }
       }
     }
     const grund = `${MARKE_MA} ${STEMPEL} — Ersatzfahrzeug für die Fahrt zur Baustelle, `
@@ -2436,6 +2506,18 @@ export const GESTE = {
       return { statut: "BLOCKED", lu, klick: auf.klick,
         grund: `la liste des vehicules n est pas lisible : ${auf.grund}. Sans elle, l identifiant du `
           + "QR (`?fz=<id>`) ne peut pas etre connu depuis l ecran du salarie" };
+    }
+    // AUDIT DU 08.10.2026 (lot 1) : la liste est une JosanWahl, et la VALEUR
+    // de ses options (f.id) n existe plus dans le DOM (clause 459). L id du QR
+    // ne se lit donc plus a l ecran du salarie : le geste ne devine pas, il
+    // sort BLOCKED en nommant la dette de l app (BEFUNDE-AUDIT-1).
+    if (auf.box.form === "hauswahl") {
+      await anfrageBoxAbbrechen(page);
+      return { statut: "BLOCKED", lu,
+        grund: "la liste des vehicules de la boite « Fahrzeug anfragen » est une JosanWahl (App.jsx l.19790) : ses "
+          + "options ne portent que leur libelle, la valeur f.id que le QR exige (`?fz=<id>`) n est plus lisible dans le "
+          + "DOM depuis la clause 459. Dette de l app, nommee dans BEFUNDE-AUDIT-1 : que l option de JosanWahl porte sa "
+          + "valeur (`data-wert`) rendrait ce geste jouable" };
     }
     const optionen = auf.box.optionen.filter((x) => x.wert);
     await anfrageBoxAbbrechen(page);

@@ -97,7 +97,13 @@ import { maTabZu, MA_TAB_ANTRAEGE } from "../_vt2609-antraege-gemeinsam.mjs";
 import { MA_TAB_PROFIL, frageBoxAusfuellen } from "../_rz-fg-gemeinsam.mjs";
 // 24.09.2026 — la Freigabe-Probe (semoirs SAAT en fin de fichier) : la
 // modale AntragModal du Mitarbeiter, visee par position et par valeur.
-import { MA_TAB, modalSelect, modalDatum, modalTextarea, modalSenden } from "../_vt2609-frei-gemeinsam.mjs";
+import { MA_TAB, modalDatum, modalTextarea, modalSenden } from "../_vt2609-frei-gemeinsam.mjs";
+// 09.10.2026, audit lot 1 : `modalSelect` cherche un `select` natif ; l Art
+// de l AntragModal est une JosanWahl (App.jsx l.21328) et le poseur rendait
+// FAUX sans que personne le lise. L Art se pose par son RANG (« Urlaub » est
+// la premiere des quatre, l.21329, et son libelle passe par tt()).
+import { waehlen } from "../_hauswahl.mjs";
+const ANTRAG_ART_WAHL = { innerhalb: ".modal-bg .modal:not(.frage-box)", index: 0 };
 // 24.09.2026 — la sequence finale : garde d hote, photo A et fichier d etat
 // vivent chez le master, une seule fois (be/_master-gemeinsam.mjs).
 import { stagingWache, photoAusStand, standLesen, standSchreiben, standSchritt } from "./_master-gemeinsam.mjs";
@@ -1850,7 +1856,12 @@ export const GESTE = {
               const fz = document.querySelector("#ma-anfrage-fz");
               const prim = document.querySelector(".modal-bg .m-actions button.btn-prim");
               return { grundfeld: true, select: !!fz,
-                optionen: fz ? [...fz.options].length : 0,
+                // 09.10.2026, audit lot 1 : `#ma-anfrage-fz` est le BOUTON
+                // d une JosanWahl (App.jsx l.19790) ; `[...fz.options]` levait
+                // une TypeError et la boite passait pour jamais ouverte. Le
+                // nombre d options n est plus dans le DOM ferme : null.
+                optionen: fz ? (fz.options ? [...fz.options].length : null) : 0,
+                liste: fz ? (fz.tagName === "SELECT" ? "nativ" : "hauswahl") : null,
                 prim_aus: prim ? !!prim.disabled : null,
                 prim_titel: prim ? (prim.getAttribute("title") || "") : null };
             });
@@ -2695,12 +2706,13 @@ export const SAAT = {
     }
     if (!modal) return { statut: "FAIL", lu, grund: "la porte 🏖 a ete cliquee mais la modale AntragModal (.modal-bg .modal, hors boite) ne s est pas ouverte en 15 s" };
     const felder = {
-      art: await modalSelect(page, 0, "Urlaub"),
+      art: (await waehlen(page, o, ANTRAG_ART_WAHL, 0, { marke: "antrag-art" })).ok,
       von: await modalDatum(page, 0, FP_TAG),
       bis: await modalDatum(page, 1, FP_TAG),
       anmerkung: await modalTextarea(page, 0, `${FP_MARKE} · Samstag ${FP_TAG} · Probe der Einsatz-Freigabe (BE-Lauf, kein Urlaubstag)`),
     };
     lu.felder = felder;
+    if (!felder.art) return { statut: "FAIL", lu, grund: "l Art « Urlaub » (1re liste de la modale, rang 0) n a pas pu etre posee" };
     if (!felder.von || !felder.anmerkung) return { statut: "FAIL", lu, grund: `la modale ne prend pas ses champs (Von=${felder.von}, Anmerkung=${felder.anmerkung})` };
     await warten(400);
     const wache = await toastWache(page);

@@ -206,6 +206,17 @@ import { naviZu } from "../_a9-navi.mjs";
 // bloc « SEQUENCE FINALE » de `chefin-kosten-zuordnung`.
 import { SCHLUSS_PHASE } from "./_verwaltung-gemeinsam.mjs";
 import { stagingWache } from "./_master-gemeinsam.mjs";
+import { waehlen } from "../_hauswahl.mjs";
+
+// AUDIT DU 08.10.2026 (lot 1) · LA WIRKUNG EST UNE JOSANWAHL.
+// KostenInventar.jsx l.165 : `<JosanWahl className="inp ki-wahl">`, options
+// KOSTEN_WIRKUNG (statistik/logic.js l.186) ecrites « <ic> <libelle
+// traduit> » (WIRKUNG_META l.188). `select.ki-wahl` ne trouvait plus rien :
+// aucune ligne n etait « offen zum Stellen » et le geste sortait BLOCKED sur
+// un ecran sain. La valeur n est pas dans le DOM ; le PICTOGRAMME, lui, ne se
+// traduit pas et nomme la Wirkung. Recopie des deux tables :
+const KOSTEN_WIRKUNG = ["pauschal_tage", "pauschal_umsatz", "pauschal_schichten", "pauschal_gleich", "direkt", "aufteilen", "nicht_umlegen"];
+const WIRKUNG_IC = { pauschal_tage: "⚖", pauschal_umsatz: "📊", pauschal_schichten: "🔢", pauschal_gleich: "🟰", direkt: "🎯", aufteilen: "✂", nicht_umlegen: "∅" };
 
 // ------------------------------------------------------------
 //  LES OUTILS DE CE LOT (locaux exprès : un lot ne modifie aucun fichier
@@ -534,10 +545,12 @@ async function periodeAufJahr(page, o) {
  *  `leer` : la sous-ligne ne porte AUCUN chiffre. Le composant y ecrit
  *  « {anzahl} Position(en) » ou « noch keine Position » (l.147-151) — la
  *  presence d un chiffre dit `anzahl > 0` dans toutes les langues. */
-const inventarLesen = (page) => page.evaluate(() => {
+const inventarLesen = (page) => page.evaluate(({ reihe, ic }) => {
   const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+  const vonIc = (t) => { const s = n(t); return reihe.find((w) => s.startsWith(ic[w] + " ")) || null; };
   return [...document.querySelectorAll(".ki-zeile")].map((z, i) => {
     const sel = z.querySelector("select.ki-wahl");
+    const jw = sel ? null : z.querySelector(".ki-wahl .jw-knopf, .ki-wahl-z .jw-knopf");
     const sub = n((z.querySelector(".ki-kat-sub") || {}).innerText);
     return {
       i,
@@ -545,9 +558,10 @@ const inventarLesen = (page) => page.evaluate(() => {
       positionen: sub,
       leer: !/\d/.test(sub),
       betrag: n((z.querySelector(".ki-betrag") || {}).innerText),
-      wirkung: sel ? sel.value : null,
-      optionen: sel ? [...sel.options].map((x) => x.value) : [],
-      gesperrt: sel ? !!sel.disabled : null,
+      wirkung: sel ? sel.value : (jw ? vonIc((jw.querySelector(".jw-wert") || {}).innerText) : null),
+      optionen: sel ? [...sel.options].map((x) => x.value) : (jw ? reihe.slice() : []),
+      gesperrt: sel ? !!sel.disabled : (jw ? !!jw.disabled : null),
+      wahl_art: sel ? "nativ" : (jw ? "hauswahl" : null),
       standard: !z.querySelector("button.ki-reset"),
       eigene_regel: !!z.querySelector(".ki-status .wchip.amber"),
       // 01.10.2026 (clause 310, PLAN-42 fiche 6) : les DEUX nombres, pas un
@@ -560,7 +574,13 @@ const inventarLesen = (page) => page.evaluate(() => {
       ergebnis: n((z.querySelector(".ki-wirkt-t") || {}).innerText),
     };
   });
-});
+}, { reihe: KOSTEN_WIRKUNG, ic: WIRKUNG_IC });
+
+/** Audit lot 1 : la Wirkung lue sur le bouton de la ligne, par son pictogramme. */
+const wirkungVonText = (t) => {
+  const s = String(t || "").replace(/\s+/g, " ").trim();
+  return KOSTEN_WIRKUNG.find((w) => s.startsWith(WIRKUNG_IC[w] + " ")) || null;
+};
 
 /** 01.10.2026 (clause 310, PLAN-42 fiche 6) : LE CHOIX DE LA FENETRE, SANS LE
  *  FILTRE QUI EXCLUAIT TOUT.
@@ -800,7 +820,11 @@ export const GESTE = {
       // depuis que « Heute » est entre en tete (30.09).
       const chat = document.querySelector('nav.tabbar button[data-anker="ma-tab-chat"]');
       const band = app.querySelector(".ma-nurlesen");
-      const lang = app.querySelector("select.ma-lang");
+      // AUDIT DU 08.10.2026 (lot 1) : la langue est une JosanWahl (App.jsx
+      // l.19220, `className="lang-sel ma-lang"` sur l enveloppe, `disabled` et
+      // `title` sur son BOUTON). `select.ma-lang` ne trouvait plus rien : le
+      // geste rendait FAIL « n est pas ferme » sur une vue parfaitement fermee.
+      const lang = app.querySelector("select.ma-lang") || app.querySelector(".ma-lang > .jw-knopf");
       return {
         name: n((app.querySelector(".ma-name") || {}).innerText),
         nurlesen_band: !!band,
@@ -1150,7 +1174,7 @@ export const GESTE = {
       // La ligne est retrouvee par son LIBELLE (voir standardWiederherstellen) :
       // un rang qui glisse ferait poser ce reglage sur une AUTRE categorie,
       // c est-a-dire une ecriture sur un objet que la recette n a pas choisi.
-      const gestellt = await page.evaluate((a) => {
+      let gestellt = await page.evaluate((a) => {
         const nn = (s) => String(s || "").replace(/\s+/g, " ").trim();
         const alle = [...document.querySelectorAll(".ki-zeile")];
         const lab = (z) => nn((z.querySelector(".ki-kat b") || {}).innerText);
@@ -1159,6 +1183,15 @@ export const GESTE = {
         const z = treffer.length === 1 ? treffer[0] : null;
         if (!z) return { ok: false, grund: `la ligne n est plus visable par son libelle entre sa lecture et le geste (${treffer.length} ligne(s) de ce libelle sur ${alle.length} lues ; il en faut exactement une). Rien n a ete pose` };
         const sel = z.querySelector("select.ki-wahl");
+        // Audit lot 1 : sur la JosanWahl, la ligne recoit un repere et le
+        // choix se fait hors de cet appel, par waehlen().
+        const jw = sel ? null : z.querySelector(".jw-knopf");
+        if (jw) {
+          if (jw.disabled) return { ok: false, grund: "la liste .ki-wahl s est fermee entre la lecture et le geste" };
+          document.querySelectorAll("[data-be-ziel=\"ki-zeile\"]").forEach((x) => x.removeAttribute("data-be-ziel"));
+          z.setAttribute("data-be-ziel", "ki-zeile");
+          return { ok: true, hauswahl: true };
+        }
         if (!sel || sel.disabled) return { ok: false, grund: sel ? "le selecteur .ki-wahl s est ferme entre la lecture et le geste" : "la ligne ne porte plus de selecteur .ki-wahl" };
         sel.scrollIntoView({ block: "center", behavior: "instant" });
         const setter = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "value").set;
@@ -1166,6 +1199,16 @@ export const GESTE = {
         sel.dispatchEvent(new Event("change", { bubbles: true }));
         return { ok: true };
       }, { kat: zeile.kategorie, w: neu });
+      if (gestellt.ok && gestellt.hauswahl) {
+        // Le choix ouvre la boite de confirmation (`aendern`) : le bouton ne
+        // montre la nouvelle Wirkung qu apres elle. Un clic parti sur la bonne
+        // ligne de la feuille vaut donc pose ; le FAIT se juge plus bas.
+        const r = await waehlen(page, null, { innerhalb: "[data-be-ziel=\"ki-zeile\"]", index: 0 }, KOSTEN_WIRKUNG.indexOf(neu), { marke: "ki-wahl" });
+        const geklickt = r.ok ? r.text : r.gewollt;
+        gestellt = geklickt && wirkungVonText(geklickt) === neu
+          ? { ok: true, hauswahl: true, text: geklickt }
+          : { ok: false, grund: r.grund || `la ligne choisie (« ${geklickt} ») n est pas « ${neu} »` };
+      }
       if (!gestellt.ok) {
         verdikt = { statut: "FAIL", grund: `le selecteur .ki-wahl de « ${zeile.kategorie} » n a pas accepte la valeur ${neu} : ${gestellt.grund}` };
       } else {
@@ -1218,7 +1261,8 @@ export const GESTE = {
           const z = treffer.length === 1 ? treffer[0] : null;
           if (!z || !z.querySelector("button.ki-reset")) return null;
           const sel = z.querySelector("select.ki-wahl");
-          return { wirkung: sel ? sel.value : null, reset_da: true, ergebnis: n((z.querySelector(".ki-wirkt-t") || {}).innerText) };
+          const jw = sel ? null : z.querySelector(".jw-knopf .jw-wert");   // audit lot 1 : le libelle de la maison
+          return { wirkung: sel ? sel.value : (jw ? n(jw.innerText) : null), reset_da: true, ergebnis: n((z.querySelector(".ki-wirkt-t") || {}).innerText) };
         }, { kat: zeile.kategorie }, 60);
         if (!nachAenderung) {
           const t = await toastsLesen(page);
@@ -1282,7 +1326,8 @@ export const GESTE = {
               const z = treffer.length === 1 ? treffer[0] : null;
               if (!z || z.querySelector("button.ki-reset")) return null;
               const sel = z.querySelector("select.ki-wahl");
-              return { reset_da: false, wirkung: sel ? sel.value : null };
+              const jw = sel ? null : z.querySelector(".jw-knopf .jw-wert");   // audit lot 1
+              return { reset_da: false, wirkung: sel ? sel.value : (jw ? n(jw.innerText) : null) };
             }, { kat: zeile.kategorie }, 60);
             if (!nachReset) {
               lu.kostenmodell.toasts = await toastsLesen(page);
@@ -1449,6 +1494,13 @@ export const GESTE = {
       // elle, `section.sec .sec-act select.inp` attrape aussi le selecteur de
       // tri de la Rentabilität, qui porte le meme `.sec-act select.inp`.
       const sel = document.querySelector("section.sec .sec-act select.inp.w-text");
+      // AUDIT DU 08.10.2026 (lot 1) : ce selecteur est une JosanWahl
+      // (StatistikBereich.jsx l.1713, `className="inp w-text"` sur l enveloppe).
+      // Sa VALEUR n est plus dans le DOM : la Baustelle nue se retrouve dans le
+      // libelle, ecrit « <▼|◻|▲> <Baustelle> (<eur>) » (l.1718), en retirant
+      // le signe de tete et la DERNIERE parenthese.
+      const jw = sel ? null : document.querySelector("section.sec .sec-act .jw.w-text > .jw-knopf .jw-wert");
+      const jwText = jw ? n(jw.innerText) : null;
       return {
         verdikt: n(v.innerText).slice(0, 300),
         verdikt_klasse: String(v.className),
@@ -1457,8 +1509,8 @@ export const GESTE = {
         // Le TEXTE de l option est habille (« ▼ … (-3 348,26 €) ») : il sert au
         // dossier. La VALEUR, elle, est la Baustelle nue — `<option
         // value={r.baustelle}>` — et c est elle qui tranche.
-        gewaehlt: sel && sel.options[sel.selectedIndex] ? n(sel.options[sel.selectedIndex].text) : null,
-        gewaehlt_wert: sel ? n(sel.value) : null,
+        gewaehlt: sel && sel.options[sel.selectedIndex] ? n(sel.options[sel.selectedIndex].text) : jwText,
+        gewaehlt_wert: sel ? n(sel.value) : (jwText ? jwText.replace(/^[▼◻▲]\s*/u, "").replace(/\s*\([^()]*\)$/, "").trim() : null),
         kopfchips: [...document.querySelectorAll(".st-defz-kopf .kf-chip")].map((c) => n(c.innerText)),
         verlust_karten: document.querySelectorAll(".kf-item-btn.rot").length,
         posten_kopf: t ? [...t.querySelectorAll("thead th")].map((th) => n(th.innerText)) : null,
