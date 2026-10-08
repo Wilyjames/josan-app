@@ -8905,3 +8905,50 @@ Sécurisée sans être pénible : sécurité forte, mais sans multiplier inutile
    « après » soumises à Wilfrid. Ce lot passe AVANT le film (le film se tourne
    sur l'app corrigée) et avant la Seitenabdeckung : il sera la chaîne 9,
    la Seitenabdeckung glisse en chaîne 10.]
+
+« super....n oublie pas de presenter les  l onglet leistungsnachweis , checkliste , bref tout ce qu il ya a faire...tout..toutes les fonctions..ca ´prendra le nombre de video que ca doit pendre...la voix doit etre egalement raffineee..et douce..la video tres tresagreable » (08.10.2026, Wilfrid, CEO, vers 9 h 55, dans la fenêtre du film du Mitarbeiter, rapporté par cette fenêtre)
+
+« la musique doit etrer plus premium » (08.10.2026, Wilfrid, CEO, même fenêtre, même sujet)
+
+« continu tout ici » (08.10.2026, Wilfrid, CEO, même fenêtre, même sujet)
+
+« avec fabie ca serait miux? mieux? » puis « ok » (08.10.2026, Wilfrid, CEO, même fenêtre ; la fenêtre, en Opus 5.5, a répondu que changer le modèle de la session garderait tout, sinon elle continue)
+
+« non continu jusqua lafin  et fait le nombre de film qu il faut » (08.10.2026, Wilfrid, CEO, même fenêtre)
+
+« meme si c est 15..ca ne doit pas etre tres long pour garder l attention du mitarbeiter » (08.10.2026, Wilfrid, CEO, même fenêtre)
+
+[→ (496) LE FILM DU MITARBEITER RESTE À LA FENÊTRE DU FILM, QUI CONTINUE
+   JUSQU'À LA FIN : TOUTES LES FONCTIONS DU MITARBEITER Y COMPRIS L'ONGLET
+   LEISTUNGSNACHWEIS ET LA CHECKLISTE, AUTANT DE VIDÉOS QU'IL FAUT, MÊME
+   QUINZE, CHACUNE COURTE POUR GARDER L'ATTENTION ; VOIX RAFFINÉE ET DOUCE,
+   VIDÉO TRÈS AGRÉABLE, MUSIQUE PLUS PREMIUM. Reçu le 08.10.2026. Cet ordre
+   direct prime sur le passage du lot à Fable 5.1 que 493 prévoyait : la
+   coordination ne relance aucun agent film. 491 inchangé (rien dans l'app
+   ni le dépôt). La planche de style (vrai cadre de téléphone, net, sans
+   anneau ni bandeau, flou doux au lieu du voile) est validée par Wilfrid ;
+   les captures définitives se prennent après la pose de la refonte 495 de
+   l'écran Mitarbeiter, dans un créneau donné par la coordination. Chaque
+   vidéo dure environ 60 à 90 secondes.]
+
+« fait tt selon ton vorschlag ca doit atteindre 100% » (08.10.2026, Wilfrid, CEO, à 10 h 02, dans la fenêtre de coordination, sur la Seitenabdeckung à 81,4 %)
+
+« ok laisse ce qui ne peut pas se faire » (08.10.2026, Wilfrid, CEO, à 10 h 04, même sujet)
+
+[→ (497) LA SEITENABDECKUNG VA À 100 % DE CE QUI PEUT SE JOUER, SELON LA
+   RECOMMANDATION DE LA COORDINATION ; CE QUI NE PEUT PAS SE FAIRE EST LAISSÉ,
+   NOMMÉ. Reçu le 08.10.2026. Recommandation appliquée, recette par recette :
+   Unterwegs hors réseau se joue en local avec le mode hors ligne émulé par
+   Chrome (setOfflineMode) ; le push se joue contre le staging déployé (clé
+   VAPID du build), permission accordée au profil de Chrome, un appareil de
+   test inscrit puis désinscrit ; einsatzleiter-cockpit-ist-zeiten : la
+   coordination tranche pour l'affichage des Ist-Zeiten mesurées avec leur
+   source, et « nicht gemessen » quand elles manquent, selon la règle de la
+   maison sur l'inconnu ; les sondes manquantes (ln-postfach r1 r3 r4 r8 r9,
+   Rückzahlungen Kraftstoff) s'écrivent et se jouent. LAISSÉ, sur l'ordre de
+   Wilfrid, et marqué dans le témoin comme « ausgelassen (497) » et non comme
+   FAIL : les six invitations du Master (un vrai courriel partirait), le
+   backfill et speicher-freigeben (destructifs sur le staging partagé), le
+   Werksreset et la restauration de backup (le monde de démo meurt au
+   rechargement). Le témoin dit donc deux chiffres : 100 % du jouable, et
+   le nombre exact de recettes laissées avec leur motif. Chaîne 10.]
