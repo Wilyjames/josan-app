@@ -2,9 +2,9 @@
  "_": "La structure de toute l'app, lue dans l'app (scripts/v10/kampagne/app-struktur.mjs). Chaque élément reçoit dans le Drehbuch du lauf 3 un geste, ou un motif écrit ; `spur` n'est qu'un indice.",
  "quellen": {
   "abdeckung": "origin/w473-abdeckung-100",
-  "abdeckungErzeugt": "2026-10-08T02:08:30.557Z",
+  "abdeckungErzeugt": "2026-10-08T10:55:48.148Z",
   "p5Erzeugt": "2026-09-30",
-  "gateSweepErzeugt": "2026-10-08T01:22:18.586Z",
+  "gateSweepErzeugt": "2026-10-08T03:42:42.402Z",
   "ersteKlausel": 195
  },
  "summe": {
@@ -17,35 +17,39 @@
    "ohneSpur": 0
   },
   "schirmP5": {
-   "gesamt": 51,
+   "gesamt": 52,
    "ohneSpur": 0
   },
   "funktion": {
-   "gesamt": 688,
+   "gesamt": 765,
    "ohneSpur": 0
   },
   "komponente": {
-   "gesamt": 183,
+   "gesamt": 184,
    "ohneSpur": 82
   },
   "klausel": {
-   "gesamt": 295,
-   "ohneSpur": 225
+   "gesamt": 331,
+   "ohneSpur": 239
   },
   "funktionErgebnis": {
-   "funktionen": 688,
+   "funktionen": 765,
    "ausDokument": 469,
-   "ausZweiterQuelle": 219,
-   "schirmeNachAbbildung": 51,
-   "pass": 523,
-   "fail": 135,
-   "nichtGespielt": 30,
-   "gesten": 1454,
+   "ausZweiterQuelle": 296,
+   "schirmeNachAbbildung": 52,
+   "pass": 674,
+   "fail": 42,
+   "nichtGespielt": 0,
+   "ausgelassen": 11,
+   "brauchtStaging": 38,
+   "gesten": 1583,
    "seiten": 191,
-   "durchAnker": 658,
+   "durchAnker": 765,
    "durchWort": 0,
-   "quote": 76,
-   "beruehrt": 95.6
+   "quote": 88.1,
+   "beruehrt": 93.6,
+   "spielbar": 716,
+   "quoteSpielbar": 94.1
   },
   "portes": 661,
   "portesParModule": {
@@ -2050,6 +2054,32 @@
    "spur": true
   },
   {
+   "art": "schirm-p5",
+   "id": "telefon-hochformat-474",
+   "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502)",
+   "profile": [
+    "mitarbeiter",
+    "master",
+    "chefin",
+    "teamleiter",
+    "einsatzleiter",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "statistiker",
+    "projektmanager",
+    "lohn",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "material",
+    "lnb",
+    "qm"
+   ],
+   "klausel": "474 (dans la suite de 403, 405, 442, 443, 444, 447, 453, 457, 469)",
+   "rezepte": 77,
+   "spur": true
+  },
+  {
    "art": "funktion",
    "id": "BE|mitarbeiter|mitarbeiter-schicht-bestaetigen",
    "titel": "Plan › Schicht bestätigen / unsicher / ablehnen",
@@ -2461,22 +2491,22 @@
   },
   {
    "art": "funktion",
-   "id": "BE|mitarbeiter|mitarbeiter-erstlogin",
+   "id": "BE|mitarbeiter|mitarbeiter-erstlogin · H2|mitarbeiter|mitarbeiter-erstlogin",
    "titel": "FirstLogin — premier démarrage (assistant de bienvenue)",
    "profile": [
     "mitarbeiter"
    ],
-   "ergebnis": "FAIL",
+   "ergebnis": "PASS",
    "spur": true
   },
   {
    "art": "funktion",
-   "id": "BE|mitarbeiter|mitarbeiter-sans-fiche",
+   "id": "BE|mitarbeiter|mitarbeiter-sans-fiche · H2|mitarbeiter|mitarbeiter-sans-fiche",
    "titel": "Compte sans fiche — « Kein Mitarbeiter-Datensatz »",
    "profile": [
     "mitarbeiter"
    ],
-   "ergebnis": "FAIL",
+   "ergebnis": "PASS",
    "spur": true
   },
   {
@@ -2511,12 +2541,12 @@
   },
   {
    "art": "funktion",
-   "id": "BE|einsatzleiter|einsatzleiter-cockpit-ist-zeiten",
+   "id": "BE|einsatzleiter|einsatzleiter-cockpit-ist-zeiten · H2|einsatzleiter|einsatzleiter-cockpit-ist-zeiten",
    "titel": "Cockpit — bestätigen/ablehnen des Ist-Zeiten hors tolérance",
    "profile": [
     "einsatzleiter"
    ],
-   "ergebnis": "FAIL",
+   "ergebnis": "PASS",
    "spur": true
   },
   {
@@ -3251,12 +3281,12 @@
   },
   {
    "art": "funktion",
-   "id": "BE|gf|chefin-kosten-zuordnung",
+   "id": "BE|gf|chefin-kosten-zuordnung · H2|gf|chefin-kosten-zuordnung",
    "titel": "Kosten-Zuordnung / Kostenmodell — lire et corriger la répartition",
    "profile": [
     "gf"
    ],
-   "ergebnis": "FAIL",
+   "ergebnis": "PASS",
    "spur": true
   },
   {
@@ -3451,12 +3481,12 @@
   },
   {
    "art": "funktion",
-   "id": "BE|teamleiter|teamleiter-praesenz-kontrolle",
+   "id": "BE|teamleiter|teamleiter-praesenz-kontrolle · H2|teamleiter|teamleiter-praesenz-kontrolle",
    "titel": "Durchführung › Präsenz-Kontrolle (l'appel du chantier)",
    "profile": [
     "teamleiter"
    ],
-   "ergebnis": "FAIL",
+   "ergebnis": "PASS",
    "spur": true
   },
   {
@@ -3921,12 +3951,12 @@
   },
   {
    "art": "funktion",
-   "id": "BE|lohn|lohn-abzuege-kraftstoff-decide",
+   "id": "BE|lohn|lohn-abzuege-kraftstoff-decide · H2|lohn|lohn-abzuege-kraftstoff-decide",
    "titel": "Abzüge › décider une retenue carburant (bestätigen/ablehnen)",
    "profile": [
     "lohn"
    ],
-   "ergebnis": "FAIL",
+   "ergebnis": "PASS",
    "spur": true
   },
   {
@@ -3941,12 +3971,12 @@
   },
   {
    "art": "funktion",
-   "id": "BE|lohn|lohn-abschluss-schliessen",
+   "id": "BE|lohn|lohn-abschluss-schliessen · H2|lohn|lohn-abschluss-schliessen",
    "titel": "Monatsabschluss › fermer le mois (photo)",
    "profile": [
     "lohn"
    ],
-   "ergebnis": "FAIL",
+   "ergebnis": "braucht Staging (500)",
    "spur": true
   },
   {
@@ -4001,12 +4031,12 @@
   },
   {
    "art": "funktion",
-   "id": "BE|verwaltung|verwaltung-sperrregel",
+   "id": "BE|verwaltung|verwaltung-sperrregel · H2|verwaltung|verwaltung-sperrregel",
    "titel": "Stammdaten › « Sperrregel für die Planung ändern? » — le régime documentaire",
    "profile": [
     "verwaltung"
    ],
-   "ergebnis": "FAIL",
+   "ergebnis": "PASS",
    "spur": true
   },
   {
@@ -4721,7 +4751,7 @@
   },
   {
    "art": "funktion",
-   "id": "BE|material|material-mitarbeiter-entfernt",
+   "id": "BE|material|material-mitarbeiter-entfernt · H2|material|material-mitarbeiter-entfernt",
    "titel": "Cascade — un Mitarbeiter est retiré du Datencenter alors qu'il porte du matériel",
    "profile": [
     "material"
@@ -5121,22 +5151,22 @@
   },
   {
    "art": "funktion",
-   "id": "BE|kraftstoff|kraftstoff-tankbeleg-pruefen",
+   "id": "BE|kraftstoff|kraftstoff-tankbeleg-pruefen · H2|kraftstoff|kraftstoff-tankbeleg-pruefen",
    "titel": "Leitstand › Belege & Konten › Prüfung (Eingabe behalten / OCR übernehmen / Korrigieren)",
    "profile": [
     "kraftstoff"
    ],
-   "ergebnis": "FAIL",
+   "ergebnis": "PASS",
    "spur": true
   },
   {
    "art": "funktion",
-   "id": "BE|kraftstoff|kraftstoff-pruefung-wieder-oeffnen",
+   "id": "BE|kraftstoff|kraftstoff-pruefung-wieder-oeffnen · H2|kraftstoff|kraftstoff-pruefung-wieder-oeffnen",
    "titel": "Leitstand › Belege › ↩ Prüfung wieder öffnen",
    "profile": [
     "kraftstoff"
    ],
-   "ergebnis": "FAIL",
+   "ergebnis": "PASS",
    "spur": true
   },
   {
@@ -5176,7 +5206,7 @@
    "profile": [
     "kraftstoff"
    ],
-   "ergebnis": "FAIL",
+   "ergebnis": "braucht Staging (500)",
    "spur": true
   },
   {
@@ -5191,12 +5221,12 @@
   },
   {
    "art": "funktion",
-   "id": "BE|kraftstoff|kraftstoff-lohnabzug-vorschlagen",
+   "id": "BE|kraftstoff|kraftstoff-lohnabzug-vorschlagen · H2|kraftstoff|kraftstoff-lohnabzug-vorschlagen",
    "titel": "Leitstand › Belege › 💶 Vom Lohn abziehen (proposer une retenue sur salaire)",
    "profile": [
     "kraftstoff"
    ],
-   "ergebnis": "FAIL",
+   "ergebnis": "PASS",
    "spur": true
   },
   {
@@ -5216,7 +5246,7 @@
    "profile": [
     "kraftstoff"
    ],
-   "ergebnis": "FAIL",
+   "ergebnis": "braucht Staging (500)",
    "spur": true
   },
   {
@@ -5226,7 +5256,7 @@
    "profile": [
     "kraftstoff"
    ],
-   "ergebnis": "FAIL",
+   "ergebnis": "braucht Staging (500)",
    "spur": true
   },
   {
@@ -5236,7 +5266,7 @@
    "profile": [
     "kraftstoff"
    ],
-   "ergebnis": "FAIL",
+   "ergebnis": "braucht Staging (500)",
    "spur": true
   },
   {
@@ -5246,7 +5276,7 @@
    "profile": [
     "kraftstoff"
    ],
-   "ergebnis": "FAIL",
+   "ergebnis": "braucht Staging (500)",
    "spur": true
   },
   {
@@ -5261,12 +5291,12 @@
   },
   {
    "art": "funktion",
-   "id": "BE|kraftstoff|kraftstoff-zuordnung-auto",
+   "id": "BE|kraftstoff|kraftstoff-zuordnung-auto · H2|kraftstoff|kraftstoff-zuordnung-auto",
    "titel": "Leitstand › Zuordnung › 🔗 Vorschlag übernehmen / Alle automatischen Vorschläge übernehmen",
    "profile": [
     "kraftstoff"
    ],
-   "ergebnis": "FAIL",
+   "ergebnis": "PASS",
    "spur": true
   },
   {
@@ -5791,12 +5821,12 @@
   },
   {
    "art": "funktion",
-   "id": "BE|statistiker|statistiker-alle-zuruecksetzen",
+   "id": "BE|statistiker|statistiker-alle-zuruecksetzen · H2|statistiker|statistiker-alle-zuruecksetzen",
    "titel": "Kosten-Zuordnung › Alle Zuordnungen zurücksetzen",
    "profile": [
     "statistiker"
    ],
-   "ergebnis": "FAIL",
+   "ergebnis": "PASS",
    "spur": true
   },
   {
@@ -6231,12 +6261,12 @@
   },
   {
    "art": "funktion",
-   "id": "BE|lnb|lnb-rechnung-abgleich",
+   "id": "BE|lnb|lnb-rechnung-abgleich · H2|lnb|lnb-rechnung-abgleich",
    "titel": "Rechnung › Bestätigen & RE setzen / Ablehnen / Wiederherstellen",
    "profile": [
     "lnb"
    ],
-   "ergebnis": "FAIL",
+   "ergebnis": "PASS",
    "spur": true
   },
   {
@@ -6251,7 +6281,7 @@
   },
   {
    "art": "funktion",
-   "id": "BE|lnb|lnb-tankbeleg",
+   "id": "BE|lnb|lnb-tankbeleg · H2|lnb|lnb-tankbeleg",
    "titel": "Tankbelege › Zuordnen (manuell / Zeitraum / A-Nr), freigeben / verwerfen, löschen",
    "profile": [
     "lnb"
@@ -6446,7 +6476,7 @@
    "profile": [
     "master"
    ],
-   "ergebnis": "FAIL",
+   "ergebnis": "ausgelassen (497)",
    "spur": true
   },
   {
@@ -6486,7 +6516,7 @@
    "profile": [
     "master"
    ],
-   "ergebnis": "FAIL",
+   "ergebnis": "ausgelassen (497)",
    "spur": true
   },
   {
@@ -6556,7 +6586,7 @@
    "profile": [
     "master"
    ],
-   "ergebnis": "FAIL",
+   "ergebnis": "ausgelassen (497)",
    "spur": true
   },
   {
@@ -6566,17 +6596,17 @@
    "profile": [
     "master"
    ],
-   "ergebnis": "FAIL",
+   "ergebnis": "ausgelassen (497)",
    "spur": true
   },
   {
    "art": "funktion",
-   "id": "BE|master|master-backup-mois-reouvert",
+   "id": "BE|master|master-backup-mois-reouvert · H2|master|master-backup-mois-reouvert",
    "titel": "Diagnose › DATENSICHERUNG › Stand vor Monats-Wiedereröffnung wiederherstellen",
    "profile": [
     "master"
    ],
-   "ergebnis": "FAIL",
+   "ergebnis": "braucht Staging (500)",
    "spur": true
   },
   {
@@ -6616,7 +6646,7 @@
    "profile": [
     "master"
    ],
-   "ergebnis": "FAIL",
+   "ergebnis": "ausgelassen (497)",
    "spur": true
   },
   {
@@ -6626,7 +6656,7 @@
    "profile": [
     "master"
    ],
-   "ergebnis": "FAIL",
+   "ergebnis": "ausgelassen (497)",
    "spur": true
   },
   {
@@ -6636,7 +6666,7 @@
    "profile": [
     "master"
    ],
-   "ergebnis": "FAIL",
+   "ergebnis": "ausgelassen (497)",
    "spur": true
   },
   {
@@ -6646,7 +6676,7 @@
    "profile": [
     "master"
    ],
-   "ergebnis": "FAIL",
+   "ergebnis": "ausgelassen (497)",
    "spur": true
   },
   {
@@ -6656,7 +6686,7 @@
    "profile": [
     "master"
    ],
-   "ergebnis": "FAIL",
+   "ergebnis": "ausgelassen (497)",
    "spur": true
   },
   {
@@ -6666,47 +6696,47 @@
    "profile": [
     "master"
    ],
-   "ergebnis": "FAIL",
+   "ergebnis": "ausgelassen (497)",
    "spur": true
   },
   {
    "art": "funktion",
-   "id": "BE|master|master-schreibrecht-case",
+   "id": "BE|master|master-schreibrecht-case · H2|master|master-schreibrecht-case",
    "titel": "Stammdaten › Schreibrechte › cocher/décocher une case",
    "profile": [
     "master"
    ],
-   "ergebnis": "FAIL",
+   "ergebnis": "PASS",
    "spur": true
   },
   {
    "art": "funktion",
-   "id": "BE|master|master-schreibrecht-standard",
+   "id": "BE|master|master-schreibrecht-standard · H2|master|master-schreibrecht-standard",
    "titel": "Stammdaten › Schreibrechte › Standard (effacer une surcharge)",
    "profile": [
     "master"
    ],
-   "ergebnis": "FAIL",
+   "ergebnis": "PASS",
    "spur": true
   },
   {
    "art": "funktion",
-   "id": "BE|master|master-sperrregel",
+   "id": "BE|master|master-sperrregel · H2|master|master-sperrregel",
    "titel": "Stammdaten › Nachweise › Sperrregel für die Planung",
    "profile": [
     "master"
    ],
-   "ergebnis": "FAIL",
+   "ergebnis": "PASS",
    "spur": true
   },
   {
    "art": "funktion",
-   "id": "BE|master|master-mitarbeiter-crud",
+   "id": "BE|master|master-mitarbeiter-crud · H2|master|master-mitarbeiter-crud",
    "titel": "Stammdaten › Mitarbeiter › ajouter / retirer un Mitarbeiter",
    "profile": [
     "master"
    ],
-   "ergebnis": "FAIL",
+   "ergebnis": "PASS",
    "spur": true
   },
   {
@@ -6716,17 +6746,17 @@
    "profile": [
     "master"
    ],
-   "ergebnis": "FAIL",
+   "ergebnis": "ausgelassen (497)",
    "spur": true
   },
   {
    "art": "funktion",
-   "id": "BE|master|master-mois-reouvrir",
+   "id": "BE|master|master-mois-reouvrir · H2|master|master-mois-reouvrir",
    "titel": "Lohn-Monat › Monat wieder öffnen (réouverture d'un mois clos)",
    "profile": [
     "master"
    ],
-   "ergebnis": "FAIL",
+   "ergebnis": "braucht Staging (500)",
    "spur": true
   },
   {
@@ -6736,7 +6766,7 @@
    "profile": [
     "master"
    ],
-   "ergebnis": "FAIL",
+   "ergebnis": "braucht Staging (500)",
    "spur": true
   },
   {
@@ -6796,7 +6826,7 @@
    "profile": [
     "einsatzleiter"
    ],
-   "ergebnis": "FAIL",
+   "ergebnis": "PASS",
    "spur": true
   },
   {
@@ -6856,7 +6886,7 @@
    "profile": [
     "einsatzleiter"
    ],
-   "ergebnis": "FAIL",
+   "ergebnis": "PASS",
    "spur": true
   },
   {
@@ -6866,7 +6896,7 @@
    "profile": [
     "einsatzleiter"
    ],
-   "ergebnis": "FAIL",
+   "ergebnis": "PASS",
    "spur": true
   },
   {
@@ -6886,7 +6916,7 @@
    "profile": [
     "lohn"
    ],
-   "ergebnis": "FAIL",
+   "ergebnis": "braucht Staging (500)",
    "spur": true
   },
   {
@@ -6896,7 +6926,7 @@
    "profile": [
     "lohn"
    ],
-   "ergebnis": "FAIL",
+   "ergebnis": "braucht Staging (500)",
    "spur": true
   },
   {
@@ -6906,7 +6936,7 @@
    "profile": [
     "lohn"
    ],
-   "ergebnis": "FAIL",
+   "ergebnis": "braucht Staging (500)",
    "spur": true
   },
   {
@@ -6916,7 +6946,7 @@
    "profile": [
     "lohn"
    ],
-   "ergebnis": "FAIL",
+   "ergebnis": "braucht Staging (500)",
    "spur": true
   },
   {
@@ -7046,7 +7076,7 @@
    "profile": [
     "einsatzleiter"
    ],
-   "ergebnis": "FAIL",
+   "ergebnis": "PASS",
    "spur": true
   },
   {
@@ -7056,7 +7086,7 @@
    "profile": [
     "einsatzleiter"
    ],
-   "ergebnis": "FAIL",
+   "ergebnis": "PASS",
    "spur": true
   },
   {
@@ -7066,7 +7096,7 @@
    "profile": [
     "einsatzleiter"
    ],
-   "ergebnis": "FAIL",
+   "ergebnis": "PASS",
    "spur": true
   },
   {
@@ -7076,7 +7106,7 @@
    "profile": [
     "einsatzleiter"
    ],
-   "ergebnis": "FAIL",
+   "ergebnis": "PASS",
    "spur": true
   },
   {
@@ -7086,7 +7116,7 @@
    "profile": [
     "einsatzleiter"
    ],
-   "ergebnis": "FAIL",
+   "ergebnis": "PASS",
    "spur": true
   },
   {
@@ -7096,7 +7126,7 @@
    "profile": [
     "einsatzleiter"
    ],
-   "ergebnis": "FAIL",
+   "ergebnis": "PASS",
    "spur": true
   },
   {
@@ -7106,7 +7136,7 @@
    "profile": [
     "einsatzleiter"
    ],
-   "ergebnis": "FAIL",
+   "ergebnis": "PASS",
    "spur": true
   },
   {
@@ -7136,7 +7166,7 @@
    "profile": [
     "einsatzleiter"
    ],
-   "ergebnis": "FAIL",
+   "ergebnis": "PASS",
    "spur": true
   },
   {
@@ -7146,7 +7176,7 @@
    "profile": [
     "einsatzleiter"
    ],
-   "ergebnis": "FAIL",
+   "ergebnis": "PASS",
    "spur": true
   },
   {
@@ -7156,7 +7186,7 @@
    "profile": [
     "einsatzleiter"
    ],
-   "ergebnis": "FAIL",
+   "ergebnis": "PASS",
    "spur": true
   },
   {
@@ -7186,7 +7216,7 @@
    "profile": [
     "einsatzleiter"
    ],
-   "ergebnis": "FAIL",
+   "ergebnis": "PASS",
    "spur": true
   },
   {
@@ -7196,7 +7226,7 @@
    "profile": [
     "einsatzleiter"
    ],
-   "ergebnis": "FAIL",
+   "ergebnis": "PASS",
    "spur": true
   },
   {
@@ -7206,7 +7236,7 @@
    "profile": [
     "einsatzleiter"
    ],
-   "ergebnis": "FAIL",
+   "ergebnis": "PASS",
    "spur": true
   },
   {
@@ -7232,11 +7262,11 @@
   {
    "art": "funktion",
    "id": "U|dokument-ansicht|dokument-ansicht-r21",
-   "titel": "Dokument-Ansicht › Sur un Leistungsnachweis dont une Pflichtangabe manque, dokument.freigeben est grisé ET so",
+   "titel": "Dokument-Ansicht › Sur un Leistungsnachweis dont une Pflichtangabe manque, dokument.freigeben reste actif (dé",
    "profile": [
     "einsatzleiter"
    ],
-   "ergebnis": "FAIL",
+   "ergebnis": "PASS",
    "spur": true
   },
   {
@@ -7256,7 +7286,7 @@
    "profile": [
     "einsatzleiter"
    ],
-   "ergebnis": "FAIL",
+   "ergebnis": "PASS",
    "spur": true
   },
   {
@@ -7276,7 +7306,7 @@
    "profile": [
     "einsatzleiter"
    ],
-   "ergebnis": "FAIL",
+   "ergebnis": "PASS",
    "spur": true
   },
   {
@@ -7286,7 +7316,7 @@
    "profile": [
     "einsatzleiter"
    ],
-   "ergebnis": "FAIL",
+   "ergebnis": "PASS",
    "spur": true
   },
   {
@@ -7306,7 +7336,7 @@
    "profile": [
     "einsatzleiter"
    ],
-   "ergebnis": "FAIL",
+   "ergebnis": "braucht Staging (500)",
    "spur": true
   },
   {
@@ -7326,7 +7356,7 @@
    "profile": [
     "einsatzleiter"
    ],
-   "ergebnis": "FAIL",
+   "ergebnis": "braucht Staging (500)",
    "spur": true
   },
   {
@@ -7336,7 +7366,7 @@
    "profile": [
     "einsatzleiter"
    ],
-   "ergebnis": "FAIL",
+   "ergebnis": "braucht Staging (500)",
    "spur": true
   },
   {
@@ -7356,7 +7386,7 @@
    "profile": [
     "einsatzleiter"
    ],
-   "ergebnis": "FAIL",
+   "ergebnis": "PASS",
    "spur": true
   },
   {
@@ -7406,7 +7436,7 @@
    "profile": [
     "mitarbeiter"
    ],
-   "ergebnis": "FAIL",
+   "ergebnis": "PASS",
    "spur": true
   },
   {
@@ -7446,7 +7476,7 @@
    "profile": [
     "mitarbeiter"
    ],
-   "ergebnis": "FAIL",
+   "ergebnis": "PASS",
    "spur": true
   },
   {
@@ -7456,7 +7486,7 @@
    "profile": [
     "mitarbeiter"
    ],
-   "ergebnis": "FAIL",
+   "ergebnis": "PASS",
    "spur": true
   },
   {
@@ -7486,7 +7516,7 @@
    "profile": [
     "lnb"
    ],
-   "ergebnis": "FAIL",
+   "ergebnis": "braucht Staging (500)",
    "spur": true
   },
   {
@@ -7526,7 +7556,7 @@
    "profile": [
     "verwaltung"
    ],
-   "ergebnis": "FAIL",
+   "ergebnis": "PASS",
    "spur": true
   },
   {
@@ -7536,7 +7566,7 @@
    "profile": [
     "verwaltung"
    ],
-   "ergebnis": "FAIL",
+   "ergebnis": "PASS",
    "spur": true
   },
   {
@@ -7566,7 +7596,7 @@
    "profile": [
     "verwaltung"
    ],
-   "ergebnis": "FAIL",
+   "ergebnis": "PASS",
    "spur": true
   },
   {
@@ -7656,7 +7686,7 @@
    "profile": [
     "einsatzleiter"
    ],
-   "ergebnis": "FAIL",
+   "ergebnis": "braucht Staging (500)",
    "spur": true
   },
   {
@@ -7666,7 +7696,7 @@
    "profile": [
     "einsatzleiter"
    ],
-   "ergebnis": "FAIL",
+   "ergebnis": "braucht Staging (500)",
    "spur": true
   },
   {
@@ -7696,7 +7726,7 @@
    "profile": [
     "einsatzleiter"
    ],
-   "ergebnis": "FAIL",
+   "ergebnis": "braucht Staging (500)",
    "spur": true
   },
   {
@@ -7706,7 +7736,7 @@
    "profile": [
     "einsatzleiter"
    ],
-   "ergebnis": "FAIL",
+   "ergebnis": "braucht Staging (500)",
    "spur": true
   },
   {
@@ -7831,132 +7861,132 @@
   },
   {
    "art": "funktion",
-   "id": "Kraftstoff — la semaine estimée, ce qui s'en défalque, le hors planning et le seuil › La semaine estimée par Mitarbeiter, et la source de la consommation dite",
+   "id": "U|kraftstoff-verbrauch-woche|kfv-r1",
    "titel": "Kraftstoff — la semaine estimée, ce qui s'en défalque, le hors planning et le seuil › La semaine estimée par Mitarbeiter, et la source de la consommation dite",
    "profile": [
     "kraftstoff"
    ],
-   "ergebnis": "nicht gespielt",
+   "ergebnis": "PASS",
    "spur": true
   },
   {
    "art": "funktion",
-   "id": "Kraftstoff — la semaine estimée, ce qui s'en défalque, le hors planning et le seuil › Un Tankgeld pour une Schicht se défalque, un motif hors planning compte à part",
+   "id": "U|kraftstoff-verbrauch-woche|kfv-r2",
    "titel": "Kraftstoff — la semaine estimée, ce qui s'en défalque, le hors planning et le seuil › Un Tankgeld pour une Schicht se défalque, un motif hors planning compte à part",
    "profile": [
     "kraftstoff"
    ],
-   "ergebnis": "nicht gespielt",
+   "ergebnis": "braucht Staging (500)",
    "spur": true
   },
   {
    "art": "funktion",
-   "id": "Kraftstoff — la semaine estimée, ce qui s'en défalque, le hors planning et le seuil › Au-delà du seuil, l'alerte se lit, rien n'est bloqué",
+   "id": "U|kraftstoff-verbrauch-woche|kfv-r3",
    "titel": "Kraftstoff — la semaine estimée, ce qui s'en défalque, le hors planning et le seuil › Au-delà du seuil, l'alerte se lit, rien n'est bloqué",
    "profile": [
     "kraftstoff"
    ],
-   "ergebnis": "nicht gespielt",
+   "ergebnis": "braucht Staging (500)",
    "spur": true
   },
   {
    "art": "funktion",
-   "id": "Kraftstoff — la ligne de la semaine du Mitarbeiter, sur son profil › Le Mitarbeiter lit sa semaine : estimation, décaissé, reste, hors planning",
+   "id": "U|kraftstoff-meine-woche|kfm-r1",
    "titel": "Kraftstoff — la ligne de la semaine du Mitarbeiter, sur son profil › Le Mitarbeiter lit sa semaine : estimation, décaissé, reste, hors planning",
    "profile": [
     "mitarbeiter"
    ],
-   "ergebnis": "nicht gespielt",
+   "ergebnis": "PASS",
    "spur": true
   },
   {
    "art": "funktion",
-   "id": "Kraftstoff-Anfrage, étape ① — la Schicht du jour proposée, et la liste fermée des motifs › La Schicht du jour est proposée, le Mitarbeiter confirme",
+   "id": "U|kraftstoff-anfrage-motiv|kfa-r1",
    "titel": "Kraftstoff-Anfrage, étape ① — la Schicht du jour proposée, et la liste fermée des motifs › La Schicht du jour est proposée, le Mitarbeiter confirme",
    "profile": [
     "mitarbeiter"
    ],
-   "ergebnis": "nicht gespielt",
+   "ergebnis": "PASS",
    "spur": true
   },
   {
    "art": "funktion",
-   "id": "Kraftstoff-Anfrage, étape ① — la Schicht du jour proposée, et la liste fermée des motifs › « Sonstiges » exige un mot, les autres motifs non",
+   "id": "U|kraftstoff-anfrage-motiv|kfa-r2",
    "titel": "Kraftstoff-Anfrage, étape ① — la Schicht du jour proposée, et la liste fermée des motifs › « Sonstiges » exige un mot, les autres motifs non",
    "profile": [
     "mitarbeiter"
    ],
-   "ergebnis": "nicht gespielt",
+   "ergebnis": "PASS",
    "spur": true
   },
   {
    "art": "funktion",
-   "id": "La loupe étendue — écrans du profil, chose trouvée ouverte, passage à Josan › Les écrans du profil se trouvent par leur nom ou leur groupe",
+   "id": "U|nav-lupe|lupe-r1",
    "titel": "La loupe étendue — écrans du profil, chose trouvée ouverte, passage à Josan › Les écrans du profil se trouvent par leur nom ou leur groupe",
    "profile": [
     "einsatzleiter"
    ],
-   "ergebnis": "nicht gespielt",
+   "ergebnis": "PASS",
    "spur": true
   },
   {
    "art": "funktion",
-   "id": "La loupe étendue — écrans du profil, chose trouvée ouverte, passage à Josan › Une personne s'ouvre sur sa Personalakte, et l'adresse ne porte pas son nom",
+   "id": "U|nav-lupe|lupe-r2",
    "titel": "La loupe étendue — écrans du profil, chose trouvée ouverte, passage à Josan › Une personne s'ouvre sur sa Personalakte, et l'adresse ne porte pas son nom",
    "profile": [
     "einsatzleiter"
    ],
-   "ergebnis": "nicht gespielt",
+   "ergebnis": "PASS",
    "spur": true
   },
   {
    "art": "funktion",
-   "id": "La loupe étendue — écrans du profil, chose trouvée ouverte, passage à Josan › Quand rien ne répond, la phrase passe à Josan",
+   "id": "U|nav-lupe|lupe-r3",
    "titel": "La loupe étendue — écrans du profil, chose trouvée ouverte, passage à Josan › Quand rien ne répond, la phrase passe à Josan",
    "profile": [
     "einsatzleiter"
    ],
-   "ergebnis": "nicht gespielt",
+   "ergebnis": "PASS",
    "spur": true
   },
   {
    "art": "funktion",
-   "id": "Le groupe « Favoriten » — au-dessus des quinze groupes du menu, une copie › L'étoile retient l'endroit, chose comprise, au-dessus des quinze groupes",
+   "id": "U|nav-favoriten|fav-r1",
    "titel": "Le groupe « Favoriten » — au-dessus des quinze groupes du menu, une copie › L'étoile retient l'endroit, chose comprise, au-dessus des quinze groupes",
    "profile": [
     "einsatzleiter"
    ],
-   "ergebnis": "nicht gespielt",
+   "ergebnis": "PASS",
    "spur": true
   },
   {
    "art": "funktion",
-   "id": "Le groupe « Favoriten » — au-dessus des quinze groupes du menu, une copie › Un favori rouvre l'endroit, et un huitième ne s'ajoute pas",
+   "id": "U|nav-favoriten|fav-r2",
    "titel": "Le groupe « Favoriten » — au-dessus des quinze groupes du menu, une copie › Un favori rouvre l'endroit, et un huitième ne s'ajoute pas",
    "profile": [
     "einsatzleiter"
    ],
-   "ergebnis": "nicht gespielt",
+   "ergebnis": "PASS",
    "spur": true
   },
   {
    "art": "funktion",
-   "id": "La feuille des raccourcis — ouverte par « ? » › « ? » ouvre la feuille, qui ne montre que les écrans du profil",
+   "id": "U|nav-tasten|tasten-r1",
    "titel": "La feuille des raccourcis — ouverte par « ? » › « ? » ouvre la feuille, qui ne montre que les écrans du profil",
    "profile": [
     "einsatzleiter"
    ],
-   "ergebnis": "nicht gespielt",
+   "ergebnis": "PASS",
    "spur": true
   },
   {
    "art": "funktion",
-   "id": "La feuille des raccourcis — ouverte par « ? » › « G puis W » ouvre le Wochenplan ; dans un champ, rien ne part",
+   "id": "U|nav-tasten|tasten-r2",
    "titel": "La feuille des raccourcis — ouverte par « ? » › « G puis W » ouvre le Wochenplan ; dans un champ, rien ne part",
    "profile": [
     "einsatzleiter"
    ],
-   "ergebnis": "nicht gespielt",
+   "ergebnis": "PASS",
    "spur": true
   },
   {
@@ -7996,7 +8026,7 @@
    "profile": [
     "mitarbeiter"
    ],
-   "ergebnis": "FAIL",
+   "ergebnis": "braucht Staging (500)",
    "spur": true
   },
   {
@@ -8076,7 +8106,7 @@
    "profile": [
     "unterkunft"
    ],
-   "ergebnis": "FAIL",
+   "ergebnis": "PASS",
    "spur": true
   },
   {
@@ -8086,7 +8116,7 @@
    "profile": [
     "unterkunft"
    ],
-   "ergebnis": "FAIL",
+   "ergebnis": "PASS",
    "spur": true
   },
   {
@@ -8226,7 +8256,7 @@
    "profile": [
     "lnb"
    ],
-   "ergebnis": "FAIL",
+   "ergebnis": "PASS",
    "spur": true
   },
   {
@@ -8326,7 +8356,7 @@
    "profile": [
     "lnb"
    ],
-   "ergebnis": "FAIL",
+   "ergebnis": "braucht Staging (500)",
    "spur": true
   },
   {
@@ -8351,82 +8381,82 @@
   },
   {
    "art": "funktion",
-   "id": "Datencenter : les trois regards et la recherche avec les mots de la maison et le texte des pièces › Les trois regards s'ouvrent, et le chemin les porte",
+   "id": "U|datencenter-blicke-suche|dcb-r1",
    "titel": "Datencenter : les trois regards et la recherche avec les mots de la maison et le texte des pièces › Les trois regards s'ouvrent, et le chemin les porte",
    "profile": [
     "master"
    ],
-   "ergebnis": "nicht gespielt",
+   "ergebnis": "PASS",
    "spur": true
   },
   {
    "art": "funktion",
-   "id": "Datencenter : les trois regards et la recherche avec les mots de la maison et le texte des pièces › La recherche comprend les mots de la maison et dit ce qu'elle n'a pas lu",
+   "id": "U|datencenter-blicke-suche|dcb-r2",
    "titel": "Datencenter : les trois regards et la recherche avec les mots de la maison et le texte des pièces › La recherche comprend les mots de la maison et dit ce qu'elle n'a pas lu",
    "profile": [
     "master"
    ],
-   "ergebnis": "nicht gespielt",
+   "ergebnis": "PASS",
    "spur": true
   },
   {
    "art": "funktion",
-   "id": "Datencenter : « Zu klären », la file des Zeiger à confirmer, les exigences ouvertes, les pièces sans Zeiger › Confirmer une proposition la retire de la file et la compte comme preuve",
+   "id": "U|datencenter-zu-klaeren|dcz-r1",
    "titel": "Datencenter : « Zu klären », la file des Zeiger à confirmer, les exigences ouvertes, les pièces sans Zeiger › Confirmer une proposition la retire de la file et la compte comme preuve",
    "profile": [
     "master"
    ],
-   "ergebnis": "nicht gespielt",
+   "ergebnis": "FAIL",
    "spur": true
   },
   {
    "art": "funktion",
-   "id": "Datencenter : « Zu klären », la file des Zeiger à confirmer, les exigences ouvertes, les pièces sans Zeiger › Écarter exige un motif, et un profil hors du domaine est refusé avec le sien",
+   "id": "U|datencenter-zu-klaeren|dcz-r2",
    "titel": "Datencenter : « Zu klären », la file des Zeiger à confirmer, les exigences ouvertes, les pièces sans Zeiger › Écarter exige un motif, et un profil hors du domaine est refusé avec le sien",
    "profile": [
     "master"
    ],
-   "ergebnis": "nicht gespielt",
+   "ergebnis": "FAIL",
    "spur": true
   },
   {
    "art": "funktion",
-   "id": "Datencenter : « Zu klären », la file des Zeiger à confirmer, les exigences ouvertes, les pièces sans Zeiger › Une source absente se dit absente",
+   "id": "U|datencenter-zu-klaeren|dcz-r3",
    "titel": "Datencenter : « Zu klären », la file des Zeiger à confirmer, les exigences ouvertes, les pièces sans Zeiger › Une source absente se dit absente",
    "profile": [
     "master"
    ],
-   "ergebnis": "nicht gespielt",
+   "ergebnis": "PASS",
    "spur": true
   },
   {
    "art": "funktion",
-   "id": "Datencenter : les dossiers par objet, avec la couverture des personnes et la rubrique « Vom System erzeugt » › Un dossier par objet, la couverture d'une personne dite ou « nicht gemessen »",
+   "id": "U|datencenter-dossiers|dcd-r1",
    "titel": "Datencenter : les dossiers par objet, avec la couverture des personnes et la rubrique « Vom System erzeugt » › Un dossier par objet, la couverture d'une personne dite ou « nicht gemessen »",
    "profile": [
     "master"
    ],
-   "ergebnis": "nicht gespielt",
+   "ergebnis": "PASS",
    "spur": true
   },
   {
    "art": "funktion",
-   "id": "Datencenter : les dossiers par objet, avec la couverture des personnes et la rubrique « Vom System erzeugt » › Clause 451 : les pièces du système sont à part et restent lisibles",
+   "id": "U|datencenter-dossiers|dcd-r2",
    "titel": "Datencenter : les dossiers par objet, avec la couverture des personnes et la rubrique « Vom System erzeugt » › Clause 451 : les pièces du système sont à part et restent lisibles",
    "profile": [
     "master"
    ],
-   "ergebnis": "nicht gespielt",
+   "ergebnis": "braucht Staging (500)",
    "spur": true
   },
   {
    "art": "funktion",
-   "id": "Datencenter : la fiche d'une pièce, origine, versions, « qui s'en sert », liens clos, exigences couvertes › La fiche s'ouvre même sans fichier, et son adresse se copie",
+   "id": "U|datencenter-fiche|dcf-r1",
    "titel": "Datencenter : la fiche d'une pièce, origine, versions, « qui s'en sert », liens clos, exigences couvertes › La fiche s'ouvre même sans fichier, et son adresse se copie",
    "profile": [
     "master"
    ],
-   "ergebnis": "nicht gespielt",
+   "ergebnis": "PASS",
    "spur": true
   },
   {
@@ -8496,7 +8526,7 @@
    "profile": [
     "mitarbeiter"
    ],
-   "ergebnis": "FAIL",
+   "ergebnis": "braucht Staging (500)",
    "spur": true
   },
   {
@@ -8506,7 +8536,7 @@
    "profile": [
     "mitarbeiter"
    ],
-   "ergebnis": "FAIL",
+   "ergebnis": "braucht Staging (500)",
    "spur": true
   },
   {
@@ -8516,7 +8546,7 @@
    "profile": [
     "mitarbeiter"
    ],
-   "ergebnis": "FAIL",
+   "ergebnis": "braucht Staging (500)",
    "spur": true
   },
   {
@@ -8526,7 +8556,7 @@
    "profile": [
     "mitarbeiter"
    ],
-   "ergebnis": "FAIL",
+   "ergebnis": "braucht Staging (500)",
    "spur": true
   },
   {
@@ -8536,7 +8566,7 @@
    "profile": [
     "mitarbeiter"
    ],
-   "ergebnis": "FAIL",
+   "ergebnis": "braucht Staging (500)",
    "spur": true
   },
   {
@@ -8546,7 +8576,7 @@
    "profile": [
     "mitarbeiter"
    ],
-   "ergebnis": "FAIL",
+   "ergebnis": "braucht Staging (500)",
    "spur": true
   },
   {
@@ -8556,7 +8586,7 @@
    "profile": [
     "mitarbeiter"
    ],
-   "ergebnis": "FAIL",
+   "ergebnis": "braucht Staging (500)",
    "spur": true
   },
   {
@@ -8566,7 +8596,7 @@
    "profile": [
     "mitarbeiter"
    ],
-   "ergebnis": "FAIL",
+   "ergebnis": "braucht Staging (500)",
    "spur": true
   },
   {
@@ -8576,7 +8606,7 @@
    "profile": [
     "mitarbeiter"
    ],
-   "ergebnis": "FAIL",
+   "ergebnis": "braucht Staging (500)",
    "spur": true
   },
   {
@@ -8586,7 +8616,7 @@
    "profile": [
     "verwaltung"
    ],
-   "ergebnis": "FAIL",
+   "ergebnis": "PASS",
    "spur": true
   },
   {
@@ -8646,7 +8676,7 @@
    "profile": [
     "lnb"
    ],
-   "ergebnis": "FAIL",
+   "ergebnis": "braucht Staging (500)",
    "spur": true
   },
   {
@@ -8666,7 +8696,7 @@
    "profile": [
     "lnb"
    ],
-   "ergebnis": "FAIL",
+   "ergebnis": "braucht Staging (500)",
    "spur": true
   },
   {
@@ -8686,7 +8716,7 @@
    "profile": [
     "lnb"
    ],
-   "ergebnis": "FAIL",
+   "ergebnis": "braucht Staging (500)",
    "spur": true
   },
   {
@@ -8696,7 +8726,7 @@
    "profile": [
     "master"
    ],
-   "ergebnis": "FAIL",
+   "ergebnis": "PASS",
    "spur": true
   },
   {
@@ -8726,7 +8756,7 @@
    "profile": [
     "qm"
    ],
-   "ergebnis": "FAIL",
+   "ergebnis": "PASS",
    "spur": true
   },
   {
@@ -8756,7 +8786,7 @@
    "profile": [
     "qm"
    ],
-   "ergebnis": "FAIL",
+   "ergebnis": "PASS",
    "spur": true
   },
   {
@@ -8781,22 +8811,22 @@
   },
   {
    "art": "funktion",
-   "id": "Audit-Mappe — préparer un audit de la DB, de la chaîne des preuves au paquet › Un monde non lu n'est pas une Mappe vide",
+   "id": "U|audit-mappe|amp-r1",
    "titel": "Audit-Mappe — préparer un audit de la DB, de la chaîne des preuves au paquet › Un monde non lu n'est pas une Mappe vide",
    "profile": [
     "qm"
    ],
-   "ergebnis": "nicht gespielt",
+   "ergebnis": "PASS",
    "spur": true
   },
   {
    "art": "funktion",
-   "id": "Audit-Mappe — préparer un audit de la DB, de la chaîne des preuves au paquet › La Mappe choisie montre sa version et sa chaîne",
+   "id": "U|audit-mappe|amp-r2",
    "titel": "Audit-Mappe — préparer un audit de la DB, de la chaîne des preuves au paquet › La Mappe choisie montre sa version et sa chaîne",
    "profile": [
     "qm"
    ],
-   "ergebnis": "nicht gespielt",
+   "ergebnis": "PASS",
    "spur": true
   },
   {
@@ -8861,72 +8891,842 @@
   },
   {
    "art": "funktion",
-   "id": "Was hat Josan verhindert ? — la semaine choisie et sa photo de la file › La première ouverture de la semaine pose la photo, une seule",
+   "id": "U|bilanz|bilanz-r1",
    "titel": "Was hat Josan verhindert ? — la semaine choisie et sa photo de la file › La première ouverture de la semaine pose la photo, une seule",
    "profile": [
     "master"
    ],
-   "ergebnis": "nicht gespielt",
+   "ergebnis": "PASS",
    "spur": true
   },
   {
    "art": "funktion",
-   "id": "Was hat Josan verhindert ? — la semaine choisie et sa photo de la file › Sans photo, aucun bilan inventé",
+   "id": "U|bilanz|bilanz-r2",
    "titel": "Was hat Josan verhindert ? — la semaine choisie et sa photo de la file › Sans photo, aucun bilan inventé",
    "profile": [
     "master"
    ],
-   "ergebnis": "nicht gespielt",
+   "ergebnis": "PASS",
    "spur": true
   },
   {
    "art": "funktion",
-   "id": "Was hat Josan verhindert ? — les cinq listes de la boucle fermée › Cinq listes, chacune lue ou dite non lue",
+   "id": "U|bilanz-listen|bilanz-listen-r1",
    "titel": "Was hat Josan verhindert ? — les cinq listes de la boucle fermée › Cinq listes, chacune lue ou dite non lue",
    "profile": [
     "master"
    ],
-   "ergebnis": "nicht gespielt",
+   "ergebnis": "PASS",
    "spur": true
   },
   {
    "art": "funktion",
-   "id": "Le tiroir de Josan — le contexte de l'écran, ce que Josan y voit, la question sur place › La pastille compte CET écran, le tiroir s'ouvre sur lui",
+   "id": "U|josan-tiroir|tiroir-r1",
    "titel": "Le tiroir de Josan — le contexte de l'écran, ce que Josan y voit, la question sur place › La pastille compte CET écran, le tiroir s'ouvre sur lui",
    "profile": [
     "master"
    ],
-   "ergebnis": "nicht gespielt",
+   "ergebnis": "PASS",
    "spur": true
   },
   {
    "art": "funktion",
-   "id": "Le tiroir de Josan — le contexte de l'écran, ce que Josan y voit, la question sur place › Échap ferme, et l'écran n'a pas bougé",
+   "id": "U|josan-tiroir|tiroir-r2",
    "titel": "Le tiroir de Josan — le contexte de l'écran, ce que Josan y voit, la question sur place › Échap ferme, et l'écran n'a pas bougé",
    "profile": [
     "master"
    ],
-   "ergebnis": "nicht gespielt",
+   "ergebnis": "PASS",
    "spur": true
   },
   {
    "art": "funktion",
-   "id": "L'onglet « Heute » de l'assistant — le matin, le soir, les ordres permanents › Un ordre permanent dû se prépare et attend son oui",
+   "id": "U|assistent-heute|heute-r1",
    "titel": "L'onglet « Heute » de l'assistant — le matin, le soir, les ordres permanents › Un ordre permanent dû se prépare et attend son oui",
    "profile": [
     "master"
    ],
-   "ergebnis": "nicht gespielt",
+   "ergebnis": "PASS",
    "spur": true
   },
   {
    "art": "funktion",
-   "id": "Un ordre appelé depuis l'écran de l'assistant, et son retour en arrière › Plane, puis rückgängig : la cellule redevient libre et la personne est prévenue",
+   "id": "U|assistent-befehl|befehl-r1",
    "titel": "Un ordre appelé depuis l'écran de l'assistant, et son retour en arrière › Plane, puis rückgängig : la cellule redevient libre et la personne est prévenue",
    "profile": [
     "master"
    ],
-   "ergebnis": "nicht gespielt",
+   "ergebnis": "FAIL",
+   "spur": true
+  },
+  {
+   "art": "funktion",
+   "id": "U|telefon-hochformat-474|hoch474-wochenplan-reihe",
+   "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Au téléphone, la Dispo vient d'abord, repliée, la grille après (502)",
+   "profile": [
+    "mitarbeiter"
+   ],
+   "ergebnis": "FAIL",
+   "spur": true
+  },
+  {
+   "art": "funktion",
+   "id": "U|telefon-hochformat-474|hoch474-wochenplan-woche",
+   "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › La barre de la semaine tient dans la largeur, ses deux flèches comprises",
+   "profile": [
+    "mitarbeiter"
+   ],
+   "ergebnis": "PASS",
+   "spur": true
+  },
+  {
+   "art": "funktion",
+   "id": "U|telefon-hochformat-474|hoch474-lage",
+   "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Lage tient au téléphone en portrait",
+   "profile": [
+    "mitarbeiter"
+   ],
+   "ergebnis": "PASS",
+   "spur": true
+  },
+  {
+   "art": "funktion",
+   "id": "U|telefon-hochformat-474|hoch474-assistent",
+   "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Josan-Assistent tient au téléphone en portrait",
+   "profile": [
+    "mitarbeiter"
+   ],
+   "ergebnis": "PASS",
+   "spur": true
+  },
+  {
+   "art": "funktion",
+   "id": "U|telefon-hochformat-474|hoch474-entscheidungen",
+   "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Entscheidungen tient au téléphone en portrait",
+   "profile": [
+    "mitarbeiter"
+   ],
+   "ergebnis": "PASS",
+   "spur": true
+  },
+  {
+   "art": "funktion",
+   "id": "U|telefon-hochformat-474|hoch474-gfcockpit",
+   "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Zahlen-Cockpit tient au téléphone en portrait",
+   "profile": [
+    "mitarbeiter"
+   ],
+   "ergebnis": "PASS",
+   "spur": true
+  },
+  {
+   "art": "funktion",
+   "id": "U|telefon-hochformat-474|hoch474-berichte",
+   "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Berichte tient au téléphone en portrait",
+   "profile": [
+    "mitarbeiter"
+   ],
+   "ergebnis": "PASS",
+   "spur": true
+  },
+  {
+   "art": "funktion",
+   "id": "U|telefon-hochformat-474|hoch474-koord",
+   "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Koordination tient au téléphone en portrait",
+   "profile": [
+    "mitarbeiter"
+   ],
+   "ergebnis": "PASS",
+   "spur": true
+  },
+  {
+   "art": "funktion",
+   "id": "U|telefon-hochformat-474|hoch474-todosall",
+   "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Alle Aufgaben tient au téléphone en portrait",
+   "profile": [
+    "mitarbeiter"
+   ],
+   "ergebnis": "PASS",
+   "spur": true
+  },
+  {
+   "art": "funktion",
+   "id": "U|telefon-hochformat-474|hoch474-ziele",
+   "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Ziele tient au téléphone en portrait",
+   "profile": [
+    "mitarbeiter"
+   ],
+   "ergebnis": "PASS",
+   "spur": true
+  },
+  {
+   "art": "funktion",
+   "id": "U|telefon-hochformat-474|hoch474-ueberwachung",
+   "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Überwachung tient au téléphone en portrait",
+   "profile": [
+    "mitarbeiter"
+   ],
+   "ergebnis": "PASS",
+   "spur": true
+  },
+  {
+   "art": "funktion",
+   "id": "U|telefon-hochformat-474|hoch474-cockpit",
+   "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Cockpit tient au téléphone en portrait",
+   "profile": [
+    "mitarbeiter"
+   ],
+   "ergebnis": "PASS",
+   "spur": true
+  },
+  {
+   "art": "funktion",
+   "id": "U|telefon-hochformat-474|hoch474-monat",
+   "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Monat & Statistik tient au téléphone en portrait",
+   "profile": [
+    "mitarbeiter"
+   ],
+   "ergebnis": "PASS",
+   "spur": true
+  },
+  {
+   "art": "funktion",
+   "id": "U|telefon-hochformat-474|hoch474-finanzen",
+   "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Kosten & Erlöse tient au téléphone en portrait",
+   "profile": [
+    "mitarbeiter"
+   ],
+   "ergebnis": "PASS",
+   "spur": true
+  },
+  {
+   "art": "funktion",
+   "id": "U|telefon-hochformat-474|hoch474-rentab",
+   "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Rentabilität je Baustelle tient au téléphone en portrait",
+   "profile": [
+    "mitarbeiter"
+   ],
+   "ergebnis": "PASS",
+   "spur": true
+  },
+  {
+   "art": "funktion",
+   "id": "U|telefon-hochformat-474|hoch474-statzuord",
+   "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Kosten-Zuordnung tient au téléphone en portrait",
+   "profile": [
+    "mitarbeiter"
+   ],
+   "ergebnis": "PASS",
+   "spur": true
+  },
+  {
+   "art": "funktion",
+   "id": "U|telefon-hochformat-474|hoch474-statkosten",
+   "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Kostenmodell tient au téléphone en portrait",
+   "profile": [
+    "mitarbeiter"
+   ],
+   "ergebnis": "PASS",
+   "spur": true
+  },
+  {
+   "art": "funktion",
+   "id": "U|telefon-hochformat-474|hoch474-defizit",
+   "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Wirtschaft tient au téléphone en portrait",
+   "profile": [
+    "mitarbeiter"
+   ],
+   "ergebnis": "PASS",
+   "spur": true
+  },
+  {
+   "art": "funktion",
+   "id": "U|telefon-hochformat-474|hoch474-plan",
+   "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Wochenplan tient au téléphone en portrait",
+   "profile": [
+    "mitarbeiter"
+   ],
+   "ergebnis": "PASS",
+   "spur": true
+  },
+  {
+   "art": "funktion",
+   "id": "U|telefon-hochformat-474|hoch474-quartal",
+   "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Wochen-Übersicht tient au téléphone en portrait",
+   "profile": [
+    "mitarbeiter"
+   ],
+   "ergebnis": "PASS",
+   "spur": true
+  },
+  {
+   "art": "funktion",
+   "id": "U|telefon-hochformat-474|hoch474-bilanz",
+   "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Wochenbilanz tient au téléphone en portrait",
+   "profile": [
+    "mitarbeiter"
+   ],
+   "ergebnis": "PASS",
+   "spur": true
+  },
+  {
+   "art": "funktion",
+   "id": "U|telefon-hochformat-474|hoch474-postfach",
+   "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Baustellen-Postfach tient au téléphone en portrait",
+   "profile": [
+    "mitarbeiter"
+   ],
+   "ergebnis": "PASS",
+   "spur": true
+  },
+  {
+   "art": "funktion",
+   "id": "U|telefon-hochformat-474|hoch474-datencenter",
+   "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Datencenter tient au téléphone en portrait",
+   "profile": [
+    "mitarbeiter"
+   ],
+   "ergebnis": "PASS",
+   "spur": true
+  },
+  {
+   "art": "funktion",
+   "id": "U|telefon-hochformat-474|hoch474-fuel",
+   "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Kraftstoff tient au téléphone en portrait",
+   "profile": [
+    "mitarbeiter"
+   ],
+   "ergebnis": "PASS",
+   "spur": true
+  },
+  {
+   "art": "funktion",
+   "id": "U|telefon-hochformat-474|hoch474-material",
+   "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Material tient au téléphone en portrait",
+   "profile": [
+    "mitarbeiter"
+   ],
+   "ergebnis": "PASS",
+   "spur": true
+  },
+  {
+   "art": "funktion",
+   "id": "U|telefon-hochformat-474|hoch474-matverfolgung",
+   "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Material-QR tient au téléphone en portrait",
+   "profile": [
+    "mitarbeiter"
+   ],
+   "ergebnis": "PASS",
+   "spur": true
+  },
+  {
+   "art": "funktion",
+   "id": "U|telefon-hochformat-474|hoch474-ln",
+   "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Leistungsnachweise tient au téléphone en portrait",
+   "profile": [
+    "mitarbeiter"
+   ],
+   "ergebnis": "PASS",
+   "spur": true
+  },
+  {
+   "art": "funktion",
+   "id": "U|telefon-hochformat-474|hoch474-notation",
+   "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Notation & Stellungnahme tient au téléphone en portrait",
+   "profile": [
+    "mitarbeiter"
+   ],
+   "ergebnis": "PASS",
+   "spur": true
+  },
+  {
+   "art": "funktion",
+   "id": "U|telefon-hochformat-474|hoch474-wa",
+   "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › WhatsApp tient au téléphone en portrait",
+   "profile": [
+    "mitarbeiter"
+   ],
+   "ergebnis": "PASS",
+   "spur": true
+  },
+  {
+   "art": "funktion",
+   "id": "U|telefon-hochformat-474|hoch474-unbest",
+   "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Bestätigungen (Dispo) tient au téléphone en portrait",
+   "profile": [
+    "mitarbeiter"
+   ],
+   "ergebnis": "PASS",
+   "spur": true
+  },
+  {
+   "art": "funktion",
+   "id": "U|telefon-hochformat-474|hoch474-durchfuehrung",
+   "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Durchführung tient au téléphone en portrait",
+   "profile": [
+    "mitarbeiter"
+   ],
+   "ergebnis": "PASS",
+   "spur": true
+  },
+  {
+   "art": "funktion",
+   "id": "U|telefon-hochformat-474|hoch474-msgs",
+   "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Mitteilungen tient au téléphone en portrait",
+   "profile": [
+    "mitarbeiter"
+   ],
+   "ergebnis": "PASS",
+   "spur": true
+  },
+  {
+   "art": "funktion",
+   "id": "U|telefon-hochformat-474|hoch474-antr",
+   "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Anträge tient au téléphone en portrait",
+   "profile": [
+    "mitarbeiter"
+   ],
+   "ergebnis": "PASS",
+   "spur": true
+  },
+  {
+   "art": "funktion",
+   "id": "U|telefon-hochformat-474|hoch474-abwesenheiten",
+   "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Abwesenheiten tient au téléphone en portrait",
+   "profile": [
+    "mitarbeiter"
+   ],
+   "ergebnis": "PASS",
+   "spur": true
+  },
+  {
+   "art": "funktion",
+   "id": "U|telefon-hochformat-474|hoch474-todos",
+   "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Meine Aufgaben tient au téléphone en portrait",
+   "profile": [
+    "mitarbeiter"
+   ],
+   "ergebnis": "PASS",
+   "spur": true
+  },
+  {
+   "art": "funktion",
+   "id": "U|telefon-hochformat-474|hoch474-unterkunft",
+   "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Unterkunft tient au téléphone en portrait",
+   "profile": [
+    "mitarbeiter"
+   ],
+   "ergebnis": "PASS",
+   "spur": true
+  },
+  {
+   "art": "funktion",
+   "id": "U|telefon-hochformat-474|hoch474-fahrgemeinschaft",
+   "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Fahrgemeinschaft tient au téléphone en portrait",
+   "profile": [
+    "mitarbeiter"
+   ],
+   "ergebnis": "PASS",
+   "spur": true
+  },
+  {
+   "art": "funktion",
+   "id": "U|telefon-hochformat-474|hoch474-fzliste",
+   "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Fahrzeugliste tient au téléphone en portrait",
+   "profile": [
+    "mitarbeiter"
+   ],
+   "ergebnis": "PASS",
+   "spur": true
+  },
+  {
+   "art": "funktion",
+   "id": "U|telefon-hochformat-474|hoch474-fzzuord",
+   "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Auto und Mitarbeiter tient au téléphone en portrait",
+   "profile": [
+    "mitarbeiter"
+   ],
+   "ergebnis": "PASS",
+   "spur": true
+  },
+  {
+   "art": "funktion",
+   "id": "U|telefon-hochformat-474|hoch474-fzprotokoll",
+   "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Übergabe-Protokolle tient au téléphone en portrait",
+   "profile": [
+    "mitarbeiter"
+   ],
+   "ergebnis": "PASS",
+   "spur": true
+  },
+  {
+   "art": "funktion",
+   "id": "U|telefon-hochformat-474|hoch474-fzpostfach",
+   "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Fahrzeugpostfach tient au téléphone en portrait",
+   "profile": [
+    "mitarbeiter"
+   ],
+   "ergebnis": "PASS",
+   "spur": true
+  },
+  {
+   "art": "funktion",
+   "id": "U|telefon-hochformat-474|hoch474-fzfuehrerschein",
+   "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Führerscheine tient au téléphone en portrait",
+   "profile": [
+    "mitarbeiter"
+   ],
+   "ergebnis": "PASS",
+   "spur": true
+  },
+  {
+   "art": "funktion",
+   "id": "U|telefon-hochformat-474|hoch474-fzadac",
+   "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › ADAC tient au téléphone en portrait",
+   "profile": [
+    "mitarbeiter"
+   ],
+   "ergebnis": "PASS",
+   "spur": true
+  },
+  {
+   "art": "funktion",
+   "id": "U|telefon-hochformat-474|hoch474-fzwartung",
+   "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › TÜV & Wartung tient au téléphone en portrait",
+   "profile": [
+    "mitarbeiter"
+   ],
+   "ergebnis": "PASS",
+   "spur": true
+  },
+  {
+   "art": "funktion",
+   "id": "U|telefon-hochformat-474|hoch474-fzereignis",
+   "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Ereignisse tient au téléphone en portrait",
+   "profile": [
+    "mitarbeiter"
+   ],
+   "ergebnis": "PASS",
+   "spur": true
+  },
+  {
+   "art": "funktion",
+   "id": "U|telefon-hochformat-474|hoch474-fzfahrten",
+   "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Fahrten je Fahrzeug tient au téléphone en portrait",
+   "profile": [
+    "mitarbeiter"
+   ],
+   "ergebnis": "PASS",
+   "spur": true
+  },
+  {
+   "art": "funktion",
+   "id": "U|telefon-hochformat-474|hoch474-fzversicherung",
+   "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Versicherung tient au téléphone en portrait",
+   "profile": [
+    "mitarbeiter"
+   ],
+   "ergebnis": "PASS",
+   "spur": true
+  },
+  {
+   "art": "funktion",
+   "id": "U|telefon-hochformat-474|hoch474-fzkosten",
+   "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Kfz-Kosten tient au téléphone en portrait",
+   "profile": [
+    "mitarbeiter"
+   ],
+   "ergebnis": "PASS",
+   "spur": true
+  },
+  {
+   "art": "funktion",
+   "id": "U|telefon-hochformat-474|hoch474-dokumente",
+   "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Dokumente & Scheine tient au téléphone en portrait",
+   "profile": [
+    "mitarbeiter"
+   ],
+   "ergebnis": "PASS",
+   "spur": true
+  },
+  {
+   "art": "funktion",
+   "id": "U|telefon-hochformat-474|hoch474-schulungen",
+   "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Schulungen tient au téléphone en portrait",
+   "profile": [
+    "mitarbeiter"
+   ],
+   "ergebnis": "PASS",
+   "spur": true
+  },
+  {
+   "art": "funktion",
+   "id": "U|telefon-hochformat-474|hoch474-urlaubverw",
+   "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Urlaub tient au téléphone en portrait",
+   "profile": [
+    "mitarbeiter"
+   ],
+   "ergebnis": "PASS",
+   "spur": true
+  },
+  {
+   "art": "funktion",
+   "id": "U|telefon-hochformat-474|hoch474-bestaetigungen",
+   "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Bestätigungen tient au téléphone en portrait",
+   "profile": [
+    "mitarbeiter"
+   ],
+   "ergebnis": "PASS",
+   "spur": true
+  },
+  {
+   "art": "funktion",
+   "id": "U|telefon-hochformat-474|hoch474-kosten",
+   "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Kosten tient au téléphone en portrait",
+   "profile": [
+    "mitarbeiter"
+   ],
+   "ergebnis": "PASS",
+   "spur": true
+  },
+  {
+   "art": "funktion",
+   "id": "U|telefon-hochformat-474|hoch474-psakleidung",
+   "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › PSA & Kleidung tient au téléphone en portrait",
+   "profile": [
+    "mitarbeiter"
+   ],
+   "ergebnis": "PASS",
+   "spur": true
+  },
+  {
+   "art": "funktion",
+   "id": "U|telefon-hochformat-474|hoch474-medizinisch",
+   "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Medizin. Unterlagen tient au téléphone en portrait",
+   "profile": [
+    "mitarbeiter"
+   ],
+   "ergebnis": "PASS",
+   "spur": true
+  },
+  {
+   "art": "funktion",
+   "id": "U|telefon-hochformat-474|hoch474-lohnauto",
+   "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Lohn tient au téléphone en portrait",
+   "profile": [
+    "mitarbeiter"
+   ],
+   "ergebnis": "PASS",
+   "spur": true
+  },
+  {
+   "art": "funktion",
+   "id": "U|telefon-hochformat-474|hoch474-lohn",
+   "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Lohnabrechnungen tient au téléphone en portrait",
+   "profile": [
+    "mitarbeiter"
+   ],
+   "ergebnis": "PASS",
+   "spur": true
+  },
+  {
+   "art": "funktion",
+   "id": "U|telefon-hochformat-474|hoch474-lohnmonat",
+   "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Lohn-Monat tient au téléphone en portrait",
+   "profile": [
+    "mitarbeiter"
+   ],
+   "ergebnis": "PASS",
+   "spur": true
+  },
+  {
+   "art": "funktion",
+   "id": "U|telefon-hochformat-474|hoch474-loehne",
+   "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Stundenlöhne tient au téléphone en portrait",
+   "profile": [
+    "mitarbeiter"
+   ],
+   "ergebnis": "PASS",
+   "spur": true
+  },
+  {
+   "art": "funktion",
+   "id": "U|telefon-hochformat-474|hoch474-speicher",
+   "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Speicher tient au téléphone en portrait",
+   "profile": [
+    "mitarbeiter"
+   ],
+   "ergebnis": "PASS",
+   "spur": true
+  },
+  {
+   "art": "funktion",
+   "id": "U|telefon-hochformat-474|hoch474-stamm",
+   "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Stammdaten tient au téléphone en portrait",
+   "profile": [
+    "mitarbeiter"
+   ],
+   "ergebnis": "PASS",
+   "spur": true
+  },
+  {
+   "art": "funktion",
+   "id": "U|telefon-hochformat-474|hoch474-projekte",
+   "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Projekte & Nachträge tient au téléphone en portrait",
+   "profile": [
+    "mitarbeiter"
+   ],
+   "ergebnis": "PASS",
+   "spur": true
+  },
+  {
+   "art": "funktion",
+   "id": "U|telefon-hochformat-474|hoch474-qmcockpit",
+   "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › QM-Übersicht tient au téléphone en portrait",
+   "profile": [
+    "mitarbeiter"
+   ],
+   "ergebnis": "PASS",
+   "spur": true
+  },
+  {
+   "art": "funktion",
+   "id": "U|telefon-hochformat-474|hoch474-abweichungen",
+   "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Abweichungen & Maßnahmen tient au téléphone en portrait",
+   "profile": [
+    "mitarbeiter"
+   ],
+   "ergebnis": "PASS",
+   "spur": true
+  },
+  {
+   "art": "funktion",
+   "id": "U|telefon-hochformat-474|hoch474-auditmappe",
+   "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Audit-Mappe tient au téléphone en portrait",
+   "profile": [
+    "mitarbeiter"
+   ],
+   "ergebnis": "PASS",
+   "spur": true
+  },
+  {
+   "art": "funktion",
+   "id": "U|telefon-hochformat-474|hoch474-dokumentation",
+   "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Dokumentation tient au téléphone en portrait",
+   "profile": [
+    "mitarbeiter"
+   ],
+   "ergebnis": "PASS",
+   "spur": true
+  },
+  {
+   "art": "funktion",
+   "id": "U|telefon-hochformat-474|hoch474-verlauf",
+   "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Verlauf tient au téléphone en portrait",
+   "profile": [
+    "mitarbeiter"
+   ],
+   "ergebnis": "PASS",
+   "spur": true
+  },
+  {
+   "art": "funktion",
+   "id": "U|telefon-hochformat-474|hoch474-diagnose",
+   "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › System-Health tient au téléphone en portrait",
+   "profile": [
+    "mitarbeiter"
+   ],
+   "ergebnis": "PASS",
+   "spur": true
+  },
+  {
+   "art": "funktion",
+   "id": "U|telefon-hochformat-474|hoch474-konto",
+   "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Mein Konto tient au téléphone en portrait",
+   "profile": [
+    "mitarbeiter"
+   ],
+   "ergebnis": "PASS",
+   "spur": true
+  },
+  {
+   "art": "funktion",
+   "id": "U|telefon-hochformat-474|hoch474-showroom",
+   "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Showroom tient au téléphone en portrait",
+   "profile": [
+    "mitarbeiter"
+   ],
+   "ergebnis": "PASS",
+   "spur": true
+  },
+  {
+   "art": "funktion",
+   "id": "U|telefon-hochformat-474|hoch474-ma-heute",
+   "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › L'onglet heute du Mitarbeiter tient au téléphone en portrait",
+   "profile": [
+    "mitarbeiter"
+   ],
+   "ergebnis": "PASS",
+   "spur": true
+  },
+  {
+   "art": "funktion",
+   "id": "U|telefon-hochformat-474|hoch474-ma-plan",
+   "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › L'onglet plan du Mitarbeiter tient au téléphone en portrait",
+   "profile": [
+    "mitarbeiter"
+   ],
+   "ergebnis": "PASS",
+   "spur": true
+  },
+  {
+   "art": "funktion",
+   "id": "U|telefon-hochformat-474|hoch474-ma-stunden",
+   "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › L'onglet stunden du Mitarbeiter tient au téléphone en portrait",
+   "profile": [
+    "mitarbeiter"
+   ],
+   "ergebnis": "PASS",
+   "spur": true
+  },
+  {
+   "art": "funktion",
+   "id": "U|telefon-hochformat-474|hoch474-ma-chat",
+   "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › L'onglet chat du Mitarbeiter tient au téléphone en portrait",
+   "profile": [
+    "mitarbeiter"
+   ],
+   "ergebnis": "PASS",
+   "spur": true
+  },
+  {
+   "art": "funktion",
+   "id": "U|telefon-hochformat-474|hoch474-ma-material",
+   "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › L'onglet material du Mitarbeiter tient au téléphone en portrait",
+   "profile": [
+    "mitarbeiter"
+   ],
+   "ergebnis": "PASS",
+   "spur": true
+  },
+  {
+   "art": "funktion",
+   "id": "U|telefon-hochformat-474|hoch474-ma-antr",
+   "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › L'onglet antr du Mitarbeiter tient au téléphone en portrait",
+   "profile": [
+    "mitarbeiter"
+   ],
+   "ergebnis": "PASS",
+   "spur": true
+  },
+  {
+   "art": "funktion",
+   "id": "U|telefon-hochformat-474|hoch474-ma-profil",
+   "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › L'onglet profil du Mitarbeiter tient au téléphone en portrait",
+   "profile": [
+    "mitarbeiter"
+   ],
+   "ergebnis": "PASS",
    "spur": true
   },
   {
@@ -9243,6 +10043,13 @@
    "titel": "BaustelleEigentum",
    "modul": "einsatzsteuerung",
    "spur": false
+  },
+  {
+   "art": "komponente",
+   "id": "src/modules/einsatzsteuerung/components/DispoFalten.jsx",
+   "titel": "DispoFalten",
+   "modul": "einsatzsteuerung",
+   "spur": true
   },
   {
    "art": "komponente",
@@ -10268,7 +11075,7 @@
    "art": "klausel",
    "id": "203",
    "titel": "LE SALARIÉ ÉCRIT À UN SERVICE, LE SERVICE LUI RÉPOND, ET LES ANCIENNES CONVERSATIONS S'ARCHIVENT. Trois ordres qui se suivent et se corrigent, pris ensemble. QUI PEUT ÉCRIRE À QUI. Sa règle générale tranche : seules les ",
-   "spur": false
+   "spur": true
   },
   {
    "art": "klausel",
@@ -10352,7 +11159,7 @@
    "art": "klausel",
    "id": "214",
    "titel": "LE SEMIS COUVRE TOUS LES ASPECTS, PAS SEULEMENT CE QU'ON A SOUS LA MAIN. La question de Wilfrid corrige une vue trop étroite : j'avais compté les quatre-vingt-dix clefs « state: » et rien d'autre. Mesuré le même jour, le",
-   "spur": false
+   "spur": true
   },
   {
    "art": "klausel",
@@ -10832,7 +11639,7 @@
    "art": "klausel",
    "id": "294",
    "titel": "LES PASTILLES DU MENU COMPTENT LES CAS, ET LE TIRET GRIS PERMANENT S'ÉTEINT. Commit 3cf66fca, poussé par la fenêtre 1, à mettre en ligne à la prochaine bascule (la production portait cc63a545 au moment du commit). Mesuré",
-   "spur": false
+   "spur": true
   },
   {
    "art": "klausel",
@@ -10898,7 +11705,7 @@
    "art": "klausel",
    "id": "305",
    "titel": "LES PASTILLES DU MENU PORTENT UN NOMBRE, JAMAIS UN TIRET. Le tiret gris voulait dire « non mesuré », et il l'était vraiment : la coque ne produisait pas les sources de ces entrées. Deux causes, deux remèdes. ① La fenêtre",
-   "spur": false
+   "spur": true
   },
   {
    "art": "klausel",
@@ -11096,7 +11903,7 @@
    "art": "klausel",
    "id": "338",
    "titel": "AU TÉLÉPHONE, LE PLANUNGSASSISTENT RESTE EN HAUT, AVANT LE PLANNING, COMME AVANT.",
-   "spur": false
+   "spur": true
   },
   {
    "art": "klausel",
@@ -11216,19 +12023,19 @@
    "art": "klausel",
    "id": "358",
    "titel": "L'ÉTAT SE CONSIGNE DANS LE FICHIER DE REPRISE.",
-   "spur": true
+   "spur": false
   },
   {
    "art": "klausel",
    "id": "359",
    "titel": "TOUT SE CORRIGE, PUIS ON DÉPLOIE.",
-   "spur": false
+   "spur": true
   },
   {
    "art": "klausel",
    "id": "360",
    "titel": "LA PAGE D'ACCUEIL DU TUTORIAL AU TÉLÉPHONE EST TROP LAIDE ET FIGÉE.",
-   "spur": false
+   "spur": true
   },
   {
    "art": "klausel",
@@ -11354,7 +12161,7 @@
    "art": "klausel",
    "id": "382",
    "titel": "LE PLANUNGSASSISTENT ET LE PRÜFASSISTENT ONT CHACUN LEUR SECTION COMPLÈTE DANS LE CONCEPT, PAS UN RENVOI.",
-   "spur": false
+   "spur": true
   },
   {
    "art": "klausel",
@@ -11480,7 +12287,7 @@
    "art": "klausel",
    "id": "403",
    "titel": "L'APPLICATION S'ADAPTE À TOUTES LES TAILLES D'ÉCRAN SANS PROBLÈME, TOTALEMENT RESPONSIVE, ET RESTE HARMONIEUSE QUAND LA TAILLE DE POLICE AUGMENTE. Tous les écrans de tous les profils tiennent à toute largeur (du téléphon",
-   "spur": false
+   "spur": true
   },
   {
    "art": "klausel",
@@ -11492,7 +12299,7 @@
    "art": "klausel",
    "id": "405",
    "titel": "LE MODE SOMBRE EST AMÉLIORÉ ET OPTIMISÉ. Tous les écrans de tous les profils se lisent en mode sombre avec les jetons sombres de la maison (aucune couleur en dur qui ne connaît qu'un thème, contraste mesuré selon la règl",
-   "spur": false
+   "spur": true
   },
   {
    "art": "klausel",
@@ -11714,19 +12521,19 @@
    "art": "klausel",
    "id": "442",
    "titel": "PARTOUT DANS L'APP, Y COMPRIS « JOSAN DENKT MIT », UN SYSTÈME DE DÉFILEMENT : CHAQUE PANNEAU A UNE TAILLE STANDARD ET NE DEVIENT JAMAIS INDÉFINIMENT LONG.",
-   "spur": false
+   "spur": true
   },
   {
    "art": "klausel",
    "id": "443",
    "titel": "TOUT EST PREMIUM, ULTRA BEAU ET RAFFINÉ.",
-   "spur": false
+   "spur": true
   },
   {
    "art": "klausel",
    "id": "444",
    "titel": "LE COMPTE MITARBEITER ET LA DISPO SONT REDESSINÉS, EN VERSION MOBILE COMME EN VERSION BUREAU, PREMIUM, CHIC ET BEAUX ; LES TAILLES, LES POLICES, LES COULEURS ET LA BEAUTÉ SONT UNIFORMES DANS TOUTE L'APP ; L'APPLICATION E",
-   "spur": false
+   "spur": true
   },
   {
    "art": "klausel",
@@ -11744,7 +12551,7 @@
    "art": "klausel",
    "id": "447",
    "titel": "LE MENU MOBILE EST TROP SERRÉ ET L'APP MITARBEITER SUR MOBILE TROP TOUFFUE : À REDESSINER, EN VERSION BUREAU AUSSI, EXTRÊMEMENT ET DIVINEMENT BEAU, CÔTÉ MITARBEITER COMME CÔTÉ DISPOSITION.",
-   "spur": false
+   "spur": true
   },
   {
    "art": "klausel",
@@ -11780,7 +12587,7 @@
    "art": "klausel",
    "id": "453",
    "titel": "LA CHARTE DE L'EXPÉRIENCE : LES AGENTS RECONÇOIVENT L'APP DANS CE SENS.",
-   "spur": false
+   "spur": true
   },
   {
    "art": "klausel",
@@ -11810,7 +12617,7 @@
    "art": "klausel",
    "id": "457",
    "titel": "RIEN DANS L'APP N'EST LONG À CAUSE DES DONNÉES : UN SYSTÈME DE TAILLE FIXE ET UN SYSTÈME DE DÉFILEMENT ÉVITENT TOUTE TAILLE INDÉFINIE.",
-   "spur": false
+   "spur": true
   },
   {
    "art": "klausel",
@@ -11906,7 +12713,7 @@
    "art": "klausel",
    "id": "473",
    "titel": "LA SEITENABDECKUNG VA À 100 % : IMPÉRATIF ET OBLIGATOIRE ; LES ÉCRANS MANQUANTS SE CRÉENT.",
-   "spur": false
+   "spur": true
   },
   {
    "art": "klausel",
@@ -11978,6 +12785,222 @@
    "art": "klausel",
    "id": "485",
    "titel": "L'ORDRE DES CHAÎNES : LA CHAÎNE 7 (EN COURS) PORTE LE SOCLE DE LA NUIT SANS LA SEITENABDECKUNG ; LA CHAÎNE 8 PORTE LES DONNÉES DE DÉMO (484) ; LA CHAÎNE 9 PORTE LA SEITENABDECKUNG À 100 % (473, 478).",
+   "spur": false
+  },
+  {
+   "art": "klausel",
+   "id": "486",
+   "titel": "LE FILM VIDÉO DU MITARBEITER NE FAIT PAS PARTIE DE LA CHAÎNE 7 NI DE LA CHAÎNE 7 BIS : IL VIENT EN AVANT-DERNIÈRE POSITION, JUSTE AVANT LA SEITENABDECKUNG.",
+   "spur": false
+  },
+  {
+   "art": "klausel",
+   "id": "487",
+   "titel": "DÈS QUE LA CHAÎNE EST VERTE, ELLE PART EN PRODUCTION.",
+   "spur": false
+  },
+  {
+   "art": "klausel",
+   "id": "488",
+   "titel": "LA CHAÎNE 7 BIS SE DÉPLOIE VITE.",
+   "spur": true
+  },
+  {
+   "art": "klausel",
+   "id": "489",
+   "titel": "LE COCKPIT : L'EFFET D'ÉCRAN INCURVÉ, PLUS PRÉSENT ET PLUS PREMIUM, SUR LA VERSION ACTUELLE, MONTRÉ AVANT DE PARTIR AVEC LA CHAÎNE 8.",
+   "spur": false
+  },
+  {
+   "art": "klausel",
+   "id": "490",
+   "titel": "LE PLANUNGSASSISTENT S'OUVRE REPLIÉ : TOUS LES JOURS FERMÉS PAR DÉFAUT, LA FLÈCHE LES OUVRE, ET « ERSATZ VORSCHLAGEN » EST CACHÉ AVEC EUX.",
+   "spur": false
+  },
+  {
+   "art": "klausel",
+   "id": "491",
+   "titel": "LE FILM DU MITARBEITER NE VA PAS DANS L'APP : IL EST RETIRÉ DES PROFILS, ET LES VIDÉOS SONT REMISES À WILFRID ICI, EN TÉLÉCHARGEMENT.",
+   "spur": false
+  },
+  {
+   "art": "klausel",
+   "id": "492",
+   "titel": "LE FILM DU MITARBEITER EST À REFAIRE : LES CAPTURES D'ÉCRAN SONT LAIDES ET NON PROFESSIONNELLES, ELLES SE REPRENNENT ; L'APPLICATION EST MODERNE ET BELLE, LES CAPTURES DOIVENT L'ÊTRE AUSSI, MODERNES ET PREMIUM ; LE FILM ",
+   "spur": false
+  },
+  {
+   "art": "klausel",
+   "id": "493",
+   "titel": "TOUS LES FILMS VIDÉO SE FONT AVEC FABLE 5.1 ; LES CAPTURES SONT PREMIUM ET RAFFINÉES ; LE TÉLÉPHONE MONTRÉ EST MODERNE ; LA DISPOSITION DE L'APP À L'ÉCRAN EST RAFFINÉE ET MODERNE, PREMIUM, CHIC.",
+   "spur": false
+  },
+  {
+   "art": "klausel",
+   "id": "494",
+   "titel": "LE MENU DU BAS DU TÉLÉPHONE (LA BARRE DES ONGLETS DU MITARBEITER) N EST PAS BON.",
+   "spur": true
+  },
+  {
+   "art": "klausel",
+   "id": "495",
+   "titel": "SUR LE TÉLÉPHONE, L'APP DU MITARBEITER A L'AIR TROP SERRÉE ET TOUFFUE : À CORRIGER, TOUT DOIT Y ÊTRE MODERNE ET BEAU.",
+   "spur": false
+  },
+  {
+   "art": "klausel",
+   "id": "496",
+   "titel": "LE FILM DU MITARBEITER RESTE À LA FENÊTRE DU FILM, QUI CONTINUE JUSQU'À LA FIN : TOUTES LES FONCTIONS DU MITARBEITER Y COMPRIS L'ONGLET LEISTUNGSNACHWEIS ET LA CHECKLISTE, AUTANT DE VIDÉOS QU'IL FAUT, MÊME QUINZE, CHACUN",
+   "spur": false
+  },
+  {
+   "art": "klausel",
+   "id": "497",
+   "titel": "LA SEITENABDECKUNG VA À 100 % DE CE QUI PEUT SE JOUER, SELON LA RECOMMANDATION DE LA COORDINATION ; CE QUI NE PEUT PAS SE FAIRE EST LAISSÉ, NOMMÉ.",
+   "spur": true
+  },
+  {
+   "art": "klausel",
+   "id": "498",
+   "titel": "L ÉCRAN MITARBEITER AU TÉLÉPHONE REDESSINÉ (495) EST VALIDÉ PAR WILFRID : « C est top ».",
+   "spur": false
+  },
+  {
+   "art": "klausel",
+   "id": "499",
+   "titel": "LE FILM N EST DANS AUCUNE CHAÎNE : IL N ENTRE PAS DANS L APP, IL EST REMIS À WILFRID ICI EN TÉLÉCHARGEMENT, ET IL SERT À L UNTERWEISUNG DES MITARBEITER PAR WHATSAPP.",
+   "spur": true
+  },
+  {
+   "art": "klausel",
+   "id": "500",
+   "titel": "LA SEITENABDECKUNG NE PEUT PAS ÊTRE À 100 %, PARCE QUE DES RECETTES ONT BESOIN DES SEMIS QUI SONT SUR LE STAGING ; DONC ON NE LA FORCE PAS.",
+   "spur": true
+  },
+  {
+   "art": "klausel",
+   "id": "501",
+   "titel": "LA CHAÎNE 9 PART TOUT DE SUITE, SANS ATTENDRE LES CAPTURES DU FILM.",
+   "spur": false
+  },
+  {
+   "art": "klausel",
+   "id": "502",
+   "titel": "AU TÉLÉPHONE, LES PANNEAUX DE LA DISPO DU WOCHENPLAN VONT EN HAUT, AU-DESSUS DU PLAN, PAS EN BAS. PERSONNE NE L'A DEMANDÉ AUTREMENT.",
+   "spur": true
+  },
+  {
+   "art": "klausel",
+   "id": "503",
+   "titel": "LE FILM DU MITARBEITER REVIENT À LA COORDINATION, QUI LE FAIT FAIRE PAR FABLE 5.1 : LES CAPTURES SONT REFAITES, ULTRA PREMIUM, AU MAXIMUM DE CAPTURES PAR VIDÉO ET PAR THÈME ; LE RÉSULTAT DOIT ÊTRE HYPER PREMIUM.",
+   "spur": false
+  },
+  {
+   "art": "klausel",
+   "id": "504",
+   "titel": "LE FILM : LES CAPTURES EXISTANTES SERVENT, ON Y AJOUTE CE QU IL FAUT POUR QUE LA VIDÉO SOIT LA PLUS EXPLICATIVE POSSIBLE ; EN URGENCE LES DEUX VIDÉOS (ALLEMAND, TURC) DU PREMIER THÈME ; PUIS LE DEUXIÈME THÈME ; PUIS TOUT",
+   "spur": false
+  },
+  {
+   "art": "klausel",
+   "id": "505",
+   "titel": "LE FILM NE SE FAIT PAS PAR UN AGENT FABLE 5.1 : IL SE FAIT ICI, DANS LA FENÊTRE DE COORDINATION, PAR ELLE-MÊME (FABLE 5.1).",
+   "spur": false
+  },
+  {
+   "art": "klausel",
+   "id": "506",
+   "titel": "LE FILM SE FAIT PAR UN AGENT FABLE 5.1 PILOTÉ DEPUIS LA FENÊTRE DE COORDINATION, POUR MÉNAGER L USAGE DE WILFRID ; 505 EST LEVÉE.",
+   "spur": false
+  },
+  {
+   "art": "klausel",
+   "id": "507",
+   "titel": "DEUX DÉFAUTS URGENTS SUR LE TÉLÉPHONE : ① LE DÉFILEMENT BUGUE, ON N'ARRIVE PAS À DÉFILER NORMALEMENT ; ② LE SYSTÈME DE SIGNATURE DU LEISTUNGSNACHWEIS N'EST PAS DÉPLOYÉ, LES ÉCRANS DES TEMPLATES N'EXISTENT PAS. À CORRIGER",
+   "spur": false
+  },
+  {
+   "art": "klausel",
+   "id": "508",
+   "titel": "À PARTIR DE MAINTENANT, LE FILM NE SE FAIT QU EN ALLEMAND.",
+   "spur": false
+  },
+  {
+   "art": "klausel",
+   "id": "509",
+   "titel": "LE FILM CONTINUE AVEC UN AGENT OPUS 5, DANS LE MÊME SENS.",
+   "spur": false
+  },
+  {
+   "art": "klausel",
+   "id": "510",
+   "titel": "EN PRODUCTION, SUR LE VRAI COMPTE MITARBEITER, ON NE PEUT TOUJOURS PAS SIGNER LE LEISTUNGSNACHWEIS : L'ÉCRAN DU DOCUMENT N'OFFRE AUCUN GESTE DE SIGNATURE.",
+   "spur": false
+  },
+  {
+   "art": "klausel",
+   "id": "511",
+   "titel": "AU BUREAU, DANS LA LNW-VORBEREITUNG, ON NE PEUT PAS SÉLECTIONNER LE CHANTIER DANS LA LISTE « BAUSTELLE WÄHLEN ».",
+   "spur": false
+  },
+  {
+   "art": "klausel",
+   "id": "512",
+   "titel": "LES LISTES DE L'APP RENDENT LEURS LIGNES ÉCRASÉES EN UNE COLONNE ILLISIBLE ; IL Y A BEAUCOUP D'ERREURS DE CE GENRE DANS L'APPLICATION, À CORRIGER.",
+   "spur": false
+  },
+  {
+   "art": "klausel",
+   "id": "513",
+   "titel": "LA SIGNATURE DU BAUÜBERWACHER DOIT ÊTRE LA PLUS SIMPLE POSSIBLE ; À CORRIGER ET À INTÉGRER AVEC TOUT LE RESTE.",
+   "spur": false
+  },
+  {
+   "art": "klausel",
+   "id": "514",
+   "titel": "LA MARQUE « GEPLANT » SUR LES LIGNES D'UN LEISTUNGSNACHWEIS NE BLOQUE PLUS L'ENVOI AU CLIENT ; ELLE AVERTIT, ET LE MESSAGE DIT QUOI FAIRE.",
+   "spur": false
+  },
+  {
+   "art": "klausel",
+   "id": "515",
+   "titel": "SUPPRIMER COMPLÈTEMENT TOUTE LA PLANIFICATION DE LA KW 41 EN PRODUCTION : TOUTES LES BAUSTELLEN ET TOUT CE QUI S'Y RÉFÈRE.",
+   "spur": false
+  },
+  {
+   "art": "klausel",
+   "id": "516",
+   "titel": "EN PRODUCTION, SUR LES VRAIES DONNÉES, IL N'Y A TOUJOURS PAS D'ÉCRAN POUR SIGNER : CE QUI MARCHE NE MARCHE QU'EN DÉMO.",
+   "spur": false
+  },
+  {
+   "art": "klausel",
+   "id": "517",
+   "titel": "LA SEITENABDECKUNG CONTINUE, PUIS WILFRID TESTE SUR L ÉCRAN.",
+   "spur": false
+  },
+  {
+   "art": "klausel",
+   "id": "518",
+   "titel": "L'ÜBERSICHT DU QUALITÄTSMANAGER ENTRE DANS L'INVENTAIRE DU DÉFILEMENT : SES SIX COLONNES ET SA FILE D'ATTENTE PRENNENT UNE HAUTEUR BORNÉE ET LEUR DÉFILEMENT INTÉRIEUR.",
+   "spur": false
+  },
+  {
+   "art": "klausel",
+   "id": "519",
+   "titel": "UN MITARBEITER PORTE PLUSIEURS FONCTIONS À LA FOIS, ET SA ZUORDNUNG SE MODIFIE À TOUT MOMENT, FONCTION PAR FONCTION.",
+   "spur": false
+  },
+  {
+   "art": "klausel",
+   "id": "520",
+   "titel": "LA LISTE DES PRÉFIXES RATTRAPE LE CODE, ET « RÉPARER » DEVIENT UN GESTE.",
+   "spur": false
+  },
+  {
+   "art": "klausel",
+   "id": "521",
+   "titel": "ON ASSIGNE PLUSIEURS FONCTIONS EN UN SEUL GESTE, PAS UNE PAR CLIC.",
    "spur": false
   }
  ]

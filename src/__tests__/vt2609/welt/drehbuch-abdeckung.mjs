@@ -110,6 +110,46 @@ export const AUSGESCHLOSSEN = {
   },
 };
 
+// ============================================================
+//  08.10.2026 (couverture 2) — LE REGISTRE DE COUVERTURE EXCLUT ONZE
+//  FONCTIONS PAR ÉCRIT, ET LA PASSE DE COUVERTURE LES REPRENAIT TOUTES.
+//
+//  CE QUE J'AI MESURÉ. Le lot H a écrit dans src/diagnose/seiten-abdeckung.json
+//  un champ `ausgelassen: { klausel, motif }` sur onze fonctions du Master, au
+//  titre de la clause 497 (« ce qui ne peut pas se faire est laissé, NOMMÉ »).
+//  Cinq sont destructives sur le monde PARTAGÉ du staging (Werksreset, backfill,
+//  restauration d'une sauvegarde, son annulation, libération du stockage) ; six
+//  envoient un VRAI courriel à une VRAIE personne (invitation, rôle, mot de
+//  passe, activation, suppression de compte, invitation du compte d'un
+//  Mitarbeiter). La passe de couverture ci-dessous balaye les fonctions d'un
+//  écran en bloc : elle leur donnait un geste, et le Drehbuch demandait donc
+//  d'effacer le monde que le lauf est en train de prouver, ou d'écrire à
+//  quelqu'un. C'est exactement la faute que la table AUSGESCHLOSSEN ci-dessus
+//  existe pour empêcher, à la onzième puissance.
+//
+//  POURQUOI DÉRIVÉ ET NON RECOPIÉ (clause 482, je tranche et j'écris le motif).
+//  Recopier les onze identifiants ici en ferait une seconde liste à tenir à
+//  jour : le jour où le registre en exclut une douzième, le Drehbuch lui
+//  donnerait un geste en silence. La décision vit chez SON écrivain — le
+//  registre de couverture — et ce fichier la LIT. Le Werksreset garde en plus
+//  son entrée littérale ci-dessus (décision 217, antérieure au registre et
+//  indépendante de sa fraîcheur) : deux gardes, jamais une.
+// ============================================================
+export function ausgeschlosseneFunktionen(abdeckung) {
+  const aus = { ...AUSGESCHLOSSEN };
+  for (const z of (abdeckung && abdeckung.zeilen) || []) {
+    if (!z.szenario || !z.ausgelassen) continue;
+    const cle = `funktion:${z.szenario}`;
+    if (aus[cle]) continue;   // la décision littérale l'emporte sur la dérivée
+    aus[cle] = {
+      motif: "ausgeschlossen",
+      decision: String(z.ausgelassen.klausel || "497"),
+      texte: `${z.funktion} : le registre de couverture l'a laissée de côté, nommée, au titre de la clause ${z.ausgelassen.klausel || "497"} — ${z.ausgelassen.motif}`,
+    };
+  }
+  return aus;
+}
+
 /** Le registre nomme le compte « chefin » ; le Drehbuch l'appelle « gf ». */
 const profilDesDrehbuchs = (liste, connus) => (liste || []).find((x) => connus.has(x))
   || ((liste || []).includes("chefin") ? "gf" : "master");
@@ -125,6 +165,8 @@ const profilDesDrehbuchs = (liste, connus) => (liste || []).find((x) => connus.h
 export function abdeckungsGesten({ abdeckung, struktur, repere, dejaDeckt, profilsConnus }) {
   const gesten = [];
   const connus = new Set(profilsConnus);
+  // Les exclusions écrites : la décision 217 et celles que le registre porte.
+  const EXCLUES = ausgeschlosseneFunktionen(abdeckung);
 
   // L'enrichisseur : ancre et écran, par identifiant de fonction.
   const registre = new Map();
@@ -134,7 +176,7 @@ export function abdeckungsGesten({ abdeckung, struktur, repere, dejaDeckt, profi
   const groupes = new Map();
   for (const el of struktur.elemente || []) {
     if (el.art !== "funktion" || dejaDeckt.has(`funktion:${el.id}`)) continue;
-    if (AUSGESCHLOSSEN[`funktion:${el.id}`]) continue;
+    if (EXCLUES[`funktion:${el.id}`]) continue;
     const z = registre.get(el.id) || null;
     // L'écran : l'identifiant « U|<écran>|<ancre> » le nomme lui-même, sinon
     // le registre, sinon rien (une fonction ancienne du bloc BE).

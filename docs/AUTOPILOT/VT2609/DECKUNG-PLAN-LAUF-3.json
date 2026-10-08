@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-10-08T17:01:00.716Z",
+ "erzeugtAm": "2026-10-08T18:50:39.619Z",
  "drehbuchLu": {
   "tage": 14,
   "version": 3
@@ -13,82 +13,109 @@
    "funktion": "Diagnose › MASTER-SCHALTER › Werksreset ausführen (Sortie d'usine)",
    "motif": "ausgeschlossen",
    "decision": "217"
+  },
+  {
+   "id": "BE|master|master-backfill-tables",
+   "anker": "master-backfill-tables",
+   "profil": "master",
+   "funktion": "Diagnose › SYNCHRO › Tables aus KV befüllen (Backfill)",
+   "motif": "ausgeschlossen",
+   "decision": "497"
+  },
+  {
+   "id": "BE|master|master-backup-restaurer",
+   "anker": "master-backup-restaurer",
+   "profil": "master",
+   "funktion": "Diagnose › DATENSICHERUNG › Aus Datei wiederherstellen",
+   "motif": "ausgeschlossen",
+   "decision": "497"
+  },
+  {
+   "id": "BE|master|master-backup-rueckgaengig",
+   "anker": "master-backup-rueckgaengig",
+   "profil": "master",
+   "funktion": "Diagnose › DATENSICHERUNG › Letzte Wiederherstellung rückgängig",
+   "motif": "ausgeschlossen",
+   "decision": "497"
+  },
+  {
+   "id": "BE|master|master-einladen",
+   "anker": "master-einladen",
+   "profil": "master",
+   "funktion": "Mein Konto › Team & Rollen › Einladen",
+   "motif": "ausgeschlossen",
+   "decision": "497"
+  },
+  {
+   "id": "BE|master|master-rollen-editer",
+   "anker": "master-rollen-editer",
+   "profil": "master",
+   "funktion": "Mein Konto › Team & Rollen › ✎ Rollen (changer les profils d'un compte)",
+   "motif": "ausgeschlossen",
+   "decision": "497"
+  },
+  {
+   "id": "BE|master|master-passwort-reset",
+   "anker": "master-passwort-reset",
+   "profil": "master",
+   "funktion": "Mein Konto › Team & Rollen › Passwort zurücksetzen",
+   "motif": "ausgeschlossen",
+   "decision": "497"
+  },
+  {
+   "id": "BE|master|master-aktivieren-deaktivieren",
+   "anker": "master-aktivieren-deaktivieren",
+   "profil": "master",
+   "funktion": "Mein Konto › Team & Rollen › Aktivieren / Deaktivieren",
+   "motif": "ausgeschlossen",
+   "decision": "497"
+  },
+  {
+   "id": "BE|master|master-compte-supprimer",
+   "anker": "master-compte-supprimer",
+   "profil": "master",
+   "funktion": "Mein Konto › Team & Rollen › Löschen (supprimer un accès)",
+   "motif": "ausgeschlossen",
+   "decision": "497"
+  },
+  {
+   "id": "BE|master|master-ma-konto-einladen",
+   "anker": "master-ma-konto-einladen",
+   "profil": "master",
+   "funktion": "Stammdaten › Mitarbeiter › Konto › Einladen (compte du Mitarbeiter)",
+   "motif": "ausgeschlossen",
+   "decision": "497"
+  },
+  {
+   "id": "BE|master|master-speicher-freigeben",
+   "anker": "master-speicher-freigeben",
+   "profil": "master",
+   "funktion": "Speicher › libérer les fichiers (LN, AU, Lohn)",
+   "motif": "ausgeschlossen",
+   "decision": "497"
   }
  ],
  "profilsSansVoie": [],
  "gestesSansFamille": [],
  "famillesSansRecette": [],
  "liens": {
-  "prouve_par_anker": 635,
+  "prouve_par_anker": 754,
   "prouve_par_schirm": 0,
   "dans_une_recette_d_acte": 0,
   "faux_couverts_possibles": 0,
-  "sans_anker_au_registre": 52,
-  "total": 687
+  "sans_anker_au_registre": 0,
+  "total": 754
  },
  "fauxCouvertsPossibles": [],
- "fonctionsCouvertesSansAnkerAuRegistre": [
-  "BE|mitarbeiter|mitarbeiter-erstlogin",
-  "BE|mitarbeiter|mitarbeiter-sans-fiche",
-  "BE|einsatzleiter|einsatzleiter-cockpit-ist-zeiten",
-  "BE|gf|chefin-kosten-zuordnung",
-  "BE|teamleiter|teamleiter-praesenz-kontrolle",
-  "BE|lohn|lohn-abzuege-kraftstoff-decide",
-  "BE|lohn|lohn-abschluss-schliessen",
-  "BE|verwaltung|verwaltung-sperrregel",
-  "BE|material|material-mitarbeiter-entfernt",
-  "BE|kraftstoff|kraftstoff-tankbeleg-pruefen",
-  "BE|kraftstoff|kraftstoff-pruefung-wieder-oeffnen",
-  "BE|kraftstoff|kraftstoff-lohnabzug-vorschlagen",
-  "BE|kraftstoff|kraftstoff-zuordnung-auto",
-  "BE|statistiker|statistiker-alle-zuruecksetzen",
-  "BE|lnb|lnb-rechnung-abgleich",
-  "BE|lnb|lnb-tankbeleg",
-  "BE|master|master-backup-mois-reouvert",
-  "BE|master|master-schreibrecht-case",
-  "BE|master|master-schreibrecht-standard",
-  "BE|master|master-sperrregel",
-  "BE|master|master-mitarbeiter-crud",
-  "BE|master|master-mois-reouvrir",
-  "Kraftstoff — la semaine estimée, ce qui s'en défalque, le hors planning et le seuil › La semaine estimée par Mitarbeiter, et la source de la consommation dite",
-  "Kraftstoff — la semaine estimée, ce qui s'en défalque, le hors planning et le seuil › Un Tankgeld pour une Schicht se défalque, un motif hors planning compte à part",
-  "Kraftstoff — la semaine estimée, ce qui s'en défalque, le hors planning et le seuil › Au-delà du seuil, l'alerte se lit, rien n'est bloqué",
-  "Kraftstoff — la ligne de la semaine du Mitarbeiter, sur son profil › Le Mitarbeiter lit sa semaine : estimation, décaissé, reste, hors planning",
-  "Kraftstoff-Anfrage, étape ① — la Schicht du jour proposée, et la liste fermée des motifs › La Schicht du jour est proposée, le Mitarbeiter confirme",
-  "Kraftstoff-Anfrage, étape ① — la Schicht du jour proposée, et la liste fermée des motifs › « Sonstiges » exige un mot, les autres motifs non",
-  "La loupe étendue — écrans du profil, chose trouvée ouverte, passage à Josan › Les écrans du profil se trouvent par leur nom ou leur groupe",
-  "La loupe étendue — écrans du profil, chose trouvée ouverte, passage à Josan › Une personne s'ouvre sur sa Personalakte, et l'adresse ne porte pas son nom",
-  "La loupe étendue — écrans du profil, chose trouvée ouverte, passage à Josan › Quand rien ne répond, la phrase passe à Josan",
-  "Le groupe « Favoriten » — au-dessus des quinze groupes du menu, une copie › L'étoile retient l'endroit, chose comprise, au-dessus des quinze groupes",
-  "Le groupe « Favoriten » — au-dessus des quinze groupes du menu, une copie › Un favori rouvre l'endroit, et un huitième ne s'ajoute pas",
-  "La feuille des raccourcis — ouverte par « ? » › « ? » ouvre la feuille, qui ne montre que les écrans du profil",
-  "La feuille des raccourcis — ouverte par « ? » › « G puis W » ouvre le Wochenplan ; dans un champ, rien ne part",
-  "Datencenter : les trois regards et la recherche avec les mots de la maison et le texte des pièces › Les trois regards s'ouvrent, et le chemin les porte",
-  "Datencenter : les trois regards et la recherche avec les mots de la maison et le texte des pièces › La recherche comprend les mots de la maison et dit ce qu'elle n'a pas lu",
-  "Datencenter : « Zu klären », la file des Zeiger à confirmer, les exigences ouvertes, les pièces sans Zeiger › Confirmer une proposition la retire de la file et la compte comme preuve",
-  "Datencenter : « Zu klären », la file des Zeiger à confirmer, les exigences ouvertes, les pièces sans Zeiger › Écarter exige un motif, et un profil hors du domaine est refusé avec le sien",
-  "Datencenter : « Zu klären », la file des Zeiger à confirmer, les exigences ouvertes, les pièces sans Zeiger › Une source absente se dit absente",
-  "Datencenter : les dossiers par objet, avec la couverture des personnes et la rubrique « Vom System erzeugt » › Un dossier par objet, la couverture d'une personne dite ou « nicht gemessen »",
-  "Datencenter : les dossiers par objet, avec la couverture des personnes et la rubrique « Vom System erzeugt » › Clause 451 : les pièces du système sont à part et restent lisibles",
-  "Datencenter : la fiche d'une pièce, origine, versions, « qui s'en sert », liens clos, exigences couvertes › La fiche s'ouvre même sans fichier, et son adresse se copie",
-  "Audit-Mappe — préparer un audit de la DB, de la chaîne des preuves au paquet › Un monde non lu n'est pas une Mappe vide",
-  "Audit-Mappe — préparer un audit de la DB, de la chaîne des preuves au paquet › La Mappe choisie montre sa version et sa chaîne",
-  "Was hat Josan verhindert ? — la semaine choisie et sa photo de la file › La première ouverture de la semaine pose la photo, une seule",
-  "Was hat Josan verhindert ? — la semaine choisie et sa photo de la file › Sans photo, aucun bilan inventé",
-  "Was hat Josan verhindert ? — les cinq listes de la boucle fermée › Cinq listes, chacune lue ou dite non lue",
-  "Le tiroir de Josan — le contexte de l'écran, ce que Josan y voit, la question sur place › La pastille compte CET écran, le tiroir s'ouvre sur lui",
-  "Le tiroir de Josan — le contexte de l'écran, ce que Josan y voit, la question sur place › Échap ferme, et l'écran n'a pas bougé",
-  "L'onglet « Heute » de l'assistant — le matin, le soir, les ordres permanents › Un ordre permanent dû se prépare et attend son oui",
-  "Un ordre appelé depuis l'écran de l'assistant, et son retour en arrière › Plane, puis rückgängig : la cellule redevient libre et la personne est prévenue"
- ],
+ "fonctionsCouvertesSansAnkerAuRegistre": [],
  "elements1300": {
-  "total": 1300,
-  "couvertsParGeste": 1002,
+  "total": 1415,
+  "couvertsParGeste": 1079,
   "parMotif": {
-   "prozess": 102,
-   "banc": 6,
-   "ausgeschlossen": 6,
-   "teil-von": 188
+   "prozess": 121,
+   "banc": 7,
+   "ausgeschlossen": 16,
+   "teil-von": 192
   },
   "detailParMotif": {
    "prozess": [
@@ -601,6 +628,101 @@
      "id": "klausel:485",
      "art": "klausel",
      "titel": "L'ORDRE DES CHAÎNES : LA CHAÎNE 7 (EN COURS) PORTE LE SOCLE DE LA NUIT SANS LA SEITENABDECKUNG ; LA CHAÎNE 8 PORTE LES DONNÉES DE DÉMO (484) ; LA CHAÎNE 9 PORTE LA SEITENABDECKUNG À 100 % (473, 478)."
+    },
+    {
+     "id": "klausel:486",
+     "art": "klausel",
+     "titel": "LE FILM VIDÉO DU MITARBEITER NE FAIT PAS PARTIE DE LA CHAÎNE 7 NI DE LA CHAÎNE 7 BIS : IL VIENT EN AVANT-DERNIÈRE POSITION, JUSTE AVANT LA SEITENABDECKUNG."
+    },
+    {
+     "id": "klausel:487",
+     "art": "klausel",
+     "titel": "DÈS QUE LA CHAÎNE EST VERTE, ELLE PART EN PRODUCTION."
+    },
+    {
+     "id": "klausel:488",
+     "art": "klausel",
+     "titel": "LA CHAÎNE 7 BIS SE DÉPLOIE VITE."
+    },
+    {
+     "id": "klausel:491",
+     "art": "klausel",
+     "titel": "LE FILM DU MITARBEITER NE VA PAS DANS L'APP : IL EST RETIRÉ DES PROFILS, ET LES VIDÉOS SONT REMISES À WILFRID ICI, EN TÉLÉCHARGEMENT."
+    },
+    {
+     "id": "klausel:492",
+     "art": "klausel",
+     "titel": "LE FILM DU MITARBEITER EST À REFAIRE : LES CAPTURES D'ÉCRAN SONT LAIDES ET NON PROFESSIONNELLES, ELLES SE REPRENNENT ; L'APPLICATION EST MODERNE ET BELLE, LES CAPTURES DOIVENT L'ÊTRE AUSSI, MODERNES ET PREMIUM ; LE FILM "
+    },
+    {
+     "id": "klausel:493",
+     "art": "klausel",
+     "titel": "TOUS LES FILMS VIDÉO SE FONT AVEC FABLE 5.1 ; LES CAPTURES SONT PREMIUM ET RAFFINÉES ; LE TÉLÉPHONE MONTRÉ EST MODERNE ; LA DISPOSITION DE L'APP À L'ÉCRAN EST RAFFINÉE ET MODERNE, PREMIUM, CHIC."
+    },
+    {
+     "id": "klausel:496",
+     "art": "klausel",
+     "titel": "LE FILM DU MITARBEITER RESTE À LA FENÊTRE DU FILM, QUI CONTINUE JUSQU'À LA FIN : TOUTES LES FONCTIONS DU MITARBEITER Y COMPRIS L'ONGLET LEISTUNGSNACHWEIS ET LA CHECKLISTE, AUTANT DE VIDÉOS QU'IL FAUT, MÊME QUINZE, CHACUN"
+    },
+    {
+     "id": "klausel:497",
+     "art": "klausel",
+     "titel": "LA SEITENABDECKUNG VA À 100 % DE CE QUI PEUT SE JOUER, SELON LA RECOMMANDATION DE LA COORDINATION ; CE QUI NE PEUT PAS SE FAIRE EST LAISSÉ, NOMMÉ."
+    },
+    {
+     "id": "klausel:499",
+     "art": "klausel",
+     "titel": "LE FILM N EST DANS AUCUNE CHAÎNE : IL N ENTRE PAS DANS L APP, IL EST REMIS À WILFRID ICI EN TÉLÉCHARGEMENT, ET IL SERT À L UNTERWEISUNG DES MITARBEITER PAR WHATSAPP."
+    },
+    {
+     "id": "klausel:500",
+     "art": "klausel",
+     "titel": "LA SEITENABDECKUNG NE PEUT PAS ÊTRE À 100 %, PARCE QUE DES RECETTES ONT BESOIN DES SEMIS QUI SONT SUR LE STAGING ; DONC ON NE LA FORCE PAS."
+    },
+    {
+     "id": "klausel:501",
+     "art": "klausel",
+     "titel": "LA CHAÎNE 9 PART TOUT DE SUITE, SANS ATTENDRE LES CAPTURES DU FILM."
+    },
+    {
+     "id": "klausel:503",
+     "art": "klausel",
+     "titel": "LE FILM DU MITARBEITER REVIENT À LA COORDINATION, QUI LE FAIT FAIRE PAR FABLE 5.1 : LES CAPTURES SONT REFAITES, ULTRA PREMIUM, AU MAXIMUM DE CAPTURES PAR VIDÉO ET PAR THÈME ; LE RÉSULTAT DOIT ÊTRE HYPER PREMIUM."
+    },
+    {
+     "id": "klausel:504",
+     "art": "klausel",
+     "titel": "LE FILM : LES CAPTURES EXISTANTES SERVENT, ON Y AJOUTE CE QU IL FAUT POUR QUE LA VIDÉO SOIT LA PLUS EXPLICATIVE POSSIBLE ; EN URGENCE LES DEUX VIDÉOS (ALLEMAND, TURC) DU PREMIER THÈME ; PUIS LE DEUXIÈME THÈME ; PUIS TOUT"
+    },
+    {
+     "id": "klausel:505",
+     "art": "klausel",
+     "titel": "LE FILM NE SE FAIT PAS PAR UN AGENT FABLE 5.1 : IL SE FAIT ICI, DANS LA FENÊTRE DE COORDINATION, PAR ELLE-MÊME (FABLE 5.1)."
+    },
+    {
+     "id": "klausel:506",
+     "art": "klausel",
+     "titel": "LE FILM SE FAIT PAR UN AGENT FABLE 5.1 PILOTÉ DEPUIS LA FENÊTRE DE COORDINATION, POUR MÉNAGER L USAGE DE WILFRID ; 505 EST LEVÉE."
+    },
+    {
+     "id": "klausel:508",
+     "art": "klausel",
+     "titel": "À PARTIR DE MAINTENANT, LE FILM NE SE FAIT QU EN ALLEMAND."
+    },
+    {
+     "id": "klausel:509",
+     "art": "klausel",
+     "titel": "LE FILM CONTINUE AVEC UN AGENT OPUS 5, DANS LE MÊME SENS."
+    },
+    {
+     "id": "klausel:515",
+     "art": "klausel",
+     "titel": "SUPPRIMER COMPLÈTEMENT TOUTE LA PLANIFICATION DE LA KW 41 EN PRODUCTION : TOUTES LES BAUSTELLEN ET TOUT CE QUI S'Y RÉFÈRE."
+    },
+    {
+     "id": "klausel:517",
+     "art": "klausel",
+     "titel": "LA SEITENABDECKUNG CONTINUE, PUIS WILFRID TESTE SUR L ÉCRAN."
     }
    ],
    "banc": [
@@ -638,7 +760,13 @@
      "id": "klausel:308",
      "art": "klausel",
      "titel": "CE QUI PARAÎT SOIXANTE ENDROITS EST UNE LIGNE, ET UN INSTRUMENT LA TROUVERA PARTOUT. La capture montre une phrase du Baustellen-Postfach écrasée en une colonne d'un caractère, coupée au milieu des mots, pendant que les d",
-     "banc": "src/__tests__/banc-cascade-css-hors-ligne (le balayage du conteneur)"
+     "banc": "src/__tests__/wortlaut-308-die-textspalte-hat-wieder-einen-boden.test.js et src/__tests__/flex-zeilen.sweep.test.js (le balayage du conteneur)"
+    },
+    {
+     "id": "klausel:512",
+     "art": "klausel",
+     "titel": "LES LISTES DE L'APP RENDENT LEURS LIGNES ÉCRASÉES EN UNE COLONNE ILLISIBLE ; IL Y A BEAUCOUP D'ERREURS DE CE GENRE DANS L'APPLICATION, À CORRIGER.",
+     "banc": "src/__tests__/flex-zeilen.sweep.test.js (le balayage du conteneur) et src/__tests__/wortlaut-308-die-textspalte-hat-wieder-einen-boden.test.js"
     }
    ],
    "ausgeschlossen": [
@@ -647,6 +775,66 @@
      "art": "funktion",
      "titel": "Diagnose › MASTER-SCHALTER › Werksreset ausführen (Sortie d'usine)",
      "decision": "217"
+    },
+    {
+     "id": "funktion:BE|master|master-backfill-tables",
+     "art": "funktion",
+     "titel": "Diagnose › SYNCHRO › Tables aus KV befüllen (Backfill)",
+     "decision": "497"
+    },
+    {
+     "id": "funktion:BE|master|master-backup-restaurer",
+     "art": "funktion",
+     "titel": "Diagnose › DATENSICHERUNG › Aus Datei wiederherstellen",
+     "decision": "497"
+    },
+    {
+     "id": "funktion:BE|master|master-backup-rueckgaengig",
+     "art": "funktion",
+     "titel": "Diagnose › DATENSICHERUNG › Letzte Wiederherstellung rückgängig",
+     "decision": "497"
+    },
+    {
+     "id": "funktion:BE|master|master-einladen",
+     "art": "funktion",
+     "titel": "Mein Konto › Team & Rollen › Einladen",
+     "decision": "497"
+    },
+    {
+     "id": "funktion:BE|master|master-rollen-editer",
+     "art": "funktion",
+     "titel": "Mein Konto › Team & Rollen › ✎ Rollen (changer les profils d'un compte)",
+     "decision": "497"
+    },
+    {
+     "id": "funktion:BE|master|master-passwort-reset",
+     "art": "funktion",
+     "titel": "Mein Konto › Team & Rollen › Passwort zurücksetzen",
+     "decision": "497"
+    },
+    {
+     "id": "funktion:BE|master|master-aktivieren-deaktivieren",
+     "art": "funktion",
+     "titel": "Mein Konto › Team & Rollen › Aktivieren / Deaktivieren",
+     "decision": "497"
+    },
+    {
+     "id": "funktion:BE|master|master-compte-supprimer",
+     "art": "funktion",
+     "titel": "Mein Konto › Team & Rollen › Löschen (supprimer un accès)",
+     "decision": "497"
+    },
+    {
+     "id": "funktion:BE|master|master-ma-konto-einladen",
+     "art": "funktion",
+     "titel": "Stammdaten › Mitarbeiter › Konto › Einladen (compte du Mitarbeiter)",
+     "decision": "497"
+    },
+    {
+     "id": "funktion:BE|master|master-speicher-freigeben",
+     "art": "funktion",
+     "titel": "Speicher › libérer les fichiers (LN, AU, Lohn)",
+     "decision": "497"
     },
     {
      "id": "klausel:196",
@@ -904,6 +1092,11 @@
      "id": "komponente:src/modules/einsatzsteuerung/components/BaustelleEigentum.jsx",
      "art": "komponente",
      "titel": "BaustelleEigentum"
+    },
+    {
+     "id": "komponente:src/modules/einsatzsteuerung/components/DispoFalten.jsx",
+     "art": "komponente",
+     "titel": "DispoFalten"
     },
     {
      "id": "komponente:src/modules/einsatzsteuerung/components/DistanzKorrektur.jsx",
@@ -1619,6 +1812,21 @@
      "id": "klausel:426",
      "art": "klausel",
      "titel": "LE WOCHENPLAN RAFFINÉ EST ACCEPTÉ PAR WILFRID. La finition des clauses 421 à 425 (bandeau par ligne, contrôles discrets, un seul liseré rouge, jours vides sans cadre, émojis gardés, outils dans le Kasten) est le niveau d"
+    },
+    {
+     "id": "klausel:498",
+     "art": "klausel",
+     "titel": "L ÉCRAN MITARBEITER AU TÉLÉPHONE REDESSINÉ (495) EST VALIDÉ PAR WILFRID : « C est top »."
+    },
+    {
+     "id": "klausel:502",
+     "art": "klausel",
+     "titel": "AU TÉLÉPHONE, LES PANNEAUX DE LA DISPO DU WOCHENPLAN VONT EN HAUT, AU-DESSUS DU PLAN, PAS EN BAS. PERSONNE NE L'A DEMANDÉ AUTREMENT."
+    },
+    {
+     "id": "klausel:516",
+     "art": "klausel",
+     "titel": "EN PRODUCTION, SUR LES VRAIES DONNÉES, IL N'Y A TOUJOURS PAS D'ÉCRAN POUR SIGNER : CE QUI MARCHE NE MARCHE QU'EN DÉMO."
     }
    ]
   },
