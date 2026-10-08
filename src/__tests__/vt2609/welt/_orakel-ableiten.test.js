@@ -24,7 +24,8 @@ import { nachweisReihe, kategorienAusDaten } from "../../../modules/lohn/nachwei
 import { ct } from "../../../modules/statistik/logic.js";
 import { DATENSATZ, KALENDER, PHASEN, phaseBis, baustelleName, satzVon } from "./welt.js";
 import { kalenderEntfalten } from "./kalender.js";
-import { mondeJusqua, mondeMitLohn, basis, zeile, transportMatrix, KEYS, MONATE, E2 } from "./messung.js";
+import { mondeJusqua, mondeMitLohn, basis, zeile, transportMatrix, KEYS, MONATE, E2,
+  wirtschaftJeBaustelle, bueroMonatJeMitarbeiter, tankgeldSeuil, lohnkonditionenDatiert } from "./messung.js";
 
 const MODUS = process.env.ORAKEL_ABLEITEN || "";
 const ORAKEL_PFAD = fileURLToPath(new URL("./orakel.json", import.meta.url));
@@ -331,6 +332,30 @@ describe.skipIf(MODUS !== "orakel")("dérivation · orakel.json", () => {
     expect(o.statistik.B04.defizit, "B04 est le chantier rouge").toBe(true);
     expect(o.vorRechnungen.B05.erloesFehlt && o.vorRechnungen.B07.erloesFehlt, "B05 et B07 unvollständig avant leurs Rechnungen").toBe(true);
     expect(o.vorRechnungen.B05.defizit || o.vorRechnungen.B07.defizit, "jamais un déficit artificiel").toBe(false);
+
+    // 08.10.2026 · LAUF 3, concept §7 et §9 phase 0 point 1 — LES SECTIONS NOUVELLES,
+    // dérivées des moteurs par les lecteurs de messung.js (agent SONDES D'ORACLE).
+    o.wirtschaft = { _: "Les trois niveaux d'Erlös et la complétude AVANT le mot déficit, par Baustelle (Wirtschaft.jsx) — dérivés de erloesStufenJeBaustelle/vollstaendigkeit/defizitUrteil, jamais recalculés ici." };
+    for (const key of KEYS) o.wirtschaft[key] = wirtschaftJeBaustelle(W, key);
+    // B04 est le chantier rouge (cible du cahier) : la complétude doit l'affirmer,
+    // pas seulement l'arithmétique brute (concept §7, « complétude avant le mot déficit »).
+    expect(["defizit_bestaetigt", "defizit_vermutet"], "B04 : la Wirtschaft affirme un déficit, avec son mot exact")
+      .toContain(o.wirtschaft.B04.urteil.urteil);
+
+    o.bueroMonat = { _: "La photo bueroLohnMonat() par mois et par homme de bureau — heures ERFASST, heures qui FONT FOI (geprueft), Bürolohn ou salaire fixe, Soll de la configuration (bueroSoll). Un homme sans ligne de bureau ce mois-là est ABSENT de la section, jamais un zéro inventé." };
+    for (const monat of MONATE) o.bueroMonat[monat] = bueroMonatJeMitarbeiter(W, monat);
+
+    o.tankgeldSeuil = await tankgeldSeuil();
+    expect(o.tankgeldSeuil.aktuell.tankAufmerksamkeitAbEuro, "clause 273 : seuil d'attention 150 €").toBe(150);
+    expect(o.tankgeldSeuil.aktuell.tankAufmerksamkeitAbTagen, "clause 273 : dès 2 jours").toBe(2);
+    expect(o.tankgeldSeuil.aktuell.tankHochAbEuro, "clause 273 : seuil dringend 400 €").toBe(400);
+    expect(o.tankgeldSeuil.aktuell.ruheHinweisAbTagenInFolge, "clause 273 : repos dès 5 jours de suite").toBe(5);
+
+    // Les conditions datées (E2, second taux au 01.12 pour deux hommes) sont un
+    // COMPLÉMENT DE STOCK écrit par le générateur mais non encore fusionné sur le
+    // staging (rapport de l'agent l3-welt, §pas_fait) : `seme` dit honnêtement si
+    // le sol les porte déjà ; aucune cible n'est vérifiée tant qu'il vaut faux.
+    o.lohnkonditionenDatiert = await lohnkonditionenDatiert();
 
     writeFileSync(ORAKEL_PFAD, JSON.stringify(o, null, 2) + "\n");
     console.log(`VT2609 · orakel.json écrit (${ORAKEL_PFAD})`);
