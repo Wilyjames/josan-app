@@ -24,12 +24,12 @@
 //      limites du scan que le Drehbuch ajoute (code inconnu, double scan,
 //      caméra indisponible) par la porte du scanner (MaterialScan.jsx).
 // ============================================================
-import { gestenLesen, gesteErgebnis, feld, klick, texte, warten, schreibungenAbwarten } from "./_vt2609-kampagne.mjs";
+import { gestenLesen, gesteErgebnis, warten, schreibungenAbwarten, berlin } from "./_vt2609-kampagne.mjs";
 import { anfang } from "./_vt2609-gemeinsam.mjs";
 import { naviZu } from "./_a9-navi.mjs";
 import { gesteSpielen } from "./_vt2609-l3-anker.mjs";
 import { sousFaitInconnu } from "./_vt2609-l3-recours-verdikt.mjs";
-import { eindeutig } from "./_vt2609-l3-recours.mjs";
+import { eindeutig, PERIODE } from "./_vt2609-l3-recours.mjs";
 
 async function tabKlick(page, label) {
   return page.evaluate((label) => {
@@ -79,7 +79,10 @@ export const probe = {
       if (!e.ok) { for (const g of l) gesteErgebnis(o, g, "BLOCKED", { was }, e.grund); return null; }
       return e.wahl;
     };
-    const instant = (g, repli) => `${g.tag}T${(g.params || {}).stunde || repli}:00+02:00`;
+    // 09.10.2026, audit 4 : le décalage s'écrivait « +02:00 » en dur, l'heure
+    // d'été ; la fenêtre du LAUF 3 (26.11 au 09.12) est en heure d'hiver, et
+    // l'horloge tombait une heure à côté. `berlin()` lit le décalage à la date.
+    const instant = (g, repli) => berlin(g.tag, (g.params || {}).stunde || repli);
     if (!(await anfang(page, o))) { for (const g of gesten) gesteErgebnis(o, g, "BLOCKED", null, "session absente"); return; }
     const nav = await naviZu(page, o, "PLANUNG", "Material-QR");
     o.ok(nav.ok, `écran Material-QR atteint${nav.ok ? "" : " — " + nav.grund}`);
@@ -98,34 +101,109 @@ export const probe = {
           await tabKlick(page, "Prüfung");
           await warten(2000);
           o.mesure(`geste:${g6.id}:onglets`, await onglets(page));
-          const cartes = await page.evaluate(() => {
+          // 09.10.2026, audit 4 : « Foto » se lisait dans « Foto wird geladen »
+          // et « Foto nicht verfügbar » (PruefFoto) : une carte SANS photo
+          // passait pour une carte avec. La photo relue est l'image
+          // `.mat-pruef-foto`, et on lui laisse le temps de charger.
+          const lireCartes = () => page.evaluate(() => {
             const n = (s) => (s || "").replace(/\s+/g, " ").trim();
-            return [...document.querySelectorAll(".mat-pruef-grid article")].map((c, i) => ({ i, texte: n(c.innerText).slice(0, 350), aPhoto: !!c.querySelector("img") || /Foto/i.test(c.innerText || "") }));
+            return [...document.querySelectorAll(".mat-pruef-grid article")].map((c, i) => ({ i, texte: n(c.innerText).slice(0, 350), aPhoto: !!c.querySelector("img.mat-pruef-foto"), laedt: !!c.querySelector(".mat-laedt") }));
           });
+          let cartes = await lireCartes();
+          for (let i = 0; i < 20 && cartes.some((c) => c.laedt); i++) { await warten(500); cartes = await lireCartes(); }
           o.mesure(`geste:${g6.id}:pruefung_cartes`, cartes);
 
+          // ============================================================
+          //  09.10.2026, AUDIT 4 DU LAUF 3 : LE REFUS N'ARRIVAIT JAMAIS.
+          //  Trois fautes l'une sur l'autre (MaterialVerfolgung.jsx, onglet
+          //  Prüfung) : le motif était cherché par « Grund », que ni le label
+          //  ni le placeholder (« Warum wird die Rückgabe abgelehnt? ») ne
+          //  portent ; la confirmation était cherchée par « Ablehnen » alors
+          //  que le bouton dit « Ablehnung senden », et `klick` tombait sur le
+          //  « × Ablehnen » de la PREMIÈRE carte, qui REFERME le champ ; enfin
+          //  le verdict lisait le clic, pas la décision. Et la carte refusée
+          //  était la première de la liste, quelle qu'elle soit : refuser une
+          //  Rückgabe laisse l'homme DÉBITEUR du matériel, ce n'est pas un
+          //  tirage au sort. Désormais : la carte se choisit par ce que le
+          //  geste nomme (`artikel`, `ma`), ou elle est SEULE ; le bouton
+          //  « Ablehnen » attend la photo (il reste éteint tant qu'elle
+          //  charge) ; motif et envoi se font DANS la carte ; et le refus se
+          //  relit dans « Zuletzt entschieden » (puce « abgelehnt » et motif).
+          // ============================================================
+          const pg = g6.params || {};
+          const MOTIF = `VT2609 ${g6.tag} — Rückgabe nicht plausibel, bitte erneut vorbeibringen`;
           let refus = null;
-          const cible = cartes[0];
+          const candidates = cartes.filter((c) => (!pg.artikel || c.texte.includes(pg.artikel)) && (!pg.ma || c.texte.includes(pg.ma)));
+          if (cartes.length && candidates.length !== 1) {
+            refus = { ouvert: false, grund: candidates.length
+              ? `${candidates.length} Rückgaben attendent la Prüfung et le geste ne dit pas laquelle refuser (paramètres « artikel », « ma ») : refuser laisse l'homme débiteur, on ne tire pas au sort`
+              : `aucune carte en Prüfung ne porte « ${pg.artikel || ""} ${pg.ma || ""} »` };
+          }
+          const cible = !refus && candidates.length === 1 ? candidates[0] : null;
           if (cible) {
-            const ouvert = await page.evaluate((i) => {
+            // L'entête de la carte (« 📦 <Artikel> ») et le nom de l'homme
+            // désignent la carte au tour suivant, jamais son rang.
+            const marque = await page.evaluate((i) => {
+              const n = (s) => (s || "").replace(/\s+/g, " ").trim();
               const c = [...document.querySelectorAll(".mat-pruef-grid article")][i];
-              const b = c && [...c.querySelectorAll("button")].find((x) => /Ablehnen/i.test(x.innerText || ""));
-              if (!b || b.disabled) return false; b.click(); return true;
+              return c ? n((c.querySelector(".kf-item-t") || {}).innerText) + "|" + n((c.querySelector(".kf-item-z") || {}).innerText) : null;
             }, cible.i);
-            await warten(800);
-            if (ouvert) {
-              const motifPose = await feld(page, "Grund", "VT2609 — Rückgabe nicht plausibel, bitte erneut vorbeibringen").catch(() => false);
-              await warten(400);
-              const confirme = await klick(page, "Ablehnen");
-              await warten(2500);
-              const apres = await page.evaluate(() => {
-                const n = (s) => (s || "").replace(/\s+/g, " ").trim();
-                return [...document.querySelectorAll(".kf-liste .kf-item")].slice(0, 5).map((x) => n(x.innerText).slice(0, 250));
-              });
-              refus = { cible: cible.texte, ouvert, motifPose, confirme, apres, toast: await toasts(page) };
-            } else {
-              refus = { cible: cible.texte, ouvert: false, grund: "bouton « Ablehnen » absent ou désactivé sur la première carte" };
+            // Un seul aller-retour par acte, la carte retrouvée par sa marque
+            // à chaque fois (React peut l'avoir remontée entre deux).
+            const dansCarte = (acte, arg) => page.evaluate(({ marque, acte, arg }) => {
+              const n = (s) => (s || "").replace(/\s+/g, " ").trim();
+              const c = [...document.querySelectorAll(".mat-pruef-grid article")].find((x) =>
+                n((x.querySelector(".kf-item-t") || {}).innerText) + "|" + n((x.querySelector(".kf-item-z") || {}).innerText) === marque);
+              if (!c) return { ok: false, grund: "la carte visée a quitté la liste" };
+              const rouges = [...c.querySelectorAll(".kf-lt-akt button.btn-mini.red")];
+              if (acte === "ouvrir") {
+                if (c.querySelector("input.inp")) return { ok: true, deja: true };
+                const b = rouges[0];
+                if (!b || b.disabled) return { ok: false, grund: "bouton « Ablehnen » de la carte absent ou éteint (photo non chargée) après 15 s" };
+                b.click(); return { ok: true };
+              }
+              if (acte === "motif") {
+                const el = c.querySelector("input.inp");
+                if (!el) return { ok: false, grund: "champ « Warum wird die Rückgabe abgelehnt? » absent de la carte" };
+                const st = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set;
+                el.focus(); st.call(el, arg);
+                el.dispatchEvent(new Event("input", { bubbles: true }));
+                return { ok: true, gelesen: el.value };
+              }
+              // « Ablehnung senden » est le SECOND bouton rouge de la carte,
+              // sous le champ ; il reste éteint tant que le motif est vide
+              // (garde de l'app, respectée et non forcée).
+              const b = rouges[1];
+              if (!b) return { ok: false, grund: "bouton « Ablehnung senden » absent de la carte" };
+              if (b.disabled) return { ok: false, grund: "bouton « Ablehnung senden » éteint alors que le motif est posé" };
+              b.click(); return { ok: true };
+            }, { marque, acte, arg: arg === undefined ? null : arg });
+            let ouvert = { ok: false, grund: "bouton « Ablehnen » non essayé" };
+            for (let i = 0; i < 30 && !ouvert.ok; i++) {
+              ouvert = await dansCarte("ouvrir");
+              if (!ouvert.ok) await warten(500);
             }
+            await warten(600);
+            const motifPose = ouvert.ok ? await dansCarte("motif", MOTIF) : null;
+            await warten(500);
+            const confirme = motifPose && motifPose.ok ? await dansCarte("senden") : null;
+            // Relecture : la décision, pas le clic. La carte doit quitter la
+            // Prüfung et paraître dans « Zuletzt entschieden » avec la puce
+            // « abgelehnt » et le motif posé.
+            let entschieden = null;
+            if (confirme && confirme.ok) {
+              const art = String(marque || "").split("|")[0];
+              for (let i = 0; i < 24 && !entschieden; i++) {
+                await warten(500);
+                entschieden = await page.evaluate(({ art, motif }) => {
+                  const n = (s) => (s || "").replace(/\s+/g, " ").trim();
+                  const z = [...document.querySelectorAll(".kf-liste .kf-item")].find((x) =>
+                    n((x.querySelector(".kf-item-t") || {}).innerText) === art && n(x.innerText).includes(motif));
+                  return z ? n(z.innerText).slice(0, 250) : null;
+                }, { art, motif: MOTIF });
+              }
+            }
+            refus = { cible: cible.texte, marque, ouvert, motifPose, confirme, entschieden, toast: await toasts(page) };
           }
           o.mesure(`geste:${g6.id}:refus`, refus);
 
@@ -139,14 +217,15 @@ export const probe = {
           const rueckFaellig = vorschlaege.findIndex((v) => /Rückgabe fällig/i.test(v));
 
           const lu = { cartes_pruefung: cartes.length, avec_photo: cartes.filter((c) => c.aPhoto).length, refus, vorschlag_rueckgabe_faellig_vu: rueckFaellig >= 0, vorschlaege: vorschlaege.slice(0, 6) };
-          const refusOk = !!(refus && refus.confirme);
+          // Le refus compte quand la DÉCISION se relit, pas quand le clic part.
+          const refusOk = !!(refus && refus.entschieden);
           const photoOk = cartes.length > 0 && cartes.some((c) => c.aPhoto);
           if (refusOk && photoOk && rueckFaellig >= 0) {
             gesteErgebnis(o, g6, "PASS", lu);
           } else if (!cartes.length) {
-            gesteErgebnis(o, g6, "BLOCKED", lu, `aucune Rückgabe n'attend la Prüfung au 26.09 : rien à accepter, rien à refuser, aucune photo à relire. Les Rückgaben du monde sont des gestes de la famille ma-rueckgabe (l'homme rend, le Material accepte) et le registre les porte aux 30.09 et 01.10 ; ${vorschlaege.length} Vorschlag(s) ouvert(s) ce jour-là, dont « Rückgabe fällig » : ${rueckFaellig >= 0}`);
+            gesteErgebnis(o, g6, "BLOCKED", lu, `aucune Rückgabe n'attend la Prüfung au ${g6.tag} : rien à accepter, rien à refuser, aucune photo à relire. Les Rückgaben du monde sont des gestes de la famille ma-rueckgabe (l'homme rend, le Material accepte) et le registre les porte aux 30.09 et 01.10 ; ${vorschlaege.length} Vorschlag(s) ouvert(s) ce jour-là, dont « Rückgabe fällig » : ${rueckFaellig >= 0}`);
           } else {
-            gesteErgebnis(o, g6, "BLOCKED", lu, `${cartes.length} carte(s) en Prüfung ; photo relue : ${photoOk} ; refus posé et relu : ${refusOk} ; Vorschlag « Rückgabe fällig » vu : ${rueckFaellig >= 0}. La Teilrückgabe n'est pas un écran à part : c'est la même porte avec une Menge moindre, elle se joue côté Mitarbeiter (famille ma-rueckgabe)`);
+            gesteErgebnis(o, g6, "BLOCKED", lu, `${cartes.length} carte(s) en Prüfung ; photo relue : ${photoOk} ; refus posé et relu : ${refusOk}${refus && refus.grund ? ` (${refus.grund})` : ""} ; Vorschlag « Rückgabe fällig » vu : ${rueckFaellig >= 0}. La Teilrückgabe n'est pas un écran à part : c'est la même porte avec une Menge moindre, elle se joue côté Mitarbeiter (famille ma-rueckgabe)`);
           }
         }
       } catch (e) { gesteErgebnis(o, g6, "FAIL", null, String((e && e.message) || e).slice(0, 200)); }
@@ -196,7 +275,7 @@ export const probe = {
           if (idxNach >= 0 && navAushang.ok) {
             gesteErgebnis(o, g7, "PASS", lu, "");
           } else if (idxNach < 0) {
-            gesteErgebnis(o, g7, "BLOCKED", lu, `aucun Vorschlag « Nachbestellen » n'est ouvert au 28.09 (${vorschlaege.length} Vorschlag(s) en tout) : rien à traiter ; et l'Aushang (Schwarzes Brett) n'est pas au menu du profil material (${navAushang.grund || navAushang.aktiv}), conforme à la matrice des droits — la porte n'existe pas pour ce rôle, ce n'est pas un défaut`);
+            gesteErgebnis(o, g7, "BLOCKED", lu, `aucun Vorschlag « Nachbestellen » n'est ouvert au ${g7.tag} (${vorschlaege.length} Vorschlag(s) en tout) : rien à traiter ; et l'Aushang (Schwarzes Brett) n'est pas au menu du profil material (${navAushang.grund || navAushang.aktiv}), conforme à la matrice des droits — la porte n'existe pas pour ce rôle, ce n'est pas un défaut`);
           } else {
             gesteErgebnis(o, g7, "BLOCKED", lu, `Vorschlag « Nachbestellen » traité (clic ${nachbestellung && nachbestellung.clic}) — mais l'Aushang (Schwarzes Brett) n'est pas accessible au profil material (${navAushang.grund || navAushang.aktiv}), conforme à la matrice des droits : la porte n'existe pas pour ce rôle`);
           }
@@ -232,7 +311,19 @@ export const probe = {
           // passer pour sa perte. Un état se lit dans son mot d'état (« verloren »,
           // « defekt »), jamais dans un bouton qui le propose (leçon du faux vert
           // du pictogramme, 11.09).
-          const lire = (mots) => journal.find((l) => mots.every((m) => l.includes(m))) || null;
+          // 09.10.2026, audit 4 : une ligne du LAUF 2 (septembre) au même
+          // article et à la même Baustelle ne prouve rien pour le LAUF 3. La
+          // ligne commence par son instant (`berlinZeit`, « JJ.MM.AAAA, hh:mm ») ;
+          // seule compte une ligne datée dans la fenêtre du lauf, jusqu'au
+          // jour du geste compris.
+          const LAUF_VON = (g9.params || {}).laufVon || PERIODE.von;
+          const imLauf = (l) => {
+            const m = /^(\d{2})\.(\d{2})\.(\d{4})/.exec(l);
+            if (!m) return false;
+            const iso = `${m[3]}-${m[2]}-${m[1]}`;
+            return iso >= LAUF_VON && iso <= g9.tag;
+          };
+          const lire = (mots) => journal.find((l) => imLauf(l) && mots.every((m) => l.includes(m))) || null;
           const faits = {
             verlust_werkzeugkoffer_b06: lire(["Werkzeugkoffer", "B06", "verloren"]),
             verlust_funkgeraet_b04: lire(["Funkgerät", "B04", "verloren"]),
