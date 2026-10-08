@@ -221,3 +221,54 @@ export async function josanWahl(page, sel, wahl) {
     if (!o) return null; const t = o.querySelector(".jw-zeile-t").textContent; o.click(); return t;
   }, wahl);
 }
+
+// ------------------------------------------------------------
+//  WORTLAUT 473, LOT H2 : LE VERDICT D'UNE FONCTION DU DOCUMENT (les 469 du bloc BE), joué en local.
+//  Même doctrine que rezeptErgebnis : un PASS sans lecture est refusé, un FAIL ou un BLOCKED dit sa raison.
+//  Le registre du banc (seiten-abdeckung.test.js) lit tout BEWEIS-*.jsonl de docs/AUTOPILOT/VT2609 et
+//  colore une fonction par l'ancre que le geste nomme (`be`). Les lignes vont dans un fichier À PART
+//  (PROBE/H2/BEWEIS-H2-<profil>.jsonl) sous un identifiant à part (« H2|… ») : un rejeu local ne
+//  réécrit jamais une ligne du staging, il s'y ajoute.
+// ------------------------------------------------------------
+import { appendFileSync as _anf, mkdirSync as _mkd } from "node:fs";
+import { join as _join, dirname as _dirname } from "node:path";
+import { fileURLToPath as _f2p } from "node:url";
+const _H2 = _join(_dirname(_f2p(import.meta.url)), "..", "..", "..", "docs", "AUTOPILOT", "VT2609", "PROBE", "H2");
+export function beUrteil(anker, profil, statut, lu, grund, text) {
+  if (!["PASS", "FAIL", "BLOCKED"].includes(statut)) throw new Error("verdict inconnu " + statut);
+  if (statut === "PASS" && (!lu || !Object.keys(lu).length)) throw new Error(anker + " : un PASS sans lecture n'est pas un PASS");
+  if (statut !== "PASS" && !String(grund || "").trim()) throw new Error(anker + " : un " + statut + " dit sa raison");
+  const jetzt = new Date();
+  const zeile = { id: `H2|${profil}|${anker}`, tag: jetzt.toISOString().slice(0, 10), profil_geste: profil, spieler: profil,
+    rezept: "lot-h2-be", familie: "be-lokal", text: text || `${anker} (lokal, ?dev=dispo, ${process.env.LOTH_LOS || "Wortlaut 473 Lot H2"})`,
+    ref: { anker }, be: [anker], statut, grund: statut === "PASS" ? "" : String(grund), lu: lu || null, zeit: jetzt.toISOString() };
+  _mkd(_H2, { recursive: true });
+  _anf(_join(_H2, `BEWEIS-H2-${profil}.jsonl`), JSON.stringify(zeile) + "\n");
+  return zeile;
+}
+/** Joue une fonction du document : `fn` rend {statut, lu, grund} ; une exception devient BLOCKED. */
+export async function beSpielen(anker, profil, fn, tally) {
+  let r;
+  try { r = await fn(); } catch (e) { r = { statut: "BLOCKED", lu: null, grund: "exception : " + String((e && e.message) || e).slice(0, 240) }; }
+  if (r.statut === "PASS" && (!r.lu || !Object.keys(r.lu).length)) r = { statut: "BLOCKED", grund: "PASS sans lecture", lu: null };
+  beUrteil(anker, profil, r.statut, r.lu, r.grund);
+  tally && (tally[r.statut] = (tally[r.statut] || 0) + 1);
+  console.log(`${r.statut.padEnd(8)} ${anker} ${r.grund ? "— " + r.grund.slice(0, 220) : ""}`);
+  return r;
+}
+/** Change de profil SANS recharger la page : le monde de démo en mémoire survit (une scène montée
+ *  sous un profil se lit sous un autre). Passe par la porte de la coque (.side-wechsel). */
+export async function profilWechseln(page, name) {
+  const k = await page.$(".side-wechsel");
+  if (!k) return false;
+  await k.evaluate((e) => e.click());
+  await page.waitForSelector(".pw-tile", { timeout: 20000 }).catch(() => {});
+  const ok = await page.evaluate((n) => {
+    const t = [...document.querySelectorAll(".pw-tile")].find((e) => (e.querySelector(".pw-role")?.textContent || "").trim() === n);
+    if (!t) return false; t.click(); return true;
+  }, name);
+  if (!ok) return false;
+  await page.waitForSelector("[data-view]", { timeout: 30000 }).catch(() => {});
+  await bereit(page);
+  return true;
+}
