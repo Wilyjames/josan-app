@@ -61,6 +61,7 @@
 //    .fall.neubewertung, .fall.neubewertung.historie, .fall.neubewertung.ungeprueft
 // ============================================================
 import { useMemo, useState } from "react";
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
 import GeduldigesFeld from "../../../components/GeduldigesFeld.jsx";
@@ -1033,7 +1034,7 @@ export default function UnterkunftEntscheidung({
                       possible : toutes les offres ne sont pas à nous. */}
                   <label className="uke-feld" data-anker="unterkunft-entscheidung.fall.angebot.haus">
                     <span>{tt("Eigene Unterkunft")}</span>
-                    <select className="inp" value={ang.unterkunftId || ""}
+                    <JosanWahl className="inp" value={ang.unterkunftId || ""}
                       onChange={(ev) => {
                         const id = ev.target.value;
                         const u = (unterkuenfte || []).find((x) => x && x.id === id) || null;
@@ -1046,7 +1047,7 @@ export default function UnterkunftEntscheidung({
                       {(unterkuenfte || []).map((u) => (
                         <option key={u.id} value={u.id}>{u.name}</option>
                       ))}
-                    </select>
+                    </JosanWahl>
                   </label>
                   <label className="uke-feld" data-anker="unterkunft-entscheidung.fall.angebot.name">
                     <span>{tt("Angebot")}</span>

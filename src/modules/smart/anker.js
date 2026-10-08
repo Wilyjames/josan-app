@@ -100,6 +100,30 @@ export const SMART_ANKER = Object.freeze({
   DOSSIER_ABGELEHNT: "dossier.abgelehnt",
   DOSSIER_NICHT_LESBAR: "dossier.nicht-lesbar",
   DOSSIER_GEHZU: "dossier.gehzu",
+  // WORTLAUT 454 — le dossier qui DURE : son état, ses décisions, ses gestes
+  // (chacun avec son oui), et la liste des dossiers avec son adresse.
+  DOSSIER_ZUSTAND: "dossier.zustand",
+  DOSSIER_LOESUNG: "dossier.loesung",
+  DOSSIER_ERLEDIGT_VERMERK: "dossier.erledigt-vermerk",
+  DOSSIER_AUS_AKTE: "dossier.aus-akte",
+  DOSSIER_ENTSCHEIDUNGEN: "dossier.entscheidungen",
+  DOSSIER_ENTSCHEIDUNG: "dossier.entscheidung",
+  DOSSIER_GESTEN: "dossier.gesten",
+  DOSSIER_GESTE: "dossier.geste",
+  DOSSIER_BESTAETIGUNG: "dossier.bestaetigung",
+  DOSSIER_JA: "dossier.ja",
+  DOSSIER_ABBRECHEN: "dossier.abbrechen",
+  DOSSIER_QUITTUNG: "dossier.quittung",
+  DOSSIER_ZUR_LISTE: "dossier.zur-liste",
+  DOSSIERS_TOR: "dossiers.tor",
+  DOSSIERS_SCHLIESSEN: "dossiers.schliessen",
+  DOSSIERS: "dossiers.schirm",
+  DOSSIERS_REITER: "dossiers.reiter",
+  DOSSIERS_ZEILE: "dossiers.zeile",
+  DOSSIERS_LEER: "dossiers.leer",
+  DOSSIERS_NICHT_GELESEN: "dossiers.nicht-gelesen",
+  LAGE_DOSSIERS: "lage.dossiers",
+  LAGE_DOSSIERS_OEFFNEN: "lage.dossiers.oeffnen",
 });
 
 export const SMART_ANKER_LISTE = Object.freeze(Object.values(SMART_ANKER));

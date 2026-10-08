@@ -6,7 +6,9 @@
 import { tagGeplant, markeSetzen, markenVon } from "../lib/tagMarken.js";
 import { schichtLuecken, lueckeKurz } from "../lib/schichtVollstaendig.js";
 import { tagDuplizieren, tagUebertragen, zeileInWoche, kastenFortsetzen, zielBelegt, zielAnsicht, zielTage, DUP_MODUS } from "../lib/tagDuplizieren.js";
-import { zeilenBilden, spurenAnlegen, tagesDeckung, ausDerZeile, SPUREN, SPUR_CODES } from "../lib/schichtSpuren.js";
+import { zeilenBilden, spurenAnlegen, tagesDeckung, ausDerZeile, SPUREN, SPUR_CODES, ueberMitternacht } from "../lib/schichtSpuren.js";
+// Wortlaut 455, lot E : l'ordre des lignes, l'identité d'une semaine à l'autre, Ctrl+D.
+import { zeilenOrdnen, zeileVerschieben, istTagDuplizierenTaste, reihenfolgeFuerKopie, vorwocheVon, zeilenIdsVergeben } from "../lib/wochenplanZeilen.js";
 import { sollNormalisieren, sollText } from "../lib/sollBesetzung.js";
 import React from "react";
 import { C, css, FONT_STACK } from "../styles.js";
@@ -249,7 +251,7 @@ import { auftraegeLesen as smartAuftraegeLesen, auftragSetzen as smartAuftragSet
 import { aufschuebeLesen as smartAufschuebeLesen, spaeter as smartSpaeter } from "../lib/smart/aufschub.js";
 import { wacheNeu, wacheMerken } from "../lib/assistent/veille.js";
 import { planSchreibenTuer } from "../lib/assistent/planTuer.js";
-import { useWoerterbuch, useBilanzWochen } from "../modules/smart/hooks.js";
+import { useWoerterbuch, useBilanzWochen, useDossiers } from "../modules/smart/hooks.js";
 // 08.10.2026 · Wortlaut 455, lot C — « Was hat Josan verhindert ? » dans la Lage
 // (avec sa photo hebdomadaire), les chaînes et les variantes de la Lage, le
 // tiroir de Josan sur l'écran courant, et le retour d'un ordre de plan
@@ -260,6 +262,14 @@ import JosanTiroir from "../modules/smart/components/JosanTiroir.jsx";
 import { wochenbildFaellig } from "../lib/smart/bilanzWoche.js";
 import { josanZahlHier, tiroirKontext } from "../lib/smart/tiroir.js";
 import { planZuruecknehmenTuer } from "../lib/assistent/planZurueck.js";
+// Wortlaut 454 (08.10.2026) : le système des dossiers. Le registre (magasin,
+// états, gestes), la liste et ses trois piles, la chaîne d'un fait, le relais.
+import DossierListe from "../modules/smart/components/DossierListe.jsx";
+import { dossierFinden, dossierListe as dossierListeLesen, istDossierId, dossierVerlaufFuerSchirm,
+  dossiersAbgleichen, ketteFuerFakt, DOSSIER_STAND } from "../lib/smart/dossierBestand.js";
+import { traegerFuer, profilWort } from "../lib/assistent/staffelstab.js";
+import { kettenRepository } from "../lib/ketten/repository.js";
+import { useKoordination } from "../modules/koordination/hooks.js";
 // 07.10.2026 · SMART v2, lot D3 (relais entre profils, fenêtre « Tâches manquantes ») :
 // la réponse d'un relais revient dans le fil de l'assistant par la cloche du profil.
 import { useNotifications as useSmartMeldungen } from "../modules/notifications/hooks.js";
@@ -448,6 +458,7 @@ import { kraftstoffRepository } from "../modules/kraftstoff/repository.js";
 // région Unterkunft et Kraftstoff (fenêtre 2), lus par `menueWelt`.
 import { kraftstoffOffenZahl, belegeFehlenZahl } from "../modules/kraftstoff/index.js";
 import { unterkunftFehltListe, UnterkunftWaechter } from "../modules/unterkunft/index.js";
+import FgSchichtIndikator from "../modules/fahrgemeinschaft/components/FgSchichtIndikator.jsx";
 import { fahrgemeinschaftenRepository, fgProblemRepository, fgVorschlagRepository, maFgStatusAm, fahrtNachPlanaenderungListe, kraftstoffKonflikte, rolleAufTagen, FG_PROBLEM_EMPFAENGER } from "../modules/fahrgemeinschaft/index.js";
 import { schichtBereitschaft, BEREITSCHAFT_FARBE, BEREITSCHAFT_WORT } from "../lib/bereitschaft.js";
 // §5.2 : ce qui est PRÊT avant la Schicht, ce qui est COMPLET après.
@@ -574,7 +585,7 @@ import { AUSGABE_TYPEN, FIN_DEF, normFin, KM_EINHEIT, KM_KAT, isRegStorno, build
 // enfin, comme la suppression le fait depuis toujours. La fonction est PURE :
 // cet écran lui passe ce qu'il a lu, elle rend ce qu'il doit écrire.
 import { baustellenLoeschplan, baustelleSidecarsLoeschen, nachDuplikationReindexieren,
-  DUPLIKATION_PIPE_SPEICHER, DUPLIKATION_SCHICHT_SPEICHER } from "../lib/baustelleCascade.js";
+  DUPLIKATION_PIPE_SPEICHER, DUPLIKATION_SCHICHT_SPEICHER, nachZeilenLoeschungReindexieren } from "../lib/baustelleCascade.js";
 import { VERTRAGSARTEN, STEUERKLASSEN, steuerklasseLabel } from "../lib/vertrag.js";
 // Bloc 6 (Wortlaut 41/42) : les deux interrupteurs du master.
 import { setGlobalDemo, kuerzlichGeschrieben, antwortAnwenden } from "../lib/storage.js";
@@ -2512,12 +2523,19 @@ export default function App({account,onSignOut}={}){
   //  La porte arrive du PlanEdit (`tuerFuerName`), qui seul tient le contexte
   //  mémoïsé (documents, formations, disponibilités) : une porte, un contexte,
   //  jamais une seconde règle recopiée ici (garde G1 / U0.2).
-  const copyWeek=(srcI,tuerFuerNamen)=>{setData(d=>{const src=d.weeks[srcI];const m=revDate(src.monday);if(!m)return d;
+  const copyWeek=(srcI,tuerFuerNamen)=>{setData(d=>{const src0=d.weeks[srcI];const m=revDate(src0&&src0.monday);if(!m)return d;
     const nmon=new Date(m);nmon.setDate(m.getDate()+7);
     const jahr=nmon.getFullYear();
     if(jahr<JAHR_MIN||jahr>JAHR_MAX){toast(tt("Nur Jahre von 2000 bis 2099 — die Wochen-Nummer trägt zwei Ziffern."),"warn");return d;}
     const tag=weekTagFor(nmon);
     if(d.weeks.some(x=>x.tag===tag)){toast(tt("Zielwoche existiert bereits"),"warn");return d;}
+    // Wortlaut 455, lot E (concept §8.2) : « Woche kopieren → +7 Tage emporte les
+    // lignes avec elles ». Chaque ligne de la source reçoit son identifiant si
+    // elle n'en a pas, la copie le partage : la ligne se reconnaît d'une semaine
+    // à l'autre sans dépendre de son nom, et l'ordre retenu la suit.
+    const ids=zeilenIdsVergeben(src0);
+    const src=ids.vergeben?{...src0,blocks:ids.blocks}:src0;
+    const rf=reihenfolgeFuerKopie(src);
     const blocks=JSON.parse(JSON.stringify(src.blocks));
     // Wortlaut 378 (07.10.2026) : « abgerechnet als » n'est plus vidé. C'est
     // l'homme qui va au chantier (376) : il part avec la copie, et la porte le
@@ -2545,8 +2563,8 @@ export default function App({account,onSignOut}={}){
     //  identifiant NEUF sur chaque cellule — une copie n'hérite pas du passé
     //  de son modèle, elle n'hérite que de sa forme.
     // ============================================================
-    const w=wocheMitNeuenSids({tag,monday:nmon.toISOString(),blocks});
-    const weeks=[...d.weeks,w].sort((a,b)=>String(a.monday).localeCompare(String(b.monday)));
+    const w=wocheMitNeuenSids({tag,monday:nmon.toISOString(),blocks,...(rf?{reihenfolge:rf}:{})});
+    const weeks=[...d.weeks.map((x,i)=>i===srcI?src:x),w].sort((a,b)=>String(a.monday).localeCompare(String(b.monday)));
     // S97 (05.09.2026) : « Woche kopiert → … » se disait quoi qu'il arrive,
     // y compris quand aucune des semaines n'avait atteint le serveur. Le toast
     // de succès reste (la copie EST faite à l'écran) ; l'échec d'écriture a
@@ -4267,7 +4285,16 @@ function Dispo(props){
   // Lot C : une phrase du catalogue devient la question de l'assistant.
   const[assistentStart,setAssistentStart]=useState({text:"",t:0});
   // Lot F (concept V2 §8) : le dossier ouvert depuis « Warum ? », ou null.
+  // Wortlaut 454 : un id de FAIT à l'ouverture (depuis la Lage, la bande, la
+  // loupe), puis l'id du DOSSIER gardé dès que le registre l'a rendu.
   const[smartDossier,setSmartDossier]=useState(null);
+  // Wortlaut 454 : la liste des dossiers, ouverte sur une pile, ou null.
+  const[dossierStapel,setDossierStapel]=useState(null);
+  const smartDossiers=useDossiers();
+  // Wortlaut 454 : le registre des décisions nommées et des reports de la
+  // Koordination. Les décisions nommées FERMENT leur fait (`welt.akten`) ; un
+  // dossier décidé quitte donc la Lage comme il quitte l'Entscheidungsfeld.
+  const koSchale=useKoordination({drole});
   // Lot J (fenêtre Reprise) : l'écran du Lohn remonte { monatNichtAbschliessbar }
   // quand il a lu sa Prüfung ; tant qu'il n'a pas été ouvert, la clé reste
   // absente et la règle dit « nicht gelesen ». La coque ne recalcule rien.
@@ -4277,6 +4304,11 @@ function Dispo(props){
   // Lot H (clause 384 réponse 9, clause 392) : le Wörterbuch de la maison.
   const smartWb=useWoerterbuch();
   const smartAufschuebe=useMemo(()=>smartAufschuebeLesen(smartSpeicher()),[smartAufschubTick]);
+  // Wortlaut 454 : les reports de l'appareil ET ceux de la Koordination (la
+  // porte que le dossier appelle). Un des deux non lu : on garde l'appareil
+  // seul, comme hier, et rien ne passe pour un report absent.
+  const smartAufschuebeAlle=useMemo(()=>Array.isArray(smartAufschuebe)&&Array.isArray(koSchale.entscheidungAufschuebe)
+    ?[...smartAufschuebe,...koSchale.entscheidungAufschuebe]:smartAufschuebe,[smartAufschuebe,koSchale.entscheidungAufschuebe]);
   // 07.10.2026 · SMART v2, lot J partie 2 (concept V2 §3 ligne Erfahrung, §7.4.7) —
   // LES CHANTIERS DE LA SEMAINE AFFICHÉE, les leçons qui les concernent, et le
   // Beifahrer du plan. Les leçons : la MÊME lecture pour la Lage (compte de la
@@ -4366,8 +4398,13 @@ function Dispo(props){
     // pas lus : la file dit alors « nicht gemessen », jamais « rien à faire ».
     fahrtNachPlanaenderung:fahrtNachPlanaenderungListe({week,einsaetze:week?weekEinsaetze(week):null,
       fahrgemeinschaften:fgMenueQ.isSuccess&&Array.isArray(fgMenueQ.data)?fgMenueQ.data:null}),
+    // Wortlaut 454 : les décisions NOMMÉES ferment leur entrée, et rien d'autre
+    // ne la ferme (lib/entscheidungen.js). Tant que la Koordination n'a pas
+    // répondu, la clé reste absente : on ne ferme rien sur un inconnu.
+    akten:koSchale.gelesen?koSchale.entscheidungen:undefined,
   }),[week,ub.laedt,ub.badge,lnOffen,props.lohnAbrechnungUngesehen,props.lohnIstAbweichung,antraege,
-    anfragenMenue,ukFehltMenue,fgMenueQ.isSuccess,fgMenueQ.data,data.stammdaten,lnMenue,nkMenue,matMenue,fzVorschau,matVorschau,lohnVorschau]);
+    anfragenMenue,ukFehltMenue,fgMenueQ.isSuccess,fgMenueQ.data,data.stammdaten,lnMenue,nkMenue,matMenue,fzVorschau,matVorschau,lohnVorschau,
+    koSchale.gelesen,koSchale.entscheidungen]);
   const fileZaehler=useMemo(()=>zaehlerFuerMenue(drole,menueWelt),[drole,menueWelt]);
   const fileUnvollstaendig=useMemo(()=>zaehlerUnvollstaendig(drole,menueWelt),[drole,menueWelt]);
   // ============================================================
@@ -4386,19 +4423,15 @@ function Dispo(props){
   const lageQuelle=(q)=>q.isSuccess?(Array.isArray(q.data)?q.data:[]):(q.isError?null:undefined);
   const lageZusatz=useMemo(()=>lageQuellenAus({ketten:lageQuelle(kettenLageQ),projekte:lageQuelle(projekteLageQ)}),
     [kettenLageQ.isSuccess,kettenLageQ.isError,kettenLageQ.data,projekteLageQ.isSuccess,projekteLageQ.isError,projekteLageQ.data]);
-  // Le bilan : les photos de la file, les décisions nommées et les reports de
-  // l'équipe (registre de la Koordination), le journal.
+  // Le bilan : les photos de la file, les décisions nommées (registre de la
+  // Koordination, déjà lu par la coque), les reports, le journal.
   const bilanzW=useBilanzWochen({aktiv:bilanzSichtbar});
-  const koordBilanzQ=useQuery({queryKey:["koordination","bilanz"],enabled:bilanzSichtbar,
-    queryFn:async()=>(await import("../modules/koordination/repository.js")).koordinationRepository.uebersicht({drole})});
   const verlaufBilanzQ=useQuery({queryKey:["eventlog","bilanz"],enabled:bilanzSichtbar,queryFn:()=>verlaufListe()});
-  const bilanzAkten=koordBilanzQ.isSuccess&&koordBilanzQ.data?(koordBilanzQ.data.entscheidungen||[]):null;
+  const bilanzAkten=koSchale.gelesen?(koSchale.entscheidungen||[]):null;
   const bilanzFile=useMemo(()=>bilanzSichtbar?entscheidungenAlle({...menueWelt,...(bilanzAkten?{akten:bilanzAkten}:{})}):null,
     [bilanzSichtbar,menueWelt,bilanzAkten]);
-  const bilanzAufschuebe=useMemo(()=>{
-    const team=koordBilanzQ.isSuccess&&koordBilanzQ.data?(koordBilanzQ.data.entscheidungAufschuebe||[]):null;
-    if(team===null&&smartAufschuebe===null)return null;
-    return [...(team||[]),...(smartAufschuebe||[])];},[koordBilanzQ.isSuccess,koordBilanzQ.data,smartAufschuebe]);
+  // Les reports de l'appareil ET de la Koordination (Wortlaut 454), la même liste que le Kompass.
+  const bilanzAufschuebe=smartAufschuebeAlle;
   // LA PHOTO DE LA SEMAINE : la première ouverture de la Lage dans la semaine,
   // par l'un des quatre profils, la pose. La porte refuse une seconde photo ;
   // la garde évite de la redemander à chaque rendu.
@@ -4556,7 +4589,9 @@ function Dispo(props){
     // S08 (05.09, KONF2) : « ouvre PRECISEMENT l'homme sans taux » — l'ecran
     // seul laissait le Lohnbuero chercher Piotr parmi les 66. Le nom vient de
     // la REGLE (`z.name`), jamais devine ici.
-    if(z.view==="loehne"&&z.name)setSatzZiel({name:z.name,t:Date.now()});};
+    if(z.view==="loehne"&&z.name)setSatzZiel({name:z.name,t:Date.now()});
+    // Wortlaut 454 : un dossier passé par la cloche (le relais) s'ouvre lui-même.
+    if(z.dossierId){setDossierStapel(null);setSmartDossier(z.dossierId);}};
   // ============================================================
   //  07.10.2026 · CLAUSE 407, LOT N1 — CHAQUE ENDROIT A UNE ADRESSE.
   //  (docs/KONZEPT-NAVIGATION-2026-10-07.md §3.1 ; clause 417 : 1A, 2B.)
@@ -4582,6 +4617,7 @@ function Dispo(props){
   useEffect(()=>ortAbonnieren(setOrtDerSchirme),[]);
   const ortObjekt=(()=>{
     if(smartDossier)return{art:"dossier",id:smartDossier};
+    if(dossierStapel)return{art:"dossiers",stapel:dossierStapel};
     const pc=ortDerSchirme.phasec;
     if(pc&&pc.schirm==="akte"&&pc.baustelleKey){const o=akteObjekt(data.weeks,pc.baustelleKey);if(o)return o;}
     if(view==="plan"&&ortDerSchirme.kasten!=null)return{art:"kasten",bi:ortDerSchirme.kasten};
@@ -4592,6 +4628,9 @@ function Dispo(props){
   const ortGeschrieben=useRef(false);
   const ortZiel=useRef(null);
   const ortDossierWartet=useRef(null);
+  // Wortlaut 454 : quand l'id du fait devient l'id du dossier gardé, l'adresse
+  // se REMPLACE (Retour ne doit pas revenir sur le même dossier sous un autre nom).
+  const ortErsetzenNaechst=useRef(false);
   const ortSchreiben=(pfad,ersetzen)=>{try{
     if(window.location.pathname===pfad)return;
     const z=pfad+window.location.search;
@@ -4601,6 +4640,7 @@ function Dispo(props){
   // fil d'Ariane quand on remonte d'un niveau.
   const objektSchliessen=(ausser)=>{
     if(smartDossier&&ausser!=="dossier")setSmartDossier(null);
+    if(dossierStapel&&ausser!=="dossiers"&&ausser!=="dossier")setDossierStapel(null);
     const pc=phaseCStand();
     if(pc&&pc.schirm==="akte"&&ausser!=="akte")phaseCSchliessen();
     if(ortDerSchirme.kasten!=null&&ausser!=="kasten")setPlanZiel({zu:true,t:Date.now()});
@@ -4631,22 +4671,102 @@ function Dispo(props){
     else if(o.art==="akte"){const k=akteSchluessel(data.weeks,o);
       if(k)phaseCOeffnen({schirm:"akte",baustelleKey:k});else nichtMehr();}
     else if(o.art==="dossier"){ortDossierWartet.current=o.empreinte;ortDossierAufloesen();}
+    else if(o.art==="dossiers"){setSmartDossier(null);setDossierStapel(o.stapel||DOSSIER_STAND.OFFEN);}
     else if(o.art==="person"){
       // Par l'empreinte de l'id, jamais par l'id : un id peut être le nom.
       const id=idZurEmpreinte((data.stammdaten.mitarbeiter||[]).map(m=>m&&m.id),o.empreinte);
       if(id)setPersonZiel({id,t:Date.now()});else nichtMehr();}};
   // Le dossier se retrouve par son empreinte parmi les décisions du profil ;
   // tant que la file n'est pas lue, il attend (effet ci-dessous).
-  const ortDossierAufloesen=()=>{const e=ortDossierWartet.current;if(!e||!menueWelt)return;
-    let ids;try{ids=entscheidungenFuer(drole,menueWelt).map(x=>x&&x.id);}catch{ids=[];}
-    if(!ids.length)return;
+  // Wortlaut 454 : et parmi les dossiers GARDÉS, qui survivent à leur fait.
+  const ortDossierAufloesen=()=>{const e=ortDossierWartet.current;if(!e)return;
+    const gespeichert=smartDossiers.liste;
+    let ids=[];if(menueWelt){try{ids=entscheidungenFuer(drole,menueWelt).map(x=>x&&x.id);}catch{ids=[];}}
+    const dIds=Array.isArray(gespeichert)?gespeichert.map(d=>d&&d.id):[];
+    const id=idZurEmpreinte([...dIds,...ids],e);
+    if(id){ortDossierWartet.current=null;setSmartDossier(id);return;}
+    if(!Array.isArray(gespeichert)||!ids.length)return;
     ortDossierWartet.current=null;
-    const id=idZurEmpreinte(ids,e);
-    if(id)setSmartDossier(id);else props.toast&&props.toast(tt("Nicht mehr vorhanden"),"warn");};
+    props.toast&&props.toast(tt("Nicht mehr vorhanden"),"warn");};
   const ortAnwendenRef=useRef(ortAnwenden);
   // Les deux références suivent le dernier rendu (jamais écrites pendant le rendu).
   useEffect(()=>{ortPfadRef.current=ortPfad;ortAnwendenRef.current=ortAnwenden;});
-  useEffect(()=>{ortDossierAufloesen();},[menueWelt,drole]);
+  useEffect(()=>{ortDossierAufloesen();},[menueWelt,drole,smartDossiers.liste]);
+  // ============================================================
+  //  WORTLAUT 454 · 08.10.2026 — LE SYSTÈME DES DOSSIERS DANS LA COQUE.
+  //  (« Le system des dossier doit etre programmer.. »)
+  //
+  //  ① UN DOSSIER NAÎT SUR UN FAIT. Ouvert depuis la Lage, la bande ou la
+  //    loupe, `smartDossier` porte l'id du FAIT ; le registre rend le dossier
+  //    en cours (ou en ouvre un), et `smartDossier` prend l'id du DOSSIER :
+  //    c'est lui qui survit au fait.
+  //  ② LA FILE PARLE, LE DOSSIER CONSTATE. À chaque lecture de la file, les
+  //    dossiers non erledigt se rapprochent d'elle par le juge de la maison
+  //    (`entscheidungAbgleich`) ; rien n'est écrit si rien n'a changé.
+  //  ③ CHAQUE GESTE PASSE PAR SA PORTE, avec un oui dans la page et sa ligne
+  //    au Verlauf (dossierRepository).
+  // ============================================================
+  const dossierWer=()=>akteurPerson(verlaufAkteur())||DROLE_LABEL[drole]||drole;
+  const dossierWoche=week&&week.monday?isoDay(revDate(week.monday)):null;
+  const dossierAkte=useMemo(()=>smartDossier?dossierFinden(smartDossiers.liste,smartDossier):null,
+    [smartDossier,smartDossiers.liste]);
+  const dossierFaktId=dossierAkte?dossierAkte.faktId:(smartDossier&&!istDossierId(smartDossier)?smartDossier:null);
+  const dossierUebersicht=useMemo(()=>dossierListeLesen(smartDossiers.liste,{profil:drole}),[smartDossiers.liste,drole]);
+  const dossierAnlegenLaeuft=useRef(null);
+  useEffect(()=>{
+    if(!smartDossier||istDossierId(smartDossier))return;
+    const l=smartDossiers.liste;if(!Array.isArray(l))return;
+    let fakt=null;
+    if(menueWelt){try{fakt=entscheidungenFuer(drole,menueWelt).find(x=>x&&x.id===smartDossier&&!x.nichtGemessen)||null;}catch{fakt=null;}}
+    const schon=dossierFinden(l,smartDossier);
+    // Le dossier en cours, ou un dossier erledigt dont le fait n'est pas revenu.
+    if(schon&&(schon.stand!==DOSSIER_STAND.ERLEDIGT||!fakt)){ortErsetzenNaechst.current=true;setSmartDossier(schon.id);return;}
+    if(!fakt||dossierAnlegenLaeuft.current===smartDossier)return;
+    dossierAnlegenLaeuft.current=smartDossier;
+    const faktId=smartDossier;
+    smartDossiers.anlegen({fakt,profil:drole,wer:dossierWer(),rolle:drole,woche:dossierWoche,jetzt:new Date().toISOString()})
+      .then(r=>{if(r&&r.dossier){ortErsetzenNaechst.current=true;setSmartDossier(cur=>cur===faktId?r.dossier.id:cur);}})
+      .catch(err=>console.warn("[dossier] anlegen",err))
+      .finally(()=>{dossierAnlegenLaeuft.current=null;});
+  },[smartDossier,smartDossiers.liste,menueWelt,drole]);
+  const dossierAbgleichLaeuft=useRef(false);
+  useEffect(()=>{
+    const l=smartDossiers.liste;
+    if(!Array.isArray(l)||!l.length||!menueWelt||dossierAbgleichLaeuft.current)return;
+    const jetzt=new Date().toISOString();
+    let probe;try{probe=dossiersAbgleichen(l,{welt:menueWelt,profil:drole,woche:dossierWoche,jetzt});}catch{probe=null;}
+    if(!probe||!probe.geaendert)return;
+    dossierAbgleichLaeuft.current=true;
+    smartDossiers.abgleichen({welt:menueWelt,profil:drole,woche:dossierWoche,jetzt})
+      .catch(err=>console.warn("[dossier] abgleichen",err))
+      .finally(()=>{dossierAbgleichLaeuft.current=false;});
+  },[smartDossiers.liste,menueWelt,drole,dossierWoche]);
+  // La chaîne du fait : lue seulement quand un dossier est ouvert.
+  const dossierKettenQ=useQuery({queryKey:["ketten","dossier-liste"],queryFn:()=>kettenRepository.liste(),enabled:!!dossierAkte});
+  const dossierKette=useMemo(()=>dossierAkte&&dossierKettenQ.isSuccess?ketteFuerFakt(dossierKettenQ.data,dossierAkte.fakt):null,
+    [dossierAkte,dossierKettenQ.isSuccess,dossierKettenQ.data]);
+  const dossierKetteStandQ=useQuery({queryKey:["ketten","dossier-stand",dossierKette?dossierKette.id:""],
+    queryFn:()=>kettenRepository.dossierStand({ketteId:dossierKette.id}),enabled:!!dossierKette});
+  const dossierKetten=!dossierAkte||!dossierKettenQ.isSuccess?null
+    :!dossierKette?{kette:null}:(dossierKetteStandQ.isSuccess?dossierKetteStandQ.data:null);
+  const dossierTraeger=useMemo(()=>{const f=dossierAkte&&dossierAkte.fakt;if(!f)return [];
+    return traegerFuer({besitzer:f.besitzer,ansicht:f.ziel,profil:drole}).map(code=>({code,label:profilWort(code)}));},[dossierAkte,drole]);
+  const dossierZu=()=>{setSmartDossier(null);setDossierStapel(null);};
+  const dossierGeste=async(art,args)=>{const a=dossierAkte;
+    if(!a)return{refus:{code:"unbekannt",text:"Dieses Dossier gibt es nicht."}};
+    const basis={...args,id:a.id,wer:dossierWer(),rolle:drole};
+    if(art==="entscheiden")return smartDossiers.entscheiden(basis);
+    if(art==="aufschieben")return smartDossiers.aufschieben(basis);
+    if(art==="loesung")return smartDossiers.loesungBestaetigen(basis);
+    if(art==="wieder")return smartDossiers.wiederOeffnen(basis);
+    if(art==="weitergeben")return smartDossiers.weitergeben(basis);
+    if(art==="kette"){
+      const r=await smartDossiers.ketteVermerken({id:a.id,ketteId:dossierKette?dossierKette.id:null,wer:dossierWer(),rolle:drole});
+      if(r&&r.refus)return r;
+      const f=a.fakt||{};dossierZu();
+      if(f.ziel)go(f.ziel,f.anker?{anker:f.anker}:undefined);
+      return r;}
+    return{refus:{code:"unbekannt",text:"Unbekannter Schritt."}};};
   // Au montage : l'adresse du chargement (lien, rechargement, retour après
   // la fin de session) est relue une fois.
   useEffect(()=>{if(typeof window==="undefined"||!window.location)return;
@@ -4660,7 +4780,8 @@ function Dispo(props){
   useEffect(()=>{if(typeof window==="undefined"||!window.history)return;
     const z=ortZiel.current;
     if(z){if(z.pfad===ortPfad){ortZiel.current=null;ortSchreiben(ortPfad,true);}return;}
-    ortSchreiben(ortPfad,!ortGeschrieben.current);ortGeschrieben.current=true;
+    const ersetzen=!ortGeschrieben.current||ortErsetzenNaechst.current;ortErsetzenNaechst.current=false;
+    ortSchreiben(ortPfad,ersetzen);ortGeschrieben.current=true;
   },[ortPfad]);
   const linkKopieren=()=>{const url=window.location.origin+ortPfad;
     const ok=()=>props.toast&&props.toast(tt("Link kopiert"),"ok");
@@ -4675,6 +4796,7 @@ function Dispo(props){
   const blockTitel=(w,bi)=>{const b=w&&w.blocks&&w.blocks[bi];return b?((b.titles||[]).find(Boolean)||""):"";};
   const fadenSache=(()=>{const o=ortObjekt;if(!o)return null;
     if(o.art==="dossier")return{art:"dossier",text:tt("Dossier")};
+    if(o.art==="dossiers")return{art:"dossiers",text:tt("Dossiers")};
     if(o.art==="kasten")return{art:"kasten",text:blockTitel(data.weeks[wi],o.bi)};
     if(o.art==="akte"){const k=akteSchluessel(data.weeks,o);const i=k?data.weeks.findIndex(w=>w.tag===k.split("|")[0]):-1;
       const t=i>=0?blockTitel(data.weeks[i],o.bi):"";return{art:"akte",text:t?tt("Akte")+" · "+t:tt("Akte")};}
@@ -4997,8 +5119,14 @@ function Dispo(props){
             repli VOULU, et il est le seul à survivre au rechargement. Les deux
             gestes sont séparés : refermer d'un clic n'a jamais rien mémorisé,
             et le faire soudain mémoriser surprendrait tout le monde. */}
+        {/* 08.10.2026 · clause 441 et charte : UN NOM ABREGE DOIT RESTER
+            LISIBLE QUELQUE PART. Le span de cet en-tete s ellipse quand la
+            place manque (regle du 18.07, une ligne et une ellipse), et il n
+            avait AUCUN title : le nom coupe etait alors perdu, ce que la
+            charte interdit et ce que le banc p3.coque ⑭ reproche a son
+            jumeau de la coque. Le nom entier est donc toujours a portee. */}
         <button className="side-grp-h" data-anker={"menue-gruppe-kopf-"+grp}
-          aria-expanded={gopen} aria-controls={"menue-gruppe-b-"+grp}
+          aria-expanded={gopen} aria-controls={"menue-gruppe-b-"+grp} title={tt(grp)}
           onClick={()=>{if(zugeklappt)menueSetzen(menueZuSchalten(menueGeraet,grp));setOpenGrp(gopen?null:grp);}}>
           <span>{tt(grp)}</span>
           {gztext&&<i className={"grp-alert"+(gz.zahl==null?" grp-alert-stumm":"")}
@@ -5315,7 +5443,7 @@ function Dispo(props){
           à décider, trois phrases au plus ; elle se tait sur l'écran du
           Kompass ; « Später » écrit un report sur l'appareil, que le Kompass
           relit (la liste `aufschuebe` que cette coque passait à null). */}
-      <JosanBand beifahrer={beifahrerFuer(drole,view,menueWelt,{jetzt:new Date().toISOString(),aufschuebe:smartAufschuebe,erlaubt:allow,
+      <JosanBand beifahrer={beifahrerFuer(drole,view,menueWelt,{jetzt:new Date().toISOString(),aufschuebe:smartAufschuebeAlle,erlaubt:allow,
           // lot J partie 2 : le Beifahrer du plan (sur le plan seulement) et les leçons de l'Erfahrung.
           planSaetze:view==="plan"?planSaetze:undefined,lektionen:erfahrungLage.lektionen,baustellen:wochenBaustellen})}
         onGehZu={(a)=>go(a.view,a.anker?{anker:a.anker}:undefined)}
@@ -5330,13 +5458,34 @@ function Dispo(props){
       {/* Clause 427 (« la partie dossier doit etre mieux designer ») : un voile
           derrière le tiroir, qui le referme au toucher, et un en-tête marqué du
           signe de Josan. Les ancres ne bougent pas. */}
-      {smartDossier&&<div className="jd-tiroir-schleier no-print" aria-hidden="true" onClick={()=>setSmartDossier(null)}/>}
+      {/* Wortlaut 454 : le tiroir porte le DOSSIER gardé (`akte`) avec son état,
+          ses décisions et ses gestes, ou la LISTE des dossiers. Le bouton du haut
+          ne ferme pas le dossier (seule une décision le ferme) : il revient d'où
+          l'on venait. Le voile et Échap referment tout. */}
+      {(smartDossier||dossierStapel)&&<div className="jd-tiroir-schleier no-print" aria-hidden="true" onClick={dossierZu}/>}
       {smartDossier&&<aside className="jd-tiroir" data-anker="dossier.tor" aria-label={tt("Dossier")}
-        onKeyDown={(e)=>{if(e.key==="Escape")setSmartDossier(null);}}>
+        onKeyDown={(e)=>{if(e.key==="Escape")dossierZu();}}>
         <div className="jd-tiroir-kopf"><span className="jd-tiroir-titel"><JosanMarke/><b>{tt("Dossier")}</b></span>
-          <button type="button" className="jd-g" data-anker="dossier.schliessen" onClick={()=>setSmartDossier(null)}>{tt("Dossier schließen")}</button></div>
-        <DossierSchirm dossier={dossierFuer(smartDossier,{welt:menueWelt,profil:drole,aufschuebe:smartAufschuebe,jetzt:new Date().toISOString()})}
-          onGehZu={(z)=>{setSmartDossier(null);go(z.view,z.anker?{anker:z.anker}:undefined);}}/>
+          <span className="jd-tiroir-knoepfe">
+            <button type="button" className="jd-g" data-anker="dossier.zur-liste"
+              onClick={()=>{setSmartDossier(null);setDossierStapel(dossierStapel||(dossierAkte?dossierAkte.stand:DOSSIER_STAND.OFFEN));}}>{tt("Alle Dossiers")}</button>
+            <button type="button" className="jd-g" data-anker="dossier.schliessen"
+              onClick={()=>{if(dossierStapel)setSmartDossier(null);else dossierZu();}}>{tt("Zurück")}</button>
+          </span></div>
+        <DossierSchirm dossier={dossierFuer(dossierFaktId||smartDossier,{welt:menueWelt,profil:drole,aufschuebe:smartAufschuebeAlle,
+            ketten:dossierKetten,verlauf:dossierVerlaufFuerSchirm(dossierAkte),akte:dossierAkte,jetzt:new Date().toISOString()})}
+          akte={dossierAkte} onGeste={dossierGeste} traeger={dossierTraeger}
+          mitKette={!!(dossierKette&&dossierAkte&&dossierAkte.fakt&&dossierAkte.fakt.ziel)}
+          jetzt={new Date().toISOString()}
+          onListe={()=>{setSmartDossier(null);setDossierStapel(DOSSIER_STAND.OFFEN);}}
+          onGehZu={(z)=>{dossierZu();go(z.view,z.anker?{anker:z.anker}:undefined);}}/>
+      </aside>}
+      {!smartDossier&&dossierStapel&&<aside className="jd-tiroir" data-anker="dossiers.tor" aria-label={tt("Dossiers")}
+        onKeyDown={(e)=>{if(e.key==="Escape")dossierZu();}}>
+        <div className="jd-tiroir-kopf"><span className="jd-tiroir-titel"><JosanMarke/><b>{tt("Dossiers")}</b></span>
+          <button type="button" className="jd-g" data-anker="dossiers.schliessen" onClick={dossierZu}>{tt("Zurück")}</button></div>
+        <DossierListe liste={dossierUebersicht} stapel={dossierStapel} onStapel={setDossierStapel}
+          onOeffnen={(id)=>setSmartDossier(id)} onLage={()=>{dossierZu();go("lage");}}/>
       </aside>}
       {/* 07.10.2026 · SMART v2, lot B (clause 384, réponse 1) — LA LAGE, écran
           d'arrivée de chaque profil : le Kompass y déménage depuis l'écran de
@@ -5345,7 +5494,7 @@ function Dispo(props){
           variantes, leçons) arrivent `undefined` : la Lage écrit « nicht
           gemessen » et le mot de ce qui manque, jamais zéro. */}
       {view==="lage"&&<div data-anker="lage.tor"><LageSchirm drole={drole} name={akteurPerson(verlaufAkteur())||""} jetzt={new Date().toISOString()}
-        lage={lageFuer(drole,menueWelt,{jetzt:new Date().toISOString(),aufschuebe:smartAufschuebe,erlaubt:allow,
+        lage={lageFuer(drole,menueWelt,{jetzt:new Date().toISOString(),aufschuebe:smartAufschuebeAlle,erlaubt:allow,
           quellen:{auftraege:smartAuftraegeLesen(smartSpeicher()),lektionen:erfahrungLage.lektionen,
             // Wortlaut 455, lot C : les chaînes qui courent et les variantes ouvertes.
             ketten:lageZusatz.ketten,varianten:lageZusatz.varianten}})}
@@ -5357,6 +5506,7 @@ function Dispo(props){
         onVertagen={(a)=>{smartSpaeter(smartSpeicher(),{aufgabe:a,wer:akteurPerson(verlaufAkteur())||DROLE_LABEL[drole]||drole});setSmartAufschubTick(t=>t+1);}}
         onAuftragAnnehmen={(a)=>{smartAuftragSetzen(smartSpeicher(),a&&a.id,SMART_AUFTRAG_STAND.ERLEDIGT);setSmartAufschubTick(t=>t+1);}}
         onAuftragVerwerfen={(a)=>{smartAuftragSetzen(smartSpeicher(),a&&a.id,SMART_AUFTRAG_STAND.VERWORFEN,"Verworfen");setSmartAufschubTick(t=>t+1);}}
+        dossiers={dossierUebersicht} onDossiers={(k)=>{setSmartDossier(null);setDossierStapel(k);}}
         onDossier={(s)=>setSmartDossier(s&&s.id?s.id:null)}/></div>}
         {/* 01.10.2026 · QM3 (fenêtre 5) — L ÜBERSICHT DU QUALITÄTSMANAGER.
             Wilfrid, le 01.10 : « il manque un module dans ce profil
@@ -5783,7 +5933,7 @@ function Dispo(props){
         champ de question (mêmes portes que l'écran de l'assistant) et le
         chemin vers la conversation entière. */}
     {allow.includes("assistent")&&(()=>{
-      const hier=josanZahlHier(drole,view,menueWelt,{jetzt:new Date().toISOString(),aufschuebe:smartAufschuebe,erlaubt:allow,
+      const hier=josanZahlHier(drole,view,menueWelt,{jetzt:new Date().toISOString(),aufschuebe:smartAufschuebeAlle,erlaubt:allow,
         planSaetze:view==="plan"?planSaetze:undefined,lektionen:erfahrungLage.lektionen,baustellen:wochenBaustellen});
       return <div className="jt-tor" data-anker="josan-tiroir.tor">
         <JosanKnopf zahl={hier} beruf={assistentBeruf(drole)} onOeffnen={()=>setJosanTiroir(true)}/>
@@ -6105,7 +6255,7 @@ function wbStatus(D){
 // que le catalogue STATUS, pour qu'ils ne puissent plus diverger), jamais de la
 // classe de couleur. Le drapeau `kritisch` garde sa couleur et son ⚠ : ce n'est
 // pas un statut, il ne s'affiche donc pas comme tel.
-function WochenboardGrid({week,conf,bestVon,search,filters,maxH,qualis,arbzg,onOpen,onAddDay,onDelSchicht,onTagAktivieren,onDuplizieren,onSpuren,onSoll,onLoeschen}){
+function WochenboardGrid({week,conf,bestVon,search,filters,maxH,qualis,arbzg,onOpen,onAddDay,onDelSchicht,onTagAktivieren,onDuplizieren,onSpuren,onSoll,vorwoche=null,onVerschieben=null,onLoeschen}){
   // Wortlaut 374 : l'état du compteur de l'incomplet (filtre et saut). Posé
   // AVANT le retour anticipé : un hook ne vit jamais derrière une condition.
   const [nurLuecken,setNurLuecken]=useState(false);
@@ -6122,6 +6272,16 @@ function WochenboardGrid({week,conf,bestVon,search,filters,maxH,qualis,arbzg,onO
   const tagFuer=(w)=>{if(!w||!w.monday)return -1;const h=isoDay(new Date());for(let d=0;d<7;d++){const dt=dayDate(w.monday,d);if(dt&&isoDay(dt)===h)return d;}return -1;};
   const zuTag=(d)=>{try{const sc=rahmenRef.current;if(!sc)return;const k=sc.querySelector(`.wm-kopf[data-tag="${d}"]`);const zl=sc.querySelector(".wm-ecke");
     if(k)sc.scrollTo({left:Math.max(0,k.offsetLeft-(zl?zl.offsetWidth+8:0)),behavior:"instant"});}catch(e){console.warn("[plan] zum Tag",e);}};
+  // Wortlaut 455, lot E (concept §5.1) : « Ctrl+D sur une case sélectionnée »
+  // duplique le jour, comme « ⧉ ». La case choisie est la dernière cliquée ou
+  // atteinte au clavier, dans CETTE semaine ; jamais dans un champ de saisie
+  // (lib/wochenplanZeilen.js `istTagDuplizierenTaste`).
+  const [gewaehlt,setGewaehlt]=useState(null);   // {tag,bi,d}
+  useEffect(()=>{if(typeof window==="undefined"||!onDuplizieren)return;
+    const taste=(e)=>{if(!gewaehlt||!week||gewaehlt.tag!==week.tag||!istTagDuplizierenTaste(e))return;
+      e.preventDefault();onDuplizieren(gewaehlt.bi,gewaehlt.d);};
+    window.addEventListener("keydown",taste);return()=>window.removeEventListener("keydown",taste);
+  },[gewaehlt,onDuplizieren,week&&week.tag]);
   useEffect(()=>{if(typeof window==="undefined"||!week)return;
     try{const mb=document.querySelector(".mainbar");if(mb)document.documentElement.style.setProperty("--wm-kopf-oben",mb.offsetHeight+"px");}catch{/* l'en-tête manque : la barre colle en haut */}
     if(window.innerWidth<=620){const d=tagFuer(week);if(d>0)zuTag(d);}
@@ -6165,7 +6325,9 @@ function WochenboardGrid({week,conf,bestVon,search,filters,maxH,qualis,arbzg,onO
     // « <semaine>:6 » : copiée depuis le dimanche de la semaine d'avant.
     const kv=Number.isInteger(kv0)?kv0:(typeof kv0==="string"&&/:6$/.test(kv0)?"vorwoche":null);
     const spurCode=clean(b.spur).toUpperCase();
-    return{bi,luecken,spur:SPUREN[spurCode]?spurCode:"",kopiertVon:kv,cls:wbStatus(D),status:clean(D.status),title:clean(b.titles[d])||b.titles.find(Boolean)||"—",kunde:clean(D.kunde),anr:clean(D.anr),uhrzeit:clean(D.uhrzeit),warn,
+    return{bi,luecken,spur:SPUREN[spurCode]?spurCode:"",kopiertVon:kv,
+      // Wortlaut 455, lot E (concept §3.4) : la Nacht qui passe minuit dit « bis Di 06:00 ».
+      nacht:ueberMitternacht(clean(D.uhrzeit),d),cls:wbStatus(D),status:clean(D.status),title:clean(b.titles[d])||b.titles.find(Boolean)||"—",kunde:clean(D.kunde),anr:clean(D.anr),uhrzeit:clean(D.uhrzeit),warn,
       // n°326 : la carte lit ce que le geste va lire — le libellé du « × »
       // ne peut plus promettre une Schicht quand la cascade attend derrière.
       letzte:istLetzteSchicht(b,d),
@@ -6241,7 +6403,10 @@ function WochenboardGrid({week,conf,bestVon,search,filters,maxH,qualis,arbzg,onO
       spur:SPUREN[clean(b.spur).toUpperCase()]?clean(b.spur).toUpperCase():"",
       von:aktiv.length?aktiv[0]:null,bis:aktiv.length?aktiv[aktiv.length-1]:null};
   };
-  const linien=zeilenBilden(week).map(L=>{
+  // Wortlaut 455, lot E (concept §2.4, §8.2) : l'ordre retenu à la main, sinon
+  // celui de la semaine d'avant pour les lignes qui la continuent, sinon
+  // l'ordre de création (lib/wochenplanZeilen.js).
+  const linien=zeilenOrdnen(week,{vorwoche}).map(L=>{
     const spuren=L.kaesten.map(k=>spurZeile(k.bi)).filter(Boolean);
     if(!spuren.length)return null;
     const k0=spuren[0];
@@ -6292,9 +6457,10 @@ function WochenboardGrid({week,conf,bestVon,search,filters,maxH,qualis,arbzg,onO
   //  le détail au survol et dans le Kasten. Un clic ouvre CE jour (404).
   // ============================================================
   const karteVon=(c,d,L)=>(
-            <div className={"wm-card st-"+c.cls+(c.passt?"":" wm-gedimmt")+(c.luecken.length?" wm-unvollstaendig":"")+(c.status==="Storniert"?" wm-storniert":"")} data-anker="wochenplan.karte" role="button" tabIndex={0}
+            <div className={"wm-card st-"+c.cls+(c.passt?"":" wm-gedimmt")+(c.luecken.length?" wm-unvollstaendig":"")+(c.status==="Storniert"?" wm-storniert":"")+(gewaehlt&&gewaehlt.tag===week.tag&&gewaehlt.bi===c.bi&&gewaehlt.d===d?" wm-gewaehlt":"")} data-anker="wochenplan.karte" role="button" tabIndex={0}
               title={c.luecken.length?tt("Unvollständig")+": "+c.luecken.map(l=>lueckeKurz(l,tt)).join(", "):tt("Nur diesen Tag öffnen")}
-              onClick={()=>onOpen(c.bi,d)} onKeyDown={e=>{if(e.key==="Enter")onOpen(c.bi,d);}}>
+              onFocus={()=>setGewaehlt({tag:week.tag,bi:c.bi,d})}
+              onClick={()=>{setGewaehlt({tag:week.tag,bi:c.bi,d});onOpen(c.bi,d);}} onKeyDown={e=>{if(e.key==="Enter")onOpen(c.bi,d);}}>
               <div className="wm-k1">
                 {c.spur&&<span className={"wm-spur s-"+c.spur} title={tt(SPUREN[c.spur].name)}>{c.spur}</span>}
                 <b className="wm-zeit">{c.uhrzeit||tt("ohne Uhrzeit")}</b>
@@ -6315,6 +6481,8 @@ function WochenboardGrid({week,conf,bestVon,search,filters,maxH,qualis,arbzg,onO
                   title={c.letzte?tt("Letzte Schicht dieses Kastens — löscht die Baustelle in der ganzen Anwendung"):tt("Schicht löschen")}
                   onClick={e=>{e.stopPropagation();onDelSchicht(c.bi,d);}}>{tt("×")}</button>}
               </div>
+              {c.nacht&&c.nacht.tag!=null&&<span className="wm-bis" data-anker="wochenplan.bis-folgetag"
+                title={tt("Die Schicht endet am Folgetag")}>{tt("bis")} {tt(DAYS_S[c.nacht.tag])} {c.nacht.bis}</span>}
               {c.kopiertVon!=null&&<span className="wm-kopie" title={tt("Dupliziert, noch nicht angepasst")}>⧉ {tt("von")} {c.kopiertVon==="vorwoche"?tt(DAYS_S[6])+" ("+tt("Vorwoche")+")":tt(DAYS_S[c.kopiertVon])}</span>}
               {(c.anr&&L&&c.anr!==L.anr)||(c.kunde&&L&&c.kunde!==L.kunde)?<div className="wm-meta">{[c.kunde!==(L&&L.kunde)?c.kunde:"",c.anr!==(L&&L.anr)?c.anr:""].filter(Boolean).join(" · ")}</div>:null}
               {c.team.length>0
@@ -6413,6 +6581,15 @@ function WochenboardGrid({week,conf,bestVon,search,filters,maxH,qualis,arbzg,onO
               <button type="button" title={tt("Rund um die Uhr: zwei oder drei Schichten")}
                 onClick={e=>{e.stopPropagation();onSpuren(L.kopf.bi,["F","S","N"]);}}><span className="wm-lang">{tt("Rund um die Uhr")}</span><span className="wm-kurz">◷ {tt("24 h")}</span></button>
             </span>}
+            {/* Wortlaut 455, lot E (concept §2.4) : « le planificateur peut les
+                déplacer à la main, et cet ordre est retenu ». Pas sous un
+                filtre : les voisines cachées rendraient le geste aveugle. */}
+            {onVerschieben&&!filterAn&&<button type="button" className="wm-zl-plus" data-anker="wochenplan.zeile-hoch"
+              disabled={linien[0]===L} title={tt("Zeile nach oben")} aria-label={tt("Zeile nach oben")}
+              onClick={e=>{e.stopPropagation();onVerschieben(L.kopf.bi,-1);}}>↑</button>}
+            {onVerschieben&&!filterAn&&<button type="button" className="wm-zl-plus" data-anker="wochenplan.zeile-runter"
+              disabled={linien[linien.length-1]===L} title={tt("Zeile nach unten")} aria-label={tt("Zeile nach unten")}
+              onClick={e=>{e.stopPropagation();onVerschieben(L.kopf.bi,1);}}>↓</button>}
             {onSoll&&<button type="button" className="wm-zl-plus" data-anker="wochenplan.soll"
               title={tt("Sollbesetzung der Baustelle festlegen")}
               onClick={e=>{e.stopPropagation();onSoll(L.kopf.bi);}}>{tt("Soll")}</button>}
@@ -6833,6 +7010,21 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
   //  donnees maison, puis `schichtKosten` (U5.1) qui juge. La regle vit dans
   //  le module, pas dans ce fichier.
   // ============================================================
+  // Wortlaut 455, lot F : les Schichten évaluées de la semaine, UNE fabrique
+  // pour le bandeau « Optimierbar » et pour l'onglet Einstellungen du
+  // Planungsassistent (les réparations par responsable) : deux copies
+  // divergeraient au premier poste ajouté.
+  const optimierSchichten=()=>{const schichten=[];
+    ((week&&week.blocks)||[]).forEach((b,bi)=>{if(!b)return;
+      for(let d=0;d<7;d++){
+        const D=(b.days&&b.days[d])||{};
+        if(!(clean(D.uhrzeit)||clean(D.kunde)||clean(D.anr)))continue;
+        const tk=tagesKosten(b,d,dayDate(week.monday,d));
+        if(!tk)continue;
+        schichten.push({ref:`${clean(b.titles&&b.titles[d])||clean(D.kunde)||`#${bi+1}`} · ${tt(DAYS_S[d])}`,
+          kosten:tk.kosten,bi,d,dd:dayDate(week.monday,d),addr:b.addr,team:tk.team});
+      }});
+    return schichten;};
   const tagesKosten=(b,d,dd)=>{
     const team=(b.pers||[]).filter(p=>{const pd=p.perDay[d];
       return clean(pd.gemeldet)||clean(pd.abgerechnet)||clean(pd.funktion);});
@@ -7224,6 +7416,26 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
   const strategie=baremHeute.strategie||STRATEGIE.AUSGEWOGEN;
   const gewichte=useMemo(()=>gewichteFuer(strategie,baremHeute.aktiv&&baremHeute.aktiv.gewichte),
     [strategie,baremHeute]);
+  // Wortlaut 455, lot F : le choix de l'ordre des propositions, UNE porte pour
+  // le sélecteur sous le plan et pour l'onglet Einstellungen du
+  // Planungsassistent (concept §3.3). Le corps est celui d'hier, déplacé.
+  const strategieWaehlen=(v)=>{if(nurLesen)return;
+            // « Personnalise » N ENREGISTRE RIEN tout de suite : il ouvre
+            // l editeur. Enregistrer un bareme vide au moment du choix
+            // ecraserait le bareme courant par des poids que personne n a
+            // encore saisis — et l historique porterait un changement que son
+            // auteur n a pas voulu.
+            if(v===STRATEGIE.BENUTZERDEFINIERT){setBaremOffen(true);return;}
+            // ON ENREGISTRE LE GESTE, pas seulement son effet. `baremWechsel`
+            // refuse sans auteur ni date — « un classement qui change sans
+            // qu'on puisse dire qui l'a decide n'est pas defendable devant la
+            // personne qu'il declasse ». On ne contourne pas ce refus.
+            baremRepository.wechseln({nach:{strategie:v,gewichte:gewichteFuer(v)},
+              wer:drole||"dispo",abIso:isoDay(new Date())},drole||"dispo")
+              // 01.10.2026 · clause 306 ② : le geste DIT ce qu il a fait.
+              .then(r=>{if(!r.ok)toast(tt("Die Auswahl wurde nicht gespeichert"),"warn");
+                else toast(tt("Gespeichert")+": "+tt(STRATEGIE_LABEL[v]),"ok");})
+              .catch(err=>console.warn("[barem]",err));};
   const[baremOffen,setBaremOffen]=useState(false);
   const[adrOffen,setAdrOffen]=useState(false);
   // U1.2 — LE CONTEXTE DE PLANIFICATION, CONSTRUIT UNE FOIS.
@@ -8816,6 +9028,17 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
   // une question, pas de mot à taper. Elle nomme la personne effective de la
   // rangée (« abgerechnet als » d abord) et ses jours ; vide, pas de question.
   // Les confirmés des jours touchés reconfirment (meldeAenderung, comme setTitle).
+  // Wortlaut 455, lot E (concept §2.4) : déplacer une ligne à la main. La règle
+  // est pure (lib/wochenplanZeilen.js) ; ici la porte du plan (`mut`, qui
+  // refuse en lecture seule), le refus nommé et la trace.
+  const zeileVerschiebenTun=(bi,richtung)=>{if(nurLesen)return;
+    const r=zeileVerschieben(week,bi,richtung,{vorwoche:vorwocheVon(data.weeks,week)});
+    if(r.refus){toast(tt(r.refus.text),"warn");return;}
+    mut(w=>{w.blocks.forEach((b,i)=>{const z=r.woche.blocks[i]&&r.woche.blocks[i].zeile;if(b&&z)b.zeile=z;});
+      w.reihenfolge=r.woche.reihenfolge.slice();});
+    logEreignis({domaene:"plan",aktion:"zeile_verschoben",ref:week.tag,vorher:String(r.von+1),nachher:String(r.nach+1),
+      details:{woche:week.tag,block:bi,von:r.von,nach:r.nach}}).catch(()=>{});
+  };
   const delPersonenZeile=async(bi,pi)=>{
     if(nurLesen)return;
     const row=week&&week.blocks[bi]&&week.blocks[bi].pers[pi];
@@ -8832,6 +9055,21 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
     logEreignis({domaene:"plan",aktion:"personenzeile_geloescht",ref:week.tag,vorher:namen.join(", ")||null,nachher:null,
       details:{bi,pi}}).catch(()=>{});
     toast(tt("Zeile gelöscht"));
+    // Wortlaut 456 ③ (08.10.2026) : les rangées sous `pi` sont remontées d'un
+    // cran ; leurs Bestätigungen et leurs constats de Durchführung, clés par
+    // POSITION (`b:t:p`), remontent avec elles, celles de la rangée effacée
+    // partent (lib/schichtSpeicher.js). Les fils de chat ne portent pas la
+    // rangée : rien à déplacer. Best-effort APRÈS le geste, comme dupB ; un
+    // échec se DIT, un décalage muet serait la faute qu'on répare.
+    const tagW=week.tag;
+    (async()=>{try{
+      await bestaetigungRepository.zeileEntfernt(tagW,bi,pi);
+      const alt=await sGet("state:durchfuehrung",{});
+      const r=nachZeilenLoeschungReindexieren({weekTag:tagW,speicher:{"state:durchfuehrung":alt||{}}},bi,pi);
+      if(r.geaendert.length){const neu=r.speicher["state:durchfuehrung"];
+        await sSeriell("state:durchfuehrung",()=>sSet("state:durchfuehrung",neu));setDurchfuehrung(neu);}
+    }catch(e){console.warn("[plan] zeile-reindex",e);
+      toast(tt("Die Nummerierung konnte nicht überall nachgezogen werden — bitte die Seite neu laden."),"err");}})();
   };
   const addP=(bi,d)=>{
     const pi=(week&&week.blocks[bi]&&week.blocks[bi].pers.length)||0;
@@ -9880,6 +10118,9 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
                   </>;
                 })()}
                 <span className="wchip slate">🚗 {autos}/{team.length} {tt("mit Auto")}</span>
+                <FgSchichtIndikator datumIso={dd?isoDay(dd):""} baustelle={b.titles[d]||b.titles.find(Boolean)||""}
+                  mitarbeiterZahl={team.length} autoNamen={team.filter(p=>isX(p.perDay[d].auto)).map(p=>p.perDay[d].abgerechnet||p.perDay[d].gemeldet).filter(Boolean)}
+                  fahrgemeinschaften={fgQ.isSuccess?fgListe:null} vorschlaege={fgVorQ.isSuccess?fgVorschlaegeListe:null}/>
                 <span className={"wchip "+(freieAutos.length?"blue":"slate")} title={freieAutos.map(f=>f.kennzeichen+(f.name?" ("+f.name+")":"")).join(", ")||tt("kein Fahrzeug frei")}>🚘 {freieAutos.length} {tt("Fahrzeug(e) frei")}</span>
               </div>
               <div className="fns" style={{color:C.slate}}>🧠 {tt("Beste Vorschläge — Nähe · verfügbar · frisch · Note · günstig")}{bAddr?"":" · "+tt("Baustellen-Adresse setzen für Nähe")}
@@ -10696,7 +10937,19 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
            panneau garde alors la phrase. */
         if(monatSperrt(werte.d))return false;
         const idx=week.blocks.length;mut(w=>w.blocks.push(block));kastenAngelegt(idx);return true;}}
-      onKastenOeffnen={(bi)=>openKasten(bi)}/>
+      onKastenOeffnen={(bi)=>openKasten(bi)}
+      /* Wortlaut 455, lot F (concept §3.3, V5 §7.4.3 et §7.4.4) : l'onglet
+         Einstellungen reçoit la matrice LUE (null tant qu'elle ne l'est pas),
+         la porte du choix de l'ordre, les réparations de la semaine (calculées
+         à l'ouverture, par la même fabrique que « Optimierbar »), la porte de
+         navigation et le relais vers le responsable (la porte `sende`). */
+      einstellungen={{matrix:distQ.data||null,strategie,
+        onStrategie:nurLesen?null:strategieWaehlen,
+        reparaturen:()=>reparaturenListe(optimierbareSchichten(optimierSchichten()).nichtBewertbar),
+        onZiel:oeffneZiel?(ansicht)=>oeffneZiel({view:ansicht}):null,
+        relais:nurLesen?null:{profil:drole||null,
+          akteur:(()=>{const a=verlaufAkteur();return a&&a.name?{name:a.name,rolle:drole||null}:null;})(),
+          tueren:{sende:(n)=>notificationsRepository.sende(n),logEreignis}}}}/>
     {(()=>{
       const b=baremAnzeige(baremHistorie,isoDay(new Date()),tt);   // meme source que `strategie`
       const dernier=baremHistorie.length?baremHistorie[baremHistorie.length-1]:null;
@@ -10718,23 +10971,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
             pourrait desserrer un verrou ne serait pas une strategie, ce
             serait une derogation — et une derogation se signe. */}
         <select className="k2-in" value={strategie}
-          onChange={e=>{const v=e.target.value;
-            // « Personnalise » N ENREGISTRE RIEN tout de suite : il ouvre
-            // l editeur. Enregistrer un bareme vide au moment du choix
-            // ecraserait le bareme courant par des poids que personne n a
-            // encore saisis — et l historique porterait un changement que son
-            // auteur n a pas voulu.
-            if(v===STRATEGIE.BENUTZERDEFINIERT){setBaremOffen(true);return;}
-            // ON ENREGISTRE LE GESTE, pas seulement son effet. `baremWechsel`
-            // refuse sans auteur ni date — « un classement qui change sans
-            // qu'on puisse dire qui l'a decide n'est pas defendable devant la
-            // personne qu'il declasse ». On ne contourne pas ce refus.
-            baremRepository.wechseln({nach:{strategie:v,gewichte:gewichteFuer(v)},
-              wer:drole||"dispo",abIso:isoDay(new Date())},drole||"dispo")
-              // 01.10.2026 · clause 306 ② : le geste DIT ce qu il a fait.
-              .then(r=>{if(!r.ok)toast(tt("Die Auswahl wurde nicht gespeichert"),"warn");
-                else toast(tt("Gespeichert")+": "+tt(STRATEGIE_LABEL[v]),"ok");})
-              .catch(err=>console.warn("[barem]",err));}}
+          onChange={e=>strategieWaehlen(e.target.value)}
           title={tt("Ändert nur die Reihenfolge der Vorschläge — nie die Sperren")}>
           {/* 01.10.2026 · clause 306 ①③ : la liste vient de la logique
               (`STRATEGIE_REIHENFOLGE`), six choix en phrases de metier. Le
@@ -10825,16 +11062,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
         s'ecrivent autrement.
         ============================================================ */}
     {(()=>{
-      const schichten=[];
-      (week.blocks||[]).forEach((b,bi)=>{if(!b)return;
-        for(let d=0;d<7;d++){
-          const D=(b.days&&b.days[d])||{};
-          if(!(clean(D.uhrzeit)||clean(D.kunde)||clean(D.anr)))continue;
-          const tk=tagesKosten(b,d,dayDate(week.monday,d));
-          if(!tk)continue;
-          schichten.push({ref:`${clean(b.titles&&b.titles[d])||clean(D.kunde)||`#${bi+1}`} · ${tt(DAYS_S[d])}`,
-            kosten:tk.kosten,bi,d,dd:dayDate(week.monday,d),addr:b.addr,team:tk.team});
-        }});
+      const schichten=optimierSchichten();
       if(!schichten.length)return null;
       const o=optimierbareSchichten(schichten);
       const rep=reparaturenListe(o.nichtBewertbar);
@@ -11207,13 +11435,16 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
         qu'on sache ce qui ne passera pas avant de cliquer, pas apres. */}
     {!nurLesen&&(()=>{
       if(!sim){
-        return(<div className="geld-banner no-print reihe">
-          <b>{tt("Simulation")}</b>
+        // Wortlaut 455, lot F (V5 SMART V2 §7.4.3) : la simulation est un mode
+        // nommé « Zwilling », avec son bandeau, sa date de fin et ses cinq
+        // interdits écrits dessus. La logique (simulationMarkieren) est la même.
+        return(<div className="geld-banner no-print reihe" data-anker="planung.zwilling">
+          <b>{tt("Zwilling")}</b>
           <span className="fns" style={{color:C.slate}}>{tt("aus — Änderungen wirken sofort")}</span>
-          <button className="linkbtn" onClick={()=>setSim(simulationAnlegen({
+          <button className="linkbtn" data-anker="planung.zwilling-starten" onClick={()=>setSim(simulationAnlegen({
             angelegtAm:isoDay(new Date()),
             gueltigBis:isoDay(new Date(Date.now()+7*86400000)),wer:drole||""}))}>
-            {tt("Simulation starten")}</button>
+            {tt("Zwilling starten")}</button>
         </div>);
       }
       const m=simulationMarkieren(sim,{heute:isoDay(new Date())});
@@ -11227,8 +11458,11 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
         tuer:(ma,tag)=>tuer(ma,dayDate(week.monday,tag)),
       }));
       return(<div className="geld-banner no-print reihe" style={{border:`2px dashed ${m.abgelaufen?C.red:"#B0893C"}`}}>
-        <b style={{color:m.abgelaufen?C.red:"#B0893C"}}>🧪 {tt(m.marke)}</b>
+        <b style={{color:m.abgelaufen?C.red:"#B0893C"}} data-anker="planung.zwilling-an">🧪 {tt("Zwilling")}</b>
         <span className="fns" style={{color:C.slate}}>{tt(m.hinweis)}</span>
+        {sim.gueltigBis&&<span className="wchip" title={tt("Der Zwilling endet an diesem Tag")}>{tt("bis")} {dateLabel(new Date(`${sim.gueltigBis}T12:00:00`))||sim.gueltigBis}</span>}
+        <span className="fns" data-anker="planung.zwilling-verbote" style={{flexBasis:"100%",color:C.slate}}>
+          {tt("Im Zwilling: keine Benachrichtigung, keine Bestätigung zurückgesetzt, keine Unterkunft reserviert, kein Planungsfall, nichts beim Kraftstoff.")}</span>
         <span className="wchip">{`${sim.aktionen.length}× ${tt("Änderung")}`}</span>
         <span className="fns" style={{color:C.slate}}>{uebernahmeBericht(plan,tt)}</span>
         {plan.veraltet.map((v,i)=>(<span key={"v"+i} className="wchip amber"
@@ -11312,7 +11546,8 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
       </div>);})()}
     <WochenboardGrid week={week} wi={wi} conf={conf} bestVon={(bi,d,pi)=>best.farbeVonId(`${week.tag}_${bi}_${d}_${pi}`)} search={search} filters={filters} maxH={openBi!=null?mosaicH:null} qualis={qualis} arbzg={arbzg} onOpen={openKasten} onAddDay={nurLesen?null:addForDay} onDelSchicht={nurLesen?null:delSchicht} onTagAktivieren={nurLesen?null:(bi,d)=>{toggleDay(bi,d).catch(e=>console.warn("[plan] Tag aktivieren",e));}}
       onDuplizieren={nurLesen?null:dupOeffnen} onSpuren={nurLesen?null:spurenOeffnen} onSoll={nurLesen?null:sollOeffnen}
-      onLoeschen={nurLesen?null:(bi,nurZeile)=>{delB(bi,{nurZeile:!!nurZeile}).catch(e=>console.warn("[plan] loeschen",e));}}/>
+      onLoeschen={nurLesen?null:(bi,nurZeile)=>{delB(bi,{nurZeile:!!nurZeile}).catch(e=>console.warn("[plan] loeschen",e));}}
+      vorwoche={vorwocheVon(data.weeks,week)} onVerschieben={nurLesen?null:zeileVerschiebenTun}/>
     {sollBogen&&week.blocks[sollBogen.bi]&&(()=>{const bg=sollBogen;const b=week.blocks[bg.bi];
       const titel=clean((b.titles||[]).find(Boolean))||tt("Baustelle");
       const setZ=(i,patch)=>setSollBogen(x=>({...x,zeilen:x.zeilen.map((z,j)=>j===i?{...z,...patch}:z)}));

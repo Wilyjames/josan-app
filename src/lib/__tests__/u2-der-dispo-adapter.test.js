@@ -222,10 +222,11 @@ describe("UNITÉ · la grille et la découpe", () => {
     // 08.10.2026 : Wortlaut 463 ①, « Absperrposten » est SIPO (Wilfrid : « oui »).
     expect(DISPO_SCHREIBWEISEN).toEqual({ BED: "ATWS BED", ABSPERRPOSTEN: "SIPO" });
     expect(funktionsCode("SIPO"), "Wortlaut 463 ① : Absperrposten = 100").toBe("100");
-    // Wortlaut 463 ② puis 464 et 465 : seul « HFE » mène le Helfer à une
-    // fonction (425) ; « Helfer ATWS » n'est ni 375 ni 400 tant que Wilfrid
-    // n'a pas donné le code, donc ATWS n'a AUCUNE entrée.
-    expect(DISPO_HELFER_MIT).toEqual({ "425": "HFE" });
+    // Wortlaut 463 ② puis 464 à 466 : « HFE » mène le Helfer à 425, et
+    // « ATWS » à 200 ARB (Wilfrid : « je crois  que Helfer atws = arbeiter ») ;
+    // ni 375 HIB (464, 465) ni 400 ATWS BED (465).
+    expect(DISPO_HELFER_MIT).toEqual({ "400": "ARB", "425": "HFE" });
+    expect(funktionsCode("ARB"), "Wortlaut 466 : Helfer ATWS = Arbeiter, 200").toBe("200");
     expect(funktionsCode("HFE")).toBe("425");
     expect(funktionsCode("BAE"), "Wortlaut 223 §28 : BAE = 250 BAE").toBe("250");
     expect(funktionsCode("BE"), "l'ancien sigle reste lu").toBe("250");

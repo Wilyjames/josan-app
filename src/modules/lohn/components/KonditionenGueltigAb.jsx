@@ -43,6 +43,7 @@
 //  texte passe par `tt()`. Chaque zone porte son `data-anker`.
 // ============================================================
 import { useMemo, useState } from "react";
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
 import { clean, euro } from "../../../lib/format.js";
@@ -188,25 +189,25 @@ export default function KonditionenGueltigAb({ sd, drole = null, toast = null, h
         <div className="kge-gitter">
           <label className="kge-feld">
             <span>{tt("Mitarbeiter")}</span>
-            <select className="inp" value={ohneMa ? "" : entwurf.mitarbeiterId} disabled={!darf || ohneMa}
+            <JosanWahl className="inp" value={ohneMa ? "" : entwurf.mitarbeiterId} disabled={!darf || ohneMa}
               title={ohneMa ? tt("Der Zusatz für alle gehört keinem einzelnen Mitarbeiter.") : ohneRecht}
               data-anker="kondition.mitarbeiter" data-testid="kge-ma"
               onChange={(e) => setEntwurf({ ...entwurf, mitarbeiterId: e.target.value })}>
               <option value="">{tt("bitte wählen")}</option>
               {mitarbeiter.map((m) => <option key={m.id} value={m.id}>{m.name}</option>)}
-            </select>
+            </JosanWahl>
           </label>
 
           <label className="kge-feld">
             <span>{tt("Art")}</span>
-            <select className="inp" value={entwurf.art} disabled={!darf} title={ohneRecht}
+            <JosanWahl className="inp" value={entwurf.art} disabled={!darf} title={ohneRecht}
               data-anker="kondition.art" data-testid="kge-art"
               onChange={(e) => setEntwurf({ ...entwurf, art: e.target.value,
                 // Décision 46 : passer au supplément de tous vide le choix de
                 // l'homme, sinon la porte le refuserait en le nommant.
                 mitarbeiterId: konditionOhneMitarbeiter(e.target.value) ? "" : entwurf.mitarbeiterId })}>
               {KONDITION_ARTEN.map((a) => <option key={a} value={a}>{tt(KONDITION_ART_LABEL[a])}</option>)}
-            </select>
+            </JosanWahl>
           </label>
 
           <label className="kge-feld">
