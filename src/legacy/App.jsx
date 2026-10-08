@@ -514,7 +514,8 @@ import SaatPanel from "../modules/einsatzsteuerung/components/SaatPanel.jsx";
 import GeoLauf from "../modules/einsatzsteuerung/components/GeoLauf.jsx";
 // 08.10.2026 · Wortlaut 474 : au telephone en portrait, la grille d abord, les panneaux
 // de la Dispo apres elle, replies en une rangee de depliants.
-import { DispoFalte, DispoFalten, useTelefonHoch } from "../modules/einsatzsteuerung/components/DispoFalten.jsx";
+import { DispoFalte, DispoFalten } from "../modules/einsatzsteuerung/components/DispoFalten.jsx";
+import { useTelefonHoch } from "../modules/einsatzsteuerung/useTelefonHoch.js";
 import { blockReihenfolge, bandInDerReihe } from "../lib/planung/dispoReihenfolge.js";
 import BaremEditor from "../modules/einsatzsteuerung/components/BaremEditor.jsx";
 import AdressenErfassen from "../modules/einsatzsteuerung/components/AdressenErfassen.jsx";
