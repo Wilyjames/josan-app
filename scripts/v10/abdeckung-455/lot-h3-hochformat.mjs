@@ -153,6 +153,8 @@ async function wochenplanLesen(page, fenster) {
       const vis = (e) => { const b = e.getBoundingClientRect(); const s = getComputedStyle(e); return b.width > 0 && b.height > 0 && s.display !== "none" && s.visibility !== "hidden"; };
       const darueber = rTop == null ? [] : [...document.querySelectorAll(".geld-banner, .pa2, .jd-band, .josan-band, [data-anker='josan-band'], .card.ja")]
         .filter((e) => vis(e) && !e.closest(".dispo-falte") && !e.closest(".dispo-falten") && e.getBoundingClientRect().top + scrollY < rTop).map((e) => e.className.toString().slice(0, 40));
+      const horsRangee = [...document.querySelectorAll(".geld-banner.reihe, .pa2:not(.pa2-zeile), .jd-band, .josan-band")]
+        .filter((e) => vis(e) && !e.closest(".dispo-falten") && !e.closest(".dispo-falte") && !e.closest(".pa2-koerper:not(.pa2-auf)")).map((e) => e.className.toString().slice(0, 40));
       const falten = q("dispo.falten");
       const fTop = falten ? falten.getBoundingClientRect().top + scrollY : null;
       const fs = [...document.querySelectorAll('[data-anker="dispo.falte"]')].filter(vis);
@@ -164,7 +166,7 @@ async function wochenplanLesen(page, fenster) {
       const wahl = wp ? wp.querySelector(".jw-wert") : null;
       const jw = wp ? wp.querySelector(".jw") : null;
       return {
-        innerHeight, innerWidth, rasterTop: rTop == null ? null : Math.round(rTop), darueber, faltenTop: fTop == null ? null : Math.round(fTop),
+        innerHeight, innerWidth, rasterTop: rTop == null ? null : Math.round(rTop), darueber, horsRangee, faltenTop: fTop == null ? null : Math.round(fTop),
         falten: koepfe, griff: griff ? { hoehe: Math.round(griff.getBoundingClientRect().height), inFalten: !!griff.closest('[data-anker="dispo.falten"]') } : null,
         woche: nb ? { rechts: Math.round(nb.getBoundingClientRect().right), label: nb.getAttribute("aria-label"), wahlTitle: (jw && (jw.getAttribute("title") || jw.querySelector("[title]")?.getAttribute("title"))) || "", wahlText: wahl ? wahl.textContent.trim() : "", wahlEllipse: wahl ? getComputedStyle(wahl).textOverflow : "" } : null,
       };
@@ -302,10 +304,14 @@ if (Object.keys(WP.reihe).length) {
   for (const [f, r] of Object.entries(WP.reihe)) {
     for (const th of ["light", "dark"]) {
       const x = r[th];
+      // Wortlaut 502 : la Dispo repliée vient D'ABORD, dans le premier écran ; la grille APRÈS, à au plus
+      // un écran et demi sous le haut ; aucun panneau déplié hors de la rangée.
       if (x.rasterTop == null) fr.push(`${f} ${th} : wochenplan.raster absent`);
-      else if (x.rasterTop > x.innerHeight) fr.push(`${f} ${th} : la grille commence à ${x.rasterTop} px, sous le premier écran (${x.innerHeight})`);
-      if (x.darueber.length) fr.push(`${f} ${th} : au-dessus de la grille : ${x.darueber.join(", ")}`);
-      if (x.faltenTop == null || x.rasterTop == null || x.faltenTop < x.rasterTop) fr.push(`${f} ${th} : dispo.falten absent ou avant la grille`);
+      else if (x.rasterTop > 1.5 * x.innerHeight) fr.push(`${f} ${th} : la grille commence à ${x.rasterTop} px, plus d un écran et demi sous le haut (${x.innerHeight})`);
+      if (x.horsRangee.length) fr.push(`${f} ${th} : panneau déplié hors de la rangée : ${x.horsRangee.join(", ")}`);
+      if (x.faltenTop == null) fr.push(`${f} ${th} : dispo.falten absent`);
+      else if (x.faltenTop > x.innerHeight) fr.push(`${f} ${th} : dispo.falten commence à ${x.faltenTop} px, hors du premier écran`);
+      if (x.faltenTop != null && x.rasterTop != null && x.faltenTop > x.rasterTop) fr.push(`${f} ${th} : dispo.falten vient après la grille`);
       const schlecht = x.falten.filter((k) => k.offen || Math.abs(k.hoehe - 48) > 1 || !k.titel || !k.pfeil);
       if (!x.falten.length) fr.push(`${f} ${th} : aucun dispo.falte`);
       if (schlecht.length) fr.push(`${f} ${th} : dépliants hors règle ${JSON.stringify(schlecht.slice(0, 2))}`);
