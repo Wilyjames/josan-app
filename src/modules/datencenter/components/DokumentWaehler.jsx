@@ -9,6 +9,7 @@
 //  il n'écrit rien : c'est l'appelant qui décide quoi faire du choix.
 // ============================================================
 import { useMemo, useState } from "react";
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt, activeLocale } from "../../../i18n.js";
 import { useDatencenter } from "../hooks.js";
 import { katMeta, KATEGORIEN } from "../logic.js";
@@ -55,11 +56,11 @@ export default function DokumentWaehler({
               placeholder={tt("Suchen: Name, Zuordnung, Person …")} />
             {/* Le filtre reste disponible même quand une catégorie est imposée :
                 on peut élargir si le document cherché a été re-classé. */}
-            <select className="inp w-kurz" value={kat || ""}
+            <JosanWahl className="inp w-kurz" value={kat || ""}
               onChange={(e) => setKat(e.target.value || null)}>
               <option value="">{tt("Alle Kategorien")}</option>
               {KATEGORIEN.map((k) => <option key={k.id} value={k.id}>{k.ic} {tt(k.label)}</option>)}
-            </select>
+            </JosanWahl>
           </div>
 
           {/* 05.09.2026, premium — une liste de forme connue charge en
