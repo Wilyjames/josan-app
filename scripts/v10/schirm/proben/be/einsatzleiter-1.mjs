@@ -178,34 +178,48 @@ async function neuLaden(page, o, g) {
 const meineKarten = (page, titel) => page.evaluate((titel) => {
   const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
   const ziel = n(titel);
-  const cols = [...document.querySelectorAll(".wm .wm-grid > .wm-col")];
+  // LAUF 3, jour 2026-11-26 — LE PLAN EST EN LIGNES. Il n y a plus une seule
+  // « .wm-grid > .wm-col » dans l app (Wortlaut 374 a 379, puis 411 : « la
+  // colonne baustelle n a pas sa place ») : la case d un jour est
+  // « .wm-fach[data-tag] », une par ligne de Baustelle, et le NOM de la
+  // Baustelle vit sur le bandeau de sa ligne (.wm-zl-name), plus sur la carte.
+  // L heure est « .wm-k1 .wm-zeit » (Wortlaut 412) et le statut une pastille
+  // SANS texte, dont le mot n est que dans aria-label ou title. Lues a l
+  // ancien endroit, toutes les cartes revenaient sans nom, et aucune ancre ne
+  // retrouvait sa Schicht. L index « i » reste celui de la carte DANS LE JOUR.
   const out = [];
-  cols.forEach((col, d) => {
-    [...col.querySelectorAll(".wm-card")].forEach((c, i) => {
-      const t = n((c.querySelector(".wm-name") || {}).innerText);
+  for (let d = 0; d < 7; d++) {
+    const faecher = [...document.querySelectorAll(`.wm .wm-grid .wm-fach[data-tag="${d}"]`)];
+    faecher.flatMap((f) => [...f.querySelectorAll(".wm-card")]).forEach((c, i) => {
+      const linie = c.closest(".wm-linie");
+      const t = n(linie && (linie.querySelector(".wm-zl-name") || {}).innerText);
       if (t !== ziel) return;
       const del = c.querySelector("button.wm-del");
+      const st = c.querySelector(".wm-state");
       out.push({
         d, i, titel: t,
-        uhrzeit: n((c.querySelector(".wm-meta b") || {}).innerText),
-        zustand: n((c.querySelector(".wm-state") || {}).innerText),
-        team: [...c.querySelectorAll(".wm-crow")].map((r) => n((r.querySelector(".wm-ci b") || {}).innerText)).filter(Boolean),
+        uhrzeit: n((c.querySelector(".wm-k1 .wm-zeit") || {}).innerText),
+        zustand: st ? n(st.getAttribute("aria-label") || st.getAttribute("title")) : "",
+        team: [...c.querySelectorAll(".wm-crow")].map((r) => n((r.querySelector("b") || {}).innerText)).filter(Boolean),
         // n°326 : le « × » d une DERNIERE Schicht n efface pas un jour, il
         // lance la cascade de la Baustelle. La carte le dit par sa classe.
         kaskade: !!(del && del.classList.contains("kaskade")),
         loeschbar: !!(del && !del.disabled),
       });
     });
-  });
+  }
   return out;
 }, titel);
 
 /** Toutes les cartes de la semaine, tous chantiers confondus : sert de temoin
- *  (ce que le lot ne doit PAS deplacer). */
+ *  (ce que le lot ne doit PAS deplacer). Meme refonte en lignes que
+ *  `meineKarten` : le nom se lit sur le bandeau de la ligne. */
 const alleKarten = (page) => page.evaluate(() => {
   const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
-  const cols = [...document.querySelectorAll(".wm .wm-grid > .wm-col")];
-  return cols.map((col, d) => ({ d, titel: [...col.querySelectorAll(".wm-card .wm-name")].map((x) => n(x.innerText)) }));
+  const jour = (d) => [...document.querySelectorAll(`.wm .wm-grid .wm-fach[data-tag="${d}"]`)]
+    .flatMap((f) => [...f.querySelectorAll(".wm-card")])
+    .map((c) => { const l = c.closest(".wm-linie"); return n(l && (l.querySelector(".wm-zl-name") || {}).innerText); });
+  return [0, 1, 2, 3, 4, 5, 6].map((d) => ({ d, titel: jour(d) }));
 });
 
 /** LE TEMOIN DES VOISINS, LU COMME UNE DIFFERENCE ET NON COMME UNE EGALITE DE
@@ -2119,8 +2133,10 @@ export const GESTE = {
     }
     await toastsHolen(page);
     const geklickt = await page.evaluate(({ d, i }) => {
-      const col = [...document.querySelectorAll(".wm .wm-grid > .wm-col")][d];
-      const c = col ? [...col.querySelectorAll(".wm-card")][i] : null;
+      // Plan en lignes : la carte d un jour vit dans « .wm-fach[data-tag] »
+      // de sa ligne, plus dans une colonne (voir `meineKarten`).
+      const c = [...document.querySelectorAll(`.wm .wm-grid .wm-fach[data-tag="${d}"]`)]
+        .flatMap((f) => [...f.querySelectorAll(".wm-card")])[i] || null;
       const b = c ? c.querySelector("button.wm-del") : null;
       if (!b || b.disabled) return false;
       b.scrollIntoView({ block: "center", behavior: "instant" });

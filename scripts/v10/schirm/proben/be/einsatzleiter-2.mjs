@@ -154,6 +154,9 @@ import {
   warten, texte, norm, schreibungenAbwarten, DATENSATZ, maName,
 } from "../_vt2609-kampagne.mjs";
 import { naviZu } from "../_a9-navi.mjs";
+// LAUF 3, jour 2026-11-26 : la liste des semaines est une JosanWahl
+// (clause 459), jamais un <select> natif.
+import { wahlSetzen } from "../_josan-wahl.mjs";
 // 24.09.2026 — la fenetre de la sequence finale (chaine S, gestes de masse).
 import { fensterPruefen, ketteSLesen, ketteSSchreiben } from "./_schluss-fenster.mjs";
 import {
@@ -508,12 +511,16 @@ const frageWeg = (page, sek = 10) => (async () => {
 // ------------------------------------------------------------
 const zumPlan = (page, o) => zuVue(page, o, "plan", { gruppe: "PLANUNG", label: "Wochenplan" });
 
-/** Choisit l option n° `i` du selecteur de semaine (`.wp select`, valeurs =
- *  index) et rend l en-tete relu. Les quantiemes des colonnes
- *  (`.wm-dh .wm-n`) sont des CHIFFRES : la seule lecture de la semaine qui
- *  ne depende d aucune langue. */
+/** Choisit l option n° `i` de la liste des semaines et rend l en-tete relu.
+ *  Les quantiemes des en-tetes de jours (`.wm-dh .wm-n`) sont des CHIFFRES :
+ *  la seule lecture de la semaine qui ne depende d aucune langue.
+ *
+ *  LAUF 3, jour 2026-11-26 : la liste n est plus un `<select>` natif. Clause
+ *  459 — c est une JosanWahl, dont les options n existent dans le DOM que
+ *  feuille OUVERTE ; `feldSetzen(".wp select")` ne trouvait rien et la
+ *  semaine ne changeait jamais, sans que personne le dise. */
 async function wocheWaehlen(page, o, i) {
-  const gesetzt = await feldSetzen(page, ".wp select", String(i));
+  const gesetzt = await wahlSetzen(page, ".wp .jw-knopf", i);
   await o.attendre(1400);
   return { gesetzt, kopf: await wochenKopf(page) };
 }
@@ -539,19 +546,23 @@ const kartenZahl = (page) => page.evaluate(() => document.querySelectorAll(".wm 
 //  Le « 🚗 » (`.wm-car`) est releve au passage : c est la marque que le
 //  profil Kraftstoff lira dans sa colonne.
 // ------------------------------------------------------------
+// LAUF 3, jour 2026-11-26 — plan EN LIGNES : la case d un jour est
+// « .wm-fach[data-tag] » (une par ligne), le nom de la Baustelle vit sur le
+// bandeau de sa ligne (.wm-zl-name) et l heure sur « .wm-k1 .wm-zeit ».
 const karteBesetzung = (page, d) => page.evaluate((d) => {
   const n = (e) => (e ? (e.innerText || "").replace(/\s+/g, " ").trim() : "");
-  const col = [...document.querySelectorAll(".wm .wm-grid > .wm-col")][d];
-  if (!col) return [];
-  return [...col.querySelectorAll(".wm-card")].map((c, i) => {
+  const faecher = [...document.querySelectorAll(`.wm .wm-grid .wm-fach[data-tag="${d}"]`)];
+  if (!faecher.length) return [];
+  return faecher.flatMap((f) => [...f.querySelectorAll(".wm-card")]).map((c, i) => {
     const reihen = c.querySelectorAll(".wm-crow").length;
     const konf = n(c.querySelector(".wm-conf"));
     const m = /(\d+)\s*\/\s*(\d+)/.exec(konf);
     const benannt = m ? +m[2] : null;
+    const linie = c.closest(".wm-linie");
     return {
       i,
-      titel: n(c.querySelector(".wm-name")),
-      uhrzeit: n(c.querySelector(".wm-meta b")),
+      titel: n(linie && linie.querySelector(".wm-zl-name")),
+      uhrzeit: n(c.querySelector(".wm-k1 .wm-zeit")),
       reihen,
       konf_text: konf,
       bestaetigt: m ? +m[1] : null,
@@ -888,11 +899,15 @@ async function farbenLesen(page, o, titel, { ohneSpalte = null } = {}) {
       const fremd = new Set();
       const eigen = new Set();
       let gruen = 0;
-      [...document.querySelectorAll(".wm .wm-grid > .wm-col")].forEach((col, d) => {
-        if (ohneSpalte != null && d === ohneSpalte) return;
-        for (const c of col.querySelectorAll(".wm-card")) {
-          const unser = n(c.querySelector(".wm-name")) === ziel;
-          for (const b of c.querySelectorAll(".wm-crow .wm-ci b")) {
+      // Plan EN LIGNES : on balaie les sept jours par leur `.wm-fach`.
+      for (let d = 0; d < 7; d++) {
+        if (ohneSpalte != null && d === ohneSpalte) continue;
+        const cartes = [...document.querySelectorAll(`.wm .wm-grid .wm-fach[data-tag="${d}"]`)]
+          .flatMap((f) => [...f.querySelectorAll(".wm-card")]);
+        for (const c of cartes) {
+          const linie = c.closest(".wm-linie");
+          const unser = n(linie && linie.querySelector(".wm-zl-name")) === ziel;
+          for (const b of c.querySelectorAll(".wm-crow b")) {
             const m = /\bbst-nm-(gruen|orange|rot)\b/.exec(String(b.className || ""));
             if (!m) continue;
             if (m[1] === "gruen") { gruen++; continue; }
@@ -901,7 +916,7 @@ async function farbenLesen(page, o, titel, { ohneSpalte = null } = {}) {
             (unser ? eigen : fremd).add(nm);
           }
         }
-      });
+      }
       return { gruen, fremd: [...fremd], eigen: [...eigen] };
     }, { titel, ohneSpalte });
     if (r.gruen > 0) return { fremd: r.fremd, eigen: r.eigen };
@@ -916,10 +931,12 @@ const istFremdOffen = (nom) => imSatz(ZUSTAND.fremdOffen, nom);
  *  affiche). */
 const farbeAufKarte = (page, d, titel, name) => page.evaluate(({ d, titel, name }) => {
   const n = (e) => (e ? (e.innerText || "").replace(/\s+/g, " ").trim() : "");
-  const col = [...document.querySelectorAll(".wm .wm-grid > .wm-col")][d];
-  const c = col ? [...col.querySelectorAll(".wm-card")].find((x) => n(x.querySelector(".wm-name")) === n({ innerText: titel })) : null;
+  // Plan EN LIGNES : le nom de la Baustelle est sur le bandeau de sa ligne.
+  const c = [...document.querySelectorAll(`.wm .wm-grid .wm-fach[data-tag="${d}"]`)]
+    .flatMap((f) => [...f.querySelectorAll(".wm-card")])
+    .find((x) => { const l = x.closest(".wm-linie"); return n(l && l.querySelector(".wm-zl-name")) === n({ innerText: titel }); }) || null;
   if (!c) return { karte: false, zeile: false };
-  const b = [...c.querySelectorAll(".wm-crow .wm-ci b")].find((x) => n(x) === n({ innerText: name }));
+  const b = [...c.querySelectorAll(".wm-crow b")].find((x) => n(x) === n({ innerText: name }));
   if (!b) return { karte: true, zeile: false };
   const m = /\bbst-nm-(gruen|orange|rot)\b/.exec(String(b.className || ""));
   return { karte: true, zeile: true, farbe: m ? m[1] : "" };
@@ -931,14 +948,17 @@ const eigeneKarten = (page, titel) => page.evaluate((titel) => {
   const n = (e) => (e ? (e.innerText || "").replace(/\s+/g, " ").trim() : "");
   const ziel = String(titel || "").replace(/\s+/g, " ").trim();
   const out = [];
-  [...document.querySelectorAll(".wm .wm-grid > .wm-col")].forEach((col, d) => {
-    [...col.querySelectorAll(".wm-card")].forEach((c, i) => {
-      if (n(c.querySelector(".wm-name")) !== ziel) return;
+  // Plan EN LIGNES, voir `karteBesetzung`.
+  [0, 1, 2, 3, 4, 5, 6].forEach((d) => {
+    [...document.querySelectorAll(`.wm .wm-grid .wm-fach[data-tag="${d}"]`)]
+      .flatMap((f) => [...f.querySelectorAll(".wm-card")]).forEach((c, i) => {
+      const linie = c.closest(".wm-linie");
+      if (n(linie && linie.querySelector(".wm-zl-name")) !== ziel) return;
       const m = /(\d+)\s*\/\s*(\d+)/.exec(n(c.querySelector(".wm-conf")));
       out.push({
         d, i, titel: ziel,
-        uhrzeit: n(c.querySelector(".wm-meta b")),
-        namen: [...c.querySelectorAll(".wm-crow .wm-ci b")].map(n).filter((x) => x && !/^\(/.test(x)),
+        uhrzeit: n(c.querySelector(".wm-k1 .wm-zeit")),
+        namen: [...c.querySelectorAll(".wm-crow b")].map(n).filter((x) => x && !/^\(/.test(x)),
         reihen: c.querySelectorAll(".wm-crow").length,
         bestaetigt: m ? +m[1] : null,
         benannt: m ? +m[2] : null,
@@ -1175,18 +1195,28 @@ const spaltenTag = (g, d) => {
  *  des valeurs de champ. Aucun mot traduit n y decide de rien. */
 const poseSicht = (page, d) => page.evaluate((d) => {
   const n = (e) => (e ? (e.innerText || "").replace(/\s+/g, " ").trim() : "");
-  const col = [...document.querySelectorAll(".wm .wm-grid > .wm-col")][d] || null;
+  // Plan EN LIGNES : « la colonne du jour » est la reunion des
+  // « .wm-fach[data-tag] », son quantieme vient de la ligne d en-tete, et la
+  // tuile de pose vit dans la derniere ligne (.wm-linie-neu), par rang. Le
+  // bouton « + Schicht » (button.wm-add) n existe plus dans l app : `plus`
+  // reste rendu, et vaut desormais toujours 0 — on ne le devine pas.
+  const kopfZelle = document.querySelector(`.wm .wm-kopfzeile .wm-dh[data-tag="${d}"]`);
+  const faecher = [...document.querySelectorAll(`.wm .wm-grid .wm-fach[data-tag="${d}"]`)];
+  const neuZelle = [...document.querySelectorAll(".wm .wm-linie-neu .wm-zelle.wm-neu")][d] || null;
   const det = document.querySelector("#k2-detail");
   const k = det ? det.querySelector(".bcard.k2") : null;
   const nameFeld = det ? det.querySelector("input.k2-name") : null;
   const chips = det ? [...det.querySelectorAll(".k2-days .daychip")] : [];
   const zeit = det ? det.querySelector(".k2-day input.k2-in.t") : null;
   return {
-    spalte: col ? {
-      quantieme: n(col.querySelector(".wm-dh .wm-n")),
-      karten: [...col.querySelectorAll(".wm-card")].map((c) => ({ titel: n(c.querySelector(".wm-name")), uhrzeit: n(c.querySelector(".wm-meta b")) })),
-      kacheln: [...col.querySelectorAll("button.wm-slot")].filter((b) => !b.disabled).length,
-      plus: col.querySelectorAll("button.wm-add").length,
+    spalte: (faecher.length || kopfZelle) ? {
+      quantieme: n(kopfZelle && kopfZelle.querySelector(".wm-n")),
+      karten: faecher.flatMap((f) => [...f.querySelectorAll(".wm-card")]).map((c) => {
+        const l = c.closest(".wm-linie");
+        return { titel: n(l && l.querySelector(".wm-zl-name")), uhrzeit: n(c.querySelector(".wm-k1 .wm-zeit")) };
+      }),
+      kacheln: neuZelle ? [...neuZelle.querySelectorAll("button.wm-slot")].filter((b) => !b.disabled).length : 0,
+      plus: 0,
     } : null,
     detail: det ? {
       id: k ? k.id : "",
@@ -1199,21 +1229,27 @@ const poseSicht = (page, d) => page.evaluate((d) => {
   };
 }, d);
 
-/** Clique la tuile de pose de la colonne `d` — la FEUILLE qui porte le
- *  `onClick` : `button.wm-slot`, ou `button.wm-add` quand la colonne porte
- *  deja trois cartes — apres avoir mesure son rectangle : dans la fenetre, et
+/** Clique la tuile de pose du jour `d` — la FEUILLE qui porte le `onClick`,
+ *  `button.wm-slot` — apres avoir mesure son rectangle : dans la fenetre, et
  *  non recouverte (`elementFromPoint` rend le bouton ou l un de ses `span`).
- *  Une tuile que le doigt ne peut pas atteindre n est pas cliquee. */
+ *  Une tuile que le doigt ne peut pas atteindre n est pas cliquee.
+ *
+ *  LAUF 3, jour 2026-11-26 : plan EN LIGNES. La tuile ne vit plus dans la
+ *  colonne du jour mais dans la DERNIERE ligne du plan (`.wm-linie-neu`),
+ *  dont les sept cases `.wm-zelle.wm-neu` se distinguent par leur RANG. Le
+ *  repli `button.wm-add` a disparu de l app : on ne cherche plus un bouton
+ *  mort, et le refus nomme ce qui manque. */
 const kachelKlicken = (page, d) => page.evaluate((d) => {
   const n = (e) => (e ? (e.innerText || "").replace(/\s+/g, " ").trim() : "");
-  const col = [...document.querySelectorAll(".wm .wm-grid > .wm-col")][d];
-  if (!col) return { ok: false, grund: `la colonne n° ${d} est absente de la mosaique` };
-  const offen = (b) => !b.disabled && b.getClientRects().length > 0;
-  const slot = [...col.querySelectorAll("button.wm-slot")].find(offen);
-  const add = [...col.querySelectorAll("button.wm-add")].find(offen);
-  const b = slot || add;
+  const zellen = [...document.querySelectorAll(".wm .wm-linie-neu .wm-zelle.wm-neu")];
+  if (!zellen.length) return { ok: false, grund: "la ligne « Neue Baustelle » est absente du plan (un filtre est-il actif ?)" };
+  const zelle = zellen[d];
+  if (!zelle) return { ok: false, grund: `la case du jour n° ${d} est absente de la ligne « Neue Baustelle » (${zellen.length} case(s))` };
+  const offen = (x) => !x.disabled && x.getClientRects().length > 0;
+  const slot = [...zelle.querySelectorAll("button.wm-slot")].find(offen);
+  const b = slot;
   if (!b) {
-    return { ok: false, grund: `ni tuile « ＋ Baustelle » (button.wm-slot) ni bouton « + Schicht » (button.wm-add) actif dans la colonne n° ${d} (${col.querySelectorAll(".wm-card").length} carte(s), ${col.querySelectorAll("button.wm-slot").length} tuile(s) dont ${col.querySelectorAll("button.wm-slot:disabled").length} fermee(s))` };
+    return { ok: false, grund: `aucune tuile « ＋ Baustelle » (button.wm-slot) active dans la case du jour n° ${d} (${zelle.querySelectorAll("button.wm-slot").length} tuile(s) dont ${zelle.querySelectorAll("button.wm-slot:disabled").length} fermee(s))` };
   }
   b.scrollIntoView({ block: "center", behavior: "instant" });
   const r = b.getBoundingClientRect();
@@ -1231,31 +1267,39 @@ const kachelKlicken = (page, d) => page.evaluate((d) => {
   b.click();
   return {
     ok: true,
-    wie: slot ? "tuile ＋ Baustelle (button.wm-slot)" : "bouton + Schicht (button.wm-add)",
+    wie: "tuile ＋ Baustelle (button.wm-slot)",
     label: n(b),
     rect: { x: cx, y: cy, w: Math.round(r.width), h: Math.round(r.height), fenster },
     getroffen: dessus === b ? "le bouton lui-meme" : `${dessus.tagName.toLowerCase()}.${String(dessus.className || "")} dans le bouton`,
   };
 }, d);
 
-/** Ouvre la carte FRAICHE de la colonne `d` par son nom (`.wm-name`, la
+/** Ouvre la carte FRAICHE du jour `d` par son heure (`.wm-k1 .wm-zeit`, une
  *  feuille dont le clic remonte au `onClick` de la carte). Fraiche : la
- *  DERNIERE carte de la colonne (un bloc neuf prend le plus grand index), le
- *  titre « — » (le repli de la mosaique quand aucun nom n est pose) et
- *  l horaire 07:00-15:00 (celui que `addForDay` pose). Aucune autre carte
- *  n est touchee. */
+ *  DERNIERE carte du jour (un bloc neuf prend le plus grand index), l horaire
+ *  07:00-15:00 (celui que `addForDay` pose) et AUCUN nom a son equipe.
+ *  Aucune autre carte n est touchee.
+ *
+ *  LAUF 3, jour 2026-11-26 : plan EN LIGNES. La carte n a plus de `.wm-name`
+ *  (le nom est sur le bandeau de sa ligne) et son heure n est plus dans
+ *  `.wm-meta b`. Le titre « — » ne prouve donc plus rien : une ligne sans nom
+ *  rend desormais « (ohne Namen) », un MOT TRADUIT qui ne peut pas servir de
+ *  preuve. La fraicheur se juge sur l horaire que l app pose elle-meme et sur
+ *  une equipe vide ; le titre reste lu, pour le dire dans le refus. */
 const frischeKarteOeffnen = (page, d) => page.evaluate((d) => {
   const n = (e) => (e ? (e.innerText || "").replace(/\s+/g, " ").trim() : "");
-  const col = [...document.querySelectorAll(".wm .wm-grid > .wm-col")][d];
-  const karten = col ? [...col.querySelectorAll(".wm-card")] : [];
+  const karten = [...document.querySelectorAll(`.wm .wm-grid .wm-fach[data-tag="${d}"]`)]
+    .flatMap((f) => [...f.querySelectorAll(".wm-card")]);
   const c = karten[karten.length - 1];
-  if (!c) return { ok: false, grund: "la colonne ne porte aucune carte" };
-  const titel = n(c.querySelector(".wm-name"));
-  const uhrzeit = n(c.querySelector(".wm-meta b"));
-  if (titel !== "—" || uhrzeit !== "07:00-15:00") {
-    return { ok: false, grund: `la derniere carte de la colonne n est pas une pose fraiche (« ${titel} », ${uhrzeit || "sans horaire"}) : on ne l ouvre pas` };
+  if (!c) return { ok: false, grund: "le jour ne porte aucune carte" };
+  const linie = c.closest(".wm-linie");
+  const titel = n(linie && linie.querySelector(".wm-zl-name"));
+  const uhrzeit = n(c.querySelector(".wm-k1 .wm-zeit"));
+  const namen = [...c.querySelectorAll(".wm-crow b")].map(n).filter((x) => x && !/^\(/.test(x));
+  if (uhrzeit !== "07:00-15:00" || namen.length) {
+    return { ok: false, grund: `la derniere carte du jour n est pas une pose fraiche (« ${titel} », ${uhrzeit || "sans horaire"}, ${namen.length} nom(s) a l equipe) : on ne l ouvre pas` };
   }
-  const ziel = c.querySelector(".wm-name");
+  const ziel = c.querySelector(".wm-k1 .wm-zeit");
   ziel.scrollIntoView({ block: "center", behavior: "instant" });
   const r = ziel.getBoundingClientRect();
   const cx = Math.round(r.left + r.width / 2);
@@ -1650,18 +1694,29 @@ const stellungnahmeSicht = (page) => page.evaluate(() => {
 
 /** La ligne de la carte dans la mosaique : le nom, la fonction, et le 🚗
  *  (`.wm-car`) que la carte pose quand la cellule porte « mit Auto ». */
+// LAUF 3, jour 2026-11-26 : plan EN LIGNES, et la fonction de la ligne
+// d equipe est ABREGEE a l affichage (`em.wm-fn` enleve les chiffres de tete,
+// « 100 SI » se lit « SI ») ; la valeur entiere n est que dans son `title`.
+// On rend donc le title, et le texte abrege a cote, pour qu une comparaison
+// ne juge jamais sur ce que l ecran a raccourci.
 const karteCrew = (page, d, i) => page.evaluate(({ d, i }) => {
-  const col = [...document.querySelectorAll(".wm .wm-grid > .wm-col")][d];
-  const c = col ? [...col.querySelectorAll(".wm-card")][i] : null;
+  const c = [...document.querySelectorAll(`.wm .wm-grid .wm-fach[data-tag="${d}"]`)]
+    .flatMap((f) => [...f.querySelectorAll(".wm-card")])[i] || null;
   if (!c) return null;
   const n = (e) => (e ? (e.innerText || "").replace(/\s+/g, " ").trim() : "");
+  const linie = c.closest(".wm-linie");
   return {
-    titel: n(c.querySelector(".wm-name")),
-    uhrzeit: n(c.querySelector(".wm-meta b")),
-    crew: [...c.querySelectorAll(".wm-crow")].map((r) => ({
-      nm: n(r.querySelector(".wm-ci b")), fn: n(r.querySelector(".wm-ci em")),
-      auto: !!r.querySelector(".wm-car"),
-    })),
+    titel: n(linie && linie.querySelector(".wm-zl-name")),
+    uhrzeit: n(c.querySelector(".wm-k1 .wm-zeit")),
+    crew: [...c.querySelectorAll(".wm-crow")].map((r) => {
+      const fn = r.querySelector("em.wm-fn");
+      return {
+        nm: n(r.querySelector("b")),
+        fn: fn ? String(fn.getAttribute("title") || "").trim() : "",
+        fn_gekuerzt: n(fn),
+        auto: !!r.querySelector(".wm-car"),
+      };
+    }),
   };
 }, { d, i });
 
@@ -1672,12 +1727,14 @@ const zuBestaetigungen = async (page, o) => {
   const nav = await zuVue(page, o, "unbest", { gruppe: "KOMMUNIKATION", label: "Bestätigungen" });
   if (!nav.ok) return { ok: false, grund: `l ecran Bestätigungen n est pas atteint : ${nav.grund}` };
   // La semaine de ce board est celle du WeekPicker, partagee avec le plan.
+  // LAUF 3, 2026-11-26 : le WeekPicker est une JosanWahl (clause 459). Son
+  // etat ferme n est pas un `selectedIndex` mais le TEXTE de son bouton ; on
+  // pose donc l option par son rang, sans chercher a relire un index qui n
+  // existe plus.
   if (ZUSTAND.woche) {
-    const jetzt = await page.evaluate(() => { const s = document.querySelector(".wp select"); return s ? s.selectedIndex : null; });
-    if (jetzt !== ZUSTAND.woche.index) {
-      await feldSetzen(page, ".wp select", String(ZUSTAND.woche.index));
-      await o.attendre(1600);
-    }
+    const vorher = await page.evaluate(() => { const b = document.querySelector(".wp .jw-knopf .jw-wert"); return b ? (b.innerText || "").replace(/\s+/g, " ").trim() : null; });
+    const gesetzt = await wahlSetzen(page, ".wp .jw-knopf", ZUSTAND.woche.index);
+    if (gesetzt && gesetzt.ok && gesetzt.text !== vorher) await o.attendre(1600);
   }
   const fin = Date.now() + 20000;
   for (;;) {
@@ -1687,7 +1744,7 @@ const zuBestaetigungen = async (page, o) => {
     await o.attendre(400);
   }
   await o.attendre(600);
-  return { ok: true, woche: await page.evaluate(() => { const s = document.querySelector(".wp select"); return s ? s.selectedIndex : null; }) };
+  return { ok: true, woche: await page.evaluate(() => { const b = document.querySelector(".wp .jw-knopf .jw-wert"); return b ? (b.innerText || "").replace(/\s+/g, " ").trim() : null; }) };
 };
 
 const boardLesen = (page) => page.evaluate(() => {

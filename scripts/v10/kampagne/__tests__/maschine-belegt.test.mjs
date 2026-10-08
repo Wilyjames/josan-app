@@ -4,7 +4,7 @@
 // deploy-kette*.exit ») et le constat du même soir : le marqueur de la chaîne 16
 // est resté ouvert alors que la chaîne avait fini à 21 h 50.
 import { describe, it, expect } from "vitest";
-import { maschineBelegt, MARQUEUR_FRAIS_MS } from "../tag.mjs";
+import { maschineBelegt, MARQUEUR_FRAIS_MS, eigeneMarker } from "../tag.mjs";
 
 const frais = 1000;
 const vieux = MARQUEUR_FRAIS_MS + 1000;
@@ -27,5 +27,27 @@ describe("maschineBelegt : ce qui retient la machine avant une voie", () => {
   });
   it("le .exit d'une autre chaîne ne libère pas celle-ci", () => {
     expect(maschineBelegt(["build-kette18.log", "deploy-kette17.exit"], { "build-kette18.log": frais })).toEqual(["build-kette18.log"]);
+  });
+  // LAUF 3, jour 2026-11-26 : la coordination pose « suite-l3-tag-<jour>.start »
+  // pour dire que le navigateur est pris PAR CE JOUR. Compté comme les autres,
+  // l'orchestrateur attendait la fin de sa propre réservation, une heure, à
+  // chaque jour. Un processus ne s'attend pas lui-même.
+  it("la réservation du jour qui joue ne retient pas la machine", () => {
+    const f = ["suite-l3-tag-2026-11-26.start"];
+    expect(maschineBelegt(f, { [f[0]]: frais })).toEqual(f);
+    expect(maschineBelegt(f, { [f[0]]: frais }, eigeneMarker(["2026-11-26"]))).toEqual([]);
+  });
+  it("mais la réservation d'un AUTRE jour retient, elle", () => {
+    const f = ["suite-l3-tag-2026-11-27.start"];
+    expect(maschineBelegt(f, { [f[0]]: frais }, eigeneMarker(["2026-11-26"]))).toEqual(f);
+  });
+  it("et une suite de la coordination n'est jamais écartée par cette exception", () => {
+    const f = ["suite-kette19.start"];
+    expect(maschineBelegt(f, { [f[0]]: frais }, eigeneMarker(["2026-11-26"]))).toEqual(f);
+  });
+  it("eigeneMarker nomme les marqueurs par les jours joués, sans en deviner un seul", () => {
+    expect([...eigeneMarker(["2026-11-26", "2026-11-27"])]).toEqual(["l3-tag-2026-11-26", "l3-tag-2026-11-27"]);
+    expect([...eigeneMarker([])]).toEqual([]);
+    expect([...eigeneMarker(undefined)]).toEqual([]);
   });
 });

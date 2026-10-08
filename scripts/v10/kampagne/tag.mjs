@@ -201,19 +201,46 @@ export const SCRATCHPAD_COORDINATION = process.env.JOSAN_V10_SCRATCHPAD_COORDINA
   || "C:/Users/wilfr/AppData/Local/Temp/claude/C--Users-wilfr-josan-app/c6e9b8b8-429d-451f-8062-a7e44b853f79/scratchpad";
 export const MARQUEUR_FRAIS_MS = 60 * 60 * 1000;
 
-/** Pur : à partir des fichiers du scratchpad et de leur âge, ce qui retient la machine. */
-export function maschineBelegt(fichiers, ageMs) {
+// ============================================================
+//  LAUF 3, jour 2026-11-26 — UN PROCESSUS NE S'ATTEND PAS LUI-MÊME.
+//
+//  MESURE. La coordination pose, dans SON scratchpad, un marqueur qui annonce
+//  que le navigateur est pris POUR LE JOUR QUI JOUE :
+//  `suite-l3-tag-2026-11-26.start`, « navigateur pris ». Or la garde
+//  ci-dessous compte tout `suite-*.start` sans son `.exit` comme une raison
+//  d'attendre. L'orchestrateur du 26.11 attendait donc la fin de SA PROPRE
+//  réservation : une heure perdue à chaque jour, jusqu'à ce que le marqueur
+//  vieillisse et tombe sous MARQUEUR_FRAIS_MS. Un marqueur qui dit « ce jour
+//  joue » est l'inverse d'un marqueur qui dit « attends ce jour ».
+//
+//  LA RÈGLE. Les marqueurs de CE lauf-ci sont nommés, et nommés par les jours
+//  joués (`l3-tag-<jour>`) — jamais devinés par un motif large, qui écarterait
+//  aussi le marqueur d'un AUTRE jour, lui bien réel. `eigene` arrive donc de
+//  l'appelant, qui sait quels jours il joue ; sans argument, la garde se
+//  comporte exactement comme avant.
+// ============================================================
+/** Les noms de base des marqueurs qu'un lauf pose pour SES jours. */
+export const eigeneMarker = (tage) => new Set((tage || []).map((t) => `l3-tag-${t}`));
+
+/** Pur : à partir des fichiers du scratchpad et de leur âge, ce qui retient la
+ *  machine. `eigene` porte les noms de base des marqueurs de ce lauf, qui ne
+ *  sont pas une raison d'attendre. */
+export function maschineBelegt(fichiers, ageMs, eigene = new Set()) {
   const noms = new Set(fichiers);
   const frais = (n) => (ageMs[n] ?? Infinity) < MARQUEUR_FRAIS_MS;
   const offen = [];
   for (const n of fichiers) {
     const s = n.match(/^suite-(.+)\.start$/);
-    if (s && !noms.has(`suite-${s[1]}.exit`) && frais(n)) offen.push(n);
+    if (s && !eigene.has(s[1]) && !noms.has(`suite-${s[1]}.exit`) && frais(n)) offen.push(n);
     const b = n.match(/^build-(.+)\.log$/);
-    if (b && !noms.has(`deploy-${b[1]}.exit`) && frais(n)) offen.push(n);
+    if (b && !eigene.has(b[1]) && !noms.has(`deploy-${b[1]}.exit`) && frais(n)) offen.push(n);
   }
   return offen;
 }
+
+// Les marqueurs de CE lauf : posés une fois, quand les jours sont connus
+// (`main`), et lus par la garde. Une boîte, pas une devinette.
+const MEINE_MARKER = new Set();
 
 async function maschineAbwarten() {
   const { readdirSync, statSync } = await import("node:fs");
@@ -225,7 +252,7 @@ async function maschineAbwarten() {
       fichiers = readdirSync(SCRATCHPAD_COORDINATION);
       for (const n of fichiers) { try { age[n] = Date.now() - statSync(`${SCRATCHPAD_COORDINATION}/${n}`).mtimeMs; } catch { /* disparu entre deux lectures */ } }
     } catch { fichiers = []; }
-    const offen = maschineBelegt(fichiers, age);
+    const offen = maschineBelegt(fichiers, age, MEINE_MARKER);
     if (offen.length) { console.log(`… la coordination tient la machine (${offen.join(", ")}), attente`); await new Promise((r) => setTimeout(r, 60_000)); continue; }
     const lectures = [];
     for (let i = 0; i < 3; i++) { lectures.push(freemem() / 1048576); if (i < 2) await new Promise((r) => setTimeout(r, 25_000)); }
@@ -346,6 +373,9 @@ if (process.argv[1] && /tag\.mjs$/.test(process.argv[1].replace(/\\/g, "/"))) {
   const BIS = arg("--bis", "");
   const DREHBUCH_TAG = lireDrehbuch();
   const JOURS = periodeEtJours(DREHBUCH_TAG, { tag: TAG, von: VON, bis: BIS });
+  // Les marqueurs de réservation de CES jours-ci ne retiennent pas la machine
+  // (voir `maschineBelegt`) : un processus ne s'attend pas lui-même.
+  for (const m of eigeneMarker(JOURS)) MEINE_MARKER.add(m);
   // LAUF 3 · rattrapage 08.10.2026 — LE BLOCKED SE DIT AVANT LE PREMIER JOUR,
   // PAS APRÈS LE QUATORZIÈME. Un nom de famille deviné qui ne joue jamais
   // rien se découvrait auparavant seulement en lisant quatorze journaux vides
