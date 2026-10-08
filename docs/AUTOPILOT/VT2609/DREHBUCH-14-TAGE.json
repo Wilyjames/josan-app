@@ -645,6 +645,43 @@
       ]
      },
      {
+      "text": "T13 ② L'ADRESSE est dans le chemin : un Kasten rouvert au rechargement de la page retrouve le même Kasten, et le fil d'Ariane dit où l'on est",
+      "ref": null,
+      "kette": "T13",
+      "maillon": 2,
+      "ankerVorschlag": [
+       "navigation"
+      ],
+      "deckt": [
+       "schirm-p5:navigation",
+       "klausel:407",
+       "klausel:417"
+      ]
+     },
+     {
+      "text": "T13 ③ « Link kopieren » donne un lien profond ; ouvert sous un AUTRE profil qui n'a pas le droit, il est refusé PROPREMENT et nomme son motif",
+      "ref": null,
+      "kette": "T13",
+      "maillon": 3,
+      "ankerVorschlag": [
+       "navigation.link"
+      ]
+     },
+     {
+      "text": "T13 ④ La loupe étendue, les favoris (groupe « Favoriten » en tête du menu) et le jeu court de raccourcis",
+      "ref": null,
+      "kette": "T13",
+      "maillon": 4,
+      "ankerVorschlag": [
+       "nav-lupe"
+      ],
+      "deckt": [
+       "schirm-p5:nav-lupe",
+       "schirm-p5:nav-favoriten",
+       "schirm-p5:nav-tasten"
+      ]
+     },
+     {
       "text": "T2 ① « Woche vorschlagen » au Planungsassistent : il rend un PLAN (et non une liste) dans son panneau unique à trois onglets, chaque proposition avec sa raison en phrase de métier ; le panneau garde une hauteur normale et défile à l'intérieur ; il s'ouvre REPLIÉ, tous les jours fermés",
       "ref": null,
       "kette": "T2",
@@ -683,43 +720,6 @@
       ],
       "deckt": [
        "klausel:264"
-      ]
-     },
-     {
-      "text": "T13 ② L'ADRESSE est dans le chemin : un Kasten rouvert au rechargement de la page retrouve le même Kasten, et le fil d'Ariane dit où l'on est",
-      "ref": null,
-      "kette": "T13",
-      "maillon": 2,
-      "ankerVorschlag": [
-       "navigation"
-      ],
-      "deckt": [
-       "schirm-p5:navigation",
-       "klausel:407",
-       "klausel:417"
-      ]
-     },
-     {
-      "text": "T13 ③ « Link kopieren » donne un lien profond ; ouvert sous un AUTRE profil qui n'a pas le droit, il est refusé PROPREMENT et nomme son motif",
-      "ref": null,
-      "kette": "T13",
-      "maillon": 3,
-      "ankerVorschlag": [
-       "navigation.link"
-      ]
-     },
-     {
-      "text": "T13 ④ La loupe étendue, les favoris (groupe « Favoriten » en tête du menu) et le jeu court de raccourcis",
-      "ref": null,
-      "kette": "T13",
-      "maillon": 4,
-      "ankerVorschlag": [
-       "nav-lupe"
-      ],
-      "deckt": [
-       "schirm-p5:nav-lupe",
-       "schirm-p5:nav-favoriten",
-       "schirm-p5:nav-tasten"
       ]
      },
      {
@@ -898,20 +898,6 @@
        "funktion:BE|einsatzleiter|einsatzleiter-praesenz-kontrolle",
        "funktion:BE|einsatzleiter|einsatzleiter-durch-klaerung-ln",
        "funktion:BE|einsatzleiter|einsatzleiter-durch-klaerung-lohn"
-      ]
-     },
-     {
-      "text": "Couverture · import-vorschau : 3 fonction(s) de l'app jouées PAR LEUR ANCRE — Les quatre états, un par écran [iv-r1] ; La porte refuse et dit pourquoi [iv-r2] ; Les comptes s'alignent à droite [iv-r3]",
-      "ref": null,
-      "anker": [
-       "iv-r1",
-       "iv-r2",
-       "iv-r3"
-      ],
-      "deckt": [
-       "funktion:U|import-vorschau|iv-r1",
-       "funktion:U|import-vorschau|iv-r2",
-       "funktion:U|import-vorschau|iv-r3"
       ]
      },
      {
@@ -1631,10 +1617,10 @@
       }
      },
      {
-      "text": "T9 ⑦ Le Startpunkt d'une Fahrgemeinschaft est l'UNTERKUNFT active quand un lit l'est ; après confirmation les adresses privées disparaissent et seul le Treffpunkt reste",
+      "text": "T9 ③ Le Startpunkt d'une Fahrgemeinschaft est l'UNTERKUNFT active quand un lit l'est ; après confirmation les adresses privées disparaissent et seul le Treffpunkt reste",
       "ref": null,
       "kette": "T9",
-      "maillon": 7,
+      "maillon": 3,
       "ankerVorschlag": [
        "fg-startpunkt"
       ],
@@ -1917,6 +1903,26 @@
       ]
      },
      {
+      "text": "T13 ⑤ Le menu en tiroir et la barre mobile du Mitarbeiter se lisent sous 430 px : pastilles CHIFFRÉES (jamais un tiret), barre du bas qui respire, étiquettes lisibles",
+      "ref": null,
+      "kette": "T13",
+      "maillon": 5,
+      "ankerVorschlag": [
+       "menue"
+      ],
+      "deckt": [
+       "schirm-p5:menue",
+       "schirm-p5:mobbar",
+       "klausel:294",
+       "klausel:305",
+       "klausel:363",
+       "klausel:364",
+       "klausel:476",
+       "klausel:447",
+       "klausel:494"
+      ]
+     },
+     {
       "text": "T3 ① La Kraftstoff-Anfrage part DEPUIS la Schicht confirmée du jour ; l'écran propose la Schicht du plan et le Mitarbeiter confirme, ou choisit un motif hors planning dans la liste fermée (Materialabholung, Werkstatt, Fahrzeugtausch…)",
       "ref": null,
       "kette": "T3",
@@ -1944,36 +1950,16 @@
       ]
      },
      {
-      "text": "T7 ⑥ La Baustellenkontrolle se PRÉPARE la veille de son Einsatzzeitraum, sur bouton, une par chantier, datée de sa période",
+      "text": "T7 ① La Baustellenkontrolle se PRÉPARE la veille de son Einsatzzeitraum, sur bouton, une par chantier, datée de sa période",
       "ref": null,
       "kette": "T7",
-      "maillon": 6,
+      "maillon": 1,
       "anker": [
        "kontrolle-vorbereiten"
       ],
       "deckt": [
        "schirm-p5:kontrolle-vorbereiten",
        "klausel:236"
-      ]
-     },
-     {
-      "text": "T13 ⑤ Le menu en tiroir et la barre mobile du Mitarbeiter se lisent sous 430 px : pastilles CHIFFRÉES (jamais un tiret), barre du bas qui respire, étiquettes lisibles",
-      "ref": null,
-      "kette": "T13",
-      "maillon": 5,
-      "ankerVorschlag": [
-       "menue"
-      ],
-      "deckt": [
-       "schirm-p5:menue",
-       "schirm-p5:mobbar",
-       "klausel:294",
-       "klausel:305",
-       "klausel:363",
-       "klausel:364",
-       "klausel:476",
-       "klausel:447",
-       "klausel:494"
       ]
      },
      {
@@ -2236,15 +2222,6 @@
       "ref": null
      },
      {
-      "text": "T5 ⑧ La Geschäftsführung DÉCIDE le Vorschuss (genehmigt), avec son motif",
-      "ref": null,
-      "kette": "T5",
-      "maillon": 8,
-      "ankerVorschlag": [
-       "gf-vorschuss"
-      ]
-     },
-     {
       "text": "T11 ④ Le Schwarzes Brett publie un Aushang (cible, pièce jointe) ; « gelesen & verstanden » est demandé et se compte",
       "ref": null,
       "kette": "T11",
@@ -2256,6 +2233,15 @@
        "ansicht:msgs"
       ],
       "glocke": "mitarbeiter"
+     },
+     {
+      "text": "T5 ③ La Geschäftsführung DÉCIDE le Vorschuss (genehmigt), avec son motif",
+      "ref": null,
+      "kette": "T5",
+      "maillon": 3,
+      "ankerVorschlag": [
+       "gf-vorschuss"
+      ]
      },
      {
       "text": "Couverture · Anträge : 1 fonction(s) de l'app jouées PAR LEUR ANCRE — Vorschuss genehmigen / ablehnen [chefin-vorschuss]",
@@ -3402,10 +3388,10 @@
       "glocke": "verwaltung"
      },
      {
-      "text": "T5 ⑦ Un Vorschuss est DEMANDÉ (M04, 200 €, le 27.11.)",
+      "text": "T5 ② Un Vorschuss est DEMANDÉ (M04, 200 €, le 27.11.)",
       "ref": null,
       "kette": "T5",
-      "maillon": 7,
+      "maillon": 2,
       "anker": [
        "mitarbeiter-vorschuss"
       ],
@@ -3821,6 +3807,42 @@
       ]
      },
      {
+      "text": "T2 ⑨ Import-Vorschau du classeur de la semaine · Import-Vorschau du classeur DISPO-LAUF3-REGELN-463-466.xlsx, EN LECTURE SEULE : l'aperçu « cellule → chantier, jour, champ » se relit entièrement ; les quatre têtes de la Dispo y sont jugées une par une — « Absperrposten » doit être lu SIPO 100 (règle 463 ①), « BED » 400 ATWS BED (règle 250 (4)), « Helfer ATWS » et « ATWS Helfer » 200 ARB (règle 466). Le banc à blanc du 08.10 annonce que les DEUX dernières tombent aujourd'hui en note (`z.hinweise[]`) et non en fonction : la cause est nommée (un nom qui porte un chiffre, src/lib/dispoImport.js#personenName), et ce geste doit le CONSTATER à l'écran, jamais le passer en vert",
+      "ref": null,
+      "kette": "T2",
+      "maillon": 9,
+      "anker": [
+       "import-vorschau"
+      ],
+      "deckt": [
+       "schirm-p5:import-vorschau",
+       "klausel:463",
+       "klausel:466",
+       "klausel:464",
+       "klausel:465",
+       "klausel:397",
+       "klausel:440",
+       "klausel:250",
+       "klausel:224"
+      ]
+     },
+     {
+      "text": "T2 ⑩ Import RÉEL du classeur de la semaine · Import RÉEL du classeur DISPO-LAUF3-KW49.xlsx dans le Wochenplan : la semaine du 30.11 au 06.12 entre par l'import, et ses 73 lignes de plan se retrouvent dans la grille, puis dans le Lohn et dans le Leistungsnachweis. Un réimport du même classeur ne duplique rien et n'écrase aucune correction humaine (règle 31 du Wortlaut 223)",
+      "ref": null,
+      "kette": "T2",
+      "maillon": 10,
+      "ankerVorschlag": [
+       "wochenplan.import"
+      ],
+      "deckt": [
+       "klausel:220",
+       "klausel:434",
+       "klausel:433",
+       "klausel:377",
+       "klausel:414"
+      ]
+     },
+     {
       "text": "Couverture · Baustellen-Postfach : 1 fonction(s) de l'app jouées PAR LEUR ANCRE — Baustellen-Postfach — ajouter/valider une photo de chantier [einsatzleiter-postfach-foto]",
       "ref": null,
       "anker": [
@@ -3838,6 +3860,20 @@
       ],
       "deckt": [
        "funktion:BE|einsatzleiter|einsatzleiter-plan-fuhrpark-lecture"
+      ]
+     },
+     {
+      "text": "Couverture · import-vorschau : 3 fonction(s) de l'app jouées PAR LEUR ANCRE — Les quatre états, un par écran [iv-r1] ; La porte refuse et dit pourquoi [iv-r2] ; Les comptes s'alignent à droite [iv-r3]",
+      "ref": null,
+      "anker": [
+       "iv-r1",
+       "iv-r2",
+       "iv-r3"
+      ],
+      "deckt": [
+       "funktion:U|import-vorschau|iv-r1",
+       "funktion:U|import-vorschau|iv-r2",
+       "funktion:U|import-vorschau|iv-r3"
       ]
      },
      {
@@ -4357,10 +4393,10 @@
     ],
     "projektmanager": [
      {
-      "text": "T2 ⑨ « Machbarkeit prüfen » sur un Auftrag à planifier avant l'acte 2 : l'écran dit ce qui manque, jamais un verdict sans motif",
+      "text": "T2 ⑧ « Machbarkeit prüfen » sur un Auftrag à planifier avant l'acte 2 : l'écran dit ce qui manque, jamais un verdict sans motif",
       "ref": null,
       "kette": "T2",
-      "maillon": 9,
+      "maillon": 8,
       "ankerVorschlag": [
        "machbarkeit"
       ],
@@ -5753,42 +5789,6 @@
       }
      },
      {
-      "text": "IMPORT EXCEL ① · Import-Vorschau du classeur DISPO-LAUF3-REGELN-463-466.xlsx, EN LECTURE SEULE : l'aperçu « cellule → chantier, jour, champ » se relit entièrement ; les quatre têtes de la Dispo y sont jugées une par une — « Absperrposten » doit être lu SIPO 100 (règle 463 ①), « BED » 400 ATWS BED (règle 250 (4)), « Helfer ATWS » et « ATWS Helfer » 200 ARB (règle 466). Le banc à blanc du 08.10 annonce que les DEUX dernières tombent aujourd'hui en note (`z.hinweise[]`) et non en fonction : la cause est nommée (un nom qui porte un chiffre, src/lib/dispoImport.js#personenName), et ce geste doit le CONSTATER à l'écran, jamais le passer en vert",
-      "ref": null,
-      "kette": "T2",
-      "maillon": 10,
-      "anker": [
-       "import-vorschau"
-      ],
-      "deckt": [
-       "schirm-p5:import-vorschau",
-       "klausel:463",
-       "klausel:466",
-       "klausel:464",
-       "klausel:465",
-       "klausel:397",
-       "klausel:440",
-       "klausel:250",
-       "klausel:224"
-      ]
-     },
-     {
-      "text": "IMPORT EXCEL ② · Import RÉEL du classeur DISPO-LAUF3-KW49.xlsx dans le Wochenplan : la semaine du 30.11 au 06.12 entre par l'import, et ses 73 lignes de plan se retrouvent dans la grille, puis dans le Lohn et dans le Leistungsnachweis. Un réimport du même classeur ne duplique rien et n'écrase aucune correction humaine (règle 31 du Wortlaut 223)",
-      "ref": null,
-      "kette": "T2",
-      "maillon": 11,
-      "ankerVorschlag": [
-       "wochenplan.import"
-      ],
-      "deckt": [
-       "klausel:220",
-       "klausel:434",
-       "klausel:433",
-       "klausel:377",
-       "klausel:414"
-      ]
-     },
-     {
       "text": "Couverture · Cockpit : 2 fonction(s) de l'app jouées PAR LEUR ANCRE — Heute im Einsatz / Warnungen) [einsatzleiter-cockpit-accueil] ; Cockpit — bestätigen/ablehnen des Ist-Zeiten hors tolérance [einsatzleiter-cockpit-ist-zeiten]",
       "ref": null,
       "anker": [
@@ -6319,10 +6319,10 @@
       }
      },
      {
-      "text": "T5 ② Au J+3 (30.11.) M10 TÉLÉVERSE son AU : le palier « ERINNERT · 3 TAGE » s'éteint, et le dossier se ferme",
+      "text": "T5 ④ Au J+3 (30.11.) M10 TÉLÉVERSE son AU : le palier « ERINNERT · 3 TAGE » s'éteint, et le dossier se ferme",
       "ref": null,
       "kette": "T5",
-      "maillon": 2,
+      "maillon": 4,
       "ankerVorschlag": [
        "mitarbeiter-au-upload"
       ],
@@ -6523,10 +6523,10 @@
       }
      },
      {
-      "text": "T5 ③ L'Einsatzleitung DÉCIDE une Krankmeldung du 01.12. (la seule exception d'Anträge qu'elle tranche)",
+      "text": "T5 ⑤ L'Einsatzleitung DÉCIDE une Krankmeldung du 01.12. (la seule exception d'Anträge qu'elle tranche)",
       "ref": null,
       "kette": "T5",
-      "maillon": 3,
+      "maillon": 5,
       "ankerVorschlag": [
        "einsatzleiter-antrag-krank"
       ],
@@ -6535,10 +6535,10 @@
       ]
      },
      {
-      "text": "T5 ④ Le Planungsassistent propose un REMPLAÇANT pour la Schicht libérée ; le remplaçant s'écrit en « abgerechnet als », « gemeldet als » garde le nom annoncé",
+      "text": "T5 ⑥ Le Planungsassistent propose un REMPLAÇANT pour la Schicht libérée ; le remplaçant s'écrit en « abgerechnet als », « gemeldet als » garde le nom annoncé",
       "ref": null,
       "kette": "T5",
-      "maillon": 4,
+      "maillon": 6,
       "ankerVorschlag": [
        "planungsassistent.ersatz"
       ],
@@ -6550,10 +6550,10 @@
     ],
     "lohn": [
      {
-      "text": "T3 ⑪ Le Prüfassistent du Lohn signale la même alerte de son côté, avec le responsable et le geste",
+      "text": "T3 ⑨ Le Prüfassistent du Lohn signale la même alerte de son côté, avec le responsable et le geste",
       "ref": null,
       "kette": "T3",
-      "maillon": 11,
+      "maillon": 9,
       "ankerVorschlag": [
        "pruefassistent"
       ],
@@ -6694,10 +6694,10 @@
     ],
     "unterkunft": [
      {
-      "text": "T3 ⑩ L'Unterkunft-Entscheidung compare la route tous les jours à un lit sur place : formule, source, économie, urgence ; les seuils 150 € / 2 jours et 400 € / 5 jours se lisent en clair, et le temps de volant n'est PAS compté comme un coût",
+      "text": "T3 ⑧ L'Unterkunft-Entscheidung compare la route tous les jours à un lit sur place : formule, source, économie, urgence ; les seuils 150 € / 2 jours et 400 € / 5 jours se lisent en clair, et le temps de volant n'est PAS compté comme un coût",
       "ref": null,
       "kette": "T3",
-      "maillon": 10,
+      "maillon": 8,
       "anker": [
        "unterkunft-entscheidung"
       ],
@@ -6709,29 +6709,29 @@
       ]
      },
      {
-      "text": "T9 ③ La décision prise, un VERTRAG est posé pour le reste du mois ; une Unterkunft déjà utilisée près du chantier est proposée en premier avec son prix connu et sa source",
+      "text": "T9 ④ La décision prise, un VERTRAG est posé pour le reste du mois ; une Unterkunft déjà utilisée près du chantier est proposée en premier avec son prix connu et sa source",
       "ref": null,
       "kette": "T9",
-      "maillon": 3,
+      "maillon": 4,
       "ankerVorschlag": [
        "unterkunft-vertrag"
       ]
      },
      {
-      "text": "T9 ④ Une Belegung en double sur le même lit AVERTIT, et ne s'écrit pas en silence",
+      "text": "T9 ⑤ Une Belegung en double sur le même lit AVERTIT, et ne s'écrit pas en silence",
       "ref": null,
       "kette": "T9",
-      "maillon": 4,
+      "maillon": 5,
       "ankerVorschlag": [
        "unterkunft-belegung"
       ],
       "glocke": "einsatzleiter"
      },
      {
-      "text": "T9 ⑧ La Prüfung de l'Unterkunft-Entscheidung tourne TOUTE SEULE en arrière-plan (Wächter), sans que personne ouvre l'écran",
+      "text": "T9 ⑥ La Prüfung de l'Unterkunft-Entscheidung tourne TOUTE SEULE en arrière-plan (Wächter), sans que personne ouvre l'écran",
       "ref": null,
       "kette": "T9",
-      "maillon": 8,
+      "maillon": 6,
       "ankerVorschlag": [
        "unterkunft.waechter"
       ],
@@ -6793,10 +6793,10 @@
     ],
     "qm": [
      {
-      "text": "T7 ② Le Qualitätsmanager reçoit l'écart au registre des Abweichungen et Maßnahmen (R13) et ouvre son dossier ; son écran d'atterrissage est le Baustellen-Postfach",
+      "text": "T7 ③ Le Qualitätsmanager reçoit l'écart au registre des Abweichungen et Maßnahmen (R13) et ouvre son dossier ; son écran d'atterrissage est le Baustellen-Postfach",
       "ref": null,
       "kette": "T7",
-      "maillon": 2,
+      "maillon": 3,
       "ankerVorschlag": [
        "nk-register"
       ],
@@ -6948,10 +6948,10 @@
       "ref": null
      },
      {
-      "text": "T3 ⑨ Une demande de Tankgeld sur PLUSIEURS jours est posée : l'app le signale d'elle-même avec le montant de la semaine",
+      "text": "T3 ⑦ Une demande de Tankgeld sur PLUSIEURS jours est posée : l'app le signale d'elle-même avec le montant de la semaine",
       "ref": null,
       "kette": "T3",
-      "maillon": 9,
+      "maillon": 7,
       "ankerVorschlag": [
        "tankgeld.alarm"
       ],
@@ -6961,10 +6961,10 @@
       "glocke": "unterkunft"
      },
      {
-      "text": "T5 ⑥ Urlaub, Sicherheitsunterweisung (UP) et Schulung sont demandés et décidés ; l'Urlaubskonto bouge du même nombre de jours",
+      "text": "T5 ⑦ Urlaub, Sicherheitsunterweisung (UP) et Schulung sont demandés et décidés ; l'Urlaubskonto bouge du même nombre de jours",
       "ref": null,
       "kette": "T5",
-      "maillon": 6,
+      "maillon": 7,
       "anker": [
        "mitarbeiter-urlaub"
       ],
@@ -6974,10 +6974,10 @@
       ]
      },
      {
-      "text": "T7 ① Un Mitarbeiter SIGNALE un écart (Abweichung melden) depuis son profil ; il ne voit QUE le sien, jamais celui d'un autre",
+      "text": "T7 ② Un Mitarbeiter SIGNALE un écart (Abweichung melden) depuis son profil ; il ne voit QUE le sien, jamais celui d'un autre",
       "ref": null,
       "kette": "T7",
-      "maillon": 1,
+      "maillon": 2,
       "ankerVorschlag": [
        "ma-abweichung"
       ],
@@ -7108,10 +7108,10 @@
       }
      },
      {
-      "text": "T2 ⑧ Une LIGNE de personne est effacée dans le Kasten, puis une BAUSTELLE entière est effacée partout (cascade par liste) : la confirmation NOMME ce qui part, le Verlauf le garde, et un retour reste possible",
+      "text": "T2 ⑪ Une LIGNE de personne est effacée dans le Kasten, puis une BAUSTELLE entière est effacée partout (cascade par liste) : la confirmation NOMME ce qui part, le Verlauf le garde, et un retour reste possible",
       "ref": null,
       "kette": "T2",
-      "maillon": 8,
+      "maillon": 11,
       "ankerVorschlag": [
        "kasten.loeschen"
       ],
@@ -7205,10 +7205,10 @@
       ]
      },
      {
-      "text": "T4 ⑦ Une DOUBLE Ausgabe (deux scans du même code sous dix secondes) est stornée : un seul mouvement reste, le stock n'a pas bougé deux fois",
+      "text": "T4 ⑥ Une DOUBLE Ausgabe (deux scans du même code sous dix secondes) est stornée : un seul mouvement reste, le stock n'a pas bougé deux fois",
       "ref": null,
       "kette": "T4",
-      "maillon": 7,
+      "maillon": 6,
       "ankerVorschlag": [
        "material-storno"
       ]
@@ -7257,19 +7257,19 @@
     ],
     "qm": [
      {
-      "text": "T7 ③ Le registre passe ses SIX étapes dans l'ordre ; une clôture tentée avant la sixième est REFUSÉE avec son motif",
+      "text": "T7 ④ Le registre passe ses SIX étapes dans l'ordre ; une clôture tentée avant la sixième est REFUSÉE avec son motif",
       "ref": null,
       "kette": "T7",
-      "maillon": 3,
+      "maillon": 4,
       "ankerVorschlag": [
        "nk-register.schritte"
       ]
      },
      {
-      "text": "T7 ④ Une Maßnahme est posée, avec son responsable et sa Frist ; le QM PROPOSE, il n'ordonne pas",
+      "text": "T7 ⑤ Une Maßnahme est posée, avec son responsable et sa Frist ; le QM PROPOSE, il n'ordonne pas",
       "ref": null,
       "kette": "T7",
-      "maillon": 4,
+      "maillon": 5,
       "ankerVorschlag": [
        "nk-massnahme"
       ],
@@ -7677,10 +7677,19 @@
       ]
      },
      {
-      "text": "T3 ⑦ Le Lohn CONFIRME la retenue ; elle entre au Lohn-Monat du mois où le Kraftstoff l'a proposée, pas d'un autre",
+      "text": "T14 ⑤ La paie lit les sigles PAR CODE et non par leur nom : BAE (250) et ATWS BED (400) ont changé de nom le 07.10, et le montant n'a pas bougé d'un centime",
+      "ref": null,
+      "kette": "T14",
+      "maillon": 5,
+      "ankerVorschlag": [
+       "lohn-sigles"
+      ]
+     },
+     {
+      "text": "T3 ⑩ Le Lohn CONFIRME la retenue ; elle entre au Lohn-Monat du mois où le Kraftstoff l'a proposée, pas d'un autre",
       "ref": null,
       "kette": "T3",
-      "maillon": 7,
+      "maillon": 10,
       "ankerVorschlag": [
        "lohn-abzuege"
       ],
@@ -7689,10 +7698,10 @@
       ]
      },
      {
-      "text": "T5 ⑤ Le Lohn paie ou ne paie pas l'absence SELON LA VERTRAGSART, et la ligne dit laquelle ; les Zuschläge de l'absence payée se comptent à part",
+      "text": "T5 ⑧ Le Lohn paie ou ne paie pas l'absence SELON LA VERTRAGSART, et la ligne dit laquelle ; les Zuschläge de l'absence payée se comptent à part",
       "ref": null,
       "kette": "T5",
-      "maillon": 5,
+      "maillon": 8,
       "ankerVorschlag": [
        "lohn-absenzen"
       ]
@@ -7722,15 +7731,6 @@
       "maillon": 7,
       "ankerVorschlag": [
        "lohn-konditionen"
-      ]
-     },
-     {
-      "text": "T14 ⑤ La paie lit les sigles PAR CODE et non par leur nom : BAE (250) et ATWS BED (400) ont changé de nom le 07.10, et le montant n'a pas bougé d'un centime",
-      "ref": null,
-      "kette": "T14",
-      "maillon": 5,
-      "ankerVorschlag": [
-       "lohn-sigles"
       ]
      }
     ],
@@ -7907,19 +7907,28 @@
       ]
      },
      {
-      "text": "T3 ⑧ La Statistik rend Σ Belege à 8 400 € par la source kraftstoff ; le Leitstand rend Σ LIBÉRÉ, un autre chiffre, et les deux se lisent",
+      "text": "T10 ⑥ La Statistik rend 4 910 € par la source fuhrpark, chaque position sur SA Baustelle",
+      "ref": null,
+      "kette": "T10",
+      "maillon": 6,
+      "ankerVorschlag": [
+       "statistik.fuhrpark"
+      ]
+     },
+     {
+      "text": "T3 ⑪ La Statistik rend Σ Belege à 8 400 € par la source kraftstoff ; le Leitstand rend Σ LIBÉRÉ, un autre chiffre, et les deux se lisent",
       "ref": null,
       "kette": "T3",
-      "maillon": 8,
+      "maillon": 11,
       "ankerVorschlag": [
        "statistik.quellen"
       ]
      },
      {
-      "text": "T4 ⑥ La Statistik rend 5 950 € par la source material, et la Kostenzuordnung dit par quelle Baustelle",
+      "text": "T4 ⑦ La Statistik rend 5 950 € par la source material, et la Kostenzuordnung dit par quelle Baustelle",
       "ref": null,
       "kette": "T4",
-      "maillon": 6,
+      "maillon": 7,
       "ankerVorschlag": [
        "statistik.material"
       ]
@@ -7934,21 +7943,12 @@
       ]
      },
      {
-      "text": "T9 ⑥ La Statistik rend 6 500 € par la source unterkunft, par chantier",
+      "text": "T9 ⑦ La Statistik rend 6 500 € par la source unterkunft, par chantier",
       "ref": null,
       "kette": "T9",
-      "maillon": 6,
+      "maillon": 7,
       "ankerVorschlag": [
        "statistik.unterkunft"
-      ]
-     },
-     {
-      "text": "T10 ⑧ La Statistik rend 4 910 € par la source fuhrpark, chaque position sur SA Baustelle",
-      "ref": null,
-      "kette": "T10",
-      "maillon": 8,
-      "ankerVorschlag": [
-       "statistik.fuhrpark"
       ]
      }
     ],
@@ -8406,6 +8406,18 @@
       "ref": null
      },
      {
+      "text": "T13 ⑥ La MISE À JOUR de l'app arrive PENDANT une saisie : elle se fait seule, sans que personne l'accepte, et la saisie survit",
+      "ref": null,
+      "kette": "T13",
+      "maillon": 6,
+      "ankerVorschlag": [
+       "neue-version"
+      ],
+      "deckt": [
+       "klausel:371"
+      ]
+     },
+     {
       "text": "T6 ⑧ Le Mitarbeiter LIT son Unterweisung depuis son Ma-Dokument, et l'Einführung Mitarbeiter se joue dans sa langue",
       "ref": null,
       "kette": "T6",
@@ -8416,18 +8428,6 @@
       "deckt": [
        "schirm-p5:ma-dokument",
        "ansicht:schulungen"
-      ]
-     },
-     {
-      "text": "T13 ⑥ La MISE À JOUR de l'app arrive PENDANT une saisie : elle se fait seule, sans que personne l'accepte, et la saisie survit",
-      "ref": null,
-      "kette": "T13",
-      "maillon": 6,
-      "ankerVorschlag": [
-       "neue-version"
-      ],
-      "deckt": [
-       "klausel:371"
       ]
      }
     ]
@@ -9184,10 +9184,10 @@
     ],
     "qm": [
      {
-      "text": "T7 ⑤ La WIRKSAMKEIT de la Maßnahme se vérifie À PART de sa réalisation : une mesure faite n'est pas une mesure efficace",
+      "text": "T7 ⑥ La WIRKSAMKEIT de la Maßnahme se vérifie À PART de sa réalisation : une mesure faite n'est pas une mesure efficace",
       "ref": null,
       "kette": "T7",
-      "maillon": 5,
+      "maillon": 6,
       "ankerVorschlag": [
        "nk-wirksamkeit"
       ]
@@ -9457,19 +9457,19 @@
       "ref": null
      },
      {
-      "text": "T10 ⑥ La TÜV-Nachuntersuchung du KL-VT 2607 (TÜV au 07.12.) est posée, et le véhicule redevient utilisable le jour même",
+      "text": "T10 ⑦ La TÜV-Nachuntersuchung du KL-VT 2607 (TÜV au 07.12.) est posée, et le véhicule redevient utilisable le jour même",
       "ref": null,
       "kette": "T10",
-      "maillon": 6,
+      "maillon": 7,
       "ankerVorschlag": [
        "fuhrpark-nachuntersuchung"
       ]
      },
      {
-      "text": "T10 ⑦ Le Fahrzeugpostfach reçoit la pièce ADAC ; les Fahrten par véhicule se lisent par jour, semaine, mois et tout",
+      "text": "T10 ⑧ Le Fahrzeugpostfach reçoit la pièce ADAC ; les Fahrten par véhicule se lisent par jour, semaine, mois et tout",
       "ref": null,
       "kette": "T10",
-      "maillon": 7,
+      "maillon": 8,
       "ankerVorschlag": [
        "fuhrpark-postfach"
       ],
@@ -9490,10 +9490,10 @@
     ],
     "unterkunft": [
      {
-      "text": "T9 ⑨ L'Auszug est posé, puis repris (Auszug zurücknehmen) ; l'économie RÉELLE se compare à l'économie prévue, et jamais « −0 »",
+      "text": "T9 ⑧ L'Auszug est posé, puis repris (Auszug zurücknehmen) ; l'économie RÉELLE se compare à l'économie prévue, et jamais « −0 »",
       "ref": null,
       "kette": "T9",
-      "maillon": 9,
+      "maillon": 8,
       "ankerVorschlag": [
        "unterkunft-auszug"
       ]
@@ -9829,10 +9829,10 @@
       "ref": null
      },
      {
-      "text": "T9 ⑤ La Zahlung du reste du mois est saisie : Teilzahlung, Restbetrag, correction et suppression ; le Leerstand se lit à part",
+      "text": "T9 ⑨ La Zahlung du reste du mois est saisie : Teilzahlung, Restbetrag, correction et suppression ; le Leerstand se lit à part",
       "ref": null,
       "kette": "T9",
-      "maillon": 5,
+      "maillon": 9,
       "ankerVorschlag": [
        "unterkunft-zahlung"
       ]
@@ -10059,7 +10059,7 @@
     ],
     "gf": [
      {
-      "text": "CLOCHES · ce profil relit les cloches que les maillons de chaîne lui ont envoyées (T5 7, T10 4) : chacune est ARRIVÉE, elle nomme son objet, elle s'ouvre sur lui, et elle se retire une fois lue. Une cloche attendue qui manque est un défaut, et une cloche arrivée chez le mauvais profil aussi",
+      "text": "CLOCHES · ce profil relit les cloches que les maillons de chaîne lui ont envoyées (T10 4, T5 2) : chacune est ARRIVÉE, elle nomme son objet, elle s'ouvre sur lui, et elle se retire une fois lue. Une cloche attendue qui manque est un défaut, et une cloche arrivée chez le mauvais profil aussi",
       "ref": null,
       "ankerVorschlag": [
        "glocke"
@@ -10068,7 +10068,7 @@
     ],
     "teamleiter": [
      {
-      "text": "CLOCHES · ce profil relit les cloches que les maillons de chaîne lui ont envoyées (T7 4) : chacune est ARRIVÉE, elle nomme son objet, elle s'ouvre sur lui, et elle se retire une fois lue. Une cloche attendue qui manque est un défaut, et une cloche arrivée chez le mauvais profil aussi",
+      "text": "CLOCHES · ce profil relit les cloches que les maillons de chaîne lui ont envoyées (T7 5) : chacune est ARRIVÉE, elle nomme son objet, elle s'ouvre sur lui, et elle se retire une fois lue. Une cloche attendue qui manque est un défaut, et une cloche arrivée chez le mauvais profil aussi",
       "ref": null,
       "ankerVorschlag": [
        "glocke"
@@ -10239,7 +10239,7 @@
       ]
      },
      {
-      "text": "CLOCHES · ce profil relit les cloches que les maillons de chaîne lui ont envoyées (T6 4, T9 4) : chacune est ARRIVÉE, elle nomme son objet, elle s'ouvre sur lui, et elle se retire une fois lue. Une cloche attendue qui manque est un défaut, et une cloche arrivée chez le mauvais profil aussi",
+      "text": "CLOCHES · ce profil relit les cloches que les maillons de chaîne lui ont envoyées (T6 4, T9 5) : chacune est ARRIVÉE, elle nomme son objet, elle s'ouvre sur lui, et elle se retire une fois lue. Une cloche attendue qui manque est un défaut, et une cloche arrivée chez le mauvais profil aussi",
       "ref": null,
       "ankerVorschlag": [
        "glocke"
@@ -10286,6 +10286,23 @@
       "ref": null
      },
      {
+      "text": "T11 ⑥ La Dokumentation du mois sort en CHRONIQUE par Abteilung : le Lohnbuch part au Teamleiter SANS MONTANTS et numéroté, les montants vont à la Geschäftsführung et à l'Administrator",
+      "ref": null,
+      "kette": "T11",
+      "maillon": 6,
+      "ankerVorschlag": [
+       "dokumentation"
+      ],
+      "deckt": [
+       "ansicht:dokumentation",
+       "klausel:195",
+       "klausel:197",
+       "klausel:200",
+       "klausel:201",
+       "klausel:199"
+      ]
+     },
+     {
       "text": "T5 ⑨ Les cinq Vorschüsse (1 300 €) sont RETENUS sur le Lohn de décembre, au mois que le sol nomme et pas un autre",
       "ref": null,
       "kette": "T5",
@@ -10304,23 +10321,6 @@
       ]
      },
      {
-      "text": "T11 ⑥ La Dokumentation du mois sort en CHRONIQUE par Abteilung : le Lohnbuch part au Teamleiter SANS MONTANTS et numéroté, les montants vont à la Geschäftsführung et à l'Administrator",
-      "ref": null,
-      "kette": "T11",
-      "maillon": 6,
-      "ankerVorschlag": [
-       "dokumentation"
-      ],
-      "deckt": [
-       "ansicht:dokumentation",
-       "klausel:195",
-       "klausel:197",
-       "klausel:200",
-       "klausel:201",
-       "klausel:199"
-      ]
-     },
-     {
       "text": "CLOCHES · ce profil relit les cloches que les maillons de chaîne lui ont envoyées (T3 6) : chacune est ARRIVÉE, elle nomme son objet, elle s'ouvre sur lui, et elle se retire une fois lue. Une cloche attendue qui manque est un défaut, et une cloche arrivée chez le mauvais profil aussi",
       "ref": null,
       "ankerVorschlag": [
@@ -10334,7 +10334,7 @@
       "ref": null
      },
      {
-      "text": "CLOCHES · ce profil relit les cloches que les maillons de chaîne lui ont envoyées (T5 1, T5 2) : chacune est ARRIVÉE, elle nomme son objet, elle s'ouvre sur lui, et elle se retire une fois lue. Une cloche attendue qui manque est un défaut, et une cloche arrivée chez le mauvais profil aussi",
+      "text": "CLOCHES · ce profil relit les cloches que les maillons de chaîne lui ont envoyées (T5 1, T5 4) : chacune est ARRIVÉE, elle nomme son objet, elle s'ouvre sur lui, et elle se retire une fois lue. Une cloche attendue qui manque est un défaut, et une cloche arrivée chez le mauvais profil aussi",
       "ref": null,
       "ankerVorschlag": [
        "glocke"
@@ -10373,7 +10373,7 @@
     ],
     "unterkunft": [
      {
-      "text": "CLOCHES · ce profil relit les cloches que les maillons de chaîne lui ont envoyées (T3 9, T9 8) : chacune est ARRIVÉE, elle nomme son objet, elle s'ouvre sur lui, et elle se retire une fois lue. Une cloche attendue qui manque est un défaut, et une cloche arrivée chez le mauvais profil aussi",
+      "text": "CLOCHES · ce profil relit les cloches que les maillons de chaîne lui ont envoyées (T3 7, T9 6) : chacune est ARRIVÉE, elle nomme son objet, elle s'ouvre sur lui, et elle se retire une fois lue. Une cloche attendue qui manque est un défaut, et une cloche arrivée chez le mauvais profil aussi",
       "ref": null,
       "ankerVorschlag": [
        "glocke"
@@ -10459,7 +10459,7 @@
       ]
      },
      {
-      "text": "CLOCHES · ce profil relit les cloches que les maillons de chaîne lui ont envoyées (T7 1) : chacune est ARRIVÉE, elle nomme son objet, elle s'ouvre sur lui, et elle se retire une fois lue. Une cloche attendue qui manque est un défaut, et une cloche arrivée chez le mauvais profil aussi",
+      "text": "CLOCHES · ce profil relit les cloches que les maillons de chaîne lui ont envoyées (T7 2) : chacune est ARRIVÉE, elle nomme son objet, elle s'ouvre sur lui, et elle se retire une fois lue. Une cloche attendue qui manque est un défaut, et une cloche arrivée chez le mauvais profil aussi",
       "ref": null,
       "ankerVorschlag": [
        "glocke"

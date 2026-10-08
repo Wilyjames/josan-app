@@ -35,8 +35,12 @@
  * Rend les quatorze chaînes sur la fenêtre du sol.
  * @param {object} periode  DATENSATZ.periode
  * @param {Array}  phasen   DATENSATZ.phasen
+ * @param {Array}  zusatz   des maillons écrits ailleurs (les ajouts du §4 qui
+ *   appartiennent à une chaîne, comme l'import Excel dans T2) : ils entrent
+ *   dans la NUMÉROTATION de leur chaîne, sinon deux écrivains donneraient deux
+ *   rangs au même fait.
  */
-export function kettenBauen(periode, phasen) {
+export function kettenBauen(periode, phasen, zusatz = []) {
   const A1 = phasen.find((p) => p.id === "A1");
   const A2 = phasen.find((p) => p.id === "A2");
   const A3 = phasen.find((p) => p.id === "A3");
@@ -58,11 +62,10 @@ export function kettenBauen(periode, phasen) {
   const J14 = periode.bis;        // 09.12 — le dernier jour
 
   const K = [];
-  /** Ajoute un maillon. Le rang se compte tout seul, par chaîne. */
-  const compte = {};
+  /** Ajoute un maillon. Le rang N'EST PAS celui de l'écriture : il se calcule
+   *  à la fin, dans l'ordre du TEMPS (voir `rangeNachZeit` plus bas). */
   const m = (kette, tag, profil, text, o = {}) => {
-    compte[kette] = (compte[kette] || 0) + 1;
-    K.push({ kette, maillon: compte[kette], tag, profil, text,
+    K.push({ kette, tag, profil, text,
       ...(o.anker ? { anker: o.anker } : {}),
       ...(o.deckt ? { deckt: o.deckt } : {}),
       ...(o.glocke ? { glocke: o.glocke } : {}) });
@@ -284,5 +287,50 @@ export function kettenBauen(periode, phasen) {
   // effacer les protocoles détruirait le journal qui est la preuve du lauf).
   m("T14", J14, "master", "T14 ⑥ Le Gate Sweep et le registre de couverture se LISENT À L'ÉCRAN sous le Master, une seule fois, sur le paquet servi ; le Verlauf et le Speicher se lisent aussi, et aucun protocole n'est effacé", { anker: "master-diagnose", deckt: ["ansicht:diagnose", "ansicht:verlauf", "ansicht:speicher"] });
 
-  return K;
+  return rangeNachZeit([...K, ...zusatz.map((z) => ({ kette: z.kette, tag: z.tag, profil: z.profil, text: z.text, ...(z.anker ? { anker: z.anker } : {}), ...(z.deckt ? { deckt: z.deckt } : {}), ...(z.glocke ? { glocke: z.glocke } : {}) }))]);
+}
+
+// ------------------------------------------------------------
+//  LE RANG D'UN MAILLON SUIT LE TEMPS, PAS L'ORDRE D'ÉCRITURE (08.10.2026).
+//
+//  POURQUOI. Le rang d'un maillon sert à une seule chose : dire « la chaîne
+//  s'est rompue au maillon ⑤ » dans la ligne de bilan de la chaîne
+//  (concept §6, dernière phrase). Une chaîne dont le ⑥ se joue AVANT le ⑤
+//  rend cette phrase fausse : on ne sait plus si ⑤ a échoué ou s'il n'avait
+//  pas encore son objet. Mesuré sur la première écriture : sept des quatorze
+//  chaînes avaient un maillon antérieur à son prédécesseur — parce que les
+//  maillons sont écrits dans l'ordre du RÉCIT (le plus lisible pour l'humain)
+//  et que le jour de chacun vient de la table du §5 (« premier jour
+//  possible »), qui est l'ordre des FAITS.
+//
+//  LA PROSE NE PORTE PLUS SON NUMÉRO EN DUR. Un numéro écrit à la main dans le
+//  texte aurait dérivé du champ dès le premier déplacement de jour : une
+//  valeur, un écrivain. Le marqueur « T3 ⑦ » est donc POSÉ ici, depuis le rang
+//  calculé, et un marqueur déjà présent en tête du texte est retiré d'abord.
+//
+//  À ÉGALITÉ DE JOUR, l'ordre d'écriture tranche : c'est celui du récit, donc
+//  celui qui se lit. Et deux générations du Drehbuch rendent le même rang.
+// ------------------------------------------------------------
+const ZIFFERN = ["①", "②", "③", "④", "⑤", "⑥", "⑦", "⑧", "⑨", "⑩", "⑪", "⑫", "⑬", "⑭", "⑮", "⑯", "⑰", "⑱", "⑲", "⑳"];
+const marqueWeg = (t) => String(t).replace(/^T\d+\s+[①-⑳]\s*/, "");
+
+function rangeNachZeit(maillons) {
+  const parKette = new Map();
+  maillons.forEach((x, i) => {
+    if (!parKette.has(x.kette)) parKette.set(x.kette, []);
+    parKette.get(x.kette).push({ ...x, schreibung: i });
+  });
+  const out = [];
+  for (const liste of parKette.values()) {
+    liste.sort((a, b) => (a.tag < b.tag ? -1 : a.tag > b.tag ? 1 : a.schreibung - b.schreibung));
+    liste.forEach((x, k) => {
+      const maillon = k + 1;
+      const marque = ZIFFERN[k] || `(${maillon})`;
+      out.push({ ...x, maillon, text: `${x.kette} ${marque} ${marqueWeg(x.text)}`, schreibung: undefined });
+    });
+  }
+  // L'ordre de sortie reste celui de l'écriture : le Drehbuch range les gestes
+  // par jour et par profil de toute façon, et garder cet ordre-ci rend le
+  // fichier des chaînes lisible de bout en bout.
+  return out.sort((a, b) => (a.kette < b.kette ? -1 : a.kette > b.kette ? 1 : a.maillon - b.maillon));
 }

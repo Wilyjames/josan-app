@@ -77,12 +77,12 @@ Les champs qu'un geste peut porter : `kette` et `maillon` (sa place dans une cha
 25. T1 ① La Schicht de référence du lauf est posée dans le Wochenplan en lignes (B01, la ligne de la Baustelle, Früh et Tag sur la même ligne) ; son « abgerechnet als » est laissé VIDE, donc il vaut « wie gemeldet » _(T1·1 — ancre wochenplan.zeile — cloche chez mitarbeiter)_
 26. T1 ④ L'Einsatzleitung CONSTATE la Durchführung de la Schicht de référence à l'heure de fin _(T1·4 — ancre PROPOSÉE, à confirmer : einsatzleiter-durchfuehrung)_
 27. T1 ⑤ La Zeiterfassung rend le Soll, l'Ist et leur écart pour la même Schicht ; une Klärung s'ouvre sur l'écart et se nomme _(T1·5 — ancre PROPOSÉE, à confirmer : zeiterfassung.tabelle)_
-28. T2 ① « Woche vorschlagen » au Planungsassistent : il rend un PLAN (et non une liste) dans son panneau unique à trois onglets, chaque proposition avec sa raison en phrase de métier ; le panneau garde une hauteur normale et défile à l'intérieur ; il s'ouvre REPLIÉ, tous les jours fermés _(T2·1 — ancre PROPOSÉE, à confirmer : planungsassistent)_
-29. T2 ② Le brouillon de semaine est ACCEPTÉ : les Kästen naissent du brouillon, aucun n'écrit sans un oui _(T2·2 — ancre PROPOSÉE, à confirmer : planungsassistent.woche)_
-30. T4 ② La Baustellen-Checkliste porte une LIGNE PAR ARTICLE planifié, avec son Eigentum (Josan ou Fremdfirma, posé une fois au Baustellenkasten) ; toutes les vues du matériel (Material, Material-QR, la Material-Lage et le Verbrauch) sont dans le menu de l'Einsatzleitung, et ses notifications de matériel s'ouvrent chez elle _(T4·2 — ancre PROPOSÉE, à confirmer : baustellen-checkliste.material)_
-31. T13 ② L'ADRESSE est dans le chemin : un Kasten rouvert au rechargement de la page retrouve le même Kasten, et le fil d'Ariane dit où l'on est _(T13·2 — ancre PROPOSÉE, à confirmer : navigation)_
-32. T13 ③ « Link kopieren » donne un lien profond ; ouvert sous un AUTRE profil qui n'a pas le droit, il est refusé PROPREMENT et nomme son motif _(T13·3 — ancre PROPOSÉE, à confirmer : navigation.link)_
-33. T13 ④ La loupe étendue, les favoris (groupe « Favoriten » en tête du menu) et le jeu court de raccourcis _(T13·4 — ancre PROPOSÉE, à confirmer : nav-lupe)_
+28. T13 ② L'ADRESSE est dans le chemin : un Kasten rouvert au rechargement de la page retrouve le même Kasten, et le fil d'Ariane dit où l'on est _(T13·2 — ancre PROPOSÉE, à confirmer : navigation)_
+29. T13 ③ « Link kopieren » donne un lien profond ; ouvert sous un AUTRE profil qui n'a pas le droit, il est refusé PROPREMENT et nomme son motif _(T13·3 — ancre PROPOSÉE, à confirmer : navigation.link)_
+30. T13 ④ La loupe étendue, les favoris (groupe « Favoriten » en tête du menu) et le jeu court de raccourcis _(T13·4 — ancre PROPOSÉE, à confirmer : nav-lupe)_
+31. T2 ① « Woche vorschlagen » au Planungsassistent : il rend un PLAN (et non une liste) dans son panneau unique à trois onglets, chaque proposition avec sa raison en phrase de métier ; le panneau garde une hauteur normale et défile à l'intérieur ; il s'ouvre REPLIÉ, tous les jours fermés _(T2·1 — ancre PROPOSÉE, à confirmer : planungsassistent)_
+32. T2 ② Le brouillon de semaine est ACCEPTÉ : les Kästen naissent du brouillon, aucun n'écrit sans un oui _(T2·2 — ancre PROPOSÉE, à confirmer : planungsassistent.woche)_
+33. T4 ② La Baustellen-Checkliste porte une LIGNE PAR ARTICLE planifié, avec son Eigentum (Josan ou Fremdfirma, posé une fois au Baustellenkasten) ; toutes les vues du matériel (Material, Material-QR, la Material-Lage et le Verbrauch) sont dans le menu de l'Einsatzleitung, et ses notifications de matériel s'ouvrent chez elle _(T4·2 — ancre PROPOSÉE, à confirmer : baustellen-checkliste.material)_
 34. Couverture · Abwesenheiten : 2 fonction(s) de l'app jouées PAR LEUR ANCRE — Einsatz-Freigabe — décider si l'homme sort de ses Schichten planifiées [einsatzleiter-freigabe-decider] ; Einsatz-Freigabe — reprendre une décision déjà tranchée [einsatzleiter-freigabe-zuruecknehmen] _(ancre einsatzleiter-freigabe-decider, einsatzleiter-freigabe-zuruecknehmen)_
 35. Couverture · akte (1/2) : 8 fonction(s) de l'app jouées PAR LEUR ANCRE — Ouvrir un Kasten du Wochenplan, puis « Akte » [akte-r1] ; Lire akte.identitaet [akte-r2] ; Lire akte.schichten [akte-r3] ; Cliquer le premier akte.dokument-oeffnen [akte-r4] ; Revenir, cliquer akte.checkliste-oeffnen [akte-r5] ; Lire akte.entscheidungen [akte-r6] ; À 375 px [akte-r7] ; Lire akte.audit-schirm sans rien cliquer [akte-r8] _(ancre akte-r1, akte-r2, akte-r3, akte-r4, akte-r5, akte-r6, akte-r7, akte-r8)_
 36. Couverture · akte (2/2) : 3 fonction(s) de l'app jouées PAR LEUR ANCRE — Cliquer akte.audit-probe-starten [akte-r9] ; Lire akte.audit-maengel [akte-r10] ; Cliquer akte.audit-paket-vorbereiten [akte-r11] _(ancre akte-r9, akte-r10, akte-r11)_
@@ -92,16 +92,15 @@ Les champs qu'un geste peut porter : `kette` et `maillon` (sa place dans une cha
 40. Couverture · dokument-ansicht (3/4) : 8 fonction(s) de l'app jouées PAR LEUR ANCRE — À 375 px [dokument-ansicht-r17] ; Cliquer dokument.pdf-ansehen [dokument-ansicht-r18] ; Sur un Leistungsnachweis InfraGO reçu, ouvrir dokument.unterschrift-oeffnen de la zone SAK [dokument-ansicht-r19] ; Sur ce même document, avant toute signature, dokument.zurueck-an-manager est grisé ET son [dokument-ansicht-r20] ; Sur un Leistungsnachweis dont une Pflichtangabe manque, dokument.freigeben est grisé ET so [dokument-ansicht-r21] ; Puis changer une cellule par le bouton de correction [dokument-ansicht-r22] ; dokument.synthese porte quatre lignes au-dessus de l'aperçu [dokument-ansicht-r23] ; dokument.umlauf montre les QUATRE faits séparés ; celui qui n'a pas été observé porte « ni [dokument-ansicht-r24] _(ancre dokument-ansicht-r17, dokument-ansicht-r18, dokument-ansicht-r19, dokument-ansicht-r20, dokument-ansicht-r21, dokument-ansicht-r22, dokument-ansicht-r23, dokument-ansicht-r24)_
 41. Couverture · dokument-ansicht (4/4) : 2 fonction(s) de l'app jouées PAR LEUR ANCRE — Dans la rangée d'envoi, dokument.sammelverantwortlicher propose la Sakra de chaque Schicht [dokument-ansicht-r25] ; Sur un Leistungsnachweis reçu, dokument.korrektur-anfordern exige un motif, pose la demand [dokument-ansicht-r26] _(ancre dokument-ansicht-r25, dokument-ansicht-r26)_
 42. Couverture · Durchführung : 6 fonction(s) de l'app jouées PAR LEUR ANCRE — Durchführung — « Alle offenen als durchgeführt bestätigen » [einsatzleiter-durch-alle-bestaetigen] ; Durchführung — « Nicht durchgeführt » (Schicht non payée, motif obligatoire) [einsatzleiter-durch-nicht-durchgefuehrt] ; Durchführung — « Feststellung zurücknehmen » [einsatzleiter-durch-zuruecknehmen] ; Präsenz-Kontrolle — Plan ⇄ Realität [einsatzleiter-praesenz-kontrolle] ; Klärungen des LN-Managements — répondre [einsatzleiter-durch-klaerung-ln] ; Klärungen des Lohnbüros — répondre (Bloc 13) [einsatzleiter-durch-klaerung-lohn] _(ancre einsatzleiter-durch-alle-bestaetigen, einsatzleiter-durch-nicht-durchgefuehrt, einsatzleiter-durch-zuruecknehmen, einsatzleiter-praesenz-kontrolle, einsatzleiter-durch-klaerung-ln, einsatzleiter-durch-klaerung-lohn)_
-43. Couverture · import-vorschau : 3 fonction(s) de l'app jouées PAR LEUR ANCRE — Les quatre états, un par écran [iv-r1] ; La porte refuse et dit pourquoi [iv-r2] ; Les comptes s'alignent à droite [iv-r3] _(ancre iv-r1, iv-r2, iv-r3)_
-44. Couverture · Le groupe « Favoriten » : 2 fonction(s) de l'app jouées PAR LEUR ANCRE — L'étoile retient l'endroit, chose comprise, au-dessus des quinze groupes [sans ancre déclarée] ; Un favori rouvre l'endroit, et un huitième ne s'ajoute pas [sans ancre déclarée]
-45. Couverture · nachweis-panel : 4 fonction(s) de l'app jouées PAR LEUR ANCRE — Le statut du matériel en séjour [nw-r1] ; La colonne InfraGO est GSM-R, et GSM-R n'entre pas dans la remarque [nw-r2] ; Rien ne se ressaisit : le panneau lit le Kasten [nw-r3] ; Ce qui manque ne se tait pas [nw-r4] _(ancre nw-r1, nw-r2, nw-r3, nw-r4)_
-46. Couverture · navigation : 6 fonction(s) de l'app jouées PAR LEUR ANCRE — Chaque endroit a une adresse, et Retour y revient [nav-r1] ; Un rechargement rouvre le même endroit, et une adresse n'est pas un droit [nav-r2] ; « Link kopieren » donne l'adresse, sans nom [nav-r3] ; Le fil dit où l'on est, avec les mots du menu [faden-r1] ; Remonter d'un niveau referme la chose ouverte [faden-r2] ; Au téléphone, le seul parent, à hauteur de pouce [faden-r3] _(ancre nav-r1, nav-r2, nav-r3, faden-r1, faden-r2, faden-r3)_
-47. Couverture · schicht-detail : 4 fonction(s) de l'app jouées PAR LEUR ANCRE — Ouvrir le panneau depuis une cellule [sd-r1] ; Une consigne critique porte sa pastille [sd-r2] ; Sans chantier, les deux portes de la phase C refusent ET disent pourquoi [sd-r3] ; Le panneau documentaire paraît quand il est câblé [sd-r4] _(ancre sd-r1, sd-r2, sd-r3, sd-r4)_
-48. Couverture · WhatsApp-Rückmeldung : 1 fonction(s) de l'app jouées PAR LEUR ANCRE — WhatsApp-Rückmeldung — envoyer le plan, relancer, marquer bestätigt, retirer un jour [einsatzleiter-wa-rueckmeldung] _(ancre einsatzleiter-wa-rueckmeldung)_
-49. Couverture · wochenplan-material : 1 fonction(s) de l'app jouées PAR LEUR ANCRE — Menge, Einheit et Box s'alignent à droite ; hors ATWS la Box reste VIDE [ma-r1] _(ancre ma-r1)_
-50. Couverture · wochenplan-zelle-zusatz : 1 fonction(s) de l'app jouées PAR LEUR ANCRE — La bande se replie au pouce et le lien descend [wp-r1] _(ancre wp-r1)_
-51. Couverture · zeiterfassung (1/2) : 8 fonction(s) de l'app jouées PAR LEUR ANCRE — La grille, plan a cote du reel [U-ZE-01] ; La pastille, jamais le bouton [U-ZE-02] ; Tous presents — ce qui est saute est nomme [U-ZE-03] ; Heures du plan — une DECISION, pas un defaut [U-ZE-04] ; Annulation dans la session [U-ZE-05] ; La cloture refuse en NOMMANT [U-ZE-06] ; Clavier [U-ZE-07] ; Vue sakra — son equipe, son jour [U-ZE-08] _(ancre U-ZE-01, U-ZE-02, U-ZE-03, U-ZE-04, U-ZE-05, U-ZE-06, U-ZE-07, U-ZE-08)_
-52. Couverture · zeiterfassung (2/2) : 5 fonction(s) de l'app jouées PAR LEUR ANCRE — Les trois vides ne se confondent pas [U-ZE-09] ; La case et son passe [U-ZE-10] ; Telephone, 375 px [U-ZE-11] ; Les deux sorties [U-ZE-12] ; Les cinq portes montrent la MEME journee [U-ZE-13] _(ancre U-ZE-09, U-ZE-10, U-ZE-11, U-ZE-12, U-ZE-13)_
+43. Couverture · Le groupe « Favoriten » : 2 fonction(s) de l'app jouées PAR LEUR ANCRE — L'étoile retient l'endroit, chose comprise, au-dessus des quinze groupes [sans ancre déclarée] ; Un favori rouvre l'endroit, et un huitième ne s'ajoute pas [sans ancre déclarée]
+44. Couverture · nachweis-panel : 4 fonction(s) de l'app jouées PAR LEUR ANCRE — Le statut du matériel en séjour [nw-r1] ; La colonne InfraGO est GSM-R, et GSM-R n'entre pas dans la remarque [nw-r2] ; Rien ne se ressaisit : le panneau lit le Kasten [nw-r3] ; Ce qui manque ne se tait pas [nw-r4] _(ancre nw-r1, nw-r2, nw-r3, nw-r4)_
+45. Couverture · navigation : 6 fonction(s) de l'app jouées PAR LEUR ANCRE — Chaque endroit a une adresse, et Retour y revient [nav-r1] ; Un rechargement rouvre le même endroit, et une adresse n'est pas un droit [nav-r2] ; « Link kopieren » donne l'adresse, sans nom [nav-r3] ; Le fil dit où l'on est, avec les mots du menu [faden-r1] ; Remonter d'un niveau referme la chose ouverte [faden-r2] ; Au téléphone, le seul parent, à hauteur de pouce [faden-r3] _(ancre nav-r1, nav-r2, nav-r3, faden-r1, faden-r2, faden-r3)_
+46. Couverture · schicht-detail : 4 fonction(s) de l'app jouées PAR LEUR ANCRE — Ouvrir le panneau depuis une cellule [sd-r1] ; Une consigne critique porte sa pastille [sd-r2] ; Sans chantier, les deux portes de la phase C refusent ET disent pourquoi [sd-r3] ; Le panneau documentaire paraît quand il est câblé [sd-r4] _(ancre sd-r1, sd-r2, sd-r3, sd-r4)_
+47. Couverture · WhatsApp-Rückmeldung : 1 fonction(s) de l'app jouées PAR LEUR ANCRE — WhatsApp-Rückmeldung — envoyer le plan, relancer, marquer bestätigt, retirer un jour [einsatzleiter-wa-rueckmeldung] _(ancre einsatzleiter-wa-rueckmeldung)_
+48. Couverture · wochenplan-material : 1 fonction(s) de l'app jouées PAR LEUR ANCRE — Menge, Einheit et Box s'alignent à droite ; hors ATWS la Box reste VIDE [ma-r1] _(ancre ma-r1)_
+49. Couverture · wochenplan-zelle-zusatz : 1 fonction(s) de l'app jouées PAR LEUR ANCRE — La bande se replie au pouce et le lien descend [wp-r1] _(ancre wp-r1)_
+50. Couverture · zeiterfassung (1/2) : 8 fonction(s) de l'app jouées PAR LEUR ANCRE — La grille, plan a cote du reel [U-ZE-01] ; La pastille, jamais le bouton [U-ZE-02] ; Tous presents — ce qui est saute est nomme [U-ZE-03] ; Heures du plan — une DECISION, pas un defaut [U-ZE-04] ; Annulation dans la session [U-ZE-05] ; La cloture refuse en NOMMANT [U-ZE-06] ; Clavier [U-ZE-07] ; Vue sakra — son equipe, son jour [U-ZE-08] _(ancre U-ZE-01, U-ZE-02, U-ZE-03, U-ZE-04, U-ZE-05, U-ZE-06, U-ZE-07, U-ZE-08)_
+51. Couverture · zeiterfassung (2/2) : 5 fonction(s) de l'app jouées PAR LEUR ANCRE — Les trois vides ne se confondent pas [U-ZE-09] ; La case et son passe [U-ZE-10] ; Telephone, 375 px [U-ZE-11] ; Les deux sorties [U-ZE-12] ; Les cinq portes montrent la MEME journee [U-ZE-13] _(ancre U-ZE-09, U-ZE-10, U-ZE-11, U-ZE-12, U-ZE-13)_
 
 ### VT2609 Lohn · Sabine Krug
 
@@ -176,7 +175,7 @@ Les champs qu'un geste peut porter : `kette` et `maillon` (sa place dans une cha
 3. Fahrgemeinschaft VT2609-B03 Karlsruhe · 06:00 · Fahrer M11 (KA-VT 2603) · Mitfahrer M08 · Treffpunkt Sammelplatz VT2609 Karlsruhe
 4. Fahrgemeinschaft VT2609-B04 Saarbrücken · 06:00 · Fahrer M13 (SB-VT 2604) · Mitfahrer M12 · Treffpunkt Sammelplatz VT2609 Saarbrücken
 5. Fahrgemeinschaft VT2609-B06 Nürnberg · 06:00 · Fahrer M14 (N-VT 2606) · Mitfahrer M07, M15 · Treffpunkt Sammelplatz VT2609 Nürnberg · Problem : M15 meldet
-6. T9 ⑦ Le Startpunkt d'une Fahrgemeinschaft est l'UNTERKUNFT active quand un lit l'est ; après confirmation les adresses privées disparaissent et seul le Treffpunkt reste _(T9·7 — ancre PROPOSÉE, à confirmer : fg-startpunkt)_
+6. T9 ③ Le Startpunkt d'une Fahrgemeinschaft est l'UNTERKUNFT active quand un lit l'est ; après confirmation les adresses privées disparaissent et seul le Treffpunkt reste _(T9·3 — ancre PROPOSÉE, à confirmer : fg-startpunkt)_
 7. Couverture · Fahrten : 5 fonction(s) de l'app jouées PAR LEUR ANCRE — + Fahrt anlegen (manuelle) [fg-fahrt-anlegen] ; 🗑 Fahrt löschen [fg-fahrt-loeschen] ; Papierkorb › ↩ Wiederherstellen [fg-fahrt-wiederherstellen] ; Einsteigen [fg-einsteigen] ; Aussteigen [fg-aussteigen] _(ancre fg-fahrt-anlegen, fg-fahrt-loeschen, fg-fahrt-wiederherstellen, fg-einsteigen, fg-aussteigen)_
 
 ### VT2609 Statistik · Jonas Reuter
@@ -225,10 +224,10 @@ Les champs qu'un geste peut porter : `kette` et `maillon` (sa place dans une cha
 20. M07 écrit au chat d'équipe (B06 06:00-18:00) avec M14 : message de groupe relu et répondu, message privé et pièce jointe relus, édition et suppression sous 30 min, édition refusée au-delà
 21. T1 ② Le Mitarbeiter de la Schicht de référence la CONFIRME depuis son onglet Plan ; la cloche lui est bien arrivée (et non au gemeldet, clause 241 ①) _(T1·2 — ancre mitarbeiter-schicht-bestaetigen)_
 22. T1 ③ Check-in unterwegs, Check-in vor Ort, puis Feierabend sur la même Schicht ; l'heure réelle se lit à la minute _(T1·3 — ancre mitarbeiter-ist-zeit)_
-23. T3 ① La Kraftstoff-Anfrage part DEPUIS la Schicht confirmée du jour ; l'écran propose la Schicht du plan et le Mitarbeiter confirme, ou choisit un motif hors planning dans la liste fermée (Materialabholung, Werkstatt, Fahrzeugtausch…) _(T3·1 — ancre PROPOSÉE, à confirmer : kraftstoff-anfrage-motiv — cloche chez kraftstoff)_
-24. T3 ② « Meine Woche » rend au Mitarbeiter l'estimation de sa consommation de la semaine et de chaque jour, tirée du Wochenplan _(T3·2 — ancre PROPOSÉE, à confirmer : kraftstoff-meine-woche)_
-25. T7 ⑥ La Baustellenkontrolle se PRÉPARE la veille de son Einsatzzeitraum, sur bouton, une par chantier, datée de sa période _(T7·6 — ancre kontrolle-vorbereiten)_
-26. T13 ⑤ Le menu en tiroir et la barre mobile du Mitarbeiter se lisent sous 430 px : pastilles CHIFFRÉES (jamais un tiret), barre du bas qui respire, étiquettes lisibles _(T13·5 — ancre PROPOSÉE, à confirmer : menue)_
+23. T13 ⑤ Le menu en tiroir et la barre mobile du Mitarbeiter se lisent sous 430 px : pastilles CHIFFRÉES (jamais un tiret), barre du bas qui respire, étiquettes lisibles _(T13·5 — ancre PROPOSÉE, à confirmer : menue)_
+24. T3 ① La Kraftstoff-Anfrage part DEPUIS la Schicht confirmée du jour ; l'écran propose la Schicht du plan et le Mitarbeiter confirme, ou choisit un motif hors planning dans la liste fermée (Materialabholung, Werkstatt, Fahrzeugtausch…) _(T3·1 — ancre PROPOSÉE, à confirmer : kraftstoff-anfrage-motiv — cloche chez kraftstoff)_
+25. T3 ② « Meine Woche » rend au Mitarbeiter l'estimation de sa consommation de la semaine et de chaque jour, tirée du Wochenplan _(T3·2 — ancre PROPOSÉE, à confirmer : kraftstoff-meine-woche)_
+26. T7 ① La Baustellenkontrolle se PRÉPARE la veille de son Einsatzzeitraum, sur bouton, une par chantier, datée de sa période _(T7·1 — ancre kontrolle-vorbereiten)_
 27. PORTE D'ENTRÉE · l'écran de connexion se lit sur TROIS lignes et pas quatre ; la pastille qui bascule vers un autre profil se voit, à côté d'« Anmelden » ; ni « lokal » ni « Team-Modus » ni le « Aa » n'y paraissent ; la langue se choisit avant d'entrer _(ancre PROPOSÉE, à confirmer : authgate)_
 28. Couverture · Anträge (1/2) : 8 fonction(s) de l'app jouées PAR LEUR ANCRE — ⛽ Kraftstoff — Neue Anfrage (Stepper 5 étapes) [mitarbeiter-kraftstoff-anfrage] ; ⛽ Kraftstoff — Tankbeleg einreichen / nachreichen [mitarbeiter-kraftstoff-beleg] ; 🏖 Urlaub beantragen [mitarbeiter-urlaub] ; 🤒 Krankmeldung (+ AU-Bescheinigung) [mitarbeiter-krank] ; 💬 Gespräch anfragen [mitarbeiter-gespraech] ; 📝 Sonstiger Antrag [mitarbeiter-sonstige] ; 🔄 Schicht-Tausch beantragen [mitarbeiter-tausch] ; Répondre à une demande de Tausch d'un collègue [mitarbeiter-tausch-antwort] _(ancre mitarbeiter-kraftstoff-anfrage, mitarbeiter-kraftstoff-beleg, mitarbeiter-urlaub, mitarbeiter-krank, mitarbeiter-gespraech, mitarbeiter-sonstige, mitarbeiter-tausch, mitarbeiter-tausch-antwort)_
 29. Couverture · Anträge (2/2) : 2 fonction(s) de l'app jouées PAR LEUR ANCRE — 💶 Vorschuss beantragen [mitarbeiter-vorschuss] ; 📍 Check-in « Ich bin vor Ort » [mitarbeiter-checkin] _(ancre mitarbeiter-vorschuss, mitarbeiter-checkin)_
@@ -257,8 +256,8 @@ Les champs qu'un geste peut porter : `kette` et `maillon` (sa place dans une cha
 2. Vorschuss de M07 (250 €) genehmigt
 3. Krankmeldung (AU) de M10 : décision genehmigt
 4. Schwarzes Brett publié (cible, pièce jointe) ; gelesen & verstanden demandé
-5. T5 ⑧ La Geschäftsführung DÉCIDE le Vorschuss (genehmigt), avec son motif _(T5·8 — ancre PROPOSÉE, à confirmer : gf-vorschuss)_
-6. T11 ④ Le Schwarzes Brett publie un Aushang (cible, pièce jointe) ; « gelesen & verstanden » est demandé et se compte _(T11·4 — ancre PROPOSÉE, à confirmer : schwarzes-brett — cloche chez mitarbeiter)_
+5. T11 ④ Le Schwarzes Brett publie un Aushang (cible, pièce jointe) ; « gelesen & verstanden » est demandé et se compte _(T11·4 — ancre PROPOSÉE, à confirmer : schwarzes-brett — cloche chez mitarbeiter)_
+6. T5 ③ La Geschäftsführung DÉCIDE le Vorschuss (genehmigt), avec son motif _(T5·3 — ancre PROPOSÉE, à confirmer : gf-vorschuss)_
 7. Couverture · Anträge : 1 fonction(s) de l'app jouées PAR LEUR ANCRE — Vorschuss genehmigen / ablehnen [chefin-vorschuss] _(ancre chefin-vorschuss)_
 8. Couverture · Kosten-Zuordnung / Kostenmodell : 1 fonction(s) de l'app jouées PAR LEUR ANCRE — Kosten-Zuordnung / Kostenmodell — lire et corriger la répartition [chefin-kosten-zuordnung] _(ancre chefin-kosten-zuordnung)_
 9. Couverture · Material-QR : 1 fonction(s) de l'app jouées PAR LEUR ANCRE — Administrator-Werkzeuge (Storno, Suppression, Audit) [chefin-material-admin] _(ancre chefin-material-admin)_
@@ -416,7 +415,7 @@ Les champs qu'un geste peut porter : `kette` et `maillon` (sa place dans une cha
 27. T1 ⑨ La Sakra de la Schicht lit le Leistungsnachweis en PLEINE TAILLE (zoom à la largeur de la feuille, rotation proposée) depuis sa Mappe, PUIS le signe dans l'app ; la zone à signer se montre sur la feuille originale de Wilfrid _(T1·9 — ancre sakra-mappe — cloche chez lnb)_
 28. T3 ④ Le Tankbeleg de la même demande est déposé, photo comprise _(T3·4 — ancre PROPOSÉE, à confirmer : mitarbeiter-tankbeleg)_
 29. T5 ① M10 envoie sa Krankmeldung SANS AU (27.11.) ; le dossier reste ouvert et l'AU manquante se voit _(T5·1 — ancre PROPOSÉE, à confirmer : mitarbeiter-krankmeldung — cloche chez verwaltung)_
-30. T5 ⑦ Un Vorschuss est DEMANDÉ (M04, 200 €, le 27.11.) _(T5·7 — ancre mitarbeiter-vorschuss — cloche chez gf)_
+30. T5 ② Un Vorschuss est DEMANDÉ (M04, 200 €, le 27.11.) _(T5·2 — ancre mitarbeiter-vorschuss — cloche chez gf)_
 31. Couverture · Chat : 3 fonction(s) de l'app jouées PAR LEUR ANCRE — Team-Chat par Schicht (groupe et privé) [mitarbeiter-chat-schicht] ; Disposition-Chat (par thème) [mitarbeiter-chat-dispo] ; Schwarzes Brett — lire et signer « gelesen & verstanden » [mitarbeiter-schwarzes-brett] _(ancre mitarbeiter-chat-schicht, mitarbeiter-chat-dispo, mitarbeiter-schwarzes-brett)_
 32. Couverture · Hors ligne : 1 fonction(s) de l'app jouées PAR LEUR ANCRE — Hors ligne — la file d'attente qui ne perd rien [mitarbeiter-hors-ligne] _(ancre mitarbeiter-hors-ligne)_
 33. Couverture · ma-dokument : 4 fonction(s) de l'app jouées PAR LEUR ANCRE — La Sakra signe sa zone depuis sa Mappe, et le client signe sur son appareil [mad-r1] ; Une zone qui n'est pas la sienne reste fermée AVEC son motif [mad-r2] ; Le LN signé revient au Manager, et avant la signature le refus porte son motif (S38) [mad-r3] ; Trois manques, trois phrases — et jamais un panneau vide [mad-r4] _(ancre mad-r1, mad-r2, mad-r3, mad-r4)_
@@ -468,11 +467,14 @@ Les champs qu'un geste peut porter : `kette` et `maillon` (sa place dans une cha
 16. Kraftstoff-Anfrage nr 10 pour M11, VT2609-B03 Karlsruhe, 335 € · Beleg inférieur → Lohnabzug (Klärung M11)
 17. Kraftstoff-Anfrage nr 21 pour M14, VT2609-B06 Nürnberg, 400 € · refus puis reopen
 18. T12 ⑥ Une DÉLÉGATION est confiée à l'Assistant (« schlage die Woche vor ») : il exécute, le Kasten existe après, et rien n'a été écrit sans un oui _(T12·6 — ancre PROPOSÉE, à confirmer : assistent-befehl)_
-19. Couverture · Baustellen-Postfach : 1 fonction(s) de l'app jouées PAR LEUR ANCRE — Baustellen-Postfach — ajouter/valider une photo de chantier [einsatzleiter-postfach-foto] _(ancre einsatzleiter-postfach-foto)_
-20. Couverture · Fuhrpark : 1 fonction(s) de l'app jouées PAR LEUR ANCRE — Fuhrpark — lire véhicules et Führerscheine en planifiant [einsatzleiter-plan-fuhrpark-lecture] _(ancre einsatzleiter-plan-fuhrpark-lecture)_
-21. Couverture · Meine Aufgaben : 2 fonction(s) de l'app jouées PAR LEUR ANCRE — Meine Aufgaben — le coin todo (trois sources, répondre avec Frist) [einsatzleiter-todos-meine-aufgaben] ; Ziele & Bericht — lire ses objectifs, signaler un fait accompli, rendre compte [einsatzleiter-todos-ziele-bericht] _(ancre einsatzleiter-todos-meine-aufgaben, einsatzleiter-todos-ziele-bericht)_
-22. Couverture · Wochenplan (1/2) : 8 fonction(s) de l'app jouées PAR LEUR ANCRE — WeekPicker — choisir la semaine [einsatzleiter-plan-semaine-naviguer] ; Kasten — poser une nouvelle case de chantier [einsatzleiter-plan-kasten-poser] ; Kasten — nommer le chantier et son adresse [einsatzleiter-plan-kasten-nommer] ; Kasten — affecter un homme à une cellule (l'équipe) [einsatzleiter-plan-equipe-affecter] ; Kasten — désactiver un jour [einsatzleiter-plan-jour-desactiver] ; Kasten — supprimer un jour de Schicht (miniature ×) [einsatzleiter-plan-schicht-supprimer] ; Kasten — dupliquer un Kasten [einsatzleiter-plan-kasten-dupliquer] ; Kasten — supprimer une Baustelle entière (delB, cascade) [einsatzleiter-plan-baustelle-supprimer] _(ancre einsatzleiter-plan-semaine-naviguer, einsatzleiter-plan-kasten-poser, einsatzleiter-plan-kasten-nommer, einsatzleiter-plan-equipe-affecter, einsatzleiter-plan-jour-desactiver, einsatzleiter-plan-schicht-supprimer, einsatzleiter-plan-kasten-dupliquer, einsatzleiter-plan-baustelle-supprimer)_
-23. Couverture · Wochenplan (2/2) : 3 fonction(s) de l'app jouées PAR LEUR ANCRE — Wochenplan — copier la semaine (+7 jours) [einsatzleiter-plan-semaine-copier] ; Kasten — Material posé et colonne « mit Auto » [einsatzleiter-plan-material-auto] ; Kasten — bandeau Stellungnahme ouverte [einsatzleiter-plan-stellungnahme-banner] _(ancre einsatzleiter-plan-semaine-copier, einsatzleiter-plan-material-auto, einsatzleiter-plan-stellungnahme-banner)_
+19. T2 ⑨ Import-Vorschau du classeur de la semaine · Import-Vorschau du classeur DISPO-LAUF3-REGELN-463-466.xlsx, EN LECTURE SEULE : l'aperçu « cellule → chantier, jour, champ » se relit entièrement ; les quatre têtes de la Dispo y sont jugées une par une — « Absperrposten » doit être lu SIPO 100 (règle 463 ①), « BED » 400 ATWS BED (règle 250 (4)), « Helfer ATWS » et « ATWS Helfer » 200 ARB (règle 466). Le banc à blanc du 08.10 annonce que les DEUX dernières tombent aujourd'hui en note (`z.hinweise[]`) et non en fonction : la cause est nommée (un nom qui porte un chiffre, src/lib/dispoImport.js#personenName), et ce geste doit le CONSTATER à l'écran, jamais le passer en vert _(T2·9 — ancre import-vorschau)_
+20. T2 ⑩ Import RÉEL du classeur de la semaine · Import RÉEL du classeur DISPO-LAUF3-KW49.xlsx dans le Wochenplan : la semaine du 30.11 au 06.12 entre par l'import, et ses 73 lignes de plan se retrouvent dans la grille, puis dans le Lohn et dans le Leistungsnachweis. Un réimport du même classeur ne duplique rien et n'écrase aucune correction humaine (règle 31 du Wortlaut 223) _(T2·10 — ancre PROPOSÉE, à confirmer : wochenplan.import)_
+21. Couverture · Baustellen-Postfach : 1 fonction(s) de l'app jouées PAR LEUR ANCRE — Baustellen-Postfach — ajouter/valider une photo de chantier [einsatzleiter-postfach-foto] _(ancre einsatzleiter-postfach-foto)_
+22. Couverture · Fuhrpark : 1 fonction(s) de l'app jouées PAR LEUR ANCRE — Fuhrpark — lire véhicules et Führerscheine en planifiant [einsatzleiter-plan-fuhrpark-lecture] _(ancre einsatzleiter-plan-fuhrpark-lecture)_
+23. Couverture · import-vorschau : 3 fonction(s) de l'app jouées PAR LEUR ANCRE — Les quatre états, un par écran [iv-r1] ; La porte refuse et dit pourquoi [iv-r2] ; Les comptes s'alignent à droite [iv-r3] _(ancre iv-r1, iv-r2, iv-r3)_
+24. Couverture · Meine Aufgaben : 2 fonction(s) de l'app jouées PAR LEUR ANCRE — Meine Aufgaben — le coin todo (trois sources, répondre avec Frist) [einsatzleiter-todos-meine-aufgaben] ; Ziele & Bericht — lire ses objectifs, signaler un fait accompli, rendre compte [einsatzleiter-todos-ziele-bericht] _(ancre einsatzleiter-todos-meine-aufgaben, einsatzleiter-todos-ziele-bericht)_
+25. Couverture · Wochenplan (1/2) : 8 fonction(s) de l'app jouées PAR LEUR ANCRE — WeekPicker — choisir la semaine [einsatzleiter-plan-semaine-naviguer] ; Kasten — poser une nouvelle case de chantier [einsatzleiter-plan-kasten-poser] ; Kasten — nommer le chantier et son adresse [einsatzleiter-plan-kasten-nommer] ; Kasten — affecter un homme à une cellule (l'équipe) [einsatzleiter-plan-equipe-affecter] ; Kasten — désactiver un jour [einsatzleiter-plan-jour-desactiver] ; Kasten — supprimer un jour de Schicht (miniature ×) [einsatzleiter-plan-schicht-supprimer] ; Kasten — dupliquer un Kasten [einsatzleiter-plan-kasten-dupliquer] ; Kasten — supprimer une Baustelle entière (delB, cascade) [einsatzleiter-plan-baustelle-supprimer] _(ancre einsatzleiter-plan-semaine-naviguer, einsatzleiter-plan-kasten-poser, einsatzleiter-plan-kasten-nommer, einsatzleiter-plan-equipe-affecter, einsatzleiter-plan-jour-desactiver, einsatzleiter-plan-schicht-supprimer, einsatzleiter-plan-kasten-dupliquer, einsatzleiter-plan-baustelle-supprimer)_
+26. Couverture · Wochenplan (2/2) : 3 fonction(s) de l'app jouées PAR LEUR ANCRE — Wochenplan — copier la semaine (+7 jours) [einsatzleiter-plan-semaine-copier] ; Kasten — Material posé et colonne « mit Auto » [einsatzleiter-plan-material-auto] ; Kasten — bandeau Stellungnahme ouverte [einsatzleiter-plan-stellungnahme-banner] _(ancre einsatzleiter-plan-semaine-copier, einsatzleiter-plan-material-auto, einsatzleiter-plan-stellungnahme-banner)_
 
 ### VT2609 Lohn · Sabine Krug
 
@@ -546,7 +548,7 @@ Les champs qu'un geste peut porter : `kette` et `maillon` (sa place dans une cha
 
 ### VT2609 Projektmanager · Ruben Alt
 
-1. T2 ⑨ « Machbarkeit prüfen » sur un Auftrag à planifier avant l'acte 2 : l'écran dit ce qui manque, jamais un verdict sans motif _(T2·9 — ancre PROPOSÉE, à confirmer : machbarkeit)_
+1. T2 ⑧ « Machbarkeit prüfen » sur un Auftrag à planifier avant l'acte 2 : l'écran dit ce qui manque, jamais un verdict sans motif _(T2·8 — ancre PROPOSÉE, à confirmer : machbarkeit)_
 2. Couverture · machbarkeit : 3 fonction(s) de l'app jouées PAR LEUR ANCRE — Le tableau du §1 nomme les nuits sans couverture, et l'option A nomme ce qu'elle découvre ailleurs [mb-r1] ; Une source non lue ne rend pas « faisable » [mb-r2] ; La variante est tracée, l'acceptation est un second geste, le plan ne bouge pas [mb-r3] _(ancre mb-r1, mb-r2, mb-r3)_
 3. Couverture · Projekte : 5 fonction(s) de l'app jouées PAR LEUR ANCRE — Neues Projekt (créer une Maßnahme) [pm-projekt-anlegen] ; Baustellen übernehmen (rattacher les numéros du plan) [pm-baustellen-uebernehmen] ; Soll, Budget, Preise, Ist-Korrektur [pm-projekt-bearbeiten] ; Kundenkatalog — prix de vente par code, par client [pm-katalog-preis] ; Projekt löschen (avec ses Nachträge) [pm-projekt-loeschen] _(ancre pm-projekt-anlegen, pm-baustellen-uebernehmen, pm-projekt-bearbeiten, pm-katalog-preis, pm-projekt-loeschen)_
 
@@ -752,11 +754,9 @@ Les champs qu'un geste peut porter : `kette` et `maillon` (sa place dans une cha
 14. Kraftstoff-Anfrage nr 3 pour M05, VT2609-B01 Frankfurt, 250 € · OCR correct
 15. Kraftstoff-Anfrage nr 18 pour M02, VT2609-B05 Darmstadt, 230 € · Beleg inférieur → Lohnabzug
 16. Kraftstoff-Anfrage nr 27 pour M07, VT2609-B07 Kaiserslautern, 300 € · Umweg
-17. IMPORT EXCEL ① · Import-Vorschau du classeur DISPO-LAUF3-REGELN-463-466.xlsx, EN LECTURE SEULE : l'aperçu « cellule → chantier, jour, champ » se relit entièrement ; les quatre têtes de la Dispo y sont jugées une par une — « Absperrposten » doit être lu SIPO 100 (règle 463 ①), « BED » 400 ATWS BED (règle 250 (4)), « Helfer ATWS » et « ATWS Helfer » 200 ARB (règle 466). Le banc à blanc du 08.10 annonce que les DEUX dernières tombent aujourd'hui en note (`z.hinweise[]`) et non en fonction : la cause est nommée (un nom qui porte un chiffre, src/lib/dispoImport.js#personenName), et ce geste doit le CONSTATER à l'écran, jamais le passer en vert _(T2·10 — ancre import-vorschau)_
-18. IMPORT EXCEL ② · Import RÉEL du classeur DISPO-LAUF3-KW49.xlsx dans le Wochenplan : la semaine du 30.11 au 06.12 entre par l'import, et ses 73 lignes de plan se retrouvent dans la grille, puis dans le Lohn et dans le Leistungsnachweis. Un réimport du même classeur ne duplique rien et n'écrase aucune correction humaine (règle 31 du Wortlaut 223) _(T2·11 — ancre PROPOSÉE, à confirmer : wochenplan.import)_
-19. Couverture · Cockpit : 2 fonction(s) de l'app jouées PAR LEUR ANCRE — Heute im Einsatz / Warnungen) [einsatzleiter-cockpit-accueil] ; Cockpit — bestätigen/ablehnen des Ist-Zeiten hors tolérance [einsatzleiter-cockpit-ist-zeiten] _(ancre einsatzleiter-cockpit-accueil, einsatzleiter-cockpit-ist-zeiten)_
-20. Couverture · La loupe étendue : 3 fonction(s) de l'app jouées PAR LEUR ANCRE — Les écrans du profil se trouvent par leur nom ou leur groupe [sans ancre déclarée] ; Une personne s'ouvre sur sa Personalakte, et l'adresse ne porte pas son nom [sans ancre déclarée] ; Quand rien ne répond, la phrase passe à Josan [sans ancre déclarée]
-21. Couverture · Unterkunft : 2 fonction(s) de l'app jouées PAR LEUR ANCRE — Unterkunft — assigner un lit pour une période (belegen) [einsatzleiter-uk-bett-zuweisen] ; Verträge & Zahlungen — suivre l'échéancier [einsatzleiter-uk-vertraege] _(ancre einsatzleiter-uk-bett-zuweisen, einsatzleiter-uk-vertraege)_
+17. Couverture · Cockpit : 2 fonction(s) de l'app jouées PAR LEUR ANCRE — Heute im Einsatz / Warnungen) [einsatzleiter-cockpit-accueil] ; Cockpit — bestätigen/ablehnen des Ist-Zeiten hors tolérance [einsatzleiter-cockpit-ist-zeiten] _(ancre einsatzleiter-cockpit-accueil, einsatzleiter-cockpit-ist-zeiten)_
+18. Couverture · La loupe étendue : 3 fonction(s) de l'app jouées PAR LEUR ANCRE — Les écrans du profil se trouvent par leur nom ou leur groupe [sans ancre déclarée] ; Une personne s'ouvre sur sa Personalakte, et l'adresse ne porte pas son nom [sans ancre déclarée] ; Quand rien ne répond, la phrase passe à Josan [sans ancre déclarée]
+19. Couverture · Unterkunft : 2 fonction(s) de l'app jouées PAR LEUR ANCRE — Unterkunft — assigner un lit pour une période (belegen) [einsatzleiter-uk-bett-zuweisen] ; Verträge & Zahlungen — suivre l'échéancier [einsatzleiter-uk-vertraege] _(ancre einsatzleiter-uk-bett-zuweisen, einsatzleiter-uk-vertraege)_
 
 ### VT2609 Lohn · Sabine Krug
 
@@ -852,7 +852,7 @@ Les champs qu'un geste peut porter : `kette` et `maillon` (sa place dans une cha
 16. M15 : Urlaubsantrag du 30.11.
 17. Premier anneau de Tausch accepté (Plan, Bestätigung, FG, Fuel, Durchführung, LN et Lohn bougent)
 18. M01 écrit au chat d'équipe (B01 06:00-18:00) avec M03 : message de groupe relu et répondu, message privé et pièce jointe relus, édition et suppression sous 30 min, édition refusée au-delà
-19. T5 ② Au J+3 (30.11.) M10 TÉLÉVERSE son AU : le palier « ERINNERT · 3 TAGE » s'éteint, et le dossier se ferme _(T5·2 — ancre PROPOSÉE, à confirmer : mitarbeiter-au-upload — cloche chez verwaltung)_
+19. T5 ④ Au J+3 (30.11.) M10 TÉLÉVERSE son AU : le palier « ERINNERT · 3 TAGE » s'éteint, et le dossier se ferme _(T5·4 — ancre PROPOSÉE, à confirmer : mitarbeiter-au-upload — cloche chez verwaltung)_
 20. Couverture · Connexion & langue : 1 fonction(s) de l'app jouées PAR LEUR ANCRE — Connexion & langue — écran de départ [mitarbeiter-connexion] _(ancre mitarbeiter-connexion)_
 21. Couverture · Material : 3 fonction(s) de l'app jouées PAR LEUR ANCRE — QR-Code scannen & mitnehmen [mitarbeiter-material-qr] ; Zurückbringen (ins Lager) — Foto Pflicht [mitarbeiter-material-zurueck] ; Übergabe am Einsatzort bestätigen (annehmen / teilweise / ablehnen) [mitarbeiter-material-uebergabe] _(ancre mitarbeiter-material-qr, mitarbeiter-material-zurueck, mitarbeiter-material-uebergabe)_
 
@@ -889,12 +889,12 @@ Les champs qu'un geste peut porter : `kette` et `maillon` (sa place dans une cha
 9. Kraftstoff-Anfrage nr 7 pour M06, VT2609-B02 Mannheim, 350 € · OCR erroné, montant saisi prioritaire
 10. Kraftstoff-Anfrage nr 11 pour M08, VT2609-B03 Karlsruhe, 400 € · Beleg supérieur puis Betrag corrigé
 11. Kraftstoff-Anfrage nr 26 pour M04, VT2609-B07 Kaiserslautern, 300 € · exact
-12. T5 ③ L'Einsatzleitung DÉCIDE une Krankmeldung du 01.12. (la seule exception d'Anträge qu'elle tranche) _(T5·3 — ancre PROPOSÉE, à confirmer : einsatzleiter-antrag-krank)_
-13. T5 ④ Le Planungsassistent propose un REMPLAÇANT pour la Schicht libérée ; le remplaçant s'écrit en « abgerechnet als », « gemeldet als » garde le nom annoncé _(T5·4 — ancre PROPOSÉE, à confirmer : planungsassistent.ersatz)_
+12. T5 ⑤ L'Einsatzleitung DÉCIDE une Krankmeldung du 01.12. (la seule exception d'Anträge qu'elle tranche) _(T5·5 — ancre PROPOSÉE, à confirmer : einsatzleiter-antrag-krank)_
+13. T5 ⑥ Le Planungsassistent propose un REMPLAÇANT pour la Schicht libérée ; le remplaçant s'écrit en « abgerechnet als », « gemeldet als » garde le nom annoncé _(T5·6 — ancre PROPOSÉE, à confirmer : planungsassistent.ersatz)_
 
 ### VT2609 Lohn · Sabine Krug
 
-1. T3 ⑪ Le Prüfassistent du Lohn signale la même alerte de son côté, avec le responsable et le geste _(T3·11 — ancre PROPOSÉE, à confirmer : pruefassistent)_
+1. T3 ⑨ Le Prüfassistent du Lohn signale la même alerte de son côté, avec le responsable et le geste _(T3·9 — ancre PROPOSÉE, à confirmer : pruefassistent)_
 
 ### VT2609 Verwaltung · Petra Sommer
 
@@ -934,10 +934,10 @@ Les champs qu'un geste peut porter : `kette` et `maillon` (sa place dans une cha
 
 ### VT2609 Unterkunft · Rita Falk
 
-1. T3 ⑩ L'Unterkunft-Entscheidung compare la route tous les jours à un lit sur place : formule, source, économie, urgence ; les seuils 150 € / 2 jours et 400 € / 5 jours se lisent en clair, et le temps de volant n'est PAS compté comme un coût _(T3·10 — ancre unterkunft-entscheidung)_
-2. T9 ③ La décision prise, un VERTRAG est posé pour le reste du mois ; une Unterkunft déjà utilisée près du chantier est proposée en premier avec son prix connu et sa source _(T9·3 — ancre PROPOSÉE, à confirmer : unterkunft-vertrag)_
-3. T9 ④ Une Belegung en double sur le même lit AVERTIT, et ne s'écrit pas en silence _(T9·4 — ancre PROPOSÉE, à confirmer : unterkunft-belegung — cloche chez einsatzleiter)_
-4. T9 ⑧ La Prüfung de l'Unterkunft-Entscheidung tourne TOUTE SEULE en arrière-plan (Wächter), sans que personne ouvre l'écran _(T9·8 — ancre PROPOSÉE, à confirmer : unterkunft.waechter — cloche chez unterkunft)_
+1. T3 ⑧ L'Unterkunft-Entscheidung compare la route tous les jours à un lit sur place : formule, source, économie, urgence ; les seuils 150 € / 2 jours et 400 € / 5 jours se lisent en clair, et le temps de volant n'est PAS compté comme un coût _(T3·8 — ancre unterkunft-entscheidung)_
+2. T9 ④ La décision prise, un VERTRAG est posé pour le reste du mois ; une Unterkunft déjà utilisée près du chantier est proposée en premier avec son prix connu et sa source _(T9·4 — ancre PROPOSÉE, à confirmer : unterkunft-vertrag)_
+3. T9 ⑤ Une Belegung en double sur le même lit AVERTIT, et ne s'écrit pas en silence _(T9·5 — ancre PROPOSÉE, à confirmer : unterkunft-belegung — cloche chez einsatzleiter)_
+4. T9 ⑥ La Prüfung de l'Unterkunft-Entscheidung tourne TOUTE SEULE en arrière-plan (Wächter), sans que personne ouvre l'écran _(T9·6 — ancre PROPOSÉE, à confirmer : unterkunft.waechter — cloche chez unterkunft)_
 
 ### VT2609 Statistik · Jonas Reuter
 
@@ -956,7 +956,7 @@ Les champs qu'un geste peut porter : `kette` et `maillon` (sa place dans une cha
 
 ### VT2609 Qualitätsmanagement
 
-1. T7 ② Le Qualitätsmanager reçoit l'écart au registre des Abweichungen et Maßnahmen (R13) et ouvre son dossier ; son écran d'atterrissage est le Baustellen-Postfach _(T7·2 — ancre PROPOSÉE, à confirmer : nk-register)_
+1. T7 ③ Le Qualitätsmanager reçoit l'écart au registre des Abweichungen et Maßnahmen (R13) et ouvre son dossier ; son écran d'atterrissage est le Baustellen-Postfach _(T7·3 — ancre PROPOSÉE, à confirmer : nk-register)_
 2. Couverture · qm-uebersicht : 6 fonction(s) de l'app jouées PAR LEUR ANCRE — Un monde non lu n est pas un monde vide [qm-ue-r1] ; Les six espaces du §8, dans l ordre du concept, avec leurs Aufgaben [qm-ue-r2] ; Un zero et un inconnu ne se disent pas avec la meme phrase [qm-ue-r3] ; Un espace hors de portee du profil se nomme, il ne se tait pas [qm-ue-r4] ; Ce que la file lui montre hors de ses six espaces, et les regles qu aucun espace ne range [qm-ue-r5] ; Un fait ouvert mene a l ecran ou il se traite [qm-ue-r6] _(ancre qm-ue-r1, qm-ue-r2, qm-ue-r3, qm-ue-r4, qm-ue-r5, qm-ue-r6)_
 
 ### VT2609 Mitarbeiter (les quinze comptes)
@@ -981,9 +981,9 @@ Les champs qu'un geste peut porter : `kette` et `maillon` (sa place dans une cha
 18. M02 dépose le Tankbeleg de l'Anfrage nr 18 : 200 €
 19. M07 dépose le Tankbeleg de l'Anfrage nr 27 : 300 €
 20. Krank + Arbeit : M05 est krank le 01.12. et pointe quand même → Klärung AH ; UP + Schicht : on tente d'assigner une Schicht à M03, en Sicherheitsunterweisung ce jour, et le plan refuse en NOMMANT ; Tausch (M09), Unterkunft Problem, Baustellenproblem, Notfall 112 testé, Standort senden, GPS indisponible
-21. T3 ⑨ Une demande de Tankgeld sur PLUSIEURS jours est posée : l'app le signale d'elle-même avec le montant de la semaine _(T3·9 — ancre PROPOSÉE, à confirmer : tankgeld.alarm — cloche chez unterkunft)_
-22. T5 ⑥ Urlaub, Sicherheitsunterweisung (UP) et Schulung sont demandés et décidés ; l'Urlaubskonto bouge du même nombre de jours _(T5·6 — ancre mitarbeiter-urlaub)_
-23. T7 ① Un Mitarbeiter SIGNALE un écart (Abweichung melden) depuis son profil ; il ne voit QUE le sien, jamais celui d'un autre _(T7·1 — ancre PROPOSÉE, à confirmer : ma-abweichung — cloche chez qm)_
+21. T3 ⑦ Une demande de Tankgeld sur PLUSIEURS jours est posée : l'app le signale d'elle-même avec le montant de la semaine _(T3·7 — ancre PROPOSÉE, à confirmer : tankgeld.alarm — cloche chez unterkunft)_
+22. T5 ⑦ Urlaub, Sicherheitsunterweisung (UP) et Schulung sont demandés et décidés ; l'Urlaubskonto bouge du même nombre de jours _(T5·7 — ancre mitarbeiter-urlaub)_
+23. T7 ② Un Mitarbeiter SIGNALE un écart (Abweichung melden) depuis son profil ; il ne voit QUE le sien, jamais celui d'un autre _(T7·2 — ancre PROPOSÉE, à confirmer : ma-abweichung — cloche chez qm)_
 24. Couverture · ma-abweichung : 6 fonction(s) de l'app jouées PAR LEUR ANCRE — Le chantier de sa Schicht du jour est propose, et l ecran dit d ou il vient [ma-abw-r1] ; Un signalement entre par la porte du registre, et revient avec son etat [ma-abw-r2] ; Le bouton d envoi refuse, et il dit lequel de ses champs manque [ma-abw-r3] ; Il ne voit que ce qu il a signale lui-meme [ma-abw-r4] ; Une liste non lue n est pas une liste vide [ma-abw-r5] ; Le champ de la photo n existe que si l hote sait la ranger [ma-abw-r6] _(ancre ma-abw-r1, ma-abw-r2, ma-abw-r3, ma-abw-r4, ma-abw-r5, ma-abw-r6)_
 
 ## 02.12. (mercredi) · acte PERTURBER
@@ -1008,7 +1008,7 @@ Les champs qu'un geste peut porter : `kette` et `maillon` (sa place dans une cha
 4. Schicht M07 · VT2609-B07 Kaiserslautern · 100 SI · 06:00-18:00
 5. Schicht M10 · VT2609-B03 Karlsruhe · 150 SA · 06:00-18:20 · (Schicht justierbar : +20 min nettes, l'heure de fin ci-dessus en tient compte)
 6. Kraftstoff-Anfrage nr 28 pour M05, VT2609-B01 Frankfurt · adresse invalide → refus
-7. T2 ⑧ Une LIGNE de personne est effacée dans le Kasten, puis une BAUSTELLE entière est effacée partout (cascade par liste) : la confirmation NOMME ce qui part, le Verlauf le garde, et un retour reste possible _(T2·8 — ancre PROPOSÉE, à confirmer : kasten.loeschen)_
+7. T2 ⑪ Une LIGNE de personne est effacée dans le Kasten, puis une BAUSTELLE entière est effacée partout (cascade par liste) : la confirmation NOMME ce qui part, le Verlauf le garde, et un retour reste possible _(T2·11 — ancre PROPOSÉE, à confirmer : kasten.loeschen)_
 8. T6 ⑤ Le plan REFUSE une cellule pour M06 et DIT pourquoi, en nommant le document et sa date _(T6·5 — ancre PROPOSÉE, à confirmer : wochenplan.refus-dokument)_
 
 ### VT2609 Lohn · Sabine Krug
@@ -1030,7 +1030,7 @@ Les champs qu'un geste peut porter : `kette` et `maillon` (sa place dans une cha
 
 1. Verlust Werkzeugkoffer (B06), Funkgeräte (B04) ; Schaden ATWS-Set (B03) ; double scan < 10 s ; code inconnu ; caméra indisponible
 2. T4 ⑤ Un Verlust est consigné avec son motif et son porteur ; le coût tombe sur la Baustelle de l'article _(T4·5 — ancre PROPOSÉE, à confirmer : material-verlust)_
-3. T4 ⑦ Une DOUBLE Ausgabe (deux scans du même code sous dix secondes) est stornée : un seul mouvement reste, le stock n'a pas bougé deux fois _(T4·7 — ancre PROPOSÉE, à confirmer : material-storno)_
+3. T4 ⑥ Une DOUBLE Ausgabe (deux scans du même code sous dix secondes) est stornée : un seul mouvement reste, le stock n'a pas bougé deux fois _(T4·6 — ancre PROPOSÉE, à confirmer : material-storno)_
 
 ### VT2609 Kraftstoff · Hakan Öz
 
@@ -1049,8 +1049,8 @@ Les champs qu'un geste peut porter : `kette` et `maillon` (sa place dans une cha
 
 ### VT2609 Qualitätsmanagement
 
-1. T7 ③ Le registre passe ses SIX étapes dans l'ordre ; une clôture tentée avant la sixième est REFUSÉE avec son motif _(T7·3 — ancre PROPOSÉE, à confirmer : nk-register.schritte)_
-2. T7 ④ Une Maßnahme est posée, avec son responsable et sa Frist ; le QM PROPOSE, il n'ordonne pas _(T7·4 — ancre PROPOSÉE, à confirmer : nk-massnahme — cloche chez teamleiter)_
+1. T7 ④ Le registre passe ses SIX étapes dans l'ordre ; une clôture tentée avant la sixième est REFUSÉE avec son motif _(T7·4 — ancre PROPOSÉE, à confirmer : nk-register.schritte)_
+2. T7 ⑤ Une Maßnahme est posée, avec son responsable et sa Frist ; le QM PROPOSE, il n'ordonne pas _(T7·5 — ancre PROPOSÉE, à confirmer : nk-massnahme — cloche chez teamleiter)_
 
 ### VT2609 Mitarbeiter (les quinze comptes)
 
@@ -1122,12 +1122,12 @@ Les champs qu'un geste peut porter : `kette` et `maillon` (sa place dans une cha
 14. Monatsabschluss NOVEMBRE posé (Lohn-Monat et Büro-Monat verrouillés) ; le mois clos refuse une saisie d'Ist en NOMMANT son motif
 15. Date d'effet d'un Lohnsatz au 01.12 (Konditionen : M03 monte de 45,60 à 48,00 €, M08 baisse de 45,60 à 44,40 €) : Konditionen → Lohnberechnung → Nachweis → DATEV → Statistik
 16. T1 ⑫ Le Lohn-Monat November rend les mêmes heures pour la même Schicht (détail `tr.lm-det`), et le nom qu'il paie est l'« abgerechnet als » _(T1·12 — ancre PROPOSÉE, à confirmer : lohn-monat)_
-17. T3 ⑦ Le Lohn CONFIRME la retenue ; elle entre au Lohn-Monat du mois où le Kraftstoff l'a proposée, pas d'un autre _(T3·7 — ancre PROPOSÉE, à confirmer : lohn-abzuege)_
-18. T5 ⑤ Le Lohn paie ou ne paie pas l'absence SELON LA VERTRAGSART, et la ligne dit laquelle ; les Zuschläge de l'absence payée se comptent à part _(T5·5 — ancre PROPOSÉE, à confirmer : lohn-absenzen)_
-19. T8 ③ Le Lohn-Monat NOVEMBER est posé, puis VERROUILLÉ ; il ne porte que le LAUF 3, et la somme des deux mois vaut le Lohn total du lauf _(T8·3 — ancre PROPOSÉE, à confirmer : monatsabschluss.lohn)_
-20. T8 ④ Le Büro-Monat de novembre est verrouillé avec lui _(T8·4 — ancre PROPOSÉE, à confirmer : monatsabschluss.buero)_
-21. T8 ⑦ Un Lohnsatz à DATE D'EFFET au 01.12. (M03 de 45,60 à 48,00 €, M08 de 45,60 à 44,40 €) coupe au bon jour : novembre garde l'ancien taux, décembre prend le neuf _(T8·7 — ancre PROPOSÉE, à confirmer : lohn-konditionen)_
-22. T14 ⑤ La paie lit les sigles PAR CODE et non par leur nom : BAE (250) et ATWS BED (400) ont changé de nom le 07.10, et le montant n'a pas bougé d'un centime _(T14·5 — ancre PROPOSÉE, à confirmer : lohn-sigles)_
+17. T14 ⑤ La paie lit les sigles PAR CODE et non par leur nom : BAE (250) et ATWS BED (400) ont changé de nom le 07.10, et le montant n'a pas bougé d'un centime _(T14·5 — ancre PROPOSÉE, à confirmer : lohn-sigles)_
+18. T3 ⑩ Le Lohn CONFIRME la retenue ; elle entre au Lohn-Monat du mois où le Kraftstoff l'a proposée, pas d'un autre _(T3·10 — ancre PROPOSÉE, à confirmer : lohn-abzuege)_
+19. T5 ⑧ Le Lohn paie ou ne paie pas l'absence SELON LA VERTRAGSART, et la ligne dit laquelle ; les Zuschläge de l'absence payée se comptent à part _(T5·8 — ancre PROPOSÉE, à confirmer : lohn-absenzen)_
+20. T8 ③ Le Lohn-Monat NOVEMBER est posé, puis VERROUILLÉ ; il ne porte que le LAUF 3, et la somme des deux mois vaut le Lohn total du lauf _(T8·3 — ancre PROPOSÉE, à confirmer : monatsabschluss.lohn)_
+21. T8 ④ Le Büro-Monat de novembre est verrouillé avec lui _(T8·4 — ancre PROPOSÉE, à confirmer : monatsabschluss.buero)_
+22. T8 ⑦ Un Lohnsatz à DATE D'EFFET au 01.12. (M03 de 45,60 à 48,00 €, M08 de 45,60 à 44,40 €) coupe au bon jour : novembre garde l'ancien taux, décembre prend le neuf _(T8·7 — ancre PROPOSÉE, à confirmer : lohn-konditionen)_
 
 ### VT2609 Verwaltung · Petra Sommer
 
@@ -1174,11 +1174,11 @@ Les champs qu'un geste peut porter : `kette` et `maillon` (sa place dans une cha
 1. Monatsabschluss NOVEMBRE : Statistik et Rechnungen du mois verrouillées, la Kostenzuordnung de novembre ne bouge plus
 2. Umlage du Statistiker saisie en « aufteilen » à quatre décimales ; les sept modes KOSTEN_WIRKUNG passés en revue
 3. T1 ⑬ La Statistik rend les mêmes heures et le même coût de main d'œuvre pour la même Baustelle _(T1·13 — ancre PROPOSÉE, à confirmer : statistik.kosten)_
-4. T3 ⑧ La Statistik rend Σ Belege à 8 400 € par la source kraftstoff ; le Leitstand rend Σ LIBÉRÉ, un autre chiffre, et les deux se lisent _(T3·8 — ancre PROPOSÉE, à confirmer : statistik.quellen)_
-5. T4 ⑥ La Statistik rend 5 950 € par la source material, et la Kostenzuordnung dit par quelle Baustelle _(T4·6 — ancre PROPOSÉE, à confirmer : statistik.material)_
-6. T8 ⑤ La Statistik et les Rechnungen de novembre se verrouillent ; une Kostenzuordnung de novembre refuse avec son motif _(T8·5 — ancre PROPOSÉE, à confirmer : monatsabschluss.statistik)_
-7. T9 ⑥ La Statistik rend 6 500 € par la source unterkunft, par chantier _(T9·6 — ancre PROPOSÉE, à confirmer : statistik.unterkunft)_
-8. T10 ⑧ La Statistik rend 4 910 € par la source fuhrpark, chaque position sur SA Baustelle _(T10·8 — ancre PROPOSÉE, à confirmer : statistik.fuhrpark)_
+4. T10 ⑥ La Statistik rend 4 910 € par la source fuhrpark, chaque position sur SA Baustelle _(T10·6 — ancre PROPOSÉE, à confirmer : statistik.fuhrpark)_
+5. T3 ⑪ La Statistik rend Σ Belege à 8 400 € par la source kraftstoff ; le Leitstand rend Σ LIBÉRÉ, un autre chiffre, et les deux se lisent _(T3·11 — ancre PROPOSÉE, à confirmer : statistik.quellen)_
+6. T4 ⑦ La Statistik rend 5 950 € par la source material, et la Kostenzuordnung dit par quelle Baustelle _(T4·7 — ancre PROPOSÉE, à confirmer : statistik.material)_
+7. T8 ⑤ La Statistik et les Rechnungen de novembre se verrouillent ; une Kostenzuordnung de novembre refuse avec son motif _(T8·5 — ancre PROPOSÉE, à confirmer : monatsabschluss.statistik)_
+8. T9 ⑦ La Statistik rend 6 500 € par la source unterkunft, par chantier _(T9·7 — ancre PROPOSÉE, à confirmer : statistik.unterkunft)_
 
 ### VT2609 Mitarbeiter (les quinze comptes)
 
@@ -1279,8 +1279,8 @@ Les champs qu'un geste peut porter : `kette` et `maillon` (sa place dans une cha
 15. M07 dépose le Tankbeleg de l'Anfrage nr 23 : 250 €
 16. 05:30, M05 (Fahrer, FG driver, Schicht confirmée, véhicule, Unterkunft, Fuel payé, Material en main) envoie sa Krankmeldung : l'événement T5 du bloc BD, vingt maillons
 17. Sakra change (Stammdaten) ; renouvellement du document de M06 : l'alerte de l'ancien se tait
-18. T6 ⑧ Le Mitarbeiter LIT son Unterweisung depuis son Ma-Dokument, et l'Einführung Mitarbeiter se joue dans sa langue _(T6·8 — ancre ma-dokument)_
-19. T13 ⑥ La MISE À JOUR de l'app arrive PENDANT une saisie : elle se fait seule, sans que personne l'accepte, et la saisie survit _(T13·6 — ancre PROPOSÉE, à confirmer : neue-version)_
+18. T13 ⑥ La MISE À JOUR de l'app arrive PENDANT une saisie : elle se fait seule, sans que personne l'accepte, et la saisie survit _(T13·6 — ancre PROPOSÉE, à confirmer : neue-version)_
+19. T6 ⑧ Le Mitarbeiter LIT son Unterweisung depuis son Ma-Dokument, et l'Einführung Mitarbeiter se joue dans sa langue _(T6·8 — ancre ma-dokument)_
 
 ## 05.12. (samedi) · acte PERTURBER
 
@@ -1423,7 +1423,7 @@ Les champs qu'un geste peut porter : `kette` et `maillon` (sa place dans une cha
 
 ### VT2609 Qualitätsmanagement
 
-1. T7 ⑤ La WIRKSAMKEIT de la Maßnahme se vérifie À PART de sa réalisation : une mesure faite n'est pas une mesure efficace _(T7·5 — ancre PROPOSÉE, à confirmer : nk-wirksamkeit)_
+1. T7 ⑥ La WIRKSAMKEIT de la Maßnahme se vérifie À PART de sa réalisation : une mesure faite n'est pas une mesure efficace _(T7·6 — ancre PROPOSÉE, à confirmer : nk-wirksamkeit)_
 2. T7 ⑦ La Kontrolle jouée reçoit la QM-FREIGABE ; sans elle, rien ne se clôt _(T7·7 — ancre qm-freigabe)_
 3. T7 ⑧ La QM-Übersicht rend l'état des écarts, des mesures et des contrôles ; un registre qu'on n'a pas lu n'est PAS un registre vide, et l'écran le dit _(T7·8 — ancre PROPOSÉE, à confirmer : qm-uebersicht)_
 
@@ -1486,8 +1486,8 @@ Les champs qu'un geste peut porter : `kette` et `maillon` (sa place dans une cha
 1. Ereignis tuev · KL-VT 2607 Kombi Kaiserslautern · TÜV-Nachuntersuchung
 2. Kfz-Kosten reparatur · KL-VT 2607 · Bremsen hinten · 250 €
 3. TÜV-Nachuntersuchung du Kombi Kaiserslautern (KL-VT 2607, TÜV au 07.12.) ; Effizienz Fahrzeug ; Übergabe / Rücknahme avec Signatur, Kilometer, Tank, Zustand
-4. T10 ⑥ La TÜV-Nachuntersuchung du KL-VT 2607 (TÜV au 07.12.) est posée, et le véhicule redevient utilisable le jour même _(T10·6 — ancre PROPOSÉE, à confirmer : fuhrpark-nachuntersuchung)_
-5. T10 ⑦ Le Fahrzeugpostfach reçoit la pièce ADAC ; les Fahrten par véhicule se lisent par jour, semaine, mois et tout _(T10·7 — ancre PROPOSÉE, à confirmer : fuhrpark-postfach)_
+4. T10 ⑦ La TÜV-Nachuntersuchung du KL-VT 2607 (TÜV au 07.12.) est posée, et le véhicule redevient utilisable le jour même _(T10·7 — ancre PROPOSÉE, à confirmer : fuhrpark-nachuntersuchung)_
+5. T10 ⑧ Le Fahrzeugpostfach reçoit la pièce ADAC ; les Fahrten par véhicule se lisent par jour, semaine, mois et tout _(T10·8 — ancre PROPOSÉE, à confirmer : fuhrpark-postfach)_
 
 ### VT2609 Kraftstoff · Hakan Öz
 
@@ -1495,7 +1495,7 @@ Les champs qu'un geste peut porter : `kette` et `maillon` (sa place dans une cha
 
 ### VT2609 Unterkunft · Rita Falk
 
-1. T9 ⑨ L'Auszug est posé, puis repris (Auszug zurücknehmen) ; l'économie RÉELLE se compare à l'économie prévue, et jamais « −0 » _(T9·9 — ancre PROPOSÉE, à confirmer : unterkunft-auszug)_
+1. T9 ⑧ L'Auszug est posé, puis repris (Auszug zurücknehmen) ; l'économie RÉELLE se compare à l'économie prévue, et jamais « −0 » _(T9·8 — ancre PROPOSÉE, à confirmer : unterkunft-auszug)_
 2. EXPÉRIENCE · les écrans de ce profil sont mesurés à TROIS réglages, par les instruments de la maison et jamais à l'œil : téléphone vertical à 375 px, mode sombre (prefers-color-scheme), police au cran 140 %. La règle : aucun défilement horizontal de la page, aucun texte coupé ni chevauchant, aucune hauteur qui suit les données sans borne, chaque panneau défile dans son cadre avec son en-tête hors du défilement, et le menu reste tenu au cran 140 % _(ancre PROPOSÉE, à confirmer : erfahrung-karte)_
 
 ### VT2609 Statistik · Jonas Reuter
@@ -1585,7 +1585,7 @@ Les champs qu'un geste peut porter : `kette` et `maillon` (sa place dans une cha
 ### VT2609 Unterkunft · Rita Falk
 
 1. Zahlung, Teilzahlung, Restbetrag, Zahlung löschen/korrigieren ; Leerstand ; Monatsabschluss lock
-2. T9 ⑤ La Zahlung du reste du mois est saisie : Teilzahlung, Restbetrag, correction et suppression ; le Leerstand se lit à part _(T9·5 — ancre PROPOSÉE, à confirmer : unterkunft-zahlung)_
+2. T9 ⑨ La Zahlung du reste du mois est saisie : Teilzahlung, Restbetrag, correction et suppression ; le Leerstand se lit à part _(T9·9 — ancre PROPOSÉE, à confirmer : unterkunft-zahlung)_
 
 ### VT2609 Fahrgemeinschaft · Nils Broder
 
@@ -1636,11 +1636,11 @@ Les champs qu'un geste peut porter : `kette` et `maillon` (sa place dans une cha
 
 ### VT2609 GF · Bettina Rau
 
-1. CLOCHES · ce profil relit les cloches que les maillons de chaîne lui ont envoyées (T5 7, T10 4) : chacune est ARRIVÉE, elle nomme son objet, elle s'ouvre sur lui, et elle se retire une fois lue. Une cloche attendue qui manque est un défaut, et une cloche arrivée chez le mauvais profil aussi _(ancre PROPOSÉE, à confirmer : glocke)_
+1. CLOCHES · ce profil relit les cloches que les maillons de chaîne lui ont envoyées (T10 4, T5 2) : chacune est ARRIVÉE, elle nomme son objet, elle s'ouvre sur lui, et elle se retire une fois lue. Une cloche attendue qui manque est un défaut, et une cloche arrivée chez le mauvais profil aussi _(ancre PROPOSÉE, à confirmer : glocke)_
 
 ### VT2609 Teamleiter · Marco Lenz
 
-1. CLOCHES · ce profil relit les cloches que les maillons de chaîne lui ont envoyées (T7 4) : chacune est ARRIVÉE, elle nomme son objet, elle s'ouvre sur lui, et elle se retire une fois lue. Une cloche attendue qui manque est un défaut, et une cloche arrivée chez le mauvais profil aussi _(ancre PROPOSÉE, à confirmer : glocke)_
+1. CLOCHES · ce profil relit les cloches que les maillons de chaîne lui ont envoyées (T7 5) : chacune est ARRIVÉE, elle nomme son objet, elle s'ouvre sur lui, et elle se retire une fois lue. Une cloche attendue qui manque est un défaut, et une cloche arrivée chez le mauvais profil aussi _(ancre PROPOSÉE, à confirmer : glocke)_
 
 ### VT2609 Einsatzleitung · Marek Wolf
 
@@ -1661,7 +1661,7 @@ Les champs qu'un geste peut porter : `kette` et `maillon` (sa place dans une cha
 15. T11 ⑦ Le Bautagebuch de l'Einsatzleitung porte les SEPT chantiers, la variante « für den Auftraggeber » sans données internes comprise _(T11·7 — ancre PROPOSÉE, à confirmer : dokumentation.bautagebuch)_
 16. T11 ⑧ La Dokument-Ansicht montre le PDF avant de partir, avec ses QUATRE sorties (télécharger, imprimer, WhatsApp, envoyer dans l'app) ; l'envoi est ouvert à tous, et c'est celui qui a signé ou reçu qui le rend au manager _(T11·8 — ancre dokument-ansicht)_
 17. EXPÉRIENCE · les écrans de ce profil sont mesurés à TROIS réglages, par les instruments de la maison et jamais à l'œil : téléphone vertical à 375 px, mode sombre (prefers-color-scheme), police au cran 140 %. La règle : aucun défilement horizontal de la page, aucun texte coupé ni chevauchant, aucune hauteur qui suit les données sans borne, chaque panneau défile dans son cadre avec son en-tête hors du défilement, et le menu reste tenu au cran 140 % _(ancre PROPOSÉE, à confirmer : erfahrung-karte)_
-18. CLOCHES · ce profil relit les cloches que les maillons de chaîne lui ont envoyées (T6 4, T9 4) : chacune est ARRIVÉE, elle nomme son objet, elle s'ouvre sur lui, et elle se retire une fois lue. Une cloche attendue qui manque est un défaut, et une cloche arrivée chez le mauvais profil aussi _(ancre PROPOSÉE, à confirmer : glocke)_
+18. CLOCHES · ce profil relit les cloches que les maillons de chaîne lui ont envoyées (T6 4, T9 5) : chacune est ARRIVÉE, elle nomme son objet, elle s'ouvre sur lui, et elle se retire une fois lue. Une cloche attendue qui manque est un défaut, et une cloche arrivée chez le mauvais profil aussi _(ancre PROPOSÉE, à confirmer : glocke)_
 
 ### VT2609 Lohn · Sabine Krug
 
@@ -1671,15 +1671,15 @@ Les champs qu'un geste peut porter : `kette` et `maillon` (sa place dans une cha
 4. Vorschuss de M12 (150 €) retenu sur 2026-12 (n°115)
 5. Vorschuss de M14 (400 €) retenu sur 2026-12 (n°115)
 6. Lohn DÉCEMBRE (partiel), 30 Nachweise, DATEV ; Nachweis-Füllgrad ≥ 85 % par homme ; Kraftstoff-Abzüge de décembre (65 €, les 225 € de novembre étant déjà retenus, 290 € au total) et Vorschüsse (1 300 €) retenus
-7. T5 ⑨ Les cinq Vorschüsse (1 300 €) sont RETENUS sur le Lohn de décembre, au mois que le sol nomme et pas un autre _(T5·9 — ancre PROPOSÉE, à confirmer : lohn-vorschuss-abzug)_
-8. T8 ⑪ Décembre reprend le VORMONAT AZK de novembre (Aufbau, Abbau, NEU) ; le Lohn-Monat Dezember est partiel et le dit _(T8·11 — ancre PROPOSÉE, à confirmer : lohn-azk)_
-9. T11 ⑥ La Dokumentation du mois sort en CHRONIQUE par Abteilung : le Lohnbuch part au Teamleiter SANS MONTANTS et numéroté, les montants vont à la Geschäftsführung et à l'Administrator _(T11·6 — ancre PROPOSÉE, à confirmer : dokumentation)_
+7. T11 ⑥ La Dokumentation du mois sort en CHRONIQUE par Abteilung : le Lohnbuch part au Teamleiter SANS MONTANTS et numéroté, les montants vont à la Geschäftsführung et à l'Administrator _(T11·6 — ancre PROPOSÉE, à confirmer : dokumentation)_
+8. T5 ⑨ Les cinq Vorschüsse (1 300 €) sont RETENUS sur le Lohn de décembre, au mois que le sol nomme et pas un autre _(T5·9 — ancre PROPOSÉE, à confirmer : lohn-vorschuss-abzug)_
+9. T8 ⑪ Décembre reprend le VORMONAT AZK de novembre (Aufbau, Abbau, NEU) ; le Lohn-Monat Dezember est partiel et le dit _(T8·11 — ancre PROPOSÉE, à confirmer : lohn-azk)_
 10. CLOCHES · ce profil relit les cloches que les maillons de chaîne lui ont envoyées (T3 6) : chacune est ARRIVÉE, elle nomme son objet, elle s'ouvre sur lui, et elle se retire une fois lue. Une cloche attendue qui manque est un défaut, et une cloche arrivée chez le mauvais profil aussi _(ancre PROPOSÉE, à confirmer : glocke)_
 
 ### VT2609 Verwaltung · Petra Sommer
 
 1. Palier J+7 de M06 (Krankmeldung du 30.11.) mesuré par le temps piloté ; le radar annonce son J+14 au 14.12., hors fenêtre, et le dit comme une échéance à venir et non comme un manque
-2. CLOCHES · ce profil relit les cloches que les maillons de chaîne lui ont envoyées (T5 1, T5 2) : chacune est ARRIVÉE, elle nomme son objet, elle s'ouvre sur lui, et elle se retire une fois lue. Une cloche attendue qui manque est un défaut, et une cloche arrivée chez le mauvais profil aussi _(ancre PROPOSÉE, à confirmer : glocke)_
+2. CLOCHES · ce profil relit les cloches que les maillons de chaîne lui ont envoyées (T5 1, T5 4) : chacune est ARRIVÉE, elle nomme son objet, elle s'ouvre sur lui, et elle se retire une fois lue. Une cloche attendue qui manque est un défaut, et une cloche arrivée chez le mauvais profil aussi _(ancre PROPOSÉE, à confirmer : glocke)_
 3. COMPTES · la Verwaltung INVITE un Mitarbeiter, et elle seule : `list`, `invite` et `reinvite` lui sont ouverts, `setRole`, `resetPassword`, `setActive` et `delete` lui sont REFUSÉS avec leur motif ; après un envoi groupé qui atteint la limite d'Auth, l'invitation redevient disponible au lieu de disparaître, et un bouton invite d'un coup tous les invitables. Si la fonction serveur admin-accounts n'est pas en ligne sur le staging (clause 409), le geste sort BLOCKED en la nommant _(ancre PROPOSÉE, à confirmer : verwaltung-einladen)_
 
 ### VT2609 Fuhrpark · Dennis Baum
@@ -1692,7 +1692,7 @@ Les champs qu'un geste peut porter : `kette` et `maillon` (sa place dans une cha
 
 ### VT2609 Unterkunft · Rita Falk
 
-1. CLOCHES · ce profil relit les cloches que les maillons de chaîne lui ont envoyées (T3 9, T9 8) : chacune est ARRIVÉE, elle nomme son objet, elle s'ouvre sur lui, et elle se retire une fois lue. Une cloche attendue qui manque est un défaut, et une cloche arrivée chez le mauvais profil aussi _(ancre PROPOSÉE, à confirmer : glocke)_
+1. CLOCHES · ce profil relit les cloches que les maillons de chaîne lui ont envoyées (T3 7, T9 6) : chacune est ARRIVÉE, elle nomme son objet, elle s'ouvre sur lui, et elle se retire une fois lue. Une cloche attendue qui manque est un défaut, et une cloche arrivée chez le mauvais profil aussi _(ancre PROPOSÉE, à confirmer : glocke)_
 
 ### VT2609 Fahrgemeinschaft · Nils Broder
 
@@ -1715,7 +1715,7 @@ Les champs qu'un geste peut porter : `kette` et `maillon` (sa place dans une cha
 ### VT2609 Qualitätsmanagement
 
 1. T7 ⑩ L'Audit-Mappe rend la dette NOMMÉE (ce qui est prouvé, ce qui ne l'est pas, et par quoi) _(T7·10 — ancre PROPOSÉE, à confirmer : audit-mappe)_
-2. CLOCHES · ce profil relit les cloches que les maillons de chaîne lui ont envoyées (T7 1) : chacune est ARRIVÉE, elle nomme son objet, elle s'ouvre sur lui, et elle se retire une fois lue. Une cloche attendue qui manque est un défaut, et une cloche arrivée chez le mauvais profil aussi _(ancre PROPOSÉE, à confirmer : glocke)_
+2. CLOCHES · ce profil relit les cloches que les maillons de chaîne lui ont envoyées (T7 2) : chacune est ARRIVÉE, elle nomme son objet, elle s'ouvre sur lui, et elle se retire une fois lue. Une cloche attendue qui manque est un défaut, et une cloche arrivée chez le mauvais profil aussi _(ancre PROPOSÉE, à confirmer : glocke)_
 
 ### VT2609 Mitarbeiter (les quinze comptes)
 

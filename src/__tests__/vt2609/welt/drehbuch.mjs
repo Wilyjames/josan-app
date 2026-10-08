@@ -506,17 +506,22 @@ TAGE.forEach((iso, i) => { REPERE[`J${i + 1}`] = iso; });
 
 const ORDNUNG = ["master", "gf", "teamleiter", "einsatzleiter", "lohn", "verwaltung", "material", "fuhrpark", "kraftstoff", "unterkunft", "fahrgemeinschaft", "statistiker", "lnb", "projektmanager", "qm", "mitarbeiter"];
 
-// ① les chaînes
-const KETTEN = kettenBauen(DATENSATZ.periode, DATENSATZ.phasen);
+// ① et ② ensemble, parce qu'un des ajouts du §4 (l'import Excel) EST un
+// maillon de la chaîne T2 : son rang doit se compter avec les autres, sinon
+// deux écrivains donnent deux rangs au même fait. Les ajouts sont donc écrits
+// d'abord (sans rang), puis les chaînes les absorbent et numérotent tout dans
+// l'ordre du temps.
+const ZUSATZ_ROH = zusatzGesten({ repere: REPERE, ketten: [], profils: ORDNUNG });
+const KETTEN = kettenBauen(DATENSATZ.periode, DATENSATZ.phasen, ZUSATZ_ROH.filter((z) => z.kette));
 for (const m of KETTEN) {
   geste(m.tag, m.profil, m.text, null,
-    { kette: m.kette, maillon: m.maillon, anker: m.anker ? [m.anker] : undefined, deckt: m.deckt, glocke: m.glocke });
+    { kette: m.kette, maillon: m.maillon, anker: Array.isArray(m.anker) ? m.anker : m.anker ? [m.anker] : undefined, deckt: m.deckt, glocke: m.glocke });
 }
-
-// ② les trois ajouts du §4 et les cloches
+// Les cloches se calculent APRÈS les chaînes : elles lisent le champ `glocke`
+// de chaque maillon, et nomment le rang que la numérotation a posé.
 for (const z of zusatzGesten({ repere: REPERE, ketten: KETTEN, profils: ORDNUNG })) {
-  geste(z.tag, z.profil, z.text, null,
-    { kette: z.kette, maillon: z.maillon, anker: z.anker, deckt: z.deckt });
+  if (z.kette) continue;   // déjà posé par les chaînes ci-dessus
+  geste(z.tag, z.profil, z.text, null, { anker: z.anker, deckt: z.deckt });
 }
 
 // ③ la couverture. `dejaDeckt` évite qu'un élément reçoive DEUX écrivains :

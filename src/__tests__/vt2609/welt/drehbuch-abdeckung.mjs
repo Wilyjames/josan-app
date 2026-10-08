@@ -60,7 +60,10 @@ const TAG_JE_SCHIRM = {
   "zeiterfassung": "J1",
   "akte": "J1", "dokument-ansicht": "J1",
   "baustellen-checkliste": "J1", "kontrolle-vorbereiten": "J1",
-  "kunden": "J1", "pflichten-deckung": "J1", "import-vorschau": "J1",
+  "kunden": "J1", "pflichten-deckung": "J1",
+  // L'Import-Vorschau se joue le jour où le classeur de la semaine suivante
+  // entre (samedi 28.11, maillons T2 ⑩ et ⑪), pas un autre.
+  "import-vorschau": "J3",
   "stammdaten-kombinationen": "J1",
   "unterkunft-entscheidung": "J1", "unterkunft-uebersicht": "J1", "unterkunft-haeuser": "J1",
   "bericht-leser": "J1", "menue": "J1", "mobbar": "J1",
