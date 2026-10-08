@@ -433,9 +433,6 @@ export const AKTION_LABEL = {
   dossier_wieder_geoeffnet: "Dossier wieder geöffnet",
   dossier_weitergegeben: "Dossier weitergegeben",
   dossier_kette_geoeffnet: "Dossier: Kette geöffnet",
-  // 08.10.2026 — rouge trouvé en passant (balayage K-1676) : la ligne de
-  // personne effacée du Wochenplan (Wortlaut 435 bis) n'avait pas de libellé.
-  personenzeile_geloescht: "Personenzeile gelöscht",
   // S22 (05.09.2026) — changer les paliers change QUAND la maison est
   // prévenue d'une échéance : le geste a son nom, comme la bascule Pflicht.
   dokumenttyp_warnstufen_geaendert: "Warnstufen der Dokumentart geändert",

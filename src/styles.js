@@ -213,7 +213,17 @@ textarea.inp:not(.chat-ta):not(.chat-ta-ed){min-height:96px} /* R2 : trois ligne
    z-index:20) et rejoint la meme famille que la barre Mitarbeiter (.tabbar,
    z-index:30 -- "toujours visible"), tout en restant sous les tiroirs,
    voiles et modales (side-ov, side-schleier, k2-modal : 1000 et plus). */
-.side{background:linear-gradient(180deg,#1A2740 0%,#152136 55%,#111B2E 100%);box-shadow:inset -1px 0 0 rgba(194,154,75,.13);display:flex;flex-direction:column;padding:16px 12px;position:sticky;top:0;height:100vh;z-index:30}
+/* 08.10.2026 · CHARTE DU MENU, regle 2.1 : UNE SEULE COUCHE PAR SELECTEUR.
+   « .side » etait ecrit TROIS fois, a 216, 1159 et 3140, et deux de ces
+   ecritures etaient MORTES : le degrade a 180 degres de la premiere et les
+   deux premieres ombres n atteignaient jamais l ecran, la derniere ecriture
+   gagnant a chaque fois. Mesure avant ce rangement, prise au navigateur :
+   fond « linear-gradient(135deg, rgb(16,23,34) 0%, rgb(27,39,64) 60%,
+   rgb(35,51,80) 100%) », c est-a-dire le jeton --navy, et ombre
+   « rgba(194,154,75,.16) -1px 0 0 inset, rgba(0,0,0,.7) 6px 0 34px -20px ».
+   Les trois sont fondues ici, aux valeurs RENDUES : rien ne bouge a l ecran,
+   et trois couleurs en dur disparaissent avec le code mort. */
+.side{background:var(--navy);box-shadow:inset -1px 0 0 rgba(194,154,75,.16),6px 0 34px -20px rgba(0,0,0,.7);display:flex;flex-direction:column;padding:16px 12px;position:sticky;top:0;height:100vh;z-index:30}
 .side-brand{display:flex;gap:11px;align-items:center;padding:6px 10px 16px;margin-bottom:6px;border-bottom:1px solid rgba(194,154,75,.12)}
 .side-brand b{color:#fff;font-size:var(--fs-xl);font-weight:900;letter-spacing:1.5px;display:block}
 .side-brand span{color:${C.primSoft};font-size:var(--fs-xxs);font-weight:700;display:block;margin-top:1px}
@@ -1155,8 +1165,6 @@ html{scroll-behavior:smooth}
 .tbl td{padding:9px 10px}
 .tbl tbody tr{transition:background .12s}
 .tbl tbody tr:hover td{background:rgba(194,154,75,.05)}
-/* — Sidebar — */
-.side{background:var(--navy);box-shadow:inset -1px 0 0 rgba(255,255,255,.05)}
 /* Test final 10.08 · S-146 — LES TITRES DE SECTION ÉTAIENT SOUS LE SEUIL.
    Mesuré en thème sombre : rgb(104,120,140) sur rgb(20,25,34) = 3,9:1, pour un
    texte de 11,5 px — le seuil WCAG applicable est 4,5:1 (le seuil allégé de
@@ -3136,8 +3144,6 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
 .burger,.mbt,.mbt-lang{border:1px solid rgba(19,26,38,.10)!important;background:linear-gradient(180deg,#ffffff,#eef1f5)!important;box-shadow:0 2px 6px -3px rgba(16,26,44,.4),0 1px 0 rgba(255,255,255,.85) inset!important;transition:transform .13s,box-shadow .13s,border-color .13s,background .13s!important}
 .burger:hover,.mbt:hover,.mbt-lang:hover{transform:translateY(-1px);border-color:rgba(194,154,75,.55)!important;box-shadow:0 7px 16px -7px rgba(16,26,44,.55)!important}
 .burger:active,.mbt:active{transform:translateY(0) scale(.95)!important}
-/* --- Tiroir de navigation (drawer / sidebar) --- */
-.side{box-shadow:inset -1px 0 0 rgba(194,154,75,.16),6px 0 34px -20px rgba(0,0,0,.7)}
 /* Marque JOSAN Cockpit (Wortlaut 18.07 : « redesign josan cockpit dans l'app,
    plus beau, desktop » + logo rempli de couleur & lignes d'or retracées). */
 .side-brand{gap:13px;padding:16px 14px 16px;border-bottom:1px solid transparent;position:relative;align-items:center}
