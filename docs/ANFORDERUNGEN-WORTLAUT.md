@@ -9128,3 +9128,27 @@ Sécurisée sans être pénible : sécurité forte, mais sans multiplier inutile
    avec le verdict ; ③ corriger toute autre erreur de rendu vue en passant
    sur ces écrans (texte coupé, bouton écrasé, chevauchement), chacune nommée
    avec sa capture avant et après ; bancs ; chaîne 13.]
+
+« la signature du  bauüberwacher doit etre le plus simple possible...corrige stp et integre tout.. » (08.10.2026, Wilfrid, CEO, à 16 h 40, dans la fenêtre de coordination)
+
+[→ (513) LA SIGNATURE DU BAUÜBERWACHER DOIT ÊTRE LA PLUS SIMPLE POSSIBLE ; À
+   CORRIGER ET À INTÉGRER AVEC TOUT LE RESTE. Reçu le 08.10.2026. Lu avec 448
+   (on signe dans l'app sur le Leistungsnachweis), 475 (le Bauüberwacher voit
+   le document en pleine taille au moment de signer) et 510 (la ligne du
+   Mitarbeiter signée dans l'app). Aujourd'hui le chemin du Bauüberwacher est
+   long : la Sakra ouvre le document, descend jusqu'à la zone « Nr. 12 ·
+   Unterschrift, Funktion, Bauüberwacher », touche « Faire signer le
+   surveillant de chantier », passe en mode client, le lecteur s'ouvre, puis
+   le pad, avec un nom à saisir. Attendu : depuis l'écran du Leistungsnachweis
+   de la Sakra, UN geste « Bauüberwacher unterschreiben lassen », visible dès le
+   haut de l'écran à côté de « In der App unterschreiben », qui ouvre
+   directement le document en pleine taille avec le pad de la zone du
+   Bauüberwacher déjà ouvert dessus (il voit la feuille, il signe au doigt),
+   le nom pré-rempli depuis l'Ansprechpartner de la Baustelle ou du Kunde et
+   modifiable d'un tap, un seul bouton « Fertig » ; la signature est
+   enregistrée et datée, le téléphone revient chez la Sakra avec « signé par
+   le Bauüberwacher » ; pas d'étape de mode client séparée visible, pas de
+   menu, pas de question intermédiaire ; au tableau de bord et en paysage
+   si le téléphone tourne. Même simplicité pour la Checkliste et la
+   Kontrolle. Exécution : agent Fable 5.1 ; part en chaîne 13 avec 511, 512
+   et le LAUF 3 phase 0.]
