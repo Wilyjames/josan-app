@@ -8836,3 +8836,22 @@ Sécurisée sans être pénible : sécurité forte, mais sans multiplier inutile
    remplacés par le film dans l'app.]
 
 [Clauses 489 et 490, exécution. CHAÎNE 8 BIS FAITE : 3ad335c2f en ligne sur les deux mondes le 08.10.2026 à 9 h 16, paquet index-Ciki54au.js, Version IDs staging e57fadf1-6d83-49b7-ac0b-22b7110a05b4 et production 63130d0e-f34c-4b1c-86ce-67fbd9078123, une seule commande deploy:beide, DEPLOY_EXIT=0, témoin .deploy-zeuge.json. Suite complète de 8 h 50 à 9 h 13, seule sur la machine : 2 061 fichiers verts, 29 534 cas verts, aucun rouge, aucune correction. Lint zéro sur les quatre fichiers changés depuis 8f6c693bd. Sondes à 9 h 21 : les deux mondes servent index-Ciki54au.js et sw.js le porte ; 41 marques sur 41 sur les deux mondes, 235 morceaux, 0 illisible ; le cockpit 489 se lit par --kurve-rund et --kurve-tiefe:220px dans le paquet servi ; le 490 se lit dans PlanungsPanel par la forme repliée par défaut, l'ancienne forme a disparu ; porte du staging dans un profil neuf à 375 et 1 280 px : 0 select, mot de passe présent, pas de débordement. flex-zeilen.json régénéré et commité (30daf6c54). Vérifié par la coordination à 9 h 24 : josan-cockpit.de et le staging servent index-Ciki54au.js. En ligne désormais, depuis la chaîne 6 de 3 h 58 : 7 bis (socle de la nuit), 8 (démo 484, portrait 474, D1, notifications 477, dossier), 8 bis (cockpit 489, Planungsassistent replié 490). Le film (491) ne va pas dans l'app. Reste la chaîne 9, la Seitenabdeckung.]
+
+« les schreenshot sont tres moches et pas professionelle..reprend les schreenshot..l application est tres moderne et tres beau...le film est moches  et il doit etre diviser meme en 6 parties et pas melanger...dabord start bref ca doit etre diviser par theme...s il fat 13 video fai les 13...s il faut moins ..fait moins...mais les schreenhshot et le darstellung sur le tel est tres tres moche....les captures doivent etre moderne...premium...faiat ca avec fabie 5.1 » (08.10.2026, Wilfrid, CEO, à 9 h 30, dans la fenêtre de coordination, après avoir regardé les parties 1 et 2 du film allemand)
+
+[→ (492) LE FILM DU MITARBEITER EST À REFAIRE : LES CAPTURES D'ÉCRAN SONT
+   LAIDES ET NON PROFESSIONNELLES, ELLES SE REPRENNENT ; L'APPLICATION EST
+   MODERNE ET BELLE, LES CAPTURES DOIVENT L'ÊTRE AUSSI, MODERNES ET PREMIUM ;
+   LE FILM SE DIVISE PAR THÈME, UNE VIDÉO PAR THÈME, SANS MÉLANGE (D'ABORD
+   « START », BREF), SIX, TREIZE OU MOINS SELON LES THÈMES ; LE TRAVAIL SE
+   FAIT AVEC FABLE 5.1. Reçu le 08.10.2026. Lu avec 491 : les vidéos restent
+   hors de l'app et sont remises à Wilfrid en téléchargement. Ce qui est
+   refusé : les parties 1 et 2 allemandes livrées à 8 h 34 et 8 h 47 (deux
+   parties qui mélangent plusieurs thèmes, captures du téléphone ternes).
+   Ce qui est attendu : des captures prises sur l'app telle qu'elle est en
+   ligne (paquet index-Ciki54au.js, cockpit 489, portrait 474, démo 484),
+   en vrai cadre de téléphone, nettes, au thème et à la lumière de l'app,
+   sans élément de test visible ; un découpage par thème (Start, Plan,
+   Schicht, Zeiterfassung, Dokumente, Anträge, Chat, etc.), chaque vidéo
+   courte et close sur son thème ; la première, « Start », brève. Les rendus
+   en cours (DE Teil 3, TR) s'arrêtent : ils reproduiraient le défaut.]
