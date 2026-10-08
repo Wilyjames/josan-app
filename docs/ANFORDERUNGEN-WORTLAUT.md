@@ -9448,3 +9448,24 @@ Sécurisée sans être pénible : sécurité forte, mais sans multiplier inutile
    K-523, sur ce qui existe (verbrauchSchaetzung.js, VerbrauchWoche,
    VerbrauchMeineWoche, fuelPrognose), jamais une seconde règle ; puis
    chaîne.]
+
+« doit egalement se faire dans l app et il doit avoir egalement un  le materiel postfach...il doit egalement avoir un lohnpostfach , un unterkunftpoßfach , bref chaque profil doit avoir un postfach .. donne moi le concept pousser d un postfach pour chaque profil..qui  sont les extensions du datacenter pour chaque profil..donne moi le concept » (09.10.2026, Wilfrid, CEO, à 1 h 16, dans la fenêtre de coordination, à la suite de 524)
+
+[→ (525) LE MATÉRIEL LOUÉ SE FAIT DANS L'APP ; CHAQUE PROFIL A SON POSTFACH
+   (MATERIAL-POSTFACH, LOHN-POSTFACH, UNTERKUNFT-POSTFACH, KRAFTSTOFF-POSTFACH
+   ET LES AUTRES), ET CES POSTFÄCHER SONT LES EXTENSIONS DU DATENCENTER POUR
+   CHAQUE PROFIL ; D'ABORD LE CONCEPT, POUSSÉ. Reçu le 09.10.2026, précise
+   523 ③ et 524, et s'appuie sur 266 (LN-Postfach) et 267 (Datencenter).
+   ① 524 est une fonction de l'app, pas un document à part. ② Un Postfach par
+   profil : la boîte où arrivent, pour ce profil, les choses à traiter, les
+   pièces reçues, les alertes et les périodes figées de son domaine ; il
+   renvoie aux écrans, il ne les copie pas ; il lit les sources du
+   Datencenter (documents, Zeiger, couverture, décisions) et les files du
+   domaine ; chaque entrée porte son geste, son état et sa provenance ; une
+   source muette se dit, jamais un zéro. ③ Les Postfächer sont les
+   extensions du Datencenter par profil : une seule coque de Postfach,
+   déclinée par domaine, avec les mêmes trois lectures (à traiter, par
+   période, couverture) que le LN-Postfach (266 concept §3). Exécution : le
+   concept docs/KONZEPT-POSTFACH-PRO-PROFIL-2026-10-09.md, court et poussé,
+   avec ses questions en QCM, écrit par la coordination ; les lots K-523 ③
+   et M-524 bâtissent leur boîte sur cette coque ; puis lot par lot.]
