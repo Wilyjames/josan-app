@@ -222,7 +222,9 @@ describe("n303 SOURCE — les contrôles armés lisent enfin le drapeau", () => 
     expect(APP).toMatch(/const upFoto=async\(e\)=>\{const f=e\.target\.files\?\.\[0\];if\(!f\)return;\s*\n\s*if\(nurLesen\)\{e\.target\.value="";return sperrHinweis\(\);\}/);
     expect(APP).toMatch(/className=\{"verf-day"[^\n]*\} \{\.\.\.gesperrt\} onClick=\{\(\)=>cycVerf\(iso\)\}/);
     // les DEUX contrôles de langue (en-tête + section) — le recensement en comptait deux
-    expect(APP).toMatch(/<JosanWahl className="lang-sel ma-lang" disabled=\{nurLesen\}/);
+    // 08.10.2026 · Wortlaut 459 : la liste native est devenue la liste maison
+    // (JosanWahl) ; le verrou reste le meme, seule la balise change de nom.
+    expect(APP).toMatch(/<(?:select|JosanWahl) className="lang-sel ma-lang" disabled=\{nurLesen\}/);
     // ce qui RESTE : ses bulletins se téléchargent toujours
     expect(APP).toMatch(/<button className="linkbtn" onClick=\{\(\)=>down\(l\)\}>\{tt\("Herunterladen"\)\}<\/button>/);
   });
