@@ -339,11 +339,19 @@ describe("n°301 · KETTE — la feuille et les écrans, aux deux bouts", () => 
     //  le n°301. Verifies ici comme les deux premiers : un seul appel, la cible
     //  est le corps, la raison est ecrite.
     // ============================================================
+    // ============================================================
+    //  08.10.2026 · LE CINQUIÈME PORTAIL, ET SA RAISON ÉCRITE (Wortlaut 475).
+    //  Le lecteur plein écran du document avant la signature
+    //  (`components/DokumentLeser.jsx`) se pose PAR DESSUS le mode client et
+    //  par dessus les panneaux de la Disposition : il doit couvrir tout
+    //  l'écran, barres comprises. Il vise donc `document.body` et cite le
+    //  n°301, vérifié ici comme les deux du Tutorial.
+    // ============================================================
     expect(portails.sort(), "un portail de plus se justifie par écrit, ici")
-      .toEqual(["components/DateiVorschau.jsx", "components/KundenModus.jsx",
+      .toEqual(["components/DateiVorschau.jsx", "components/DokumentLeser.jsx", "components/KundenModus.jsx",
         "modules/tutorial/TutorialSpieler.jsx", "modules/tutorial/TutorialStart.jsx"]);
-    for (const nom of ["TutorialSpieler.jsx", "TutorialStart.jsx"]) {
-      const q = readFileSync(join(RACINE, "modules", "tutorial", nom), "utf8");
+    for (const [ordner, nom] of [["modules/tutorial", "TutorialSpieler.jsx"], ["modules/tutorial", "TutorialStart.jsx"], ["components", "DokumentLeser.jsx"]]) {
+      const q = readFileSync(join(RACINE, ...ordner.split("/"), nom), "utf8");
       expect((q.match(/createPortal\(/g) || []).length, nom + " : un seul appel").toBe(1);
       expect(q, nom + " : le portail vise l écran, pas un conteneur quelconque").toMatch(/createPortal\([\s\S]*?,\s*document\.body\s*\)/);
       expect(q, nom + " : et il dit pourquoi").toMatch(/n°301/);

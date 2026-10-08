@@ -170,6 +170,9 @@ export const schichtBestaetigen = befehlDefinieren("schichtBestaetigen", {
       snap: schnappschuss(einsatz, week.monday),
       alleSchichten: alleSchichtenVon(week, einsatz.name),
       zuweisungId: einsatz.zuweisungId || null,
+      // 477 : l'identifiant EFFECTIF de la personne (clause 436), pour que la
+      // cloche « bitte bestätigen » de CETTE Schicht tombe avec la réponse.
+      maId: einsatz.maId || null,
       baustelle: einsatz.baustelle,
       ziel: { weekTag: week.tag, bi: einsatz.block, tag: einsatz.tag },
     }),

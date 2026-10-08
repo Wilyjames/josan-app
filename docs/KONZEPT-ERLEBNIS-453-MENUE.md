@@ -52,6 +52,25 @@ La largeur de la colonne au cran 100 % est un choix de dessin qui appartient à 
 
 La forme visible de la consécration de la clause 445 ne relève pas de cette section et n'est pas proposée ici.
 
+## 3 bis. L'inventaire exact des couches, compté le 08.10
+
+Le premier constat de cette section disait « 222 règles » et il était grossier : il comptait toute ligne où le mot apparaissait. Le compte juste, obtenu en lisant la feuille règle par règle et en distinguant ce qui vit dans une requête média ou sous un thème, est le suivant.
+
+Cent vingt-cinq sélecteurs du menu, cent quatre-vingt-treize règles. Trente-sept sélecteurs sont écrits plus d'une fois. Sur ces écritures multiples, cinquante sont des VARIANTES légitimes, sous une requête média ou sous le thème sombre, et elles restent. Il reste donc **vingt-sept écritures en trop**, posées hors de toute requête, qui se recouvrent l'une l'autre.
+
+Les plus lourdes, avec leurs lignes, parce qu'une couche ne se corrige pas sans savoir où elle est :
+
+1. `.side-nav button.on`, cinq écritures hors requête (270, 1087, 1177, 3171, 6096).
+2. `.side-brand`, quatre (227, 903, 3149, 3160).
+3. `.side-nav button`, quatre (266, 886, 1175, 3170).
+4. `.side-foot`, trois (281, 1067, 18654).
+5. `.side-nav button.on:before`, trois (272, 1178, 3172).
+6. `.side-grp`, trois (904, 1606, 12163).
+
+Le reste sont des paires : `.side-nav`, `.side-nav .badge`, `.side-nav button:not(.side-grp-h)`, `.side-nav button:hover`, `.side-out`, `.side-out:hover`, `.side-brand .logo-chip`, `.side-grp-pin`, `.side-ordnung`, `.side-nav>.tut-tor`, `.side-foot .fs-wert`.
+
+Ce compte est la mesure de départ du lot, et il ne peut que descendre. Un banc le gardera quand il sera à zéro : une écriture neuve hors requête sur un sélecteur déjà défini est une couche de plus, et c'est exactement par là que le menu s'est resserré.
+
 ## 4. Le lot de code qui suit cette section
 
 Dans l'ordre, chacun mesuré avant d'être posé : ramener les couches à une seule et passer les onze couleurs en jetons, sans changer une valeur rendue, ce qui se prouve par une mesure identique avant et après ; puis corriger les espacements au titre du 2.7 et la respiration des entrées ; puis trancher la largeur du cran 100 % avec Wilfrid sur un avant et un après ; puis les points 2.9 à 2.11, qui sont la finition proprement dite.

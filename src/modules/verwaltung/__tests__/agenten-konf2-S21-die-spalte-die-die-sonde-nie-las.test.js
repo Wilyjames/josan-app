@@ -178,7 +178,8 @@ describe("S21/KONF2 ① — les faits de l'ecran, lus dans App.jsx (le faux-ecra
   });
 
   it("la cellule Sprache porte son data-lbl et le selecteur des six langues", () => {
-    expect(APP).toMatch(/<td data-lbl=\{tt\("Sprache \/ Language"\)\}><select/);
+    // 08.10.2026 · Wortlaut 459 : la liste native est devenue <JosanWahl>, meme verrou.
+    expect(APP).toMatch(/<td data-lbl=\{tt\("Sprache \/ Language"\)\}><(?:select|JosanWahl)/);
     expect(APP).toMatch(/\{LANGS\.map\(\(\[k\]\)=><option key=\{k\} value=\{k\}>\{k\.toUpperCase\(\)\}<\/option>\)\}/);
     const i18n = readFileSync(new URL("../../../i18n.js", import.meta.url), "utf8");
     const ligne = i18n.split("\n").find((l) => l.includes("const LANGS="));

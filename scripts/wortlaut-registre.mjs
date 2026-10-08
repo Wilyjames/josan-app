@@ -48,6 +48,18 @@ export function eintragMarken(text) {
   return aus;
 }
 
+/** 08.10.2026 (chaine 7b, n298 ⑭) : les entrees AVEC leur suffixe
+ *  (« 189 bis », « 207 ter ») et leur titre, jusqu'a « Reçu le » ou a la
+ *  fin du crochet. L'outil du lauf 3 (scripts/v10/kampagne/app-struktur.mjs)
+ *  avait recopie ce motif chez lui ; il l'importe d'ici, le motif reste ici. */
+export function eintragTitel(text) {
+  const aus = [];
+  const t = String(text ?? "").replace(/\r\n/g, "\n");
+  for (const m of t.matchAll(/\[→ \((\d+)( bis| ter)?\)\s+([\s\S]*?)(?=Reçu le|\]\n)/g))
+    aus.push({ nummer: +m[1], zusatz: m[2] || "", titel: m[3] });
+  return aus;
+}
+
 /** La tranche VERBATIM d'une entree : de sa marque a la marque suivante
  *  (ou 6000 caracteres pour la derniere). Les numeros dupliques d'avant
  *  la numerotation continue rendent la PREMIERE occurrence — l'appelant

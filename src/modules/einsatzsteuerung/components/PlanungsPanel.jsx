@@ -73,6 +73,12 @@ export default function PlanungsPanel({
   // Wortlaut 455, lot F : ce que l'onglet Einstellungen lit et les portes
   // qu'il peut ouvrir. `null` : l'onglet dit ce qu'il ne lit pas.
   einstellungen = null,
+  // Wortlaut 474 : au téléphone en portrait (l'hôte le dit), le panneau est
+  // une ligne de la rangée des dépliants qui ouvre son tiroir ; « Woche
+  // vorschlagen » vit alors dans le tiroir. L'hôte lui passe aussi `falteK`,
+  // sa place dans la rangée (lib/planung/dispoReihenfolge.js) : seul
+  // <DispoFalten> la lit, sur l'élément ; le panneau n'en fait rien.
+  telefon = false,
 }) {
   const [reiter, setReiter] = useState("zutun");
   const [entwurf, setEntwurf] = useState(null);       // { tag, r } : le brouillon et la semaine qui l'a vu naître
@@ -212,22 +218,39 @@ export default function PlanungsPanel({
   const adressen = useMemo(() => fehlendeAdressen({ week, stammdaten }), [week, stammdaten]);
   const zahlAdressen = adressen.gemessen ? adressen.zahl.baustellen + (adressen.zahl.personen || 0) : null;
 
+  // Le geste principal : un seul exemplaire par rendu (son ancre reste unique),
+  // dans l'en-tête au bureau, en tête du tiroir au téléphone (Wortlaut 474).
+  const vorschlagKnopf = (
+    <button type="button" className="pa2-btn pa2-btn-stark" data-anker="planung.woche-vorschlagen"
+      disabled={!week || typeof ctxFuer !== "function"}
+      title={!week || typeof ctxFuer !== "function" ? tt("Der Plan ist noch nicht gelesen.") : tt("Für jeden offenen Posten eine Person vorschlagen — nichts wird ohne dein Ja eingetragen.")}
+      onClick={() => vorschlagen({ art: "woche" })}>{tt("Woche vorschlagen")}</button>
+  );
+
   return (
-    <section className="pa2" data-anker="planung.panel" aria-label={tt("Planungsassistent")}>
+    <section className={"pa2" + (telefon ? " pa2-zeile" : "")} data-anker="planung.panel" aria-label={tt("Planungsassistent")}>
+      {telefon ? (
+        /* Wortlaut 474 : au téléphone, une ligne de la rangée (titre en petite
+           capitale, compte à droite, chevron) ; elle ouvre le tiroir. */
+        <header className="pa2-kopf">
+          <button type="button" className="pa2-btn pa2-griff dispo-falte-kopf" data-anker="planung.tiroir-oeffnen"
+            aria-expanded={tiroir} onClick={() => setTiroir(true)}>
+            <span className="dispo-falte-titel">{tt("Planungsassistent")}</span>
+            {zahlZuTun ? <span className="pa2-zahl dispo-falte-zahl">{zahlZuTun}</span> : null}
+            <span className="dispo-falte-pfeil" aria-hidden="true">›</span>
+          </button>
+        </header>
+      ) : (
       <header className="pa2-kopf">
         <h3 className="pa2-titel">{tt("Planungsassistent")}</h3>
-        {!nurLesen ? (
-          <button type="button" className="pa2-btn pa2-btn-stark" data-anker="planung.woche-vorschlagen"
-            disabled={!week || typeof ctxFuer !== "function"}
-            title={!week || typeof ctxFuer !== "function" ? tt("Der Plan ist noch nicht gelesen.") : tt("Für jeden offenen Posten eine Person vorschlagen — nichts wird ohne dein Ja eingetragen.")}
-            onClick={() => vorschlagen({ art: "woche" })}>{tt("Woche vorschlagen")}</button>
-        ) : null}
+        {!nurLesen ? vorschlagKnopf : null}
         {/* La poignée du tiroir : visible au téléphone seulement (la feuille). */}
         <button type="button" className="pa2-btn pa2-griff" data-anker="planung.tiroir-oeffnen"
           aria-expanded={tiroir} onClick={() => setTiroir(true)}>
           {tt("Öffnen")}{zahlZuTun ? <span className="pa2-zahl">{zahlZuTun}</span> : null}
         </button>
       </header>
+      )}
 
       {tiroir ? <div className="pa2-schleier" data-anker="planung.tiroir-schleier" onClick={() => setTiroir(false)} /> : null}
       <div className={"pa2-koerper" + (tiroir ? " pa2-auf" : "")} data-anker="planung.tiroir"
@@ -237,6 +260,7 @@ export default function PlanungsPanel({
           <button type="button" className="pa2-btn" data-anker="planung.tiroir-schliessen"
             onClick={() => setTiroir(false)}>{tt("Schließen")}</button>
         </div>
+        {telefon && !nurLesen ? <div className="pa2-akt pa2-tiroir-geste">{vorschlagKnopf}</div> : null}
 
       {/* Lot H — la phrase. Elle ne pose rien : elle se LIT, le brouillon se
           montre, et « Kasten anlegen » passe par la porte de l'hôte. */}
@@ -293,11 +317,15 @@ export default function PlanungsPanel({
             : !liste.punkte.length ? <p className="pa2-stumm">{tt("Für diese Woche ist nichts offen.")}</p>
               : (() => {
                 const g = zuTunGruppieren(liste.punkte, { offenArt: ZU_TUN.OFFEN, filter: zuTunFilter });
-                // Repliés par défaut au-delà du premier jour quand la liste est
-                // longue : l'en-tête du jour porte ses comptes, rien n'est caché
-                // sans être compté.
-                const lang = liste.punkte.length > 8;
-                const istZu = (t, i) => (zuTunZu[t.d] !== undefined ? zuTunZu[t.d] : (lang && i > 0));
+                // Wortlaut 490 (08.10.2026) : « par defaut tous les menus du
+                // Planungsassistent doivent etre verborgen, avec la fleche » et
+                // « au niveau de Ersatz-Vorschlag, ca doit etre verborgen ».
+                // TOUS les jours sont replies par defaut, le premier compris, et
+                // le bouton « Ersatz vorschlagen » qui vit dans leurs lignes avec
+                // eux. L'en-tete du jour porte ses comptes (conflits, postes
+                // ouverts) : rien n'est cache sans etre compte. Un jour que la
+                // personne a ouvert reste ouvert tant que la semaine ne change pas.
+                const istZu = (t) => (zuTunZu[t.d] !== undefined ? zuTunZu[t.d] : true);
                 const einzelZeile = (p, key) => (
 <div key={key} className="pa2-zeile" data-anker={"planung.zutun-" + p.art}>
                   <span className="pa2-tag">{tagText(p.datum, sprache)}</span>
@@ -357,8 +385,8 @@ export default function PlanungsPanel({
                         onClick={() => setZuTunFilter(id)}>{tt(label)} <span className="pa2-zahl">{zahl}</span></button>
                     ))}
                   </div>
-                  {g.tage.map((t, i) => {
-                    const zu = istZu(t, i);
+                  {g.tage.map((t) => {
+                    const zu = istZu(t);
                     return (
                       <section key={t.d} className="pa2-tag-gruppe" data-anker="planung.zutun-tag">
                         <button type="button" className="pa2-tag-kopf" aria-expanded={!zu}

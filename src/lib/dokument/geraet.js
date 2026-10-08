@@ -157,6 +157,72 @@ export async function pdfAnsehen(datei, { breite = 1200 } = {}) {
 }
 
 // ------------------------------------------------------------
+//  08.10.2026 · Wortlaut 475 — LA FEUILLE SE REPEINT À L'ÉCHELLE DU LECTEUR.
+//  « Au moment de la signature le sakra comme le bauüberwacher doivent
+//  pouvoir voir le leistungsnachweis dans toute sa taille » (Wilfrid).
+//
+//  `pdfAnsehen` peint chaque page UNE fois, à 1 200 pixels : assez pour une
+//  vignette, flou dès qu'on agrandit une ligne au doigt. Le lecteur plein
+//  écran (`components/DokumentLeser.jsx`) garde donc la pièce OUVERTE tant
+//  qu'il est ouvert, et repeint la page à la largeur exacte où elle se
+//  montre : la ligne reste nette à tout agrandissement, ce n'est jamais une
+//  image étirée. La pièce est la MÊME (`datei`), rien ne se refabrique.
+//
+//  LE PLAFOND. Un canvas trop grand ne se peint pas sur un téléphone (Safari
+//  refuse au delà d'environ 16 millions de pixels) : la largeur est bornée à
+//  4 096 pixels et la surface à 16 millions. Au delà, la page reste peinte à
+//  ce plafond, et l'écran l'agrandit : c'est le seul cas où l'image s'étire.
+// ------------------------------------------------------------
+export const LESER_MAX_BREITE = 4096;
+export const LESER_MAX_FLAECHE = 16000000;
+
+/** La largeur peinte, en pixels, pour une page de `pdfBreite` sur `pdfHoehe`
+ *  points demandée à `wunsch` pixels : bornée par les deux plafonds. Pure. */
+export function leserMalBreite(wunsch, pdfBreite, pdfHoehe) {
+  const B = Number(pdfBreite), H = Number(pdfHoehe), w = Number(wunsch);
+  if (!(B > 0) || !(H > 0) || !(w > 0)) return 0;
+  const nachFlaeche = Math.sqrt(LESER_MAX_FLAECHE * (B / H));
+  return Math.max(1, Math.round(Math.min(w, LESER_MAX_BREITE, nachFlaeche)));
+}
+
+/** La pièce ouverte pour le lecteur. Rend
+ *    { anzahl, malen(nr, pxBreite) → Promise<canvas | null>, schliessen() }
+ *  `malen` annule la peinture précédente encore en vol : seule la dernière
+ *  échelle demandée arrive à l'écran. */
+export async function pdfLeserOeffnen(datei) {
+  const octets = pdfOctets(datei);
+  const pdfjs = await pdfjsLaden();
+  const aufgabe = pdfjs.getDocument({ data: octets });
+  const doc = await aufgabe.promise;
+  let laufend = null;
+  let zu = false;
+  return {
+    anzahl: doc.numPages,
+    async malen(nr, pxBreite) {
+      if (zu) return null;
+      if (laufend && typeof laufend.cancel === "function") { try { laufend.cancel(); } catch { /* déjà fini */ } }
+      const page = await doc.getPage(nr);
+      const eins = page.getViewport({ scale: 1 });
+      const breite = leserMalBreite(pxBreite, eins.width, eins.height);
+      if (!breite || zu) return null;
+      const vp = page.getViewport({ scale: breite / eins.width });
+      const canvas = document.createElement("canvas");
+      canvas.width = Math.round(vp.width);
+      canvas.height = Math.round(vp.height);
+      const task = page.render({ canvasContext: canvas.getContext("2d"), viewport: vp, canvas, intent: "print" });
+      laufend = task;
+      try { await task.promise; } catch { return null; } finally { if (laufend === task) laufend = null; }
+      return zu ? null : canvas;
+    },
+    async schliessen() {
+      zu = true;
+      if (laufend && typeof laufend.cancel === "function") { try { laufend.cancel(); } catch { /* déjà fini */ } }
+      if (aufgabe && typeof aufgabe.destroy === "function") await aufgabe.destroy();
+    },
+  };
+}
+
+// ------------------------------------------------------------
 //  01.10.2026 · K1 — LE NACHWEIS-PAKET QUITTE L'APPAREIL (concept DB R16).
 //
 //  Le manifeste est du TEXTE, pas un PDF : il descend par un Blob construit

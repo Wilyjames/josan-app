@@ -1,3 +1,6 @@
+// Wortlaut 459 : « Partt dans l app ou c est comme ca doit etre rapidement
+// corriger » (Wilfrid, CEO). Les listes de choix natives ne paraissent plus
+// dans l'app ; ce module en est la loi écrite.
 // ============================================================
 //  CLAUSE 459 — UNE LISTE DE CHOIX DE LA MAISON, À LA PLACE DE CELLE DU
 //  SYSTÈME.
@@ -131,7 +134,10 @@ export default function JosanWahl({
         disabled={disabled} title={disabled ? tt("Gesperrt") : undefined} {...reste}
         aria-haspopup="listbox" aria-expanded={offen}
         onClick={basculer} onKeyDown={taste}>
-        <span className={"jw-wert" + (gewaehlt ? "" : " jw-leer")}>{text}</span>
+        {/* Wortlaut 474 : au téléphone, un libellé long s'ellipse ; le title le
+            dit en entier (une liste ne coupe jamais sans le dire). */}
+        <span className={"jw-wert" + (gewaehlt ? "" : " jw-leer")}
+          title={typeof text === "string" && text ? text : undefined}>{text}</span>
         <span className="jw-pfeil" aria-hidden="true">▾</span>
       </button>
       {offen ? (

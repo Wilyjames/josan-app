@@ -28,6 +28,8 @@ import DateiVorschau from "../../../components/DateiVorschau.jsx";
 const PERIODEN = [["tag", "Heute"], ["woche", "Woche"], ["monat", "Monat"], ["alle", "Alle"]];
 // À partir d'ici, une liste ne se lit plus ligne à ligne : on regroupe.
 const GRUPPE_AB = 6;
+// 477 (clause 442) : la section « Infos » se lit par pages de vingt.
+const INFOS_SEITE = 20;
 
 /** Une notification vue comme un « fait » du §11 — on ne devine rien qui
  *  n'y soit pas : sans montant, il n'y a pas de montant. */
@@ -46,7 +48,7 @@ const alsMeldung = (n) => ({
   ziel: n.ziel,
 });
 // Petit glyphe par nature d'action (nav volontairement sobre : le libellé porte le sens).
-const AKT_ICON = { bestaetigen: "✓ ", ablehnen: "✕ ", snooze: "⏰ ", nav: "" };
+const AKT_ICON = { bestaetigen: "✓ ", ablehnen: "✕ ", snooze: "⏰ ", nav: "", antworten: "✎ " };
 
 // ============================================================
 //  04.09.2026 — R7 · LE CHEMIN DE RETOUR DE LA CLOCHE, SUR LA CLOCHE.
@@ -313,6 +315,7 @@ export default function NotificationCenter({ list, laedt, onOeffnen, onAktion, o
   onAufgeraeumt, onKorrigieren, onLesemarkierungZurueck, toast }) {
   const [periode, setPeriode] = useState("woche");
   const [raeumt, setRaeumt] = useState(false);
+  const [infosZahl, setInfosZahl] = useState(INFOS_SEITE);
   const now = new Date();
   // Q32 — « le badge compte ce que son propre panneau cache » (02.09.2026,
   // agents ; Wilfrid tranche : bug franc, on répare). La fenêtre de période
@@ -478,11 +481,23 @@ export default function NotificationCenter({ list, laedt, onOeffnen, onAktion, o
             <Eintrag key={n.id} n={n} now={now} onOeffnen={onOeffnen} onAktion={onAktion}
               onKorrigieren={onKorrigieren} />
           ))}
-        {infos.length > 0 && <div className="nc-sec">{tt("Infos")}</div>}
-        {infos.map((n) => (
+        {infos.length > 0 && <div className="nc-sec">{tt("Infos")}<i>{infos.length}</i></div>}
+        {/* 08.10.2026 · Wortlaut 477 (clause 442, listes bornées) — la section
+            « Infos » rendait TOUT l'historique sous « Alle » : des centaines de
+            lignes montées d'un coup dans un panneau qui n'en montre que huit.
+            Elle s'ouvre sur les plus récentes, et la suite vient par pages.
+            « Zu erledigen » n'est jamais tronqué : ce qui reste à faire se voit
+            en entier (et se regroupe au-delà de six). */}
+        {infos.slice(0, infosZahl).map((n) => (
           <Eintrag key={n.id} n={n} now={now} onOeffnen={onOeffnen} onAktion={onAktion}
             onKorrigieren={onKorrigieren} />
         ))}
+        {infos.length > infosZahl && (
+          <button className="nc-modus nc-mehr" data-anker="glocke.infos-mehr"
+            onClick={() => setInfosZahl((z) => z + INFOS_SEITE)}>
+            {tt("Weitere Infos zeigen")} ({infos.length - infosZahl})
+          </button>
+        )}
       </div>
     </div>
   );

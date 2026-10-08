@@ -100,6 +100,8 @@ import LnwBearbeiten from "../../ln/components/LnwBearbeiten.jsx";
 // 06.10.2026 — la signature se pose SUR la feuille de l'original : le composant
 // commun (il porte lui-même `SignaturPad`) et la table des cases, sans dépendance.
 import VorlageUnterschrift from "../../../components/VorlageUnterschrift.jsx";
+// 08.10.2026 · Wortlaut 475 : la feuille en entier, en grand, avant de signer.
+import DokumentLeser from "../../../components/DokumentLeser.jsx";
 import { unterschriftFeld, feldSeitenIndex } from "../../../lib/dokument/original/unterschriftFelder.js";
 // L5 · 01.10.2026 — le libellé du geste du mode client, écrit une fois.
 import { KUNDENMODUS_GESTE } from "../../../lib/dokument/kundenmodus.js";
@@ -234,6 +236,17 @@ export default function DokumentAnsicht({
   // Wortlaut 260 — la zone en cours de signature : { zone, bild, kundenName }.
   // Rien ne part tant que « Unterschrift speichern » n'est pas pressé.
   const [zeichnen, setZeichnen] = useState(null);
+  // 08.10.2026 · Wortlaut 475 — le lecteur plein écran : `null` fermé, sinon
+  // { zone } (la zone qu'il dessine et dont il ouvre le pad, ou `null`).
+  const [leser, setLeser] = useState(null);
+  const zumPad = useRef(false);
+  const padRef = useRef(null);
+  useEffect(() => {
+    if (!zumPad.current || leser) return;
+    zumPad.current = false;
+    const el = padRef.current;
+    if (el && typeof el.scrollIntoView === "function") el.scrollIntoView({ block: "center" });
+  }, [leser, zeichnen]);
   // Wortlaut 263 ② — le mode « Bearbeiten » est FERMÉ par défaut : on ouvre un
   // document pour le lire, et on demande à le corriger.
   const [bearbeiten, setBearbeiten] = useState(false);
@@ -293,6 +306,24 @@ export default function DokumentAnsicht({
   // afficher un dossier clos quand la ligne d'un salarié manque sur le papier.
   const pflichtenPapier = papierPflichten(G, d);
   const stand = unterschriftenStand(d, zonenVon(G), { papier: pflichtenPapier });
+  // Ce qu'une zone permet ICI, jugé une fois : la liste des zones le montre,
+  // et le lecteur (Wortlaut 475) sait laquelle il peut ouvrir au pad.
+  const zoneLage = (z) => {
+    const kunde = !!(z.recht && z.recht.art === RECHT_ART.KUNDE);
+    // Le nom du client se tape DANS le pad : son absence n'empêche pas
+    // d'ouvrir le pad, elle empêche d'enregistrer (bouton, puis porte).
+    const pruef = !z.unterschrift && !z.papier && typeof unterschriftPruefen === "function"
+      ? unterschriftPruefen(z, { kundenName: "" }) : null;
+    const nein = pruef && pruef.code === "kunde_ohne_name" ? null : pruef;
+    // L5 — la zone du client part au mode protégé quand l'hôte l'a câblé.
+    const modus = kunde && typeof onKundenModus === "function";
+    const kann = !z.unterschrift && !z.papier && !nein && !modus && typeof onUnterschreiben === "function";
+    const kannModus = !z.unterschrift && !z.papier && !nein && modus;
+    return { kunde, nein, modus, kann, kannModus };
+  };
+  const signierbar = stand.zonen.filter((z) => zoneLage(z).kann);
+  const seitenDa = !!(ansicht && Array.isArray(ansicht.seiten) && ansicht.seiten.length);
+  const leserZone = leser && leser.zone ? stand.zonen.find((z) => z.id === leser.zone) || null : null;
   // ------------------------------------------------------------
   //  01.10.2026 · palier 2 — TOUT CE QUI SUIT EST LU, PAS CALCULÉ ICI.
   // ------------------------------------------------------------
@@ -966,6 +997,12 @@ export default function DokumentAnsicht({
             {typeof ansicht.herunterladen === "function" &&
               <button className="btn-prim" disabled={laeuft} onClick={ansichtHerunterladen}
                 data-anker="dokument.pdf-ansicht.herunterladen">📥 {tt("Diese Datei herunterladen")}</button>}
+            {/* Wortlaut 475 — la feuille en pleine taille, pinçable, nette. */}
+            {Array.isArray(ansicht.seiten) && ansicht.seiten.length > 0 &&
+              <button className="btn-prim" disabled={laeuft}
+                title={tt("Das Dokument in voller Größe lesen.")}
+                onClick={() => setLeser({ zone: signierbar.length === 1 ? signierbar[0].id : null })}
+                data-anker="dokument.pdf-ansicht.lesen">{tt("In voller Größe lesen")}</button>}
             <button className="btn-ghost" disabled={laeuft} onClick={() => setAnsicht(null)}
               data-anker="dokument.pdf-ansicht.schliessen">{tt("Ansicht schließen")}</button>
           </div>
@@ -1208,16 +1245,7 @@ export default function DokumentAnsicht({
           <h4>{tt("Unterschriften")}{` · ${stand.unterschrieben} / ${stand.imApp}`}</h4>
           <ul className="dka-liste">
             {stand.zonen.map((z) => {
-              const kunde = !!(z.recht && z.recht.art === RECHT_ART.KUNDE);
-              // Le nom du client se tape DANS le pad : son absence n'empêche pas
-              // d'ouvrir le pad, elle empêche d'enregistrer (bouton, puis porte).
-              const pruef = !z.unterschrift && !z.papier && typeof unterschriftPruefen === "function"
-                ? unterschriftPruefen(z, { kundenName: "" }) : null;
-              const nein = pruef && pruef.code === "kunde_ohne_name" ? null : pruef;
-              // L5 — la zone du client part au mode protégé quand l'hôte l'a câblé.
-              const modus = kunde && typeof onKundenModus === "function";
-              const kann = !z.unterschrift && !z.papier && !nein && !modus && typeof onUnterschreiben === "function";
-              const kannModus = !z.unterschrift && !z.papier && !nein && modus;
+              const { kunde, nein, kann, kannModus } = zoneLage(z);
               const hier = zeichnen && zeichnen.zone === z.id;
               return (
                 <li key={z.id} className="dka-zone" data-anker="dokument.unterschrift-zone" data-zone={z.id}>
@@ -1240,12 +1268,24 @@ export default function DokumentAnsicht({
                       title={tt("Das Gerät an den Bauüberwacher geben: er sieht nur dieses Dokument und seine Zone.")}
                       onClick={() => mitLauf(async () => { melde(await onKundenModus(z)); })}>
                       ✍ {tt(KUNDENMODUS_GESTE)}</button>}
+                  {/* Wortlaut 475 : lire la feuille entière en grand, puis signer
+                      depuis le lecteur. Sans feuille chargée, le pad seul, comme avant. */}
+                  {kann && !hier && seitenDa &&
+                    <button className="btn-prim" disabled={laeuft} data-anker="dokument.unterschrift-lesen"
+                      title={tt("Das Dokument in voller Größe lesen und danach unterschreiben.")}
+                      onClick={() => { setRefusText(""); setLeser({ zone: z.id }); }}>
+                      {tt("Ganz lesen und unterschreiben")}</button>}
                   {kann && !hier &&
                     <button className="btn-ghost" disabled={laeuft} data-anker="dokument.unterschrift-oeffnen"
                       onClick={() => { setRefusText(""); setZeichnen({ zone: z.id, bild: null, kundenName: "" }); }}>
                       ✍ {kunde ? tt("Kunde unterschreibt auf diesem Gerät") : tt("In der App unterschreiben")}</button>}
                   {kann && hier &&
-                    <div className="dka-pad" data-anker="dokument.unterschrift-pad">
+                    <div className="dka-pad" data-anker="dokument.unterschrift-pad" ref={padRef}>
+                      {seitenDa &&
+                        <button type="button" className="btn-ghost dka-lesen" disabled={laeuft}
+                          data-anker="dokument.unterschrift-lesen-im-pad"
+                          title={tt("Das Dokument in voller Größe lesen.")}
+                          onClick={() => setLeser({ zone: z.id })}>{tt("Vor dem Unterschreiben ganz lesen")}</button>}
                       {kunde &&
                         <label className="dka-pad-name">
                           <span>{tt("Name des Unterzeichners beim Kunden")}</span>
@@ -1296,6 +1336,21 @@ export default function DokumentAnsicht({
           </ul>
           <p className="dka-leer">{tt("Auch auf dem Papier: das PDF drucken, von Hand unterschreiben und unten als unterschriebene Rückgabe hinterlegen.")}</p>
         </section>}
+
+      {/* ---- Wortlaut 475 : LE LECTEUR PLEIN ÉCRAN, le même que le mode
+              client. Il dessine la zone choisie et ouvre son pad ; au bureau,
+              un grand dialogue. ---- */}
+      {leser && seitenDa &&
+        <DokumentLeser seiten={ansicht.seiten} datei={ansicht.datei || null}
+          titel={original ? "Formular im Original" : "PDF-Ansicht"}
+          feld={leserZone ? unterschriftFeld(d.vorlage, leserZone.id) : null}
+          zoneLabel={leserZone ? leserZone.label : ""}
+          onSchliessen={() => setLeser(null)}
+          onUnterschreiben={leserZone && zoneLage(leserZone).kann ? () => {
+            setRefusText("");
+            setZeichnen((alt) => (alt && alt.zone === leserZone.id ? alt : { zone: leserZone.id, bild: null, kundenName: "" }));
+            zumPad.current = true;
+          } : null} />}
 
       {/* ---- le retour signé, et son rapprochement ---- */}
       <section className="dka-block" data-anker="dokument.rueckgabe">

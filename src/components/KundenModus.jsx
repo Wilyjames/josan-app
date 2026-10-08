@@ -48,6 +48,9 @@ import { GERAET_DES_SAKRA } from "../lib/dokument/unterschrift.js";
 // 02.10.2026 — la signature se pose SUR la feuille, à la place de la case :
 // le composant commun, et la table des cases (sans dépendance, voir son en-tête).
 import VorlageUnterschrift from "./VorlageUnterschrift.jsx";
+// 08.10.2026 · Wortlaut 475 : le client lit la feuille en entier, en grand,
+// avant de signer ; le même lecteur que la Mappe de la Sakra et la Dispo.
+import DokumentLeser from "./DokumentLeser.jsx";
 import { unterschriftFeld, feldSeitenIndex } from "../lib/dokument/original/unterschriftFelder.js";
 
 // ============================================================
@@ -197,7 +200,15 @@ export default function KundenModus({
 }) {
   const [schritt, setSchritt] = useState("ansehen");
   const [seiten, setSeiten] = useState(null);       // null = pas encore demandé
-  const [gross, setGross] = useState(false);
+  // 08.10.2026 · Wortlaut 475 — la pièce elle-même, pour que le lecteur la
+  // repeigne nette à l'échelle où il la montre ; et le lecteur ouvert ou non.
+  const [datei, setDatei] = useState(null);
+  const [lesen, setLesen] = useState(false);
+  // Où aller quand le lecteur se ferme sur le pad : le nom s'il manque, sinon
+  // le pad. Les deux vivent plus bas dans le voile.
+  const springen = useRef(null);
+  const nameRef = useRef(null);
+  const padRef = useRef(null);
   const [name, setName] = useState("");
   const [angaben, setAngaben] = useState({});
   const [bild, setBild] = useState(null);
@@ -230,6 +241,16 @@ export default function KundenModus({
     window.addEventListener("offline", aus);
     return () => { window.removeEventListener("online", an); window.removeEventListener("offline", aus); };
   }, []);
+  // Wortlaut 475 — le lecteur fermé sur « Hier unterschreiben » mène au pad,
+  // ou au nom quand il manque encore (la confirmation l'exige).
+  useEffect(() => {
+    const wohin = springen.current;
+    if (!wohin || lesen) return;
+    springen.current = null;
+    const ziel = wohin === "name" ? nameRef.current : padRef.current;
+    if (ziel && typeof ziel.scrollIntoView === "function") ziel.scrollIntoView({ block: "center" });
+    if (wohin === "name" && ziel && typeof ziel.focus === "function") ziel.focus();
+  }, [lesen, schritt]);
 
   if (!sitzung || !dokument || !zone) return null;
   const nameDa = !!clean(name);
@@ -243,7 +264,7 @@ export default function KundenModus({
   // La page qui PORTE la case : la Baustellenkontrolle signe sur sa page 2.
   const seite = Array.isArray(seiten) && seiten.length ? (seiten[feldSeitenIndex(feld)] || null) : null;
 
-  const ansehen = async () => {
+  const ansehen = async ({ oeffnen = false } = {}) => {
     if (laeuft || typeof onAnsehen !== "function") return;
     setLaeuft(true); setFehler("");
     try {
@@ -251,6 +272,9 @@ export default function KundenModus({
       if (r && r.refus) { setFehler(r.refus.text); return; }
       // `null` reste « pas encore demandé » ; une réponse sans pages se dit.
       setSeiten(r && Array.isArray(r.seiten) ? r.seiten : []);
+      setDatei(r && r.datei ? r.datei : null);
+      // Wortlaut 475 : « Alle Seiten ansehen » ouvre la feuille en grand.
+      if (oeffnen) setLesen(true);
     } catch (e) {
       setFehler(String((e && e.message) || e));
     } finally { setLaeuft(false); }
@@ -347,10 +371,16 @@ export default function KundenModus({
           {seiten === null
             ? <button type="button" className="btn-ghost" disabled={laeuft || typeof onAnsehen !== "function"}
               title={typeof onAnsehen !== "function" ? tt("Für dieses Dokument ist keine Ansicht angeschlossen.") : tt("Alle Seiten des PDF ansehen.")}
-              data-anker="kundenmodus.ansehen" onClick={ansehen}>{tt("Alle Seiten ansehen")}</button>
-            : <div className={gross ? "kmo-seiten kmo-gross" : "kmo-seiten"} data-anker="kundenmodus.seiten">
-              <button type="button" className="btn-ghost" data-anker="kundenmodus.zoom" onClick={() => setGross((g) => !g)}>
-                {gross ? tt("Verkleinern") : tt("Vergrößern")}</button>
+              data-anker="kundenmodus.ansehen" onClick={() => ansehen({ oeffnen: true })}>{tt("Alle Seiten ansehen")}</button>
+            : <div className="kmo-seiten" data-anker="kundenmodus.seiten">
+              {/* 08.10.2026 · Wortlaut 475 — « Vergrößern » ouvre le lecteur
+                  plein écran : la feuille pinçable, nette, page par page, la
+                  zone dessinée dessus. Il passait l'image à 200 % dans un
+                  bandeau défilant, floue et sans la zone. */}
+              <button type="button" className="btn-prim kmo-lesen" data-anker="kundenmodus.zoom"
+                disabled={seiten.length === 0}
+                title={seiten.length === 0 ? tt("Das PDF hat keine Seite geliefert.") : tt("Das Dokument in voller Größe lesen.")}
+                onClick={() => setLesen(true)}>{tt("Vergrößern")}</button>
               {seiten.length === 0 && <p className="kmo-hinweis">{tt("Das PDF hat keine Seite geliefert.")}</p>}
               {seiten.map((s) => (
                 <img key={s.nr} src={s.bild} alt={`${tt("Seite")} ${s.nr}`} className="kmo-seite" />
@@ -364,7 +394,7 @@ export default function KundenModus({
             <h3>{tt("Ihr Name")}</h3>
             <label className="kmo-feld">
               <span>{tt("Name des Unterzeichners beim Kunden")}</span>
-              <input className="inp" value={name} autoCapitalize="characters" autoComplete="off"
+              <input ref={nameRef} className="inp" value={name} autoCapitalize="characters" autoComplete="off"
                 aria-label={tt("Name des Unterzeichners beim Kunden")} data-anker="kundenmodus.kundenname"
                 onChange={(e) => setName(e.target.value)} />
               {/* Décision 31 : une consigne à l'humain, jamais un refus. La
@@ -406,9 +436,14 @@ export default function KundenModus({
           </section>}
 
         {schritt === "zeichnen" &&
-          <section className="kmo-block" data-anker="kundenmodus.pad">
+          <section className="kmo-block" data-anker="kundenmodus.pad" ref={padRef}>
             {/* 4 — TRACER, effacer, confirmer CETTE version. */}
             <h3>{tt("Ihre Unterschrift")}</h3>
+            {/* Wortlaut 475 : relire la feuille entière, en grand, juste avant le trait. */}
+            {Array.isArray(seiten) && seiten.length > 0 &&
+              <button type="button" className="btn-ghost kmo-lesen" data-anker="kundenmodus.lesen-vor-unterschrift"
+                title={tt("Das Dokument in voller Größe lesen.")}
+                onClick={() => setLesen(true)}>{tt("Vor dem Unterschreiben ganz lesen")}</button>}
             {/* 02.10.2026 — Wilfrid : « le Bauüberwacher signe à l'endroit
                 indiqué… sur le template », avec le pad du Übergabeprotokoll.
                 La feuille porte la case mise en évidence, et le trait du pad
@@ -457,6 +492,18 @@ export default function KundenModus({
           </section>}
 
         {fehler && <p className="kmo-fehler" role="alert" data-anker="kundenmodus.fehler">{tt(fehler)}</p>}
+
+        {/* Wortlaut 475 — LE LECTEUR, par dessus le voile. Le pad s'ouvre
+            depuis lui tant que le client n'a pas décidé autrement. */}
+        {lesen && Array.isArray(seiten) &&
+          <DokumentLeser seiten={seiten} datei={datei} feld={feld} zoneLabel={zoneLabel}
+            titel="Das Dokument" t={tt} fehltText="Das PDF hat keine Seite geliefert."
+            onSchliessen={() => setLesen(false)}
+            onUnterschreiben={schritt === "ansehen" || schritt === "zeichnen" ? () => {
+              setFehler("");
+              setSchritt("zeichnen");
+              springen.current = nameDa ? "pad" : "name";
+            } : null} />}
 
         {schritt === "fertig" && ergebnis &&
           <section className="kmo-block kmo-fertig" data-anker="kundenmodus.fertig">

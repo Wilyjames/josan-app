@@ -172,7 +172,8 @@ describe("n302 SOURCE — les trois écritures de lecture lisent enfin le drapea
     expect(BELL).not.toMatch(/quittiert && [^\n]*bestaetigen\(/);
     expect(BELL).not.toMatch(/quittiert && [^\n]*ablehnen\(/);
     // …ni le champ de langue du salarié n'a changé de main dans ce tick.
-    expect(APP).toMatch(/<select className="lang-sel ma-lang"/);
+    // 08.10.2026 · Wortlaut 459 : la liste native est devenue <JosanWahl>, meme verrou.
+    expect(APP).toMatch(/<(?:select|JosanWahl) className="lang-sel ma-lang"/);
   });
 
   it("⑩ l'écriture automatique d'anniversaire est laissée intacte — et c'est motivé", () => {
@@ -199,7 +200,9 @@ describe("n302 KETTE amont — `legacy/App.jsx` → `lib/roles.js`", () => {
   });
 
   it("⑬ BALAYAGE — la cloche de la Disposition n'est pas touchée : elle garde son défaut", () => {
-    const j = APP.indexOf('<NotificationBell who={{art:"dispo",drole}}');
+    // 08.10.2026 (477) : la cloche de la Disposition porte `glockeWer`
+    // ({art:"dispo",drole,kontoId}) pour que les avis konto:<id> aient un lecteur.
+    const j = APP.indexOf('<NotificationBell who={glockeWer}');
     expect(j).toBeGreaterThan(0);
     expect(APP.slice(j, j + 400)).not.toMatch(/quittiert/);
     // deux montages de cloche en tout : un seul reçoit la décision.

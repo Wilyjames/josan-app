@@ -58,6 +58,10 @@ for f in docs/KONZEPT*.md; do d=$(git log --diff-filter=A --format=%ad --date=sh
 23. [La charte de l'expérience, section du menu de gauche](KONZEPT-ERLEBNIS-453-MENUE.md). Les treize règles vérifiables du menu de gauche, chacune avec le geste qui la mesure : une seule couche par sélecteur, aucune couleur en dur, la largeur qui suit la police, un nom sur une ligne avec la place pour le tenir, un signe qui ne rétrécit pas, la hauteur du pouce, la respiration, le pied qui se replie, rien qui crie ; constat mesuré de 222 règles stratifiées et onze couleurs en dur, cause du « trop serré » de la clause 447. Section de la charte 453, que tient l'agent « Dispo et uniformité ».
 24. [Le Kraftstoff de la semaine : estimer, défalquer, compter à part](KONZEPT-KRAFTSTOFF-2026-10-07.md). Pour chaque Mitarbeiter, la consommation estimée de la semaine et du jour depuis le Wochenplan (trajets du plan fois le véhicule attribué, sinon la moyenne de la flotte, dite) ; chaque Tankgeld lié à une Schicht s'en défalque, le hors planning compte à part sous un motif d'une liste fermée ; alerte au-delà d'un seuil réglable et ligne du Prüfassistent ; clauses 416 et 419 ; lots A à E posés sur la branche w416-kraftstoff.
 
+### Jeudi 08.10
+
+25. [Vollunternehmenstest, troisième lauf](KONZEPT-VOLLUNTERNEHMENSTEST-LAUF-3-2026-10-08.md). La vie de l'entreprise sur 14 jours rejouée sur l'app d'aujourd'hui : le monde VT2609 déjà semé sur le staging, rien de nouveau semé hors des mises à jour (480), fenêtre du 26.11 au 09.12.2026, les 644 fonctions couvertes avant de jouer, quatorze chaînes transversales, « même nombre partout », Gate Sweep et Seitenabdeckung à 100 % ; clauses 479 à 482 ; décisions prises au §11 ; préparé par des agents.
+
 ## Les quatre versions de l'assistant, et pourquoi elles coexistent
 
 Les versions 1 à 4 du Josan-Assistent sont nées le même jour, dans cet ordre, et

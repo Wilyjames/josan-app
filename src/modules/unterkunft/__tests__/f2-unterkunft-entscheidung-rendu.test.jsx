@@ -239,7 +239,23 @@ describe("F2 · CHAÎNE — la loi du pouce et le rendu premium", () => {
     }
     expect(sous, "une cible peinte reste sous la loi du pouce").toEqual([]);
     expect([...versteckt].sort(), "la liste des cibles cachées a changé").toEqual([]);
-  });
+    // UN BUDGET DIT VAUT MIEUX QU UN ROUGE DE MACHINE CHARGEE (08.10.2026,
+    // decision 456 de la coordination). Ce cas a rendu ROUGE dans la suite de
+    // la chaine 7 bis en depassant les 20 secondes par defaut : 21,9 s. Ce
+    // n etait PAS une assertion, et la regle est tenue : rejoue sur machine
+    // libre il passe et ne prend que 8,85 s, mesure faite avant d ecrire ce
+    // budget plutot que supposee.
+    //
+    // POURQUOI CE CAS EST LENT, ET POURQUOI IL LE RESTERA. Il resout la
+    // cascade de la feuille UNE FOIS PAR CIBLE ET PAR THEME, et la feuille
+    // grandit a chaque lot : le cout suit sa taille, pas la qualite du code
+    // mesure. Un budget de 20 s le rendait donc rouge chaque fois que six
+    // fenetres se partagent la machine, et quelqu un repartait chasser un
+    // defaut qui n existe pas. Soixante secondes laissent sept fois la
+    // mesure a chaud, et restent un PLAFOND : si ce cas vient a les
+    // depasser, c est que son cout a vraiment change et il faut le regarder,
+    // pas relever le chiffre.
+  }, 60000);
 
   it("⑦ à 375 px, les faits et l'offre passent en UNE colonne", () => {
     for (const klasse of ["uke-fakten", "uke-angebot"]) {

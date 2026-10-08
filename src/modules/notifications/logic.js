@@ -259,7 +259,10 @@ export function gruppiere(list) {
 //    kind 'nav'         → ouvre l'écran pré-positionné (ziel) puis ferme la
 //                         cloche (Korrigieren LN, Tankbeleg hochladen, relance …).
 // ------------------------------------------------------------
-export const AKTION_KINDS = ["bestaetigen", "ablehnen", "snooze", "nav"];
+// 477 : `antworten` — la réponse écrite DANS la cloche (relais de l'Assistant,
+// SMART §7.3). La porte `relaisAntworten` existait et AUCUN écran ne
+// l'appelait : celui qui recevait la question ne pouvait que l'ouvrir.
+export const AKTION_KINDS = ["bestaetigen", "ablehnen", "snooze", "nav", "antworten"];
 
 const AKTIONEN_REGISTRY = {
   // ---- Mitarbeiter (le cœur de la demande : agir sans quitter la cloche) ----
@@ -291,6 +294,11 @@ const AKTIONEN_REGISTRY = {
   ],
   nachricht: [
     { key: "antw", label: "Antworten", kind: "nav", prim: true, ziel: { view: "msgs" } },
+  ],
+  // 477 — la question relayée par l'Assistant se répond ici ; la réponse
+  // (même type, porteuse de `ref.relais`) n'offre pas ce geste (aktionenFuer).
+  assistent_relais: [
+    { key: "antw", label: "Antworten", kind: "antworten", prim: true },
   ],
 };
 
@@ -351,6 +359,10 @@ export function schichtVergangen(n, now = new Date()) {
 export function aktionenFuer(n, opts) {
   if (!n) return [];
   let out = (AKTIONEN_REGISTRY[n.typ] || []).map((a) => ({ ...a }));
+  // 477 : on ne répond qu'à une QUESTION — ni à une réponse (`ref.relais`),
+  // ni à une question dont on ignore l'auteur (rien où renvoyer la réponse).
+  if (out.some((a) => a.kind === "antworten") && ((n.ref && n.ref.relais) || !n.von))
+    out = out.filter((a) => a.kind !== "antworten");
   // Le jour est révolu : le geste tombe, le message reste. Placé AVANT les
   // règles transverses pour que le repli « Öffnen » puisse encore s'appliquer
   // (on désarme, on n'enferme pas) et que l'accusé §5 d'une notif kritisch

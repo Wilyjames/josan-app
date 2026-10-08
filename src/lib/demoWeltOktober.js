@@ -43,6 +43,18 @@ const SCHRITTE = Object.freeze([
   ["kontrolle", () => import("./demo/kontrolle.demodata.js")],
   ["schichtDetail", () => import("./demo/schichtDetail.demodata.js")],
   ["datencenter", () => import("./demo/datencenter.demodata.js")],
+  // 08.10.2026 · Wortlaut 484 — les écrans nés dans la nuit du 07 au 08.10.
+  // APRÈS « datencenter » : les propositions lisent le registre qu'il pose.
+  ["datencenterVorschlaege", () => import("./demo/datencenterVorschlaege.demodata.js")],
+  // Les dossiers et le bilan lisent les demandes de carburant et la file.
+  ["smart", () => import("./demo/smart.demodata.js")],
+  // La Mappe lit les projets que le semis du reste a posés.
+  ["auditMappe", () => import("./demo/auditMappe.demodata.js")],
+  // Les écrans anciens que l'inventaire du 08.10 a trouvés vides.
+  ["altSchirme", () => import("./demo/altSchirme.demodata.js")],
+  // La chaîne d'absence et la variante du Zwilling : les deux comptes de la
+  // Lage qui valaient 0 sur les quinze profils.
+  ["zwillingKette", () => import("./demo/zwillingKette.demodata.js")],
 ]);
 export const DEMO_OKTOBER_SCHRITTE = Object.freeze(SCHRITTE.map(([name]) => name));
 
@@ -103,5 +115,14 @@ export async function seedeDemoOktober(d, { schritte = SCHRITTE } = {}) {
       stand[name] = "Fehler";
     }
   }
+  // 08.10.2026 · Wortlaut 484 — LES ÉCRANS ONT LU AVANT LE SEMIS. La coque
+  // monte, lit ses magasins (les dossiers, le Wörterbuch, la Koordination)
+  // et les garde en cache ; le semis tourne ensuite. Sans cette relecture,
+  // la Lage montrait « 0 dossier » sur une démo qui en porte quatre, mesuré
+  // au navigateur le 08.10. Toutes les lectures sont donc refaites une fois.
+  try {
+    const { queryClient } = await import("../data/queryClient.js");
+    await queryClient.invalidateQueries();
+  } catch (e) { fehler.push(`relecture: ${String((e && e.message) || e).slice(0, 80)}`); }
   return { stand, fehler };
 }

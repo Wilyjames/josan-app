@@ -30,8 +30,8 @@ import { clean } from "../../lib/format.js";
 // quel homme un NOM designe (les semaines anciennes n'ont pas d'identifiant).
 import { maByName } from "../../lib/lohn.js";
 import { tt } from "../../i18n.js";
-import { hinweiseZuNotifications, wendeStatusAn, wirdGeliefert, istKontoZiel } from "./logic.js";
-import { hinfaelligeMeldungIds } from "./ereignisse.js";
+import { hinweiseZuNotifications, wendeStatusAn, wirdGeliefert, istKontoZiel, SIEHT_ALLE_DISPO } from "./logic.js";
+import { hinfaelligeMeldungIds, beantworteteSchichtNotifs, SCHICHT_ANTWORT_TYPEN } from "./ereignisse.js";
 
 export function notificationsBackend() {
   if (DEMO) return "demo";
@@ -1196,7 +1196,11 @@ function pruefeEmpfaenger(n) {
 }
 
 const _notificationsRepositoryRoh = {
-  async list(who) { return backends[notificationsBackend()].list(who); },
+  async list(who) {
+    const l = await backends[notificationsBackend()].list(who);
+    // 477 : chez l'Administrator seul, un fait éventaillé se lit une fois.
+    return who && who.art === "dispo" && who.drole === SIEHT_ALLE_DISPO ? faecherZusammenfassen(l) : l;
+  },
   async markGelesen(who, id) { return backends[notificationsBackend()].markGelesen(who, id); },
   /** @rueckweg letzteLesemarkierungZuruecknehmen — « alles gelesen » se
    *  défait depuis le 04.09 (R7) : le lot est relu au journal et rendu. */
@@ -1349,6 +1353,86 @@ export const notificationsRepository = mitWache(_notificationsRepositoryRoh, tor
 //  « Baustelle ») : `src/i18n*.js` est hors propriété aujourd'hui, et une
 //  clé neuve serait une phrase allemande de plus à l'écran d'un Polonais.
 // ============================================================
+// ============================================================
+//  08.10.2026 · Wortlaut 477 — LA CLOCHE « BITTE BESTÄTIGEN » TOMBE QUAND
+//  LA RÉPONSE EST DONNÉE, OU QUAND LA SCHICHT N'EST PLUS LA SIENNE.
+//
+//  Le seul chemin qui la soldait était la cloche elle-même (ses boutons
+//  « Bestätigen / Ablehnen »). Confirmer depuis la carte du plan, « Ganze
+//  Woche bestätigen », ou être retiré de la cellule avant d'avoir répondu la
+//  laissaient dans « Zu erledigen », boutons actifs. On relit l'émetteur (le
+//  sidecar, `meldungenVomTyp`, la lecture qui ne dépend pas du backend de la
+//  cloche), on garde les cloches de CETTE personne pour CETTE Schicht, et on
+//  les retire en lot. Best-effort : un retrait raté ne défait jamais la
+//  réponse qui vient d'être écrite (doctrine B).
+// ============================================================
+/** Retire les cloches de réponse d'une Schicht pour une personne. Rend le
+ *  nombre retiré (0 quand rien ne correspondait ou que le ciblage manque). */
+export async function schichtGlockenErledigen(maId, ziel) {
+  return schichtenGlockenErledigen([{ maId, ziel }]);
+}
+/** Le même geste pour un LOT de Schichten (« Ganze Woche bestätigen ») :
+ *  UNE lecture du sidecar, UN retrait, quel que soit le nombre de jours. */
+export async function schichtenGlockenErledigen(paare) {
+  const gueltig = (Array.isArray(paare) ? paare : [])
+    .map((p) => ({ id: clean(p && p.maId), z: (p && p.ziel) || {} }))
+    .filter((p) => p.id && p.z.weekTag != null && p.z.block != null && p.z.tag != null);
+  if (!gueltig.length) return 0;
+  try {
+    const posee = await notificationsRepository.meldungenVomTyp(SCHICHT_ANTWORT_TYPEN);
+    const ids = [...new Set(gueltig.flatMap(({ id, z }) =>
+      beantworteteSchichtNotifs((posee || []).filter((n) => n && n.an === "ma:" + id), z)))];
+    if (!ids.length) return 0;
+    const r = await notificationsRepository.zurueckziehenAlle(ids);
+    return (r && r.entfernt) || 0;
+  } catch (e) {
+    console.warn("[notifications] Schicht-Glocke blieb stehen", e);
+    return 0;
+  }
+}
+
+// ============================================================
+//  08.10.2026 · Wortlaut 477 — L'ADMINISTRATOR LISAIT CHAQUE FAIT AUTANT
+//  DE FOIS QU'IL AVAIT DE DESTINATAIRES.
+//
+//  Le n°59 lui donne toute adresse de la Disposition. Or une trentaine
+//  d'émetteurs « éventaillent » un même fait vers plusieurs profils, avec un
+//  id `<base>:<profil>` par destinataire (aufgabe, bericht, ziel, kette,
+//  qm_freigabe, lohn_monat, zeitbefund…). Chaque copie était légitime chez
+//  son profil ; chez l'Administrator, elles s'empilaient : un seul fait,
+//  trois ou quatre cloches, trois ou quatre dans le compteur.
+//
+//  Règle de LECTURE, jamais d'émission : chez lui seul, les copies d'un même
+//  fait (même type, même titre, même texte, ids qui ne diffèrent que par le
+//  suffixe du profil destinataire) se lisent une fois. La copie gardée est
+//  la plus en retard (non lue d'abord), pour que le compteur ne mente pas
+//  dans l'autre sens.
+// ============================================================
+export function faecherZusammenfassen(liste) {
+  const L = Array.isArray(liste) ? liste : [];
+  const basis = (n) => {
+    const an = String((n && n.an) || "");
+    const id = String((n && n.id) || "");
+    if (!an.startsWith("dispo:")) return null;
+    const suffix = ":" + an.slice(6);
+    return id.endsWith(suffix) ? id.slice(0, -suffix.length) : null;
+  };
+  const gruppen = new Map();
+  const aus = [];
+  for (const n of L) {
+    const b = basis(n);
+    if (!b) { aus.push(n); continue; }
+    const k = [b, n.typ || "", n.titel || "", n.text || ""].join("\u0001");
+    const vorhanden = gruppen.get(k);
+    if (vorhanden === undefined) { gruppen.set(k, aus.length); aus.push(n); continue; }
+    const alt = aus[vorhanden];
+    // la copie encore à traiter passe devant la copie déjà traitée
+    const zaehlt = (x) => !x.gelesen_am || (x.prioritaet === "kritisch" && !x.bestaetigt_am);
+    if (!zaehlt(alt) && zaehlt(n)) aus[vorhanden] = n;
+  }
+  return aus;
+}
+
 export const POSTFACH_EINGANG_PRAEFIX = "postfach-eingang:";
 /** L'avis « une pièce est entrée au Postfach », ou `null` si rien à annoncer. */
 export function postfachEingangNotif({ baustelleKey, fileId, name = "", von = "" } = {}) {

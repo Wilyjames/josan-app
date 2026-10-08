@@ -145,7 +145,8 @@ describe("S60 — les trois commandes de la semaine ont un nom", () => {
   });
 
   it("le sélecteur de semaine se nomme lui aussi — c'est par lui qu'on atteint KW38", () => {
-    expect(APP).toContain('<select aria-label={tt("Woche wählen")} title={tt("Woche wählen")}');
+    // 08.10.2026 · Wortlaut 459 : la liste native est devenue <JosanWahl>, meme verrou.
+    expect(APP).toMatch(/<(?:select|JosanWahl) aria-label=\{tt\("Woche wählen"\)\} title=\{tt\("Woche wählen"\)\}/);
   });
 
   it("les trois mots sont dans les cinq langues (la dette rendue le 05.09 est payée)", () => {

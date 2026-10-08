@@ -13,6 +13,8 @@ import { frage } from "../../../lib/frage.js";
 import { useNotifications } from "../hooks.js";
 import { zaehleUngelesen, tieflinkLesen } from "../logic.js";
 import NotificationCenter from "./NotificationCenter.jsx";
+import { notificationsRepository } from "../repository.js";
+import { relaisAntworten } from "../../../lib/assistent/staffelstab.js";
 
 const GLOCKE = (
   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -115,6 +117,36 @@ export default function NotificationBell({ who, userId, onOpen, onEntscheidung, 
     // défaut, 24 h quand le bouton voisin le dit (SZENARIEN S73).
     if (aktion.kind === "ablehnen") { ablehnen(n.id, (opt && opt.grund) || null); return; }
     if (aktion.kind === "snooze") { erinnern(n.id, aktion.stunden || 3); return; }
+    // ------------------------------------------------------------
+    //  08.10.2026 · Wortlaut 477 — LE RELAIS DE L'ASSISTANT AVAIT UN ALLER
+    //  ET PAS DE RETOUR. `relaisAntworten` (staffelstab.js) préparait la
+    //  réponse ; aucun écran ne l'appelait. Celui qui recevait « Frage von
+    //  Josan, für eine andere Stelle » ne pouvait que l'ouvrir, et le fil du
+    //  demandeur attendait une réponse qui ne pouvait pas venir.
+    //  Ici : la question s'affiche, la réponse s'écrit (Pflicht), elle part
+    //  par la MÊME porte (`sende`), et la question se retire, parce qu'elle
+    //  est tranchée. La vue empruntée (`quittiert === false`) ne répond pas à
+    //  la place de quelqu'un.
+    // ------------------------------------------------------------
+    if (aktion.kind === "antworten") {
+      if (!quittiert) return;
+      const a = await frage({ titel: tt("Antworten"), text: n.text || "",
+        details: n.vonLabel ? tt("Die Antwort geht zurück an") + " " + tt(n.vonLabel) : "",
+        eingabe: { label: tt("Antwort"), pflicht: true, mehrzeilig: true },
+        okLabel: tt("Antwort senden") });
+      if (!a || !a.ok) return;
+      const antwort = relaisAntworten(n, a.text, { profil: who && who.drole });
+      if (!antwort) { if (toast) toast(tt("Die Nachricht konnte nicht gesendet werden."), "err"); return; }
+      try {
+        await notificationsRepository.sende(antwort);
+        await notificationsRepository.zurueckziehen(n.id);
+        refresh();
+        if (toast) toast(tt("Antwort gesendet ✓"));
+      } catch (e) {
+        console.warn("[relais] Antwort", e);
+        if (toast) toast(tt("Die Nachricht konnte nicht gesendet werden."), "err");
+      }
+    }
   };
 
   //  Les trois portes de correction du 04.09 (G8 : elles étaient nées la

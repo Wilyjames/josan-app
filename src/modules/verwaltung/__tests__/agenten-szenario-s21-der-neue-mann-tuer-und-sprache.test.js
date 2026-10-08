@@ -116,7 +116,8 @@ describe("S21 — la langue de l'homme se regle la ou l'homme est cree", () => {
     // La cle est « Sprache / Language », deja portee par les six langues :
     // une colonne neuve n'a pas le droit d'arriver en allemand seul.
     expect(APP).toMatch(/<th>\{tt\("Sprache \/ Language"\)\}<\/th>/);
-    expect(APP).toMatch(/<td data-lbl=\{tt\("Sprache \/ Language"\)\}><select/);
+    // 08.10.2026 · Wortlaut 459 : la liste native est devenue <JosanWahl>, meme verrou.
+    expect(APP).toMatch(/<td data-lbl=\{tt\("Sprache \/ Language"\)\}><(?:select|JosanWahl)/);
   });
 
   it("⑦ elle ecrit par `upd` — donc au Verlauf, comme le nom et le telephone", () => {

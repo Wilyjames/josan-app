@@ -208,7 +208,8 @@ describe("n°310 · FAMILLE — aucun contrôle de la vue empruntée n'est muet"
     // ⚠ DEUX `select.inp tsel` existent : celui du chat de la Disposition
     // (`value={topic}`, côté Dispo, jamais désarmé par la vue empruntée) et
     // celui du Mitarbeiter (`value={dtopic}`). C'est le second, et lui seul.
-    const i = s.indexOf('<select className="inp tsel" value={dtopic}');
+    // 08.10.2026 · Wortlaut 459 : le <select> est devenu <JosanWahl>, meme verrou.
+    const i = Math.max(s.indexOf('<select className="inp tsel" value={dtopic}'), s.indexOf('<JosanWahl className="inp tsel" value={dtopic}'));
     expect(i, "le sélecteur de thème du MA a disparu").toBeGreaterThan(0);
     const balise = s.slice(i, s.indexOf(">", i) + 1);
     expect(balise).toMatch(/disabled=\{nurLesen\}/);
@@ -221,7 +222,8 @@ describe("n°310 · FAMILLE — aucun contrôle de la vue empruntée n'est muet"
     // de la vue empruntée : deux concepts, deux lignes, deux verrous.
     expect(s).toMatch(/const nurLesen=!darfSchreiben\("plan",drole,schreibRechte\);/);
     expect(s).toMatch(/const nurLesen=!maAnsichtSchreibrecht\(viewAs\)\.darfSchreiben;/);
-    const i = s.indexOf('<select className="k2-in st-sel" disabled={nurLesen}');
+    // 08.10.2026 · Wortlaut 459 : le <select> est devenu <JosanWahl>, meme verrou.
+    const i = Math.max(s.indexOf('<select className="k2-in st-sel" disabled={nurLesen}'), s.indexOf('<JosanWahl className="k2-in st-sel" disabled={nurLesen}'));
     expect(i, "le contrôle du plan a disparu").toBeGreaterThan(0);
     expect(s.slice(i, s.indexOf(">", i) + 1)).not.toMatch(/MA_ANSICHT_SPERRWORT/);
   });

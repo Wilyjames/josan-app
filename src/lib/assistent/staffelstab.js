@@ -41,6 +41,28 @@ const txt = (v) => clean(v == null ? "" : String(v));
  *  demandeur reconnaisse la réponse quand elle revient. */
 export const RELAIS_TYP = "assistent_relais";
 
+/** 477 : les clés stables du relais. La question : `assistent-relais:<de>:<à>:<empreinte>` ;
+ *  la réponse : `assistent-relais-antwort:<clé de la question>`. */
+export const RELAIS_PRAEFIX = "assistent-relais:";
+export const RELAIS_ANTWORT_PRAEFIX = "assistent-relais-antwort:";
+
+/** Empreinte FNV-1a (32 bits, base 36) d'un texte : courte, stable, sans I/O. */
+function empreinte(s) {
+  let h = 0x811c9dc5;
+  const t = txt(s).toLowerCase();
+  for (let i = 0; i < t.length; i++) { h ^= t.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; }
+  return h.toString(36);
+}
+
+/** La clé d'une question relayée : la même question, du même profil au même
+ *  porteur, a toujours la même clé. */
+export const relaisId = (von, an, frage) => `${RELAIS_PRAEFIX}${txt(von) || "?"}:${txt(an) || "?"}:${empreinte(frage)}`;
+
+/** Une notification est-elle une QUESTION relayée (pas sa réponse) ? C'est à
+ *  elle, et à elle seule, que la cloche offre « Antworten ». */
+export const istRelaisFrage = (meldung) =>
+  !!meldung && txt(meldung.typ) === RELAIS_TYP && !(meldung.ref && meldung.ref.relais) && !!txt(meldung.von);
+
 /** Les refus et les phrases de ce module, en allemand ; l'écran les traduit. */
 export const RELAIS_TEXT = Object.freeze({
   FRAGE: "Das darf ich für dich nicht. Soll ich fragen?",
@@ -85,6 +107,12 @@ export function traegerFuer({ ansicht = null, besitzer = null, profil = null } =
   for (const p of (ansicht ? profileMitAnsicht(txt(ansicht)) : [])) {
     if (p !== ich && !aus.includes(p)) aus.push(p);
   }
+  //  477, mesuré en direct le 08.10 : la matrice range l'Administrator en
+  //  tête, il porte TOUTES les vues. Une question de Lohn partait donc chez
+  //  lui, pas chez la Lohnbuchhaltung. Il reste porteur, mais en dernier
+  //  recours : on demande d'abord au métier.
+  const i = aus.indexOf("master");
+  if (i >= 0 && aus.length > 1 && txt(b) !== "master") { aus.splice(i, 1); aus.push("master"); }
   return aus;
 }
 
@@ -123,8 +151,15 @@ export function relaisVorschlagen(lesart, opt = {}) {
     grund: RELAIS_TEXT.KEIN_RECHT_GRUND,
     stufe: STUFE.VORBEREITEN,
     meldung: {
+      //  477 : une clé DÉRIVÉE de la question (qui demande, à qui, quoi). La
+      //  même question passée deux fois ne fait qu'une cloche chez celui qui
+      //  reçoit, et sa réponse peut la retirer par cette clé.
+      id: relaisId(profil, an[0], frage),
       an: `dispo:${an[0]}`,
       typ: RELAIS_TYP,
+      //  Une question attend une réponse : elle se range dans « Zu erledigen »
+      //  et compte au badge jusqu'à ce qu'on l'ait lue ou qu'on y ait répondu.
+      prioritaet: "wichtig",
       titel: RELAIS_TEXT.TITEL,
       //  LA QUESTION D'ORIGINE ET LES FAITS DÉJÀ RÉUNIS. Celui qui reçoit lit
       //  ce que Josan a compris et ce qu'il a trouvé : il répond, il ne
@@ -152,6 +187,9 @@ export function relaisAntworten(meldung, antwort, opt = {}) {
   const an = txt(m.von);
   if (!an) return null;
   return {
+    //  477 : la réponse porte la clé de la question : une seule réponse par
+    //  question chez celui qui l'a posée (la seconde remplace la première).
+    ...(txt(m.id) ? { id: RELAIS_ANTWORT_PRAEFIX + txt(m.id) } : {}),
     an: `dispo:${an}`,
     typ: RELAIS_TYP,
     titel: RELAIS_TEXT.ANTWORT_TITEL,
