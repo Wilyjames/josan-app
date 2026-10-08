@@ -1567,7 +1567,7 @@
       "Ouvrir schicht-detail d'un Kasten dont le jour porte au moins une personne."
      ],
      "lesen": [
-      "La section « Nachweis dieser Schicht » existe sous schicht-detail.arbeit ; sans personne elle existe et le dit (nw-team-leer) ; elle ne disparaît que lorsque l'hôte ne câble pas le panneau (un panneau à moitié câblé annoncerait « rien à remplir »)."
+      "La section « Nachweis dieser Schicht » existe sous schicht-detail.arbeit ; sans personne elle n'existe pas du tout — un panneau à moitié câblé annoncerait « rien à remplir »."
      ]
     }
    ]
@@ -2021,7 +2021,7 @@
      "id": "nav-r2",
      "titel": "Un rechargement rouvre le même endroit, et une adresse n'est pas un droit",
      "gesten": [
-      "Sur /plan/kw<semaine>-<année>/kasten-<n>, recharger ; puis, sous un profil qui n'a pas l'écran de l'adresse (le Wochenplan est ouvert aux quinze profils : le témoin est l'adresse /unterkunft sous Materialwirtschaft), ouvrir cette adresse, et lire schale-schirm-titel."
+      "Sur /plan/kw<semaine>-<année>/kasten-<n>, recharger ; puis, sous un profil qui n'a pas le Wochenplan, ouvrir la même adresse, et lire schale-schirm-titel."
      ],
      "lesen": [
       "Après le rechargement le même Kasten est ouvert ; sous l'autre profil l'écran d'arrivée reste, un avis nomme l'écran et le profil, et le Verlauf porte zugriff_verweigert."
@@ -2031,7 +2031,7 @@
      "id": "nav-r3",
      "titel": "« Link kopieren » donne l'adresse, sans nom",
      "gesten": [
-      "Ouvrir le dossier d'une décision depuis la bande, puis toucher dossier.link-kopieren (le tiroir couvre le fil : nav.link-kopieren fait le même geste hors du tiroir)."
+      "Ouvrir le dossier d'une décision depuis la bande, puis toucher nav.link-kopieren."
      ],
      "lesen": [
       "L'avis dit « Link kopiert » ; l'adresse copiée finit par /dossier-<empreinte> et ne contient aucun nom de personne ni de client."
@@ -4359,10 +4359,10 @@
      "id": "lage-r1",
      "titel": "Une file non lue n'est pas une file vide",
      "gesten": [
-      "Ouvrir lage.schirm avant que la file ait répondu."
+      "Ouvrir lage.schirm au premier chargement, quand une source de la file n'a pas encore répondu (la coque passe toujours un monde ; ses sources se taisent une à une)."
      ],
      "lesen": [
-      "lage.nicht-gelesen est rendu ; aucun lage.horizont ne porte de compte ; la carte Kompass de lage.dimension porte lage.dimension.stumm et non zéro."
+      "Chaque source muette se range dans kompass-stumm (« nicht gemessen ») et n'entre dans aucun compte de lage.horizont ; une dimension sans source porte lage.dimension.stumm et non zéro ; lage.nicht-gelesen est réservé au monde absent, que la coque ne passe pas (banc de lageFuer)."
      ]
     },
     {
@@ -4439,11 +4439,11 @@
      "id": "qm-ue-r1",
      "titel": "Un monde non lu n est pas un monde vide",
      "gesten": [
-      "Ouvrir qm.schirm avant que la file ait repondu."
+      "Ouvrir qm.schirm au premier chargement et relever chaque ancre peinte depuis le premier rendu."
      ],
      "lesen": [
-      "qm.ungelesen porte « nicht gemessen ».",
-      "AUCUN qm.raum n est rendu : l ecran ne montre pas six espaces calmes qu il n a pas lus."
+      "Aucun qm.raum ne s est peint qm.raum.leer pour finir autrement : un espace dont les sources n ont pas encore repondu porte qm.raum.ungelesen, jamais un calme qu il n a pas lu.",
+      "qm.ungelesen reste reserve au monde absent, que la coque ne passe pas (banc de qmLage)."
      ]
     },
     {
@@ -4475,11 +4475,10 @@
      "id": "qm-ue-r4",
      "titel": "Un espace hors de portee du profil se nomme, il ne se tait pas",
      "gesten": [
-      "Ouvrir qm.schirm avec un profil qui n a AUCUNE des vues d un espace.",
-      "Au 01.10 le Qualitatsmanagement les a toutes (les six faits qui lui manquaient ont change d adresse, `zielJeProfil`) : le temoin se joue donc avec `lohn`, qui n a ni plan, ni material, ni unterkunft, ni ln."
+      "Ouvrir qm.schirm sous chacun des trois profils qui portent l ecran (Qualitatsmanagement, Geschaftsfuhrung, Administrator)."
      ],
      "lesen": [
-      "L espace porte qm.raum.ohne-quelle, et non qm.raum.leer : une porte fermee ne se montre pas comme une journee calme."
+      "Sous chacun, les six qm.raum sont rendus et un espace sans source a portee porterait qm.raum.ohne-quelle, jamais qm.raum.leer ; aujourd hui aucun ne le porte, parce que chaque espace garde au moins une source a portee de ces trois profils."
      ]
     },
     {
@@ -4913,7 +4912,7 @@
      "id": "heute-r1",
      "titel": "Un ordre permanent dû se prépare et attend son oui",
      "gesten": [
-      "Dans assistent.dauer.neu, écrire une phrase d'ordre, choisir le jour d'aujourd'hui et une heure passée, assistent.dauer.anlegen ; recharger ; cliquer assistent.dauer.vorbereiten."
+      "Dans assistent.dauer.neu, écrire une phrase d'ordre, choisir le jour d'aujourd'hui et l'heure de la minute qui suit, assistent.dauer.anlegen ; attendre que cette heure passe, recharger ; cliquer assistent.dauer.vorbereiten."
      ],
      "lesen": [
       "La conversation s'ouvre sur assistent.befehl avec assistent.befehl.vorschau et assistent.befehl.ja ; rien n'est écrit avant le oui."

@@ -2159,8 +2159,15 @@ if (lageGemountet) schirme.push({
     {
       id: "lage-r1",
       titel: "Une file non lue n'est pas une file vide",
-      gesten: ["Ouvrir lage.schirm avant que la file ait répondu."],
-      lesen: ["lage.nicht-gelesen est rendu ; aucun lage.horizont ne porte de compte ; la carte Kompass de lage.dimension porte lage.dimension.stumm et non zéro."],
+      // WORTLAUT 473, LOT H2 (08.10.2026) — LA PRÉMISSE ÉTAIT FAUSSE, ELLE EST CORRIGÉE ICI.
+      // « Ouvrir lage.schirm avant que la file ait répondu » n'arrive jamais dans l'app : la coque
+      // passe TOUJOURS un monde à la Lage (`menueWelt`, App.jsx, est un objet bâti à chaque rendu),
+      // et ce sont ses SOURCES qui se taisent une à une (`undefined` par source, « nicht gemessen »
+      // par règle). La branche lage.nicht-gelesen (monde absent) reste tenue au banc de lageFuer.
+      // La recette lit donc ce que l'app montre vraiment d'une file non lue : l'inconnu de chaque
+      // source, nommé à part et compté nulle part.
+      gesten: ["Ouvrir lage.schirm au premier chargement, quand une source de la file n'a pas encore répondu (la coque passe toujours un monde ; ses sources se taisent une à une)."],
+      lesen: ["Chaque source muette se range dans kompass-stumm (« nicht gemessen ») et n'entre dans aucun compte de lage.horizont ; une dimension sans source porte lage.dimension.stumm et non zéro ; lage.nicht-gelesen est réservé au monde absent, que la coque ne passe pas (banc de lageFuer)."],
     },
     {
       id: "lage-r2",
@@ -2197,10 +2204,16 @@ if (qmUebersichtGemountet) schirme.push({
     {
       id: "qm-ue-r1",
       titel: "Un monde non lu n est pas un monde vide",
-      gesten: ["Ouvrir qm.schirm avant que la file ait repondu."],
+      // WORTLAUT 473, LOT H2 (08.10.2026) — LA PRÉMISSE ÉTAIT FAUSSE, ELLE EST CORRIGÉE ICI.
+      // Comme pour la Lage (lage-r1), la coque passe toujours un monde (`menueWelt`, App.jsx) : la
+      // branche qm.ungelesen (monde absent) ne naît d'aucun chargement réel et reste tenue au banc de
+      // qmLage. Ce qui se joue à l'écran, c'est la première seconde : des sources qui n'ont pas encore
+      // répondu. La recette relève les ancres PEINTES depuis le premier rendu et exige qu'aucun espace
+      // ne se soit montré calme (qm.raum.leer) avant d'avoir lu ses sources.
+      gesten: ["Ouvrir qm.schirm au premier chargement et relever chaque ancre peinte depuis le premier rendu."],
       lesen: [
-        "qm.ungelesen porte « nicht gemessen ».",
-        "AUCUN qm.raum n est rendu : l ecran ne montre pas six espaces calmes qu il n a pas lus.",
+        "Aucun qm.raum ne s est peint qm.raum.leer pour finir autrement : un espace dont les sources n ont pas encore repondu porte qm.raum.ungelesen, jamais un calme qu il n a pas lu.",
+        "qm.ungelesen reste reserve au monde absent, que la coque ne passe pas (banc de qmLage).",
       ],
     },
     {
@@ -2229,14 +2242,17 @@ if (qmUebersichtGemountet) schirme.push({
     {
       id: "qm-ue-r4",
       titel: "Un espace hors de portee du profil se nomme, il ne se tait pas",
+      // WORTLAUT 473, LOT H2 (08.10.2026) — LA PRÉMISSE ÉTAIT FAUSSE, ELLE EST CORRIGÉE ICI.
+      // Le témoin `lohn` n'a pas l'écran QM-Übersicht dans son menu, et les trois profils qui
+      // l'ouvrent (qm, chefin, master) portent toutes les vues des six espaces (`ansichtenVon`,
+      // qmLage.js) : la branche qm.raum.ohne-quelle ne naît d'aucun profil réel. Elle reste tenue au
+      // banc de qmLage. La recette lit ce qui se vérifie à l'écran, et rougirait si un profil de
+      // l'écran perdait les vues d'un espace sans que l'écran le dise.
       gesten: [
-        "Ouvrir qm.schirm avec un profil qui n a AUCUNE des vues d un espace.",
-        "Au 01.10 le Qualitatsmanagement les a toutes (les six faits qui lui manquaient "
-        + "ont change d adresse, `zielJeProfil`) : le temoin se joue donc avec `lohn`, "
-        + "qui n a ni plan, ni material, ni unterkunft, ni ln.",
+        "Ouvrir qm.schirm sous chacun des trois profils qui portent l ecran (Qualitatsmanagement, Geschaftsfuhrung, Administrator).",
       ],
       lesen: [
-        "L espace porte qm.raum.ohne-quelle, et non qm.raum.leer : une porte fermee ne se montre pas comme une journee calme.",
+        "Sous chacun, les six qm.raum sont rendus et un espace sans source a portee porterait qm.raum.ohne-quelle, jamais qm.raum.leer ; aujourd hui aucun ne le porte, parce que chaque espace garde au moins une source a portee de ces trois profils.",
       ],
     },
     {
@@ -2483,7 +2499,10 @@ if (heuteGemountet) schirme.push({
   rezepte: [{
     id: "heute-r1",
     titel: "Un ordre permanent dû se prépare et attend son oui",
-    gesten: ["Dans assistent.dauer.neu, écrire une phrase d'ordre, choisir le jour d'aujourd'hui et une heure passée, assistent.dauer.anlegen ; recharger ; cliquer assistent.dauer.vorbereiten."],
+    // WORTLAUT 473, LOT H2 (08.10.2026) — PRÉMISSE CORRIGÉE : un ordre créé avec une heure DÉJÀ passée se
+    // planifie à la semaine suivante (naechsterTermin, dauerauftraege.js) et ne devient jamais dû. L'heure
+    // se pose donc à la minute qui suit, et l'on attend qu'elle passe avant de recharger.
+    gesten: ["Dans assistent.dauer.neu, écrire une phrase d'ordre, choisir le jour d'aujourd'hui et l'heure de la minute qui suit, assistent.dauer.anlegen ; attendre que cette heure passe, recharger ; cliquer assistent.dauer.vorbereiten."],
     lesen: ["La conversation s'ouvre sur assistent.befehl avec assistent.befehl.vorschau et assistent.befehl.ja ; rien n'est écrit avant le oui."],
   }],
 });
