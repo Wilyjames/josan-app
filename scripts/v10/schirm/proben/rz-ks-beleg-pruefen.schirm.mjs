@@ -34,7 +34,11 @@ const karteLesen = (page, { nom, baustelle, tagLabels, betrag }) => page.evaluat
   const alle = cartes.filter((x) => n(x.innerText).includes(nom) && n(x.innerText).includes(baustelle));
   const parTag = alle.filter((x) => (tagLabels || []).some((t) => n(x.innerText).includes(t)));
   const parBetrag = alle.filter((x) => (formes || []).some((f) => n(x.innerText).includes(f)));
-  const c = parTag[0] || (parBetrag.length === 1 ? parBetrag[0] : null) || (alle.length === 1 ? alle[0] : null);
+  // 08.10.2026 : même ordre que le choix de la carte (le montant d'abord, la
+  // date du jour de Freigabe en appoint, jamais « le premier » de plusieurs).
+  const lesDeux = parTag.filter((x) => parBetrag.includes(x));
+  const c = (lesDeux.length === 1 ? lesDeux[0] : null) || (parBetrag.length === 1 ? parBetrag[0] : null)
+    || (!parBetrag.length && parTag.length === 1 ? parTag[0] : null) || (alle.length === 1 ? alle[0] : null);
   if (c) return { texte: n(c.innerText).slice(0, 500), abgeschlossen: !!c.querySelector(".kf-belegok"), pruefungEncore: !!c.querySelector(".kf-pruef") };
   // L'écran, tel qu'il est, pour que l'absence se raconte.
   return {
@@ -42,19 +46,29 @@ const karteLesen = (page, { nom, baustelle, tagLabels, betrag }) => page.evaluat
     ecran: {
       kf_item_total: cartes.length,
       cet_homme_ce_chantier: alle.length,
-      onglet_actif: n((document.querySelector(".seg2.wide button.on") || {}).innerText) || null,
-      onglets: [...document.querySelectorAll(".seg2.wide button")].map((b) => n(b.innerText)).slice(0, 8),
+      onglet_actif: n((document.querySelector(".kf-lt .seg2.wide[role=tablist] button.on") || {}).innerText) || null,
+      onglets: [...document.querySelectorAll(".kf-lt .seg2.wide[role=tablist] button")].map((b) => n(b.innerText)).slice(0, 8),
       sections: [...document.querySelectorAll(".sec .sec-t")].map((x) => n(x.innerText)).slice(0, 8),
       titre: n((document.querySelector("h1, h2, .page-h, .sec-t") || {}).innerText).slice(0, 80) || null,
     },
   };
-}, { nom, baustelle, tagLabels, formes: [Number(betrag).toFixed(2).replace(".", ","), Number(betrag).toFixed(2)] });
+}, { nom, baustelle, tagLabels, formes: belegFormen(betrag) });
 
-const ongletParEmoji = (page, emoji) => page.evaluate((e) => {
-  const b = [...document.querySelectorAll(".seg2.wide button")].find((x) => (x.innerText || "").trim().startsWith(e));
+// 08.10.2026, audit du lot 5 (LAUF 3). DEUX BARRES `.seg2.wide` sur cet
+// écran : celle d'App.jsx (`ks-ansicht`, « ⛽ Leitstand (Anfragen &
+// Belege) », « 📊 Auswertung ») AU-DESSUS de celle du Leitstand
+// (`role=tablist`). `ongletSicher` lisait le PREMIER `button.on` du document,
+// c'est-à-dire « ⛽ Leitstand » de la barre du dessus : il ne voyait jamais
+// « 🧾 » actif, attendait huit secondes à chaque geste et, après
+// rechargement, accusait « l'onglet 🧾 n'est pas devenu actif » sur un écran
+// juste. On vise la barre du Leitstand, par l'ancre du volet.
+const LEITSTAND_REITER = { "⛽": "kraftstoff.reiter-anfragen", "🧾": "kraftstoff.reiter-belege", "↩": "kraftstoff.reiter-rueck" };
+const ongletParEmoji = (page, emoji) => page.evaluate(({ e, anker }) => {
+  const b = (anker && document.querySelector(`[data-anker="${anker}"]`))
+    || [...document.querySelectorAll(".kf-lt .seg2.wide[role=tablist] button")].find((x) => (x.innerText || "").trim().startsWith(e));
   if (!b) return false;
   b.scrollIntoView({ block: "center" }); b.click(); return true;
-}, emoji);
+}, { e: emoji, anker: LEITSTAND_REITER[emoji] || null });
 
 /** « −50,00 € » ou « -50,00 € » — l'app peut écrire l'un ou l'autre signe
  *  (Intl.NumberFormat vs. une composition manuelle) ; jamais un chiffre en dur. */
@@ -98,7 +112,7 @@ async function ongletSicher(page, emoji, sekunden = 8) {
   let actif = null;
   for (;;) {
     actif = await page.evaluate(() => {
-      const b = document.querySelector(".seg2.wide button.on");
+      const b = document.querySelector(".kf-lt .seg2.wide[role=tablist] button.on");
       return b ? String(b.innerText || "").replace(/\s+/g, " ").trim() : null;
     });
     if ((actif || "").startsWith(emoji) || Date.now() >= fin) break;
@@ -109,6 +123,13 @@ async function ongletSicher(page, emoji, sekunden = 8) {
 }
 
 const anfrageDuMonde = (nr) => (DATENSATZ.kosten || []).find((k) => k.quelle === "kraftstoff" && k.nr === nr);
+
+// 08.10.2026, audit du lot 5 : le montant qui distingue deux Belege est celui
+// du BELEG (« 🧾 Beleg: 300,00 € », « Eingabe behalten (300,00 €) »,
+// LeitstandBelege.jsx), pas « 300,00 » n'importe où : la même carte porte
+// aussi Vorschlag, Freigegeben et Gesendet, et une Anfrage libérée à 300 €
+// dont le Beleg vaut 250 € passait pour le Beleg de 300 € d'une autre.
+const belegFormen = (betrag) => { const x = Number(betrag).toFixed(2).replace(".", ","); return [`Beleg: ${x}`, `behalten (${x}`]; };
 
 // 11.09.2026 (LAUF 2) — LA DATE DE LA SCHICHT DISTINGUE DEUX BELEGE DU MEME HOMME.
 // La recette cherchait « la premiere carte de cet homme sur ce chantier » pour cliquer
@@ -153,10 +174,19 @@ export const probe = {
             .filter(({ c, t }) => t.includes(nom) && t.includes(baustelle) && !!c.querySelector(".kf-pruef"));
           const parTag = offen.filter(({ t }) => (tagLabels || []).some((l) => t.includes(l)));
           const parBetrag = offen.filter(({ t }) => (formes || []).some((f) => t.includes(f)));
-          const choisi = parTag[0] || (parBetrag.length === 1 ? parBetrag[0] : null) || (offen.length === 1 ? offen[0] : null);
+          // 08.10.2026, audit du lot 5 : la carte des Belege ne porte PAS la
+          // Schicht (LeitstandBelege.jsx : « 🛠 <chantier> » seul) ; la seule
+          // date qu'elle écrit est `tsLabel(transaktion.gesendetAm)`, le jour de
+          // la Freigabe. « parTag » est donc une coïncidence de calendrier, et
+          // le premier de la liste pouvait être le Beleg d'une autre Anfrage
+          // libérée ce jour-là. Le montant du Beleg décide d'abord, la date
+          // seulement en appoint, et jamais un « premier » parmi plusieurs.
+          const lesDeux = parTag.filter((x) => parBetrag.includes(x));
+          const choisi = (lesDeux.length === 1 ? lesDeux[0] : null) || (parBetrag.length === 1 ? parBetrag[0] : null)
+            || (!parBetrag.length && parTag.length === 1 ? parTag[0] : null) || (offen.length === 1 ? offen[0] : null);
           return { idx: choisi ? choisi.i : -1, total: cartes.length, offen: offen.length, parTag: parTag.length, parBetrag: parBetrag.length,
             texte: choisi ? choisi.t.slice(0, 500) : null };
-        }, { nom, baustelle: bName, tagLabels, formes: [Number(betrag).toFixed(2).replace(".", ","), Number(betrag).toFixed(2)] });
+        }, { nom, baustelle: bName, tagLabels, formes: belegFormen(betrag) });
         o.mesure(`geste:${g.id}:karte_wahl`, av);
         if (av.idx < 0) {
           // Peut-être déjà géprüft (essai précédent) : on le dit sans fabriquer un vert.
@@ -170,9 +200,11 @@ export const probe = {
             // `null` et la recette accusait « aucune Prüfung ouverte » alors que TOUT était geprüft. §7.13 : « déjà traitée se prouve
             // en comptant » — on compte donc les cartes de cet homme sur ce chantier qui portent « ✓ geprüft » (.kf-belegok) ET le montant.
             const fertig = alle.filter((x) => !!x.querySelector(".kf-belegok") && (formes || []).some((f) => n(x.innerText).includes(f)));
-            const c = duTages[0] || (parBetrag.length === 1 ? parBetrag[0] : null) || (alle.length === 1 ? alle[0] : null) || (fertig.length ? fertig[0] : null);
+            const lesDeux = duTages.filter((x) => parBetrag.includes(x));
+            const c = (lesDeux.length === 1 ? lesDeux[0] : null) || (parBetrag.length === 1 ? parBetrag[0] : null)
+              || (!parBetrag.length && duTages.length === 1 ? duTages[0] : null) || (alle.length === 1 ? alle[0] : null) || (fertig.length ? fertig[0] : null);
             return c ? { texte: n(c.innerText).slice(0, 400), abgeschlossen: !!c.querySelector(".kf-belegok"), anzahl: alle.length, amTag: duTages.length, fertig: fertig.length } : { texte: null, abgeschlossen: false, fertig: fertig.length, anzahl: alle.length, amTag: 0 };
-          }, { nom, baustelle: bName, tagLabels, formes: [Number(betrag).toFixed(2).replace(".", ","), Number(betrag).toFixed(2)] });
+          }, { nom, baustelle: bName, tagLabels, formes: belegFormen(betrag) });
           // 11.09.2026 — une carte plus ancienne du même homme sur le même chantier ne vaut
           // jamais « déjà géprüft » pour CE Beleg : on compte les cartes que le monde attend
           // (toutes les Anfragen de l'homme sur ce chantier jusqu'au jour du geste).

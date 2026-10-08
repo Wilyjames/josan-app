@@ -20,11 +20,26 @@ async function connecte(page, o) {
   return m.ok;
 }
 
+// 08.10.2026, audit du lot 5 : l'écran porte deux `.seg2.wide` (celle
+// d'App.jsx, `ks-ansicht`, au-dessus du Leitstand). On vise le volet par son
+// ancre (KraftstoffLeitstand.jsx, `kraftstoff.reiter-rueck`).
 const ongletParEmoji = (page, emoji) => page.evaluate((e) => {
-  const b = [...document.querySelectorAll(".seg2.wide button")].find((x) => (x.innerText || "").trim().startsWith(e));
+  const anker = { "⛽": "kraftstoff.reiter-anfragen", "🧾": "kraftstoff.reiter-belege", "↩": "kraftstoff.reiter-rueck" }[e];
+  const b = (anker && document.querySelector(`[data-anker="${anker}"]`))
+    || [...document.querySelectorAll(".kf-lt .seg2.wide[role=tablist] button")].find((x) => (x.innerText || "").trim().startsWith(e));
   if (!b) return false;
   b.scrollIntoView({ block: "center" }); b.click(); return true;
 }, emoji);
+
+// 08.10.2026, audit du lot 5 : le volet ↩ rend TROIS sortes de cartes
+// (LeitstandRueckzahlungen.jsx) : les Fälle « ⛽ » (rouges), les Differenzen
+// de Beleg « 🧾 » (orange tant qu'ouvertes, puce verte une fois réglées) et
+// les Rückzahlungen « 👤 » (orange ouvertes, puce verte erledigt). « La
+// première carte orange, ou à puce verte, qui porte le nom » pouvait donc
+// être une Differenz de Beleg : PASS lu sur la mauvaise fiche, ou clic « ✓ »
+// sur la mauvaise carte. On ne lit et ne touche que les cartes « 👤 »
+// (le test `istR` est recopié dans chaque lecture : une fonction de Node ne
+// traverse pas `page.evaluate`).
 
 export const probe = {
   nom: "rz-ks-rueckzahlung",
@@ -49,7 +64,8 @@ export const probe = {
         // second « anfordern » sur une créance déjà soldée.
         const dejaErledigt = await page.evaluate((nom) => {
           const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
-          const c = [...document.querySelectorAll(".kf-item")].find((x) => n(x.innerText).includes(nom) && x.querySelector(".kf-chip.gruen"));
+          const istR = (x) => n((x.querySelector(".kf-item-t") || {}).innerText).startsWith("👤");
+          const c = [...document.querySelectorAll(".kf-item")].find((x) => istR(x) && n(x.innerText).includes(nom) && x.querySelector(".kf-chip.gruen"));
           return c ? n(c.innerText).slice(0, 300) : null;
         }, nom);
         if (dejaErledigt) {
@@ -85,7 +101,8 @@ export const probe = {
           await warten(500);
           offene = await page.evaluate((nom) => {
             const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
-            const c = [...document.querySelectorAll(".kf-item.orange")].find((x) => n(x.innerText).includes(nom));
+            const istR = (x) => n((x.querySelector(".kf-item-t") || {}).innerText).startsWith("👤");
+            const c = [...document.querySelectorAll(".kf-item.orange")].find((x) => istR(x) && n(x.innerText).includes(nom));
             return c ? n(c.innerText).slice(0, 300) : null;
           }, nom);
           if (offene) break;
@@ -97,7 +114,8 @@ export const probe = {
         // « fehlendes Geld ») — le bouton marqué par son ✓, pas son mot.
         const zurueckgezahlt = await page.evaluate((nom) => {
           const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
-          const c = [...document.querySelectorAll(".kf-item.orange")].find((x) => n(x.innerText).includes(nom));
+          const istR = (x) => n((x.querySelector(".kf-item-t") || {}).innerText).startsWith("👤");
+          const c = [...document.querySelectorAll(".kf-item.orange")].find((x) => istR(x) && n(x.innerText).includes(nom));
           const b = c && [...c.querySelectorAll("button")].find((x) => (x.innerText || "").trim().startsWith("✓"));
           if (!b) return false;
           b.scrollIntoView({ block: "center" }); b.click(); return true;
@@ -110,7 +128,8 @@ export const probe = {
           await warten(500);
           erledigt = await page.evaluate((nom) => {
             const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
-            const c = [...document.querySelectorAll(".kf-item")].find((x) => n(x.innerText).includes(nom) && x.querySelector(".kf-chip.gruen"));
+            const istR = (x) => n((x.querySelector(".kf-item-t") || {}).innerText).startsWith("👤");
+            const c = [...document.querySelectorAll(".kf-item")].find((x) => istR(x) && n(x.innerText).includes(nom) && x.querySelector(".kf-chip.gruen"));
             return c ? n(c.innerText).slice(0, 300) : null;
           }, nom);
           if (erledigt && hatBetrag(erledigt, betrag)) break;

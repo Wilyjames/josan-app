@@ -84,6 +84,75 @@ function bueroKarteChamp(page, { labelExact = null, dateInput = false, wert }) {
   }, { labelExact, dateInput, wert });
 }
 
+/** 08.10.2026, audit du lot 5 (LAUF 3) : LE CHAMP « Mitarbeiter » N'EST PLUS
+ *  UN <select>. BueroTab.jsx le rend par une JosanWahl (clause 459) : un
+ *  bouton `.jw-knopf` dans le label, et des lignes `.jw-blatt .jw-zeile` qui
+ *  n'existent que feuille ouverte, posées dans le corps du document. La
+ *  recette cherchait `input, select` dans le label, ne trouvait rien, et
+ *  rendait BLOCKED « champ Mitarbeiter absent » sur CHAQUE geste. La ligne se
+ *  choisit par le NOM affiché (l'option porte `m.name`, sa valeur `m.id`
+ *  n'est pas dans le DOM), et le choix se relit sur le bouton. */
+async function mitarbeiterWaehlen(page, { maId, nom }) {
+  const etat = await page.evaluate(() => {
+    const directText = (el) => [...el.childNodes].filter((no) => no.nodeType === 3)
+      .map((no) => no.textContent).join(" ").replace(/\s+/g, " ").trim().toLowerCase();
+    const karte = [...document.querySelectorAll(".uk-karte")]
+      .find((k) => { const h = k.querySelector(".uk-name"); return h && /Büro-Tag erfassen/.test(h.innerText || ""); });
+    if (!karte) return { ok: false, grund: "carte « Büro-Tag erfassen » absente : droit refusé (domaine buero) ou mois clos" };
+    const lab = [...karte.querySelectorAll(".fgrid > label")].find((l) => directText(l) === "mitarbeiter");
+    if (!lab) return { ok: false, grund: "champ « Mitarbeiter » absent de la carte" };
+    if (lab.querySelector("select")) return { ok: true, nativ: true };
+    const k = lab.querySelector(".jw-knopf");
+    if (!k) return { ok: false, grund: "champ « Mitarbeiter » sans liste (ni <select> ni JosanWahl)" };
+    if (k.getAttribute("aria-expanded") !== "true") k.click();
+    return { ok: true, nativ: false };
+  });
+  if (!etat.ok) return etat;
+  if (etat.nativ) return bueroKarteChamp(page, { labelExact: "Mitarbeiter", wert: maId });
+  let r = null;
+  for (let i = 0; i < 8 && !r; i++) {
+    await new Promise((res) => setTimeout(res, 250));
+    r = await page.evaluate((nom) => {
+      const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+      const zeilen = [...document.querySelectorAll(".jw-blatt .jw-zeile")];
+      if (!zeilen.length) return null;
+      const z = zeilen.find((x) => n((x.querySelector(".jw-zeile-t") || x).textContent) === nom);
+      if (!z) return { ok: false, grund: `Mitarbeiter « ${nom} » absent de la liste (lignes : ${zeilen.map((x) => n(x.textContent)).slice(0, 16).join(", ")})` };
+      if (z.disabled) return { ok: false, grund: `Mitarbeiter « ${nom} » gesperrt dans la liste` };
+      z.click();
+      return { ok: true };
+    }, nom);
+  }
+  if (!r) return { ok: false, grund: "la liste « Mitarbeiter » ne s'est pas ouverte" };
+  if (!r.ok) { await page.keyboard.press("Escape").catch(() => null); return r; }
+  await new Promise((res) => setTimeout(res, 300));
+  const lu = await page.evaluate(() => {
+    const karte = [...document.querySelectorAll(".uk-karte")]
+      .find((k) => { const h = k.querySelector(".uk-name"); return h && /Büro-Tag erfassen/.test(h.innerText || ""); });
+    const w = karte && karte.querySelector(".jw-knopf .jw-wert");
+    return w ? String(w.textContent || "").replace(/\s+/g, " ").trim() : null;
+  });
+  return lu === nom ? { ok: true, texte: lu } : { ok: false, grund: `la liste « Mitarbeiter » montre « ${lu} » après le choix de « ${nom} »` };
+}
+
+/** 08.10.2026, audit du lot 5 : le tableau BÜRO-STUNDEN ne montre que le mois
+ *  de son champ `input[type=month]` (BueroTab.jsx, `monat`, posé au montage
+ *  sur le mois de l'horloge). Un geste d'un autre mois (rejeu, ou jour
+ *  joué après minuit le 1er) relisait un tableau qui ne pouvait pas porter sa
+ *  ligne. On pose le mois du geste avant de lire. */
+const monatSetzen = (page, ym) => page.evaluate((ym) => {
+  const sec = [...document.querySelectorAll("section.sec")]
+    .find((s) => /BÜRO-STUNDEN/.test((s.querySelector(".sec-t") || {}).innerText || ""));
+  const el = sec && sec.querySelector('input[type="month"]');
+  if (!el) return { ok: false };
+  if (el.value === ym) return { ok: true, schon: true };
+  const setter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, "value").set;
+  setter.call(el, ym);
+  el.dispatchEvent(new Event("input", { bubbles: true }));
+  el.dispatchEvent(new Event("change", { bubbles: true }));
+  return { ok: el.value === ym };
+}, ym);
+
 /** Diagnostic : ce que la carte « Büro-Tag erfassen » affiche EN CE MOMENT
  *  dans ses champs (le `.value` réel des éléments du DOM) — pour distinguer
  *  un champ mal posé d'une porte qui refuse en silence (toast). */
@@ -93,11 +162,12 @@ function bueroKarteLire(page) {
       .find((k) => { const h = k.querySelector(".uk-name"); return h && /Büro-Tag erfassen/.test(h.innerText || ""); });
     if (!karte) return { ok: false };
     const sel = karte.querySelector("select");
+    const jw = karte.querySelector(".jw-knopf .jw-wert");
     const dateInp = karte.querySelector('input[type="date"]');
     const textInps = [...karte.querySelectorAll('input:not([type="date"])')];
     return {
       ok: true,
-      maId: sel ? sel.value : null,
+      maId: sel ? sel.value : (jw ? String(jw.textContent || "").trim() : null),
       datum: dateInp ? dateInp.value : null,
       texteInputs: textInps.map((i) => i.value),
     };
@@ -143,9 +213,16 @@ const bueroLignesLire = (page, { maNom, datum }) => page.evaluate(({ maNom, datu
     };
   }
   const rows = [...table.querySelectorAll("tbody > tr")].filter((tr) => tr.querySelectorAll("td").length >= 6);
+  // 08.10.2026, audit du lot 5 : la colonne Datum s'écrit par `berlinDatum`
+  // (« 26.11.2026 », lib/dates.js), jamais en ISO. L'égalité avec « 2026-11-26 »
+  // ne tenait jamais : la ligne déjà contrôlée n'était pas vue (un rejeu
+  // RESAISISSAIT le Bürotag, doublant la paie), et la ligne fraîche non plus.
+  const [y, m, d] = String(datum).split("-");
+  const datumDe = d ? `${d}.${m}.${y}` : datum;
   const candidats = rows.filter((tr) => {
     const tds = tr.querySelectorAll("td");
-    return n(tds[0].innerText) === datum && n(tds[1].innerText).includes(maNom);
+    const t0 = n(tds[0].innerText);
+    return (t0 === datum || t0 === datumDe) && n(tds[1].innerText).includes(maNom);
   });
   return {
     section: true, table: true,
@@ -169,9 +246,12 @@ const bueroValidierenKlick = (page, { maNom, datum }) => page.evaluate(({ maNom,
     .find((t) => /Validiert/i.test((t.querySelector("thead") || {}).innerText || ""));
   if (!table) return { ok: false, grund: "tableau des écritures du mois absent" };
   const rows = [...table.querySelectorAll("tbody > tr")].filter((tr) => tr.querySelectorAll("td").length >= 6);
+  const [y, m, d] = String(datum).split("-");
+  const datumDe = d ? `${d}.${m}.${y}` : datum;
   const candidats = rows.filter((tr) => {
     const tds = tr.querySelectorAll("td");
-    return n(tds[0].innerText) === datum && n(tds[1].innerText).includes(maNom);
+    const t0 = n(tds[0].innerText);
+    return (t0 === datum || t0 === datumDe) && n(tds[1].innerText).includes(maNom);
   });
   const nonValidees = candidats.filter((tr) => [...tr.querySelectorAll("button")].some((b) => n(b.textContent) === "Validieren"));
   const cible = nonValidees[nonValidees.length - 1];
@@ -222,6 +302,9 @@ export const probe = {
         const { maId, von, bis } = g.params;
         const datum = g.tag;
         const nom = maName(maId);
+        const mon = await monatSetzen(page, String(datum).slice(0, 7));
+        o.mesure(`monat_${g.id}`, mon);
+        if (mon.ok && !mon.schon) await o.attendre(1200);
 
         // 11.09.2026 (LAUF 2) — UN BÜROTAG NE SE SAISIT PAS DEUX FOIS. La saisie
         // AJOUTE une ligne : rejouer le geste après un faux rouge doublerait les
@@ -249,7 +332,7 @@ export const probe = {
         // va directement au contrôle (le bouton « Validieren » de la ligne).
         const dejaOffen = (dejaLa.lignes || []).find((l) => l.aBoutonValider);
 
-        const pMa = dejaOffen ? { ok: true, saute: true } : await bueroKarteChamp(page, { labelExact: "Mitarbeiter", wert: maId });
+        const pMa = dejaOffen ? { ok: true, saute: true } : await mitarbeiterWaehlen(page, { maId, nom });
         o.mesure(`champ_mitarbeiter_${g.id}`, pMa);
         if (!pMa.ok) { gesteErgebnis(o, g, "BLOCKED", null, pMa.grund); continue; }
         await o.attendre(300);
@@ -294,7 +377,7 @@ export const probe = {
         for (let tour = 0; tour < 120; tour++) {
           await o.attendre(500);
           if (tour === 50) {
-            try { await page.reload({ waitUntil: "networkidle2" }); await o.attendre(3000); await naviZu(page, o, "VERWALTUNG", "Lohn (automatisch)"); await o.attendre(1500); await klick(page, "Büro", { genau: true }); await o.attendre(1500); } catch { /* la relecture dira */ }
+            try { await page.reload({ waitUntil: "networkidle2" }); await o.attendre(3000); await naviZu(page, o, "VERWALTUNG", "Lohn (automatisch)"); await o.attendre(1500); await klick(page, "Büro", { genau: true }); await o.attendre(1500); await monatSetzen(page, String(datum).slice(0, 7)); await o.attendre(1200); } catch { /* la relecture dira */ }
           }
           apresSaisie = await bueroLignesLire(page, { maNom: nom, datum });
           if ((apresSaisie.lignes || []).some((l) => l.aBoutonValider || l.valide)) break;

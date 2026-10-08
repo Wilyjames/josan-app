@@ -134,7 +134,11 @@ async function sperreBuero(page, o) {
   if (!seg.ok) return { statut: "BLOCKED", grund: seg.grund };
   const lu = (await bisWahr(() => bueroLesen(page), (l) => l.da && l.zeilen.length > 0, 25)).lu;
   if (!lu || !lu.da) return { statut: "BLOCKED", grund: "section BÜRO-STUNDEN absente" };
-  const zeilenSept = lu.zeilen.filter((z) => /^2026-09/.test(z.tds[0]));
+  // 08.10.2026, audit du lot 5 : la date de la ligne s'écrit « 29.09.2026 »
+  // (berlinDatum) ; le seul motif ISO ne trouvait AUCUNE ligne de septembre,
+  // et « aucun bouton sur zéro ligne » rendait PASS sans avoir rien regardé.
+  const zeilenSept = lu.zeilen.filter((z) => /^2026-09|^\d\d\.09\.2026/.test(z.tds[0]));
+  if (!zeilenSept.length) return { statut: "BLOCKED", grund: `aucune ligne Büro de septembre lue dans la section (${lu.zeilen.length} ligne(s), dates : ${lu.zeilen.map((z) => z.tds[0]).slice(0, 6).join(", ")}) : le refus ne se prouve pas sur zéro ligne` };
   const knoepfeSept = zeilenSept.flatMap((z) => z.knoepfe);
   const verschlossen = (lu.chipGeschlossen || lu.karteGeschlossen) && !lu.karteErfassen && !knoepfeSept.some((k) => /Validieren|Korrigieren|Zurücknehmen|×/.test(k));
   return {
@@ -413,8 +417,13 @@ async function freigeben(page, o, nom) {
   return { ok: true, toast: toast.treffer && toast.treffer.texte, zeile: nach.lu };
 }
 
-/** La ligne Büro de `datum` / `nom` (tds : Datum, Mitarbeiter, Std., Notiz, Erfasst von, Validiert). */
-const bueroZeile = (lu, datum, nom) => (lu && lu.zeilen || []).find((z) => z.tds[0] === datum && z.tds[1] === nom) || null;
+/** La ligne Büro de `datum` / `nom` (tds : Datum, Mitarbeiter, Std., Notiz, Erfasst von, Validiert).
+ *  08.10.2026, audit du lot 5 : la colonne Datum s'écrit par `berlinDatum`
+ *  (« 29.09.2026 », BueroTab.jsx, lib/dates.js), jamais en ISO. L'égalité
+ *  avec « 2026-09-29 » ne tenait jamais : la ligne à corriger restait
+ *  « introuvable ». On accepte les deux écritures. */
+const datumDe = (iso) => { const [y, m, d] = String(iso || "").split("-"); return d ? `${d}.${m}.${y}` : String(iso || ""); };
+const bueroZeile = (lu, datum, nom) => (lu && lu.zeilen || []).find((z) => (z.tds[0] === datum || z.tds[0] === datumDe(datum)) && z.tds[1] === nom) || null;
 
 async function bueroKorrigieren(page, o, { datum, nom }) {
   const seg = await zumBueroSeptember(page, o);
@@ -425,36 +434,59 @@ async function bueroKorrigieren(page, o, { datum, nom }) {
   o.mesure("wieder:korrektur_zeile_vorher", { zeile: zeileVor, summe: vor && vor.summe });
   if (!zeileVor) return { ok: false, grund: `ligne Büro ${datum} / ${nom} introuvable` };
   if (!zeileVor.knoepfe.some((k) => /Korrigieren/.test(k))) return { ok: false, grund: `la ligne ${datum} / ${nom} n'offre pas « Korrigieren » (boutons : ${JSON.stringify(zeileVor.knoepfe)})` };
-  const oeffnen = await page.evaluate(({ datum, nom }) => {
+  const oeffnen = await page.evaluate(({ datum, de, nom }) => {
     const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
     const sec = [...document.querySelectorAll("section.sec")].find((x) => /BÜRO-STUNDEN/.test((x.querySelector(".sec-t") || {}).innerText || ""));
-    const tr = [...sec.querySelectorAll("tbody tr")].find((r) => { const tds = [...r.querySelectorAll("td")].map((td) => n(td.innerText)); return tds[0] === datum && tds[1] === nom; });
+    const tr = [...sec.querySelectorAll("tbody tr")].find((r) => { const tds = [...r.querySelectorAll("td")].map((td) => n(td.innerText)); return (tds[0] === datum || tds[0] === de) && tds[1] === nom; });
     const b = tr && [...tr.querySelectorAll("button")].find((x) => /Korrigieren/.test(n(x.innerText)));
     if (!b) return false;
     b.scrollIntoView({ block: "center" }); b.click(); return true;
-  }, { datum, nom });
+  }, { datum, de: datumDe(datum), nom });
   if (!oeffnen) return { ok: false, grund: "« ✎ Korrigieren » n'a pas pu être cliqué" };
   await warten(700);
-  const pose = await page.evaluate(({ bis, stunden, grund }) => {
+  // buero.js#bearbeiten préfère « oder Std. » quand il est renseigné (l.283) — et le formulaire le pré-remplit
+  // avec l'ancienne valeur : mesuré le 11.09 (21 h 47), bis passait à 12:30 et les heures restaient à 4.
+  // On pose donc les DEUX, cohérents : 08:00-12:30 = 4,5 h.
+  // 08.10.2026, audit du lot 5 : UN CHAMP PAR APPEL, une pause entre deux.
+  // Les champs de la carte écrivent `setKorrForm({ ...korrForm, x })` sur le
+  // `korrForm` du DERNIER rendu (BueroTab.jsx) : posés dans le même bloc
+  // synchrone, « oder Std. » réécrivait le formulaire d'avant et emportait
+  // le « bis » posé une ligne plus haut (la faute que rz-lohn-buero décrit
+  // dans son en-tête).
+  const feldSetzen = (marque, wert) => page.evaluate(({ marque, wert }) => {
     const n = (s) => String(s || "").replace(/\s+/g, " ").trim().toLowerCase();
     const karte = [...document.querySelectorAll(".uk-karte")].find((k) => /Büro-Stunden korrigieren/.test((k.querySelector(".uk-name") || {}).innerText || ""));
-    if (!karte) return { ok: false, grund: "carte « Büro-Stunden korrigieren » absente" };
+    if (!karte) return null;
     const direct = (el) => [...el.childNodes].filter((c) => c.nodeType === 3).map((c) => c.textContent).join(" ");
-    const setzen = (marque, wert) => {
-      const lab = [...karte.querySelectorAll("label")].find((l) => n(direct(l)) === n(marque) || n(direct(l)).startsWith(n(marque)));
-      const el = lab && lab.querySelector("input, textarea");
-      if (!el) return false;
-      const proto = el.tagName === "TEXTAREA" ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype;
-      const setter = Object.getOwnPropertyDescriptor(proto, "value").set;
-      el.focus(); setter.call(el, wert);
-      el.dispatchEvent(new Event("input", { bubbles: true })); el.dispatchEvent(new Event("change", { bubbles: true }));
-      return true;
-    };
-    // buero.js#bearbeiten préfère « oder Std. » quand il est renseigné (l.283) — et le formulaire le pré-remplit
-    // avec l'ancienne valeur : mesuré le 11.09 (21 h 47), bis passait à 12:30 et les heures restaient à 4.
-    // On pose donc les DEUX, cohérents : 08:00-12:30 = 4,5 h.
-    return { ok: true, bis: setzen("bis", bis), stunden: setzen("oder Std.", stunden), grund: setzen("Grund der Korrektur", grund) };
-  }, { bis: "12:30", stunden: "4.5", grund: GRUND_KORREKTUR });
+    const lab = [...karte.querySelectorAll("label")].find((l) => n(direct(l)) === n(marque) || n(direct(l)).startsWith(n(marque)));
+    const el = lab && lab.querySelector("input, textarea");
+    if (!el) return false;
+    const proto = el.tagName === "TEXTAREA" ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype;
+    const setter = Object.getOwnPropertyDescriptor(proto, "value").set;
+    el.focus(); setter.call(el, wert);
+    el.dispatchEvent(new Event("input", { bubbles: true })); el.dispatchEvent(new Event("change", { bubbles: true }));
+    return true;
+  }, { marque, wert });
+  const pose = { ok: true };
+  pose.bis = await feldSetzen("bis", "12:30");
+  if (pose.bis === null) { pose.ok = false; pose.grund = "carte « Büro-Stunden korrigieren » absente"; }
+  else {
+    await warten(500);
+    pose.stunden = await feldSetzen("oder Std.", "4.5");
+    await warten(500);
+    pose.grund = await feldSetzen("Grund der Korrektur", GRUND_KORREKTUR);
+    await warten(300);
+    // Relecture : les deux valeurs doivent avoir survécu l'une à l'autre.
+    pose.relu = await page.evaluate(() => {
+      const n = (s) => String(s || "").replace(/\s+/g, " ").trim().toLowerCase();
+      const karte = [...document.querySelectorAll(".uk-karte")].find((k) => /Büro-Stunden korrigieren/.test((k.querySelector(".uk-name") || {}).innerText || ""));
+      const direct = (el) => [...el.childNodes].filter((c) => c.nodeType === 3).map((c) => c.textContent).join(" ");
+      const wert = (m) => { const l = karte && [...karte.querySelectorAll("label")].find((x) => n(direct(x)) === m); const el = l && l.querySelector("input"); return el ? el.value : null; };
+      return { bis: wert("bis"), stunden: wert("oder std.") };
+    });
+    if (!pose.relu || pose.relu.bis !== "12:30") pose.bis = false;
+    if (!pose.relu || String(pose.relu.stunden) !== "4.5") pose.stunden = false;
+  }
   o.mesure("wieder:korrektur_pose", pose);
   if (!pose.ok || !pose.bis || !pose.stunden || !pose.grund) return { ok: false, grund: `formulaire de correction : ${JSON.stringify(pose)}` };
   await warten(600);
@@ -477,13 +509,13 @@ async function bueroKorrigieren(page, o, { datum, nom }) {
   // Revalider : « seules les heures VALIDÉES font foi » (BueroTab).
   let valide = zeileNach.valide;
   if (!valide && zeileNach.knoepfe.some((k) => /^Validieren$/.test(k))) {
-    await page.evaluate(({ datum, nom }) => {
+    await page.evaluate(({ datum, de, nom }) => {
       const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
       const sec = [...document.querySelectorAll("section.sec")].find((x) => /BÜRO-STUNDEN/.test((x.querySelector(".sec-t") || {}).innerText || ""));
-      const tr = [...sec.querySelectorAll("tbody tr")].find((r) => { const tds = [...r.querySelectorAll("td")].map((td) => n(td.innerText)); return tds[0] === datum && tds[1] === nom; });
+      const tr = [...sec.querySelectorAll("tbody tr")].find((r) => { const tds = [...r.querySelectorAll("td")].map((td) => n(td.innerText)); return (tds[0] === datum || tds[0] === de) && tds[1] === nom; });
       const b = tr && [...tr.querySelectorAll("button")].find((x) => /^Validieren$/.test(n(x.innerText)));
       if (b) b.click();
-    }, { datum, nom });
+    }, { datum, de: datumDe(datum), nom });
     const v = await bisWahr(() => bueroLesen(page), (l) => { const z = bueroZeile(l, datum, nom); return !!z && z.valide; }, 30);
     valide = v.ok;
     o.mesure("wieder:korrektur_validiert", { valide, zeile: bueroZeile(v.lu, datum, nom) });
@@ -496,7 +528,47 @@ async function nachweisPdf(page, o, { nom }) {
   const seg = await segment(page, "Nachweis");
   if (!seg) return { ok: false, grund: "segment « Nachweis » introuvable" };
   await warten(1200);
-  const wahl = await page.evaluate(({ nom }) => {
+  // 08.10.2026, audit du lot 5 : les deux listes du Nachweis (Mitarbeiter,
+  // Monat) sont des JosanWahl (NachweisTab.jsx, clause 459) et non plus des
+  // `select.inp` : la lecture native rendait « Mitarbeiter absent du choix ».
+  // On les pilote par leur bouton (`.jw-knopf`, le premier = Mitarbeiter, le
+  // second = Monat, dans la rangée qui porte « AZK Vormonat »), et l'ancienne
+  // voie native reste servie si un <select> revient.
+  const jwKnoepfe = () => page.evaluate(() => {
+    const lab = [...document.querySelectorAll(".kf-lt-akt label")].find((l) => /AZK Vormonat/.test(l.textContent || ""));
+    const reihe = lab && lab.closest(".kf-lt-akt");
+    return reihe ? [...reihe.querySelectorAll(".jw-knopf")].length : 0;
+  });
+  const jwWaehlen = async (idx, ziel) => {
+    const auf = await page.evaluate((idx) => {
+      const lab = [...document.querySelectorAll(".kf-lt-akt label")].find((l) => /AZK Vormonat/.test(l.textContent || ""));
+      const k = lab && [...lab.closest(".kf-lt-akt").querySelectorAll(".jw-knopf")][idx];
+      if (!k) return false;
+      if (k.getAttribute("aria-expanded") !== "true") k.click();
+      return true;
+    }, idx);
+    if (!auf) return false;
+    await warten(350);
+    const r = await page.evaluate((ziel) => {
+      const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+      const z = [...document.querySelectorAll(".jw-blatt .jw-zeile")].find((x) => n((x.querySelector(".jw-zeile-t") || x).textContent) === ziel);
+      if (!z || z.disabled) return false;
+      z.click(); return true;
+    }, ziel);
+    if (!r) await page.keyboard.press("Escape").catch(() => null);
+    return r;
+  };
+  if (await jwKnoepfe() >= 2) {
+    const ma = await jwWaehlen(0, nom);
+    await warten(1200);
+    const septLabel = new Intl.DateTimeFormat("de-DE", { month: "long", year: "numeric" }).format(new Date(Date.UTC(2026, 8, 1)));
+    const mon = ma ? await jwWaehlen(1, septLabel) : false;
+    o.mesure("wieder:nachweis_wahl", { ma, monat: mon, liste: "JosanWahl" });
+    if (!ma) return { ok: false, grund: `Mitarbeiter « ${nom} » absent du choix du Nachweis (JosanWahl)` };
+    if (!mon) return { ok: false, grund: `mois « ${septLabel} » absent du choix du Nachweis (JosanWahl)` };
+    await warten(1500);
+  }
+  const wahl = (await jwKnoepfe()) >= 2 ? { ma: true, monat: true, jw: true } : await page.evaluate(({ nom }) => {
     const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
     const setzen = (sel, wert) => {
       const opt = [...sel.options].find((x) => x.value === wert || n(x.text) === n(wert));

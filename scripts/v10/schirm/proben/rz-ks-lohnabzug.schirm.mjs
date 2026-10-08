@@ -16,8 +16,13 @@ async function connecte(page, o) {
   return m.ok;
 }
 
+// 08.10.2026, audit du lot 5 : l'écran porte deux `.seg2.wide` (celle
+// d'App.jsx, `ks-ansicht`, au-dessus du Leitstand). On vise le volet par son
+// ancre (KraftstoffLeitstand.jsx), jamais « le premier bouton à cet emoji ».
 const ongletParEmoji = (page, emoji) => page.evaluate((e) => {
-  const b = [...document.querySelectorAll(".seg2.wide button")].find((x) => (x.innerText || "").trim().startsWith(e));
+  const anker = { "⛽": "kraftstoff.reiter-anfragen", "🧾": "kraftstoff.reiter-belege", "↩": "kraftstoff.reiter-rueck" }[e];
+  const b = (anker && document.querySelector(`[data-anker="${anker}"]`))
+    || [...document.querySelectorAll(".kf-lt .seg2.wide[role=tablist] button")].find((x) => (x.innerText || "").trim().startsWith(e));
   if (!b) return false;
   b.scrollIntoView({ block: "center" }); b.click(); return true;
 }, emoji);
@@ -78,7 +83,10 @@ export const probe = {
             const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
             const l = [...document.querySelectorAll(".kf-saldozeile")].find((x) => n(x.innerText).includes(nom));
             const v = l && [...l.querySelectorAll("button, summary, span, a, div")].find((x) => /^Verlauf/.test(n(x.innerText)) && x.getBoundingClientRect().width > 0 && !x.querySelector("button"));
-            if (v) v.click();
+            // 08.10.2026, audit du lot 5 : « Verlauf (n) ▾ » BASCULE
+            // (LeitstandBelege.jsx, setVerlaufVon) ; déjà ouvert (« ▴ »), un
+            // second clic le refermait avant la lecture.
+            if (v && !/▴/.test(n(v.innerText))) v.click();
           }, nom);
           await warten(800);
           const abzug = await page.evaluate(({ nom, formes }) => {

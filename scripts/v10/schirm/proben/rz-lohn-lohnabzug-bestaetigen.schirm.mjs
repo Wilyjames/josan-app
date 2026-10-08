@@ -27,7 +27,7 @@
 //
 //  params : { maId, betrag }
 // ============================================================
-import { gestenLesen, gesteErgebnis, maName, klick, hatBetrag, wartenAufText, schreibungenAbwarten } from "./_vt2609-kampagne.mjs";
+import { gestenLesen, gesteErgebnis, maName, klick, hatBetrag, wartenAufText, schreibungenAbwarten, DATENSATZ } from "./_vt2609-kampagne.mjs";
 import { aufDerMaison, naviZu } from "./_a9-navi.mjs";
 
 /** Le début de la sonde, SOUS LE COMPTE DU LOHN — jamais l'Administrator
@@ -55,25 +55,40 @@ const istAbgezogen = (chip) => /abgezogen|abgerechnet/i.test(String(chip || ""))
 /** Les lignes `.kf-saldozeile` (section KRAFTSTOFF-ABZÜGE, AbzugZeile) qui
  *  nomment ce Mitarbeiter : leur montant, leur chip de statut, et si le
  *  bouton « Abzug bestätigen » (statut vorgeschlagen) s'y offre encore. */
-const ksZeilesLire = (page, nom) => page.evaluate((nom) => {
+// ============================================================
+//  08.10.2026, AUDIT DU LOT 5 (LAUF 3) : LE MOIS DE LA LIGNE.
+//  Le LAUF 3 propose les MÊMES retenues que le LAUF 2 (M03 50 €, M09 100 €,
+//  M13 50 €, M05 25 €, M11 35 €, M02 30 €), et les lignes de septembre sont
+//  toujours là, « ✓ Abgezogen ». Si la proposition du lauf n'était pas encore
+//  posée, la ligne de septembre au même montant rendait PASS « déjà
+//  abgezogen » : un vert qui ne disait rien du lauf. Chaque ligne porte son
+//  mois de paie (AbzugZeile, `<span class="fns">{l.monat}</span>`, « 2026-12 »,
+//  posé par `lohnabzugVorschlagen` au mois de l'horloge) : on ne retient que
+//  les lignes des mois du lauf (datensatz.json, `periode.monate`).
+// ============================================================
+const MONATE = (DATENSATZ.periode && DATENSATZ.periode.monate) || [];
+const ksZeilesLire = (page, nom) => page.evaluate(({ nom, monate }) => {
   const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
   return [...document.querySelectorAll(".kf-saldozeile")]
     .filter((z) => { const el = z.querySelector(".kf-saldozeile-n"); return el && n(el.innerText).includes(nom); })
     .map((z) => ({
       nom: n((z.querySelector(".kf-saldozeile-n") || {}).innerText || ""),
       betrag: n((z.querySelector(".kf-bew-b") || {}).innerText || ""),
+      monat: n((z.querySelector(":scope > .fns") || {}).innerText || "").slice(0, 7),
       chip: n((z.querySelector(".kf-chip") || {}).innerText || ""),
       aBoutonBestaetigen: [...z.querySelectorAll("button")].some((b) => n(b.textContent).includes("Abzug bestätigen")),
-    }));
-}, nom);
+    }))
+    .filter((z) => !monate.length || monate.includes(z.monat));
+}, { nom, monate: MONATE });
 
 /** Clique « 💶 Abzug bestätigen » sur la ligne de ce Mitarbeiter dont le
  *  montant contient EXACTEMENT `zifferMuster` (« 50,00 ») et qui offre
  *  encore le bouton (statut vorgeschlagen). */
-const ksBestaetigenKlick = (page, { nom, zifferMuster }) => page.evaluate(({ nom, zifferMuster }) => {
+const ksBestaetigenKlick = (page, { nom, zifferMuster }) => page.evaluate(({ nom, zifferMuster, monate }) => {
   const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
   const zeilen = [...document.querySelectorAll(".kf-saldozeile")]
-    .filter((z) => { const el = z.querySelector(".kf-saldozeile-n"); return el && n(el.innerText).includes(nom); });
+    .filter((z) => { const el = z.querySelector(".kf-saldozeile-n"); return el && n(el.innerText).includes(nom); })
+    .filter((z) => !monate.length || monate.includes(n((z.querySelector(":scope > .fns") || {}).innerText || "").slice(0, 7)));
   const cible = zeilen.find((z) => {
     const betragTxt = n((z.querySelector(".kf-bew-b") || {}).innerText || "");
     const btn = [...z.querySelectorAll("button")].find((b) => n(b.textContent).includes("Abzug bestätigen"));
@@ -83,7 +98,7 @@ const ksBestaetigenKlick = (page, { nom, zifferMuster }) => page.evaluate(({ nom
   const btn = [...cible.querySelectorAll("button")].find((b) => n(b.textContent).includes("Abzug bestätigen"));
   btn.click();
   return { ok: true };
-}, { nom, zifferMuster });
+}, { nom, zifferMuster, monate: MONATE });
 
 export const probe = {
   nom: "rz-lohn-lohnabzug-bestaetigen",

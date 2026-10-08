@@ -22,9 +22,14 @@ import { gestenLesen, gesteErgebnis, maName, baustelleName, warten } from "./_vt
 import { sessionMitarbeiter } from "./_vt2609-antraege-gemeinsam.mjs";
 
 const glockeOeffnen = async (page) => {
+  // 08.10.2026, audit du lot 5 : le bouton BASCULE (NotificationBell.jsx,
+  // `setOpen((o) => !o)`). Au second geste de la liste la cloche était déjà
+  // ouverte, le clic la refermait, et la lecture rendait zéro ligne : un FAIL
+  // d'instrument qui accusait l'app. On ne clique que si elle est fermée.
   const ok = await page.evaluate(() => {
-    const b = document.querySelector("button.nbell");
+    const b = document.querySelector('[data-anker="schale-glocke-knopf"]') || document.querySelector("button.nbell");
     if (!b) return false;
+    if (b.getAttribute("aria-expanded") === "true" && document.querySelector(".nbell-panel")) return true;
     b.scrollIntoView({ block: "center" }); b.click(); return true;
   });
   await warten(1800);

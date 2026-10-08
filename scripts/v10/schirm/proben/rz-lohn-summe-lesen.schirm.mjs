@@ -19,7 +19,7 @@
 //  sur `.content` en entier — jamais `document.body` tronque, c'est la faute
 //  deja payee le meme jour sur rz-frei-lohn.
 // ============================================================
-import { warten } from "./_vt2609-kampagne.mjs";
+import { warten, DATENSATZ } from "./_vt2609-kampagne.mjs";
 import { anfang } from "./_vt2609-gemeinsam.mjs";
 import { naviZu } from "./_a9-navi.mjs";
 import { monatSuchenNachLabel } from "../lohn-monat-suchen.mjs";
@@ -42,7 +42,17 @@ export const probe = {
     if (!nav.ok) return;
     await warten(1800);
 
-    for (const [label, rx] of [["September 2026", /September 2026/i], ["Oktober 2026", /Oktober 2026/i]]) {
+    // 08.10.2026, audit du lot 5 : les deux mois étaient écrits en dur
+    // (septembre et octobre, ceux du LAUF 2). Le LAUF 3 joue novembre et
+    // décembre : la sonde aurait départagé la question sur des mois que le
+    // lauf ne touche pas. Les mois se lisent dans le monde (datensatz.json,
+    // `periode.monate`), au libellé de la barre (« November 2026 »).
+    const monate = ((DATENSATZ.periode || {}).monate || ["2026-09", "2026-10"]).map((k) => {
+      const [jj, mm] = String(k).split("-").map(Number);
+      const label = new Intl.DateTimeFormat("de-DE", { month: "long", year: "numeric" }).format(new Date(Date.UTC(jj, mm - 1, 1)));
+      return [label, new RegExp(label, "i")];
+    });
+    for (const [label, rx] of monate) {
       await tab(page, "Lohn-Monat"); await warten(900);
       const trouve = await monatSuchenNachLabel(page, oAdapte(o), rx);
       o.mesure(`mois_${label}_trouve`, trouve && trouve.trouve);

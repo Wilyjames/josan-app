@@ -24,11 +24,52 @@ async function connecte(page, o) {
 
 /** Le premier onglet du Leitstand dont le libellé commence par l'EMOJI donné
  *  (jamais son mot traduit). */
+// 08.10.2026, audit du lot 5 (LAUF 3) : App.jsx pose AU-DESSUS du Leitstand
+// une seconde `.seg2.wide` (`ks-ansicht`) dont le premier bouton est « ⛽
+// Leitstand (Anfragen & Belege) ». Le sélecteur `.seg2.wide button` le
+// prenait et le volet « ⛽ Anfragen » n'était jamais choisi. On vise l'ancre
+// du volet (KraftstoffLeitstand.jsx, `kraftstoff.reiter-anfragen`).
 const ongletParEmoji = (page, emoji) => page.evaluate((e) => {
-  const b = [...document.querySelectorAll(".kf-lt .seg2.wide button, .seg2.wide button")].find((x) => (x.innerText || "").trim().startsWith(e));
+  const anker = { "⛽": "kraftstoff.reiter-anfragen", "🧾": "kraftstoff.reiter-belege", "↩": "kraftstoff.reiter-rueck" }[e];
+  const b = (anker && document.querySelector(`[data-anker="${anker}"]`))
+    || [...document.querySelectorAll(".kf-lt .seg2.wide[role=tablist] button")].find((x) => (x.innerText || "").trim().startsWith(e));
   if (!b) return false;
   b.scrollIntoView({ block: "center" }); b.click(); return true;
 }, emoji);
+
+// 08.10.2026, audit du lot 5 : la date qui identifie l'Anfrage est celle de
+// sa SCHICHT, écrite par `dateLabel` sur DEUX chiffres (« 26.11.26 »). Les
+// formes à quatre chiffres de `tagLabelsVon` trouvaient aussi l'en-tête
+// `tsLabel(createdAt)` (« 26.11.2026, 07:12 »), c'est-à-dire le jour de
+// DÉPÔT : une Anfrage du 28.11 déposée le 26.11 passait pour celle du 26.11.
+const schichtLabelsVon = (iso) => tagLabelsVon(iso).filter((t) => !/\d{4}$/.test(t));
+
+// La carte visée (même règle que `carteAnfrage` : du jour et ouverte, sinon
+// la seule ouverte) ; ses pièces jointes s'ouvrent quand un bouton d'argent
+// est désactivé par `dateiGeprueft` (LeitstandAnfragen.jsx).
+const carteCible = `(x) => {
+  const n = (s) => String(s || "").replace(/\\s+/g, " ").trim();
+  const l = [...document.querySelectorAll(".kf-item")].filter((c) => n(c.innerText).includes(x.nom) && n(c.innerText).includes(x.baustelle));
+  const duTag = l.filter((c) => (x.tagLabels || []).some((t) => n(c.innerText).includes(t)));
+  const ouvertes = l.filter((c) => c.querySelector(".bst-ok"));
+  return duTag.find((c) => c.querySelector(".bst-ok")) || (ouvertes.length === 1 ? ouvertes[0] : null) || duTag[0] || null;
+}`;
+const dateienOeffnen = (page, args) => page.evaluate(`(() => { const c = (${carteCible})(${JSON.stringify(args)}); if (!c) return 0;
+  const l = [...c.querySelectorAll(".kf-datei button.linkbtn")]; l.forEach((b) => b.click()); return l.length; })()`);
+const knopfZustand = (page, args, sel) => page.evaluate(`(() => { const c = (${carteCible})(${JSON.stringify(args)}); const b = c && c.querySelector(${JSON.stringify(sel)});
+  return b ? { da: true, aus: !!b.disabled, title: b.getAttribute("title") || "" } : { da: false }; })()`);
+// La « Unterkunft-Prüfung » (Wortlaut 269) : quatre réponses, une est
+// OBLIGATOIRE avant « Annehmen & senden » quand le contrôle est actif. Le
+// Drehbuch ne la nomme pas : la recette ne l'invente pas. Elle la pose
+// seulement si le geste la porte (`params.ukPruefung`, une des clés de
+// PRUEFUNG_ERGEBNISSE, src/modules/unterkunft/tankgeld.js).
+const ukWahl = (page, args, key) => page.evaluate(`(() => { const c = (${carteCible})(${JSON.stringify(args)}); const f = c && c.querySelector(".kf-lt-form fieldset.kf-uk-wahl");
+  if (!f) return { da: false };
+  const radios = [...f.querySelectorAll("input[type=radio]")];
+  const r = { da: true, optionen: radios.map((x) => x.value), gewaehlt: (radios.find((x) => x.checked) || {}).value || null };
+  const key = ${JSON.stringify(key || null)};
+  if (key && !r.gewaehlt) { const x = radios.find((y) => y.value === key); if (x) { x.click(); r.gewaehlt = key; } }
+  return r; })()`);
 
 /** La carte `.kf-item` de l'écran Anfragen qui porte le nom ET la Baustelle.
  *  L'INDEX N'EST JAMAIS MIS EN CACHE D'UN APPEL À L'AUTRE : `leitstandSortiert`
@@ -132,7 +173,7 @@ export const probe = {
       const monde = anfrageDuMonde(nr);
       if (!monde) { gesteErgebnis(o, g, "BLOCKED", null, `nr ${nr} absent de datensatz.json kosten[quelle=kraftstoff]`); continue; }
       const nom = maName(monde.maId), bName = baustelleName(monde.baustelle);
-      let tagLabels = tagLabelsVon(monde.datum);
+      let tagLabels = schichtLabelsVon(monde.datum);
       try {
         await ongletParEmoji(page, "⛽");
         await warten(1000);
@@ -247,6 +288,22 @@ export const probe = {
         }
         if (av.idx < 0) { gesteErgebnis(o, g, "BLOCKED", av, `aucune carte « ${nom} · ${bName} » du ${tagLabels.join(" / ")} dans l'onglet Anfragen (${av.anzahl} carte(s) de cet homme sur ce chantier, ${av.total} au total) — l'Anfrage nr ${nr} n'a pas été déposée, ou une autre carte du même homme a déjà pris sa place`); continue; }
 
+        // 08.10.2026, audit du lot 5 : « ✓ Annehmen » est DÉSACTIVÉ tant
+        // qu'une pièce jointe de la carte n'a pas été ouverte. Le clic sur un
+        // bouton désactivé ne fait rien, et la recette rendait FAIL « le
+        // formulaire ne s'est pas ouvert ». On ouvre les pièces de LA carte.
+        const cible = { nom, baustelle: bName, tagLabels };
+        const k0 = await knopfZustand(page, cible, ".kf-lt-akt > .bst-ok");
+        if (k0.da && k0.aus) {
+          const n0 = await dateienOeffnen(page, cible);
+          o.mesure(`geste:${g.id}:dateien_geoeffnet`, n0);
+          await warten(1500);
+          await page.keyboard.press("Escape").catch(() => null);
+          await warten(400);
+          const k1 = await knopfZustand(page, cible, ".kf-lt-akt > .bst-ok");
+          if (k1.da && k1.aus) { gesteErgebnis(o, g, "BLOCKED", { ...av, knopf: k1 }, `« ✓ Annehmen » reste désactivé sur la carte « ${nom} · ${bName} » (${k1.title || "sans motif"}) après ouverture de ${n0} pièce(s)`); continue; }
+        }
+
         const accepte = await page.evaluate(({ nom, baustelle, tagLabels }) => {
           const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
           // 11.09.2026 — DEUX CARTES POUR LE MÊME HOMME SUR LE MÊME CHANTIER : la
@@ -319,6 +376,22 @@ export const probe = {
         }, { nom, baustelle: bName, betrag, tagLabels });
         if (!betragPose) { gesteErgebnis(o, g, "FAIL", av, "le formulaire de Freigabe (montant + notiz) ne s'est pas ouvert sur la carte"); continue; }
         await warten(400);
+
+        // 08.10.2026, audit du lot 5 : la Unterkunft-Prüfung (Wortlaut 269)
+        // désactive « Annehmen & senden » tant qu'aucune réponse n'est cochée.
+        // La recette cliquait le bouton désactivé et rendait FAIL « la boîte
+        // de confirmation ne s'est pas ouverte ». Sans réponse nommée par le
+        // geste, rien n'est envoyé et le verdict dit pourquoi.
+        const uk = await ukWahl(page, cible, (g.params || {}).ukPruefung);
+        if (uk.da) o.mesure(`geste:${g.id}:unterkunft_pruefung`, uk);
+        if (uk.da && !uk.gewaehlt) {
+          await page.evaluate(`(() => { const c = (${carteCible})(${JSON.stringify(cible)}); const b = c && [...c.querySelectorAll(".kf-lt-form .btn-ghost")].pop(); if (b) b.click(); })()`).catch(() => null);
+          gesteErgebnis(o, g, "BLOCKED", { ...av, unterkunft_pruefung: uk }, `la carte exige la « Unterkunft-Prüfung » avant l'envoi et le geste ne nomme aucune réponse (params.ukPruefung, une de : ${uk.optionen.join(", ")}) : rien n'est envoyé`);
+          continue;
+        }
+        if (uk.da) await warten(400);
+        const k2 = await knopfZustand(page, cible, ".kf-lt-form .bst-ok");
+        if (k2.da && k2.aus) { gesteErgebnis(o, g, "FAIL", { ...av, knopf: k2 }, `« Annehmen & senden » est désactivé après la saisie (${k2.title || "sans motif"})`); continue; }
 
         const envoye = await page.evaluate(({ nom, baustelle, tagLabels }) => {
           const n = (s) => String(s || "").replace(/\s+/g, " ").trim();

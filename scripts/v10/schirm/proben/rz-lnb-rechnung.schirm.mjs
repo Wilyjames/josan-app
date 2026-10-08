@@ -44,14 +44,67 @@ async function anfangLnb(page, o) {
   return maison.ok;
 }
 
-/** Choisit, dans le <select> visible qui porte une option contenant `teil`,
- *  cette option — et rend son texte (ou null si aucun select ne la porte). */
-export async function choisirOptionContenant(page, teil) {
-  return page.evaluate((teil) => {
+// ============================================================
+//  08.10.2026, AUDIT DU LOT 5 (LAUF 3) : AUCUNE LISTE DE CET ÉCRAN N'EST
+//  PLUS UN <select>.
+//  Clause 459 : le WeekPicker (App.jsx, `aria-label="Woche wählen"` posé sur
+//  le BOUTON) et les deux listes du mode Manuel (RechnungAbgleich.jsx :
+//  « Rechnung aus dem Ausgang », « Baustelle wählen ») sont des JosanWahl.
+//  `select[aria-label=…]` ne trouvait rien : chaque geste rendait BLOCKED
+//  « sélecteur Woche wählen absent ». Les lignes d'une JosanWahl n'existent
+//  que feuille ouverte (`.jw-blatt .jw-zeile`, dans le corps du document) :
+//  on ouvre, on lit, on choisit ou on referme. Un <select> natif reste servi.
+//
+//  ET LE NUMÉRO SE LIT JUSQU'À SON SÉPARATEUR. « Nr. RE-VT2609-9003 » est le
+//  début de « Nr. RE-VT2609-9003-N1 » : une recherche par `includes`
+//  choisissait la première des deux. L'option s'écrit « Nr. <nr> · <montant>
+//  · … » : on exige « Nr. <nr> · », ou le texte entier.
+// ============================================================
+async function jwKnoepfeSichtbar(page) {
+  return page.evaluate(() => [...document.querySelectorAll(".jw-knopf")]
+    .filter((k) => k.getBoundingClientRect().width > 0 && k.getAttribute("aria-label") !== "Woche wählen").length);
+}
+/** Ouvre la i-ème JosanWahl visible (hors semaine), cherche la ligne voulue,
+ *  la choisit ou referme. Rend le texte choisi, ou null. */
+async function jwChoisir(page, i, pruefen) {
+  const auf = await page.evaluate((i) => {
+    const k = [...document.querySelectorAll(".jw-knopf")]
+      .filter((x) => x.getBoundingClientRect().width > 0 && x.getAttribute("aria-label") !== "Woche wählen")[i];
+    if (!k || k.disabled) return false;
+    if (k.getAttribute("aria-expanded") !== "true") k.click();
+    return true;
+  }, i);
+  if (!auf) return null;
+  await warten(300);
+  const r = await page.evaluate(({ quelle, flags }) => {
     const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+    const re = new RegExp(quelle, flags);
+    const z = [...document.querySelectorAll(".jw-blatt .jw-zeile")].find((x) => re.test(n((x.querySelector(".jw-zeile-t") || x).textContent)));
+    if (!z || z.disabled) return null;
+    const t = n((z.querySelector(".jw-zeile-t") || z).textContent);
+    z.click(); return t;
+  }, { quelle: pruefen.source, flags: pruefen.flags });
+  if (!r) { await page.keyboard.press("Escape").catch(() => null); await warten(200); }
+  return r;
+}
+const reEchap = (s) => String(s).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+/** Choisit, dans la liste visible qui porte une option répondant à `pruefen`
+ *  (une RegExp), cette option, et rend son texte (ou null si aucune liste ne
+ *  la porte). JosanWahl d'abord, <select> natif ensuite. */
+export async function choisirOptionContenant(page, teil, pruefen = null) {
+  const re = pruefen || new RegExp(reEchap(teil));
+  const zahl = await jwKnoepfeSichtbar(page);
+  for (let i = 0; i < zahl; i++) {
+    const t = await jwChoisir(page, i, re);
+    if (t) { await warten(300); return t; }
+  }
+  return page.evaluate(({ quelle, flags }) => {
+    const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+    const re = new RegExp(quelle, flags);
     const sels = [...document.querySelectorAll("select")].filter((s) => s.getBoundingClientRect().width > 0);
     for (const sel of sels) {
-      const opt = [...sel.options].find((o) => n(o.text).includes(teil));
+      const opt = [...sel.options].find((o) => re.test(n(o.text)));
       if (opt) {
         const setter = Object.getOwnPropertyDescriptor(window.HTMLSelectElement.prototype, "value").set;
         setter.call(sel, opt.value);
@@ -60,16 +113,55 @@ export async function choisirOptionContenant(page, teil) {
       }
     }
     return null;
-  }, teil);
+  }, { quelle: re.source, flags: re.flags });
 }
 
+/** La semaine affichée : le <select> natif d'autrefois, ou le bouton de la
+ *  JosanWahl (sa valeur se lit dans `.jw-wert`). L'index et le total ne se
+ *  lisent sur la JosanWahl qu'en ouvrant la feuille : `semaineDuJour` y
+ *  choisit directement la bonne ligne. */
 async function lireSelectAria(page, aria) {
   return page.evaluate((aria) => {
     const sel = document.querySelector(`select[aria-label="${aria}"]`);
-    if (!sel) return null;
-    const opt = sel.options[sel.selectedIndex];
-    return { texte: opt ? opt.text : "", index: sel.selectedIndex, total: sel.options.length };
+    if (sel) {
+      const opt = sel.options[sel.selectedIndex];
+      return { texte: opt ? opt.text : "", index: sel.selectedIndex, total: sel.options.length, nativ: true };
+    }
+    const k = document.querySelector(`.jw-knopf[aria-label="${aria}"]`);
+    if (!k) return null;
+    return { texte: String((k.querySelector(".jw-wert") || k).textContent || "").replace(/\s+/g, " ").trim(), nativ: false };
   }, aria);
+}
+
+/** Sur la JosanWahl « Woche wählen » : ouvre la feuille et choisit la ligne
+ *  « KW NN · DD.MM-DD.MM.YY » qui couvre `tagISO`. */
+async function semaineJwWaehlen(page, tagISO) {
+  const auf = await page.evaluate(() => {
+    const k = document.querySelector('.jw-knopf[aria-label="Woche wählen"]');
+    if (!k) return false;
+    if (k.getAttribute("aria-expanded") !== "true") k.click();
+    return true;
+  });
+  if (!auf) return { ok: false, grund: "sélecteur « Woche wählen » absent de l'écran" };
+  await warten(350);
+  const r = await page.evaluate((tagISO) => {
+    const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+    const cible = new Date(tagISO + "T12:00:00");
+    const zeilen = [...document.querySelectorAll(".jw-blatt .jw-zeile")];
+    for (const z of zeilen) {
+      const t = n((z.querySelector(".jw-zeile-t") || z).textContent);
+      const m = t.match(/(\d{2})\.(\d{2})-(\d{2})\.(\d{2})\.(\d{2})/);
+      if (!m) continue;
+      const [, jd, jm, ed, em, ey] = m;
+      const anneeFin = 2000 + Number(ey);
+      const fin = new Date(anneeFin, Number(em) - 1, Number(ed), 12);
+      const debut = new Date(Number(jm) > Number(em) ? anneeFin - 1 : anneeFin, Number(jm) - 1, Number(jd), 12);
+      if (cible >= debut && cible <= fin) { z.click(); return { ok: true, texte: t }; }
+    }
+    return { ok: false, grund: `aucune semaine de la liste ne couvre ${tagISO} (${zeilen.length} lignes)` };
+  }, tagISO);
+  if (!r.ok) await page.keyboard.press("Escape").catch(() => null);
+  return r;
 }
 
 async function cliquerAria(page, aria) {
@@ -89,6 +181,13 @@ async function semaineDuJour(page, tagISO) {
   for (let essai = 0; essai < 8; essai++) {
     const info = await lireSelectAria(page, "Woche wählen");
     if (!info) return { ok: false, grund: "sélecteur « Woche wählen » absent de l'écran" };
+    if (!info.nativ) {
+      const w = await semaineJwWaehlen(page, tagISO);
+      if (!w.ok) return w;
+      await warten(900);
+      const relu = await lireSelectAria(page, "Woche wählen");
+      return relu && relu.texte === w.texte ? { ok: true, texte: w.texte, essai } : { ok: false, grund: `la liste montre « ${relu && relu.texte} » après le choix de « ${w.texte} »` };
+    }
     const m = info.texte.match(/(\d{2})\.(\d{2})-(\d{2})\.(\d{2})\.(\d{2})/);
     if (!m) return { ok: false, grund: `libellé de semaine illisible : « ${info.texte} »` };
     const [, jd, jm, ed, em, ey] = m;
@@ -174,9 +273,13 @@ async function unGesteRechnungKern(page, o, g, diag) {
   //    porte qui manque (Wortlaut §90 : la Nr. est TOUJOURS reprise du
   //    registre, jamais saisie à la main).
   let page1 = await texte(page);
-  if (/Noch kein Rechnungsausgang geladen/.test(page1)) {
+  // 08.10.2026, audit du lot 5 : la phrase de l'écran est « Kein
+  // Rechnungsausgang geladen — Tab „Daten“ → Register hochladen. »
+  // (RechnungAbgleich.jsx) ; « Noch kein … » ne se lisait plus, et le manque
+  // passait pour « Nr. absente du menu ». On reconnaît les deux.
+  if (/(Noch kein|Kein) Rechnungsausgang geladen/.test(page1)) {
     await page.screenshot({ path: `v10-rz-lnb-rechnung-${p.baustelle}-ausgang-absent.jpeg` });
-    const debut = page1.indexOf("Noch kein Rechnungsausgang");
+    const debut = page1.search(/(Noch kein|Kein) Rechnungsausgang/);
     return gesteErgebnis(o, g, "BLOCKED", debut >= 0 ? page1.slice(debut, debut + 200) : norm(page1).slice(0, 200),
       "Ausgangstabelle (Rechnungsausgang) non chargée — l'onglet « Rechnungen » n'offre alors aucune Rechnung à rattacher, ni en Vorschlag ni en mode Manuel (RechnungAbgleich.jsx exige rechnreg.stand). Le profil lnb n'a par ailleurs pas accès à l'écran « Kosten & Erlöse » (Finanzen) qui l'importe.");
   }
@@ -205,13 +308,13 @@ async function unGesteRechnungKern(page, o, g, diag) {
   await warten(400);
 
   // 6) ① la Rechnung — reprise TELLE QUELLE de l'Ausgangstabelle.
-  const nrChoisi = await choisirOptionContenant(page, `Nr. ${p.nummer}`);
+  const nrChoisi = await choisirOptionContenant(page, `Nr. ${p.nummer}`, new RegExp(`^Nr\\. ${reEchap(p.nummer)}( ·|$)`));
   if (!nrChoisi) {
     return gesteErgebnis(o, g, "BLOCKED", norm(await texte(page)).slice(0, 200),
       `« Nr. ${p.nummer} » absente du menu « Rechnung aus dem Ausgang » — la Rechnung n'est pas (encore) dans le Rechnungsausgang importé`);
   }
   // ② la Baustelle — celle de la semaine affichée.
-  const bstChoisi = await choisirOptionContenant(page, `🏗 ${baustelleTxt}`);
+  const bstChoisi = await choisirOptionContenant(page, `🏗 ${baustelleTxt}`, new RegExp(`^🏗 ${reEchap(baustelleTxt)}( ·|$)`));
   if (!bstChoisi) {
     return gesteErgebnis(o, g, "BLOCKED", norm(await texte(page)).slice(0, 200),
       `« ${baustelleTxt} » absente du menu « Baustelle wählen » de la semaine ${sem.texte} — la Rechnung ${p.nummer} a été trouvée dans le registre, la Baustelle non`);

@@ -56,13 +56,50 @@ export function dateLabelDe(tagISO) {
   return `${j}.${m}.${a.slice(2)}`;
 }
 
+// 08.10.2026, audit du lot 5 (LAUF 3) : le WeekPicker est une JosanWahl
+// (App.jsx, clause 459) dont `aria-label="Woche wählen"` est posé sur le
+// BOUTON `.jw-knopf`. `select[aria-label=…]` ne trouvait rien et chaque geste
+// rendait BLOCKED « sélecteur absent ». On lit le bouton, et l'on choisit la
+// semaine dans la feuille (`.jw-blatt .jw-zeile`) ; un <select> reste servi.
 async function lireSelectAria(page, aria) {
   return page.evaluate((aria) => {
     const sel = document.querySelector(`select[aria-label="${aria}"]`);
-    if (!sel) return null;
-    const opt = sel.options[sel.selectedIndex];
-    return { texte: opt ? opt.text : "", index: sel.selectedIndex, total: sel.options.length };
+    if (sel) {
+      const opt = sel.options[sel.selectedIndex];
+      return { texte: opt ? opt.text : "", index: sel.selectedIndex, total: sel.options.length, nativ: true };
+    }
+    const k = document.querySelector(`.jw-knopf[aria-label="${aria}"]`);
+    if (!k) return null;
+    return { texte: String((k.querySelector(".jw-wert") || k).textContent || "").replace(/\s+/g, " ").trim(), nativ: false };
   }, aria);
+}
+async function semaineJwWaehlen(page, tagISO) {
+  const auf = await page.evaluate(() => {
+    const k = document.querySelector('.jw-knopf[aria-label="Woche wählen"]');
+    if (!k) return false;
+    if (k.getAttribute("aria-expanded") !== "true") k.click();
+    return true;
+  });
+  if (!auf) return { ok: false, grund: "sélecteur « Woche wählen » absent de l'écran" };
+  await warten(350);
+  const r = await page.evaluate((tagISO) => {
+    const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+    const cible = new Date(tagISO + "T12:00:00");
+    const zeilen = [...document.querySelectorAll(".jw-blatt .jw-zeile")];
+    for (const z of zeilen) {
+      const t = n((z.querySelector(".jw-zeile-t") || z).textContent);
+      const m = t.match(/(\d{2})\.(\d{2})-(\d{2})\.(\d{2})\.(\d{2})/);
+      if (!m) continue;
+      const [, jd, jm, ed, em, ey] = m;
+      const anneeFin = 2000 + Number(ey);
+      const fin = new Date(anneeFin, Number(em) - 1, Number(ed), 12);
+      const debut = new Date(Number(jm) > Number(em) ? anneeFin - 1 : anneeFin, Number(jm) - 1, Number(jd), 12);
+      if (cible >= debut && cible <= fin) { z.click(); return { ok: true, texte: t }; }
+    }
+    return { ok: false, grund: `aucune semaine de la liste ne couvre ${tagISO} (${zeilen.length} lignes)` };
+  }, tagISO);
+  if (!r.ok) await page.keyboard.press("Escape").catch(() => null);
+  return r;
 }
 async function cliquerAria(page, aria) {
   return page.evaluate((aria) => {
@@ -80,6 +117,13 @@ export async function semaineDuJour(page, tagISO) {
   for (let essai = 0; essai < 8; essai++) {
     const info = await lireSelectAria(page, "Woche wählen");
     if (!info) return { ok: false, grund: "sélecteur « Woche wählen » absent de l'écran" };
+    if (!info.nativ) {
+      const w = await semaineJwWaehlen(page, tagISO);
+      if (!w.ok) return w;
+      await warten(900);
+      const relu = await lireSelectAria(page, "Woche wählen");
+      return relu && relu.texte === w.texte ? { ok: true, texte: w.texte, essai } : { ok: false, grund: `la liste montre « ${relu && relu.texte} » après le choix de « ${w.texte} »` };
+    }
     const m = info.texte.match(/(\d{2})\.(\d{2})-(\d{2})\.(\d{2})\.(\d{2})/);
     if (!m) return { ok: false, grund: `libellé de semaine illisible : « ${info.texte} »` };
     const [, jd, jm, ed, em, ey] = m;
@@ -101,11 +145,16 @@ export async function semaineDuJour(page, tagISO) {
 
 /** La carte `.ln-card` (EintragCard, LnManagementView.jsx) qui porte À LA
  *  FOIS le nom de la Baustelle et la date du jour. Rend son texte (ou null). */
+// 08.10.2026, audit du lot 5 : la carte se reconnaît par SON en-tête
+// (LnManagementView.jsx : `.ln-card-tag` « Do 26.11.26 », `.ln-card-t`
+// « 🛠 <Baustelle> »), pas par le texte entier, où la date peut venir d'un
+// fil de Klärung ou d'un panneau « Neu zuordnen » ouvert sur la carte voisine.
 export async function karteLire(page, baustelleTxt, tagLabel) {
   return page.evaluate(({ baustelleTxt, tagLabel }) => {
     const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
     const cartes = [...document.querySelectorAll(".ln-card")];
-    const c = cartes.find((el) => n(el.innerText).includes(baustelleTxt) && n(el.innerText).includes(tagLabel));
+    const c = cartes.find((el) => n((el.querySelector(".ln-card-t") || {}).innerText).includes(baustelleTxt)
+      && n((el.querySelector(".ln-card-tag") || {}).innerText).includes(tagLabel));
     return c ? n(c.innerText) : null;
   }, { baustelleTxt, tagLabel });
 }
@@ -117,7 +166,8 @@ export async function karteKlick(page, baustelleTxt, tagLabel, boutonTxt) {
   return page.evaluate(({ baustelleTxt, tagLabel, boutonTxt }) => {
     const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
     const cartes = [...document.querySelectorAll(".ln-card")];
-    const c = cartes.find((el) => n(el.innerText).includes(baustelleTxt) && n(el.innerText).includes(tagLabel));
+    const c = cartes.find((el) => n((el.querySelector(".ln-card-t") || {}).innerText).includes(baustelleTxt)
+      && n((el.querySelector(".ln-card-tag") || {}).innerText).includes(tagLabel));
     if (!c) return false;
     const cible = n(boutonTxt);
     const els = [...c.querySelectorAll("button, a")]
@@ -270,7 +320,28 @@ export async function unGeste(page, o, g) {
         "bouton « Neu zuordnen » absent — n'apparaît que sur un LN « eingereicht » (LnManagementView.jsx) ; cette carte ne l'est pas");
     }
     await warten(500);
-    const choisi = await page.evaluate(() => {
+    // 08.10.2026, audit du lot 5 : la liste des cibles est une JosanWahl
+    // (LnManagementView.jsx, panneau « Neu zuordnen », SANS ligne d'attente :
+    // l'ancien `options[1]` prenait donc la DEUXIÈME Baustelle). On ouvre la
+    // liste du panneau de CETTE carte et l'on prend la première cible ; un
+    // <select> natif reste servi comme avant.
+    const auf = await page.evaluate(({ baustelleTxt, tagLabel }) => {
+      const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+      const c = [...document.querySelectorAll(".ln-card")].find((el) => n((el.querySelector(".ln-card-t") || {}).innerText).includes(baustelleTxt)
+        && n((el.querySelector(".ln-card-tag") || {}).innerText).includes(tagLabel));
+      const panel = c && [...c.querySelectorAll(".ln-panel")].find((p) => /An welche Baustelle/.test(p.innerText || ""));
+      const k = panel && panel.querySelector(".jw-knopf");
+      if (!k) return false;
+      if (k.getAttribute("aria-expanded") !== "true") k.click();
+      return true;
+    }, { baustelleTxt, tagLabel });
+    if (auf) await warten(350);
+    const choisi = auf ? await page.evaluate(() => {
+      const z = [...document.querySelectorAll(".jw-blatt .jw-zeile")].find((x) => !x.disabled);
+      if (!z) return null;
+      const t = String((z.querySelector(".jw-zeile-t") || z).textContent || "").replace(/\s+/g, " ").trim();
+      z.click(); return t;
+    }) : await page.evaluate(() => {
       const sel = [...document.querySelectorAll("select.inp")].find((s) => s.getBoundingClientRect().width > 0 && s.options.length > 1);
       if (!sel) return null;
       const opt = sel.options[1];

@@ -71,12 +71,79 @@ export async function segmentZu(page, picto) {
   return ok;
 }
 
+// ------------------------------------------------------------
+//  08.10.2026, audit du lot 5 (LAUF 3). LE SÉLECTEUR N'EST PLUS UN <select>.
+//  Clause 459 : FgVorschlaege.jsx rend le choix de la Baustelle par une
+//  JosanWahl (ancre `fg.baustelle-wahl` posée sur le BOUTON `.jw-knopf`) ;
+//  ses lignes n'existent dans le DOM que feuille ouverte, dans le corps du
+//  document (`.jw-blatt .jw-zeile .jw-zeile-t`, createPortal). Les deux
+//  helpers ci-dessous cherchaient `select` avec une option « 👷 » : sur la
+//  JosanWahl ils rendaient « aucune Baustelle ne réunit deux hommes » et
+//  « la Baustelle n'est pas dans le sélecteur », deux BLOCKED d'instrument
+//  qui accusaient le plan du jour. Ils lisent maintenant la liste de la
+//  maison, et servent encore un <select> natif comme avant.
+// ------------------------------------------------------------
+const WAHL = '[data-anker="fg.baustelle-wahl"]';
+
+/** Ouvre la feuille de la JosanWahl (si ce n'est pas un <select> natif) et
+ *  rend ses lignes ; `waehle` (texte de début) clique la ligne qui commence
+ *  par lui. Rend { art: "nativ"|"jw"|null, opts:[{value,text}], gewaehlt }. */
+async function wahlLesenOderSetzen(page, waehle = null) {
+  const nativ = await page.evaluate(({ sel, nom }) => {
+    const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+    let e = document.querySelector(sel);
+    if (!e || e.tagName !== "SELECT") {
+      // Repli : l'ancien <select> sans ancre, reconnu à ses options « 👷 ».
+      const s = [...document.querySelectorAll("select")].find((x) => [...x.options].some((o) => /👷/.test(o.text)));
+      if (s) e = s; else if (e) return null; else return { art: null, opts: [] };
+    }
+    const opts = [...e.options].map((o) => ({ value: o.value, text: n(o.text) })).filter((o) => o.value);
+    if (nom == null) return { art: "nativ", opts };
+    const opt = [...e.options].find((o) => n(o.text).startsWith(nom));
+    if (!opt) return { art: "nativ", opts, gewaehlt: false };
+    Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "value").set.call(e, opt.value);
+    e.dispatchEvent(new Event("change", { bubbles: true }));
+    return { art: "nativ", opts, gewaehlt: true };
+  }, { sel: WAHL, nom: waehle });
+  if (nativ) return nativ;
+  const auf = await page.evaluate((sel) => {
+    const k = document.querySelector(sel);
+    if (!k || k.disabled) return false;
+    if (k.getAttribute("aria-expanded") !== "true") { k.scrollIntoView({ block: "center", behavior: "instant" }); k.click(); }
+    return true;
+  }, WAHL);
+  if (!auf) return { art: "jw", opts: [], gewaehlt: false };
+  let r = null;
+  for (let i = 0; i < 8; i++) {
+    await warten(250);
+    r = await page.evaluate((nom) => {
+      const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+      const zeilen = [...document.querySelectorAll(".jw-blatt .jw-zeile")];
+      if (!zeilen.length) return null;
+      // Seules les lignes « (n 👷) » sont des Baustellen ; « — an diesem Tag
+      // niemand zu zweit — » est la ligne d'attente, sans valeur.
+      const opts = zeilen.map((z) => ({ value: null, text: n((z.querySelector(".jw-zeile-t") || z).textContent) }))
+        .filter((o) => /👷/.test(o.text)).map((o) => ({ ...o, value: o.text.replace(/\s*\(\d+\s*👷\)\s*$/, "") }));
+      if (nom == null) return { opts };
+      const z = zeilen.find((x) => n((x.querySelector(".jw-zeile-t") || x).textContent).startsWith(nom));
+      if (!z || z.disabled) return { opts, gewaehlt: false };
+      z.click();
+      return { opts, gewaehlt: true };
+    }, waehle);
+    if (r) break;
+  }
+  if (!r) r = { opts: [], gewaehlt: false };
+  // Une feuille qui reste ouverte (lecture seule, ou ligne absente) se referme.
+  if (waehle == null || !r.gewaehlt) {
+    await page.evaluate((sel) => { const k = document.querySelector(sel); if (k && k.getAttribute("aria-expanded") === "true") k.click(); }, WAHL).catch(() => null);
+    await warten(150);
+  }
+  return { art: "jw", ...r };
+}
+
 /** Les Baustellen que le sélecteur propose ce jour-là (celles qui réunissent
  *  au moins deux hommes — `baustellenMitBedarf`). */
-export const baustellenAngeboten = (page) => page.evaluate(() => {
-  const sel = [...document.querySelectorAll("select")].find((s) => [...s.options].some((o) => /👷/.test(o.text)));
-  return sel ? [...sel.options].map((o) => ({ value: o.value, text: String(o.text || "").replace(/\s+/g, " ").trim() })).filter((o) => o.value) : [];
-});
+export const baustellenAngeboten = async (page) => (await wahlLesenOderSetzen(page, null)).opts || [];
 
 /** L'état du bouton d'analyse : `🔄 …` au repos, « … » pendant le calcul
  *  (FgVorschlaege.jsx l.215 : `{laeuft ? "…" : "🔄 " + tt(…)}`, `disabled`
@@ -84,7 +151,8 @@ export const baustellenAngeboten = (page) => page.evaluate(() => {
  *  traduisent pas ; le libellé, si. */
 const analyseKnopf = (page) => page.evaluate(() => {
   const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
-  const b = [...document.querySelectorAll(".sec-h button")].find((x) => /🔄|^…$/.test(n(x.innerText)));
+  // L'ancre `fg.analyse` d'abord : l'en-tête porte aussi le bouton de la JosanWahl.
+  const b = document.querySelector('[data-anker="fg.analyse"]') || [...document.querySelectorAll(".sec-h button")].find((x) => /🔄|^…$/.test(n(x.innerText)));
   if (!b) return { da: false };
   return { da: true, aus: !!b.disabled, text: n(b.innerText), laeuft: n(b.innerText) === "…" };
 });
@@ -107,18 +175,13 @@ const analyseKnopf = (page) => page.evaluate(() => {
 //  équipage que l'écran a proposé au geste suivant. Le plafond monte ; ce
 //  n'est pas une attente à vide, on rend la main dès que le bouton revient.
 export async function analysieren(page, name, { sekunden = 150 } = {}) {
-  const gewaehlt = await page.evaluate((nom) => {
-    const sel = [...document.querySelectorAll("select")].find((s) => [...s.options].some((o) => /👷/.test(o.text)));
-    if (!sel) return false;
-    const opt = [...sel.options].find((o) => String(o.text || "").trim().startsWith(nom));
-    if (!opt) return false;
-    const setter = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "value").set;
-    setter.call(sel, opt.value);
-    sel.dispatchEvent(new Event("change", { bubbles: true }));
-    return true;
-  }, name);
-  if (!gewaehlt) return { gewaehlt: false, lauf: false, grund: `la Baustelle « ${name} » n'est pas dans le sélecteur` };
+  const wahl = await wahlLesenOderSetzen(page, name);
+  const gewaehlt = !!wahl.gewaehlt;
+  if (!gewaehlt) return { gewaehlt: false, lauf: false, grund: `la Baustelle « ${name} » n'est pas dans le sélecteur (${wahl.art || "aucun sélecteur"} : ${(wahl.opts || []).map((x) => x.text).join(", ") || "rien"})` };
   await warten(600);
+  // La valeur prise se relit sur le bouton de la liste, jamais supposée.
+  const pris = await page.evaluate((sel) => { const k = document.querySelector(sel); if (!k) return null; const w = k.querySelector(".jw-wert"); return String((w || k).textContent || "").replace(/\s+/g, " ").trim(); }, WAHL).catch(() => null);
+  if (wahl.art === "jw" && pris != null && !pris.startsWith(name)) return { gewaehlt: false, lauf: false, grund: `la liste montre « ${pris} » après le choix de « ${name} »` };
   // ① attendre que le bouton soit disponible (une analyse précédente peut courir)
   const fin1 = Date.now() + sekunden * 1000;
   let k = await analyseKnopf(page);
@@ -128,7 +191,7 @@ export async function analysieren(page, name, { sekunden = 150 } = {}) {
   // ② lancer
   const lauf = await page.evaluate(() => {
     const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
-    const b = [...document.querySelectorAll(".sec-h button")].find((x) => /🔄/.test(n(x.innerText)));
+    const b = document.querySelector('[data-anker="fg.analyse"]') || [...document.querySelectorAll(".sec-h button")].find((x) => /🔄/.test(n(x.innerText)));
     if (!b || b.disabled) return false;
     b.scrollIntoView({ block: "center", behavior: "instant" }); b.click(); return true;
   });

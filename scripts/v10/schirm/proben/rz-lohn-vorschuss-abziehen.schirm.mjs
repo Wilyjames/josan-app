@@ -21,56 +21,83 @@
 //
 //  params : { maId, betrag, monat }
 // ============================================================
-import { gestenLesen, gesteErgebnis, maName, klick, warten } from "./_vt2609-kampagne.mjs";
+import { gestenLesen, gesteErgebnis, maName, klick, warten, DATENSATZ } from "./_vt2609-kampagne.mjs";
 import { aufDerMaison, naviZu } from "./_a9-navi.mjs";
+
+// ============================================================
+//  08.10.2026, AUDIT DU LOT 5 (LAUF 3) : LA LIGNE DU LAUF, PAS LA PREMIÈRE.
+//  Le LAUF 2 a accordé et RETENU en septembre des Vorschüsse aux mêmes
+//  hommes pour les mêmes montants (M01 300 €, M14 400 €…). « La première
+//  ligne qui porte le nom et le montant » était celle de septembre, déjà
+//  « ✂ abgezogen » : PASS « la retenue était déjà posée » sans rien poser
+//  pour le lauf. La ligne porte sa date de demande (colonne « Beantragt am »,
+//  `tsLabel(createdAt)` : « 27.11.2026 07:40 », ou l'heure seule le jour
+//  même). On ne retient que les lignes demandées dans la fenêtre du lauf
+//  (datensatz.json, `periode`), et deux candidates rendent BLOCKED. Le
+//  sélecteur se borne à la table des Vorschüsse (en-tête « Beantragt am »),
+//  pas à toutes les tables du document.
+// ============================================================
+const PERIODE = DATENSATZ.periode || {};
+const ZEILE_WAEHLEN = `({ nom, betrag, von, bis }) => {
+  const n = (s) => String(s || "").replace(/\\s+/g, " ").trim();
+  const euro = Number(betrag).toFixed(2).replace(".", ",");
+  const tables = [...document.querySelectorAll("table")].filter((t) => /Beantragt am/.test(n((t.querySelector("thead") || {}).innerText)));
+  const rows = tables.flatMap((t) => [...t.querySelectorAll("tbody tr")]);
+  const heute = (() => { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); })();
+  const kand = rows.filter((r) => {
+    const tds = r.querySelectorAll("td");
+    return tds.length > 3 && n(tds[0].innerText).includes(nom) && n(tds[1].innerText).startsWith(euro);
+  }).map((r) => {
+    const t = n(r.querySelectorAll("td")[2].innerText);
+    const m = /(\\d{2})\\.(\\d{2})\\.(\\d{4})/.exec(t);
+    return { r, tag: m ? m[3] + "-" + m[2] + "-" + m[1] : (/^\\d{1,2}:\\d{2}/.test(t) ? heute : null) };
+  });
+  const imLauf = kand.filter((x) => x.tag && x.tag >= von && x.tag <= bis);
+  return { r: imLauf.length === 1 ? imLauf[0].r : null, tag: imLauf.length === 1 ? imLauf[0].tag : null,
+    kand: kand.length, imLauf: imLauf.length, tage: kand.map((x) => x.tag || "?"), rows };
+}`;
 
 /** La ligne de la table des Vorschüsse qui porte ce nom et ce montant :
  *  son statut, ses boutons, et le refus de droit s'il est écrit. */
 function ligneVorschuss(page, nom, betrag) {
-  return page.evaluate(({ nom, betrag }) => {
-    const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
-    const euro = Number(betrag).toFixed(2).replace(".", ",");
-    const rows = [...document.querySelectorAll("table tbody tr")];
-    const cible = rows.find((r) => {
-      const t = n(r.innerText);
-      return t.includes(nom) && (t.includes(euro + " €") || t.includes(euro + " €"));
-    });
-    if (!cible) return { gefunden: false, zeilen: rows.map((r) => n(r.innerText).slice(0, 90)).slice(0, 12) };
+  return page.evaluate(`(() => {
+    const w = (${ZEILE_WAEHLEN})(${JSON.stringify({ nom, betrag, von: PERIODE.von, bis: PERIODE.bis })});
+    const n = (s) => String(s || "").replace(/\\s+/g, " ").trim();
+    const cible = w.r;
+    if (!cible) return { gefunden: false, kandidaten: w.kand, im_lauf: w.imLauf, tage: w.tage, zeilen: w.rows.map((r) => n(r.innerText).slice(0, 90)).slice(0, 12) };
     const boutons = [...cible.querySelectorAll("button")].map((b) => n(b.innerText));
     const refus = cible.querySelector(".kf-bew-n");
     return {
-      gefunden: true, texte: n(cible.innerText).slice(0, 260), boutons,
+      gefunden: true, beantragt: w.tag, texte: n(cible.innerText).slice(0, 260), boutons,
       rechtVerweigert: refus ? n(refus.innerText).slice(0, 120) : null,
-      // 11.09.2026 — LE FAUX VERT QUE J AI FABRIQUÉ MOI-MÊME. Chercher « ✂ »
-      // dans le texte de la LIGNE attrapait le BOUTON « ✂ am 15. abgezogen »,
-      // qui est là justement tant que la retenue N EST PAS posée : la recette
-      // rendait PASS sur cinq lignes restées « genehmigt » au serveur. Le
-      // statut vit dans sa pastille (.kf-chip.blau), jamais dans un bouton.
       abgezogen: [...cible.querySelectorAll(".kf-chip")].some((c) => /✂/.test(n(c.innerText)) && !c.closest("button")),
       pastillen: [...cible.querySelectorAll(".kf-chip")].map((c) => n(c.innerText)).slice(0, 4),
     };
-  }, { nom, betrag });
+  })()`);
 }
+
+// 11.09.2026 — LE FAUX VERT QUE J AI FABRIQUÉ MOI-MÊME (gardé dans
+// `ligneVorschuss`). Chercher « ✂ » dans le texte de la LIGNE attrapait le
+// BOUTON « ✂ am 15. abgezogen », qui est là justement tant que la retenue
+// N EST PAS posée : la recette rendait PASS sur cinq lignes restées
+// « genehmigt » au serveur. Le statut vit dans sa pastille (.kf-chip.blau),
+// jamais dans un bouton.
 
 /** Clique « ✂ am 15. abgezogen » sur CETTE ligne (jamais sur une autre). */
 function cliquerAbziehen(page, nom, betrag) {
-  return page.evaluate(({ nom, betrag }) => {
-    const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
-    const euro = Number(betrag).toFixed(2).replace(".", ",");
-    const rows = [...document.querySelectorAll("table tbody tr")];
-    const cible = rows.find((r) => {
-      const t = n(r.innerText);
-      return t.includes(nom) && t.includes(euro + " €");
-    });
-    if (!cible) return { ok: false, grund: "ligne introuvable au moment du clic" };
+  return page.evaluate(`(() => {
+    const w = (${ZEILE_WAEHLEN})(${JSON.stringify({ nom, betrag, von: PERIODE.von, bis: PERIODE.bis })});
+    const n = (s) => String(s || "").replace(/\\s+/g, " ").trim();
+    const cible = w.r;
+    if (!cible) return { ok: false, grund: "ligne du lauf introuvable au moment du clic" };
     // Le pictogramme « ✂ » n'est jamais traduit ; le mot qui suit l'est.
     const b = [...cible.querySelectorAll("button")].find((x) => n(x.innerText).startsWith("✂"));
-    if (!b) return { ok: false, grund: `aucun bouton « ✂ » sur la ligne (boutons : ${[...cible.querySelectorAll("button")].map((x) => n(x.innerText)).join(" | ") || "aucun"})` };
+    if (!b) return { ok: false, grund: "aucun bouton « ✂ » sur la ligne (boutons : " + ([...cible.querySelectorAll("button")].map((x) => n(x.innerText)).join(" | ") || "aucun") + ")" };
     if (b.disabled) return { ok: false, grund: "le bouton « ✂ » est désactivé" };
     b.scrollIntoView({ block: "center" });
     b.click();
     return { ok: true };
-  }, { nom, betrag });
+  })()`);
 }
 
 /** La question du domaine : « Abzug ... bestätigen ? ». On la confirme. */
@@ -81,7 +108,8 @@ async function confirmer(page) {
   for (let i = 0; i < 12; i++) {
     await warten(500);
     const r = await page.evaluate(() => {
-      const n = (s) => String(s || "").replace(/s+/g, " ").trim();
+      // 08.10.2026 : « /s+/ » (antislash perdu) mangeait les « s » des libellés relevés.
+      const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
       const boite = document.querySelector(".modal-bg .modal.frage-box") || document.querySelector("[role=dialog] .modal.frage-box");
       if (!boite) return { da: false };
       const ok = boite.querySelector("button.btn-prim");
@@ -131,7 +159,7 @@ export const probe = {
         const nom = maName(maId);
         let lu = await ligneVorschuss(page, nom, betrag);
         if (!lu.gefunden) {
-          gesteErgebnis(o, g, "BLOCKED", lu, `aucune ligne de Vorschuss pour ${nom} à ${betrag} € dans la table des Vorschüsse`);
+          gesteErgebnis(o, g, "BLOCKED", lu, `aucune ligne de Vorschuss du lauf (demandée du ${PERIODE.von} au ${PERIODE.bis}) pour ${nom} à ${betrag} € dans la table des Vorschüsse, ou plusieurs (${lu.im_lauf} dans la fenêtre, ${lu.kandidaten} en tout, demandées : ${(lu.tage || []).join(", ") || "aucune"})`);
           continue;
         }
         if (lu.abgezogen) { gesteErgebnis(o, g, "PASS", lu, "la retenue était déjà posée"); continue; }
