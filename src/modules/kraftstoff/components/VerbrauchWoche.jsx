@@ -49,6 +49,11 @@ export function Quelle({ v }) {
 /** L estimation d une ligne : jamais 0 muet. */
 export function Schaetzung({ s }) {
   if (!s.fahrten) return <span className="kfv-leer">{tt("keine Fahrt im Plan")}</span>;
+  // WORTLAUT 473, LOT H2 (08.10.2026), mesuré au navigateur (recette kfv-r1) : quand AUCUN trajet de
+  // la semaine n'a de distance, la case écrivait « 0,00 € · 0 km · 0 l » à côté de « n × nicht
+  // berechnet ». Un inconnu ne s'écrit pas zéro : sans un seul trajet calculé, la case dit le manque.
+  if (!s.vollstaendig && s.offen >= s.fahrten)
+    return <span className="kfv-schaetz"><span className="kfv-offen">{`${s.offen} × ${tt(s.grund || SCHAETZ_WORT.nichtBerechnet)}`}</span></span>;
   return (
     <span className="kfv-schaetz">
       <b className="tnum">{euro(s.eur)}</b>

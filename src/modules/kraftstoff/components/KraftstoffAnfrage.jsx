@@ -27,11 +27,16 @@ import { FAHRT_MOTIVE, motivInfo, motivFehler, motivDerAnfrage, schichtDesTages 
 import { heuteIso } from "../../../lib/dates.js";
 
 /** L etape ① juge aussi le motif : la meme porte que le magasin. */
-const stufeFehler = (s, e) => {
-  const f = schrittFehler(s, e);
-  if (f || s !== 1) return f;
-  const m = motivFehler(e);
-  return m ? tt(m) : null;
+// WORTLAUT 473, LOT H2 (08.10.2026), mesuré au navigateur (recette kfa-r2) : la règle générale de
+// l'étape ① (« Besonderheit: Grund ist Pflicht ») passait AVANT celle du motif, si bien que
+// « Sonstiges » laissé vide ne disait jamais SA phrase (« Sonstiges: ein Wort zum Grund ist Pflicht »).
+// Le motif de la liste fermée parle d'abord ; la règle générale reste pour une demande sans motif.
+export const stufeFehler = (s, e) => {
+  if (s === 1) {
+    const m = motivFehler(e);
+    if (m) return tt(m);
+  }
+  return schrittFehler(s, e);
 };
 
 const SCHRITTE = ["Schicht", "Start", "Umwege", "Fahrzeug", "Senden"];
