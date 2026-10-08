@@ -8552,3 +8552,5 @@ Sécurisée sans être pénible : sécurité forte, mais sans multiplier inutile
    recette de la maison (barre fine, voile de fin, en-tête hors du corps),
    et les cartes d'une même ligne et d'une même grille sont toutes de la
    même hauteur ; au téléphone comme au bureau ; mesuré au navigateur.]
+
+« ca semble pas encore le cas sur le telephone les tailles des miniatures » (08.10.2026, Wilfrid, CEO, à 2 h 27, sur la clause 469 ; le téléphone sert alors la cinquième chaîne, 779d41e7a, antérieure à l'ordre : la clause 469 n'est pas encore en ligne, elle part avec la chaîne qui suit le sha mesuré de l'agent du Wochenplan)
