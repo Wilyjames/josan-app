@@ -24,7 +24,7 @@
 //      limites du scan que le Drehbuch ajoute (code inconnu, double scan,
 //      caméra indisponible) par la porte du scanner (MaterialScan.jsx).
 // ============================================================
-import { gestenLesen, gesteErgebnis, warten, schreibungenAbwarten, berlin } from "./_vt2609-kampagne.mjs";
+import { gestenLesen, gesteErgebnis, feld, klick, texte, warten, schreibungenAbwarten, berlin } from "./_vt2609-kampagne.mjs";
 import { anfang } from "./_vt2609-gemeinsam.mjs";
 import { naviZu } from "./_a9-navi.mjs";
 import { gesteSpielen } from "./_vt2609-l3-anker.mjs";

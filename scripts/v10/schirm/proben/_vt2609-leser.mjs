@@ -27,7 +27,7 @@
 import { zahl, norm } from "./_vt2609-gemeinsam.mjs";
 // CLAUSE 459 — le selecteur de la maison : il lit la FORME de la liste de
 // choix et joue le geste de cette forme, en le NOMMANT dans son verdict.
-import { wocheLesen, wocheSetzen } from "./_hauswahl.mjs";
+import { wocheLesen, wocheSetzen, waehlen, monatSetzen } from "./_hauswahl.mjs";
 // La LOI de la regle transversale vit seule, sans aucun import, pour qu un
 // banc puisse la juger sans tirer le navigateur avec elle.
 export { gleichEuro, gleichUeberall } from "./_vt2609-gleichheit.mjs";
@@ -95,28 +95,19 @@ export const wirtschaftLesen = (page) => page.evaluate(() => {
 // lecture du LAUF 3) : la version <select>, factorisée ici avant cette preuve,
 // ne trouvait aucun chantier, ni pour vt2609-wirtschaft ni pour
 // vt2609-gleich-ueberall.
-export async function wirtschaftBaustelleWaehlen(page, name) {
-  const ouverte = await page.evaluate(() => {
-    const w = document.querySelector('[data-anker="wirtschaft.baustelle-wahl"]');
-    const k = w && (w.matches("button") ? w : w.querySelector("button.jw-knopf, button"));
-    if (!k) return false;
-    k.click();
-    return true;
-  });
-  if (!ouverte) return false;
-  for (let t = 0; t < 10; t++) {
-    await new Promise((r) => setTimeout(r, 300));
-    const r = await page.evaluate((nom) => {
-      const blatt = document.querySelector('[data-anker="wirtschaft.baustelle-wahl.blatt"]');
-      if (!blatt) return null;
-      const op = [...blatt.querySelectorAll('[role="option"]')].find((x) => (x.innerText || "").includes(nom));
-      if (!op) return false;
-      op.click();
-      return true;
-    }, name);
-    if (r !== null) return r;
-  }
-  return false;
+//
+// AUDIT DU 09.10.2026 (lot 9, reporté du lot 8). Cette version cliquait
+// l'option qui CONTIENT le nom (« B01 » attrape « B01 · Nord » et
+// « B010 ») et ne relisait pas le bouton : un clic qui part n'est pas un
+// choix qui tient. Chaque option porte le nom EXACT de la Baustelle
+// (Wirtschaft.jsx l.303) : le choix passe par `waehlen()` de _hauswahl.mjs,
+// en ÉGALITÉ, et le bouton est relu. Le retour reste un booléen ; le motif
+// d'un refus se lit dans `wirtschaftBaustelleWaehlen.dernierEchec`, et dans
+// la mesure `hauswahl_wirtschaft_baustelle_wahl` quand `o` est donné.
+export async function wirtschaftBaustelleWaehlen(page, name, { o = null } = {}) {
+  const r = await waehlen(page, o, "wirtschaft.baustelle-wahl", name, { genau: true });
+  wirtschaftBaustelleWaehlen.dernierEchec = r.ok ? null : r.grund;
+  return !!r.ok;
 }
 
 /** --- LOHN-MONAT (VERWALTUNG › Lohn (automatisch)), la ligne d'UN homme.
@@ -124,35 +115,83 @@ export async function wirtschaftBaustelleWaehlen(page, name) {
  *  lignes `tr.lm-row`. Rend les cellules en texte, ou null.
  *  Rappel du cahier : le DÉTAIL du dernier homme se reconnaît par `tr.lm-det`,
  *  jamais par `tr.lm-row` ([[couverture-par-ancre-pas-par-mot]]). */
+//
+// AUDIT DU 09.10.2026 (lot 9, reporté du lot 8). Deux défauts.
+// ① LA SECTION SE TROUVAIT PAR SON TITRE ALLEMAND. Le titre passe par
+//   `tt()` (LohnBereich.jsx l.896) : un poste qui lit le français y voit
+//   « MOIS DE PAYER — AUTOMATIQUEMENT », et le lecteur rendait null sur un
+//   écran présent. La section se trouve d'abord par l'ancre de son bouton
+//   d'export (`lohn.export-gesamt`, l.966, posée dans la barre de CETTE
+//   section), puis par le titre allemand, puis par sa forme (la section dont
+//   une `tr.lm-row` porte au moins huit cellules).
+// ② LA CELLULE « ABZÜGE » PORTE SON DÉTAIL SOUS LE TOTAL quand deux retenues
+//   tombent sur le mois (S52, l.1158 : un `.hint` d'une ligne par retenue),
+//   et `innerText` rendait le total ET les lignes du détail, collés sur
+//   plusieurs lignes. La cellule rend maintenant le texte de la cellule SANS
+//   son `.hint` : le total, qui est le nombre que l'oracle compare.
+//   `vt2609-lohn-monat-oracle` en prenait déjà la première ligne
+//   (`ersteZeile`) : sa lecture ne change pas.
 export const lmZeileLesen = (page, nomMuster) => page.evaluate((nom) => {
-  const s = [...document.querySelectorAll("section.sec")]
-    .find((x) => /LOHN-MONAT — AUTOMATISCH/.test(((x.querySelector(".sec-t") || {}).innerText) || ""));
+  const sections = [...document.querySelectorAll("section.sec")];
+  const exportKnopf = document.querySelector('[data-anker="lohn.export-gesamt"]');
+  const s = (exportKnopf && exportKnopf.closest("section.sec"))
+    || sections.find((x) => /LOHN-MONAT — AUTOMATISCH/.test(((x.querySelector(".sec-t") || {}).innerText) || ""))
+    || sections.find((x) => [...x.querySelectorAll("tr.lm-row")].some((r) => r.querySelectorAll("td").length >= 8));
   if (!s) return null;
   const tr = [...s.querySelectorAll("tr.lm-row")]
     .find((r) => (((r.querySelector("td") || {}).innerText) || "").includes(nom));
   if (!tr) return null;
-  return [...tr.querySelectorAll("td")].map((td) => td.innerText.trim());
+  const ohneHint = (td) => {
+    if (!td.querySelector(":scope > .hint")) return td.innerText.trim();
+    return [...td.childNodes].filter((c) => !(c.nodeType === 1 && c.classList.contains("hint")))
+      .map((c) => c.textContent).join("").replace(/\s+/g, " ").trim();
+  };
+  return [...tr.querySelectorAll("td")].map(ohneHint);
 }, nomMuster);
 
 /** --- STUNDENZETTEL (Lohn (automatisch) › onglet Nachweis) : poser l'homme
  *  et le mois. Producteur : src/modules/lohn/components/NachweisTab.jsx —
- *  les deux `select` de `.kf-lt-akt`. */
-export const stundenzettelWaehlen = (page, name, monat) => page.evaluate((nom, mois) => {
-  const s = [...document.querySelectorAll("section.sec")]
-    .find((x) => /STUNDENZETTEL/.test(((x.querySelector(".sec-t") || {}).innerText) || ""));
-  if (!s) return { section: false };
-  const sels = [...s.querySelectorAll(".kf-lt-akt select")];
-  if (sels.length < 2) return { section: true, selects: sels.length };
-  const setter = Object.getOwnPropertyDescriptor(window.HTMLSelectElement.prototype, "value").set;
-  const opt = (sel, v) => [...sel.options].some((o) => o.value === v);
-  const nomOffert = opt(sels[0], nom), moisOffert = opt(sels[1], mois);
-  setter.call(sels[0], nom); sels[0].dispatchEvent(new Event("change", { bubbles: true }));
-  setter.call(sels[1], mois); sels[1].dispatchEvent(new Event("change", { bubbles: true }));
-  return { section: true, nomOffert, moisOffert, nomPose: sels[0].value, moisPose: sels[1].value };
-}, name, monat);
+ *  les deux listes de `.kf-lt-akt`.
+ *
+ *  AUDIT DU 09.10.2026 (lot 9, reporté du lot 8). Les deux listes sont des
+ *  JosanWahl (NachweisTab.jsx l.295 et l.302) : ce lecteur cherchait
+ *  `.kf-lt-akt select`, rendait `selects: 0` à chaque appel, et aucun homme
+ *  n'était posé. Le choix passe par `_hauswahl.mjs` : l'homme par son nom
+ *  EXACT (l'option porte `m.name`, en valeur comme en texte), le mois par
+ *  son libellé recalculé (`monatSetzen`, six langues). `name` est donc le
+ *  NOM affiché (« M01 Jonas Weber »), jamais un id. La forme du retour est
+ *  gardée : `{ section, nomOffert, moisOffert, nomPose, moisPose }`, plus
+ *  `art` et `grund`. */
+export const ZETTEL_KONTEINER = { sel: "section.sec", textSel: ".sec-t", text: "STUNDENZETTEL", genau: false, innen: ".kf-lt-akt" };
+export async function stundenzettelWaehlen(page, name, monat, { o = null } = {}) {
+  const section = await page.evaluate(() => [...document.querySelectorAll("section.sec")]
+    .some((x) => /STUNDENZETTEL/.test(((x.querySelector(".sec-t") || {}).textContent) || "")));
+  if (!section) return { section: false };
+  const wName = await waehlen(page, o, { innerhalb: ZETTEL_KONTEINER, index: 0 }, name, { genau: true, marke: "zettel_name" });
+  if (!wName.ok) {
+    return { section: true, art: wName.art || null, nomOffert: false, moisOffert: null, nomPose: null, moisPose: null,
+      grund: `homme non posé : ${wName.grund}` };
+  }
+  await new Promise((r) => setTimeout(r, 500));
+  const wMonat = await monatSetzen(page, o, { innerhalb: ZETTEL_KONTEINER, index: 1 }, monat);
+  return { section: true, art: wName.art, nomOffert: true, moisOffert: !!wMonat.ok, nomPose: wName.text,
+    moisPose: wMonat.ok ? monat : null, moisText: wMonat.ok ? wMonat.text : null,
+    grund: wMonat.ok ? null : `mois non posé : ${wMonat.grund}` };
+}
 
 /** --- STUNDENZETTEL : la dernière cellule de la ligne « Lohnkosten-Gesamt »
- *  du panneau « Lohnkosten ». */
+ *  du panneau « Lohnkosten ».
+ *
+ *  AUDIT DU 09.10.2026 (lot 9) : CE QUE CETTE LIGNE EST, ET CE QUE L'ORACLE
+ *  EST. La ligne s'appelle « Lohnkosten-Gesamt » (NachweisTab.jsx l.448) et
+ *  rend `lohnkosten.gesamt` = `stdUndZulagen + vmaAusgezahlt`
+ *  (src/modules/lohn/nachweis.js l.643). L'oracle que
+ *  `vt2609-nachweis-oracle` lui compare s'appelle `stdUndZulagen` (la ligne
+ *  « Summe » du même panneau, l.439). Les deux sont égaux tant que le VMA
+ *  n'est pas versé comme Lohnart (réglage du Haus, « nur Hinweis » par
+ *  défaut, LohnBereich.jsx l.2071) ; le jour où il l'est, la sonde rougira
+ *  d'un écart qui est celui des NOMS, pas de l'app. L'oracle n'est pas
+ *  changé ici : c'est dit, pour qu'un rouge de ce genre se lise juste. */
 export const stundenzettelLohnkosten = (page) => page.evaluate(() => {
   const s = [...document.querySelectorAll("section.sec")]
     .find((x) => /STUNDENZETTEL/.test(((x.querySelector(".sec-t") || {}).innerText) || ""));
@@ -286,17 +325,31 @@ export const zeiterfassungZeilenLesen = (page) => page.evaluate(() => {
  *  Producteur : src/modules/assistent/components/AssistentFrage.jsx —
  *  `assistent.eingabe` (l.743), `assistent.fragen` (l.755). Les deux ancres
  *  sont déclarées dans src/modules/assistent/anker.js. */
-export const assistentFragen = (page, frage) => page.evaluate((txt) => {
+//
+// AUDIT DU 09.10.2026 (lot 9, reporté du lot 8) : AVANT de poser la
+// question, les réponses déjà dans le fil sont COMPTÉES (`vorher`) et
+// MARQUÉES (`data-sonde-alt`). Un compte seul ne prouverait rien : hors du
+// grand écran, le fil ne garde que la dernière entrée
+// (AssistentFrage.jsx l.395, `gross ? [...alt, eintrag] : [eintrag]`), et le
+// compte reste 1 d'une question à l'autre. Chaque entrée a sa clef
+// (`a<n>`, l.393) : la réponse nouvelle est un ÉLÉMENT nouveau, qui ne porte
+// pas la marque. `assistentAntwortLesen(page, { nurNeu: true })` refuse
+// donc la réponse de la question précédente restée à l'écran.
+const ANTWORT_SEL = '[data-anker="assistent.antwort"], [data-anker="assistent.praezisierung"], [data-anker="assistent.refus"]';
+export const assistentFragen = (page, frage) => page.evaluate((txt, sel) => {
+  const alt = [...document.querySelectorAll(sel)];
+  for (const x of alt) x.setAttribute("data-sonde-alt", "1");
+  const vorher = alt.length;
   const inp = document.querySelector('[data-anker="assistent.eingabe"]');
   const btn = document.querySelector('[data-anker="assistent.fragen"]');
-  if (!inp || !btn) return { gestellt: false, feld: !!inp, knopf: !!btn };
+  if (!inp || !btn) return { gestellt: false, feld: !!inp, knopf: !!btn, vorher };
   const set = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, "value").set;
   set.call(inp, txt);
   inp.dispatchEvent(new Event("input", { bubbles: true }));
-  if (btn.disabled) return { gestellt: false, feld: true, knopf: true, zu: true };
+  if (btn.disabled) return { gestellt: false, feld: true, knopf: true, zu: true, vorher };
   btn.click();
-  return { gestellt: true, feld: true, knopf: true };
-}, frage);
+  return { gestellt: true, feld: true, knopf: true, vorher };
+}, frage, ANTWORT_SEL);
 
 /** --- JOSAN-ASSISTENT : la DERNIÈRE réponse du fil, lue par ses ancres.
  *
@@ -311,13 +364,21 @@ export const assistentFragen = (page, frage) => page.evaluate((txt) => {
  *
  *  Rend `{ art, bloecke: { <id>: { zahl, karten, zeilen } }, grenzen, refus }`
  *  où `art` est « antwort », « praezisierung » ou « refus » — le troisième
- *  état est ce que la sonde doit NOMMER au lieu d'inventer une réponse. */
-export const assistentAntwortLesen = (page) => page.evaluate(() => {
+ *  état est ce que la sonde doit NOMMER au lieu d'inventer une réponse.
+ *
+ *  `nurNeu` (facultatif) : la réponse n'est rendue que si elle n'existait
+ *  pas avant la dernière `assistentFragen` (elle ne porte pas la marque
+ *  `data-sonde-alt`) ; sinon null, comme un fil sans réponse. Sans lui, la
+ *  dernière réponse du fil était lue, et une question restée sans réponse
+ *  se lisait avec la réponse de la question d'avant. `anzahl` dit combien
+ *  le fil en porte, `neu` si la lue est nouvelle. */
+export const assistentAntwortLesen = (page, { nurNeu = false } = {}) => page.evaluate((sel, nurNeu) => {
   const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
-  const alle = [...document.querySelectorAll(
-    '[data-anker="assistent.antwort"], [data-anker="assistent.praezisierung"], [data-anker="assistent.refus"]')];
+  const alle = [...document.querySelectorAll(sel)];
   if (!alle.length) return null;
   const a = alle[alle.length - 1];
+  const neu = !a.hasAttribute("data-sonde-alt");
+  if (nurNeu && !neu) return null;
   const art = a.getAttribute("data-anker") === "assistent.antwort" ? "antwort"
     : a.getAttribute("data-anker") === "assistent.praezisierung" ? "praezisierung" : "refus";
   const bloecke = {};
@@ -341,27 +402,77 @@ export const assistentAntwortLesen = (page) => page.evaluate(() => {
     grenzen: [...a.querySelectorAll('[data-anker="assistent.grenze"]')].map((x) => n(x.innerText)),
     rueckfrage: n((a.querySelector('[data-anker="assistent.rueckfrage"] .ja-rueck-t') || {}).innerText) || null,
     text: n(a.innerText).slice(0, 600),
+    anzahl: alle.length,
+    neu,
   };
-});
+}, ANTWORT_SEL, nurNeu);
 
 /** --- KRAFTSTOFF-LEITSTAND : les cinq vues, et leur texte.
  *  Producteur : src/modules/kraftstoff/… — les onglets se cliquent par
  *  PRÉFIXE de libellé, le badge de compte s'ajoutant au libellé
  *  (« ⛽ Anfragen32 »). Même lecture que `vt2609-kraftstoff-oracle`. */
+//
+// AUDIT DU 09.10.2026 (lot 9, reporté du lot 8). Le clic se faisait sur le
+// premier `button` de TOUTE la page dont le libellé commence par le préfixe
+// allemand, et rien ne vérifiait que l'onglet était devenu l'onglet actif :
+// un clic manqué laissait l'écran sur la vue d'avant, et son texte était
+// rangé sous le nom de la vue demandée. Les onglets portent leur ancre
+// (`kraftstoff.reiter-anfragen`, `-belege`, `-rueck`, `-verbrauch`,
+// KraftstoffLeitstand.jsx l.95-106) et leur état (`role="tab"`,
+// `aria-selected`). L'onglet se vise par son ancre quand il en a une, sinon
+// dans la barre `[role=tablist]` par son libellé puis par son pictogramme
+// (jamais traduit), et le texte n'est rangé QUE si l'onglet se relit
+// `aria-selected="true"`. Sinon `texte` vaut "" et `grund` le dit : une vue
+// qui n'a pas été montrée ne se lit pas. `gewaehlt` s'ajoute au retour.
+const KRAFTSTOFF_REITER = { "⛽": "kraftstoff.reiter-anfragen", "🧾": "kraftstoff.reiter-belege",
+  "↩": "kraftstoff.reiter-rueck", "📈": "kraftstoff.reiter-verbrauch" };
 export async function kraftstoffAnsichten(page, o, prefixes = ["🧾 Belege", "🛠 Zuordnung", "Σ Bericht", "↩ Rückzahlungen", "⛽ Anfragen"]) {
   const vues = {};
   for (const pref of prefixes) {
-    const ok = await page.evaluate((p) => {
-      const b = [...document.querySelectorAll("button")].find((x) => (x.innerText || "").trim().startsWith(p));
-      if (b) { b.click(); return true; }
-      return false;
-    }, pref);
-    await o.attendre(1300);
-    const t = await page.evaluate(() => {
+    const bild = String(pref).trim().split(/\s+/)[0];
+    const anker = KRAFTSTOFF_REITER[bild] || null;
+    const klick = await page.evaluate(({ p, bild, anker }) => {
+      const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+      // La barre du LEITSTAND : celle qui porte une ancre `kraftstoff.reiter-*`,
+      // pas la première barre d'onglets venue.
+      const a0 = document.querySelector('[data-anker^="kraftstoff.reiter-"]');
+      const leiste = (a0 && a0.closest('[role="tablist"]')) || document.querySelector('[role="tablist"]');
+      const reiter = leiste ? [...leiste.querySelectorAll('[role="tab"]')] : [];
+      let b = anker ? document.querySelector(`[data-anker="${anker}"]`) : null;
+      let weg = b ? "anker" : null;
+      if (!b) { b = reiter.find((x) => n(x.innerText).startsWith(p)); if (b) weg = "libelle"; }
+      if (!b) { b = reiter.find((x) => n(x.innerText).startsWith(bild)); if (b) weg = "pictogramme"; }
+      if (!b) return { geklickt: false, weg: null, reiter: reiter.map((x) => n(x.innerText)).slice(0, 8) };
+      b.scrollIntoView({ block: "center", behavior: "instant" });
+      b.click();
+      return { geklickt: true, weg };
+    }, { p: pref, bild, anker });
+    // L'onglet ACTIF se relit, il ne se suppose pas.
+    let gewaehlt = false;
+    if (klick.geklickt) {
+      for (let i = 0; i < 12 && !gewaehlt; i++) {
+        await o.attendre(250);
+        gewaehlt = await page.evaluate(({ p, bild, anker }) => {
+          const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+          const a0 = document.querySelector('[data-anker^="kraftstoff.reiter-"]');
+          const leiste = (a0 && a0.closest('[role="tablist"]')) || document.querySelector('[role="tablist"]');
+          const an = leiste && leiste.querySelector('[role="tab"][aria-selected="true"]');
+          if (!an) return false;
+          if (anker) return an.getAttribute("data-anker") === anker;
+          const t = n(an.innerText);
+          return t.startsWith(p) || t.startsWith(bild);
+        }, { p: pref, bild, anker });
+      }
+    }
+    await o.attendre(gewaehlt ? 1000 : 300);
+    const t = gewaehlt ? await page.evaluate(() => {
       const c = document.querySelector(".content") || document.querySelector(".main") || document.body;
       return (c.innerText || "").replace(/\s+/g, " ");
-    });
-    vues[pref] = { geklickt: ok, texte: t };
+    }) : "";
+    vues[pref] = { geklickt: klick.geklickt, gewaehlt, weg: klick.weg, texte: t,
+      ...(gewaehlt ? {} : { grund: klick.geklickt
+        ? `l'onglet « ${pref} » a été cliqué (voie ${klick.weg}) mais ne se relit pas aria-selected="true" : sa vue n'est pas lue`
+        : `aucun onglet « ${pref} » dans la barre du Leitstand (onglets vus : ${(klick.reiter || []).join(" | ") || "aucun"})` }) };
   }
   return vues;
 }

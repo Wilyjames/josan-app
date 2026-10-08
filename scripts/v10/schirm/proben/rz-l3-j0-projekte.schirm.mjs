@@ -127,7 +127,7 @@ export const probe = {
         const avant = await sollFelder(page);
         if (!avant.da || avant.manque.length) { gesteErgebnis(o, g, "FAIL", avant, `bloc SOLL incomplet, champs absents : ${(avant.manque || []).join(", ") || "le bloc"}`); continue; }
         const cible = { budget: p.budget, von: VON, bis: BIS };
-        if (avant.von === VON && avant.bis === BIS && String(avant.budget) === String(p.budget)) { gesteErgebnis(o, g, "PASS", avant, null, "schonZu"); continue; }
+        if (avant.von === VON && avant.bis === BIS && String(avant.budget) === String(p.budget)) { gesteErgebnis(o, g, "PASS", { ...avant, schonZu: true }, null); continue; } // « schonZu » dans `lu`, le 6e argument est la liste des ANCRES (lot 9)
         // Jamais écraser une valeur posée par quelqu'un d'autre : seul un champ vide ou nul s'écrit.
         const autre = ["von", "bis"].filter((k) => avant[k] && avant[k] !== cible[k]).concat(avant.budget && avant.budget !== "0" && String(avant.budget) !== String(p.budget) ? ["budget"] : []);
         if (autre.length) { gesteErgebnis(o, g, "BLOCKED", avant, `valeur déjà posée par quelqu'un d'autre (${autre.map((k) => `${k}=${avant[k]}`).join(", ")}) : rien n'est écrit`); continue; }

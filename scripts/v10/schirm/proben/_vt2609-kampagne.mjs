@@ -15,6 +15,7 @@
 //  quand l'écran ne permet pas le geste (porte absente, droit refusé).
 // ============================================================
 import { DATENSATZ, NAME, BAUSTELLE, norm, seitenText, eur, hatBetrag, zahl } from "./_vt2609-gemeinsam.mjs";
+import { waehlen } from "./_hauswahl.mjs";
 
 export { DATENSATZ, NAME, BAUSTELLE, norm, seitenText, eur, hatBetrag, zahl };
 
@@ -44,7 +45,18 @@ export function gestenLesen() {
  *  sixième argument, le geste peut porter sa propre liste (`g.be`), posée par
  *  le joueur quand le lauf entier vise des fonctions nommées. */
 export function gesteErgebnis(o, g, statut, lu, grund, be) {
-  const ankern = [...new Set([].concat(be || g.be || []).filter(Boolean).map(String))];
+  // AUDIT DU 09.10.2026 (lot 9). Cinq recettes passaient ici un MOT
+  // (« schonZu », pour dire « rien à rejouer ») : `[].concat("schonZu")` en
+  // faisait une ANCRE, et le registre aurait compté « schonZu » comme une
+  // fonction de l'Abbildung jouée et relue. Le sixième argument est une
+  // LISTE, ou rien : autre chose est écarté, et l'écart est MESURÉ au lieu
+  // d'être corrigé en silence. Le verdict, lui, ne change pas.
+  const quelle = be !== undefined && be !== null && be !== "" ? be : g.be;
+  let ankern = [];
+  if (Array.isArray(quelle)) ankern = [...new Set(quelle.filter(Boolean).map(String))];
+  else if (quelle !== undefined && quelle !== null && quelle !== "") {
+    o.mesure(`geste_be_refuse:${g.id}`, { recu: String(quelle).slice(0, 80), grund: "le sixième argument de gesteErgebnis est la liste des ANCRES ; une valeur qui n'est pas une liste est écartée" });
+  }
   o.mesure(`geste:${g.id}`, { statut, lu: lu === undefined ? null : lu, grund: grund || "", be: ankern });
   o.ok(statut === "PASS", `${g.id} · ${String(g.text || "").slice(0, 70)} : ${statut}${grund ? " — " + grund : ""}`);
 }
@@ -87,12 +99,30 @@ export async function schreibungenAbwarten(page, sekunden = 90) {
 }
 
 /** Clic sur le premier élément dont le texte visible contient `txt`
- *  (boutons, liens, tuiles, entrées de menu). Rend true si cliqué. */
-export async function klick(page, txt, { tag = "button, a, [role=button], [role=menuitem], .menu-item, li, div, span, label", genau = false, nth = 0 } = {}) {
-  return page.evaluate(({ txt, tag, genau, nth }) => {
+ *  (boutons, liens, tuiles, entrées de menu). Rend true si cliqué.
+ *
+ *  AUDIT DU 09.10.2026 (lot 9, ajouts des lots 1 et 3). La recherche est une
+ *  INCLUSION sur toute la page, et les balises `li, div, span` du défaut
+ *  ramassent aussi le menu latéral et les cartes voisines : « Speichern »
+ *  attrape « Entwurf speichern », et un mot du menu peut être cliqué à la
+ *  place du bouton de la carte. Deux options s'ajoutent sans rien changer
+ *  pour les appelants d'avant :
+ *   `innerhalb` : un sélecteur CSS de conteneur ; la recherche ne descend
+ *     que dedans, et un conteneur absent rend false sans cliquer ailleurs.
+ *   `genau` (existait) : égalité du texte entier de l'élément, pas inclusion.
+ *  L'inclusion reste le défaut : la plupart des recettes de campagne
+ *  appellent `klick(page, "✓ Freigeben")` sans option et comptent sur elle
+ *  pour un bouton qui porte un pictogramme ou un compteur en plus. */
+export async function klick(page, txt, { tag = "button, a, [role=button], [role=menuitem], .menu-item, li, div, span, label", genau = false, nth = 0, innerhalb = null } = {}) {
+  return page.evaluate(({ txt, tag, genau, nth, innerhalb }) => {
     const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
     const cible = n(txt);
-    const els = [...document.querySelectorAll(tag)].filter((e) => {
+    let wurzel = document;
+    if (innerhalb) {
+      try { wurzel = document.querySelector(innerhalb); } catch { wurzel = null; }
+      if (!wurzel) return false;
+    }
+    const els = [...wurzel.querySelectorAll(tag)].filter((e) => {
       const t = n(e.innerText || e.textContent);
       if (!t) return false;
       if (genau ? t !== cible : !t.includes(cible)) return false;
@@ -123,7 +153,7 @@ export async function klick(page, txt, { tag = "button, a, [role=button], [role=
     el.scrollIntoView({ block: "center", behavior: "instant" });
     el.click();
     return true;
-  }, { txt, tag, genau, nth });
+  }, { txt, tag, genau, nth, innerhalb });
 }
 
 /** Comme `klick`, mais PATIENT : réessaie toutes les `pas` ms jusqu'à `sekunden`.
@@ -165,43 +195,117 @@ export async function wartenAufText(page, txt, sekunden = 15, { abwesend = false
   }
 }
 
+/** Le motif du dernier `feld()` qui a rendu false (ou null s'il a posé).
+ *  `feld` garde sa forme de toujours (un booléen, des dizaines d'appelants le
+ *  testent ainsi) ; le motif se lit ici, ou dans la mesure `feld_refus` quand
+ *  l'appelant donne `o`. Un refus sans motif obligeait à rejouer la recette
+ *  pour savoir ce qu'elle avait vu ([[refus-motif-obligatoire]]). */
+let feldLetzterGrund = null;
+export const feldGrund = () => feldLetzterGrund;
+
 /** Pose une valeur dans un champ trouvé par son label, son placeholder,
- *  son aria-label ou son name ; déclenche les événements React. */
-export async function feld(page, marque, wert, { nth = 0 } = {}) {
-  return page.evaluate(({ marque, wert, nth }) => {
+ *  son aria-label ou son name ; déclenche les événements React.
+ *
+ *  AUDIT DU 09.10.2026 (lot 9, points 1 et 16 des lots 2, 5, 6, 7 et 8).
+ *  Trois défauts, mesurés contre les composants :
+ *   ① LE CHAMP NE PARCOURAIT QUE `input, textarea, select`. Une étiquette
+ *     qui ne porte qu'une JosanWahl (« Unterkunft », « Mitarbeiter »,
+ *     « Kategorie » depuis la clause 459) ne donnait AUCUN candidat : la garde
+ *     CLAUSE 459 écrite plus bas ne se déclenchait jamais, et `feld` rendait
+ *     faux en silence, ou pire posait la valeur dans un AUTRE champ dont un
+ *     texte contenait le mot. Le bouton `.jw-knopf` est maintenant un
+ *     candidat, et sa valeur se pose par `waehlen()` de _hauswahl.mjs : ouvrir
+ *     la feuille, cliquer la ligne, RELIRE le bouton. Le `<select>` natif
+ *     passe par le même chemin (il y gagne la relecture).
+ *   ② L'ÉTIQUETTE SE LISAIT PAR `innerText` DU <label> ENTIER, qui contient
+ *     le texte de la liste ou du champ qu'il enveloppe (toutes les options
+ *     d'un `<select>`, la ligne affichée d'une JosanWahl), et la marque se
+ *     cherchait par SOUS-CHAÎNE : « von » attrapait « Vertrag von », « bis »
+ *     tout libellé qui porte ces trois lettres. L'étiquette se lit
+ *     maintenant par son texte PROPRE (ses nœuds texte directs, sans
+ *     l'astérisque du Pflicht ni les deux-points), et un candidat dont une
+ *     marque est ÉGALE passe avant tout candidat qui ne fait que la contenir.
+ *     L'inclusion reste un repli, seulement quand aucune égalité n'existe
+ *     (« Name (frei » est écrit ainsi par _vt2609-uk-gemeinsam), et
+ *     `genau: true` l'interdit.
+ *   ③ AUCUNE PORTÉE : `innerhalb` (un sélecteur CSS de conteneur) borne la
+ *     recherche à un formulaire, une carte, une boîte.
+ *  `o` (facultatif) reçoit la mesure `feld_refus` avec le motif. La forme du
+ *  retour ne change pas : true quand la valeur est posée, false sinon. */
+export async function feld(page, marque, wert, { nth = 0, innerhalb = null, genau = false, o = null } = {}) {
+  const refus = (grund) => {
+    feldLetzterGrund = grund;
+    if (o && typeof o.mesure === "function") o.mesure("feld_refus", { marque, grund });
+    return false;
+  };
+  feldLetzterGrund = null;
+  const r = await page.evaluate(({ marque, wert, nth, innerhalb, genau }) => {
     const n = (s) => String(s || "").replace(/\s+/g, " ").trim().toLowerCase();
+    // Le texte PROPRE d'une étiquette : ses nœuds texte directs, et ses
+    // enfants qui ne portent AUCUN champ (un `<span>` de libellé), jamais le
+    // texte d'une liste, d'un champ ou d'un bouton qu'elle enveloppe.
+    const CHAMP = "input, select, textarea, button, .jw, [role=listbox]";
+    const eigen = (l) => n([...l.childNodes].map((c) => {
+      if (c.nodeType === 3) return c.textContent;
+      if (c.nodeType === 1 && !c.matches(CHAMP) && !c.querySelector(CHAMP)) return c.textContent;
+      return "";
+    }).join(" ")).replace(/\s*[*:]+$/, "").trim();
     const m = n(marque);
-    const champs = [...document.querySelectorAll("input, textarea, select")].filter((el) => {
-      const r = el.getBoundingClientRect(); if (!(r.width > 0 && r.height > 0)) return false;
-      const lab = el.id ? document.querySelector(`label[for="${el.id}"]`) : null;
+    let wurzel = document;
+    if (innerhalb) {
+      try { wurzel = document.querySelector(innerhalb); } catch { wurzel = null; }
+      if (!wurzel) return { ok: false, grund: `le conteneur ${innerhalb} est absent de la page` };
+    }
+    for (const x of document.querySelectorAll('[data-sonde="feld-wahl"]')) x.removeAttribute("data-sonde");
+    // Le niveau d'un candidat : 0 = une marque ÉGALE, 1 = une marque qui la
+    // CONTIENT, null = rien. Les marques sont celles du champ lui-même, et
+    // le texte PROPRE de son étiquette.
+    const niveau = (el) => {
+      const lab = el.id ? document.querySelector(`label[for="${CSS.escape(el.id)}"]`) : null;
       const parent = el.closest("label");
-      const textes = [el.placeholder, el.getAttribute("aria-label"), el.name, el.id, lab && lab.innerText, parent && parent.innerText, el.getAttribute("data-lbl"), el.title];
-      return textes.some((t) => t && n(t).includes(m));
-    });
+      const marken = [el.getAttribute("placeholder"), el.getAttribute("aria-label"), el.getAttribute("name"), el.id,
+        lab && eigen(lab), parent && eigen(parent), el.getAttribute("data-lbl"),
+        el.classList && el.classList.contains("jw-knopf") ? null : el.getAttribute("title")]
+        .filter(Boolean).map(n);
+      if (marken.some((t) => t === m)) return 0;
+      if (!genau && marken.some((t) => t.includes(m))) return 1;
+      return null;
+    };
+    const sichtbar = (el) => { const q = el.getBoundingClientRect(); return q.width > 0 && q.height > 0; };
+    const alle = [...wurzel.querySelectorAll("input, textarea, select, .jw-knopf")].filter(sichtbar)
+      .map((el) => ({ el, nv: niveau(el) })).filter((x) => x.nv !== null);
+    const gleich = alle.filter((x) => x.nv === 0);
+    const champs = (gleich.length ? gleich : alle).map((x) => x.el);
     const el = champs[nth];
-    if (!el) return false;
+    if (!el) {
+      return { ok: false, grund: `aucun champ « ${marque} »${genau ? " (égalité exigée)" : ""}${innerhalb ? ` dans ${innerhalb}` : ""} : ${alle.length} candidat(s) par inclusion, ${gleich.length} par égalité, rang demandé ${nth}` };
+    }
     el.scrollIntoView({ block: "center", behavior: "instant" });
-    // CLAUSE 459 — une JosanWahl est un BOUTON : le setter de
-    // HTMLInputElement y poserait une propriete "value" que personne ne lit,
-    // et ce poseur rendrait VRAI pour un geste qui n a rien fait. On LEVE,
-    // avec le motif et le bon outil (_hauswahl.mjs).
-    if (el.classList && (el.classList.contains("jw-knopf") || el.classList.contains("jw"))) {
-      throw new Error("CLAUSE 459 : l element vise est une liste de choix de la maison (JosanWahl), pas un champ. "
-        + "Sa valeur ne se pose pas par un setter : il faut ouvrir sa feuille et cliquer une option. "
-        + "Appeler waehlen()/lireWahl() de scripts/v10/schirm/proben/_hauswahl.mjs.");
+    const ebene = gleich.length ? "gleich" : "enthalten";
+    // CLAUSE 459 : une liste de choix, de la maison OU native, ne se pose pas
+    // par un setter ici : elle est MARQUÉE, et `waehlen()` joue le geste de sa
+    // forme hors de la page.
+    // (La forme se lit par `matches`, sur les DEUX sélecteurs à la fois : aucun
+    // setter n'est jamais choisi pour une liste, de l'une ou de l'autre forme.)
+    if (el.matches("select, .jw-knopf")) {
+      el.setAttribute("data-sonde", "feld-wahl");
+      return { ok: true, wahl: true, art: el.matches("select") ? "nativ" : "hauswahl", ebene };
     }
-    const proto = el.tagName === "SELECT" ? HTMLSelectElement.prototype : el.tagName === "TEXTAREA" ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype;
+    const proto = el.tagName === "TEXTAREA" ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype;
     const setter = Object.getOwnPropertyDescriptor(proto, "value").set;
-    if (el.type === "checkbox" || el.type === "radio") { if (!!el.checked !== !!wert) el.click(); return true; }
-    if (el.tagName === "SELECT") {
-      const opt = [...el.options].find((o) => n(o.text) === n(wert) || o.value === String(wert) || n(o.text).includes(n(wert)));
-      if (!opt) return false;
-      setter.call(el, opt.value); el.dispatchEvent(new Event("change", { bubbles: true })); return true;
-    }
+    if (el.type === "checkbox" || el.type === "radio") { if (!!el.checked !== !!wert) el.click(); return { ok: true, ebene }; }
     el.focus(); setter.call(el, String(wert));
     el.dispatchEvent(new Event("input", { bubbles: true })); el.dispatchEvent(new Event("change", { bubbles: true }));
-    return true;
-  }, { marque, wert, nth });
+    return { ok: true, ebene };
+  }, { marque, wert, nth, innerhalb, genau });
+  if (!r.ok) return refus(r.grund);
+  if (!r.wahl) return true;
+  // La liste de choix : le texte AFFICHÉ de l'option. L'égalité d'abord, puis
+  // l'inclusion (`waehlen` nomme le niveau), comme l'ancien poseur natif, qui
+  // acceptait le texte égal, la valeur, ou le texte contenu.
+  const w = await waehlen(page, o, '[data-sonde="feld-wahl"]', wert, { genau, marke: `feld_${marque}` });
+  if (!w.ok) return refus(`« ${marque} » est une liste de choix (${w.art || r.art}) : ${w.grund}`);
+  return true;
 }
 
 /** Tape au clavier dans un champ (pour les saisies masquées ou datées). */

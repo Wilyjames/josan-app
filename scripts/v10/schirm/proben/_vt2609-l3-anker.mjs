@@ -209,8 +209,22 @@ export function recoursParAnker({ nom, origine, stunde = "09:00" }) {
       if (!gesten.length) return;
       const m = await sitzung(page, o, gesten[0].tag, stunde);
       if (!m.ok) { for (const g of gesten) gesteErgebnis(o, g, "BLOCKED", { session: m.grund }, `session absente : ${m.grund}`); return; }
+      // AUDIT DU 09.10.2026 (lot 9, reporté du lot 2). L'horloge était
+      // réglée au jour du SEUL premier geste, puis les gestes des autres
+      // jours se lisaient sous cette heure : un geste du 03.12 relu sous
+      // l'horloge du 26.11 voit le monde du 26.11. Une heure par JOUR :
+      // l'horloge suit le `tag` de chaque geste dès qu'il change, et le
+      // réglage est mesuré.
+      let uhrTag = gesten[0].tag || null;
       for (const g of gesten) {
-        try { await gesteSpielen(page, o, g, { stunde }); }
+        try {
+          if (g.tag && g.tag !== uhrTag) {
+            const gesetzt = await uhrSetzen(page, berlin(g.tag, stunde));
+            o.mesure(`uhr_${g.tag}`, { geste: g.id, uhr: berlin(g.tag, stunde), gesetzt: gesetzt === null ? null : true });
+            uhrTag = g.tag;
+          }
+          await gesteSpielen(page, o, g, { stunde });
+        }
         catch (e) { gesteErgebnis(o, g, "FAIL", null, kurz(e)); }
       }
     },

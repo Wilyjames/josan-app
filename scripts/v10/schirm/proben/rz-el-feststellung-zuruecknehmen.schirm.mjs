@@ -186,7 +186,9 @@ export const probe = {
         if (lu.zustand !== "nicht") {
           // Rien à défaire : la Schicht n'est pas « nicht durchgeführt ». Le
           // constat ✓ se pose (ou reste) par rz-el-durchfuehrung.
-          gesteErgebnis(o, g, "PASS", lu, null, "schonZu");
+          // « schonZu » se dit dans `lu`, pas au sixième argument (celui des
+          // ANCRES jouées) : audit du lot 9, 09.10.
+          gesteErgebnis(o, g, "PASS", { ...lu, schonZu: true }, null);
           continue;
         }
 

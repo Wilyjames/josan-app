@@ -24,8 +24,31 @@
 //      champ .frage-voll, bouton button.btn-prim (désactivé tant que le
 //      Pflicht n'est pas rempli).
 // ============================================================
-import { warten, klick, feld } from "./_vt2609-kampagne.mjs";
+import { warten, klick } from "./_vt2609-kampagne.mjs";
 import { aufDerMaison, naviZu } from "./_a9-navi.mjs";
+// AUDIT DU 09.10.2026 (lot 9, reporté du lot 7). Le lot 7 a écrit la bonne
+// façon dans `_rz-lot7-gemeinsam.mjs` (carte par `.uk-name`, formulaire visé
+// lui-même, étiquettes exactes, liste de la maison, échéances lues dans la
+// carte du CONTRAT). Les helpers d'ici gardent leurs signatures et leurs
+// retours, et passent par cette façon au lieu d'en tenir une seconde.
+import {
+  einquartierenL3, vertragSicherstellenL3, echeanceLireL3, echeanceKlickL3, planSicherstellenL3, knopfIn,
+} from "./_rz-lot7-gemeinsam.mjs";
+
+// ------------------------------------------------------------
+//  LA CARTE D'UNE MAISON SE RECONNAÎT PAR SON NOM, JAMAIS PAR TOUT SON
+//  TEXTE (audit du lot 9, reporté du lot 7). `.uk-name` porte « 🏠 <nom> »
+//  (UnterkunftHaeuser.jsx l.384). Le texte entier d'une AUTRE carte porte
+//  souvent le même marqueur (« ⚠ auch VT2609-U01 », un séjour en conflit) :
+//  `c.innerText.includes(marker)` rendait la première carte qui le
+//  mentionne, pas la maison. Chaque helper ci-dessous cherche la carte par
+//  `.uk-name` (la même ligne dans chaque `page.evaluate`, qui ne peut rien
+//  importer).
+// ------------------------------------------------------------
+/** Le lit du formulaire « + einquartieren » : le BOUTON de la JosanWahl
+ *  (`.jw-knopf`), ou un `<select>`, jamais `[data-testid^="uk-bett-"]` seul,
+ *  que la cellule `uk-bett-zeile-<id>` de chaque séjour porte aussi. */
+const BETT_WAHL = '.jw-knopf[data-testid^="uk-bett-"], select[data-testid^="uk-bett-"]';
 
 // ------------------------------------------------------------
 //  Le Vertrag d'essai partagé par les quatre recettes rz-uk-vertrag-
@@ -75,7 +98,7 @@ export function hausKarteInfo(page, marker) {
   return page.evaluate((marker) => {
     const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
     const karten = [...document.querySelectorAll(".uk-karte")];
-    const k = karten.find((c) => n(c.innerText).includes(marker));
+    const k = karten.find((c) => n((c.querySelector(".uk-name") || {}).innerText).includes(marker));
     return k
       ? { gefunden: true, texte: n(k.innerText).slice(0, 700) }
       : { gefunden: false, cartes_vues: karten.length };
@@ -90,8 +113,8 @@ export function klickInHaus(page, marker, textTeil, { tagSel = "button", genau =
   return page.evaluate(({ marker, textTeil, tagSel, genau }) => {
     const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
     const karten = [...document.querySelectorAll(".uk-karte")];
-    const k = karten.find((c) => n(c.innerText).includes(marker));
-    if (!k) return { ok: false, grund: `carte « ${marker} » introuvable (${karten.length} carte(s) au total)` };
+    const k = karten.find((c) => n((c.querySelector(".uk-name") || {}).innerText).includes(marker));
+    if (!k) return { ok: false, grund: `carte dont le nom porte « ${marker} » introuvable (${karten.length} carte(s) au total)` };
     const tous = [...k.querySelectorAll(tagSel)];
     const cibles = tous.filter((b) => {
       const t = n(b.innerText);
@@ -117,12 +140,12 @@ export function klickInHaus(page, marker, textTeil, { tagSel = "button", genau =
 export async function formulaireOuvertAttendre(page, marker, { secondes = 6 } = {}) {
   const fin = Date.now() + secondes * 1000;
   for (;;) {
-    const da = await page.evaluate((marker) => {
+    const da = await page.evaluate(({ marker, sel }) => {
       const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
       const karten = [...document.querySelectorAll(".uk-karte")];
-      const k = karten.find((c) => n(c.innerText).includes(marker));
-      return !!(k && k.querySelector('select[data-testid^="uk-bett-"]'));
-    }, marker);
+      const k = karten.find((c) => n((c.querySelector(".uk-name") || {}).innerText).includes(marker));
+      return !!(k && k.querySelector(sel));
+    }, { marker, sel: BETT_WAHL });
     if (da) return true;
     if (Date.now() > fin) return false;
     await warten(300);
@@ -139,8 +162,8 @@ export function klickEnLigne(page, marker, personMarker, textTeil) {
   return page.evaluate(({ marker, personMarker, textTeil }) => {
     const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
     const karten = [...document.querySelectorAll(".uk-karte")];
-    const k = karten.find((c) => n(c.innerText).includes(marker));
-    if (!k) return { ok: false, grund: `carte « ${marker} » introuvable` };
+    const k = karten.find((c) => n((c.querySelector(".uk-name") || {}).innerText).includes(marker));
+    if (!k) return { ok: false, grund: `carte dont le nom porte « ${marker} » introuvable` };
     const rows = [...k.querySelectorAll("tr")].filter((tr) => n(tr.innerText).includes(personMarker));
     if (!rows.length) return { ok: false, grund: `aucune ligne « ${personMarker} » dans la carte « ${marker} »` };
     const candidats = rows
@@ -169,8 +192,8 @@ export function zeilenInHaus(page, marker, personMarker) {
   return page.evaluate(({ marker, personMarker }) => {
     const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
     const karten = [...document.querySelectorAll(".uk-karte")];
-    const k = karten.find((c) => n(c.innerText).includes(marker));
-    if (!k) return { gefunden: false, grund: `carte « ${marker} » introuvable` };
+    const k = karten.find((c) => n((c.querySelector(".uk-name") || {}).innerText).includes(marker));
+    if (!k) return { gefunden: false, grund: `carte dont le nom porte « ${marker} » introuvable` };
     const rows = [...k.querySelectorAll("tr")].filter((tr) => n(tr.innerText).includes(personMarker));
     return { gefunden: rows.length > 0, lignes: rows.map((tr) => n(tr.innerText).slice(0, 300)) };
   }, { marker, personMarker });
@@ -352,40 +375,24 @@ export async function toastsAttendreComplet(page, secondes = 8) {
 }
 
 /** La ligne d'une échéance (Verträge & Zahlungen) dont la cellule « Monat »
- *  vaut exactement `monat` (« 2026-07 ») — cellules et boutons visibles. */
-export function echeanceLire(page, monat) {
-  return page.evaluate((monat) => {
-    const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
-    const rows = [...document.querySelectorAll("table.tbl tbody tr")];
-    const row = rows.find((tr) => {
-      const premiere = tr.querySelector("td");
-      return premiere && n(premiere.innerText) === monat;
-    });
-    if (!row) return { gefunden: false, mois_vus: rows.map((tr) => n((tr.querySelector("td") || {}).innerText)) };
-    const tds = [...row.querySelectorAll("td")].map((td) => n(td.innerText));
-    const boutons = [...row.querySelectorAll("button")].map((b) => n(b.innerText));
-    return { gefunden: true, cellules: tds, boutons };
-  }, monat);
+ *  vaut exactement `monat` (« 2026-07 ») : cellules et boutons visibles.
+ *
+ *  Audit du lot 9 : la ligne se lisait dans le PREMIER `table.tbl` de
+ *  l'écran, quel que soit son contrat ; un autre contrat a ses propres mois
+ *  2026-07, 2026-08, et « 🗑 löschen » sur la mauvaise carte retirerait une
+ *  échéance réelle. Elle se lit maintenant dans la carte du contrat
+ *  `partner` (par défaut celui des essais, UK_ZAHLUNG_PARTNER), par
+ *  `echeanceLireL3` du lot 7. La forme du retour est gardée et s'enrichit
+ *  (`vertrag`, `stand`, `grund`). */
+export async function echeanceLire(page, monat, { partner = UK_ZAHLUNG_PARTNER } = {}) {
+  return echeanceLireL3(page, partner, monat);
 }
 
-/** Clique, dans la ligne de l'échéance `monat`, le bouton dont le texte
- *  contient `textTeil` (ex. « erfassen », « korrigieren », « löschen »). */
-export function echeanceKlick(page, monat, textTeil) {
-  return page.evaluate(({ monat, textTeil }) => {
-    const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
-    const rows = [...document.querySelectorAll("table.tbl tbody tr")];
-    const row = rows.find((tr) => {
-      const premiere = tr.querySelector("td");
-      return premiere && n(premiere.innerText) === monat;
-    });
-    if (!row) return { ok: false, grund: `ligne du mois « ${monat} » introuvable` };
-    const boutons = [...row.querySelectorAll("button")];
-    const b = boutons.find((x) => n(x.innerText).includes(textTeil) && !x.disabled);
-    if (!b) return { ok: false, grund: `bouton « ${textTeil} » absent ou désactivé sur « ${monat} » (vus : ${boutons.map((x) => n(x.innerText)).join(" | ") || "aucun"})` };
-    b.scrollIntoView({ block: "center", behavior: "instant" });
-    b.click();
-    return { ok: true };
-  }, { monat, textTeil });
+/** Clique, dans la ligne de l'échéance `monat` du contrat `partner`, le
+ *  bouton ACTIF dont le texte contient `textTeil` (ex. « erfassen »,
+ *  « korrigieren », « löschen »). */
+export async function echeanceKlick(page, monat, textTeil, { partner = UK_ZAHLUNG_PARTNER } = {}) {
+  return echeanceKlickL3(page, partner, monat, textTeil);
 }
 
 /** Pose UN séjour d'essai par le formulaire « + einquartieren » de la carte
@@ -395,38 +402,22 @@ export function echeanceKlick(page, monat, textTeil) {
  *  ne remplit rien ; le bouton d'envoi se retente (React peut prendre un
  *  instant à le peindre). `bett` reste optionnel — sans lui, la place
  *  générique choisie par l'app fait l'affaire pour un simple test d'Auszug. */
-export async function einquartierenEssai(page, hausMarker, { nom, von, bis = "", bett = "" }) {
-  const ouvert = await klickInHaus(page, hausMarker, "einquartieren");
-  if (!ouvert.ok) return ouvert;
-  const forme = await formulaireOuvertAttendre(page, hausMarker, { secondes: 6 });
-  if (!forme) return { ok: false, grund: "le formulaire « + einquartieren » ne s'est pas ouvert (sélecteur de lit absent après 6 s)" };
-  await feld(page, "Name (frei", nom);
-  await feld(page, "von", von);
-  if (bis) await feld(page, "bis", bis);
-  const betePose = bett ? await feld(page, "Bett (optional)", bett) : null;
-  await warten(400);
-  let envoye = { ok: false };
-  for (let i = 0; i < 4 && !envoye.ok; i++) {
-    envoye = await klickInHaus(page, hausMarker, "Einquartieren", { genau: true });
-    if (!envoye.ok) await warten(500);
-  }
-  if (!envoye.ok) return envoye;
-  // 11.09.2026 — LE CLIC N'EST PAS LA PREUVE. `envoye.ok` dit seulement
-  // qu'un bouton a été trouvé et cliqué — l'écriture, elle, est un
-  // `await unterkunftZuordnen(...)` dont `belegen` ferme le formulaire
-  // (`setBeleg(null)`) SEULEMENT après résolution (UnterkunftHaeuser.jsx,
-  // la fonction `belegen`). Sous charge (plusieurs Chrome concurrents sur
-  // la même machine, mesuré le 11.09 jusqu'à treize), ce délai peut
-  // dépasser quelques secondes — le formulaire toujours ouvert après un
-  // long moment est le signe le plus sûr qu'il faut attendre encore, pas
-  // conclure trop tôt sur un simple clic.
-  // 11.09.2026 — 40 s plutôt que 20 : la même charge (jusqu'à vingt Chrome
-  // concurrents, mesurée le 11.09) qui ralentit erfassen/korrigieren/löschen
-  // ralentit aussi einquartieren, et 20 s s'est révélé insuffisant à
-  // plusieurs reprises alors que l'écriture finissait par aboutir.
-  const ferme = await formulaireFermeAttendre(page, hausMarker, { secondes: 90 });
-  if (!ferme) return { ok: false, grund: "le formulaire est resté ouvert plus de 90 s après l'envoi — l'écriture n'a peut-être pas abouti (charge, ou refus resté dans la boîte)" };
-  return { ok: true, betePose };
+//
+// AUDIT DU 09.10.2026 (lot 9, reporté du lot 7). Trois fautes : la carte
+// reconnue sur tout son texte ; « von » et « bis » posés par `feld()` en
+// SOUS-CHAÎNE (« von » attrapait « Vertrag von » quand « ✏️ Ändern » était
+// ouvert dans la même carte) ; et le lit, une JosanWahl, posé par `feld()`,
+// qui ne la voyait pas : les séjours partaient SANS lit. Le geste passe par
+// `einquartierenL3` du lot 7 : le formulaire LUI-MÊME (la grille qui porte
+// « Einquartieren »), les étiquettes exactes, le lit par la liste de la
+// maison, les quatre valeurs RELUES avant l'envoi, et la fermeture attendue
+// 90 s (11.09 : le clic n'est pas la preuve ; `belegen` ne referme le
+// formulaire qu'après l'écriture, et sous la charge de vingt Chrome 20 s
+// ne suffisaient pas). `o` (facultatif, en quatrième argument) reçoit la
+// mesure du lit. La forme du retour est gardée : `{ ok, betePose }` ou
+// `{ ok:false, grund }`.
+export async function einquartierenEssai(page, hausMarker, { nom, von, bis = "", bett = "" }, o = null) {
+  return einquartierenL3(page, o, hausMarker, { nom, von, bis, bett });
 }
 
 /** L'inverse de `formulaireOuvertAttendre` : attend que le formulaire « +
@@ -436,12 +427,12 @@ export async function einquartierenEssai(page, hausMarker, { nom, von, bis = "",
 export async function formulaireFermeAttendre(page, marker, { secondes = 20 } = {}) {
   const fin = Date.now() + secondes * 1000;
   for (;;) {
-    const da = await page.evaluate((marker) => {
+    const da = await page.evaluate(({ marker, sel }) => {
       const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
       const karten = [...document.querySelectorAll(".uk-karte")];
-      const k = karten.find((c) => n(c.innerText).includes(marker));
-      return !!(k && k.querySelector('select[data-testid^="uk-bett-"]'));
-    }, marker);
+      const k = karten.find((c) => n((c.querySelector(".uk-name") || {}).innerText).includes(marker));
+      return !!(k && k.querySelector(sel));
+    }, { marker, sel: BETT_WAHL });
     if (!da) return true;
     if (Date.now() > fin) return false;
     await warten(400);
@@ -467,61 +458,60 @@ export async function zuVertraege(page, o) {
  *  plusieurs recettes séparées, plusieurs lancements de Chrome, doivent
  *  pouvoir le retrouver sans le dupliquer). Suppose qu'on est déjà sur le
  *  segment « Verträge & Zahlungen ». Rend { cree, present }. */
+//
+// AUDIT DU 09.10.2026 (lot 9, reporté du lot 7). Le contrat se disait
+// présent dès que son partenaire paraissait QUELQUE PART dans la page (un
+// contrat « beendet » au même nom suffisait), et sa création passait par
+// `feld("Unterkunft", …)` sur une JosanWahl, que `feld` ne savait pas poser.
+// Le geste passe par `vertragSicherstellenL3` : la carte ACTIVE du contrat
+// par son `.uk-name`, la liste « Unterkunft » par la maison (`_hauswahl`),
+// les champs par leur étiquette exacte, et la relecture de la carte.
 export async function vertragSicherstellen(page, o, { hausMarker, partner, von, betrag }) {
-  const deja = await page.evaluate((partner) => document.body.innerText.includes(partner), partner);
-  if (deja) { o.mesure("uk_vertrag_deja_present", { partner }); return { cree: false, present: true }; }
-  await feld(page, "Unterkunft", hausMarker);
-  await feld(page, "Vertragspartner", partner);
-  await feld(page, "von", von);
-  await feld(page, "Miete", String(betrag));
-  await warten(300);
-  const clique = await klick(page, "Anlegen", { tag: ".btn-prim" });
-  if (!clique) return { cree: false, present: false, grund: "bouton « Anlegen » introuvable" };
-  let present = false;
-  for (let i = 0; i < 16 && !present; i++) {
-    await warten(500);
-    present = await page.evaluate((partner) => document.body.innerText.includes(partner), partner);
-  }
-  return { cree: present, present };
+  return vertragSicherstellenL3(page, o, { hausMarker, partner, von, betrag });
 }
 
-/** Assure que le plan d'échéances de CE Vertrag couvre le mois courant
- *  (idempotent, décrit par l'écran lui-même : « bereits vorhandene bleiben
- *  unangetastet »). Rend true si le bouton a répondu par un toast. */
-/** Les mois (colonne « Monat », première cellule) actuellement rendus,
- *  toutes lignes d'échéancier confondues. */
-const moisRendus = (page) => page.evaluate(() => {
-  const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
-  return [...document.querySelectorAll("table.tbl tbody tr")]
-    .map((tr) => n((tr.querySelector("td") || {}).innerText));
-});
-
-/** Assure que CHAQUE mois de `moisRequis` a son échéance rendue — jamais
+/** Assure que CHAQUE mois de `moisRequis` a son échéance rendue DANS LA
+ *  CARTE DU CONTRAT `partner` (par défaut celui des essais), jamais
  *  seulement « le tableau a au moins une ligne » (n°11.09 : un lancement
- *  interrompu à mi-génération — 317 s, écluse orpheline reprise — avait
- *  posé 07/08/10 mais pas 09, et « au moins une ligne » validait quand
- *  même le plan : le mois manquant restait manquant pour toujours, aucun
- *  geste ne le régénérait). Si l'un manque, on (re)clique — l'écran promet
- *  l'idempotence (« bereits vorhandene bleiben unangetastet »). */
-export async function planSicherstellen(page, o, moisRequis = []) {
-  const manque = (mois) => {
-    if (!moisRequis.length) return mois.length === 0;
-    return moisRequis.some((m) => !mois.includes(m));
-  };
-  let mois = await moisRendus(page);
-  if (!manque(mois)) { o.mesure("uk_zahlungsplan_deja_la", mois); return true; }
-  const ok = await klick(page, "Zahlungsplan bis heute", { tag: ".btn-ghost" });
-  if (!ok) return false;
-  const toasts = await toastsAttendre(page, 5);
-  o.mesure("uk_zahlungsplan_toast", toasts);
-  // Le clic n'est pas la preuve (même leçon que `frageValider` : sous
-  // charge, l'écriture peut prendre plusieurs secondes de plus que le
-  // toast). On attend que TOUS les mois requis apparaissent vraiment.
-  const fin = Date.now() + 20000;
-  for (;;) {
-    mois = await moisRendus(page);
-    if (!manque(mois)) return true;
-    if (Date.now() > fin) { o.mesure("uk_zahlungsplan_jamais_rendu", mois); return false; }
-    await warten(500);
+ *  interrompu à mi-génération avait posé 07/08/10 mais pas 09).
+ *
+ *  AUDIT DU 09.10.2026 (lot 9, reporté du lot 7). Deux fautes. Les mois se
+ *  lisaient dans TOUS les `table.tbl` de l'écran (le mois d'un autre contrat
+ *  passait pour celui-ci). Et les recettes passaient les QUATRE mois, et le
+ *  plan était exigé en bloc : un seul mois clos (Monatssperre) qui refuse sa
+ *  génération bloquait toutes les recettes, même celles qui jouent sur un
+ *  autre mois. Chaque mois est maintenant assuré SEUL, par
+ *  `planSicherstellenL3` dans la carte du contrat ; le refus d'un mois est
+ *  mesuré (`uk_zahlungsplan_mois`) et n'empêche pas d'assurer les autres.
+ *  Le retour reste un booléen : vrai si tous les mois demandés sont là.
+ *  Une recette ne demande donc que LE mois qu'elle joue. */
+export async function planSicherstellen(page, o, moisRequis = [], { partner = UK_ZAHLUNG_PARTNER } = {}) {
+  const liste = moisRequis.length ? moisRequis : [];
+  if (!liste.length) {
+    // Sans mois nommé : au moins une échéance dans la carte du contrat.
+    const e = await echeanceLireL3(page, partner, "__aucun__");
+    const vus = (e && e.mois_vus) || [];
+    if (vus.length) { o.mesure("uk_zahlungsplan_deja_la", vus); return true; }
+    if (!e.vertrag) { o.mesure("uk_zahlungsplan_mois", { partner, grund: e.grund }); return false; }
+    // Le bouton de CETTE carte (marquée par `echeanceLireL3`), jamais le
+    // premier « Zahlungsplan » de l'écran.
+    const k = await knopfIn(page, '[data-sonde="lot7-vertrag"]', "Zahlungsplan bis heute");
+    if (!k.ok) { o.mesure("uk_zahlungsplan_mois", { partner, grund: k.grund }); return false; }
+    const toasts = await toastsAttendre(page, 5);
+    o.mesure("uk_zahlungsplan_toast", toasts);
+    const fin = Date.now() + 20000;
+    for (;;) {
+      const e2 = await echeanceLireL3(page, partner, "__aucun__");
+      if (((e2 && e2.mois_vus) || []).length) return true;
+      if (Date.now() > fin) { o.mesure("uk_zahlungsplan_jamais_rendu", e2); return false; }
+      await warten(500);
+    }
   }
+  const verdikte = {};
+  for (const m of liste) {
+    const r = await planSicherstellenL3(page, o, partner, m, toastsLesen);
+    verdikte[m] = r.ok ? true : (r.grund || false);
+  }
+  o.mesure("uk_zahlungsplan_mois", { partner, verdikte });
+  return Object.values(verdikte).every((v) => v === true);
 }
