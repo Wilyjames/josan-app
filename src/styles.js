@@ -19599,6 +19599,71 @@ div.amp-warn{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}
 /* ---- fin WORTLAUT 442 et 443 ---- */
 
 /* ============================================================
+   WORTLAUT 455 LOT C . 08.10.2026 - LES ECRANS SMART QUI N AVAIENT PAS
+   D HOTE : le bilan « Was hat Josan verhindert ? » dans la Lage, le tiroir
+   de Josan, l onglet Heute de l assistant et la carte d un ordre.
+   Cadre 442 et 457 : chaque liste bornee en hauteur d ecran, plafonnee en
+   px, defilement interieur, en-tete hors du corps ; la rangee des semaines
+   defile en largeur. Cadre 453 : jetons seulement, 44 px au telephone.
+   ============================================================ */
+.lage-bilanz{display:flex;flex-direction:column;gap:var(--sp-3);min-width:0}
+.bzw{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0}
+.bzw-wochen{display:flex;gap:var(--sp-2);overflow-x:auto;overscroll-behavior:contain;
+ scrollbar-width:thin;scrollbar-color:var(--linie-stark) transparent;padding-bottom:var(--sp-1)}
+.bzw-woche{flex:0 0 auto;min-height:var(--tap);padding:0 var(--sp-3);border:var(--bd);border-radius:var(--r-s);
+ background:var(--flaeche);color:var(--tx-body);font:inherit;font-size:var(--fs-sm);font-variant-numeric:tabular-nums;cursor:pointer}
+.bzw-woche-an{border-color:var(--akzent);color:var(--akzent-tx);font-weight:var(--fw-stark)}
+.bz-liste,.jah-liste,.jab-bericht,.jt-liste{overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable;
+ scrollbar-width:thin;scrollbar-color:var(--linie-stark) transparent;padding-bottom:var(--sp-5);
+ -webkit-mask-image:var(--voile-fin);mask-image:var(--voile-fin)}
+.bz-liste{max-height:min(36vh,320px)}
+.jah-liste{max-height:min(40vh,380px)}
+.jab-bericht{max-height:min(36vh,320px)}
+.jt-liste{max-height:min(40vh,360px)}
+.jt-tor{display:contents}
+.jt{display:flex;flex-direction:column;gap:var(--sp-3)}
+.jt-h,.jah-h{margin:0;font-size:var(--fs-sm);font-weight:var(--fw-stark);color:var(--tinte);letter-spacing:.02em}
+.jt-kv{margin:0;display:flex;flex-direction:column;gap:var(--sp-1)}
+.jt-kv-z{display:flex;gap:var(--sp-2);align-items:baseline;min-width:0}
+.jt-kv-z dt{flex:0 0 auto;font-size:var(--fs-sm);color:var(--tx-muted)}
+.jt-kv-z dd{margin:0;min-width:0;overflow-wrap:break-word;color:var(--tx-body)}
+.jt-mehr{margin:0;font-size:var(--fs-sm);color:var(--tx-muted)}
+.jt-anderswo,.jt-ganz,.kat-oeffnen{min-height:var(--tap)}
+.jt-frage{min-width:0}
+.jah{display:flex;flex-direction:column;gap:var(--sp-4);min-width:0}
+.jah-teil{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0}
+.jah-sub,.jab-sub{margin:0;font-size:var(--fs-sm);color:var(--tx-muted)}
+.jah-liste{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:var(--sp-1)}
+.jah-zeile{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-1) var(--sp-2);min-height:var(--tap);
+ padding:var(--sp-1) 0;border-bottom:1px solid var(--linie-weich)}
+.jah-zeile>span:first-child,.jah-satz{flex:1 1 12em;min-width:0;overflow-wrap:break-word;color:var(--tx-body)}
+.jah-grenze>span:first-child{color:var(--tx-muted)}
+.jah-nicht,.jah-rh{font-size:var(--fs-sm);color:var(--tx-muted)}
+.jah-faellig .jah-satz{font-weight:var(--fw-stark);color:var(--tinte)}
+.jah-pausiert .jah-satz,.jah-beendet .jah-satz{color:var(--tx-muted)}
+.jah-gesten{display:flex;flex-wrap:wrap;gap:var(--sp-2)}
+.jah-neu{display:flex;flex-wrap:wrap;gap:var(--sp-2);align-items:center}
+.jah-neu .inp{min-height:var(--tap)}
+.jah-neu .inp:first-child{flex:1 1 16em;min-width:0}
+.jah-neu .jw.jah-tag{width:auto;flex:0 0 auto;min-width:10em}
+.jab{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0}
+.jab-t{margin:0;font-size:var(--fs-sm);font-weight:var(--fw-stark);color:var(--tinte)}
+.jab-vorschau,.jab-fehlt{margin:0;padding-left:var(--sp-4);display:flex;flex-direction:column;gap:var(--sp-1);color:var(--tx-body)}
+.jab-bericht{margin:0;padding-left:var(--sp-4);display:flex;flex-direction:column;gap:var(--sp-1)}
+.jab-schritt{display:flex;flex-wrap:wrap;gap:2px var(--sp-2);color:var(--tx-body)}
+.jab-stand{font-size:var(--fs-sm);font-weight:var(--fw-stark)}
+.jab-durch .jab-stand{color:var(--st-ok)}
+.jab-gescheitert .jab-stand{color:var(--st-gefahr)}
+.jab-nicht_versucht .jab-stand,.jab-grund{color:var(--tx-muted);font-size:var(--fs-sm)}
+.jab-zurueck{display:flex;flex-direction:column;gap:var(--sp-2);padding-top:var(--sp-2);border-top:1px solid var(--linie-weich)}
+@media (max-width:620px){
+ .bz-liste{max-height:min(48vh,420px)}
+ .jah-liste{max-height:min(56vh,480px)}
+ .jab-bericht{max-height:min(48vh,420px)}
+ .jt-liste{max-height:min(52vh,440px)}
+ .jah-neu .inp,.jah-neu .ja-btn{flex:1 1 100%}
+}
+/* ---- fin WORTLAUT 455 LOT C ---- */
    WORTLAUT 454 . 08.10.2026 - LE SYSTEME DES DOSSIERS.
    « Le system des dossier doit etre programmer.. » : le dossier dure, il a
    un etat, des decisions, des gestes avec leur oui, et une liste en trois

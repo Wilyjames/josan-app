@@ -419,6 +419,9 @@ export const AKTION_LABEL = {
   woerterbuch_vorgeschlagen: "Wort für das Wörterbuch vorgeschlagen",
   woerterbuch_angenommen: "Wort ins Wörterbuch aufgenommen",
   woerterbuch_abgelehnt: "Wortvorschlag abgelehnt",
+  // 08.10.2026 · Wortlaut 455 lot C — la photo hebdomadaire de la file, que
+  // la boucle fermée lit (« Was hat Josan verhindert ? »).
+  bilanz_momentaufnahme_angelegt: "Momentaufnahme der Aufgabenliste angelegt",
   // 08.10.2026 · Wortlaut 454 — le système des dossiers : chaque geste du
   // magasin des dossiers laisse sa ligne (dossierRepository.js), et chaque
   // constat de la file aussi, au nom de Josan.

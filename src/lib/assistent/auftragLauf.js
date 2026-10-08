@@ -215,7 +215,9 @@ export function rueckgaengigPlan(lauf) {
       };
     }
     const w = WIDERRUF[s.porte];
-    if (w) return { art: "widerruf", porte: w.porte, text: w.text, args: s.args || {} };
+    //  Wortlaut 456 ④ : la porte du retour reçoit aussi ce que l'aller a RENDU
+    //  (`ergebnis`) ; c'est lui qui dit quelle cellule a été écrite.
+    if (w) return { art: "widerruf", porte: w.porte, text: w.text, args: { ...(s.args || {}), ergebnis: s.ergebnis == null ? null : s.ergebnis } };
     return { art: "nichts", porte: s.porte, text: s.text, refus: LAUF_REFUS.nichts_zu_widerrufen };
   });
 }
@@ -241,10 +243,11 @@ export async function rueckgaengigAusfuehren(lauf, opt = {}) {
       continue;
     }
     try {
-      const ergebnis = await tuer({ ...(p.args || {}) });
+      //  Le nom de celui qui dit oui au retour, comme à l'aller (`von`).
+      const ergebnis = await tuer({ ...(p.args || {}), von: auftragPerson(opt.akteur) || null });
       const nein3 = tuerAntwortRefus(ergebnis);
       if (nein3) { bericht.push({ porte: p.porte, text: p.text, stand: SCHRITT_STAND.GESCHEITERT, refus: nein3 }); continue; }
-      bericht.push({ porte: p.porte, text: p.text, stand: SCHRITT_STAND.DURCH });
+      bericht.push({ porte: p.porte, text: p.text, stand: SCHRITT_STAND.DURCH, ergebnis: ergebnis == null ? null : ergebnis });
     } catch (err) {
       bericht.push({
         porte: p.porte, text: p.text, stand: SCHRITT_STAND.GESCHEITERT,

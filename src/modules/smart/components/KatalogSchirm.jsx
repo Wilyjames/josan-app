@@ -42,7 +42,7 @@ const passt = (satz, suche) => {
   return n(satz).includes(n(suche));
 };
 
-export default function KatalogSchirm({ profil, onFrage }) {
+export default function KatalogSchirm({ profil, onFrage, onOeffnen = null }) {
   const [suche, setSuche] = useState("");
   const [zeigeGesperrt, setZeigeGesperrt] = useState(true);
 
@@ -114,7 +114,12 @@ export default function KatalogSchirm({ profil, onFrage }) {
                   {klickbar
                     ? <button type="button" className="kat-satz kat-klick" onClick={() => onFrage(e.satz)}>{tt(e.satz)}</button>
                     : <span className="kat-satz">{tt(e.satz)}</span>}
-                  {e.stand === STAND.GEPLANT && (
+                  {/* Wortlaut 455, lot C : une phrase qu'un écran répond l'ouvre. */}
+                  {e.darf && e.zeigt && e.zeigt.anker && typeof onOeffnen === "function" ? (
+                    <button type="button" className="jd-g kat-oeffnen" data-anker="katalog-oeffnen"
+                      onClick={() => onOeffnen({ view: e.ansicht, anker: e.zeigt.anker })}>{tt("Öffnen")}</button>
+                  ) : null}
+                  {e.stand === STAND.GEPLANT && !(e.zeigt && e.zeigt.anker) && (
                     <span className="kat-hinweis" title={tt("Der Satz steht im Katalog, Josan kann ihn noch nicht lesen.")}>
                       {tt("noch nicht lesbar")}
                     </span>

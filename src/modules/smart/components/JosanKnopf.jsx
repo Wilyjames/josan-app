@@ -18,14 +18,17 @@ import { JosanMarke } from "./JosanBand.jsx";
 /**
  * @param {object}   p
  * @param {object}   p.zahl       ce que `josanZahl` a rendu : { gelesen, zahl, dringend }
- * @param {Function} p.onOeffnen  () => void — ouvre l'assistant
+ * @param {Function} p.onOeffnen  () => void — ouvre le tiroir de l'assistant
  * @param {string}   [p.beruf]    le poste de l'assistant pour ce profil (clé de traduction)
  */
 export default function JosanKnopf({ zahl = null, onOeffnen = null, beruf = "" }) {
   if (typeof onOeffnen !== "function") return null;
   const z = zahl && typeof zahl === "object" ? zahl : { gelesen: false, zahl: null, dringend: null };
+  // Wortlaut 455, lot C : la pastille compte CET écran ; ce qui attend
+  // ailleurs se dit dans le titre, sans se mêler au compte d'ici.
+  const anderswo = z.gelesen && Number.isFinite(+z.anderswo) && +z.anderswo > 0;
   const titel = z.gelesen
-    ? (beruf ? tt(beruf) : tt("Josan öffnen"))
+    ? (beruf ? tt(beruf) : tt("Josan öffnen")) + (anderswo ? " · " + tt("Auf anderen Schirmen wartet noch etwas") : "")
     : tt("Josan hat die Warteschlange noch nicht gelesen.");
   const dringend = z.gelesen && Number.isFinite(+z.dringend) && +z.dringend > 0;
   return (

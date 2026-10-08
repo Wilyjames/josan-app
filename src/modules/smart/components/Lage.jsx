@@ -59,13 +59,15 @@ function Dimension({ d, lage, onGehZu }) {
  * @param {Function} [p.onVertagen] (aufgabe) => void — pour le Kompass
  * @param {Function} [p.onAuftragAnnehmen] / [p.onAuftragVerwerfen]
  * @param {Function} [p.onDossier]  (satz) => void — la page du dossier (lot F)
+ * @param {object}   [p.bilanz]     Wortlaut 455 lot C : « Was hat Josan verhindert ? »,
+ *                                  rendu par l'hôte pour les profils qui le lisent
  * @param {object}   [p.dossiers]   Wortlaut 454 : ce que `dossierListe` rend (ses `zahlen`)
  * @param {Function} [p.onDossiers] (stapel) => void — la liste des dossiers
  */
 export default function Lage({
   lage, drole, name = "", jetzt = undefined,
   onGehZu = null, onSpaeter = null, onVertagen = null,
-  onAuftragAnnehmen = null, onAuftragVerwerfen = null, onDossier = null,
+  onAuftragAnnehmen = null, onAuftragVerwerfen = null, onDossier = null, bilanz = null,
   dossiers = null, onDossiers = null,
 }) {
   const [horizont, setHorizont] = useState(HORIZONT.HEUTE);
@@ -136,6 +138,8 @@ export default function Lage({
           {l.dimensionen.map((d) => <Dimension key={d.id} d={d} lage={l} onGehZu={onGehZu} />)}
         </ul>
       </section>
+
+      {bilanz ? <section className="lage-bilanz" data-anker="lage.bilanz">{bilanz}</section> : null}
 
       <section className="lage-auftraege" data-anker="lage.auftraege" aria-label={tt("Deine Aufträge an Josan")}>
         <h3 className="lage-h">{tt("Deine Aufträge an Josan")}</h3>
