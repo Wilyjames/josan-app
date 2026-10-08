@@ -9174,3 +9174,25 @@ Sécurisée sans être pénible : sécurité forte, mais sans multiplier inutile
    une alerte rouge, quand aucune modification n'est connue ; ④ vérifier que
    la même porte ne bloque pas ailleurs (Postfach, Dossier, Mappe) ; bancs
    adaptés avec le motif 514 ; chaîne 13.]
+
+« supprime completement toute la planification  du kw41..suoprime complement tout les baustelle tout tout ce qui s y refere pour le kw41 » (08.10.2026, Wilfrid, CEO, à 17 h 00, dans la fenêtre de coordination)
+
+[→ (515) SUPPRIMER COMPLÈTEMENT TOUTE LA PLANIFICATION DE LA KW 41 EN
+   PRODUCTION : TOUTES LES BAUSTELLEN ET TOUT CE QUI S'Y RÉFÈRE. Reçu le
+   08.10.2026. Semaine 05.10 à 11.10.2026, monde de production. Exécution par
+   le patron éprouvé de la maison (kw41-42-ersetzen.mjs, clause 377) : un outil
+   scripts/dispo/kw41-loeschen.mjs en deux temps (sans --anwenden, le plan
+   s'imprime : chaque clé touchée, son contenu compté, sa version ; avec
+   --anwenden, photo relue avant écriture, compare-and-swap par clé, trace au
+   Verlauf, retour par --wiederherstellen) ; ce qui s'y réfère : la semaine
+   plan:week:05.10-11.10.26 (Kästen, lignes, personnes, Material), les
+   documents dérivés de cette semaine (Leistungsnachweise et Checklisten nés
+   de planFolger et les Vorbereitungen de la période, dans la Dokumentenablage),
+   les attentes du LN-Postfach pour cette semaine, les Zeitbefunde et
+   Zeiterfassung de ces Schichten, les Unterkunft-Fälle, Fahrten, Kraftstoff
+   liés à ces Einsätze, et les cloches qui les nomment ; un document déjà
+   SIGNÉ ou un LN déjà envoyé au client est listé à part et NON supprimé sans
+   un oui séparé de Wilfrid (il tient lieu de preuve envers le client).
+   L'écriture en production est jouée par Wilfrid lui-même, commande par
+   commande, comme pour la clause 377 ; la coordination lui remet l'outil, le
+   plan imprimé et la commande.]
