@@ -1,6 +1,15 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    // 08.10.2026 - Wortlaut 514 : les heures du plan avertissent, elles ne bloquent plus
+    "Zeile trägt noch Planzeiten.": "ligne porte encore des heures du plan.",
+    "Zeilen tragen noch Planzeiten.": "lignes portent encore des heures du plan.",
+    "Sobald die Sakra die Ist-Zeiten bestätigt hat, stehen sie im Nachweis.": "Dès que la Sakra a confirmé les heures réelles, elles figurent dans le justificatif.",
+    "Du kannst ihn trotzdem senden.": "Tu peux quand même l'envoyer.",
+    "Trotzdem senden?": "Envoyer quand même ?",
+    "Zeile mit Planzeiten": "ligne avec heures du plan",
+    "Zeilen mit Planzeiten": "lignes avec heures du plan",
+    "Änderungsdatum der Schichten unbekannt.": "Date de modification des Schichten inconnue.",
     // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
     "Deine Unterschrift ist gesetzt. Die übrigen Zonen unterschreiben andere.": "Ta signature est posée. Les autres zones sont signées par d'autres personnes.",
     // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
@@ -13464,6 +13473,15 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Justificatifs qui expirent avant une vacation planifiée",
   },
   "en": {
+    // 08.10.2026 - Wortlaut 514 : les heures du plan avertissent, elles ne bloquent plus
+    "Zeile trägt noch Planzeiten.": "line still carries planned times.",
+    "Zeilen tragen noch Planzeiten.": "lines still carry planned times.",
+    "Sobald die Sakra die Ist-Zeiten bestätigt hat, stehen sie im Nachweis.": "As soon as the Sakra has confirmed the actual times, they appear in the record.",
+    "Du kannst ihn trotzdem senden.": "You can still send it.",
+    "Trotzdem senden?": "Send anyway?",
+    "Zeile mit Planzeiten": "line with planned times",
+    "Zeilen mit Planzeiten": "lines with planned times",
+    "Änderungsdatum der Schichten unbekannt.": "Change date of the shifts unknown.",
     // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
     "Deine Unterschrift ist gesetzt. Die übrigen Zonen unterschreiben andere.": "Your signature is in place. The remaining zones are signed by others.",
     // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
@@ -26906,6 +26924,15 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Certificates expiring before a planned shift",
   },
   "tr": {
+    // 08.10.2026 - Wortlaut 514 : les heures du plan avertissent, elles ne bloquent plus
+    "Zeile trägt noch Planzeiten.": "satır hâlâ plan saatleri taşıyor.",
+    "Zeilen tragen noch Planzeiten.": "satır hâlâ plan saatleri taşıyor.",
+    "Sobald die Sakra die Ist-Zeiten bestätigt hat, stehen sie im Nachweis.": "Sakra gerçek saatleri onaylar onaylamaz belgede yer alır.",
+    "Du kannst ihn trotzdem senden.": "Yine de gönderebilirsin.",
+    "Trotzdem senden?": "Yine de gönderilsin mi?",
+    "Zeile mit Planzeiten": "satır plan saatli",
+    "Zeilen mit Planzeiten": "satır plan saatli",
+    "Änderungsdatum der Schichten unbekannt.": "Vardiyaların değişiklik tarihi bilinmiyor.",
     // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
     "Deine Unterschrift ist gesetzt. Die übrigen Zonen unterschreiben andere.": "İmzan atıldı. Kalan alanları başkaları imzalar.",
     // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
@@ -40348,6 +40375,15 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Planlanan bir vardiyadan önce süresi dolan belgeler",
   },
   "pl": {
+    // 08.10.2026 - Wortlaut 514 : les heures du plan avertissent, elles ne bloquent plus
+    "Zeile trägt noch Planzeiten.": "wiersz nadal zawiera godziny z planu.",
+    "Zeilen tragen noch Planzeiten.": "wierszy nadal zawiera godziny z planu.",
+    "Sobald die Sakra die Ist-Zeiten bestätigt hat, stehen sie im Nachweis.": "Gdy tylko Sakra potwierdzi godziny rzeczywiste, znajdą się w dowodzie.",
+    "Du kannst ihn trotzdem senden.": "Mimo to możesz go wysłać.",
+    "Trotzdem senden?": "Wysłać mimo to?",
+    "Zeile mit Planzeiten": "wiersz z godzinami z planu",
+    "Zeilen mit Planzeiten": "wierszy z godzinami z planu",
+    "Änderungsdatum der Schichten unbekannt.": "Data zmiany zmian roboczych nieznana.",
     // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
     "Deine Unterschrift ist gesetzt. Die übrigen Zonen unterschreiben andere.": "Twój podpis jest złożony. Pozostałe strefy podpisują inne osoby.",
     // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
@@ -53796,6 +53832,15 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Dokumenty tracące ważność przed zaplanowaną zmianą",
   },
   "ro": {
+    // 08.10.2026 - Wortlaut 514 : les heures du plan avertissent, elles ne bloquent plus
+    "Zeile trägt noch Planzeiten.": "rând poartă încă ore din plan.",
+    "Zeilen tragen noch Planzeiten.": "rânduri poartă încă ore din plan.",
+    "Sobald die Sakra die Ist-Zeiten bestätigt hat, stehen sie im Nachweis.": "De îndată ce Sakra a confirmat orele reale, ele apar în dovadă.",
+    "Du kannst ihn trotzdem senden.": "Îl poți trimite totuși.",
+    "Trotzdem senden?": "Trimiteți totuși?",
+    "Zeile mit Planzeiten": "rând cu ore din plan",
+    "Zeilen mit Planzeiten": "rânduri cu ore din plan",
+    "Änderungsdatum der Schichten unbekannt.": "Data modificării schimburilor necunoscută.",
     // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
     "Deine Unterschrift ist gesetzt. Die übrigen Zonen unterschreiben andere.": "Semnătura ta este pusă. Celelalte zone le semnează alte persoane.",
     // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
