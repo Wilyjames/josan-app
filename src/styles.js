@@ -45,7 +45,7 @@ export const FS_SKALA = {
 };
 
 // ============================================================
-//  CLAUSE 437 (07.10.2026) — LA LARGEUR DU MENU SUIT L'ECHELLE DE LA POLICE.
+//  CLAUSE 441 (07.10.2026, citee 437 par erreur jusqu au 08.10) — LA LARGEUR DU MENU SUIT L'ECHELLE DE LA POLICE.
 //
 //  « quand on agrandit ce n espas harmonieux... », dit avec une capture du
 //  menu au cran 140 %. Mesure du meme soir, cran 140 : le menu tient 320 px,
@@ -61,9 +61,19 @@ export const FS_SKALA = {
 //  que les variables. Au cran 100 % les valeurs sont celles d'avant, au
 //  pixel pres ; aucune autre largeur de l'app ne bouge.
 // ============================================================
+//  08.10.2026 · CLAUSES 443 ET 459 — LA COLONNE S'ELARGIT AU CRAN NORMAL.
+//  Wilfrid : « Je trouve le menu mobile trop serrer... c est a redesigner »,
+//  puis « tout doit etre premium ultra beau et raffine ». Mesure au cran
+//  100 % sur un ecran de 1440 px, APRES la correction de l'en-tete de groupe :
+//  il manquait 36 px a « UNTERKUNFT & FAHRTEN » et 19 px a « Nach Nutzung
+//  ordnen », qui s'abregeaient tous les deux, et un libelle de nav sortait du
+//  menu de 7 px. Une ellipse sur un nom est un dernier recours, pas un
+//  dessin. La colonne passe donc de 236 a 280 px, soit le besoin mesure plus
+//  huit pixels de marge pour les cinq autres langues ; la colonne etroite
+//  (sous 1020 px) suit dans la meme proportion.
 export const SEITE_SKALA = {
-  "--side-w": 236,      // la colonne du menu au bureau
-  "--side-w-eng": 200,  // la meme sous 1020 px, ou l'ecran est compte
+  "--side-w": 280,      // la colonne du menu au bureau
+  "--side-w-eng": 236,  // la meme sous 1020 px, ou l'ecran est compte
   "--side-w-max": 320,  // le plafond du tiroir, sous 86vw
 };
 
@@ -18623,7 +18633,7 @@ body:has(.tut-leiste) [data-anker]{scroll-margin-top:72px}
  .ja-reit{font-size:var(--t-klein)}
 }
 /* ============================================================
-   CLAUSE 437 — CE QUI DEBORDAIT AU PIED DU MENU.
+   CLAUSE 441 — CE QUI DEBORDAIT AU PIED DU MENU.
 
    Les LIBELLES ne changent pas de regle : une clause du 18.07 dit « les noms
    ne doivent pas deborder ou avoir d'Umbruch », donc une ligne et une
@@ -18651,9 +18661,54 @@ body:has(.tut-leiste) [data-anker]{scroll-margin-top:72px}
    avaient deja ce reglage (min-width:0 et l ellipse sur le span) ; l en-tete
    en etait reste exclu par le « :not(.side-grp-h) » de leur regle. Le compte
    (grp-alert) et le chevron gardent leur taille : ce sont des signes. */
-.side-grp-h>span{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* 08.10.2026 · Wortlaut 455 : la regle ne vise pas .side-grp-name, le nom
+   du groupe de la coque (SeitenGruppe), qui passe a la ligne au lieu d etre
+   tronque sans title (charte, banc p3.coque 14). */
+.side-grp-h>span:not(.side-grp-name){flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .side-grp-h>.grp-alert,.side-grp-h>.grp-caret{flex:0 0 auto}
-/* ---- fin CLAUSE 437 ---- */
+/* ============================================================
+   CLAUSE 459 — LA LISTE DE CHOIX DE LA MAISON (JosanWahl).
+
+   Un <select> natif ouvre la liste du SYSTEME, que nulle feuille ne peut
+   dessiner : grand panneau gris, boutons radio d Android, par-dessus
+   l ecran. Ces regles habillent le remplacant. Jetons seulement, hauteur de
+   pouce sur chaque ligne, et la feuille DEFILE au lieu de grandir sans fin
+   (clauses 442 et 462).
+   ============================================================ */
+.jw{position:relative;display:inline-flex;min-width:0;width:100%}
+.jw-knopf{display:flex;align-items:center;gap:var(--sp-2);width:100%;min-height:44px;
+ padding:0 var(--sp-3);border:var(--bd-soft);border-radius:var(--r-s);
+ background:var(--flaeche);color:var(--tx-body);font-family:inherit;font-size:var(--fs-md);
+ font-weight:600;text-align:left;cursor:pointer;
+ transition:border-color var(--tr-fix),background var(--tr-fix)}
+.jw-knopf:hover:not(:disabled){border-color:var(--akzent)}
+.jw-knopf:focus-visible{outline:2px solid var(--fokus);outline-offset:2px}
+.jw-knopf:disabled{opacity:.55;cursor:not-allowed}
+.jw-wert{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.jw-leer{color:var(--tx-muted)}
+.jw-pfeil{flex:0 0 auto;color:var(--tx-muted);font-size:var(--fs-sm)}
+.jw-blatt{position:absolute;z-index:70;top:calc(100% + 4px);left:0;right:0;
+ max-height:min(52vh,420px);overflow-y:auto;overscroll-behavior:contain;
+ background:var(--flaeche);border:var(--bd-soft);border-radius:var(--r-s);
+ box-shadow:var(--sh2);padding:4px;scrollbar-width:thin}
+.jw-zeile{display:flex;align-items:center;gap:var(--sp-2);width:100%;min-height:44px;
+ padding:6px var(--sp-2);border:none;border-radius:var(--r-s);background:none;
+ color:var(--tx-body);font-family:inherit;font-size:var(--fs-md);text-align:left;cursor:pointer}
+.jw-zeile-t{flex:1 1 auto;min-width:0;overflow-wrap:break-word}
+.jw-zeile:disabled{opacity:.5;cursor:not-allowed}
+.jw-zeiger:not(:disabled){background:var(--flaeche-tief)}
+.jw-an{font-weight:700}
+.jw-haken{flex:0 0 auto;color:var(--akzent)}
+.jw-leer-text{margin:0;padding:var(--sp-3);color:var(--tx-muted);font-size:var(--fs-sm)}
+/* Au telephone la feuille se pose en bas, pleine largeur : une liste longue
+   ne doit pas depasser l ecran ni se coller sous le doigt. */
+@media(max-width:560px){
+ .jw-blatt{position:fixed;top:auto;bottom:0;left:0;right:0;max-height:70dvh;
+  border-radius:var(--r2) var(--r2) 0 0;padding:8px 8px calc(8px + env(safe-area-inset-bottom))}
+}
+/* ---- fin CLAUSE 459 ---- */
+
+/* ---- fin CLAUSE 441 ---- */
 
 /* ---- fin S10 quater JOSAN-ASSISTENT ---- */
 
@@ -19300,4 +19355,302 @@ div.amp-warn{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}
 }
 /* ---- fin CLAUSE 396 ---- */
 
+/* ============================================================
+   WORTLAUT 442 et 443 . 07.10.2026 - UN DEFILEMENT PARTOUT, UNE TAILLE
+   STANDARD, ET TOUT PREMIUM.
+   « meme a josan denkt mit...il doit avoir partout un system pour
+   scroller...de tell en sorte que tout aie une taille standart et ne
+   devient pas indefiniment long... » (442) ; « mais tout doit etre premium
+   ultra beau et raffiné » (443).
+   Generalisation de WORTLAUT 437. Chaque corps dont la hauteur depend des
+   donnees recoit une hauteur maximale en hauteur d ecran, plafonnee en px,
+   et defile a l interieur ; son en-tete reste hors du corps (inventaire :
+   docs/AUTOPILOT/SCROLL-442-INVENTAR.md). Aucun cadre gris : une barre
+   fine aux jetons, et un voile de fin de liste (masque en degrade sur les
+   24 derniers px, rattrape par un rembourrage egal, pour qu aucune ligne
+   ne reste voilee quand on est au bout). Au telephone la borne est plus
+   haute ; les tiroirs (pa2, la cloche au telephone) gardent la leur.
+   Jetons seulement, aucune couleur en dur, aucun !important.
+   ============================================================ */
+
+/* 0 · LE VOILE DE FIN DE LISTE, un seul degrade pour toute l app (443 :
+   « degrade de fin de liste aux jetons »). Un masque ne lit que l alpha :
+   la meme valeur sert au clair et au sombre. */
+:root{--voile-fin:linear-gradient(to bottom,var(--flaeche) calc(100% - var(--sp-5)),transparent)}
+
+/* 1 · LA RECETTE DU DEFILEMENT, au bureau et au telephone. */
+@media (min-width:621px){
+ .jd-band .jd-liste,.lage-liste,.kp>.kp-liste,.ef-liste,.nc-body,.vlf-koerper,
+ .jaa-liste,.ja-karten,.ja-namen,.ja-liste,.kat-liste,.wb-liste,.mat-engpass-grid,
+ .dka-versionen,.dka-liste,.dg-err-liste,.ze-historie .ze-liste,.table-scroll.mv-journal-wrap,
+ .aufg-d-verlauf>ol,.ckl-versionen,.fp-hist,.kf-saldozeile-verlauf{
+  overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable;
+  scrollbar-width:thin;scrollbar-color:var(--linie-stark) transparent;
+  padding-bottom:var(--sp-5);
+  -webkit-mask-image:var(--voile-fin);mask-image:var(--voile-fin)}
+ .jd-band .jd-liste{max-height:min(34vh,300px)}
+ .lage-liste{max-height:min(52vh,520px)}
+ .kp>.kp-liste{max-height:min(52vh,520px)}
+ .ef-liste{max-height:min(68vh,720px)}
+ .nc-body{max-height:min(58vh,480px)}
+ .vlf-koerper{max-height:min(70vh,760px)}
+ .jaa-liste{max-height:min(40vh,420px)}
+ .ja-karten,.ja-namen{max-height:min(44vh,420px)}
+ .ja-liste{max-height:min(56vh,560px)}
+ .kat-liste{max-height:min(44vh,420px)}
+ .wb-liste{max-height:min(44vh,420px)}
+ .mat-engpass-grid{max-height:min(40vh,380px)}
+ .dka-versionen,.dka-liste,.dg-err-liste,.ze-historie .ze-liste,.aufg-d-verlauf>ol,.ckl-versionen,.fp-hist,.kf-saldozeile-verlauf{max-height:min(40vh,400px)}
+ .table-scroll.mv-journal-wrap{max-height:min(64vh,600px)}
+ .tbl-wrap{max-height:min(64vh,600px);overflow-y:auto;overscroll-behavior:contain;
+  scrollbar-width:thin;scrollbar-color:var(--linie-stark) transparent}
+}
+@media (max-width:620px){
+ .jd-band .jd-liste,.lage-liste,.kp>.kp-liste,.ef-liste,.nc-body,.vlf-koerper,
+ .jaa-liste,.ja-karten,.ja-namen,.ja-liste,.kat-liste,.wb-liste,.mat-engpass-grid,
+ .dka-versionen,.dka-liste,.dg-err-liste,.ze-historie .ze-liste,.table-scroll.mv-journal-wrap,
+ .aufg-d-verlauf>ol,.ckl-versionen,.fp-hist,.kf-saldozeile-verlauf{
+  overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable;
+  scrollbar-width:thin;scrollbar-color:var(--linie-stark) transparent;
+  padding-bottom:var(--sp-5);
+  -webkit-mask-image:var(--voile-fin);mask-image:var(--voile-fin)}
+ .jd-band .jd-liste{max-height:min(36vh,300px)}
+ .lage-liste{max-height:min(64vh,560px)}
+ .kp>.kp-liste{max-height:min(64vh,560px)}
+ .ef-liste{max-height:min(74vh,680px)}
+ .nc-body{max-height:min(64vh,560px)}
+ .vlf-koerper{max-height:min(74vh,680px)}
+ .jaa-liste{max-height:min(56vh,480px)}
+ .ja-karten,.ja-namen{max-height:min(56vh,480px)}
+ .ja-liste{max-height:min(64vh,560px)}
+ .kat-liste{max-height:min(56vh,480px)}
+ .wb-liste{max-height:min(56vh,480px)}
+ .mat-engpass-grid{max-height:min(52vh,440px)}
+ .dka-versionen,.dka-liste,.dg-err-liste,.ze-historie .ze-liste,.aufg-d-verlauf>ol,.ckl-versionen,.fp-hist,.kf-saldozeile-verlauf{max-height:min(56vh,480px)}
+ .table-scroll.mv-journal-wrap{max-height:min(74vh,680px)}
+ .tbl-wrap.ts-karten{max-height:min(78vh,720px);overflow-x:hidden;overflow-y:auto;
+  overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--linie-stark) transparent}
+}
+/* Charte 453 (micro-interactions premium, rien ne saute) : le defilement
+   d un corps glisse quand un geste l y envoie, et seulement si la personne
+   n a pas demande moins de mouvement ; la gouttiere stable garde la largeur
+   quand la barre apparait. */
+@media (prefers-reduced-motion:no-preference){
+ .jd-band .jd-liste,.lage-liste,.kp>.kp-liste,.ef-liste,.nc-body,.vlf-koerper,
+ .jaa-liste,.ja-karten,.ja-namen,.ja-liste,.kat-liste,.wb-liste,.mat-engpass-grid,
+ .dka-versionen,.dka-liste,.dg-err-liste,.ze-historie .ze-liste,.table-scroll.mv-journal-wrap,
+ .aufg-d-verlauf>ol,.ckl-versionen,.fp-hist,.kf-saldozeile-verlauf{scroll-behavior:smooth}
+}
+@media (prefers-reduced-motion:reduce){
+ .jd-band .jd-liste,.lage-liste,.kp>.kp-liste,.ef-liste,.nc-body,.vlf-koerper,
+ .jaa-liste,.ja-karten,.ja-namen,.ja-liste,.kat-liste,.wb-liste,.mat-engpass-grid,
+ .dka-versionen,.dka-liste,.dg-err-liste,.ze-historie .ze-liste,.table-scroll.mv-journal-wrap,
+ .aufg-d-verlauf>ol,.ckl-versionen,.fp-hist,.kf-saldozeile-verlauf{scroll-behavior:auto}
+}
+/* A l impression, tout se deplie : le papier ne defile pas. */
+@media print{
+ .jd-band .jd-liste,.lage-liste,.kp>.kp-liste,.ef-liste,.nc-body,.vlf-koerper,
+ .jaa-liste,.ja-karten,.ja-namen,.ja-liste,.kat-liste,.wb-liste,.mat-engpass-grid,
+ .dka-versionen,.dka-liste,.dg-err-liste,.ze-historie .ze-liste,.table-scroll.mv-journal-wrap,
+ .aufg-d-verlauf>ol,.ckl-versionen,.fp-hist,.kf-saldozeile-verlauf,.tbl-wrap{
+  max-height:none;overflow:visible;padding-bottom:0;-webkit-mask-image:none;mask-image:none}
+}
+
+/* 2 · LA VOIX DE LA FINITION SUR CES MEMES BLOCS (443). Les pilules en aplat
+   deviennent des petites capitales espacees, la graisse 900 revient a
+   --fw-stark, les liserés de gravite passent a 2 px, les bordures a 1 px
+   aux jetons. Le Wochenplan et l Assistant, deja au niveau, ne sont pas
+   touches. */
+.wb-t,.lma-t{font-weight:var(--fw-stark)}
+.nc-head b{font-weight:var(--fw-stark)}
+.nc-sec{font-weight:var(--fw-text);letter-spacing:.1em}
+.nc-frist{font-weight:var(--fw-stark)}
+.kp-h,.lage-h{font-weight:var(--fw-text);letter-spacing:.12em}
+.kp-a{border-left-width:2px}
+.kp-a-text{font-weight:var(--fw-text)}
+.lage-tab{font-weight:var(--fw-text);border-radius:var(--r-s)}
+.lage-dim{border-left-width:2px}
+.ef-e,[data-theme=dark] .ef-e{border-left-width:2px;box-shadow:var(--sh-1)}
+.ef-e-rot,[data-theme=dark] .ef-e-rot{border-left-color:var(--st-gefahr)}
+.ef-e-orange,[data-theme=dark] .ef-e-orange{border-left-color:var(--st-warn)}
+.ef-e-info,[data-theme=dark] .ef-e-info{border-left-color:var(--linie-stark)}
+.ef-e-t{font-weight:var(--fw-text)}
+.ef-chip,[data-theme=dark] .ef-chip{min-height:0;padding:0;border-radius:0;background:none;
+ font-size:var(--t-mikro);font-weight:var(--fw-text);letter-spacing:.08em;text-transform:uppercase}
+.ef-chip.ef-rot,[data-theme=dark] .ef-chip.ef-rot{color:var(--st-gefahr)}
+.ef-chip.ef-orange,[data-theme=dark] .ef-chip.ef-orange{color:var(--st-warn)}
+.ef-chip.ef-grau,[data-theme=dark] .ef-chip.ef-grau{color:var(--tx-muted)}
+.ef-zahl,[data-theme=dark] .ef-zahl{min-width:0;min-height:0;padding:0;border-radius:0;background:none;
+ color:var(--tx-muted);font-weight:var(--fw-text)}
+.ef-obj,[data-theme=dark] .ef-obj{background:none;border:1px solid var(--linie);border-radius:var(--r-s);
+ color:var(--tinte);font-weight:var(--fw-text)}
+.kat-marke,.kat-hinweis{padding:0;border-radius:0;background:none;font-weight:var(--fw-text);letter-spacing:.08em}
+.kat-hinweis{text-transform:uppercase}
+.kat-marke-frage,.kat-marke-auftrag{background:none}
+/* Le Verlauf garde son ordre du 05.09 (« les textes sont moches ») : pas
+   d interlettrage ici. La pastille perd son aplat, garde un filet de 1 px. */
+.vlf-liste .vlf-dom,[data-theme=dark] .vlf-liste .vlf-dom{background:none;border:1px solid var(--linie);
+ border-radius:var(--r-s);color:var(--tx-muted);font-weight:var(--fw-text)}
+.vlf-korrigiert,.vlf-korrektur{font-weight:var(--fw-text)}
+/* 3 · MATERIAL, WORTLAUT 457 (08.10.2026) : « Rien dans l app ne doit etre
+   long a caise des donnés .il doit avoir un systeme de taille fixe et un
+   systeme de scroll pour eviter les taille indefinie ». Le bandeau des
+   manques : l en-tete reste, la liste defile dans sa borne (plus haut), une
+   ligne par materiel (le nom a gauche, ce qui manque a droite en petites
+   capitales), le detail au depli. Plus d aplat rouge : un liseré de 2 px a
+   l etat, le reste aux jetons de la finition. */
+.mat-engpass,[data-theme=dark] .mat-engpass{background:var(--flaeche);border:1px solid var(--linie);
+ border-left:2px solid var(--st-gefahr);border-radius:var(--r-m);box-shadow:var(--sh-1)}
+.mat-engpass-ic,[data-theme=dark] .mat-engpass-ic{width:auto;height:auto;border-radius:0;background:none;
+ box-shadow:none;color:var(--st-gefahr);font-weight:var(--fw-stark)}
+.mat-engpass-h b,[data-theme=dark] .mat-engpass-h b{color:var(--tinte);font-weight:var(--fw-stark)}
+.mat-engpass-grid{display:flex;flex-direction:column;gap:0}
+.mat-engpass-card,[data-theme=dark] .mat-engpass-card{padding:0;border:0;border-top:1px solid var(--linie-weich);
+ border-radius:0;background:none}
+.mat-engpass-zeile{display:flex;align-items:baseline;gap:var(--sp-2);min-height:var(--tap);padding:var(--sp-1) 0;
+ cursor:pointer;list-style:none}
+.mat-engpass-zeile::-webkit-details-marker{display:none}
+.mat-engpass-zeile>b{flex:1 1 auto;min-width:0;font-weight:var(--fw-text);color:var(--tinte);
+ overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mat-engpass-card .mat-engpass-kurz,[data-theme=dark] .mat-engpass-card .mat-engpass-kurz{flex:0 0 auto;font-size:var(--t-mikro);font-weight:var(--fw-text);letter-spacing:.08em;
+ text-transform:uppercase;color:var(--st-gefahr)}
+.mat-engpass-card>span{display:block;padding:0 0 var(--sp-2)}
+.mat-engpass-card[open]>.mat-engpass-zeile>b{white-space:normal}
+/* 4 · PROTOCOLES ET JOURNAUX, WORTLAUT 462 (08.10.2026) : « Mm öes
+   protokol..on doit scrollen partt pour que ca ne soit pas trop long ».
+   Versions et Verlauf d un document, journal des erreurs de la Diagnose,
+   journal d une cellule de la Zeiterfassung, journal du materiel, Verlauf
+   d une Aufgabe, versions d une Checkliste, historique d un vehicule,
+   mouvements d un solde de carburant : bornes plus haut, en-tete au-dessus,
+   le compte dans l en-tete. */
+.dka-zahl,.ze-zahl{font-weight:var(--fw-text);color:var(--tx-muted);font-variant-numeric:tabular-nums}
+.dg-err-zahl{margin:0 0 var(--sp-2);color:var(--tx-muted)}
+/* ---- fin WORTLAUT 442 et 443 ---- */
+
+/* ============================================================
+   WORTLAUT 454 . 08.10.2026 - LE SYSTEME DES DOSSIERS.
+   « Le system des dossier doit etre programmer.. » : le dossier dure, il a
+   un etat, des decisions, des gestes avec leur oui, et une liste en trois
+   piles. Ce bloc COMPLETE le dessin de la clause 427, il ne le refait pas :
+   memes cartes, memes petites capitales d or, memes jetons de role, aucune
+   couleur en dur, les deux themes par les variables. Au telephone, les
+   gestes passent en pleine largeur avec des cibles de 44 px.
+   ============================================================ */
+.jd-tiroir-knoepfe{display:inline-flex;gap:var(--sp-2);align-items:center;flex-wrap:wrap;justify-content:flex-end}
+
+/* ---- l etat du dossier, en tete ---- */
+.ds-zustand{display:flex;flex-direction:column;gap:var(--sp-2);padding:var(--sp-3);
+ border:1px solid var(--linie);border-radius:var(--r-m);background:var(--flaeche);box-shadow:var(--sh-1)}
+.ds-zustand-zeile{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}
+.ds-stand-chip{font-size:var(--t-mikro);font-weight:var(--fw-stark);letter-spacing:.06em;text-transform:uppercase;
+ padding:2px var(--sp-2);border-radius:var(--r-voll);border:1px solid var(--linie);color:var(--tx-muted)}
+.ds-stand-offen{color:var(--akzent-tx);border-color:var(--akzent);background:var(--akzent-weich)}
+.ds-stand-aufgeschoben{color:var(--st-warn);border-color:var(--st-warn);background:var(--st-warn-fl)}
+.ds-stand-erledigt{color:var(--st-ok);border-color:var(--st-ok);background:var(--st-ok-fl)}
+.ds-zustand-zeile .ds-zeit{margin-left:auto}
+.ds-zustand-satz{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--sp-1) var(--sp-2);
+ padding:var(--sp-2) var(--sp-3);border-left:3px solid var(--linie);border-radius:0 var(--r-s) var(--r-s) 0;
+ background:var(--flaeche-tief);font-size:var(--t-klein)}
+.ds-zustand-satz b{font-size:var(--t-text);color:var(--tinte)}
+.ds-zustand-satz .ds-grund{flex-basis:100%}
+.ds-zustand-loesung{border-left-color:var(--akzent);background:var(--akzent-weich)}
+.ds-zustand-erledigt{border-left-color:var(--st-ok);background:var(--st-ok-fl)}
+.ds-zustand-hinweis{font-size:var(--t-klein);font-style:italic;color:var(--tx-muted)}
+.ds-wortlaut{flex-basis:100%;font-size:var(--t-text);color:var(--tinte);overflow-wrap:break-word;white-space:pre-wrap}
+
+/* ---- les gestes : un clic ouvre la question, seul « Ja » ecrit ---- */
+.ds-gesten{display:flex;flex-direction:column;gap:var(--sp-2)}
+.ds-gesten-reihe{display:flex;flex-wrap:wrap;gap:var(--sp-2)}
+.ds-geste{display:inline-flex;align-items:center;min-height:38px;padding:0 var(--sp-3);
+ border:1px solid var(--linie);border-radius:var(--r-voll);background:var(--flaeche);color:var(--tinte);
+ font:inherit;font-size:var(--t-klein);font-weight:var(--fw-stark);cursor:pointer;
+ transition:background var(--tr),border-color var(--tr),transform var(--tr)}
+.ds-geste:hover{border-color:var(--akzent);background:var(--akzent-weich)}
+.ds-geste:active{transform:scale(.98)}
+.ds-geste:focus-visible{outline:2px solid var(--fokus);outline-offset:1px}
+.ds-geste-erst{border-color:var(--akzent);color:var(--akzent-tx);background:var(--akzent-weich)}
+.ds-geste-an{background:var(--akzent);border-color:var(--akzent);color:var(--akzent-tinte)}
+.ds-bestaetigung{display:flex;flex-direction:column;gap:var(--sp-2);padding:var(--sp-3);
+ border:1px solid var(--akzent);border-radius:var(--r-m);background:var(--flaeche);box-shadow:var(--sh-1)}
+.ds-frage{margin:0;font-size:var(--t-text);line-height:var(--lh-text);color:var(--tinte)}
+.ds-feld{display:flex;flex-direction:column;gap:4px;font-size:var(--t-klein);color:var(--tx-muted)}
+.ds-feld > span{font-size:var(--fs-xxs);font-weight:var(--fw-stark);letter-spacing:.06em;text-transform:uppercase}
+.ds-feld input,.ds-feld select,.ds-feld textarea{font:inherit;font-size:var(--t-text);color:var(--tinte);
+ background:var(--grund);border:1px solid var(--linie);border-radius:var(--r-s);padding:var(--sp-2);min-height:var(--tap);
+ width:100%;box-sizing:border-box}
+.ds-feld textarea{resize:vertical;min-height:72px}
+.ds-feld input:focus-visible,.ds-feld select:focus-visible,.ds-feld textarea:focus-visible{outline:2px solid var(--fokus);outline-offset:0}
+.ds-haken{display:flex;align-items:center;gap:var(--sp-2);font-size:var(--t-klein);color:var(--tinte);min-height:var(--tap)}
+.ds-bestaetigung-knoepfe{display:flex;gap:var(--sp-2);flex-wrap:wrap}
+.ds-ja,.ds-nein{min-height:var(--tap);padding:0 var(--sp-4);border-radius:var(--r-voll);font:inherit;
+ font-size:var(--t-klein);font-weight:var(--fw-stark);cursor:pointer;transition:background var(--tr),opacity var(--tr)}
+.ds-ja{border:1px solid var(--akzent);background:var(--akzent);color:var(--akzent-tinte)}
+.ds-ja:disabled{opacity:.5;cursor:not-allowed}
+.ds-nein{border:1px solid var(--linie);background:var(--flaeche);color:var(--tinte)}
+.ds-ja:focus-visible,.ds-nein:focus-visible{outline:2px solid var(--fokus);outline-offset:1px}
+.ds-quittung{padding:var(--sp-2) var(--sp-3);border-radius:var(--r-s);font-size:var(--t-klein);
+ animation:ds-quittung-ein .18s ease-out}
+.ds-quittung-ok{background:var(--st-ok-fl);color:var(--st-ok);border:1px solid var(--st-ok)}
+.ds-quittung-nein{background:var(--st-gefahr-fl);color:var(--st-gefahr);border:1px solid var(--st-gefahr)}
+@keyframes ds-quittung-ein{from{opacity:0;transform:translateY(-2px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.ds-quittung{animation:none}.ds-geste:active{transform:none}}
+.ds-zur-liste{align-self:flex-start}
+
+/* ---- la liste des dossiers : trois piles ---- */
+.dl{display:flex;flex-direction:column;gap:var(--sp-3)}
+.dl-reiter{display:flex;gap:var(--sp-1);padding:4px;border:1px solid var(--linie);border-radius:var(--r-voll);background:var(--flaeche-tief)}
+.dl-reiter-knopf{flex:1 1 0;display:inline-flex;align-items:center;justify-content:center;gap:var(--sp-1);min-height:38px;
+ padding:0 var(--sp-2);border:0;border-radius:var(--r-voll);background:none;color:var(--tx-muted);
+ font:inherit;font-size:var(--t-klein);font-weight:var(--fw-stark);cursor:pointer;transition:background var(--tr),color var(--tr)}
+.dl-reiter-an{background:var(--flaeche);color:var(--akzent-tx);box-shadow:var(--sh-1)}
+.dl-reiter-knopf:focus-visible{outline:2px solid var(--fokus);outline-offset:1px}
+.dl-hinweis{margin:0;font-size:var(--t-klein);color:var(--tx-muted)}
+.dl-liste{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:var(--sp-2)}
+.dl-zeile{border:1px solid var(--linie);border-radius:var(--r-m);background:var(--flaeche);box-shadow:var(--sh-1);
+ overflow:hidden;position:relative}
+.dl-zeile::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--akzent)}
+.dl-rot::before{background:var(--st-gefahr)}
+.dl-orange::before{background:var(--st-warn)}
+.dl-knopf{display:flex;align-items:center;gap:var(--sp-3);width:100%;min-height:var(--tap);padding:var(--sp-3) var(--sp-3) var(--sp-3) var(--sp-4);
+ border:0;background:none;color:var(--tinte);font:inherit;text-align:left;cursor:pointer;transition:background var(--tr)}
+.dl-knopf:hover{background:var(--flaeche-tief)}
+.dl-knopf:focus-visible{outline:2px solid var(--fokus);outline-offset:-2px}
+.dl-ic{flex:0 0 auto;font-size:var(--fs-lg);line-height:1}
+.dl-text{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:2px}
+.dl-satz{font-size:var(--t-text);font-weight:var(--fw-stark);overflow-wrap:break-word}
+.dl-namen{font-size:var(--t-klein);color:var(--tx-muted);overflow-wrap:break-word}
+.dl-meta{display:flex;flex-wrap:wrap;gap:var(--sp-1) var(--sp-2);align-items:center;margin-top:2px}
+.dl-marke{font-size:var(--t-mikro);font-weight:var(--fw-stark);padding:1px var(--sp-2);border-radius:var(--r-voll);
+ border:1px solid var(--linie);color:var(--tx-muted)}
+.dl-marke-loesung{color:var(--akzent-tx);border-color:var(--akzent);background:var(--akzent-weich)}
+.dl-zeit{font-size:var(--t-mikro);color:var(--tx-muted);font-variant-numeric:tabular-nums}
+.dl-pfeil{flex:0 0 auto;font-size:var(--fs-lg);color:var(--tx-muted)}
+.dl-leer{display:flex;flex-direction:column;gap:var(--sp-2);align-items:flex-start;padding:var(--sp-4);
+ border:1px dashed var(--linie);border-radius:var(--r-m);background:var(--flaeche-tief);font-size:var(--t-klein);color:var(--tx-muted)}
+.dl-leer p{margin:0}
+
+/* ---- la Lage : les trois piles en un coup d oeil ---- */
+.lage-dossiers-reihe{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--sp-2)}
+.lage-dossier-knopf{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-height:var(--tap);
+ padding:var(--sp-3);border:1px solid var(--linie);border-radius:var(--r-m);background:var(--flaeche);
+ color:var(--tinte);font:inherit;cursor:pointer;box-shadow:var(--sh-1);transition:border-color var(--tr),background var(--tr)}
+.lage-dossier-knopf:hover{border-color:var(--akzent);background:var(--akzent-weich)}
+.lage-dossier-knopf:focus-visible{outline:2px solid var(--fokus);outline-offset:1px}
+.lage-dossier-zahl{font-size:var(--fs-xl);font-weight:var(--fw-stark);font-variant-numeric:tabular-nums;line-height:1}
+.lage-dossier-wort{font-size:var(--t-mikro);font-weight:var(--fw-stark);letter-spacing:.08em;text-transform:uppercase;color:var(--akzent-tx)}
+
+@media (max-width:480px){
+ .ds-gesten-reihe{display:grid;grid-template-columns:1fr 1fr}
+ .ds-geste{min-height:var(--tap);justify-content:center}
+ .ds-bestaetigung-knoepfe{flex-direction:column}
+ .ds-ja,.ds-nein{width:100%}
+ .ds-zustand-zeile .ds-zeit{margin-left:0;flex-basis:100%}
+ .jd-tiroir-knoepfe .jd-g{min-height:var(--tap)}
+ .lage-dossiers-reihe{gap:var(--sp-1)}
+ .lage-dossier-knopf{padding:var(--sp-2)}
+ .dl-reiter-knopf{min-height:var(--tap)}
+}
+.lage-dossier-knopf{min-width:0}
+.lage-dossier-knopf .sm-chip{white-space:normal;max-width:100%;overflow-wrap:anywhere;text-align:left}
+/* ---- fin WORTLAUT 454 ---- */
 `;

@@ -31,7 +31,7 @@ import { describe, it, expect } from "vitest";
 import * as XLSX from "xlsx";
 import {
   DISPO_BLATT_MUSTER, DISPO_TAG_SPALTEN, DISPO_SPALTEN_SCHRITT, DISPO_TD_ARTIKEL,
-  DISPO_SCHREIBWEISEN, spalteName, kundeAnrTeilen, dispoMengeTeilen, dispoKontaktLesen,
+  DISPO_SCHREIBWEISEN, DISPO_HELFER_MIT, spalteName, kundeAnrTeilen, dispoMengeTeilen, dispoKontaktLesen,
   dispoAbsenzLesen, dispoTextErkennen, dispoErkennen, dispoLesen, dispoZusammenfuehren,
 } from "../dispoImport.js";
 import { packWeek, unpackWeek, zusatzZusammenfassen } from "../woche.js";
@@ -219,7 +219,15 @@ describe("UNITÉ · la grille et la découpe", () => {
     }
     // 07.10.2026 : BAE est devenu le sigle officiel de 250 ; la maison le lit
     // elle-même, il sort de la table de la Dispo.
-    expect(DISPO_SCHREIBWEISEN).toEqual({ BED: "ATWS BED" });
+    // 08.10.2026 : Wortlaut 463 ①, « Absperrposten » est SIPO (Wilfrid : « oui »).
+    expect(DISPO_SCHREIBWEISEN).toEqual({ BED: "ATWS BED", ABSPERRPOSTEN: "SIPO" });
+    expect(funktionsCode("SIPO"), "Wortlaut 463 ① : Absperrposten = 100").toBe("100");
+    // Wortlaut 463 ② puis 464 à 466 : « HFE » mène le Helfer à 425, et
+    // « ATWS » à 200 ARB (Wilfrid : « je crois  que Helfer atws = arbeiter ») ;
+    // ni 375 HIB (464, 465) ni 400 ATWS BED (465).
+    expect(DISPO_HELFER_MIT).toEqual({ "400": "ARB", "425": "HFE" });
+    expect(funktionsCode("ARB"), "Wortlaut 466 : Helfer ATWS = Arbeiter, 200").toBe("200");
+    expect(funktionsCode("HFE")).toBe("425");
     expect(funktionsCode("BAE"), "Wortlaut 223 §28 : BAE = 250 BAE").toBe("250");
     expect(funktionsCode("BE"), "l'ancien sigle reste lu").toBe("250");
     // « BED » est entré le 29.09 : Wortlaut 250 (4), « BED = Bedienner », et la

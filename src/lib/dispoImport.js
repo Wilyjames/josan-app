@@ -111,7 +111,37 @@ export const DISPO_ZIELE = Object.freeze(["kasten", "tag", "feld"]);
  *  elle-même, comme « SA », et une table de la Dispo ne traduit que ce que la
  *  maison ne connaît pas. « BED » reste : la maison écrit « ATWS BED ».
  */
-export const DISPO_SCHREIBWEISEN = Object.freeze({ BED: "ATWS BED" });
+export const DISPO_SCHREIBWEISEN = Object.freeze({ BED: "ATWS BED",
+  // 08.10.2026 · Wortlaut 463 ① : « Absperrposten » est SIPO (code 100).
+  // Wilfrid, à la question « Absperrposten vaut-il SIPO, code 100 ? » : « oui ».
+  // L'original du Tagesnachweis FWD et FSG l'imprime sur la même ligne :
+  // « A = Sicherungsposten / Absperrposten ».
+  ABSPERRPOSTEN: "SIPO" });
+/**
+ *  08.10.2026 · Wortlaut 463 ② : « Helfer ATWS », « ATWS Helfer », « HFE
+ *  Helfer » ; Wilfrid : « regarde sur le nachweis pdf ». La fonction qui paie
+ *  est celle qui a sa LETTRE dans la légende « beschäftigt als / Tätigkeit »
+ *  des originaux (docs/AUTOPILOT/V10/VORLAGEN/leer/), et « Helfer » n'est que
+ *  la précision.
+ *    · « HFE » : l'original InfraGO imprime « V: HFE-Bediener ATWS », la
+ *      lettre de 425 WS HFE (`ROLLEN_MAPPING`, kunden.js). « HFE Helfer » et
+ *      « Helfer HFE » se lisent 425.
+ *    · « ATWS » (code 400) : 200 ARB. Wilfrid, le 08.10.2026 : « helfer atws
+ *      n est pas hiba » (Wortlaut 464), « athelfer atws et hib n est pas la
+ *      meme chose » et « 400 est mit pourquoi? » (Wortlaut 465), puis « je
+ *      crois  que Helfer atws = arbeiter » (Wortlaut 466). « Helfer ATWS » et
+ *      « ATWS Helfer » se lisent 200 ARB, la tête entière en remarque. Un
+ *      Arbeiter n'entre jamais au Leistungsnachweis (Wortlaut 410 ④).
+ *  Clé : le code de l'AUTRE mot ; valeur : la fonction posée.
+ */
+export const DISPO_HELFER_MIT = Object.freeze({ "400": "ARB", "425": "HFE" });
+/**
+ *  08.10.2026 · Wortlaut 463 ③ : « RINGO » (05.10!G30, seul dans la colonne
+ *  fonction du mardi de « Bf Einsiedlerhof ») est Ringo Fischer ; Wilfrid :
+ *  « oui ». Un nom court que la Dispo écrit SEUL sur sa ligne, et que Wilfrid
+ *  a nommé : la table ne devine aucun autre nom.
+ */
+export const DISPO_KURZNAMEN = Object.freeze({ RINGO: "Ringo Fischer" });
 const dispoFunktion = (t) => DISPO_SCHREIBWEISEN[clean(t).toUpperCase()] || clean(t);
 /** Les trois étiquettes mesurées en offset 0 d'une ligne d'étiquette. */
 const ETIKETTEN = { "ansprechpartner": "ap", "treffpunkt": "tp", "art der arbeit": "artDerArbeit",
@@ -778,15 +808,23 @@ function rolleEintragen(cur, d, kopf, werte, verbraucht, adresse, b, r, zellen, 
   // 08.10.2026 · Wortlaut 440 : « ATWS Helfer » et « Helfer ATWS » portent
   // DEUX mots de fonction (400 et 200). Lequel paie ? La cellule ne le dit
   // pas : aucune fonction n'est posée, et la tête entière reste en remarque.
-  const zweiFunktionen = clean(kopf).split(/[\s/+,]+/).slice(1).some((w) => funktionsCode(dispoFunktion(w)));
-  const fnErst = !fahrer && !zweiFunktionen && funktionsCode(dispoFunktion(erstes)) ? funktionenTeilen(erstes) : null;
+  const worte = clean(kopf).split(/[\s/+,]+/).filter(Boolean);
+  const zweiFunktionen = worte.slice(1).some((w) => funktionsCode(dispoFunktion(w)));
+  // 08.10.2026 · Wortlaut 463 ② : quand l'un des deux mots est « Helfer »,
+  // l'AUTRE dit la fonction qui paie, lue sur la légende de l'original
+  // (`DISPO_HELFER_MIT`) ; la tête entière reste en remarque.
+  const anderes = worte.length === 2 && worte.some((w) => norm(w) === "helfer")
+    ? worte.find((w) => norm(w) !== "helfer") : "";
+  const helferMit = anderes ? DISPO_HELFER_MIT[funktionsCode(dispoFunktion(anderes)) || ""] || "" : "";
+  const fnErst = fahrer ? null : helferMit ? funktionenTeilen(helferMit)
+    : !zweiFunktionen && funktionsCode(dispoFunktion(erstes)) ? funktionenTeilen(erstes) : null;
   if (fnErst) funktionSetzen(zeile, d, fnErst);
   if (fahrer) zeile.perDay[d].auto = "X";
   if (!vorhanden) {
     if (gm) { zeile.perDay[d].gemeldet = gm; verbraucht[4] = true; }
     if (ab) { zeile.perDay[d].abgerechnet = ab; verbraucht[5] = true; }
   } else { if (gm) verbraucht[4] = true; if (ab) verbraucht[5] = true; }
-  const rest = fnErst ? clean(clean(kopf).slice(erstes.length)) : (fahrer ? "" : clean(kopf));
+  const rest = helferMit ? clean(kopf) : fnErst ? clean(clean(kopf).slice(erstes.length)) : (fahrer ? "" : clean(kopf));
   if (rest) rolleMerken(cur, d, rest, wer, adresse);
   zelleNotieren(zellen, { ...gemein, adresse, wert: kopf, ziel: "tag", art: "personal",
     klassifizierung: "vorgeschlagen", feld: fahrer ? "pers[].auto" : "pers[]",
@@ -1106,6 +1144,20 @@ function inhaltsZeile(ws, b, r, d, cur, zellen, gemein, karte) {
       zelleNotieren(zellen, { ...gemein, adresse: zellAdresse(b + o, r), wert: werte[o], ziel: "tag",
         art: "personal", klassifizierung: "vorgeschlagen", feld: `pers[].${feld}`, regel: "person-ohne-funktion" });
     }
+  }
+  // 08.10.2026 · Wortlaut 463 ③ : un nom court que Wilfrid a nommé
+  // (`DISPO_KURZNAMEN`), SEUL sur sa ligne, est cette personne, sans fonction
+  // (la cellule n'en dit aucune) ; son mot d'origine reste en remarque.
+  const kurzname = !funktion && !etikett && cur && werte.slice(1).every((v) => !clean(v))
+    ? DISPO_KURZNAMEN[clean(werte[0]).toUpperCase()] || "" : "";
+  if (kurzname && !verbraucht[0]) {
+    verbraucht[0] = true;
+    const zeile = personalZeile(cur, d);
+    zeile.perDay[d].gemeldet = kurzname;
+    zeile.perDay[d].abgerechnet = kurzname;
+    rolleMerken(cur, d, clean(werte[0]), kurzname, zellAdresse(b, r));
+    zelleNotieren(zellen, { ...gemein, adresse: zellAdresse(b, r), wert: werte[0], ziel: "tag", art: "personal",
+      klassifizierung: "vorgeschlagen", feld: "pers[].gemeldet + pers[].abgerechnet", regel: "kurzname" });
   }
   // 07.10.2026 · Wortlaut 377 — SAP, Share-ID et numéro de projet ont leurs
   // champs sur le jour (`sap`, `shareId`, `pnr`) ; ils partaient en note.

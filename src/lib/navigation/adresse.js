@@ -13,6 +13,8 @@
 //    kasten-<bi>                 le Kasten d'une Baustelle dans le Wochenplan
 //    akte-kw<s>-<année>-<bi>     l'Akte de la Baustelle (porte de la phase C)
 //    dossier-<empreinte>         le dossier d'une décision de la file
+//    dossiers-<pile>             la liste des dossiers (Wortlaut 454) :
+//                                offen, aufgeschoben ou erledigt
 //    person-<empreinte>          la Personalakte d'un Mitarbeiter (lot N3), par
 //                                l'EMPREINTE de son id : mesuré au navigateur,
 //                                un id peut être le nom lui-même
@@ -89,8 +91,14 @@ export function objektSegment(objekt) {
     const id = String(objekt.id || "").trim();
     return id ? `person-${empreinte(id)}` : "";
   }
+  if (objekt.art === "dossiers") {
+    return DOSSIER_STAPEL.includes(objekt.stapel) ? `dossiers-${objekt.stapel}` : "dossiers-offen";
+  }
   return "";
 }
+
+/** Les trois piles de la liste des dossiers (Wortlaut 454). */
+export const DOSSIER_STAPEL = Object.freeze(["offen", "aufgeschoben", "erledigt"]);
 
 /** Lit un segment de chose ; `null` quand ce n'en est pas un. */
 export function objektLesen(segment) {
@@ -103,6 +111,8 @@ export function objektLesen(segment) {
   if (m) return { art: "dossier", empreinte: m[1] };
   m = /^person-([0-9a-z]{1,8})$/.exec(s);
   if (m) return { art: "person", empreinte: m[1] };
+  m = /^dossiers-([a-z]{4,14})$/.exec(s);
+  if (m && DOSSIER_STAPEL.includes(m[1])) return { art: "dossiers", stapel: m[1] };
   return null;
 }
 

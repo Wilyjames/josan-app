@@ -93,6 +93,7 @@ import {
   postfachRechte, archivVorschlag, uebergangsTabelle, PRIO_STUFEN,
   KEINE_FRIST, KEINE_PERSON,
 } from "../postfachFile.js";
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 
 const SICHT_ZUTUN = "zutun";
 const SICHT_ZEITRAUM = "zeitraum";
@@ -659,7 +660,12 @@ export default function LnPostfach({
             <div className="lnp-felder">
               <label className="lnp-feld">
                 <span className="lnp-label">{tt("Baustelle")}</span>
-                <select className="inp" value={zuBaustelle} data-anker="ln-postfach.zu-baustelle"
+                {/* Clause 459 : plus de liste NATIVE. Sur le telephone de
+                    Wilfrid, ce <select> ouvrait le panneau gris d Android
+                    par-dessus l ecran. JosanWahl prend exactement les memes
+                    accessoires et rend le meme evenement : seule la balise
+                    change. */}
+                <JosanWahl className="inp" value={zuBaustelle} data-anker="ln-postfach.zu-baustelle"
                   onChange={(e) => setZuBaustelle(e.target.value)}>
                   <option value="">{kaesten === null
                     ? tt("Plan nicht gelesen — keine Baustelle zur Auswahl")
@@ -668,7 +674,7 @@ export default function LnPostfach({
                     <option key={k.key} value={k.key}>
                       {clean(k.titel) || k.key}{k.anr ? ` · ${k.anr}` : ""}
                     </option>))}
-                </select>
+                </JosanWahl>
               </label>
               <label className="lnp-feld">
                 <span className="lnp-label">{tt("Leistungszeitraum von")}</span>

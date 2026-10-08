@@ -16,6 +16,9 @@ import * as XLSX from "xlsx";
 import { dispoLesen, dispoZusammenfuehren, dispoRestErkennen, dispoTagGruppen,
   dispoMengeTeilen, kennungLesen } from "../dispoImport.js";
 import { packWeek, unpackWeek } from "../woche.js";
+import { funktionsCode } from "../funktionen.js";
+import { lnwZeile } from "../lnw.js";
+import { rateFor } from "../lohn.js";
 
 const SP = (tag) => 1 + tag * 6;
 
@@ -164,26 +167,40 @@ describe("④ la fonction suivie d'un numéro ou d'un « + » garde sa fonction 
   });
 });
 
-describe("⑤ un rôle sous un mot qui propose une catégorie, et deux mots de fonction", () => {
+describe("⑤ Wortlaut 463 : Absperrposten est SIPO, le Helfer paie selon la légende de l'original", () => {
   // 12.10!S26 et S27 « Absperrposten », W26/X26 « Artem, Zuentin », W27
-  // « Annie Begue », X27 « Frau von Juri » ; 02.02!A164 « Atws Helfer ».
+  // « Annie Begue », X27 « Frau von Juri » ; 02.02!A164 « Atws Helfer » ;
+  // 02.02!S159 « Helfer ATWS » ; 16.03!G190 « HFE Helfer » ; 09.03!AK136
+  // « Helfer HFE ».
   const w = lesen(({ titel, zeile }) => {
     titel(3, 24, "Pforzheim Bf", "22:00-06:00", "Infrago A645599");
     zeile(3, 25, "SA", "Juri Karavasileiadis Georgios", "Juri Karavasileiadis Georgios");
     zeile(3, 26, "Absperrposten", "Artem, Zuentin", "Artem, Zuentin");
     zeile(3, 27, "Absperrposten", "Annie Begue", "Frau von Juri");
     zeile(3, 28, "Atws Helfer", "Noute Michel", "Noute Michel");
+    zeile(3, 29, "Helfer ATWS", "Honnore Nzoupet", "Honnore Nzoupet");
+    zeile(3, 30, "HFE Helfer", "Franck Manga", "Franck Manga");
+    zeile(3, 31, "Helfer HFE", "Engin Muhacir", "Engin Muhacir");
+    zeile(3, 32, "BED Zöllner", "Diffi Nidelle", "Diffi Nidelle");
   });
   const b = kasten(w, "Pforzheim Bf");
-  it("les deux Absperrposten entrent, sans fonction inventée, et le mot reste en remarque", () => {
-    const p = leute(b, 3);
-    expect(p.find((x) => x.gemeldet === "Artem, Zuentin")).toMatchObject({ funktion: "", abgerechnet: "Artem, Zuentin" });
-    expect(p.find((x) => x.gemeldet === "Annie Begue")).toMatchObject({ funktion: "", abgerechnet: "Frau von Juri" });
-    expect(JSON.stringify(b.days[3].z.bemerkungen)).toContain("Absperrposten: Artem, Zuentin");
+  const fn = (name) => leute(b, 3).find((x) => x.gemeldet === name);
+  it("« oui » : les deux Absperrposten sont SIPO, code 100", () => {
+    expect(fn("Artem, Zuentin")).toMatchObject({ funktion: "100 SI", abgerechnet: "Artem, Zuentin" });
+    expect(fn("Annie Begue")).toMatchObject({ funktion: "100 SI", abgerechnet: "Frau von Juri" });
   });
-  it("« Atws Helfer » : 400 ou 200, la cellule ne le dit pas ; aucune fonction n'est posée", () => {
-    expect(leute(b, 3).find((x) => x.gemeldet === "Noute Michel")).toMatchObject({ funktion: "" });
+  it("« Helfer » avec ATWS : 200 ARB, Arbeiter (Wortlaut 466 : « je crois  que Helfer atws = arbeiter »)", () => {
+    expect(funktionsCode(fn("Noute Michel").funktion)).toBe("200");
+    expect(funktionsCode(fn("Honnore Nzoupet").funktion)).toBe("200");
+    expect(JSON.stringify(b.days[3].z.bemerkungen)).toContain("Helfer ATWS: Honnore Nzoupet");
     expect(JSON.stringify(b.days[3].z.bemerkungen)).toContain("Atws Helfer: Noute Michel");
+  });
+  it("« Helfer » avec HFE : 425, la lettre « V: HFE-Bediener ATWS »", () => {
+    expect(fn("Franck Manga").funktion).toMatch(/HFE/);
+    expect(fn("Engin Muhacir").funktion).toMatch(/HFE/);
+  });
+  it("« BED Zöllner » ne change pas : la fonction BED, « Zöllner » en remarque", () => {
+    expect(fn("Diffi Nidelle").funktion).toBe("400 ATWS BED");
   });
 });
 
@@ -226,7 +243,7 @@ describe("⑦ ce qui reste se relit une dernière fois : contact, lieu, travaux,
     expect(dispoRestErkennen("RE2250 19.01-27.01 STORNO")).toMatchObject({ art: "warnung", kritisch: true });
     expect(dispoRestErkennen("liogkas@gral-rail.de")).toMatchObject({ regel: "e-mail" });
   });
-  it("« RINGO » (05.10!G30) n'a aucune règle : il reste « à classifier », jamais deviné", () => {
+  it("« RINGO » n'est pas une règle de texte : c'est un nom que Wilfrid a nommé (⑮)", () => {
     expect(dispoRestErkennen("RINGO")).toBeNull();
   });
   it("dans un Kasten : un contact, le nom à gauche d'un numéro seul, la Betra dans son champ", () => {
@@ -371,5 +388,53 @@ describe("⑭ l'invariant des comptes tient toujours", () => {
   it("gelesen = zugeordnet + struktur + ohneZiel", () => {
     const s = w.statistik;
     expect(s.gelesen).toBe(s.zugeordnet + s.struktur + s.ohneZiel);
+  });
+});
+
+describe("⑮ Wortlaut 463 ③ : « RINGO » est Ringo Fischer", () => {
+  // 05.10!G30 : « RINGO », seul dans la colonne fonction du mardi de « Bf
+  // Einsiedlerhof » (titre G29). Wilfrid : « oui ».
+  const w = lesen(({ titel, setze }) => {
+    titel(1, 29, "Bf Einsiedlerhof", "BETRA", "Infrago A748651");
+    setze(SP(1), 30, "RINGO");
+  });
+  const b = kasten(w, "Bf Einsiedlerhof");
+  it("la personne entre, gemeldet et abgerechnet, sans fonction inventée", () => {
+    expect(leute(b, 1)).toEqual([expect.objectContaining({ funktion: "", gemeldet: "Ringo Fischer", abgerechnet: "Ringo Fischer" })]);
+  });
+  it("le mot d'origine reste écrit, et plus rien n'est inconnu", () => {
+    expect(JSON.stringify(b.days[1].z.bemerkungen)).toContain("RINGO: Ringo Fischer");
+    expect(unbekannt(w)).toEqual([]);
+  });
+  it("un autre mot seul n'est jamais pris pour un nom", () => {
+    const w2 = lesen(({ titel, setze }) => { titel(1, 29, "Bf Einsiedlerhof", "BETRA", ""); setze(SP(1), 30, "PAUL"); });
+    expect(leute(kasten(w2, "Bf Einsiedlerhof"), 1)).toEqual([]);
+  });
+});
+
+describe("⑯ Wortlaut 466 et 467 : « Helfer ATWS » est Arbeiter, hors du Leistungsnachweis, compté en paie", () => {
+  // Wilfrid : « je crois  que Helfer atws = arbeiter », puis « dans le
+  // leistungsnachweis arbeiter ne remonte pas...mais ca monte au lohn... ».
+  // La ligne importée passe par l'aller-retour de la maison (packWeek,
+  // unpackWeek), puis par les deux portes : `lnwZeile` (lnw.js, clause 410 ④,
+  // codes 200 et 225 hors du papier) et `rateFor` (lohn.js, le taux par code).
+  const w = lesen(({ titel, zeile }) => {
+    titel(0, 159, "Ashaffenburg", "22:00-05:00", "FWD A663705");
+    zeile(0, 164, "Atws Helfer", "Antoine Kamdem", "Antoine Kamdem");
+  });
+  const gelesen = unpackWeek(packWeek(w.week));
+  const p = leute(kasten({ week: gelesen }, "Ashaffenburg"), 0)[0];
+  it("la ligne importée porte le code 200", () => {
+    expect(funktionsCode(p.funktion)).toBe("200");
+  });
+  it("elle n'entre pas dans la préparation du Leistungsnachweis, et ne bloque rien", () => {
+    const r = lnwZeile({ id: "e-1", sid: "s-1", datum: "2026-02-02", name: p.abgerechnet, funktion: p.funktion,
+      von: "22:00", bis: "05:00", status: "" }, { kunde: { name: "FWD", lnwTyp: "fwd", rollenCodes: null } });
+    expect(r.zeile.aufnehmen).toBe(false);
+    expect(r.blockiert).toBe(false);
+  });
+  it("elle entre au compte de la paie : le taux du Mitarbeiter pour ce code n'est pas nul", () => {
+    const sd = { loehne: { "ma-1": { std: 15 } } };
+    expect(rateFor(sd, "ma-1", p.funktion, "2026-02-02")).toBeGreaterThanOrEqual(15);
   });
 });
