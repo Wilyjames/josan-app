@@ -161,8 +161,11 @@ const profilDesDrehbuchs = (liste, connus) => (liste || []).find((x) => connus.h
  * @param {object} repere         { J1: "2026-11-26", … J14: "2026-12-09" }
  * @param {Set<string>} dejaDeckt les `art:id` que les chaînes couvrent déjà
  * @param {string[]} profilsConnus les profils que le Drehbuch orchestre
+ * @param {object} vorlast le nombre de gestes que chaque jour de la régression
+ *   porte DÉJÀ avant cette passe (clef J1…J5) — voir CHARGE plus bas. Absent,
+ *   la passe ne pèse que ses propres paquets, comme avant le 08.10 au soir.
  */
-export function abdeckungsGesten({ abdeckung, struktur, repere, dejaDeckt, profilsConnus }) {
+export function abdeckungsGesten({ abdeckung, struktur, repere, dejaDeckt, profilsConnus, vorlast = null }) {
   const gesten = [];
   const connus = new Set(profilsConnus);
   // Les exclusions écrites : la décision 217 et celles que le registre porte.
@@ -228,12 +231,50 @@ export function abdeckungsGesten({ abdeckung, struktur, repere, dejaDeckt, profi
   //  jamais équilibré : la demande (concept, point 3 du rattrapage du 08.10)
   //  ne porte que sur « les cinq jours de l'acte 1 ».
   // ============================================================
-  const CHARGE = Object.fromEntries(REGRESSION.map((j) => [j, 0]));
-  const jourEquilibre = (minJour, taille) => {
+  // ============================================================
+  //  08.10.2026 (jour 1 et soir) — LA BALANCE PARTAIT DE ZÉRO SUR UNE BALANCE
+  //  DÉJÀ CHARGÉE : UN COMPTEUR DE CHARGE À DEUX ENDROITS.
+  //
+  //  CE QUI A ÉTÉ MESURÉ. Après le correctif du matin, cette passe répartissait
+  //  ses 223 gestes presque à égalité sur les cinq jours de l'acte 1 (50, 41,
+  //  47, 36, 49) — et c'était bien le « jour le moins chargé », mais le moins
+  //  chargé DE SES PROPRES PAQUETS. Or le jour portait déjà autre chose : le
+  //  mouvement du sol, la couche vivante du cahier, le covoiturage, le chat et
+  //  les maillons des chaînes, soit 111 gestes au 26.11 contre 49 au dimanche
+  //  29.11. En ajoutant 50 au jour qui en portait 111 et 36 à celui qui en
+  //  portait 49, la passe CREUSAIT l'écart qu'elle croyait combler : 161 contre
+  //  85. La charge d'un jour avait deux compteurs, et celui qui décidait ne
+  //  voyait que sa moitié ([[un-plafond-vit-a-deux-endroits]]).
+  //
+  //  LE CORRECTIF : le compteur part de la charge RÉELLE du jour (`vorlast`,
+  //  comptée par drehbuch.mjs sur les gestes déjà posés), et non de zéro. La
+  //  passe nivelle alors le TOTAL de la journée. Rien d'autre ne change : un
+  //  paquet ne va jamais avant son premier jour possible, ni hors de la fenêtre
+  //  de régression, et à charge égale le jour le plus tôt l'emporte — donc
+  //  l'affectation reste déterministe et les verdicts du registre restent
+  //  indexés à la même position d'un Drehbuch à l'autre.
+  //
+  //  CE QUE CE CORRECTIF NE PEUT PAS FAIRE, ET IL FAUT LE DIRE. L'acte 1 porte
+  //  622 gestes sur cinq jours : nivelé parfaitement, cela fait 124 par jour, et
+  //  AUCUN rangement ne descend sous cette moyenne. Une cible de 110 par jour
+  //  demanderait que 72 gestes quittent l'acte 1 ; or la passe de régression y
+  //  est enfermée par une décision écrite du concept (§10 point 5, « une fois
+  //  dans l'acte 1, et pas davantage »). Le plancher est donc arithmétique, pas
+  //  technique, et le défaire est une décision de la coordination, pas la mienne.
+  // ============================================================
+  const CHARGE = Object.fromEntries(REGRESSION.map((j) => [j, (vorlast && Number(vorlast[j])) || 0]));
+  // L'UNITÉ DE LA BALANCE EST LE GESTE, PAS LA FONCTION (08.10 au soir).
+  // Le premier écrit pesait un paquet par le nombre de FONCTIONS qu'il porte
+  // (jusqu'à huit), alors que la charge d'un jour se compte en GESTES — c'est
+  // l'unité du concept (« 161 gestes au 26.11 ») et celle de `vorlast`. Les deux
+  // unités mêlées gonflaient la charge de cette passe d'environ trois fois :
+  // la balance croyait avoir posé 700 là où elle avait posé 223, et le
+  // nivellement s'en allait. Un paquet est UNE session à UN écran : il pèse un.
+  const jourEquilibre = (minJour) => {
     const iMin = Math.max(0, REGRESSION.indexOf(minJour || REGRESSION[0]));
     let meilleur = iMin;
     for (let i = iMin + 1; i < REGRESSION.length; i++) if (CHARGE[REGRESSION[i]] < CHARGE[REGRESSION[meilleur]]) meilleur = i;
-    CHARGE[REGRESSION[meilleur]] += taille;
+    CHARGE[REGRESSION[meilleur]] += 1;
     return REGRESSION[meilleur];
   };
 
@@ -245,7 +286,7 @@ export function abdeckungsGesten({ abdeckung, struktur, repere, dejaDeckt, profi
       const paquet = g.elemente.slice(i, i + 8);
       const nPaquets = Math.ceil(g.elemente.length / 8);
       const suffixe = nPaquets > 1 ? ` (${Math.floor(i / 8) + 1}/${nPaquets})` : "";
-      const repereJour = horsRegression ? clefSchirm : jourEquilibre(clefSchirm, paquet.length);
+      const repereJour = horsRegression ? clefSchirm : jourEquilibre(clefSchirm);
       const tag = repere[repereJour];
       if (!tag) throw new Error(`repère de jour inconnu : ${repereJour}`);
       const deckt = paquet.map((x) => `funktion:${x.id}`);
@@ -284,7 +325,7 @@ export function abdeckungsGesten({ abdeckung, struktur, repere, dejaDeckt, profi
       // J1) : le paquet part sur le jour le moins chargé de toute la fenêtre,
       // au lieu de redémarrer à J1 pour chaque profil (cause ② ci-dessus).
       gesten.push({
-        tag: repere[jourEquilibre(null, paquet.length)],
+        tag: repere[jourEquilibre(null)],
         profil,
         text: `Couverture · les vues du menu de ce profil${suffixe} : chacune s'ouvre et rend son écran (jamais « Wird geladen » ni un écran vide) — ${paquet.join(", ")}`,
         anker: paquet.map((id) => `navg.${id}`),
@@ -299,7 +340,7 @@ export function abdeckungsGesten({ abdeckung, struktur, repere, dejaDeckt, profi
     const paquet = tabs.slice(i, i + 8);
     const nPaquets = Math.ceil(tabs.length / 8);
     gesten.push({
-      tag: repere[jourEquilibre(null, paquet.length)],
+      tag: repere[jourEquilibre(null)],
       profil: "mitarbeiter",
       text: `Couverture · les onglets de l'app Mitarbeiter${nPaquets > 1 ? ` (${Math.floor(i / 8) + 1}/${nPaquets})` : ""} : chacun s'ouvre et rend son contenu — ${paquet.join(", ")}`,
       anker: paquet.map((id) => `ma-tab.${id}`),
@@ -317,7 +358,7 @@ export function abdeckungsGesten({ abdeckung, struktur, repere, dejaDeckt, profi
     const id = `schirm-p5:${el.id}`;
     if (dejaDeckt.has(id) || dejaMitGeste.has(id)) continue;
     const clefSchirm = TAG_JE_SCHIRM[el.id] || "J1";
-    const repereJour = REGRESSION.includes(clefSchirm) ? jourEquilibre(clefSchirm, 1) : clefSchirm;
+    const repereJour = REGRESSION.includes(clefSchirm) ? jourEquilibre(clefSchirm) : clefSchirm;
     gesten.push({
       tag: repere[repereJour],
       profil: profilDesDrehbuchs(el.profile, connus),
