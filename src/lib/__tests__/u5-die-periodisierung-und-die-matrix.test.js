@@ -139,7 +139,12 @@ describe("Le réel tranché, et le prévu marqué", () => {
     // trois manuels). Les mélanger aurait envoyé « geplant » au donneur
     // d'ordre au milieu de « 2 x Sh2, 350 m FA, Vorhaltung ».
     expect(r.zeile.marke).toMatch(/geplant/);
-    expect(lnwDarfZumKunden([r.zeile]).ok).toBe(false);
+    // 08.10.2026 · Wortlaut 514 — la porte AVERTIT avec le compte, elle ne
+    // refuse plus (« corrige ca blok bcp », Wilfrid).
+    const p = lnwDarfZumKunden([r.zeile]);
+    expect(p.ok).toBe(true);
+    expect(p.stufe).toBe("warnen");
+    expect(p.betroffen).toBe(1);
   });
 
   it("une Ist-Zeit TRANCHÉE remplace le prévu et lève la marque", () => {
@@ -148,7 +153,7 @@ describe("Le réel tranché, et le prévu marqué", () => {
     expect(r.zeile.von).toBe("06:45");
     expect(r.zeile.bis).toBe("16:10");
     expect(r.zeile.geplant).toBe(false);
-    expect(lnwDarfZumKunden([r.zeile]).ok).toBe(true);
+    expect(lnwDarfZumKunden([r.zeile]).stufe).toBe("frei");
   });
 
   it("un relevé encore OUVERT ne remplace rien — le plan reste le plan", () => {

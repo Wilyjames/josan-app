@@ -39,7 +39,9 @@ import { tt } from "../../../i18n.js";
 import { clean } from "../../../lib/format.js";
 import { frage } from "../../../lib/frage.js";
 import { kundeEntscheidung, LNW_TYP_LABEL, PERIODIZITAET_LABEL } from "../../../lib/kunden.js";
-import { lnwVorbereiten, lnwEmpfaenger, GEPLANT_HINWEIS, datumDeutsch, UNTERSCHREITUNG_HINWEIS } from "../../../lib/lnw.js";
+// 08.10.2026 · Wortlaut 514 — `planzeitenHinweis` compose l'avertissement
+// avec le compte ; l'ancien `GEPLANT_HINWEIS` (un refus) n'existe plus.
+import { lnwVorbereiten, lnwEmpfaenger, planzeitenHinweis, datumDeutsch, UNTERSCHREITUNG_HINWEIS } from "../../../lib/lnw.js";
 // 01.10.2026 · décision 39 — le nombre tel que le formulaire l'écrit.
 import { zahlSchreiben } from "../../../lib/lnwMaterial.js";
 // Wortlaut 255 : les concernés d'un document ont UNE règle, celle du LN.
@@ -240,9 +242,14 @@ export default function LnwVorbereitung({
     // document porte la commande (les manuels font foi), et personne ne
     // l'apprend après coup.
     const unter = unterschreitungenVon(dok, v);
+    // 08.10.2026 · Wortlaut 514 — LES HEURES DU PLAN NE FERMENT PAS LA PORTE,
+    // ELLES SE DISENT AU MOMENT DU GESTE : « 9 Zeilen tragen noch Planzeiten.
+    // Trotzdem senden? », en une phrase, et c'est celui qui envoie qui décide.
+    const plan = v && v.zumKunden && v.zumKunden.warnung ? planzeitenHinweis(v.zumKunden.betroffen, tt) : null;
+    const standard = tt("Der Empfänger erhält eine Vorbereitung zum Unterschreiben. Nichts gilt damit als unterschrieben, und nichts geht an den Auftraggeber.");
     const ja = await frage({
       titel: tt("Vorbereitung an den Sakra senden"),
-      text: tt("Der Empfänger erhält eine Vorbereitung zum Unterschreiben. Nichts gilt damit als unterschrieben, und nichts geht an den Auftraggeber."),
+      text: plan ? `${plan.frage} ${standard}` : standard,
       details: unter && unter.length
         ? `${tt(UNTERSCHREITUNG_HINWEIS)}: ${unter.map(unterschreitungZeile).join(" · ")}`
         : null,
@@ -387,8 +394,10 @@ export default function LnwVorbereitung({
                   data-testid={"lnwv-periode-" + v.periode.von}>
                   <div className="lnwv-p-kopf">
                     <b>{v.periode.label}</b>
-                    <span className={"wchip " + (pflicht.length ? "red" : v.zumKunden.ok ? "green" : "amber")}>
-                      {pflicht.length ? tt("blockiert") : v.zumKunden.ok ? tt("bereit") : tt("geplant")}
+                    {/* 514 : la pastille « geplant » est ambre, une information,
+                        jamais un rouge : seules les Pflichtangaben bloquent. */}
+                    <span className={"wchip " + (pflicht.length ? "red" : v.zumKunden.warnung ? "amber" : "green")}>
+                      {pflicht.length ? tt("blockiert") : v.zumKunden.warnung ? tt("geplant") : tt("bereit")}
                     </span>
                   </div>
                   <div className="lnwv-p-zahlen">
@@ -405,8 +414,12 @@ export default function LnwVorbereitung({
                     data-quelle={(st.stand && st.stand.quelle) || ""}
                     data-am={(st.stand && st.stand.am) || ""}>
                     <span>{standSatz(st.stand)}</span>
+                    {/* 08.10.2026 · Wortlaut 514 ③ — une date qu'on ne connaît
+                        pas est une INFORMATION discrète, à l'encre atténuée du
+                        conteneur ; le rouge reste à `lnw.quelle-veraltet`, où
+                        le plan a vraiment changé après la préparation. */}
                     {st.stand && st.stand.plan && !st.stand.plan.bekannt && schon &&
-                      <span className="lnwv-fehlt"> · {tt(STAND_TEXT.planOhneDatum)}</span>}
+                      <span data-anker="lnw.plan-ohne-datum"> · {tt(STAND_TEXT.planOhneDatum)}</span>}
                     {st.stand && st.stand.korrektur && st.stand.korrektur.undatiert > 0 &&
                       <span> · {tt(STAND_TEXT.korrekturenOhneDatum)} ({st.stand.korrektur.undatiert})</span>}
                   </div>
@@ -422,9 +435,15 @@ export default function LnwVorbereitung({
                           {tt(STAND_TEXT.nachziehen)}</button>}
                     </div>}
 
-                  {!v.zumKunden.ok &&
-                    <p className="lnwv-warn-zeile" data-testid="lnwv-geplant">
-                      {tt(GEPLANT_HINWEIS)} ({v.zumKunden.betroffen})
+                  {/* 08.10.2026 · Wortlaut 514 ② — LE MESSAGE DIT QUOI FAIRE.
+                      « 9 Zeilen tragen noch Planzeiten. Sobald die Sakra die
+                      Ist-Zeiten bestätigt hat, stehen sie im Nachweis. Du
+                      kannst ihn trotzdem senden. » Un avertissement ambre,
+                      jamais un refus ; le nombre se pose à côté des mots. */}
+                  {v.zumKunden.warnung &&
+                    <p className="lnwv-warn-zeile" data-anker="lnw.planzeiten" data-testid="lnwv-geplant"
+                      data-betroffen={v.zumKunden.betroffen}>
+                      {planzeitenHinweis(v.zumKunden.betroffen, tt).lang}
                     </p>}
 
                   {/* DÉCISION 39 — L'ÉCART SE DIT AVANT L'ENVOI. Chaque ligne
@@ -489,8 +508,12 @@ export default function LnwVorbereitung({
                         {tt("Öffnen")}</button>}
                     {darfSchreiben && schon && schon.zustand !== Z_GESENDET && !pflicht.length &&
                       <button className="btn-prim" disabled={laeuft} onClick={() => senden(schon, v)}
-                        data-testid={"lnwv-senden-" + v.periode.von}>
-                        {tt("An den Sakra senden")}</button>}
+                        data-testid={"lnwv-senden-" + v.periode.von}
+                        data-planzeiten={v.zumKunden.betroffen || 0}>
+                        {tt("An den Sakra senden")}
+                        {/* 514 ① : le bouton reste actif et porte le compte. */}
+                        {v.zumKunden.warnung && <> · {planzeitenHinweis(v.zumKunden.betroffen, tt).knopf}</>}
+                      </button>}
                   </div>
                 </div>
               );
