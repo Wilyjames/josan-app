@@ -505,7 +505,7 @@ export function dokumenteDerSchicht(data, e, dokumente, person) {
       if (bis && tagIso > bis) continue;
     }
     const gabarit = gabaritFuerDokument(dok);
-    const zonen = gabarit ? zonenVon(gabarit) : [];
+    const zonen = gabarit ? zonenVon(gabarit, dok) : [];
     const stand = unterschriftenStand(dok, zonen);
     const einsaetze = einsaetzeDesDokuments(data, dok) || [];
     const fuerMich = zonen.filter((zone) => {
@@ -608,7 +608,8 @@ export function dokumenteZurUnterschrift(data, dokumente, person) {
       (werId && txt(p.maId) === werId) || (wer && gleicherName(p.name, wer)));
     if (!ich) continue;
     const gabarit = gabaritFuerDokument(dok);
-    const zonen = gabarit ? zonenVon(gabarit) : [];
+    // Wortlaut 510 : la ligne du Mitarbeiter est une zone à lui.
+    const zonen = gabarit ? zonenVon(gabarit, dok) : [];
     const stand = unterschriftenStand(dok, zonen);
     const meine = (d) => zonen.filter((zone) => {
       const nein = darfZoneUnterschreiben(zone, person, d, einsaetze);

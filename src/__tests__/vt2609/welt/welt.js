@@ -221,7 +221,7 @@ export async function weltBauen() {
       const neu = await unterkunftRepository.anlegen({
         name: u.name, adresse: u.adresse, baustelle: baustelleName(hauptBaustelle),
         plaetze: u.plaetze, kostenMonat: u.kostenMonat,
-        vertragsBeginn: "2026-09-01", typ: u.typ, kontakt: u.kontakt,
+        vertragsBeginn: "2026-11-01", typ: u.typ, kontakt: u.kontakt,
       }, AKTEURE.unterkunft.name);
       ids.unterkuenfte[u.id] = neu.id;
       // Le moteur des coûts (sammler.js → aufteilungJeBaustelle, méthode
@@ -234,7 +234,7 @@ export async function weltBauen() {
       for (const [bs, koepfe] of Object.entries(u.koepfe)) {
         const z = await unterkunftZuordnungRepository.anlegen({
           unterkunftId: neu.id, baustelle: baustelleName(bs),
-          von: "2026-09-01", bis: "2026-10-31", geplant: koepfe,
+          von: "2026-11-01", bis: "2026-12-31", geplant: koepfe,
         }, AKTEURE.unterkunft.name);
         ids.unterkunftZuordnungen.push(z.id);
       }

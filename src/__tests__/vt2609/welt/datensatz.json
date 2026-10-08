@@ -2,51 +2,59 @@
   "_": "VT2609 · le SOL du cahier V10 complet sur 14 jours (docs/AUTOPILOT/VT2609/CAHIER-V10-14-TAGE.md), GÉNÉRÉ par generieren.mjs — ne pas éditer à la main : la spécification est dans le générateur, ce fichier est son dépliage. Les cibles sont celles du cahier ; les minutes des Ausgleich et les deltas des Schichten justierbar sont DÉRIVÉS par _orakel-ableiten.test.js.",
   "lauf": "VT2609",
   "runId": "VT2609-V10-360-14T",
-  "erzeugt": "2026-09-13",
+  "erzeugt": "2026-10-08",
   "periode": {
-    "von": "2026-09-24",
-    "bis": "2026-10-07",
+    "von": "2026-11-26",
+    "bis": "2026-12-09",
     "monate": [
-      "2026-09",
-      "2026-10"
+      "2026-11",
+      "2026-12"
     ],
-    "tage": 14
+    "tage": 14,
+    "sonntage": [
+      "2026-11-29",
+      "2026-12-06"
+    ],
+    "samstage": [
+      "2026-11-28",
+      "2026-12-05"
+    ]
   },
   "phasen": [
     {
       "id": "A1",
       "name": "CONSTRUIRE",
-      "von": "2026-09-24",
-      "bis": "2026-09-28"
+      "von": "2026-11-26",
+      "bis": "2026-11-30"
     },
     {
       "id": "A2",
       "name": "PERTURBER",
-      "von": "2026-09-29",
-      "bis": "2026-10-03"
+      "von": "2026-12-01",
+      "bis": "2026-12-05"
     },
     {
       "id": "A3",
       "name": "EXPLIQUER ET CLÔTURER",
-      "von": "2026-10-04",
-      "bis": "2026-10-07"
+      "von": "2026-12-06",
+      "bis": "2026-12-09"
     }
   ],
   "abschnitte": [
     {
       "nr": 1,
-      "von": "2026-09-24",
-      "bis": "2026-09-28"
+      "von": "2026-11-26",
+      "bis": "2026-11-30"
     },
     {
       "nr": 2,
-      "von": "2026-09-29",
-      "bis": "2026-10-03"
+      "von": "2026-12-01",
+      "bis": "2026-12-05"
     },
     {
       "nr": 3,
-      "von": "2026-10-04",
-      "bis": "2026-10-07"
+      "von": "2026-12-06",
+      "bis": "2026-12-09"
     }
   ],
   "regeln": {
@@ -167,7 +175,7 @@
         "300 SAS",
         "325 BÜP"
       ],
-      "grundlohn": 49.2,
+      "grundlohn": 58.8,
       "zusaetze": {},
       "urlaubKonto": {
         "jahr": 2026,
@@ -176,17 +184,17 @@
         "genommen": 6
       },
       "azkVormonat": {
-        "2026-09": 4
+        "2026-11": 4
       },
       "austritt": null,
       "abzuege": [
         {
           "art": "vorschuss",
           "betrag": 300,
-          "monat": "2026-10",
-          "beantragtAm": "2026-09-24",
-          "abgezogenAm": "2026-10-07",
-          "grund": "Vorschuss September"
+          "monat": "2026-12",
+          "beantragtAm": "2026-11-26",
+          "abgezogenAm": "2026-12-09",
+          "grund": "Vorschuss November"
         }
       ],
       "zellen": {
@@ -219,7 +227,7 @@
         "350 HBÜP",
         "375 HIB"
       ],
-      "grundlohn": 46.8,
+      "grundlohn": 52.8,
       "zusaetze": {},
       "urlaubKonto": {
         "jahr": 2026,
@@ -228,14 +236,14 @@
         "genommen": 6
       },
       "azkVormonat": {
-        "2026-09": -2
+        "2026-11": -2
       },
       "austritt": null,
       "abzuege": [
         {
           "art": "kraftstoff",
           "betrag": 30,
-          "monat": "2026-10",
+          "monat": "2026-12",
           "anfrageNr": 18,
           "baustelle": "B05",
           "grund": "Tankbeleg-Differenz Anfrage 18"
@@ -267,7 +275,7 @@
         "325 BÜP",
         "400 ATWS BED"
       ],
-      "grundlohn": 45.6,
+      "grundlohn": 51.6,
       "zusaetze": {},
       "urlaubKonto": {
         "jahr": 2026,
@@ -276,14 +284,14 @@
         "genommen": 6
       },
       "azkVormonat": {
-        "2026-09": 6
+        "2026-11": 6
       },
       "austritt": null,
       "abzuege": [
         {
           "art": "kraftstoff",
           "betrag": 50,
-          "monat": "2026-09",
+          "monat": "2026-11",
           "anfrageNr": 1,
           "baustelle": "B01",
           "grund": "Tankbeleg-Differenz Anfrage 1"
@@ -295,7 +303,7 @@
           "ziel": 6100
         }
       },
-      "nachtCode": "200 ARB"
+      "nachtCode": "150 SA"
     },
     {
       "id": "m04",
@@ -315,7 +323,7 @@
         "300 SAS",
         "425 WS HFE"
       ],
-      "grundlohn": 51.6,
+      "grundlohn": 60,
       "zusaetze": {},
       "urlaubKonto": {
         "jahr": 2026,
@@ -324,17 +332,17 @@
         "genommen": 6
       },
       "azkVormonat": {
-        "2026-09": 0
+        "2026-11": 0
       },
       "austritt": null,
       "abzuege": [
         {
           "art": "vorschuss",
           "betrag": 200,
-          "monat": "2026-10",
-          "beantragtAm": "2026-09-25",
-          "abgezogenAm": "2026-10-07",
-          "grund": "Vorschuss September"
+          "monat": "2026-12",
+          "beantragtAm": "2026-11-27",
+          "abgezogenAm": "2026-12-09",
+          "grund": "Vorschuss November"
         }
       ],
       "zellen": {
@@ -367,7 +375,7 @@
         "350 HBÜP",
         "400 ATWS BED"
       ],
-      "grundlohn": 46.8,
+      "grundlohn": 50.4,
       "zusaetze": {},
       "urlaubKonto": {
         "jahr": 2026,
@@ -376,14 +384,14 @@
         "genommen": 6
       },
       "azkVormonat": {
-        "2026-09": 2
+        "2026-11": 2
       },
       "austritt": null,
       "abzuege": [
         {
           "art": "kraftstoff",
           "betrag": 25,
-          "monat": "2026-09",
+          "monat": "2026-11",
           "anfrageNr": 25,
           "baustelle": "B07",
           "grund": "Tankbeleg-Differenz Anfrage 25"
@@ -419,7 +427,7 @@
         "325 BÜP",
         "375 HIB"
       ],
-      "grundlohn": 44.4,
+      "grundlohn": 49.2,
       "zusaetze": {},
       "urlaubKonto": {
         "jahr": 2026,
@@ -428,7 +436,7 @@
         "genommen": 6
       },
       "azkVormonat": {
-        "2026-09": -1
+        "2026-11": -1
       },
       "austritt": null,
       "abzuege": [],
@@ -458,7 +466,7 @@
         "350 HBÜP",
         "425 WS HFE"
       ],
-      "grundlohn": 51.6,
+      "grundlohn": 61.2,
       "zusaetze": {},
       "urlaubKonto": {
         "jahr": 2026,
@@ -467,17 +475,17 @@
         "genommen": 6
       },
       "azkVormonat": {
-        "2026-09": 3
+        "2026-11": 3
       },
       "austritt": null,
       "abzuege": [
         {
           "art": "vorschuss",
           "betrag": 250,
-          "monat": "2026-10",
-          "beantragtAm": "2026-09-25",
-          "abgezogenAm": "2026-10-07",
-          "grund": "Vorschuss September"
+          "monat": "2026-12",
+          "beantragtAm": "2026-11-27",
+          "abgezogenAm": "2026-12-09",
+          "grund": "Vorschuss November"
         }
       ],
       "zellen": {
@@ -510,7 +518,7 @@
         "325 BÜP",
         "400 ATWS BED"
       ],
-      "grundlohn": 45.6,
+      "grundlohn": 51.6,
       "zusaetze": {},
       "urlaubKonto": {
         "jahr": 2026,
@@ -519,7 +527,7 @@
         "genommen": 6
       },
       "azkVormonat": {
-        "2026-09": 1
+        "2026-11": 1
       },
       "austritt": null,
       "abzuege": [],
@@ -549,7 +557,7 @@
         "375 HIB",
         "425 WS HFE"
       ],
-      "grundlohn": 44.4,
+      "grundlohn": 51.6,
       "zusaetze": {
         "425": 2.4
       },
@@ -560,14 +568,14 @@
         "genommen": 6
       },
       "azkVormonat": {
-        "2026-09": -3
+        "2026-11": -3
       },
       "austritt": null,
       "abzuege": [
         {
           "art": "kraftstoff",
           "betrag": 100,
-          "monat": "2026-09",
+          "monat": "2026-11",
           "anfrageNr": 6,
           "baustelle": "B02",
           "grund": "Tankbeleg-Differenz Anfrage 6"
@@ -603,7 +611,7 @@
         "300 SAS",
         "325 BÜP"
       ],
-      "grundlohn": 50.4,
+      "grundlohn": 60,
       "zusaetze": {},
       "urlaubKonto": {
         "jahr": 2026,
@@ -612,7 +620,7 @@
         "genommen": 6
       },
       "azkVormonat": {
-        "2026-09": 5
+        "2026-11": 5
       },
       "austritt": null,
       "abzuege": [],
@@ -646,7 +654,7 @@
         "350 HBÜP",
         "400 ATWS BED"
       ],
-      "grundlohn": 52.8,
+      "grundlohn": 57.6,
       "zusaetze": {},
       "urlaubKonto": {
         "jahr": 2026,
@@ -655,14 +663,14 @@
         "genommen": 6
       },
       "azkVormonat": {
-        "2026-09": 0
+        "2026-11": 0
       },
       "austritt": null,
       "abzuege": [
         {
           "art": "kraftstoff",
           "betrag": 35,
-          "monat": "2026-09",
+          "monat": "2026-12",
           "anfrageNr": 10,
           "baustelle": "B03",
           "grund": "Tankbeleg-Differenz Anfrage 10"
@@ -698,7 +706,7 @@
         "300 SAS",
         "375 HIB"
       ],
-      "grundlohn": 43.2,
+      "grundlohn": 49.2,
       "zusaetze": {},
       "urlaubKonto": {
         "jahr": 2026,
@@ -707,17 +715,17 @@
         "genommen": 6
       },
       "azkVormonat": {
-        "2026-09": 2
+        "2026-11": 2
       },
       "austritt": null,
       "abzuege": [
         {
           "art": "vorschuss",
           "betrag": 150,
-          "monat": "2026-10",
-          "beantragtAm": "2026-09-28",
-          "abgezogenAm": "2026-10-07",
-          "grund": "Vorschuss September"
+          "monat": "2026-12",
+          "beantragtAm": "2026-11-30",
+          "abgezogenAm": "2026-12-09",
+          "grund": "Vorschuss November"
         }
       ],
       "zellen": {
@@ -746,7 +754,7 @@
         "325 BÜP",
         "425 WS HFE"
       ],
-      "grundlohn": 40.8,
+      "grundlohn": 46.8,
       "zusaetze": {
         "425": 2.4
       },
@@ -757,14 +765,14 @@
         "genommen": 6
       },
       "azkVormonat": {
-        "2026-09": -2
+        "2026-11": -2
       },
       "austritt": null,
       "abzuege": [
         {
           "art": "kraftstoff",
           "betrag": 50,
-          "monat": "2026-09",
+          "monat": "2026-11",
           "anfrageNr": 14,
           "baustelle": "B04",
           "grund": "Tankbeleg-Differenz Anfrage 14"
@@ -796,7 +804,7 @@
         "350 HBÜP",
         "400 ATWS BED"
       ],
-      "grundlohn": 60,
+      "grundlohn": 68.4,
       "zusaetze": {
         "275": 1.2
       },
@@ -807,17 +815,17 @@
         "genommen": 6
       },
       "azkVormonat": {
-        "2026-09": 4
+        "2026-11": 4
       },
       "austritt": null,
       "abzuege": [
         {
           "art": "vorschuss",
           "betrag": 400,
-          "monat": "2026-10",
-          "beantragtAm": "2026-09-24",
-          "abgezogenAm": "2026-10-07",
-          "grund": "Vorschuss September"
+          "monat": "2026-12",
+          "beantragtAm": "2026-11-26",
+          "abgezogenAm": "2026-12-09",
+          "grund": "Vorschuss November"
         }
       ],
       "zellen": {
@@ -826,7 +834,7 @@
           "ziel": 7200
         }
       },
-      "nachtCode": "100 SI"
+      "nachtCode": "275 MO LF"
     },
     {
       "id": "m15",
@@ -846,7 +854,7 @@
         "375 HIB",
         "425 WS HFE"
       ],
-      "grundlohn": 43.2,
+      "grundlohn": 50.4,
       "zusaetze": {},
       "urlaubKonto": {
         "jahr": 2026,
@@ -855,9 +863,9 @@
         "genommen": 6
       },
       "azkVormonat": {
-        "2026-09": 1
+        "2026-11": 1
       },
-      "austritt": "2026-10-05",
+      "austritt": "2026-12-07",
       "abzuege": [],
       "zellen": {
         "H": {
@@ -934,9 +942,7 @@
         "lohnart": 8103
       }
     ],
-    "feiertage": [
-      "2026-10-03"
-    ]
+    "feiertage": []
   },
   "vma": {
     "satz": 14,
@@ -1099,8 +1105,8 @@
       "baustelle": "B01",
       "nr": "RE-VT2609-9001",
       "betrag": 34400,
-      "von": "2026-09-24",
-      "bis": "2026-10-07",
+      "von": "2026-11-26",
+      "bis": "2026-12-09",
       "bezahlt": true,
       "phase": "A1"
     },
@@ -1108,8 +1114,8 @@
       "baustelle": "B02",
       "nr": "RE-VT2609-9002",
       "betrag": 27500,
-      "von": "2026-09-24",
-      "bis": "2026-10-07",
+      "von": "2026-11-26",
+      "bis": "2026-12-09",
       "bezahlt": true,
       "phase": "A1"
     },
@@ -1117,8 +1123,8 @@
       "baustelle": "B03",
       "nr": "RE-VT2609-9003",
       "betrag": 28000,
-      "von": "2026-09-24",
-      "bis": "2026-10-07",
+      "von": "2026-11-26",
+      "bis": "2026-12-09",
       "bezahlt": true,
       "phase": "A1"
     },
@@ -1126,19 +1132,19 @@
       "baustelle": "B03",
       "nr": "RE-VT2609-9003-N1",
       "betrag": 2600,
-      "von": "2026-09-29",
-      "bis": "2026-10-07",
+      "von": "2026-12-01",
+      "bis": "2026-12-09",
       "bezahlt": true,
       "phase": "A3",
-      "gestelltAm": "2026-10-06",
+      "gestelltAm": "2026-12-08",
       "nachtrag": "Stunden über Soll + zusätzliches Fahrzeug"
     },
     {
       "baustelle": "B04",
       "nr": "RE-VT2609-9004",
       "betrag": 18500,
-      "von": "2026-09-24",
-      "bis": "2026-10-07",
+      "von": "2026-11-26",
+      "bis": "2026-12-09",
       "bezahlt": true,
       "phase": "A1"
     },
@@ -1146,19 +1152,19 @@
       "baustelle": "B05",
       "nr": "RE-VT2609-9005",
       "betrag": 21000,
-      "von": "2026-09-24",
-      "bis": "2026-10-07",
+      "von": "2026-11-26",
+      "bis": "2026-12-09",
       "bezahlt": true,
       "phase": "A3",
-      "gestelltAm": "2026-10-05",
-      "hinweis": "Rechnung initialement absente : B05 est UNVOLLSTÄNDIG jusqu'au 05.10."
+      "gestelltAm": "2026-12-07",
+      "hinweis": "Rechnung initialement absente : B05 est UNVOLLSTÄNDIG jusqu'au 07.12."
     },
     {
       "baustelle": "B06",
       "nr": "RE-VT2609-9006",
       "betrag": 38600,
-      "von": "2026-09-24",
-      "bis": "2026-10-07",
+      "von": "2026-11-26",
+      "bis": "2026-12-09",
       "bezahlt": true,
       "phase": "A1"
     },
@@ -1166,12 +1172,12 @@
       "baustelle": "B07",
       "nr": "RE-VT2609-9007",
       "betrag": 18700,
-      "von": "2026-09-24",
-      "bis": "2026-10-07",
+      "von": "2026-11-26",
+      "bis": "2026-12-09",
       "bezahlt": true,
       "phase": "A3",
-      "gestelltAm": "2026-10-06",
-      "hinweis": "B07 : la Rechnung storniert RE-VT2609-9007-S est essayée le 05.10. et refusée (scénario d'écran) ; celle-ci est la bonne."
+      "gestelltAm": "2026-12-08",
+      "hinweis": "B07 : la Rechnung storniert RE-VT2609-9007-S est essayée le 07.12. et refusée (scénario d'écran) ; celle-ci est la bonne."
     }
   ],
   "fahrzeuge": [
@@ -1201,7 +1207,7 @@
       "name": "Pritsche Karlsruhe",
       "typ": "auto",
       "verbrauch": 8.2,
-      "tuevBis": "2026-12-31",
+      "tuevBis": "2027-01-31",
       "adac": false,
       "leasing": true
     },
@@ -1211,7 +1217,7 @@
       "name": "Kombi Saarbrücken",
       "typ": "auto",
       "verbrauch": 6.5,
-      "tuevBis": "2026-10-01",
+      "tuevBis": "2026-12-03",
       "adac": false,
       "leasing": false
     },
@@ -1241,7 +1247,7 @@
       "name": "Kombi Kaiserslautern",
       "typ": "auto",
       "verbrauch": 6.9,
-      "tuevBis": "2026-10-05",
+      "tuevBis": "2026-12-07",
       "adac": false,
       "leasing": false
     },
@@ -1295,7 +1301,7 @@
       "id": "vt2609-erg-panne",
       "fahrzeugId": "vt2609-fz-06",
       "typ": "panne",
-      "datum": "2026-09-29",
+      "datum": "2026-12-01",
       "beschreibung": "Panne auf der Fahrt zur Baustelle B06 — Getriebe",
       "kosten": 2200,
       "baustelle": "B06",
@@ -1305,7 +1311,7 @@
       "id": "vt2609-erg-tuev",
       "fahrzeugId": "vt2609-fz-07",
       "typ": "tuev",
-      "datum": "2026-10-05",
+      "datum": "2026-12-07",
       "beschreibung": "TÜV-Nachuntersuchung",
       "kosten": 0,
       "baustelle": "B07"
@@ -1317,16 +1323,16 @@
       "art": "reparatur",
       "bezeichnung": "Reparatur nach Panne — Getriebe",
       "betrag": 2200,
-      "datum": "2026-10-02",
+      "datum": "2026-12-04",
       "baustelle": "B06",
       "panne": true
     },
     {
       "fahrzeugId": "vt2609-fz-03",
       "art": "leasing",
-      "bezeichnung": "Leasingrate Oktober",
+      "bezeichnung": "Leasingrate Dezember",
       "betrag": 300,
-      "datum": "2026-10-01",
+      "datum": "2026-12-01",
       "baustelle": "B03"
     },
     {
@@ -1334,7 +1340,7 @@
       "art": "versicherung",
       "bezeichnung": "Kfz-Versicherung Q4",
       "betrag": 120,
-      "datum": "2026-10-01",
+      "datum": "2026-12-01",
       "baustelle": "B03"
     },
     {
@@ -1342,15 +1348,15 @@
       "art": "kfz_steuer",
       "bezeichnung": "Kfz-Steuer",
       "betrag": 80,
-      "datum": "2026-09-30",
+      "datum": "2026-11-30",
       "baustelle": "B03"
     },
     {
       "fahrzeugId": "vt2609-fz-05",
       "art": "leasing",
-      "bezeichnung": "Leasingrate Oktober",
+      "bezeichnung": "Leasingrate Dezember",
       "betrag": 300,
-      "datum": "2026-10-01",
+      "datum": "2026-12-01",
       "baustelle": "B05"
     },
     {
@@ -1358,15 +1364,15 @@
       "art": "sonstiges",
       "bezeichnung": "Reifenwechsel",
       "betrag": 150,
-      "datum": "2026-09-29",
+      "datum": "2026-12-01",
       "baustelle": "B05"
     },
     {
       "fahrzeugId": "vt2609-fz-01",
       "art": "leasing",
-      "bezeichnung": "Leasingrate Oktober",
+      "bezeichnung": "Leasingrate Dezember",
       "betrag": 300,
-      "datum": "2026-10-01",
+      "datum": "2026-12-01",
       "baustelle": "B02"
     },
     {
@@ -1374,7 +1380,7 @@
       "art": "versicherung",
       "bezeichnung": "Kfz-Versicherung Q4",
       "betrag": 100,
-      "datum": "2026-10-01",
+      "datum": "2026-12-01",
       "baustelle": "B02"
     },
     {
@@ -1382,7 +1388,7 @@
       "art": "reparatur",
       "bezeichnung": "Bremsen hinten",
       "betrag": 250,
-      "datum": "2026-10-05",
+      "datum": "2026-12-07",
       "baustelle": "B07"
     },
     {
@@ -1390,7 +1396,7 @@
       "art": "versicherung",
       "bezeichnung": "Kfz-Versicherung Q4",
       "betrag": 110,
-      "datum": "2026-10-01",
+      "datum": "2026-12-01",
       "baustelle": "B07"
     },
     {
@@ -1398,7 +1404,7 @@
       "art": "versicherung",
       "bezeichnung": "Kfz-Versicherung Q4",
       "betrag": 110,
-      "datum": "2026-10-01",
+      "datum": "2026-12-01",
       "baustelle": "B07"
     },
     {
@@ -1406,7 +1412,7 @@
       "art": "kfz_steuer",
       "bezeichnung": "Kfz-Steuer",
       "betrag": 40,
-      "datum": "2026-09-30",
+      "datum": "2026-11-30",
       "baustelle": "B07"
     },
     {
@@ -1414,7 +1420,7 @@
       "art": "sonstiges",
       "bezeichnung": "Innenreinigung",
       "betrag": 150,
-      "datum": "2026-10-06",
+      "datum": "2026-12-08",
       "baustelle": "B07"
     },
     {
@@ -1422,7 +1428,7 @@
       "art": "versicherung",
       "bezeichnung": "Kfz-Versicherung Q4",
       "betrag": 100,
-      "datum": "2026-10-01",
+      "datum": "2026-12-01",
       "baustelle": "B01"
     },
     {
@@ -1430,7 +1436,7 @@
       "art": "versicherung",
       "bezeichnung": "Kfz-Versicherung Q4",
       "betrag": 100,
-      "datum": "2026-10-01",
+      "datum": "2026-12-01",
       "baustelle": "B01"
     },
     {
@@ -1438,7 +1444,7 @@
       "art": "kfz_steuer",
       "bezeichnung": "Kfz-Steuer",
       "betrag": 50,
-      "datum": "2026-09-30",
+      "datum": "2026-11-30",
       "baustelle": "B01"
     },
     {
@@ -1446,7 +1452,7 @@
       "art": "kfz_steuer",
       "bezeichnung": "Kfz-Steuer",
       "betrag": 50,
-      "datum": "2026-09-30",
+      "datum": "2026-11-30",
       "baustelle": "B01"
     },
     {
@@ -1454,7 +1460,7 @@
       "art": "kfz_steuer",
       "bezeichnung": "Kfz-Steuer",
       "betrag": 50,
-      "datum": "2026-09-30",
+      "datum": "2026-11-30",
       "baustelle": "B01"
     },
     {
@@ -1462,7 +1468,7 @@
       "art": "versicherung",
       "bezeichnung": "Kfz-Versicherung Q4",
       "betrag": 100,
-      "datum": "2026-10-01",
+      "datum": "2026-12-01",
       "baustelle": "B04"
     },
     {
@@ -1470,7 +1476,7 @@
       "art": "versicherung",
       "bezeichnung": "Kfz-Versicherung Q4",
       "betrag": 100,
-      "datum": "2026-10-01",
+      "datum": "2026-12-01",
       "baustelle": "B04"
     },
     {
@@ -1478,7 +1484,7 @@
       "art": "kfz_steuer",
       "bezeichnung": "Kfz-Steuer",
       "betrag": 50,
-      "datum": "2026-09-30",
+      "datum": "2026-11-30",
       "baustelle": "B04"
     },
     {
@@ -1486,7 +1492,7 @@
       "art": "kfz_steuer",
       "bezeichnung": "Kfz-Steuer",
       "betrag": 50,
-      "datum": "2026-09-30",
+      "datum": "2026-11-30",
       "baustelle": "B04"
     },
     {
@@ -1494,7 +1500,7 @@
       "art": "kfz_steuer",
       "bezeichnung": "Kfz-Steuer",
       "betrag": 50,
-      "datum": "2026-09-30",
+      "datum": "2026-11-30",
       "baustelle": "B04"
     }
   ],
@@ -1505,14 +1511,14 @@
       {
         "maId": "m06",
         "typIndex": 0,
-        "ablaufAm": "2026-09-30",
+        "ablaufAm": "2026-12-02",
         "warum": "Klärung « Dokument » (AH) et chaîne C2 : expire au milieu de la fenêtre"
       },
       {
         "maId": "m12",
         "typIndex": 1,
-        "ablaufAm": "2026-10-04",
-        "warum": "seuil J-7 franchi le 27.09 dans la fenêtre (BA)"
+        "ablaufAm": "2026-12-06",
+        "warum": "seuil J-7 franchi le 29.11 dans la fenêtre (BA)"
       }
     ]
   },
@@ -1666,7 +1672,7 @@
         "baustelle": "B01",
         "menge": 3,
         "maId": "m03",
-        "datum": "2026-09-24"
+        "datum": "2026-11-26"
       },
       {
         "id": "a02",
@@ -1674,7 +1680,7 @@
         "baustelle": "B01",
         "menge": 3,
         "maId": "m03",
-        "datum": "2026-09-24"
+        "datum": "2026-11-26"
       },
       {
         "id": "a03",
@@ -1682,7 +1688,7 @@
         "baustelle": "B01",
         "menge": 1,
         "maId": "m05",
-        "datum": "2026-09-25"
+        "datum": "2026-11-28"
       },
       {
         "id": "a04",
@@ -1690,7 +1696,7 @@
         "baustelle": "B01",
         "menge": 1,
         "maId": "m04",
-        "datum": "2026-09-25"
+        "datum": "2026-11-27"
       },
       {
         "id": "a05",
@@ -1698,8 +1704,8 @@
         "baustelle": "B02",
         "menge": 1,
         "maId": "m06",
-        "datum": "2026-09-24",
-        "schaden": "2026-10-01"
+        "datum": "2026-11-26",
+        "schaden": "2026-12-03"
       },
       {
         "id": "a06",
@@ -1707,7 +1713,7 @@
         "baustelle": "B02",
         "menge": 4,
         "maId": "m09",
-        "datum": "2026-09-25"
+        "datum": "2026-11-27"
       },
       {
         "id": "a07",
@@ -1715,8 +1721,8 @@
         "baustelle": "B03",
         "menge": 1,
         "maId": "m11",
-        "datum": "2026-09-24",
-        "schaden": "2026-09-30"
+        "datum": "2026-11-26",
+        "schaden": "2026-12-03"
       },
       {
         "id": "a08",
@@ -1724,7 +1730,7 @@
         "baustelle": "B03",
         "menge": 3,
         "maId": "m08",
-        "datum": "2026-09-25"
+        "datum": "2026-11-27"
       },
       {
         "id": "a09",
@@ -1732,7 +1738,7 @@
         "baustelle": "B03",
         "menge": 1,
         "maId": "m08",
-        "datum": "2026-09-28"
+        "datum": "2026-11-30"
       },
       {
         "id": "a10",
@@ -1740,8 +1746,8 @@
         "baustelle": "B04",
         "menge": 4,
         "maId": "m13",
-        "datum": "2026-09-24",
-        "verlust": "2026-09-30"
+        "datum": "2026-11-26",
+        "verlust": "2026-12-03"
       },
       {
         "id": "a11",
@@ -1749,7 +1755,7 @@
         "baustelle": "B04",
         "menge": 4,
         "maId": "m12",
-        "datum": "2026-09-28"
+        "datum": "2026-11-30"
       },
       {
         "id": "a12",
@@ -1757,7 +1763,7 @@
         "baustelle": "B05",
         "menge": 4,
         "maId": "m02",
-        "datum": "2026-09-24"
+        "datum": "2026-11-26"
       },
       {
         "id": "a13",
@@ -1765,7 +1771,7 @@
         "baustelle": "B05",
         "menge": 2,
         "maId": "m01",
-        "datum": "2026-09-25"
+        "datum": "2026-11-28"
       },
       {
         "id": "a14",
@@ -1773,8 +1779,8 @@
         "baustelle": "B06",
         "menge": 1,
         "maId": "m14",
-        "datum": "2026-09-24",
-        "verlust": "2026-09-30"
+        "datum": "2026-11-26",
+        "verlust": "2026-12-03"
       },
       {
         "id": "a15",
@@ -1782,7 +1788,7 @@
         "baustelle": "B06",
         "menge": 5,
         "maId": "m07",
-        "datum": "2026-09-25"
+        "datum": "2026-11-27"
       },
       {
         "id": "a16",
@@ -1790,7 +1796,7 @@
         "baustelle": "B06",
         "menge": 2,
         "maId": "m15",
-        "datum": "2026-09-28"
+        "datum": "2026-11-29"
       },
       {
         "id": "a17",
@@ -1798,7 +1804,7 @@
         "baustelle": "B07",
         "menge": 5,
         "maId": "m04",
-        "datum": "2026-09-25"
+        "datum": "2026-11-30"
       },
       {
         "id": "a18",
@@ -1806,7 +1812,7 @@
         "baustelle": "B07",
         "menge": 8,
         "maId": "m05",
-        "datum": "2026-09-28"
+        "datum": "2026-11-29"
       },
       {
         "id": "a19",
@@ -1814,8 +1820,8 @@
         "baustelle": "B01",
         "menge": 2,
         "maId": "m03",
-        "datum": "2026-09-26",
-        "rueckgabe": "2026-10-06"
+        "datum": "2026-11-28",
+        "rueckgabe": "2026-12-07"
       },
       {
         "id": "a20",
@@ -1823,8 +1829,8 @@
         "baustelle": "B02",
         "menge": 2,
         "maId": "m09",
-        "datum": "2026-09-26",
-        "rueckgabe": "2026-10-06"
+        "datum": "2026-11-28",
+        "rueckgabe": "2026-12-08"
       },
       {
         "id": "a21",
@@ -1832,8 +1838,8 @@
         "baustelle": "B03",
         "menge": 1,
         "maId": "m11",
-        "datum": "2026-09-26",
-        "rueckgabe": "2026-10-07"
+        "datum": "2026-11-28",
+        "rueckgabe": "2026-12-09"
       },
       {
         "id": "a22",
@@ -1841,17 +1847,17 @@
         "baustelle": "B05",
         "menge": 2,
         "maId": "m02",
-        "datum": "2026-09-29",
-        "rueckgabe": "2026-10-07"
+        "datum": "2026-12-03",
+        "rueckgabe": "2026-12-09"
       },
       {
         "id": "a23",
         "artikelId": "vt2609-art-signal",
         "baustelle": "B07",
         "menge": 2,
-        "maId": "m10",
-        "datum": "2026-09-29",
-        "rueckgabe": "2026-10-07"
+        "maId": "m04",
+        "datum": "2026-12-01",
+        "rueckgabe": "2026-12-09"
       },
       {
         "id": "a24",
@@ -1859,8 +1865,8 @@
         "baustelle": "B06",
         "menge": 2,
         "maId": "m14",
-        "datum": "2026-10-01",
-        "rueckgabe": "2026-10-06"
+        "datum": "2026-12-03",
+        "rueckgabe": "2026-12-08"
       }
     ]
   },
@@ -1873,7 +1879,7 @@
       "betrag": 300,
       "beleg": 250,
       "maId": "m03",
-      "datum": "2026-09-24",
+      "datum": "2026-11-26",
       "fall": "Beleg inférieur, dette → Lohnabzug",
       "rueckzahlung": 0,
       "lohnabzug": 50
@@ -1886,7 +1892,7 @@
       "betrag": 300,
       "beleg": 300,
       "maId": "m03",
-      "datum": "2026-09-26",
+      "datum": "2026-11-28",
       "fall": "exact",
       "rueckzahlung": 0,
       "lohnabzug": 0
@@ -1899,7 +1905,7 @@
       "betrag": 250,
       "beleg": 250,
       "maId": "m05",
-      "datum": "2026-09-28",
+      "datum": "2026-11-30",
       "fall": "OCR correct",
       "rueckzahlung": 0,
       "lohnabzug": 0
@@ -1912,7 +1918,7 @@
       "betrag": 300,
       "beleg": 300,
       "maId": "m01",
-      "datum": "2026-09-25",
+      "datum": "2026-11-27",
       "fall": "Beleg multiple",
       "rueckzahlung": 0,
       "lohnabzug": 0
@@ -1925,7 +1931,7 @@
       "betrag": 350,
       "beleg": 350,
       "maId": "m09",
-      "datum": "2026-09-24",
+      "datum": "2026-11-26",
       "fall": "exact",
       "rueckzahlung": 0,
       "lohnabzug": 0
@@ -1938,7 +1944,7 @@
       "betrag": 400,
       "beleg": 300,
       "maId": "m09",
-      "datum": "2026-09-25",
+      "datum": "2026-11-27",
       "fall": "Beleg inférieur (Schicht écourtée après paiement) → Lohnabzug",
       "rueckzahlung": 0,
       "lohnabzug": 100
@@ -1951,7 +1957,7 @@
       "betrag": 350,
       "beleg": 350,
       "maId": "m06",
-      "datum": "2026-09-29",
+      "datum": "2026-12-01",
       "fall": "OCR erroné, montant saisi prioritaire",
       "rueckzahlung": 0,
       "lohnabzug": 0
@@ -1964,7 +1970,7 @@
       "betrag": 300,
       "beleg": 300,
       "maId": "m10",
-      "datum": "2026-09-24",
+      "datum": "2026-11-26",
       "fall": "FG",
       "rueckzahlung": 0,
       "lohnabzug": 0
@@ -1977,7 +1983,7 @@
       "betrag": 300,
       "beleg": 300,
       "maId": "m11",
-      "datum": "2026-09-24",
+      "datum": "2026-11-26",
       "fall": "exact",
       "rueckzahlung": 0,
       "lohnabzug": 0
@@ -1990,7 +1996,7 @@
       "betrag": 335,
       "beleg": 300,
       "maId": "m11",
-      "datum": "2026-09-26",
+      "datum": "2026-11-28",
       "fall": "Beleg inférieur → Lohnabzug (Klärung M11)",
       "rueckzahlung": 0,
       "lohnabzug": 35
@@ -2003,7 +2009,7 @@
       "betrag": 400,
       "beleg": 400,
       "maId": "m08",
-      "datum": "2026-09-29",
+      "datum": "2026-12-01",
       "fall": "Beleg supérieur puis Betrag corrigé",
       "rueckzahlung": 0,
       "lohnabzug": 0
@@ -2016,7 +2022,7 @@
       "betrag": 500,
       "beleg": 500,
       "maId": "m11",
-      "datum": "2026-10-04",
+      "datum": "2026-12-06",
       "fall": "Umweg",
       "rueckzahlung": 0,
       "lohnabzug": 0
@@ -2029,7 +2035,7 @@
       "betrag": 300,
       "beleg": 300,
       "maId": "m13",
-      "datum": "2026-09-24",
+      "datum": "2026-11-26",
       "fall": "exact",
       "rueckzahlung": 0,
       "lohnabzug": 0
@@ -2042,7 +2048,7 @@
       "betrag": 350,
       "beleg": 300,
       "maId": "m13",
-      "datum": "2026-09-25",
+      "datum": "2026-11-27",
       "fall": "Beleg perdu puis nachgereicht, inférieur → Lohnabzug",
       "rueckzahlung": 0,
       "lohnabzug": 50
@@ -2055,7 +2061,7 @@
       "betrag": 300,
       "beleg": 300,
       "maId": "m12",
-      "datum": "2026-10-02",
+      "datum": "2026-12-04",
       "fall": "véhicule changé",
       "rueckzahlung": 0,
       "lohnabzug": 0
@@ -2068,7 +2074,7 @@
       "betrag": 300,
       "beleg": 300,
       "maId": "m12",
-      "datum": "2026-10-02",
+      "datum": "2026-12-04",
       "fall": "Startpunkt changé",
       "rueckzahlung": 0,
       "lohnabzug": 0
@@ -2081,7 +2087,7 @@
       "betrag": 200,
       "beleg": 200,
       "maId": "m01",
-      "datum": "2026-09-24",
+      "datum": "2026-11-26",
       "fall": "exact",
       "rueckzahlung": 0,
       "lohnabzug": 0
@@ -2094,7 +2100,7 @@
       "betrag": 230,
       "beleg": 200,
       "maId": "m02",
-      "datum": "2026-09-28",
+      "datum": "2026-11-30",
       "fall": "Beleg inférieur → Lohnabzug",
       "rueckzahlung": 0,
       "lohnabzug": 30
@@ -2107,7 +2113,7 @@
       "betrag": 200,
       "beleg": 200,
       "maId": "m01",
-      "datum": "2026-10-01",
+      "datum": "2026-12-03",
       "fall": "illisible puis Beleg nachreichen",
       "rueckzahlung": 0,
       "lohnabzug": 0
@@ -2120,7 +2126,7 @@
       "betrag": 500,
       "beleg": 500,
       "maId": "m14",
-      "datum": "2026-09-24",
+      "datum": "2026-11-26",
       "fall": "exact",
       "rueckzahlung": 0,
       "lohnabzug": 0
@@ -2133,7 +2139,7 @@
       "betrag": 400,
       "beleg": 400,
       "maId": "m14",
-      "datum": "2026-09-26",
+      "datum": "2026-11-28",
       "fall": "refus puis reopen",
       "rueckzahlung": 0,
       "lohnabzug": 0
@@ -2146,7 +2152,7 @@
       "betrag": 250,
       "beleg": 250,
       "maId": "m07",
-      "datum": "2026-10-01",
+      "datum": "2026-12-03",
       "fall": "exact",
       "rueckzahlung": 0,
       "lohnabzug": 0
@@ -2159,7 +2165,7 @@
       "betrag": 250,
       "beleg": 250,
       "maId": "m07",
-      "datum": "2026-10-01",
+      "datum": "2026-12-03",
       "fall": "Beleg multiple",
       "rueckzahlung": 0,
       "lohnabzug": 0
@@ -2172,7 +2178,7 @@
       "betrag": 500,
       "beleg": 500,
       "maId": "m15",
-      "datum": "2026-10-03",
+      "datum": "2026-12-05",
       "fall": "OCR correct",
       "rueckzahlung": 0,
       "lohnabzug": 0
@@ -2185,7 +2191,7 @@
       "betrag": 225,
       "beleg": 200,
       "maId": "m05",
-      "datum": "2026-09-25",
+      "datum": "2026-11-27",
       "fall": "Beleg inférieur → Lohnabzug",
       "rueckzahlung": 0,
       "lohnabzug": 25
@@ -2198,7 +2204,7 @@
       "betrag": 300,
       "beleg": 300,
       "maId": "m04",
-      "datum": "2026-09-29",
+      "datum": "2026-12-01",
       "fall": "exact",
       "rueckzahlung": 0,
       "lohnabzug": 0
@@ -2211,7 +2217,7 @@
       "betrag": 300,
       "beleg": 300,
       "maId": "m07",
-      "datum": "2026-09-28",
+      "datum": "2026-11-30",
       "fall": "Umweg",
       "rueckzahlung": 0,
       "lohnabzug": 0
@@ -2224,7 +2230,7 @@
       "betrag": 0,
       "beleg": 0,
       "maId": "m05",
-      "datum": "2026-09-30",
+      "datum": "2026-12-02",
       "fall": "adresse invalide → refus",
       "refus": true,
       "entwurf": false
@@ -2237,7 +2243,7 @@
       "betrag": 0,
       "beleg": 0,
       "maId": "m13",
-      "datum": "2026-10-01",
+      "datum": "2026-12-03",
       "fall": "véhicule TÜV expiré → refus",
       "refus": true,
       "entwurf": false
@@ -2250,7 +2256,7 @@
       "betrag": 0,
       "beleg": 0,
       "maId": "m09",
-      "datum": "2026-10-03",
+      "datum": "2026-12-05",
       "fall": "confirmed shift obligatoire → refus",
       "refus": true,
       "entwurf": false
@@ -2263,7 +2269,7 @@
       "betrag": 0,
       "beleg": 0,
       "maId": "m03",
-      "datum": "2026-10-04",
+      "datum": "2026-12-06",
       "fall": "offline sans km → refus",
       "refus": true,
       "entwurf": false
@@ -2276,7 +2282,7 @@
       "betrag": 0,
       "beleg": 0,
       "maId": "m14",
-      "datum": "2026-10-06",
+      "datum": "2026-12-08",
       "fall": "brouillon persistant, jamais envoyé",
       "refus": false,
       "entwurf": true
@@ -2287,7 +2293,7 @@
       "kategorie": "verpflegung",
       "bezeichnung": "Verpflegung B06",
       "betrag": 1200,
-      "datum": "2026-09-30"
+      "datum": "2026-11-30"
     },
     {
       "quelle": "verwaltung",
@@ -2295,7 +2301,7 @@
       "kategorie": "ausbildung",
       "bezeichnung": "Ausbildung B06",
       "betrag": 440,
-      "datum": "2026-10-05"
+      "datum": "2026-12-07"
     },
     {
       "quelle": "verwaltung",
@@ -2303,7 +2309,7 @@
       "kategorie": "leasing",
       "bezeichnung": "Leasing Container B06",
       "betrag": 300,
-      "datum": "2026-10-01"
+      "datum": "2026-12-01"
     },
     {
       "quelle": "verwaltung",
@@ -2312,7 +2318,7 @@
       "kategorieFrei": "Sonstiges",
       "bezeichnung": "Sonstiges B06",
       "betrag": 250,
-      "datum": "2026-10-06"
+      "datum": "2026-12-08"
     },
     {
       "quelle": "verwaltung",
@@ -2320,7 +2326,7 @@
       "kategorie": "verpflegung",
       "bezeichnung": "Verpflegung B04",
       "betrag": 600,
-      "datum": "2026-09-30"
+      "datum": "2026-11-30"
     },
     {
       "quelle": "verwaltung",
@@ -2328,7 +2334,7 @@
       "kategorie": "ausbildung",
       "bezeichnung": "Ausbildung B04",
       "betrag": 400,
-      "datum": "2026-10-05"
+      "datum": "2026-12-07"
     },
     {
       "quelle": "verwaltung",
@@ -2336,7 +2342,7 @@
       "kategorie": "unterkunft",
       "bezeichnung": "Unterkunft Sonderkosten B04",
       "betrag": 400,
-      "datum": "2026-10-02"
+      "datum": "2026-12-04"
     },
     {
       "quelle": "verwaltung",
@@ -2344,7 +2350,7 @@
       "kategorie": "psa_kleidung",
       "bezeichnung": "PSA & Kleidung B04",
       "betrag": 200,
-      "datum": "2026-10-06"
+      "datum": "2026-12-08"
     },
     {
       "quelle": "verwaltung",
@@ -2352,7 +2358,7 @@
       "kategorie": "verpflegung",
       "bezeichnung": "Verpflegung B03",
       "betrag": 600,
-      "datum": "2026-09-30"
+      "datum": "2026-11-30"
     },
     {
       "quelle": "verwaltung",
@@ -2360,7 +2366,7 @@
       "kategorie": "ausbildung",
       "bezeichnung": "Schulung B03",
       "betrag": 400,
-      "datum": "2026-10-05"
+      "datum": "2026-12-07"
     },
     {
       "quelle": "verwaltung",
@@ -2368,7 +2374,7 @@
       "kategorie": "psa_kleidung",
       "bezeichnung": "PSA & Kleidung B03",
       "betrag": 200,
-      "datum": "2026-10-06"
+      "datum": "2026-12-08"
     },
     {
       "quelle": "verwaltung",
@@ -2376,7 +2382,7 @@
       "kategorie": "verpflegung",
       "bezeichnung": "Verpflegung B01",
       "betrag": 400,
-      "datum": "2026-09-30"
+      "datum": "2026-11-30"
     },
     {
       "quelle": "verwaltung",
@@ -2384,7 +2390,7 @@
       "kategorie": "leasing",
       "bezeichnung": "Leasing Container B01",
       "betrag": 300,
-      "datum": "2026-10-01"
+      "datum": "2026-12-01"
     },
     {
       "quelle": "verwaltung",
@@ -2392,7 +2398,7 @@
       "kategorie": "verpflegung",
       "bezeichnung": "Verpflegung B02",
       "betrag": 400,
-      "datum": "2026-09-30"
+      "datum": "2026-11-30"
     },
     {
       "quelle": "verwaltung",
@@ -2400,7 +2406,7 @@
       "kategorie": "steuern",
       "bezeichnung": "Steuer/Versicherung B02",
       "betrag": 300,
-      "datum": "2026-10-01"
+      "datum": "2026-12-01"
     },
     {
       "quelle": "verwaltung",
@@ -2408,7 +2414,7 @@
       "kategorie": "verpflegung",
       "bezeichnung": "Verpflegung B05",
       "betrag": 200,
-      "datum": "2026-09-30"
+      "datum": "2026-11-30"
     },
     {
       "quelle": "verwaltung",
@@ -2416,7 +2422,7 @@
       "kategorie": "psa_kleidung",
       "bezeichnung": "PSA & Kleidung B05",
       "betrag": 200,
-      "datum": "2026-10-06"
+      "datum": "2026-12-08"
     },
     {
       "quelle": "verwaltung",
@@ -2424,7 +2430,7 @@
       "kategorie": "verpflegung",
       "bezeichnung": "Verpflegung B07",
       "betrag": 200,
-      "datum": "2026-09-30"
+      "datum": "2026-11-30"
     },
     {
       "quelle": "verwaltung",
@@ -2433,7 +2439,7 @@
       "kategorieFrei": "Sonstiges",
       "bezeichnung": "Sonstiges B07",
       "betrag": 300,
-      "datum": "2026-10-06"
+      "datum": "2026-12-08"
     },
     {
       "quelle": "statistik",
@@ -2442,7 +2448,7 @@
       "kategorie": "fremdleistung",
       "bezeichnung": "Fremdleistung Technik B04",
       "betrag": 2400,
-      "datum": "2026-10-05"
+      "datum": "2026-12-07"
     },
     {
       "quelle": "statistik",
@@ -2451,7 +2457,7 @@
       "kategorie": "fremdleistung",
       "bezeichnung": "Fremdleistung Technik B03",
       "betrag": 1100,
-      "datum": "2026-10-05"
+      "datum": "2026-12-07"
     },
     {
       "quelle": "statistik",
@@ -2460,7 +2466,7 @@
       "kategorie": "fremdleistung",
       "bezeichnung": "Fremdleistung Technik B06",
       "betrag": 500,
-      "datum": "2026-10-05"
+      "datum": "2026-12-07"
     },
     {
       "quelle": "statistik",
@@ -2469,14 +2475,14 @@
       "kategorie": "fremdleistung",
       "bezeichnung": "Fremdleistung Technik B01",
       "betrag": 480,
-      "datum": "2026-10-05"
+      "datum": "2026-12-07"
     },
     {
       "quelle": "statistik",
       "kategorie": "steuern",
       "bezeichnung": "Steuern (Umlage)",
       "betrag": 200,
-      "datum": "2026-10-01",
+      "datum": "2026-12-01",
       "wirkung": "aufteilen",
       "aufteilung": [
         {
@@ -2514,7 +2520,7 @@
       "kategorie": "psa_kleidung",
       "bezeichnung": "PSA & Kleidung (Umlage)",
       "betrag": 250,
-      "datum": "2026-10-01",
+      "datum": "2026-12-01",
       "wirkung": "aufteilen",
       "aufteilung": [
         {
@@ -2552,7 +2558,7 @@
       "kategorie": "verpflegung",
       "bezeichnung": "Verpflegung (Umlage)",
       "betrag": 150,
-      "datum": "2026-10-01",
+      "datum": "2026-12-01",
       "wirkung": "aufteilen",
       "aufteilung": [
         {
@@ -2590,7 +2596,7 @@
       "kategorie": "ausbildung",
       "bezeichnung": "Ausbildung (Umlage)",
       "betrag": 200,
-      "datum": "2026-10-01",
+      "datum": "2026-12-01",
       "wirkung": "aufteilen",
       "aufteilung": [
         {
@@ -2628,7 +2634,7 @@
       "kategorie": "leasing",
       "bezeichnung": "Leasing (Umlage)",
       "betrag": 300,
-      "datum": "2026-10-01",
+      "datum": "2026-12-01",
       "wirkung": "aufteilen",
       "aufteilung": [
         {
@@ -2666,7 +2672,7 @@
       "kategorie": "material",
       "bezeichnung": "Material (Umlage)",
       "betrag": 150,
-      "datum": "2026-10-01",
+      "datum": "2026-12-01",
       "wirkung": "aufteilen",
       "aufteilung": [
         {
@@ -2704,7 +2710,7 @@
       "kategorie": "verwaltung",
       "bezeichnung": "Verwaltung (Umlage)",
       "betrag": 250,
-      "datum": "2026-10-01",
+      "datum": "2026-12-01",
       "wirkung": "aufteilen",
       "aufteilung": [
         {
@@ -2743,7 +2749,7 @@
       "kategorieFrei": "Sonstiges",
       "bezeichnung": "Sonstiges (Umlage)",
       "betrag": 300,
-      "datum": "2026-10-01",
+      "datum": "2026-12-01",
       "wirkung": "aufteilen",
       "aufteilung": [
         {
@@ -2779,40 +2785,41 @@
   ],
   "kalender": {
     "_": "Le jour par jour du cahier (BB bis), déplié par le générateur : pas de série, chaque Schicht est nommée. `justierbar` + `delta` et `ausgleich[].minuten` sont les deux inconnues par cellule que la dérivation résout.",
-    "von": "2026-09-24",
-    "bis": "2026-10-07",
+    "von": "2026-11-26",
+    "bis": "2026-12-09",
     "mitarbeiter": {
       "m01": {
         "serie": null,
         "sonder": [
           {
-            "datum": "2026-09-24",
+            "datum": "2026-11-26",
             "funktion": "100 SI",
-            "von": "06:00",
-            "bis": "18:00",
-            "baustelle": "B05"
+            "von": "13:00",
+            "bis": "19:00",
+            "baustelle": "B05",
+            "fall": "Büro am Vormittag, Baustelle am Nachmittag (5,5 h)"
           },
           {
-            "datum": "2026-09-25",
+            "datum": "2026-11-27",
             "funktion": "150 SA",
             "von": "06:00",
             "bis": "18:00",
             "baustelle": "B01",
             "justierbar": true,
-            "delta": 12
+            "delta": -16
           },
           {
-            "datum": "2026-09-26",
+            "datum": "2026-11-28",
             "funktion": "250 BAE",
             "von": "06:00",
             "bis": "18:00",
             "baustelle": "B05",
             "fall": "Samstag (kein SZ)",
             "justierbar": true,
-            "delta": 16
+            "delta": -22
           },
           {
-            "datum": "2026-09-27",
+            "datum": "2026-11-29",
             "funktion": "300 SAS",
             "von": "06:00",
             "bis": "18:00",
@@ -2820,22 +2827,21 @@
             "fall": "SONNTAG → SZ"
           },
           {
-            "datum": "2026-09-28",
+            "datum": "2026-11-30",
             "funktion": "325 BÜP",
             "von": "06:00",
             "bis": "18:00",
             "baustelle": "B01"
           },
           {
-            "datum": "2026-09-29",
+            "datum": "2026-12-01",
             "funktion": "100 SI",
-            "von": "13:00",
-            "bis": "19:00",
-            "baustelle": "B05",
-            "fall": "Büro am Vormittag, Baustelle am Nachmittag (5,5 h)"
+            "von": "06:00",
+            "bis": "18:00",
+            "baustelle": "B05"
           },
           {
-            "datum": "2026-10-01",
+            "datum": "2026-12-03",
             "funktion": "150 SA",
             "von": "13:00",
             "bis": "19:00",
@@ -2843,15 +2849,15 @@
             "fall": "Büro am Vormittag, Baustelle am Nachmittag (5,5 h)"
           },
           {
-            "datum": "2026-10-03",
+            "datum": "2026-12-05",
             "funktion": "250 BAE",
             "von": "06:00",
             "bis": "18:00",
             "baustelle": "B05",
-            "fall": "FEIERTAG → FZ"
+            "fall": "Samstag (kein SZ)"
           },
           {
-            "datum": "2026-10-04",
+            "datum": "2026-12-06",
             "funktion": "300 SAS",
             "von": "06:00",
             "bis": "18:00",
@@ -2862,51 +2868,51 @@
         "abwesenheit": [
           {
             "typ": "up",
-            "von": "2026-09-30",
-            "bis": "2026-09-30",
+            "von": "2026-12-02",
+            "bis": "2026-12-02",
             "grund": "Sicherheitsunterweisung (UP)"
           },
           {
             "typ": "krank",
-            "von": "2026-10-02",
-            "bis": "2026-10-02",
+            "von": "2026-12-04",
+            "bis": "2026-12-04",
             "grund": "Krankmeldung mit AU"
           },
           {
             "typ": "urlaub",
-            "von": "2026-10-05",
-            "bis": "2026-10-05",
+            "von": "2026-12-07",
+            "bis": "2026-12-07",
             "grund": "Urlaubsantrag"
           }
         ],
         "buero": [
           {
-            "datum": "2026-09-29",
+            "datum": "2026-11-26",
             "von": "08:00",
             "bis": "12:00"
           },
           {
-            "datum": "2026-10-01",
+            "datum": "2026-12-03",
             "von": "08:00",
             "bis": "12:00"
           }
         ],
         "ausgleich": [
           {
-            "datum": "2026-10-06",
+            "datum": "2026-12-08",
             "funktion": "100 SI",
             "von": "08:00",
             "baustelle": "B01",
             "zelle": "S",
-            "minuten": 646
+            "minuten": 190
           },
           {
-            "datum": "2026-10-07",
+            "datum": "2026-12-09",
             "funktion": "100 SI",
             "von": "08:00",
             "baustelle": "B05",
             "zelle": "H",
-            "minuten": 298
+            "minuten": 400
           }
         ]
       },
@@ -2914,14 +2920,14 @@
         "serie": null,
         "sonder": [
           {
-            "datum": "2026-09-24",
+            "datum": "2026-11-26",
             "funktion": "100 SI",
             "von": "06:00",
             "bis": "18:00",
             "baustelle": "B05"
           },
           {
-            "datum": "2026-09-25",
+            "datum": "2026-11-27",
             "funktion": "175 SA W",
             "von": "13:00",
             "bis": "19:00",
@@ -2929,17 +2935,17 @@
             "fall": "Büro am Vormittag, Baustelle am Nachmittag (5,5 h)"
           },
           {
-            "datum": "2026-09-26",
+            "datum": "2026-11-28",
             "funktion": "250 BAE",
             "von": "06:00",
             "bis": "18:00",
             "baustelle": "B05",
             "fall": "Samstag (kein SZ)",
             "justierbar": true,
-            "delta": 1
+            "delta": -14
           },
           {
-            "datum": "2026-09-27",
+            "datum": "2026-11-29",
             "funktion": "350 HBÜP",
             "von": "06:00",
             "bis": "18:00",
@@ -2947,7 +2953,7 @@
             "fall": "SONNTAG → SZ"
           },
           {
-            "datum": "2026-09-28",
+            "datum": "2026-11-30",
             "funktion": "375 HIB",
             "von": "06:00",
             "bis": "16:00",
@@ -2955,7 +2961,7 @@
             "fall": "9 h netto → Reise/VMA"
           },
           {
-            "datum": "2026-10-01",
+            "datum": "2026-12-03",
             "funktion": "100 SI",
             "von": "13:00",
             "bis": "19:00",
@@ -2963,22 +2969,22 @@
             "fall": "Büro am Vormittag, Baustelle am Nachmittag (5,5 h)"
           },
           {
-            "datum": "2026-10-02",
+            "datum": "2026-12-04",
             "funktion": "175 SA W",
             "von": "06:00",
             "bis": "18:00",
             "baustelle": "B05"
           },
           {
-            "datum": "2026-10-03",
+            "datum": "2026-12-05",
             "funktion": "250 BAE",
             "von": "06:00",
             "bis": "18:00",
             "baustelle": "B05",
-            "fall": "FEIERTAG → FZ"
+            "fall": "Samstag (kein SZ)"
           },
           {
-            "datum": "2026-10-04",
+            "datum": "2026-12-06",
             "funktion": "350 HBÜP",
             "von": "06:00",
             "bis": "18:00",
@@ -2986,7 +2992,7 @@
             "fall": "SONNTAG → SZ"
           },
           {
-            "datum": "2026-10-06",
+            "datum": "2026-12-08",
             "funktion": "375 HIB",
             "von": "06:00",
             "bis": "18:00",
@@ -2996,43 +3002,43 @@
         "abwesenheit": [
           {
             "typ": "up",
-            "von": "2026-09-29",
-            "bis": "2026-09-29",
+            "von": "2026-12-01",
+            "bis": "2026-12-01",
             "grund": "Sicherheitsunterweisung (UP)"
           },
           {
             "typ": "krank",
-            "von": "2026-09-30",
-            "bis": "2026-09-30",
+            "von": "2026-12-02",
+            "bis": "2026-12-02",
             "grund": "Krankmeldung mit AU"
           },
           {
             "typ": "urlaub",
-            "von": "2026-10-05",
-            "bis": "2026-10-05",
+            "von": "2026-12-07",
+            "bis": "2026-12-07",
             "grund": "Urlaubsantrag"
           }
         ],
         "buero": [
           {
-            "datum": "2026-09-25",
+            "datum": "2026-11-27",
             "von": "08:00",
             "bis": "12:00"
           },
           {
-            "datum": "2026-10-01",
+            "datum": "2026-12-03",
             "von": "08:00",
             "bis": "12:00"
           }
         ],
         "ausgleich": [
           {
-            "datum": "2026-10-07",
+            "datum": "2026-12-09",
             "funktion": "100 SI",
             "von": "08:00",
             "baustelle": "B05",
             "zelle": "H",
-            "minuten": 430
+            "minuten": 410
           }
         ]
       },
@@ -3040,46 +3046,7 @@
         "serie": null,
         "sonder": [
           {
-            "datum": "2026-09-24",
-            "funktion": "150 SA",
-            "von": "06:00",
-            "bis": "18:00",
-            "baustelle": "B01"
-          },
-          {
-            "datum": "2026-09-25",
-            "funktion": "200 ARB",
-            "von": "06:00",
-            "bis": "18:00",
-            "baustelle": "B01",
-            "justierbar": true,
-            "delta": -8
-          },
-          {
-            "datum": "2026-09-26",
-            "funktion": "275 MO LF",
-            "von": "06:00",
-            "bis": "18:00",
-            "baustelle": "B01",
-            "fall": "Samstag (kein SZ)"
-          },
-          {
-            "datum": "2026-09-27",
-            "funktion": "325 BÜP",
-            "von": "06:00",
-            "bis": "18:00",
-            "baustelle": "B01",
-            "fall": "SONNTAG → SZ"
-          },
-          {
-            "datum": "2026-09-28",
-            "funktion": "400 ATWS BED",
-            "von": "06:00",
-            "bis": "18:00",
-            "baustelle": "B01"
-          },
-          {
-            "datum": "2026-09-30",
+            "datum": "2026-11-26",
             "funktion": "150 SA",
             "von": "13:00",
             "bis": "19:00",
@@ -3087,8 +3054,47 @@
             "fall": "Büro am Vormittag, Baustelle am Nachmittag (5,5 h)"
           },
           {
-            "datum": "2026-10-01",
+            "datum": "2026-11-27",
             "funktion": "200 ARB",
+            "von": "06:00",
+            "bis": "18:00",
+            "baustelle": "B01",
+            "justierbar": true,
+            "delta": 8
+          },
+          {
+            "datum": "2026-11-28",
+            "funktion": "275 MO LF",
+            "von": "06:00",
+            "bis": "18:00",
+            "baustelle": "B01",
+            "fall": "Samstag (kein SZ)"
+          },
+          {
+            "datum": "2026-11-29",
+            "funktion": "325 BÜP",
+            "von": "06:00",
+            "bis": "18:00",
+            "baustelle": "B01",
+            "fall": "SONNTAG → SZ"
+          },
+          {
+            "datum": "2026-11-30",
+            "funktion": "400 ATWS BED",
+            "von": "06:00",
+            "bis": "18:00",
+            "baustelle": "B01"
+          },
+          {
+            "datum": "2026-12-02",
+            "funktion": "150 SA",
+            "von": "06:00",
+            "bis": "18:00",
+            "baustelle": "B01"
+          },
+          {
+            "datum": "2026-12-03",
+            "funktion": "150 SA",
             "von": "22:00",
             "bis": "06:00",
             "baustelle": "B01",
@@ -3096,15 +3102,15 @@
             "nacht": true
           },
           {
-            "datum": "2026-10-03",
+            "datum": "2026-12-05",
             "funktion": "200 ARB",
             "von": "06:00",
             "bis": "18:00",
             "baustelle": "B01",
-            "fall": "FEIERTAG → FZ"
+            "fall": "Samstag (kein SZ)"
           },
           {
-            "datum": "2026-10-04",
+            "datum": "2026-12-06",
             "funktion": "275 MO LF",
             "von": "06:00",
             "bis": "18:00",
@@ -3112,7 +3118,7 @@
             "fall": "SONNTAG → SZ"
           },
           {
-            "datum": "2026-10-05",
+            "datum": "2026-12-07",
             "funktion": "325 BÜP",
             "von": "13:00",
             "bis": "19:00",
@@ -3123,43 +3129,43 @@
         "abwesenheit": [
           {
             "typ": "up",
-            "von": "2026-09-29",
-            "bis": "2026-09-29",
+            "von": "2026-12-01",
+            "bis": "2026-12-01",
             "grund": "Sicherheitsunterweisung (UP)"
           },
           {
             "typ": "krank",
-            "von": "2026-10-02",
-            "bis": "2026-10-02",
+            "von": "2026-12-04",
+            "bis": "2026-12-04",
             "grund": "Krankmeldung mit AU"
           },
           {
             "typ": "urlaub",
-            "von": "2026-10-06",
-            "bis": "2026-10-06",
+            "von": "2026-12-08",
+            "bis": "2026-12-08",
             "grund": "Urlaubsantrag"
           }
         ],
         "buero": [
           {
-            "datum": "2026-09-30",
+            "datum": "2026-11-26",
             "von": "08:00",
             "bis": "12:00"
           },
           {
-            "datum": "2026-10-05",
+            "datum": "2026-12-07",
             "von": "08:00",
             "bis": "12:00"
           }
         ],
         "ausgleich": [
           {
-            "datum": "2026-10-07",
+            "datum": "2026-12-09",
             "funktion": "150 SA",
             "von": "08:00",
             "baustelle": "B01",
             "zelle": "H",
-            "minuten": 511
+            "minuten": 399
           }
         ]
       },
@@ -3167,63 +3173,23 @@
         "serie": null,
         "sonder": [
           {
-            "datum": "2026-09-24",
+            "datum": "2026-11-26",
             "funktion": "175 SA W",
             "von": "06:00",
-            "bis": "18:00",
-            "baustelle": "B01"
+            "bis": "12:00",
+            "baustelle": "B01",
+            "fall": "double journée — matin"
           },
           {
-            "datum": "2026-09-25",
+            "datum": "2026-11-26",
             "funktion": "225 ARB W",
             "von": "13:00",
             "bis": "19:00",
-            "baustelle": "B01",
-            "fall": "Büro am Vormittag, Baustelle am Nachmittag (5,5 h)"
-          },
-          {
-            "datum": "2026-09-26",
-            "funktion": "300 SAS",
-            "von": "06:00",
-            "bis": "18:00",
-            "baustelle": "B01",
-            "fall": "Samstag (kein SZ)",
-            "justierbar": true,
-            "delta": 4
-          },
-          {
-            "datum": "2026-09-27",
-            "funktion": "300 SAS",
-            "von": "06:00",
-            "bis": "18:00",
-            "baustelle": "B01",
-            "fall": "SONNTAG → SZ"
-          },
-          {
-            "datum": "2026-09-28",
-            "funktion": "425 WS HFE",
-            "von": "06:00",
-            "bis": "18:00",
-            "baustelle": "B07"
-          },
-          {
-            "datum": "2026-09-29",
-            "funktion": "300 SAS",
-            "von": "06:00",
-            "bis": "18:00",
             "baustelle": "B07",
-            "justierbar": true,
-            "delta": -5
+            "fall": "double journée — après-midi, l'autre chantier"
           },
           {
-            "datum": "2026-09-30",
-            "funktion": "225 ARB W",
-            "von": "06:00",
-            "bis": "18:00",
-            "baustelle": "B07"
-          },
-          {
-            "datum": "2026-10-01",
+            "datum": "2026-11-27",
             "funktion": "250 BAE",
             "von": "13:00",
             "bis": "19:00",
@@ -3231,62 +3197,111 @@
             "fall": "Büro am Vormittag, Baustelle am Nachmittag (5,5 h)"
           },
           {
-            "datum": "2026-10-03",
+            "datum": "2026-11-28",
+            "funktion": "300 SAS",
+            "von": "06:00",
+            "bis": "18:00",
+            "baustelle": "B01",
+            "fall": "Samstag (kein SZ)",
+            "justierbar": true,
+            "delta": -12
+          },
+          {
+            "datum": "2026-11-29",
+            "funktion": "425 WS HFE",
+            "von": "06:00",
+            "bis": "18:00",
+            "baustelle": "B01",
+            "fall": "SONNTAG → SZ"
+          },
+          {
+            "datum": "2026-11-30",
             "funktion": "300 SAS",
             "von": "06:00",
             "bis": "18:00",
             "baustelle": "B07",
-            "fall": "FEIERTAG → FZ"
+            "justierbar": true,
+            "delta": 44
+          },
+          {
+            "datum": "2026-12-01",
+            "funktion": "225 ARB W",
+            "von": "06:00",
+            "bis": "18:00",
+            "baustelle": "B07"
+          },
+          {
+            "datum": "2026-12-02",
+            "funktion": "250 BAE",
+            "von": "06:00",
+            "bis": "18:00",
+            "baustelle": "B07"
+          },
+          {
+            "datum": "2026-12-03",
+            "funktion": "300 SAS",
+            "von": "13:00",
+            "bis": "19:00",
+            "baustelle": "B01",
+            "fall": "Büro am Vormittag, Baustelle am Nachmittag (5,5 h)"
+          },
+          {
+            "datum": "2026-12-05",
+            "funktion": "425 WS HFE",
+            "von": "06:00",
+            "bis": "18:00",
+            "baustelle": "B07",
+            "fall": "Samstag (kein SZ)"
           }
         ],
         "abwesenheit": [
           {
             "typ": "up",
-            "von": "2026-10-02",
-            "bis": "2026-10-02",
+            "von": "2026-12-04",
+            "bis": "2026-12-04",
             "grund": "Sicherheitsunterweisung (UP)"
           },
           {
             "typ": "krank",
-            "von": "2026-10-05",
-            "bis": "2026-10-05",
+            "von": "2026-12-07",
+            "bis": "2026-12-07",
             "grund": "Krankmeldung mit AU"
           },
           {
             "typ": "urlaub",
-            "von": "2026-10-06",
-            "bis": "2026-10-06",
+            "von": "2026-12-08",
+            "bis": "2026-12-08",
             "grund": "Urlaubsantrag"
           }
         ],
         "buero": [
           {
-            "datum": "2026-09-25",
+            "datum": "2026-11-27",
             "von": "08:00",
             "bis": "12:00"
           },
           {
-            "datum": "2026-10-01",
+            "datum": "2026-12-03",
             "von": "08:00",
             "bis": "12:00"
           }
         ],
         "ausgleich": [
           {
-            "datum": "2026-10-04",
+            "datum": "2026-12-06",
             "funktion": "175 SA W",
             "von": "08:00",
             "baustelle": "B07",
             "zelle": "S",
-            "minuten": 240
+            "minuten": 208
           },
           {
-            "datum": "2026-10-07",
+            "datum": "2026-12-09",
             "funktion": "175 SA W",
             "von": "08:00",
             "baustelle": "B01",
             "zelle": "H",
-            "minuten": 400
+            "minuten": 294
           }
         ]
       },
@@ -3294,7 +3309,7 @@
         "serie": null,
         "sonder": [
           {
-            "datum": "2026-09-24",
+            "datum": "2026-11-26",
             "funktion": "100 SI",
             "von": "13:00",
             "bis": "19:00",
@@ -3302,26 +3317,26 @@
             "fall": "Büro am Vormittag, Baustelle am Nachmittag (5,5 h)"
           },
           {
-            "datum": "2026-09-25",
+            "datum": "2026-11-27",
             "funktion": "150 SA",
             "von": "06:00",
             "bis": "18:00",
             "baustelle": "B07",
             "justierbar": true,
-            "delta": 11
+            "delta": 14
           },
           {
-            "datum": "2026-09-26",
+            "datum": "2026-11-28",
             "funktion": "275 MO LF",
             "von": "06:00",
             "bis": "18:00",
             "baustelle": "B01",
             "fall": "Samstag (kein SZ)",
             "justierbar": true,
-            "delta": 5
+            "delta": 8
           },
           {
-            "datum": "2026-09-27",
+            "datum": "2026-11-29",
             "funktion": "350 HBÜP",
             "von": "06:00",
             "bis": "18:00",
@@ -3329,21 +3344,21 @@
             "fall": "SONNTAG → SZ"
           },
           {
-            "datum": "2026-09-28",
+            "datum": "2026-11-30",
             "funktion": "400 ATWS BED",
             "von": "06:00",
             "bis": "18:00",
             "baustelle": "B01"
           },
           {
-            "datum": "2026-09-30",
+            "datum": "2026-12-02",
             "funktion": "100 SI",
             "von": "06:00",
             "bis": "18:00",
-            "baustelle": "B07"
+            "baustelle": "B01"
           },
           {
-            "datum": "2026-10-01",
+            "datum": "2026-12-03",
             "funktion": "150 SA",
             "von": "13:00",
             "bis": "19:00",
@@ -3351,15 +3366,15 @@
             "fall": "Büro am Vormittag, Baustelle am Nachmittag (5,5 h)"
           },
           {
-            "datum": "2026-10-03",
+            "datum": "2026-12-05",
             "funktion": "275 MO LF",
             "von": "06:00",
             "bis": "18:00",
             "baustelle": "B01",
-            "fall": "FEIERTAG → FZ"
+            "fall": "Samstag (kein SZ)"
           },
           {
-            "datum": "2026-10-04",
+            "datum": "2026-12-06",
             "funktion": "350 HBÜP",
             "von": "06:00",
             "bis": "18:00",
@@ -3370,51 +3385,51 @@
         "abwesenheit": [
           {
             "typ": "krank",
-            "von": "2026-09-29",
-            "bis": "2026-09-29",
+            "von": "2026-12-01",
+            "bis": "2026-12-01",
             "grund": "Krankmeldung mit AU"
           },
           {
             "typ": "up",
-            "von": "2026-10-02",
-            "bis": "2026-10-02",
+            "von": "2026-12-04",
+            "bis": "2026-12-04",
             "grund": "Sicherheitsunterweisung (UP)"
           },
           {
             "typ": "urlaub",
-            "von": "2026-10-06",
-            "bis": "2026-10-06",
+            "von": "2026-12-08",
+            "bis": "2026-12-08",
             "grund": "Urlaubsantrag"
           }
         ],
         "buero": [
           {
-            "datum": "2026-09-24",
+            "datum": "2026-11-26",
             "von": "08:00",
             "bis": "12:00"
           },
           {
-            "datum": "2026-10-01",
+            "datum": "2026-12-03",
             "von": "08:00",
             "bis": "12:00"
           }
         ],
         "ausgleich": [
           {
-            "datum": "2026-10-05",
+            "datum": "2026-12-07",
             "funktion": "100 SI",
             "von": "08:00",
             "baustelle": "B07",
             "zelle": "S",
-            "minuten": 160
+            "minuten": 569
           },
           {
-            "datum": "2026-10-07",
+            "datum": "2026-12-09",
             "funktion": "100 SI",
             "von": "08:00",
             "baustelle": "B01",
             "zelle": "H",
-            "minuten": 480
+            "minuten": 399
           }
         ]
       },
@@ -3422,14 +3437,14 @@
         "serie": null,
         "sonder": [
           {
-            "datum": "2026-09-24",
+            "datum": "2026-11-26",
             "funktion": "200 ARB",
             "von": "06:00",
             "bis": "18:00",
             "baustelle": "B02"
           },
           {
-            "datum": "2026-09-25",
+            "datum": "2026-11-27",
             "funktion": "225 ARB W",
             "von": "13:00",
             "bis": "19:00",
@@ -3437,17 +3452,17 @@
             "fall": "Büro am Vormittag, Baustelle am Nachmittag (5,5 h)"
           },
           {
-            "datum": "2026-09-26",
+            "datum": "2026-11-28",
             "funktion": "250 BAE",
             "von": "06:00",
             "bis": "18:00",
             "baustelle": "B02",
             "fall": "Samstag (kein SZ)",
             "justierbar": true,
-            "delta": -1
+            "delta": 14
           },
           {
-            "datum": "2026-09-27",
+            "datum": "2026-11-29",
             "funktion": "325 BÜP",
             "von": "06:00",
             "bis": "18:00",
@@ -3455,14 +3470,14 @@
             "fall": "SONNTAG → SZ"
           },
           {
-            "datum": "2026-09-29",
+            "datum": "2026-12-01",
             "funktion": "375 HIB",
             "von": "06:00",
             "bis": "18:00",
             "baustelle": "B02"
           },
           {
-            "datum": "2026-10-01",
+            "datum": "2026-12-03",
             "funktion": "200 ARB",
             "von": "13:00",
             "bis": "19:00",
@@ -3470,22 +3485,22 @@
             "fall": "Büro am Vormittag, Baustelle am Nachmittag (5,5 h)"
           },
           {
-            "datum": "2026-10-02",
+            "datum": "2026-12-04",
             "funktion": "225 ARB W",
             "von": "06:00",
             "bis": "18:00",
             "baustelle": "B02"
           },
           {
-            "datum": "2026-10-03",
+            "datum": "2026-12-05",
             "funktion": "250 BAE",
             "von": "06:00",
             "bis": "18:00",
             "baustelle": "B02",
-            "fall": "FEIERTAG → FZ"
+            "fall": "Samstag (kein SZ)"
           },
           {
-            "datum": "2026-10-04",
+            "datum": "2026-12-06",
             "funktion": "325 BÜP",
             "von": "06:00",
             "bis": "18:00",
@@ -3493,7 +3508,7 @@
             "fall": "SONNTAG → SZ"
           },
           {
-            "datum": "2026-10-06",
+            "datum": "2026-12-08",
             "funktion": "375 HIB",
             "von": "06:00",
             "bis": "18:00",
@@ -3503,43 +3518,43 @@
         "abwesenheit": [
           {
             "typ": "krank",
-            "von": "2026-09-28",
-            "bis": "2026-09-28",
+            "von": "2026-11-30",
+            "bis": "2026-11-30",
             "grund": "Krankmeldung mit AU"
           },
           {
             "typ": "up",
-            "von": "2026-09-30",
-            "bis": "2026-09-30",
+            "von": "2026-12-02",
+            "bis": "2026-12-02",
             "grund": "Sicherheitsunterweisung (UP)"
           },
           {
             "typ": "urlaub",
-            "von": "2026-10-05",
-            "bis": "2026-10-05",
+            "von": "2026-12-07",
+            "bis": "2026-12-07",
             "grund": "Urlaubsantrag"
           }
         ],
         "buero": [
           {
-            "datum": "2026-09-25",
+            "datum": "2026-11-27",
             "von": "08:00",
             "bis": "12:00"
           },
           {
-            "datum": "2026-10-01",
+            "datum": "2026-12-03",
             "von": "08:00",
             "bis": "12:00"
           }
         ],
         "ausgleich": [
           {
-            "datum": "2026-10-07",
+            "datum": "2026-12-09",
             "funktion": "200 ARB",
             "von": "08:00",
             "baustelle": "B02",
             "zelle": "H",
-            "minuten": 384
+            "minuten": 452
           }
         ]
       },
@@ -3547,14 +3562,14 @@
         "serie": null,
         "sonder": [
           {
-            "datum": "2026-09-24",
+            "datum": "2026-11-26",
             "funktion": "100 SI",
             "von": "06:00",
             "bis": "18:00",
             "baustelle": "B06"
           },
           {
-            "datum": "2026-09-25",
+            "datum": "2026-11-27",
             "funktion": "175 SA W",
             "von": "13:00",
             "bis": "19:00",
@@ -3562,17 +3577,17 @@
             "fall": "Büro am Vormittag, Baustelle am Nachmittag (5,5 h)"
           },
           {
-            "datum": "2026-09-26",
+            "datum": "2026-11-28",
             "funktion": "300 SAS",
             "von": "06:00",
             "bis": "18:00",
             "baustelle": "B06",
             "fall": "Samstag (kein SZ)",
             "justierbar": true,
-            "delta": -15
+            "delta": -8
           },
           {
-            "datum": "2026-09-27",
+            "datum": "2026-11-29",
             "funktion": "350 HBÜP",
             "von": "06:00",
             "bis": "18:00",
@@ -3580,23 +3595,23 @@
             "fall": "SONNTAG → SZ"
           },
           {
-            "datum": "2026-09-28",
+            "datum": "2026-11-30",
             "funktion": "425 WS HFE",
             "von": "06:00",
             "bis": "18:00",
             "baustelle": "B07",
             "justierbar": true,
-            "delta": 5
+            "delta": -16
           },
           {
-            "datum": "2026-09-30",
+            "datum": "2026-12-02",
             "funktion": "100 SI",
             "von": "06:00",
             "bis": "18:00",
             "baustelle": "B07"
           },
           {
-            "datum": "2026-10-01",
+            "datum": "2026-12-03",
             "funktion": "175 SA W",
             "von": "13:00",
             "bis": "19:00",
@@ -3604,15 +3619,15 @@
             "fall": "Büro am Vormittag, Baustelle am Nachmittag (5,5 h)"
           },
           {
-            "datum": "2026-10-03",
+            "datum": "2026-12-05",
             "funktion": "300 SAS",
             "von": "06:00",
             "bis": "18:00",
             "baustelle": "B06",
-            "fall": "FEIERTAG → FZ"
+            "fall": "Samstag (kein SZ)"
           },
           {
-            "datum": "2026-10-04",
+            "datum": "2026-12-06",
             "funktion": "350 HBÜP",
             "von": "06:00",
             "bis": "18:00",
@@ -3623,51 +3638,51 @@
         "abwesenheit": [
           {
             "typ": "krank",
-            "von": "2026-09-29",
-            "bis": "2026-09-29",
+            "von": "2026-12-01",
+            "bis": "2026-12-01",
             "grund": "Krankmeldung mit AU"
           },
           {
             "typ": "up",
-            "von": "2026-10-02",
-            "bis": "2026-10-02",
+            "von": "2026-12-04",
+            "bis": "2026-12-04",
             "grund": "Sicherheitsunterweisung (UP)"
           },
           {
             "typ": "urlaub",
-            "von": "2026-10-05",
-            "bis": "2026-10-05",
+            "von": "2026-12-07",
+            "bis": "2026-12-07",
             "grund": "Urlaubsantrag"
           }
         ],
         "buero": [
           {
-            "datum": "2026-09-25",
+            "datum": "2026-11-27",
             "von": "08:00",
             "bis": "12:00"
           },
           {
-            "datum": "2026-10-01",
+            "datum": "2026-12-03",
             "von": "08:00",
             "bis": "12:00"
           }
         ],
         "ausgleich": [
           {
-            "datum": "2026-10-06",
+            "datum": "2026-12-08",
             "funktion": "100 SI",
             "von": "08:00",
             "baustelle": "B07",
             "zelle": "S",
-            "minuten": 520
+            "minuten": 252
           },
           {
-            "datum": "2026-10-07",
+            "datum": "2026-12-09",
             "funktion": "100 SI",
             "von": "08:00",
             "baustelle": "B06",
             "zelle": "H",
-            "minuten": 410
+            "minuten": 344
           }
         ]
       },
@@ -3675,14 +3690,14 @@
         "serie": null,
         "sonder": [
           {
-            "datum": "2026-09-24",
+            "datum": "2026-11-26",
             "funktion": "150 SA",
             "von": "06:00",
             "bis": "18:00",
             "baustelle": "B03"
           },
           {
-            "datum": "2026-09-25",
+            "datum": "2026-11-27",
             "funktion": "200 ARB",
             "von": "13:00",
             "bis": "19:00",
@@ -3690,17 +3705,17 @@
             "fall": "Büro am Vormittag, Baustelle am Nachmittag (5,5 h)"
           },
           {
-            "datum": "2026-09-26",
+            "datum": "2026-11-28",
             "funktion": "275 MO LF",
             "von": "06:00",
             "bis": "18:00",
             "baustelle": "B03",
             "fall": "Samstag (kein SZ)",
             "justierbar": true,
-            "delta": -13
+            "delta": -20
           },
           {
-            "datum": "2026-09-27",
+            "datum": "2026-11-29",
             "funktion": "325 BÜP",
             "von": "06:00",
             "bis": "18:00",
@@ -3708,7 +3723,7 @@
             "fall": "SONNTAG → SZ"
           },
           {
-            "datum": "2026-09-28",
+            "datum": "2026-11-30",
             "funktion": "400 ATWS BED",
             "von": "06:00",
             "bis": "16:00",
@@ -3716,14 +3731,14 @@
             "fall": "9 h netto → Reise/VMA"
           },
           {
-            "datum": "2026-09-29",
+            "datum": "2026-12-01",
             "funktion": "150 SA",
             "von": "06:00",
             "bis": "18:00",
             "baustelle": "B03"
           },
           {
-            "datum": "2026-10-01",
+            "datum": "2026-12-03",
             "funktion": "200 ARB",
             "von": "13:00",
             "bis": "19:00",
@@ -3731,15 +3746,15 @@
             "fall": "Büro am Vormittag, Baustelle am Nachmittag (5,5 h)"
           },
           {
-            "datum": "2026-10-03",
+            "datum": "2026-12-05",
             "funktion": "275 MO LF",
             "von": "06:00",
             "bis": "18:00",
             "baustelle": "B03",
-            "fall": "FEIERTAG → FZ"
+            "fall": "Samstag (kein SZ)"
           },
           {
-            "datum": "2026-10-04",
+            "datum": "2026-12-06",
             "funktion": "325 BÜP",
             "von": "06:00",
             "bis": "18:00",
@@ -3747,7 +3762,7 @@
             "fall": "SONNTAG → SZ"
           },
           {
-            "datum": "2026-10-06",
+            "datum": "2026-12-08",
             "funktion": "400 ATWS BED",
             "von": "06:00",
             "bis": "18:00",
@@ -3757,43 +3772,43 @@
         "abwesenheit": [
           {
             "typ": "krank",
-            "von": "2026-09-30",
-            "bis": "2026-09-30",
+            "von": "2026-12-02",
+            "bis": "2026-12-02",
             "grund": "Krankmeldung mit AU"
           },
           {
             "typ": "up",
-            "von": "2026-10-02",
-            "bis": "2026-10-02",
+            "von": "2026-12-04",
+            "bis": "2026-12-04",
             "grund": "Sicherheitsunterweisung (UP)"
           },
           {
             "typ": "urlaub",
-            "von": "2026-10-05",
-            "bis": "2026-10-05",
+            "von": "2026-12-07",
+            "bis": "2026-12-07",
             "grund": "Urlaubsantrag"
           }
         ],
         "buero": [
           {
-            "datum": "2026-09-25",
+            "datum": "2026-11-27",
             "von": "08:00",
             "bis": "12:00"
           },
           {
-            "datum": "2026-10-01",
+            "datum": "2026-12-03",
             "von": "08:00",
             "bis": "12:00"
           }
         ],
         "ausgleich": [
           {
-            "datum": "2026-10-07",
+            "datum": "2026-12-09",
             "funktion": "150 SA",
             "von": "08:00",
             "baustelle": "B03",
             "zelle": "H",
-            "minuten": 460
+            "minuten": 430
           }
         ]
       },
@@ -3801,16 +3816,16 @@
         "serie": null,
         "sonder": [
           {
-            "datum": "2026-09-24",
+            "datum": "2026-11-26",
             "funktion": "425 WS HFE",
             "von": "06:00",
             "bis": "18:00",
             "baustelle": "B02",
             "justierbar": true,
-            "delta": 16
+            "delta": 8
           },
           {
-            "datum": "2026-09-25",
+            "datum": "2026-11-27",
             "funktion": "225 ARB W",
             "von": "13:00",
             "bis": "19:00",
@@ -3818,7 +3833,7 @@
             "fall": "Büro am Vormittag, Baustelle am Nachmittag (5,5 h)"
           },
           {
-            "datum": "2026-09-26",
+            "datum": "2026-11-28",
             "funktion": "250 BAE",
             "von": "06:00",
             "bis": "18:00",
@@ -3826,7 +3841,7 @@
             "fall": "Samstag (kein SZ)"
           },
           {
-            "datum": "2026-09-27",
+            "datum": "2026-11-29",
             "funktion": "375 HIB",
             "von": "06:00",
             "bis": "18:00",
@@ -3834,16 +3849,16 @@
             "fall": "SONNTAG → SZ"
           },
           {
-            "datum": "2026-09-28",
+            "datum": "2026-11-30",
             "funktion": "425 WS HFE",
             "von": "06:00",
             "bis": "18:00",
             "baustelle": "B04",
             "justierbar": true,
-            "delta": -6
+            "delta": -12
           },
           {
-            "datum": "2026-09-29",
+            "datum": "2026-12-01",
             "funktion": "175 SA W",
             "von": "22:00",
             "bis": "06:00",
@@ -3852,7 +3867,7 @@
             "nacht": true
           },
           {
-            "datum": "2026-10-02",
+            "datum": "2026-12-04",
             "funktion": "175 SA W",
             "von": "13:00",
             "bis": "19:00",
@@ -3860,15 +3875,15 @@
             "fall": "Büro am Vormittag, Baustelle am Nachmittag (5,5 h)"
           },
           {
-            "datum": "2026-10-03",
+            "datum": "2026-12-05",
             "funktion": "225 ARB W",
             "von": "06:00",
             "bis": "18:00",
             "baustelle": "B02",
-            "fall": "FEIERTAG → FZ"
+            "fall": "Samstag (kein SZ)"
           },
           {
-            "datum": "2026-10-04",
+            "datum": "2026-12-06",
             "funktion": "250 BAE",
             "von": "06:00",
             "bis": "18:00",
@@ -3879,51 +3894,51 @@
         "abwesenheit": [
           {
             "typ": "krank",
-            "von": "2026-09-30",
-            "bis": "2026-09-30",
+            "von": "2026-12-02",
+            "bis": "2026-12-02",
             "grund": "Krankmeldung mit AU"
           },
           {
             "typ": "up",
-            "von": "2026-10-01",
-            "bis": "2026-10-01",
+            "von": "2026-12-03",
+            "bis": "2026-12-03",
             "grund": "Sicherheitsunterweisung (UP)"
           },
           {
             "typ": "urlaub",
-            "von": "2026-10-05",
-            "bis": "2026-10-05",
+            "von": "2026-12-07",
+            "bis": "2026-12-07",
             "grund": "Urlaubsantrag"
           }
         ],
         "buero": [
           {
-            "datum": "2026-09-25",
+            "datum": "2026-11-27",
             "von": "08:00",
             "bis": "12:00"
           },
           {
-            "datum": "2026-10-02",
+            "datum": "2026-12-04",
             "von": "08:00",
             "bis": "12:00"
           }
         ],
         "ausgleich": [
           {
-            "datum": "2026-10-06",
+            "datum": "2026-12-08",
             "funktion": "175 SA W",
             "von": "08:00",
             "baustelle": "B04",
             "zelle": "S",
-            "minuten": 513
+            "minuten": 360
           },
           {
-            "datum": "2026-10-07",
+            "datum": "2026-12-09",
             "funktion": "175 SA W",
             "von": "08:00",
             "baustelle": "B02",
             "zelle": "H",
-            "minuten": 422
+            "minuten": 370
           }
         ]
       },
@@ -3931,7 +3946,7 @@
         "serie": null,
         "sonder": [
           {
-            "datum": "2026-09-24",
+            "datum": "2026-11-26",
             "funktion": "100 SI",
             "von": "13:00",
             "bis": "19:00",
@@ -3939,7 +3954,7 @@
             "fall": "Büro am Vormittag, Baustelle am Nachmittag (5,5 h)"
           },
           {
-            "datum": "2026-09-27",
+            "datum": "2026-11-29",
             "funktion": "150 SA",
             "von": "06:00",
             "bis": "18:00",
@@ -3947,16 +3962,16 @@
             "fall": "SONNTAG → SZ"
           },
           {
-            "datum": "2026-09-28",
+            "datum": "2026-11-30",
             "funktion": "150 SA",
             "von": "06:00",
             "bis": "18:00",
             "baustelle": "B02",
             "justierbar": true,
-            "delta": -4
+            "delta": 20
           },
           {
-            "datum": "2026-09-29",
+            "datum": "2026-12-01",
             "funktion": "300 SAS",
             "von": "06:00",
             "bis": "12:00",
@@ -3964,7 +3979,7 @@
             "fall": "double journée — matin"
           },
           {
-            "datum": "2026-09-29",
+            "datum": "2026-12-01",
             "funktion": "325 BÜP",
             "von": "13:00",
             "bis": "19:00",
@@ -3972,16 +3987,16 @@
             "fall": "double journée — après-midi, l'autre chantier"
           },
           {
-            "datum": "2026-09-30",
+            "datum": "2026-12-02",
             "funktion": "150 SA",
             "von": "06:00",
             "bis": "18:00",
             "baustelle": "B03",
             "justierbar": true,
-            "delta": 16
+            "delta": 20
           },
           {
-            "datum": "2026-10-01",
+            "datum": "2026-12-03",
             "funktion": "150 SA",
             "von": "13:00",
             "bis": "19:00",
@@ -3989,15 +4004,15 @@
             "fall": "Büro am Vormittag, Baustelle am Nachmittag (5,5 h)"
           },
           {
-            "datum": "2026-10-03",
+            "datum": "2026-12-05",
             "funktion": "200 ARB",
             "von": "06:00",
             "bis": "18:00",
             "baustelle": "B03",
-            "fall": "FEIERTAG → FZ"
+            "fall": "Samstag (kein SZ)"
           },
           {
-            "datum": "2026-10-04",
+            "datum": "2026-12-06",
             "funktion": "300 SAS",
             "von": "06:00",
             "bis": "18:00",
@@ -4008,51 +4023,51 @@
         "abwesenheit": [
           {
             "typ": "krank",
-            "von": "2026-09-25",
-            "bis": "2026-09-25",
+            "von": "2026-11-27",
+            "bis": "2026-11-27",
             "grund": "Krankmeldung mit AU"
           },
           {
             "typ": "up",
-            "von": "2026-10-02",
-            "bis": "2026-10-02",
+            "von": "2026-12-04",
+            "bis": "2026-12-04",
             "grund": "Sicherheitsunterweisung (UP)"
           },
           {
             "typ": "urlaub",
-            "von": "2026-10-05",
-            "bis": "2026-10-05",
+            "von": "2026-12-07",
+            "bis": "2026-12-07",
             "grund": "Urlaubsantrag"
           }
         ],
         "buero": [
           {
-            "datum": "2026-09-24",
+            "datum": "2026-11-26",
             "von": "08:00",
             "bis": "12:00"
           },
           {
-            "datum": "2026-10-01",
+            "datum": "2026-12-03",
             "von": "08:00",
             "bis": "12:00"
           }
         ],
         "ausgleich": [
           {
-            "datum": "2026-10-06",
+            "datum": "2026-12-08",
             "funktion": "100 SI",
             "von": "08:00",
             "baustelle": "B03",
             "zelle": "S",
-            "minuten": 281
+            "minuten": 500
           },
           {
-            "datum": "2026-10-07",
+            "datum": "2026-12-09",
             "funktion": "100 SI",
             "von": "08:00",
             "baustelle": "B02",
             "zelle": "H",
-            "minuten": 611
+            "minuten": 67
           }
         ]
       },
@@ -4060,14 +4075,14 @@
         "serie": null,
         "sonder": [
           {
-            "datum": "2026-09-24",
+            "datum": "2026-11-26",
             "funktion": "175 SA W",
             "von": "06:00",
             "bis": "18:00",
             "baustelle": "B03"
           },
           {
-            "datum": "2026-09-25",
+            "datum": "2026-11-27",
             "funktion": "250 BAE",
             "von": "13:00",
             "bis": "19:00",
@@ -4075,17 +4090,17 @@
             "fall": "Büro am Vormittag, Baustelle am Nachmittag (5,5 h)"
           },
           {
-            "datum": "2026-09-26",
+            "datum": "2026-11-28",
             "funktion": "275 MO LF",
             "von": "06:00",
             "bis": "18:00",
             "baustelle": "B03",
             "fall": "Samstag (kein SZ)",
             "justierbar": true,
-            "delta": 10
+            "delta": -3
           },
           {
-            "datum": "2026-09-27",
+            "datum": "2026-11-29",
             "funktion": "350 HBÜP",
             "von": "06:00",
             "bis": "18:00",
@@ -4093,103 +4108,94 @@
             "fall": "SONNTAG → SZ"
           },
           {
-            "datum": "2026-09-28",
+            "datum": "2026-11-30",
             "funktion": "400 ATWS BED",
             "von": "06:00",
-            "bis": "12:00",
-            "baustelle": "B03",
-            "fall": "double journée — matin"
+            "bis": "18:00",
+            "baustelle": "B03"
           },
           {
-            "datum": "2026-09-28",
+            "datum": "2026-12-03",
             "funktion": "175 SA W",
-            "von": "13:00",
-            "bis": "19:00",
-            "baustelle": "B07",
-            "fall": "double journée — après-midi, l'autre chantier"
-          },
-          {
-            "datum": "2026-10-01",
-            "funktion": "250 BAE",
             "von": "13:00",
             "bis": "19:00",
             "baustelle": "B03",
             "fall": "Büro am Vormittag, Baustelle am Nachmittag (5,5 h)"
           },
           {
-            "datum": "2026-10-03",
-            "funktion": "275 MO LF",
+            "datum": "2026-12-05",
+            "funktion": "250 BAE",
             "von": "06:00",
             "bis": "18:00",
             "baustelle": "B03",
-            "fall": "FEIERTAG → FZ"
+            "fall": "Samstag (kein SZ)"
           },
           {
-            "datum": "2026-10-04",
-            "funktion": "350 HBÜP",
+            "datum": "2026-12-06",
+            "funktion": "275 MO LF",
             "von": "06:00",
             "bis": "18:00",
             "baustelle": "B03",
             "fall": "SONNTAG → SZ"
           },
           {
-            "datum": "2026-10-06",
-            "funktion": "400 ATWS BED",
+            "datum": "2026-12-08",
+            "funktion": "350 HBÜP",
             "von": "06:00",
             "bis": "18:00",
             "baustelle": "B07",
             "justierbar": true,
-            "delta": -20
+            "delta": -1
           }
         ],
         "abwesenheit": [
           {
             "typ": "krank",
-            "von": "2026-09-29",
-            "bis": "2026-09-29",
+            "von": "2026-12-01",
+            "bis": "2026-12-01",
             "grund": "Krankmeldung mit AU"
           },
           {
             "typ": "up",
-            "von": "2026-09-30",
-            "bis": "2026-09-30",
+            "von": "2026-12-02",
+            "bis": "2026-12-02",
             "grund": "Sicherheitsunterweisung (UP)"
           },
           {
             "typ": "urlaub",
-            "von": "2026-10-05",
-            "bis": "2026-10-05",
+            "von": "2026-12-07",
+            "bis": "2026-12-07",
             "grund": "Urlaubsantrag"
           }
         ],
         "buero": [
           {
-            "datum": "2026-09-25",
+            "datum": "2026-11-27",
             "von": "08:00",
             "bis": "12:00"
           },
           {
-            "datum": "2026-10-01",
+            "datum": "2026-12-03",
             "von": "08:00",
             "bis": "12:00"
           }
         ],
         "ausgleich": [
           {
-            "datum": "2026-10-02",
+            "datum": "2026-12-04",
             "funktion": "175 SA W",
             "von": "08:00",
             "baustelle": "B07",
             "zelle": "S",
-            "minuten": 238
+            "minuten": 450
           },
           {
-            "datum": "2026-10-07",
+            "datum": "2026-12-09",
             "funktion": "175 SA W",
             "von": "08:00",
             "baustelle": "B03",
             "zelle": "H",
-            "minuten": 338
+            "minuten": 370
           }
         ]
       },
@@ -4197,14 +4203,14 @@
         "serie": null,
         "sonder": [
           {
-            "datum": "2026-09-24",
+            "datum": "2026-11-26",
             "funktion": "100 SI",
             "von": "06:00",
             "bis": "18:00",
             "baustelle": "B04"
           },
           {
-            "datum": "2026-09-25",
+            "datum": "2026-11-27",
             "funktion": "200 ARB",
             "von": "13:00",
             "bis": "19:00",
@@ -4212,7 +4218,7 @@
             "fall": "Büro am Vormittag, Baustelle am Nachmittag (5,5 h)"
           },
           {
-            "datum": "2026-09-26",
+            "datum": "2026-11-28",
             "funktion": "225 ARB W",
             "von": "06:00",
             "bis": "18:00",
@@ -4220,7 +4226,7 @@
             "fall": "Samstag (kein SZ)"
           },
           {
-            "datum": "2026-09-27",
+            "datum": "2026-11-29",
             "funktion": "300 SAS",
             "von": "06:00",
             "bis": "18:00",
@@ -4228,16 +4234,16 @@
             "fall": "SONNTAG → SZ"
           },
           {
-            "datum": "2026-09-28",
+            "datum": "2026-11-30",
             "funktion": "375 HIB",
             "von": "06:00",
             "bis": "18:00",
             "baustelle": "B04",
             "justierbar": true,
-            "delta": 2
+            "delta": -5
           },
           {
-            "datum": "2026-10-01",
+            "datum": "2026-12-03",
             "funktion": "100 SI",
             "von": "13:00",
             "bis": "19:00",
@@ -4245,22 +4251,22 @@
             "fall": "Büro am Vormittag, Baustelle am Nachmittag (5,5 h)"
           },
           {
-            "datum": "2026-10-02",
+            "datum": "2026-12-04",
             "funktion": "200 ARB",
             "von": "06:00",
             "bis": "18:00",
             "baustelle": "B04"
           },
           {
-            "datum": "2026-10-03",
+            "datum": "2026-12-05",
             "funktion": "225 ARB W",
             "von": "06:00",
             "bis": "18:00",
             "baustelle": "B04",
-            "fall": "FEIERTAG → FZ"
+            "fall": "Samstag (kein SZ)"
           },
           {
-            "datum": "2026-10-04",
+            "datum": "2026-12-06",
             "funktion": "300 SAS",
             "von": "06:00",
             "bis": "18:00",
@@ -4268,7 +4274,7 @@
             "fall": "SONNTAG → SZ"
           },
           {
-            "datum": "2026-10-06",
+            "datum": "2026-12-08",
             "funktion": "375 HIB",
             "von": "06:00",
             "bis": "18:00",
@@ -4278,43 +4284,43 @@
         "abwesenheit": [
           {
             "typ": "up",
-            "von": "2026-09-29",
-            "bis": "2026-09-29",
+            "von": "2026-12-01",
+            "bis": "2026-12-01",
             "grund": "Sicherheitsunterweisung (UP)"
           },
           {
             "typ": "krank",
-            "von": "2026-09-30",
-            "bis": "2026-09-30",
+            "von": "2026-12-02",
+            "bis": "2026-12-02",
             "grund": "Krankmeldung mit AU"
           },
           {
             "typ": "urlaub",
-            "von": "2026-10-05",
-            "bis": "2026-10-05",
+            "von": "2026-12-07",
+            "bis": "2026-12-07",
             "grund": "Urlaubsantrag"
           }
         ],
         "buero": [
           {
-            "datum": "2026-09-25",
+            "datum": "2026-11-27",
             "von": "08:00",
             "bis": "12:00"
           },
           {
-            "datum": "2026-10-01",
+            "datum": "2026-12-03",
             "von": "08:00",
             "bis": "12:00"
           }
         ],
         "ausgleich": [
           {
-            "datum": "2026-10-07",
+            "datum": "2026-12-09",
             "funktion": "100 SI",
             "von": "08:00",
             "baustelle": "B04",
             "zelle": "H",
-            "minuten": 581
+            "minuten": 450
           }
         ]
       },
@@ -4322,14 +4328,14 @@
         "serie": null,
         "sonder": [
           {
-            "datum": "2026-09-24",
+            "datum": "2026-11-26",
             "funktion": "150 SA",
             "von": "06:00",
             "bis": "18:00",
             "baustelle": "B04"
           },
           {
-            "datum": "2026-09-25",
+            "datum": "2026-11-27",
             "funktion": "175 SA W",
             "von": "13:00",
             "bis": "19:00",
@@ -4337,7 +4343,7 @@
             "fall": "Büro am Vormittag, Baustelle am Nachmittag (5,5 h)"
           },
           {
-            "datum": "2026-09-26",
+            "datum": "2026-11-28",
             "funktion": "250 BAE",
             "von": "06:00",
             "bis": "18:00",
@@ -4345,7 +4351,7 @@
             "fall": "Samstag (kein SZ)"
           },
           {
-            "datum": "2026-09-27",
+            "datum": "2026-11-29",
             "funktion": "325 BÜP",
             "von": "06:00",
             "bis": "18:00",
@@ -4353,23 +4359,23 @@
             "fall": "SONNTAG → SZ"
           },
           {
-            "datum": "2026-09-28",
+            "datum": "2026-11-30",
             "funktion": "425 WS HFE",
             "von": "06:00",
             "bis": "18:00",
             "baustelle": "B04",
             "justierbar": true,
-            "delta": 10
+            "delta": 0
           },
           {
-            "datum": "2026-09-29",
+            "datum": "2026-12-01",
             "funktion": "150 SA",
             "von": "06:00",
             "bis": "18:00",
             "baustelle": "B04"
           },
           {
-            "datum": "2026-10-01",
+            "datum": "2026-12-03",
             "funktion": "175 SA W",
             "von": "13:00",
             "bis": "19:00",
@@ -4377,15 +4383,15 @@
             "fall": "Büro am Vormittag, Baustelle am Nachmittag (5,5 h)"
           },
           {
-            "datum": "2026-10-03",
+            "datum": "2026-12-05",
             "funktion": "250 BAE",
             "von": "06:00",
             "bis": "18:00",
             "baustelle": "B04",
-            "fall": "FEIERTAG → FZ"
+            "fall": "Samstag (kein SZ)"
           },
           {
-            "datum": "2026-10-04",
+            "datum": "2026-12-06",
             "funktion": "325 BÜP",
             "von": "06:00",
             "bis": "18:00",
@@ -4393,7 +4399,7 @@
             "fall": "SONNTAG → SZ"
           },
           {
-            "datum": "2026-10-06",
+            "datum": "2026-12-08",
             "funktion": "425 WS HFE",
             "von": "06:00",
             "bis": "18:00",
@@ -4403,43 +4409,43 @@
         "abwesenheit": [
           {
             "typ": "up",
-            "von": "2026-09-30",
-            "bis": "2026-09-30",
+            "von": "2026-12-02",
+            "bis": "2026-12-02",
             "grund": "Sicherheitsunterweisung (UP)"
           },
           {
             "typ": "krank",
-            "von": "2026-10-02",
-            "bis": "2026-10-02",
+            "von": "2026-12-04",
+            "bis": "2026-12-04",
             "grund": "Krankmeldung mit AU"
           },
           {
             "typ": "urlaub",
-            "von": "2026-10-05",
-            "bis": "2026-10-05",
+            "von": "2026-12-07",
+            "bis": "2026-12-07",
             "grund": "Urlaubsantrag"
           }
         ],
         "buero": [
           {
-            "datum": "2026-09-25",
+            "datum": "2026-11-27",
             "von": "08:00",
             "bis": "12:00"
           },
           {
-            "datum": "2026-10-01",
+            "datum": "2026-12-03",
             "von": "08:00",
             "bis": "12:00"
           }
         ],
         "ausgleich": [
           {
-            "datum": "2026-10-07",
+            "datum": "2026-12-09",
             "funktion": "150 SA",
             "von": "08:00",
             "baustelle": "B04",
             "zelle": "H",
-            "minuten": 527
+            "minuten": 367
           }
         ]
       },
@@ -4447,14 +4453,14 @@
         "serie": null,
         "sonder": [
           {
-            "datum": "2026-09-24",
+            "datum": "2026-11-26",
             "funktion": "100 SI",
             "von": "06:00",
             "bis": "18:00",
             "baustelle": "B06"
           },
           {
-            "datum": "2026-09-25",
+            "datum": "2026-11-27",
             "funktion": "225 ARB W",
             "von": "13:00",
             "bis": "19:00",
@@ -4462,17 +4468,17 @@
             "fall": "Büro am Vormittag, Baustelle am Nachmittag (5,5 h)"
           },
           {
-            "datum": "2026-09-26",
+            "datum": "2026-11-28",
             "funktion": "275 MO LF",
             "von": "06:00",
             "bis": "18:00",
             "baustelle": "B06",
             "fall": "Samstag (kein SZ)",
             "justierbar": true,
-            "delta": -15
+            "delta": -22
           },
           {
-            "datum": "2026-09-27",
+            "datum": "2026-11-29",
             "funktion": "350 HBÜP",
             "von": "06:00",
             "bis": "18:00",
@@ -4480,7 +4486,7 @@
             "fall": "SONNTAG → SZ"
           },
           {
-            "datum": "2026-09-28",
+            "datum": "2026-11-30",
             "funktion": "400 ATWS BED",
             "von": "06:00",
             "bis": "19:00",
@@ -4488,8 +4494,8 @@
             "fall": "12 h netto — Tagesstunden (Klärung M14)"
           },
           {
-            "datum": "2026-10-01",
-            "funktion": "100 SI",
+            "datum": "2026-12-03",
+            "funktion": "275 MO LF",
             "von": "22:00",
             "bis": "06:00",
             "baustelle": "B06",
@@ -4497,15 +4503,15 @@
             "nacht": true
           },
           {
-            "datum": "2026-10-03",
+            "datum": "2026-12-05",
             "funktion": "100 SI",
             "von": "06:00",
             "bis": "18:00",
             "baustelle": "B06",
-            "fall": "FEIERTAG → FZ"
+            "fall": "Samstag (kein SZ)"
           },
           {
-            "datum": "2026-10-04",
+            "datum": "2026-12-06",
             "funktion": "225 ARB W",
             "von": "06:00",
             "bis": "18:00",
@@ -4513,7 +4519,7 @@
             "fall": "SONNTAG → SZ"
           },
           {
-            "datum": "2026-10-06",
+            "datum": "2026-12-08",
             "funktion": "275 MO LF",
             "von": "13:00",
             "bis": "19:00",
@@ -4524,43 +4530,43 @@
         "abwesenheit": [
           {
             "typ": "krank",
-            "von": "2026-09-29",
-            "bis": "2026-09-29",
+            "von": "2026-12-01",
+            "bis": "2026-12-01",
             "grund": "Krankmeldung mit AU"
           },
           {
             "typ": "up",
-            "von": "2026-09-30",
-            "bis": "2026-09-30",
+            "von": "2026-12-02",
+            "bis": "2026-12-02",
             "grund": "Sicherheitsunterweisung (UP)"
           },
           {
             "typ": "urlaub",
-            "von": "2026-10-05",
-            "bis": "2026-10-05",
+            "von": "2026-12-07",
+            "bis": "2026-12-07",
             "grund": "Urlaubsantrag"
           }
         ],
         "buero": [
           {
-            "datum": "2026-09-25",
+            "datum": "2026-11-27",
             "von": "08:00",
             "bis": "12:00"
           },
           {
-            "datum": "2026-10-06",
+            "datum": "2026-12-08",
             "von": "08:00",
             "bis": "12:00"
           }
         ],
         "ausgleich": [
           {
-            "datum": "2026-10-07",
+            "datum": "2026-12-09",
             "funktion": "100 SI",
             "von": "08:00",
             "baustelle": "B06",
             "zelle": "H",
-            "minuten": 382
+            "minuten": 333
           }
         ]
       },
@@ -4568,16 +4574,16 @@
         "serie": null,
         "sonder": [
           {
-            "datum": "2026-09-24",
+            "datum": "2026-11-26",
             "funktion": "200 ARB",
             "von": "06:00",
             "bis": "18:00",
             "baustelle": "B06",
             "justierbar": true,
-            "delta": -12
+            "delta": -2
           },
           {
-            "datum": "2026-09-25",
+            "datum": "2026-11-27",
             "funktion": "200 ARB",
             "von": "13:00",
             "bis": "19:00",
@@ -4585,7 +4591,7 @@
             "fall": "Büro am Vormittag, Baustelle am Nachmittag (5,5 h)"
           },
           {
-            "datum": "2026-09-26",
+            "datum": "2026-11-28",
             "funktion": "250 BAE",
             "von": "06:00",
             "bis": "18:00",
@@ -4593,7 +4599,7 @@
             "fall": "Samstag (kein SZ)"
           },
           {
-            "datum": "2026-09-27",
+            "datum": "2026-11-29",
             "funktion": "375 HIB",
             "von": "06:00",
             "bis": "18:00",
@@ -4601,7 +4607,7 @@
             "fall": "SONNTAG → SZ"
           },
           {
-            "datum": "2026-10-01",
+            "datum": "2026-12-03",
             "funktion": "425 WS HFE",
             "von": "13:00",
             "bis": "19:00",
@@ -4609,15 +4615,15 @@
             "fall": "Büro am Vormittag, Baustelle am Nachmittag (5,5 h)"
           },
           {
-            "datum": "2026-10-03",
+            "datum": "2026-12-05",
             "funktion": "150 SA",
             "von": "06:00",
             "bis": "18:00",
             "baustelle": "B06",
-            "fall": "FEIERTAG → FZ"
+            "fall": "Samstag (kein SZ)"
           },
           {
-            "datum": "2026-10-04",
+            "datum": "2026-12-06",
             "funktion": "200 ARB",
             "von": "06:00",
             "bis": "18:00",
@@ -4628,43 +4634,43 @@
         "abwesenheit": [
           {
             "typ": "urlaub",
-            "von": "2026-09-28",
-            "bis": "2026-09-28",
+            "von": "2026-11-30",
+            "bis": "2026-11-30",
             "grund": "Urlaubsantrag"
           },
           {
             "typ": "krank",
-            "von": "2026-09-29",
-            "bis": "2026-09-29",
+            "von": "2026-12-01",
+            "bis": "2026-12-01",
             "grund": "Krankmeldung mit AU"
           },
           {
             "typ": "up",
-            "von": "2026-09-30",
-            "bis": "2026-09-30",
+            "von": "2026-12-02",
+            "bis": "2026-12-02",
             "grund": "Sicherheitsunterweisung (UP)"
           }
         ],
         "buero": [
           {
-            "datum": "2026-09-25",
+            "datum": "2026-11-27",
             "von": "08:00",
             "bis": "12:00"
           },
           {
-            "datum": "2026-10-01",
+            "datum": "2026-12-03",
             "von": "08:00",
             "bis": "12:00"
           }
         ],
         "ausgleich": [
           {
-            "datum": "2026-10-02",
+            "datum": "2026-12-04",
             "funktion": "150 SA",
             "von": "08:00",
             "baustelle": "B06",
             "zelle": "H",
-            "minuten": 431
+            "minuten": 428
           }
         ]
       }
@@ -4676,253 +4682,253 @@
     "bericht": [
       {
         "ma": "M01",
-        "G": 49.2,
+        "G": 58.8,
         "nacht": null,
         "hors": false,
         "zellen": [
           {
             "bs": "B05",
             "ziel": 4000,
-            "fest": 3742.2,
-            "luecke": 257.8
+            "fest": 3630,
+            "luecke": 370
           },
           {
             "bs": "B01",
             "ziel": 2500,
-            "fest": 1960.2,
-            "luecke": 539.8
+            "fest": 2329.8,
+            "luecke": 170.2
           }
         ]
       },
       {
         "ma": "M02",
-        "G": 46.8,
+        "G": 52.8,
         "nacht": null,
         "hors": false,
         "zellen": [
           {
             "bs": "B05",
             "ziel": 6200,
-            "fest": 5863.8,
-            "luecke": 336.2
+            "fest": 5851.8,
+            "luecke": 348.2
           }
         ]
       },
       {
         "ma": "M03",
-        "G": 45.6,
-        "nacht": 200,
+        "G": 51.6,
+        "nacht": 150,
         "hors": false,
         "zellen": [
           {
             "bs": "B01",
             "ziel": 6100,
-            "fest": 5707.5,
-            "luecke": 392.5
+            "fest": 5742,
+            "luecke": 358
           }
         ]
       },
       {
         "ma": "M04",
-        "G": 51.6,
+        "G": 60,
         "nacht": null,
         "hors": false,
         "zellen": [
           {
             "bs": "B01",
             "ziel": 3000,
-            "fest": 2644.4,
-            "luecke": 355.6
+            "fest": 2712.6,
+            "luecke": 287.4
           },
           {
             "bs": "B07",
             "ziel": 3400,
-            "fest": 3087.7,
-            "luecke": 312.3
+            "fest": 3036,
+            "luecke": 364
           }
         ]
       },
       {
         "ma": "M05",
-        "G": 46.8,
+        "G": 50.4,
         "nacht": null,
         "hors": false,
         "zellen": [
           {
             "bs": "B01",
             "ziel": 3200,
-            "fest": 2821.5,
-            "luecke": 378.5
+            "fest": 2857.8,
+            "luecke": 342.2
           },
           {
             "bs": "B07",
             "ziel": 2800,
-            "fest": 2666.4,
-            "luecke": 133.6
+            "fest": 2310,
+            "luecke": 490
           }
         ]
       },
       {
         "ma": "M06",
-        "G": 44.4,
+        "G": 49.2,
         "nacht": null,
         "hors": false,
         "zellen": [
           {
             "bs": "B02",
             "ziel": 5900,
-            "fest": 5616.6,
-            "luecke": 283.4
+            "fest": 5517.6,
+            "luecke": 382.4
           }
         ]
       },
       {
         "ma": "M07",
-        "G": 51.6,
+        "G": 61.2,
         "nacht": null,
         "hors": false,
         "zellen": [
           {
             "bs": "B06",
             "ziel": 5200,
-            "fest": 4860.9,
-            "luecke": 339.1
+            "fest": 4857.6,
+            "luecke": 342.4
           },
           {
             "bs": "B07",
             "ziel": 1600,
-            "fest": 1148.4,
-            "luecke": 451.6
+            "fest": 1359.6,
+            "luecke": 240.4
           }
         ]
       },
       {
         "ma": "M08",
-        "G": 45.6,
+        "G": 51.6,
         "nacht": null,
         "hors": false,
         "zellen": [
           {
             "bs": "B03",
             "ziel": 6100,
-            "fest": 5751.6,
-            "luecke": 348.4
+            "fest": 5739.6,
+            "luecke": 360.4
           }
         ]
       },
       {
         "ma": "M09",
-        "G": 44.4,
+        "G": 51.6,
         "nacht": 175,
         "hors": false,
         "zellen": [
           {
             "bs": "B02",
             "ziel": 4900,
-            "fest": 4566.8,
-            "luecke": 333.2
+            "fest": 4567.2,
+            "luecke": 332.8
           },
           {
             "bs": "B04",
             "ziel": 900,
-            "fest": 514.8,
-            "luecke": 385.2
+            "fest": 594,
+            "luecke": 306
           }
         ]
       },
       {
         "ma": "M10",
-        "G": 50.4,
+        "G": 60,
         "nacht": null,
         "hors": false,
         "zellen": [
           {
             "bs": "B02",
             "ziel": 2800,
-            "fest": 2290.2,
-            "luecke": 509.8
+            "fest": 2712.6,
+            "luecke": 87.4
           },
           {
             "bs": "B03",
             "ziel": 3200,
-            "fest": 2950.2,
-            "luecke": 249.8
+            "fest": 2679.6,
+            "luecke": 520.4
           }
         ]
       },
       {
         "ma": "M11",
-        "G": 52.8,
+        "G": 57.6,
         "nacht": null,
         "hors": false,
         "zellen": [
           {
             "bs": "B03",
             "ziel": 5600,
-            "fest": 5286.6,
-            "luecke": 313.4
+            "fest": 5240.4,
+            "luecke": 359.6
           },
           {
             "bs": "B07",
             "ziel": 1100,
-            "fest": 904.2,
-            "luecke": 195.8
+            "fest": 660,
+            "luecke": 440
           }
         ]
       },
       {
         "ma": "M12",
-        "G": 43.2,
+        "G": 49.2,
         "nacht": null,
         "hors": false,
         "zellen": [
           {
             "bs": "B04",
             "ziel": 5900,
-            "fest": 5480.2,
-            "luecke": 419.8
+            "fest": 5535.2,
+            "luecke": 364.8
           }
         ]
       },
       {
         "ma": "M13",
-        "G": 40.8,
+        "G": 46.8,
         "nacht": null,
         "hors": false,
         "zellen": [
           {
             "bs": "B04",
             "ziel": 5600,
-            "fest": 5223.9,
-            "luecke": 376.1
+            "fest": 5306.4,
+            "luecke": 293.6
           }
         ]
       },
       {
         "ma": "M14",
-        "G": 60,
-        "nacht": 100,
+        "G": 68.4,
+        "nacht": 275,
         "hors": false,
         "zellen": [
           {
             "bs": "B06",
             "ziel": 7200,
-            "fest": 6833.3,
-            "luecke": 366.7
+            "fest": 6845.9,
+            "luecke": 354.1
           }
         ]
       },
       {
         "ma": "M15",
-        "G": 43.2,
+        "G": 50.4,
         "nacht": null,
         "hors": false,
         "zellen": [
           {
             "bs": "B06",
             "ziel": 4300,
-            "fest": 3989.7,
-            "luecke": 310.3
+            "fest": 3933.6,
+            "luecke": 366.4
           }
         ]
       }

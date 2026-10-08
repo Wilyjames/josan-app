@@ -20534,4 +20534,23 @@ div.amp-warn{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}
 }
 /* ---- fin WORTLAUT 507 ---- */
 
+/* ============================================================
+   WORTLAUT 511, 08.10.2026 : AU BUREAU, DANS LA LNW-VORBEREITUNG, ON NE
+   PEUT PAS SELECTIONNER LE CHANTIER.
+   « ici beuague je ne peux pas selectionner le chantier pour le
+   LN-vorbereitung » (Wilfrid, CEO, 15 h 12). Mesure a 1280 x 900 avec les
+   semaines de production : la section .sec porte overflow:hidden (l. 413 et
+   1148) et coupait la feuille de la liste de la maison a son bord bas ;
+   quatre lignes visibles, sept dessinees nulle part, et le clic a leur
+   place fermait la liste. La feuille se pose desormais dans le corps du
+   document (createPortal, JosanWahl.jsx) : ici sa position fixe, mesuree
+   par le composant (top ou bottom, left, width, max-height en ligne), et
+   un plan au-dessus des voiles de la maison (.kmo-voile 10000, .dle-voile
+   10050), puisqu une liste ouverte DANS un voile doit encore passer devant
+   lui. Aucune couleur, aucun !important.
+   ============================================================ */
+.jw-blatt{z-index:10100}
+.jw-blatt.jw-schwebt{position:fixed;top:auto;bottom:auto;right:auto}
+/* ---- fin WORTLAUT 511 ---- */
+
 `;

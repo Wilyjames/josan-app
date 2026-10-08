@@ -352,7 +352,7 @@ export default function MaDokument({
       // la porte, qui le rejugera au retour du réseau), puis le geste part
       // dans la file de l'appareil. Rien n'est appliqué à la fiche locale.
       if (inDieFile()) {
-        const z = zonenVon(gabarit).find((x) => x.id === clean(zone)) || null;
+        const z = zonenVon(gabarit, dokument).find((x) => x.id === clean(zone)) || null;
         const nein = darfZoneUnterschreiben(z, person, dokument, einsaetze || [], { kundenName });
         if (nein) return { refus: nein };
         const r = gesteErfassen({

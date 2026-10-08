@@ -9085,3 +9085,70 @@ Sécurisée sans être pénible : sécurité forte, mais sans multiplier inutile
    motif ; les champs manquants (A-Nr., interne Nr. / Objektnr.) ne bloquent
    pas la signature et peuvent être complétés sur place par la Sakra ; preuve
    au navigateur avec cet état ; chaîne 12 immédiate.]
+
+« ici beuague je ne peux pas selectionner le chantier pour le LN-vorbereitung » (08.10.2026, Wilfrid, CEO, à 15 h 12, dans la fenêtre de coordination, avec une capture du bureau en production, paquet index-DbRPTrJb.js : l'écran « LNW · Leistungsnachweis vorbereiten », la liste « Baustelle wählen » ouverte sur trois chantiers (Bf Bad Friedrichshall · Infrago · 12.10.26, Göppingen-Süßen · Infrago · 12.10.26, Main KORIDOR · Arge Stölting · 12.10.26), une ligne survolée, et la sélection qui ne se fait pas)
+
+[→ (511) AU BUREAU, DANS LA LNW-VORBEREITUNG, ON NE PEUT PAS SÉLECTIONNER LE
+   CHANTIER DANS LA LISTE « BAUSTELLE WÄHLEN ». Reçu le 08.10.2026. Lecture de
+   la coordination : cette liste est une liste maison JosanWahl (459, les
+   select natifs remplacés) ; le clic sur une ligne ne pose pas la valeur, ou
+   la liste se referme avant, ou le menu est coupé par un conteneur qui
+   l'empêche de recevoir le clic. Exécution : agent Fable 5.1, urgent :
+   reproduire au bureau (1 280 x 900, souris) sur l'écran LN-Management,
+   Vorbereitung, mesurer pourquoi la sélection échoue (événement reçu, valeur
+   posée, fermeture, overflow ou z-index du conteneur, clavier), corriger dans
+   JosanWahl si la cause est la liste maison (alors toutes les listes de l'app
+   sont touchées : prouver sur trois autres écrans) ou dans l'écran si la
+   cause est locale ; banc ; chaîne 12 avec 510.]
+
+« Tu as corriger la signature? » (08.10.2026, Wilfrid, CEO, à 15 h 46, dans la fenêtre de coordination)
+
+[Clause 510, exécution, posée sur le socle le 08.10.2026 à 15 h 52 (avance rapide de origin/w510-unterschrift-sichtbar, b1e6352ff, agent Fable 5.1, 23 fichiers) ; chaîne 12 lancée aussitôt. CAUSE MESURÉE : hypothèse ⑤, le gabarit FWD/FSG n'avait aucune zone de signature pour la personne de la ligne : zonenVon rendait papier-1, papier-2, auftraggeber (kunde) et vorgesetzter (profil), donc aucun bouton pour le Mitarbeiter qui figure sur le Leistungsnachweis ; ni les Pflichtangaben (A-Nr. et interne Nr. ne sont pas pflicht), ni un droit, ni nurLesen. LIVRÉ : la ligne du Mitarbeiter est une zone de signature de l'app (le trait se pose dans sa case sur l'original de Wilfrid) ; le bouton « In der App unterschreiben » est toujours rendu sous « In voller Größe lesen », et un clic refusé dit son motif ; preuve à 390 x 844 avec le profil Sakra de la démo : pad dessiné, signature enregistrée et datée (docs/AUTOPILOT/LN-510/nachher, captures 21 à 24) ; banc wortlaut-510-unterschrift-sichtbar ; phrases i18n en cinq langues ; 962 bancs verts, eslint zéro. NON LIVRÉ, à faire dans un lot suivant : compléter sur place les champs manquants (A-Nr., interne Nr. / Objektnr.) depuis l'écran du document (point ② de la clause).]
+
+[Clause 511, exécution, posée sur le socle le 08.10.2026 à 16 h 20 (fusion de origin/w511-baustelle-wahl, abb3d33fb, agent Fable 5.1, deux commits : d16627b92 le correctif, abb3d33fb la preuve sur trois écrans). CAUSE MESURÉE : hypothèse ③. Au bureau (1 280 x 900, souris, les semaines KW 41 et 42 de la production injectées dans le harnais, profil LN-Management, onglet LNW-Vorbereitung), la section .sec porte overflow:hidden (styles.js l.413 et 1148) ; la feuille de la liste maison JosanWahl (459) était absolue dans la section, de y 620 à 1 040 pour une section qui finit à 804 : les quatre premières lignes (« Baustelle wählen », Bf Bad Friedrichshall, Göppingen-Süßen, Main KORIDOR, exactement la capture de Wilfrid) répondaient, la cinquième et les suivantes tombaient hors de la section, le clic touchait le fond de la page et l'écouteur « clic à côté » fermait la liste sans rien choisir ; le clavier choisissait. Câblage onChange juste, pas de fermeture au mousedown, disabled faux, relecture juste, lignes cliquables : écartés avec les valeurs. Le défaut est dans JosanWahl, toutes les listes dans une section sont touchées. CE QUI CHANGE : la feuille se pose par portail dans document.body, en position fixe à l'endroit du bouton mesuré à l'ouverture (loi blattLage : sous le bouton, bornée au bas de la fenêtre, au-dessus quand le bas ne laisse pas quatre lignes, plafond min(52vh, 420px), plancher 120), remesurée au défilement et au redimensionnement ; au téléphone le tiroir du bas reste, hors de .content ; aria-controls et ids uniques par useId ; bloc WORTLAUT 511 en fin de styles.js après 507 : .jw-blatt à z-index 10100 (au-dessus des voiles 10000 et 10050) et .jw-blatt.jw-schwebt en fixe ; aucune couleur. APRÈS : la cinquième ligne « ( FSG ) Ludwigshafen », invisible avant, se choisit à la souris ; clavier et doigt (390 x 844) prouvés ; trois autres écrans prouvés souris, clavier et doigt : la langue de la tête MA, la Kosten-Zuordnung (après le oui à « Kostenmodell ändern? »), le Planungsassistent. Captures et JSON de mesure dans docs/AUTOPILOT/LN-511. Banc wortlaut-511-josanwahl-auswahl (10) ; 29 fichiers, 790 tests verts, eslint zéro. À savoir : les ids des options passent de jw-o-N à <useId>-o-N ; une sonde qui cherche la feuille sous .jw ne la trouve plus, chercher par data-anker ou aria-controls. Chaîne 13.]
+
+« regarde les erreur c est a corriger....il ya bcp d erreur comme ca dans l application » (08.10.2026, Wilfrid, CEO, à 16 h 25, dans la fenêtre de coordination, avec une capture du bureau en production : dans le Wochenplan, la liste des semaines « KW 41 · 05.10-11.10.26 » ouverte, et ses lignes rendues dans une colonne de quelques pixels de large, les caractères empilés verticalement, illisibles, la coche sur la ligne choisie)
+
+« regarde » (08.10.2026, Wilfrid, CEO, à 16 h 35, dans la fenêtre de coordination, avec une seconde capture du bureau : la modale « Sollbesetzung » d une Baustelle (Niederbrechen), la liste « Funktion hinzufügen » ouverte, chaque ligne une grande carte avec une pastille « 175 » puis « SA W » sur une deuxième ligne, « 200 / ARB », « 225 / ARB », lignes de plus de 60 px, texte replié, feuille coupée par le bord et la barre de défilement de la modale ; même famille que 512, ajoutée à la revue)
+
+[→ (512) LES LISTES DE L'APP RENDENT LEURS LIGNES ÉCRASÉES EN UNE COLONNE
+   ILLISIBLE ; IL Y A BEAUCOUP D'ERREURS DE CE GENRE DANS L'APPLICATION, À
+   CORRIGER. Reçu le 08.10.2026. Lecture de la coordination : la liste maison
+   JosanWahl (459) ouvre sa feuille sans lui donner de largeur ; dans un
+   conteneur étroit ou en flex, la feuille prend la largeur minimale et le
+   texte se replie caractère par caractère (la leçon déjà écrite : une largeur
+   qui ne se demande pas ne se donne pas). Exécution : agent Fable 5.1 : ①
+   corriger JosanWahl à la source (la feuille mesure sa largeur sur son
+   contenu, au moins celle du bouton, au plus celle de la fenêtre moins les
+   marges, white-space nowrap sur les lignes avec ellipse au delà) ; ② passer
+   TOUTES les listes JosanWahl de l'app en revue, écran par écran, au bureau
+   et au téléphone, par une sonde qui ouvre chaque liste et mesure la largeur
+   de la feuille, la hauteur d'une ligne, le repli du texte, la coupe par un
+   ancêtre, la position dans la fenêtre, et rend une table liste par liste
+   avec le verdict ; ③ corriger toute autre erreur de rendu vue en passant
+   sur ces écrans (texte coupé, bouton écrasé, chevauchement), chacune nommée
+   avec sa capture avant et après ; bancs ; chaîne 13.]
+
+« la signature du  bauüberwacher doit etre le plus simple possible...corrige stp et integre tout.. » (08.10.2026, Wilfrid, CEO, à 16 h 40, dans la fenêtre de coordination)
+
+[→ (513) LA SIGNATURE DU BAUÜBERWACHER DOIT ÊTRE LA PLUS SIMPLE POSSIBLE ; À
+   CORRIGER ET À INTÉGRER AVEC TOUT LE RESTE. Reçu le 08.10.2026. Lu avec 448
+   (on signe dans l'app sur le Leistungsnachweis), 475 (le Bauüberwacher voit
+   le document en pleine taille au moment de signer) et 510 (la ligne du
+   Mitarbeiter signée dans l'app). Aujourd'hui le chemin du Bauüberwacher est
+   long : la Sakra ouvre le document, descend jusqu'à la zone « Nr. 12 ·
+   Unterschrift, Funktion, Bauüberwacher », touche « Faire signer le
+   surveillant de chantier », passe en mode client, le lecteur s'ouvre, puis
+   le pad, avec un nom à saisir. Attendu : depuis l'écran du Leistungsnachweis
+   de la Sakra, UN geste « Bauüberwacher unterschreiben lassen », visible dès le
+   haut de l'écran à côté de « In der App unterschreiben », qui ouvre
+   directement le document en pleine taille avec le pad de la zone du
+   Bauüberwacher déjà ouvert dessus (il voit la feuille, il signe au doigt),
+   le nom pré-rempli depuis l'Ansprechpartner de la Baustelle ou du Kunde et
+   modifiable d'un tap, un seul bouton « Fertig » ; la signature est
+   enregistrée et datée, le téléphone revient chez la Sakra avec « signé par
+   le Bauüberwacher » ; pas d'étape de mode client séparée visible, pas de
+   menu, pas de question intermédiaire ; au tableau de bord et en paysage
+   si le téléphone tourne. Même simplicité pour la Checkliste et la
+   Kontrolle. Exécution : agent Fable 5.1 ; part en chaîne 13 avec 511, 512
+   et le LAUF 3 phase 0.]

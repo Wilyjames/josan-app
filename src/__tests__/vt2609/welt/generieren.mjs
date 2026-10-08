@@ -40,21 +40,47 @@ const LOESUNG = existsSync(LOESUNG_PFAD) ? JSON.parse(readFileSync(LOESUNG_PFAD,
 const r2 = (x) => Math.round(x * 100) / 100;
 
 // ------------------------------------------------------------
-//  LA FENÊTRE — jeudi 24.09 → mercredi 07.10.2026 (CAHIER §Annexe C)
+//  LA FENÊTRE — jeudi 26.11 → mercredi 09.12.2026 (concept LAUF 3, §3)
+//
+//  08.10.2026 · LAUF 3. La fenêtre de septembre (jeudi 24.09 → mercredi
+//  07.10, CAHIER §Annexe C) est passée et son mois est clos sur le staging.
+//  La nouvelle garde la MÊME FORME de semaine — jeudi au mercredi, dix jours
+//  ouvrés, deux dimanches — parce qu'elle est décalée de NEUF SEMAINES
+//  exactement (63 jours) : chaque jeton du PLAN retombe sur le même jour de
+//  semaine. Deux choses ne se déduisent pas de ce décalage :
+//
+//    1. LE MOIS CHANGE AU SIXIÈME JOUR (01.12), et non au huitième. Un fait
+//       ancré au MOIS — Leasingrate, Kfz-Versicherung Q4, les huit Umlagen,
+//       le loyer — se pose donc au 01.12 (début du nouveau mois) ou au 30.11
+//       (fin de l'ancien : Kfz-Steuer et Verpflegung), jamais à la place que
+//       le décalage lui donnerait. Un fait ancré au JOUR DE TRAVAIL garde sa
+//       place relative dans son acte.
+//    2. IL N'Y A AUCUN FEIERTAG dans la fenêtre, ni en Hesse ni en
+//       Bade-Wurtemberg. Le code doit accepter son absence. La preuve de la
+//       majoration FZ à 125 % ne se perd pas pour autant : elle vit au banc
+//       ciblé, hors fenêtre et hors monde, dans
+//       src/lib/__tests__/wortlaut-479-fz-125-die-nacht-auf-dem-feiertag.test.js
+//       (WELT.md §7.2).
 // ------------------------------------------------------------
-const TAGE = ["2026-09-24", "2026-09-25", "2026-09-26", "2026-09-27", "2026-09-28", "2026-09-29", "2026-09-30",
-  "2026-10-01", "2026-10-02", "2026-10-03", "2026-10-04", "2026-10-05", "2026-10-06", "2026-10-07"];
-const FEIERTAG = "2026-10-03";
-const SONNTAGE = new Set(["2026-09-27", "2026-10-04"]);
+const TAGE = ["2026-11-26", "2026-11-27", "2026-11-28", "2026-11-29", "2026-11-30", "2026-12-01", "2026-12-02",
+  "2026-12-03", "2026-12-04", "2026-12-05", "2026-12-06", "2026-12-07", "2026-12-08", "2026-12-09"];
+/** `null`, et non une date hors fenêtre : un `FEIERTAG` posé hors fenêtre se comparerait VRAI au
+ *  `folge` vide que `nachtZuschlag` rend au dernier jour, et majorerait une nuit sans raison. */
+const FEIERTAG = null;
+const SONNTAGE = new Set(["2026-11-29", "2026-12-06"]);
+/** Les samedis travaillés SANS majoration (la règle Samstagszuschlag est inactive) : le `fall` de la
+ *  Schicht le DIT, pour qu'un samedi à 0 € de Zuschlag ne se lise pas comme un oubli. En septembre
+ *  ce jour était écrit en dur (« 2026-09-26 ») et le second samedi, le 03.10, portait le Feiertag. */
+const SAMSTAGE = new Set(["2026-11-28", "2026-12-05"]);
 const PHASEN = [
-  { id: "A1", name: "CONSTRUIRE", von: "2026-09-24", bis: "2026-09-28" },
-  { id: "A2", name: "PERTURBER", von: "2026-09-29", bis: "2026-10-03" },
-  { id: "A3", name: "EXPLIQUER ET CLÔTURER", von: "2026-10-04", bis: "2026-10-07" },
+  { id: "A1", name: "CONSTRUIRE", von: "2026-11-26", bis: "2026-11-30" },
+  { id: "A2", name: "PERTURBER", von: "2026-12-01", bis: "2026-12-05" },
+  { id: "A3", name: "EXPLIQUER ET CLÔTURER", von: "2026-12-06", bis: "2026-12-09" },
 ];
 const ABSCHNITTE = [
-  { nr: 1, von: "2026-09-24", bis: "2026-09-28" },
-  { nr: 2, von: "2026-09-29", bis: "2026-10-03" },
-  { nr: 3, von: "2026-10-04", bis: "2026-10-07" },
+  { nr: 1, von: "2026-11-26", bis: "2026-11-30" },
+  { nr: 2, von: "2026-12-01", bis: "2026-12-05" },
+  { nr: 3, von: "2026-12-06", bis: "2026-12-09" },
 ];
 
 // ------------------------------------------------------------
@@ -124,34 +150,71 @@ const MITARBEITER = [
   { id: "m12", nr: "M12", name: "M12 Ioana Dumitru", startpunkt: "Bahnhofstr. 9, 66111 Saarbrücken", sprache: "ro", lohnkosten: 5900, funktionen: [100, 200, 225, 300, 375], zellen: { H: ["B04", 5900] }, vertrag: "teilzeit_100", steuerklasse: "1" },
   { id: "m13", nr: "M13", name: "M13 Piotr Zieliński", startpunkt: "Am Hauptbahnhof 6-12, 66111 Saarbrücken", sprache: "pl", lohnkosten: 5600, funktionen: [150, 175, 250, 325, 425], zusaetze: { 425: 2.4 }, zellen: { H: ["B04", 5600] }, vertrag: "vollzeit_168", steuerklasse: "1" },
   { id: "m14", nr: "M14", name: "M14 Stefan Huber", startpunkt: "Bahnhofsplatz 9, 90443 Nürnberg", sprache: "de", lohnkosten: 7200, funktionen: [100, 225, 275, 350, 400], zusaetze: { 275: 1.2 }, zellen: { H: ["B06", 7200] }, vertrag: "vollzeit_168", steuerklasse: "3" },
-  { id: "m15", nr: "M15", name: "M15 Burak Şahin", startpunkt: "Marienstr. 4, 90443 Nürnberg", sprache: "tr", lohnkosten: 4300, funktionen: [150, 200, 250, 375, 425], zellen: { H: ["B06", 4300] }, vertrag: "vollzeit_168", steuerklasse: "1", austritt: "2026-10-05" },
+  { id: "m15", nr: "M15", name: "M15 Burak Şahin", startpunkt: "Marienstr. 4, 90443 Nürnberg", sprache: "tr", lohnkosten: 4300, funktionen: [150, 200, 250, 375, 425], zellen: { H: ["B06", 4300] }, vertrag: "vollzeit_168", steuerklasse: "1", austritt: "2026-12-07" },
 ];
 
 // ------------------------------------------------------------
 //  LE JOUR PAR JOUR — un jeton par homme et par jour (14 colonnes :
-//  24 25 26 27 28 29 30 | 01 02 03 04 05 06 07).
+//  26 27 28 29 30 novembre | 01 02 03 04 05 06 07 08 09 décembre).
+//  Le PLAN n'a pas bougé d'un jeton depuis septembre : le décalage de neuf
+//  semaines rend le même jour de semaine à chaque colonne.
 //   H / S / T / Q  Schicht 06:00-18:00 sur la cellule (11 h nettes)
 //   H9  06:00-16:00 (9 h, Reise/VMA)   H7  06:00-14:00 (7,5 h)   H13 06:00-19:00 (12 h, Tagesstunden)
 //   N   nuit 22:00-06:00 sur H (7,5 h, NZ)      D   double : H 06:00-12:00 puis S 13:00-19:00
 //   B   Büro 08:00-12:00 puis H 13:00-19:00 (5,5 h)   b   Büro seul
 //   K Krank · U Urlaub · P UP (Schulung) · -  libre
 //   AH / AS / AT / AQ  Ausgleich sur la cellule (dérivé)
-//  Les week-ends : 26.09 samedi (sans SZ), 27.09 dimanche (SZ), 03.10
-//  Feiertag (FZ), 04.10 dimanche (SZ). M15 quitte la maison le 05.10.
+//  Les week-ends : 28.11 samedi (sans SZ), 29.11 dimanche (SZ), 05.12
+//  samedi (sans SZ), 06.12 dimanche (SZ). Aucun Feiertag dans la fenêtre :
+//  le 05.12 remplace le 03.10 de septembre, qui portait le FZ à 125 %.
+//  M15 quitte la maison le 07.12.
 // ------------------------------------------------------------
+// 08.10.2026 · LAUF 3, TROIS JETONS DEPLACES — ET POURQUOI. Le Feiertag du
+// 03.10 payait onze heures à 225 % (base + FZ 125 %) à douze hommes. La
+// fenêtre du 26.11 n'a aucun Feiertag : chaque cellule qui travaillait ce
+// jour-là perd d'un coup l'équivalent de treize heures de travail. Pour M04,
+// M05 et M11 cette perte tombe sur UNE SEULE de leurs deux cellules, et plus
+// aucun Grundlohn ne laissait les deux écarts dans les bornes que la
+// dérivation sait refermer ([80, 560] € : un Ausgleich plafonne à 660 minutes
+// et son delta à 180). Les cibles du cahier ne se touchent pas ; ce sont donc
+// les heures qui se rééquilibrent entre les deux chantiers de ces trois
+// hommes, à charge de travail quasi inchangée :
+//   M04, jeudi 26.11 : sa journée sur B01 devient une DOUBLE journée
+//        (B01 le matin, B07 l'après-midi) — 5,5 h passent de B01 à B07.
+//   M05, mercredi 02.12 : sa journée sur B07 passe sur B01 — onze heures.
+//        Sa demande de carburant refusée du 02.12 reste sur B01, où il est.
+//   M11, lundi 30.11 : sa DOUBLE journée devient une journée pleine sur B03
+//        — 5,5 h passent de B07 à B03.
+// Le compte des doubles journées ne change pas (deux : M04 le 26.11, M10 le
+// 01.12), ni celui des Zuweisungen (140 Schichten nommées, 162 avec les
+// Ausgleich).
+//
+// DEUX JOURNÉES DE BUREAU CHANGENT DE MOIS, pour la même raison. Le cahier
+// veut TRENTE Bürotage contrôlés, un par homme et par MOIS. Le mois changeant
+// au sixième jour et non au huitième, les deux journées de bureau de M01
+// (jours 6 et 8) et de M03 (jours 7 et 12) tombaient toutes les quatre en
+// décembre, et novembre n'en portait aucune pour ces deux hommes. Chacun
+// échange donc sa première journée de bureau de décembre contre sa journée
+// pleine du jeudi 26.11 : l'argent ne bouge pas d'un centime, parce qu'un
+// jeton B pose 5,5 h sur la cellule H l'après-midi et un jeton H en pose 11,
+// et que l'échange rend à la cellule exactement ce qu'il lui prend, les deux
+// jours étant des jours de semaine sans majoration. M11 perd sa double journée du 30.11 et c'est une contrainte,
+// pas un choix : la dérivation cherche sa Schicht « justierbar » parmi les
+// journées pleines 06:00-18:00 d'une cellule, et une demi-journée de double
+// n'en est pas une. B07 n'aurait plus eu aucune Schicht ajustable.
 const PLAN = {
-  //     24    25    26    27    28    29    30    01    02    03    04    05    06    07
-  m01: ["H", "S", "H", "S", "S", "B", "P", "B", "K", "H", "H", "U", "AS", "AH"],
+  //     26    27    28    29    30    01    02    03    04    05    06    07    08    09
+  m01: ["B", "S", "H", "S", "S", "H", "P", "B", "K", "H", "H", "U", "AS", "AH"],
   m02: ["H", "B", "H", "H", "H9", "P", "K", "B", "H", "H", "H", "U", "H", "AH"],
-  m03: ["H", "H", "H", "H", "H", "P", "B", "N", "K", "H", "H", "B", "U", "AH"],
-  m04: ["H", "B", "H", "H", "S", "S", "S", "B", "P", "S", "AS", "K", "U", "AH"],
-  m05: ["B", "S", "H", "S", "H", "K", "S", "B", "P", "H", "S", "AS", "U", "AH"],
+  m03: ["B", "H", "H", "H", "H", "P", "H", "N", "K", "H", "H", "B", "U", "AH"],
+  m04: ["D", "B", "H", "H", "S", "S", "S", "B", "P", "S", "AS", "K", "U", "AH"],
+  m05: ["B", "S", "H", "S", "H", "K", "H", "B", "P", "H", "S", "AS", "U", "AH"],
   m06: ["H", "B", "H", "H", "K", "H", "P", "B", "H", "H", "H", "U", "H", "AH"],
   m07: ["H", "B", "H", "H", "S", "K", "S", "B", "P", "H", "H", "U", "AS", "AH"],
   m08: ["H", "B", "H", "H", "H9", "H", "K", "B", "P", "H", "H", "U", "H", "AH"],
   m09: ["H", "B", "H", "H", "S", "N", "K", "P", "B", "H", "H", "U", "AS", "AH"],
   m10: ["B", "K", "-", "S", "H", "D", "S", "B", "P", "S", "H", "U", "AS", "AH"],
-  m11: ["H", "B", "H", "H", "D", "K", "P", "B", "AS", "H", "H", "U", "S", "AH"],
+  m11: ["H", "B", "H", "H", "H", "K", "P", "B", "AS", "H", "H", "U", "S", "AH"],
   m12: ["H", "B", "H", "H", "H", "P", "K", "B", "H", "H", "H", "U", "H", "AH"],
   m13: ["H", "B", "H", "H", "H", "H", "P", "B", "K", "H", "H", "U", "H", "AH"],
   m14: ["H", "B", "H", "H", "H13", "K", "P", "N", "-", "H", "H", "U", "B", "AH"],
@@ -195,7 +258,7 @@ function bauen() {
     jetons.forEach((jeton, i) => {
       const datum = TAGE[i];
       const istSonntag = SONNTAGE.has(datum); const istFeiertag = datum === FEIERTAG;
-      const fall = istFeiertag ? "FEIERTAG → FZ" : istSonntag ? "SONNTAG → SZ" : datum === "2026-09-26" ? "Samstag (kein SZ)" : undefined;
+      const fall = istFeiertag ? "FEIERTAG → FZ" : istSonntag ? "SONNTAG → SZ" : SAMSTAGE.has(datum) ? "Samstag (kein SZ)" : undefined;
       if (jeton === "-") return;
       if (jeton === "K") { abwesenheit.push({ typ: "krank", von: datum, bis: datum, grund: "Krankmeldung mit AU" }); return; }
       if (jeton === "U") { abwesenheit.push({ typ: "urlaub", von: datum, bis: datum, grund: "Urlaubsantrag" }); return; }
@@ -314,6 +377,23 @@ function grundlohnWaehlen(m, kal) {
       const score = luecken.reduce((s, l) => s + Math.abs(l - 350), 0);
       if (!best || score < best.score) best = { G, nacht, je, luecken, score, horsBornen: true };
     }
+    // 08.10.2026 · LAUF 3 : quand aucun Grundlohn ne tient les bornes, le rapport imprime TOUS
+    // les candidats et leurs écarts par cellule. Sans cela on ne voit qu'un « hors bornes » muet,
+    // et on ne sait pas si c'est le Grundlohn qui manque ou le PLAN de l'homme qui est mal réparti.
+    if (best) {
+      best.kandidaten = [];
+      for (let k = 30; k <= 70; k++) {
+        const G = r2(k * 1.2);
+        let nacht = null;
+        try { if (kal.sonder.some((s) => s.nacht)) nacht = nachtCode(m, G); } catch { continue; }
+        const je = schaetze(m, kal, G);
+        if (nacht != null) for (const s of kal.sonder.filter((x) => x.nacht)) {
+          const k2 = kal.zellen.find((z) => z.bs === s.baustelle).k;
+          je[k2] = r2(je[k2] + 7.5 * (G + zusatzVon(m, nacht)) * 1.25 + nachtZuschlag(s.datum, G + zusatzVon(m, nacht)));
+        }
+        best.kandidaten.push({ G, luecken: kal.zellen.map((z) => ({ bs: z.bs, luecke: r2(z.ziel - je[z.k]) })) });
+      }
+    }
   }
   return best;
 }
@@ -324,39 +404,39 @@ function grundlohnWaehlen(m, kal) {
 const FAHRZEUGE = [
   { id: "vt2609-fz-01", kennzeichen: "F-VT 2601", name: "Transporter Frankfurt", typ: "bus", verbrauch: 9.5, tuevBis: "2027-05-31", leasing: true, fahrer: "m03" },
   { id: "vt2609-fz-02", kennzeichen: "MA-VT 2602", name: "Kombi Mannheim", typ: "auto", verbrauch: 6.8, tuevBis: "2027-03-31", leasing: false, fahrer: "m09" },
-  { id: "vt2609-fz-03", kennzeichen: "KA-VT 2603", name: "Pritsche Karlsruhe", typ: "auto", verbrauch: 8.2, tuevBis: "2026-12-31", leasing: true, fahrer: "m11" },
-  { id: "vt2609-fz-04", kennzeichen: "SB-VT 2604", name: "Kombi Saarbrücken", typ: "auto", verbrauch: 6.5, tuevBis: "2026-10-01", leasing: false, fahrer: "m13", tuevAblauf: true },
+  { id: "vt2609-fz-03", kennzeichen: "KA-VT 2603", name: "Pritsche Karlsruhe", typ: "auto", verbrauch: 8.2, tuevBis: "2027-01-31", leasing: true, fahrer: "m11" },
+  { id: "vt2609-fz-04", kennzeichen: "SB-VT 2604", name: "Kombi Saarbrücken", typ: "auto", verbrauch: 6.5, tuevBis: "2026-12-03", leasing: false, fahrer: "m13", tuevAblauf: true },
   { id: "vt2609-fz-05", kennzeichen: "DA-VT 2605", name: "Transporter Darmstadt", typ: "bus", verbrauch: 9.8, tuevBis: "2027-08-31", leasing: true, fahrer: "m01" },
   { id: "vt2609-fz-06", kennzeichen: "N-VT 2606", name: "Sprinter Nürnberg", typ: "bus", verbrauch: 10.5, tuevBis: "2027-02-28", leasing: false, fahrer: "m14", panne: true },
-  { id: "vt2609-fz-07", kennzeichen: "KL-VT 2607", name: "Kombi Kaiserslautern", typ: "auto", verbrauch: 6.9, tuevBis: "2026-10-05", leasing: false, fahrer: "m05", nachuntersuchung: true },
+  { id: "vt2609-fz-07", kennzeichen: "KL-VT 2607", name: "Kombi Kaiserslautern", typ: "auto", verbrauch: 6.9, tuevBis: "2026-12-07", leasing: false, fahrer: "m05", nachuntersuchung: true },
   { id: "vt2609-fz-08", kennzeichen: "AB-VT 2608", name: "Pritsche Aschaffenburg", typ: "auto", verbrauch: 8.0, tuevBis: "2027-06-30", leasing: false, fahrer: "m07" },
 ];
 /** Fuhrpark 4 910 € (§5 M) : Steuer 420 · Versicherung 840 · Leasing 900 · Reparaturen 2 450 · Sonstiges 300,
  *  chaque ligne affectée par le Statistiker à SA Baustelle (§5 I : 350/400/500/350/450/2 200/660). */
 const KFZ_KOSTEN = [
-  { fahrzeugId: "vt2609-fz-06", art: "reparatur", bezeichnung: "Reparatur nach Panne — Getriebe", betrag: 2200, datum: "2026-10-02", baustelle: "B06", panne: true },
-  { fahrzeugId: "vt2609-fz-03", art: "leasing", bezeichnung: "Leasingrate Oktober", betrag: 300, datum: "2026-10-01", baustelle: "B03" },
-  { fahrzeugId: "vt2609-fz-03", art: "versicherung", bezeichnung: "Kfz-Versicherung Q4", betrag: 120, datum: "2026-10-01", baustelle: "B03" },
-  { fahrzeugId: "vt2609-fz-03", art: "kfz_steuer", bezeichnung: "Kfz-Steuer", betrag: 80, datum: "2026-09-30", baustelle: "B03" },
-  { fahrzeugId: "vt2609-fz-05", art: "leasing", bezeichnung: "Leasingrate Oktober", betrag: 300, datum: "2026-10-01", baustelle: "B05" },
-  { fahrzeugId: "vt2609-fz-05", art: "sonstiges", bezeichnung: "Reifenwechsel", betrag: 150, datum: "2026-09-29", baustelle: "B05" },
-  { fahrzeugId: "vt2609-fz-01", art: "leasing", bezeichnung: "Leasingrate Oktober", betrag: 300, datum: "2026-10-01", baustelle: "B02" },
-  { fahrzeugId: "vt2609-fz-02", art: "versicherung", bezeichnung: "Kfz-Versicherung Q4", betrag: 100, datum: "2026-10-01", baustelle: "B02" },
-  { fahrzeugId: "vt2609-fz-07", art: "reparatur", bezeichnung: "Bremsen hinten", betrag: 250, datum: "2026-10-05", baustelle: "B07" },
-  { fahrzeugId: "vt2609-fz-07", art: "versicherung", bezeichnung: "Kfz-Versicherung Q4", betrag: 110, datum: "2026-10-01", baustelle: "B07" },
-  { fahrzeugId: "vt2609-fz-08", art: "versicherung", bezeichnung: "Kfz-Versicherung Q4", betrag: 110, datum: "2026-10-01", baustelle: "B07" },
-  { fahrzeugId: "vt2609-fz-07", art: "kfz_steuer", bezeichnung: "Kfz-Steuer", betrag: 40, datum: "2026-09-30", baustelle: "B07" },
-  { fahrzeugId: "vt2609-fz-08", art: "sonstiges", bezeichnung: "Innenreinigung", betrag: 150, datum: "2026-10-06", baustelle: "B07" },
-  { fahrzeugId: "vt2609-fz-01", art: "versicherung", bezeichnung: "Kfz-Versicherung Q4", betrag: 100, datum: "2026-10-01", baustelle: "B01" },
-  { fahrzeugId: "vt2609-fz-05", art: "versicherung", bezeichnung: "Kfz-Versicherung Q4", betrag: 100, datum: "2026-10-01", baustelle: "B01" },
-  { fahrzeugId: "vt2609-fz-01", art: "kfz_steuer", bezeichnung: "Kfz-Steuer", betrag: 50, datum: "2026-09-30", baustelle: "B01" },
-  { fahrzeugId: "vt2609-fz-05", art: "kfz_steuer", bezeichnung: "Kfz-Steuer", betrag: 50, datum: "2026-09-30", baustelle: "B01" },
-  { fahrzeugId: "vt2609-fz-08", art: "kfz_steuer", bezeichnung: "Kfz-Steuer", betrag: 50, datum: "2026-09-30", baustelle: "B01" },
-  { fahrzeugId: "vt2609-fz-04", art: "versicherung", bezeichnung: "Kfz-Versicherung Q4", betrag: 100, datum: "2026-10-01", baustelle: "B04" },
-  { fahrzeugId: "vt2609-fz-06", art: "versicherung", bezeichnung: "Kfz-Versicherung Q4", betrag: 100, datum: "2026-10-01", baustelle: "B04" },
-  { fahrzeugId: "vt2609-fz-04", art: "kfz_steuer", bezeichnung: "Kfz-Steuer", betrag: 50, datum: "2026-09-30", baustelle: "B04" },
-  { fahrzeugId: "vt2609-fz-06", art: "kfz_steuer", bezeichnung: "Kfz-Steuer", betrag: 50, datum: "2026-09-30", baustelle: "B04" },
-  { fahrzeugId: "vt2609-fz-02", art: "kfz_steuer", bezeichnung: "Kfz-Steuer", betrag: 50, datum: "2026-09-30", baustelle: "B04" },
+  { fahrzeugId: "vt2609-fz-06", art: "reparatur", bezeichnung: "Reparatur nach Panne — Getriebe", betrag: 2200, datum: "2026-12-04", baustelle: "B06", panne: true },
+  { fahrzeugId: "vt2609-fz-03", art: "leasing", bezeichnung: "Leasingrate Dezember", betrag: 300, datum: "2026-12-01", baustelle: "B03" },
+  { fahrzeugId: "vt2609-fz-03", art: "versicherung", bezeichnung: "Kfz-Versicherung Q4", betrag: 120, datum: "2026-12-01", baustelle: "B03" },
+  { fahrzeugId: "vt2609-fz-03", art: "kfz_steuer", bezeichnung: "Kfz-Steuer", betrag: 80, datum: "2026-11-30", baustelle: "B03" },
+  { fahrzeugId: "vt2609-fz-05", art: "leasing", bezeichnung: "Leasingrate Dezember", betrag: 300, datum: "2026-12-01", baustelle: "B05" },
+  { fahrzeugId: "vt2609-fz-05", art: "sonstiges", bezeichnung: "Reifenwechsel", betrag: 150, datum: "2026-12-01", baustelle: "B05" },
+  { fahrzeugId: "vt2609-fz-01", art: "leasing", bezeichnung: "Leasingrate Dezember", betrag: 300, datum: "2026-12-01", baustelle: "B02" },
+  { fahrzeugId: "vt2609-fz-02", art: "versicherung", bezeichnung: "Kfz-Versicherung Q4", betrag: 100, datum: "2026-12-01", baustelle: "B02" },
+  { fahrzeugId: "vt2609-fz-07", art: "reparatur", bezeichnung: "Bremsen hinten", betrag: 250, datum: "2026-12-07", baustelle: "B07" },
+  { fahrzeugId: "vt2609-fz-07", art: "versicherung", bezeichnung: "Kfz-Versicherung Q4", betrag: 110, datum: "2026-12-01", baustelle: "B07" },
+  { fahrzeugId: "vt2609-fz-08", art: "versicherung", bezeichnung: "Kfz-Versicherung Q4", betrag: 110, datum: "2026-12-01", baustelle: "B07" },
+  { fahrzeugId: "vt2609-fz-07", art: "kfz_steuer", bezeichnung: "Kfz-Steuer", betrag: 40, datum: "2026-11-30", baustelle: "B07" },
+  { fahrzeugId: "vt2609-fz-08", art: "sonstiges", bezeichnung: "Innenreinigung", betrag: 150, datum: "2026-12-08", baustelle: "B07" },
+  { fahrzeugId: "vt2609-fz-01", art: "versicherung", bezeichnung: "Kfz-Versicherung Q4", betrag: 100, datum: "2026-12-01", baustelle: "B01" },
+  { fahrzeugId: "vt2609-fz-05", art: "versicherung", bezeichnung: "Kfz-Versicherung Q4", betrag: 100, datum: "2026-12-01", baustelle: "B01" },
+  { fahrzeugId: "vt2609-fz-01", art: "kfz_steuer", bezeichnung: "Kfz-Steuer", betrag: 50, datum: "2026-11-30", baustelle: "B01" },
+  { fahrzeugId: "vt2609-fz-05", art: "kfz_steuer", bezeichnung: "Kfz-Steuer", betrag: 50, datum: "2026-11-30", baustelle: "B01" },
+  { fahrzeugId: "vt2609-fz-08", art: "kfz_steuer", bezeichnung: "Kfz-Steuer", betrag: 50, datum: "2026-11-30", baustelle: "B01" },
+  { fahrzeugId: "vt2609-fz-04", art: "versicherung", bezeichnung: "Kfz-Versicherung Q4", betrag: 100, datum: "2026-12-01", baustelle: "B04" },
+  { fahrzeugId: "vt2609-fz-06", art: "versicherung", bezeichnung: "Kfz-Versicherung Q4", betrag: 100, datum: "2026-12-01", baustelle: "B04" },
+  { fahrzeugId: "vt2609-fz-04", art: "kfz_steuer", bezeichnung: "Kfz-Steuer", betrag: 50, datum: "2026-11-30", baustelle: "B04" },
+  { fahrzeugId: "vt2609-fz-06", art: "kfz_steuer", bezeichnung: "Kfz-Steuer", betrag: 50, datum: "2026-11-30", baustelle: "B04" },
+  { fahrzeugId: "vt2609-fz-02", art: "kfz_steuer", bezeichnung: "Kfz-Steuer", betrag: 50, datum: "2026-11-30", baustelle: "B04" },
 ];
 const UNTERKUENFTE = [
   { id: "vt2609-uk-01", name: "VT2609-U01 Mannheim", adresse: "Käfertaler Str. 190, 68167 Mannheim", plaetze: 8, kostenMonat: 800, typ: "Pension", kontakt: "Pension Käfertal", aufteilung: { B02: 68.75, B07: 31.25 }, koepfe: { B02: 11, B07: 5 } },
@@ -377,73 +457,73 @@ const MATERIAL = {
   ],
   // Ausgaben (par QR, avec destinataire) puis ce qui en advient : consommé (jamais rendu), rendu intact, rendu cassé (Schaden), perdu (Verlust).
   ausgaben: [
-    { id: "a01", artikelId: "vt2609-art-absperr", baustelle: "B01", menge: 3, maId: "m03", datum: "2026-09-24" },
-    { id: "a02", artikelId: "vt2609-art-signal", baustelle: "B01", menge: 3, maId: "m03", datum: "2026-09-24" },
-    { id: "a03", artikelId: "vt2609-art-warn", baustelle: "B01", menge: 1, maId: "m05", datum: "2026-09-25" },
-    { id: "a04", artikelId: "vt2609-art-verbrauch", baustelle: "B01", menge: 1, maId: "m04", datum: "2026-09-25" },
-    { id: "a05", artikelId: "vt2609-art-be", baustelle: "B02", menge: 1, maId: "m06", datum: "2026-09-24", schaden: "2026-10-01" },
-    { id: "a06", artikelId: "vt2609-art-verbrauch", baustelle: "B02", menge: 4, maId: "m09", datum: "2026-09-25" },
-    { id: "a07", artikelId: "vt2609-art-atws", baustelle: "B03", menge: 1, maId: "m11", datum: "2026-09-24", schaden: "2026-09-30" },
-    { id: "a08", artikelId: "vt2609-art-absperr", baustelle: "B03", menge: 3, maId: "m08", datum: "2026-09-25" },
-    { id: "a09", artikelId: "vt2609-art-verbrauch", baustelle: "B03", menge: 1, maId: "m08", datum: "2026-09-28" },
-    { id: "a10", artikelId: "vt2609-art-funk", baustelle: "B04", menge: 4, maId: "m13", datum: "2026-09-24", verlust: "2026-09-30" },
-    { id: "a11", artikelId: "vt2609-art-verbrauch", baustelle: "B04", menge: 4, maId: "m12", datum: "2026-09-28" },
-    { id: "a12", artikelId: "vt2609-art-warn", baustelle: "B05", menge: 4, maId: "m02", datum: "2026-09-24" },
-    { id: "a13", artikelId: "vt2609-art-signal", baustelle: "B05", menge: 2, maId: "m01", datum: "2026-09-25" },
-    { id: "a14", artikelId: "vt2609-art-koffer", baustelle: "B06", menge: 1, maId: "m14", datum: "2026-09-24", verlust: "2026-09-30" },
-    { id: "a15", artikelId: "vt2609-art-signal", baustelle: "B06", menge: 5, maId: "m07", datum: "2026-09-25" },
-    { id: "a16", artikelId: "vt2609-art-verbrauch", baustelle: "B06", menge: 2, maId: "m15", datum: "2026-09-28" },
-    { id: "a17", artikelId: "vt2609-art-warn", baustelle: "B07", menge: 5, maId: "m04", datum: "2026-09-25" },
-    { id: "a18", artikelId: "vt2609-art-verbrauch", baustelle: "B07", menge: 8, maId: "m05", datum: "2026-09-28" },
+    { id: "a01", artikelId: "vt2609-art-absperr", baustelle: "B01", menge: 3, maId: "m03", datum: "2026-11-26" },
+    { id: "a02", artikelId: "vt2609-art-signal", baustelle: "B01", menge: 3, maId: "m03", datum: "2026-11-26" },
+    { id: "a03", artikelId: "vt2609-art-warn", baustelle: "B01", menge: 1, maId: "m05", datum: "2026-11-28" },
+    { id: "a04", artikelId: "vt2609-art-verbrauch", baustelle: "B01", menge: 1, maId: "m04", datum: "2026-11-27" },
+    { id: "a05", artikelId: "vt2609-art-be", baustelle: "B02", menge: 1, maId: "m06", datum: "2026-11-26", schaden: "2026-12-03" },
+    { id: "a06", artikelId: "vt2609-art-verbrauch", baustelle: "B02", menge: 4, maId: "m09", datum: "2026-11-27" },
+    { id: "a07", artikelId: "vt2609-art-atws", baustelle: "B03", menge: 1, maId: "m11", datum: "2026-11-26", schaden: "2026-12-03" },
+    { id: "a08", artikelId: "vt2609-art-absperr", baustelle: "B03", menge: 3, maId: "m08", datum: "2026-11-27" },
+    { id: "a09", artikelId: "vt2609-art-verbrauch", baustelle: "B03", menge: 1, maId: "m08", datum: "2026-11-30" },
+    { id: "a10", artikelId: "vt2609-art-funk", baustelle: "B04", menge: 4, maId: "m13", datum: "2026-11-26", verlust: "2026-12-03" },
+    { id: "a11", artikelId: "vt2609-art-verbrauch", baustelle: "B04", menge: 4, maId: "m12", datum: "2026-11-30" },
+    { id: "a12", artikelId: "vt2609-art-warn", baustelle: "B05", menge: 4, maId: "m02", datum: "2026-11-26" },
+    { id: "a13", artikelId: "vt2609-art-signal", baustelle: "B05", menge: 2, maId: "m01", datum: "2026-11-28" },
+    { id: "a14", artikelId: "vt2609-art-koffer", baustelle: "B06", menge: 1, maId: "m14", datum: "2026-11-26", verlust: "2026-12-03" },
+    { id: "a15", artikelId: "vt2609-art-signal", baustelle: "B06", menge: 5, maId: "m07", datum: "2026-11-27" },
+    { id: "a16", artikelId: "vt2609-art-verbrauch", baustelle: "B06", menge: 2, maId: "m15", datum: "2026-11-29" },
+    { id: "a17", artikelId: "vt2609-art-warn", baustelle: "B07", menge: 5, maId: "m04", datum: "2026-11-30" },
+    { id: "a18", artikelId: "vt2609-art-verbrauch", baustelle: "B07", menge: 8, maId: "m05", datum: "2026-11-29" },
     // Sorties rendues intactes : elles ne coûtent rien, mais elles font des mouvements et des Rückgaben.
-    { id: "a19", artikelId: "vt2609-art-funk", baustelle: "B01", menge: 2, maId: "m03", datum: "2026-09-26", rueckgabe: "2026-10-06" },
-    { id: "a20", artikelId: "vt2609-art-funk", baustelle: "B02", menge: 2, maId: "m09", datum: "2026-09-26", rueckgabe: "2026-10-06" },
-    { id: "a21", artikelId: "vt2609-art-koffer", baustelle: "B03", menge: 1, maId: "m11", datum: "2026-09-26", rueckgabe: "2026-10-07" },
-    { id: "a22", artikelId: "vt2609-art-absperr", baustelle: "B05", menge: 2, maId: "m02", datum: "2026-09-29", rueckgabe: "2026-10-07" },
-    { id: "a23", artikelId: "vt2609-art-signal", baustelle: "B07", menge: 2, maId: "m10", datum: "2026-09-29", rueckgabe: "2026-10-07" },
-    { id: "a24", artikelId: "vt2609-art-warn", baustelle: "B06", menge: 2, maId: "m14", datum: "2026-10-01", rueckgabe: "2026-10-06" },
+    { id: "a19", artikelId: "vt2609-art-funk", baustelle: "B01", menge: 2, maId: "m03", datum: "2026-11-28", rueckgabe: "2026-12-07" },
+    { id: "a20", artikelId: "vt2609-art-funk", baustelle: "B02", menge: 2, maId: "m09", datum: "2026-11-28", rueckgabe: "2026-12-08" },
+    { id: "a21", artikelId: "vt2609-art-koffer", baustelle: "B03", menge: 1, maId: "m11", datum: "2026-11-28", rueckgabe: "2026-12-09" },
+    { id: "a22", artikelId: "vt2609-art-absperr", baustelle: "B05", menge: 2, maId: "m02", datum: "2026-12-03", rueckgabe: "2026-12-09" },
+    { id: "a23", artikelId: "vt2609-art-signal", baustelle: "B07", menge: 2, maId: "m04", datum: "2026-12-01", rueckgabe: "2026-12-09" },
+    { id: "a24", artikelId: "vt2609-art-warn", baustelle: "B06", menge: 2, maId: "m14", datum: "2026-12-03", rueckgabe: "2026-12-08" },
   ],
 };
 /** Verwaltung 7 290 € (§5 P) — KOSTEN_KATEGORIEN de la maison : steuern, psa_kleidung, verpflegung, ausbildung, leasing, unterkunft, frei. */
 const VERWALTUNG_KOSTEN = [
-  { baustelle: "B06", kategorie: "verpflegung", bezeichnung: "Verpflegung B06", betrag: 1200, datum: "2026-09-30" },
-  { baustelle: "B06", kategorie: "ausbildung", bezeichnung: "Ausbildung B06", betrag: 440, datum: "2026-10-05" },
-  { baustelle: "B06", kategorie: "leasing", bezeichnung: "Leasing Container B06", betrag: 300, datum: "2026-10-01" },
-  { baustelle: "B06", kategorie: "frei", kategorieFrei: "Sonstiges", bezeichnung: "Sonstiges B06", betrag: 250, datum: "2026-10-06" },
-  { baustelle: "B04", kategorie: "verpflegung", bezeichnung: "Verpflegung B04", betrag: 600, datum: "2026-09-30" },
-  { baustelle: "B04", kategorie: "ausbildung", bezeichnung: "Ausbildung B04", betrag: 400, datum: "2026-10-05" },
-  { baustelle: "B04", kategorie: "unterkunft", bezeichnung: "Unterkunft Sonderkosten B04", betrag: 400, datum: "2026-10-02" },
-  { baustelle: "B04", kategorie: "psa_kleidung", bezeichnung: "PSA & Kleidung B04", betrag: 200, datum: "2026-10-06" },
-  { baustelle: "B03", kategorie: "verpflegung", bezeichnung: "Verpflegung B03", betrag: 600, datum: "2026-09-30" },
-  { baustelle: "B03", kategorie: "ausbildung", bezeichnung: "Schulung B03", betrag: 400, datum: "2026-10-05" },
-  { baustelle: "B03", kategorie: "psa_kleidung", bezeichnung: "PSA & Kleidung B03", betrag: 200, datum: "2026-10-06" },
-  { baustelle: "B01", kategorie: "verpflegung", bezeichnung: "Verpflegung B01", betrag: 400, datum: "2026-09-30" },
-  { baustelle: "B01", kategorie: "leasing", bezeichnung: "Leasing Container B01", betrag: 300, datum: "2026-10-01" },
-  { baustelle: "B02", kategorie: "verpflegung", bezeichnung: "Verpflegung B02", betrag: 400, datum: "2026-09-30" },
-  { baustelle: "B02", kategorie: "steuern", bezeichnung: "Steuer/Versicherung B02", betrag: 300, datum: "2026-10-01" },
-  { baustelle: "B05", kategorie: "verpflegung", bezeichnung: "Verpflegung B05", betrag: 200, datum: "2026-09-30" },
-  { baustelle: "B05", kategorie: "psa_kleidung", bezeichnung: "PSA & Kleidung B05", betrag: 200, datum: "2026-10-06" },
-  { baustelle: "B07", kategorie: "verpflegung", bezeichnung: "Verpflegung B07", betrag: 200, datum: "2026-09-30" },
-  { baustelle: "B07", kategorie: "frei", kategorieFrei: "Sonstiges", bezeichnung: "Sonstiges B07", betrag: 300, datum: "2026-10-06" },
+  { baustelle: "B06", kategorie: "verpflegung", bezeichnung: "Verpflegung B06", betrag: 1200, datum: "2026-11-30" },
+  { baustelle: "B06", kategorie: "ausbildung", bezeichnung: "Ausbildung B06", betrag: 440, datum: "2026-12-07" },
+  { baustelle: "B06", kategorie: "leasing", bezeichnung: "Leasing Container B06", betrag: 300, datum: "2026-12-01" },
+  { baustelle: "B06", kategorie: "frei", kategorieFrei: "Sonstiges", bezeichnung: "Sonstiges B06", betrag: 250, datum: "2026-12-08" },
+  { baustelle: "B04", kategorie: "verpflegung", bezeichnung: "Verpflegung B04", betrag: 600, datum: "2026-11-30" },
+  { baustelle: "B04", kategorie: "ausbildung", bezeichnung: "Ausbildung B04", betrag: 400, datum: "2026-12-07" },
+  { baustelle: "B04", kategorie: "unterkunft", bezeichnung: "Unterkunft Sonderkosten B04", betrag: 400, datum: "2026-12-04" },
+  { baustelle: "B04", kategorie: "psa_kleidung", bezeichnung: "PSA & Kleidung B04", betrag: 200, datum: "2026-12-08" },
+  { baustelle: "B03", kategorie: "verpflegung", bezeichnung: "Verpflegung B03", betrag: 600, datum: "2026-11-30" },
+  { baustelle: "B03", kategorie: "ausbildung", bezeichnung: "Schulung B03", betrag: 400, datum: "2026-12-07" },
+  { baustelle: "B03", kategorie: "psa_kleidung", bezeichnung: "PSA & Kleidung B03", betrag: 200, datum: "2026-12-08" },
+  { baustelle: "B01", kategorie: "verpflegung", bezeichnung: "Verpflegung B01", betrag: 400, datum: "2026-11-30" },
+  { baustelle: "B01", kategorie: "leasing", bezeichnung: "Leasing Container B01", betrag: 300, datum: "2026-12-01" },
+  { baustelle: "B02", kategorie: "verpflegung", bezeichnung: "Verpflegung B02", betrag: 400, datum: "2026-11-30" },
+  { baustelle: "B02", kategorie: "steuern", bezeichnung: "Steuer/Versicherung B02", betrag: 300, datum: "2026-12-01" },
+  { baustelle: "B05", kategorie: "verpflegung", bezeichnung: "Verpflegung B05", betrag: 200, datum: "2026-11-30" },
+  { baustelle: "B05", kategorie: "psa_kleidung", bezeichnung: "PSA & Kleidung B05", betrag: 200, datum: "2026-12-08" },
+  { baustelle: "B07", kategorie: "verpflegung", bezeichnung: "Verpflegung B07", betrag: 200, datum: "2026-11-30" },
+  { baustelle: "B07", kategorie: "frei", kategorieFrei: "Sonstiges", bezeichnung: "Sonstiges B07", betrag: 300, datum: "2026-12-08" },
 ];
 /** Statistiker 6 280 € (§5 Q) : fremdleistung 4 480 en direct (B04 2 400 · B03 1 100 · B06 500 · B01 480), les huit
  *  autres positions « aufteilen » avec des pourcentages à quatre décimales qui rendent EXACTEMENT les centimes de la
  *  matrice (B01 252,41 · B02 339,90 · B03 232,84 · B04 193,72 · B05 335,13 · B06 266,27 · B07 179,73 = 1 800,00). */
 const STATISTIK_DIREKT = [
-  { baustelle: "B04", kategorie: "fremdleistung", bezeichnung: "Fremdleistung Technik B04", betrag: 2400, datum: "2026-10-05" },
-  { baustelle: "B03", kategorie: "fremdleistung", bezeichnung: "Fremdleistung Technik B03", betrag: 1100, datum: "2026-10-05" },
-  { baustelle: "B06", kategorie: "fremdleistung", bezeichnung: "Fremdleistung Technik B06", betrag: 500, datum: "2026-10-05" },
-  { baustelle: "B01", kategorie: "fremdleistung", bezeichnung: "Fremdleistung Technik B01", betrag: 480, datum: "2026-10-05" },
+  { baustelle: "B04", kategorie: "fremdleistung", bezeichnung: "Fremdleistung Technik B04", betrag: 2400, datum: "2026-12-07" },
+  { baustelle: "B03", kategorie: "fremdleistung", bezeichnung: "Fremdleistung Technik B03", betrag: 1100, datum: "2026-12-07" },
+  { baustelle: "B06", kategorie: "fremdleistung", bezeichnung: "Fremdleistung Technik B06", betrag: 500, datum: "2026-12-07" },
+  { baustelle: "B01", kategorie: "fremdleistung", bezeichnung: "Fremdleistung Technik B01", betrag: 480, datum: "2026-12-07" },
 ];
 const STATISTIK_POOL = [
-  { kategorie: "steuern", bezeichnung: "Steuern (Umlage)", betrag: 200, datum: "2026-10-01" },
-  { kategorie: "psa_kleidung", bezeichnung: "PSA & Kleidung (Umlage)", betrag: 250, datum: "2026-10-01" },
-  { kategorie: "verpflegung", bezeichnung: "Verpflegung (Umlage)", betrag: 150, datum: "2026-10-01" },
-  { kategorie: "ausbildung", bezeichnung: "Ausbildung (Umlage)", betrag: 200, datum: "2026-10-01" },
-  { kategorie: "leasing", bezeichnung: "Leasing (Umlage)", betrag: 300, datum: "2026-10-01" },
-  { kategorie: "material", bezeichnung: "Material (Umlage)", betrag: 150, datum: "2026-10-01" },
-  { kategorie: "verwaltung", bezeichnung: "Verwaltung (Umlage)", betrag: 250, datum: "2026-10-01" },
-  { kategorie: "frei", kategorieFrei: "Sonstiges", bezeichnung: "Sonstiges (Umlage)", betrag: 300, datum: "2026-10-01" },
+  { kategorie: "steuern", bezeichnung: "Steuern (Umlage)", betrag: 200, datum: "2026-12-01" },
+  { kategorie: "psa_kleidung", bezeichnung: "PSA & Kleidung (Umlage)", betrag: 250, datum: "2026-12-01" },
+  { kategorie: "verpflegung", bezeichnung: "Verpflegung (Umlage)", betrag: 150, datum: "2026-12-01" },
+  { kategorie: "ausbildung", bezeichnung: "Ausbildung (Umlage)", betrag: 200, datum: "2026-12-01" },
+  { kategorie: "leasing", bezeichnung: "Leasing (Umlage)", betrag: 300, datum: "2026-12-01" },
+  { kategorie: "material", bezeichnung: "Material (Umlage)", betrag: 150, datum: "2026-12-01" },
+  { kategorie: "verwaltung", bezeichnung: "Verwaltung (Umlage)", betrag: 250, datum: "2026-12-01" },
+  { kategorie: "frei", kategorieFrei: "Sonstiges", bezeichnung: "Sonstiges (Umlage)", betrag: 300, datum: "2026-12-01" },
 ];
 function statistikAufteilen() {
   const restCt = {};
@@ -497,58 +577,58 @@ function statistikAufteilen() {
  *  écrite n'existe que pour une Schicht storniert/Ausfall ou un homme retiré du plan. Le cahier disait « 180 remboursés
  *  (Rückzahlung) » pour trois écarts de Beleg (nr 6, 14, 18) : la prose contredisait le sol (REZEPTE §7.10), le sol fait foi. */
 const KRAFTSTOFF = [
-  { nr: 1, maId: "m03", baustelle: "B01", freigegeben: 300, beleg: 250, datum: "2026-09-24", fall: "Beleg inférieur, dette → Lohnabzug", lohnabzug: 50 },
-  { nr: 2, maId: "m03", baustelle: "B01", freigegeben: 300, beleg: 300, datum: "2026-09-26", fall: "exact" },
-  { nr: 3, maId: "m05", baustelle: "B01", freigegeben: 250, beleg: 250, datum: "2026-09-28", fall: "OCR correct" },
-  { nr: 4, maId: "m01", baustelle: "B01", freigegeben: 300, beleg: 300, datum: "2026-09-25", fall: "Beleg multiple" },
-  { nr: 5, maId: "m09", baustelle: "B02", freigegeben: 350, beleg: 350, datum: "2026-09-24", fall: "exact" },
-  { nr: 6, maId: "m09", baustelle: "B02", freigegeben: 400, beleg: 300, datum: "2026-09-25", fall: "Beleg inférieur (Schicht écourtée après paiement) → Lohnabzug", lohnabzug: 100 },
-  { nr: 7, maId: "m06", baustelle: "B02", freigegeben: 350, beleg: 350, datum: "2026-09-29", fall: "OCR erroné, montant saisi prioritaire" },
-  { nr: 8, maId: "m10", baustelle: "B02", freigegeben: 300, beleg: 300, datum: "2026-09-24", fall: "FG" },
-  { nr: 9, maId: "m11", baustelle: "B03", freigegeben: 300, beleg: 300, datum: "2026-09-24", fall: "exact" },
-  { nr: 10, maId: "m11", baustelle: "B03", freigegeben: 335, beleg: 300, datum: "2026-09-26", fall: "Beleg inférieur → Lohnabzug (Klärung M11)", lohnabzug: 35 },
-  { nr: 11, maId: "m08", baustelle: "B03", freigegeben: 400, beleg: 400, datum: "2026-09-29", fall: "Beleg supérieur puis Betrag corrigé" },
-  { nr: 12, maId: "m11", baustelle: "B03", freigegeben: 500, beleg: 500, datum: "2026-10-04", fall: "Umweg" },
-  { nr: 13, maId: "m13", baustelle: "B04", freigegeben: 300, beleg: 300, datum: "2026-09-24", fall: "exact" },
-  { nr: 14, maId: "m13", baustelle: "B04", freigegeben: 350, beleg: 300, datum: "2026-09-25", fall: "Beleg perdu puis nachgereicht, inférieur → Lohnabzug", lohnabzug: 50 },
-  { nr: 15, maId: "m12", baustelle: "B04", freigegeben: 300, beleg: 300, datum: "2026-10-02", fall: "véhicule changé" },
+  { nr: 1, maId: "m03", baustelle: "B01", freigegeben: 300, beleg: 250, datum: "2026-11-26", fall: "Beleg inférieur, dette → Lohnabzug", lohnabzug: 50 },
+  { nr: 2, maId: "m03", baustelle: "B01", freigegeben: 300, beleg: 300, datum: "2026-11-28", fall: "exact" },
+  { nr: 3, maId: "m05", baustelle: "B01", freigegeben: 250, beleg: 250, datum: "2026-11-30", fall: "OCR correct" },
+  { nr: 4, maId: "m01", baustelle: "B01", freigegeben: 300, beleg: 300, datum: "2026-11-27", fall: "Beleg multiple" },
+  { nr: 5, maId: "m09", baustelle: "B02", freigegeben: 350, beleg: 350, datum: "2026-11-26", fall: "exact" },
+  { nr: 6, maId: "m09", baustelle: "B02", freigegeben: 400, beleg: 300, datum: "2026-11-27", fall: "Beleg inférieur (Schicht écourtée après paiement) → Lohnabzug", lohnabzug: 100 },
+  { nr: 7, maId: "m06", baustelle: "B02", freigegeben: 350, beleg: 350, datum: "2026-12-01", fall: "OCR erroné, montant saisi prioritaire" },
+  { nr: 8, maId: "m10", baustelle: "B02", freigegeben: 300, beleg: 300, datum: "2026-11-26", fall: "FG" },
+  { nr: 9, maId: "m11", baustelle: "B03", freigegeben: 300, beleg: 300, datum: "2026-11-26", fall: "exact" },
+  { nr: 10, maId: "m11", baustelle: "B03", freigegeben: 335, beleg: 300, datum: "2026-11-28", fall: "Beleg inférieur → Lohnabzug (Klärung M11)", lohnabzug: 35 },
+  { nr: 11, maId: "m08", baustelle: "B03", freigegeben: 400, beleg: 400, datum: "2026-12-01", fall: "Beleg supérieur puis Betrag corrigé" },
+  { nr: 12, maId: "m11", baustelle: "B03", freigegeben: 500, beleg: 500, datum: "2026-12-06", fall: "Umweg" },
+  { nr: 13, maId: "m13", baustelle: "B04", freigegeben: 300, beleg: 300, datum: "2026-11-26", fall: "exact" },
+  { nr: 14, maId: "m13", baustelle: "B04", freigegeben: 350, beleg: 300, datum: "2026-11-27", fall: "Beleg perdu puis nachgereicht, inférieur → Lohnabzug", lohnabzug: 50 },
+  { nr: 15, maId: "m12", baustelle: "B04", freigegeben: 300, beleg: 300, datum: "2026-12-04", fall: "véhicule changé" },
   // 11.09.2026 — M10 ne travaille jamais sur B04 (cellules B02/B03) : à l'écran, une Anfrage exige une Schicht de l'homme sur
   // CE chantier (KraftstoffAnfrage, étape ①). Le cas « Startpunkt changé » passe à M12, qui vit au logement de Saarbrücken.
-  { nr: 16, maId: "m12", baustelle: "B04", freigegeben: 300, beleg: 300, datum: "2026-10-02", fall: "Startpunkt changé" },
-  { nr: 17, maId: "m01", baustelle: "B05", freigegeben: 200, beleg: 200, datum: "2026-09-24", fall: "exact" },
-  { nr: 18, maId: "m02", baustelle: "B05", freigegeben: 230, beleg: 200, datum: "2026-09-28", fall: "Beleg inférieur → Lohnabzug", lohnabzug: 30 },
-  { nr: 19, maId: "m01", baustelle: "B05", freigegeben: 200, beleg: 200, datum: "2026-10-01", fall: "illisible puis Beleg nachreichen" },
-  { nr: 20, maId: "m14", baustelle: "B06", freigegeben: 500, beleg: 500, datum: "2026-09-24", fall: "exact" },
-  { nr: 21, maId: "m14", baustelle: "B06", freigegeben: 400, beleg: 400, datum: "2026-09-26", fall: "refus puis reopen" },
-  { nr: 22, maId: "m07", baustelle: "B06", freigegeben: 250, beleg: 250, datum: "2026-10-01", fall: "exact" },
-  { nr: 23, maId: "m07", baustelle: "B06", freigegeben: 250, beleg: 250, datum: "2026-10-01", fall: "Beleg multiple" },
-  { nr: 24, maId: "m15", baustelle: "B06", freigegeben: 500, beleg: 500, datum: "2026-10-03", fall: "OCR correct" },
-  { nr: 25, maId: "m05", baustelle: "B07", freigegeben: 225, beleg: 200, datum: "2026-09-25", fall: "Beleg inférieur → Lohnabzug", lohnabzug: 25 },
-  { nr: 26, maId: "m04", baustelle: "B07", freigegeben: 300, beleg: 300, datum: "2026-09-29", fall: "exact" },
-  { nr: 27, maId: "m07", baustelle: "B07", freigegeben: 300, beleg: 300, datum: "2026-09-28", fall: "Umweg" },
+  { nr: 16, maId: "m12", baustelle: "B04", freigegeben: 300, beleg: 300, datum: "2026-12-04", fall: "Startpunkt changé" },
+  { nr: 17, maId: "m01", baustelle: "B05", freigegeben: 200, beleg: 200, datum: "2026-11-26", fall: "exact" },
+  { nr: 18, maId: "m02", baustelle: "B05", freigegeben: 230, beleg: 200, datum: "2026-11-30", fall: "Beleg inférieur → Lohnabzug", lohnabzug: 30 },
+  { nr: 19, maId: "m01", baustelle: "B05", freigegeben: 200, beleg: 200, datum: "2026-12-03", fall: "illisible puis Beleg nachreichen" },
+  { nr: 20, maId: "m14", baustelle: "B06", freigegeben: 500, beleg: 500, datum: "2026-11-26", fall: "exact" },
+  { nr: 21, maId: "m14", baustelle: "B06", freigegeben: 400, beleg: 400, datum: "2026-11-28", fall: "refus puis reopen" },
+  { nr: 22, maId: "m07", baustelle: "B06", freigegeben: 250, beleg: 250, datum: "2026-12-03", fall: "exact" },
+  { nr: 23, maId: "m07", baustelle: "B06", freigegeben: 250, beleg: 250, datum: "2026-12-03", fall: "Beleg multiple" },
+  { nr: 24, maId: "m15", baustelle: "B06", freigegeben: 500, beleg: 500, datum: "2026-12-05", fall: "OCR correct" },
+  { nr: 25, maId: "m05", baustelle: "B07", freigegeben: 225, beleg: 200, datum: "2026-11-27", fall: "Beleg inférieur → Lohnabzug", lohnabzug: 25 },
+  { nr: 26, maId: "m04", baustelle: "B07", freigegeben: 300, beleg: 300, datum: "2026-12-01", fall: "exact" },
+  { nr: 27, maId: "m07", baustelle: "B07", freigegeben: 300, beleg: 300, datum: "2026-11-30", fall: "Umweg" },
   // Les compléments qui portent les 30+ Anfragen (montants inclus dans les cibles ci-dessus par fractionnement).
-  { nr: 28, maId: "m05", baustelle: "B01", freigegeben: 0, beleg: 0, datum: "2026-09-30", fall: "adresse invalide → refus", refus: true },
-  { nr: 29, maId: "m13", baustelle: "B04", freigegeben: 0, beleg: 0, datum: "2026-10-01", fall: "véhicule TÜV expiré → refus", refus: true },
-  { nr: 30, maId: "m09", baustelle: "B02", freigegeben: 0, beleg: 0, datum: "2026-10-03", fall: "confirmed shift obligatoire → refus", refus: true },
-  { nr: 31, maId: "m03", baustelle: "B01", freigegeben: 0, beleg: 0, datum: "2026-10-04", fall: "offline sans km → refus", refus: true },
-  { nr: 32, maId: "m14", baustelle: "B06", freigegeben: 0, beleg: 0, datum: "2026-10-06", fall: "brouillon persistant, jamais envoyé", entwurf: true },
+  { nr: 28, maId: "m05", baustelle: "B01", freigegeben: 0, beleg: 0, datum: "2026-12-02", fall: "adresse invalide → refus", refus: true },
+  { nr: 29, maId: "m13", baustelle: "B04", freigegeben: 0, beleg: 0, datum: "2026-12-03", fall: "véhicule TÜV expiré → refus", refus: true },
+  { nr: 30, maId: "m09", baustelle: "B02", freigegeben: 0, beleg: 0, datum: "2026-12-05", fall: "confirmed shift obligatoire → refus", refus: true },
+  { nr: 31, maId: "m03", baustelle: "B01", freigegeben: 0, beleg: 0, datum: "2026-12-06", fall: "offline sans km → refus", refus: true },
+  { nr: 32, maId: "m14", baustelle: "B06", freigegeben: 0, beleg: 0, datum: "2026-12-08", fall: "brouillon persistant, jamais envoyé", entwurf: true },
 ];
 const VORSCHUESSE = [
-  { maId: "m01", betrag: 300, beantragtAm: "2026-09-24", abgezogenAm: "2026-10-07", monat: "2026-10" },
-  { maId: "m04", betrag: 200, beantragtAm: "2026-09-25", abgezogenAm: "2026-10-07", monat: "2026-10" },
-  { maId: "m07", betrag: 250, beantragtAm: "2026-09-25", abgezogenAm: "2026-10-07", monat: "2026-10" },
-  { maId: "m12", betrag: 150, beantragtAm: "2026-09-28", abgezogenAm: "2026-10-07", monat: "2026-10" },
-  { maId: "m14", betrag: 400, beantragtAm: "2026-09-24", abgezogenAm: "2026-10-07", monat: "2026-10" },
+  { maId: "m01", betrag: 300, beantragtAm: "2026-11-26", abgezogenAm: "2026-12-09", monat: "2026-12" },
+  { maId: "m04", betrag: 200, beantragtAm: "2026-11-27", abgezogenAm: "2026-12-09", monat: "2026-12" },
+  { maId: "m07", betrag: 250, beantragtAm: "2026-11-27", abgezogenAm: "2026-12-09", monat: "2026-12" },
+  { maId: "m12", betrag: 150, beantragtAm: "2026-11-30", abgezogenAm: "2026-12-09", monat: "2026-12" },
+  { maId: "m14", betrag: 400, beantragtAm: "2026-11-26", abgezogenAm: "2026-12-09", monat: "2026-12" },
 ];
 const RECHNUNGEN = [
-  { baustelle: "B01", nr: "RE-VT2609-9001", betrag: 34400, von: "2026-09-24", bis: "2026-10-07", bezahlt: true, phase: "A1" },
-  { baustelle: "B02", nr: "RE-VT2609-9002", betrag: 27500, von: "2026-09-24", bis: "2026-10-07", bezahlt: true, phase: "A1" },
-  { baustelle: "B03", nr: "RE-VT2609-9003", betrag: 28000, von: "2026-09-24", bis: "2026-10-07", bezahlt: true, phase: "A1" },
-  { baustelle: "B03", nr: "RE-VT2609-9003-N1", betrag: 2600, von: "2026-09-29", bis: "2026-10-07", bezahlt: true, phase: "A3", gestelltAm: "2026-10-06", nachtrag: "Stunden über Soll + zusätzliches Fahrzeug" },
-  { baustelle: "B04", nr: "RE-VT2609-9004", betrag: 18500, von: "2026-09-24", bis: "2026-10-07", bezahlt: true, phase: "A1" },
-  { baustelle: "B05", nr: "RE-VT2609-9005", betrag: 21000, von: "2026-09-24", bis: "2026-10-07", bezahlt: true, phase: "A3", gestelltAm: "2026-10-05", hinweis: "Rechnung initialement absente : B05 est UNVOLLSTÄNDIG jusqu'au 05.10." },
-  { baustelle: "B06", nr: "RE-VT2609-9006", betrag: 38600, von: "2026-09-24", bis: "2026-10-07", bezahlt: true, phase: "A1" },
-  { baustelle: "B07", nr: "RE-VT2609-9007", betrag: 18700, von: "2026-09-24", bis: "2026-10-07", bezahlt: true, phase: "A3", gestelltAm: "2026-10-06", hinweis: "B07 : la Rechnung storniert RE-VT2609-9007-S est essayée le 05.10. et refusée (scénario d'écran) ; celle-ci est la bonne." },
+  { baustelle: "B01", nr: "RE-VT2609-9001", betrag: 34400, von: "2026-11-26", bis: "2026-12-09", bezahlt: true, phase: "A1" },
+  { baustelle: "B02", nr: "RE-VT2609-9002", betrag: 27500, von: "2026-11-26", bis: "2026-12-09", bezahlt: true, phase: "A1" },
+  { baustelle: "B03", nr: "RE-VT2609-9003", betrag: 28000, von: "2026-11-26", bis: "2026-12-09", bezahlt: true, phase: "A1" },
+  { baustelle: "B03", nr: "RE-VT2609-9003-N1", betrag: 2600, von: "2026-12-01", bis: "2026-12-09", bezahlt: true, phase: "A3", gestelltAm: "2026-12-08", nachtrag: "Stunden über Soll + zusätzliches Fahrzeug" },
+  { baustelle: "B04", nr: "RE-VT2609-9004", betrag: 18500, von: "2026-11-26", bis: "2026-12-09", bezahlt: true, phase: "A1" },
+  { baustelle: "B05", nr: "RE-VT2609-9005", betrag: 21000, von: "2026-11-26", bis: "2026-12-09", bezahlt: true, phase: "A3", gestelltAm: "2026-12-07", hinweis: "Rechnung initialement absente : B05 est UNVOLLSTÄNDIG jusqu'au 07.12." },
+  { baustelle: "B06", nr: "RE-VT2609-9006", betrag: 38600, von: "2026-11-26", bis: "2026-12-09", bezahlt: true, phase: "A1" },
+  { baustelle: "B07", nr: "RE-VT2609-9007", betrag: 18700, von: "2026-11-26", bis: "2026-12-09", bezahlt: true, phase: "A3", gestelltAm: "2026-12-08", hinweis: "B07 : la Rechnung storniert RE-VT2609-9007-S est essayée le 07.12. et refusée (scénario d'écran) ; celle-ci est la bonne." },
 ];
 
 // ------------------------------------------------------------
@@ -593,7 +673,7 @@ for (const m of MITARBEITER) {
     const k2 = kal.zellen.find((z) => z.bs === s.baustelle).k;
     je[k2] = r2(je[k2] + 7.5 * (wahl.G + zusatzVon(m, wahl.nacht)) * 1.25 + nachtZuschlag(s.datum, wahl.G + zusatzVon(m, wahl.nacht)));
   }
-  bericht.push({ ma: m.nr, G: wahl.G, nacht: wahl.nacht, hors: !!wahl.horsBornen,
+  bericht.push({ ma: m.nr, G: wahl.G, nacht: wahl.nacht, hors: !!wahl.horsBornen, kandidaten: wahl.kandidaten,
     zellen: kal.zellen.map((z) => ({ bs: z.bs, ziel: z.ziel, fest: je[z.k], luecke: r2(z.ziel - je[z.k]) })) });
 }
 // Les cinq codes de chaque homme sont-ils tous travaillés ?
@@ -643,7 +723,11 @@ const statistikPool = statistikAufteilen();
 const datensatz = {
   _: "VT2609 · le SOL du cahier V10 complet sur 14 jours (docs/AUTOPILOT/VT2609/CAHIER-V10-14-TAGE.md), GÉNÉRÉ par generieren.mjs — ne pas éditer à la main : la spécification est dans le générateur, ce fichier est son dépliage. Les cibles sont celles du cahier ; les minutes des Ausgleich et les deltas des Schichten justierbar sont DÉRIVÉS par _orakel-ableiten.test.js.",
   lauf: "VT2609", runId: "VT2609-V10-360-14T", erzeugt: new Date().toISOString().slice(0, 10),
-  periode: { von: TAGE[0], bis: TAGE[TAGE.length - 1], monate: ["2026-09", "2026-10"], tage: 14 },
+  // 08.10.2026 · LAUF 3 : la fenêtre nomme ses dimanches et ses samedis dans le SOL. Avant, le
+  // banc et la dérivation les recopiaient chacun de son côté, et un changement de fenêtre laissait
+  // deux listes derrière lui. Une valeur, un écrivain.
+  periode: { von: TAGE[0], bis: TAGE[TAGE.length - 1], monate: ["2026-11", "2026-12"], tage: 14,
+    sonntage: [...SONNTAGE], samstage: [...SAMSTAGE] },
   phasen: PHASEN, abschnitte: ABSCHNITTE,
   regeln: { arrondi_lohnkonfig: "none", nurBestaetigt: true, taux_multiples_de: 0.4, dokumentRegel: "auch_fehlend" },
   profile: [
@@ -668,10 +752,12 @@ const datensatz = {
     sprache: m.sprache, vertrag: m.vertrag, steuerklasse: m.steuerklasse, lohnkostenZiel: m.lohnkosten,
     funktionen: m.funktionen.map((c) => FUNKTIONEN[c]), grundlohn: grundloehne[m.id], zusaetze: Object.fromEntries(Object.entries(m.zusaetze || {}).map(([c, z]) => [String(c), z])),
     urlaubKonto: { jahr: 2026, anspruch: m.vertrag.startsWith("teilzeit") ? 14 : 28, uebertrag: 1, genommen: 6 },
-    azkVormonat: { "2026-09": [4, -2, 6, 0, 2, -1, 3, 1, -3, 5, 0, 2, -2, 4, 1][+m.nr.slice(1) - 1] },
+    // Le Vormonat du PREMIER mois de la fenêtre : décembre reprend l'AZK de novembre que le lauf
+    // produit lui-même, novembre reprend celui-ci, posé au sol.
+    azkVormonat: { "2026-11": [4, -2, 6, 0, 2, -1, 3, 1, -3, 5, 0, 2, -2, 4, 1][+m.nr.slice(1) - 1] },
     austritt: m.austritt || null,
     abzuege: [
-      ...VORSCHUESSE.filter((v) => v.maId === m.id).map((v) => ({ art: "vorschuss", betrag: v.betrag, monat: v.monat, beantragtAm: v.beantragtAm, abgezogenAm: v.abgezogenAm, grund: "Vorschuss September" })),
+      ...VORSCHUESSE.filter((v) => v.maId === m.id).map((v) => ({ art: "vorschuss", betrag: v.betrag, monat: v.monat, beantragtAm: v.beantragtAm, abgezogenAm: v.abgezogenAm, grund: "Vorschuss November" })),
       // Le mois du Lohnabzug est celui du JOUR où le Kraftstoff le propose (Drehbuch : Beleg + 3 jours) —
       // l'écran ne choisit pas de mois, le dépôt prend `monatKey()` du jour (repository.lohnabzugVorschlagen).
       ...KRAFTSTOFF.filter((k) => k.maId === m.id && k.lohnabzug).map((k) => ({ art: "kraftstoff", betrag: k.lohnabzug, monat: (() => { const d = new Date(k.datum + "T12:00:00Z"); d.setUTCDate(d.getUTCDate() + 3); return d.toISOString().slice(0, 7); })(), anfrageNr: k.nr, baustelle: k.baustelle, grund: `Tankbeleg-Differenz Anfrage ${k.nr}` })),
@@ -687,7 +773,10 @@ const datensatz = {
       { id: "z-fei", name: "Feiertagszuschlag", proz: 125, typ: "feiertag", von: "", bis: "", tage: [], aktiv: true, lohnart: 8102 },
       { id: "z-sa", name: "Samstagszuschlag", proz: 20, typ: "tag", von: "", bis: "", tage: [5], aktiv: false, lohnart: 8103 },
     ],
-    feiertage: [FEIERTAG],
+    // 08.10.2026 · LAUF 3 : la fenêtre du 26.11 au 09.12 n'a aucun Feiertag. La liste sort VIDE
+    // (et non avec un `null` dedans, que `new Set(...)` accepterait et qu'`isoDay(d)` ne trouverait
+    // jamais) ; la règle z-fei reste active et ne mord sur rien, ce qui est le fait du calendrier.
+    feiertage: FEIERTAG ? [FEIERTAG] : [],
   },
   vma: { satz: 14, abStunden: 8 }, nachweisSaetze: { uez: 25 },
   baustellen: BAUSTELLEN.map((b) => ({ key: b.key, name: b.name, anr: b.anr, kunde: b.kunde, adresse: b.adresse, erloes: b.erloes, profil: b.rolle,
@@ -696,15 +785,15 @@ const datensatz = {
   fahrzeuge: FAHRZEUGE.map((f) => ({ id: f.id, kennzeichen: f.kennzeichen, name: f.name, typ: f.typ, verbrauch: f.verbrauch, tuevBis: f.tuevBis, adac: false, leasing: f.leasing })),
   fahrzeugZuordnung: FAHRZEUGE.map((f) => ({ fahrzeugId: f.id, maId: f.fahrer })),
   fuhrparkEreignisse: [
-    { id: "vt2609-erg-panne", fahrzeugId: "vt2609-fz-06", typ: "panne", datum: "2026-09-29", beschreibung: "Panne auf der Fahrt zur Baustelle B06 — Getriebe", kosten: 2200, baustelle: "B06", kfzKostenRef: "Reparatur nach Panne — Getriebe" },
-    { id: "vt2609-erg-tuev", fahrzeugId: "vt2609-fz-07", typ: "tuev", datum: "2026-10-05", beschreibung: "TÜV-Nachuntersuchung", kosten: 0, baustelle: "B07" },
+    { id: "vt2609-erg-panne", fahrzeugId: "vt2609-fz-06", typ: "panne", datum: "2026-12-01", beschreibung: "Panne auf der Fahrt zur Baustelle B06 — Getriebe", kosten: 2200, baustelle: "B06", kfzKostenRef: "Reparatur nach Panne — Getriebe" },
+    { id: "vt2609-erg-tuev", fahrzeugId: "vt2609-fz-07", typ: "tuev", datum: "2026-12-07", beschreibung: "TÜV-Nachuntersuchung", kosten: 0, baustelle: "B07" },
   ],
   kfzKosten: KFZ_KOSTEN,
   dokumente: {
     ausgestelltAm: "2026-01-15", ablaufAm: "2027-12-31",
     ablaufend: [
-      { maId: "m06", typIndex: 0, ablaufAm: "2026-09-30", warum: "Klärung « Dokument » (AH) et chaîne C2 : expire au milieu de la fenêtre" },
-      { maId: "m12", typIndex: 1, ablaufAm: "2026-10-04", warum: "seuil J-7 franchi le 27.09 dans la fenêtre (BA)" },
+      { maId: "m06", typIndex: 0, ablaufAm: "2026-12-02", warum: "Klärung « Dokument » (AH) et chaîne C2 : expire au milieu de la fenêtre" },
+      { maId: "m12", typIndex: 1, ablaufAm: "2026-12-06", warum: "seuil J-7 franchi le 29.11 dans la fenêtre (BA)" },
     ],
   },
   unterkuenfte: UNTERKUENFTE,
@@ -732,7 +821,7 @@ const datensatz = {
 //  que des jours plus tard, a l'ecran, sous une forme meconnaissable :
 //    . nr 16 - M10 sur un chantier ou il n'a jamais de Schicht ;
 //    . nr 22 - M07 le jour meme de sa Krankmeldung ;
-//    . nr 12 - M11 le 05.10, jour de son Urlaub.
+//    . nr 12 - M11 le 05.10 (07.12 depuis le LAUF 3), jour de son Urlaub.
 //  En cherchant la troisieme, le 13.09, on a compte les autres : HUIT des
 //  trente-deux Anfragen du monde tombent un jour d'absence, ou sur un chantier
 //  ou l'homme ne travaille pas ce jour-la. Le quart.
@@ -756,42 +845,109 @@ const datensatz = {
 //  `entwurf` n'est deposee par personne : elle ne demande aucune Schicht et
 //  n'est pas controlee ici.
 //
-//  TANT QUE LES HUIT NE SONT PAS TRANCHEES, il NOMME sans arreter la
-//  generation (JOSAN_WELT_STRENG=1 le rend bloquant) : arreter aujourd'hui
-//  empecherait de regenerer le monde d'une campagne en cours, et le remede
-//  serait pire que le mal.
+//  IL REFUSE, DESORMAIS. 08.10.2026, LAUF 3. Les huit cas de septembre sont
+//  tranches : la table KRAFTSTOFF porte des dates travaillees, et le controle
+//  passe sur la fenetre du 26.11. Il n'a donc plus de raison de se contenter
+//  de NOMMER : il arrete la generation (code 1) et n'ecrit pas datensatz.json.
+//  Un monde qui se contredit ne doit pas pouvoir naitre, parce que le defaut
+//  ne se lit plus a l'ecran sous une forme reconnaissable : il se lit comme
+//  trois rouges qui accusent l'application.
+//  JOSAN_WELT_LASCH=1 le ramene a l'ancien comportement (nommer sans
+//  arreter), pour la seule raison qui l'ait jamais justifie : regenerer le
+//  monde d'une campagne DEJA EN COURS, ou l'immobilisme couterait plus que
+//  l'incoherence. Ce n'est pas un raccourci pour poser une date fausse.
+//
+//  IL JUGE QUATRE FAMILLES DE DEPENSES, et pas seulement le carburant, parce
+//  que l'ecran de depot de chacune n'offre que des journees reelles :
+//    1. la Kraftstoff-Anfrage et son Tankbeleg - sur la Baustelle meme, car
+//       l'homme demande depuis SA Schicht et depose depuis son Nachweis ;
+//    2. la sortie de Material (Ausgabe) - sur la Baustelle meme, car
+//       l'article est remis sur place, au destinataire nomme ;
+//    3. ce qui advient de l'article (Rueckgabe, Schaden, Verlust) - une
+//       journee de travail, n'importe ou : on rend au depot, pas au chantier ;
+//    4. le Vorschuss (beantragtAm) - une journee de travail, n'importe ou :
+//       c'est un Antrag, il ne s'accroche a aucun chantier.
+//  Une journee de BUREAU compte comme une journee de travail pour 3 et 4.
+//
+//  CE QU'IL A TROUVE LE JOUR OU ON L'A ETENDU. Onze sorties de Material sur
+//  vingt-quatre tombaient un jour d'absence, ou sur un chantier ou l'homme
+//  n'avait aucune Schicht : a03, a13, a16, a17, a18, a22, a23 (Ausgabe), a19
+//  (Rueckgabe), a07 (Schaden), a10 et a14 (Verlust). Elles etaient la DEPUIS
+//  SEPTEMBRE, invisibles, parce que le controle ne regardait que le carburant.
+//  Aucun euro n'a bouge pour les corriger : le cout d'un article tient a sa
+//  Baustelle, a sa quantite et a son prix, jamais a sa date. Seules les dates
+//  ont bouge, dans le MEME acte, vers le jour le plus proche ou l'homme est
+//  bien la. Un seul cas n'etait pas une affaire de date : a23 remettait un
+//  Signalmittel de B07 a M10, qui n'a aucune cellule sur B07 et n'y travaille
+//  JAMAIS. L'article reste sur B07 - la Checkliste et le Leistungsnachweis de
+//  B07 le portent - et change de destinataire pour M04, qui y est le 01.12.
 // ============================================================
+/** `baustelle` nomme : la Schicht doit etre SUR ce chantier. `baustelle` a null : une journee de
+ *  travail suffit, Schicht ou Bureau. Un jour hors fenetre est un defaut a part entiere : le
+ *  calendrier n'en porte aucune trace, et « aucune Schicht » serait une raison trompeuse. */
 const jourValide = (maId, datum, baustelle) => {
   const k = welt.kalender[maId];
   if (!k) return { ok: false, grund: "aucun calendrier pour cet homme" };
+  if (!datum) return { ok: false, grund: "aucune date" };
+  if (!TAGE.includes(datum)) return { ok: false, grund: "hors de la fenetre " + TAGE[0] + " au " + TAGE[TAGE.length - 1] };
   const abs = (k.abwesenheit || []).find((a) => datum >= a.von && datum <= a.bis);
   if (abs) return { ok: false, grund: "absent ce jour-la (" + abs.typ + ")" };
-  const duJour = (k.sonder || []).filter((x) => x.datum === datum);
-  if (!duJour.length) return { ok: false, grund: "aucune Schicht ce jour-la" };
+  // Un AUSGLEICH est une journee travaillee comme une autre : c'est une Zuweisung nommee du sol
+  // (162 = 140 Schichten + 22 Ausgleich), posee a 08:00 sur sa cellule, dont la duree est DERIVEE.
+  // Le dernier jour de la fenetre ne porte presque que des Ausgleich : les oublier ferait refuser
+  // toutes les Rueckgaben du dernier jour, que l'application accepte pourtant sans broncher.
+  const duJour = [...(k.sonder || []), ...(k.ausgleich || [])].filter((x) => x.datum === datum);
+  const buero = (k.buero || []).some((b) => b.datum === datum);
+  if (!duJour.length && !buero) return { ok: false, grund: "aucune Schicht ce jour-la" };
+  if (baustelle == null) return { ok: true };
   if (!duJour.some((x) => x.baustelle === baustelle))
-    return { ok: false, grund: "ce jour-la il est sur " + duJour.map((x) => x.baustelle).join(", ") + ", pas sur " + baustelle };
+    return { ok: false, grund: "ce jour-la il est sur " + (duJour.map((x) => x.baustelle).join(", ") || "le bureau seul") + ", pas sur " + baustelle };
   return { ok: true };
 };
-const incoherentes = KRAFTSTOFF
-  .filter((k) => !k.refus && !k.entwurf)
-  .map((k) => ({ k, v: jourValide(k.maId, k.datum, k.baustelle) }))
+/** Chaque depense du sol avec le jour et le lieu qu'elle exige. Une Anfrage `refus` ou `entwurf`
+ *  n'est deposee par personne : elle ne demande aucune Schicht et n'est pas jugee ici. */
+const AUSGABEN_PRUEFEN = [
+  ...KRAFTSTOFF.filter((k) => !k.refus && !k.entwurf).map((k) => ({
+    art: "Kraftstoff-Anfrage", nr: "nr " + k.nr, maId: k.maId, datum: k.datum, baustelle: k.baustelle, tabelle: "KRAFTSTOFF" })),
+  ...KRAFTSTOFF.filter((k) => !k.refus && !k.entwurf && k.beleg > 0).map((k) => ({
+    art: "Tankbeleg", nr: "nr " + k.nr, maId: k.maId, datum: k.belegAm || k.datum, baustelle: k.baustelle, tabelle: "KRAFTSTOFF (belegAm)" })),
+  ...MATERIAL.ausgaben.map((a) => ({
+    art: "Material-Ausgabe", nr: a.id, maId: a.maId, datum: a.datum, baustelle: a.baustelle, tabelle: "MATERIAL.ausgaben" })),
+  ...MATERIAL.ausgaben.filter((a) => a.rueckgabe).map((a) => ({
+    art: "Material-Rueckgabe", nr: a.id, maId: a.maId, datum: a.rueckgabe, baustelle: null, tabelle: "MATERIAL.ausgaben (rueckgabe)" })),
+  ...MATERIAL.ausgaben.filter((a) => a.schaden).map((a) => ({
+    art: "Material-Schaden", nr: a.id, maId: a.maId, datum: a.schaden, baustelle: null, tabelle: "MATERIAL.ausgaben (schaden)" })),
+  ...MATERIAL.ausgaben.filter((a) => a.verlust).map((a) => ({
+    art: "Material-Verlust", nr: a.id, maId: a.maId, datum: a.verlust, baustelle: null, tabelle: "MATERIAL.ausgaben (verlust)" })),
+  ...VORSCHUESSE.map((v) => ({
+    art: "Vorschuss", nr: v.maId, maId: v.maId, datum: v.beantragtAm, baustelle: null, tabelle: "VORSCHUESSE (beantragtAm)" })),
+];
+const incoherentes = AUSGABEN_PRUEFEN
+  .map((d) => ({ d, v: jourValide(d.maId, d.datum, d.baustelle) }))
   .filter((x) => !x.v.ok);
 if (incoherentes.length) {
   console.error("");
-  console.error("VT2609 - MONDE INCOHERENT : " + incoherentes.length + " depense(s) de carburant posee(s) un jour non travaille.");
-  for (const { k, v } of incoherentes) {
-    const jours = [...new Set(((welt.kalender[k.maId] || {}).sonder || [])
-      .filter((x) => x.baustelle === k.baustelle).map((x) => x.datum))].sort();
-    console.error("  nr " + String(k.nr).padEnd(3) + " " + k.maId + " . " + k.baustelle + " . " + k.datum + " - " + v.grund);
-    console.error("         jours travailles sur " + k.baustelle + " : " + (jours.join(", ") || "aucun"));
+  console.error("VT2609 - MONDE INCOHERENT : " + incoherentes.length + " depense(s) posee(s) un jour non travaille.");
+  for (const { d, v } of incoherentes) {
+    const sonder = ((welt.kalender[d.maId] || {}).sonder || []);
+    const jours = [...new Set((d.baustelle == null ? sonder : sonder.filter((x) => x.baustelle === d.baustelle)).map((x) => x.datum))].sort();
+    console.error("  " + d.art.padEnd(19) + " " + String(d.nr).padEnd(6) + " " + d.maId
+      + " . " + (d.baustelle || "sans chantier") + " . " + (d.datum || "sans date") + " - " + v.grund);
+    console.error("      jours travailles " + (d.baustelle ? "sur " + d.baustelle : "en tout") + " : " + (jours.join(", ") || "aucun"));
+    console.error("      a corriger dans " + d.tabelle);
   }
   console.error("");
   console.error("Une depense se pose un jour travaille : l'ecran de depot n'offre que ceux-la.");
-  console.error("Corriger la date (ou le chantier) dans la table KRAFTSTOFF, puis regenerer.");
+  console.error("Corriger la date (ou le chantier), puis regenerer. datensatz.json n'a PAS ete ecrit.");
   console.error("");
-  if (process.env.JOSAN_WELT_STRENG === "1") process.exit(1);
+  if (process.env.JOSAN_WELT_LASCH !== "1") process.exit(1);
 }
 
 writeFileSync(ZIEL_PFAD, JSON.stringify(datensatz, null, 2) + "\n");
 console.log(`VT2609 · datensatz.json écrit — ${geloest} cellules avec solution dérivée — ${welt.zuweisungen} Zuweisungen, ${MITARBEITER.length} MA, ${BAUSTELLEN.length} Baustellen, ${KRAFTSTOFF.length} Kraftstoff-Anfragen, ${MATERIAL.ausgaben.length} Ausgaben`);
 for (const r of bericht) console.log(`${r.ma} G=${r.G.toFixed(2)}${r.nacht != null ? " nuit " + FUNKTIONEN[r.nacht] : ""}${r.hors ? " ⚠ HORS BORNES" : ""} · ` + r.zellen.map((z) => `${z.bs} cible ${z.ziel} fixe ${z.fest.toFixed(2)} écart ${z.luecke.toFixed(2)}`).join(" | "));
+for (const r of bericht) if (r.hors && r.kandidaten) {
+  console.log(`
+${r.ma} · aucun Grundlohn ne tient les bornes [80, 560]. Les candidats :`);
+  for (const k of r.kandidaten) console.log(`  G=${k.G.toFixed(2)} ` + k.luecken.map((l) => `${l.bs} ${l.luecke.toFixed(2)}`).join(" | "));
+}

@@ -47,7 +47,73 @@ import {
 
 const txt = (v) => String(v == null ? "" : v).trim();
 
-export const RECHT_ART = Object.freeze({ FUNKTION: "funktion", PROFIL: "profil", KUNDE: "kunde" });
+export const RECHT_ART = Object.freeze({ FUNKTION: "funktion", PROFIL: "profil", KUNDE: "kunde", ZEILE: "zeile" });
+
+// ============================================================
+//  08.10.2026 · Wortlaut 510 — LA LIGNE DU MITARBEITER EST UNE ZONE.
+//
+//  « On ne peut tjts pas unterschreiben...regarde a l ecran..ce n est pas
+//  possible. Il ya pas d ecran » (Wilfrid, CEO, 14 h 56, capture d'un vrai
+//  compte Mitarbeiter en production, sur un Tagesnachweis FSG).
+//
+//  LA CAUSE MESURÉE (banc wortlaut-510, l'état de la capture reproduit sur le
+//  plan de la démo : une personne « C », sans A-Nummer, interne Nr. vide,
+//  document dérivé par planFolger). Le FWD et le FSG n'ont AUCUNE zone pour
+//  la personne de la ligne : `zonenVon` rend papier-1, papier-2, auftraggeber
+//  (kunde) et vorgesetzter (profil). La Sakra n'y signe rien dans l'app, elle
+//  ne peut que « faire signer le Bauüberwacher ». Sa signature à elle, sur ce
+//  formulaire, est la CASE DE SA LIGNE (« Meine Angaben sind vollständig und
+//  richtig · Unterschrift Mitarbeiter »), que le concept du 01.10 avait
+//  rangée parmi les obligations manuscrites (`papierpflicht`). Décision 448 :
+//  « on signe directement dans l'app sur le Leistungsnachweis ». Donc :
+//  chaque ligne non vide d'une table dont une colonne porte
+//  `papierpflicht: "mitarbeiter"` devient une zone de l'app, signable par la
+//  personne de la ligne, par son nom (la ligne ne porte pas d'identifiant).
+//
+//  CE QUE CES ZONES NE CHANGENT PAS. Elles n'entrent pas dans le total
+//  digital (`vollstaendig`, qui fige le document et déclenche le retour au
+//  manager) : une ligne reste signable sur le papier, et la feuille à moitié
+//  signée à la main reste un chemin entier. Une ligne signée dans l'app sort
+//  simplement de l'obligation manuscrite (`papierPflichten`).
+// ============================================================
+export const ZEILE_ZONE_PREFIX = "zeile:";
+
+/** L'identifiant d'une zone de ligne : « zeile:<table>:<index> ». */
+export const zeileZoneId = (tabelle, index) => `${ZEILE_ZONE_PREFIX}${txt(tabelle)}:${Number(index)}`;
+
+/** La table et l'index d'une zone de ligne, ou `null`. */
+export function zeileAusZoneId(id) {
+  const m = /^zeile:([^:]+):(\d+)$/.exec(txt(id));
+  return m ? { tabelle: m[1], index: Number(m[2]) } : null;
+}
+
+/** Les zones de ligne d'un document : une par ligne non vide des tables
+ *  dont une colonne est l'obligation manuscrite du Mitarbeiter. */
+export function zeilenZonen(gabarit, dokument) {
+  const T = dokument && dokument.tabellen && typeof dokument.tabellen === "object" ? dokument.tabellen : null;
+  if (!T || !gabarit || !Array.isArray(gabarit.abschnitte)) return [];
+  const out = [];
+  for (const a of gabarit.abschnitte) {
+    if (!a || txt(a.art) !== "tabelle" || !txt(a.tabelle)) continue;
+    const spalte = (Array.isArray(a.spalten) ? a.spalten : []).find((c) => c && txt(c.papierpflicht) === "mitarbeiter");
+    if (!spalte) continue;
+    const roh = T[txt(a.tabelle)];
+    if (!Array.isArray(roh)) continue;
+    roh.forEach((r, i) => {
+      if (!r || typeof r !== "object" || r.leer === true) return;
+      const name = txt(r.name);
+      if (!name) return;
+      const kurz = txt(spalte.label).split("\n").pop() || "Unterschrift Mitarbeiter";
+      out.push({
+        id: zeileZoneId(a.tabelle, i), label: `${kurz} · ${name}`,
+        recht: { art: RECHT_ART.ZEILE, name }, papier: false, art: UNTERSCHRIFT_ART.ZONE,
+        kennung: null, blockschrift: null, artErklaert: true, artWiderspruch: false,
+        zeile: { tabelle: txt(a.tabelle), index: i, name, spalte: txt(spalte.feld) },
+      });
+    });
+  }
+  return out;
+}
 
 /**
  *  01.10.2026 · concept LN digital §4 — LES TROIS ARTS D'UN ÉLÉMENT DU BLOC
@@ -68,8 +134,10 @@ export const SAKRA_CODES = Object.freeze(["150", "175", "325", "350"]);
 
 /** Les zones d'un gabarit, telles que la porte les juge. Une zone sans `id`
  *  n'est pas perdue : elle se signe sur le papier (`papier: true`). */
-export function zonenVon(gabarit) {
+export function zonenVon(gabarit, dokument = null) {
   const liste = gabarit && Array.isArray(gabarit.unterschriften) ? gabarit.unterschriften : [];
+  // Wortlaut 510 : avec le document, les lignes du Mitarbeiter sont des zones.
+  const zeilen = dokument ? zeilenZonen(gabarit, dokument) : [];
   return liste.filter(Boolean).map((u, i) => {
     const id = txt(u.id);
     const recht = u.recht && typeof u.recht === "object" ? u.recht : null;
@@ -96,7 +164,7 @@ export function zonenVon(gabarit) {
       papier: !digital, art, kennung: kennung || null, blockschrift,
       artErklaert: !!deklariert, artWiderspruch: widerspruch,
     };
-  });
+  }).concat(zeilen);
 }
 
 /**
@@ -137,9 +205,13 @@ export function papierPflichten(gabarit, dokument = null) {
       const wer = txt(c && c.papierpflicht);
       if (!wer) continue;
       const roh = T && Object.prototype.hasOwnProperty.call(T, txt(a.tabelle)) ? T[txt(a.tabelle)] : undefined;
+      // Wortlaut 510 : une ligne signée dans l'app n'est plus une obligation
+      // manuscrite. Quand toutes le sont, l'obligation est servie.
+      const signiert = new Set(((dokument && dokument.unterschriften) || []).map((u) => txt(u && u.zone)));
       const zeilen = Array.isArray(roh)
-        ? roh.filter((r) => r && typeof r === "object" && r.leer !== true).length
+        ? roh.filter((r, i) => r && typeof r === "object" && r.leer !== true && !signiert.has(zeileZoneId(a.tabelle, i))).length
         : null;
+      if (Array.isArray(roh) && roh.length && zeilen === 0) continue;
       out.push({
         id: `${txt(a.tabelle)}.${txt(c.feld)}`, label: txt(c.label).replace(/\n/g, " "),
         quelle: "spalte", wer, tabelle: txt(a.tabelle), spalte: txt(c.feld), zeilen,
@@ -261,6 +333,12 @@ export function darfZoneUnterschreiben(zone, person, dokument, einsaetze = [], {
   const name = txt(person && person.name);
   if (!name) return refus("ohne_person");
   const r = zone.recht || {};
+  // Wortlaut 510 — la ligne du Mitarbeiter : la personne de la ligne, par son
+  // nom (abgerechnet als, Wortlaut 245 : c'est ce nom que la ligne porte).
+  if (r.art === RECHT_ART.ZEILE) {
+    return gleicherName(txt(r.name), name) ? null
+      : refus("nicht_zustaendig", { zone: zone.id, personen: txt(r.name) ? [txt(r.name)] : [] });
+  }
   if (r.art === RECHT_ART.PROFIL) {
     const drole = txt(person && person.drole);
     return (r.drolen || []).includes(drole) ? null
@@ -335,8 +413,14 @@ export function unterschriftenStand(dokument, zonen, { papier = null } = {}) {
   const liste = Array.isArray(zonen) ? zonen : [];
   const signiert = new Map(((d && d.unterschriften) || []).map((u) => [u.zone, u]));
   const mit = liste.map((z) => ({ ...z, unterschrift: signiert.get(z.id) || null }));
-  const unterschrieben = mit.filter((z) => z.unterschrift).length;
-  const imApp = mit.filter((z) => !z.papier);
+  // Wortlaut 510 — les zones de ligne sont listées (chacune avec son pad),
+  // mais elles n'entrent pas dans le total digital : une ligne se signe dans
+  // l'app OU sur le papier, et le document ne se fige pas sur elles. Le
+  // compte `unterschrieben` est celui des zones du total (« 1 / 2 » compare
+  // deux fois le même ensemble) ; les lignes ont le leur.
+  const imApp = mit.filter((z) => !z.papier && !z.zeile);
+  const unterschrieben = imApp.filter((z) => z.unterschrift).length;
+  const zeilenUnterschrieben = mit.filter((z) => z.zeile && z.unterschrift).length;
   const digitalVoll = imApp.length > 0 && imApp.every((z) => z.unterschrift);
   // ------------------------------------------------------------
   //  01.10.2026 · concept LN digital §4 — LES CHAMPS D'IDENTIFICATION, lus de
@@ -386,7 +470,7 @@ export function unterschriftenStand(dokument, zonen, { papier = null } = {}) {
     }))]
     : null;
   return {
-    zonen: mit, gesamt: mit.length, unterschrieben,
+    zonen: mit, gesamt: mit.length, unterschrieben, zeilenUnterschrieben,
     imApp: imApp.length,
     offen: mit.filter((z) => !z.unterschrift).map((z) => z.id),
     offenImApp: imApp.filter((z) => !z.unterschrift).map((z) => z.id),

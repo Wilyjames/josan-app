@@ -24,7 +24,8 @@ import { nachweisReihe, kategorienAusDaten } from "../../../modules/lohn/nachwei
 import { ct } from "../../../modules/statistik/logic.js";
 import { DATENSATZ, KALENDER, PHASEN, phaseBis, baustelleName, satzVon } from "./welt.js";
 import { kalenderEntfalten } from "./kalender.js";
-import { mondeJusqua, mondeMitLohn, basis, zeile, transportMatrix, KEYS, MONATE, E2 } from "./messung.js";
+import { mondeJusqua, mondeMitLohn, basis, zeile, transportMatrix, KEYS, MONATE, E2,
+  wirtschaftJeBaustelle, bueroMonatJeMitarbeiter, tankgeldSeuil, lohnkonditionenDatiert } from "./messung.js";
 
 const MODUS = process.env.ORAKEL_ABLEITEN || "";
 const ORAKEL_PFAD = fileURLToPath(new URL("./orakel.json", import.meta.url));
@@ -51,9 +52,13 @@ const ZIEL = {
 };
 
 const MIN_M = 30; const MAX_M = 660; const MAX_D = 180;
-const SONNTAGE = new Set(["2026-09-27", "2026-10-04"]);
-const FEIERTAG = DATENSATZ.zuschlaege.feiertage[0];
-const faktor = (datum) => (datum === FEIERTAG ? 2.25 : SONNTAGE.has(datum) ? 1.5 : 1);
+// 08.10.2026 · LAUF 3 : les dimanches et les Feiertage se LISENT dans le sol, ils ne se
+// recopient plus. La fenêtre du 26.11 n'a aucun Feiertag ; `FEIERTAG` sort donc undefined, et
+// `datum === FEIERTAG` est faux pour toute date — le facteur reste 1,5 le dimanche et 1 ailleurs.
+// Écrit en dur, le jour du Feiertag de septembre aurait survécu au changement de fenêtre.
+const SONNTAGE = new Set(DATENSATZ.periode.sonntage);
+const FEIERTAGE = new Set(DATENSATZ.zuschlaege.feiertage || []);
+const faktor = (datum) => (FEIERTAGE.has(datum) ? 2.25 : SONNTAGE.has(datum) ? 1.5 : 1);
 function ctProMinute(satz, f = 1) {
   const c = (satz * f * 100) / 60;
   if (Math.abs(c - Math.round(c)) > 1e-9) throw new Error(`Satz ${satz} € × ${f} → ${c} ct/min n'est pas entier`);
@@ -136,6 +141,22 @@ describe.skipIf(MODUS !== "orakel")("dérivation · orakel.json", () => {
     o.lohnBaustelle = {};
     for (const key of KEYS) o.lohnBaustelle[key] = E2(bs.get(baustelleName(key)).lohnCt / 100);
     o.lohnTotal = E2(KEYS.reduce((s, k) => s + o.lohnBaustelle[k], 0));
+    // 08.10.2026 · LAUF 3, concept §7 : « le mois » est une valeur à plusieurs lecteurs, et le
+    // `lohnTotal` par mois en est le premier. Il se DÉRIVE du moteur du Lohn-Monat, mois par mois
+    // et homme par homme (Grundlohn des Schichten et des absences payées, plus les Zuschläge),
+    // jamais d'une part supposée de la fenêtre. La somme des deux mois est le MÊME argent que le
+    // Lohn par chantier et que le Lohn par homme : 91 500 €, lu une troisième fois, par le mois.
+    // C'est la raison du choix de cette fenêtre : les deux Lohn-Monate ne portent QUE ce lauf, et
+    // le mois se ferme donc au centime sans qu'on ait à retrancher le résidu d'un autre.
+    o.lohnJeMonat = { _: "Le Lohn du moteur par mois (Grundlohn + Zuschläge) — dérivé. Sa somme est le même "
+      + "91 500 € que le Lohn par chantier et que le Lohn par homme, lu une troisième fois." };
+    for (const monat of MONATE)
+      o.lohnJeMonat[monat] = E2(W.monat[monat].rows.reduce((s, A) => s + A.grund + A.zuschlagSum, 0));
+    o.lohnJeMonat.summe = E2(MONATE.reduce((s, mo) => s + o.lohnJeMonat[mo], 0));
+    o.zuschlaegeJeMonat = { _: "Les majorations du moteur par mois — dérivées ; leur somme est o.zuschlaege.summe." };
+    for (const monat of MONATE)
+      o.zuschlaegeJeMonat[monat] = E2(W.monat[monat].rows.reduce((s, A) => s + A.zuschlagSum, 0));
+    o.zuschlaegeJeMonat.summe = E2(MONATE.reduce((s, mo) => s + o.zuschlaegeJeMonat[mo], 0));
 
     const jeMann = {};
     for (const monat of MONATE) for (const A of W.monat[monat].rows) jeMann[A.maId] = E2((jeMann[A.maId] || 0) + A.grund + A.zuschlagSum);
@@ -152,8 +173,8 @@ describe.skipIf(MODUS !== "orakel")("dérivation · orakel.json", () => {
 
     o.bruttoJeMitarbeiter = { _: "Le Brutto de la surface chantier (berechneLohnMonat) : Schichten + absences payées au Grundlohn." };
     o.absenzenBezahlt = { _: "Krank / Urlaub / UP au Grundlohn nu (katBetrag) — Krank NON payé pour un Teilzeit (n°64, M12)." };
-    o.zuschlaege = { _: "Les majorations par homme et par mois : deux dimanches (27.09, 04.10), trois nuits (M03 01.10, M09 29.09, M14 02.10), le Feiertag 03.10." };
-    o.auszahlung = { _: "Brutto − Abzüge (Vorschüsse d'octobre, Kraftstoff-Abzüge de septembre)." };
+    o.zuschlaege = { _: `Les majorations par homme et par mois : les dimanches ${[...SONNTAGE].join(", ")}, trois nuits (M03 03.12, M09 01.12, M14 03.12)${FEIERTAGE.size ? ", le Feiertag " + [...FEIERTAGE].join(", ") : ", et AUCUN Feiertag dans la fenêtre"}.` };
+    o.auszahlung = { _: "Brutto − Abzüge (Vorschüsse retenus au dernier jour, Kraftstoff-Abzüge au mois du jour où le Kraftstoff les propose : Beleg + 3 jours)." };
     let summeKum = 0, summeAbs = 0, summeZu = 0;
     for (const m of DATENSATZ.mitarbeiter) {
       o.bruttoJeMitarbeiter[m.id] = {}; o.absenzenBezahlt[m.id] = {}; o.auszahlung[m.id] = {};
@@ -174,7 +195,7 @@ describe.skipIf(MODUS !== "orakel")("dérivation · orakel.json", () => {
     }
     o.bruttoJeMitarbeiter.summeKumuliert = summeKum; o.absenzenBezahlt.summe = summeAbs; o.zuschlaege.summe = summeZu;
 
-    o.abzuege = { _: "Vorschüsse (n°115 : demandés après le 15, retenus en octobre) et Kraftstoff-Abzüge (110 € au total, septembre) — deux portes, deux motifs." };
+    o.abzuege = { _: `Vorschüsse (n°115 : demandés dans l'acte 1, retenus au dernier jour ${DATENSATZ.periode.bis}) et Kraftstoff-Abzüge (290 € au total, au mois du jour où le Kraftstoff les propose : Beleg + 3 jours) — deux portes, deux motifs.` };
     let summeAbz = 0;
     for (const m of DATENSATZ.mitarbeiter) {
       for (const abz of m.abzuege || []) {
@@ -224,7 +245,7 @@ describe.skipIf(MODUS !== "orakel")("dérivation · orakel.json", () => {
       jeKategorie: jeKat,
     };
 
-    o.statistik = { _: "La Rentabilität par Baustelle (période « jahr », ancre 15.10.2026) — la matrice §5 I/J du cahier, au centime." };
+    o.statistik = { _: `La Rentabilität par Baustelle (période « jahr », ancre ${DATENSATZ.periode.bis}, le dernier jour de la fenêtre) — la matrice §5 I/J du cahier, au centime.` };
     for (const key of KEYS) {
       const z = zeile(W, key);
       o.statistik[key] = { erloes: E2(z.erloes), kosten: E2(z.kosten), lohn: E2(z.lohn), kraftstoff: E2(z.kraftstoff), material: E2(z.material),
@@ -294,6 +315,12 @@ describe.skipIf(MODUS !== "orakel")("dérivation · orakel.json", () => {
     }
     for (const m of DATENSATZ.mitarbeiter) expect(o.lohnEinsatzJeMitarbeiter[m.id], `${m.testRolle} · Lohnkosten`).toBe(ZIEL.lohnJeMitarbeiter[m.id]);
     expect(o.lohnTotal).toBe(ZIEL.lohnTotal);
+    // Le mois ne se devine pas : la somme des deux mois doit valoir le Brutto que le moteur rend,
+    // et chaque mois doit porter de l'argent — une fenêtre dont un mois serait vide ne jouerait
+    // pas le changement de mois, qui est la raison même de ce choix de fenêtre (concept §3).
+    expect(o.lohnJeMonat.summe, "le mois est une TROISIÈME lecture du même argent").toBe(ZIEL.lohnTotal);
+    for (const monat of MONATE) expect(o.lohnJeMonat[monat], `Lohn ${monat}`).toBeGreaterThan(0);
+    expect(o.zuschlaegeJeMonat.summe).toBe(o.zuschlaege.summe);
     expect(o.kosten.summe).toBe(ZIEL.kostenTotal);
     for (const [quelle, betrag] of Object.entries(ZIEL.kostenQuellen)) expect(o.kosten[quelle], `Kosten · ${quelle}`).toBe(betrag);
     expect(o.statistik.summe.erloes).toBe(ZIEL.erloesTotal);
@@ -305,6 +332,30 @@ describe.skipIf(MODUS !== "orakel")("dérivation · orakel.json", () => {
     expect(o.statistik.B04.defizit, "B04 est le chantier rouge").toBe(true);
     expect(o.vorRechnungen.B05.erloesFehlt && o.vorRechnungen.B07.erloesFehlt, "B05 et B07 unvollständig avant leurs Rechnungen").toBe(true);
     expect(o.vorRechnungen.B05.defizit || o.vorRechnungen.B07.defizit, "jamais un déficit artificiel").toBe(false);
+
+    // 08.10.2026 · LAUF 3, concept §7 et §9 phase 0 point 1 — LES SECTIONS NOUVELLES,
+    // dérivées des moteurs par les lecteurs de messung.js (agent SONDES D'ORACLE).
+    o.wirtschaft = { _: "Les trois niveaux d'Erlös et la complétude AVANT le mot déficit, par Baustelle (Wirtschaft.jsx) — dérivés de erloesStufenJeBaustelle/vollstaendigkeit/defizitUrteil, jamais recalculés ici." };
+    for (const key of KEYS) o.wirtschaft[key] = wirtschaftJeBaustelle(W, key);
+    // B04 est le chantier rouge (cible du cahier) : la complétude doit l'affirmer,
+    // pas seulement l'arithmétique brute (concept §7, « complétude avant le mot déficit »).
+    expect(["defizit_bestaetigt", "defizit_vermutet"], "B04 : la Wirtschaft affirme un déficit, avec son mot exact")
+      .toContain(o.wirtschaft.B04.urteil.urteil);
+
+    o.bueroMonat = { _: "La photo bueroLohnMonat() par mois et par homme de bureau — heures ERFASST, heures qui FONT FOI (geprueft), Bürolohn ou salaire fixe, Soll de la configuration (bueroSoll). Un homme sans ligne de bureau ce mois-là est ABSENT de la section, jamais un zéro inventé." };
+    for (const monat of MONATE) o.bueroMonat[monat] = bueroMonatJeMitarbeiter(W, monat);
+
+    o.tankgeldSeuil = await tankgeldSeuil();
+    expect(o.tankgeldSeuil.aktuell.tankAufmerksamkeitAbEuro, "clause 273 : seuil d'attention 150 €").toBe(150);
+    expect(o.tankgeldSeuil.aktuell.tankAufmerksamkeitAbTagen, "clause 273 : dès 2 jours").toBe(2);
+    expect(o.tankgeldSeuil.aktuell.tankHochAbEuro, "clause 273 : seuil dringend 400 €").toBe(400);
+    expect(o.tankgeldSeuil.aktuell.ruheHinweisAbTagenInFolge, "clause 273 : repos dès 5 jours de suite").toBe(5);
+
+    // Les conditions datées (E2, second taux au 01.12 pour deux hommes) sont un
+    // COMPLÉMENT DE STOCK écrit par le générateur mais non encore fusionné sur le
+    // staging (rapport de l'agent l3-welt, §pas_fait) : `seme` dit honnêtement si
+    // le sol les porte déjà ; aucune cible n'est vérifiée tant qu'il vaut faux.
+    o.lohnkonditionenDatiert = await lohnkonditionenDatiert();
 
     writeFileSync(ORAKEL_PFAD, JSON.stringify(o, null, 2) + "\n");
     console.log(`VT2609 · orakel.json écrit (${ORAKEL_PFAD})`);

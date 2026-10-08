@@ -1,0 +1,304 @@
+// ============================================================
+//  VT2609 · LE DREHBUCH VERSION 3 TIENT SON CONTRAT
+//
+//  CE BANC NE RECOPIE PAS LE GÉNÉRATEUR : il relit le FICHIER produit
+//  (docs/AUTOPILOT/VT2609/DREHBUCH-14-TAGE.json) et le confronte à des sources
+//  écrites AILLEURS et par d'autres :
+//    · le CONCEPT du LAUF 3 (§3 la fenêtre, §6 les quatorze chaînes et leur
+//      ligne de bilan, §5 bis la règle « un geste ou un motif ») ;
+//    · le SOL du monde (datensatz.json : la période, les trois actes) ;
+//    · l'INVENTAIRE de l'app (APP-STRUKTUR-LAUF-3.json, 1 300 éléments) ;
+//    · le fichier des MOTIFS, écrit à côté du Drehbuch.
+//  Chaque fait a son témoin contraire : un banc qui ne sait que dire « oui »
+//  ne dit rien.
+// ============================================================
+import { describe, it, expect } from "vitest";
+import { readFileSync } from "node:fs";
+
+const lire = (p) => JSON.parse(readFileSync(new URL(p, import.meta.url), "utf8"));
+const DREHBUCH = lire("../../../../docs/AUTOPILOT/VT2609/DREHBUCH-14-TAGE.json");
+const STRUKTUR = lire("../../../../docs/AUTOPILOT/VT2609/APP-STRUKTUR-LAUF-3.json");
+const MOTIVE = lire("../../../../docs/AUTOPILOT/VT2609/DECKUNG-MOTIVE-LAUF-3.json");
+const DATENSATZ = lire("./datensatz.json");
+
+/** Tous les gestes, à plat, avec leur jour et leur profil. */
+const GESTEN = [];
+for (const t of DREHBUCH.tage) {
+  for (const [profil, liste] of Object.entries(t.profile)) {
+    liste.forEach((g, index) => GESTEN.push({ ...g, tag: t.datum, profil, index }));
+  }
+}
+const MAILLONS = GESTEN.filter((g) => g.kette);
+const CHIFFRES = ["①", "②", "③", "④", "⑤", "⑥", "⑦", "⑧", "⑨", "⑩", "⑪", "⑫", "⑬", "⑭", "⑮"];
+
+describe("VT2609 · le Drehbuch v3, la fenêtre et les actes", () => {
+  it("la période du Drehbuch est celle du SOL, et le J0 est la veille du premier jour", () => {
+    expect(DREHBUCH.periode).toEqual(DATENSATZ.periode);
+    expect(DREHBUCH.version).toBe(3);
+    const veille = new Date(`${DATENSATZ.periode.von}T00:00:00`);
+    veille.setDate(veille.getDate() - 1);
+    const iso = `${veille.getFullYear()}-${String(veille.getMonth() + 1).padStart(2, "0")}-${String(veille.getDate()).padStart(2, "0")}`;
+    expect(DREHBUCH.j0).toBe(iso);
+  });
+
+  it("chaque jour du Drehbuch est dans la fenêtre du sol, et il y en a autant que de jours", () => {
+    expect(DREHBUCH.tage.length).toBe(DATENSATZ.periode.tage);
+    for (const t of DREHBUCH.tage) {
+      expect(t.datum >= DATENSATZ.periode.von).toBe(true);
+      expect(t.datum <= DATENSATZ.periode.bis).toBe(true);
+      // témoin contraire : un jour sans acte serait un jour hors des trois phases
+      expect(DATENSATZ.phasen.some((p) => t.datum >= p.von && t.datum <= p.bis)).toBe(true);
+      expect(t.akt).toBeTruthy();
+    }
+  });
+
+  it("le J0 ne porte AUCUN geste : il est hors de la fenêtre (c'est une lecture et une clôture)", () => {
+    expect(DREHBUCH.tage.some((t) => t.datum === DREHBUCH.j0)).toBe(false);
+  });
+
+  it("aucune date de septembre ou d'octobre ne survit dans le texte d'un geste", () => {
+    // La prose du cahier nommait septembre et octobre ; la fenêtre a changé.
+    // Un « 24.09. » ou un « Lohn septembre » resté dans un texte enverrait la
+    // recette sur un mois que le lauf ne joue pas.
+    const fautifs = GESTEN.filter((g) => /\b(?:0[1-9]|[12]\d|3[01])\.(?:09|10)\.|septembre|Septembre/.test(g.text));
+    expect(fautifs.map((g) => `${g.tag}|${g.profil}|${g.text.slice(0, 70)}`)).toEqual([]);
+  });
+
+  it("témoin contraire : le banc ci-dessus sait reconnaître une date de septembre quand il y en a une", () => {
+    expect(/\b(?:0[1-9]|[12]\d|3[01])\.(?:09|10)\.|septembre/.test("Lohn septembre, 24.09.")).toBe(true);
+  });
+});
+
+describe("VT2609 · les seize profils", () => {
+  it("le Drehbuch déclare seize profils, dont le Qualitätsmanager", () => {
+    expect(DREHBUCH.profile.length).toBe(16);
+    expect(DREHBUCH.profile).toContain("qm");
+  });
+
+  it("le Qualitätsmanager porte vraiment des gestes, et pas seulement une place dans la liste", () => {
+    const siens = GESTEN.filter((g) => g.profil === "qm");
+    expect(siens.length).toBeGreaterThan(5);
+    // et il tient la chaîne de la qualité, T7
+    expect(siens.some((g) => g.kette === "T7")).toBe(true);
+  });
+
+  it("aucun geste n'est posé sous un profil que le Drehbuch ne déclare pas", () => {
+    const inconnus = [...new Set(GESTEN.map((g) => g.profil))].filter((p) => !DREHBUCH.profile.includes(p));
+    expect(inconnus).toEqual([]);
+  });
+});
+
+describe("VT2609 · les quatorze chaînes transversales (concept §6)", () => {
+  const attendues = Array.from({ length: 14 }, (_, i) => `T${i + 1}`);
+
+  it("les quatorze chaînes T1 à T14 existent, et aucune autre", () => {
+    const vues = [...new Set(MAILLONS.map((g) => g.kette))].sort((a, b) => Number(a.slice(1)) - Number(b.slice(1)));
+    expect(vues).toEqual(attendues);
+  });
+
+  it("chaque chaîne a au moins quatre maillons : une chaîne de deux gestes ne traverse rien", () => {
+    for (const k of attendues) {
+      expect(MAILLONS.filter((g) => g.kette === k).length, `chaîne ${k}`).toBeGreaterThanOrEqual(4);
+    }
+  });
+
+  it("chaque chaîne traverse au moins DEUX profils : c'est la définition d'une chaîne", () => {
+    for (const k of attendues) {
+      const profils = new Set(MAILLONS.filter((g) => g.kette === k).map((g) => g.profil));
+      expect(profils.size, `chaîne ${k} : ${[...profils].join(", ")}`).toBeGreaterThanOrEqual(2);
+    }
+  });
+
+  it("les rangs d'une chaîne sont 1, 2, 3 … sans trou ni doublon", () => {
+    for (const k of attendues) {
+      const rangs = MAILLONS.filter((g) => g.kette === k).map((g) => g.maillon).sort((a, b) => a - b);
+      expect(rangs, `chaîne ${k}`).toEqual(rangs.map((_, i) => i + 1));
+    }
+  });
+
+  it("LE RANG SUIT LE TEMPS : un maillon ne précède jamais son prédécesseur", () => {
+    // C'est ce qui rend lisible la ligne de bilan d'une chaîne (concept §6,
+    // dernière phrase : « maillons PASS, maillon rompu »). Si le ⑥ se jouait
+    // avant le ⑤, « rompue au ⑤ » ne voudrait plus rien dire.
+    for (const k of attendues) {
+      const tri = MAILLONS.filter((g) => g.kette === k).sort((a, b) => a.maillon - b.maillon);
+      for (let i = 1; i < tri.length; i++) {
+        expect(tri[i].tag >= tri[i - 1].tag,
+          `chaîne ${k} : le maillon ${tri[i].maillon} (${tri[i].tag}) précède le ${tri[i - 1].maillon} (${tri[i - 1].tag})`).toBe(true);
+      }
+    }
+  });
+
+  it("le marqueur écrit dans le texte dit le MÊME rang que le champ : une valeur, un écrivain", () => {
+    const faux = MAILLONS.filter((g) => !g.text.startsWith(`${g.kette} ${CHIFFRES[g.maillon - 1]} `));
+    expect(faux.map((g) => `${g.kette}/${g.maillon} : ${g.text.slice(0, 40)}`)).toEqual([]);
+  });
+
+  it("une cloche de maillon nomme un profil que le Drehbuch orchestre, et jamais celui qui l'envoie", () => {
+    for (const g of MAILLONS.filter((x) => x.glocke)) {
+      expect(DREHBUCH.profile, `${g.kette} ${g.maillon}`).toContain(g.glocke);
+      expect(g.glocke, `${g.kette} ${g.maillon} : une cloche ne se renvoie pas à soi`).not.toBe(g.profil);
+    }
+  });
+
+  it("chaque cloche attendue est relue chez son destinataire par un geste de ce profil", () => {
+    const destinataires = new Set(MAILLONS.filter((g) => g.glocke).map((g) => g.glocke));
+    for (const d of destinataires) {
+      const relecture = GESTEN.filter((g) => g.profil === d && /^CLOCHES ·/.test(g.text));
+      expect(relecture.length, `le profil ${d} reçoit des cloches mais ne les relit pas`).toBeGreaterThan(0);
+    }
+  });
+});
+
+describe("VT2609 · la couverture des 1 300 éléments (concept §5 bis)", () => {
+  const ids = new Set(STRUKTUR.elemente.map((e) => `${e.art}:${e.id}`));
+  const gedeckt = new Set();
+  for (const g of GESTEN) for (const d of g.deckt || []) gedeckt.add(d);
+  const motifsParId = new Map(MOTIVE.map((m) => [m.id, m]));
+
+  it("l'inventaire porte bien 1 300 éléments, et chacun a un geste OU un motif, jamais aucun des deux", () => {
+    expect(ids.size).toBe(1300);
+    const orphelins = [...ids].filter((x) => !gedeckt.has(x) && !motifsParId.has(x));
+    expect(orphelins.slice(0, 20)).toEqual([]);
+  });
+
+  it("aucun élément n'a les DEUX à la fois : un geste et un motif se contrediraient", () => {
+    const doubles = [...ids].filter((x) => gedeckt.has(x) && motifsParId.has(x));
+    expect(doubles.slice(0, 20)).toEqual([]);
+  });
+
+  it("les 688 fonctions de l'app ont toutes un geste, sauf celles qu'une DÉCISION ÉCRITE exclut", () => {
+    // Une fonction se joue à l'écran : elle n'a pas de motif de « processus »
+    // ni de « banc ». La SEULE exception admise est une décision écrite, et
+    // elle doit être nommée ici, une par une, jamais par une exemption en bloc.
+    const EXCLUES = { "funktion:BE|master|master-werksreset": "217" };
+    const fonctions = STRUKTUR.elemente.filter((e) => e.art === "funktion").map((e) => `funktion:${e.id}`);
+    expect(fonctions.length).toBe(688);
+    const sans = fonctions.filter((x) => !gedeckt.has(x));
+    // chaque fonction sans geste est exactement une des exclusions nommées…
+    expect(sans.sort()).toEqual(Object.keys(EXCLUES).sort());
+    // … et elle porte le motif de SA décision, pas un autre.
+    for (const [id, decision] of Object.entries(EXCLUES)) {
+      const m = motifsParId.get(id);
+      expect(m, `${id} doit porter son motif`).toBeTruthy();
+      expect(m.motif).toBe("ausgeschlossen");
+      expect(m.decision).toBe(decision);
+    }
+  });
+
+  it("tout motif appartient à la liste FERMÉE de quatre, et un `teil-von` nomme une cible qui a un geste", () => {
+    const permis = new Set(["prozess", "banc", "ausgeschlossen", "teil-von"]);
+    for (const m of MOTIVE) {
+      expect(permis, `motif de ${m.id}`).toContain(m.motif);
+      expect(m.texte, `${m.id} : un motif sans texte ne motive rien`).toBeTruthy();
+      if (m.motif === "teil-von") expect(gedeckt, `${m.id} → ${m.cible}`).toContain(m.cible);
+      if (m.motif === "banc") expect(m.banc, `${m.id} : un motif « banc » doit NOMMER son banc`).toBeTruthy();
+      if (m.motif === "ausgeschlossen") expect(m.decision, `${m.id} : une exclusion doit nommer sa décision`).toBeTruthy();
+    }
+  });
+
+  it("un geste qui nomme un élément le nomme sous la forme art:id d'un art connu", () => {
+    const arts = new Set(STRUKTUR.elemente.map((e) => e.art));
+    for (const x of gedeckt) {
+      const art = String(x).split(":")[0];
+      expect(arts, `${x} : art inconnu`).toContain(art);
+    }
+  });
+
+  it("le Werksreset porte son motif d'exclusion, et aucun geste ne le joue", () => {
+    const m = motifsParId.get("funktion:BE|master|master-werksreset");
+    expect(m, "la sortie d'usine doit porter un motif, jamais un geste").toBeTruthy();
+    expect(m.motif).toBe("ausgeschlossen");
+    expect(m.decision).toBe("217");
+    expect([...gedeckt]).not.toContain("funktion:BE|master|master-werksreset");
+  });
+
+  it("le Werksreset et le cleanup ne sont pas des gestes du lauf", () => {
+    // La phrase qui DIT qu'ils ne sont pas joués n'est pas un geste qui les
+    // joue : elle est au contraire ce qu'on veut lire. On écarte donc les
+    // textes qui portent cette dénégation, et on cherche le reste. La
+    // précédence du premier écrit de ce banc était fausse (l'exemption ne
+    // s'appliquait qu'à la branche du cleanup) et deux faux rouges passaient ;
+    // mais l'un des deux n'était pas faux, et c'est lui qui a fait trouver que
+    // la passe de couverture emportait le Werksreset avec les fonctions de la
+    // Diagnose du Master.
+    const nomme = (t) => /werksreset|sortie d'usine|\bcleanup\b/i.test(t);
+    const nie = (t) => /ne sont pas des gestes|pas joué|pas jouée|restent|Ni Werksreset|hors du lauf/i.test(t);
+    const interdits = GESTEN.filter((g) => nomme(g.text) && !nie(g.text));
+    expect(interdits.map((g) => `${g.tag}|${g.profil}|${g.text.slice(0, 80)}`)).toEqual([]);
+  });
+
+  it("témoin contraire : la dénégation elle-même est bien reconnue, et un vrai geste ne l'est pas", () => {
+    const nomme = (t) => /werksreset|sortie d'usine|\bcleanup\b/i.test(t);
+    const nie = (t) => /ne sont pas des gestes|pas joué|pas jouée|restent|Ni Werksreset|hors du lauf/i.test(t);
+    expect(nomme("Werksreset ausführen") && !nie("Werksreset ausführen")).toBe(true);
+    expect(nomme("Ni Werksreset ni cleanup : les données du lauf restent")
+      && !nie("Ni Werksreset ni cleanup : les données du lauf restent")).toBe(false);
+  });
+});
+
+describe("VT2609 · les ancres", () => {
+  it("une ancre seulement PROPOSÉE n'est jamais écrite sous `anker`", () => {
+    const vorschlaege = lire("../../../../docs/AUTOPILOT/VT2609/DREHBUCH-ANKER-VORSCHLAEGE.json");
+    const proposees = new Set(vorschlaege.vorschlaege.map((v) => v.anker));
+    for (const g of GESTEN) {
+      for (const a of g.anker || []) {
+        expect(proposees, `${g.tag}|${g.profil} : ${a} est une proposition et se lit comme une ancre`).not.toContain(a);
+      }
+    }
+  });
+
+  it("témoin contraire : les propositions existent bien, et elles sont écrites sous `ankerVorschlag`", () => {
+    const avec = GESTEN.filter((g) => g.ankerVorschlag && g.ankerVorschlag.length);
+    expect(avec.length).toBeGreaterThan(0);
+  });
+});
+
+describe("VT2609 · les gestes BLOCKED de septembre deviennent jouables", () => {
+  const texte = GESTEN.map((g) => `${g.tag}|${g.profil}|${g.text}`).join("\n");
+
+  it("l'AU arrive au J+3, et le jour nommé est bien trois jours après la Krankmeldung du sol", () => {
+    const au = GESTEN.find((g) => /AU/.test(g.text) && /J\+3/.test(g.text) && g.kette === "T5");
+    expect(au, "le maillon de l'AU au J+3 existe").toBeTruthy();
+    // La Krankmeldung la plus ancienne du sol, et son J+3 : le geste doit
+    // tomber ce jour-là, sinon le palier « ERINNERT · 3 TAGE » n'existe pas.
+    const krank = Object.entries(DATENSATZ.kalender.mitarbeiter)
+      .flatMap(([maId, k]) => k.abwesenheit.filter((a) => a.typ === "krank").map((a) => ({ maId, von: a.von })))
+      .sort((a, b) => (a.von < b.von ? -1 : 1))[0];
+    const d = new Date(`${krank.von}T00:00:00`);
+    d.setDate(d.getDate() + 3);
+    const j3 = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    expect(au.tag, `la Krankmeldung la plus ancienne est celle de ${krank.maId} au ${krank.von}`).toBe(j3);
+    expect(j3 <= DATENSATZ.periode.bis, "le J+3 doit tomber DANS la fenêtre").toBe(true);
+  });
+
+  it("l'Ausfall de M13 tombe un jour où le sol lui donne une Schicht", () => {
+    const ausfall = GESTEN.find((g) => /Ausfall de M13/.test(g.text));
+    expect(ausfall, "le geste de l'Ausfall de M13 existe").toBeTruthy();
+    const schicht = DATENSATZ.kalender.mitarbeiter.m13.sonder.find((s) => s.datum === ausfall.tag);
+    expect(schicht, `M13 n'a aucune Schicht le ${ausfall.tag} : l'Ausfall serait BLOCKED comme en septembre`).toBeTruthy();
+  });
+
+  it("la Rechnung de B07 est POSÉE avant qu'on essaie de la storner puis de la rattacher", () => {
+    expect(/RE-VT2609-9007-S est POSÉE/.test(texte)).toBe(true);
+    expect(/STORNÉE/.test(texte)).toBe(true);
+  });
+
+  it("aucune Kraftstoff-Anfrage ne tombe un jour où son homme n'a pas de Schicht au sol", () => {
+    const anfragen = GESTEN.filter((g) => /Kraftstoff-Anfrage nr \d+/.test(g.text) && g.ref && g.ref.maId);
+    expect(anfragen.length, "le monde porte bien des Anfragen").toBeGreaterThan(10);
+    const fautives = anfragen.filter((g) => {
+      const kal = DATENSATZ.kalender.mitarbeiter[g.ref.maId];
+      if (!kal) return true;
+      const travaille = kal.sonder.some((s) => s.datum === g.tag) || (kal.ausgleich || []).some((a) => a.datum === g.tag);
+      return !travaille;
+    });
+    expect(fautives.map((g) => `${g.tag}|${g.ref.maId}|${g.text.slice(0, 60)}`)).toEqual([]);
+  });
+
+  it("il n'y a aucun Feiertag dans la fenêtre, et aucun geste n'en nomme un comme s'il en existait", () => {
+    expect(DATENSATZ.zuschlaege.feiertage).toEqual([]);
+    const fautifs = GESTEN.filter((g) => /Feiertag \(FZ\)|Feiertag :/.test(g.text));
+    expect(fautifs.map((g) => `${g.tag}|${g.text.slice(0, 60)}`)).toEqual([]);
+  });
+});
