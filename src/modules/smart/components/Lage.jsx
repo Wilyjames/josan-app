@@ -59,11 +59,13 @@ function Dimension({ d, lage, onGehZu }) {
  * @param {Function} [p.onVertagen] (aufgabe) => void — pour le Kompass
  * @param {Function} [p.onAuftragAnnehmen] / [p.onAuftragVerwerfen]
  * @param {Function} [p.onDossier]  (satz) => void — la page du dossier (lot F)
+ * @param {object}   [p.bilanz]     Wortlaut 455 lot C : « Was hat Josan verhindert ? »,
+ *                                  rendu par l'hôte pour les profils qui le lisent
  */
 export default function Lage({
   lage, drole, name = "", jetzt = undefined,
   onGehZu = null, onSpaeter = null, onVertagen = null,
-  onAuftragAnnehmen = null, onAuftragVerwerfen = null, onDossier = null,
+  onAuftragAnnehmen = null, onAuftragVerwerfen = null, onDossier = null, bilanz = null,
 }) {
   const [horizont, setHorizont] = useState(HORIZONT.HEUTE);
   const l = lage || null;
@@ -112,6 +114,8 @@ export default function Lage({
           {l.dimensionen.map((d) => <Dimension key={d.id} d={d} lage={l} onGehZu={onGehZu} />)}
         </ul>
       </section>
+
+      {bilanz ? <section className="lage-bilanz" data-anker="lage.bilanz">{bilanz}</section> : null}
 
       <section className="lage-auftraege" data-anker="lage.auftraege" aria-label={tt("Deine Aufträge an Josan")}>
         <h3 className="lage-h">{tt("Deine Aufträge an Josan")}</h3>

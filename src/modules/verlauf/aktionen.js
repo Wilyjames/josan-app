@@ -418,6 +418,9 @@ export const AKTION_LABEL = {
   woerterbuch_vorgeschlagen: "Wort für das Wörterbuch vorgeschlagen",
   woerterbuch_angenommen: "Wort ins Wörterbuch aufgenommen",
   woerterbuch_abgelehnt: "Wortvorschlag abgelehnt",
+  // 08.10.2026 · Wortlaut 455 lot C — la photo hebdomadaire de la file, que
+  // la boucle fermée lit (« Was hat Josan verhindert ? »).
+  bilanz_momentaufnahme_angelegt: "Momentaufnahme der Aufgabenliste angelegt",
   // S22 (05.09.2026) — changer les paliers change QUAND la maison est
   // prévenue d'une échéance : le geste a son nom, comme la bascule Pflicht.
   dokumenttyp_warnstufen_geaendert: "Warnstufen der Dokumentart geändert",

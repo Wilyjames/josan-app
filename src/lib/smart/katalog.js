@@ -86,9 +86,13 @@ export const SMART_DOMAENEN = Object.freeze([
 //  ordres (`lib/assistent/auftragKatalog.js`, `AUFTRAG_IDS`) qui le porte : un
 //  ordre ne se LIT pas, il se prépare, et c'est cette entrée qui le prouve. Le
 //  banc vérifie qu'elle existe, comme il le fait pour une famille.
-const E = (id, domaene, art, satz, ansicht, familie = null, auftrag = null) => ({
+const E = (id, domaene, art, satz, ansicht, familie = null, auftrag = null, zeigt = null) => ({
   id, domaene, art, satz, ansicht, familie, auftrag,
   stand: familie || auftrag ? STAND.LESBAR : STAND.GEPLANT,
+  // Wortlaut 455, lot C — une phrase qu'un ÉCRAN répond : `zeigt` nomme son
+  // ancre (le catalogue l'ouvre) et, quand l'écran n'est pas celui de tous
+  // les porteurs de la vue, les profils qui le voient (`nur`).
+  ...(zeigt ? { zeigt: { anker: zeigt.anker || null, nur: zeigt.nur || null } } : {}),
 });
 
 export const SMART_KATALOG = Object.freeze([
@@ -228,7 +232,10 @@ export const SMART_KATALOG = Object.freeze([
   E("wi-f4", "wirtschaft", ART.FRAGE, "Welche Kosten sind keiner Baustelle zugeordnet?", "statzuord"),
   E("wi-f5", "wirtschaft", ART.FRAGE, "Welche Kosten sind auffällig?", "statkosten"),
   E("wi-f6", "wirtschaft", ART.FRAGE, "Wie viele Stunden hat ein Kunde bekommen?", "monat"),
-  E("wi-f7", "wirtschaft", ART.FRAGE, "Was hat Josan in dieser Woche verhindert?", "gfcockpit"),
+  // Wortlaut 455, lot C : la réponse est l'écran « Was hat Josan verhindert ? »,
+  // dans la Lage des quatre profils qui le lisent (modules/smart/bilanzRepository.js).
+  E("wi-f7", "wirtschaft", ART.FRAGE, "Was hat Josan in dieser Woche verhindert?", "lage", null, null,
+    { anker: "bilanz.tor", nur: ["chefin", "master", "qm", "teamleiter"] }),
   E("wi-a1", "wirtschaft", ART.AUFTRAG, "Erstell den Wochenbericht.", "berichte"),
   E("wi-a2", "wirtschaft", ART.AUFTRAG, "Ordne die offenen Kosten zu.", "statzuord"),
   E("wi-a3", "wirtschaft", ART.AUFTRAG, "Simuliere einen Auftrag mit Unterkunft statt Fahrt.", "rentab"),
@@ -339,7 +346,8 @@ export function profileFuerSatz(eintrag) {
   if (!eintrag) return [];
   if (eintrag.domaene === MA_DOMAENE) return [MA_PROFIL];
   if (!eintrag.ansicht) return [];
-  return [...profileMitAnsicht(eintrag.ansicht)].sort();
+  const nur = eintrag.zeigt && Array.isArray(eintrag.zeigt.nur) ? eintrag.zeigt.nur : null;
+  return [...profileMitAnsicht(eintrag.ansicht)].filter((p) => !nur || nur.includes(p)).sort();
 }
 
 /**
@@ -359,9 +367,10 @@ export function katalogFuer(profil) {
   const vues = ma ? [] : (istProfil(p) ? ansichtenVon(p) : []);
   const erlaubt = [], gesperrt = [];
   for (const e of SMART_KATALOG) {
+    const nur = e.zeigt && Array.isArray(e.zeigt.nur) ? e.zeigt.nur : null;
     const darf = ma
       ? e.domaene === MA_DOMAENE
-      : (e.domaene !== MA_DOMAENE && !!e.ansicht && vues.includes(e.ansicht));
+      : (e.domaene !== MA_DOMAENE && !!e.ansicht && vues.includes(e.ansicht) && (!nur || nur.includes(p)));
     if (darf) erlaubt.push(e);
     else gesperrt.push({ ...e, profile: profileFuerSatz(e) });
   }

@@ -19,7 +19,7 @@ import { menueAnsichtNorm, menueZuSchalten, istGruppeZu, menueZaehler, zaehlerAn
 // La file unique (F5, D1) : un chiffre par module, une seule source.
 import { zaehlerFuerMenue, zaehlerUnvollstaendig } from "../lib/entscheidungen.js";
 // Clause 407 (N1, N3) : la file du profil, pour retrouver un dossier par son empreinte et pour la loupe.
-import { entscheidungenFuer } from "../lib/entscheidungen.js";
+import { entscheidungenFuer, entscheidungen as entscheidungenAlle } from "../lib/entscheidungen.js";
 // La SEULE fabrique du monde que les écrans passent à la file (D4) : une source
 // absente y reste absente, et la file la rend « nicht gemessen ».
 import { weltFuerKoordination } from "../modules/koordination/sichten.js";
@@ -216,7 +216,7 @@ import MaSearch from "../components/MaSearch.jsx";
 // « Josan denkt mit » en tête de chaque écran, le bouton Josan fixe, et les
 // reports du Kompass gardés sur l'appareil.
 import { JosanBand, JosanMarke, JosanKnopf, Lage as LageSchirm, LageMitarbeiter, KatalogSchirm, WoerterbuchSchirm, geraeteSpeicher as smartSpeicher } from "../modules/smart/index.js";
-import { beifahrerFuer, josanZahl } from "../lib/smart/beifahrer.js";
+import { beifahrerFuer } from "../lib/smart/beifahrer.js";
 import { kastenAnker, beifahrerPlanQuelle } from "../lib/smart/beifahrerPlan.js";
 // 07.10.2026 · SMART v2, lot J partie 2 — les leçons de la semaine (Erfahrung)
 // pour la Lage et la bande, la Vorschau RESTREINTE du Mitarbeiter et sa bande.
@@ -227,7 +227,7 @@ import { beifahrerMitarbeiterBand } from "../lib/smart/beifahrerMitarbeiter.js";
 import { useLohnabzuege } from "../modules/kraftstoff/hooks.js";
 import { herkunftVon, HERKUNFT_ART } from "../lib/smart/herkunft.js";
 import Herkunft from "../modules/smart/components/Herkunft.jsx";
-import { lageFuer } from "../lib/smart/lage.js";
+import { lageFuer, lageQuellenAus } from "../lib/smart/lage.js";
 // 07.10.2026 · SMART v2, lot F (fenêtre WhatsApp) — la page du dossier de décision.
 import { dossierFuer } from "../lib/smart/dossier.js";
 // Clause 407, lot N1 : l'adresse de l'endroit (chemin, Retour, lien).
@@ -249,7 +249,17 @@ import { auftraegeLesen as smartAuftraegeLesen, auftragSetzen as smartAuftragSet
 import { aufschuebeLesen as smartAufschuebeLesen, spaeter as smartSpaeter } from "../lib/smart/aufschub.js";
 import { wacheNeu, wacheMerken } from "../lib/assistent/veille.js";
 import { planSchreibenTuer } from "../lib/assistent/planTuer.js";
-import { useWoerterbuch } from "../modules/smart/hooks.js";
+import { useWoerterbuch, useBilanzWochen } from "../modules/smart/hooks.js";
+// 08.10.2026 · Wortlaut 455, lot C — « Was hat Josan verhindert ? » dans la Lage
+// (avec sa photo hebdomadaire), les chaînes et les variantes de la Lage, le
+// tiroir de Josan sur l'écran courant, et le retour d'un ordre de plan
+// (Wortlaut 456 ④).
+import { BILANZ_PROFILE } from "../modules/smart/bilanzRepository.js";
+import BilanzWoche from "../modules/smart/components/BilanzWoche.jsx";
+import JosanTiroir from "../modules/smart/components/JosanTiroir.jsx";
+import { wochenbildFaellig } from "../lib/smart/bilanzWoche.js";
+import { josanZahlHier, tiroirKontext } from "../lib/smart/tiroir.js";
+import { planZuruecknehmenTuer } from "../lib/assistent/planZurueck.js";
 // 07.10.2026 · SMART v2, lot D3 (relais entre profils, fenêtre « Tâches manquantes ») :
 // la réponse d'un relais revient dans le fil de l'assistant par la cloche du profil.
 import { useNotifications as useSmartMeldungen } from "../modules/notifications/hooks.js";
@@ -4360,6 +4370,51 @@ function Dispo(props){
     anfragenMenue,ukFehltMenue,fgMenueQ.isSuccess,fgMenueQ.data,data.stammdaten,lnMenue,nkMenue,matMenue,fzVorschau,matVorschau,lohnVorschau]);
   const fileZaehler=useMemo(()=>zaehlerFuerMenue(drole,menueWelt),[drole,menueWelt]);
   const fileUnvollstaendig=useMemo(()=>zaehlerUnvollstaendig(drole,menueWelt),[drole,menueWelt]);
+  // ============================================================
+  // 08.10.2026 · Wortlaut 455, lot C — CE QUE LA LAGE ET LE TIROIR LISENT EN PLUS.
+  // Chaque lecture ne part que sur l'écran qui la montre (`enabled`) et charge
+  // son magasin à la demande (import dynamique : rien de plus au démarrage).
+  // `undefined` tant que la lecture n'a pas répondu, `null` si elle a échoué :
+  // la Lage et le bilan écrivent alors « nicht gemessen », jamais zéro.
+  // ============================================================
+  const aufLage=view==="lage";
+  const bilanzSichtbar=aufLage&&BILANZ_PROFILE.includes(drole);
+  const kettenLageQ=useQuery({queryKey:["ketten","lage"],enabled:aufLage,
+    queryFn:async()=>(await import("../lib/ketten/repository.js")).kettenRepository.liste()});
+  const projekteLageQ=useQuery({queryKey:["projekte","lage"],enabled:aufLage,
+    queryFn:async()=>(await import("../modules/projekte/repository.js")).projekteRepository.liste()});
+  const lageQuelle=(q)=>q.isSuccess?(Array.isArray(q.data)?q.data:[]):(q.isError?null:undefined);
+  const lageZusatz=useMemo(()=>lageQuellenAus({ketten:lageQuelle(kettenLageQ),projekte:lageQuelle(projekteLageQ)}),
+    [kettenLageQ.isSuccess,kettenLageQ.isError,kettenLageQ.data,projekteLageQ.isSuccess,projekteLageQ.isError,projekteLageQ.data]);
+  // Le bilan : les photos de la file, les décisions nommées et les reports de
+  // l'équipe (registre de la Koordination), le journal.
+  const bilanzW=useBilanzWochen({aktiv:bilanzSichtbar});
+  const koordBilanzQ=useQuery({queryKey:["koordination","bilanz"],enabled:bilanzSichtbar,
+    queryFn:async()=>(await import("../modules/koordination/repository.js")).koordinationRepository.uebersicht({drole})});
+  const verlaufBilanzQ=useQuery({queryKey:["eventlog","bilanz"],enabled:bilanzSichtbar,queryFn:()=>verlaufListe()});
+  const bilanzAkten=koordBilanzQ.isSuccess&&koordBilanzQ.data?(koordBilanzQ.data.entscheidungen||[]):null;
+  const bilanzFile=useMemo(()=>bilanzSichtbar?entscheidungenAlle({...menueWelt,...(bilanzAkten?{akten:bilanzAkten}:{})}):null,
+    [bilanzSichtbar,menueWelt,bilanzAkten]);
+  const bilanzAufschuebe=useMemo(()=>{
+    const team=koordBilanzQ.isSuccess&&koordBilanzQ.data?(koordBilanzQ.data.entscheidungAufschuebe||[]):null;
+    if(team===null&&smartAufschuebe===null)return null;
+    return [...(team||[]),...(smartAufschuebe||[])];},[koordBilanzQ.isSuccess,koordBilanzQ.data,smartAufschuebe]);
+  // LA PHOTO DE LA SEMAINE : la première ouverture de la Lage dans la semaine,
+  // par l'un des quatre profils, la pose. La porte refuse une seconde photo ;
+  // la garde évite de la redemander à chaque rendu.
+  const bilanzGefragt=useRef("");
+  useEffect(()=>{
+    if(!bilanzSichtbar||!Array.isArray(bilanzW.wochen)||!Array.isArray(bilanzFile))return;
+    const jetztIso=new Date().toISOString();
+    if(!wochenbildFaellig(bilanzW.wochen,{file:bilanzFile,jetzt:jetztIso}))return;
+    const schluessel=jetztIso.slice(0,10)+drole;
+    if(bilanzGefragt.current===schluessel)return;
+    bilanzGefragt.current=schluessel;
+    bilanzW.vormerken({file:bilanzFile,jetzt:jetztIso,wer:akteurPerson(verlaufAkteur())||DROLE_LABEL[drole]||drole,rolle:drole})
+      .catch(()=>{bilanzGefragt.current="";});
+  },[bilanzSichtbar,bilanzW,bilanzFile,drole]);
+  // LE TIROIR DE JOSAN (concept V2 §2.1) : ouvert sur l'écran courant.
+  const[josanTiroir,setJosanTiroir]=useState(false);
   // Les badges d'avant, sous forme de table : la file a le dernier mot là où
   // elle parle, et ceux-ci gardent les vues qu'aucune de ses quinze règles ne
   // vise (Anträge, Mitteilungen, Postfach, Stammdaten).
@@ -5291,7 +5346,12 @@ function Dispo(props){
           gemessen » et le mot de ce qui manque, jamais zéro. */}
       {view==="lage"&&<div data-anker="lage.tor"><LageSchirm drole={drole} name={akteurPerson(verlaufAkteur())||""} jetzt={new Date().toISOString()}
         lage={lageFuer(drole,menueWelt,{jetzt:new Date().toISOString(),aufschuebe:smartAufschuebe,erlaubt:allow,
-          quellen:{auftraege:smartAuftraegeLesen(smartSpeicher()),lektionen:erfahrungLage.lektionen}})}
+          quellen:{auftraege:smartAuftraegeLesen(smartSpeicher()),lektionen:erfahrungLage.lektionen,
+            // Wortlaut 455, lot C : les chaînes qui courent et les variantes ouvertes.
+            ketten:lageZusatz.ketten,varianten:lageZusatz.varianten}})}
+        bilanz={bilanzSichtbar?<div data-anker="lage.bilanz-tor"><BilanzWoche wochen={bilanzW.wochen} fileJetzt={bilanzFile}
+          verlauf={verlaufBilanzQ.isSuccess?(verlaufBilanzQ.data||[]):null}
+          aufschuebe={bilanzAufschuebe} akten={bilanzAkten} jetzt={new Date().toISOString()}/></div>:null}
         onGehZu={(z)=>go(z.view,z.anker?{anker:z.anker}:undefined)}
         onSpaeter={(satz)=>{smartSpaeter(smartSpeicher(),{aufgabe:satz,wer:akteurPerson(verlaufAkteur())||DROLE_LABEL[drole]||drole});setSmartAufschubTick(t=>t+1);}}
         onVertagen={(a)=>{smartSpaeter(smartSpeicher(),{aufgabe:a,wer:akteurPerson(verlaufAkteur())||DROLE_LABEL[drole]||drole});setSmartAufschubTick(t=>t+1);}}
@@ -5551,6 +5611,7 @@ function Dispo(props){
             Planungsassistent vit dans le Wochenplan, et « wer kann » le dit
             (« nicht gelesen ») au lieu de classer des candidats sans lui. */}
         {view==="assistent"&&<div data-anker="assistent.tor"><AssistentFrage gross sprache={LANG} key={assistentStart.t} startText={assistentStart.text} meldungen={smartMeldungen.list}
+          fileWelt={menueWelt} aufschuebe={smartAufschuebe}
           kontext={{drole,person:{name:akteurPerson(verlaufAkteur())||"",maId:""},
             schreibRechte:(data.stammdaten&&data.stammdaten.schreibrechte)||null}}
           welt={()=>({data,ctxFuer:null,verfuegbarGelesen:false,lnState:props.lnState,abweichungen:abwWelt,
@@ -5571,6 +5632,11 @@ function Dispo(props){
             // leve, avec son motif : rien n est ecrit.
             planSchreiben:planSchreibenTuer({weeks:()=>data.weeks,anzeige:()=>wi,stammdaten:()=>data.stammdaten,
               darf:planTuerDarf,updateWeek:props.updateWeek,logEreignis,sende:(n)=>notificationsRepository.sende(n)}),
+            // Wortlaut 456 ④ (08.10.2026) : le retour d'un ordre de plan, avec son
+            // propre oui ; la cellule redevient ce qu'elle était, la personne
+            // reçoit le second message (réponse 10 de Wilfrid).
+            planZuruecknehmen:planZuruecknehmenTuer({weeks:()=>data.weeks,updateWeek:props.updateWeek,logEreignis,
+              sende:(n)=>notificationsRepository.sende(n)}),
             veilleSetzen:({text,art,ziel}={})=>{const w=wacheNeu({text,art,ziel,sprache:LANG});if(!w)return {ok:false,refus:"ohne_art"};const l=wacheMerken(smartSpeicher(),w);return l?{ok:true,wache:w.id}:{ok:false,refus:"speicher_stumm"};},
             ketteStarten:({kette,person}={})=>{if(String(kette||"")!=="abwesenheit")return {ok:false,refus:"unbekannte_kette"};oeffneZiel({view:"abwesenheiten"});return {ok:true,geoeffnet:"abwesenheiten",person:person||null};},
             unterkunftEntscheiden:({ort,person}={})=>{oeffneZiel({view:"unterkunft",anker:"unterkunft-entscheidung"});return {ok:true,geoeffnet:"unterkunft",ort:ort||null,person:person||null};}}}/></div>}
@@ -5581,7 +5647,7 @@ function Dispo(props){
             réponse 9) le WÖRTERBUCH de la maison : magasin « state:woerterbuch »,
             porte SQL posée par la migration 20261007050000 (clause 392), seul
             l'Administrator accepte ou refuse, tous lisent. */}
-        {view==="assistent"&&<div data-anker="katalog.tor"><KatalogSchirm profil={drole} onFrage={(satz)=>{setAssistentStart({text:String(satz||""),t:Date.now()});if(typeof window!=="undefined"&&window.scrollTo)window.scrollTo({top:0,behavior:"instant"});}}/></div>}
+        {view==="assistent"&&<div data-anker="katalog.tor"><KatalogSchirm profil={drole} onOeffnen={(z)=>go(z.view,z.anker?{anker:z.anker}:undefined)} onFrage={(satz)=>{setAssistentStart({text:String(satz||""),t:Date.now()});if(typeof window!=="undefined"&&window.scrollTo)window.scrollTo({top:0,behavior:"instant"});}}/></div>}
         {view==="assistent"&&istAdmin(drole)&&<div data-anker="woerterbuch.tor"><WoerterbuchSchirm liste={smartWb.liste}
           nurLesen={false}
           onAnnehmen={async(id)=>{const r=await smartWb.annehmen({id,rolle:drole,wer:akteurPerson(verlaufAkteur())||DROLE_LABEL[drole]||drole});if(r&&r.refus)props.toast&&props.toast(tt(r.refus.text||"Nicht angenommen"),"err");}}
@@ -5711,8 +5777,39 @@ function Dispo(props){
         (concept V2 §2.1). La pastille compte ce qui attend le profil, tous
         écrans confondus ; sans lecture de la file, pas de pastille. Il ouvre
         l'écran de l'assistant, le tiroir vient avec le lot C. */}
-    {allow.includes("assistent")&&<JosanKnopf zahl={josanZahl(drole,menueWelt,{jetzt:new Date().toISOString(),aufschuebe:smartAufschuebe})}
-      beruf={assistentBeruf(drole)} onOeffnen={()=>go("assistent")}/>}
+    {/* 08.10.2026 · Wortlaut 455, lot C — LE TIROIR EST VENU. La pastille compte
+        ce que Josan a à dire sur CET écran (`josanZahlHier`) ; le clic ouvre le
+        tiroir sur l'écran courant, avec son contexte, les phrases d'ici, le
+        champ de question (mêmes portes que l'écran de l'assistant) et le
+        chemin vers la conversation entière. */}
+    {allow.includes("assistent")&&(()=>{
+      const hier=josanZahlHier(drole,view,menueWelt,{jetzt:new Date().toISOString(),aufschuebe:smartAufschuebe,erlaubt:allow,
+        planSaetze:view==="plan"?planSaetze:undefined,lektionen:erfahrungLage.lektionen,baustellen:wochenBaustellen});
+      return <div className="jt-tor" data-anker="josan-tiroir.tor">
+        <JosanKnopf zahl={hier} beruf={assistentBeruf(drole)} onOeffnen={()=>setJosanTiroir(true)}/>
+        <JosanTiroir offen={josanTiroir} onZu={()=>setJosanTiroir(false)} beruf={assistentBeruf(drole)}
+          kontext={tiroirKontext({schirm:label?tt(label):"",woche:week&&["plan","lage","ln","unbest","material"].includes(view)?weekLabel(week):""})}
+          beifahrer={hier.beifahrer}
+          onGehZu={(a)=>{setJosanTiroir(false);go(a.view,a.anker?{anker:a.anker}:undefined);}}
+          onSpaeter={(satz)=>{smartSpaeter(smartSpeicher(),{aufgabe:satz,wer:akteurPerson(verlaufAkteur())||DROLE_LABEL[drole]||drole});setSmartAufschubTick(t=>t+1);}}
+          onDossier={(x)=>{setJosanTiroir(false);setSmartDossier(x&&x.id?x.id:null);}}
+          onLage={()=>{setJosanTiroir(false);go("lage");}}
+          onGanz={()=>{setJosanTiroir(false);go("assistent");}}>
+          <AssistentFrage sprache={LANG} meldungen={smartMeldungen.list}
+            kontext={{drole,person:{name:akteurPerson(verlaufAkteur())||"",maId:""},
+              schreibRechte:(data.stammdaten&&data.stammdaten.schreibrechte)||null}}
+            welt={()=>({data,ctxFuer:null,verfuegbarGelesen:false,lnState:props.lnState,abweichungen:abwWelt,
+              verfuegbarkeit:props.verf!=null?props.verf:null,qualis:Array.isArray(props.qualis)?props.qualis:null,
+              maFunktionen:(vwAssistent&&vwAssistent.maFunktionen)||null,
+              antraege:Array.isArray(antraege)?antraege:null,kunden:null,zeitbefunde:null,ersatzKette:false})}
+            tueren={{sende:(n)=>notificationsRepository.sende(n),logEreignis,
+              gehZu:(z)=>{setJosanTiroir(false);oeffneZiel(z);},
+              planSchreiben:planSchreibenTuer({weeks:()=>data.weeks,anzeige:()=>wi,stammdaten:()=>data.stammdaten,
+                darf:planTuerDarf,updateWeek:props.updateWeek,logEreignis,sende:(n)=>notificationsRepository.sende(n)}),
+              planZuruecknehmen:planZuruecknehmenTuer({weeks:()=>data.weeks,updateWeek:props.updateWeek,logEreignis,
+                sende:(n)=>notificationsRepository.sende(n)})}}/>
+        </JosanTiroir>
+      </div>;})()}
     {/* ============================================================
         30.09.2026 · D5 (clause 219, section 4A, règle ⑤) — LA BARRE MOBILE :
         QUATRE ENTRÉES PAR PROFIL, PLUS « MEHR ».

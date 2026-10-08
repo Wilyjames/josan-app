@@ -32,6 +32,26 @@ export const SMART_ANKER = Object.freeze({
   LAGE_DIMENSION_STUMM: "lage.dimension.stumm",
   LAGE_DIMENSION_OEFFNEN: "lage.dimension.oeffnen",
   LAGE_AUFTRAEGE: "lage.auftraege",
+  // Wortlaut 455, lot C (08.10.2026) — « Was hat Josan verhindert ? » dans la
+  // Lage, et le tiroir de Josan sur l'écran courant (concept V2 §2.1, §9).
+  LAGE_BILANZ: "lage.bilanz",
+  LAGE_BILANZ_TOR: "lage.bilanz-tor",
+  BILANZ_TOR: "bilanz.tor",
+  BILANZ_WOCHEN: "bilanz.wochen",
+  BILANZ_WOCHE: "bilanz.woche",
+  BILANZ_WOCHEN_LEER: "bilanz.wochen-leer",
+  BILANZ_WOCHEN_UNGELESEN: "bilanz.wochen-ungelesen",
+  TIROIR_TOR: "josan-tiroir.tor",
+  TIROIR: "josan-tiroir",
+  TIROIR_ZU: "josan-tiroir-zu",
+  TIROIR_KONTEXT: "josan-tiroir-kontext",
+  TIROIR_SAETZE: "josan-tiroir-saetze",
+  TIROIR_UNGELESEN: "josan-tiroir-ungelesen",
+  TIROIR_STILL: "josan-tiroir-still",
+  TIROIR_WEITERE: "josan-tiroir-weitere",
+  TIROIR_LAGE: "josan-tiroir-lage",
+  TIROIR_FRAGE: "josan-tiroir-frage",
+  TIROIR_GANZ: "josan-tiroir-ganz",
   // ============================================================
   //  LOT E (§2.4) — LE VOLET « VERBUNDEN ».
   //

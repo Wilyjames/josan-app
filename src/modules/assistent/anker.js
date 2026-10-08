@@ -51,6 +51,31 @@ export const ASSISTENT_ANKER = Object.freeze([
   "assistent.kennzahl",                // l'indicateur
   "assistent.kennzahl.quelle",         // ce qu'il compte : CET appareil
   "assistent.kennzahl.ohne",           // sans échantillon : aucun taux
+  // Wortlaut 455 lot C (08.10.2026) — l'onglet « Heute » : le matin, le soir,
+  // les ordres permanents (concept V4 §5, V5 SMART V2 §7.2 règle 6).
+  "assistent.heute",                   // l'onglet entier
+  "assistent.heute.morgen",            // le matin du poste
+  "assistent.heute.abend",             // le compte rendu du soir
+  "assistent.heute.dauer",             // les ordres permanents
+  "assistent.dauer",                   // leur liste
+  "assistent.dauer.leer",              // lue, et vide
+  "assistent.dauer.faellig",           // ce qui est dû à cette heure
+  "assistent.dauer.vorbereiten",       // préparer : la phrase part au fil, le oui attend
+  "assistent.dauer.pause",             // pause ou reprise
+  "assistent.dauer.beenden",           // fin
+  "assistent.dauer.neu",               // le formulaire d'un ordre neuf
+  "assistent.dauer.anlegen",           // son bouton
+  // Wortlaut 456 ④ — un ordre appelé depuis l'écran, et son retour en arrière.
+  "assistent.befehl",                  // la carte de l'ordre dans le fil
+  "assistent.befehl.fehlt",            // ce qui lui manque, en clair
+  "assistent.befehl.vorschau",         // l'aperçu avant le oui
+  "assistent.befehl.ja",               // le oui
+  "assistent.befehl.nein",             // le non
+  "assistent.befehl.verworfen",        // après le non
+  "assistent.befehl.bericht",          // le compte rendu étape par étape
+  "assistent.befehl.zurueck-vorschau", // l'aperçu du retour
+  "assistent.befehl.zurueck",          // le oui du retour
+  "assistent.befehl.zurueck-bericht",  // le compte rendu du retour
 ]);
 
 /** Le préfixe d'une ancre de geste, suivi de son identifiant. Écrit en

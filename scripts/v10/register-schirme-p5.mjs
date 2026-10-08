@@ -2012,7 +2012,9 @@ if (lageGemountet) schirme.push({
     weg: "SMART > Lage",
     sicht: "lage", wirt: "src/legacy/App.jsx", anker: ["lage.tor"],
   }],
-  anker: ["lage.schirm", "lage.kopf", "lage.kompass", "lage.horizonte", "lage.horizont", "lage.horizont.leer", "lage.nicht-gelesen", "lage.dimensionen", "lage.dimension", "lage.dimension.zahl", "lage.dimension.stumm", "lage.dimension.oeffnen", "lage.auftraege"],
+  anker: ["lage.schirm", "lage.kopf", "lage.kompass", "lage.horizonte", "lage.horizont", "lage.horizont.leer", "lage.nicht-gelesen", "lage.dimensionen", "lage.dimension", "lage.dimension.zahl", "lage.dimension.stumm", "lage.dimension.oeffnen", "lage.auftraege",
+    // Wortlaut 455, lot C : la section du bilan, rendue pour les profils lecteurs.
+    "lage.bilanz"],
   ankerGabarit: [],
   rezepte: [
     {
@@ -2196,8 +2198,154 @@ if (maAbweichungGemountet) schirme.push({
   ],
 });
 
+// ------------------------------------------------------------
+//  08.10.2026 · Wortlaut 455, lot C — LES ÉCRANS SMART QUI N'AVAIENT PAS
+//  D'HÔTE : « Was hat Josan verhindert ? » (BilanzWoche, BilanzSchirm), le
+//  tiroir de Josan, l'onglet « Heute » de l'assistant et l'ordre appelé
+//  depuis l'écran (Wortlaut 456 ④). Même règle que les autres : chacun
+//  n'entre que si son hôte le monte vraiment, sous son ancre de porte.
+// ------------------------------------------------------------
+const BILANZ_WOCHE = "src/modules/smart/components/BilanzWoche.jsx";
+const ASSISTENT_FRAGE = "src/modules/assistent/components/AssistentFrage.jsx";
+const bilanzWocheQuelle = readFileSync(join(RACINE, ...BILANZ_WOCHE.split("/")), "utf8");
+const assistentQuelle = readFileSync(join(RACINE, ...ASSISTENT_FRAGE.split("/")), "utf8");
+const bilanzGemountet = appQuelle.includes("<BilanzWoche") && appQuelle.includes('data-anker="lage.bilanz-tor"');
+const bilanzListenGemountet = bilanzWocheQuelle.includes("<BilanzSchirm") && bilanzWocheQuelle.includes('data-anker="bilanz.tor"');
+const tiroirGemountet = appQuelle.includes("<JosanTiroir") && appQuelle.includes(`data-anker="${SMART_ANKER.TIROIR_TOR}"`);
+const heuteGemountet = assistentQuelle.includes("<HeuteReiter") && assistentQuelle.includes('data-anker="assistent.reiter"');
+const befehlGemountet = assistentQuelle.includes("<AuftragKarte") && assistentQuelle.includes('data-anker="assistent.faden"');
+const SMART_V2_C = "Wortlaut 455 lot C (tout ce qui manque est programmé), 456 (la coordination tranche), concept V5 SMART V2";
+const LESER_PROFILE = ["master", "chefin", "teamleiter", "qm"];
+const ALLE_DISPO = ["master", "chefin", "teamleiter", "einsatzleiter", "unterkunft", "fahrgemeinschaft", "statistiker",
+  "projektmanager", "lohn", "kraftstoff", "fuhrpark", "verwaltung", "material", "lnb", "qm"];
+
+if (bilanzGemountet) schirme.push({
+  id: "bilanz",
+  titel: "Was hat Josan verhindert ? — la semaine choisie et sa photo de la file",
+  geboren: "2026-10-08",
+  klausel: SMART_V2_C + " §9 et §12.6 ; la dette de la clause 385 (entscheidungenVorher)",
+  phase: "Wortlaut 455, lot C",
+  datei: BILANZ_WOCHE,
+  profile: LESER_PROFILE,
+  tueren: [{ weg: "SMART > Lage > Was hat Josan verhindert ?", sicht: "lage", wirt: "src/legacy/App.jsx", anker: ["lage.bilanz-tor"] }],
+  anker: [SMART_ANKER.BILANZ_WOCHEN, SMART_ANKER.BILANZ_WOCHE,
+    SMART_ANKER.BILANZ_WOCHEN_LEER, SMART_ANKER.BILANZ_WOCHEN_UNGELESEN],
+  ankerGabarit: [],
+  rezepte: [
+    {
+      id: "bilanz-r1",
+      titel: "La première ouverture de la semaine pose la photo, une seule",
+      gesten: ["Profil Geschäftsführung, ouvrir la Lage une première fois dans la semaine, puis la rouvrir."],
+      lesen: [
+        "bilanz.woche porte la semaine en cours ; le Verlauf a une seule ligne « Momentaufnahme der Aufgabenliste angelegt » pour cette semaine.",
+        "Profil Einsatzleitung : lage.bilanz est ABSENT de sa Lage.",
+      ],
+    },
+    {
+      id: "bilanz-r2",
+      titel: "Sans photo, aucun bilan inventé",
+      gesten: ["Ouvrir la Lage avec un magasin state:smart-bilanz vide et une file non lue."],
+      lesen: ["bilanz.wochen-leer est rendu, et bilanz-ungelesen dit « nicht gemessen », jamais zéro."],
+    },
+  ],
+});
+
+if (bilanzListenGemountet) schirme.push({
+  id: "bilanz-listen",
+  titel: "Was hat Josan verhindert ? — les cinq listes de la boucle fermée",
+  geboren: "2026-10-08",
+  klausel: SMART_V2_C + " §9",
+  phase: "Wortlaut 455, lot C (l'écran du lot H, monté)",
+  datei: "src/modules/smart/components/BilanzSchirm.jsx",
+  profile: LESER_PROFILE,
+  tueren: [{ weg: "SMART > Lage > Was hat Josan verhindert ?", sicht: "lage", wirt: BILANZ_WOCHE, anker: ["bilanz.tor"] }],
+  anker: ["bilanz", "bilanz-ungelesen", "bilanz-liste", "bilanz-zahl", "bilanz-eintrag", "bilanz-stumm"],
+  ankerGabarit: [],
+  rezepte: [{
+    id: "bilanz-listen-r1",
+    titel: "Cinq listes, chacune lue ou dite non lue",
+    gesten: ["Ouvrir la Lage d'un profil lecteur, une semaine après la première photo."],
+    lesen: ["Cinq bilanz-liste (angenommen, verschwunden, vertagt, abgelehnt, geschlossen) ; chacune porte bilanz-zahl OU bilanz-stumm, jamais les deux."],
+  }],
+});
+
+if (tiroirGemountet) schirme.push({
+  id: "josan-tiroir",
+  titel: "Le tiroir de Josan — le contexte de l'écran, ce que Josan y voit, la question sur place",
+  geboren: "2026-10-08",
+  klausel: SMART_V2_C + " §2.1",
+  phase: "Wortlaut 455, lot C",
+  datei: "src/modules/smart/components/JosanTiroir.jsx",
+  profile: ALLE_DISPO,
+  tueren: [{ weg: "Tout écran > bouton Josan", sicht: "plan", wirt: "src/legacy/App.jsx", anker: [SMART_ANKER.TIROIR_TOR] }],
+  anker: [SMART_ANKER.TIROIR, SMART_ANKER.TIROIR_ZU, SMART_ANKER.TIROIR_KONTEXT, SMART_ANKER.TIROIR_SAETZE,
+    SMART_ANKER.TIROIR_UNGELESEN, SMART_ANKER.TIROIR_STILL, SMART_ANKER.TIROIR_WEITERE, SMART_ANKER.TIROIR_LAGE,
+    SMART_ANKER.TIROIR_FRAGE, SMART_ANKER.TIROIR_GANZ],
+  ankerGabarit: [],
+  rezepte: [
+    {
+      id: "tiroir-r1",
+      titel: "La pastille compte CET écran, le tiroir s'ouvre sur lui",
+      gesten: ["Sur le Wochenplan, lire la pastille de josan-knopf, puis cliquer josan-knopf."],
+      lesen: ["josan-tiroir est ouvert sur le Wochenplan ; josan-tiroir-kontext porte « Schirm » et « Woche » ; le nombre de phrases de josan-tiroir-saetze plus josan-tiroir-weitere égale la pastille."],
+    },
+    {
+      id: "tiroir-r2",
+      titel: "Échap ferme, et l'écran n'a pas bougé",
+      gesten: ["Ouvrir josan-tiroir, puis presser Échap."],
+      lesen: ["josan-tiroir est absent ; l'adresse et la vue n'ont pas changé."],
+    },
+  ],
+});
+
+if (heuteGemountet) schirme.push({
+  id: "assistent-heute",
+  titel: "L'onglet « Heute » de l'assistant — le matin, le soir, les ordres permanents",
+  geboren: "2026-10-08",
+  klausel: SMART_V2_C + " §7.2 règle 6, clause 384 réponse 3 ; concept Assistent V4 §5",
+  phase: "Wortlaut 455, lot C",
+  datei: "src/modules/assistent/components/HeuteReiter.jsx",
+  profile: ALLE_DISPO,
+  tueren: [{ weg: "SMART > Josan-Assistent > Heute", sicht: "assistent", wirt: ASSISTENT_FRAGE, anker: ["assistent.reiter"] }],
+  anker: ["assistent.heute", "assistent.heute.morgen", "assistent.heute.abend", "assistent.heute.dauer",
+    "assistent.dauer", "assistent.dauer.leer", "assistent.dauer.faellig", "assistent.dauer.vorbereiten",
+    "assistent.dauer.pause", "assistent.dauer.beenden", "assistent.dauer.neu", "assistent.dauer.anlegen"],
+  ankerGabarit: [],
+  rezepte: [{
+    id: "heute-r1",
+    titel: "Un ordre permanent dû se prépare et attend son oui",
+    gesten: ["Dans assistent.dauer.neu, écrire une phrase d'ordre, choisir le jour d'aujourd'hui et une heure passée, assistent.dauer.anlegen ; recharger ; cliquer assistent.dauer.vorbereiten."],
+    lesen: ["La conversation s'ouvre sur assistent.befehl avec assistent.befehl.vorschau et assistent.befehl.ja ; rien n'est écrit avant le oui."],
+  }],
+});
+
+if (befehlGemountet) schirme.push({
+  id: "assistent-befehl",
+  titel: "Un ordre appelé depuis l'écran de l'assistant, et son retour en arrière",
+  geboren: "2026-10-08",
+  klausel: "Wortlaut 456 ④ ; concept V5 SMART V2 §7.2 ; clause 384 réponse 10",
+  phase: "Wortlaut 455, lot C",
+  datei: "src/modules/assistent/components/AuftragKarte.jsx",
+  profile: ALLE_DISPO,
+  tueren: [{ weg: "SMART > Josan-Assistent > Unterhaltung", sicht: "assistent", wirt: ASSISTENT_FRAGE, anker: ["assistent.faden"] }],
+  anker: ["assistent.befehl", "assistent.befehl.fehlt", "assistent.befehl.vorschau", "assistent.befehl.ja",
+    "assistent.befehl.nein", "assistent.befehl.verworfen", "assistent.befehl.bericht",
+    "assistent.befehl.zurueck-vorschau", "assistent.befehl.zurueck", "assistent.befehl.zurueck-bericht"],
+  ankerGabarit: [],
+  rezepte: [{
+    id: "befehl-r1",
+    titel: "Plane, puis rückgängig : la cellule redevient libre et la personne est prévenue",
+    gesten: ["Taper « Plane <Name> am <Tag> in <Baustelle> als <Funktion> », assistent.befehl.ja, puis assistent.befehl.zurueck."],
+    lesen: [
+      "assistent.befehl.bericht porte une étape « durchgeführt » ; la cellule du Wochenplan porte le nom.",
+      "assistent.befehl.zurueck-bericht porte « durchgeführt » ; la cellule est vide ; le Verlauf a schicht_entfernt avec rueckgaengig ; la personne a la cloche « Aus Schicht entfernt ».",
+    ],
+  }],
+});
+
 const BEDINGTE_IDS = ["ma-dokument", "ln-postfach", "pflichten-deckung", "machbarkeit", "datencenter-nachweis-paket",
-  "nk-register", "qm-uebersicht", "ma-abweichung", "erfahrung-karte", "lage"];
+  "nk-register", "qm-uebersicht", "ma-abweichung", "erfahrung-karte", "lage",
+  "bilanz", "bilanz-listen", "josan-tiroir", "assistent-heute", "assistent-befehl"];
 const neuIds = new Set([...schirme.map((s) => s.id), ...BEDINGTE_IDS]);
 const neu = {
   ...alt,
