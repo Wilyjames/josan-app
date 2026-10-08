@@ -403,7 +403,7 @@ async function rueckmeldungVorbereiten(dok, gabarit, { von = null } = {}) {
  *  ligne, pour que les portes ne recopient pas le croisement gabarit + modèle. */
 function unterschriftenStandVon(dok, gabarit, pflichten = undefined) {
   const p = pflichten === undefined ? papierPflichten(gabarit, dok) : pflichten;
-  return unterschriftenStandRein(dok, zonenVon(gabarit), { papier: p });
+  return unterschriftenStandRein(dok, zonenVon(gabarit, dok), { papier: p });
 }
 
 const _ablageRoh = {
@@ -1859,7 +1859,8 @@ const _ablageRoh = {
     // endormi ; les confondre ferait d'une heure de confort une preuve. Aucune
     // des deux n'est présentée comme un horodatage certifié.
     const empfangAm = new Date().toISOString();
-    const r = unterschreibenAufObjekt(dok, zonenVon(gabarit), {
+    // Wortlaut 510 : les zones de ligne du document, avec celles du gabarit.
+    const r = unterschreibenAufObjekt(dok, zonenVon(gabarit, dok), {
       zone, person, bild, kundenName, einsaetze,
       zeit: String(zeit || "").trim() || empfangAm,
       ereignisId, empfangAm, angaben, kundenModus,

@@ -77,7 +77,10 @@ export const STAND_TEXT = Object.freeze({
   geaendertAm: "geändert am",
   von: "von",
   unbekannt: "Änderungszeit unbekannt",
-  planOhneDatum: "Die Schichten dieses Zeitraums tragen noch kein Änderungsdatum: ob der Wochenplan nach der Vorbereitung geändert wurde, ist nicht bekannt.",
+  // 08.10.2026 · Wortlaut 514 ③ — une date inconnue se dit en quelques mots,
+  // à l'encre atténuée ; l'ancienne phrase longue et rouge alarmait sans rien
+  // demander. Le rouge reste à `veraltet`, où le plan a VRAIMENT changé.
+  planOhneDatum: "Änderungsdatum der Schichten unbekannt.",
   veraltet: "Der Wochenplan wurde nach der abgelegten Vorbereitung geändert.",
   nachziehen: "Auf den letzten Stand bringen",
   korrekturenOhneDatum: "Korrekturen ohne Datum werden behalten",

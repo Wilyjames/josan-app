@@ -1,0 +1,65 @@
+{
+  "Auf diesem Dokument gibt es keine Zone für den Bauüberwacher.": {
+    "fr": "Sur ce document, il n'y a pas de zone pour le surveillant de chantier.",
+    "en": "This document has no zone for the site supervisor.",
+    "tr": "Bu belgede şantiye denetçisi için bir alan yok.",
+    "pl": "Ten dokument nie ma strefy dla nadzorcy budowy.",
+    "ro": "Acest document nu are nicio zonă pentru supraveghetorul de șantier."
+  },
+  "Der Bauüberwacher hat schon unterschrieben": {
+    "fr": "Le surveillant de chantier a déjà signé",
+    "en": "The site supervisor has already signed",
+    "tr": "Şantiye denetçisi zaten imzaladı",
+    "pl": "Nadzorca budowy już podpisał",
+    "ro": "Supraveghetorul de șantier a semnat deja"
+  },
+  "Name des Bauüberwachers": {
+    "fr": "Nom du surveillant de chantier",
+    "en": "Name of the site supervisor",
+    "tr": "Şantiye denetçisinin adı",
+    "pl": "Imię i nazwisko nadzorcy budowy",
+    "ro": "Numele supraveghetorului de șantier"
+  },
+  "Vom Bauüberwacher unterschrieben": {
+    "fr": "Signé par le surveillant de chantier",
+    "en": "Signed by the site supervisor",
+    "tr": "Şantiye denetçisi tarafından imzalandı",
+    "pl": "Podpisane przez nadzorcę budowy",
+    "ro": "Semnat de supraveghetorul de șantier"
+  },
+  "Das Gerät dem Bauüberwacher geben: er sieht das Blatt in voller Größe und unterschreibt mit dem Finger.": {
+    "fr": "Donner l'appareil au surveillant de chantier : il voit la feuille en pleine taille et signe au doigt.",
+    "en": "Hand the device to the site supervisor: he sees the sheet at full size and signs with his finger.",
+    "tr": "Cihazı şantiye denetçisine verin: sayfayı tam boyutta görür ve parmağıyla imzalar.",
+    "pl": "Podaj urządzenie nadzorcy budowy: widzi arkusz w pełnym rozmiarze i podpisuje palcem.",
+    "ro": "Dați aparatul supraveghetorului de șantier: vede foaia la dimensiune completă și semnează cu degetul."
+  },
+  "Den Namen antippen, um ihn zu ändern.": {
+    "fr": "Toucher le nom pour le modifier.",
+    "en": "Tap the name to change it.",
+    "tr": "Değiştirmek için ada dokunun.",
+    "pl": "Dotknij nazwiska, aby je zmienić.",
+    "ro": "Atingeți numele pentru a-l modifica."
+  },
+  "Zuerst den Namen des Bauüberwachers eintragen.": {
+    "fr": "D'abord inscrire le nom du surveillant de chantier.",
+    "en": "First enter the name of the site supervisor.",
+    "tr": "Önce şantiye denetçisinin adını girin.",
+    "pl": "Najpierw wpisz imię i nazwisko nadzorcy budowy.",
+    "ro": "Mai întâi introduceți numele supraveghetorului de șantier."
+  },
+  "Die Unterschrift speichern und das Gerät an den Sakra zurückgeben.": {
+    "fr": "Enregistrer la signature et rendre l'appareil à la Sakra.",
+    "en": "Save the signature and hand the device back to the Sakra.",
+    "tr": "İmzayı kaydedin ve cihazı Sakra'ya geri verin.",
+    "pl": "Zapisz podpis i oddaj urządzenie Sakrze.",
+    "ro": "Salvați semnătura și dați aparatul înapoi Sakrei."
+  },
+  "Ohne Unterschrift zum Sakra zurück.": {
+    "fr": "Retour à la Sakra sans signature.",
+    "en": "Back to the Sakra without a signature.",
+    "tr": "İmzasız Sakra'ya geri dön.",
+    "pl": "Powrót do Sakry bez podpisu.",
+    "ro": "Înapoi la Sakra fără semnătură."
+  }
+}

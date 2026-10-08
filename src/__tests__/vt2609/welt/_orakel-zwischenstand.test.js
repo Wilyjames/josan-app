@@ -14,7 +14,7 @@
 //  à la main. Elle n'affirme aucune cible du cahier (le monde est
 //  incomplet à mi-parcours) : elle PHOTOGRAPHIE ce que les moteurs rendent.
 //
-//    VT2609_BIS=2026-09-28 npx vitest run src/__tests__/vt2609/welt/_orakel-zwischenstand.test.js
+//    VT2609_BIS=2026-11-30 npx vitest run src/__tests__/vt2609/welt/_orakel-zwischenstand.test.js
 //    VT2609_BIS=alle       npx vitest run src/__tests__/vt2609/welt/_orakel-zwischenstand.test.js
 // ============================================================
 import process from "node:process";

@@ -79,7 +79,29 @@ export function vorlageArt(vorlage) {
 export function unterschriftFeld(vorlage, zone) {
   const art = vorlageArt(vorlage);
   const t = art ? UNTERSCHRIFT_FELDER[art] : null;
+  if (txt(zone).startsWith("zeile:")) return zeilenFeld(vorlage, zone);
   return (t && t[txt(zone)]) || null;
+}
+
+// ------------------------------------------------------------
+//  08.10.2026 · Wortlaut 510 — LA CASE « Unterschrift Mitarbeiter » DE CHAQUE
+//  LIGNE DU FWD ET DU FSG. La ligne k (k = 0 pour la première) a sa ligne de
+//  base à 328,5 moins 14 k points (`original/lnw.js`, FWD_ZEILE) ; la colonne
+//  est la dernière de la feuille, à droite des Bemerkungen. La feuille est
+//  celle de la table (« blatt1 » est la page 1). InfraGO n'a pas cette
+//  colonne : rien n'y est inventé.
+// ------------------------------------------------------------
+export const FWD_ZEILE_FELD = Object.freeze({ x: 731, w: 82, h: 13, abstand: 14, erste: 328.5, versatz: 3.5 });
+
+/** Le rectangle de la case de signature d'une ligne (« zeile:blattN:k »), ou
+ *  `null` quand le modèle n'a pas de colonne de signature par ligne. */
+export function zeilenFeld(vorlage, zone) {
+  if (lnwArt(vorlage) !== "fwd") return null;
+  const m = /^zeile:blatt(\d+):(\d+)$/.exec(txt(zone));
+  if (!m) return null;
+  const k = Number(m[2]);
+  const F = FWD_ZEILE_FELD;
+  return { x: F.x, y: F.erste - F.abstand * k - F.versatz, w: F.w, h: F.h, seite: Number(m[1]) };
 }
 
 /** La page (index à partir de 0) qui porte la case, dans la liste des pages

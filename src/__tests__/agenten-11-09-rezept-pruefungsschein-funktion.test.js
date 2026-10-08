@@ -403,12 +403,18 @@ describe("⑤ l'homme choisi et le régime de blocage viennent du sol, pas d'un 
     expect(maPlanbar([], typen, ["175 SA W"], JETZT).planbar).toBe(true);
   });
 
-  it("la semaine d'essai du plan est hors de la fenêtre de campagne, et c'est un lundi", () => {
-    expect(PLAN_TAG).toBe("2026-10-12");
-    const d = new Date(2026, 9, 12);
-    expect(d.getDay(), "lundi = 1 au sens de Date").toBe(1);
+  // 08.10.2026 · LAUF 3 : le jour attendu ne s'écrit plus ici. La recette le
+  // nomme, le sol dit où finit la campagne, et le banc vérifie la RELATION
+  // entre les deux. Écrit en dur, « 2026-10-12 » a survécu au déplacement de
+  // la fenêtre et s'est retrouvé AVANT elle, en gardant l'air d'une décision.
+  it("la semaine d'essai du plan suit la fenêtre de campagne, et c'est un lundi", () => {
+    expect(PLAN_TAG, "un jour au format JJJJ-MM-TT").toMatch(/^\d{4}-\d{2}-\d{2}$/);
+    const [a, m, j] = PLAN_TAG.split("-").map(Number);
+    // `new Date(a, m - 1, j)` : minuit LOCAL. Une chaîne ISO serait lue en UTC et reculerait d'un jour.
+    expect(new Date(a, m - 1, j).getDay(), "lundi = 1 au sens de Date").toBe(1);
     const fin = String(DATENSATZ.periode && (DATENSATZ.periode.bis || DATENSATZ.periode.ende) || "");
-    if (fin) expect(PLAN_TAG > fin, `le ${PLAN_TAG} doit suivre la fin de campagne (${fin})`).toBe(true);
+    expect(fin, "le sol doit dire où la campagne finit").toMatch(/^\d{4}-\d{2}-\d{2}$/);
+    expect(PLAN_TAG > fin, `le ${PLAN_TAG} doit suivre la fin de campagne (${fin})`).toBe(true);
   });
 });
 

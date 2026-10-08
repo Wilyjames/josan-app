@@ -18902,10 +18902,13 @@ body:has(.tut-leiste) [data-anker]{scroll-margin-top:72px}
  max-height:min(52vh,420px);overflow-y:auto;overscroll-behavior:contain;
  background:var(--flaeche);border:var(--bd-soft);border-radius:var(--r-s);
  box-shadow:var(--sh2);padding:4px;scrollbar-width:thin}
-.jw-zeile{display:flex;align-items:center;gap:var(--sp-2);width:100%;min-height:44px;
+/* Wortlaut 512 : 36 px la ligne au bureau (44 au telephone, bloc 512 en fin de feuille). */
+.jw-zeile{display:flex;align-items:center;gap:var(--sp-2);width:100%;min-height:36px;
  padding:6px var(--sp-2);border:none;border-radius:var(--r-s);background:none;
  color:var(--tx-body);font-family:inherit;font-size:var(--fs-md);text-align:left;cursor:pointer}
-.jw-zeile-t{flex:1 1 auto;min-width:0;overflow-wrap:break-word}
+/* Wortlaut 512 : une ligne ne se replie plus ; la feuille demande sa largeur
+   (blattBreite), et ce qui depasse encore s ellipse, le title dit le reste. */
+.jw-zeile-t{flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .jw-zeile:disabled{opacity:.5;cursor:not-allowed}
 .jw-zeiger:not(:disabled){background:var(--flaeche-tief)}
 .jw-an{font-weight:700}
@@ -20540,5 +20543,88 @@ div.amp-warn{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}
  .dle-flaeche{max-height:none}
 }
 /* ---- fin WORTLAUT 507 ---- */
+
+/* ============================================================
+   WORTLAUT 511, 08.10.2026 : AU BUREAU, DANS LA LNW-VORBEREITUNG, ON NE
+   PEUT PAS SELECTIONNER LE CHANTIER.
+   « ici beuague je ne peux pas selectionner le chantier pour le
+   LN-vorbereitung » (Wilfrid, CEO, 15 h 12). Mesure a 1280 x 900 avec les
+   semaines de production : la section .sec porte overflow:hidden (l. 413 et
+   1148) et coupait la feuille de la liste de la maison a son bord bas ;
+   quatre lignes visibles, sept dessinees nulle part, et le clic a leur
+   place fermait la liste. La feuille se pose desormais dans le corps du
+   document (createPortal, JosanWahl.jsx) : ici sa position fixe, mesuree
+   par le composant (top ou bottom, left, width, max-height en ligne), et
+   un plan au-dessus des voiles de la maison (.kmo-voile 10000, .dle-voile
+   10050), puisqu une liste ouverte DANS un voile doit encore passer devant
+   lui. Aucune couleur, aucun !important.
+   ============================================================ */
+.jw-blatt{z-index:10100}
+.jw-blatt.jw-schwebt{position:fixed;top:auto;bottom:auto;right:auto}
+/* ---- fin WORTLAUT 511 ---- */
+
+/* ============================================================
+   WORTLAUT 513, 08.10.2026 : LA SIGNATURE DU BAUUEBERWACHER LA PLUS SIMPLE
+   POSSIBLE.
+   « la signature du  bauüberwacher doit etre le plus simple possible...
+   corrige stp et integre tout.. » (Wilfrid, CEO, 16 h 40). Mesure a
+   390 x 844 : huit taps, six ecrans, 4 728 px a derouler. Ici : le pad du
+   Bauueberwacher pose DANS le lecteur 475, sous la feuille quand le
+   telephone est debout, a sa droite quand il est couche (le corps
+   .dle-mitte passe en rangee) ; le trait se montre dans la case de la
+   feuille (.dle-strich) ; au bureau le voile se ferme sur l ecran de la
+   Sakra (aucune transparence pendant que le client tient l appareil).
+   Jetons seulement, aucune couleur en dur, aucun !important.
+   ============================================================ */
+.dle-mitte{display:flex;flex-direction:column;flex:1 1 auto;min-height:0;min-width:0}
+.dle-mitte>.dle-flaeche{flex:1 1 auto;min-height:120px}
+.dle-pad{box-sizing:border-box;flex:0 0 auto;max-height:58%;overflow-y:auto;overscroll-behavior:contain;
+ padding:var(--sp-2) var(--sp-3) calc(var(--sp-2) + env(safe-area-inset-bottom));
+ border-top:1px solid var(--linie);background:var(--flaeche)}
+.dka-kpad{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0}
+.dka-kpad-name{display:flex;flex-direction:column;gap:var(--sp-1);min-width:0}
+.dka-kpad-name>span{font-size:var(--fs-sm);font-weight:var(--fw-text);color:var(--akzent-tx)}
+.dka-kpad-name>.inp{min-height:var(--tap);font-size:var(--fs-md)}
+.dka-kpad .signatur-pad{width:100%;box-sizing:border-box}
+.dka-kpad-fertig{min-height:var(--tap);width:100%}
+.dka-bauue{white-space:normal}
+.dka-unterschrift-leiste{margin-top:var(--sp-2)}
+.dka-unterschrift-leiste>.dka-e-grund{flex:1 1 100%;margin:0}
+.dle-feld-voll{animation:none}
+.dle-strich{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
+@media (max-height:500px) and (orientation:landscape){
+ .dle-mitte{flex-direction:row}
+ .dle-mitte>.dle-flaeche{min-height:0}
+ .dle-pad{flex:0 0 46%;max-height:none;max-width:420px;border-top:0;border-left:1px solid var(--linie);
+  padding-bottom:var(--sp-2)}
+ .dka-kpad{gap:var(--sp-1)}
+}
+@media (min-width:1024px) and (min-height:600px){
+ .dle-voile:has(.dle-pad){background:var(--flaeche)}
+ .dle-pad{max-height:46%}
+}
+/* ---- fin WORTLAUT 513 ---- */
+
+/* ============================================================
+   WORTLAUT 512, 08.10.2026 : LES LISTES RENDENT LEURS LIGNES ECRASEES.
+   « regarde les erreur c est a corriger....il ya bcp d erreur comme ca
+   dans l application » (Wilfrid, CEO, 16 h 25, deux captures : les
+   semaines du Wochenplan en colonne de quelques pixels, les caracteres
+   empiles ; la modale Sollbesetzung, « 175 · SA W » sur deux lignes dans
+   des cartes de 60 px). Mesure (docs/AUTOPILOT/LISTEN-512) : la feuille
+   prenait la largeur du bouton et rien d autre, un bouton de 58 px rendait
+   six lignes de 140 px ; en production, la feuille vivait encore dans la
+   barre .wp dont « .wp button{width:34px;height:36px} » ecrasait chaque
+   ligne. Le remede vit a sa source : la largeur se demande (blattBreite,
+   josanWahlOptionen.js), la ligne ne se replie plus (.jw-zeile-t, nowrap et
+   ellipse, regle 459 corrigee sur place), 36 px la ligne au bureau (regle
+   459 corrigee sur place). Ici, ce qui n existait pas : 44 px la ligne au
+   telephone, ou le tiroir du bas garde sa pleine largeur (regle 459,
+   left:0;right:0, intacte). Aucune couleur, rien de force.
+   ============================================================ */
+@media(max-width:560px){
+ .jw-zeile{min-height:44px}
+}
+/* ---- fin WORTLAUT 512 ---- */
 
 `;

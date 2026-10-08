@@ -9062,11 +9062,189 @@ Sécurisée sans être pénible : sécurité forte, mais sans multiplier inutile
 
 [Clause 507, exécution, posée sur le socle le 08.10.2026 à 13 h 50 (fusion 2aeb0bc76 de origin/w507-ln-unterschrift, agent Fable 5.1, deux commits 01b4657a8 et bb47a101e, 55 fichiers) ; chaîne 11 lancée aussitôt sur l'ordre « deploie urgement ». CAUSE EXACTE DU DÉFILEMENT BLOQUÉ, mesurée à 390 x 844 en tactile, profil Sakra de la démo (docs/AUTOPILOT/LN-507/MESSUNG.md) : deux causes, et ni le verrou ni le recalcul en temps réel (5 s au repos dans le lecteur : 0 mutation, 0 requête). ① Sur l'écran du document, un glissé parti de certaines hauteurs (y 700, 750) ne faisait rien (scrollTop 0 vers 0, huit touchmove puis pointercancel, aucun événement scroll) : la recette 442 posait overscroll-behavior:contain sur une vingtaine de corps de liste DANS la page ; un corps qui ne déborde pas reste un conteneur de défilement et contain lui interdit de rendre le geste à la page ; corrigé en place, contain devient auto sur les corps dans la page (442, .tbl-wrap, .bz-liste, .bzw-wochen, .wm-crew, .dc-*, .dispo-falte-koerper du 474, .bubbles, .maapp .antr-list, import-vorschau, .iv-sek, .k2-tblist), les voiles fixes gardent contain ; après : 0 vers 1 039 au même point. ② Le lecteur 475 ouvrait une feuille couchée déplacée par transform sous touch-action:none : glissé de 300 px, translate inchangé ; corrigé en place : .dle-flaeche est un vrai défileur (overflow auto, touch-action pan-x pan-y), boutons + et − de 44 px (ancres dokument.leser-zoom-plus et -minus), Ctrl+molette, pinçage, verrou compté dans leserVerrou.js ; bloc WORTLAUT 507 en fin de styles.js. LES ÉCRANS DE SIGNATURE existaient et étaient branchés pour les trois catégories ; ce qui manquait en production était le DOCUMENT, que seule la démo semait (dokumente.demodata.js) et qu'en production seul le geste manuel « Vorbereitung anlegen » créait : le piège de la démo semée. Nouveau src/lib/dokument/planFolger.js : pour chaque grappe du Wochenplan, le Leistungsnachweis (lnwVorbereiten, original de Wilfrid, jamais une pièce du système) et la Checkliste (checklisteEntwurf) se dérivent et se rangent par la porte idempotente dokumentAblage.nachfuehren, depuis App.jsx au profil Disposition, 2 s après chaque changement du plan, toast « Aus dem Wochenplan abgeleitet » en cinq langues ; preuve ?dev=dispo : 11 grappes, 5 LN créés et 1 retrouvé tel quel, 10 Checklisten créées, les autres passées avec motif ; banc de 13 cas hors démo qui vérifie qu'aucune clé de démo n'est lue. Décisions (456) : la Kontrolle n'est pas dérivée automatiquement (un contrôle se décide par une personne pour un jour et une étendue, une par Schicht noierait le Postfach, l'écran KontrolleVorbereiten reste le geste) ; rien n'est libéré automatiquement (la libération reste la décision du LN-Managers, 02.10). Preuve au téléphone avec la Sakra de la démo : Zur Unterschrift porte LN, Checkliste, Kontrolle ; « Tout lire et signer » ouvre le lecteur sur l'original, le pad s'ouvre depuis le lecteur, trait au doigt, enregistré et daté ; le Bauüberwacher signe par le même écran en mode client. Empreinte de cascade : 0 cible de 489, 474, 495 changée. Bancs : 87 fichiers, 2 308 tests verts, puis 446 et 130 après rebase ; eslint zéro. Reste dit : au téléphone une feuille couchée s'ouvre encore à la hauteur de l'écran, le glissé vertical ne sert qu'après un zoom ou un glissé horizontal (choix mesuré de 475) ; pas de bandeau daté quand la version est la dernière (fassungUeberholt refuse la signature quand le plan a changé, et le dit) ; les éditions successives d'un Kasten produisent des versions successives du brouillon, le document signé reste intact.]
 
+[Clauses 507, 473, 497 et 500, exécution. CHAÎNE 11 FAITE : 27f3d061d en ligne sur les deux mondes le 08.10.2026 à 14 h 31, paquet index-DbRPTrJb.js, Version IDs staging 2e31e035-1f1f-4de1-8bb4-b293e33f7f93 et production af8ade9c-4f30-4f71-94b2-c03056574786, une seule commande deploy:beide, DEPLOY_EXIT=0, témoin .deploy-zeuge.json. Elle porte la correction de la signature du Leistungsnachweis au téléphone (507 : défilement, lecteur tactile, documents dérivés du plan en production) et le lot H3 de la Seitenabdeckung (94 % du jouable, états 497 et 500, sept correctifs d'app). Suite complète sur 2aeb0bc76 de 13 h 51 à 14 h 23 (1 935 s) : 29 593 verts, 2 rouges nés de la rencontre des deux lots et corrigés dans les bancs (e56b75722 : wortlaut-469 attendait overscroll-behavior:contain sur .wm-crew, il lit auto depuis 507 et refuse le retour de contain ; c5-die-kette-der-integration attendait la clé du chantier sans condition, elle n'est posée que si le Kasten porte un nom depuis le lot H), rejoués seuls avec leurs voisins, 11 fichiers et 231 tests verts ; lint zéro sur 69 fichiers. Sondes à 14 h 35 : les deux mondes servent index-DbRPTrJb.js, sw.js au même md5 ; 54 marques sur 54 sur chaque monde ; le bloc 507 lu dans le paquet (.dle-flaeche avec touch-action:pan-x pan-y, .dle-plus et .dle-minus, « fin WORTLAUT 507 »), « [planFolger] » et le toast « Aus dem Wochenplan abgeleitet » dans le morceau App chargé à la demande, les ancres dokument.leser-zoom-plus et -minus dans le morceau DokumentLeser ; porte du staging dans un profil neuf à 375 et 1 280 px : 0 select, mot de passe présent, pas de débordement ; deux morceaux d'abord illisibles en production rendent 200 au rejeu, lecture passagère. Témoins défaits, dont seiten-abdeckung.json non réécrit. Vérifié par la coordination à 14 h 40 : josan-cockpit.de et le staging servent index-DbRPTrJb.js. En ligne depuis la chaîne 6 : 7 bis, 8, 8 bis, 9, 10, 11. Sur le téléphone : recharger après quatre minutes.]
+
+« On ne peut tjts pas unterschreiben...regarde a l ecran..ce n est pas possible. Il ya pas d ecran » (08.10.2026, Wilfrid, CEO, à 14 h 56, dans la fenêtre de coordination, avec une capture de son téléphone en production, paquet index-DbRPTrJb.js, compte Mitarbeiter réel : l'écran du Leistungsnachweis montre « Diese Datei herunterladen », « In voller Größe lesen », « Ansicht schließen », l'aperçu du document rempli (Tagesnachweis/Protokoll Personal, FSG Karlsruhe, 09.10.2026, cinq noms, 21:00 à 06:00), puis « Noch zu ergänzen · 3 » (A-Nr. : im Plan ist keine A-Nummer eingetragen ; Blatt 1 interne Nr. / Objektnr.), et AUCUN geste « Unterschreiben »)
+
+[→ (510) EN PRODUCTION, SUR LE VRAI COMPTE MITARBEITER, ON NE PEUT TOUJOURS PAS
+   SIGNER LE LEISTUNGSNACHWEIS : L'ÉCRAN DU DOCUMENT N'OFFRE AUCUN GESTE DE
+   SIGNATURE. Reçu le 08.10.2026, après la chaîne 11. Lecture de la capture par
+   la coordination : le document existe (la dérivation du plan marche), le
+   lecteur existe, mais le geste « In der App unterschreiben » n'est pas rendu ;
+   la cause probable est une porte (darfZoneUnterschreiben, zones, droits de
+   la personne sur la zone, ou les trois Pflichtangaben ouvertes) qui retire le
+   bouton au lieu de le montrer avec son motif. Décisions de Wilfrid qui
+   s'appliquent : 02.10, une Pflichtangabe ouverte ne refuse plus la
+   libération (dokument-ansicht r8 et r21) ; « un refus exige son motif » ; 448,
+   on signe directement dans l'app sur le Leistungsnachweis. Exécution : agent
+   Fable 5.1, urgent : reproduire avec l'état exact de la capture (un
+   Mitarbeiter qui figure sur le LN comme « C », A-Nummer absente du plan,
+   interne Nr. vide), mesurer pourquoi le bouton manque, et corriger : le geste
+   de signature est TOUJOURS visible sur l'écran du document pour une personne
+   qui figure dessus ; si une porte refuse, elle le dit sous le bouton avec son
+   motif ; les champs manquants (A-Nr., interne Nr. / Objektnr.) ne bloquent
+   pas la signature et peuvent être complétés sur place par la Sakra ; preuve
+   au navigateur avec cet état ; chaîne 12 immédiate.]
+
+« ici beuague je ne peux pas selectionner le chantier pour le LN-vorbereitung » (08.10.2026, Wilfrid, CEO, à 15 h 12, dans la fenêtre de coordination, avec une capture du bureau en production, paquet index-DbRPTrJb.js : l'écran « LNW · Leistungsnachweis vorbereiten », la liste « Baustelle wählen » ouverte sur trois chantiers (Bf Bad Friedrichshall · Infrago · 12.10.26, Göppingen-Süßen · Infrago · 12.10.26, Main KORIDOR · Arge Stölting · 12.10.26), une ligne survolée, et la sélection qui ne se fait pas)
+
+[→ (511) AU BUREAU, DANS LA LNW-VORBEREITUNG, ON NE PEUT PAS SÉLECTIONNER LE
+   CHANTIER DANS LA LISTE « BAUSTELLE WÄHLEN ». Reçu le 08.10.2026. Lecture de
+   la coordination : cette liste est une liste maison JosanWahl (459, les
+   select natifs remplacés) ; le clic sur une ligne ne pose pas la valeur, ou
+   la liste se referme avant, ou le menu est coupé par un conteneur qui
+   l'empêche de recevoir le clic. Exécution : agent Fable 5.1, urgent :
+   reproduire au bureau (1 280 x 900, souris) sur l'écran LN-Management,
+   Vorbereitung, mesurer pourquoi la sélection échoue (événement reçu, valeur
+   posée, fermeture, overflow ou z-index du conteneur, clavier), corriger dans
+   JosanWahl si la cause est la liste maison (alors toutes les listes de l'app
+   sont touchées : prouver sur trois autres écrans) ou dans l'écran si la
+   cause est locale ; banc ; chaîne 12 avec 510.]
+
+« Tu as corriger la signature? » (08.10.2026, Wilfrid, CEO, à 15 h 46, dans la fenêtre de coordination)
+
+[Clause 510, exécution, posée sur le socle le 08.10.2026 à 15 h 52 (avance rapide de origin/w510-unterschrift-sichtbar, b1e6352ff, agent Fable 5.1, 23 fichiers) ; chaîne 12 lancée aussitôt. CAUSE MESURÉE : hypothèse ⑤, le gabarit FWD/FSG n'avait aucune zone de signature pour la personne de la ligne : zonenVon rendait papier-1, papier-2, auftraggeber (kunde) et vorgesetzter (profil), donc aucun bouton pour le Mitarbeiter qui figure sur le Leistungsnachweis ; ni les Pflichtangaben (A-Nr. et interne Nr. ne sont pas pflicht), ni un droit, ni nurLesen. LIVRÉ : la ligne du Mitarbeiter est une zone de signature de l'app (le trait se pose dans sa case sur l'original de Wilfrid) ; le bouton « In der App unterschreiben » est toujours rendu sous « In voller Größe lesen », et un clic refusé dit son motif ; preuve à 390 x 844 avec le profil Sakra de la démo : pad dessiné, signature enregistrée et datée (docs/AUTOPILOT/LN-510/nachher, captures 21 à 24) ; banc wortlaut-510-unterschrift-sichtbar ; phrases i18n en cinq langues ; 962 bancs verts, eslint zéro. NON LIVRÉ, à faire dans un lot suivant : compléter sur place les champs manquants (A-Nr., interne Nr. / Objektnr.) depuis l'écran du document (point ② de la clause).]
+
+[Clause 511, exécution, posée sur le socle le 08.10.2026 à 16 h 20 (fusion de origin/w511-baustelle-wahl, abb3d33fb, agent Fable 5.1, deux commits : d16627b92 le correctif, abb3d33fb la preuve sur trois écrans). CAUSE MESURÉE : hypothèse ③. Au bureau (1 280 x 900, souris, les semaines KW 41 et 42 de la production injectées dans le harnais, profil LN-Management, onglet LNW-Vorbereitung), la section .sec porte overflow:hidden (styles.js l.413 et 1148) ; la feuille de la liste maison JosanWahl (459) était absolue dans la section, de y 620 à 1 040 pour une section qui finit à 804 : les quatre premières lignes (« Baustelle wählen », Bf Bad Friedrichshall, Göppingen-Süßen, Main KORIDOR, exactement la capture de Wilfrid) répondaient, la cinquième et les suivantes tombaient hors de la section, le clic touchait le fond de la page et l'écouteur « clic à côté » fermait la liste sans rien choisir ; le clavier choisissait. Câblage onChange juste, pas de fermeture au mousedown, disabled faux, relecture juste, lignes cliquables : écartés avec les valeurs. Le défaut est dans JosanWahl, toutes les listes dans une section sont touchées. CE QUI CHANGE : la feuille se pose par portail dans document.body, en position fixe à l'endroit du bouton mesuré à l'ouverture (loi blattLage : sous le bouton, bornée au bas de la fenêtre, au-dessus quand le bas ne laisse pas quatre lignes, plafond min(52vh, 420px), plancher 120), remesurée au défilement et au redimensionnement ; au téléphone le tiroir du bas reste, hors de .content ; aria-controls et ids uniques par useId ; bloc WORTLAUT 511 en fin de styles.js après 507 : .jw-blatt à z-index 10100 (au-dessus des voiles 10000 et 10050) et .jw-blatt.jw-schwebt en fixe ; aucune couleur. APRÈS : la cinquième ligne « ( FSG ) Ludwigshafen », invisible avant, se choisit à la souris ; clavier et doigt (390 x 844) prouvés ; trois autres écrans prouvés souris, clavier et doigt : la langue de la tête MA, la Kosten-Zuordnung (après le oui à « Kostenmodell ändern? »), le Planungsassistent. Captures et JSON de mesure dans docs/AUTOPILOT/LN-511. Banc wortlaut-511-josanwahl-auswahl (10) ; 29 fichiers, 790 tests verts, eslint zéro. À savoir : les ids des options passent de jw-o-N à <useId>-o-N ; une sonde qui cherche la feuille sous .jw ne la trouve plus, chercher par data-anker ou aria-controls. Chaîne 13.]
+
+« regarde les erreur c est a corriger....il ya bcp d erreur comme ca dans l application » (08.10.2026, Wilfrid, CEO, à 16 h 25, dans la fenêtre de coordination, avec une capture du bureau en production : dans le Wochenplan, la liste des semaines « KW 41 · 05.10-11.10.26 » ouverte, et ses lignes rendues dans une colonne de quelques pixels de large, les caractères empilés verticalement, illisibles, la coche sur la ligne choisie)
+
+« regarde » (08.10.2026, Wilfrid, CEO, à 16 h 35, dans la fenêtre de coordination, avec une seconde capture du bureau : la modale « Sollbesetzung » d une Baustelle (Niederbrechen), la liste « Funktion hinzufügen » ouverte, chaque ligne une grande carte avec une pastille « 175 » puis « SA W » sur une deuxième ligne, « 200 / ARB », « 225 / ARB », lignes de plus de 60 px, texte replié, feuille coupée par le bord et la barre de défilement de la modale ; même famille que 512, ajoutée à la revue)
+
+[→ (512) LES LISTES DE L'APP RENDENT LEURS LIGNES ÉCRASÉES EN UNE COLONNE
+   ILLISIBLE ; IL Y A BEAUCOUP D'ERREURS DE CE GENRE DANS L'APPLICATION, À
+   CORRIGER. Reçu le 08.10.2026. Lecture de la coordination : la liste maison
+   JosanWahl (459) ouvre sa feuille sans lui donner de largeur ; dans un
+   conteneur étroit ou en flex, la feuille prend la largeur minimale et le
+   texte se replie caractère par caractère (la leçon déjà écrite : une largeur
+   qui ne se demande pas ne se donne pas). Exécution : agent Fable 5.1 : ①
+   corriger JosanWahl à la source (la feuille mesure sa largeur sur son
+   contenu, au moins celle du bouton, au plus celle de la fenêtre moins les
+   marges, white-space nowrap sur les lignes avec ellipse au delà) ; ② passer
+   TOUTES les listes JosanWahl de l'app en revue, écran par écran, au bureau
+   et au téléphone, par une sonde qui ouvre chaque liste et mesure la largeur
+   de la feuille, la hauteur d'une ligne, le repli du texte, la coupe par un
+   ancêtre, la position dans la fenêtre, et rend une table liste par liste
+   avec le verdict ; ③ corriger toute autre erreur de rendu vue en passant
+   sur ces écrans (texte coupé, bouton écrasé, chevauchement), chacune nommée
+   avec sa capture avant et après ; bancs ; chaîne 13.]
+
+« la signature du  bauüberwacher doit etre le plus simple possible...corrige stp et integre tout.. » (08.10.2026, Wilfrid, CEO, à 16 h 40, dans la fenêtre de coordination)
+
+[→ (513) LA SIGNATURE DU BAUÜBERWACHER DOIT ÊTRE LA PLUS SIMPLE POSSIBLE ; À
+   CORRIGER ET À INTÉGRER AVEC TOUT LE RESTE. Reçu le 08.10.2026. Lu avec 448
+   (on signe dans l'app sur le Leistungsnachweis), 475 (le Bauüberwacher voit
+   le document en pleine taille au moment de signer) et 510 (la ligne du
+   Mitarbeiter signée dans l'app). Aujourd'hui le chemin du Bauüberwacher est
+   long : la Sakra ouvre le document, descend jusqu'à la zone « Nr. 12 ·
+   Unterschrift, Funktion, Bauüberwacher », touche « Faire signer le
+   surveillant de chantier », passe en mode client, le lecteur s'ouvre, puis
+   le pad, avec un nom à saisir. Attendu : depuis l'écran du Leistungsnachweis
+   de la Sakra, UN geste « Bauüberwacher unterschreiben lassen », visible dès le
+   haut de l'écran à côté de « In der App unterschreiben », qui ouvre
+   directement le document en pleine taille avec le pad de la zone du
+   Bauüberwacher déjà ouvert dessus (il voit la feuille, il signe au doigt),
+   le nom pré-rempli depuis l'Ansprechpartner de la Baustelle ou du Kunde et
+   modifiable d'un tap, un seul bouton « Fertig » ; la signature est
+   enregistrée et datée, le téléphone revient chez la Sakra avec « signé par
+   le Bauüberwacher » ; pas d'étape de mode client séparée visible, pas de
+   menu, pas de question intermédiaire ; au tableau de bord et en paysage
+   si le téléphone tourne. Même simplicité pour la Checkliste et la
+   Kontrolle. Exécution : agent Fable 5.1 ; part en chaîne 13 avec 511, 512
+   et le LAUF 3 phase 0.]
+
+« tjrs presque la meme notification a chaque fois..."Zeiten mit der Marke „geplant“ stammen aus dem Plan, nicht aus einer freigegebenen Ist-Zeit. Ein so markierter Entwurf geht nicht an den Auftraggeber. (9)" je ne comprend pas ce qe ca veut dire » (08.10.2026, Wilfrid, CEO, à 16 h 50, dans la fenêtre de coordination, avec une capture du bureau : la carte d'une Vorbereitung du Leistungsnachweis 05.10.2026 à 13.10.2026, GEPLANT, 2 Blatt 9 Zeilen, ENTWURF, « Letzter Stand : Abgelegte Vorbereitung · geändert am 08.10.2026, 14:50 », la phrase rouge « Die Schichten dieses Zeitraums tragen noch kein Änderungsdatum… », la phrase citée, « Noch zu ergänzen (4) », boutons « Öffnen » et « An den Sakra senden »)
+
+« corrige ca blok bcp » (08.10.2026, Wilfrid, CEO, à 16 h 55, après l'explication de la coordination : les neuf lignes portent des heures du plan et non des Ist-Zeiten libérées, et un brouillon ainsi marqué ne part pas chez le client)
+
+[→ (514) LA MARQUE « GEPLANT » SUR LES LIGNES D'UN LEISTUNGSNACHWEIS NE BLOQUE
+   PLUS L'ENVOI AU CLIENT ; ELLE AVERTIT, ET LE MESSAGE DIT QUOI FAIRE. Reçu le
+   08.10.2026. Décision de la coordination (456), dans la ligne de la décision
+   du 02.10 (une Pflichtangabe ouverte ne refuse plus la libération) et de la
+   règle « refuser ou avertir » : les heures du plan sont une information à
+   montrer, pas une porte fermée ; le LN-Manager décide. Exécution : agent
+   Fable 5.1 : ① trouver la porte qui refuse l'envoi au Auftraggeber quand des
+   lignes portent « geplant » (module ln, Postfach, Freigabe, management) et
+   la transformer en avertissement : l'envoi reste possible, le bouton le dit
+   (« 9 Zeilen mit Planzeiten ») et demande une confirmation en une phrase ;
+   ② remplacer la phrase par un message qui dit quoi faire : « 9 Zeilen tragen
+   noch Planzeiten. Sobald die Sakra die Ist-Zeiten bestätigt hat, stehen sie
+   im Nachweis. Du kannst ihn trotzdem senden. », en cinq langues ; ③ la
+   phrase rouge sur le Änderungsdatum devient une information discrète, pas
+   une alerte rouge, quand aucune modification n'est connue ; ④ vérifier que
+   la même porte ne bloque pas ailleurs (Postfach, Dossier, Mappe) ; bancs
+   adaptés avec le motif 514 ; chaîne 13.]
+
+« supprime completement toute la planification  du kw41..suoprime complement tout les baustelle tout tout ce qui s y refere pour le kw41 » (08.10.2026, Wilfrid, CEO, à 17 h 00, dans la fenêtre de coordination)
+
+[→ (515) SUPPRIMER COMPLÈTEMENT TOUTE LA PLANIFICATION DE LA KW 41 EN
+   PRODUCTION : TOUTES LES BAUSTELLEN ET TOUT CE QUI S'Y RÉFÈRE. Reçu le
+   08.10.2026. Semaine 05.10 à 11.10.2026, monde de production. Exécution par
+   le patron éprouvé de la maison (kw41-42-ersetzen.mjs, clause 377) : un outil
+   scripts/dispo/kw41-loeschen.mjs en deux temps (sans --anwenden, le plan
+   s'imprime : chaque clé touchée, son contenu compté, sa version ; avec
+   --anwenden, photo relue avant écriture, compare-and-swap par clé, trace au
+   Verlauf, retour par --wiederherstellen) ; ce qui s'y réfère : la semaine
+   plan:week:05.10-11.10.26 (Kästen, lignes, personnes, Material), les
+   documents dérivés de cette semaine (Leistungsnachweise et Checklisten nés
+   de planFolger et les Vorbereitungen de la période, dans la Dokumentenablage),
+   les attentes du LN-Postfach pour cette semaine, les Zeitbefunde et
+   Zeiterfassung de ces Schichten, les Unterkunft-Fälle, Fahrten, Kraftstoff
+   liés à ces Einsätze, et les cloches qui les nomment ; un document déjà
+   SIGNÉ ou un LN déjà envoyé au client est listé à part et NON supprimé sans
+   un oui séparé de Wilfrid (il tient lieu de preuve envers le client).
+   L'écriture en production est jouée par Wilfrid lui-même, commande par
+   commande, comme pour la clause 377 ; la coordination lui remet l'outil, le
+   plan imprimé et la commande.]
+
+[Clause 510, exécution. CHAÎNE 12 FAITE : b1e6352ff en ligne sur les deux mondes le 08.10.2026 à 16 h 44, paquet index-BPpQobXT.js, Version IDs staging 4c6aa315-91d2-4aa3-8376-c2c77668c29d et production 0f48e613-08b3-4a82-a706-ac3c63c61bd5, une seule commande deploy:beide, DEPLOY_EXIT=0. Suite complète de 15 h 51 à 16 h 37 : 29 575 verts, 1 rouge réel (n337 ⑧ : la digue turque comptait 14 pour 13, parce que « İmzalanan » en capitale turque de la phrase neuve du 510 se rabaisse en « i » plus point combinant ; le mot « imzalanan » entre dans n337-mots-legitimes.js avec son motif, 06d3f6c9f), trois fichiers non lancés par la machine (spawn UNKNOWN) rejoués verts. Sondes à 16 h 48 : les deux mondes servent index-BPpQobXT.js, sw.js au même md5, 238 morceaux, les quatre marques du 510 présentes (les phrases du bouton et du refus, l'ancre dokument.pdf-ansicht.unterschreiben-grund) ; porte du staging propre. La tête du socle a avancé pendant la suite (511, 514, 515, LAUF 3) : non testée ni déployée, matière de la chaîne 13, lancée à 16 h 58. Reste dit : personne n'a encore signé de bout en bout avec une session sur la production, la sonde lit le paquet et la porte, pas le geste.]
+
+[Clause 514, exécution, posée sur le socle le 08.10.2026 à 16 h 55 (fusion 6d27e1681 de origin/w514-planzeiten-warnen, agent Fable 5.1). La porte : lnwDarfZumKunden dans src/lib/lnw.js rendait un refus dès qu'une ligne portait « geplant » ; son seul consommateur était LnwVorbereitung.jsx ; la porte ne désactivait aucun bouton, « An den Sakra senden » était déjà actif : ce qui bloquait Wilfrid, c'était la phrase de refus posée sur chaque carte et la pastille ambre. Nulle part ailleurs (Postfach, Dossier, Mappe, Freigabe, PDF, WhatsApp) la marque ne fermait une porte. Ce qui change : lnwDarfZumKunden rend toujours ok avec un degré « warnen » ou « frei », le compte et un texte composé (planzeitenHinweis, singulier et pluriel, le nombre hors de la clé) ; message ambre « 9 Zeilen tragen noch Planzeiten. Sobald die Sakra die Ist-Zeiten bestätigt hat, stehen sie im Nachweis. Du kannst ihn trotzdem senden. » ; bouton « An den Sakra senden · 9 Zeilen mit Planzeiten » ; la question du clic commence par « 9 Zeilen tragen noch Planzeiten. Trotzdem senden? » ; la pastille est rouge seulement pour une Pflichtangabe ; « Änderungsdatum der Schichten unbekannt. » devient une information discrète, le rouge reste au plan vraiment changé après la préparation ; huit clés i18n en cinq langues. Preuve au bureau sur la démo (Speyer Bf, FWD) : avant, après, question, envoyé avec la marque GEPLANT visible. Les cartes encore bloquées de la démo le sont par une Pflichtangabe (Sakra manquante, Ausfallschicht non décidée), jamais par des heures du plan. Bancs : 68 fichiers, 1 358 tests verts, banc neuf wortlaut-514 (8). Deux rouges préexistants signalés et confiés à la chaîne 13 : le banc 507 ⑤ exige d'être le dernier bloc de styles.js alors que 511 suit ; i18n.logik sur des motifs de l'outil 515. Chaîne 13.]
+
+[Clause 513, exécution, posée sur le socle le 08.10.2026 à 17 h 15 (fusion ca25beec1 de origin/w513-bauueberwacher-einfach, agent Fable 5.1, 31 fichiers). Compte des gestes mesuré au téléphone (390 x 844, Sakra de la démo, LN InfraGO) : AVANT 8 taps, 6 écrans, 4 728 px à dérouler, deux saisies au clavier (le nom du Bauüberwacher, le mot de passe de la Sakra pour sortir du mode client) ; APRÈS 3 taps, 3 écrans, 0 px à dérouler, aucune saisie quand le Kasten connaît l'Ansprechpartner : « Bauüberwacher unterschreiben lassen » en tête de l'écran à côté de « In der App unterschreiben » (rangée dokument.unterschrift-leiste), le lecteur 475 en pleine taille avec la case dessinée et le pad ouvert dessous, nom pré-rempli depuis l'Ansprechpartner de la Schicht et modifiable, le trait, « Fertig », retour chez la Sakra avec « Der Bauüberwacher hat schon unterschrieben », zone « unterschrieben · auf dem Gerät des Sakra », chip 1 / 2 ; en paysage, feuille à gauche et pad à droite. Le mode client reste en dessous sans écran : session figée, verrou de l'appareil pendant le pad (un rechargement retombe sur la Sperre), voile opaque, écriture par la même porte avec mention de l'appareil ; l'écran à trois choix et la sortie par mot de passe quittent ce chemin. Décisions (456) : sans Ansprechpartner connu, champ vide et « Fertig » dit « Zuerst den Namen des Bauüberwachers eintragen » (jamais un nom deviné) ; la Sakra d'abord, puis le Bauüberwacher ; Checkliste et Kontrolle n'ont aucune zone de droit client dans leurs gabarits, le bouton le dit et rien n'est inventé (449, 451). Nouveau src/lib/dokument/bauueberwacher.js (pur), DokumentAnsicht.jsx (rangée, KundePad), DokumentLeser.jsx (pad et feldBild), MaDokument.jsx (kundenDirekt), bloc WORTLAUT 513 en fin de styles.js, neuf phrases en cinq langues ; empreinte de cascade 0 changement sur 489, 474, 495, 507. Bancs : 50 fichiers, 1 380 verts, banc neuf wortlaut-513 (24) ; eslint zéro. À savoir : n301 ④ (compte des portails) est rouge sur le socle sans ce lot, à la chaîne. Preuve docs/AUTOPILOT/LN-513 (captures 10 à 26, MESSUNG.md). Chaîne 14.]
+
+« c est jouer verifie » (08.10.2026, Wilfrid, CEO, à 17 h 12, dans la fenêtre de coordination)
+
+[Clause 515, exécution. LA KW 41 A ÉTÉ SUPPRIMÉE EN PRODUCTION PAR WILFRID le 08.10.2026 à 17 h 07 (horodatage de la photo 2026-10-08T15-07-50-402Z), lu dans son terminal : d'abord le plan à blanc (plan:week:05.10-11.10.26 version 973, 18 Kästen, 18 lignes, 132 personnes, 15 matériels, 126 Schichten, 16 titres ; 10 clés à écrire ; une entrée à part), puis --anwenden : photo backup:kw41-loeschen:2026-10-08T15-07-50-402Z écrite ET relue (10 clés) ; retirées : state:conf 2, state:conf2 4, state:anwesen 1, state:koordination 2, state:sonstige_antraege 1, state:dokumente 23, state:unterkunft_entscheidungen 39, state:notifv2 118, state:notifstatus 1 ; plan:week:05.10-11.10.26 vidée ; trace posée au Verlauf ; rapport docs/AUTOPILOT/KW41-515/GELOESCHT-prod-2026-10-08T15-07-50-402Z.json dans l'arbre josan-515. GARDÉ, listé à part : dok-hdj03im, un Leistungsnachweis FSG déjà envoyé au client, daté du 09.10.2026 (sans oui séparé). Gardés avec motif : plan:index, plan:praesenz, les trois chroniques, state:material (S77), state:lohnklaerung (Büro), state:fuhrpark, app:stammdaten, state:akten. Retour possible : node scripts/dispo/kw41-loeschen.mjs --welt=prod --wiederherstellen=2026-10-08T15-07-50-402Z --anwenden. Une commande de retour tapée avec le texte « <ts> » tel quel a été refusée par l'outil (« la photo backup:kw41-loeschen:<ts> n'est pas dans le monde »), sans effet ; l'assertion Node à la fermeture du processus est sans conséquence. Vérifié par la coordination à 17 h 15 par le plan à blanc relu sur la production.]
+
+« tu as corriger? » (08.10.2026, Wilfrid, CEO, à 17 h 17, dans la fenêtre de coordination, avec la même capture de la liste des semaines écrasée en colonne, en production)
+
+[Clause 512, exécution, posée sur le socle le 08.10.2026 à 17 h 25 (avance rapide de origin/w512-listen-breite, dcffa589f, agent Fable 5.1, trois commits : cf4e0229f la mesure d'avant et la sonde, 1196056df la correction, dcffa589f la revue d'après). DEUX CAUSES, l'une derrière l'autre, prouvées par le résolveur de cascade : ① en production (sans 511) la feuille vivait sous son bouton dans la barre .wp, et la règle .wp button{width:34px;height:36px} écrite pour les flèches habillait chaque ligne de la liste, pendant que .jw-zeile-t{overflow-wrap:break-word} repliait le libellé caractère par caractère : la capture de Wilfrid à la lettre ; même mécanique dans la modale Sollbesetzung ; le lot 511 (portail dans body) sort déjà la feuille de ces conteneurs ; ② sur le socle avec 511, la feuille prenait la largeur du bouton et rien d'autre : Lohnsteuerklasse bouton 58 px pour un texte de 302, Wirkung 220 pour 323, Funktionsliste 148 pour 247 ; 34 listes distinctes repliées (71 relevés). CE QUI CHANGE, dans JosanWahl à la source : la feuille mesure la ligne la plus longue (canvas), loi blattBreite : au moins la largeur du bouton, au moins le contenu plus 60, au plus la fenêtre moins 16 px de chaque côté, décalée à gauche devant le bord droit ; lignes en nowrap avec ellipse et texte entier en title ; 36 px la ligne au bureau, 44 au téléphone (bloc WORTLAUT 512 en fin de styles.js, après 513) ; le tiroir du téléphone garde sa pleine largeur ; aucune ancre renommée, aucune couleur ; empreinte de cascade 0 changement sur 489, 474, 495, 507. LA REVUE (sonde wortlaut-512-listen-revue.mjs, table docs/AUTOPILOT/LISTEN-512/REVUE.md, captures avant et après) : profil Administrator (il porte les 63 vues du menu, donc toutes les listes), Mitarbeiter, modale Sollbesetzung, bureau 1 280 x 900 et téléphone 390 x 844 : avant 466 listes mesurées, 91 en défaut (71 repliées, 20 qui dépassent le bas) ; après 418 mesurées, 0 en défaut ; les 20 « dépasse le bas » et 42 « hors fenêtre » d'après sont la même liste dans un dépliant hors d'atteinte de la sonde, limite de sonde et non défaut de rendu ; le vrai compte : 71 relevés repliés vers 0 ; après, Woche wählen 320 px et lignes de 36, Sollbesetzung 364 x 390 dans body avec « 175 SA W » sur une ligne et la dernière ligne qui répond au clic, Lohnsteuerklasse 370 px pour un bouton de 58. Aucune autre erreur de rendu sur ces écrans. Non livré : la passe des quatorze autres profils (mêmes composants, plus de deux heures par phase), commande laissée. Bancs : 33 fichiers, 822 tests verts, banc neuf wortlaut-512-josanwahl-breite (14) ; eslint zéro. Coordination : une première fusion locale avait laissé des marqueurs de conflit dans styles.js (une chaîne gabarit s'importe même en conflit) ; rattrapée avant le push, la branche rebasée de l'agent prise à la place (513 puis 512 en fin de feuille). Chaîne 14.]
+
+« ouvre le server...tume montre comment unterschreiben..il ya pasl ecran....ce que u vois n est que pour la demo.. » (08.10.2026, Wilfrid, CEO, à 17 h 25, dans la fenêtre de coordination) puis « ok va y » et « montre moicomment on signe » (17 h 30)
+
+[→ (516) EN PRODUCTION, SUR LES VRAIES DONNÉES, IL N'Y A TOUJOURS PAS
+   D'ÉCRAN POUR SIGNER : CE QUI MARCHE NE MARCHE QU'EN DÉMO. Reçu le
+   08.10.2026. Vu par la coordination dans le navigateur, serveur local sur le
+   socle (tous les lots jusqu'à 513) relié à la base de production, Wilfrid
+   connecté lui-même en Disposition : KW 42, 35 Schichten, « 35 OHNE LN »,
+   « 0/35 Boxen komplett », onglet Dateien « Keine LN-Dateien gespeichert »,
+   onglet LNW-Vorbereitung qui attend un chemin manuel en quatre pas
+   (Baustelle wählen, Akte anlegen falls es noch keine gibt, Vorbereitung
+   anlegen und prüfen, Zur Unterschrift senden). Donc la dérivation
+   automatique du lot 507 (planFolger) n'a rien produit sur la production :
+   aucun document n'existe, aucun Mitarbeiter ne peut signer. La démo
+   semait les documents (484), d'où « ce que tu vois n'est que pour la
+   démo ». Exécution, urgente, agent Fable 5.1 : ① mesurer POURQUOI
+   planFolger ne dérive rien sur les vraies données (ne part qu'à un
+   changement du plan et non au chargement ; exige une Akte ou un LN-Zeitraum
+   « angenommen » (state:ln) que personne n'a posé ; exige un Kunde avec un
+   LNW-Typ ; porte de la Dokumentenablage refusée au profil ; ou ne s'exécute
+   pas du tout en production) ; ② corriger pour que, sur les vraies données,
+   chaque Schicht du plan ait son Leistungsnachweis dérivé du template de son
+   Kunde sans aucun geste de la Dispo (Zeitraum proposé pris par défaut, Akte
+   créée au besoin, Vorbereitung dérivée), que les écrans Leistungsnachweise
+   le comptent (OHNE LN tombe à 0, Boxen komplett monte), et que la Sakra et
+   le Mitarbeiter voient « Zur Unterschrift » ; ③ prouver sur une COPIE des
+   vraies données de la KW 42 injectée dans le harnais local (sauvegarde de la
+   clause 377 ou plan à blanc 515), jamais en écrivant en production ; puis
+   chaîne immédiate.]
+
 « cegenre de longueur n a rien a voir dans l app..je t ai dit que tout les boxe , les tableaux comme ca dans l app doivent avoir une longueur standart selon leur info...quand c est assez long il doit avoir un systeme de scrolling » (08.10.2026, Wilfrid, CEO, dans la fenêtre du Wochenplan, avec une capture de l'Übersicht du Qualitätsmanager : la colonne « Einsatzbereitschaft » déroule treize cartes et sort de l'écran par le bas)
 
 « meme  ici ...une longueur normal et le systee de scrolling » (08.10.2026, Wilfrid, CEO, juste après, avec une seconde capture du même écran : la file d'attente « Zeigt die Warteschlange, gehört aber in keinen der sechs Räume » déroule dix-huit lignes « TÜV-Datum eines Fahrzeugs fehlt » et sort de l'écran)
 
-[→ (510) L'ÜBERSICHT DU QUALITÄTSMANAGER ENTRE DANS L'INVENTAIRE DU
+[→ (517) L'ÜBERSICHT DU QUALITÄTSMANAGER ENTRE DANS L'INVENTAIRE DU
    DÉFILEMENT : SES SIX COLONNES ET SA FILE D'ATTENTE PRENNENT UNE HAUTEUR
    BORNÉE ET LEUR DÉFILEMENT INTÉRIEUR. Reçu le 08.10.2026, TROISIÈME
    énoncé de la même loi (442, puis 457 sur l'écran Material, maintenant

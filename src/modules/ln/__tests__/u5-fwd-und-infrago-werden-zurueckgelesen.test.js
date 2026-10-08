@@ -285,10 +285,13 @@ describe("Ce que la chaîne refuse de faire toute seule", () => {
     expect(r.refus.felder.join(" ")).toMatch(/Funktionscode 300/);
   });
 
-  it("un brouillon marqué geplant part au Sakra, jamais au client", () => {
+  it("un brouillon marqué geplant part au Sakra, et la porte vers le client AVERTIT avec le compte (514)", () => {
     const einsaetze = dreiTageZwanzig().slice(0, 2);
     const v = lnwVorbereiten({ kunde: FWD, einsaetze, kopf: KOPF }).vorbereitungen[0];
-    expect(v.zumKunden.ok).toBe(false);
+    // 08.10.2026 · Wortlaut 514 — jusque-là `ok: false` ; Wilfrid : « corrige
+    // ca blok bcp ». La porte rend « warnen » et le compte, jamais un refus.
+    expect(v.zumKunden.ok).toBe(true);
+    expect(v.zumKunden.stufe).toBe("warnen");
     expect(v.zumKunden.betroffen).toBe(2);
     // …et rien n'empêche qu'il aille au Sakra : c'est lui qui va constater.
     const dok = neuesDokument({ id: "dok-p-geplant", jetzt: "2026-09-30T06:00:00.000Z", ...v.entwurf });
@@ -296,7 +299,7 @@ describe("Ce que la chaîne refuse de faire toute seule", () => {
     expect(zustandSetzen(dok, Z_GESENDET, { jetzt: "2026-09-30T07:00:00.000Z" }).refus).toBeUndefined();
     // Le réel constaté lève le verrou.
     const v2 = lnwVorbereiten({ kunde: FWD, einsaetze, ist: istAlle(einsaetze), kopf: KOPF }).vorbereitungen[0];
-    expect(lnwDarfZumKunden(v2.zeilen).ok).toBe(true);
+    expect(lnwDarfZumKunden(v2.zeilen).stufe).toBe("frei");
   });
 });
 

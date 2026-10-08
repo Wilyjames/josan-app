@@ -134,12 +134,31 @@ const istDbBrief = (f) => DB_BRIEF_DATEIEN.some((n) => String(f).endsWith(n));
 const PAKET_DATEIEN = [path.join("dokument", "nachweisPaketDokument.js")];
 const istNachweisPaket = (f) => PAKET_DATEIEN.some((n) => String(f).endsWith(n));
 
+// LA PARTIE PURE D'UN OUTIL DE LIGNE DE COMMANDE, 08.10.2026, chaîne 13.
+//
+// `lib/dispo/kw41Loeschplan.js` (clause 515) calcule le plan de suppression
+// de la KW 41 ; ses seuls lecteurs sont l'outil `scripts/dispo/kw41-loeschen.mjs`,
+// qui imprime ses motifs `grund` dans la console de qui le lance, et le banc
+// 515. Aucun écran ne l'importe, aucun de ses textes ne passe par `tt()`. Ses
+// motifs sont écrits en français à l'intention de l'opérateur, avec les mots
+// de la maison (« Fahrt », « Baustelle ») : le banc les prenait pour des
+// libellés allemands parce que sa règle attrape tout champ `grund` qui
+// commence par une majuscule. C'est la règle que ce banc applique déjà aux
+// scripts, qu'il ne lit pas : le fichier est rangé dans `src/lib` seulement
+// pour que le banc 515 le lise sans base.
+//
+// ÉTROITE comme les autres : UN fichier, nommé avec son dossier. SA CONDITION
+// DE SORTIE : le jour où un écran importera ce plan pour le montrer, ses
+// motifs deviendront des textes d'écran et repasseront sous ce banc.
+const OUTIL_DATEIEN = [path.join("dispo", "kw41Loeschplan.js")];
+const istKommandozeilenWerkzeug = (f) => OUTIL_DATEIEN.some((n) => String(f).endsWith(n));
+
 function fichiersLogique(dir) {
   return fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
     const f = path.join(dir, e.name);
     if (e.isDirectory()) return e.name === "__tests__" ? [] : fichiersLogique(f);
     return e.name.endsWith(".js") && !ECRITURE.test(f) && !istSaatWerkzeug(f) && !istFremderVordruck(f)
-      && !istAnkerRegister(f) && !istDbBrief(f) && !istNachweisPaket(f) ? [f] : [];
+      && !istAnkerRegister(f) && !istDbBrief(f) && !istNachweisPaket(f) && !istKommandozeilenWerkzeug(f) ? [f] : [];
   });
 }
 

@@ -82,7 +82,7 @@
 //  ② UNE HEURE. `istEinsatz` (`lib/lohn.js`) est l'autorité unique : le réel
 //     ne remplace le prévu QUE si `state:ist` porte `st === "ok"` avec des
 //     bornes exploitables. Sinon la ligne sort marquée `geplant`, et
-//     `lnwDarfZumKunden` répond NON.
+//     `lnwDarfZumKunden` AVERTIT avec le compte (514 : jamais un refus).
 //  ③ UNE QUANTITÉ DE MATÉRIEL. Elle vient de la commande de la Baustelle, ou
 //     de la quantité déclarée par la Sakra si elle est plus grande — et de
 //     rien d'autre : « keine Menge wird gerundet oder ergänzt, die nicht aus
@@ -143,11 +143,42 @@ export const HELFER_CODES = Object.freeze(["200", "225"]);
  *  ne la porte pas, puisque la ligne n'y est pas. */
 export const HELFER_MARKE = "Arbeiter/Helfer: nicht im Leistungsnachweis";
 
-/** L'avertissement que la maison s'adresse à elle-même : il s'affiche à
- *  l'écran ET s'imprime, et il se traduit — c'est la maison qui parle, pas le
- *  formulaire du donneur d'ordre. */
-export const GEPLANT_HINWEIS =
-  "Zeiten mit der Marke „geplant“ stammen aus dem Plan, nicht aus einer freigegebenen Ist-Zeit. Ein so markierter Entwurf geht nicht an den Auftraggeber.";
+/** 08.10.2026 · Wortlaut 514 — LES HEURES DU PLAN AVERTISSENT, ELLES NE
+ *  FERMENT PLUS LA PORTE. « tjrs presque la meme notification a chaque
+ *  fois... je ne comprend pas ce qe ca veut dire » puis « corrige ca blok bcp »
+ *  (Wilfrid, CEO, 08.10.2026). L'ancienne phrase (« Ein so markierter Entwurf
+ *  geht nicht an den Auftraggeber ») disait un refus que personne n'avait
+ *  demandé ; dans la ligne de la décision du 02.10 (une Pflichtangabe ouverte
+ *  ne refuse plus la libération) et de la règle « refuser ou avertir », le
+ *  message dit maintenant QUOI FAIRE, et le LN-Manager décide.
+ *  Les morceaux se traduisent un à un ; le NOMBRE se pose à côté par
+ *  `planzeitenHinweis` (une phrase qui porte un nombre n'est pas une clé). */
+export const PLANZEITEN_TEXT = Object.freeze({
+  eine: "Zeile trägt noch Planzeiten.",
+  mehrere: "Zeilen tragen noch Planzeiten.",
+  folge: "Sobald die Sakra die Ist-Zeiten bestätigt hat, stehen sie im Nachweis.",
+  trotzdem: "Du kannst ihn trotzdem senden.",
+  frage: "Trotzdem senden?",
+  knopfEine: "Zeile mit Planzeiten",
+  knopfMehrere: "Zeilen mit Planzeiten",
+});
+
+/** Les phrases de l'avertissement 514, composées avec le compte. `t` est le
+ *  traducteur de l'écran (`tt`), ou l'identité hors écran.
+ *  `kurz` : « 9 Zeilen tragen noch Planzeiten. » ; `lang` : la même, suivie de
+ *  ce qui va se passer et de ce qu'on peut faire ; `knopf` : le suffixe du
+ *  bouton ; `frage` : la confirmation en une phrase. */
+export function planzeitenHinweis(anzahl, t = (s) => s) {
+  const n = Number(anzahl) || 0;
+  const kurz = `${n} ${t(n === 1 ? PLANZEITEN_TEXT.eine : PLANZEITEN_TEXT.mehrere)}`;
+  return {
+    anzahl: n,
+    kurz,
+    lang: `${kurz} ${t(PLANZEITEN_TEXT.folge)} ${t(PLANZEITEN_TEXT.trotzdem)}`,
+    knopf: `${n} ${t(n === 1 ? PLANZEITEN_TEXT.knopfEine : PLANZEITEN_TEXT.knopfMehrere)}`,
+    frage: `${kurz} ${t(PLANZEITEN_TEXT.frage)}`,
+  };
+}
 
 /** Ce que l'écran doit dire quand le Kunde a réglé une périodicité : elle est
  *  LUE, elle n'est plus APPLIQUÉE. Un réglage qu'on ignore en silence est pire
@@ -160,7 +191,8 @@ export const LNW_REFUS = {
   keine_tage: "Kein Leistungszeitraum — ohne Datum gibt es keine Zeile",
   keine_zeilen: "Für diesen Zeitraum gibt es keine Einsätze",
   kein_empfaenger: "Kein Sakra und keine benannte Verantwortung — bitte Empfänger wählen",
-  nicht_zum_auftraggeber: "Dieser Entwurf trägt geplante Zeiten und geht nicht an den Auftraggeber",
+  // 514 : `nicht_zum_auftraggeber` n'existe plus. Les heures du plan ne sont
+  // pas un motif de refus ; voir `lnwDarfZumKunden`.
 };
 
 const refusLnw = (code, extra) => ({ code, text: LNW_REFUS[code] || LNW_REFUS.kein_muster, ...(extra || {}) });
@@ -515,16 +547,28 @@ export function lnwZeilen(einsaetze, opt = {}) {
   return { zeilen, offen, blockiert, sakren };
 }
 
-/** Le verrou : un brouillon marqué `geplant` ne va pas au client. Au Sakra,
- *  si — c'est lui qui constatera. La porte est NOMMÉE pour que l'écran dise
- *  pourquoi il refuse au lieu d'éteindre un bouton. */
+/** LA PORTE 514 : les lignes marquées `geplant` n'empêchent plus rien. Elle
+ *  rend `ok: true` TOUJOURS, et `stufe` dit « warnen » avec le compte quand
+ *  des lignes portent encore des heures du plan, « frei » sinon. L'écran
+ *  montre le compte, le bouton le porte, le clic demande une confirmation,
+ *  et le document garde sa marque `geplant` ligne par ligne pour le lecteur.
+ *  Jusqu'au 08.10.2026 cette porte rendait `ok: false` avec la phrase
+ *  « Ein so markierter Entwurf geht nicht an den Auftraggeber » ; Wilfrid :
+ *  « corrige ca blok bcp ». */
+export const PLANZEITEN_STUFE = Object.freeze({ WARNEN: "warnen", FREI: "frei" });
+
 export function lnwDarfZumKunden(zeilen) {
   const liste = Array.isArray(zeilen) ? zeilen : [];
-  const geplant = liste.filter((z) => z && z.geplant);
-  if (geplant.length) {
-    return { ok: false, grund: GEPLANT_HINWEIS, betroffen: geplant.length };
-  }
-  return { ok: true, grund: "", betroffen: 0 };
+  const betroffen = liste.filter((z) => z && z.geplant).length;
+  const warnung = betroffen > 0;
+  return {
+    ok: true,
+    stufe: warnung ? PLANZEITEN_STUFE.WARNEN : PLANZEITEN_STUFE.FREI,
+    warnung,
+    betroffen,
+    hinweis: warnung ? planzeitenHinweis(betroffen) : null,
+    grund: "",
+  };
 }
 
 // ------------------------------------------------------------

@@ -312,7 +312,11 @@ describe("n°301 · KETTE — la feuille et les écrans, aux deux bouts", () => 
         const p = join(dir, nom);
         if (statSync(p).isDirectory()) { if (nom !== "__tests__") marche(p); continue; }
         if (!/\.(js|jsx)$/.test(nom)) continue;
-        if (readFileSync(p, "utf8").includes("createPortal")) portails.push(p.slice(RACINE.length + 1).split("\\").join("/"));
+        // Chaîne 13 : un portail est un APPEL ou un IMPORT de createPortal ; le
+        // bloc WORTLAUT 511 de styles.js nomme le mot dans un commentaire CSS
+        // (« createPortal, JosanWahl.jsx ») sans rien poser, et le simple
+        // includes() le comptait comme un septième portail.
+        if (/\bcreatePortal\s*\(|import[^;]*\bcreatePortal\b/.test(readFileSync(p, "utf8"))) portails.push(p.slice(RACINE.length + 1).split("\\").join("/"));
       }
     })(RACINE);
     // ============================================================
@@ -347,9 +351,24 @@ describe("n°301 · KETTE — la feuille et les écrans, aux deux bouts", () => 
     //  l'écran, barres comprises. Il vise donc `document.body` et cite le
     //  n°301, vérifié ici comme les deux du Tutorial.
     // ============================================================
+    // ============================================================
+    //  08.10.2026 · LE SIXIÈME PORTAIL, ET SA RAISON ÉCRITE (Wortlaut 511,
+    //  posé par la chaîne 13). La feuille de choix de `JosanWahl`
+    //  (`modules/gemeinsam/JosanWahl.jsx`) était coupée par la section `.sec`
+    //  à `overflow:hidden` : dans la LNW-Vorbereitung, sept lignes sur onze
+    //  n'existaient pour personne et le chantier ne se choisissait pas. Le
+    //  même défaut que ce n°301, venu d'un autre ancêtre : un conteneur qui
+    //  coupe au lieu d'un conteneur qui recadre. Elle se pose donc dans
+    //  `document.body`, et son en-tête dit pourquoi (la section qui coupe).
+    //  Vérifiée ici : un seul appel, la cible est le corps, la raison écrite.
+    // ============================================================
     expect(portails.sort(), "un portail de plus se justifie par écrit, ici")
       .toEqual(["components/DateiVorschau.jsx", "components/DokumentLeser.jsx", "components/KundenModus.jsx",
-        "modules/tutorial/TutorialSpieler.jsx", "modules/tutorial/TutorialStart.jsx"]);
+        "modules/gemeinsam/JosanWahl.jsx", "modules/tutorial/TutorialSpieler.jsx", "modules/tutorial/TutorialStart.jsx"]);
+    const wahl = readFileSync(join(RACINE, "modules", "gemeinsam", "JosanWahl.jsx"), "utf8");
+    expect((wahl.match(/createPortal\(/g) || []).length, "JosanWahl.jsx : un seul appel").toBe(1);
+    expect(wahl, "JosanWahl.jsx : le portail vise le corps").toMatch(/createPortal\(\s*feuille\s*,\s*document\.body\s*\)/);
+    expect(wahl, "JosanWahl.jsx : et il dit pourquoi").toMatch(/overflow:hidden/);
     for (const [ordner, nom] of [["modules/tutorial", "TutorialSpieler.jsx"], ["modules/tutorial", "TutorialStart.jsx"], ["components", "DokumentLeser.jsx"]]) {
       const q = readFileSync(join(RACINE, ...ordner.split("/"), nom), "utf8");
       expect((q.match(/createPortal\(/g) || []).length, nom + " : un seul appel").toBe(1);

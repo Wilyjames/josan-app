@@ -36,7 +36,14 @@ const ecarts = [];
 // que l horloge de test tient ; elle n a rien a dire sur l argent du monde, et
 // elle rend rouge des que le jugement tourne au temps reel, ce qui est le cas
 // normal. Elle sort du lot de jugement, elle se joue a part.
-const JUGES = (j.sondes || []).filter((s) => s.nom !== "vt2609-uhr");
+// 08.10.2026 · LAUF 3 : `vt2609-uhr-neuladen` est la même famille (concept
+// §3, §8) — elle pose l'horloge au 30.11 23:59:30 et prouve le rechargement
+// et le changement de mois dans la page, elle ne lit ni l'argent ni l'oracle.
+// Le filtre ne retenait que « vt2609-uhr » : un préfixe ne suffit pas, le nom
+// entier doit être exclu, sinon la sonde de l'horloge entrerait au jugement
+// et y rendrait rouge au temps réel comme son aînée l'a fait avant la 11.09.
+const HORS_JUGEMENT = new Set(["vt2609-uhr", "vt2609-uhr-neuladen"]);
+const JUGES = (j.sondes || []).filter((s) => !HORS_JUGEMENT.has(s.nom));
 for (const s of JUGES) {
   const a = s.assertions || [];
   total += a.length; verts += a.filter((x) => x.ok).length;

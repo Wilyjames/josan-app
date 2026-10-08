@@ -38,7 +38,12 @@ export const MOTS_LEGITIMES = {
   // 08.10.2026 : « YUKARI » (valeur de « UP ») est la capitale exacte de
   // « yukarı » (le I sans point reste I) ; le soupçon est né quand « Yukarı taşı »
   // (navigation N4, « Nach oben ») est entré au dictionnaire.
-  tr: new Set(["yarin", "yukari"]),
+  // 08.10.2026 (chaîne 12) : « imzalanan » est écrit juste, en minuscules,
+  // dans « Bu belgede uygulamada imzalanan bir alan yok. » (Wortlaut 510).
+  // Son jumeau « İmzalanan » n'est que sa capitale en début de phrase : le İ
+  // pointé n'est pas un signe perdu, et JavaScript rabaisse « İ » en « i »
+  // suivi d'un point combinant, ce qui le fait passer pour une autre forme.
+  tr: new Set(["yarin", "yukari", "imzalanan"]),
   // 02.10.2026 : « se poate planifica » est l infinitif, et non l impératif
   // « planifică » amputé de son signe.
   ro: new Set(["planifica"]),

@@ -14,6 +14,7 @@
 //  preuve d'écran est à part, sur le staging).
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll, vi } from "vitest";
+import { readFileSync } from "node:fs";
 import { MEM, setDemo, sGet, sSet } from "../../../lib/storage.js";
 import { emptyBlock, weekEinsaetze } from "../../../lib/woche.js";
 import { isoDay } from "../../../lib/dates.js";
@@ -562,21 +563,39 @@ describe("Ⓑ La démo hors ligne : les livres se construisent pour chaque Abtei
 // ------------------------------------------------------------
 //  Ⓒ LE MONDE VT2609 — la campagne des 14 jours, à blanc, le temps piloté.
 // ------------------------------------------------------------
+// 08.10.2026 · LAUF 3 : la fenêtre du monde VT2609 passe du 24.09 → 07.10 au
+// 26.11 → 09.12.2026 (concept §3). Ce bloc l'écrivait en dur quatre fois, plus
+// onze fois le jour « 2026-10-05 » dont il tire le mois des livres. Tout se LIT
+// désormais dans le sol : la veille du premier jour pour la montre du semis,
+// le dernier jour pour celle des lectures, et le DERNIER mois de la période
+// pour les livres mensuels — c'est le mois que le mouvement remplit le plus,
+// et le seul où les quinze hommes sont payés dans la fenêtre de septembre
+// comme dans celle-ci.
+const VT_PERIODE = JSON.parse(readFileSync(new URL("../../../__tests__/vt2609/welt/datensatz.json", import.meta.url), "utf8")).periode;
+/** Un jour du dernier mois de la fenêtre, au format que `periodeSpanne` attend. */
+const VT_MONATSTAG = VT_PERIODE.monate[VT_PERIODE.monate.length - 1] + "-05";
+/** `new Date(a, m - 1, j)` : minuit LOCAL. Une chaîne ISO serait lue en UTC et reculerait d'un jour. */
+const vtTag = (iso, h = 0) => { const [a, m, j] = iso.split("-").map(Number); return new Date(a, m - 1, j, h); };
+
 describe("Ⓒ Le monde VT2609 : la chronique compte les Schichten de la campagne, le Tankbuch ses Belege", () => {
   let W = null;
   beforeAll(async () => {
     for (const k of Object.keys(MEM)) delete MEM[k];
     setDemo(true);
     setVerlaufAkteur(null);
-    vi.useFakeTimers({ now: new Date(2026, 8, 23), toFake: ["Date"] });
+    // La veille du premier jour : le semis du stock se fait au J0, avant que le mouvement commence.
+    const j0 = vtTag(VT_PERIODE.von); j0.setDate(j0.getDate() - 1);
+    vi.useFakeTimers({ now: j0, toFake: ["Date"] });
     const { mondeJusqua } = await import("../../../__tests__/vt2609/welt/messung.js");
-    W = await mondeJusqua("2026-10-07");
-    vi.setSystemTime(new Date(2026, 9, 8, 9));
+    W = await mondeJusqua(VT_PERIODE.bis);
+    // Le lendemain du dernier jour, à 9 h : les livres se lisent après la fermeture.
+    const apres = vtTag(VT_PERIODE.bis, 9); apres.setDate(apres.getDate() + 1);
+    vi.setSystemTime(apres);
   }, 600000);
   afterAll(() => { vi.useRealTimers(); });
 
   it("Durchführung je Tag (vue ①) compte exactement les Schichten du plan d'octobre ; l'Einsatzleitung stricte écarte celles sans « Abgerechnet als »", async () => {
-    const spanne = periodeSpanne({ art: "monat", datum: "2026-10-05" });
+    const spanne = periodeSpanne({ art: "monat", datum: VT_MONATSTAG });
     // Ce que le plan porte en octobre, lu à la source (weekEinsaetze), Stornos exclus.
     const { isoDay } = await import("../../../lib/dates.js");
     const { dayDate } = await import("../../../lib/dates.js");
@@ -587,11 +606,11 @@ describe("Ⓒ Le monde VT2609 : la chronique compte les Schichten de la campagne
       if (!/storniert/i.test(String(e.status || ""))) erwartet += 1;
     }
     expect(erwartet).toBeGreaterThan(20);
-    const d = await dokumentationRepository.zusammenstellen({ abteilungId: "durchfuehrung", art: "monat", datum: "2026-10-05", drole: "lohn", akteur: "Bea", jetzt: new Date() });
+    const d = await dokumentationRepository.zusammenstellen({ abteilungId: "durchfuehrung", art: "monat", datum: VT_MONATSTAG, drole: "lohn", akteur: "Bea", jetzt: new Date() });
     const kd = Object.fromEntries(d.buch.kennzahlen.map((x) => [x.label, Number(x.wert)]));
     expect(kd["Schichten geplant"]).toBe(erwartet);
     expect(d.buch.objekte.length, "un objet par chantier, plus la vue").toBeGreaterThan(2);
-    const el = await dokumentationRepository.zusammenstellen({ abteilungId: "einsatzleitung", art: "monat", datum: "2026-10-05", drole: "einsatzleiter", akteur: "Nina", jetzt: new Date() });
+    const el = await dokumentationRepository.zusammenstellen({ abteilungId: "einsatzleitung", art: "monat", datum: VT_MONATSTAG, drole: "einsatzleiter", akteur: "Nina", jetzt: new Date() });
     const ke = Object.fromEntries(el.buch.kennzahlen.map((x) => [x.label, Number(x.wert)]));
     // le monde ne remplit « Abgerechnet als » nulle part (kalender.js) : depuis
     // la reprise du 12.09, une case vide vaut « wie gemeldet » — toutes les
@@ -618,23 +637,23 @@ describe("Ⓒ Le monde VT2609 : la chronique compte les Schichten de la campagne
 
   it("Lohnbuch, Personalbuch, LN-Buch, Belegungsbuch, Fahrtenbuch, Projektbuch et Führungsbuch de la campagne se construisent", async () => {
     for (const abteilungId of ["lohn", "verwaltung", "ln", "unterkunft", "fahrgemeinschaft", "projekte", "koordination"]) {
-      const r = await dokumentationRepository.zusammenstellen({ abteilungId, art: "monat", datum: "2026-10-05", drole: "master", akteur: "Admin", jetzt: new Date() });
+      const r = await dokumentationRepository.zusammenstellen({ abteilungId, art: "monat", datum: VT_MONATSTAG, drole: "master", akteur: "Admin", jetzt: new Date() });
       expect(r.hatBuch, abteilungId).toBe(true);
       expect(r.dok.bloecke.some((b) => b.typ === "kpis"), abteilungId).toBe(true);
     }
-    const lohn = await dokumentationRepository.zusammenstellen({ abteilungId: "lohn", art: "monat", datum: "2026-10-05", drole: "lohn", akteur: "Bea", jetzt: new Date() });
-    expect(lohn.buch.objekte.filter((o) => o.art === "mitarbeiter").length, "quinze hommes payés en octobre").toBe(15);
-    const ln = await dokumentationRepository.zusammenstellen({ abteilungId: "ln", art: "monat", datum: "2026-10-05", drole: "lnb", akteur: "Sakra", jetzt: new Date() });
+    const lohn = await dokumentationRepository.zusammenstellen({ abteilungId: "lohn", art: "monat", datum: VT_MONATSTAG, drole: "lohn", akteur: "Bea", jetzt: new Date() });
+    expect(lohn.buch.objekte.filter((o) => o.art === "mitarbeiter").length, `quinze hommes payés en ${VT_PERIODE.monate[VT_PERIODE.monate.length - 1]}`).toBe(15);
+    const ln = await dokumentationRepository.zusammenstellen({ abteilungId: "ln", art: "monat", datum: VT_MONATSTAG, drole: "lnb", akteur: "Sakra", jetzt: new Date() });
     expect(ln.buch.objekte.filter((o) => o.art === "baustelle").length).toBeGreaterThan(0);
   }, 240000);
 
   it("Tankbuch, Bestandsbuch et Fahrzeugakte de la campagne se construisent avec des objets", async () => {
-    const ks = await dokumentationRepository.zusammenstellen({ abteilungId: "kraftstoff", art: "monat", datum: "2026-10-05", drole: "kraftstoff", akteur: "Rita", jetzt: new Date() });
+    const ks = await dokumentationRepository.zusammenstellen({ abteilungId: "kraftstoff", art: "monat", datum: VT_MONATSTAG, drole: "kraftstoff", akteur: "Rita", jetzt: new Date() });
     expect(Number(Object.fromEntries(ks.buch.kennzahlen.map((x) => [x.label, x.wert]))["Vorgänge"])).toBeGreaterThan(0);
     expect(ks.buch.objekte.length).toBeGreaterThan(1);
     const mat = await dokumentationRepository.zusammenstellen({ abteilungId: "material", art: "jahr", datum: "2026", drole: "material", akteur: "Silke", jetzt: new Date() });
     expect(mat.buch.objekte.length).toBeGreaterThan(0);
-    const fp = await dokumentationRepository.zusammenstellen({ abteilungId: "fuhrpark", art: "monat", datum: "2026-10-05", drole: "fuhrpark", akteur: "Ralf", jetzt: new Date() });
+    const fp = await dokumentationRepository.zusammenstellen({ abteilungId: "fuhrpark", art: "monat", datum: VT_MONATSTAG, drole: "fuhrpark", akteur: "Ralf", jetzt: new Date() });
     expect(fp.buch.objekte.length).toBeGreaterThan(0);
     expect(chronikZeilen(fp.buch)).toBeGreaterThan(0);
   }, 120000);

@@ -31,9 +31,39 @@
 //  `<optgroup>` : ces deux-là restent natifs jusqu'à ce qu'un écran en ait
 //  vraiment besoin, et le composant le DIT au lieu de rendre un choix faux.
 // ============================================================
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { tt } from "../../i18n.js";
-import { optionenVon } from "./josanWahlOptionen.js";
+import { optionenVon, blattLage } from "./josanWahlOptionen.js";
+
+// ============================================================
+//  WORTLAUT 511 (08.10.2026, 15 h 12) : « ici beuague je ne peux pas
+//  selectionner le chantier pour le LN-vorbereitung » (Wilfrid, CEO).
+//
+//  CE QUE LA MESURE A DIT (bureau, 1280 x 900, souris, les deux semaines de
+//  production de la clause 377 injectees dans le harnais) : le cablage, la
+//  valeur, le clavier, les lignes, tout etait juste. Ce qui manquait etait
+//  la PLACE. La section .sec de chaque ecran porte overflow:hidden ; la
+//  feuille, posee en absolu dans la section, etait coupee a son bord bas
+//  (section jusqu a y = 804, feuille de 620 a 1040). Quatre lignes se
+//  voyaient, les sept autres n existaient pour personne, et un clic a leur
+//  place tombait sur .content, que l ecouteur « clic a cote » lisait comme
+//  une fermeture. La liste native n avait pas ce defaut : le systeme
+//  dessine sa liste par-dessus la page, hors de tout conteneur.
+//
+//  LA FEUILLE SE POSE DONC DANS LE CORPS DU DOCUMENT (createPortal), en
+//  position fixe, a l endroit du bouton, mesure a l ouverture et remesure
+//  au defilement et au redimensionnement ; au-dessus du bouton quand le
+//  bas de la fenetre ne laisse pas quatre lignes. Au telephone, le tiroir
+//  du bas de la regle @media (max-width:560px) reste tel quel : la fonction
+//  ne rend alors rien a poser. Le bouton nomme sa feuille (aria-controls)
+//  puisqu elle ne vit plus sous lui dans l arbre.
+// ============================================================
+const TELEFON_FRAGE = "(max-width:560px)";
+function istTelefon() {
+  try { return typeof window !== "undefined" && typeof window.matchMedia === "function" && window.matchMedia(TELEFON_FRAGE).matches; }
+  catch { return false; }
+}
 
 
 // 08.10.2026 — LES ACCESSOIRES QUE LE COMPOSANT NE CONNAIT PAS PASSENT QUAND
@@ -58,9 +88,37 @@ export default function JosanWahl({
   const anker = reste["data-anker"];
   const [offen, setOffen] = useState(false);
   const [zeiger, setZeiger] = useState(-1);
+  // Wortlaut 511 : l endroit de la feuille dans la fenetre ; null au
+  // telephone, ou la feuille est un tiroir du bas dessine par la regle CSS.
+  const [lage, setLage] = useState(null);
+  const blattId = useId();
   const knopf = useRef(null);
   const blatt = useRef(null);
+  const leinwand = useRef(null);
   const options = useMemo(() => optionenVon(children), [children]);
+  // Wortlaut 512 : la ligne la plus longue, mesuree sur une toile avec la
+  // police du bouton, en gras (la ligne choisie l est, et c est la plus
+  // large). Une largeur qui ne se demande pas ne se donne pas : avant, la
+  // feuille prenait celle du bouton et une cellule de 58 px repliait
+  // « Lohnsteuerklasse » sur six lignes de 140 px.
+  const inhaltBreite = useCallback(() => {
+    const k = knopf.current;
+    if (!k || typeof window === "undefined" || typeof document === "undefined") return 0;
+    try {
+      if (!leinwand.current) leinwand.current = document.createElement("canvas").getContext("2d");
+      const z = leinwand.current;
+      if (!z) return 0;
+      const s = window.getComputedStyle(k);
+      z.font = "700 " + s.fontSize + " " + s.fontFamily;
+      return options.reduce((m, o) => Math.max(m, z.measureText(o.text).width), 0);
+    } catch { return 0; }
+  }, [options]);
+  const messen = useCallback(() => {
+    const k = knopf.current;
+    if (!k || typeof k.getBoundingClientRect !== "function" || typeof window === "undefined") return null;
+    return blattLage(k.getBoundingClientRect(), window.innerHeight || 0, istTelefon(),
+      { breite: window.innerWidth || 0, inhalt: inhaltBreite() });
+  }, [inhaltBreite]);
   const wert = value === undefined || value === null ? "" : String(value);
   const gewaehlt = options.find((o) => o.wert === wert) || null;
   const text = gewaehlt ? gewaehlt.text : (platzhalter || tt("— wählen —"));
@@ -89,14 +147,26 @@ export default function JosanWahl({
     return () => document.removeEventListener("mousedown", ailleurs);
   }, [offen]);
 
+  // Wortlaut 511 : la feuille suit son bouton. Le defilement d un parent ou
+  // de la page et le redimensionnement la remesurent ; l etat ne change que
+  // depuis ces ecouteurs, jamais dans le corps de l effet.
+  useEffect(() => {
+    if (!offen || typeof window === "undefined") return undefined;
+    const folgen = () => setLage(messen());
+    window.addEventListener("resize", folgen);
+    window.addEventListener("scroll", folgen, true);
+    return () => { window.removeEventListener("resize", folgen); window.removeEventListener("scroll", folgen, true); };
+  }, [offen, messen]);
+
   // Le curseur se pose AU MOMENT DE L OUVERTURE, pas dans un effet : un
   // setState dans un effet declenche un second rendu en cascade, et le garde
   // de la maison le refuse a juste titre.
   const ouvrir = useCallback(() => {
     const i = options.findIndex((o) => o.wert === wert);
     setZeiger(i >= 0 ? i : options.findIndex((o) => !o.gesperrt));
+    setLage(messen());
     setOffen(true);
-  }, [options, wert]);
+  }, [options, wert, messen]);
   const basculer = useCallback(() => { if (offen) setOffen(false); else ouvrir(); }, [offen, ouvrir]);
 
   const taste = (ev) => {
@@ -128,11 +198,40 @@ export default function JosanWahl({
     }
   };
 
+  // Wortlaut 511 : la feuille, hors de tout conteneur qui coupe. Elle part
+  // dans le corps du document quand il existe ; sans document (rendu
+  // statique des bancs), elle reste sous le bouton, comme avant. Ecrite
+  // comme une expression du rendu, pas comme une fonction appelee pendant
+  // le rendu : le lint des refs lirait sinon les gestionnaires comme une
+  // lecture de ref au rendu.
+  const schwebt = !!lage;
+  const feuille = !offen ? null : (
+      <div className={"jw-blatt" + (schwebt ? " jw-schwebt" : "")} ref={blatt} id={blattId} role="listbox" tabIndex={-1}
+        style={schwebt ? lage : undefined}
+        aria-activedescendant={zeiger >= 0 && options[zeiger] ? blattId + "-o-" + zeiger : undefined}
+        onKeyDown={taste} data-anker={anker ? anker + ".blatt" : undefined}>
+        {options.length === 0 ? (
+          <p className="jw-leer-text">{tt("Nichts zur Auswahl.")}</p>
+        ) : options.map((o, i) => (
+          <button type="button" key={o.wert + "|" + i} id={blattId + "-o-" + i} role="option"
+            aria-selected={o.wert === wert} disabled={o.gesperrt}
+            title={o.gesperrt ? tt("Gesperrt") : o.text}
+            className={"jw-zeile" + (o.wert === wert ? " jw-an" : "") + (i === zeiger ? " jw-zeiger" : "")}
+            onMouseEnter={() => setZeiger(i)} onClick={() => waehlen(o)}>
+            <span className="jw-zeile-t">{o.text}</span>
+            {o.wert === wert ? <span className="jw-haken" aria-hidden="true">✓</span> : null}
+          </button>
+        ))}
+      </div>
+  );
+  const feuilleGesetzt = feuille && typeof document !== "undefined" && document.body
+    ? createPortal(feuille, document.body) : feuille;
+
   return (
     <div className={"jw" + (className ? " " + className : "")} style={style}>
       <button type="button" ref={knopf} className="jw-knopf"
         disabled={disabled} title={disabled ? tt("Gesperrt") : undefined} {...reste}
-        aria-haspopup="listbox" aria-expanded={offen}
+        aria-haspopup="listbox" aria-expanded={offen} aria-controls={offen ? blattId : undefined}
         onClick={basculer} onKeyDown={taste}>
         {/* Wortlaut 474 : au téléphone, un libellé long s'ellipse ; le title le
             dit en entier (une liste ne coupe jamais sans le dire). */}
@@ -140,24 +239,7 @@ export default function JosanWahl({
           title={typeof text === "string" && text ? text : undefined}>{text}</span>
         <span className="jw-pfeil" aria-hidden="true">▾</span>
       </button>
-      {offen ? (
-        <div className="jw-blatt" ref={blatt} role="listbox" tabIndex={-1}
-          aria-activedescendant={zeiger >= 0 && options[zeiger] ? "jw-o-" + zeiger : undefined}
-          onKeyDown={taste} data-anker={anker ? anker + ".blatt" : undefined}>
-          {options.length === 0 ? (
-            <p className="jw-leer-text">{tt("Nichts zur Auswahl.")}</p>
-          ) : options.map((o, i) => (
-            <button type="button" key={o.wert + "|" + i} id={"jw-o-" + i} role="option"
-              aria-selected={o.wert === wert} disabled={o.gesperrt}
-              title={o.gesperrt ? tt("Gesperrt") : undefined}
-              className={"jw-zeile" + (o.wert === wert ? " jw-an" : "") + (i === zeiger ? " jw-zeiger" : "")}
-              onMouseEnter={() => setZeiger(i)} onClick={() => waehlen(o)}>
-              <span className="jw-zeile-t">{o.text}</span>
-              {o.wert === wert ? <span className="jw-haken" aria-hidden="true">✓</span> : null}
-            </button>
-          ))}
-        </div>
-      ) : null}
+      {feuilleGesetzt}
     </div>
   );
 }

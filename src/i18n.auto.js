@@ -1,6 +1,31 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    // 08.10.2026 - Wortlaut 514 : les heures du plan avertissent, elles ne bloquent plus
+    "Zeile trägt noch Planzeiten.": "ligne porte encore des heures du plan.",
+    "Zeilen tragen noch Planzeiten.": "lignes portent encore des heures du plan.",
+    "Sobald die Sakra die Ist-Zeiten bestätigt hat, stehen sie im Nachweis.": "Dès que la Sakra a confirmé les heures réelles, elles figurent dans le justificatif.",
+    "Du kannst ihn trotzdem senden.": "Tu peux quand même l'envoyer.",
+    "Trotzdem senden?": "Envoyer quand même ?",
+    "Zeile mit Planzeiten": "ligne avec heures du plan",
+    "Zeilen mit Planzeiten": "lignes avec heures du plan",
+    "Änderungsdatum der Schichten unbekannt.": "Date de modification des Schichten inconnue.",
+    // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
+    "Auf diesem Dokument gibt es keine Zone für den Bauüberwacher.": "Sur ce document, il n'y a pas de zone pour le surveillant de chantier.",
+    "Der Bauüberwacher hat schon unterschrieben": "Le surveillant de chantier a déjà signé",
+    "Name des Bauüberwachers": "Nom du surveillant de chantier",
+    "Vom Bauüberwacher unterschrieben": "Signé par le surveillant de chantier",
+    "Das Gerät dem Bauüberwacher geben: er sieht das Blatt in voller Größe und unterschreibt mit dem Finger.": "Donner l'appareil au surveillant de chantier : il voit la feuille en pleine taille et signe au doigt.",
+    "Den Namen antippen, um ihn zu ändern.": "Toucher le nom pour le modifier.",
+    "Zuerst den Namen des Bauüberwachers eintragen.": "D'abord inscrire le nom du surveillant de chantier.",
+    "Die Unterschrift speichern und das Gerät an den Sakra zurückgeben.": "Enregistrer la signature et rendre l'appareil à la Sakra.",
+    "Ohne Unterschrift zum Sakra zurück.": "Retour à la Sakra sans signature.",
+    // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
+    "Deine Unterschrift ist gesetzt. Die übrigen Zonen unterschreiben andere.": "Ta signature est posée. Les autres zones sont signées par d'autres personnes.",
+    // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
+    "Auf diesem Dokument gibt es keine Zone, die in der App unterschrieben wird.": "Sur ce document, aucune zone ne se signe dans l'application.",
+    "Alle Zonen, die hier unterschrieben werden können, sind unterschrieben.": "Toutes les zones qui se signent ici sont signées.",
+    "Diese Zone unterschreibt der Bauüberwacher auf diesem Gerät: unten „Bauüberwacher unterschreiben lassen“.": "Cette zone est signée par le surveillant de chantier sur cet appareil : en bas, « Faire signer le surveillant de chantier ».",
     // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
     "Aus dem Wochenplan abgeleitet": "Dérivé du planning hebdomadaire",
     // 08.10.2026 - Wortlaut 475 : le lecteur plein ecran avant la signature
@@ -13458,6 +13483,31 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Justificatifs qui expirent avant une vacation planifiée",
   },
   "en": {
+    // 08.10.2026 - Wortlaut 514 : les heures du plan avertissent, elles ne bloquent plus
+    "Zeile trägt noch Planzeiten.": "line still carries planned times.",
+    "Zeilen tragen noch Planzeiten.": "lines still carry planned times.",
+    "Sobald die Sakra die Ist-Zeiten bestätigt hat, stehen sie im Nachweis.": "As soon as the Sakra has confirmed the actual times, they appear in the record.",
+    "Du kannst ihn trotzdem senden.": "You can still send it.",
+    "Trotzdem senden?": "Send anyway?",
+    "Zeile mit Planzeiten": "line with planned times",
+    "Zeilen mit Planzeiten": "lines with planned times",
+    "Änderungsdatum der Schichten unbekannt.": "Change date of the shifts unknown.",
+    // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
+    "Auf diesem Dokument gibt es keine Zone für den Bauüberwacher.": "This document has no zone for the site supervisor.",
+    "Der Bauüberwacher hat schon unterschrieben": "The site supervisor has already signed",
+    "Name des Bauüberwachers": "Name of the site supervisor",
+    "Vom Bauüberwacher unterschrieben": "Signed by the site supervisor",
+    "Das Gerät dem Bauüberwacher geben: er sieht das Blatt in voller Größe und unterschreibt mit dem Finger.": "Hand the device to the site supervisor: he sees the sheet at full size and signs with his finger.",
+    "Den Namen antippen, um ihn zu ändern.": "Tap the name to change it.",
+    "Zuerst den Namen des Bauüberwachers eintragen.": "First enter the name of the site supervisor.",
+    "Die Unterschrift speichern und das Gerät an den Sakra zurückgeben.": "Save the signature and hand the device back to the Sakra.",
+    "Ohne Unterschrift zum Sakra zurück.": "Back to the Sakra without a signature.",
+    // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
+    "Deine Unterschrift ist gesetzt. Die übrigen Zonen unterschreiben andere.": "Your signature is in place. The remaining zones are signed by others.",
+    // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
+    "Auf diesem Dokument gibt es keine Zone, die in der App unterschrieben wird.": "This document has no zone that is signed in the app.",
+    "Alle Zonen, die hier unterschrieben werden können, sind unterschrieben.": "All zones that can be signed here are signed.",
+    "Diese Zone unterschreibt der Bauüberwacher auf diesem Gerät: unten „Bauüberwacher unterschreiben lassen“.": "This zone is signed by the site supervisor on this device: below, “Let the site supervisor sign”.",
     // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
     "Aus dem Wochenplan abgeleitet": "Derived from the weekly plan",
     // 08.10.2026 - Wortlaut 475 : le lecteur plein ecran avant la signature
@@ -26894,6 +26944,31 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Certificates expiring before a planned shift",
   },
   "tr": {
+    // 08.10.2026 - Wortlaut 514 : les heures du plan avertissent, elles ne bloquent plus
+    "Zeile trägt noch Planzeiten.": "satır hâlâ plan saatleri taşıyor.",
+    "Zeilen tragen noch Planzeiten.": "satır hâlâ plan saatleri taşıyor.",
+    "Sobald die Sakra die Ist-Zeiten bestätigt hat, stehen sie im Nachweis.": "Sakra gerçek saatleri onaylar onaylamaz belgede yer alır.",
+    "Du kannst ihn trotzdem senden.": "Yine de gönderebilirsin.",
+    "Trotzdem senden?": "Yine de gönderilsin mi?",
+    "Zeile mit Planzeiten": "satır plan saatli",
+    "Zeilen mit Planzeiten": "satır plan saatli",
+    "Änderungsdatum der Schichten unbekannt.": "Vardiyaların değişiklik tarihi bilinmiyor.",
+    // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
+    "Auf diesem Dokument gibt es keine Zone für den Bauüberwacher.": "Bu belgede şantiye denetçisi için bir alan yok.",
+    "Der Bauüberwacher hat schon unterschrieben": "Şantiye denetçisi zaten imzaladı",
+    "Name des Bauüberwachers": "Şantiye denetçisinin adı",
+    "Vom Bauüberwacher unterschrieben": "Şantiye denetçisi tarafından imzalandı",
+    "Das Gerät dem Bauüberwacher geben: er sieht das Blatt in voller Größe und unterschreibt mit dem Finger.": "Cihazı şantiye denetçisine verin: sayfayı tam boyutta görür ve parmağıyla imzalar.",
+    "Den Namen antippen, um ihn zu ändern.": "Değiştirmek için ada dokunun.",
+    "Zuerst den Namen des Bauüberwachers eintragen.": "Önce şantiye denetçisinin adını girin.",
+    "Die Unterschrift speichern und das Gerät an den Sakra zurückgeben.": "İmzayı kaydedin ve cihazı Sakra'ya geri verin.",
+    "Ohne Unterschrift zum Sakra zurück.": "İmzasız Sakra'ya geri dön.",
+    // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
+    "Deine Unterschrift ist gesetzt. Die übrigen Zonen unterschreiben andere.": "İmzan atıldı. Kalan alanları başkaları imzalar.",
+    // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
+    "Auf diesem Dokument gibt es keine Zone, die in der App unterschrieben wird.": "Bu belgede uygulamada imzalanan bir alan yok.",
+    "Alle Zonen, die hier unterschrieben werden können, sind unterschrieben.": "Burada imzalanabilecek tüm alanlar imzalandı.",
+    "Diese Zone unterschreibt der Bauüberwacher auf diesem Gerät: unten „Bauüberwacher unterschreiben lassen“.": "Bu alanı şantiye denetçisi bu cihazda imzalar: aşağıda „Şantiye denetçisine imzalatın“.",
     // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
     "Aus dem Wochenplan abgeleitet": "Haftalık plandan türetildi",
     // 08.10.2026 - Wortlaut 475 : le lecteur plein ecran avant la signature
@@ -40330,6 +40405,31 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Planlanan bir vardiyadan önce süresi dolan belgeler",
   },
   "pl": {
+    // 08.10.2026 - Wortlaut 514 : les heures du plan avertissent, elles ne bloquent plus
+    "Zeile trägt noch Planzeiten.": "wiersz nadal zawiera godziny z planu.",
+    "Zeilen tragen noch Planzeiten.": "wierszy nadal zawiera godziny z planu.",
+    "Sobald die Sakra die Ist-Zeiten bestätigt hat, stehen sie im Nachweis.": "Gdy tylko Sakra potwierdzi godziny rzeczywiste, znajdą się w dowodzie.",
+    "Du kannst ihn trotzdem senden.": "Mimo to możesz go wysłać.",
+    "Trotzdem senden?": "Wysłać mimo to?",
+    "Zeile mit Planzeiten": "wiersz z godzinami z planu",
+    "Zeilen mit Planzeiten": "wierszy z godzinami z planu",
+    "Änderungsdatum der Schichten unbekannt.": "Data zmiany zmian roboczych nieznana.",
+    // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
+    "Auf diesem Dokument gibt es keine Zone für den Bauüberwacher.": "Ten dokument nie ma strefy dla nadzorcy budowy.",
+    "Der Bauüberwacher hat schon unterschrieben": "Nadzorca budowy już podpisał",
+    "Name des Bauüberwachers": "Imię i nazwisko nadzorcy budowy",
+    "Vom Bauüberwacher unterschrieben": "Podpisane przez nadzorcę budowy",
+    "Das Gerät dem Bauüberwacher geben: er sieht das Blatt in voller Größe und unterschreibt mit dem Finger.": "Podaj urządzenie nadzorcy budowy: widzi arkusz w pełnym rozmiarze i podpisuje palcem.",
+    "Den Namen antippen, um ihn zu ändern.": "Dotknij nazwiska, aby je zmienić.",
+    "Zuerst den Namen des Bauüberwachers eintragen.": "Najpierw wpisz imię i nazwisko nadzorcy budowy.",
+    "Die Unterschrift speichern und das Gerät an den Sakra zurückgeben.": "Zapisz podpis i oddaj urządzenie Sakrze.",
+    "Ohne Unterschrift zum Sakra zurück.": "Powrót do Sakry bez podpisu.",
+    // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
+    "Deine Unterschrift ist gesetzt. Die übrigen Zonen unterschreiben andere.": "Twój podpis jest złożony. Pozostałe strefy podpisują inne osoby.",
+    // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
+    "Auf diesem Dokument gibt es keine Zone, die in der App unterschrieben wird.": "Ten dokument nie ma strefy podpisywanej w aplikacji.",
+    "Alle Zonen, die hier unterschrieben werden können, sind unterschrieben.": "Wszystkie strefy, które można tu podpisać, są podpisane.",
+    "Diese Zone unterschreibt der Bauüberwacher auf diesem Gerät: unten „Bauüberwacher unterschreiben lassen“.": "Tę strefę podpisuje nadzorca budowy na tym urządzeniu: poniżej „Poproś nadzorcę budowy o podpis”.",
     // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
     "Aus dem Wochenplan abgeleitet": "Wyprowadzono z planu tygodniowego",
     // 08.10.2026 - Wortlaut 475 : le lecteur plein ecran avant la signature
@@ -53772,6 +53872,31 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Dokumenty tracące ważność przed zaplanowaną zmianą",
   },
   "ro": {
+    // 08.10.2026 - Wortlaut 514 : les heures du plan avertissent, elles ne bloquent plus
+    "Zeile trägt noch Planzeiten.": "rând poartă încă ore din plan.",
+    "Zeilen tragen noch Planzeiten.": "rânduri poartă încă ore din plan.",
+    "Sobald die Sakra die Ist-Zeiten bestätigt hat, stehen sie im Nachweis.": "De îndată ce Sakra a confirmat orele reale, ele apar în dovadă.",
+    "Du kannst ihn trotzdem senden.": "Îl poți trimite totuși.",
+    "Trotzdem senden?": "Trimiteți totuși?",
+    "Zeile mit Planzeiten": "rând cu ore din plan",
+    "Zeilen mit Planzeiten": "rânduri cu ore din plan",
+    "Änderungsdatum der Schichten unbekannt.": "Data modificării schimburilor necunoscută.",
+    // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
+    "Auf diesem Dokument gibt es keine Zone für den Bauüberwacher.": "Acest document nu are nicio zonă pentru supraveghetorul de șantier.",
+    "Der Bauüberwacher hat schon unterschrieben": "Supraveghetorul de șantier a semnat deja",
+    "Name des Bauüberwachers": "Numele supraveghetorului de șantier",
+    "Vom Bauüberwacher unterschrieben": "Semnat de supraveghetorul de șantier",
+    "Das Gerät dem Bauüberwacher geben: er sieht das Blatt in voller Größe und unterschreibt mit dem Finger.": "Dați aparatul supraveghetorului de șantier: vede foaia la dimensiune completă și semnează cu degetul.",
+    "Den Namen antippen, um ihn zu ändern.": "Atingeți numele pentru a-l modifica.",
+    "Zuerst den Namen des Bauüberwachers eintragen.": "Mai întâi introduceți numele supraveghetorului de șantier.",
+    "Die Unterschrift speichern und das Gerät an den Sakra zurückgeben.": "Salvați semnătura și dați aparatul înapoi Sakrei.",
+    "Ohne Unterschrift zum Sakra zurück.": "Înapoi la Sakra fără semnătură.",
+    // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
+    "Deine Unterschrift ist gesetzt. Die übrigen Zonen unterschreiben andere.": "Semnătura ta este pusă. Celelalte zone le semnează alte persoane.",
+    // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
+    "Auf diesem Dokument gibt es keine Zone, die in der App unterschrieben wird.": "Acest document nu are nicio zonă care se semnează în aplicație.",
+    "Alle Zonen, die hier unterschrieben werden können, sind unterschrieben.": "Toate zonele care pot fi semnate aici sunt semnate.",
+    "Diese Zone unterschreibt der Bauüberwacher auf diesem Gerät: unten „Bauüberwacher unterschreiben lassen“.": "Această zonă o semnează supraveghetorul de șantier pe acest aparat: mai jos, „Lăsați supraveghetorul de șantier să semneze”.",
     // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
     "Aus dem Wochenplan abgeleitet": "Derivat din planul săptămânal",
     // 08.10.2026 - Wortlaut 475 : le lecteur plein ecran avant la signature

@@ -27,7 +27,7 @@ import {
   LNW_TYPEN, LNW_TYP_LABEL, PERIODIZITAETEN, PERIODIZITAET_LABEL,
   AUSFALL_REGELN, AUSFALL_REGEL_LABEL, KUNDEN_REFUS,
 } from "../../../lib/kunden.js";
-import { LNW_REFUS, GEPLANT_HINWEIS } from "../../../lib/lnw.js";
+import { LNW_REFUS, PLANZEITEN_TEXT } from "../../../lib/lnw.js";
 
 const SRC = path.resolve(process.cwd(), "src");
 const KST = fs.readFileSync(path.join(SRC, "modules/verwaltung/components/KundenStammdaten.jsx"), "utf8");
@@ -225,9 +225,14 @@ describe("U5 écran ⑤ · les cinq langues, sur TOUT ce que les écrans montren
     for (const a of AUSFALL_REGELN) expect(traduit(AUSFALL_REGEL_LABEL[a]), a).toEqual([]);
   });
 
-  it("l'avertissement « geplant », qui s'affiche ET s'imprime, se traduit aussi", () => {
-    expect(traduit(GEPLANT_HINWEIS)).toEqual([]);
-    expect(auto.fr[GEPLANT_HINWEIS]).toMatch(/donneur d'ordre/);
+  it("l'avertissement 514 sur les heures du plan se traduit, morceau par morceau, et ne dit plus un refus", () => {
+    // 08.10.2026 · Wortlaut 514 — l'ancien GEPLANT_HINWEIS (« geht nicht an
+    // den Auftraggeber ») n'existe plus ; les morceaux portent le compte à côté.
+    for (const [k, satz] of Object.entries(PLANZEITEN_TEXT)) {
+      expect(traduit(satz), k).toEqual([]);
+      expect(satz).not.toMatch(/nicht an den Auftraggeber/);
+    }
+    expect(auto.fr[PLANZEITEN_TEXT.trotzdem]).toMatch(/quand même/);
   });
 
   it("aucune phrase allemande NUE ne reste dans les deux JSX (hors tt)", () => {

@@ -176,10 +176,23 @@ describe("④ le lecteur rendu : plus et moins, aucune feuille déplacée", () =
 describe("⑤ le bloc 507 en fin de feuille, jetons seulement", () => {
   const a = css.indexOf("WORTLAUT 507, 08.10.2026");
   const z = css.indexOf("fin WORTLAUT 507 ---- */");
-  it("après le bloc 495, avant la fin", () => {
+  it("après le bloc 495, puis seulement des blocs WORTLAUT plus récents, puis la fin", () => {
+    // Chaîne 13 : le banc exigeait que rien ne suive le bloc 507 ; la clause
+    // 511 a posé son bloc (la feuille de JosanWahl) après lui, comme la maison
+    // le veut (blocs de fin étiquetés, le plus récent en dernier), et le banc
+    // rougissait sans que 507 ait bougé. La règle gardée, comme pour le banc
+    // 474 à la chaîne 8 : après 507, rien que des blocs WORTLAUT de numéro
+    // supérieur, ouverts par un commentaire, et la feuille se ferme sur un
+    // bloc fermé.
     expect(a).toBeGreaterThan(css.indexOf("fin WORTLAUT 495"));
     expect(z).toBeGreaterThan(a);
-    expect(css.slice(z + "fin WORTLAUT 507 ---- */".length).trim()).toBe("");
+    const reste = css.slice(z + "fin WORTLAUT 507 ---- */".length).trim();
+    if (reste !== "") {
+      expect(reste.startsWith("/*")).toBe(true);
+      expect(reste).toMatch(/fin WORTLAUT \d+ ---- \*\/$/);
+    }
+    const nummern = [...reste.matchAll(/WORTLAUT (\d+)\b/g)].map((m) => Number(m[1]));
+    for (const n of nummern) expect(n).toBeGreaterThan(507);
   });
   it("aucune couleur en dur, aucun !important, aucun accent grave, aucune interpolation", () => {
     const bloc = ohneKommentare(css.slice(css.lastIndexOf("/*", a), z));
