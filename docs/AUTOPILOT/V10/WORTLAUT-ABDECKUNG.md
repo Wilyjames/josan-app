@@ -2,23 +2,22 @@
 
 Genere par scripts/v10/loi/wortlaut-abdeckung.mjs — ne pas editer a la
 main : ce fichier est un CALCUL, la source est le Wortlaut et le code.
-Compile le 2026-10-08 02:43.
+Compile le 2026-10-08 03:43.
 
 ## Le compte
 
-454 entrees marquees dans le Wortlaut, dont 5 aux numeros
+455 entrees marquees dans le Wortlaut, dont 5 aux numeros
 ambigus d'avant la numerotation continue (section dediee). Sur les
-autres, 444 portent au moins une preuve (citation au code
-livre, Revier a la table, dossier) ; 5 n'en portent AUCUNE : la
+autres, 446 portent au moins une preuve (citation au code
+livre, Revier a la table, dossier) ; 4 n'en portent AUCUNE : la
 premiere dette de la Campagne Zero, listee ci-dessous.
 
 ## Les regles sans preuve
 
 447 : LE MENU MOBILE EST TROP SERRÉ ET L'APP MITARBEITER SUR MOBILE TROP
-456 : AUCUN BLOCAGE SUR UNE DÉCISION À PRENDRE : LA COORDINATION TRANCHE
 460 : LA GESTION DES AUTORISATIONS DE L'APPAREIL EST REPRISE : APPAREIL
 461 : LES CLAUSES 458, 459 ET 460 SONT PROGRAMMÉES PAR DES AGENTS. Reçu le
-469 : DANS LE WOCHENPLAN, CHAQUE MINIATURE DE BAUSTELLENKASTEN A LA MÊME
+470 : LA CHAÎNE 7 PART DÈS QUE LA CHAÎNE 6 EST FINIE. Reçu le 08.10.2026 :
 
 ## Les numeros ambigus par construction (lecon G4)
 
@@ -402,8 +401,8 @@ gemeinsam
 | 381 | LE CONCEPT SMART ET ASSISTANT PREND TOUTES LES FONCTIONS ; ON DOIT | FENSTER-Assistent (Konzept SMART V2) | 3 | — |
 | 382 | LE PLANUNGSASSISTENT ET LE PRÜFASSISTENT ONT CHACUN LEUR SECTION | FENSTER-Assistent (Konzept SMART V2) | 1 | — |
 | 383 | UN ASSISTANT ADAPTÉ À CHAQUE PROFIL : LA QUESTION ENTRE AU §14 DU | FENSTER-Assistent (Konzept SMART V2) | 1 | — |
-| 384 | LES ONZE QUESTIONS DU CONCEPT SMART ET ASSISTANT SONT TRANCHÉES : LA | FENSTER-Assistent (Konzept SMART V2) | 25 | — |
-| 385 | LE CONCEPT SMART ET ASSISTANT (VERSION 2, CLAUSES 380 À 384) S'EXÉCUTE | FENSTER-Assistent (Ausfuehrung des Konzepts) | 27 | — |
+| 384 | LES ONZE QUESTIONS DU CONCEPT SMART ET ASSISTANT SONT TRANCHÉES : LA | FENSTER-Assistent (Konzept SMART V2) | 28 | — |
+| 385 | LE CONCEPT SMART ET ASSISTANT (VERSION 2, CLAUSES 380 À 384) S'EXÉCUTE | FENSTER-Assistent (Ausfuehrung des Konzepts) | 31 | — |
 | 386 | QUAND TOUT EST FINI : COMMIT, PUIS DÉPLOIEMENT SUR LES DEUX MONDES, EN | FENSTER-Koordination (Commit und Umschaltung auf beide Welten) | 1 | — |
 | 387 | CETTE FENÊTRE COORDONNE AUSSI LE TRAVAIL DE TOUTES LES AUTRES : TOUT | FENSTER-Koordination (diese Fenster koordiniert die anderen) | 9 | — |
 | 388 | WILFRID DORT ; LE TRAVAIL CONTINUE JUSQU'À LA FIN SANS LUI. Reçu le | — | 1 | — |
@@ -425,7 +424,7 @@ gemeinsam
 | 404 | UN CLIC SUR UN KASTEN N'OUVRE QUE LE KASTEN DU JOUR CLIQUÉ, PAS LE KASTEN ENTIER AVEC LES AUTRES JOURS. | FENSTER-Wochenplan (Raster 399 bis 412, Umsetzung auf wp-399-402) | 1 | — |
 | 405 | LE MODE SOMBRE EST AMÉLIORÉ ET OPTIMISÉ. | FENSTER-Responsive (403 und 405, neu zu vergeben nach dem Verschwinden von Taeches manquantes) | 0 | — |
 | 406 | FRÜH, SPÄT ET NACHT RESTENT SUR LA MÊME LIGNE DU KASTEN : AUCUNE LIGNE SUPPLÉMENTAIRE POUR UNE SCHICHT. | FENSTER-Wochenplan (Raster 399 bis 412, Umsetzung auf wp-399-402) | 1 | — |
-| 407 | L'APPLICATION A UN SYSTÈME DE NAVIGATION TRÈS MODERNE, PROFESSIONNEL ET TRÈS POUSSÉ. | FENSTER-Reprise (Konzept Navigation, Lose N1 bis N6) | 13 | — |
+| 407 | L'APPLICATION A UN SYSTÈME DE NAVIGATION TRÈS MODERNE, PROFESSIONNEL ET TRÈS POUSSÉ. | FENSTER-Reprise (Konzept Navigation, Lose N1 bis N6) | 15 | — |
 | 408 | LE LN-MANAGEMENT PEUT OUVRIR L'AKTE LUI-MÊME, ET UN GUIDE LUI DIT LES | — | 3 | — |
 | 409 | LA VERWALTUNG INVITE LES MITARBEITER, ET LE SERVEUR L'ACCEPTE. | FENSTER-Wochenplan (Einladung: Edge Function admin-accounts in Produktion zu deployen) | 0 | — |
 | 410 | LA LEISTUNGSNACHWEIS-VORBEREITUNG PREND LE DERNIER ÉTAT MODIFIÉ, D'OÙ QU'IL VIENNE ; TOUT SE RECALCULE À CHAQUE | — | 18 | — |
@@ -454,30 +453,30 @@ gemeinsam
 | 433 | KW 41 ET 42 : SAUVEGARDER, EFFACER COMPLÈTEMENT TOUT CE QUI ÉTAIT LÀ, | FENSTER-Koordination (KW 41 und 42: sichern, leeren, neu einspielen) | 0 | — |
 | 434 | LE CLASSEUR « Einsatzplanung Dispo 2026 (3).xlsx » DU DOSSIER Downloads, | FENSTER-Import (w440-import: die Mappe aus Downloads) | 0 | — |
 | 435 | DANS LE WOCHENPLAN, ON PEUT EFFACER UNE BAUSTELLE (UN KASTEN ENTIER) ET | — | 7 | — |
-| 436 | TOUTES LES INDICATIONS SUR LE MITARBEITER PLANIFIÉ SE FONDENT SUR | — | 5 | — |
+| 436 | TOUTES LES INDICATIONS SUR LE MITARBEITER PLANIFIÉ SE FONDENT SUR | — | 6 | — |
 | 437 | LE PLANUNGSASSISTENT A UNE HAUTEUR NORMALE, QUELLES QUE SOIENT LES | — | 1 | — |
 | 438 | TOUT CE QUI RESTE SE FAIT EN UNE FOIS, PAR DES AGENTS LANCÉS EN | FENSTER-Koordination (alles Verbleibende auf einmal, durch parallele Agenten) | 0 | — |
 | 439 | CE QUE LA COORDINATION FAIT MAINTENANT ET TOUT CE QUI RESTE EST CONFIÉ | FENSTER-Koordination (alles Verbleibende den Agenten anvertraut) | 0 | — |
 | 440 | L'IMPORT DE L'EINSATZPLANUNG DANS L'APP S'ADAPTE AU CLASSEUR | FENSTER-Import (w440-import: der Import der Einsatzplanung passt sich der Mappe an) | 2 | — |
 | 441 | AU CRAN 140 % LE MENU DE GAUCHE PERD SA TENUE, ET LA LARGEUR DU MENU | — | 2 | — |
-| 442 | PARTOUT DANS L'APP, Y COMPRIS « JOSAN DENKT MIT », UN SYSTÈME DE | FENSTER-Scroll (scroll442: Standardgroesse und Scrollen ueberall, Josan denkt mit eingeschlossen) | 3 | — |
+| 442 | PARTOUT DANS L'APP, Y COMPRIS « JOSAN DENKT MIT », UN SYSTÈME DE | FENSTER-Scroll (scroll442: Standardgroesse und Scrollen ueberall, Josan denkt mit eingeschlossen) | 4 | — |
 | 443 | TOUT EST PREMIUM, ULTRA BEAU ET RAFFINÉ. Reçu le 07.10.2026, dans la | FENSTER-Scroll (scroll442: alles premium, ultra schoen, raffiniert) | 3 | — |
-| 444 | LE COMPTE MITARBEITER ET LA DISPO SONT REDESSINÉS, EN VERSION MOBILE | FENSTER-Dispo (dispo444 und w444-mitarbeiter: Mitarbeiterkonto und Dispo neu gezeichnet) | 3 | — |
+| 444 | LE COMPTE MITARBEITER ET LA DISPO SONT REDESSINÉS, EN VERSION MOBILE | FENSTER-Dispo (dispo444 und w444-mitarbeiter: Mitarbeiterkonto und Dispo neu gezeichnet) | 4 | — |
 | 445 | L'APPLICATION EST CONSACRÉE AU SEIGNEUR JÉSUS-CHRIST, LE DIEU DE | FENSTER-Koordination (die Widmung, im Kern als Quellkommentar) | 1 | — |
 | 446 | LA CONSÉCRATION (445) VIT DANS LES QUATRE FORMES, MAIS RIEN N'EST | — | 1 | — |
 | 447 | LE MENU MOBILE EST TROP SERRÉ ET L'APP MITARBEITER SUR MOBILE TROP | — | 0 | — |
 | 448 | ON SIGNE DIRECTEMENT DANS L'APP SUR LE LEISTUNGSNACHWEIS, ET CELA DOIT | — | 5 | — |
 | 449 | LA VERSION DU LEISTUNGSNACHWEIS EST UNIQUEMENT CELLE DU TEMPLATE | — | 4 | — |
 | 450 | LE « BEIBLATT ZUR VORBEREITUNG » FABRIQUÉ PAR LE SYSTÈME N'A PAS SA | — | 7 | — |
-| 451 | POUR TROIS CATÉGORIES DE DOCUMENTS, LEISTUNGSNACHWEIS, CHECKLISTE ET | — | 13 | — |
+| 451 | POUR TROIS CATÉGORIES DE DOCUMENTS, LEISTUNGSNACHWEIS, CHECKLISTE ET | — | 16 | — |
 | 452 | LES TROIS DOCUMENTS (LEISTUNGSNACHWEIS, CHECKLISTE, BAUSTELLENKONTROLLE) | — | 10 | — |
 | 453 | LA CHARTE DE L'EXPÉRIENCE : LES AGENTS RECONÇOIVENT L'APP DANS CE | — | 1 | — |
-| 454 | LE SYSTÈME DES DOSSIERS EST PROGRAMMÉ EN ENTIER. Reçu le 08.10.2026, | — | 6 | — |
-| 455 | TOUT CE QUI MANQUE EST PROGRAMMÉ : LA SEITENABDECKUNG ET LE GATE SWEEP | — | 6 | — |
-| 456 | AUCUN BLOCAGE SUR UNE DÉCISION À PRENDRE : LA COORDINATION TRANCHE | — | 0 | — |
+| 454 | LE SYSTÈME DES DOSSIERS EST PROGRAMMÉ EN ENTIER. Reçu le 08.10.2026, | — | 8 | — |
+| 455 | TOUT CE QUI MANQUE EST PROGRAMMÉ : LA SEITENABDECKUNG ET LE GATE SWEEP | — | 47 | — |
+| 456 | AUCUN BLOCAGE SUR UNE DÉCISION À PRENDRE : LA COORDINATION TRANCHE | — | 15 | — |
 | 457 | RIEN DANS L'APP N'EST LONG À CAUSE DES DONNÉES : UN SYSTÈME DE TAILLE | — | 2 | — |
 | 458 | LA FONCTION VOCALE DU JOSAN-ASSISTENT NE FONCTIONNE PAS ET DOIT ÊTRE | — | 2 | — |
-| 459 | LES LISTES DE CHOIX NATIVES NE PARAISSENT PLUS DANS L'APP : UNE | — | 2 | — |
+| 459 | LES LISTES DE CHOIX NATIVES NE PARAISSENT PLUS DANS L'APP : UNE | — | 7 | — |
 | 460 | LA GESTION DES AUTORISATIONS DE L'APPAREIL EST REPRISE : APPAREIL | — | 0 | — |
 | 461 | LES CLAUSES 458, 459 ET 460 SONT PROGRAMMÉES PAR DES AGENTS. Reçu le | — | 0 | — |
 | 462 | LES PROTOKOLLE AUSSI : ON DÉFILE PARTOUT, POUR QUE RIEN NE SOIT TROP | — | 2 | — |
@@ -487,4 +486,5 @@ gemeinsam
 | 466 | « HELFER ATWS » ET « ATWS HELFER » SONT ARBEITER, CODE 200 ARB. Reçu | FENSTER-Import (w440-import: Helfer ATWS ist Arbeiter, 200 ARB) | 3 | — |
 | 467 | L'ARBEITER (200 ARB, 225 ARB W, DONC AUSSI « HELFER ATWS » PAR LA | FENSTER-Import (w440-import: der Arbeiter steigt nicht in den Leistungsnachweis, aber in den Lohn) | 0 | — |
 | 468 | LE LOT A DE LA COUVERTURE EST ANNULÉ : LA DÉCLARATION DB DU 13.10 | FENSTER-Koordination (Lot A der Abdeckung annulliert) | 0 | — |
-| 469 | DANS LE WOCHENPLAN, CHAQUE MINIATURE DE BAUSTELLENKASTEN A LA MÊME | — | 0 | — |
+| 469 | DANS LE WOCHENPLAN, CHAQUE MINIATURE DE BAUSTELLENKASTEN A LA MÊME | — | 1 | — |
+| 470 | LA CHAÎNE 7 PART DÈS QUE LA CHAÎNE 6 EST FINIE. Reçu le 08.10.2026 : | — | 0 | — |

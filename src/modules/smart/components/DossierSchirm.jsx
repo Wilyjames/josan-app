@@ -33,7 +33,6 @@
 // ============================================================
 import { useState } from "react";
 import DatumFeld from "../../../components/DatumFeld.jsx";
-import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
 import { DOSSIER_GRUND, dossierStandLesen } from "../../../lib/smart/dossier.js";
 import { dimensionWort } from "../../../lib/smart/dimensionen.js";
