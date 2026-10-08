@@ -265,11 +265,8 @@ textarea.inp:not(.chat-ta):not(.chat-ta-ed){min-height:96px} /* R2 : trois ligne
 .drp-ic{width:22px;text-align:center;font-size:var(--fs-lg);flex:0 0 auto}
 .side-nav button{display:flex;align-items:center;gap:11px;background:transparent;border:none;color:#9BA6B2;padding:10px 12px;border-radius:11px;font-size:var(--fs-md);font-weight:700;position:relative;transition:background .14s,color .14s,transform .14s}
 .side-nav button svg{opacity:.72;transition:opacity .14s}
-.side-nav button:hover{background:rgba(255,255,255,.045);color:#DCE3EB}
 .side-nav button:hover svg{opacity:.95}
-.side-nav button.on{background:linear-gradient(90deg,rgba(194,154,75,.20),rgba(194,154,75,.03));color:#fff;box-shadow:inset 0 0 0 1px rgba(194,154,75,.20)}
 .side-nav button.on svg{opacity:1;color:${C.primSoft}}
-.side-nav button.on:before{content:"";position:absolute;left:0;top:7px;bottom:7px;width:3px;border-radius:0 2px 2px 0;background:linear-gradient(180deg,${C.primSoft},${C.prim});box-shadow:0 0 10px rgba(194,154,75,.55)}
 .side-nav .badge{margin-left:auto;background:${C.red};color:#fff;font-size:var(--fs-xxs);font-weight:900;min-width:17px;height:17px;border-radius:9px;display:inline-flex;align-items:center;justify-content:center;padding:0 4px}
 /* ============================================================
    12.09.2026 — LE PIED DE LA BARRE, RAFFINÉ (ordre de Wilfrid : « rends cela
@@ -287,7 +284,6 @@ textarea.inp:not(.chat-ta):not(.chat-ta-ed){min-height:96px} /* R2 : trois ligne
 .side-out{display:flex;align-items:center;gap:9px;background:rgba(255,255,255,.02);
   border:1px solid rgba(255,255,255,.10);color:#AEB9C6;padding:11px 13px;border-radius:12px;
   font-size:var(--fs-sm);font-weight:700;box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
-.side-out:hover{background:${C.shell2}}
 .main{min-width:0}
 .mainbar{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px 26px;background:rgba(244,246,249,.85);backdrop-filter:blur(8px);position:sticky;top:0;z-index:20;border-bottom:1px solid ${C.line}}
 .mainbar-t{font-size:var(--fs-2xl);font-weight:900;letter-spacing:-.3px}
@@ -1084,7 +1080,6 @@ td.r,th.r{white-space:nowrap}
 .btn-prim,.btn-dark,.btn-ghost,.btn-ics,.btn-wa{border-radius:12px}
 .lg-brand{background:linear-gradient(160deg,${C.shell} 0%,${C.shell3} 100%)}
 .geld-hero{background:linear-gradient(135deg,${C.ink} 0%,${C.prim} 130%)}
-.side-nav button.on{box-shadow:inset 0 0 0 1px rgba(185,154,86,.35)}
 
 /* ===== V10: Rollen & neue Ansichten ===== */
 .role-chip{background:rgba(185,154,86,.16);border:1px solid rgba(185,154,86,.4);color:#D4BC85;font-size:var(--fs-xxs);font-weight:900;letter-spacing:.6px;text-transform:uppercase;padding:6px 10px;border-radius:9px;text-align:center;white-space:nowrap}
@@ -1173,9 +1168,7 @@ html{scroll-behavior:smooth}
    devient difficile à atteindre. */
 .side-grp-l,.side .side-grp-l,.side-nav .side-grp-l{color:#C29A4B;letter-spacing:1.4px;font-size:var(--fs-3xs)}
 .side-nav button{border-radius:12px;transition:background .16s,color .16s,transform .16s}
-.side-nav button:hover{transform:translateX(2px)}
-.side-nav button.on{background:linear-gradient(90deg,rgba(194,154,75,.22),rgba(194,154,75,.04));box-shadow:inset 0 0 0 1px rgba(194,154,75,.22)}
-.side-nav button.on:before{background:var(--gold);width:3.5px;box-shadow:0 0 10px rgba(194,154,75,.6)}
+.side-nav button:hover{background:rgba(255,255,255,.045);color:#DCE3EB;transform:translateX(2px)}
 .role-chip{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.09);border-radius:10px;padding:7px 10px;font-size:var(--fs-xs);color:#C9D2DD;font-weight:800}
 .mainbar{backdrop-filter:blur(10px);background:rgba(246,247,249,.82);border-bottom:1px solid rgba(19,26,38,.07);position:sticky;top:0;z-index:15}
 .mainbar-t{letter-spacing:.4px}
@@ -3168,8 +3161,7 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
 .side-nav::-webkit-scrollbar{width:6px}
 .side-nav::-webkit-scrollbar-thumb{background:rgba(194,154,75,.34);border-radius:6px}
 .side-nav button{transition:background .16s,color .16s,transform .16s,box-shadow .16s}
-.side-nav button.on{background:linear-gradient(90deg,rgba(194,154,75,.24),rgba(194,154,75,.045));box-shadow:inset 0 0 0 1px rgba(194,154,75,.28),0 6px 16px -9px rgba(194,154,75,.6)}
-.side-nav button.on:before{width:3.5px;box-shadow:0 0 12px rgba(194,154,75,.72)}
+.side-nav button.on:before{content:"";position:absolute;left:0;top:7px;bottom:7px;width:3.5px;border-radius:0 2px 2px 0;background:var(--gold);box-shadow:0 0 12px rgba(194,154,75,.72)}
 /* Items de nav : jamais de retour à la ligne ni de débordement (Wortlaut 18.07 :
    « les noms ne doivent pas déborder ou avoir d'Umbruch ») — 1 ligne + ellipse. */
 .side-nav button:not(.side-grp-h){white-space:nowrap;min-width:0}
@@ -3177,7 +3169,7 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
 .side-nav button:not(.side-grp-h)>svg{flex:0 0 auto}
 .side-grp-h{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .side-out{transition:background .15s,border-color .15s,color .15s}
-.side-out:hover{border-color:rgba(194,154,75,.45)}
+.side-out:hover{background:${C.shell2};border-color:rgba(194,154,75,.45)}
 /* --- Barre démo (bac à sable) : bandeau plus fin et raffiné --- */
 .demo-bar{background:linear-gradient(180deg,rgba(13,20,30,.96),rgba(9,14,22,.95));border-bottom:1px solid rgba(194,154,75,.42)}
 /* --- Notif dynamique : flash de la carte Schicht ciblée (deep-link MA) --- */
@@ -6093,7 +6085,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
 
 /* — 4 · L ENTREE COURANTE se lit sans lire : le lisere dore existait, le
      poids ne suivait pas — la ligne active pesait comme ses voisines. — */
-.side-nav button.on{font-weight:800}
+.side-nav button.on{background:linear-gradient(90deg,rgba(194,154,75,.24),rgba(194,154,75,.045));color:#fff;box-shadow:inset 0 0 0 1px rgba(194,154,75,.28),0 6px 16px -9px rgba(194,154,75,.6);font-weight:800}
 
 /* — 5 · LA PASTILLE DE MODE est une pastille (langue §2 : 999px), et ses
      capitales respirent (langue §5.2). — */
