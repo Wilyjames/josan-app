@@ -89,7 +89,8 @@ function Schwelle({ regeln, drole, schreibRechte, wer, toast }) {
           placeholder={jetzt == null ? "" : String(jetzt)} onChange={(e) => setWert(e.target.value)} />
         <span className="kfv-klein">%</span>
         <button type="button" className="btn-ghost sm" data-anker="kraftstoff.verbrauch-schwelle-speichern"
-          disabled={!darf || busy || !String(wert).trim()} onClick={speichern}>{tt("Speichern")}</button>
+          disabled={!darf || busy || !String(wert).trim()} onClick={speichern}
+          title={!darf ? tt("Keine Berechtigung") : busy ? tt("Wird geladen …") : !String(wert).trim() ? tt("Nicht verfügbar") : ""}>{tt("Speichern")}</button>
       </div>
       <div className="fns">
         {tt("Nichts wird gesperrt: über der Schwelle erscheint eine Warnung hier und eine Zeile im Prüfassistenten des Lohns.")}

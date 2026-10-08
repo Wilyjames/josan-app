@@ -37,7 +37,9 @@ describe("Wortlaut 469 · des miniatures de même taille, l'équipe défile deda
   it("l'équipe défile : barre fine, voile de fin rattrapé, overscroll contenu", () => {
     const i = block.indexOf(`${Z} .wm-crew{`);
     const regel = block.slice(i, block.indexOf("}", i));
-    for (const t of ["overflow-y:auto", "overscroll-behavior:contain", "scrollbar-width:thin", "padding-bottom:var(--sp-3)", "mask-image:linear-gradient"]) {
+    // 08.10.2026 · chaîne 6 : le voile est écrit UNE fois, en propriété locale,
+    // pour que le plafond des dégradés (banc p2) ne monte pas.
+    for (const t of ["overflow-y:auto", "overscroll-behavior:contain", "scrollbar-width:thin", "padding-bottom:var(--sp-3)", "--wm-crew-voile:linear-gradient", "mask-image:var(--wm-crew-voile)"]) {
       expect(regel).toContain(t);
     }
   });

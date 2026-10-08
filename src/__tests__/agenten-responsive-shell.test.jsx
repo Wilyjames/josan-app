@@ -63,7 +63,8 @@ describe("le tiroir ☰ (barre latérale sur téléphone)", () => {
     expect(m1020).toMatch(/\.side\.open\{transform:translateX\(0\)/);
     // ce que la ronde ajoute : largeur de la maison + défilement contenu
     const m820 = medien(820);
-    expect(m820).toMatch(/\.side\.no-print\{[^}]*width:min\(86vw,320px\)/);
+    // 08.10.2026 · charte du menu : le plafond du tiroir est le jeton `--side-w-max`.
+    expect(m820).toMatch(/\.side\.no-print\{[^}]*width:min\(86vw,var\(--side-w-max\)\)/);
     expect(m820).toMatch(/\.side-nav\{[^}]*overflow-y:auto/);
     expect(m820).toMatch(/\.side-nav\{[^}]*overscroll-behavior:contain/);
   });

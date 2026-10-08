@@ -32,6 +32,8 @@
 //  ce qui rend le texte traduisible dans les six langues.
 // ============================================================
 import { useState } from "react";
+import DatumFeld from "../../../components/DatumFeld.jsx";
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
 import { DOSSIER_GRUND, dossierStandLesen } from "../../../lib/smart/dossier.js";
 import { dimensionWort } from "../../../lib/smart/dimensionen.js";
@@ -215,14 +217,14 @@ function Gesten({ akte, onGeste, traeger, mitKette, jetzt }) {
           <p className="ds-frage">{tt(GESTE_FRAGE[offen])}</p>
           {offen === "aufschieben" && (
             <label className="ds-feld"><span>{tt("Bis")}</span>
-              <input type="date" value={bis} min={morgenTag(jetzt)} onChange={(e) => setBis(e.target.value)} /></label>
+              <DatumFeld value={bis} min={morgenTag(jetzt)} onChange={(e) => setBis(e.target.value)} /></label>
           )}
           {offen === "weitergeben" && (
             (traeger || []).length
               ? <label className="ds-feld"><span>{tt("An")}</span>
-                <select value={an} onChange={(e) => setAn(e.target.value)}>
+                <JosanWahl value={an} onChange={(e) => setAn(e.target.value)}>
                   {traeger.map((t) => <option key={t.code} value={t.code}>{tt(t.label)}</option>)}
-                </select></label>
+                </JosanWahl></label>
               : <p className="ds-grund">{tt("Für diesen Fakt ist keine andere Stelle zuständig.")}</p>
           )}
           {offen !== "kette" && (
@@ -235,7 +237,8 @@ function Gesten({ akte, onGeste, traeger, mitKette, jetzt }) {
               <span>{tt("Damit ist das Dossier erledigt")}</span></label>
           )}
           <div className="ds-bestaetigung-knoepfe">
-            <button type="button" className="ds-ja" data-anker="dossier.ja" disabled={busy || fehlt} onClick={ja}>
+            <button type="button" className="ds-ja" data-anker="dossier.ja" disabled={busy || fehlt} onClick={ja}
+              title={busy ? tt("Wird geladen …") : fehlt ? tt("Nicht verfügbar") : ""}>
               {busy ? tt("Wird gespeichert") : tt(GESTE_JA[offen])}</button>
             <button type="button" className="ds-nein" data-anker="dossier.abbrechen" disabled={busy}
               onClick={() => setOffen(null)}>{tt("Abbrechen")}</button>

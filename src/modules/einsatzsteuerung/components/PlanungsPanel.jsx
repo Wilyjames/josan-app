@@ -599,6 +599,7 @@ export default function PlanungsPanel({
               <h4 className="pa2-block-t">{tt("Was fehlt, damit die Woche bewertbar ist")}</h4>
               {!rep ? <button type="button" className="pa2-btn" data-anker="planung.verantwortung-lesen"
                 disabled={!ein || typeof ein.reparaturen !== "function"}
+                title={!ein || typeof ein.reparaturen !== "function" ? tt("Nicht verfügbar") : ""}
                 onClick={() => setRep({ tag: wochenTag, gruppen: reparaturenNachVerantwortung(ein.reparaturen()) })}>{tt("Prüfen")}</button> : null}
             </div>
             {!ein || typeof ein.reparaturen !== "function" ? <p className="pa2-stumm">{tt("Hier nicht gelesen.")}</p>

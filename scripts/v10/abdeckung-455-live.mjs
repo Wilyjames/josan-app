@@ -15,6 +15,7 @@
 import puppeteer from "puppeteer-core";
 import { writeFileSync, mkdirSync, readFileSync } from "node:fs";
 import { dirname } from "node:path";
+import { nimmWennFrei, gib } from "./moteur/schleuse.mjs";
 
 const arg = (n, d) => { const i = process.argv.indexOf(n); return i > 0 ? process.argv[i + 1] : d; };
 const BASE = arg("--base", "http://localhost:5237");
@@ -23,6 +24,13 @@ const NUR = arg("--profil", null);
 const CHROME = "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe";
 const LADEN = /Wird geladen|Chargement|Loading|Yükleniyor|Wczytywanie|Se încarcă/;
 const LEER_GRENZE = 60; // caractères de texte au-delà du titre
+
+// UN SEUL CHROME À LA FOIS (banc v10.ecluse-navigateur) : la prise avant le
+// lancement, le rendu à la sortie du processus, quoi qu il arrive.
+const MOI = `abdeckung-455-live-${process.pid}`;
+const j = await nimmWennFrei("CHROME", MOI, { maxWartenMs: 20 * 60000 });
+if (!j.genommen) { console.error("Écluse CHROME non obtenue : " + (j.grund || "occupée")); process.exit(2); }
+process.on("exit", () => gib("CHROME", MOI, j.marke));
 
 const browser = await puppeteer.launch({
   executablePath: CHROME, headless: true,

@@ -95,7 +95,7 @@ export default function FgSzenarien({ eingabeBauen, regeln = {}, gewaehlt = "" }
         <b className="uk-name">⚖️ {tt("Szenarien vergleichen")}</b>
         <span className="grow" />
         <button className="btn-ghost sm no-print" data-anker="fg.szenarien-vergleichen"
-          disabled={!gewaehlt} onClick={vergleichen}>{erg ? "🔄 " : ""}{tt("Szenarien A–D")}</button>
+          disabled={!gewaehlt} title={!gewaehlt ? tt("Nicht verfügbar") : ""} onClick={vergleichen}>{erg ? "🔄 " : ""}{tt("Szenarien A–D")}</button>
       </div>
       <div className="hint">{tt("Dieselbe Analyse unter vier Umweg-Einstellungen: je mehr Gruppen, desto weniger Fahrzeuge und desto größer der Umweg. Ein Vergleich, keine Entscheidung.")}</div>
       {fehler && <div className="warnrow">⚠️ {fehler}</div>}

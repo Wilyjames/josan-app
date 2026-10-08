@@ -382,7 +382,8 @@ export default function AuditMappe({ drole = "", schreibRechte = null, onGehZu =
                   </span>
                 </label>
                 <button type="button" className="amp-btn amp-btn-stark" data-anker="auditmappe.ziehen"
-                  disabled={busy || baustellen === undefined} onClick={umfangZiehen}>
+                  disabled={busy || baustellen === undefined} onClick={umfangZiehen}
+                  title={busy || baustellen === undefined ? tt("Wird geladen …") : ""}>
                   {tt("Umfang festlegen")}
                 </button>
               </div>

@@ -128,7 +128,7 @@ export default function JosanWahl({
   return (
     <div className={"jw" + (className ? " " + className : "")} style={style}>
       <button type="button" ref={knopf} className="jw-knopf"
-        disabled={disabled} {...reste}
+        disabled={disabled} title={disabled ? tt("Gesperrt") : undefined} {...reste}
         aria-haspopup="listbox" aria-expanded={offen}
         onClick={basculer} onKeyDown={taste}>
         <span className={"jw-wert" + (gewaehlt ? "" : " jw-leer")}>{text}</span>
@@ -143,6 +143,7 @@ export default function JosanWahl({
           ) : options.map((o, i) => (
             <button type="button" key={o.wert + "|" + i} id={"jw-o-" + i} role="option"
               aria-selected={o.wert === wert} disabled={o.gesperrt}
+              title={o.gesperrt ? tt("Gesperrt") : undefined}
               className={"jw-zeile" + (o.wert === wert ? " jw-an" : "") + (i === zeiger ? " jw-zeiger" : "")}
               onMouseEnter={() => setZeiger(i)} onClick={() => waehlen(o)}>
               <span className="jw-zeile-t">{o.text}</span>

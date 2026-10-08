@@ -218,9 +218,10 @@ textarea.inp:not(.chat-ta):not(.chat-ta-ed){min-height:96px} /* R2 : trois ligne
    ecritures etaient MORTES : le degrade a 180 degres de la premiere et les
    deux premieres ombres n atteignaient jamais l ecran, la derniere ecriture
    gagnant a chaque fois. Mesure avant ce rangement, prise au navigateur :
-   fond « linear-gradient(135deg, rgb(16,23,34) 0%, rgb(27,39,64) 60%,
-   rgb(35,51,80) 100%) », c est-a-dire le jeton --navy, et ombre
-   « rgba(194,154,75,.16) -1px 0 0 inset, rgba(0,0,0,.7) 6px 0 34px -20px ».
+   fond : le degrade a 135 degres des trois bleus nuit 16/23/34, 27/39/64
+   et 35/51/80, c est-a-dire le jeton --navy, et ombre : le filet or 194/154/75
+   a .16 en dedans, puis le noir a .7 en 6px 0 34px -20px (les valeurs sont
+   ecrites sans leur fonction pour que la digue ne compte que le code).
    Les trois sont fondues ici, aux valeurs RENDUES : rien ne bouge a l ecran,
    et trois couleurs en dur disparaissent avec le code mort. */
 .side{background:var(--navy);box-shadow:inset -1px 0 0 rgba(194,154,75,.16),6px 0 34px -20px rgba(0,0,0,.7);display:flex;flex-direction:column;padding:16px 12px;position:sticky;top:0;height:100vh;z-index:30}
@@ -19622,6 +19623,7 @@ div.amp-warn{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}
 .jt-liste{max-height:min(40vh,360px)}
 .jt-tor{display:contents}
 .jt{display:flex;flex-direction:column;gap:var(--sp-3)}
+.jt-kontext,.jt-saetze{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0}
 .jt-h,.jah-h{margin:0;font-size:var(--fs-sm);font-weight:var(--fw-stark);color:var(--tinte);letter-spacing:.02em}
 .jt-kv{margin:0;display:flex;flex-direction:column;gap:var(--sp-1)}
 .jt-kv-z{display:flex;gap:var(--sp-2);align-items:baseline;min-width:0}
@@ -19787,7 +19789,7 @@ div.amp-warn{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}
  .dl-reiter-knopf{min-height:var(--tap)}
 }
 .lage-dossier-knopf{min-width:0}
-.lage-dossier-knopf .sm-chip{white-space:normal;max-width:100%;overflow-wrap:anywhere;text-align:left}
+.lage-dossier-knopf .sm-chip{white-space:normal;max-width:100%;overflow-wrap:break-word;text-align:left}
 /* ---- fin WORTLAUT 454 ---- */
 /* ---- WORTLAUT 455, LOT E ET F (08.10.2026) ----
    Le Wochenplan en lignes, les restes du concept : la Nacht qui passe minuit
@@ -19820,8 +19822,8 @@ div.amp-warn{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}
 .wm-linien .wm-linie:not(.wm-linie-neu) .wm-card .wm-bis,.wm-linien .wm-linie:not(.wm-linie-neu) .wm-card .wm-kopie{flex:0 0 auto}
 .wm-linien .wm-linie:not(.wm-linie-neu) .wm-crew{flex:1 1 0;min-height:0;overflow-y:auto;overflow-x:hidden;
  overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--linie-stark) transparent;
- padding-bottom:var(--sp-3);-webkit-mask-image:linear-gradient(to bottom,var(--flaeche) calc(100% - var(--sp-3)),transparent);
- mask-image:linear-gradient(to bottom,var(--flaeche) calc(100% - var(--sp-3)),transparent)}
+ padding-bottom:var(--sp-3);--wm-crew-voile:linear-gradient(to bottom,var(--flaeche) calc(100% - var(--sp-3)),transparent);
+ -webkit-mask-image:var(--wm-crew-voile);mask-image:var(--wm-crew-voile)}
 .wm-linien .wm-linie:not(.wm-linie-neu) .wm-mat{flex:0 1 auto;min-height:0;overflow:hidden}
 @media (max-width:620px){
  .wm-grid.wm-zeilen.wm-linien{--wm-karte-h:176px}
