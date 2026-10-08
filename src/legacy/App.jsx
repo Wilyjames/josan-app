@@ -1325,8 +1325,11 @@ export default function App({account,onSignOut}={}){
   // ============================================================
   const planFolgerLauf=useRef(false);
   const planFolgerSatzRef=useRef("");
+  // 516 : la dérivation part AU CHARGEMENT de toute session de la Disposition
+  // (data.weeks change de « rien » à « lu », l'effet part), pas seulement à
+  // un changement du plan, et pour tout compte dont la session lit le plan
+  // (PIN master compris, qui n'a pas de `account`) : la porte juge le droit.
   useEffect(()=>{
-    if(!account||account.role!=="disposition")return undefined;
     if(!session||session.role!=="dispo")return undefined;
     if(!data||!Array.isArray(data.weeks)||!data.weeks.length)return undefined;
     const id=setTimeout(()=>{
