@@ -42,6 +42,14 @@ describe("KW 42 (8) · aucun nom ne reste sans fiche", () => {
     expect(w.blocks[0].pers[0].perDay[0].maId).toBeUndefined();
   });
 
+  it("plusieurs fiches proches, une seule porte tous les mots : reliée (classeur 8)", () => {
+    const f = [{ id: "uvcsb1x", name: "Yves Fabrice Ngassom Tchoukouassi" }, { id: "ym", name: "Yves Mendoza" }];
+    const w = woche(["Ngassom Yves Fabrice"]);
+    const r = alleNamenAufloesen(w, f, idGeber);
+    expect(r.verknuepft.map((x) => x.maId)).toEqual(["uvcsb1x"]);
+    expect(w.blocks[0].pers[0].perDay[0]).toMatchObject({ gemeldet: "Yves Fabrice Ngassom Tchoukouassi", maId: "uvcsb1x" });
+  });
+
   it("un nom déjà sur sa fiche n'est pas touché", () => {
     const w = woche(["Kamal Soulimani"]);
     const r = alleNamenAufloesen(w, FICHES, idGeber);
