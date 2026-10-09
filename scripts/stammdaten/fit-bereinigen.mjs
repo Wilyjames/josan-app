@@ -17,7 +17,7 @@
 //    node scripts/stammdaten/fit-bereinigen.mjs --welt=prod --wiederherstellen=<ts> [--anwenden]
 // ============================================================
 import { refs, sql } from "../v10/balayage/sql-mondes.mjs";
-import { fichesEntfernen, fitAufJahresende, FIT_JAHRESENDE } from "../../src/lib/fitElba/bereinigen.js";
+import { fichesEntfernen, fitAufJahresende, dubletteZusammenfuehren, FIT_JAHRESENDE } from "../../src/lib/fitElba/bereinigen.js";
 
 const APP_STATE = "public.app_state";
 const PHOTO_PREFIX = "backup:fit-bereinigen:";
@@ -82,6 +82,10 @@ async function main() {
 
   const eins = fichesEntfernen({ verwaltung: json(gelesen["state:verwaltung"].value), stammdaten: sd, notifv2: json(gelesen["state:notifv2"].value) }, ENTFERNT);
   const zwei = fitAufJahresende(eins.verwaltung, FIT_JAHRESENDE);
+  //  ③ « corrige le doublon » : la fiche de l'import reste, l'ancienne part.
+  const drei = dubletteZusammenfuehren(eins.stammdaten, "ok1g861", "nietcho-callicles-merlo");
+  const ende = fichesEntfernen({ verwaltung: zwei.verwaltung, stammdaten: drei.stammdaten, notifv2: eins.notifv2 },
+    drei.entfernt ? [{ id: "nietcho-callicles-merlo", name: "Nietcho Callicles Merlo" }] : []);
   const typen = {};
   for (const g of zwei.geaendert) typen[g.typ] = (typen[g.typ] || 0) + 1;
   const namen = new Map((sd.mitarbeiter || []).map((m) => [m.id, m.name]));
@@ -93,6 +97,9 @@ async function main() {
   for (const [t, n] of Object.entries(typen)) console.log(`   ${t} : ${n}`);
   for (const g of zwei.geaendert) console.log(`   · ${namen.get(g.mitarbeiterId) || g.mitarbeiterId} · ${g.typ} : ${g.vorher} → ${g.nachher}`);
 
+  console.log(`\n③ DOUBLON « Nietcho Callicles Merlo » → « Callicles Merlo Nietcho » (ok1g861) : ${drei.entfernt ? `ancienne fiche retirée, champs reportés : ${drei.uebernommen.join(", ") || "aucun"}` : "déjà fait"}`);
+  console.log(`\nFICHES APRÈS : ${ende.stammdaten.mitarbeiter.length}`);
+
   if (!hatFlag("anwenden")) { console.log("\nRien n'a été écrit. Ajouter --anwenden pour appliquer."); process.exit(0); }
 
   const ts = new Date().toISOString().replace(/[:.]/g, "-");
@@ -103,7 +110,7 @@ async function main() {
   const relu = json((await lesen(welt, photoKey) || {}).value);
   if (!relu || !relu.schluessel || KEYS.some((k) => !relu.schluessel[k])) { console.error("REFUS : la photo ne se relit pas. AUCUNE écriture."); process.exit(1); }
   console.log(`\nPhoto ${photoKey} écrite ET relue.`);
-  const neu = { "state:verwaltung": zwei.verwaltung, "app:stammdaten": eins.stammdaten, "state:notifv2": eins.notifv2 };
+  const neu = { "state:verwaltung": ende.verwaltung, "app:stammdaten": ende.stammdaten, "state:notifv2": ende.notifv2 };
   for (const k of KEYS) {
     try { await schreiben(welt, k, JSON.stringify(neu[k]), gelesen[k].version); console.log(`  · ${k} écrite`); }
     catch (e) { console.error(`ÉCHEC sur ${k} : ${e.message}\nRetour : node scripts/stammdaten/fit-bereinigen.mjs --welt=${weltKurz} --wiederherstellen=${ts} --anwenden`); process.exit(1); }
