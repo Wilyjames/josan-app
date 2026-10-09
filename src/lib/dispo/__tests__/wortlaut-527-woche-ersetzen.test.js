@@ -4,7 +4,7 @@
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { emptyBlock, packWeek, unpackWeek } from "../../woche.js";
-import { NAMEN_ENTSCHIEDEN, namenAnwenden, namenZuordnen, sidsUebernehmen, wocheZaehlen, schichtenVergleich } from "../wocheErsetzenPlan.js";
+import { NAMEN_ENTSCHIEDEN, namenAnwenden, namenZuordnen, sidsUebernehmen, wocheZaehlen, schichtenVergleich, fichenPlanen } from "../wocheErsetzenPlan.js";
 
 const zelle = (gemeldet, abgerechnet = gemeldet) => ({ funktion: "150 SA", gemeldet, abgerechnet, auto: "" });
 function woche(kaesten) {
@@ -103,5 +103,32 @@ describe("Wortlaut 527 · l'outil", () => {
   it("lit les fiches du MÊME monde et refuse sans elles", () => {
     expect(src).toMatch(/lesen\(welt, "app:stammdaten"\)/);
     expect(src).toMatch(/Sans fiches, aucun nom ne peut être rattaché/);
+  });
+});
+
+describe("Wortlaut 528 · les six noms tranchés et la fiche « Frau von Juri »", () => {
+  it("les six noms incomplets reçoivent la fiche que Wilfrid a acceptée", () => {
+    const attendu = { "Rodrigue Marc Wandji": "wandji-nkami-marc", "Hononore Nzoupet": "honnore-nzoupet-kaptuemen", "Evrey Vaneck Nya": "nvpvdq7",
+      "Tchouami Brice": "eci14so", "Mbatchou Boris": "e1ht2ha", "Keitchoum Lutrin": "ijjn63x" };
+    for (const [von, id] of Object.entries(attendu)) expect(NAMEN_ENTSCHIEDEN.find((n) => n.von === von)).toMatchObject({ maId: id, klausel: 528 });
+    const w = woche([{ titel: "Main", tage: [[0, "06:00-18:00", ""]], personen: [{ 0: "Keitchoum Lutrin" }] }]);
+    namenAnwenden(w);
+    expect(w.blocks[0].pers[0].perDay[0]).toMatchObject({ gemeldet: "Lutrin Keitchoum Nzouabet", maId: "ijjn63x", abMaId: "ijjn63x" });
+  });
+  it("la fiche naît comme à l'écran, une seule fois, et la case qui la nomme la désigne", () => {
+    expect(fichenPlanen([], () => "neu1234")).toEqual([{ id: "neu1234", name: "Frau von Juri", start: "", tel: "", email: "" }]);
+    expect(fichenPlanen([{ id: "a", name: "frau von juri" }], () => "x")).toEqual([]);
+    const w = woche([{ titel: "Pforzheim Bf", tage: [[3, "22:00-06:00", "A645599"]], personen: [] }]);
+    w.blocks[0].pers = [{ perDay: Array(7).fill(null).map((_, d) => (d === 3 ? { funktion: "100 SI", gemeldet: "Annie Begue", abgerechnet: "Frau von Juri", auto: "" } : null)) }];
+    const fiches = fichenPlanen(MA, () => "fvj0001");
+    namenZuordnen(w, [...MA, { id: "annie-begue", name: "Annie Begue" }, ...fiches]);
+    expect(w.blocks[0].pers[0].perDay[3]).toMatchObject({ gemeldet: "Annie Begue", maId: "annie-begue", abgerechnet: "Frau von Juri", abMaId: "fvj0001" });
+  });
+  it("l'outil écrit la fiche AVANT la semaine, et la photo porte les deux clés", () => {
+    const src = readFileSync(new URL("../../../../scripts/dispo/woche-ersetzen.mjs", import.meta.url), "utf8");
+    expect(src.indexOf('schreiben(welt, "app:stammdaten"')).toBeGreaterThan(0);
+    expect(src.indexOf('schreiben(welt, "app:stammdaten"')).toBeLessThan(src.indexOf("schreiben(welt, key, JSON.stringify(kompakt)"));
+    expect(src).toMatch(/"app:stammdaten": \{ value: sdRoh\.value, version: sdRoh\.version \}/);
+    expect(src).toMatch(/aktion: "mitarbeiter_angelegt"/);
   });
 });

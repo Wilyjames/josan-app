@@ -51,7 +51,9 @@ import { refs, sql } from "../v10/balayage/sql-mondes.mjs";
 import { dispoLesen } from "../../src/lib/dispoImport.js";
 import { packWeek, unpackWeek } from "../../src/lib/woche.js";
 import { EVENTLOG_KEY, eventlogAnhaengen, verlaufEintrag } from "../v10/balayage/excel-import-zuruecknehmen.mjs";
-import { namenAnwenden, namenZuordnen, sidsUebernehmen, wocheZaehlen, schichtenVergleich } from "../../src/lib/dispo/wocheErsetzenPlan.js";
+import { namenAnwenden, namenZuordnen, sidsUebernehmen, wocheZaehlen, schichtenVergleich, fichenPlanen } from "../../src/lib/dispo/wocheErsetzenPlan.js";
+import { mitarbeiterAlphabetisch } from "../../src/lib/stammdaten.js";
+import { uid } from "../../src/lib/format.js";
 
 const APP_STATE = "public.app_state";
 const PHOTO_PREFIX = "backup:woche-ersetzen:";
@@ -139,7 +141,8 @@ async function main() {
   const ausKlassor = wochen[0];
 
   //  ③ LES FICHES, lues dans le même monde : la règle des noms est la sienne.
-  const sd = jsonOderNull((await lesen(welt, "app:stammdaten") || {}).value);
+  const sdRoh = await lesen(welt, "app:stammdaten");
+  const sd = jsonOderNull(sdRoh && sdRoh.value);
   const mitarbeiter = (sd && Array.isArray(sd.mitarbeiter)) ? sd.mitarbeiter : null;
   if (!mitarbeiter) { console.error("REFUS : app:stammdaten ne porte pas de liste `mitarbeiter`. Sans fiches, aucun nom ne peut être rattaché, et rien n'est touché."); process.exit(2); }
 
@@ -158,7 +161,10 @@ async function main() {
   const alt = unpackWeek(jsonOderNull(jetzt.value) || {});
   const neu = unpackWeek(packWeek(ausKlassor.week));
   const entschieden = namenAnwenden(neu);
-  const namen = namenZuordnen(neu, mitarbeiter);
+  //  La fiche décidée (clause 528) naît AVANT le rattachement, pour que la
+  //  case qui la nomme reçoive son identifiant par la règle commune.
+  const neueFiches = fichenPlanen(mitarbeiter, uid);
+  const namen = namenZuordnen(neu, [...mitarbeiter, ...neueFiches]);
   const sids = sidsUebernehmen(alt, neu);
   const kompakt = packWeek(unpackWeek(packWeek(neu)));
   const vorher = wocheZaehlen(alt, true), nachher = wocheZaehlen(kompakt);
@@ -179,6 +185,8 @@ async function main() {
   const offen = [...nachArt("unbekannt"), ...nachArt("mehrdeutig")];
   console.log(`\n  NOMS SANS FICHE, écrits tels que le classeur les porte, à trancher par Wilfrid (${offen.length}) :`);
   for (const n of offen) console.log(`    ! ${n.art.padEnd(10)} « ${n.roh} » × ${n.zellen}${n.kandidaten.length ? `   fiches proches : ${n.kandidaten.join(" ; ")}` : "   aucune fiche proche"}`);
+  console.log(`\n  FICHES MITARBEITER À CRÉER (${neueFiches.length}) :`);
+  for (const f of neueFiches) console.log(`    + « ${f.name} » (id ${f.id} ; start, tel et email vides ; aucun accès de connexion)`);
   console.log(`\n  sid gardés : ${sids.behalten.length} ; ambigus (sid neuf) : ${sids.mehrdeutig.length}`);
   for (const x of sids.mehrdeutig) console.log(`    · ${x.schluessel} (${x.alt} avant, ${x.neu} après)`);
   console.log(`  Schichten qui DISPARAISSENT (${vergleich.weg.length}) :`);
@@ -193,13 +201,27 @@ async function main() {
   //  ⑥ LA PHOTO dans la base, relue, puis le compare-and-swap.
   const nochmal = await lesen(welt, key);
   if (!nochmal || Number(nochmal.version) !== Number(jetzt.version)) { console.error(`REFUS : ${key} a bougé pendant le plan (version ${jetzt.version} → ${nochmal && nochmal.version}). Rien n'est écrit.`); process.exit(1); }
+  if (neueFiches.length) {
+    const sdNochmal = await lesen(welt, "app:stammdaten");
+    if (!sdNochmal || Number(sdNochmal.version) !== Number(sdRoh.version)) { console.error(`REFUS : app:stammdaten a bougé pendant le plan (version ${sdRoh.version} → ${sdNochmal && sdNochmal.version}). Rien n'est écrit.`); process.exit(1); }
+  }
   const photoKey = `${PHOTO_PREFIX}${ts}`;
   await anlegen(welt, photoKey, JSON.stringify({ am: new Date().toISOString(), welt: weltKurz, werkzeug: WERKZEUG,
     grund: "Wortlaut 527 : la semaine remplacée par l'onglet du classeur de la Dispo", tags: [tag],
-    schluessel: { [key]: { value: jetzt.value, version: jetzt.version } } }));
+    schluessel: { [key]: { value: jetzt.value, version: jetzt.version },
+      ...(neueFiches.length ? { "app:stammdaten": { value: sdRoh.value, version: sdRoh.version } } : {}) } }));
   const rp = jsonOderNull((await lesen(welt, photoKey) || {}).value);
-  if (!rp || !rp.schluessel || !rp.schluessel[key]) { console.error(`REFUS : la photo ${photoKey} ne se relit pas. AUCUNE écriture.`); process.exit(1); }
+  if (!rp || !rp.schluessel || !rp.schluessel[key] || (neueFiches.length && !rp.schluessel["app:stammdaten"])) { console.error(`REFUS : la photo ${photoKey} ne se relit pas. AUCUNE écriture.`); process.exit(1); }
   console.log(`\nPhoto ${photoKey} écrite ET relue.`);
+  //  La fiche d'abord : une case qui nommerait une fiche absente serait le
+  //  « Kein Mitarbeiter » que ce geste doit éviter. Seule la liste change,
+  //  le reste du blob part tel qu'il a été lu.
+  if (neueFiches.length) {
+    try {
+      await schreiben(welt, "app:stammdaten", JSON.stringify({ ...sd, mitarbeiter: mitarbeiterAlphabetisch([...mitarbeiter, ...neueFiches]) }), sdRoh.version);
+      console.log(`  · app:stammdaten : ${neueFiches.map((f) => `« ${f.name} » (${f.id})`).join(", ")} créée(s)`);
+    } catch (e) { console.error(`ÉCHEC sur app:stammdaten, rien d'autre n'est écrit : ${e && e.message ? e.message : e}`); process.exit(1); }
+  }
   try { await schreiben(welt, key, JSON.stringify(kompakt), jetzt.version); console.log(`  · ${key} remplacée`); }
   catch (e) { console.error(`ÉCHEC : ${e && e.message ? e.message : e}`); process.exit(1); }
 
@@ -210,7 +232,11 @@ async function main() {
       const eintrag = verlaufEintrag({ aktion: "plan_woche_ersetzt", ref: { tags: [tag], datei: klassor.split(/[\\/]/).pop() },
         details: `${tag} remplacée par l'onglet ${ausKlassor.blatt} : ${vorher.kaesten} → ${nachher.kaesten} Kästen, ${vorher.schichten} → ${nachher.schichten} Schichten ; photo ${photoKey}`,
         grund: "Wortlaut 527, ordre de Wilfrid du 09.10.2026", vorher: `${tag}:${vorher.kaesten}`, nachher: `${tag}:${nachher.kaesten}` });
-      const { neu: log2 } = eventlogAnhaengen(Array.isArray(jsonOderNull(log.value)) ? jsonOderNull(log.value) : [], eintrag);
+      let log2 = Array.isArray(jsonOderNull(log.value)) ? jsonOderNull(log.value) : [];
+      //  La forme de l'écran pour une fiche créée (`neuerMitarbeiterMitSpur`).
+      for (const f of neueFiches) log2 = eventlogAnhaengen(log2, { ...verlaufEintrag({ aktion: "mitarbeiter_angelegt", ref: f.id,
+        vorher: null, nachher: f.name, details: { id: f.id }, grund: "Wortlaut 528, ordre de Wilfrid du 09.10.2026" }), domaene: "stammdaten" }).neu;
+      log2 = eventlogAnhaengen(log2, eintrag).neu;
       await schreiben(welt, EVENTLOG_KEY, JSON.stringify(log2), log.version);
       console.log("  · trace posée au Verlauf");
     }
@@ -221,7 +247,7 @@ async function main() {
   console.log(`  relu en base : version ${nachLesen && nachLesen.version}, ${kontrolle.kaesten} Kästen, ${kontrolle.schichten} Schichten, ${kontrolle.personen} affectations, ${kontrolle.material} matériels, ${kontrolle.zellenMitId} cases avec identifiant`);
   const rapport = resolve(process.cwd(), `docs/AUTOPILOT/WORTLAUT-527-ERSETZT-${weltKurz}-${ts}.json`);
   writeFileSync(rapport, JSON.stringify({ am: new Date().toISOString(), welt: weltKurz, key, photo: photoKey, vonVersion: jetzt.version,
-    vorher, nachher, kontrolle, entschieden, namen, sids, vergleich, absenzen: ausKlassor.absenzen || [],
+    vorher, nachher, kontrolle, entschieden, namen, neueFiches, sids, vergleich, absenzen: ausKlassor.absenzen || [],
     rueckweg: `node scripts/dispo/woche-ersetzen.mjs --welt=${weltKurz} --wiederherstellen=${ts} --anwenden` }, null, 2), "utf8");
   console.log(`\nFait. Rapport : ${rapport}`);
   console.log(`Retour possible : node scripts/dispo/woche-ersetzen.mjs --welt=${weltKurz} --wiederherstellen=${ts} --anwenden`);

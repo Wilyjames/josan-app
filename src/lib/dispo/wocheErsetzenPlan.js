@@ -30,9 +30,35 @@ const t = (v) => String(v == null ? "" : v).trim();
 const norm = (v) => t(v).toLowerCase().replace(/\s+/g, " ");
 
 /** Les noms que Wilfrid a déjà tranchés. `von` est l'écriture du classeur. */
+//  09.10.2026 · clause 528 : à la question « Six noms du classeur sont
+//  incomplets, et chacun a une seule fiche proche. Je les relie à cette
+//  fiche ? », Wilfrid répond « Oui, les six ». Les identifiants sont ceux que
+//  le plan joué sur la production a imprimés (sauvegarde 11-49-37).
 export const NAMEN_ENTSCHIEDEN = Object.freeze([
   Object.freeze({ von: "Demeuni Prado Dimitri", nach: "Dimitri Deumeni", maId: "0pufre4", klausel: 432 }),
+  Object.freeze({ von: "Rodrigue Marc Wandji", nach: "Rodrigue Marc Wandji Nkami", maId: "wandji-nkami-marc", klausel: 528 }),
+  Object.freeze({ von: "Hononore Nzoupet", nach: "Honnore Nzoupet Kaptuemen", maId: "honnore-nzoupet-kaptuemen", klausel: 528 }),
+  Object.freeze({ von: "Evrey Vaneck Nya", nach: "Vaneck Evrey Nya Mendjiadeu", maId: "nvpvdq7", klausel: 528 }),
+  Object.freeze({ von: "Tchouami Brice", nach: "Brice Tchouami Yaho", maId: "eci14so", klausel: 528 }),
+  Object.freeze({ von: "Mbatchou Boris", nach: "Boris Kevin Mbatchou Tchenko", maId: "e1ht2ha", klausel: 528 }),
+  Object.freeze({ von: "Keitchoum Lutrin", nach: "Lutrin Keitchoum Nzouabet", maId: "ijjn63x", klausel: 528 }),
 ]);
+
+//  09.10.2026 · clause 528 : « Frau von Juri » (Abgerechnet als, Pforzheim,
+//  jeudi) ne désigne aucune fiche. Wilfrid : « anlegen un compte au nom de
+//  Frau von Juri ». La fiche naît comme l'écran la fait naître
+//  (`neuerMitarbeiterMitSpur`, App.jsx) : un identifiant, le nom, start, tel
+//  et email vides. Aucun accès de connexion n'est créé ici : un compte de
+//  connexion est un autre geste, dans l'écran des comptes.
+export const FICHES_ANLEGEN = Object.freeze([Object.freeze({ name: "Frau von Juri", klausel: 528 })]);
+
+/** Les fiches à créer qui n'existent pas encore (casse mise à part). Idempotent :
+ *  une fiche déjà là n'est jamais créée deux fois. `idGeber` fabrique l'identifiant. */
+export function fichenPlanen(mitarbeiter, idGeber, anlegen = FICHES_ANLEGEN) {
+  const da = new Set((mitarbeiter || []).map((m) => norm(m && m.name)));
+  return anlegen.filter((f) => !da.has(norm(f.name)))
+    .map((f) => ({ id: idGeber(), name: f.name, start: "", tel: "", email: "" }));
+}
 
 /** ① Applique les noms tranchés sur une semaine DÉPLIÉE. Rend la liste des cases touchées. */
 export function namenAnwenden(week, namen = NAMEN_ENTSCHIEDEN) {
