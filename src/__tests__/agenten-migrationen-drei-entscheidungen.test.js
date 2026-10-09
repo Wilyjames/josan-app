@@ -184,8 +184,14 @@ describe("MIGRATIONEN · Q15 — les taux horaires ont leur propre serrure", () 
     // Ce banc suit donc la dernière définition, qui normalise le nom avant de
     // le juger. Ce qu'il garde n'a pas bougé d'un pouce : l'ORDRE des branches
     // du test suivant s'y applique tel quel.
-    const { datei } = letzteDefinition("app_state_lesbar");
-    expect(datei).toBe("20260912130000_demo_praefix_umgeht_lohn_und_personal_nicht_mehr.sql");
+    // 09.10.2026 — elle a changé une seconde fois : `state:lohnkosten` (les
+    // sommes par chantier) a sa propre branche, pour que le statistiker et le
+    // projektmanager la lisent sans porter `lohn.select` (qui leur ouvrait
+    // les bulletins). Le reste du CASE est recopié tel quel.
+    const { datei, korpus } = letzteDefinition("app_state_lesbar");
+    expect(datei).toBe("20261009150000_lohnkosten_ohne_die_ganze_paie.sql");
+    expect(korpus.indexOf("'state:lohnkosten'")).toBeLessThan(korpus.indexOf("app_state_ist_lohn"));
+    expect(korpus).toContain("public.authorize('personalkosten.select')");
   });
 
   it("12.09 — et cette dernière définition normalise le nom avant de le juger", () => {

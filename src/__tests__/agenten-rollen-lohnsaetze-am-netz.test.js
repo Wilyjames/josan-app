@@ -130,6 +130,10 @@ const QM1 = lies("../../supabase/migrations/" + QM1_DATEI);
 // `app_state_lesbar` — voir le banc ② et son ② bis.
 const DEMO_DATEI = "20260912130000_demo_praefix_umgeht_lohn_und_personal_nicht_mehr.sql";
 const DEMO_SQL = lies("../../supabase/migrations/" + DEMO_DATEI);
+// 09.10.2026 : `state:lohnkosten` sort de `lohn.select` (statistiker et
+// projektmanager lisaient les bulletins par elle). Dernière définition.
+const LOHNKOSTEN_DATEI = "20261009150000_lohnkosten_ohne_die_ganze_paie.sql";
+const LOHNKOSTEN_SQL = lies("../../supabase/migrations/" + LOHNKOSTEN_DATEI);
 const APP = lies("../legacy/App.jsx");
 // 03.09 : l'écran du SUIVI — le seul du module Lohn que l'Einsatzleitung ouvre.
 const BUERO = lies("../modules/lohn/components/BueroTab.jsx");
@@ -271,8 +275,11 @@ describe("ROLLEN · A1 — ce que l'écran cache, le réseau le cache aussi (Q15
     //   app_state_lesbar('demo:state:personalakte') -> true
     // La migration du 12.09 normalise le nom avant de le juger. Ce banc suit
     // la dernière définition, et garde EN PLUS que le préfixe n'échappe plus.
-    expect(letzteLesbarMigration()).toBe(DEMO_DATEI);
-    const korpus = lesbarKorpus(DEMO_SQL);
+    // 09.10.2026 : la dernière définition est celle de `state:lohnkosten`, qui
+    // recopie ces branches à l'identique et en ajoute une, juste après les taux.
+    expect(letzteLesbarMigration()).toBe(LOHNKOSTEN_DATEI);
+    expect(lesbarKorpus(DEMO_SQL)).not.toBe("");
+    const korpus = lesbarKorpus(LOHNKOSTEN_SQL);
     expect(korpus).not.toBe("");
     // Elle nomme la clé des taux, et l'envoie sur SA permission.
     expect(korpus).toMatch(/'state:lohnsaetze'/);
