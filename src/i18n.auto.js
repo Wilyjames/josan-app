@@ -1,6 +1,9 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    "Mitarbeiter suchen (Name, E-Mail, Telefon) …": "Rechercher un employé (nom, e-mail, téléphone) …",
+    "Mitarbeiter suchen": "Rechercher un employé",
+    "Suche leeren": "Effacer la recherche",
     "Das Mikrofon ist für diese App nicht freigegeben. Bitte in den Einstellungen des Telefons (App → Berechtigungen → Mikrofon) erlauben.": "Le micro n'est pas autorisé pour cette application. Veuillez l'autoriser dans les réglages du téléphone (Application → Autorisations → Micro).",
     "Kein Mikrofon gefunden oder es wird gerade von einer anderen App benutzt.": "Aucun micro trouvé, ou il est utilisé par une autre application.",
     "Die Spracherkennung braucht eine Internetverbindung.": "La reconnaissance vocale a besoin d'une connexion Internet.",
@@ -13532,6 +13535,9 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Justificatifs qui expirent avant une vacation planifiée",
   },
   "en": {
+    "Mitarbeiter suchen (Name, E-Mail, Telefon) …": "Search employees (name, email, phone) …",
+    "Mitarbeiter suchen": "Search employees",
+    "Suche leeren": "Clear search",
     "Das Mikrofon ist für diese App nicht freigegeben. Bitte in den Einstellungen des Telefons (App → Berechtigungen → Mikrofon) erlauben.": "The microphone is not allowed for this app. Please allow it in the phone settings (App → Permissions → Microphone).",
     "Kein Mikrofon gefunden oder es wird gerade von einer anderen App benutzt.": "No microphone found, or it is being used by another app.",
     "Die Spracherkennung braucht eine Internetverbindung.": "Speech recognition needs an internet connection.",
@@ -27042,6 +27048,9 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Certificates expiring before a planned shift",
   },
   "tr": {
+    "Mitarbeiter suchen (Name, E-Mail, Telefon) …": "Çalışan ara (ad, e-posta, telefon) …",
+    "Mitarbeiter suchen": "Çalışan ara",
+    "Suche leeren": "Aramayı temizle",
     "Das Mikrofon ist für diese App nicht freigegeben. Bitte in den Einstellungen des Telefons (App → Berechtigungen → Mikrofon) erlauben.": "Bu uygulama için mikrofon izni verilmemiş. Lütfen telefon ayarlarından izin verin (Uygulama → İzinler → Mikrofon).",
     "Kein Mikrofon gefunden oder es wird gerade von einer anderen App benutzt.": "Mikrofon bulunamadı veya başka bir uygulama tarafından kullanılıyor.",
     "Die Spracherkennung braucht eine Internetverbindung.": "Ses tanıma için internet bağlantısı gerekiyor.",
@@ -40552,6 +40561,9 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Planlanan bir vardiyadan önce süresi dolan belgeler",
   },
   "pl": {
+    "Mitarbeiter suchen (Name, E-Mail, Telefon) …": "Szukaj pracownika (imię i nazwisko, e-mail, telefon) …",
+    "Mitarbeiter suchen": "Szukaj pracownika",
+    "Suche leeren": "Wyczyść wyszukiwanie",
     "Das Mikrofon ist für diese App nicht freigegeben. Bitte in den Einstellungen des Telefons (App → Berechtigungen → Mikrofon) erlauben.": "Mikrofon nie jest dozwolony dla tej aplikacji. Zezwól na niego w ustawieniach telefonu (Aplikacja → Uprawnienia → Mikrofon).",
     "Kein Mikrofon gefunden oder es wird gerade von einer anderen App benutzt.": "Nie znaleziono mikrofonu lub jest używany przez inną aplikację.",
     "Die Spracherkennung braucht eine Internetverbindung.": "Rozpoznawanie mowy wymaga połączenia z internetem.",
@@ -54068,6 +54080,9 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Dokumenty tracące ważność przed zaplanowaną zmianą",
   },
   "ro": {
+    "Mitarbeiter suchen (Name, E-Mail, Telefon) …": "Caută angajat (nume, e-mail, telefon) …",
+    "Mitarbeiter suchen": "Caută angajat",
+    "Suche leeren": "Șterge căutarea",
     "Das Mikrofon ist für diese App nicht freigegeben. Bitte in den Einstellungen des Telefons (App → Berechtigungen → Mikrofon) erlauben.": "Microfonul nu este permis pentru această aplicație. Vă rugăm să îl permiteți în setările telefonului (Aplicație → Permisiuni → Microfon).",
     "Kein Mikrofon gefunden oder es wird gerade von einer anderen App benutzt.": "Nu a fost găsit niciun microfon sau este folosit de o altă aplicație.",
     "Die Spracherkennung braucht eine Internetverbindung.": "Recunoașterea vocală are nevoie de o conexiune la internet.",

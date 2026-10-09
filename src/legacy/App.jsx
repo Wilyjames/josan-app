@@ -370,6 +370,7 @@ import { hinweisSetzen as zusatzHinweisSetzen,
 // le bouton Route, pour les six écrans qui le montrent.
 import { treffpunktTeile, treffpunktRoute, treffpunktLinkLabel } from "../lib/treffpunkt.js";
 import { planungRepository, planBasisUebernehmen } from "../data/repositories/planung.js";
+import { maPasst } from "../lib/maSuche.js";
 import { queryClient } from "../data/queryClient.js";
 import { useQuery } from "@tanstack/react-query";
 import { NotificationBell, PushOptIn, NotifyAbweisung } from "../modules/notifications/index.js";
@@ -17707,6 +17708,9 @@ function ShowroomView({account,drole,toast,dispoProfiles,dispoMsgs,setDispoMsgs,
 }
 function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImport,drole,hinweise,toast,qualis,setQualis,clearWeeks,importSharePoint,demoOn,setDemoMode,updateWeek}){
   const sd=data.stammdaten;
+  // 09.10.2026 : « dans la liste des Mitarbeiter on doit pouvoir faire la
+  // recherche ». Le nom vit dans un champ de saisie, que Strg+F ne lit pas.
+  const [maSuche,setMaSuche]=useState("");
   // ============================================================
   //  01.10.2026 · W7 (Wortlaut 259) — LA ZUORDNUNG DE LA VERWALTUNG, LUE ICI
   //  PARCE QUE LA LISTE DES FONCTIONS EN A BESOIN.
@@ -18738,6 +18742,15 @@ function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImport,drol
           champs empiles, cibles a 44 px. Au-dessus de 620 px : la table
           d'origine, inchangee, colonne pour colonne.
           ============================================================ */}
+      {(()=>{const n=(sd.mitarbeiter||[]).filter(m=>maPasst(m,maSuche)).length;const alle=(sd.mitarbeiter||[]).length;
+        return <div className="ma-suche" style={{display:"flex",gap:8,alignItems:"center",flexWrap:"wrap",margin:"0 0 10px"}}>
+          <input className="inp" type="search" data-anker="stammdaten.mitarbeiter-suche" value={maSuche} onChange={e=>setMaSuche(e.target.value)}
+            placeholder={tt("Mitarbeiter suchen (Name, E-Mail, Telefon) …")} aria-label={tt("Mitarbeiter suchen")}
+            style={{flex:"1 1 260px",minWidth:0,maxWidth:420}}/>
+          {maSuche.trim()?<span className="muted" style={{fontSize:13}}>{n} / {alle}</span>:null}
+          {maSuche.trim()?<button type="button" className="linkbtn" onClick={()=>setMaSuche("")}>{tt("Suche leeren")}</button>:null}
+          {maSuche.trim()&&!n?<span className="muted" style={{fontSize:13}}>{tt("Kein Mitarbeiter gefunden")}</span>:null}
+        </div>;})()}
       <div className="table-scroll ts-karten"><table className="tbl tbl-karten stamm-mitarbeiter">
         <thead><tr><th>{tt("Name")}</th><th>{tt("Startpunkt")}</th><th>{tt("Telefon")}</th><th>{tt("Geburtstag")}</th><th>E-Mail</th><th>{tt("Sprache / Language")}</th><th>{tt("Urlaub/J.")}</th>{isAdmin&&<th>{tt("Konto")}</th>}<th/></tr></thead>
         {/* ============================================================
@@ -18756,7 +18769,7 @@ function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImport,drol
             même geste que `.ma-ohne-note` posé pour S75 la veille. Il ne
             change rien pour l'œil ; il rend la ligne DÉSIGNABLE.
             ============================================================ */}
-        <tbody>{sd.mitarbeiter.map((m,i)=>([<tr key={m.id||i} data-ma={m.name||""}>
+        <tbody>{sd.mitarbeiter.map((m,i)=>!maPasst(m,maSuche)?null:([<tr key={m.id||i} data-ma={m.name||""}>
           <td data-lbl={tt("Name")}><StammTextFeld className="inp cell" wert={m.name} title={m.name} onSpeichern={v=>upd(m.id,"name",v)}/></td>
           <td data-lbl={tt("Startpunkt")}><StammTextFeld className="inp cell" wert={m.start||""} onSpeichern={v=>upd(m.id,"start",v)}/></td>
           <td data-lbl={tt("Telefon")}><StammTextFeld className="inp cell mono" inputMode="tel" autoComplete="tel" wert={m.tel||""}
