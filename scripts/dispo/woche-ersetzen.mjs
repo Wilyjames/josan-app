@@ -51,7 +51,7 @@ import { refs, sql } from "../v10/balayage/sql-mondes.mjs";
 import { dispoLesen } from "../../src/lib/dispoImport.js";
 import { packWeek, unpackWeek } from "../../src/lib/woche.js";
 import { EVENTLOG_KEY, eventlogAnhaengen, verlaufEintrag } from "../v10/balayage/excel-import-zuruecknehmen.mjs";
-import { namenAnwenden, namenZuordnen, sidsUebernehmen, wocheZaehlen, schichtenVergleich, fichenPlanen } from "../../src/lib/dispo/wocheErsetzenPlan.js";
+import { namenAnwenden, namenZuordnen, sidsUebernehmen, wocheZaehlen, schichtenVergleich, fichenPlanen, alleNamenAufloesen } from "../../src/lib/dispo/wocheErsetzenPlan.js";
 import { mitarbeiterAlphabetisch } from "../../src/lib/stammdaten.js";
 import { uid } from "../../src/lib/format.js";
 
@@ -164,6 +164,11 @@ async function main() {
   //  La fiche décidée (clause 528) naît AVANT le rattachement, pour que la
   //  case qui la nomme reçoive son identifiant par la règle commune.
   const neueFiches = fichenPlanen(mitarbeiter, uid);
+  //  09.10.2026, classeur (8) : « prendre tous les noms ». Les noms qui
+  //  restaient sans fiche sont reliés (une seule fiche proche) ou reçoivent
+  //  leur fiche, AVANT l'écriture de la semaine. Voir alleNamenAufloesen.
+  const aufgeloest = alleNamenAufloesen(neu, [...mitarbeiter, ...neueFiches], uid);
+  neueFiches.push(...aufgeloest.neueFiches);
   const namen = namenZuordnen(neu, [...mitarbeiter, ...neueFiches]);
   const sids = sidsUebernehmen(alt, neu);
   const kompakt = packWeek(unpackWeek(packWeek(neu)));
@@ -185,6 +190,8 @@ async function main() {
   const offen = [...nachArt("unbekannt"), ...nachArt("mehrdeutig")];
   console.log(`\n  NOMS SANS FICHE, écrits tels que le classeur les porte, à trancher par Wilfrid (${offen.length}) :`);
   for (const n of offen) console.log(`    ! ${n.art.padEnd(10)} « ${n.roh} » × ${n.zellen}${n.kandidaten.length ? `   fiches proches : ${n.kandidaten.join(" ; ")}` : "   aucune fiche proche"}`);
+  console.log(`\n  NOMS INCOMPLETS RELIÉS À LEUR SEULE FICHE PROCHE (${aufgeloest.verknuepft.length}) :`);
+  for (const v of aufgeloest.verknuepft) console.log(`    · « ${v.roh} » → « ${v.nach} » (${v.maId}) × ${v.zellen}`);
   console.log(`\n  FICHES MITARBEITER À CRÉER (${neueFiches.length}) :`);
   for (const f of neueFiches) console.log(`    + « ${f.name} » (id ${f.id} ; start, tel et email vides ; aucun accès de connexion)`);
   console.log(`\n  sid gardés : ${sids.behalten.length} ; ambigus (sid neuf) : ${sids.mehrdeutig.length}`);

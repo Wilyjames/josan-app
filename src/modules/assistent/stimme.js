@@ -176,3 +176,17 @@ export function vorlesenStoppen(w = fenster()) {
   if (!vorlesenVerfuegbar(w)) return false;
   try { w.speechSynthesis.cancel(); return true; } catch { return false; }
 }
+
+// 09.10.2026 : la dictée qui échoue dit pourquoi (clé de STIMME_TEXT de l'écran).
+/** Le motif d'une fin de dictée, en clé de STIMME_TEXT. `null` = fin normale
+ *  (fini, rien entendu, arrêtée par la personne) : rien à dire. */
+export function diktatGrund(grund) {
+  const g = String(grund || "");
+  if (g === "ende" || g === "fehler:no-speech" || g === "fehler:aborted") return null;
+  if (g === "nicht_verfuegbar") return "diktat_nicht_verfuegbar";
+  if (g === "fehler:not-allowed" || g === "fehler:service-not-allowed") return "diktat_verweigert";
+  if (g === "fehler:audio-capture") return "diktat_kein_mikro";
+  if (g === "fehler:network") return "diktat_netz";
+  if (g.startsWith("fehler:")) return "diktat_fehler";
+  return null;
+}
