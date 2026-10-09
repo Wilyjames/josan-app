@@ -23,7 +23,7 @@ export default function VerbrauchMeineWoche({ me, name, sd = null }) {
       const tags = (await planungRepository.listWeeks()) || [];
       const heute = heuteIso();
       for (const tag of tags) {
-        const w = await planungRepository.readWeek(tag);
+        const w = await planungRepository.readWeek(tag, { basis: false });
         if (w && wochenTage(w).includes(heute)) return w;
       }
       return null;

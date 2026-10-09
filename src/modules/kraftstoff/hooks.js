@@ -296,7 +296,7 @@ export function useMeineSchichten(name, sd) {
       // étaient purement ignorées et le MA ne voyait aucune Schicht. Le coût
       // est négligeable (quelques semaines) : on les parcourt TOUTES.
       for (const tag of tags) {
-        const week = await planungRepository.readWeek(tag);
+        const week = await planungRepository.readWeek(tag, { basis: false });
         if (!week) continue;
         const bstMap = wochenStatus(week, conf, conf2);
         for (const e of weekEinsaetze(week)) {

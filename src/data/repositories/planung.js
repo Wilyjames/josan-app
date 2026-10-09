@@ -691,6 +691,10 @@ function basisMerken(tag, week) {
   if (!frischGelesen("plan:week:" + tag)) { _basis.delete(tag); return; }
   _basis.set(tag, packWeek(week || { tag, monday: null, blocks: [] }));
 }
+/** 09.10.2026 : l'écran qui ADOPTE une semaine lue avec `{ basis: false }`
+ *  (temps réel, vague de chargement) la retient comme base, et seulement
+ *  celle-là. Même garde de fraîcheur que la lecture. */
+export function planBasisUebernehmen(tag, week) { basisMerken(tag, week); }
 /** Remettre la base EXACTEMENT où elle était. Sert quand une écriture
  *  fusionnée n'aboutit pas : la relecture qu'elle a faite en chemin a déplacé
  *  la base, et repartir de cette base-là ferait passer les changements du
@@ -767,15 +771,24 @@ const _planungRepositoryRoh = {
   /** En 'tables', une semaine SANS Schicht n'a aucune ligne → rowsToWeek rend
    *  null et la semaine disparaîtrait de l'app. Repli KV : la structure vide
    *  (blocs, titres) reste visible et planifiable. */
-  async readWeek(tag) {
+  //  09.10.2026 · KW 42 réécrite par une fenêtre ouverte depuis l'après-midi.
+  //  La base de la fusion (W2) doit être CE QUE L'ÉCRAN TIENT. Un lecteur de
+  //  fond (documents Echtzeit 452, Kraftstoff, cascade, porte des Schichten)
+  //  la déplaçait vers la version serveur neuve sans que l'écran change : à la
+  //  saisie suivante, la fusion prenait tout l'écart entre l'écran périmé et
+  //  le serveur pour MA saisie et réécrivait l'ancienne semaine (v259 → 262,
+  //  17 h 52, la KW 42 du classeur 8 effacée). Un lecteur qui ne remplace pas
+  //  l'écran passe `{ basis: false }` ; l'écran qui adopte une semaine lue
+  //  ainsi la retient par `planBasisUebernehmen`.
+  async readWeek(tag, { basis = true } = {}) {
     if (planungBackend() !== "tables") {
       const w = await kv.readWeek(tag);
-      basisMerken(tag, w);                        // W2 : la base de la fusion
+      if (basis) basisMerken(tag, w);             // W2 : la base de la fusion
       return w;
     }
     const w = await readWeekTables(tag);
     const raus = w || await kv.readWeek(tag);
-    basisMerken(tag, raus);
+    if (basis) basisMerken(tag, raus);
     return raus;
   },
 

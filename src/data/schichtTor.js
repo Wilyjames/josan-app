@@ -122,7 +122,7 @@ export async function schichtLage(ref) {
   const ort = schichtOrt(ref);
   if (!ort) return { gefunden: false, ort: null, week: null, status: null, findetStatt: true };
   let week = null;
-  try { week = await planungRepository.readWeek(ort.weekTag); }
+  try { week = await planungRepository.readWeek(ort.weekTag, { basis: false }); }
   catch (e) { console.warn("[schichtTor] Plan nicht lesbar", e); }
   const block = week && week.blocks && week.blocks[ort.block];
   const tagDaten = block && block.days && block.days[ort.tag];

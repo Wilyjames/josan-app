@@ -369,7 +369,7 @@ import { hinweisSetzen as zusatzHinweisSetzen,
 // lien de carte très long. Une seule règle décide ce qui s'affiche et où mène
 // le bouton Route, pour les six écrans qui le montrent.
 import { treffpunktTeile, treffpunktRoute, treffpunktLinkLabel } from "../lib/treffpunkt.js";
-import { planungRepository } from "../data/repositories/planung.js";
+import { planungRepository, planBasisUebernehmen } from "../data/repositories/planung.js";
 import { queryClient } from "../data/queryClient.js";
 import { useQuery } from "@tanstack/react-query";
 import { NotificationBell, PushOptIn, NotifyAbweisung } from "../modules/notifications/index.js";
@@ -1602,10 +1602,14 @@ export default function App({account,onSignOut}={}){
     // l'historique arrive devant elle dans l'ordre de l'index.
     if(fenster.spaeter.length){(async()=>{
       for(const welle of inBloecken(fenster.spaeter,20)){
-        const geladen=(await Promise.all(welle.map(t=>planungRepository.readWeek(t).catch(()=>null)))).filter(Boolean);
+        // 09.10.2026 : la vague ne déplace la base W2 que des semaines que
+        // l'écran ADOPTE ; une semaine déjà en mémoire garde la sienne.
+        const geladen=(await Promise.all(welle.map(t=>planungRepository.readWeek(t,{basis:false}).catch(()=>null)))).filter(Boolean);
         if(!geladen.length)continue;
         let vorher=null,nachher=null;
         setData(d=>{if(!d)return d;
+          const schon=new Set(d.weeks.map(x=>x.tag));
+          for(const w of geladen)if(!schon.has(w.tag))planBasisUebernehmen(w.tag,w);
           vorher=d.weeks;nachher=ordneNachIndex(idx||[],[...d.weeks,...geladen]);
           return{...d,weeks:nachher};});
         if(vorher&&nachher)setWi(i=>wocheNeuVerankern(vorher,nachher,i));
@@ -1648,10 +1652,14 @@ export default function App({account,onSignOut}={}){
           // bug du 06.08 (« la saisie s'efface seule ») gardé à l'entrée
           // seulement : une semaine lue avant la frappe revenait après elle.
           const losAm=Date.now();
-          const w=await planungRepository.readWeek(tag);
+          // 09.10.2026 : lue SANS déplacer la base W2 ; elle ne devient la base
+          // que si l'écran l'applique (sinon la saisie suivante défaisait le
+          // serveur, KW 42 du 09.10).
+          const w=await planungRepository.readWeek(tag,{basis:false});
           // Périmée : on ne l'applique pas — mais le reste du cycle continue,
           // les autres clés n'ont rien à voir avec cette semaine-là.
           if(!inTipparbeit(tag)&&antwortAnwenden("plan:week:"+tag,losAm)){
+            planBasisUebernehmen(tag,w);
             // 06.09.2026 · S61 — une semaine INCONNUE arrivant du temps réel se
             // glisse dans l'ordre des lundis : si elle passe DEVANT la semaine
             // affichée, l'index `wi` désigne alors une AUTRE semaine. On se

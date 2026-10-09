@@ -114,7 +114,7 @@ const SAMMLER = {
       let week;
       // Une semaine illisible n'arrête pas le document : elle manque, et le
       // journal du domaine, lui, reste complet.
-      try { week = await planungRepository.readWeek(tag); } catch { continue; }
+      try { week = await planungRepository.readWeek(tag, { basis: false }); } catch { continue; }
       if (!week) continue;
       for (const e of weekEinsaetze(week)) {
         const d = dayDate(week.monday, e.tag);
@@ -590,7 +590,7 @@ async function wochenLesen(spanne, { rueckstandTage = 0 } = {}) {
     const m = montag ? isoDay(new Date(montag)) : "";
     if (m && (m < untere || m > spanne.bis)) continue;
     let week;
-    try { week = await planungRepository.readWeek(tag); } catch { continue; }
+    try { week = await planungRepository.readWeek(tag, { basis: false }); } catch { continue; }
     if (week) weeks.push(week);
   }
   return weeks;
@@ -751,7 +751,7 @@ LESER.statistik = async (spanne, { jetzt = new Date() } = {}) => {
   const { planungRepository } = await import("../../data/repositories/planung.js");
   const tags = leer(await planungRepository.listWeeks());
   const weeks = [];
-  for (const tag of tags) { try { const w = await planungRepository.readWeek(tag); if (w) weeks.push(w); } catch { /* semaine illisible */ } }
+  for (const tag of tags) { try { const w = await planungRepository.readWeek(tag, { basis: false }); if (w) weeks.push(w); } catch { /* semaine illisible */ } }
   const sd = await stammdatenNorm();
   const [fin, ist, fuelwk, rechnreg, stat, u, fp, material, fuelreq, unterkunft, ukZu, ukVer, tbZu] = await Promise.all([
     sGet("state:finanzen", null), sGet("state:ist", {}), sGet("state:fuelwk", {}), sGet("state:rechnreg", { rows: [] }), statistikRepository.uebersicht(), verwaltungRepository.uebersicht(),

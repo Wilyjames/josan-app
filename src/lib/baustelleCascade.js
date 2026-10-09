@@ -1640,7 +1640,7 @@ export async function baustelleKaskadenWiederaufnehmen(weeks = null,
   const wochen = async () => {
     if (geladeneWochen) return geladeneWochen;
     const tags = (await planungRepository.listWeeks()) || [];
-    const alle = await Promise.all(tags.map((t) => planungRepository.readWeek(t)));
+    const alle = await Promise.all(tags.map((t) => planungRepository.readWeek(t, { basis: false })));
     geladeneWochen = alle.filter(Boolean);
     return geladeneWochen;
   };
