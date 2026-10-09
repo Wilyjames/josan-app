@@ -53,6 +53,10 @@ import LnwTab from "./LnwTab.jsx";
 // menu neuve (les menus sont sacrés, n°60) : le Leistungsnachweis-Postfach
 // vit dans cet écran, à côté de Klassisch, LNW-Vorbereitung et Präsenz.
 import LnPostfach from "./LnPostfach.jsx";
+// 09.10.2026 · Wortlaut 526 ① — le LN rendu signé arrive en tête de cet écran.
+import LnNachweisListe from "./LnNachweisListe.jsx";
+import { useLnDossiers } from "../useLnDossiers.js";
+import { zurueckgemeldetOffen } from "../kastenNachweise.js";
 // Le droit vient de la matrice de la maison, jamais d'une liste gravée ici.
 import { darfSchreiben } from "../../../lib/roles.js";
 // 30.09.2026 · P5 (clause 237) — le registre des dossiers descend jusqu'à
@@ -225,6 +229,8 @@ export default function LnManagementView(props) {
   // deux magasins, une seule règle (`aktenRegisterAus`). `undefined` veut dire
   // « pas encore lu » et descend en `null` : la préparation n'affirme alors
   // pas qu'il n'y a pas de dossier.
+  const lnDossiers = useLnDossiers(data && data.weeks);
+  const zurueck = lnDossiers.lesung ? zurueckgemeldetOffen(lnDossiers.lesung.dossiers) : null;
   const aktenQ = useQuery({ queryKey: ["akten", "raw"], queryFn: () => sGet(AKTEN_KEY, null) });
   const diensteQ = useQuery({ queryKey: ["akten", "zaehler"], queryFn: () => sGet(DOKUMENTATIONEN_KEY, null) });
   const projekteQ = useQuery({ queryKey: ["projekte"], queryFn: () => projekteRepository.liste() });
@@ -1081,6 +1087,19 @@ export default function LnManagementView(props) {
           refus), les différences des LN reçus, et ce qui a été fait sans
           être couvert. Ne s'affiche que s'il y a quelque chose à dire. */}
       <LnPruefPanel liste={mgmt.liste || []} alleWochen={mgmt.liste || []} />
+
+      {/* 09.10.2026 · Wortlaut 526 ① — « le LN-Manager ne reçoit pas le LN
+          signé … il y a pas d'écran correspondant ». La cloche du retour mène
+          à CETTE vue : ce qu'elle annonce est ici, en tête, avec la feuille
+          signée à voir et à télécharger. Le bloc se tait quand rien n'attend,
+          et dit le motif quand la lecture est refusée. */}
+      {(lnDossiers.fehler || (zurueck && zurueck.length > 0)) &&
+        <Sec n="↩" t="Zurückgemeldete Leistungsnachweise" anker="ln.zurueckgemeldet"
+          sub="Vom Empfänger unterschrieben und zurückgegeben. Öffnen, prüfen und annehmen oder eine Korrektur anfordern.">
+          {lnDossiers.fehler
+            ? <div className="k2-empty" data-anker="ln.zurueckgemeldet.refus"><span>{lnDossiers.fehler}</span></div>
+            : <LnNachweisListe dossiers={zurueck} anker="ln.zurueckgemeldet" />}
+        </Sec>}
 
       {/* KPI-Bandeau */}
       <div className="kpis">

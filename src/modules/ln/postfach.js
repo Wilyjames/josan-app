@@ -473,6 +473,23 @@ function dossierAusDokument(kette, { kastenIdx }) {
     // liste, et le dossier le dit (`ausgabeAusserKategorie`).
     ausgabe: vomSystemErzeugt(dok) ? null : dok.ausgabe,
     ausgabeAusserKategorie: vomSystemErzeugt(dok),
+    // 09.10.2026 · Wortlaut 526 ① — « le LN-Manager ne reçoit pas le LN
+    // signé ». Le retour (`anManagerZurueck`, ou la dernière signature) était
+    // posé sur la fiche et sonnait, mais aucun écran du manager ne le LISAIT :
+    // le dossier ne le portait pas. Il le porte, avec SA pièce : la feuille
+    // signée est la preuve que le manager doit voir, même quand elle est sortie
+    // hors de l'original seul (elle le dit alors, `vomSystem`) ; la cacher au
+    // nom de la clause 451 laisserait une signature sans lecteur.
+    rueckmeldung: dok.rueckmeldung && txt(dok.rueckmeldung.dateiId)
+      && Number(dok.rueckmeldung.version) === Number(dok.version)
+      ? {
+        am: txt(dok.rueckmeldung.am) || null, von: txt(dok.rueckmeldung.von) || null,
+        dateiId: txt(dok.rueckmeldung.dateiId),
+        unterschriften: Number(dok.rueckmeldung.unterschriften) || 0,
+        papierOffen: Array.isArray(dok.rueckmeldung.papierOffen) ? dok.rueckmeldung.papierOffen.slice() : null,
+        vomSystem: !(txt(dok.rueckmeldung.original) && Number(dok.rueckmeldung.beiblattSeiten || 0) === 0),
+      }
+      : null,
     klassischSchluessel: null,
     dateien: !vomSystemErzeugt(dok) && dok.ausgabe && txt(dok.ausgabe.dateiId)
       ? [{ fileId: txt(dok.ausgabe.dateiId), fname: txt(dok.ausgabe.name) }] : [],
@@ -591,6 +608,7 @@ export function lageTeile(dossier) {
     if (dossier.nachweise.digital) {
       t.push({ code: "digital_unterschrieben", text: "In der App unterschrieben" });
     }
+    if (dossier.rueckmeldung) t.push({ code: "zurueckgemeldet", text: "Vom Empfänger zurückgemeldet" });
     if (dossier.nachweise.papier) t.push({ code: "papier_erhalten", text: "Papier erhalten" });
     const v = dossier.nachweise.vollstaendigkeit;
     if (v.gemessen && v.offenImApp && v.offenImApp.length) {

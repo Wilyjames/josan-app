@@ -19,7 +19,7 @@
 //  Sélection : DEMO → 'demo' ; sinon flag localStorage 'v2:read_from'
 //  ('tables' → tables, tout le reste → kv, comme le repository planung).
 // ============================================================
-import { sGet, sSet, sSeriell, DEMO, dualSchreiben } from "../../lib/storage.js";
+import { sGet, sSet, sSeriell, DEMO, dualSchreiben } from "../../lib/storage.js";
 import { torWache, mitWache } from "../../lib/torwache.js";
 import { backendFuer, edgeFehler } from "../../data/backendFlag.js";
 import { notifyKoerper, notifyKoerperFehler, notifyAbweisungMelden } from "./notifyForm.js";
@@ -1318,7 +1318,7 @@ const _notificationsRepositoryRoh = {
     queryClient.invalidateQueries({ queryKey: ["notifications"] });
     return r;
   },
-};
+};
 // 17.09.2026 — domaine `meldungen` : la cloche appartient a tout le monde,
 // et c'est ecrit une fois pour toutes plutot que suppose par chaque module.
 // Les trois lectures restent libres — on ne refuse a personne de LIRE ses
@@ -1483,18 +1483,34 @@ export function postfachEingangNotif({ baustelleKey, fileId, name = "", von = ""
 //  Il ne remplace pas le miroir complet du mode equipe (dualSchreiben), qui
 //  passe avant lui et couvre deja tout.
 // ============================================================
-const PUSH_ADRESSE = /^(ma:.+|konto:.+)$/;
+// Wortlaut 526 ② (09.10.2026) : « même sur l'ordi il y a un pb de
+// notification ». Le point ② ci-dessus excluait la Disposition parce qu'elle
+// n'avait pas de carte d'abonnement ; elle en a une (écran Konto). `notify`
+// route déjà « dispo:<drole> » vers les comptes actifs de ce profil
+// (supabase/functions/notify/index.ts), et push_geraet_eintragen accepte tout
+// profil actif : rien ne change au serveur. « dispo » NU (toute la
+// Disposition) reste hors du push : un avis à tous n'est pas un avis à soi.
+const PUSH_ADRESSE = /^(ma:.+|konto:.+|dispo:.+)$/;
 export const istPushAdresse = (an) => PUSH_ADRESSE.test(String(an || ""));
 let pushKetteStand = { bis: 0, eingerichtet: false };
+// Wortlaut 526 ② : depuis que la Disposition part aussi au push, un lot porte
+// souvent plusieurs avis a pousser, qui arrivent ensemble sur une memoire
+// vide ; chacun posait sa propre question au serveur. Une seule question en
+// vol, partagee par tout le lot.
+let pushKetteFrage = null;
 async function pushKetteEingerichtet() {
   const jetzt = Date.now();
   if (pushKetteStand.bis > jetzt) return pushKetteStand.eingerichtet;
-  const z = await tables.istPushKetteBereit();
-  pushKetteStand = { bis: jetzt + 5 * 60 * 1000, eingerichtet: !!(z && z.eingerichtet === true) };
-  return pushKetteStand.eingerichtet;
+  if (!pushKetteFrage) {
+    pushKetteFrage = tables.istPushKetteBereit().then((z) => {
+      pushKetteStand = { bis: Date.now() + 5 * 60 * 1000, eingerichtet: !!(z && z.eingerichtet === true) };
+      return pushKetteStand.eingerichtet;
+    }).finally(() => { pushKetteFrage = null; });
+  }
+  return pushKetteFrage;
 }
 /** Le banc remet la memoire a zero. */
-export function _pushKetteVergessen() { pushKetteStand = { bis: 0, eingerichtet: false }; }
+export function _pushKetteVergessen() { pushKetteStand = { bis: 0, eingerichtet: false }; pushKetteFrage = null; }
 const pushSchluesselImBuild = () => !!(import.meta.env && import.meta.env.VITE_VAPID_PUBLIC_KEY);
 
 function pushSpiegeln(x) {

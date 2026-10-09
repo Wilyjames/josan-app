@@ -620,6 +620,8 @@ const KraftstoffBereich=faul(()=>import("../modules/kraftstoff/components/Krafts
 const KraftstoffLeitstand=faul(()=>import("../modules/kraftstoff/components/KraftstoffLeitstand.jsx"));
 const DatencenterView=faul(()=>import("../modules/datencenter/components/DatencenterView.jsx"));
 const SakraLnBereich=faul(()=>import("../modules/ln/components/SakraLnBereich.jsx"));
+// Wortlaut 526 ③ : les LN zugeordnet au pied de chaque Kasten du Wochenplan.
+const KastenLeistungsnachweise=faul(()=>import("../modules/ln/components/LnNachweisListe.jsx").then((m)=>({default:m.KastenLeistungsnachweise})));
 // 30.09.2026 · M1 (Wortlaut 260, 263 ④⑤⑥) — l'hôte du document chez le
 // Mitarbeiter. À la demande : il tire DokumentAnsicht, jspdf et le pad ; il n'a
 // rien à faire dans le démarrage du téléphone.
@@ -10762,6 +10764,13 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
               </ul>}
             </>}
         </div>);})()}
+      {/* Wortlaut 526 ③ (09.10.2026) : « en bas on puisse voir sur chaque
+          baukasten les Leistungsnachweis correspondant … voir et même
+          télécharger … lorsque le LN est déjà zugeordnet ». Lecture seule,
+          même plan en lecture seule : voir n'est pas écrire. */}
+      {!!act.length&&<KastenLeistungsnachweise weeks={data.weeks} kastenKey={`${week.tag}|${bi}`}
+        anrs={[...new Set(b.days.map(D=>clean(D.anr)).filter(Boolean))]}
+        von={isoDay(dayDate(week.monday,0))} bis={isoDay(dayDate(week.monday,6))}/>}
     </div>);
   };
 
@@ -17456,6 +17465,15 @@ function KontoView({account,drole,data,toast,demoOn,dispoProfiles,setDispoProfil
         au lieu de l'imposer a l'aveugle — a moins qu'il n'ait lui-meme un
         choix personnel, qui reste le sien, comme pour tout le monde.
         ============================================================ */}
+    {/* Wortlaut 526 ② (09.10.2026) : « même sur l'ordi il y a un pb de
+        notification ». La carte d'abonnement n'existait qu'au profil du
+        Mitarbeiter : un compte de la Disposition ne pouvait inscrire aucun
+        appareil, et ses cloches `dispo:<profil>` ne partaient jamais en push.
+        La même carte, la même porte serveur (push_geraet_eintragen, ouverte à
+        tout profil actif) ; rien en démo, qui n'a pas de serveur. */}
+    {!demoOn&&<Sec n="🔔" t={tt("BENACHRICHTIGUNGEN")} anker="konto.benachrichtigungen"
+      sub={tt("Benachrichtigungen auf diesem Gerät, auch wenn die App geschlossen ist.")}>
+      <PushOptIn toast={toast}/></Sec>}
     {/* 12.09.2026 : « seul l'admin master ». Pas `isAdmin`, qui vaut aussi
         pour la Geschaeftsfuehrerin et sert ailleurs aux roles et aux acces :
         Wilfrid a nomme le profil, et lui seul pose ce que tout le monde

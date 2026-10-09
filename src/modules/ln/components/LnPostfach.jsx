@@ -122,7 +122,7 @@ function LageChip({ teil }) {
   const rot = ["nicht_zugeordnet", "anr_abweichung", "neu_pruefen", "abgelehnt"];
   const amber = ["zeitraum_unklar", "zeitraum_aus_plan", "modell_unbekannt", "pflicht_offen",
     "zone_offen", "kontrolle_offen", "korrektur_angefordert"];
-  const gruen = ["angenommen", "digital_unterschrieben", "papier_erhalten"];
+  const gruen = ["angenommen", "digital_unterschrieben", "papier_erhalten", "zurueckgemeldet"];
   const cls = rot.includes(teil.code) ? "red"
     : amber.includes(teil.code) ? "amber"
       : gruen.includes(teil.code) ? "green" : "slate";

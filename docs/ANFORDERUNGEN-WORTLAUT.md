@@ -9471,3 +9471,51 @@ Sécurisée sans être pénible : sécurité forte, mais sans multiplier inutile
    et M-524 bâtissent leur boîte sur cette coque ; puis lot par lot.]
 
 [Clause 522, exécution. CHAÎNE 20 FAITE : 63e61c7b0 en ligne sur les deux mondes le 09.10.2026 à 1 h 10, paquet index-D3IeiyDd.js, Version IDs staging aecc0d15-492f-413b-b53a-87d8a6cef3f4 et production 71e8eba1-ed97-4b28-86d3-b92600fcbbf2, une seule commande deploy:beide, DEPLOY_EXIT=0, témoin .deploy-zeuge.json (23:09:48Z). Elle porte le lot 524 (échéances de loyer après un mois clos, Statistik sans chantier imposé, montant refusé avec motif, Empfänger en JosanWahl), H8 de la fenêtre QM (crochet de commit qui régénère la couverture, banc ③c) et l'audit des recettes du LAUF 3 lots 3 et 7. Suite sur 62ca1e23c de 0 h 34 à 1 h 06, 1 942 s : 30 183 verts, 0 rouge, SUITE_EXIT=0 ; une seule pose : gate-sweep.json régénéré par son banc (numéros de ligne de unterkunft/repository.js décalés par le lot 524, aucune porte changée), 63e61c7b0 sur la tête 32e63a44d, bancs lecteurs rejoués (7 fichiers, 105 verts) ; lint 140 fichiers, zéro. Sondes à 1 h 15 : les deux mondes servent index-D3IeiyDd.js, égal au témoin, sw.js au même md5 (60b7b7063fe36509067f5ca5d297a58a) ; balayage transitif, 241 morceaux, 0 illisible, 114 marques anciennes présentes, les quatre marques du lot 524 présentes (« Monat geschlossen, keine Fälligkeit angelegt » dans i18n et UnterkunftBereich, « Der Betrag muss größer als 0 sein » dans i18n et le morceau où rolldown range unterkunft/logic.js, « Zuerst eine Baustelle wählen » et __gruppe_geplant dans App) ; porte du staging à 375 et 1 280 px sans select ni débordement, Chrome fermé. Témoins défaits, arbre propre. En ligne depuis la chaîne 6 : 7 bis, 8, 8 bis, 9 à 20. Reste pour la chaîne 21, au plus tôt deux heures après (accord avec la fenêtre du test, pour laisser courir le LAUF 3) : 58494ef0e (JosanWahl, data-wert sur chaque ligne, 459) et les lots K-523, M-524 et la coque Postfach (525) quand ils seront posés.]
+
+« an der LN-Maneger zuruck ne fonctionne pas le LN-Manager ne recoit pas le LN- signer qui a ete au preable vorbereitet directement sur l app--..il ya pas d ecran correspondant chez le LN-Manager..et aucune notification ne fonctionn dans l app...les notifications centrales ne fonctionn pas. Le wochenplan doit egalement etre de telle en sorte qu en bas on puisse voir sur chaque baukasten les Leistunganachweis corresppondant u baustelle...on doit pouvoir voir et meme tellecharger du baukasten du baustelle... lorque le LN est deja zugeordnet .. » (09.10.2026, Wilfrid, CEO, vers 12 h 20, avec une capture du téléphone d'un Mitarbeiter : Leistungsnachweis Version 7 du 09.10.2026, « Der Bauüberwacher hat schon unterschrieben: ACHILLE · 09.10.2026, 12:06 », bouton « An den LN-Manager zurück »)
+
+[→ (526) LE LN SIGNÉ ET RENDU ARRIVE CHEZ LE LN-MANAGER, À UN ÉCRAN QUI LE
+   MONTRE ; LES NOTIFICATIONS CENTRALES FONCTIONNENT ; AU PIED DE CHAQUE
+   BAUKASTEN DU WOCHENPLAN, LES LEISTUNGSNACHWEISE ZUGEORDNET À CE CHANTIER
+   SE VOIENT ET SE TÉLÉCHARGENT. Reçu le 09.10.2026, s'appuie sur 263 ⑥
+   (le retour au manager), 266 (LN-Postfach), 448 et 451 (qui a signé, et
+   l'original seul), 477 (audit de la cloche). ① Le retour au manager :
+   la porte (`anManagerZurueck`, et le retour automatique de la dernière
+   signature) rangeait le retour sur la fiche et sonnait `dispo:<profil>`
+   vers la vue « ln », mais aucun écran du manager ne lisait ce retour : la
+   vue s'ouvrait sur son premier onglet, et le LN n'était lisible qu'au
+   septième (« Postfach »), sans marque de retour ; et quand la dernière
+   signature l'avait déjà rendu, le bouton du téléphone disait
+   « zurückgemeldet · 0 Benachrichtigungen », qui se lit comme un échec. Le
+   dossier porte désormais son retour (qui, quand, la pièce signée), le
+   Postfach le marque « Vom Empfänger zurückgemeldet », et le haut du
+   LN-Management montre « Zurückgemeldete Leistungsnachweise » (rendus et
+   pas encore acceptés) avec la feuille signée à voir, à télécharger, et le
+   document à ouvrir ; le bouton du téléphone dit, sur un retour déjà fait,
+   où le manager le trouve. Tranché selon ma recommandation : la feuille
+   signée se montre même sortie hors de l'original seul, marquée « Vom
+   System erzeugt » ; la cacher au nom de 451 laisserait une signature sans
+   lecteur. ② Les notifications : la cloche de l'app est lue en KV et
+   mesurée vivante le 08.10 (477, §4). Le push en production, lu par
+   Wilfrid le 09.10 (`push-uhr-stellen.mjs production`, puis `--anwenden`,
+   sonde revenue en 3 s) : chaîne complète et en marche, mais ZÉRO appareil
+   inscrit, 7 avis en 24 h partis vers personne (« ohne_abo »). Et, précisé
+   par Wilfrid à la suite (« meme sur l ordi il ya un pb de notification »),
+   un trou de code : la carte d'abonnement n'existait qu'au profil du
+   Mitarbeiter, et le miroir push ne partait que pour `ma:` et `konto:`,
+   jamais pour un profil de la Disposition ; un ordinateur de la Disposition
+   ne pouvait donc rien recevoir. La fonction `notify` route déjà
+   « dispo:<profil> » et la porte `push_geraet_eintragen` accepte tout profil
+   actif : la correction est dans l'app seule. L'écran Konto de la
+   Disposition porte la carte « Benachrichtigungen » ; « dispo:<profil> »
+   part au miroir push (« dispo » nu, toute la Disposition, reste à la
+   cloche) ; la question « chaîne installée ? » est posée une fois par lot.
+   Reste à chacun, sur chaque appareil : « Benachrichtigungen aktivieren ».
+   ③ Au pied de chaque Kasten : « Leistungs-
+   nachweise dieser Baustelle », les LN zugeordnet par la clé du Kasten, ou
+   par l'A-Nr et la période quand la semaine a été refaite (527), chacun avec
+   son état, ses signatures et la pièce à voir et à télécharger ; lecture
+   seule, même plan en lecture seule. Exécution : fenêtre « LN-Manager
+   réception et notifications », lot w526-ln-zurueck-notify.]
+
+« meme  sur l ordi il ya un pb de notification » (09.10.2026, Wilfrid, CEO, vers 14 h, dans la même fenêtre, après la lecture de la chaîne push en production ; précision de 526 ②, intégrée ci-dessus)

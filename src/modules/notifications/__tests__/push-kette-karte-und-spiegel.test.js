@@ -245,14 +245,26 @@ describe("KETTE · le miroir push du vrai repository", () => {
     expect(pousses().length).toBe(2);
   });
 
-  it("④ une adresse Disposition ne part jamais au miroir push ; un compte nomme, oui", async () => {
+  // Wortlaut 526 ② (09.10.2026) : « même sur l'ordi il y a un pb de
+  // notification ». La Disposition a désormais sa carte d'abonnement (écran
+  // Konto) : un avis à UN profil (« dispo:<drole> ») part au miroir push, que
+  // `notify` route vers les comptes actifs de ce profil. Un avis à TOUTE la
+  // Disposition (« dispo » nu) reste à la cloche.
+  it("④ un profil de la Disposition part au miroir push ; « dispo » nu non ; un compte nomme, oui", async () => {
+    // Deux avis poussables dans le MEME lot font deux `import()` concurrents
+    // du client Supabase, et le runner de Vitest charge alors le VRAI module
+    // pour le second (qui exige `window`) : artefact du banc, pas de l'app.
+    // Le banc pousse donc en deux temps.
     await repository.notificationsRepository.sendeAlle([
       { id: "d1", an: "dispo:kraftstoff", typ: "x", titel: "Tankbeleg fehlt" },
       { id: "d2", an: "dispo", typ: "x", titel: "Tankbeleg fehlt" },
-      { id: "k1", an: "konto:11111111-1111-4111-8111-111111111111", typ: "recht", titel: "Recht geändert" },
     ]);
     await attendre();
-    expect(pousses().map((x) => x.body.id)).toEqual(["k1"]);
+    expect(pousses().map((x) => x.body.id)).toEqual(["d1"]);
+    await repository.notificationsRepository.sende(
+      { id: "k1", an: "konto:11111111-1111-4111-8111-111111111111", typ: "recht", titel: "Recht geändert" });
+    await attendre();
+    expect(pousses().map((x) => x.body.id)).toEqual(["d1", "k1"]);
   });
 
   it("④ sans cle VAPID dans le build, ou sans chaine installee dans ce monde : rien ne part", async () => {

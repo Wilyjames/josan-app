@@ -641,6 +641,15 @@ export default function DokumentAnsicht({
     // L6 — un retour pris sans réseau n'a sonné chez personne : il le dit.
     const m = gesteMeldung(r, "zurueck", "");
     if (m.art) { toast && toast(tt(m.text), m.art); return; }
+    // Wortlaut 526 ① — la dernière signature rend DÉJÀ le LN au manager
+    // (`unterschreiben`, retour automatique). Le bouton retrouve alors ce
+    // retour (§3.6) et la porte rend `gemeldet: 0` : « · 0 Benachrichtigungen »
+    // se lisait comme un échec. L'écran dit ce qui est vrai : c'est déjà chez
+    // le manager, et où il le voit.
+    if (r && r.wiederholung) {
+      toast && toast(tt("Der Leistungsnachweis ist bereits beim LN-Management: dort oben unter „Zurückgemeldete Leistungsnachweise“."));
+      return;
+    }
     const n = r && typeof r.gemeldet === "number" ? r.gemeldet : null;
     toast && toast(n === null
       ? tt("An den Leistungsnachweis-Manager zurückgemeldet.")
