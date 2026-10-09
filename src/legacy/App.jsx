@@ -108,6 +108,9 @@ import { vorschauHorizont, VORSCHAU_HORIZONT_LABEL, VORSCHAU_HORIZONT_MIN,
 import Bestaetigen from "../components/Bestaetigen.jsx";
 import FrageHost from "../components/FrageHost.jsx";
 import { frage } from "../lib/frage.js";
+// Wortlaut 531 : la rafale du temps réel et le relevé quand le canal est mort.
+import { echtzeitSammler, relesenAuftrag, aenderungsAbgleich, abgleichNoetig, ABGLEICH_MS } from "../lib/echtzeitAbgleich.js";
+import { kanalZustand } from "../lib/kanalstatus.js";
 import OfflineLeiste from "../components/OfflineLeiste.jsx";
 // 07.10.2026 · CLAUSE 395 — le garde de la session : vingt-cinq minutes sans
 // un geste, un avertissement la derniere minute, puis la sortie.
@@ -1620,8 +1623,11 @@ export default function App({account,onSignOut}={}){
 
   useEffect(()=>{if(!istTeamModus()||DEMO)return;   // pas de sync temps réel en mode démo (sinon écrase les données de démonstration)
     let rtTimer=null;
+    // Wortlaut 531 ① : `refresh` reçoit TOUTES les clés d'une rafale
+    // (`{tout, keys}`, lib/echtzeitAbgleich.js) ; l'ancienne forme `{key}`
+    // reste lue, la relecture ciblée (n°460 ③) l'emploie.
     const refresh=async(change={})=>{
-      const key=change&&change.key||"";const tout=!key;
+      const auftrag=relesenAuftrag(change);const tout=auftrag.tout;const keys=new Set(auftrag.keys);
       // Les semaines font partie du même graphe de données que Material/QR :
       // une modification distante du planning doit donc remplacer la copie
       // React locale, pas seulement invalider un badge.
@@ -1645,8 +1651,8 @@ export default function App({account,onSignOut}={}){
       // (`hatOffene`) depuis qu'elle sait se vider (src/lib/schreibfile.js).
       const inTipparbeit=(tag)=>!!(saveT.current&&saveT.current.hatOffene&&saveT.current.hatOffene(tag))
         ||kuerzlichGeschrieben("plan:week:"+tag);
-      if(key.startsWith("plan:week:")&&!tout){
-        const tag=key.slice("plan:week:".length);
+      const wochenTags=tout||keys.has("plan:index")?[]:[...keys].filter(k=>k.startsWith("plan:week:")).map(k=>k.slice("plan:week:".length));
+      for(const tag of wochenTags){
         if(!inTipparbeit(tag)){
           // n°283, balayage de famille — MÊME FORME, MÊME FICHIER : la garde
           // de frappe était elle aussi jugée AVANT l'aller-retour. C'est le
@@ -1677,7 +1683,8 @@ export default function App({account,onSignOut}={}){
             if(vorher&&nachher)setWi(i=>wocheNeuVerankern(vorher,nachher,i));
           }
         }
-      }else if(tout||key==="plan:index"){
+      }
+      if(tout||keys.has("plan:index")){
         const idx=await planungRepository.listWeeks();const weeks=[];
         for(const tag of idx||[]){const w=await planungRepository.readWeek(tag);if(w)weeks.push(w);}
         // 06.09.2026 · S61 — CE CHEMIN-LÀ EST CELUI QUI FAISAIT DÉRIVER L'ÉCRAN.
@@ -1703,7 +1710,7 @@ export default function App({account,onSignOut}={}){
       // CETTE lecture a commencé — une fenêtre en millisecondes ne peut pas
       // répondre à cette question-là.
       const lade=async(k,setter,fb,transform=x=>x)=>{
-        if(!(tout||key===k)||kuerzlichGeschrieben(k))return;
+        if(!(tout||keys.has(k))||kuerzlichGeschrieben(k))return;
         const losAm=Date.now();
         const wert=await sGet(k,fb);
         if(!antwortAnwenden(k,losAm))return;
@@ -1717,13 +1724,13 @@ export default function App({account,onSignOut}={}){
         lade(LOHNSAETZE_KEY,ls=>{lohnsaetzeMerken(ls);
           setData(d=>d?{...d,stammdaten:normSd(verschmelzen(d.stammdaten,ls))}:d);},null),
         lade("state:antraege",setAntraegeS,[]),lade("state:hinweise",setHinweiseS,{}),
-        (async()=>{if(tout||key==="app:demoglobal"){
+        (async()=>{if(tout||keys.has("app:demoglobal")){
           try{const gf=await globalDemoStatus();
             setGlobalDemo(!!gf.aktiv);setDemoGlobalS(!!gf.aktiv);}catch{/* réseau */}}})(),
         lade("state:conf",confGeladen,{}),lade("state:wa",waGeladen,{}),
         // La porte de confirmation relit ses deux cartes à chaque cycle —
         // une confirmation donnée sur un autre appareil doit compter ICI.
-        (async()=>{if(tout||key==="state:conf"||key==="state:conf2"){
+        (async()=>{if(tout||keys.has("state:conf")||keys.has("state:conf2")){
           const[c1r,c2r]=await Promise.all([sGet("state:conf",{}),sGet("state:conf2",{})]);
           const c1=schluesselKarteNormalisieren(c1r),c2=conf2Geladen(c2r);
           setBestaetigungsTor({conf:c1,conf2:c2});}})(),
@@ -1752,8 +1759,24 @@ export default function App({account,onSignOut}={}){
       // de leur source unique après chaque changement partagé.
       queryClient.invalidateQueries();
     };
-    const planifie=(change)=>{clearTimeout(rtTimer);rtTimer=setTimeout(()=>refresh(change),180);};
+    // Wortlaut 531 ① : la rafale garde TOUTES ses clés (avant : la dernière
+    // seulement, les autres attendaient le filet de deux minutes).
+    const rafale=echtzeitSammler();
+    const planifie=(change)=>{rafale.add(change);clearTimeout(rtTimer);rtTimer=setTimeout(()=>{if(!rafale.leer())refresh(rafale.nimm());},180);};
     frischLesen.current=refresh;   // n°460 ③ : la poignée, posée une fois montée
+    // Wortlaut 531 ② : canal temps réel pas vivant → toutes les 20 s (onglet
+    // visible seulement), le relevé des clés qui ont bougé, sans leurs valeurs ;
+    // seules celles-là sont relues. Canal vivant : rien de plus.
+    const abgleich=aenderungsAbgleich();let abgleichLaeuft=false;
+    const abgleichen=async()=>{
+      if(abgleichLaeuft||!window.storage||!window.storage.aenderungenSeit)return;
+      if(!abgleichNoetig({kanal:kanalZustand("app_state_rt"),versteckt:typeof document!=="undefined"&&document.hidden}))return;
+      abgleichLaeuft=true;
+      try{const zeilen=await window.storage.aenderungenSeit(abgleich.seit());
+        for(const k of abgleich.aufnehmen(zeilen))planifie({key:k});}
+      catch(e){console.warn("[sync] Abgleich",e);}
+      finally{abgleichLaeuft=false;}};
+    const ta=setInterval(abgleichen,ABGLEICH_MS);
     // 03.09.2026 — LE FILET DE SECURITE RECHARGEAIT TOUT LE MAGASIN TOUTES LES
     // QUINZE SECONDES, dans chaque onglet ouvert, visible ou non : mesure en
     // production, 6 relectures completes du plan et 261 requetes en 60 s pour
@@ -1765,7 +1788,7 @@ export default function App({account,onSignOut}={}){
     const sichtbar=()=>{if(typeof document!=="undefined"&&!document.hidden)planifie({});};
     if(typeof document!=="undefined")document.addEventListener("visibilitychange",sichtbar);
     const unsub=(window.storage&&window.storage.subscribe)?window.storage.subscribe(planifie):null; // temps réel instantané
-    return()=>{clearInterval(t);clearTimeout(rtTimer);if(unsub)unsub();if(typeof document!=="undefined")document.removeEventListener("visibilitychange",sichtbar);};},[]);
+    return()=>{clearInterval(t);clearInterval(ta);clearTimeout(rtTimer);if(unsub)unsub();if(typeof document!=="undefined")document.removeEventListener("visibilitychange",sichtbar);};},[]);
 
   // ------------------------------------------------------------
   //  MIROIR d'un état React vers le magasin partagé.

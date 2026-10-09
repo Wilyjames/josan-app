@@ -15,6 +15,10 @@ import { zaehleUngelesen, tieflinkLesen } from "../logic.js";
 import NotificationCenter from "./NotificationCenter.jsx";
 import { notificationsRepository } from "../repository.js";
 import { relaisAntworten } from "../../../lib/assistent/staffelstab.js";
+import { neueAnkuenfte, titelMitZahl } from "../ankunft.js";
+
+// Wortlaut 531 : combien de temps la carte d'arrivée reste sous la cloche.
+const RUF_MS = 9000;
 
 const GLOCKE = (
   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -39,11 +43,54 @@ export default function NotificationBell({ who, userId, onOpen, onEntscheidung, 
   const [open, setOpen] = useState(() => typeof window !== "undefined" && !!window.location
     && !!tieflinkLesen(window.location.href));
   const wrapRef = useRef(null);
-  const { list, laedt, markGelesen, markAlleGelesen, bestaetigen, ablehnen, erinnern, refresh,
+  const { list, laedt, bereit, markGelesen, markAlleGelesen, bestaetigen, ablehnen, erinnern, refresh,
     markUngelesen, quittungZuruecknehmen, letzteLesemarkierungZuruecknehmen,
     ablehnungGrundKorrigieren } =
     useNotifications(who, { userId });
   const anzahl = zaehleUngelesen(list);
+
+  // ------------------------------------------------------------
+  //  10.10.2026 · Wortlaut 531 — LA CLOCHE BOUGE QUAND QUELQUE CHOSE ARRIVE.
+  //  « la notification es bewegung dans l app lorsque je suis dans mon
+  //  profil » (526 ②), puis « arrange la cloche interne … notification dans
+  //  l app ». Une cloche arrivée pendant le travail ne changeait que le
+  //  chiffre de la pastille. Désormais : la cloche se balance, une carte
+  //  « Neue Benachrichtigung » s'ouvre sous elle neuf secondes (un clic ouvre
+  //  le panneau), et le nombre de non lus s'écrit devant le titre de l'onglet
+  //  et sur l'icône de l'app installée. Ce qui était là au chargement n'est
+  //  pas une arrivée (ankunft.js). La vue empruntée (`quittiert === false`)
+  //  regarde par les yeux d'un autre : elle ne sonne pas pour lui.
+  //  Calculé PENDANT le rendu, pas dans un effet (react-hooks/set-state-in-
+  //  effect) : la liste est mémorisée par le hook, son identité ne change
+  //  qu'avec les données.
+  // ------------------------------------------------------------
+  const [vorListe, setVorListe] = useState(null);
+  const [gesehen, setGesehen] = useState(null);
+  const [ruf, setRuf] = useState(null);
+  if (bereit && list !== vorListe) {
+    setVorListe(list);
+    const r = neueAnkuenfte(gesehen, list);
+    setGesehen(r.gesehen);
+    if (gesehen && quittiert && !open && r.neu.length)
+      setRuf((alt) => ({ liste: r.neu, nr: (alt ? alt.nr : 0) + 1 }));
+  }
+  useEffect(() => {
+    if (!ruf) return undefined;
+    const t = setTimeout(() => setRuf(null), RUF_MS);
+    return () => clearTimeout(t);
+  }, [ruf]);
+  useEffect(() => {
+    if (!quittiert || typeof document === "undefined") return;
+    document.title = titelMitZahl(document.title, anzahl);
+    try {
+      const nav = typeof navigator !== "undefined" ? navigator : null;
+      if (nav && anzahl > 0 && nav.setAppBadge) nav.setAppBadge(anzahl).catch(() => {});
+      else if (nav && nav.clearAppBadge) nav.clearAppBadge().catch(() => {});
+    } catch { /* pas d'icône d'app ici : le titre suffit */ }
+  }, [anzahl, quittiert]);
+  useEffect(() => () => {
+    if (quittiert && typeof document !== "undefined") document.title = titelMitZahl(document.title, 0);
+  }, [quittiert]);
 
   // Fermeture fiable : l'overlay CSS peut être confiné par un contexte
   // d'empilement du header (backdrop-filter) — on écoute donc au niveau
@@ -187,15 +234,34 @@ export default function NotificationBell({ who, userId, onOpen, onEntscheidung, 
           casse pas une garde qui mesure. Le chiffre reste lisible par le
           panneau, qui le porte déjà dans son `aria-label`. */}
       <button
-        className={"nbell" + (anzahl > 0 ? " has" : "")}
+        className={"nbell" + (anzahl > 0 ? " has" : "") + (ruf ? " ruft-" + (ruf.nr % 2) : "")}
         data-anker="schale-glocke-knopf"
         title={tt("Benachrichtigungen")}
         aria-label={tt("Benachrichtigungen") + (anzahl ? ` (${anzahl})` : "")}
         aria-expanded={open}
-        onClick={() => setOpen((o) => !o)}>
+        onClick={() => { setRuf(null); setOpen((o) => !o); }}>
         {GLOCKE}
         {anzahl > 0 && <i className="nbell-badge">{anzahl > 99 ? "99+" : anzahl}</i>}
       </button>
+      {/* Wortlaut 531 — la carte d'arrivée, quatrième ancre de la cloche
+          (les trois de la clause 232 ne bougent pas, la pastille reste sans). */}
+      {ruf && !open && (
+        <div className="nbell-ruf" role="status" aria-live="polite" data-anker="schale-glocke-ruf"
+          ref={(el) => {
+            // Au téléphone (styles.js), la carte se cale sous la cloche mesurée.
+            if (el && wrapRef.current)
+              el.style.setProperty("--ruf-oben", Math.round(wrapRef.current.getBoundingClientRect().bottom + 8) + "px");
+          }}>
+          <button type="button" className="nbell-ruf-b" onClick={() => { setRuf(null); setOpen(true); }}>
+            <span className="nbell-ruf-k">
+              {ruf.liste.length > 1 ? ruf.liste.length + " " + tt("neue Benachrichtigungen") : tt("Neue Benachrichtigung")}
+            </span>
+            <span className="nbell-ruf-t">{tt(ruf.liste[0].titel || "")}</span>
+          </button>
+          <button type="button" className="nbell-ruf-x" aria-label={tt("Schließen")}
+            onClick={() => setRuf(null)}>✕</button>
+        </div>
+      )}
       {open && (
         <>
           {/* 12.09.2026 — LE RATTRAPE-CLIC EST PARTI, ET C'EST LUI QUI MENTAIT.

@@ -59,6 +59,9 @@ export function useNotifications(who, { userId } = {}) {
     return {
       list: q.data || [],
       laedt: q.isLoading,
+      // Wortlaut 531 : une liste vraiment LUE (pas le vide du chargement ni
+      // celui d'une erreur) — la cloche ne juge une arrivée que sur elle.
+      bereit: q.data !== undefined,
       fehler: q.error || null,
       refresh,
       markGelesen: async (id) => { await notificationsRepository.markGelesen(who, id); refresh(); },

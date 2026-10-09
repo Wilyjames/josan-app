@@ -33,6 +33,7 @@ import { frage } from "../../../lib/frage.js";
 import { C } from "../../../styles.js";
 import { MEM, DEMO, modus, dualSchreiben, sGet } from "../../../lib/storage.js";
 import { supabase } from "../../../supabase.js";
+import { kanalZustand } from "../../../lib/kanalstatus.js";
 // 03.09.2026, agents (R26 · A7/A13) : la ligne du toast du Werksreset — logique
 // pure, hors de l'écran (Wortlaut 44), bancée dans src/lib/__tests__.
 import { werksresetToastZeile } from "../../../lib/resetMeldung.js";
@@ -469,7 +470,9 @@ export default function DiagnoseView(props) {
     try { return dualSchreiben() ? "dual" : "kv"; } // le drapeau de recette est purgé au démarrage
     catch { return "kv"; }
   })();
-  const sync = synchroStatus({ mode: modus(), demo: DEMO, backend, letzteMessung: new Date().toISOString() });
+  // Wortlaut 531 : la carte lit enfin le canal temps réel (lib/kanalstatus.js).
+  const sync = synchroStatus({ mode: modus(), demo: DEMO, backend, letzteMessung: new Date().toISOString(),
+    kanal: kanalZustand("app_state_rt") });
 
   const anzahlAnomalien = anomalienGesamt(anomalien);
   // n°172 : le compte doit distinguer ce qui est CRITIQUE de ce qui est un
@@ -1142,6 +1145,13 @@ export default function DiagnoseView(props) {
           <div className="dg-kv"><span>{tt("Datenquelle")}</span><b>{sync.backendLabel}</b></div>
           <div className="dg-kv"><span>{tt("Demo aktiv")}</span><b>{sync.demo ? tt("ja") : tt("nein")}</b></div>
           <div className="dg-kv"><span>{tt("Letzte Messung")}</span><b>{tsOderStrich(sync.letzteMessung)}</b></div>
+          {sync.kanalLabel && <>
+            <div className="dg-kv" data-anker="diagnose.echtzeit.kanal"><span>{tt("Echtzeit-Kanal")}</span>
+              <b>{tt(sync.kanalLabel)}{sync.kanalStatus && sync.kanalStatus !== "SUBSCRIBED" ? ` (${sync.kanalStatus})` : ""}</b></div>
+            <div className="dg-kv"><span>{tt("Zustand seit")}</span><b>{tsOderStrich(sync.kanalSeit)}</b></div>
+            {sync.kanalVersuche > 0 && <div className="dg-kv"><span>{tt("Wiederholungen")}</span><b>{sync.kanalVersuche}</b></div>}
+            <div className="dg-kv"><span>{tt("Ersatz-Abgleich")}</span><b>{tt(sync.abgleichLabel)}</b></div>
+          </>}
           {/* Bascule tables (23.07) : backfill KV → tables (Phase 1 — Mitarbeiter,
               Baustellen, Schichten, Zuweisungen + Bestätigungs-Status). */}
           <div className="kf-lt-akt no-print dg-tools">
