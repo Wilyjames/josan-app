@@ -72,8 +72,11 @@ const VERBOTEN = Object.freeze([
  *  encore. Le jour où ce fichier passera en LF, ce banc demandera qu'on
  *  retire la ligne — une tolérance qui n'excuse plus rien n'est pas
  *  inoffensive, elle attend.
+ *
+ *  09.10.2026 : le lot 526 (81780682b) a passé le fichier en LF. Le cas ⑤ a
+ *  demandé qu'on retire la ligne ; elle est retirée.
  */
-const CRLF_TOLERE = new Set(["modules/notifications/repository.js"]);
+const CRLF_TOLERE = new Set([]);
 
 function sources(d, aus = []) {
   for (const e of readdirSync(d)) {

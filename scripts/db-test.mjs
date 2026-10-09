@@ -69,6 +69,7 @@
 // Code retour 0 = toutes les assertions vertes. Aucune connexion réseau.
 // =============================================================================
 import { PGlite } from "@electric-sql/pglite";
+import { pgcrypto } from "@electric-sql/pglite/contrib/pgcrypto";
 import { readdir, readFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -87,7 +88,7 @@ const ko = (msg, e) => {
 };
 const abschnitt = (t) => console.log(`\n— ${t} —`);
 
-const db = new PGlite(); // en mémoire
+const db = new PGlite({ extensions: { pgcrypto } }); // en mémoire ; pgcrypto pour la chaine push (HMAC, secret)
 
 // ---------------------------------------------------------------------------
 // Helpers SQL
@@ -148,10 +149,56 @@ async function alsServer() {
 abschnitt("Application des migrations + seed (prérequis)");
 {
   let anwendungsFehler = 0;
-  const dateien = (await readdir(MIGRATIONS)).filter((f) => f.endsWith(".sql")).sort();
+  // Ce que Supabase porte et que PGlite n a pas : Vault, pg_cron, pg_net et le
+  // registre des migrations. Depuis le 25.09 (chaine push) puis le 08.10
+  // (registre W477), sans ce decor quatre migrations echouaient et le banc
+  // s arretait avant sa premiere assertion. Memes doublures que
+  // src/__tests__/push-kette-uhr-pglite.test.js : Vault en clair, net.http_post
+  // retient la requete, cron.schedule range une ligne. Les « create extension »
+  // pg_cron / pg_net sont retires du texte joue, le reste est le SQL du depot.
+  await db.exec(`
+    create schema if not exists extensions;
+    create extension if not exists pgcrypto schema extensions;
+    create schema if not exists vault;
+    create table vault.secrets (id uuid primary key default gen_random_uuid(), name text unique,
+      description text, secret text not null, created_at timestamptz default now());
+    create view vault.decrypted_secrets as select id, name, description, secret as decrypted_secret from vault.secrets;
+    create function vault.create_secret(new_secret text, new_name text default null,
+      new_description text default '', new_key_id uuid default null) returns uuid language sql as $$
+      insert into vault.secrets (name, description, secret) values (new_name, new_description, new_secret) returning id $$;
+    create schema if not exists cron;
+    create table cron.job (jobid bigserial primary key, jobname text unique, schedule text, command text, active boolean default true);
+    create table cron.job_run_details (runid bigserial primary key, end_time timestamptz);
+    create function cron.schedule(job_name text, schedule text, command text) returns bigint language sql as $$
+      insert into cron.job (jobname, schedule, command) values (job_name, schedule, command)
+      on conflict (jobname) do update set schedule = excluded.schedule, command = excluded.command
+      returning jobid $$;
+    create schema if not exists net;
+    create table net.aufrufe (id bigserial primary key, url text, body jsonb, headers jsonb, timeout int);
+    create table net._http_response (id bigint primary key, status_code int, timed_out boolean, error_msg text);
+    create function net.http_post(url text, body jsonb default '{}', params jsonb default '{}',
+      headers jsonb default '{}', timeout_milliseconds int default 5000) returns bigint language sql as $$
+      insert into net.aufrufe (url, body, headers, timeout) values (url, body, headers, timeout_milliseconds) returning id $$;
+    create schema if not exists supabase_migrations;
+    create table supabase_migrations.schema_migrations (version text primary key, statements text[], name text);
+  `);
+  const ohneSupabaseExtension = (sql) =>
+    sql.replace(/^create extension if not exists pg_(cron|net)\b[^;]*;$/gim, "-- (banc) extension retiree");
+  // L ORDRE DE LA PRODUCTION, PAS CELUI DES NOMS. Les deux migrations du
+  // 12.09 sont nees dans le meme commit (04063c104) : 20260912160000 (LN et
+  // Rechnungen) COMPLETE la table tankbeleg_zuordnungen que 20260912180000
+  // (Kraftstoff) POSE (« une table, un proprietaire », dit son commentaire).
+  // Par l ordre des noms, la premiere modifie une table qui n existe pas
+  // encore. La production les a recues Kraftstoff d abord ; le registre porte
+  // deja la version 20260912180000, on ne renomme donc pas : le banc joue
+  // l ordre reel.
+  const VORHER = { "20260912160000_ln_und_rechnungen_prozesstabellen.sql": "20260912180000_kv_kraftstoff_fuhrpark_je_vorgang_eine_zeile.sql" };
+  const dateien = (await readdir(MIGRATIONS)).filter((f) => f.endsWith(".sql")).sort()
+    .filter((f) => !Object.values(VORHER).includes(f))
+    .flatMap((f) => (VORHER[f] ? [VORHER[f], f] : [f]));
   for (const f of dateien) {
     try {
-      await db.exec(await readFile(path.join(MIGRATIONS, f), "utf8"));
+      await db.exec(ohneSupabaseExtension(await readFile(path.join(MIGRATIONS, f), "utf8")));
       console.log(`  · ${f}`);
     } catch (e) {
       anwendungsFehler++;
@@ -187,8 +234,8 @@ await erwarte("enum rolle : les profils attendus, nommés",
   [],
   ["administrator", "einsatzleiter", "einsatzplaner", "fahrgemeinschaft", "fuhrpark",
     "geschaeftsfuehrung", "kraftstoff", "ln_manager", "lohn", "materialwirtschaft",
-    "mitarbeiter", "projektmanager", "statistiker", "teamleiter", "unterkunft",
-    "verwaltung"].join(","));
+    "mitarbeiter", "projektmanager", "qualitaetsmanagement", "statistiker", "teamleiter",
+    "unterkunft", "verwaltung"].join(","));
 await erwarte("app_config seedée", `select count(*) >= 10 from public.app_config`, [], "true");
 await erwarte("partitions event_log préparées (12 mois + default)", `select count(*) >= 13 from pg_tables where tablename like 'event_log_%'`, [], "true");
 
@@ -964,102 +1011,38 @@ await erwarte("… rien ré-appliqué : ZR6 reste rouge (v2 ≠ v3)", `select is
 // ===========================================================================
 abschnitt("J. P2 — WhatsApp-Rückmeldungen (saisie, validation, horodatage)");
 
-const SJ1 = await wert(`insert into public.schichten (baustelle_id, datum, von, bis) values ($1, date '2026-08-05', time '08:00', time '16:00') returning id`, [B3]);
-const ZJ1 = await wert(`insert into public.zuweisungen (schicht_id, mitarbeiter_id) values ($1, $2) returning id`, [SJ1, M2]);
-
-await als("einsatzplaner", U.planer);
-const waRes = await un(
-  `select public.whatsapp_rueckmeldung_erfassen($1, 'bestaetigt', now() - interval '1 hour', 'per WhatsApp OK', 'req-wa1') as r`,
-  [ZJ1]
-);
-const wa1 = typeof waRes.r === "string" ? JSON.parse(waRes.r) : waRes.r;
-await alsServer();
-await erwarte(
-  "erfassen → Rückmeldung enregistrée (erfasst_von = Einsatzplaner)",
-  `select count(*) from public.whatsapp_rueckmeldungen where id = $1 and erfasst_von = $2 and antwort = 'bestaetigt'`,
-  [wa1.id, U.planer], 1
-);
-await erwarte(
-  "erfassen → notification « zu prüfen » à l'Einsatzleiter",
-  `select count(*) from public.notifications where empfaenger_id = $1 and typ = 'whatsapp_eingang' and ref_id = $2`,
-  [U.leiter, wa1.id], 1
-);
-await erwarte("AVANT validation : la Zuweisung reste offen", `select status from public.zuweisungen where id = $1`, [ZJ1], "offen");
-
-await als("mitarbeiter", U.ma2);
-await erwarteFehler("un Mitarbeiter ne saisit pas de retour WhatsApp", `select public.whatsapp_rueckmeldung_erfassen('${ZJ1}', 'bestaetigt')`, [], "whatsapp.erfassen");
-await erwarteFehler("… et ne valide pas non plus", `select public.whatsapp_rueckmeldung_validieren('${wa1.id}', true)`, [], "whatsapp.validieren");
-await erwarte("… et ne lit pas la file (RLS → 0 ligne)", `select count(*) from public.whatsapp_rueckmeldungen`, [], 0);
-await als("einsatzplaner", U.planer);
-await erwarte("l'Einsatzplaner lit la file (whatsapp.select)", `select count(*) >= 1 from public.whatsapp_rueckmeldungen`, [], "true");
-
-// Validation → statut appliqué (quelle whatsapp, antwort_am = zeitpunkt WhatsApp)
-await als("einsatzleiter", U.leiter);
-await erwarte(
-  "validieren (akzeptiert) → angewendet",
-  `select (public.whatsapp_rueckmeldung_validieren($1, true, 'req-wa2')) ->> 'angewendet'`,
-  [wa1.id], "true"
-);
-await alsServer();
-await erwarte("… Zuweisung bestaetigt et verte", `select status = 'bestaetigt' and ist_gruen from public.zuweisungen where id = $1`, [ZJ1], "true");
-await erwarte(
-  "… quelle whatsapp + validé par l'Einsatzleiter",
-  `select quelle = 'whatsapp' and whatsapp_validiert_von = $2 from public.zuweisungen where id = $1`,
-  [ZJ1, U.leiter], "true"
-);
-await erwarte(
-  "… antwort_am = horodatage WhatsApp (zeitpunkt)",
-  `select z.antwort_am = w.zeitpunkt from public.zuweisungen z join public.whatsapp_rueckmeldungen w on w.zuweisung_id = z.id where w.id = $1`,
-  [wa1.id], "true"
-);
-await als("einsatzleiter", U.leiter);
-await erwarte(
-  "re-validation de la même Rückmeldung → bereits_verarbeitet (état)",
-  `select (public.whatsapp_rueckmeldung_validieren($1, true, 'req-wa3')) ->> 'bereits_verarbeitet'`,
-  [wa1.id], "true"
-);
-await alsServer();
-
-// L'horodatage le plus récent fait foi : réponse app APRÈS le message WhatsApp
-const SJ2 = await wert(`insert into public.schichten (baustelle_id, datum, von, bis) values ($1, date '2026-08-06', time '08:00', time '16:00') returning id`, [B3]);
-const ZJ2 = await wert(`insert into public.zuweisungen (schicht_id, mitarbeiter_id) values ($1, $2) returning id`, [SJ2, M2]);
-await als("mitarbeiter", U.ma2);
-await db.query(`select public.schicht_ablehnen($1, 'kann nicht', 'req-j2')`, [ZJ2]);
-await als("einsatzplaner", U.planer);
-const waRes2 = await un(
-  `select public.whatsapp_rueckmeldung_erfassen($1, 'bestaetigt', now() - interval '2 hours', null, 'req-wa4') as r`,
-  [ZJ2]
-);
-const wa2 = typeof waRes2.r === "string" ? JSON.parse(waRes2.r) : waRes2.r;
-await als("einsatzleiter", U.leiter);
-await erwarte(
-  "retour WhatsApp PLUS ANCIEN que la réponse app → non appliqué",
-  `select (public.whatsapp_rueckmeldung_validieren($1, true, 'req-wa5')) ->> 'angewendet'`,
-  [wa2.id], "false"
-);
-await alsServer();
-await erwarte("… la réponse app (abgelehnt) fait foi", `select status from public.zuweisungen where id = $1`, [ZJ2], "abgelehnt");
-await erwarte(
-  "… Rückmeldung validée mais marquée non appliquée",
-  `select validiert_am is not null and angewendet = false from public.whatsapp_rueckmeldungen where id = $1`,
-  [wa2.id], "true"
-);
-
-// Validation refusée (verworfen) : rien n'est appliqué
-const SJ3 = await wert(`insert into public.schichten (baustelle_id, datum, von, bis) values ($1, date '2026-08-07', time '08:00', time '16:00') returning id`, [B3]);
-const ZJ3 = await wert(`insert into public.zuweisungen (schicht_id, mitarbeiter_id) values ($1, $2) returning id`, [SJ3, M2]);
-await als("einsatzplaner", U.planer);
-const waRes3 = await un(`select public.whatsapp_rueckmeldung_erfassen($1, 'abgelehnt') as r`, [ZJ3]);
-const wa3 = typeof waRes3.r === "string" ? JSON.parse(waRes3.r) : waRes3.r;
-await als("einsatzleiter", U.leiter);
-await erwarte(
-  "validieren (verworfen) → non appliqué",
-  `select (public.whatsapp_rueckmeldung_validieren($1, false)) ->> 'angewendet'`,
-  [wa3.id], "false"
-);
-await alsServer();
-await erwarte("… la Zuweisung reste offen", `select status from public.zuweisungen where id = $1`, [ZJ3], "offen");
-await erwarte("… mais la Rückmeldung est marquée traitée", `select validiert_am is not null from public.whatsapp_rueckmeldungen where id = $1`, [wa3.id], "true");
+// 12.09.2026 (20260912140000) : la table du 17.07 a ete MISE DE COTE sous le
+// nom whatsapp_rueckmeldungen_17_07 (zero ligne, aucun ecran ne la lisait) et
+// remplacee par le dessin de la v1 : semaine, homme, Schicht, antwort en
+// zuweisung_status, last-write-wins sur empfangen_am. Les deux RPC du 17.07
+// (whatsapp_rueckmeldung_erfassen / _validieren) ecrivent encore les colonnes
+// de l'ancienne table : les appeler echoue (zuweisung_id n'existe plus). Ce
+// banc les a appelees jusqu'au 09.10 et s'arretait la. Il tient maintenant ce
+// qui est vrai : l'ancienne table gardee, la nouvelle a sa forme, et aucun
+// code de l'app n'appelle la porte morte.
+await erwarte("la table du 17.07 est gardée sous son nom daté",
+  `select to_regclass('public.whatsapp_rueckmeldungen_17_07') is not null`, [], "true");
+await erwarte("la table vivante porte la forme de la v1 (semaine, homme, Schicht, réponse, heure, statut)",
+  `select count(*) from information_schema.columns where table_schema = 'public'
+     and table_name = 'whatsapp_rueckmeldungen'
+     and column_name in ('woche_tag','namens_schluessel','schicht_key','antwort','empfangen_am','status')`, [], "6");
+await erwarte("… et plus de colonne zuweisung_id",
+  `select count(*) from information_schema.columns where table_schema = 'public'
+     and table_name = 'whatsapp_rueckmeldungen' and column_name = 'zuweisung_id'`, [], "0");
+await erwarteFehler("une Rückmeldung qui dit autre chose que oui ou non est refusée",
+  `insert into public.whatsapp_rueckmeldungen (woche_tag, namens_schluessel, antwort, empfangen_am)
+     values ('2026-08-03', 'hebinger', 'offen', now())`, [], "rueckmeldung_antwort_zweiwertig");
+{
+  const SRC = path.join(ROOT, "src");
+  const dateien = (await readdir(SRC, { recursive: true }))
+    .filter((f) => /\.(js|jsx|mjs)$/.test(f) && !/__tests__/.test(f));
+  const rufer = [];
+  for (const f of dateien) {
+    if (/whatsapp_rueckmeldung_(erfassen|validieren)/.test(await readFile(path.join(SRC, f), "utf8"))) rufer.push(f);
+  }
+  if (!rufer.length) ok("aucun fichier de src/ n'appelle les deux RPC du 17.07");
+  else ko(`src/ appelle encore une RPC du 17.07, qui écrit une table disparue : ${rufer.join(", ")}`);
+}
 
 // ===========================================================================
 // K. P2 — erinnerungen_verarbeiten : relances escaladantes
@@ -1153,22 +1136,25 @@ await erwarteFehler("le MA ne forge pas push_gesendet_am", `update public.notifi
 await erwarteAffected("la notification d'un autre est intouchable (0 ligne)", `update public.notifications set gelesen_am = now() where id = $1`, [NIDP], 0);
 await erwarteFehler("le MA ne crée pas de notification (privilège retiré)", `insert into public.notifications (empfaenger_id, typ, titel) values ('${U.ma1}', 'forge', 'x')`, [], "permission denied");
 
-// push_subscriptions : chacun les siennes
-await erwarteAffected(
-  "le MA enregistre SA subscription push",
-  `insert into public.push_subscriptions (profile_id, endpoint, keys, user_agent) values ($1, 'https://push.example/ma1', '{"p256dh":"k","auth":"a"}', 'test')`,
-  [U.ma1], 1
-);
+// push_subscriptions : depuis la chaine push (20260925090000) un client ne
+// l'ecrit plus a la main, l'appareil s'inscrit par la porte serveur (son banc :
+// src/__tests__/push-kette-uhr-pglite.test.js). Ici : la main fermee, et la
+// lecture de chacun limitee a ses lignes.
 await erwarteFehler(
-  "… pas celle d'un autre profil (RLS)",
-  `insert into public.push_subscriptions (profile_id, endpoint, keys) values ('${U.ma2}', 'https://push.example/fremd', '{}')`,
-  [], "row-level security"
+  "le MA n'écrit plus push_subscriptions à la main (porte serveur)",
+  `insert into public.push_subscriptions (profile_id, endpoint, keys, user_agent) values ('${U.ma1}', 'https://push.example/ma1', '{"p256dh":"k","auth":"a"}', 'test')`,
+  [], "permission denied"
 );
+await alsServer();
+await db.query(`insert into public.push_subscriptions (profile_id, endpoint, keys, user_agent) values ($1, 'https://push.example/ma1', '{"p256dh":"k","auth":"a"}', 'test')`, [U.ma1]);
 await als("mitarbeiter", U.ma2);
 await erwarte("l'autre MA ne voit pas cette subscription", `select count(*) from public.push_subscriptions`, [], 0);
 await als("mitarbeiter", U.ma1);
 await erwarte("le propriétaire voit la sienne", `select count(*) from public.push_subscriptions`, [], 1);
-await erwarteAffected("… et peut la supprimer", `delete from public.push_subscriptions where endpoint = 'https://push.example/ma1'`, [], 1);
+await erwarteFehler("… et ne la supprime pas à la main non plus", `delete from public.push_subscriptions where endpoint = 'https://push.example/ma1'`, [], "permission denied");
+await alsServer();
+await db.query(`delete from public.push_subscriptions where endpoint = 'https://push.example/ma1'`);
+await als("mitarbeiter", U.ma1);
 
 // created_by forcé à auth.uid() pour les clients JWT (durcissement P1)
 await als("einsatzplaner", U.planer);
@@ -2199,7 +2185,12 @@ await erwarte("baustelle sans Stellungnahme → stellungnahme_aktiv false", `sel
 const STELL = await wert(`insert into public.stellungnahmen (baustelle_id, betreff, status) values ($1, 'Sicherheitsverstoß', 'offen') returning id`, [BSTELL]);
 await erwarte("Stellungnahme offen → baustelle.stellungnahme_aktiv true (trigger)", `select stellungnahme_aktiv from public.baustellen where id = $1`, [BSTELL], "true");
 await db.query(`insert into public.stellungnahme_verursacher (stellungnahme_id, mitarbeiter_id) values ($1, $2)`, [STELL, M1]);
-await erwarte("Verursacher ajouté → ma_bewertung_ereignis quelle 'stellungnahme'", `select count(*) from public.ma_bewertung_ereignisse where mitarbeiter_id = $1 and quelle = 'stellungnahme'`, [M1], "1");
+// 12.09.2026 (20260912210000, la Schuldfrage) : nommer un Verursacher ne le
+// condamne plus. Le malus suit la DECISION (schuld = 'verschuldet', motivee).
+await erwarte("Verursacher nommé → AUCUN malus tant que la Schuldfrage est offen", `select count(*) from public.ma_bewertung_ereignisse where mitarbeiter_id = $1 and quelle = 'stellungnahme'`, [M1], "0");
+await erwarte("… la note ne bouge pas (95)", `select zuverlaessigkeit from public.mitarbeiter where id = $1`, [M1], "95");
+await db.query(`update public.stellungnahme_verursacher set schuld = 'verschuldet', begruendung = 'Verstoß bestätigt', entschieden_am = now() where stellungnahme_id = $1 and mitarbeiter_id = $2`, [STELL, M1]);
+await erwarte("Schuld entschieden → ma_bewertung_ereignis quelle 'stellungnahme'", `select count(*) from public.ma_bewertung_ereignisse where mitarbeiter_id = $1 and quelle = 'stellungnahme'`, [M1], "1");
 await erwarte("… la note du Verursacher baisse de 5 (95 → 90)", `select zuverlaessigkeit from public.mitarbeiter where id = $1`, [M1], "90");
 await db.query(`update public.stellungnahmen set status = 'erledigt', erledigt_am = now() where id = $1`, [STELL]);
 await erwarte("Stellungnahme erledigt → baustelle.stellungnahme_aktiv false (trigger)", `select stellungnahme_aktiv from public.baustellen where id = $1`, [BSTELL], "false");
@@ -2554,11 +2545,34 @@ await alsServer();
 // en lecture seule pendant que la base lui fermait la porte. Il LIT désormais,
 // et l'invariant qui compte se déplace juste en dessous : il n'ÉCRIT PAS.
 for (const r of ["materialwirtschaft", "kraftstoff", "fuhrpark", "mitarbeiter",
-                 "teamleiter", "statistiker"]) {
+                 "teamleiter", "statistiker", "projektmanager"]) {
   await als(r, U.ma1);
   await erwarte(`${r} ne lit PAS state:lohn`,
     `select count(*) from public.app_state where key = 'state:lohn'`, [], "0");
 }
+await alsServer();
+
+// 13.09 puis 09.10 (20261009150000) : le statistiker et le projektmanager
+// lisent le COUT DU TRAVAIL PAR CHANTIER, et lui seul. Le 13.09 le leur avait
+// donne par `lohn.select`, qui ouvrait aussi les bulletins (le rouge du dessus).
+await db.query(`insert into public.app_state (key, value) values
+   ('state:lohnkosten', '{"2026-10":{"BS Mannheim":1072020}}')
+ on conflict (key) do update set value = excluded.value`);
+for (const r of ["statistiker", "projektmanager"]) {
+  await als(r, U.ma1);
+  await erwarte(`${r} lit state:lohnkosten (sommes par chantier)`,
+    `select count(*) from public.app_state where key = 'state:lohnkosten'`, [], "1");
+  await erwarte(`${r} ne lit PAS state:nachweis`,
+    `select count(*) from public.app_state where key = 'state:nachweis'`, [], "0");
+  await erwarte(`${r} ne porte pas lohn.select`, `select public.authorize('lohn.select')`, [], "false");
+  await erwarte(`${r} n'écrit pas state:lohnkosten`, `select public.app_state_schreibbar('state:lohnkosten')`, [], "false");
+}
+await als("mitarbeiter", U.ma1);
+await erwarte("un mitarbeiter ne lit PAS state:lohnkosten",
+  `select count(*) from public.app_state where key = 'state:lohnkosten'`, [], "0");
+await als("einsatzleiter", U.ma1);
+await erwarte("l'Einsatzleitung (lohn.select) lit toujours state:lohnkosten",
+  `select count(*) from public.app_state where key = 'state:lohnkosten'`, [], "1");
 await alsServer();
 
 // Q23 — L'EINSATZLEITUNG LIT LA PAIE ET NE L'ÉCRIT PAS. Les deux moitiés se
@@ -2641,25 +2655,28 @@ await alsServer();
     if (alle.includes(f)) ok(`migration présente au dépôt : ${f}`);
     else ko(`migration ABSENTE du dépôt : ${f}`);
   }
-  if (alle.length === 57) ok(`le dépôt porte 57 migrations (54 → 57, les trois du 03.09)`);
-  else ko(`le dépôt porte ${alle.length} migrations — la garde en attend 57 (54 + les trois du 03.09)`);
+  // Le 03.09 le compte etait 57 ; il en vient chaque semaine. Ce qui tient
+  // encore est qu'aucune n'a disparu.
+  if (alle.length >= 57) ok(`le dépôt porte ${alle.length} migrations (aucune des 57 du 03.09 n'a disparu)`);
+  else ko(`le dépôt porte ${alle.length} migrations — moins que les 57 du 03.09`);
 }
 
 // --- Q13 : LE MIROIR EXACT DE CE QUE L'APP MONTRE DÉJÀ --------------------
 // Les trois profils comptaient ZÉRO ligne (dit en clair par la migration
 // 20260903031700). Ils en comptent désormais 3, 4 et 3 — nommées.
-await erwarte("Q13 — unterkunft : ses permissions, nommées",
-  `select coalesce(string_agg(permission, ',' order by permission), '')
-     from public.role_permissions where rolle = 'unterkunft'`, [],
-  "mitarbeiter.select,plan.select,presence.select");
-await erwarte("Q13 — fahrgemeinschaft : ses permissions, nommées (+ la flotte en lecture)",
-  `select coalesce(string_agg(permission, ',' order by permission), '')
-     from public.role_permissions where rolle = 'fahrgemeinschaft'`, [],
-  "fuhrpark.select,mitarbeiter.select,plan.select,presence.select");
-await erwarte("Q13 — projektmanager : ses permissions, nommées (+ la rentabilité)",
-  `select coalesce(string_agg(permission, ',' order by permission), '')
-     from public.role_permissions where rolle = 'projektmanager'`, [],
-  "mitarbeiter.select,plan.select,rentabilitaet.select");
+// Depuis, d'autres missions leur ont donne d'autres lectures (Dokumentation,
+// Einsatzsteuerung...) : le banc tient que celles du 03.09 sont TOUJOURS LA.
+const Q13_RECHTE = {
+  unterkunft: ["mitarbeiter.select", "plan.select", "presence.select"],
+  fahrgemeinschaft: ["fuhrpark.select", "mitarbeiter.select", "plan.select", "presence.select"],
+  projektmanager: ["mitarbeiter.select", "plan.select", "rentabilitaet.select"],
+};
+for (const [rolle, rechte] of Object.entries(Q13_RECHTE)) {
+  await erwarte(`Q13 — ${rolle} : ses permissions du 03.09 sont toujours portées`,
+    `select coalesce(string_agg(permission, ',' order by permission), '')
+       from public.role_permissions where rolle = $1 and permission = any($2::text[])`,
+    [rolle, rechte], rechte.join(","));
+}
 
 // L'AUTRE CÔTÉ — ce que Q13 ne donne JAMAIS. C'est la moitié qu'on oublie
 // quand on ouvre une porte : nommer ce qui reste fermé.
@@ -2691,10 +2708,11 @@ await db.query(`insert into public.app_state (key, value) values
    ('state:lohnsaetze', '{"stundensatz":{"m1":18.50}}')
  on conflict (key) do update set value = excluded.value`);
 
-await erwarte("Q15 — lohnsatz.select : les trois rôles d'hier, nommés",
+// 01.10 (20261001120200, ordre de Wilfrid) : le Qualitaetsmanagement s'y ajoute.
+await erwarte("Q15 — lohnsatz.select : les trois rôles d'hier, et le QM du 01.10",
   `select coalesce(string_agg(rolle::text, ',' order by rolle::text), '')
      from public.role_permissions where permission = 'lohnsatz.select'`, [],
-  "administrator,geschaeftsfuehrung,lohn");
+  "administrator,geschaeftsfuehrung,lohn,qualitaetsmanagement");
 
 await als("einsatzleiter", U.ma1);
 await erwarte("Q15 — l'Einsatzleitung GARDE le suivi (state:lohn lisible, Q23 intacte)",
@@ -2776,12 +2794,12 @@ await erwarteFehler("#26 — une clef de KV inconnue est REFUSÉE",
   `select public.kosten_zuordnung_manuell('kp-999', 'Karlsruhe Gbf', 'req-26-c')`,
   [], "nicht gefunden");
 await alsServer();
-await db.query(`insert into public.baustellen (name, source_key) values ('Karlsruhe Gbf', 'bs-26-zwilling')`);
-await als("statistiker", U.stat);
-await erwarteFehler("#26 — deux chantiers vivants du même nom → REFUS, jamais un tirage au sort",
-  `select public.kosten_zuordnung_manuell('kp-2', 'Karlsruhe Gbf', 'req-26-d')`,
-  [], "nicht eindeutig");
-await alsServer();
+// 12.09 (20260912300000, « une Baustelle est son nom ») : le jumeau ne peut
+// plus naitre, la base le refuse. Le tirage au sort que #26 refusait n'a plus
+// de terrain.
+await erwarteFehler("#26 — deux chantiers vivants du même nom : la base refuse le second",
+  `insert into public.baustellen (name, source_key) values ('Karlsruhe Gbf', 'bs-26-zwilling')`,
+  [], "baustellen_name_lebend_unique");
 await erwarte("#26 — … et kp-2 est resté au Vorschlag (aucune écriture au passage)",
   `select status::text from public.kosten_zuordnungen where kosten_position_id = $1`, [KP26b], "vorschlag");
 // La garde de rôle n'a pas bougé avec la signature.
@@ -2794,6 +2812,11 @@ await alsServer();
 // On rejoue les trois fichiers tels quels. Une migration idempotente ne dit
 // rien de neuf au second passage : ni erreur, ni ligne en double, ni verdict
 // changé. On remesure donc APRÈS, sur les mêmes questions.
+const vorRejeu = {
+  q13: await wert(`select count(*) from public.role_permissions
+                    where rolle in ('unterkunft','fahrgemeinschaft','projektmanager')`),
+  q15: await wert(`select count(*) from public.role_permissions where permission = 'lohnsatz.select'`),
+};
 {
   let rejeuFehler = 0;
   for (const f of ["20260903090000_q13_drei_profile_rechte.sql",
@@ -2808,11 +2831,11 @@ await alsServer();
   }
   if (!rejeuFehler) ok("les trois migrations du 03.09 se rejouent sans une erreur");
 }
-await erwarte("double application — Q13 : toujours 3 + 4 + 3 lignes, pas 6 + 8 + 6",
+await erwarte("double application — Q13 : autant de lignes qu'avant, pas le double",
   `select count(*) from public.role_permissions
-    where rolle in ('unterkunft','fahrgemeinschaft','projektmanager')`, [], "10");
-await erwarte("double application — Q15 : toujours 3 porteurs de lohnsatz.select",
-  `select count(*) from public.role_permissions where permission = 'lohnsatz.select'`, [], "3");
+    where rolle in ('unterkunft','fahrgemeinschaft','projektmanager')`, [], vorRejeu.q13);
+await erwarte("double application — Q15 : autant de porteurs de lohnsatz.select qu'avant",
+  `select count(*) from public.role_permissions where permission = 'lohnsatz.select'`, [], vorRejeu.q15);
 await erwarte("double application — #26 : toujours UNE seule signature, en texte",
   `select count(*) from pg_proc p join pg_namespace n on n.oid = p.pronamespace
     where n.nspname = 'public' and p.proname = 'kosten_zuordnung_manuell'`, [], "1");
