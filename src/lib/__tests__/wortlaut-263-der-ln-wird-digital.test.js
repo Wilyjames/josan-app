@@ -476,7 +476,14 @@ describe("CHAÎNE · Wortlaut 263 ⑥ — la dernière signature rend le LN au m
     const a = await dokumentAblage.unterschreiben(dok.id, gabarit,
       { zone: "sakra", bild: STRICH, person: BERTA, einsaetze });
     expect([a.vollstaendig, a.rueckmeldung]).toEqual([false, undefined]);
-    expect(GLOCKE.lots, "rien ne remonte tant que tout n'est pas signé").toEqual([]);
+    // 263 ⑥ : le LN ne REVIENT pas (ni retour, ni PDF) tant que tout n'est pas
+    // signé. 526 ② (09.10.2026, « il y a des événements qui sont notifiés et
+    // d'autres pas ») : la signature intermédiaire SONNE quand même chez les
+    // profils « ln », en « info », sans pièce jointe.
+    expect(GLOCKE.lots, "une seule cloche par profil, pour la signature").toHaveLength(1);
+    expect(GLOCKE.lots[0].map((x) => x.an)).toEqual(["dispo:master", "dispo:chefin", "dispo:teamleiter", "dispo:lnb", "dispo:qm"]);
+    expect(GLOCKE.lots[0].every((x) => x.typ === "dokument_unterschrieben" && x.prioritaet === "info" && !x.dateiId)).toBe(true);
+    expect(GLOCKE.lots[0][0].text).toContain("Berta Muster");
     const b = await dokumentAblage.unterschreiben(dok.id, gabarit,
       { zone: "auftraggeber", bild: STRICH, person: BERTA, kundenName: KUNDE_NAME, einsaetze });
     expect(b.vollstaendig).toBe(true);
