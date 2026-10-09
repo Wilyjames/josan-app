@@ -161,6 +161,7 @@ import {
   // 03.09.2026 — le déclencheur d'échéance vit désormais au magasin, plus dans
   // un `useEffect` d'onglet : il lui faut la liste et la règle des paliers.
   laeuftAbListe,
+  veralteteAblaufMeldungen,
   // S35 (04.09.2026) — la porte du régime documentaire (voir en bas de
   // fichier) lit la règle et le compteur LÀ OÙ ILS VIVENT, sans en recopier
   // un mot : deux valeurs, leur libellé, et « qui n'est pas planifiable ».
@@ -2294,6 +2295,17 @@ const kv = {
         maSchonDa.set(maId, new Set());
       }
     }
+    // 09.10.2026 : l'avis dont le document a changé de date (ou a disparu) part
+    // de la cloche, chez le bureau et chez le porteur. Sans cela, un Schein
+    // prolongé gardait « bis <ancienne date> » à la cloche pour toujours.
+    const veraltet = veralteteAblaufMeldungen(schonDa, S.maDokumente);
+    if (veraltet.length) {
+      try { await notificationsRepository.zurueckziehenAlle(veraltet.map((v) => v.id)); }
+      catch (e) { console.warn("[verwaltung] veraltete Ablauf-Meldungen zurückziehen", e); }
+      try { await notificationsRepository.zurueckziehenAlle(veraltet.map((v) => v.maId)); }
+      catch (e) { console.warn("[verwaltung] veraltete Ablauf-Meldungen der Mitarbeiter zurückziehen", e); }
+      for (const v of veraltet) schonDa.delete(v.id);
+    }
     const gesendet = [];
     const anMitarbeiter = [];
     for (const d of liste) {
@@ -2351,7 +2363,7 @@ const kv = {
     // C'est ce qui la rend appelable au chargement d'un écran sans qu'un
     // simple regard devienne une écriture.
     return { geprueft: liste.length, gesendet: gesendet.length, meldungen: gesendet,
-      anMitarbeiter: anMitarbeiter.length, maMeldungen: anMitarbeiter };
+      anMitarbeiter: anMitarbeiter.length, maMeldungen: anMitarbeiter, zurueckgezogen: veraltet.length };
   },
 
   /** Les libérations en attente — la file de l'Einsatzleitung. */

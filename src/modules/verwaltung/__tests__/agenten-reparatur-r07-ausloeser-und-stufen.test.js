@@ -205,7 +205,10 @@ describe("REPARE ⑦ — [60, 30, 7] emet TROIS alertes, une par palier", () => 
     const r = await verwaltungRepository.dokumentAblaufMelden({ mitarbeiter: MA, now: new Date("2026-10-21T08:00:00") });
     expect([r.geprueft, r.gesendet], "renouvele : plus rien a l'echeancier").toEqual([0, 0]);
     const g = await glocken(d.id);
-    expect(g.map((m) => m.id), "l'ancienne porte l'ancienne echeance : elle est identifiable, donc retirable")
-      .toEqual([`dok-ablauf:${d.id}:2026-11-01:30`]);
+    // 09.10.2026 : « identifiable, donc retirable » — elle est désormais RETIRÉE.
+    // Un Schein prolongé gardait « bis <ancienne date> » à la cloche (FIT 2026 au
+    // 31.12.2026) ; la porte qui pose les avis retire d'abord les périmés.
+    expect(g.map((m) => m.id), "l'ancienne échéance a quitté la cloche").toEqual([]);
+    expect(r.zurueckgezogen).toBe(1);
   });
 });

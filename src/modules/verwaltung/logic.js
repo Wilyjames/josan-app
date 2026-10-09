@@ -511,6 +511,28 @@ export function funktionsLage(maDokumente, dokumentTypen, funktionen, now = new 
 }
 
 /** « Läuft demnächst ab » — documents laeuft_ab (+ abgelaufen), plus urgent d'abord. */
+// 09.10.2026 · LA CLOCHE GARDAIT L'ANCIENNE DATE. Un avis « Dokument läuft ab »
+// porte dans son identifiant le document ET sa date (`dok-ablauf:<id>:<date>:<palier>`).
+// Quand la date change (les FIT de 2026 mis au 31.12.2026 ce soir-là) ou que le
+// document disparaît, l'avis restait à la cloche avec la date d'avant : « bis
+// 2026-11-07 » pour un Schein valable jusqu'au 31.12. Rend les identifiants à
+// retirer — côté bureau et, pour le même document, chez le Mitarbeiter.
+export function veralteteAblaufMeldungen(ids, maDokumente) {
+  const docs = new Map((maDokumente || []).map((d) => [String(d.id), d]));
+  const weg = [];
+  for (const raw of ids || []) {
+    const id = String(raw || "");
+    const m = /^dok-ablauf:([^:]+):([^:]*):([^:]+)$/.exec(id);
+    if (!m) continue;
+    const [, dokId, datum, stufe] = m;
+    const d = docs.get(dokId);
+    if (!d || d.deletedAt || String(d.ablaufAm || "") !== datum) {
+      weg.push({ id, maId: `dok-ablauf-ma:${dokId}:${datum}:${stufe}`, mitarbeiterId: d ? d.mitarbeiterId : null });
+    }
+  }
+  return weg;
+}
+
 export function laeuftAbListe(maDokumente, dokumentTypen, mitarbeiter, now = new Date()) {
   const typById = new Map((dokumentTypen || []).map((t) => [t.id, t]));
   const maById = new Map((mitarbeiter || []).map((m) => [m.id, m]));
