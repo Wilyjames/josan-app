@@ -38,6 +38,8 @@ export const NAMEN_ENTSCHIEDEN = Object.freeze([
   Object.freeze({ von: "Demeuni Prado Dimitri", nach: "Dimitri Deumeni", maId: "0pufre4", klausel: 432 }),
   Object.freeze({ von: "Rodrigue Marc Wandji", nach: "Rodrigue Marc Wandji Nkami", maId: "wandji-nkami-marc", klausel: 528 }),
   Object.freeze({ von: "Hononore Nzoupet", nach: "Honnore Nzoupet Kaptuemen", maId: "honnore-nzoupet-kaptuemen", klausel: 528 }),
+  //  09.10.2026, classeur (8) : la même personne, écrite sans la faute.
+  Object.freeze({ von: "Honnore Nzoupet", nach: "Honnore Nzoupet Kaptuemen", maId: "honnore-nzoupet-kaptuemen", klausel: 528 }),
   Object.freeze({ von: "Evrey Vaneck Nya", nach: "Vaneck Evrey Nya Mendjiadeu", maId: "nvpvdq7", klausel: 528 }),
   Object.freeze({ von: "Tchouami Brice", nach: "Brice Tchouami Yaho", maId: "eci14so", klausel: 528 }),
   Object.freeze({ von: "Mbatchou Boris", nach: "Boris Kevin Mbatchou Tchenko", maId: "e1ht2ha", klausel: 528 }),
@@ -186,4 +188,45 @@ export function namenZuordnen(week, mitarbeiter) {
     }
   }
   return [...bericht.values()];
+}
+
+// ============================================================
+//  09.10.2026 · KW 42 depuis le classeur (8). Wilfrid : « tu dois prendre
+//  tous les noms... tu dois écrire les noms avant de mettre la fonction pour
+//  que ça ne bloque pas... rassure-toi que tu as tout mis ».
+//
+//  Après le rattachement par la règle (égal, réordonné), il restait des noms
+//  « unbekannt » écrits SANS fiche : la porte du planning et la paie ne les
+//  retrouvent pas. Cette passe les résout TOUS, dans l'ordre que Wilfrid a
+//  déjà tranché le 09.10 pour six noms (clause 528, « Oui, les six ») :
+//    · UNE seule fiche proche (un nom incomplet) → reliée à cette fiche ;
+//    · AUCUNE fiche proche → une fiche est créée, comme l'écran la crée,
+//      AVANT l'écriture de la semaine ;
+//    · PLUSIEURS fiches proches → rien n'est deviné : le nom reste écrit tel
+//      quel et la liste le nomme (`offen`).
+//  `week` est DÉPLIÉE et modifiée. Rend { neueFiches, verknuepft, offen }.
+// ============================================================
+export function alleNamenAufloesen(week, mitarbeiter, idGeber) {
+  const probe = JSON.parse(JSON.stringify(week));
+  const bericht = namenZuordnen(probe, mitarbeiter);
+  const neueFiches = [], verknuepft = [], offen = [];
+  const ziel = new Map(); // nom brut normalisé → fiche
+  const fichesNachText = new Map((mitarbeiter || []).filter((m) => m && t(m.id)).map((m) => [`${t(m.name)} (${m.id})`, m]));
+  for (const n of bericht) {
+    if (n.art === "unbekannt" && n.kandidaten.length === 1 && fichesNachText.get(n.kandidaten[0])) {
+      const m = fichesNachText.get(n.kandidaten[0]);
+      ziel.set(norm(n.roh), m); verknuepft.push({ roh: n.roh, nach: t(m.name), maId: m.id, zellen: n.zellen });
+    } else if (n.art === "unbekannt" && n.kandidaten.length === 0) {
+      const f = { id: idGeber(), name: t(n.roh).replace(/\s*,\s*/g, " ").replace(/\s+/g, " "), start: "", tel: "", email: "" };
+      ziel.set(norm(n.roh), f); neueFiches.push(f);
+    } else if (n.art === "unbekannt" || n.art === "mehrdeutig") offen.push(n);
+  }
+  (week.blocks || []).forEach((b) => (b.pers || []).forEach((p) => (p.perDay || []).forEach((x) => {
+    if (!x) return;
+    for (const [feld, idFeld] of [["gemeldet", "maId"], ["abgerechnet", "abMaId"]]) {
+      const m = ziel.get(norm(x[feld]));
+      if (m && !t(x[idFeld])) { x[feld] = t(m.name); x[idFeld] = m.id; }
+    }
+  })));
+  return { neueFiches, verknuepft, offen };
 }
