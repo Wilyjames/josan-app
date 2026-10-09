@@ -1,6 +1,12 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    "Das Mikrofon ist für diese App nicht freigegeben. Bitte in den Einstellungen des Telefons (App → Berechtigungen → Mikrofon) erlauben.": "Le micro n'est pas autorisé pour cette application. Veuillez l'autoriser dans les réglages du téléphone (Application → Autorisations → Micro).",
+    "Kein Mikrofon gefunden oder es wird gerade von einer anderen App benutzt.": "Aucun micro trouvé, ou il est utilisé par une autre application.",
+    "Die Spracherkennung braucht eine Internetverbindung.": "La reconnaissance vocale a besoin d'une connexion Internet.",
+    "Die Spracherkennung wurde abgebrochen.": "La reconnaissance vocale a été interrompue.",
+    "Dieses Gerät kann keine Sprache erkennen.": "Cet appareil ne peut pas reconnaître la parole.",
+    "Kamera-Zugriff nicht erlaubt — bitte in den Einstellungen des Telefons (App → Berechtigungen → Kamera) erlauben, oder den Code manuell eingeben": "Accès à la caméra non autorisé — veuillez l'autoriser dans les réglages du téléphone (Application → Autorisations → Caméra), ou saisir le code manuellement",
     // 09.10.2026 - lot 524 : le mois clos saute et nomme, le montant refuse dit son motif
     "Monat geschlossen, keine Fälligkeit angelegt": "Mois clôturé, aucune échéance créée",
     "Der Betrag muss größer als 0 sein, nichts wurde gespeichert.": "Le montant doit être supérieur à 0, rien n'a été enregistré.",
@@ -13526,6 +13532,12 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Justificatifs qui expirent avant une vacation planifiée",
   },
   "en": {
+    "Das Mikrofon ist für diese App nicht freigegeben. Bitte in den Einstellungen des Telefons (App → Berechtigungen → Mikrofon) erlauben.": "The microphone is not allowed for this app. Please allow it in the phone settings (App → Permissions → Microphone).",
+    "Kein Mikrofon gefunden oder es wird gerade von einer anderen App benutzt.": "No microphone found, or it is being used by another app.",
+    "Die Spracherkennung braucht eine Internetverbindung.": "Speech recognition needs an internet connection.",
+    "Die Spracherkennung wurde abgebrochen.": "Speech recognition was interrupted.",
+    "Dieses Gerät kann keine Sprache erkennen.": "This device cannot recognise speech.",
+    "Kamera-Zugriff nicht erlaubt — bitte in den Einstellungen des Telefons (App → Berechtigungen → Kamera) erlauben, oder den Code manuell eingeben": "Camera access not allowed — please allow it in the phone settings (App → Permissions → Camera), or enter the code manually",
     // 09.10.2026 - lot 524 : le mois clos saute et nomme, le montant refuse dit son motif
     "Monat geschlossen, keine Fälligkeit angelegt": "Month closed, no due payment created",
     "Der Betrag muss größer als 0 sein, nichts wurde gespeichert.": "The amount must be greater than 0, nothing was saved.",
@@ -27030,6 +27042,12 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Certificates expiring before a planned shift",
   },
   "tr": {
+    "Das Mikrofon ist für diese App nicht freigegeben. Bitte in den Einstellungen des Telefons (App → Berechtigungen → Mikrofon) erlauben.": "Bu uygulama için mikrofon izni verilmemiş. Lütfen telefon ayarlarından izin verin (Uygulama → İzinler → Mikrofon).",
+    "Kein Mikrofon gefunden oder es wird gerade von einer anderen App benutzt.": "Mikrofon bulunamadı veya başka bir uygulama tarafından kullanılıyor.",
+    "Die Spracherkennung braucht eine Internetverbindung.": "Ses tanıma için internet bağlantısı gerekiyor.",
+    "Die Spracherkennung wurde abgebrochen.": "Ses tanıma yarıda kesildi.",
+    "Dieses Gerät kann keine Sprache erkennen.": "Bu cihaz konuşmayı tanıyamıyor.",
+    "Kamera-Zugriff nicht erlaubt — bitte in den Einstellungen des Telefons (App → Berechtigungen → Kamera) erlauben, oder den Code manuell eingeben": "Kamera erişimine izin verilmedi — lütfen telefon ayarlarından izin verin (Uygulama → İzinler → Kamera) veya kodu manuel olarak girin",
     // 09.10.2026 - lot 524 : le mois clos saute et nomme, le montant refuse dit son motif
     "Monat geschlossen, keine Fälligkeit angelegt": "Ay kapatıldı, vade oluşturulmadı",
     "Der Betrag muss größer als 0 sein, nichts wurde gespeichert.": "Tutar 0'dan büyük olmalıdır, hiçbir şey kaydedilmedi.",
@@ -40534,6 +40552,12 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Planlanan bir vardiyadan önce süresi dolan belgeler",
   },
   "pl": {
+    "Das Mikrofon ist für diese App nicht freigegeben. Bitte in den Einstellungen des Telefons (App → Berechtigungen → Mikrofon) erlauben.": "Mikrofon nie jest dozwolony dla tej aplikacji. Zezwól na niego w ustawieniach telefonu (Aplikacja → Uprawnienia → Mikrofon).",
+    "Kein Mikrofon gefunden oder es wird gerade von einer anderen App benutzt.": "Nie znaleziono mikrofonu lub jest używany przez inną aplikację.",
+    "Die Spracherkennung braucht eine Internetverbindung.": "Rozpoznawanie mowy wymaga połączenia z internetem.",
+    "Die Spracherkennung wurde abgebrochen.": "Rozpoznawanie mowy zostało przerwane.",
+    "Dieses Gerät kann keine Sprache erkennen.": "To urządzenie nie potrafi rozpoznawać mowy.",
+    "Kamera-Zugriff nicht erlaubt — bitte in den Einstellungen des Telefons (App → Berechtigungen → Kamera) erlauben, oder den Code manuell eingeben": "Brak dostępu do kamery — zezwól na nią w ustawieniach telefonu (Aplikacja → Uprawnienia → Kamera) lub wprowadź kod ręcznie",
     // 09.10.2026 - lot 524 : le mois clos saute et nomme, le montant refuse dit son motif
     "Monat geschlossen, keine Fälligkeit angelegt": "Miesiąc zamknięty, nie utworzono raty",
     "Der Betrag muss größer als 0 sein, nichts wurde gespeichert.": "Kwota musi być większa niż 0, nic nie zostało zapisane.",
@@ -54044,6 +54068,12 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Dokumenty tracące ważność przed zaplanowaną zmianą",
   },
   "ro": {
+    "Das Mikrofon ist für diese App nicht freigegeben. Bitte in den Einstellungen des Telefons (App → Berechtigungen → Mikrofon) erlauben.": "Microfonul nu este permis pentru această aplicație. Vă rugăm să îl permiteți în setările telefonului (Aplicație → Permisiuni → Microfon).",
+    "Kein Mikrofon gefunden oder es wird gerade von einer anderen App benutzt.": "Nu a fost găsit niciun microfon sau este folosit de o altă aplicație.",
+    "Die Spracherkennung braucht eine Internetverbindung.": "Recunoașterea vocală are nevoie de o conexiune la internet.",
+    "Die Spracherkennung wurde abgebrochen.": "Recunoașterea vocală a fost întreruptă.",
+    "Dieses Gerät kann keine Sprache erkennen.": "Acest dispozitiv nu poate recunoaște vorbirea.",
+    "Kamera-Zugriff nicht erlaubt — bitte in den Einstellungen des Telefons (App → Berechtigungen → Kamera) erlauben, oder den Code manuell eingeben": "Accesul la cameră nu este permis — vă rugăm să îl permiteți în setările telefonului (Aplicație → Permisiuni → Cameră) sau să introduceți codul manual",
     // 09.10.2026 - lot 524 : le mois clos saute et nomme, le montant refuse dit son motif
     "Monat geschlossen, keine Fälligkeit angelegt": "Lună închisă, nu a fost creată nicio scadență",
     "Der Betrag muss größer als 0 sein, nichts wurde gespeichert.": "Suma trebuie să fie mai mare decât 0, nu s-a salvat nimic.",

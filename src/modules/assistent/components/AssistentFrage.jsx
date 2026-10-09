@@ -61,7 +61,7 @@ import { gliedern, sprechtext, berufFuer, grussFuer, vorname, BLOCK_SICHTBAR } f
 import { verlaufLesen, verlaufMerken, verlaufLeeren, verlaufEintrag,
   favoritenLesen, favoritUmschalten, istFavorit } from "../../../lib/assistent/gedaechtnis.js";
 import { dikatVerfuegbar, dikatErlaubt, dikatErlauben, diktieren,
-  vorlesenVerfuegbar, vorlesen, vorlesenStoppen, STIMME_GRUND } from "../stimme.js";
+  vorlesenVerfuegbar, vorlesen, vorlesenStoppen, STIMME_GRUND, diktatGrund } from "../stimme.js";
 
 
 // Clause 458 : une phrase par raison. La voix qui se tait dit laquelle,
@@ -70,7 +70,14 @@ const STIMME_TEXT = Object.freeze({
   [STIMME_GRUND.NICHT_UNTERSTUETZT]: "Dieses Gerät kann nicht vorlesen.",
   [STIMME_GRUND.KEINE_STIMME]: "Für diese Sprache ist auf dem Gerät keine Stimme installiert.",
   [STIMME_GRUND.FEHLER]: "Der Browser hat das Vorlesen abgebrochen.",
+  // 09.10.2026 : la DICTÉE se taisait aussi, `onEnde` jetait son motif.
+  diktat_verweigert: "Das Mikrofon ist für diese App nicht freigegeben. Bitte in den Einstellungen des Telefons (App → Berechtigungen → Mikrofon) erlauben.",
+  diktat_kein_mikro: "Kein Mikrofon gefunden oder es wird gerade von einer anderen App benutzt.",
+  diktat_netz: "Die Spracherkennung braucht eine Internetverbindung.",
+  diktat_fehler: "Die Spracherkennung wurde abgebrochen.",
+  diktat_nicht_verfuegbar: "Dieses Gerät kann keine Sprache erkennen.",
 });
+
 /** La question que l'assistant se pose à lui-même à l'ouverture, par profil.
  *  En allemand : la reconnaissance la lit dans les six langues, et le jour
  *  relatif (« heute ») se résout à l'heure de l'appareil. */
@@ -451,11 +458,12 @@ export default function AssistentFrage({
   };
 
   const diktatStarten = () => {
+    setStimmFehler(null);
     setHoert(true);
     diktat.current = diktieren({
       sprache, speicher: sp,
       onText: (t2, endgueltig) => { setText(t2); if (endgueltig) stellen(t2); },
-      onEnde: () => { setHoert(false); diktat.current = null; },
+      onEnde: (grund) => { setHoert(false); diktat.current = null; setStimmFehler(diktatGrund(grund)); },
     });
   };
   const mikro = () => {

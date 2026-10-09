@@ -64,9 +64,13 @@ export default function MaterialScan({ inventar = [], onErkannt, onClose, toast 
           timer = setTimeout(tick, 350);
         };
         tick();
-      } catch {
-        toast && toast(tt("Kamera nicht verfügbar — bitte Code manuell eingeben"), "warn");
+      // 09.10.2026 : un REFUS d'accès n'est pas une caméra absente, et la
+      // personne ne peut le lever que si l'écran le lui dit.
+      } catch (e) {
+        const verweigert = e && (e.name === "NotAllowedError" || e.name === "SecurityError");
         setKamera(false);
+        toast && toast(!verweigert ? tt("Kamera nicht verfügbar — bitte Code manuell eingeben")
+          : tt("Kamera-Zugriff nicht erlaubt — bitte in den Einstellungen des Telefons (App → Berechtigungen → Kamera) erlauben, oder den Code manuell eingeben"), "warn");
       }
     })();
     return () => { stop = true; if (timer) clearTimeout(timer); stopKamera(); };
