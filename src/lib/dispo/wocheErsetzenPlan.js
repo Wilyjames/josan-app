@@ -1,0 +1,163 @@
+// ============================================================
+//  WORTLAUT 527 : UNE SEULE SEMAINE REMPLACÉE PAR LE CLASSEUR DE LA DISPO.
+//
+//  L'ORDRE, MOT POUR MOT. Wilfrid, CEO, 09.10.2026 vers 13 h 20, avec le
+//  classeur « Einsatzplanung Dispo 2026 (7).xlsx » : « dsponieren ce plan dans
+//  le KW 42. adapte et n oublie aucune info..,,le kw42 doit a 100% entprechen
+//  ce plan », puis « corrige ».
+//
+//  LA PARTIE PURE. L'outil `scripts/dispo/woche-ersetzen.mjs` lit la base et
+//  écrit ; ici on décide, sans base, ce qui s'écrit. Le banc lit ce fichier.
+//
+//  CE QUE « ADAPTER » VEUT DIRE ICI, ET RIEN DE PLUS. Le contenu de la semaine
+//  est celui du classeur, case pour case. Deux gestes seulement s'ajoutent, et
+//  tous deux sont déjà des décisions de Wilfrid ou des liens que l'écran garde :
+//    ① LES NOMS DÉJÀ TRANCHÉS (`NAMEN_ENTSCHIEDEN`). La clause 432 a décidé
+//       que « Demeuni Prado Dimitri » s'écrit « Dimitri Deumeni », le nom de sa
+//       fiche (0pufre4). Le classeur écrit encore l'ancien : sans ce geste, le
+//       remplacement défairait une décision de Wilfrid.
+//    ② L'IDENTIFIANT DE LA SCHICHT (`sid`) GARDÉ quand la même Schicht existe
+//       déjà dans la base : même jour, même Baustelle, même A-Nummer, même
+//       heure. Les Leistungsnachweise et Checklisten dérivés (clause 516) se
+//       rattachent par ce `sid` ; une Schicht identique qui changerait de `sid`
+//       laisserait ses documents orphelins. Une correspondance AMBIGUË (deux
+//       candidats d'un côté ou de l'autre) ne garde rien : un nouveau `sid`
+//       vaut mieux qu'un document posé sur la mauvaise Schicht.
+// ============================================================
+import { unpackWeek } from "../woche.js";
+
+const t = (v) => String(v == null ? "" : v).trim();
+const norm = (v) => t(v).toLowerCase().replace(/\s+/g, " ");
+
+/** Les noms que Wilfrid a déjà tranchés. `von` est l'écriture du classeur. */
+export const NAMEN_ENTSCHIEDEN = Object.freeze([
+  Object.freeze({ von: "Demeuni Prado Dimitri", nach: "Dimitri Deumeni", maId: "0pufre4", klausel: 432 }),
+]);
+
+/** ① Applique les noms tranchés sur une semaine DÉPLIÉE. Rend la liste des cases touchées. */
+export function namenAnwenden(week, namen = NAMEN_ENTSCHIEDEN) {
+  const treffer = [];
+  (week.blocks || []).forEach((b, bi) => (b.pers || []).forEach((p, pi) => (p.perDay || []).forEach((x, d) => {
+    if (!x) return;
+    for (const n of namen) {
+      if (norm(x.gemeldet) === norm(n.von)) { x.gemeldet = n.nach; if (n.maId) x.maId = n.maId; treffer.push({ bi, pi, d, feld: "gemeldet", von: n.von, nach: n.nach }); }
+      if (norm(x.abgerechnet) === norm(n.von)) { x.abgerechnet = n.nach; if (n.maId) x.abMaId = n.maId; treffer.push({ bi, pi, d, feld: "abgerechnet", von: n.von, nach: n.nach }); }
+    }
+  })));
+  return treffer;
+}
+
+const aktiv = (D) => !!(D && (t(D.uhrzeit) || t(D.kunde) || t(D.anr)));
+const titelAm = (b, d) => t((b.titles || [])[d]) || t((b.titles || []).find(Boolean));
+const schluessel = (b, d) => [d, norm(titelAm(b, d)), norm(b.days[d].anr), norm(b.days[d].uhrzeit).replace(/\s/g, "")].join("|");
+
+/** ② Garde le `sid` des Schichten identiques. `alt` et `neu` sont DÉPLIÉES ; `neu` est modifiée. */
+export function sidsUebernehmen(alt, neu) {
+  const sammeln = (week) => {
+    const m = new Map();
+    (week.blocks || []).forEach((b, bi) => (b.days || []).forEach((D, d) => {
+      if (!aktiv(D) || !t(D.sid)) return;
+      const k = schluessel(b, d);
+      if (!m.has(k)) m.set(k, []);
+      m.get(k).push({ bi, d, sid: D.sid });
+    }));
+    return m;
+  };
+  const a = sammeln(alt || { blocks: [] }), n = sammeln(neu);
+  const behalten = [], mehrdeutig = [];
+  for (const [k, liste] of n) {
+    const vor = a.get(k);
+    if (!vor) continue;
+    if (vor.length !== 1 || liste.length !== 1) { mehrdeutig.push({ schluessel: k, alt: vor.length, neu: liste.length }); continue; }
+    const z = liste[0];
+    neu.blocks[z.bi].days[z.d].sid = vor[0].sid;
+    behalten.push({ bi: z.bi, d: z.d, sid: vor[0].sid });
+  }
+  return { behalten, mehrdeutig };
+}
+
+/** Le compte d'une semaine COMPACTE (forme de la base) ou dépliée. */
+export function wocheZaehlen(week, schonEntpackt = false) {
+  const w = schonEntpackt ? week : unpackWeek(week || {});
+  const blocks = (w && w.blocks) || [];
+  let schichten = 0, personen = 0, material = 0, mitId = 0;
+  const baustellen = new Set();
+  for (const b of blocks) {
+    (b.days || []).forEach((D, d) => { if (aktiv(D)) { schichten += 1; baustellen.add(titelAm(b, d)); } });
+    for (const p of b.pers || []) for (const x of p.perDay || []) {
+      if (t(x && x.gemeldet) || t(x && x.abgerechnet)) personen += 1;
+      if (t(x && x.maId) || t(x && x.abMaId)) mitId += 1;
+    }
+    material += (b.mat || []).filter((m) => t(m && m.name)).length;
+  }
+  return { kaesten: blocks.length, schichten, personen, material, zellenMitId: mitId, baustellen: [...baustellen].filter(Boolean).sort() };
+}
+
+/** Les Schichten (jour, Baustelle, heure, A-Nr) présentes avant et absentes après, et l'inverse. */
+export function schichtenVergleich(alt, neu) {
+  const liste = (w) => {
+    const s = new Map();
+    for (const b of (w && w.blocks) || []) (b.days || []).forEach((D, d) => { if (aktiv(D)) { const k = schluessel(b, d); s.set(k, (s.get(k) || 0) + 1); } });
+    return s;
+  };
+  const a = liste(alt), n = liste(neu);
+  const weg = [], neuDa = [];
+  for (const [k, c] of a) for (let i = (n.get(k) || 0); i < c; i++) weg.push(k);
+  for (const [k, c] of n) for (let i = (a.get(k) || 0); i < c; i++) neuDa.push(k);
+  return { weg, neu: neuDa };
+}
+
+// ============================================================
+//  ③ LES NOMS RATTACHÉS À LEUR FICHE, SELON LA RÈGLE DE L'APPLICATION.
+//
+//  Wilfrid, 09.10.2026 : « u dois le faire selon les aufforderung de l app ».
+//  La règle de la maison : un nom du plan désigne une fiche s'il lui est
+//  ÉGAL, casse mise à part (`namensSchluessel`, n°321 et n°345) ; sinon la
+//  porte du planning le refuse (n°343, « Kein Mitarbeiter mit diesem Namen »)
+//  et la paie, qui retrouve l'homme PAR SON NOM, perd sa ligne. Le classeur
+//  écrit souvent les noms dans un autre ordre (« Reza, Ansari »).
+//
+//  Trois paliers, et seulement trois :
+//    · égal à une seule fiche : le nom de la fiche et son identifiant ;
+//    · les MÊMES mots dans un autre ordre (virgules ôtées), une seule fiche :
+//      même geste, et la ligne est imprimée comme « réordonné » ;
+//    · sinon RIEN n'est inventé : le nom reste tel que le classeur l'écrit,
+//      sans identifiant, et l'outil le liste avec les fiches qui partagent un
+//      mot avec lui, pour que Wilfrid tranche. Deviner une faute de frappe
+//      serait poser un homme sur la Schicht d'un autre.
+// ============================================================
+const woerter = (v) => t(v).toLowerCase().replace(/[,;]/g, " ").split(/\s+/).filter(Boolean);
+const wortSchluessel = (v) => woerter(v).sort().join(" ");
+
+export function namenZuordnen(week, mitarbeiter) {
+  const fiches = (mitarbeiter || []).filter((m) => m && t(m.name) && t(m.id));
+  const exakt = new Map(), umgestellt = new Map();
+  for (const m of fiches) {
+    const a = norm(m.name), b = wortSchluessel(m.name);
+    exakt.set(a, [...(exakt.get(a) || []), m]);
+    umgestellt.set(b, [...(umgestellt.get(b) || []), m]);
+  }
+  const bericht = new Map();
+  const melden = (roh, art, ma, kandidaten) => {
+    const k = `${art}|${roh}`;
+    const e = bericht.get(k) || { roh, art, nach: ma ? t(ma.name) : roh, maId: ma ? ma.id : "", zellen: 0, kandidaten: kandidaten || [] };
+    e.zellen += 1; bericht.set(k, e);
+  };
+  for (const b of week.blocks || []) for (const p of b.pers || []) for (const x of p.perDay || []) {
+    if (!x) continue;
+    for (const [feld, idFeld] of [["gemeldet", "maId"], ["abgerechnet", "abMaId"]]) {
+      const roh = t(x[feld]);
+      if (!roh) continue;
+      if (t(x[idFeld])) { melden(roh, "schon-entschieden", { name: roh, id: x[idFeld] }); continue; }
+      const e = exakt.get(norm(roh)) || [];
+      if (e.length === 1) { x[feld] = t(e[0].name); x[idFeld] = e[0].id; melden(roh, "gleich", e[0]); continue; }
+      const u = umgestellt.get(wortSchluessel(roh)) || [];
+      if (e.length === 0 && u.length === 1) { x[feld] = t(u[0].name); x[idFeld] = u[0].id; melden(roh, "umgestellt", u[0]); continue; }
+      if (e.length > 1 || u.length > 1) { melden(roh, "mehrdeutig", null, [...e, ...u].map((m) => `${t(m.name)} (${m.id})`)); continue; }
+      const w = new Set(woerter(roh).filter((s) => s.length >= 4));
+      const kand = fiches.filter((m) => woerter(m.name).some((s) => w.has(s))).map((m) => `${t(m.name)} (${m.id})`);
+      melden(roh, "unbekannt", null, kand);
+    }
+  }
+  return [...bericht.values()];
+}

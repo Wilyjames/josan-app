@@ -2,17 +2,17 @@
 
 Genere par scripts/v10/loi/wortlaut-abdeckung.mjs — ne pas editer a la
 main : ce fichier est un CALCUL, la source est le Wortlaut et le code.
-Compile le 2026-10-09 01:17.
+Compile le 2026-10-09 13:35.
 
 ## Le compte
 
-509 entrees marquees dans le Wortlaut, dont 5 aux numeros
+510 entrees marquees dans le Wortlaut, dont 5 aux numeros
 ambigus d'avant la numerotation continue (section dediee). Sur les
-autres, 502 portent au moins une preuve (citation au code
+autres, 503 portent au moins une preuve (citation au code
 livre, Revier a la table, dossier) ; 2 n'en portent AUCUNE : la
 premiere dette de la Campagne Zero, listee ci-dessous.
 
-Et sur ces 502, 134 ne tiennent qu'a une REVENDICATION de Revier,
+Et sur ces 503, 133 ne tiennent qu'a une REVENDICATION de Revier,
 sans une seule citation au code ni un dossier. Ce n'est pas une dette (le
 travail hors de src, clause 491, n'a pas d'autre preuve possible), mais ce
 n'est pas la meme chose qu'une preuve qu'on peut aller lire : elles ont leur
@@ -150,7 +150,6 @@ aller lire, et le compte ne doit pas monter en silence.
 428 · LE STAGING ET LA PRODUCTION PORTENT LA MÊME VERSION. Reçu le
 429 · LE STAGING ET LA PRODUCTION SONT IDENTIQUES À 100 %. Reçu le
 431 · CE QUI A ÉTÉ DEMANDÉ N'EST PAS FAIT : LA FENÊTRE S'ARRÊTE ET DEMANDE
-432 · LE NOM EN KW 42 S'ÉCRIT MAINTENANT EN PRODUCTION : « Demeuni Prado
 434 · LE CLASSEUR « Einsatzplanung Dispo 2026 (3).xlsx » DU DOSSIER Downloads,
 438 · TOUT CE QUI RESTE SE FAIT EN UNE FOIS, PAR DES AGENTS LANCÉS EN
 439 · CE QUE LA COORDINATION FAIT MAINTENANT ET TOUT CE QUI RESTE EST CONFIÉ
@@ -595,7 +594,7 @@ aller lire, et le compte ne doit pas monter en silence.
 | 429 | LE STAGING ET LA PRODUCTION SONT IDENTIQUES À 100 %. Reçu le | Revier seul | FENSTER-Koordination (Ketten: Staging und Produktion zu 100 % identisch) | 0 | — |
 | 430 | LE MODULE JOSAN-ASSISTANT EST REDESSINÉ : LA POLICE, LES ÉCRITURES, ET | code | — | 2 | — |
 | 431 | CE QUI A ÉTÉ DEMANDÉ N'EST PAS FAIT : LA FENÊTRE S'ARRÊTE ET DEMANDE | Revier seul | FENSTER-Koordination (was verlangt und nicht gemacht ist: das Fenster haelt an und fragt) | 0 | — |
-| 432 | LE NOM EN KW 42 S'ÉCRIT MAINTENANT EN PRODUCTION : « Demeuni Prado | Revier seul | FENSTER-Koordination (KW 42: der Name wird in Produktion geschrieben) | 0 | — |
+| 432 | LE NOM EN KW 42 S'ÉCRIT MAINTENANT EN PRODUCTION : « Demeuni Prado | code | FENSTER-Koordination (KW 42: der Name wird in Produktion geschrieben) | 2 | — |
 | 433 | KW 41 ET 42 : SAUVEGARDER, EFFACER COMPLÈTEMENT TOUT CE QUI ÉTAIT LÀ, | code | FENSTER-Koordination (KW 41 und 42: sichern, leeren, neu einspielen) | 1 | — |
 | 434 | LE CLASSEUR « Einsatzplanung Dispo 2026 (3).xlsx » DU DOSSIER Downloads, | Revier seul | FENSTER-Import (w440-import: die Mappe aus Downloads) | 0 | — |
 | 435 | DANS LE WOCHENPLAN, ON PEUT EFFACER UNE BAUSTELLE (UN KASTEN ENTIER) ET | code | — | 10 | — |
@@ -679,7 +678,7 @@ aller lire, et le compte ne doit pas monter en silence.
 | 513 | LA SIGNATURE DU BAUÜBERWACHER DOIT ÊTRE LA PLUS SIMPLE POSSIBLE ; À | code | — | 6 | — |
 | 514 | LA MARQUE « GEPLANT » SUR LES LIGNES D'UN LEISTUNGSNACHWEIS NE BLOQUE | code | — | 9 | — |
 | 515 | SUPPRIMER COMPLÈTEMENT TOUTE LA PLANIFICATION DE LA KW 41 EN | code | — | 3 | — |
-| 516 | EN PRODUCTION, SUR LES VRAIES DONNÉES, IL N'Y A TOUJOURS PAS | code | — | 5 | — |
+| 516 | EN PRODUCTION, SUR LES VRAIES DONNÉES, IL N'Y A TOUJOURS PAS | code | — | 6 | — |
 | 517 | LA SEITENABDECKUNG CONTINUE, PUIS WILFRID TESTE SUR L ÉCRAN. Reçu le 08.10.2026, après 473, 497 et 500. État : | code | — | 3 | — |
 | 518 | L'ÜBERSICHT DU QUALITÄTSMANAGER ENTRE DANS L'INVENTAIRE DU | code | — | 3 | — |
 | 519 | UN MITARBEITER PORTE PLUSIEURS FONCTIONS À LA FOIS, ET SA ZUORDNUNG | code | — | 2 | — |
@@ -688,3 +687,4 @@ aller lire, et le compte ne doit pas monter en silence.
 | 522 | CORRIGER ET DÉPLOYER. Reçu le 08.10.2026 à 22 h 32. L'objet de la | code | — | 1 | — |
 | 523 | LE KRAFTSTOFF A UN DOSSIER PAR MITARBEITER QUI ARCHIVE SA | aucune | — | 0 | — |
 | 525 | LE MATÉRIEL LOUÉ SE FAIT DANS L'APP ; CHAQUE PROFIL A SON POSTFACH | aucune | — | 0 | — |
+| 527 | LA KW 42 EST REMPLACÉE PAR L'ONGLET « 12.10.26-18.10.26 » DU CLASSEUR, SELON LES EXIGENCES DE L'APPLICATION. Ce | code | — | 2 | — |
