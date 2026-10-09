@@ -1,6 +1,9 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    "Zugang suchen (E-Mail, Rolle) …": "Rechercher un accès (e-mail, rôle) …",
+    "Zugang suchen": "Rechercher un accès",
+    "Kein Zugang gefunden": "Aucun accès trouvé",
     "Mitarbeiter suchen (Name, E-Mail, Telefon) …": "Rechercher un employé (nom, e-mail, téléphone) …",
     "Mitarbeiter suchen": "Rechercher un employé",
     "Suche leeren": "Effacer la recherche",

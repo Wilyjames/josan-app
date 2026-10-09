@@ -42,4 +42,14 @@ describe("Stammdaten · la recherche d'un Mitarbeiter", () => {
     expect(app).toMatch(/sd\.mitarbeiter\.map\(\(m,i\)=>!maPasst\(m,maSuche\)\?null:/);
     expect(app).toMatch(/data-anker="stammdaten\.mitarbeiter-suche"/);
   });
+
+  it("« même dans l'Einladung » : les Zugänge de TEAM & ROLLEN se cherchent par e-mail et par rôle", () => {
+    const app = readFileSync(new URL("../../legacy/App.jsx", import.meta.url), "utf8");
+    expect(app).toMatch(/data-anker="konto\.zugang-suche"/);
+    expect(app).toMatch(/const kontoPasst=\(p\)=>maPasst\(\{email:p\.email,name:droleListe\(p\)/);
+    expect(app).toMatch(/roleKontenGefiltert\.map\(p=>/);
+    // Le rôle se cherche par son libellé : « einsatz » trouve un Einsatzleiter.
+    expect(maPasst({ email: "chef@example.org", name: "Einsatzleitung Lohnbuchhaltung" }, "einsatz")).toBe(true);
+    expect(maPasst({ email: "chef@example.org", name: "Einsatzleitung" }, "lohn")).toBe(false);
+  });
 });

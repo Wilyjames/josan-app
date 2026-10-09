@@ -17260,6 +17260,12 @@ function KontoView({account,drole,data,toast,demoOn,dispoProfiles,setDispoProfil
     catch(e){setKonten([]);setKontenFehler((e&&e.message)||tt("Dieser Bereich konnte nicht geladen werden."));toast&&toast(e.message,"warn");}};
   useEffect(()=>{if(isAdmin)loadKonten(); },[]);
   const roleKonten=(konten||[]).filter(p=>p.role==="disposition");
+  // 09.10.2026 : « la recherche même dans l'Einladung » — les Zugänge de la
+  // Disposition se cherchent par e-mail ou par rôle, comme la liste des
+  // Mitarbeiter (lib/maSuche.js).
+  const [kontoSuche,setKontoSuche]=useState("");
+  const kontoPasst=(p)=>maPasst({email:p.email,name:droleListe(p).map(d=>tt(DROLE_LABEL[d]||d)).join(" ")},kontoSuche);
+  const roleKontenGefiltert=roleKonten.filter(kontoPasst);
   const mine=(p)=>!!(account?.email&&p.email&&p.email.toLowerCase()===account.email.toLowerCase());
   const inviteRole=async()=>{if(!nrEmail)return toast&&toast("E-Mail eingeben","warn");
     const ziel=nrEmail.trim();
@@ -17538,10 +17544,17 @@ function KontoView({account,drole,data,toast,demoOn,dispoProfiles,setDispoProfil
           <button className="btn-ghost sm" onClick={()=>setRollenEdit(null)}>{tt("Abbrechen")}</button>
         </div>
       </div>}
+      {konten!==null&&roleKonten.length>0&&<div className="konto-suche" style={{display:"flex",gap:8,alignItems:"center",flexWrap:"wrap",marginTop:12}}>
+        <input className="inp" type="search" data-anker="konto.zugang-suche" value={kontoSuche} onChange={e=>setKontoSuche(e.target.value)}
+          placeholder={tt("Zugang suchen (E-Mail, Rolle) …")} aria-label={tt("Zugang suchen")} style={{flex:"1 1 260px",minWidth:0,maxWidth:420}}/>
+        {kontoSuche.trim()?<span className="muted" style={{fontSize:13}}>{roleKontenGefiltert.length} / {roleKonten.length}</span>:null}
+        {kontoSuche.trim()?<button type="button" className="linkbtn" onClick={()=>setKontoSuche("")}>{tt("Suche leeren")}</button>:null}
+      </div>}
       {konten===null?<div className="hint" style={{marginTop:10}}>{tt("Lädt …")}</div>:
         <div className="table-scroll" style={{marginTop:12}}><table className="tbl">
           <thead><tr><th>E-Mail</th><th>{tt("Rolle")}</th><th>{tt("Status")}</th><th/></tr></thead>
-          <tbody>{roleKonten.length?roleKonten.map(p=>(<tr key={p.id}>
+          <tbody>{roleKonten.length&&!roleKontenGefiltert.length?<tr><td colSpan={4} className="hint">{tt("Kein Zugang gefunden")}</td></tr>
+            :roleKontenGefiltert.length?roleKontenGefiltert.map(p=>(<tr key={p.id}>
             <td>{p.email}{mine(p)&&<span className="hint" style={{marginLeft:6}}>({tt("du")})</span>}</td>
             <td><div style={{display:"flex",flexWrap:"wrap",gap:4,alignItems:"center"}}>
               {droleListe(p).map(d=><span key={d} className="wchip" title={tt(DROLE_LABEL[d]||d)}>{DROLE_IC[d]||"•"} {tt(DROLE_LABEL[d]||d)}</span>)}
