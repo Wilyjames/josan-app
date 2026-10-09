@@ -13538,6 +13538,9 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Justificatifs qui expirent avant une vacation planifiée",
   },
   "en": {
+    "Zugang suchen (E-Mail, Rolle) …": "Search access (email, role) …",
+    "Zugang suchen": "Search access",
+    "Kein Zugang gefunden": "No access found",
     "Mitarbeiter suchen (Name, E-Mail, Telefon) …": "Search employees (name, email, phone) …",
     "Mitarbeiter suchen": "Search employees",
     "Suche leeren": "Clear search",
@@ -27051,6 +27054,9 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Certificates expiring before a planned shift",
   },
   "tr": {
+    "Zugang suchen (E-Mail, Rolle) …": "Erişim ara (e-posta, rol) …",
+    "Zugang suchen": "Erişim ara",
+    "Kein Zugang gefunden": "Erişim bulunamadı",
     "Mitarbeiter suchen (Name, E-Mail, Telefon) …": "Çalışan ara (ad, e-posta, telefon) …",
     "Mitarbeiter suchen": "Çalışan ara",
     "Suche leeren": "Aramayı temizle",
@@ -40564,6 +40570,9 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Planlanan bir vardiyadan önce süresi dolan belgeler",
   },
   "pl": {
+    "Zugang suchen (E-Mail, Rolle) …": "Szukaj dostępu (e-mail, rola) …",
+    "Zugang suchen": "Szukaj dostępu",
+    "Kein Zugang gefunden": "Nie znaleziono dostępu",
     "Mitarbeiter suchen (Name, E-Mail, Telefon) …": "Szukaj pracownika (imię i nazwisko, e-mail, telefon) …",
     "Mitarbeiter suchen": "Szukaj pracownika",
     "Suche leeren": "Wyczyść wyszukiwanie",
@@ -54083,6 +54092,9 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Dokumenty tracące ważność przed zaplanowaną zmianą",
   },
   "ro": {
+    "Zugang suchen (E-Mail, Rolle) …": "Caută acces (e-mail, rol) …",
+    "Zugang suchen": "Caută acces",
+    "Kein Zugang gefunden": "Niciun acces găsit",
     "Mitarbeiter suchen (Name, E-Mail, Telefon) …": "Caută angajat (nume, e-mail, telefon) …",
     "Mitarbeiter suchen": "Caută angajat",
     "Suche leeren": "Șterge căutarea",

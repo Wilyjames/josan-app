@@ -17546,7 +17546,7 @@ function KontoView({account,drole,data,toast,demoOn,dispoProfiles,setDispoProfil
       </div>}
       {konten!==null&&roleKonten.length>0&&<div className="konto-suche" style={{display:"flex",gap:8,alignItems:"center",flexWrap:"wrap",marginTop:12}}>
         <input className="inp" type="search" data-anker="konto.zugang-suche" value={kontoSuche} onChange={e=>setKontoSuche(e.target.value)}
-          placeholder={tt("Zugang suchen (E-Mail, Rolle) …")} aria-label={tt("Zugang suchen")} style={{flex:"1 1 260px",minWidth:0,maxWidth:420}}/>
+          placeholder={tt("Zugang suchen (E-Mail, Rolle) …")} aria-label={tt("Zugang suchen")} style={{flex:"1 1 auto"}}/>
         {kontoSuche.trim()?<span className="muted" style={{fontSize:13}}>{roleKontenGefiltert.length} / {roleKonten.length}</span>:null}
         {kontoSuche.trim()?<button type="button" className="linkbtn" onClick={()=>setKontoSuche("")}>{tt("Suche leeren")}</button>:null}
       </div>}
@@ -18759,7 +18759,7 @@ function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImport,drol
         return <div className="ma-suche" style={{display:"flex",gap:8,alignItems:"center",flexWrap:"wrap",margin:"0 0 10px"}}>
           <input className="inp" type="search" data-anker="stammdaten.mitarbeiter-suche" value={maSuche} onChange={e=>setMaSuche(e.target.value)}
             placeholder={tt("Mitarbeiter suchen (Name, E-Mail, Telefon) …")} aria-label={tt("Mitarbeiter suchen")}
-            style={{flex:"1 1 260px",minWidth:0,maxWidth:420}}/>
+            style={{flex:"1 1 auto"}}/>
           {maSuche.trim()?<span className="muted" style={{fontSize:13}}>{n} / {alle}</span>:null}
           {maSuche.trim()?<button type="button" className="linkbtn" onClick={()=>setMaSuche("")}>{tt("Suche leeren")}</button>:null}
           {maSuche.trim()&&!n?<span className="muted" style={{fontSize:13}}>{tt("Kein Mitarbeiter gefunden")}</span>:null}
