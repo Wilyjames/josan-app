@@ -385,160 +385,109 @@ export function rowsToWeek(tag, schichtRows) {
 }
 
 // ============================================================
-//  Backend TABLES — écrit/lit baustellen/schichten/zuweisungen (+ material)
+//  10.10.2026 · Wortlaut 532, domaine 1 — LA SEMAINE DANS LES TABLES, PAR
+//  DEUX FONCTIONS SERVEUR (migration 20261010100000).
+//
+//  L'ancien chemin (`writeWeekTables`) écrivait en une dizaine de requêtes
+//  séparées — upsert, purge, réinsertion — et une coupure au milieu laissait
+//  les tables à moitié copiées. Il n'avait jamais tourné en production
+//  (tables vides, lu le 10.10). Il est remplacé par :
+//    · `plan_woche_schreiben` : UNE transaction, Kasten par Kasten. Elle
+//      n'écrit que les Kästen que CE client a changés par rapport à ce qu'il a
+//      lu, et refuse avec un code si un autre a changé le même Kasten (ou la
+//      structure de la semaine) depuis la lecture ;
+//    · `plan_woche_lesen` : la semaine compacte relue (forme `packWeek`), et
+//      les empreintes lues, à renvoyer à la prochaine écriture.
+//  Concept : docs/KONZEPT-TABELLEN-MIGRATION-2026-10-10.md §3.
 // ============================================================
-const inList = (keys) => `(${keys.map((k) => `"${String(k).replace(/"/g, "")}"`).join(",")})`;
 const wurf = (error, wo) => { if (error) throw new Error(`${wo}: ${error.message || error}`); };
 
-async function writeWeekTables(week) {
-  const rows = weekToRows(week);
-  if (!rows) return; // semaine sans monday : rien à projeter
+/** Ce que CETTE page a lu au serveur, par tag : les empreintes de la
+ *  structure et de chaque Kasten. C'est la condition de l'écriture suivante :
+ *  le serveur n'écrit que les Kästen qui en diffèrent. `null` (ou absent) :
+ *  rien n'a été lu des tables pour ce tag. */
+const _gelesen = new Map();
+
+/** Les refus du serveur, dits en clair. Une phrase par code, et aucune ne
+ *  promet ce qui n'arrive pas : la semaine n'est PAS rechargée à l'écran ; la
+ *  prochaine sauvegarde relit le serveur et fusionne (W2). */
+export const PLAN_TABELLEN_REFUS = Object.freeze({
+  kasten_geaendert: "Dieser Kasten wurde gerade von jemand anderem geändert. Beim nächsten Speichern wird zusammengeführt.",
+  struktur_geaendert: "Die Woche wurde gerade umgebaut (Kasten hinzugefügt, entfernt oder verschoben). Beim nächsten Speichern wird zusammengeführt.",
+  erst_lesen: "Die Woche muss zuerst neu geladen werden.",
+  woche_ohne_montag: "Diese Woche hat keinen Montag und kann nicht in die Tabellen geschrieben werden.",
+});
+
+/** La semaine dépliée relue des tables, ou `null` si elle n'y est pas encore. */
+async function tabellenLesen(tag) {
   const supabase = await sb();
-
-  // 1) Baustellen (idempotent par source_key).
-  const { data: bsts, error: e1 } = await supabase.from("baustellen")
-    .upsert(rows.baustellen, { onConflict: "source_key" }).select("id,source_key");
-  wurf(e1, "baustellen");
-  const bstId = new Map((bsts || []).map((b) => [b.source_key, b.id]));
-
-  // 2) Schichten (idempotent par source_key) — on récupère id + version
-  //    (la version courante sert de bestaetigte_version : Zuweisungen vertes,
-  //    conformément à §6.3 « Zuweisungen migrées = bestaetigt »).
-  const schichtRows = rows.schichten.map((s) => ({
-    source_key: s.source_key, baustelle_id: bstId.get(s.baustelle_source_key),
-    datum: s.datum, von: s.von, bis: s.bis, typ: s.typ,
-    status: s.status, kritisch: s.kritisch, notiz: s.notiz,
-  }));
-  let schichtIds = new Map(), schichtVersion = new Map();
-  if (schichtRows.length) {
-    const { data: schs, error: e2 } = await supabase.from("schichten")
-      .upsert(schichtRows, { onConflict: "source_key" }).select("id,source_key,version");
-    wurf(e2, "schichten");
-    schichtIds = new Map((schs || []).map((s) => [s.source_key, s.id]));
-    schichtVersion = new Map((schs || []).map((s) => [s.source_key, s.version]));
-  }
-
-  // 3) Schichten disparus de la semaine → suppression (cascade zuweisungen).
-  const del = supabase.from("schichten").delete().like("source_key", `plan:${week.tag}:%`);
-  const { error: e3 } = rows.schichten.length
-    ? await del.not("source_key", "in", inList(rows.schichten.map((s) => s.source_key)))
-    : await del;
-  wurf(e3, "schichten (purge)");
-
-  const ids = [...schichtIds.values()];
-  if (!ids.length) return;
-
-  // 4) Mitarbeiter : résolution par nom, fiches minimales sinon (§6 :
-  //    quelle='migration', source_key idempotent, fusion des doublons en P5).
-  const namen = [...new Set(rows.schichten.flatMap((s) => s._zuweisungen.map((z) => z.name)))];
-  const maId = new Map();
-  if (namen.length) {
-    const { data: mas, error: e4 } = await supabase.from("mitarbeiter")
-      .select("id,name").in("name", namen).is("deleted_at", null);
-    wurf(e4, "mitarbeiter");
-    (mas || []).forEach((m) => maId.set(m.name, m.id));
-    const fehlend = namen.filter((n) => !maId.has(n));
-    if (fehlend.length) {
-      // INSERT simple (pas d'upsert DO UPDATE : les rôles planificateurs n'ont
-      // que la policy INSERT scoped quelle='migration' — un conflit source_key
-      // résiduel remonte dans le journal de réconciliation, c'est voulu).
-      const { data: neu, error: e5 } = await supabase.from("mitarbeiter")
-        .insert(fehlend.map((n) => ({ name: n, quelle: "migration",
-          migration_status: "review", source_key: "ma:" + slug(n) })))
-        .select("id,name");
-      wurf(e5, "mitarbeiter (anlegen)");
-      (neu || []).forEach((m) => maId.set(m.name, m.id));
-    }
-  }
-
-  // 5) Zuweisungen : miroir complet de la semaine (KV = vérité) — remplacement.
-  const { error: e6 } = await supabase.from("zuweisungen").delete().in("schicht_id", ids);
-  wurf(e6, "zuweisungen (purge)");
-  const zuwRows = [];
-  for (const s of rows.schichten) {
-    const sid = schichtIds.get(s.source_key);
-    const gesehen = new Set();
-    for (const z of s._zuweisungen) {
-      const mid = maId.get(z.name);
-      if (!sid || !mid || gesehen.has(mid)) continue; // unique(schicht, ma)
-      gesehen.add(mid);
-      zuwRows.push({ schicht_id: sid, mitarbeiter_id: mid, funktion: z.funktion,
-        mit_auto: z.mit_auto, status: "bestaetigt",
-        bestaetigte_version: schichtVersion.get(s.source_key) || 1 });
-    }
-  }
-  if (zuwRows.length) {
-    const { error: e7 } = await supabase.from("zuweisungen").insert(zuwRows);
-    wurf(e7, "zuweisungen");
-  }
-
-  // 6) Matériel : catalogue par nom (unique), puis mouvements en remplacement.
-  const matNamen = [...new Set(rows.schichten.flatMap((s) => s._material.map((m) => m.name)))];
-  const { error: e8 } = await supabase.from("material_bewegungen").delete().in("schicht_id", ids);
-  wurf(e8, "material_bewegungen (purge)");
-  if (matNamen.length) {
-    // Catalogue : select puis insert des manquants (pas d'upsert DO UPDATE —
-    // les planificateurs n'ont que l'INSERT via material.planen, le catalogue
-    // lui-même appartient à la Materialwirtschaft).
-    const { data: kat, error: e9 } = await supabase.from("material_katalog")
-      .select("id,name").in("name", matNamen);
-    wurf(e9, "material_katalog");
-    const katId = new Map((kat || []).map((k) => [k.name, k.id]));
-    const katFehlend = matNamen.filter((n) => !katId.has(n));
-    if (katFehlend.length) {
-      const { data: neuKat, error: e9b } = await supabase.from("material_katalog")
-        .insert(katFehlend.map((n) => ({ name: n }))).select("id,name");
-      wurf(e9b, "material_katalog (anlegen)");
-      (neuKat || []).forEach((k) => katId.set(k.name, k.id));
-    }
-    const bewRows = rows.schichten.flatMap((s) => s._material.map((m) => ({
-      material_id: katId.get(m.name), schicht_id: schichtIds.get(s.source_key),
-      baustelle_id: bstId.get(s.baustelle_source_key),
-      richtung: "hin", menge: m.menge, status: m.status, standort: m.standort,
-    })).filter((r) => r.material_id && r.schicht_id));
-    if (bewRows.length) {
-      const { error: e10 } = await supabase.from("material_bewegungen").insert(bewRows);
-      wurf(e10, "material_bewegungen");
-    }
-  }
+  const { data, error } = await supabase.rpc("plan_woche_lesen", { p_tag: tag });
+  wurf(error, "plan_woche_lesen");
+  if (!data || !data.woche) { _gelesen.delete(tag); return null; }
+  _gelesen.set(tag, data.gelesen || null);
+  return unpackWeek(data.woche);
 }
 
-async function readWeekTables(tag) {
+/** Écrit la semaine dans les tables (une transaction) et rend la semaine
+ *  RELUE du serveur, qui porte aussi ce que les autres ont écrit sur les
+ *  autres Kästen. Un refus lève une erreur qui porte son `code`. */
+async function tabellenSchreiben(tag, week) {
   const supabase = await sb();
-  const { data, error } = await supabase.from("schichten")
-    .select("source_key,datum,von,bis,typ,status,kritisch,notiz")
-    .like("source_key", `plan:${tag}:%`).order("source_key");
-  wurf(error, "schichten (lecture)");
-  return rowsToWeek(tag, data || []);
-}
-
-async function listWeeksTables() {
-  const supabase = await sb();
-  const { data, error } = await supabase.from("schichten")
-    .select("source_key,datum").like("source_key", "plan:%");
-  wurf(error, "schichten (index)");
-  const minDatum = new Map(); // tag -> plus petit datum (ordre chronologique)
-  for (const r of data || []) {
-    const tag = String(r.source_key).split(":")[1];
-    if (!tag) continue;
-    if (!minDatum.has(tag) || r.datum < minDatum.get(tag)) minDatum.set(tag, r.datum);
+  const { data, error } = await supabase.rpc("plan_woche_schreiben", {
+    p_tag: tag, p_woche: packWeek(week), p_gelesen: _gelesen.has(tag) ? _gelesen.get(tag) : null,
+  });
+  wurf(error, "plan_woche_schreiben");
+  // Le serveur rend ce qu'il tient, refus compris : c'est la nouvelle base des
+  // empreintes, pour que l'essai suivant ne se refuse pas une seconde fois.
+  if (data && data.gelesen) _gelesen.set(tag, data.gelesen);
+  if (!data || data.ok !== true) {
+    const code = (data && data.code) || "unbekannt";
+    const e = new Error(PLAN_TABELLEN_REFUS[code] || `plan_woche_schreiben: ${code}`);
+    e.code = code;
+    e.kaesten = (data && data.kaesten) || [];
+    throw e;
   }
-  const tags = [...minDatum.keys()].sort((a, b) => (minDatum.get(a) < minDatum.get(b) ? -1 : 1));
-  return tags.length ? tags : null; // même contrat que plan:index absent
+  return unpackWeek(data.woche);
 }
 
-// ============================================================
-//  Façade — sérialise les écritures tables par tag (dual best-effort)
-// ============================================================
+/** LA COPIE KV DE L'ÉTAT DU SERVEUR. Tant que des écrans lisent `plan:week:`
+ *  et que le canal temps réel des autres navigateurs écoute le KV, la semaine
+ *  écrite au serveur doit y être recopiée dans le même geste. Elle est un
+ *  SUR-ENSEMBLE des gestes de chacun : si le compare-and-swap refuse parce
+ *  qu'un autre a écrit entre-temps, on relit (pour la version) et on réécrit
+ *  la MÊME semaine, sans rien fusionner. Un second échec ne défait pas la
+ *  saisie, enregistrée au serveur : il est dit au journal de réconciliation. */
+async function kvKopie(tag, week) {
+  try { await kv.writeWeek(tag, week); return; }
+  catch { /* version périmée : on relit et on réécrit l'état du serveur */ }
+  try {
+    await sGet("plan:week:" + tag, null);
+    await kv.writeWeek(tag, week);
+  } catch (e) { logSyncFehler(tag, e); }
+}
+
+/** Le miroir du mode 'dual' (le KV reste la vérité) : la semaine part aux
+ *  tables par la même transaction, en écrasant ce que les tables tiennent
+ *  (lecture des empreintes juste avant). Best-effort, une file par tag. */
 const tablesQueue = new Map(); // tag -> promesse de la dernière écriture
-
 function queueTablesWrite(tag, week) {
   const prev = tablesQueue.get(tag) || Promise.resolve();
   const next = prev
     .catch(() => {}) // une erreur précédente ne bloque pas la suite
-    .then(() => writeWeekTables(week));
+    .then(async () => { await tabellenLesen(tag); return tabellenSchreiben(tag, week); });
   tablesQueue.set(tag, next.catch(() => {}));
   return next;
+}
+
+/** Les semaines connues des tables, dans l'ordre de leurs lundis. */
+async function listWeeksTables() {
+  const supabase = await sb();
+  const { data, error } = await supabase.from("plan_wochen")
+    .select("tag,monday").not("kopf", "is", null).is("deleted_at", null)
+    .order("monday", { ascending: true });
+  wurf(error, "plan_wochen (index)");
+  const tags = (data || []).map((r) => r.tag).filter(Boolean);
+  return tags.length ? tags : null; // même contrat que plan:index absent
 }
 
 // ============================================================
@@ -687,8 +636,11 @@ export function planBasis(tag) {
   const p = _basis.get(tag);
   return p ? unpackWeek(p) : null;
 }
-function basisMerken(tag, week) {
-  if (!frischGelesen("plan:week:" + tag)) { _basis.delete(tag); return; }
+function basisMerken(tag, week, { vomServer = false } = {}) {
+  // Wortlaut 532 : une semaine lue ou écrite par les fonctions serveur des
+  // tables EST une lecture du serveur ; la garde de fraîcheur du KV ne la
+  // concerne pas (elle juge `plan:week:`, que ce chemin ne lit pas).
+  if (!vomServer && !frischGelesen("plan:week:" + tag)) { _basis.delete(tag); return; }
   _basis.set(tag, packWeek(week || { tag, monday: null, blocks: [] }));
 }
 /** 09.10.2026 : l'écran qui ADOPTE une semaine lue avec `{ basis: false }`
@@ -747,15 +699,17 @@ const wocheAblage = {
     }).woche;
     const backend = planungBackend();
     if (backend === "tables") {
-      // ORDRE VOULU : le KV D'ABORD (il ne peut pas échouer côté droits) —
-      // la saisie n'est JAMAIS perdue et reste rejouable par le backfill.
-      // Puis les tables, qui sont la source LUE : si elles refusent (droit
-      // manquant, contrainte), l'erreur REMONTE à l'utilisateur au lieu de
-      // lui laisser croire que c'est enregistré alors qu'il ne le reverra pas.
-      await kv.writeWeek(tag, week);
-      await queueTablesWrite(tag, week);
-      basisMerken(tag, week);   // W2 : ce qui vient de passer EST l'état serveur
-      return week;
+      // Wortlaut 532 — LA TABLE FAIT FOI, LA LIGNE D'ABORD. Le serveur écrit
+      // en une transaction les Kästen que ce geste change ; un refus (un
+      // autre a changé le même Kasten) REMONTE avec son motif et rien n'est
+      // écrit au KV. Puis la copie KV de l'état du serveur, pour les écrans
+      // qui lisent encore `plan:week:` et pour le temps réel des autres
+      // navigateurs. La semaine rendue porte aussi les gestes des autres sur
+      // les autres Kästen : c'est elle qui devient la base (W2).
+      const gespeichert = await tabellenSchreiben(tag, week);
+      await kvKopie(tag, gespeichert);
+      basisMerken(tag, gespeichert, { vomServer: true });
+      return gespeichert;
     }
     await kv.writeWeek(tag, week);
     if (backend === "dual") queueTablesWrite(tag, week).catch((e) => logSyncFehler(tag, e));
@@ -786,9 +740,12 @@ const _planungRepositoryRoh = {
       if (basis) basisMerken(tag, w);             // W2 : la base de la fusion
       return w;
     }
-    const w = await readWeekTables(tag);
+    // Wortlaut 532 : la semaine relue des tables (et ses empreintes, gardées
+    // pour l'écriture suivante). Une semaine pas encore dans les tables se lit
+    // au KV : la première écriture l'y déposera en entier.
+    const w = await tabellenLesen(tag);
     const raus = w || await kv.readWeek(tag);
-    if (basis) basisMerken(tag, raus);
+    if (basis) basisMerken(tag, raus, { vomServer: !!w });
     return raus;
   },
 

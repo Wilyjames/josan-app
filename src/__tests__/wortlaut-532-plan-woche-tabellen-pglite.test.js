@@ -1,0 +1,239 @@
+// ============================================================
+//  WORTLAUT 532, DOMAINE 1 — LA SEMAINE DANS LES TABLES, SOUS UN VRAI POSTGRES.
+//
+//  PGlite en mémoire, TOUTES les migrations du dépôt jouées dans l'ordre de la
+//  production (même décor que scripts/db-test.mjs : Vault, pg_cron, pg_net et
+//  le registre des migrations en doublures). Aucun réseau, aucun monde touché.
+//
+//  Ce que le banc tient (concept docs/KONZEPT-TABELLEN-MIGRATION-2026-10-10.md
+//  §3.1 bis) :
+//   ① aller-retour SANS PERTE : unpackWeek(lu) = unpackWeek(envoyé), tous les
+//     champs nés depuis M1 compris (sid, Zusatz, marques, Stand, Nachweis,
+//     Eigentum, ligne, Spur, Soll, ordre manuel, Zweitfunktion, lettre, Boxen) ;
+//   ② deux personnes sur DEUX Kästen différents passent toutes les deux, et la
+//     semaine finale porte les deux gestes ;
+//   ③ le MÊME Kasten changé par un autre depuis la lecture : refus nommé
+//     (kasten_geaendert), rien d'écrit, l'état du serveur rendu ;
+//   ④ la structure (Kästen ajoutés ou retirés) se juge à la semaine ;
+//   ⑤ une semaine déjà là ne s'écrit pas sans lecture (erst_lesen) ;
+//   ⑥ un compte sans plan.write est refusé ;
+//   ⑦ une Schicht réécrite garde son identifiant (rien ne se supprime puis se
+//     recrée), et aucune notification ne naît de l'écriture.
+// ============================================================
+import { describe, it, expect, beforeAll, afterAll } from "vitest";
+import fs from "node:fs";
+import path from "node:path";
+import process from "node:process";
+import { PGlite } from "@electric-sql/pglite";
+import { pgcrypto } from "@electric-sql/pglite/contrib/pgcrypto";
+import { packWeek, unpackWeek } from "../lib/woche.js";
+
+const ROOT = process.cwd();
+const MIG = path.join(ROOT, "supabase", "migrations");
+const SEED = path.join(ROOT, "supabase", "seed.sql");
+
+const DECOR = `
+  create schema if not exists extensions;
+  create extension if not exists pgcrypto schema extensions;
+  create schema if not exists vault;
+  create table vault.secrets (id uuid primary key default gen_random_uuid(), name text unique,
+    description text, secret text not null, created_at timestamptz default now());
+  create view vault.decrypted_secrets as select id, name, description, secret as decrypted_secret from vault.secrets;
+  create function vault.create_secret(new_secret text, new_name text default null,
+    new_description text default '', new_key_id uuid default null) returns uuid language sql as $$
+    insert into vault.secrets (name, description, secret) values (new_name, new_description, new_secret) returning id $$;
+  create schema if not exists cron;
+  create table cron.job (jobid bigserial primary key, jobname text unique, schedule text, command text, active boolean default true);
+  create table cron.job_run_details (runid bigserial primary key, end_time timestamptz);
+  create function cron.schedule(job_name text, schedule text, command text) returns bigint language sql as $$
+    insert into cron.job (jobname, schedule, command) values (job_name, schedule, command)
+    on conflict (jobname) do update set schedule = excluded.schedule, command = excluded.command
+    returning jobid $$;
+  create schema if not exists net;
+  create table net.aufrufe (id bigserial primary key, url text, body jsonb, headers jsonb, timeout int);
+  create table net._http_response (id bigint primary key, status_code int, timed_out boolean, error_msg text);
+  create function net.http_post(url text, body jsonb default '{}', params jsonb default '{}',
+    headers jsonb default '{}', timeout_milliseconds int default 5000) returns bigint language sql as $$
+    insert into net.aufrufe (url, body, headers, timeout) values (url, body, headers, timeout_milliseconds) returning id $$;
+  create schema if not exists supabase_migrations;
+  create table supabase_migrations.schema_migrations (version text primary key, statements text[], name text);
+`;
+const ohneSupabaseExtension = (sql) =>
+  sql.replace(/^create extension if not exists pg_(cron|net)\b[^;]*;$/gim, "-- (banc) extension retiree");
+// L'ordre réel de la production (scripts/db-test.mjs, même raison écrite là-bas).
+const VORHER = { "20260912160000_ln_und_rechnungen_prozesstabellen.sql": "20260912180000_kv_kraftstoff_fuhrpark_je_vorgang_eine_zeile.sql" };
+
+let db;
+const q = async (sql, p) => (await db.query(sql, p)).rows;
+const eins = async (sql, p) => (await q(sql, p))[0];
+const PLANER = "00000000-0000-4000-8000-0000000005a1";
+const MA = "00000000-0000-4000-8000-0000000005a2";
+
+/** Joue `fn` sous un compte connecté portant le rôle donné, puis rend la main. */
+async function als(rolle, sub, fn) {
+  const claims = JSON.stringify({ sub, user_role: rolle, role: "authenticated" });
+  await db.query("select set_config('request.jwt.claims', $1, false)", [claims]);
+  await db.query("select set_config('request.jwt.claim.sub', $1, false)", [sub]);
+  await db.exec("set role authenticated");
+  try { return await fn(); } finally {
+    await db.exec("reset role");
+    await db.query("select set_config('request.jwt.claims', '', false)");
+    await db.query("select set_config('request.jwt.claim.sub', '', false)");
+  }
+}
+const schreiben = (woche, gelesen, rolle = "einsatzplaner") => als(rolle, PLANER, async () =>
+  (await eins("select public.plan_woche_schreiben($1, $2::jsonb, $3::jsonb) as r",
+    [woche.tag, JSON.stringify(woche), gelesen ? JSON.stringify(gelesen) : null])).r);
+const lesen = (tag) => als("einsatzplaner", PLANER, async () =>
+  (await eins("select public.plan_woche_lesen($1) as r", [tag])).r);
+const fehler = async (p) => { try { await p; return null; } catch (e) { return String(e.message || e); } };
+
+// Une semaine compacte qui porte TOUT ce que packWeek sait écrire aujourd'hui.
+const TAG = "12.10-18.10.26";
+const tag7 = (sid, extra = []) => ["07:00 - 15:00", "InfraGO", "A-532", "LN-1", "", "", "Erfolgreich", "", "Treff", "Herr Muster",
+  "P-9", "", "", sid, ...extra];
+const leer7 = (sid) => ["", "", "", "", "", "", "", "", "", "", "", "", "", sid];
+const WOCHE = () => ({
+  tag: TAG, monday: "2026-10-12T00:00:00.000Z",
+  rf: ["zeileA1", "zeileB1"],
+  blocks: [
+    { a: "Bahnhofstr. 1", rn: "RE-1", t: ["Musterstrecke A", "", "", "", "", "", ""],
+      d: [tag7("sidA0", [{ betra: "Betra 532", sipla: "SiPla 532" }, { ohneMaterial: true }, { am: "2026-10-09T10:00:00.000Z", von: "Planer Muster" }]),
+        tag7("sidA1"), leer7("sidA2"), leer7("sidA3"), leer7("sidA4"), leer7("sidA5"), leer7("sidA6")],
+      p: [[["150 SA", "Anna Muster", "Anna Muster", "X", "ma-a", "ma-a", "100 SI", "B"], ["150 SA", "Anna Muster", "", ""], null, null, null, null, null],
+        [null, null, null, null, null, null, null]],
+      m: [[0, "ATWS", "1", "auf Baustelle", "Gleis 1", "", "", "", "Stk", 4]],
+      n: { gabarit: "LNW-INFRAGO" }, e: "josan", zl: "zeileA1", sp: "F", sl: { "150 SA": 2 } },
+    { a: "", rn: "", t: ["Musterstrecke B", "", "", "", "", "", ""],
+      d: [tag7("sidB0"), leer7("sidB1"), leer7("sidB2"), leer7("sidB3"), leer7("sidB4"), leer7("sidB5"), leer7("sidB6")],
+      p: [[["100 SI", "Bernd Muster", "", ""], null, null, null, null, null, null]],
+      m: [], zl: "zeileB1" },
+  ],
+});
+
+beforeAll(async () => {
+  db = new PGlite({ extensions: { pgcrypto } });
+  await db.exec(DECOR);
+  const dateien = fs.readdirSync(MIG).filter((f) => f.endsWith(".sql")).sort()
+    .filter((f) => !Object.values(VORHER).includes(f))
+    .flatMap((f) => (VORHER[f] ? [VORHER[f], f] : [f]));
+  for (const f of dateien) {
+    try { await db.exec(ohneSupabaseExtension(fs.readFileSync(path.join(MIG, f), "utf8"))); }
+    catch (e) { throw new Error(`${f} : ${String(e.message || e).split("\n")[0]}`, { cause: e }); }
+  }
+  await db.exec(fs.readFileSync(SEED, "utf8"));
+  await db.exec(`
+    insert into auth.users (id, email) values ('${PLANER}', 'planer532@test'), ('${MA}', 'ma532@test');
+    insert into public.profiles (id, email, role) values ('${PLANER}', 'planer532@test', 'dispo'), ('${MA}', 'ma532@test', 'mitarbeiter');
+  `);
+}, 300000);
+afterAll(async () => { if (db) await db.close(); });
+
+describe("532 ① · aller-retour sans perte", () => {
+  it("la semaine relue des tables est celle envoyée, au champ près, pour unpackWeek", async () => {
+    const r = await schreiben(WOCHE(), null);
+    expect(r.ok, JSON.stringify(r)).toBe(true);
+    expect(r.geschrieben).toEqual([0, 1]);
+    const zurueck = unpackWeek(r.woche);
+    expect(zurueck).toEqual(unpackWeek(WOCHE()));
+    // et l'aller-retour complet de l'application : pack(unpack(lu)) = pack(unpack(envoyé))
+    expect(packWeek(zurueck)).toEqual(packWeek(unpackWeek(WOCHE())));
+    // ce qui est né depuis M1 est bien là
+    const k = zurueck.blocks[0];
+    expect(k.days[0].sid).toBe("sidA0");
+    expect(k.days[0].z).toMatchObject({ betra: "Betra 532", sipla: "SiPla 532" });
+    expect(k.days[0].stand).toBeTruthy();
+    expect(k.pers[0].perDay[0].zweitfunktion).toBe("100 SI");
+    expect(k.zeile).toBe("zeileA1");
+    expect(zurueck.reihenfolge).toEqual(["zeileA1", "zeileB1"]);
+  });
+
+  it("plan_woche_lesen rend la même semaine et les empreintes lues", async () => {
+    const l = await lesen(TAG);
+    expect(unpackWeek(l.woche)).toEqual(unpackWeek(WOCHE()));
+    expect(l.gelesen.bloecke).toHaveLength(2);
+    expect(typeof l.gelesen.struktur).toBe("string");
+  });
+});
+
+describe("532 ②③ · le grain de la concurrence est le Kasten", () => {
+  it("deux personnes sur deux Kästen différents passent toutes les deux", async () => {
+    const basis = await lesen(TAG);
+    // A change l'heure du Kasten A, B change le nom du Kasten B, tous deux depuis la même lecture
+    const a = basis.woche; a.blocks[0].d[1][0] = "08:00 - 16:00";
+    const b = (await lesen(TAG)).woche; b.blocks[1].p[0][0][1] = "Berta Muster";
+    const ra = await schreiben(a, basis.gelesen);
+    expect(ra.ok, JSON.stringify(ra)).toBe(true);
+    expect(ra.geschrieben).toEqual([0]);
+    const rb = await schreiben(b, basis.gelesen);
+    expect(rb.ok, JSON.stringify(rb)).toBe(true);
+    expect(rb.geschrieben).toEqual([1]);
+    // la semaine finale porte LES DEUX gestes
+    expect(rb.woche.blocks[0].d[1][0]).toBe("08:00 - 16:00");
+    expect(rb.woche.blocks[1].p[0][0][1]).toBe("Berta Muster");
+  });
+
+  it("le même Kasten changé par un autre depuis la lecture : refus nommé, rien d'écrit", async () => {
+    const basis = await lesen(TAG);
+    const x = basis.woche; x.blocks[0].d[0][1] = "DB Netz";
+    expect((await schreiben(x, basis.gelesen)).ok).toBe(true);
+    const y = (await lesen(TAG)).woche; y.blocks[0].d[0][1] = "Fremde Änderung";
+    const r = await schreiben(y, basis.gelesen);     // lecture périmée
+    expect(r.ok).toBe(false);
+    expect(r.code).toBe("kasten_geaendert");
+    expect(r.kaesten).toEqual([0]);
+    expect(r.woche.blocks[0].d[0][1], "le refus rend l'état du serveur").toBe("DB Netz");
+    expect((await lesen(TAG)).woche.blocks[0].d[0][1], "rien n'a été écrit").toBe("DB Netz");
+  });
+});
+
+describe("532 ④⑤ · structure et première lecture", () => {
+  it("un Kasten ajouté depuis une lecture périmée de la structure est refusé ; à jour, il passe", async () => {
+    const alt = await lesen(TAG);
+    const mit = (await lesen(TAG)).woche;
+    mit.blocks.push({ a: "", rn: "", t: ["Musterstrecke C", "", "", "", "", "", ""], d: [tag7("sidC0")], p: [], m: [] });
+    expect((await schreiben(mit, alt.gelesen)).ok).toBe(true);
+    const noch = alt.woche; noch.blocks.push({ a: "", rn: "", t: ["Musterstrecke D", "", "", "", "", "", ""], d: [tag7("sidD0")], p: [], m: [] });
+    const r = await schreiben(noch, alt.gelesen);
+    expect(r.ok).toBe(false);
+    expect(["kasten_geaendert", "struktur_geaendert"]).toContain(r.code);
+    const jetzt = await lesen(TAG);
+    expect(jetzt.woche.blocks.map((b) => b.t[0])).toEqual(["Musterstrecke A", "Musterstrecke B", "Musterstrecke C"]);
+  });
+
+  it("un Kasten retiré emporte ses Schichten et ses lignes", async () => {
+    const l = await lesen(TAG);
+    const w = l.woche; w.blocks = w.blocks.slice(0, 2);
+    const r = await schreiben(w, l.gelesen);
+    expect(r.ok, JSON.stringify(r)).toBe(true);
+    const n = await eins(`select count(*)::int as n from public.schichten where source_key like 'plan:${TAG}:b2:%'`);
+    expect(n.n).toBe(0);
+  });
+
+  it("une semaine déjà là ne s'écrit pas sans lecture", async () => {
+    const r = await schreiben(WOCHE(), null);
+    expect(r.ok).toBe(false);
+    expect(r.code).toBe("erst_lesen");
+  });
+});
+
+describe("532 ⑥⑦ · droit, identité, silence", () => {
+  it("un compte sans plan.write est refusé avec son motif", async () => {
+    const l = await lesen(TAG);
+    const e = await fehler(schreiben(l.woche, l.gelesen, "mitarbeiter"));
+    expect(e).toMatch(/Keine Berechtigung, den Wochenplan zu schreiben/);
+  });
+
+  it("une Schicht réécrite garde son identifiant, et aucune notification ne naît", async () => {
+    const vorher = await eins(`select id from public.schichten where source_key = $1`, [`plan:${TAG}:b0:t0`]);
+    const notifVorher = await eins(`select count(*)::int as n from public.notifications`);
+    const l = await lesen(TAG);
+    const w = l.woche; w.blocks[0].d[0][0] = "06:00 - 14:00";
+    expect((await schreiben(w, l.gelesen)).ok).toBe(true);
+    const nachher = await eins(`select id, von from public.schichten where source_key = $1`, [`plan:${TAG}:b0:t0`]);
+    expect(nachher.id).toBe(vorher.id);
+    expect(String(nachher.von)).toMatch(/^06:00/);
+    const notifNachher = await eins(`select count(*)::int as n from public.notifications`);
+    expect(notifNachher.n).toBe(notifVorher.n);
+  });
+});
