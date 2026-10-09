@@ -2,14 +2,14 @@
 
 Genere par scripts/v10/loi/wortlaut-abdeckung.mjs — ne pas editer a la
 main : ce fichier est un CALCUL, la source est le Wortlaut et le code.
-Compile le 2026-10-09 16:06.
+Compile le 2026-10-10 01:17.
 
 ## Le compte
 
-512 entrees marquees dans le Wortlaut, dont 5 aux numeros
+513 entrees marquees dans le Wortlaut, dont 5 aux numeros
 ambigus d'avant la numerotation continue (section dediee). Sur les
 autres, 505 portent au moins une preuve (citation au code
-livre, Revier a la table, dossier) ; 2 n'en portent AUCUNE : la
+livre, Revier a la table, dossier) ; 3 n'en portent AUCUNE : la
 premiere dette de la Campagne Zero, listee ci-dessous.
 
 Et sur ces 505, 133 ne tiennent qu'a une REVENDICATION de Revier,
@@ -22,6 +22,7 @@ section, et la colonne "preuve" de la table le dit entree par entree.
 
 523 : LE KRAFTSTOFF A UN DOSSIER PAR MITARBEITER QUI ARCHIVE SA
 525 : LE MATÉRIEL LOUÉ SE FAIT DANS L'APP ; CHAQUE PROFIL A SON POSTFACH
+532 : LES GROS OBJETS PASSENT AUX TABLES MÉTIER, DOMAINE PAR DOMAINE, JAMAIS PAR UNE BASCULE GÉNÉRALE. Reçu le 10.10.
 
 ## Les numeros ambigus par construction (lecon G4)
 
@@ -690,3 +691,4 @@ aller lire, et le compte ne doit pas monter en silence.
 | 526 | LE LN SIGNÉ ET RENDU ARRIVE CHEZ LE LN-MANAGER, À UN ÉCRAN QUI LE | code | — | 17 | — |
 | 527 | LA KW 42 EST REMPLACÉE PAR L'ONGLET « 12.10.26-18.10.26 » DU CLASSEUR, SELON LES EXIGENCES DE L'APPLICATION. Ce | code | — | 3 | — |
 | 528 | LES SIX NOMS INCOMPLETS DE LA KW 42 SONT RELIÉS À LEUR FICHE, ET UNE FICHE « FRAU VON JURI » EST CRÉÉE. Les six | code | — | 2 | — |
+| 532 | LES GROS OBJETS PASSENT AUX TABLES MÉTIER, DOMAINE PAR DOMAINE, JAMAIS PAR UNE BASCULE GÉNÉRALE. Reçu le 10.10. | aucune | — | 0 | — |
