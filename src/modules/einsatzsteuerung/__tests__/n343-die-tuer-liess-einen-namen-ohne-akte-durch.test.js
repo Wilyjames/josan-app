@@ -144,7 +144,8 @@ describe("n343 · UNIT — un nom sans dossier ne passe plus la porte", () => {
       darfEingeplantWerden(ma, { datum: DATUM, funktion, name }, KTX);
     const e = zellenEntscheidung({ zelle, feld: "gemeldet", wert: "", stammdaten: SD, tuer });
     expect(e.erlaubt, "on peut toujours vider une cellule").toBe(true);
-    expect(e.patch).toEqual({ gemeldet: "", maId: "" });
+    // 09.10.2026 : « abgerechnet als » vide suit « gemeldet als » (vidée avec lui).
+    expect(e.patch).toEqual({ gemeldet: "", maId: "", abgerechnet: "", abMaId: "" });
   });
 });
 

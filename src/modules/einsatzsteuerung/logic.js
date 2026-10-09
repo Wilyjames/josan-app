@@ -3704,6 +3704,16 @@ export function zellenEntscheidung({
   // mais n est PAS un nom. Les verrous en aval travaillent sur le nom nu.
   const patch = ID_FELD[f] ? namensPatch(stammdaten, f, wert) : { [f]: wert };
   const nameNu = ID_FELD[f] ? patch[f] : wert;
+  // 09.10.2026 · Wilfrid : « c'est le nom abgerechnet als qui va tatsächlich au
+  // chantier, c'est lui qui est payé… tout sauf la Doppelschicht se calcule avec
+  // abgerechnet als, il n'y a pas d'alternative ». La colonne ne reste donc
+  // jamais vide derrière un nom : écrire « Gemeldet als » y recopie le nom
+  // quand elle est vide ou qu'elle portait l'ancien nom (comme l'Excel de la
+  // Dispo). Un remplaçant déjà écrit en « Abgerechnet als » n'est jamais écrasé.
+  if (f === "gemeldet") {
+    const altGm = clean(z0.gemeldet), altAb = clean(z0.abgerechnet);
+    if (!altAb || altAb === altGm) Object.assign(patch, namensPatch(stammdaten, "abgerechnet", wert));
+  }
 
   const istName = f === "gemeldet" || f === "abgerechnet";
   if (!nurLesen && istName && clean(nameNu) && typeof tuer === "function") {

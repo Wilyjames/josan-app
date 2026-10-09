@@ -125,7 +125,8 @@ describe("UNITÉ · l'adaptateur écrit par updateWeek, une fois, avec sa trace"
     expect(r.spur).toBe(true);
     expect(r.glocke).toBe(true);
     expect(zaehler.update).toBe(1);
-    expect(w.blocks[0].pers[0].perDay[1]).toMatchObject({ gemeldet: "Alain Nguemnang", maId: "m1", abgerechnet: "" });
+    // 09.10.2026 · Wilfrid : « abgerechnet als » reçoit le nom posé en « gemeldet als ».
+    expect(w.blocks[0].pers[0].perDay[1]).toMatchObject({ gemeldet: "Alain Nguemnang", maId: "m1", abgerechnet: "Alain Nguemnang", abMaId: "m1" });
     const e = zaehler.log[0];
     expect(e).toMatchObject({ domaene: "plan", aktion: "schicht_zugewiesen", akteur: "Josan", nachher: "Alain Nguemnang", ref: "2026-KW41" });
     expect(e.details).toMatchObject({ freigegebenVon: "Wilfrid Nya", ueber: "assistent", maId: "m1", baustelle: "Kandel" });
