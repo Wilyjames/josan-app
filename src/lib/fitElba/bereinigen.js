@@ -76,3 +76,23 @@ export function fitAufJahresende(verwaltung, ziel = FIT_JAHRESENDE) {
   });
   return { verwaltung: { ...verwaltung, maDokumente }, geaendert };
 }
+
+/** ③ Le doublon : deux fiches pour une personne (09.10, « Callicles Merlo
+ *  Nietcho » de l'import et « Nietcho Callicles Merlo » plus ancienne). On
+ *  garde `behalten`, on y reporte les champs qu'elle n'a pas, on retire
+ *  `weg`. Rien n'est écrasé : un champ déjà rempli garde sa valeur. */
+export function dubletteZusammenfuehren(stammdaten, behaltenId, wegId, felder = ["pin", "sprache", "vertrag", "notfallName", "notfallTel"]) {
+  const ma = stammdaten.mitarbeiter || [];
+  const b = ma.find((m) => m.id === behaltenId), w = ma.find((m) => m.id === wegId);
+  if (!b || !w) return { stammdaten, uebernommen: [], entfernt: false };
+  const uebernommen = [];
+  const neu = { ...b };
+  for (const f of felder) {
+    const leer = (v) => v == null || String(v).trim() === "";
+    if (leer(neu[f]) && !leer(w[f])) { neu[f] = w[f]; uebernommen.push(f); }
+  }
+  return {
+    stammdaten: { ...stammdaten, mitarbeiter: ma.filter((m) => m.id !== wegId).map((m) => (m.id === behaltenId ? neu : m)) },
+    uebernommen, entfernt: true,
+  };
+}

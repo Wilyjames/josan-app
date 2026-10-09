@@ -1,7 +1,7 @@
 // 09.10.2026 · après l'import FIT_ELBA : retirer les 20 fiches partout, et
 // mettre les FIT de 2026 au 31.12.2026.
 import { describe, it, expect } from "vitest";
-import { fichesEntfernen, fitAufJahresende, vomFitImport } from "../bereinigen.js";
+import { fichesEntfernen, fitAufJahresende, vomFitImport, dubletteZusammenfuehren } from "../bereinigen.js";
 
 const IMPORT = { status: "geprueft", wer: "Wilfrid", am: "2026-10-09T13:01:09.791Z" };
 const ALT = { status: "geprueft", wer: "wilfried_r@yahoo.fr", am: "2026-09-07T13:03:43.326Z" };
@@ -64,5 +64,23 @@ describe("② les FIT de 2026 valent jusqu'au 31.12.2026", () => {
   it("une pièce de l'import se reconnaît à sa signature du 09.10", () => {
     expect(vomFitImport({ pruefung: IMPORT })).toBe(true);
     expect(vomFitImport({ pruefung: ALT })).toBe(false);
+  });
+});
+
+describe("③ le doublon Nietcho", () => {
+  it("garde la fiche de l'import, y reporte PIN, langue et contrat, retire l'ancienne", () => {
+    const sd = { mitarbeiter: [
+      { id: "ok1g861", name: "Callicles Merlo Nietcho", elbaId: "04282", tel: "4917682094434" },
+      { id: "nietcho-callicles-merlo", name: "Nietcho Callicles Merlo", pin: "4434", sprache: "de", vertrag: "vollzeit_168", notfallName: "", tel: "x" },
+      { id: "autre", name: "Autre" },
+    ] };
+    const r = dubletteZusammenfuehren(sd, "ok1g861", "nietcho-callicles-merlo");
+    expect(r.uebernommen).toEqual(["pin", "sprache", "vertrag"]);
+    expect(r.stammdaten.mitarbeiter.map((m) => m.id)).toEqual(["ok1g861", "autre"]);
+    expect(r.stammdaten.mitarbeiter[0]).toMatchObject({ pin: "4434", sprache: "de", vertrag: "vollzeit_168", tel: "4917682094434" });
+  });
+  it("rejouer ne fait plus rien", () => {
+    const sd = { mitarbeiter: [{ id: "ok1g861", name: "Callicles Merlo Nietcho" }] };
+    expect(dubletteZusammenfuehren(sd, "ok1g861", "nietcho-callicles-merlo").entfernt).toBe(false);
   });
 });
