@@ -149,14 +149,36 @@ export function hatSpeicherWarnung(entries) {
 }
 
 /** (d) État synchro/temps réel — dérive un niveau lisible du mode courant. */
-export function synchroStatus({ mode = "lokal", demo = false, backend = "kv", letzteMessung = null } = {}) {
+//
+//  10.10.2026 · Wortlaut 531 — LA CARTE « Synchronisation / Echtzeit » NE
+//  LISAIT PAS LE CANAL. Elle disait le mode et la source, jamais si le temps
+//  réel vivait : un canal refusé et un canal vivant donnaient la même carte
+//  verte. `kanal` est l'état que `lib/kanalstatus.js` tient depuis le n°342
+//  ({ status, seit, wiederholungen }) ; sans lui (démo, mode local, bancs
+//  d'avant), la carte rend exactement ce qu'elle rendait.
+export function synchroStatus({ mode = "lokal", demo = false, backend = "kv", letzteMessung = null, kanal } = {}) {
   // La démo est un banc de recette : jamais « kritisch », mais signalée.
-  const stufe = demo ? STUFE.WARN : STUFE.OK;
-  return {
+  let stufe = demo ? STUFE.WARN : STUFE.OK;
+  const aus = {
     mode, demo, backend, letzteMessung, stufe,
     modeLabel: demo ? "Demo (Bench)" : mode === "team" ? "Team-Modus" : "Lokal",
     backendLabel: backend === "tables" ? "Tabellen (v2)"
       : backend === "dual" ? "KV + Tabellen (Doppelschreiben)" : "KV (app_state)",
+  };
+  if (kanal === undefined || demo || mode !== "team") return aus;
+  const st = kanal && kanal.status;
+  const vivant = st === "SUBSCRIBED";
+  // Un canal pas encore annoncé n'est pas un canal mort : l'app démarre.
+  const unterbrochen = !!st && !vivant;
+  if (unterbrochen) stufe = STUFE.WARN;
+  return {
+    ...aus, stufe,
+    kanalStatus: st || null,
+    kanalLabel: vivant ? "verbunden" : unterbrochen ? "unterbrochen" : "noch nicht verbunden",
+    kanalSeit: (kanal && kanal.seit) || null,
+    kanalVersuche: (kanal && kanal.wiederholungen) || 0,
+    // Ce qui porte les données quand le canal ne les porte pas (App.jsx).
+    abgleichLabel: vivant ? "nicht nötig (Echtzeit)" : "alle 20 s, nur geänderte Einträge",
   };
 }
 

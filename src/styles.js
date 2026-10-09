@@ -2279,6 +2279,21 @@ img,svg,canvas,video{max-width:100%;height:auto}
 /* .nbell-ov retiré le 12.09.2026 : voile cadré sur la barre, il ne fermait rien (NotificationBell.jsx) */
 .nbell-panel{position:absolute;top:calc(100% + 9px);right:0;width:384px;max-width:calc(100vw - 24px);background:${C.card};border:1px solid ${C.line};border-radius:16px;box-shadow:var(--sh2);z-index:45;overflow:hidden;animation:ncIn .18s cubic-bezier(.2,.9,.3,1.1)}
 @keyframes ncIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+/* 10.10.2026 · Wortlaut 531 — la cloche bouge quand quelque chose arrive, et
+   une carte s'ouvre sous elle (NotificationBell.jsx). Deux classes jumelles
+   pour que la seconde arrivée rejoue le balancement. Les jetons seulement,
+   aucune couleur écrite ici ; « Réduire les animations » est déjà tenu plus
+   bas pour toute la feuille. */
+.nbell.ruft-0{animation:nbellRuft0 .9s ease-in-out 2}
+.nbell.ruft-1{animation:nbellRuft1 .9s ease-in-out 2}
+@keyframes nbellRuft0{0%,100%{transform:rotate(0)}15%{transform:rotate(14deg)}30%{transform:rotate(-12deg)}45%{transform:rotate(9deg)}60%{transform:rotate(-6deg)}75%{transform:rotate(3deg)}}
+@keyframes nbellRuft1{0%,100%{transform:rotate(0)}15%{transform:rotate(14deg)}30%{transform:rotate(-12deg)}45%{transform:rotate(9deg)}60%{transform:rotate(-6deg)}75%{transform:rotate(3deg)}}
+.nbell-ruf{position:absolute;top:calc(100% + 9px);right:0;width:300px;max-width:calc(100vw - 24px);display:flex;align-items:stretch;background:${C.card};border:1px solid ${C.line};border-left:3px solid ${C.prim};border-radius:12px;box-shadow:var(--sh2);z-index:44;overflow:hidden;animation:ncIn .18s cubic-bezier(.2,.9,.3,1.1)}
+.nbell-ruf-b{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;padding:10px 12px;background:none;border:0;color:${C.ink};cursor:pointer}
+.nbell-ruf-k{font-size:var(--fs-xxs);font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--tx-gold)}
+.nbell-ruf-t{font-size:var(--fs-md);font-weight:600;line-height:1.3;overflow-wrap:break-word;max-width:100%}
+.nbell-ruf-x{flex:0 0 auto;width:36px;background:none;border:0;color:${C.slate};font-size:var(--fs-lg);cursor:pointer}
+.nbell-ruf-x:hover{color:${C.ink}}
 /* n°93/94 : le CONTENEUR du centre de notifications + l'horodatage — ils
    n'avaient AUCUN style (audit classes orphelines). */
 .ncenter{display:flex;flex-direction:column;min-width:0}
@@ -2360,12 +2375,15 @@ img,svg,canvas,video{max-width:100%;height:auto}
 .mahead .nbell.has{background:#24405F;color:${C.primSoft}}
 .mahead .nbell-badge{box-shadow:0 0 0 2px ${C.shell}}
 @media(max-width:620px){.nbell-panel{position:fixed;top:calc(60px + env(safe-area-inset-top));left:10px;right:10px;width:auto;max-width:none}.nc-body{max-height:min(64vh,560px)}}
+/* Wortlaut 531 : au téléphone la carte passe SOUS la cloche mesurée (la barre
+   du Dispo y a deux rangées) ; elle ne doit pas cacher la cloche qui bouge. */
+@media(max-width:620px){.nbell-ruf{position:fixed;top:var(--ruf-oben,calc(60px + env(safe-area-inset-top)));left:10px;right:10px;width:auto;max-width:none}}
 /* Thème sombre */
 [data-theme=dark] .nbell{background:rgba(27,34,45,.9);color:#C4CEDA;border-color:#2A3442}
 [data-theme=dark] .nbell.has{color:#E7CE8E;border-color:rgba(194,154,75,.4);background:rgba(194,154,75,.12)}
 [data-theme=dark] .nbell-badge{box-shadow:0 0 0 2px #10151D}
-[data-theme=dark] .nbell-panel{background:#151B24;border-color:#2A3442}
-[data-theme=dark] .nc-head b{color:#E8EDF3}
+[data-theme=dark] .nbell-panel,[data-theme=dark] .nbell-ruf{background:#151B24;border-color:#2A3442}
+[data-theme=dark] .nc-head b,[data-theme=dark] .nbell-ruf-b{color:#E8EDF3}
 [data-theme=dark] .nc-head,[data-theme=dark] .nc-filter{border-bottom-color:#232C39}
 [data-theme=dark] .nc-filter button{background:#1B222D;border-color:#2A3442;color:#93A0AF}
 [data-theme=dark] .nc-filter button.on{background:${C.primSoft};border-color:${C.primSoft};color:#221A08}

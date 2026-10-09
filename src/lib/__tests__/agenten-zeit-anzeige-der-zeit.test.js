@@ -232,7 +232,10 @@ describe("② tsLabel — RÉPARÉ : la trace porte son année et son fuseau", (
     // de la Datensicherung porte une surface de plus : le motif du chemin de
     // retour PERDU, a la place qu aurait prise la ligne ↩. Elle passe par le
     // formateur de la maison comme les dix autres.
-    expect(appels.length, "toutes les surfaces de l'ecran, reprises par le formateur de la maison").toBe(11);
+    // 10.10.2026, clause 531 — DE 11 A 12. La carte « Synchronisation /
+    // Echtzeit » dit depuis quand le canal temps reel est dans son etat
+    // (« Zustand seit ») ; la surface passe par le formateur de la maison.
+    expect(appels.length, "toutes les surfaces de l'ecran, reprises par le formateur de la maison").toBe(12);
     expect(DIAGNOSE_SRC, "le Protokoll der Zuruecksetzungen en fait partie")
       .toContain("{tsOderStrich(a.ts)} · <b>{a.wer}</b>");
   });

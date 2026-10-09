@@ -84,6 +84,9 @@ if (typeof window !== "undefined")
 //  dans n'importe quel ordre de déploiement.
 // ============================================================
 let versionSpalteDa = null;   // null = pas encore su, true/false = constaté
+// Wortlaut 531 : le canal temps réel unique et ses abonnés (voir `subscribe`).
+let echtzeitKanal = null;
+const echtzeitHoerer = new Set();
 
 const OHNE_SPALTE = (e) =>
   !!e && /column .*version.* does not exist|42703/i.test(e.message || e.code || "");
@@ -376,28 +379,71 @@ window.storage = {
   //  que le temps réel était mort. On lit le statut, on ne change rien
   //  d'autre : ni le filet, ni le débounce, ni la relance de Phoenix.
   // ----------------------------------------------------------
+  // ----------------------------------------------------------
+  //  10.10.2026 · Wortlaut 531 — UN CANAL, PLUSIEURS ÉCOUTEURS.
+  //
+  //  `supabase.channel(nom)` REND LE CANAL DÉJÀ OUVERT quand le nom existe
+  //  (realtime-js 2.110, RealtimeClient.channel). Le second abonné (le
+  //  Datencenter, `useQuellenSynchron`) recevait donc le canal de l'app, déjà
+  //  rejoint, et `.on("postgres_changes")` y LÈVE (« cannot add callbacks
+  //  after subscribe() ») : l'erreur tombait dans son `catch` muet. Pire, si le
+  //  canal était en erreur au moment où le Datencenter s'ouvrait, `.on` passait,
+  //  et quitter le Datencenter appelait `removeChannel` sur LE canal de toute
+  //  l'app : le temps réel mourait jusqu'au rechargement, marqué « fermé par
+  //  nous », donc sans un mot à la console.
+  //  Désormais : un seul canal, ouvert au premier abonné, fermé au départ du
+  //  dernier ; chaque abonné reçoit chaque changement.
+  // ----------------------------------------------------------
   subscribe(onChange) {
-    const channel = supabase
-      .channel("app_state_rt")
-      .on(
-        "postgres_changes",
-        { event: "*", schema: "public", table: "app_state" },
-        (payload) => {
-          try {
-            onChange({
+    if (typeof onChange !== "function") return () => {};
+    echtzeitHoerer.add(onChange);
+    if (!echtzeitKanal) {
+      echtzeitKanal = supabase
+        .channel("app_state_rt")
+        .on(
+          "postgres_changes",
+          { event: "*", schema: "public", table: "app_state" },
+          (payload) => {
+            const change = {
               key: (payload && payload.new && payload.new.key)
                 || (payload && payload.old && payload.old.key) || null,
               eventType: payload && payload.eventType,
-            });
-          } catch { /* un abonné ne doit jamais interrompre le canal temps réel */ }
-        }
-      )
-      .subscribe(kanalStatusLeser("app_state_rt"));
+            };
+            for (const h of [...echtzeitHoerer]) {
+              try { h(change); } catch { /* un abonné ne doit jamais interrompre le canal temps réel */ }
+            }
+          }
+        )
+        .subscribe(kanalStatusLeser("app_state_rt"));
+    }
     return () => {
+      if (!echtzeitHoerer.delete(onChange) || echtzeitHoerer.size || !echtzeitKanal) return;
+      const kanal = echtzeitKanal;
+      echtzeitKanal = null;
       // Le `CLOSED` qui suit vient de NOUS : il est attendu, il ne s'annonce pas.
       kanalAbsichtlichSchliessen("app_state_rt");
-      supabase.removeChannel(channel);
+      supabase.removeChannel(kanal);
     };
+  },
+
+  // ----------------------------------------------------------
+  //  10.10.2026 · Wortlaut 531 — CE QUI A BOUGÉ, SANS LES VALEURS.
+  //
+  //  Quand le canal temps réel est refusé, l'app ne voyait les écritures des
+  //  autres qu'au filet de deux minutes, qui relit TOUT. Cette lecture-ci ne
+  //  rend que la clé, la version et l'heure des lignes écrites depuis `seit` :
+  //  quelques dizaines d'octets par ligne, et l'appelant ne relit que les clés
+  //  qui ont changé. `updated_at` est posé par le navigateur qui écrit (aucun
+  //  déclencheur en base) : l'appelant prend donc une marge, et juge par la
+  //  version, pas par l'heure seule.
+  // ----------------------------------------------------------
+  async aenderungenSeit(seit) {
+    const sel = versionSpalteDa === false ? "key,updated_at" : "key,version,updated_at";
+    const { data, error, status } = await supabase
+      .from("app_state").select(sel).gt("updated_at", seit)
+      .order("updated_at", { ascending: true }).limit(1000);
+    if (error) throw mitStatus(error, status);
+    return Array.isArray(data) ? data : [];
   },
 };
 

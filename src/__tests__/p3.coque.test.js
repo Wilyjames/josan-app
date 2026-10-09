@@ -849,8 +849,11 @@ describe("⑫ les ancres de la coque (clause 232)", () => {
     // confort ne casse pas une garde qui mesure : la règle reste intacte,
     // et ce cas-ci est la trace du choix.
     expect(GLOCKE_JSX).toContain('<i className="nbell-badge">{anzahl > 99 ? "99+" : anzahl}</i>');
+    // 10.10.2026 · Wortlaut 531 : une quatrième pièce est née, la carte
+    // d'arrivée sous la cloche (« Neue Benachrichtigung »), avec son ancre.
+    // La pastille, elle, reste sans : c'est ce que ce cas garde.
     expect(ankerLiteral(GLOCKE_JSX)).toEqual(
-      ["schale-glocke", "schale-glocke-knopf", "schale-glocke-panel"],
+      ["schale-glocke", "schale-glocke-knopf", "schale-glocke-ruf", "schale-glocke-panel"],
     );
   });
 
