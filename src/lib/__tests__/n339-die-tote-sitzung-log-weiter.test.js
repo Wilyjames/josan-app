@@ -339,7 +339,10 @@ describe("n°339 — KETTE (sens 2) : les vrais consommateurs sont câblés à l
       // 08.10.2026, clause 480 : `getPraefix` (lecture des tranches de jour
       // du journal archivé) est la sixième porte de window.storage qui jette,
       // et elle jette avec son statut comme les cinq autres.
-      "chaque jet de window.storage doit porter son statut").toBe(6);
+      // 10.10.2026, clause 531 : `aenderungenSeit` (le relevé des clés écrites
+      // quand le canal temps réel est mort) est la septième, et elle aussi
+      // jette avec son statut. Le compte suit les portes, la règle ne bouge pas.
+      "chaque jet de window.storage doit porter son statut").toBe(7);
   });
 
   it("⑯ `AuthGate.jsx` lit le 401 AVANT d'accuser le câble", () => {
