@@ -1,0 +1,115 @@
+// ============================================================
+//  09.10.2026 · APRÈS L'IMPORT FIT_ELBA (clause 529) — DEUX ORDRES DE WILFRID.
+//   ① « enlève tout ce qui concerne les 20 fiches dans toute l'app », et
+//     Max Mustermann : les fiches sont déjà retirées par le geste de l'écran ;
+//     cet outil retire ce que le geste garde (pièces, fonctions, trace de
+//     départ, avis de la cloche). Le Verlauf n'est pas touché.
+//   ② « les FIT qui sont de 2026… u mets leur date pour le 31.12.2026 ».
+//  La logique est dans src/lib/fitElba/bereinigen.js (banc à côté).
+//
+//  LE PATRON DE SÛRETÉ de woche-ersetzen.mjs : sans --anwenden rien n'est
+//  écrit ; photo `backup:fit-bereinigen:<ts>` écrite puis relue ;
+//  compare-and-swap par clé ; retour par --wiederherstellen=<ts> --anwenden.
+//
+//  USAGE
+//    node scripts/stammdaten/fit-bereinigen.mjs --welt=prod
+//    node scripts/stammdaten/fit-bereinigen.mjs --welt=prod --anwenden
+//    node scripts/stammdaten/fit-bereinigen.mjs --welt=prod --wiederherstellen=<ts> [--anwenden]
+// ============================================================
+import { refs, sql } from "../v10/balayage/sql-mondes.mjs";
+import { fichesEntfernen, fitAufJahresende, FIT_JAHRESENDE } from "../../src/lib/fitElba/bereinigen.js";
+
+const APP_STATE = "public.app_state";
+const PHOTO_PREFIX = "backup:fit-bereinigen:";
+const REF_NAME = { prod: "production", staging: "staging" };
+const KEYS = ["state:verwaltung", "app:stammdaten", "state:notifv2"];
+
+//  Les 20 fiches créées par l'import FIT_ELBA le 09.10 à 13 h 01 (photo
+//  backup:fit-elba-import:2026-10-09T13-01-09-786Z, 98 fiches avant), et Max
+//  Mustermann. Identifiants relus dans la base le 09.10 au soir.
+export const ENTFERNT = Object.freeze([
+  ["ufpve0w", "Abdulkader Alhoumadi"], ["pwy4u9r", "Abel Zéphyrin Moffo"], ["7amnny9", "Amer Bervary"],
+  ["euy2sl4", "Amir Reza Hashemi"], ["702yv1m", "Azem Alija"], ["wgjm9nx", "Darious Fonkou Tchoulla"],
+  ["hotodm6", "Hamza Kaddouri"], ["i6ltszy", "Jean Rodrigue Mongo"], ["hnoho9f", "Jimmy Jevremovic"],
+  ["f8xkhfw", "Kaan Yilmazer"], ["d4uys0l", "Maarouf Sali"], ["tuh58ev", "Mohamed El-Chafik"],
+  ["z7ky8po", "Moses Berket"], ["apuv1mh", "Nick Marvin Müller"], ["mu38e8m", "Patrick Simo Tamo"],
+  ["lxmp1rv", "Said Al Shehab"], ["rbuzrnh", "Saif Mohamed"], ["ktyd5v5", "Salim Hamdaoui"],
+  ["lojqpyj", "Tugce Krasnici"], ["glbht4h", "Ulrich Dumez Temgoua Koudjou"], ["kis3j31", "Max Mustermann"],
+].map(([id, name]) => Object.freeze({ id, name })));
+
+const sqlText = (s) => `'${String(s).replace(/'/g, "''")}'`;
+const json = (v) => (typeof v === "string" ? JSON.parse(v) : v);
+const argOf = (n) => { const a = process.argv.slice(2).find((x) => x.startsWith(`--${n}=`)); return a ? a.slice(n.length + 3) : ""; };
+const hatFlag = (n) => process.argv.slice(2).includes(`--${n}`);
+
+async function lesen(welt, key) {
+  const l = await sql(welt, `select value, version from ${APP_STATE} where key = ${sqlText(key)}`);
+  if (!Array.isArray(l)) throw new Error(`lecture de ${key} illisible`);
+  return l.length ? { value: l[0].value, version: l[0].version } : null;
+}
+async function schreiben(welt, key, value, version) {
+  const l = await sql(welt, `update ${APP_STATE} set value = ${sqlText(value)}, version = ${Number(version) + 1}, updated_at = now()
+     where key = ${sqlText(key)} and version = ${Number(version)} returning key`);
+  if (!Array.isArray(l) || l.length !== 1) throw new Error(`COLLISION sur ${key} : la version ${version} a bougé. Rien n'est écrasé.`);
+}
+async function anlegen(welt, key, value) {
+  const l = await sql(welt, `insert into ${APP_STATE} (key, value, version, updated_at) values (${sqlText(key)}, ${sqlText(value)}, 1, now()) returning key`);
+  if (!Array.isArray(l) || l.length !== 1) throw new Error(`la clé ${key} n'a pas pu être créée`);
+}
+
+async function main() {
+  console.log(`argv : ${process.argv.slice(2).join(" ")}`);
+  const weltKurz = argOf("welt");
+  if (!REF_NAME[weltKurz]) { console.error("REFUS : --welt=prod ou --welt=staging est obligatoire."); process.exit(2); }
+  const welt = REF_NAME[weltKurz];
+  if (!refs[welt]) { console.error(`REFUS : le monde « ${welt} » n'a pas d'adresse dans .env.`); process.exit(2); }
+
+  const zurueck = argOf("wiederherstellen");
+  if (zurueck) {
+    const photo = await lesen(welt, PHOTO_PREFIX + zurueck);
+    if (!photo) { console.error(`REFUS : photo ${PHOTO_PREFIX + zurueck} absente.`); process.exit(2); }
+    const p = json(photo.value);
+    if (!hatFlag("anwenden")) { for (const k of Object.keys(p.schluessel)) console.log(`  · ${k} reviendrait à la version ${p.schluessel[k].version}`); console.log("Rien n'a été écrit."); process.exit(0); }
+    for (const [k, v] of Object.entries(p.schluessel)) { const j = await lesen(welt, k); await schreiben(welt, k, v.value, j.version); console.log(`  · ${k} remis`); }
+    process.exit(0);
+  }
+
+  const gelesen = {};
+  for (const k of KEYS) { gelesen[k] = await lesen(welt, k); if (!gelesen[k]) { console.error(`REFUS : ${k} absente.`); process.exit(2); } }
+  const sd = json(gelesen["app:stammdaten"].value);
+  const encore = (sd.mitarbeiter || []).filter((m) => ENTFERNT.some((e) => e.id === m.id));
+  if (encore.length) { console.error(`REFUS : ces fiches sont encore dans la liste, à retirer d'abord par l'écran : ${encore.map((m) => m.name).join(", ")}`); process.exit(2); }
+
+  const eins = fichesEntfernen({ verwaltung: json(gelesen["state:verwaltung"].value), stammdaten: sd, notifv2: json(gelesen["state:notifv2"].value) }, ENTFERNT);
+  const zwei = fitAufJahresende(eins.verwaltung, FIT_JAHRESENDE);
+  const typen = {};
+  for (const g of zwei.geaendert) typen[g.typ] = (typen[g.typ] || 0) + 1;
+  const namen = new Map((sd.mitarbeiter || []).map((m) => [m.id, m.name]));
+
+  console.log(`\nMONDE « ${weltKurz} » — fiches : ${(sd.mitarbeiter || []).length}`);
+  console.log(`\n① CE QUI NOMME LES ${ENTFERNT.length} FICHES RETIRÉES, retiré :`);
+  console.log(`   pièces de la Verwaltung : ${eins.zaehler.dokumente} · fonctions : ${eins.zaehler.funktionen} · traces de départ : ${eins.zaehler.austritte} · avis de la cloche : ${eins.zaehler.notifikationen}`);
+  console.log(`\n② PIÈCES FIT DE L'IMPORT DATÉES DE 2026 → ${FIT_JAHRESENDE} : ${zwei.geaendert.length}`);
+  for (const [t, n] of Object.entries(typen)) console.log(`   ${t} : ${n}`);
+  for (const g of zwei.geaendert) console.log(`   · ${namen.get(g.mitarbeiterId) || g.mitarbeiterId} · ${g.typ} : ${g.vorher} → ${g.nachher}`);
+
+  if (!hatFlag("anwenden")) { console.log("\nRien n'a été écrit. Ajouter --anwenden pour appliquer."); process.exit(0); }
+
+  const ts = new Date().toISOString().replace(/[:.]/g, "-");
+  const photoKey = PHOTO_PREFIX + ts;
+  await anlegen(welt, photoKey, JSON.stringify({ am: new Date().toISOString(), welt: weltKurz, werkzeug: "fit-bereinigen",
+    grund: "Wilfrid 09.10 : les 20 fiches FIT_ELBA et Max Mustermann retirés partout ; FIT 2026 au 31.12.2026",
+    schluessel: Object.fromEntries(KEYS.map((k) => [k, { value: gelesen[k].value, version: gelesen[k].version }])) }));
+  const relu = json((await lesen(welt, photoKey) || {}).value);
+  if (!relu || !relu.schluessel || KEYS.some((k) => !relu.schluessel[k])) { console.error("REFUS : la photo ne se relit pas. AUCUNE écriture."); process.exit(1); }
+  console.log(`\nPhoto ${photoKey} écrite ET relue.`);
+  const neu = { "state:verwaltung": zwei.verwaltung, "app:stammdaten": eins.stammdaten, "state:notifv2": eins.notifv2 };
+  for (const k of KEYS) {
+    try { await schreiben(welt, k, JSON.stringify(neu[k]), gelesen[k].version); console.log(`  · ${k} écrite`); }
+    catch (e) { console.error(`ÉCHEC sur ${k} : ${e.message}\nRetour : node scripts/stammdaten/fit-bereinigen.mjs --welt=${weltKurz} --wiederherstellen=${ts} --anwenden`); process.exit(1); }
+  }
+  console.log(`\nFait. Retour possible : node scripts/stammdaten/fit-bereinigen.mjs --welt=${weltKurz} --wiederherstellen=${ts} --anwenden`);
+  process.exit(0);
+}
+
+main().catch((e) => { console.error(`REFUS : ${e && e.message ? e.message : e}`); process.exit(2); });
