@@ -227,6 +227,40 @@ export function managerMeldungen(dokument, gabarit, drolen, { dateiId = null, vo
 }
 
 /**
+ *  09.10.2026 · Wortlaut 526 ② — CHAQUE SIGNATURE D'UN LN SONNE, PAS SEULEMENT
+ *  LA DERNIÈRE. « il y a des événements qui sont notifiés dans l'app et
+ *  d'autres pas … tout ce qui me concerne » (Wilfrid, Administrator). Seule
+ *  la dernière signature rendait le LN au manager ; les précédentes (le
+ *  Bauüberwacher sur le téléphone du Sakra, un Mitarbeiter) n'étaient dites à
+ *  personne. Une cloche « info » par profil qui tient la vue « ln », au même
+ *  routage que le retour ; l'Administrator la voit comme toutes les autres.
+ *  L'`id` est déterministe par document et par profil : la signature suivante
+ *  REMPLACE la cloche au lieu d'empiler une ligne par zone, et le retour
+ *  final (`managerMeldungen`, autre id) la suit.
+ */
+export function unterschriftMeldungen(dokument, gabarit, drolen, { name = "", offen = null } = {}) {
+  const D = normDokument(dokument);
+  if (!D || !txt(name)) return [];
+  const betreff = dokumentBetreff(D, gabarit);
+  const text = [
+    `Unterschrieben von: ${txt(name)}.`,
+    Number.isFinite(offen) && offen > 0 ? `Noch offen: ${offen}.` : "",
+  ].filter(Boolean).join(" ");
+  return (Array.isArray(drolen) ? drolen : [])
+    .map(txt).filter(Boolean)
+    .map((drole) => ({
+      id: `dokument-unterschrift-${D.id}-${drole}`,
+      an: `dispo:${drole}`,
+      typ: "dokument_unterschrieben",
+      prioritaet: "info",
+      titel: betreff,
+      text,
+      dokumentId: D.id,
+      ziel: { view: "ln" },
+    }));
+}
+
+/**
  *  LES CLOCHES DE L'APP — une par destinataire qui a une fiche. Le document
  *  part avec son PDF (`dateiId`, la pièce que la porte a rangée) : la cloche
  *  sait déjà montrer une pièce jointe (NotificationCenter, « 📎 Anhang »).

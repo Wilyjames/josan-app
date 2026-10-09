@@ -65,7 +65,7 @@ import {
   Z_GESENDET, Z_ZURUECK, Z_UNTERSCHRIEBEN, Z_ABGELEHNT, Z_ARCHIVIERT,
 } from "./objekt.js";
 import { dokumentPdfDatei, messeDokumentPdf, normGabarit } from "./pdf.js";
-import { versandSperre, appMeldungen, managerMeldungen } from "./teilen.js";
+import { versandSperre, appMeldungen, managerMeldungen, unterschriftMeldungen } from "./teilen.js";
 import {
   zonenVon, papierPflichten,
   unterschreiben as unterschreibenAufObjekt,
@@ -1923,6 +1923,18 @@ const _ablageRoh = {
     }
     await sSet(DOKUMENTE_KEY, setze(liste, fertig));
     invalidateDokumente();
+    // Wortlaut 526 ② — une signature qui ne clôt pas le LN sonne aussi chez
+    // le manager (`unterschriftMeldungen`). Après l'écriture : une cloche ne
+    // raconte pas un geste que la fiche ne porte pas. Une cloche qui échoue
+    // n'efface pas la signature.
+    if (!r.vollstaendig && istLnwVorlage(fertig.vorlage)) {
+      try {
+        const offen = r.stand && Array.isArray(r.stand.zonen)
+          ? r.stand.zonen.filter((z) => !z.papier && !z.unterschrift).length : null;
+        await notificationsRepository.sendeAlle(unterschriftMeldungen(fertig, gabarit,
+          profileMitAnsicht(LN_ANSICHT), { name: u.name, offen }));
+      } catch (e) { console.warn("[dokument] Glocke der Unterschrift", e); }
+    }
     dokumentSpur("ausgangsdokument_unterschrieben", fertig, {
       zone: u.zone, name: u.name, geraet: u.geraet, von: u.von, vollstaendig: r.vollstaendig,
       // §6.2 — LES TROIS PREUVES ENTRENT AU JOURNAL, SANS LE TRAIT. L'heure de
