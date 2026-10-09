@@ -2299,11 +2299,16 @@ const kv = {
     // de la cloche, chez le bureau et chez le porteur. Sans cela, un Schein
     // prolongé gardait « bis <ancienne date> » à la cloche pour toujours.
     const veraltet = veralteteAblaufMeldungen(schonDa, S.maDokumente);
+    // `zurueckziehenAlle` prend au plus 50 identifiants par appel : on découpe.
+    const inPaketen = async (ids, was) => {
+      for (let i = 0; i < ids.length; i += 50) {
+        try { await notificationsRepository.zurueckziehenAlle(ids.slice(i, i + 50)); }
+        catch (e) { console.warn(`[verwaltung] veraltete Ablauf-Meldungen zurückziehen (${was})`, e); }
+      }
+    };
     if (veraltet.length) {
-      try { await notificationsRepository.zurueckziehenAlle(veraltet.map((v) => v.id)); }
-      catch (e) { console.warn("[verwaltung] veraltete Ablauf-Meldungen zurückziehen", e); }
-      try { await notificationsRepository.zurueckziehenAlle(veraltet.map((v) => v.maId)); }
-      catch (e) { console.warn("[verwaltung] veraltete Ablauf-Meldungen der Mitarbeiter zurückziehen", e); }
+      await inPaketen(veraltet.map((v) => v.id), "Büro");
+      await inPaketen(veraltet.map((v) => v.maId), "Mitarbeiter");
       for (const v of veraltet) schonDa.delete(v.id);
     }
     const gesendet = [];

@@ -22,6 +22,7 @@ describe("un avis « Dokument läuft ab » suit la date de son document", () => 
     const i = repo.indexOf("async dokumentAblaufMelden(");
     const body = repo.slice(i, repo.indexOf("async einsatzFreigaben(", i));
     expect(body).toMatch(/veralteteAblaufMeldungen\(schonDa, S\.maDokumente\)/);
-    expect(body).toMatch(/zurueckziehenAlle\(veraltet\.map\(\(v\) => v\.maId\)\)/);
+    expect(body).toMatch(/inPaketen\(veraltet\.map\(\(v\) => v\.maId\), "Mitarbeiter"\)/);
+    expect(body).toMatch(/ids\.slice\(i, i \+ 50\)/);
   });
 });
