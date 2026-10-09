@@ -1011,7 +1011,23 @@ function inhaltsZeile(ws, b, r, d, cur, zellen, gemein, karte) {
   // CLASSER la ligne, jamais à produire une valeur — la valeur reste à son
   // ancre, qui l'a déjà enregistrée sur sa propre ligne.
   const ankerZeile = clean(werte[0]) ? 0 : (karte ? karte.get(zellAdresse(b, r)) || 0 : 0);
-  const kopf = clean(werte[0]) || (ankerZeile ? zellText(ws, b, ankerZeile) : "");
+  let kopf = clean(werte[0]) || (ankerZeile ? zellText(ws, b, ankerZeile) : "");
+  // 09.10.2026 · KW 42, classeur (8), ligne 112 de Main KORIDOR : « HIBA »
+  // n'est écrit qu'une fois, dans la colonne du lundi (A112), et le samedi et
+  // le dimanche portent leurs noms sans fonction. Les quatre cellules
+  // repartaient en « à classifier » et la personne n'entrait pas dans la
+  // Schicht. Quand la tête du jour est vide ET qu'un nom est là, la tête la
+  // plus proche à GAUCHE sur la même ligne classe la ligne, si c'est une
+  // fonction. Comme pour la fusion verticale, elle classe, elle ne produit
+  // aucune valeur.
+  if (!kopf && (clean(werte[4]) || clean(werte[5]))) {
+    for (let bb = b - 6; bb >= 0; bb -= 6) {
+      const links = clean(zellText(ws, bb, r));
+      if (!links) continue;
+      if (!etikettLesen(links) && funktionsCode(dispoFunktion(funktionenTeilen(links).funktion))) kopf = links;
+      break;
+    }
+  }
   const etikettGelesen = etikettLesen(werte[0]);
   const etikett = etikettGelesen ? etikettGelesen.etikett : "";
   // D1 §2.2 : une ligne de personnel se reconnaît à DEUX choses ensemble — une
