@@ -296,6 +296,70 @@ describe("532 domaine 2 · la cloche dans la table", () => {
   });
 });
 
+describe("532 domaine 2 · la reprise du magasin dans la table (glocke_uebernehmen)", () => {
+  const KV = [
+    { id: "k1", an: "dispo:lnb", typ: "dokument_unterschrieben_zurueck", titel: "LN zurück", text: "x",
+      created_at: "2026-10-01T08:00:00.000Z", dokumentId: "d1" },
+    { id: "k2", an: "ma:ma-532", typ: "schicht_zuweisung", titel: "Schicht", prioritaet: "hoch",
+      created_at: "2026-10-02T08:00:00.000Z" },
+    { id: "k3", an: "dispo:einsatzleiter", typ: "frage", titel: "Frage", created_at: "2026-10-03T08:00:00.000Z" },
+    { id: "hinweis:0_1", an: "dispo:lnb", typ: "hinweis", titel: "Hinweis" },
+  ];
+  const STATUS = { "dispo:lnb": { k1: { g: "2026-10-01T09:00:00.000Z" } },
+    "dispo:einsatzleiter": { k3: { g: "2026-10-03T09:00:00.000Z", b: "2026-10-03T09:00:00.000Z", ag: "passt nicht" } } };
+  const uebernehmen = async (anwenden, rest) =>
+    (await eins("select public.glocke_uebernehmen($1, $2) as r", [anwenden, rest])).r;
+  const zeile = (quelle, emp) => eins(
+    `select created_at, gelesen_am, bestaetigt_am, abgelehnt_am, ablehnung_grund, push_gesendet_am, push_ergebnis,
+            zurueckgezogen_am, daten, prioritaet::text as prio from public.notifications where quelle_id = $1 and empfaenger_id = $2`, [quelle, emp]);
+
+  beforeAll(async () => {
+    await q(`insert into public.app_state (key, value) values ('state:notifv2', $1), ('state:notifstatus', $2)
+             on conflict (key) do update set value = excluded.value`, [JSON.stringify(KV), JSON.stringify(STATUS)]);
+  });
+
+  it("à blanc : compte, n'écrit rien", async () => {
+    const vor = (await eins("select count(*)::int as n from public.notifications")).n;
+    const r = await uebernehmen(false, true);
+    expect(r).toMatchObject({ angewendet: false, avis_im_magasin: 3, zeilen_soll: 5, zeilen_neu: 5, zurueckgezogen: 0 });
+    // k1 → lnb + Administrator, k2 → le salarié, k3 → einsatzleiter + Administrator
+    expect(r.zeilen_ohne_magasin, "les lignes nées hors du magasin (g2, g4, g5…)").toBeGreaterThan(0);
+    expect((await eins("select count(*)::int as n from public.notifications")).n).toBe(vor);
+  });
+
+  it("appliquée : routage, date d'origine, statut par compte, marquée poussée, le reste retiré", async () => {
+    const r = await uebernehmen(true, true);
+    expect(r.angewendet).toBe(true);
+    const lnb = await zeile("k1", LNB);
+    expect(new Date(lnb.created_at).toISOString()).toBe("2026-10-01T08:00:00.000Z");
+    expect(lnb.gelesen_am, "le profil lnb avait lu").not.toBeNull();
+    expect(lnb.daten).toEqual({ dokumentId: "d1" });
+    expect(lnb.push_ergebnis).toBe("uebernommen");
+    expect(lnb.push_gesendet_am, "aucun push d'un avis ancien").not.toBeNull();
+    expect((await zeile("k1", ADMIN)).gelesen_am, "l'Administrator n'avait rien lu").toBeNull();
+    expect((await zeile("k2", MA1)).prio).toBe("wichtig");
+    const el = await zeile("k3", EL);
+    expect(el.abgelehnt_am).not.toBeNull();
+    expect(el.ablehnung_grund).toBe("passt nicht");
+    expect((await q("select 1 from public.notifications where quelle_id like 'hinweis:%'")).length).toBe(0);
+    expect((await zeile("g2", MA1)).zurueckgezogen_am, "absent du magasin : retiré").not.toBeNull();
+  });
+
+  it("rejouée après la bascule, sans retrait : un « lu » de la table n'est pas effacé", async () => {
+    await q("update public.notifications set gelesen_am = now() where quelle_id = 'k1' and empfaenger_id = $1", [ADMIN]);
+    await senden([{ id: "neu-nach-bascule", an: "dispo:lnb", typ: "test", titel: "Neu" }]);
+    const r = await uebernehmen(true, false);
+    expect(r.zurueckgezogen).toBe(0);
+    expect((await zeile("k1", ADMIN)).gelesen_am).not.toBeNull();
+    expect((await zeile("neu-nach-bascule", LNB)).zurueckgezogen_am, "pas de retrait après la bascule").toBeNull();
+  });
+
+  it("réservée au service : un compte connecté ne la lance pas", async () => {
+    const e = await fehler(als("ln_manager", LNB, () => uebernehmen(false, false)));
+    expect(e).toMatch(/permission denied/i);
+  });
+});
+
 describe("532 ⑥⑦ · droit, identité, silence", () => {
   it("un compte sans plan.write est refusé avec son motif", async () => {
     const l = await lesen(TAG);

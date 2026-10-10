@@ -59,7 +59,10 @@ Ce qui est construit (migration `20261010110000_w532_glocke_tabellen.sql`, code 
 6. Ordre de chaque émission et de chaque retrait : la table d'abord, puis la copie `state:notifv2`. La copie reste nécessaire tant que le canal temps réel des autres navigateurs écoute le magasin ; un canal propre à la table, s'il vient, prendra son propre nom, jamais un second `app_state_rt`.
 7. Interrupteur : `scripts/v10/balayage/glocke-lesequelle.mjs <monde> tables|kv`, même garde que celui du planning (rien sans `--anwenden`, la production vers la table seulement avec `--produktion-bestaetigt`, le retour « kv » jamais bloqué).
 
-Marches : bancs (PGlite pour le serveur, `wortlaut-532-glocke-tabellen` pour l'écran), migration au staging par Wilfrid, bascule du staging, mesure, puis production.
+8. La reprise (migration `20261010120000_w532_glocke_uebernahme.sql`). Mesure du staging avant la bascule : 2 307 avis au magasin, 99 avec une ligne, 22 lignes ouvertes que le magasin avait retirées, aucun « lu » en table. Basculer sans reprise cachait 2 208 avis et rendait le reste non lu. `glocke_uebernehmen` recopie le magasin dans la table en une transaction : même routage, date d'origine, statut du profil (`dispo:<profil>`, `ma:<id>`) porté sur chaque compte, avis marqués « poussés » (`uebernommen`) pour qu'aucun push ancien ne parte, un « lu » de la table jamais effacé. L'interrupteur la joue lui-même vers « tables » : reprise avec retrait de ce que le magasin ne porte plus, bascule, reprise sans retrait pour ce qui est né entre les deux.
+9. Le retour « kv » après une bascule perd les « lu » posés en table (le magasin ne reçoit que la copie des avis, pas le statut). C'est un retour d'urgence, pas un aller-retour de routine.
+
+Marches : bancs (PGlite pour le serveur, `wortlaut-532-glocke-tabellen` pour l'écran), migrations au staging par Wilfrid, bascule du staging (la reprise comprise), mesure, puis production.
 
 ## 5. Domaine 3, en tête de file
 
