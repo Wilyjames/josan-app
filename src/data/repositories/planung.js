@@ -466,6 +466,38 @@ async function kvKopie(tag, week) {
   } catch (e) { logSyncFehler(tag, e); }
 }
 
+/** 10.10.2026 · Wortlaut 532 — LE KV ÉCRIT PAR UN AUTRE CHEMIN NE SE PERD PAS.
+ *
+ *  Mesuré à la première bascule de la production (et remise à « kv » la
+ *  minute suivante) : l'interrupteur se lit AU CHARGEMENT. Un navigateur
+ *  ouvert avant la bascule écrit encore la semaine au seul KV ; un outil
+ *  (`scripts/dispo/woche-ersetzen.mjs`) aussi. Les tables ne le voient pas, et
+ *  la personne suivante, partie des tables, recopiait leur état périmé au KV
+ *  par-dessus ce geste.
+ *
+ *  LA RÈGLE, SANS HORLOGE (l'heure du KV est celle du navigateur qui écrit) :
+ *  la copie KV est écrite juste APRÈS la table, avec exactement la semaine de
+ *  la table. Si les deux divergent, quelqu'un a donc écrit le KV sans passer
+ *  par la table : le KV gagne, et il est redéposé dans les tables (le seul
+ *  autre cas, une copie KV qui a échoué deux fois, est déjà au journal de
+ *  réconciliation). Une LECTURE ne lève jamais pour cela : sans droit
+ *  d'écrire (Mitarbeiter, statistiker) ou en cas d'échec, elle rend la
+ *  semaine du KV, et le dit au journal. */
+async function tabellenAbgleichen(tag, ausTabellen, ausKv) {
+  if (!ausKv || gleichwertig(ohneStand(ausTabellen), ohneStand(ausKv))) return ausTabellen;
+  try {
+    const neu = await tabellenSchreiben(tag, ausKv);
+    try {
+      await logEreignis({ domaene: "plan", aktion: "plan_tabellen_nachgezogen", ref: tag,
+        details: { tag, grund: "KV ausserhalb der Tabellen geschrieben" } });
+    } catch { /* journal best-effort */ }
+    return neu;
+  } catch (e) {
+    logSyncFehler(tag, e);
+    return ausKv;
+  }
+}
+
 /** Le miroir du mode 'dual' (le KV reste la vérité) : la semaine part aux
  *  tables par la même transaction, en écrasant ce que les tables tiennent
  *  (lecture des empreintes juste avant). Best-effort, une file par tag. */
@@ -744,7 +776,8 @@ const _planungRepositoryRoh = {
     // pour l'écriture suivante). Une semaine pas encore dans les tables se lit
     // au KV : la première écriture l'y déposera en entier.
     const w = await tabellenLesen(tag);
-    const raus = w || await kv.readWeek(tag);
+    const ausKv = await kv.readWeek(tag);
+    const raus = w ? await tabellenAbgleichen(tag, w, ausKv) : ausKv;
     if (basis) basisMerken(tag, raus, { vomServer: !!w });
     return raus;
   },

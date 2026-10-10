@@ -107,6 +107,37 @@ describe("532 · le chemin client du mode « tables »", () => {
     expect(store["plan:week:" + TAG], "rien au KV").toBeUndefined();
   });
 
+  it("⑤ KV et tables égaux : la lecture ne réécrit rien", async () => {
+    const w = woche("Gleich");
+    store["plan:week:" + TAG] = JSON.stringify(packWeek(w));
+    faux.antworten.plan_woche_lesen = { woche: packWeek(w), gelesen: GELESEN, version: 2 };
+    await planungRepository.readWeek(TAG);
+    expect(faux.aufrufe.filter((x) => x.nom === "plan_woche_schreiben")).toHaveLength(0);
+  });
+
+  it("⑥ le KV écrit par un autre chemin (page d'avant la bascule, outil) gagne, et retourne aux tables", async () => {
+    store["plan:week:" + TAG] = JSON.stringify(packWeek(woche("Vom Werkzeug, nur im KV")));
+    faux.antworten.plan_woche_lesen = { woche: packWeek(woche("Alt in den Tabellen")), gelesen: GELESEN, version: 2 };
+    faux.antworten.plan_woche_schreiben = (args) => ({ ok: true, version: 3, geschrieben: [0],
+      woche: args.p_woche, gelesen: { struktur: "s1", bloecke: ["h5"] } });
+    const w = await planungRepository.readWeek(TAG);
+    expect(w.blocks[0].days[0].kunde).toBe("Vom Werkzeug, nur im KV");
+    const s = faux.aufrufe.find((x) => x.nom === "plan_woche_schreiben");
+    expect(s, "la semaine du KV est redéposée dans les tables").toBeTruthy();
+    expect(unpackWeek(s.args.p_woche).blocks[0].days[0].kunde).toBe("Vom Werkzeug, nur im KV");
+    expect(s.args.p_gelesen, "avec les empreintes de la lecture qui vient d'avoir lieu").toEqual(GELESEN);
+  });
+
+  it("⑦ sans droit d'écrire, la lecture rend la semaine du KV et ne lève pas", async () => {
+    store["plan:week:" + TAG] = JSON.stringify(packWeek(woche("Nur im KV")));
+    faux.antworten.plan_woche_lesen = { woche: packWeek(woche("Alt")), gelesen: GELESEN, version: 2 };
+    faux.antworten.plan_woche_schreiben = () => { throw new Error("Keine Berechtigung, den Wochenplan zu schreiben"); };
+    const err = vi.spyOn(console, "error").mockImplementation(() => {});
+    const w = await planungRepository.readWeek(TAG);
+    expect(w.blocks[0].days[0].kunde).toBe("Nur im KV");
+    err.mockRestore();
+  });
+
   it("④ une semaine absente des tables se lit au KV, et la première écriture part sans empreintes", async () => {
     store["plan:week:" + TAG] = JSON.stringify(packWeek(woche("Aus dem KV")));
     faux.antworten.plan_woche_lesen = { woche: null, gelesen: null, version: null };
