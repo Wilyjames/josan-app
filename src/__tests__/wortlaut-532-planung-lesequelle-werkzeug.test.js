@@ -15,5 +15,9 @@ describe("532 · planung-lesequelle.mjs, sa garde", () => {
     expect(argumenteFehler({ welt: "production", wert: "tables", anwenden: false })).toBeNull();
     expect(argumenteFehler({ welt: "production", wert: "tables", anwenden: true })).toMatch(/produktion-bestaetigt/);
     expect(argumenteFehler({ welt: "production", wert: "kv", anwenden: true, produktionBestaetigt: true })).toBeNull();
+    expect(argumenteFehler({ welt: "production", wert: "dual", anwenden: true })).toMatch(/produktion-bestaetigt/);
+  });
+  it("le retour arrière (« kv ») n'est jamais bloqué, même en production", () => {
+    expect(argumenteFehler({ welt: "production", wert: "kv", anwenden: true })).toBeNull();
   });
 });

@@ -28,7 +28,10 @@ export const WERTE = Object.freeze(["kv", "dual", "tables"]);
 export function argumenteFehler({ welt, wert, anwenden, produktionBestaetigt }) {
   if (!["staging", "production"].includes(welt)) return "Welt muss staging oder production sein";
   if (!WERTE.includes(wert)) return `Wert muss ${WERTE.join(", ")} sein`;
-  if (welt === "production" && anwenden && !produktionBestaetigt) {
+  // LE RETOUR ARRIÈRE N'EST JAMAIS BLOQUÉ (10.10.2026 : la première version
+  // exigeait la confirmation aussi pour « kv », et le retour d'urgence de la
+  // production a été refusé). Seule la bascule VERS les tables se confirme.
+  if (welt === "production" && anwenden && wert !== "kv" && !produktionBestaetigt) {
     return "Produktion nur mit --produktion-bestaetigt (nach der Messwoche im Staging)";
   }
   return null;
