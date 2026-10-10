@@ -10,7 +10,7 @@ import { MEM, setDemo } from "../storage.js";
 import { stammdatenLesen, stammdatenSchreiben, lohnsaetzeVergessen, fichenRechtVergessen,
   STAMMDATEN_KEY, LOHNSAETZE_KEY } from "../lohnsaetze.js";
 
-const faux = vi.hoisted(() => ({ zeilen: [], aufrufe: [], antwort: null, fehler: null }));
+const faux = vi.hoisted(() => ({ zeilen: [], aufrufe: [], antwort: null, fehler: null, lesenFehler: null }));
 
 vi.mock("../../data/backendFlag.js", async (echt) => {
   const m = await echt();
@@ -35,6 +35,13 @@ vi.mock("../../supabase.js", () => ({
   supabase: {
     from: (t) => anfrage(t),
     rpc: async (nom, args) => {
+      // Comme le vrai : la fiche entière ne se lit QUE par la fonction serveur
+      // (droits de colonne de `mitarbeiter`, 20260718400000).
+      if (nom === "stammdaten_fichen_lesen") {
+        faux.aufrufe.push({ art: "lesen", refs: args.p_refs });
+        if (faux.lesenFehler) return { data: null, error: faux.lesenFehler };
+        return { data: faux.zeilen.filter((r) => !args.p_refs || args.p_refs.includes(r.source_key)), error: null };
+      }
       faux.aufrufe.push({ art: "rpc", nom, args, blobVorher: JSON.parse(JSON.stringify(MEM["app:stammdaten"] || null)) });
       if (faux.fehler) return { data: null, error: faux.fehler };
       return { data: faux.antwort || { ok: true, fichen: [] }, error: null };
@@ -55,7 +62,7 @@ const rpcs = () => faux.aufrufe.filter((x) => x.art === "rpc");
 beforeEach(() => {
   for (const k of Object.keys(MEM)) delete MEM[k];
   setDemo(false); lohnsaetzeVergessen(); fichenRechtVergessen();
-  faux.zeilen = [zeileVon(ANNA), zeileVon(BERND)]; faux.aufrufe = []; faux.antwort = null; faux.fehler = null;
+  faux.zeilen = [zeileVon(ANNA), zeileVon(BERND)]; faux.aufrufe = []; faux.antwort = null; faux.fehler = null; faux.lesenFehler = null;
   MEM[STAMMDATEN_KEY] = BLOB(); MEM[LOHNSAETZE_KEY] = { loehne: {}, funktionsZusaetze: {} };
 });
 afterEach(() => { for (const k of Object.keys(MEM)) delete MEM[k]; lohnsaetzeVergessen(); });
@@ -123,11 +130,20 @@ describe("532 domaine 3 · la lecture : le bloc fait foi, la ligne en retard est
     expect(rpcs()[0].args.p_liste).toEqual([{ fiche: ANNA, version: 7 }, { fiche: BERND, version: null }]);
   });
 
-  it("un profil sans droit d'écriture : refusé une fois, on ne redemande pas", async () => {
-    faux.zeilen = [];
-    faux.fehler = { code: "42501", message: "Keine Berechtigung" };
+  it("un profil sans droit d'écriture : la lecture des fiches est refusée une fois, on ne redemande pas", async () => {
+    faux.lesenFehler = { code: "42501", message: "Keine Berechtigung" };
+    const sd = await stammdatenLesen();
     await stammdatenLesen();
+    expect(sd.mitarbeiter[0].tel, "le bloc fait foi").toBe("0170 1");
+    expect(faux.aufrufe.filter((x) => x.art === "lesen")).toHaveLength(1);
+    expect(rpcs()).toHaveLength(0);
+  });
+
+  it("aucune lecture directe de `mitarbeiter` : ses droits de colonne la refusent (relevé du 10.10)", async () => {
+    faux.zeilen = [zeileVon({ ...ANNA, tel: "alt" }, 7)];
     await stammdatenLesen();
-    expect(rpcs()).toHaveLength(1);
+    await stammdatenSchreiben({ ...BLOB(), mitarbeiter: [{ ...ANNA, tel: "neu" }, { ...BERND }] },
+      { schreiben: schreiber, drole: "verwaltung" }).catch(() => {});
+    expect(faux.aufrufe.filter((x) => x.art === "from" && x.tabelle === "mitarbeiter")).toEqual([]);
   });
 });

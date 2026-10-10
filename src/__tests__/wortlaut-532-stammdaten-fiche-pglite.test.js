@@ -157,6 +157,23 @@ describe("532 domaine 3 · la fiche dans sa ligne", () => {
     expect(await zeile("sd-x")).toBeUndefined();
   });
 
+  it("⑧ relevé du 10.10 : un compte connecté ne lit pas la PIN ni la version en direct (droits de colonne)", async () => {
+    expect(await fehler(als("verwaltung", VERW, () => q("select fiche_version from public.mitarbeiter limit 1"))))
+      .toMatch(/permission denied/i);
+    expect(await fehler(als("verwaltung", VERW, () => q("select pin from public.mitarbeiter limit 1"))))
+      .toMatch(/permission denied/i);
+  });
+
+  it("⑨ la fiche entière se lit par stammdaten_fichen_lesen, pour qui peut l'écrire", async () => {
+    const r = (await als("verwaltung", VERW, () => eins("select public.stammdaten_fichen_lesen($1::text[]) as r", [["sd-anna"]]))).r;
+    expect(r).toHaveLength(1);
+    expect(r[0]).toMatchObject({ source_key: "sd-anna", personalnr: "P-1" });
+    expect(typeof r[0].fiche_version).toBe("number");
+    expect(JSON.parse(JSON.stringify(ficheAusZeile(r[0])))).toMatchObject({ id: "sd-anna", personalnr: "P-1", urlaubTage: 30 });
+    expect(await fehler(als("einsatzleiter", VERW, () => q("select public.stammdaten_fichen_lesen(null)"))))
+      .toMatch(/Keine Berechtigung/);
+  });
+
   it("⑦ la reprise sur les deux aides : même compte rendu, la ligne suit le bloc", async () => {
     await q(`insert into public.app_state (key, value) values ('app:stammdaten', $1)
              on conflict (key) do update set value = excluded.value`,

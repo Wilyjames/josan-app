@@ -45,14 +45,14 @@ const ZUSTAND = `with blob as (
     where key = 'app:stammdaten')
   select
   (select value::jsonb ->> 'verwaltung' from public.app_config where key = 'read_from') as verwaltung,
-  (select count(*) from pg_proc where proname = 'stammdaten_fiche_schreiben') as funktion,
+  (select count(*) from pg_proc where proname in ('stammdaten_fiche_schreiben', 'stammdaten_fichen_lesen')) as funktion,
   (select count(*) from information_schema.columns where table_schema = 'public' and table_name = 'mitarbeiter' and column_name = 'fiche_version') as spalte_version,
   (select count(*) from blob) as fiches_im_bloc,
   (select count(*) from blob where coalesce(f ->> 'id', '') <> '' and coalesce(f ->> 'name', '') <> ''
      and not exists (select 1 from public.mitarbeiter m where m.source_key = f ->> 'id')) as fiches_ohne_zeile,
   (select count(*) from public.mitarbeiter where source_key is not null) as zeilen`;
 
-const zeigen = (titel, z) => console.log(`${titel} : verwaltung=${z.verwaltung ?? "kv (absent)"} · fonction 532 ${z.funktion}/1 · colonne fiche_version ${z.spalte_version}/1 · `
+const zeigen = (titel, z) => console.log(`${titel} : verwaltung=${z.verwaltung ?? "kv (absent)"} · fonctions 532 ${z.funktion}/2 · colonne fiche_version ${z.spalte_version}/1 · `
   + `${z.fiches_im_bloc} fiches au bloc, ${z.fiches_ohne_zeile} sans ligne · ${z.zeilen} lignes`);
 
 async function uebernahme(welt) {
@@ -70,8 +70,9 @@ async function main() {
   const vorher = (await sql(welt, ZUSTAND))[0] || {};
   console.log(`Monde    : ${welt}`);
   zeigen("Avant   ", vorher);
-  if ((Number(vorher.funktion) !== 1 || Number(vorher.spalte_version) !== 1) && wert !== "kv") {
-    console.error("REFUS : la migration 20261010130000 n'est pas posée dans ce monde (stammdaten_fiche_schreiben ou fiche_version absentes).");
+  if ((Number(vorher.funktion) !== 2 || Number(vorher.spalte_version) !== 1) && wert !== "kv") {
+    console.error("REFUS : les migrations 20261010130000 et 20261010140000 ne sont pas posées toutes les deux dans ce monde "
+      + "(stammdaten_fiche_schreiben, stammdaten_fichen_lesen ou fiche_version absentes). Sans la lecture, l'application ne relit pas une fiche entière.");
     process.exitCode = 2; return;
   }
   if (!anwenden) {

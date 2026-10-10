@@ -214,10 +214,6 @@ export async function stammdatenLesen() {
   const sdTab = stammdatenBackend() === "tables";
   const lsTab = lohnBackend() === "tables";
   if (!sdTab && !lsTab) return verschmelzen(sd, ls);
-  let satz = null;
-  try { satz = await stammdatenSatzLesen(); }
-  catch (e) { console.warn("[stammdaten] Tabellen nicht gelesen — das KV gilt:", e && e.message); }
-  if (!satz) return verschmelzen(sd, ls);
   // 10.10.2026 · Wortlaut 532, domaine 3 : en mode `tables`, la fiche s'écrit
   // dans sa ligne D'ABORD et le bloc suit en copie, dans le même geste. Un
   // bloc qui diffère de ses lignes a donc été écrit HORS de ce chemin (un
@@ -226,8 +222,15 @@ export async function stammdatenLesen() {
   // est alors aussi ce que portent les lignes. (Même règle que le planning,
   // `tabellenAbgleichen` : sans horloge, l'heure du bloc est celle d'un
   // navigateur.) L'ancienne surcouche (29.09) montrait une ligne en retard
-  // par-dessus un bloc à jour.
-  if (sdTab && sd) await fichenAbgleichen(sd, satz);
+  // par-dessus un bloc à jour. Les fiches se lisent par leur propre fonction
+  // serveur, indépendamment des taux : `stammdatenSatzLesen` lit des colonnes
+  // que les droits de colonne de `mitarbeiter` ne donnent pas.
+  if (sdTab && sd) await fichenAbgleichen(sd);
+  if (!lsTab) return verschmelzen(sd, ls);
+  let satz = null;
+  try { satz = await stammdatenSatzLesen(); }
+  catch (e) { console.warn("[stammdaten] Tabellen nicht gelesen — das KV gilt:", e && e.message); }
+  if (!satz) return verschmelzen(sd, ls);
   const sdAus = sd;
   const lsAus = lsTab && ls && !tabellenNieBefuellt(satz, ls)
     ? lohnsaetzeFuegen(lohnsaetzeTeilen(ls).rest, satz) : ls;
@@ -282,12 +285,19 @@ export function fichenRechtVergessen() { fichenOhneRecht = false; }
  *  dont la ligne dit autre chose, repart à sa ligne sur la version qu'on vient
  *  de lire. Un échec ne prive personne de ses Stammdaten : le bloc est lu de
  *  toute façon, et le manque se dit au journal de la console. */
-async function fichenAbgleichen(sd, satz) {
-  if (fichenOhneRecht || !sd || !Array.isArray(sd.mitarbeiter) || !satz || !satz.fichen) return;
+async function fichenAbgleichen(sd) {
+  if (fichenOhneRecht || !sd || !Array.isArray(sd.mitarbeiter)) return;
+  let fichen;
+  try { fichen = await fichenZeilenLesen(null); }
+  catch (e) {
+    if (e && e.code === "kein_recht") { fichenOhneRecht = true; return; }
+    console.warn("[stammdaten] Fichen nicht gelesen — das KV gilt:", e && e.message);
+    return;
+  }
   const liste = [];
   for (const m of sd.mitarbeiter) {
     if (!m || typeof m !== "object" || m.id == null || typeof m.name !== "string" || !m.name.trim()) continue;
-    const z = satz.fichen.get(String(m.id));
+    const z = fichen.get(String(m.id));
     if (z && ficheGleich(z.fiche, m)) continue;
     liste.push({ fiche: m, version: z ? z.version : null });
   }

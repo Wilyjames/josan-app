@@ -602,11 +602,8 @@ export async function funktionszusatzZeileSchreiben(z) {
  *  des uuid (le pont entre l'id du KV et la clé étrangère des tables). */
 export async function stammdatenSatzLesen({ heute = null } = {}) {
   const maRows = await tabelleLesen("mitarbeiter",
-    "id,source_key,fiche_version,weitere,getragene_felder," + Object.values(MA_SPALTEN).join(","));
+    "id,source_key,weitere,getragene_felder," + Object.values(MA_SPALTEN).join(","));
   const mitarbeiter = [];
-  // Wortlaut 532, domaine 3 : la fiche ENTIÈRE de chaque ligne et sa version,
-  // pour le rattrapage de lecture (`fichenAbgleichen`, lib/lohnsaetze.js).
-  const fichen = new Map();
   const zeilenFelder = {};
   const uuids = {};
   for (const row of maRows) {
@@ -616,7 +613,6 @@ export async function stammdatenSatzLesen({ heute = null } = {}) {
     mitarbeiter.push(zeile);
     if (felder.length) zeilenFelder[zeile.ref] = felder;
     if (row.id) uuids[zeile.ref] = row.id;
-    fichen.set(zeile.ref, { fiche: ficheAusZeile(row), version: Number(row.fiche_version || 0) });
   }
   const satzRows = gueltigeZeilen(
     await tabelleLesen("lohn_stundensaetze", "mitarbeiter_ref,art,funktion,satz,gueltig_ab"),
@@ -625,7 +621,7 @@ export async function stammdatenSatzLesen({ heute = null } = {}) {
     await tabelleLesen("lohn_funktionszusaetze", "funktion,zusatz,gueltig_ab"),
     heute, (r) => r.funktion);
   return {
-    mitarbeiter, zeilenFelder, uuids, fichen,
+    mitarbeiter, zeilenFelder, uuids,
     loehne: satzRows.map((r) => ({
       ref: r.mitarbeiter_ref, art: r.art, funktion: r.funktion, satz: Number(r.satz),
     })),
@@ -690,17 +686,27 @@ export function ficheGleich(a, b) {
   return JSON.stringify(tri(a == null ? null : a)) === JSON.stringify(tri(b == null ? null : b));
 }
 
-/** Les lignes de CERTAINES fiches, avec leur version : `ref → {fiche, version}`.
- *  Une fiche sans ligne n'est pas dans la carte. Jette en cas d'erreur. */
+/** Les fiches ENTIÈRES de certaines lignes (`refs`), ou de toutes (`null`),
+ *  avec leur version : `ref → {fiche, version}`. Une fiche sans ligne n'est
+ *  pas dans la carte.
+ *
+ *  PAR LA FONCTION SERVEUR, PAS PAR UN `select`. `mitarbeiter` est lisible
+ *  colonne par colonne depuis le 18.07 ; la PIN, la paie et `fiche_version`
+ *  n'y sont pas (relevé de Wilfrid au staging, 10.10 : « mitarbeiter
+ *  permission denied »). `stammdaten_fichen_lesen` (migration 20261010140000)
+ *  rend la fiche entière à qui peut l'écrire, et refuse les autres
+ *  (`code = "kein_recht"`). Jette en cas d'erreur. */
 export async function fichenZeilenLesen(refs) {
-  const liste = [...new Set((refs || []).map(String))];
-  if (!liste.length) return new Map();
+  const liste = refs == null ? null : [...new Set(refs.map(String))];
+  if (liste && !liste.length) return new Map();
   const supabase = await sb();
-  const { data, error } = await supabase.from("mitarbeiter")
-    .select("id,source_key,fiche_version,weitere,getragene_felder," + Object.values(MA_SPALTEN).join(","))
-    .in("source_key", liste);
-  if (error) throw new Error("mitarbeiter: " + error.message);
-  return new Map((data || []).filter((r) => r.source_key)
+  const { data, error } = await supabase.rpc("stammdaten_fichen_lesen", { p_refs: liste });
+  if (error) {
+    const e = new Error("stammdaten_fichen_lesen: " + error.message);
+    if (error.code === "42501") e.code = "kein_recht";
+    throw e;
+  }
+  return new Map((Array.isArray(data) ? data : []).filter((r) => r && r.source_key)
     .map((r) => [String(r.source_key), { fiche: ficheAusZeile(r), version: Number(r.fiche_version || 0) }]));
 }
 
