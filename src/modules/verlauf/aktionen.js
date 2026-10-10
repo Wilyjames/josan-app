@@ -691,6 +691,9 @@ export const AKTION_LABEL = {
   plan_kasten_uebernommen: "Kasten zur Planung übernommen",
   plan_konflikt_geloest: "Planungskonflikt gelöst",
   plan_zusammengefuehrt: "Plan zusammengeführt",
+  // 10.10.2026 · Wortlaut 532 : une semaine écrite au KV hors des tables (page
+  // d'avant la bascule, outil) redéposée dans les tables à la lecture.
+  plan_tabellen_nachgezogen: "Plan in die Tabellen nachgezogen",
   // 29.09.2026 · W4 (clause 241 ④) — L'ASSISTANT PROPOSE, L'HUMAIN REPREND.
   // La proposition n'est jamais posée par la machine : elle passe par la
   // MÊME porte que la saisie, sur un clic. Ce code est celui du clic, et il

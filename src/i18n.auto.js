@@ -4786,6 +4786,7 @@ export default {
     "weitere gesperrt — Gründe nach Motiv gruppiert oben": "autres bloqués — motifs regroupés par cause ci-dessus",
     "Planungskonflikt gelöst": "Conflit de planification résolu",
     "Plan zusammengeführt": "Plan fusionné",
+    "Plan in die Tabellen nachgezogen": "Plan recopié dans les tables",
     "Diesen Schirm gibt es nicht.": "Cet écran n'existe pas.",
     "Wird gerade vorbereitet …": "Préparation en cours …",
   // 29.09.2026 — MISSION P1 (clause 228) : les trois états de l'Import-
@@ -18328,6 +18329,7 @@ export default {
     "weitere gesperrt — Gründe nach Motiv gruppiert oben": "further blocked — reasons grouped by cause above",
     "Planungskonflikt gelöst": "Planning conflict resolved",
     "Plan zusammengeführt": "Plan merged",
+    "Plan in die Tabellen nachgezogen": "Plan copied into the tables",
     "Diesen Schirm gibt es nicht.": "This screen does not exist.",
     "Wird gerade vorbereitet …": "Being prepared …",
   // 29.09.2026 — MISSION P1 (clause 228) : les trois états de l'Import-
@@ -31854,6 +31856,7 @@ export default {
     "weitere gesperrt — Gründe nach Motiv gruppiert oben": "başka engellenmiş — nedenler yukarıda gerekçeye göre gruplanmış",
     "Planungskonflikt gelöst": "Planlama çakışması çözüldü",
     "Plan zusammengeführt": "Plan birleştirildi",
+    "Plan in die Tabellen nachgezogen": "Plan tablolara aktarıldı",
     "Diesen Schirm gibt es nicht.": "Böyle bir ekran yok.",
     "Wird gerade vorbereitet …": "Hazırlanıyor …",
   // 29.09.2026 — MISSION P1 (clause 228) : les trois états de l'Import-
@@ -45381,6 +45384,7 @@ export default {
     "weitere gesperrt — Gründe nach Motiv gruppiert oben": "kolejnych zablokowanych — powody pogrupowane według przyczyny powyżej",
     "Planungskonflikt gelöst": "Konflikt planowania rozwiązany",
     "Plan zusammengeführt": "Plan scalony",
+    "Plan in die Tabellen nachgezogen": "Plan przeniesiony do tabel",
     "Diesen Schirm gibt es nicht.": "Taki ekran nie istnieje.",
     "Wird gerade vorbereitet …": "Trwa przygotowywanie …",
   // 29.09.2026 — MISSION P1 (clause 228) : les trois états de l'Import-
@@ -58916,6 +58920,7 @@ export default {
     "weitere gesperrt — Gründe nach Motiv gruppiert oben": "alții blocați — motivele sunt grupate după cauză mai sus",
     "Planungskonflikt gelöst": "Conflict de planificare rezolvat",
     "Plan zusammengeführt": "Plan îmbinat",
+    "Plan in die Tabellen nachgezogen": "Plan copiat în tabele",
     "Diesen Schirm gibt es nicht.": "Acest ecran nu există.",
     "Wird gerade vorbereitet …": "Se pregătește …",
   // 29.09.2026 — MISSION P1 (clause 228) : les trois états de l'Import-
