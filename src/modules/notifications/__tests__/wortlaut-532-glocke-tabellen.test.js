@@ -8,7 +8,7 @@
 // ============================================================
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 
-const faux = vi.hoisted(() => ({ aufrufe: [], tabelle: [], fehler: null, uid: "u-532", rpc: {} }));
+const faux = vi.hoisted(() => ({ aufrufe: [], tabelle: [], fehler: null, uid: "u-532", rpc: {}, updateLeer: false }));
 
 vi.mock("../../../data/backendFlag.js", async (orig) => {
   const echt = await orig();
@@ -24,7 +24,7 @@ function anfrage(tabelle) {
         faux.aufrufe.push({ art: "from", ...kette });
         const istUpdate = kette.schritte.some((s) => s[0] === "update");
         const r = faux.fehler ? { data: null, error: { message: faux.fehler } }
-          : { data: istUpdate ? faux.tabelle.map((z) => ({ quelle_id: z.quelle_id })) : faux.tabelle, error: null };
+          : { data: istUpdate ? (faux.updateLeer ? [] : faux.tabelle).map((z) => ({ quelle_id: z.quelle_id })) : faux.tabelle, error: null };
         return (ok) => Promise.resolve(r).then(ok);
       }
       return (...args) => { kette.schritte.push([p, ...args]); return b; };
@@ -51,7 +51,7 @@ beforeEach(() => {
   globalThis.localStorage = {
     getItem: (k) => store[k] ?? null, setItem: (k, v) => { store[k] = String(v); }, removeItem: (k) => { delete store[k]; },
   };
-  faux.aufrufe = []; faux.tabelle = []; faux.fehler = null; faux.uid = "u-532"; faux.rpc = {};
+  faux.aufrufe = []; faux.tabelle = []; faux.fehler = null; faux.uid = "u-532"; faux.rpc = {}; faux.updateLeer = false;
 });
 afterEach(() => { delete globalThis.localStorage; });
 
@@ -131,6 +131,24 @@ describe("532 domaine 2 · statut et retours", () => {
     const u = faux.aufrufe.find((x) => x.art === "from" && x.schritte.some((s) => s[0] === "update"));
     const patch = u.schritte.find((s) => s[0] === "update")[1];
     expect(patch).toMatchObject({ deadline: r.bis, gelesen_am: null });
+  });
+
+  it("corriger le motif d'un refus : comparaison-échange sur la phrase lue, collision refusée", async () => {
+    faux.tabelle = [{ ...ZEILE, bestaetigt_am: "2026-10-10T04:00:00.000Z", abgelehnt_am: "2026-10-10T04:00:00.000Z" }];
+    const r = await notificationsRepository.ablehnungGrundKorrigieren(WHO, "dokument-zurueck-d1-lnb",
+      { neuerGrund: "falscher Kunde", grund: "Tippfehler" });
+    expect(r.ok).toBe(true);
+    const u = faux.aufrufe.find((x) => x.art === "from" && x.schritte.some((s) => s[0] === "update"));
+    expect(u.schritte, "l'écriture ne vaut que sur la phrase lue").toContainEqual(["eq", "ablehnung_grund", "falsche Woche"]);
+    faux.updateLeer = true;
+    await expect(notificationsRepository.ablehnungGrundKorrigieren(WHO, "dokument-zurueck-d1-lnb",
+      { neuerGrund: "x", grund: "y" })).rejects.toThrow(/zwischenzeitlich geändert/);
+  });
+
+  it("une cloche seulement accusée n'a pas de motif à corriger", async () => {
+    faux.tabelle = [{ ...ZEILE, bestaetigt_am: "2026-10-10T04:00:00.000Z", abgelehnt_am: null }];
+    await expect(notificationsRepository.ablehnungGrundKorrigieren(WHO, "dokument-zurueck-d1-lnb",
+      { neuerGrund: "x", grund: "y" })).rejects.toThrow("Diese Meldung wurde nicht abgelehnt");
   });
 
   it("un retour sans motif est refusé avec la phrase de la maison", async () => {

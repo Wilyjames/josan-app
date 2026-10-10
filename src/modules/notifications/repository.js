@@ -19,7 +19,7 @@
 //  Sélection : DEMO → 'demo' ; sinon flag localStorage 'v2:read_from'
 //  ('tables' → tables, tout le reste → kv, comme le repository planung).
 // ============================================================
-import { sGet, sSet, sSeriell, DEMO, dualSchreiben } from "../../lib/storage.js";
+import { sGet, sSet, sSeriell, DEMO, dualSchreiben, KOLLISION_MELDUNG } from "../../lib/storage.js";
 import { torWache, mitWache } from "../../lib/torwache.js";
 import { backendFuer, edgeFehler } from "../../data/backendFlag.js";
 import { notifyKoerper, notifyKoerperFehler, notifyAbweisungMelden } from "./notifyForm.js";
@@ -1085,10 +1085,14 @@ const tables = {
   /** Le statut d'UNE cloche de CE compte (RLS : le destinataire seul). Rend
    *  les lignes touchées ; `nurWenn` ne pose que là où rien n'est écrit (« une
    *  date déjà posée appartient au geste qui l'a posée »). */
-  async _setzen(id, patch, { nurWenn = null } = {}) {
+  // `wennGleich: [spalte, wert]` : la comparaison-échange de la table. La
+  // ligne ne s'écrit que si la colonne porte encore la valeur LUE ; une ligne
+  // changée entre-temps ne revient pas, et l'appelant refuse (KOLLISION).
+  async _setzen(id, patch, { nurWenn = null, wennGleich = null } = {}) {
     const supabase = await sb();
     let anfrage = supabase.from("notifications").update(patch).eq("quelle_id", String(id));
     if (nurWenn) anfrage = anfrage.is(nurWenn, null);
+    if (wennGleich) anfrage = wennGleich[1] == null ? anfrage.is(wennGleich[0], null) : anfrage.eq(wennGleich[0], wennGleich[1]);
     const { data, error } = await anfrage.select("quelle_id,gelesen_am,bestaetigt_am,abgelehnt_am,ablehnung_grund");
     if (error) throw new Error("notifications (Status): " + error.message);
     queryClient.invalidateQueries({ queryKey: ["notifications"] });
@@ -1204,8 +1208,12 @@ const tables = {
     if (!clean(neuerGrund)) throw new Error("Der neue Grund darf nicht leer sein");
     if (!clean(grund)) throw new Error("Ohne Begründung ist keine Korrektur möglich");
     const alt = await tables._lesen(id);
-    if (!alt || !alt.bestaetigt_am) throw new Error("Diese Meldung wurde nicht abgelehnt");
-    await tables._setzen(id, { ablehnung_grund: clean(neuerGrund) });
+    if (!alt || !alt.abgelehnt_am) throw new Error("Diese Meldung wurde nicht abgelehnt");
+    // Deux appareils de la même personne corrigent la même phrase : le
+    // second ne recouvre pas le premier sans l'avoir lu.
+    const neu = await tables._setzen(id, { ablehnung_grund: clean(neuerGrund) },
+      { wennGleich: ["ablehnung_grund", alt.ablehnung_grund || null] });
+    if (!neu.length) throw new Error(KOLLISION_MELDUNG);
     await spure({ aktion: "notification_ablehnung_grund_korrigiert", ref: id,
       vorher: alt.ablehnung_grund || null, nachher: clean(neuerGrund), grund: clean(grund),
       details: { empfaenger: nsVon(who) } });
@@ -1372,12 +1380,17 @@ const _notificationsRepositoryRoh = {
   //  « À brancher ou à retirer » : ici, retirer est la bonne réponse.
   //  10.10.2026 · Wortlaut 532 : en mode `tables`, le statut vit sur la ligne
   //  du destinataire ; les quatre retours y travaillent aussi (mêmes contrats).
-  async markUngelesen(who, id, opt) { return (notificationsBackend() === "tables" ? tables : kv).markUngelesen(who, id, opt); },
-  async quittungZuruecknehmen(who, id, opt) { return (notificationsBackend() === "tables" ? tables : kv).quittungZuruecknehmen(who, id, opt); },
+  async markUngelesen(who, id, opt) { return notificationsBackend() === "tables" ? tables.markUngelesen(who, id, opt) : kv.markUngelesen(who, id, opt); },
+  async quittungZuruecknehmen(who, id, opt) { return notificationsBackend() === "tables" ? tables.quittungZuruecknehmen(who, id, opt) : kv.quittungZuruecknehmen(who, id, opt); },
   /** 04.09.2026 — R7. Même famille, même routage : le retour du lot
    *  « alles gelesen », et la correction du motif d'un refus. */
-  async letzteLesemarkierungZuruecknehmen(who, opt) { return (notificationsBackend() === "tables" ? tables : kv).letzteLesemarkierungZuruecknehmen(who, opt); },
-  async ablehnungGrundKorrigieren(who, id, opt) { return (notificationsBackend() === "tables" ? tables : kv).ablehnungGrundKorrigieren(who, id, opt); },
+  async letzteLesemarkierungZuruecknehmen(who, opt) { return notificationsBackend() === "tables" ? tables.letzteLesemarkierungZuruecknehmen(who, opt) : kv.letzteLesemarkierungZuruecknehmen(who, opt); },
+  // Corriger la PHRASE d'un refus ne décide rien de neuf : le refus reste un
+  // fait daté. Le lecteur de la phrase est la cloche de celui qui a refusé
+  // (R7 : « le motif se relit sur la cloche ») : `wendeStatusAn` la recolle
+  // en mode kv, `zeileAlsMeldung` la rend en mode tables.
+  //  @leser wendeStatusAn src/modules/notifications/repository.js
+  async ablehnungGrundKorrigieren(who, id, opt) { return notificationsBackend() === "tables" ? tables.ablehnungGrundKorrigieren(who, id, opt) : kv.ablehnungGrundKorrigieren(who, id, opt); },
   // §11.1 — l'émetteur retire sa cloche quand le fait est réglé.
   // « Le retrait d'une cloche n'a pas de place à la table » — 02.09.2026,
   // agents. Le backend `tables` ne déclare AUCUN `zurueckziehen` : en mode

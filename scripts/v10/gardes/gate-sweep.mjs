@@ -136,6 +136,9 @@ export const IDIOM = {
   grundText: /Grund (?:ist Pflicht|fehlt|erforderlich)/,
   // L'écriture qui porte la version (storage.js : `versionen`, KOLLISION).
   sSet: /\bsSet\s*\(/,
+  // Le refus d'une collision sur une table (Wortlaut 532) : la phrase de la
+  // maison, jetée. Voir ⑥ STALE VERSION/CAS.
+  tabellenCas: /\bthrow\s+new\s+Error\s*\(\s*KOLLISION_MELDUNG\s*\)/,
   // Une écriture qui ne passe PAS par le magasin versionné.
   fremdeSchreibung: /(\.setItem\s*\(|supabase\s*\.\s*from\([^)]*\)\s*\.\s*(insert|update|upsert|delete))/,
   // ÉCRIRE PAR UNE AUTRE PORTE. `notificationsRepository.sende` pose sa
@@ -1027,9 +1030,16 @@ export function kontrollenVon(tor) {
   const sSetWo = suche(korpus, IDIOM.sSet);
   const fremdWo = suche(korpus, IDIOM.fremdeSchreibung);
   const fremdeKraft = suche(korpus, IDIOM.fremdeSchreibkraft);
+  // 10.10.2026 · Wortlaut 532 : LA COMPARAISON-ÉCHANGE D'UNE TABLE. Quand la
+  // table fait foi, l'écriture ne passe plus par sSet ; sa garde de version
+  // est l'update filtré sur la valeur lue, et le REFUS quand la ligne a bougé.
+  // On lit le geste du refus (la phrase de collision de la maison, JETÉE),
+  // pas un nom d'aide : sans ce `throw`, une table écrite reste S1.
+  const tabellenCasWo = fremdWo ? suche(korpus, IDIOM.tabellenCas) : null;
   k["STALE VERSION/CAS"] = !schreibend ? ohne(nichtSchreibend)
     : (sSetWo ? gruen("", sSetWo)
-      : (fremdWo ? rot("S1") : (fremdeKraft ? ohne("S3") : rot("S2"))));
+      : (tabellenCasWo ? gruen("", tabellenCasWo)
+        : (fremdWo ? rot("S1") : (fremdeKraft ? ohne("S3") : rot("S2")))));
 
   // LA PILE (⑧, calculee ici parce que ⑦ s'en sert aussi).
   // Un ensemble LU (`[...weg][0]`, `[...weg].slice(…)`, `[...new Set(x)]`)

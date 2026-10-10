@@ -19,8 +19,11 @@ export default defineConfig([
   // copies de dépôt (_staging-prod-mirror-*, .codex_*) ne sont pas du code
   // à tenir — les linter faisait rougir P1 sur 5 000 lignes qui ne partent
   // jamais en production.
+  // 10.10.2026 : les scripts d'orchestration archivés d'une reprise
+  // (docs/AUTOPILOT/**/workflows) sont des corps de Workflow, à `return` au
+  // premier niveau : ce ne sont pas des modules, ils ne partent jamais.
   // (une seule ligne : le banc v10.moteur ㊼ lit cette liste telle quelle.)
-  globalIgnores(['dist', 'scripts/v10/tmp', '**/_tmp-*', '**/_tmp-*.mjs', 'docs/AUTOPILOT/local', '_staging-prod-mirror-*', '.codex_*', '.claude']),
+  globalIgnores(['dist', 'scripts/v10/tmp', '**/_tmp-*', '**/_tmp-*.mjs', 'docs/AUTOPILOT/local', 'docs/AUTOPILOT/**/workflows', '_staging-prod-mirror-*', '.codex_*', '.claude']),
   {
     files: ['**/*.{js,jsx}'],
     extends: [
