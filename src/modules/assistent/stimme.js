@@ -53,35 +53,193 @@ export const SPRACHE_BCP47 = Object.freeze({
 });
 export const bcp47 = (sprache) => SPRACHE_BCP47[sprache] || SPRACHE_BCP47.de;
 
+// ============================================================
+//  10.10.2026 · CLAUSE 536 — « le sprachenerkennung dans l app ne
+//  fonctionne pas..corrige ». Troisième demande sur la voix (457, puis le
+//  micro de l'APK le 09.10) : l'en-tête du serveur était corrigé et servi,
+//  la dictée échouait encore. Quatre défauts dans la dictée elle-même.
+//
+//  ① LE CHEMIN DONNÉ POUR LIBÉRER LE MICRO ÉTAIT FAUX. L'écran disait
+//  « App → Berechtigungen → Mikrofon ». Or l'APK est une TWA : la page vit
+//  dans Chrome, le micro se règle dans les réglages de SITE de Chrome, et
+//  l'application Android n'a même pas de permission micro à ouvrir. Un
+//  ordinateur, lui, le règle à gauche de la barre d'adresse. Le texte suit
+//  maintenant l'appareil (`plattformVon`).
+//
+//  ② UN REFUS N'ÉTAIT PAS VÉRIFIÉ. « not-allowed » arrive aussi quand la
+//  question du navigateur s'ouvre PENDANT le premier essai, ou quand c'est le
+//  SERVICE de reconnaissance, et non le micro, qui refuse (application iPhone
+//  posée sur l'écran d'accueil). On demande donc le micro lui-même
+//  (`getUserMedia`) : refusé, la personne apprend où le libérer ; accordé, on
+//  réessaie une fois, et un second refus nomme le service, pas le micro.
+//
+//  ③ « network » EN LIGNE N'EST PAS UN RÉSEAU COUPÉ. Un navigateur sans
+//  service de reconnaissance (Brave, Opera, certains navigateurs intégrés)
+//  le rend alors qu'Internet marche, et l'écran disait « braucht eine
+//  Internetverbindung ». En ligne, on essaie la reconnaissance locale du
+//  navigateur si elle est prête, sinon on nomme le service absent et on
+//  donne le chemin qui marche partout (micro du clavier, Windows + H).
+//
+//  ④ LA FIN MUETTE. Une dictée qui n'entend rien (« no-speech », ou une
+//  fin sans un mot) s'éteignait sans rien dire : le bouton paraissait mort.
+//  Elle le dit. Et ce qui a été entendu avant un arrêt, sans résultat
+//  « final », est posé comme question au lieu d'être perdu.
+//
+//  Une veille de 20 s arrête un navigateur qui accepte `start()` et ne
+//  commence jamais à écouter : sinon « Ich höre zu … » resterait à vie.
+// ============================================================
+const WACHE_MS = 20000;
+const NEUSTART_MS = 300;
+
+/** L'appareil, pour dire OÙ se libère le micro : « android », « ios »,
+ *  « desktop », ou `null` sans navigateur. */
+export function plattformVon(w = fenster()) {
+  const n = w && w.navigator;
+  if (!n) return null;
+  const ua = String(n.userAgent || "");
+  if (/Android/i.test(ua)) return "android";
+  if (/iPhone|iPad|iPod/i.test(ua) || (/Macintosh/i.test(ua) && Number(n.maxTouchPoints) > 1)) return "ios";
+  return "desktop";
+}
+
 /** Démarre UNE dictée. Rend `{ stop }` ; `onText(texte, endgueltig)` reçoit
  *  les résultats, `onEnde(grund)` la fin (« ende », « fehler:<code> »,
+ *  « fehler:dienst:<code> » quand le micro marche et que le service refuse,
  *  « nicht_verfuegbar », « nicht_erlaubt »). Jamais sans accord. */
 export function diktieren({ sprache = "de", speicher = null, onText, onEnde, w = fenster() } = {}) {
   const nichts = { stop: () => {} };
   if (!dikatVerfuegbar(w)) { if (onEnde) onEnde("nicht_verfuegbar"); return nichts; }
   if (dikatErlaubt(speicher) !== true) { if (onEnde) onEnde("nicht_erlaubt"); return nichts; }
   const Rek = w.SpeechRecognition || w.webkitSpeechRecognition;
-  let r;
-  try { r = new Rek(); } catch { if (onEnde) onEnde("fehler:start"); return nichts; }
-  r.lang = bcp47(sprache);
-  r.interimResults = true;
-  r.maxAlternatives = 1;
-  r.continuous = false;
+  const lang = bcp47(sprache);
+  const uhr = (f, ms) => (typeof w.setTimeout === "function" ? w.setTimeout(f, ms) : null);
+  const uhrAus = (id) => { if (id != null && typeof w.clearTimeout === "function") w.clearTimeout(id); };
+
+  let aktiv = null;       // la reconnaissance en cours, `null` entre deux essais
   let fertig = false;
-  const ende = (g) => { if (fertig) return; fertig = true; if (onEnde) onEnde(g); };
-  r.onresult = (ev) => {
-    let text = "", endgueltig = false;
-    for (let i = ev.resultIndex; i < ev.results.length; i++) {
-      const res = ev.results[i];
-      text += (res[0] && res[0].transcript) || "";
-      if (res.isFinal) endgueltig = true;
+  let gestoppt = false;   // la personne a appuyé sur « Aufnahme beenden »
+  let neuVersucht = false;
+  let lokal = false;      // reconnaissance locale du navigateur (`processLocally`)
+  let gehoert = "";       // le dernier texte entendu
+  let gesagt = false;     // un texte final est déjà parti
+  let wache = null;
+
+  const ende = (g) => {
+    if (fertig) return;
+    fertig = true;
+    uhrAus(wache);
+    if (!gesagt && gehoert.trim() && (g === "ende" || gestoppt)) {
+      gesagt = true;
+      if (onText) onText(gehoert, true);
     }
-    if (onText) onText(text, endgueltig);
+    if (onEnde) onEnde(g);
   };
-  r.onerror = (ev) => ende("fehler:" + ((ev && ev.error) || "unbekannt"));
-  r.onend = () => ende("ende");
-  try { r.start(); } catch { ende("fehler:start"); return nichts; }
-  return { stop: () => { try { r.stop(); } catch { /* déjà arrêtée */ } } };
+
+  const mikroPruefen = (code) => {
+    const md = w.navigator && w.navigator.mediaDevices;
+    let p;
+    try { p = md && typeof md.getUserMedia === "function" ? md.getUserMedia({ audio: true }) : null; } catch { p = null; }
+    if (!p) return ende("fehler:" + code);
+    Promise.resolve(p).then((strom) => {
+      try { strom.getTracks().forEach((t) => t.stop()); } catch { /* rien à rendre */ }
+      if (fertig) return;
+      if (gestoppt) return ende("ende");
+      if (neuVersucht) return ende("fehler:dienst:" + code);
+      neuVersucht = true;
+      if (uhr(versuch, NEUSTART_MS) == null) versuch();
+    }, (e) => {
+      if (fertig) return;
+      const n = e && e.name;
+      if (n === "NotAllowedError" || n === "SecurityError" || n === "PermissionDeniedError") return ende("fehler:not-allowed");
+      if (n === "NotFoundError" || n === "DevicesNotFoundError" || n === "OverconstrainedError"
+        || n === "NotReadableError" || n === "TrackStartError" || n === "AbortError") return ende("fehler:audio-capture");
+      ende("fehler:" + code);
+    });
+  };
+
+  const lokalVersuchen = () => {
+    const kann = !lokal && typeof Rek.available === "function"
+      && !!Rek.prototype && "processLocally" in Rek.prototype;
+    if (!kann) return ende("fehler:dienst:network");
+    Promise.resolve().then(() => Rek.available({ langs: [lang], processLocally: true })).then((stand) => {
+      if (fertig) return;
+      if (gestoppt) return ende("ende");
+      if (stand !== "available") return ende("fehler:dienst:network");
+      lokal = true;
+      versuch();
+    }, () => ende("fehler:dienst:network"));
+  };
+
+  const nachFehler = (code) => {
+    if (fertig) return;
+    if (gestoppt || code === "aborted") return ende(gestoppt ? "ende" : "fehler:aborted");
+    if (code === "no-speech") return ende("fehler:no-speech");
+    if (code === "network") {
+      if (w.navigator && w.navigator.onLine === false) return ende("fehler:network");
+      return lokalVersuchen();
+    }
+    if (code === "not-allowed" || code === "service-not-allowed" || code === "audio-capture") return mikroPruefen(code);
+    ende("fehler:" + code);
+  };
+
+  function versuch() {
+    if (fertig) return;
+    let r;
+    try { r = new Rek(); } catch { return ende("fehler:start"); }
+    aktiv = r;
+    r.lang = lang;
+    r.interimResults = true;
+    r.maxAlternatives = 1;
+    r.continuous = false;
+    if (lokal) { try { r.processLocally = true; } catch { /* refusé : l'essai part tel quel */ } }
+    let lauscht = false;
+    const hoertZu = () => { lauscht = true; };
+    r.onstart = hoertZu;
+    r.onaudiostart = hoertZu;
+    r.onresult = (ev) => {
+      if (aktiv !== r || gesagt) return;
+      lauscht = true;
+      let text = "", endgueltig = false;
+      for (let i = ev.resultIndex; i < ev.results.length; i++) {
+        const res = ev.results[i];
+        text += (res[0] && res[0].transcript) || "";
+        if (res.isFinal) endgueltig = true;
+      }
+      gehoert = text;
+      if (endgueltig) gesagt = true;
+      if (onText) onText(text, endgueltig);
+    };
+    r.onerror = (ev) => {
+      if (aktiv !== r) return;
+      aktiv = null;
+      uhrAus(wache);
+      nachFehler(String((ev && ev.error) || "unbekannt"));
+    };
+    r.onend = () => {
+      if (aktiv !== r) return;
+      aktiv = null;
+      uhrAus(wache);
+      ende(gesagt || gehoert.trim() || gestoppt ? "ende" : "fehler:no-speech");
+    };
+    try { r.start(); } catch { aktiv = null; return ende("fehler:start"); }
+    uhrAus(wache);
+    wache = uhr(() => {
+      if (aktiv !== r || lauscht || fertig) return;
+      aktiv = null;
+      try { r.abort(); } catch { /* déjà arrêtée */ }
+      ende("fehler:dienst:stumm");
+    }, WACHE_MS);
+  }
+
+  versuch();
+  return {
+    stop: () => {
+      gestoppt = true;
+      const r = aktiv;
+      if (!r) return ende("ende");
+      try { r.stop(); } catch { aktiv = null; ende("ende"); }
+    },
+  };
 }
 
 // ============================================================
@@ -178,15 +336,35 @@ export function vorlesenStoppen(w = fenster()) {
 }
 
 // 09.10.2026 : la dictée qui échoue dit pourquoi (clé de STIMME_TEXT de l'écran).
+// 10.10.2026, clause 536 : « rien entendu » se dit aussi (④), le service
+// absent se distingue du micro bloqué (②, ③), et le chemin pour libérer le
+// micro suit l'appareil (①).
 /** Le motif d'une fin de dictée, en clé de STIMME_TEXT. `null` = fin normale
- *  (fini, rien entendu, arrêtée par la personne) : rien à dire. */
-export function diktatGrund(grund) {
+ *  (fini, ou arrêtée par la personne) : rien à dire. `plattform` vient de
+ *  `plattformVon` ; sans elle, le texte de l'ordinateur. */
+export function diktatGrund(grund, plattform = null) {
   const g = String(grund || "");
-  if (g === "ende" || g === "fehler:no-speech" || g === "fehler:aborted") return null;
+  const mobil = plattform === "android" || plattform === "ios";
+  if (g === "ende" || g === "fehler:aborted") return null;
+  if (g === "fehler:no-speech") return "diktat_nichts_gehoert";
   if (g === "nicht_verfuegbar") return "diktat_nicht_verfuegbar";
-  if (g === "fehler:not-allowed" || g === "fehler:service-not-allowed") return "diktat_verweigert";
+  if (g.startsWith("fehler:dienst")) return mobil ? "diktat_dienst_fehlt_mobil" : "diktat_dienst_fehlt";
+  if (g === "fehler:not-allowed" || g === "fehler:service-not-allowed") {
+    if (plattform === "android") return "diktat_verweigert_android";
+    if (plattform === "ios") return "diktat_verweigert_ios";
+    return "diktat_verweigert";
+  }
   if (g === "fehler:audio-capture") return "diktat_kein_mikro";
   if (g === "fehler:network") return "diktat_netz";
+  if (g === "fehler:language-not-supported") return "diktat_sprache";
   if (g.startsWith("fehler:")) return "diktat_fehler";
   return null;
+}
+
+/** Le code brut du navigateur, montré à côté de la phrase pour qu'un
+ *  rapport dise exactement ce qui s'est passé ; `null` pour une fin normale. */
+export function diktatCode(grund) {
+  const g = String(grund || "");
+  if (!g.startsWith("fehler:") || g === "fehler:aborted") return null;
+  return g.slice("fehler:".length) || null;
 }

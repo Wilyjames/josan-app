@@ -43,7 +43,10 @@ describe("09.10 · le micro et la caméra se demandent", () => {
     expect(diktatGrund("fehler:network")).toBe("diktat_netz");
     expect(diktatGrund("fehler:bad-grammar")).toBe("diktat_fehler");
     expect(diktatGrund("nicht_verfuegbar")).toBe("diktat_nicht_verfuegbar");
-    for (const still of ["ende", "fehler:no-speech", "fehler:aborted", undefined]) expect(diktatGrund(still)).toBeNull();
+    // Clause 536 (10.10) : « rien entendu » n'est plus une fin muette, le
+    // bouton paraissait mort. Voir wortlaut-536-die-diktat-sagt-wo.test.js.
+    expect(diktatGrund("fehler:no-speech")).toBe("diktat_nichts_gehoert");
+    for (const still of ["ende", "fehler:aborted", undefined]) expect(diktatGrund(still)).toBeNull();
   });
 
   it("② chaque motif a sa phrase à l'écran, et la phrase existe dans les cinq autres langues", () => {

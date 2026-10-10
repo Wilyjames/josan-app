@@ -61,7 +61,7 @@ import { gliedern, sprechtext, berufFuer, grussFuer, vorname, BLOCK_SICHTBAR } f
 import { verlaufLesen, verlaufMerken, verlaufLeeren, verlaufEintrag,
   favoritenLesen, favoritUmschalten, istFavorit } from "../../../lib/assistent/gedaechtnis.js";
 import { dikatVerfuegbar, dikatErlaubt, dikatErlauben, diktieren,
-  vorlesenVerfuegbar, vorlesen, vorlesenStoppen, STIMME_GRUND, diktatGrund } from "../stimme.js";
+  vorlesenVerfuegbar, vorlesen, vorlesenStoppen, STIMME_GRUND, diktatGrund, diktatCode, plattformVon } from "../stimme.js";
 
 
 // Clause 458 : une phrase par raison. La voix qui se tait dit laquelle,
@@ -71,11 +71,21 @@ const STIMME_TEXT = Object.freeze({
   [STIMME_GRUND.KEINE_STIMME]: "Für diese Sprache ist auf dem Gerät keine Stimme installiert.",
   [STIMME_GRUND.FEHLER]: "Der Browser hat das Vorlesen abgebrochen.",
   // 09.10.2026 : la DICTÉE se taisait aussi, `onEnde` jetait son motif.
-  diktat_verweigert: "Das Mikrofon ist für diese App nicht freigegeben. Bitte in den Einstellungen des Telefons (App → Berechtigungen → Mikrofon) erlauben.",
+  // 10.10.2026, clause 536 : le chemin vers le réglage du micro suit
+  // l'appareil. « App → Berechtigungen » était faux pour l'APK (une TWA :
+  // le micro se règle dans les réglages de site de Chrome) et pour un
+  // ordinateur (à gauche de la barre d'adresse).
+  diktat_verweigert: "Das Mikrofon ist für diese Seite blockiert. Freigeben: links in der Adressleiste auf das Symbol vor der Adresse klicken, Mikrofon auf Zulassen stellen und die Seite neu laden.",
+  diktat_verweigert_android: "Das Mikrofon ist für josan-cockpit.de blockiert. Freigeben: Chrome öffnen, ⋮ → Einstellungen → Website-Einstellungen → Mikrofon → josan-cockpit.de → Zulassen. Hat Chrome selbst keinen Zugriff: Android-Einstellungen → Apps → Chrome → Berechtigungen → Mikrofon.",
+  diktat_verweigert_ios: "Das Mikrofon ist blockiert. Freigeben: iPhone-Einstellungen → Safari → Mikrofon → Erlauben, dann die App neu öffnen.",
   diktat_kein_mikro: "Kein Mikrofon gefunden oder es wird gerade von einer anderen App benutzt.",
   diktat_netz: "Die Spracherkennung braucht eine Internetverbindung.",
   diktat_fehler: "Die Spracherkennung wurde abgebrochen.",
   diktat_nicht_verfuegbar: "Dieses Gerät kann keine Sprache erkennen.",
+  diktat_nichts_gehoert: "Ich habe nichts gehört. Bitte auf das Mikrofon tippen und gleich danach sprechen.",
+  diktat_dienst_fehlt: "Dieser Browser bietet hier keine Spracherkennung an. Bitte Chrome oder Edge verwenden, oder mit Windows-Taste + H in das Feld diktieren.",
+  diktat_dienst_fehlt_mobil: "Dieser Browser bietet hier keine Spracherkennung an. Bitte in das Feld tippen und die Mikrofon-Taste der Tastatur benutzen.",
+  diktat_sprache: "Die Spracherkennung dieses Browsers kennt die eingestellte Sprache nicht.",
 });
 
 /** La question que l'assistant se pose à lui-même à l'ouverture, par profil.
@@ -349,6 +359,8 @@ export default function AssistentFrage({
   const [zustimmung, setZustimmung] = useState(false);
   // Clause 458 : la raison nommee du silence de la voix, ou null.
   const [stimmFehler, setStimmFehler] = useState(null);
+  // Clause 536 : le code brut du navigateur, à côté de la phrase.
+  const [stimmCode, setStimmCode] = useState(null);
   const [reiter, setReiter] = useState("gespraech");
   const [verlauf, setVerlauf] = useState(() => (gross ? verlaufLesen(sp) : null));
   const [favoriten, setFavoriten] = useState(() => favoritenLesen(sp));
@@ -452,6 +464,7 @@ export default function AssistentFrage({
   const lesen = (eintrag) => {
     if (spricht === eintrag.id) { vorlesenStoppen(); setSpricht(null); return; }
     setStimmFehler(null);
+    setStimmCode(null);
     const ok = vorlesen(sprechtext(eintrag.f, sprache, (x) => ttFor(sprache, x)),
       { sprache, onFehler: (grund) => { setStimmFehler(grund); setSpricht(null); } });
     setSpricht(ok ? eintrag.id : null);
@@ -459,11 +472,17 @@ export default function AssistentFrage({
 
   const diktatStarten = () => {
     setStimmFehler(null);
+    setStimmCode(null);
     setHoert(true);
     diktat.current = diktieren({
       sprache, speicher: sp,
       onText: (t2, endgueltig) => { setText(t2); if (endgueltig) stellen(t2); },
-      onEnde: (grund) => { setHoert(false); diktat.current = null; setStimmFehler(diktatGrund(grund)); },
+      onEnde: (grund) => {
+        setHoert(false); diktat.current = null;
+        const motiv = diktatGrund(grund, plattformVon());
+        setStimmFehler(motiv);
+        setStimmCode(motiv ? diktatCode(grund) : null);
+      },
     });
   };
   const mikro = () => {
@@ -770,6 +789,7 @@ export default function AssistentFrage({
       {stimmFehler ? (
         <p className="ja-hinweis" role="alert" data-anker="assistent.stimme-fehlt">
           {tt(STIMME_TEXT[stimmFehler] || "Das Vorlesen ist nicht möglich.")}
+          {stimmCode ? <span data-anker="assistent.stimme-code"> ({stimmCode})</span> : null}
         </p>
       ) : null}
       <p className="ja-fuss">
