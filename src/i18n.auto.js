@@ -4788,6 +4788,7 @@ export default {
     "Plan zusammengeführt": "Plan fusionné",
     "Plan in die Tabellen nachgezogen": "Plan recopié dans les tables",
     "Stammdaten in die Tabellen nachgezogen": "Fiches recopiées dans les tables",
+    "Stammdaten ausserhalb der Tabellen geschrieben": "Fiches écrites hors des tables",
     "Diesen Schirm gibt es nicht.": "Cet écran n'existe pas.",
     "Wird gerade vorbereitet …": "Préparation en cours …",
   // 29.09.2026 — MISSION P1 (clause 228) : les trois états de l'Import-
@@ -18332,6 +18333,7 @@ export default {
     "Plan zusammengeführt": "Plan merged",
     "Plan in die Tabellen nachgezogen": "Plan copied into the tables",
     "Stammdaten in die Tabellen nachgezogen": "Master data copied into the tables",
+    "Stammdaten ausserhalb der Tabellen geschrieben": "Master data written outside the tables",
     "Diesen Schirm gibt es nicht.": "This screen does not exist.",
     "Wird gerade vorbereitet …": "Being prepared …",
   // 29.09.2026 — MISSION P1 (clause 228) : les trois états de l'Import-
@@ -31860,6 +31862,7 @@ export default {
     "Plan zusammengeführt": "Plan birleştirildi",
     "Plan in die Tabellen nachgezogen": "Plan tablolara aktarıldı",
     "Stammdaten in die Tabellen nachgezogen": "Ana veriler tablolara aktarıldı",
+    "Stammdaten ausserhalb der Tabellen geschrieben": "Ana veriler tabloların dışında yazıldı",
     "Diesen Schirm gibt es nicht.": "Böyle bir ekran yok.",
     "Wird gerade vorbereitet …": "Hazırlanıyor …",
   // 29.09.2026 — MISSION P1 (clause 228) : les trois états de l'Import-
@@ -45389,6 +45392,7 @@ export default {
     "Plan zusammengeführt": "Plan scalony",
     "Plan in die Tabellen nachgezogen": "Plan przeniesiony do tabel",
     "Stammdaten in die Tabellen nachgezogen": "Dane podstawowe przeniesione do tabel",
+    "Stammdaten ausserhalb der Tabellen geschrieben": "Dane podstawowe zapisane poza tabelami",
     "Diesen Schirm gibt es nicht.": "Taki ekran nie istnieje.",
     "Wird gerade vorbereitet …": "Trwa przygotowywanie …",
   // 29.09.2026 — MISSION P1 (clause 228) : les trois états de l'Import-
@@ -58926,6 +58930,7 @@ export default {
     "Plan zusammengeführt": "Plan îmbinat",
     "Plan in die Tabellen nachgezogen": "Plan copiat în tabele",
     "Stammdaten in die Tabellen nachgezogen": "Datele de bază copiate în tabele",
+    "Stammdaten ausserhalb der Tabellen geschrieben": "Datele de bază scrise în afara tabelelor",
     "Diesen Schirm gibt es nicht.": "Acest ecran nu există.",
     "Wird gerade vorbereitet …": "Se pregătește …",
   // 29.09.2026 — MISSION P1 (clause 228) : les trois états de l'Import-
