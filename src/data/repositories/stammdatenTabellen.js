@@ -602,8 +602,11 @@ export async function funktionszusatzZeileSchreiben(z) {
  *  des uuid (le pont entre l'id du KV et la clé étrangère des tables). */
 export async function stammdatenSatzLesen({ heute = null } = {}) {
   const maRows = await tabelleLesen("mitarbeiter",
-    "id,source_key,weitere,getragene_felder," + Object.values(MA_SPALTEN).join(","));
+    "id,source_key,fiche_version,weitere,getragene_felder," + Object.values(MA_SPALTEN).join(","));
   const mitarbeiter = [];
+  // Wortlaut 532, domaine 3 : la fiche ENTIÈRE de chaque ligne et sa version,
+  // pour le rattrapage de lecture (`fichenAbgleichen`, lib/lohnsaetze.js).
+  const fichen = new Map();
   const zeilenFelder = {};
   const uuids = {};
   for (const row of maRows) {
@@ -613,6 +616,7 @@ export async function stammdatenSatzLesen({ heute = null } = {}) {
     mitarbeiter.push(zeile);
     if (felder.length) zeilenFelder[zeile.ref] = felder;
     if (row.id) uuids[zeile.ref] = row.id;
+    fichen.set(zeile.ref, { fiche: ficheAusZeile(row), version: Number(row.fiche_version || 0) });
   }
   const satzRows = gueltigeZeilen(
     await tabelleLesen("lohn_stundensaetze", "mitarbeiter_ref,art,funktion,satz,gueltig_ab"),
@@ -621,7 +625,7 @@ export async function stammdatenSatzLesen({ heute = null } = {}) {
     await tabelleLesen("lohn_funktionszusaetze", "funktion,zusatz,gueltig_ab"),
     heute, (r) => r.funktion);
   return {
-    mitarbeiter, zeilenFelder, uuids,
+    mitarbeiter, zeilenFelder, uuids, fichen,
     loehne: satzRows.map((r) => ({
       ref: r.mitarbeiter_ref, art: r.art, funktion: r.funktion, satz: Number(r.satz),
     })),
@@ -667,3 +671,51 @@ export async function stammdatenSatzSchreiben(satz, lohnSatz) {
 //   ④ Le drapeau : `app_config.read_from.verwaltung` et `.lohn` à `tables`,
 //      un domaine à la fois, chacun prouvé à l'écran avant le suivant.
 // ============================================================
+
+// ============================================================
+//  10.10.2026 · WORTLAUT 532, DOMAINE 3 — LA FICHE S'ÉCRIT DANS SA LIGNE,
+//  PAR LA FONCTION SERVEUR, ET LE BLOC SUIT EN COPIE.
+//
+//  `stammdaten_fiche_schreiben` (migration 20261010130000) écrit les fiches
+//  d'un geste en une transaction, chacune sur la version LUE de sa ligne. La
+//  règle « fiche → ligne » est celle de la reprise du 29.09, au serveur, une
+//  seule fois : le client envoie la fiche telle que le bloc la porte.
+// ============================================================
+
+/** Deux fiches disent-elles la même chose ? Ordre des clés indifférent, à
+ *  toute profondeur ; `undefined` et absent se valent (JSON). */
+export function ficheGleich(a, b) {
+  const tri = (v) => (Array.isArray(v) ? v.map(tri)
+    : v && typeof v === "object" ? Object.fromEntries(Object.keys(v).sort().map((k) => [k, tri(v[k])])) : v);
+  return JSON.stringify(tri(a == null ? null : a)) === JSON.stringify(tri(b == null ? null : b));
+}
+
+/** Les lignes de CERTAINES fiches, avec leur version : `ref → {fiche, version}`.
+ *  Une fiche sans ligne n'est pas dans la carte. Jette en cas d'erreur. */
+export async function fichenZeilenLesen(refs) {
+  const liste = [...new Set((refs || []).map(String))];
+  if (!liste.length) return new Map();
+  const supabase = await sb();
+  const { data, error } = await supabase.from("mitarbeiter")
+    .select("id,source_key,fiche_version,weitere,getragene_felder," + Object.values(MA_SPALTEN).join(","))
+    .in("source_key", liste);
+  if (error) throw new Error("mitarbeiter: " + error.message);
+  return new Map((data || []).filter((r) => r.source_key)
+    .map((r) => [String(r.source_key), { fiche: ficheAusZeile(r), version: Number(r.fiche_version || 0) }]));
+}
+
+/** `[{fiche, version} | {ref, austritt, version}]` → les lignes, en une
+ *  transaction. Le refus garde son nom : `code` vaut `fiche_geaendert` (la
+ *  ligne `ref` a bougé depuis la lecture) ou `kein_recht`. */
+export async function fichenSchreiben(liste) {
+  if (!liste || !liste.length) return { ok: true, fichen: [] };
+  const supabase = await sb();
+  const { data, error } = await supabase.rpc("stammdaten_fiche_schreiben", { p_liste: liste });
+  if (error) {
+    const e = new Error("stammdaten_fiche_schreiben: " + error.message);
+    if (error.code === "40001" || /fiche_geaendert/.test(error.message || "")) { e.code = "fiche_geaendert"; e.ref = error.details || null; }
+    else if (error.code === "42501") e.code = "kein_recht";
+    throw e;
+  }
+  return data || { ok: true, fichen: [] };
+}

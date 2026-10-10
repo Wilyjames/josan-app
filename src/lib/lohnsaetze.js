@@ -63,7 +63,8 @@
 //     là-bas aussi : la porte du blob ne laisse plus passer ces champs,
 //     quel que soit l'appelant.
 // ============================================================
-import { sGet, schreibAbsichtMerken, DEMO, dualSchreiben, zeilenZuerst } from "./storage.js";
+import { sGet, schreibAbsichtMerken, DEMO, dualSchreiben, zeilenZuerst, KOLLISION_MELDUNG } from "./storage.js";
+import { logEreignis } from "./verlauf.js";
 import { ansichtenVon, darfDokumentRegel } from "./roles.js";
 // 28.09.2026 (F3) — LE CABLAGE VERS LES TABLES, DERRIERE LE DRAPEAU.
 // Ce fichier est le point de passage UNIQUE des deux clés (son en-tête le dit
@@ -72,8 +73,9 @@ import { ansichtenVon, darfDokumentRegel } from "./roles.js";
 // lire, `dualSchreiben` pour écrire — le même couple que chat, kraftstoff,
 // ln et notifications.
 import { backendFuer } from "../data/backendFlag.js";
-import { stammdatenTeilen, stammdatenUeberlagern, lohnsaetzeTeilen, lohnsaetzeFuegen,
-  stammdatenSatzLesen, stammdatenSatzSchreiben } from "../data/repositories/stammdatenTabellen.js";
+import { stammdatenTeilen, lohnsaetzeTeilen, lohnsaetzeFuegen,
+  stammdatenSatzLesen, stammdatenSatzSchreiben, ficheGleich, fichenZeilenLesen, fichenSchreiben }
+  from "../data/repositories/stammdatenTabellen.js";
 // 01.10.2026 (F3, update 14) — l'écriture ligne par ligne et la désignation
 // de la ligne que le refus nommera. Module pur côté diff, injectable côté
 // réseau : ce fichier reste le seul à décider du chemin.
@@ -216,9 +218,17 @@ export async function stammdatenLesen() {
   try { satz = await stammdatenSatzLesen(); }
   catch (e) { console.warn("[stammdaten] Tabellen nicht gelesen — das KV gilt:", e && e.message); }
   if (!satz) return verschmelzen(sd, ls);
-  // 29.09 : la surcouche part du blob ENTIER (une ligne qui n'a pas encore un
-  // champ ne l'efface pas), pas du reste du partage — voir stammdatenUeberlagern.
-  const sdAus = sdTab && sd ? stammdatenUeberlagern(sd, satz) : sd;
+  // 10.10.2026 · Wortlaut 532, domaine 3 : en mode `tables`, la fiche s'écrit
+  // dans sa ligne D'ABORD et le bloc suit en copie, dans le même geste. Un
+  // bloc qui diffère de ses lignes a donc été écrit HORS de ce chemin (un
+  // outil, une page d'avant la bascule, une restauration) : il gagne, et
+  // retourne aux lignes (`fichenAbgleichen`). L'écran lit donc le bloc, qui
+  // est alors aussi ce que portent les lignes. (Même règle que le planning,
+  // `tabellenAbgleichen` : sans horloge, l'heure du bloc est celle d'un
+  // navigateur.) L'ancienne surcouche (29.09) montrait une ligne en retard
+  // par-dessus un bloc à jour.
+  if (sdTab && sd) await fichenAbgleichen(sd, satz);
+  const sdAus = sd;
   const lsAus = lsTab && ls && !tabellenNieBefuellt(satz, ls)
     ? lohnsaetzeFuegen(lohnsaetzeTeilen(ls).rest, satz) : ls;
   return verschmelzen(sdAus, lohnsaetzeMerken(lsAus));
@@ -256,6 +266,87 @@ export function tabellenNieBefuellt(satz, ls) {
   console.warn("[lohnsaetze] die Lohntabellen sind LEER, das KV nicht — "
     + "keine Übernahme ist je gelaufen; das KV gilt, die Sätze bleiben sichtbar.");
   return true;
+}
+
+// ============================================================
+//  10.10.2026 · WORTLAUT 532, DOMAINE 3 — LES FICHES D'ABORD, LE BLOC ENSUITE.
+// ============================================================
+
+/** Un profil sans `mitarbeiter.write` (un salarié, un rôle sans fiches) ne
+ *  rattrape rien : le serveur le lui refuse une fois, on ne redemande pas. */
+let fichenOhneRecht = false;
+/** Pour le banc : oublie ce refus. */
+export function fichenRechtVergessen() { fichenOhneRecht = false; }
+
+/** LE RATTRAPAGE DE LECTURE. Chaque fiche du bloc qui n'a pas sa ligne, ou
+ *  dont la ligne dit autre chose, repart à sa ligne sur la version qu'on vient
+ *  de lire. Un échec ne prive personne de ses Stammdaten : le bloc est lu de
+ *  toute façon, et le manque se dit au journal de la console. */
+async function fichenAbgleichen(sd, satz) {
+  if (fichenOhneRecht || !sd || !Array.isArray(sd.mitarbeiter) || !satz || !satz.fichen) return;
+  const liste = [];
+  for (const m of sd.mitarbeiter) {
+    if (!m || typeof m !== "object" || m.id == null || typeof m.name !== "string" || !m.name.trim()) continue;
+    const z = satz.fichen.get(String(m.id));
+    if (z && ficheGleich(z.fiche, m)) continue;
+    liste.push({ fiche: m, version: z ? z.version : null });
+  }
+  if (!liste.length) return;
+  try {
+    await fichenSchreiben(liste);
+    try {
+      await logEreignis({ domaene: "verwaltung", aktion: "stammdaten_tabellen_nachgezogen", ref: "app:stammdaten",
+        details: { anzahl: liste.length, refs: liste.slice(0, 20).map((x) => String(x.fiche.id)),
+          grund: "Stammdaten ausserhalb der Tabellen geschrieben" } });
+    } catch { /* journal best-effort */ }
+  } catch (e) {
+    if (e && e.code === "kein_recht") { fichenOhneRecht = true; return; }
+    console.warn("[stammdaten] Fichen nicht in die Tabellen nachgezogen — das KV gilt:", e && e.message);
+  }
+}
+
+const kollisionWegen = (m, ursache) => {
+  const e = new Error(KOLLISION_MELDUNG);
+  e.kollision = true;
+  e.fiche = m ? { id: m.id, name: m.name || null } : null;
+  if (ursache) e.cause = ursache;
+  return e;
+};
+
+/** LES FICHES D'ABORD. Ce que le geste change, par rapport à ce que la page a
+ *  lu (`basis`), part à la fonction serveur. Avant, chaque ligne touchée est
+ *  relue : si elle ne dit plus ce que la page avait lu, quelqu'un l'a changée
+ *  entre-temps, et le geste est refusé comme une collision du bloc (la page
+ *  se relit, la mutation se rejoue sur le frais). La version relue part avec
+ *  la fiche : le serveur ferme la petite fenêtre qui reste. */
+async function fichenZuerst(basis, neuSd) {
+  const d = stammdatenUnterschied(basis, neuSd);
+  const geaendert = d.geaendert.map((z) => String(z.ref));
+  const register = neuSd && neuSd.austritte && typeof neuSd.austritte === "object" ? neuSd.austritte : {};
+  const weg = d.entfernt.map(String).filter((ref) => register[ref]);
+  if (!geaendert.length && !weg.length) return;
+  const altFiche = new Map(((basis && basis.mitarbeiter) || []).filter((m) => m && m.id != null).map((m) => [String(m.id), m]));
+  const neuFiche = new Map(((neuSd && neuSd.mitarbeiter) || []).filter((m) => m && m.id != null).map((m) => [String(m.id), m]));
+  const ist = await fichenZeilenLesen([...geaendert, ...weg]);
+  const liste = [];
+  for (const ref of geaendert) {
+    const neu = neuFiche.get(ref); const alt = altFiche.get(ref); const z = ist.get(ref);
+    if (!neu || typeof neu.name !== "string" || !neu.name.trim()) continue; // sans nom : pas de ligne (reprise du 29.09)
+    if (z && ficheGleich(z.fiche, neu)) continue;                           // déjà dans sa ligne
+    if (z && (!alt || !ficheGleich(z.fiche, alt))) throw kollisionWegen(neu);
+    liste.push({ fiche: neu, version: z ? z.version : null });
+  }
+  for (const ref of weg) {
+    const alt = altFiche.get(ref); const z = ist.get(ref);
+    if (z && alt && !ficheGleich(z.fiche, alt)) throw kollisionWegen(alt);
+    liste.push({ ref, austritt: register[ref], version: z ? z.version : null });
+  }
+  if (!liste.length) return;
+  try { await fichenSchreiben(liste); }
+  catch (e) {
+    if (e && e.code === "fiche_geaendert") throw kollisionWegen(neuFiche.get(String(e.ref)) || altFiche.get(String(e.ref)), e);
+    throw e;
+  }
 }
 
 /** L'ÉCRITURE des Stammdaten complètes — la paie d'abord (garde-fou ②),
@@ -370,8 +461,16 @@ export async function stammdatenSchreiben(sd, { schreiben, drole }) {
   //  KV et jamais avant ; un KV refusé n'est pas miroité ; une ligne refusée
   //  n'emporte pas la saisie). `v2:write_to = "zeilen"` est l'autre monde,
   //  celui de F3. Aucun poste ne change : l'absence du drapeau vaut `kv`.
-  const zeilenWeg = zeilenZuerst();
-  if (zeilenWeg) {
+  // Wortlaut 532, domaine 3 : la bascule de lecture ouvre aussi le chemin des
+  // fiches. Sans lecture préalable de cette page, la base est relue d'abord
+  // (comme le bloc s'écrivait « comme avant » dans ce cas, n°429).
+  const fichenWeg = stammdatenBackend() === "tables";
+  if (fichenWeg) {
+    if (letzterBlob === null) await stammdatenLesen();
+    await fichenZuerst(letzterBlob, sd);
+  }
+  const zeilenWeg = zeilenZuerst() || fichenWeg;
+  if (zeilenZuerst()) {
     const namen = new Map();
     for (const m of (sd && Array.isArray(sd.mitarbeiter) ? sd.mitarbeiter : []))
       if (m && m.id != null) namen.set(String(m.id), m.name);

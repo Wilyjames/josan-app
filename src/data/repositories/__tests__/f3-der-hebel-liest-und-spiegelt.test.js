@@ -90,7 +90,12 @@ describe("F3 — le levier de lecture", () => {
     expect(globalThis.__f3hSupabase.protokoll).toEqual([]);
   });
 
-  it("aux tables, la ligne fait foi sur la colonne, et le blob sur ce qui n'en a pas", async () => {
+  // 10.10.2026 · Wortlaut 532, domaine 3 : la fiche s'écrit dans sa ligne
+  // D'ABORD et le bloc suit dans le même geste. Une ligne qui dit autre chose
+  // que le bloc est donc EN RETARD (le bloc a été écrit hors de ce chemin) :
+  // le bloc gagne et retourne aux lignes. La surcouche du 29.09 (« la colonne
+  // fait foi ») montrait la ligne en retard par-dessus le bloc à jour.
+  it("aux tables, une ligne en retard ne passe pas par-dessus le bloc (532) ; les taux suivent leurs lignes", async () => {
     globalThis.__f3hSupabase = falscherSupabase({
       mitarbeiter: [{ id: "uuid-h-01", source_key: "h-01",
         name: "H Adrian Kessler", tel: "+49 170 9999999", funktionen: ["100 SI"],
@@ -102,7 +107,7 @@ describe("F3 — le levier de lecture", () => {
     });
     globalThis.__f3hKarte = { verwaltung: "tables", lohn: "tables" };
     const sd = await stammdatenLesen();
-    expect(sd.mitarbeiter[0].tel, "la colonne fait foi").toBe("+49 170 9999999");
+    expect(sd.mitarbeiter[0].tel, "le bloc fait foi, la ligne en retard est rattrapée").toBe("+49 170 0000001");
     expect(sd.mitarbeiter[0].personalnr, "sans colonne, le blob fait foi").toBe("P-H-01");
     expect(sd.loehne["h-01"].std).toBe(51.5);
     expect(sd.dokumentRegel).toBe("auch_fehlend");
@@ -116,7 +121,7 @@ describe("F3 — le levier de lecture", () => {
     });
     globalThis.__f3hKarte = { verwaltung: "tables" };
     const sd = await stammdatenLesen();
-    expect(sd.mitarbeiter[0].tel).toBe("+49 170 9999999");
+    expect(sd.mitarbeiter[0].tel).toBe("+49 170 0000001");
     expect(sd.loehne["h-01"].std, "le domaine lohn est resté au KV").toBe(44.4);
   });
 

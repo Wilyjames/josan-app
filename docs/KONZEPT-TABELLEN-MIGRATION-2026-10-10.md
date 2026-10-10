@@ -64,6 +64,19 @@ Ce qui est construit (migration `20261010110000_w532_glocke_tabellen.sql`, code 
 
 Marches : bancs (PGlite pour le serveur, `wortlaut-532-glocke-tabellen` pour l'écran), migrations au staging par Wilfrid, bascule du staging (la reprise comprise), mesure, puis production.
 
-## 5. Domaine 3, en tête de file
+## 5. Domaine 3, les fiches des salariés (10.10.2026)
 
-Les Stammdaten : une fiche par ligne (`mitarbeiter` existe), les listes du catalogue en tables, `app:stammdaten` en copie pour les lecteurs restants.
+Décisions de Wilfrid, sur la recommandation : les fiches d'abord, les Stundenlöhne (`state:lohnsaetze`) ensuite et à part ; le Teamleiter garde le droit d'écrire une fiche que l'écran Stammdaten lui donnait déjà (le serveur ne le lui donnait pas).
+
+Mesure du staging avant tout (lecture seule) : 120 fiches au bloc `app:stammdaten`, 89 lignes `mitarbeiter`, 104 fiches sans ligne, 15 noms différents sur les 16 qui se retrouvent ; la reprise du 29.09 n'avait tourné qu'une fois.
+
+Ce qui est construit (migration `20261010130000_w532_stammdaten_fiche.sql`, `lib/lohnsaetze.js`, `data/repositories/stammdatenTabellen.js`) :
+
+1. `mitarbeiter.fiche_version`, montée par déclencheur à chaque mise à jour de la ligne, quel que soit l'écrivain.
+2. La règle « fiche → ligne » de la reprise du 29.09 sortie en deux aides (`sd_fiche_ablegen`, `sd_austritt_ablegen`) ; la reprise et l'écriture d'une fiche passent par elles. Une seule règle.
+3. `stammdaten_fiche_schreiben(liste)` : les fiches d'un geste en une transaction, chacune sur la version lue de sa ligne ; une ligne qui a bougé refuse tout le geste. Droit `mitarbeiter.write` (Administrator, GF, Verwaltung, Teamleiter).
+4. Écriture côté application, en mode `tables` : ce que le geste change par rapport à ce que la page a lu part d'abord à la fonction ; avant, chaque ligne touchée est relue, et si elle ne dit plus ce que la page avait lu, le geste est refusé comme une collision du bloc (la file relit et rejoue la mutation sur le frais). Le bloc suit ensuite, comme avant.
+5. Lecture : l'écran lit le bloc. Un bloc qui diffère de ses lignes a été écrit hors de ce chemin (un outil d'import, une page d'avant la bascule, une restauration) : il gagne et retourne aux lignes (acte `stammdaten_tabellen_nachgezogen`). Même règle, sans horloge, que le planning. La surcouche du 29.09 (« la colonne fait foi ») est retirée : elle montrait une ligne en retard par-dessus un bloc à jour.
+6. Interrupteur : `scripts/v10/balayage/stammdaten-lesequelle.mjs <monde> tables|kv`, même garde que les deux autres ; vers « tables », reprise, bascule, reprise. `read_from.lohn` n'est pas touché.
+
+Ce que le domaine 3 ne fait pas : les taux restent au bloc `state:lohnsaetze` ; les clés du bloc qui ne sont pas des fiches (clients, adresses de chantier, règles, rôles) restent au bloc.

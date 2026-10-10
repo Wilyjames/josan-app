@@ -1,0 +1,133 @@
+// ============================================================
+//  WORTLAUT 532, DOMAINE 3 — LES FICHES D'ABORD, LE BLOC ENSUITE (CLIENT).
+//
+//  La règle serveur (version par ligne, transaction, droit) est tenue par le
+//  banc PGlite `wortlaut-532-stammdaten-fiche-pglite`. Ici : ce que
+//  `lohnsaetze.js` envoie, dans quel ordre, et ce qu'il refuse avant d'envoyer.
+// ============================================================
+import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
+import { MEM, setDemo } from "../storage.js";
+import { stammdatenLesen, stammdatenSchreiben, lohnsaetzeVergessen, fichenRechtVergessen,
+  STAMMDATEN_KEY, LOHNSAETZE_KEY } from "../lohnsaetze.js";
+
+const faux = vi.hoisted(() => ({ zeilen: [], aufrufe: [], antwort: null, fehler: null }));
+
+vi.mock("../../data/backendFlag.js", async (echt) => {
+  const m = await echt();
+  return { ...m, backendFuer: (d) => (d === "verwaltung" ? "tables" : "kv") };
+});
+
+function anfrage(tabelle) {
+  const filter = [];
+  const b = {
+    select() { return b; },
+    in(spalte, werte) { filter.push([spalte, werte]); return b; },
+    then(ok, nein) {
+      const rows = tabelle === "mitarbeiter"
+        ? faux.zeilen.filter((r) => filter.every(([s, w]) => w.includes(String(r[s])))) : [];
+      faux.aufrufe.push({ art: "from", tabelle, filter: filter.slice() });
+      return Promise.resolve({ data: rows, error: null }).then(ok, nein);
+    },
+  };
+  return b;
+}
+vi.mock("../../supabase.js", () => ({
+  supabase: {
+    from: (t) => anfrage(t),
+    rpc: async (nom, args) => {
+      faux.aufrufe.push({ art: "rpc", nom, args, blobVorher: JSON.parse(JSON.stringify(MEM["app:stammdaten"] || null)) });
+      if (faux.fehler) return { data: null, error: faux.fehler };
+      return { data: faux.antwort || { ok: true, fichen: [] }, error: null };
+    },
+  },
+}));
+
+/** La ligne telle que la reprise la pose pour une fiche du bloc. */
+const zeileVon = (f, version = 3) => ({ id: "uuid-" + f.id, source_key: f.id, fiche_version: version,
+  name: f.name, tel: f.tel ?? null, funktionen: f.funktionen || [], aktiv: true, gesperrte_funktionen: [],
+  getragene_felder: Object.keys(f).filter((k) => ["name", "tel", "funktionen"].includes(k)), weitere: null });
+const ANNA = { id: "a1", name: "Anna Muster", tel: "0170 1", funktionen: ["150 SA"] };
+const BERND = { id: "b1", name: "Bernd Muster", tel: "0171 1", funktionen: ["100 SI"] };
+const BLOB = () => ({ mitarbeiter: [{ ...ANNA }, { ...BERND }], dokumentRegel: "nur_abgelaufen" });
+const schreiber = async (k, v) => { MEM[k] = JSON.parse(JSON.stringify(v)); return true; };
+const rpcs = () => faux.aufrufe.filter((x) => x.art === "rpc");
+
+beforeEach(() => {
+  for (const k of Object.keys(MEM)) delete MEM[k];
+  setDemo(false); lohnsaetzeVergessen(); fichenRechtVergessen();
+  faux.zeilen = [zeileVon(ANNA), zeileVon(BERND)]; faux.aufrufe = []; faux.antwort = null; faux.fehler = null;
+  MEM[STAMMDATEN_KEY] = BLOB(); MEM[LOHNSAETZE_KEY] = { loehne: {}, funktionsZusaetze: {} };
+});
+afterEach(() => { for (const k of Object.keys(MEM)) delete MEM[k]; lohnsaetzeVergessen(); });
+
+describe("532 domaine 3 · l'écriture : la fiche d'abord, le bloc ensuite", () => {
+  it("une fiche changée part à la fonction serveur AVANT le bloc, avec la version relue", async () => {
+    await stammdatenLesen();
+    const neu = { ...BLOB(), mitarbeiter: [{ ...ANNA, tel: "0170 2" }, { ...BERND }] };
+    await stammdatenSchreiben(neu, { schreiben: schreiber, drole: "verwaltung" });
+    const r = rpcs();
+    expect(r).toHaveLength(1);
+    expect(r[0].nom).toBe("stammdaten_fiche_schreiben");
+    expect(r[0].args.p_liste, "seulement la fiche changée").toEqual([{ fiche: { ...ANNA, tel: "0170 2" }, version: 3 }]);
+    expect(r[0].blobVorher.mitarbeiter[0].tel, "le bloc n'était pas encore écrit").toBe("0170 1");
+    expect(MEM[STAMMDATEN_KEY].mitarbeiter[0].tel, "le bloc suit").toBe("0170 2");
+  });
+
+  it("la ligne a bougé depuis la lecture de la page : collision, rien n'est envoyé, le bloc n'est pas écrit", async () => {
+    await stammdatenLesen();
+    faux.zeilen = [zeileVon({ ...ANNA, tel: "von jemand anderem" }, 4), zeileVon(BERND)];
+    faux.aufrufe = [];
+    const neu = { ...BLOB(), mitarbeiter: [{ ...ANNA, tel: "0170 2" }, { ...BERND }] };
+    const e = await stammdatenSchreiben(neu, { schreiben: schreiber, drole: "verwaltung" }).catch((x) => x);
+    expect(e && e.kollision, "une collision, que la file rejoue sur le frais").toBe(true);
+    expect(e.fiche).toEqual({ id: "a1", name: "Anna Muster" });
+    expect(rpcs()).toHaveLength(0);
+    expect(MEM[STAMMDATEN_KEY].mitarbeiter[0].tel).toBe("0170 1");
+  });
+
+  it("le serveur refuse (version) : la même collision, et le bloc reste tel quel", async () => {
+    await stammdatenLesen();
+    faux.fehler = { code: "40001", message: "fiche_geaendert", details: "a1" };
+    const neu = { ...BLOB(), mitarbeiter: [{ ...ANNA, tel: "0170 2" }, { ...BERND }] };
+    const e = await stammdatenSchreiben(neu, { schreiben: schreiber, drole: "verwaltung" }).catch((x) => x);
+    expect(e && e.kollision).toBe(true);
+    expect(e.fiche.id).toBe("a1");
+    expect(MEM[STAMMDATEN_KEY].mitarbeiter[0].tel).toBe("0170 1");
+  });
+
+  it("un départ inscrit au registre éteint sa ligne (austritt), il n'efface rien", async () => {
+    await stammdatenLesen();
+    const neu = { ...BLOB(), mitarbeiter: [{ ...ANNA }], austritte: { b1: { name: "Bernd Muster", datum: "2026-10-09" } } };
+    await stammdatenSchreiben(neu, { schreiben: schreiber, drole: "verwaltung" });
+    expect(rpcs()[0].args.p_liste).toEqual([{ ref: "b1", austritt: { name: "Bernd Muster", datum: "2026-10-09" }, version: 3 }]);
+  });
+
+  it("un geste qui ne touche aucune fiche (une règle, un client) n'appelle pas la fonction", async () => {
+    await stammdatenLesen();
+    await stammdatenSchreiben({ ...BLOB(), dokumentRegel: "auch_fehlend" }, { schreiben: schreiber, drole: "verwaltung" });
+    expect(rpcs()).toHaveLength(0);
+    expect(MEM[STAMMDATEN_KEY].dokumentRegel).toBe("auch_fehlend");
+  });
+});
+
+describe("532 domaine 3 · la lecture : le bloc fait foi, la ligne en retard est rattrapée", () => {
+  it("lignes égales au bloc : rien n'est envoyé", async () => {
+    await stammdatenLesen();
+    expect(rpcs()).toHaveLength(0);
+  });
+
+  it("une fiche sans ligne et une ligne en retard repartent, chacune sur sa version lue", async () => {
+    faux.zeilen = [zeileVon({ ...ANNA, tel: "alt" }, 7)];
+    const sd = await stammdatenLesen();
+    expect(sd.mitarbeiter[0].tel, "l'écran lit le bloc").toBe("0170 1");
+    expect(rpcs()[0].args.p_liste).toEqual([{ fiche: ANNA, version: 7 }, { fiche: BERND, version: null }]);
+  });
+
+  it("un profil sans droit d'écriture : refusé une fois, on ne redemande pas", async () => {
+    faux.zeilen = [];
+    faux.fehler = { code: "42501", message: "Keine Berechtigung" };
+    await stammdatenLesen();
+    await stammdatenLesen();
+    expect(rpcs()).toHaveLength(1);
+  });
+});
