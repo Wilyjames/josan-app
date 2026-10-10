@@ -82,3 +82,19 @@ Ce qui est construit (migration `20261010130000_w532_stammdaten_fiche.sql`, `lib
 7. Relevé de Wilfrid juste après la bascule du staging : « mitarbeiter permission denied ». `mitarbeiter` est lisible colonne par colonne depuis le 18.07 ; la PIN, la paie et `fiche_version` n'y sont pas, et l'application ne pouvait pas relire une fiche entière. Le staging est revenu à « kv » le temps de la réparation. On n'élargit pas les droits de colonne : `stammdaten_fichen_lesen` (migration `20261010140000`) rend la fiche entière à qui peut l'écrire, et l'application la lit par elle, pour comparer avant d'écrire comme pour rattraper. Les bancs le tiennent sous un vrai Postgres (lecture directe refusée, fonction acceptée pour la Verwaltung, refusée pour l'Einsatzleiter) ; le faux serveur du banc client refuse lui aussi la lecture directe.
 
 Ce que le domaine 3 ne fait pas : les taux restent au bloc `state:lohnsaetze` ; les clés du bloc qui ne sont pas des fiches (clients, adresses de chantier, règles, rôles) restent au bloc.
+
+## 6. Les Stundenlöhne (10.10.2026, l'étape mise à part)
+
+Mesure avant tout (lecture seule) : `lohn_stundensaetze` et `lohn_funktionszusaetze` vides dans les deux mondes. Staging : 18 taux (15 personnes) et 13 Funktionszusätze ; production : 31 taux (9 personnes, dont 22 suppléments individuels), aucun Funktionszusatz. La reprise du 12.09 (`on conflict do nothing`) n'insère que ce qui manque et ne pouvait pas se rejouer.
+
+Ce qui est construit (migration `20261010150000_w532_lohnsaetze.sql`) :
+
+1. `lohnsaetze_uebernehmen()` : le bloc fait foi ; chaque taux « depuis toujours » est posé, mis à jour ou retiré. Un taux est un NOMBRE (règle de `lohnsaetzeTeilen`) ; une chaîne reste au bloc.
+2. `lohnsatz_schreiben(liste)` : les taux d'un geste en une transaction, chacun sur la valeur lue par la page ; un taux qui a bougé refuse le geste. Droit `lohn.write` et `lohnsatz.select` (Administrator, GF, Lohn), comme les politiques des tables.
+3. Un déclencheur du 12.09 ne pouvait pas tourner : `trg_90_updated_at` sur `lohn_stundensaetze`, qui n'a pas de colonne `updated_at`. Toute mise à jour d'un taux aurait échoué ; il est remplacé par la date que la table porte (`geaendert_am`).
+4. Application : le geste envoie d'abord les taux changés avec leur valeur lue, puis le bloc ; à la lecture le bloc fait foi et une ligne en retard est rattrapée (acte `lohn_tabellen_nachgezogen`). L'ancienne surcouche (« la ligne fait foi », garde de la table jamais remplie) est retirée.
+5. Interrupteur : `scripts/v10/balayage/lohn-lesequelle.mjs`, même garde ; reprise, bascule, reprise.
+
+Point de droit signalé à Wilfrid : l'écran « Stundenlöhne » s'ouvre aussi au profil QM ; le serveur lui donne la lecture des barèmes, pas l'écriture. En mode `tables`, une saisie de taux par le QM est refusée.
+
+Ce que l'étape ne fait pas : les Zuschläge et la VMA restent au bloc `state:lohnsaetze` ; les lignes datées (`gueltig_ab` autre que 1970-01-01) ne sont pas touchées.

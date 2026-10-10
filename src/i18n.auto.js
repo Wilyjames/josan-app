@@ -4789,6 +4789,8 @@ export default {
     "Plan in die Tabellen nachgezogen": "Plan recopié dans les tables",
     "Stammdaten in die Tabellen nachgezogen": "Fiches recopiées dans les tables",
     "Stammdaten ausserhalb der Tabellen geschrieben": "Fiches écrites hors des tables",
+    "Stundenlöhne in die Tabellen nachgezogen": "Taux horaires recopiés dans les tables",
+    "Stundenlöhne ausserhalb der Tabellen geschrieben": "Taux horaires écrits hors des tables",
     "Diesen Schirm gibt es nicht.": "Cet écran n'existe pas.",
     "Wird gerade vorbereitet …": "Préparation en cours …",
   // 29.09.2026 — MISSION P1 (clause 228) : les trois états de l'Import-
@@ -18334,6 +18336,8 @@ export default {
     "Plan in die Tabellen nachgezogen": "Plan copied into the tables",
     "Stammdaten in die Tabellen nachgezogen": "Master data copied into the tables",
     "Stammdaten ausserhalb der Tabellen geschrieben": "Master data written outside the tables",
+    "Stundenlöhne in die Tabellen nachgezogen": "Hourly rates copied into the tables",
+    "Stundenlöhne ausserhalb der Tabellen geschrieben": "Hourly rates written outside the tables",
     "Diesen Schirm gibt es nicht.": "This screen does not exist.",
     "Wird gerade vorbereitet …": "Being prepared …",
   // 29.09.2026 — MISSION P1 (clause 228) : les trois états de l'Import-
@@ -31863,6 +31867,8 @@ export default {
     "Plan in die Tabellen nachgezogen": "Plan tablolara aktarıldı",
     "Stammdaten in die Tabellen nachgezogen": "Ana veriler tablolara aktarıldı",
     "Stammdaten ausserhalb der Tabellen geschrieben": "Ana veriler tabloların dışında yazıldı",
+    "Stundenlöhne in die Tabellen nachgezogen": "Saat ücretleri tablolara aktarıldı",
+    "Stundenlöhne ausserhalb der Tabellen geschrieben": "Saat ücretleri tabloların dışında yazıldı",
     "Diesen Schirm gibt es nicht.": "Böyle bir ekran yok.",
     "Wird gerade vorbereitet …": "Hazırlanıyor …",
   // 29.09.2026 — MISSION P1 (clause 228) : les trois états de l'Import-
@@ -45393,6 +45399,8 @@ export default {
     "Plan in die Tabellen nachgezogen": "Plan przeniesiony do tabel",
     "Stammdaten in die Tabellen nachgezogen": "Dane podstawowe przeniesione do tabel",
     "Stammdaten ausserhalb der Tabellen geschrieben": "Dane podstawowe zapisane poza tabelami",
+    "Stundenlöhne in die Tabellen nachgezogen": "Stawki godzinowe przeniesione do tabel",
+    "Stundenlöhne ausserhalb der Tabellen geschrieben": "Stawki godzinowe zapisane poza tabelami",
     "Diesen Schirm gibt es nicht.": "Taki ekran nie istnieje.",
     "Wird gerade vorbereitet …": "Trwa przygotowywanie …",
   // 29.09.2026 — MISSION P1 (clause 228) : les trois états de l'Import-
@@ -58931,6 +58939,8 @@ export default {
     "Plan in die Tabellen nachgezogen": "Plan copiat în tabele",
     "Stammdaten in die Tabellen nachgezogen": "Datele de bază copiate în tabele",
     "Stammdaten ausserhalb der Tabellen geschrieben": "Datele de bază scrise în afara tabelelor",
+    "Stundenlöhne in die Tabellen nachgezogen": "Tarifele orare copiate în tabele",
+    "Stundenlöhne ausserhalb der Tabellen geschrieben": "Tarifele orare scrise în afara tabelelor",
     "Diesen Schirm gibt es nicht.": "Acest ecran nu există.",
     "Wird gerade vorbereitet …": "Se pregătește …",
   // 29.09.2026 — MISSION P1 (clause 228) : les trois états de l'Import-

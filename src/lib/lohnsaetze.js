@@ -73,8 +73,9 @@ import { ansichtenVon, darfDokumentRegel } from "./roles.js";
 // lire, `dualSchreiben` pour écrire — le même couple que chat, kraftstoff,
 // ln et notifications.
 import { backendFuer } from "../data/backendFlag.js";
-import { stammdatenTeilen, lohnsaetzeTeilen, lohnsaetzeFuegen,
-  stammdatenSatzLesen, stammdatenSatzSchreiben, ficheGleich, fichenZeilenLesen, fichenSchreiben }
+import { stammdatenTeilen, lohnsaetzeTeilen,
+  stammdatenSatzSchreiben, ficheGleich, fichenZeilenLesen, fichenSchreiben,
+  lohnZeilenLesen, lohnSchreiben, satzGerundet, lohnsatzQuelle, funktionszusatzQuelle }
   from "../data/repositories/stammdatenTabellen.js";
 // 01.10.2026 (F3, update 14) — l'écriture ligne par ligne et la désignation
 // de la ligne que le refus nommera. Module pur côté diff, injectable côté
@@ -226,15 +227,14 @@ export async function stammdatenLesen() {
   // serveur, indépendamment des taux : `stammdatenSatzLesen` lit des colonnes
   // que les droits de colonne de `mitarbeiter` ne donnent pas.
   if (sdTab && sd) await fichenAbgleichen(sd);
-  if (!lsTab) return verschmelzen(sd, ls);
-  let satz = null;
-  try { satz = await stammdatenSatzLesen(); }
-  catch (e) { console.warn("[stammdaten] Tabellen nicht gelesen — das KV gilt:", e && e.message); }
-  if (!satz) return verschmelzen(sd, ls);
-  const sdAus = sd;
-  const lsAus = lsTab && ls && !tabellenNieBefuellt(satz, ls)
-    ? lohnsaetzeFuegen(lohnsaetzeTeilen(ls).rest, satz) : ls;
-  return verschmelzen(sdAus, lohnsaetzeMerken(lsAus));
+  // 10.10.2026 · Wortlaut 532 — les Stundenlöhne : même règle que les fiches.
+  // Le taux s'écrit dans sa ligne d'abord, le bloc suit dans le même geste ;
+  // un bloc qui diffère de ses lignes gagne et y retourne (`lohnAbgleichen`).
+  // L'ancienne surcouche (« la ligne fait foi », `tabellenNieBefuellt` pour ne
+  // pas vider l'écran sur une table jamais remplie) n'a plus d'objet : le bloc
+  // est ce que l'écran lit.
+  if (lsTab && ls) await lohnAbgleichen(ls);
+  return verschmelzen(sd, ls);
 }
 
 /** 01.10.2026 · F3, MESURE DU 01.10 SUR LE STAGING — UNE TABLE VIDE N'EST PAS
@@ -269,6 +269,82 @@ export function tabellenNieBefuellt(satz, ls) {
   console.warn("[lohnsaetze] die Lohntabellen sind LEER, das KV nicht — "
     + "keine Übernahme ist je gelaufen; das KV gilt, die Sätze bleiben sichtbar.");
   return true;
+}
+
+// ============================================================
+//  10.10.2026 · WORTLAUT 532 — LES STUNDENLÖHNE D'ABORD, LE BLOC ENSUITE.
+// ============================================================
+
+let lohnOhneRecht = false;
+/** Pour le banc : oublie ce refus. */
+export function lohnRechtVergessen() { lohnOhneRecht = false; }
+
+/** Les taux et Funktionszusätze d'un bloc `state:lohnsaetze`, par clé de ligne. */
+function lohnKarte(ls) {
+  const { satz } = lohnsaetzeTeilen(ls || {});
+  const saetze = new Map(satz.loehne.map((z) => [lohnsatzQuelle(z.ref, z.art, z.funktion), z]));
+  const zusaetze = new Map(satz.funktionsZusaetze.map((z) => [funktionszusatzQuelle(z.funktion), z]));
+  return { saetze, zusaetze };
+}
+
+/** Ce qu'il faut envoyer pour que `ist` devienne `soll` ; chaque élément porte
+ *  la valeur actuelle (`alt`, null = aucune). */
+function lohnAenderungen(soll, ist) {
+  const liste = [];
+  for (const [k, z] of soll.saetze) {
+    const r = ist.saetze.get(k);
+    if (r && satzGerundet(r.satz) === satzGerundet(z.satz)) continue;
+    liste.push({ ref: z.ref, art: z.art, funktion: z.funktion || null, satz: z.satz, alt: r ? r.satz : null });
+  }
+  for (const [k, r] of ist.saetze) if (!soll.saetze.has(k))
+    liste.push({ ref: r.ref, art: r.art, funktion: r.funktion || null, satz: null, alt: r.satz });
+  for (const [k, z] of soll.zusaetze) {
+    const r = ist.zusaetze.get(k);
+    if (r && satzGerundet(r.zusatz) === satzGerundet(z.zusatz)) continue;
+    liste.push({ zusatz_funktion: z.funktion, zusatz: z.zusatz, alt: r ? r.zusatz : null });
+  }
+  for (const [k, r] of ist.zusaetze) if (!soll.zusaetze.has(k))
+    liste.push({ zusatz_funktion: r.funktion, zusatz: null, alt: r.zusatz });
+  return liste;
+}
+
+/** LE RATTRAPAGE DE LECTURE des taux : le bloc gagne. Un profil sans droit sur
+ *  les barèmes voit des tables vides (RLS) : le serveur refuse l'écriture une
+ *  fois, on ne redemande pas. */
+async function lohnAbgleichen(ls) {
+  if (lohnOhneRecht) return;
+  let ist;
+  try { ist = await lohnZeilenLesen(); }
+  catch (e) { console.warn("[lohnsaetze] Tabellen nicht gelesen — das KV gilt:", e && e.message); return; }
+  const liste = lohnAenderungen(lohnKarte(ls), ist);
+  if (!liste.length) return;
+  try {
+    await lohnSchreiben(liste);
+    try {
+      await logEreignis({ domaene: "lohn", aktion: "lohn_tabellen_nachgezogen", ref: "state:lohnsaetze",
+        details: { anzahl: liste.length, grund: "Stundenlöhne ausserhalb der Tabellen geschrieben" } });
+    } catch { /* journal best-effort */ }
+  } catch (e) {
+    if (e && e.code === "kein_recht") { lohnOhneRecht = true; return; }
+    console.warn("[lohnsaetze] Sätze nicht in die Tabellen nachgezogen — das KV gilt:", e && e.message);
+  }
+}
+
+/** LES TAUX D'ABORD. Ce que le geste change par rapport à ce que la page a lu
+ *  part à la fonction serveur, chaque taux avec la valeur LUE (`alt`) : le
+ *  serveur refuse si la ligne dit autre chose (changée entre-temps). */
+async function lohnZuerst(altLs, neuLs) {
+  const liste = lohnAenderungen(lohnKarte(neuLs), lohnKarte(altLs));
+  if (!liste.length) return;
+  try { await lohnSchreiben(liste); }
+  catch (e) {
+    if (e && e.code === "satz_geaendert") {
+      const k = new Error(KOLLISION_MELDUNG);
+      k.kollision = true; k.satz = e.ref || null; k.cause = e;
+      throw k;
+    }
+    throw e;
+  }
 }
 
 // ============================================================
@@ -443,6 +519,12 @@ export async function stammdatenSchreiben(sd, { schreiben, drole }) {
   const ersteFiche = unterschied.geaendert.length ? maZeileNennen(unterschied.geaendert[0]) : null;
   if (darfLohnsaetze(drole)) {
     const neu = lohnTeil(sd);
+    // Wortlaut 532 : la bascule des taux ouvre leur chemin de lignes. Sans
+    // lecture préalable de cette page, la base est relue d'abord.
+    if (lohnBackend() === "tables") {
+      if (letzteLohnsaetze === null) await lohnsaetzeLesen();
+      await lohnZuerst(letzteLohnsaetze, neu);
+    }
     const ok = await schreiben(LOHNSAETZE_KEY, neu);
     if (ok === false) {
       // `spiegelSchreiben` a déjà montré la vraie collision. Marquer l'erreur

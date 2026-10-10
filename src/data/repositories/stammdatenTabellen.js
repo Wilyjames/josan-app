@@ -725,3 +725,44 @@ export async function fichenSchreiben(liste) {
   }
   return data || { ok: true, fichen: [] };
 }
+
+// ============================================================
+//  10.10.2026 · WORTLAUT 532 — LES STUNDENLÖHNE DANS LEURS LIGNES.
+//  `lohnsatz_schreiben` (migration 20261010150000) : les taux d'un geste en
+//  une transaction, chacun sur la valeur LUE par la page (`alt`).
+// ============================================================
+
+/** Un taux tel que la base le garde : quatre décimales (numeric(12,4)). */
+export const satzGerundet = (v) => (typeof v === "number" && Number.isFinite(v) ? Math.round(v * 10000) / 10000 : null);
+
+/** Les lignes « depuis toujours » (1970-01-01) des deux barèmes :
+ *  `{ saetze: Map<clé, {ref, art, funktion, satz}>, zusaetze: Map<clé, {funktion, zusatz}> }`.
+ *  Un profil sans `lohnsatz.select` reçoit deux cartes vides (la RLS filtre,
+ *  elle ne refuse pas) : l'appelant ne doit pas y lire « aucun taux ». */
+export async function lohnZeilenLesen() {
+  const saetze = new Map();
+  for (const r of await tabelleLesen("lohn_stundensaetze", "source_key,mitarbeiter_ref,art,funktion,satz,gueltig_ab"))
+    if (r.source_key && String(r.gueltig_ab || SEIT_IMMER) === SEIT_IMMER)
+      saetze.set(r.source_key, { ref: r.mitarbeiter_ref, art: r.art, funktion: r.funktion || null, satz: Number(r.satz) });
+  const zusaetze = new Map();
+  for (const r of await tabelleLesen("lohn_funktionszusaetze", "source_key,funktion,zusatz,gueltig_ab"))
+    if (r.source_key && String(r.gueltig_ab || SEIT_IMMER) === SEIT_IMMER)
+      zusaetze.set(r.source_key, { funktion: r.funktion, zusatz: Number(r.zusatz) });
+  return { saetze, zusaetze };
+}
+
+/** `[{ref, art, funktion, satz, alt} | {zusatz_funktion, zusatz, alt}]` → les
+ *  lignes, en une transaction. `code` : `satz_geaendert` (`ref` = la clé) ou
+ *  `kein_recht`. */
+export async function lohnSchreiben(liste) {
+  if (!liste || !liste.length) return { ok: true, geschrieben: 0 };
+  const supabase = await sb();
+  const { data, error } = await supabase.rpc("lohnsatz_schreiben", { p_liste: liste });
+  if (error) {
+    const e = new Error("lohnsatz_schreiben: " + error.message);
+    if (error.code === "40001" || /satz_geaendert/.test(error.message || "")) { e.code = "satz_geaendert"; e.ref = error.details || null; }
+    else if (error.code === "42501") e.code = "kein_recht";
+    throw e;
+  }
+  return data || { ok: true, geschrieben: 0 };
+}

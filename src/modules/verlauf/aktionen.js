@@ -695,6 +695,7 @@ export const AKTION_LABEL = {
   // d'avant la bascule, outil) redéposée dans les tables à la lecture.
   plan_tabellen_nachgezogen: "Plan in die Tabellen nachgezogen",
   stammdaten_tabellen_nachgezogen: "Stammdaten in die Tabellen nachgezogen",
+  lohn_tabellen_nachgezogen: "Stundenlöhne in die Tabellen nachgezogen",
   // 29.09.2026 · W4 (clause 241 ④) — L'ASSISTANT PROPOSE, L'HUMAIN REPREND.
   // La proposition n'est jamais posée par la machine : elle passe par la
   // MÊME porte que la saisie, sur un clic. Ce code est celui du clic, et il

@@ -185,3 +185,64 @@ describe("532 domaine 3 · la fiche dans sa ligne", () => {
     expect((await zeile("sd-alt")).aktiv).toBe(false);
   });
 });
+
+// ------------------------------------------------------------
+//  LES STUNDENLÖHNE (migration 20261010150000) — l'étape d'après les fiches.
+// ------------------------------------------------------------
+describe("532 · les Stundenlöhne dans leurs lignes", () => {
+  const LOHN = "00000000-0000-4000-8000-0000000005d1";
+  const lohnSchreiben = (liste, rolle = "lohn") => als(rolle, LOHN, async () =>
+    (await eins("select public.lohnsatz_schreiben($1::jsonb) as r", [JSON.stringify(liste)])).r);
+  const satzVon = async (key) => (await eins("select satz::float8 as s from public.lohn_stundensaetze where source_key = $1", [key]))?.s ?? null;
+  const zusatzVon = async (key) => (await eins("select zusatz::float8 as s from public.lohn_funktionszusaetze where source_key = $1", [key]))?.s ?? null;
+  const BLOC = { loehne: { "sd-anna": { std: 15.5, zusaetze: { 150: 1.25 }, "100": 18 }, "sd-text": { std: "kein Satz" } },
+    funktionsZusaetze: { 150: 2, 200: "x" }, zuschlaege: { regeln: [] } };
+
+  beforeAll(async () => {
+    await db.exec(`insert into auth.users (id, email) values ('${LOHN}', 'lohn532@test');
+      insert into public.profiles (id, email, role) values ('${LOHN}', 'lohn532@test', 'dispo');`);
+    await q(`insert into public.app_state (key, value) values ('state:lohnsaetze', $1)
+             on conflict (key) do update set value = excluded.value`, [JSON.stringify(BLOC)]);
+  });
+
+  it("la reprise pose chaque taux NOMBRE du bloc, la même clé que le client ; une chaîne reste au bloc", async () => {
+    const r = await q("select * from public.lohnsaetze_uebernehmen()");
+    expect(r).toEqual([{ tabelle: "lohn_stundensaetze", gesetzt: 3, entfernt: 0 }, { tabelle: "lohn_funktionszusaetze", gesetzt: 1, entfernt: 0 }]);
+    expect(await satzVon("state:lohnsaetze|loehne|sd-anna|grundlohn")).toBe(15.5);
+    expect(await satzVon("state:lohnsaetze|loehne|sd-anna|eigener_zusatz|150")).toBe(1.25);
+    expect(await satzVon("state:lohnsaetze|loehne|sd-anna|funktionssatz|100")).toBe(18);
+    expect(await satzVon("state:lohnsaetze|loehne|sd-text|grundlohn")).toBeNull();
+    expect(await zusatzVon("state:lohnsaetze|funktionsZusaetze|150")).toBe(2);
+  });
+
+  it("rejouée : un taux changé est mis à jour, un taux effacé du bloc est retiré, le reste ne bouge pas", async () => {
+    await q("update public.app_state set value = $1 where key = 'state:lohnsaetze'",
+      [JSON.stringify({ ...BLOC, loehne: { "sd-anna": { std: 16, "100": 18 } } })]);
+    const r = await q("select * from public.lohnsaetze_uebernehmen()");
+    expect(r[0]).toEqual({ tabelle: "lohn_stundensaetze", gesetzt: 1, entfernt: 1 });
+    expect(await satzVon("state:lohnsaetze|loehne|sd-anna|grundlohn")).toBe(16);
+    expect(await satzVon("state:lohnsaetze|loehne|sd-anna|eigener_zusatz|150")).toBeNull();
+  });
+
+  it("l'écriture d'un geste : sur la valeur lue ; un taux qui a bougé refuse tout le geste", async () => {
+    await lohnSchreiben([{ ref: "sd-anna", art: "grundlohn", funktion: null, satz: 16.5, alt: 16 }]);
+    expect(await satzVon("state:lohnsaetze|loehne|sd-anna|grundlohn")).toBe(16.5);
+    const e = await fehler(lohnSchreiben([
+      { ref: "sd-bernd", art: "grundlohn", funktion: null, satz: 14, alt: null },
+      { ref: "sd-anna", art: "grundlohn", funktion: null, satz: 17, alt: 16 }]));
+    expect(e).toMatch(/satz_geaendert/);
+    expect(await satzVon("state:lohnsaetze|loehne|sd-bernd|grundlohn"), "rien du geste refusé").toBeNull();
+  });
+
+  it("un taux effacé (satz null) retire sa ligne ; un Funktionszusatz s'écrit pareil", async () => {
+    await lohnSchreiben([{ ref: "sd-anna", art: "funktionssatz", funktion: "100", satz: null, alt: 18 },
+      { zusatz_funktion: "150", zusatz: 2.5, alt: 2 }]);
+    expect(await satzVon("state:lohnsaetze|loehne|sd-anna|funktionssatz|100")).toBeNull();
+    expect(await zusatzVon("state:lohnsaetze|funktionsZusaetze|150")).toBe(2.5);
+  });
+
+  it("droit : la Verwaltung et le QM ne règlent pas un taux", async () => {
+    expect(await fehler(lohnSchreiben([{ ref: "sd-anna", art: "grundlohn", satz: 1, alt: 16.5 }], "verwaltung"))).toMatch(/Keine Berechtigung/);
+    expect(await fehler(lohnSchreiben([{ ref: "sd-anna", art: "grundlohn", satz: 1, alt: 16.5 }], "qualitaetsmanagement"))).toMatch(/Keine Berechtigung/);
+  });
+});
