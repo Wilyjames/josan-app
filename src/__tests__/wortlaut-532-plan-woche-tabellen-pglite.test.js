@@ -217,6 +217,85 @@ describe("532 ④⑤ · structure et première lecture", () => {
   });
 });
 
+// ------------------------------------------------------------
+//  DOMAINE 2 — LA CLOCHE DANS LA TABLE (migration 20261010110000).
+// ------------------------------------------------------------
+const LNB = "00000000-0000-4000-8000-0000000005b1";
+const EL = "00000000-0000-4000-8000-0000000005b2";
+const ADMIN = "00000000-0000-4000-8000-0000000005b3";
+const MA1 = "00000000-0000-4000-8000-0000000005b4";
+const senden = (liste, sub = LNB, rolle = "ln_manager") => als(rolle, sub, async () =>
+  (await eins("select public.glocke_senden($1::jsonb) as r", [JSON.stringify(liste)])).r);
+const zeilenVon = (quelle) => q(
+  `select empfaenger_id::text as e, created_at, gelesen_am, zurueckgezogen_am, daten, prioritaet::text as prio
+     from public.notifications where quelle_id = $1 order by empfaenger_id`, [quelle]);
+
+describe("532 domaine 2 · la cloche dans la table", () => {
+  beforeAll(async () => {
+    await db.exec(`
+      insert into auth.users (id, email) values ('${LNB}','lnb@t'),('${EL}','el@t'),('${ADMIN}','admin@t'),('${MA1}','ma1@t');
+      insert into public.profiles (id, email, role, drole, droles, mitarbeiter_id) values
+        ('${LNB}','lnb@t','disposition','lnb','{lnb}',null),
+        ('${EL}','el@t','disposition','einsatzleiter','{einsatzleiter}',null),
+        ('${ADMIN}','admin@t','disposition','master','{master}',null),
+        ('${MA1}','ma1@t','mitarbeiter',null,'{}','ma-532');
+    `);
+  });
+
+  it("dispo:<profil> va à ce profil ET à l'Administrator, pas aux autres", async () => {
+    const r = await senden([{ id: "g1", an: "dispo:lnb", typ: "test", titel: "LN zurück", text: "x" }]);
+    expect(r.empfaenger).toBe(2);
+    expect((await zeilenVon("g1")).map((z) => z.e).sort()).toEqual([LNB, ADMIN].sort());
+  });
+
+  it("ma:<id> va au compte du salarié ; ma:* est refusé à un salarié", async () => {
+    await senden([{ id: "g2", an: "ma:ma-532", typ: "test", titel: "Schicht" }]);
+    expect((await zeilenVon("g2")).map((z) => z.e)).toEqual([MA1]);
+    const e = await fehler(senden([{ id: "g3", an: "ma:*", typ: "test", titel: "Alle" }], MA1, "mitarbeiter"));
+    expect(e).toMatch(/Keine Berechtigung/);
+  });
+
+  it("réémettre à l'identique n'écrit rien : l'avis garde son âge et son « lu »", async () => {
+    await senden([{ id: "g4", an: "dispo:einsatzleiter", typ: "test", titel: "T", text: "A", fakten: { n: 1 } }]);
+    await als("einsatzleiter", EL, () => q("update public.notifications set gelesen_am = now() where quelle_id = 'g4'"));
+    const vor = (await zeilenVon("g4")).find((z) => z.e === EL);
+    expect(vor.gelesen_am).not.toBeNull();
+    const r = await senden([{ id: "g4", an: "dispo:einsatzleiter", typ: "test", titel: "T", text: "A", fakten: { n: 1 } }]);
+    expect(r.empfaenger).toBe(0);
+    const nach = (await zeilenVon("g4")).find((z) => z.e === EL);
+    expect(String(nach.created_at)).toBe(String(vor.created_at));
+    expect(nach.gelesen_am).not.toBeNull();
+    expect(nach.daten).toEqual({ fakten: { n: 1 } });
+  });
+
+  it("un avis changé repart : non lu, et né maintenant (la cloche le voit arriver)", async () => {
+    const vor = (await zeilenVon("g4")).find((z) => z.e === EL);
+    await new Promise((r) => setTimeout(r, 15));
+    await senden([{ id: "g4", an: "dispo:einsatzleiter", typ: "test", titel: "T", text: "B" }]);
+    const nach = (await zeilenVon("g4")).find((z) => z.e === EL);
+    expect(nach.gelesen_am).toBeNull();
+    expect(new Date(nach.created_at).getTime()).toBeGreaterThan(new Date(vor.created_at).getTime());
+  });
+
+  it("le retrait vaut chez tous les destinataires de l'avis", async () => {
+    const n = await als("ln_manager", LNB, async () =>
+      (await eins("select public.glocke_zurueckziehen($1::text[]) as n", [["g1"]])).n);
+    expect(n).toBe(2);
+    expect((await zeilenVon("g1")).every((z) => z.zurueckgezogen_am)).toBe(true);
+  });
+
+  it("le destinataire pose son « lu » et son refus, mais ne réécrit pas le contenu", async () => {
+    await senden([{ id: "g5", an: "dispo:einsatzleiter", typ: "test", titel: "Frage", prioritaet: "hoch" }]);
+    expect((await zeilenVon("g5")).find((z) => z.e === EL).prio, "« hoch » est entendu comme « wichtig »").toBe("wichtig");
+    await als("einsatzleiter", EL, () => q(
+      "update public.notifications set abgelehnt_am = now(), ablehnung_grund = 'passt nicht' where quelle_id = 'g5'"));
+    const z = await eins("select ablehnung_grund from public.notifications where quelle_id = 'g5' and empfaenger_id = $1", [EL]);
+    expect(z.ablehnung_grund).toBe("passt nicht");
+    const e = await fehler(als("einsatzleiter", EL, () => q("update public.notifications set titel = 'anders' where quelle_id = 'g5'")));
+    expect(e).toMatch(/Nur gelesen_am/);
+  });
+});
+
 describe("532 ⑥⑦ · droit, identité, silence", () => {
   it("un compte sans plan.write est refusé avec son motif", async () => {
     const l = await lesen(TAG);

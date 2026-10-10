@@ -116,14 +116,14 @@ describe("NOTIFICATIONS · R6 ② — quittungZuruecknehmen", () => {
 });
 
 describe("NOTIFICATIONS · R6 ③ — le no-op muet de `tables.erinnern` parle", () => {
-  it("MESURE DU TORT, RÉPARÉE : le repli rend un MOTIF au lieu de `null`", async () => {
-    // C'est ce chemin-là qui tourne en mode équipe : il rendait `null`, donc
-    // l'écran croyait avoir repoussé une échéance qui n'avait pas bougé.
-    const r = await _tablesBackend.erinnern(WHO, "dok:1", 3);
-    expect(r, "un no-op qui rend null ne peut être dit par aucun écran").toBeTruthy();
-    expect(r.verboten).toBe("nichtVerfuegbar");
-    expect(r.grund, "et il nomme CE QUI MANQUE, pour qu'on sache quoi construire")
-      .toBe("erinnerung_bis");
+  it("MESURE DU TORT, RÉPARÉE DEUX FOIS : le rappel écrit SA ligne (Wortlaut 532)", () => {
+    // 04.09 : le repli rendait un motif au lieu de `null`. 10.10 : la colonne
+    // `deadline` porte le rappel, sur la ligne ; le geste est mesuré par le
+    // banc wortlaut-532-glocke-tabellen. Ici : il ne rend plus de refus muet.
+    const src = _tablesBackend.erinnern.toString();
+    expect(src).toContain("deadline: bis");
+    expect(src).toContain("gelesen_am: null");
+    expect(src).not.toContain("nichtVerfuegbar");
   });
 
   it("LE CONTRAT NE SE CONFOND PAS : en KV le snooze fonctionne réellement", async () => {

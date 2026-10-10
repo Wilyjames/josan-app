@@ -1021,71 +1021,216 @@ async function sb() {
   return m.supabase;
 }
 
+/** L'identifiant du compte connecté, ou null. */
+async function eigeneId() {
+  const supabase = await sb();
+  const { data } = await supabase.auth.getUser();
+  return (data && data.user && data.user.id) || null;
+}
+/** Une cloche dérivée du Planning (state:hinweise) : pas de ligne en table. */
+const istHinweis = (id) => String(id || "").startsWith("hinweis:");
+/** Wortlaut 532 : une ligne de la table rendue dans la forme de la cloche du
+ *  magasin. L'id est celui de l'ÉMETTEUR (quelle_id) : c'est lui que les
+ *  écrans, les retraits et les sentinelles connaissent ; les champs propres
+ *  reviennent à plat depuis `daten`, et les colonnes nommées gagnent. */
+export function zeileAlsMeldung(z) {
+  if (!z) return null;
+  const daten = z.daten && typeof z.daten === "object" ? z.daten : {};
+  return {
+    ...daten,
+    id: z.quelle_id || z.id, an: z.an || null, typ: z.typ, prioritaet: z.prioritaet,
+    titel: z.titel, text: z.text || "", ziel: z.ziel || null, deadline: z.deadline || null,
+    created_at: z.created_at, gelesen_am: z.gelesen_am || null, bestaetigt_am: z.bestaetigt_am || null,
+    ...(z.abgelehnt_am ? { abgelehnt_am: z.abgelehnt_am } : {}),
+    ...(z.ablehnung_grund ? { ablehnung_grund: z.ablehnung_grund } : {}),
+  };
+}
+
 const tables = {
-  async list() {
-    const supabase = await sb();
-    const { data: auth } = await supabase.auth.getUser();
-    const uid = auth && auth.user && auth.user.id;
+  // ============================================================
+  //  10.10.2026 · Wortlaut 532, domaine 2 — LA CLOCHE LUE ET TENUE DANS LA
+  //  TABLE `notifications` (migration 20261010110000).
+  //
+  //  Une ligne par avis ET par destinataire : le « lu », l'accusé, le refus et
+  //  le rappel de chacun vivent sur SA ligne, plus dans `state:notifstatus` où
+  //  chaque clic réécrivait l'objet de toute la maison. La forme rendue est
+  //  celle de la cloche du magasin (l'id d'émetteur, l'adresse, les champs
+  //  propres remis à plat depuis `daten`) : aucun écran ne voit la différence.
+  //  Les contrats (motif exigé, `{ ok: true }`, noms d'actes au Verlauf) sont
+  //  ceux du backend `kv`, mot pour mot. Les cloches dérivées du Planning
+  //  (`hinweis:<wi>_<bloc>`, state:hinweise) n'ont pas de ligne : elles restent
+  //  calculées à la lecture, et leur statut reste au magasin, comme avant.
+  // ============================================================
+  async list(who) {
+    const uid = await eigeneId();
+    // Sans compte, il n'y a pas de cloche à lire : une liste LUE et vide.
     if (!uid) return [];
+    const supabase = await sb();
     const { data, error } = await supabase.from("notifications")
-      .select("id,typ,prioritaet,titel,text,ziel,quelle_id,ref_tabelle,ref_id,gelesen_am,bestaetigt_am,created_at")
-      .eq("empfaenger_id", uid)
-      .neq("typ", "push_probe") // la sonde d un appareil n est pas un avis
+      .select("id,quelle_id,an,typ,prioritaet,titel,text,ziel,deadline,daten,created_at,gelesen_am,bestaetigt_am,abgelehnt_am,ablehnung_grund")
+      .eq("empfaenger_id", uid).is("zurueckgezogen_am", null)
+      .neq("typ", "push_probe") // la sonde d'un appareil n'est pas un avis
       .order("created_at", { ascending: false })
-      .limit(100);
+      .limit(300);
+    // 531 : une erreur JETTE. Rendue vide, elle passerait pour « rien à lire »,
+    // et la lecture suivante ferait sonner d'un coup toutes les cloches non lues.
     if (error) throw new Error("notifications: " + error.message);
+    const eigene = (data || []).map(zeileAlsMeldung).filter((n) => wirdGeliefert(n, who));
+    if (!who || who.art !== "dispo") return eigene;
+    // Les cloches dérivées du Planning : même règle que le magasin (kv.list).
+    if (!(DISPO_ALLOW[who.drole || "master"] || []).includes("plan")) return eigene;
+    const [hinweise, statusRaw] = await Promise.all([sGet("state:hinweise", {}), sGet(KV_STATUS_KEY, {})]);
+    return [...eigene, ...wendeStatusAn(hinweiseZuNotifications(hinweise, null), statusFuer(statusRaw, nsVon(who)))];
+  },
+  /** Le statut d'UNE cloche de CE compte (RLS : le destinataire seul). Rend
+   *  les lignes touchées ; `nurWenn` ne pose que là où rien n'est écrit (« une
+   *  date déjà posée appartient au geste qui l'a posée »). */
+  async _setzen(id, patch, { nurWenn = null } = {}) {
+    const supabase = await sb();
+    let anfrage = supabase.from("notifications").update(patch).eq("quelle_id", String(id));
+    if (nurWenn) anfrage = anfrage.is(nurWenn, null);
+    const { data, error } = await anfrage.select("quelle_id,gelesen_am,bestaetigt_am,abgelehnt_am,ablehnung_grund");
+    if (error) throw new Error("notifications (Status): " + error.message);
+    queryClient.invalidateQueries({ queryKey: ["notifications"] });
     return data || [];
   },
-  async markGelesen(who, id) {
+  async _lesen(id) {
     const supabase = await sb();
-    const { error } = await supabase.from("notifications")
-      .update({ gelesen_am: new Date().toISOString() })
-      .eq("id", id).is("gelesen_am", null);
-    if (error) throw new Error("notifications (gelesen): " + error.message);
+    const { data, error } = await supabase.from("notifications")
+      .select("quelle_id,gelesen_am,bestaetigt_am,abgelehnt_am,ablehnung_grund,deadline,titel")
+      .eq("quelle_id", String(id)).limit(1);
+    if (error) throw new Error("notifications (Status): " + error.message);
+    return (data && data[0]) || null;
   },
-  async markAlleGelesen() {
-    const supabase = await sb();
-    const { data: auth } = await supabase.auth.getUser();
-    const uid = auth && auth.user && auth.user.id;
+  async markGelesen(who, id) {
+    if (istHinweis(id)) return kv.markGelesen(who, id);
+    await tables._setzen(id, { gelesen_am: new Date().toISOString() }, { nurWenn: "gelesen_am" });
+  },
+  async markAlleGelesen(who) {
+    const uid = await eigeneId();
     if (!uid) return;
-    const { error } = await supabase.from("notifications")
-      .update({ gelesen_am: new Date().toISOString() })
-      .eq("empfaenger_id", uid).is("gelesen_am", null);
+    const supabase = await sb();
+    const { error, data } = await supabase.from("notifications")
+      .update({ gelesen_am: new Date().toISOString() }).eq("empfaenger_id", uid)
+      .is("gelesen_am", null).is("zurueckgezogen_am", null).select("quelle_id");
     if (error) throw new Error("notifications (alle gelesen): " + error.message);
+    const ids = (data || []).map((z) => z.quelle_id).filter(Boolean);
+    // Même trace que le magasin : c'est elle que le retour du lot relit.
+    if (ids.length) await spure({ aktion: "notifications_alle_gelesen", ref: nsVon(who),
+      vorher: String(ids.length), nachher: "0", details: { anzahl: ids.length, empfaenger: nsVon(who), ids } });
+    // les cloches dérivées du Planning, au magasin, comme avant
+    if (who && who.art === "dispo") { try { await kv.markAlleGelesen(who); } catch (e) { console.warn("[notifications] Hinweise gelesen", e); } }
+    queryClient.invalidateQueries({ queryKey: ["notifications"] });
   },
   async bestaetigen(who, id) {
-    const supabase = await sb();
+    if (istHinweis(id)) return kv.bestaetigen(who, id);
     const jetzt = new Date().toISOString();
-    const { error } = await supabase.from("notifications")
-      .update({ bestaetigt_am: jetzt }).eq("id", id).is("bestaetigt_am", null);
-    if (error) throw new Error("notifications (bestätigt): " + error.message);
-    await tables.markGelesen(who, id); // best-effort : .is() ne touche que les non-lues
+    const neu = await tables._setzen(id, { bestaetigt_am: jetzt }, { nurWenn: "bestaetigt_am" });
+    await tables._setzen(id, { gelesen_am: jetzt }, { nurWenn: "gelesen_am" });
+    if (neu.length) await spure({ aktion: "notification_bestaetigt", ref: id,
+      vorher: null, nachher: jetzt, details: { empfaenger: nsVon(who) } });
   },
-  // REFINEMENT #11 — refus : marqué erledigt (lu + accusé). Le domaine (Schicht-
-  // Ablehnung …) sera traité par les RPC/triggers serveur à la bascule complète.
-  async ablehnen(who, id) {
-    const supabase = await sb();
+  // REFINEMENT #11 — refus inline : lu + accusé, et le motif sur la ligne.
+  async ablehnen(who, id, grund) {
+    if (istHinweis(id)) return kv.ablehnen(who, id, grund);
     const jetzt = new Date().toISOString();
-    const { error } = await supabase.from("notifications")
-      .update({ bestaetigt_am: jetzt, gelesen_am: jetzt }).eq("id", id);
-    if (error) throw new Error("notifications (abgelehnt): " + error.message);
+    const neu = await tables._setzen(id, { bestaetigt_am: jetzt, abgelehnt_am: jetzt,
+      ablehnung_grund: clean(grund) || null }, { nurWenn: "bestaetigt_am" });
+    await tables._setzen(id, { gelesen_am: jetzt }, { nurWenn: "gelesen_am" });
+    if (neu.length) await spure({ aktion: "notification_abgelehnt", ref: id,
+      vorher: null, nachher: jetzt, grund: grund || null, details: { empfaenger: nsVon(who) } });
   },
-  // ------------------------------------------------------------
-  //  04.09.2026 — R6 · LE NO-OP MUET SE MET À PARLER.
-  //  (audit ENTSCHEIDUNGEN-OHNE-RUECKWEG l.301 : « ⚠ `tables.erinnern()` est
-  //  un no-op MUET : `:836 return null` — EN MODE ÉQUIPE LE CLIC NE FAIT RIEN
-  //  ET L'ÉCRAN NE LE DIT PAS » ; l.435, urgence nommée : « faire remonter le
-  //  no-op au toast ».)
-  //
-  //  La colonne `erinnerung_bis` n'existe pas côté table P2 : il n'y a rien à
-  //  construire ici, et inventer une colonne serait une migration — hors de
-  //  cette main. Ce qui se répare, c'est le MENSONGE : l'écran croyait avoir
-  //  repoussé une échéance. Le no-op rend désormais son motif, et l'écran le
-  //  dit ; le contrat de retour est le même que celui de `senden` (`{ verboten
-  //  }`), pour que l'appelant n'ait qu'une seule forme de refus à lire.
-  //  Le jour où la colonne arrive, ce `return` disparaît et rien d'autre.
-  // ------------------------------------------------------------
-  async erinnern() { return { verboten: "nichtVerfuegbar", grund: "erinnerung_bis" }; },
+  // Le rappel : la Frist repoussée et la cloche remise en non lue, sur SA
+  // ligne. Fin du no-op muet du 04.09 (R6) : la colonne `deadline` le porte.
+  async erinnern(who, id, stunden = 3) {
+    if (istHinweis(id)) return kv.erinnern(who, id, stunden);
+    const bis = new Date(Date.now() + stunden * 3600000).toISOString();
+    const vorher = await tables._lesen(id);
+    await tables._setzen(id, { deadline: bis, gelesen_am: null });
+    await spure({ aktion: "notification_erinnerung", ref: id,
+      vorher: (vorher && vorher.deadline) || null, nachher: bis,
+      details: { stunden, empfaenger: nsVon(who), titel: (vorher && vorher.titel) || null } });
+    return { ok: true, bis };
+  },
+  // Les retours de la cloche (R6/R7) : motif exigé, ancien → nouveau au Verlauf.
+  async _korrigieren(who, id, patch, { grund, aktion }) {
+    if (!id) throw new Error("Meldung fehlt");
+    if (!clean(grund)) throw new Error("Ohne Begründung ist keine Korrektur möglich");
+    const vorher = await tables._lesen(id);
+    await tables._setzen(id, patch);
+    await spure({ aktion, ref: id,
+      vorher: JSON.stringify({ g: (vorher && vorher.gelesen_am) || null, b: (vorher && vorher.bestaetigt_am) || null }),
+      nachher: JSON.stringify({ g: patch.gelesen_am === undefined ? ((vorher && vorher.gelesen_am) || null) : patch.gelesen_am,
+        b: patch.bestaetigt_am === undefined ? ((vorher && vorher.bestaetigt_am) || null) : patch.bestaetigt_am }),
+      grund: clean(grund), details: { empfaenger: nsVon(who), felder: Object.keys(patch) } });
+    return { ok: true };
+  },
+  async markUngelesen(who, id, { grund } = {}) {
+    if (istHinweis(id)) return kv.markUngelesen(who, id, { grund });
+    return tables._korrigieren(who, id, { gelesen_am: null }, { grund, aktion: "notification_ungelesen" });
+  },
+  async quittungZuruecknehmen(who, id, { grund } = {}) {
+    if (istHinweis(id)) return kv.quittungZuruecknehmen(who, id, { grund });
+    return tables._korrigieren(who, id, { bestaetigt_am: null, abgelehnt_am: null, ablehnung_grund: null },
+      { grund, aktion: "notification_quittung_zurueckgenommen" });
+  },
+  // Le lot « alles gelesen » se défait : relu au journal, comme au magasin.
+  async letzteLesemarkierungZuruecknehmen(who, { grund } = {}) {
+    if (!clean(grund)) throw new Error("Ohne Begründung ist keine Korrektur möglich");
+    const ns = nsVon(who);
+    const { verlaufListe } = await import("../../lib/verlauf.js");
+    const log = await verlaufListe("notifications");
+    const lot = log.find((e) => e && e.aktion === "notifications_alle_gelesen" && e.ref === ns);
+    if (!lot) throw new Error("Keine Lesemarkierung zum Zurücknehmen");
+    const schonZurueck = log.some((e) => e && e.aktion === "notifications_lesemarkierung_zurueckgenommen"
+      && e.ref === ns && e.details && e.details.lot === lot.ts);
+    if (schonZurueck) throw new Error("Diese Lesemarkierung wurde bereits zurückgenommen");
+    const ids = ((lot.details && lot.details.ids) || []).filter(Boolean).map(String);
+    if (!ids.length) throw new Error("Keine Lesemarkierung zum Zurücknehmen");
+    const uid = await eigeneId();
+    const supabase = await sb();
+    const { error } = await supabase.from("notifications").update({ gelesen_am: null })
+      .eq("empfaenger_id", uid).in("quelle_id", ids);
+    if (error) throw new Error("notifications (Lesestand zurück): " + error.message);
+    await spure({ aktion: "notifications_lesemarkierung_zurueckgenommen", ref: ns,
+      vorher: "0", nachher: String(ids.length), grund: clean(grund),
+      details: { anzahl: ids.length, empfaenger: ns, ids, lot: lot.ts } });
+    queryClient.invalidateQueries({ queryKey: ["notifications"] });
+    return { ok: true, anzahl: ids.length };
+  },
+  async ablehnungGrundKorrigieren(who, id, { neuerGrund, grund } = {}) {
+    if (istHinweis(id)) return kv.ablehnungGrundKorrigieren(who, id, { neuerGrund, grund });
+    if (!id) throw new Error("Meldung fehlt");
+    if (!clean(neuerGrund)) throw new Error("Der neue Grund darf nicht leer sein");
+    if (!clean(grund)) throw new Error("Ohne Begründung ist keine Korrektur möglich");
+    const alt = await tables._lesen(id);
+    if (!alt || !alt.bestaetigt_am) throw new Error("Diese Meldung wurde nicht abgelehnt");
+    await tables._setzen(id, { ablehnung_grund: clean(neuerGrund) });
+    await spure({ aktion: "notification_ablehnung_grund_korrigiert", ref: id,
+      vorher: alt.ablehnung_grund || null, nachher: clean(neuerGrund), grund: clean(grund),
+      details: { empfaenger: nsVon(who) } });
+    return { ok: true };
+  },
+  /** L'ÉMISSION : la table d'abord (une transaction pour le lot ; routage et
+   *  « réémettre à l'identique n'est pas émettre » côté serveur). La copie au
+   *  magasin suit dans la façade, pour le temps réel des autres navigateurs et
+   *  les lecteurs directs de `state:notifv2`. Un échec JETTE (doctrine B). */
+  async tabelleSenden(liste) {
+    const lot = (Array.isArray(liste) ? liste : []).filter((n) => n && n.an);
+    if (!lot.length) return { geschrieben: 0, empfaenger: 0 };
+    const supabase = await sb();
+    const { data, error } = await supabase.rpc("glocke_senden", { p_liste: lot });
+    if (error) throw new Error("glocke_senden: " + error.message);
+    return data || { geschrieben: 0, empfaenger: 0 };
+  },
+  async tabelleZurueckziehen(ids) {
+    const liste = (Array.isArray(ids) ? ids : []).filter(Boolean).map(String);
+    if (!liste.length) return 0;
+    const supabase = await sb();
+    const { data, error } = await supabase.rpc("glocke_zurueckziehen", { p_ids: liste });
+    if (error) throw new Error("glocke_zurueckziehen: " + error.message);
+    return data || 0;
+  },
   // ------------------------------------------------------------
   //  24.09.2026 (chaine push, decision de Wilfrid) — L APPAREIL PASSE PAR UNE
   //  PORTE SERVEUR, jamais par un upsert sur la table. push_subscriptions ne
@@ -1154,9 +1299,6 @@ const tables = {
     if (error) throw new Error("push_probe: " + error.message);
     return data || { ok: false, grund: "leer" };
   },
-  /** En mode tables, les notifications sont créées PAR LE SERVEUR (triggers
-   *  + benachrichtige_* dans les RPCs P2/P3) — l'émission client est un no-op. */
-  async sende() { return null; },
 };
 
 // ============================================================
@@ -1228,12 +1370,14 @@ const _notificationsRepositoryRoh = {
   //  écran en ait besoin. Elle reste entièrement testée par le banc de la
   //  ronde 6 (agenten-bau-glocke-mit-rueckweg), à travers ses deux enfants.
   //  « À brancher ou à retirer » : ici, retirer est la bonne réponse.
-  async markUngelesen(who, id, opt) { return kv.markUngelesen(who, id, opt); },
-  async quittungZuruecknehmen(who, id, opt) { return kv.quittungZuruecknehmen(who, id, opt); },
-  /** 04.09.2026 — R7. Même famille, même routage (le sidecar KV) : le retour
-   *  du lot « alles gelesen », et la correction du motif d'un refus. */
-  async letzteLesemarkierungZuruecknehmen(who, opt) { return kv.letzteLesemarkierungZuruecknehmen(who, opt); },
-  async ablehnungGrundKorrigieren(who, id, opt) { return kv.ablehnungGrundKorrigieren(who, id, opt); },
+  //  10.10.2026 · Wortlaut 532 : en mode `tables`, le statut vit sur la ligne
+  //  du destinataire ; les quatre retours y travaillent aussi (mêmes contrats).
+  async markUngelesen(who, id, opt) { return (notificationsBackend() === "tables" ? tables : kv).markUngelesen(who, id, opt); },
+  async quittungZuruecknehmen(who, id, opt) { return (notificationsBackend() === "tables" ? tables : kv).quittungZuruecknehmen(who, id, opt); },
+  /** 04.09.2026 — R7. Même famille, même routage : le retour du lot
+   *  « alles gelesen », et la correction du motif d'un refus. */
+  async letzteLesemarkierungZuruecknehmen(who, opt) { return (notificationsBackend() === "tables" ? tables : kv).letzteLesemarkierungZuruecknehmen(who, opt); },
+  async ablehnungGrundKorrigieren(who, id, opt) { return (notificationsBackend() === "tables" ? tables : kv).ablehnungGrundKorrigieren(who, id, opt); },
   // §11.1 — l'émetteur retire sa cloche quand le fait est réglé.
   // « Le retrait d'une cloche n'a pas de place à la table » — 02.09.2026,
   // agents. Le backend `tables` ne déclare AUCUN `zurueckziehen` : en mode
@@ -1243,7 +1387,19 @@ const _notificationsRepositoryRoh = {
   // que ses quatre sœurs qui travaillent sur le sidecar KV (lui reste écrit
   // même en mode tables, Doppelschreiben 24.07) : tables → kv.
   // 24.09.2026 (chaine push) : un retrait reel part aussi a la table, pour qu un telephone ne recoive pas un avis deja regle.
-  async zurueckziehen(id) { const be = notificationsBackend(); const r = await backends[be === "tables" ? "kv" : be].zurueckziehen(id); if (be !== "demo" && r && r.entfernt) pushRueckzug([id]); return r; },
+  // 10.10.2026 · Wortlaut 532 : en mode `tables`, le retrait part D'ABORD à la
+  // table (chez tous les destinataires, une transaction), puis à la copie du
+  // magasin. Le push n'a plus de miroir à retirer : la ligne retirée ne part pas.
+  async zurueckziehen(id) {
+    const be = notificationsBackend();
+    if (be === "tables") {
+      await tables.tabelleZurueckziehen([id]);
+      const r = await kv.zurueckziehen(id);
+      queryClient.invalidateQueries({ queryKey: ["notifications"] });
+      return r;
+    }
+    const r = await backends[be].zurueckziehen(id); if (be !== "demo" && r && r.entfernt) pushRueckzug([id]); return r;
+  },
   // n°266 — la SORTIE d'une sentinelle : se relire, puis retirer en lot. Comme
   // `sende`/`sendeAlle`, ces deux-là travaillent TOUJOURS sur le sidecar KV,
   // qui reste écrit même en mode tables (Doppelschreiben 24.07) : lire ailleurs
@@ -1254,7 +1410,13 @@ const _notificationsRepositoryRoh = {
   },
   async zurueckziehenAlle(ids) {
     const be = notificationsBackend();
-    const r = await backends[be === "tables" ? "kv" : be].zurueckziehenAlle(ids);
+    if (be === "tables") {
+      await tables.tabelleZurueckziehen(ids);
+      const r = await kv.zurueckziehenAlle(ids);
+      queryClient.invalidateQueries({ queryKey: ["notifications"] });
+      return r;
+    }
+    const r = await backends[be].zurueckziehenAlle(ids);
     if (r && r.entfernt) queryClient.invalidateQueries({ queryKey: ["notifications"] });
     if (be !== "demo" && r && r.entfernt) pushRueckzug(ids);
     return r;
@@ -1293,7 +1455,16 @@ const _notificationsRepositoryRoh = {
     // (service_role : routage an:→profils + remplacement par quelle_id) —
     // quel que soit le backend de LECTURE (tables.sende est un no-op voulu).
     const be = notificationsBackend();
-    const r = await backends[be === "tables" ? "kv" : be].sende(n);
+    // 10.10.2026 · Wortlaut 532 : en mode `tables`, la TABLE D'ABORD (elle fait
+    // foi, et elle pousse d'elle-même), puis la copie du magasin, pour le temps
+    // réel des autres navigateurs et les lecteurs directs de `state:notifv2`.
+    if (be === "tables") {
+      await tables.tabelleSenden([n]);
+      const r = await kv.sende(n);
+      queryClient.invalidateQueries({ queryKey: ["notifications"] });
+      return r;
+    }
+    const r = await backends[be].sende(n);
     if (be !== "demo" && dualSchreiben()) spiegleNotifTabelle(n);
     else if (be !== "demo") pushSpiegeln(r);
     queryClient.invalidateQueries({ queryKey: ["notifications"] });
@@ -1312,7 +1483,13 @@ const _notificationsRepositoryRoh = {
     if (!lot.length) return [];
     for (const n of lot) pruefeEmpfaenger(n);
     const be = notificationsBackend();
-    const r = await backends[be === "tables" ? "kv" : be].sendeAlle(lot);
+    if (be === "tables") {   // Wortlaut 532 : la table d'abord, puis la copie
+      await tables.tabelleSenden(lot);
+      const r = await kv.sendeAlle(lot);
+      queryClient.invalidateQueries({ queryKey: ["notifications"] });
+      return r;
+    }
+    const r = await backends[be].sendeAlle(lot);
     if (be !== "demo" && dualSchreiben()) for (const n of lot) spiegleNotifTabelle(n);
     else if (be !== "demo") for (const x of r || []) pushSpiegeln(x);
     queryClient.invalidateQueries({ queryKey: ["notifications"] });

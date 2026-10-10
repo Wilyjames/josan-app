@@ -56,7 +56,6 @@ const CENTER = lies("src/modules/notifications/components/NotificationCenter.jsx
 // `_notificationsRepositoryRoh` et l'export l'enveloppe (`mitWache`,
 // lib/torwache.js). Les lignes que ce banc lit n'ont pas bougé.
 const FASSADE = REPO.slice(REPO.indexOf("const _notificationsRepositoryRoh"));
-const zeile = (nom) => FASSADE.split("\n").find((l) => l.includes(nom)) || "";
 const TABLES = REPO.slice(REPO.indexOf("const tables = {"), REPO.indexOf("\n};", REPO.indexOf("const tables = {")));
 
 const WHO = { art: "dispo", drole: "verwaltung" };
@@ -69,22 +68,28 @@ beforeEach(() => {
 afterEach(() => { vi.restoreAllMocks(); });
 
 describe("R17 · KETTE — le retrait d'une cloche et le backend équipe", () => {
-  it("SAIN — le backend `tables` ne déclare bien AUCUN retrait, et ses sœurs le savent", () => {
+  // 10.10.2026 · Wortlaut 532 : la table fait foi. Le backend `tables` porte
+  // son retrait (glocke_zurueckziehen), et les sœurs écrivent la table PUIS la
+  // copie du magasin ; seule la relecture de la sentinelle reste au KV.
+  it("SAIN — le backend `tables` déclare son retrait, et ses sœurs écrivent table puis copie", () => {
     expect(TABLES, "on lit le vrai bloc du backend tables").toContain("async markAlleGelesen");
-    expect(TABLES, "aucun zurueckziehen n'y est déclaré").not.toMatch(/zurueckziehen/);
-    // Les quatre sœurs qui travaillent sur le sidecar KV routent le mode équipe.
-    for (const nom of ["meldungenVomTyp(typen)", "zurueckziehenAlle(ids)", "sende(n)", "sendeAlle(liste)"])
-      expect(FASSADE.slice(FASSADE.indexOf(nom), FASSADE.indexOf(nom) + 1200),
-        `${nom} route bien tables → kv`).toContain('be === "tables" ? "kv" : be');
+    expect(TABLES, "le retrait passe par la fonction serveur").toContain('rpc("glocke_zurueckziehen"');
+    expect(FASSADE.slice(FASSADE.indexOf("meldungenVomTyp(typen)"), FASSADE.indexOf("meldungenVomTyp(typen)") + 400))
+      .toContain('be === "tables" ? "kv" : be');
+    for (const [nom, tab, kopie] of [["zurueckziehenAlle(ids)", "tables.tabelleZurueckziehen(", "kv.zurueckziehenAlle("],
+      ["async sende(n)", "tables.tabelleSenden(", "kv.sende("], ["sendeAlle(liste)", "tables.tabelleSenden(", "kv.sendeAlle("]]) {
+      const corps = FASSADE.slice(FASSADE.indexOf(nom), FASSADE.indexOf(nom) + 1200);
+      expect(corps, `${nom} écrit la table`).toContain(tab);
+      expect(corps.indexOf(kopie), `${nom} écrit la copie APRÈS la table`).toBeGreaterThan(corps.indexOf(tab));
+    }
   });
 
-  it("DÉFAUT — la façade `zurueckziehen` n'a pas de repli KV : en mode équipe elle appelle undefined",
+  it("RÉPARÉ — la façade `zurueckziehen` n'appelle plus undefined en mode équipe : table, puis copie",
     () => {
-      const l = zeile("async zurueckziehen(id)");
-      expect(l, "la ligne de la façade a bien été retrouvée").toContain("backends[");
-      expect(l,
-        "comme ses quatre sœurs, elle doit router le mode équipe vers le sidecar KV")
-        .toContain('be === "tables" ? "kv" : be');
+      const debut = FASSADE.indexOf("async zurueckziehen(id)");
+      const corps = FASSADE.slice(debut, debut + 400);
+      expect(corps).toContain("tables.tabelleZurueckziehen([id])");
+      expect(corps.indexOf("kv.zurueckziehen(id)")).toBeGreaterThan(corps.indexOf("tables.tabelleZurueckziehen"));
     });
 });
 

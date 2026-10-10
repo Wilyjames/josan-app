@@ -47,8 +47,20 @@ Les autres onglets et appareils sont réveillés par le canal `app_state_rt`, qu
 
 Il ne retire pas le KV, ne touche pas la cloche (lot 531, puis domaine 2) ni les Stammdaten, et ne change rien à l'écran.
 
-## 4. Domaines 2 et 3, en tête de file
+## 4. Domaine 2, la cloche (10.10.2026)
 
-La cloche : la table `notifications` existe ; chaque cloche devient une ligne, le statut lu ou accusé une ligne par personne, et `state:notifv2` cesse d'être réécrit en entier à chaque émission. À reprendre avec la fenêtre du lot 531.
+Ce qui est construit (migration `20261010110000_w532_glocke_tabellen.sql`, code dans `src/modules/notifications/repository.js`) :
+
+1. Une ligne par destinataire dans `notifications`, comme avant ; trois colonnes ajoutées : `daten` (les champs propres à chaque émetteur, rendus à plat à l'écran), `abgelehnt_am` et `ablehnung_grund`.
+2. `glocke_senden(liste)` : le routage `an:` vers les comptes se fait au serveur (`glocke_empfaenger`, service_role seul), dans une transaction. Une réémission identique ne change rien ; une réémission changée remet la cloche à neuf (heure, lu, accusé, refus, push). `ma:*` reste réservé à la disposition.
+3. `glocke_zurueckziehen(ids)` : le retrait vaut chez tous les destinataires.
+4. Le statut (lu, accusé, refusé, rappel, retours avec motif) s'écrit sur la ligne de la personne, sous la garde `notification_update_schutz`, qui laisse passer les seules fonctions internes (`josan.intern`).
+5. Les cloches dérivées du Planning (`hinweis:`) ne sont pas des lignes : leur statut reste au magasin.
+6. Ordre de chaque émission et de chaque retrait : la table d'abord, puis la copie `state:notifv2`. La copie reste nécessaire tant que le canal temps réel des autres navigateurs écoute le magasin ; un canal propre à la table, s'il vient, prendra son propre nom, jamais un second `app_state_rt`.
+7. Interrupteur : `scripts/v10/balayage/glocke-lesequelle.mjs <monde> tables|kv`, même garde que celui du planning (rien sans `--anwenden`, la production vers la table seulement avec `--produktion-bestaetigt`, le retour « kv » jamais bloqué).
+
+Marches : bancs (PGlite pour le serveur, `wortlaut-532-glocke-tabellen` pour l'écran), migration au staging par Wilfrid, bascule du staging, mesure, puis production.
+
+## 5. Domaine 3, en tête de file
 
 Les Stammdaten : une fiche par ligne (`mitarbeiter` existe), les listes du catalogue en tables, `app:stammdaten` en copie pour les lecteurs restants.
