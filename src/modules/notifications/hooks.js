@@ -32,6 +32,15 @@ export function glockeNetzIntervall({ kanal = kanalZustand("app_state_rt"), vers
   return kanal && kanal.status === "SUBSCRIBED" ? false : GLOCKE_NETZ_MS;
 }
 
+/** Wortlaut 532 : le geste se voit sur SA cloche avant la relecture du
+ *  serveur. Une relecture en vol est annulée d'abord (elle rapporterait
+ *  l'état d'avant par-dessus). `nur` = l'id de la cloche, ou null pour toutes. */
+export async function glockeVorab(qc, key, patch, nur = null) {
+  await qc.cancelQueries({ queryKey: ["notifications", key] });
+  qc.setQueryData(["notifications", key], (alt) => (Array.isArray(alt)
+    ? alt.map((n) => (n && (nur === null || n.id === nur) ? { ...n, ...patch(n) } : n)) : alt));
+}
+
 /**
  * Liste de notifications du destinataire `who` ({art:'dispo'} ou
  * {art:'ma', id}) + actions. `userId` (uuid profil) branche le topic
@@ -56,6 +65,17 @@ export function useNotifications(who, { userId } = {}) {
 
   return useMemo(() => {
     const refresh = () => queryClient.invalidateQueries({ queryKey: ["notifications", key] });
+    // Wortlaut 532 : en mode table, la relecture de la liste part au serveur
+    // (3 162 avis pour l'Administrator du staging, quatre pages) ; le magasin
+    // la rendait de sa mémoire. Sans ceci, « Zur Kenntnis genommen » restait
+    // affiché le temps de la relecture et le geste paraissait sans effet. Le
+    // geste se voit tout de suite sur SA cloche ; la relecture qui suit le
+    // confirme, ou remet l'état du serveur si l'écriture a échoué.
+    const geste = async (patch, nur, tun) => {
+      await glockeVorab(queryClient, key, patch, nur);
+      try { return await tun(); } finally { refresh(); }
+    };
+    const jetzt = () => new Date().toISOString();
     return {
       list: q.data || [],
       laedt: q.isLoading,
@@ -64,11 +84,16 @@ export function useNotifications(who, { userId } = {}) {
       bereit: q.data !== undefined,
       fehler: q.error || null,
       refresh,
-      markGelesen: async (id) => { await notificationsRepository.markGelesen(who, id); refresh(); },
-      markAlleGelesen: async () => { await notificationsRepository.markAlleGelesen(who); refresh(); },
-      bestaetigen: async (id) => { await notificationsRepository.bestaetigen(who, id); refresh(); },
+      markGelesen: (id) => geste((n) => ({ gelesen_am: n.gelesen_am || jetzt() }), id,
+        () => notificationsRepository.markGelesen(who, id)),
+      markAlleGelesen: () => geste((n) => ({ gelesen_am: n.gelesen_am || jetzt() }), null,
+        () => notificationsRepository.markAlleGelesen(who)),
+      bestaetigen: (id) => geste((n) => ({ bestaetigt_am: n.bestaetigt_am || jetzt(), gelesen_am: n.gelesen_am || jetzt() }), id,
+        () => notificationsRepository.bestaetigen(who, id)),
       // REFINEMENT #11 — Handlungen inline exécutées depuis la cloche.
-      ablehnen: async (id, grund) => { await notificationsRepository.ablehnen(who, id, grund); refresh(); },
+      ablehnen: (id, grund) => geste((n) => ({ bestaetigt_am: n.bestaetigt_am || jetzt(), gelesen_am: n.gelesen_am || jetzt(),
+        abgelehnt_am: n.abgelehnt_am || jetzt(), ...(grund ? { ablehnung_grund: grund } : {}) }), id,
+        () => notificationsRepository.ablehnen(who, id, grund)),
       erinnern: async (id, stunden) => { await notificationsRepository.erinnern(who, id, stunden); refresh(); },
       // ------------------------------------------------------------
       //  04.09.2026 — R7 · LES QUATRE CHEMINS DE RETOUR DE LA CLOCHE.
