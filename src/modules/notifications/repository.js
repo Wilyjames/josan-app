@@ -1033,6 +1033,8 @@ const istHinweis = (id) => String(id || "").startsWith("hinweis:");
  *  magasin. L'id est celui de l'ÉMETTEUR (quelle_id) : c'est lui que les
  *  écrans, les retraits et les sentinelles connaissent ; les champs propres
  *  reviennent à plat depuis `daten`, et les colonnes nommées gagnent. */
+// Une page de lecture de la table : sous le plafond de PostgREST (1 000).
+const LISTE_SEITE = 1000;
 export function zeileAlsMeldung(z) {
   if (!z) return null;
   const daten = z.daten && typeof z.daten === "object" ? z.daten : {};
@@ -1066,16 +1068,28 @@ const tables = {
     // Sans compte, il n'y a pas de cloche à lire : une liste LUE et vide.
     if (!uid) return [];
     const supabase = await sb();
-    const { data, error } = await supabase.from("notifications")
-      .select("id,quelle_id,an,typ,prioritaet,titel,text,ziel,deadline,daten,created_at,gelesen_am,bestaetigt_am,abgelehnt_am,ablehnung_grund")
-      .eq("empfaenger_id", uid).is("zurueckgezogen_am", null)
-      .neq("typ", "push_probe") // la sonde d'un appareil n'est pas un avis
-      .order("created_at", { ascending: false })
-      .limit(300);
-    // 531 : une erreur JETTE. Rendue vide, elle passerait pour « rien à lire »,
-    // et la lecture suivante ferait sonner d'un coup toutes les cloches non lues.
-    if (error) throw new Error("notifications: " + error.message);
-    const eigene = (data || []).map(zeileAlsMeldung).filter((n) => wirdGeliefert(n, who));
+    // TOUT ce qui est ouvert, par pages : le magasin rendait toute la liste, et
+    // le staging repris porte 3 162 avis ouverts pour l'Administrator. Une
+    // borne fixe (300 le premier jour) cachait les plus anciens, non lus et
+    // échéances compris, sans le dire. Une page d'erreur arrête tout et JETTE.
+    const zeilen = [];
+    // On avance de ce qui est revenu et on s'arrête sur une page VIDE : un
+    // plafond serveur plus bas que la page ne tronque pas la liste en silence.
+    for (let von = 0; ;) {
+      const { data, error } = await supabase.from("notifications")
+        .select("id,quelle_id,an,typ,prioritaet,titel,text,ziel,deadline,daten,created_at,gelesen_am,bestaetigt_am,abgelehnt_am,ablehnung_grund")
+        .eq("empfaenger_id", uid).is("zurueckgezogen_am", null)
+        .neq("typ", "push_probe") // la sonde d'un appareil n'est pas un avis
+        .order("created_at", { ascending: false }).order("id", { ascending: true })
+        .range(von, von + LISTE_SEITE - 1);
+      // 531 : une erreur JETTE. Rendue vide, elle passerait pour « rien à lire »,
+      // et la lecture suivante ferait sonner d'un coup toutes les cloches non lues.
+      if (error) throw new Error("notifications: " + error.message);
+      if (!data || !data.length) break;
+      zeilen.push(...data);
+      von += data.length;
+    }
+    const eigene = zeilen.map(zeileAlsMeldung).filter((n) => wirdGeliefert(n, who));
     if (!who || who.art !== "dispo") return eigene;
     // Les cloches dérivées du Planning : même règle que le magasin (kv.list).
     if (!(DISPO_ALLOW[who.drole || "master"] || []).includes("plan")) return eigene;

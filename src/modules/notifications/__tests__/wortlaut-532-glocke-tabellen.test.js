@@ -23,8 +23,10 @@ function anfrage(tabelle) {
       if (p === "then") {
         faux.aufrufe.push({ art: "from", ...kette });
         const istUpdate = kette.schritte.some((s) => s[0] === "update");
+        const bereich = kette.schritte.find((s) => s[0] === "range");
+        const gelesen = bereich ? faux.tabelle.slice(bereich[1], bereich[2] + 1) : faux.tabelle;
         const r = faux.fehler ? { data: null, error: { message: faux.fehler } }
-          : { data: istUpdate ? (faux.updateLeer ? [] : faux.tabelle).map((z) => ({ quelle_id: z.quelle_id })) : faux.tabelle, error: null };
+          : { data: istUpdate ? (faux.updateLeer ? [] : faux.tabelle).map((z) => ({ quelle_id: z.quelle_id })) : gelesen, error: null };
         return (ok) => Promise.resolve(r).then(ok);
       }
       return (...args) => { kette.schritte.push([p, ...args]); return b; };
@@ -73,6 +75,14 @@ describe("532 domaine 2 · la cloche lue dans la table", () => {
     const l = await notificationsRepository.list(WHO);
     expect(l.map((n) => n.id)).toContain("dokument-zurueck-d1-lnb");
     expect(l.map((n) => n.id), "dispo:einsatzleiter n'est pas pour le profil lnb").not.toContain("x-el");
+  });
+
+  it("toute la liste, par pages : 2 500 avis ouverts reviennent tous (pas de borne qui cache les anciens)", async () => {
+    faux.tabelle = Array.from({ length: 2500 }, (_, i) => ({ ...ZEILE, id: "r" + i, quelle_id: "q" + i }));
+    const l = await notificationsRepository.list({ art: "dispo", drole: "lnb" });
+    expect(l.filter((n) => n.id.startsWith("q")).length).toBe(2500);
+    const seiten = faux.aufrufe.filter((x) => x.art === "from" && x.schritte.some((s) => s[0] === "range"));
+    expect(seiten.length, "trois pages pleines puis une vide").toBe(4);
   });
 
   it("une erreur de lecture JETTE (531 : jamais une liste vide qui ferait sonner tout d'un coup)", async () => {
