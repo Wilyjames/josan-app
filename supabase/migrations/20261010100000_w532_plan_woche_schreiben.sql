@@ -78,11 +78,13 @@ comment on column public.schichten.roh is
 create or replace function public.plan_kasten_hash(p_kasten jsonb)
 returns text
 language sql immutable
+set search_path = public, pg_temp
 as $$ select md5(coalesce(p_kasten, 'null'::jsonb)::text) $$;
 
 create or replace function public.plan_struktur_hash(p_woche jsonb)
 returns text
 language sql immutable
+set search_path = public, pg_temp
 as $$
   select md5(jsonb_build_object(
     'n',  jsonb_array_length(public.als_array(p_woche -> 'blocks')),
@@ -473,6 +475,10 @@ end $$;
 -- ---------------------------------------------------------------------------
 revoke execute on function public.plan_woche_schreiben(text, jsonb, jsonb) from public, anon;
 revoke execute on function public.plan_woche_lesen(text) from public, anon;
+-- Les deux empreintes : calculs purs, sans table, mais pas pour PUBLIC non
+-- plus (règle de la maison : search_path fixé, aucun droit venu de PUBLIC).
+revoke execute on function public.plan_kasten_hash(jsonb) from public, anon;
+revoke execute on function public.plan_struktur_hash(jsonb) from public, anon;
 grant execute on function public.plan_woche_schreiben(text, jsonb, jsonb) to authenticated, service_role;
 grant execute on function public.plan_woche_lesen(text) to authenticated, service_role;
 grant execute on function public.plan_kasten_hash(jsonb) to authenticated, service_role;
