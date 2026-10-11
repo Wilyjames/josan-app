@@ -342,6 +342,34 @@
    "text": "Geschäftsführung ouvre l'écran « Rentabilität je Baustelle » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-07|k10-statistiker-dokumentation#deckung",
+   "tag": "2026-12-07",
+   "uhr": "2026-12-07T14:18",
+   "akteur": {
+    "profil": "statistiker",
+    "konto": "p-rolle-statistiker"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#statistiker/menue/dokumentation",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "statistiker",
+     "schirm": "dokumentation",
+     "anker": "dokumentation"
+    }
+   ],
+   "deckt": [
+    "ansicht:dokumentation"
+   ],
+   "kontrollen": [],
+   "text": "Statistiker ouvre l'écran « Dokumentation » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
    "id": "2026-12-07|k10-einsatzleiter-fzprotokoll#deckung",
    "tag": "2026-12-07",
    "uhr": "2026-12-07T14:54",

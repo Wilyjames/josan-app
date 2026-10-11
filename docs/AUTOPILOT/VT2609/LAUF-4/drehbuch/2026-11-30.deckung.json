@@ -255,6 +255,34 @@
    "text": "Geschäftsführung ouvre l'écran « Entscheidungen » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-11-30|k10-statistiker-bilanz#deckung",
+   "tag": "2026-11-30",
+   "uhr": "2026-11-30T13:36",
+   "akteur": {
+    "profil": "statistiker",
+    "konto": "p-rolle-statistiker"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#statistiker/menue/bilanz",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "statistiker",
+     "schirm": "bilanz",
+     "anker": "bilanz"
+    }
+   ],
+   "deckt": [
+    "ansicht:bilanz"
+   ],
+   "kontrollen": [],
+   "text": "Statistiker ouvre l'écran « Wochenbilanz » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
    "id": "2026-11-30|k10-einsatzleiter-msgs#deckung",
    "tag": "2026-11-30",
    "uhr": "2026-11-30T14:12",

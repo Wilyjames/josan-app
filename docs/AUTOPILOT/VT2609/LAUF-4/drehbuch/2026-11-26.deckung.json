@@ -286,6 +286,34 @@
    "text": "Administrator ouvre l'écran « Dokumentation » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-11-26|k10-statistiker-rentab#deckung",
+   "tag": "2026-11-26",
+   "uhr": "2026-11-26T13:12",
+   "akteur": {
+    "profil": "statistiker",
+    "konto": "p-rolle-statistiker"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#statistiker/menue/rentab",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "statistiker",
+     "schirm": "rentab",
+     "anker": "rentab"
+    }
+   ],
+   "deckt": [
+    "ansicht:rentab"
+   ],
+   "kontrollen": [],
+   "text": "Statistiker ouvre l'écran « Rentabilität je Baustelle » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
    "id": "2026-11-26|k10-einsatzleiter-matverfolgung#deckung",
    "tag": "2026-11-26",
    "uhr": "2026-11-26T13:48",

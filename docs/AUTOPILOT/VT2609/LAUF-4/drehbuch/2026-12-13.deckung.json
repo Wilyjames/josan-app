@@ -261,6 +261,34 @@
    "text": "Administrator ouvre l'écran « Lohn-Monat » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-13|k10-statistiker-lage#deckung",
+   "tag": "2026-12-13",
+   "uhr": "2026-12-13T12:48",
+   "akteur": {
+    "profil": "statistiker",
+    "konto": "p-rolle-statistiker"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#statistiker/menue/lage",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "statistiker",
+     "schirm": "lage",
+     "anker": "lage"
+    }
+   ],
+   "deckt": [
+    "ansicht:lage"
+   ],
+   "kontrollen": [],
+   "text": "Statistiker ouvre l'écran « Lage » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
    "id": "2026-12-13|k10-einsatzleiter-quartal#deckung",
    "tag": "2026-12-13",
    "uhr": "2026-12-13T13:24",

@@ -376,6 +376,34 @@
    "text": "Geschäftsführung ouvre l'écran « Kostenmodell » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-09|k10-statistiker-showroom#deckung",
+   "tag": "2026-12-09",
+   "uhr": "2026-12-09T14:30",
+   "akteur": {
+    "profil": "statistiker",
+    "konto": "p-rolle-statistiker"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#statistiker/menue/showroom",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "statistiker",
+     "schirm": "showroom",
+     "anker": "showroom"
+    }
+   ],
+   "deckt": [
+    "ansicht:showroom"
+   ],
+   "kontrollen": [],
+   "text": "Statistiker ouvre l'écran « Showroom » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
    "id": "2026-12-09|k10-einsatzleiter-fzfuehrerschein#deckung",
    "tag": "2026-12-09",
    "uhr": "2026-12-09T15:06",

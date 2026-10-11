@@ -286,6 +286,34 @@
    "text": "Administrator ouvre l'écran « Mein Konto » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-11-27|k10-statistiker-defizit#deckung",
+   "tag": "2026-11-27",
+   "uhr": "2026-11-27T13:18",
+   "akteur": {
+    "profil": "statistiker",
+    "konto": "p-rolle-statistiker"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#statistiker/menue/defizit",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "statistiker",
+     "schirm": "defizit",
+     "anker": "defizit"
+    }
+   ],
+   "deckt": [
+    "ansicht:defizit"
+   ],
+   "kontrollen": [],
+   "text": "Statistiker ouvre l'écran « Wirtschaft » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
    "id": "2026-11-27|k10-einsatzleiter-notation#deckung",
    "tag": "2026-11-27",
    "uhr": "2026-11-27T13:54",
