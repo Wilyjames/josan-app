@@ -144,6 +144,38 @@
    "text": "Unterkunft ouvre l'écran « Lage » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-11-30|k10-projektmanager-refus-erfahrung#deckung",
+   "tag": "2026-11-30",
+   "uhr": "2026-11-30T09:24",
+   "akteur": {
+    "profil": "projektmanager",
+    "konto": "p-rolle-projektmanager"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#projektmanager/tore/zu/erfahrung",
+   "tor": "lehrenRepository.lehreSchliessen",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Projektmanager“ darf im Bereich „Erfahrungsgedächtnis (Lehren)“ nicht schreiben"
+   },
+   "lesen": [
+    {
+     "profil": "projektmanager",
+     "schirm": "lage",
+     "anker": "lage"
+    }
+   ],
+   "deckt": [
+    "ansicht:lage",
+    "tor:lehrenRepository.lehreSchliessen"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Projektmanager essaie lehrenRepository.lehreSchliessen (domaine erfahrung) depuis « lage » : refusé."
+  },
+  {
    "id": "2026-11-30|k10-teamleiter-cockpit#deckung",
    "tag": "2026-11-30",
    "uhr": "2026-11-30T10:00",

@@ -144,6 +144,38 @@
    "text": "Verwaltung ouvre l'écran « Abweichungen & Maßnahmen » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-11-27|k10-projektmanager-refus-lohn-abzuege#deckung",
+   "tag": "2026-11-27",
+   "uhr": "2026-11-27T09:06",
+   "akteur": {
+    "profil": "projektmanager",
+    "konto": "p-rolle-projektmanager"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#projektmanager/tore/zu/lohn_abzuege",
+   "tor": "kraftstoffRepository.lohnabzugAblehnen",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Projektmanager“ darf im Bereich „Lohnabzüge“ nicht schreiben"
+   },
+   "lesen": [
+    {
+     "profil": "projektmanager",
+     "schirm": "lage",
+     "anker": "lage"
+    }
+   ],
+   "deckt": [
+    "ansicht:lage",
+    "tor:kraftstoffRepository.lohnabzugAblehnen"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Projektmanager essaie kraftstoffRepository.lohnabzugAblehnen (domaine lohn_abzuege) depuis « lage » : refusé."
+  },
+  {
    "id": "2026-11-27|k10-mitarbeiter-tache-mitarbeiter-tag-material-nicht-erhalten#deckung",
    "tag": "2026-11-27",
    "uhr": "2026-11-27T09:24",
@@ -402,6 +434,38 @@
    ],
    "kontrollen": [],
    "text": "Fahrgemeinschaft ouvre l'écran « Monat & Statistik » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-11-27|k10-projektmanager-refus-abwesenheit#deckung",
+   "tag": "2026-11-27",
+   "uhr": "2026-11-27T11:12",
+   "akteur": {
+    "profil": "projektmanager",
+    "konto": "p-rolle-projektmanager"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#projektmanager/tore/zu/abwesenheit",
+   "tor": "verwaltungRepository.einsatzFreigabeAnfordern",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Projektmanager“ darf im Bereich „Abwesenheiten“ nicht schreiben"
+   },
+   "lesen": [
+    {
+     "profil": "projektmanager",
+     "schirm": "lage",
+     "anker": "lage"
+    }
+   ],
+   "deckt": [
+    "ansicht:lage",
+    "tor:verwaltungRepository.einsatzFreigabeAnfordern"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Projektmanager essaie verwaltungRepository.einsatzFreigabeAnfordern (domaine abwesenheit) depuis « lage » : refusé."
   },
   {
    "id": "2026-11-27|k10-lohn-refus-unbest-rueckrepository-erfassen#deckung",

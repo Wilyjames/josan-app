@@ -204,6 +204,38 @@
    "text": "Unterkunft ouvre l'écran « Josan-Assistent » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-01|k10-projektmanager-refus-nichtkonformitaet#deckung",
+   "tag": "2026-12-01",
+   "uhr": "2026-12-01T09:30",
+   "akteur": {
+    "profil": "projektmanager",
+    "konto": "p-rolle-projektmanager"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#projektmanager/tore/zu/nichtkonformitaet",
+   "tor": "nichtkonformitaetenRepository.bewerten",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Projektmanager“ darf im Bereich „Nichtkonformitäten bewerten & Maßnahmen (QM-Register)“ nicht schreiben"
+   },
+   "lesen": [
+    {
+     "profil": "projektmanager",
+     "schirm": "abweichungen",
+     "anker": "abweichungen"
+    }
+   ],
+   "deckt": [
+    "ansicht:abweichungen",
+    "tor:nichtkonformitaetenRepository.bewerten"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Projektmanager essaie nichtkonformitaetenRepository.bewerten (domaine nichtkonformitaet) depuis « abweichungen » : refusé."
+  },
+  {
    "id": "2026-12-01|k10-teamleiter-monat#deckung",
    "tag": "2026-12-01",
    "uhr": "2026-12-01T10:06",

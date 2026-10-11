@@ -56,6 +56,38 @@
    "text": "Verwaltung ouvre l'écran « Unterkunft » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-10|k10-projektmanager-refus-dateien#deckung",
+   "tag": "2026-12-10",
+   "uhr": "2026-12-10T08:18",
+   "akteur": {
+    "profil": "projektmanager",
+    "konto": "p-rolle-projektmanager"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#projektmanager/tore/zu/dateien",
+   "tor": "dateienRepository.baustelleArchivieren",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Projektmanager“ darf im Bereich „Dateien & Postfach“ nicht schreiben (porte dateienRepository.baustelleArchivieren, darfDateien)"
+   },
+   "lesen": [
+    {
+     "profil": "projektmanager",
+     "schirm": "dokumentation",
+     "anker": "dokumentation"
+    }
+   ],
+   "deckt": [
+    "ansicht:dokumentation",
+    "tor:dateienRepository.baustelleArchivieren"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Projektmanager essaie dateienRepository.baustelleArchivieren (domaine dateien) depuis « dokumentation » : refusé."
+  },
+  {
    "id": "2026-12-10|k10-kraftstoff-tache-kraftstoff-tag-beleg-chat#deckung",
    "tag": "2026-12-10",
    "uhr": "2026-12-10T08:36",
@@ -314,6 +346,38 @@
    ],
    "kontrollen": [],
    "text": "Unterkunft ouvre l'écran « Meine Aufgaben » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-12-10|k10-projektmanager-refus-notation#deckung",
+   "tag": "2026-12-10",
+   "uhr": "2026-12-10T10:24",
+   "akteur": {
+    "profil": "projektmanager",
+    "konto": "p-rolle-projektmanager"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#projektmanager/tore/zu/notation",
+   "tor": "notationRepository.bewertungHinzufuegen",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Projektmanager“ darf im Bereich „Bewertungen & Schuldfrage“ nicht schreiben"
+   },
+   "lesen": [
+    {
+     "profil": "projektmanager",
+     "schirm": "lage",
+     "anker": "lage"
+    }
+   ],
+   "deckt": [
+    "ansicht:lage",
+    "tor:notationRepository.bewertungHinzufuegen"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Projektmanager essaie notationRepository.bewertungHinzufuegen (domaine notation) depuis « lage » : refusé."
   },
   {
    "id": "2026-12-10|k10-teamleiter-material#deckung",

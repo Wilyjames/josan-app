@@ -56,6 +56,38 @@
    "text": "Verwaltung ouvre l'écran « Kfz-Kosten » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-12|k10-projektmanager-refus-durchfuehrung#deckung",
+   "tag": "2026-12-12",
+   "uhr": "2026-12-12T08:30",
+   "akteur": {
+    "profil": "projektmanager",
+    "konto": "p-rolle-projektmanager"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#projektmanager/tore/zu/durchfuehrung",
+   "tor": "durchfuehrungRepository.alleDurchgefuehrt",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Projektmanager“ darf im Bereich „Durchführung“ nicht schreiben"
+   },
+   "lesen": [
+    {
+     "profil": "projektmanager",
+     "schirm": "plan",
+     "anker": "plan"
+    }
+   ],
+   "deckt": [
+    "ansicht:plan",
+    "tor:durchfuehrungRepository.alleDurchgefuehrt"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Projektmanager essaie durchfuehrungRepository.alleDurchgefuehrt (domaine durchfuehrung) depuis « plan » : refusé."
+  },
+  {
    "id": "2026-12-12|k10-kraftstoff-tache-kraftstoff-monat-abschluss-vorbereiten#deckung",
    "tag": "2026-12-12",
    "uhr": "2026-12-12T08:48",
@@ -314,6 +346,38 @@
    ],
    "kontrollen": [],
    "text": "Unterkunft ouvre l'écran « Abweichungen & Maßnahmen » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-12-12|k10-projektmanager-refus-kosten#deckung",
+   "tag": "2026-12-12",
+   "uhr": "2026-12-12T10:36",
+   "akteur": {
+    "profil": "projektmanager",
+    "konto": "p-rolle-projektmanager"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#projektmanager/tore/zu/kosten",
+   "tor": "befundRepository.aufgabeTrennen",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Projektmanager“ darf im Bereich „Kosten-Zuordnung“ nicht schreiben"
+   },
+   "lesen": [
+    {
+     "profil": "projektmanager",
+     "schirm": "lage",
+     "anker": "lage"
+    }
+   ],
+   "deckt": [
+    "ansicht:lage",
+    "tor:befundRepository.aufgabeTrennen"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Projektmanager essaie befundRepository.aufgabeTrennen (domaine kosten) depuis « lage » : refusé."
   },
   {
    "id": "2026-12-12|k10-teamleiter-ln#deckung",

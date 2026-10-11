@@ -204,6 +204,38 @@
    "text": "Unterkunft ouvre l'écran « Monat & Statistik » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-02|k10-projektmanager-refus-nichtkonformitaet-abschluss#deckung",
+   "tag": "2026-12-02",
+   "uhr": "2026-12-02T09:36",
+   "akteur": {
+    "profil": "projektmanager",
+    "konto": "p-rolle-projektmanager"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#projektmanager/tore/zu/nichtkonformitaet_abschluss",
+   "tor": "nichtkonformitaetenRepository.schliessen",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Projektmanager“ darf im Bereich „Nichtkonformität abschließen“ nicht schreiben"
+   },
+   "lesen": [
+    {
+     "profil": "projektmanager",
+     "schirm": "abweichungen",
+     "anker": "abweichungen"
+    }
+   ],
+   "deckt": [
+    "ansicht:abweichungen",
+    "tor:nichtkonformitaetenRepository.schliessen"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Projektmanager essaie nichtkonformitaetenRepository.schliessen (domaine nichtkonformitaet_abschluss) depuis « abweichungen » : refusé."
+  },
+  {
    "id": "2026-12-02|k10-teamleiter-finanzen#deckung",
    "tag": "2026-12-02",
    "uhr": "2026-12-02T10:12",

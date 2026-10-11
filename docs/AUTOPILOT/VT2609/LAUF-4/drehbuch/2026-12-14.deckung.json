@@ -84,6 +84,38 @@
    "text": "Verwaltung ouvre l'écran « Urlaub » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-14|k10-projektmanager-refus-fuhrpark#deckung",
+   "tag": "2026-12-14",
+   "uhr": "2026-12-14T08:42",
+   "akteur": {
+    "profil": "projektmanager",
+    "konto": "p-rolle-projektmanager"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#projektmanager/tore/zu/fuhrpark",
+   "tor": "fuhrparkRepository.einstellungenSpeichern",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Projektmanager“ darf im Bereich „Fuhrpark“ nicht schreiben"
+   },
+   "lesen": [
+    {
+     "profil": "projektmanager",
+     "schirm": "lage",
+     "anker": "lage"
+    }
+   ],
+   "deckt": [
+    "ansicht:lage",
+    "tor:fuhrparkRepository.einstellungenSpeichern"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Projektmanager essaie fuhrparkRepository.einstellungenSpeichern (domaine fuhrpark) depuis « lage » : refusé."
+  },
+  {
    "id": "2026-12-14|k10-kraftstoff-tache-kraftstoff-tag-tagesbericht#deckung",
    "tag": "2026-12-14",
    "uhr": "2026-12-14T09:00",
@@ -342,6 +374,38 @@
    ],
    "kontrollen": [],
    "text": "Unterkunft ouvre l'écran « Mein Konto » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-12-14|k10-projektmanager-refus-entscheidung#deckung",
+   "tag": "2026-12-14",
+   "uhr": "2026-12-14T10:48",
+   "akteur": {
+    "profil": "projektmanager",
+    "konto": "p-rolle-projektmanager"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#projektmanager/tore/zu/entscheidung",
+   "tor": "entscheidungRepository.statusSetzen",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Projektmanager“ darf im Bereich „Entscheidungen umsetzen“ nicht schreiben"
+   },
+   "lesen": [
+    {
+     "profil": "projektmanager",
+     "schirm": "lage",
+     "anker": "lage"
+    }
+   ],
+   "deckt": [
+    "ansicht:lage",
+    "tor:entscheidungRepository.statusSetzen"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Projektmanager essaie entscheidungRepository.statusSetzen (domaine entscheidung) depuis « lage » : refusé."
   },
   {
    "id": "2026-12-14|k10-lohn-refus-assistent-planungrepository-writeweek#deckung",

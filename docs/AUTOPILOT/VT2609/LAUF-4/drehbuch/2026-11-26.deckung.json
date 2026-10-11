@@ -144,6 +144,38 @@
    "text": "Verwaltung ouvre l'écran « Stammdaten » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-11-26|k10-projektmanager-refus-kraftstoff#deckung",
+   "tag": "2026-11-26",
+   "uhr": "2026-11-26T09:00",
+   "akteur": {
+    "profil": "projektmanager",
+    "konto": "p-rolle-projektmanager"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#projektmanager/tore/zu/kraftstoff",
+   "tor": "kraftstoffRepository.ablehnen",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Projektmanager“ darf im Bereich „Kraftstoff“ nicht schreiben"
+   },
+   "lesen": [
+    {
+     "profil": "projektmanager",
+     "schirm": "lage",
+     "anker": "lage"
+    }
+   ],
+   "deckt": [
+    "ansicht:lage",
+    "tor:kraftstoffRepository.ablehnen"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Projektmanager essaie kraftstoffRepository.ablehnen (domaine kraftstoff) depuis « lage » : refusé."
+  },
+  {
    "id": "2026-11-26|k10-kraftstoff-tache-kraftstoff-monat-abweichung-melden#deckung",
    "tag": "2026-11-26",
    "uhr": "2026-11-26T09:18",
@@ -402,6 +434,38 @@
    ],
    "kontrollen": [],
    "text": "Fahrgemeinschaft ouvre l'écran « Josan-Assistent » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-11-26|k10-projektmanager-refus-verwaltung#deckung",
+   "tag": "2026-11-26",
+   "uhr": "2026-11-26T11:06",
+   "akteur": {
+    "profil": "projektmanager",
+    "konto": "p-rolle-projektmanager"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#projektmanager/tore/zu/verwaltung",
+   "tor": "funktionenRepository.funktionenBestaetigen",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Projektmanager“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben"
+   },
+   "lesen": [
+    {
+     "profil": "projektmanager",
+     "schirm": "lage",
+     "anker": "lage"
+    }
+   ],
+   "deckt": [
+    "ansicht:lage",
+    "tor:funktionenRepository.funktionenBestaetigen"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Projektmanager essaie funktionenRepository.funktionenBestaetigen (domaine verwaltung) depuis « lage » : refusé."
   },
   {
    "id": "2026-11-26|k10-lohn-refus-quartal-planungrepository-writeindex#deckung",

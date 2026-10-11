@@ -84,6 +84,38 @@
    "text": "Verwaltung ouvre l'écran « Schulungen » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-13|k10-projektmanager-refus-fahrgemeinschaft#deckung",
+   "tag": "2026-12-13",
+   "uhr": "2026-12-13T08:36",
+   "akteur": {
+    "profil": "projektmanager",
+    "konto": "p-rolle-projektmanager"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#projektmanager/tore/zu/fahrgemeinschaft",
+   "tor": "fahrgemeinschaftenRepository.ablehnen",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Projektmanager“ darf im Bereich „Fahrgemeinschaften“ nicht schreiben"
+   },
+   "lesen": [
+    {
+     "profil": "projektmanager",
+     "schirm": "lage",
+     "anker": "lage"
+    }
+   ],
+   "deckt": [
+    "ansicht:lage",
+    "tor:fahrgemeinschaftenRepository.ablehnen"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Projektmanager essaie fahrgemeinschaftenRepository.ablehnen (domaine fahrgemeinschaft) depuis « lage » : refusé."
+  },
+  {
    "id": "2026-12-13|k10-kraftstoff-tache-kraftstoff-tag-meine-aufgaben#deckung",
    "tag": "2026-12-13",
    "uhr": "2026-12-13T08:54",
@@ -342,6 +374,38 @@
    ],
    "kontrollen": [],
    "text": "Unterkunft ouvre l'écran « Dokumentation » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-12-13|k10-projektmanager-refus-entscheidung-vorschlag#deckung",
+   "tag": "2026-12-13",
+   "uhr": "2026-12-13T10:42",
+   "akteur": {
+    "profil": "projektmanager",
+    "konto": "p-rolle-projektmanager"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#projektmanager/tore/zu/entscheidung_vorschlag",
+   "tor": "entscheidungRepository.korrigieren",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Projektmanager“ darf im Bereich „Entscheidungen vorschlagen & berichtigen“ nicht schreiben"
+   },
+   "lesen": [
+    {
+     "profil": "projektmanager",
+     "schirm": "lage",
+     "anker": "lage"
+    }
+   ],
+   "deckt": [
+    "ansicht:lage",
+    "tor:entscheidungRepository.korrigieren"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Projektmanager essaie entscheidungRepository.korrigieren (domaine entscheidung_vorschlag) depuis « lage » : refusé."
   },
   {
    "id": "2026-12-13|k10-teamleiter-notation#deckung",
