@@ -59,6 +59,34 @@
    "text": "Administrator ouvre l'écran « Baustellen-Postfach » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-05|k10-teamleiter-quartal#deckung",
+   "tag": "2026-12-05",
+   "uhr": "2026-12-05T10:30",
+   "akteur": {
+    "profil": "teamleiter",
+    "konto": "p-rolle-teamleiter"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#teamleiter/menue/quartal",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "teamleiter",
+     "schirm": "quartal",
+     "anker": "quartal"
+    }
+   ],
+   "deckt": [
+    "ansicht:quartal"
+   ],
+   "kontrollen": [],
+   "text": "Teamleiter ouvre l'écran « Wochen-Übersicht » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
    "id": "2026-12-05|k10-master-fzfahrten#deckung",
    "tag": "2026-12-05",
    "uhr": "2026-12-05T11:06",
@@ -85,6 +113,34 @@
    ],
    "kontrollen": [],
    "text": "Administrator ouvre l'écran « Fahrten je Fahrzeug » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-12-05|k10-teamleiter-verlauf#deckung",
+   "tag": "2026-12-05",
+   "uhr": "2026-12-05T12:36",
+   "akteur": {
+    "profil": "teamleiter",
+    "konto": "p-rolle-teamleiter"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#teamleiter/menue/verlauf",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "teamleiter",
+     "schirm": "verlauf",
+     "anker": "verlauf"
+    }
+   ],
+   "deckt": [
+    "ansicht:verlauf"
+   ],
+   "kontrollen": [],
+   "text": "Teamleiter ouvre l'écran « Verlauf (wer hat was getan) » et en consulte le contenu (relevé K10, économie)."
   },
   {
    "id": "2026-12-05|k10-gf-monat#deckung",

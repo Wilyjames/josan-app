@@ -59,6 +59,34 @@
    "text": "Administrator ouvre l'écran « WhatsApp » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-10|k10-teamleiter-material#deckung",
+   "tag": "2026-12-10",
+   "uhr": "2026-12-10T11:00",
+   "akteur": {
+    "profil": "teamleiter",
+    "konto": "p-rolle-teamleiter"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#teamleiter/menue/material",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "teamleiter",
+     "schirm": "material",
+     "anker": "material"
+    }
+   ],
+   "deckt": [
+    "ansicht:material"
+   ],
+   "kontrollen": [],
+   "text": "Teamleiter ouvre l'écran « Material » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
    "id": "2026-12-10|k10-master-urlaubverw#deckung",
    "tag": "2026-12-10",
    "uhr": "2026-12-10T11:36",

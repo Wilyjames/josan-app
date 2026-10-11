@@ -59,6 +59,34 @@
    "text": "Administrator ouvre l'écran « Notation & Stellungnahme » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-09|k10-teamleiter-fuel#deckung",
+   "tag": "2026-12-09",
+   "uhr": "2026-12-09T10:54",
+   "akteur": {
+    "profil": "teamleiter",
+    "konto": "p-rolle-teamleiter"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#teamleiter/menue/fuel",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "teamleiter",
+     "schirm": "fuel",
+     "anker": "fuel"
+    }
+   ],
+   "deckt": [
+    "ansicht:fuel"
+   ],
+   "kontrollen": [],
+   "text": "Teamleiter ouvre l'écran « Kraftstoff » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
    "id": "2026-12-09|k10-master-schulungen#deckung",
    "tag": "2026-12-09",
    "uhr": "2026-12-09T11:30",

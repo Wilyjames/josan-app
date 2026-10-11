@@ -59,6 +59,34 @@
    "text": "Administrator ouvre l'écran « Cockpit » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-01|k10-teamleiter-monat#deckung",
+   "tag": "2026-12-01",
+   "uhr": "2026-12-01T10:06",
+   "akteur": {
+    "profil": "teamleiter",
+    "konto": "p-rolle-teamleiter"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#teamleiter/menue/monat",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "teamleiter",
+     "schirm": "monat",
+     "anker": "monat"
+    }
+   ],
+   "deckt": [
+    "ansicht:monat"
+   ],
+   "kontrollen": [],
+   "text": "Teamleiter ouvre l'écran « Monat & Statistik » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
    "id": "2026-12-01|k10-master-fzfuehrerschein#deckung",
    "tag": "2026-12-01",
    "uhr": "2026-12-01T10:42",
@@ -85,6 +113,34 @@
    ],
    "kontrollen": [],
    "text": "Administrator ouvre l'écran « Führerscheine » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-12-01|k10-teamleiter-stamm#deckung",
+   "tag": "2026-12-01",
+   "uhr": "2026-12-01T12:12",
+   "akteur": {
+    "profil": "teamleiter",
+    "konto": "p-rolle-teamleiter"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#teamleiter/menue/stamm",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "teamleiter",
+     "schirm": "stamm",
+     "anker": "stamm"
+    }
+   ],
+   "deckt": [
+    "ansicht:stamm"
+   ],
+   "kontrollen": [],
+   "text": "Teamleiter ouvre l'écran « Stammdaten » et en consulte le contenu (relevé K10, économie)."
   },
   {
    "id": "2026-12-01|k10-gf-berichte#deckung",

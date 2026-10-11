@@ -31,6 +31,34 @@
    "text": "Administrator ouvre l'écran « Koordination » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-11-28|k10-teamleiter-ziele#deckung",
+   "tag": "2026-11-28",
+   "uhr": "2026-11-28T09:48",
+   "akteur": {
+    "profil": "teamleiter",
+    "konto": "p-rolle-teamleiter"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#teamleiter/menue/ziele",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "teamleiter",
+     "schirm": "ziele",
+     "anker": "ziele"
+    }
+   ],
+   "deckt": [
+    "ansicht:ziele"
+   ],
+   "kontrollen": [],
+   "text": "Teamleiter ouvre l'écran « Ziele » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
    "id": "2026-11-28|k10-master-fzzuord#deckung",
    "tag": "2026-11-28",
    "uhr": "2026-11-28T10:24",
@@ -57,6 +85,34 @@
    ],
    "kontrollen": [],
    "text": "Administrator ouvre l'écran « Auto ↔ Mitarbeiter » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-11-28|k10-teamleiter-abwesenheiten#deckung",
+   "tag": "2026-11-28",
+   "uhr": "2026-11-28T11:54",
+   "akteur": {
+    "profil": "teamleiter",
+    "konto": "p-rolle-teamleiter"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#teamleiter/menue/abwesenheiten",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "teamleiter",
+     "schirm": "abwesenheiten",
+     "anker": "abwesenheiten"
+    }
+   ],
+   "deckt": [
+    "ansicht:abwesenheiten"
+   ],
+   "kontrollen": [],
+   "text": "Teamleiter ouvre l'écran « Abwesenheiten » et en consulte le contenu (relevé K10, économie)."
   },
   {
    "id": "2026-11-28|k10-gf-lage#deckung",

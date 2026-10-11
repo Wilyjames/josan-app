@@ -59,6 +59,34 @@
    "text": "Administrator ouvre l'écran « Mitteilungen » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-12|k10-teamleiter-ln#deckung",
+   "tag": "2026-12-12",
+   "uhr": "2026-12-12T11:12",
+   "akteur": {
+    "profil": "teamleiter",
+    "konto": "p-rolle-teamleiter"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#teamleiter/menue/ln",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "teamleiter",
+     "schirm": "ln",
+     "anker": "ln"
+    }
+   ],
+   "deckt": [
+    "ansicht:ln"
+   ],
+   "kontrollen": [],
+   "text": "Teamleiter ouvre l'écran « Leistungsnachweise » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
    "id": "2026-12-12|k10-master-medizinisch#deckung",
    "tag": "2026-12-12",
    "uhr": "2026-12-12T11:48",

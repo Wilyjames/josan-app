@@ -31,6 +31,34 @@
    "text": "Administrator ouvre l'écran « Berichte » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-11-27|k10-teamleiter-assistent#deckung",
+   "tag": "2026-11-27",
+   "uhr": "2026-11-27T09:42",
+   "akteur": {
+    "profil": "teamleiter",
+    "konto": "p-rolle-teamleiter"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#teamleiter/menue/assistent",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "teamleiter",
+     "schirm": "assistent",
+     "anker": "assistent"
+    }
+   ],
+   "deckt": [
+    "ansicht:assistent"
+   ],
+   "kontrollen": [],
+   "text": "Teamleiter ouvre l'écran « Josan-Assistent » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
    "id": "2026-11-27|k10-master-fzliste#deckung",
    "tag": "2026-11-27",
    "uhr": "2026-11-27T10:18",
@@ -57,6 +85,34 @@
    ],
    "kontrollen": [],
    "text": "Administrator ouvre l'écran « Fahrzeugliste » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-11-27|k10-teamleiter-antr#deckung",
+   "tag": "2026-11-27",
+   "uhr": "2026-11-27T11:48",
+   "akteur": {
+    "profil": "teamleiter",
+    "konto": "p-rolle-teamleiter"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#teamleiter/menue/antr",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "teamleiter",
+     "schirm": "antr",
+     "anker": "antr"
+    }
+   ],
+   "deckt": [
+    "ansicht:antr"
+   ],
+   "kontrollen": [],
+   "text": "Teamleiter ouvre l'écran « Anträge » et en consulte le contenu (relevé K10, économie)."
   },
   {
    "id": "2026-11-27|k10-master-konto#deckung",

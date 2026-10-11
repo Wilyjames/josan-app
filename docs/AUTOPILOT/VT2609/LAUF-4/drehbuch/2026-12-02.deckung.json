@@ -59,6 +59,34 @@
    "text": "Administrator ouvre l'écran « Kosten-Zuordnung » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-02|k10-teamleiter-finanzen#deckung",
+   "tag": "2026-12-02",
+   "uhr": "2026-12-02T10:12",
+   "akteur": {
+    "profil": "teamleiter",
+    "konto": "p-rolle-teamleiter"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#teamleiter/menue/finanzen",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "teamleiter",
+     "schirm": "finanzen",
+     "anker": "finanzen"
+    }
+   ],
+   "deckt": [
+    "ansicht:finanzen"
+   ],
+   "kontrollen": [],
+   "text": "Teamleiter ouvre l'écran « Kosten & Erlöse » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
    "id": "2026-12-02|k10-master-fzadac#deckung",
    "tag": "2026-12-02",
    "uhr": "2026-12-02T10:48",
@@ -85,6 +113,34 @@
    ],
    "kontrollen": [],
    "text": "Administrator ouvre l'écran « ADAC » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-12-02|k10-teamleiter-projekte#deckung",
+   "tag": "2026-12-02",
+   "uhr": "2026-12-02T12:18",
+   "akteur": {
+    "profil": "teamleiter",
+    "konto": "p-rolle-teamleiter"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#teamleiter/menue/projekte",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "teamleiter",
+     "schirm": "projekte",
+     "anker": "projekte"
+    }
+   ],
+   "deckt": [
+    "ansicht:projekte"
+   ],
+   "kontrollen": [],
+   "text": "Teamleiter ouvre l'écran « Projekte & Nachträge » et en consulte le contenu (relevé K10, économie)."
   },
   {
    "id": "2026-12-02|k10-gf-koord#deckung",

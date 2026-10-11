@@ -59,6 +59,34 @@
    "text": "Administrator ouvre l'écran « Kostenmodell » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-03|k10-teamleiter-rentab#deckung",
+   "tag": "2026-12-03",
+   "uhr": "2026-12-03T10:18",
+   "akteur": {
+    "profil": "teamleiter",
+    "konto": "p-rolle-teamleiter"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#teamleiter/menue/rentab",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "teamleiter",
+     "schirm": "rentab",
+     "anker": "rentab"
+    }
+   ],
+   "deckt": [
+    "ansicht:rentab"
+   ],
+   "kontrollen": [],
+   "text": "Teamleiter ouvre l'écran « Rentabilität je Baustelle » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
    "id": "2026-12-03|k10-master-fzwartung#deckung",
    "tag": "2026-12-03",
    "uhr": "2026-12-03T10:54",
@@ -85,6 +113,34 @@
    ],
    "kontrollen": [],
    "text": "Administrator ouvre l'écran « TÜV & Wartung » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-12-03|k10-teamleiter-abweichungen#deckung",
+   "tag": "2026-12-03",
+   "uhr": "2026-12-03T12:24",
+   "akteur": {
+    "profil": "teamleiter",
+    "konto": "p-rolle-teamleiter"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#teamleiter/menue/abweichungen",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "teamleiter",
+     "schirm": "abweichungen",
+     "anker": "abweichungen"
+    }
+   ],
+   "deckt": [
+    "ansicht:abweichungen"
+   ],
+   "kontrollen": [],
+   "text": "Teamleiter ouvre l'écran « Abweichungen & Maßnahmen » et en consulte le contenu (relevé K10, économie)."
   },
   {
    "id": "2026-12-03|k10-gf-todosall#deckung",

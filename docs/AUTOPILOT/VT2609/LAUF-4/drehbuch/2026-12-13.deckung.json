@@ -59,6 +59,34 @@
    "text": "Administrator ouvre l'écran « Anträge » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-13|k10-teamleiter-notation#deckung",
+   "tag": "2026-12-13",
+   "uhr": "2026-12-13T11:18",
+   "akteur": {
+    "profil": "teamleiter",
+    "konto": "p-rolle-teamleiter"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#teamleiter/menue/notation",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "teamleiter",
+     "schirm": "notation",
+     "anker": "notation"
+    }
+   ],
+   "deckt": [
+    "ansicht:notation"
+   ],
+   "kontrollen": [],
+   "text": "Teamleiter ouvre l'écran « Notation & Stellungnahme » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
    "id": "2026-12-13|k10-master-lohnmonat#deckung",
    "tag": "2026-12-13",
    "uhr": "2026-12-13T11:54",

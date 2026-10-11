@@ -59,6 +59,34 @@
    "text": "Administrator ouvre l'écran « Abwesenheiten » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-14|k10-teamleiter-wa#deckung",
+   "tag": "2026-12-14",
+   "uhr": "2026-12-14T11:24",
+   "akteur": {
+    "profil": "teamleiter",
+    "konto": "p-rolle-teamleiter"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#teamleiter/menue/wa",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "teamleiter",
+     "schirm": "wa",
+     "anker": "wa"
+    }
+   ],
+   "deckt": [
+    "ansicht:wa"
+   ],
+   "kontrollen": [],
+   "text": "Teamleiter ouvre l'écran « WhatsApp » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
    "id": "2026-12-14|k10-master-qmcockpit#deckung",
    "tag": "2026-12-14",
    "uhr": "2026-12-14T12:00",

@@ -1,5 +1,5 @@
 {
- "erzeugt": "2026-10-11T23:07:49.901Z",
+ "erzeugt": "2026-10-11T23:07:50.369Z",
  "fenster": {
   "von": "2026-11-26",
   "bis": "2026-12-16"
@@ -2491,6 +2491,837 @@
     {
      "ref": "DREHBUCH-14-TAGE.json#2026-12-09/gf/0",
      "texte": "CLOCHES · ce profil relit les cloches que les maillons de chaîne lui ont envoyées (T10 4, T5 2) : chacune est ARRIVÉE, elle nomme son objet, elle s'ouvre sur lui, et elle se retire une fois lue. Une cloche attendue qui manque est un défaut, et une cloche arrivée chez le mauvais profil aussi",
+     "preuve": "aucun data-anker ni fonction de la Seitenabdeckung ne porte ce renvoi dans le code d'aujourd'hui"
+    }
+   ],
+   "zuErledigen": {
+    "boitesVues": [
+     "postfach",
+     "todos",
+     "ln",
+     "msgs"
+    ],
+    "coquilleCommune": false,
+    "note": "Pas de Postfach commun par profil (KONZEPT-POSTFACH-PRO-PROFIL-2026-10-09.md) ; seules des boîtes ponctuelles existent, listées dans boitesVues."
+   },
+   "fehlerDerApp": []
+  },
+  "teamleiter": {
+   "drole": "teamleiter",
+   "konto": "p-rolle-teamleiter",
+   "label": "Teamleiter",
+   "start": "lage",
+   "metier": "koord",
+   "menue": [
+    {
+     "view": "lage",
+     "label": "Lage",
+     "gruppe": "SMART",
+     "v3": [],
+     "deckung": [
+      "2026-11-26|k10-teamleiter-lage#deckung"
+     ]
+    },
+    {
+     "view": "assistent",
+     "label": "Josan-Assistent",
+     "gruppe": "SMART",
+     "v3": [],
+     "deckung": [
+      "2026-11-27|k10-teamleiter-assistent#deckung"
+     ]
+    },
+    {
+     "view": "koord",
+     "label": "Koordination",
+     "gruppe": "KOORDINATION",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-26/teamleiter/1"
+     ],
+     "deckung": []
+    },
+    {
+     "view": "todosall",
+     "label": "Alle Aufgaben",
+     "gruppe": "KOORDINATION",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-26/teamleiter/1"
+     ],
+     "deckung": []
+    },
+    {
+     "view": "ziele",
+     "label": "Ziele",
+     "gruppe": "KOORDINATION",
+     "v3": [],
+     "deckung": [
+      "2026-11-28|k10-teamleiter-ziele#deckung"
+     ]
+    },
+    {
+     "view": "ueberwachung",
+     "label": "Überwachung",
+     "gruppe": "KOORDINATION",
+     "v3": [],
+     "deckung": [
+      "2026-11-29|k10-teamleiter-ueberwachung#deckung"
+     ]
+    },
+    {
+     "view": "cockpit",
+     "label": "Cockpit",
+     "gruppe": "STEUERUNG",
+     "v3": [],
+     "deckung": [
+      "2026-11-30|k10-teamleiter-cockpit#deckung"
+     ]
+    },
+    {
+     "view": "monat",
+     "label": "Monat & Statistik",
+     "gruppe": "STEUERUNG",
+     "v3": [],
+     "deckung": [
+      "2026-12-01|k10-teamleiter-monat#deckung"
+     ]
+    },
+    {
+     "view": "finanzen",
+     "label": "Kosten & Erlöse",
+     "gruppe": "STEUERUNG",
+     "v3": [],
+     "deckung": [
+      "2026-12-02|k10-teamleiter-finanzen#deckung"
+     ]
+    },
+    {
+     "view": "rentab",
+     "label": "Rentabilität je Baustelle",
+     "gruppe": "STATISTIK",
+     "v3": [],
+     "deckung": [
+      "2026-12-03|k10-teamleiter-rentab#deckung"
+     ]
+    },
+    {
+     "view": "plan",
+     "label": "Wochenplan",
+     "gruppe": "PLANUNG",
+     "v3": [],
+     "deckung": [
+      "2026-12-04|k10-teamleiter-plan#deckung"
+     ]
+    },
+    {
+     "view": "quartal",
+     "label": "Wochen-Übersicht",
+     "gruppe": "PLANUNG",
+     "v3": [],
+     "deckung": [
+      "2026-12-05|k10-teamleiter-quartal#deckung"
+     ]
+    },
+    {
+     "view": "bilanz",
+     "label": "Wochenbilanz",
+     "gruppe": "PLANUNG",
+     "v3": [],
+     "deckung": [
+      "2026-12-06|k10-teamleiter-bilanz#deckung"
+     ]
+    },
+    {
+     "view": "postfach",
+     "label": "Baustellen-Postfach",
+     "gruppe": "PLANUNG",
+     "v3": [],
+     "deckung": [
+      "2026-12-07|k10-teamleiter-postfach#deckung"
+     ]
+    },
+    {
+     "view": "datencenter",
+     "label": "Datencenter",
+     "gruppe": "PLANUNG",
+     "v3": [],
+     "deckung": [
+      "2026-12-08|k10-teamleiter-datencenter#deckung"
+     ]
+    },
+    {
+     "view": "fuel",
+     "label": "Kraftstoff",
+     "gruppe": "PLANUNG",
+     "v3": [],
+     "deckung": [
+      "2026-12-09|k10-teamleiter-fuel#deckung"
+     ]
+    },
+    {
+     "view": "material",
+     "label": "Material",
+     "gruppe": "PLANUNG",
+     "v3": [],
+     "deckung": [
+      "2026-12-10|k10-teamleiter-material#deckung"
+     ]
+    },
+    {
+     "view": "matverfolgung",
+     "label": "Material-QR",
+     "gruppe": "PLANUNG",
+     "v3": [],
+     "deckung": [
+      "2026-12-11|k10-teamleiter-matverfolgung#deckung"
+     ]
+    },
+    {
+     "view": "ln",
+     "label": "Leistungsnachweise",
+     "gruppe": "PLANUNG",
+     "v3": [],
+     "deckung": [
+      "2026-12-12|k10-teamleiter-ln#deckung"
+     ]
+    },
+    {
+     "view": "notation",
+     "label": "Notation & Stellungnahme",
+     "gruppe": "PLANUNG",
+     "v3": [],
+     "deckung": [
+      "2026-12-13|k10-teamleiter-notation#deckung"
+     ]
+    },
+    {
+     "view": "wa",
+     "label": "WhatsApp",
+     "gruppe": "KOMMUNIKATION",
+     "v3": [],
+     "deckung": [
+      "2026-12-14|k10-teamleiter-wa#deckung"
+     ]
+    },
+    {
+     "view": "unbest",
+     "label": "Bestätigungen",
+     "gruppe": "KOMMUNIKATION",
+     "v3": [],
+     "deckung": [
+      "2026-12-15|k10-teamleiter-unbest#deckung"
+     ]
+    },
+    {
+     "view": "durchfuehrung",
+     "label": "Durchführung",
+     "gruppe": "KOMMUNIKATION",
+     "v3": [],
+     "deckung": [
+      "2026-12-16|k10-teamleiter-durchfuehrung#deckung"
+     ]
+    },
+    {
+     "view": "msgs",
+     "label": "Mitteilungen",
+     "gruppe": "KOMMUNIKATION",
+     "v3": [],
+     "deckung": [
+      "2026-11-26|k10-teamleiter-msgs#deckung"
+     ]
+    },
+    {
+     "view": "antr",
+     "label": "Anträge",
+     "gruppe": "KOMMUNIKATION",
+     "v3": [],
+     "deckung": [
+      "2026-11-27|k10-teamleiter-antr#deckung"
+     ]
+    },
+    {
+     "view": "abwesenheiten",
+     "label": "Abwesenheiten",
+     "gruppe": "KOMMUNIKATION",
+     "v3": [],
+     "deckung": [
+      "2026-11-28|k10-teamleiter-abwesenheiten#deckung"
+     ]
+    },
+    {
+     "view": "todos",
+     "label": "Meine Aufgaben",
+     "gruppe": "MEINE AUFGABEN",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-26/teamleiter/1"
+     ],
+     "deckung": []
+    },
+    {
+     "view": "unterkunft",
+     "label": "Unterkunft",
+     "gruppe": "UNTERKUNFT & FAHRTEN",
+     "v3": [],
+     "deckung": [
+      "2026-11-29|k10-teamleiter-unterkunft#deckung"
+     ]
+    },
+    {
+     "view": "fahrgemeinschaft",
+     "label": "Fahrgemeinschaft",
+     "gruppe": "UNTERKUNFT & FAHRTEN",
+     "v3": [],
+     "deckung": [
+      "2026-11-30|k10-teamleiter-fahrgemeinschaft#deckung"
+     ]
+    },
+    {
+     "view": "stamm",
+     "label": "Stammdaten",
+     "gruppe": "VERWALTUNG",
+     "v3": [],
+     "deckung": [
+      "2026-12-01|k10-teamleiter-stamm#deckung"
+     ]
+    },
+    {
+     "view": "projekte",
+     "label": "Projekte & Nachträge",
+     "gruppe": "PROJEKTMANAGEMENT",
+     "v3": [],
+     "deckung": [
+      "2026-12-02|k10-teamleiter-projekte#deckung"
+     ]
+    },
+    {
+     "view": "abweichungen",
+     "label": "Abweichungen & Maßnahmen",
+     "gruppe": "QUALITÄT",
+     "v3": [],
+     "deckung": [
+      "2026-12-03|k10-teamleiter-abweichungen#deckung"
+     ]
+    },
+    {
+     "view": "dokumentation",
+     "label": "Dokumentation",
+     "gruppe": "PROTOKOLL",
+     "v3": [],
+     "deckung": [
+      "2026-12-04|k10-teamleiter-dokumentation#deckung"
+     ]
+    },
+    {
+     "view": "verlauf",
+     "label": "Verlauf (wer hat was getan)",
+     "gruppe": "PROTOKOLL",
+     "v3": [],
+     "deckung": [
+      "2026-12-05|k10-teamleiter-verlauf#deckung"
+     ]
+    },
+    {
+     "view": "konto",
+     "label": "Mein Konto",
+     "gruppe": "TEAM",
+     "v3": [],
+     "deckung": [
+      "2026-12-06|k10-teamleiter-konto#deckung"
+     ]
+    },
+    {
+     "view": "showroom",
+     "label": "Showroom",
+     "gruppe": "TEAM",
+     "v3": [],
+     "deckung": [
+      "2026-12-07|k10-teamleiter-showroom#deckung"
+     ]
+    }
+   ],
+   "ohneMenue": [],
+   "tore": {
+    "offen": 245,
+    "zu": 238,
+    "ohneWache": 19,
+    "unaufgeloest": 0
+   },
+   "funktionen": [
+    {
+     "szenario": "BE|teamleiter|teamleiter-koord-cockpit",
+     "funktion": "Koordinations-Cockpit (koord › accueil)",
+     "result": "PASS",
+     "anker": "teamleiter-koord-cockpit",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|teamleiter|teamleiter-aufgabe-zuweisen",
+     "funktion": "Alle Aufgaben › ＋ Aufgabe zuweisen",
+     "result": "PASS",
+     "anker": "teamleiter-aufgabe-zuweisen",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|teamleiter|teamleiter-aufgabe-statut",
+     "funktion": "Alle Aufgaben › ligne d'une tâche — cycle de statut",
+     "result": "PASS",
+     "anker": "teamleiter-aufgabe-statut",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|teamleiter|teamleiter-aufgabe-pruefung",
+     "funktion": "Alle Aufgaben › Abschließen (geprüft) / Unzureichend",
+     "result": "PASS",
+     "anker": "teamleiter-aufgabe-pruefung",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|teamleiter|teamleiter-aufgabe-pruefung-aufheben",
+     "funktion": "Alle Aufgaben › Prüfung aufheben",
+     "result": "PASS",
+     "anker": "teamleiter-aufgabe-pruefung-aufheben",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|teamleiter|teamleiter-aufgabe-organisation",
+     "funktion": "Überwachung › Organisation akzeptieren",
+     "result": "PASS",
+     "anker": "teamleiter-aufgabe-organisation",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|teamleiter|teamleiter-aufgabe-organisation-zurueck",
+     "funktion": "Überwachung › Organisation zurücknehmen",
+     "result": "PASS",
+     "anker": "teamleiter-aufgabe-organisation-zurueck",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|teamleiter|teamleiter-aufgabe-loeschen",
+     "funktion": "Alle Aufgaben › 🗑 (corbeille d'une tâche)",
+     "result": "PASS",
+     "anker": "teamleiter-aufgabe-loeschen",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|teamleiter|teamleiter-aufgabe-kommentare",
+     "funktion": "Alle Aufgaben › 💬 Kommentare",
+     "result": "PASS",
+     "anker": "teamleiter-aufgabe-kommentare",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|teamleiter|teamleiter-ziel-anlegen",
+     "funktion": "Ziele › ＋ Ziel anlegen",
+     "result": "PASS",
+     "anker": "teamleiter-ziel-anlegen",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|teamleiter|teamleiter-ziel-pruefung",
+     "funktion": "Ziele › Prüfung (Abschließen / Unzureichend d'une Rückmeldung)",
+     "result": "PASS",
+     "anker": "teamleiter-ziel-pruefung",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|teamleiter|teamleiter-ziel-verdict-manuel",
+     "funktion": "Ziele › erreicht / verfehlt / offen (verdict direct, sans Rückmeldung)",
+     "result": "PASS",
+     "anker": "teamleiter-ziel-verdict-manuel",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|teamleiter|teamleiter-ziel-loeschen",
+     "funktion": "Ziele › 🗑 Ziel löschen",
+     "result": "PASS",
+     "anker": "teamleiter-ziel-loeschen",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|teamleiter|teamleiter-berichte-lesen",
+     "funktion": "Koordination › Berichte der Abteilungen — lesen",
+     "result": "PASS",
+     "anker": "teamleiter-berichte-lesen",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|teamleiter|teamleiter-berichte-archiv",
+     "funktion": "Koordination › Berichte — archivieren / wiederherstellen",
+     "result": "PASS",
+     "anker": "teamleiter-berichte-archiv",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|teamleiter|teamleiter-ueberwachung-abteilungen",
+     "funktion": "Überwachung › toutes les Abteilungen (tableau + clic-through)",
+     "result": "PASS",
+     "anker": "teamleiter-ueberwachung-abteilungen",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|teamleiter|teamleiter-ueberwachung-zugewiesen",
+     "funktion": "Überwachung › tâches assignées (avancée & Organisation)",
+     "result": "PASS",
+     "anker": "teamleiter-ueberwachung-zugewiesen",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|teamleiter|teamleiter-eskalation-aufgabe-fallige",
+     "funktion": "Aufgaben › escalade automatique (24 h sans réponse)",
+     "result": "PASS",
+     "anker": "teamleiter-eskalation-aufgabe-fallige",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|teamleiter|teamleiter-praesenz-kontrolle · H2|teamleiter|teamleiter-praesenz-kontrolle",
+     "funktion": "Durchführung › Präsenz-Kontrolle (l'appel du chantier)",
+     "result": "PASS",
+     "anker": "teamleiter-praesenz-kontrolle",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|teamleiter|teamleiter-durchfuehrung-abschluss",
+     "funktion": "Durchführung › Schicht durchgeführt / nicht durchgeführt (Ausfall)",
+     "result": "PASS",
+     "anker": "teamleiter-durchfuehrung-abschluss",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|teamleiter|teamleiter-sakra-kanal",
+     "funktion": "LN-Management › Sakra-Kanal",
+     "result": "PASS",
+     "anker": "teamleiter-sakra-kanal",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|teamleiter|teamleiter-ln-anfordern",
+     "funktion": "LN-Management › réclamer un Nachweis (LN anfordern) — chasser, pas décider",
+     "result": "PASS",
+     "anker": "teamleiter-ln-anfordern",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|teamleiter|teamleiter-antrag-urlaub",
+     "funktion": "Anträge › décider un Urlaub / Vorschuss / Tausch / Sonstiges",
+     "result": "PASS",
+     "anker": "teamleiter-antrag-urlaub",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|teamleiter|teamleiter-nachtrag-einreichen",
+     "funktion": "Projekte › Nachtrag erfassen & einreichen (sans décider)",
+     "result": "PASS",
+     "anker": "teamleiter-nachtrag-einreichen",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|teamleiter|teamleiter-entscheidung-umsetzen",
+     "funktion": "Entscheidungen umsetzen — un droit sans écran atteignable",
+     "result": "PASS",
+     "anker": "teamleiter-entscheidung-umsetzen",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|teamleiter|teamleiter-schreibrechte",
+     "funktion": "Stammdaten › Schreibrechte — régler la matrice des domaines d'écriture",
+     "result": "PASS",
+     "anker": "teamleiter-schreibrechte",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|teamleiter|teamleiter-verlauf-lire",
+     "funktion": "Verlauf › lire le journal global de l'application",
+     "result": "PASS",
+     "anker": "teamleiter-verlauf-lire",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|teamleiter|teamleiter-verlauf-richtigstellen",
+     "funktion": "Verlauf › Richtigstellung d'une ligne",
+     "result": "PASS",
+     "anker": "teamleiter-verlauf-richtigstellen",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|teamleiter|teamleiter-postfach",
+     "funktion": "Baustellen-Postfach — le dossier complet d'un chantier",
+     "result": "PASS",
+     "anker": "teamleiter-postfach",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|teamleiter|teamleiter-unbest-board",
+     "funktion": "Bestätigungen (unbest) — surveiller les confirmations, sans les signer",
+     "result": "PASS",
+     "anker": "teamleiter-unbest-board",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|teamleiter|teamleiter-plan-kasten",
+     "funktion": "Wochenplan (plan) — poser un Kasten (droit rarement exercé)",
+     "result": "PASS",
+     "anker": "teamleiter-plan-kasten",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|teamleiter|teamleiter-schwarzes-brett",
+     "funktion": "Schwarzes Brett (msgs) — publier un Aushang",
+     "result": "PASS",
+     "anker": "teamleiter-schwarzes-brett",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "U|bericht-leser|bl-r1",
+     "funktion": "Bericht-Leser — le rapport en pleine page, ses pièces et ses tâches › Le lecteur prend la page, et « Zurück » ne perd aucun filtre",
+     "result": "PASS",
+     "anker": "bl-r1",
+     "schirm": "bericht-leser",
+     "datei": "src/modules/koordination/components/BerichtLeser.jsx"
+    },
+    {
+     "szenario": "U|bericht-leser|bl-r2",
+     "funktion": "Bericht-Leser — le rapport en pleine page, ses pièces et ses tâches › Une pièce se joint, se relit et se retire — et l'état le dit",
+     "result": "FAIL",
+     "anker": "bl-r2",
+     "schirm": "bericht-leser",
+     "datei": "src/modules/koordination/components/BerichtLeser.jsx"
+    },
+    {
+     "szenario": "U|bericht-leser|bl-r3",
+     "funktion": "Bericht-Leser — le rapport en pleine page, ses pièces et ses tâches › Une tâche née du rapport garde son lien, et un lien mort le DIT",
+     "result": "FAIL",
+     "anker": "bl-r3",
+     "schirm": "bericht-leser",
+     "datei": "src/modules/koordination/components/BerichtLeser.jsx"
+    },
+    {
+     "szenario": "U|bericht-leser|bl-r4",
+     "funktion": "Bericht-Leser — le rapport en pleine page, ses pièces et ses tâches › « Gelesen » est un accusé, pas un état inventé",
+     "result": "FAIL",
+     "anker": "bl-r4",
+     "schirm": "bericht-leser",
+     "datei": "src/modules/koordination/components/BerichtLeser.jsx"
+    }
+   ],
+   "aufgaben": [
+    {
+     "id": "teamleiter:tag:t11-le-premier-bericht-arrive-et-le-bericht-",
+     "takt": "tag",
+     "titel": "T11 ③ Le premier Bericht arrive, et le BERICHT-LESER l'ouvre avec le bouton de fichier de la maison",
+     "beleg": "src/modules/koordination/components/BerichtLeser.jsx:183",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-26/teamleiter/2"
+     ]
+    },
+    {
+     "id": "teamleiter:tag:couverture-antrage-1-fonction-s-de-l-app-jou",
+     "takt": "tag",
+     "titel": "Couverture · Anträge : 1 fonction(s) de l'app jouées PAR LEUR ANCRE — décider un Urlaub / Vorschuss / Tausch / Sonstiges [teamleiter-antrag-urlaub]",
+     "beleg": "Seitenabdeckung:teamleiter-antrag-urlaub",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-26/teamleiter/3"
+     ]
+    },
+    {
+     "id": "teamleiter:tag:couverture-durchfuhrung-2-fonction-s-de-l-ap",
+     "takt": "tag",
+     "titel": "Couverture · Durchführung : 2 fonction(s) de l'app jouées PAR LEUR ANCRE — Präsenz-Kontrolle (l'appel du chantier) [teamleiter-praesenz-kontrolle] ; Schicht durchgeführt / nicht durchgeführt (Ausfall) [teamleiter-durchfu",
+     "beleg": "Seitenabdeckung:teamleiter-praesenz-kontrolle",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-26/teamleiter/4"
+     ]
+    },
+    {
+     "id": "teamleiter:tag:couverture-projekte-1-fonction-s-de-l-app-jo",
+     "takt": "tag",
+     "titel": "Couverture · Projekte : 1 fonction(s) de l'app jouées PAR LEUR ANCRE — Nachtrag erfassen & einreichen (sans décider) [teamleiter-nachtrag-einreichen]",
+     "beleg": "Seitenabdeckung:teamleiter-nachtrag-einreichen",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-26/teamleiter/5"
+     ]
+    },
+    {
+     "id": "teamleiter:woche:couverture-wochenplan-1-fonction-s-de-l-app-",
+     "takt": "woche",
+     "titel": "Couverture · Wochenplan : 1 fonction(s) de l'app jouées PAR LEUR ANCRE — Wochenplan (plan) — poser un Kasten (droit rarement exercé) [teamleiter-plan-kasten]",
+     "beleg": "Seitenabdeckung:teamleiter-plan-kasten",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-26/teamleiter/6"
+     ]
+    },
+    {
+     "id": "teamleiter:tag:couverture-aufgaben-1-fonction-s-de-l-app-jo",
+     "takt": "tag",
+     "titel": "Couverture · Aufgaben : 1 fonction(s) de l'app jouées PAR LEUR ANCRE — escalade automatique (24 h sans réponse) [teamleiter-eskalation-aufgabe-fallige]",
+     "beleg": "Seitenabdeckung:teamleiter-eskalation-aufgabe-fallige",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-27/teamleiter/0"
+     ]
+    },
+    {
+     "id": "teamleiter:tag:couverture-entscheidungen-umsetzen-1-fonctio",
+     "takt": "tag",
+     "titel": "Couverture · Entscheidungen umsetzen : 1 fonction(s) de l'app jouées PAR LEUR ANCRE — Entscheidungen umsetzen — un droit sans écran atteignable [teamleiter-entscheidung-umsetzen]",
+     "beleg": "Seitenabdeckung:teamleiter-entscheidung-umsetzen",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-27/teamleiter/1"
+     ]
+    },
+    {
+     "id": "teamleiter:tag:couverture-schwarzes-brett-1-fonction-s-de-l",
+     "takt": "tag",
+     "titel": "Couverture · Schwarzes Brett : 1 fonction(s) de l'app jouées PAR LEUR ANCRE — Schwarzes Brett (msgs) — publier un Aushang [teamleiter-schwarzes-brett]",
+     "beleg": "Seitenabdeckung:teamleiter-schwarzes-brett",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-27/teamleiter/2"
+     ]
+    },
+    {
+     "id": "teamleiter:tag:couverture-ziele-4-fonction-s-de-l-app-jouee",
+     "takt": "tag",
+     "titel": "Couverture · Ziele : 4 fonction(s) de l'app jouées PAR LEUR ANCRE — ＋ Ziel anlegen [teamleiter-ziel-anlegen] ; Prüfung (Abschließen / Unzureichend d'une Rückmeldung) [teamleiter-ziel-pruefung] ; erreicht / verfehlt / off",
+     "beleg": "Seitenabdeckung:teamleiter-ziel-anlegen",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-27/teamleiter/3"
+     ]
+    },
+    {
+     "id": "teamleiter:tag:couverture-baustellen-postfach-1-fonction-s-",
+     "takt": "tag",
+     "titel": "Couverture · Baustellen-Postfach : 1 fonction(s) de l'app jouées PAR LEUR ANCRE — Baustellen-Postfach — le dossier complet d'un chantier [teamleiter-postfach]",
+     "beleg": "Seitenabdeckung:teamleiter-postfach",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-28/teamleiter/0"
+     ]
+    },
+    {
+     "id": "teamleiter:tag:couverture-koordination-2-fonction-s-de-l-ap",
+     "takt": "tag",
+     "titel": "Couverture · Koordination : 2 fonction(s) de l'app jouées PAR LEUR ANCRE — Berichte der Abteilungen — lesen [teamleiter-berichte-lesen] ; Berichte — archivieren / wiederherstellen [teamleiter-berichte-archiv]",
+     "beleg": "Seitenabdeckung:teamleiter-berichte-lesen",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-28/teamleiter/1"
+     ]
+    },
+    {
+     "id": "teamleiter:tag:couverture-stammdaten-1-fonction-s-de-l-app-",
+     "takt": "tag",
+     "titel": "Couverture · Stammdaten : 1 fonction(s) de l'app jouées PAR LEUR ANCRE — Schreibrechte — régler la matrice des domaines d'écriture [teamleiter-schreibrechte]",
+     "beleg": "Seitenabdeckung:teamleiter-schreibrechte",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-28/teamleiter/2"
+     ]
+    },
+    {
+     "id": "teamleiter:tag:couverture-alle-aufgaben-6-fonction-s-de-l-a",
+     "takt": "tag",
+     "titel": "Couverture · Alle Aufgaben : 6 fonction(s) de l'app jouées PAR LEUR ANCRE — ＋ Aufgabe zuweisen [teamleiter-aufgabe-zuweisen] ; ligne d'une tâche — cycle de statut [teamleiter-aufgabe-statut] ; Abschließen (geprüft) / Unz",
+     "beleg": "Seitenabdeckung:teamleiter-aufgabe-zuweisen",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-29/teamleiter/1"
+     ]
+    },
+    {
+     "id": "teamleiter:tag:couverture-bericht-leser-4-fonction-s-de-l-a",
+     "takt": "tag",
+     "titel": "Couverture · bericht-leser : 4 fonction(s) de l'app jouées PAR LEUR ANCRE — Le lecteur prend la page, et « Zurück » ne perd aucun filtre [bl-r1] ; Une pièce se joint, se relit et se retire — et l'état le dit [bl-r2] ; Un",
+     "beleg": "src/modules/koordination/components/BerichtLeser.jsx Seitenabdeckung:bl-r1",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-29/teamleiter/2"
+     ]
+    },
+    {
+     "id": "teamleiter:tag:couverture-koordinations-cockpit-1-fonction-",
+     "takt": "tag",
+     "titel": "Couverture · Koordinations-Cockpit : 1 fonction(s) de l'app jouées PAR LEUR ANCRE — accueil) [teamleiter-koord-cockpit]",
+     "beleg": "Seitenabdeckung:teamleiter-koord-cockpit",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-29/teamleiter/3"
+     ]
+    },
+    {
+     "id": "teamleiter:tag:couverture-uberwachung-4-fonction-s-de-l-app",
+     "takt": "tag",
+     "titel": "Couverture · Überwachung : 4 fonction(s) de l'app jouées PAR LEUR ANCRE — Organisation akzeptieren [teamleiter-aufgabe-organisation] ; Organisation zurücknehmen [teamleiter-aufgabe-organisation-zurueck] ; toutes les Abte",
+     "beleg": "Seitenabdeckung:teamleiter-aufgabe-organisation",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-29/teamleiter/4"
+     ]
+    },
+    {
+     "id": "teamleiter:tag:couverture-bestatigungen-1-fonction-s-de-l-a",
+     "takt": "tag",
+     "titel": "Couverture · Bestätigungen : 1 fonction(s) de l'app jouées PAR LEUR ANCRE — Bestätigungen (unbest) — surveiller les confirmations, sans les signer [teamleiter-unbest-board]",
+     "beleg": "Seitenabdeckung:teamleiter-unbest-board",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-30/teamleiter/0"
+     ]
+    },
+    {
+     "id": "teamleiter:tag:couverture-ln-management-2-fonction-s-de-l-a",
+     "takt": "tag",
+     "titel": "Couverture · LN-Management : 2 fonction(s) de l'app jouées PAR LEUR ANCRE — Sakra-Kanal [teamleiter-sakra-kanal] ; réclamer un Nachweis (LN anfordern) — chasser, pas décider [teamleiter-ln-anfordern]",
+     "beleg": "Seitenabdeckung:teamleiter-sakra-kanal",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-30/teamleiter/1"
+     ]
+    },
+    {
+     "id": "teamleiter:tag:couverture-verlauf-2-fonction-s-de-l-app-jou",
+     "takt": "tag",
+     "titel": "Couverture · Verlauf : 2 fonction(s) de l'app jouées PAR LEUR ANCRE — lire le journal global de l'application [teamleiter-verlauf-lire] ; Richtigstellung d'une ligne [teamleiter-verlauf-richtigstellen]",
+     "beleg": "Seitenabdeckung:teamleiter-verlauf-lire",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-30/teamleiter/2"
+     ]
+    }
+   ],
+   "nichtGetragen": [
+    {
+     "ref": "DREHBUCH-14-TAGE.json#2026-11-26/teamleiter/1",
+     "texte": "T11 ② Les Ziele deviennent des Aufgaben pour les seize comptes (assignée, System, Selbst) ; l'Organisation est proposée puis acceptée",
+     "preuve": "aucun data-anker ni fonction de la Seitenabdeckung ne porte ce renvoi dans le code d'aujourd'hui"
+    },
+    {
+     "ref": "DREHBUCH-14-TAGE.json#2026-12-08/teamleiter/1",
+     "texte": "EXPÉRIENCE · les écrans de ce profil sont mesurés à TROIS réglages, par les instruments de la maison et jamais à l'œil : téléphone vertical à 375 px, mode sombre (prefers-color-scheme), police au cran 140 %. La règle : aucun défilement horizontal de la page, aucun texte coupé ni chevauchant, aucune hauteur qui suit les données sans borne, chaque panneau défile dans son cadre avec son en-tête hors du défilement, et le menu reste tenu au cran 140 %",
+     "preuve": "aucun data-anker ni fonction de la Seitenabdeckung ne porte ce renvoi dans le code d'aujourd'hui"
+    },
+    {
+     "ref": "DREHBUCH-14-TAGE.json#2026-12-09/teamleiter/0",
+     "texte": "CLOCHES · ce profil relit les cloches que les maillons de chaîne lui ont envoyées (T7 5) : chacune est ARRIVÉE, elle nomme son objet, elle s'ouvre sur lui, et elle se retire une fois lue. Une cloche attendue qui manque est un défaut, et une cloche arrivée chez le mauvais profil aussi",
      "preuve": "aucun data-anker ni fonction de la Seitenabdeckung ne porte ce renvoi dans le code d'aujourd'hui"
     }
    ],

@@ -59,6 +59,34 @@
    "text": "Administrator ouvre l'écran « Material-QR » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-07|k10-teamleiter-postfach#deckung",
+   "tag": "2026-12-07",
+   "uhr": "2026-12-07T10:42",
+   "akteur": {
+    "profil": "teamleiter",
+    "konto": "p-rolle-teamleiter"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#teamleiter/menue/postfach",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "teamleiter",
+     "schirm": "postfach",
+     "anker": "postfach"
+    }
+   ],
+   "deckt": [
+    "ansicht:postfach"
+   ],
+   "kontrollen": [],
+   "text": "Teamleiter ouvre l'écran « Baustellen-Postfach » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
    "id": "2026-12-07|k10-master-fzkosten#deckung",
    "tag": "2026-12-07",
    "uhr": "2026-12-07T11:18",
@@ -85,6 +113,34 @@
    ],
    "kontrollen": [],
    "text": "Administrator ouvre l'écran « Kfz-Kosten » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-12-07|k10-teamleiter-showroom#deckung",
+   "tag": "2026-12-07",
+   "uhr": "2026-12-07T12:48",
+   "akteur": {
+    "profil": "teamleiter",
+    "konto": "p-rolle-teamleiter"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#teamleiter/menue/showroom",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "teamleiter",
+     "schirm": "showroom",
+     "anker": "showroom"
+    }
+   ],
+   "deckt": [
+    "ansicht:showroom"
+   ],
+   "kontrollen": [],
+   "text": "Teamleiter ouvre l'écran « Showroom » et en consulte le contenu (relevé K10, économie)."
   },
   {
    "id": "2026-12-07|k10-gf-rentab#deckung",

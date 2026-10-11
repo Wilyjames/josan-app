@@ -59,6 +59,34 @@
    "text": "Administrator ouvre l'écran « Durchführung » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-11|k10-teamleiter-matverfolgung#deckung",
+   "tag": "2026-12-11",
+   "uhr": "2026-12-11T11:06",
+   "akteur": {
+    "profil": "teamleiter",
+    "konto": "p-rolle-teamleiter"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#teamleiter/menue/matverfolgung",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "teamleiter",
+     "schirm": "matverfolgung",
+     "anker": "matverfolgung"
+    }
+   ],
+   "deckt": [
+    "ansicht:matverfolgung"
+   ],
+   "kontrollen": [],
+   "text": "Teamleiter ouvre l'écran « Material-QR » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
    "id": "2026-12-11|k10-master-psakleidung#deckung",
    "tag": "2026-12-11",
    "uhr": "2026-12-11T11:42",
