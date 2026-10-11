@@ -11,23 +11,32 @@
 //    ② un geste non jouable à l'écran ne couvre pas la colonne écran ;
 //    ③ le résultat est déterministe : même octet deux fois, et quel que soit
 //       l'ordre des gestes ;
-//  plus les règles qui décident d'un trou (R1 à R6 du fichier) : contrôles
-//  nommés ou déduits, lectures par ancre, modules, couples, comptes, jours,
-//  sources absentes jamais comptées pour zéro, exclusions signées seulement.
+//  puis les règles R1 à R6 du fichier, chacune dans le sens dangereux (ce qui
+//  serait compté couvert à tort) : un contrôle se prouve par l'appel de sa
+//  porte et par l'attendu juste, une porte nommée par deckt exige que le
+//  geste l'appelle, un couple profil et menu ne se couvre pas par la lecture
+//  d'un autre profil, une perturbation ne compte que des lieux réels, une
+//  exclusion ne vaut que signée par Wilfrid, une source absente ou illisible
+//  n'est jamais un zéro, une forme de geste inattendue est une faute nommée
+//  et jamais une chute du plan. Relu le 11.10 par une relecture critique qui
+//  avait trouvé quatorze défauts ; chacun a ici son essai.
 // ============================================================
 import { describe, it, expect } from "vitest";
 import {
   planBerechnen, ausgangsCode, normKey, liensNormalisieren, profileNormalisieren, planText,
-  kettenAusKonzept, kettenBauen, fensterTage, KONTEN, FAMILIEN,
+  kettenAusKonzept, kettenBauen, fensterTage, spielbar, KONTEN, FAMILIEN,
 } from "../../../scripts/v10/lauf4/deckung-plan.mjs";
+import { ankerAus, appKomponenten } from "../../../scripts/v10/lauf4/app-struktur-4.mjs";
 import { pruefeGeste } from "../../../scripts/v10/lauf4/geste-schema.mjs";
 
 // ---------------------------------------------------------------- un petit monde
+const ANTWORT = "bestaetigungRepository.antwort";
 const INVENTAR = {
   elemente: [
     { art: "funktion", id: "BE|mitarbeiter|mitarbeiter-schicht-bestaetigen", titel: "Schicht bestätigen", profile: ["mitarbeiter"], anker: "mitarbeiter-schicht-bestaetigen" },
     { art: "funktion", id: "BE|lohn|lohn-monat", titel: "Lohn-Monat", profile: ["lohn"], anker: "lohn-monat" },
     { art: "ansicht", id: "plan", titel: "Wochenplan", profile: ["einsatzleiter"] },
+    { art: "ansicht", id: "lohnmonat", titel: "Lohn-Monat", profile: ["lohn"] },
     { art: "ma-tab", id: "plan", titel: "Mitarbeiter › Plan", profile: ["mitarbeiter"] },
     { art: "schirm-p5", id: "zeiterfassung", titel: "Zeiterfassung", profile: ["lohn"], anker: ["df-volet-zeit"] },
     { art: "komponente", id: "src/modules/x/Karte.jsx", titel: "Karte", anker: ["schicht-karte", "karte.wahl.*"] },
@@ -37,8 +46,8 @@ const INVENTAR = {
 };
 const GATE_SWEEP = {
   tore: [
-    { porte: "bestaetigungRepository.antwort", modul: "bestaetigung", datei: "src/modules/bestaetigung/repository.js", zeile: 303, schreibend: true,
-      kontrollen: { "GOOD ACTOR": { stand: "gruen" }, "WRONG ACTOR": { stand: "gruen" }, "RÜCKWEG": { stand: "ohne", grund: "R2" } } },
+    { porte: ANTWORT, modul: "bestaetigung", datei: "src/modules/bestaetigung/repository.js", zeile: 303, schreibend: true,
+      kontrollen: { "GOOD ACTOR": { stand: "gruen" }, "WRONG ACTOR": { stand: "gruen" }, "DOUBLE CLICK": { stand: "gruen" }, "MISSING REASON": { stand: "ohne", grund: "G0" }, "RÜCKWEG": { stand: "ohne", grund: "R2" } } },
     { porte: "bestaetigungRepository.liste", modul: "bestaetigung", datei: "src/modules/bestaetigung/repository.js", zeile: 120, schreibend: false, kontrollen: {} },
   ],
 };
@@ -46,26 +55,30 @@ const KETTEN = [{ id: "T1", name: "Une Schicht", konzept: 2, drehbuchV3: 2, glie
 const LIENS = { liste: [{ id: "L1", titel: "Bestätigung › Wochenplan", funktionen: ["BE|mitarbeiter|mitarbeiter-schicht-bestaetigen"] }], ohneId: 0 };
 // La forme du relevé du lot K10 (PROFILE-LAUF-4.json) : menus, tâches, refus relevés.
 const PROFIL = profileNormalisieren({ profile: {
-  mitarbeiter: { menue: [{ view: "plan", v3: [] }], aufgaben: [{ id: "mitarbeiter-tag-1", takt: "tag", titel: "confirmer ses Schichten" }] },
-  einsatzleiter: { menue: [{ view: "plan", v3: ["DREHBUCH-14-TAGE.json#2026-11-26/einsatzleiter/0"], verweigert: [{ tor: "bestaetigungRepository.antwort" }] }], aufgaben: [] },
+  mitarbeiter: { menue: [{ view: "plan", v3: [] }], aufgaben: [{ id: "tag-1", takt: "tag", titel: "confirmer ses Schichten" }] },
+  einsatzleiter: { menue: [{ view: "plan", v3: ["DREHBUCH-14-TAGE.json#2026-11-26/einsatzleiter/0"], verweigert: [{ tor: ANTWORT }] }], aufgaben: [{ id: "tag-1", takt: "tag", titel: "relire le plan" }] },
+  lohn: { menue: [{ view: "plan", v3: [] }], aufgaben: [] },
 } });
 
 const geste = (over = {}) => ({
   id: "2026-11-26|mitarbeiter|schicht-bestaetigen|M01",
   tag: "2026-11-26", uhr: "2026-11-26T12:30",
   akteur: { profil: "mitarbeiter", konto: "p-vt2609-m01" },
-  quelle: "v3", tor: "bestaetigungRepository.antwort",
+  quelle: "v3", tor: ANTWORT,
   erwartet: { ergebnis: "ok" },
   lesen: [{ profil: "mitarbeiter", schirm: "plan", anker: "schicht-karte" }],
-  kontrollen: ["WRONG ACTOR"],
+  kontrollen: ["DOUBLE CLICK"],
   deckt: ["funktion:BE|mitarbeiter|mitarbeiter-schicht-bestaetigen"],
   liens: ["L1"], kette: "T1", glied: 1,
   banc: { spielbar: true }, ecran: { spielbar: true },
   text: "M01 confirme sa Schicht",
   ...over,
 });
+/** Un geste nu, sans porte ni chaîne, à compléter. */
+const nu = (id, over = {}) => ({ id, tag: id.slice(0, 10), uhr: `${id.slice(0, 10)}T08:00`, akteur: { profil: "einsatzleiter", konto: "p-rolle-einsatzleiter" }, quelle: "v3", tor: null, erwartet: { ergebnis: "ok" }, lesen: [], deckt: ["klausel:300"], text: "essai", ...over });
 const rechne = (gesten, extra = {}) => planBerechnen({ inventar: INVENTAR, gateSweep: GATE_SWEEP, gesten, liens: LIENS, profile: PROFIL, ketten: KETTEN, ...extra });
 const trou = (plan, key) => Object.values(plan.trous.parFamille).flat().find((t) => t.key === key);
+const fautes = (plan) => plan.unbekannteVerweise.map((u) => u.verweis).join("\n");
 
 describe("LAUF 4 · deckung-plan version 4 (Wortlaut 540)", () => {
   it("le geste d'essai respecte le schéma commun", () => {
@@ -75,14 +88,11 @@ describe("LAUF 4 · deckung-plan version 4 (Wortlaut 540)", () => {
   it("① un élément qu'aucun geste ne couvre est un trou, des deux côtés, et le plan reste fermé", () => {
     const plan = rechne([geste()]);
     const t = trou(plan, "funktion:BE|lohn|lohn-monat");
-    expect(t).toBeTruthy();
-    expect(t.fehlt).toEqual(["banc", "ecran"]);
-    expect(t.profile).toEqual(["lohn"]);
+    expect(t).toMatchObject({ fehlt: ["banc", "ecran"], profile: ["lohn"] });
     expect(plan.trous.parProfil.lohn).toContain("funktion:BE|lohn|lohn-monat");
     expect(Object.values(plan.trous.parJour).flat()).not.toContain("funktion:BE|lohn|lohn-monat"); // sans geste, sans jour
     expect(plan.trous.ohneTag).toBeGreaterThan(0);
     expect(plan.familien.funktion).toMatchObject({ gesamt: 2, beide: 1, trous: 1 });
-    // la fonction couverte n'est pas un trou, et ses deux colonnes nomment le geste
     expect(trou(plan, "funktion:BE|mitarbeiter|mitarbeiter-schicht-bestaetigen")).toBeUndefined();
     expect(plan.deckung["funktion:BE|mitarbeiter|mitarbeiter-schicht-bestaetigen"]).toEqual({ banc: [geste().id], ecran: [geste().id] });
     expect(plan.ok).toBe(false);
@@ -90,159 +100,221 @@ describe("LAUF 4 · deckung-plan version 4 (Wortlaut 540)", () => {
     expect(ausgangsCode(plan, { rapport: true })).toBe(0);
   });
 
-  it("② un geste non jouable à l'écran ne couvre pas la colonne écran", () => {
+  it("② un geste non jouable à l'écran ne couvre pas la colonne écran, quelle que soit la forme de la déclaration", () => {
+    const key = "funktion:BE|mitarbeiter|mitarbeiter-schicht-bestaetigen";
     const g = geste({ ecran: { spielbar: false, motif: "feuille JosanWahl" } });
     const plan = rechne([g]);
-    const key = "funktion:BE|mitarbeiter|mitarbeiter-schicht-bestaetigen";
     expect(plan.deckung[key]).toEqual({ banc: [g.id], ecran: [] });
-    const t = trou(plan, key);
-    expect(t.fehlt).toEqual(["ecran"]);
-    expect(t.tage).toEqual(["2026-11-26"]);
+    expect(trou(plan, key)).toMatchObject({ fehlt: ["ecran"], tage: ["2026-11-26"] });
     expect(plan.trous.parJour["2026-11-26"]).toContain(key);
     expect(plan.gesten.nurBanc).toEqual([{ id: g.id, motif: "feuille JosanWahl" }]);
-    // et le banc non jouable laisse la colonne banc vide
-    const p2 = rechne([geste({ banc: { spielbar: false, motif: "push" } })]);
-    expect(trou(p2, key).fehlt).toEqual(["banc"]);
+    expect(trou(rechne([geste({ banc: { spielbar: false, motif: "push" } })]), key).fehlt).toEqual(["banc"]);
+    // une déclaration qui n'est pas { spielbar: booléen } ne couvre pas, et se nomme
+    for (const ecran of [false, { spielbar: "false", motif: "push" }, { spielbar: 0 }, {}]) {
+      expect(spielbar({ ecran }, "ecran")).toBe(false);
+      const p = rechne([geste({ ecran })]);
+      expect(trou(p, key).fehlt).toEqual(["ecran"]);
+      expect(fautes(p)).toMatch(/ecran illisible/);
+    }
+    expect(spielbar({}, "ecran")).toBe(true);
   });
 
   it("③ le résultat est déterministe : même octet deux fois, quel que soit l'ordre des gestes", () => {
     const a = geste();
-    const b = geste({ id: "2026-11-27|lohn|lohn-monat|L", tag: "2026-11-27", uhr: "2026-11-27T09:00", akteur: { profil: "lohn", konto: "p-vt2609-lohn" }, tor: null, lesen: [{ profil: "lohn", schirm: "zeiterfassung", anker: "df-volet-zeit" }], kontrollen: [], deckt: ["funktion:BE|lohn|lohn-monat"], liens: [], kette: "T1", glied: 2 });
+    const b = nu("2026-11-27|lohn|lohn-monat|L", { akteur: { profil: "lohn", konto: "p-rolle-lohn" }, lesen: [{ profil: "lohn", schirm: "zeiterfassung", anker: "df-volet-zeit" }], deckt: ["funktion:BE|lohn|lohn-monat"], kette: "T1", glied: 2 });
     const eins = JSON.stringify(rechne([a, b]));
     expect(JSON.stringify(rechne([a, b]))).toBe(eins);
     expect(JSON.stringify(rechne([b, a]))).toBe(eins);
     expect(eins).not.toMatch(/erzeugtAm|\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}/);
   });
 
-  it("les contrôles : nommés par le geste, GOOD ACTOR déduit d'un « ok », les autres restent des trous", () => {
+  it("R2 · un contrôle se prouve par l'appel de sa porte et par l'attendu juste", () => {
+    const k = (c) => `kontrolle:${ANTWORT}|${c}`;
     const plan = rechne([geste()]);
-    expect(trou(plan, "kontrolle:bestaetigungRepository.antwort|GOOD ACTOR")).toBeUndefined();
-    expect(trou(plan, "kontrolle:bestaetigungRepository.antwort|WRONG ACTOR")).toBeUndefined();
-    expect(trou(plan, "kontrolle:bestaetigungRepository.antwort|RÜCKWEG")).toMatchObject({ grund: "R2", fehlt: ["banc", "ecran"] });
-    // un refus attendu ne prouve pas le bon acteur
-    const refus = rechne([geste({ erwartet: { ergebnis: "refus", motif: "mauvais acteur" }, kontrollen: [] })]);
-    expect(trou(refus, "kontrolle:bestaetigungRepository.antwort|GOOD ACTOR")).toBeTruthy();
-    // la forme « kontrolle:<porte>#<contrôle> » du deckt vaut celle à barre
-    expect(normKey("kontrolle:a.b#RÜCKWEG")).toBe("kontrolle:a.b|RÜCKWEG");
-    const rw = rechne([geste(), geste({ id: "2026-11-26|mitarbeiter|rw|M01", uhr: "2026-11-26T18:00", tor: null, kontrollen: [], deckt: ["kontrolle:bestaetigungRepository.antwort#RÜCKWEG"], liens: [], kette: undefined, glied: undefined })]);
-    expect(trou(rw, "kontrolle:bestaetigungRepository.antwort|RÜCKWEG")).toBeUndefined();
+    expect(trou(plan, k("GOOD ACTOR"))).toBeUndefined();           // déduit d'un « ok »
+    expect(trou(plan, k("DOUBLE CLICK"))).toBeUndefined();         // nommé, « ok »
+    expect(trou(plan, k("WRONG ACTOR"))).toBeTruthy();
+    expect(trou(plan, k("RÜCKWEG"))).toMatchObject({ grund: "R2", fehlt: ["banc", "ecran"] });
+    // un « ok » ne prouve pas le mauvais acteur que le code refuse
+    const okFaux = rechne([geste({ kontrollen: ["WRONG ACTOR"] })]);
+    expect(trou(okFaux, k("WRONG ACTOR"))).toBeTruthy();
+    expect(fautes(okFaux)).toMatch(/WRONG ACTOR .* « refus »/);
+    // le refus le prouve, et ne prouve pas le bon acteur
+    const refus = rechne([geste({ erwartet: { ergebnis: "refus", motif: "Keine Berechtigung" }, kontrollen: ["WRONG ACTOR"] })]);
+    expect(trou(refus, k("WRONG ACTOR"))).toBeUndefined();
+    expect(trou(refus, k("GOOD ACTOR"))).toBeTruthy();
+    expect(fautes(rechne([geste({ erwartet: { ergebnis: "refus", motif: "x" }, kontrollen: ["GOOD ACTOR"] })]))).toMatch(/GOOD ACTOR .* « ok »/);
+    // « sans objet » (G0) : la porte écrit sans motif, l'essai attend « ok »
+    expect(trou(rechne([geste({ kontrollen: ["MISSING REASON"] })]), k("MISSING REASON"))).toBeUndefined();
+    // le Rückweg se prouve par un autre geste, nommé dans deckt ; la forme « # » vaut la barre
+    expect(normKey(`kontrolle:${ANTWORT}#RÜCKWEG`)).toBe(k("RÜCKWEG"));
+    const rw = rechne([geste(), nu("2026-11-26|mitarbeiter|rw|M01", { deckt: [`kontrolle:${ANTWORT}#RÜCKWEG`] })]);
+    expect(trou(rw, k("RÜCKWEG"))).toBeUndefined();
+    // un contrôle lié à la porte ne se prouve pas par un geste qui ne l'appelle pas
+    const fremd = rechne([nu("2026-11-26|einsatzleiter|x|E", { deckt: [k("DOUBLE CLICK")] })]);
+    expect(trou(fremd, k("DOUBLE CLICK"))).toBeTruthy();
+    expect(fautes(fremd)).toMatch(/DOUBLE CLICK .* appelle aucune porte/);
   });
 
-  it("un module n'est couvert que quand toutes ses portes le sont", () => {
+  it("R1 · une porte nommée par deckt exige que le geste l'appelle ; une faute de frappe ne couvre rien", () => {
+    const tippfehler = rechne([geste({ tor: "bestaetigungRepository.antwrot", kontrollen: [], deckt: [`tor:${ANTWORT}`, `kontrolle:${ANTWORT}#GOOD ACTOR`, "funktion:BE|mitarbeiter|mitarbeiter-schicht-bestaetigen"] })]);
+    expect(trou(tippfehler, `tor:${ANTWORT}`)).toBeTruthy();
+    expect(trou(tippfehler, `kontrolle:${ANTWORT}|GOOD ACTOR`)).toBeTruthy();
+    expect(tippfehler.toreAusserhalbDesRegisters.map((t) => t.tor)).toEqual(["bestaetigungRepository.antwrot"]);
+    expect(tippfehler.ok).toBe(false);
+    expect(fautes(tippfehler)).toMatch(/absente du Gate Sweep/);
+    // une lecture ne couvre pas une porte d'écriture, mais couvre une porte de lecture
+    const lecture = rechne([nu("2026-11-26|einsatzleiter|l|E", { deckt: [`tor:${ANTWORT}`, "tor:bestaetigungRepository.liste"] })]);
+    expect(trou(lecture, `tor:${ANTWORT}`)).toBeTruthy();
+    expect(trou(lecture, "tor:bestaetigungRepository.liste")).toBeUndefined();
+    // des contrôles nommés sans porte appelée, ou sur une porte de lecture, sont des fautes nommées
+    expect(fautes(rechne([nu("2026-11-26|einsatzleiter|k|E", { kontrollen: ["AUDIT"] })]))).toMatch(/sans porte appelée/);
+    expect(fautes(rechne([nu("2026-11-26|einsatzleiter|k|E", { tor: "bestaetigungRepository.liste", kontrollen: ["AUDIT"], lesen: [{ profil: "einsatzleiter", schirm: "plan", anker: "a" }] })]))).toMatch(/porte de lecture/);
+  });
+
+  it("R5 · un module n'est couvert que par toutes ses portes non exclues", () => {
     const plan = rechne([geste()]);
-    expect(trou(plan, "tor:bestaetigungRepository.antwort")).toBeUndefined();
+    expect(trou(plan, `tor:${ANTWORT}`)).toBeUndefined();
     expect(trou(plan, "tor:bestaetigungRepository.liste")).toBeTruthy();
     expect(trou(plan, "modul:bestaetigung")).toBeTruthy();
-    const lecture = geste({ id: "2026-11-26|einsatzleiter|liste|E", uhr: "2026-11-26T13:00", akteur: { profil: "einsatzleiter", konto: "p-vt2609-el" }, tor: null, kontrollen: [], deckt: ["tor:bestaetigungRepository.liste"], lesen: [{ profil: "einsatzleiter", schirm: "plan", anker: "wp-zeile" }], liens: [], kette: undefined, glied: undefined });
+    const lecture = nu("2026-11-26|einsatzleiter|liste|E", { deckt: ["tor:bestaetigungRepository.liste"], lesen: [{ profil: "einsatzleiter", schirm: "plan", anker: "wp-zeile" }] });
     const p2 = rechne([geste(), lecture]);
     expect(trou(p2, "modul:bestaetigung")).toBeUndefined();
     expect(trou(p2, "ansicht:plan")).toBeUndefined();
+    // une porte exclue (signée) ne laisse pas son module trou pour toujours
+    const p3 = rechne([geste()], { ausschluesse: [{ id: "tor:bestaetigungRepository.liste", motif: "essai", signiert: { von: "Wilfrid", am: "2026-10-12" } }] });
+    expect(trou(p3, "modul:bestaetigung")).toBeUndefined();
   });
 
-  it("une lecture couvre l'onglet, la vue, l'écran et le composant par leur ancre, jamais une fonction", () => {
+  it("R3 · une lecture couvre l'onglet, la vue, l'écran et le composant par leur ancre, jamais une fonction", () => {
     const plan = rechne([geste()]);
     expect(trou(plan, "ma-tab:plan")).toBeUndefined();
     expect(trou(plan, "ansicht:plan")).toBeTruthy(); // le Mitarbeiter lit son onglet, pas le Wochenplan
     expect(trou(plan, "komponente:src/modules/x/Karte.jsx")).toBeUndefined();
     const prefix = rechne([geste({ lesen: [{ profil: "mitarbeiter", schirm: "plan", anker: "karte.wahl.b05" }] })]);
     expect(trou(prefix, "komponente:src/modules/x/Karte.jsx")).toBeUndefined();
-    const nurLesen = rechne([geste({ deckt: ["klausel:300"], lesen: [{ profil: "lohn", schirm: "x", anker: "lohn-monat" }] })]);
+    const nurLesen = rechne([nu("2026-11-26|lohn|l|L", { lesen: [{ profil: "lohn", schirm: "x", anker: "lohn-monat" }] })]);
     expect(trou(nurLesen, "funktion:BE|lohn|lohn-monat")).toBeTruthy();
+    expect(nurLesen.schirmeAusserhalbDesInventars).toEqual([{ schirm: "x", lesungen: 1 }]);
   });
 
-  it("liens, maillons, couples et comptes : couverts par le geste qui les joue", () => {
+  it("liens, maillons et comptes : couverts par le geste qui les joue", () => {
     const plan = rechne([geste()]);
     expect(trou(plan, "lien:L1")).toBeUndefined();
     expect(plan.transversalitaet["BE|mitarbeiter|mitarbeiter-schicht-bestaetigen"]).toEqual({ liens: 1, beide: 1 });
     expect(trou(plan, "kette:T1|1")).toBeUndefined();
     expect(trou(plan, "kette:T1|2")).toBeTruthy();
-    expect(trou(plan, "profil-modul:mitarbeiter|plan")).toBeUndefined();
     expect(trou(plan, "konto:M01")).toBeUndefined();
     expect(trou(plan, "konto:M02")).toBeTruthy();
     expect(KONTEN).toHaveLength(15);
   });
 
-  it("les jours : une perturbation par jour sur trois lieux, chaque profil chaque jour ouvré", () => {
+  it("R5 · le travail de chaque profil : son menu, ses tâches, ses refus, jamais par la lecture d'un autre", () => {
+    const plan = rechne([geste()]);
+    expect(trou(plan, "profil-modul:mitarbeiter|plan")).toBeUndefined();      // il lit son onglet Plan
+    expect(trou(plan, "profil-modul:einsatzleiter|plan")).toBeTruthy();
+    // un « ok » de Lohn pendant que l'Einsatzleiter lit le plan ne couvre pas « lohn dans plan »
+    const autre = rechne([geste({ id: "2026-11-26|lohn|x|L", akteur: { profil: "lohn", konto: "p-rolle-lohn" }, lesen: [{ profil: "einsatzleiter", schirm: "plan", anker: "a" }], liens: [], kette: undefined, glied: undefined })]);
+    expect(trou(autre, "profil-modul:lohn|plan")).toBeTruthy();
+    expect(trou(autre, "profil-modul:einsatzleiter|plan")).toBeUndefined(); // sa propre lecture le couvre
+    // les tâches de deux profils au même id restent deux tâches
+    expect(PROFIL.aufgaben.map((a) => `${a.profil}|${a.id}`)).toEqual(["einsatzleiter|tag-1", "mitarbeiter|tag-1"]);
+    expect(trou(plan, "aufgabe:mitarbeiter|tag-1")).toMatchObject({ fehlt: ["banc", "ecran"], profile: ["mitarbeiter"] });
+    const v3 = nu("2026-11-26|einsatzleiter|plan|0", { uhr: "2026-11-26T06:00", herkunft: "DREHBUCH-14-TAGE.json#2026-11-26/einsatzleiter/0" });
+    const aufgabe = geste({ id: "2026-11-26|mitarbeiter|tag#deckung", aufgabe: ["tag-1"] });
+    const refusOhne = geste({ id: "2026-11-26|einsatzleiter|refus#deckung", uhr: "2026-11-26T07:00", akteur: { profil: "einsatzleiter", konto: "p-rolle-einsatzleiter" }, erwartet: { ergebnis: "refus", motif: "Monat geschlossen" }, kontrollen: [], liens: [], kette: undefined, glied: undefined });
+    const p2 = rechne([geste(), v3, aufgabe, refusOhne]);
+    expect(trou(p2, "profil-modul:einsatzleiter|plan")).toBeUndefined();
+    expect(trou(p2, "aufgabe:mitarbeiter|tag-1")).toBeUndefined();
+    expect(trou(p2, "aufgabe:einsatzleiter|tag-1")).toBeTruthy();
+    expect(trou(p2, `profil-refus:einsatzleiter|${ANTWORT}`)).toBeTruthy(); // un refus qui ne dit pas « mauvais acteur »
+    const p3 = rechne([{ ...refusOhne, erwartet: { ergebnis: "refus", motif: "Keine Berechtigung" }, kontrollen: ["WRONG ACTOR"] }]);
+    expect(trou(p3, `profil-refus:einsatzleiter|${ANTWORT}`)).toBeUndefined();
+  });
+
+  it("R5 · les jours : une perturbation sur trois lieux réels, chaque profil chaque jour ouvré", () => {
     const tage = fensterTage();
     expect(tage).toHaveLength(21);
     expect(tage.filter((t) => t.werktag)).toHaveLength(15);
-    const st = (n, lesen) => geste({ id: `2026-11-26|einsatzleiter|stoerung|${n}`, quelle: "stoerung", uhr: `2026-11-26T0${n}:00`, akteur: { profil: "einsatzleiter", konto: "p-vt2609-el" }, tor: null, kontrollen: [], deckt: ["klausel:300"], liens: [], kette: undefined, glied: undefined, lesen });
-    const zwei = rechne([st(6, [{ profil: "lohn", schirm: "lohnmonat", anker: "a" }, { profil: "verwaltung", schirm: "dokumente", anker: "b" }])]);
+    const st = (n, over) => nu(`2026-11-26|einsatzleiter|stoerung|${n}`, { quelle: "stoerung", uhr: `2026-11-26T0${n}:00`, ...over });
+    // des noms d'écran inventés ne sont pas des lieux
+    const faux = rechne([st(6, { lesen: [{ profil: "lohn", schirm: "xx", anker: "a" }, { profil: "lohn", schirm: "yy", anker: "b" }, { profil: "lohn", schirm: "zz", anker: "c" }] })]);
+    expect(trou(faux, "tag-stoerung:2026-11-26")).toMatchObject({ orte: { banc: 0, ecran: 0 } });
+    const zwei = rechne([st(6, { lesen: [{ profil: "lohn", schirm: "lohnmonat", anker: "a" }, { profil: "lohn", schirm: "zeiterfassung", anker: "df-volet-zeit" }] })]);
     expect(trou(zwei, "tag-stoerung:2026-11-26")).toMatchObject({ orte: { banc: 2, ecran: 2 } });
-    const drei = rechne([st(6, [{ profil: "lohn", schirm: "lohnmonat", anker: "a" }, { profil: "verwaltung", schirm: "dokumente", anker: "b" }]), st(7, [{ profil: "fuhrpark", schirm: "fzliste", anker: "c" }])]);
-    expect(trou(drei, "tag-stoerung:2026-11-26")).toBeUndefined();
+    const drei = rechne([
+      st(6, { lesen: [{ profil: "lohn", schirm: "lohnmonat", anker: "a" }, { profil: "lohn", schirm: "zeiterfassung", anker: "b" }] }),
+      st(7, { tor: "bestaetigungRepository.liste", deckt: ["tor:bestaetigungRepository.liste"], lesen: [{ profil: "einsatzleiter", schirm: "plan", anker: "c" }] }),
+    ]);
+    expect(trou(drei, "tag-stoerung:2026-11-26")).toBeUndefined(); // lohnmonat, zeiterfassung, plan, module bestaetigung
     expect(trou(drei, "tag-profil:2026-11-26|einsatzleiter")).toBeUndefined();
     expect(trou(drei, "tag-profil:2026-11-26|lohn")).toBeTruthy();
     expect(trou(drei, "tag-profil:2026-11-28|lohn")).toBeUndefined(); // samedi : pas exigé
   });
 
-  it("une source absente n'est pas un zéro, une exclusion ne vaut que signée, un renvoi inconnu se nomme", () => {
+  it("R6 · une source absente ou illisible n'est pas un zéro ; une exclusion ne vaut que signée par Wilfrid ; un renvoi inconnu se nomme", () => {
     const ohne = planBerechnen({ inventar: INVENTAR, gateSweep: GATE_SWEEP, gesten: [geste()], liens: null, profile: null, ketten: KETTEN });
     expect(ohne.fehlendeQuellen).toEqual(["liens", "profile"]);
     expect(ohne.familien.lien.gesamt).toBe(0);
     expect(ohne.unbekannteVerweise).toEqual([]); // le lien L1 n'est pas « inconnu » tant que la source manque
-    // une source lue dont aucun élément ne sort (enveloppe inconnue) est absente, pas zéro
     const leer = rechne([geste()], { liens: liensNormalisieren({ kanten_unbekannt: [{ id: "x" }] }), profile: profileNormalisieren({ irgendwas: 1 }) });
     expect(leer.fehlendeQuellen).toEqual(["liens", "profile"]);
     expect(leer.ok).toBe(false);
+    expect(planBerechnen({ inventar: INVENTAR, gateSweep: GATE_SWEEP, gesten: [], liens: LIENS, profile: PROFIL, ketten: [] }).fehlendeQuellen).toEqual(["ketten"]);
     const aus = rechne([geste()], { ausschluesse: [
       { id: "funktion:BE|lohn|lohn-monat", motif: "décision", signiert: { von: "Wilfrid", am: "2026-10-12" } },
       { id: "ansicht:plan", motif: "pas encore signé" },
+      { id: "ansicht:lohnmonat", motif: "signé par un autre", signiert: { von: "agent K11", am: "demain" } },
     ] });
     expect(trou(aus, "funktion:BE|lohn|lohn-monat")).toBeUndefined();
     expect(aus.familien.funktion.ausgeschlossen).toBe(1);
     expect(trou(aus, "ansicht:plan")).toBeTruthy();
-    expect(aus.ausschluesse.nichtAngewendet).toEqual([{ id: "ansicht:plan", motif: "pas encore signé", grund: "non signée" }]);
+    expect(trou(aus, "ansicht:lohnmonat")).toBeTruthy();
+    expect(aus.ausschluesse.nichtAngewendet.map((x) => x.id)).toEqual(["ansicht:plan", "ansicht:lohnmonat"]);
+    expect(aus.ausschluesse.nichtAngewendet[1].grund).toMatch(/Wilfrid/);
     const faux = rechne([geste({ deckt: ["funktion:n-existe-pas", "klausel:198"] })]);
     expect(faux.unbekannteVerweise).toEqual([{ geste: geste().id, verweis: "funktion:n-existe-pas" }]);
     expect(faux.nichtZuDecken.map((x) => x.key)).toEqual(["klausel:198"]);
   });
 
+  it("une forme inattendue d'un geste est une faute nommée, jamais une chute du plan", () => {
+    const plan = rechne([geste({ lesen: { profil: "x" }, kontrollen: "DOUBLE CLICK", liens: { a: 1 } })]);
+    expect(fautes(plan)).toMatch(/lesen n'est pas une liste/);
+    expect(fautes(plan)).toMatch(/kontrollen n'est pas une liste/);
+    expect(fautes(plan)).toMatch(/liens n'est pas une liste/);
+    expect(plan.ok).toBe(false);
+  });
+
   it("le plan se ferme quand tout est couvert des deux côtés", () => {
-    const klein = { elemente: [INVENTAR.elemente[0]] };
+    const klein = { elemente: [INVENTAR.elemente[0], ...["a", "b", "c"].map((id) => ({ art: "ansicht", id, titel: id, profile: ["einsatzleiter"] }))] };
     const gs = { tore: [{ ...GATE_SWEEP.tore[0], kontrollen: { "GOOD ACTOR": { stand: "gruen" } } }] };
-    const tage = fensterTage();
     const gesten = [];
-    for (const t of tage) {
+    const F = "funktion:BE|mitarbeiter|mitarbeiter-schicht-bestaetigen";
+    for (const t of fensterTage()) {
       const tag = t.tag;
-      for (let n = 0; n < 3; n++) gesten.push({ id: `${tag}|einsatzleiter|stoerung|${n}`, tag, uhr: `${tag}T0${n + 5}:00`, akteur: { profil: "einsatzleiter", konto: "p-vt2609-el" }, quelle: "stoerung", tor: null, erwartet: { ergebnis: "ok" }, lesen: [{ profil: "einsatzleiter", schirm: `ort-${n}`, anker: "x" }], deckt: ["funktion:BE|mitarbeiter|mitarbeiter-schicht-bestaetigen"], text: "perturbation" });
+      ["a", "b", "c"].forEach((ort, n) => gesten.push(nu(`${tag}|einsatzleiter|stoerung|${n}`, { uhr: `${tag}T0${n + 5}:00`, quelle: "stoerung", lesen: [{ profil: "einsatzleiter", schirm: ort, anker: "x" }], deckt: [F] })));
       if (t.werktag) for (const p of ["master", "gf", "teamleiter", "einsatzleiter", "lohn", "verwaltung", "material", "fuhrpark", "kraftstoff", "unterkunft", "fahrgemeinschaft", "statistiker", "lnb", "projektmanager", "qm", "mitarbeiter"])
-        gesten.push({ id: `${tag}|${p}|tag`, tag, uhr: `${tag}T09:00`, akteur: { profil: p, konto: p === "mitarbeiter" ? "p-vt2609-m01" : `p-${p}` }, quelle: "deckung", tor: null, erwartet: { ergebnis: "ok" }, lesen: [{ profil: p, schirm: "s", anker: "a" }], deckt: ["funktion:BE|mitarbeiter|mitarbeiter-schicht-bestaetigen"], text: "journée" });
+        gesten.push(nu(`${tag}|${p}|tag`, { uhr: `${tag}T09:00`, quelle: "deckung", akteur: { profil: p, konto: p === "mitarbeiter" ? "p-vt2609-m01" : `p-rolle-${p}` }, deckt: [F] }));
     }
-    KONTEN.forEach((m, i) => gesten.push(geste({ id: `2026-11-26|mitarbeiter|schicht-bestaetigen|${m}`, akteur: { profil: "mitarbeiter", konto: `p-vt2609-${m.toLowerCase()}` }, kontrollen: [], liens: ["L1"], kette: "T1", glied: (i % 2) + 1, lesen: [] , tor: "bestaetigungRepository.antwort" })));
+    KONTEN.forEach((m, i) => gesten.push(geste({ id: `2026-11-26|mitarbeiter|schicht-bestaetigen|${m}`, akteur: { profil: "mitarbeiter", konto: `p-vt2609-${m.toLowerCase()}` }, kontrollen: [], kette: "T1", glied: (i % 2) + 1, lesen: [] })));
     const plan = planBerechnen({ inventar: klein, gateSweep: gs, gesten, liens: LIENS, profile: profileNormalisieren({ paare: [{ profil: "mitarbeiter", modul: "bestaetigung" }] }), ketten: KETTEN });
     expect(Object.values(plan.trous.parFamille).flat().map((t) => t.key)).toEqual([]);
+    expect(plan.unbekannteVerweise).toEqual([]);
     expect(plan.trous.gesamt).toBe(0);
     expect(plan.ok).toBe(true);
     expect(ausgangsCode(plan)).toBe(0);
     for (const f of FAMILIEN) expect(plan.familien[f].trous).toBe(0);
   });
 
-  it("les sources tolérantes : liens, couples et chaînes lus sous leurs formes probables", () => {
+  it("les sources tolérantes : liens, profils et chaînes lus sous leurs formes probables", () => {
     expect(liensNormalisieren({ liens: [{ id: "a", von: { modul: "kraftstoff", funktion: "F1" }, nach: { modul: "lohn" } }, { von: "x" }] }))
       .toEqual({ liste: [{ id: "a", titel: "kraftstoff › lohn", funktionen: ["F1"] }], ohneId: 1 });
     expect(profileNormalisieren({ paare: [{ profil: "qm", modul: "audit" }] }).paare).toEqual([{ profil: "qm", modul: "audit", ansichten: [], v3: [] }]);
-    expect(PROFIL.aufgaben).toEqual([{ id: "mitarbeiter-tag-1", profil: "mitarbeiter", takt: "tag", titel: "confirmer ses Schichten", v3: [] }]);
-    expect(PROFIL.verweigert).toEqual([{ profil: "einsatzleiter", tor: "bestaetigungRepository.antwort", modul: "plan" }]);
+    expect(PROFIL.verweigert).toEqual([{ profil: "einsatzleiter", tor: ANTWORT, modul: "plan" }]);
     const k = kettenAusKonzept("| T17 Une personne arrive | Embauche › documents › première Schicht ; Austritt › dernière paie | mesure |");
     expect(k.T17.glieder).toEqual(["Embauche", "documents", "première Schicht", "Austritt", "dernière paie"]);
     const b = kettenBauen({ konzept3: "| T1 Une Schicht | a › b | m |", drehbuchV3: { tage: [{ profile: { el: [{ kette: "T1", maillon: 3 }] } }] } });
     expect(b).toEqual([{ id: "T1", name: "Une Schicht", konzept: 2, drehbuchV3: 3, glieder: ["a", "b", "maillon 3 (numéroté par le Drehbuch v3)"] }]);
-  });
-
-  it("le travail de chaque profil : menu par geste ou renvoi v3, tâche nommée, refus essayé", () => {
-    const plan = rechne([geste()]);
-    expect(trou(plan, "profil-modul:mitarbeiter|plan")).toBeUndefined();      // le Mitarbeiter joue dans son onglet Plan
-    expect(trou(plan, "profil-modul:einsatzleiter|plan")).toBeTruthy();
-    expect(trou(plan, "aufgabe:mitarbeiter-tag-1")).toMatchObject({ fehlt: ["banc", "ecran"], profile: ["mitarbeiter"] });
-    expect(trou(plan, "profil-refus:einsatzleiter|bestaetigungRepository.antwort")).toBeTruthy();
-    const v3 = geste({ id: "2026-11-26|einsatzleiter|plan|0", uhr: "2026-11-26T06:00", herkunft: "DREHBUCH-14-TAGE.json#2026-11-26/einsatzleiter/0", akteur: { profil: "einsatzleiter", konto: "p-rolle-einsatzleiter" }, tor: null, kontrollen: [], deckt: ["klausel:300"], lesen: [{ profil: "lohn", schirm: "x", anker: "y" }], liens: [], kette: undefined, glied: undefined });
-    const aufgabe = geste({ id: "2026-11-26|mitarbeiter|tag#deckung", aufgabe: ["mitarbeiter-tag-1"] });
-    const refus = geste({ id: "2026-11-26|einsatzleiter|refus#deckung", uhr: "2026-11-26T07:00", akteur: { profil: "einsatzleiter", konto: "p-rolle-einsatzleiter" }, erwartet: { ergebnis: "refus", motif: "Keine Berechtigung" }, kontrollen: ["WRONG ACTOR"], liens: [], kette: undefined, glied: undefined });
-    const p2 = rechne([geste(), v3, aufgabe, refus]);
-    expect(trou(p2, "profil-modul:einsatzleiter|plan")).toBeUndefined();
-    expect(trou(p2, "aufgabe:mitarbeiter-tag-1")).toBeUndefined();
-    expect(trou(p2, "profil-refus:einsatzleiter|bestaetigungRepository.antwort")).toBeUndefined();
   });
 
   it("un nom du LAUF 3 rangé ailleurs aujourd'hui est suivi, et « kette:T1 » seul n'est pas un renvoi inconnu", () => {
@@ -253,6 +325,13 @@ describe("LAUF 4 · deckung-plan version 4 (Wortlaut 540)", () => {
     expect(plan.unbekannteVerweise).toEqual([]);
   });
 
+  it("une porte absente du Gate Sweep, appelée par le geste, est un constat à part et pas un trou", () => {
+    const plan = rechne([geste(), geste({ id: "2026-11-26|mitarbeiter|feierabend|M01", uhr: "2026-11-26T19:00", tor: "App.mutiereAnwesen", deckt: ["tor:App.mutiereAnwesen", "funktion:BE|mitarbeiter|mitarbeiter-schicht-bestaetigen"], kontrollen: [], liens: [], kette: undefined, glied: undefined })]);
+    expect(plan.toreAusserhalbDesRegisters).toEqual([{ tor: "App.mutiereAnwesen", gesten: 1, beispiel: "2026-11-26|mitarbeiter|feierabend|M01" }]);
+    expect(plan.unbekannteVerweise).toEqual([]);
+    expect(Object.values(plan.trous.parFamille).flat().some((t) => t.key.includes("mutiereAnwesen"))).toBe(false);
+  });
+
   it("l'écriture : une ligne par élément de liste, et le texte se relit en JSON identique", () => {
     const plan = rechne([geste()]);
     const text = planText(plan);
@@ -261,10 +340,21 @@ describe("LAUF 4 · deckung-plan version 4 (Wortlaut 540)", () => {
     expect(zeile && JSON.parse(zeile.trim().replace(/,$/, ""))).toMatchObject({ key: "funktion:BE|lohn|lohn-monat", fehlt: ["banc", "ecran"] });
   });
 
-  it("une porte absente du Gate Sweep n'est ni un trou ni un renvoi inconnu : elle est listée à part, comme un constat", () => {
-    const plan = rechne([geste(), geste({ id: "2026-11-26|mitarbeiter|feierabend|M01", uhr: "2026-11-26T19:00", tor: "App.mutiereAnwesen", kontrollen: [], liens: [], kette: undefined, glied: undefined })]);
-    expect(plan.toreAusserhalbDesRegisters).toEqual([{ tor: "App.mutiereAnwesen", gesten: 1, beispiel: "2026-11-26|mitarbeiter|feierabend|M01" }]);
-    expect(plan.unbekannteVerweise).toEqual([]);
-    expect(Object.values(plan.trous.parFamille).flat().some((t) => t.key.includes("mutiereAnwesen"))).toBe(false);
+  it("l'inventaire : le composant racine « export default function App » et ses ancres sont à lui, pas au voisin", () => {
+    const app = [
+      "function WelcomeSplash({name}){",
+      '  return <div data-anker="splash.tor"/>;',
+      "}",
+      "export default function App(){",
+      '  return <div data-anker="plan.import-vorschau"/>;',
+      "}",
+      "async function Lade(){ return 1; }",
+    ].join("\n");
+    const k = appKomponenten(app);
+    expect(k.map((x) => x.name)).toEqual(["WelcomeSplash", "App", "Lade"]);
+    expect(ankerAus(k[0].code)).toEqual(["splash.tor"]);
+    expect(ankerAus(k[1].code)).toEqual(["plan.import-vorschau"]);
+    // un sélecteur n'est pas une ancre ; les deux branches d'un ternaire en sont
+    expect(ankerAus('q(`[data-anker="${a}"]`); x(\'[data-anker="\' + anker + \'"]\'); <p data-anker={ok ? "a.ja" : "a.nein"}/>')).toEqual(["a.ja", "a.nein"]);
   });
 });

@@ -70,26 +70,39 @@ const lesen = (repo, p) => readFileSync(join(repo, p), "utf8").replace(/\r\n/g, 
 const nachId = (a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
 const einmalig = (l) => [...new Set(l)].sort();
 
-/** Les ancres qu'un morceau de code porte : littérales, ou préfixe bâti suivi de « * ». */
+/** Une ancre est un nom simple : lettres, chiffres, points, tirets, soulignés. Un morceau de
+ *  sélecteur (`${a}`, `' + anker + '`) n'en est pas une. */
+const ANKER = /^[A-Za-z0-9][A-Za-z0-9._\-]*$/;
+/** Les ancres qu'un morceau de code porte : littérales, les deux branches d'un ternaire littéral,
+ *  ou un préfixe bâti suivi de « * ». Un sélecteur `[data-anker="…"]` n'est pas une ancre portée. */
 export function ankerAus(code) {
   const a = new Set();
-  for (const m of code.matchAll(/data-anker=(?:"([^"]+)"|\{"([^"]+)"\}|\{'([^']+)'\})/g)) a.add(m[1] || m[2] || m[3]);
-  for (const m of code.matchAll(/data-anker=\{\s*["'`]([^"'`$]+)["'`]\s*\+/g)) a.add(m[1] + "*");
-  for (const m of code.matchAll(/data-anker=\{`([^`$]+)\$\{/g)) a.add(m[1] + "*");
-  for (const m of code.matchAll(/\banker="([^"]+)"/g)) a.add(m[1]);
+  const nimm = (x) => { if (x && ANKER.test(x)) a.add(x); };
+  const nimmPraefix = (x) => { if (x && /^[A-Za-z0-9][A-Za-z0-9._\-]*$/.test(x)) a.add(x + "*"); };
+  for (const m of code.matchAll(/(\[?)data-anker=(?:"([^"]+)"|\{"([^"]+)"\}|\{'([^']+)'\})/g)) if (!m[1]) nimm(m[2] || m[3] || m[4]);
+  for (const m of code.matchAll(/data-anker=\{[^{}]*?\?\s*"([^"]+)"\s*:\s*"([^"]+)"\s*\}/g)) { nimm(m[1]); nimm(m[2]); }
+  for (const m of code.matchAll(/data-anker=\{\s*["'`]([^"'`$]+)["'`]\s*\+/g)) nimmPraefix(m[1]);
+  for (const m of code.matchAll(/data-anker=\{`([^`$]+)\$\{/g)) nimmPraefix(m[1]);
+  for (const m of code.matchAll(/\banker="([^"]+)"/g)) nimm(m[1]);
   return [...a].sort();
 }
 
-/** Les composants de haut niveau d'App.jsx : nom, ligne de début, corps. */
+/** Les composants de haut niveau d'App.jsx : nom, ligne de début, corps. Un composant commence à
+ *  `function X(` (avec `export`, `export default`, `async`) et finit à sa première ligne `}` en
+ *  colonne 0, ou au composant suivant : la racine `export default function App` est le sien, et
+ *  ses ancres ne passent pas au composant qui la précède. */
 export function appKomponenten(app) {
   const zeilen = app.split("\n");
   const starts = [];
   zeilen.forEach((z, i) => {
-    const m = z.match(/^(?:export\s+)?function\s+([A-Z][A-Za-z0-9]*)\s*\(/);
+    const m = z.match(/^(?:export\s+(?:default\s+)?)?(?:async\s+)?function\s+([A-Z][A-Za-z0-9]*)\s*\(/);
     if (m) starts.push({ name: m[1], zeile: i + 1 });
   });
   return starts.map((s, k) => {
-    const bis = k + 1 < starts.length ? starts[k + 1].zeile - 1 : zeilen.length;
+    const naechster = k + 1 < starts.length ? starts[k + 1].zeile - 1 : zeilen.length;
+    let bis = naechster;
+    if (!/}\s*;?\s*$/.test(zeilen[s.zeile - 1]) || /\{\s*$/.test(zeilen[s.zeile - 1]))
+      for (let i = s.zeile; i < naechster; i++) if (/^}/.test(zeilen[i])) { bis = i + 1; break; }
     return { ...s, bis, code: zeilen.slice(s.zeile - 1, bis).join("\n") };
   });
 }
@@ -111,9 +124,18 @@ export function inventar({ repo = RACINE, DISPO_ALLOW } = {}) {
     if (!g) continue;
     for (const m of zeile.matchAll(/\["([a-z0-9_]+)","([^"]+)"/g)) { libelle[m[1]] = m[2]; gruppe[m[1]] = g[1]; }
   }
-  // La vue rendue par un composant : `view==="x"&&<Comp`.
+  // Les composants qu'une vue rend : après `{view==="x"&&` ou `{[…].includes(view)&&`, le premier
+  // `<Composant` de la ligne ou des trois suivantes (un `<div data-anker…>` d'enveloppe est sauté).
   const sichtKomp = {};
-  for (const m of app.matchAll(/view==="([a-z0-9_]+)"\s*&&\s*<([A-Z][A-Za-z0-9]*)/g)) (sichtKomp[m[1]] ||= new Set()).add(m[2]);
+  const appZeilen = app.split("\n");
+  appZeilen.forEach((z, i) => {
+    const bed = z.match(/\{\s*view===?"([a-z0-9_]+)"\s*&&/) || z.match(/\{\s*(\[[^\]]*\])\.includes\(view\)\s*&&/);
+    if (!bed) return;
+    const sichten = bed[1].startsWith("[") ? [...bed[1].matchAll(/"([a-z0-9_]+)"/g)].map((m) => m[1]) : [bed[1]];
+    const rest = [z.slice(bed.index + bed[0].length), ...appZeilen.slice(i + 1, i + 4)].join("\n");
+    const k = rest.match(/<([A-Z][A-Za-z0-9]*)/);
+    if (k) for (const v of sichten) (sichtKomp[v] ||= new Set()).add(k[1]);
+  });
   const kompSichten = {};
   for (const [v, s] of Object.entries(sichtKomp)) for (const k of s) (kompSichten[k] ||= new Set()).add(v);
 

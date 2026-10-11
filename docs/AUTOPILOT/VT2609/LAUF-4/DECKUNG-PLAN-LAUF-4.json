@@ -3,7 +3,7 @@
  "version": 4,
  "ok": false,
  "resume": [
-  "Le plan est ouvert : 8074 trou(s).",
+  "Le plan est ouvert : 8075 trou(s).",
   "Gestes lus : 2 (v3 2) ; jouables au banc seulement 0, à l'écran seulement 1, d'aucun côté 0.",
   "funktion : 765 à couvrir, 1 au banc et à l'écran, 1 au banc, 2 à l'écran, 764 trou(s).",
   "tor-schreiben : 502 à couvrir, 1 au banc et à l'écran, 1 au banc, 1 à l'écran, 501 trou(s).",
@@ -13,7 +13,7 @@
   "ansicht : 76 à couvrir, 0 au banc et à l'écran, 0 au banc, 0 à l'écran, 76 trou(s).",
   "ma-tab : 7 à couvrir, 1 au banc et à l'écran, 1 au banc, 1 à l'écran, 6 trou(s).",
   "schirm-p5 : 52 à couvrir, 0 au banc et à l'écran, 0 au banc, 0 à l'écran, 52 trou(s).",
-  "komponente : 275 à couvrir, 0 au banc et à l'écran, 0 au banc, 0 à l'écran, 275 trou(s).",
+  "komponente : 276 à couvrir, 0 au banc et à l'écran, 0 au banc, 0 à l'écran, 276 trou(s).",
   "klausel : 260 à couvrir, 0 au banc et à l'écran, 0 au banc, 0 à l'écran, 260 trou(s).",
   "lien : source absente, rien n'est compté.",
   "kette : 159 à couvrir, 1 au banc et à l'écran, 1 au banc, 2 à l'écran, 158 trou(s).",
@@ -27,7 +27,7 @@
   "Tenues à part, sans geste : 89 clause(s) de procédure, 2 clause(s) remplacée(s)."
  ],
  "quellen": {
-  "inventar": {"datei":"docs/AUTOPILOT/VT2609/LAUF-4/APP-STRUKTUR-LAUF-4.json","elemente":1526,"abdeckungErzeugt":"2026-10-08T18:56:38.887Z"},
+  "inventar": {"datei":"docs/AUTOPILOT/VT2609/LAUF-4/APP-STRUKTUR-LAUF-4.json","elemente":1527,"abdeckungErzeugt":"2026-10-08T18:56:38.887Z"},
   "gateSweep": {"datei":"src/diagnose/gate-sweep.json","erzeugtAm":"2026-10-10T08:32:31.063Z","tore":661},
   "liens": "absente",
   "profile": "absente",
@@ -36,12 +36,12 @@
   "ausschluesse": "aucune"
  },
  "regeln": [
-  "R1 Un geste couvre ce que nomme son deckt, sa porte (tor), les contrôles de cette porte qu'il nomme (kontrollen), ses liens (liens) et son maillon (kette, glied). Un nom de l'inventaire du LAUF 3 que le code range ailleurs est suivi (aliase).",
-  "R2 GOOD ACTOR se déduit d'un geste qui appelle une porte d'écriture et attend « ok » ; aucun autre contrôle ne se déduit.",
-  "R3 Une lecture couvre la vue ou l'onglet nommé par son schirm, l'écran P5 et le composant qui portent son anker ; une fonction ne se couvre jamais par une lecture.",
-  "R4 Un geste non jouable d'un côté (banc ou ecran à spielbar false) ne couvre pas cette colonne ; sans déclaration, il est jouable des deux côtés.",
-  "R5 Familles déduites : un module quand toutes ses portes sont couvertes ; un couple profil et menu quand ce profil y joue un geste « ok » ou y lit, ou qu'un geste converti de ses renvois v3 le joue ; une tâche quand un geste de ce profil la nomme (aufgabe) ou vient de ses renvois v3 ; un refus relevé quand ce profil essaie la porte et attend « refus » ; un compte quand il joue ; un jour quand sa perturbation touche au moins trois lieux ; chaque jour ouvré et chaque profil quand ce profil y joue en acteur.",
-  "R6 Un trou est un élément à qui il manque le banc ou l'écran ; procédure et clauses remplacées sont tenues à part ; une exclusion ne vaut que signée."
+  "R1 Un geste couvre ce que nomme son deckt, sa porte (tor), les contrôles de cette porte qu'il nomme (kontrollen), ses liens (liens) et son maillon (kette, glied). Une porte d'écriture nommée par deckt exige que le geste l'appelle, ou appelle une porte connue qui la cascade ; une porte de lecture se couvre par une lecture. Un nom de l'inventaire du LAUF 3 que le code range ailleurs est suivi (aliase).",
+  "R2 Un contrôle se prouve par l'appel de sa porte (sauf RÜCKWEG, NOTIFICATION et AUDIT, qu'un autre geste peut prouver) et par l'attendu juste : WRONG ACTOR, LIVE RIGHT REMOVED, CLOSED MONTH, MISSING REASON et STALE VERSION/CAS que le code tient (gruen) par un « refus » ; GOOD ACTOR, DOUBLE CLICK, IDEMPOTENCE et RÜCKWEG par un « ok ». GOOD ACTOR se déduit d'un « ok » sur une porte d'écriture ; aucun autre contrôle ne se déduit. Un contrôle nommé qui ne tient pas ces règles est une faute nommée.",
+  "R3 Une lecture couvre la vue ou l'onglet nommé par son schirm, l'écran P5 et le composant qui portent son anker. Une fonction ne se couvre jamais par l'ancre d'une lecture : seulement par le deckt du geste qui la joue.",
+  "R4 Un geste couvre une colonne quand ce côté n'est pas déclaré ou l'est par { spielbar: true } ; toute autre forme (false, spielbar en texte) ne la couvre pas et se nomme comme une faute.",
+  "R5 Familles déduites : un module quand toutes ses portes non exclues sont couvertes ; un couple profil et menu quand ce profil y joue un geste « ok » (sa porte, une vue de son deckt, une vue qu'il lit lui-même) ou y lit, ou qu'un geste converti de ses renvois v3 le joue ; une tâche quand un geste de ce profil la nomme (aufgabe) ou vient de ses renvois v3 ; un refus relevé quand ce profil essaie la porte, attend « refus » et nomme WRONG ACTOR ; un compte quand il joue ; un jour quand ses gestes stoerung touchent au moins trois lieux de l'inventaire ou du Gate Sweep ; chaque jour ouvré et chaque profil quand ce profil y joue en acteur.",
+  "R6 Un trou est un élément à qui il manque le banc ou l'écran ; procédure et clauses remplacées sont tenues à part ; une exclusion ne vaut que signée par Wilfrid et datée."
  ],
  "familien": {
   "funktion": {"gesamt":765,"ausgeschlossen":0,"banc":1,"ecran":2,"beide":1,"trous":764},
@@ -52,7 +52,7 @@
   "ansicht": {"gesamt":76,"ausgeschlossen":0,"banc":0,"ecran":0,"beide":0,"trous":76},
   "ma-tab": {"gesamt":7,"ausgeschlossen":0,"banc":1,"ecran":1,"beide":1,"trous":6},
   "schirm-p5": {"gesamt":52,"ausgeschlossen":0,"banc":0,"ecran":0,"beide":0,"trous":52},
-  "komponente": {"gesamt":275,"ausgeschlossen":0,"banc":0,"ecran":0,"beide":0,"trous":275},
+  "komponente": {"gesamt":276,"ausgeschlossen":0,"banc":0,"ecran":0,"beide":0,"trous":276},
   "klausel": {"gesamt":260,"ausgeschlossen":0,"banc":0,"ecran":0,"beide":0,"trous":260},
   "lien": {"gesamt":0,"ausgeschlossen":0,"banc":0,"ecran":0,"beide":0,"trous":0},
   "kette": {"gesamt":159,"ausgeschlossen":0,"banc":1,"ecran":2,"beide":1,"trous":158},
@@ -849,9 +849,9 @@
   "nichtAngewendet": []
  },
  "trous": {
-  "gesamt": 8074,
-  "ohneTag": 7812,
-  "ohneProfil": 6925,
+  "gesamt": 8075,
+  "ohneTag": 7813,
+  "ohneProfil": 6926,
   "parJour": {
    "2026-11-26": [
     "funktion:BE|mitarbeiter|mitarbeiter-vorschuss",
@@ -4430,6 +4430,7 @@
     {"key":"komponente:src/legacy/App.jsx#AdressePruefChip","fehlt":["banc","ecran"]},
     {"key":"komponente:src/legacy/App.jsx#Antraege","fehlt":["banc","ecran"]},
     {"key":"komponente:src/legacy/App.jsx#AntragModal","fehlt":["banc","ecran"]},
+    {"key":"komponente:src/legacy/App.jsx#App","fehlt":["banc","ecran"]},
     {"key":"komponente:src/legacy/App.jsx#Avatar","fehlt":["banc","ecran"]},
     {"key":"komponente:src/legacy/App.jsx#Bilanz","fehlt":["banc","ecran"]},
     {"key":"komponente:src/legacy/App.jsx#BstManuell","fehlt":["banc","ecran"]},

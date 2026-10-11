@@ -10,23 +10,23 @@
   "urteilBis": 547
  },
  "summe": {
-  "elemente": 1526,
+  "elemente": 1527,
   "ansicht": 76,
   "ansichtMenu": 68,
   "ansichtOnglet": 8,
   "maTab": 7,
   "schirmP5": 52,
   "funktion": 765,
-  "komponente": 275,
+  "komponente": 276,
   "komponenteModules": 186,
   "komponenteGeteilt": 24,
-  "komponenteApp": 65,
+  "komponenteApp": 66,
   "klausel": 351,
   "klauselVerhalten": 260,
   "klauselProzedur": 89,
   "klauselErsetzt": 2,
   "klauselNichtBeurteilt": 0,
-  "zuDecken": 1435,
+  "zuDecken": 1436,
   "funktionErgebnis": {
    "funktionen": 765,
    "ausDokument": 469,
@@ -127,7 +127,9 @@
     "unterkunft",
     "verwaltung"
    ],
-   "komponenten": []
+   "komponenten": [
+    "NkRegister"
+   ]
   },
   {
    "art": "ansicht",
@@ -183,7 +185,11 @@
     "unterkunft",
     "verwaltung"
    ],
-   "komponenten": []
+   "komponenten": [
+    "AssistentFrage",
+    "KatalogSchirm",
+    "WoerterbuchSchirm"
+   ]
   },
   {
    "art": "ansicht",
@@ -195,7 +201,9 @@
     "master",
     "qm"
    ],
-   "komponenten": []
+   "komponenten": [
+    "AuditMappe"
+   ]
   },
   {
    "art": "ansicht",
@@ -207,7 +215,9 @@
     "master",
     "qm"
    ],
-   "komponenten": []
+   "komponenten": [
+    "GfCockpit"
+   ]
   },
   {
    "art": "ansicht",
@@ -220,7 +230,9 @@
     "qm",
     "verwaltung"
    ],
-   "komponenten": []
+   "komponenten": [
+    "VerwaltungBereich"
+   ]
   },
   {
    "art": "ansicht",
@@ -244,7 +256,10 @@
     "unterkunft",
     "verwaltung"
    ],
-   "komponenten": []
+   "komponenten": [
+    "Bilanz",
+    "WeekPicker"
+   ]
   },
   {
    "art": "ansicht",
@@ -297,7 +312,9 @@
     "master",
     "statistiker"
    ],
-   "komponenten": []
+   "komponenten": [
+    "StatistikBereich"
+   ]
   },
   {
    "art": "ansicht",
@@ -307,7 +324,9 @@
    "profile": [
     "master"
    ],
-   "komponenten": []
+   "komponenten": [
+    "DiagnoseView"
+   ]
   },
   {
    "art": "ansicht",
@@ -346,7 +365,9 @@
     "qm",
     "verwaltung"
    ],
-   "komponenten": []
+   "komponenten": [
+    "VerwaltungBereich"
+   ]
   },
   {
    "art": "ansicht",
@@ -361,7 +382,9 @@
     "qm",
     "teamleiter"
    ],
-   "komponenten": []
+   "komponenten": [
+    "WeekPicker"
+   ]
   },
   {
    "art": "ansicht",
@@ -373,7 +396,9 @@
     "master",
     "qm"
    ],
-   "komponenten": []
+   "komponenten": [
+    "GfCockpit"
+   ]
   },
   {
    "art": "ansicht",
@@ -519,7 +544,8 @@
     "teamleiter"
    ],
    "komponenten": [
-    "KraftstoffFuelView"
+    "KraftstoffFuelView",
+    "WeekPicker"
    ]
   },
   {
@@ -534,7 +560,9 @@
     "kraftstoff",
     "master"
    ],
-   "komponenten": []
+   "komponenten": [
+    "FuhrparkBereich"
+   ]
   },
   {
    "art": "ansicht",
@@ -548,7 +576,9 @@
     "kraftstoff",
     "master"
    ],
-   "komponenten": []
+   "komponenten": [
+    "FuhrparkBereich"
+   ]
   },
   {
    "art": "ansicht",
@@ -562,7 +592,9 @@
     "kraftstoff",
     "master"
    ],
-   "komponenten": []
+   "komponenten": [
+    "FuhrparkBereich"
+   ]
   },
   {
    "art": "ansicht",
@@ -576,7 +608,9 @@
     "kraftstoff",
     "master"
    ],
-   "komponenten": []
+   "komponenten": [
+    "FuhrparkBereich"
+   ]
   },
   {
    "art": "ansicht",
@@ -590,7 +624,9 @@
     "master",
     "verwaltung"
    ],
-   "komponenten": []
+   "komponenten": [
+    "FuhrparkBereich"
+   ]
   },
   {
    "art": "ansicht",
@@ -606,7 +642,9 @@
     "master",
     "qm"
    ],
-   "komponenten": []
+   "komponenten": [
+    "FuhrparkBereich"
+   ]
   },
   {
    "art": "ansicht",
@@ -620,7 +658,9 @@
     "kraftstoff",
     "master"
    ],
-   "komponenten": []
+   "komponenten": [
+    "FuhrparkBereich"
+   ]
   },
   {
    "art": "ansicht",
@@ -634,7 +674,9 @@
     "kraftstoff",
     "master"
    ],
-   "komponenten": []
+   "komponenten": [
+    "FuhrparkBereich"
+   ]
   },
   {
    "art": "ansicht",
@@ -648,7 +690,9 @@
     "master",
     "verwaltung"
    ],
-   "komponenten": []
+   "komponenten": [
+    "FuhrparkBereich"
+   ]
   },
   {
    "art": "ansicht",
@@ -662,7 +706,9 @@
     "kraftstoff",
     "master"
    ],
-   "komponenten": []
+   "komponenten": [
+    "FuhrparkBereich"
+   ]
   },
   {
    "art": "ansicht",
@@ -677,7 +723,9 @@
     "kraftstoff",
     "master"
    ],
-   "komponenten": []
+   "komponenten": [
+    "FuhrparkBereich"
+   ]
   },
   {
    "art": "ansicht",
@@ -688,7 +736,9 @@
     "gf",
     "master"
    ],
-   "komponenten": []
+   "komponenten": [
+    "GfCockpit"
+   ]
   },
   {
    "art": "ansicht",
@@ -726,7 +776,9 @@
     "master",
     "teamleiter"
    ],
-   "komponenten": []
+   "komponenten": [
+    "TeamleiterBereich"
+   ]
   },
   {
    "art": "ansicht",
@@ -738,7 +790,9 @@
     "master",
     "verwaltung"
    ],
-   "komponenten": []
+   "komponenten": [
+    "VerwaltungBereich"
+   ]
   },
   {
    "art": "ansicht",
@@ -762,7 +816,9 @@
     "unterkunft",
     "verwaltung"
    ],
-   "komponenten": []
+   "komponenten": [
+    "LageSchirm"
+   ]
   },
   {
    "art": "ansicht",
@@ -777,7 +833,8 @@
     "teamleiter"
    ],
    "komponenten": [
-    "LnManagementView"
+    "LnManagementView",
+    "WeekPicker"
    ]
   },
   {
@@ -853,7 +910,8 @@
     "teamleiter"
    ],
    "komponenten": [
-    "MaterialView"
+    "MaterialView",
+    "WeekPicker"
    ]
   },
   {
@@ -882,7 +940,9 @@
     "master",
     "verwaltung"
    ],
-   "komponenten": []
+   "komponenten": [
+    "VerwaltungBereich"
+   ]
   },
   {
    "art": "ansicht",
@@ -935,7 +995,8 @@
    "komponenten": [
     "DispoChatFaeden",
     "DispoPosteingang",
-    "MsgsView"
+    "MsgsView",
+    "WeekPicker"
    ]
   },
   {
@@ -976,7 +1037,8 @@
     "verwaltung"
    ],
    "komponenten": [
-    "PlanEdit"
+    "PlanEdit",
+    "WeekPicker"
    ]
   },
   {
@@ -1033,7 +1095,9 @@
     "qm",
     "verwaltung"
    ],
-   "komponenten": []
+   "komponenten": [
+    "VerwaltungBereich"
+   ]
   },
   {
    "art": "ansicht",
@@ -1045,7 +1109,9 @@
     "master",
     "qm"
    ],
-   "komponenten": []
+   "komponenten": [
+    "QmUebersicht"
+   ]
   },
   {
    "art": "ansicht",
@@ -1085,7 +1151,9 @@
     "statistiker",
     "teamleiter"
    ],
-   "komponenten": []
+   "komponenten": [
+    "StatistikBereich"
+   ]
   },
   {
    "art": "ansicht",
@@ -1098,7 +1166,9 @@
     "qm",
     "verwaltung"
    ],
-   "komponenten": []
+   "komponenten": [
+    "VerwaltungBereich"
+   ]
   },
   {
    "art": "ansicht",
@@ -1152,7 +1222,8 @@
     "verwaltung"
    ],
    "komponenten": [
-    "Stammdaten"
+    "Stammdaten",
+    "VerlaufView"
    ]
   },
   {
@@ -1165,7 +1236,9 @@
     "master",
     "statistiker"
    ],
-   "komponenten": []
+   "komponenten": [
+    "StatistikBereich"
+   ]
   },
   {
    "art": "ansicht",
@@ -1177,7 +1250,9 @@
     "master",
     "statistiker"
    ],
-   "komponenten": []
+   "komponenten": [
+    "StatistikBereich"
+   ]
   },
   {
    "art": "ansicht",
@@ -1216,7 +1291,9 @@
     "master",
     "teamleiter"
    ],
-   "komponenten": []
+   "komponenten": [
+    "TeamleiterBereich"
+   ]
   },
   {
    "art": "ansicht",
@@ -1228,7 +1305,9 @@
     "master",
     "teamleiter"
    ],
-   "komponenten": []
+   "komponenten": [
+    "TeamleiterBereich"
+   ]
   },
   {
    "art": "ansicht",
@@ -1242,7 +1321,10 @@
     "master",
     "teamleiter"
    ],
-   "komponenten": []
+   "komponenten": [
+    "UnbestaetigtBoard",
+    "WeekPicker"
+   ]
   },
   {
    "art": "ansicht",
@@ -1273,7 +1355,9 @@
     "master",
     "verwaltung"
    ],
-   "komponenten": []
+   "komponenten": [
+    "VerwaltungBereich"
+   ]
   },
   {
    "art": "ansicht",
@@ -1301,7 +1385,10 @@
     "master",
     "teamleiter"
    ],
-   "komponenten": []
+   "komponenten": [
+    "WeekPicker",
+    "WhatsAppExport"
+   ]
   },
   {
    "art": "ansicht",
@@ -1313,7 +1400,9 @@
     "master",
     "teamleiter"
    ],
-   "komponenten": []
+   "komponenten": [
+    "TeamleiterBereich"
+   ]
   },
   {
    "art": "ma-tab",
@@ -11570,6 +11659,17 @@
   },
   {
    "art": "komponente",
+   "id": "src/legacy/App.jsx#App",
+   "titel": "App",
+   "modul": "legacy",
+   "zeile": 1019,
+   "sichten": [],
+   "anker": [
+    "plan.import-vorschau"
+   ]
+  },
+  {
+   "art": "komponente",
    "id": "src/legacy/App.jsx#Avatar",
    "titel": "Avatar",
    "modul": "legacy",
@@ -11583,7 +11683,9 @@
    "titel": "Bilanz",
    "modul": "legacy",
    "zeile": 11943,
-   "sichten": [],
+   "sichten": [
+    "bilanz"
+   ],
    "anker": []
   },
   {
@@ -11634,7 +11736,6 @@
    "zeile": 3935,
    "sichten": [],
    "anker": [
-    "${a}",
     "abw-volet",
     "abw-volet-uebersicht",
     "abw-volet-zeit",
@@ -12271,7 +12372,17 @@
    "titel": "WeekPicker",
    "modul": "legacy",
    "zeile": 3369,
-   "sichten": [],
+   "sichten": [
+    "bilanz",
+    "durchfuehrung",
+    "fuel",
+    "ln",
+    "material",
+    "msgs",
+    "plan",
+    "unbest",
+    "wa"
+   ],
    "anker": []
   },
   {
@@ -12281,9 +12392,7 @@
    "modul": "legacy",
    "zeile": 947,
    "sichten": [],
-   "anker": [
-    "plan.import-vorschau"
-   ]
+   "anker": []
   },
   {
    "art": "komponente",
@@ -12291,7 +12400,9 @@
    "titel": "WhatsAppExport",
    "modul": "legacy",
    "zeile": 12408,
-   "sichten": [],
+   "sichten": [
+    "wa"
+   ],
    "anker": []
   },
   {
@@ -15046,7 +15157,6 @@
    "titel": "TutorialHost",
    "modul": "tutorial",
    "anker": [
-    "' + anker + '",
     "tutorial.leiste",
     "tutorial.leiste-beenden",
     "tutorial.leiste-kapitel"
@@ -15058,9 +15168,6 @@
    "titel": "TutorialSpieler",
    "modul": "tutorial",
    "anker": [
-    "' + String(anker).replace(/",
-    "' + schritt.anker + '",
-    "' + ziel + '",
     "tutorial.dran",
     "tutorial.ende",
     "tutorial.fehler",
@@ -15095,6 +15202,8 @@
     "tutorial.beenden",
     "tutorial.beruf",
     "tutorial.fortschritt",
+    "tutorial.kapitel",
+    "tutorial.kapitel-hier",
     "tutorial.leer",
     "tutorial.leitsatz",
     "tutorial.profil",
@@ -18349,7 +18458,7 @@
   },
   "komponente": {
    "lauf3": 184,
-   "lauf4": 275,
+   "lauf4": 276,
    "neu": [
     "src/AuthGate.jsx",
     "src/components/Bestaetigen.jsx",
@@ -18378,6 +18487,7 @@
     "src/legacy/App.jsx#AdressePruefChip",
     "src/legacy/App.jsx#Antraege",
     "src/legacy/App.jsx#AntragModal",
+    "src/legacy/App.jsx#App",
     "src/legacy/App.jsx#Avatar",
     "src/legacy/App.jsx#Bilanz",
     "src/legacy/App.jsx#BstManuell",
@@ -18474,7 +18584,7 @@
   },
   "gesamt": {
    "lauf3": 1415,
-   "lauf4": 1526
+   "lauf4": 1527
   }
  }
 }
