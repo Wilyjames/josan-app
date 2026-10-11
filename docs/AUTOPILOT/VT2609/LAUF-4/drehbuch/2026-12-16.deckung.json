@@ -227,6 +227,34 @@
    "text": "Einsatzleitung ouvre l'écran « Material » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-16|k10-fuhrpark-assistent#deckung",
+   "tag": "2026-12-16",
+   "uhr": "2026-12-16T14:00",
+   "akteur": {
+    "profil": "fuhrpark",
+    "konto": "p-rolle-fuhrpark"
+   },
+   "quelle": "deckung",
+   "herkunft": "releve/fuhrpark.json#menue/assistent",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "fuhrpark",
+     "schirm": "assistent",
+     "anker": "assistent"
+    }
+   ],
+   "deckt": [
+    "ansicht:assistent"
+   ],
+   "kontrollen": [],
+   "text": "Fuhrpark ouvre l'écran « Josan-Assistent » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
    "id": "2026-12-16|k10-gf-material#deckung",
    "tag": "2026-12-16",
    "uhr": "2026-12-16T14:18",
@@ -281,6 +309,37 @@
    ],
    "kontrollen": [],
    "text": "Einsatzleitung ouvre l'écran « Dokumentation » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-12-16|k10-fuhrpark-tache-fuhrpark-monat-abweichung-melden#deckung",
+   "tag": "2026-12-16",
+   "uhr": "2026-12-16T16:06",
+   "akteur": {
+    "profil": "fuhrpark",
+    "konto": "p-rolle-fuhrpark"
+   },
+   "quelle": "deckung",
+   "herkunft": "releve/fuhrpark.json#aufgaben/fuhrpark:monat:abweichung-melden",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "fuhrpark",
+     "schirm": "abweichungen",
+     "anker": "abweichungen"
+    }
+   ],
+   "deckt": [
+    "ansicht:abweichungen"
+   ],
+   "kontrollen": [],
+   "aufgabe": [
+    "fuhrpark:monat:abweichung-melden"
+   ],
+   "text": "Fuhrpark fait : Une anomalie constatée dans le domaine Fuhrpark signaler comme Abweichung (Nichtkonformität) et suivre son sort dans le registre (relevé K10, économie)."
   },
   {
    "id": "2026-12-16|k10-gf-fzkosten#deckung",

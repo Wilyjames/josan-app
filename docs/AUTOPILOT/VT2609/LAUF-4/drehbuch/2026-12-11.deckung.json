@@ -317,6 +317,37 @@
    "text": "Einsatzleitung ouvre l'écran « TÜV & Wartung » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-11|k10-fuhrpark-tache-fuhrpark-monat-abschluss-vorbereiten#deckung",
+   "tag": "2026-12-11",
+   "uhr": "2026-12-11T15:36",
+   "akteur": {
+    "profil": "fuhrpark",
+    "konto": "p-rolle-fuhrpark"
+   },
+   "quelle": "deckung",
+   "herkunft": "releve/fuhrpark.json#aufgaben/fuhrpark:monat:abschluss-vorbereiten",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "fuhrpark",
+     "schirm": "fzkosten",
+     "anker": "fzkosten"
+    }
+   ],
+   "deckt": [
+    "ansicht:fzkosten"
+   ],
+   "kontrollen": [],
+   "aufgabe": [
+    "fuhrpark:monat:abschluss-vorbereiten"
+   ],
+   "text": "Fuhrpark fait : Avant la clôture du mois : Kfz-Kosten, Pannen et Ereignisse du mois saisir et solder, car le mois clos refuse toute écriture datée dans le mois (relevé K10, économie)."
+  },
+  {
    "id": "2026-12-11|k10-gf-fzadac#deckung",
    "tag": "2026-12-11",
    "uhr": "2026-12-11T15:54",

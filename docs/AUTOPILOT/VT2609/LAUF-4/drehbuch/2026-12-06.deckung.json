@@ -255,6 +255,34 @@
    "text": "Einsatzleitung ouvre l'écran « Auto ↔ Mitarbeiter » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-06|k10-fuhrpark-dokumentation#deckung",
+   "tag": "2026-12-06",
+   "uhr": "2026-12-06T15:06",
+   "akteur": {
+    "profil": "fuhrpark",
+    "konto": "p-rolle-fuhrpark"
+   },
+   "quelle": "deckung",
+   "herkunft": "releve/fuhrpark.json#menue/dokumentation",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "fuhrpark",
+     "schirm": "dokumentation",
+     "anker": "dokumentation"
+    }
+   ],
+   "deckt": [
+    "ansicht:dokumentation"
+   ],
+   "kontrollen": [],
+   "text": "Fuhrpark ouvre l'écran « Dokumentation » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
    "id": "2026-12-06|k10-gf-fzliste#deckung",
    "tag": "2026-12-06",
    "uhr": "2026-12-06T15:24",

@@ -227,6 +227,34 @@
    "text": "Einsatzleitung ouvre l'écran « Datencenter » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-15|k10-fuhrpark-lage#deckung",
+   "tag": "2026-12-15",
+   "uhr": "2026-12-15T13:54",
+   "akteur": {
+    "profil": "fuhrpark",
+    "konto": "p-rolle-fuhrpark"
+   },
+   "quelle": "deckung",
+   "herkunft": "releve/fuhrpark.json#menue/lage",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "fuhrpark",
+     "schirm": "lage",
+     "anker": "lage"
+    }
+   ],
+   "deckt": [
+    "ansicht:lage"
+   ],
+   "kontrollen": [],
+   "text": "Fuhrpark ouvre l'écran « Lage » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
    "id": "2026-12-15|k10-gf-fuel#deckung",
    "tag": "2026-12-15",
    "uhr": "2026-12-15T14:12",
@@ -281,6 +309,37 @@
    ],
    "kontrollen": [],
    "text": "Einsatzleitung ouvre l'écran « Abweichungen & Maßnahmen » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-12-15|k10-fuhrpark-tache-fuhrpark-monat-dokumentation#deckung",
+   "tag": "2026-12-15",
+   "uhr": "2026-12-15T16:00",
+   "akteur": {
+    "profil": "fuhrpark",
+    "konto": "p-rolle-fuhrpark"
+   },
+   "quelle": "deckung",
+   "herkunft": "releve/fuhrpark.json#aufgaben/fuhrpark:monat:dokumentation",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "fuhrpark",
+     "schirm": "dokumentation",
+     "anker": "dokumentation"
+    }
+   ],
+   "deckt": [
+    "ansicht:dokumentation"
+   ],
+   "kontrollen": [],
+   "aufgabe": [
+    "fuhrpark:monat:dokumentation"
+   ],
+   "text": "Fuhrpark fait : Documentation mensuelle de l'Abteilung Fuhrpark produire (PDF, ZIP avec pièces), l'envoyer à la Geschäftsführung ou au Teamleiter et l'archiver (relevé K10, économie)."
   },
   {
    "id": "2026-12-15|k10-gf-fzversicherung#deckung",

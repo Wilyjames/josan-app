@@ -317,6 +317,37 @@
    "text": "Einsatzleitung ouvre l'écran « Lohn (automatisch) » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-14|k10-fuhrpark-tache-fuhrpark-woche-wochenbericht#deckung",
+   "tag": "2026-12-14",
+   "uhr": "2026-12-14T15:54",
+   "akteur": {
+    "profil": "fuhrpark",
+    "konto": "p-rolle-fuhrpark"
+   },
+   "quelle": "deckung",
+   "herkunft": "releve/fuhrpark.json#aufgaben/fuhrpark:woche:wochenbericht",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "fuhrpark",
+     "schirm": "todos",
+     "anker": "todos"
+    }
+   ],
+   "deckt": [
+    "ansicht:todos"
+   ],
+   "kontrollen": [],
+   "aufgabe": [
+    "fuhrpark:woche:wochenbericht"
+   ],
+   "text": "Fuhrpark fait : Wochenbericht de l'Abteilung Fuhrpark envoyer à la direction (KW, date ancrée sur le lundi) (relevé K10, économie)."
+  },
+  {
    "id": "2026-12-14|k10-gf-fzfahrten#deckung",
    "tag": "2026-12-14",
    "uhr": "2026-12-14T16:12",

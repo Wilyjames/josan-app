@@ -317,6 +317,37 @@
    "text": "Einsatzleitung ouvre l'écran « Ereignisse » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-12|k10-fuhrpark-tache-fuhrpark-tag-meine-aufgaben#deckung",
+   "tag": "2026-12-12",
+   "uhr": "2026-12-12T15:42",
+   "akteur": {
+    "profil": "fuhrpark",
+    "konto": "p-rolle-fuhrpark"
+   },
+   "quelle": "deckung",
+   "herkunft": "releve/fuhrpark.json#aufgaben/fuhrpark:tag:meine-aufgaben",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "fuhrpark",
+     "schirm": "todos",
+     "anker": "todos"
+    }
+   ],
+   "deckt": [
+    "ansicht:todos"
+   ],
+   "kontrollen": [],
+   "aufgabe": [
+    "fuhrpark:tag:meine-aufgaben"
+   ],
+   "text": "Fuhrpark fait : Meine Aufgaben ouvrir chaque matin : tâches assignées par la direction (dont les Ziele du jour), tâches système et tâches perso, statut in Arbeit ou erledigt, r (relevé K10, économie)."
+  },
+  {
    "id": "2026-12-12|k10-gf-fzwartung#deckung",
    "tag": "2026-12-12",
    "uhr": "2026-12-12T16:00",

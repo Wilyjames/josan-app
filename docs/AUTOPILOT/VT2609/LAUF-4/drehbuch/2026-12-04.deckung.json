@@ -255,6 +255,34 @@
    "text": "Einsatzleitung ouvre l'écran « Fahrgemeinschaft » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-04|k10-fuhrpark-fahrgemeinschaft#deckung",
+   "tag": "2026-12-04",
+   "uhr": "2026-12-04T14:54",
+   "akteur": {
+    "profil": "fuhrpark",
+    "konto": "p-rolle-fuhrpark"
+   },
+   "quelle": "deckung",
+   "herkunft": "releve/fuhrpark.json#menue/fahrgemeinschaft",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "fuhrpark",
+     "schirm": "fahrgemeinschaft",
+     "anker": "fahrgemeinschaft"
+    }
+   ],
+   "deckt": [
+    "ansicht:fahrgemeinschaft"
+   ],
+   "kontrollen": [],
+   "text": "Fuhrpark ouvre l'écran « Fahrgemeinschaft » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
    "id": "2026-12-04|k10-gf-unterkunft#deckung",
    "tag": "2026-12-04",
    "uhr": "2026-12-04T15:12",

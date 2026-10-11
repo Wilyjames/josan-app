@@ -317,6 +317,37 @@
    "text": "Einsatzleitung ouvre l'écran « Führerscheine » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-09|k10-fuhrpark-tache-fuhrpark-tag-glocke-zu-erledigen#deckung",
+   "tag": "2026-12-09",
+   "uhr": "2026-12-09T15:24",
+   "akteur": {
+    "profil": "fuhrpark",
+    "konto": "p-rolle-fuhrpark"
+   },
+   "quelle": "deckung",
+   "herkunft": "releve/fuhrpark.json#aufgaben/fuhrpark:tag:glocke-zu-erledigen",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "fuhrpark",
+     "schirm": "lage",
+     "anker": "lage"
+    }
+   ],
+   "deckt": [
+    "ansicht:lage"
+   ],
+   "kontrollen": [],
+   "aufgabe": [
+    "fuhrpark:tag:glocke-zu-erledigen"
+   ],
+   "text": "Fuhrpark fait : Cloche et Kompass chaque matin : traiter « Zu erledigen » (Fahrzeug-Anfrage, Panne gemeldet, Protokoll prüfen, TÜV läuft ab ou ABGELAUFEN, Fahrzeug-Problem d'un (relevé K10, économie)."
+  },
+  {
    "id": "2026-12-09|k10-gf-fzpostfach#deckung",
    "tag": "2026-12-09",
    "uhr": "2026-12-09T15:42",

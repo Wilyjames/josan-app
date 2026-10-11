@@ -255,6 +255,34 @@
    "text": "Einsatzleitung ouvre l'écran « Notation & Stellungnahme » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-11-27|k10-fuhrpark-plan#deckung",
+   "tag": "2026-11-27",
+   "uhr": "2026-11-27T14:12",
+   "akteur": {
+    "profil": "fuhrpark",
+    "konto": "p-rolle-fuhrpark"
+   },
+   "quelle": "deckung",
+   "herkunft": "releve/fuhrpark.json#menue/plan",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "fuhrpark",
+     "schirm": "plan",
+     "anker": "plan"
+    }
+   ],
+   "deckt": [
+    "ansicht:plan"
+   ],
+   "kontrollen": [],
+   "text": "Fuhrpark ouvre l'écran « Wochenplan » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
    "id": "2026-11-27|k10-gf-ln#deckung",
    "tag": "2026-11-27",
    "uhr": "2026-11-27T14:30",

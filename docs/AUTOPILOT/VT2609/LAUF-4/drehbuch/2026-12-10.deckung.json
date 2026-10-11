@@ -317,6 +317,37 @@
    "text": "Einsatzleitung ouvre l'écran « ADAC » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-10|k10-fuhrpark-tache-fuhrpark-tag-fahrgemeinschaft-fahrzeug#deckung",
+   "tag": "2026-12-10",
+   "uhr": "2026-12-10T15:30",
+   "akteur": {
+    "profil": "fuhrpark",
+    "konto": "p-rolle-fuhrpark"
+   },
+   "quelle": "deckung",
+   "herkunft": "releve/fuhrpark.json#aufgaben/fuhrpark:tag:fahrgemeinschaft-fahrzeug",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "fuhrpark",
+     "schirm": "fahrgemeinschaft",
+     "anker": "fahrgemeinschaft"
+    }
+   ],
+   "deckt": [
+    "ansicht:fahrgemeinschaft"
+   ],
+   "kontrollen": [],
+   "aufgabe": [
+    "fuhrpark:tag:fahrgemeinschaft-fahrzeug"
+   ],
+   "text": "Fuhrpark fait : Fahrgemeinschaften : véhicule et conducteur confirmer, problèmes de Fahrzeug (Fahrzeug-Problem) clarifier, Fahrten du jour corriger (relevé K10, économie)."
+  },
+  {
    "id": "2026-12-10|k10-gf-fzfuehrerschein#deckung",
    "tag": "2026-12-10",
    "uhr": "2026-12-10T15:48",
