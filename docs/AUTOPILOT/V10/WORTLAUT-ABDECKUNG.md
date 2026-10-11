@@ -2,14 +2,14 @@
 
 Genere par scripts/v10/loi/wortlaut-abdeckung.mjs — ne pas editer a la
 main : ce fichier est un CALCUL, la source est le Wortlaut et le code.
-Compile le 2026-10-11 20:14.
+Compile le 2026-10-11 20:25.
 
 ## Le compte
 
-524 entrees marquees dans le Wortlaut, dont 5 aux numeros
+526 entrees marquees dans le Wortlaut, dont 5 aux numeros
 ambigus d'avant la numerotation continue (section dediee). Sur les
 autres, 512 portent au moins une preuve (citation au code
-livre, Revier a la table, dossier) ; 7 n'en portent AUCUNE : la
+livre, Revier a la table, dossier) ; 9 n'en portent AUCUNE : la
 premiere dette de la Campagne Zero, listee ci-dessous.
 
 Et sur ces 512, 133 ne tiennent qu'a une REVENDICATION de Revier,
@@ -27,6 +27,8 @@ section, et la colonne "preuve" de la table le dit entree par entree.
 543 : LA TRANSVERSALITÉ DE CHACUNE DES 765 FONCTIONS EST VÉRIFIÉE ; LE TEST APPREND DE TOUS LES TESTS DÉJÀ FAITS ; IL
 544 : LE TEST SE CONSTRUIT ET SE JOUE SUR LE CLOUD ET SUR LA MACHINE EN MÊME TEMPS, PAR DES AGENTS SONNET ET OPUS, AU
 545 : CHAQUE PROFIL, CHACUN DE SES MODULES, TOUT SON TRAVAIL. Reçu le 11.10.2026. Les seize profils du test (master,
+546 : LE CODE D'AUJOURD'HUI FAIT FOI ; LES TESTS PASSÉS SONT DES PISTES, PAS DES ATTENDUS. Reçu le 11.10.2026. Précis
+547 : LE TEST VA AU PLUS VITE, AVEC TOUS LES AGENTS QUE LE CLOUD ET LA MACHINE PEUVENT PORTER. Reçu le 11.10.2026. Re
 
 ## Les numeros ambigus par construction (lecon G4)
 
@@ -707,3 +709,5 @@ aller lire, et le compte ne doit pas monter en silence.
 | 543 | LA TRANSVERSALITÉ DE CHACUNE DES 765 FONCTIONS EST VÉRIFIÉE ; LE TEST APPREND DE TOUS LES TESTS DÉJÀ FAITS ; IL | aucune | — | 0 | — |
 | 544 | LE TEST SE CONSTRUIT ET SE JOUE SUR LE CLOUD ET SUR LA MACHINE EN MÊME TEMPS, PAR DES AGENTS SONNET ET OPUS, AU | aucune | — | 0 | — |
 | 545 | CHAQUE PROFIL, CHACUN DE SES MODULES, TOUT SON TRAVAIL. Reçu le 11.10.2026. Les seize profils du test (master, | aucune | — | 0 | — |
+| 546 | LE CODE D'AUJOURD'HUI FAIT FOI ; LES TESTS PASSÉS SONT DES PISTES, PAS DES ATTENDUS. Reçu le 11.10.2026. Précis | aucune | — | 0 | — |
+| 547 | LE TEST VA AU PLUS VITE, AVEC TOUS LES AGENTS QUE LE CLOUD ET LA MACHINE PEUVENT PORTER. Reçu le 11.10.2026. Re | aucune | — | 0 | — |
