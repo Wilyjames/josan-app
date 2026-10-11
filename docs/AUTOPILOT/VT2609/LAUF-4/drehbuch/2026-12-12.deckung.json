@@ -230,6 +230,37 @@
    "text": "Einsatzleitung ouvre l'écran « Wochenplan » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-12|k10-material-tache-material-woche-wochenbericht#deckung",
+   "tag": "2026-12-12",
+   "uhr": "2026-12-12T13:36",
+   "akteur": {
+    "profil": "material",
+    "konto": "p-rolle-material"
+   },
+   "quelle": "deckung",
+   "herkunft": "releve/material.json#aufgaben/material:woche:wochenbericht",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "material",
+     "schirm": "todos",
+     "anker": "todos"
+    }
+   ],
+   "deckt": [
+    "ansicht:todos"
+   ],
+   "kontrollen": [],
+   "aufgabe": [
+    "material:woche:wochenbericht"
+   ],
+   "text": "Materialwirtschaft fait : Wochenbericht de l'Abteilung Materialwirtschaft envoyer à la direction (KW, date ancrée sur le lundi) (relevé K10, économie)."
+  },
+  {
    "id": "2026-12-12|k10-gf-quartal#deckung",
    "tag": "2026-12-12",
    "uhr": "2026-12-12T13:54",

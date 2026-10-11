@@ -202,6 +202,37 @@
    "text": "Einsatzleitung ouvre l'écran « Lage » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-08|k10-material-tache-material-woche-verbrauch-bestaetigen#deckung",
+   "tag": "2026-12-08",
+   "uhr": "2026-12-08T13:12",
+   "akteur": {
+    "profil": "material",
+    "konto": "p-rolle-material"
+   },
+   "quelle": "deckung",
+   "herkunft": "releve/material.json#aufgaben/material:woche:verbrauch-bestaetigen",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "material",
+     "schirm": "material",
+     "anker": "material"
+    }
+   ],
+   "deckt": [
+    "ansicht:material"
+   ],
+   "kontrollen": [],
+   "aufgabe": [
+    "material:woche:verbrauch-bestaetigen"
+   ],
+   "text": "Materialwirtschaft fait : Verbrauch par Schicht confirmer (Material-Lage mit Verbrauch) : demande du plan contre consommation, Verbrauch zurücknehmen si faux (relevé K10, économie)."
+  },
+  {
    "id": "2026-12-08|k10-gf-statzuord#deckung",
    "tag": "2026-12-08",
    "uhr": "2026-12-08T13:30",

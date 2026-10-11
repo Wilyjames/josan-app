@@ -230,6 +230,37 @@
    "text": "Einsatzleitung ouvre l'écran « Josan-Assistent » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-09|k10-material-tache-material-monat-abschluss-vorbereiten#deckung",
+   "tag": "2026-12-09",
+   "uhr": "2026-12-09T13:18",
+   "akteur": {
+    "profil": "material",
+    "konto": "p-rolle-material"
+   },
+   "quelle": "deckung",
+   "herkunft": "releve/material.json#aufgaben/material:monat:abschluss-vorbereiten",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "material",
+     "schirm": "matverfolgung",
+     "anker": "matverfolgung"
+    }
+   ],
+   "deckt": [
+    "ansicht:matverfolgung"
+   ],
+   "kontrollen": [],
+   "aufgabe": [
+    "material:monat:abschluss-vorbereiten"
+   ],
+   "text": "Materialwirtschaft fait : Avant la clôture du mois : Rückgaben, Fehlschläge et Verbräuche ouverts régler, car une écriture dans un mois clos est refusée (relevé K10, économie)."
+  },
+  {
    "id": "2026-12-09|k10-gf-statkosten#deckung",
    "tag": "2026-12-09",
    "uhr": "2026-12-09T13:36",
