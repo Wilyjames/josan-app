@@ -9,7 +9,7 @@
 //  puis écrit BEWEIS-BANC-<jour>.jsonl et SCHNAPPSCHUSS-BANC-<jour>.json.
 //
 //  CE BANC LE PROUVE sur les gestes d'essai de src/__tests__/lauf4/fixtures/
-//  (14 le 26.11, 3 le 27.11 ; l'Einsatzleitung pose, le Mitarbeiter confirme,
+//  (14 le 26.11, 4 le 27.11 ; l'Einsatzleitung pose, le Mitarbeiter confirme,
 //  la Lohn saisit, contrôle et relit, la GF accorde, trois refus attendus
 //  sous un mauvais rôle), puis sur les deux gestes du Drehbuch du 26.11
 //  (docs/AUTOPILOT/VT2609/LAUF-4/drehbuch/2026-11-26.v3.json).
@@ -77,11 +77,11 @@ const zeile = (r, id) => r.zeilen.find((z) => z.id === id);
 const fehlKontrollen = (z) => (z.kontrollen || []).filter((k) => k.verdict === "FAIL").map((k) => k.kontrolle).sort();
 
 describe("LAUF 4 · banc · le 26.11 des gestes d'essai", () => {
-  it("① les gestes d'essai respectent le schéma : 14 le 26.11, 3 le 27.11, quatre profils au moins", () => {
+  it("① les gestes d'essai respectent le schéma : 14 le 26.11, 4 le 27.11, quatre profils au moins", () => {
     const { gesten, fehler } = gestenLaden([FIXTURES]);
     expect(fehler).toEqual([]);
     expect(gesten.filter((g) => g.tag === "2026-11-26")).toHaveLength(14);
-    expect(gesten.filter((g) => g.tag === "2026-11-27")).toHaveLength(3);
+    expect(gesten.filter((g) => g.tag === "2026-11-27")).toHaveLength(4);
     const profile = new Set(gesten.map((g) => g.akteur.profil));
     for (const p of ["einsatzleiter", "mitarbeiter", "lohn", "gf", "statistiker"]) expect(profile.has(p), p).toBe(true);
   });
@@ -197,7 +197,7 @@ describe("LAUF 4 · banc · l'instantané et le jour suivant", () => {
 
   it("② le 27.11 se rejoue depuis l'instantané de la veille, et la veille se relit juste", () => {
     expect(TAG2.herkunft).toBe("SCHNAPPSCHUSS-BANC-2026-11-26.json");
-    expect(TAG2.summe).toEqual({ PASS: 3 });
+    expect(TAG2.summe).toEqual({ PASS: 4 });
     const relu = TAG2.zeilen.find((z) => z.id === "2026-11-27|lohn|vortag-relesen|M01");
     expect(relu.lesen.map((l) => l.gelesen.zustand)).toEqual(["geprüft", "bestätigt", "genehmigt"]);
   });

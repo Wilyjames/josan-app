@@ -158,6 +158,79 @@
         "2026-11-27|mitarbeiter|schicht-bestaetigen|M01"
       ],
       "text": "La Lohn relit la veille : le Büro de M01 contrôlé, sa Schicht du 26.11 confirmée, son Vorschuss accordé"
+    },
+    {
+      "tag": "2026-11-27",
+      "quelle": "v3",
+      "herkunft": "src/__tests__/lauf4/fixtures (geste d'essai du banc K2)",
+      "banc": {
+        "spielbar": true
+      },
+      "ecran": {
+        "spielbar": true
+      },
+      "id": "2026-11-27|einsatzleiter|bestaetigung-zuruecknehmen|M01",
+      "uhr": "2026-11-27T21:00",
+      "akteur": {
+        "profil": "einsatzleiter",
+        "konto": "p-vt2609-einsatzleiter"
+      },
+      "tor": "bestaetigungRepository.zuruecknehmen",
+      "eingabe": {
+        "maId": "m01",
+        "grund": "LAUF 4 · Rückruf : M01 kann morgen nicht"
+      },
+      "erwartet": {
+        "ergebnis": "ok"
+      },
+      "lesen": [
+        {
+          "profil": "mitarbeiter",
+          "schirm": "plan",
+          "anker": "bestaetigung.zeile",
+          "zustand": "offen",
+          "ref": {
+            "maId": "m01",
+            "baustelle": "B01",
+            "datum": "2026-11-27"
+          }
+        },
+        {
+          "profil": "mitarbeiter",
+          "schirm": "plan",
+          "anker": "bestaetigung.zeile",
+          "zustand": "offen",
+          "ref": {
+            "maId": "m01",
+            "baustelle": "B05",
+            "datum": "2026-11-26"
+          }
+        },
+        {
+          "profil": "lohn",
+          "schirm": "lohn-monat",
+          "anker": ".lm-det",
+          "zustand": "absent",
+          "ref": {
+            "maId": "m01",
+            "monat": "2026-11"
+          }
+        }
+      ],
+      "kontrollen": [
+        "GOOD ACTOR",
+        "WRONG ACTOR",
+        "MISSING REASON",
+        "IDEMPOTENCE",
+        "AUDIT"
+      ],
+      "deckt": [
+        "tor:bestaetigungRepository.zuruecknehmen"
+      ],
+      "nach": [
+        "2026-11-27|lohn|vortag-relesen|M01"
+      ],
+      "text": "L'Einsatzleitung reprend la confirmation de M01 : la semaine entière repasse à « offen », et ses heures sortent du Lohn-Monat"
     }
   ]
 }
