@@ -1,0 +1,384 @@
+{
+  "tag": "2026-11-27",
+  "quelle": "stoerung",
+  "_note": "K7 stoerung S02 : deux bureaux sur la même fiche (app:stammdaten, ligne de M13). La Verwaltung écrit le téléphone ; la Lohnbuchhaltung, sur une page lue avant, tente la Steuerklasse : collision nommée, rien d'écrasé. La Steuerklasse reste 1 (M13 annonce la classe 4 pour le 01.01.2027 seulement). Aucun argent ; seul le téléphone de M13 change. Les motifs du code portent un tiret long (U+2014) : la règle 4 du plan l'interdit, il est écrit « - » ici ; le joueur compare le motif après avoir ramené U+2014 à « - ».",
+  "gesten": [
+    {
+      "id": "2026-11-27|lohn|stundenloehne-lesen|M13#stoerung",
+      "tag": "2026-11-27",
+      "uhr": "2026-11-27T09:00",
+      "akteur": {
+        "profil": "lohn",
+        "konto": "p-rolle-lohn"
+      },
+      "quelle": "stoerung",
+      "herkunft": "K7 stoerung S02",
+      "modul": "lohn",
+      "tor": null,
+      "eingabe": {},
+      "erwartet": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "Ligne M13 aux Stundenlöhne",
+            "wert": "vollzeit_168 · Steuerklasse 1"
+          }
+        ]
+      },
+      "lesen": [
+        {
+          "profil": "lohn",
+          "schirm": "loehne",
+          "anker": "lohn-stundenloehne",
+          "wert": "Piotr Zieliński · vollzeit_168 · Steuerklasse 1"
+        }
+      ],
+      "kontrollen": [],
+      "deckt": [
+        "ansicht:loehne",
+        "funktion:BE|lohn|lohn-stundenloehne"
+      ],
+      "banc": {
+        "spielbar": true
+      },
+      "ecran": {
+        "spielbar": true
+      },
+      "stoerung": {
+        "id": "S02",
+        "art": "Zwei Büros auf derselben Fiche",
+        "titel": "Lohn und Verwaltung schreiben dieselbe Stammdaten-Zeile von M13, die Lohn-Seite ist veraltet",
+        "module": [
+          "stammdaten",
+          "lohn",
+          "verlauf"
+        ]
+      },
+      "text": "La Lohnbuchhaltung ouvre les Stundenlöhne ; sa page lit la fiche de M13 à 09:00"
+    },
+    {
+      "id": "2026-11-27|verwaltung|telefon-setzen|M13#stoerung",
+      "tag": "2026-11-27",
+      "uhr": "2026-11-27T09:05",
+      "akteur": {
+        "profil": "verwaltung",
+        "konto": "p-rolle-verwaltung"
+      },
+      "quelle": "stoerung",
+      "herkunft": "K7 stoerung S02",
+      "modul": "stammdaten",
+      "tor": "lohnsaetze.stammdatenSchreiben",
+      "torOrt": "src/lib/lohnsaetze.js:460",
+      "eingabe": {
+        "mitarbeiter": "M13 Piotr Zieliński",
+        "feld": "Telefon",
+        "neu": "0151 2604 1313",
+        "quelle": "Personalbogen vom 26.11"
+      },
+      "erwartet": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "Fiche M13",
+            "wert": "Telefon 0151 2604 1313"
+          }
+        ]
+      },
+      "lesen": [
+        {
+          "profil": "verwaltung",
+          "schirm": "stamm",
+          "anker": "stammdaten.mitarbeiter-suche",
+          "wert": "Piotr Zieliński · 0151 2604 1313"
+        },
+        {
+          "profil": "master",
+          "schirm": "stamm",
+          "anker": "master-mitarbeiter-crud",
+          "wert": "0151 2604 1313"
+        }
+      ],
+      "kontrollen": [
+        "GOOD ACTOR"
+      ],
+      "deckt": [
+        "ansicht:stamm"
+      ],
+      "banc": {
+        "spielbar": true
+      },
+      "ecran": {
+        "spielbar": true
+      },
+      "stoerung": {
+        "id": "S02",
+        "art": "Zwei Büros auf derselben Fiche",
+        "titel": "Lohn und Verwaltung schreiben dieselbe Stammdaten-Zeile von M13, die Lohn-Seite ist veraltet",
+        "module": [
+          "stammdaten",
+          "lohn",
+          "verlauf"
+        ]
+      },
+      "text": "La Verwaltung corrige le téléphone de M13 dans les Stammdaten ; la ligne de M13 change de version"
+    },
+    {
+      "id": "2026-11-27|lohn|steuerklasse-veraltet|M13#stoerung",
+      "tag": "2026-11-27",
+      "uhr": "2026-11-27T09:08",
+      "akteur": {
+        "profil": "lohn",
+        "konto": "p-rolle-lohn"
+      },
+      "quelle": "stoerung",
+      "herkunft": "K7 stoerung S02",
+      "modul": "lohn",
+      "tor": "lohnsaetze.stammdatenSchreiben",
+      "torOrt": "src/lib/lohnsaetze.js:460",
+      "eingabe": {
+        "mitarbeiter": "M13 Piotr Zieliński",
+        "feld": "Steuerklasse",
+        "alt": "1",
+        "neu": "4",
+        "seiteGelesen": "09:00"
+      },
+      "erwartet": {
+        "ergebnis": "refus",
+        "motif": "Daten wurden zwischenzeitlich geändert. Bitte prüfen Sie die neue Version.",
+        "werte": [
+          {
+            "was": "Steuerklasse M13",
+            "wert": "1 (inchangée)"
+          },
+          {
+            "was": "Telefon M13",
+            "wert": "0151 2604 1313 (la saisie de la Verwaltung n'est pas écrasée)"
+          }
+        ]
+      },
+      "lesen": [
+        {
+          "profil": "verwaltung",
+          "schirm": "stamm",
+          "anker": "stammdaten.mitarbeiter-suche",
+          "wert": "0151 2604 1313"
+        }
+      ],
+      "kontrollen": [
+        "STALE VERSION/CAS"
+      ],
+      "deckt": [
+        "ansicht:loehne",
+        "funktion:BE|lohn|lohn-stundenloehne"
+      ],
+      "nach": [
+        "2026-11-27|verwaltung|telefon-setzen|M13#stoerung"
+      ],
+      "banc": {
+        "spielbar": true
+      },
+      "ecran": {
+        "spielbar": true
+      },
+      "stoerung": {
+        "id": "S02",
+        "art": "Zwei Büros auf derselben Fiche",
+        "titel": "Lohn und Verwaltung schreiben dieselbe Stammdaten-Zeile von M13, die Lohn-Seite ist veraltet",
+        "module": [
+          "stammdaten",
+          "lohn",
+          "verlauf"
+        ]
+      },
+      "text": "Sur sa page lue à 09:00, la Lohnbuchhaltung pose la Steuerklasse 4 : la collision est nommée et rien n'est écrit"
+    },
+    {
+      "id": "2026-11-27|lohn|stundenloehne-neu-lesen|M13#stoerung",
+      "tag": "2026-11-27",
+      "uhr": "2026-11-27T09:10",
+      "akteur": {
+        "profil": "lohn",
+        "konto": "p-rolle-lohn"
+      },
+      "quelle": "stoerung",
+      "herkunft": "K7 stoerung S02",
+      "modul": "lohn",
+      "tor": null,
+      "eingabe": {},
+      "erwartet": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "Ligne M13 relue",
+            "wert": "vollzeit_168 · Steuerklasse 1"
+          },
+          {
+            "was": "Message de M13 au chat Lohn",
+            "wert": "Steuerklasse 4 erst ab 01.01.2027 : rien n'est réécrit aujourd'hui"
+          }
+        ]
+      },
+      "lesen": [
+        {
+          "profil": "lohn",
+          "schirm": "loehne",
+          "anker": "lohn-stundenloehne",
+          "wert": "Steuerklasse 1"
+        },
+        {
+          "profil": "lohn",
+          "schirm": "lohnmonat",
+          "anker": "lm-volet-zeit",
+          "wert": "M13 novembre inchangé"
+        }
+      ],
+      "kontrollen": [],
+      "deckt": [
+        "ansicht:lohnmonat"
+      ],
+      "nach": [
+        "2026-11-27|lohn|steuerklasse-veraltet|M13#stoerung"
+      ],
+      "banc": {
+        "spielbar": true
+      },
+      "ecran": {
+        "spielbar": true
+      },
+      "stoerung": {
+        "id": "S02",
+        "art": "Zwei Büros auf derselben Fiche",
+        "titel": "Lohn und Verwaltung schreiben dieselbe Stammdaten-Zeile von M13, die Lohn-Seite ist veraltet",
+        "module": [
+          "stammdaten",
+          "lohn",
+          "verlauf"
+        ]
+      },
+      "text": "La Lohnbuchhaltung relit la fiche fraîche ; M13 a écrit que sa classe 4 ne vaut qu'au 01.01.2027 : elle ne réécrit rien"
+    },
+    {
+      "id": "2026-11-27|verwaltung|stamm-lesen|M13#stoerung",
+      "tag": "2026-11-27",
+      "uhr": "2026-11-27T09:15",
+      "akteur": {
+        "profil": "verwaltung",
+        "konto": "p-rolle-verwaltung"
+      },
+      "quelle": "stoerung",
+      "herkunft": "K7 stoerung S02",
+      "modul": "stammdaten",
+      "tor": null,
+      "eingabe": {},
+      "erwartet": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "Fiche M13",
+            "wert": "Telefon 0151 2604 1313, Steuerklasse 1, Vertragsart vollzeit_168"
+          }
+        ]
+      },
+      "lesen": [
+        {
+          "profil": "verwaltung",
+          "schirm": "stamm",
+          "anker": "stammdaten.mitarbeiter-suche",
+          "wert": "0151 2604 1313"
+        },
+        {
+          "profil": "lohn",
+          "schirm": "loehne",
+          "anker": "lohn-stundenloehne",
+          "wert": "Steuerklasse 1"
+        }
+      ],
+      "kontrollen": [],
+      "deckt": [
+        "ansicht:stamm"
+      ],
+      "nach": [
+        "2026-11-27|lohn|stundenloehne-neu-lesen|M13#stoerung"
+      ],
+      "banc": {
+        "spielbar": true
+      },
+      "ecran": {
+        "spielbar": true
+      },
+      "stoerung": {
+        "id": "S02",
+        "art": "Zwei Büros auf derselben Fiche",
+        "titel": "Lohn und Verwaltung schreiben dieselbe Stammdaten-Zeile von M13, die Lohn-Seite ist veraltet",
+        "module": [
+          "stammdaten",
+          "lohn",
+          "verlauf"
+        ]
+      },
+      "text": "La Verwaltung relit la fiche : son téléphone est là, et la paie n'a rien perdu ni gagné"
+    },
+    {
+      "id": "2026-11-27|teamleiter|verlauf-lesen|M13-fiche#stoerung",
+      "tag": "2026-11-27",
+      "uhr": "2026-11-27T09:20",
+      "akteur": {
+        "profil": "teamleiter",
+        "konto": "p-rolle-teamleiter"
+      },
+      "quelle": "stoerung",
+      "herkunft": "K7 stoerung S02",
+      "modul": "verlauf",
+      "tor": null,
+      "eingabe": {},
+      "erwartet": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "Verlauf",
+            "wert": "la saisie du téléphone de M13 est tracée ; aucune ligne steuerklasse_geaendert pour M13 (le changement n'a pas eu lieu)"
+          }
+        ]
+      },
+      "lesen": [
+        {
+          "profil": "teamleiter",
+          "schirm": "verlauf",
+          "anker": "teamleiter-verlauf-lire",
+          "wert": "Piotr Zieliński"
+        },
+        {
+          "profil": "master",
+          "schirm": "verlauf",
+          "anker": "verlauf.filter-person",
+          "wert": "Piotr Zieliński"
+        }
+      ],
+      "kontrollen": [],
+      "deckt": [
+        "ansicht:verlauf",
+        "funktion:BE|teamleiter|teamleiter-verlauf-lire"
+      ],
+      "nach": [
+        "2026-11-27|lohn|steuerklasse-veraltet|M13#stoerung"
+      ],
+      "banc": {
+        "spielbar": true
+      },
+      "ecran": {
+        "spielbar": true
+      },
+      "stoerung": {
+        "id": "S02",
+        "art": "Zwei Büros auf derselben Fiche",
+        "titel": "Lohn und Verwaltung schreiben dieselbe Stammdaten-Zeile von M13, die Lohn-Seite ist veraltet",
+        "module": [
+          "stammdaten",
+          "lohn",
+          "verlauf"
+        ]
+      },
+      "text": "Le Verlauf ne doit pas raconter un changement de Steuerklasse refusé (App.jsx journalise au changement du menu, avant l'écriture : à vérifier)"
+    }
+  ]
+}
