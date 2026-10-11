@@ -16,6 +16,16 @@
 //    servieren   --kopie <dossier> [--port 4609] [--host lauf4.staging.localhost]
 //                relit les empreintes PUIS sert. Une copie touchée n'est
 //                jamais servie : elle ne serait plus « figée ».
+//    herunterladen --von https://josan-app-staging.josan-cockpit.workers.dev
+//                --erwartet index-XXXX.js [--nach <dossier>]
+//                (dans le cloud, où aucun dist n'est construit) télécharge le
+//                paquet que sert le staging : index.html, puis chaque fichier
+//                qu'il nomme, de proche en proche (morceaux, feuilles, polices,
+//                sw.js, manifeste), relève les en-têtes de sécurité de la
+//                réponse et les écrit en _headers, puis fige le tout comme
+//                `einfrieren`. Refuse un hôte qui ne mène pas au staging, et un
+//                paquet dont l'entrée n'est pas celle que nomme la coordination.
+//                Node lit le proxy du cloud avec NODE_USE_ENV_PROXY=1.
 //
 //  LA GARDE QUI COMPTE : le serveur refuse toute requête dont l'hôte ne
 //  mène pas au staging selon `umgebungVonHost` lui-même. Sans elle, ouvrir
@@ -33,7 +43,7 @@
 // ============================================================
 import { createServer } from "node:http";
 import { createHash } from "node:crypto";
-import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync, statSync, cpSync, renameSync } from "node:fs";
+import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync, statSync, cpSync, renameSync, rmSync } from "node:fs";
 import { join, dirname, resolve, sep, relative, extname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { homedir } from "node:os";
@@ -205,6 +215,100 @@ export function servieren({ kopie, port = STANDARD_PORT, host = STANDARD_HOST, a
   };
 }
 
+// ------------------------------------------------------------
+//  LE TÉLÉCHARGEMENT DU PAQUET EN LIGNE (cloud)
+// ------------------------------------------------------------
+const TEXT_ENDUNG = /\.(html|js|mjs|css|json|webmanifest|svg|txt)$/i;
+const DATEI_ENDUNG = "js|mjs|css|png|svg|jpg|jpeg|webp|gif|ico|mp4|webmanifest|json|html|wasm|traineddata|gz|woff2?|ttf|txt|pdf|map";
+export const KOPF_SICHERHEIT = Object.freeze([
+  "content-security-policy", "strict-transport-security", "x-content-type-options", "x-frame-options",
+  "referrer-policy", "permissions-policy", "cross-origin-opener-policy", "x-permitted-cross-domain-policies",
+]);
+
+/**
+ * Les chemins qu'un fichier texte nomme, résolus contre son propre chemin :
+ * absolus (« /assets/x.js », « /sw.js »), relatifs (« ./x.js », « url(x.woff2) »)
+ * et « assets/x.js » sans barre (Vite, new URL(…, import.meta.url)).
+ */
+export function verweiseFinden(text, eigenerPfad = "/") {
+  const out = new Set();
+  const basisDir = eigenerPfad.replace(/[^/]*$/, "");
+  const nimm = (p) => {
+    if (!p || p.startsWith("//") || /^[a-z]+:/i.test(p)) return;
+    const abs = p.startsWith("/") ? p : (basisDir + p).replace(/\/\.\//g, "/");
+    const teile = [];
+    for (const t of abs.split("/")) { if (t === "..") teile.pop(); else if (t !== ".") teile.push(t); }
+    const n = teile.join("/").replace(/^(?!\/)/, "/").split(/[?#]/)[0];
+    if (new RegExp(`\\.(${DATEI_ENDUNG})$`, "i").test(n)) out.add(n);
+  };
+  const t = String(text || "");
+  for (const m of t.matchAll(/["'`(]\s*(\/?(?:assets|fonts|icons|download|ocr|tesseract)\/[^"'`)\s?#]+)/g)) nimm(m[1].startsWith("/") ? m[1] : "/" + m[1]);
+  for (const m of t.matchAll(new RegExp(`["'\`(](\\/[A-Za-z0-9_.-]+\\.(?:${DATEI_ENDUNG}))["'\`)]`, "g"))) nimm(m[1]);
+  for (const m of t.matchAll(new RegExp(`["'\`(]\\s*(\\.{1,2}\\/[^"'\`)\\s?#]+\\.(?:${DATEI_ENDUNG}))`, "g"))) nimm(m[1]);
+  for (const m of t.matchAll(/url\(\s*["']?([^"')\s]+)["']?\s*\)/g)) if (!m[1].startsWith("data:")) nimm(m[1]);
+  for (const m of t.matchAll(/new URL\(\s*["'`]([^"'`]+)["'`]\s*,\s*import\.meta\.url/g)) nimm(m[1].startsWith("/") || m[1].startsWith(".") ? m[1] : "./" + m[1]);
+  for (const m of t.matchAll(/(?:href|src)=["']([^"']+)["']/g)) nimm(m[1]);
+  return [...out];
+}
+
+/** Les en-têtes de sécurité d'une réponse, rendus au format _headers. */
+export function headersText(kopfRoot, kopfAssets = {}) {
+  const zeilen = ["# Relevé sur la réponse en ligne par kopie.mjs herunterladen (LAUF 4, K9).", "/*"];
+  for (const k of KOPF_SICHERHEIT) if (kopfRoot[k]) zeilen.push(`  ${k}: ${kopfRoot[k]}`);
+  if (kopfAssets["cache-control"]) zeilen.push("/assets/*", `  Cache-Control: ${kopfAssets["cache-control"]}`);
+  return zeilen.join("\n") + "\n";
+}
+
+/**
+ * Télécharge le paquet servi par `von` dans `ziel` (un dossier vide hors du
+ * dépôt). `holen(url)` rend { status, headers: {}, body: Buffer } : fetch en
+ * vrai, une doublure au banc. Rend { eintritt, dateien, fehlend }.
+ */
+export async function paketHolen({ von, ziel, erwartet, holen, max = 6000, log = console.log }) {
+  const u = new URL(von);
+  if (!hostErlaubt(u.host)) throw new Error(`hôte « ${u.host} » refusé : seul le staging se télécharge (umgebungVonHost)`);
+  if (!erwartet) throw new Error("--erwartet est obligatoire : le nom du morceau d'entrée que la coordination a lu sur les deux mondes");
+  const root = await holen(new URL("/", u).toString());
+  if (root.status !== 200) throw new Error(`« / » rend ${root.status}`);
+  const index = root.body.toString("utf8");
+  const eintritt = eintrittAusIndex(index);
+  if (eintritt !== erwartet) throw new Error(`le staging sert ${eintritt}, la coordination attend ${erwartet} : ce n'est pas le paquet du test`);
+  mkdirSync(ziel, { recursive: true });
+  writeFileSync(join(ziel, "index.html"), root.body);
+  const gesehen = new Set(["/", "/index.html"]);
+  const schlange = verweiseFinden(index, "/");
+  const fehlend = [];
+  let kopfAssets = {};
+  let n = 1;
+  while (schlange.length) {
+    const p = schlange.shift();
+    if (gesehen.has(p)) continue;
+    gesehen.add(p);
+    if (++n > max) throw new Error(`plus de ${max} fichiers : le parcours s'arrête au lieu de tourner sans fin`);
+    const r = await holen(new URL(p, u).toString());
+    const typ = String((r.headers && r.headers["content-type"]) || "");
+    // Le repli SPA du Worker rend index.html pour un fichier absent : ce n'est pas le fichier.
+    if (r.status !== 200 || (typ.includes("text/html") && !p.endsWith(".html"))) { fehlend.push(`${p} (${r.status}${typ.includes("text/html") ? ", repli html" : ""})`); continue; }
+    const datei = join(ziel, ...p.split("/").filter(Boolean));
+    if (!liegtUnter(datei, ziel)) { fehlend.push(`${p} (hors du dossier)`); continue; }
+    mkdirSync(dirname(datei), { recursive: true });
+    writeFileSync(datei, r.body);
+    if (p.startsWith("/assets/") && !kopfAssets["cache-control"]) kopfAssets = r.headers || {};
+    if (TEXT_ENDUNG.test(p)) for (const v of verweiseFinden(r.body.toString("utf8"), p)) if (!gesehen.has(v)) schlange.push(v);
+  }
+  writeFileSync(join(ziel, "_headers"), headersText(root.headers || {}, kopfAssets));
+  log(`Paquet ${eintritt} téléchargé : ${n} fichier(s), ${fehlend.length} absent(s)${fehlend.length ? ` (${fehlend.slice(0, 5).join(" ; ")})` : ""}`);
+  return { eintritt, dateien: n, fehlend };
+}
+
+/** Le `holen` réel : fetch de Node (avec NODE_USE_ENV_PROXY=1 derrière le proxy du cloud). */
+export async function holenMitFetch(url) {
+  const r = await fetch(url, { redirect: "follow" });
+  const headers = {};
+  r.headers.forEach((v, k) => { headers[k.toLowerCase()] = v; });
+  return { status: r.status, headers, body: Buffer.from(await r.arrayBuffer()) };
+}
+
 export function einfrieren({ von, nach, erwartet = null, log = console.log }) {
   if (!existsSync(join(von, "index.html"))) throw new Error(`« ${von} » n'a pas d'index.html : ce n'est pas un dist`);
   const index = readFileSync(join(von, "index.html"), "utf8");
@@ -244,6 +348,15 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1
       console.log(e.length ? `Copie NON figée : ${e.length} écart(s).` : "Copie figée : toutes les empreintes concordent.");
       process.exit(e.length ? 1 : 0);
     } else if (befehl === "servieren") servieren({ kopie: arg("--kopie"), port: Number(arg("--port", STANDARD_PORT)), host: arg("--host", STANDARD_HOST) });
-    else { console.error("Usage : kopie.mjs einfrieren|pruefen|servieren (voir l'en-tête)"); process.exit(2); }
+    else if (befehl === "herunterladen") {
+      const wurzel = arg("--nach") || standardKopieWurzel();
+      if (liegtUnter(wurzel, RACINE)) throw new Error(`la copie vit hors du dépôt (« ${wurzel} » est dedans)`);
+      const tmp = join(wurzel, `_download-${process.pid}`);
+      const r = await paketHolen({ von: arg("--von", "https://josan-app-staging.josan-cockpit.workers.dev"), ziel: tmp, erwartet: arg("--erwartet"), holen: holenMitFetch });
+      if (r.fehlend.length) console.log(`  ${r.fehlend.length} fichier(s) nommé(s) mais absent(s) : une page qui les demande rendra 404 (visible, jamais masqué)`);
+      try { einfrieren({ von: tmp, nach: wurzel, erwartet: arg("--erwartet") }); }
+      finally { rmSync(tmp, { recursive: true, force: true }); }
+    }
+    else { console.error("Usage : kopie.mjs einfrieren|pruefen|servieren|herunterladen (voir l'en-tête)"); process.exit(2); }
   } catch (e) { console.error(`KOPIE : ${e.message}`); process.exit(2); }
 }

@@ -90,6 +90,7 @@ export function basisUrteil({ status, body, preferenceApplied = "", methode = "P
   const code = daten && typeof daten === "object" && !Array.isArray(daten) ? daten.code : undefined;
   const motif = (daten && typeof daten === "object" && !Array.isArray(daten) && (daten.message || daten.msg || daten.error_description || daten.error))
     || (typeof daten === "string" ? daten.slice(0, 200) : "");
+  if (code === "42501" && status >= 400) return { verweigert: true, art: "rls-42501", motif, annule };
   if (status === 401 || status === 403) return { verweigert: true, art: `http-${status}${code ? `-${code}` : ""}`, motif, annule };
   if (status >= 400 && status < 500 && status !== 404) {
     if (code === "42501") return { verweigert: true, art: "rls-42501", motif, annule };

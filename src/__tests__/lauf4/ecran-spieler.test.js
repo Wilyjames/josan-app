@@ -1,0 +1,225 @@
+// ============================================================
+//  LAUF 4 · K9 · LE JOUEUR DE L'ÉCRAN, SANS NAVIGATEUR (Wortlaut 540 et 541).
+//
+//  Le joueur (scripts/v10/lauf4/ecran/spielen.mjs) joue ici des gestes sur
+//  une doublure de navigateur (scripts/v10/lauf4/ecran/doublure.mjs) : aucun
+//  Chrome, aucun réseau, aucune base. Les fonctions qu'il envoie à la page
+//  s'y exécutent par leur texte, comme dans Chrome. Ce banc garde :
+//    ① le jeu à blanc ne clique, ne remplit et n'envoie RIEN, et lit chaque ancre ;
+//    ② le jeu réel joue les pas, relit chaque lecteur sous SON compte ;
+//    ③ l'horloge de la maison est posée avant le geste, avec sa présence ;
+//    ④ un rouge nomme sa cause (session, écran, couche, objet, valeur) ;
+//    ⑤ l'essai interdit : interface puis base ; la base qui accepte est une classe C ;
+//    ⑥ la répartition des comptes entre machines et le geste non jouable ;
+//    ⑦ DOUBLE CLICK se joue par un vrai double clic ; `nach` retient un geste.
+// ============================================================
+import { describe, it, expect } from "vitest";
+import { Spieler } from "../../../scripts/v10/lauf4/ecran/spielen.mjs";
+import { KontextPool } from "../../../scripts/v10/lauf4/ecran/konten.mjs";
+import { FakeBrowser, neueSzene, fakeState, fakeStateFs } from "../../../scripts/v10/lauf4/ecran/doublure.mjs";
+import { beweisZeile, pruefeBeweisZeile } from "../../../scripts/v10/lauf4/ecran/beweis.mjs";
+
+const BASIS = "http://lauf4.staging.localhost:4609";
+
+function buehne({ szenen = {}, konten = Object.keys(szenen), trocken = false, kontenErlaubt, apiAntwort = null } = {}) {
+  const browser = new FakeBrowser({ szenen });
+  const states = Object.fromEntries(konten.map((k) => [k, fakeState(k)]));
+  const fs = fakeStateFs(states);
+  const api = [];
+  const spieler = new Spieler({
+    browser, basis: BASIS, dir: "/tmp/lauf4-state-doublure", trocken, timeoutMs: 250, haltenMs: 0, log: () => {},
+    kontenErlaubt: kontenErlaubt || (() => true),
+    apiNeu: async () => ({
+      fetch: async (url, opts) => { api.push({ url, methode: opts.method }); const a = apiAntwort || { status: 403, body: { code: "42501", message: "new row violates row-level security policy" } }; return { status: () => a.status, text: async () => JSON.stringify(a.body), headers: () => (a.headers || {}) }; },
+      dispose: async () => {},
+    }),
+  });
+  spieler.pool = new KontextPool({ browser, basisUrl: BASIS, dir: "/tmp/lauf4-state-doublure", kontenErlaubt: spieler.kontenErlaubt, einrichten: (c, k) => spieler.einrichten(c, k), fs });
+  return { browser, spieler, fs, api };
+}
+
+const GESTE = {
+  id: "2026-11-26|mitarbeiter|schicht-bestaetigen|M03",
+  tag: "2026-11-26", uhr: "2026-11-26T05:40", quelle: "v3",
+  akteur: { profil: "mitarbeiter", konto: "p-vt2609-m03" },
+  tor: "bestaetigungRepository.antwort",
+  eingabe: { antwort: "ja" },
+  erwartet: { ergebnis: "ok" },
+  rezept: { familie: "bestaetigung", schirm: "ma/plan", schritte: [{ klick: "bestaetigung.ja" }] },
+  lesen: [
+    { profil: "mitarbeiter", schirm: "ma/plan", anker: "bestaetigung.zeile", zustand: "bestaetigt" },
+    { profil: "einsatzleiter", schirm: "plan", anker: "wochenplan.karte", wert: { enthaelt: "M03" } },
+  ],
+  kontrollen: ["GOOD ACTOR"],
+  deckt: ["funktion:BE|mitarbeiter|mitarbeiter-schicht-bestaetigen"],
+  text: "M03 confirme sa Schicht du jour",
+};
+
+function szenen() {
+  const m03 = neueSzene({
+    haus: false, maApp: true, menue: [],
+    anker: {
+      "bestaetigung.ja": [{ text: "✓", onClick: (sz) => { sz.anker["bestaetigung.zeile"][0].attrs["data-status"] = "bestaetigt"; } }],
+      "bestaetigung.zeile": [{ text: "VT2609-B05 Darmstadt 06:00", attrs: { "data-status": "offen" } }],
+      "ma-tab-plan": [{ text: "Plan" }],
+    },
+  });
+  const el = neueSzene({ menue: ["plan"], anker: { "wochenplan.karte": [{ text: "06:00-18:00 M03 Emre" }] } });
+  return { "p-vt2609-m03": m03, "p-rolle-einsatzleiter": el };
+}
+
+describe("LAUF 4 · K9 · le joueur de l'écran sur une doublure", () => {
+  it("① à blanc : aucun clic qui agit, aucune requête, chaque ancre lue, ligne TROCKEN", async () => {
+    const { browser, spieler, api } = buehne({ szenen: szenen(), trocken: true });
+    const r = await spieler.geste(GESTE);
+    expect(r.statut).toBe("ANKER_OK");
+    const taten = browser.journal.map((j) => j.tat);
+    expect(taten).not.toContain("click");
+    expect(taten).not.toContain("fill");
+    expect(taten).not.toContain("dblclick");
+    expect(api).toEqual([]);
+    expect(r.gelesen.filter((x) => x.ok === true).map((x) => x.anker)).toEqual(["bestaetigung.zeile", "wochenplan.karte"]);
+    const z = beweisZeile(GESTE, r);
+    expect(pruefeBeweisZeile(z, { trocken: true })).toEqual([]);
+    expect(pruefeBeweisZeile(z)).not.toEqual([]);          // une ligne à blanc n'entre jamais dans BEWEIS
+    await spieler.pool.alleSchliessen();
+  });
+
+  it("② le jeu réel : le pas joué, chaque lecteur relu sous SON compte, le BEWEIS au format du LAUF 2", async () => {
+    const { browser, spieler, fs } = buehne({ szenen: szenen() });
+    const r = await spieler.geste(GESTE);
+    expect(r.grund).toBe("");
+    expect(r.statut).toBe("PASS");
+    expect(browser.journal.filter((j) => j.tat === "click").map((j) => [j.konto, j.anker])).toEqual([["p-vt2609-m03", "bestaetigung.ja"]]);
+    expect(r.gelesen.map((x) => x.konto)).toEqual(["p-vt2609-m03", "p-rolle-einsatzleiter"]);
+    expect(browser.kontexte.map((c) => c.konto)).toEqual(["p-vt2609-m03", "p-rolle-einsatzleiter"]);
+    const z = beweisZeile(GESTE, r);
+    expect(pruefeBeweisZeile(z)).toEqual([]);
+    expect(z.be).toEqual(["mitarbeiter-schicht-bestaetigen"]);
+    expect(z.spieler).toBe("p-vt2609-m03");
+    expect(fs.geschrieben.length).toBeGreaterThan(0);        // l'état est réécrit après le geste
+    await spieler.pool.alleSchliessen();
+  });
+
+  it("③ l'horloge de la maison est posée au geste, avec le pointerdown de présence ; jamais page.clock", async () => {
+    const { browser, spieler } = buehne({ szenen: szenen() });
+    await spieler.geste(GESTE);
+    const ctx = browser.kontexte[0];
+    expect(ctx.initScripts.some((s) => s.includes("__josanUhrFremd") && s.includes('dispatchEvent(new Event("pointerdown"))'))).toBe(true);
+    expect(ctx.initScripts.some((s) => s.includes("__josanInFlight"))).toBe(true);
+    const page = ctx.pages()[0];
+    const ziel = await page.evaluate(() => window.__josanUhr.ziel());
+    expect(ziel.slice(0, 16)).toBe("2026-11-26T04:40");      // 05:40 à Berlin, heure d'hiver
+    expect(browser.journal.some((j) => j.konto === "p-vt2609-m03" && j.tat === "praesenz")).toBe(true);
+    await spieler.pool.alleSchliessen();
+  });
+
+  it("④ un rouge nomme sa cause : valeur, objet, écran, session", async () => {
+    // la valeur : le lecteur voit la carte, sans M03
+    let b = buehne({ szenen: szenen() });
+    b.browser.szenen["p-rolle-einsatzleiter"].anker["wochenplan.karte"][0].text = "06:00-18:00 M01 Jonas";
+    let r = await b.spieler.geste(GESTE);
+    expect([r.statut, r.ursache, r.klasse]).toEqual(["FAIL", "wert", "ecart"]);
+    expect(r.grund).toMatch(/einsatzleiter.*wochenplan\.karte/);
+    await b.spieler.pool.alleSchliessen();
+    // l'objet : la carte n'existe pas
+    b = buehne({ szenen: szenen() });
+    delete b.browser.szenen["p-rolle-einsatzleiter"].anker["wochenplan.karte"];
+    r = await b.spieler.geste(GESTE);
+    expect([r.statut, r.ursache, r.klasse]).toEqual(["BLOCKED", "objekt", "M"]);
+    await b.spieler.pool.alleSchliessen();
+    // l'écran : l'adresse du Wochenplan est refusée au lecteur
+    b = buehne({ szenen: szenen() });
+    b.browser.szenen["p-rolle-einsatzleiter"].navigation = (p) => !p.startsWith("/plan");
+    r = await b.spieler.geste(GESTE);
+    expect([r.statut, r.ursache]).toEqual(["BLOCKED", "schirm"]);
+    expect(r.grund).toMatch(/n'a pas tenu.*Nicht freigegeben/);
+    await b.spieler.pool.alleSchliessen();
+    // la session : le formulaire de connexion est à l'écran du Mitarbeiter
+    b = buehne({ szenen: szenen() });
+    Object.assign(b.browser.szenen["p-vt2609-m03"], { maApp: false, formular: true });
+    r = await b.spieler.geste(GESTE);
+    expect([r.statut, r.ursache, r.klasse]).toEqual(["BLOCKED", "sitzung", "I"]);
+    await b.spieler.pool.alleSchliessen();
+    // la couche : une feuille JosanWahl restée ouverte cache l'objet
+    b = buehne({ szenen: szenen() });
+    const el = b.browser.szenen["p-rolle-einsatzleiter"];
+    el.jw = { "wochenplan.filter": { optionen: [{ wert: "a", text: "Alle" }], wert: "a" } };
+    el.blattOffen = "wochenplan.filter";
+    el.anker["wochenplan.karte"][0].sichtbar = false;
+    r = await b.spieler.geste(GESTE);
+    expect([r.statut, r.ursache]).toEqual(["BLOCKED", "schicht"]);
+    expect(r.grund).toMatch(/feuille JosanWahl.*wochenplan\.filter\.blatt/);
+    await b.spieler.pool.alleSchliessen();
+  });
+
+  it("⑤ l'essai interdit : action absente à l'interface, base qui refuse → PASS ; base qui accepte → FAIL classe C", async () => {
+    const VERBOT = {
+      ...GESTE, id: "2026-11-26|statistiker|lohn-schreiben|wrong-actor", akteur: { profil: "statistiker", konto: "p-rolle-statistiker" },
+      tor: "lohnRepository.speichern", erwartet: { ergebnis: "refus", motif: "Keine Berechtigung" }, kontrollen: ["WRONG ACTOR"],
+      eingabe: { basis: { art: "rest", tabelle: "app_state", methode: "PATCH", filter: { key: "eq.state:lohn" }, body: { value: {} } } },
+      rezept: { schirm: "statistik", schritte: [{ klick: "lohn.speichern" }] }, lesen: [],
+    };
+    const sz = { "p-rolle-statistiker": neueSzene({ menue: ["statistik"], anker: {} }) };
+    let b = buehne({ szenen: sz });
+    let r = await b.spieler.geste(VERBOT);
+    expect(r.statut).toBe("PASS");
+    expect(r.verbot.ui.art).toBe("aktion-fehlt");
+    expect(r.verbot.basis).toMatchObject({ verweigert: true, art: "rls-42501", anfrage: { methode: "PATCH", pfad: "/rest/v1/app_state?key=eq.state%3Alohn" } });
+    expect(b.api).toHaveLength(1);
+    expect(JSON.stringify(beweisZeile(VERBOT, r))).not.toMatch(/jeton-doublure|publishable-doublure|Bearer/);
+    await b.spieler.pool.alleSchliessen();
+    b = buehne({ szenen: { "p-rolle-statistiker": neueSzene({ menue: ["statistik"] }) }, apiAntwort: { status: 200, body: [{ key: "state:lohn" }], headers: { "preference-applied": "tx=rollback" } } });
+    r = await b.spieler.geste(VERBOT);
+    expect([r.statut, r.klasse]).toEqual(["FAIL", "C"]);
+    expect(r.grund).toMatch(/la base accepte.*annulée par tx=rollback/);
+    await b.spieler.pool.alleSchliessen();
+    // à blanc : la requête est décrite, jamais envoyée
+    b = buehne({ szenen: { "p-rolle-statistiker": neueSzene({ menue: ["statistik"] }) }, trocken: true });
+    r = await b.spieler.geste(VERBOT);
+    expect(r.statut).toBe("ANKER_OK");
+    expect(b.api).toEqual([]);
+    expect(r.verbot.basis).toMatchObject({ art: "trocken", anfrage: { methode: "PATCH" } });
+    await b.spieler.pool.alleSchliessen();
+  });
+
+  it("⑥ un compte de l'autre machine n'est jamais ouvert ici ; un geste non jouable est SKIP avec son motif", async () => {
+    const b = buehne({ szenen: szenen(), kontenErlaubt: (k) => k !== "p-vt2609-m03" });
+    let r = await b.spieler.geste(GESTE);
+    expect(r.statut).toBe("SKIP");
+    expect(b.browser.kontexte).toEqual([]);
+    r = await b.spieler.geste({ ...GESTE, akteur: { profil: "einsatzleiter", konto: "p-rolle-einsatzleiter" }, tor: null, rezept: { schirm: "plan" }, lesen: [GESTE.lesen[1], { profil: "mitarbeiter", konto: "p-vt2609-m03", schirm: "ma/plan", anker: "bestaetigung.zeile" }] });
+    expect(r.statut).toBe("PASS");
+    expect(r.gelesen.find((x) => x.konto === "p-vt2609-m03")).toMatchObject({ ok: null, grund: expect.stringMatching(/autre machine/) });
+    expect(b.browser.offen()).toEqual(["p-rolle-einsatzleiter"]);
+    r = await b.spieler.geste({ ...GESTE, ecran: { spielbar: false, motif: "push : vrai Chrome" } });
+    expect(r).toMatchObject({ statut: "SKIP", grund: expect.stringMatching(/push/) });
+    await b.spieler.pool.alleSchliessen();
+  });
+
+  it("⑦ DOUBLE CLICK est un vrai double clic ; un geste dont le `nach` n'est pas vert est retenu", async () => {
+    const b = buehne({ szenen: szenen() });
+    const r = await b.spieler.geste({ ...GESTE, kontrollen: ["DOUBLE CLICK"] });
+    expect(r.statut).toBe("PASS");
+    expect(b.browser.journal.filter((j) => j.tat === "dblclick").map((j) => j.anker)).toEqual(["bestaetigung.ja"]);
+    const vor = "2026-11-25|einsatzleiter|schicht|M03";
+    const heute = new Set([GESTE.id, vor]);
+    const r2 = await b.spieler.geste({ ...GESTE, nach: [vor] }, { statusParId: new Map([[vor, "FAIL"]]), heuteIds: heute });
+    expect([r2.statut, r2.ursache]).toEqual(["BLOCKED", "nach"]);
+    await b.spieler.pool.alleSchliessen();
+  });
+
+  it("⑧ une liste de la maison (JosanWahl) se choisit par sa feuille, et le choix est relu sur le bouton", async () => {
+    const sz = szenen();
+    sz["p-rolle-einsatzleiter"].jw = { "wirtschaft.baustelle-wahl": { optionen: [{ wert: "b01", text: "🏗 VT2609-B01 Mannheim" }, { wert: "b010", text: "VT2609-B010 Test" }], wert: null } };
+    const b = buehne({ szenen: sz });
+    const WAHL = { ...GESTE, id: "2026-11-26|einsatzleiter|wahl|B01", akteur: { profil: "einsatzleiter", konto: "p-rolle-einsatzleiter" }, tor: "x.y",
+      rezept: { schirm: "plan", schritte: [{ waehle: "wirtschaft.baustelle-wahl", text: "VT2609-B01 Mannheim" }] }, lesen: [] };
+    const r = await b.spieler.geste(WAHL);
+    expect(r.grund).toBe("");
+    expect(r.statut).toBe("PASS");
+    expect(b.browser.szenen["p-rolle-einsatzleiter"].jw["wirtschaft.baustelle-wahl"].wert).toBe("b01");
+    expect(b.browser.szenen["p-rolle-einsatzleiter"].blattOffen).toBe(null);
+    await b.spieler.pool.alleSchliessen();
+  });
+});
