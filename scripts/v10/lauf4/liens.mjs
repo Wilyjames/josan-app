@@ -1069,6 +1069,29 @@ export function erheben(racine, deps) {
 //     fenêtre de quarante lignes autour du site.
 // ------------------------------------------------------------
 
+/** LES PORTES QU'UN HOOK EXPOSE SOUS UN AUTRE NOM. La maison écrit
+ *  `bewegungBuchen: aktion((a) => materialRepository.bewegungBuchen(a))` dans
+ *  son hook, et l'écran appelle `mat.bewegungBuchen(…)` : l'appel de la porte
+ *  n'y paraît pas sous son nom. Sans cette carte, l'aval d'une fonction
+ *  d'écran reste vide alors que son geste écrit (mesuré le 12.10 : 171 des 502
+ *  portes d'écriture ne sont atteintes QUE de cette façon). Rend
+ *  Map<nomExposé, [{ porte, datei }]>. */
+export function hookPorten(q, tore) {
+  const raus = new Map();
+  const namen = new Set(tore.map((t) => t.porte));
+  const re = /\b([A-Za-z_$][\w$]*)\s*:\s*(?:aktion\s*\()?[^=]*?=>\s*([A-Za-z_$][\w$]*(?:Repository|Tor|Ablage))\s*\.\s*([A-Za-z_$][\w$]*)\s*\(/g;
+  for (const [rel, d] of q) for (const zeile of d.zeilen) {
+    for (const m of String(zeile).matchAll(re)) {
+      const porte = m[2] + "." + m[3];
+      if (!namen.has(porte)) continue;
+      if (!raus.has(m[1])) raus.set(m[1], []);
+      if (!raus.get(m[1]).some((x) => x.porte === porte)) raus.get(m[1]).push({ porte, datei: rel });
+    }
+  }
+  for (const [, l] of raus) l.sort((a, b) => cmp(a.porte, b.porte));
+  return raus;
+}
+
 export function fonctionsVon(erg, deps) {
   const { liens } = erg;
   const abdeckung = JSON.parse(readFileSync(join(deps.racine, "src/diagnose/seiten-abdeckung.json"), "utf8"));
@@ -1078,6 +1101,7 @@ export function fonctionsVon(erg, deps) {
   for (const l of liens) if (!ruferVon.has(l.ecrivain.porte))
     ruferVon.set(l.ecrivain.porte, deps.karte.referenzenAuf(l.ecrivain.datei, l.ecrivain.porte));
   const torNamen = new Set(erg.tore.map((t) => t.porte));
+  const expose = hookPorten(erg.q, erg.tore);
   const raus = {};
   for (const z of abdeckung.zeilen) {
     const o = orte.get(z.szenario) || { orte: [], motif: "fonction absente de l'ancrage" };
@@ -1099,9 +1123,27 @@ export function fonctionsVon(erg, deps) {
     }
     const drin = (datei, zeile) => bereiche.some((b) => b.datei === datei && zeile >= b.von && zeile <= b.bis);
     const zitiert = new Set(o.orte.filter((s) => s.art === "porte" && torNamen.has(s.wert)).map((s) => s.wert));
+    // les portes que les unités de la fonction appellent sous le nom qu'un hook leur donne
+    const ueberHook = new Set();
+    for (const b of bereiche) {
+      const d = erg.q.get(b.datei);
+      if (!d) continue;
+      for (let z = b.von; z <= b.bis && z <= d.nz.length; z++)
+        for (const m of String(d.nz[z - 1] || "").matchAll(/\.\s*([A-Za-z_$][\w$]*)\s*\(/g)) {
+          const kand = expose.get(m[1]);
+          if (!kand) continue;
+          // un nom qui mène à plusieurs portes se départage par le fichier du hook,
+          // importé par celui qui appelle, ou par le module de la porte
+          const genau = kand.length === 1 ? kand
+            : kand.filter((x) => [...(erg.sch.importe.get(b.datei) || new Map()).values()].some((i) => aufloesen(erg.q, b.datei, i.quelle) === x.datei)
+              || modulVon(x.datei) === modulVon(b.datei));
+          for (const x of genau) ueberHook.add(x.porte);
+        }
+    }
     const aval = [], amont = [];
     for (const l of liens) {
-      if (zitiert.has(l.ecrivain.porte) || (ruferVon.get(l.ecrivain.porte) || []).some((r) => drin(r.datei, r.zeile))) aval.push(l.id);
+      if (zitiert.has(l.ecrivain.porte) || ueberHook.has(l.ecrivain.porte)
+        || (ruferVon.get(l.ecrivain.porte) || []).some((r) => drin(r.datei, r.zeile))) aval.push(l.id);
       if (l.lecteurs.some((x) => drin(x.datei, x.zeile) || (x.via || []).some((v) => zitiert.has(v)))) amont.push(l.id);
     }
     const eintrag = { amont: amont.sort(cmp), aval: aval.sort(cmp), orte: o.orte.length };
@@ -1159,6 +1201,7 @@ export function dokumenteKonfrontieren(erg, deps) {
   };
   const dateiBasen = new Set([...q.keys()].map(basis));
   const torNamen = new Set(erg.tore.map((t) => t.porte));
+  const expose = hookPorten(erg.q, erg.tore);
   const lebt = (t) => {
     if (t.art === "schluessel") { const k = t.basis || t.wert; return zaehle(k.replace(/\*.*$/, "")) > 0 || sites.some((s) => s.werte.some((w) => schluesselTreffen(w, k))); }
     if (t.art === "porte") return torNamen.has(t.wert) || zaehle(t.wert) > 0;
