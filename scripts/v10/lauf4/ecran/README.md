@@ -48,6 +48,14 @@ node scripts/v10/lauf4/ecran/kopie.mjs einfrieren --von dist --erwartet index-B5
 node scripts/v10/lauf4/ecran/kopie.mjs servieren --kopie "$env:USERPROFILE\JosanV10\lauf4-kopie\index-B5qs7fIN" --port 4609
 ```
 
+Avant chaque journée, ou après un arrêt, la copie se revérifie seule, sans la servir :
+
+```
+node scripts/v10/lauf4/ecran/kopie.mjs pruefen --kopie "$env:USERPROFILE\JosanV10\lauf4-kopie\index-B5qs7fIN"
+```
+
+Sortie 0 si toutes les empreintes concordent, 1 au premier écart, chaque écart nommé (ajouté, modifié, absent).
+
 Le serveur relit chaque empreinte avant de servir : une copie touchée n'est pas servie. Il refuse toute requête dont l'hôte ne mène pas au staging selon `umgebungVonHost` : `http://localhost:4609` brancherait l'app sur la PRODUCTION. L'adresse est `http://lauf4.staging.localhost:4609/` (Chrome envoie `*.localhost` sur la machine elle-même). Deux écarts au Worker, voulus : ni `Strict-Transport-Security` ni `upgrade-insecure-requests`, parce que l'adresse locale est en http.
 
 Le port est fixe : un état de session vaut pour UNE origine (`http://lauf4.staging.localhost:4609`). Changer de port demande de reconnecter tous les comptes.
