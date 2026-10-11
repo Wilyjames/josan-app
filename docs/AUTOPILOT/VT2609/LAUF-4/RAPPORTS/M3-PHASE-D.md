@@ -206,3 +206,16 @@ Ordre du 12.10. Lecture seule, garde posée. **Rien n'a été défait : aucune d
 **Le PATCH** touche `state:notifv2` (`repository.js:330`), la copie au magasin réécrite à chaque émission : les `vorher → nachher` ci-dessus **sont** ses valeurs d'avant et d'après. Rien ne restaure une version d'un magasin recalculé — classe M. La navigation ne se défait pas non plus : « Nur Lesen: ein Verlauf wird nie korrigiert », et la rectification offerte **ajoute** une entrée.
 
 **Le dommage réel est irréversible : huit actes datés au 26.11.2026, le J0 du test**, qu'un lecteur prendra pour des actes du LAUF 4. Deux parades, au choix de Wilfrid : que le J0 relève le sol du Verlauf (les huit clés sont ci-dessus), ou rectifier les huit une à une — huit écritures de plus, que je ne fais pas sans son mot.
+
+## Les dix gestes sous les bons profils
+
+Quatre comptes connectés par `anmelden.mjs` (einsatzleiter 30 s, fuhrpark 14 s, kraftstoff 16 s, lohn 15 s), états hors du dépôt ; cinq contextes, un par compte, garde nommée sur chacun, volet du lecteur ouvert avant de juger. **790 écritures abandonnées, aucune partie.**
+
+**Le bilan est identique à celui mesuré sous master : 5 ancres trouvées, 2 présentes hors valeur, 11 absentes, 3 écrans hors menu, 2 lecteurs sans compte.** Détail dans `TROCKEN-2026-12-03-PAR-PROFIL.jsonl`. Deux conséquences, et la seconde corrige mon point 9 b :
+
+1. **La réserve du point 8 est levée.** Lire sous master ne faussait rien : les mêmes ancres manquent sous `p-rolle-einsatzleiter`, `p-rolle-lohn`, `p-rolle-fuhrpark`, `p-rolle-kraftstoff`. Et `radar` et `cloche` ne sont pas au menu de **fuhrpark** non plus — ce ne sont pas des vues, ce que `pruefen.mjs` disait déjà.
+2. **Le volet n'était pas la cause.** Sous les bons profils mes clics ouvrent bel et bien `Kasten`, `Lohn-Monat`, `Klärung`, `Nachweis`, `Anfragen` — et l'ancre reste absente. Donc `tr.lm-det`, `lohn-klaerung-anlegen`, `lohn-nachweis-azk`, `kette.oeffnen`, `wochenplan.besetzung`, `df.zeile` **manquent réellement au balisage de l'app**. Le correctif b reste utile à K9 (un échec doit dire « volet non ouvert » plutôt que « ancre absente »), mais il n'explique plus les onze absences : c'est la résolution d'ancres du Drehbuch qui est à faire, lot par lot.
+
+**Deux lecteurs Mitarbeiter ne nomment pas leur compte** (`azk-lesen` → `mitarbeiter-stunden`, `anfrage-ablehnen` → `kraftstoff.meine-anfragen`) : non jouables par construction, à reprendre chez les lots du Drehbuch.
+
+**Contrôle d'innocuité, par l'app elle-même.** `anmelden.mjs` n'a pas de garde réseau et j'ai dû le lancer tel quel. Relu après coup, le Verlauf montre : jours au journal `26.11.2026` et `10.10.2026`, `HEUTE` = 0, zéro mention du 11 et du 12.10, et **les huit entrées du 26.11 inchangées**. Les quatre connexions n'ont donc rien écrit — parce que l'outil referme son contexte dès la barre latérale (14 à 30 s), avant que la cascade émette. C'est de la marge, pas une garde : sur une machine plus prompte, une connexion écrirait. À verser au correctif a.
