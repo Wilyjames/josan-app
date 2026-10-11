@@ -6,11 +6,11 @@
   "p5Erzeugt": "2026-09-30",
   "gateSweepErzeugt": "2026-10-10T08:32:31.063Z",
   "ersteKlausel": 195,
-  "letzteKlausel": 547,
-  "urteilBis": 547
+  "letzteKlausel": 548,
+  "urteilBis": 548
  },
  "summe": {
-  "elemente": 1527,
+  "elemente": 1528,
   "ansicht": 76,
   "ansichtMenu": 68,
   "ansichtOnglet": 8,
@@ -21,9 +21,9 @@
   "komponenteModules": 186,
   "komponenteGeteilt": 24,
   "komponenteApp": 66,
-  "klausel": 351,
+  "klausel": 352,
   "klauselVerhalten": 260,
-  "klauselProzedur": 89,
+  "klauselProzedur": 90,
   "klauselErsetzt": 2,
   "klauselNichtBeurteilt": 0,
   "zuDecken": 1436,
@@ -18407,6 +18407,14 @@
    "klasse": "prozedur",
    "beurteilt": true,
    "motif": "fixe la vitesse du test et le nombre d'agents du cloud et de la machine ; rien dans l'app"
+  },
+  {
+   "art": "klausel",
+   "id": "548",
+   "titel": "SONNET 5 ET OPUS 5, JAMAIS 5.5 ; ET JE SAIS CE QUE JE LANCE AVEC CHACUN.",
+   "klasse": "prozedur",
+   "beurteilt": true,
+   "motif": "corrige 544 et fixe quel modele (Sonnet 5 ou Opus 5, jamais 5.5) chaque lot et chaque agent lance ; rien dans l'app"
   }
  ],
  "vergleichLauf3": {
@@ -18557,7 +18565,7 @@
   },
   "klausel": {
    "lauf3": 331,
-   "lauf4": 351,
+   "lauf4": 352,
    "neu": [
     "522",
     "523",
@@ -18578,13 +18586,14 @@
     "544",
     "545",
     "546",
-    "547"
+    "547",
+    "548"
    ],
    "weg": []
   },
   "gesamt": {
    "lauf3": 1415,
-   "lauf4": 1527
+   "lauf4": 1528
   }
  }
 }

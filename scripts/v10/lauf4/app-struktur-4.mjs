@@ -311,7 +311,7 @@ export function vergleich(alt, neu) {
 //  La 293 écrit que « la clause 254 qui faisait primer le jour tombe » : elle
 //  n'en lève que le point ⑦, la 254 reste « verhalten » pour ses points ② à ⑥.
 // ============================================================
-export const URTEIL_BIS = 547;
+export const URTEIL_BIS = 548;
 export const KLAUSEL_URTEIL = {
   "196": {"k":"verhalten","w":"le Verlauf se remet à zéro, l'écran Verlauf lit les deux clés"},
   "195": {"k":"verhalten","w":"chaque Abteilung documente son activité, planifié face au réalisé; le Verlauf n'est plus qu'une annexe"},
@@ -664,6 +664,7 @@ export const KLAUSEL_URTEIL = {
   "545": {"k":"prozedur","m":"Fixe la couverture du test par profil et module ; conduite du test seulement."},
   "546": {"k":"prozedur","m":"dit d'où viennent les attendus du test : le code d'aujourd'hui, jamais un test passé ; rien dans l'app"},
   "547": {"k":"prozedur","m":"fixe la vitesse du test et le nombre d'agents du cloud et de la machine ; rien dans l'app"},
+  "548": {"k":"prozedur","m":"corrige 544 et fixe quel modele (Sonnet 5 ou Opus 5, jamais 5.5) chaque lot et chaque agent lance ; rien dans l'app"},
 };
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
