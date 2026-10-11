@@ -41,7 +41,7 @@
 import { readFileSync, existsSync, writeFileSync, mkdirSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { liesDrehbuch, FENSTER, PROFILE, RACINE } from "./geste-schema.mjs";
+import { liesDrehbuch, FENSTER, PROFILE, QUELLEN, RACINE } from "./geste-schema.mjs";
 
 export const LAUF4_DIR = join(RACINE, "docs", "AUTOPILOT", "VT2609", "LAUF-4");
 export const GATE_SWEEP = join(RACINE, "src", "diagnose", "gate-sweep.json");
@@ -89,7 +89,8 @@ export const STATUTS = Object.freeze({
   BLOCKED: { rang: 7, mot: "bloqué" },
   SANS_PREUVE: { rang: 6, mot: "vert sans preuve" },
   OHNE: { rang: 5, mot: "sans verdict" },
-  FREI: { rang: 4, mot: "libre, sans verdict" },
+  FREI: { rang: 4.5, mot: "libre, sans verdict" },
+  SKIP: { rang: 4, mot: "sauté" },
   NICHT_SPIELBAR: { rang: 3, mot: "non jouable" },
   NICHT_GESPIELT: { rang: 2, mot: "non joué" },
   PASS: { rang: 1, mot: "vert" },
@@ -219,6 +220,7 @@ const STATUT_MOTS = {
   FAIL: "FAIL", ROT: "FAIL", ROUGE: "FAIL", RED: "FAIL",
   BLOCKED: "BLOCKED", BLOQUE: "BLOCKED", BLOCKIERT: "BLOCKED",
   OHNE: "OHNE", FREI: "FREI",
+  SKIP: "SKIP", SKIPPED: "SKIP", SAUTE: "SKIP", "SAUTÉ": "SKIP",
 };
 
 function statutDerZeile(l) {
@@ -334,13 +336,63 @@ export function profilOrdnung(a, b) {
   return profilRang(a) - profilRang(b) || (a < b ? -1 : a > b ? 1 : 0);
 }
 
-/** Le module d'un geste : son champ `modul`, sinon sa porte (gate-sweep.json), sinon l'écran lu. */
+/**
+ * Le relevé du travail de chaque profil (lot K10, PROFILE-LAUF-4.json) :
+ * Map<profil, { menue: [{ view, label, v3:Set, deckung:Set }], aufgaben: [{ id, takt, text, v3:Set }] }>,
+ * ou null s'il est absent ou d'une forme inconnue. Une ancienne forme qui
+ * nomme seulement des modules (`module`, `menus[].modul`) est lue aussi.
+ */
+export function releveLesen(profile) {
+  if (!profile || !profile.inhalt) return null;
+  const i = profile.inhalt;
+  const liste = Array.isArray(i) ? i : Array.isArray(i.profile) ? i.profile
+    : i.profile && typeof i.profile === "object" ? Object.entries(i.profile).map(([k, v]) => ({ profil: k, ...v }))
+    : Object.entries(i).filter(([k, v]) => PROFILE.includes(k) && v && typeof v === "object").map(([k, v]) => ({ profil: k, ...v }));
+  const out = new Map();
+  const nom = (x) => (typeof x === "string" ? x : x && (x.view || x.modul || x.id || x.name || x.nom));
+  const menge = (x) => new Set([].concat(x || []).map(String));
+  for (const p of liste) {
+    if (!p || !p.profil) continue;
+    const menue = [];
+    const vu = new Set();
+    const ajoute = (x) => {
+      const v = nom(x);
+      if (!v || vu.has(String(v))) return;
+      vu.add(String(v));
+      menue.push({ view: String(v), label: x && typeof x === "object" && x.label ? sauber(x.label) : "", v3: menge(x && x.v3), deckung: menge(x && x.deckung) });
+    };
+    for (const k of ["menue", "menu", "menus", "menueEintraege", "module", "modules"]) for (const x of [].concat(p[k] || [])) ajoute(x);
+    const aufgaben = [].concat(p.aufgaben || p.taches || []).filter((a) => a && a.id)
+      .map((a) => ({ id: String(a.id), takt: a.takt || "", text: sauber(a.text || a.titel || a.label || ""), v3: menge(a.v3) }));
+    out.set(String(p.profil), { menue, aufgaben });
+  }
+  return out.size ? out : null;
+}
+
+/**
+ * Les cases de la matrice où un geste joue : les entrées de menu qu'il couvre
+ * (`deckt` « ansicht: » ou « ma-tab: », ou le renvoi du relevé par `v3` ou
+ * `deckung`) ; sinon son champ `modul`, sa porte (gate-sweep.json) ou l'écran lu.
+ */
+export function faelleDesGestes(g, relevé = null, torModul = new Map()) {
+  const f = new Set();
+  for (const d of g.deckt || []) {
+    const m = String(d).match(/^(?:ansicht|ma-tab):(.+)$/);
+    if (m) f.add(m[1]);
+  }
+  const eigen = relevé && g.akteur && relevé.get(g.akteur.profil);
+  if (eigen) for (const e of eigen.menue) if ((g.herkunft && e.v3.has(String(g.herkunft))) || e.deckung.has(String(g.id))) f.add(e.view);
+  if (!f.size) f.add(modulDesGestes(g, torModul));
+  return [...f];
+}
+
+/** Le module d'un geste sans entrée de menu : son champ `modul`, sinon sa porte (gate-sweep.json), sinon l'écran lu. */
 export function modulDesGestes(g, torModul = new Map()) {
   if (g.modul) return String(g.modul);
   const tore = [g.tor, ...(g.deckt || []).filter((d) => String(d).startsWith("tor:")).map((d) => String(d).slice(4))].filter(Boolean);
   for (const t of tore) {
     const m = torModul.get(t) || torModul.get(String(t).split(".")[0]);
-    if (m) return m;
+    if (m) return `${m} (porte)`;
   }
   if (Array.isArray(g.lesen) && g.lesen.length) {
     const eigen = g.lesen.find((l) => l && g.akteur && l.profil === g.akteur.profil) || g.lesen[0];
@@ -349,29 +401,44 @@ export function modulDesGestes(g, torModul = new Map()) {
   return "module inconnu";
 }
 
+const RANG_QUELLE = new Map(QUELLEN.map((q, i) => [q, i]));
+
 /**
- * La journée dans l'ordre de l'horloge : par `uhr`, puis, à la même minute,
- * un geste passe après ceux qu'il nomme dans `nach`, puis l'ordre des fichiers.
+ * La journée dans l'ordre de l'horloge, selon la même règle que le joueur de
+ * l'écran (lot K9, ecran/tagesplan.mjs) : l'heure `uhr` d'abord ; à heure
+ * égale, un geste passe après ceux que son `nach` nomme (ordre topologique) ;
+ * puis le rang de la source dans QUELLEN, puis le rang dans la liste reçue.
+ * Un cycle n'est pas deviné : les gestes qu'il retient suivent, dans l'ordre
+ * de l'heure. Ordonner le jour entier puis filtrer un profil rend la journée
+ * de ce profil dans l'ordre où le joueur la joue.
  */
 export function journeeOrdnen(gesten) {
-  const parId = new Map(gesten.map((g) => [g.id, g]));
-  const tiefe = new Map();
-  const t = (g, vu = new Set()) => {
-    if (tiefe.has(g.id)) return tiefe.get(g.id);
-    if (vu.has(g.id)) return 0;
-    vu.add(g.id);
-    let d = 0;
-    for (const v of g.nach || []) {
-      const vg = parId.get(v);
-      if (vg && vg.uhr === g.uhr) d = Math.max(d, t(vg, vu) + 1);
-    }
-    tiefe.set(g.id, d);
-    return d;
+  const liste = (gesten || []).map((g, i) => ({ g, i }));
+  const clef = ({ g, i }) => [g.uhr || "", RANG_QUELLE.has(g.quelle) ? RANG_QUELLE.get(g.quelle) : 99, i];
+  const vergleiche = (a, b) => {
+    const x = clef(a), y = clef(b);
+    for (let k = 0; k < x.length; k++) { if (x[k] < y[k]) return -1; if (x[k] > y[k]) return 1; }
+    return 0;
   };
-  return gesten
-    .map((g, i) => ({ g, i }))
-    .sort((a, b) => (a.g.uhr < b.g.uhr ? -1 : a.g.uhr > b.g.uhr ? 1 : t(a.g) - t(b.g) || a.i - b.i))
-    .map((x) => x.g);
+  const parId = new Map(liste.map((e) => [e.g.id, e]));
+  const offen = new Map(liste.map((e) => [e, 0]));
+  const folger = new Map(liste.map((e) => [e, []]));
+  for (const e of liste) for (const v of e.g.nach || []) {
+    const vor = parId.get(v);
+    if (!vor || vor === e) continue;
+    offen.set(e, offen.get(e) + 1);
+    folger.get(vor).push(e);
+  }
+  const bereit = liste.filter((e) => offen.get(e) === 0);
+  const plan = [];
+  while (bereit.length) {
+    bereit.sort(vergleiche);
+    const e = bereit.shift();
+    plan.push(e);
+    for (const f of folger.get(e)) { offen.set(f, offen.get(f) - 1); if (offen.get(f) === 0) bereit.push(f); }
+  }
+  if (plan.length < liste.length) plan.push(...liste.filter((e) => !plan.includes(e)).sort(vergleiche));
+  return plan.map((e) => e.g);
 }
 
 // ------------------------------------------------------------------
@@ -449,6 +516,9 @@ export function bilanRechnen(q) {
       volumen: volumenNorm(q.volumen[tag]),
     };
   }
+  const relevé = releveLesen(q.profile);
+  const rang = new Map();
+  for (const tag of tage) journeeOrdnen(gesten.filter((g) => g.tag === tag)).forEach((g, i) => rang.set(g.id, i));
   const eintraege = gesten.map((g) => {
     const t = proTag[g.tag];
     const banc = seitenUrteil(t.banc.parGeste.get(g.id), g, "banc");
@@ -461,11 +531,11 @@ export function bilanRechnen(q) {
     const juste = vgl.bekannt ? zweiVert && vglPass : null;
     return {
       g, tag: g.tag, uhr: g.uhr, profil: g.akteur && g.akteur.profil, schluessel: profilSchluessel(g),
-      modul: modulDesGestes(g, q.torModul), banc, ecran, vgl, zweiVert, juste,
+      rang: rang.get(g.id), faelle: faelleDesGestes(g, relevé, q.torModul), banc, ecran, vgl, zweiVert, juste,
       passSansPreuve: vglPass && !zweiVert,
     };
   });
-  return { tage, quellen: q, gesten, eintraege, proTag };
+  return { tage, quellen: q, gesten, eintraege, proTag, relevé };
 }
 
 function volumenNorm(v) {
@@ -484,7 +554,7 @@ function volumenNorm(v) {
 function seitenZaehlung(eintraege, seite) {
   const c = Object.fromEntries(Object.keys(STATUTS).map((k) => [k, 0]));
   for (const e of eintraege) c[e[seite].statut]++;
-  c.joues = eintraege.length - c.NICHT_GESPIELT - c.NICHT_SPIELBAR;
+  c.joues = eintraege.length - c.NICHT_GESPIELT - c.NICHT_SPIELBAR - c.SKIP;
   return c;
 }
 
@@ -531,24 +601,6 @@ function zelleZustand(liste) {
   return "en cours";
 }
 
-function profileModule(profile) {
-  const out = new Map();
-  if (!profile || !profile.inhalt) return null;
-  const i = profile.inhalt;
-  const liste = Array.isArray(i) ? i : Array.isArray(i.profile) ? i.profile
-    : i.profile && typeof i.profile === "object" ? Object.entries(i.profile).map(([k, v]) => ({ profil: k, ...v }))
-    : Object.entries(i).filter(([k, v]) => PROFILE.includes(k) && v && typeof v === "object").map(([k, v]) => ({ profil: k, ...v }));
-  const nom = (x) => (typeof x === "string" ? x : x && (x.modul || x.id || x.name || x.nom));
-  for (const p of liste) {
-    if (!p || !p.profil) continue;
-    const mods = new Set();
-    for (const k of ["module", "modules", "modul"]) for (const x of [].concat(p[k] || [])) { const n = nom(x); if (n) mods.add(String(n)); }
-    for (const k of ["menus", "menue", "menu", "menueEintraege"]) for (const x of [].concat(p[k] || [])) { const n = x && x.modul; if (n) mods.add(String(n)); }
-    out.set(String(p.profil), mods);
-  }
-  return out;
-}
-
 function ausschluesse(deckung) {
   if (!deckung || !deckung.inhalt) return [];
   const i = deckung.inhalt;
@@ -565,15 +617,17 @@ function ohneGeste(deckung) {
 export function matrix(modell, tage, { erwartet = true } = {}) {
   const ein = modell.eintraege.filter((e) => tage.includes(e.tag));
   const zellen = new Map();
-  for (const e of ein) {
-    const k = `${e.profil}\u0000${e.modul}`;
+  for (const e of ein) for (const m of e.faelle) {
+    const k = `${e.profil}\u0000${m}`;
     if (!zellen.has(k)) zellen.set(k, []);
     zellen.get(k).push(e);
   }
-  const pm = erwartet ? profileModule(modell.quellen.profile) : null;
-  const exclus = new Set(ausschluesse(modell.quellen.deckung).filter((x) => x.profil && x.modul).map((x) => `${x.profil}\u0000${x.modul}`));
+  const pm = erwartet && modell.relevé
+    ? new Map([...modell.relevé].map(([p, r]) => [p, new Set(r.menue.map((e) => e.view))]))
+    : null;
+  const exclus = new Set(ausschluesse(modell.quellen.deckung).filter((x) => x.profil && (x.modul || x.view)).map((x) => `${x.profil}\u0000${x.modul || x.view}`));
   const profile = new Set(ein.map((e) => e.profil));
-  const module = new Set(ein.map((e) => e.modul));
+  const module = new Set(ein.flatMap((e) => e.faelle));
   if (pm) for (const [p, mods] of pm) { profile.add(p); for (const m of mods) module.add(m); }
   const pl = [...profile].sort(profilOrdnung);
   const ml = [...module].sort();
@@ -589,6 +643,21 @@ export function matrix(modell, tage, { erwartet = true } = {}) {
     }),
   }));
   return { profile: pl, lignes, profileBekannt: !!pm };
+}
+
+/** Les tâches de métier de chaque profil (relevé K10) et leur état sur la portée. */
+export function aufgabenStand(modell, tage) {
+  if (!modell.relevé) return null;
+  const ein = modell.eintraege.filter((e) => tage.includes(e.tag));
+  const out = [];
+  for (const [p, r] of [...modell.relevé].sort((a, b) => profilOrdnung(a[0], b[0]))) {
+    const zeilen = r.aufgaben.map((a) => {
+      const l = ein.filter((e) => e.profil === p && ((Array.isArray(e.g.aufgabe) && e.g.aufgabe.includes(a.id)) || (e.g.herkunft && a.v3.has(String(e.g.herkunft)))));
+      return { ...a, gesten: l.length, zustand: l.length ? zelleZustand(l) : "sans geste" };
+    });
+    out.push({ profil: p, zeilen });
+  }
+  return out;
 }
 
 export function ketten(modell, tage) {
@@ -636,15 +705,17 @@ function lienName(l) {
 }
 
 export function liens(modell, tage, { register = true } = {}) {
+  // Le registre nomme toujours les liens ; il ne fait paraître les liens
+  // qu'aucun geste de la portée ne porte que pour le lauf entier.
   const ein = modell.eintraege.filter((e) => tage.includes(e.tag));
   const parLien = new Map();
   for (const e of ein) for (const id of e.g.liens || []) {
     if (!parLien.has(id)) parLien.set(id, []);
     parLien.get(id).push(e);
   }
-  const reg = register ? liensRegister(modell.quellen.liens) : null;
+  const reg = liensRegister(modell.quellen.liens);
   const regIds = new Map((reg || []).map((l) => [String(l.id), l]));
-  const ids = new Set([...parLien.keys(), ...(reg ? regIds.keys() : [])]);
+  const ids = new Set([...parLien.keys(), ...(reg && register ? regIds.keys() : [])]);
   const zeilen = [...ids].sort().map((id) => {
     const l = regIds.get(id);
     const raye = !!(l && (l.gestrichen || l.raye || /^(gestrichen|raye|rayé)$/i.test(String(l.status ?? ""))));
@@ -655,7 +726,7 @@ export function liens(modell, tage, { register = true } = {}) {
     else zustand = zelleZustand(g) === "vert" ? "joué des deux côtés" : zelleZustand(g);
     return { id, name: l ? lienName(l) : "", imRegister: !!l, raye, gesten: g.length, zustand, grund: l && l.preuve ? sauber(l.preuve, 80) : "" };
   });
-  return { registerBekannt: !!reg, registerAnzahl: reg ? reg.filter((l) => !(l.gestrichen || l.raye)).length : null, zeilen };
+  return { registerBekannt: !!reg && register, registerAnzahl: reg ? reg.filter((l) => !(l.gestrichen || l.raye)).length : null, zeilen };
 }
 
 // ------------------------------------------------------------------
@@ -670,7 +741,10 @@ function blockaden(modell, z, tage) {
     b.push(`le Drehbuch porte ${plural(f.length, "faute de schéma", "fautes de schéma")} (première : ${sauber(f[0], 100)})`);
   }
   if (!z.ein.length) b.push("aucun geste au Drehbuch pour cette portée");
-  const absents = (cle) => tage.filter((t) => modell.proTag[t].stand[cle] && (modell.proTag[t].stand[cle].etat || modell.proTag[t].stand[cle]) !== "présent");
+  const leer = tage.filter((t) => !modell.proTag[t].stand.drehbuch);
+  if (tage.length > 1 && leer.length && z.ein.length) b.push(`${plural(leer.length, "jour n'a", "jours n'ont")} aucun geste au Drehbuch (${leer.map((t) => `${t.slice(8, 10)}.${t.slice(5, 7)}`).join(", ")})`);
+  // Une preuve absente ne bloque qu'un jour qui porte des gestes.
+  const absents = (cle) => tage.filter((t) => modell.proTag[t].stand.drehbuch && (modell.proTag[t].stand[cle].etat || modell.proTag[t].stand[cle]) !== "présent");
   const ab = absents("banc"), ae = absents("ecran"), av = absents("vergleich");
   if (ab.length) b.push(`preuves du banc absentes ou illisibles pour ${plural(ab.length, "jour", "jours")}`);
   const bancPasVert = z.ein.length - z.banc.PASS;
@@ -678,7 +752,7 @@ function blockaden(modell, z, tage) {
   if (ae.length) b.push(`preuves d'écran absentes ou illisibles pour ${plural(ae.length, "jour", "jours")}`);
   if (av.length) b.push(`comparateur absent ou illisible pour ${plural(av.length, "jour", "jours")}`);
   const nj = z.ein.filter((e) => e.banc.statut === "NICHT_SPIELBAR" || e.ecran.statut === "NICHT_SPIELBAR").length;
-  if (nj) b.push(`${plural(nj, "geste se déclare", "gestes se déclarent")} non jouable${nj > 1 ? "s" : ""}, avec leur motif`);
+  if (nj) b.push(`${plural(nj, "geste se déclare", "gestes se déclarent")} non jouable${nj > 1 ? "s" : ""}, avec ${nj > 1 ? "leur" : "son"} motif`);
   const im = z.ecarts.filter((e) => (e.klasse === "I" || e.klasse === "M") && e.offen).length;
   if (im) b.push(`${plural(im, "écart ouvert", "écarts ouverts")} de l'outil ou du monde (classes I et M)`);
   const sansCause = z.ecarts.filter((e) => !e.ursache).length;
@@ -714,12 +788,12 @@ export function pl(n, un, plusieurs) {
 }
 
 function prozent(n, sur) {
-  return sur ? ` (${Math.round((1000 * n) / sur) / 10} %)` : "";
+  return sur ? ` (${String(Math.round((1000 * n) / sur) / 10).replace(".", ",")} %)` : "";
 }
 
 function seiteSatz(c, total) {
   if (!total) return "aucun geste";
-  return `${pl(c.joues, "joué", "joués")} sur ${total}, ${pl(c.PASS, "vert", "verts")}${prozent(c.PASS, total)}, ${pl(c.FAIL, "rouge", "rouges")}, ${pl(c.BLOCKED, "bloqué", "bloqués")}, ${c.OHNE + c.FREI} sans verdict, ${pl(c.SANS_PREUVE, "vert sans preuve", "verts sans preuve")} ; ${pl(c.NICHT_GESPIELT, "non joué", "non joués")} et ${pl(c.NICHT_SPIELBAR, "non jouable", "non jouables")}`;
+  return `${pl(c.joues, "joué", "joués")} sur ${total}, ${pl(c.PASS, "vert", "verts")}${prozent(c.PASS, total)}, ${pl(c.FAIL, "rouge", "rouges")}, ${pl(c.BLOCKED, "bloqué", "bloqués")}, ${c.OHNE + c.FREI} sans verdict, ${pl(c.SANS_PREUVE, "vert sans preuve", "verts sans preuve")} ; ${pl(c.NICHT_GESPIELT, "non joué", "non joués")}, ${pl(c.SKIP, "sauté", "sautés")} et ${pl(c.NICHT_SPIELBAR, "non jouable", "non jouables")}`;
 }
 
 function justeSatz(z) {
@@ -761,7 +835,7 @@ function zehnZeilen(modell, z, tage) {
     ? Array.from({ length: 15 }, (_, i) => `M${String(i + 1).padStart(2, "0")}`).filter((m) => !profils.has(`mitarbeiter ${m}`))
     : [];
   const defauts = z.defauts;
-  const defautTexte = defauts.slice(0, 2).map((d) => `${d.klasse} sur ${kurzId(d.id) || "geste sans id"} (${d.ursache || "cause non écrite"})`).join(" ; ");
+  const defautTexte = defauts.slice(0, 2).map((d) => `${d.klasse} sur \`${sauber(kurzId(d.id) || d.id) || "geste sans id"}\` (${d.ursache || "cause non écrite"})`).join(" ; ");
   const jalons = JALONS_ECRAN.filter((j) => tage.includes(j));
   const orakel = tage.length === 1
     ? `oracle du soir au banc : ${orakelZelle(modell.proTag[tage[0]].orakel.banc)} ; à l'écran : ${jalons.length ? orakelZelle(modell.proTag[tage[0]].orakel.ecran) : "pas un jalon"}`
@@ -775,8 +849,8 @@ function zehnZeilen(modell, z, tage) {
     `3. À l'écran : ${seiteSatz(z.ecran, n)}.`,
     `4. Juste (oracle, banc et écran égaux, deux preuves vertes) : ${justeSatz(z)}.`,
     `5. Le comparateur par classe : ${klassenSatz(z)}.`,
-    `6. Défauts de l'app trouvés (classes A, B et C) : ${z.klassen ? defauts.length : "inconnu"}${defautTexte ? ` ; ${defautTexte}${defauts.length > 2 ? ` ; et ${defauts.length - 2} autres au §6` : ""}` : ""}.`,
-    `7. Profils : ${pl(profils.size, "profil a joué", "profils ont joué")}, ${pl(pVert, "entièrement vert", "entièrement verts")} au banc et à l'écran${absentsProfils.length ? ` ; sans aucun geste : ${absentsProfils.join(", ")}` : ""}${comptesMa.length ? ` ; comptes Mitarbeiter sans geste : ${comptesMa.join(", ")}` : ""}.`,
+    `6. Défauts de l'app trouvés (classes A, B et C) : ${z.klassen ? defauts.length : "inconnu"}${defautTexte ? ` ; ${defautTexte}${defauts.length > 2 ? ` ; et ${pl(defauts.length - 2, "autre", "autres")} au §6` : ""}` : ""}.`,
+    `7. Profils : ${pl(profils.size, "profil a joué", "profils ont joué")}, dont ${pl(pVert, "entièrement vert", "entièrement verts")} au banc et à l'écran${absentsProfils.length ? ` ; sans aucun geste : ${absentsProfils.join(", ")}` : ""}${comptesMa.length ? ` ; comptes Mitarbeiter sans geste : ${comptesMa.join(", ")}` : ""}.`,
     `8. Chaînes : ${pl(kGruen, "verte", "vertes")} sur 17 (${kMit} ${kMit > 1 ? "portent" : "porte"} au moins un geste) ; liens : ${pl(lJoues, "joué", "joués")} des deux côtés, ${pl(lOuverts, "ouvert", "ouverts")}${li.registerBekannt ? ` sur ${zahl(li.registerAnzahl)} au registre` : tage.length > 1 ? ", registre des liens absent" : ""}.`,
     `9. ${orakel.charAt(0).toUpperCase() + orakel.slice(1)} ; volume écrit dans la base : ${vol.satz}.`,
     `10. Ce qui bloque : ${bl.length ? bl.slice(0, 4).join(" ; ") + (bl.length > 4 ? ` ; et ${pl(bl.length - 4, "autre point", "autres points")} au §${tage.length > 1 ? 10 : 9}` : "") : "rien de connu"}.`,
@@ -798,15 +872,21 @@ function volumenSumme(modell, tage) {
   if (!debut || !fin) return { satz: "inconnu (non mesuré)", vs };
   const ecrit = fin.fin - debut.debut;
   const manque = vs.filter((v) => v.debut === null || v.fin === null).length;
-  return { satz: `${ecrit} octets de plus entre le début du ${debut.tag} et la fin du ${fin.tag}${manque ? `, ${manque} jour${manque > 1 ? "s" : ""} non mesuré${manque > 1 ? "s" : ""}` : ""}`, vs };
+  const court = (t) => `${t.slice(8, 10)}.${t.slice(5, 7)}`;
+  return { satz: `${ecrit} octets de plus entre le début du ${court(debut.tag)} et la fin du ${court(fin.tag)}${manque ? `, ${manque} jour${manque > 1 ? "s" : ""} non mesuré${manque > 1 ? "s" : ""}` : ""}`, vs };
 }
 
 function tabelle(kopf, zeilen) {
   return [`| ${kopf.join(" | ")} |`, `|${kopf.map(() => "---").join("|")}|`, ...zeilen.map((z) => `| ${z.join(" | ")} |`)];
 }
 
+/** Les gestes d'un profil dans l'ordre où le joueur joue le jour entier. */
+function imTagOrdnen(liste) {
+  return [...liste].sort((a, b) => (a.tag < b.tag ? -1 : a.tag > b.tag ? 1 : a.rang - b.rang));
+}
+
 function journeeBlock(liste, titel) {
-  const geordnet = journeeOrdnen(liste.map((e) => e.g));
+  const geordnet = imTagOrdnen(liste).map((e) => e.g);
   const parId = new Map(liste.map((e) => [e.g.id, e]));
   const erste = geordnet[0].uhr.slice(11, 16);
   const letzte = geordnet[geordnet.length - 1].uhr.slice(11, 16);
@@ -839,9 +919,26 @@ function matrixAbschnitt(modell, tage, erwartet) {
   const mx = matrix(modell, tage, { erwartet });
   const out = [];
   if (!mx.lignes.length) return ["Aucune case : aucun geste et aucun relevé des profils."];
+  out.push("Une ligne est une entrée de menu du relevé des profils (la vue que le menu ouvre) ; un geste qui ne couvre aucune entrée de menu se range sous le module de sa porte, « (porte) », ou sous l'écran qu'il lit.", "");
   out.push(`Lecture d'une case : « vert », tous les gestes du profil dans ce module sont verts au banc et à l'écran ; « banc seul », verts au banc et pas encore joués à l'écran ; « en cours », une partie jouée ; « rouge », un geste rouge, bloqué, sans verdict ou un écart du comparateur ; « non joué », des gestes et aucune preuve ; « ouvert », le relevé des profils dit que le profil voit ce module et aucun geste ne le joue ; « exclu », par la liste signée. Une case vide : le profil ne voit pas ce module et n'y joue rien.${erwartet && !mx.profileBekannt ? " Le relevé des profils (PROFILE-LAUF-4.json) est absent : les cases attendues sont inconnues, seules les cases jouées paraissent." : ""}`);
   out.push("");
   out.push(...tabelle(["Module", ...mx.profile.map((p) => zelle(p))], mx.lignes.map((l) => [zelle(l.modul), ...l.zellen])));
+  const offen = mx.lignes.reduce((n, l) => n + l.zellen.filter((z) => z && z !== "vert" && z !== "exclu").length, 0);
+  const gefuellt = mx.lignes.reduce((n, l) => n + l.zellen.filter((z) => z).length, 0);
+  out.push("", `${pl(gefuellt - offen, "case verte ou exclue", "cases vertes ou exclues")} sur ${gefuellt} ; ${pl(offen, "case reste ouverte", "cases restent ouvertes")}.`);
+  return out;
+}
+
+function aufgabenAbschnitt(modell, tage) {
+  const a = aufgabenStand(modell, tage);
+  if (!a) return ["Le relevé des profils (PROFILE-LAUF-4.json) est absent : les tâches de métier de chaque profil sont inconnues."];
+  const out = ["Une tâche de métier (au jour, à la semaine, au mois) est jouée quand un geste la nomme (`aufgabe`) ou vient de la phrase du Drehbuch v3 que le relevé lui donne (`v3`).", ""];
+  out.push(...tabelle(["Profil", "Tâches", "Vertes", "Banc seul", "Rouges", "Non jouées", "Sans geste", "Les tâches ouvertes"], a.map((x) => {
+    const n = (z) => x.zeilen.filter((y) => y.zustand === z).length;
+    const ouvertes = x.zeilen.filter((y) => y.zustand !== "vert");
+    return [zelle(x.profil), String(x.zeilen.length), String(n("vert")), String(n("banc seul")), String(n("rouge")), String(n("non joué") + n("en cours")), String(n("sans geste")),
+      zelle(ouvertes.slice(0, 4).map((y) => `${y.id}${y.takt ? ` (${y.takt})` : ""} ${y.zustand}`).join(" ; ") + (ouvertes.length > 4 ? ` ; et ${pl(ouvertes.length - 4, "autre", "autres")}` : ""), 300) || "aucune"];
+  })));
   return out;
 }
 
@@ -880,7 +977,7 @@ function liensAbschnitt(modell, tage) {
     : "Aucun lien nommé par les gestes de cette portée.");
   const joues = li.zeilen.filter((l) => l.zustand === "joué des deux côtés");
   const ouverts = li.zeilen.filter((l) => !["joué des deux côtés", "rayé"].includes(l.zustand));
-  const horsRegistre = li.registerBekannt ? li.zeilen.filter((l) => !l.imRegister) : [];
+  const horsRegistre = liensRegister(modell.quellen.liens) ? li.zeilen.filter((l) => !l.imRegister) : [];
   if (joues.length) {
     out.push("", "Les liens joués des deux côtés :", "");
     out.push(...tabelle(["Lien", "Modules", "Gestes"], joues.map((l) => [zelle(`\`${l.id}\``), zelle(l.name || "inconnu"), String(l.gesten)])));
@@ -922,7 +1019,8 @@ function ecartsAbschnitt(modell, z) {
     })));
   }
   if (z.passSansPreuve.length) {
-    out.push("", `${z.passSansPreuve.length} PASS du comparateur portent sur un geste qui n'a pas deux preuves vertes ; ils ne comptent pas comme justes : ${z.passSansPreuve.slice(0, 10).map((e) => `\`${kurzId(e.g.id)}\``).join(", ")}${z.passSansPreuve.length > 10 ? ", et d'autres" : ""}.`);
+    const n = z.passSansPreuve.length;
+    out.push("", `${n} PASS du comparateur ${n > 1 ? "portent" : "porte"} sur un geste qui n'a pas deux preuves vertes ; ${n > 1 ? "ils ne comptent" : "il ne compte"} pas comme juste${n > 1 ? "s" : ""} : ${z.passSansPreuve.slice(0, 10).map((e) => `\`${kurzId(e.g.id)}\``).join(", ")}${z.passSansPreuve.length > 10 ? ", et d'autres" : ""}.`);
   }
   if (z.nonCompares.length) out.push("", `${z.nonCompares.length} geste${z.nonCompares.length > 1 ? "s" : ""} sans entrée au comparateur, un jour où il a écrit : ils ne sont pas justes.`);
   return out;
@@ -1025,25 +1123,30 @@ export function bilanLaufMd(modell, { erzeugt = new Date(), voll = false } = {})
   if (!jp.length) L.push("Aucun geste au Drehbuch.", "");
   for (const [p, liste] of jp) {
     const vert = liste.filter((e) => e.zweiVert).length;
-    L.push(`### ${p}`, "", `${liste.length} gestes sur ${new Set(liste.map((e) => e.tag)).size} jours, ${vert} verts au banc et à l'écran.`, "");
+    L.push(`### ${p}`, "", `${pl(liste.length, "geste", "gestes")} sur ${pl(new Set(liste.map((e) => e.tag)).size, "jour", "jours")}, ${pl(vert, "vert", "verts")} au banc et à l'écran.`, "");
     const parTag = new Map();
     for (const e of liste) { if (!parTag.has(e.tag)) parTag.set(e.tag, []); parTag.get(e.tag).push(e); }
-    L.push(...tabelle(["Jour", "Gestes", "De", "À", "Banc vert", "Écran vert", "Justes", "Ce qui n'est pas vert"], [...parTag.entries()].sort().map(([t, l]) => {
-      const ord = journeeOrdnen(l.map((e) => e.g));
-      const pasVert = journeeOrdnen(l.filter((e) => !e.zweiVert).map((e) => e.g));
+    L.push(...tabelle(["Jour", "Gestes", "De", "À", "Banc vert", "Écran vert", "Justes", "Ce qui reste ouvert"], [...parTag.entries()].sort().map(([t, l]) => {
+      const ord = imTagOrdnen(l).map((e) => e.g);
+      const pasVert = imTagOrdnen(l.filter((e) => !e.zweiVert || e.vgl.klassen.some((k) => k.klasse !== "PASS"))).map((e) => e.g);
       const parId = new Map(l.map((e) => [e.g.id, e]));
       const juste = modell.proTag[t].vgl.bekannt ? String(l.filter((e) => e.juste).length) : "inconnu";
       return [
         jourLisible(t), String(l.length), ord[0].uhr.slice(11, 16), ord[ord.length - 1].uhr.slice(11, 16),
         String(l.filter((e) => e.banc.statut === "PASS").length), String(l.filter((e) => e.ecran.statut === "PASS").length), juste,
-        zelle(pasVert.slice(0, 3).map((g) => { const e = parId.get(g.id); return `${g.uhr.slice(11, 16)} ${sauber(g.text, 50)} (banc ${STATUTS[e.banc.statut].mot}, écran ${STATUTS[e.ecran.statut].mot})`; }).join(" ; ") + (pasVert.length > 3 ? ` ; et ${pasVert.length - 3} autres` : ""), 300),
+        zelle(pasVert.slice(0, 3).map((g) => {
+          const e = parId.get(g.id);
+          const kl = e.vgl.klassen.filter((k) => k.klasse !== "PASS").map((k) => (k.klasse === "?" ? "classe inconnue" : k.klasse));
+          return `${g.uhr.slice(11, 16)} ${sauber(g.text, 50)} (banc ${STATUTS[e.banc.statut].mot}, écran ${STATUTS[e.ecran.statut].mot}${kl.length ? `, ${kl.join(" et ")}` : ""})`;
+        }).join(" ; ") + (pasVert.length > 3 ? ` ; et ${pl(pasVert.length - 3, "autre", "autres")}` : ""), 300) || "rien",
       ];
     })));
     L.push("");
     if (voll) for (const [t, l] of [...parTag.entries()].sort()) L.push(...journeeBlock(l, `#### ${p}, le ${jourLisible(t)}`), "");
   }
-  L.push("## 3. La matrice profil par module", "");
+  L.push("## 3. La matrice profil par module, et les tâches de métier", "");
   L.push(...matrixAbschnitt(modell, tage, true), "");
+  L.push(...aufgabenAbschnitt(modell, tage), "");
   L.push("## 4. Les chaînes T1 à T17, maillon par maillon", "");
   L.push(...kettenAbschnitt(modell, tage));
   L.push("## 5. Les liens joués et les liens ouverts", "");

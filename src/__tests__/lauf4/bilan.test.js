@@ -1,0 +1,328 @@
+// ============================================================
+//  LAUF 4 · LE BILAN ET LA JOURNÉE DE CHAQUE PROFIL (Wortlaut 545).
+//  « le test doit tester tout les profils..et tout les modules de tout les
+//  profiles.. le test doit simuler la vie de l entreprise et tester le
+//  travail de chaque profil dans son entiereté ».
+//
+//  Ce banc garde scripts/v10/lauf4/bilan.mjs sur des exemples posés dans un
+//  dossier temporaire, tant que les preuves du banc (K2), de l'écran (K9),
+//  le comparateur (K2) et les registres (K1, K10, K11) n'existent pas :
+//   ① chaque classe du comparateur (PASS, A, B, C, I, M) est comptée juste ;
+//   ② un geste sans preuve n'est pas vert, un PASS sans preuve non plus ;
+//   ③ la journée d'un profil sort dans l'ordre de l'horloge ;
+//   ④ un inconnu se dit inconnu, jamais zéro ;
+//   ⑤ le document ne porte ni tiret long ni ligne de liste à tiret ;
+//   ⑥ la tête dit en dix lignes ce que Wilfrid doit savoir ; chaînes,
+//     liens, matrice, jalons et volume sont rendus.
+//  Aucune base, aucun navigateur, aucun réseau.
+// ============================================================
+import { describe, it, expect, beforeAll, afterAll } from "vitest";
+import { mkdtempSync, mkdirSync, writeFileSync, rmSync, readFileSync, existsSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import {
+  liesQuellen, bilanRechnen, bilanTagMd, bilanLaufMd, zaehlen, seitenUrteil, journeeOrdnen,
+  prosaFehler, sauber, schreibeBilan, matrix, ketten, liens, aufgabenStand, KLASSEN, fensterTage,
+} from "../../../scripts/v10/lauf4/bilan.mjs";
+
+const TAG = "2026-11-30";
+const TAG2 = "2026-12-01";
+
+function geste(teil) {
+  const id = `${teil.tag || TAG}|${teil.profil}|${teil.familie}|${teil.objet || "x"}`;
+  return {
+    id,
+    tag: teil.tag || TAG,
+    uhr: `${teil.tag || TAG}T${teil.heure}`,
+    akteur: { profil: teil.profil, konto: teil.konto || `p-vt2609-${teil.profil}` },
+    quelle: teil.quelle || "v3",
+    tor: teil.tor === undefined ? "bestaetigungRepository.antwort" : teil.tor,
+    erwartet: { ergebnis: "ok" },
+    lesen: teil.lesen || [{ profil: "einsatzleiter", schirm: "wochenplan", anker: "wp-zeile" }],
+    deckt: teil.deckt || [`funktion:BE|${teil.profil}|${teil.familie}`],
+    text: teil.text || `${teil.profil} ${teil.familie}`,
+    ...(teil.kette ? { kette: teil.kette, glied: teil.glied } : {}),
+    ...(teil.liens ? { liens: teil.liens } : {}),
+    ...(teil.nach ? { nach: teil.nach } : {}),
+    ...(teil.banc ? { banc: teil.banc } : {}),
+    ...(teil.herkunft ? { herkunft: teil.herkunft } : {}),
+    ...(teil.aufgabe ? { aufgabe: teil.aufgabe } : {}),
+  };
+}
+
+// Huit gestes de la Lohn le 30.11, posés dans le désordre de l'horloge ;
+// deux gestes d'un Mitarbeiter ; un geste de l'Einsatzleiter à la même minute
+// qu'un autre qu'il suit (nach).
+const LOHN = [
+  geste({ profil: "lohn", familie: "monat-pruefen", heure: "16:00", objet: "c1", kette: "T8", glied: 2, text: "La Lohn relit le mois — avant la clôture", herkunft: "DREHBUCH-14-TAGE.json#2026-11-30/lohn/0" }),
+  geste({ profil: "lohn", familie: "vorschuss", heure: "07:10", objet: "pass", kette: "T5", glied: 1, liens: ["L-vorschuss-lohnmonat"], deckt: ["ansicht:lohn", "funktion:BE|lohn|vorschuss"] }),
+  geste({ profil: "lohn", familie: "abzug", heure: "09:30", objet: "a", kette: "T3", glied: 1, liens: ["L-beleg-abzug"] }),
+  geste({ profil: "lohn", familie: "zuschlag", heure: "08:05", objet: "b", kette: "T8", glied: 1, aufgabe: ["lohn-zuschlaege"] }),
+  geste({ profil: "lohn", familie: "monat-sperre", heure: "17:45", objet: "c2" }),
+  geste({ profil: "lohn", familie: "export", heure: "12:00", objet: "i" }),
+  geste({ profil: "lohn", familie: "akte", heure: "13:15", objet: "m" }),
+  geste({ profil: "lohn", familie: "lesen", heure: "06:30", objet: "ohne", tor: null }),
+];
+const MA = [
+  geste({ profil: "mitarbeiter", konto: "p-vt2609-m03", familie: "schicht-bestaetigen", heure: "05:40", objet: "M03" }),
+  geste({ profil: "mitarbeiter", konto: "p-vt2609-m03", familie: "vorschuss-antrag", heure: "05:50", objet: "M03", banc: { spielbar: false, motif: "porte à nommer" } }),
+];
+const EL = [
+  geste({ profil: "einsatzleiter", familie: "schicht-setzen", heure: "06:00", objet: "zwei", nach: [`${TAG}|einsatzleiter|schicht-pruefen|eins`] }),
+  geste({ profil: "einsatzleiter", familie: "schicht-pruefen", heure: "06:00", objet: "eins" }),
+];
+const ALLE = [...LOHN, ...MA, ...EL];
+const id = (familie, objet) => ALLE.find((g) => g.id.includes(`|${familie}|${objet}`)).id;
+
+const PASS_ECRAN = (gid, extra = {}) => ({ id: gid, tag: TAG, statut: "PASS", grund: "", lu: { zeile: "ok" }, assertions: [{ ok: true, phrase: "ok" }], ...extra });
+const PASS_BANC = (gid, extra = {}) => ({ id: gid, tag: TAG, statut: "PASS", ergebnis: "ok", gelesen: [{ anker: "x", wert: "1" }], ...extra });
+
+// Le banc : tout vert sauf le geste « ohne » (aucune ligne) et le Vorschuss
+// du Mitarbeiter (non jouable). Le geste « c2 » est rejoué : rouge puis vert.
+const BANC = [
+  ...LOHN.filter((g) => !g.id.endsWith("|ohne")).map((g) => PASS_BANC(g.id)),
+  { id: id("monat-sperre", "c2"), statut: "FAIL", grund: "premier essai", ergebnis: "refus" },
+  PASS_BANC(id("monat-sperre", "c2")),
+  PASS_BANC(id("schicht-bestaetigen", "M03")),
+  ...EL.map((g) => PASS_BANC(g.id)),
+  { art: "orakel", tag: TAG, geprueft: 40, gleich: 40 },
+  { id: "geste-fantome", statut: "PASS", gelesen: [1] },
+];
+
+// L'écran : le geste « pass » vert ; « a » vert (le comparateur dira A) ;
+// « b » lit autre chose ; « c1 » et « c2 » verts ; « i » sans verdict ; « m »
+// bloqué ; « zuschlag » vert. Le Mitarbeiter : PASS SANS PREUVE.
+const ECRAN = [
+  PASS_ECRAN(id("vorschuss", "pass")),
+  PASS_ECRAN(id("abzug", "a")),
+  { id: id("zuschlag", "b"), statut: "FAIL", grund: "la valeur lue diffère — 412,00 € au lieu de 415,00 €", lu: { wert: "412,00 €" }, assertions: [{ ok: false }] },
+  PASS_ECRAN(id("monat-pruefen", "c1")),
+  PASS_ECRAN(id("monat-sperre", "c2")),
+  { id: id("export", "i"), statut: "OHNE", grund: "la recette n'a pas rendu de verdict pour ce geste" },
+  { id: id("akte", "m"), statut: "BLOCKED", grund: "le monde ne porte pas la fiche" },
+  { id: id("schicht-bestaetigen", "M03"), statut: "PASS", grund: "" },
+  PASS_ECRAN(EL[1].id),
+  { id: EL[0].id, statut: "PASS", grund: "", lu: { a: 1 }, assertions: [{ ok: true }, { ok: false }] },
+];
+
+// Le comparateur : une entrée de chaque classe, et une classe inconnue.
+const VERGLEICH = {
+  tag: TAG,
+  orakel: { ecran: { geprueft: 40, gleich: 38 } },
+  gesten: [
+    { id: id("vorschuss", "pass"), klasse: "PASS" },
+    { id: id("abzug", "a"), klasse: "A", ursache: "le moteur compte le Lohnabzug deux fois" },
+    { id: id("zuschlag", "b"), klasse: "B", ursache: "l'écran lit le chemin KV, pas la table" },
+    { id: id("monat-pruefen", "c1"), klasse: "C", richtung: "le serveur laisse passer", ursache: "politique de la table trop large" },
+    { id: id("monat-sperre", "c2"), klasse: "c", richtung: "le serveur refuse à tort" },
+    { id: id("export", "i"), klasse: "I", ursache: "la recette n'a pas trouvé l'ancre lohn-export" },
+    { id: id("akte", "m"), klasse: "M", ursache: "la fiche de M07 n'est pas semée" },
+    { id: id("schicht-bestaetigen", "M03"), klasse: "PASS" },
+    { id: EL[1].id, klasse: "PASS" },
+    { id: "hors-drehbuch", klasse: "Z", ursache: "classe mal écrite" },
+  ],
+};
+
+let DIR;
+let MODELL;
+
+function ecrisJsonl(datei, lignes) {
+  writeFileSync(datei, lignes.map((l) => JSON.stringify(l)).join("\n") + "\n");
+}
+
+beforeAll(() => {
+  DIR = mkdtempSync(join(tmpdir(), "lauf4-bilan-"));
+  const dreh = join(DIR, "drehbuch");
+  mkdirSync(dreh);
+  writeFileSync(join(dreh, `${TAG}.v3.json`), JSON.stringify({ tag: TAG, quelle: "v3", gesten: ALLE }));
+  writeFileSync(join(dreh, `${TAG2}.stoerung.json`), JSON.stringify({
+    tag: TAG2, quelle: "stoerung",
+    gesten: [geste({ tag: TAG2, profil: "verwaltung", familie: "dokument-ablauf", heure: "08:00", quelle: "stoerung", kette: "T6", glied: 1, liens: ["L-dokument-plan"] })],
+  }));
+  ecrisJsonl(join(DIR, `BEWEIS-BANC-${TAG}.jsonl`), BANC);
+  ecrisJsonl(join(DIR, `BEWEIS-${TAG}.jsonl`), ECRAN);
+  writeFileSync(join(DIR, `VERGLEICH-${TAG}.json`), JSON.stringify(VERGLEICH));
+  writeFileSync(join(DIR, `VOLUMEN-${TAG}.json`), JSON.stringify({ tag: TAG, debut: { octets_total: 1000000 }, fin: { octets_total: 1012345 } }));
+  writeFileSync(join(DIR, "LIENS-LAUF-4.json"), JSON.stringify({
+    liens: [
+      { id: "L-vorschuss-lohnmonat", von: { modul: "antraege" }, nach: { modul: "lohn" } },
+      { id: "L-beleg-abzug", von: { modul: "kraftstoff" }, nach: { modul: "lohn" } },
+      { id: "L-dokument-plan", von: { modul: "verwaltung" }, nach: { modul: "planung" } },
+      { id: "L-sans-geste", von: { modul: "fuhrpark" }, nach: { modul: "statistik" } },
+      { id: "L-raye", von: { modul: "x" }, nach: { modul: "y" }, gestrichen: true, preuve: "plus lu par le code" },
+    ],
+  }));
+  // Le relevé au format du lot K10 : menue[].view, aufgaben[] avec takt et renvois v3.
+  writeFileSync(join(DIR, "PROFILE-LAUF-4.json"), JSON.stringify({
+    profile: {
+      lohn: {
+        drole: "lohn",
+        menue: [{ view: "lohn", label: "Lohn-Monat" }, { view: "zeiterfassung", label: "Zeiterfassung" }],
+        aufgaben: [
+          { id: "lohn-monat-pruefen", takt: "monat", v3: ["DREHBUCH-14-TAGE.json#2026-11-30/lohn/0"] },
+          { id: "lohn-zuschlaege", takt: "tag" },
+          { id: "lohn-datev", takt: "monat" },
+        ],
+      },
+      fuhrpark: { drole: "fuhrpark", menue: [{ view: "fuhrpark", label: "Fahrzeuge" }], aufgaben: [] },
+    },
+  }));
+  MODELL = bilanRechnen(liesQuellen({ dir: DIR }));
+});
+
+afterAll(() => { if (DIR) rmSync(DIR, { recursive: true, force: true }); });
+
+describe("LAUF 4 · bilan (Wortlaut 545)", () => {
+  it("① chaque classe du comparateur est comptée juste, la classe mal écrite à part", () => {
+    const z = zaehlen(MODELL, [TAG]);
+    expect(KLASSEN).toEqual(["PASS", "A", "B", "C", "I", "M"]);
+    expect(z.klassen).toEqual({ PASS: 3, A: 1, B: 1, C: 2, I: 1, M: 1, "?": 1 });
+    expect(z.defauts.map((d) => d.klasse).sort()).toEqual(["A", "B", "C", "C"]);
+    // la cause manquante se dit, elle n'est pas inventée
+    const c2 = z.ecarts.find((e) => e.id === id("monat-sperre", "c2"));
+    expect(c2.ursache).toBeNull();
+    const md = bilanTagMd(MODELL, TAG);
+    expect(md).toMatch(/\| A \| 1 \|/);
+    expect(md).toMatch(/\| C \| 2 \|/);
+    expect(md).toMatch(/\| classe inconnue \| 1 \|/);
+    expect(md).toMatch(/le moteur compte le Lohnabzug deux fois/);
+    expect(md).toMatch(/le serveur refuse à tort ; cause non écrite/);
+    expect(md).toMatch(/Défauts de l'app trouvés \(classes A, B et C\) : 4 ;/);
+  });
+
+  it("② un geste sans preuve n'est pas vert ; un PASS sans preuve ni un PASS contredit non plus", () => {
+    const parId = new Map(MODELL.eintraege.map((e) => [e.g.id, e]));
+    expect(parId.get(id("lesen", "ohne")).banc.statut).toBe("NICHT_GESPIELT");
+    expect(parId.get(id("lesen", "ohne")).ecran.statut).toBe("NICHT_GESPIELT");
+    expect(parId.get(id("vorschuss-antrag", "M03")).banc.statut).toBe("NICHT_SPIELBAR");
+    expect(parId.get(id("vorschuss-antrag", "M03")).banc.grund).toBe("porte à nommer");
+    expect(parId.get(id("schicht-bestaetigen", "M03")).ecran.statut).toBe("SANS_PREUVE");
+    expect(parId.get(EL[0].id).ecran.statut).toBe("FAIL");
+    // le dernier verdict gagne : c2, rouge puis vert au banc
+    expect(parId.get(id("monat-sperre", "c2")).banc.statut).toBe("PASS");
+    // le PASS du comparateur sur M03 ne fait pas un geste juste : l'écran n'a pas de preuve
+    expect(parId.get(id("schicht-bestaetigen", "M03")).juste).toBe(false);
+    expect(parId.get(id("vorschuss", "pass")).juste).toBe(true);
+    const z = zaehlen(MODELL, [TAG]);
+    expect(z.juste).toBe(2);
+    expect(z.passSansPreuve.map((e) => e.g.id)).toEqual([id("schicht-bestaetigen", "M03")]);
+    expect(z.banc.PASS).toBe(10);
+    expect(z.banc.NICHT_GESPIELT).toBe(1);
+    expect(z.banc.NICHT_SPIELBAR).toBe(1);
+    expect(z.ecran.PASS).toBe(5);
+    // un geste sans aucune ligne : jamais vert, à aucun étage
+    expect(seitenUrteil([], { id: "x" }, "banc").statut).toBe("NICHT_GESPIELT");
+    expect(seitenUrteil(undefined, { id: "x" }, "ecran").statut).toBe("NICHT_GESPIELT");
+    expect(seitenUrteil([{ id: "x", statut: "PASS" }], { id: "x" }, "ecran").statut).toBe("SANS_PREUVE");
+    expect(seitenUrteil([{ id: "x", statut: "FREI", lu: {} }], { id: "x" }, "ecran").statut).toBe("FREI");
+    expect(seitenUrteil([{ id: "x", ok: true, gelesen: [1] }], { id: "x" }, "banc").statut).toBe("PASS");
+    // le joueur de l'écran (K9) écrit SKIP : sauté, ni joué ni vert
+    expect(seitenUrteil([{ id: "x", statut: "SKIP", grund: "nach rouge" }], { id: "x" }, "ecran").statut).toBe("SKIP");
+  });
+
+  it("③ la journée d'un profil sort dans l'ordre de l'horloge, nach compris à la même minute", () => {
+    const ordre = journeeOrdnen(LOHN).map((g) => g.uhr.slice(11, 16));
+    expect(ordre).toEqual(["06:30", "07:10", "08:05", "09:30", "12:00", "13:15", "16:00", "17:45"]);
+    expect(journeeOrdnen(EL).map((g) => g.id)).toEqual([EL[1].id, EL[0].id]);
+    // à la même minute et sans dépendance : l'ordre des sources (v3 avant kontrolle), comme le joueur de l'écran
+    const essai = geste({ profil: "lohn", familie: "wrong-actor", heure: "07:10", objet: "k", quelle: "kontrolle" });
+    expect(journeeOrdnen([essai, LOHN[1]]).map((g) => g.quelle)).toEqual(["v3", "kontrolle"]);
+    const md = bilanTagMd(MODELL, TAG);
+    const bloc = md.split("### lohn")[1].split("\n### ")[0];
+    const heures = [...bloc.matchAll(/^\| (\d\d:\d\d) \|/gm)].map((m) => m[1]);
+    expect(heures).toEqual(["06:30", "07:10", "08:05", "09:30", "12:00", "13:15", "16:00", "17:45"]);
+    // un Mitarbeiter a sa propre journée, sous son compte
+    expect(md).toMatch(/### mitarbeiter M03/);
+    // les profils se suivent dans l'ordre du schéma : einsatzleiter avant lohn avant mitarbeiter
+    expect(md.indexOf("### einsatzleiter")).toBeLessThan(md.indexOf("### lohn"));
+    expect(md.indexOf("### lohn")).toBeLessThan(md.indexOf("### mitarbeiter M03"));
+  });
+
+  it("④ un inconnu se dit inconnu, jamais zéro", () => {
+    const z2 = zaehlen(MODELL, [TAG2]);
+    expect(z2.juste).toBeNull();
+    expect(z2.klassen).toBeNull();
+    const md2 = bilanTagMd(MODELL, TAG2);
+    expect(md2).toMatch(/Juste \(oracle, banc et écran égaux, deux preuves vertes\) : inconnu/);
+    expect(md2).toMatch(/Le comparateur par classe : inconnu/);
+    expect(md2).toMatch(/Défauts de l'app trouvés \(classes A, B et C\) : inconnu/);
+    expect(md2).toMatch(/volume écrit dans la base : inconnu/);
+    expect(md2).not.toMatch(/Juste[^\n]*: 0 /);
+    // le jour mesuré rend son volume et son oracle
+    const md = bilanTagMd(MODELL, TAG);
+    expect(md).toMatch(/12345 octets de plus/);
+    expect(md).toMatch(/Oracle du soir au banc : 40 sur 40 \(100 %\), fermé ; à l'écran : 38 sur 40 \(95 %\), ouvert/);
+    // le lauf entier : les jours sans comparateur sont dits inconnus
+    const zl = zaehlen(MODELL, MODELL.tage);
+    expect(zl.ohneVgl.length).toBe(20);
+    const lauf = bilanLaufMd(MODELL);
+    expect(lauf).toMatch(/inconnu pour 20 jours/);
+    // le registre de couverture absent : inconnu, pas zéro
+    expect(lauf).toMatch(/DECKUNG-PLAN-LAUF-4\.json\) est absent : le nombre d'éléments sans geste est inconnu/);
+  });
+
+  it("⑤ le document ne porte ni tiret long ni ligne de liste à tiret", () => {
+    const docs = [bilanTagMd(MODELL, TAG), bilanTagMd(MODELL, TAG2), bilanLaufMd(MODELL), bilanLaufMd(MODELL, { voll: true })];
+    for (const md of docs) {
+      expect(prosaFehler(md)).toEqual([]);
+      expect(md).not.toMatch(/[\u2014\u2013]/);
+      expect(md).not.toMatch(/^\s*[-*+]\s/m);
+    }
+    // les textes venus des sources sont nettoyés : le tiret long du geste et du motif devient une virgule
+    expect(bilanTagMd(MODELL, TAG)).toMatch(/La Lohn relit le mois, avant la clôture/);
+    expect(sauber("a — b – c")).toBe("a, b, c");
+    // et le garde lui-même voit les fautes
+    expect(prosaFehler("Titre\n- une ligne\nun — tiret")).toHaveLength(2);
+  });
+
+  it("⑥ la tête tient en dix lignes ; matrice, chaînes, liens et sections sont rendus", () => {
+    const md = bilanLaufMd(MODELL);
+    const tete = md.split("## 1. Ce que Wilfrid doit savoir\n\n")[1].split("\n\n## 2.")[0].split("\n");
+    expect(tete).toHaveLength(10);
+    tete.forEach((l, i) => expect(l.startsWith(`${i + 1}. `)).toBe(true));
+    for (const s of ["## 2. Les trois semaines de chaque profil", "## 3. La matrice profil par module, et les tâches de métier", "## 4. Les chaînes T1 à T17, maillon par maillon",
+      "## 5. Les liens joués et les liens ouverts", "## 6. Les écarts du comparateur, par classe", "## 7. Les jalons de l'oracle",
+      "## 8. Le volume écrit dans la base", "## 9. La couverture", "## 10. Ce qui bloque", "## 11. Les sources lues"]) expect(md).toContain(s);
+    // la matrice : la Lohn joue son entrée de menu « lohn » (vert), ne joue pas « zeiterfassung »
+    // (ouvert) ; le fuhrpark voit « fuhrpark » sans geste (ouvert) ; les gestes sans entrée de menu
+    // se rangent sous le module de leur porte
+    const mx = matrix(MODELL, MODELL.tage);
+    const zeile = (m) => mx.lignes.find((l) => l.modul === m);
+    expect(zeile("lohn").zellen[mx.profile.indexOf("lohn")]).toBe("vert");
+    expect(zeile("zeiterfassung").zellen[mx.profile.indexOf("lohn")]).toBe("ouvert");
+    expect(zeile("fuhrpark").zellen[mx.profile.indexOf("fuhrpark")]).toBe("ouvert");
+    expect(zeile("bestaetigung (porte)").zellen[mx.profile.indexOf("lohn")]).toBe("rouge");
+    expect(zeile("bestaetigung (porte)").zellen[mx.profile.indexOf("fuhrpark")]).toBe("");
+    // les tâches de métier : par renvoi v3, par champ aufgabe, ou sans geste
+    const a = Object.fromEntries(aufgabenStand(MODELL, MODELL.tage).find((x) => x.profil === "lohn").zeilen.map((y) => [y.id, y.zustand]));
+    expect(a).toEqual({ "lohn-monat-pruefen": "rouge", "lohn-zuschlaege": "rouge", "lohn-datev": "sans geste" });
+    expect(md).toMatch(/\| lohn \| 3 \| 0 \| 0 \| 2 \| 0 \| 1 \|/);
+    // les chaînes : T5 verte (un seul maillon, juste), T8 pas verte, T6 non jouée
+    const k = Object.fromEntries(ketten(MODELL, MODELL.tage).map((x) => [x.kette, x]));
+    expect(k.T5.gruen).toBe(true);
+    expect(k.T8.gruen).toBe(false);
+    expect(k.T6.zeilen[0].zustand).toBe("non joué");
+    expect(k.T1.anzahl).toBe(0);
+    // les liens : un joué, les autres ouverts, le rayé à part
+    const li = Object.fromEntries(liens(MODELL, MODELL.tage).zeilen.map((l) => [l.id, l.zustand]));
+    expect(li).toEqual({
+      "L-beleg-abzug": "rouge", "L-dokument-plan": "non joué", "L-raye": "rayé",
+      "L-sans-geste": "sans geste", "L-vorschuss-lohnmonat": "joué des deux côtés",
+    });
+    expect(md).toMatch(/registre des liens \(LIENS-LAUF-4\.json\) en porte 4 hors liens rayés/);
+    // la ligne de preuve qui ne renvoie à aucun geste ne colore rien
+    expect(md).toMatch(/1 ligne de preuve ne renvoie à aucun geste du Drehbuch/);
+  });
+
+  it("⑦ schreibeBilan écrit le bilan du jour et celui du lauf, et refuse un jour hors fenêtre", () => {
+    const aus = join(DIR, "aus");
+    const { docs } = schreibeBilan({ dir: DIR, aus, erzeugt: new Date("2026-12-16T20:00:00Z") });
+    expect(docs.map((d) => d.datei.split(/[\\/]/).pop())).toEqual([`BILAN-${TAG}.md`, `BILAN-${TAG2}.md`, "BILAN-LAUF-4.md"]);
+    expect(existsSync(join(aus, "BILAN-LAUF-4.md"))).toBe(true);
+    expect(readFileSync(join(aus, `BILAN-${TAG}.md`), "utf8")).toMatch(/^# LAUF 4 : bilan du lundi 30\.11\.2026, jour 5/);
+    expect(() => schreibeBilan({ dir: DIR, aus, tag: "2026-12-17", stdout: true })).toThrow(/hors de la fenêtre/);
+    expect(fensterTage()).toHaveLength(21);
+    // Pour relire les exemples rendus : BILAN_BEISPIEL_AUS=<dossier> npx vitest run src/__tests__/lauf4/bilan.test.js
+    if (process.env.BILAN_BEISPIEL_AUS) schreibeBilan({ dir: DIR, aus: process.env.BILAN_BEISPIEL_AUS, voll: true });
+  });
+});
