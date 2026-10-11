@@ -1179,6 +1179,41 @@ export function hookPorten(q, tore) {
   return raus;
 }
 
+/** LE SITE DE SECOURS, PAR LES MOTS DE L'ANCRE. Quatre fiches du 05.09 ne
+ *  citent que des numéros de ligne périmés ou des noms disparus : elles
+ *  n'avaient aucun lieu, donc ni amont ni aval. Leur ancre, elle, nomme le
+ *  geste (`master-ma-konto-einladen`, `mitarbeiter-notfall`). On cherche donc
+ *  ses mots dans le code d'aujourd'hui : une ancre d'écran, un identifiant
+ *  défini au plus trois fois, une classe de style. Au plus trois sites, et
+ *  chacun existe : c'est le même contrat que l'ancrage ordinaire. */
+export function notOrte(erg, ankerId) {
+  if (!erg._notIndex) {
+    const anker = new Map(), ident = new Map(), klasse = new Map();
+    for (const [rel, d] of erg.q) for (let i = 0; i < d.zeilen.length; i++) {
+      const roh = d.zeilen[i] || "";
+      for (const m of roh.matchAll(/data-anker=\{?["`]([^"`{}]+)["`]/g)) if (!anker.has(m[1])) anker.set(m[1], { datei: rel, zeile: i + 1 });
+      const dm = /^\s*(?:export\s+)?(?:async\s+)?(?:function|const|let)\s+([A-Za-z_$][\w$]*)/.exec(d.nz[i] || "");
+      if (dm) { if (!ident.has(dm[1])) ident.set(dm[1], []); ident.get(dm[1]).push({ datei: rel, zeile: i + 1 }); }
+      if (/\.jsx$/.test(rel)) for (const m of roh.matchAll(/className="([^"]+)"/g))
+        for (const k of m[1].split(/\s+/)) if (k.length >= 4 && !klasse.has(k)) klasse.set(k, { datei: rel, zeile: i + 1 });
+    }
+    erg._notIndex = { anker, ident, klasse };
+  }
+  const { anker, ident, klasse } = erg._notIndex;
+  const hinaus = new Set(["master", "mitarbeiter", "teamleiter", "verwaltung", "einsatzleiter", "chefin", "statistiker", "unterkunft", "kraftstoff", "fuhrpark", "material", "lohn"]);
+  const raus = [];
+  for (const w of String(ankerId).split("-").filter((x) => x.length >= 4 && !hinaus.has(x))) {
+    const klein = w.toLowerCase();
+    let gefunden = null;
+    for (const [a, o] of anker) if (a.toLowerCase().includes(klein)) { gefunden = { art: "anker", wert: a, ...o }; break; }
+    if (!gefunden) for (const [id, l] of ident) if (l.length <= 3 && id.toLowerCase().includes(klein)) { gefunden = { art: "bezeichner", wert: id, ...l[0] }; break; }
+    if (!gefunden) for (const [k, o] of klasse) if (k.toLowerCase() === klein) { gefunden = { art: "klasse", wert: k, ...o }; break; }
+    if (gefunden && !raus.some((x) => x.datei === gefunden.datei && x.zeile === gefunden.zeile)) raus.push(gefunden);
+    if (raus.length >= 3) break;
+  }
+  return raus.sort((a, b) => cmp(a.art, b.art) || cmp(a.datei, b.datei) || a.zeile - b.zeile);
+}
+
 export function fonctionsVon(erg, deps) {
   const { liens } = erg;
   const schreiberVonFakt = new Map();
@@ -1196,7 +1231,11 @@ export function fonctionsVon(erg, deps) {
   const expose = hookPorten(erg.q, erg.tore);
   const raus = {};
   for (const z of abdeckung.zeilen) {
-    const o = orte.get(z.szenario) || { orte: [], motif: "fonction absente de l'ancrage" };
+    let o = orte.get(z.szenario) || { orte: [], motif: "fonction absente de l'ancrage" };
+    if (!o.orte.length) {
+      const not = notOrte(erg, z.anker);
+      if (not.length) o = { ...o, orte: not, notOrte: true };
+    }
     const bereiche = [];
     for (const s of o.orte) {
       // une porte se lit par son nom ; une clef citée n'est pas un lieu du code ;
@@ -1208,10 +1247,17 @@ export function fonctionsVon(erg, deps) {
         if (/^src\/modules\/[^/]+\/components\//.test(s.datei) && n <= 3000) bereiche.push({ datei: s.datei, von: 1, bis: n });
         continue;
       }
-      const e = deps.karte.einheitAn(s.datei, s.zeile);
+      let e = deps.karte.einheitAn(s.datei, s.zeile);
+      let datei = s.datei;
+      // un site qui tombe sur un import paresseux (`const X = faul(() => import(…))`)
+      // désigne le composant importé, pas la ligne de l'import
+      if (e && e.name && e.bis - e.von <= 2) {
+        const echt = erg.R.komponentenOrt(s.datei, e.name);
+        if (echt && echt.datei !== s.datei) { datei = echt.datei; e = echt; }
+      }
       const ev = e && (e.methodeVon || e.von), eb = e && (e.methodeBis || e.bis);
-      if (e && eb - ev <= 600) bereiche.push({ datei: s.datei, von: ev, bis: eb });
-      else bereiche.push({ datei: s.datei, von: Math.max(1, s.zeile - 40), bis: s.zeile + 40 });
+      if (e && eb - ev <= 600) bereiche.push({ datei, von: ev, bis: eb });
+      else bereiche.push({ datei, von: Math.max(1, s.zeile - 40), bis: s.zeile + 40 });
     }
     const drin = (datei, zeile) => bereiche.some((b) => b.datei === datei && zeile >= b.von && zeile <= b.bis);
     const zitiert = new Set(o.orte.filter((s) => s.art === "porte" && torNamen.has(s.wert)).map((s) => s.wert));
@@ -1238,9 +1284,26 @@ export function fonctionsVon(erg, deps) {
         || (ruferVon.get(l.ecrivain.porte) || []).some((r) => drin(r.datei, r.zeile))) aval.push(l.id);
       if (l.lecteurs.some((x) => drin(x.datei, x.zeile) || (x.via || []).some((v) => zitiert.has(v)))) amont.push(l.id);
     }
-    const eintrag = { amont: amont.sort(cmp), aval: aval.sort(cmp), orte: o.orte.length };
+    // DERNIER RECOURS : LA CLEF CITÉE EST UN FAIT, PAS UN LIEU. Une fiche qui ne
+    // nomme qu'une clef (« state:conf2 ») désigne le fait que son geste touche ;
+    // son ancrage en ligne tombe sur la première utilisation venue et ne vaut
+    // rien, mais le fait, lui, est sûr. On rattache alors les liens de ce fait :
+    // en aval si le profil de la fonction est l'un de ceux qui poussent la porte
+    // (elle écrit), en amont sinon (elle lit ce qu'un autre écrit).
+    const zitierteFakten = [...new Set(o.orte.filter((x) => x.art === "schluessel").map((x) => "kv:" + x.wert))];
+    let durchFakt = null;
+    if (zitierteFakten.length && (!aval.length || !amont.length)) {
+      const profil = PROFIL_NAME(z.profil);
+      const treffer = liens.filter((l) => zitierteFakten.some((f) => schluesselTreffen(l.fait.replace(/^kv:/, ""), f.replace(/^kv:/, "")) && l.fait.startsWith("kv:")));
+      const schreibt = treffer.filter((l) => l.ecrivain.profile.includes(profil));
+      const liest = treffer.filter((l) => !l.ecrivain.profile.includes(profil));
+      if (!aval.length && schreibt.length) { for (const l of schreibt) aval.push(l.id); durchFakt = { seite: "aval", fakten: zitierteFakten, liens: schreibt.length }; }
+      if (!amont.length && liest.length) { for (const l of liest) amont.push(l.id); durchFakt = { ...(durchFakt || {}), seiteAmont: "amont", fakten: zitierteFakten, liensAmont: liest.length }; }
+    }
+    const eintrag = { amont: amont.sort(cmp), aval: aval.sort(cmp), orte: o.orte.length, ...(durchFakt ? { parFaitCite: durchFakt } : {}) };
     const motive = [];
     if (!o.orte.length) motive.push("aucun site dans le code d'aujourd'hui : " + (o.motif || "sans motif"));
+    else if (o.notOrte) motive.push("sites retrouvés par les mots de son ancre, sa fiche du 05.09 ne citant plus rien qui existe (" + o.motif + ")");
     else {
       if (!aval.length) motive.push("aval vide : ses " + o.orte.length + " site(s) n'appellent aucune porte d'écriture dont le fait est lu dans un autre module");
       if (!amont.length) {
