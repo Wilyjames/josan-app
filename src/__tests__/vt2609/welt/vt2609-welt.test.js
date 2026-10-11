@@ -498,7 +498,10 @@ describe("LAUF 4 · la troisième semaine (10.12 au 16.12) et les quatre jalons"
   it("au J0 (25.11), le banc porte le plan du 26.11 que le staging porte déjà : seize Schichten planifiées, aucune confirmée, aucun euro", async () => {
     const W0 = await mondeMitLohn("2026-11-25");
     const tag = W0.einsaetze.filter((e) => isoDay(e.date) === DATENSATZ.j0Plan.bis);
-    expect(tag).toHaveLength(16);
+    // Le compte se lit dans le sol, qui le tient de l'instantané du staging (lot K15) : seize lignes
+    // au Drehbuch v3, vingt au staging, les quatre de trop défaites par le J0.
+    expect(tag).toHaveLength(DATENSATZ.j0Plan.zeilenDrehbuch);
+    expect(DATENSATZ.j0Plan.zeilenAmStaging - DATENSATZ.j0Plan.zeilenDrehbuch, "les quatre lignes en trop du jour 1 du LAUF 3").toBe(4);
     expect(W0.einsaetze.filter((e) => isoDay(e.date) !== DATENSATZ.j0Plan.bis), "rien d'autre au plan").toHaveLength(0);
     expect(tag.every((e) => e.unbestaetigt && !e.durchgefuehrt)).toBe(true);
     expect(E2(W0.rent.summe.lohn)).toBe(0);

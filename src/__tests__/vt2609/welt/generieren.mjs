@@ -354,7 +354,7 @@ const konditionenRebasiert = () => {
  *      n'a de Schicht ni d'absence dans la fenêtre : aucune n'a de ligne de paie, l'argent ne bouge pas. */
 const J0_PLAN_BIS = "2026-11-26";
 const STAGING_PERSONEN = {
-  quelle: "lauf4-m2-phase-e : D0-LAUF-4.json (vergleich_532.fiches.bloc = 120) et RAPPORTS/M2-PHASE-E.md §5 point 2",
+  quelle: "LAUF-4/SCHNAPPSCHUSS-STAGING-2026-10-12.json (tabellen.fiches : bloc 120, 193 lignes avec clef, 73 sans fiche toutes inactives) et RAPPORTS/M2-PHASE-E.md §5 point 2",
   fichen: 120,
   essai: [
     { id: "be-probe-verwaltung", name: "BE-Probe Verwaltung", personalnr: "P-BE-PROBE", funktionen: [] },
@@ -932,7 +932,12 @@ const datensatz = {
   periodeLauf3: { von: TAGE_LAUF3[0], bis: TAGE_LAUF3[TAGE_LAUF3.length - 1], monate: ["2026-11", "2026-12"], tage: TAGE_LAUF3.length,
     sonntage: [...SONNTAGE].filter((d) => TAGE_LAUF3.includes(d)), samstage: [...SAMSTAGE].filter((d) => TAGE_LAUF3.includes(d)) },
   baustellenEnde: BAUSTELLEN_ENDE,
-  j0Plan: { bis: J0_PLAN_BIS, quelle: "RAPPORTS/M2-PHASE-E.md §2.4 et §4 (branche lauf4-m2-phase-e)" },
+  // 12.10.2026 · LAUF 4 : l'instantané réel du J0 (lot K15, DIAGNOSE-D0-LAUF4.json) mesure la
+  // semaine KW 48 du staging : treize Kästen et VINGT lignes de personnes, toutes du seul 26.11.
+  // Quatre ne sont pas au Drehbuch v3 (les courses du jour 1 du LAUF 3) et le J0 les défait par leur
+  // Rückweg : le banc porte donc les SEIZE du Drehbuch, l'état d'après le J0.
+  j0Plan: { bis: J0_PLAN_BIS, zeilenDrehbuch: 16, zeilenAmStaging: 20, kaestenAmStaging: 13,
+    quelle: "LAUF-4/DIAGNOSE-D0-LAUF4.json (semaines, 23.11-29.11.26) ; RAPPORTS/M2-PHASE-E.md §2.4 et §4" },
   stagingPersonen: { ...STAGING_PERSONEN, personen: anonymePersonen() },
   woche3: { ...WOCHE3, satzDatiert: { ...WOCHE3.satzDatiert, konditionen: konditionenRebasiert() } },
   // 11.10.2026 · LAUF 4 : les Grundlöhne du staging (semis de septembre) contre ceux du sol. L'oracle

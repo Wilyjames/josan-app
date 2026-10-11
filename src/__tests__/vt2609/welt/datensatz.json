@@ -42,10 +42,13 @@
   "baustellenEnde": "2026-12-09",
   "j0Plan": {
     "bis": "2026-11-26",
-    "quelle": "RAPPORTS/M2-PHASE-E.md §2.4 et §4 (branche lauf4-m2-phase-e)"
+    "zeilenDrehbuch": 16,
+    "zeilenAmStaging": 20,
+    "kaestenAmStaging": 13,
+    "quelle": "LAUF-4/DIAGNOSE-D0-LAUF4.json (semaines, 23.11-29.11.26) ; RAPPORTS/M2-PHASE-E.md §2.4 et §4"
   },
   "stagingPersonen": {
-    "quelle": "lauf4-m2-phase-e : D0-LAUF-4.json (vergleich_532.fiches.bloc = 120) et RAPPORTS/M2-PHASE-E.md §5 point 2",
+    "quelle": "LAUF-4/SCHNAPPSCHUSS-STAGING-2026-10-12.json (tabellen.fiches : bloc 120, 193 lignes avec clef, 73 sans fiche toutes inactives) et RAPPORTS/M2-PHASE-E.md §5 point 2",
     "fichen": 120,
     "essai": [
       {
