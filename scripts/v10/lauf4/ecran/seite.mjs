@@ -62,6 +62,34 @@ export function montagVon(tag) {
 }
 
 /**
+ * LA FORME DE LA MAISON. Les gestes convertis écrivent un écran comme un
+ * humain le dit : « durchfuehrung › Zeiterfassung » (la vue, puis le volet
+ * qu'on y ouvre), « ma-tab:plan » (un onglet du Mitarbeiter, le nom que
+ * l'inventaire donne à ses quinze onglets), « defizit (Wirtschaft) » (une
+ * précision entre parenthèses). Seule la VUE a une adresse : le volet et la
+ * précision n'en ont pas, et ils s'ouvrent par un pas (`klick` sur leur
+ * ancre). On les garde donc, nommés, au lieu de les perdre : un échec dira
+ * « volet Zeiterfassung » au lieu de « ancre absente ».
+ * Rend { kopf, volet } : la vue ou l'onglet, et ce qui la précisait.
+ */
+export function schirmForm(schirm) {
+  const roh = String(schirm == null ? "" : schirm).trim();
+  // La parenthèse se retire D'ABORD : elle peut elle-même porter un « › »
+  // (« antr (KOMMUNIKATION › Anträge) »), et la couper laisserait une tête
+  // ouverte que rien ne saurait lire.
+  const klammer = [];
+  const ohneKlammer = roh.replace(/\s*\(([^)]*)\)/g, (_, x) => { klammer.push(x.trim()); return ""; }).trim();
+  const teile = ohneKlammer.split("\u203a");                          // « › »
+  let kopf = teile[0].trim();
+  const volet = [teile.slice(1).join(" \u203a ").trim(), ...klammer].filter(Boolean).join(" \u203a ") || null;
+  // L'onglet du Mitarbeiter, sous ses trois écritures, ramené à sa forme adressable.
+  const tab = /^ma[-:/]([a-z]+)$/.exec(kopf) || /^ma-tab[-:/]([a-z]+)$/.exec(kopf);
+  if (tab && MA_ADRESS_TABS.includes(tab[1])) kopf = `ma/${tab[1]}`;
+  else kopf = kopf.replace(/^ma-tab[:/]/, "ma/");
+  return { kopf, volet };
+}
+
+/**
  * Le chemin d'un écran, construit par les fonctions de l'app elles-mêmes
  * (src/lib/navigation/adresse.js) :
  *   "/…"                    chemin littéral
@@ -74,19 +102,21 @@ export function montagVon(tag) {
 export function schirmAdresse(schirm, tag) {
   if (schirm && typeof schirm === "object") {
     const view = String(schirm.view || schirm.schirm || "");
-    return { pfad: adresseBauen({ view, montag: montagVon(tag), objekt: schirm.objekt || null }), view };
+    return { pfad: adresseBauen({ view, montag: montagVon(tag), objekt: schirm.objekt || null }), view, volet: schirm.volet || null };
   }
-  const s = String(schirm || "").trim();
-  if (!s) throw new Error("écran non nommé");
-  if (s.startsWith("/")) return { pfad: s, view: null };
-  const ma = /^ma[/:]([a-z]+)$/.exec(s);
+  const roh = String(schirm == null ? "" : schirm).trim();
+  if (!roh) throw new Error("écran non nommé");
+  if (roh.startsWith("/")) return { pfad: roh, view: null, volet: null };
+  const { kopf, volet } = schirmForm(roh);
+  if (!kopf) throw new Error(`écran non nommé (« ${roh} »)`);
+  const ma = /^ma[/:]([a-z]+)$/.exec(kopf);
   if (ma) {
-    if (!MA_ADRESS_TABS.includes(ma[1])) throw new Error(`onglet du Mitarbeiter inconnu : ${ma[1]}`);
-    return { pfad: maAdresseBauen(ma[1]), view: `ma/${ma[1]}` };
+    if (!MA_ADRESS_TABS.includes(ma[1])) throw new Error(`onglet du Mitarbeiter sans adresse : ${ma[1]} (les sept adressables : ${MA_ADRESS_TABS.join(", ")})`);
+    return { pfad: maAdresseBauen(ma[1]), view: `ma/${ma[1]}`, volet };
   }
-  const pfad = adresseBauen({ view: s, montag: montagVon(tag) });
-  if (pfad === "/") throw new Error(`écran illisible : « ${s} »`);
-  return { pfad, view: s };
+  const pfad = adresseBauen({ view: kopf, montag: montagVon(tag) });
+  if (pfad === "/") throw new Error(`écran illisible : « ${roh} »`);
+  return { pfad, view: kopf, volet };
 }
 
 // ------------------------------------------------------------

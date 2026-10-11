@@ -22,6 +22,7 @@ Rien ici ne se lance au cloud de construction : le jeu d'écran se fait sur le P
 | `kopie.mjs` | La copie figée : figer, vérifier, servir, ou télécharger depuis le staging |
 | `anmelden.mjs` | L'état de session d'un compte, créé une fois par la porte de connexion de la maison |
 | `pruefen.mjs` | « L'écran saura-t-il jouer ce geste ? », sans navigateur ni base : pour les lots qui écrivent des gestes |
+| `chromium-resoudre.mjs` | Le Chromium déjà installé, trouvé sans réseau (`PLAYWRIGHT_BROWSERS_PATH`) |
 | `kamera.mjs` | La fausse caméra du Material (vidéo de QR, BarcodeDetector par jsQR) |
 | `doublure.mjs` | La doublure de navigateur des bancs purs (aucun Chrome) |
 
@@ -106,7 +107,16 @@ Une ligne par geste dans `BEWEIS-2026-11-26.jsonl`. Un rouge garde sa trace Play
 
 ## Le cloud « Josan LAUF 4 Écran »
 
-Mêmes commandes, sous bash, avec trois différences : `export TZ=Europe/Berlin` ; `NODE_USE_ENV_PROXY=1` devant `kopie.mjs herunterladen` (Node lit alors le proxy du cloud) ; le Chromium de l'image au lieu de Chrome, `--kanal chromium --chrome-pfad /opt/pw-browsers/chromium`. Le mot de passe de campagne vient de `JOSAN_V10_KAMPAGNE_PASSWORT`, posée par Wilfrid dans les réglages de l'environnement, jamais ailleurs.
+Mêmes commandes, sous bash, avec trois différences : `export TZ=Europe/Berlin` ; `NODE_USE_ENV_PROXY=1` devant `kopie.mjs herunterladen` (Node lit alors le proxy du cloud) ; le Chromium de l'image au lieu de Chrome, `--kanal chromium`.
+
+Rien ne se télécharge : avec `--kanal chromium` et sans `--chrome-pfad`, le joueur prend le Chromium déjà installé, trouvé par `chromium-resoudre.mjs` sous `PLAYWRIGHT_BROWSERS_PATH` (la révision la plus récente qui porte un binaire), et il écrit au démarrage le chemin qu'il a pris. Le réseau du cloud peut refuser `cdn.playwright.dev` : c'est ce repli qui sauve la journée. Pour le voir à la main :
+
+```
+ls -d /opt/pw-browsers/chromium-*/chrome-linux*/chrome
+node -e 'import("./scripts/v10/lauf4/ecran/chromium-resoudre.mjs").then((m) => console.log(m.resoudreCheminChromium()))'
+```
+
+`--chrome-pfad <binaire>` reste là pour imposer un autre navigateur. Le mot de passe de campagne vient de `JOSAN_V10_KAMPAGNE_PASSWORT`, posée par Wilfrid dans les réglages de l'environnement, jamais ailleurs.
 
 La répartition des comptes entre le PC et le cloud se donne à chaque commande, par `--konten` (une liste, ou `@fichier` avec un compte par ligne) et `--maschine` (le nom porté au BEWEIS). Un geste dont l'acteur est sur l'autre machine est `SKIP` avec ce motif ; un lecteur sur l'autre machine est noté « autre machine », sans être ouvert.
 
@@ -116,7 +126,7 @@ Le schéma est celui de `geste-schema.mjs`. Pour l'écran, quatre champs compten
 
 | Champ | Contenu |
 |---|---|
-| `rezept.schirm` | L'écran de départ : une vue de la coque (`plan`, `loehne`, `datencenter`…, la semaine du jour s'ajoute pour les écrans qui en portent une), un onglet du Mitarbeiter (`ma/plan`), un chemin (`/plan/kw48-2026/kasten-3`), ou `{ "view": "plan", "objekt": { "art": "kasten", "bi": 3 } }` |
+| `rezept.schirm` | L'écran de départ : une vue de la coque (`plan`, `loehne`, `datencenter`…, la semaine du jour s'ajoute pour les écrans qui en portent une), un onglet du Mitarbeiter (`ma/plan`, aussi écrit `ma-tab:plan`, `ma-tab-plan` ou `ma-plan`), un chemin (`/plan/kw48-2026/kasten-3`), ou `{ "view": "plan", "objekt": { "art": "kasten", "bi": 3 } }`. La forme de la maison est acceptée telle que les gestes convertis l'écrivent : `durchfuehrung › Zeiterfassung`, `defizit (Wirtschaft)`, `antr (KOMMUNIKATION › Anträge)`. Seule la vue porte l'adresse ; le volet et la précision sont gardés et nommés (ils s'ouvrent par un pas, `klick` sur leur ancre), et un échec les cite au lieu de dire « ancre absente » |
 | `rezept.schritte` | Les pas, en données (table ci-dessous) ; `eingabe.schritte` est lu aussi |
 | `lesen[].schirm`, `lesen[].anker`, `lesen[].wert`, `lesen[].zustand`, `lesen[].konto` | Chaque lecteur, relu sous son compte : le sien s'il le nomme, celui de l'acteur pour le même profil, sinon le compte du profil de bureau. Un lecteur Mitarbeiter nomme toujours son compte. `wert` : un nombre (lu à l'allemande, à 0,005 près), un texte (égalité), ou `{ "enthaelt": "…" }`. `zustand` : `disabled`, `selected`, `checked`, `pressed`, `expanded`, `sichtbar`, ou un mot lu dans `data-status`, `data-zustand`, une classe, `aria-label` ou `title` |
 | `eingabe.basis` | Pour le mauvais acteur : `{ "art": "rest", "tabelle": "app_state", "methode": "PATCH", "filter": { "key": "eq.state:lohn" }, "body": { … } }` ou `{ "art": "rpc", "rpc": "…", "args": { … } }` |

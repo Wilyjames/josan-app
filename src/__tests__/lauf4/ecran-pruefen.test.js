@@ -29,7 +29,7 @@ describe("LAUF 4 · K9 · le juge des gestes, sans navigateur", () => {
     expect(fautes({ rezept: { schirm: "ma/plan" } })).toMatch(/aucune recette/);
     expect(fautes({ tor: null, rezept: { schirm: "ma/plan" } })).toBe("");            // une lecture n'a pas besoin de pas
     expect(fautes({ rezept: { schirm: "wochenplan-entier", schritte: [{ klick: "a" }] } })).toMatch(/écran de départ : écran illisible/);
-    expect(fautes({ rezept: { schirm: "ma/inconnu", schritte: [{ klick: "a" }] } })).toMatch(/onglet du Mitarbeiter inconnu/);
+    expect(fautes({ rezept: { schirm: "ma/inconnu", schritte: [{ klick: "a" }] } })).toMatch(/onglet du Mitarbeiter sans adresse/);
     expect(fautes({ rezept: { schirm: "ma/plan", schritte: [{ fuelle: "a" }] } })).toMatch(/fuelle sans wert/);
     expect(fautes({ rezept: { schirm: "ma/plan", schritte: [{ geh: "Pas Une Adresse" }] } })).toMatch(/pas « geh » : écran illisible/);
     expect(fautes({ akteur: { profil: "mitarbeiter", konto: "" } })).toMatch(/acteur : compte invalide/);
@@ -106,6 +106,11 @@ describe("LAUF 4 · K9 · le juge des gestes, sans navigateur", () => {
     expect(fautes({ lesen: [{ profil: "einsatzleiter", schirm: "plan", anker: "x" }] })).toBe("");
     expect(fautes({ rezept: { schirm: "wochenplan", schritte: [{ klick: "a" }] } })).toMatch(/écran de départ : « wochenplan »/);
     expect(fautes({ rezept: { schirm: "ma/plan", schritte: [{ geh: "wochenplan" }, { klick: "a" }] } })).toMatch(/pas « geh » : « wochenplan »/);
+    // un écran qui n'est pas une vue s'entend dire CE QU'IL EST
+    expect(fautes({ lesen: [{ profil: "lnb", schirm: "ln-unterwegs", anker: "x" }] }))
+      .toMatch(/écran illisible : « ln-unterwegs » ; c'est un écran P5/);
+    expect(fautes({ lesen: [{ profil: "mitarbeiter", konto: "p-vt2609-m03", schirm: "ma-tab:plan", anker: "x" }] })).toBe("");
+    expect(fautes({ rezept: { schirm: "durchfuehrung › Zeiterfassung", schritte: [{ klick: "a" }] } })).toBe("");
     // sans inventaire, rien n'est déclaré faux : ce qu'on ne sait pas ne se juge pas
     const vide = { ansichten: new Set(), tabs: new Set(), p5: new Set() };
     expect(pruefeGesteAmSchirm({ ...BON, lesen: [{ profil: "einsatzleiter", schirm: "wochenplan", anker: "x" }] }, { inventar: vide })).toEqual([]);

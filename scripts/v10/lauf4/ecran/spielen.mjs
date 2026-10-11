@@ -49,6 +49,7 @@ import { schritteVon, pruefeSchritte, schreibt, wertAufloesen, aktionsAnker, mit
 import { kameraFolien, kameraVorbereiten, barcodeQuelle } from "./kamera.mjs";
 import { basisPruefen } from "./anmelden.mjs";
 import { STANDARD_HOST, STANDARD_PORT } from "./kopie.mjs";
+import { resoudreCheminChromium } from "./chromium-resoudre.mjs";
 
 /** Les causes qui font un BLOCKED (l'écran ne permet pas le geste), les autres un FAIL. */
 const BLOCKIEREND = new Set(["sitzung", "schirm", "schicht", "rezept", "nach", "objekt", "konto"]);
@@ -531,7 +532,12 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1
   const { erlaubt, liste } = kontenFilter(arg("--konten"));
   const { chromium, request } = await import("@playwright/test");
   const kanal = arg("--kanal", "chrome");
-  const startOpts = { headless: !flag("--sichtbar"), ...(kanal === "chrome" ? { channel: "chrome" } : {}), ...(arg("--chrome-pfad") ? { executablePath: arg("--chrome-pfad") } : {}) };
+  // Le Chromium DÉJÀ installé, quand aucun chemin n'est donné : le réseau du
+  // cloud peut refuser cdn.playwright.dev, et rien ne doit se télécharger
+  // (chromium-resoudre.mjs lit PLAYWRIGHT_BROWSERS_PATH, /opt/pw-browsers).
+  const chromePfad = arg("--chrome-pfad") || (kanal === "chromium" ? resoudreCheminChromium() : null);
+  const startOpts = { headless: !flag("--sichtbar"), ...(kanal === "chrome" ? { channel: "chrome" } : {}), ...(chromePfad ? { executablePath: chromePfad } : {}) };
+  if (chromePfad) console.log(`  navigateur : ${chromePfad}`);
   const browser = await chromium.launch(startOpts);
   const spieler = new Spieler({
     browser, basis, dir, kontenErlaubt: erlaubt, trocken, maschine: arg("--maschine", hostname()), traceDir,

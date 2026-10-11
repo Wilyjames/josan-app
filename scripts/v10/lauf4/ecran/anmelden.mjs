@@ -37,6 +37,7 @@ import { umgebungVonHost } from "../../../../src/lib/umgebung.js";
 import { anmeldenVt2609ImFenster, kampagneCoffreVorhanden } from "../../oeil/vt2609-anmeldung.mjs";
 import { stateDir, statePfad, stateBefund, stateSchreiben, kontoPruefen, kontoMail, kontenFilter, originVon, PROFIL_KONTO, MITARBEITER_KONTEN } from "./konten.mjs";
 import { STANDARD_HOST, STANDARD_PORT } from "./kopie.mjs";
+import { resoudreCheminChromium } from "./chromium-resoudre.mjs";
 
 /** Les journaux de Playwright écriraient le texte tapé : refus nommé. */
 export function journalGefahr(env = process.env) {
@@ -108,7 +109,8 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1
     if (gefahr) { console.error(`ANMELDEN : ${gefahr}`); process.exit(2); }
     const { chromium } = await import("@playwright/test");
     const kanal = arg("--kanal", "chrome");
-    const browser = await chromium.launch({ headless: !flag("--sichtbar"), ...(kanal === "chrome" ? { channel: "chrome" } : {}), ...(arg("--chrome-pfad") ? { executablePath: arg("--chrome-pfad") } : {}) });
+    const chromePfad = arg("--chrome-pfad") || (kanal === "chromium" ? resoudreCheminChromium() : null);
+    const browser = await chromium.launch({ headless: !flag("--sichtbar"), ...(kanal === "chrome" ? { channel: "chrome" } : {}), ...(chromePfad ? { executablePath: chromePfad } : {}) });
     let fehler = 0;
     try {
       for (const k of zuTun) {

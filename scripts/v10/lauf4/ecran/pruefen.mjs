@@ -34,7 +34,7 @@ import { resolve, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { liesDrehbuch, DREHBUCH_DIR, KONTROLLEN, RACINE } from "../geste-schema.mjs";
 import { ordneTag, fensterTage } from "./tagesplan.mjs";
-import { schirmAdresse } from "./seite.mjs";
+import { schirmAdresse, schirmForm } from "./seite.mjs";
 import { schritteVon, pruefeSchritte, aktionsAnker, trockenAnker, ankerGegenBanc } from "./schritte.mjs";
 import { kameraFolien } from "./kamera.mjs";
 import { pruefeBasis, basisNoetig } from "./verbot.mjs";
@@ -48,12 +48,12 @@ import { kontoPruefen, kontoFuerLeser } from "./konten.mjs";
 let INVENTAR = null;
 export function inventarLesen(datei = join(RACINE, "docs", "AUTOPILOT", "VT2609", "APP-STRUKTUR-LAUF-3.json")) {
   if (INVENTAR) return INVENTAR;
-  const leer = { ansichten: new Set(), tabs: new Set(), p5: new Set() };
+  const leer = { ansichten: new Set(), tabs: new Set(), p5: new Set(), funktionen: new Set() };
   try {
     if (!existsSync(datei)) return (INVENTAR = leer);
     const e = JSON.parse(readFileSync(datei, "utf8")).elemente || [];
     const ids = (art) => new Set(e.filter((x) => x && x.art === art).map((x) => x.id));
-    INVENTAR = { ansichten: ids("ansicht"), tabs: ids("ma-tab"), p5: ids("schirm-p5") };
+    INVENTAR = { ansichten: ids("ansicht"), tabs: ids("ma-tab"), p5: ids("schirm-p5"), funktionen: ids("funktion") };
   } catch { INVENTAR = leer; }
   return INVENTAR;
 }
@@ -61,9 +61,10 @@ export function inventarLesen(datei = join(RACINE, "docs", "AUTOPILOT", "VT2609"
 /** La vue qu'un écran nomme, ou null (un chemin littéral, un onglet du Mitarbeiter). */
 export function ansichtVon(schirm) {
   if (schirm && typeof schirm === "object") return String(schirm.view || schirm.schirm || "") || null;
-  const s = String(schirm || "").trim();
-  if (!s || s.startsWith("/") || /^ma[/:]/.test(s)) return null;
-  return s;
+  const roh = String(schirm == null ? "" : schirm).trim();
+  if (!roh || roh.startsWith("/")) return null;
+  const { kopf } = schirmForm(roh);
+  return !kopf || /^ma[/:]/.test(kopf) ? null : kopf;
 }
 
 /**
@@ -79,8 +80,10 @@ export function nachbarn(id, ansichten, n = 4, tabs = new Set()) {
 
 /** Ce qu'un écran mal nommé EST, s'il est autre chose qu'une vue. */
 export function schirmArt(id, inventar) {
+  if (!id) return null;
   if (inventar.tabs.has(id)) return `c'est un onglet du Mitarbeiter : « ma/${id} »`;
-  if (inventar.p5.has(id)) return "c'est un écran P5, qui n'a pas d'adresse propre : nommer la vue qui le porte";
+  if (inventar.p5.has(id)) return "c'est un écran P5, qui n'a pas d'adresse propre : nommer la vue qui le porte, et ouvrir le volet par un pas";
+  if (inventar.funktionen && inventar.funktionen.has(id)) return "c'est une ancre de fonction, pas un écran : nommer la vue, et viser l'ancre dans un pas ou dans lesen";
   return null;
 }
 
@@ -97,7 +100,13 @@ export function pruefeGesteAmSchirm(g, { bancAnker = null, inventar = null } = {
 
   const inv = inventar || inventarLesen();
   const pruefeSchirm = (schirm, wo) => {
-    try { schirmAdresse(schirm, g.tag); } catch (e) { nenne(`${wo} : ${e.message}`); return; }
+    try { schirmAdresse(schirm, g.tag); } catch (e) {
+      // Un écran que l'adresse ne sait pas lire est souvent autre chose qu'une
+      // vue : on le DIT, au lieu de laisser chercher.
+      const art = schirmArt(ansichtVon(schirm) || "", inv);
+      nenne(`${wo} : ${e.message}${art ? ` ; ${art}` : ""}`);
+      return;
+    }
     const a = ansichtVon(schirm);
     if (a && inv.ansichten.size && !inv.ansichten.has(a)) {
       const art = schirmArt(a, inv);
