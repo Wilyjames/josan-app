@@ -186,16 +186,30 @@ export function normKey(d) {
 export function liensNormalisieren(json) {
   if (!json) return null;
   const roh = Array.isArray(json) ? json : json.liens || json.kanten || json.links || [];
+  // La forme réelle (K1, LIENS-LAUF-4.json) ne porte pas la fonction sur le lien : c'est l'inverse,
+  // `fonctions: { "<id>": { amont: [lienId…], aval: [lienId…] } }` pointe du côté de la fonction vers
+  // ses liens. On l'inverse une fois : lienId -> les fonctions qui le citent, en amont ou en aval.
+  const fonctionsDuLien = new Map();
+  if (json.fonctions && typeof json.fonctions === "object" && !Array.isArray(json.fonctions)) {
+    for (const [fid, d] of Object.entries(json.fonctions)) for (const lid of [...((d && d.amont) || []), ...((d && d.aval) || [])]) {
+      if (!fonctionsDuLien.has(lid)) fonctionsDuLien.set(lid, new Set());
+      fonctionsDuLien.get(lid).add(fid);
+    }
+  }
   const ohneId = [];
   const liste = [];
   for (const l of roh) {
     if (!l || !l.id) { ohneId.push(l); continue; }
-    const von = l.von || l.schreiber || l.quelle || {};
-    const nach = l.nach || l.leser || l.ziel || {};
+    const von = l.von || l.schreiber || l.quelle || l.ecrivain || {};
+    const nach = l.nach || l.leser || l.ziel || l.lecteurs || {};
     const vm = typeof von === "string" ? von : von.modul;
-    const nm = typeof nach === "string" ? nach : Array.isArray(nach) ? nach.map((x) => x.modul || x).join(", ") : nach.modul;
-    const funktionen = [l.funktion, ...(l.funktionen || []), von.funktion, ...(Array.isArray(nach) ? [] : [nach.funktion])].filter(Boolean);
-    liste.push({ id: String(l.id), titel: l.titel || l.text || l.fakt || [vm, nm].filter(Boolean).join(" › ") || String(l.id), funktionen: sortiert(new Set(funktionen.map(String))) });
+    const nm = typeof nach === "string" ? nach : Array.isArray(nach) ? [...new Set(nach.map((x) => (typeof x === "string" ? x : x.modul)).filter(Boolean))].join(", ") : nach.modul;
+    const titreParDefaut = [vm, l.fait, nm].filter(Boolean).join(" › ") || String(l.id);
+    const funktionen = [
+      l.funktion, ...(l.funktionen || []), von.funktion, ...(Array.isArray(nach) ? [] : [nach.funktion]),
+      ...(fonctionsDuLien.get(String(l.id)) || []),
+    ].filter(Boolean);
+    liste.push({ id: String(l.id), titel: l.titel || l.text || l.fakt || titreParDefaut, funktionen: sortiert(new Set(funktionen.map(String))) });
   }
   return { liste, ohneId: ohneId.length };
 }

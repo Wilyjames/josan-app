@@ -323,6 +323,15 @@ describe("LAUF 4 · deckung-plan version 4 (Wortlaut 540)", () => {
     expect(b).toEqual([{ id: "T1", name: "Une Schicht", konzept: 2, drehbuchV3: 3, glieder: ["a", "b", "maillon 3 (numéroté par le Drehbuch v3)"] }]);
   });
 
+  it("la forme réelle de K1 (LIENS-LAUF-4.json, 11.10) : ecrivain, lecteurs, et la fonction tenue à part dans « fonctions »", () => {
+    const reel = {
+      liens: [{ id: "a>kv:x", fait: "kv:x", ecrivain: { modul: "kraftstoff", porte: "a" }, lecteurs: [{ modul: "lohn" }, { modul: "lohn" }, { modul: "statistik" }] }],
+      fonctions: { "BE|kraftstoff|f1": { amont: [], aval: ["a>kv:x"] }, "BE|lohn|f2": { amont: ["a>kv:x"], aval: [] } },
+    };
+    const r = liensNormalisieren(reel);
+    expect(r).toEqual({ liste: [{ id: "a>kv:x", titel: "kraftstoff › kv:x › lohn, statistik", funktionen: ["BE|kraftstoff|f1", "BE|lohn|f2"] }], ohneId: 0 });
+  });
+
   it("un nom du LAUF 3 rangé ailleurs aujourd'hui est suivi, et « kette:T1 » seul n'est pas un renvoi inconnu", () => {
     const inv = { elemente: [...INVENTAR.elemente, { art: "ansicht", id: "finanzen/renta", titel: "Kosten & Erlöse › onglet renta", profile: ["statistiker"], onglet: true }] };
     const plan = rechne([geste({ deckt: ["ma-tab:renta", "kette:T1"] })], { inventar: inv });
