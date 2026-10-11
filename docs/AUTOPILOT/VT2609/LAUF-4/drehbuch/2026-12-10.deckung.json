@@ -3,6 +3,31 @@
  "quelle": "deckung",
  "gesten": [
   {
+   "id": "2026-12-10|k10-kraftstoff-refus-abweichungen-nichtkonformitaetenrepository-sofortmass#deckung",
+   "tag": "2026-12-10",
+   "uhr": "2026-12-10T08:00",
+   "akteur": {
+    "profil": "kraftstoff",
+    "konto": "p-rolle-kraftstoff"
+   },
+   "quelle": "deckung",
+   "herkunft": "releve/kraftstoff.json#menue/abweichungen/verweigert",
+   "tor": "nichtkonformitaetenRepository.sofortmassnahme",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Kraftstoff“ darf im Bereich „Nichtkonformitäten bewerten & Maßnahmen (QM-Register)“ nicht schreiben"
+   },
+   "deckt": [
+    "ansicht:abweichungen",
+    "tor:nichtkonformitaetenRepository.sofortmassnahme"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Kraftstoff essaie nichtkonformitaetenRepository.sofortmassnahme depuis « Abweichungen & Maßnahmen » : refusé."
+  },
+  {
    "id": "2026-12-10|k10-verwaltung-unterkunft#deckung",
    "tag": "2026-12-10",
    "uhr": "2026-12-10T08:18",
@@ -174,6 +199,31 @@
    "text": "Qualitätsmanagement ouvre l'écran « Material » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-10|k10-mitarbeiter-refus-antr-sonstigeantraegerepository-tauschzurueck#deckung",
+   "tag": "2026-12-10",
+   "uhr": "2026-12-10T10:06",
+   "akteur": {
+    "profil": "mitarbeiter",
+    "konto": "p-vt2609-m01"
+   },
+   "quelle": "deckung",
+   "herkunft": "releve/mitarbeiter.json#menue/antr/verweigert",
+   "tor": "sonstigeAntraegeRepository.tauschZurueckziehen",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "nur der Antragsteller oder die zuständige Stelle zieht diesen Antrag zurück (src/modules/antraege/repository.js:1000) ; dieser Antrag lässt sich nicht mehr zurückziehen, die Entscheidung läuft bereits (:1002)"
+   },
+   "deckt": [
+    "ma-tab:antr",
+    "tor:sonstigeAntraegeRepository.tauschZurueckziehen"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Mitarbeiter essaie sonstigeAntraegeRepository.tauschZurueckziehen depuis « Anträge » : refusé."
+  },
+  {
    "id": "2026-12-10|k10-unterkunft-todos#deckung",
    "tag": "2026-12-10",
    "uhr": "2026-12-10T10:24",
@@ -317,6 +367,31 @@
    "text": "Fahrgemeinschaft ouvre l'écran « Dokumentation » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-10|k10-material-refus-postfach-dokumentablage-papierlnanlegen#deckung",
+   "tag": "2026-12-10",
+   "uhr": "2026-12-10T12:48",
+   "akteur": {
+    "profil": "material",
+    "konto": "p-rolle-material"
+   },
+   "quelle": "deckung",
+   "herkunft": "releve/material.json#menue/postfach/verweigert",
+   "tor": "dokumentAblage.papierLnAnlegen",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Materialwirtschaft“ darf im Bereich „Dateien & Postfach“ nicht schreiben"
+   },
+   "deckt": [
+    "ansicht:postfach",
+    "tor:dokumentAblage.papierLnAnlegen"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Materialwirtschaft essaie dokumentAblage.papierLnAnlegen depuis « Baustellen-Postfach » : refusé."
+  },
+  {
    "id": "2026-12-10|k10-einsatzleiter-cockpit#deckung",
    "tag": "2026-12-10",
    "uhr": "2026-12-10T13:06",
@@ -430,6 +505,31 @@
    ],
    "kontrollen": [],
    "text": "LN-Management ouvre l'écran « Lage » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-12-10|k10-kraftstoff-refus-fzliste-fuhrparkrepository-loeschen#deckung",
+   "tag": "2026-12-10",
+   "uhr": "2026-12-10T14:54",
+   "akteur": {
+    "profil": "kraftstoff",
+    "konto": "p-rolle-kraftstoff"
+   },
+   "quelle": "deckung",
+   "herkunft": "releve/kraftstoff.json#menue/fzliste/verweigert",
+   "tor": "fuhrparkRepository.loeschen",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Kraftstoff“ darf im Bereich „Fuhrpark“ nicht schreiben"
+   },
+   "deckt": [
+    "ansicht:fzliste",
+    "tor:fuhrparkRepository.loeschen"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Kraftstoff essaie fuhrparkRepository.loeschen depuis « Fahrzeugliste » : refusé."
   },
   {
    "id": "2026-12-10|k10-einsatzleiter-fzadac#deckung",

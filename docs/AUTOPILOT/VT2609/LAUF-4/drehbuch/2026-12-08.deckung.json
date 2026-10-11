@@ -143,6 +143,31 @@
    "text": "Qualitätsmanagement ouvre l'écran « Datencenter » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-08|k10-mitarbeiter-refus-material-materialrepository-uebergabebestaetigen#deckung",
+   "tag": "2026-12-08",
+   "uhr": "2026-12-08T09:54",
+   "akteur": {
+    "profil": "mitarbeiter",
+    "konto": "p-vt2609-m01"
+   },
+   "quelle": "deckung",
+   "herkunft": "releve/mitarbeiter.json#menue/material/verweigert",
+   "tor": "materialRepository.uebergabeBestaetigen",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Nur-Ansicht, im Namen des Mitarbeiters wird hier nichts gespeichert. (MA_ANSICHT_SPERRWORT, src/lib/roles.js:786, drapeau nurLesen posé à src/legacy/App.jsx:19075) ; garde : boutons Übergabe `disabled={nurLesen}` et `if(nurLesen)return` src/modules/material/components/MaterialMaBereich.jsx:290-292, :299-301, :339-342"
+   },
+   "deckt": [
+    "ma-tab:material",
+    "tor:materialRepository.uebergabeBestaetigen"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Mitarbeiter essaie materialRepository.uebergabeBestaetigen depuis « Material » : refusé."
+  },
+  {
    "id": "2026-12-08|k10-unterkunft-msgs#deckung",
    "tag": "2026-12-08",
    "uhr": "2026-12-08T10:12",
@@ -286,6 +311,31 @@
    "text": "Fahrgemeinschaft ouvre l'écran « Auto ↔ Mitarbeiter » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-08|k10-material-refus-postfach-dokumentablage-freigeben#deckung",
+   "tag": "2026-12-08",
+   "uhr": "2026-12-08T12:36",
+   "akteur": {
+    "profil": "material",
+    "konto": "p-rolle-material"
+   },
+   "quelle": "deckung",
+   "herkunft": "releve/material.json#menue/postfach/verweigert",
+   "tor": "dokumentAblage.freigeben",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Materialwirtschaft“ darf im Bereich „Dateien & Postfach“ nicht schreiben"
+   },
+   "deckt": [
+    "ansicht:postfach",
+    "tor:dokumentAblage.freigeben"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Materialwirtschaft essaie dokumentAblage.freigeben depuis « Baustellen-Postfach » : refusé."
+  },
+  {
    "id": "2026-12-08|k10-einsatzleiter-lage#deckung",
    "tag": "2026-12-08",
    "uhr": "2026-12-08T12:54",
@@ -401,6 +451,31 @@
    "text": "Statistiker ouvre l'écran « Mein Konto » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-08|k10-kraftstoff-refus-postfach-dokumentablage-archivieren#deckung",
+   "tag": "2026-12-08",
+   "uhr": "2026-12-08T14:42",
+   "akteur": {
+    "profil": "kraftstoff",
+    "konto": "p-rolle-kraftstoff"
+   },
+   "quelle": "deckung",
+   "herkunft": "releve/kraftstoff.json#menue/postfach/verweigert",
+   "tor": "dokumentAblage.archivieren",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Kraftstoff“ darf im Bereich „Leistungsnachweis archivieren“ nicht schreiben"
+   },
+   "deckt": [
+    "ansicht:postfach",
+    "tor:dokumentAblage.archivieren"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Kraftstoff essaie dokumentAblage.archivieren depuis « Baustellen-Postfach » : refusé."
+  },
+  {
    "id": "2026-12-08|k10-einsatzleiter-fzpostfach#deckung",
    "tag": "2026-12-08",
    "uhr": "2026-12-08T15:00",
@@ -511,6 +586,31 @@
    ],
    "kontrollen": [],
    "text": "Projektmanager ouvre l'écran « Wochenplan » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-12-08|k10-kraftstoff-refus-abweichungen-nichtkonformitaetenrepository-bewerten#deckung",
+   "tag": "2026-12-08",
+   "uhr": "2026-12-08T16:48",
+   "akteur": {
+    "profil": "kraftstoff",
+    "konto": "p-rolle-kraftstoff"
+   },
+   "quelle": "deckung",
+   "herkunft": "releve/kraftstoff.json#menue/abweichungen/verweigert",
+   "tor": "nichtkonformitaetenRepository.bewerten",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Kraftstoff“ darf im Bereich „Nichtkonformitäten bewerten & Maßnahmen (QM-Register)“ nicht schreiben"
+   },
+   "deckt": [
+    "ansicht:abweichungen",
+    "tor:nichtkonformitaetenRepository.bewerten"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Kraftstoff essaie nichtkonformitaetenRepository.bewerten depuis « Abweichungen & Maßnahmen » : refusé."
   }
  ]
 }

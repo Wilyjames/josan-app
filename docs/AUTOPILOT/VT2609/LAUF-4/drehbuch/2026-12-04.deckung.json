@@ -115,6 +115,31 @@
    "text": "Qualitätsmanagement ouvre l'écran « Wochenplan » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-04|k10-mitarbeiter-refus-material-planungrepository-writeweekzusammengefue#deckung",
+   "tag": "2026-12-04",
+   "uhr": "2026-12-04T09:30",
+   "akteur": {
+    "profil": "mitarbeiter",
+    "konto": "p-vt2609-m01"
+   },
+   "quelle": "deckung",
+   "herkunft": "releve/mitarbeiter.json#menue/material/verweigert",
+   "tor": "planungRepository.writeWeekZusammengefuehrt",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „mitarbeiter“ hat kein Schreibrecht „Einsatztabelle“, den Plan schreibt die Einsatzplanung (src/data/repositories/planung.js:603 via planRechtFehler :583, appelé à :807). L'écran l'expose : quand il prend une quantité différente de celle du plan, MaterialMaBereich.jsx:517 appelle onPlanMengeAendern → updateWeek (src/legacy/App.jsx:2372) → saveT (:2327). Voir fehlerDerApp."
+   },
+   "deckt": [
+    "ma-tab:material",
+    "tor:planungRepository.writeWeekZusammengefuehrt"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Mitarbeiter essaie planungRepository.writeWeekZusammengefuehrt depuis « Material » : refusé."
+  },
+  {
    "id": "2026-12-04|k10-unterkunft-quartal#deckung",
    "tag": "2026-12-04",
    "uhr": "2026-12-04T09:48",
@@ -255,6 +280,31 @@
    "text": "Qualitätsmanagement ouvre l'écran « Dokumentation » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-04|k10-mitarbeiter-refus-profil-fgproblemrepository-melden#deckung",
+   "tag": "2026-12-04",
+   "uhr": "2026-12-04T11:36",
+   "akteur": {
+    "profil": "mitarbeiter",
+    "konto": "p-vt2609-m01"
+   },
+   "quelle": "deckung",
+   "herkunft": "releve/mitarbeiter.json#menue/profil/verweigert",
+   "tor": "fgProblemRepository.melden",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Nur-Ansicht, im Namen des Mitarbeiters wird hier nichts gespeichert. (MA_ANSICHT_SPERRWORT, src/lib/roles.js:786, drapeau nurLesen posé à src/legacy/App.jsx:19075) ; garde : src/legacy/App.jsx:19669 (`if(nurLesen)return toast(…)` dans melden)"
+   },
+   "deckt": [
+    "ma-tab:profil",
+    "tor:fgProblemRepository.melden"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Mitarbeiter essaie fgProblemRepository.melden depuis « Profil » : refusé."
+  },
+  {
    "id": "2026-12-04|k10-fahrgemeinschaft-abwesenheiten#deckung",
    "tag": "2026-12-04",
    "uhr": "2026-12-04T11:54",
@@ -281,6 +331,31 @@
    ],
    "kontrollen": [],
    "text": "Fahrgemeinschaft ouvre l'écran « Abwesenheiten » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-12-04|k10-material-refus-quartal-planungrepository-writeweek#deckung",
+   "tag": "2026-12-04",
+   "uhr": "2026-12-04T12:12",
+   "akteur": {
+    "profil": "material",
+    "konto": "p-rolle-material"
+   },
+   "quelle": "deckung",
+   "herkunft": "releve/material.json#menue/quartal/verweigert",
+   "tor": "planungRepository.writeWeek",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Même geste, deuxième porte de persistAll (src/legacy/App.jsx:2251-2253) : Keine Berechtigung: Rolle „material“ hat kein Schreibrecht „Einsatztabelle“, suivi de « den Plan schreibt die Einsatzplanung » (src/data/repositories/planung.js:603). La semaine s'affiche d'abord (setData optimiste, src/legacy/App.jsx:2566-2572), le toast d'échec suit. Lu, non exécuté."
+   },
+   "deckt": [
+    "ansicht:quartal",
+    "tor:planungRepository.writeWeek"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Materialwirtschaft essaie planungRepository.writeWeek depuis « Wochen-Übersicht » : refusé."
   },
   {
    "id": "2026-12-04|k10-teamleiter-dokumentation#deckung",
@@ -395,6 +470,31 @@
    "text": "Statistiker ouvre l'écran « Meine Aufgaben » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-04|k10-fuhrpark-refus-abweichungen-nichtkonformitaetenrepository-sofortmass#deckung",
+   "tag": "2026-12-04",
+   "uhr": "2026-12-04T14:18",
+   "akteur": {
+    "profil": "fuhrpark",
+    "konto": "p-rolle-fuhrpark"
+   },
+   "quelle": "deckung",
+   "herkunft": "releve/fuhrpark.json#menue/abweichungen/verweigert",
+   "tor": "nichtkonformitaetenRepository.sofortmassnahme",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Fuhrpark“ darf im Bereich „Nichtkonformitäten bewerten & Maßnahmen (QM-Register)“ nicht schreiben"
+   },
+   "deckt": [
+    "ansicht:abweichungen",
+    "tor:nichtkonformitaetenRepository.sofortmassnahme"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Fuhrpark essaie nichtkonformitaetenRepository.sofortmassnahme depuis « Abweichungen & Maßnahmen » : refusé."
+  },
+  {
    "id": "2026-12-04|k10-einsatzleiter-fahrgemeinschaft#deckung",
    "tag": "2026-12-04",
    "uhr": "2026-12-04T14:36",
@@ -505,6 +605,31 @@
    ],
    "kontrollen": [],
    "text": "Projektmanager ouvre l'écran « Lage » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-12-04|k10-kraftstoff-refus-fzversicherung-fuhrparkrepository-versicherungspeichern#deckung",
+   "tag": "2026-12-04",
+   "uhr": "2026-12-04T16:24",
+   "akteur": {
+    "profil": "kraftstoff",
+    "konto": "p-rolle-kraftstoff"
+   },
+   "quelle": "deckung",
+   "herkunft": "releve/kraftstoff.json#menue/fzversicherung/verweigert",
+   "tor": "fuhrparkRepository.versicherungSpeichern",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Kraftstoff“ darf im Bereich „Fuhrpark“ nicht schreiben"
+   },
+   "deckt": [
+    "ansicht:fzversicherung",
+    "tor:fuhrparkRepository.versicherungSpeichern"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Kraftstoff essaie fuhrparkRepository.versicherungSpeichern depuis « Versicherung » : refusé."
   },
   {
    "id": "2026-12-04|k10-verwaltung-postfach#deckung",

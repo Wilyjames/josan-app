@@ -3,6 +3,31 @@
  "quelle": "deckung",
  "gesten": [
   {
+   "id": "2026-12-12|k10-mitarbeiter-refus-heute-dokumentablage-korrigieren#deckung",
+   "tag": "2026-12-12",
+   "uhr": "2026-12-12T08:12",
+   "akteur": {
+    "profil": "mitarbeiter",
+    "konto": "p-vt2609-m01"
+   },
+   "quelle": "deckung",
+   "herkunft": "releve/mitarbeiter.json#menue/heute/verweigert",
+   "tor": "dokumentAblage.korrigieren",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Un Mitarbeiter ne réécrit pas un document : ni champ, ni version, ni état. `darfSchreiben={false} darfSenden={false}` (src/components/MaDokument.jsx:486-488), donc ni korrigieren, ni versionAnlegen, ni versenden n'apparaissent"
+   },
+   "deckt": [
+    "ma-tab:heute",
+    "tor:dokumentAblage.korrigieren"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Mitarbeiter essaie dokumentAblage.korrigieren depuis « Heute » : refusé."
+  },
+  {
    "id": "2026-12-12|k10-verwaltung-fzkosten#deckung",
    "tag": "2026-12-12",
    "uhr": "2026-12-12T08:30",
@@ -174,6 +199,31 @@
    "text": "Qualitätsmanagement ouvre l'écran « Durchführung » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-12|k10-mitarbeiter-refus-antr-nichtkonformitaetenrepository-erklaerung#deckung",
+   "tag": "2026-12-12",
+   "uhr": "2026-12-12T10:18",
+   "akteur": {
+    "profil": "mitarbeiter",
+    "konto": "p-vt2609-m01"
+   },
+   "quelle": "deckung",
+   "herkunft": "releve/mitarbeiter.json#menue/antr/verweigert",
+   "tor": "nichtkonformitaetenRepository.erklaerungAbgeben",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Diese Frage ist an eine andere Person gerichtet. (src/lib/audit/nichtkonformitaeten.js:125, jugé par darfErklaerungAbgeben :160-167 sur la personne de la session) ; Diese Frage ist bereits beantwortet. (:127)"
+   },
+   "deckt": [
+    "ma-tab:antr",
+    "tor:nichtkonformitaetenRepository.erklaerungAbgeben"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Mitarbeiter essaie nichtkonformitaetenRepository.erklaerungAbgeben depuis « Anträge » : refusé."
+  },
+  {
    "id": "2026-12-12|k10-unterkunft-abweichungen#deckung",
    "tag": "2026-12-12",
    "uhr": "2026-12-12T10:36",
@@ -317,6 +367,31 @@
    "text": "Fahrgemeinschaft ouvre l'écran « Showroom » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-12|k10-material-refus-datencenter-datencenterrepository-bearbstatussetzen#deckung",
+   "tag": "2026-12-12",
+   "uhr": "2026-12-12T13:00",
+   "akteur": {
+    "profil": "material",
+    "konto": "p-rolle-material"
+   },
+   "quelle": "deckung",
+   "herkunft": "releve/material.json#menue/datencenter/verweigert",
+   "tor": "datencenterRepository.bearbStatusSetzen",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Menu déroulant « Stand » de chaque ligne (src/modules/datencenter/components/DatencenterView.jsx:597-603, standSetzen 316-337) : délègue à dateienRepository.statusSetzen qui refuse en silence, l'écran répond alors « Speichern fehlgeschlagen, Keine Berechtigung » (src/modules/datencenter/components/DatencenterView.jsx:330-333). Keine Berechtigung: Rolle „Materialwirtschaft“ darf im Bereich „Dateien & Postfach“ nicht schreiben (src/lib/torwache.js:80-81)"
+   },
+   "deckt": [
+    "ansicht:datencenter",
+    "tor:datencenterRepository.bearbStatusSetzen"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Materialwirtschaft essaie datencenterRepository.bearbStatusSetzen depuis « Datencenter » : refusé."
+  },
+  {
    "id": "2026-12-12|k10-einsatzleiter-plan#deckung",
    "tag": "2026-12-12",
    "uhr": "2026-12-12T13:18",
@@ -430,6 +505,31 @@
    ],
    "kontrollen": [],
    "text": "LN-Management ouvre l'écran « Monat & Statistik » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-12-12|k10-kraftstoff-refus-fzzuord-fuhrparkrepository-zuordnen#deckung",
+   "tag": "2026-12-12",
+   "uhr": "2026-12-12T15:06",
+   "akteur": {
+    "profil": "kraftstoff",
+    "konto": "p-rolle-kraftstoff"
+   },
+   "quelle": "deckung",
+   "herkunft": "releve/kraftstoff.json#menue/fzzuord/verweigert",
+   "tor": "fuhrparkRepository.zuordnen",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Kraftstoff“ darf im Bereich „Fuhrpark“ nicht schreiben"
+   },
+   "deckt": [
+    "ansicht:fzzuord",
+    "tor:fuhrparkRepository.zuordnen"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Kraftstoff essaie fuhrparkRepository.zuordnen depuis « Auto ↔ Mitarbeiter » : refusé."
   },
   {
    "id": "2026-12-12|k10-einsatzleiter-fzereignis#deckung",

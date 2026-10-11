@@ -174,6 +174,31 @@
    "text": "Qualitätsmanagement ouvre l'écran « Kraftstoff » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-09|k10-mitarbeiter-refus-antr-sonstigeantraegerepository-tauschkollege#deckung",
+   "tag": "2026-12-09",
+   "uhr": "2026-12-09T10:00",
+   "akteur": {
+    "profil": "mitarbeiter",
+    "konto": "p-vt2609-m01"
+   },
+   "quelle": "deckung",
+   "herkunft": "releve/mitarbeiter.json#menue/antr/verweigert",
+   "tor": "sonstigeAntraegeRepository.tauschKollegeAntwort",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Nur der angefragte Kollege kann zusagen oder ablehnen (src/modules/antraege/repository.js:415) ; Diese Anfrage wartet nicht mehr auf dich (:416) : répondre pour un autre homme est refusé"
+   },
+   "deckt": [
+    "ma-tab:antr",
+    "tor:sonstigeAntraegeRepository.tauschKollegeAntwort"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Mitarbeiter essaie sonstigeAntraegeRepository.tauschKollegeAntwort depuis « Anträge » : refusé."
+  },
+  {
    "id": "2026-12-09|k10-unterkunft-abwesenheiten#deckung",
    "tag": "2026-12-09",
    "uhr": "2026-12-09T10:18",
@@ -317,6 +342,31 @@
    "text": "Fahrgemeinschaft ouvre l'écran « Abweichungen & Maßnahmen » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-09|k10-material-refus-postfach-dokumentablage-akzeptieren#deckung",
+   "tag": "2026-12-09",
+   "uhr": "2026-12-09T12:42",
+   "akteur": {
+    "profil": "material",
+    "konto": "p-rolle-material"
+   },
+   "quelle": "deckung",
+   "herkunft": "releve/material.json#menue/postfach/verweigert",
+   "tor": "dokumentAblage.akzeptieren",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Materialwirtschaft“ darf im Bereich „Dateien & Postfach“ nicht schreiben"
+   },
+   "deckt": [
+    "ansicht:postfach",
+    "tor:dokumentAblage.akzeptieren"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Materialwirtschaft essaie dokumentAblage.akzeptieren depuis « Baustellen-Postfach » : refusé."
+  },
+  {
    "id": "2026-12-09|k10-einsatzleiter-assistent#deckung",
    "tag": "2026-12-09",
    "uhr": "2026-12-09T13:00",
@@ -432,6 +482,31 @@
    "text": "Statistiker ouvre l'écran « Showroom » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-09|k10-kraftstoff-refus-fzliste-fuhrparkrepository-speichern#deckung",
+   "tag": "2026-12-09",
+   "uhr": "2026-12-09T14:48",
+   "akteur": {
+    "profil": "kraftstoff",
+    "konto": "p-rolle-kraftstoff"
+   },
+   "quelle": "deckung",
+   "herkunft": "releve/kraftstoff.json#menue/fzliste/verweigert",
+   "tor": "fuhrparkRepository.speichern",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Kraftstoff“ darf im Bereich „Fuhrpark“ nicht schreiben"
+   },
+   "deckt": [
+    "ansicht:fzliste",
+    "tor:fuhrparkRepository.speichern"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Kraftstoff essaie fuhrparkRepository.speichern depuis « Fahrzeugliste » : refusé."
+  },
+  {
    "id": "2026-12-09|k10-einsatzleiter-fzfuehrerschein#deckung",
    "tag": "2026-12-09",
    "uhr": "2026-12-09T15:06",
@@ -545,6 +620,31 @@
    ],
    "kontrollen": [],
    "text": "Projektmanager ouvre l'écran « Wochen-Übersicht » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-12-09|k10-kraftstoff-refus-abweichungen-nichtkonformitaetenrepository-schliessen#deckung",
+   "tag": "2026-12-09",
+   "uhr": "2026-12-09T16:54",
+   "akteur": {
+    "profil": "kraftstoff",
+    "konto": "p-rolle-kraftstoff"
+   },
+   "quelle": "deckung",
+   "herkunft": "releve/kraftstoff.json#menue/abweichungen/verweigert",
+   "tor": "nichtkonformitaetenRepository.schliessen",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Kraftstoff“ darf im Bereich „Nichtkonformität abschließen“ nicht schreiben"
+   },
+   "deckt": [
+    "ansicht:abweichungen",
+    "tor:nichtkonformitaetenRepository.schliessen"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Kraftstoff essaie nichtkonformitaetenRepository.schliessen depuis « Abweichungen & Maßnahmen » : refusé."
   }
  ]
 }
