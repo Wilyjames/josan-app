@@ -5848,6 +5848,32 @@ export function matriceVon(liens) {
   return sortiert;
 }
 
+/** LES 159 PORTES DE LECTURE, et les faits que leur corps touche. Le concept
+ *  les joue aussi (« les 159 portes de lecture sont lues à l'écran qui les
+ *  affiche », §2), et un geste du Drehbuch en cite : sans elles, ce geste ne
+ *  sait pas quel lien il relit. On y range aussi la porte qui ne écrit pas
+ *  elle-même mais délègue l'écriture à un `schreibe` que l'appelant fournit
+ *  (`abwesenheitTor.erfassen` : « Diese Tuer schreibt nie allein ») : le fait
+ *  est bien touché par le geste, mais par la main de l'appelant. */
+export function portesLectureVon(erg) {
+  const raus = {};
+  for (const t of erg.tore.filter((x) => !x.schreibend)) {
+    const fakten = new Set();
+    let delegiert = false;
+    for (const z of t.korpus) {
+      for (const si of erg.R.siteAn.get(t.datei + ":" + z.nr) || [])
+        for (const w of si.werte) fakten.add((si.art === "rpc" ? "rpc:" : si.art + ":") + w);
+      if (/\bschreibe\s*\(|durchSchreiber\s*\(/.test(z.code || "")) delegiert = true;
+    }
+    raus[t.porte] = {
+      modul: t.modul, datei: t.datei, zeile: t.zeile,
+      fakten: [...fakten].sort(),
+      ...(delegiert ? { schreibtDurchAufrufer: true } : {}),
+    };
+  }
+  return Object.fromEntries(Object.keys(raus).sort().map((k) => [k, raus[k]]));
+}
+
 export async function liensBerechnen(racine = RACINE) {
   const karte = await ECRANS.ecranKarte(racine);
   const sk = SERVER.serverKarte(racine);
@@ -5950,6 +5976,7 @@ export async function liensBerechnen(racine = RACINE) {
     matrice,
     matriceMetier,
     portes: Object.fromEntries(Object.keys(erg.portes).sort().map((k) => [k, erg.portes[k]])),
+    portesLecture: portesLectureVon(erg),
     fonctions: Object.fromEntries(Object.keys(fonctions).sort().map((k) => [k, fonctions[k]])),
     rayes: dok.rayes,
     horsDesLiens: dok.ohneLien,
@@ -5973,6 +6000,15 @@ export function alsText(r) {
 }
 
 async function main(argv) {
+  // --plan : la table de jeu, depuis le registre déjà écrit (aucun balayage)
+  if (argv.includes("--plan")) {
+    const plan = planBerechnen(RACINE);
+    writeFileSync(join(RACINE, PLAN_REL), JSON.stringify(plan, null, 1) + "\n");
+    const s = plan.summe;
+    console.log(`LAUF 4 · table de jeu : ${s.liensOuverts} liens ouverts et ${s.liensFermes} fermés par ${s.gestesPorteurs} des ${s.gestes} gestes des ${s.joursEcrits} jours écrits sur ${s.joursAttendus} ; ${s.liensSansGeste} liens sans geste dans ${s.portesSansGeste} portes ; écrit ${PLAN_REL}`);
+    process.exitCode = 0;
+    return;
+  }
   const r = await liensBerechnen(RACINE);
   const i = argv.indexOf("--zeige");
   if (i >= 0) {
@@ -6150,6 +6186,170 @@ Relevé.prototype.propLeser = function (name) {
   this._propMemo.set(name, raus);
   return raus;
 };
+
+
+// ------------------------------------------------------------
+//  16. LA TABLE DE JEU : QUEL GESTE PORTE QUEL LIEN.
+//     Demande de la coordination du 12.10 : K11 mesure que les liens du
+//     registre sont à zéro couverts, aucun geste ne les nommant. Cette table
+//     dit, pour chaque jour du Drehbuch et chaque geste déjà écrit, les liens
+//     qu'il OUVRE (sa porte écrit le fait) et ceux qu'il FERME (il relit un
+//     fait qu'un autre module a écrit) — le `deckt` à coller, au format
+//     `lien:<id>` de geste-schema.mjs. Les liens qu'aucun geste ne touche
+//     encore sont rendus à part, groupés par porte, pour que les lots qui
+//     écrivent les jours manquants sachent quoi jouer.
+//     Elle ne modifie aucun fichier d'un autre lot : elle s'écrit à côté du
+//     registre et se lit.
+// ------------------------------------------------------------
+
+export const PLAN_REL = "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-PLAN.json";
+export const DREHBUCH_REL = "docs/AUTOPILOT/VT2609/LAUF-4/drehbuch";
+
+/** Les jours écrits du Drehbuch : [{ datei, tag, quelle, gesten }]. */
+export function drehbuchLesen(racine = RACINE) {
+  const dir = join(racine, DREHBUCH_REL);
+  if (!existsSync(dir)) return [];
+  const raus = [];
+  for (const datei of readdirSync(dir).filter((n) => /\.json$/.test(n)).sort()) {
+    const m = /^(\d{4}-\d{2}-\d{2})\.([a-z0-9]+)\.json$/.exec(datei);
+    if (!m) continue;
+    let inhalt;
+    try { inhalt = JSON.parse(readFileSync(join(dir, datei), "utf8")); } catch { continue; }
+    if (inhalt && Array.isArray(inhalt.gesten)) raus.push({ datei: DREHBUCH_REL + "/" + datei, tag: m[1], quelle: m[2], gesten: inhalt.gesten });
+  }
+  return raus;
+}
+
+/** Les ancres que le code porte aujourd'hui : Set des valeurs de `data-anker`. */
+export function ankerImCode(racine = RACINE) {
+  const raus = new Set();
+  for (const [, d] of quelleLesen(racine)) for (const zeile of d.zeilen)
+    for (const m of String(zeile).matchAll(/data-anker=\{?["`]([^"`{}]+)["`]/g)) raus.add(m[1]);
+  return raus;
+}
+
+/** La table de jeu, depuis le registre écrit et les jours écrits. */
+export function planBerechnen(racine = RACINE, registre = null, anker = null) {
+  const r = registre || JSON.parse(readFileSync(join(racine, ZIEL_REL), "utf8"));
+  const tage = drehbuchLesen(racine);
+  const imCode = anker || ankerImCode(racine);
+  const parPorte = new Map();
+  const parFait = new Map();
+  for (const l of r.liens) {
+    if (!parPorte.has(l.ecrivain.porte)) parPorte.set(l.ecrivain.porte, []);
+    parPorte.get(l.ecrivain.porte).push(l.id);
+    if (!parFait.has(l.fait)) parFait.set(l.fait, []);
+    parFait.get(l.fait).push(l.id);
+  }
+  const lesen = r.portesLecture || {};
+  const geoeffnet = new Set(), geschlossen = new Set();
+  const parJour = {}, parChaine = {};
+  const unbekanntePorten = new Map();
+  const unbekannteAnker = new Map();
+  let gesten = 0, mitLien = 0, lesungen = 0;
+
+  for (const t of tage) {
+    const eintrag = { datei: t.datei, quelle: t.quelle, gesten: [], liens: [], relit: [] };
+    for (const g of t.gesten) {
+      gesten++;
+      if (!g) continue;
+      // les ancres que ce geste relit : celles que le code ne porte plus sont nommées
+      for (const l of g.lesen || []) {
+        if (!l || !l.anker) continue;
+        lesungen++;
+        if (imCode.has(l.anker)) continue;
+        // une ancre de gabarit (préfixe) ou abrégée par la recette (suffixe) compte comme portée
+        let gefunden = false;
+        for (const a of imCode) if (a.startsWith(l.anker) || a.endsWith(l.anker) || l.anker.startsWith(a)) { gefunden = true; break; }
+        if (gefunden) continue;
+        if (!unbekannteAnker.has(l.anker)) unbekannteAnker.set(l.anker, []);
+        if (unbekannteAnker.get(l.anker).length < 6) unbekannteAnker.get(l.anker).push(g.id);
+      }
+      if (!g.tor) continue;
+      const oeffnet = parPorte.get(g.tor) || [];
+      const lp = lesen[g.tor];
+      // une porte qui délègue son écriture à l'appelant ouvre quand même le fait
+      const durchFait = lp && lp.schreibtDurchAufrufer
+        ? [...new Set(lp.fakten.flatMap((f) => parFait.get(f) || []))] : [];
+      // une porte de lecture ferme les liens des faits qu'elle relit
+      const schliesst = lp && !lp.schreibtDurchAufrufer
+        ? [...new Set(lp.fakten.flatMap((f) => parFait.get(f) || []))] : [];
+      if (!oeffnet.length && !durchFait.length && !schliesst.length) {
+        if (!parPorte.has(g.tor) && !lp) {
+          if (!unbekanntePorten.has(g.tor)) unbekanntePorten.set(g.tor, []);
+          unbekanntePorten.get(g.tor).push(g.id);
+        }
+        continue;
+      }
+      mitLien++;
+      const auf = [...new Set([...oeffnet, ...durchFait])].sort(cmp);
+      const zu = schliesst.filter((x) => !auf.includes(x)).sort(cmp);
+      eintrag.gesten.push({
+        id: g.id, tor: g.tor, akteur: g.akteur && g.akteur.profil, ...(g.kette ? { kette: g.kette, glied: g.glied } : {}),
+        ...(auf.length ? { deckt: auf.map((x) => "lien:" + x) } : {}),
+        ...(zu.length ? { relit: zu.map((x) => "lien:" + x) } : {}),
+        ...(durchFait.length && !oeffnet.length ? { voie: "par le fait, la porte déléguant son écriture à l'appelant" } : {}),
+      });
+      for (const x of auf) { geoeffnet.add(x); if (!eintrag.liens.includes(x)) eintrag.liens.push(x); }
+      for (const x of zu) { geschlossen.add(x); if (!eintrag.relit.includes(x)) eintrag.relit.push(x); }
+      if (g.kette) {
+        parChaine[g.kette] = parChaine[g.kette] || { liens: [], jours: [] };
+        for (const x of auf) if (!parChaine[g.kette].liens.includes(x)) parChaine[g.kette].liens.push(x);
+        if (!parChaine[g.kette].jours.includes(t.tag)) parChaine[g.kette].jours.push(t.tag);
+      }
+    }
+    eintrag.gesten.sort((a, b) => cmp(a.id, b.id));
+    eintrag.liens.sort(cmp); eintrag.relit.sort(cmp);
+    if (parJour[t.tag]) {
+      parJour[t.tag].gesten.push(...eintrag.gesten);
+      parJour[t.tag].liens = [...new Set([...parJour[t.tag].liens, ...eintrag.liens])].sort(cmp);
+      parJour[t.tag].relit = [...new Set([...parJour[t.tag].relit, ...eintrag.relit])].sort(cmp);
+    } else parJour[t.tag] = eintrag;
+  }
+  for (const k of Object.keys(parChaine)) { parChaine[k].liens.sort(cmp); parChaine[k].jours.sort(); }
+
+  // ce qu'aucun geste ne touche encore, groupé par porte
+  const sansGeste = [];
+  for (const [porte, ids] of [...parPorte].sort((a, b) => cmp(a[0], b[0]))) {
+    const offen = ids.filter((x) => !geoeffnet.has(x)).sort(cmp);
+    if (!offen.length) continue;
+    const p = r.portes[porte];
+    sansGeste.push({ porte, modul: p.modul, datei: p.datei, zeile: p.zeile, profile: p.profile, liens: offen });
+  }
+  const jours = Object.keys(parJour).sort();
+  return {
+    erzeugtAm: new Date().toISOString(),
+    quellen: {
+      registre: ZIEL_REL,
+      drehbuch: { dossier: DREHBUCH_REL, fichiers: tage.length, jours: jours.length, gestes: gesten },
+      regles: [
+        "un geste OUVRE un lien (`deckt: \"lien:<id>\"`) quand sa porte est l'écrivain du lien dans le registre",
+        "une porte qui ne écrit pas elle-même mais délègue l'écriture à un `schreibe` fourni par l'appelant (champ schreibtDurchAufrufer du registre) ouvre quand même les liens des faits qu'elle touche ; le geste porte alors `voie`",
+        "un geste FERME un lien (`relit`) quand sa porte est une porte de lecture dont les faits comptent ce lien : c'est la preuve d'aval que le §3 bis demande",
+        "un lien qu'aucun geste n'ouvre est rendu dans sansGeste, groupé par porte avec les profils qui peuvent la pousser",
+        "la table ne nomme que des liens du registre et des gestes qui existent dans les fichiers de jour lus : rien n'y est inventé",
+        "la fermeture par l'ANCRE d'une lecture a été mesurée puis écartée : l'ancre tombe le plus souvent dans une grande unité d'écran qui relit beaucoup, et rattachait 137 liens par lecture en moyenne (196 504 rattachements pour 1 435 lectures), ce qui ne prouve rien d'un lien en particulier ; la preuve d'aval se mesure en jouant, par la valeur que l'écran affiche",
+        "les ancres qu'un geste relit et que le code d'aujourd'hui ne porte plus sont nommées dans ancresIntrouvables, avec les gestes qui les citent : une recette d'écran ne les trouvera pas (clause 546)",
+      ],
+    },
+    summe: {
+      liens: r.liens.length,
+      joursEcrits: jours.length, joursAttendus: 21,
+      gestes: gesten, gestesPorteurs: mitLien,
+      liensOuverts: geoeffnet.size, liensFermes: geschlossen.size,
+      liensSansGeste: r.liens.length - geoeffnet.size,
+      portesSansGeste: sansGeste.length, portesEcriture: Object.keys(r.portes).length,
+      chaines: Object.keys(parChaine).length,
+      portesCiteesInconnues: unbekanntePorten.size,
+      lectures: lesungen, ancresIntrouvables: unbekannteAnker.size,
+    },
+    parJour: Object.fromEntries(jours.map((k) => [k, parJour[k]])),
+    parChaine: Object.fromEntries(Object.keys(parChaine).sort().map((k) => [k, parChaine[k]])),
+    sansGeste,
+    portesCiteesInconnues: Object.fromEntries([...unbekanntePorten].sort((a, b) => cmp(a[0], b[0])).map(([k, v]) => [k, v.sort()])),
+    ancresIntrouvables: Object.fromEntries([...unbekannteAnker].sort((a, b) => cmp(a[0], b[0])).map(([k, v]) => [k, v.sort()])),
+  };
+}
 
 // La ligne de commande, en tout dernier : tout le module (prototypes compris) est chargé.
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) await main(process.argv.slice(2));

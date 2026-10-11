@@ -1,5 +1,5 @@
 {
-  "erzeugtAm": "2026-10-11T23:36:50.281Z",
+  "erzeugtAm": "2026-10-11T23:42:26.122Z",
   "quellen": {
    "konzept": "docs/KONZEPT-VOLLUNTERNEHMENSTEST-LAUF-4-2026-10-11.md §3 bis, point 1 ; Wortlaut 539 à 546",
    "relevé": "scripts/v10/lauf4/liens.mjs",
@@ -3097,6 +3097,1233 @@
     "zeitbefundRepository.melden": {"modul":"zeitbefund","datei":"src/modules/zeitbefund/repository.js","zeile":249,"profile":["master","gf","teamleiter","einsatzleiter","lohn","lnb","mitarbeiter"],"fakten":["kv:state:anwesen","kv:state:eventlog","kv:state:ist","kv:state:notifv2","kv:state:zeitbefunde","tabelle:notifications"],"liens":["zeitbefundRepository.melden>kv:state:anwesen","zeitbefundRepository.melden>kv:state:eventlog","zeitbefundRepository.melden>kv:state:ist","zeitbefundRepository.melden>kv:state:notifv2","zeitbefundRepository.melden>kv:state:zeitbefunde","zeitbefundRepository.melden>tabelle:notifications"],"offen":[{"ausdruck":"k","datei":"src/lib/verlauf.js","zeile":333}]},
     "zeitbefundRepository.qualifizieren": {"modul":"zeitbefund","datei":"src/modules/zeitbefund/repository.js","zeile":317,"profile":["master","gf","teamleiter","einsatzleiter","lohn","lnb","mitarbeiter"],"fakten":["kv:state:anwesen","kv:state:eventlog","kv:state:ist","kv:state:zeitbefunde"],"liens":["zeitbefundRepository.qualifizieren>kv:state:anwesen","zeitbefundRepository.qualifizieren>kv:state:eventlog","zeitbefundRepository.qualifizieren>kv:state:ist","zeitbefundRepository.qualifizieren>kv:state:zeitbefunde"],"offen":[{"ausdruck":"k","datei":"src/lib/verlauf.js","zeile":333}]},
     "zeitbefundRepository.qualifizierungZuruecknehmen": {"modul":"zeitbefund","datei":"src/modules/zeitbefund/repository.js","zeile":941,"profile":["master","gf","teamleiter","einsatzleiter","lohn","lnb","mitarbeiter"],"fakten":["kv:state:anwesen","kv:state:eventlog","kv:state:ist","kv:state:zeitbefunde"],"liens":["zeitbefundRepository.qualifizierungZuruecknehmen>kv:state:anwesen","zeitbefundRepository.qualifizierungZuruecknehmen>kv:state:eventlog","zeitbefundRepository.qualifizierungZuruecknehmen>kv:state:ist","zeitbefundRepository.qualifizierungZuruecknehmen>kv:state:zeitbefunde"],"offen":[{"ausdruck":"k","datei":"src/lib/verlauf.js","zeile":333}]}
+  },
+  "portesLecture": {
+   "abschlussRepository.fuerMonat": {
+    "modul": "abschluss",
+    "datei": "src/modules/abschluss/repository.js",
+    "zeile": 184,
+    "fakten": [
+     "kv:state:monatsabschluss"
+    ]
+   },
+   "abschlussRepository.istGeschlossen": {
+    "modul": "abschluss",
+    "datei": "src/modules/abschluss/repository.js",
+    "zeile": 395,
+    "fakten": [
+     "kv:state:monatsabschluss"
+    ]
+   },
+   "abschlussRepository.list": {
+    "modul": "abschluss",
+    "datei": "src/modules/abschluss/repository.js",
+    "zeile": 182,
+    "fakten": [
+     "kv:state:monatsabschluss"
+    ]
+   },
+   "abwesenheitTor.entscheiden": {
+    "modul": "abwesenheit",
+    "datei": "src/modules/abwesenheit/repository.js",
+    "zeile": 132,
+    "fakten": [
+     "kv:state:antraege"
+    ],
+    "schreibtDurchAufrufer": true
+   },
+   "abwesenheitTor.erfassen": {
+    "modul": "abwesenheit",
+    "datei": "src/modules/abwesenheit/repository.js",
+    "zeile": 97,
+    "fakten": [
+     "kv:state:antraege"
+    ],
+    "schreibtDurchAufrufer": true
+   },
+   "abwesenheitTor.liste": {
+    "modul": "abwesenheit",
+    "datei": "src/modules/abwesenheit/repository.js",
+    "zeile": 79,
+    "fakten": [
+     "kv:state:antraege"
+    ]
+   },
+   "aktenRepository.lesen": {
+    "modul": "projekte",
+    "datei": "src/modules/projekte/repository.js",
+    "zeile": 106,
+    "fakten": [
+     "kv:state:akten",
+     "kv:state:dokumentationen"
+    ]
+   },
+   "aktenRepository.list": {
+    "modul": "projekte",
+    "datei": "src/modules/projekte/repository.js",
+    "zeile": 103,
+    "fakten": [
+     "kv:state:akten"
+    ]
+   },
+   "anschlaegeRepository.lesungen": {
+    "modul": "anschlaege",
+    "datei": "src/modules/anschlaege/repository.js",
+    "zeile": 69,
+    "fakten": [
+     "kv:state:anschlag_lesungen"
+    ]
+   },
+   "anschlaegeRepository.list": {
+    "modul": "anschlaege",
+    "datei": "src/modules/anschlaege/repository.js",
+    "zeile": 68,
+    "fakten": [
+     "kv:state:anschlaege"
+    ]
+   },
+   "auditMappeRepository.liste": {
+    "modul": "data",
+    "datei": "src/data/repositories/auditMappe.js",
+    "zeile": 159,
+    "fakten": [
+     "kv:state:auditmappen"
+    ]
+   },
+   "baremRepository.lesen": {
+    "modul": "einsatzsteuerung",
+    "datei": "src/modules/einsatzsteuerung/repository.js",
+    "zeile": 66,
+    "fakten": [
+     "kv:state:bareme"
+    ]
+   },
+   "befundRepository.liste": {
+    "modul": "statistik",
+    "datei": "src/modules/statistik/befunde.js",
+    "zeile": 89,
+    "fakten": [
+     "kv:state:statistik_befunde"
+    ]
+   },
+   "bestaetigungRepository.list": {
+    "modul": "bestaetigung",
+    "datei": "src/modules/bestaetigung/repository.js",
+    "zeile": 298,
+    "fakten": [
+     "kv:state:conf",
+     "kv:state:conf2"
+    ]
+   },
+   "bilanzRepository.wochen": {
+    "modul": "smart",
+    "datei": "src/modules/smart/bilanzRepository.js",
+    "zeile": 43,
+    "fakten": [
+     "kv:state:smart-bilanz"
+    ]
+   },
+   "bueroRepository.abschluesse": {
+    "modul": "lohn",
+    "datei": "src/modules/lohn/buero.js",
+    "zeile": 577,
+    "fakten": [
+     "kv:state:bueroabschluss"
+    ]
+   },
+   "bueroRepository.alle": {
+    "modul": "lohn",
+    "datei": "src/modules/lohn/buero.js",
+    "zeile": 188,
+    "fakten": [
+     "kv:state:buero"
+    ]
+   },
+   "bueroRepository.konfigListe": {
+    "modul": "lohn",
+    "datei": "src/modules/lohn/buero.js",
+    "zeile": 497,
+    "fakten": [
+     "kv:state:buerokonfig"
+    ]
+   },
+   "bueroRepository.liste": {
+    "modul": "lohn",
+    "datei": "src/modules/lohn/buero.js",
+    "zeile": 193,
+    "fakten": [
+     "kv:state:buero"
+    ]
+   },
+   "bueroRepository.papierkorb": {
+    "modul": "lohn",
+    "datei": "src/modules/lohn/buero.js",
+    "zeile": 199,
+    "fakten": [
+     "kv:state:buero"
+    ]
+   },
+   "chatRepository.bilanz": {
+    "modul": "chat",
+    "datei": "src/modules/chat/repository.js",
+    "zeile": 791,
+    "fakten": [
+     "kv:chat:konv:*"
+    ]
+   },
+   "chatRepository.direktOeffnen": {
+    "modul": "chat",
+    "datei": "src/modules/chat/repository.js",
+    "zeile": 962,
+    "fakten": []
+   },
+   "chatRepository.dispoSenden": {
+    "modul": "chat",
+    "datei": "src/modules/chat/repository.js",
+    "zeile": 671,
+    "fakten": []
+   },
+   "chatRepository.meineAbteilungsFaeden": {
+    "modul": "chat",
+    "datei": "src/modules/chat/repository.js",
+    "zeile": 937,
+    "fakten": [
+     "kv:chat:konv:*"
+    ]
+   },
+   "chatRepository.nachrichten": {
+    "modul": "chat",
+    "datei": "src/modules/chat/repository.js",
+    "zeile": 581,
+    "fakten": [
+     "kv:chat:konv:*"
+    ]
+   },
+   "chatRepository.schichtKonvId": {
+    "modul": "chat",
+    "datei": "src/modules/chat/repository.js",
+    "zeile": 961,
+    "fakten": []
+   },
+   "dateienRepository.archivList": {
+    "modul": "dateien",
+    "datei": "src/modules/dateien/repository.js",
+    "zeile": 240,
+    "fakten": [
+     "kv:state:dateien_archiv"
+    ]
+   },
+   "dateienRepository.fotoPapierkorb": {
+    "modul": "dateien",
+    "datei": "src/modules/dateien/repository.js",
+    "zeile": 512,
+    "fakten": [
+     "kv:state:baustellenfotos_papierkorb"
+    ]
+   },
+   "dateienRepository.fotosList": {
+    "modul": "dateien",
+    "datei": "src/modules/dateien/repository.js",
+    "zeile": 348,
+    "fakten": [
+     "kv:state:baustellenfotos"
+    ]
+   },
+   "dateienRepository.statusList": {
+    "modul": "dateien",
+    "datei": "src/modules/dateien/repository.js",
+    "zeile": 93,
+    "fakten": [
+     "kv:state:dateien_status"
+    ]
+   },
+   "dateienRepository.wiederherstellen": {
+    "modul": "dateien",
+    "datei": "src/modules/dateien/repository.js",
+    "zeile": 159,
+    "fakten": []
+   },
+   "datencenterRepository.bearbStatusList": {
+    "modul": "datencenter",
+    "datei": "src/modules/datencenter/repository.js",
+    "zeile": 289,
+    "fakten": []
+   },
+   "datencenterRepository.bearbStatusSetzen": {
+    "modul": "datencenter",
+    "datei": "src/modules/datencenter/repository.js",
+    "zeile": 284,
+    "fakten": []
+   },
+   "datencenterRepository.dokumentSetzen": {
+    "modul": "datencenter",
+    "datei": "src/modules/datencenter/repository.js",
+    "zeile": 135,
+    "fakten": []
+   },
+   "datencenterRepository.einstellungen": {
+    "modul": "datencenter",
+    "datei": "src/modules/datencenter/repository.js",
+    "zeile": 95,
+    "fakten": [
+     "kv:state:datencenter"
+    ]
+   },
+   "datencenterRepository.quellen": {
+    "modul": "datencenter",
+    "datei": "src/modules/datencenter/repository.js",
+    "zeile": 155,
+    "fakten": [
+     "kv:app:stammdaten",
+     "kv:state:anschlaege",
+     "kv:state:antraege",
+     "kv:state:baustellenfotos",
+     "kv:state:dokumentationen",
+     "kv:state:dokumente",
+     "kv:state:fuelreq",
+     "kv:state:fuhrpark",
+     "kv:state:koordination",
+     "kv:state:ln",
+     "kv:state:lohn",
+     "kv:state:qualis",
+     "kv:state:rechnungzuordnung"
+    ]
+   },
+   "distanzRepository.lesen": {
+    "modul": "einsatzsteuerung",
+    "datei": "src/modules/einsatzsteuerung/repository.js",
+    "zeile": 211,
+    "fakten": [
+     "kv:state:distanzmatrix"
+    ]
+   },
+   "dokumentAblage.aktuell": {
+    "modul": "lib",
+    "datei": "src/lib/dokument/ablage.js",
+    "zeile": 417,
+    "fakten": [
+     "kv:state:dokumente"
+    ]
+   },
+   "dokumentAblage.fuerAkte": {
+    "modul": "lib",
+    "datei": "src/lib/dokument/ablage.js",
+    "zeile": 429,
+    "fakten": [
+     "kv:state:dokumente"
+    ]
+   },
+   "dokumentAblage.fuerBaustelle": {
+    "modul": "lib",
+    "datei": "src/lib/dokument/ablage.js",
+    "zeile": 422,
+    "fakten": [
+     "kv:state:dokumente"
+    ]
+   },
+   "dokumentAblage.kette": {
+    "modul": "lib",
+    "datei": "src/lib/dokument/ablage.js",
+    "zeile": 414,
+    "fakten": [
+     "kv:state:dokumente"
+    ]
+   },
+   "dokumentAblage.liste": {
+    "modul": "lib",
+    "datei": "src/lib/dokument/ablage.js",
+    "zeile": 411,
+    "fakten": [
+     "kv:state:dokumente"
+    ]
+   },
+   "dokumentAblage.revision": {
+    "modul": "lib",
+    "datei": "src/lib/dokument/ablage.js",
+    "zeile": 447,
+    "fakten": [
+     "kv:state:dokumente"
+    ]
+   },
+   "dokumentationRepository.archivListe": {
+    "modul": "dokumentation",
+    "datei": "src/modules/dokumentation/repository.js",
+    "zeile": 1097,
+    "fakten": [
+     "kv:state:dokumentationen"
+    ]
+   },
+   "dokumentationRepository.fuerEmpfaenger": {
+    "modul": "dokumentation",
+    "datei": "src/modules/dokumentation/repository.js",
+    "zeile": 1017,
+    "fakten": []
+   },
+   "dokumentationRepository.regelnLesen": {
+    "modul": "dokumentation",
+    "datei": "src/modules/dokumentation/repository.js",
+    "zeile": 905,
+    "fakten": [
+     "kv:state:dokumentation_regeln"
+    ]
+   },
+   "dokumentationRepository.zusammenstellen": {
+    "modul": "dokumentation",
+    "datei": "src/modules/dokumentation/repository.js",
+    "zeile": 938,
+    "fakten": [
+     "kv:state:monatsabschluss"
+    ]
+   },
+   "dokumentkatalogRepository.am": {
+    "modul": "datencenter",
+    "datei": "src/modules/datencenter/katalogRepository.js",
+    "zeile": 63,
+    "fakten": [
+     "kv:state:dokumentkatalog"
+    ]
+   },
+   "dokumentkatalogRepository.historie": {
+    "modul": "datencenter",
+    "datei": "src/modules/datencenter/katalogRepository.js",
+    "zeile": 59,
+    "fakten": [
+     "kv:state:dokumentkatalog"
+    ]
+   },
+   "dokumentregisterRepository.fuerWurzel": {
+    "modul": "datencenter",
+    "datei": "src/modules/datencenter/registerRepository.js",
+    "zeile": 205,
+    "fakten": [
+     "kv:state:dokumentregister"
+    ]
+   },
+   "dokumentregisterRepository.liste": {
+    "modul": "datencenter",
+    "datei": "src/modules/datencenter/registerRepository.js",
+    "zeile": 200,
+    "fakten": [
+     "kv:state:dokumentregister"
+    ]
+   },
+   "dokumentregisterZeigerRepository.zeiger": {
+    "modul": "datencenter",
+    "datei": "src/modules/datencenter/registerRepository.js",
+    "zeile": 332,
+    "fakten": [
+     "kv:state:dokumentregister_zeiger"
+    ]
+   },
+   "dossierRepository.liste": {
+    "modul": "smart",
+    "datei": "src/modules/smart/dossierRepository.js",
+    "zeile": 102,
+    "fakten": [
+     "kv:state:dossiers"
+    ]
+   },
+   "durchfuehrungRepository.list": {
+    "modul": "durchfuehrung",
+    "datei": "src/modules/durchfuehrung/repository.js",
+    "zeile": 172,
+    "fakten": [
+     "kv:state:durchfuehrung"
+    ]
+   },
+   "entscheidungRepository.liste": {
+    "modul": "statistik",
+    "datei": "src/modules/statistik/entscheidungen.js",
+    "zeile": 53,
+    "fakten": [
+     "kv:state:statistik_entscheidungen"
+    ]
+   },
+   "faelleRepository.lesen": {
+    "modul": "einsatzsteuerung",
+    "datei": "src/modules/einsatzsteuerung/repository.js",
+    "zeile": 141,
+    "fakten": [
+     "kv:state:steuerfaelle"
+    ]
+   },
+   "fahrgemeinschaftRepository.liste": {
+    "modul": "fahrgemeinschaft",
+    "datei": "src/modules/fahrgemeinschaft/repository.js",
+    "zeile": 111,
+    "fakten": [
+     "kv:state:fahrgemeinschaft"
+    ]
+   },
+   "fahrgemeinschaftRepository.papierkorb": {
+    "modul": "fahrgemeinschaft",
+    "datei": "src/modules/fahrgemeinschaft/repository.js",
+    "zeile": 330,
+    "fakten": [
+     "kv:state:fahrgemeinschaft_papierkorb"
+    ]
+   },
+   "fahrgemeinschaftenRepository.fahrerWechseln": {
+    "modul": "fahrgemeinschaft",
+    "datei": "src/modules/fahrgemeinschaft/repository.js",
+    "zeile": 915,
+    "fakten": []
+   },
+   "fahrgemeinschaftenRepository.liste": {
+    "modul": "fahrgemeinschaft",
+    "datei": "src/modules/fahrgemeinschaft/repository.js",
+    "zeile": 713,
+    "fakten": [
+     "kv:state:fahrgemeinschaften"
+    ]
+   },
+   "fgProblemRepository.liste": {
+    "modul": "fahrgemeinschaft",
+    "datei": "src/modules/fahrgemeinschaft/repository.js",
+    "zeile": 1442,
+    "fakten": [
+     "kv:state:fahrgemeinschaft_probleme"
+    ]
+   },
+   "fgRegelnRepository.lesen": {
+    "modul": "fahrgemeinschaft",
+    "datei": "src/modules/fahrgemeinschaft/repository.js",
+    "zeile": 1384,
+    "fakten": [
+     "kv:state:fahrgemeinschaft_regeln"
+    ]
+   },
+   "fgVorschlagRepository.liste": {
+    "modul": "fahrgemeinschaft",
+    "datei": "src/modules/fahrgemeinschaft/repository.js",
+    "zeile": 638,
+    "fakten": [
+     "kv:state:fahrgemeinschaft_vorschlaege"
+    ]
+   },
+   "fuhrparkRepository.einstellungen": {
+    "modul": "fuhrpark",
+    "datei": "src/modules/fuhrpark/repository.js",
+    "zeile": 1432,
+    "fakten": [
+     "kv:state:fuhrpark"
+    ]
+   },
+   "fuhrparkRepository.liste": {
+    "modul": "fuhrpark",
+    "datei": "src/modules/fuhrpark/repository.js",
+    "zeile": 1431,
+    "fakten": [
+     "kv:state:fuhrpark"
+    ]
+   },
+   "fuhrparkRepository.uebersicht": {
+    "modul": "fuhrpark",
+    "datei": "src/modules/fuhrpark/repository.js",
+    "zeile": 1430,
+    "fakten": [
+     "kv:state:fuhrpark"
+    ]
+   },
+   "funktionenRepository.fiche": {
+    "modul": "verwaltung",
+    "datei": "src/modules/verwaltung/funktionenRepository.js",
+    "zeile": 80,
+    "fakten": [
+     "kv:app:stammdaten"
+    ]
+   },
+   "kanalRepository.list": {
+    "modul": "ln",
+    "datei": "src/modules/ln/kanalRepository.js",
+    "zeile": 28,
+    "fakten": [
+     "kv:state:sakrakanal"
+    ]
+   },
+   "kettenRepository.dossierStand": {
+    "modul": "lib",
+    "datei": "src/lib/ketten/repository.js",
+    "zeile": 989,
+    "fakten": [
+     "kv:state:ketten"
+    ]
+   },
+   "kettenRepository.holen": {
+    "modul": "lib",
+    "datei": "src/lib/ketten/repository.js",
+    "zeile": 586,
+    "fakten": [
+     "kv:state:ketten"
+    ]
+   },
+   "kettenRepository.liste": {
+    "modul": "lib",
+    "datei": "src/lib/ketten/repository.js",
+    "zeile": 581,
+    "fakten": [
+     "kv:state:ketten"
+    ]
+   },
+   "kettenRepository.vorschau": {
+    "modul": "lib",
+    "datei": "src/lib/ketten/repository.js",
+    "zeile": 597,
+    "fakten": []
+   },
+   "klaerungRepository.liste": {
+    "modul": "ln",
+    "datei": "src/modules/ln/klaerung.js",
+    "zeile": 48,
+    "fakten": [
+     "kv:state:lnklaerung"
+    ]
+   },
+   "kontrolleRepository.liste": {
+    "modul": "durchfuehrung",
+    "datei": "src/modules/durchfuehrung/kontrolle.js",
+    "zeile": 134,
+    "fakten": [
+     "kv:state:elkontrolle"
+    ]
+   },
+   "koordinationRepository.uebersicht": {
+    "modul": "koordination",
+    "datei": "src/modules/koordination/repository.js",
+    "zeile": 1742,
+    "fakten": [
+     "kv:state:koordination"
+    ]
+   },
+   "kraftstoffRepository.fahrzeuge": {
+    "modul": "kraftstoff",
+    "datei": "src/modules/kraftstoff/repository.js",
+    "zeile": 2400,
+    "fakten": [
+     "tabelle:fahrzeuge"
+    ]
+   },
+   "kraftstoffRepository.leitstand": {
+    "modul": "kraftstoff",
+    "datei": "src/modules/kraftstoff/repository.js",
+    "zeile": 2409,
+    "fakten": [
+     "kv:state:fuelreq"
+    ]
+   },
+   "kraftstoffRepository.lohnabzuege": {
+    "modul": "kraftstoff",
+    "datei": "src/modules/kraftstoff/repository.js",
+    "zeile": 2572,
+    "fakten": [
+     "kv:state:fuelreq"
+    ]
+   },
+   "kraftstoffRepository.tankbelegPapierkorb": {
+    "modul": "kraftstoff",
+    "datei": "src/modules/kraftstoff/repository.js",
+    "zeile": 2397,
+    "fakten": [
+     "kv:state:fuelreq"
+    ]
+   },
+   "kraftstoffRepository.uebersicht": {
+    "modul": "kraftstoff",
+    "datei": "src/modules/kraftstoff/repository.js",
+    "zeile": 2321,
+    "fakten": [
+     "kv:state:fuelreq"
+    ]
+   },
+   "kraftstoffRepository.verbrauchRegeln": {
+    "modul": "kraftstoff",
+    "datei": "src/modules/kraftstoff/repository.js",
+    "zeile": 2564,
+    "fakten": [
+     "kv:state:fuelreq"
+    ]
+   },
+   "lehrenRepository.holen": {
+    "modul": "lib",
+    "datei": "src/lib/erfahrung/repository.js",
+    "zeile": 121,
+    "fakten": [
+     "kv:state:lehren"
+    ]
+   },
+   "lehrenRepository.liste": {
+    "modul": "lib",
+    "datei": "src/lib/erfahrung/repository.js",
+    "zeile": 114,
+    "fakten": [
+     "kv:state:lehren"
+    ]
+   },
+   "lnAnfrageRepository.fuerMitarbeiter": {
+    "modul": "ln",
+    "datei": "src/modules/ln/anfrageRepository.js",
+    "zeile": 134,
+    "fakten": []
+   },
+   "lnAnfrageRepository.list": {
+    "modul": "ln",
+    "datei": "src/modules/ln/anfrageRepository.js",
+    "zeile": 50,
+    "fakten": [
+     "kv:state:lnanfragen"
+    ]
+   },
+   "lnDossierRepository.list": {
+    "modul": "ln",
+    "datei": "src/modules/ln/dossierRepository.js",
+    "zeile": 94,
+    "fakten": [
+     "kv:state:ln"
+    ]
+   },
+   "lnManagementRepository.list": {
+    "modul": "ln",
+    "datei": "src/modules/ln/managementRepository.js",
+    "zeile": 252,
+    "fakten": [
+     "kv:state:ln"
+    ]
+   },
+   "lnManagementRepository.tankbelegZuordnungList": {
+    "modul": "ln",
+    "datei": "src/modules/ln/managementRepository.js",
+    "zeile": 943,
+    "fakten": [
+     "kv:state:tankbelegzuordnung"
+    ]
+   },
+   "lnPostfachRepository.fuerKw": {
+    "modul": "ln",
+    "datei": "src/modules/ln/postfachRepository.js",
+    "zeile": 159,
+    "fakten": [
+     "kv:state:ln_postfach"
+    ]
+   },
+   "lnPostfachRepository.list": {
+    "modul": "ln",
+    "datei": "src/modules/ln/postfachRepository.js",
+    "zeile": 138,
+    "fakten": [
+     "kv:state:ln_postfach"
+    ]
+   },
+   "lnPostfachRepository.stand": {
+    "modul": "ln",
+    "datei": "src/modules/ln/postfachRepository.js",
+    "zeile": 147,
+    "fakten": [
+     "kv:state:ln_postfach"
+    ]
+   },
+   "lnRepository.list": {
+    "modul": "ln",
+    "datei": "src/modules/ln/repository.js",
+    "zeile": 259,
+    "fakten": [
+     "kv:state:ln",
+     "tabelle:leistungsnachweise"
+    ]
+   },
+   "lohnExportRepository.liste": {
+    "modul": "dateien",
+    "datei": "src/modules/dateien/lohnexport.js",
+    "zeile": 320,
+    "fakten": [
+     "kv:state:lohnexporte"
+    ]
+   },
+   "lohnKlaerungRepository.liste": {
+    "modul": "lohn",
+    "datei": "src/modules/lohn/klaerung.js",
+    "zeile": 468,
+    "fakten": [
+     "kv:state:lohnklaerung"
+    ]
+   },
+   "lohnRepository.dokumentSperre": {
+    "modul": "lohn",
+    "datei": "src/modules/lohn/repository.js",
+    "zeile": 484,
+    "fakten": [
+     "kv:app:stammdaten"
+    ]
+   },
+   "lohnRepository.freigabeSperre": {
+    "modul": "lohn",
+    "datei": "src/modules/lohn/repository.js",
+    "zeile": 458,
+    "fakten": [
+     "kv:state:lohnfreigabe"
+    ]
+   },
+   "lohnRepository.freigaben": {
+    "modul": "lohn",
+    "datei": "src/modules/lohn/repository.js",
+    "zeile": 449,
+    "fakten": [
+     "kv:state:lohnfreigabe"
+    ]
+   },
+   "lohnRepository.klaerungSperre": {
+    "modul": "lohn",
+    "datei": "src/modules/lohn/repository.js",
+    "zeile": 513,
+    "fakten": []
+   },
+   "lohnRepository.konditionen": {
+    "modul": "lohn",
+    "datei": "src/modules/lohn/repository.js",
+    "zeile": 779,
+    "fakten": [
+     "kv:state:lohnkonditionen"
+    ]
+   },
+   "lohnRepository.konfig": {
+    "modul": "lohn",
+    "datei": "src/modules/lohn/repository.js",
+    "zeile": 446,
+    "fakten": [
+     "kv:state:lohnkonfig"
+    ]
+   },
+   "lohnRepository.ohneSatzSperre": {
+    "modul": "lohn",
+    "datei": "src/modules/lohn/repository.js",
+    "zeile": 531,
+    "fakten": []
+   },
+   "lohnkostenRepository.liste": {
+    "modul": "statistik",
+    "datei": "src/modules/statistik/lohnkosten.js",
+    "zeile": 114,
+    "fakten": [
+     "kv:state:lohnkosten"
+    ]
+   },
+   "materialRepository.annahmeKorrigieren": {
+    "modul": "material",
+    "datei": "src/modules/material/repository.js",
+    "zeile": 2317,
+    "fakten": []
+   },
+   "materialRepository.uebersicht": {
+    "modul": "material",
+    "datei": "src/modules/material/repository.js",
+    "zeile": 2262,
+    "fakten": [
+     "kv:state:material"
+    ]
+   },
+   "nichtkonformitaetenRepository.liste": {
+    "modul": "lib",
+    "datei": "src/lib/audit/nichtkonformitaeten.js",
+    "zeile": 428,
+    "fakten": [
+     "kv:state:nichtkonformitaeten"
+    ]
+   },
+   "notationRepository.meineStellungnahmen": {
+    "modul": "notation",
+    "datei": "src/modules/notation/repository.js",
+    "zeile": 1013,
+    "fakten": [
+     "kv:state:notation"
+    ]
+   },
+   "notationRepository.regelnVerlauf": {
+    "modul": "notation",
+    "datei": "src/modules/notation/repository.js",
+    "zeile": 987,
+    "fakten": []
+   },
+   "notationRepository.uebersicht": {
+    "modul": "notation",
+    "datei": "src/modules/notation/repository.js",
+    "zeile": 984,
+    "fakten": [
+     "kv:state:notation"
+    ]
+   },
+   "notificationsRepository.ablehnen": {
+    "modul": "notifications",
+    "datei": "src/modules/notifications/repository.js",
+    "zeile": 1374,
+    "fakten": []
+   },
+   "notificationsRepository.bestaetigen": {
+    "modul": "notifications",
+    "datei": "src/modules/notifications/repository.js",
+    "zeile": 1373,
+    "fakten": []
+   },
+   "notificationsRepository.deletePushSubscription": {
+    "modul": "notifications",
+    "datei": "src/modules/notifications/repository.js",
+    "zeile": 1470,
+    "fakten": []
+   },
+   "notificationsRepository.hatPushSubscription": {
+    "modul": "notifications",
+    "datei": "src/modules/notifications/repository.js",
+    "zeile": 1471,
+    "fakten": []
+   },
+   "notificationsRepository.istPushKetteBereit": {
+    "modul": "notifications",
+    "datei": "src/modules/notifications/repository.js",
+    "zeile": 1473,
+    "fakten": []
+   },
+   "notificationsRepository.list": {
+    "modul": "notifications",
+    "datei": "src/modules/notifications/repository.js",
+    "zeile": 1364,
+    "fakten": [
+     "kv:state:hinweise",
+     "kv:state:notifstatus",
+     "kv:state:notifv2"
+    ]
+   },
+   "notificationsRepository.markGelesen": {
+    "modul": "notifications",
+    "datei": "src/modules/notifications/repository.js",
+    "zeile": 1369,
+    "fakten": []
+   },
+   "notificationsRepository.markUngelesen": {
+    "modul": "notifications",
+    "datei": "src/modules/notifications/repository.js",
+    "zeile": 1397,
+    "fakten": []
+   },
+   "notificationsRepository.meldungenVomTyp": {
+    "modul": "notifications",
+    "datei": "src/modules/notifications/repository.js",
+    "zeile": 1434,
+    "fakten": [
+     "kv:state:notifv2"
+    ]
+   },
+   "notificationsRepository.pushGeraetAbgleichen": {
+    "modul": "notifications",
+    "datei": "src/modules/notifications/repository.js",
+    "zeile": 1472,
+    "fakten": []
+   },
+   "notificationsRepository.pushProbeAnfordern": {
+    "modul": "notifications",
+    "datei": "src/modules/notifications/repository.js",
+    "zeile": 1474,
+    "fakten": []
+   },
+   "notificationsRepository.quittungZuruecknehmen": {
+    "modul": "notifications",
+    "datei": "src/modules/notifications/repository.js",
+    "zeile": 1398,
+    "fakten": []
+   },
+   "notificationsRepository.raeumeAuf": {
+    "modul": "notifications",
+    "datei": "src/modules/notifications/repository.js",
+    "zeile": 1457,
+    "fakten": []
+   },
+   "notificationsRepository.savePushSubscription": {
+    "modul": "notifications",
+    "datei": "src/modules/notifications/repository.js",
+    "zeile": 1469,
+    "fakten": []
+   },
+   "planungRepository.listWeeks": {
+    "modul": "data",
+    "datei": "src/data/repositories/planung.js",
+    "zeile": 1019,
+    "fakten": [
+     "kv:plan:index",
+     "lokal:v2:read_from",
+     "tabelle:plan_wochen"
+    ]
+   },
+   "planungRepository.offeneKonflikte": {
+    "modul": "data",
+    "datei": "src/data/repositories/planung.js",
+    "zeile": 866,
+    "fakten": []
+   },
+   "planungRepository.praesenzLesen": {
+    "modul": "data",
+    "datei": "src/data/repositories/planung.js",
+    "zeile": 984,
+    "fakten": [
+     "kv:plan:praesenz:*"
+    ]
+   },
+   "planungRepository.readWeek": {
+    "modul": "data",
+    "datei": "src/data/repositories/planung.js",
+    "zeile": 769,
+    "fakten": [
+     "kv:plan:week:*",
+     "lokal:v2:read_from",
+     "rpc:plan_woche_lesen"
+    ]
+   },
+   "projekteRepository.kataloge": {
+    "modul": "projekte",
+    "datei": "src/modules/projekte/repository.js",
+    "zeile": 421,
+    "fakten": [
+     "kv:state:kundenkataloge"
+    ]
+   },
+   "projekteRepository.liste": {
+    "modul": "projekte",
+    "datei": "src/modules/projekte/repository.js",
+    "zeile": 174,
+    "fakten": [
+     "kv:state:projekte"
+    ]
+   },
+   "projekteRepository.nachtraege": {
+    "modul": "projekte",
+    "datei": "src/modules/projekte/repository.js",
+    "zeile": 436,
+    "fakten": [
+     "kv:state:nachtraege"
+    ]
+   },
+   "qmFreigabeRepository.liste": {
+    "modul": "projekte",
+    "datei": "src/modules/projekte/qmFreigabe.js",
+    "zeile": 137,
+    "fakten": [
+     "kv:state:qm_freigaben"
+    ]
+   },
+   "rechnungRepository.list": {
+    "modul": "ln",
+    "datei": "src/modules/ln/rechnungRepository.js",
+    "zeile": 94,
+    "fakten": [
+     "kv:state:rechnungzuordnung"
+    ]
+   },
+   "rueckRepository.uebersicht": {
+    "modul": "bestaetigung",
+    "datei": "src/modules/bestaetigung/repository.js",
+    "zeile": 472,
+    "fakten": [
+     "kv:state:erinner",
+     "kv:state:planungsfaelle",
+     "kv:state:warueck"
+    ]
+   },
+   "sonstigeAntraegeRepository.mitarbeiterEntfernt": {
+    "modul": "antraege",
+    "datei": "src/modules/antraege/repository.js",
+    "zeile": 1640,
+    "fakten": []
+   },
+   "sonstigeAntraegeRepository.papierkorb": {
+    "modul": "antraege",
+    "datei": "src/modules/antraege/repository.js",
+    "zeile": 1605,
+    "fakten": [
+     "kv:state:sonstige_antraege"
+    ]
+   },
+   "sonstigeAntraegeRepository.schichtStorniert": {
+    "modul": "antraege",
+    "datei": "src/modules/antraege/repository.js",
+    "zeile": 1636,
+    "fakten": []
+   },
+   "sonstigeAntraegeRepository.schichtenAbgleichen": {
+    "modul": "antraege",
+    "datei": "src/modules/antraege/repository.js",
+    "zeile": 1639,
+    "fakten": [
+     "kv:state:sonstige_antraege"
+    ]
+   },
+   "sonstigeAntraegeRepository.uebersicht": {
+    "modul": "antraege",
+    "datei": "src/modules/antraege/repository.js",
+    "zeile": 1595,
+    "fakten": [
+     "kv:state:sonstige_antraege"
+    ]
+   },
+   "statistikRepository.uebersicht": {
+    "modul": "statistik",
+    "datei": "src/modules/statistik/repository.js",
+    "zeile": 792,
+    "fakten": [
+     "kv:state:statistik"
+    ]
+   },
+   "todoRepository.erinnerungsBuch": {
+    "modul": "todo",
+    "datei": "src/modules/todo/repository.js",
+    "zeile": 158,
+    "fakten": [
+     "kv:state:aufgabenerinnerung"
+    ]
+   },
+   "todoRepository.todoLoeschen": {
+    "modul": "todo",
+    "datei": "src/modules/todo/repository.js",
+    "zeile": 48,
+    "fakten": []
+   },
+   "todoRepository.todoNachricht": {
+    "modul": "todo",
+    "datei": "src/modules/todo/repository.js",
+    "zeile": 47,
+    "fakten": []
+   },
+   "todoRepository.todoOrganisation": {
+    "modul": "todo",
+    "datei": "src/modules/todo/repository.js",
+    "zeile": 46,
+    "fakten": []
+   },
+   "todoRepository.todoSpeichern": {
+    "modul": "todo",
+    "datei": "src/modules/todo/repository.js",
+    "zeile": 44,
+    "fakten": []
+   },
+   "todoRepository.todoStatus": {
+    "modul": "todo",
+    "datei": "src/modules/todo/repository.js",
+    "zeile": 45,
+    "fakten": []
+   },
+   "todoRepository.uebersicht": {
+    "modul": "todo",
+    "datei": "src/modules/todo/repository.js",
+    "zeile": 41,
+    "fakten": []
+   },
+   "todoRepository.vorschlagUebernehmen": {
+    "modul": "todo",
+    "datei": "src/modules/todo/repository.js",
+    "zeile": 52,
+    "fakten": [
+     "kv:state:koordination"
+    ]
+   },
+   "unterkunftEntscheidungRegelnRepository.lesen": {
+    "modul": "unterkunft",
+    "datei": "src/modules/unterkunft/repository.js",
+    "zeile": 1905,
+    "fakten": [
+     "kv:state:unterkunft_entscheidung_regeln"
+    ]
+   },
+   "unterkunftEntscheidungRepository.kandidatenListe": {
+    "modul": "unterkunft",
+    "datei": "src/modules/unterkunft/repository.js",
+    "zeile": 1611,
+    "fakten": [
+     "kv:state:unterkunft_entscheidungen"
+    ]
+   },
+   "unterkunftEntscheidungRepository.liste": {
+    "modul": "unterkunft",
+    "datei": "src/modules/unterkunft/repository.js",
+    "zeile": 1604,
+    "fakten": [
+     "kv:state:unterkunft_entscheidungen"
+    ]
+   },
+   "unterkunftRegelnRepository.lesen": {
+    "modul": "unterkunft",
+    "datei": "src/modules/unterkunft/repository.js",
+    "zeile": 1518,
+    "fakten": [
+     "kv:state:unterkunft_regeln"
+    ]
+   },
+   "unterkunftRepository.liste": {
+    "modul": "unterkunft",
+    "datei": "src/modules/unterkunft/repository.js",
+    "zeile": 88,
+    "fakten": [
+     "kv:state:unterkunft"
+    ]
+   },
+   "unterkunftVertragRepository.liste": {
+    "modul": "unterkunft",
+    "datei": "src/modules/unterkunft/repository.js",
+    "zeile": 1202,
+    "fakten": [
+     "kv:state:unterkunft_vertraege"
+    ]
+   },
+   "unterkunftZahlungRepository.liste": {
+    "modul": "unterkunft",
+    "datei": "src/modules/unterkunft/repository.js",
+    "zeile": 1337,
+    "fakten": [
+     "kv:state:unterkunft_zahlungen"
+    ]
+   },
+   "unterkunftZuordnungRepository.liste": {
+    "modul": "unterkunft",
+    "datei": "src/modules/unterkunft/repository.js",
+    "zeile": 1040,
+    "fakten": [
+     "kv:state:unterkunft_zuordnungen"
+    ]
+   },
+   "verwaltungRepository.einsatzFreigaben": {
+    "modul": "verwaltung",
+    "datei": "src/modules/verwaltung/repository.js",
+    "zeile": 3098,
+    "fakten": [
+     "kv:state:verwaltung"
+    ]
+   },
+   "verwaltungRepository.uebersicht": {
+    "modul": "verwaltung",
+    "datei": "src/modules/verwaltung/repository.js",
+    "zeile": 2998,
+    "fakten": [
+     "kv:state:verwaltung"
+    ]
+   },
+   "wirtschaftRegelnRepository.lesen": {
+    "modul": "statistik",
+    "datei": "src/modules/statistik/entscheidungen.js",
+    "zeile": 246,
+    "fakten": [
+     "kv:state:statistik_wirtschaftregeln"
+    ]
+   },
+   "woerterbuchRepository.liste": {
+    "modul": "smart",
+    "datei": "src/modules/smart/woerterbuchRepository.js",
+    "zeile": 75,
+    "fakten": [
+     "kv:state:woerterbuch"
+    ]
+   },
+   "zeitbefundRepository.list": {
+    "modul": "zeitbefund",
+    "datei": "src/modules/zeitbefund/repository.js",
+    "zeile": 228,
+    "fakten": [
+     "kv:state:zeitbefunde"
+    ]
+   }
   },
   "fonctions": {
     "BE|einsatzleiter|einsatzleiter-antr-au-fehlt": {"amont":["funktionenRepository.funktionenBestaetigen>kv:state:verwaltung","funktionenRepository.funktionenZuruecknehmen>kv:state:verwaltung","verwaltungRepository.dokumentEndgueltigLoeschen>kv:state:verwaltung","verwaltungRepository.dokumentLoeschen>kv:state:verwaltung","verwaltungRepository.dokumentPruefen>kv:state:verwaltung","verwaltungRepository.dokumentSpeichern>kv:state:verwaltung","verwaltungRepository.dokumentTypEndgueltigLoeschen>kv:state:verwaltung","verwaltungRepository.dokumentTypLoeschen>kv:state:verwaltung","verwaltungRepository.dokumentTypPflichtUmschalten>kv:state:verwaltung","verwaltungRepository.dokumentTypSpeichern>kv:state:verwaltung","verwaltungRepository.dokumentTypWiederherstellen>kv:state:verwaltung","verwaltungRepository.dokumentTypenDublettenZusammenfuehren>kv:state:verwaltung","verwaltungRepository.dokumentWiederherstellen>kv:state:verwaltung","verwaltungRepository.einsatzFreigabeAnfordern>kv:state:verwaltung","verwaltungRepository.einsatzFreigabeEntscheiden>kv:state:verwaltung","verwaltungRepository.einsatzFreigabeZurueckziehen>kv:state:verwaltung","verwaltungRepository.funktionenSetzen>kv:state:verwaltung","verwaltungRepository.kostenLoeschen>kv:state:verwaltung","verwaltungRepository.kostenSpeichern>kv:state:verwaltung","verwaltungRepository.kostenWiederherstellen>kv:state:verwaltung","verwaltungRepository.mitarbeiterEntfernt>kv:state:antraege","verwaltungRepository.mitarbeiterEntfernt>kv:state:verwaltung","verwaltungRepository.personalakteTrennen>kv:state:verwaltung","verwaltungRepository.psaArtikelLoeschen>kv:state:verwaltung","verwaltungRepository.psaArtikelSpeichern>kv:state:verwaltung","verwaltungRepository.psaArtikelWiederherstellen>kv:state:verwaltung","verwaltungRepository.psaBestellungLiefern>kv:state:verwaltung","verwaltungRepository.psaBestellungLoeschen>kv:state:verwaltung","verwaltungRepository.psaBestellungSpeichern>kv:state:verwaltung","verwaltungRepository.psaBestellungWiederherstellen>kv:state:verwaltung","verwaltungRepository.psaLieferungStornieren>kv:state:verwaltung","verwaltungRepository.schulungLoeschen>kv:state:verwaltung","verwaltungRepository.schulungSpeichern>kv:state:verwaltung","verwaltungRepository.schulungWiederherstellen>kv:state:verwaltung","verwaltungRepository.standardTypenSicherstellen>kv:state:verwaltung","verwaltungRepository.uebertragVerfallAufheben>kv:state:verwaltung","verwaltungRepository.uebertragVerfallBuchen>kv:state:verwaltung","verwaltungRepository.urlaubJahrUebernehmen>kv:state:verwaltung","verwaltungRepository.urlaubSpeichern>kv:state:verwaltung","verwaltungRepository.urlaubStornieren>kv:state:verwaltung","verwaltungRepository.urlaubVerbuchen>kv:state:verwaltung","verwaltungRepository.urlaubVorlageEntfernen>kv:state:verwaltung","verwaltungRepository.urlaubVorlageSetzen>kv:state:verwaltung","zeitbefundRepository.abwesenheitEintragen>kv:state:antraege","zeitbefundRepository.abwesenheitZuruecknehmen>kv:state:antraege"],"aval":["notificationsRepository.sende>kv:state:notifv2","notificationsRepository.sende>tabelle:notifications","verwaltungRepository.einsatzFreigabeEntscheiden>kv:state:eventlog","verwaltungRepository.einsatzFreigabeEntscheiden>kv:state:notifv2","verwaltungRepository.einsatzFreigabeEntscheiden>kv:state:verwaltung","verwaltungRepository.einsatzFreigabeEntscheiden>tabelle:notifications","verwaltungRepository.einsatzFreigabeZurueckziehen>kv:state:eventlog","verwaltungRepository.einsatzFreigabeZurueckziehen>kv:state:notifv2","verwaltungRepository.einsatzFreigabeZurueckziehen>kv:state:verwaltung","verwaltungRepository.einsatzFreigabeZurueckziehen>tabelle:notifications"],"orte":2,"document":{"aval":["verwaltung"],"amont":[],"avalSansCode":[],"amontSansCode":[]}},
