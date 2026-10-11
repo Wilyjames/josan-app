@@ -13,7 +13,7 @@
 //    ⑥ un état sans session n'écrase jamais l'état d'un compte.
 // ============================================================
 import { describe, it, expect } from "vitest";
-import { join } from "node:path";
+import { join, resolve } from "node:path";
 import process from "node:process";
 import {
   PROFIL_KONTO, MITARBEITER_KONTEN, kontoFuerLeser, stateDir, kontenFilter, stateBefund, stateSchreiben, KontextPool, kontoPruefen,
@@ -43,8 +43,10 @@ describe("LAUF 4 · K9 · les comptes et leurs contextes", () => {
   });
 
   it("③ le dossier des états vit hors du dépôt, par défaut sous %USERPROFILE%\\JosanV10\\lauf4-state", () => {
-    expect(stateDir({ env: { USERPROFILE: "/u/wilfrid" } })).toBe(join("/u/wilfrid", "JosanV10", "lauf4-state"));
-    expect(stateDir({ env: { JOSAN_LAUF4_STATE: "/tmp/x" } })).toBe("/tmp/x");
+    // stateDir résout (resolve) : la comparaison résout aussi, pour valoir
+    // sur Windows (le lecteur ajoute « C: ») comme sur Linux.
+    expect(stateDir({ env: { USERPROFILE: "/u/wilfrid" } })).toBe(resolve("/u/wilfrid", "JosanV10", "lauf4-state"));
+    expect(stateDir({ env: { JOSAN_LAUF4_STATE: "/tmp/x" } })).toBe(resolve("/tmp/x"));
     expect(() => stateDir({ stateDir: join(process.cwd(), "docs") })).toThrow(/jamais dans le dépôt/);
   });
 

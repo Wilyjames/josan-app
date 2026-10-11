@@ -152,7 +152,12 @@ describe("LAUF 4 · constat K6 ② · le rattachement d'une facture stornée", (
         geste({
           id: `${TAG}|lnb|rechnung-monat-clos|${nr}`,
           akteur: LNB, tor: "rechnungRepository.bestaetigen",
-          eingabe: { aufruf: aufruf("2026-11-15") },
+          // Un AUTRE Kasten que le geste 1 : depuis n465, la question de la
+          // repetition passe devant le verrou, et un rejeu A L'IDENTIQUE d'une
+          // attribution deja ecrite rend l'existant sans erreur. Le temoin du
+          // verrou doit donc ECRIRE pour etre juge : une cellule encore libre.
+          eingabe: { aufruf: [{ key: "23.11-29.11.26_0_4", nr, betrag: 1000,
+            akteur: "{{akteur.name}}", baustelle: "VT2609-B01 Frankfurt", manuell: true, zrVon: "2026-11-15", zrBis: "2026-11-15" }] },
           erwartet: { ergebnis: "ok" },
           kontrollen: ["CLOSED MONTH"],
           kontrollParameter: { "CLOSED MONTH": { monat: "2026-11" } },

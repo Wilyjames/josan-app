@@ -256,7 +256,9 @@ describe("LAUF 4 · le joueur devant l'injouable", () => {
 
   it("④ un monde qui ne porte pas l'objet du geste est un M, pas un rouge de l'app", async () => {
     const z = await spiel(geste({ nom: "monde", tor: "bestaetigungRepository.antwort", kontrollen: ["GOOD ACTOR"],
-      torDatei: null, eingabe: { maId: "m01", baustelle: "B05", antwort: "bestaetigt" } }));
+      // m05 ne travaille que sur B01 dans le monde du 12.10 (oracle K3) :
+      // la cellule m05/B02 est vide, et c'est le monde qui le dit.
+      torDatei: null, eingabe: { maId: "m05", baustelle: "B02", antwort: "bestaetigt" } }));
     expect(z.verdict).toBe("MONDE");
     expect(z.motif).toMatch(/n'existe pas au plan|aucune Schicht/);
   });

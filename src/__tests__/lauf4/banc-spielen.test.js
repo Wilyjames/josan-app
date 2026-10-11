@@ -101,7 +101,9 @@ describe("LAUF 4 · banc · le 26.11 des gestes d'essai", () => {
   it("③ l'Einsatzleitung pose, le Mitarbeiter confirme, la Lohn relit : le même fait se lit chez les trois", () => {
     const pose = zeile(TAG1, "2026-11-26|einsatzleiter|schicht-setzen|M01-B05");
     expect(pose.ergebnis.erhalten).toBe("ok");
-    expect(pose.aufruf.objekt.neueWoche).toBe(true);
+    // Depuis le monde du 12.10 (oracle K3), la semaine du 23.11 est semee au J0 :
+    // la pose FUSIONNE dans la semaine existante au lieu de la creer.
+    expect(pose.aufruf.objekt.neueWoche).toBe(false);
     expect(pose.lesen.map((l) => [l.schirm, l.gelesen.wert, l.gelesen.zustand])).toEqual([
       ["wochenplan", "13:00-19:00", "offen"], ["plan", "13:00-19:00", "offen"]]);
     const best = zeile(TAG1, "2026-11-26|mitarbeiter|schicht-bestaetigen-essai|M01");
@@ -118,7 +120,7 @@ describe("LAUF 4 · banc · le 26.11 des gestes d'essai", () => {
   it("④ les trois refus attendus sous un mauvais rôle sont refusés, avec le motif attendu", () => {
     const refus = TAG1.zeilen.filter((z) => z.ergebnis && z.ergebnis.erwartet === "refus");
     expect(refus.map((z) => z.id).sort()).toEqual([
-      "2026-11-26|lohn|schicht-setzen-refus|M05-B01",
+      "2026-11-26|lohn|schicht-setzen-refus|M05-B02",
       "2026-11-26|mitarbeiter|schicht-bestaetigen-refus|M03-fuer-M01",
       "2026-11-26|statistiker|buero-eintragen-refus|M05",
     ]);
@@ -126,7 +128,7 @@ describe("LAUF 4 · banc · le 26.11 des gestes d'essai", () => {
       expect(z.verdict, z.id).toBe("PASS");
       expect(z.ergebnis.erhalten).toBe("refus");
     }
-    expect(zeile(TAG1, "2026-11-26|lohn|schicht-setzen-refus|M05-B01").ergebnis.motif).toMatch(/Keine Berechtigung.*Einsatztabelle/);
+    expect(zeile(TAG1, "2026-11-26|lohn|schicht-setzen-refus|M05-B02").ergebnis.motif).toMatch(/Keine Berechtigung.*Einsatztabelle/);
     expect(zeile(TAG1, "2026-11-26|mitarbeiter|schicht-bestaetigen-refus|M03-fuer-M01").ergebnis.motif).toMatch(/Nur die eigene Schicht/);
   });
 

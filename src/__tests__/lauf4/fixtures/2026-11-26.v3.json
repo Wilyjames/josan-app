@@ -235,7 +235,7 @@
       "ecran": {
         "spielbar": true
       },
-      "id": "2026-11-26|lohn|schicht-setzen-refus|M05-B01",
+      "id": "2026-11-26|lohn|schicht-setzen-refus|M05-B02",
       "uhr": "2026-11-26T06:20",
       "akteur": {
         "profil": "lohn",
@@ -244,7 +244,7 @@
       "tor": "planungRepository.writeWeekZusammengefuehrt",
       "eingabe": {
         "maId": "m05",
-        "baustelle": "B01",
+        "baustelle": "B02",
         "von": "13:00",
         "bis": "19:00",
         "funktion": "100 SI"
@@ -261,7 +261,7 @@
           "zustand": "absent",
           "ref": {
             "maId": "m05",
-            "baustelle": "B01"
+            "baustelle": "B02"
           }
         }
       ],
@@ -272,7 +272,7 @@
         "tor:planungRepository.writeWeekZusammengefuehrt",
         "kontrolle:WRONG ACTOR"
       ],
-      "text": "La Lohn tente de poser une Schicht : refus, le plan appartient à l'Einsatzplanung"
+      "text": "La Lohn tente de poser une Schicht (m05 sur B02, cellule libre ce jour) : refus, le plan appartient à l’Einsatzplanung"
     },
     {
       "tag": "2026-11-26",
