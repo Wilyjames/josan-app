@@ -31,6 +31,34 @@
    "text": "Geschäftsführung ouvre l'écran « Dokumentation » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-13|k10-lohn-quartal#deckung",
+   "tag": "2026-12-13",
+   "uhr": "2026-12-13T09:30",
+   "akteur": {
+    "profil": "lohn",
+    "konto": "p-rolle-lohn"
+   },
+   "quelle": "deckung",
+   "herkunft": "releve/lohn.json#menue/quartal",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "lohn",
+     "schirm": "quartal",
+     "anker": "quartal"
+    }
+   ],
+   "deckt": [
+    "ansicht:quartal"
+   ],
+   "kontrollen": [],
+   "text": "Lohnbuchhaltung ouvre l'écran « Wochen-Übersicht » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
    "id": "2026-12-13|k10-master-antr#deckung",
    "tag": "2026-12-13",
    "uhr": "2026-12-13T09:48",
@@ -85,6 +113,37 @@
    ],
    "kontrollen": [],
    "text": "Teamleiter ouvre l'écran « Notation & Stellungnahme » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-12-13|k10-lohn-tache-lohn-woche-abwesenheiten-au#deckung",
+   "tag": "2026-12-13",
+   "uhr": "2026-12-13T11:36",
+   "akteur": {
+    "profil": "lohn",
+    "konto": "p-rolle-lohn"
+   },
+   "quelle": "deckung",
+   "herkunft": "releve/lohn.json#aufgaben/lohn:woche:abwesenheiten-au",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "lohn",
+     "schirm": "abwesenheiten",
+     "anker": "abwesenheiten"
+    }
+   ],
+   "deckt": [
+    "ansicht:abwesenheiten"
+   ],
+   "kontrollen": [],
+   "aufgabe": [
+    "lohn:woche:abwesenheiten-au"
+   ],
+   "text": "Lohnbuchhaltung fait : Absences : lire qui manque quand et la liste « Krankmeldung ohne AU », dont la relance J+14 sonne aussi au Lohn (relevé K10, économie)."
   },
   {
    "id": "2026-12-13|k10-master-lohnmonat#deckung",

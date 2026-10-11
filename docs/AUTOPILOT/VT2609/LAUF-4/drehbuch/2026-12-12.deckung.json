@@ -31,6 +31,34 @@
    "text": "Geschäftsführung ouvre l'écran « Audit-Mappe » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-12|k10-lohn-plan#deckung",
+   "tag": "2026-12-12",
+   "uhr": "2026-12-12T09:24",
+   "akteur": {
+    "profil": "lohn",
+    "konto": "p-rolle-lohn"
+   },
+   "quelle": "deckung",
+   "herkunft": "releve/lohn.json#menue/plan",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "lohn",
+     "schirm": "plan",
+     "anker": "plan"
+    }
+   ],
+   "deckt": [
+    "ansicht:plan"
+   ],
+   "kontrollen": [],
+   "text": "Lohnbuchhaltung ouvre l'écran « Wochenplan » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
    "id": "2026-12-12|k10-master-msgs#deckung",
    "tag": "2026-12-12",
    "uhr": "2026-12-12T09:42",
@@ -85,6 +113,37 @@
    ],
    "kontrollen": [],
    "text": "Teamleiter ouvre l'écran « Leistungsnachweise » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-12-12|k10-lohn-tache-lohn-woche-wochenbilanz#deckung",
+   "tag": "2026-12-12",
+   "uhr": "2026-12-12T11:30",
+   "akteur": {
+    "profil": "lohn",
+    "konto": "p-rolle-lohn"
+   },
+   "quelle": "deckung",
+   "herkunft": "releve/lohn.json#aufgaben/lohn:woche:wochenbilanz",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "lohn",
+     "schirm": "bilanz",
+     "anker": "bilanz"
+    }
+   ],
+   "deckt": [
+    "ansicht:bilanz"
+   ],
+   "kontrollen": [],
+   "aufgabe": [
+    "lohn:woche:wochenbilanz"
+   ],
+   "text": "Lohnbuchhaltung fait : Lire la Wochenbilanz (heures, gens, Einsätze, doubles) et la Wochen-Übersicht pour savoir quelle semaine nourrit quel mois (relevé K10, économie)."
   },
   {
    "id": "2026-12-12|k10-master-medizinisch#deckung",

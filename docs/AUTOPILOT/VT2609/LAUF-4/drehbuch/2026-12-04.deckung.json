@@ -87,6 +87,34 @@
    "text": "Teamleiter ouvre l'écran « Wochenplan » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-04|k10-lohn-loehne#deckung",
+   "tag": "2026-12-04",
+   "uhr": "2026-12-04T10:42",
+   "akteur": {
+    "profil": "lohn",
+    "konto": "p-rolle-lohn"
+   },
+   "quelle": "deckung",
+   "herkunft": "releve/lohn.json#menue/loehne",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "lohn",
+     "schirm": "loehne",
+     "anker": "loehne"
+    }
+   ],
+   "deckt": [
+    "ansicht:loehne"
+   ],
+   "kontrollen": [],
+   "text": "Lohnbuchhaltung ouvre l'écran « Stundenlöhne » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
    "id": "2026-12-04|k10-master-fzereignis#deckung",
    "tag": "2026-12-04",
    "uhr": "2026-12-04T11:00",

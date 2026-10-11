@@ -1,5 +1,5 @@
 {
- "erzeugt": "2026-10-11T23:07:50.667Z",
+ "erzeugt": "2026-10-11T23:07:50.958Z",
  "fenster": {
   "von": "2026-11-26",
   "bis": "2026-12-16"
@@ -5142,6 +5142,1663 @@
     "note": "Pas de Postfach commun par profil (KONZEPT-POSTFACH-PRO-PROFIL-2026-10-09.md) ; seules des boîtes ponctuelles existent, listées dans boitesVues."
    },
    "fehlerDerApp": []
+  },
+  "lohn": {
+   "drole": "lohn",
+   "konto": "p-rolle-lohn",
+   "label": "Lohnbuchhaltung",
+   "start": "lage",
+   "metier": "lohnauto",
+   "menue": [
+    {
+     "view": "lage",
+     "label": "Lage",
+     "gruppe": "SMART",
+     "komponente": "Lage (LageSchirm)",
+     "datei": "src/modules/smart/components/Lage.jsx",
+     "renderZeile": "src/legacy/App.jsx:5626",
+     "funktionell": true,
+     "befund": "",
+     "kannSchreiben": [
+      {
+       "tor": "dossierRepository.entscheiden",
+       "was": "Un dossier de la Lage ou de la liste des dossiers : entscheiden"
+      },
+      {
+       "tor": "dossierRepository.aufschieben",
+       "was": "Un dossier : aufschieben avec motif"
+      },
+      {
+       "tor": "dossierRepository.loesungBestaetigen",
+       "was": "Un dossier : la solution est confirmée"
+      },
+      {
+       "tor": "dossierRepository.wiederOeffnen",
+       "was": "Un dossier clos : le rouvrir"
+      },
+      {
+       "tor": "dossierRepository.weitergeben",
+       "was": "Un dossier : le passer à un autre profil porteur"
+      },
+      {
+       "tor": "dossierRepository.ketteVermerken",
+       "was": "Un dossier : noter la chaîne (ouvre l'écran cible)"
+      }
+     ],
+     "nurLesen": "Écran d'arrivée : salutation, Kompass du profil (faits triés par lageFuer, kompass.js:388), quatre horizons (Heute, Diese Woche, Dieser Monat, Ohne Datum), sept dimensions avec leur compte ou « nicht gemessen », livre des ordres de Josan, liste des dossiers. Faits que le Kompass range pour lohn: lohn_ist_abweichung (Schwerpunkt, Ziel Lohn-Monat), puis monat_nicht_abschliessbar, lohn_abrechnung_ungesehen, kraftstoff_offen, beleg_fehlt, schicht_unbestaetigt, abwesenheit_offen, schicht_problem, einweisung_fehlt, nk_wirksamkeit_offen, nk_frist_ueberschritten, dokument_auffaelligkeit. Le bloc « Was hat Josan verhindert » n'est pas rendu (BILANZ_PROFILE = master, chefin, teamleiter, qm, bilanzRepository.js:29). « Später » et les ordres de Josan s'écrivent sur l'appareil (smartSpaeter, App.jsx:5635), sans porte de tore.json.",
+     "verweigert": [],
+     "v3": []
+    },
+    {
+     "view": "assistent",
+     "label": "Josan-Assistent",
+     "gruppe": "SMART",
+     "komponente": "AssistentFrage + KatalogSchirm",
+     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
+     "renderZeile": "src/legacy/App.jsx:5899",
+     "funktionell": true,
+     "befund": "",
+     "kannSchreiben": [
+      {
+       "tor": "notificationsRepository.sende",
+       "was": "Ordre « Nachricht senden », « Erinnern », « Nach der Verfügbarkeit fragen » après son oui: une cloche part (tueren.sende, App.jsx:5909; auftragKatalog.js:121-148)"
+      }
+     ],
+     "nurLesen": "Salutation, champ de question en grand, favoris, historique, voix, catalogue « Was kann ich dich fragen » (KatalogSchirm.jsx:45, App.jsx:5936). Le Wörterbuch n'est rendu que pour l'Administrator (App.jsx:5937, istAdmin). Les réponses lisent les données que le profil atteint (ctxFuer null ici, App.jsx:5903).",
+     "verweigert": [
+      {
+       "tor": "planungRepository.writeWeek",
+       "bereich": "plan",
+       "motif": "Ordre « Plane … » (auftragKatalog.js:173): planSchreibenTuer (planTuer.js:236-262) ne juge aucun droit de rôle, il écrit l'état local par updateWeek, journalise schicht_zugewiesen et sonne la personne; le refus ne vient qu'après, à l'écriture différée: Keine Berechtigung: Rolle „lohn“ hat kein Schreibrecht „Einsatztabelle“, den Plan schreibt die Einsatzplanung (src/data/repositories/planung.js:603, toast App.jsx:2350)"
+      }
+     ],
+     "v3": []
+    },
+    {
+     "view": "monat",
+     "label": "Monat & Statistik",
+     "gruppe": "STEUERUNG",
+     "komponente": "MonatView + MonatsAbschluss (nurZustand)",
+     "datei": "src/legacy/App.jsx",
+     "renderZeile": "src/legacy/App.jsx:5666",
+     "funktionell": true,
+     "befund": "",
+     "kannSchreiben": [
+      {
+       "tor": "abschlussRepository.oeffnen",
+       "was": "Un mois clos: « Monat wieder öffnen » avec motif obligatoire (MonatsAbschluss.jsx:229, bouton l.419-433, mode nurZustand)"
+      }
+     ],
+     "nurLesen": "Mois ou « Gesamt »: KPI (Einsätze, Netto-Stunden, Lohnsumme brutto geschätzt, Aktive Mitarbeiter, Erfolgreich, Kritisch, Auto-Einsätze, Doppel), table Mitarbeiter avec Netto h et Verdienst € (App.jsx:12227, 12235-12240), Funktionen, Top Baustellen, Status, état du mois (offen ou geschlossen, qui a fermé, photo prise) via MonatsAbschluss en mode nurZustand (App.jsx:12282). La clôture ne se prend pas ici: l'écran dit « Monat schließen, Öffnen in Lohn-Monat » (MonatsAbschluss.jsx:329-333).",
+     "verweigert": [],
+     "v3": []
+    },
+    {
+     "view": "plan",
+     "label": "Wochenplan",
+     "gruppe": "PLANUNG",
+     "komponente": "PlanEdit",
+     "datei": "src/legacy/App.jsx",
+     "renderZeile": "src/legacy/App.jsx:5667",
+     "funktionell": true,
+     "befund": "",
+     "kannSchreiben": [],
+     "nurLesen": "Wochenplan complet en lecture seule: nurLesen = !darfSchreiben(\"plan\") (App.jsx:7440) vrai pour lohn; bandeau « Nur Lesen, der Wochenplan wird von der Einsatzplanung gepflegt » (App.jsx:10852-10854); Kästen, Personen, Zeiten, Verfügbarkeit, Josan denkt mit. Les cases LN, RE, LO et Kritisch du détail d'un jour restent cochables à l'écran mais le clic est avalé sans message (App.jsx:10762-10764, setDay l.9073-9074). Le bloc Kosten (Lohn ≈, Saldo) n'est rendu que pour master, chefin, einsatzleiter (App.jsx:10860).",
+     "verweigert": [
+      {
+       "tor": "planungRepository.praesenzSetzen",
+       "bereich": "plan",
+       "motif": "Battement de présence toutes les 30 s dès que l'écran est monté, sans garde nurLesen (App.jsx:6952-6960); chaque refus est tracé au Verlauf (zugriff_verweigert, verlauf.js:393, une ligne par minute) et la présence n'est jamais publiée aux autres planificateurs. Motif: Keine Berechtigung: Rolle „Lohnbuchhaltung“ darf im Bereich „Einsatztabelle“ nicht schreiben (src/lib/torwache.js:80)"
+      },
+      {
+       "tor": "planungRepository.praesenzVerlassen",
+       "bereich": "plan",
+       "motif": "Appelé à la fermeture de l'écran et à pagehide (App.jsx:6964-6968), attrapé en silence (.catch(()=>{})); refusé comme praesenzSetzen"
+      }
+     ],
+     "v3": []
+    },
+    {
+     "view": "quartal",
+     "label": "Wochen-Übersicht",
+     "gruppe": "PLANUNG",
+     "komponente": "QuartalView",
+     "datei": "src/legacy/App.jsx",
+     "renderZeile": "src/legacy/App.jsx:5674",
+     "funktionell": true,
+     "befund": "",
+     "kannSchreiben": [],
+     "nurLesen": "Grille Mitarbeiter × Wochen (nombre de Schichten et heures par semaine, Σ h, Σ Schichten), recherche par nom, archive des semaines de plus de huit semaines, en-têtes « ＋ KW » pour les semaines futures (App.jsx:12289-12362). Un clic sur une semaine ouvre le Wochenplan en lecture.",
+     "verweigert": [
+      {
+       "tor": "planungRepository.writeIndex",
+       "bereich": "plan",
+       "motif": "L'en-tête « ＋ KW » (App.jsx:12344-12346) est rendu pour tous: addWeek (App.jsx:2561-2580) ajoute la semaine à l'état local, appelle persistAll (writeIndex puis writeWeek) et ouvre le plan; le refus n'arrive que dans le toast « Nicht gespeichert: Wochen-Übersicht … » (App.jsx:2577-2578, 2252-2285). Motif porte: Keine Berechtigung: Rolle „Lohnbuchhaltung“ darf im Bereich „Einsatztabelle“ nicht schreiben (src/lib/torwache.js:80)"
+      },
+      {
+       "tor": "planungRepository.writeWeek",
+       "bereich": "plan",
+       "motif": "Keine Berechtigung: Rolle „lohn“ hat kein Schreibrecht „Einsatztabelle“, den Plan schreibt die Einsatzplanung (src/data/repositories/planung.js:603)"
+      }
+     ],
+     "v3": []
+    },
+    {
+     "view": "bilanz",
+     "label": "Wochenbilanz",
+     "gruppe": "PLANUNG",
+     "komponente": "Bilanz",
+     "datei": "src/legacy/App.jsx",
+     "renderZeile": "src/legacy/App.jsx:5676",
+     "funktionell": true,
+     "befund": "",
+     "kannSchreiben": [],
+     "nurLesen": "Wochenbilanz de la semaine ouverte, blocs lisibles pour lohn: 01, 02, 03, 05, 09 (BILANZ_SECS.lohn, roles.js:972) (bilanzAbschnitte, roles.js:1004; Bilanz App.jsx:11943). Sans semaine: écran « KeineWoche ». Aucune écriture.",
+     "verweigert": [],
+     "v3": []
+    },
+    {
+     "view": "postfach",
+     "label": "Baustellen-Postfach",
+     "gruppe": "PLANUNG",
+     "komponente": "BaustellenPostfach",
+     "datei": "src/modules/dateien/components/BaustellenPostfach.jsx",
+     "renderZeile": "src/legacy/App.jsx:5865",
+     "funktionell": true,
+     "befund": "",
+     "kannSchreiben": [],
+     "nurLesen": "Dossier complet d'une Baustelle choisie (LN, Rechnungen, Tankbelege, consommation, matériel, photos, Ereignisse, Stellungnahmen, communication Sakra, Klärungen, Unterkünfte, Fahrgemeinschaften, Aushänge), recherche par Baustelle, aperçu des pièces (BaustellenPostfach.jsx:552-700). Pour lohn le formulaire d'ajout n'est pas rendu (DARF_LN, DARF_RECH, DARF_TANK, DARF_FOTO ne le nomment pas, BaustellenPostfach.jsx:84-92 et 393) et les boutons de suppression non plus: lecture seule.",
+     "verweigert": [],
+     "v3": []
+    },
+    {
+     "view": "datencenter",
+     "label": "Datencenter",
+     "gruppe": "PLANUNG",
+     "komponente": "DatencenterView",
+     "datei": "src/modules/datencenter/components/DatencenterView.jsx",
+     "renderZeile": "src/legacy/App.jsx:5861",
+     "funktionell": true,
+     "befund": "",
+     "kannSchreiben": [
+      {
+       "tor": "dateienRepository.statusSetzen",
+       "was": "Bearbeitungsstand d'un document (Neu, In Bearbeitung, Geprüft, Archiviert) via le sélecteur « Stand » (DatencenterView.jsx:601, datencenter/repository.js:284-286)"
+      },
+      {
+       "tor": "dateienRepository.statusEntfernen",
+       "was": "« Stand entfernen » avec motif obligatoire (DatencenterView.jsx:308)"
+      },
+      {
+       "tor": "datencenterRepository.unterlageAnfordern",
+       "was": "« Dokument anfordern »: cloche wichtig à l'homme concerné (datencenter/repository.js:315-330, DatencenterView.jsx:699)"
+      },
+      {
+       "tor": "datencenterRepository.einstellungenSpeichern",
+       "was": "Tri et catégories du Datencenter (datencenter/hooks.js:173-174)"
+      },
+      {
+       "tor": "dokumentkatalogRepository.katalogBeobachten",
+       "was": "Préparer le Nachweis-Paket (nachweisPaketVorbereiten.js:120)"
+      },
+      {
+       "tor": "dokumentregisterZeigerRepository.vorschlagBestaetigen",
+       "was": "« Zu klären »: confirmer un rattachement proposé (DatencenterSituationen.jsx:53)"
+      },
+      {
+       "tor": "dokumentregisterZeigerRepository.vorschlagVerwerfen",
+       "was": "« Zu klären »: écarter un rattachement proposé, motif obligatoire (DatencenterSituationen.jsx:67)"
+      }
+     ],
+     "nurLesen": "Tous les documents de l'app classés automatiquement (LN, Rechnungen, Tankbelege, Dokumente des Verwaltung, AU, Lohnabrechnungen, Dokumentationen, Ausgangsdokumente), recherche avec « Gefunden über », filtres, tri, corbeille, « Zu klären » (Situationen), Dossiers, Nachweis-Paket, ouverture de la Dokument-Ansicht (Phase C) quand la pièce a une Baustelle (DatencenterView.jsx:75-704).",
+     "verweigert": [],
+     "v3": []
+    },
+    {
+     "view": "fuel",
+     "label": "Kraftstoff",
+     "gruppe": "PLANUNG",
+     "komponente": "KraftstoffFuelView, repli sur KraftstoffView (sans le Leitstand)",
+     "datei": "src/legacy/App.jsx",
+     "renderZeile": "src/legacy/App.jsx:5677",
+     "funktionell": true,
+     "befund": "",
+     "kannSchreiben": [],
+     "nurLesen": "Le Leitstand (Anfragen & Belege, Zuordnung des Tankbelegs) n'est monté que pour master, chefin, kraftstoff (kann, App.jsx:14488 et 14520). Le Lohn voit l'Auswertung: onglets Woche, Verlauf & Bericht, Adressen (App.jsx:14625-14840): les semaines avec Auto-Einsätze, le bouton « berechnen » / « ↻ neu » par semaine (calcFuelWeek, écrit dans fuelwk par setFuelwk, état sans porte), le WhatsApp-Bericht à la Chefin, l'état du Kraftstoff-Konto. Les paramètres (canParam) lui sont fermés (App.jsx:14752). Sa tâche de paie sur le carburant, la retenue, est dans Abzüge (lohnauto).",
+     "verweigert": [],
+     "v3": []
+    },
+    {
+     "view": "unbest",
+     "label": "Bestätigungen",
+     "gruppe": "KOMMUNIKATION",
+     "komponente": "UnbestaetigtBoard",
+     "datei": "src/modules/bestaetigung/components/UnbestaetigtBoard.jsx",
+     "renderZeile": "src/legacy/App.jsx:5687",
+     "funktionell": true,
+     "befund": "",
+     "kannSchreiben": [],
+     "nurLesen": "Tableau « WER HAT NICHT BESTÄTIGT » de la semaine ouverte: par Mitarbeiter les Schichten offen, unsicher, neu zu bestätigen, abgelehnt, la Stufe d'escalade, la Deadline, le plan envoyé ou non, la recommandation de relance (relanceStufe) et le chip « neu seit Bestätigung » (UnbestaetigtBoard.jsx:376-434). Le profil lit; le bandeau « ⛔ Nachträglich bestätigt nur die Einsatzleitung » le dit (UnbestaetigtBoard.jsx:110, 371-372). « Alle erinnern » et les boutons de validation ne sont pas rendus (darf faux, l.359 et l.548).",
+     "verweigert": [
+      {
+       "tor": "rueckRepository.erfassen",
+       "bereich": "bestaetigung",
+       "motif": "Bouton « Rückmeldung erfassen » rendu mais désactivé, infobulle « Nachträglich bestätigt nur die Einsatzleitung, diesem Profil fehlt das Schreibrecht für Bestätigungen » (UnbestaetigtBoard.jsx:457-460, texte l.110); porte torWache(bestaetigung): Keine Berechtigung: Rolle „Lohnbuchhaltung“ darf im Bereich „Bestätigungen (stellvertretend)“ nicht schreiben (src/lib/torwache.js:80)"
+      },
+      {
+       "tor": "rueckRepository.erinnern",
+       "bereich": "bestaetigung",
+       "motif": "Le lien WhatsApp par ligne (« WhatsApp », UnbestaetigtBoard.jsx:451-453) n'est pas gardé par darf: le clic ouvre WhatsApp puis appelle rueckRepository.erinnern(...).then(ub.refresh) sans catch, et la porte refuse (torwache.js:80, bereich Bestätigungen (stellvertretend)); rejet de promesse non traité et ligne zugriff_verweigert au Verlauf"
+      }
+     ],
+     "v3": []
+    },
+    {
+     "view": "durchfuehrung",
+     "label": "Durchführung",
+     "gruppe": "KOMMUNIKATION",
+     "komponente": "DurchfuehrungBoard (volet Durchführungs-Board) + Zeiterfassung sicht durchfuehrung (volet Zeiterfassung)",
+     "datei": "src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx",
+     "renderZeile": "src/legacy/App.jsx:5701",
+     "funktionell": true,
+     "befund": "",
+     "kannSchreiben": [
+      {
+       "tor": "durchfuehrungRepository.setzen",
+       "was": "Constater après coup pour une personne d'une Schicht: durchgeführt ou nicht durchgeführt avec motif (durchfuehrung/hooks.js:35)"
+      },
+      {
+       "tor": "durchfuehrungRepository.alleDurchgefuehrt",
+       "was": "« Alle bestätigen »: toute la liste d'un coup (DurchfuehrungBoard.jsx:291, hooks.js:36)"
+      },
+      {
+       "tor": "kontrolleRepository.setzen",
+       "was": "Präsenz-Kontrolle: anwesend ou abwesend par Schicht et fermer la Kontrolle (PraesenzKontrolle.jsx:229)"
+      },
+      {
+       "tor": "klaerungRepository.antworten",
+       "was": "Répondre à une question du LN-Management accrochée à la Schicht (DurchfuehrungBoard.jsx:410)"
+      },
+      {
+       "tor": "lohnKlaerungRepository.antworten",
+       "was": "Répondre à une Lohn-Klärung dans le Board (DurchfuehrungBoard.jsx:440)"
+      },
+      {
+       "tor": "zeitbefundRepository.melden",
+       "was": "Zeiterfassung: Anwesenheit melden (Zeiterfassung.jsx:297)"
+      },
+      {
+       "tor": "zeitbefundRepository.qualifizieren",
+       "was": "Zeiterfassung: qualifier une présence (Zeiterfassung.jsx:301, 473)"
+      },
+      {
+       "tor": "zeitbefundRepository.istSetzen",
+       "was": "Zeiterfassung: poser ou libérer une Ist-Zeit von/bis (Zeiterfassung.jsx:310, 325; IST_FREIGABE_ROLLEN contient lohn)"
+      },
+      {
+       "tor": "zeitbefundRepository.durchfuehrungSetzen",
+       "was": "Zeiterfassung: Durchführung d'un Kasten ou d'une ligne (Zeiterfassung.jsx:334, 515)"
+      },
+      {
+       "tor": "zeitbefundRepository.korrigieren",
+       "was": "Zeiterfassung: corriger un décompte (Zeiterfassung.jsx:365)"
+      },
+      {
+       "tor": "zeitbefundRepository.abwesenheitEintragen",
+       "was": "Zeiterfassung: poser une absence sur une période (Zeiterfassung.jsx:533)"
+      },
+      {
+       "tor": "zeitbefundRepository.kastenNachPlan",
+       "was": "Zeiterfassung: reprendre un Kasten « nach Plan » (Zeiterfassung.jsx:493)"
+      },
+      {
+       "tor": "zeitbefundRepository.korrekturAlsGelesen",
+       "was": "Zeiterfassung: marquer une correction comme lue (Zeiterfassung.jsx:432)"
+      }
+     ],
+     "nurLesen": "Deux volets (App.jsx:5703-5713): le Board (cas normal « tout le monde était là », exceptions à saisir, Ampel de clôture, Fragen du LN-Management et du Lohn à répondre, Präsenz-Kontrolle) et la Zeiterfassung (plan et réalité côte à côte, filtres, gestes en masse, historique par ligne). Le profil écrit ici parce que l'Abteilung « Durchführung » nomme le Lohn (dokumentation/logic.js:190-191) et que la matrice lui donne durchfuehrung et zeitbefund. Les corrections sur mois clos demandent un motif (DurchfuehrungBoard.jsx:92-212).",
+     "verweigert": [],
+     "v3": []
+    },
+    {
+     "view": "msgs",
+     "label": "Mitteilungen",
+     "gruppe": "KOMMUNIKATION",
+     "komponente": "DispoChatFaeden + DispoPosteingang + MsgsView (+ SchwarzesBrett)",
+     "datei": "src/modules/chat/components/DispoChatFaeden.jsx",
+     "renderZeile": "src/legacy/App.jsx:5748, src/legacy/App.jsx:5757, src/legacy/App.jsx:5762",
+     "funktionell": true,
+     "befund": "",
+     "kannSchreiben": [
+      {
+       "tor": "notificationsRepository.sendeAlle",
+       "was": "Mitteilung à un Mitarbeiter (une cloche mitteilung) ou « An ALLE »: seulement avec les thèmes de son profil (MsgsView, App.jsx:13199-13221)"
+      },
+      {
+       "tor": "anschlaegeRepository.alsGelesen",
+       "was": "Schwarzes Brett: marquer « gelesen und verstanden » (lesequittung, hooks.js:157)"
+      },
+      {
+       "tor": "anschlaegeRepository.lesungZuruecknehmen",
+       "was": "Schwarzes Brett: reprendre sa lecture avec motif (hooks.js:194)"
+      },
+      {
+       "tor": "chatRepository.archivieren",
+       "was": "Posteingang der Mitarbeiter: archiver une conversation (DispoPosteingang.jsx:82)"
+      },
+      {
+       "tor": "chatRepository.reaktivieren",
+       "was": "Posteingang der Mitarbeiter: rouvrir une conversation (DispoPosteingang.jsx:89)"
+      },
+      {
+       "tor": "chatRepository.alsGelesen",
+       "was": "Marquer un fil lu à l'ouverture (DispoChatFaeden.jsx:246)"
+      }
+     ],
+     "nurLesen": "Trois blocs superposés: les fils des Baustellen de la semaine (lecture seule, « Nur Lesen, für das Schreiben im Baustellen-Chat fehlt dir das Recht », DispoChatFaeden.jsx:113-117), l'Posteingang der Mitarbeiter de l'Abteilung Lohnbuchhaltung (DispoPosteingang.jsx:37), puis Mitteilungen avec thèmes lohn (ROLE_TOPICS, roles.js:1028) et le Schwarzes Brett (App.jsx:13268-13281).",
+     "verweigert": [],
+     "v3": []
+    },
+    {
+     "view": "antr",
+     "label": "Anträge",
+     "gruppe": "KOMMUNIKATION",
+     "komponente": "Antraege + SonstigeAntraegeBereich",
+     "datei": "src/legacy/App.jsx",
+     "renderZeile": "src/legacy/App.jsx:5763",
+     "funktionell": true,
+     "befund": "",
+     "kannSchreiben": [
+      {
+       "tor": "abwesenheitTor.erfassen",
+       "was": "« ☎ Abwesenheit erfassen »: une absence reçue au téléphone, posée « eingereicht » faute de droit de décision (App.jsx:12806-12826)"
+      },
+      {
+       "tor": "sonstigeAntraegeRepository.checkinKorrigieren",
+       "was": "Check-in-Protokoll: corriger l'heure d'arrivée avec motif (SonstigeAntraegeBereich.jsx:375; darfSchreiben durchfuehrung, l.369)"
+      }
+     ],
+     "nurLesen": "Liste des Anträge Urlaub, Krank et sonstige avec AU à télécharger, détail et statut (App.jsx:12670-13150), puis Schicht-Tausch et Vorschüsse (SonstigeAntraegeBereich.jsx:428-470) et le Check-in-Protokoll. Voir n'est pas décider (n°96): darfEntscheiden vaut chefin, teamleiter, master (App.jsx:12675-12677) et kannBearbeiten ne nomme pas le Lohn (antraege/logic.js:253-257), donc Genehmigen, Ablehnen, in Prüfung et Rückfrage ne sont pas rendus. La retenue d'un Vorschuss genehmigt se fait dans lohnauto, onglet Abzüge.",
+     "verweigert": [],
+     "v3": []
+    },
+    {
+     "view": "abwesenheiten",
+     "label": "Abwesenheiten",
+     "gruppe": "KOMMUNIKATION",
+     "komponente": "AbwesenheitenView (volet Übersicht) + Zeiterfassung sicht lohn (volet Zeiterfassung)",
+     "datei": "src/modules/abwesenheit/components/AbwesenheitenView.jsx",
+     "renderZeile": "src/legacy/App.jsx:5777",
+     "funktionell": true,
+     "befund": "",
+     "kannSchreiben": [
+      {
+       "tor": "notificationsRepository.sende",
+       "was": "AU nachreichen: la cloche « AU eingegangen » part à la Verwaltung (AbwesenheitenView.jsx:362)"
+      },
+      {
+       "tor": "zeitbefundRepository.abrechnungSetzen",
+       "was": "Zeiterfassung sicht lohn: abgerechnet als, écart en minutes et en euros d'un jour sans constat (Zeiterfassung.jsx:396; ABRECHNUNG_ROLLEN contient lohn)"
+      },
+      {
+       "tor": "zeitbefundRepository.abrechnungZuruecknehmen",
+       "was": "Reprendre un décompte (Zeiterfassung.jsx:415)"
+      },
+      {
+       "tor": "zeitbefundRepository.abwesenheitEintragen",
+       "was": "Poser une absence sur une période (Zeiterfassung.jsx:533)"
+      },
+      {
+       "tor": "zeitbefundRepository.istSetzen",
+       "was": "Libérer une Ist-Zeit (Zeiterfassung.jsx:325)"
+      }
+     ],
+     "nurLesen": "Volet Übersicht (App.jsx:5777-5800): « ABWESENHEITEN, WER FEHLT WANN » avec « heute abwesend » en tête (AbwesenheitenView.jsx:444), « KRANKMELDUNG OHNE AU-BESCHEINIGUNG » avec l'AU à nachreichen (état setAntraege, pas une porte; l.380-410) et « EINSATZ FREIGEBEN, GENEHMIGTER URLAUB TRIFFT GEPLANTE SCHICHT » en lecture (les boutons de décision exigent darfEinsatzFreigabe, l.208 et 432). Volet Zeiterfassung (App.jsx:5801-5807): la semaine par la porte Lohn, ce qui est ouvert avant la clôture.",
+     "verweigert": [],
+     "v3": []
+    },
+    {
+     "view": "todos",
+     "label": "Meine Aufgaben",
+     "gruppe": "MEINE AUFGABEN",
+     "komponente": "AufgabeSchirm + TodoEcke",
+     "datei": "src/modules/todo/components/AufgabeSchirm.jsx",
+     "renderZeile": "src/legacy/App.jsx:6047, src/legacy/App.jsx:6051",
+     "funktionell": true,
+     "befund": "",
+     "kannSchreiben": [
+      {
+       "tor": "koordinationRepository.todoStatus",
+       "was": "Faire avancer ses tâches (zugewiesen, In Arbeit, blockiert, Erledigt) (todo/repository.js:45)"
+      },
+      {
+       "tor": "koordinationRepository.todoSpeichern",
+       "was": "Créer une tâche « selbst » ou la compléter (TodoEcke, todo/repository.js:44, 56)"
+      },
+      {
+       "tor": "koordinationRepository.todoOrganisation",
+       "was": "Proposer une Organisation sur une tâche assignée (todo/repository.js:46)"
+      },
+      {
+       "tor": "koordinationRepository.todoNachricht",
+       "was": "Écrire sur le fil d'une tâche (todo/repository.js:47)"
+      },
+      {
+       "tor": "koordinationRepository.todoLoeschen",
+       "was": "Supprimer une tâche créée par soi (todo/repository.js:48)"
+      }
+     ],
+     "nurLesen": "Panneau Meine Aufgaben (AufgabePanel: ses tâches assignées, système et selbst, avec Frist, statut et résultat de la Prüfung) puis le dépliant TodoEcke (création, calendrier, fil d'organisation). Lit le même magasin que le Kompass et la cloche « Neue Aufgabe zugewiesen ».",
+     "verweigert": [],
+     "v3": []
+    },
+    {
+     "view": "lohnauto",
+     "label": "Lohn (automatisch)",
+     "gruppe": "VERWALTUNG",
+     "komponente": "LohnBereich (sept onglets: Lohn-Monat, Mitarbeiter-Verlauf, Nachweis, Büro, Abzüge, Klärung, Konditionen)",
+     "datei": "src/modules/lohn/components/LohnBereich.jsx",
+     "renderZeile": "src/legacy/App.jsx:5821",
+     "funktionell": true,
+     "befund": "",
+     "kannSchreiben": [
+      {
+       "tor": "lohnRepository.freigeben",
+       "was": "Lohn-Monat: « Lohn freigeben » par Mitarbeiter, refusé avec le nom du verrou documentaire quand un Pflichtdokument manque (LohnBereich.jsx:663-686)"
+      },
+      {
+       "tor": "lohnRepository.freigabeZuruecknehmen",
+       "was": "Lohn-Monat: « Freigabe zurücknehmen » avec Grund obligatoire (LohnBereich.jsx:695)"
+      },
+      {
+       "tor": "lohnExportRepository.hinterlegen",
+       "was": "Lohn-Monat: Export PDF, Excel, CSV, DATEV; chaque pièce est déposée au Datencenter (lohnExportAblegen, LohnBereich.jsx:243, dateien/lohnexport.js:407-410)"
+      },
+      {
+       "tor": "abschlussRepository.schliessen",
+       "was": "Monatsabschluss en pied du Lohn-Monat: « Monat schließen » ou « Trotzdem schließen » (MonatsAbschluss.jsx:190, panneau LohnBereich.jsx:1113)"
+      },
+      {
+       "tor": "abschlussRepository.oeffnen",
+       "was": "Monat wieder öffnen avec motif (MonatsAbschluss.jsx:229)"
+      },
+      {
+       "tor": "lohnRepository.nachweisErzeugt",
+       "was": "Nachweis: générer le Stundenzettel (PDF Vorlage) et en garder la trace (NachweisTab.jsx:273)"
+      },
+      {
+       "tor": "bueroRepository.eintragen",
+       "was": "Büro: saisir une heure de bureau, ou poser une absence par exception dans le Büro-Kalender (BueroTab.jsx:370, BueroKalender.jsx:232)"
+      },
+      {
+       "tor": "bueroRepository.bearbeiten",
+       "was": "Büro: corriger une écriture avec motif (BueroTab.jsx:721)"
+      },
+      {
+       "tor": "bueroRepository.pruefen",
+       "was": "Büro: valider une ligne (BueroTab.jsx:650)"
+      },
+      {
+       "tor": "bueroRepository.monatPruefen",
+       "was": "Büro: valider tout le mois (BueroTab.jsx:830)"
+      },
+      {
+       "tor": "bueroRepository.pruefungAufheben",
+       "was": "Büro: reprendre une validation avec motif (BueroTab.jsx:622, 640)"
+      },
+      {
+       "tor": "bueroRepository.loeschen",
+       "was": "Büro: supprimer une écriture (corbeille) (BueroTab.jsx:678)"
+      },
+      {
+       "tor": "bueroRepository.wiederherstellen",
+       "was": "Büro: restaurer une écriture (BueroTab.jsx:760)"
+      },
+      {
+       "tor": "bueroRepository.konditionSetzen",
+       "was": "Büro: régler la condition d'un homme (Fixgehalt ou Soll) (BueroTab.jsx:379)"
+      },
+      {
+       "tor": "bueroRepository.konditionEntfernen",
+       "was": "Büro: retirer la condition d'un homme (BueroTab.jsx:418)"
+      },
+      {
+       "tor": "bueroRepository.monatSchliessen",
+       "was": "Büro: fermer le mois (photo et DATEV Büro) (BueroTab.jsx:856)"
+      },
+      {
+       "tor": "bueroRepository.monatOeffnen",
+       "was": "Büro: rouvrir le mois avec motif (BueroTab.jsx:812)"
+      },
+      {
+       "tor": "lohnKlaerungRepository.anlegen",
+       "was": "Klärung: ouvrir un cas « Klärung erforderlich » (KlaerungTab.jsx:142)"
+      },
+      {
+       "tor": "lohnKlaerungRepository.fragen",
+       "was": "Klärung: poser la question à l'Einsatzleitung (KlaerungTab.jsx:369)"
+      },
+      {
+       "tor": "lohnKlaerungRepository.geklaert",
+       "was": "Klärung: trancher (« geklärt ») (KlaerungTab.jsx:399)"
+      },
+      {
+       "tor": "lohnKlaerungRepository.freigeben",
+       "was": "Klärung: libérer pour la paie (KlaerungTab.jsx:431)"
+      },
+      {
+       "tor": "lohnKlaerungRepository.freigabeZuruecknehmen",
+       "was": "Klärung: reprendre une libération avec motif (KlaerungTab.jsx:523)"
+      },
+      {
+       "tor": "lohnKlaerungRepository.fallVerwerfen",
+       "was": "Klärung: écarter un cas (KlaerungTab.jsx:457)"
+      },
+      {
+       "tor": "lohnKlaerungRepository.verwerfenZuruecknehmen",
+       "was": "Klärung: reprendre un cas écarté (KlaerungTab.jsx:493)"
+      },
+      {
+       "tor": "sonstigeAntraegeRepository.vorschussAbziehen",
+       "was": "Abzüge: couper un Vorschuss genehmigt au 15, en totalité ou en partie (LohnabzuegeTab.jsx:359)"
+      },
+      {
+       "tor": "sonstigeAntraegeRepository.abzugStornieren",
+       "was": "Abzüge: reprendre une coupe de Vorschuss (LohnabzuegeTab.jsx:418)"
+      },
+      {
+       "tor": "kraftstoffRepository.lohnabzugBestaetigen",
+       "was": "Abzüge: confirmer une retenue carburant proposée (LohnabzuegeTab.jsx:138-149, kraftstoff/repository.js:2542)"
+      },
+      {
+       "tor": "kraftstoffRepository.lohnabzugAblehnen",
+       "was": "Abzüge: refuser une retenue carburant (kraftstoff/repository.js:2546)"
+      },
+      {
+       "tor": "kraftstoffRepository.lohnabzugStornieren",
+       "was": "Abzüge: reprendre une retenue confirmée (LohnabzuegeTab.jsx:163, kraftstoff/repository.js:2553)"
+      },
+      {
+       "tor": "lohnRepository.konditionenSetzen",
+       "was": "Konditionen: poser un taux avec date d'effet (KonditionenGueltigAb.jsx:114)"
+      },
+      {
+       "tor": "lohnRepository.konditionenZuruecknehmen",
+       "was": "Konditionen: reprendre un taux à date d'effet (KonditionenGueltigAb.jsx:124)"
+      },
+      {
+       "tor": "lohnRepository.konfigSetzen",
+       "was": "Konditionen: réglages « Automatischer Lohn » (Ausfall bezahlt, nur bestätigt, Rundung, Ziel h) (lohn/hooks.js:29)"
+      },
+      {
+       "tor": "lohnRepository.vmaRegelSetzen",
+       "was": "Konditionen: règle VMA (LohnBereich.jsx:1837)"
+      }
+     ],
+     "nurLesen": "Sept onglets (LohnBereich.jsx:2291-2323), un seul champ de recherche « Mitarbeiter suchen … » pour tous. Lohn-Monat: Grundlohn et Zuschläge par homme, détail par Einsatz, Prüfassistent (LohnBereich.jsx:890) qui rend l'alerte avec son responsable et son geste, Monatsabschluss en pied. Mitarbeiter-Verlauf: Tag, Woche, Monat, Jahr avec exports PDF Vorlage, Übersicht, CSV. Nachweis: Stundenzettel Baustelle et Büro, AZK Vormonat, Aufbau, Abbau, NEU. Les taux, Zuschläge et Pausenregeln s'écrivent par setStammdaten puis stammdatenSchreiben (lohnsaetze.js:460), hors portes de tore.json.",
+     "verweigert": [],
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-26/lohn/0",
+      "DREHBUCH-14-TAGE.json#2026-11-26/lohn/1",
+      "DREHBUCH-14-TAGE.json#2026-11-26/lohn/2",
+      "DREHBUCH-14-TAGE.json#2026-11-26/lohn/3",
+      "DREHBUCH-14-TAGE.json#2026-11-26/lohn/4",
+      "DREHBUCH-14-TAGE.json#2026-11-26/lohn/5",
+      "DREHBUCH-14-TAGE.json#2026-11-26/lohn/6",
+      "DREHBUCH-14-TAGE.json#2026-11-27/lohn/0",
+      "DREHBUCH-14-TAGE.json#2026-11-27/lohn/1",
+      "DREHBUCH-14-TAGE.json#2026-11-27/lohn/2",
+      "DREHBUCH-14-TAGE.json#2026-11-27/lohn/3",
+      "DREHBUCH-14-TAGE.json#2026-11-27/lohn/4",
+      "DREHBUCH-14-TAGE.json#2026-11-27/lohn/5",
+      "DREHBUCH-14-TAGE.json#2026-11-27/lohn/6",
+      "DREHBUCH-14-TAGE.json#2026-11-27/lohn/7",
+      "DREHBUCH-14-TAGE.json#2026-11-27/lohn/8",
+      "DREHBUCH-14-TAGE.json#2026-11-27/lohn/9",
+      "DREHBUCH-14-TAGE.json#2026-11-27/lohn/10",
+      "DREHBUCH-14-TAGE.json#2026-11-27/lohn/11",
+      "DREHBUCH-14-TAGE.json#2026-11-27/lohn/12",
+      "DREHBUCH-14-TAGE.json#2026-11-28/lohn/0",
+      "DREHBUCH-14-TAGE.json#2026-11-28/lohn/1",
+      "DREHBUCH-14-TAGE.json#2026-11-29/lohn/0",
+      "DREHBUCH-14-TAGE.json#2026-11-29/lohn/1",
+      "DREHBUCH-14-TAGE.json#2026-11-30/lohn/0",
+      "DREHBUCH-14-TAGE.json#2026-11-30/lohn/1",
+      "DREHBUCH-14-TAGE.json#2026-11-30/lohn/2",
+      "DREHBUCH-14-TAGE.json#2026-12-01/lohn/0",
+      "DREHBUCH-14-TAGE.json#2026-12-02/lohn/0",
+      "DREHBUCH-14-TAGE.json#2026-12-03/lohn/0",
+      "DREHBUCH-14-TAGE.json#2026-12-03/lohn/1",
+      "DREHBUCH-14-TAGE.json#2026-12-03/lohn/2",
+      "DREHBUCH-14-TAGE.json#2026-12-03/lohn/3",
+      "DREHBUCH-14-TAGE.json#2026-12-03/lohn/4",
+      "DREHBUCH-14-TAGE.json#2026-12-03/lohn/5",
+      "DREHBUCH-14-TAGE.json#2026-12-03/lohn/6",
+      "DREHBUCH-14-TAGE.json#2026-12-03/lohn/7",
+      "DREHBUCH-14-TAGE.json#2026-12-03/lohn/8",
+      "DREHBUCH-14-TAGE.json#2026-12-03/lohn/9",
+      "DREHBUCH-14-TAGE.json#2026-12-03/lohn/10",
+      "DREHBUCH-14-TAGE.json#2026-12-03/lohn/11",
+      "DREHBUCH-14-TAGE.json#2026-12-03/lohn/12",
+      "DREHBUCH-14-TAGE.json#2026-12-03/lohn/13",
+      "DREHBUCH-14-TAGE.json#2026-12-03/lohn/15",
+      "DREHBUCH-14-TAGE.json#2026-12-03/lohn/16",
+      "DREHBUCH-14-TAGE.json#2026-12-03/lohn/17",
+      "DREHBUCH-14-TAGE.json#2026-12-03/lohn/18",
+      "DREHBUCH-14-TAGE.json#2026-12-03/lohn/19",
+      "DREHBUCH-14-TAGE.json#2026-12-03/lohn/20",
+      "DREHBUCH-14-TAGE.json#2026-12-04/lohn/0",
+      "DREHBUCH-14-TAGE.json#2026-12-04/lohn/1",
+      "DREHBUCH-14-TAGE.json#2026-12-06/lohn/0",
+      "DREHBUCH-14-TAGE.json#2026-12-06/lohn/1",
+      "DREHBUCH-14-TAGE.json#2026-12-06/lohn/2",
+      "DREHBUCH-14-TAGE.json#2026-12-07/lohn/0",
+      "DREHBUCH-14-TAGE.json#2026-12-08/lohn/0",
+      "DREHBUCH-14-TAGE.json#2026-12-09/lohn/0",
+      "DREHBUCH-14-TAGE.json#2026-12-09/lohn/1",
+      "DREHBUCH-14-TAGE.json#2026-12-09/lohn/2",
+      "DREHBUCH-14-TAGE.json#2026-12-09/lohn/3",
+      "DREHBUCH-14-TAGE.json#2026-12-09/lohn/4",
+      "DREHBUCH-14-TAGE.json#2026-12-09/lohn/5",
+      "DREHBUCH-14-TAGE.json#2026-12-09/lohn/7",
+      "DREHBUCH-14-TAGE.json#2026-12-09/lohn/8"
+     ]
+    },
+    {
+     "view": "lohn",
+     "label": "Lohnabrechnungen",
+     "gruppe": "VERWALTUNG",
+     "komponente": "LohnView",
+     "datei": "src/legacy/App.jsx",
+     "renderZeile": "src/legacy/App.jsx:5808",
+     "funktionell": true,
+     "befund": "",
+     "kannSchreiben": [
+      {
+       "tor": "notificationsRepository.sende",
+       "was": "Après un dépôt: la cloche « Deine Lohnabrechnung ist da » part à l'homme (App.jsx:13368)"
+      }
+     ],
+     "nurLesen": "« LOHNABRECHNUNG HOCHLADEN »: Mitarbeiter, Monat, fichier PDF ou photo (max. 2,5 Mo) puis « ABGELEGTE ABRECHNUNGEN » groupées par homme avec Herunterladen et suppression définitive (App.jsx:13351-13440). Le dépôt et la suppression écrivent par setLohn et saveFile/sSet (état et fichier, sans porte de tore.json); seule la cloche passe par une porte. Bandeau LohnZustaendig: cette entrée ne calcule rien.",
+     "verweigert": [],
+     "v3": []
+    },
+    {
+     "view": "lohnmonat",
+     "label": "Lohn-Monat",
+     "gruppe": "VERWALTUNG",
+     "komponente": "LohnMonatView (version historique du Lohn-Monat)",
+     "datei": "src/legacy/App.jsx",
+     "renderZeile": "src/legacy/App.jsx:5809",
+     "funktionell": true,
+     "befund": "",
+     "kannSchreiben": [],
+     "nurLesen": "Segments Alle Mitarbeiter, Mitarbeiter-Verlauf, Zuschläge & Feiertage, Zeiterfassung (App.jsx:16158-16166); tableau « LOHN-GRUNDLAGE » avec détail déplié par Einsatz (tr.lm-det), case par homme « abgerechnet » (toggleAb, App.jsx:15938, refusée si un Pflichtdokument manque), CSV et DATEV (darfExport = darfLohn lohn_export, App.jsx:15740; csv l.15982, datev l.16010; ils téléchargent sans déposer au Datencenter), impression, et la section « LOHN-FREIGABE (LO) » avec le bouton « LO setzen ✓ » (App.jsx:16324-16345). Écrit par setLohnAb et updateWeek, états sans porte propre.",
+     "verweigert": [
+      {
+       "tor": "planungRepository.writeWeek",
+       "bereich": "plan",
+       "motif": "« LO setzen ✓ » (App.jsx:16343) présenté comme « Kernaufgabe der Lohnbuchhaltung » (l.16325) appelle updateWeek puis l'écriture différée writeWeekZusammengefuehrt; planRechtFehler ne laisse passer que les colonnes plan, LN/RE ou matériel (planung.js:554, 589-603), pas la colonne lo: Keine Berechtigung: Rolle „lohn“ hat kein Schreibrecht „Einsatztabelle“, den Plan schreibt die Einsatzplanung (src/data/repositories/planung.js:603); toast d'erreur App.jsx:2350"
+      }
+     ],
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-12-03/lohn/14"
+     ]
+    },
+    {
+     "view": "loehne",
+     "label": "Stundenlöhne",
+     "gruppe": "VERWALTUNG",
+     "komponente": "LohnSaetzeView (LohnZustaendig + LohnSaetze)",
+     "datei": "src/legacy/App.jsx",
+     "renderZeile": "src/legacy/App.jsx:5810",
+     "funktionell": true,
+     "befund": "",
+     "kannSchreiben": [],
+     "nurLesen": "Stundensätze par Mitarbeiter et Funktion (Grundlohn, Zusatz par fonction, Zuschlag individuel), recherche globale, éditeur par homme, saut depuis la ligne « Kein Stundensatz hinterlegt » du Prüfassistent (satzZiel, App.jsx:4708) (App.jsx:13446-13752). Le profil ÉCRIT ici, mais par setStammdaten puis stammdatenSchreiben, qui juge darfLohnsaetze = avoir la vue « loehne » (lohnsaetze.js:145-150, 520): aucune porte de tore.json ne couvre cette écriture.",
+     "verweigert": [],
+     "v3": []
+    },
+    {
+     "view": "abweichungen",
+     "label": "Abweichungen & Maßnahmen",
+     "gruppe": "QUALITÄT",
+     "komponente": "NkRegister",
+     "datei": "src/modules/audit/components/NkRegister.jsx",
+     "renderZeile": "src/legacy/App.jsx:5941",
+     "funktionell": true,
+     "befund": "",
+     "kannSchreiben": [
+      {
+       "tor": "nichtkonformitaetenRepository.erfassen",
+       "was": "« Abweichung erfassen »: signaler un écart au registre (NkRegister.jsx:216-221; domaine nichtkonformitaet_melden ouvert à tous les profils)"
+      },
+      {
+       "tor": "nichtkonformitaetenRepository.erklaerungAbgeben",
+       "was": "Donner son Erklärung quand le QM la demande (MaNkErklaerungen.jsx:37)"
+      }
+     ],
+     "nurLesen": "Registre des écarts filtré par nkSichtbarFuer: sans droit « nichtkonformitaet » ni « nichtkonformitaet_massnahme », il ne montre que les écarts que la personne a elle-même signalés (nichtkonformitaeten.js:310-345); filtres avec compteurs, dossier d'un écart avec ses mesures. Tous les autres gestes sont rendus désactivés avec la raison en infobulle (NkRegister.jsx:105-122).",
+     "verweigert": [
+      {
+       "tor": "nichtkonformitaetenRepository.bewerten",
+       "bereich": "nichtkonformitaet",
+       "motif": "Geste désactivé, infobulle « Dein Profil darf in diesem Bereich nicht schreiben: Nichtkonformitäten bewerten & Maßnahmen (QM-Register) » (NkRegister.jsx:106-110, 116)"
+      },
+      {
+       "tor": "nichtkonformitaetenRepository.massnahmeHinzufuegen",
+       "bereich": "nichtkonformitaet",
+       "motif": "Geste désactivé, même infobulle (NkRegister.jsx:356, 405, 423)"
+      },
+      {
+       "tor": "nichtkonformitaetenRepository.schliessen",
+       "bereich": "nichtkonformitaet_abschluss",
+       "motif": "Geste désactivé, infobulle « Dein Profil darf in diesem Bereich nicht schreiben: Nichtkonformität abschließen » (NkRegister.jsx:435-439)"
+      }
+     ],
+     "v3": []
+    },
+    {
+     "view": "dokumentation",
+     "label": "Dokumentation",
+     "gruppe": "PROTOKOLL",
+     "komponente": "DokumentationBereich",
+     "datei": "src/modules/dokumentation/components/DokumentationBereich.jsx",
+     "renderZeile": "src/legacy/App.jsx:5884",
+     "funktionell": true,
+     "befund": "",
+     "kannSchreiben": [
+      {
+       "tor": "dokumentationRepository.erstellen",
+       "was": "Fabriquer la documentation de son Abteilung par jour, semaine, mois ou année, avec ou sans Belege (DokumentationBereich.jsx:142, 166, 180)"
+      },
+      {
+       "tor": "dokumentationRepository.archivMitBelegen",
+       "was": "Archiver la pièce avec ses Belege (ZIP) (DokumentationBereich.jsx:146)"
+      },
+      {
+       "tor": "dokumentationRepository.senden",
+       "was": "Envoyer la documentation à la Geschäftsführung, au Teamleiter ou à l'Administrator (DokumentationBereich.jsx:188)"
+      },
+      {
+       "tor": "dokumentationRepository.postfachArchiv",
+       "was": "Poser la pièce au Postfach des archives (DokumentationBereich.jsx:453)"
+      }
+     ],
+     "nurLesen": "Abteilung(en) du profil: Lohnbuchhaltung et Durchführung (ABTEILUNGEN, dokumentation/logic.js:185-235, abteilungenFuer l.256); choix période + Fokus, aperçu avant envoi (Wortlaut 191), téléchargement PDF, liste des archives. Les seuils des Auffälligkeiten ne se règlent que par master et chefin (DokumentationBereich.jsx:58, regelnSpeichern ouvert par la porte mais non offert).",
+     "verweigert": [],
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-12-09/lohn/6"
+     ]
+    },
+    {
+     "view": "konto",
+     "label": "Mein Konto",
+     "gruppe": "TEAM",
+     "komponente": "KontoView",
+     "datei": "src/legacy/App.jsx",
+     "renderZeile": "src/legacy/App.jsx:6057",
+     "funktionell": true,
+     "befund": "",
+     "kannSchreiben": [],
+     "nurLesen": "« Mein Zugang »: nom, téléphone, anniversaire, photo, mot de passe, choix du profil quand le compte en porte plusieurs (onProfilwahl); « Benachrichtigungen »: push sur cet appareil (PushOptIn, App.jsx:17518-17520). Les sections « ANZEIGE, STANDARD FÜR ALLE » (master seul, App.jsx:17525) et « TEAM & ROLLEN » (istAdmin, App.jsx:17548) ne sont pas rendues. Le profil s'écrit dans dispoProfiles (état App), sans porte de tore.json; la seule porte de l'écran (notificationsRepository.sende, App.jsx:17454) sert à l'Administrator quand il retire un rôle.",
+     "verweigert": [],
+     "v3": []
+    },
+    {
+     "view": "showroom",
+     "label": "Showroom",
+     "gruppe": "TEAM",
+     "komponente": "ShowroomView",
+     "datei": "src/legacy/App.jsx",
+     "renderZeile": "src/legacy/App.jsx:6061",
+     "funktionell": true,
+     "befund": "",
+     "kannSchreiben": [],
+     "nurLesen": "Fil d'équipe de toute la Disposition (« alle Zugänge sehen alles »), messages épinglés, messages privés par personne ou par fonction avec copie, réponses (App.jsx:17623-17750). Écrit dans showroom et dispoMsgs (état App), sans porte de tore.json.",
+     "verweigert": [],
+     "v3": []
+    }
+   ],
+   "ohneMenue": [],
+   "tore": {
+    "offen": 176,
+    "zu": 307,
+    "ohneWache": 19,
+    "unaufgeloest": 0
+   },
+   "funktionen": [
+    {
+     "szenario": "BE|lohn|lohn-monat-ouvrir",
+     "funktion": "Lohn-Monat › ouvrir le mois, déplier une ligne",
+     "result": "PASS",
+     "anker": "lohn-monat-ouvrir",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|lohn|lohn-export-pdf",
+     "funktion": "Lohn-Monat › Export PDF (Premium)",
+     "result": "PASS",
+     "anker": "lohn-export-pdf",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|lohn|lohn-export-excel",
+     "funktion": "Lohn-Monat › Export Excel (Premium)",
+     "result": "PASS",
+     "anker": "lohn-export-excel",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|lohn|lohn-export-csv",
+     "funktion": "Lohn-Monat › Export CSV",
+     "result": "PASS",
+     "anker": "lohn-export-csv",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|lohn|lohn-export-datev",
+     "funktion": "Lohn-Monat › Export DATEV",
+     "result": "PASS",
+     "anker": "lohn-export-datev",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|lohn|lohn-freigeben",
+     "funktion": "Lohn-Monat › Lohn freigeben (par salarié)",
+     "result": "PASS",
+     "anker": "lohn-freigeben",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|lohn|lohn-freigabe-zurueck",
+     "funktion": "Lohn-Monat › Freigabe zurücknehmen",
+     "result": "PASS",
+     "anker": "lohn-freigabe-zurueck",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|lohn|lohn-pruefassistent",
+     "funktion": "Lohn-Monat › Prüfassistent (le panneau des anomalies)",
+     "result": "PASS",
+     "anker": "lohn-pruefassistent",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|lohn|lohn-klaerung-anlegen",
+     "funktion": "Klärung › Fall anlegen (« Klärung erforderlich »)",
+     "result": "PASS",
+     "anker": "lohn-klaerung-anlegen",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|lohn|lohn-klaerung-fragen",
+     "funktion": "Klärung › poser la question à l'Einsatzleitung (« Frage gesendet »)",
+     "result": "PASS",
+     "anker": "lohn-klaerung-fragen",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|lohn|lohn-klaerung-geklaert",
+     "funktion": "Klärung › trancher (« geklärt »)",
+     "result": "PASS",
+     "anker": "lohn-klaerung-geklaert",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|lohn|lohn-klaerung-freigeben",
+     "funktion": "Klärung › libérer pour la paie (« für Lohn freigegeben »)",
+     "result": "PASS",
+     "anker": "lohn-klaerung-freigeben",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|lohn|lohn-klaerung-freigabe-zurueck",
+     "funktion": "Klärung › reprendre une libération (« für Lohn freigegeben » → « geklärt »)",
+     "result": "PASS",
+     "anker": "lohn-klaerung-freigabe-zurueck",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|lohn|lohn-klaerung-verwerfen",
+     "funktion": "Klärung › écarter un cas / le reprendre (corbeille)",
+     "result": "PASS",
+     "anker": "lohn-klaerung-verwerfen",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|lohn|lohn-stundenloehne",
+     "funktion": "Konditionen › Stundenlöhne — Grundlohn & Funktionszusatz",
+     "result": "PASS",
+     "anker": "lohn-stundenloehne",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|lohn|lohn-zuschlag-saetze",
+     "funktion": "Konditionen › Zuschlag-Sätze (règles + Lohnart DATEV)",
+     "result": "PASS",
+     "anker": "lohn-zuschlag-saetze",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|lohn|lohn-pausenregeln",
+     "funktion": "Konditionen › Pausenregeln",
+     "result": "PASS",
+     "anker": "lohn-pausenregeln",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|lohn|lohn-absenzen-lohn",
+     "funktion": "Konditionen › Absenzen × Lohn (payé/non payé par Vertragsart)",
+     "result": "PASS",
+     "anker": "lohn-absenzen-lohn",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|lohn|lohn-konfig-auto",
+     "funktion": "Konditionen › Automatischer Lohn — réglages (v2)",
+     "result": "PASS",
+     "anker": "lohn-konfig-auto",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|lohn|lohn-nachweis-saetze",
+     "funktion": "Konditionen › Nachweis-Sätze (ÜZ/NZ/SZ/FZ imprimés)",
+     "result": "PASS",
+     "anker": "lohn-nachweis-saetze",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|lohn|lohn-nachweis-pdf",
+     "funktion": "Nachweis › générer le Stundenzettel (PDF Vorlage)",
+     "result": "PASS",
+     "anker": "lohn-nachweis-pdf",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|lohn|lohn-nachweis-azk",
+     "funktion": "Nachweis › AZK Vormonat (la chaîne du compte-temps)",
+     "result": "PASS",
+     "anker": "lohn-nachweis-azk",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|lohn|lohn-nachweis-buero-baustelle",
+     "funktion": "Nachweis › Baustelle/Büro — deux documents indépendants",
+     "result": "PASS",
+     "anker": "lohn-nachweis-buero-baustelle",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|lohn|lohn-verlauf-exports",
+     "funktion": "Mitarbeiter-Verlauf › exports (PDF Vorlage, Übersicht, CSV)",
+     "result": "PASS",
+     "anker": "lohn-verlauf-exports",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|lohn|lohn-buero-eintragen",
+     "funktion": "Büro › saisir une heure (eintragen)",
+     "result": "PASS",
+     "anker": "lohn-buero-eintragen",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|lohn|lohn-buero-bearbeiten",
+     "funktion": "Büro › corriger une écriture (bearbeiten)",
+     "result": "PASS",
+     "anker": "lohn-buero-bearbeiten",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|lohn|lohn-buero-pruefen",
+     "funktion": "Büro › valider une ligne ou tout le mois (pruefen / monatPruefen)",
+     "result": "PASS",
+     "anker": "lohn-buero-pruefen",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|lohn|lohn-buero-pruefung-aufheben",
+     "funktion": "Büro › reprendre une validation (pruefungAufheben)",
+     "result": "PASS",
+     "anker": "lohn-buero-pruefung-aufheben",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|lohn|lohn-buero-corbeille",
+     "funktion": "Büro › supprimer / restaurer une écriture (corbeille)",
+     "result": "PASS",
+     "anker": "lohn-buero-corbeille",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|lohn|lohn-buero-konditionen",
+     "funktion": "Büro › régler la condition d'un homme (Fixgehalt/Soll)",
+     "result": "PASS",
+     "anker": "lohn-buero-konditionen",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|lohn|lohn-buero-abschluss",
+     "funktion": "Büro › fermer / rouvrir le mois (photo + DATEV Büro)",
+     "result": "PASS",
+     "anker": "lohn-buero-abschluss",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|lohn|lohn-abzuege-vorschuss",
+     "funktion": "Abzüge › couper un Vorschuss au 15 (abziehen)",
+     "result": "PASS",
+     "anker": "lohn-abzuege-vorschuss",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|lohn|lohn-abzuege-vorschuss-storno",
+     "funktion": "Abzüge › reprendre une coupe de Vorschuss (abzugStornieren)",
+     "result": "PASS",
+     "anker": "lohn-abzuege-vorschuss-storno",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|lohn|lohn-abzuege-kraftstoff-decide · H2|lohn|lohn-abzuege-kraftstoff-decide",
+     "funktion": "Abzüge › décider une retenue carburant (bestätigen/ablehnen)",
+     "result": "PASS",
+     "anker": "lohn-abzuege-kraftstoff-decide",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|lohn|lohn-abzuege-kraftstoff-storno",
+     "funktion": "Abzüge › reprendre une retenue carburant confirmée (lohnabzugStornieren)",
+     "result": "PASS",
+     "anker": "lohn-abzuege-kraftstoff-storno",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|lohn|lohn-abschluss-schliessen · H2|lohn|lohn-abschluss-schliessen",
+     "funktion": "Monatsabschluss › fermer le mois (photo)",
+     "result": "braucht Staging (500)",
+     "anker": "lohn-abschluss-schliessen",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|lohn|lohn-abschluss-erzwungen",
+     "funktion": "Monatsabschluss › fermer malgré des points ouverts (trotzdem schließen)",
+     "result": "PASS",
+     "anker": "lohn-abschluss-erzwungen",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|lohn|lohn-abschluss-oeffnen",
+     "funktion": "Monatsabschluss › rouvrir le mois (motif, point de restauration)",
+     "result": "PASS",
+     "anker": "lohn-abschluss-oeffnen",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|lohn|lohn-suche-globale",
+     "funktion": "Recherche globale › « Mitarbeiter suchen … »",
+     "result": "PASS",
+     "anker": "lohn-suche-globale",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "U|buero-kalender|U-BK-01",
+     "funktion": "Buero-Kalender — la saisie des heures de bureau par exception › Le volet et la grille du mois",
+     "result": "PASS",
+     "anker": "U-BK-01",
+     "schirm": "buero-kalender",
+     "datei": "src/modules/lohn/components/BueroKalender.jsx"
+    },
+    {
+     "szenario": "U|buero-kalender|U-BK-02",
+     "funktion": "Buero-Kalender — la saisie des heures de bureau par exception › Ce qui se pose SANS clic",
+     "result": "braucht Staging (500)",
+     "anker": "U-BK-02",
+     "schirm": "buero-kalender",
+     "datei": "src/modules/lohn/components/BueroKalender.jsx"
+    },
+    {
+     "szenario": "U|buero-kalender|U-BK-03",
+     "funktion": "Buero-Kalender — la saisie des heures de bureau par exception › Le clic pose une ABSENCE",
+     "result": "braucht Staging (500)",
+     "anker": "U-BK-03",
+     "schirm": "buero-kalender",
+     "datei": "src/modules/lohn/components/BueroKalender.jsx"
+    },
+    {
+     "szenario": "U|buero-kalender|U-BK-04",
+     "funktion": "Buero-Kalender — la saisie des heures de bureau par exception › La reprise du mois, et sa seconde passe",
+     "result": "braucht Staging (500)",
+     "anker": "U-BK-04",
+     "schirm": "buero-kalender",
+     "datei": "src/modules/lohn/components/BueroKalender.jsx"
+    },
+    {
+     "szenario": "U|buero-kalender|U-BK-05",
+     "funktion": "Buero-Kalender — la saisie des heures de bureau par exception › Mois clos, droit retire, telephone",
+     "result": "braucht Staging (500)",
+     "anker": "U-BK-05",
+     "schirm": "buero-kalender",
+     "datei": "src/modules/lohn/components/BueroKalender.jsx"
+    }
+   ],
+   "aufgaben": [
+    {
+     "id": "lohn:tag:glocke-zu-erledigen",
+     "takt": "tag",
+     "titel": "Cloche et Lage du matin : traiter les entrées « Zu erledigen » (Antrag Urlaub ou Vorschuss neu, Vorschuss genehmigt, Lohnabzug prüfen, Lohn-Klärung, AU seit 14 Tagen offen, Aufgabe zugewiesen)",
+     "view": "lage",
+     "tore": [],
+     "beleg": "src/modules/notifications/components/NotificationCenter.jsx:467 et src/modules/antraege/repository.js:595 et src/modules/kraftstoff/repository.js:1606",
+     "quelle": "app",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-12-09/lohn/9"
+     ]
+    },
+    {
+     "id": "lohn:tag:lage-ist-abweichung",
+     "takt": "tag",
+     "titel": "Lire dans la Lage les faits du Lohn (Ist-Stunden weichen vom Plan ab, Monat lässt sich nicht abschließen) et ouvrir le Lohn-Monat qui les traite",
+     "view": "lage",
+     "tore": [
+      "dossierRepository.entscheiden"
+     ],
+     "beleg": "src/lib/kompass.js:180 et src/lib/entscheidungen.js:417 et src/lib/entscheidungen.js:745",
+     "quelle": "app",
+     "v3": []
+    },
+    {
+     "id": "lohn:tag:buero-stunden",
+     "takt": "tag",
+     "titel": "Heures de bureau du jour : les prendre dans le Büro-Kalender (saisie par exception, on ne coche que les absences) ou les saisir, puis contrôler les lignes",
+     "view": "lohnauto",
+     "tore": [
+      "bueroRepository.eintragen",
+      "bueroRepository.pruefen",
+      "bueroRepository.bearbeiten"
+     ],
+     "beleg": "src/modules/lohn/components/BueroTab.jsx:370 et src/modules/lohn/components/BueroKalender.jsx:232 et src/modules/lohn/components/BueroTab.jsx:650",
+     "quelle": "v3",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-26/lohn/0",
+      "DREHBUCH-14-TAGE.json#2026-11-26/lohn/1",
+      "DREHBUCH-14-TAGE.json#2026-11-26/lohn/2",
+      "DREHBUCH-14-TAGE.json#2026-11-26/lohn/3",
+      "DREHBUCH-14-TAGE.json#2026-11-27/lohn/0",
+      "DREHBUCH-14-TAGE.json#2026-11-27/lohn/1",
+      "DREHBUCH-14-TAGE.json#2026-11-27/lohn/2",
+      "DREHBUCH-14-TAGE.json#2026-11-27/lohn/3",
+      "DREHBUCH-14-TAGE.json#2026-11-27/lohn/4",
+      "DREHBUCH-14-TAGE.json#2026-11-27/lohn/5",
+      "DREHBUCH-14-TAGE.json#2026-11-27/lohn/6",
+      "DREHBUCH-14-TAGE.json#2026-11-27/lohn/7",
+      "DREHBUCH-14-TAGE.json#2026-11-27/lohn/8",
+      "DREHBUCH-14-TAGE.json#2026-11-27/lohn/9",
+      "DREHBUCH-14-TAGE.json#2026-11-27/lohn/10",
+      "DREHBUCH-14-TAGE.json#2026-12-03/lohn/0",
+      "DREHBUCH-14-TAGE.json#2026-12-03/lohn/1",
+      "DREHBUCH-14-TAGE.json#2026-12-03/lohn/2",
+      "DREHBUCH-14-TAGE.json#2026-12-03/lohn/3",
+      "DREHBUCH-14-TAGE.json#2026-12-03/lohn/4",
+      "DREHBUCH-14-TAGE.json#2026-12-03/lohn/5",
+      "DREHBUCH-14-TAGE.json#2026-12-03/lohn/6",
+      "DREHBUCH-14-TAGE.json#2026-12-03/lohn/7",
+      "DREHBUCH-14-TAGE.json#2026-12-03/lohn/8",
+      "DREHBUCH-14-TAGE.json#2026-12-03/lohn/9",
+      "DREHBUCH-14-TAGE.json#2026-12-03/lohn/10",
+      "DREHBUCH-14-TAGE.json#2026-12-03/lohn/11",
+      "DREHBUCH-14-TAGE.json#2026-12-04/lohn/0",
+      "DREHBUCH-14-TAGE.json#2026-12-07/lohn/0",
+      "DREHBUCH-14-TAGE.json#2026-12-08/lohn/0",
+      "DREHBUCH-14-TAGE.json#2026-11-26/lohn/4",
+      "DREHBUCH-14-TAGE.json#2026-11-27/lohn/12",
+      "DREHBUCH-14-TAGE.json#2026-11-28/lohn/0",
+      "DREHBUCH-14-TAGE.json#2026-12-02/lohn/0"
+     ]
+    },
+    {
+     "id": "lohn:tag:ist-abgleich",
+     "takt": "tag",
+     "titel": "Zeiterfassung : repérer les jours sans constat et les écarts Ist contre Plan, poser le décompte (abgerechnet als, minutes et euros) ou libérer l'Ist-Zeit",
+     "view": "abwesenheiten",
+     "tore": [
+      "zeitbefundRepository.abrechnungSetzen",
+      "zeitbefundRepository.istSetzen",
+      "zeitbefundRepository.korrekturAlsGelesen"
+     ],
+     "beleg": "src/modules/zeitbefund/components/Zeiterfassung.jsx:396 et src/modules/zeitbefund/components/Zeiterfassung.jsx:325 et src/lib/entscheidungen.js:417",
+     "quelle": "app",
+     "v3": []
+    },
+    {
+     "id": "lohn:tag:antraege-sichten",
+     "takt": "tag",
+     "titel": "Sichter les Anträge qui touchent la paie (Urlaub, Krank avec AU, Vorschuss, Tausch) sans les décider : le Lohn les voit, la GF et le Teamleiter tranchent",
+     "view": "antr",
+     "tore": [],
+     "beleg": "src/legacy/App.jsx:12675 et src/modules/antraege/logic.js:253 et src/legacy/App.jsx:19245",
+     "quelle": "cahier",
+     "v3": []
+    },
+    {
+     "id": "lohn:tag:vorschuss-abziehen",
+     "takt": "tag",
+     "titel": "Vorschuss genehmigt : le couper au 15 (en totalité ou en partie) sur le Lohn du mois nommé, ou reprendre une coupe",
+     "view": "lohnauto",
+     "tore": [
+      "sonstigeAntraegeRepository.vorschussAbziehen",
+      "sonstigeAntraegeRepository.abzugStornieren"
+     ],
+     "beleg": "src/modules/lohn/components/LohnabzuegeTab.jsx:359 et src/modules/antraege/repository.js:595",
+     "quelle": "app",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-30/lohn/0",
+      "DREHBUCH-14-TAGE.json#2026-12-09/lohn/7",
+      "DREHBUCH-14-TAGE.json#2026-12-09/lohn/0",
+      "DREHBUCH-14-TAGE.json#2026-12-09/lohn/1",
+      "DREHBUCH-14-TAGE.json#2026-12-09/lohn/2",
+      "DREHBUCH-14-TAGE.json#2026-12-09/lohn/3",
+      "DREHBUCH-14-TAGE.json#2026-12-09/lohn/4"
+     ]
+    },
+    {
+     "id": "lohn:tag:kraftstoff-abzug",
+     "takt": "tag",
+     "titel": "Retenue carburant proposée par le Kraftstoff : bestätigen (le compte retombe à zéro) ou ablehnen avec motif, et la reprendre si elle a été confirmée à tort",
+     "view": "lohnauto",
+     "tore": [
+      "kraftstoffRepository.lohnabzugBestaetigen",
+      "kraftstoffRepository.lohnabzugAblehnen",
+      "kraftstoffRepository.lohnabzugStornieren"
+     ],
+     "beleg": "src/modules/lohn/components/LohnabzuegeTab.jsx:138 et src/modules/kraftstoff/repository.js:1606",
+     "quelle": "cahier",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-30/lohn/0",
+      "DREHBUCH-14-TAGE.json#2026-12-03/lohn/16"
+     ]
+    },
+    {
+     "id": "lohn:woche:pruefassistent",
+     "takt": "woche",
+     "titel": "Prüfassistent : lire les anomalies du mois en cours (sans Stundensatz, Pflichtdokument, Ist-Abweichung, collision Büro et Baustelle) et envoyer chaque cas au module d'origine",
+     "view": "lohnauto",
+     "tore": [],
+     "beleg": "src/modules/lohn/components/LohnBereich.jsx:890 et src/modules/lohn/pruefassistent.js:54",
+     "quelle": "v3",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-26/lohn/5",
+      "DREHBUCH-14-TAGE.json#2026-12-01/lohn/0"
+     ]
+    },
+    {
+     "id": "lohn:woche:klaerung",
+     "takt": "woche",
+     "titel": "Klärungen ouvertes : anlegen, poser la question à l'Einsatzleitung, lire la réponse, trancher (geklärt), libérer pour la paie ou reprendre la libération avec motif",
+     "view": "lohnauto",
+     "tore": [
+      "lohnKlaerungRepository.anlegen",
+      "lohnKlaerungRepository.fragen",
+      "lohnKlaerungRepository.geklaert",
+      "lohnKlaerungRepository.freigeben",
+      "lohnKlaerungRepository.freigabeZuruecknehmen"
+     ],
+     "beleg": "src/modules/lohn/components/KlaerungTab.jsx:142 et src/modules/lohn/components/KlaerungTab.jsx:369 et src/modules/lohn/components/KlaerungTab.jsx:431",
+     "quelle": "cahier",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-29/lohn/0"
+     ]
+    },
+    {
+     "id": "lohn:woche:buero-pruefen",
+     "takt": "woche",
+     "titel": "Büro de la semaine : valider les lignes saisies (ou tout le mois d'un coup), reprendre une validation avec motif, régler la condition d'un homme au Fixgehalt ou au Soll",
+     "view": "lohnauto",
+     "tore": [
+      "bueroRepository.pruefen",
+      "bueroRepository.monatPruefen",
+      "bueroRepository.pruefungAufheben",
+      "bueroRepository.konditionSetzen"
+     ],
+     "beleg": "src/modules/lohn/components/BueroTab.jsx:830 et src/modules/lohn/components/BueroTab.jsx:379",
+     "quelle": "v3",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-26/lohn/4"
+     ]
+    },
+    {
+     "id": "lohn:woche:durchfuehrung-ist",
+     "takt": "woche",
+     "titel": "Durchführung : contrôler l'Ampel de clôture et les Ist-Zeiten verrouillés qui nourriront la paie, répondre aux Fragen accrochées à la Schicht",
+     "view": "durchfuehrung",
+     "tore": [
+      "durchfuehrungRepository.setzen",
+      "durchfuehrungRepository.alleDurchgefuehrt",
+      "kontrolleRepository.setzen",
+      "lohnKlaerungRepository.antworten"
+     ],
+     "beleg": "src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx:92 et src/modules/durchfuehrung/components/PraesenzKontrolle.jsx:229",
+     "quelle": "cahier",
+     "v3": []
+    },
+    {
+     "id": "lohn:woche:konditionen",
+     "takt": "woche",
+     "titel": "Tenir les Konditionen : Stundensatz par homme et fonction (y compris l'homme « Kein Stundensatz hinterlegt »), taux avec date d'effet, Zuschlag-Sätze, Pausenregeln, Absenzen × Lohn par Vertragsart, réglages de l'Automatischer Lohn",
+     "view": "lohnauto",
+     "tore": [
+      "lohnRepository.konditionenSetzen",
+      "lohnRepository.konditionenZuruecknehmen",
+      "lohnRepository.konfigSetzen",
+      "lohnRepository.vmaRegelSetzen"
+     ],
+     "beleg": "src/modules/lohn/components/KonditionenGueltigAb.jsx:114 et src/modules/lohn/hooks.js:29 et src/legacy/App.jsx:13446",
+     "quelle": "cahier",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-30/lohn/1",
+      "DREHBUCH-14-TAGE.json#2026-12-03/lohn/17",
+      "DREHBUCH-14-TAGE.json#2026-12-03/lohn/20",
+      "DREHBUCH-14-TAGE.json#2026-12-03/lohn/15",
+      "DREHBUCH-14-TAGE.json#2026-12-03/lohn/13"
+     ]
+    },
+    {
+     "id": "lohn:woche:wochenbilanz",
+     "takt": "woche",
+     "titel": "Lire la Wochenbilanz (heures, gens, Einsätze, doubles) et la Wochen-Übersicht pour savoir quelle semaine nourrit quel mois",
+     "view": "bilanz",
+     "tore": [],
+     "beleg": "src/legacy/App.jsx:11943 et src/lib/roles.js:972",
+     "quelle": "app",
+     "v3": []
+    },
+    {
+     "id": "lohn:woche:abwesenheiten-au",
+     "takt": "woche",
+     "titel": "Absences : lire qui manque quand et la liste « Krankmeldung ohne AU », dont la relance J+14 sonne aussi au Lohn",
+     "view": "abwesenheiten",
+     "tore": [],
+     "beleg": "src/modules/abwesenheit/components/AbwesenheitenView.jsx:380 et src/modules/abwesenheit/logic.js:242 et src/modules/abwesenheit/logic.js:391",
+     "quelle": "cahier",
+     "v3": []
+    },
+    {
+     "id": "lohn:monat:lohn-monat-relire",
+     "takt": "monat",
+     "titel": "Lohn-Monat : relire le Grundlohn, les Zuschläge et la règle Ausfall bezahlt de chaque homme, déplier le détail par Einsatz, vérifier que le nom payé est l'« abgerechnet als »",
+     "view": "lohnauto",
+     "tore": [],
+     "beleg": "src/modules/lohn/components/LohnBereich.jsx:1195 et src/modules/lohn/components/LohnBereich.jsx:2306",
+     "quelle": "v3",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-26/lohn/5",
+      "DREHBUCH-14-TAGE.json#2026-11-26/lohn/6",
+      "DREHBUCH-14-TAGE.json#2026-12-03/lohn/14"
+     ]
+    },
+    {
+     "id": "lohn:monat:nachweis-stundenzettel",
+     "takt": "monat",
+     "titel": "Nachweis : générer le Stundenzettel de chaque homme, Baustelle et Büro en deux documents indépendants, avec la chaîne AZK Vormonat, Aufbau, Abbau, NEU",
+     "view": "lohnauto",
+     "tore": [
+      "lohnRepository.nachweisErzeugt"
+     ],
+     "beleg": "src/modules/lohn/components/NachweisTab.jsx:273",
+     "quelle": "cahier",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-30/lohn/2",
+      "DREHBUCH-14-TAGE.json#2026-12-09/lohn/8",
+      "DREHBUCH-14-TAGE.json#2026-11-28/lohn/1"
+     ]
+    },
+    {
+     "id": "lohn:monat:lohn-freigeben",
+     "takt": "monat",
+     "titel": "Freigabe : donner l'Lohn de chaque homme (refusée tant qu'un Pflichtdokument manque ou qu'une Klärung est ouverte), reprendre avec motif si une correction source s'impose, redonner",
+     "view": "lohnauto",
+     "tore": [
+      "lohnRepository.freigeben",
+      "lohnRepository.freigabeZuruecknehmen"
+     ],
+     "beleg": "src/modules/lohn/components/LohnBereich.jsx:683 et src/modules/lohn/repository.js:573",
+     "quelle": "cahier",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-26/lohn/5",
+      "DREHBUCH-14-TAGE.json#2026-12-06/lohn/1",
+      "DREHBUCH-14-TAGE.json#2026-12-04/lohn/1"
+     ]
+    },
+    {
+     "id": "lohn:monat:export-datev",
+     "takt": "monat",
+     "titel": "Exports du mois pour le Steuerberater : PDF, Excel, CSV et DATEV (Lohn et Büro), chaque pièce déposée au Datencenter",
+     "view": "lohnauto",
+     "tore": [
+      "lohnExportRepository.hinterlegen"
+     ],
+     "beleg": "src/modules/lohn/components/LohnBereich.jsx:243 et src/modules/dateien/lohnexport.js:407",
+     "quelle": "cahier",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-26/lohn/5",
+      "DREHBUCH-14-TAGE.json#2026-12-06/lohn/2",
+      "DREHBUCH-14-TAGE.json#2026-12-04/lohn/1"
+     ]
+    },
+    {
+     "id": "lohn:monat:monatsabschluss",
+     "takt": "monat",
+     "titel": "Monatsabschluss : fermer le mois (photo), le fermer malgré des points ouverts si besoin, le rouvrir avec motif, corriger à la source, recalculer, refermer",
+     "view": "lohnauto",
+     "tore": [
+      "abschlussRepository.schliessen",
+      "abschlussRepository.oeffnen"
+     ],
+     "beleg": "src/modules/abschluss/components/MonatsAbschluss.jsx:190 et src/modules/abschluss/components/MonatsAbschluss.jsx:229",
+     "quelle": "cahier",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-29/lohn/1",
+      "DREHBUCH-14-TAGE.json#2026-11-27/lohn/11",
+      "DREHBUCH-14-TAGE.json#2026-12-03/lohn/18",
+      "DREHBUCH-14-TAGE.json#2026-12-03/lohn/19",
+      "DREHBUCH-14-TAGE.json#2026-12-06/lohn/0"
+     ]
+    },
+    {
+     "id": "lohn:monat:buero-abschluss",
+     "takt": "monat",
+     "titel": "Fermer le mois Büro (photo et DATEV Büro) en même temps que le Lohn, ou le rouvrir avec motif",
+     "view": "lohnauto",
+     "tore": [
+      "bueroRepository.monatSchliessen",
+      "bueroRepository.monatOeffnen"
+     ],
+     "beleg": "src/modules/lohn/components/BueroTab.jsx:856 et src/modules/lohn/components/BueroTab.jsx:812",
+     "quelle": "cahier",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-26/lohn/4",
+      "DREHBUCH-14-TAGE.json#2026-12-03/lohn/19"
+     ]
+    },
+    {
+     "id": "lohn:monat:lohnabrechnungen-hochladen",
+     "takt": "monat",
+     "titel": "Déposer la Lohnabrechnung PDF de chaque homme pour le mois : il est prévenu par une cloche et la lit dans son profil",
+     "view": "lohn",
+     "tore": [
+      "notificationsRepository.sende"
+     ],
+     "beleg": "src/legacy/App.jsx:13368",
+     "quelle": "app",
+     "v3": []
+    },
+    {
+     "id": "lohn:monat:dokumentation",
+     "takt": "monat",
+     "titel": "Documentation du mois pour Lohnbuchhaltung et Durchführung : fabriquer la pièce, lire l'aperçu, la télécharger et l'envoyer à la Geschäftsführung et au Teamleiter",
+     "view": "dokumentation",
+     "tore": [
+      "dokumentationRepository.erstellen",
+      "dokumentationRepository.senden"
+     ],
+     "beleg": "src/modules/dokumentation/components/DokumentationBereich.jsx:142 et src/modules/dokumentation/components/DokumentationBereich.jsx:188",
+     "quelle": "app",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-12-09/lohn/6"
+     ]
+    }
+   ],
+   "nichtGetragen": [
+    {
+     "titel": "Klärung adressée au profil responsable du fait source (Dokument chez la Verwaltung, Kraftstoff-Abzug chez le Kraftstoff, Tausch et Ausfall à l'Einsatzleitung)",
+     "herkunft": "cahier §3 AH (Lohn ne corrige jamais silencieusement les sources, il sollicite le profil responsable)",
+     "beweis": "Cherché dans src/modules/lohn/klaerung.js et KlaerungTab.jsx tous les destinataires de cloche: dispo:chefin (l.406), dispo:einsatzleiter (l.527 fragen, l.679), dispo:lohn (l.551, l.621). La question de la Klärung ne part qu'à l'Einsatzleitung, quel que soit le fait source; la Verwaltung, le Kraftstoff ou le Fuhrpark ne reçoivent rien. Le Prüfassistent nomme bien un responsable par cause (PRUEF_URSACHE.verantwortlich, pruefassistent.js:465-484), mais ce nom n'est qu'affiché: il n'adresse aucune question."
+    },
+    {
+     "titel": "Anomalies M09 (Tausch) et M10 (LN contre Schicht) repérées par le Lohn avant la paie",
+     "herkunft": "cahier §3 AH (tableau des quinze anomalies volontaires de Klärung)",
+     "beweis": "PRUEF_URSACHE (pruefassistent.js:465-484) porte quatorze causes: nicht_bestaetigt, stunden_ohne_durchfuehrung, abwesend_mit_stunden, doppelte_stunden, stunden_tag_hoch, zukunft_gezaehlt, zulage_falsch, zuschlag_ungewoehnlich, azk_abweichung, vertrag_ueberschritten, vorschuss_offen, kraftstoff_abzug_offen, kraftstoff_ueber_schaetzung, ohne_stundensatz. grep -i « leistungsnachweis|lnState|tausch|\\bln\\b » dans pruefassistent.js ne rend rien: aucune règle ne compare un LN à une Schicht ni ne regarde un Tausch. Le Pflichtdokument ne bloque qu'à la Freigabe (LohnBereich.jsx:663), pas dans le Prüfassistent. Le Lohn ne peut ouvrir un cas que lui-même, par « Klärung anlegen » (KlaerungTab.jsx:142)."
+    }
+   ],
+   "zuErledigen": {
+    "geliefert": [
+     {
+      "box": "Cloche : section « Zu erledigen »",
+      "wo": "NotificationCenter (cloche de l'en-tête, tous profils)",
+      "beleg": "src/modules/notifications/components/NotificationCenter.jsx:467",
+      "was": "Les cloches adressées à dispo ou dispo:lohn, priorité kritisch non confirmée ou wichtig non lue (notifications/logic.js:127-135, 216-221). Pour le Lohn: antrag_neu Urlaub et Vorschuss (App.jsx:19245-19268, antraege/repository.js:384), vorschuss_genehmigt « vom Lohn abziehen » (antraege/repository.js:595, 1130), kraftstoff_lohnabzug « Lohnabzug prüfen » (kraftstoff/repository.js:1606), lohn_klaerung « Entscheidung zurückgenommen » (lohn/klaerung.js:621), lohn_monat_geschlossen et wieder_geoeffnet (abschluss/repository.js:273, 379), buero_monat_geschlossen et geoeffnet (lohn/buero.js:687, 735), au_fehlt à 14 jours (abwesenheit/logic.js:391-398), aufgabe_zugewiesen et ziel_* (ereignisse.js:1035, 1130-1156), chat_nachricht de l'Posteingang (ereignisse.js:1671-1683). Les cloches « normal » (Antwort der Einsatzleitung, l.551) tombent dans Infos."
+     },
+     {
+      "box": "Lage : Kompass du Lohn",
+      "wo": "lage (LageSchirm)",
+      "beleg": "src/lib/kompass.js:180",
+      "was": "Schwerpunkt lohn_ist_abweichung (Ist-Stunden weichen vom Plan ab, ziel lohnmonat, entscheidungen.js:417) puis monat_nicht_abschliessbar (entscheidungen.js:745) et les faits des écrans que le Lohn atteint mais ne possède pas: schicht_unbestaetigt, kraftstoff_offen, beleg_fehlt, abwesenheit_offen, schicht_problem, einweisung_fehlt, nk_*, dokument_auffaelligkeit (entscheidungenFuer, entscheidungen.js:1245-1255)."
+     },
+     {
+      "box": "Meine Aufgaben",
+      "wo": "todos (AufgabeSchirm, TodoEcke)",
+      "beleg": "src/legacy/App.jsx:6047",
+      "was": "Les tâches assignées au Lohn (GF, Teamleiter, système) et ses tâches selbst, avec Frist, Organisation proposée et Prüfung."
+     },
+     {
+      "box": "Prüfassistent du Lohn-Monat",
+      "wo": "lohnauto > Lohn-Monat (PruefassistentPanel)",
+      "beleg": "src/modules/lohn/components/LohnBereich.jsx:890",
+      "was": "Les lignes d'anomalie du mois (taux absent, Pflichtdokument, Ist-Abweichung, collision), chacune avec son responsable et son geste."
+     },
+     {
+      "box": "Abzüge : cas à décider",
+      "wo": "lohnauto > Abzüge (LohnabzuegeTab)",
+      "beleg": "src/modules/lohn/components/LohnabzuegeTab.jsx:138",
+      "was": "Les retenues carburant vorgeschlagen à bestätigen ou ablehnen et les Vorschüsse genehmigt à couper (l.505-520)."
+     },
+     {
+      "box": "Klärung : cas ouverts",
+      "wo": "lohnauto > Klärung (KlaerungTab)",
+      "beleg": "src/modules/lohn/components/KlaerungTab.jsx:142",
+      "was": "Les Klärungen à anlegen, à fragen, à trancher ou à libérer pour la paie."
+     },
+     {
+      "box": "Posteingang der Mitarbeiter (Abteilung Lohnbuchhaltung)",
+      "wo": "msgs (DispoPosteingang)",
+      "beleg": "src/modules/chat/components/DispoPosteingang.jsx:37",
+      "was": "Les messages que les Mitarbeiter adressent à la Lohnbuchhaltung, avec compteur de non lus et archive; le Lohn peut les lire mais pas y répondre depuis cet écran (DispoChatFaeden.jsx:210)."
+     },
+     {
+      "box": "Datencenter : « Zu klären »",
+      "wo": "datencenter (DatencenterSituationen)",
+      "beleg": "src/modules/datencenter/components/DatencenterSituationen.jsx:53",
+      "was": "Les rattachements de pièces proposés par le moteur à confirmer ou écarter."
+     }
+    ],
+    "fehlend": [
+     {
+      "box": "Lohn-Postfach (concept §4 : lignes du Prüfassistent, Anträge qui touchent la paie, mois à clore, retenues Kraftstoff, Zweitfunktion ; écran qui traite : Lohn, Prüfassistent, Lohnabschluss)",
+      "beweis": "ls src/modules/gemeinsam ne contient que JosanWahl.jsx, josanWahlOptionen.js et __tests__: la coque Postfach.jsx et postfachLogik.js n'existent pas. Recherche insensible à la casse de lohnpostfach, lohn-postfach dans src (hors tests): aucun résultat. Il n'y a pas d'entrée « Postfach » dans le menu du Lohn (input-lohn.json menue): seul « Baustellen-Postfach » (planung) existe. Les sources du Lohn sont dispersées: Prüfassistent (LohnBereich.jsx:890), Abzüge, Klärung, MonatsAbschluss, cloche. Lot 5 du concept §7 non posé. Question 8 du concept (Anträge lohnwirksam) non tranchée: rien ne marque un Antrag comme touchant la paie."
+     }
+    ]
+   },
+   "fehlerDerApp": [
+    {
+     "datei": "src/legacy/App.jsx:16343",
+     "befund": "« LO setzen ✓ », présenté comme Kernaufgabe der Lohnbuchhaltung (l.16325), écrit la colonne lo par updateWeek, mais planRechtFehler ne laisse passer que plan, LN/RE ou matériel (planung.js:554, 589-603): le Lohn voit le bouton et se heurte à « den Plan schreibt die Einsatzplanung » (toast App.jsx:2350)."
+    },
+    {
+     "datei": "src/modules/lohn/klaerung.js:553",
+     "befund": "La cloche « Antwort der Einsatzleitung » a pour ziel view « lohn » (écran Lohnabrechnungen, dépôt de PDF) au lieu de lohnauto, onglet Klärung."
+    },
+    {
+     "datei": "src/modules/lohn/klaerung.js:535",
+     "befund": "La cloche « Lohn-Klärung » de la question part à l'Einsatzleitung avec ziel view « plan », alors que le champ de réponse est dans la Durchführung (DurchfuehrungBoard.jsx:424-440)."
+    },
+    {
+     "datei": "src/modules/kraftstoff/repository.js:1611",
+     "befund": "La cloche « Lohnabzug prüfen » pour le Lohn a pour ziel view « lohn » (Lohnabrechnungen); la décision se prend dans lohnauto > Abzüge (LohnabzuegeTab.jsx:138). Seule vorschuss_genehmigt vise bien lohnauto (antraege/repository.js:600)."
+    },
+    {
+     "datei": "src/modules/bestaetigung/components/UnbestaetigtBoard.jsx:451",
+     "befund": "Le lien WhatsApp par ligne n'est pas sous darf: un profil sans droit (Lohn) peut cliquer, WhatsApp s'ouvre, rueckRepository.erinnern est appelé sans catch et la porte refuse (torWache bestaetigung), d'où une promesse rejetée non traitée et une ligne zugriff_verweigert."
+    },
+    {
+     "datei": "src/legacy/App.jsx:6952",
+     "befund": "PlanEdit publie sa présence toutes les 30 s sans tester nurLesen: pour le Lohn (plan en lecture seule) planungRepository.praesenzSetzen est refusé par torWache à chaque battement, tracé au Verlauf (une ligne par minute, verlauf.js:393), et sa présence n'apparaît jamais chez les planificateurs."
+    },
+    {
+     "datei": "src/legacy/App.jsx:12344",
+     "befund": "La Wochen-Übersicht montre « ＋ KW » à tous: addWeek ajoute la semaine à l'état local et ouvre le plan avant que persistAll ne soit refusé (planungRepository.writeIndex, torWache plan); la personne atterrit sur une semaine vide qui n'existe pas côté magasin."
+    },
+    {
+     "datei": "src/modules/chat/components/DispoChatFaeden.jsx:210",
+     "befund": "DispoFaden juge darfDispoChatSchreiben (plan, material, chat/logic.js:301) même pour un fil d'Posteingang: le Lohn, destinataire de l'Posteingang Lohnbuchhaltung (chatAbteilungenFuer), ne peut pas répondre à un Mitarbeiter, alors que chatRepository.dispoSenden l'autoriserait par darfAbteilungChat (repository.js:715-717) et que logic.js:474 écrit « vice versa »."
+    },
+    {
+     "datei": "src/lib/assistent/planTuer.js:236",
+     "befund": "L'ordre « Plane … » de Josan n'est pas jugé sur le droit du rôle: planSchreiben mute l'état local, journalise schicht_zugewiesen et sonne la personne avant que l'écriture différée ne soit refusée par planRechtFehler (planung.js:603); un Lohn qui dit oui laisse un Verlauf et une cloche pour une écriture qui n'a pas eu lieu."
+    },
+    {
+     "datei": "src/legacy/App.jsx:15982",
+     "befund": "Le CSV et le DATEV du Lohn-Monat historique (entrée lohnmonat) téléchargent sans déposer la pièce au Datencenter, contrairement aux quatre exports du LohnBereich (lohnExportAblegen, LohnBereich.jsx:243): les deux entrées de menu du Lohn-Monat ne laissent pas la même trace."
+    }
+   ]
   }
  }
 }

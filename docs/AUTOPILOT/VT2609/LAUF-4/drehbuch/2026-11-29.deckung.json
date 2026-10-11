@@ -59,6 +59,34 @@
    "text": "Teamleiter ouvre l'écran « Überwachung » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-11-29|k10-lohn-msgs#deckung",
+   "tag": "2026-11-29",
+   "uhr": "2026-11-29T10:12",
+   "akteur": {
+    "profil": "lohn",
+    "konto": "p-rolle-lohn"
+   },
+   "quelle": "deckung",
+   "herkunft": "releve/lohn.json#menue/msgs",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "lohn",
+     "schirm": "msgs",
+     "anker": "msgs"
+    }
+   ],
+   "deckt": [
+    "ansicht:msgs"
+   ],
+   "kontrollen": [],
+   "text": "Lohnbuchhaltung ouvre l'écran « Mitteilungen » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
    "id": "2026-11-29|k10-master-fzprotokoll#deckung",
    "tag": "2026-11-29",
    "uhr": "2026-11-29T10:30",

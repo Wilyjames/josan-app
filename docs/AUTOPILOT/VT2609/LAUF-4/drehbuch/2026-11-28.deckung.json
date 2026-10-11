@@ -59,6 +59,34 @@
    "text": "Teamleiter ouvre l'écran « Ziele » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-11-28|k10-lohn-durchfuehrung#deckung",
+   "tag": "2026-11-28",
+   "uhr": "2026-11-28T10:06",
+   "akteur": {
+    "profil": "lohn",
+    "konto": "p-rolle-lohn"
+   },
+   "quelle": "deckung",
+   "herkunft": "releve/lohn.json#menue/durchfuehrung",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "lohn",
+     "schirm": "durchfuehrung",
+     "anker": "durchfuehrung"
+    }
+   ],
+   "deckt": [
+    "ansicht:durchfuehrung"
+   ],
+   "kontrollen": [],
+   "text": "Lohnbuchhaltung ouvre l'écran « Durchführung » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
    "id": "2026-11-28|k10-master-fzzuord#deckung",
    "tag": "2026-11-28",
    "uhr": "2026-11-28T10:24",

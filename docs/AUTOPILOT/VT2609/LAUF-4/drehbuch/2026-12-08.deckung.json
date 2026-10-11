@@ -87,6 +87,37 @@
    "text": "Teamleiter ouvre l'écran « Datencenter » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-08|k10-lohn-tache-lohn-tag-lage-ist-abweichung#deckung",
+   "tag": "2026-12-08",
+   "uhr": "2026-12-08T11:06",
+   "akteur": {
+    "profil": "lohn",
+    "konto": "p-rolle-lohn"
+   },
+   "quelle": "deckung",
+   "herkunft": "releve/lohn.json#aufgaben/lohn:tag:lage-ist-abweichung",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "lohn",
+     "schirm": "lage",
+     "anker": "lage"
+    }
+   ],
+   "deckt": [
+    "ansicht:lage"
+   ],
+   "kontrollen": [],
+   "aufgabe": [
+    "lohn:tag:lage-ist-abweichung"
+   ],
+   "text": "Lohnbuchhaltung fait : Lire dans la Lage les faits du Lohn (Ist-Stunden weichen vom Plan ab, Monat lässt sich nicht abschließen) et ouvrir le Lohn-Monat qui les traite (relevé K10, économie)."
+  },
+  {
    "id": "2026-12-08|k10-master-dokumente#deckung",
    "tag": "2026-12-08",
    "uhr": "2026-12-08T11:24",

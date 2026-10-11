@@ -31,6 +31,34 @@
    "text": "Geschäftsführung ouvre l'écran « QM-Übersicht » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-10|k10-lohn-assistent#deckung",
+   "tag": "2026-12-10",
+   "uhr": "2026-12-10T09:12",
+   "akteur": {
+    "profil": "lohn",
+    "konto": "p-rolle-lohn"
+   },
+   "quelle": "deckung",
+   "herkunft": "releve/lohn.json#menue/assistent",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "lohn",
+     "schirm": "assistent",
+     "anker": "assistent"
+    }
+   ],
+   "deckt": [
+    "ansicht:assistent"
+   ],
+   "kontrollen": [],
+   "text": "Lohnbuchhaltung ouvre l'écran « Josan-Assistent » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
    "id": "2026-12-10|k10-master-wa#deckung",
    "tag": "2026-12-10",
    "uhr": "2026-12-10T09:30",
@@ -85,6 +113,37 @@
    ],
    "kontrollen": [],
    "text": "Teamleiter ouvre l'écran « Material » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-12-10|k10-lohn-tache-lohn-tag-antraege-sichten#deckung",
+   "tag": "2026-12-10",
+   "uhr": "2026-12-10T11:18",
+   "akteur": {
+    "profil": "lohn",
+    "konto": "p-rolle-lohn"
+   },
+   "quelle": "deckung",
+   "herkunft": "releve/lohn.json#aufgaben/lohn:tag:antraege-sichten",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "lohn",
+     "schirm": "antr",
+     "anker": "antr"
+    }
+   ],
+   "deckt": [
+    "ansicht:antr"
+   ],
+   "kontrollen": [],
+   "aufgabe": [
+    "lohn:tag:antraege-sichten"
+   ],
+   "text": "Lohnbuchhaltung fait : Sichter les Anträge qui touchent la paie (Urlaub, Krank avec AU, Vorschuss, Tausch) sans les décider : le Lohn les voit, la GF et le Teamleiter tranchent (relevé K10, économie)."
   },
   {
    "id": "2026-12-10|k10-master-urlaubverw#deckung",

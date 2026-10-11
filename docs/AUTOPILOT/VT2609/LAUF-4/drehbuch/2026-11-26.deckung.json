@@ -59,6 +59,34 @@
    "text": "Teamleiter ouvre l'écran « Lage » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-11-26|k10-lohn-fuel#deckung",
+   "tag": "2026-11-26",
+   "uhr": "2026-11-26T09:54",
+   "akteur": {
+    "profil": "lohn",
+    "konto": "p-rolle-lohn"
+   },
+   "quelle": "deckung",
+   "herkunft": "releve/lohn.json#menue/fuel",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "lohn",
+     "schirm": "fuel",
+     "anker": "fuel"
+    }
+   ],
+   "deckt": [
+    "ansicht:fuel"
+   ],
+   "kontrollen": [],
+   "text": "Lohnbuchhaltung ouvre l'écran « Kraftstoff » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
    "id": "2026-11-26|k10-master-fahrgemeinschaft#deckung",
    "tag": "2026-11-26",
    "uhr": "2026-11-26T10:12",

@@ -31,6 +31,34 @@
    "text": "Geschäftsführung ouvre l'écran « Projekte & Nachträge » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-09|k10-lohn-lage#deckung",
+   "tag": "2026-12-09",
+   "uhr": "2026-12-09T09:06",
+   "akteur": {
+    "profil": "lohn",
+    "konto": "p-rolle-lohn"
+   },
+   "quelle": "deckung",
+   "herkunft": "releve/lohn.json#menue/lage",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "lohn",
+     "schirm": "lage",
+     "anker": "lage"
+    }
+   ],
+   "deckt": [
+    "ansicht:lage"
+   ],
+   "kontrollen": [],
+   "text": "Lohnbuchhaltung ouvre l'écran « Lage » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
    "id": "2026-12-09|k10-master-notation#deckung",
    "tag": "2026-12-09",
    "uhr": "2026-12-09T09:24",
@@ -85,6 +113,37 @@
    ],
    "kontrollen": [],
    "text": "Teamleiter ouvre l'écran « Kraftstoff » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-12-09|k10-lohn-tache-lohn-tag-ist-abgleich#deckung",
+   "tag": "2026-12-09",
+   "uhr": "2026-12-09T11:12",
+   "akteur": {
+    "profil": "lohn",
+    "konto": "p-rolle-lohn"
+   },
+   "quelle": "deckung",
+   "herkunft": "releve/lohn.json#aufgaben/lohn:tag:ist-abgleich",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "lohn",
+     "schirm": "abwesenheiten",
+     "anker": "abwesenheiten"
+    }
+   ],
+   "deckt": [
+    "ansicht:abwesenheiten"
+   ],
+   "kontrollen": [],
+   "aufgabe": [
+    "lohn:tag:ist-abgleich"
+   ],
+   "text": "Lohnbuchhaltung fait : Zeiterfassung : repérer les jours sans constat et les écarts Ist contre Plan, poser le décompte (abgerechnet als, minutes et euros) ou libérer l'Ist-Zeit (relevé K10, économie)."
   },
   {
    "id": "2026-12-09|k10-master-schulungen#deckung",

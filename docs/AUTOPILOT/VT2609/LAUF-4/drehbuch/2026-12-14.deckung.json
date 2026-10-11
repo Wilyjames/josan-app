@@ -31,6 +31,34 @@
    "text": "Geschäftsführung ouvre l'écran « Verlauf (wer hat was getan) » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-14|k10-lohn-bilanz#deckung",
+   "tag": "2026-12-14",
+   "uhr": "2026-12-14T09:36",
+   "akteur": {
+    "profil": "lohn",
+    "konto": "p-rolle-lohn"
+   },
+   "quelle": "deckung",
+   "herkunft": "releve/lohn.json#menue/bilanz",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "lohn",
+     "schirm": "bilanz",
+     "anker": "bilanz"
+    }
+   ],
+   "deckt": [
+    "ansicht:bilanz"
+   ],
+   "kontrollen": [],
+   "text": "Lohnbuchhaltung ouvre l'écran « Wochenbilanz » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
    "id": "2026-12-14|k10-master-abwesenheiten#deckung",
    "tag": "2026-12-14",
    "uhr": "2026-12-14T09:54",
@@ -85,6 +113,37 @@
    ],
    "kontrollen": [],
    "text": "Teamleiter ouvre l'écran « WhatsApp » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-12-14|k10-lohn-tache-lohn-monat-lohnabrechnungen-hochladen#deckung",
+   "tag": "2026-12-14",
+   "uhr": "2026-12-14T11:42",
+   "akteur": {
+    "profil": "lohn",
+    "konto": "p-rolle-lohn"
+   },
+   "quelle": "deckung",
+   "herkunft": "releve/lohn.json#aufgaben/lohn:monat:lohnabrechnungen-hochladen",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "lohn",
+     "schirm": "lohn",
+     "anker": "lohn"
+    }
+   ],
+   "deckt": [
+    "ansicht:lohn"
+   ],
+   "kontrollen": [],
+   "aufgabe": [
+    "lohn:monat:lohnabrechnungen-hochladen"
+   ],
+   "text": "Lohnbuchhaltung fait : Déposer la Lohnabrechnung PDF de chaque homme pour le mois : il est prévenu par une cloche et la lit dans son profil (relevé K10, économie)."
   },
   {
    "id": "2026-12-14|k10-master-qmcockpit#deckung",

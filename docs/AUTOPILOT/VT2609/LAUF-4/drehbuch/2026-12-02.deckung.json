@@ -87,6 +87,34 @@
    "text": "Teamleiter ouvre l'écran « Kosten & Erlöse » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-02|k10-lohn-todos#deckung",
+   "tag": "2026-12-02",
+   "uhr": "2026-12-02T10:30",
+   "akteur": {
+    "profil": "lohn",
+    "konto": "p-rolle-lohn"
+   },
+   "quelle": "deckung",
+   "herkunft": "releve/lohn.json#menue/todos",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "lohn",
+     "schirm": "todos",
+     "anker": "todos"
+    }
+   ],
+   "deckt": [
+    "ansicht:todos"
+   ],
+   "kontrollen": [],
+   "text": "Lohnbuchhaltung ouvre l'écran « Meine Aufgaben » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
    "id": "2026-12-02|k10-master-fzadac#deckung",
    "tag": "2026-12-02",
    "uhr": "2026-12-02T10:48",
