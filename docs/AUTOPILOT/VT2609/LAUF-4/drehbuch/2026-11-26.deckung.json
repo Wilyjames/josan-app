@@ -1,0 +1,90 @@
+{
+ "tag": "2026-11-26",
+ "quelle": "deckung",
+ "gesten": [
+  {
+   "id": "2026-11-26|k10-master-gfcockpit#deckung",
+   "tag": "2026-11-26",
+   "uhr": "2026-11-26T08:06",
+   "akteur": {
+    "profil": "master",
+    "konto": "p-rolle-master"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#master/menue/gfcockpit",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "master",
+     "schirm": "gfcockpit",
+     "anker": "gfcockpit"
+    }
+   ],
+   "deckt": [
+    "ansicht:gfcockpit"
+   ],
+   "kontrollen": [],
+   "text": "Administrator ouvre l'écran « Zahlen-Cockpit » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-11-26|k10-master-fahrgemeinschaft#deckung",
+   "tag": "2026-11-26",
+   "uhr": "2026-11-26T10:12",
+   "akteur": {
+    "profil": "master",
+    "konto": "p-rolle-master"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#master/menue/fahrgemeinschaft",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "master",
+     "schirm": "fahrgemeinschaft",
+     "anker": "fahrgemeinschaft"
+    }
+   ],
+   "deckt": [
+    "ansicht:fahrgemeinschaft"
+   ],
+   "kontrollen": [],
+   "text": "Administrator ouvre l'écran « Fahrgemeinschaft » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-11-26|k10-master-dokumentation#deckung",
+   "tag": "2026-11-26",
+   "uhr": "2026-11-26T12:18",
+   "akteur": {
+    "profil": "master",
+    "konto": "p-rolle-master"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#master/menue/dokumentation",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "master",
+     "schirm": "dokumentation",
+     "anker": "dokumentation"
+    }
+   ],
+   "deckt": [
+    "ansicht:dokumentation"
+   ],
+   "kontrollen": [],
+   "text": "Administrator ouvre l'écran « Dokumentation » et en consulte le contenu (relevé K10, économie)."
+  }
+ ]
+}

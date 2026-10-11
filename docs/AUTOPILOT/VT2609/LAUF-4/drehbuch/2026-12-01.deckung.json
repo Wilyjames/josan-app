@@ -1,0 +1,62 @@
+{
+ "tag": "2026-12-01",
+ "quelle": "deckung",
+ "gesten": [
+  {
+   "id": "2026-12-01|k10-master-cockpit#deckung",
+   "tag": "2026-12-01",
+   "uhr": "2026-12-01T08:36",
+   "akteur": {
+    "profil": "master",
+    "konto": "p-rolle-master"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#master/menue/cockpit",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "master",
+     "schirm": "cockpit",
+     "anker": "cockpit"
+    }
+   ],
+   "deckt": [
+    "ansicht:cockpit"
+   ],
+   "kontrollen": [],
+   "text": "Administrator ouvre l'écran « Cockpit » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-12-01|k10-master-fzfuehrerschein#deckung",
+   "tag": "2026-12-01",
+   "uhr": "2026-12-01T10:42",
+   "akteur": {
+    "profil": "master",
+    "konto": "p-rolle-master"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#master/menue/fzfuehrerschein",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "master",
+     "schirm": "fzfuehrerschein",
+     "anker": "fzfuehrerschein"
+    }
+   ],
+   "deckt": [
+    "ansicht:fzfuehrerschein"
+   ],
+   "kontrollen": [],
+   "text": "Administrator ouvre l'écran « Führerscheine » et en consulte le contenu (relevé K10, économie)."
+  }
+ ]
+}

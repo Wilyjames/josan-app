@@ -1,0 +1,62 @@
+{
+ "tag": "2026-12-14",
+ "quelle": "deckung",
+ "gesten": [
+  {
+   "id": "2026-12-14|k10-master-abwesenheiten#deckung",
+   "tag": "2026-12-14",
+   "uhr": "2026-12-14T09:54",
+   "akteur": {
+    "profil": "master",
+    "konto": "p-rolle-master"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#master/menue/abwesenheiten",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "master",
+     "schirm": "abwesenheiten",
+     "anker": "abwesenheiten"
+    }
+   ],
+   "deckt": [
+    "ansicht:abwesenheiten"
+   ],
+   "kontrollen": [],
+   "text": "Administrator ouvre l'écran « Abwesenheiten » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-12-14|k10-master-qmcockpit#deckung",
+   "tag": "2026-12-14",
+   "uhr": "2026-12-14T12:00",
+   "akteur": {
+    "profil": "master",
+    "konto": "p-rolle-master"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#master/menue/qmcockpit",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "master",
+     "schirm": "qmcockpit",
+     "anker": "qmcockpit"
+    }
+   ],
+   "deckt": [
+    "ansicht:qmcockpit"
+   ],
+   "kontrollen": [],
+   "text": "Administrator ouvre l'écran « QM-Übersicht » et en consulte le contenu (relevé K10, économie)."
+  }
+ ]
+}

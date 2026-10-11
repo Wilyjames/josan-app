@@ -1,0 +1,62 @@
+{
+ "tag": "2026-12-11",
+ "quelle": "deckung",
+ "gesten": [
+  {
+   "id": "2026-12-11|k10-master-durchfuehrung#deckung",
+   "tag": "2026-12-11",
+   "uhr": "2026-12-11T09:36",
+   "akteur": {
+    "profil": "master",
+    "konto": "p-rolle-master"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#master/menue/durchfuehrung",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "master",
+     "schirm": "durchfuehrung",
+     "anker": "durchfuehrung"
+    }
+   ],
+   "deckt": [
+    "ansicht:durchfuehrung"
+   ],
+   "kontrollen": [],
+   "text": "Administrator ouvre l'écran « Durchführung » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-12-11|k10-master-psakleidung#deckung",
+   "tag": "2026-12-11",
+   "uhr": "2026-12-11T11:42",
+   "akteur": {
+    "profil": "master",
+    "konto": "p-rolle-master"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#master/menue/psakleidung",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "master",
+     "schirm": "psakleidung",
+     "anker": "psakleidung"
+    }
+   ],
+   "deckt": [
+    "ansicht:psakleidung"
+   ],
+   "kontrollen": [],
+   "text": "Administrator ouvre l'écran « PSA & Kleidung » et en consulte le contenu (relevé K10, économie)."
+  }
+ ]
+}

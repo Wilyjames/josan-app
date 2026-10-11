@@ -1,0 +1,62 @@
+{
+ "tag": "2026-12-13",
+ "quelle": "deckung",
+ "gesten": [
+  {
+   "id": "2026-12-13|k10-master-antr#deckung",
+   "tag": "2026-12-13",
+   "uhr": "2026-12-13T09:48",
+   "akteur": {
+    "profil": "master",
+    "konto": "p-rolle-master"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#master/menue/antr",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "master",
+     "schirm": "antr",
+     "anker": "antr"
+    }
+   ],
+   "deckt": [
+    "ansicht:antr"
+   ],
+   "kontrollen": [],
+   "text": "Administrator ouvre l'écran « Anträge » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-12-13|k10-master-lohnmonat#deckung",
+   "tag": "2026-12-13",
+   "uhr": "2026-12-13T11:54",
+   "akteur": {
+    "profil": "master",
+    "konto": "p-rolle-master"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#master/menue/lohnmonat",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "master",
+     "schirm": "lohnmonat",
+     "anker": "lohnmonat"
+    }
+   ],
+   "deckt": [
+    "ansicht:lohnmonat"
+   ],
+   "kontrollen": [],
+   "text": "Administrator ouvre l'écran « Lohn-Monat » et en consulte le contenu (relevé K10, économie)."
+  }
+ ]
+}
