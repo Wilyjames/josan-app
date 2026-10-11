@@ -157,7 +157,12 @@ describe("LAUF 4 · K10 · le travail de chaque profil (Wortlaut 545)", () => {
       if (p === "mitarbeiter") { if (!/^p-vt2609-m(0[1-9]|1[0-5])$/.test(g.akteur.konto)) faux.push(`${g.id} : compte ${g.akteur.konto}`); }
       else if (g.akteur && g.akteur.konto !== kontoVon(p)) faux.push(`${g.id} : compte ${g.akteur.konto} pour ${p}`);
       for (const v of g.nach || []) if (!DECKUNG_IDS.has(v)) faux.push(`${g.id} : nach hors du lot ${v}`);
-      if (g.tor && !TORE.has(g.tor)) faux.push(`${g.id} : porte inconnue du Gate Sweep ${g.tor}`);
+      if (g.tor && !TORE.has(g.tor)) {
+        // Une écriture que le Gate Sweep n'inventorie pas (spiegelSchreiben du Mitarbeiter…) nomme sa source.
+        const q = String(g.torQuelle || "").match(/^(src\/[^:]+):(\d+)/);
+        if (!q) faux.push(`${g.id} : porte inconnue du Gate Sweep ${g.tor}, sans torQuelle`);
+        else if (!existsSync(join(RACINE, q[1])) || zeilen(q[1]).length < +q[2]) faux.push(`${g.id} : torQuelle introuvable ${g.torQuelle}`);
+      }
     }
     expect(faux).toEqual([]);
   });
