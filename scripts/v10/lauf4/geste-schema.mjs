@@ -26,6 +26,22 @@ export const DREHBUCH_DIR = join(RACINE, "docs", "AUTOPILOT", "VT2609", "LAUF-4"
 /** La fenêtre : trois semaines, du jeudi 26.11 au mercredi 16.12.2026 (clause 542). */
 export const FENSTER = Object.freeze({ von: "2026-11-26", bis: "2026-12-16", j0: "2026-11-25" });
 
+/**
+ * Les jours d'hiver ciblés, après les 21 jours (décision de Wilfrid du 11.10.2026
+ * au soir, après la clause 546 : « 21 jours avec les jours d'hiver ciblés »).
+ * Ils ne jouent que ce qui n'arrive jamais avant le 16.12 : Noël et ses Feiertage
+ * (le 26.12 tombe un samedi), la fin de l'année, la reprise et le changement
+ * d'année (report d'Urlaub, conditions datées du 01.01), la clôture de décembre
+ * au troisième jour ouvré comme celle de novembre le 03.12, et une correction
+ * après cette seconde clôture. Les jours entre deux ne sont pas joués.
+ */
+export const WINTERTAGE = Object.freeze([
+  "2026-12-24", "2026-12-25", "2026-12-26", "2026-12-31", "2027-01-04", "2027-01-06", "2027-01-07",
+]);
+
+/** Un jour appartient au test : dans les 21 jours, ou l'un des jours d'hiver ciblés. */
+export const imFenster = (tag) => (tag >= FENSTER.von && tag <= FENSTER.bis) || WINTERTAGE.includes(tag);
+
 /** Les sources d'un fichier de jour ; chacune appartient à UN lot. */
 export const QUELLEN = Object.freeze([
   "v3",          // conversion des 1 164 gestes en prose du Drehbuch v3 (jours 1 à 14)
@@ -89,8 +105,8 @@ export function pruefeGeste(g, ort = "") {
   if (!g || typeof g !== "object") { nenne("le geste n'est pas un objet"); return f; }
   for (const k of ["id", "tag", "uhr", "akteur", "quelle", "text", "erwartet", "deckt"])
     if (g[k] === undefined || g[k] === null || g[k] === "") nenne(`champ obligatoire absent : ${k}`);
-  if (g.tag && (!DATUM.test(g.tag) || g.tag < FENSTER.von || g.tag > FENSTER.bis))
-    nenne(`tag hors de la fenêtre ${FENSTER.von} à ${FENSTER.bis} : ${g.tag}`);
+  if (g.tag && (!DATUM.test(g.tag) || !imFenster(g.tag)))
+    nenne(`tag hors de la fenêtre ${FENSTER.von} à ${FENSTER.bis} et des jours d'hiver ciblés : ${g.tag}`);
   if (g.uhr && (!UHR.test(g.uhr) || !g.uhr.startsWith(g.tag || "?")))
     nenne(`uhr doit être « AAAA-MM-JJTHH:MM » du même jour que tag : ${g.uhr}`);
   if (g.id && g.tag && !String(g.id).startsWith(g.tag + "|")) nenne("l'id commence par le tag et une barre");
