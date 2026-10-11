@@ -31,6 +31,37 @@
    "text": "Verwaltung ouvre l'écran « Kosten » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-16|k10-kraftstoff-tache-kraftstoff-monat-dokumentation#deckung",
+   "tag": "2026-12-16",
+   "uhr": "2026-12-16T09:12",
+   "akteur": {
+    "profil": "kraftstoff",
+    "konto": "p-rolle-kraftstoff"
+   },
+   "quelle": "deckung",
+   "herkunft": "releve/kraftstoff.json#aufgaben/kraftstoff:monat:dokumentation",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "kraftstoff",
+     "schirm": "dokumentation",
+     "anker": "dokumentation"
+    }
+   ],
+   "deckt": [
+    "ansicht:dokumentation"
+   ],
+   "kontrollen": [],
+   "aufgabe": [
+    "kraftstoff:monat:dokumentation"
+   ],
+   "text": "Kraftstoff fait : Documentation mensuelle de l'Abteilung Kraftstoff produire (PDF, ZIP avec pièces), l'envoyer à la Geschäftsführung ou au Teamleiter et l'archiver (relevé K10, économie)."
+  },
+  {
    "id": "2026-12-16|k10-gf-showroom#deckung",
    "tag": "2026-12-16",
    "uhr": "2026-12-16T09:30",

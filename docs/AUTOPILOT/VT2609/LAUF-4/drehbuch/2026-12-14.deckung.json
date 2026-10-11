@@ -31,6 +31,37 @@
    "text": "Verwaltung ouvre l'écran « Urlaub » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-14|k10-kraftstoff-tache-kraftstoff-tag-tagesbericht#deckung",
+   "tag": "2026-12-14",
+   "uhr": "2026-12-14T09:00",
+   "akteur": {
+    "profil": "kraftstoff",
+    "konto": "p-rolle-kraftstoff"
+   },
+   "quelle": "deckung",
+   "herkunft": "releve/kraftstoff.json#aufgaben/kraftstoff:tag:tagesbericht",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "kraftstoff",
+     "schirm": "todos",
+     "anker": "todos"
+    }
+   ],
+   "deckt": [
+    "ansicht:todos"
+   ],
+   "kontrollen": [],
+   "aufgabe": [
+    "kraftstoff:tag:tagesbericht"
+   ],
+   "text": "Kraftstoff fait : Tagesbericht de l'Abteilung Kraftstoff envoyer à la direction (GF, Teamleiter, Admin), en fin de journée (relevé K10, économie)."
+  },
+  {
    "id": "2026-12-14|k10-gf-verlauf#deckung",
    "tag": "2026-12-14",
    "uhr": "2026-12-14T09:18",

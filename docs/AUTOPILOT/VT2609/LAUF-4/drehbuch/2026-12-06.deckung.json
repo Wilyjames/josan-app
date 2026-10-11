@@ -3,6 +3,34 @@
  "quelle": "deckung",
  "gesten": [
   {
+   "id": "2026-12-06|k10-kraftstoff-dokumentation#deckung",
+   "tag": "2026-12-06",
+   "uhr": "2026-12-06T08:12",
+   "akteur": {
+    "profil": "kraftstoff",
+    "konto": "p-rolle-kraftstoff"
+   },
+   "quelle": "deckung",
+   "herkunft": "releve/kraftstoff.json#menue/dokumentation",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "kraftstoff",
+     "schirm": "dokumentation",
+     "anker": "dokumentation"
+    }
+   ],
+   "deckt": [
+    "ansicht:dokumentation"
+   ],
+   "kontrollen": [],
+   "text": "Kraftstoff ouvre l'écran « Dokumentation » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
    "id": "2026-12-06|k10-gf-loehne#deckung",
    "tag": "2026-12-06",
    "uhr": "2026-12-06T08:30",

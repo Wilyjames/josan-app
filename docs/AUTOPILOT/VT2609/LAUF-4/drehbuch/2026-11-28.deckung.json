@@ -339,6 +339,34 @@
    "text": "Verwaltung ouvre l'écran « Lage » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-11-28|k10-kraftstoff-monat#deckung",
+   "tag": "2026-11-28",
+   "uhr": "2026-11-28T16:24",
+   "akteur": {
+    "profil": "kraftstoff",
+    "konto": "p-rolle-kraftstoff"
+   },
+   "quelle": "deckung",
+   "herkunft": "releve/kraftstoff.json#menue/monat",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "kraftstoff",
+     "schirm": "monat",
+     "anker": "monat"
+    }
+   ],
+   "deckt": [
+    "ansicht:monat"
+   ],
+   "kontrollen": [],
+   "text": "Kraftstoff ouvre l'écran « Monat & Statistik » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
    "id": "2026-11-28|k10-gf-urlaubverw#deckung",
    "tag": "2026-11-28",
    "uhr": "2026-11-28T16:42",

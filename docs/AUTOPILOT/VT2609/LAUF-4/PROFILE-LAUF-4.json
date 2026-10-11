@@ -1,5 +1,5 @@
 {
- "erzeugt": "2026-10-11T22:34:20.921Z",
+ "erzeugt": "2026-10-11T22:34:30.856Z",
  "fenster": {
   "von": "2026-11-26",
   "bis": "2026-12-16"
@@ -10671,6 +10671,1711 @@
     {
      "datei": "src/modules/fahrgemeinschaft/components/FgNichtOptimiert.jsx:23",
      "befund": "Sans objet pour fuhrpark (la cloche va à kraftstoff) mais même schéma : prioritaet « warnung » est inconnue de istOffen (src/modules/notifications/logic.js:216-222, commentaire 37-39 « non décidé »), la cloche tombe dans Infos et jamais dans Zu erledigen."
+    },
+    {
+     "datei": "src/modules/datencenter/repository.js:364",
+     "befund": "tore.json liste datencenterRepository.dokumentSetzen et bearbStatusSetzen comme lecture sans garde alors que le façade est enveloppé par torWache(dateien) (src/modules/datencenter/repository.js:364-368) : le balayage sous-compte deux portes d'écriture."
+    }
+   ]
+  },
+  "kraftstoff": {
+   "drole": "kraftstoff",
+   "konto": "p-rolle-kraftstoff",
+   "label": "Kraftstoff",
+   "start": "lage",
+   "metier": "fuel",
+   "menue": [
+    {
+     "view": "lage",
+     "label": "Lage",
+     "gruppe": "SMART",
+     "komponente": "Lage (alias LageSchirm)",
+     "datei": "src/modules/smart/components/Lage.jsx",
+     "renderZeile": "src/legacy/App.jsx:5626",
+     "funktionell": true,
+     "befund": "",
+     "kannSchreiben": [
+      {
+       "tor": "dossierRepository.entscheiden",
+       "was": "Dossier du Kompass trancher (src/legacy/App.jsx:4879, dossierGeste art entscheiden)"
+      },
+      {
+       "tor": "dossierRepository.aufschieben",
+       "was": "Dossier reporter avec motif (src/legacy/App.jsx:4880)"
+      },
+      {
+       "tor": "dossierRepository.loesungBestaetigen",
+       "was": "Solution constatée d'un dossier confirmer (src/legacy/App.jsx:4881)"
+      },
+      {
+       "tor": "dossierRepository.wiederOeffnen",
+       "was": "Dossier clos rouvrir (src/legacy/App.jsx:4882)"
+      },
+      {
+       "tor": "dossierRepository.weitergeben",
+       "was": "Dossier passer à un autre profil (src/legacy/App.jsx:4883)"
+      }
+     ],
+     "nurLesen": "Salutation, Kompass, quatre horizons, sept dimensions, Dossiers, ordres à Josan. Règles propres : Kraftstoff-Anfrage offen et Tankbeleg fehlt (menu Kraftstoff), src/lib/entscheidungen.js:282 et 290 ; les règles TÜV et Führerschein s'y ajoutent parce que ses écrans Fuhrpark sont atteignables (entscheidungenFuer filtre par cible atteignable, src/lib/entscheidungen.js:1245). Pas de bilan (src/legacy/App.jsx:4534).",
+     "verweigert": [],
+     "v3": []
+    },
+    {
+     "view": "assistent",
+     "label": "Josan-Assistent",
+     "gruppe": "SMART",
+     "komponente": "AssistentFrage (+ KatalogSchirm)",
+     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
+     "renderZeile": "src/legacy/App.jsx:5899",
+     "funktionell": true,
+     "befund": "",
+     "kannSchreiben": [
+      {
+       "tor": "notificationsRepository.sende",
+       "was": "Ordre « Erinnere … » ou « Schick … » exécuté après le oui : cloche envoyée à la personne compétente (lib/assistent/geste.js, tueren.sende, src/legacy/App.jsx:5904)"
+      }
+     ],
+     "nurLesen": "Question (tapée ou dictée) vers le Faktenraum, réponse en blocs, favoris et historique sur l'appareil, catalogue « Was kann ich dich fragen » (KatalogSchirm, src/legacy/App.jsx:5936). Le Wörterbuch n'est rendu que pour master et chefin (src/legacy/App.jsx:5937), donc absent ici.",
+     "verweigert": [
+      {
+       "tor": "planungRepository.writeWeekZusammengefuehrt",
+       "bereich": "plan",
+       "motif": "Ordre « Plane … » : la porte planSchreiben (src/legacy/App.jsx:5915-5921) n'a aucune garde de droit avant updateWeek (src/lib/assistent/planTuer.js, aucun darfSchreiben), le refus tombe à la porte : Keine Berechtigung: Rolle „kraftstoff“ hat kein Schreibrecht „Einsatztabelle“, suivi de « den Plan schreibt die Einsatzplanung » (src/data/repositories/planung.js:603). Lu, non exécuté."
+      }
+     ],
+     "v3": []
+    },
+    {
+     "view": "monat",
+     "label": "Monat & Statistik",
+     "gruppe": "STEUERUNG",
+     "komponente": "MonatView",
+     "datei": "src/legacy/App.jsx",
+     "renderZeile": "src/legacy/App.jsx:5666",
+     "funktionell": true,
+     "befund": "",
+     "kannSchreiben": [],
+     "nurLesen": "Einsätze, Netto-Stunden, Lohnsumme (brutto, geschätzt), tableau Mitarbeiter avec Verdienst €, Funktionen, Top-Baustellen, Status (src/legacy/App.jsx:12136-12281), plus l'état du Monatsabschluss en lecture (MonatsAbschluss avec nurZustand, src/legacy/App.jsx:12282). Aucun bouton de clôture ni de réouverture : darfSchliessen = domaine abschluss (master, chefin, lohn), src/modules/abschluss/components/MonatsAbschluss.jsx:116, 310, 329, 419.",
+     "verweigert": [],
+     "v3": []
+    },
+    {
+     "view": "plan",
+     "label": "Wochenplan",
+     "gruppe": "PLANUNG",
+     "komponente": "PlanEdit",
+     "datei": "src/legacy/App.jsx",
+     "renderZeile": "src/legacy/App.jsx:5667",
+     "funktionell": true,
+     "befund": "",
+     "kannSchreiben": [],
+     "nurLesen": "Wochenplan complet en lecture seule ; bandeau « Deine Spalte: mit Auto 🚗 (im Kasten-Detail änderbar) » (src/legacy/App.jsx:10852-10853) ; MitAutoRecap des Kraftstoff-Bereichs.",
+     "verweigert": [
+      {
+       "tor": "planungRepository.writeWeekZusammengefuehrt",
+       "bereich": "plan",
+       "motif": "La case « Auto » est active pour kraftstoff (src/legacy/App.jsx:7441 kannAuto, 10638 disabled={nurLesen&&!kannAuto}, mutAuto 7924) et part par updateWeek vers writeWeekZusammengefuehrt ; planRechtFehler n'exempte que les colonnes LN et Material (src/data/repositories/planung.js:554, 574, 595-600), pas « mit Auto » : Keine Berechtigung: Rolle „kraftstoff“ hat kein Schreibrecht „Einsatztabelle“, suivi de « den Plan schreibt die Einsatzplanung » (src/data/repositories/planung.js:603). Lu, non exécuté."
+      }
+     ],
+     "v3": []
+    },
+    {
+     "view": "quartal",
+     "label": "Wochen-Übersicht",
+     "gruppe": "PLANUNG",
+     "komponente": "QuartalView",
+     "datei": "src/legacy/App.jsx",
+     "renderZeile": "src/legacy/App.jsx:5674",
+     "funktionell": true,
+     "befund": "",
+     "kannSchreiben": [],
+     "nurLesen": "Matrice Mitarbeiter x Wochen (Schichten et heures), archive des semaines de plus de 8 semaines (src/legacy/App.jsx:12289-12360). Un clic sur une KW ouvre le Wochenplan.",
+     "verweigert": [
+      {
+       "tor": "planungRepository.writeIndex",
+       "bereich": "plan",
+       "motif": "Les colonnes « ＋ KW » (src/legacy/App.jsx:12344, anlegen passé à tous, src/legacy/App.jsx:5674-5675) créent une semaine par addWeek (src/legacy/App.jsx:2561) puis persistAll (src/legacy/App.jsx:2247-2250) : Keine Berechtigung: Rolle „Kraftstoff“ darf im Bereich „Einsatztabelle“ nicht schreiben (src/lib/torwache.js:80-81)"
+      },
+      {
+       "tor": "planungRepository.writeWeek",
+       "bereich": "plan",
+       "motif": "Même geste, deuxième porte de persistAll (src/legacy/App.jsx:2251-2253) : Keine Berechtigung: Rolle „kraftstoff“ hat kein Schreibrecht „Einsatztabelle“, suivi de « den Plan schreibt die Einsatzplanung » (src/data/repositories/planung.js:603). La semaine s'affiche d'abord (setData optimiste, src/legacy/App.jsx:2566-2572), le toast d'échec suit. Lu, non exécuté."
+      }
+     ],
+     "v3": []
+    },
+    {
+     "view": "bilanz",
+     "label": "Wochenbilanz",
+     "gruppe": "PLANUNG",
+     "komponente": "Bilanz (+ FuelSec pour la section 04)",
+     "datei": "src/legacy/App.jsx",
+     "renderZeile": "src/legacy/App.jsx:5676",
+     "funktionell": true,
+     "befund": "",
+     "kannSchreiben": [],
+     "nurLesen": "Sections 01, 02, 03, 05, 09 et 04 Auto · Kraftstoff (BILANZ_SECS.kraftstoff = socle + 04). La section 04 est rendue sans drole, sans setStammdaten et sans anfragen (src/legacy/App.jsx:11986) : les paramètres canParam (src/legacy/App.jsx:12072) ne s'affichent donc jamais ici, et les Anfragen genehmigten n'entrent pas dans cette table.",
+     "verweigert": [],
+     "v3": []
+    },
+    {
+     "view": "postfach",
+     "label": "Baustellen-Postfach",
+     "gruppe": "PLANUNG",
+     "komponente": "BaustellenPostfach",
+     "datei": "src/modules/dateien/components/BaustellenPostfach.jsx",
+     "renderZeile": "src/legacy/App.jsx:5865",
+     "funktionell": true,
+     "befund": "",
+     "kannSchreiben": [
+      {
+       "tor": "kraftstoffRepository.tankbelegDirektAnlegen",
+       "was": "Tankbeleg direkt déposer pour un chantier (montant, note, fichier) : canTank vrai (src/modules/dateien/components/BaustellenPostfach.jsx:86, 345)"
+      },
+      {
+       "tor": "lnManagementRepository.tankbelegMehrfachZuordnen",
+       "was": "Tankbeleg déposé rattacher à toutes les Baustellen de la période ou de l'A-Nummer (src/modules/dateien/components/BaustellenPostfach.jsx:349)"
+      },
+      {
+       "tor": "kraftstoffRepository.tankbelegDirektLoeschen",
+       "was": "Tankbeleg direct retirer vers le Papierkorb avec motif obligatoire (src/modules/dateien/components/BaustellenPostfach.jsx:1014 ; bouton 1274)"
+      },
+      {
+       "tor": "lnManagementRepository.tankbelegDateiLoeschen",
+       "was": "Fichier du Tankbeleg détacher lors du retrait (src/modules/dateien/components/BaustellenPostfach.jsx:1018)"
+      },
+      {
+       "tor": "lnManagementRepository.tankbelegAufheben",
+       "was": "Zuordnung d'un Tankbeleg à ce chantier lever, avec motif (src/modules/dateien/components/BaustellenPostfach.jsx:1023)"
+      },
+      {
+       "tor": "lnPostfachRepository.prioritaetSetzen",
+       "was": "Priorität d'un dossier LN changer avec motif (src/modules/ln/components/LnPostfach.jsx:434, 562)"
+      },
+      {
+       "tor": "lnPostfachRepository.kwSchliessen",
+       "was": "Semaine documentaire fermer (src/modules/ln/components/LnPostfach.jsx:385, 1082)"
+      },
+      {
+       "tor": "dokumentAblage.zuordnen",
+       "was": "Baustelle et Leistungszeitraum d'un LN confirmer (src/modules/ln/components/LnPostfach.jsx:355, 603)"
+      },
+      {
+       "tor": "dokumentAblage.freigeben",
+       "was": "Fassung geprüft freigeben (src/modules/ln/components/LnPostfach.jsx:608-615)"
+      },
+      {
+       "tor": "dokumentAblage.akzeptieren",
+       "was": "LN annehmen (src/modules/ln/components/LnPostfach.jsx:628)"
+      },
+      {
+       "tor": "dokumentAblage.papierLnAnlegen",
+       "was": "Papier-Leistungsnachweis anlegen (src/modules/ln/components/LnPostfach.jsx:372, 849-857)"
+      }
+     ],
+     "nurLesen": "Dossier chantier en lecture ; seule catégorie documentaire éditable : Tankbeleg (DARF_TANK inclut kraftstoff, src/modules/dateien/components/BaustellenPostfach.jsx:86). LN, Rechnung et Foto restent fermés dans le panneau (DARF_LN, DARF_RECH, DARF_FOTO, lignes 84-92), mais le LN-Postfach intégré reste actif parce que postfachRechte juge sur le domaine dateien seul (src/modules/ln/postfachFile.js:382-400).",
+     "verweigert": [
+      {
+       "tor": "dokumentAblage.archivieren",
+       "bereich": "dokument_archivieren",
+       "motif": "Le bouton d'archivage du LN-Postfach est activé par postfachRechte (domaine dateien, src/modules/ln/components/LnPostfach.jsx:644) mais la porte demande dokument_archivieren (master, chefin) : Keine Berechtigung: Rolle „Kraftstoff“ darf im Bereich „Leistungsnachweis archivieren“ nicht schreiben (src/lib/torwache.js:80-81). Lu, non exécuté."
+      }
+     ],
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-30/kraftstoff/10",
+      "DREHBUCH-14-TAGE.json#2026-12-04/kraftstoff/2"
+     ]
+    },
+    {
+     "view": "datencenter",
+     "label": "Datencenter",
+     "gruppe": "PLANUNG",
+     "komponente": "DatencenterView",
+     "datei": "src/modules/datencenter/components/DatencenterView.jsx",
+     "renderZeile": "src/legacy/App.jsx:5861",
+     "funktionell": true,
+     "befund": "",
+     "kannSchreiben": [
+      {
+       "tor": "datencenterRepository.dokumentSetzen",
+       "was": "Pièce renommer, reclasser, retirer ou restaurer dans la couche document (src/modules/datencenter/components/DatencenterView.jsx:241, 245, 345 ; porte gardée par torWache dateien, src/modules/datencenter/repository.js:367)"
+      },
+      {
+       "tor": "datencenterRepository.bearbStatusSetzen",
+       "was": "Poser l'état de traitement d'une pièce par le menu « Stand » (src/modules/datencenter/components/DatencenterView.jsx:316 ; délègue à dateienRepository.statusSetzen)"
+      },
+      {
+       "tor": "dateienRepository.statusEntfernen",
+       "was": "Retirer entièrement l'état de traitement, motif obligatoire (src/modules/datencenter/components/DatencenterView.jsx:278, 308)"
+      },
+      {
+       "tor": "datencenterRepository.unterlageAnfordern",
+       "was": "Réclamer une pièce à son porteur depuis le dialogue Prüfen (src/modules/datencenter/components/DatencenterView.jsx:699)"
+      },
+      {
+       "tor": "dokumentregisterZeigerRepository.vorschlagBestaetigen",
+       "was": "Situationen : confirmer une proposition de Zeiger (src/modules/datencenter/components/DatencenterSituationen.jsx:53)"
+      },
+      {
+       "tor": "dokumentregisterZeigerRepository.vorschlagVerwerfen",
+       "was": "Situationen : rejeter une proposition de Zeiger avec motif (src/modules/datencenter/components/DatencenterSituationen.jsx:67)"
+      },
+      {
+       "tor": "datencenterRepository.einstellungenSpeichern",
+       "was": "Ordre des catégories et tri (src/modules/datencenter/components/DatencenterView.jsx:370-377 ; src/modules/datencenter/hooks.js:174)"
+      }
+     ],
+     "nurLesen": "Trois regards (Dokumente, Dossiers, Situationen), fiche, Nachweis-Paket, recherche texte intégral. « Mein Bereich » de kraftstoff : catégories Tankbelege et Kraftstoff-Anfragen (src/modules/datencenter/logic.js:39-40) ; « Ganzes Haus » ouvre le reste sauf les catégories confidentielles.",
+     "verweigert": [],
+     "v3": []
+    },
+    {
+     "view": "fuel",
+     "label": "Kraftstoff",
+     "gruppe": "PLANUNG",
+     "komponente": "KraftstoffFuelView (KraftstoffLeitstand + KraftstoffView)",
+     "datei": "src/modules/kraftstoff/components/KraftstoffLeitstand.jsx",
+     "renderZeile": "src/legacy/App.jsx:5677",
+     "funktionell": true,
+     "befund": "",
+     "kannSchreiben": [
+      {
+       "tor": "kraftstoffRepository.annehmen",
+       "was": "Anfragen : ✓ Annehmen (Betrag freigeben, Baustellen einschränken) ; actif seulement après ouverture du Beleg hochgeladen (src/modules/kraftstoff/components/LeitstandAnfragen.jsx:140, 421)"
+      },
+      {
+       "tor": "kraftstoffRepository.ablehnen",
+       "was": "Anfragen : ✕ Ablehnen avec motif (src/modules/kraftstoff/components/LeitstandAnfragen.jsx:169, 424)"
+      },
+      {
+       "tor": "kraftstoffRepository.anfrageWiederOeffnen",
+       "was": "↩ Entscheidung zurücknehmen : un refus rouvrir (src/modules/kraftstoff/components/LeitstandAnfragen.jsx:624)"
+      },
+      {
+       "tor": "kraftstoffRepository.freigabeKorrigieren",
+       "was": "✎ Freigegeben korrigieren : le montant libéré (src/modules/kraftstoff/components/LeitstandAnfragen.jsx:624)"
+      },
+      {
+       "tor": "kraftstoffRepository.belegPruefen",
+       "was": "Belege & Konten : Prüfung (Eingabe behalten, OCR übernehmen, Korrigieren) avec écart nommé (src/modules/kraftstoff/components/LeitstandBelege.jsx:57, 69, 338)"
+      },
+      {
+       "tor": "kraftstoffRepository.pruefungWiederOeffnen",
+       "was": "↩ Prüfung wieder öffnen (src/modules/kraftstoff/components/LeitstandBelege.jsx:356)"
+      },
+      {
+       "tor": "kraftstoffRepository.erinnern",
+       "was": "🔔 Erinnern : relance du Beleg manquant à l'homme (src/modules/kraftstoff/components/LeitstandBelege.jsx:225)"
+      },
+      {
+       "tor": "kraftstoffRepository.belegverlustErfassen",
+       "was": "🚫 Beleg verloren erfassen (limite mensuelle, motif) (src/modules/kraftstoff/components/LeitstandBelege.jsx:215)"
+      },
+      {
+       "tor": "kraftstoffRepository.belegverlustZuruecknehmen",
+       "was": "↩ Belegverlust zurücknehmen (src/modules/kraftstoff/components/LeitstandBelege.jsx:292)"
+      },
+      {
+       "tor": "kraftstoffRepository.bewegungStornieren",
+       "was": "↩ Buchung zurücknehmen : dette « argent manquant » posée par erreur (src/modules/kraftstoff/components/LeitstandBelege.jsx:309)"
+      },
+      {
+       "tor": "kraftstoffRepository.chatSenden",
+       "was": "Répondre dans le fil d'un Tankbeleg (src/modules/kraftstoff/components/TransaktionsChat.jsx:28, 45 ; src/modules/kraftstoff/components/LeitstandBelege.jsx:362)"
+      },
+      {
+       "tor": "kraftstoffRepository.aufrechnungFreischalten",
+       "was": "Aufrechnung : case à cocher par Mitarbeiter, compensation avec le Lohn (src/modules/kraftstoff/components/LeitstandBelege.jsx:509)"
+      },
+      {
+       "tor": "kraftstoffRepository.lohnabzugVorschlagen",
+       "was": "💶 Vom Lohn abziehen : proposer une retenue au Lohn, avec montant et raison (src/modules/kraftstoff/components/LeitstandBelege.jsx:527)"
+      },
+      {
+       "tor": "kraftstoffRepository.tankbelegWiederherstellen",
+       "was": "Papierkorb : Tankbeleg wiederherstellen avec motif (src/modules/kraftstoff/components/LeitstandBelege.jsx:441)"
+      },
+      {
+       "tor": "kraftstoffRepository.rueckzahlungAnfordern",
+       "was": "Rückzahlungen : ↩ Rückzahlung anfordern (src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx:85)"
+      },
+      {
+       "tor": "kraftstoffRepository.rueckzahlungErledigen",
+       "was": "Rückzahlungen : ✓ Zurückgezahlt ou ⚖ Mit Lohn aufgerechnet (src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx:68, 91)"
+      },
+      {
+       "tor": "kraftstoffRepository.vorschussFehlend",
+       "was": "Rückzahlungen : ✗ Nicht zurückgezahlt vers le compte « fehlendes Geld » (src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx:64)"
+      },
+      {
+       "tor": "kraftstoffRepository.rueckzahlungWiederOeffnen",
+       "was": "↩ Rückzahlung wieder öffnen (src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx:232)"
+      },
+      {
+       "tor": "lnManagementRepository.tankbelegZuordnen",
+       "was": "Zuordnung : 🛠 Zuordnen d'un Tankbeleg à un chantier, ou 🔗 Vorschlag übernehmen / Alle automatischen Vorschläge übernehmen (src/legacy/App.jsx:14523 ; src/modules/kraftstoff/components/LeitstandZuordnung.jsx:65, 74, 84)"
+      },
+      {
+       "tor": "lnManagementRepository.tankbelegAufheben",
+       "was": "Zuordnung : ✕ Zuordnung aufheben, motif obligatoire (src/legacy/App.jsx:14537 ; src/modules/kraftstoff/components/LeitstandZuordnung.jsx:92)"
+      },
+      {
+       "tor": "kraftstoffRepository.verbrauchRegelnSpeichern",
+       "was": "Verbrauch : seuil d'alerte en pourcent régler (src/modules/kraftstoff/components/VerbrauchWoche.jsx:80)"
+      },
+      {
+       "tor": "notificationsRepository.sendeAlle",
+       "was": "Verbrauch : cloche d'alerte au dépassement du seuil (src/modules/kraftstoff/components/VerbrauchWoche.jsx:217)"
+      }
+     ],
+     "nurLesen": "Leitstand : bandeau rouge « Tankbeleg(e) FEHLEN, Geld ist ausgezahlt » (LeitstandKopf, src/modules/kraftstoff/components/KraftstoffLeitstand.jsx:78-91), alarme de seuil Verbrauch, six onglets (Anfragen, Belege & Konten, Zuordnung, Rückzahlungen, Verbrauch, Bericht avec Abweichungen Vorschlag gegen gesendet), bandeau « FAHRGEMEINSCHAFT WIDERSPRICHT ANFRAGEN » (src/legacy/App.jsx:14556). Auswertung : Woche (FuelSec et MitAutoRecap), Verlauf & Bericht (Prognose, tableau semaine par semaine, bericht WhatsApp à la Chefin), Adressen (src/legacy/App.jsx:14625-14840). Écrit aussi sans porte tore.json : Auswertung berechnen (state fuelwk, calcFuelWeek src/legacy/App.jsx:14638), Monats-Budget, paramètres Verbrauch/Preis et adresses de chantier par setStammdaten (src/legacy/App.jsx:14636, 14817 ; 12072).",
+     "verweigert": [],
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-26/kraftstoff/0",
+      "DREHBUCH-14-TAGE.json#2026-11-26/kraftstoff/1",
+      "DREHBUCH-14-TAGE.json#2026-11-26/kraftstoff/2",
+      "DREHBUCH-14-TAGE.json#2026-11-26/kraftstoff/3",
+      "DREHBUCH-14-TAGE.json#2026-11-26/kraftstoff/4",
+      "DREHBUCH-14-TAGE.json#2026-11-26/kraftstoff/5",
+      "DREHBUCH-14-TAGE.json#2026-11-26/kraftstoff/6",
+      "DREHBUCH-14-TAGE.json#2026-11-26/kraftstoff/7",
+      "DREHBUCH-14-TAGE.json#2026-11-26/kraftstoff/8",
+      "DREHBUCH-14-TAGE.json#2026-11-27/kraftstoff/0",
+      "DREHBUCH-14-TAGE.json#2026-11-27/kraftstoff/1",
+      "DREHBUCH-14-TAGE.json#2026-11-27/kraftstoff/2",
+      "DREHBUCH-14-TAGE.json#2026-11-27/kraftstoff/3",
+      "DREHBUCH-14-TAGE.json#2026-11-27/kraftstoff/4",
+      "DREHBUCH-14-TAGE.json#2026-11-28/kraftstoff/0",
+      "DREHBUCH-14-TAGE.json#2026-11-28/kraftstoff/1",
+      "DREHBUCH-14-TAGE.json#2026-11-28/kraftstoff/2",
+      "DREHBUCH-14-TAGE.json#2026-11-28/kraftstoff/3",
+      "DREHBUCH-14-TAGE.json#2026-11-28/kraftstoff/4",
+      "DREHBUCH-14-TAGE.json#2026-11-28/kraftstoff/5",
+      "DREHBUCH-14-TAGE.json#2026-11-28/kraftstoff/6",
+      "DREHBUCH-14-TAGE.json#2026-11-28/kraftstoff/7",
+      "DREHBUCH-14-TAGE.json#2026-11-28/kraftstoff/8",
+      "DREHBUCH-14-TAGE.json#2026-11-28/kraftstoff/9",
+      "DREHBUCH-14-TAGE.json#2026-11-28/kraftstoff/10",
+      "DREHBUCH-14-TAGE.json#2026-11-28/kraftstoff/11",
+      "DREHBUCH-14-TAGE.json#2026-11-28/kraftstoff/12",
+      "DREHBUCH-14-TAGE.json#2026-11-28/kraftstoff/14",
+      "DREHBUCH-14-TAGE.json#2026-11-29/kraftstoff/0",
+      "DREHBUCH-14-TAGE.json#2026-11-29/kraftstoff/1",
+      "DREHBUCH-14-TAGE.json#2026-11-29/kraftstoff/2",
+      "DREHBUCH-14-TAGE.json#2026-11-29/kraftstoff/3",
+      "DREHBUCH-14-TAGE.json#2026-11-29/kraftstoff/4",
+      "DREHBUCH-14-TAGE.json#2026-11-29/kraftstoff/5",
+      "DREHBUCH-14-TAGE.json#2026-11-29/kraftstoff/6",
+      "DREHBUCH-14-TAGE.json#2026-11-30/kraftstoff/0",
+      "DREHBUCH-14-TAGE.json#2026-11-30/kraftstoff/1",
+      "DREHBUCH-14-TAGE.json#2026-11-30/kraftstoff/2",
+      "DREHBUCH-14-TAGE.json#2026-11-30/kraftstoff/3",
+      "DREHBUCH-14-TAGE.json#2026-11-30/kraftstoff/4",
+      "DREHBUCH-14-TAGE.json#2026-11-30/kraftstoff/5",
+      "DREHBUCH-14-TAGE.json#2026-11-30/kraftstoff/6",
+      "DREHBUCH-14-TAGE.json#2026-11-30/kraftstoff/7",
+      "DREHBUCH-14-TAGE.json#2026-11-30/kraftstoff/8",
+      "DREHBUCH-14-TAGE.json#2026-11-30/kraftstoff/9",
+      "DREHBUCH-14-TAGE.json#2026-11-30/kraftstoff/11",
+      "DREHBUCH-14-TAGE.json#2026-12-01/kraftstoff/0",
+      "DREHBUCH-14-TAGE.json#2026-12-01/kraftstoff/1",
+      "DREHBUCH-14-TAGE.json#2026-12-01/kraftstoff/2",
+      "DREHBUCH-14-TAGE.json#2026-12-01/kraftstoff/3",
+      "DREHBUCH-14-TAGE.json#2026-12-02/kraftstoff/0",
+      "DREHBUCH-14-TAGE.json#2026-12-02/kraftstoff/1",
+      "DREHBUCH-14-TAGE.json#2026-12-02/kraftstoff/2",
+      "DREHBUCH-14-TAGE.json#2026-12-02/kraftstoff/3",
+      "DREHBUCH-14-TAGE.json#2026-12-03/kraftstoff/0",
+      "DREHBUCH-14-TAGE.json#2026-12-03/kraftstoff/1",
+      "DREHBUCH-14-TAGE.json#2026-12-03/kraftstoff/2",
+      "DREHBUCH-14-TAGE.json#2026-12-03/kraftstoff/3",
+      "DREHBUCH-14-TAGE.json#2026-12-03/kraftstoff/4",
+      "DREHBUCH-14-TAGE.json#2026-12-03/kraftstoff/5",
+      "DREHBUCH-14-TAGE.json#2026-12-03/kraftstoff/6",
+      "DREHBUCH-14-TAGE.json#2026-12-03/kraftstoff/7",
+      "DREHBUCH-14-TAGE.json#2026-12-04/kraftstoff/0",
+      "DREHBUCH-14-TAGE.json#2026-12-04/kraftstoff/1",
+      "DREHBUCH-14-TAGE.json#2026-12-04/kraftstoff/2",
+      "DREHBUCH-14-TAGE.json#2026-12-05/kraftstoff/0",
+      "DREHBUCH-14-TAGE.json#2026-12-05/kraftstoff/1",
+      "DREHBUCH-14-TAGE.json#2026-12-05/kraftstoff/2",
+      "DREHBUCH-14-TAGE.json#2026-12-05/kraftstoff/3",
+      "DREHBUCH-14-TAGE.json#2026-12-05/kraftstoff/4",
+      "DREHBUCH-14-TAGE.json#2026-12-05/kraftstoff/5",
+      "DREHBUCH-14-TAGE.json#2026-12-06/kraftstoff/0",
+      "DREHBUCH-14-TAGE.json#2026-12-06/kraftstoff/1",
+      "DREHBUCH-14-TAGE.json#2026-12-06/kraftstoff/2",
+      "DREHBUCH-14-TAGE.json#2026-12-06/kraftstoff/3",
+      "DREHBUCH-14-TAGE.json#2026-12-06/kraftstoff/4",
+      "DREHBUCH-14-TAGE.json#2026-12-07/kraftstoff/0",
+      "DREHBUCH-14-TAGE.json#2026-12-08/kraftstoff/0"
+     ]
+    },
+    {
+     "view": "msgs",
+     "label": "Mitteilungen",
+     "gruppe": "KOMMUNIKATION",
+     "komponente": "DispoChatFaeden + DispoPosteingang + MsgsView (avec SchwarzesBrett)",
+     "datei": "src/modules/chat/components/DispoChatFaeden.jsx",
+     "renderZeile": "src/legacy/App.jsx:5748",
+     "funktionell": true,
+     "befund": "",
+     "kannSchreiben": [
+      {
+       "tor": "chatRepository.senden",
+       "was": "Répondre dans un fil du courrier de l'Abteilung Kraftstoff (src/modules/chat/components/DispoPosteingang.jsx:37, fil DispoFaden ; chat/logic.js:427-438)"
+      },
+      {
+       "tor": "chatRepository.archivieren",
+       "was": "Fil de l'Abteilung archiver (src/modules/chat/components/DispoPosteingang.jsx:82)"
+      },
+      {
+       "tor": "chatRepository.reaktivieren",
+       "was": "Fil archivé réactiver (src/modules/chat/components/DispoPosteingang.jsx:89)"
+      },
+      {
+       "tor": "chatRepository.alsGelesen",
+       "was": "Marquer un fil comme lu (src/modules/chat/components/DispoChatFaeden.jsx:246)"
+      },
+      {
+       "tor": "notificationsRepository.sendeAlle",
+       "was": "Cloche « Neue Mitteilung » aux Mitarbeiter après un message ou un broadcast (src/legacy/App.jsx:13198-13200, mitteilungNotif)"
+      },
+      {
+       "tor": "anschlaegeRepository.alsGelesen",
+       "was": "Aushang lire et confirmer « gelesen & verstanden » (SchwarzesBrett.jsx, src/modules/anschlaege/hooks.js:157)"
+      }
+     ],
+     "nurLesen": "Trois blocs : fils de chantier de la semaine (Baustellen-Chat, lecture seule : darfDispoChatSchreiben faux, bandeau « Nur Lesen, für das Schreiben im Baustellen-Chat fehlt dir das Recht » src/modules/chat/components/DispoChatFaeden.jsx:303, chat/logic.js:301-307), courrier de l'Abteilung Kraftstoff, Schwarzes Brett et fils Mitarbeiter limités aux thèmes Kraftstoff (ROLE_TOPICS, src/lib/roles.js:1028-1030 ; src/legacy/App.jsx:4279). Écrit aussi sans porte tore.json : messages vers les Mitarbeiter par setMsgs (src/legacy/App.jsx:13198, 13213 ; state msgs) et message du jour aux équipes (MatTeamMsg, hors de cet écran).",
+     "verweigert": [],
+     "v3": []
+    },
+    {
+     "view": "todos",
+     "label": "Meine Aufgaben",
+     "gruppe": "MEINE AUFGABEN",
+     "komponente": "AufgabeSchirm + TodoEcke",
+     "datei": "src/modules/todo/components/AufgabeSchirm.jsx",
+     "renderZeile": "src/legacy/App.jsx:6047",
+     "funktionell": true,
+     "befund": "",
+     "kannSchreiben": [
+      {
+       "tor": "koordinationRepository.todoStatus",
+       "was": "Statut d'une tâche poser : in Arbeit, blockiert, erledigt, rouvrir (src/modules/todo/components/TodoEcke.jsx:591-610 ; src/modules/todo/components/AufgabeSchirm.jsx:35)"
+      },
+      {
+       "tor": "koordinationRepository.todoSpeichern",
+       "was": "Tâche perso (selbst) créer, ou reprendre une proposition système (src/modules/todo/components/TodoEcke.jsx:731-751, 804-825)"
+      },
+      {
+       "tor": "koordinationRepository.todoOrganisation",
+       "was": "Proposer une organisation (date, plan) sur une tâche reçue (todo/components/AufgabePanel.jsx)"
+      },
+      {
+       "tor": "koordinationRepository.todoOrganisationAkzeptieren",
+       "was": "Organisation proposée accepter"
+      },
+      {
+       "tor": "koordinationRepository.todoOrganisationZurueckziehen",
+       "was": "Organisation proposée retirer"
+      },
+      {
+       "tor": "koordinationRepository.todoNachricht",
+       "was": "Message sur le fil d'une tâche (src/modules/todo/components/TodoEcke.jsx:612)"
+      },
+      {
+       "tor": "koordinationRepository.todoLoeschen",
+       "was": "Tâche supprimer avec motif (src/modules/todo/components/TodoEcke.jsx:618)"
+      },
+      {
+       "tor": "koordinationRepository.zielRueckmelden",
+       "was": "Rendre compte d'un Ziel du jour ou de la semaine fixé par la direction"
+      },
+      {
+       "tor": "koordinationRepository.berichtSpeichern",
+       "was": "Tagesbericht ou Wochenbericht à la direction (BerichtBox, src/modules/todo/components/TodoEcke.jsx:90-129 ; destinataires fixes GF, Teamleiter, Admin)"
+      },
+      {
+       "tor": "koordinationRepository.berichtAnlageEntfernen",
+       "was": "Pièce jointe d'un de ses Berichte retirer (src/modules/todo/components/TodoEcke.jsx:167)"
+      },
+      {
+       "tor": "todoRepository.aufgabeErinnerungenSenden",
+       "was": "Rappels d'une tâche envoyer (todo/repository.js:97)"
+      }
+     ],
+     "nurLesen": "Mes tâches (assignées, système, selbst) avec compteurs offen/überfällig/kritisch/erledigt, onglets Meine/Heute/Fristen, calendrier, propositions système du profil (todo/logic.js:178-180 VORSCHLAG_ROLLE ; src/modules/todo/components/TodoEcke.jsx:301-345), dont « Tankbeleg fehlt » et « Kraftstoff-Anfrage unbearbeitet » (todo/logic.js:315-325).",
+     "verweigert": [],
+     "v3": []
+    },
+    {
+     "view": "fzliste",
+     "label": "Fahrzeugliste",
+     "gruppe": "FUHRPARK",
+     "komponente": "FuhrparkBereich",
+     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+     "renderZeile": "src/legacy/App.jsx:5965",
+     "funktionell": true,
+     "befund": "",
+     "kannSchreiben": [],
+     "nurLesen": "Liste des véhicules (TÜV-Ampel : grün plus de 30 jours, orange 30 jours au plus, rot 7 jours ou expiré), Effizienz-Score par véhicule (FahrzeugKarte, src/modules/fuhrpark/components/FuhrparkBereich.jsx:154-216), section « WAS DER FUHRPARK UNNÖTIG KOSTET » (src/modules/fuhrpark/components/FuhrparkBereich.jsx:450-462), réglages Verbrauch. Écran entier sous « Nur-Lese-Zugriff: Du siehst den kompletten Fuhrpark, kannst aber nichts ändern » (src/modules/fuhrpark/components/FuhrparkBereich.jsx:2105, 2133, 2135).",
+     "verweigert": [
+      {
+       "tor": "fuhrparkRepository.speichern",
+       "bereich": "fuhrpark",
+       "motif": "Bouton visible mais inerte, car <fieldset disabled> couvre tout l'écran quand darfFuhrparkSchreiben est faux (src/modules/fuhrpark/components/FuhrparkBereich.jsx:2105, 2135 ; geste: « ＋ Fahrzeug hinzufügen » et ✎ Bearbeiten : Kennzeichen, Name, Typ, Status (verfügbar, unterwegs, Werkstatt, stillgelegt), Fahrer, TÜV bis, Verbrauch, Notiz (src/modules/fuhrpark/components/FuhrparkBereich.jsx:218-384, 488, 492)). Porte : Keine Berechtigung: Rolle „Kraftstoff“ darf im Bereich „Fuhrpark“ nicht schreiben (src/lib/torwache.js:80-81) ; second refus dans la porte : « Kein Schreibrecht „Fuhrpark“ » suivi de « die Freigabe wurde entzogen » (src/modules/fuhrpark/repository.js:112-116)."
+      },
+      {
+       "tor": "fuhrparkRepository.loeschen",
+       "bereich": "fuhrpark",
+       "motif": "Bouton visible mais inerte, car <fieldset disabled> couvre tout l'écran quand darfFuhrparkSchreiben est faux (src/modules/fuhrpark/components/FuhrparkBereich.jsx:2105, 2135 ; geste: 🗑 Fahrzeug löschen avec cascade comptée, mot LÖSCHEN et motif (src/modules/fuhrpark/components/FuhrparkBereich.jsx:390-426, 210)). Porte : Keine Berechtigung: Rolle „Kraftstoff“ darf im Bereich „Fuhrpark“ nicht schreiben (src/lib/torwache.js:80-81) ; second refus dans la porte : « Kein Schreibrecht „Fuhrpark“ » suivi de « die Freigabe wurde entzogen » (src/modules/fuhrpark/repository.js:112-116)."
+      },
+      {
+       "tor": "fuhrparkRepository.einstellungenSpeichern",
+       "bereich": "fuhrpark",
+       "motif": "Bouton visible mais inerte, car <fieldset disabled> couvre tout l'écran quand darfFuhrparkSchreiben est faux (src/modules/fuhrpark/components/FuhrparkBereich.jsx:2105, 2135 ; geste: Einstellungen Verbrauch (Auto & Bus) pour le calcul du carburant (src/modules/fuhrpark/components/FuhrparkBereich.jsx:102-153, 464)). Porte : Keine Berechtigung: Rolle „Kraftstoff“ darf im Bereich „Fuhrpark“ nicht schreiben (src/lib/torwache.js:80-81) ; second refus dans la porte : « Kein Schreibrecht „Fuhrpark“ » suivi de « die Freigabe wurde entzogen » (src/modules/fuhrpark/repository.js:112-116)."
+      }
+     ],
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-28/kraftstoff/13"
+     ]
+    },
+    {
+     "view": "fzzuord",
+     "label": "Auto ↔ Mitarbeiter",
+     "gruppe": "FUHRPARK",
+     "komponente": "FuhrparkBereich",
+     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+     "renderZeile": "src/legacy/App.jsx:5965",
+     "funktionell": true,
+     "befund": "",
+     "kannSchreiben": [],
+     "nurLesen": "Führerschein-Datenbank, recommandation « WELCHES FAHRZEUG » (src/modules/fuhrpark/components/FuhrparkBereich.jsx:576-640), cartes Zuordnung avec Historie des périodes, liste des Protokolle, QR de véhicule imprimable. Écran entier sous « Nur-Lese-Zugriff: Du siehst den kompletten Fuhrpark, kannst aber nichts ändern » (src/modules/fuhrpark/components/FuhrparkBereich.jsx:2105, 2133, 2135).",
+     "verweigert": [
+      {
+       "tor": "fuhrparkRepository.zuordnen",
+       "bereich": "fuhrpark",
+       "motif": "Bouton visible mais inerte, car <fieldset disabled> couvre tout l'écran quand darfFuhrparkSchreiben est faux (src/modules/fuhrpark/components/FuhrparkBereich.jsx:2105, 2135 ; geste: Aktueller Fahrer (sofort) d'un véhicule poser ou retirer ; refus si TÜV expiré ou Führerschein non valable (src/modules/fuhrpark/components/FuhrparkBereich.jsx:642-880, 1369)). Porte : Keine Berechtigung: Rolle „Kraftstoff“ darf im Bereich „Fuhrpark“ nicht schreiben (src/lib/torwache.js:80-81) ; second refus dans la porte : « Kein Schreibrecht „Fuhrpark“ » suivi de « die Freigabe wurde entzogen » (src/modules/fuhrpark/repository.js:112-116)."
+      },
+      {
+       "tor": "fuhrparkRepository.zuordnungPeriodeSpeichern",
+       "bereich": "fuhrpark",
+       "motif": "Bouton visible mais inerte, car <fieldset disabled> couvre tout l'écran quand darfFuhrparkSchreiben est faux (src/modules/fuhrpark/components/FuhrparkBereich.jsx:2105, 2135 ; geste: ➕ Neue Periode (von bis) pour un Fahrer (src/modules/fuhrpark/components/FuhrparkBereich.jsx:1370)). Porte : Keine Berechtigung: Rolle „Kraftstoff“ darf im Bereich „Fuhrpark“ nicht schreiben (src/lib/torwache.js:80-81) ; second refus dans la porte : « Kein Schreibrecht „Fuhrpark“ » suivi de « die Freigabe wurde entzogen » (src/modules/fuhrpark/repository.js:112-116)."
+      },
+      {
+       "tor": "fuhrparkRepository.zuordnungPeriodeBearbeiten",
+       "bereich": "fuhrpark",
+       "motif": "Bouton visible mais inerte, car <fieldset disabled> couvre tout l'écran quand darfFuhrparkSchreiben est faux (src/modules/fuhrpark/components/FuhrparkBereich.jsx:2105, 2135 ; geste: ✎ bornes d'une période dans la Historie (src/modules/fuhrpark/components/FuhrparkBereich.jsx:1370)). Porte : Keine Berechtigung: Rolle „Kraftstoff“ darf im Bereich „Fuhrpark“ nicht schreiben (src/lib/torwache.js:80-81) ; second refus dans la porte : « Kein Schreibrecht „Fuhrpark“ » suivi de « die Freigabe wurde entzogen » (src/modules/fuhrpark/repository.js:112-116)."
+      },
+      {
+       "tor": "fuhrparkRepository.zuordnungPeriodeLoeschen",
+       "bereich": "fuhrpark",
+       "motif": "Bouton visible mais inerte, car <fieldset disabled> couvre tout l'écran quand darfFuhrparkSchreiben est faux (src/modules/fuhrpark/components/FuhrparkBereich.jsx:2105, 2135 ; geste: 🗑 période supprimer (src/modules/fuhrpark/components/FuhrparkBereich.jsx:1371)). Porte : Keine Berechtigung: Rolle „Kraftstoff“ darf im Bereich „Fuhrpark“ nicht schreiben (src/lib/torwache.js:80-81) ; second refus dans la porte : « Kein Schreibrecht „Fuhrpark“ » suivi de « die Freigabe wurde entzogen » (src/modules/fuhrpark/repository.js:112-116)."
+      },
+      {
+       "tor": "fuhrparkRepository.fuehrerscheinSetzen",
+       "bereich": "fuhrpark",
+       "motif": "Bouton visible mais inerte, car <fieldset disabled> couvre tout l'écran quand darfFuhrparkSchreiben est faux (src/modules/fuhrpark/components/FuhrparkBereich.jsx:2105, 2135 ; geste: Führerschein-Datenbank : numéro, classe, Gültig bis, privatAuto par Mitarbeiter (src/modules/fuhrpark/components/FuhrparkBereich.jsx:881-989, 888)). Porte : Keine Berechtigung: Rolle „Kraftstoff“ darf im Bereich „Fuhrpark“ nicht schreiben (src/lib/torwache.js:80-81) ; second refus dans la porte : « Kein Schreibrecht „Fuhrpark“ » suivi de « die Freigabe wurde entzogen » (src/modules/fuhrpark/repository.js:112-116)."
+      },
+      {
+       "tor": "fuhrparkRepository.protokollAnlegen",
+       "bereich": "fuhrpark",
+       "motif": "Bouton visible mais inerte, car <fieldset disabled> couvre tout l'écran quand darfFuhrparkSchreiben est faux (src/modules/fuhrpark/components/FuhrparkBereich.jsx:2105, 2135 ; geste: 📝 Übergabe / Rückgabe-Protokoll unterschreiben (km, Tank, Zustand, Signatur) (src/modules/fuhrpark/components/FahrzeugProtokollSheet.jsx:73)). Porte : Keine Berechtigung: Rolle „Kraftstoff“ darf im Bereich „Fuhrpark“ nicht schreiben (src/lib/torwache.js:80-81) ; second refus dans la porte : « Kein Schreibrecht „Fuhrpark“ » suivi de « die Freigabe wurde entzogen » (src/modules/fuhrpark/repository.js:112-116)."
+      },
+      {
+       "tor": "fuhrparkRepository.fahrzeugDokumentAnlegen",
+       "bereich": "fuhrpark",
+       "motif": "Bouton visible mais inerte, car <fieldset disabled> couvre tout l'écran quand darfFuhrparkSchreiben est faux (src/modules/fuhrpark/components/FuhrparkBereich.jsx:2105, 2135 ; geste: 📥 Papier-Protokoll hochladen dans le Fahrzeugpostfach (src/modules/fuhrpark/components/FuhrparkBereich.jsx:1018)). Porte : Keine Berechtigung: Rolle „Kraftstoff“ darf im Bereich „Fuhrpark“ nicht schreiben (src/lib/torwache.js:80-81) ; second refus dans la porte : « Kein Schreibrecht „Fuhrpark“ » suivi de « die Freigabe wurde entzogen » (src/modules/fuhrpark/repository.js:112-116)."
+      },
+      {
+       "tor": "fuhrparkRepository.protokollWiderrufen",
+       "bereich": "fuhrpark",
+       "motif": "Bouton visible mais inerte, car <fieldset disabled> couvre tout l'écran quand darfFuhrparkSchreiben est faux (src/modules/fuhrpark/components/FuhrparkBereich.jsx:2105, 2135 ; geste: ↩ Protokoll widerrufen avec motif (src/modules/fuhrpark/components/FuhrparkBereich.jsx:1118)). Porte : Keine Berechtigung: Rolle „Kraftstoff“ darf im Bereich „Fuhrpark“ nicht schreiben (src/lib/torwache.js:80-81) ; second refus dans la porte : « Kein Schreibrecht „Fuhrpark“ » suivi de « die Freigabe wurde entzogen » (src/modules/fuhrpark/repository.js:112-116)."
+      }
+     ],
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-28/kraftstoff/13"
+     ]
+    },
+    {
+     "view": "fzprotokoll",
+     "label": "Übergabe-Protokolle",
+     "gruppe": "FUHRPARK",
+     "komponente": "FuhrparkBereich",
+     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+     "renderZeile": "src/legacy/App.jsx:5965",
+     "funktionell": true,
+     "befund": "",
+     "kannSchreiben": [],
+     "nurLesen": "Liste ÜBERGABE / RÜCKGABE-PROTOKOLLE, Fahrzeug-Anfragen offen des Mitarbeiter, Übergabe je Fahrzeug (src/modules/fuhrpark/components/FuhrparkBereich.jsx:1161-1264). Écran entier sous « Nur-Lese-Zugriff: Du siehst den kompletten Fuhrpark, kannst aber nichts ändern » (src/modules/fuhrpark/components/FuhrparkBereich.jsx:2105, 2133, 2135).",
+     "verweigert": [
+      {
+       "tor": "fuhrparkRepository.fahrzeugAnfrageErledigen",
+       "bereich": "fuhrpark",
+       "motif": "Bouton visible mais inerte, car <fieldset disabled> couvre tout l'écran quand darfFuhrparkSchreiben est faux (src/modules/fuhrpark/components/FuhrparkBereich.jsx:2105, 2135 ; geste: FAHRZEUG-ANFRAGEN DER MITARBEITER : ✓ Beantworten (src/modules/fuhrpark/components/FuhrparkBereich.jsx:1178, 1183-1210)). Porte : Keine Berechtigung: Rolle „Kraftstoff“ darf im Bereich „Fuhrpark“ nicht schreiben (src/lib/torwache.js:80-81) ; second refus dans la porte : « Kein Schreibrecht „Fuhrpark“ » suivi de « die Freigabe wurde entzogen » (src/modules/fuhrpark/repository.js:112-116)."
+      },
+      {
+       "tor": "fuhrparkRepository.protokollAnlegen",
+       "bereich": "fuhrpark",
+       "motif": "Bouton visible mais inerte, car <fieldset disabled> couvre tout l'écran quand darfFuhrparkSchreiben est faux (src/modules/fuhrpark/components/FuhrparkBereich.jsx:2105, 2135 ; geste: 📝 Protokoll unterschreiben par véhicule (src/modules/fuhrpark/components/FahrzeugProtokollSheet.jsx:73 ; bouton src/modules/fuhrpark/components/FuhrparkBereich.jsx:1237, section 1212-1264)). Porte : Keine Berechtigung: Rolle „Kraftstoff“ darf im Bereich „Fuhrpark“ nicht schreiben (src/lib/torwache.js:80-81) ; second refus dans la porte : « Kein Schreibrecht „Fuhrpark“ » suivi de « die Freigabe wurde entzogen » (src/modules/fuhrpark/repository.js:112-116)."
+      },
+      {
+       "tor": "fuhrparkRepository.fahrzeugDokumentAnlegen",
+       "bereich": "fuhrpark",
+       "motif": "Bouton visible mais inerte, car <fieldset disabled> couvre tout l'écran quand darfFuhrparkSchreiben est faux (src/modules/fuhrpark/components/FuhrparkBereich.jsx:2105, 2135 ; geste: 📥 Papier-Protokoll hochladen (src/modules/fuhrpark/components/FuhrparkBereich.jsx:1018, 1238)). Porte : Keine Berechtigung: Rolle „Kraftstoff“ darf im Bereich „Fuhrpark“ nicht schreiben (src/lib/torwache.js:80-81) ; second refus dans la porte : « Kein Schreibrecht „Fuhrpark“ » suivi de « die Freigabe wurde entzogen » (src/modules/fuhrpark/repository.js:112-116)."
+      },
+      {
+       "tor": "fuhrparkRepository.protokollWiderrufen",
+       "bereich": "fuhrpark",
+       "motif": "Bouton visible mais inerte, car <fieldset disabled> couvre tout l'écran quand darfFuhrparkSchreiben est faux (src/modules/fuhrpark/components/FuhrparkBereich.jsx:2105, 2135 ; geste: ↩ Protokoll widerrufen, motif obligatoire (src/modules/fuhrpark/components/FuhrparkBereich.jsx:1118, liste 1102-1160)). Porte : Keine Berechtigung: Rolle „Kraftstoff“ darf im Bereich „Fuhrpark“ nicht schreiben (src/lib/torwache.js:80-81) ; second refus dans la porte : « Kein Schreibrecht „Fuhrpark“ » suivi de « die Freigabe wurde entzogen » (src/modules/fuhrpark/repository.js:112-116)."
+      }
+     ],
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-28/kraftstoff/13"
+     ]
+    },
+    {
+     "view": "fzpostfach",
+     "label": "Fahrzeugpostfach",
+     "gruppe": "FUHRPARK",
+     "komponente": "FuhrparkBereich",
+     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+     "renderZeile": "src/legacy/App.jsx:5965",
+     "funktionell": true,
+     "befund": "",
+     "kannSchreiben": [],
+     "nurLesen": "Postfach par véhicule : tous les documents du véhicule, ouverture 👁 Öffnen (LeseKnopf, ouvert même en lecture seule, src/modules/fuhrpark/components/FuhrparkBereich.jsx:990-1000), téléchargement du dossier (PostfachDownload). Écran entier sous « Nur-Lese-Zugriff: Du siehst den kompletten Fuhrpark, kannst aber nichts ändern » (src/modules/fuhrpark/components/FuhrparkBereich.jsx:2105, 2133, 2135).",
+     "verweigert": [
+      {
+       "tor": "fuhrparkRepository.fahrzeugDokumentAnlegen",
+       "bereich": "fuhrpark",
+       "motif": "Bouton visible mais inerte, car <fieldset disabled> couvre tout l'écran quand darfFuhrparkSchreiben est faux (src/modules/fuhrpark/components/FuhrparkBereich.jsx:2105, 2135 ; geste: 📎 Dokument hochladen par véhicule (Art : Übergabeprotokoll, Fahrzeugschein, Versicherung, TÜV, Rechnung …) (src/modules/fuhrpark/components/FuhrparkBereich.jsx:1018)). Porte : Keine Berechtigung: Rolle „Kraftstoff“ darf im Bereich „Fuhrpark“ nicht schreiben (src/lib/torwache.js:80-81) ; second refus dans la porte : « Kein Schreibrecht „Fuhrpark“ » suivi de « die Freigabe wurde entzogen » (src/modules/fuhrpark/repository.js:112-116)."
+      },
+      {
+       "tor": "fuhrparkRepository.fahrzeugDokumentLoeschen",
+       "bereich": "fuhrpark",
+       "motif": "Bouton visible mais inerte, car <fieldset disabled> couvre tout l'écran quand darfFuhrparkSchreiben est faux (src/modules/fuhrpark/components/FuhrparkBereich.jsx:2105, 2135 ; geste: 🗑 Dokument entfernen, motif obligatoire (src/modules/fuhrpark/components/FuhrparkBereich.jsx:1042)). Porte : Keine Berechtigung: Rolle „Kraftstoff“ darf im Bereich „Fuhrpark“ nicht schreiben (src/lib/torwache.js:80-81) ; second refus dans la porte : « Kein Schreibrecht „Fuhrpark“ » suivi de « die Freigabe wurde entzogen » (src/modules/fuhrpark/repository.js:112-116)."
+      }
+     ],
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-28/kraftstoff/13"
+     ]
+    },
+    {
+     "view": "fzfuehrerschein",
+     "label": "Führerscheine",
+     "gruppe": "FUHRPARK",
+     "komponente": "FuhrparkBereich",
+     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+     "renderZeile": "src/legacy/App.jsx:5965",
+     "funktionell": true,
+     "befund": "",
+     "kannSchreiben": [],
+     "nurLesen": "Tableau Führerschein de tous les Mitarbeiter avec statut et bestand erfasst/gesamt (src/modules/fuhrpark/components/FuhrparkBereich.jsx:881-989). Écran entier sous « Nur-Lese-Zugriff: Du siehst den kompletten Fuhrpark, kannst aber nichts ändern » (src/modules/fuhrpark/components/FuhrparkBereich.jsx:2105, 2133, 2135).",
+     "verweigert": [
+      {
+       "tor": "fuhrparkRepository.fuehrerscheinSetzen",
+       "bereich": "fuhrpark",
+       "motif": "Bouton visible mais inerte, car <fieldset disabled> couvre tout l'écran quand darfFuhrparkSchreiben est faux (src/modules/fuhrpark/components/FuhrparkBereich.jsx:2105, 2135 ; geste: Führerschein de chaque Mitarbeiter prüfen et erfassen (Nummer, Klasse, Gültig bis) (src/modules/fuhrpark/components/FuhrparkBereich.jsx:888)). Porte : Keine Berechtigung: Rolle „Kraftstoff“ darf im Bereich „Fuhrpark“ nicht schreiben (src/lib/torwache.js:80-81) ; second refus dans la porte : « Kein Schreibrecht „Fuhrpark“ » suivi de « die Freigabe wurde entzogen » (src/modules/fuhrpark/repository.js:112-116)."
+      }
+     ],
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-28/kraftstoff/13"
+     ]
+    },
+    {
+     "view": "fzadac",
+     "label": "ADAC",
+     "gruppe": "FUHRPARK",
+     "komponente": "FuhrparkBereich",
+     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+     "renderZeile": "src/legacy/App.jsx:5965",
+     "funktionell": true,
+     "befund": "",
+     "kannSchreiben": [],
+     "nurLesen": "ADAC-SCHUTZ Übersicht : combien de véhicules ont l'ADAC, numéro et validité (src/modules/fuhrpark/components/FuhrparkBereich.jsx:1299-1349). Écran entier sous « Nur-Lese-Zugriff: Du siehst den kompletten Fuhrpark, kannst aber nichts ändern » (src/modules/fuhrpark/components/FuhrparkBereich.jsx:2105, 2133, 2135).",
+     "verweigert": [
+      {
+       "tor": "fuhrparkRepository.speichern",
+       "bereich": "fuhrpark",
+       "motif": "Bouton visible mais inerte, car <fieldset disabled> couvre tout l'écran quand darfFuhrparkSchreiben est faux (src/modules/fuhrpark/components/FuhrparkBereich.jsx:2105, 2135 ; geste: ✎ ADAC par véhicule : Häkchen, Nr., Gültig bis (src/modules/fuhrpark/components/FuhrparkBereich.jsx:1305)). Porte : Keine Berechtigung: Rolle „Kraftstoff“ darf im Bereich „Fuhrpark“ nicht schreiben (src/lib/torwache.js:80-81) ; second refus dans la porte : « Kein Schreibrecht „Fuhrpark“ » suivi de « die Freigabe wurde entzogen » (src/modules/fuhrpark/repository.js:112-116)."
+      },
+      {
+       "tor": "fuhrparkRepository.fahrzeugDokumentAnlegen",
+       "bereich": "fuhrpark",
+       "motif": "Bouton visible mais inerte, car <fieldset disabled> couvre tout l'écran quand darfFuhrparkSchreiben est faux (src/modules/fuhrpark/components/FuhrparkBereich.jsx:2105, 2135 ; geste: 📮 ADAC-Ausweis hochladen dans le Fahrzeugpostfach (src/modules/fuhrpark/components/FuhrparkBereich.jsx:1018 ; artStart adac, 1346)). Porte : Keine Berechtigung: Rolle „Kraftstoff“ darf im Bereich „Fuhrpark“ nicht schreiben (src/lib/torwache.js:80-81) ; second refus dans la porte : « Kein Schreibrecht „Fuhrpark“ » suivi de « die Freigabe wurde entzogen » (src/modules/fuhrpark/repository.js:112-116)."
+      }
+     ],
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-28/kraftstoff/13"
+     ]
+    },
+    {
+     "view": "fzwartung",
+     "label": "TÜV & Wartung",
+     "gruppe": "FUHRPARK",
+     "komponente": "FuhrparkBereich",
+     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+     "renderZeile": "src/legacy/App.jsx:5965",
+     "funktionell": true,
+     "befund": "",
+     "kannSchreiben": [],
+     "nurLesen": "Écran de lecture : TÜV FÄLLIG / DEMNÄCHST (radar J-60 orange, J-30 rouge ou expiré), ALLE TÜV-TERMINE, WARTUNGEN & TÜV-EREIGNISSE (src/modules/fuhrpark/components/FuhrparkBereich.jsx:1405-1543). Aucune écriture dans ce composant ; les cloches viennent de FuhrparkWaechter (src/modules/fuhrpark/components/FuhrparkWaechter.jsx). Écran entier sous « Nur-Lese-Zugriff: Du siehst den kompletten Fuhrpark, kannst aber nichts ändern » (src/modules/fuhrpark/components/FuhrparkBereich.jsx:2105, 2133, 2135).",
+     "verweigert": [],
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-28/kraftstoff/13"
+     ]
+    },
+    {
+     "view": "fzereignis",
+     "label": "Ereignisse",
+     "gruppe": "FUHRPARK",
+     "komponente": "FuhrparkBereich",
+     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+     "renderZeile": "src/legacy/App.jsx:5965",
+     "funktionell": true,
+     "befund": "",
+     "kannSchreiben": [],
+     "nurLesen": "Liste des Ereignisse avec statut de Panne, pièces jointes, factures (src/modules/fuhrpark/components/FuhrparkBereich.jsx:1544-1745). Écran entier sous « Nur-Lese-Zugriff: Du siehst den kompletten Fuhrpark, kannst aber nichts ändern » (src/modules/fuhrpark/components/FuhrparkBereich.jsx:2105, 2133, 2135).",
+     "verweigert": [
+      {
+       "tor": "fuhrparkRepository.ereignisSpeichern",
+       "bereich": "fuhrpark",
+       "motif": "Bouton visible mais inerte, car <fieldset disabled> couvre tout l'écran quand darfFuhrparkSchreiben est faux (src/modules/fuhrpark/components/FuhrparkBereich.jsx:2105, 2135 ; geste: ＋ Ereignis (Panne, Unfall, Wartung, TÜV, Sonstiges) avec Kosten et fichier (src/modules/fuhrpark/components/FuhrparkBereich.jsx:1555)). Porte : Keine Berechtigung: Rolle „Kraftstoff“ darf im Bereich „Fuhrpark“ nicht schreiben (src/lib/torwache.js:80-81) ; second refus dans la porte : « Kein Schreibrecht „Fuhrpark“ » suivi de « die Freigabe wurde entzogen » (src/modules/fuhrpark/repository.js:112-116)."
+      },
+      {
+       "tor": "fuhrparkRepository.ereignisLoeschen",
+       "bereich": "fuhrpark",
+       "motif": "Bouton visible mais inerte, car <fieldset disabled> couvre tout l'écran quand darfFuhrparkSchreiben est faux (src/modules/fuhrpark/components/FuhrparkBereich.jsx:2105, 2135 ; geste: 🗑 Ereignis entfernen (src/modules/fuhrpark/components/FuhrparkBereich.jsx:1577)). Porte : Keine Berechtigung: Rolle „Kraftstoff“ darf im Bereich „Fuhrpark“ nicht schreiben (src/lib/torwache.js:80-81) ; second refus dans la porte : « Kein Schreibrecht „Fuhrpark“ » suivi de « die Freigabe wurde entzogen » (src/modules/fuhrpark/repository.js:112-116)."
+      },
+      {
+       "tor": "fuhrparkRepository.panneStatusSetzen",
+       "bereich": "fuhrpark",
+       "motif": "Bouton visible mais inerte, car <fieldset disabled> couvre tout l'écran quand darfFuhrparkSchreiben est faux (src/modules/fuhrpark/components/FuhrparkBereich.jsx:2105, 2135 ; geste: Cycle de la Panne : 💶 Kosten schätzen, Rechnung anhängen, ➡ an die Leitung senden, ✓ Erledigt (src/modules/fuhrpark/components/FuhrparkBereich.jsx:1614, 1628)). Porte : Keine Berechtigung: Rolle „Kraftstoff“ darf im Bereich „Fuhrpark“ nicht schreiben (src/lib/torwache.js:80-81) ; second refus dans la porte : « Kein Schreibrecht „Fuhrpark“ » suivi de « die Freigabe wurde entzogen » (src/modules/fuhrpark/repository.js:112-116)."
+      }
+     ],
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-28/kraftstoff/13"
+     ]
+    },
+    {
+     "view": "fzfahrten",
+     "label": "Fahrten je Fahrzeug",
+     "gruppe": "FUHRPARK",
+     "komponente": "FuhrparkBereich",
+     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+     "renderZeile": "src/legacy/App.jsx:5965",
+     "funktionell": true,
+     "befund": "",
+     "kannSchreiben": [],
+     "nurLesen": "Écran de lecture : FAHRTEN JE FAHRZEUG reconstitués du plan (Einsätze mit Auto) et des Kraftstoff-Anfragen genehmigten, par Tag, Woche, Monat, Alle (src/modules/fuhrpark/components/FuhrparkBereich.jsx:1746-1851). Aucune écriture. Écran entier sous « Nur-Lese-Zugriff: Du siehst den kompletten Fuhrpark, kannst aber nichts ändern » (src/modules/fuhrpark/components/FuhrparkBereich.jsx:2105, 2133, 2135).",
+     "verweigert": [],
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-28/kraftstoff/13"
+     ]
+    },
+    {
+     "view": "fzversicherung",
+     "label": "Versicherung",
+     "gruppe": "FUHRPARK",
+     "komponente": "FuhrparkBereich",
+     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+     "renderZeile": "src/legacy/App.jsx:5965",
+     "funktionell": true,
+     "befund": "",
+     "kannSchreiben": [],
+     "nurLesen": "Contrats d'assurance par véhicule (src/modules/fuhrpark/components/FuhrparkBereich.jsx:1852-1904) ; l'entrée est aussi visible pour la Verwaltung (src/lib/roles.js:334-339). Écran entier sous « Nur-Lese-Zugriff: Du siehst den kompletten Fuhrpark, kannst aber nichts ändern » (src/modules/fuhrpark/components/FuhrparkBereich.jsx:2105, 2133, 2135).",
+     "verweigert": [
+      {
+       "tor": "fuhrparkRepository.versicherungSpeichern",
+       "bereich": "fuhrpark",
+       "motif": "Bouton visible mais inerte, car <fieldset disabled> couvre tout l'écran quand darfFuhrparkSchreiben est faux (src/modules/fuhrpark/components/FuhrparkBereich.jsx:2105, 2135 ; geste: ＋ Versicherung et ✎ : Nummer, Zeitraum, Beitrag, Status par véhicule (src/modules/fuhrpark/components/FuhrparkBereich.jsx:1858)). Porte : Keine Berechtigung: Rolle „Kraftstoff“ darf im Bereich „Fuhrpark“ nicht schreiben (src/lib/torwache.js:80-81) ; second refus dans la porte : « Kein Schreibrecht „Fuhrpark“ » suivi de « die Freigabe wurde entzogen » (src/modules/fuhrpark/repository.js:112-116)."
+      },
+      {
+       "tor": "fuhrparkRepository.versicherungLoeschen",
+       "bereich": "fuhrpark",
+       "motif": "Bouton visible mais inerte, car <fieldset disabled> couvre tout l'écran quand darfFuhrparkSchreiben est faux (src/modules/fuhrpark/components/FuhrparkBereich.jsx:2105, 2135 ; geste: 🗑 Vertrag löschen (src/modules/fuhrpark/components/FuhrparkBereich.jsx:1875)). Porte : Keine Berechtigung: Rolle „Kraftstoff“ darf im Bereich „Fuhrpark“ nicht schreiben (src/lib/torwache.js:80-81) ; second refus dans la porte : « Kein Schreibrecht „Fuhrpark“ » suivi de « die Freigabe wurde entzogen » (src/modules/fuhrpark/repository.js:112-116)."
+      }
+     ],
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-28/kraftstoff/13"
+     ]
+    },
+    {
+     "view": "fzkosten",
+     "label": "Kfz-Kosten",
+     "gruppe": "FUHRPARK",
+     "komponente": "FuhrparkBereich",
+     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+     "renderZeile": "src/legacy/App.jsx:5965",
+     "funktionell": true,
+     "befund": "",
+     "kannSchreiben": [],
+     "nurLesen": "Kfz-Kosten par véhicule : Steuer, Versicherung, Leasing, Reparatur, Sonstiges ; elles alimentent la Statistik et sont visibles pour la Verwaltung (src/modules/fuhrpark/components/FuhrparkBereich.jsx:1905-2022). Écran entier sous « Nur-Lese-Zugriff: Du siehst den kompletten Fuhrpark, kannst aber nichts ändern » (src/modules/fuhrpark/components/FuhrparkBereich.jsx:2105, 2133, 2135).",
+     "verweigert": [
+      {
+       "tor": "fuhrparkRepository.kfzKostenSpeichern",
+       "bereich": "fuhrpark",
+       "motif": "Bouton visible mais inerte, car <fieldset disabled> couvre tout l'écran quand darfFuhrparkSchreiben est faux (src/modules/fuhrpark/components/FuhrparkBereich.jsx:2105, 2135 ; geste: ＋ Kfz-Kosten (Steuer, Versicherung, Leasing, Reparatur, Sonstiges) par véhicule et Baustelle (src/modules/fuhrpark/components/FuhrparkBereich.jsx:1914)). Porte : Keine Berechtigung: Rolle „Kraftstoff“ darf im Bereich „Fuhrpark“ nicht schreiben (src/lib/torwache.js:80-81) ; second refus dans la porte : « Kein Schreibrecht „Fuhrpark“ » suivi de « die Freigabe wurde entzogen » (src/modules/fuhrpark/repository.js:112-116)."
+      },
+      {
+       "tor": "fuhrparkRepository.kfzKostenLoeschen",
+       "bereich": "fuhrpark",
+       "motif": "Bouton visible mais inerte, car <fieldset disabled> couvre tout l'écran quand darfFuhrparkSchreiben est faux (src/modules/fuhrpark/components/FuhrparkBereich.jsx:2105, 2135 ; geste: 🗑 Kostenposition entfernen (src/modules/fuhrpark/components/FuhrparkBereich.jsx:1934)). Porte : Keine Berechtigung: Rolle „Kraftstoff“ darf im Bereich „Fuhrpark“ nicht schreiben (src/lib/torwache.js:80-81) ; second refus dans la porte : « Kein Schreibrecht „Fuhrpark“ » suivi de « die Freigabe wurde entzogen » (src/modules/fuhrpark/repository.js:112-116)."
+      }
+     ],
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-28/kraftstoff/13"
+     ]
+    },
+    {
+     "view": "abweichungen",
+     "label": "Abweichungen & Maßnahmen",
+     "gruppe": "QUALITÄT",
+     "komponente": "NkRegister",
+     "datei": "src/modules/audit/components/NkRegister.jsx",
+     "renderZeile": "src/legacy/App.jsx:5941",
+     "funktionell": true,
+     "befund": "",
+     "kannSchreiben": [
+      {
+       "tor": "nichtkonformitaetenRepository.erfassen",
+       "was": "« Abweichung erfassen » : une Nichtkonformität signaler (src/modules/audit/components/NkRegister.jsx:216-221 ; domaine nichtkonformitaet_melden ouvert à tous les profils)"
+      },
+      {
+       "tor": "nichtkonformitaetenRepository.erklaerungAbgeben",
+       "was": "Répondre à une Erklärung demandée par le QM (domaine nichtkonformitaet_melden)"
+      }
+     ],
+     "nurLesen": "Registre filtré par nkSichtbarFuer : le profil ne voit que ce qu'il a lui-même signalé (src/modules/audit/components/NkRegister.jsx:146-150 ; audit/rechte.js), filtres offen, Wirksamkeit offen, nicht wirksam, geschlossen, alle.",
+     "verweigert": [
+      {
+       "tor": "nichtkonformitaetenRepository.bewerten",
+       "bereich": "nichtkonformitaet",
+       "motif": "Boutons « Bewerten », « Ursachen festhalten », « Wirksamkeit prüfen », « Erklärung anfordern » rendus désactivés avec l'info-bulle « Dein Profil darf in diesem Bereich nicht schreiben : Nichtkonformitäten bewerten & Maßnahmen (QM-Register) » (src/modules/audit/components/NkRegister.jsx:104-124, 397-429) ; porte : Keine Berechtigung: Rolle „Kraftstoff“ darf im Bereich „Nichtkonformitäten bewerten & Maßnahmen (QM-Register)“ nicht schreiben (src/lib/torwache.js:80-81)"
+      },
+      {
+       "tor": "nichtkonformitaetenRepository.schliessen",
+       "bereich": "nichtkonformitaet_abschluss",
+       "motif": "Bouton « Dossier schließen » / « Wieder öffnen » désactivé avec l'info-bulle de Geste (src/modules/audit/components/NkRegister.jsx:433-439) ; porte : Keine Berechtigung: Rolle „Kraftstoff“ darf im Bereich „Nichtkonformität abschließen“ nicht schreiben (src/lib/torwache.js:80-81)"
+      },
+      {
+       "tor": "nichtkonformitaetenRepository.sofortmassnahme",
+       "bereich": "nichtkonformitaet",
+       "motif": "Bouton « Sofortmaßnahme » désactivé (src/modules/audit/components/NkRegister.jsx:403-405) ; porte : Keine Berechtigung: Rolle „Kraftstoff“ darf im Bereich „Nichtkonformitäten bewerten & Maßnahmen (QM-Register)“ nicht schreiben (src/lib/torwache.js:80-81)"
+      }
+     ],
+     "v3": []
+    },
+    {
+     "view": "dokumentation",
+     "label": "Dokumentation",
+     "gruppe": "PROTOKOLL",
+     "komponente": "DokumentationBereich",
+     "datei": "src/modules/dokumentation/components/DokumentationBereich.jsx",
+     "renderZeile": "src/legacy/App.jsx:5884",
+     "funktionell": true,
+     "befund": "",
+     "kannSchreiben": [
+      {
+       "tor": "dokumentationRepository.erstellen",
+       "was": "Documentation de l'Abteilung Kraftstoff par jour, semaine, mois ou an produire et télécharger (src/modules/dokumentation/components/DokumentationBereich.jsx:142, 166, 180 ; modules/dokumentation/logic.js:192-197, abteilungenFuer)"
+      },
+      {
+       "tor": "dokumentationRepository.senden",
+       "was": "Documentation envoyer à la Geschäftsführung, au Teamleiter ou à l'Administrator (src/modules/dokumentation/components/DokumentationBereich.jsx:188)"
+      },
+      {
+       "tor": "dokumentationRepository.archivMitBelegen",
+       "was": "Documentation archiver avec pièces justificatives en ZIP (src/modules/dokumentation/components/DokumentationBereich.jsx:146)"
+      },
+      {
+       "tor": "dokumentationRepository.postfachArchiv",
+       "was": "Postfach complet archiver (src/modules/dokumentation/components/DokumentationBereich.jsx:453)"
+      }
+     ],
+     "nurLesen": "Choix période/objet, aperçu avant envoi (zusammenstellen), liste des archives de l'Abteilung Kraftstoff. Le réglage des seuils (regelnSpeichern) n'est rendu que pour master et chefin (REGELT_SCHWELLEN, src/modules/dokumentation/components/DokumentationBereich.jsx:61, 86, 314).",
+     "verweigert": [],
+     "v3": []
+    },
+    {
+     "view": "konto",
+     "label": "Mein Konto",
+     "gruppe": "TEAM",
+     "komponente": "KontoView",
+     "datei": "src/legacy/App.jsx",
+     "renderZeile": "src/legacy/App.jsx:6057",
+     "funktionell": true,
+     "befund": "",
+     "kannSchreiben": [],
+     "nurLesen": "« Mein Zugang » : nom, téléphone, anniversaire, photo, changement de mot de passe, changement de profil si plusieurs profils (src/legacy/App.jsx:17244-17300 ; écrit sans porte tore.json : setDispoProfiles, sSet foto, PasswordModal), section BENACHRICHTIGUNGEN (push). Les sections « ANZEIGE » (master) et « TEAM & ROLLEN » (istAdmin) ne sont pas rendues (src/legacy/App.jsx:17525, 17548).",
+     "verweigert": [],
+     "v3": []
+    },
+    {
+     "view": "showroom",
+     "label": "Showroom",
+     "gruppe": "TEAM",
+     "komponente": "ShowroomView",
+     "datei": "src/legacy/App.jsx",
+     "renderZeile": "src/legacy/App.jsx:6061",
+     "funktionell": true,
+     "befund": "",
+     "kannSchreiben": [],
+     "nurLesen": "Fil d'équipe public et messages privés entre accès Dispo : publier, répondre, épingler ses propres posts, messages privés par personne ou par fonction (src/legacy/App.jsx:17623-17700). Écrit sans porte tore.json (setShowroom, setDispoMsgs). Le vidage du fil et la gestion des posts d'autrui sont réservés à istAdmin (canManage).",
+     "verweigert": [],
+     "v3": []
+    }
+   ],
+   "ohneMenue": [],
+   "tore": {
+    "offen": 135,
+    "zu": 348,
+    "ohneWache": 19,
+    "unaufgeloest": 0
+   },
+   "funktionen": [
+    {
+     "szenario": "BE|kraftstoff|kraftstoff-annehmen",
+     "funktion": "Leitstand › Anfragen › ✓ Annehmen",
+     "result": "PASS",
+     "anker": "kraftstoff-annehmen",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|kraftstoff|kraftstoff-ablehnen",
+     "funktion": "Leitstand › Anfragen › ✕ Ablehnen",
+     "result": "PASS",
+     "anker": "kraftstoff-ablehnen",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|kraftstoff|kraftstoff-wieder-oeffnen",
+     "funktion": "Leitstand › Anfragen › ↩ Entscheidung zurücknehmen (rouvrir un refus)",
+     "result": "PASS",
+     "anker": "kraftstoff-wieder-oeffnen",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|kraftstoff|kraftstoff-freigabe-korrigieren",
+     "funktion": "Leitstand › Anfragen › ✎ Freigegeben — Korrigieren",
+     "result": "PASS",
+     "anker": "kraftstoff-freigabe-korrigieren",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|kraftstoff|kraftstoff-tankbeleg-pruefen · H2|kraftstoff|kraftstoff-tankbeleg-pruefen",
+     "funktion": "Leitstand › Belege & Konten › Prüfung (Eingabe behalten / OCR übernehmen / Korrigieren)",
+     "result": "PASS",
+     "anker": "kraftstoff-tankbeleg-pruefen",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|kraftstoff|kraftstoff-pruefung-wieder-oeffnen · H2|kraftstoff|kraftstoff-pruefung-wieder-oeffnen",
+     "funktion": "Leitstand › Belege › ↩ Prüfung wieder öffnen",
+     "result": "PASS",
+     "anker": "kraftstoff-pruefung-wieder-oeffnen",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|kraftstoff|kraftstoff-erinnern",
+     "funktion": "Leitstand › Belege › 🔔 Erinnern",
+     "result": "PASS",
+     "anker": "kraftstoff-erinnern",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|kraftstoff|kraftstoff-belegverlust",
+     "funktion": "Leitstand › Belege › 🚫 Beleg verloren (Belegverlust erfassen)",
+     "result": "PASS",
+     "anker": "kraftstoff-belegverlust",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|kraftstoff|kraftstoff-belegverlust-zuruecknehmen",
+     "funktion": "Leitstand › Belege › ↩ Belegverlust zurücknehmen",
+     "result": "PASS",
+     "anker": "kraftstoff-belegverlust-zuruecknehmen",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|kraftstoff|kraftstoff-buchung-zuruecknehmen",
+     "funktion": "Leitstand › Belege › ↩ Buchung zurücknehmen (dette « argent manquant » posée par erreur)",
+     "result": "braucht Staging (500)",
+     "anker": "kraftstoff-buchung-zuruecknehmen",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|kraftstoff|kraftstoff-aufrechnung",
+     "funktion": "Leitstand › Belege › Aufrechnung (case à cocher par Mitarbeiter)",
+     "result": "PASS",
+     "anker": "kraftstoff-aufrechnung",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|kraftstoff|kraftstoff-lohnabzug-vorschlagen · H2|kraftstoff|kraftstoff-lohnabzug-vorschlagen",
+     "funktion": "Leitstand › Belege › 💶 Vom Lohn abziehen (proposer une retenue sur salaire)",
+     "result": "PASS",
+     "anker": "kraftstoff-lohnabzug-vorschlagen",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|kraftstoff|kraftstoff-tankbeleg-papierkorb",
+     "funktion": "Leitstand › Belege › Papierkorb — Tankbeleg wiederherstellen",
+     "result": "PASS",
+     "anker": "kraftstoff-tankbeleg-papierkorb",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|kraftstoff|kraftstoff-rueckzahlung-anfordern",
+     "funktion": "Leitstand › Rückzahlungen › ↩ Rückzahlung anfordern",
+     "result": "braucht Staging (500)",
+     "anker": "kraftstoff-rueckzahlung-anfordern",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|kraftstoff|kraftstoff-rueckzahlung-erledigen",
+     "funktion": "Leitstand › Rückzahlungen › ✓ Zurückgezahlt / ⚖ Mit Lohn aufgerechnet",
+     "result": "braucht Staging (500)",
+     "anker": "kraftstoff-rueckzahlung-erledigen",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|kraftstoff|kraftstoff-nicht-zurueckgezahlt",
+     "funktion": "Leitstand › Rückzahlungen › ✗ Nicht zurückgezahlt → fehlendes Geld",
+     "result": "braucht Staging (500)",
+     "anker": "kraftstoff-nicht-zurueckgezahlt",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|kraftstoff|kraftstoff-rueckzahlung-wieder-oeffnen",
+     "funktion": "Leitstand › Rückzahlungen › ↩ Rückzahlung wieder öffnen",
+     "result": "braucht Staging (500)",
+     "anker": "kraftstoff-rueckzahlung-wieder-oeffnen",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|kraftstoff|kraftstoff-zuordnung-manuell",
+     "funktion": "Leitstand › Zuordnung › 🛠 Zuordnen (rattacher un Tankbeleg à un chantier)",
+     "result": "PASS",
+     "anker": "kraftstoff-zuordnung-manuell",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|kraftstoff|kraftstoff-zuordnung-auto · H2|kraftstoff|kraftstoff-zuordnung-auto",
+     "funktion": "Leitstand › Zuordnung › 🔗 Vorschlag übernehmen / Alle automatischen Vorschläge übernehmen",
+     "result": "PASS",
+     "anker": "kraftstoff-zuordnung-auto",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|kraftstoff|kraftstoff-zuordnung-aufheben",
+     "funktion": "Leitstand › Zuordnung › ✕ Zuordnung aufheben",
+     "result": "PASS",
+     "anker": "kraftstoff-zuordnung-aufheben",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|kraftstoff|kraftstoff-bericht",
+     "funktion": "Leitstand › Bericht › Σ Bericht — Baustellen vs Besonderheiten",
+     "result": "PASS",
+     "anker": "kraftstoff-bericht",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|kraftstoff|kraftstoff-abweichungen",
+     "funktion": "Leitstand › Bericht › ⚖️ Kraftstoff — Abweichungen (Vorschlag ≠ gesendet)",
+     "result": "PASS",
+     "anker": "kraftstoff-abweichungen",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|kraftstoff|kraftstoff-auswertung-berechnen",
+     "funktion": "Kraftstoff › Auswertung (Wochen-Tabelle) › berechnen",
+     "result": "PASS",
+     "anker": "kraftstoff-auswertung-berechnen",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|kraftstoff|kraftstoff-whatsapp-bericht",
+     "funktion": "Kraftstoff › Auswertung › 📲 WhatsApp-Bericht (Woche / Monat) à la Chefin",
+     "result": "PASS",
+     "anker": "kraftstoff-whatsapp-bericht",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|kraftstoff|kraftstoff-parametres",
+     "funktion": "Kraftstoff › Auswertung › Adressen & Budget (Parameter)",
+     "result": "PASS",
+     "anker": "kraftstoff-parametres",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|kraftstoff|kraftstoff-postfach-hochladen",
+     "funktion": "Baustellen-Postfach › 📎 Tankbeleg hochladen (dépôt direct)",
+     "result": "PASS",
+     "anker": "kraftstoff-postfach-hochladen",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|kraftstoff|kraftstoff-postfach-entfernen",
+     "funktion": "Baustellen-Postfach › 🗑 Tankbeleg entfernen",
+     "result": "PASS",
+     "anker": "kraftstoff-postfach-entfernen",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|kraftstoff|kraftstoff-fuhrpark-lecture",
+     "funktion": "Fuhrpark (onze écrans, dont Kfz-Kosten) — Nur-Lesen",
+     "result": "PASS",
+     "anker": "kraftstoff-fuhrpark-lecture",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "U|kraftstoff-verbrauch-woche|kfv-r1",
+     "funktion": "Kraftstoff — la semaine estimée, ce qui s'en défalque, le hors planning et le seuil › La semaine estimée par Mitarbeiter, et la source de la consommation dite",
+     "result": "PASS",
+     "anker": "kfv-r1",
+     "schirm": "kraftstoff-verbrauch-woche",
+     "datei": "src/modules/kraftstoff/components/VerbrauchWoche.jsx"
+    },
+    {
+     "szenario": "U|kraftstoff-verbrauch-woche|kfv-r2",
+     "funktion": "Kraftstoff — la semaine estimée, ce qui s'en défalque, le hors planning et le seuil › Un Tankgeld pour une Schicht se défalque, un motif hors planning compte à part",
+     "result": "braucht Staging (500)",
+     "anker": "kfv-r2",
+     "schirm": "kraftstoff-verbrauch-woche",
+     "datei": "src/modules/kraftstoff/components/VerbrauchWoche.jsx"
+    },
+    {
+     "szenario": "U|kraftstoff-verbrauch-woche|kfv-r3",
+     "funktion": "Kraftstoff — la semaine estimée, ce qui s'en défalque, le hors planning et le seuil › Au-delà du seuil, l'alerte se lit, rien n'est bloqué",
+     "result": "braucht Staging (500)",
+     "anker": "kfv-r3",
+     "schirm": "kraftstoff-verbrauch-woche",
+     "datei": "src/modules/kraftstoff/components/VerbrauchWoche.jsx"
+    }
+   ],
+   "aufgaben": [
+    {
+     "id": "kraftstoff:tag:glocke-zu-erledigen",
+     "takt": "tag",
+     "titel": "Cloche et Kompass chaque matin : traiter « Zu erledigen » (Neue Kraftstoff-Anfrage, Tankbeleg seit zwei Wochen offen, Tankbeleg wiederhergestellt, Lohnabzug abgelehnt) et les pastilles Kraftstoff-Anfrage offen / Tankbeleg fehlt",
+     "view": "lage",
+     "tore": [],
+     "beleg": "src/modules/kraftstoff/repository.js:576, 962, 1733, 1786 ; src/modules/kraftstoff/logic.js:577-582, 694-700 ; src/lib/entscheidungen.js:282, 290 ; src/modules/notifications/logic.js:216-243",
+     "quelle": "app",
+     "v3": []
+    },
+    {
+     "id": "kraftstoff:tag:anfragen-entscheiden",
+     "takt": "tag",
+     "titel": "Kraftstoff-Anfragen prüfen (Beleg hochgeladen ouvrir d'abord) et annehmen avec le montant libéré, ou ablehnen avec motif (adresse invalide, confirmed shift obligatoire, offline sans km, TÜV expiré)",
+     "view": "fuel",
+     "tore": [
+      "kraftstoffRepository.annehmen",
+      "kraftstoffRepository.ablehnen"
+     ],
+     "beleg": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx:140, 169, 414-424 ; cahier §11 Kraftstoff 10, 11, 5, 6 ; §5 N (seize cas)",
+     "quelle": "v3",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-26/kraftstoff/0",
+      "DREHBUCH-14-TAGE.json#2026-11-26/kraftstoff/1",
+      "DREHBUCH-14-TAGE.json#2026-11-26/kraftstoff/2",
+      "DREHBUCH-14-TAGE.json#2026-11-26/kraftstoff/3",
+      "DREHBUCH-14-TAGE.json#2026-11-26/kraftstoff/4",
+      "DREHBUCH-14-TAGE.json#2026-11-26/kraftstoff/5",
+      "DREHBUCH-14-TAGE.json#2026-11-26/kraftstoff/6",
+      "DREHBUCH-14-TAGE.json#2026-11-26/kraftstoff/7",
+      "DREHBUCH-14-TAGE.json#2026-11-26/kraftstoff/8",
+      "DREHBUCH-14-TAGE.json#2026-11-27/kraftstoff/0",
+      "DREHBUCH-14-TAGE.json#2026-11-27/kraftstoff/1",
+      "DREHBUCH-14-TAGE.json#2026-11-27/kraftstoff/2",
+      "DREHBUCH-14-TAGE.json#2026-11-27/kraftstoff/3",
+      "DREHBUCH-14-TAGE.json#2026-11-27/kraftstoff/4",
+      "DREHBUCH-14-TAGE.json#2026-11-28/kraftstoff/1",
+      "DREHBUCH-14-TAGE.json#2026-11-28/kraftstoff/5",
+      "DREHBUCH-14-TAGE.json#2026-11-28/kraftstoff/9",
+      "DREHBUCH-14-TAGE.json#2026-11-30/kraftstoff/1",
+      "DREHBUCH-14-TAGE.json#2026-11-30/kraftstoff/5",
+      "DREHBUCH-14-TAGE.json#2026-11-30/kraftstoff/8",
+      "DREHBUCH-14-TAGE.json#2026-12-01/kraftstoff/0",
+      "DREHBUCH-14-TAGE.json#2026-12-01/kraftstoff/2",
+      "DREHBUCH-14-TAGE.json#2026-12-01/kraftstoff/3",
+      "DREHBUCH-14-TAGE.json#2026-12-02/kraftstoff/3",
+      "DREHBUCH-14-TAGE.json#2026-12-03/kraftstoff/3",
+      "DREHBUCH-14-TAGE.json#2026-12-03/kraftstoff/4",
+      "DREHBUCH-14-TAGE.json#2026-12-03/kraftstoff/5",
+      "DREHBUCH-14-TAGE.json#2026-12-03/kraftstoff/7",
+      "DREHBUCH-14-TAGE.json#2026-12-04/kraftstoff/0",
+      "DREHBUCH-14-TAGE.json#2026-12-04/kraftstoff/1",
+      "DREHBUCH-14-TAGE.json#2026-12-05/kraftstoff/3",
+      "DREHBUCH-14-TAGE.json#2026-12-05/kraftstoff/4",
+      "DREHBUCH-14-TAGE.json#2026-12-06/kraftstoff/0",
+      "DREHBUCH-14-TAGE.json#2026-12-06/kraftstoff/3"
+     ]
+    },
+    {
+     "id": "kraftstoff:tag:belege-pruefen",
+     "takt": "tag",
+     "titel": "Tankbelege prüfen : montant saisi, montant OCR, écart nommé ; garder la saisie, prendre l'OCR ou corriger ; un Beleg inférieur crée une dette au Konto",
+     "view": "fuel",
+     "tore": [
+      "kraftstoffRepository.belegPruefen"
+     ],
+     "beleg": "src/modules/kraftstoff/components/LeitstandBelege.jsx:56-69, 338 ; src/modules/kraftstoff/ocr.js ; cahier §11 Kraftstoff 15 à 19",
+     "quelle": "v3",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-28/kraftstoff/0",
+      "DREHBUCH-14-TAGE.json#2026-11-28/kraftstoff/2",
+      "DREHBUCH-14-TAGE.json#2026-11-28/kraftstoff/3",
+      "DREHBUCH-14-TAGE.json#2026-11-28/kraftstoff/4",
+      "DREHBUCH-14-TAGE.json#2026-11-28/kraftstoff/6",
+      "DREHBUCH-14-TAGE.json#2026-11-28/kraftstoff/7",
+      "DREHBUCH-14-TAGE.json#2026-11-28/kraftstoff/8",
+      "DREHBUCH-14-TAGE.json#2026-11-28/kraftstoff/10",
+      "DREHBUCH-14-TAGE.json#2026-11-28/kraftstoff/11",
+      "DREHBUCH-14-TAGE.json#2026-11-29/kraftstoff/1",
+      "DREHBUCH-14-TAGE.json#2026-11-29/kraftstoff/2",
+      "DREHBUCH-14-TAGE.json#2026-11-29/kraftstoff/3",
+      "DREHBUCH-14-TAGE.json#2026-11-29/kraftstoff/4",
+      "DREHBUCH-14-TAGE.json#2026-11-30/kraftstoff/0",
+      "DREHBUCH-14-TAGE.json#2026-11-30/kraftstoff/3",
+      "DREHBUCH-14-TAGE.json#2026-11-30/kraftstoff/6",
+      "DREHBUCH-14-TAGE.json#2026-12-02/kraftstoff/0",
+      "DREHBUCH-14-TAGE.json#2026-12-02/kraftstoff/1",
+      "DREHBUCH-14-TAGE.json#2026-12-02/kraftstoff/2",
+      "DREHBUCH-14-TAGE.json#2026-12-03/kraftstoff/0",
+      "DREHBUCH-14-TAGE.json#2026-12-03/kraftstoff/1",
+      "DREHBUCH-14-TAGE.json#2026-12-03/kraftstoff/6",
+      "DREHBUCH-14-TAGE.json#2026-12-04/kraftstoff/2",
+      "DREHBUCH-14-TAGE.json#2026-12-05/kraftstoff/0",
+      "DREHBUCH-14-TAGE.json#2026-12-05/kraftstoff/1",
+      "DREHBUCH-14-TAGE.json#2026-12-05/kraftstoff/2",
+      "DREHBUCH-14-TAGE.json#2026-12-06/kraftstoff/1",
+      "DREHBUCH-14-TAGE.json#2026-12-06/kraftstoff/2",
+      "DREHBUCH-14-TAGE.json#2026-12-07/kraftstoff/0",
+      "DREHBUCH-14-TAGE.json#2026-12-08/kraftstoff/0"
+     ]
+    },
+    {
+     "id": "kraftstoff:tag:belege-anmahnen",
+     "takt": "tag",
+     "titel": "Belege manquants depuis plus de 3 jours relancer (🔔 Erinnern) ; les relances partent aussi seules à 3, 7 et 14 jours",
+     "view": "fuel",
+     "tore": [
+      "kraftstoffRepository.erinnern"
+     ],
+     "beleg": "src/modules/kraftstoff/components/LeitstandBelege.jsx:225, 313 ; src/modules/kraftstoff/logic.js:577-582, 671-700 ; src/modules/kraftstoff/components/KraftstoffWaechter.jsx ; cahier §7 (Ziel « Alle Tankbelege > 3 Tage bearbeiten »)",
+     "quelle": "v3",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-30/kraftstoff/9",
+      "DREHBUCH-14-TAGE.json#2026-12-05/kraftstoff/5"
+     ]
+    },
+    {
+     "id": "kraftstoff:tag:beleg-verloren",
+     "takt": "tag",
+     "titel": "Beleg verloren erfassen (limite mensuelle, motif) ou zurücknehmen ; Buchung zurücknehmen si une dette « argent manquant » a été posée à tort",
+     "view": "fuel",
+     "tore": [
+      "kraftstoffRepository.belegverlustErfassen",
+      "kraftstoffRepository.belegverlustZuruecknehmen",
+      "kraftstoffRepository.bewegungStornieren"
+     ],
+     "beleg": "src/modules/kraftstoff/components/LeitstandBelege.jsx:215, 292, 309 ; cahier §11 Kraftstoff 22, §5 N (cas 11 Beleg perdu)",
+     "quelle": "v3",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-28/kraftstoff/14"
+     ]
+    },
+    {
+     "id": "kraftstoff:tag:zuordnung",
+     "takt": "tag",
+     "titel": "Tankbelege aux Baustellen zuordnen (manuell, Vorschlag übernehmen, tous les automatiques) et lever une Zuordnung fausse avec motif",
+     "view": "fuel",
+     "tore": [
+      "lnManagementRepository.tankbelegZuordnen",
+      "lnManagementRepository.tankbelegAufheben"
+     ],
+     "beleg": "src/legacy/App.jsx:14523, 14537 ; src/modules/kraftstoff/components/LeitstandZuordnung.jsx:65-92, 148-196 ; cahier §11 Kraftstoff 24",
+     "quelle": "v3",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-29/kraftstoff/6"
+     ]
+    },
+    {
+     "id": "kraftstoff:tag:beleg-chat",
+     "takt": "tag",
+     "titel": "Rückfragen des Mitarbeiter dans le fil d'un Tankbeleg répondre",
+     "view": "fuel",
+     "tore": [
+      "kraftstoffRepository.chatSenden"
+     ],
+     "beleg": "src/modules/kraftstoff/components/TransaktionsChat.jsx:28, 45 ; src/modules/kraftstoff/components/LeitstandBelege.jsx:362 ; src/modules/kraftstoff/repository.js:2125",
+     "quelle": "app",
+     "v3": []
+    },
+    {
+     "id": "kraftstoff:tag:entscheidung-korrigieren",
+     "takt": "tag",
+     "titel": "Décision revoir : un refus rouvrir, un montant libéré korrigieren, une Prüfung wieder öffnen",
+     "view": "fuel",
+     "tore": [
+      "kraftstoffRepository.anfrageWiederOeffnen",
+      "kraftstoffRepository.freigabeKorrigieren",
+      "kraftstoffRepository.pruefungWiederOeffnen"
+     ],
+     "beleg": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx:624 ; src/modules/kraftstoff/components/LeitstandBelege.jsx:356 ; cahier §11 Kraftstoff 12 et 13",
+     "quelle": "v3",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-26/kraftstoff/8"
+     ]
+    },
+    {
+     "id": "kraftstoff:tag:tankbeleg-postfach",
+     "takt": "tag",
+     "titel": "Tankbeleg direct déposer dans le Baustellen-Postfach d'un chantier (montant, note, période) ou le retirer vers le Papierkorb avec motif",
+     "view": "postfach",
+     "tore": [
+      "kraftstoffRepository.tankbelegDirektAnlegen",
+      "lnManagementRepository.tankbelegMehrfachZuordnen",
+      "kraftstoffRepository.tankbelegDirektLoeschen"
+     ],
+     "beleg": "src/modules/dateien/components/BaustellenPostfach.jsx:345, 349, 1014, 1274 ; cahier §11 Kraftstoff 23, §12 AM",
+     "quelle": "v3",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-30/kraftstoff/10",
+      "DREHBUCH-14-TAGE.json#2026-12-04/kraftstoff/2"
+     ]
+    },
+    {
+     "id": "kraftstoff:tag:fuhrpark-pruefen",
+     "takt": "tag",
+     "titel": "Avant de libérer : véhicule, TÜV et Zuordnung consulter dans les écrans Fuhrpark (lecture seule), sachant que la demande sur un véhicule au TÜV expiré est refusée",
+     "view": "fzwartung",
+     "tore": [],
+     "beleg": "src/modules/fuhrpark/components/FuhrparkBereich.jsx:2105-2135 (Nur-Lese-Zugriff) ; src/modules/kraftstoff/repository.js:474 (tuevAbweisen) ; src/lib/roles.js:300-320 (décision ②)",
+     "quelle": "v3",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-28/kraftstoff/13"
+     ]
+    },
+    {
+     "id": "kraftstoff:woche:rueckzahlungen",
+     "takt": "woche",
+     "titel": "Rückzahlungen conduire : anfordern, ✓ Zurückgezahlt ou ⚖ Mit Lohn aufgerechnet, ✗ Nicht zurückgezahlt vers « fehlendes Geld », wieder öffnen",
+     "view": "fuel",
+     "tore": [
+      "kraftstoffRepository.rueckzahlungAnfordern",
+      "kraftstoffRepository.rueckzahlungErledigen",
+      "kraftstoffRepository.vorschussFehlend",
+      "kraftstoffRepository.rueckzahlungWiederOeffnen"
+     ],
+     "beleg": "src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx:64-91, 232 ; cahier §11 Kraftstoff 20, §5 N (cas Schicht annulée après paiement)",
+     "quelle": "v3",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-28/kraftstoff/14",
+      "DREHBUCH-14-TAGE.json#2026-11-29/kraftstoff/6"
+     ]
+    },
+    {
+     "id": "kraftstoff:woche:lohnabzug",
+     "takt": "woche",
+     "titel": "Différences de Beleg convertir en Lohnabzug proposé au Lohn (montant et raison) et gérer l'Aufrechnung ; suivre « Lohnabzug abgelehnt »",
+     "view": "fuel",
+     "tore": [
+      "kraftstoffRepository.lohnabzugVorschlagen",
+      "kraftstoffRepository.aufrechnungFreischalten"
+     ],
+     "beleg": "src/modules/kraftstoff/components/LeitstandBelege.jsx:509, 527 ; src/modules/kraftstoff/repository.js:1666, 1733, 1786 ; cahier §11 Kraftstoff 21 (110 € proposés au Lohn)",
+     "quelle": "v3",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-28/kraftstoff/10",
+      "DREHBUCH-14-TAGE.json#2026-11-28/kraftstoff/12",
+      "DREHBUCH-14-TAGE.json#2026-11-29/kraftstoff/0",
+      "DREHBUCH-14-TAGE.json#2026-11-30/kraftstoff/2",
+      "DREHBUCH-14-TAGE.json#2026-11-30/kraftstoff/4",
+      "DREHBUCH-14-TAGE.json#2026-11-30/kraftstoff/7",
+      "DREHBUCH-14-TAGE.json#2026-12-01/kraftstoff/1",
+      "DREHBUCH-14-TAGE.json#2026-12-03/kraftstoff/2"
+     ]
+    },
+    {
+     "id": "kraftstoff:woche:verbrauch",
+     "takt": "woche",
+     "titel": "Verbrauch de la semaine (estimé par Mitarbeiter, Tankgeld défalqué, motif hors planning à part) contrôler et régler le seuil d'alerte",
+     "view": "fuel",
+     "tore": [
+      "kraftstoffRepository.verbrauchRegelnSpeichern",
+      "notificationsRepository.sendeAlle"
+     ],
+     "beleg": "src/modules/kraftstoff/components/VerbrauchWoche.jsx:80, 217 ; src/modules/kraftstoff/components/KraftstoffLeitstand.jsx:92 ; src/modules/kraftstoff/verbrauchSchaetzung.js",
+     "quelle": "v3",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-26/kraftstoff/7",
+      "DREHBUCH-14-TAGE.json#2026-11-30/kraftstoff/11"
+     ]
+    },
+    {
+     "id": "kraftstoff:woche:auswertung",
+     "takt": "woche",
+     "titel": "Auswertung (Wochen-Tabelle) berechnen : km, Liter, Kosten par semaine, anomalie plus de 30 pour cent au-dessus de la moyenne ; WhatsApp-Bericht de la semaine à la Chefin",
+     "view": "fuel",
+     "tore": [],
+     "beleg": "src/legacy/App.jsx:14638, 14691-14750, 14767-14800 ; lib/geld.js (calcFuelWeek)",
+     "quelle": "v3",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-29/kraftstoff/5"
+     ]
+    },
+    {
+     "id": "kraftstoff:woche:papierkorb",
+     "takt": "woche",
+     "titel": "Papierkorb des Tankbelege contrôler et restaurer ce qui a été retiré à tort",
+     "view": "fuel",
+     "tore": [
+      "kraftstoffRepository.tankbelegWiederherstellen"
+     ],
+     "beleg": "src/modules/kraftstoff/components/LeitstandBelege.jsx:414-441 ; cahier §11 Kraftstoff 25 et 26",
+     "quelle": "v3",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-26/kraftstoff/8",
+      "DREHBUCH-14-TAGE.json#2026-12-04/kraftstoff/2"
+     ]
+    },
+    {
+     "id": "kraftstoff:woche:fg-konflikte",
+     "takt": "woche",
+     "titel": "Conflits Fahrgemeinschaft contre Kraftstoff-Anfragen prüfen (équipes validées à N véhicules qui déposent plus de N demandes)",
+     "view": "fuel",
+     "tore": [],
+     "beleg": "src/legacy/App.jsx:14505-14560 ; src/modules/fahrgemeinschaft/components/FgNichtOptimiert.jsx:20-24 ; cahier §11 Kraftstoff (cas 13 FG)",
+     "quelle": "app",
+     "v3": []
+    },
+    {
+     "id": "kraftstoff:woche:bericht",
+     "takt": "woche",
+     "titel": "Bericht Baustellen contre Besonderheiten et Abweichungen Vorschlag contre gesendet lire (Tag, Woche, Monat, Jahr)",
+     "view": "fuel",
+     "tore": [],
+     "beleg": "src/modules/kraftstoff/components/LeitstandBericht.jsx ; src/modules/kraftstoff/components/KraftstoffAbweichungen.jsx",
+     "quelle": "v3",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-26/kraftstoff/8"
+     ]
+    },
+    {
+     "id": "kraftstoff:monat:monatsbericht",
+     "takt": "monat",
+     "titel": "Monats-Bericht WhatsApp à la Chefin envoyer ou copier, avec comparaison au mois précédent et au Monats-Budget (budget à régler)",
+     "view": "fuel",
+     "tore": [],
+     "beleg": "src/legacy/App.jsx:14724-14750, 14803-14817 ; cahier §5 N (8.400 € de Belege acceptés contre 8.690 € versés)",
+     "quelle": "v3",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-29/kraftstoff/5"
+     ]
+    },
+    {
+     "id": "kraftstoff:monat:adressen",
+     "takt": "monat",
+     "titel": "Baustellen-Adressen vollständig erfassen (Straße, PLZ, Ort) et prüfen contre l'Adressbasis pour des km exacts",
+     "view": "fuel",
+     "tore": [],
+     "beleg": "src/legacy/App.jsx:14821-14840 ; cahier §11 Kraftstoff 5 (adresse invalide)",
+     "quelle": "v3",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-29/kraftstoff/5"
+     ]
+    },
+    {
+     "id": "kraftstoff:monat:abschluss-vorbereiten",
+     "takt": "monat",
+     "titel": "Avant la clôture du mois : Anfragen, Belege, Rückzahlungen et Lohnabzüge du mois solder, car le mois clos refuse les corrections (Kraftstoff-Konten gelés)",
+     "view": "fuel",
+     "tore": [],
+     "beleg": "src/modules/kraftstoff/repository.js:221-235, 329 (istGeschlossen) ; cahier §14 AV et §16 BG",
+     "quelle": "cahier",
+     "v3": []
+    },
+    {
+     "id": "kraftstoff:tag:meine-aufgaben",
+     "takt": "tag",
+     "titel": "Meine Aufgaben ouvrir chaque matin : tâches assignées par la direction (dont les Ziele du jour), tâches système et tâches perso, statut in Arbeit ou erledigt, rendre compte des Ziele",
+     "view": "todos",
+     "tore": [
+      "koordinationRepository.todoStatus",
+      "koordinationRepository.zielRueckmelden",
+      "koordinationRepository.todoSpeichern"
+     ],
+     "beleg": "src/modules/todo/components/AufgabeSchirm.jsx:23-40 ; src/modules/todo/components/TodoEcke.jsx:591-610, 731-751 ; cahier §7 (tableau des Ziele, workflow Aufgabe)",
+     "quelle": "cahier",
+     "v3": []
+    },
+    {
+     "id": "kraftstoff:tag:tagesbericht",
+     "takt": "tag",
+     "titel": "Tagesbericht de l'Abteilung Kraftstoff envoyer à la direction (GF, Teamleiter, Admin), en fin de journée",
+     "view": "todos",
+     "tore": [
+      "koordinationRepository.berichtSpeichern"
+     ],
+     "beleg": "src/modules/todo/components/TodoEcke.jsx:90-129 (BerichtBox), 186-232 (BerichtFormular, choix Tagesbericht ou Wochenbericht) ; cahier §13 AO",
+     "quelle": "cahier",
+     "v3": []
+    },
+    {
+     "id": "kraftstoff:woche:wochenbericht",
+     "takt": "woche",
+     "titel": "Wochenbericht de l'Abteilung Kraftstoff envoyer à la direction (KW, date ancrée sur le lundi)",
+     "view": "todos",
+     "tore": [
+      "koordinationRepository.berichtSpeichern"
+     ],
+     "beleg": "src/modules/todo/components/TodoEcke.jsx:63-90, 186-232 ; cahier §13 AO (trois Wochenberichte KW 39, 40, 41)",
+     "quelle": "cahier",
+     "v3": []
+    },
+    {
+     "id": "kraftstoff:monat:dokumentation",
+     "takt": "monat",
+     "titel": "Documentation mensuelle de l'Abteilung Kraftstoff produire (PDF, ZIP avec pièces), l'envoyer à la Geschäftsführung ou au Teamleiter et l'archiver",
+     "view": "dokumentation",
+     "tore": [
+      "dokumentationRepository.erstellen",
+      "dokumentationRepository.senden",
+      "dokumentationRepository.archivMitBelegen"
+     ],
+     "beleg": "src/modules/dokumentation/components/DokumentationBereich.jsx:142-188 ; src/modules/dokumentation/logic.js:192-197 (abteilungenFuer)",
+     "quelle": "app",
+     "v3": []
+    },
+    {
+     "id": "kraftstoff:monat:abweichung-melden",
+     "takt": "monat",
+     "titel": "Une anomalie constatée dans le domaine Kraftstoff signaler comme Abweichung (Nichtkonformität) et suivre son sort dans le registre",
+     "view": "abweichungen",
+     "tore": [
+      "nichtkonformitaetenRepository.erfassen",
+      "nichtkonformitaetenRepository.erklaerungAbgeben"
+     ],
+     "beleg": "src/modules/audit/components/NkRegister.jsx:216-221 ; src/lib/roles.js:1655 (domaine ouvert à tous les profils)",
+     "quelle": "app",
+     "v3": []
+    }
+   ],
+   "nichtGetragen": [
+    {
+     "titel": "Auszahlung comme étape propre (statut ausgezahlt) après la Freigabe d'une Kraftstoff-Anfrage",
+     "herkunft": "cahier §11 Kraftstoff 14 « paiement »",
+     "beweis": "annehmen() écrit status « angenommen » avec betragFreigegeben (src/modules/kraftstoff/repository.js:1095) ; l'état « ausgezahlt » existe dans KRAFTSTOFF_STATUS (src/modules/kraftstoff/logic.js:169-186) mais le code le dit : « annehmen() ne écrit JAMAIS ausgezahlt […] personne ne l'écrit » (src/modules/kraftstoff/logic.js:1346-1358). Aucune porte de kraftstoffRepository ne pose ausgezahlt (34 portes dans tore.json : annehmen, ablehnen, belegPruefen, rueckzahlung*, lohnabzug*, …). Porté : la libération du montant (Freigabe) ; non porté : un acte distinct de paiement."
+    }
+   ],
+   "zuErledigen": {
+    "geliefert": [
+     {
+      "box": "Cloche, section « Zu erledigen »",
+      "wo": "Cloche de la maison (NotificationCenter)",
+      "beleg": "src/modules/notifications/components/NotificationCenter.jsx:467 ; src/modules/notifications/logic.js:216-243",
+      "was": "Cloches dispo:kraftstoff en priorité wichtig ou kritisch : Neue Kraftstoff-Anfrage (src/modules/kraftstoff/repository.js:576), Tankbeleg seit zwei Wochen offen (src/modules/kraftstoff/logic.js:694), Tankbeleg wiederhergestellt (src/modules/kraftstoff/repository.js:962), Lohnabzug abgelehnt (1733) et bestätigt (1786). N'y tombent PAS : « Tankbeleg eingereicht, bitte prüfen » (prioritaet info, src/modules/kraftstoff/repository.js:743), Antwort zum Tankbeleg et Lohnabzug vorgeschlagen (normal, 2125, 1666), Kraftstoff-Anfragen prüfen d'un conflit de Fahrgemeinschaft (prioritaet warnung, src/modules/fahrgemeinschaft/components/FgNichtOptimiert.jsx:23) : elles restent dans Infos (src/modules/notifications/logic.js:216-222)."
+     },
+     {
+      "box": "Pastilles du menu, Kompass et badges du Leitstand",
+      "wo": "Menü Kraftstoff, entrée Lage, onglets du Leitstand",
+      "beleg": "src/lib/entscheidungen.js:282 (kraftstoff_offen), :290 (beleg_fehlt), :1268 ; src/modules/kraftstoff/components/KraftstoffLeitstand.jsx:100-118 ; src/modules/kraftstoff/hooks.js (useLeitstandBadge)",
+      "was": "Nombre de demandes en eingereicht, de Belege à prüfen ou fehlend, de Zuordnungen et de Rückzahlungen ouvertes."
+     },
+     {
+      "box": "Bandeau « Tankbeleg(e) FEHLEN » et alarme de seuil",
+      "wo": "Entrée Kraftstoff (Leitstand)",
+      "beleg": "src/modules/kraftstoff/components/KraftstoffLeitstand.jsx:78-92",
+      "was": "Argent versé sans Beleg, avec lien vers Belege & Konten ; dépassement du seuil de consommation (VerbrauchAlarm), sans blocage."
+     },
+     {
+      "box": "Propositions système de Meine Aufgaben",
+      "wo": "Entrée todos (TodoEcke)",
+      "beleg": "src/modules/todo/logic.js:275-277 (Tankbeleg fehlt), :318-320 (Kraftstoff-Anfrage unbearbeitet) ; src/modules/todo/components/TodoEcke.jsx:301-345, 804-825",
+      "was": "Deux propositions système adressées à kraftstoff, à reprendre en tâche."
+     },
+     {
+      "box": "Meine Aufgaben",
+      "wo": "Entrée todos",
+      "beleg": "src/modules/todo/components/AufgabeSchirm.jsx:23-40",
+      "was": "Tâches assignées (Ziel « Alle Tankbelege > 3 Tage bearbeiten », cahier §7) et tâches perso."
+     },
+     {
+      "box": "Posteingang de l'Abteilung Kraftstoff",
+      "wo": "Entrée msgs (DispoPosteingang)",
+      "beleg": "src/modules/chat/components/DispoPosteingang.jsx:37-60 ; src/modules/chat/logic.js:430",
+      "was": "Fils que les Mitarbeiter adressent à l'Abteilung Kraftstoff."
+     }
+    ],
+    "fehlend": [
+     {
+      "box": "Kraftstoff-Postfach (concept §4 : demandes de Tankgeld, Tankbelege à valider, alertes de dépassement 419 ④, semaines figées 523 ① ; écran qui traite : LeitstandAnfragen, LeitstandBelege, VerbrauchWoche)",
+      "beweis": "La coque src/modules/gemeinsam/Postfach.jsx n'existe pas (ls src/modules/gemeinsam : JosanWahl.jsx, josanWahlOptionen.js, __tests__). grep -rniE 'Kraftstoff-Postfach|postfachLogik' src hors bancs : 0 résultat. Les trois sources existent déjà comme écrans et comme pastilles (Leitstand, VerbrauchAlarm), mais pas comme boîte unique avec filtre « zu erledigen » : la cloche classe « Tankbeleg eingereicht » en info. « Semaines figées 523 ① » : grep -rniE 'eingefroren|gefroren|figée' src/modules/kraftstoff : 0 résultat (le LOT 523 trouvé concerne la Schicht d'une carte, src/modules/kraftstoff/belegSchicht.js:2)."
+     }
+    ]
+   },
+   "fehlerDerApp": [
+    {
+     "datei": "src/data/repositories/planung.js:583-603",
+     "befund": "planRechtFehler n'exempte que la colonne LN (LN_SPALTE, ligne 554) et la colonne Material (MATERIAL_SPALTE, ligne 574) ; la colonne « mit Auto », que l'écran offre à kraftstoff (src/legacy/App.jsx:7441 kannAuto, 10638 case active, 10852 bandeau « Deine Spalte: mit Auto »), n'a aucune exemption : l'écriture part par updateWeek vers writeWeekZusammengefuehrt (src/legacy/App.jsx:2329) et sera refusée avec « hat kein Schreibrecht Einsatztabelle ». Lu, non exécuté."
+    },
+    {
+     "datei": "src/modules/kraftstoff/repository.js:743",
+     "befund": "La cloche « Tankbeleg eingereicht, bitte prüfen » (la tâche centrale du Kraftstoff-Manager) est émise en prioritaet info : elle n'entre jamais dans « Zu erledigen » (src/modules/notifications/logic.js:216-222). Même cas pour src/modules/fahrgemeinschaft/components/FgNichtOptimiert.jsx:23 (prioritaet « warnung », inconnue de prioNorm, src/modules/notifications/logic.js:40-42)."
+    },
+    {
+     "datei": "src/legacy/App.jsx:11986",
+     "befund": "La section 04 de la Wochenbilanz est rendue sans anfragen, drole ni setStammdaten : les Anfragen genehmigten et les Besondere Fahrten n'y paraissent pas et les paramètres Verbrauch/Preis (canParam, src/legacy/App.jsx:12072) ne s'affichent jamais, même pour kraftstoff, alors que la vue Kraftstoff les passe (src/legacy/App.jsx:14763). Lu, non exécuté."
+    },
+    {
+     "datei": "src/modules/ln/postfachFile.js:382-400",
+     "befund": "postfachRechte donne à kraftstoff tous les gestes du LN-Postfach intégré (zuordnen, freigeben, annehmen, abschluss) parce que le domaine dateien lui est ouvert, alors que le panneau n'ouvre que Tankbeleg (src/modules/dateien/components/BaustellenPostfach.jsx:86) ; le bouton d'archivage est activé mais la porte demande dokument_archivieren (src/modules/ln/components/LnPostfach.jsx:644 ; src/lib/dokument/ablage.js:1484). Lu, non exécuté."
+    },
+    {
+     "datei": "src/legacy/App.jsx:12227-12237",
+     "befund": "MonatView montre Lohnsumme et Verdienst nominatif par Mitarbeiter à kraftstoff et aux treize autres profils (STATS_BASE, src/lib/roles.js:197) sans filtre par profil. Lu, non exécuté."
+    },
+    {
+     "datei": "src/legacy/App.jsx:12344",
+     "befund": "La Wochen-Übersicht offre « ＋ KW » à kraftstoff (src/legacy/App.jsx:5674-5675) ; la semaine s'affiche puis writeIndex et writeWeek sont refusés (src/lib/torwache.js:80-81, src/data/repositories/planung.js:603), échec en toast seulement. Lu, non exécuté."
+    },
+    {
+     "datei": "src/modules/kraftstoff/components/KraftstoffWaechter.jsx:1-30",
+     "befund": "KraftstoffWaechter est monté dans la coque pour chaque profil (src/legacy/App.jsx:5506) et lit le Leitstand complet avec enabled true (hooks.js useLeitstand) ; les relances se calculent donc dans la session de n'importe quel profil, pas seulement de kraftstoff. Lu, non exécuté."
     },
     {
      "datei": "src/modules/datencenter/repository.js:364",
