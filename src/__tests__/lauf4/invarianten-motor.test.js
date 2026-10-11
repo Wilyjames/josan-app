@@ -134,6 +134,29 @@ describe("LAUF 4 · les promesses d'état et de temps", () => {
     rotMit(w, "GESCHLOSSENER-MONAT-KEINE-SCHRIFT", `${TAG}T10:30:00.000Z`, `${TAG}T10:00:00.000Z`);
   });
 
+  it("GESCHLOSSENER-MONAT-KEINE-SCHRIFT : une facture rattachée pendant la fermeture", () => {
+    // Le Leistungszeitraum FINIT dans le mois fermé, et le rattachement est
+    // écrit entre la fermeture et la réouverture. Le tor de l'app ne juge que
+    // le DÉBUT de la période (constat du 12.10, classe A) : l'invariant est
+    // justement l'endroit où cela se voit.
+    const w = mit((welt, kv) => {
+      kv["state:rechnungzuordnung"][`${WOCHE_TAG}|0`].zr_von = "2026-10-15";
+      kv["state:rechnungzuordnung"][`${WOCHE_TAG}|0`].zr_bis = TAG;
+      kv["state:rechnungzuordnung"][`${WOCHE_TAG}|0`].ts = `${TAG}T10:30:00.000Z`;
+      kv["state:eventlog"].find((e) => e.aktion === "rechnung_zugeordnet").ts = `${TAG}T10:30:00.000Z`;
+    });
+    rotMit(w, "GESCHLOSSENER-MONAT-KEINE-SCHRIFT", `${TAG}T10:30:00.000Z`, "zr_bis");
+  });
+
+  it("… et le même rattachement APRÈS la réouverture est légitime", () => {
+    const w = mit((welt, kv) => {
+      kv["state:rechnungzuordnung"][`${WOCHE_TAG}|0`].zr_von = "2026-10-15";
+      kv["state:rechnungzuordnung"][`${WOCHE_TAG}|0`].zr_bis = TAG;
+      kv["state:rechnungzuordnung"][`${WOCHE_TAG}|0`].ts = `${TAG}T17:00:00.000Z`;
+    });
+    expect(urteil(w, "GESCHLOSSENER-MONAT-KEINE-SCHRIFT").urteil).toBe("gruen");
+  });
+
   it("KASKADE-NICHT-HALB : une branche manque depuis plus que l'abklingzeit", () => {
     const w = mit((welt, kv) => {
       kv["state:kaskade_journal"] = [{ id: "k1", art: "baustelle_loeschen", offen: true,

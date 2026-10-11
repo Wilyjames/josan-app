@@ -239,6 +239,32 @@ export function GESCHLOSSENER_MONAT_KEINE_SCHRIFT(welt, G) {
           "Monat geschlossen am", treffer.von, { betrag: z.betrag }));
     }
   }
+  // (c) die Rechnungs-Zuordnungen — mit dem Leistungszeitraum, den sie tragen.
+  //     BEIDE Grenzen werden gefragt. Das Tor fragt heute nur die ERSTE
+  //     (rechnungMonatVerriegelt(zrVon), ln/rechnungRepository.js l. 104 und
+  //     140) : eine Periode, die im offenen Monat beginnt und im geschlossenen
+  //     endet, geht durch. Das ist ein BEKANNTER Befund (BEFUNDE.jsonl,
+  //     12.10.2026, Klasse A und C) — der LAUF 4 soll ihn ZEIGEN, nicht
+  //     unterwegs flicken. Dieser Invariant ist die Stelle, wo er sich zeigt.
+  const Rz = kvLesen(welt, "state:rechnungzuordnung", {}) || {};
+  for (const [key, rec] of Object.entries(Rz)) {
+    if (!istObjekt(rec)) continue;
+    const ts = rec.ts || rec.zugeordnetAm;
+    if (!ts) continue;
+    for (const [feld, wert] of [["zr_von", rec.zr_von], ["zr_bis", rec.zr_bis]]) {
+      const m = monatVon(wert || "");
+      const intervalle = m ? iv[m] : null;
+      if (!intervalle) continue;
+      geprueft++;
+      const treffer = imIntervall(ts, intervalle);
+      if (treffer)
+        paare.push(paar(`Rechnung im geschlossenen Monat ${m} (${clean(rec.nr)} · ${key} · ${feld})`,
+          `rechnungzuordnung[${key}].ts`, String(ts),
+          "Monat geschlossen am", treffer.von,
+          { betrag: rec.betrag, leistungszeitraum: `${rec.zr_von || "?"} … ${rec.zr_bis || "?"}`,
+            bekannt: "BEFUNDE.jsonl 12.10.2026 — das Tor prüft nur den Anfang der Periode" }));
+    }
+  }
   if (!geprueft) return ohne("kein datiertes Faktum in einem je geschlossenen Monat");
   return paare.length ? rot(paare, geprueft) : gruen(geprueft);
 }
@@ -492,7 +518,8 @@ const SPUREN = Object.freeze({
   ist: ["zeitbefund_ist_gesetzt"],                          // zeitbefund/repository.js:395
   bestaetigung: ["schicht_bestaetigt", "schicht_abgelehnt", "schicht_pendeln"], // bestaetigung/repository.js:185
   fahrzeug: ["zuordnung_angelegt", "zuordnung_beendet"],    // fuhrpark/repository.js:356
-  rechnung: ["rechnung_zugeordnet", "rechnung_manuell_zugeordnet"], // ln/rechnungRepository.js:121
+  rechnung: ["rechnung_zugeordnet", "rechnung_manuell_zugeordnet",
+    "rechnung_zeitraum_zugeordnet", "rechnung_anr_zugeordnet"],  // ln/rechnungRepository.js:121 und 158
   bett: ["belegt"],                                         // unterkunft/repository.js:277
   abschluss: ["lohn_monat_geschlossen", "lohn_monat_wieder_geoeffnet"], // abschluss/repository.js:245
 });
