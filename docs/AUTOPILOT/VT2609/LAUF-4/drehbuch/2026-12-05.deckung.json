@@ -1,0 +1,62 @@
+{
+ "tag": "2026-12-05",
+ "quelle": "deckung",
+ "gesten": [
+  {
+   "id": "2026-12-05|k10-master-postfach#deckung",
+   "tag": "2026-12-05",
+   "uhr": "2026-12-05T09:00",
+   "akteur": {
+    "profil": "master",
+    "konto": "p-rolle-master"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#master/menue/postfach",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "master",
+     "schirm": "postfach",
+     "anker": "postfach"
+    }
+   ],
+   "deckt": [
+    "ansicht:postfach"
+   ],
+   "kontrollen": [],
+   "text": "Administrator ouvre l'écran « Baustellen-Postfach » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-12-05|k10-master-fzfahrten#deckung",
+   "tag": "2026-12-05",
+   "uhr": "2026-12-05T11:06",
+   "akteur": {
+    "profil": "master",
+    "konto": "p-rolle-master"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#master/menue/fzfahrten",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "master",
+     "schirm": "fzfahrten",
+     "anker": "fzfahrten"
+    }
+   ],
+   "deckt": [
+    "ansicht:fzfahrten"
+   ],
+   "kontrollen": [],
+   "text": "Administrator ouvre l'écran « Fahrten je Fahrzeug » et en consulte le contenu (relevé K10, économie)."
+  }
+ ]
+}

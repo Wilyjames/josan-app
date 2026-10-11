@@ -1,0 +1,62 @@
+{
+ "tag": "2026-12-04",
+ "quelle": "deckung",
+ "gesten": [
+  {
+   "id": "2026-12-04|k10-master-bilanz#deckung",
+   "tag": "2026-12-04",
+   "uhr": "2026-12-04T08:54",
+   "akteur": {
+    "profil": "master",
+    "konto": "p-rolle-master"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#master/menue/bilanz",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "master",
+     "schirm": "bilanz",
+     "anker": "bilanz"
+    }
+   ],
+   "deckt": [
+    "ansicht:bilanz"
+   ],
+   "kontrollen": [],
+   "text": "Administrator ouvre l'écran « Wochenbilanz » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-12-04|k10-master-fzereignis#deckung",
+   "tag": "2026-12-04",
+   "uhr": "2026-12-04T11:00",
+   "akteur": {
+    "profil": "master",
+    "konto": "p-rolle-master"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#master/menue/fzereignis",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "master",
+     "schirm": "fzereignis",
+     "anker": "fzereignis"
+    }
+   ],
+   "deckt": [
+    "ansicht:fzereignis"
+   ],
+   "kontrollen": [],
+   "text": "Administrator ouvre l'écran « Ereignisse » et en consulte le contenu (relevé K10, économie)."
+  }
+ ]
+}

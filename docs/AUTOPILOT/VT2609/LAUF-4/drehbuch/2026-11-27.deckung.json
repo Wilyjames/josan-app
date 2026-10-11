@@ -1,0 +1,90 @@
+{
+ "tag": "2026-11-27",
+ "quelle": "deckung",
+ "gesten": [
+  {
+   "id": "2026-11-27|k10-master-berichte#deckung",
+   "tag": "2026-11-27",
+   "uhr": "2026-11-27T08:12",
+   "akteur": {
+    "profil": "master",
+    "konto": "p-rolle-master"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#master/menue/berichte",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "master",
+     "schirm": "berichte",
+     "anker": "berichte"
+    }
+   ],
+   "deckt": [
+    "ansicht:berichte"
+   ],
+   "kontrollen": [],
+   "text": "Administrator ouvre l'écran « Berichte » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-11-27|k10-master-fzliste#deckung",
+   "tag": "2026-11-27",
+   "uhr": "2026-11-27T10:18",
+   "akteur": {
+    "profil": "master",
+    "konto": "p-rolle-master"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#master/menue/fzliste",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "master",
+     "schirm": "fzliste",
+     "anker": "fzliste"
+    }
+   ],
+   "deckt": [
+    "ansicht:fzliste"
+   ],
+   "kontrollen": [],
+   "text": "Administrator ouvre l'écran « Fahrzeugliste » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-11-27|k10-master-konto#deckung",
+   "tag": "2026-11-27",
+   "uhr": "2026-11-27T12:24",
+   "akteur": {
+    "profil": "master",
+    "konto": "p-rolle-master"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#master/menue/konto",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "master",
+     "schirm": "konto",
+     "anker": "konto"
+    }
+   ],
+   "deckt": [
+    "ansicht:konto"
+   ],
+   "kontrollen": [],
+   "text": "Administrator ouvre l'écran « Mein Konto » et en consulte le contenu (relevé K10, économie)."
+  }
+ ]
+}

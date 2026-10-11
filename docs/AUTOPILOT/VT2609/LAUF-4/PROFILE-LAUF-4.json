@@ -1,0 +1,1367 @@
+{
+ "erzeugt": "2026-10-11T22:32:57.604Z",
+ "fenster": {
+  "von": "2026-11-26",
+  "bis": "2026-12-16"
+ },
+ "profile": {
+  "master": {
+   "drole": "master",
+   "konto": "p-rolle-master",
+   "label": "Administrator",
+   "start": "lage",
+   "metier": "datencenter",
+   "menue": [
+    {
+     "view": "lage",
+     "label": "Lage",
+     "gruppe": "SMART",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-26/master/1",
+      "DREHBUCH-14-TAGE.json#2026-11-26/master/1"
+     ],
+     "deckung": []
+    },
+    {
+     "view": "assistent",
+     "label": "Josan-Assistent",
+     "gruppe": "SMART",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-26/master/3"
+     ],
+     "deckung": []
+    },
+    {
+     "view": "entscheidungen",
+     "label": "Entscheidungen",
+     "gruppe": "SMART",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-28/master/0"
+     ],
+     "deckung": []
+    },
+    {
+     "view": "gfcockpit",
+     "label": "Zahlen-Cockpit",
+     "gruppe": "GESCHÄFTSFÜHRUNG",
+     "v3": [],
+     "deckung": [
+      "2026-11-26|k10-master-gfcockpit#deckung"
+     ]
+    },
+    {
+     "view": "berichte",
+     "label": "Berichte",
+     "gruppe": "GESCHÄFTSFÜHRUNG",
+     "v3": [],
+     "deckung": [
+      "2026-11-27|k10-master-berichte#deckung"
+     ]
+    },
+    {
+     "view": "koord",
+     "label": "Koordination",
+     "gruppe": "KOORDINATION",
+     "v3": [],
+     "deckung": [
+      "2026-11-28|k10-master-koord#deckung"
+     ]
+    },
+    {
+     "view": "todosall",
+     "label": "Alle Aufgaben",
+     "gruppe": "KOORDINATION",
+     "v3": [],
+     "deckung": [
+      "2026-11-29|k10-master-todosall#deckung"
+     ]
+    },
+    {
+     "view": "ziele",
+     "label": "Ziele",
+     "gruppe": "KOORDINATION",
+     "v3": [],
+     "deckung": [
+      "2026-11-30|k10-master-ziele#deckung"
+     ]
+    },
+    {
+     "view": "ueberwachung",
+     "label": "Überwachung",
+     "gruppe": "KOORDINATION",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-28/master/4"
+     ],
+     "deckung": []
+    },
+    {
+     "view": "cockpit",
+     "label": "Cockpit",
+     "gruppe": "STEUERUNG",
+     "v3": [],
+     "deckung": [
+      "2026-12-01|k10-master-cockpit#deckung"
+     ]
+    },
+    {
+     "view": "monat",
+     "label": "Monat & Statistik",
+     "gruppe": "STEUERUNG",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-28/master/4"
+     ],
+     "deckung": []
+    },
+    {
+     "view": "finanzen",
+     "label": "Kosten & Erlöse",
+     "gruppe": "STEUERUNG",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-28/master/4"
+     ],
+     "deckung": []
+    },
+    {
+     "view": "rentab",
+     "label": "Rentabilität je Baustelle",
+     "gruppe": "STATISTIK",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-28/master/4"
+     ],
+     "deckung": []
+    },
+    {
+     "view": "statzuord",
+     "label": "Kosten-Zuordnung",
+     "gruppe": "STATISTIK",
+     "v3": [],
+     "deckung": [
+      "2026-12-02|k10-master-statzuord#deckung"
+     ]
+    },
+    {
+     "view": "statkosten",
+     "label": "Kostenmodell",
+     "gruppe": "STATISTIK",
+     "v3": [],
+     "deckung": [
+      "2026-12-03|k10-master-statkosten#deckung"
+     ]
+    },
+    {
+     "view": "defizit",
+     "label": "Wirtschaft",
+     "gruppe": "STATISTIK",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-28/master/4"
+     ],
+     "deckung": []
+    },
+    {
+     "view": "plan",
+     "label": "Wochenplan",
+     "gruppe": "PLANUNG",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-28/master/4"
+     ],
+     "deckung": []
+    },
+    {
+     "view": "quartal",
+     "label": "Wochen-Übersicht",
+     "gruppe": "PLANUNG",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-28/master/4"
+     ],
+     "deckung": []
+    },
+    {
+     "view": "bilanz",
+     "label": "Wochenbilanz",
+     "gruppe": "PLANUNG",
+     "v3": [],
+     "deckung": [
+      "2026-12-04|k10-master-bilanz#deckung"
+     ]
+    },
+    {
+     "view": "postfach",
+     "label": "Baustellen-Postfach",
+     "gruppe": "PLANUNG",
+     "v3": [],
+     "deckung": [
+      "2026-12-05|k10-master-postfach#deckung"
+     ]
+    },
+    {
+     "view": "datencenter",
+     "label": "Datencenter",
+     "gruppe": "PLANUNG",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-28/master/4"
+     ],
+     "deckung": []
+    },
+    {
+     "view": "fuel",
+     "label": "Kraftstoff",
+     "gruppe": "PLANUNG",
+     "v3": [],
+     "deckung": [
+      "2026-12-06|k10-master-fuel#deckung"
+     ]
+    },
+    {
+     "view": "material",
+     "label": "Material",
+     "gruppe": "PLANUNG",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-29/master/5"
+     ],
+     "deckung": []
+    },
+    {
+     "view": "matverfolgung",
+     "label": "Material-QR",
+     "gruppe": "PLANUNG",
+     "v3": [],
+     "deckung": [
+      "2026-12-07|k10-master-matverfolgung#deckung"
+     ]
+    },
+    {
+     "view": "ln",
+     "label": "Leistungsnachweise",
+     "gruppe": "PLANUNG",
+     "v3": [],
+     "deckung": [
+      "2026-12-08|k10-master-ln#deckung"
+     ]
+    },
+    {
+     "view": "notation",
+     "label": "Notation & Stellungnahme",
+     "gruppe": "PLANUNG",
+     "v3": [],
+     "deckung": [
+      "2026-12-09|k10-master-notation#deckung"
+     ]
+    },
+    {
+     "view": "wa",
+     "label": "WhatsApp",
+     "gruppe": "KOMMUNIKATION",
+     "v3": [],
+     "deckung": [
+      "2026-12-10|k10-master-wa#deckung"
+     ]
+    },
+    {
+     "view": "unbest",
+     "label": "Bestätigungen",
+     "gruppe": "KOMMUNIKATION",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-29/master/5"
+     ],
+     "deckung": []
+    },
+    {
+     "view": "durchfuehrung",
+     "label": "Durchführung",
+     "gruppe": "KOMMUNIKATION",
+     "v3": [],
+     "deckung": [
+      "2026-12-11|k10-master-durchfuehrung#deckung"
+     ]
+    },
+    {
+     "view": "msgs",
+     "label": "Mitteilungen",
+     "gruppe": "KOMMUNIKATION",
+     "v3": [],
+     "deckung": [
+      "2026-12-12|k10-master-msgs#deckung"
+     ]
+    },
+    {
+     "view": "antr",
+     "label": "Anträge",
+     "gruppe": "KOMMUNIKATION",
+     "v3": [],
+     "deckung": [
+      "2026-12-13|k10-master-antr#deckung"
+     ]
+    },
+    {
+     "view": "abwesenheiten",
+     "label": "Abwesenheiten",
+     "gruppe": "KOMMUNIKATION",
+     "v3": [],
+     "deckung": [
+      "2026-12-14|k10-master-abwesenheiten#deckung"
+     ]
+    },
+    {
+     "view": "todos",
+     "label": "Meine Aufgaben",
+     "gruppe": "MEINE AUFGABEN",
+     "v3": [],
+     "deckung": [
+      "2026-12-15|k10-master-todos#deckung"
+     ]
+    },
+    {
+     "view": "unterkunft",
+     "label": "Unterkunft",
+     "gruppe": "UNTERKUNFT & FAHRTEN",
+     "v3": [],
+     "deckung": [
+      "2026-12-16|k10-master-unterkunft#deckung"
+     ]
+    },
+    {
+     "view": "fahrgemeinschaft",
+     "label": "Fahrgemeinschaft",
+     "gruppe": "UNTERKUNFT & FAHRTEN",
+     "v3": [],
+     "deckung": [
+      "2026-11-26|k10-master-fahrgemeinschaft#deckung"
+     ]
+    },
+    {
+     "view": "fzliste",
+     "label": "Fahrzeugliste",
+     "gruppe": "FUHRPARK",
+     "v3": [],
+     "deckung": [
+      "2026-11-27|k10-master-fzliste#deckung"
+     ]
+    },
+    {
+     "view": "fzzuord",
+     "label": "Auto ↔ Mitarbeiter",
+     "gruppe": "FUHRPARK",
+     "v3": [],
+     "deckung": [
+      "2026-11-28|k10-master-fzzuord#deckung"
+     ]
+    },
+    {
+     "view": "fzprotokoll",
+     "label": "Übergabe-Protokolle",
+     "gruppe": "FUHRPARK",
+     "v3": [],
+     "deckung": [
+      "2026-11-29|k10-master-fzprotokoll#deckung"
+     ]
+    },
+    {
+     "view": "fzpostfach",
+     "label": "Fahrzeugpostfach",
+     "gruppe": "FUHRPARK",
+     "v3": [],
+     "deckung": [
+      "2026-11-30|k10-master-fzpostfach#deckung"
+     ]
+    },
+    {
+     "view": "fzfuehrerschein",
+     "label": "Führerscheine",
+     "gruppe": "FUHRPARK",
+     "v3": [],
+     "deckung": [
+      "2026-12-01|k10-master-fzfuehrerschein#deckung"
+     ]
+    },
+    {
+     "view": "fzadac",
+     "label": "ADAC",
+     "gruppe": "FUHRPARK",
+     "v3": [],
+     "deckung": [
+      "2026-12-02|k10-master-fzadac#deckung"
+     ]
+    },
+    {
+     "view": "fzwartung",
+     "label": "TÜV & Wartung",
+     "gruppe": "FUHRPARK",
+     "v3": [],
+     "deckung": [
+      "2026-12-03|k10-master-fzwartung#deckung"
+     ]
+    },
+    {
+     "view": "fzereignis",
+     "label": "Ereignisse",
+     "gruppe": "FUHRPARK",
+     "v3": [],
+     "deckung": [
+      "2026-12-04|k10-master-fzereignis#deckung"
+     ]
+    },
+    {
+     "view": "fzfahrten",
+     "label": "Fahrten je Fahrzeug",
+     "gruppe": "FUHRPARK",
+     "v3": [],
+     "deckung": [
+      "2026-12-05|k10-master-fzfahrten#deckung"
+     ]
+    },
+    {
+     "view": "fzversicherung",
+     "label": "Versicherung",
+     "gruppe": "FUHRPARK",
+     "v3": [],
+     "deckung": [
+      "2026-12-06|k10-master-fzversicherung#deckung"
+     ]
+    },
+    {
+     "view": "fzkosten",
+     "label": "Kfz-Kosten",
+     "gruppe": "FUHRPARK",
+     "v3": [],
+     "deckung": [
+      "2026-12-07|k10-master-fzkosten#deckung"
+     ]
+    },
+    {
+     "view": "dokumente",
+     "label": "Dokumente & Scheine",
+     "gruppe": "PERSONAL & KOSTEN",
+     "v3": [],
+     "deckung": [
+      "2026-12-08|k10-master-dokumente#deckung"
+     ]
+    },
+    {
+     "view": "schulungen",
+     "label": "Schulungen",
+     "gruppe": "PERSONAL & KOSTEN",
+     "v3": [],
+     "deckung": [
+      "2026-12-09|k10-master-schulungen#deckung"
+     ]
+    },
+    {
+     "view": "urlaubverw",
+     "label": "Urlaub",
+     "gruppe": "PERSONAL & KOSTEN",
+     "v3": [],
+     "deckung": [
+      "2026-12-10|k10-master-urlaubverw#deckung"
+     ]
+    },
+    {
+     "view": "bestaetigungen",
+     "label": "Bestätigungen",
+     "gruppe": "PERSONAL & KOSTEN",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-29/master/5"
+     ],
+     "deckung": []
+    },
+    {
+     "view": "kosten",
+     "label": "Kosten",
+     "gruppe": "PERSONAL & KOSTEN",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-30/master/4"
+     ],
+     "deckung": []
+    },
+    {
+     "view": "psakleidung",
+     "label": "PSA & Kleidung",
+     "gruppe": "PERSONAL & KOSTEN",
+     "v3": [],
+     "deckung": [
+      "2026-12-11|k10-master-psakleidung#deckung"
+     ]
+    },
+    {
+     "view": "medizinisch",
+     "label": "Medizin. Unterlagen",
+     "gruppe": "PERSONAL & KOSTEN",
+     "v3": [],
+     "deckung": [
+      "2026-12-12|k10-master-medizinisch#deckung"
+     ]
+    },
+    {
+     "view": "lohnauto",
+     "label": "Lohn (automatisch)",
+     "gruppe": "VERWALTUNG",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-29/master/5"
+     ],
+     "deckung": []
+    },
+    {
+     "view": "lohn",
+     "label": "Lohnabrechnungen",
+     "gruppe": "VERWALTUNG",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-29/master/5"
+     ],
+     "deckung": []
+    },
+    {
+     "view": "lohnmonat",
+     "label": "Lohn-Monat",
+     "gruppe": "VERWALTUNG",
+     "v3": [],
+     "deckung": [
+      "2026-12-13|k10-master-lohnmonat#deckung"
+     ]
+    },
+    {
+     "view": "loehne",
+     "label": "Stundenlöhne",
+     "gruppe": "VERWALTUNG",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-29/master/5"
+     ],
+     "deckung": []
+    },
+    {
+     "view": "speicher",
+     "label": "Speicher",
+     "gruppe": "VERWALTUNG",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-12-09/master/2"
+     ],
+     "deckung": []
+    },
+    {
+     "view": "stamm",
+     "label": "Stammdaten",
+     "gruppe": "VERWALTUNG",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-29/master/5"
+     ],
+     "deckung": []
+    },
+    {
+     "view": "projekte",
+     "label": "Projekte & Nachträge",
+     "gruppe": "PROJEKTMANAGEMENT",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-29/master/5"
+     ],
+     "deckung": []
+    },
+    {
+     "view": "qmcockpit",
+     "label": "QM-Übersicht",
+     "gruppe": "QUALITÄT",
+     "v3": [],
+     "deckung": [
+      "2026-12-14|k10-master-qmcockpit#deckung"
+     ]
+    },
+    {
+     "view": "abweichungen",
+     "label": "Abweichungen & Maßnahmen",
+     "gruppe": "QUALITÄT",
+     "v3": [],
+     "deckung": [
+      "2026-12-15|k10-master-abweichungen#deckung"
+     ]
+    },
+    {
+     "view": "auditmappe",
+     "label": "Audit-Mappe",
+     "gruppe": "QUALITÄT",
+     "v3": [],
+     "deckung": [
+      "2026-12-16|k10-master-auditmappe#deckung"
+     ]
+    },
+    {
+     "view": "dokumentation",
+     "label": "Dokumentation",
+     "gruppe": "PROTOKOLL",
+     "v3": [],
+     "deckung": [
+      "2026-11-26|k10-master-dokumentation#deckung"
+     ]
+    },
+    {
+     "view": "verlauf",
+     "label": "Verlauf (wer hat was getan)",
+     "gruppe": "PROTOKOLL",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-12-09/master/2"
+     ],
+     "deckung": []
+    },
+    {
+     "view": "diagnose",
+     "label": "System-Health",
+     "gruppe": "SYSTEM",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-12-09/master/2"
+     ],
+     "deckung": []
+    },
+    {
+     "view": "konto",
+     "label": "Mein Konto",
+     "gruppe": "TEAM",
+     "v3": [],
+     "deckung": [
+      "2026-11-27|k10-master-konto#deckung"
+     ]
+    },
+    {
+     "view": "showroom",
+     "label": "Showroom",
+     "gruppe": "TEAM",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-29/master/0"
+     ],
+     "deckung": []
+    }
+   ],
+   "ohneMenue": [],
+   "tore": {
+    "offen": 483,
+    "zu": 0,
+    "ohneWache": 19,
+    "unaufgeloest": 0
+   },
+   "funktionen": [
+    {
+     "szenario": "BE|master|master-demo-globale-on",
+     "funktion": "Diagnose › MASTER-SCHALTER › Demo einschalten",
+     "result": "PASS",
+     "anker": "master-demo-globale-on",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|master|master-demo-globale-off",
+     "funktion": "Diagnose › MASTER-SCHALTER › Demo AUSSCHALTEN",
+     "result": "PASS",
+     "anker": "master-demo-globale-off",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|master|master-werksreset",
+     "funktion": "Diagnose › MASTER-SCHALTER › Werksreset ausführen (Sortie d'usine)",
+     "result": "ausgelassen (497)",
+     "anker": "master-werksreset",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|master|master-auto-pruefungen",
+     "funktion": "Diagnose › AUTOMATISCHE PRÜFUNGEN — les onze auto-contrôles",
+     "result": "PASS",
+     "anker": "master-auto-pruefungen",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|master|master-journal-leeren",
+     "funktion": "Diagnose › FEHLER & BUGS › Journal leeren",
+     "result": "PASS",
+     "anker": "master-journal-leeren",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|master|master-warnungen-bereiche",
+     "funktion": "Diagnose › WARNUNGEN ALLER BEREICHE",
+     "result": "PASS",
+     "anker": "master-warnungen-bereiche",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|master|master-backfill-tables",
+     "funktion": "Diagnose › SYNCHRO › Tables aus KV befüllen (Backfill)",
+     "result": "ausgelassen (497)",
+     "anker": "master-backfill-tables",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|master|master-lese-umschalter",
+     "funktion": "Diagnose › SYNCHRO › Lese-Umschalter (Team) — bascule KV/Tables par domaine",
+     "result": "PASS",
+     "anker": "master-lese-umschalter",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|master|master-v2-rollen",
+     "funktion": "Diagnose › SYNCHRO › v2-Rollen simulieren / setzen",
+     "result": "PASS",
+     "anker": "master-v2-rollen",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|master|master-lupe-sentinelle",
+     "funktion": "Diagnose › SYSTEM-LUPE › Sentinelle (Konstate)",
+     "result": "PASS",
+     "anker": "master-lupe-sentinelle",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|master|master-lupe-datei",
+     "funktion": "Diagnose › SYSTEM-LUPE › Datei-Integrität",
+     "result": "PASS",
+     "anker": "master-lupe-datei",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|master|master-lupe-warteschlange",
+     "funktion": "Diagnose › SYSTEM-LUPE › Warteschlange",
+     "result": "PASS",
+     "anker": "master-lupe-warteschlange",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|master|master-backup-herunterladen",
+     "funktion": "Diagnose › DATENSICHERUNG › Backup herunterladen",
+     "result": "PASS",
+     "anker": "master-backup-herunterladen",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|master|master-backup-restaurer",
+     "funktion": "Diagnose › DATENSICHERUNG › Aus Datei wiederherstellen",
+     "result": "ausgelassen (497)",
+     "anker": "master-backup-restaurer",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|master|master-backup-rueckgaengig",
+     "funktion": "Diagnose › DATENSICHERUNG › Letzte Wiederherstellung rückgängig",
+     "result": "ausgelassen (497)",
+     "anker": "master-backup-rueckgaengig",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|master|master-backup-mois-reouvert · H2|master|master-backup-mois-reouvert",
+     "funktion": "Diagnose › DATENSICHERUNG › Stand vor Monats-Wiedereröffnung wiederherstellen",
+     "result": "braucht Staging (500)",
+     "anker": "master-backup-mois-reouvert",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|master|master-dashboards-zuruecksetzen",
+     "funktion": "Diagnose › ADMINISTRATOR-WERKZEUGE › Alle Dashboards zurücksetzen",
+     "result": "PASS",
+     "anker": "master-dashboards-zuruecksetzen",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|master|master-baustellen-waisen · H2|master|master-baustellen-waisen",
+     "funktion": "Diagnose › ADMINISTRATOR-WERKZEUGE › Verwaiste Baustellendaten löschen",
+     "result": "PASS",
+     "anker": "master-baustellen-waisen",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|master|master-protokolle-leeren",
+     "funktion": "Diagnose › ADMINISTRATOR-WERKZEUGE › Nur Protokolle leeren",
+     "result": "PASS",
+     "anker": "master-protokolle-leeren",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|master|master-einladen",
+     "funktion": "Mein Konto › Team & Rollen › Einladen",
+     "result": "ausgelassen (497)",
+     "anker": "master-einladen",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|master|master-rollen-editer",
+     "funktion": "Mein Konto › Team & Rollen › ✎ Rollen (changer les profils d'un compte)",
+     "result": "ausgelassen (497)",
+     "anker": "master-rollen-editer",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|master|master-passwort-reset",
+     "funktion": "Mein Konto › Team & Rollen › Passwort zurücksetzen",
+     "result": "ausgelassen (497)",
+     "anker": "master-passwort-reset",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|master|master-aktivieren-deaktivieren",
+     "funktion": "Mein Konto › Team & Rollen › Aktivieren / Deaktivieren",
+     "result": "ausgelassen (497)",
+     "anker": "master-aktivieren-deaktivieren",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|master|master-compte-supprimer",
+     "funktion": "Mein Konto › Team & Rollen › Löschen (supprimer un accès)",
+     "result": "ausgelassen (497)",
+     "anker": "master-compte-supprimer",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|master|master-ma-konto-einladen",
+     "funktion": "Stammdaten › Mitarbeiter › Konto › Einladen (compte du Mitarbeiter)",
+     "result": "ausgelassen (497)",
+     "anker": "master-ma-konto-einladen",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|master|master-schreibrecht-case · H2|master|master-schreibrecht-case",
+     "funktion": "Stammdaten › Schreibrechte › cocher/décocher une case",
+     "result": "PASS",
+     "anker": "master-schreibrecht-case",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|master|master-schreibrecht-standard · H2|master|master-schreibrecht-standard",
+     "funktion": "Stammdaten › Schreibrechte › Standard (effacer une surcharge)",
+     "result": "PASS",
+     "anker": "master-schreibrecht-standard",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|master|master-sperrregel · H2|master|master-sperrregel",
+     "funktion": "Stammdaten › Nachweise › Sperrregel für die Planung",
+     "result": "PASS",
+     "anker": "master-sperrregel",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|master|master-mitarbeiter-crud · H2|master|master-mitarbeiter-crud",
+     "funktion": "Stammdaten › Mitarbeiter › ajouter / retirer un Mitarbeiter",
+     "result": "PASS",
+     "anker": "master-mitarbeiter-crud",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|master|master-speicher-freigeben",
+     "funktion": "Speicher › libérer les fichiers (LN, AU, Lohn)",
+     "result": "ausgelassen (497)",
+     "anker": "master-speicher-freigeben",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|master|master-mois-reouvrir · H2|master|master-mois-reouvrir",
+     "funktion": "Lohn-Monat › Monat wieder öffnen (réouverture d'un mois clos)",
+     "result": "braucht Staging (500)",
+     "anker": "master-mois-reouvrir",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|master|master-personalakte-trennen",
+     "funktion": "Verwaltung › Personalakte trennen (migration automatique, PAS un bouton du Master)",
+     "result": "braucht Staging (500)",
+     "anker": "master-personalakte-trennen",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "U|datencenter-nachweis-paket|dcnp-r1",
+     "funktion": "Datencenter : le Nachweis-Paket d'un Kasten et d'une période, avec sa couverture › Le paquet porte sa couverture, et « vollständig » ne s'allume que sans lacune",
+     "result": "PASS",
+     "anker": "dcnp-r1",
+     "schirm": "datencenter-nachweis-paket",
+     "datei": "src/modules/datencenter/components/DatencenterNachweisPaket.jsx"
+    },
+    {
+     "szenario": "U|datencenter-nachweis-paket|dcnp-r2",
+     "funktion": "Datencenter : le Nachweis-Paket d'un Kasten et d'une période, avec sa couverture › Sans choix, le bouton refuse en le disant",
+     "result": "PASS",
+     "anker": "dcnp-r2",
+     "schirm": "datencenter-nachweis-paket",
+     "datei": "src/modules/datencenter/components/DatencenterNachweisPaket.jsx"
+    },
+    {
+     "szenario": "U|datencenter-blicke-suche|dcb-r1",
+     "funktion": "Datencenter : les trois regards et la recherche avec les mots de la maison et le texte des pièces › Les trois regards s'ouvrent, et le chemin les porte",
+     "result": "PASS",
+     "anker": "dcb-r1",
+     "schirm": "datencenter-blicke-suche",
+     "datei": "src/modules/datencenter/components/DatencenterView.jsx"
+    },
+    {
+     "szenario": "U|datencenter-blicke-suche|dcb-r2",
+     "funktion": "Datencenter : les trois regards et la recherche avec les mots de la maison et le texte des pièces › La recherche comprend les mots de la maison et dit ce qu'elle n'a pas lu",
+     "result": "PASS",
+     "anker": "dcb-r2",
+     "schirm": "datencenter-blicke-suche",
+     "datei": "src/modules/datencenter/components/DatencenterView.jsx"
+    },
+    {
+     "szenario": "U|datencenter-zu-klaeren|dcz-r1",
+     "funktion": "Datencenter : « Zu klären », la file des Zeiger à confirmer, les exigences ouvertes, les pièces sans Zeiger › Confirmer une proposition la retire de la file et la compte comme preuve",
+     "result": "FAIL",
+     "anker": "dcz-r1",
+     "schirm": "datencenter-zu-klaeren",
+     "datei": "src/modules/datencenter/components/DatencenterSituationen.jsx"
+    },
+    {
+     "szenario": "U|datencenter-zu-klaeren|dcz-r2",
+     "funktion": "Datencenter : « Zu klären », la file des Zeiger à confirmer, les exigences ouvertes, les pièces sans Zeiger › Écarter exige un motif, et un profil hors du domaine est refusé avec le sien",
+     "result": "FAIL",
+     "anker": "dcz-r2",
+     "schirm": "datencenter-zu-klaeren",
+     "datei": "src/modules/datencenter/components/DatencenterSituationen.jsx"
+    },
+    {
+     "szenario": "U|datencenter-zu-klaeren|dcz-r3",
+     "funktion": "Datencenter : « Zu klären », la file des Zeiger à confirmer, les exigences ouvertes, les pièces sans Zeiger › Une source absente se dit absente",
+     "result": "PASS",
+     "anker": "dcz-r3",
+     "schirm": "datencenter-zu-klaeren",
+     "datei": "src/modules/datencenter/components/DatencenterSituationen.jsx"
+    },
+    {
+     "szenario": "U|datencenter-dossiers|dcd-r1",
+     "funktion": "Datencenter : les dossiers par objet, avec la couverture des personnes et la rubrique « Vom System erzeugt » › Un dossier par objet, la couverture d'une personne dite ou « nicht gemessen »",
+     "result": "PASS",
+     "anker": "dcd-r1",
+     "schirm": "datencenter-dossiers",
+     "datei": "src/modules/datencenter/components/DatencenterDossiers.jsx"
+    },
+    {
+     "szenario": "U|datencenter-dossiers|dcd-r2",
+     "funktion": "Datencenter : les dossiers par objet, avec la couverture des personnes et la rubrique « Vom System erzeugt » › Clause 451 : les pièces du système sont à part et restent lisibles",
+     "result": "braucht Staging (500)",
+     "anker": "dcd-r2",
+     "schirm": "datencenter-dossiers",
+     "datei": "src/modules/datencenter/components/DatencenterDossiers.jsx"
+    },
+    {
+     "szenario": "U|datencenter-fiche|dcf-r1",
+     "funktion": "Datencenter : la fiche d'une pièce, origine, versions, « qui s'en sert », liens clos, exigences couvertes › La fiche s'ouvre même sans fichier, et son adresse se copie",
+     "result": "PASS",
+     "anker": "dcf-r1",
+     "schirm": "datencenter-fiche",
+     "datei": "src/modules/datencenter/components/DokumentFiche.jsx"
+    },
+    {
+     "szenario": "U|nk-register|nk-r1",
+     "funktion": "Abweichungen & Maßnahmen — le registre des écarts, et les six étapes de R13 › Un registre non lu n'est pas un registre vide",
+     "result": "PASS",
+     "anker": "nk-r1",
+     "schirm": "nk-register",
+     "datei": "src/modules/audit/components/NkRegister.jsx"
+    },
+    {
+     "szenario": "U|nk-register|nk-r2",
+     "funktion": "Abweichungen & Maßnahmen — le registre des écarts, et les six étapes de R13 › Les six étapes, dans l'ordre, et la clôture qui se refuse",
+     "result": "PASS",
+     "anker": "nk-r2",
+     "schirm": "nk-register",
+     "datei": "src/modules/audit/components/NkRegister.jsx"
+    },
+    {
+     "szenario": "U|nk-register|nk-r3",
+     "funktion": "Abweichungen & Maßnahmen — le registre des écarts, et les six étapes de R13 › Un geste que la matrice refuse est fermé, et il dit quel domaine le refuse",
+     "result": "PASS",
+     "anker": "nk-r3",
+     "schirm": "nk-register",
+     "datei": "src/modules/audit/components/NkRegister.jsx"
+    },
+    {
+     "szenario": "U|nk-register|nk-r4",
+     "funktion": "Abweichungen & Maßnahmen — le registre des écarts, et les six étapes de R13 › Celui qui ne peut que signaler ne voit que ce qu'il a signalé",
+     "result": "PASS",
+     "anker": "nk-r4",
+     "schirm": "nk-register",
+     "datei": "src/modules/audit/components/NkRegister.jsx"
+    },
+    {
+     "szenario": "U|nk-register|nk-r5",
+     "funktion": "Abweichungen & Maßnahmen — le registre des écarts, et les six étapes de R13 › L'efficacité se vérifie à part, et elle peut conclure que la mesure n'a pas agi",
+     "result": "PASS",
+     "anker": "nk-r5",
+     "schirm": "nk-register",
+     "datei": "src/modules/audit/components/NkRegister.jsx"
+    },
+    {
+     "szenario": "U|lage|lage-r1",
+     "funktion": "Lage — l'écran d'arrivée de chaque profil : Kompass, horizons, les sept dimensions, les ordres à Josan › Une file non lue n'est pas une file vide",
+     "result": "PASS",
+     "anker": "lage-r1",
+     "schirm": "lage",
+     "datei": "src/modules/smart/components/Lage.jsx"
+    },
+    {
+     "szenario": "U|lage|lage-r2",
+     "funktion": "Lage — l'écran d'arrivée de chaque profil : Kompass, horizons, les sept dimensions, les ordres à Josan › Les sept dimensions, nommées, chacune avec son compte ou le mot de son manque",
+     "result": "PASS",
+     "anker": "lage-r2",
+     "schirm": "lage",
+     "datei": "src/modules/smart/components/Lage.jsx"
+    },
+    {
+     "szenario": "U|lage|lage-r3",
+     "funktion": "Lage — l'écran d'arrivée de chaque profil : Kompass, horizons, les sept dimensions, les ordres à Josan › Später reporte à demain six heures, et la tâche revient avec le matin",
+     "result": "PASS",
+     "anker": "lage-r3",
+     "schirm": "lage",
+     "datei": "src/modules/smart/components/Lage.jsx"
+    },
+    {
+     "szenario": "U|bilanz|bilanz-r1",
+     "funktion": "Was hat Josan verhindert ? — la semaine choisie et sa photo de la file › La première ouverture de la semaine pose la photo, une seule",
+     "result": "PASS",
+     "anker": "bilanz-r1",
+     "schirm": "bilanz",
+     "datei": "src/modules/smart/components/BilanzWoche.jsx"
+    },
+    {
+     "szenario": "U|bilanz|bilanz-r2",
+     "funktion": "Was hat Josan verhindert ? — la semaine choisie et sa photo de la file › Sans photo, aucun bilan inventé",
+     "result": "PASS",
+     "anker": "bilanz-r2",
+     "schirm": "bilanz",
+     "datei": "src/modules/smart/components/BilanzWoche.jsx"
+    },
+    {
+     "szenario": "U|bilanz-listen|bilanz-listen-r1",
+     "funktion": "Was hat Josan verhindert ? — les cinq listes de la boucle fermée › Cinq listes, chacune lue ou dite non lue",
+     "result": "PASS",
+     "anker": "bilanz-listen-r1",
+     "schirm": "bilanz-listen",
+     "datei": "src/modules/smart/components/BilanzSchirm.jsx"
+    },
+    {
+     "szenario": "U|josan-tiroir|tiroir-r1",
+     "funktion": "Le tiroir de Josan — le contexte de l'écran, ce que Josan y voit, la question sur place › La pastille compte CET écran, le tiroir s'ouvre sur lui",
+     "result": "PASS",
+     "anker": "tiroir-r1",
+     "schirm": "josan-tiroir",
+     "datei": "src/modules/smart/components/JosanTiroir.jsx"
+    },
+    {
+     "szenario": "U|josan-tiroir|tiroir-r2",
+     "funktion": "Le tiroir de Josan — le contexte de l'écran, ce que Josan y voit, la question sur place › Échap ferme, et l'écran n'a pas bougé",
+     "result": "PASS",
+     "anker": "tiroir-r2",
+     "schirm": "josan-tiroir",
+     "datei": "src/modules/smart/components/JosanTiroir.jsx"
+    },
+    {
+     "szenario": "U|assistent-heute|heute-r1",
+     "funktion": "L'onglet « Heute » de l'assistant — le matin, le soir, les ordres permanents › Un ordre permanent dû se prépare et attend son oui",
+     "result": "PASS",
+     "anker": "heute-r1",
+     "schirm": "assistent-heute",
+     "datei": "src/modules/assistent/components/HeuteReiter.jsx"
+    },
+    {
+     "szenario": "U|assistent-befehl|befehl-r1",
+     "funktion": "Un ordre appelé depuis l'écran de l'assistant, et son retour en arrière › Plane, puis rückgängig : la cellule redevient libre et la personne est prévenue",
+     "result": "PASS",
+     "anker": "befehl-r1",
+     "schirm": "assistent-befehl",
+     "datei": "src/modules/assistent/components/AuftragKarte.jsx"
+    }
+   ],
+   "aufgaben": [
+    {
+     "id": "master:tag:t12-la-bande-josan-denkt-mit-est-presente-su",
+     "takt": "tag",
+     "titel": "T12 ② La bande « Josan denkt mit » est présente sur tous les écrans, avec ses trois sources, « Warum? », « Erledigen » et « Später »",
+     "beleg": "src/modules/smart/components/JosanBand.jsx:119",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-26/master/2"
+     ]
+    },
+    {
+     "id": "master:tag:t12-le-tiroir-josan-s-ouvre-depuis-n-importe",
+     "takt": "tag",
+     "titel": "T12 ③ Le tiroir Josan s'ouvre depuis n'importe quel écran et garde l'historique des questions",
+     "beleg": "src/modules/smart/components/JosanTiroir.jsx:50",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-26/master/3"
+     ]
+    },
+    {
+     "id": "master:tag:couverture-diagnose-1-2-8-fonction-s-de-l-ap",
+     "takt": "tag",
+     "titel": "Couverture · Diagnose (1/2) : 8 fonction(s) de l'app jouées PAR LEUR ANCRE — MASTER-SCHALTER › Demo einschalten [master-demo-globale-on] ; MASTER-SCHALTER › Demo AUSSCHALTEN [master-demo-globale-off] ; AUTOMATISCHE PRÜFU",
+     "beleg": "Seitenabdeckung:master-demo-globale-on",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-26/master/4"
+     ]
+    },
+    {
+     "id": "master:monat:couverture-lohn-monat-1-fonction-s-de-l-app-",
+     "takt": "monat",
+     "titel": "Couverture · Lohn-Monat : 1 fonction(s) de l'app jouées PAR LEUR ANCRE — Monat wieder öffnen (réouverture d'un mois clos) [master-mois-reouvrir]",
+     "beleg": "Seitenabdeckung:master-mois-reouvrir",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-26/master/5"
+     ]
+    },
+    {
+     "id": "master:monat:couverture-diagnose-2-2-7-fonction-s-de-l-ap",
+     "takt": "monat",
+     "titel": "Couverture · Diagnose (2/2) : 7 fonction(s) de l'app jouées PAR LEUR ANCRE — SYSTEM-LUPE › Datei-Integrität [master-lupe-datei] ; SYSTEM-LUPE › Warteschlange [master-lupe-warteschlange] ; DATENSICHERUNG › Backup herunter",
+     "beleg": "Seitenabdeckung:master-lupe-datei",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-27/master/2"
+     ]
+    },
+    {
+     "id": "master:tag:couverture-stammdaten-4-fonction-s-de-l-app-",
+     "takt": "tag",
+     "titel": "Couverture · Stammdaten : 4 fonction(s) de l'app jouées PAR LEUR ANCRE — Schreibrechte › cocher/décocher une case [master-schreibrecht-case] ; Schreibrechte › Standard (effacer une surcharge) [master-schreibrecht-standar",
+     "beleg": "Seitenabdeckung:master-schreibrecht-case",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-27/master/3"
+     ]
+    },
+    {
+     "id": "master:tag:couverture-assistent-befehl-1-fonction-s-de-",
+     "takt": "tag",
+     "titel": "Couverture · assistent-befehl : 1 fonction(s) de l'app jouées PAR LEUR ANCRE — Plane, puis rückgängig : la cellule redevient libre et la personne est prévenue [befehl-r1]",
+     "beleg": "src/modules/assistent/components/AuftragKarte.jsx Seitenabdeckung:befehl-r1",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-28/master/1"
+     ]
+    },
+    {
+     "id": "master:tag:couverture-josan-tiroir-2-fonction-s-de-l-ap",
+     "takt": "tag",
+     "titel": "Couverture · josan-tiroir : 2 fonction(s) de l'app jouées PAR LEUR ANCRE — La pastille compte CET écran, le tiroir s'ouvre sur lui [tiroir-r1] ; Échap ferme, et l'écran n'a pas bougé [tiroir-r2]",
+     "beleg": "src/modules/smart/components/JosanTiroir.jsx Seitenabdeckung:tiroir-r1",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-28/master/2"
+     ]
+    },
+    {
+     "id": "master:tag:couverture-verwaltung-1-fonction-s-de-l-app-",
+     "takt": "tag",
+     "titel": "Couverture · Verwaltung : 1 fonction(s) de l'app jouées PAR LEUR ANCRE — Personalakte trennen (migration automatique, PAS un bouton du Master) [master-personalakte-trennen]",
+     "beleg": "Seitenabdeckung:master-personalakte-trennen",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-28/master/3"
+     ]
+    },
+    {
+     "id": "master:tag:couverture-assistent-heute-1-fonction-s-de-l",
+     "takt": "tag",
+     "titel": "Couverture · assistent-heute : 1 fonction(s) de l'app jouées PAR LEUR ANCRE — Un ordre permanent dû se prépare et attend son oui [heute-r1]",
+     "beleg": "src/modules/assistent/components/HeuteReiter.jsx Seitenabdeckung:heute-r1",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-29/master/3"
+     ]
+    },
+    {
+     "id": "master:tag:couverture-lage-3-fonction-s-de-l-app-jouees",
+     "takt": "tag",
+     "titel": "Couverture · lage : 3 fonction(s) de l'app jouées PAR LEUR ANCRE — Une file non lue n'est pas une file vide [lage-r1] ; Les sept dimensions, nommées, chacune avec son compte ou le mot de son manque [lage-r2] ; Später rep",
+     "beleg": "src/modules/smart/components/Lage.jsx Seitenabdeckung:lage-r1",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-29/master/4"
+     ]
+    },
+    {
+     "id": "master:woche:couverture-bilanz-2-fonction-s-de-l-app-joue",
+     "takt": "woche",
+     "titel": "Couverture · bilanz : 2 fonction(s) de l'app jouées PAR LEUR ANCRE — La première ouverture de la semaine pose la photo, une seule [bilanz-r1] ; Sans photo, aucun bilan inventé [bilanz-r2]",
+     "beleg": "src/modules/smart/components/BilanzWoche.jsx Seitenabdeckung:bilanz-r1",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-30/master/2"
+     ]
+    },
+    {
+     "id": "master:tag:couverture-bilanz-listen-1-fonction-s-de-l-a",
+     "takt": "tag",
+     "titel": "Couverture · bilanz-listen : 1 fonction(s) de l'app jouées PAR LEUR ANCRE — Cinq listes, chacune lue ou dite non lue [bilanz-listen-r1]",
+     "beleg": "src/modules/smart/components/BilanzSchirm.jsx Seitenabdeckung:bilanz-listen-r1",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-30/master/3"
+     ]
+    },
+    {
+     "id": "master:tag:couverture-nk-register-5-fonction-s-de-l-app",
+     "takt": "tag",
+     "titel": "Couverture · nk-register : 5 fonction(s) de l'app jouées PAR LEUR ANCRE — Un registre non lu n'est pas un registre vide [nk-r1] ; Les six étapes, dans l'ordre, et la clôture qui se refuse [nk-r2] ; Un geste que la matric",
+     "beleg": "src/modules/audit/components/NkRegister.jsx Seitenabdeckung:nk-r1",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-12-01/master/0"
+     ]
+    },
+    {
+     "id": "master:tag:couverture-datencenter-blicke-suche-2-foncti",
+     "takt": "tag",
+     "titel": "Couverture · datencenter-blicke-suche : 2 fonction(s) de l'app jouées PAR LEUR ANCRE — Les trois regards s'ouvrent, et le chemin les porte [dcb-r1] ; La recherche comprend les mots de la maison et dit ce qu'elle n'a pas ",
+     "beleg": "src/modules/datencenter/components/DatencenterView.jsx Seitenabdeckung:dcb-r1",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-12-04/master/0"
+     ]
+    },
+    {
+     "id": "master:tag:couverture-datencenter-dossiers-2-fonction-s",
+     "takt": "tag",
+     "titel": "Couverture · datencenter-dossiers : 2 fonction(s) de l'app jouées PAR LEUR ANCRE — Un dossier par objet, la couverture d'une personne dite ou « nicht gemessen » [dcd-r1] ; Clause 451 : les pièces du système sont à part e",
+     "beleg": "src/modules/datencenter/components/DatencenterDossiers.jsx Seitenabdeckung:dcd-r1",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-12-04/master/1"
+     ]
+    },
+    {
+     "id": "master:tag:couverture-datencenter-fiche-1-fonction-s-de",
+     "takt": "tag",
+     "titel": "Couverture · datencenter-fiche : 1 fonction(s) de l'app jouées PAR LEUR ANCRE — La fiche s'ouvre même sans fichier, et son adresse se copie [dcf-r1]",
+     "beleg": "src/modules/datencenter/components/DokumentFiche.jsx Seitenabdeckung:dcf-r1",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-12-04/master/2"
+     ]
+    },
+    {
+     "id": "master:tag:couverture-datencenter-zu-klaeren-3-fonction",
+     "takt": "tag",
+     "titel": "Couverture · datencenter-zu-klaeren : 3 fonction(s) de l'app jouées PAR LEUR ANCRE — Confirmer une proposition la retire de la file et la compte comme preuve [dcz-r1] ; Écarter exige un motif, et un profil hors du domain",
+     "beleg": "src/modules/datencenter/components/DatencenterSituationen.jsx Seitenabdeckung:dcz-r1",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-12-04/master/3"
+     ]
+    },
+    {
+     "id": "master:tag:couverture-datencenter-nachweis-paket-2-fonc",
+     "takt": "tag",
+     "titel": "Couverture · datencenter-nachweis-paket : 2 fonction(s) de l'app jouées PAR LEUR ANCRE — Le paquet porte sa couverture, et « vollständig » ne s'allume que sans lacune [dcnp-r1] ; Sans choix, le bouton refuse en le disant",
+     "beleg": "src/modules/datencenter/components/DatencenterNachweisPaket.jsx Seitenabdeckung:dcnp-r1",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-12-09/master/4"
+     ]
+    }
+   ],
+   "nichtGetragen": [
+    {
+     "ref": "DREHBUCH-14-TAGE.json#2026-11-26/master/1",
+     "texte": "T12 ① La LAGE est l'écran d'arrivée : l'Assistant PARLE LE PREMIER, son briefing est là avant la première question",
+     "preuve": "aucun data-anker ni fonction de la Seitenabdeckung ne porte ce renvoi dans le code d'aujourd'hui"
+    },
+    {
+     "ref": "DREHBUCH-14-TAGE.json#2026-11-27/master/0",
+     "texte": "T12 ④ DIX questions dont la réponse est un NOMBRE : Lohn de B03, qui peut travailler demain, Tankbelege de plus de trois jours, LN ouverts, lits libres… ; chaque nombre égale celui de l'écran et celui de l'oracle",
+     "preuve": "aucun data-anker ni fonction de la Seitenabdeckung ne porte ce renvoi dans le code d'aujourd'hui"
+    },
+    {
+     "ref": "DREHBUCH-14-TAGE.json#2026-11-27/master/1",
+     "texte": "T12 ⑤ La réponse se LIT bien (synthèse en tête, faits aérés, source et limite en petit) et s'ENTEND : le bouton de lecture à voix haute et la dictée ; si la voix manque, la réponse ÉCRITE reste et le dit",
+     "preuve": "aucun data-anker ni fonction de la Seitenabdeckung ne porte ce renvoi dans le code d'aujourd'hui"
+    },
+    {
+     "ref": "DREHBUCH-14-TAGE.json#2026-11-28/master/0",
+     "texte": "T12 ⑦ « Verbunden » : l'Assistant montre le lien entre deux faits de modules différents, et le dossier de décision s'ouvre depuis là",
+     "preuve": "aucun data-anker ni fonction de la Seitenabdeckung ne porte ce renvoi dans le code d'aujourd'hui"
+    },
+    {
+     "ref": "DREHBUCH-14-TAGE.json#2026-11-28/master/4",
+     "texte": "Couverture · les vues du menu de ce profil (1/3) : chacune s'ouvre et rend son écran (jamais « Wird geladen » ni un écran vide) — datencenter, ueberwachung, monat, finanzen, rentab, defizit, plan, quartal",
+     "preuve": "aucun data-anker ni fonction de la Seitenabdeckung ne porte ce renvoi dans le code d'aujourd'hui"
+    },
+    {
+     "ref": "DREHBUCH-14-TAGE.json#2026-11-29/master/0",
+     "texte": "T13 ③ Le Tutorial de chaque profil se joue SUR LA DÉMONSTRATION, halos comptés, ZÉRO écriture serveur ; ses données de démo expliquent chaque écran",
+     "preuve": "aucun data-anker ni fonction de la Seitenabdeckung ne porte ce renvoi dans le code d'aujourd'hui"
+    },
+    {
+     "ref": "DREHBUCH-14-TAGE.json#2026-11-29/master/1",
+     "texte": "T14 ① Les onze contrôles du Gate Sweep sont joués AU BANC sur les 633 portes (mauvais acteur, droit en clair, mois clos, motif, version, double clic, idempotence, trace, cloche, chemin de retour) : c'est le banc qui les prouve, jamais l'écran porte par porte",
+     "preuve": "aucun data-anker ni fonction de la Seitenabdeckung ne porte ce renvoi dans le code d'aujourd'hui"
+    },
+    {
+     "ref": "DREHBUCH-14-TAGE.json#2026-11-29/master/2",
+     "texte": "T14 ② Une porte nouvelle est poussée sous le MAUVAIS ACTEUR, une fois par famille nouvelle, et le refus NOMME son motif à l'écran",
+     "preuve": "aucun data-anker ni fonction de la Seitenabdeckung ne porte ce renvoi dans le code d'aujourd'hui"
+    },
+    {
+     "ref": "DREHBUCH-14-TAGE.json#2026-11-29/master/5",
+     "texte": "Couverture · les vues du menu de ce profil (2/3) : chacune s'ouvre et rend son écran (jamais « Wird geladen » ni un écran vide) — material, unbest, lohnauto, lohn, loehne, projekte, stamm, bestaetigungen",
+     "preuve": "aucun data-anker ni fonction de la Seitenabdeckung ne porte ce renvoi dans le code d'aujourd'hui"
+    },
+    {
+     "ref": "DREHBUCH-14-TAGE.json#2026-11-30/master/1",
+     "texte": "T1 ⑪ Le Nachweis-Paket du Kasten se monte au Datencenter après ses signatures ; il n'est « vollständig » que sans lacune, et la lacune se NOMME",
+     "preuve": "aucun data-anker ni fonction de la Seitenabdeckung ne porte ce renvoi dans le code d'aujourd'hui"
+    },
+    {
+     "ref": "DREHBUCH-14-TAGE.json#2026-11-30/master/4",
+     "texte": "Couverture · les vues du menu de ce profil (3/3) : chacune s'ouvre et rend son écran (jamais « Wird geladen » ni un écran vide) — kosten",
+     "preuve": "aucun data-anker ni fonction de la Seitenabdeckung ne porte ce renvoi dans le code d'aujourd'hui"
+    },
+    {
+     "ref": "DREHBUCH-14-TAGE.json#2026-12-02/master/1",
+     "texte": "T14 ④ Deux navigateurs, session A écrit, session B périmée : aucun écrasement silencieux (Plan, Material, Fuel, Kosten, Unterkunft)",
+     "preuve": "aucun data-anker ni fonction de la Seitenabdeckung ne porte ce renvoi dans le code d'aujourd'hui"
+    },
+    {
+     "ref": "DREHBUCH-14-TAGE.json#2026-12-06/master/1",
+     "texte": "T8 ⑨ Le Master ROUVRE le mois de novembre avec son motif, puis le referme — le seul chemin qui rouvre un mois clos",
+     "preuve": "aucun data-anker ni fonction de la Seitenabdeckung ne porte ce renvoi dans le code d'aujourd'hui"
+    },
+    {
+     "ref": "DREHBUCH-14-TAGE.json#2026-12-06/master/2",
+     "texte": "EXPÉRIENCE · les écrans de ce profil sont mesurés à TROIS réglages, par les instruments de la maison et jamais à l'œil : téléphone vertical à 375 px, mode sombre (prefers-color-scheme), police au cran 140 %. La règle : aucun défilement horizontal de la page, aucun texte coupé ni chevauchant, aucune hauteur qui suit les données sans borne, chaque panneau défile dans son cadre avec son en-tête hors du défilement, et le menu reste tenu au cran 140 %",
+     "preuve": "aucun data-anker ni fonction de la Seitenabdeckung ne porte ce renvoi dans le code d'aujourd'hui"
+    },
+    {
+     "ref": "DREHBUCH-14-TAGE.json#2026-12-09/master/1",
+     "texte": "T12 ⑨ L'Assistant est interrogé sous CHAQUE profil, et la même valeur rend le même nombre sous les seize postes",
+     "preuve": "aucun data-anker ni fonction de la Seitenabdeckung ne porte ce renvoi dans le code d'aujourd'hui"
+    },
+    {
+     "ref": "DREHBUCH-14-TAGE.json#2026-12-09/master/2",
+     "texte": "T14 ⑥ Le Gate Sweep et le registre de couverture se LISENT À L'ÉCRAN sous le Master, une seule fois, sur le paquet servi ; le Verlauf et le Speicher se lisent aussi, et aucun protocole n'est effacé",
+     "preuve": "aucun data-anker ni fonction de la Seitenabdeckung ne porte ce renvoi dans le code d'aujourd'hui"
+    },
+    {
+     "ref": "DREHBUCH-14-TAGE.json#2026-12-09/master/3",
+     "texte": "SESSION DE 25 MINUTES · au TEMPS RÉEL, hors de l'horloge de test, une seule fois et seule sur le pool : une session ouverte reste inactive vingt-cinq minutes, l'avertissement de la dernière minute paraît, puis la session se ferme d'elle-même ; un mouvement de souris pendant l'attente la prolonge, et une horloge illisible ou qui recule ne déconnecte PAS",
+     "preuve": "aucun data-anker ni fonction de la Seitenabdeckung ne porte ce renvoi dans le code d'aujourd'hui"
+    }
+   ],
+   "zuErledigen": {
+    "boitesVues": [
+     "postfach",
+     "todos",
+     "ln",
+     "msgs"
+    ],
+    "coquilleCommune": false,
+    "note": "Pas de Postfach commun par profil (KONZEPT-POSTFACH-PRO-PROFIL-2026-10-09.md) ; seules des boîtes ponctuelles existent, listées dans boitesVues."
+   },
+   "fehlerDerApp": []
+  }
+ }
+}

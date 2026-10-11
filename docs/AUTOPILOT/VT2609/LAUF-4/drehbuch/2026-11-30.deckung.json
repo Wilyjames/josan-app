@@ -1,0 +1,62 @@
+{
+ "tag": "2026-11-30",
+ "quelle": "deckung",
+ "gesten": [
+  {
+   "id": "2026-11-30|k10-master-ziele#deckung",
+   "tag": "2026-11-30",
+   "uhr": "2026-11-30T08:30",
+   "akteur": {
+    "profil": "master",
+    "konto": "p-rolle-master"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#master/menue/ziele",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "master",
+     "schirm": "ziele",
+     "anker": "ziele"
+    }
+   ],
+   "deckt": [
+    "ansicht:ziele"
+   ],
+   "kontrollen": [],
+   "text": "Administrator ouvre l'écran « Ziele » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-11-30|k10-master-fzpostfach#deckung",
+   "tag": "2026-11-30",
+   "uhr": "2026-11-30T10:36",
+   "akteur": {
+    "profil": "master",
+    "konto": "p-rolle-master"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#master/menue/fzpostfach",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "master",
+     "schirm": "fzpostfach",
+     "anker": "fzpostfach"
+    }
+   ],
+   "deckt": [
+    "ansicht:fzpostfach"
+   ],
+   "kontrollen": [],
+   "text": "Administrator ouvre l'écran « Fahrzeugpostfach » et en consulte le contenu (relevé K10, économie)."
+  }
+ ]
+}

@@ -1,0 +1,62 @@
+{
+ "tag": "2026-12-02",
+ "quelle": "deckung",
+ "gesten": [
+  {
+   "id": "2026-12-02|k10-master-statzuord#deckung",
+   "tag": "2026-12-02",
+   "uhr": "2026-12-02T08:42",
+   "akteur": {
+    "profil": "master",
+    "konto": "p-rolle-master"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#master/menue/statzuord",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "master",
+     "schirm": "statzuord",
+     "anker": "statzuord"
+    }
+   ],
+   "deckt": [
+    "ansicht:statzuord"
+   ],
+   "kontrollen": [],
+   "text": "Administrator ouvre l'écran « Kosten-Zuordnung » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-12-02|k10-master-fzadac#deckung",
+   "tag": "2026-12-02",
+   "uhr": "2026-12-02T10:48",
+   "akteur": {
+    "profil": "master",
+    "konto": "p-rolle-master"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#master/menue/fzadac",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "master",
+     "schirm": "fzadac",
+     "anker": "fzadac"
+    }
+   ],
+   "deckt": [
+    "ansicht:fzadac"
+   ],
+   "kontrollen": [],
+   "text": "Administrator ouvre l'écran « ADAC » et en consulte le contenu (relevé K10, économie)."
+  }
+ ]
+}

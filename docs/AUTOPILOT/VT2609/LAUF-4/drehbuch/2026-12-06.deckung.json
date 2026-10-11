@@ -1,0 +1,62 @@
+{
+ "tag": "2026-12-06",
+ "quelle": "deckung",
+ "gesten": [
+  {
+   "id": "2026-12-06|k10-master-fuel#deckung",
+   "tag": "2026-12-06",
+   "uhr": "2026-12-06T09:06",
+   "akteur": {
+    "profil": "master",
+    "konto": "p-rolle-master"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#master/menue/fuel",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "master",
+     "schirm": "fuel",
+     "anker": "fuel"
+    }
+   ],
+   "deckt": [
+    "ansicht:fuel"
+   ],
+   "kontrollen": [],
+   "text": "Administrator ouvre l'écran « Kraftstoff » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-12-06|k10-master-fzversicherung#deckung",
+   "tag": "2026-12-06",
+   "uhr": "2026-12-06T11:12",
+   "akteur": {
+    "profil": "master",
+    "konto": "p-rolle-master"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#master/menue/fzversicherung",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "master",
+     "schirm": "fzversicherung",
+     "anker": "fzversicherung"
+    }
+   ],
+   "deckt": [
+    "ansicht:fzversicherung"
+   ],
+   "kontrollen": [],
+   "text": "Administrator ouvre l'écran « Versicherung » et en consulte le contenu (relevé K10, économie)."
+  }
+ ]
+}

@@ -1,0 +1,62 @@
+{
+ "tag": "2026-12-09",
+ "quelle": "deckung",
+ "gesten": [
+  {
+   "id": "2026-12-09|k10-master-notation#deckung",
+   "tag": "2026-12-09",
+   "uhr": "2026-12-09T09:24",
+   "akteur": {
+    "profil": "master",
+    "konto": "p-rolle-master"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#master/menue/notation",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "master",
+     "schirm": "notation",
+     "anker": "notation"
+    }
+   ],
+   "deckt": [
+    "ansicht:notation"
+   ],
+   "kontrollen": [],
+   "text": "Administrator ouvre l'écran « Notation & Stellungnahme » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-12-09|k10-master-schulungen#deckung",
+   "tag": "2026-12-09",
+   "uhr": "2026-12-09T11:30",
+   "akteur": {
+    "profil": "master",
+    "konto": "p-rolle-master"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#master/menue/schulungen",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "master",
+     "schirm": "schulungen",
+     "anker": "schulungen"
+    }
+   ],
+   "deckt": [
+    "ansicht:schulungen"
+   ],
+   "kontrollen": [],
+   "text": "Administrator ouvre l'écran « Schulungen » et en consulte le contenu (relevé K10, économie)."
+  }
+ ]
+}

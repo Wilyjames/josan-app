@@ -1,0 +1,62 @@
+{
+ "tag": "2026-11-29",
+ "quelle": "deckung",
+ "gesten": [
+  {
+   "id": "2026-11-29|k10-master-todosall#deckung",
+   "tag": "2026-11-29",
+   "uhr": "2026-11-29T08:24",
+   "akteur": {
+    "profil": "master",
+    "konto": "p-rolle-master"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#master/menue/todosall",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "master",
+     "schirm": "todosall",
+     "anker": "todosall"
+    }
+   ],
+   "deckt": [
+    "ansicht:todosall"
+   ],
+   "kontrollen": [],
+   "text": "Administrator ouvre l'écran « Alle Aufgaben » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-11-29|k10-master-fzprotokoll#deckung",
+   "tag": "2026-11-29",
+   "uhr": "2026-11-29T10:30",
+   "akteur": {
+    "profil": "master",
+    "konto": "p-rolle-master"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#master/menue/fzprotokoll",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "master",
+     "schirm": "fzprotokoll",
+     "anker": "fzprotokoll"
+    }
+   ],
+   "deckt": [
+    "ansicht:fzprotokoll"
+   ],
+   "kontrollen": [],
+   "text": "Administrator ouvre l'écran « Übergabe-Protokolle » et en consulte le contenu (relevé K10, économie)."
+  }
+ ]
+}
