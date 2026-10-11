@@ -9,6 +9,7 @@ import { describe, it, expect, afterEach } from "vitest";
 import { mkdtempSync, mkdirSync, writeFileSync, rmSync, chmodSync } from "node:fs";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
+import process from "node:process";
 import { resoudreCheminChromium } from "../../../scripts/v10/lauf4/ecran/chromium-resoudre.mjs";
 
 const dossiers = [];
