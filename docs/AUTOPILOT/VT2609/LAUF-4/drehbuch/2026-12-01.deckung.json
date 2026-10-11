@@ -171,6 +171,34 @@
    "text": "Teamleiter ouvre l'écran « Stammdaten » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-01|k10-material-datencenter#deckung",
+   "tag": "2026-12-01",
+   "uhr": "2026-12-01T12:30",
+   "akteur": {
+    "profil": "material",
+    "konto": "p-rolle-material"
+   },
+   "quelle": "deckung",
+   "herkunft": "releve/material.json#menue/datencenter",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "material",
+     "schirm": "datencenter",
+     "anker": "datencenter"
+    }
+   ],
+   "deckt": [
+    "ansicht:datencenter"
+   ],
+   "kontrollen": [],
+   "text": "Materialwirtschaft ouvre l'écran « Datencenter » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
    "id": "2026-12-01|k10-gf-berichte#deckung",
    "tag": "2026-12-01",
    "uhr": "2026-12-01T12:48",

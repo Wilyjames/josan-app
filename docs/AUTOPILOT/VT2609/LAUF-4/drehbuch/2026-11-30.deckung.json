@@ -143,6 +143,34 @@
    "text": "Teamleiter ouvre l'écran « Fahrgemeinschaft » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-11-30|k10-material-postfach#deckung",
+   "tag": "2026-11-30",
+   "uhr": "2026-11-30T12:24",
+   "akteur": {
+    "profil": "material",
+    "konto": "p-rolle-material"
+   },
+   "quelle": "deckung",
+   "herkunft": "releve/material.json#menue/postfach",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "material",
+     "schirm": "postfach",
+     "anker": "postfach"
+    }
+   ],
+   "deckt": [
+    "ansicht:postfach"
+   ],
+   "kontrollen": [],
+   "text": "Materialwirtschaft ouvre l'écran « Baustellen-Postfach » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
    "id": "2026-11-30|k10-gf-entscheidungen#deckung",
    "tag": "2026-11-30",
    "uhr": "2026-11-30T12:42",

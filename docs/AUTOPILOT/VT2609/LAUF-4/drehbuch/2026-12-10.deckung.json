@@ -230,6 +230,37 @@
    "text": "Einsatzleitung ouvre l'écran « Cockpit » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-10|k10-material-tache-material-tag-meine-aufgaben#deckung",
+   "tag": "2026-12-10",
+   "uhr": "2026-12-10T13:24",
+   "akteur": {
+    "profil": "material",
+    "konto": "p-rolle-material"
+   },
+   "quelle": "deckung",
+   "herkunft": "releve/material.json#aufgaben/material:tag:meine-aufgaben",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "material",
+     "schirm": "todos",
+     "anker": "todos"
+    }
+   ],
+   "deckt": [
+    "ansicht:todos"
+   ],
+   "kontrollen": [],
+   "aufgabe": [
+    "material:tag:meine-aufgaben"
+   ],
+   "text": "Materialwirtschaft fait : Meine Aufgaben ouvrir chaque matin : tâches assignées par la direction (dont les Ziele du jour), tâches système et tâches perso, statut in Arbeit ou erledigt, r (relevé K10, économie)."
+  },
+  {
    "id": "2026-12-10|k10-gf-defizit#deckung",
    "tag": "2026-12-10",
    "uhr": "2026-12-10T13:42",

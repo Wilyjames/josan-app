@@ -171,6 +171,34 @@
    "text": "Teamleiter ouvre l'écran « Projekte & Nachträge » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-02|k10-material-todos#deckung",
+   "tag": "2026-12-02",
+   "uhr": "2026-12-02T12:36",
+   "akteur": {
+    "profil": "material",
+    "konto": "p-rolle-material"
+   },
+   "quelle": "deckung",
+   "herkunft": "releve/material.json#menue/todos",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "material",
+     "schirm": "todos",
+     "anker": "todos"
+    }
+   ],
+   "deckt": [
+    "ansicht:todos"
+   ],
+   "kontrollen": [],
+   "text": "Materialwirtschaft ouvre l'écran « Meine Aufgaben » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
    "id": "2026-12-02|k10-gf-koord#deckung",
    "tag": "2026-12-02",
    "uhr": "2026-12-02T12:54",

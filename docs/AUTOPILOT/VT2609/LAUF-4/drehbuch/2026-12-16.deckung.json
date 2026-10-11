@@ -143,6 +143,34 @@
    "text": "Teamleiter ouvre l'écran « Durchführung » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-16|k10-material-assistent#deckung",
+   "tag": "2026-12-16",
+   "uhr": "2026-12-16T11:54",
+   "akteur": {
+    "profil": "material",
+    "konto": "p-rolle-material"
+   },
+   "quelle": "deckung",
+   "herkunft": "releve/material.json#menue/assistent",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "material",
+     "schirm": "assistent",
+     "anker": "assistent"
+    }
+   ],
+   "deckt": [
+    "ansicht:assistent"
+   ],
+   "kontrollen": [],
+   "text": "Materialwirtschaft ouvre l'écran « Josan-Assistent » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
    "id": "2026-12-16|k10-master-auditmappe#deckung",
    "tag": "2026-12-16",
    "uhr": "2026-12-16T12:12",

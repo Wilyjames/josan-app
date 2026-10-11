@@ -230,6 +230,37 @@
    "text": "Einsatzleitung ouvre l'écran « Wochenbilanz » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-14|k10-material-tache-material-monat-abweichung-melden#deckung",
+   "tag": "2026-12-14",
+   "uhr": "2026-12-14T13:48",
+   "akteur": {
+    "profil": "material",
+    "konto": "p-rolle-material"
+   },
+   "quelle": "deckung",
+   "herkunft": "releve/material.json#aufgaben/material:monat:abweichung-melden",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "material",
+     "schirm": "abweichungen",
+     "anker": "abweichungen"
+    }
+   ],
+   "deckt": [
+    "ansicht:abweichungen"
+   ],
+   "kontrollen": [],
+   "aufgabe": [
+    "material:monat:abweichung-melden"
+   ],
+   "text": "Materialwirtschaft fait : Une anomalie constatée dans le domaine Materialwirtschaft signaler comme Abweichung (Nichtkonformität) et suivre son sort dans le registre (relevé K10, économie)."
+  },
+  {
    "id": "2026-12-14|k10-gf-datencenter#deckung",
    "tag": "2026-12-14",
    "uhr": "2026-12-14T14:06",

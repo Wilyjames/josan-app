@@ -230,6 +230,37 @@
    "text": "Einsatzleitung ouvre l'écran « Wochen-Übersicht » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-13|k10-material-tache-material-monat-dokumentation#deckung",
+   "tag": "2026-12-13",
+   "uhr": "2026-12-13T13:42",
+   "akteur": {
+    "profil": "material",
+    "konto": "p-rolle-material"
+   },
+   "quelle": "deckung",
+   "herkunft": "releve/material.json#aufgaben/material:monat:dokumentation",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "material",
+     "schirm": "dokumentation",
+     "anker": "dokumentation"
+    }
+   ],
+   "deckt": [
+    "ansicht:dokumentation"
+   ],
+   "kontrollen": [],
+   "aufgabe": [
+    "material:monat:dokumentation"
+   ],
+   "text": "Materialwirtschaft fait : Documentation mensuelle de l'Abteilung Materialwirtschaft produire (PDF, ZIP avec pièces), l'envoyer à la Geschäftsführung ou au Teamleiter et l'archiver (relevé K10, économie)."
+  },
+  {
    "id": "2026-12-13|k10-gf-postfach#deckung",
    "tag": "2026-12-13",
    "uhr": "2026-12-13T14:00",

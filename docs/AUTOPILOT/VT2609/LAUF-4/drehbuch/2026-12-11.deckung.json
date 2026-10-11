@@ -230,6 +230,37 @@
    "text": "Einsatzleitung ouvre l'écran « Monat & Statistik » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-11|k10-material-tache-material-tag-tagesbericht#deckung",
+   "tag": "2026-12-11",
+   "uhr": "2026-12-11T13:30",
+   "akteur": {
+    "profil": "material",
+    "konto": "p-rolle-material"
+   },
+   "quelle": "deckung",
+   "herkunft": "releve/material.json#aufgaben/material:tag:tagesbericht",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "material",
+     "schirm": "todos",
+     "anker": "todos"
+    }
+   ],
+   "deckt": [
+    "ansicht:todos"
+   ],
+   "kontrollen": [],
+   "aufgabe": [
+    "material:tag:tagesbericht"
+   ],
+   "text": "Materialwirtschaft fait : Tagesbericht de l'Abteilung Materialwirtschaft envoyer à la direction (GF, Teamleiter, Admin), en fin de journée (relevé K10, économie)."
+  },
+  {
    "id": "2026-12-11|k10-gf-plan#deckung",
    "tag": "2026-12-11",
    "uhr": "2026-12-11T13:48",

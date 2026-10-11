@@ -171,6 +171,34 @@
    "text": "Teamleiter ouvre l'écran « Anträge » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-11-27|k10-material-plan#deckung",
+   "tag": "2026-11-27",
+   "uhr": "2026-11-27T12:06",
+   "akteur": {
+    "profil": "material",
+    "konto": "p-rolle-material"
+   },
+   "quelle": "deckung",
+   "herkunft": "releve/material.json#menue/plan",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "material",
+     "schirm": "plan",
+     "anker": "plan"
+    }
+   ],
+   "deckt": [
+    "ansicht:plan"
+   ],
+   "kontrollen": [],
+   "text": "Materialwirtschaft ouvre l'écran « Wochenplan » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
    "id": "2026-11-27|k10-master-konto#deckung",
    "tag": "2026-11-27",
    "uhr": "2026-11-27T12:24",

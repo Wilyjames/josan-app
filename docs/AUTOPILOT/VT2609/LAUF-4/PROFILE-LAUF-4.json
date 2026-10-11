@@ -1,5 +1,5 @@
 {
- "erzeugt": "2026-10-11T22:33:30.697Z",
+ "erzeugt": "2026-10-11T22:34:04.136Z",
  "fenster": {
   "von": "2026-11-26",
   "bis": "2026-12-16"
@@ -7649,6 +7649,1470 @@
     "note": "Pas de Postfach commun par profil (KONZEPT-POSTFACH-PRO-PROFIL-2026-10-09.md) ; seules des boîtes ponctuelles existent, listées dans boitesVues."
    },
    "fehlerDerApp": []
+  },
+  "material": {
+   "drole": "material",
+   "konto": "p-rolle-material",
+   "label": "Materialwirtschaft",
+   "start": "lage",
+   "metier": "material",
+   "menue": [
+    {
+     "view": "lage",
+     "label": "Lage",
+     "gruppe": "SMART",
+     "komponente": "Lage (alias LageSchirm)",
+     "datei": "src/modules/smart/components/Lage.jsx",
+     "renderZeile": "src/legacy/App.jsx:5626",
+     "funktionell": true,
+     "befund": "",
+     "kannSchreiben": [
+      {
+       "tor": "dossierRepository.entscheiden",
+       "was": "Dossier du Kompass trancher (src/legacy/App.jsx:4879, dossierGeste art entscheiden)"
+      },
+      {
+       "tor": "dossierRepository.aufschieben",
+       "was": "Dossier reporter avec motif (src/legacy/App.jsx:4880)"
+      },
+      {
+       "tor": "dossierRepository.loesungBestaetigen",
+       "was": "Solution constatée d'un dossier confirmer (src/legacy/App.jsx:4881)"
+      },
+      {
+       "tor": "dossierRepository.wiederOeffnen",
+       "was": "Dossier clos rouvrir (src/legacy/App.jsx:4882)"
+      },
+      {
+       "tor": "dossierRepository.weitergeben",
+       "was": "Dossier passer à un autre profil (src/legacy/App.jsx:4883)"
+      }
+     ],
+     "nurLesen": "Salutation, Kompass, quatre horizons, sept dimensions, Dossiers, ordres à Josan. Règles de la file propres au profil : Material nicht bereit (menu Material) et Material-Rückgabe überfällig (menu Material-QR), src/lib/entscheidungen.js:378 et 737. Pas de bilan (BILANZ_PROFILE exclut le profil, src/legacy/App.jsx:4534).",
+     "verweigert": [],
+     "v3": []
+    },
+    {
+     "view": "assistent",
+     "label": "Josan-Assistent",
+     "gruppe": "SMART",
+     "komponente": "AssistentFrage (+ KatalogSchirm)",
+     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
+     "renderZeile": "src/legacy/App.jsx:5899",
+     "funktionell": true,
+     "befund": "",
+     "kannSchreiben": [
+      {
+       "tor": "notificationsRepository.sende",
+       "was": "Ordre « Erinnere … » ou « Schick … » exécuté après le oui : cloche envoyée à la personne compétente (lib/assistent/geste.js, tueren.sende, src/legacy/App.jsx:5904)"
+      }
+     ],
+     "nurLesen": "Question (tapée ou dictée) vers le Faktenraum, réponse en blocs, favoris et historique sur l'appareil, catalogue « Was kann ich dich fragen » (KatalogSchirm, src/legacy/App.jsx:5936). Le Wörterbuch n'est rendu que pour master et chefin (src/legacy/App.jsx:5937), donc absent ici.",
+     "verweigert": [
+      {
+       "tor": "planungRepository.writeWeekZusammengefuehrt",
+       "bereich": "plan",
+       "motif": "Ordre « Plane … » : la porte planSchreiben (src/legacy/App.jsx:5915-5921) n'a aucune garde de droit avant updateWeek (src/lib/assistent/planTuer.js, aucun darfSchreiben), le refus tombe à la porte : Keine Berechtigung: Rolle „material“ hat kein Schreibrecht „Einsatztabelle“, suivi de « den Plan schreibt die Einsatzplanung » (src/data/repositories/planung.js:603). Lu, non exécuté."
+      }
+     ],
+     "v3": []
+    },
+    {
+     "view": "monat",
+     "label": "Monat & Statistik",
+     "gruppe": "STEUERUNG",
+     "komponente": "MonatView",
+     "datei": "src/legacy/App.jsx",
+     "renderZeile": "src/legacy/App.jsx:5666",
+     "funktionell": true,
+     "befund": "",
+     "kannSchreiben": [],
+     "nurLesen": "Einsätze, Netto-Stunden, Lohnsumme (brutto, geschätzt), tableau Mitarbeiter avec Verdienst €, Funktionen, Top-Baustellen, Status (src/legacy/App.jsx:12136-12281), plus l'état du Monatsabschluss en lecture (MonatsAbschluss avec nurZustand, src/legacy/App.jsx:12282). Aucun bouton de clôture ni de réouverture : darfSchliessen = domaine abschluss (master, chefin, lohn), src/modules/abschluss/components/MonatsAbschluss.jsx:116, 310, 329, 419.",
+     "verweigert": [],
+     "v3": []
+    },
+    {
+     "view": "plan",
+     "label": "Wochenplan",
+     "gruppe": "PLANUNG",
+     "komponente": "PlanEdit",
+     "datei": "src/legacy/App.jsx",
+     "renderZeile": "src/legacy/App.jsx:5667",
+     "funktionell": true,
+     "befund": "",
+     "kannSchreiben": [
+      {
+       "tor": "planungRepository.writeWeekZusammengefuehrt",
+       "was": "Positions matériel d'un Kasten créer, modifier (jour, nom, quantité, Box, statut, Standort), supprimer, plus « Bedarf aus der Historie » : colonne blocks.N.mat.M seule (src/legacy/App.jsx:7444 kannMaterial, mutMat 7980 ; src/data/repositories/planung.js:574 et 595-600 MATERIAL_SPALTE). Cette porte est fermée dans tore.json pour material (rollen plan), l'exception est dans planRechtFehler."
+      }
+     ],
+     "nurLesen": "Wochenplan complet en lecture seule (src/legacy/App.jsx:7442 nurLesen), bandeau « Nur Lesen … Änderungen nimmst du in deinem eigenen Bereich vor » (src/legacy/App.jsx:10852) ; seule la mosaïque matériel est éditable. Josan-Band et assistant de planification visibles.",
+     "verweigert": [],
+     "v3": []
+    },
+    {
+     "view": "quartal",
+     "label": "Wochen-Übersicht",
+     "gruppe": "PLANUNG",
+     "komponente": "QuartalView",
+     "datei": "src/legacy/App.jsx",
+     "renderZeile": "src/legacy/App.jsx:5674",
+     "funktionell": true,
+     "befund": "",
+     "kannSchreiben": [],
+     "nurLesen": "Matrice Mitarbeiter x Wochen (Schichten et heures), archive des semaines de plus de 8 semaines (src/legacy/App.jsx:12289-12360). Un clic sur une KW ouvre le Wochenplan.",
+     "verweigert": [
+      {
+       "tor": "planungRepository.writeIndex",
+       "bereich": "plan",
+       "motif": "Les colonnes « ＋ KW » (src/legacy/App.jsx:12344, anlegen passé à tous, src/legacy/App.jsx:5674-5675) créent une semaine par addWeek (src/legacy/App.jsx:2561) puis persistAll (src/legacy/App.jsx:2247-2250) : Keine Berechtigung: Rolle „Materialwirtschaft“ darf im Bereich „Einsatztabelle“ nicht schreiben (src/lib/torwache.js:80-81)"
+      },
+      {
+       "tor": "planungRepository.writeWeek",
+       "bereich": "plan",
+       "motif": "Même geste, deuxième porte de persistAll (src/legacy/App.jsx:2251-2253) : Keine Berechtigung: Rolle „material“ hat kein Schreibrecht „Einsatztabelle“, suivi de « den Plan schreibt die Einsatzplanung » (src/data/repositories/planung.js:603). La semaine s'affiche d'abord (setData optimiste, src/legacy/App.jsx:2566-2572), le toast d'échec suit. Lu, non exécuté."
+      }
+     ],
+     "v3": []
+    },
+    {
+     "view": "bilanz",
+     "label": "Wochenbilanz",
+     "gruppe": "PLANUNG",
+     "komponente": "Bilanz (+ FuelSec pour la section 04)",
+     "datei": "src/legacy/App.jsx",
+     "renderZeile": "src/legacy/App.jsx:5676",
+     "funktionell": true,
+     "befund": "",
+     "kannSchreiben": [],
+     "nurLesen": "Sections 01 Wochenübersicht, 02 Stunden pro Funktion, 03 Mitarbeiter der Woche, 05 Alle Einsätze pro Tag, 09 Doppelschichten et 06 Material im Einsatz (BILANZ_SECS.material, src/lib/roles.js:967-1000 ; src/legacy/App.jsx:11943-12012).",
+     "verweigert": [],
+     "v3": []
+    },
+    {
+     "view": "postfach",
+     "label": "Baustellen-Postfach",
+     "gruppe": "PLANUNG",
+     "komponente": "BaustellenPostfach",
+     "datei": "src/modules/dateien/components/BaustellenPostfach.jsx",
+     "renderZeile": "src/legacy/App.jsx:5865",
+     "funktionell": true,
+     "befund": "",
+     "kannSchreiben": [],
+     "nurLesen": "Dossier complet d'un chantier en lecture : équipe, LN et Rechnung par jour, Tankbelege, Material du chantier (postfachMaterial), photos, Ereignisse, communication, LN-Postfach intégré. kannSchreiben = darfSchreiben(dateien) est faux pour material (src/modules/dateien/components/BaustellenPostfach.jsx:569), donc ni panneau « Dokument hinzufügen » ni suppression.",
+     "verweigert": [
+      {
+       "tor": "lnPostfachRepository.prioritaetSetzen",
+       "bereich": "plan",
+       "motif": "Boutons du LN-Postfach intégré visibles mais désactivés : postfachRechte donne darf=false et le motif « Ordnen darf nur, wer die Dokumente dieses Postfachs schreiben darf. » (src/modules/ln/postfachFile.js:373, 382-400, src/modules/ln/components/LnPostfach.jsx:162, 603-649) ; porte : Keine Berechtigung: Rolle „Materialwirtschaft“ darf im Bereich „Dateien & Postfach“ nicht schreiben (src/lib/torwache.js:80-81). Geste: Priorität d'un dossier LN changer avec motif (src/modules/ln/components/LnPostfach.jsx:434, 562)"
+      },
+      {
+       "tor": "lnPostfachRepository.kwSchliessen",
+       "bereich": "dateien",
+       "motif": "Boutons du LN-Postfach intégré visibles mais désactivés : postfachRechte donne darf=false et le motif « Ordnen darf nur, wer die Dokumente dieses Postfachs schreiben darf. » (src/modules/ln/postfachFile.js:373, 382-400, src/modules/ln/components/LnPostfach.jsx:162, 603-649) ; porte : Keine Berechtigung: Rolle „Materialwirtschaft“ darf im Bereich „Dateien & Postfach“ nicht schreiben (src/lib/torwache.js:80-81). Geste: Semaine documentaire fermer (src/modules/ln/components/LnPostfach.jsx:385, 1082)"
+      },
+      {
+       "tor": "dokumentAblage.zuordnen",
+       "bereich": "dateien",
+       "motif": "Boutons du LN-Postfach intégré visibles mais désactivés : postfachRechte donne darf=false et le motif « Ordnen darf nur, wer die Dokumente dieses Postfachs schreiben darf. » (src/modules/ln/postfachFile.js:373, 382-400, src/modules/ln/components/LnPostfach.jsx:162, 603-649) ; porte : Keine Berechtigung: Rolle „Materialwirtschaft“ darf im Bereich „Dateien & Postfach“ nicht schreiben (src/lib/torwache.js:80-81). Geste: Baustelle et Leistungszeitraum d'un LN confirmer (src/modules/ln/components/LnPostfach.jsx:355, 603)"
+      },
+      {
+       "tor": "dokumentAblage.freigeben",
+       "bereich": "dateien",
+       "motif": "Boutons du LN-Postfach intégré visibles mais désactivés : postfachRechte donne darf=false et le motif « Ordnen darf nur, wer die Dokumente dieses Postfachs schreiben darf. » (src/modules/ln/postfachFile.js:373, 382-400, src/modules/ln/components/LnPostfach.jsx:162, 603-649) ; porte : Keine Berechtigung: Rolle „Materialwirtschaft“ darf im Bereich „Dateien & Postfach“ nicht schreiben (src/lib/torwache.js:80-81). Geste: Fassung geprüft freigeben (src/modules/ln/components/LnPostfach.jsx:608-615)"
+      },
+      {
+       "tor": "dokumentAblage.akzeptieren",
+       "bereich": "dateien",
+       "motif": "Boutons du LN-Postfach intégré visibles mais désactivés : postfachRechte donne darf=false et le motif « Ordnen darf nur, wer die Dokumente dieses Postfachs schreiben darf. » (src/modules/ln/postfachFile.js:373, 382-400, src/modules/ln/components/LnPostfach.jsx:162, 603-649) ; porte : Keine Berechtigung: Rolle „Materialwirtschaft“ darf im Bereich „Dateien & Postfach“ nicht schreiben (src/lib/torwache.js:80-81). Geste: LN annehmen (src/modules/ln/components/LnPostfach.jsx:628)"
+      },
+      {
+       "tor": "dokumentAblage.papierLnAnlegen",
+       "bereich": "dateien",
+       "motif": "Boutons du LN-Postfach intégré visibles mais désactivés : postfachRechte donne darf=false et le motif « Ordnen darf nur, wer die Dokumente dieses Postfachs schreiben darf. » (src/modules/ln/postfachFile.js:373, 382-400, src/modules/ln/components/LnPostfach.jsx:162, 603-649) ; porte : Keine Berechtigung: Rolle „Materialwirtschaft“ darf im Bereich „Dateien & Postfach“ nicht schreiben (src/lib/torwache.js:80-81). Geste: Papier-Leistungsnachweis anlegen (src/modules/ln/components/LnPostfach.jsx:372, 849-857)"
+      }
+     ],
+     "v3": []
+    },
+    {
+     "view": "datencenter",
+     "label": "Datencenter",
+     "gruppe": "PLANUNG",
+     "komponente": "DatencenterView",
+     "datei": "src/modules/datencenter/components/DatencenterView.jsx",
+     "renderZeile": "src/legacy/App.jsx:5861",
+     "funktionell": true,
+     "befund": "",
+     "kannSchreiben": [],
+     "nurLesen": "Trois regards (Dokumente, Dossiers, Situationen), fiche d'une pièce, Nachweis-Paket, recherche avec texte intégral. « Mein Bereich » : material n'a pas de catégorie propre, il reçoit donc toutes les catégories sauf les confidentielles au, ma_dokument et lohn (src/modules/datencenter/logic.js:113-127). Aucun bouton n'est masqué selon le droit d'écriture (src/modules/datencenter/components/DatencenterView.jsx:597-670).",
+     "verweigert": [
+      {
+       "tor": "datencenterRepository.dokumentSetzen",
+       "bereich": "dateien",
+       "motif": "Retirer/restaurer/renommer une pièce (couche document) (boutons ✎ et 🗑, src/modules/datencenter/components/DatencenterView.jsx:655-657) : le façade datencenterRepository est enveloppé par torWache(\"dateien\") (src/modules/datencenter/repository.js:364-368), donc Keine Berechtigung: Rolle „Materialwirtschaft“ darf im Bereich „Dateien & Postfach“ nicht schreiben (src/lib/torwache.js:80-81). entfernen/wiederherstellen/bearbeitenSpeichern n'ont pas de catch (src/modules/datencenter/components/DatencenterView.jsx:236-247, 345-350) : le refus ne produit aucun message. tore.json classe cette porte « lecture sans garde », ce que src/modules/datencenter/repository.js:364 dément. Lu, non exécuté."
+      },
+      {
+       "tor": "datencenterRepository.bearbStatusSetzen",
+       "bereich": "dateien",
+       "motif": "Menu déroulant « Stand » de chaque ligne (src/modules/datencenter/components/DatencenterView.jsx:597-603, standSetzen 316-337) : délègue à dateienRepository.statusSetzen qui refuse en silence, l'écran répond alors « Speichern fehlgeschlagen, Keine Berechtigung » (src/modules/datencenter/components/DatencenterView.jsx:330-333). Keine Berechtigung: Rolle „Materialwirtschaft“ darf im Bereich „Dateien & Postfach“ nicht schreiben (src/lib/torwache.js:80-81)"
+      },
+      {
+       "tor": "dateienRepository.statusEntfernen",
+       "bereich": "dateien",
+       "motif": "Bouton « Stand entfernen » (src/modules/datencenter/components/DatencenterView.jsx:668, suiviEntfernen 292-312) : Keine Berechtigung: Rolle „Materialwirtschaft“ darf im Bereich „Dateien & Postfach“ nicht schreiben (src/lib/torwache.js:80-81)"
+      },
+      {
+       "tor": "datencenterRepository.unterlageAnfordern",
+       "bereich": "dateien",
+       "motif": "Bouton « Prüfen » puis réclamation de la pièce au porteur (src/modules/datencenter/components/DatencenterView.jsx:653, 699) : Keine Berechtigung: Rolle „Materialwirtschaft“ darf im Bereich „Dateien & Postfach“ nicht schreiben (src/lib/torwache.js:80-81)"
+      },
+      {
+       "tor": "dokumentregisterZeigerRepository.vorschlagBestaetigen",
+       "bereich": "dateien",
+       "motif": "Situationen : confirmer une proposition de Zeiger (src/modules/datencenter/components/DatencenterSituationen.jsx:53) : Keine Berechtigung: Rolle „Materialwirtschaft“ darf im Bereich „Dateien & Postfach“ nicht schreiben (src/lib/torwache.js:80-81)"
+      }
+     ],
+     "v3": []
+    },
+    {
+     "view": "material",
+     "label": "Material",
+     "gruppe": "PLANUNG",
+     "komponente": "MaterialView",
+     "datei": "src/legacy/App.jsx",
+     "renderZeile": "src/legacy/App.jsx:5678",
+     "funktionell": true,
+     "befund": "",
+     "kannSchreiben": [
+      {
+       "tor": "planungRepository.writeWeekZusammengefuehrt",
+       "was": "Segment Woche (bearbeiten) : positions du Kasten créer, modifier (Tag, Material, Menge, Box, Status, Standort), « + Material », « Bedarf aus der Historie » übernehmen, « Position entfernen » depuis la cascade ; seule la colonne blocks.N.mat.M passe (src/legacy/App.jsx:15083, 15153-15225, kannMaterial 14933 ; src/data/repositories/planung.js:574, 595-600). Fermée dans tore.json pour material (rollen plan), l'exception est dans planRechtFehler."
+      },
+      {
+       "tor": "notificationsRepository.sendeAlle",
+       "was": "Message du jour à l'équipe d'un chantier (MatTeamMsg) : cloche aux Mitarbeiter planifiés ce jour (src/legacy/App.jsx:14857-14881)"
+      },
+      {
+       "tor": "materialRepository.inventarSpeichern",
+       "was": "Bestand & Radar : « + Artikel » ou ✎ (Bezeichnung, Kategorie, Gruppe, Einheit, Gesamtbestand, Mindestbestand, Wert, Standort, Lager Baustelle/Büro, Anzahl Einzel-QR) (src/legacy/App.jsx:15043, formulaire 15332-15360)"
+      },
+      {
+       "tor": "materialRepository.inventarLoeschen",
+       "was": "🗑 Artikel entfernen, avec portée annoncée et motif obligatoire (src/legacy/App.jsx:15049-15076)"
+      },
+      {
+       "tor": "materialRepository.verbrauchsartSetzen",
+       "was": "Colonne Verbrauchsart d'un article (verbrauchend ou non) (src/modules/material/components/MaterialVerbrauchsart.jsx:16 ; src/legacy/App.jsx:15366)"
+      },
+      {
+       "tor": "materialRepository.verbrauchBuchen",
+       "was": "Segment Material-Lage mit Verbrauch : consommation confirmée par Schicht (src/legacy/App.jsx:15305 ; MaterialLageVerbrauch.jsx)"
+      },
+      {
+       "tor": "materialRepository.verbrauchZuruecknehmen",
+       "was": "Consommation confirmée par erreur annuler avec motif (src/legacy/App.jsx:15309)"
+      },
+      {
+       "tor": "materialRepository.bewegungBuchen",
+       "was": "Segment QR-Verfolgung (mêmes gestes que l'entrée Material-QR) : Scannen puis Ausgeben (direkt, ou « am Ausgabeort ablegen » avec Foto et Empfänger, Grund si Empfänger non planifié, date prévue) ou Zurücknehmen au comptoir ; Sammel-Rückgabe par Baustelle (src/modules/material/components/MaterialAktionSheet.jsx:176 ; src/modules/material/components/MaterialVerfolgung.jsx:560, 568)"
+      },
+      {
+       "tor": "materialRepository.transferBuchen",
+       "was": "Segment QR-Verfolgung (mêmes gestes que l'entrée Material-QR) : ⇄ Transferieren d'une Baustelle à l'autre avec Empfänger, Zustand et Grund (src/modules/material/components/MaterialVerfolgung.jsx:272, 548)"
+      },
+      {
+       "tor": "materialRepository.rueckgabeEntscheiden",
+       "was": "Segment QR-Verfolgung (mêmes gestes que l'entrée Material-QR) : Onglet Prüfung : Rückgabe d'un Mitarbeiter freigeben, ou ablehnen avec motif, après avoir ouvert la photo (src/modules/material/components/MaterialVerfolgung.jsx:589, 1088-1106)"
+      },
+      {
+       "tor": "materialRepository.rueckgabeNeuEntscheiden",
+       "was": "Segment QR-Verfolgung (mêmes gestes que l'entrée Material-QR) : « ↩ Entscheidung ändern » sur une Rückgabe déjà jugée, motif obligatoire (src/modules/material/components/MaterialVerfolgung.jsx:612, 1136-1144)"
+      },
+      {
+       "tor": "materialRepository.ausgabeStornieren",
+       "was": "Segment QR-Verfolgung (mêmes gestes que l'entrée Material-QR) : « Ganze Position stornieren » (Übersicht) et « ↩ Storno » (Journal), la quantité retourne au stock (src/modules/material/components/MaterialVerfolgung.jsx:459, 1011, 1471)"
+      },
+      {
+       "tor": "materialRepository.stornoAufheben",
+       "was": "Segment QR-Verfolgung (mêmes gestes que l'entrée Material-QR) : « ↺ Storno aufheben » : l'Ausgabe stornée redevient valable (src/modules/material/components/MaterialVerfolgung.jsx:693, 1488)"
+      },
+      {
+       "tor": "materialRepository.bewegungMengeKorrigieren",
+       "was": "Segment QR-Verfolgung (mêmes gestes que l'entrée Material-QR) : « ✎ Menge » : corriger la quantité d'une écriture (src/modules/material/components/MaterialVerfolgung.jsx:654, 1483-1485)"
+      },
+      {
+       "tor": "materialRepository.annahmeKorrigieren",
+       "was": "Segment QR-Verfolgung (mêmes gestes que l'entrée Material-QR) : « ✎ Doch voll erhalten / Doch abgelehnt / Teilannahme » : corriger la réponse d'une Übergabe (src/modules/material/components/MaterialVerfolgung.jsx:669, 683, 1489-1498) ; classée « lecture » par tore.json alors que le façade l'enveloppe dans torWache(material), src/modules/material/repository.js:2331-2336"
+      },
+      {
+       "tor": "materialRepository.fehlschlagVerbuchen",
+       "was": "Segment QR-Verfolgung (mêmes gestes que l'entrée Material-QR) : « ⚠ Nicht angekommen » (Fehlschlag) à la main, et automatiquement pour toute Übergabe sans réponse depuis 14 jours (src/modules/material/components/MaterialVerfolgung.jsx:162, 1375)"
+      },
+      {
+       "tor": "materialRepository.fehlschlagAufheben",
+       "was": "Segment QR-Verfolgung (mêmes gestes que l'entrée Material-QR) : « ↺ Fehlschlag aufheben » (src/modules/material/components/MaterialVerfolgung.jsx:1411)"
+      },
+      {
+       "tor": "materialRepository.verlustBuchen",
+       "was": "Segment QR-Verfolgung (mêmes gestes que l'entrée Material-QR) : « ✖ Verlust » (abschreiben) et « 💥 Schaden » (Stück défekt au Lager, plus ausgebbar) avec motif et porteur proposé (src/modules/material/components/MaterialVerfolgung.jsx:735, 1501-1503)"
+      },
+      {
+       "tor": "materialRepository.bewegungLoeschen",
+       "was": "Segment QR-Verfolgung (mêmes gestes que l'entrée Material-QR) : 🗑 supprimer une ligne du Journal avec motif (src/modules/material/components/MaterialVerfolgung.jsx:478, 1506) : ouvert à material par darfStorno"
+      },
+      {
+       "tor": "materialRepository.vorschlagEntscheiden",
+       "was": "Segment QR-Verfolgung (mêmes gestes que l'entrée Material-QR) : Onglet Vorschläge : proposition du radar (rueckgabe_faellig, nachbestellen, ausgeben_geplant) akzeptieren ou ablehnen (src/modules/material/components/MaterialVorschlaege.jsx:75 ; src/modules/material/components/MaterialVerfolgung.jsx:1605)"
+      }
+     ],
+     "nurLesen": "Six segments : Woche (bearbeiten) avec alerte « Materialprüfung vor Einsatz erforderlich » (Engpass) et cascade « MATERIAL-AUSGANG ANNULLIERT » ; Verlauf (journal filtrable Tag, Woche, Monat, Jahr, Alle) ; Bestand & Radar (KPIs, inventaire, NACHBESTELL-RADAR, RÜCKGABE-RADAR) ; Material-Lage mit Verbrauch (bilan du plan contre les gestes, par Schicht) ; QR-Verfolgung ; Lage & Analyse (Bestandslage à neuf états, Vor dem Neu-Ausgeben, Was das Material umsonst kostet) (src/legacy/App.jsx:15110-15450). Les Administrator-Werkzeuge de la QR-Verfolgung (reset du dashboard, QR je Kategorie, Audit) ne sont rendus que pour istAdmin (src/modules/material/components/MaterialVerfolgung.jsx:1201, 1510, 1548).",
+     "verweigert": [],
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-26/material/8",
+      "DREHBUCH-14-TAGE.json#2026-11-30/material/3",
+      "DREHBUCH-14-TAGE.json#2026-11-30/material/4"
+     ]
+    },
+    {
+     "view": "matverfolgung",
+     "label": "Material-QR",
+     "gruppe": "PLANUNG",
+     "komponente": "MatVerfolgungStandalone (rend MaterialVerfolgung)",
+     "datei": "src/modules/material/components/MaterialVerfolgung.jsx",
+     "renderZeile": "src/legacy/App.jsx:5680",
+     "funktionell": true,
+     "befund": "",
+     "kannSchreiben": [
+      {
+       "tor": "materialRepository.bewegungBuchen",
+       "was": "Scannen puis Ausgeben (direkt, ou « am Ausgabeort ablegen » avec Foto et Empfänger, Grund si Empfänger non planifié, date prévue) ou Zurücknehmen au comptoir ; Sammel-Rückgabe par Baustelle (src/modules/material/components/MaterialAktionSheet.jsx:176 ; src/modules/material/components/MaterialVerfolgung.jsx:560, 568)"
+      },
+      {
+       "tor": "materialRepository.transferBuchen",
+       "was": "⇄ Transferieren d'une Baustelle à l'autre avec Empfänger, Zustand et Grund (src/modules/material/components/MaterialVerfolgung.jsx:272, 548)"
+      },
+      {
+       "tor": "materialRepository.rueckgabeEntscheiden",
+       "was": "Onglet Prüfung : Rückgabe d'un Mitarbeiter freigeben, ou ablehnen avec motif, après avoir ouvert la photo (src/modules/material/components/MaterialVerfolgung.jsx:589, 1088-1106)"
+      },
+      {
+       "tor": "materialRepository.rueckgabeNeuEntscheiden",
+       "was": "« ↩ Entscheidung ändern » sur une Rückgabe déjà jugée, motif obligatoire (src/modules/material/components/MaterialVerfolgung.jsx:612, 1136-1144)"
+      },
+      {
+       "tor": "materialRepository.ausgabeStornieren",
+       "was": "« Ganze Position stornieren » (Übersicht) et « ↩ Storno » (Journal), la quantité retourne au stock (src/modules/material/components/MaterialVerfolgung.jsx:459, 1011, 1471)"
+      },
+      {
+       "tor": "materialRepository.stornoAufheben",
+       "was": "« ↺ Storno aufheben » : l'Ausgabe stornée redevient valable (src/modules/material/components/MaterialVerfolgung.jsx:693, 1488)"
+      },
+      {
+       "tor": "materialRepository.bewegungMengeKorrigieren",
+       "was": "« ✎ Menge » : corriger la quantité d'une écriture (src/modules/material/components/MaterialVerfolgung.jsx:654, 1483-1485)"
+      },
+      {
+       "tor": "materialRepository.annahmeKorrigieren",
+       "was": "« ✎ Doch voll erhalten / Doch abgelehnt / Teilannahme » : corriger la réponse d'une Übergabe (src/modules/material/components/MaterialVerfolgung.jsx:669, 683, 1489-1498) ; classée « lecture » par tore.json alors que le façade l'enveloppe dans torWache(material), src/modules/material/repository.js:2331-2336"
+      },
+      {
+       "tor": "materialRepository.fehlschlagVerbuchen",
+       "was": "« ⚠ Nicht angekommen » (Fehlschlag) à la main, et automatiquement pour toute Übergabe sans réponse depuis 14 jours (src/modules/material/components/MaterialVerfolgung.jsx:162, 1375)"
+      },
+      {
+       "tor": "materialRepository.fehlschlagAufheben",
+       "was": "« ↺ Fehlschlag aufheben » (src/modules/material/components/MaterialVerfolgung.jsx:1411)"
+      },
+      {
+       "tor": "materialRepository.verlustBuchen",
+       "was": "« ✖ Verlust » (abschreiben) et « 💥 Schaden » (Stück défekt au Lager, plus ausgebbar) avec motif et porteur proposé (src/modules/material/components/MaterialVerfolgung.jsx:735, 1501-1503)"
+      },
+      {
+       "tor": "materialRepository.bewegungLoeschen",
+       "was": "🗑 supprimer une ligne du Journal avec motif (src/modules/material/components/MaterialVerfolgung.jsx:478, 1506) : ouvert à material par darfStorno"
+      },
+      {
+       "tor": "materialRepository.vorschlagEntscheiden",
+       "was": "Onglet Vorschläge : proposition du radar (rueckgabe_faellig, nachbestellen, ausgeben_geplant) akzeptieren ou ablehnen (src/modules/material/components/MaterialVorschlaege.jsx:75 ; src/modules/material/components/MaterialVerfolgung.jsx:1605)"
+      }
+     ],
+     "nurLesen": "📷 Scannen (caméra ou saisie manuelle, code inconnu et caméra indisponible dits à l'écran, src/modules/material/components/MaterialScan.jsx:15-114) ; six onglets : Übersicht (Echtzeit-Tabelle à huit colonnes, KPIs, Sammel-Rückgabe, Material draußen), Prüfung, Vorschläge, Bericht je Baustelle, Journal filtrable, Artikel (grille QR, étiquettes, Einzel-QR) (src/modules/material/components/MaterialVerfolgung.jsx:752-1616). Même composant que le segment QR-Verfolgung de l'entrée Material. Administrator-Werkzeuge et réglage Einzel-QR je Kategorie réservés à istAdmin (src/modules/material/components/MaterialVerfolgung.jsx:1201, 1548).",
+     "verweigert": [],
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-26/material/0",
+      "DREHBUCH-14-TAGE.json#2026-11-26/material/1",
+      "DREHBUCH-14-TAGE.json#2026-11-26/material/2",
+      "DREHBUCH-14-TAGE.json#2026-11-26/material/3",
+      "DREHBUCH-14-TAGE.json#2026-11-26/material/4",
+      "DREHBUCH-14-TAGE.json#2026-11-26/material/5",
+      "DREHBUCH-14-TAGE.json#2026-11-26/material/6",
+      "DREHBUCH-14-TAGE.json#2026-11-26/material/7",
+      "DREHBUCH-14-TAGE.json#2026-11-26/material/9",
+      "DREHBUCH-14-TAGE.json#2026-11-27/material/0",
+      "DREHBUCH-14-TAGE.json#2026-11-27/material/1",
+      "DREHBUCH-14-TAGE.json#2026-11-27/material/2",
+      "DREHBUCH-14-TAGE.json#2026-11-27/material/3",
+      "DREHBUCH-14-TAGE.json#2026-11-27/material/4",
+      "DREHBUCH-14-TAGE.json#2026-11-28/material/0",
+      "DREHBUCH-14-TAGE.json#2026-11-28/material/1",
+      "DREHBUCH-14-TAGE.json#2026-11-28/material/2",
+      "DREHBUCH-14-TAGE.json#2026-11-28/material/3",
+      "DREHBUCH-14-TAGE.json#2026-11-28/material/4",
+      "DREHBUCH-14-TAGE.json#2026-11-28/material/5",
+      "DREHBUCH-14-TAGE.json#2026-11-29/material/0",
+      "DREHBUCH-14-TAGE.json#2026-11-29/material/1",
+      "DREHBUCH-14-TAGE.json#2026-11-30/material/0",
+      "DREHBUCH-14-TAGE.json#2026-11-30/material/1",
+      "DREHBUCH-14-TAGE.json#2026-11-30/material/2",
+      "DREHBUCH-14-TAGE.json#2026-11-30/material/3",
+      "DREHBUCH-14-TAGE.json#2026-11-30/material/5",
+      "DREHBUCH-14-TAGE.json#2026-12-01/material/0",
+      "DREHBUCH-14-TAGE.json#2026-12-02/material/0",
+      "DREHBUCH-14-TAGE.json#2026-12-02/material/1",
+      "DREHBUCH-14-TAGE.json#2026-12-02/material/2",
+      "DREHBUCH-14-TAGE.json#2026-12-03/material/0",
+      "DREHBUCH-14-TAGE.json#2026-12-03/material/1",
+      "DREHBUCH-14-TAGE.json#2026-12-03/material/2",
+      "DREHBUCH-14-TAGE.json#2026-12-03/material/3"
+     ]
+    },
+    {
+     "view": "msgs",
+     "label": "Mitteilungen",
+     "gruppe": "KOMMUNIKATION",
+     "komponente": "DispoChatFaeden + DispoPosteingang + MsgsView (avec SchwarzesBrett)",
+     "datei": "src/modules/chat/components/DispoChatFaeden.jsx",
+     "renderZeile": "src/legacy/App.jsx:5748",
+     "funktionell": true,
+     "befund": "",
+     "kannSchreiben": [
+      {
+       "tor": "chatRepository.senden",
+       "was": "Répondre dans un fil du courrier de l'Abteilung Materialwirtschaft (src/modules/chat/components/DispoPosteingang.jsx:37, fil DispoFaden ; chat/logic.js:427-438)"
+      },
+      {
+       "tor": "chatRepository.archivieren",
+       "was": "Fil de l'Abteilung archiver (src/modules/chat/components/DispoPosteingang.jsx:82)"
+      },
+      {
+       "tor": "chatRepository.reaktivieren",
+       "was": "Fil archivé réactiver (src/modules/chat/components/DispoPosteingang.jsx:89)"
+      },
+      {
+       "tor": "chatRepository.alsGelesen",
+       "was": "Marquer un fil comme lu (src/modules/chat/components/DispoChatFaeden.jsx:246)"
+      },
+      {
+       "tor": "notificationsRepository.sendeAlle",
+       "was": "Cloche « Neue Mitteilung » aux Mitarbeiter après un message ou un broadcast (src/legacy/App.jsx:13198-13200, mitteilungNotif)"
+      },
+      {
+       "tor": "anschlaegeRepository.alsGelesen",
+       "was": "Aushang lire et confirmer « gelesen & verstanden » (SchwarzesBrett.jsx, src/modules/anschlaege/hooks.js:157)"
+      },
+      {
+       "tor": "chatRepository.senden",
+       "was": "Écrire dans le fil d'un chantier (Baustellen-Chat) : darfDispoChatSchreiben vrai via le domaine material (chat/logic.js:301-307 ; src/modules/chat/components/DispoChatFaeden.jsx:341)"
+      },
+      {
+       "tor": "anschlaegeRepository.erstellen",
+       "was": "Aushang publier (src/modules/anschlaege/components/SchwarzesBrett.jsx:248, src/modules/anschlaege/hooks.js:119) : darfSchreiben anschlaege vrai pour material"
+      },
+      {
+       "tor": "anschlaegeRepository.aendern",
+       "was": "Aushang modifier (src/modules/anschlaege/components/SchwarzesBrett.jsx:321, src/modules/anschlaege/hooks.js:170)"
+      },
+      {
+       "tor": "anschlaegeRepository.loeschen",
+       "was": "Aushang supprimer avec motif (src/modules/anschlaege/components/SchwarzesBrett.jsx:323, src/modules/anschlaege/hooks.js:149)"
+      }
+     ],
+     "nurLesen": "Trois blocs : fils de chantier de la semaine (Baustellen-Chat, écriture permise), courrier de l'Abteilung Materialwirtschaft, Schwarzes Brett et fils Mitarbeiter limités aux thèmes Material (ROLE_TOPICS, src/lib/roles.js:1028-1030 ; src/legacy/App.jsx:4279). Écrit aussi sans porte tore.json : messages vers les Mitarbeiter par setMsgs (src/legacy/App.jsx:13198, 13213 ; state msgs) et message du jour aux équipes (MatTeamMsg, hors de cet écran).",
+     "verweigert": [],
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-29/material/3",
+      "DREHBUCH-14-TAGE.json#2026-11-30/material/3"
+     ]
+    },
+    {
+     "view": "todos",
+     "label": "Meine Aufgaben",
+     "gruppe": "MEINE AUFGABEN",
+     "komponente": "AufgabeSchirm + TodoEcke",
+     "datei": "src/modules/todo/components/AufgabeSchirm.jsx",
+     "renderZeile": "src/legacy/App.jsx:6047",
+     "funktionell": true,
+     "befund": "",
+     "kannSchreiben": [
+      {
+       "tor": "koordinationRepository.todoStatus",
+       "was": "Statut d'une tâche poser : in Arbeit, blockiert, erledigt, rouvrir (src/modules/todo/components/TodoEcke.jsx:591-610 ; src/modules/todo/components/AufgabeSchirm.jsx:35)"
+      },
+      {
+       "tor": "koordinationRepository.todoSpeichern",
+       "was": "Tâche perso (selbst) créer, ou reprendre une proposition système (src/modules/todo/components/TodoEcke.jsx:731-751, 804-825)"
+      },
+      {
+       "tor": "koordinationRepository.todoOrganisation",
+       "was": "Proposer une organisation (date, plan) sur une tâche reçue (todo/components/AufgabePanel.jsx)"
+      },
+      {
+       "tor": "koordinationRepository.todoOrganisationAkzeptieren",
+       "was": "Organisation proposée accepter"
+      },
+      {
+       "tor": "koordinationRepository.todoOrganisationZurueckziehen",
+       "was": "Organisation proposée retirer"
+      },
+      {
+       "tor": "koordinationRepository.todoNachricht",
+       "was": "Message sur le fil d'une tâche (src/modules/todo/components/TodoEcke.jsx:612)"
+      },
+      {
+       "tor": "koordinationRepository.todoLoeschen",
+       "was": "Tâche supprimer avec motif (src/modules/todo/components/TodoEcke.jsx:618)"
+      },
+      {
+       "tor": "koordinationRepository.zielRueckmelden",
+       "was": "Rendre compte d'un Ziel du jour ou de la semaine fixé par la direction"
+      },
+      {
+       "tor": "koordinationRepository.berichtSpeichern",
+       "was": "Tagesbericht ou Wochenbericht à la direction (BerichtBox, src/modules/todo/components/TodoEcke.jsx:90-129 ; destinataires fixes GF, Teamleiter, Admin)"
+      },
+      {
+       "tor": "koordinationRepository.berichtAnlageEntfernen",
+       "was": "Pièce jointe d'un de ses Berichte retirer (src/modules/todo/components/TodoEcke.jsx:167)"
+      },
+      {
+       "tor": "todoRepository.aufgabeErinnerungenSenden",
+       "was": "Rappels d'une tâche envoyer (todo/repository.js:97)"
+      }
+     ],
+     "nurLesen": "Mes tâches (assignées, système, selbst) avec compteurs offen/überfällig/kritisch/erledigt, onglets Meine/Heute/Fristen, calendrier, propositions système du profil (todo/logic.js:178-180 VORSCHLAG_ROLLE ; src/modules/todo/components/TodoEcke.jsx:301-345). Aucune proposition système n'est adressée au rôle material dans todo/logic.js (rôles servis : lnb, kraftstoff, verwaltung, statistiker, einsatzleiter).",
+     "verweigert": [],
+     "v3": []
+    },
+    {
+     "view": "abweichungen",
+     "label": "Abweichungen & Maßnahmen",
+     "gruppe": "QUALITÄT",
+     "komponente": "NkRegister",
+     "datei": "src/modules/audit/components/NkRegister.jsx",
+     "renderZeile": "src/legacy/App.jsx:5941",
+     "funktionell": true,
+     "befund": "",
+     "kannSchreiben": [
+      {
+       "tor": "nichtkonformitaetenRepository.erfassen",
+       "was": "« Abweichung erfassen » : une Nichtkonformität signaler (src/modules/audit/components/NkRegister.jsx:216-221 ; domaine nichtkonformitaet_melden ouvert à tous les profils)"
+      },
+      {
+       "tor": "nichtkonformitaetenRepository.erklaerungAbgeben",
+       "was": "Répondre à une Erklärung demandée par le QM (domaine nichtkonformitaet_melden)"
+      }
+     ],
+     "nurLesen": "Registre filtré par nkSichtbarFuer : le profil ne voit que ce qu'il a lui-même signalé (src/modules/audit/components/NkRegister.jsx:146-150 ; audit/rechte.js), filtres offen, Wirksamkeit offen, nicht wirksam, geschlossen, alle.",
+     "verweigert": [
+      {
+       "tor": "nichtkonformitaetenRepository.bewerten",
+       "bereich": "nichtkonformitaet",
+       "motif": "Boutons « Bewerten », « Ursachen festhalten », « Wirksamkeit prüfen », « Erklärung anfordern » rendus désactivés avec l'info-bulle « Dein Profil darf in diesem Bereich nicht schreiben : Nichtkonformitäten bewerten & Maßnahmen (QM-Register) » (src/modules/audit/components/NkRegister.jsx:104-124, 397-429) ; porte : Keine Berechtigung: Rolle „Materialwirtschaft“ darf im Bereich „Nichtkonformitäten bewerten & Maßnahmen (QM-Register)“ nicht schreiben (src/lib/torwache.js:80-81)"
+      },
+      {
+       "tor": "nichtkonformitaetenRepository.schliessen",
+       "bereich": "nichtkonformitaet_abschluss",
+       "motif": "Bouton « Dossier schließen » / « Wieder öffnen » désactivé avec l'info-bulle de Geste (src/modules/audit/components/NkRegister.jsx:433-439) ; porte : Keine Berechtigung: Rolle „Materialwirtschaft“ darf im Bereich „Nichtkonformität abschließen“ nicht schreiben (src/lib/torwache.js:80-81)"
+      },
+      {
+       "tor": "nichtkonformitaetenRepository.sofortmassnahme",
+       "bereich": "nichtkonformitaet",
+       "motif": "Bouton « Sofortmaßnahme » désactivé (src/modules/audit/components/NkRegister.jsx:403-405) ; porte : Keine Berechtigung: Rolle „Materialwirtschaft“ darf im Bereich „Nichtkonformitäten bewerten & Maßnahmen (QM-Register)“ nicht schreiben (src/lib/torwache.js:80-81)"
+      }
+     ],
+     "v3": []
+    },
+    {
+     "view": "dokumentation",
+     "label": "Dokumentation",
+     "gruppe": "PROTOKOLL",
+     "komponente": "DokumentationBereich",
+     "datei": "src/modules/dokumentation/components/DokumentationBereich.jsx",
+     "renderZeile": "src/legacy/App.jsx:5884",
+     "funktionell": true,
+     "befund": "",
+     "kannSchreiben": [
+      {
+       "tor": "dokumentationRepository.erstellen",
+       "was": "Documentation de l'Abteilung Materialwirtschaft par jour, semaine, mois ou an produire et télécharger (src/modules/dokumentation/components/DokumentationBereich.jsx:142, 166, 180 ; modules/dokumentation/logic.js:192-197, abteilungenFuer)"
+      },
+      {
+       "tor": "dokumentationRepository.senden",
+       "was": "Documentation envoyer à la Geschäftsführung, au Teamleiter ou à l'Administrator (src/modules/dokumentation/components/DokumentationBereich.jsx:188)"
+      },
+      {
+       "tor": "dokumentationRepository.archivMitBelegen",
+       "was": "Documentation archiver avec pièces justificatives en ZIP (src/modules/dokumentation/components/DokumentationBereich.jsx:146)"
+      },
+      {
+       "tor": "dokumentationRepository.postfachArchiv",
+       "was": "Postfach complet archiver (src/modules/dokumentation/components/DokumentationBereich.jsx:453)"
+      }
+     ],
+     "nurLesen": "Choix période/objet, aperçu avant envoi (zusammenstellen), liste des archives de l'Abteilung Materialwirtschaft. Le réglage des seuils (regelnSpeichern) n'est rendu que pour master et chefin (REGELT_SCHWELLEN, src/modules/dokumentation/components/DokumentationBereich.jsx:61, 86, 314).",
+     "verweigert": [],
+     "v3": []
+    },
+    {
+     "view": "konto",
+     "label": "Mein Konto",
+     "gruppe": "TEAM",
+     "komponente": "KontoView",
+     "datei": "src/legacy/App.jsx",
+     "renderZeile": "src/legacy/App.jsx:6057",
+     "funktionell": true,
+     "befund": "",
+     "kannSchreiben": [],
+     "nurLesen": "« Mein Zugang » : nom, téléphone, anniversaire, photo, changement de mot de passe, changement de profil si plusieurs profils (src/legacy/App.jsx:17244-17300 ; écrit sans porte tore.json : setDispoProfiles, sSet foto, PasswordModal), section BENACHRICHTIGUNGEN (push). Les sections « ANZEIGE » (master) et « TEAM & ROLLEN » (istAdmin) ne sont pas rendues (src/legacy/App.jsx:17525, 17548).",
+     "verweigert": [],
+     "v3": []
+    },
+    {
+     "view": "showroom",
+     "label": "Showroom",
+     "gruppe": "TEAM",
+     "komponente": "ShowroomView",
+     "datei": "src/legacy/App.jsx",
+     "renderZeile": "src/legacy/App.jsx:6061",
+     "funktionell": true,
+     "befund": "",
+     "kannSchreiben": [],
+     "nurLesen": "Fil d'équipe public et messages privés entre accès Dispo : publier, répondre, épingler ses propres posts, messages privés par personne ou par fonction (src/legacy/App.jsx:17623-17700). Écrit sans porte tore.json (setShowroom, setDispoMsgs). Le vidage du fil et la gestion des posts d'autrui sont réservés à istAdmin (canManage).",
+     "verweigert": [],
+     "v3": []
+    }
+   ],
+   "ohneMenue": [],
+   "tore": {
+    "offen": 88,
+    "zu": 395,
+    "ohneWache": 19,
+    "unaufgeloest": 0
+   },
+   "funktionen": [
+    {
+     "szenario": "BE|material|material-woche-position-editer",
+     "funktion": "Material › Woche (bearbeiten) — éditer une position matérielle",
+     "result": "PASS",
+     "anker": "material-woche-position-editer",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|material|material-bedarf-historie",
+     "funktion": "Material › Woche — « Bedarf aus der Historie » (prévision proposée)",
+     "result": "PASS",
+     "anker": "material-bedarf-historie",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|material|material-message-equipe-jour",
+     "funktion": "Material › Woche — message au jour à l'équipe (MatTeamMsg)",
+     "result": "PASS",
+     "anker": "material-message-equipe-jour",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|material|material-verlauf-filtrable",
+     "funktion": "Material › Verlauf — consulter le journal du matériel (filtrable)",
+     "result": "PASS",
+     "anker": "material-verlauf-filtrable",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|material|material-artikel-anlegen",
+     "funktion": "Material › Bestand & Radar — « + Artikel » (créer une fiche d'inventaire)",
+     "result": "PASS",
+     "anker": "material-artikel-anlegen",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|material|material-artikel-modifier",
+     "funktion": "Material › Bestand & Radar — modifier un article (formulaire ✎ / édition rapide)",
+     "result": "PASS",
+     "anker": "material-artikel-modifier",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|material|material-artikel-supprimer",
+     "funktion": "Material › Bestand & Radar — supprimer un article (🗑)",
+     "result": "PASS",
+     "anker": "material-artikel-supprimer",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|material|material-nachbestell-radar",
+     "funktion": "Material › Bestand & Radar — NACHBESTELL-RADAR (lecture)",
+     "result": "PASS",
+     "anker": "material-nachbestell-radar",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|material|material-rueckgabe-radar",
+     "funktion": "Material › Bestand & Radar — RÜCKGABE-RADAR (lecture + lien)",
+     "result": "PASS",
+     "anker": "material-rueckgabe-radar",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|material|material-kaskade-storno",
+     "funktion": "Material › Bestand & Radar — kaskade « MATERIAL-AUSGANG ANNULLIERT »",
+     "result": "PASS",
+     "anker": "material-kaskade-storno",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|material|material-engpass-avant-einsatz",
+     "funktion": "Material › Woche — alerte « Materialprüfung vor Einsatz erforderlich » (Engpass)",
+     "result": "PASS",
+     "anker": "material-engpass-avant-einsatz",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|material|material-lage-bestandslage",
+     "funktion": "Material › Lage & Analyse — BESTANDSLAGE (les neuf états réels)",
+     "result": "PASS",
+     "anker": "material-lage-bestandslage",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|material|material-lage-reutilisation",
+     "funktion": "Material › Lage & Analyse — « Vor dem Neu-Ausgeben » (réutilisation)",
+     "result": "PASS",
+     "anker": "material-lage-reutilisation",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|material|material-lage-cout-pour-rien",
+     "funktion": "Material › Lage & Analyse — « Was das Material umsonst kostet » (pertes, immobilisé, surstock)",
+     "result": "PASS",
+     "anker": "material-lage-cout-pour-rien",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|material|material-qr-scannen",
+     "funktion": "Material-QR › Scannen — résoudre un code (caméra ou saisie manuelle)",
+     "result": "PASS",
+     "anker": "material-qr-scannen",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|material|material-ausgeben-direkt",
+     "funktion": "Material-QR › Artikel — Ausgeben (sortie directe vers un chantier)",
+     "result": "PASS",
+     "anker": "material-ausgeben-direkt",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|material|material-ausgeben-depot",
+     "funktion": "Material-QR › Artikel — Ausgeben « am Ausgabeort ablegen » (remise différée, à confirmer)",
+     "result": "PASS",
+     "anker": "material-ausgeben-depot",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|material|material-zuruecknehmen-direkt",
+     "funktion": "Material-QR › Artikel — Zurücknehmen (retour direct au comptoir)",
+     "result": "PASS",
+     "anker": "material-zuruecknehmen-direkt",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|material|material-storno-position",
+     "funktion": "QR-Verfolgung › Übersicht — « Ganze Position stornieren » & Journal › « ↩ Storno »",
+     "result": "PASS",
+     "anker": "material-storno-position",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|material|material-storno-aufheben",
+     "funktion": "QR-Verfolgung › Journal — « ↺ Storno aufheben »",
+     "result": "PASS",
+     "anker": "material-storno-aufheben",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|material|material-transferieren",
+     "funktion": "QR-Verfolgung › Übersicht / Bericht — « ⇄ Transferieren » (Baustelle → Baustelle)",
+     "result": "PASS",
+     "anker": "material-transferieren",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|material|material-sammel-rueckgabe",
+     "funktion": "QR-Verfolgung › Übersicht — Sammel-Rückgabe (retour par exception)",
+     "result": "PASS",
+     "anker": "material-sammel-rueckgabe",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|material|material-rueckgabe-freigeben",
+     "funktion": "QR-Verfolgung › Prüfung — « ✓ Freigeben » (une Rückgabe soumise par un Mitarbeiter)",
+     "result": "PASS",
+     "anker": "material-rueckgabe-freigeben",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|material|material-rueckgabe-ablehnen",
+     "funktion": "QR-Verfolgung › Prüfung — « Ablehnen » (une Rückgabe soumise, refusée)",
+     "result": "PASS",
+     "anker": "material-rueckgabe-ablehnen",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|material|material-rueckgabe-decision-changer",
+     "funktion": "QR-Verfolgung › Prüfung — « ↩ Entscheidung ändern » (démentir une Freigabe ou un refus)",
+     "result": "PASS",
+     "anker": "material-rueckgabe-decision-changer",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|material|material-vorschlaege-radar",
+     "funktion": "QR-Verfolgung › Vorschläge — accepter / refuser un Vorschlag du radar",
+     "result": "PASS",
+     "anker": "material-vorschlaege-radar",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|material|material-nicht-angekommen",
+     "funktion": "QR-Verfolgung › Journal — « ⚠ Nicht angekommen » (Fehlschlag) & la veille automatique des 14 jours",
+     "result": "PASS",
+     "anker": "material-nicht-angekommen",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|material|material-fehlschlag-aufheben",
+     "funktion": "QR-Verfolgung › Journal — « ↺ Fehlschlag aufheben »",
+     "result": "PASS",
+     "anker": "material-fehlschlag-aufheben",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|material|material-menge-korrigieren",
+     "funktion": "QR-Verfolgung › Journal — « ✎ Menge » (corriger la quantité d'une écriture)",
+     "result": "PASS",
+     "anker": "material-menge-korrigieren",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|material|material-annahme-korrigieren",
+     "funktion": "QR-Verfolgung › Journal — « ✎ Doch voll erhalten / Doch abgelehnt / Teilannahme » (corriger une réponse d'Übergabe)",
+     "result": "PASS",
+     "anker": "material-annahme-korrigieren",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|material|material-verlust-melden",
+     "funktion": "QR-Verfolgung › Journal — « ✖ Verlust » (l'objet perdu)",
+     "result": "PASS",
+     "anker": "material-verlust-melden",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|material|material-schaden-melden",
+     "funktion": "QR-Verfolgung › Journal — « 💥 Schaden » (matériel détruit sur place)",
+     "result": "PASS",
+     "anker": "material-schaden-melden",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|material|material-journal-supprimer-ligne",
+     "funktion": "QR-Verfolgung › Journal — 🗑 supprimer une ligne / réinitialiser tout le tableau (Administrator)",
+     "result": "PASS",
+     "anker": "material-journal-supprimer-ligne",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|material|material-etiketten-qr-einzel",
+     "funktion": "QR-Verfolgung › Artikel — Étiquettes QR & « Individuelle QR-Codes je Kategorie » (Administrator)",
+     "result": "PASS",
+     "anker": "material-etiketten-qr-einzel",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|material|material-ma-mitnehmen",
+     "funktion": "Mitarbeiter › Material — « ➡ Mitnehmen » (scan QR pour prendre)",
+     "result": "PASS",
+     "anker": "material-ma-mitnehmen",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|material|material-ma-rueckgabe-einreichen",
+     "funktion": "Mitarbeiter › Material — « Noch bei mir » › « ↩ Ins Lager zurückbringen » (Rückgabe einreichen)",
+     "result": "PASS",
+     "anker": "material-ma-rueckgabe-einreichen",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|material|material-ma-uebergabe-bestaetigen",
+     "funktion": "Mitarbeiter › Material — « Übergabe am Einsatzort bestätigen » (Alles annehmen / Teilannahme / Ablehnen)",
+     "result": "PASS",
+     "anker": "material-ma-uebergabe-bestaetigen",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|material|material-ma-mein-verlauf",
+     "funktion": "Mitarbeiter › Material — « Mein Verlauf » (lecture personnelle)",
+     "result": "PASS",
+     "anker": "material-ma-mein-verlauf",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|material|material-aushang-publier",
+     "funktion": "Mitteilungen › Schwarzes Brett — publier / modifier / supprimer un Aushang",
+     "result": "PASS",
+     "anker": "material-aushang-publier",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|material|material-mitarbeiter-entfernt · H2|material|material-mitarbeiter-entfernt",
+     "funktion": "Cascade — un Mitarbeiter est retiré du Datencenter alors qu'il porte du matériel",
+     "result": "PASS",
+     "anker": "material-mitarbeiter-entfernt",
+     "schirm": null,
+     "datei": null
+    }
+   ],
+   "aufgaben": [
+    {
+     "id": "material:tag:glocke-zu-erledigen",
+     "takt": "tag",
+     "titel": "Cloche et Kompass chaque matin : traiter « Zu erledigen » (Material geplant, Rückgabe prüfen, Übergabe fehlgeschlagen ou abgelehnt, Mindestbestand unterschritten, Rückgabe fällig, Material noch draußen)",
+     "view": "lage",
+     "tore": [],
+     "beleg": "src/modules/notifications/components/NotificationCenter.jsx:467 ; src/modules/notifications/logic.js:216-243 ; src/modules/notifications/ereignisse.js:614, 631, 726, 740, 858, 968, 1002 ; src/lib/entscheidungen.js:378, 737",
+     "quelle": "app",
+     "v3": []
+    },
+    {
+     "id": "material:tag:ausgabe-qr",
+     "takt": "tag",
+     "titel": "Matériel du jour sortir par QR vers les Baustellen : scanner, choisir la Baustelle, l'Empfänger planifié (Grund sinon) et sortir directement ou « am Ausgabeort ablegen » avec photo",
+     "view": "matverfolgung",
+     "tore": [
+      "materialRepository.bewegungBuchen"
+     ],
+     "beleg": "src/modules/material/components/MaterialAktionSheet.jsx:176 ; src/modules/material/components/MaterialScan.jsx:15 ; cahier §11 Material 8 à 14",
+     "quelle": "v3",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-26/material/0",
+      "DREHBUCH-14-TAGE.json#2026-11-26/material/1",
+      "DREHBUCH-14-TAGE.json#2026-11-26/material/2",
+      "DREHBUCH-14-TAGE.json#2026-11-26/material/3",
+      "DREHBUCH-14-TAGE.json#2026-11-26/material/4",
+      "DREHBUCH-14-TAGE.json#2026-11-26/material/5",
+      "DREHBUCH-14-TAGE.json#2026-11-26/material/6",
+      "DREHBUCH-14-TAGE.json#2026-11-26/material/7",
+      "DREHBUCH-14-TAGE.json#2026-11-27/material/0",
+      "DREHBUCH-14-TAGE.json#2026-11-27/material/1",
+      "DREHBUCH-14-TAGE.json#2026-11-27/material/2",
+      "DREHBUCH-14-TAGE.json#2026-11-27/material/3",
+      "DREHBUCH-14-TAGE.json#2026-11-28/material/0",
+      "DREHBUCH-14-TAGE.json#2026-11-28/material/1",
+      "DREHBUCH-14-TAGE.json#2026-11-28/material/2",
+      "DREHBUCH-14-TAGE.json#2026-11-28/material/3",
+      "DREHBUCH-14-TAGE.json#2026-11-28/material/4",
+      "DREHBUCH-14-TAGE.json#2026-11-29/material/0",
+      "DREHBUCH-14-TAGE.json#2026-11-29/material/1",
+      "DREHBUCH-14-TAGE.json#2026-11-30/material/0",
+      "DREHBUCH-14-TAGE.json#2026-11-30/material/1",
+      "DREHBUCH-14-TAGE.json#2026-11-30/material/2",
+      "DREHBUCH-14-TAGE.json#2026-12-01/material/0",
+      "DREHBUCH-14-TAGE.json#2026-12-03/material/2",
+      "DREHBUCH-14-TAGE.json#2026-12-03/material/3"
+     ]
+    },
+    {
+     "id": "material:tag:rueckgabe-tresen",
+     "takt": "tag",
+     "titel": "Matériel qui revient au comptoir reprendre (complet ou partiel, einsatzbereit ou defekt) et le rendre au stock",
+     "view": "matverfolgung",
+     "tore": [
+      "materialRepository.bewegungBuchen"
+     ],
+     "beleg": "src/modules/material/components/MaterialAktionSheet.jsx:176 ; src/modules/material/components/MaterialVerfolgung.jsx:1001 ; cahier §11 Material 15 et 16",
+     "quelle": "cahier",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-28/material/5"
+     ]
+    },
+    {
+     "id": "material:tag:rueckgabe-pruefen",
+     "takt": "tag",
+     "titel": "Rückgaben soumises par les Mitarbeiter prüfen : ouvrir la photo, puis freigeben ou ablehnen avec motif ; corriger une décision par « Entscheidung ändern »",
+     "view": "matverfolgung",
+     "tore": [
+      "materialRepository.rueckgabeEntscheiden",
+      "materialRepository.rueckgabeNeuEntscheiden"
+     ],
+     "beleg": "src/modules/material/components/MaterialVerfolgung.jsx:585-620, 1064-1144 ; src/modules/notifications/ereignisse.js:968 (cloche Material-Rückgabe prüfen)",
+     "quelle": "app",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-28/material/5",
+      "DREHBUCH-14-TAGE.json#2026-11-26/material/9",
+      "DREHBUCH-14-TAGE.json#2026-11-27/material/4",
+      "DREHBUCH-14-TAGE.json#2026-11-30/material/5"
+     ]
+    },
+    {
+     "id": "material:tag:engpass-vor-einsatz",
+     "takt": "tag",
+     "titel": "Alerte « Materialprüfung vor Einsatz erforderlich » traiter : matériel planifié absent ou insuffisant au Lager, ajuster le plan ou le stock avant la Schicht",
+     "view": "material",
+     "tore": [
+      "planungRepository.writeWeekZusammengefuehrt",
+      "materialRepository.inventarSpeichern"
+     ],
+     "beleg": "src/legacy/App.jsx:15134-15146 ; src/legacy/App.jsx:15083 (setPlanMaterial) ; src/lib/entscheidungen.js:378 (material_nicht_bereit)",
+     "quelle": "app",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-26/material/8"
+     ]
+    },
+    {
+     "id": "material:tag:uebergabe-fehlschlag",
+     "takt": "tag",
+     "titel": "Übergaben sans réponse suivre : Fehlschlag automatique après 14 jours, « Nicht angekommen » à la main, Fehlschlag aufheben si c'était une erreur",
+     "view": "matverfolgung",
+     "tore": [
+      "materialRepository.fehlschlagVerbuchen",
+      "materialRepository.fehlschlagAufheben"
+     ],
+     "beleg": "src/modules/material/components/MaterialVerfolgung.jsx:162, 1375, 1411 ; cahier §11 (cloche Übergabe fehlgeschlagen, src/modules/notifications/ereignisse.js:614)",
+     "quelle": "app",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-26/material/9",
+      "DREHBUCH-14-TAGE.json#2026-11-27/material/4",
+      "DREHBUCH-14-TAGE.json#2026-11-30/material/5"
+     ]
+    },
+    {
+     "id": "material:tag:storno-korrektur",
+     "takt": "tag",
+     "titel": "Écriture fausse ou doublon (double scan) corriger : Ausgabe stornieren, Storno aufheben, Menge ou Annahme corriger",
+     "view": "matverfolgung",
+     "tore": [
+      "materialRepository.ausgabeStornieren",
+      "materialRepository.stornoAufheben",
+      "materialRepository.bewegungMengeKorrigieren",
+      "materialRepository.annahmeKorrigieren"
+     ],
+     "beleg": "src/modules/material/components/MaterialVerfolgung.jsx:459, 654, 669, 693 ; src/modules/material/repository.js:759 (garde Doppelter Scan) ; cahier §11 Material 14",
+     "quelle": "v3",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-12-02/material/2",
+      "DREHBUCH-14-TAGE.json#2026-11-26/material/9",
+      "DREHBUCH-14-TAGE.json#2026-11-27/material/4",
+      "DREHBUCH-14-TAGE.json#2026-11-30/material/5"
+     ]
+    },
+    {
+     "id": "material:tag:verlust-schaden",
+     "takt": "tag",
+     "titel": "Verlust (abschreiben) ou Schaden (Stück defekt au Lager) constaté buchen, avec motif et porteur",
+     "view": "matverfolgung",
+     "tore": [
+      "materialRepository.verlustBuchen"
+     ],
+     "beleg": "src/modules/material/components/MaterialVerfolgung.jsx:700-745, 1501-1503 ; cahier §11 Material 21 et 22, §L",
+     "quelle": "v3",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-12-02/material/0",
+      "DREHBUCH-14-TAGE.json#2026-12-02/material/1",
+      "DREHBUCH-14-TAGE.json#2026-12-03/material/0",
+      "DREHBUCH-14-TAGE.json#2026-12-03/material/1",
+      "DREHBUCH-14-TAGE.json#2026-11-26/material/9",
+      "DREHBUCH-14-TAGE.json#2026-11-27/material/4",
+      "DREHBUCH-14-TAGE.json#2026-11-30/material/5"
+     ]
+    },
+    {
+     "id": "material:tag:rueckgabe-radar",
+     "takt": "tag",
+     "titel": "Rückgabe-Radar lire : retours überfällig (dehors plus de 7 jours ou Einsatz fini) relancer, la cloche Material-Rückgabe fällig part déjà toute seule",
+     "view": "material",
+     "tore": [],
+     "beleg": "src/legacy/App.jsx:15407-15440 ; src/modules/material/components/MaterialWaechter.jsx:1-40 ; src/lib/entscheidungen.js:737",
+     "quelle": "app",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-26/material/8"
+     ]
+    },
+    {
+     "id": "material:tag:team-nachricht",
+     "takt": "tag",
+     "titel": "Consigne matériel du jour envoyer à l'équipe d'un chantier (message au jour)",
+     "view": "material",
+     "tore": [
+      "notificationsRepository.sendeAlle"
+     ],
+     "beleg": "src/legacy/App.jsx:14857-14881 (MatTeamMsg), 15225",
+     "quelle": "app",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-30/material/4"
+     ]
+    },
+    {
+     "id": "material:woche:plan-material",
+     "takt": "woche",
+     "titel": "Matériel du plan pour la semaine tenir : positions par Baustelle et jour (nom, quantité, Box ATWS, statut, Standort), « Bedarf aus der Historie » pour prévoir",
+     "view": "material",
+     "tore": [
+      "planungRepository.writeWeekZusammengefuehrt"
+     ],
+     "beleg": "src/legacy/App.jsx:15153-15225 (Woche bearbeiten), 15083 (setPlanMaterial), 15192-15215 ; src/data/repositories/planung.js:574, 595-600",
+     "quelle": "app",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-30/material/4"
+     ]
+    },
+    {
+     "id": "material:woche:vorschlaege",
+     "takt": "woche",
+     "titel": "Vorschläge du radar décider : rueckgabe_faellig, nachbestellen, ausgeben_geplant (accepter ouvre la procédure QR)",
+     "view": "matverfolgung",
+     "tore": [
+      "materialRepository.vorschlagEntscheiden"
+     ],
+     "beleg": "src/modules/material/components/MaterialVorschlaege.jsx:75 ; src/modules/material/components/MaterialVerfolgung.jsx:1055, 1605 ; src/modules/material/logic.js:2283",
+     "quelle": "v3",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-30/material/3",
+      "DREHBUCH-14-TAGE.json#2026-11-28/material/5"
+     ]
+    },
+    {
+     "id": "material:woche:sammel-rueckgabe-transfer",
+     "takt": "woche",
+     "titel": "Chantier terminé : Sammel-Rückgabe par Baustelle, ou ⇄ Transferieren du matériel vers la Baustelle suivante",
+     "view": "matverfolgung",
+     "tore": [
+      "materialRepository.bewegungBuchen",
+      "materialRepository.transferBuchen"
+     ],
+     "beleg": "src/modules/material/components/MaterialVerfolgung.jsx:272, 507-582, 1011-1020",
+     "quelle": "v3",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-26/material/9",
+      "DREHBUCH-14-TAGE.json#2026-11-27/material/4",
+      "DREHBUCH-14-TAGE.json#2026-11-30/material/5"
+     ]
+    },
+    {
+     "id": "material:woche:nachbestell-radar",
+     "takt": "woche",
+     "titel": "Nachbestell-Radar relire : articles sous le Mindestbestand, relever le Bestand ou décider la Nachbestellung (la décision est tracée, aucune commande fournisseur n'existe)",
+     "view": "material",
+     "tore": [
+      "materialRepository.inventarSpeichern",
+      "materialRepository.vorschlagEntscheiden"
+     ],
+     "beleg": "src/legacy/App.jsx:15397-15405 ; src/modules/material/repository.js:848-852 ; src/modules/notifications/ereignisse.js:740",
+     "quelle": "cahier",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-30/material/3",
+      "DREHBUCH-14-TAGE.json#2026-11-30/material/4"
+     ]
+    },
+    {
+     "id": "material:woche:verbrauch-bestaetigen",
+     "takt": "woche",
+     "titel": "Verbrauch par Schicht confirmer (Material-Lage mit Verbrauch) : demande du plan contre consommation, Verbrauch zurücknehmen si faux",
+     "view": "material",
+     "tore": [
+      "materialRepository.verbrauchBuchen",
+      "materialRepository.verbrauchZuruecknehmen"
+     ],
+     "beleg": "src/legacy/App.jsx:15274-15312 ; src/modules/material/components/MaterialLageVerbrauch.jsx",
+     "quelle": "app",
+     "v3": []
+    },
+    {
+     "id": "material:woche:bericht-verlauf",
+     "takt": "woche",
+     "titel": "Bericht je Baustelle et Journal de la semaine relire (ausgegeben, zurück, offen) pour Teamleitung et Geschäftsführung",
+     "view": "matverfolgung",
+     "tore": [],
+     "beleg": "src/modules/material/components/MaterialVerfolgung.jsx:1151-1188, 1189 ; src/legacy/App.jsx:15227-15252 (Verlauf)",
+     "quelle": "app",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-26/material/9",
+      "DREHBUCH-14-TAGE.json#2026-11-30/material/4",
+      "DREHBUCH-14-TAGE.json#2026-11-30/material/5"
+     ]
+    },
+    {
+     "id": "material:woche:aushang",
+     "takt": "woche",
+     "titel": "Aushang am Schwarzen Brett publier, modifier ou supprimer (consigne matériel pour tous)",
+     "view": "msgs",
+     "tore": [
+      "anschlaegeRepository.erstellen",
+      "anschlaegeRepository.aendern",
+      "anschlaegeRepository.loeschen"
+     ],
+     "beleg": "src/modules/anschlaege/components/SchwarzesBrett.jsx:248, 321-323 ; src/modules/anschlaege/hooks.js:119, 149, 170 ; cahier §13 AD",
+     "quelle": "v3",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-29/material/3",
+      "DREHBUCH-14-TAGE.json#2026-11-30/material/3"
+     ]
+    },
+    {
+     "id": "material:monat:inventar-pflegen",
+     "takt": "monat",
+     "titel": "Inventar pflegen : Artikel anlegen, ändern, löschen (Kategorie, Gesamtbestand, Mindestbestand, Preis, Lager Baustelle ou Büro, Einzel-QR), Verbrauchsart fixer",
+     "view": "material",
+     "tore": [
+      "materialRepository.inventarSpeichern",
+      "materialRepository.inventarFeld",
+      "materialRepository.inventarLoeschen",
+      "materialRepository.verbrauchsartSetzen"
+     ],
+     "beleg": "src/legacy/App.jsx:15043-15076, 15332-15360, 15366 ; cahier §11 Material 1 à 7",
+     "quelle": "cahier",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-30/material/4"
+     ]
+    },
+    {
+     "id": "material:monat:lage-analyse",
+     "takt": "monat",
+     "titel": "Lage & Analyse lire : état réel du stock (neuf états), réutilisation avant de ressortir, ce que le matériel coûte pour rien (pertes, immobilisé, surstock)",
+     "view": "material",
+     "tore": [],
+     "beleg": "src/legacy/App.jsx:15260-15272 ; src/modules/material/components/MaterialLage.jsx ; src/modules/material/bestandslage.js ; cahier §5 K (5.950 € de coût Material)",
+     "quelle": "cahier",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-26/material/8"
+     ]
+    },
+    {
+     "id": "material:monat:abschluss-vorbereiten",
+     "takt": "monat",
+     "titel": "Avant la clôture du mois : Rückgaben, Fehlschläge et Verbräuche ouverts régler, car une écriture dans un mois clos est refusée",
+     "view": "matverfolgung",
+     "tore": [],
+     "beleg": "src/modules/material/repository.js:155-175 (istGeschlossen) ; cahier §16 BG (cleanup : retourner et résoudre Material et Fahrzeuge)",
+     "quelle": "cahier",
+     "v3": []
+    },
+    {
+     "id": "material:monat:austritt-material",
+     "takt": "monat",
+     "titel": "Matériel resté chez un Mitarbeiter retiré clarifier : Rückgabe, Fehlschlag ou Verlust à décider (rien n'est rebooké automatiquement)",
+     "view": "matverfolgung",
+     "tore": [
+      "materialRepository.fehlschlagVerbuchen",
+      "materialRepository.verlustBuchen",
+      "materialRepository.bewegungBuchen"
+     ],
+     "beleg": "src/modules/material/repository.js:2229-2240 (cloche Material noch draußen) ; src/lib/baustelleCascade.js:508-521 (Baustelle entfallen)",
+     "quelle": "v3",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-29/material/2"
+     ]
+    },
+    {
+     "id": "material:tag:meine-aufgaben",
+     "takt": "tag",
+     "titel": "Meine Aufgaben ouvrir chaque matin : tâches assignées par la direction (dont les Ziele du jour), tâches système et tâches perso, statut in Arbeit ou erledigt, rendre compte des Ziele",
+     "view": "todos",
+     "tore": [
+      "koordinationRepository.todoStatus",
+      "koordinationRepository.zielRueckmelden",
+      "koordinationRepository.todoSpeichern"
+     ],
+     "beleg": "src/modules/todo/components/AufgabeSchirm.jsx:23-40 ; src/modules/todo/components/TodoEcke.jsx:591-610, 731-751 ; cahier §7 (tableau des Ziele, workflow Aufgabe)",
+     "quelle": "cahier",
+     "v3": []
+    },
+    {
+     "id": "material:tag:tagesbericht",
+     "takt": "tag",
+     "titel": "Tagesbericht de l'Abteilung Materialwirtschaft envoyer à la direction (GF, Teamleiter, Admin), en fin de journée",
+     "view": "todos",
+     "tore": [
+      "koordinationRepository.berichtSpeichern"
+     ],
+     "beleg": "src/modules/todo/components/TodoEcke.jsx:90-129 (BerichtBox), 186-232 (BerichtFormular, choix Tagesbericht ou Wochenbericht) ; cahier §13 AO",
+     "quelle": "cahier",
+     "v3": []
+    },
+    {
+     "id": "material:woche:wochenbericht",
+     "takt": "woche",
+     "titel": "Wochenbericht de l'Abteilung Materialwirtschaft envoyer à la direction (KW, date ancrée sur le lundi)",
+     "view": "todos",
+     "tore": [
+      "koordinationRepository.berichtSpeichern"
+     ],
+     "beleg": "src/modules/todo/components/TodoEcke.jsx:63-90, 186-232 ; cahier §13 AO (trois Wochenberichte KW 39, 40, 41)",
+     "quelle": "cahier",
+     "v3": []
+    },
+    {
+     "id": "material:monat:dokumentation",
+     "takt": "monat",
+     "titel": "Documentation mensuelle de l'Abteilung Materialwirtschaft produire (PDF, ZIP avec pièces), l'envoyer à la Geschäftsführung ou au Teamleiter et l'archiver",
+     "view": "dokumentation",
+     "tore": [
+      "dokumentationRepository.erstellen",
+      "dokumentationRepository.senden",
+      "dokumentationRepository.archivMitBelegen"
+     ],
+     "beleg": "src/modules/dokumentation/components/DokumentationBereich.jsx:142-188 ; src/modules/dokumentation/logic.js:192-197 (abteilungenFuer)",
+     "quelle": "app",
+     "v3": []
+    },
+    {
+     "id": "material:monat:abweichung-melden",
+     "takt": "monat",
+     "titel": "Une anomalie constatée dans le domaine Materialwirtschaft signaler comme Abweichung (Nichtkonformität) et suivre son sort dans le registre",
+     "view": "abweichungen",
+     "tore": [
+      "nichtkonformitaetenRepository.erfassen",
+      "nichtkonformitaetenRepository.erklaerungAbgeben"
+     ],
+     "beleg": "src/modules/audit/components/NkRegister.jsx:216-221 ; src/lib/roles.js:1655 (domaine ouvert à tous les profils)",
+     "quelle": "app",
+     "v3": []
+    }
+   ],
+   "nichtGetragen": [
+    {
+     "titel": "Stück Schaden comme repariert ou wieder einsatzbereit remettre en service (inverse de « 💥 Schaden »)",
+     "herkunft": "cahier §11 « L. Schaden n'est pas Verlust » : « Si aucune fonction repariert n'existe, V10 enregistre un Gap fonctionnel »",
+     "beweis": "grep -rniE 'reparier|instandgesetzt|instandsetz|wieder einsatzbereit|defektAufheben' src/modules/material src/lib/vorschau/material.js : 0 résultat. Le Schaden (src/modules/material/components/MaterialVerfolgung.jsx:700-745, verlustBuchen art schaden) pose le Stück defekt au Lager, avec la phrase « es kann nicht wieder ausgegeben werden » (ligne 713). Les seuls chemins inverses sont Storno aufheben (écriture stornée) et Menge corriger, qui ne changent pas l'état defekt. materialRepository n'a aucune porte de remise en service (27 portes dans tore.json : bewegung, inventar, verbrauch, nichtErhalten, rueckgabe, storno, fehlschlag, verlust, vorschlag). Confirme donc le Gap fonctionnel annoncé par le cahier."
+    },
+    {
+     "titel": "Nachbestellung auslösen (commande au fournisseur) et Wareneingang buchen",
+     "herkunft": "cahier §11 Material 24 « Nachbestellung » et v3 DREHBUCH-14-TAGE.json#2026-11-30/material/3 « Nachbestellung ; Vorschlag nachbestellen ; Aushang »",
+     "beweis": "grep -rniE 'lieferant|bestellung|bestellt' src/modules/material/logic.js src/modules/material/repository.js src/modules/material/components : 0 résultat. Accepter un Vorschlag nachbestellen ne bouge pas le stock : « nachbestellen : pas de mouvement de stock, la décision suffit (tracée) » (src/modules/material/repository.js:848-852). Le seul moyen d'augmenter le Bestand est d'éditer l'article (inventarSpeichern, src/legacy/App.jsx:15043). Porté par le code : le radar, le Vorschlag et la décision tracée ; non porté : l'ordre au fournisseur et la réception."
+    }
+   ],
+   "zuErledigen": {
+    "geliefert": [
+     {
+      "box": "Cloche, section « Zu erledigen »",
+      "wo": "Cloche de la maison (NotificationCenter)",
+      "beleg": "src/modules/notifications/components/NotificationCenter.jsx:467 ; src/modules/notifications/logic.js:216-243",
+      "was": "Les cloches adressées à dispo:material en priorité wichtig ou kritisch, tant qu'elles ne sont pas lues ou quittancées : Material geplant (src/modules/notifications/ereignisse.js:631), Material per QR mitgenommen (726), Übergabe fehlgeschlagen (614), Material-Rückgabe prüfen (968), Material-Übergabe abgelehnt ou teilweise (1002), Mindestbestand unterschritten ou Material nicht verfügbar en kritisch (740), Material-Rückgabe fällig (858), Material nicht erhalten kritisch (src/modules/material/repository.js:465), Material noch draußen après sortie d'un Mitarbeiter (src/modules/material/repository.js:2231), Baustelle entfallen avec matériel dehors (src/lib/baustelleCascade.js:508). Le tri met la plus proche échéance puis kritisch avant wichtig (src/modules/notifications/logic.js:226-236)."
+     },
+     {
+      "box": "Pastilles du menu et Kompass",
+      "wo": "Menü Material, Material-QR, entrée Lage",
+      "beleg": "src/lib/entscheidungen.js:378 (material_nicht_bereit vers material), :737 (material_rueckgabe_ueberfaellig vers matverfolgung), :1268 (zaehlerFuerMenue) ; src/legacy/App.jsx:4524, 4574",
+      "was": "Compteur par entrée de menu et lignes du Kompass : matériel planifié non prêt, retours dehors en retard."
+     },
+     {
+      "box": "Onglet Prüfung du Material-QR",
+      "wo": "Entrée Material-QR et segment QR-Verfolgung",
+      "beleg": "src/modules/material/components/MaterialVerfolgung.jsx:757, 1064-1106",
+      "was": "Rückgaben soumises par les Mitarbeiter, avec leur photo, à freigeben ou ablehnen (le nombre s'affiche sur l'onglet)."
+     },
+     {
+      "box": "Onglet Vorschläge du Material-QR",
+      "wo": "Entrée Material-QR",
+      "beleg": "src/modules/material/components/MaterialVerfolgung.jsx:758, 1055 ; src/modules/material/logic.js:2283-2410",
+      "was": "Propositions du radar : rueckgabe_faellig, nachbestellen, ausgeben_geplant, à accepter ou refuser."
+     },
+     {
+      "box": "Alerte Engpass et Radars",
+      "wo": "Entrée Material (Woche, Bestand & Radar)",
+      "beleg": "src/legacy/App.jsx:15134-15146, 15397-15440",
+      "was": "« Materialprüfung vor Einsatz erforderlich », NACHBESTELL-RADAR, RÜCKGABE-RADAR et cascade « MATERIAL-AUSGANG ANNULLIERT » listent ce qui attend une décision."
+     },
+     {
+      "box": "Meine Aufgaben",
+      "wo": "Entrée todos",
+      "beleg": "src/modules/todo/components/AufgabeSchirm.jsx:23-40 ; src/modules/todo/components/TodoEcke.jsx:679",
+      "was": "Tâches assignées par la direction (Ziel « Material-Rückgaben klären », cahier §7), tâches perso. Aucune proposition système n'est adressée au rôle material dans TodoEcke (src/modules/todo/logic.js:178-180)."
+     },
+     {
+      "box": "Posteingang de l'Abteilung Materialwirtschaft",
+      "wo": "Entrée msgs (DispoPosteingang)",
+      "beleg": "src/modules/chat/components/DispoPosteingang.jsx:37-60 ; src/modules/chat/logic.js:431",
+      "was": "Fils que les Mitarbeiter adressent à l'Abteilung Materialwirtschaft, avec compteur de non-lus."
+     }
+    ],
+    "fehlend": [
+     {
+      "box": "Material-Postfach (concept §4 : demandes de matériel, retours, locations 524, alarmes de Frist, coûts courus ; écran de traitement Material, fiche de l'appareil, Wirtschaft)",
+      "beweis": "ls src/modules/gemeinsam : JosanWahl.jsx, josanWahlOptionen.js, __tests__ ; la coque Postfach.jsx n'existe pas. grep -rniE 'Material-Postfach|Kraftstoff-Postfach|Fuhrpark-Postfach|postfachLogik' src (hors bancs) : 0 résultat. Aucune entrée de menu « Postfach » propre au profil (celle du menu est le Baustellen-Postfach). Locations : grep -rniE 'miete|vermiet|verleih|location|gemietet' src/modules/material : 0 résultat, donc ni Frist de location ni coûts courus. Demandes de matériel des Mitarbeiter : grep 'materialanfrage|material anfordern' : 0 résultat. Ce que le profil a à la place : cloche Zu erledigen, onglets Prüfung et Vorschläge, radars, pastilles de menu."
+     }
+    ]
+   },
+   "fehlerDerApp": [
+    {
+     "datei": "src/modules/datencenter/components/DatencenterView.jsx:236-247",
+     "befund": "entfernen, wiederherstellen (236-247) et bearbeitenSpeichern (345-350) appellent dz.dokumentSetzen sans try/catch : pour material (sans domaine dateien) le façade torWache refuse (src/modules/datencenter/repository.js:364-368) et le refus n'est affiché nulle part. Les boutons ✎ et 🗑 sont pourtant rendus sans condition de droit (lignes 655-657). Lu, non exécuté."
+    },
+    {
+     "datei": "src/legacy/App.jsx:12227-12237",
+     "befund": "MonatView montre « Lohnsumme (brutto, geschätzt) » et le tableau nominatif « STUNDEN & VERDIENST » (Verdienst € par Mitarbeiter) à tout profil qui a l'entrée monat, soit les quatorze (STATS_BASE, src/lib/roles.js:197) ; aucun filtre par profil, alors que la Bilanz filtre par bilanzAbschnitte (src/legacy/App.jsx:11943) et que le cahier §14 AR interdit le Lohn nominatif au Statistiker. Lu, non exécuté."
+    },
+    {
+     "datei": "src/legacy/App.jsx:12344",
+     "befund": "La Wochen-Übersicht offre « ＋ KW » à material (anlegen passé à tous, src/legacy/App.jsx:5674-5675) : la semaine s'affiche aussitôt (src/legacy/App.jsx:2566-2572) puis writeIndex et writeWeek sont refusés (src/lib/torwache.js:80-81, src/data/repositories/planung.js:603) et l'échec n'arrive qu'en toast. Geste offert sans droit. Lu, non exécuté."
+    },
+    {
+     "datei": "src/modules/material/repository.js:2317",
+     "befund": "tore.json classe materialRepository.annahmeKorrigieren (« corriger la réponse d'une Übergabe », geste d'argent) comme porte sans garde et non écrivante, alors que le façade enveloppe toutes les portes sauf uebersicht dans torWache(material) (src/modules/material/repository.js:2331-2336) : l'inventaire du Gate Sweep sous-compte une porte d'écriture."
+    },
+    {
+     "datei": "src/modules/datencenter/repository.js:364",
+     "befund": "Même écart d'inventaire : datencenterRepository.dokumentSetzen et bearbStatusSetzen sont listées lecture/sans garde dans tore.json, alors que le façade est enveloppé par torWache(dateien) (src/modules/datencenter/repository.js:364-368) ; deux portes d'écriture de plus que le balayage ne compte."
+    }
+   ]
   }
  }
 }
