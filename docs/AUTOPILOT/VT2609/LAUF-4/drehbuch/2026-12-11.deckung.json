@@ -344,6 +344,38 @@
    "text": "Teamleiter ouvre l'écran « Material-QR » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-11|k10-statistiker-refus-kraftstoff#deckung",
+   "tag": "2026-12-11",
+   "uhr": "2026-12-11T11:06",
+   "akteur": {
+    "profil": "statistiker",
+    "konto": "p-rolle-statistiker"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#statistiker/tore/zu/kraftstoff",
+   "tor": "kraftstoffRepository.ablehnen",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Kraftstoff“ nicht schreiben"
+   },
+   "lesen": [
+    {
+     "profil": "statistiker",
+     "schirm": "lage",
+     "anker": "lage"
+    }
+   ],
+   "deckt": [
+    "ansicht:lage",
+    "tor:kraftstoffRepository.ablehnen"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Statistiker essaie kraftstoffRepository.ablehnen (domaine kraftstoff) depuis « lage » : refusé."
+  },
+  {
    "id": "2026-12-11|k10-lohn-tache-lohn-woche-durchfuehrung-ist#deckung",
    "tag": "2026-12-11",
    "uhr": "2026-12-11T11:24",
@@ -514,6 +546,38 @@
    ],
    "kontrollen": [],
    "text": "Einsatzleitung ouvre l'écran « Monat & Statistik » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-12-11|k10-statistiker-refus-einsatz-freigabe#deckung",
+   "tag": "2026-12-11",
+   "uhr": "2026-12-11T13:12",
+   "akteur": {
+    "profil": "statistiker",
+    "konto": "p-rolle-statistiker"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#statistiker/tore/zu/einsatz_freigabe",
+   "tor": "verwaltungRepository.einsatzFreigabeEntscheiden",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Einsatz-Freigabe zurücknehmen“ nicht schreiben"
+   },
+   "lesen": [
+    {
+     "profil": "statistiker",
+     "schirm": "plan",
+     "anker": "plan"
+    }
+   ],
+   "deckt": [
+    "ansicht:plan",
+    "tor:verwaltungRepository.einsatzFreigabeEntscheiden"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Statistiker essaie verwaltungRepository.einsatzFreigabeEntscheiden (domaine einsatz_freigabe) depuis « plan » : refusé."
   },
   {
    "id": "2026-12-11|k10-material-tache-material-tag-tagesbericht#deckung",

@@ -429,6 +429,38 @@
    "text": "Teamleiter ouvre l'écran « Durchführung » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-16|k10-statistiker-refus-nichtkonformitaet#deckung",
+   "tag": "2026-12-16",
+   "uhr": "2026-12-16T11:36",
+   "akteur": {
+    "profil": "statistiker",
+    "konto": "p-rolle-statistiker"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#statistiker/tore/zu/nichtkonformitaet",
+   "tor": "nichtkonformitaetenRepository.bewerten",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Nichtkonformitäten bewerten & Maßnahmen (QM-Register)“ nicht schreiben"
+   },
+   "lesen": [
+    {
+     "profil": "statistiker",
+     "schirm": "abweichungen",
+     "anker": "abweichungen"
+    }
+   ],
+   "deckt": [
+    "ansicht:abweichungen",
+    "tor:nichtkonformitaetenRepository.bewerten"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Statistiker essaie nichtkonformitaetenRepository.bewerten (domaine nichtkonformitaet) depuis « abweichungen » : refusé."
+  },
+  {
    "id": "2026-12-16|k10-material-assistent#deckung",
    "tag": "2026-12-16",
    "uhr": "2026-12-16T11:54",

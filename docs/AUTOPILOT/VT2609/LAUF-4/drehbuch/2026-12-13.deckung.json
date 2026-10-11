@@ -372,6 +372,38 @@
    "text": "Teamleiter ouvre l'écran « Notation & Stellungnahme » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-13|k10-statistiker-refus-dokument-archivieren#deckung",
+   "tag": "2026-12-13",
+   "uhr": "2026-12-13T11:18",
+   "akteur": {
+    "profil": "statistiker",
+    "konto": "p-rolle-statistiker"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#statistiker/tore/zu/dokument_archivieren",
+   "tor": "dokumentAblage.archivieren",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Leistungsnachweis archivieren“ nicht schreiben"
+   },
+   "lesen": [
+    {
+     "profil": "statistiker",
+     "schirm": "dokumentation",
+     "anker": "dokumentation"
+    }
+   ],
+   "deckt": [
+    "ansicht:dokumentation",
+    "tor:dokumentAblage.archivieren"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Statistiker essaie dokumentAblage.archivieren (domaine dokument_archivieren) depuis « dokumentation » : refusé."
+  },
+  {
    "id": "2026-12-13|k10-lohn-tache-lohn-woche-abwesenheiten-au#deckung",
    "tag": "2026-12-13",
    "uhr": "2026-12-13T11:36",

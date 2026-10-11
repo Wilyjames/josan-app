@@ -344,6 +344,38 @@
    "text": "Teamleiter ouvre l'écran « Leistungsnachweise » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-12|k10-statistiker-refus-lohn-abzuege#deckung",
+   "tag": "2026-12-12",
+   "uhr": "2026-12-12T11:12",
+   "akteur": {
+    "profil": "statistiker",
+    "konto": "p-rolle-statistiker"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#statistiker/tore/zu/lohn_abzuege",
+   "tor": "kraftstoffRepository.lohnabzugAblehnen",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Lohnabzüge“ nicht schreiben"
+   },
+   "lesen": [
+    {
+     "profil": "statistiker",
+     "schirm": "lage",
+     "anker": "lage"
+    }
+   ],
+   "deckt": [
+    "ansicht:lage",
+    "tor:kraftstoffRepository.lohnabzugAblehnen"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Statistiker essaie kraftstoffRepository.lohnabzugAblehnen (domaine lohn_abzuege) depuis « lage » : refusé."
+  },
+  {
    "id": "2026-12-12|k10-lohn-tache-lohn-woche-wochenbilanz#deckung",
    "tag": "2026-12-12",
    "uhr": "2026-12-12T11:30",
@@ -514,6 +546,38 @@
    ],
    "kontrollen": [],
    "text": "Einsatzleitung ouvre l'écran « Wochenplan » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-12-12|k10-statistiker-refus-zeitbefund#deckung",
+   "tag": "2026-12-12",
+   "uhr": "2026-12-12T13:18",
+   "akteur": {
+    "profil": "statistiker",
+    "konto": "p-rolle-statistiker"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#statistiker/tore/zu/zeitbefund",
+   "tor": "zeitbefundRepository.abrechnungNachtragen",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Zeiterfassung“ nicht schreiben"
+   },
+   "lesen": [
+    {
+     "profil": "statistiker",
+     "schirm": "plan",
+     "anker": "plan"
+    }
+   ],
+   "deckt": [
+    "ansicht:plan",
+    "tor:zeitbefundRepository.abrechnungNachtragen"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Statistiker essaie zeitbefundRepository.abrechnungNachtragen (domaine zeitbefund) depuis « plan » : refusé."
   },
   {
    "id": "2026-12-12|k10-material-tache-material-woche-wochenbericht#deckung",

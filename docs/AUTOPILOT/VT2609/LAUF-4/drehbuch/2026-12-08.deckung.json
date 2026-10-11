@@ -288,6 +288,38 @@
    "text": "Teamleiter ouvre l'écran « Datencenter » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-08|k10-statistiker-refus-fuhrpark#deckung",
+   "tag": "2026-12-08",
+   "uhr": "2026-12-08T10:48",
+   "akteur": {
+    "profil": "statistiker",
+    "konto": "p-rolle-statistiker"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#statistiker/tore/zu/fuhrpark",
+   "tor": "fuhrparkRepository.einstellungenSpeichern",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Fuhrpark“ nicht schreiben"
+   },
+   "lesen": [
+    {
+     "profil": "statistiker",
+     "schirm": "lage",
+     "anker": "lage"
+    }
+   ],
+   "deckt": [
+    "ansicht:lage",
+    "tor:fuhrparkRepository.einstellungenSpeichern"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Statistiker essaie fuhrparkRepository.einstellungenSpeichern (domaine fuhrpark) depuis « lage » : refusé."
+  },
+  {
    "id": "2026-12-08|k10-lohn-tache-lohn-tag-lage-ist-abweichung#deckung",
    "tag": "2026-12-08",
    "uhr": "2026-12-08T11:06",
@@ -458,6 +490,38 @@
    ],
    "kontrollen": [],
    "text": "Einsatzleitung ouvre l'écran « Lage » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-12-08|k10-statistiker-refus-verlauf#deckung",
+   "tag": "2026-12-08",
+   "uhr": "2026-12-08T12:54",
+   "akteur": {
+    "profil": "statistiker",
+    "konto": "p-rolle-statistiker"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#statistiker/tore/zu/verlauf",
+   "tor": "verlaufRepository.richtigstellen",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Verlauf richtigstellen“ nicht schreiben (porte verlaufRepository.richtigstellen, darfSchreiben)"
+   },
+   "lesen": [
+    {
+     "profil": "statistiker",
+     "schirm": "lage",
+     "anker": "lage"
+    }
+   ],
+   "deckt": [
+    "ansicht:lage",
+    "tor:verlaufRepository.richtigstellen"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Statistiker essaie verlaufRepository.richtigstellen (domaine verlauf) depuis « lage » : refusé."
   },
   {
    "id": "2026-12-08|k10-material-tache-material-woche-verbrauch-bestaetigen#deckung",

@@ -260,6 +260,38 @@
    "text": "Teamleiter ouvre l'écran « Wochenplan » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-04|k10-statistiker-refus-dateien#deckung",
+   "tag": "2026-12-04",
+   "uhr": "2026-12-04T10:24",
+   "akteur": {
+    "profil": "statistiker",
+    "konto": "p-rolle-statistiker"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#statistiker/tore/zu/dateien",
+   "tor": "dateienRepository.baustelleArchivieren",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Dateien & Postfach“ nicht schreiben (porte dateienRepository.baustelleArchivieren, darfDateien)"
+   },
+   "lesen": [
+    {
+     "profil": "statistiker",
+     "schirm": "dokumentation",
+     "anker": "dokumentation"
+    }
+   ],
+   "deckt": [
+    "ansicht:dokumentation",
+    "tor:dateienRepository.baustelleArchivieren"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Statistiker essaie dateienRepository.baustelleArchivieren (domaine dateien) depuis « dokumentation » : refusé."
+  },
+  {
    "id": "2026-12-04|k10-lohn-loehne#deckung",
    "tag": "2026-12-04",
    "uhr": "2026-12-04T10:42",
@@ -480,6 +512,38 @@
    ],
    "kontrollen": [],
    "text": "Teamleiter ouvre l'écran « Dokumentation » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-12-04|k10-statistiker-refus-notation#deckung",
+   "tag": "2026-12-04",
+   "uhr": "2026-12-04T12:30",
+   "akteur": {
+    "profil": "statistiker",
+    "konto": "p-rolle-statistiker"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#statistiker/tore/zu/notation",
+   "tor": "notationRepository.bewertungHinzufuegen",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Bewertungen & Schuldfrage“ nicht schreiben"
+   },
+   "lesen": [
+    {
+     "profil": "statistiker",
+     "schirm": "lage",
+     "anker": "lage"
+    }
+   ],
+   "deckt": [
+    "ansicht:lage",
+    "tor:notationRepository.bewertungHinzufuegen"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Statistiker essaie notationRepository.bewertungHinzufuegen (domaine notation) depuis « lage » : refusé."
   },
   {
    "id": "2026-12-04|k10-material-dokumentation#deckung",

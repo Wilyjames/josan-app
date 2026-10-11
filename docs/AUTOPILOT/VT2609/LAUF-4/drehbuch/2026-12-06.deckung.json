@@ -260,6 +260,38 @@
    "text": "Teamleiter ouvre l'écran « Wochenbilanz » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-06|k10-statistiker-refus-durchfuehrung#deckung",
+   "tag": "2026-12-06",
+   "uhr": "2026-12-06T10:36",
+   "akteur": {
+    "profil": "statistiker",
+    "konto": "p-rolle-statistiker"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#statistiker/tore/zu/durchfuehrung",
+   "tor": "durchfuehrungRepository.alleDurchgefuehrt",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Durchführung“ nicht schreiben"
+   },
+   "lesen": [
+    {
+     "profil": "statistiker",
+     "schirm": "plan",
+     "anker": "plan"
+    }
+   ],
+   "deckt": [
+    "ansicht:plan",
+    "tor:durchfuehrungRepository.alleDurchgefuehrt"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Statistiker essaie durchfuehrungRepository.alleDurchgefuehrt (domaine durchfuehrung) depuis « plan » : refusé."
+  },
+  {
    "id": "2026-12-06|k10-lohn-konto#deckung",
    "tag": "2026-12-06",
    "uhr": "2026-12-06T10:54",
@@ -480,6 +512,38 @@
    ],
    "kontrollen": [],
    "text": "Teamleiter ouvre l'écran « Mein Konto » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-12-06|k10-statistiker-refus-entscheidung#deckung",
+   "tag": "2026-12-06",
+   "uhr": "2026-12-06T12:42",
+   "akteur": {
+    "profil": "statistiker",
+    "konto": "p-rolle-statistiker"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#statistiker/tore/zu/entscheidung",
+   "tor": "entscheidungRepository.statusSetzen",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Entscheidungen umsetzen“ nicht schreiben"
+   },
+   "lesen": [
+    {
+     "profil": "statistiker",
+     "schirm": "lage",
+     "anker": "lage"
+    }
+   ],
+   "deckt": [
+    "ansicht:lage",
+    "tor:entscheidungRepository.statusSetzen"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Statistiker essaie entscheidungRepository.statusSetzen (domaine entscheidung) depuis « lage » : refusé."
   },
   {
    "id": "2026-12-06|k10-material-showroom#deckung",

@@ -203,6 +203,38 @@
    "text": "Teamleiter ouvre l'écran « Überwachung » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-11-29|k10-statistiker-refus-anschlaege#deckung",
+   "tag": "2026-11-29",
+   "uhr": "2026-11-29T09:54",
+   "akteur": {
+    "profil": "statistiker",
+    "konto": "p-rolle-statistiker"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#statistiker/tore/zu/anschlaege",
+   "tor": "anschlaegeRepository.aendern",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Schwarzes Brett (Aushänge)“ nicht schreiben"
+   },
+   "lesen": [
+    {
+     "profil": "statistiker",
+     "schirm": "lage",
+     "anker": "lage"
+    }
+   ],
+   "deckt": [
+    "ansicht:lage",
+    "tor:anschlaegeRepository.aendern"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Statistiker essaie anschlaegeRepository.aendern (domaine anschlaege) depuis « lage » : refusé."
+  },
+  {
    "id": "2026-11-29|k10-lohn-msgs#deckung",
    "tag": "2026-11-29",
    "uhr": "2026-11-29T10:12",
@@ -423,6 +455,38 @@
    ],
    "kontrollen": [],
    "text": "Teamleiter ouvre l'écran « Unterkunft » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-11-29|k10-statistiker-refus-ln-anforderung#deckung",
+   "tag": "2026-11-29",
+   "uhr": "2026-11-29T12:00",
+   "akteur": {
+    "profil": "statistiker",
+    "konto": "p-rolle-statistiker"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#statistiker/tore/zu/ln_anforderung",
+   "tor": "lnAnfrageRepository.anfordern",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „LN anfordern“ nicht schreiben"
+   },
+   "lesen": [
+    {
+     "profil": "statistiker",
+     "schirm": "lage",
+     "anker": "lage"
+    }
+   ],
+   "deckt": [
+    "ansicht:lage",
+    "tor:lnAnfrageRepository.anfordern"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Statistiker essaie lnAnfrageRepository.anfordern (domaine ln_anforderung) depuis « lage » : refusé."
   },
   {
    "id": "2026-11-29|k10-material-bilanz#deckung",

@@ -344,6 +344,38 @@
    "text": "Teamleiter ouvre l'écran « Material » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-10|k10-statistiker-refus-ziele#deckung",
+   "tag": "2026-12-10",
+   "uhr": "2026-12-10T11:00",
+   "akteur": {
+    "profil": "statistiker",
+    "konto": "p-rolle-statistiker"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#statistiker/tore/zu/ziele",
+   "tor": "koordinationRepository.zielLoeschen",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Tages- & Wochenziele“ nicht schreiben"
+   },
+   "lesen": [
+    {
+     "profil": "statistiker",
+     "schirm": "lage",
+     "anker": "lage"
+    }
+   ],
+   "deckt": [
+    "ansicht:lage",
+    "tor:koordinationRepository.zielLoeschen"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Statistiker essaie koordinationRepository.zielLoeschen (domaine ziele) depuis « lage » : refusé."
+  },
+  {
    "id": "2026-12-10|k10-lohn-tache-lohn-tag-antraege-sichten#deckung",
    "tag": "2026-12-10",
    "uhr": "2026-12-10T11:18",
@@ -514,6 +546,38 @@
    ],
    "kontrollen": [],
    "text": "Einsatzleitung ouvre l'écran « Cockpit » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-12-10|k10-statistiker-refus-abwesenheit#deckung",
+   "tag": "2026-12-10",
+   "uhr": "2026-12-10T13:06",
+   "akteur": {
+    "profil": "statistiker",
+    "konto": "p-rolle-statistiker"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#statistiker/tore/zu/abwesenheit",
+   "tor": "verwaltungRepository.einsatzFreigabeAnfordern",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Abwesenheiten“ nicht schreiben"
+   },
+   "lesen": [
+    {
+     "profil": "statistiker",
+     "schirm": "lage",
+     "anker": "lage"
+    }
+   ],
+   "deckt": [
+    "ansicht:lage",
+    "tor:verwaltungRepository.einsatzFreigabeAnfordern"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Statistiker essaie verwaltungRepository.einsatzFreigabeAnfordern (domaine abwesenheit) depuis « lage » : refusé."
   },
   {
    "id": "2026-12-10|k10-material-tache-material-tag-meine-aufgaben#deckung",

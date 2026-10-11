@@ -232,6 +232,38 @@
    "text": "Teamleiter ouvre l'écran « Rentabilität je Baustelle » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-03|k10-statistiker-refus-plan#deckung",
+   "tag": "2026-12-03",
+   "uhr": "2026-12-03T10:18",
+   "akteur": {
+    "profil": "statistiker",
+    "konto": "p-rolle-statistiker"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#statistiker/tore/zu/plan",
+   "tor": "planungRepository.planKonfliktWahlSetzen",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Einsatztabelle“ nicht schreiben"
+   },
+   "lesen": [
+    {
+     "profil": "statistiker",
+     "schirm": "plan",
+     "anker": "plan"
+    }
+   ],
+   "deckt": [
+    "ansicht:plan",
+    "tor:planungRepository.planKonfliktWahlSetzen"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Statistiker essaie planungRepository.planKonfliktWahlSetzen (domaine plan) depuis « plan » : refusé."
+  },
+  {
    "id": "2026-12-03|k10-lohn-lohn#deckung",
    "tag": "2026-12-03",
    "uhr": "2026-12-03T10:36",
@@ -452,6 +484,38 @@
    ],
    "kontrollen": [],
    "text": "Teamleiter ouvre l'écran « Abweichungen & Maßnahmen » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-12-03|k10-statistiker-refus-material#deckung",
+   "tag": "2026-12-03",
+   "uhr": "2026-12-03T12:24",
+   "akteur": {
+    "profil": "statistiker",
+    "konto": "p-rolle-statistiker"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#statistiker/tore/zu/material",
+   "tor": "materialRepository.ausgabeStornieren",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Material“ nicht schreiben"
+   },
+   "lesen": [
+    {
+     "profil": "statistiker",
+     "schirm": "lage",
+     "anker": "lage"
+    }
+   ],
+   "deckt": [
+    "ansicht:lage",
+    "tor:materialRepository.ausgabeStornieren"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Statistiker essaie materialRepository.ausgabeStornieren (domaine material) depuis « lage » : refusé."
   },
   {
    "id": "2026-12-03|k10-material-abweichungen#deckung",
