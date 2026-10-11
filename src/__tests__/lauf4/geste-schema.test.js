@@ -8,7 +8,7 @@
 //  sont refusés.
 // ============================================================
 import { describe, it, expect } from "vitest";
-import { liesDrehbuch, pruefeGeste, FENSTER, QUELLEN } from "../../../scripts/v10/lauf4/geste-schema.mjs";
+import { liesDrehbuch, pruefeGeste, FENSTER, WINTERTAGE, imFenster, QUELLEN } from "../../../scripts/v10/lauf4/geste-schema.mjs";
 
 const GUT = {
   id: "2026-11-26|mitarbeiter|schicht-bestaetigen|M01",
@@ -26,6 +26,16 @@ describe("LAUF 4 · schéma du geste", () => {
   it("① la fenêtre est de trois semaines, du 26.11 au 16.12.2026 (clause 542)", () => {
     expect(FENSTER).toEqual({ von: "2026-11-26", bis: "2026-12-16", j0: "2026-11-25" });
     expect(QUELLEN).toContain("kontrolle");
+  });
+
+  it("①bis les jours d'hiver ciblés s'ajoutent aux 21 jours, et eux seuls (décision du 11.10.2026)", () => {
+    expect(WINTERTAGE).toEqual(["2026-12-24", "2026-12-25", "2026-12-26", "2026-12-31", "2027-01-04", "2027-01-06", "2027-01-07"]);
+    for (const t of WINTERTAGE) {
+      expect(imFenster(t)).toBe(true);
+      expect(pruefeGeste({ ...GUT, tag: t, id: `${t}|lohn|x`, uhr: `${t}T09:00` })).toEqual([]);
+    }
+    expect(imFenster("2026-12-20")).toBe(false);
+    expect(pruefeGeste({ ...GUT, tag: "2026-12-20", id: "2026-12-20|x", uhr: "2026-12-20T08:00" }).join()).toMatch(/jours d'hiver/);
   });
 
   it("② un geste complet passe ; chaque manque est nommé", () => {
