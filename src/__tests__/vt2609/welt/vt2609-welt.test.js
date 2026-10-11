@@ -237,8 +237,19 @@ describe("§3 D/E · les cas nommés : Krank, Urlaub, UP, Büro, nuits, dimanche
   // src/lib/__tests__/wortlaut-479-fz-125-die-nacht-auf-dem-feiertag.test.js (WELT.md §7.2).
   it("les deux dimanches, les samedis sans SZ et trois nuits sont travaillés ; aucun Feiertag dans la fenêtre — et tout est payé par la règle, jamais par un pourcentage recopié", () => {
     const tage = new Set(W.einsaetze.map((e) => isoDay(e.date)));
-    for (const d of DATENSATZ.periode.sonntage) expect(tage.has(d), `dimanche ${d} travaillé`).toBe(true);
-    for (const d of DATENSATZ.periode.samstage) expect(tage.has(d), `samedi ${d} travaillé`).toBe(true);
+    // 11.10.2026 · LAUF 4 — CHANGEMENT D'ATTENDU, ET SON MOTIF. La fenêtre porte désormais un
+    // troisième week-end (12 et 13.12) ; les sept chantiers sont finis depuis le 09.12, et personne
+    // n'y travaille. Les jours de chantier sont ceux d'avant `baustellenEnde` : chacun de leurs
+    // week-ends est travaillé, comme au LAUF 3. Après lui, AUCUN jour n'est travaillé sur les sept,
+    // et le banc le dit au lieu de le taire : un week-end de la troisième semaine qui porterait une
+    // Schicht serait un chantier qui ne finit pas quand le sol le dit.
+    const ende = DATENSATZ.baustellenEnde;
+    for (const d of DATENSATZ.periode.sonntage.filter((x) => x <= ende)) expect(tage.has(d), `dimanche ${d} travaillé`).toBe(true);
+    for (const d of DATENSATZ.periode.samstage.filter((x) => x <= ende)) expect(tage.has(d), `samedi ${d} travaillé`).toBe(true);
+    expect(DATENSATZ.periode.sonntage.filter((x) => x > ende), "le troisième dimanche est dans la fenêtre").toEqual(["2026-12-13"]);
+    const sieben = new Set(DATENSATZ.baustellen.map((b) => b.name));
+    expect(W.einsaetze.filter((e) => sieben.has(e.baustelle) && isoDay(e.date) > ende).map((e) => `${e.name} ${isoDay(e.date)}`),
+      "aucune Schicht sur les sept chantiers après leur fin").toEqual([]);
     for (const d of DATENSATZ.zuschlaege.feiertage) expect(tage.has(d), `Feiertag ${d} travaillé`).toBe(true);
     expect(DATENSATZ.zuschlaege.feiertage, "la fenêtre du LAUF 3 ne porte aucun Feiertag").toEqual([]);
     expect(DATENSATZ.zuschlaege.regeln.find((r) => r.typ === "feiertag"),
@@ -420,11 +431,18 @@ describe("le monde est rejouable", () => {
     expect(JSON.stringify(kalenderEntfalten())).toBe(JSON.stringify(kalenderEntfalten()));
     const tage = W.einsaetze.map((e) => isoDay(e.date)).sort();
     expect(tage[0] >= KALENDER.von && tage[tage.length - 1] <= KALENDER.bis).toBe(true);
-    expect(PHASEN.map((p) => p.id)).toEqual(["A1", "A2", "A3"]);
+    // 11.10.2026 · LAUF 4 — CHANGEMENT D'ATTENDU, ET SON MOTIF : la fenêtre passe à vingt et un
+    // jours (concept LAUF 4, §12 décision 1) et la troisième semaine est l'acte A4. Les trois actes
+    // du LAUF 3 restent ce qu'ils étaient, et l'acte 3 finit le jour où finissent les chantiers. Les
+    // trois Leistungsabschnitte ne bougent pas : la troisième semaine ne porte aucune Schicht des
+    // sept chantiers, donc aucun LN nouveau.
+    expect(PHASEN.map((p) => p.id)).toEqual(["A1", "A2", "A3", "A4"]);
     expect(ABSCHNITTE).toHaveLength(3);
     expect(PHASEN[0].von).toBe(DATENSATZ.periode.von);
-    expect(PHASEN[2].bis).toBe(DATENSATZ.periode.bis);
-    expect(DATENSATZ.periode.tage).toBe(14);
+    expect(phaseBis("A3")).toBe(DATENSATZ.baustellenEnde);
+    expect(ABSCHNITTE[ABSCHNITTE.length - 1].bis).toBe(DATENSATZ.baustellenEnde);
+    expect(PHASEN[PHASEN.length - 1].bis).toBe(DATENSATZ.periode.bis);
+    expect(DATENSATZ.periode.tage).toBe(21);
   });
   it("weltBauen() est idempotent", async () => {
     const a = await weltBauen(); const b = await weltBauen();

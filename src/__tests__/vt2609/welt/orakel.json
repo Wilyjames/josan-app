@@ -1,23 +1,25 @@
 {
   "_": "VT2609 · L'ORACLE du cahier V10 complet sur 14 jours — DÉRIVÉ, jamais posé. Chaque nombre a été LU dans les moteurs après weltBauen() + kalenderSpielen() par les lecteurs de messung.js ; le sol (datensatz.json, généré) a été ajusté jusqu'à ce que les MOTEURS rendent les cibles du cahier. `ziel` porte les cibles littérales ; `ziel` et les sections dérivées doivent dire le même euro.",
-  "erzeugt": "2026-10-08",
+  "erzeugt": "2026-10-11",
   "lauf": "VT2609",
   "runId": "VT2609-V10-360-14T",
   "periode": {
     "von": "2026-11-26",
-    "bis": "2026-12-09",
+    "bis": "2026-12-16",
     "monate": [
       "2026-11",
       "2026-12"
     ],
-    "tage": 14,
+    "tage": 21,
     "sonntage": [
       "2026-11-29",
-      "2026-12-06"
+      "2026-12-06",
+      "2026-12-13"
     ],
     "samstage": [
       "2026-11-28",
-      "2026-12-05"
+      "2026-12-05",
+      "2026-12-12"
     ]
   },
   "ziel": {
@@ -398,7 +400,7 @@
     "summe": 19276.8
   },
   "zuschlaege": {
-    "_": "Les majorations par homme et par mois : les dimanches 2026-11-29, 2026-12-06, trois nuits (M03 03.12, M09 01.12, M14 03.12), et AUCUN Feiertag dans la fenêtre.",
+    "_": "Les majorations par homme et par mois : les dimanches 2026-11-29, 2026-12-06, 2026-12-13, trois nuits (M03 03.12, M09 01.12, M14 03.12), et AUCUN Feiertag dans la fenêtre.",
     "2026-11": {
       "m01": {
         "Sonntagszuschlag": 336.6
@@ -562,7 +564,7 @@
     }
   },
   "abzuege": {
-    "_": "Vorschüsse (n°115 : demandés dans l'acte 1, retenus au dernier jour 2026-12-09) et Kraftstoff-Abzüge (290 € au total, au mois du jour où le Kraftstoff les propose : Beleg + 3 jours) — deux portes, deux motifs.",
+    "_": "Vorschüsse (n°115 : demandés dans l'acte 1, retenus le 2026-12-09, dernier jour des sept chantiers) et Kraftstoff-Abzüge (290 € au total, au mois du jour où le Kraftstoff les propose : Beleg + 3 jours) — deux portes, deux motifs.",
     "m01": {
       "vorschuss": 300,
       "monat_vorschuss": "2026-12"
@@ -701,7 +703,7 @@
     }
   },
   "statistik": {
-    "_": "La Rentabilität par Baustelle (période « jahr », ancre 2026-12-09, le dernier jour de la fenêtre) — la matrice §5 I/J du cahier, au centime.",
+    "_": "La Rentabilität par Baustelle (période « jahr », ancre 2026-12-16, le dernier jour de la fenêtre) — la matrice §5 I/J du cahier, au centime.",
     "B01": {
       "erloes": 34400,
       "kosten": 18332.41,
@@ -893,8 +895,8 @@
     "kraftstoffAnfragen": 32,
     "materialAusgaben": 24,
     "rechnungen": 8,
-    "phasen": 3,
-    "tage": 14
+    "phasen": 4,
+    "tage": 21
   },
   "wirtschaft": {
     "_": "Les trois niveaux d'Erlös et la complétude AVANT le mot déficit, par Baustelle (Wirtschaft.jsx) — dérivés de erloesStufenJeBaustelle/vollstaendigkeit/defizitUrteil, jamais recalculés ici.",

@@ -195,7 +195,10 @@ describe.skipIf(MODUS !== "orakel")("dérivation · orakel.json", () => {
     }
     o.bruttoJeMitarbeiter.summeKumuliert = summeKum; o.absenzenBezahlt.summe = summeAbs; o.zuschlaege.summe = summeZu;
 
-    o.abzuege = { _: `Vorschüsse (n°115 : demandés dans l'acte 1, retenus au dernier jour ${DATENSATZ.periode.bis}) et Kraftstoff-Abzüge (290 € au total, au mois du jour où le Kraftstoff les propose : Beleg + 3 jours) — deux portes, deux motifs.` };
+    // 11.10.2026 · LAUF 4 : le jour de la retenue se LIT dans le sol (`abgezogenAm`). Le texte disait
+    // « le dernier jour de la fenêtre » : vrai sur quatorze jours, faux d'une semaine sur vingt et un.
+    const retenue = [...new Set(DATENSATZ.mitarbeiter.flatMap((m) => (m.abzuege || []).filter((x) => x.art === "vorschuss").map((x) => x.abgezogenAm)))].sort().join(", ");
+    o.abzuege = { _: `Vorschüsse (n°115 : demandés dans l'acte 1, retenus le ${retenue}, dernier jour des sept chantiers) et Kraftstoff-Abzüge (290 € au total, au mois du jour où le Kraftstoff les propose : Beleg + 3 jours) — deux portes, deux motifs.` };
     let summeAbz = 0;
     for (const m of DATENSATZ.mitarbeiter) {
       for (const abz of m.abzuege || []) {

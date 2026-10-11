@@ -208,3 +208,105 @@ export async function lohnkonditionenDatiert() {
     .filter((k) => String((k && k.id) || "").startsWith("vt2609-"));
   return { seme: vt2609.length > 0, konditionen: vt2609 };
 }
+
+// ============================================================
+//  11.10.2026 · LAUF 4, concept §7 point 3 — LES JALONS.
+//
+//  L'oracle juge les deux joueurs au 30.11, au 05.12, au 09.12 (fin des sept
+//  chantiers) et au 16.12 (fin du test). Un jalon est la PHOTO de ce que les
+//  moteurs rendent ce jour-là, par les mêmes lecteurs que l'oracle final :
+//  jamais un recalcul, jamais une part supposée de la fenêtre. Il vit ICI, et
+//  non dans la dérivation, pour qu'un seul code le produise : la dérivation
+//  l'écrit dans orakel.json, l'oracle intermédiaire et le banc maître le
+//  relisent.
+//
+//  `bis` est le jour du jalon ; `W` est `mondeMitLohn(bis)`. Les nombres sont
+//  ceux d'un monde INCOMPLET avant le 09.12 : ils ne sont pas les cibles du
+//  cahier, ils sont ce que l'écran doit montrer ce jour-là.
+// ============================================================
+const isoLokal = (d) => (d instanceof Date
+  ? `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`
+  : String(d || "").slice(0, 10));
+
+export async function jalonMessen(W, bis) {
+  const o = { bis };
+  const bs = basis(W);
+  o.lohnBaustelle = {};
+  for (const key of KEYS) { const e = bs.get(baustelleName(key)); o.lohnBaustelle[key] = e ? E2(e.lohnCt / 100) : 0; }
+  o.lohnTotal = E2(KEYS.reduce((s, k) => s + o.lohnBaustelle[k], 0));
+
+  // Le mois : Grundlohn et Zuschläge (le Lohn des Schichten), absences payées, Brutto, net.
+  o.lohnJeMonat = {}; o.zuschlaegeJeMonat = {}; o.absenzenJeMonat = {}; o.bruttoJeMonat = {}; o.auszahlungJeMonat = {};
+  for (const monat of MONATE) {
+    const rows = (W.monat[monat] && W.monat[monat].rows) || [];
+    o.lohnJeMonat[monat] = E2(rows.reduce((s, A) => s + A.grund + A.zuschlagSum, 0));
+    o.zuschlaegeJeMonat[monat] = E2(rows.reduce((s, A) => s + A.zuschlagSum, 0));
+    o.absenzenJeMonat[monat] = E2(rows.reduce((s, A) => s + A.katBetrag, 0));
+    o.bruttoJeMonat[monat] = E2(rows.reduce((s, A) => s + A.brutto, 0));
+    o.auszahlungJeMonat[monat] = E2(rows.reduce((s, A) => s + A.auszahlung, 0));
+  }
+  o.bruttoJeMitarbeiter = {}; o.absenzenBezahlt = {}; o.auszahlung = {};
+  for (const m of DATENSATZ.mitarbeiter) {
+    o.bruttoJeMitarbeiter[m.id] = {}; o.absenzenBezahlt[m.id] = {}; o.auszahlung[m.id] = {};
+    for (const monat of MONATE) {
+      const A = ((W.monat[monat] && W.monat[monat].rows) || []).find((x) => x.maId === m.id);
+      if (!A) continue;
+      o.bruttoJeMitarbeiter[m.id][monat] = E2(A.brutto);
+      o.absenzenBezahlt[m.id][monat] = E2(A.katBetrag);
+      o.auszahlung[m.id][monat] = E2(A.auszahlung);
+    }
+  }
+
+  // Les Kosten par source, comme l'oracle final les range (cahier §5 H).
+  const quelleSumme = (pred) => E2(W.kostenPositionen.filter(pred).reduce((s, kp) => s + (+kp.betrag || 0), 0));
+  o.kosten = {
+    lohn: E2(W.rent.summe.lohn),
+    kraftstoff: quelleSumme((kp) => kp.quelle === "kraftstoff" || kp.kategorie === "kraftstoff"),
+    material: quelleSumme((kp) => kp.quelle === "material" || (kp.kategorie === "material" && !kp.eigen)),
+    unterkunft: quelleSumme((kp) => kp.quelle === "unterkunft"),
+    fuhrpark: quelleSumme((kp) => kp.quelle === "fuhrpark_kosten" || kp.quelle === "fuhrpark_ereignis"),
+    verwaltung: quelleSumme((kp) => kp.erstelltRolle === "verwaltung" && !kp.abgeleitet),
+    statistiker: quelleSumme((kp) => kp.eigen),
+    summe: E2(W.rent.summe.kosten),
+  };
+
+  // La Rentabilität par Baustelle : chaque ligne que l'écran montre ce jour-là, y compris une
+  // Baustelle qui ne serait pas l'une des sept (on ne filtre pas ce qu'on n'attend pas).
+  o.statistik = {};
+  for (const z of W.rent.zeilen) {
+    const b = DATENSATZ.baustellen.find((x) => x.name === z.baustelle);
+    o.statistik[b ? b.key : z.baustelle] = { erloes: E2(z.erloes), kosten: E2(z.kosten), lohn: E2(z.lohn), kraftstoff: E2(z.kraftstoff),
+      material: E2(z.material), sonstige: E2(z.sonstige), unterkunft: E2(z.unterkunft), kfz: E2(z.kfz),
+      gewinn: E2(z.gewinn), marge: z.marge, defizit: !!z.defizit, erloesFehlt: !!z.erloesFehlt };
+  }
+  const s = W.rent.summe;
+  o.statistik.summe = { lohn: E2(s.lohn), kraftstoff: E2(s.kraftstoff), material: E2(s.material), sonstige: E2(s.sonstige),
+    unterkunft: E2(s.unterkunft), kfz: E2(s.kfz), kosten: E2(s.kosten), erloes: E2(s.erloes), gewinn: E2(s.gewinn),
+    marge: s.marge, margeGenau: s.erloes ? E2((s.gewinn / s.erloes) * 100) : null, defizitaer: s.defizitaer, erloesFehlt: s.erloesFehlt };
+
+  // La forme du monde ce jour-là, LUE dans les clefs que les portes ont écrites.
+  const fr = await sGet("state:fuelreq", {});
+  const mat = await sGet("state:material", {});
+  const bew = mat.bewegungen || [];
+  const lohnabzuege = (fr.lohnabzuege || []).filter((l) => l.status === "bestaetigt");
+  const vorschuesse = (W.sonstige || []).filter((a) => a.typ === "vorschuss");
+  const nachTyp = (typ) => (W.antraege || []).filter((a) => a.typ === typ).length;
+  o.welt = {
+    schichten: W.einsaetze.filter((e) => isoLokal(e.date) <= bis).length,
+    schichtenDurchgefuehrt: W.einsaetze.filter((e) => isoLokal(e.date) <= bis && e.durchgefuehrt).length,
+    abwesenheiten: { krank: nachTyp("krank"), urlaub: nachTyp("urlaub") },
+    schulungen: (W.schulungen || []).length,
+    bueroTage: (W.buero || []).length,
+    kraftstoffAnfragen: (fr.anfragen || []).length,
+    kraftstoffFreigegeben: E2((fr.anfragen || []).reduce((t, a) => t + (+a.betragFreigegeben || 0), 0)),
+    kraftstoffBelege: E2((fr.belege || []).filter((b) => !b.geloescht).reduce((t, b) => t + (+b.belegBetrag || 0), 0)),
+    lohnabzuege: { anzahl: lohnabzuege.length, summe: E2(lohnabzuege.reduce((t, l) => t + (+l.betrag || 0), 0)) },
+    vorschuesse: { beantragt: vorschuesse.length, abgezogen: vorschuesse.filter((a) => a.status === "abgezogen").length },
+    material: { ausgaben: bew.filter((b) => b.typ === "ausgabe").length, verluste: bew.filter((b) => b.typ === "verlust").length,
+      rueckgaben: ((mat.rueckgaben || []).filter((r) => r.status === "akzeptiert")).length },
+    kfzKosten: W.kostenPositionen.filter((k) => k.quelle === "fuhrpark_kosten").length,
+    rechnungen: (W.fin.rechnungen || []).length,
+    rechnungenSumme: E2((W.fin.rechnungen || []).reduce((t, r) => t + (+r.betrag || 0), 0)),
+  };
+  return o;
+}

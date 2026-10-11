@@ -62,20 +62,47 @@ const r2 = (x) => Math.round(x * 100) / 100;
 //       src/lib/__tests__/wortlaut-479-fz-125-die-nacht-auf-dem-feiertag.test.js
 //       (WELT.md §7.2).
 // ------------------------------------------------------------
+// ------------------------------------------------------------
+//  11.10.2026 · LAUF 4 — LA FENÊTRE PASSE À VINGT ET UN JOURS, du jeudi 26.11
+//  au mercredi 16.12.2026 (concept LAUF 4, §12 décision 1 ; Wortlaut 542).
+//  Ce qui était vrai le reste, et ce bloc le garde par construction :
+//    · les quatorze premiers jours sont ceux du LAUF 3, jeton pour jeton ;
+//    · le mois change au sixième jour (01.12), novembre se clôt au huitième
+//      (03.12, geste du Lohn, pas un fait du sol) ;
+//    · les sept chantiers B01 à B07 finissent le 09.12 (BAUSTELLEN_ENDE) :
+//      aucune Schicht ne se pose sur eux après ce jour, et les Rechnungen
+//      gardent leur Leistungszeitraum du 26.11 au 09.12.
+//  La troisième semaine (10.12 au 16.12) est l'acte A4, plus bas. Le
+//  Drehbuch v3 (DREHBUCH-14-TAGE.json) reste le Drehbuch des quatorze jours :
+//  sa fenêtre est `periodeLauf3` dans le sol, et le banc du Drehbuch la lit là.
+// ------------------------------------------------------------
 const TAGE = ["2026-11-26", "2026-11-27", "2026-11-28", "2026-11-29", "2026-11-30", "2026-12-01", "2026-12-02",
-  "2026-12-03", "2026-12-04", "2026-12-05", "2026-12-06", "2026-12-07", "2026-12-08", "2026-12-09"];
+  "2026-12-03", "2026-12-04", "2026-12-05", "2026-12-06", "2026-12-07", "2026-12-08", "2026-12-09",
+  "2026-12-10", "2026-12-11", "2026-12-12", "2026-12-13", "2026-12-14", "2026-12-15", "2026-12-16"];
+/** Les quatorze jours du LAUF 3 : la fenêtre du Drehbuch v3, gardée telle quelle. */
+const TAGE_LAUF3 = TAGE.slice(0, 14);
+/** Le dernier jour de travail des sept chantiers semés (Projekte VT2609-B01 à B07, Leistungszeitraum
+ *  du 26.11 au 09.12). Un fait du sol, et non « le dernier jour de la fenêtre » : depuis le LAUF 4 les
+ *  deux ne coïncident plus, et ce qui lisait l'un pour l'autre se trompait d'une semaine. */
+const BAUSTELLEN_ENDE = "2026-12-09";
 /** `null`, et non une date hors fenêtre : un `FEIERTAG` posé hors fenêtre se comparerait VRAI au
- *  `folge` vide que `nachtZuschlag` rend au dernier jour, et majorerait une nuit sans raison. */
+ *  `folge` vide que `nachtZuschlag` rend au dernier jour, et majorerait une nuit sans raison.
+ *  La troisième semaine n'en porte pas non plus : ni la Hesse ni le Bade-Wurtemberg n'ont de jour
+ *  férié entre le 10 et le 16.12.2026. */
 const FEIERTAG = null;
-const SONNTAGE = new Set(["2026-11-29", "2026-12-06"]);
+const SONNTAGE = new Set(["2026-11-29", "2026-12-06", "2026-12-13"]);
 /** Les samedis travaillés SANS majoration (la règle Samstagszuschlag est inactive) : le `fall` de la
  *  Schicht le DIT, pour qu'un samedi à 0 € de Zuschlag ne se lise pas comme un oubli. En septembre
- *  ce jour était écrit en dur (« 2026-09-26 ») et le second samedi, le 03.10, portait le Feiertag. */
-const SAMSTAGE = new Set(["2026-11-28", "2026-12-05"]);
+ *  ce jour était écrit en dur (« 2026-09-26 ») et le second samedi, le 03.10, portait le Feiertag.
+ *  Le samedi 12.12 et le dimanche 13.12 sont des jours du calendrier, pas des jours travaillés : les
+ *  chantiers sont finis. Le sol les nomme quand même, parce qu'un jour de la fenêtre se lit dans le
+ *  sol et jamais dans une liste recopiée ailleurs. */
+const SAMSTAGE = new Set(["2026-11-28", "2026-12-05", "2026-12-12"]);
 const PHASEN = [
   { id: "A1", name: "CONSTRUIRE", von: "2026-11-26", bis: "2026-11-30" },
   { id: "A2", name: "PERTURBER", von: "2026-12-01", bis: "2026-12-05" },
   { id: "A3", name: "EXPLIQUER ET CLÔTURER", von: "2026-12-06", bis: "2026-12-09" },
+  { id: "A4", name: "FINIR ET RECOMMENCER", von: "2026-12-10", bis: "2026-12-16" },
 ];
 const ABSCHNITTE = [
   { nr: 1, von: "2026-11-26", bis: "2026-11-30" },
@@ -203,22 +230,22 @@ const MITARBEITER = [
 // journées pleines 06:00-18:00 d'une cellule, et une demi-journée de double
 // n'en est pas une. B07 n'aurait plus eu aucune Schicht ajustable.
 const PLAN = {
-  //     26    27    28    29    30    01    02    03    04    05    06    07    08    09
-  m01: ["B", "S", "H", "S", "S", "H", "P", "B", "K", "H", "H", "U", "AS", "AH"],
-  m02: ["H", "B", "H", "H", "H9", "P", "K", "B", "H", "H", "H", "U", "H", "AH"],
-  m03: ["B", "H", "H", "H", "H", "P", "H", "N", "K", "H", "H", "B", "U", "AH"],
-  m04: ["D", "B", "H", "H", "S", "S", "S", "B", "P", "S", "AS", "K", "U", "AH"],
-  m05: ["B", "S", "H", "S", "H", "K", "H", "B", "P", "H", "S", "AS", "U", "AH"],
-  m06: ["H", "B", "H", "H", "K", "H", "P", "B", "H", "H", "H", "U", "H", "AH"],
-  m07: ["H", "B", "H", "H", "S", "K", "S", "B", "P", "H", "H", "U", "AS", "AH"],
-  m08: ["H", "B", "H", "H", "H9", "H", "K", "B", "P", "H", "H", "U", "H", "AH"],
-  m09: ["H", "B", "H", "H", "S", "N", "K", "P", "B", "H", "H", "U", "AS", "AH"],
-  m10: ["B", "K", "-", "S", "H", "D", "S", "B", "P", "S", "H", "U", "AS", "AH"],
-  m11: ["H", "B", "H", "H", "H", "K", "P", "B", "AS", "H", "H", "U", "S", "AH"],
-  m12: ["H", "B", "H", "H", "H", "P", "K", "B", "H", "H", "H", "U", "H", "AH"],
-  m13: ["H", "B", "H", "H", "H", "H", "P", "B", "K", "H", "H", "U", "H", "AH"],
-  m14: ["H", "B", "H", "H", "H13", "K", "P", "N", "-", "H", "H", "U", "B", "AH"],
-  m15: ["H", "B", "H", "H", "U", "K", "P", "B", "AH", "H", "H", "-", "-", "-"],
+  //     26    27    28    29    30    01    02    03    04    05    06    07    08    09   | 10   11   12   13   14   15   16
+  m01: ["B", "S", "H", "S", "S", "H", "P", "B", "K", "H", "H", "U", "AS", "AH", "-", "-", "-", "-", "-", "-", "-"],
+  m02: ["H", "B", "H", "H", "H9", "P", "K", "B", "H", "H", "H", "U", "H", "AH", "-", "-", "-", "-", "-", "-", "-"],
+  m03: ["B", "H", "H", "H", "H", "P", "H", "N", "K", "H", "H", "B", "U", "AH", "-", "-", "-", "-", "-", "-", "-"],
+  m04: ["D", "B", "H", "H", "S", "S", "S", "B", "P", "S", "AS", "K", "U", "AH", "-", "-", "-", "-", "-", "-", "-"],
+  m05: ["B", "S", "H", "S", "H", "K", "H", "B", "P", "H", "S", "AS", "U", "AH", "-", "-", "-", "-", "-", "-", "-"],
+  m06: ["H", "B", "H", "H", "K", "H", "P", "B", "H", "H", "H", "U", "H", "AH", "-", "-", "-", "-", "-", "-", "-"],
+  m07: ["H", "B", "H", "H", "S", "K", "S", "B", "P", "H", "H", "U", "AS", "AH", "-", "-", "-", "-", "-", "-", "-"],
+  m08: ["H", "B", "H", "H", "H9", "H", "K", "B", "P", "H", "H", "U", "H", "AH", "-", "-", "-", "-", "-", "-", "-"],
+  m09: ["H", "B", "H", "H", "S", "N", "K", "P", "B", "H", "H", "U", "AS", "AH", "-", "-", "-", "-", "-", "-", "-"],
+  m10: ["B", "K", "-", "S", "H", "D", "S", "B", "P", "S", "H", "U", "AS", "AH", "-", "-", "-", "-", "-", "-", "-"],
+  m11: ["H", "B", "H", "H", "H", "K", "P", "B", "AS", "H", "H", "U", "S", "AH", "-", "-", "-", "-", "-", "-", "-"],
+  m12: ["H", "B", "H", "H", "H", "P", "K", "B", "H", "H", "H", "U", "H", "AH", "-", "-", "-", "-", "-", "-", "-"],
+  m13: ["H", "B", "H", "H", "H", "H", "P", "B", "K", "H", "H", "U", "H", "AH", "-", "-", "-", "-", "-", "-", "-"],
+  m14: ["H", "B", "H", "H", "H13", "K", "P", "N", "-", "H", "H", "U", "B", "AH", "-", "-", "-", "-", "-", "-", "-"],
+  m15: ["H", "B", "H", "H", "U", "K", "P", "B", "AH", "H", "H", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-"],
 };
 
 // ------------------------------------------------------------
@@ -236,7 +263,7 @@ function bauen() {
   let zuweisungen = 0;
   for (const m of MITARBEITER) {
     const jetons = PLAN[m.id];
-    if (jetons.length !== 14) throw new Error(`${m.nr} : ${jetons.length} jetons au lieu de 14`);
+    if (jetons.length !== TAGE.length) throw new Error(`${m.nr} : ${jetons.length} jetons au lieu de ${TAGE.length}`);
     const zellen = Object.entries(m.zellen).map(([k, [bs, ziel]]) => ({ k, bs, ziel }));
     const zelle = (k) => { const z = zellen.find((x) => x.k === k); if (!z) throw new Error(`${m.nr} : cellule ${k} inconnue`); return z; };
     const sonder = []; const abwesenheit = []; const buero = []; const ausgleich = [];
@@ -726,8 +753,14 @@ const datensatz = {
   // 08.10.2026 · LAUF 3 : la fenêtre nomme ses dimanches et ses samedis dans le SOL. Avant, le
   // banc et la dérivation les recopiaient chacun de son côté, et un changement de fenêtre laissait
   // deux listes derrière lui. Une valeur, un écrivain.
-  periode: { von: TAGE[0], bis: TAGE[TAGE.length - 1], monate: ["2026-11", "2026-12"], tage: 14,
+  periode: { von: TAGE[0], bis: TAGE[TAGE.length - 1], monate: ["2026-11", "2026-12"], tage: TAGE.length,
     sonntage: [...SONNTAGE], samstage: [...SAMSTAGE] },
+  // 11.10.2026 · LAUF 4 : la fenêtre du LAUF 3, MOT POUR MOT telle que `periode` la disait le 08.10.
+  // C'est celle du Drehbuch v3 (DREHBUCH-14-TAGE.json), que les lots de conversion K5 et K6
+  // convertissent jour par jour : elle ne doit pas bouger quand la fenêtre du monde s'allonge.
+  periodeLauf3: { von: TAGE_LAUF3[0], bis: TAGE_LAUF3[TAGE_LAUF3.length - 1], monate: ["2026-11", "2026-12"], tage: TAGE_LAUF3.length,
+    sonntage: [...SONNTAGE].filter((d) => TAGE_LAUF3.includes(d)), samstage: [...SAMSTAGE].filter((d) => TAGE_LAUF3.includes(d)) },
+  baustellenEnde: BAUSTELLEN_ENDE,
   phasen: PHASEN, abschnitte: ABSCHNITTE,
   regeln: { arrondi_lohnkonfig: "none", nurBestaetigt: true, taux_multiples_de: 0.4, dokumentRegel: "auch_fehlend" },
   profile: [

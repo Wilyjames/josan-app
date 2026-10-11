@@ -2,8 +2,27 @@
   "_": "VT2609 · le SOL du cahier V10 complet sur 14 jours (docs/AUTOPILOT/VT2609/CAHIER-V10-14-TAGE.md), GÉNÉRÉ par generieren.mjs — ne pas éditer à la main : la spécification est dans le générateur, ce fichier est son dépliage. Les cibles sont celles du cahier ; les minutes des Ausgleich et les deltas des Schichten justierbar sont DÉRIVÉS par _orakel-ableiten.test.js.",
   "lauf": "VT2609",
   "runId": "VT2609-V10-360-14T",
-  "erzeugt": "2026-10-08",
+  "erzeugt": "2026-10-11",
   "periode": {
+    "von": "2026-11-26",
+    "bis": "2026-12-16",
+    "monate": [
+      "2026-11",
+      "2026-12"
+    ],
+    "tage": 21,
+    "sonntage": [
+      "2026-11-29",
+      "2026-12-06",
+      "2026-12-13"
+    ],
+    "samstage": [
+      "2026-11-28",
+      "2026-12-05",
+      "2026-12-12"
+    ]
+  },
+  "periodeLauf3": {
     "von": "2026-11-26",
     "bis": "2026-12-09",
     "monate": [
@@ -20,6 +39,7 @@
       "2026-12-05"
     ]
   },
+  "baustellenEnde": "2026-12-09",
   "phasen": [
     {
       "id": "A1",
@@ -38,6 +58,12 @@
       "name": "EXPLIQUER ET CLÔTURER",
       "von": "2026-12-06",
       "bis": "2026-12-09"
+    },
+    {
+      "id": "A4",
+      "name": "FINIR ET RECOMMENCER",
+      "von": "2026-12-10",
+      "bis": "2026-12-16"
     }
   ],
   "abschnitte": [
@@ -2786,7 +2812,7 @@
   "kalender": {
     "_": "Le jour par jour du cahier (BB bis), déplié par le générateur : pas de série, chaque Schicht est nommée. `justierbar` + `delta` et `ausgleich[].minuten` sont les deux inconnues par cellule que la dérivation résout.",
     "von": "2026-11-26",
-    "bis": "2026-12-09",
+    "bis": "2026-12-16",
     "mitarbeiter": {
       "m01": {
         "serie": null,

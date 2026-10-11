@@ -251,11 +251,14 @@ export async function weltBauen() {
       //  donc intact, et le covoiturage part de la porte du logement.
       const BEWOHNER = { "vt2609-uk-01": ["m06", "m09", "m10"], "vt2609-uk-02": ["m08", "m11"],
         "vt2609-uk-03": ["m12", "m13"], "vt2609-uk-04": ["m07", "m14", "m15"] };
+      // 11.10.2026 · LAUF 4 : le séjour finit avec le CHANTIER (le 09.12), et non avec la fenêtre.
+      // Les deux coïncidaient sur quatorze jours ; sur vingt et un, `periode.bis` aurait gardé
+      // chaque lit une semaine de trop, et l'Auszug de la troisième semaine n'aurait rien eu à clore.
       for (const maId of BEWOHNER[u.id] || []) {
         const ma = maVon(maId);
         await unterkunftRepository.belegen(neu.id, {
           maId: ma.id, name: ma.name, von: DATENSATZ.periode.von,
-          bis: ma.austritt || DATENSATZ.periode.bis, bett: `${ma.testRolle}`,
+          bis: ma.austritt || DATENSATZ.baustellenEnde, bett: `${ma.testRolle}`,
         }, AKTEURE.unterkunft.name);
       }
     }
