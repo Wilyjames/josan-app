@@ -126,10 +126,45 @@ const frist = (ms) => {
   return Number.isFinite(n) && n > 0 ? Math.min(900_000, Math.max(30_000, n)) : FRIST_MS;
 };
 
+// ============================================================
+//  LAUF 3 · jour 1 (08.10.2026) — LA CAUSE DE L'INCONNU SE DISTINGUE.
+//
+//  Le worktree du lauf n'a pas de `.env` (il est ignoré par git, donc un
+//  worktree ne le reçoit jamais : « un worktree n'est pas un arbre complet »).
+//  `refs.staging` valait donc `undefined`, et la mesure du volume mourait sur
+//  « monde "staging" inconnu — attendu production ou staging » : un message
+//  qui NOMME comme inconnu un monde qui est précisément l'un des deux
+//  attendus. Le nom était bon, c'est le FICHIER qui manquait ; la phrase
+//  envoyait chercher la faute là où elle n'était pas.
+//
+//  Le repli par l'environnement (plus haut, 24.09) avait déjà été ajouté pour
+//  ce cas, mais le message, lui, accusait toujours le monde.
+//
+//  Maintenant les deux causes se disent séparément : un nom hors des deux
+//  mondes est un nom fautif ; un nom juste sans adresse est une SOURCE
+//  ABSENTE, et le message dit quel fichier, à quelle racine, et quelles clefs
+//  y sont attendues.
+// ============================================================
+/** Les deux seuls noms de monde. Un nom hors de cette liste est une faute d'appel. */
+export const MONDES = ["production", "staging"];
+
+/** Pur : le motif du refus pour un nom de monde sans adresse lisible. */
+export function motifMondeSansAdresse(env, racine = repo) {
+  if (!MONDES.includes(env)) {
+    return `monde « ${env} » inconnu — attendu ${MONDES.join(" ou ")}`;
+  }
+  const clefs = env === "production"
+    ? "VITE_SUPABASE_URL_PRODUKTION (ou VITE_SUPABASE_URL)"
+    : "VITE_SUPABASE_URL_STAGING (ou VITE_SUPABASE_URL dans .env.staging)";
+  return `monde « ${env} » sans adresse : le nom est bon, c'est la SOURCE qui manque.`
+    + ` Aucun ${clefs} lisible dans ${racine}/.env, ni dans l'environnement.`
+    + ` Un worktree n'hérite pas du .env du dépôt (il est ignoré par git) : copies-y celui de l'arbre principal.`;
+}
+
 /** Une requête sur un monde nommé. Le rouge DIT le monde et le code. */
 export async function sql(env, query, { fristMs = FRIST_MS } = {}) {
   const ref = refs[env];
-  if (!ref) throw new Error(`monde « ${env} » inconnu — attendu production ou staging, et .env doit porter son adresse`);
+  if (!ref) throw new Error(motifMondeSansAdresse(env));
   const r = await fetch(`https://api.supabase.com/v1/projects/${ref}/database/query`, {
     method: "POST",
     headers: { Authorization: `Bearer ${jeton()}`, "Content-Type": "application/json" },
