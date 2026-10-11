@@ -115,6 +115,38 @@
    "text": "Administrator ouvre l'écran « Material-QR » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-07|k10-verwaltung-refus-kraftstoff#deckung",
+   "tag": "2026-12-07",
+   "uhr": "2026-12-07T09:12",
+   "akteur": {
+    "profil": "verwaltung",
+    "konto": "p-rolle-verwaltung"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#verwaltung/tore/zu/kraftstoff",
+   "tor": "kraftstoffRepository.ablehnen",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Verwaltung“ darf im Bereich „Kraftstoff“ nicht schreiben"
+   },
+   "lesen": [
+    {
+     "profil": "verwaltung",
+     "schirm": "lage",
+     "anker": "lage"
+    }
+   ],
+   "deckt": [
+    "ansicht:lage",
+    "tor:kraftstoffRepository.ablehnen"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Verwaltung essaie kraftstoffRepository.ablehnen (domaine kraftstoff) depuis « lage » : refusé."
+  },
+  {
    "id": "2026-12-07|k10-qm-postfach#deckung",
    "tag": "2026-12-07",
    "uhr": "2026-12-07T09:30",
@@ -278,6 +310,38 @@
    ],
    "kontrollen": [],
    "text": "Administrator ouvre l'écran « Kfz-Kosten » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-12-07|k10-verwaltung-refus-einsatz-freigabe#deckung",
+   "tag": "2026-12-07",
+   "uhr": "2026-12-07T11:18",
+   "akteur": {
+    "profil": "verwaltung",
+    "konto": "p-rolle-verwaltung"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#verwaltung/tore/zu/einsatz_freigabe",
+   "tor": "verwaltungRepository.einsatzFreigabeEntscheiden",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Verwaltung“ darf im Bereich „Einsatz-Freigabe zurücknehmen“ nicht schreiben"
+   },
+   "lesen": [
+    {
+     "profil": "verwaltung",
+     "schirm": "plan",
+     "anker": "plan"
+    }
+   ],
+   "deckt": [
+    "ansicht:plan",
+    "tor:verwaltungRepository.einsatzFreigabeEntscheiden"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Verwaltung essaie verwaltungRepository.einsatzFreigabeEntscheiden (domaine einsatz_freigabe) depuis « plan » : refusé."
   },
   {
    "id": "2026-12-07|k10-qm-showroom#deckung",

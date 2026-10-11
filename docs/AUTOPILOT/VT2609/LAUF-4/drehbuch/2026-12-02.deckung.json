@@ -59,6 +59,38 @@
    "text": "Administrator ouvre l'écran « Kosten-Zuordnung » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-02|k10-verwaltung-refus-durchfuehrung#deckung",
+   "tag": "2026-12-02",
+   "uhr": "2026-12-02T08:42",
+   "akteur": {
+    "profil": "verwaltung",
+    "konto": "p-rolle-verwaltung"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#verwaltung/tore/zu/durchfuehrung",
+   "tor": "durchfuehrungRepository.alleDurchgefuehrt",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Verwaltung“ darf im Bereich „Durchführung“ nicht schreiben"
+   },
+   "lesen": [
+    {
+     "profil": "verwaltung",
+     "schirm": "plan",
+     "anker": "plan"
+    }
+   ],
+   "deckt": [
+    "ansicht:plan",
+    "tor:durchfuehrungRepository.alleDurchgefuehrt"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Verwaltung essaie durchfuehrungRepository.alleDurchgefuehrt (domaine durchfuehrung) depuis « plan » : refusé."
+  },
+  {
    "id": "2026-12-02|k10-qm-berichte#deckung",
    "tag": "2026-12-02",
    "uhr": "2026-12-02T09:00",
@@ -222,6 +254,38 @@
    ],
    "kontrollen": [],
    "text": "Administrator ouvre l'écran « ADAC » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-12-02|k10-verwaltung-refus-qm-freigabe#deckung",
+   "tag": "2026-12-02",
+   "uhr": "2026-12-02T10:48",
+   "akteur": {
+    "profil": "verwaltung",
+    "konto": "p-rolle-verwaltung"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#verwaltung/tore/zu/qm_freigabe",
+   "tor": "qmFreigabeRepository.freigabeErteilen",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Verwaltung“ darf im Bereich „QM-Freigabe der Vorlagen“ nicht schreiben"
+   },
+   "lesen": [
+    {
+     "profil": "verwaltung",
+     "schirm": "abweichungen",
+     "anker": "abweichungen"
+    }
+   ],
+   "deckt": [
+    "ansicht:abweichungen",
+    "tor:qmFreigabeRepository.freigabeErteilen"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Verwaltung essaie qmFreigabeRepository.freigabeErteilen (domaine qm_freigabe) depuis « abweichungen » : refusé."
   },
   {
    "id": "2026-12-02|k10-qm-loehne#deckung",

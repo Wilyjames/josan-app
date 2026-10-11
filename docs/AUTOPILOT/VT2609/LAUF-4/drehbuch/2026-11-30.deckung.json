@@ -31,6 +31,38 @@
    "text": "Administrator ouvre l'écran « Ziele » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-11-30|k10-verwaltung-refus-plan#deckung",
+   "tag": "2026-11-30",
+   "uhr": "2026-11-30T08:30",
+   "akteur": {
+    "profil": "verwaltung",
+    "konto": "p-rolle-verwaltung"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#verwaltung/tore/zu/plan",
+   "tor": "planungRepository.planKonfliktWahlSetzen",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Verwaltung“ darf im Bereich „Einsatztabelle“ nicht schreiben"
+   },
+   "lesen": [
+    {
+     "profil": "verwaltung",
+     "schirm": "plan",
+     "anker": "plan"
+    }
+   ],
+   "deckt": [
+    "ansicht:plan",
+    "tor:planungRepository.planKonfliktWahlSetzen"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Verwaltung essaie planungRepository.planKonfliktWahlSetzen (domaine plan) depuis « plan » : refusé."
+  },
+  {
    "id": "2026-11-30|k10-qm-assistent#deckung",
    "tag": "2026-11-30",
    "uhr": "2026-11-30T08:48",
@@ -194,6 +226,38 @@
    ],
    "kontrollen": [],
    "text": "Administrator ouvre l'écran « Fahrzeugpostfach » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-11-30|k10-verwaltung-refus-notation#deckung",
+   "tag": "2026-11-30",
+   "uhr": "2026-11-30T10:36",
+   "akteur": {
+    "profil": "verwaltung",
+    "konto": "p-rolle-verwaltung"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#verwaltung/tore/zu/notation",
+   "tor": "notationRepository.bewertungHinzufuegen",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Verwaltung“ darf im Bereich „Bewertungen & Schuldfrage“ nicht schreiben"
+   },
+   "lesen": [
+    {
+     "profil": "verwaltung",
+     "schirm": "lage",
+     "anker": "lage"
+    }
+   ],
+   "deckt": [
+    "ansicht:lage",
+    "tor:notationRepository.bewertungHinzufuegen"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Verwaltung essaie notationRepository.bewertungHinzufuegen (domaine notation) depuis « lage » : refusé."
   },
   {
    "id": "2026-11-30|k10-qm-psakleidung#deckung",

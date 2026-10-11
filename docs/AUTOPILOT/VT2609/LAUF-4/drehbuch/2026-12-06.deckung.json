@@ -87,6 +87,38 @@
    "text": "Administrator ouvre l'écran « Kraftstoff » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-06|k10-verwaltung-refus-ziele#deckung",
+   "tag": "2026-12-06",
+   "uhr": "2026-12-06T09:06",
+   "akteur": {
+    "profil": "verwaltung",
+    "konto": "p-rolle-verwaltung"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#verwaltung/tore/zu/ziele",
+   "tor": "koordinationRepository.zielLoeschen",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Verwaltung“ darf im Bereich „Tages- & Wochenziele“ nicht schreiben"
+   },
+   "lesen": [
+    {
+     "profil": "verwaltung",
+     "schirm": "lage",
+     "anker": "lage"
+    }
+   ],
+   "deckt": [
+    "ansicht:lage",
+    "tor:koordinationRepository.zielLoeschen"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Verwaltung essaie koordinationRepository.zielLoeschen (domaine ziele) depuis « lage » : refusé."
+  },
+  {
    "id": "2026-12-06|k10-qm-bilanz#deckung",
    "tag": "2026-12-06",
    "uhr": "2026-12-06T09:24",
@@ -250,6 +282,38 @@
    ],
    "kontrollen": [],
    "text": "Administrator ouvre l'écran « Versicherung » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-12-06|k10-verwaltung-refus-verlauf#deckung",
+   "tag": "2026-12-06",
+   "uhr": "2026-12-06T11:12",
+   "akteur": {
+    "profil": "verwaltung",
+    "konto": "p-rolle-verwaltung"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#verwaltung/tore/zu/verlauf",
+   "tor": "verlaufRepository.richtigstellen",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Verwaltung“ darf im Bereich „Verlauf richtigstellen“ nicht schreiben (porte verlaufRepository.richtigstellen, darfSchreiben)"
+   },
+   "lesen": [
+    {
+     "profil": "verwaltung",
+     "schirm": "lage",
+     "anker": "lage"
+    }
+   ],
+   "deckt": [
+    "ansicht:lage",
+    "tor:verlaufRepository.richtigstellen"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Verwaltung essaie verlaufRepository.richtigstellen (domaine verlauf) depuis « lage » : refusé."
   },
   {
    "id": "2026-12-06|k10-qm-konto#deckung",

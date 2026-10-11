@@ -87,6 +87,38 @@
    "text": "Administrator ouvre l'écran « Wochenbilanz » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-04|k10-verwaltung-refus-fuhrpark#deckung",
+   "tag": "2026-12-04",
+   "uhr": "2026-12-04T08:54",
+   "akteur": {
+    "profil": "verwaltung",
+    "konto": "p-rolle-verwaltung"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#verwaltung/tore/zu/fuhrpark",
+   "tor": "fuhrparkRepository.einstellungenSpeichern",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Verwaltung“ darf im Bereich „Fuhrpark“ nicht schreiben"
+   },
+   "lesen": [
+    {
+     "profil": "verwaltung",
+     "schirm": "fzversicherung",
+     "anker": "fzversicherung"
+    }
+   ],
+   "deckt": [
+    "ansicht:fzversicherung",
+    "tor:fuhrparkRepository.einstellungenSpeichern"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Verwaltung essaie fuhrparkRepository.einstellungenSpeichern (domaine fuhrpark) depuis « fzversicherung » : refusé."
+  },
+  {
    "id": "2026-12-04|k10-qm-plan#deckung",
    "tag": "2026-12-04",
    "uhr": "2026-12-04T09:12",
@@ -250,6 +282,38 @@
    ],
    "kontrollen": [],
    "text": "Administrator ouvre l'écran « Ereignisse » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-12-04|k10-verwaltung-refus-entscheidung-vorschlag#deckung",
+   "tag": "2026-12-04",
+   "uhr": "2026-12-04T11:00",
+   "akteur": {
+    "profil": "verwaltung",
+    "konto": "p-rolle-verwaltung"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#verwaltung/tore/zu/entscheidung_vorschlag",
+   "tor": "entscheidungRepository.korrigieren",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Verwaltung“ darf im Bereich „Entscheidungen vorschlagen & berichtigen“ nicht schreiben"
+   },
+   "lesen": [
+    {
+     "profil": "verwaltung",
+     "schirm": "lage",
+     "anker": "lage"
+    }
+   ],
+   "deckt": [
+    "ansicht:lage",
+    "tor:entscheidungRepository.korrigieren"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Verwaltung essaie entscheidungRepository.korrigieren (domaine entscheidung_vorschlag) depuis « lage » : refusé."
   },
   {
    "id": "2026-12-04|k10-qm-dokumentation#deckung",

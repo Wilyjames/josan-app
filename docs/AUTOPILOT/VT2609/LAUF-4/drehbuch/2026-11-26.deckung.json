@@ -259,6 +259,38 @@
    "text": "Administrator ouvre l'écran « Fahrgemeinschaft » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-11-26|k10-verwaltung-refus-tankbeleg-zuordnung#deckung",
+   "tag": "2026-11-26",
+   "uhr": "2026-11-26T10:12",
+   "akteur": {
+    "profil": "verwaltung",
+    "konto": "p-rolle-verwaltung"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#verwaltung/tore/zu/tankbeleg_zuordnung",
+   "tor": "lnManagementRepository.tankbelegZuordnen",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Verwaltung“ darf im Bereich „Tankbeleg zuordnen“ nicht schreiben"
+   },
+   "lesen": [
+    {
+     "profil": "verwaltung",
+     "schirm": "lage",
+     "anker": "lage"
+    }
+   ],
+   "deckt": [
+    "ansicht:lage",
+    "tor:lnManagementRepository.tankbelegZuordnen"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Verwaltung essaie lnManagementRepository.tankbelegZuordnen (domaine tankbeleg_zuordnung) depuis « lage » : refusé."
+  },
+  {
    "id": "2026-11-26|k10-qm-fzliste#deckung",
    "tag": "2026-11-26",
    "uhr": "2026-11-26T10:30",
