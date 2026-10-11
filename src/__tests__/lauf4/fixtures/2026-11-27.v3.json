@@ -1,0 +1,236 @@
+{
+  "tag": "2026-11-27",
+  "quelle": "v3",
+  "_note": "Gestes d'ESSAI du joueur du banc (lot K2) : le second jour prouve qu'un jour se rejoue depuis l'instantané de la veille.",
+  "gesten": [
+    {
+      "tag": "2026-11-27",
+      "quelle": "v3",
+      "herkunft": "src/__tests__/lauf4/fixtures (geste d'essai du banc K2)",
+      "banc": {
+        "spielbar": true
+      },
+      "ecran": {
+        "spielbar": true
+      },
+      "id": "2026-11-27|einsatzleiter|schicht-setzen|M01-B01",
+      "uhr": "2026-11-27T06:00",
+      "akteur": {
+        "profil": "einsatzleiter",
+        "konto": "p-vt2609-einsatzleiter"
+      },
+      "tor": "planungRepository.writeWeekZusammengefuehrt",
+      "eingabe": {
+        "maId": "m01",
+        "baustelle": "B01",
+        "von": "06:00",
+        "bis": "18:00",
+        "funktion": "150 SA"
+      },
+      "erwartet": {
+        "ergebnis": "ok"
+      },
+      "lesen": [
+        {
+          "profil": "einsatzleiter",
+          "schirm": "wochenplan",
+          "anker": "wochenplan.zeile",
+          "wert": "06:00-18:00",
+          "ref": {
+            "maId": "m01",
+            "baustelle": "B01"
+          }
+        }
+      ],
+      "kontrollen": [
+        "GOOD ACTOR",
+        "IDEMPOTENCE"
+      ],
+      "deckt": [
+        "tor:planungRepository.writeWeekZusammengefuehrt"
+      ],
+      "text": "L'Einsatzleitung pose la Schicht de M01 à B01 Frankfurt, 06:00-18:00, 150 SA"
+    },
+    {
+      "tag": "2026-11-27",
+      "quelle": "v3",
+      "herkunft": "src/__tests__/lauf4/fixtures (geste d'essai du banc K2)",
+      "banc": {
+        "spielbar": true
+      },
+      "ecran": {
+        "spielbar": true
+      },
+      "id": "2026-11-27|mitarbeiter|schicht-bestaetigen|M01",
+      "uhr": "2026-11-27T06:20",
+      "akteur": {
+        "profil": "mitarbeiter",
+        "konto": "p-vt2609-m01"
+      },
+      "tor": "bestaetigungRepository.antwort",
+      "eingabe": {
+        "baustelle": "B01",
+        "schicht": "06:00-18:00",
+        "antwort": "bestaetigt"
+      },
+      "erwartet": {
+        "ergebnis": "ok"
+      },
+      "lesen": [
+        {
+          "profil": "mitarbeiter",
+          "schirm": "plan",
+          "anker": "bestaetigung.zeile",
+          "zustand": "bestätigt"
+        }
+      ],
+      "kontrollen": [
+        "GOOD ACTOR",
+        "AUDIT"
+      ],
+      "deckt": [
+        "tor:bestaetigungRepository.antwort"
+      ],
+      "nach": [
+        "2026-11-27|einsatzleiter|schicht-setzen|M01-B01"
+      ],
+      "text": "M01 confirme sa Schicht de B01 (06:00-18:00)"
+    },
+    {
+      "tag": "2026-11-27",
+      "quelle": "v3",
+      "herkunft": "src/__tests__/lauf4/fixtures (geste d'essai du banc K2)",
+      "banc": {
+        "spielbar": true
+      },
+      "ecran": {
+        "spielbar": true
+      },
+      "id": "2026-11-27|lohn|vortag-relesen|M01",
+      "uhr": "2026-11-27T20:00",
+      "akteur": {
+        "profil": "lohn",
+        "konto": "p-vt2609-lohn"
+      },
+      "tor": null,
+      "erwartet": {
+        "ergebnis": "ok"
+      },
+      "lesen": [
+        {
+          "profil": "lohn",
+          "schirm": "buero",
+          "anker": "buero-erfassung-kalender",
+          "wert": 4,
+          "zustand": "geprüft",
+          "ref": {
+            "maId": "m01",
+            "datum": "2026-11-26"
+          }
+        },
+        {
+          "profil": "mitarbeiter",
+          "schirm": "plan",
+          "anker": "bestaetigung.zeile",
+          "zustand": "bestätigt",
+          "ref": {
+            "maId": "m01",
+            "baustelle": "B05",
+            "datum": "2026-11-26"
+          }
+        },
+        {
+          "profil": "mitarbeiter",
+          "schirm": "vorschuss",
+          "anker": ".kf-item",
+          "wert": 300,
+          "zustand": "genehmigt",
+          "ref": {
+            "maId": "m01"
+          }
+        }
+      ],
+      "kontrollen": [],
+      "deckt": [
+        "ansicht:lohn"
+      ],
+      "nach": [
+        "2026-11-27|mitarbeiter|schicht-bestaetigen|M01"
+      ],
+      "text": "La Lohn relit la veille : le Büro de M01 contrôlé, sa Schicht du 26.11 confirmée, son Vorschuss accordé"
+    },
+    {
+      "tag": "2026-11-27",
+      "quelle": "v3",
+      "herkunft": "src/__tests__/lauf4/fixtures (geste d'essai du banc K2)",
+      "banc": {
+        "spielbar": true
+      },
+      "ecran": {
+        "spielbar": true
+      },
+      "id": "2026-11-27|einsatzleiter|bestaetigung-zuruecknehmen|M01",
+      "uhr": "2026-11-27T21:00",
+      "akteur": {
+        "profil": "einsatzleiter",
+        "konto": "p-vt2609-einsatzleiter"
+      },
+      "tor": "bestaetigungRepository.zuruecknehmen",
+      "eingabe": {
+        "maId": "m01",
+        "grund": "LAUF 4 · Rückruf : M01 kann morgen nicht"
+      },
+      "erwartet": {
+        "ergebnis": "ok"
+      },
+      "lesen": [
+        {
+          "profil": "mitarbeiter",
+          "schirm": "plan",
+          "anker": "bestaetigung.zeile",
+          "zustand": "offen",
+          "ref": {
+            "maId": "m01",
+            "baustelle": "B01",
+            "datum": "2026-11-27"
+          }
+        },
+        {
+          "profil": "mitarbeiter",
+          "schirm": "plan",
+          "anker": "bestaetigung.zeile",
+          "zustand": "offen",
+          "ref": {
+            "maId": "m01",
+            "baustelle": "B05",
+            "datum": "2026-11-26"
+          }
+        },
+        {
+          "profil": "lohn",
+          "schirm": "lohn-monat",
+          "anker": ".lm-det",
+          "zustand": "absent",
+          "ref": {
+            "maId": "m01",
+            "monat": "2026-11"
+          }
+        }
+      ],
+      "kontrollen": [
+        "GOOD ACTOR",
+        "WRONG ACTOR",
+        "MISSING REASON",
+        "IDEMPOTENCE",
+        "AUDIT"
+      ],
+      "deckt": [
+        "tor:bestaetigungRepository.zuruecknehmen"
+      ],
+      "nach": [
+        "2026-11-27|lohn|vortag-relesen|M01"
+      ],
+      "text": "L'Einsatzleitung reprend la confirmation de M01 : la semaine entière repasse à « offen », et ses heures sortent du Lohn-Monat"
+    }
+  ]
+}

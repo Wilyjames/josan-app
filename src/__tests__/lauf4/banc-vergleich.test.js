@@ -1,0 +1,915 @@
+// ============================================================
+//  LAUF 4 · LE BANC DU COMPARATEUR (Wortlaut 540, concept §4.3).
+//
+//  Concept : docs/KONZEPT-VOLLUNTERNEHMENSTEST-LAUF-4-2026-10-11.md, §4.3.
+//  scripts/v10/lauf4/vergleich.mjs met côte à côte, pour chaque geste d'un
+//  jour, l'oracle (`erwartet`, plus le nombre lu au chemin `orakel` dans le
+//  fichier d'oracle), la ligne du banc (BEWEIS-BANC) et la ligne de l'écran
+//  (BEWEIS, format du LAUF 2), puis range le geste en PASS, A, B, C, I ou M,
+//  ou le laisse OFFEN quand un témoin manque. Un comparateur qui se trompe
+//  d'un cran fausse tout le compte rendu : c'est lui qu'on garde ici.
+//
+//  BANC PUR. Gestes, lignes de banc, lignes d'écran et oracle sont écrits
+//  dans ce fichier, synthétiques : aucun monde, aucune app, aucun réseau. La
+//  ligne de commande se joue sur un dossier temporaire, nettoyé à la fin.
+//
+//  CHAQUE FAIT A SON TÉMOIN CONTRAIRE : un banc qui ne sait dire que oui ne
+//  dit rien. Chaque classe est donc prouvée avec un cas voisin qui, lui,
+//  tombe dans une autre classe (le plus souvent PASS), et chaque classe
+//  porte un motif non vide, car c'est le motif que le compte rendu cite.
+//
+//  CE QUE LE BANC A TROUVÉ dans le comparateur : trois défauts de
+//  vergleich.mjs (une virgule seule lue comme 0, un chemin d'oracle trouvé
+//  sur le prototype, une ligne de banc sans verdict lue comme un oui). Ils
+//  sont corrigés le 11.10.2026 ; leurs cas, marqués « corrigé », les gardent.
+// ============================================================
+import { describe, it, expect, afterAll } from "vitest";
+import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, readdirSync, existsSync, statSync, rmSync } from "node:fs";
+import { join } from "node:path";
+import { tmpdir } from "node:os";
+import { spawnSync } from "node:child_process";
+import process from "node:process";
+import {
+  alsZahl, wertGleich, pfadLesen, liesJsonl, vergleicheGeste, vergleicheTag, vergleichLaufen, KLASSEN, OFFEN,
+} from "../../../scripts/v10/lauf4/vergleich.mjs";
+import { liesDrehbuch, RACINE } from "../../../scripts/v10/lauf4/geste-schema.mjs";
+
+const TMP = mkdtempSync(join(tmpdir(), "lauf4-vergleich-"));
+afterAll(() => {
+  try { rmSync(TMP, { recursive: true, force: true }); } catch { /* le dossier temporaire part avec la machine */ }
+});
+
+const SCRIPT = join(RACINE, "scripts", "v10", "lauf4", "vergleich.mjs");
+
+// ------------------------------------------------------------
+//  Les données synthétiques
+// ------------------------------------------------------------
+const TAG = "2026-11-26";
+const ID = `${TAG}|lohn|vorschuss-buchen|M01`;
+const ID_R = `${TAG}|mitarbeiter|vorschuss-fremd|M02`;
+const ID_L = `${TAG}|mitarbeiter|vorschuss-lesen|M01`;
+const WAS = "Vorschuss M01";
+
+/** Un oracle synthétique : des nombres à des chemins, un tableau, un null. */
+const ORAKEL = {
+  vorschuss: { m01: 300, m02: 150 },
+  stunden: { m01: 5.5 },
+  liste: [{ betrag: 12.5 }, { betrag: 7 }],
+};
+
+/** Un geste : la Lohn bucht 300 € de Vorschuss, que l'oracle cite à vorschuss.m01. */
+const geste = (extra = {}) => ({
+  id: ID, tag: TAG, uhr: `${TAG}T09:00`, quelle: "v3",
+  akteur: { profil: "lohn", konto: "p-vt2609-lohn" },
+  tor: "vorschussRepository.buchen",
+  eingabe: { maId: "m01", betrag: 300 },
+  erwartet: { ergebnis: "ok", werte: [{ was: WAS, wert: "300,00 €", orakel: "vorschuss.m01" }] },
+  deckt: ["funktion:BE|lohn|vorschuss-buchen"],
+  text: "La Lohn bucht un Vorschuss de 300 € pour M01",
+  ...extra,
+});
+/** Un refus attendu sous un mauvais rôle, sans valeur. */
+const gesteRefus = (extra = {}) => geste({
+  id: ID_R, uhr: `${TAG}T09:30`, akteur: { profil: "mitarbeiter", konto: "p-vt2609-m02" },
+  erwartet: { ergebnis: "refus", motif: "mauvais rôle" }, deckt: ["tor:vorschussRepository.buchen"],
+  text: "M02 tente de buchen un Vorschuss de M01", ...extra,
+});
+/** Une lecture (tor null) qui cite l'oracle à stunden.m01. */
+const gesteLesen = (extra = {}) => geste({
+  id: ID_L, uhr: `${TAG}T10:00`, akteur: { profil: "mitarbeiter", konto: "p-vt2609-m01" }, tor: null,
+  lesen: [{ profil: "mitarbeiter", schirm: "antraege", anker: "antrag-zeile", wert: "300,00 €" }],
+  erwartet: { ergebnis: "ok", werte: [{ was: "Stunden M01", wert: "5,5 h", orakel: "stunden.m01" }] },
+  deckt: ["funktion:BE|mitarbeiter|vorschuss-lesen"], text: "M01 relit ses Stunden", ...extra,
+});
+
+/** La ligne du banc, telle que `gesteSpielen` l'écrit (spieler.mjs) : verdict, motif, ergebnis, werte. */
+const bancZeile = (extra = {}) => ({
+  id: ID, tag: TAG, uhr: `${TAG}T09:00`, quelle: "v3", tor: "vorschussRepository.buchen",
+  akteur: { profil: "lohn", konto: "p-vt2609-lohn", drole: "lohn" }, kette: null, glied: null, welt: "MEM",
+  verdict: "PASS", motif: null,
+  ergebnis: { erwartet: "ok", erhalten: "ok", motif: null, art: "ok", motifErwartet: null, nachlauf: null },
+  kontrollen: [], lesen: [],
+  werte: [{ was: WAS, soll: "300,00 €", orakel: "vorschuss.m01", wert: 300, ok: true, quelle: "vorschuss", motif: null }],
+  dauer_ms: 12, ...extra,
+});
+const bancRefus = (extra = {}) => bancZeile({
+  id: ID_R, uhr: `${TAG}T09:30`, akteur: { profil: "mitarbeiter", konto: "p-vt2609-m02", drole: "mitarbeiter" },
+  ergebnis: { erwartet: "refus", erhalten: "refus", motif: "mauvais rôle", art: "refus", motifErwartet: "mauvais rôle", nachlauf: null },
+  werte: [], ...extra,
+});
+const bancLesen = (extra = {}) => bancZeile({
+  id: ID_L, uhr: `${TAG}T10:00`, tor: null, akteur: { profil: "mitarbeiter", konto: "p-vt2609-m01", drole: "mitarbeiter" },
+  ergebnis: null,
+  werte: [{ was: "Stunden M01", soll: "5,5 h", orakel: "stunden.m01", wert: 5.5, ok: true, quelle: "antraege", motif: null }],
+  ...extra,
+});
+
+/** La ligne de l'écran : format du LAUF 2 (id, statut, grund, lu…) plus ergebnis, basis, werte. */
+const ecranZeile = (extra = {}) => ({
+  id: ID, tag: TAG, profil_geste: "lohn", spieler: "lohn", rezept: "rz-lohn-vorschuss", familie: "vorschuss",
+  text: "La Lohn bucht un Vorschuss de 300 € pour M01", ref: { maId: "m01" }, params: { maId: "m01", betrag: 300 },
+  statut: "PASS", grund: "", lu: { gefunden: true, texte: null, zeilen: ["Vorschuss 300,00 € GEBUCHT"], absage: null },
+  assertions: [{ ok: true, phrase: `${ID} : PASS` }], exit: 0, dauer_s: 11, zeit: "2026-11-26T09:00:12.000Z",
+  ergebnis: "ok", basis: { ergebnis: "ok" }, werte: [{ was: WAS, wert: "300,00 €" }],
+  ...extra,
+});
+const ecranRefus = (extra = {}) => ecranZeile({
+  id: ID_R, ergebnis: "refus", basis: { ergebnis: "refus" }, werte: [], ...extra,
+});
+const ecranLesen = (extra = {}) => ecranZeile({
+  id: ID_L, ergebnis: undefined, basis: undefined, werte: [{ was: "Stunden M01", wert: "5,5 h" }], ...extra,
+});
+
+/** Les trois témoins d'un geste. `null` dit « pas de ligne » (un Map rend undefined, le comparateur traite les deux). */
+const urteil = (g = geste(), b = bancZeile(), e = ecranZeile(), o = ORAKEL) => vergleicheGeste(g, b, e, o);
+
+/** Une classe attendue : la classe, l'état, un motif non vide, et (si dit) un morceau de ce motif. */
+function erwarte(z, klasse, muster) {
+  expect(z.klasse, z.motif).toBe(klasse);
+  expect(z.stand).toBe(klasse === null ? OFFEN : klasse);
+  expect(typeof z.motif).toBe("string");
+  expect(z.motif.trim().length).toBeGreaterThan(0);
+  if (muster) expect(z.motif).toMatch(muster);
+  return z;
+}
+
+// ------------------------------------------------------------
+//  ① Les valeurs
+// ------------------------------------------------------------
+describe("LAUF 4 · comparateur · les valeurs (alsZahl, wertGleich)", () => {
+  it("① alsZahl lit le format allemand, le point décimal, l'unité et le moins typographique", () => {
+    expect(alsZahl("300,00 €")).toBe(300);
+    expect(alsZahl("1.943,72")).toBe(1943.72);
+    expect(alsZahl("1943.72")).toBe(1943.72);
+    expect(alsZahl("5,5")).toBe(5.5);
+    expect(alsZahl("5,5 h")).toBe(5.5);
+    expect(alsZahl("12 Std.")).toBe(12);
+    expect(alsZahl("−5,5")).toBe(-5.5);
+    expect(alsZahl(300)).toBe(300);
+  });
+
+  it("② alsZahl rend null pour tout ce qui n'est pas un nombre (témoin contraire du ①)", () => {
+    for (const kein of ["bestätigt", "", "13:00-19:00", "2026-11-26", "100 SI", "EUR", null, undefined, NaN, Infinity, true, {}])
+      expect(alsZahl(kein), String(kein)).toBeNull();
+  });
+
+  it("③ wertGleich : « 300,00 € » égale 300, « 1.943,72 » égale 1943.72, « 5,5 » égale 5.5", () => {
+    expect(wertGleich("300,00 €", 300)).toBe(true);
+    expect(wertGleich(300, "300,00 €")).toBe(true);
+    expect(wertGleich("1.943,72", 1943.72)).toBe(true);
+    expect(wertGleich("1.943,72", "1943.72")).toBe(true);
+    expect(wertGleich("5,5", 5.5)).toBe(true);
+    expect(wertGleich("5,5 h", "5,50")).toBe(true);
+    expect(wertGleich(0, "0,00")).toBe(true);
+  });
+
+  it("④ wertGleich : « bestätigt » égale « Bestätigt » (casse, espaces, forme Unicode)", () => {
+    expect(wertGleich("bestätigt", "Bestätigt")).toBe(true);
+    expect(wertGleich("  Bestätigt ", "bestätigt")).toBe(true);
+    expect(wertGleich("Schicht  bestätigt", "schicht bestätigt")).toBe(true);
+    expect(wertGleich("bestätigt", "bestätigt")).toBe(true);
+  });
+
+  it("⑤ wertGleich : 300 n'égale pas 301, « 300,01 € » n'égale pas 300, un mot n'égale pas un autre", () => {
+    expect(wertGleich(300, 301)).toBe(false);
+    expect(wertGleich("300,01 €", 300)).toBe(false);
+    expect(wertGleich(300, "300,01 €")).toBe(false);
+    expect(wertGleich("1.943,72", "1.943,73")).toBe(false);
+    expect(wertGleich("5,5", "5,6")).toBe(false);
+    expect(wertGleich("bestätigt", "offen")).toBe(false);
+    expect(wertGleich("bestätigt", 300)).toBe(false);
+  });
+
+  it("⑥ wertGleich : null n'égale que null", () => {
+    expect(wertGleich(null, null)).toBe(true);
+    for (const autre of [0, "", "0,00", "bestätigt", false, 300]) {
+      expect(wertGleich(null, autre), String(autre)).toBe(false);
+      expect(wertGleich(autre, null), String(autre)).toBe(false);
+    }
+  });
+
+  // CORRIGÉ 1 (vergleich.mjs, ligne 68 : `/^[+-]?[\d.,]+$/` accepte une chaîne sans aucun chiffre ;
+  // ligne 71 : « , » devient « » puis Number("") vaut 0).
+  // Entrée : alsZahl(",") et wertGleich(",", 0).
+  // Attendu : null et false (« , » n'est pas un nombre). Obtenu : 0 et true : un écran qui affiche
+  // une virgule seule égalerait un montant de 0.
+  it("⑦ corrigé : alsZahl(\",\") rend null, pas 0", () => {
+    expect(alsZahl(",")).toBeNull();
+    expect(wertGleich(",", 0)).toBe(false);
+  });
+});
+
+// ------------------------------------------------------------
+//  ② Le chemin d'oracle
+// ------------------------------------------------------------
+describe("LAUF 4 · comparateur · pfadLesen", () => {
+  const o = { vorschuss: { m01: 300, leer: null }, liste: [{ betrag: 12.5 }, { betrag: 7 }] };
+
+  it("① un chemin à points (ou à barres) lit la valeur, un sous-objet se lit entier", () => {
+    expect(pfadLesen(o, "vorschuss.m01")).toEqual({ gefunden: true, wert: 300 });
+    expect(pfadLesen(o, "vorschuss/m01")).toEqual({ gefunden: true, wert: 300 });
+    expect(pfadLesen(o, "vorschuss")).toEqual({ gefunden: true, wert: o.vorschuss });
+  });
+
+  it("② un indice de tableau se lit en crochets ou en point", () => {
+    expect(pfadLesen(o, "liste[1].betrag")).toEqual({ gefunden: true, wert: 7 });
+    expect(pfadLesen(o, "liste.0.betrag")).toEqual({ gefunden: true, wert: 12.5 });
+  });
+
+  it("③ un chemin absent rend gefunden false, quelle que soit la raison de l'absence", () => {
+    expect(pfadLesen(o, "vorschuss.m99")).toEqual({ gefunden: false, wert: undefined });
+    expect(pfadLesen(o, "stunden.m01").gefunden).toBe(false);
+    expect(pfadLesen(o, "vorschuss.m01.x").gefunden).toBe(false);
+    expect(pfadLesen(o, "liste[5].betrag").gefunden).toBe(false);
+    expect(pfadLesen(o, "").gefunden).toBe(false);
+    expect(pfadLesen(o, undefined).gefunden).toBe(false);
+    expect(pfadLesen(null, "a").gefunden).toBe(false);
+  });
+
+  it("④ un chemin qui porte null est trouvé : l'absence et le null ne se confondent pas", () => {
+    expect(pfadLesen(o, "vorschuss.leer")).toEqual({ gefunden: true, wert: null });
+    expect(pfadLesen(o, "vorschuss.nulle part").gefunden).toBe(false);
+  });
+
+  // CORRIGÉ 2 (vergleich.mjs, ligne 91 : `!(t in o)` lit aussi la chaîne des prototypes).
+  // Entrée : pfadLesen({ vorschuss: { m01: 300 } }, "vorschuss.constructor") ou (…, "toString").
+  // Attendu : { gefunden: false, wert: undefined } (l'oracle ne porte pas ce chemin, le geste doit
+  // tomber en A « chemin absent »). Obtenu : { gefunden: true, wert: [Function: Object] }.
+  it("⑤ corrigé : un chemin qui n'existe que sur le prototype n'est pas trouvé", () => {
+    const orakel = { vorschuss: { m01: 300 } };
+    expect(pfadLesen(orakel, "vorschuss.constructor").gefunden).toBe(false);
+    expect(pfadLesen(orakel, "vorschuss.toString").gefunden).toBe(false);
+  });
+});
+
+// ------------------------------------------------------------
+//  ③ Une classe par cas
+// ------------------------------------------------------------
+describe("LAUF 4 · comparateur · vergleicheGeste, une classe par cas", () => {
+  it("① PASS : banc PASS avec ergebnis ok, écran PASS, valeurs égales malgré les formats (300 / « 300,00 € »)", () => {
+    const z = erwarte(urteil(), "PASS", /égaux/);
+    expect(z.id).toBe(ID);
+    expect(z.banc).toMatchObject({ verdict: "PASS", ergebnis: "ok" });
+    expect(z.ecran).toMatchObject({ statut: "PASS", ergebnis: "ok" });
+    expect(z.orakel.ergebnis).toBe("ok");
+    expect(z.orakel.werte[0]).toMatchObject({ was: WAS, orakelGefunden: true, orakelWert: 300, soll: 300 });
+    // Le refus attendu, refusé au banc comme à l'écran, est un PASS aussi.
+    erwarte(urteil(gesteRefus(), bancRefus(), ecranRefus()), "PASS");
+    // Une lecture (tor null, pas d'ergebnis) qui cite l'oracle : PASS.
+    erwarte(urteil(gesteLesen(), bancLesen(), ecranLesen()), "PASS");
+  });
+
+  it("② A : le banc obtient « refus » là où l'oracle attend « ok » (et l'inverse)", () => {
+    // Ligne telle que le joueur du banc l'écrit : FAIL, motif repris du refus.
+    const refuse = { erwartet: "ok", erhalten: "refus", motif: "mauvais rôle", art: "refus", motifErwartet: null, nachlauf: null };
+    erwarte(urteil(geste(), bancZeile({ verdict: "FAIL", motif: "l'oracle attend « ok »", ergebnis: refuse }), ecranZeile()),
+      "A", /attend « ok », le banc obtient « refus » \(mauvais rôle\)/);
+    // Le même écart sur un banc qui s'est dit PASS : c'est le comparateur qui le voit.
+    erwarte(urteil(geste(), bancZeile({ ergebnis: refuse }), ecranZeile()), "A", /attend « ok », le banc obtient « refus »/);
+    // L'inverse : l'oracle attend un refus, le banc accepte.
+    erwarte(urteil(gesteRefus(), bancRefus({ ergebnis: { erwartet: "refus", erhalten: "ok", motif: null } }), ecranRefus()),
+      "A", /attend « refus », le banc obtient « ok »/);
+    // Témoin contraire : ok attendu, ok obtenu.
+    erwarte(urteil(), "PASS");
+  });
+
+  it("③ A : une valeur du banc diffère de l'oracle cité par `orakel` (301 contre 300)", () => {
+    const z = erwarte(urteil(geste(), bancZeile({ werte: [{ was: WAS, wert: 301, ok: false }] }), ecranZeile()),
+      "A", /Vorschuss M01/);
+    expect(z.motif).toContain("300");
+    expect(z.motif).toContain("301");
+    // Témoins contraires : 300, « 300,00 € » (même montant, autre format) passent ; 300,01 € non.
+    erwarte(urteil(geste(), bancZeile({ werte: [{ was: WAS, wert: 300 }] })), "PASS");
+    erwarte(urteil(geste(), bancZeile({ werte: [{ was: WAS, wert: "300,00 €" }] })), "PASS");
+    erwarte(urteil(geste(), bancZeile({ werte: [{ was: WAS, wert: "300,01 €" }] })), "A", /Vorschuss M01/);
+    // Le banc n'a pas lu la valeur du tout : A aussi, motif dit laquelle.
+    erwarte(urteil(geste(), bancZeile({ werte: [] })), "A", /n'a pas lu « Vorschuss M01 »/);
+  });
+
+  it("④ A : c'est l'oracle qui fait foi, pas la valeur écrite dans le geste", () => {
+    // Le geste écrit 300 mais cite vorschuss.m02 (150 dans l'oracle) ; le joueur du banc, qui compare
+    // à la valeur écrite, dit PASS en lisant 300. Le comparateur tranche contre le banc : A.
+    const g = geste({ erwartet: { ergebnis: "ok", werte: [{ was: WAS, wert: "300,00 €", orakel: "vorschuss.m02" }] } });
+    const z = erwarte(urteil(g, bancZeile({ verdict: "PASS" }), ecranZeile()), "A", /oracle 150, banc 300/);
+    expect(z.orakel.werte[0]).toMatchObject({ orakelWert: 150, soll: 150, wert: "300,00 €" });
+    // Témoin contraire : le banc lit 150 (l'oracle), le geste écrit toujours 300 : PASS côté banc.
+    erwarte(urteil(g, bancZeile({ werte: [{ was: WAS, wert: 150 }] }), ecranZeile({ werte: [{ was: WAS, wert: "150,00 €" }] })), "PASS");
+    // Sans citation d'oracle, la valeur écrite est la référence.
+    const sans = geste({ erwartet: { ergebnis: "ok", werte: [{ was: WAS, wert: "999" }] } });
+    erwarte(urteil(sans, bancZeile({ werte: [{ was: WAS, wert: 300 }] })), "A", /oracle "999", banc 300/);
+    erwarte(urteil(sans, bancZeile({ werte: [{ was: WAS, wert: 999 }] }), ecranZeile({ werte: [{ was: WAS, wert: "999" }] })), "PASS");
+  });
+
+  it("⑤ A : le chemin cité n'existe pas dans l'oracle (motif : le chemin)", () => {
+    const loin = geste({ erwartet: { ergebnis: "ok", werte: [{ was: WAS, wert: "300,00 €", orakel: "vorschuss.m99" }] } });
+    erwarte(urteil(loin), "A", /ne porte pas le chemin « vorschuss\.m99 » cité par « Vorschuss M01 »/);
+    // Témoins contraires : le chemin existe (objet, tableau en crochets) → PASS.
+    erwarte(urteil(), "PASS");
+    const tableau = geste({ erwartet: { ergebnis: "ok", werte: [{ was: "Betrag", wert: "12,50", orakel: "liste[0].betrag" }] } });
+    const lu = { werte: [{ was: "Betrag", wert: 12.5 }] };
+    erwarte(urteil(tableau, bancZeile(lu), ecranZeile({ werte: [{ was: "Betrag", wert: "12,50 €" }] })), "PASS");
+    const horsTableau = geste({ erwartet: { ergebnis: "ok", werte: [{ was: "Betrag", wert: "12,50", orakel: "liste[3].betrag" }] } });
+    erwarte(urteil(horsTableau, bancZeile(lu)), "A", /liste\[3\]\.betrag/);
+  });
+
+  it("⑥ A : le banc juge lui-même le geste FAIL (même ergebnis et valeurs égales à l'oracle)", () => {
+    erwarte(urteil(geste(), bancZeile({ verdict: "FAIL", motif: "contrôle(s) en échec : AUDIT (aucune ligne d'acte)" }), ecranZeile()),
+      "A", /juge le geste FAIL : contrôle\(s\) en échec : AUDIT/);
+    // Un FAIL sans motif reste motivé.
+    erwarte(urteil(geste(), bancZeile({ verdict: "FAIL", motif: null })), "A", /sans motif/);
+    // Témoin contraire : même ligne, verdict PASS.
+    erwarte(urteil(geste(), bancZeile({ verdict: "PASS" })), "PASS");
+  });
+
+  it("⑦ B : l'écran lit une autre valeur que le banc (200 contre 300)", () => {
+    const z = erwarte(urteil(geste(), bancZeile(), ecranZeile({ werte: [{ was: WAS, wert: "200,00 €" }] })), "B", /Vorschuss M01/);
+    expect(z.motif).toContain("200,00");
+    // Témoins contraires : l'écran relit le même montant, dans son propre format → PASS.
+    erwarte(urteil(geste(), bancZeile(), ecranZeile({ werte: [{ was: WAS, wert: "300,00 €" }] })), "PASS");
+    erwarte(urteil(geste(), bancZeile(), ecranZeile({ werte: [{ was: WAS, wert: "300" }] })), "PASS");
+    // Un centime d'écart suffit.
+    erwarte(urteil(geste(), bancZeile(), ecranZeile({ werte: [{ was: WAS, wert: "300,01 €" }] })), "B");
+  });
+
+  it("⑧ B : l'écran est FAIL (le motif de l'écran est repris)", () => {
+    const grund = "l'écran « Meine Vorschüsse » ne relit pas 300 €";
+    const e = ecranZeile({ statut: "FAIL", grund, lu: { gefunden: false, texte: null, zeilen: [], absage: null }, werte: [] });
+    erwarte(urteil(geste(), bancZeile(), e), "B", /ne relit pas ce que le banc a relu/);
+    expect(urteil(geste(), bancZeile(), e).motif).toContain(grund);
+    // Sans grund, le motif reste non vide.
+    erwarte(urteil(geste(), bancZeile(), ecranZeile({ statut: "FAIL", grund: "", werte: [] })), "B", /sans motif/);
+    // Témoin contraire : PASS.
+    erwarte(urteil(geste(), bancZeile(), ecranZeile({ statut: "PASS" })), "PASS");
+  });
+
+  it("⑨ C : le banc refuse, la base (basis.ergebnis) de l'écran accepte : le serveur laisse passer", () => {
+    const z = erwarte(urteil(gesteRefus(), bancRefus(), ecranRefus({ basis: { ergebnis: "ok" }, ergebnis: "ok" })),
+      "C", /refusé au banc, accepté à l'écran par la base : le serveur laisse passer/);
+    expect(z.ecran.ergebnis).toBe("ok");
+    // Sans essai par la base, le refus de l'action à l'écran dit la même chose, sans « par la base ».
+    const sansBasis = erwarte(urteil(gesteRefus(), bancRefus(), ecranRefus({ basis: undefined, ergebnis: "ok" })), "C", /laisse passer/);
+    expect(sansBasis.motif).not.toMatch(/par la base/);
+    // Témoin contraire : le banc refuse, la base refuse aussi → PASS.
+    erwarte(urteil(gesteRefus(), bancRefus(), ecranRefus()), "PASS");
+  });
+
+  it("⑩ C : le banc accepte, la base refuse : le serveur refuse à tort", () => {
+    erwarte(urteil(geste(), bancZeile(), ecranZeile({ basis: { ergebnis: "refus" }, ergebnis: "refus" })),
+      "C", /accepté au banc, refusé à l'écran par la base : le serveur refuse à tort/);
+    // Témoin contraire : la base accepte → PASS.
+    erwarte(urteil(geste(), bancZeile(), ecranZeile({ basis: { ergebnis: "ok" } })), "PASS");
+  });
+
+  it("⑪ C : la base tranche avant l'action de l'écran (basis.ergebnis prime sur ergebnis)", () => {
+    // Le banc refuse. L'action de l'écran dit « ok » mais l'essai par la base dit « refus » : pas de C.
+    erwarte(urteil(gesteRefus(), bancRefus(), ecranRefus({ basis: { ergebnis: "refus" }, ergebnis: "ok" })), "PASS");
+    // Et l'inverse : action « refus », base « ok » : C.
+    erwarte(urteil(gesteRefus(), bancRefus(), ecranRefus({ basis: { ergebnis: "ok" }, ergebnis: "refus" })), "C");
+  });
+
+  it("⑫ I : l'écran est BLOCKED, OHNE ou FREI (le motif nomme le statut et la cause)", () => {
+    const gruende = {
+      BLOCKED: "le lanceur n'a pas joué la recette (exit 1) : session morte",
+      OHNE: "la recette n'a pas rendu de verdict pour ce geste",
+      FREI: "sans recette : à jouer par l'agent de la voie",
+    };
+    for (const [statut, grund] of Object.entries(gruende)) {
+      const z = erwarte(urteil(geste(), bancZeile(), ecranZeile({ statut, grund, lu: null, assertions: [], ergebnis: undefined, basis: undefined, werte: undefined })),
+        "I", new RegExp(`n'a pas pu lire \\(${statut}\\)`));
+      expect(z.motif, statut).toContain(grund);
+    }
+    // Sans cause, le motif le dit.
+    erwarte(urteil(geste(), bancZeile(), ecranZeile({ statut: "OHNE", grund: "" })), "I", /cause non nommée/);
+    // Témoins contraires : PASS reste PASS, FAIL tombe en B (pas en I).
+    erwarte(urteil(geste(), bancZeile(), ecranZeile({ statut: "PASS" })), "PASS");
+    erwarte(urteil(geste(), bancZeile(), ecranZeile({ statut: "FAIL", grund: "relit autre chose", werte: [] })), "B");
+  });
+
+  it("⑬ I : `ursache` vaut session (ou ecran, couche, outil), même quand le statut est PASS ou FAIL", () => {
+    for (const ursache of ["session", "ecran", "couche", "outil"]) {
+      erwarte(urteil(geste(), bancZeile(), ecranZeile({ statut: "FAIL", grund: "login refusé", ursache })),
+        "I", new RegExp(`cause ${ursache}`));
+      erwarte(urteil(geste(), bancZeile(), ecranZeile({ statut: "PASS", ursache })), "I", new RegExp(`cause ${ursache}`));
+    }
+    erwarte(urteil(geste(), bancZeile(), ecranZeile({ statut: "FAIL", ursache: "SESSION", grund: "x" })), "I", /cause session/);
+    // Témoins contraires : sans cause (null ou vide) un statut PASS reste PASS.
+    erwarte(urteil(geste(), bancZeile(), ecranZeile({ ursache: null })), "PASS");
+    erwarte(urteil(geste(), bancZeile(), ecranZeile({ ursache: "" })), "PASS");
+  });
+
+  it("⑭ I : le joueur du banc a cassé (verdict FEHLER) : l'outil, jamais l'app ni l'oracle", () => {
+    const fehler = bancZeile({ verdict: "FEHLER", motif: "porte introuvable : vorschussRepository.buchen", ergebnis: null, werte: [] });
+    const z = erwarte(urteil(geste(), fehler, ecranZeile()), "I", /outil du banc/);
+    expect(z.motif).toContain("porte introuvable");
+    // Même sans motif.
+    erwarte(urteil(geste(), bancZeile({ verdict: "FEHLER", motif: null, ergebnis: null, werte: [] })), "I", /sans motif/);
+    // Témoin contraire : un banc FAIL est un A, pas un I.
+    erwarte(urteil(geste(), bancZeile({ verdict: "FAIL", motif: "x" })), "A");
+  });
+
+  it("⑮ M : le banc est MONDE (le monde ne porte pas l'objet du geste)", () => {
+    const monde = bancZeile({ verdict: "MONDE", motif: "la Schicht de M01 n'est posée par personne dans le J0", ergebnis: null, werte: [] });
+    const z = erwarte(urteil(geste(), monde, ecranZeile()), "M", /le monde ne porte pas l'objet du geste/);
+    expect(z.motif).toContain("la Schicht de M01");
+    // Sans motif, le motif reste non vide.
+    erwarte(urteil(geste(), { ...monde, motif: null }, ecranZeile()), "M", /objet absent/);
+    // Témoin contraire : même ligne en PASS.
+    erwarte(urteil(geste(), bancZeile(), ecranZeile()), "PASS");
+  });
+
+  it("⑯ M : l'écran dit `ursache: monde` (avec ou sans majuscule, quel que soit son statut)", () => {
+    const z = erwarte(urteil(geste(), bancZeile(), ecranZeile({ statut: "FAIL", ursache: "monde", grund: "VT2609-B05 absente du Wochenplan" })),
+      "M", /l'écran ne trouve pas l'objet dans le monde/);
+    expect(z.motif).toContain("VT2609-B05 absente");
+    erwarte(urteil(geste(), bancZeile(), ecranZeile({ statut: "PASS", ursache: "Monde" })), "M");
+    erwarte(urteil(geste(), bancZeile(), ecranZeile({ statut: "BLOCKED", ursache: "monde", grund: "" })), "M");
+    // Témoin contraire : une autre cause nommée n'est pas le monde.
+    erwarte(urteil(geste(), bancZeile(), ecranZeile({ statut: "FAIL", ursache: "session", grund: "x" })), "I");
+  });
+
+  it("⑰ OFFEN : sans ligne de banc (klasse null, stand OFFEN, côté manquant nommé)", () => {
+    const z = erwarte(urteil(geste(), null, ecranZeile()), null, /pas de ligne au banc/);
+    expect(z.fehlt).toBe("banc");
+    expect(z.banc).toBeNull();
+    expect(z.stand).toBe("OFFEN");
+    expect(z.stand).not.toBe("PASS");
+    // Le Map des BEWEIS rend undefined pour un id absent : même résultat.
+    erwarte(vergleicheGeste(geste(), undefined, ecranZeile(), ORAKEL), null);
+  });
+
+  it("⑱ OFFEN : sans ligne d'écran (un banc PASS seul n'est pas un PASS)", () => {
+    const z = erwarte(urteil(geste(), bancZeile(), null), null, /pas de ligne à l'écran/);
+    expect(z.fehlt).toBe("ecran");
+    expect(z.ecran).toBeNull();
+    expect(z.banc).toMatchObject({ verdict: "PASS" });
+    // Témoin contraire : avec la ligne d'écran, PASS.
+    erwarte(urteil(geste(), bancZeile(), ecranZeile()), "PASS");
+  });
+
+  it("⑲ OFFEN : le banc est NICHT_SPIELBAR (même si l'écran a joué et réussi)", () => {
+    const nicht = bancZeile({ verdict: "NICHT_SPIELBAR", motif: "la porte de la demande est à nommer", ergebnis: undefined, werte: undefined });
+    const z = erwarte(urteil(geste(), nicht, ecranZeile({ statut: "PASS" })), null, /ne sait pas jouer ce geste : la porte de la demande est à nommer/);
+    expect(z.fehlt).toBe("banc");
+    expect(z.stand).toBe("OFFEN");
+    // Sans motif, le motif reste non vide.
+    erwarte(urteil(geste(), { ...nicht, motif: null }, ecranZeile()), null, /sans motif/);
+  });
+
+  it("⑳ les classes sont celles du §4.3 et chaque résultat porte les trois témoins", () => {
+    expect(Object.keys(KLASSEN)).toEqual(["PASS", "A", "B", "C", "I", "M"]);
+    for (const [k, texte] of Object.entries(KLASSEN)) expect(texte.length, k).toBeGreaterThan(10);
+    expect(OFFEN).toBe("OFFEN");
+    expect(Object.keys(KLASSEN)).not.toContain(OFFEN);
+    const z = urteil();
+    expect(Object.keys(z)).toEqual(expect.arrayContaining(["id", "klasse", "stand", "motif", "banc", "ecran", "orakel"]));
+  });
+
+  // CORRIGÉ 3 (vergleich.mjs, ligne 186 : `if (banc.verdict && banc.verdict !== "PASS")`).
+  // Une ligne de banc SANS verdict (tronquée, écrite à la main, d'un autre outil) passe comme un PASS :
+  // le test ne se déclenche que si `verdict` est posé. Entrée : banc { id }, écran PASS.
+  // Attendu : pas de PASS (A « banc sans verdict », ou OFFEN : un témoin illisible ne vaut pas un oui).
+  // Obtenu : PASS « oracle, banc et écran égaux ». Contrairement à l'écran, dont le statut inconnu
+  // tombe en I (ligne 213), le banc n'a pas ce garde-fou.
+  it("㉑ corrigé : une ligne de banc sans verdict n'est pas un PASS", () => {
+    const sansVerdict = { id: ID, tag: TAG };
+    const g = geste({ erwartet: { ergebnis: "ok" } });
+    expect(vergleicheGeste(g, sansVerdict, ecranZeile(), ORAKEL).klasse).not.toBe("PASS");
+  });
+});
+
+// ------------------------------------------------------------
+//  ④ L'ordre des priorités
+// ------------------------------------------------------------
+describe("LAUF 4 · comparateur · l'ordre des priorités", () => {
+  it("① le banc diffère de l'oracle : A, même si l'écran est PASS et même si l'écran lit comme l'oracle", () => {
+    const g = geste({ erwartet: { ergebnis: "ok", werte: [{ was: WAS, wert: "300,00 €", orakel: "vorschuss.m02" }] } });
+    // Banc 300, oracle 150 (vorschuss.m02), écran PASS lisant aussi 300 : A, pas PASS.
+    erwarte(urteil(g, bancZeile(), ecranZeile()), "A");
+    // L'écran lit 150 comme l'oracle : c'est le banc qui s'écarte, A et non B.
+    erwarte(urteil(g, bancZeile(), ecranZeile({ werte: [{ was: WAS, wert: "150,00 €" }] })), "A");
+    // Issue : le banc refuse là où l'oracle accepte, l'écran accepte : A, pas C.
+    erwarte(urteil(geste(), bancZeile({ ergebnis: { erwartet: "ok", erhalten: "refus", motif: "x" } }), ecranZeile()), "A");
+    // Écran en cause monde : le banc d'abord, A.
+    erwarte(urteil(g, bancZeile(), ecranZeile({ ursache: "monde" })), "A");
+    // Témoin contraire : le banc égale l'oracle, l'écran PASS : PASS.
+    erwarte(urteil(g, bancZeile({ werte: [{ was: WAS, wert: 150 }] }), ecranZeile({ werte: [{ was: WAS, wert: "150" }] })), "PASS");
+  });
+
+  it("② un banc MONDE est M, même si l'écran est FAIL ou BLOCKED", () => {
+    const monde = bancZeile({ verdict: "MONDE", motif: "objet absent du J0", ergebnis: null, werte: [] });
+    erwarte(urteil(geste(), monde, ecranZeile({ statut: "FAIL", grund: "x", werte: [] })), "M");
+    erwarte(urteil(geste(), monde, ecranZeile({ statut: "BLOCKED", grund: "x" })), "M");
+    erwarte(urteil(geste(), monde, null), "M");
+    // Témoin contraire : même écran FAIL avec un banc PASS : B.
+    erwarte(urteil(geste(), bancZeile(), ecranZeile({ statut: "FAIL", grund: "x", werte: [] })), "B");
+  });
+
+  it("③ le banc d'abord : sans ligne de banc ou NICHT_SPIELBAR, l'écran ne juge rien", () => {
+    erwarte(urteil(geste(), null, ecranZeile({ statut: "FAIL", grund: "x" })), null);
+    erwarte(urteil(geste(), null, ecranZeile({ ursache: "monde" })), null);
+    erwarte(urteil(geste(), bancZeile({ verdict: "NICHT_SPIELBAR", motif: "m" }), ecranZeile({ ursache: "monde" })), null);
+    // Un banc FEHLER est un I, avant tout jugement d'écran.
+    erwarte(urteil(geste(), bancZeile({ verdict: "FEHLER", motif: "m", ergebnis: null }), ecranZeile({ statut: "FAIL", grund: "x" })), "I");
+  });
+
+  it("④ côté écran : M avant I, I avant C, C avant B", () => {
+    // M avant I.
+    erwarte(urteil(geste(), bancZeile(), ecranZeile({ statut: "BLOCKED", ursache: "monde", grund: "x" })), "M");
+    // I avant C : écran BLOCKED, banc refuse, ergebnis écran « ok » : I.
+    erwarte(urteil(gesteRefus(), bancRefus(), ecranRefus({ statut: "BLOCKED", grund: "session morte", basis: { ergebnis: "ok" }, ergebnis: "ok" })), "I");
+    // C avant B : écran FAIL, banc refuse, base accepte : C.
+    erwarte(urteil(gesteRefus(), bancRefus(), ecranRefus({ statut: "FAIL", grund: "x", basis: { ergebnis: "ok" }, ergebnis: "ok" })), "C");
+    // B avant FAIL générique : la valeur divergente est nommée, pas le seul statut.
+    erwarte(urteil(geste(), bancZeile(), ecranZeile({ statut: "FAIL", grund: "g", werte: [{ was: WAS, wert: "1,00 €" }] })), "B", /écran (« )?"?1,00 €/);
+  });
+});
+
+// ------------------------------------------------------------
+//  ⑤ Le jour entier
+// ------------------------------------------------------------
+describe("LAUF 4 · comparateur · vergleicheTag", () => {
+  const nr = (n) => String(n).padStart(2, "0");
+  const gid = (n) => `${TAG}|lohn|essai|${nr(n)}`;
+  const kurz = (n, extra = {}) => ({ id: gid(n), tag: TAG, uhr: `${TAG}T${nr(8 + n)}:00`, erwartet: { ergebnis: "ok" }, ...extra });
+  const bancOk = (n, extra = {}) => ({ id: gid(n), verdict: "PASS", motif: null, ergebnis: { erwartet: "ok", erhalten: "ok" }, werte: [], ...extra });
+  const ecranOk = (n, extra = {}) => ({ id: gid(n), statut: "PASS", grund: "", ...extra });
+
+  /** Dix gestes du 26.11 : 2 PASS, A, B, C, I, M, 3 OFFEN. */
+  function jour() {
+    const gesten = [];
+    const banc = new Map();
+    const ecran = new Map();
+    for (let n = 1; n <= 10; n++) gesten.push(kurz(n));
+    const setze = (n, b, e) => { if (b) banc.set(gid(n), b); if (e) ecran.set(gid(n), e); };
+    setze(1, bancOk(1), ecranOk(1));
+    setze(2, bancOk(2), ecranOk(2));
+    setze(3, bancOk(3, { ergebnis: { erwartet: "ok", erhalten: "refus", motif: "x" } }), ecranOk(3));                    // A
+    setze(4, bancOk(4), ecranOk(4, { statut: "FAIL", grund: "relit autre chose" }));                                      // B
+    setze(5, bancOk(5), ecranOk(5, { basis: { ergebnis: "refus" } }));                                                    // C
+    setze(6, bancOk(6), ecranOk(6, { statut: "BLOCKED", grund: "session morte" }));                                       // I
+    setze(7, bancOk(7, { verdict: "MONDE", motif: "objet absent", ergebnis: null }), ecranOk(7));                         // M
+    setze(8, null, ecranOk(8));                                                                                          // OFFEN : pas de banc
+    setze(9, bancOk(9), null);                                                                                           // OFFEN : pas d'écran
+    setze(10, bancOk(10, { verdict: "NICHT_SPIELBAR", motif: "porte à nommer", ergebnis: null }), ecranOk(10));          // OFFEN : non jouable
+    return { gesten, banc, ecran };
+  }
+
+  it("① la somme par classe est exacte et `offen` vaut A + B + C + I + M (ni PASS ni OFFEN)", () => {
+    const { gesten, banc, ecran } = jour();
+    const v = vergleicheTag({ tag: TAG, gesten, banc, ecran, orakel: null });
+    expect(v.summe).toEqual({ PASS: 2, A: 1, B: 1, C: 1, I: 1, M: 1, OFFEN: 3 });
+    expect(v.offen).toBe(5);
+    expect(v.offen).toBe(v.summe.A + v.summe.B + v.summe.C + v.summe.I + v.summe.M);
+    expect(Object.values(v.summe).reduce((a, b) => a + b, 0)).toBe(v.gesten.length);
+    expect(v.gesten.map((z) => z.stand)).toEqual(["PASS", "PASS", "A", "B", "C", "I", "M", "OFFEN", "OFFEN", "OFFEN"]);
+    for (const z of v.gesten) expect(z.motif.length, z.id).toBeGreaterThan(0);
+    expect(v.tag).toBe(TAG);
+    expect(v.klassen).toEqual(KLASSEN);
+    expect(new Date(v.erzeugt).toISOString()).toBe(v.erzeugt);
+  });
+
+  it("② témoin contraire : un jour de PASS et d'OFFEN seulement n'a aucun `offen`, un jour sans geste est vide", () => {
+    const gesten = [kurz(1), kurz(2), kurz(3)];
+    const banc = new Map([[gid(1), bancOk(1)], [gid(2), bancOk(2)]]);
+    const ecran = new Map([[gid(1), ecranOk(1)]]);
+    const v = vergleicheTag({ tag: TAG, gesten, banc, ecran, orakel: null });
+    expect(v.summe).toEqual({ PASS: 1, A: 0, B: 0, C: 0, I: 0, M: 0, OFFEN: 2 });
+    expect(v.offen).toBe(0);
+    expect(v.ohneGeste).toEqual([]);
+    const vide = vergleicheTag({ tag: TAG, gesten: [], banc: new Map(), ecran: new Map(), orakel: null });
+    expect(vide.summe).toEqual({ PASS: 0, A: 0, B: 0, C: 0, I: 0, M: 0, OFFEN: 0 });
+    expect(vide.gesten).toEqual([]);
+  });
+
+  it("③ seuls les gestes du jour sont classés : ceux d'un autre jour sont laissés", () => {
+    const autre = { ...kurz(1), id: "2026-11-27|lohn|essai|01", tag: "2026-11-27", uhr: "2026-11-27T09:00" };
+    const { gesten, banc, ecran } = jour();
+    const v = vergleicheTag({ tag: TAG, gesten: [autre, ...gesten, null], banc, ecran, orakel: null });
+    expect(v.gesten).toHaveLength(10);
+    expect(v.gesten.map((z) => z.id)).not.toContain(autre.id);
+    expect(v.summe.A + v.summe.PASS + v.summe.OFFEN + v.summe.B + v.summe.C + v.summe.I + v.summe.M).toBe(10);
+    // Témoin contraire : le même appel pour le 27.11 ne classe que le geste du 27.11.
+    const v27 = vergleicheTag({ tag: "2026-11-27", gesten: [autre, ...gesten], banc, ecran, orakel: null });
+    expect(v27.gesten.map((z) => z.id)).toEqual([autre.id]);
+    expect(v27.stand).toBeUndefined();
+  });
+
+  it("④ les ids des BEWEIS sans geste vont dans `ohneGeste` (triés, sans doublon, du jour seulement)", () => {
+    const { gesten, banc, ecran } = jour();
+    const fremd1 = `${TAG}|lohn|inconnu|99`;
+    const fremd2 = `${TAG}|lohn|inconnu|98`;
+    banc.set(fremd1, bancOk(99, { id: fremd1 }));
+    ecran.set(fremd1, ecranOk(99, { id: fremd1 }));
+    ecran.set(fremd2, ecranOk(98, { id: fremd2 }));
+    // Un id d'un autre jour dans les BEWEIS de celui-ci n'est pas « sans geste » de ce jour.
+    banc.set("2026-11-27|lohn|inconnu|01", bancOk(1, { id: "2026-11-27|lohn|inconnu|01" }));
+    const v = vergleicheTag({ tag: TAG, gesten, banc, ecran, orakel: null });
+    expect(v.ohneGeste).toEqual([fremd2, fremd1]);
+    // Ces lignes ne comptent dans aucune classe.
+    expect(v.gesten).toHaveLength(10);
+    expect(v.summe.PASS).toBe(2);
+    // Témoin contraire : sans ligne étrangère, rien.
+    const j = jour();
+    expect(vergleicheTag({ tag: TAG, gesten: j.gesten, banc: j.banc, ecran: j.ecran, orakel: null }).ohneGeste).toEqual([]);
+  });
+
+  it("⑤ les gestes sortent dans l'ordre de l'horloge (uhr), quel que soit l'ordre du Drehbuch", () => {
+    const { gesten, banc, ecran } = jour();
+    const v = vergleicheTag({ tag: TAG, gesten: [...gesten].reverse(), banc, ecran, orakel: null });
+    expect(v.gesten.map((z) => z.id)).toEqual(gesten.map((g) => g.id));
+  });
+
+  it("⑥ `quellen` est repris tel quel et l'oracle passe jusqu'au geste", () => {
+    const quellen = { drehbuch: "d", banc: "b", ecran: null, orakel: "o" };
+    const v = vergleicheTag({ tag: TAG, gesten: [geste()], banc: new Map([[ID, bancZeile({ werte: [{ was: WAS, wert: 301 }] })]]),
+      ecran: new Map([[ID, ecranZeile()]]), orakel: ORAKEL, quellen });
+    expect(v.quellen).toEqual(quellen);
+    expect(v.gesten[0].stand).toBe("A");
+    expect(v.offen).toBe(1);
+  });
+});
+
+// ------------------------------------------------------------
+//  ⑥ La lecture des BEWEIS
+// ------------------------------------------------------------
+describe("LAUF 4 · comparateur · liesJsonl", () => {
+  const jsonlDatei = (name, inhalt) => {
+    const d = join(TMP, "jsonl");
+    mkdirSync(d, { recursive: true });
+    const p = join(d, name);
+    writeFileSync(p, inhalt);
+    return p;
+  };
+
+  it("① un fichier absent rend fehlt true, sans erreur ni ligne (un fichier vide n'est pas absent)", () => {
+    const absent = liesJsonl(join(TMP, "jsonl", "nulle-part.jsonl"));
+    expect(absent.fehlt).toBe(true);
+    expect(absent.zeilen.size).toBe(0);
+    expect(absent.fehler).toEqual([]);
+    expect(liesJsonl(undefined).fehlt).toBe(true);
+    expect(liesJsonl("").fehlt).toBe(true);
+    // Témoin contraire.
+    const vide = liesJsonl(jsonlDatei("leer.jsonl", ""));
+    expect(vide.fehlt).toBe(false);
+    expect(vide.zeilen.size).toBe(0);
+    expect(vide.fehler).toEqual([]);
+  });
+
+  it("② une ligne illisible est nommée avec son numéro (les lignes vides comptent), les autres sont lues", () => {
+    const datei = jsonlDatei("kaputt.jsonl", [
+      JSON.stringify({ id: "a", statut: "PASS" }),   // ligne 1
+      "",                                           // ligne 2 (vide : ignorée, mais comptée)
+      "{pas du json",                               // ligne 3
+      JSON.stringify({ id: "b", statut: "FAIL" }),   // ligne 4
+    ].join("\n"));
+    const r = liesJsonl(datei);
+    expect(r.fehlt).toBe(false);
+    expect(r.fehler).toHaveLength(1);
+    expect(r.fehler[0]).toContain(`${datei}:3`);
+    expect(r.fehler[0]).toMatch(/JSON illisible/);
+    expect([...r.zeilen.keys()]).toEqual(["a", "b"]);
+    // Une ligne JSON valide mais sans id est une faute aussi.
+    const sansId = liesJsonl(jsonlDatei("ohne-id.jsonl", `${JSON.stringify({ statut: "PASS" })}\n${JSON.stringify({ id: "c" })}\n`));
+    expect(sansId.fehler).toHaveLength(1);
+    expect(sansId.fehler[0]).toMatch(/:1 : ligne sans id/);
+    expect(sansId.zeilen.size).toBe(1);
+    // Témoin contraire : un fichier sain n'a aucune faute (fins de ligne Windows comprises).
+    const sain = liesJsonl(jsonlDatei("sain.jsonl", `${JSON.stringify({ id: "a" })}\r\n${JSON.stringify({ id: "b" })}\r\n`));
+    expect(sain.fehler).toEqual([]);
+    expect(sain.zeilen.size).toBe(2);
+  });
+
+  it("③ la dernière ligne d'un même id gagne (un jour rejoué réécrit son geste), les autres ids restent", () => {
+    const datei = jsonlDatei("rejoue.jsonl", [
+      JSON.stringify({ id: "a", statut: "FAIL", grund: "premier essai" }),
+      JSON.stringify({ id: "b", statut: "PASS" }),
+      JSON.stringify({ id: "a", statut: "PASS", grund: "" }),
+    ].join("\n") + "\n");
+    const r = liesJsonl(datei);
+    expect(r.zeilen.size).toBe(2);
+    expect(r.zeilen.get("a")).toMatchObject({ statut: "PASS", grund: "" });
+    expect(r.zeilen.get("b").statut).toBe("PASS");
+    // L'ordre de lecture est celui de la première apparition de l'id.
+    expect([...r.zeilen.keys()]).toEqual(["a", "b"]);
+  });
+});
+
+// ------------------------------------------------------------
+//  ⑦ La ligne de commande
+// ------------------------------------------------------------
+/** Un jour sur disque : drehbuch (fichier 2026-11-26.v3.json), BEWEIS-BANC, BEWEIS d'écran, oracle. */
+function szenario(name, { bancZeilen, ecranZeilen, gesten = [geste(), gesteRefus(), gesteLesen()] } = {}) {
+  const wurzel = join(TMP, name);
+  const dreh = join(wurzel, "drehbuch");
+  mkdirSync(dreh, { recursive: true });
+  writeFileSync(join(dreh, `${TAG}.v3.json`), JSON.stringify({ tag: TAG, quelle: "v3", gesten }, null, 2));
+  const jsonl = (zs) => zs.map((z) => JSON.stringify(z)).join("\n") + "\n";
+  const banc = join(wurzel, `BEWEIS-BANC-${TAG}.jsonl`);
+  const ecran = join(wurzel, `BEWEIS-${TAG}.jsonl`);
+  const orakel = join(wurzel, "orakel.json");
+  const aus = join(wurzel, "aus");
+  writeFileSync(banc, jsonl(bancZeilen || [bancZeile(), bancRefus(), bancLesen()]));
+  writeFileSync(ecran, jsonl(ecranZeilen || [ecranZeile(), ecranRefus(), ecranLesen()]));
+  writeFileSync(orakel, JSON.stringify(ORAKEL, null, 2) + "\n");
+  return {
+    wurzel, dreh, banc, ecran, orakel, aus,
+    optionen: { tag: TAG, drehbuch: dreh, banc, ecran, orakel, aus },
+    argv: ["--tag", TAG, "--drehbuch", dreh, "--banc", banc, "--ecran", ecran, "--orakel", orakel, "--aus", aus],
+    vergleich: join(aus, `VERGLEICH-${TAG}.json`),
+  };
+}
+const lauf = (argv) => spawnSync(process.execPath, [SCRIPT, ...argv], { cwd: RACINE, encoding: "utf8", timeout: 60000 });
+const lies = (datei) => JSON.parse(readFileSync(datei, "utf8"));
+
+describe("LAUF 4 · comparateur · la ligne de commande", () => {
+  it("① le Drehbuch synthétique est conforme au schéma (sinon les cas qui suivent ne prouveraient rien)", () => {
+    const s = szenario("schema");
+    const { gesten, fehler } = liesDrehbuch(s.dreh);
+    expect(fehler).toEqual([]);
+    expect(gesten.map((g) => g.id)).toEqual([ID, ID_R, ID_L]);
+  });
+
+  it("② code 0 quand tout est PASS : VERGLEICH-<jour>.json est écrit dans --aus, avec `summe`", () => {
+    const s = szenario("tout-pass");
+    expect(existsSync(s.aus)).toBe(false);
+    const r = lauf(s.argv);
+    expect(r.status, r.stderr).toBe(0);
+    expect(r.stdout).toContain(`vergleich ${TAG}`);
+    expect(r.stdout).toContain("3 gestes");
+    expect(r.stdout).toContain("PASS 3");
+    expect(r.stderr).toBe("");
+    // --aus n'existait pas : le comparateur le crée et n'y met que le VERGLEICH.
+    expect(readdirSync(s.aus)).toEqual([`VERGLEICH-${TAG}.json`]);
+    const v = lies(s.vergleich);
+    expect(v.tag).toBe(TAG);
+    expect(v.summe).toEqual({ PASS: 3, A: 0, B: 0, C: 0, I: 0, M: 0, OFFEN: 0 });
+    expect(v.offen).toBe(0);
+    expect(v.gesten.map((z) => z.stand)).toEqual(["PASS", "PASS", "PASS"]);
+    expect(v.gesten.map((z) => z.id)).toEqual([ID, ID_R, ID_L]);
+    expect(v.ohneGeste).toEqual([]);
+    expect(v.quellen.orakel).toMatch(/orakel\.json$/);
+  });
+
+  it("③ code 1 quand un geste est en A : la sortie nomme le geste et le motif, VERGLEICH le range en A", () => {
+    // Témoin contraire du ② : la même journée, mais le banc lit 301 là où l'oracle cite 300.
+    const s = szenario("un-a", {
+      bancZeilen: [bancZeile({ werte: [{ was: WAS, wert: 301, ok: false }] }), bancRefus(), bancLesen()],
+    });
+    const r = lauf(s.argv);
+    expect(r.status, r.stderr).toBe(1);
+    expect(r.stdout).toContain("PASS 2");
+    expect(r.stdout).toContain("A 1");
+    expect(r.stdout).toContain(`  A  ${ID} : `);
+    const v = lies(s.vergleich);
+    expect(v.summe).toEqual({ PASS: 2, A: 1, B: 0, C: 0, I: 0, M: 0, OFFEN: 0 });
+    expect(v.offen).toBe(1);
+    expect(v.gesten.find((z) => z.id === ID)).toMatchObject({ klasse: "A", stand: "A" });
+  });
+
+  it("④ code 1 aussi pour B, C, I et M ; les OFFEN, eux, sont comptés sans faire échouer la sortie", () => {
+    const parKlasse = {
+      B: [ecranZeile({ werte: [{ was: WAS, wert: "200,00 €" }] }), ecranRefus(), ecranLesen()],
+      C: [ecranZeile(), ecranRefus({ basis: { ergebnis: "ok" }, ergebnis: "ok" }), ecranLesen()],
+      I: [ecranZeile({ statut: "OHNE", grund: "pas de verdict" }), ecranRefus(), ecranLesen()],
+      M: [ecranZeile({ statut: "FAIL", ursache: "monde", grund: "objet absent" }), ecranRefus(), ecranLesen()],
+    };
+    for (const [klasse, ecranZeilen] of Object.entries(parKlasse)) {
+      const s = szenario(`klasse-${klasse}`, { ecranZeilen });
+      const r = lauf(s.argv);
+      expect(r.status, `${klasse} : ${r.stderr}`).toBe(1);
+      expect(lies(s.vergleich).summe[klasse], klasse).toBe(1);
+    }
+    // Témoin contraire : sans la ligne d'écran du premier geste, un OFFEN : rien n'est en faute, sortie 0, mais pas de PASS.
+    const offen = szenario("offen", { ecranZeilen: [ecranRefus(), ecranLesen()] });
+    const r = lauf(offen.argv);
+    expect(r.status, r.stderr).toBe(0);
+    const v = lies(offen.vergleich);
+    expect(v.summe).toMatchObject({ PASS: 2, OFFEN: 1 });
+    expect(v.gesten.find((z) => z.id === ID)).toMatchObject({ klasse: null, stand: "OFFEN", fehlt: "ecran" });
+  });
+
+  it("⑤ code 2 sans --tag (et avec un tag mal formé), rien n'est écrit", () => {
+    const s = szenario("sans-tag");
+    const sansTag = s.argv.slice(2);
+    const r = lauf(sansTag);
+    expect(r.status).toBe(2);
+    expect(r.stderr).toContain("--tag");
+    const mal = lauf(["--tag", "26.11.2026", ...sansTag]);
+    expect(mal.status).toBe(2);
+    expect(mal.stderr).toContain("--tag");
+    expect(existsSync(s.aus)).toBe(false);
+    // Témoin contraire : avec --tag, la même ligne de commande sort 0.
+    expect(lauf(s.argv).status).toBe(0);
+  });
+
+  it("⑥ code 2 quand une entrée est illisible : ligne de BEWEIS cassée, Drehbuch absent, oracle illisible", () => {
+    const cassee = szenario("ligne-cassee");
+    writeFileSync(cassee.banc, `${readFileSync(cassee.banc, "utf8")}{pas du json\n`);
+    const r1 = lauf(cassee.argv);
+    expect(r1.status).toBe(2);
+    expect(r1.stderr).toContain(`BEWEIS-BANC-${TAG}.jsonl:4`);
+    expect(existsSync(cassee.aus)).toBe(false);
+
+    const sansDreh = szenario("drehbuch-absent");
+    const r2 = lauf(sansDreh.argv.map((a) => (a === sansDreh.dreh ? join(sansDreh.wurzel, "nulle-part") : a)));
+    expect(r2.status).toBe(2);
+    expect(r2.stderr).toMatch(/Drehbuch non conforme/);
+
+    const sansOrakel = szenario("orakel-casse");
+    writeFileSync(sansOrakel.orakel, "{pas du json");
+    expect(lauf(sansOrakel.argv).status).toBe(2);
+    expect(existsSync(sansOrakel.aus)).toBe(false);
+
+    // Témoin contraire : un Drehbuch non conforme (geste sans deckt) est refusé, nommé.
+    const nonConforme = szenario("drehbuch-non-conforme", { gesten: [geste({ deckt: undefined })] });
+    const r3 = lauf(nonConforme.argv);
+    expect(r3.status).toBe(2);
+    expect(r3.stderr).toContain("deckt");
+  });
+});
+
+// ------------------------------------------------------------
+//  ⑧ L'oracle n'est jamais écrit
+// ------------------------------------------------------------
+describe("LAUF 4 · comparateur · l'oracle ne se corrige jamais (§4.3)", () => {
+  /** Le contenu et l'heure de modification d'un fichier. */
+  const abdruck = (datei) => ({ inhalt: readFileSync(datei, "utf8"), mtime: statSync(datei).mtimeMs });
+
+  it("① après vergleichLaufen, le fichier d'oracle, le Drehbuch et les deux BEWEIS ont le contenu d'avant, même quand le banc contredit l'oracle", () => {
+    // Le banc lit 301, l'oracle dit 300 : un comparateur qui « corrigerait » l'oracle pour passer le réécrirait.
+    const s = szenario("orakel-intakt", {
+      bancZeilen: [bancZeile({ werte: [{ was: WAS, wert: 301, ok: false }] }), bancRefus(), bancLesen()],
+    });
+    // L'oracle vit dans le dossier de sortie : s'il était touché, ce serait là.
+    mkdirSync(s.aus, { recursive: true });
+    const orakelImAus = join(s.aus, "orakel.json");
+    writeFileSync(orakelImAus, JSON.stringify(ORAKEL, null, 2) + "\n");
+    const dreh = join(s.dreh, `${TAG}.v3.json`);
+    const vorher = { orakel: abdruck(orakelImAus), dreh: abdruck(dreh), banc: abdruck(s.banc), ecran: abdruck(s.ecran), orakelAlt: abdruck(s.orakel) };
+
+    const { v, datei } = vergleichLaufen({ ...s.optionen, orakel: orakelImAus });
+
+    expect(abdruck(orakelImAus)).toEqual(vorher.orakel);
+    expect(abdruck(s.orakel)).toEqual(vorher.orakelAlt);
+    expect(abdruck(dreh)).toEqual(vorher.dreh);
+    expect(abdruck(s.banc)).toEqual(vorher.banc);
+    expect(abdruck(s.ecran)).toEqual(vorher.ecran);
+    expect(JSON.parse(vorher.orakel.inhalt)).toEqual(ORAKEL);
+    // Le comparateur n'a écrit que son VERGLEICH, à côté de l'oracle.
+    expect(readdirSync(s.aus).sort()).toEqual(["orakel.json", `VERGLEICH-${TAG}.json`].sort());
+    expect(datei).toBe(s.vergleich);
+    // Témoin contraire : le comparateur écrit bien (le test verrait une écriture) et il a tranché contre le banc,
+    // en gardant la valeur de l'oracle (300), pas celle du banc (301).
+    expect(existsSync(datei)).toBe(true);
+    const z = v.gesten.find((x) => x.id === ID);
+    expect(z.klasse).toBe("A");
+    expect(z.orakel.werte[0]).toMatchObject({ orakelWert: 300, soll: 300 });
+    expect(v.summe.A).toBe(1);
+  });
+
+  it("② la ligne de commande laisse l'oracle intact aussi (A ou PASS)", () => {
+    for (const [name, bancZeilen] of [
+      ["cli-pass", undefined],
+      ["cli-a", [bancZeile({ werte: [{ was: WAS, wert: 301, ok: false }] }), bancRefus(), bancLesen()]],
+    ]) {
+      const s = szenario(name, { bancZeilen });
+      const vorher = abdruck(s.orakel);
+      const r = lauf(s.argv);
+      expect(r.status, r.stderr).toBe(name === "cli-a" ? 1 : 0);
+      expect(abdruck(s.orakel)).toEqual(vorher);
+    }
+  });
+
+  it("③ un fichier d'oracle absent n'est pas créé : le comparateur ne l'invente pas", () => {
+    const s = szenario("orakel-absent");
+    const sans = join(s.wurzel, "pas-d-orakel.json");
+    const { v } = vergleichLaufen({ ...s.optionen, orakel: sans });
+    expect(existsSync(sans)).toBe(false);
+    expect(v.quellen.orakel).toBeNull();
+  });
+});
+
+// ------------------------------------------------------------
+//  ⑨ Un témoin qui manque reste OFFEN, jamais PASS
+// ------------------------------------------------------------
+describe("LAUF 4 · comparateur · les fichiers de preuve absents", () => {
+  it("① sans fichier d'écran, chaque geste bancable reste OFFEN (quellen.ecran null), jamais PASS", () => {
+    const s = szenario("sans-ecran");
+    const { v } = vergleichLaufen({ ...s.optionen, ecran: join(s.wurzel, "pas-d-ecran.jsonl") });
+    expect(v.quellen.ecran).toBeNull();
+    expect(v.quellen.banc).toMatch(/BEWEIS-BANC-2026-11-26\.jsonl$/);
+    expect(v.summe).toEqual({ PASS: 0, A: 0, B: 0, C: 0, I: 0, M: 0, OFFEN: 3 });
+    expect(v.gesten.every((z) => z.fehlt === "ecran")).toBe(true);
+    // Témoin contraire : avec le fichier d'écran, PASS.
+    expect(vergleichLaufen(s.optionen).v.summe.PASS).toBe(3);
+  });
+
+  it("② sans fichier de banc, chaque geste reste OFFEN côté banc, même si l'écran est PASS", () => {
+    const s = szenario("sans-banc");
+    const { v } = vergleichLaufen({ ...s.optionen, banc: join(s.wurzel, "pas-de-banc.jsonl") });
+    expect(v.quellen.banc).toBeNull();
+    expect(v.summe.OFFEN).toBe(3);
+    expect(v.summe.PASS).toBe(0);
+    expect(v.gesten.every((z) => z.fehlt === "banc")).toBe(true);
+  });
+});

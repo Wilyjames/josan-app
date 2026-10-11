@@ -1,0 +1,277 @@
+// ============================================================
+//  LAUF 4 · LE JOUEUR DU BANC JOUE UN JOUR (Wortlaut 540, concept §4.1).
+//
+//  Le joueur (scripts/v10/lauf4/banc/) bâtit le monde au J0 avec ce qui
+//  existe (weltBauen, kalenderSpielen jusqu'au 25.11), joue chaque geste par
+//  la porte de l'app sous le rôle de son acteur, horloge posée à `uhr`, joue
+//  les contrôles du Gate Sweep que le geste déclare, relit `lesen` par les
+//  lecteurs de l'app et, quand il sait le rendre, par le balisage de l'écran,
+//  puis écrit BEWEIS-BANC-<jour>.jsonl et SCHNAPPSCHUSS-BANC-<jour>.json.
+//
+//  CE BANC LE PROUVE sur les gestes d'essai de src/__tests__/lauf4/fixtures/
+//  (14 le 26.11, 4 le 27.11 ; l'Einsatzleitung pose, le Mitarbeiter confirme,
+//  la Lohn saisit, contrôle et relit, la GF accorde, trois refus attendus
+//  sous un mauvais rôle), puis sur les deux gestes du Drehbuch du 26.11
+//  (docs/AUTOPILOT/VT2609/LAUF-4/drehbuch/2026-11-26.v3.json).
+//
+//  CE QUE LE BANC TROUVE N'EST PAS EFFACÉ POUR QU'IL SOIT VERT. Les écarts de
+//  l'app mesurés le 11.10.2026 sont nommés ci-dessous (BEFUNDE), geste par
+//  geste et contrôle par contrôle : le banc exige qu'ils soient ENCORE là, et
+//  rougit le jour où l'un disparaît (il faut alors le retirer de la liste et
+//  le dire au compte rendu), comme le jour où un écart nouveau apparaît.
+//
+//  Les preuves s'écrivent dans un dossier temporaire ; avec
+//  LAUF4_BANC_SCHREIBEN=1 elles s'écrivent sous docs/AUTOPILOT/VT2609/LAUF-4/
+//  (les essais dans BANC-ESSAI/, le Drehbuch au dossier du lauf).
+// ============================================================
+import { describe, it, expect, beforeAll, afterAll, vi } from "vitest";
+import { readFileSync, existsSync, mkdtempSync, rmSync } from "node:fs";
+import { join } from "node:path";
+import { tmpdir } from "node:os";
+import process from "node:process";
+import { fileURLToPath } from "node:url";
+import { tagSpielen, gestenLaden, beweisDatei, schnappschussDatei, schnappschussLesen, schnappschussBauen } from "../../../scripts/v10/lauf4/banc/spieler.mjs";
+import { zustandSetzen, zustandNehmen, fussabdruck, unterschiede } from "../../../scripts/v10/lauf4/banc/sandkasten.mjs";
+import { liesDrehbuch, DREHBUCH_DIR, KONTROLLEN, FENSTER } from "../../../scripts/v10/lauf4/geste-schema.mjs";
+import { vergleichLaufen, LAUF4_DIR } from "../../../scripts/v10/lauf4/vergleich.mjs";
+
+const FIXTURES = fileURLToPath(new URL("./fixtures", import.meta.url));
+const SCHREIBEN = process.env.LAUF4_BANC_SCHREIBEN === "1";
+const TMP = mkdtempSync(join(tmpdir(), "lauf4-banc-"));
+const AUS = SCHREIBEN ? join(LAUF4_DIR, "BANC-ESSAI") : join(TMP, "essai");
+const AUS_DREHBUCH = SCHREIBEN ? LAUF4_DIR : join(TMP, "drehbuch");
+
+/** Les écarts de l'app mesurés par ce banc le 11.10.2026 : geste → contrôles en échec. */
+const BEFUNDE = {
+  // La pose d'une Schicht n'écrit aucune ligne d'acte : la trace « schicht_zugewiesen »
+  // est écrite par l'écran (src/legacy/App.jsx:9518), pas par la porte ; le Gate Sweep
+  // dit AUDIT vert sur la foi de la trace de fusion (src/data/repositories/planung.js:845).
+  "2026-11-26|einsatzleiter|schicht-setzen|M01-B05": ["AUDIT"],
+  "2026-11-26|einsatzleiter|schicht-setzen|M03-B01": ["AUDIT"],
+  // Deux saisies du même Bürotag, en vol ou rejouées, font deux lignes payables :
+  // la porte n'a aucune garde de doublon (src/modules/lohn/buero.js:226-229).
+  "2026-11-26|lohn|buero-eintragen|M01": ["DOUBLE CLICK", "IDEMPOTENCE"],
+  // La confirmation rejouée renvoie une seconde cloche à l'Einsatzleitung : l'avis
+  // part sans id stable (src/modules/bestaetigung/repository.js:316).
+  "2026-11-26|mitarbeiter|schicht-bestaetigen-essai|M01": ["DOUBLE CLICK", "IDEMPOTENCE"],
+  // Le registre dit M2 (« n'écrit ni date ni montant ») ; la porte exige un motif
+  // pour une Schicht d'un mois clos : c'est le registre qui se trompe.
+  "2026-11-26|einsatzleiter|durchfuehrung|M01": ["CLOSED MONTH"],
+};
+
+let J0 = null; let TAG1 = null; let TAG2 = null;
+
+beforeAll(async () => {
+  vi.useFakeTimers({ now: new Date(2026, 10, 25, 6), toFake: ["Date"] });
+  // Sans état fourni : le joueur bâtit lui-même le J0 et en laisse l'instantané.
+  TAG1 = await tagSpielen({ tag: "2026-11-26", dirs: [FIXTURES], aus: AUS });
+  J0 = schnappschussLesen(schnappschussDatei(AUS, FENSTER.j0)).zustand;
+  TAG2 = await tagSpielen({ tag: "2026-11-27", dirs: [FIXTURES], aus: AUS });
+}, 300000);
+afterAll(() => {
+  vi.useRealTimers();
+  try { rmSync(TMP, { recursive: true, force: true }); } catch { /* le dossier temporaire part avec la machine */ }
+});
+
+const zeile = (r, id) => r.zeilen.find((z) => z.id === id);
+const fehlKontrollen = (z) => (z.kontrollen || []).filter((k) => k.verdict === "FAIL").map((k) => k.kontrolle).sort();
+
+describe("LAUF 4 · banc · le 26.11 des gestes d'essai", () => {
+  it("① les gestes d'essai respectent le schéma : 14 le 26.11, 4 le 27.11, quatre profils au moins", () => {
+    const { gesten, fehler } = gestenLaden([FIXTURES]);
+    expect(fehler).toEqual([]);
+    expect(gesten.filter((g) => g.tag === "2026-11-26")).toHaveLength(14);
+    expect(gesten.filter((g) => g.tag === "2026-11-27")).toHaveLength(4);
+    const profile = new Set(gesten.map((g) => g.akteur.profil));
+    for (const p of ["einsatzleiter", "mitarbeiter", "lohn", "gf", "statistiker"]) expect(profile.has(p), p).toBe(true);
+  });
+
+  it("② chaque geste a sa ligne de preuve, et chaque verdict est celui qui a été mesuré", () => {
+    expect(TAG1.zeilen).toHaveLength(14);
+    for (const z of TAG1.zeilen) {
+      const bekannt = BEFUNDE[z.id];
+      if (bekannt) {
+        expect(z.verdict, `${z.id} : ${z.motif}`).toBe("FAIL");
+        expect(fehlKontrollen(z), z.id).toEqual([...bekannt].sort());
+      } else expect(z.verdict, `${z.id} : ${z.motif}`).toBe("PASS");
+    }
+    expect(TAG1.summe).toEqual({ PASS: 9, FAIL: 5 });
+  });
+
+  it("③ l'Einsatzleitung pose, le Mitarbeiter confirme, la Lohn relit : le même fait se lit chez les trois", () => {
+    const pose = zeile(TAG1, "2026-11-26|einsatzleiter|schicht-setzen|M01-B05");
+    expect(pose.ergebnis.erhalten).toBe("ok");
+    expect(pose.aufruf.objekt.neueWoche).toBe(true);
+    expect(pose.lesen.map((l) => [l.schirm, l.gelesen.wert, l.gelesen.zustand])).toEqual([
+      ["wochenplan", "13:00-19:00", "offen"], ["plan", "13:00-19:00", "offen"]]);
+    const best = zeile(TAG1, "2026-11-26|mitarbeiter|schicht-bestaetigen-essai|M01");
+    expect(best.lesen.map((l) => l.gelesen.zustand)).toEqual(["bestätigt", "bestätigt"]);
+    const lohn = zeile(TAG1, "2026-11-26|lohn|stunden-relesen|M01");
+    expect(lohn.verdict).toBe("PASS");
+    // 4 h de Büro contrôlées, 5,5 h de chantier (13:00-19:00, pause comprise) ;
+    // M03, dont la Schicht n'est pas confirmée, n'entre pas au Lohn-Monat (nurBestaetigt).
+    expect(lohn.werte.map((w) => [w.was, w.wert])).toEqual([
+      ["Bürostunden M01 2026-11 (geprüft)", 4], ["Einsatzstunden M01 2026-11 (Lohn-Monat)", 5.5]]);
+    expect(lohn.lesen[2]).toMatchObject({ schirm: "lohn-monat", ok: true, gelesen: { zustand: "absent" } });
+  });
+
+  it("④ les trois refus attendus sous un mauvais rôle sont refusés, avec le motif attendu", () => {
+    const refus = TAG1.zeilen.filter((z) => z.ergebnis && z.ergebnis.erwartet === "refus");
+    expect(refus.map((z) => z.id).sort()).toEqual([
+      "2026-11-26|lohn|schicht-setzen-refus|M05-B01",
+      "2026-11-26|mitarbeiter|schicht-bestaetigen-refus|M03-fuer-M01",
+      "2026-11-26|statistiker|buero-eintragen-refus|M05",
+    ]);
+    for (const z of refus) {
+      expect(z.verdict, z.id).toBe("PASS");
+      expect(z.ergebnis.erhalten).toBe("refus");
+    }
+    expect(zeile(TAG1, "2026-11-26|lohn|schicht-setzen-refus|M05-B01").ergebnis.motif).toMatch(/Keine Berechtigung.*Einsatztabelle/);
+    expect(zeile(TAG1, "2026-11-26|mitarbeiter|schicht-bestaetigen-refus|M03-fuer-M01").ergebnis.motif).toMatch(/Nur die eigene Schicht/);
+  });
+
+  it("⑤ les onze contrôles du Gate Sweep sont joués, chacun par son exécuteur, et chacun rend un verdict", () => {
+    const alle = TAG1.zeilen.flatMap((z) => z.kontrollen || []);
+    const gespielt = new Set(alle.map((k) => k.kontrolle));
+    expect([...gespielt].sort()).toEqual([...KONTROLLEN].sort());
+    for (const k of alle) expect(["PASS", "FAIL", "NICHT_SPIELBAR"]).toContain(k.verdict);
+    // Dix contrôles sur onze ont au moins un essai vert ; la version périmée ne se juge pas en MEM.
+    const gruen = new Set(alle.filter((k) => k.verdict === "PASS").map((k) => k.kontrolle));
+    expect([...gruen].sort()).toEqual(KONTROLLEN.filter((k) => k !== "STALE VERSION/CAS").sort());
+    const stale = alle.find((k) => k.kontrolle === "STALE VERSION/CAS");
+    expect(stale.verdict).toBe("NICHT_SPIELBAR");
+    expect(stale.motif).toMatch(/storage\.js:691/);
+  });
+
+  it("⑥ le mauvais acteur et le droit retiré sont REFUSÉS par l'app, et le monde n'a pas bougé", () => {
+    const wa = TAG1.zeilen.flatMap((z) => (z.kontrollen || []).filter((k) => k.kontrolle === "WRONG ACTOR"));
+    expect(wa.length).toBeGreaterThanOrEqual(7);
+    for (const k of wa) {
+      expect(k.verdict, k.motif).toBe("PASS");
+      expect(k.mesure.ergebnis).toBe("refus");
+      expect(k.mesure.geschrieben).toEqual([]);
+    }
+    const lr = TAG1.zeilen.flatMap((z) => (z.kontrollen || []).filter((k) => k.kontrolle === "LIVE RIGHT REMOVED"));
+    expect(lr.map((k) => k.verdict)).toEqual(["PASS", "PASS", "PASS"]);
+  });
+
+  it("⑦ le balisage de l'écran est rendu et lu par ancre là où le banc sait le rendre", () => {
+    const lesen = TAG1.zeilen.flatMap((z) => z.lesen || []);
+    const gerendert = lesen.filter((l) => l.balisage && l.balisage.gerendert);
+    expect(new Set(gerendert.map((l) => l.balisage.komponente))).toEqual(new Set(["SchichtBestaetigung", "BueroTab", "MaSonstigeAntraege"]));
+    for (const l of gerendert) expect(l.balisage.anker, `${l.schirm} ${l.anker}`).toBe(true);
+    const best = zeile(TAG1, "2026-11-26|mitarbeiter|schicht-bestaetigen-essai|M01").lesen[0];
+    expect(best.balisage.text).toMatch(/✓ bestätigt/);
+    // Ce que le banc ne rend pas, il le dit au lieu de le colorer.
+    const nicht = lesen.filter((l) => l.balisage && !l.balisage.gerendert);
+    expect(new Set(nicht.map((l) => l.schirm))).toEqual(new Set(["wochenplan", "durchfuehrung", "lohn-monat"]));
+    // Le Vorschuss se lit sur la liste du Mitarbeiter : 300,00 € et la puce de statut.
+    const vor = zeile(TAG1, "2026-11-26|gf|vorschuss-genehmigen|M01").lesen[0];
+    expect(vor.balisage).toMatchObject({ gerendert: true, komponente: "MaSonstigeAntraege", anker: true, ok: true });
+    expect(vor.balisage.text).toMatch(/300,00/);
+  });
+
+  it("⑧ chaque ligne dit le chemin MESURÉ : en MEM, le plan suit l'objet KV et la cloche le backend démo", () => {
+    for (const z of [...TAG1.zeilen, ...TAG2.zeilen]) {
+      expect(z.welt).toBe("MEM");
+      expect(z.pfad).toEqual({ planung: "kv", meldungen: "demo" });
+    }
+  });
+
+  it("⑨ BEWEIS-BANC-2026-11-26.jsonl : une ligne par geste, avec id, verdict, valeurs lues, motif et durée", () => {
+    const lignes = readFileSync(beweisDatei(AUS, "2026-11-26"), "utf8").trim().split("\n").map((l) => JSON.parse(l));
+    expect(lignes.map((l) => l.id)).toEqual(TAG1.zeilen.map((z) => z.id));
+    for (const l of lignes) {
+      for (const k of ["id", "verdict", "motif", "dauer_ms", "lesen", "werte", "kontrollen"]) expect(l, `${l.id} · ${k}`).toHaveProperty(k);
+      expect(Number.isInteger(l.dauer_ms)).toBe(true);
+    }
+  });
+});
+
+describe("LAUF 4 · banc · l'instantané et le jour suivant", () => {
+  it("① le J0 et le 26.11 laissent chacun leur instantané, avec les clefs du monde", () => {
+    const j0 = schnappschussLesen(schnappschussDatei(AUS, FENSTER.j0));
+    expect(j0.tag).toBe("2026-11-25");
+    expect(j0.schluessel).toContain("app:stammdaten");
+    const s26 = schnappschussLesen(schnappschussDatei(AUS, "2026-11-26"));
+    expect(s26.schluessel).toEqual(expect.arrayContaining(["plan:index", "state:conf2", "state:buero", "state:sonstige_antraege", "state:durchfuehrung"]));
+    expect(s26.gesten).toBe(14);
+    expect(Object.keys(s26.fingerabdruck)).toEqual(s26.schluessel);
+  });
+
+  it("② le 27.11 se rejoue depuis l'instantané de la veille, et la veille se relit juste", () => {
+    expect(TAG2.herkunft).toBe("SCHNAPPSCHUSS-BANC-2026-11-26.json");
+    expect(TAG2.summe).toEqual({ PASS: 4 });
+    const relu = TAG2.zeilen.find((z) => z.id === "2026-11-27|lohn|vortag-relesen|M01");
+    expect(relu.lesen.map((l) => l.gelesen.zustand)).toEqual(["geprüft", "bestätigt", "genehmigt"]);
+  });
+
+  it("③ rejouer le 27.11 depuis l'instantané ou à la suite du 26.11 en mémoire rend le même monde", async () => {
+    const suite = await tagSpielen({ tag: "2026-11-27", dirs: [FIXTURES], aus: join(TMP, "suite"), start: TAG1.ende, schreiben: false });
+    expect(suite.zeilen.map((z) => [z.id, z.verdict, JSON.stringify(z.lesen.map((l) => l.gelesen))]))
+      .toEqual(TAG2.zeilen.map((z) => [z.id, z.verdict, JSON.stringify(z.lesen.map((l) => l.gelesen))]));
+    expect(unterschiede(fussabdruck(suite.ende), fussabdruck(TAG2.ende))).toEqual([]);
+  }, 120000);
+
+  it("④ témoin contraire : l'instantané rendu puis repris est le même monde, et un monde modifié ne l'est pas", async () => {
+    const s = schnappschussBauen("x", TAG1.ende);
+    await zustandSetzen(s.zustand);
+    const relu = await zustandNehmen();
+    expect(unterschiede(fussabdruck(relu), fussabdruck(TAG1.ende))).toEqual([]);
+    const anders = { ...relu, mem: { ...relu.mem, "state:buero": [] } };
+    expect(unterschiede(fussabdruck(anders), fussabdruck(TAG1.ende))).toEqual(["state:buero"]);
+  });
+});
+
+describe("LAUF 4 · banc · les deux gestes du Drehbuch du 26.11", () => {
+  const IDS = ["2026-11-26|mitarbeiter|schicht-bestaetigen|M01", "2026-11-26|mitarbeiter|vorschuss-antrag|M01"];
+  const dreh = liesDrehbuch(DREHBUCH_DIR);
+  const zwei = IDS.map((id) => dreh.gesten.find((g) => g.id === id)).filter(Boolean);
+  const da = zwei.length === 2;
+
+  it.runIf(da)("① joués dans le monde où l'Einsatzleitung a posé la Schicht : la porte accepte, les ancres du Drehbuch n'existent pas dans l'app", async () => {
+    const { gesten } = gestenLaden([FIXTURES]);
+    const pose = gesten.find((g) => g.id === "2026-11-26|einsatzleiter|schicht-setzen|M01-B05");
+    const r = await tagSpielen({ tag: "2026-11-26", gesten: [{ ...pose, kontrollen: [] }, ...zwei], aus: join(TMP, "dreh-essai"), start: J0, schreiben: false });
+    const [, g1, g2] = r.zeilen;
+    expect(g1.id).toBe(IDS[0]);
+    expect(g1.ergebnis.erhalten).toBe("ok");
+    expect(g1.lesen.map((l) => l.gelesen.zustand)).toEqual(["bestätigt", "bestätigt"]);
+    // « schicht-karte » : la pièce rendue (SchichtBestaetigung) porte `bestaetigung.zeile`.
+    expect(g1.lesen[0].balisage).toMatchObject({ gerendert: true, anker: false });
+    expect(g1.lesen[0].balisage.motif).toMatch(/schicht-karte/);
+    expect(g1.verdict).toBe("FAIL");
+    expect(fehlKontrollen(g1)).toEqual(["DOUBLE CLICK"]);
+    expect(g2.verdict).toBe("NICHT_SPIELBAR");
+    expect(g2.motif).toMatch(/porte de la demande de Vorschuss/);
+  }, 120000);
+
+  it("② le Drehbuch seul, depuis le J0 : chaque geste du 26.11 reçoit sa ligne, et le comparateur classe le jour", async () => {
+    // Sans état fourni : le joueur part de l'instantané du J0 du dossier, ou le bâtit et l'y laisse.
+    const r = await tagSpielen({ tag: "2026-11-26", dirs: [DREHBUCH_DIR], aus: AUS_DREHBUCH });
+    expect(existsSync(schnappschussDatei(AUS_DREHBUCH, FENSTER.j0))).toBe(true);
+    const eigene = dreh.gesten.filter((g) => g.tag === "2026-11-26");
+    expect(r.zeilen.map((z) => z.id).sort()).toEqual(eigene.map((g) => g.id).sort());
+    for (const z of r.zeilen) expect(["PASS", "FAIL", "MONDE", "NICHT_SPIELBAR", "FEHLER"]).toContain(z.verdict);
+    if (da && eigene.length === 2) {
+      // L'exemple de forme : la Schicht que M01 confirme n'est posée par personne
+      // dans le Drehbuch, le monde du J0 ne la porte pas.
+      expect(r.zeilen.map((z) => z.verdict)).toEqual(["MONDE", "NICHT_SPIELBAR"]);
+    }
+    const { v, datei } = vergleichLaufen({ tag: "2026-11-26", drehbuch: DREHBUCH_DIR, banc: beweisDatei(AUS_DREHBUCH, "2026-11-26"),
+      ecran: join(TMP, "pas-d-ecran.jsonl"), aus: AUS_DREHBUCH });
+    expect(existsSync(datei)).toBe(true);
+    expect(v.gesten).toHaveLength(eigene.length);
+    if (da && eigene.length === 2) expect(v.gesten.map((x) => x.stand)).toEqual(["M", "OFFEN"]);
+  }, 120000);
+});
+
+describe("LAUF 4 · banc · la durée", () => {
+  it("un jour d'essai se joue en moins de 30 s au banc (mesure, pas promesse : le chiffre est au compte rendu)", () => {
+    expect(TAG1.dauer.gesamt_ms).toBeLessThan(30000);
+    const essais = TAG1.zeilen.reduce((s, z) => s + (z.kontrollen || []).length, 0);
+    expect(essais).toBeGreaterThan(60);
+    // Ce que le banc a mesuré, pour le compte rendu.
+    console.log(`[LAUF 4 · banc] 26.11 : ${TAG1.zeilen.length} gestes, ${essais} essais, ${TAG1.dauer.gesten_ms} ms ; 27.11 : ${TAG2.zeilen.length} gestes, ${TAG2.dauer.gesamt_ms} ms`);
+  });
+});
