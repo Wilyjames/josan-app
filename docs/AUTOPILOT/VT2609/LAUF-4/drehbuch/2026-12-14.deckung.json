@@ -143,6 +143,38 @@
    "text": "Geschäftsführung ouvre l'écran « Verlauf (wer hat was getan) » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-14|k10-fahrgemeinschaft-refus-unterkunft#deckung",
+   "tag": "2026-12-14",
+   "uhr": "2026-12-14T09:18",
+   "akteur": {
+    "profil": "fahrgemeinschaft",
+    "konto": "p-rolle-fahrgemeinschaft"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#fahrgemeinschaft/tore/zu/unterkunft",
+   "tor": "unterkunftEntscheidungRegelnRepository.parameterSetzen",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Fahrgemeinschaft“ darf im Bereich „Unterkunft“ nicht schreiben"
+   },
+   "lesen": [
+    {
+     "profil": "fahrgemeinschaft",
+     "schirm": "unterkunft",
+     "anker": "unterkunft"
+    }
+   ],
+   "deckt": [
+    "ansicht:unterkunft",
+    "tor:unterkunftEntscheidungRegelnRepository.parameterSetzen"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Fahrgemeinschaft essaie unterkunftEntscheidungRegelnRepository.parameterSetzen (domaine unterkunft) depuis « unterkunft » : refusé."
+  },
+  {
    "id": "2026-12-14|k10-lohn-bilanz#deckung",
    "tag": "2026-12-14",
    "uhr": "2026-12-14T09:36",
@@ -798,6 +830,38 @@
    ],
    "kontrollen": [],
    "text": "Geschäftsführung ouvre l'écran « Fahrten je Fahrzeug » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-12-14|k10-fahrgemeinschaft-refus-ziele#deckung",
+   "tag": "2026-12-14",
+   "uhr": "2026-12-14T16:12",
+   "akteur": {
+    "profil": "fahrgemeinschaft",
+    "konto": "p-rolle-fahrgemeinschaft"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#fahrgemeinschaft/tore/zu/ziele",
+   "tor": "koordinationRepository.zielLoeschen",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Fahrgemeinschaft“ darf im Bereich „Tages- & Wochenziele“ nicht schreiben"
+   },
+   "lesen": [
+    {
+     "profil": "fahrgemeinschaft",
+     "schirm": "lage",
+     "anker": "lage"
+    }
+   ],
+   "deckt": [
+    "ansicht:lage",
+    "tor:koordinationRepository.zielLoeschen"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Fahrgemeinschaft essaie koordinationRepository.zielLoeschen (domaine ziele) depuis « lage » : refusé."
   },
   {
    "id": "2026-12-14|k10-einsatzleiter-refus-entscheidung-vorschlag#deckung",

@@ -31,6 +31,38 @@
    "text": "Geschäftsführung ouvre l'écran « Medizin. Unterlagen » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-02|k10-fahrgemeinschaft-refus-ln#deckung",
+   "tag": "2026-12-02",
+   "uhr": "2026-12-02T08:06",
+   "akteur": {
+    "profil": "fahrgemeinschaft",
+    "konto": "p-rolle-fahrgemeinschaft"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#fahrgemeinschaft/tore/zu/ln",
+   "tor": "klaerungRepository.abschliessen",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Fahrgemeinschaft“ darf im Bereich „Leistungsnachweise“ nicht schreiben"
+   },
+   "lesen": [
+    {
+     "profil": "fahrgemeinschaft",
+     "schirm": "lage",
+     "anker": "lage"
+    }
+   ],
+   "deckt": [
+    "ansicht:lage",
+    "tor:klaerungRepository.abschliessen"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Fahrgemeinschaft essaie klaerungRepository.abschliessen (domaine ln) depuis « lage » : refusé."
+  },
+  {
    "id": "2026-12-02|k10-master-statzuord#deckung",
    "tag": "2026-12-02",
    "uhr": "2026-12-02T08:42",

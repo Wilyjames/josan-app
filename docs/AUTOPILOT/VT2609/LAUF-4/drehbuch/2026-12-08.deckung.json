@@ -87,6 +87,38 @@
    "text": "Geschäftsführung ouvre l'écran « Stammdaten » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-08|k10-fahrgemeinschaft-refus-notation#deckung",
+   "tag": "2026-12-08",
+   "uhr": "2026-12-08T08:42",
+   "akteur": {
+    "profil": "fahrgemeinschaft",
+    "konto": "p-rolle-fahrgemeinschaft"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#fahrgemeinschaft/tore/zu/notation",
+   "tor": "notationRepository.bewertungHinzufuegen",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Fahrgemeinschaft“ darf im Bereich „Bewertungen & Schuldfrage“ nicht schreiben"
+   },
+   "lesen": [
+    {
+     "profil": "fahrgemeinschaft",
+     "schirm": "lage",
+     "anker": "lage"
+    }
+   ],
+   "deckt": [
+    "ansicht:lage",
+    "tor:notationRepository.bewertungHinzufuegen"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Fahrgemeinschaft essaie notationRepository.bewertungHinzufuegen (domaine notation) depuis « lage » : refusé."
+  },
+  {
    "id": "2026-12-08|k10-master-ln#deckung",
    "tag": "2026-12-08",
    "uhr": "2026-12-08T09:18",
@@ -686,6 +718,38 @@
    ],
    "kontrollen": [],
    "text": "Geschäftsführung ouvre l'écran « Übergabe-Protokolle » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-12-08|k10-fahrgemeinschaft-refus-plan#deckung",
+   "tag": "2026-12-08",
+   "uhr": "2026-12-08T15:36",
+   "akteur": {
+    "profil": "fahrgemeinschaft",
+    "konto": "p-rolle-fahrgemeinschaft"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#fahrgemeinschaft/tore/zu/plan",
+   "tor": "planungRepository.planKonfliktWahlSetzen",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Fahrgemeinschaft“ darf im Bereich „Einsatztabelle“ nicht schreiben"
+   },
+   "lesen": [
+    {
+     "profil": "fahrgemeinschaft",
+     "schirm": "plan",
+     "anker": "plan"
+    }
+   ],
+   "deckt": [
+    "ansicht:plan",
+    "tor:planungRepository.planKonfliktWahlSetzen"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Fahrgemeinschaft essaie planungRepository.planKonfliktWahlSetzen (domaine plan) depuis « plan » : refusé."
   },
   {
    "id": "2026-12-08|k10-einsatzleiter-refus-tankbeleg-zuordnung#deckung",

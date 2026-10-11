@@ -143,6 +143,38 @@
    "text": "Geschäftsführung ouvre l'écran « Dokumentation » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-13|k10-fahrgemeinschaft-refus-entscheidung#deckung",
+   "tag": "2026-12-13",
+   "uhr": "2026-12-13T09:12",
+   "akteur": {
+    "profil": "fahrgemeinschaft",
+    "konto": "p-rolle-fahrgemeinschaft"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#fahrgemeinschaft/tore/zu/entscheidung",
+   "tor": "entscheidungRepository.statusSetzen",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Fahrgemeinschaft“ darf im Bereich „Entscheidungen umsetzen“ nicht schreiben"
+   },
+   "lesen": [
+    {
+     "profil": "fahrgemeinschaft",
+     "schirm": "lage",
+     "anker": "lage"
+    }
+   ],
+   "deckt": [
+    "ansicht:lage",
+    "tor:entscheidungRepository.statusSetzen"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Fahrgemeinschaft essaie entscheidungRepository.statusSetzen (domaine entscheidung) depuis « lage » : refusé."
+  },
+  {
    "id": "2026-12-13|k10-lohn-quartal#deckung",
    "tag": "2026-12-13",
    "uhr": "2026-12-13T09:30",
@@ -773,6 +805,38 @@
    ],
    "kontrollen": [],
    "text": "Geschäftsführung ouvre l'écran « Ereignisse » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-12-13|k10-fahrgemeinschaft-refus-berichte-lesen#deckung",
+   "tag": "2026-12-13",
+   "uhr": "2026-12-13T16:06",
+   "akteur": {
+    "profil": "fahrgemeinschaft",
+    "konto": "p-rolle-fahrgemeinschaft"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#fahrgemeinschaft/tore/zu/berichte_lesen",
+   "tor": "koordinationRepository.berichtAlsGelesen",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Fahrgemeinschaft“ darf im Bereich „Berichte lesen“ nicht schreiben"
+   },
+   "lesen": [
+    {
+     "profil": "fahrgemeinschaft",
+     "schirm": "lage",
+     "anker": "lage"
+    }
+   ],
+   "deckt": [
+    "ansicht:lage",
+    "tor:koordinationRepository.berichtAlsGelesen"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Fahrgemeinschaft essaie koordinationRepository.berichtAlsGelesen (domaine berichte_lesen) depuis « lage » : refusé."
   },
   {
    "id": "2026-12-13|k10-einsatzleiter-refus-kosten#deckung",

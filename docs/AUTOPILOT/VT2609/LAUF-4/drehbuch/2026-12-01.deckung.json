@@ -31,6 +31,38 @@
    "text": "Geschäftsführung ouvre l'écran « PSA & Kleidung » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-01|k10-fahrgemeinschaft-refus-sakra#deckung",
+   "tag": "2026-12-01",
+   "uhr": "2026-12-01T08:00",
+   "akteur": {
+    "profil": "fahrgemeinschaft",
+    "konto": "p-rolle-fahrgemeinschaft"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#fahrgemeinschaft/tore/zu/sakra",
+   "tor": "kanalRepository.alsGelesen",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Fahrgemeinschaft“ darf im Bereich „Sakra-Kanal“ nicht schreiben"
+   },
+   "lesen": [
+    {
+     "profil": "fahrgemeinschaft",
+     "schirm": "lage",
+     "anker": "lage"
+    }
+   ],
+   "deckt": [
+    "ansicht:lage",
+    "tor:kanalRepository.alsGelesen"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Fahrgemeinschaft essaie kanalRepository.alsGelesen (domaine sakra) depuis « lage » : refusé."
+  },
+  {
    "id": "2026-12-01|k10-master-cockpit#deckung",
    "tag": "2026-12-01",
    "uhr": "2026-12-01T08:36",

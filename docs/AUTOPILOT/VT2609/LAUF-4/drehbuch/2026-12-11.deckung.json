@@ -115,6 +115,38 @@
    "text": "Geschäftsführung ouvre l'écran « Abweichungen & Maßnahmen » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-11|k10-fahrgemeinschaft-refus-kosten#deckung",
+   "tag": "2026-12-11",
+   "uhr": "2026-12-11T09:00",
+   "akteur": {
+    "profil": "fahrgemeinschaft",
+    "konto": "p-rolle-fahrgemeinschaft"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#fahrgemeinschaft/tore/zu/kosten",
+   "tor": "befundRepository.aufgabeTrennen",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Fahrgemeinschaft“ darf im Bereich „Kosten-Zuordnung“ nicht schreiben"
+   },
+   "lesen": [
+    {
+     "profil": "fahrgemeinschaft",
+     "schirm": "lage",
+     "anker": "lage"
+    }
+   ],
+   "deckt": [
+    "ansicht:lage",
+    "tor:befundRepository.aufgabeTrennen"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Fahrgemeinschaft essaie befundRepository.aufgabeTrennen (domaine kosten) depuis « lage » : refusé."
+  },
+  {
    "id": "2026-12-11|k10-lohn-monat#deckung",
    "tag": "2026-12-11",
    "uhr": "2026-12-11T09:18",
@@ -745,6 +777,38 @@
    ],
    "kontrollen": [],
    "text": "Geschäftsführung ouvre l'écran « ADAC » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-12-11|k10-fahrgemeinschaft-refus-durchfuehrung#deckung",
+   "tag": "2026-12-11",
+   "uhr": "2026-12-11T15:54",
+   "akteur": {
+    "profil": "fahrgemeinschaft",
+    "konto": "p-rolle-fahrgemeinschaft"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#fahrgemeinschaft/tore/zu/durchfuehrung",
+   "tor": "durchfuehrungRepository.alleDurchgefuehrt",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Fahrgemeinschaft“ darf im Bereich „Durchführung“ nicht schreiben"
+   },
+   "lesen": [
+    {
+     "profil": "fahrgemeinschaft",
+     "schirm": "plan",
+     "anker": "plan"
+    }
+   ],
+   "deckt": [
+    "ansicht:plan",
+    "tor:durchfuehrungRepository.alleDurchgefuehrt"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Fahrgemeinschaft essaie durchfuehrungRepository.alleDurchgefuehrt (domaine durchfuehrung) depuis « plan » : refusé."
   },
   {
    "id": "2026-12-11|k10-einsatzleiter-refus-projekte#deckung",

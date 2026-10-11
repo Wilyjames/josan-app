@@ -850,6 +850,38 @@
    ],
    "kontrollen": [],
    "text": "Geschäftsführung ouvre l'écran « Kosten » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-11-30|k10-fahrgemeinschaft-refus-nichtkonformitaet-abschluss#deckung",
+   "tag": "2026-11-30",
+   "uhr": "2026-11-30T16:54",
+   "akteur": {
+    "profil": "fahrgemeinschaft",
+    "konto": "p-rolle-fahrgemeinschaft"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#fahrgemeinschaft/tore/zu/nichtkonformitaet_abschluss",
+   "tor": "nichtkonformitaetenRepository.schliessen",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Fahrgemeinschaft“ darf im Bereich „Nichtkonformität abschließen“ nicht schreiben"
+   },
+   "lesen": [
+    {
+     "profil": "fahrgemeinschaft",
+     "schirm": "abweichungen",
+     "anker": "abweichungen"
+    }
+   ],
+   "deckt": [
+    "ansicht:abweichungen",
+    "tor:nichtkonformitaetenRepository.schliessen"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Fahrgemeinschaft essaie nichtkonformitaetenRepository.schliessen (domaine nichtkonformitaet_abschluss) depuis « abweichungen » : refusé."
   }
  ]
 }

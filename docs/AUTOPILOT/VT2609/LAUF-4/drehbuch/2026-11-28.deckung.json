@@ -881,6 +881,38 @@
    ],
    "kontrollen": [],
    "text": "Geschäftsführung ouvre l'écran « Urlaub » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-11-28|k10-fahrgemeinschaft-refus-erfahrung#deckung",
+   "tag": "2026-11-28",
+   "uhr": "2026-11-28T16:42",
+   "akteur": {
+    "profil": "fahrgemeinschaft",
+    "konto": "p-rolle-fahrgemeinschaft"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#fahrgemeinschaft/tore/zu/erfahrung",
+   "tor": "lehrenRepository.lehreSchliessen",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Fahrgemeinschaft“ darf im Bereich „Erfahrungsgedächtnis (Lehren)“ nicht schreiben"
+   },
+   "lesen": [
+    {
+     "profil": "fahrgemeinschaft",
+     "schirm": "lage",
+     "anker": "lage"
+    }
+   ],
+   "deckt": [
+    "ansicht:lage",
+    "tor:lehrenRepository.lehreSchliessen"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Fahrgemeinschaft essaie lehrenRepository.lehreSchliessen (domaine erfahrung) depuis « lage » : refusé."
   }
  ]
 }

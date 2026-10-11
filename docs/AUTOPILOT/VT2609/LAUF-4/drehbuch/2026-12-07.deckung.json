@@ -87,6 +87,38 @@
    "text": "Geschäftsführung ouvre l'écran « Speicher » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-07|k10-fahrgemeinschaft-refus-material#deckung",
+   "tag": "2026-12-07",
+   "uhr": "2026-12-07T08:36",
+   "akteur": {
+    "profil": "fahrgemeinschaft",
+    "konto": "p-rolle-fahrgemeinschaft"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#fahrgemeinschaft/tore/zu/material",
+   "tor": "materialRepository.ausgabeStornieren",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Fahrgemeinschaft“ darf im Bereich „Material“ nicht schreiben"
+   },
+   "lesen": [
+    {
+     "profil": "fahrgemeinschaft",
+     "schirm": "lage",
+     "anker": "lage"
+    }
+   ],
+   "deckt": [
+    "ansicht:lage",
+    "tor:materialRepository.ausgabeStornieren"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Fahrgemeinschaft essaie materialRepository.ausgabeStornieren (domaine material) depuis « lage » : refusé."
+  },
+  {
    "id": "2026-12-07|k10-master-matverfolgung#deckung",
    "tag": "2026-12-07",
    "uhr": "2026-12-07T09:12",
@@ -711,6 +743,38 @@
    ],
    "kontrollen": [],
    "text": "Geschäftsführung ouvre l'écran « Auto ↔ Mitarbeiter » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-12-07|k10-fahrgemeinschaft-refus-audit-mappe#deckung",
+   "tag": "2026-12-07",
+   "uhr": "2026-12-07T15:30",
+   "akteur": {
+    "profil": "fahrgemeinschaft",
+    "konto": "p-rolle-fahrgemeinschaft"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#fahrgemeinschaft/tore/zu/audit_mappe",
+   "tor": "auditMappeRepository.anlegen",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Fahrgemeinschaft“ darf im Bereich „Audit-Mappe vorbereiten“ nicht schreiben"
+   },
+   "lesen": [
+    {
+     "profil": "fahrgemeinschaft",
+     "schirm": "lage",
+     "anker": "lage"
+    }
+   ],
+   "deckt": [
+    "ansicht:lage",
+    "tor:auditMappeRepository.anlegen"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Fahrgemeinschaft essaie auditMappeRepository.anlegen (domaine audit_mappe) depuis « lage » : refusé."
   },
   {
    "id": "2026-12-07|k10-einsatzleiter-refus-ln-anforderung#deckung",

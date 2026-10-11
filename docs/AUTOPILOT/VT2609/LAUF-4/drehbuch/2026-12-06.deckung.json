@@ -59,6 +59,38 @@
    "text": "Geschäftsführung ouvre l'écran « Stundenlöhne » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-06|k10-fahrgemeinschaft-refus-lohn#deckung",
+   "tag": "2026-12-06",
+   "uhr": "2026-12-06T08:30",
+   "akteur": {
+    "profil": "fahrgemeinschaft",
+    "konto": "p-rolle-fahrgemeinschaft"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#fahrgemeinschaft/tore/zu/lohn",
+   "tor": "lohnKlaerungRepository.anlegen",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Fahrgemeinschaft“ darf im Bereich „Lohn-Freigabe“ nicht schreiben"
+   },
+   "lesen": [
+    {
+     "profil": "fahrgemeinschaft",
+     "schirm": "lage",
+     "anker": "lage"
+    }
+   ],
+   "deckt": [
+    "ansicht:lage",
+    "tor:lohnKlaerungRepository.anlegen"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Fahrgemeinschaft essaie lohnKlaerungRepository.anlegen (domaine lohn) depuis « lage » : refusé."
+  },
+  {
    "id": "2026-12-06|k10-master-fuel#deckung",
    "tag": "2026-12-06",
    "uhr": "2026-12-06T09:06",
@@ -705,6 +737,38 @@
    ],
    "kontrollen": [],
    "text": "Geschäftsführung ouvre l'écran « Fahrzeugliste » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-12-06|k10-fahrgemeinschaft-refus-bestaetigung#deckung",
+   "tag": "2026-12-06",
+   "uhr": "2026-12-06T15:24",
+   "akteur": {
+    "profil": "fahrgemeinschaft",
+    "konto": "p-rolle-fahrgemeinschaft"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#fahrgemeinschaft/tore/zu/bestaetigung",
+   "tor": "bestaetigungRepository.antwort",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Fahrgemeinschaft“ darf im Bereich „Bestätigungen (stellvertretend)“ nicht schreiben"
+   },
+   "lesen": [
+    {
+     "profil": "fahrgemeinschaft",
+     "schirm": "plan",
+     "anker": "plan"
+    }
+   ],
+   "deckt": [
+    "ansicht:plan",
+    "tor:bestaetigungRepository.antwort"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Fahrgemeinschaft essaie bestaetigungRepository.antwort (domaine bestaetigung) depuis « plan » : refusé."
   },
   {
    "id": "2026-12-06|k10-einsatzleiter-refus-ln#deckung",

@@ -90,6 +90,38 @@
    "text": "Geschäftsführung ouvre l'écran « Projekte & Nachträge » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-09|k10-fahrgemeinschaft-refus-projekte#deckung",
+   "tag": "2026-12-09",
+   "uhr": "2026-12-09T08:48",
+   "akteur": {
+    "profil": "fahrgemeinschaft",
+    "konto": "p-rolle-fahrgemeinschaft"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#fahrgemeinschaft/tore/zu/projekte",
+   "tor": "aktenRepository.setzen",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Fahrgemeinschaft“ darf im Bereich „Projekte & Kataloge“ nicht schreiben (porte aktenRepository.setzen, darfSchreiben)"
+   },
+   "lesen": [
+    {
+     "profil": "fahrgemeinschaft",
+     "schirm": "lage",
+     "anker": "lage"
+    }
+   ],
+   "deckt": [
+    "ansicht:lage",
+    "tor:aktenRepository.setzen"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Fahrgemeinschaft essaie aktenRepository.setzen (domaine projekte) depuis « lage » : refusé."
+  },
+  {
    "id": "2026-12-09|k10-lohn-lage#deckung",
    "tag": "2026-12-09",
    "uhr": "2026-12-09T09:06",
@@ -720,6 +752,38 @@
    ],
    "kontrollen": [],
    "text": "Geschäftsführung ouvre l'écran « Fahrzeugpostfach » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-12-09|k10-fahrgemeinschaft-refus-dateien#deckung",
+   "tag": "2026-12-09",
+   "uhr": "2026-12-09T15:42",
+   "akteur": {
+    "profil": "fahrgemeinschaft",
+    "konto": "p-rolle-fahrgemeinschaft"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#fahrgemeinschaft/tore/zu/dateien",
+   "tor": "dateienRepository.baustelleArchivieren",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Fahrgemeinschaft“ darf im Bereich „Dateien & Postfach“ nicht schreiben (porte dateienRepository.baustelleArchivieren, darfDateien)"
+   },
+   "lesen": [
+    {
+     "profil": "fahrgemeinschaft",
+     "schirm": "dokumentation",
+     "anker": "dokumentation"
+    }
+   ],
+   "deckt": [
+    "ansicht:dokumentation",
+    "tor:dateienRepository.baustelleArchivieren"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Fahrgemeinschaft essaie dateienRepository.baustelleArchivieren (domaine dateien) depuis « dokumentation » : refusé."
   },
   {
    "id": "2026-12-09|k10-einsatzleiter-refus-buero#deckung",

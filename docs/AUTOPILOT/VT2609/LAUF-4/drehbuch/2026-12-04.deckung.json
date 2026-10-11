@@ -59,6 +59,38 @@
    "text": "Geschäftsführung ouvre l'écran « Lohnabrechnungen » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-04|k10-fahrgemeinschaft-refus-tankbeleg-zuordnung#deckung",
+   "tag": "2026-12-04",
+   "uhr": "2026-12-04T08:18",
+   "akteur": {
+    "profil": "fahrgemeinschaft",
+    "konto": "p-rolle-fahrgemeinschaft"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#fahrgemeinschaft/tore/zu/tankbeleg_zuordnung",
+   "tor": "lnManagementRepository.tankbelegZuordnen",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Fahrgemeinschaft“ darf im Bereich „Tankbeleg zuordnen“ nicht schreiben"
+   },
+   "lesen": [
+    {
+     "profil": "fahrgemeinschaft",
+     "schirm": "lage",
+     "anker": "lage"
+    }
+   ],
+   "deckt": [
+    "ansicht:lage",
+    "tor:lnManagementRepository.tankbelegZuordnen"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Fahrgemeinschaft essaie lnManagementRepository.tankbelegZuordnen (domaine tankbeleg_zuordnung) depuis « lage » : refusé."
+  },
+  {
    "id": "2026-12-04|k10-master-bilanz#deckung",
    "tag": "2026-12-04",
    "uhr": "2026-12-04T08:54",
@@ -705,6 +737,38 @@
    ],
    "kontrollen": [],
    "text": "Geschäftsführung ouvre l'écran « Unterkunft » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-12-04|k10-fahrgemeinschaft-refus-anschlaege#deckung",
+   "tag": "2026-12-04",
+   "uhr": "2026-12-04T15:12",
+   "akteur": {
+    "profil": "fahrgemeinschaft",
+    "konto": "p-rolle-fahrgemeinschaft"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#fahrgemeinschaft/tore/zu/anschlaege",
+   "tor": "anschlaegeRepository.aendern",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Fahrgemeinschaft“ darf im Bereich „Schwarzes Brett (Aushänge)“ nicht schreiben"
+   },
+   "lesen": [
+    {
+     "profil": "fahrgemeinschaft",
+     "schirm": "lage",
+     "anker": "lage"
+    }
+   ],
+   "deckt": [
+    "ansicht:lage",
+    "tor:anschlaegeRepository.aendern"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Fahrgemeinschaft essaie anschlaegeRepository.aendern (domaine anschlaege) depuis « lage » : refusé."
   },
   {
    "id": "2026-12-04|k10-einsatzleiter-refus-nichtkonformitaet#deckung",

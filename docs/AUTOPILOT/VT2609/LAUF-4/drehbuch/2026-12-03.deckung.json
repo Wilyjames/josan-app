@@ -31,6 +31,38 @@
    "text": "Geschäftsführung ouvre l'écran « Lohn (automatisch) » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-03|k10-fahrgemeinschaft-refus-ln-anforderung#deckung",
+   "tag": "2026-12-03",
+   "uhr": "2026-12-03T08:12",
+   "akteur": {
+    "profil": "fahrgemeinschaft",
+    "konto": "p-rolle-fahrgemeinschaft"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#fahrgemeinschaft/tore/zu/ln_anforderung",
+   "tor": "lnAnfrageRepository.anfordern",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Fahrgemeinschaft“ darf im Bereich „LN anfordern“ nicht schreiben"
+   },
+   "lesen": [
+    {
+     "profil": "fahrgemeinschaft",
+     "schirm": "lage",
+     "anker": "lage"
+    }
+   ],
+   "deckt": [
+    "ansicht:lage",
+    "tor:lnAnfrageRepository.anfordern"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Fahrgemeinschaft essaie lnAnfrageRepository.anfordern (domaine ln_anforderung) depuis « lage » : refusé."
+  },
+  {
    "id": "2026-12-03|k10-master-statkosten#deckung",
    "tag": "2026-12-03",
    "uhr": "2026-12-03T08:48",
@@ -677,6 +709,38 @@
    ],
    "kontrollen": [],
    "text": "Geschäftsführung ouvre l'écran « Meine Aufgaben » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-12-03|k10-fahrgemeinschaft-refus-abschluss#deckung",
+   "tag": "2026-12-03",
+   "uhr": "2026-12-03T15:06",
+   "akteur": {
+    "profil": "fahrgemeinschaft",
+    "konto": "p-rolle-fahrgemeinschaft"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#fahrgemeinschaft/tore/zu/abschluss",
+   "tor": "abschlussRepository.oeffnen",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Fahrgemeinschaft“ darf im Bereich „Monatsabschluss“ nicht schreiben"
+   },
+   "lesen": [
+    {
+     "profil": "fahrgemeinschaft",
+     "schirm": "monat",
+     "anker": "monat"
+    }
+   ],
+   "deckt": [
+    "ansicht:monat",
+    "tor:abschlussRepository.oeffnen"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Fahrgemeinschaft essaie abschlussRepository.oeffnen (domaine abschluss) depuis « monat » : refusé."
   },
   {
    "id": "2026-12-03|k10-einsatzleiter-refus-erfahrung#deckung",
