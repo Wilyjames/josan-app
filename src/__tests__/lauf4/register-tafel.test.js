@@ -285,11 +285,69 @@ describe("LAUF 4 · la règle de l'affichage, en un seul endroit (registerSpalte
   });
 });
 
+describe("LAUF 4 · ce que la relecture du 11.10 a corrigé, vu de l'écran", () => {
+  /** Un registre d'exemple dont on change une cellule, une suite ou la source. */
+  const mit = (aender) => {
+    const g = JSON.parse(JSON.stringify(BEISPIEL_GATE));
+    aender(g);
+    return g;
+  };
+
+  it("⑯ les lignes illisibles et les contrôles sans porte se comptent à côté des verts", () => {
+    const g = mit((x) => { x.quellenLauf4.banc = { dateien: ["BEWEIS-BANC-2026-11-26.jsonl"], unlesbar: 2, nichtZuordenbar: 3 }; });
+    const h = html(createElement(GateSweep, { gate: g }));
+    const banc = zaehlerZeile(h, "banc");
+    expect(banc).toContain("Beweisdateien: 1");
+    expect(banc).toMatch(/data-fehler="unlesbar"[^>]*>[^<]*unlesbare Zeilen: <b>2<\/b>/);
+    expect(banc).toMatch(/data-fehler="nichtZuordenbar"[^>]*>[^<]*nicht zuordenbar: <b>3<\/b>/);
+    // zéro ne s'affiche pas : une ligne de compteurs ne crie pas pour rien
+    expect(zaehlerZeile(h, "ecran")).not.toContain("unlesbare Zeilen");
+  });
+
+  it("⑰ un registre qui ne dit pas d'où viennent ses colonnes montre « unbekannt », jamais un zéro", () => {
+    const g = mit((x) => { delete x.quellenLauf4; });
+    const banc = zaehlerZeile(html(createElement(GateSweep, { gate: g })), "banc");
+    expect(banc).toContain("Beweisdateien: unbekannt");
+    expect(banc).not.toContain("Beweisdateien: 0");
+    const a = JSON.parse(JSON.stringify(BEISPIEL_ABDECKUNG));
+    delete a.quellenLauf4;
+    expect(zaehlerZeile(html(createElement(SeitenAbdeckung, { abdeckung: a })), "ecran")).toContain("Beweisdateien: unbekannt");
+  });
+
+  it("⑱ un rouge sans statut le dit dans la langue du compte, jamais par une phrase écrite en dur", () => {
+    const g = mit((x) => {
+      x.tore[0].kontrollen["GOOD ACTOR"].banc = { stand: "FAIL", beweis: { ...bew(G1, "BEWEIS-BANC-2026-11-26.jsonl", 1), statut: "" }, n: 1 };
+    });
+    const h = html(createElement(GateSweep, { gate: g, start: { spalte: "banc", detail: A } }));
+    expect(h).toContain("Status fehlt");
+    expect(h).not.toContain("(statut absent)");
+    for (const l of ["fr", "en", "tr", "pl", "ro"]) expect(AUTO[l], l).toHaveProperty("Status fehlt");
+  });
+
+  it("⑲ une fonction qui ne fait que lire a ses suites « ohne Objekt », jamais vertes ni rouges", () => {
+    const a = JSON.parse(JSON.stringify(BEISPIEL_ABDECKUNG));
+    const z = a.zeilen[0];
+    z.tore = ["demoRepository.liste"];
+    for (const f of ["rueckweg", "monatLock", "notification", "verlauf"])
+      z.folgen[f] = { banc: { stand: "ohne Objekt", grund: "L" }, ecran: { stand: "ohne Objekt", grund: "L" } };
+    expect(folgeZustand(z, "verlauf", "banc")).toEqual({ z: "ohne" });
+    const zeile = zeilenVon(html(createElement(SeitenAbdeckung, { abdeckung: a, start: { spalte: "banc" } })))[0];
+    expect(zeile).toMatch(/data-folge="verlauf" data-stand="ohne"[^>]*nur lesende Tore/);
+    expect(zeile).toContain("ohne Objekt");
+  });
+
+  it("⑳ un contrôle de code absent empêche le vert de la porte entière : un inconnu n'est jamais vert", () => {
+    const t = { porte: "x.y", modul: "x", kontrollen: Object.fromEntries(K.map((k) => [k,
+      k === "AUDIT" ? undefined : { stand: "gruen", zeile: 3, beleg: "x", banc: OFFEN, ecran: OFFEN }])) };
+    expect(torZustand(t, "code", K)).toBe("offen");
+  });
+});
+
 describe("LAUF 4 · les règles de la maison sur cet écran", () => {
   const QUELLE = readFileSync(join(process.cwd(), "src", "modules", "diagnose", "components", "GateSweepTafel.jsx"), "utf8");
   const LOGIK = readFileSync(join(process.cwd(), "src", "modules", "diagnose", "registerSpalten.js"), "utf8");
 
-  it("⑯ chaque texte d'écran passé par tt() existe dans les cinq autres langues", () => {
+  it("㉑ chaque texte d'écran passé par tt() existe dans les cinq autres langues", () => {
     const schluessel = [...QUELLE.matchAll(/\btt\("((?:[^"\\]|\\.)*)"\)/g)].map((m) => JSON.parse(`"${m[1]}"`));
     const subs = [...QUELLE.matchAll(/\bsub="([^"]+)"/g)].map((m) => m[1]);
     expect(schluessel.length).toBeGreaterThan(40);
@@ -299,7 +357,7 @@ describe("LAUF 4 · les règles de la maison sur cet écran", () => {
     expect(fehlt, fehlt.slice(0, 8).join(" | ")).toEqual([]);
   });
 
-  it("⑰ aucune couleur écrite en dur : les classes de la maison portent les couleurs", () => {
+  it("㉒ aucune couleur écrite en dur : les classes de la maison portent les couleurs", () => {
     for (const src of [QUELLE, LOGIK]) {
       expect(src).not.toMatch(/#[0-9a-fA-F]{3,8}\b(?![^\n]*\/\/)/);
       expect(src).not.toMatch(/\brgba?\(/);
@@ -308,7 +366,7 @@ describe("LAUF 4 · les règles de la maison sur cet écran", () => {
     }
   });
 
-  it("⑱ la section reste dans la Diagnose du master : rien n'est retiré", () => {
+  it("㉓ la section reste dans la Diagnose du master : rien n'est retiré", () => {
     const dv = readFileSync(join(process.cwd(), "src", "modules", "diagnose", "components", "DiagnoseView.jsx"), "utf8");
     expect(dv).toContain("<GateSweepTafel />");
     const h = html(createElement(GateSweepTafel));
