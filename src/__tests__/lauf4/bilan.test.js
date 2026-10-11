@@ -19,6 +19,7 @@
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { mkdtempSync, mkdirSync, writeFileSync, rmSync, readFileSync, existsSync } from "node:fs";
 import { tmpdir } from "node:os";
+import { RACINE } from "../../../scripts/v10/lauf4/geste-schema.mjs";
 import { join } from "node:path";
 import {
   liesQuellen, bilanRechnen, bilanTagMd, bilanLaufMd, zaehlen, seitenUrteil, journeeOrdnen,
@@ -324,5 +325,13 @@ describe("LAUF 4 · bilan (Wortlaut 545)", () => {
     expect(fensterTage()).toHaveLength(21);
     // Pour relire les exemples rendus : BILAN_BEISPIEL_AUS=<dossier> npx vitest run src/__tests__/lauf4/bilan.test.js
     if (process.env.BILAN_BEISPIEL_AUS) schreibeBilan({ dir: DIR, aus: process.env.BILAN_BEISPIEL_AUS, voll: true });
+  });
+
+  it("⑧ BILAN-VORLAGE.md suit la règle de forme, et son exemple est ce que le bilan rend", () => {
+    const vorlage = readFileSync(join(RACINE, "docs", "AUTOPILOT", "VT2609", "LAUF-4", "BILAN-VORLAGE.md"), "utf8");
+    expect(prosaFehler(vorlage)).toEqual([]);
+    const beispiel = vorlage.split("## 8. Un exemple")[1].split("\n").filter((l) => /^\d+\. /.test(l));
+    const tete = bilanTagMd(MODELL, TAG).split("## 1. Ce que Wilfrid doit savoir\n\n")[1].split("\n\n## 2.")[0].split("\n");
+    expect(beispiel).toEqual(tete);
   });
 });
