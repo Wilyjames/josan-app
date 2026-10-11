@@ -37,11 +37,32 @@
 //
 //  LE FICHIER PRODUIT, `src/diagnose/seiten-abdeckung.json`, est ce que
 //  l'écran Diagnose affiche. Rien n'est calculé dans le navigateur.
+//
+//  WORTLAUT 541 (11.10.2026, LAUF 4) — DEUX COLONNES DE PLUS, BANC ET ÉCRAN.
+//  « le test doit retester le gate sweep et le seitenabdeckung mm a l ecran ».
+//  La colonne « result » reste ce qu'elle est : l'histoire de la campagne de
+//  septembre et du bloc BE, jusqu'au 08.10. Chaque fonction porte désormais
+//  `banc` et `ecran` (PASS, FAIL ou « nicht gespielt », avec la preuve :
+//  l'id du geste, le fichier et la ligne), lus par
+//  scripts/v10/lauf4/register-spalten.mjs dans docs/AUTOPILOT/VT2609/LAUF-4/
+//  SEULEMENT : une fonction verte au 08.10 mais pas rejouée dans le LAUF 4
+//  est « nicht gespielt » à l'écran. Ses suites (Rückweg, mois clos, avis,
+//  Verlauf) cessent d'être ce que le document attend : `folgen` les lit
+//  dans les contrôles JOUÉS des portes que ses gestes appellent. Les
+//  colonnes d'attente (rueckweg, monatLock, notification, verlauf) restent,
+//  pour qu'on voie ce que le document promettait à côté de ce qui a été joué.
+//  Et le dossier LAUF-4 est écarté du lecteur de la campagne : un
+//  BEWEIS-BANC n'est pas une preuve d'écran, et une preuve du LAUF 4 ne
+//  réécrit pas l'histoire.
 // ============================================================
 import { describe, it, expect } from "vitest";
 import { readFileSync, readdirSync, existsSync, writeFileSync, mkdirSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
+import {
+  beweiseLaden, spaltenFuerFunktionen, gruenMitBeweis, SPALTEN_SEITEN, SEITEN, STAENDE, PASS, OFFEN,
+  FOLGEN, LAUF4_DIR, DATEI_MUSTER,
+} from "../../scripts/v10/lauf4/register-spalten.mjs";
 
 const ICI = dirname(fileURLToPath(import.meta.url));
 const RACINE = join(ICI, "..", "..");
@@ -117,10 +138,15 @@ export function fichenAusHtml(html) {
  *  devenu aveugle sans un mot : il aurait rendu « 0 geste » et un taux de
  *  couverture de zéro, ce qui ressemble à une mesure et n'en est pas une.
  *  On descend donc l'arborescence. */
-function registerDateien(dir, aus = []) {
+//  11.10.2026 · Wortlaut 541 — LE DOSSIER DU LAUF 4 N'EST PAS DE LA CAMPAGNE.
+//  Il porte les preuves du banc (BEWEIS-BANC-<jour>.jsonl, que ce motif aurait
+//  prises pour des gestes d'écran) et celles de l'écran du LAUF 4, qui ont
+//  leurs propres colonnes. Les laisser entrer ici réécrirait l'histoire.
+export const LAUF4_ORDNER = "LAUF-4";
+export function registerDateien(dir, aus = []) {
   for (const e of readdirSync(dir, { withFileTypes: true })) {
     const p = join(dir, e.name);
-    if (e.isDirectory()) registerDateien(p, aus);
+    if (e.isDirectory()) { if (e.name !== LAUF4_ORDNER) registerDateien(p, aus); }
     else if (/^BEWEIS-.*\.jsonl$/.test(e.name)) aus.push(p);
   }
   return aus;
@@ -394,6 +420,19 @@ for (const z of ZEILEN) {
   z.result = STAGING_RESULT;
   z.brauchtStaging = { klausel: a.klausel, motif: a.motif };
 }
+// ------------------------------------------------------------
+//  WORTLAUT 541 — LES COLONNES BANC ET ÉCRAN DU LAUF 4, ET LES SUITES JOUÉES.
+//  Les portes viennent du registre du Gate Sweep (leur nom et leur nature,
+//  lecture ou écriture) ; leurs contrôles joués sont relus ici, depuis les
+//  mêmes preuves, pour ne pas dépendre de l'ordre où les deux bancs passent.
+// ------------------------------------------------------------
+const GATE_PFAD = join(RACINE, "src", "diagnose", "gate-sweep.json");
+const GATE_TORE = existsSync(GATE_PFAD)
+  ? JSON.parse(readFileSync(GATE_PFAD, "utf8")).tore.map((t) => ({ porte: t.porte, schreibend: t.schreibend }))
+  : [];
+const BEWEISE = beweiseLaden();
+const LAUF4 = spaltenFuerFunktionen(ZEILEN, GATE_TORE, BEWEISE);
+
 const SUMME = {
   funktionen: ZEILEN.length,
   // Les deux sources, nommées : 469 du document du 05.09, et ce que les
@@ -630,7 +669,11 @@ describe("SEITEN-ABDECKUNG · le registre", () => {
           schirme: SUMME.schirmeNachAbbildung, funktionen: SUMME.ausZweiterQuelle },
       ],
       summe: SUMME,
-      zeilen: ZEILEN,
+      // Wortlaut 541 : ce que les colonnes du LAUF 4 veulent dire, ce qu'elles comptent, d'où elles viennent.
+      spalten: SPALTEN_SEITEN,
+      summeLauf4: LAUF4.summe,
+      quellenLauf4: LAUF4.quellen,
+      zeilen: LAUF4.zeilen,
     };
     const sansDatum = (o) => JSON.stringify({ ...o, erzeugtAm: null });
     const alt = existsSync(ZIEL) ? JSON.parse(readFileSync(ZIEL, "utf8")) : null;
@@ -645,5 +688,87 @@ describe("SEITEN-ABDECKUNG · le registre", () => {
     // Une moitié haute non suivie d'une moitié basse, écrite telle quelle ou en échappement.
     expect(/[\ud800-\udbff](?![\udc00-\udfff])/.test(roh)).toBe(false);
     expect(/\\ud[89ab][0-9a-f]{2}(?!\\ud[c-f][0-9a-f]{2})/i.test(roh)).toBe(false);
+  });
+});
+
+// ------------------------------------------------------------
+//  ④ WORTLAUT 541 — LE BANC ET L'ÉCRAN DU LAUF 4, FONCTION PAR FONCTION.
+// ------------------------------------------------------------
+describe("SEITEN-ABDECKUNG · les colonnes banc et écran du LAUF 4 (Wortlaut 541)", () => {
+  it("chaque fonction porte banc et écran dans un état connu, et ses quatre suites des deux côtés", () => {
+    const mauvais = [];
+    for (const z of LAUF4.zeilen) {
+      for (const s of SEITEN) if (!z[s] || !STAENDE.includes(z[s].stand)) mauvais.push(`${z.anker} · ${s}`);
+      for (const f of Object.keys(FOLGEN)) for (const s of SEITEN)
+        if (!z.folgen || !z.folgen[f] || !STAENDE.includes(z.folgen[f][s].stand)) mauvais.push(`${z.anker} · ${f} · ${s}`);
+      if (!Array.isArray(z.tore)) mauvais.push(`${z.anker} · tore`);
+    }
+    expect(mauvais, mauvais.slice(0, 10).join(", ")).toEqual([]);
+    expect(LAUF4.zeilen.length).toBe(ZEILEN.length);
+    for (const s of SEITEN) {
+      const n = LAUF4.summe[s];
+      expect(n.pass + n.fail + n.nichtGespielt).toBe(ZEILEN.length);
+    }
+  });
+
+  it("les colonnes de la campagne restent ce qu'elles étaient : result et les quatre attentes", () => {
+    for (let i = 0; i < ZEILEN.length; i++) {
+      const a = ZEILEN[i];
+      const n = LAUF4.zeilen[i];
+      expect(n.anker).toBe(a.anker);
+      for (const f of ["result", "rueckweg", "monatLock", "notification", "verlauf", "szenario", "gesten"]) expect(n[f]).toEqual(a[f]);
+    }
+  });
+
+  it("CLAUSE 541 — le lecteur de la campagne n'entre pas dans le dossier du LAUF 4", () => {
+    const dateien = registerDateien(BEWEIS_DIR).map((p) => p.split(/[\\/]/));
+    expect(dateien.filter((teile) => teile.includes(LAUF4_ORDNER)), "une preuve du LAUF 4 colorerait l'histoire").toEqual([]);
+    expect(LAUF4_DIR.split(/[\\/]/).pop()).toBe(LAUF4_ORDNER);
+  });
+
+  it("CLAUSE 541 — une fonction PASS dans la campagne mais pas rejouée au LAUF 4 est « nicht gespielt » à l'écran", () => {
+    const touche = new Set();
+    for (const s of SEITEN) for (const z of BEWEISE[s].letzte) for (const d of z.deckt || []) touche.add(String(d).split("|").pop());
+    for (const s of SEITEN) for (const z of BEWEISE[s].letzte) for (const a of z.be || []) touche.add(a);
+    const alte = LAUF4.zeilen.filter((z) => z.result === "PASS" && !touche.has(z.anker));
+    expect(alte.length, "le témoin : des fonctions vertes de la campagne").toBeGreaterThan(0);
+    for (const z of alte) expect(z.ecran.stand, `${z.anker} vert en septembre, jamais rejoué`).toBe(OFFEN);
+  });
+
+  it("un vert du banc ou de l'écran cite son geste, son fichier et sa ligne, et la ligne porte bien ce geste", () => {
+    const faux = [];
+    const pruefe = (wo, c, s) => {
+      if (!c || c.stand !== PASS) return;
+      if (!gruenMitBeweis(c)) { faux.push(`${wo} : vert sans preuve`); return; }
+      if (!DATEI_MUSTER[s].test(c.beweis.datei)) faux.push(`${wo} : ${c.beweis.datei} n'est pas un fichier du côté ${s}`);
+      const zeile = readFileSync(join(LAUF4_DIR, c.beweis.datei), "utf8").split("\n")[c.beweis.zeile - 1] || "";
+      let id = null;
+      try { id = JSON.parse(zeile).id; } catch { id = null; }
+      if (id !== c.beweis.geste) faux.push(`${wo} : ${c.beweis.datei}:${c.beweis.zeile} ne porte pas ${c.beweis.geste}`);
+    };
+    for (const z of LAUF4.zeilen) for (const s of SEITEN) {
+      pruefe(`${z.anker} · ${s}`, z[s], s);
+      for (const f of Object.keys(FOLGEN)) {
+        const c = z.folgen[f][s];
+        pruefe(`${z.anker} · ${f} · ${s}`, c, s);
+        if (c.stand === PASS && !z.tore.includes(c.beweis.tor)) faux.push(`${z.anker} · ${f} · ${s} : la porte ${c.beweis.tor} n'est pas une porte de la fonction`);
+      }
+    }
+    expect(faux, faux.slice(0, 10).join(" | ")).toEqual([]);
+  });
+
+  it("aucune preuve du LAUF 4 ne nomme une ancre inconnue, et chaque porte nommée existe au Gate Sweep", () => {
+    for (const s of SEITEN) expect(LAUF4.verwaist[s], LAUF4.verwaist[s].slice(0, 6).join(" | ")).toEqual([]);
+    expect(GATE_TORE.length, "le registre du Gate Sweep est lu").toBeGreaterThan(400);
+    expect(LAUF4.unbekannteTore, "une porte nommée par un geste et absente du Gate Sweep").toEqual([]);
+  });
+
+  it("tant que rien n'est joué, banc et écran valent « nicht gespielt », jamais vert", () => {
+    for (const s of SEITEN) {
+      if (BEWEISE[s].alle.length) continue;
+      expect(LAUF4.summe[s].pass, `${s} : un vert sans une seule ligne de preuve`).toBe(0);
+      expect(LAUF4.summe[s].nichtGespielt).toBe(ZEILEN.length);
+      for (const z of LAUF4.zeilen) for (const f of Object.keys(FOLGEN)) expect(z.folgen[f][s].stand).not.toBe(PASS);
+    }
   });
 });
