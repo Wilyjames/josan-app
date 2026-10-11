@@ -43,6 +43,21 @@
 //  source qu'il emprunte à la garde G8. Ce banc l'importe : il AFFIRME, et
 //  il écrit le registre. Le moteur, lui, se laisse INTERROGER porte par
 //  porte en ligne de commande — sans quoi on corrige un rouge à l'aveugle.
+//
+//  WORTLAUT 541 (11.10.2026, LAUF 4) — TROIS COLONNES PAR CONTRÔLE. « le
+//  test doit retester le gate sweep et le seitenabdeckung mm a l ecran ».
+//  Le balayage du texte ne suffit plus : chaque contrôle de chaque porte
+//  porte désormais trois colonnes. La colonne CODE, ce sont les champs
+//  d'aujourd'hui (stand, zeile, beleg, grund), inchangés et à leur place,
+//  parce que huit lecteurs les lisent là. Les colonnes BANC et ÉCRAN
+//  (`banc`, `ecran`) disent ce que le LAUF 4 a JOUÉ : PASS, FAIL ou « nicht
+//  gespielt », avec la preuve (l'id du geste, le fichier BEWEIS-BANC-<jour>
+//  ou BEWEIS-<jour>, la ligne). Elles se lisent par
+//  scripts/v10/lauf4/register-spalten.mjs, dans docs/AUTOPILOT/VT2609/LAUF-4/
+//  SEULEMENT. Tant que rien n'est joué, elles valent « nicht gespielt »,
+//  jamais vert. La garde de la mémoire ne change pas : elle compare la
+//  colonne CODE, et un contrôle déjà vert au code qui le perd fait rougir
+//  ce banc.
 // ============================================================
 import { describe, it, expect } from "vitest";
 import { readFileSync, existsSync, writeFileSync, mkdirSync } from "node:fs";
@@ -52,6 +67,10 @@ import {
   SRC, KONTROLLEN, GRUENDE, RUECKWEG_WORT, KRITERIEN, balayen, zaehle,
   hilfsObjekte, hilfsFunktionen, korpusVon, signaturVon, kontrollenVon,
 } from "../../scripts/v10/gardes/gate-sweep.mjs";
+import {
+  beweiseLaden, spaltenFuerTore, gruenMitBeweis, SPALTEN_GATE, SEITEN, STAENDE, OFFEN, PASS,
+  LAUF4_DIR, BEWEIS_ORDNER, DATEI_MUSTER,
+} from "../../scripts/v10/lauf4/register-spalten.mjs";
 
 const ZIEL = join(SRC, "diagnose", "gate-sweep.json");
 
@@ -95,6 +114,10 @@ function rueckschritte(alt, neu) {
 }
 
 const RUECK = GLEICHE_REGEL ? rueckschritte(ALT, TORE) : [];
+
+// Wortlaut 541 : les preuves du LAUF 4, et les colonnes banc et écran qu'elles portent.
+const BEWEISE = beweiseLaden();
+const SPALTEN = spaltenFuerTore(TORE, BEWEISE);
 
 // ------------------------------------------------------------
 //  ① LE DÉTECTEUR D'ABORD — un banc qui ne mesure rien ne prouve rien.
@@ -246,7 +269,11 @@ describe("GATE SWEEP · la mémoire du fichier committé", () => {
       gruende: GRUENDE,
       kontrollen: KONTROLLEN,
       summe: SUMME,
-      tore: TORE,
+      // Wortlaut 541 : ce que les colonnes veulent dire, ce qu'elles comptent, d'où elles viennent.
+      spalten: SPALTEN_GATE,
+      summeSpalten: SPALTEN.summe,
+      quellenLauf4: SPALTEN.quellen,
+      tore: SPALTEN.tore,
     };
     // L'horodatage ne change que si le CONTENU change : sinon chaque course
     // salirait le dépôt d'un fichier « modifié » qui dit la même chose.
@@ -284,6 +311,90 @@ describe("GATE SWEEP · ce que la maison montre", () => {
       expect(t.datei, `${t.porte} sans fichier`).toMatch(/^src\//);
       expect(t.zeile, `${t.porte} sans ligne`).toBeGreaterThan(0);
       expect(t.modul, `${t.porte} sans module`).toBeTruthy();
+    }
+  });
+});
+
+// ------------------------------------------------------------
+//  ④ WORTLAUT 541 — LES COLONNES BANC ET ÉCRAN, À CÔTÉ DU CODE.
+// ------------------------------------------------------------
+/** L'id du geste que porte une ligne de preuve, ou null si la ligne n'en porte pas. */
+function idDerZeile(zeile) {
+  try { return JSON.parse(zeile).id; } catch { return null; }
+}
+
+describe("GATE SWEEP · les colonnes banc et écran du LAUF 4 (Wortlaut 541)", () => {
+  it("chaque contrôle de chaque porte porte ses trois colonnes, chacune dans un état connu", () => {
+    const mauvais = [];
+    for (const t of SPALTEN.tore) for (const k of KONTROLLEN) {
+      const c = t.kontrollen[k];
+      if (!c || !["gruen", "rot", "ohne"].includes(c.stand)) mauvais.push(`${t.porte} · ${k} · code`);
+      for (const s of SEITEN) if (!c || !c[s] || !STAENDE.includes(c[s].stand)) mauvais.push(`${t.porte} · ${k} · ${s}`);
+    }
+    expect(mauvais, mauvais.slice(0, 10).join(", ")).toEqual([]);
+    for (const s of SEITEN) {
+      const z = SPALTEN.summe[s];
+      expect(z.pass + z.fail + z.nichtGespielt, `le compte de la colonne ${s}`).toBe(TORE.length * KONTROLLEN.length);
+    }
+  });
+
+  it("la colonne CODE est le balayage d'aujourd'hui, inchangé par les deux autres", () => {
+    const parPorte = new Map(TORE.map((t) => [t.porte, t]));
+    const veraendert = [];
+    for (const t of SPALTEN.tore) for (const k of KONTROLLEN) {
+      const { banc, ecran, ...code } = t.kontrollen[k];
+      if (JSON.stringify(code) !== JSON.stringify(parPorte.get(t.porte).kontrollen[k])) veraendert.push(`${t.porte} · ${k}`);
+      expect(banc).toBeTruthy();
+      expect(ecran).toBeTruthy();
+    }
+    expect(veraendert).toEqual([]);
+    expect(SPALTEN.tore.map((t) => t.porte)).toEqual(TORE.map((t) => t.porte));
+  });
+
+  it("un vert du banc ou de l'écran cite son geste, son fichier et sa ligne, et la ligne porte bien ce geste", () => {
+    const faux = [];
+    for (const t of SPALTEN.tore) for (const k of KONTROLLEN) for (const s of SEITEN) {
+      const c = t.kontrollen[k][s];
+      if (c.stand !== PASS) continue;
+      if (!gruenMitBeweis(c)) { faux.push(`${t.porte} · ${k} · ${s} : vert sans preuve`); continue; }
+      expect(c.beweis.datei, "le fichier de preuve porte le nom de son côté").toMatch(DATEI_MUSTER[s]);
+      const zeilen = readFileSync(join(LAUF4_DIR, c.beweis.datei), "utf8").split("\n");
+      const zeile = zeilen[c.beweis.zeile - 1] || "";
+      const id = idDerZeile(zeile);
+      if (id !== c.beweis.geste) faux.push(`${t.porte} · ${k} · ${s} : ${c.beweis.datei}:${c.beweis.zeile} ne porte pas ${c.beweis.geste}`);
+    }
+    expect(faux, faux.slice(0, 10).join(" | ")).toEqual([]);
+  });
+
+  it("aucune preuve du LAUF 4 ne nomme une porte ou un contrôle inconnus : rien ne se perd en silence", () => {
+    for (const s of SEITEN) expect(SPALTEN.verwaist[s], `${s} : ${SPALTEN.verwaist[s].slice(0, 6).join(" | ")}`).toEqual([]);
+  });
+
+  it("aucune ligne de preuve illisible, d'un autre jour que son fichier, ni de contrôle sans porte : un rouge ne se perd pas", () => {
+    for (const s of SEITEN) {
+      const u = BEWEISE[s].unlesbar.map((x) => `${x.datei}:${x.zeile} ${x.fehler}`);
+      expect(u, `${s} : ${u.slice(0, 6).join(" | ")}`).toEqual([]);
+      expect(SPALTEN.ohneTor[s], `${s} : ${SPALTEN.ohneTor[s].slice(0, 6).join(" | ")}`).toEqual([]);
+    }
+  });
+
+  it("les preuves viennent du dossier du LAUF 4 seulement, jamais d'un tour de septembre ni du bloc BE", () => {
+    expect(BEWEIS_ORDNER).toBe("docs/AUTOPILOT/VT2609/LAUF-4");
+    expect(LAUF4_DIR.split(/[\\/]/).slice(-4).join("/")).toBe(BEWEIS_ORDNER.split("/").slice(-4).join("/"));
+    for (const s of SEITEN) for (const d of SPALTEN.quellen[s].dateien) expect(d).toMatch(DATEI_MUSTER[s]);
+    expect(SPALTEN.quellen.banc.dateien.filter((d) => SPALTEN.quellen.ecran.dateien.includes(d)), "un fichier compté des deux côtés").toEqual([]);
+  });
+
+  it("tant qu'un contrôle n'est pas joué, il vaut « nicht gespielt », et rien n'est vert sans une ligne de preuve", () => {
+    for (const s of SEITEN) {
+      const zeilen = SPALTEN.quellen[s].zeilen;
+      if (zeilen === 0) {
+        expect(SPALTEN.summe[s].pass, `${s} : un vert sans une seule ligne de preuve`).toBe(0);
+        expect(SPALTEN.summe[s].fail).toBe(0);
+        expect(SPALTEN.summe[s].nichtGespielt).toBe(TORE.length * KONTROLLEN.length);
+      }
+      const offen = SPALTEN.tore.flatMap((t) => KONTROLLEN.map((k) => t.kontrollen[k][s])).filter((c) => c.stand === OFFEN);
+      for (const c of offen.slice(0, 50)) expect(c.beweis, "un contrôle non joué ne cite aucune preuve").toBeUndefined();
     }
   });
 });
