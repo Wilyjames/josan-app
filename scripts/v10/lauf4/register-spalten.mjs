@@ -30,15 +30,20 @@
 //  qu'il lit : node scripts/v10/lauf4/register-spalten.mjs [dossier]
 //
 //  LES RÈGLES, ÉCRITES ICI POUR ÊTRE DISCUTABLES.
-//  1. Un geste rejoué ne compte qu'une fois : sa DERNIÈRE ligne (l'horloge
-//     `zeit` de la ligne si elle existe, sinon le jour du fichier puis la
-//     ligne). Un jour rejoué depuis son instantané remplace le précédent.
+//  1. Un passage rejoué ne compte qu'une fois : sa DERNIÈRE ligne. Un passage,
+//     c'est un geste joué par une recette et un joueur (`id`, `rezept`,
+//     `spieler`, la clef du LAUF 2) : deux joueurs du même geste gardent
+//     chacun leur verdict, et le FAIL de l'un ne se cache pas derrière le PASS
+//     de l'autre. « Dernière » se lit, au banc, dans l'ordre d'écriture
+//     (fichier puis ligne : l'horloge du banc est pilotée, elle ne dit pas
+//     l'ordre réel) ; à l'écran, à l'horloge réelle `zeit` de la ligne, lue
+//     comme une date, puis dans l'ordre d'écriture.
 //  2. Une cellule est PASS quand au moins un geste l'a jouée et que la
 //     dernière ligne de CHACUN de ces gestes dit PASS. Une seule dernière
 //     ligne qui ne dit pas PASS (FAIL, BLOCKED, OHNE, un statut absent ou
 //     inconnu) la fait FAIL : un inconnu n'est jamais un vert.
-//  3. Un geste déclaré non joué (« nicht gespielt », « offen », « skip »)
-//     ne colore rien : la cellule reste « nicht gespielt ».
+//  3. Un geste déclaré non joué (« nicht gespielt », « offen », « skip »,
+//     « FREI » du LAUF 2 : sans recette, laissé à l'agent) ne colore rien.
 //  4. Ce qu'un geste prouve se lit dans sa ligne de preuve, et sinon dans
 //     le Drehbuch du LAUF 4 (même id) : `tor` et `kontrollen` pour les
 //     contrôles d'une porte d'écriture ; `deckt` « kontrolle:<porte>|<CONTRÔLE> »
@@ -46,17 +51,24 @@
 //     LECTURE, dont les onze contrôles (tous « L ») sont prouvés par la
 //     lecture ; `deckt` « funktion:…|<ancre> » et `be` pour les fonctions.
 //     Un geste qui passe par une porte d'écriture sans nommer de contrôle
-//     n'en prouve aucun : rien ne se déduit.
+//     n'en prouve aucun : rien ne se déduit. Une LECTURE (tor null) qui nomme
+//     des contrôles (la cloche qui prouve NOTIFICATION) les prouve pour la
+//     porte d'écriture du geste dont elle dépend (`nach`) ; sans elle, ses
+//     contrôles sont « nicht zuordenbar », nommés, et les bancs rougissent.
 //  5. `kontrollen` peut être une liste (le verdict de la ligne vaut pour
 //     chacun) ou un objet { CONTRÔLE: statut } (un verdict par essai).
 //  6. Les suites d'une fonction (Rückweg, mois clos, avis, Verlauf) se
-//     lisent dans les contrôles JOUÉS des portes que ses gestes appellent
-//     (RÜCKWEG, CLOSED MONTH, NOTIFICATION, AUDIT) : FAIL si une porte
-//     échoue, PASS si toutes passent, « nicht gespielt » sinon.
+//     lisent dans les contrôles JOUÉS des portes D'ÉCRITURE que ses gestes
+//     appellent (RÜCKWEG, CLOSED MONTH, NOTIFICATION, AUDIT) : FAIL si une
+//     porte échoue, PASS si toutes passent, « nicht gespielt » sinon. Une
+//     fonction qui ne fait que lire n'a pas de suite : « ohne Objekt ».
 //  7. Une preuve qui nomme une porte, un contrôle ou une ancre inconnus
 //     est « verwaist » : les bancs la nomment et rougissent, parce qu'une
 //     couverture qui ne se pose sur aucune ligne est une couverture perdue
-//     en silence.
+//     en silence. De même une ligne illisible, une ligne dont le `tag` n'est
+//     pas le jour de son fichier, et une ligne dont l'`empreinte` ne
+//     répond plus au geste du Drehbuch (le geste a changé depuis qu'il a
+//     été joué : sa preuve ne se reporte pas sur le geste nouveau).
 // ============================================================
 import { readdirSync, readFileSync, existsSync, statSync } from "node:fs";
 import { join, dirname } from "node:path";
@@ -73,6 +85,9 @@ export const PASS = "PASS";
 export const FAIL = "FAIL";
 export const OFFEN = "nicht gespielt";
 export const STAENDE = Object.freeze([PASS, FAIL, OFFEN]);
+/** Une suite d'une fonction qui ne fait que lire : rien ne lui est demandé. */
+export const OHNE = "ohne Objekt";
+export const FOLGE_STAENDE = Object.freeze([PASS, FAIL, OFFEN, OHNE]);
 
 /** Le nom de fichier de chaque côté. Le jour est capturé pour la fenêtre. */
 export const DATEI_MUSTER = Object.freeze({
@@ -94,7 +109,7 @@ export const FOLGEN = Object.freeze({
   verlauf: "AUDIT",
 });
 
-const NICHT_GESPIELT = /^(nicht[ _]gespielt|offen|skip(ped)?|übersprungen|uebersprungen|non joué|non joue)$/i;
+const NICHT_GESPIELT = /^(nicht[ _]gespielt|offen|skip(ped)?|übersprungen|uebersprungen|non joué|non joue|frei)$/i;
 const kurz = (s, n = 150) => { const z = Array.from(String(s || "")); return z.length > n ? z.slice(0, n - 1).join("") + "…" : z.join(""); };
 
 /** Le verdict d'une ligne : PASS, FAIL, ou null quand le geste n'a pas été joué. */
@@ -104,6 +119,22 @@ export function verdictVon(roh) {
   if (s.toUpperCase() === PASS) return PASS;
   if (NICHT_GESPIELT.test(s)) return null;
   return FAIL;
+}
+
+/**
+ * L'empreinte d'un geste : ce qu'il prouve (porte, contrôles, éléments
+ * couverts), en huit chiffres hexadécimaux. Un joueur qui l'écrit dans sa
+ * ligne (`empreinte`) garde sa preuve attachée au geste TEL QU'IL A ÉTÉ
+ * JOUÉ : si le Drehbuch change ensuite, la ligne est nommée, jamais reportée
+ * en vert sur un geste qu'elle n'a pas joué.
+ */
+export function gesteEmpreinte(g) {
+  const kn = g && g.kontrollen;
+  const kontrollen = Array.isArray(kn) ? [...kn].map(String).sort() : (kn && typeof kn === "object" ? Object.keys(kn).sort() : []);
+  const text = JSON.stringify([g && g.tor ? String(g.tor) : null, kontrollen, [...((g && g.deckt) || [])].map(String).sort()]);
+  let h = 0x811c9dc5;
+  for (const ch of Buffer.from(text, "utf8")) { h ^= ch; h = Math.imul(h, 0x01000193) >>> 0; }
+  return h.toString(16).padStart(8, "0");
 }
 
 /** Les fichiers de preuve d'un côté : premier niveau du dossier, jour dans la fenêtre. */
@@ -138,9 +169,19 @@ export function beweiseLesen(dir, seite, fenster = FENSTER) {
       let o;
       try { o = JSON.parse(l); } catch (e) { unlesbar.push({ datei: d.name, zeile: i + 1, fehler: e.message }); return; }
       if (!o || typeof o !== "object" || !o.id) { unlesbar.push({ datei: d.name, zeile: i + 1, fehler: "ligne sans id de geste" }); return; }
+      // Le jour de la ligne est celui de son fichier : une ligne d'un autre
+      // tour collée ici ne colore rien, elle est nommée.
+      if (o.tag && String(o.tag) !== d.tag) {
+        unlesbar.push({ datei: d.name, zeile: i + 1, fehler: `tag ${o.tag} dans le fichier du ${d.tag}` });
+        return;
+      }
       const roh = o.statut ?? o.urteil ?? o.verdict;
       zeilen.push({
         id: String(o.id),
+        seite,
+        rezept: o.rezept ? String(o.rezept) : "",
+        spieler: o.spieler ? String(o.spieler) : "",
+        empreinte: o.empreinte ? String(o.empreinte) : "",
         tag: o.tag || d.tag,
         zeit: String(o.zeit || ""),
         datei: d.name,
@@ -162,35 +203,49 @@ export function beweiseLesen(dir, seite, fenster = FENSTER) {
 /** Ce que la ligne ne dit pas, le Drehbuch le dit (même id). */
 export function mitDrehbuch(zeilen, gesten) {
   const parId = new Map((gesten || []).filter((g) => g && g.id).map((g) => [g.id, g]));
+  const nachToreVon = (g) => [...new Set(((g && g.nach) || []).map((v) => parId.get(v)).filter((v) => v && v.tor).map((v) => String(v.tor)))];
   return zeilen.map((z) => {
     const g = parId.get(z.id);
-    if (!g) return { ...z, imDrehbuch: false };
+    if (!g) return { ...z, imDrehbuch: false, nachTore: [] };
     return {
       ...z,
       imDrehbuch: true,
+      // Le geste a changé depuis qu'il a été joué : la preuve ne se reporte pas.
+      veraltet: !!z.empreinte && z.empreinte !== gesteEmpreinte(g),
       tor: z.tor !== undefined ? z.tor : (g.tor === undefined ? null : g.tor),
       kontrollen: z.kontrollen !== undefined ? z.kontrollen : g.kontrollen,
       deckt: z.deckt !== undefined ? z.deckt : (Array.isArray(g.deckt) ? g.deckt.map(String) : []),
+      nachTore: nachToreVon(g),
     };
   });
 }
 
 const spaeter = (a, b) => {
-  // a est-il plus récent que b ? L'horloge de la ligne d'abord, puis le jour, puis la ligne.
-  if (a.zeit && b.zeit && a.zeit !== b.zeit) return a.zeit > b.zeit;
-  if (a.zeit && !b.zeit) return true;
-  if (!a.zeit && b.zeit) return false;
+  // a est-il plus récent que b ? À l'écran, l'horloge réelle de la ligne,
+  // lue comme une date ; au banc, jamais (son horloge est pilotée). Puis
+  // l'ordre d'écriture : le jour du fichier, le fichier, la ligne.
+  if (a.seite !== "banc" && b.seite !== "banc") {
+    const ta = Date.parse(a.zeit || "");
+    const tb = Date.parse(b.zeit || "");
+    if (Number.isFinite(ta) && Number.isFinite(tb) && ta !== tb) return ta > tb;
+    if (Number.isFinite(ta) && !Number.isFinite(tb)) return true;
+    if (!Number.isFinite(ta) && Number.isFinite(tb)) return false;
+  }
   if (a.dateiTag !== b.dateiTag) return a.dateiTag > b.dateiTag;
   if (a.datei !== b.datei) return a.datei > b.datei;
   return a.zeile > b.zeile;
 };
 
-/** Un geste rejoué ne compte qu'une fois : sa dernière ligne. */
+/** La clef d'un passage : le geste, la recette, le joueur (la clef du LAUF 2). */
+export const passageVon = (z) => `${z.id}\u0000${z.rezept || ""}\u0000${z.spieler || ""}`;
+
+/** Un passage rejoué ne compte qu'une fois : sa dernière ligne. */
 export function letzteJeGeste(zeilen) {
   const m = new Map();
   for (const z of zeilen) {
-    const alt = m.get(z.id);
-    if (!alt || spaeter(z, alt)) m.set(z.id, z);
+    const k = passageVon(z);
+    const alt = m.get(k);
+    if (!alt || spaeter(z, alt)) m.set(k, z);
   }
   return [...m.values()];
 }
@@ -246,17 +301,28 @@ export function kontrollZiele(z, toreIndex) {
   };
   const namen = kontrollNamen(z.kontrollen);
   for (const k of namen) if (!KONTROLLEN.includes(k)) verwaist.push(`contrôle inconnu « ${k} »`);
+  if (z.veraltet) {
+    verwaist.push(`le geste a changé depuis qu'il a été joué (empreinte ${z.empreinte})`);
+    return { ziele, verwaist, ohneTor };
+  }
   const lesePorte = (porte) => {
     const t = toreIndex.get(porte);
     if (!t) { verwaist.push(`porte inconnue « ${porte} »`); return; }
-    if (!t.schreibend) for (const k of KONTROLLEN) setze(porte, k, { v: z.verdikt, roh: z.roh });
+    if (!t.schreibend) for (const k of KONTROLLEN) setze(porte, k, verdiktFuer(z, k));
     return t;
   };
   if (z.tor) {
     const t = lesePorte(z.tor);
     if (t && t.schreibend) for (const k of namen) if (KONTROLLEN.includes(k)) setze(z.tor, k, verdiktFuer(z, k));
   } else if (namen.length) {
-    ohneTor.push(`contrôles ${namen.join(", ")} nommés sans porte`);
+    // Une lecture qui nomme des contrôles les prouve pour la porte d'écriture
+    // du geste dont elle dépend ; sans elle, ils ne se posent nulle part.
+    const nachSchreibend = (z.nachTore || []).filter((p) => {
+      if (!toreIndex.has(p)) { verwaist.push(`porte inconnue « ${p} » (nach)`); return false; }
+      return toreIndex.get(p).schreibend;
+    });
+    if (!nachSchreibend.length) ohneTor.push(`contrôles ${namen.join(", ")} nommés sans porte`);
+    for (const p of nachSchreibend) for (const k of namen) if (KONTROLLEN.includes(k)) setze(p, k, verdiktFuer(z, k));
   }
   for (const d of z.deckt || []) {
     const kd = kontrolleAusDeckt(d);
@@ -303,7 +369,7 @@ export function zelle(treffer) {
   if (rot) {
     return {
       stand: FAIL,
-      beweis: { ...beweisVon(rot.z), statut: (rot.roh !== undefined ? rot.roh : rot.z.roh) || "(statut absent)", ...(rot.z.grund ? { grund: rot.z.grund } : {}) },
+      beweis: { ...beweisVon(rot.z), statut: (rot.roh !== undefined ? rot.roh : rot.z.roh) || "", ...(rot.z.grund ? { grund: rot.z.grund } : {}) },
       n: treffer.length,
     };
   }
@@ -328,13 +394,15 @@ export function beweiseLaden({ dir = LAUF4_DIR, drehbuchDir = DREHBUCH_DIR, gest
 }
 
 /** Le compte d'un côté, pour l'en-tête du registre. */
-function quelleVon(seite) {
+function quelleVon(seite, nichtZuordenbar) {
   return {
     ordner: BEWEIS_ORDNER,
     dateien: seite.dateien,
     zeilen: seite.alle.length,
-    gesten: seite.letzte.length,
+    gesten: new Set(seite.letzte.map((z) => z.id)).size,
+    passagen: seite.letzte.length,
     unlesbar: seite.unlesbar.length,
+    nichtZuordenbar,
   };
 }
 
@@ -388,7 +456,7 @@ export function spaltenFuerTore(tore, beweise) {
     return { ...t, kontrollen };
   });
   const quellen = {};
-  for (const s of SEITEN) quellen[s] = { ...quelleVon(beweise[s]), nichtZuordenbar: proSeite[s].ohneTor.length };
+  for (const s of SEITEN) quellen[s] = quelleVon(beweise[s], proSeite[s].ohneTor.length);
   return {
     tore: neu,
     summe,
@@ -413,13 +481,13 @@ export function toreJeFunktion(anker, beweise) {
     }
   };
   for (const g of beweise.drehbuch || []) nimm({ tor: g.tor, deckt: g.deckt, be: [] });
-  for (const s of SEITEN) for (const z of beweise[s].letzte) nimm(z);
+  for (const s of SEITEN) for (const z of beweise[s].letzte) if (!z.veraltet) nimm(z);
   return m;
 }
 
-/** Une suite, d'un côté : les cellules du même contrôle sur chaque porte de la fonction. */
-function folgeZelle(tore, k, zellen) {
-  if (!tore.length) return { stand: OFFEN };
+/** Une suite, d'un côté : les cellules du même contrôle sur chaque porte D'ÉCRITURE de la fonction. */
+function folgeZelle(tore, k, zellen, nurLesend) {
+  if (!tore.length) return nurLesend ? { stand: OHNE, grund: "L" } : { stand: OFFEN };
   const cs = tore.map((t) => ({ tor: t, c: (zellen.get(t) || {})[k] || { stand: OFFEN } }));
   const rot = cs.find((x) => x.c.stand === FAIL);
   if (rot) return { stand: FAIL, beweis: { tor: rot.tor, kontrolle: k, ...rot.c.beweis } };
@@ -438,11 +506,13 @@ export function spaltenFuerFunktionen(zeilen, tore, beweise) {
   const anker = zeilen.map((z) => z.anker);
   const bekannt = new Set(anker);
   const torIndex = new Set(tore.map((t) => t.porte));
+  const schreibt = new Map(tore.map((t) => [t.porte, !!t.schreibend]));
   const proSeite = {};
   for (const s of SEITEN) {
     const treffer = new Map();
     const verwaist = [];
     for (const z of beweise[s].letzte) {
+      if (z.veraltet) { verwaist.push(`${z.datei}:${z.zeile} [${z.id}] le geste a changé depuis qu'il a été joué (empreinte ${z.empreinte})`); continue; }
       for (const a of funktionsAnker(z)) {
         if (!bekannt.has(a)) { verwaist.push(`${z.datei}:${z.zeile} [${z.id}] ancre inconnue « ${a} »`); continue; }
         if (z.verdikt === null) continue;
@@ -450,7 +520,8 @@ export function spaltenFuerFunktionen(zeilen, tore, beweise) {
         treffer.get(a).push({ verdikt: z.verdikt, z });
       }
     }
-    proSeite[s] = { treffer, verwaist, zellen: torZellen(tore, beweise[s]).zellen };
+    const tz = torZellen(tore, beweise[s]);
+    proSeite[s] = { treffer, verwaist, zellen: tz.zellen, ohneTor: tz.ohneTor };
   }
   const toreJe = toreJeFunktion(anker, beweise);
   const summe = { banc: leererZaehler(), ecran: leererZaehler(), beideGruen: 0 };
@@ -459,6 +530,8 @@ export function spaltenFuerFunktionen(zeilen, tore, beweise) {
     const ztore = [...(toreJe.get(z.anker) || [])].sort();
     for (const t of ztore) if (!torIndex.has(t)) unbekannteTore.add(t);
     const bekannteTore = ztore.filter((t) => torIndex.has(t));
+    const schreibTore = bekannteTore.filter((t) => schreibt.get(t));
+    const nurLesend = bekannteTore.length > 0 && schreibTore.length === 0;
     const row = { ...z };
     for (const s of SEITEN) { row[s] = zelle(proSeite[s].treffer.get(z.anker) || []); zaehle(summe[s], row[s]); }
     if (row.banc.stand === PASS && row.ecran.stand === PASS) summe.beideGruen++;
@@ -466,13 +539,13 @@ export function spaltenFuerFunktionen(zeilen, tore, beweise) {
     const folgen = {};
     for (const [f, k] of Object.entries(FOLGEN)) {
       folgen[f] = {};
-      for (const s of SEITEN) folgen[f][s] = folgeZelle(bekannteTore, k, proSeite[s].zellen);
+      for (const s of SEITEN) folgen[f][s] = folgeZelle(schreibTore, k, proSeite[s].zellen, nurLesend);
     }
     row.folgen = folgen;
     return row;
   });
   const quellen = {};
-  for (const s of SEITEN) quellen[s] = quelleVon(beweise[s]);
+  for (const s of SEITEN) quellen[s] = quelleVon(beweise[s], proSeite[s].ohneTor.length);
   return {
     zeilen: neu,
     summe,
@@ -490,7 +563,7 @@ export const SPALTEN_GATE = Object.freeze({
   ecran: "Le joueur de l'écran du LAUF 4 (Playwright, staging) : " + BEWEIS_ORDNER + "/BEWEIS-<jour>.jsonl, jamais les tours de septembre ni du bloc BE.",
   staende: STAENDE,
   fenster: { von: FENSTER.von, bis: FENSTER.bis },
-  regel: "PASS : au moins un geste a joué le contrôle et la dernière ligne de chacun dit PASS ; FAIL : une dernière ligne dit autre chose ; nicht gespielt : aucun geste. Chaque PASS cite son geste, son fichier et sa ligne.",
+  regel: "PASS : au moins un passage a joué le contrôle et la dernière ligne de chacun (geste, recette, joueur) dit PASS ; FAIL : une dernière ligne dit autre chose ; nicht gespielt : aucun passage. Chaque PASS cite son geste, son fichier et sa ligne.",
 });
 
 export const SPALTEN_SEITEN = Object.freeze({
@@ -498,8 +571,9 @@ export const SPALTEN_SEITEN = Object.freeze({
   result: "La campagne de septembre et du bloc BE (jusqu'au 08.10.2026) : l'histoire, pas le LAUF 4.",
   banc: SPALTEN_GATE.banc,
   ecran: SPALTEN_GATE.ecran,
-  folgen: "Rückweg, Monatssperre, Meldung et Verlauf lus dans les contrôles JOUÉS (RÜCKWEG, CLOSED MONTH, NOTIFICATION, AUDIT) des portes que les gestes de la fonction appellent.",
+  folgen: "Rückweg, Monatssperre, Meldung et Verlauf lus dans les contrôles JOUÉS (RÜCKWEG, CLOSED MONTH, NOTIFICATION, AUDIT) des portes d'écriture que les gestes de la fonction appellent ; « ohne Objekt » pour une fonction qui ne fait que lire.",
   staende: STAENDE,
+  folgeStaende: FOLGE_STAENDE,
   fenster: { von: FENSTER.von, bis: FENSTER.bis },
 });
 
@@ -523,6 +597,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
     for (const v of [...g.verwaist[s], ...f.verwaist[s]].slice(0, 20)) console.log(`    verwaist : ${v}`);
     for (const v of g.ohneTor[s].slice(0, 10)) console.log(`    sans porte : ${v}`);
   }
-  const verwaist = SEITEN.reduce((n, s) => n + g.verwaist[s].length + f.verwaist[s].length, 0);
-  process.exit(verwaist ? 1 : 0);
+  for (const s of SEITEN) for (const u of b[s].unlesbar.slice(0, 10)) console.log(`    illisible : ${u.datei}:${u.zeile} ${u.fehler}`);
+  const fautes = SEITEN.reduce((n, s) => n + g.verwaist[s].length + f.verwaist[s].length + g.ohneTor[s].length + b[s].unlesbar.length, 0);
+  process.exit(fautes ? 1 : 0);
 }

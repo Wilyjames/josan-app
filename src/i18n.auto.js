@@ -13580,6 +13580,10 @@ export default {
     "Rückweg, Monatssperre, Meldung und Verlauf werden aus den gespielten Kontrollen der Tore gelesen, die die Gesten der Funktion aufrufen; die Erwartung der Abbildung steht im Tooltip.": "Chemin de retour, Verrou du mois, Notification et Historique sont lus dans les contrôles joués des portes que les gestes de la fonction appellent ; l'attente de l'Abbildung figure dans l'infobulle.",
     "Alle Tore der Repositories und ihre elf Kontrollen, in drei Spalten: die Code-Lesung des Quelltexts, der Prüfstand des LAUF 4 und der Bildschirm des LAUF 4, jede mit ihrem Beweis. Dieser Bildschirm rechnet nichts, er zeigt nur an.": "Toutes les portes des repositories et leurs onze contrôles, en trois colonnes : la lecture du code source, le banc du LAUF 4 et l'écran du LAUF 4, chacune avec sa preuve. Cet écran ne calcule rien, il affiche.",
     "Eine Zeile je Funktion des Abbildungs-PDF und je Rezept der Schirme, die nach der Abbildung entstanden sind. Das Ergebnis der Kampagne bis zum 08.10.2026 steht neben dem Prüfstand und dem Bildschirm des LAUF 4; dieser Bildschirm rechnet nichts, er zeigt nur an.": "Une ligne par fonction du PDF de l'Abbildung et par recette des écrans créés après l'Abbildung. Le résultat de la campagne jusqu'au 08.10.2026 figure à côté du banc et de l'écran du LAUF 4 ; cet écran ne calcule rien, il affiche.",
+    "Status fehlt": "Statut manquant",
+    "unlesbare Zeilen": "Lignes illisibles",
+    "nicht zuordenbar": "Non attribuables",
+    "nur lesende Tore": "Portes de lecture seulement",
   },
   "en": {
     "Neue Benachrichtigung": "New notification",
@@ -27140,6 +27144,10 @@ export default {
     "Rückweg, Monatssperre, Meldung und Verlauf werden aus den gespielten Kontrollen der Tore gelesen, die die Gesten der Funktion aufrufen; die Erwartung der Abbildung steht im Tooltip.": "Return path, Month lock, Notification and History are read from the played checks of the gates that the function's gestures call; the Abbildung's expectation is in the tooltip.",
     "Alle Tore der Repositories und ihre elf Kontrollen, in drei Spalten: die Code-Lesung des Quelltexts, der Prüfstand des LAUF 4 und der Bildschirm des LAUF 4, jede mit ihrem Beweis. Dieser Bildschirm rechnet nichts, er zeigt nur an.": "Every repository gate and its eleven checks, in three columns: the code reading of the source, the test bench of LAUF 4 and the screen of LAUF 4, each with its evidence. This screen computes nothing, it only displays.",
     "Eine Zeile je Funktion des Abbildungs-PDF und je Rezept der Schirme, die nach der Abbildung entstanden sind. Das Ergebnis der Kampagne bis zum 08.10.2026 steht neben dem Prüfstand und dem Bildschirm des LAUF 4; dieser Bildschirm rechnet nichts, er zeigt nur an.": "One row per function of the Abbildung PDF and per recipe of the screens created after the Abbildung. The result of the campaign up to 08.10.2026 appears next to the test bench and the screen of LAUF 4; this screen computes nothing, it only displays.",
+    "Status fehlt": "Status missing",
+    "unlesbare Zeilen": "Unreadable lines",
+    "nicht zuordenbar": "Not assignable",
+    "nur lesende Tore": "Read-only gates",
   },
   "tr": {
     "Neue Benachrichtigung": "Yeni bildirim",
@@ -40700,6 +40708,10 @@ export default {
     "Rückweg, Monatssperre, Meldung und Verlauf werden aus den gespielten Kontrollen der Tore gelesen, die die Gesten der Funktion aufrufen; die Erwartung der Abbildung steht im Tooltip.": "Geri dönüş, Ay kilidi, Bildirim ve Tarih, işlevin hareketlerinin çağırdığı kapıların oynanmış kontrollerinden okunur; Abbildung'ın beklentisi ipucunda yer alır.",
     "Alle Tore der Repositories und ihre elf Kontrollen, in drei Spalten: die Code-Lesung des Quelltexts, der Prüfstand des LAUF 4 und der Bildschirm des LAUF 4, jede mit ihrem Beweis. Dieser Bildschirm rechnet nichts, er zeigt nur an.": "Tüm repository kapıları ve on bir kontrolü, üç sütunda: kaynak kodun kod okuması, LAUF 4'ün test tezgâhı ve LAUF 4'ün ekranı; her biri kendi kanıtıyla. Bu ekran hesaplama yapmaz, yalnızca gösterir.",
     "Eine Zeile je Funktion des Abbildungs-PDF und je Rezept der Schirme, die nach der Abbildung entstanden sind. Das Ergebnis der Kampagne bis zum 08.10.2026 steht neben dem Prüfstand und dem Bildschirm des LAUF 4; dieser Bildschirm rechnet nichts, er zeigt nur an.": "Abbildung PDF'indeki her işlev ve Abbildung'dan sonra oluşturulan ekranların her tarifi için bir satır. 08.10.2026 tarihine kadar olan kampanyanın sonucu, LAUF 4'ün test tezgâhı ve ekranının yanında yer alır; bu ekran hesaplama yapmaz, yalnızca gösterir.",
+    "Status fehlt": "Durum eksik",
+    "unlesbare Zeilen": "Okunamayan satırlar",
+    "nicht zuordenbar": "Atanamayan",
+    "nur lesende Tore": "Yalnızca okuma kapıları",
   },
   "pl": {
     "Neue Benachrichtigung": "Nowe powiadomienie",
@@ -54266,6 +54278,10 @@ export default {
     "Rückweg, Monatssperre, Meldung und Verlauf werden aus den gespielten Kontrollen der Tore gelesen, die die Gesten der Funktion aufrufen; die Erwartung der Abbildung steht im Tooltip.": "Droga powrotna, Blokada miesiąca, Powiadomienie i Historia są odczytywane z rozegranych kontroli bram, które wywołują gesty funkcji; oczekiwanie według Abbildung znajduje się w podpowiedzi.",
     "Alle Tore der Repositories und ihre elf Kontrollen, in drei Spalten: die Code-Lesung des Quelltexts, der Prüfstand des LAUF 4 und der Bildschirm des LAUF 4, jede mit ihrem Beweis. Dieser Bildschirm rechnet nichts, er zeigt nur an.": "Wszystkie bramy repozytoriów i ich jedenaście kontroli, w trzech kolumnach: odczyt kodu źródłowego, stanowisko testowe LAUF 4 i ekran LAUF 4, każda z własnym dowodem. Ten ekran niczego nie liczy, tylko pokazuje.",
     "Eine Zeile je Funktion des Abbildungs-PDF und je Rezept der Schirme, die nach der Abbildung entstanden sind. Das Ergebnis der Kampagne bis zum 08.10.2026 steht neben dem Prüfstand und dem Bildschirm des LAUF 4; dieser Bildschirm rechnet nichts, er zeigt nur an.": "Jeden wiersz na każdą funkcję z PDF Abbildung i na każdy przepis ekranów utworzonych po Abbildung. Wynik kampanii do 08.10.2026 znajduje się obok stanowiska testowego i ekranu LAUF 4; ten ekran niczego nie liczy, tylko pokazuje.",
+    "Status fehlt": "Brak statusu",
+    "unlesbare Zeilen": "Nieczytelne wiersze",
+    "nicht zuordenbar": "Nieprzypisane",
+    "nur lesende Tore": "Tylko bramy odczytu",
   },
   "ro": {
     "Neue Benachrichtigung": "Notificare nouă",
@@ -67827,5 +67843,9 @@ export default {
     "Rückweg, Monatssperre, Meldung und Verlauf werden aus den gespielten Kontrollen der Tore gelesen, die die Gesten der Funktion aufrufen; die Erwartung der Abbildung steht im Tooltip.": "Cale de retur, Blocare lună, Notificare și istorie sunt citite din controalele jucate ale porților pe care le apelează gesturile funcției; așteptarea din Abbildung se află în indicație.",
     "Alle Tore der Repositories und ihre elf Kontrollen, in drei Spalten: die Code-Lesung des Quelltexts, der Prüfstand des LAUF 4 und der Bildschirm des LAUF 4, jede mit ihrem Beweis. Dieser Bildschirm rechnet nichts, er zeigt nur an.": "Toate porțile repository și cele unsprezece controale ale lor, în trei coloane: citirea codului sursă, bancul de test al LAUF 4 și ecranul LAUF 4, fiecare cu dovada sa. Acest ecran nu calculează nimic, doar afișează.",
     "Eine Zeile je Funktion des Abbildungs-PDF und je Rezept der Schirme, die nach der Abbildung entstanden sind. Das Ergebnis der Kampagne bis zum 08.10.2026 steht neben dem Prüfstand und dem Bildschirm des LAUF 4; dieser Bildschirm rechnet nichts, er zeigt nur an.": "Un rând pentru fiecare funcție din PDF-ul Abbildung și pentru fiecare rețetă a ecranelor create după Abbildung. Rezultatul campaniei până la 08.10.2026 se află lângă bancul de test și ecranul LAUF 4; acest ecran nu calculează nimic, doar afișează.",
+    "Status fehlt": "Stare lipsă",
+    "unlesbare Zeilen": "Rânduri ilizibile",
+    "nicht zuordenbar": "Neatribuibile",
+    "nur lesende Tore": "Doar porți de citire",
   }
 };

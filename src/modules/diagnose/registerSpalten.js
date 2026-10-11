@@ -64,8 +64,9 @@ export function torZustand(tor, spalte, kontrollen) {
   const zs = kontrollen.map((k) => zellZustand((tor.kontrollen || {})[k], spalte, k).z);
   if (zs.includes("rot")) return "rot";
   if (spalte === "code") {
-    if (zs.includes("gruen")) return "gruen";
+    // Un contrôle absent ou illisible empêche le vert : un inconnu n'est jamais vert.
     if (zs.includes("offen")) return "offen";
+    if (zs.includes("gruen")) return "gruen";
     return "ohne";
   }
   return zs.every((z) => z === "gruen") ? "gruen" : "offen";
@@ -81,6 +82,8 @@ export function folgeZustand(zeile, folge, spalte) {
   const f = zeile && zeile.folgen && zeile.folgen[folge];
   const c = f ? f[spalte] : null;
   if (!c || typeof c !== "object" || c.stand === "nicht gespielt") return { z: "offen" };
+  // Une fonction qui ne fait que lire n'a pas de suite : rien ne lui est demandé.
+  if (c.stand === "ohne Objekt") return { z: "ohne" };
   if (c.stand === "PASS") {
     const b = c.beweis || {};
     const belegt = !!b.tor && !!b.geste && !!b.datei && Number.isInteger(b.zeile) && b.zeile > 0;

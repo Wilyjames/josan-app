@@ -107,7 +107,7 @@ function gespieltText(c) {
   if (r.z === "rot") {
     if (r.ohneBeleg) return zustandZusatz(r);
     const b = (c && c.beweis) || {};
-    return [b.statut, b.grund, beweisLang(b)].filter(Boolean).join(" · ");
+    return [b.statut || tt("Status fehlt"), b.grund, beweisLang(b)].filter(Boolean).join(" · ");
   }
   // Non joué : l'état est déjà dit à côté ; seul un état inconnu ajoute un mot.
   return zustandZusatz(r);
@@ -124,15 +124,23 @@ function Sec({ n, t, sub, children, kopf }) {
   );
 }
 
-/** Une ligne de compteurs d'une colonne jouée (banc ou écran). */
+/** Une ligne de compteurs d'une colonne jouée (banc ou écran). Un registre qui
+ *  ne dit pas d'où viennent ses colonnes montre « unbekannt », jamais un zéro ;
+ *  une ligne de preuve illisible ou qui ne se pose sur aucune porte se compte
+ *  ici, à côté des verts qu'elle aurait pu démentir. */
 function SpaltenZaehler({ spalte, z, quelle }) {
+  const bekannt = !!quelle && Array.isArray(quelle.dateien);
   return (
     <div className="kf-item-z" data-spalte={spalte}>
       <span><b>{spaltenName(spalte)}</b></span>
       <span>{SYMBOL.gruen} {tt("grün")}: <b>{z.gruen}</b></span>
       <span>{SYMBOL.rot} {tt("rot")}: <b>{z.rot}</b></span>
       <span>{SYMBOL.offen} {tt("nicht gespielt")}: <b>{z.offen}</b></span>
-      <span className="fns">{tt("Beweisdateien")}: {quelle && Array.isArray(quelle.dateien) ? quelle.dateien.length : 0}</span>
+      <span className="fns">{tt("Beweisdateien")}: {bekannt ? quelle.dateien.length : tt("unbekannt")}</span>
+      {bekannt && quelle.unlesbar > 0
+        && <span className="fns" data-fehler="unlesbar">{SYMBOL.rot} {tt("unlesbare Zeilen")}: <b>{quelle.unlesbar}</b></span>}
+      {bekannt && quelle.nichtZuordenbar > 0
+        && <span className="fns" data-fehler="nichtZuordenbar">{SYMBOL.rot} {tt("nicht zuordenbar")}: <b>{quelle.nichtZuordenbar}</b></span>}
     </div>
   );
 }
@@ -152,7 +160,7 @@ export function GateSweep({ gate = GATE, start = {} }) {
   const gefiltert = useMemo(() => toreFiltern(gate.tore, K, { modul, kontrolle, spalte, stand }),
     [gate, K, modul, kontrolle, spalte, stand]);
   const zaehler = useMemo(() => ({ banc: zaehleTore(gate.tore, K, "banc"), ecran: zaehleTore(gate.tore, K, "ecran") }), [gate, K]);
-  const quellen = gate.quellenLauf4 || {};
+  const quellen = gate.quellenLauf4;
 
   const s = gate.summe;
   const offen = detail ? gate.tore.find((t) => t.porte === detail) : null;
@@ -170,8 +178,8 @@ export function GateSweep({ gate = GATE, start = {} }) {
         <span>{tt("Kontrollen")}: <b>{K.length}</b></span>
       </div>
       <div className="fns">{tt("Diese Zahlen sind die Code-Lesung. Prüfstand und Bildschirm des LAUF 4 folgen:")}</div>
-      <SpaltenZaehler spalte="banc" z={zaehler.banc} quelle={quellen.banc} />
-      <SpaltenZaehler spalte="ecran" z={zaehler.ecran} quelle={quellen.ecran} />
+      <SpaltenZaehler spalte="banc" z={zaehler.banc} quelle={quellen && quellen.banc} />
+      <SpaltenZaehler spalte="ecran" z={zaehler.ecran} quelle={quellen && quellen.ecran} />
 
       <div className="kf-lt-akt dg-tools">
         <JosanWahl className="inp sm" value={modul} onChange={neu(setModul)}>
@@ -316,7 +324,7 @@ export function SeitenAbdeckung({ abdeckung = ABDECKUNG, start = {} }) {
   const zaehler = useMemo(() => ({
     banc: zaehleFunktionen(zeilen, "banc"), ecran: zaehleFunktionen(zeilen, "ecran"), beide: beideGruen(zeilen),
   }), [zeilen]);
-  const quellen = abdeckung.quellenLauf4 || {};
+  const quellen = abdeckung.quellenLauf4;
 
   const s = abdeckung.summe;
   const quote = String(s.quote).replace(".", ",");
@@ -357,8 +365,8 @@ export function SeitenAbdeckung({ abdeckung = ABDECKUNG, start = {} }) {
             {tt("braucht Staging (500)")}: <b>{s.brauchtStaging}</b></span>) : null}
       </div>
       <div className="fns">{tt("LAUF 4, nur aus seinen eigenen Beweisen (Wortlaut 541):")}</div>
-      <SpaltenZaehler spalte="banc" z={zaehler.banc} quelle={quellen.banc} />
-      <SpaltenZaehler spalte="ecran" z={zaehler.ecran} quelle={quellen.ecran} />
+      <SpaltenZaehler spalte="banc" z={zaehler.banc} quelle={quellen && quellen.banc} />
+      <SpaltenZaehler spalte="ecran" z={zaehler.ecran} quelle={quellen && quellen.ecran} />
       <div className="kf-item-z"><span>{tt("Auf beiden Seiten grün")}: <b>{zaehler.beide}</b></span></div>
 
       <div className="kf-lt-akt dg-tools">
@@ -415,7 +423,8 @@ export function SeitenAbdeckung({ abdeckung = ABDECKUNG, start = {} }) {
                 return (
                   <span key={sp} data-spalte={sp} data-stand={r.z}>{SYMBOL[r.z]} {spaltenName(sp)}: {zustandWort(r.z)}
                     <span className="fns"> {r.z === "gruen" ? beweisLang(c.beweis)
-                      : r.z === "rot" ? (zustandZusatz(r) || beweisLang(c.beweis))
+                      : r.z === "ohne" ? tt("nur lesende Tore")
+                      : r.z === "rot" ? (zustandZusatz(r) || [c.beweis.statut || tt("Status fehlt"), beweisLang(c.beweis)].join(" · "))
                         : (c && c.fehlt ? `${tt("fehlt")}: ${c.fehlt}` : "")}</span></span>
                 );
               })}
@@ -454,7 +463,7 @@ export function SeitenAbdeckung({ abdeckung = ABDECKUNG, start = {} }) {
                     const r = folgeZustand(z, f, spalte);
                     return (
                       <td key={f} className="fns" data-folge={f} data-stand={r.z}
-                        title={[spaltenName(spalte), zustandWort(r.z), zustandZusatz(r),
+                        title={[spaltenName(spalte), zustandWort(r.z), zustandZusatz(r), r.z === "ohne" ? tt("nur lesende Tore") : "",
                           `${tt("Erwartung der Abbildung")}: ${tt(z[f] || "nicht gemessen")}`].filter(Boolean).join(" · ")}>
                         {SYMBOL[r.z]} {zustandWort(r.z)}</td>
                     );

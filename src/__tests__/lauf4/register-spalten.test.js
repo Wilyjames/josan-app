@@ -22,8 +22,8 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import {
   beweisDateien, beweiseLaden, spaltenFuerTore, spaltenFuerFunktionen, verdictVon, letzteJeGeste,
-  kontrollZiele, ankerAusDeckt, kontrolleAusDeckt, gruenMitBeweis, KONTROLLEN, PASS, FAIL, OFFEN,
-  LAUF4_DIR, BEWEIS_ORDNER, FOLGEN,
+  kontrollZiele, ankerAusDeckt, kontrolleAusDeckt, gruenMitBeweis, KONTROLLEN, PASS, FAIL, OFFEN, OHNE,
+  LAUF4_DIR, BEWEIS_ORDNER, FOLGEN, gesteEmpreinte, beweiseLesen,
 } from "../../../scripts/v10/lauf4/register-spalten.mjs";
 
 const VOLL = "demoRepository.voll";
@@ -316,5 +316,129 @@ describe("LAUF 4 · register-spalten · la Seitenabdeckung à deux colonnes de p
       expect(demo.banc.stand).toBe(OFFEN);
       expect(demo.folgen.verlauf.banc).toEqual({ stand: OFFEN, fehlt: VOLL });
     } finally { rmSync(leer, { recursive: true, force: true }); }
+  });
+});
+
+// ------------------------------------------------------------
+//  LA RELECTURE ADVERSARIALE DU 11.10 (agent Opus) : onze défauts, chacun
+//  rejoué ici sur un dossier à lui, pour qu'aucun ne revienne.
+// ------------------------------------------------------------
+describe("LAUF 4 · register-spalten · ce que la relecture a trouvé", () => {
+  const LESEN = "demoRepository.liste";
+  /** Un dossier de preuves d'un seul cas, et ce que le lecteur en rend. */
+  function fall(dateien, drehbuch = DREHBUCH, tore = TORE, zeilen = ZEILEN) {
+    const d = mkdtempSync(join(tmpdir(), "lauf4-fall-"));
+    try {
+      for (const [name, inhalt] of Object.entries(dateien)) writeFileSync(join(d, name), inhalt);
+      const b = beweiseLaden({ dir: d, gesten: drehbuch });
+      return { b, g: spaltenFuerTore(tore, b), f: spaltenFuerFunktionen(zeilen, tore, b) };
+    } finally { rmSync(d, { recursive: true, force: true }); }
+  }
+  const torK = (r, porte, k, s) => r.g.tore.find((t) => t.porte === porte).kontrollen[k][s];
+
+  it("R1 · deux joueurs du même geste : le FAIL de l'un ne se cache pas derrière le PASS de l'autre", () => {
+    const r = fall({ "BEWEIS-2026-11-26.jsonl": jsonl(
+      ecranZeile(G1, "2026-11-26", "FAIL", "2026-10-20T08:00:00Z", { spieler: "m06", grund: "carte absente" }),
+      ecranZeile(G1, "2026-11-26", "PASS", "2026-10-20T08:01:00Z", { spieler: "m07" }),
+    ) });
+    expect(torK(r, VOLL, "GOOD ACTOR", "ecran")).toMatchObject({ stand: FAIL, beweis: { zeile: 1, statut: "FAIL" }, n: 2 });
+    expect(r.f.zeilen.find((z) => z.anker === "mitarbeiter-demo").ecran.stand).toBe(FAIL);
+    // le même joueur rejoué, lui, se remplace
+    const r2 = fall({ "BEWEIS-2026-11-26.jsonl": jsonl(
+      ecranZeile(G1, "2026-11-26", "FAIL", "2026-10-20T08:00:00Z", { spieler: "m06" }),
+      ecranZeile(G1, "2026-11-26", "PASS", "2026-10-20T08:01:00Z", { spieler: "m06" }),
+    ) });
+    expect(torK(r2, VOLL, "GOOD ACTOR", "ecran")).toMatchObject({ stand: PASS, beweis: { zeile: 2 }, n: 1 });
+  });
+
+  it("R2 · une ligne illisible, ou d'un autre jour que son fichier, est nommée et ne colore rien", () => {
+    const r = fall({ "BEWEIS-2026-11-26.jsonl": [
+      JSON.stringify(ecranZeile(G1, "2026-11-26", "PASS", "2026-10-20T08:00:00Z")),
+      '{"id":"' + G1 + '","statut":"FA',
+      JSON.stringify({ id: "BE|lohn|lohn-nie-gespielt", tag: "2026-10-07", be: ["lohn-nie-gespielt"], statut: "PASS" }),
+    ].join("\n") + "\n" });
+    expect(r.b.ecran.unlesbar.map((u) => u.zeile)).toEqual([2, 3]);
+    expect(r.b.ecran.unlesbar[1].fehler).toMatch(/tag 2026-10-07 dans le fichier du 2026-11-26/);
+    expect(r.g.quellen.ecran.unlesbar).toBe(2);
+    expect(r.f.zeilen.find((z) => z.anker === "lohn-nie-gespielt").ecran.stand).toBe(OFFEN);
+  });
+
+  it("R2 bis · une lecture qui nomme NOTIFICATION la prouve pour la porte du geste dont elle dépend ; sans lui, « nicht zuordenbar »", () => {
+    const LESUNG = "2026-11-26|lohn|glocke|demo";
+    const mitNach = [...DREHBUCH, { id: LESUNG, tag: "2026-11-26", tor: null, kontrollen: ["NOTIFICATION"], nach: [G1],
+      deckt: ["funktion:BE|mitarbeiter|mitarbeiter-demo"] }];
+    const zeile = jsonl({ id: LESUNG, tag: "2026-11-26", statut: "FAIL", grund: "la cloche reste muette" });
+    const r = fall({ "BEWEIS-BANC-2026-11-26.jsonl": zeile }, mitNach);
+    expect(torK(r, VOLL, "NOTIFICATION", "banc")).toMatchObject({ stand: FAIL, beweis: { geste: LESUNG } });
+    expect(r.g.summe.banc.fail).toBe(1);
+    expect(r.g.ohneTor.banc).toEqual([]);
+    const ohneNach = [...DREHBUCH, { ...mitNach[mitNach.length - 1], nach: [] }];
+    const r2 = fall({ "BEWEIS-BANC-2026-11-26.jsonl": zeile }, ohneNach);
+    expect(r2.g.ohneTor.banc.join()).toMatch(/NOTIFICATION nommés sans porte/);
+    expect(r2.g.quellen.banc.nichtZuordenbar).toBe(1);
+  });
+
+  it("R3 · une porte de lecture garde le verdict propre à chaque contrôle", () => {
+    const r = fall({ "BEWEIS-BANC-2026-11-26.jsonl": jsonl({ id: "x|lesen", tag: "2026-11-26", statut: "PASS", tor: LESEN,
+      kontrollen: { AUDIT: "FAIL", NOTIFICATION: "FAIL" }, deckt: [`kontrolle:${LESEN}|NOTIFICATION`] }) });
+    expect(torK(r, LESEN, "AUDIT", "banc").stand).toBe(FAIL);
+    expect(torK(r, LESEN, "NOTIFICATION", "banc").stand).toBe(FAIL);
+    expect(torK(r, LESEN, "GOOD ACTOR", "banc").stand).toBe(PASS);
+  });
+
+  it("R4 · une preuve dont l'empreinte ne répond plus au geste du Drehbuch n'est pas reportée : elle est nommée", () => {
+    const joue = { ...DREHBUCH[0], kontrollen: ["GOOD ACTOR"] };
+    const zeile = jsonl(ecranZeile(G1, "2026-11-26", "PASS", "2026-10-20T08:00:00Z", { empreinte: gesteEmpreinte(joue) }));
+    const heute = [{ ...DREHBUCH[0], kontrollen: ["GOOD ACTOR", "AUDIT", "IDEMPOTENCE"] }, ...DREHBUCH.slice(1)];
+    const r = fall({ "BEWEIS-2026-11-26.jsonl": zeile }, heute);
+    expect(torK(r, VOLL, "AUDIT", "ecran").stand).toBe(OFFEN);
+    expect(torK(r, VOLL, "GOOD ACTOR", "ecran").stand).toBe(OFFEN);
+    expect(r.g.verwaist.ecran.join()).toMatch(/a changé depuis qu'il a été joué/);
+    expect(r.f.verwaist.ecran.join()).toMatch(/a changé depuis qu'il a été joué/);
+    // l'empreinte juste, elle, garde sa preuve
+    const r2 = fall({ "BEWEIS-2026-11-26.jsonl": jsonl(ecranZeile(G1, "2026-11-26", "PASS", "2026-10-20T08:00:00Z", { empreinte: gesteEmpreinte(DREHBUCH[0]) })) });
+    expect(torK(r2, VOLL, "AUDIT", "ecran").stand).toBe(PASS);
+    expect(gesteEmpreinte(DREHBUCH[0])).toMatch(/^[0-9a-f]{8}$/);
+  });
+
+  it("R5 · au banc, l'ordre d'écriture tranche (son horloge est pilotée) ; à l'écran, l'horloge lue comme une date", () => {
+    const r = fall({ "BEWEIS-BANC-2026-11-26.jsonl": jsonl(
+      { id: G1, tag: "2026-11-26", statut: "PASS", zeit: "2026-11-26T11:30:00Z" },
+      { id: G1, tag: "2026-11-26", statut: "FAIL", zeit: "2026-11-26T11:20:00Z", grund: "rejoué après correction" },
+    ) });
+    expect(torK(r, VOLL, "GOOD ACTOR", "banc")).toMatchObject({ stand: FAIL, beweis: { zeile: 2 } });
+    const r2 = fall({ "BEWEIS-2026-11-26.jsonl": jsonl(
+      ecranZeile(G1, "2026-11-26", "FAIL", "2026-10-20T08:00:00.500Z"),
+      ecranZeile(G1, "2026-11-26", "PASS", "2026-10-20T08:00:00Z"),
+    ) });
+    expect(torK(r2, VOLL, "GOOD ACTOR", "ecran"), "08:00:00.500 vient après 08:00:00").toMatchObject({ stand: FAIL, beweis: { zeile: 1 } });
+  });
+
+  it("R6 · une fonction qui ne fait que lire n'a pas de suite : « ohne Objekt », jamais vert", () => {
+    const r = fall({ "BEWEIS-BANC-2026-11-27.jsonl": jsonl({ id: G2, tag: "2026-11-27", statut: "PASS" }) });
+    const liste = r.f.zeilen.find((z) => z.anker === "lohn-demo-liste");
+    expect(liste.tore).toEqual([LESEN]);
+    for (const f of Object.keys(FOLGEN)) expect(liste.folgen[f].banc).toEqual({ stand: OHNE, grund: "L" });
+  });
+
+  it("R8 · « FREI » (sans recette, laissé à l'agent) n'est pas joué : il ne colore rien", () => {
+    expect(verdictVon("FREI")).toBe(null);
+    const r = fall({ "BEWEIS-2026-11-26.jsonl": jsonl(ecranZeile(G1, "2026-11-26", "FREI", "2026-10-20T08:00:00Z")) });
+    expect(torK(r, VOLL, "GOOD ACTOR", "ecran").stand).toBe(OFFEN);
+  });
+
+  it("R9 · un rouge sans statut garde un statut vide, que l'écran dit dans la langue du compte", () => {
+    const r = fall({ "BEWEIS-BANC-2026-11-26.jsonl": jsonl({ id: G1, tag: "2026-11-26" }) });
+    expect(torK(r, VOLL, "GOOD ACTOR", "banc")).toMatchObject({ stand: FAIL, beweis: { statut: "" } });
+  });
+
+  it("R7 · une ligne sans tag prend le jour de son fichier", () => {
+    const d = mkdtempSync(join(tmpdir(), "lauf4-tag-"));
+    try {
+      writeFileSync(join(d, "BEWEIS-BANC-2026-11-26.jsonl"), jsonl({ id: G1, statut: "PASS" }));
+      const { zeilen, unlesbar } = beweiseLesen(d, "banc");
+      expect(unlesbar).toEqual([]);
+      expect(zeilen[0].tag).toBe("2026-11-26");
+    } finally { rmSync(d, { recursive: true, force: true }); }
   });
 });

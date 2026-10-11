@@ -60,7 +60,7 @@ import { readFileSync, readdirSync, existsSync, writeFileSync, mkdirSync } from 
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import {
-  beweiseLaden, spaltenFuerFunktionen, gruenMitBeweis, SPALTEN_SEITEN, SEITEN, STAENDE, PASS, OFFEN,
+  beweiseLaden, spaltenFuerFunktionen, gruenMitBeweis, SPALTEN_SEITEN, SEITEN, STAENDE, FOLGE_STAENDE, PASS, OFFEN,
   FOLGEN, LAUF4_DIR, DATEI_MUSTER,
 } from "../../scripts/v10/lauf4/register-spalten.mjs";
 
@@ -705,7 +705,7 @@ describe("SEITEN-ABDECKUNG · les colonnes banc et écran du LAUF 4 (Wortlaut 54
     for (const z of LAUF4.zeilen) {
       for (const s of SEITEN) if (!z[s] || !STAENDE.includes(z[s].stand)) mauvais.push(`${z.anker} · ${s}`);
       for (const f of Object.keys(FOLGEN)) for (const s of SEITEN)
-        if (!z.folgen || !z.folgen[f] || !STAENDE.includes(z.folgen[f][s].stand)) mauvais.push(`${z.anker} · ${f} · ${s}`);
+        if (!z.folgen || !z.folgen[f] || !FOLGE_STAENDE.includes(z.folgen[f][s].stand)) mauvais.push(`${z.anker} · ${f} · ${s}`);
       if (!Array.isArray(z.tore)) mauvais.push(`${z.anker} · tore`);
     }
     expect(mauvais, mauvais.slice(0, 10).join(", ")).toEqual([]);
@@ -759,6 +759,14 @@ describe("SEITEN-ABDECKUNG · les colonnes banc et écran du LAUF 4 (Wortlaut 54
       }
     }
     expect(faux, faux.slice(0, 10).join(" | ")).toEqual([]);
+  });
+
+  it("aucune ligne de preuve illisible ou d'un autre jour que son fichier, aucun contrôle sans porte", () => {
+    for (const s of SEITEN) {
+      const u = BEWEISE[s].unlesbar.map((x) => `${x.datei}:${x.zeile} ${x.fehler}`);
+      expect(u, `${s} : ${u.slice(0, 6).join(" | ")}`).toEqual([]);
+      expect(LAUF4.quellen[s].nichtZuordenbar, `${s} : des contrôles nommés sans porte`).toBe(0);
+    }
   });
 
   it("aucune preuve du LAUF 4 ne nomme une ancre inconnue, et chaque porte nommée existe au Gate Sweep", () => {

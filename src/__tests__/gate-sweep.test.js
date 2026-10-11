@@ -370,6 +370,14 @@ describe("GATE SWEEP · les colonnes banc et écran du LAUF 4 (Wortlaut 541)", (
     for (const s of SEITEN) expect(SPALTEN.verwaist[s], `${s} : ${SPALTEN.verwaist[s].slice(0, 6).join(" | ")}`).toEqual([]);
   });
 
+  it("aucune ligne de preuve illisible, d'un autre jour que son fichier, ni de contrôle sans porte : un rouge ne se perd pas", () => {
+    for (const s of SEITEN) {
+      const u = BEWEISE[s].unlesbar.map((x) => `${x.datei}:${x.zeile} ${x.fehler}`);
+      expect(u, `${s} : ${u.slice(0, 6).join(" | ")}`).toEqual([]);
+      expect(SPALTEN.ohneTor[s], `${s} : ${SPALTEN.ohneTor[s].slice(0, 6).join(" | ")}`).toEqual([]);
+    }
+  });
+
   it("les preuves viennent du dossier du LAUF 4 seulement, jamais d'un tour de septembre ni du bloc BE", () => {
     expect(BEWEIS_ORDNER).toBe("docs/AUTOPILOT/VT2609/LAUF-4");
     expect(LAUF4_DIR.split(/[\\/]/).slice(-4).join("/")).toBe(BEWEIS_ORDNER.split("/").slice(-4).join("/"));
