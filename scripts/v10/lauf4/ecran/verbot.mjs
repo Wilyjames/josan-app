@@ -129,16 +129,24 @@ const normMotif = (s) => String(s || "").normalize("NFKC").toLowerCase().replace
 /**
  * Le verdict de l'essai entier : vert seulement si les deux moitiés refusent
  * (§5 : « deux pour le mauvais acteur »). Rend { status, klasse, grund }.
+ * La moitié « base » n'est exigée que pour le mauvais acteur (WRONG ACTOR)
+ * ou quand le geste nomme `eingabe.basis` ; un motif manquant ou un mois
+ * clos se prouvent par l'interface (`basisNoetig: false`).
  * Classe C quand la base accepte ce que le banc refuse (concept §4.3).
  */
-export function verbotVerdikt(ui, basis) {
+export function verbotVerdikt(ui, basis, { basisNoetig = true } = {}) {
+  if (!basisNoetig) basis = { verweigert: true, art: "nicht-verlangt" };
   if (basis && basis.verweigert === false) return { status: "FAIL", klasse: "C", grund: `la base accepte l'écriture interdite (${basis.art})${basis.annule ? ", annulée par tx=rollback" : ", NON annulée : à défaire par l'app"}` };
   if (ui && ui.verweigert === false) return { status: "FAIL", klasse: "B", grund: `l'interface laisse jouer l'action interdite (${ui.art})` };
   if (ui && ui.art === "meldung-anders") return { status: "FAIL", klasse: "B", grund: `refus avec un autre motif : « ${ui.motif} »` };
   if (!ui || ui.verweigert === null) return { status: "BLOCKED", klasse: "I", grund: `interface : ${ui ? ui.motif : "non essayée"}` };
   if (!basis || basis.verweigert === null) return { status: "BLOCKED", klasse: "I", grund: `base : ${basis ? basis.motif : "non essayée"}` };
+  if (!basisNoetig) return { status: "PASS", klasse: null, grund: `refusé par l'interface (${ui.art}) : ${ui.motif}` };
   return { status: "PASS", klasse: null, grund: `refusé deux fois : interface (${ui.art}), base (${basis.art})` };
 }
+
+/** La moitié « base » est-elle exigée pour ce geste ? */
+export const basisNoetig = (g) => !!((g && Array.isArray(g.kontrollen) && g.kontrollen.includes("WRONG ACTOR")) || (g && g.eingabe && g.eingabe.basis));
 
 /** Le DELETE ne part que si l'annulation est constatée ou permise expressément. */
 export function loeschenErlaubt(anfrage, { rollbackBestaetigt = false, basisLoeschen = false } = {}) {
