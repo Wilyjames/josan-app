@@ -1,0 +1,82 @@
+{
+ "_": "LAUF 4, constat classe I du 12.10.2026 (fenetre de coordination) : les 22 noms de porte de domaine verifies un a un, un par un lus en entier dans le code. 9 sont de vraies portes, entrees au registre (src/diagnose/gate-sweep.json) sous leur nom canonique. Les 13 lignes ci-dessous n'y entrent pas ; chacune porte sa preuve, lue a la main, jamais une absence muette.",
+ "lot": "K4/K12 (reprise du constat K5, fenetre de coordination, 12.10.2026)",
+ "ajoutees_au_registre": [
+  "backup.adminProtokolleLoeschen",
+  "backup.backupWiederherstellen",
+  "backup.dashboardsZuruecksetzen",
+  "baustelleCascade.verwaisteBaustellendatenBereinigen",
+  "global.globalDemoAktivieren",
+  "global.globalDemoDeaktivieren",
+  "ln.sakraAnschreiben",
+  "unterkunft.problemMelden",
+  "verwaltung.dokumentRegelSetzen"
+ ],
+ "ecartees": [
+  {
+   "nom": "backendFlag.setzeReadFrom",
+   "categorie": "setter_serveur",
+   "ecrivain_reel": "src/data/backendFlag.js:195 (invoque l'Edge Function \"konfig\", service_role)"
+  },
+  {
+   "nom": "backendFlag.setzeRollenV2",
+   "categorie": "setter_serveur",
+   "ecrivain_reel": "src/data/backendFlag.js:182 (invoque l'Edge Function \"konfig\")"
+  },
+  {
+   "nom": "admin-accounts.invite",
+   "categorie": "hors_src",
+   "ecrivain_reel": "supabase/functions/admin-accounts/index.ts:137 (Edge Function Deno)"
+  },
+  {
+   "nom": "dauerauftraege.dauerauftragMerken",
+   "categorie": "ecriture_appareil",
+   "ecrivain_reel": "src/lib/assistent/dauerauftraege.js:118 (listeSchreiben -> speicher.setItem)"
+  },
+  {
+   "nom": "aufschub.spaeter",
+   "categorie": "ecriture_appareil",
+   "ecrivain_reel": "src/lib/smart/aufschub.js:44 (listeSchreiben -> speicher.setItem)"
+  },
+  {
+   "nom": "merkliste.merkSchreiben",
+   "categorie": "ecriture_appareil",
+   "ecrivain_reel": "src/lib/navigation/merkliste.js:87 (speicher.setItem direct)"
+  },
+  {
+   "nom": "errorLog.clearFehler",
+   "categorie": "ecriture_appareil",
+   "ecrivain_reel": "src/modules/diagnose/errorLog.js:78 (tampon + localStorage)"
+  },
+  {
+   "nom": "stammdaten.mitarbeiterEntfernen",
+   "categorie": "transformation_pure",
+   "ecrivain_reel": "src/legacy/App.jsx:18001 mitarbeiterSchreiben (via mutiereStammdaten), appelee App.jsx:18135 ; mitarbeiterEntfernen (src/lib/stammdaten.js:225) ne fait que calculer le nouvel etat"
+  },
+  {
+   "nom": "stammdaten.neuerMitarbeiterMitSpur",
+   "categorie": "transformation_pure",
+   "ecrivain_reel": "src/legacy/App.jsx:18001 mitarbeiterSchreiben, appelee App.jsx:18051 ; neuerMitarbeiterMitSpur (App.jsx:18057) ne pose qu'une ligne de Verlauf annexe"
+  },
+  {
+   "nom": "stammdaten.rechtUmschalten",
+   "categorie": "hors_portee_balayage",
+   "ecrivain_reel": "n'est pas la porte elle-meme : rappelle rechteSetzen (App.jsx:17964) sans garde propre. rechteSetzen ecrit reellement (setStammdaten) et trace reellement (rechteSpur, App.jsx:17902, logEreignis), lu a la main ; non ajoutee car balayen() la mesure schreibend:false (setStammdaten non reconnu comme marque d'ecriture, rechteSpur imbriquee non inlinee). Nom canonique signe a K5 : rechte.schreibrechtSetzen"
+  },
+  {
+   "nom": "stammdaten.rechteStandard",
+   "categorie": "hors_portee_balayage",
+   "ecrivain_reel": "App.jsx:17976 rechteStandard ecrit reellement (setStammdaten) et trace reellement (rechteSpur, App.jsx:17902, logEreignis) ; non ajoutee pour la meme raison, mesuree schreibend:false par balayen(). Nom canonique signe a K5 : rechte.schreibrechtZuruecksetzen"
+  },
+  {
+   "nom": "lohnsaetze.stammdatenSchreiben",
+   "categorie": "hors_portee_balayage",
+   "ecrivain_reel": "src/lib/lohnsaetze.js:460 ; ecrit par le parametre schreiben(sdNeu) (sSet ou spiegelSchreiben a l'appel), jamais nomme dans son propre corps ; mesuree schreibend:false par balayen()"
+  },
+  {
+   "nom": "verwaltung/repository.dokumentRegelSetzen",
+   "categorie": "alias",
+   "ecrivain_reel": "alias de verwaltung.dokumentRegelSetzen, meme fonction, src/modules/verwaltung/repository.js:3304 (AJOUTEE au registre sous ce dernier nom)"
+  }
+ ]
+}
