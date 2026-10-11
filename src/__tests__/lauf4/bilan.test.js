@@ -218,6 +218,13 @@ describe("LAUF 4 · bilan (Wortlaut 545)", () => {
     expect(seitenUrteil([{ id: "x", statut: "PASS" }], { id: "x" }, "ecran").statut).toBe("SANS_PREUVE");
     expect(seitenUrteil([{ id: "x", statut: "FREI", lu: {} }], { id: "x" }, "ecran").statut).toBe("FREI");
     expect(seitenUrteil([{ id: "x", ok: true, gelesen: [1] }], { id: "x" }, "banc").statut).toBe("PASS");
+    // une ligne d'essai garde l'id du geste et peut y ajouter un suffixe « #… »,
+    // même quand l'id du geste finit déjà par « #v3 »
+    const zeilen = [{ id: "2026-11-30|gf|x|y#v3#wrong-actor", statut: "PASS", gelesen: [1] }];
+    const q = { tage: [TAG], gesten: [{ ...LOHN[1], id: "2026-11-30|gf|x|y#v3", akteur: { profil: "gf", konto: "p-rolle-chefin" } }],
+      banc: { [TAG]: { lignes: zeilen } }, ecran: { [TAG]: { absent: true } }, vergleich: { [TAG]: { absent: true } }, volumen: { [TAG]: { absent: true } },
+      deckung: { absent: true }, liens: { absent: true }, profile: { absent: true }, torModul: new Map() };
+    expect(bilanRechnen(q).eintraege[0].banc.statut).toBe("PASS");
     // le joueur de l'écran (K9) écrit SKIP : sauté, ni joué ni vert
     expect(seitenUrteil([{ id: "x", statut: "SKIP", grund: "nach rouge" }], { id: "x" }, "ecran").statut).toBe("SKIP");
   });

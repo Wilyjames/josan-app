@@ -448,10 +448,15 @@ export function journeeOrdnen(gesten) {
 function geste_id_der_zeile(l, ids) {
   const roh = l.geste ?? l.id;
   if (roh === undefined || roh === null) return null;
-  const s = String(roh);
-  if (ids.has(s)) return s;
-  const ohneSuffix = s.split("#")[0];
-  return ids.has(ohneSuffix) ? ohneSuffix : null;
+  // Un id de geste peut lui-même finir par « #v3 » ou « #deckung » : on ôte
+  // les suffixes un par un, du dernier au premier, jusqu'à trouver le geste.
+  let s = String(roh);
+  for (;;) {
+    if (ids.has(s)) return s;
+    const i = s.lastIndexOf("#");
+    if (i < 0) return null;
+    s = s.slice(0, i);
+  }
 }
 
 function zeilenVerteilen(quelle, ids) {
