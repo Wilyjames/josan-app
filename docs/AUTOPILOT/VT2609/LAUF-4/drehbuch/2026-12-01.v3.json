@@ -6567,12 +6567,10 @@
    "torOrt": "src/lib/audit/nichtkonformitaeten.js:435",
    "aufruf": "src/modules/audit/components/NkRegister.jsx:239",
    "eingabe": {
-    "datum": "2026-12-01",
-    "mitarbeiter": "M08",
-    "baustelle": "VT2609-B03 Karlsruhe",
-    "anr": "A9001003",
-    "schicht": "06:00-18:00",
-    "text": "VT2609 · Abweichungen & Maßnahmen — le registre des écarts, et les six étapes de R13 › Les six étapes, dans l'ordre, et la clôture qui se refuse"
+    "titel": "VT2609 · Abweichungen & Maßnahmen — le registre des écarts, et les six étapes de R13 › Les six étapes, dans l'ordre, et la clôture qui se refuse",
+    "beschreibung": "VT2609 · Abweichungen & Maßnahmen — le registre des écarts, et les six étapes de R13 › Les six étapes, dans l'ordre, et la clôture qui se refuse",
+    "von": "06:00",
+    "drole": "master"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -6763,12 +6761,10 @@
    "torOrt": "src/lib/audit/nichtkonformitaeten.js:435",
    "aufruf": "src/modules/audit/components/NkRegister.jsx:239",
    "eingabe": {
-    "datum": "2026-12-01",
-    "mitarbeiter": "M08",
-    "baustelle": "VT2609-B03 Karlsruhe",
-    "anr": "A9001003",
-    "schicht": "06:00-18:00",
-    "text": "VT2609 · Abweichungen & Maßnahmen — le registre des écarts, et les six étapes de R13 › Celui qui ne peut que signaler ne voit que ce qu'il a signalé"
+    "titel": "VT2609 · Abweichungen & Maßnahmen — le registre des écarts, et les six étapes de R13 › Celui qui ne peut que signaler ne voit que ce qu'il a signalé",
+    "beschreibung": "VT2609 · Abweichungen & Maßnahmen — le registre des écarts, et les six étapes de R13 › Celui qui ne peut que signaler ne voit que ce qu'il a signalé",
+    "von": "06:00",
+    "drole": "master"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -6868,12 +6864,9 @@
    "torOrt": "src/lib/audit/nichtkonformitaeten.js:673",
    "aufruf": "src/modules/audit/components/NkRegister.jsx:168",
    "eingabe": {
-    "datum": "2026-12-01",
-    "mitarbeiter": "M08",
-    "baustelle": "VT2609-B03 Karlsruhe",
-    "anr": "A9001003",
-    "schicht": "06:00-18:00",
-    "text": "VT2609 · Abweichungen & Maßnahmen — le registre des écarts, et les six étapes de R13 › L'efficacité se vérifie à part, et elle peut conclure que la mesure n'a pas agi"
+    "text": "VT2609 · Abweichungen & Maßnahmen — le registre des écarts, et les six étapes de R13 › L'efficacité se vérifie à part, et elle peut conclure que la mesure n'a pas agi",
+    "von": "06:00",
+    "drole": "master"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -8388,12 +8381,10 @@
    "aufruf": "src/modules/audit/components/MaAbweichungMelden.jsx:116",
    "lesePorte": "nichtkonformitaetenRepository.liste",
    "eingabe": {
-    "datum": "2026-12-01",
-    "mitarbeiter": "M08",
-    "baustelle": "VT2609-B03 Karlsruhe",
-    "anr": "A9001003",
-    "schicht": "06:00-18:00",
-    "text": "VT2609 · Abweichung melden — la porte du Mitarbeiter, et ce qu il voit ensuite › Un signalement entre par la porte du registre, et revient avec son etat"
+    "titel": "VT2609 · Abweichung melden — la porte du Mitarbeiter, et ce qu il voit ensuite › Un signalement entre par la porte du registre, et revient avec son etat",
+    "beschreibung": "VT2609 · Abweichung melden — la porte du Mitarbeiter, et ce qu il voit ensuite › Un signalement entre par la porte du registre, et revient avec son etat",
+    "von": "06:00",
+    "drole": "mitarbeiter"
    },
    "erwartet": {
     "ergebnis": "ok"
