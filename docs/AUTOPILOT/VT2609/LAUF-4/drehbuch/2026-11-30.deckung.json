@@ -367,6 +367,34 @@
    "text": "Geschäftsführung ouvre l'écran « Durchführung » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-11-30|k10-lnb-abweichungen#deckung",
+   "tag": "2026-11-30",
+   "uhr": "2026-11-30T15:42",
+   "akteur": {
+    "profil": "lnb",
+    "konto": "p-rolle-lnb"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#lnb/menue/abweichungen",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "lnb",
+     "schirm": "abweichungen",
+     "anker": "abweichungen"
+    }
+   ],
+   "deckt": [
+    "ansicht:abweichungen"
+   ],
+   "kontrollen": [],
+   "text": "LN-Management ouvre l'écran « Abweichungen & Maßnahmen » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
    "id": "2026-11-30|k10-verwaltung-monat#deckung",
    "tag": "2026-11-30",
    "uhr": "2026-11-30T16:18",

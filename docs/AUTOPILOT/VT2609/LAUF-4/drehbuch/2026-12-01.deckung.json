@@ -395,6 +395,34 @@
    "text": "Geschäftsführung ouvre l'écran « Anträge » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-01|k10-lnb-dokumentation#deckung",
+   "tag": "2026-12-01",
+   "uhr": "2026-12-01T15:48",
+   "akteur": {
+    "profil": "lnb",
+    "konto": "p-rolle-lnb"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#lnb/menue/dokumentation",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "lnb",
+     "schirm": "dokumentation",
+     "anker": "dokumentation"
+    }
+   ],
+   "deckt": [
+    "ansicht:dokumentation"
+   ],
+   "kontrollen": [],
+   "text": "LN-Management ouvre l'écran « Dokumentation » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
    "id": "2026-12-01|k10-verwaltung-plan#deckung",
    "tag": "2026-12-01",
    "uhr": "2026-12-01T16:24",

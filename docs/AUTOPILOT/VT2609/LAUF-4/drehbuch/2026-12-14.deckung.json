@@ -376,6 +376,34 @@
    "text": "Geschäftsführung ouvre l'écran « Datencenter » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-14|k10-lnb-quartal#deckung",
+   "tag": "2026-12-14",
+   "uhr": "2026-12-14T15:00",
+   "akteur": {
+    "profil": "lnb",
+    "konto": "p-rolle-lnb"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#lnb/menue/quartal",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "lnb",
+     "schirm": "quartal",
+     "anker": "quartal"
+    }
+   ],
+   "deckt": [
+    "ansicht:quartal"
+   ],
+   "kontrollen": [],
+   "text": "LN-Management ouvre l'écran « Wochen-Übersicht » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
    "id": "2026-12-14|k10-einsatzleiter-lohnauto#deckung",
    "tag": "2026-12-14",
    "uhr": "2026-12-14T15:36",

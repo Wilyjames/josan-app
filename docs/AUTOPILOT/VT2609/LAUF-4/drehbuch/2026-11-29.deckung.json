@@ -398,6 +398,34 @@
    "text": "Geschäftsführung ouvre l'écran « Bestätigungen » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-11-29|k10-lnb-speicher#deckung",
+   "tag": "2026-11-29",
+   "uhr": "2026-11-29T15:36",
+   "akteur": {
+    "profil": "lnb",
+    "konto": "p-rolle-lnb"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#lnb/menue/speicher",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "lnb",
+     "schirm": "speicher",
+     "anker": "speicher"
+    }
+   ],
+   "deckt": [
+    "ansicht:speicher"
+   ],
+   "kontrollen": [],
+   "text": "LN-Management ouvre l'écran « Speicher » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
    "id": "2026-11-29|k10-verwaltung-assistent#deckung",
    "tag": "2026-11-29",
    "uhr": "2026-11-29T16:12",

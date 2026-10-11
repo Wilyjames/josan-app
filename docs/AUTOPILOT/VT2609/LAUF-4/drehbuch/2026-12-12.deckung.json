@@ -376,6 +376,34 @@
    "text": "Geschäftsführung ouvre l'écran « Wochen-Übersicht » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-12|k10-lnb-monat#deckung",
+   "tag": "2026-12-12",
+   "uhr": "2026-12-12T14:48",
+   "akteur": {
+    "profil": "lnb",
+    "konto": "p-rolle-lnb"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#lnb/menue/monat",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "lnb",
+     "schirm": "monat",
+     "anker": "monat"
+    }
+   ],
+   "deckt": [
+    "ansicht:monat"
+   ],
+   "kontrollen": [],
+   "text": "LN-Management ouvre l'écran « Monat & Statistik » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
    "id": "2026-12-12|k10-einsatzleiter-fzereignis#deckung",
    "tag": "2026-12-12",
    "uhr": "2026-12-12T15:24",
