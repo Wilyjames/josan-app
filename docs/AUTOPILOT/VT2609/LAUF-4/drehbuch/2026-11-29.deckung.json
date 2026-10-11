@@ -701,6 +701,38 @@
    "text": "Statistiker ouvre l'écran « Wochen-Übersicht » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-11-29|k10-qm-refus-buero#deckung",
+   "tag": "2026-11-29",
+   "uhr": "2026-11-29T13:30",
+   "akteur": {
+    "profil": "qm",
+    "konto": "p-rolle-qm"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#qm/tore/zu/buero",
+   "tor": "bueroRepository.bearbeiten",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Büro-Stunden“ nicht schreiben"
+   },
+   "lesen": [
+    {
+     "profil": "qm",
+     "schirm": "lage",
+     "anker": "lage"
+    }
+   ],
+   "deckt": [
+    "ansicht:lage",
+    "tor:bueroRepository.bearbeiten"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Qualitätsmanagement essaie bueroRepository.bearbeiten (domaine buero) depuis « lage » : refusé."
+  },
+  {
    "id": "2026-11-29|k10-fuhrpark-refus-quartal-planungrepository-writeindex#deckung",
    "tag": "2026-11-29",
    "uhr": "2026-11-29T13:48",

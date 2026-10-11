@@ -405,6 +405,38 @@
    "text": "Fahrgemeinschaft ouvre l'écran « Wochenbilanz » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-11-30|k10-qm-refus-abschluss#deckung",
+   "tag": "2026-11-30",
+   "uhr": "2026-11-30T11:30",
+   "akteur": {
+    "profil": "qm",
+    "konto": "p-rolle-qm"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#qm/tore/zu/abschluss",
+   "tor": "abschlussRepository.oeffnen",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Monatsabschluss“ nicht schreiben"
+   },
+   "lesen": [
+    {
+     "profil": "qm",
+     "schirm": "monat",
+     "anker": "monat"
+    }
+   ],
+   "deckt": [
+    "ansicht:monat",
+    "tor:abschlussRepository.oeffnen"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Qualitätsmanagement essaie abschlussRepository.oeffnen (domaine abschluss) depuis « monat » : refusé."
+  },
+  {
    "id": "2026-11-30|k10-lohn-refus-abweichungen-nichtkonformitaetenrepository-massnahmeh#deckung",
    "tag": "2026-11-30",
    "uhr": "2026-11-30T11:48",
@@ -636,6 +668,38 @@
    ],
    "kontrollen": [],
    "text": "Statistiker ouvre l'écran « Wochenbilanz » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-11-30|k10-qm-refus-lohn#deckung",
+   "tag": "2026-11-30",
+   "uhr": "2026-11-30T13:36",
+   "akteur": {
+    "profil": "qm",
+    "konto": "p-rolle-qm"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#qm/tore/zu/lohn",
+   "tor": "lohnKlaerungRepository.anlegen",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Lohn-Freigabe“ nicht schreiben"
+   },
+   "lesen": [
+    {
+     "profil": "qm",
+     "schirm": "lohnauto",
+     "anker": "lohnauto"
+    }
+   ],
+   "deckt": [
+    "ansicht:lohnauto",
+    "tor:lohnKlaerungRepository.anlegen"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Qualitätsmanagement essaie lohnKlaerungRepository.anlegen (domaine lohn) depuis « lohnauto » : refusé."
   },
   {
    "id": "2026-11-30|k10-fuhrpark-refus-quartal-planungrepository-writeweek#deckung",

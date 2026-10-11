@@ -587,6 +587,38 @@
    "text": "Statistiker ouvre l'écran « Lage » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-13|k10-qm-refus-dokument-archivieren#deckung",
+   "tag": "2026-12-13",
+   "uhr": "2026-12-13T12:48",
+   "akteur": {
+    "profil": "qm",
+    "konto": "p-rolle-qm"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#qm/tore/zu/dokument_archivieren",
+   "tor": "dokumentAblage.archivieren",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Leistungsnachweis archivieren“ nicht schreiben"
+   },
+   "lesen": [
+    {
+     "profil": "qm",
+     "schirm": "dokumentation",
+     "anker": "dokumentation"
+    }
+   ],
+   "deckt": [
+    "ansicht:dokumentation",
+    "tor:dokumentAblage.archivieren"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Qualitätsmanagement essaie dokumentAblage.archivieren (domaine dokument_archivieren) depuis « dokumentation » : refusé."
+  },
+  {
    "id": "2026-12-13|k10-material-refus-datencenter-dateienrepository-statusentfernen#deckung",
    "tag": "2026-12-13",
    "uhr": "2026-12-13T13:06",

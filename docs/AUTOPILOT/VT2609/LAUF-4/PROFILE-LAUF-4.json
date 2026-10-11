@@ -19531,6 +19531,56 @@
      "v3": [],
      "deckung": [
       "2026-11-29|k10-qm-lage#deckung"
+     ],
+     "verweigert": [
+      {
+       "tor": "anschlaegeRepository.aendern",
+       "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Schwarzes Brett (Aushänge)“ nicht schreiben"
+      },
+      {
+       "tor": "sonstigeAntraegeRepository.abzugStornieren",
+       "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Anträge (Urlaub, Tausch, Vorschuss)“ nicht schreiben"
+      },
+      {
+       "tor": "koordinationRepository.zielLoeschen",
+       "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Tages- & Wochenziele“ nicht schreiben"
+      },
+      {
+       "tor": "kettenRepository.abbrechen",
+       "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Handlungsketten“ nicht schreiben"
+      },
+      {
+       "tor": "lehrenRepository.lehreSchliessen",
+       "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Erfahrungsgedächtnis (Lehren)“ nicht schreiben"
+      },
+      {
+       "tor": "kanalRepository.alsGelesen",
+       "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Sakra-Kanal“ nicht schreiben"
+      },
+      {
+       "tor": "bueroRepository.bearbeiten",
+       "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Büro-Stunden“ nicht schreiben"
+      },
+      {
+       "tor": "notationRepository.bewertungHinzufuegen",
+       "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Bewertungen & Schuldfrage“ nicht schreiben"
+      },
+      {
+       "tor": "befundRepository.aufgabeTrennen",
+       "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Kosten-Zuordnung“ nicht schreiben"
+      },
+      {
+       "tor": "verlaufRepository.richtigstellen",
+       "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Verlauf richtigstellen“ nicht schreiben (porte verlaufRepository.richtigstellen, darfSchreiben)"
+      },
+      {
+       "tor": "funktionenRepository.funktionenBestaetigen",
+       "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben"
+      },
+      {
+       "tor": "verwaltungRepository.einsatzFreigabeAnfordern",
+       "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Abwesenheiten“ nicht schreiben"
+      }
      ]
     },
     {
@@ -19549,6 +19599,16 @@
      "v3": [],
      "deckung": [
       "2026-12-01|k10-qm-entscheidungen#deckung"
+     ],
+     "verweigert": [
+      {
+       "tor": "entscheidungRepository.korrigieren",
+       "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Entscheidungen vorschlagen & berichtigen“ nicht schreiben"
+      },
+      {
+       "tor": "entscheidungRepository.statusSetzen",
+       "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Entscheidungen umsetzen“ nicht schreiben"
+      }
      ]
     },
     {
@@ -19567,6 +19627,12 @@
      "v3": [],
      "deckung": [
       "2026-12-03|k10-qm-monat#deckung"
+     ],
+     "verweigert": [
+      {
+       "tor": "abschlussRepository.oeffnen",
+       "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Monatsabschluss“ nicht schreiben"
+      }
      ]
     },
     {
@@ -19576,6 +19642,28 @@
      "v3": [],
      "deckung": [
       "2026-12-04|k10-qm-plan#deckung"
+     ],
+     "verweigert": [
+      {
+       "tor": "bestaetigungRepository.antwort",
+       "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Bestätigungen (stellvertretend)“ nicht schreiben"
+      },
+      {
+       "tor": "planungRepository.planKonfliktWahlSetzen",
+       "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Einsatztabelle“ nicht schreiben"
+      },
+      {
+       "tor": "durchfuehrungRepository.alleDurchgefuehrt",
+       "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Durchführung“ nicht schreiben"
+      },
+      {
+       "tor": "verwaltungRepository.einsatzFreigabeEntscheiden",
+       "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Einsatz-Freigabe zurücknehmen“ nicht schreiben"
+      },
+      {
+       "tor": "zeitbefundRepository.abrechnungNachtragen",
+       "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Zeiterfassung“ nicht schreiben"
+      }
      ]
     },
     {
@@ -19621,6 +19709,16 @@
      "v3": [],
      "deckung": [
       "2026-12-09|k10-qm-fuel#deckung"
+     ],
+     "verweigert": [
+      {
+       "tor": "kraftstoffRepository.ablehnen",
+       "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Kraftstoff“ nicht schreiben"
+      },
+      {
+       "tor": "lnManagementRepository.tankbelegZuordnen",
+       "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Tankbeleg zuordnen“ nicht schreiben"
+      }
      ]
     },
     {
@@ -19630,6 +19728,12 @@
      "v3": [],
      "deckung": [
       "2026-12-10|k10-qm-material#deckung"
+     ],
+     "verweigert": [
+      {
+       "tor": "materialRepository.ausgabeStornieren",
+       "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Material“ nicht schreiben"
+      }
      ]
     },
     {
@@ -19639,6 +19743,12 @@
      "v3": [],
      "deckung": [
       "2026-12-11|k10-qm-ln#deckung"
+     ],
+     "verweigert": [
+      {
+       "tor": "klaerungRepository.abschliessen",
+       "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Leistungsnachweise“ nicht schreiben"
+      }
      ]
     },
     {
@@ -19675,6 +19785,12 @@
      "v3": [],
      "deckung": [
       "2026-12-15|k10-qm-unterkunft#deckung"
+     ],
+     "verweigert": [
+      {
+       "tor": "unterkunftEntscheidungRegelnRepository.parameterSetzen",
+       "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Unterkunft“ nicht schreiben"
+      }
      ]
     },
     {
@@ -19684,6 +19800,12 @@
      "v3": [],
      "deckung": [
       "2026-12-16|k10-qm-fahrgemeinschaft#deckung"
+     ],
+     "verweigert": [
+      {
+       "tor": "fahrgemeinschaftenRepository.ablehnen",
+       "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Fahrgemeinschaften“ nicht schreiben"
+      }
      ]
     },
     {
@@ -19693,6 +19815,12 @@
      "v3": [],
      "deckung": [
       "2026-11-26|k10-qm-fzliste#deckung"
+     ],
+     "verweigert": [
+      {
+       "tor": "fuhrparkRepository.einstellungenSpeichern",
+       "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Fuhrpark“ nicht schreiben"
+      }
      ]
     },
     {
@@ -19738,6 +19866,20 @@
      "v3": [],
      "deckung": [
       "2026-12-01|k10-qm-lohnauto#deckung"
+     ],
+     "verweigert": [
+      {
+       "tor": "lohnExportRepository.hinterlegen",
+       "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Lohn-Export“ nicht schreiben"
+      },
+      {
+       "tor": "kraftstoffRepository.lohnabzugAblehnen",
+       "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Lohnabzüge“ nicht schreiben"
+      },
+      {
+       "tor": "lohnKlaerungRepository.anlegen",
+       "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Lohn-Freigabe“ nicht schreiben"
+      }
      ]
     },
     {
@@ -19756,6 +19898,12 @@
      "v3": [],
      "deckung": [
       "2026-12-03|k10-qm-projekte#deckung"
+     ],
+     "verweigert": [
+      {
+       "tor": "aktenRepository.setzen",
+       "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Projekte & Kataloge“ nicht schreiben (porte aktenRepository.setzen, darfSchreiben)"
+      }
      ]
     },
     {
@@ -19774,7 +19922,13 @@
      "v3": [
       "DREHBUCH-14-TAGE.json#2026-12-01/qm/0"
      ],
-     "deckung": []
+     "deckung": [],
+     "verweigert": [
+      {
+       "tor": "nichtkonformitaetenRepository.schliessen",
+       "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Nichtkonformität abschließen“ nicht schreiben"
+      }
+     ]
     },
     {
      "view": "auditmappe",
@@ -19792,6 +19946,16 @@
      "v3": [],
      "deckung": [
       "2026-12-04|k10-qm-dokumentation#deckung"
+     ],
+     "verweigert": [
+      {
+       "tor": "dateienRepository.baustelleArchivieren",
+       "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Dateien & Postfach“ nicht schreiben (porte dateienRepository.baustelleArchivieren, darfDateien)"
+      },
+      {
+       "tor": "dokumentAblage.archivieren",
+       "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Leistungsnachweis archivieren“ nicht schreiben"
+      }
      ]
     },
     {

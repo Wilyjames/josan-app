@@ -465,6 +465,38 @@
    "text": "Fahrgemeinschaft ouvre l'écran « Mitteilungen » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-03|k10-qm-refus-bestaetigung#deckung",
+   "tag": "2026-12-03",
+   "uhr": "2026-12-03T11:48",
+   "akteur": {
+    "profil": "qm",
+    "konto": "p-rolle-qm"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#qm/tore/zu/bestaetigung",
+   "tor": "bestaetigungRepository.antwort",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Bestätigungen (stellvertretend)“ nicht schreiben"
+   },
+   "lesen": [
+    {
+     "profil": "qm",
+     "schirm": "plan",
+     "anker": "plan"
+    }
+   ],
+   "deckt": [
+    "ansicht:plan",
+    "tor:bestaetigungRepository.antwort"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Qualitätsmanagement essaie bestaetigungRepository.antwort (domaine bestaetigung) depuis « plan » : refusé."
+  },
+  {
    "id": "2026-12-03|k10-material-refus-quartal-planungrepository-writeindex#deckung",
    "tag": "2026-12-03",
    "uhr": "2026-12-03T12:06",
@@ -696,6 +728,38 @@
    ],
    "kontrollen": [],
    "text": "Statistiker ouvre l'écran « Mitteilungen » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-12-03|k10-qm-refus-projekte#deckung",
+   "tag": "2026-12-03",
+   "uhr": "2026-12-03T13:54",
+   "akteur": {
+    "profil": "qm",
+    "konto": "p-rolle-qm"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#qm/tore/zu/projekte",
+   "tor": "aktenRepository.setzen",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Projekte & Kataloge“ nicht schreiben (porte aktenRepository.setzen, darfSchreiben)"
+   },
+   "lesen": [
+    {
+     "profil": "qm",
+     "schirm": "projekte",
+     "anker": "projekte"
+    }
+   ],
+   "deckt": [
+    "ansicht:projekte",
+    "tor:aktenRepository.setzen"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Qualitätsmanagement essaie aktenRepository.setzen (domaine projekte) depuis « projekte » : refusé."
   },
   {
    "id": "2026-12-03|k10-fuhrpark-refus-abweichungen-nichtkonformitaetenrepository-schliessen#deckung",

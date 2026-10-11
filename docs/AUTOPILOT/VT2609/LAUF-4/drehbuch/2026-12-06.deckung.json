@@ -493,6 +493,38 @@
    "text": "Fahrgemeinschaft ouvre l'écran « Unterkunft » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-06|k10-qm-refus-lohn-export#deckung",
+   "tag": "2026-12-06",
+   "uhr": "2026-12-06T12:06",
+   "akteur": {
+    "profil": "qm",
+    "konto": "p-rolle-qm"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#qm/tore/zu/lohn_export",
+   "tor": "lohnExportRepository.hinterlegen",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Lohn-Export“ nicht schreiben"
+   },
+   "lesen": [
+    {
+     "profil": "qm",
+     "schirm": "lohnauto",
+     "anker": "lohnauto"
+    }
+   ],
+   "deckt": [
+    "ansicht:lohnauto",
+    "tor:lohnExportRepository.hinterlegen"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Qualitätsmanagement essaie lohnExportRepository.hinterlegen (domaine lohn_export) depuis « lohnauto » : refusé."
+  },
+  {
    "id": "2026-12-06|k10-material-refus-postfach-lnpostfachrepository-kwschliessen#deckung",
    "tag": "2026-12-06",
    "uhr": "2026-12-06T12:24",
@@ -724,6 +756,38 @@
    ],
    "kontrollen": [],
    "text": "Statistiker ouvre l'écran « Abweichungen & Maßnahmen » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-12-06|k10-qm-refus-entscheidung#deckung",
+   "tag": "2026-12-06",
+   "uhr": "2026-12-06T14:12",
+   "akteur": {
+    "profil": "qm",
+    "konto": "p-rolle-qm"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#qm/tore/zu/entscheidung",
+   "tor": "entscheidungRepository.statusSetzen",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Entscheidungen umsetzen“ nicht schreiben"
+   },
+   "lesen": [
+    {
+     "profil": "qm",
+     "schirm": "entscheidungen",
+     "anker": "entscheidungen"
+    }
+   ],
+   "deckt": [
+    "ansicht:entscheidungen",
+    "tor:entscheidungRepository.statusSetzen"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Qualitätsmanagement essaie entscheidungRepository.statusSetzen (domaine entscheidung) depuis « entscheidungen » : refusé."
   },
   {
    "id": "2026-12-06|k10-kraftstoff-refus-quartal-planungrepository-writeindex#deckung",

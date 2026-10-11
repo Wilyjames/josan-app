@@ -669,6 +669,38 @@
    "text": "Statistiker ouvre l'écran « Wirtschaft » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-11-27|k10-qm-refus-ln#deckung",
+   "tag": "2026-11-27",
+   "uhr": "2026-11-27T13:18",
+   "akteur": {
+    "profil": "qm",
+    "konto": "p-rolle-qm"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#qm/tore/zu/ln",
+   "tor": "klaerungRepository.abschliessen",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Leistungsnachweise“ nicht schreiben"
+   },
+   "lesen": [
+    {
+     "profil": "qm",
+     "schirm": "ln",
+     "anker": "ln"
+    }
+   ],
+   "deckt": [
+    "ansicht:ln",
+    "tor:klaerungRepository.abschliessen"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Qualitätsmanagement essaie klaerungRepository.abschliessen (domaine ln) depuis « ln » : refusé."
+  },
+  {
    "id": "2026-11-27|k10-material-refus-abweichungen-nichtkonformitaetenrepository-sofortmass#deckung",
    "tag": "2026-11-27",
    "uhr": "2026-11-27T13:36",
