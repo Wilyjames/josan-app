@@ -191,3 +191,18 @@ nomme ses causes et ne devine rien.
 Pas prouvé : qu'un jour se joue. Il y manque les états de session des autres comptes, les quatre
 correctifs ci-dessus, et surtout des gestes jouables — 137 des 166 du 03.12 sont à reprendre, et
 le 26.11 n'est pas écrit.
+
+## Le retour des trois écritures
+
+Ordre du 12.10. Lecture seule, garde posée. **Rien n'a été défait : aucune des trois n'a de chemin de retour qui améliore l'état, et les forcer en ajouterait.** Au Verlauf sous master, **huit actes, pas trois** (mon compte dédupliquait les chemins), tous datés `26.11.2026, 05:40` — l'heure de mon horloge, que personne d'autre ne porte :
+- gesendet `fz-tuev:vt2609-fz-03:60:dispo:fuhrpark` (2142 → 2150) · `ks-beleg-mahnung:78c9c331…:14` (2138 → 2142) · `material-rg-faellig:vt2609-art-koffer:…:ma:m01` (2311 → 2320)
+- zurückgezogen `uk-bedarf:unterkunft:vt2609-b01-frankfurt` (2126 → 2124) · `ks-beleg-mahnung:78c9c331…:3` (2128 → 2126) · `uk-leerstand:unterkunft:28aa440a…` (2130 → 2128) · `au-fehlt:a1790222406897-ndj6mt:14` (2150 → 2130)
+- navigation `ansicht: vorschuss · profil: master` — l'adresse refusée s'écrit au journal
+
+**Les trois envois** : `sende` déclare son `@rueckweg zurueckziehen` (`repository.js:1475`), mais ces cloches viennent de sentinelles qui recalculent l'état du staging (TÜV expiré, relance de justificatif, matériel échu) : **mesuré pendant cette lecture, 7 `rpc/glocke_senden` retentés, arrêtés par la garde**. Les retirer = trois écritures et trois actes de plus, que la prochaine ouverture annulerait. Non retirées.
+
+**Les quatre retraits : rien à restaurer, prouvé.** `ks-beleg-mahnung:78c9c331…:3` retiré et `…:14` envoyé dans la même passe : même justificatif, la sentinelle remplace le palier 3 jours par celui de 14 — elle a défait ce qu'elle refaisait. Les trois autres, elle les a retirées comme réglées. Et **`zurueckziehen` ne déclare aucun `@rueckweg`** : aucune porte de renvoi, « réémettre à l'identique n'est pas émettre » côté serveur. Si le fait revient, la sentinelle renvoie.
+
+**Le PATCH** touche `state:notifv2` (`repository.js:330`), la copie au magasin réécrite à chaque émission : les `vorher → nachher` ci-dessus **sont** ses valeurs d'avant et d'après. Rien ne restaure une version d'un magasin recalculé — classe M. La navigation ne se défait pas non plus : « Nur Lesen: ein Verlauf wird nie korrigiert », et la rectification offerte **ajoute** une entrée.
+
+**Le dommage réel est irréversible : huit actes datés au 26.11.2026, le J0 du test**, qu'un lecteur prendra pour des actes du LAUF 4. Deux parades, au choix de Wilfrid : que le J0 relève le sol du Verlauf (les huit clés sont ci-dessus), ou rectifier les huit une à une — huit écritures de plus, que je ne fais pas sans son mot.
