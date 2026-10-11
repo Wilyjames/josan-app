@@ -1,0 +1,193 @@
+# LAUF 4 · lot M3 · PHASE D : l'écran à blanc, premier essai sur la machine
+
+Fait le 12.10.2026 sur le PC de Wilfrid, socle `origin/v2-socle` (c8b34e8bd), joueur d'écran
+`origin/lauf4-k9-ecran` (126b1cd10) repris **sans une seule modification**. Rien n'a été écrit
+sur le staging par un geste du test ; une exception mesurée est nommée au point 8.
+
+## 1. L'hôte qui branche l'app sur le staging
+
+`src/lib/umgebung.js:28` :
+
+    if (h.endsWith(".workers.dev") || h.includes("staging")) return "staging";
+
+`lauf4.staging.localhost` contient « staging » : l'app lit donc la base du staging. Mesuré, pas
+supposé — le titre servi est `[TEST] JOSAN Cockpit — Einsatzplanung` et la page porte
+`⚠ STAGING · TEST`. `kopie.mjs` tient la même garde en sens inverse (`kopie.mjs:149`) : un hôte
+sans « staging » est refusé **421**, ce que `http://localhost:4609` a bien reçu.
+
+## 2. Le serveur local et les en-têtes
+
+    node scripts/v10/lauf4/ecran/kopie.mjs einfrieren --von "C:\Users\wilfr\JosanV10\lauf4-dist-B5qs7fIN" --erwartet index-B5qs7fIN.js
+    node scripts/v10/lauf4/ecran/kopie.mjs servieren --kopie "C:\Users\wilfr\JosanV10\lauf4-kopie\index-B5qs7fIN" --port 4609
+
+`einfrieren` a figé 286 fichiers avec leur sha256 dans `KOPIE-MANIFEST.json` ; `pruefen` les
+relit toutes et concorde. `servieren` rejoue `_headers` au format Cloudflare : il le parse
+(`headersParsen`, `kopie.mjs:116`) et choisit les règles par chemin (`headersFuer`,
+`kopie.mjs:135`), en retirant `upgrade-insecure-requests` de la CSP. Relevé sur la réponse, avec
+un `Host` forgé (Windows ne résout pas `*.localhost`, seul Chromium le fait) :
+
+| En-tête | Servi |
+|---|---|
+| Content-Security-Policy | présente, `connect-src` avec `*.supabase.co`, **sans** `upgrade-insecure-requests` |
+| Strict-Transport-Security | absente (écart voulu : l'adresse locale est en http) |
+| X-Frame-Options / X-Content-Type-Options / COOP | `DENY` / `nosniff` / `same-origin` |
+| /assets/* | `public, max-age=31536000, immutable` |
+
+## 3. L'ouverture de la page
+
+Canal `chrome`, le Chrome installé (**154.0.8037.98**) : aucun téléchargement, `npx playwright
+install` n'a pas été nécessaire. **HTTP 200**, titre `[TEST] JOSAN Cockpit — Einsatzplanung`,
+morceau d'entrée `/assets/index-B5qs7fIN.js` (nommé par `index.html` **et** relevé dans
+`performance.getEntriesByType("resource")`, donc vraiment chargé). Console : **zéro erreur
+rouge**, une seule ligne, `✅ Supabase — Mode Team + Temps réel aktiv`.
+
+## 4. L'horloge injectée : elle tient
+
+Posée par `context.addInitScript(uhrQuelle(versatzFuer("2026-11-26T05:40")))`, jamais
+`page.clock`. `berlinIso` rend `2026-11-26T05:40:00+01:00` — l'heure d'hiver, pas un `+02:00`
+écrit en dur. Dans la page, `new Date()` dit
+`Thu Nov 26 2026 05:40:07 GMT+0100 (Mitteleuropäische Normalzeit)`. Elle tient **après
+rechargement** (`addInitScript` est rejoué), et `uhrSetzen(page, "2026-11-26T12:30")` la déplace
+dans une page déjà ouverte. Zéro erreur rouge, aucun 429 : la bibliothèque d'authentification
+reçoit bien l'heure réelle.
+
+## 5. La session master
+
+Mot de passe **lu** dans le coffre DPAPI local (`geheimnisLesen`) ; `JOSAN_V10_KAMPAGNE_PASSWORT`
+n'est pas posée. Il n'est écrit nulle part : ni fichier, ni journal, ni trace, ni ce rapport.
+
+    node scripts/v10/lauf4/ecran/anmelden.mjs --konten p-rolle-master
+
+`connecté p-rolle-master : session ouverte (barre latérale à l'écran après 18 s)`. L'état vit
+hors du dépôt, `C:\Users\wilfr\JosanV10\lauf4-state\p-rolle-master.json`. Durée : le jeton
+d'accès vaut **une heure** (échéance relevée `2026-10-11T23:50:05Z` pour une connexion à 22:50
+UTC) ; au-delà il se renouvelle, et le joueur réécrit l'état après chaque geste.
+
+## 6. Les gestes de lecture : il n'y en a qu'un le 26.11
+
+**Le 26.11 n'est pas écrit.** Son fichier `2026-11-26.v3.json` porte **2 gestes** (un échantillon),
+dont **un seul** à `tor: null`. Les jours réellement écrits sont le 03.12 au 09.12 :
+
+| Jour | gestes | dont `tor: null` |
+|---|---|---|
+| 2026-11-26 | 2 | 1 |
+| 2026-12-03 | 166 | 33 |
+| 2026-12-04 | 92 | 30 |
+| 2026-12-05 | 126 | 29 |
+| 2026-12-06 | 139 | 32 |
+| 2026-12-07 | 81 | 22 |
+| 2026-12-08 | 120 | 34 |
+| 2026-12-09 | 151 | 50 |
+
+Les dix gestes de lecture demandés ont donc été pris sur le **03.12**, premier jour écrit, et le
+26.11 a été joué pour ce qu'il porte. Deuxième fait : **aucun geste de lecture n'a de
+`rezept.schirm`** — ils ne portent que des `lesen[]`, chacun avec son propre écran et son ancre.
+
+## 7. Le joueur K9 sur le 26.11, tel quel
+
+    node scripts/v10/lauf4/ecran/spielen.mjs --tag 2026-11-26 --trocken
+
+Les **2 gestes sont BLOCKED**, cause `sitzung`, et le joueur nomme exactement ce qui manque :
+`aucun état de session pour p-vt2609-m01 (…\lauf4-state\p-vt2609-m01.json) : l'enregistrer
+d'abord`. Il ne devine rien et ne se rabat pas sur master : c'est le bon comportement. **Mais
+cela veut dire qu'avec une seule session la phase D ne mesure aucune ancre.** Le joueur exige le
+compte du profil de chaque lecteur, jamais master à sa place. La phase D a donc besoin des 30
+états, ou d'une liste de comptes assumée par `--konten`.
+
+## 8. Les dix gestes, joués sous master — et une écriture partie
+
+Pour mesurer quand même, les dix premiers gestes de lecture du 03.12 (23 lecteurs) ont été joués
+sous la session master avec les primitives de K9 (`schirmAdresse`, `ankommen`, `navigieren`,
+`menueHatInDerSeite`, `lesenPruefen`), l'écran consulté **avant** navigation pour ne pas écrire
+un refus au Verlauf.
+
+| # | heure | geste | verdict des lecteurs |
+|---|---|---|---|
+| 1 | 06:10 | einsatzleiter planungsassistent | `planung.panel` **OK** (/plan/kw49-2026) ; `wochenplan.besetzung` absente ; `kette.oeffnen` absente |
+| 2 | 07:35 | fuhrpark tuev-radar | `fp.fahrzeug` **OK** (9 éléments, /fzliste) ; `fuhrpark-tuev-radar` → écran `radar` hors menu |
+| 3 | 07:45 | master diagnose-offline-cas | `dg.pruefungen` **OK** (/diagnose) ; `master-lupe-warteschlange` absente (volet Lupe) |
+| 4 | 08:00 | lohn lohnmonat-lesen | `lohn-pruef-ursache` **OK** (/lohnauto) ; `tr.lm-det` et `lohn-monat-ouvrir` absentes |
+| 5 | 08:05 | fuhrpark tuev-waechter | `schale-glocke` et `fuhrpark-tuev-waechter` hors menu ; `kraftstoff.reiter-anfragen` présente mais pas à la valeur attendue |
+| 6 | 08:15 | lohn klaerungen-lesen | `lohn-klaerung-anlegen` absente ; `df.zeile` absente (/durchfuehrung/kw49-2026) |
+| 7 | 09:20 | lohn azk-lesen | `lohn-nachweis-azk` absente ; lecteur Mitarbeiter SKIP |
+| 8 | 09:30 | lohn vorschuss-abzug | `lohn-abzuege-vorschuss` absente (volet Lohnabzüge) |
+| 9 | 10:00 | kraftstoff anfrage-ablehnen | `verlauf.liste` **OK** (/verlauf) ; `kraftstoff.reiter-anfragen` présente, valeur autre ; Mitarbeiter SKIP |
+| 10 | 11:30 | lohn lohnmonat-schicht | `tr.lm-det` et `df.zeile` absentes |
+
+**Bilan : 5 ancres trouvées, 2 présentes mais hors valeur, 11 absentes, 3 écrans hors menu de
+master, 2 lecteurs Mitarbeiter non ouvrables.** Ces verdicts sont **indicatifs, pas probants** :
+tout est lu sous master, alors que les lecteurs demandent einsatzleiter, lohn, fuhrpark,
+kraftstoff — un écran propriétaire est parfois plus pauvre que la coque. Huit des onze absences
+visent une ancre **sous un volet** que rien n'ouvre (point 9, correctif b).
+
+**L'écriture partie, dite franchement.** À la première passe, sans garde réseau, l'ouverture des
+écrans sous master a envoyé **trois requêtes d'écriture au staging** : `POST
+/rest/v1/rpc/glocke_senden`, `POST /rest/v1/rpc/glocke_zurueckziehen`, `PATCH
+/rest/v1/app_state`. Ce ne sont pas des gestes du test : c'est la cascade que l'app rejoue
+d'elle-même au chargement. Leur code de retour n'a pas été relevé. Les passes suivantes ont
+porté une garde `context.route` qui les abandonne avant qu'elles partent : **212 requêtes
+d'écriture arrêtées** sur dix gestes, pour six chemins distincts (`app_state` en POST et en
+PATCH, les deux `glocke_*`, `rpc/app_speicher_statistik`, `functions/v1/admin-accounts`).
+
+Une leçon va avec : **la garde ne peut pas trier par méthode HTTP.** `POST
+/rest/v1/rpc/plan_woche_lesen` est une **lecture** faite en POST, et 36 de ces appels sont
+partis ; la bloquer vide les écrans. La garde doit nommer ce qui passe.
+
+## 9. Les correctifs à demander au lot K9
+
+**a) `spielen.mjs` n'a aucune garde réseau à blanc — le staging reçoit quand même.** Vérifié :
+aucun `context.route`, aucun `abort` dans le fichier. Le README promet de *compter* les écritures
+spontanées de l'app (`schreibungen`), pas de les *empêcher* ; sur le staging, cela veut dire
+qu'une passe à blanc écrit. Correctif : dans `spielen.mjs`, à côté des `addInitScript` de
+`spielen.mjs:92-94`, poser quand `--trocken` une route sur le contexte qui abandonne toute
+requête non-GET vers `supabase.co`, **sauf** une liste nommée de lectures faites en POST
+(`/rpc/*lesen`, `/auth/v1/*`) — jamais un tri par méthode seule. Mesuré ici : 6 chemins
+d'écriture à arrêter, 1 chemin de lecture à laisser passer.
+
+**b) Un lecteur qui nomme un volet n'est jamais jugeable.** `schirmAdresse` garde bien le volet
+(`seite.mjs:102`, rendu dans `adr.volet`), mais `lesenPruefen` (`seite.mjs:274`) juge l'ancre
+sans l'ouvrir, et un **lecteur** n'a pas de pas `klick` pour l'ouvrir — seule une recette en a.
+Résultat : « diagnose › Lupe », « lohnauto › Klärung », « lohnmonat › Lohn-Monat (détail) »,
+« lohnauto › Lohnabzüge », « plan (Kasten) » donnent ANKER_FEHLT par construction, soit 8 de mes
+11 absences. Correctif : ouvrir le volet du lecteur avant de juger son ancre, et dire dans
+l'échec que le volet n'a pas pu s'ouvrir plutôt que « ancre absente ». Ouvrir par le libellé ne
+suffit pas — essayé, le clic part et le volet ne s'ouvre pas : il faut l'ancre du volet, que le
+geste devrait porter (`lesen[].voletAnker`, à demander aux lots qui écrivent les gestes).
+
+**c) `ankommen` prend un rabattement pour une arrivée.** `seite.mjs:439-457` rend
+`{ ok: true, grund: "maison posée" }` dès que la maison est là. Mesuré : `pfad=/vorschuss` sous
+master, l'app a refusé l'adresse et montré le Wochenplan, et `ankommen` a dit « maison posée ».
+`menueHatInDerSeite` existe (`seite.mjs:484`) mais c'est à l'appelant de la consulter, après.
+Correctif : qu'`ankommen` compare `location.pathname` au chemin demandé et rende
+`{ ok: false, ursache: "schirm" }` sur un rabattement — sinon un lecteur hors menu se lit comme
+une ancre absente sur le mauvais écran.
+
+**d) Dépendance, pas faute : la phase D demande les états de session.** Tant que seuls quelques
+comptes ont un état, `spielen.mjs --trocken` sort en BLOCKED `sitzung` sans mesurer une seule
+ancre. La porte de sortie annoncée par le README (« zéro ancre manquante, zéro recette sans
+geste ») ne peut pas se juger avant.
+
+**e) Hors périmètre K9, pour la coordination.** Le juge de gestes de K9 (`pruefen.mjs`, lancé
+sans navigateur) dit ce qui bloque, et ce n'est pas l'écran : **26.11 — 2 gestes, 0 jouable ;
+03.12 — 166 gestes, 29 jouables, 137 à reprendre.** Deux motifs reviennent : des écrans qui ne
+sont pas des ids de vue (`cloche`, `radar`, `vorschuss`, `wochenplan`, `antraege` ; l'inventaire
+en porte 68, et il propose les voisines : `plan`, `antr`, `ma/antr`), et « aucune recette : une
+porte sans un seul pas ne se joue pas ». Cela vise les lots qui écrivent le Drehbuch, pas K9. Mes
+trois HORS_MENU sont la même faute, vue à l'écran.
+
+**f) Deux écarts avec le brief du lot M3, sans conséquence.** `geheimnisLesen` vit dans
+`scripts/v10/oeil/`, pas `scripts/v10/vt2609/` (le README de K9 donne le bon chemin).
+`@playwright/test@1.64.0` est déclaré au socle mais **n'était pas installé** : installé hors du
+dépôt (`C:\Users\wilfr\JosanV10\lauf4-pw`) et rendu visible par une jonction
+`<worktree>\scripts\node_modules`, pour ne toucher ni l'arbre principal ni son `package.json`.
+
+## Ce qui est prouvé, et ce qui ne l'est pas
+
+Prouvé : la copie figée se sert avec les en-têtes du staging, l'app s'y branche sur la base du
+staging, Chrome l'ouvre sans une erreur, l'horloge du test tient sans réveiller le rafraîchisseur
+de jeton, et une session de campagne s'ouvre par la porte de la maison. Le joueur de K9 tourne,
+nomme ses causes et ne devine rien.
+
+Pas prouvé : qu'un jour se joue. Il y manque les états de session des autres comptes, les quatre
+correctifs ci-dessus, et surtout des gestes jouables — 137 des 166 du 03.12 sont à reprendre, et
+le 26.11 n'est pas écrit.
