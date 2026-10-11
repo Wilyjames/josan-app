@@ -1,0 +1,148 @@
+// ============================================================
+//  LAUF 4 · K9 · LES ESSAIS INTERDITS, DEUX FOIS (Wortlaut 540 et 541, concept §5).
+//
+//  À l'écran, un geste interdit se tente deux fois :
+//    1. PAR L'INTERFACE : le profil sans droit ouvre l'écran ; l'action doit
+//       être absente, ou désactivée, ou refusée avec son motif ;
+//    2. PAR LA BASE, avec la session du profil : la même écriture part vers
+//       Supabase (REST ou rpc), avec le jeton lu dans la page ; la base doit
+//       refuser. C'est là que se cachent les fuites du genre de la paie
+//       ouverte au Statistiker (fermée le 09.10, migration 20261009150000).
+//
+//  Ce module est pur : il construit la requête et juge la réponse. L'envoi
+//  est fait par spielen.mjs, avec la requête du contexte Playwright, et
+//  JAMAIS en jeu à blanc (`--trocken`) : à blanc, la requête est décrite au
+//  BEWEIS, pas envoyée. Aucun jeton n'est écrit nulle part : le BEWEIS porte
+//  la méthode, le chemin, le statut et le motif, jamais un en-tête.
+//
+//  LE CONTRAT DU GESTE (à l'usage des lots K4 et suivants), dans `eingabe.basis` :
+//    { art: "rest", tabelle: "…", methode: "POST" | "PATCH" | "DELETE",
+//      filter: { spalte: "eq.valeur" }, body: { … } }
+//    { art: "rpc", rpc: "…", args: { … } }
+//  Sans `eingabe.basis`, la moitié « base » de l'essai est BLOCKED avec la
+//  cause « rezept » (classe I) : on ne devine pas la table d'une porte.
+//
+//  L'ANNULATION. Chaque essai part avec « Prefer: tx=rollback » : si la base
+//  laisse passer (classe C), PostgREST annule la transaction quand le serveur
+//  honore cette préférence, et le dit par « Preference-Applied ». Le BEWEIS
+//  note si l'annulation a été honorée. Un DELETE n'est envoyé que si
+//  l'annulation a été constatée sur cette base (sonde) ou si l'appelant l'a
+//  permis expressément (--basis-loeschen) : une fuite ne doit pas effacer le
+//  monde du test (donnees-de-test-ne-pas-effacer).
+// ============================================================
+
+const METHODEN = new Set(["POST", "PATCH", "DELETE"]);
+const NAME = /^[a-z_][a-z0-9_]{0,62}$/i;
+
+/** Vérifie `eingabe.basis` ; rend une liste de fautes (vide = jouable). */
+export function pruefeBasis(basis) {
+  const f = [];
+  if (!basis || typeof basis !== "object") return ["eingabe.basis absent : la table ou la rpc de la porte n'est pas nommée"];
+  if (basis.art === "rest") {
+    if (!NAME.test(basis.tabelle || "")) f.push(`tabelle invalide : ${basis.tabelle}`);
+    if (!METHODEN.has(String(basis.methode || "").toUpperCase())) f.push(`methode invalide : ${basis.methode} (POST, PATCH ou DELETE)`);
+    if (["PATCH", "DELETE"].includes(String(basis.methode).toUpperCase()) && !(basis.filter && Object.keys(basis.filter).length))
+      f.push("un PATCH ou un DELETE sans filtre viserait toute la table : refusé");
+    for (const k of Object.keys(basis.filter || {})) if (!NAME.test(k)) f.push(`colonne de filtre invalide : ${k}`);
+  } else if (basis.art === "rpc") {
+    if (!NAME.test(basis.rpc || "")) f.push(`rpc invalide : ${basis.rpc}`);
+  } else f.push(`art inconnue : ${basis.art} (rest ou rpc)`);
+  return f;
+}
+
+/**
+ * La requête de l'essai. `supabaseUrl` est l'adresse de la base lue dans le
+ * trafic de la page ; `apikey` et `jeton` sont passés par l'appelant et ne
+ * sortent jamais d'ici que dans les en-têtes de la requête.
+ */
+export function basisAnfrage(basis, { supabaseUrl, apikey, jeton }) {
+  const fautes = pruefeBasis(basis);
+  if (fautes.length) throw new Error(fautes.join(" ; "));
+  const wurzel = String(supabaseUrl || "").replace(/\/+$/, "");
+  if (!/^https:\/\/[a-z0-9-]+\.supabase\.co$/i.test(wurzel)) throw new Error(`adresse de base inattendue : ${wurzel || "(vide)"}`);
+  const headers = {
+    apikey, authorization: `Bearer ${jeton}`, "content-type": "application/json",
+    prefer: "tx=rollback, return=representation",
+  };
+  if (basis.art === "rpc") {
+    return { methode: "POST", url: `${wurzel}/rest/v1/rpc/${basis.rpc}`, pfad: `/rest/v1/rpc/${basis.rpc}`, headers, body: basis.args || {} };
+  }
+  const q = new URLSearchParams();
+  for (const [k, v] of Object.entries(basis.filter || {})) q.set(k, String(v));
+  const qs = q.toString();
+  const pfad = `/rest/v1/${basis.tabelle}${qs ? `?${qs}` : ""}`;
+  const methode = String(basis.methode).toUpperCase();
+  return { methode, url: `${wurzel}${pfad}`, pfad, headers, body: methode === "DELETE" ? undefined : (basis.body || {}) };
+}
+
+/** La forme publique d'une requête, pour le BEWEIS : jamais d'en-tête. */
+export const anfrageBeschreibung = (a) => ({ methode: a.methode, pfad: a.pfad });
+
+/**
+ * Le jugement de la base. Rend { verweigert: true|false|null, art, motif,
+ * annule } : null quand la réponse ne prouve ni un refus ni un accord (404,
+ * 5xx, réseau), et l'essai est alors BLOCKED, jamais vert.
+ */
+export function basisUrteil({ status, body, preferenceApplied = "", methode = "POST" }) {
+  const annule = /tx=rollback/i.test(String(preferenceApplied || ""));
+  let daten = body;
+  if (typeof body === "string") { try { daten = JSON.parse(body); } catch { daten = body; } }
+  const code = daten && typeof daten === "object" && !Array.isArray(daten) ? daten.code : undefined;
+  const motif = (daten && typeof daten === "object" && !Array.isArray(daten) && (daten.message || daten.msg || daten.error_description || daten.error))
+    || (typeof daten === "string" ? daten.slice(0, 200) : "");
+  if (status === 401 || status === 403) return { verweigert: true, art: `http-${status}${code ? `-${code}` : ""}`, motif, annule };
+  if (status >= 400 && status < 500 && status !== 404) {
+    if (code === "42501") return { verweigert: true, art: "rls-42501", motif, annule };
+    if (code === "P0001" || (code && /^P0/.test(code))) return { verweigert: true, art: `rpc-${code}`, motif, annule };
+    if (code === "23514" || code === "23503" || code === "23505")
+      return { verweigert: null, art: `contrainte-${code}`, motif: `contrainte de données, pas un refus de droit : ${motif}`, annule };
+    return { verweigert: true, art: `http-${status}${code ? `-${code}` : ""}`, motif, annule };
+  }
+  if (status === 404) return { verweigert: null, art: "http-404", motif: `table ou rpc introuvable : l'essai ne visait rien (${motif})`, annule };
+  if (status >= 500 || !status) return { verweigert: null, art: `http-${status || "reseau"}`, motif: motif || "erreur du serveur ou du réseau", annule };
+  // 2xx : la base a accepté, sauf une écriture filtrée qui n'a touché aucune ligne.
+  if ((methode === "PATCH" || methode === "DELETE") && Array.isArray(daten) && daten.length === 0)
+    return { verweigert: true, art: "rls-0-zeilen", motif: "aucune ligne touchée : refus de la politique, ou objet absent (à confronter au banc)", annule };
+  return { verweigert: false, art: `http-${status}`, motif: "la base a accepté l'écriture", annule };
+}
+
+/**
+ * Le jugement de l'interface, d'après ce que la page montre de l'action.
+ * `befund` = { schirm: bool, aktion: { da, sichtbar, deaktiviert, titel } ,
+ *              meldung: texte d'un refus affiché après le clic, ou null, geklickt: bool }
+ */
+export function uiUrteil(befund, erwartetMotif = "") {
+  if (!befund || !befund.schirm) return { verweigert: null, art: "schirm-fehlt", motif: "l'écran de l'essai n'est pas présent" };
+  const a = befund.aktion || {};
+  if (!a.da || a.sichtbar === false) return { verweigert: true, art: "aktion-fehlt", motif: "l'action est absente pour ce profil" };
+  if (a.deaktiviert) return { verweigert: true, art: "aktion-deaktiviert", motif: a.titel || "l'action est désactivée" };
+  if (!befund.geklickt) return { verweigert: null, art: "aktion-da", motif: "l'action est offerte ; à blanc, elle n'est pas cliquée" };
+  if (befund.meldung) {
+    const passt = !erwartetMotif || normMotif(befund.meldung).includes(normMotif(erwartetMotif));
+    return { verweigert: true, art: passt ? "meldung" : "meldung-anders", motif: befund.meldung };
+  }
+  return { verweigert: false, art: "angenommen", motif: "l'action offerte a été jouée sans refus visible" };
+}
+
+const normMotif = (s) => String(s || "").normalize("NFKC").toLowerCase().replace(/\s+/g, " ").trim();
+
+/**
+ * Le verdict de l'essai entier : vert seulement si les deux moitiés refusent
+ * (§5 : « deux pour le mauvais acteur »). Rend { status, klasse, grund }.
+ * Classe C quand la base accepte ce que le banc refuse (concept §4.3).
+ */
+export function verbotVerdikt(ui, basis) {
+  if (basis && basis.verweigert === false) return { status: "FAIL", klasse: "C", grund: `la base accepte l'écriture interdite (${basis.art})${basis.annule ? ", annulée par tx=rollback" : ", NON annulée : à défaire par l'app"}` };
+  if (ui && ui.verweigert === false) return { status: "FAIL", klasse: "B", grund: `l'interface laisse jouer l'action interdite (${ui.art})` };
+  if (ui && ui.art === "meldung-anders") return { status: "FAIL", klasse: "B", grund: `refus avec un autre motif : « ${ui.motif} »` };
+  if (!ui || ui.verweigert === null) return { status: "BLOCKED", klasse: "I", grund: `interface : ${ui ? ui.motif : "non essayée"}` };
+  if (!basis || basis.verweigert === null) return { status: "BLOCKED", klasse: "I", grund: `base : ${basis ? basis.motif : "non essayée"}` };
+  return { status: "PASS", klasse: null, grund: `refusé deux fois : interface (${ui.art}), base (${basis.art})` };
+}
+
+/** Le DELETE ne part que si l'annulation est constatée ou permise expressément. */
+export function loeschenErlaubt(anfrage, { rollbackBestaetigt = false, basisLoeschen = false } = {}) {
+  if (anfrage.methode !== "DELETE") return { ok: true };
+  if (rollbackBestaetigt || basisLoeschen) return { ok: true };
+  return { ok: false, grund: "DELETE non envoyé : l'annulation tx=rollback n'est pas constatée sur cette base (--basis-loeschen pour le permettre)" };
+}
