@@ -31,6 +31,34 @@
    "text": "Administrator ouvre l'écran « Ziele » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-11-30|k10-unterkunft-lage#deckung",
+   "tag": "2026-11-30",
+   "uhr": "2026-11-30T09:24",
+   "akteur": {
+    "profil": "unterkunft",
+    "konto": "p-rolle-unterkunft"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#unterkunft/menue/lage",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "unterkunft",
+     "schirm": "lage",
+     "anker": "lage"
+    }
+   ],
+   "deckt": [
+    "ansicht:lage"
+   ],
+   "kontrollen": [],
+   "text": "Unterkunft ouvre l'écran « Lage » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
    "id": "2026-11-30|k10-teamleiter-cockpit#deckung",
    "tag": "2026-11-30",
    "uhr": "2026-11-30T10:00",

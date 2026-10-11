@@ -87,6 +87,34 @@
    "text": "Administrator ouvre l'écran « Wochenbilanz » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-04|k10-unterkunft-quartal#deckung",
+   "tag": "2026-12-04",
+   "uhr": "2026-12-04T09:48",
+   "akteur": {
+    "profil": "unterkunft",
+    "konto": "p-rolle-unterkunft"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#unterkunft/menue/quartal",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "unterkunft",
+     "schirm": "quartal",
+     "anker": "quartal"
+    }
+   ],
+   "deckt": [
+    "ansicht:quartal"
+   ],
+   "kontrollen": [],
+   "text": "Unterkunft ouvre l'écran « Wochen-Übersicht » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
    "id": "2026-12-04|k10-teamleiter-plan#deckung",
    "tag": "2026-12-04",
    "uhr": "2026-12-04T10:24",

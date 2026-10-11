@@ -59,6 +59,34 @@
    "text": "Administrator ouvre l'écran « Kostenmodell » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-03|k10-unterkunft-plan#deckung",
+   "tag": "2026-12-03",
+   "uhr": "2026-12-03T09:42",
+   "akteur": {
+    "profil": "unterkunft",
+    "konto": "p-rolle-unterkunft"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#unterkunft/menue/plan",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "unterkunft",
+     "schirm": "plan",
+     "anker": "plan"
+    }
+   ],
+   "deckt": [
+    "ansicht:plan"
+   ],
+   "kontrollen": [],
+   "text": "Unterkunft ouvre l'écran « Wochenplan » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
    "id": "2026-12-03|k10-teamleiter-rentab#deckung",
    "tag": "2026-12-03",
    "uhr": "2026-12-03T10:18",

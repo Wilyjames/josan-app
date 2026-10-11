@@ -146,6 +146,34 @@
    "text": "Administrator ouvre l'écran « Abwesenheiten » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-14|k10-unterkunft-konto#deckung",
+   "tag": "2026-12-14",
+   "uhr": "2026-12-14T10:48",
+   "akteur": {
+    "profil": "unterkunft",
+    "konto": "p-rolle-unterkunft"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#unterkunft/menue/konto",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "unterkunft",
+     "schirm": "konto",
+     "anker": "konto"
+    }
+   ],
+   "deckt": [
+    "ansicht:konto"
+   ],
+   "kontrollen": [],
+   "text": "Unterkunft ouvre l'écran « Mein Konto » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
    "id": "2026-12-14|k10-teamleiter-wa#deckung",
    "tag": "2026-12-14",
    "uhr": "2026-12-14T11:24",

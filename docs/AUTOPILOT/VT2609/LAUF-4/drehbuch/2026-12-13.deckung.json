@@ -146,6 +146,34 @@
    "text": "Administrator ouvre l'écran « Anträge » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-13|k10-unterkunft-dokumentation#deckung",
+   "tag": "2026-12-13",
+   "uhr": "2026-12-13T10:42",
+   "akteur": {
+    "profil": "unterkunft",
+    "konto": "p-rolle-unterkunft"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#unterkunft/menue/dokumentation",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "unterkunft",
+     "schirm": "dokumentation",
+     "anker": "dokumentation"
+    }
+   ],
+   "deckt": [
+    "ansicht:dokumentation"
+   ],
+   "kontrollen": [],
+   "text": "Unterkunft ouvre l'écran « Dokumentation » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
    "id": "2026-12-13|k10-teamleiter-notation#deckung",
    "tag": "2026-12-13",
    "uhr": "2026-12-13T11:18",

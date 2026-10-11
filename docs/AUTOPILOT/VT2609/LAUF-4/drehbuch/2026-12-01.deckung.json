@@ -59,6 +59,34 @@
    "text": "Administrator ouvre l'écran « Cockpit » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-01|k10-unterkunft-assistent#deckung",
+   "tag": "2026-12-01",
+   "uhr": "2026-12-01T09:30",
+   "akteur": {
+    "profil": "unterkunft",
+    "konto": "p-rolle-unterkunft"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#unterkunft/menue/assistent",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "unterkunft",
+     "schirm": "assistent",
+     "anker": "assistent"
+    }
+   ],
+   "deckt": [
+    "ansicht:assistent"
+   ],
+   "kontrollen": [],
+   "text": "Unterkunft ouvre l'écran « Josan-Assistent » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
    "id": "2026-12-01|k10-teamleiter-monat#deckung",
    "tag": "2026-12-01",
    "uhr": "2026-12-01T10:06",
