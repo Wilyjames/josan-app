@@ -72,7 +72,12 @@
    ],
    "kette": "T1",
    "glied": 1,
-   "text": "Schicht M03 · VT2609-B01 Frankfurt · 150 SA · 06:00-18:00"
+   "text": "Schicht M03 · VT2609-B01 Frankfurt · 150 SA · 06:00-18:00",
+   "rezept": {
+    "anker": [
+     "wochenplan.zeile"
+    ]
+   }
   },
   {
    "quelle": "v3",
@@ -144,7 +149,12 @@
    ],
    "kette": "T1",
    "glied": 1,
-   "text": "Schicht M04 · VT2609-B07 Kaiserslautern · 250 BAE · 06:00-18:00"
+   "text": "Schicht M04 · VT2609-B07 Kaiserslautern · 250 BAE · 06:00-18:00",
+   "rezept": {
+    "anker": [
+     "wochenplan.zeile"
+    ]
+   }
   },
   {
    "quelle": "v3",
@@ -216,7 +226,12 @@
    ],
    "kette": "T1",
    "glied": 1,
-   "text": "Schicht M05 · VT2609-B01 Frankfurt · 100 SI · 06:00-18:00"
+   "text": "Schicht M05 · VT2609-B01 Frankfurt · 100 SI · 06:00-18:00",
+   "rezept": {
+    "anker": [
+     "wochenplan.zeile"
+    ]
+   }
   },
   {
    "quelle": "v3",
@@ -288,7 +303,12 @@
    ],
    "kette": "T1",
    "glied": 1,
-   "text": "Schicht M07 · VT2609-B07 Kaiserslautern · 100 SI · 06:00-18:00"
+   "text": "Schicht M07 · VT2609-B07 Kaiserslautern · 100 SI · 06:00-18:00",
+   "rezept": {
+    "anker": [
+     "wochenplan.zeile"
+    ]
+   }
   },
   {
    "quelle": "v3",
@@ -360,7 +380,12 @@
    ],
    "kette": "T1",
    "glied": 1,
-   "text": "Schicht M10 · VT2609-B03 Karlsruhe · 150 SA · 06:00-18:20 · (Schicht justierbar : +20 min nettes, l'heure de fin ci-dessus en tient compte)"
+   "text": "Schicht M10 · VT2609-B03 Karlsruhe · 150 SA · 06:00-18:20 · (Schicht justierbar : +20 min nettes, l'heure de fin ci-dessus en tient compte)",
+   "rezept": {
+    "anker": [
+     "wochenplan.zeile"
+    ]
+   }
   },
   {
    "quelle": "v3",
@@ -432,7 +457,12 @@
    ],
    "kette": "T9",
    "glied": 3,
-   "text": "Fahrgemeinschaft VT2609-B01 Frankfurt · 06:00 · Fahrer M03 (F-VT 2601) · Mitfahrer M05 · Treffpunkt Sammelplatz VT2609 Frankfurt"
+   "text": "Fahrgemeinschaft VT2609-B01 Frankfurt · 06:00 · Fahrer M03 (F-VT 2601) · Mitfahrer M05 · Treffpunkt Sammelplatz VT2609 Frankfurt",
+   "rezept": {
+    "anker": [
+     "fg.vorschlag"
+    ]
+   }
   },
   {
    "quelle": "v3",
@@ -511,7 +541,13 @@
    ],
    "kette": "T1",
    "glied": 2,
-   "text": "M03 confirme sa Schicht (B01 06:00-18:00)"
+   "text": "M03 confirme sa Schicht (B01 06:00-18:00)",
+   "rezept": {
+    "familie": "be/mitarbeiter-1.mjs",
+    "anker": [
+     "mitarbeiter-schicht-bestaetigen"
+    ]
+   }
   },
   {
    "quelle": "v3",
@@ -590,7 +626,13 @@
    ],
    "kette": "T1",
    "glied": 2,
-   "text": "M04 confirme sa Schicht (B07 06:00-18:00)"
+   "text": "M04 confirme sa Schicht (B07 06:00-18:00)",
+   "rezept": {
+    "familie": "be/mitarbeiter-1.mjs",
+    "anker": [
+     "mitarbeiter-schicht-bestaetigen"
+    ]
+   }
   },
   {
    "quelle": "v3",
@@ -669,7 +711,13 @@
    ],
    "kette": "T1",
    "glied": 2,
-   "text": "M05 confirme sa Schicht (B01 06:00-18:00)"
+   "text": "M05 confirme sa Schicht (B01 06:00-18:00)",
+   "rezept": {
+    "familie": "be/mitarbeiter-1.mjs",
+    "anker": [
+     "mitarbeiter-schicht-bestaetigen"
+    ]
+   }
   },
   {
    "quelle": "v3",
@@ -748,7 +796,13 @@
    ],
    "kette": "T1",
    "glied": 2,
-   "text": "M07 confirme sa Schicht (B07 06:00-18:00)"
+   "text": "M07 confirme sa Schicht (B07 06:00-18:00)",
+   "rezept": {
+    "familie": "be/mitarbeiter-1.mjs",
+    "anker": [
+     "mitarbeiter-schicht-bestaetigen"
+    ]
+   }
   },
   {
    "quelle": "v3",
@@ -827,7 +881,13 @@
    ],
    "kette": "T1",
    "glied": 2,
-   "text": "M10 confirme sa Schicht (B03 06:00-18:20)"
+   "text": "M10 confirme sa Schicht (B03 06:00-18:20)",
+   "rezept": {
+    "familie": "be/mitarbeiter-1.mjs",
+    "anker": [
+     "mitarbeiter-schicht-bestaetigen"
+    ]
+   }
   },
   {
    "quelle": "v3",
@@ -885,7 +945,13 @@
    ],
    "kette": "T5",
    "glied": 1,
-   "text": "M02 : Krankmeldung (AU) du 02.12."
+   "text": "M02 : Krankmeldung (AU) du 02.12.",
+   "rezept": {
+    "familie": "be/mitarbeiter-2.mjs",
+    "anker": [
+     "mitarbeiter-krank"
+    ]
+   }
   },
   {
    "quelle": "v3",
@@ -1238,7 +1304,13 @@
    ],
    "kette": "T5",
    "glied": 1,
-   "text": "M08 : Krankmeldung (AU) du 02.12."
+   "text": "M08 : Krankmeldung (AU) du 02.12.",
+   "rezept": {
+    "familie": "be/mitarbeiter-2.mjs",
+    "anker": [
+     "mitarbeiter-krank"
+    ]
+   }
   },
   {
    "quelle": "v3",
@@ -1296,7 +1368,13 @@
    ],
    "kette": "T5",
    "glied": 1,
-   "text": "M09 : Krankmeldung (AU) du 02.12."
+   "text": "M09 : Krankmeldung (AU) du 02.12.",
+   "rezept": {
+    "familie": "be/mitarbeiter-2.mjs",
+    "anker": [
+     "mitarbeiter-krank"
+    ]
+   }
   },
   {
    "quelle": "v3",
@@ -1355,7 +1433,13 @@
    "kette": "T5",
    "glied": 1,
    "text": "M12 : Krankmeldung (AU) du 02.12.",
-   "notiz": "Envoyée hors ligne : la Krankmeldung attend dans la file de l'appareil et part au retour du réseau."
+   "notiz": "Envoyée hors ligne : la Krankmeldung attend dans la file de l'appareil et part au retour du réseau.",
+   "rezept": {
+    "familie": "be/mitarbeiter-2.mjs",
+    "anker": [
+     "mitarbeiter-krank"
+    ]
+   }
   },
   {
    "quelle": "v3",
@@ -1890,7 +1974,12 @@
    ],
    "kette": "T1",
    "glied": 4,
-   "text": "L'Einsatzleitung constate la Durchführung de la Schicht M09 (B02 22:00-06:00)"
+   "text": "L'Einsatzleitung constate la Durchführung de la Schicht M09 (B02 22:00-06:00)",
+   "rezept": {
+    "anker": [
+     "df.durchgefuehrt"
+    ]
+   }
   },
   {
    "quelle": "v3",
@@ -1957,7 +2046,13 @@
    "kette": "T3",
    "glied": 1,
    "notiz": "La prose range cette Anfrage sous l'Einsatzleitung ; l'app l'envoie depuis l'écran du Mitarbeiter (kalender.js, 17.09.2026 : l'Einsatzleitung n'a pas la vue « fuel »). Le geste est donc joué sous le compte de l'homme.",
-   "text": "M05 envoie la Kraftstoff-Anfrage nr 28 (VT2609-B01 Frankfurt · adresse invalide → refus)"
+   "text": "M05 envoie la Kraftstoff-Anfrage nr 28 (VT2609-B01 Frankfurt · adresse invalide → refus)",
+   "rezept": {
+    "familie": "be/mitarbeiter-2.mjs",
+    "anker": [
+     "mitarbeiter-kraftstoff-anfrage"
+    ]
+   }
   },
   {
    "quelle": "v3",
@@ -2003,7 +2098,13 @@
     "ma-tab:chat"
    ],
    "nach": [],
-   "text": "M03 écrit au chat de groupe de sa Schicht (B01)"
+   "text": "M03 écrit au chat de groupe de sa Schicht (B01)",
+   "rezept": {
+    "familie": "be/mitarbeiter-2.mjs",
+    "anker": [
+     "mitarbeiter-chat-schicht"
+    ]
+   }
   },
   {
    "quelle": "v3",
@@ -2051,7 +2152,13 @@
    "nach": [
     "2026-12-02|mitarbeiter|chat-gruppe|M03-B01#v3"
    ],
-   "text": "M05 relit le message de groupe et répond"
+   "text": "M05 relit le message de groupe et répond",
+   "rezept": {
+    "familie": "be/mitarbeiter-2.mjs",
+    "anker": [
+     "mitarbeiter-chat-schicht"
+    ]
+   }
   },
   {
    "quelle": "v3",
@@ -2100,7 +2207,13 @@
    "nach": [
     "2026-12-02|mitarbeiter|chat-gruppe|M03-B01#v3"
    ],
-   "text": "M03 envoie un message privé avec pièce jointe à M05, qui le relit"
+   "text": "M03 envoie un message privé avec pièce jointe à M05, qui le relit",
+   "rezept": {
+    "familie": "be/mitarbeiter-2.mjs",
+    "anker": [
+     "mitarbeiter-chat-schicht"
+    ]
+   }
   },
   {
    "quelle": "v3",
@@ -2154,7 +2267,13 @@
    "nach": [
     "2026-12-02|mitarbeiter|chat-privat|M03-B01#v3"
    ],
-   "text": "M03 modifie son message sous 30 min"
+   "text": "M03 modifie son message sous 30 min",
+   "rezept": {
+    "familie": "be/mitarbeiter-2.mjs",
+    "anker": [
+     "mitarbeiter-chat-schicht"
+    ]
+   }
   },
   {
    "quelle": "v3",
@@ -2207,7 +2326,13 @@
    "nach": [
     "2026-12-02|mitarbeiter|chat-gruppe|M03-B01#v3"
    ],
-   "text": "M03 supprime son message de groupe sous 30 min"
+   "text": "M03 supprime son message de groupe sous 30 min",
+   "rezept": {
+    "familie": "be/mitarbeiter-2.mjs",
+    "anker": [
+     "mitarbeiter-chat-schicht"
+    ]
+   }
   },
   {
    "quelle": "v3",
@@ -2277,7 +2402,13 @@
    ],
    "kette": "T5",
    "glied": 7,
-   "text": "Schulung de M01 enregistrée (8 h)"
+   "text": "Schulung de M01 enregistrée (8 h)",
+   "rezept": {
+    "familie": "be/verwaltung-2.mjs",
+    "anker": [
+     "verwaltung-schulung-anlegen"
+    ]
+   }
   },
   {
    "quelle": "v3",
@@ -2335,7 +2466,13 @@
    ],
    "kette": "T3",
    "glied": 3,
-   "text": "Anfrage nr 28 REFUSÉE : adresse invalide → refus"
+   "text": "Anfrage nr 28 REFUSÉE : adresse invalide → refus",
+   "rezept": {
+    "familie": "be/mitarbeiter-2.mjs",
+    "anker": [
+     "mitarbeiter-kraftstoff-anfrage"
+    ]
+   }
   },
   {
    "id": "2026-12-02|verwaltung|dokument-abgelaufen-lesen|M06#v3",
@@ -2446,7 +2583,13 @@
    ],
    "kette": "T5",
    "glied": 7,
-   "text": "Schulung de M06 enregistrée (8 h)"
+   "text": "Schulung de M06 enregistrée (8 h)",
+   "rezept": {
+    "familie": "be/verwaltung-2.mjs",
+    "anker": [
+     "verwaltung-schulung-anlegen"
+    ]
+   }
   },
   {
    "quelle": "v3",
@@ -2516,7 +2659,13 @@
    ],
    "kette": "T5",
    "glied": 7,
-   "text": "Schulung de M11 enregistrée (8 h)"
+   "text": "Schulung de M11 enregistrée (8 h)",
+   "rezept": {
+    "familie": "be/verwaltung-2.mjs",
+    "anker": [
+     "verwaltung-schulung-anlegen"
+    ]
+   }
   },
   {
    "quelle": "v3",
@@ -2586,7 +2735,13 @@
    ],
    "kette": "T5",
    "glied": 7,
-   "text": "Schulung de M13 enregistrée (8 h)"
+   "text": "Schulung de M13 enregistrée (8 h)",
+   "rezept": {
+    "familie": "be/verwaltung-2.mjs",
+    "anker": [
+     "verwaltung-schulung-anlegen"
+    ]
+   }
   },
   {
    "quelle": "v3",
@@ -2656,7 +2811,13 @@
    ],
    "kette": "T5",
    "glied": 7,
-   "text": "Schulung de M14 enregistrée (8 h)"
+   "text": "Schulung de M14 enregistrée (8 h)",
+   "rezept": {
+    "familie": "be/verwaltung-2.mjs",
+    "anker": [
+     "verwaltung-schulung-anlegen"
+    ]
+   }
   },
   {
    "quelle": "v3",
@@ -2726,7 +2887,13 @@
    ],
    "kette": "T5",
    "glied": 7,
-   "text": "Schulung de M15 enregistrée (8 h)"
+   "text": "Schulung de M15 enregistrée (8 h)",
+   "rezept": {
+    "familie": "be/verwaltung-2.mjs",
+    "anker": [
+     "verwaltung-schulung-anlegen"
+    ]
+   }
   },
   {
    "id": "2026-12-02|verwaltung|dokument-regel-lesen|M06#v3",
@@ -2822,7 +2989,13 @@
     "spielbar": false,
     "motif": "même motif qu'au banc"
    },
-   "text": "PSA-Kosten saisis (§5 P)"
+   "text": "PSA-Kosten saisis (§5 P)",
+   "rezept": {
+    "familie": "be/verwaltung-3.mjs",
+    "anker": [
+     "verwaltung-kosten-erfassen"
+    ]
+   }
   },
   {
    "quelle": "v3",
@@ -2866,7 +3039,13 @@
    "nach": [
     "2026-12-02|mitarbeiter|chat-bearbeiten|M03-B01#v3"
    ],
-   "text": "M03 tente de modifier au-delà de 30 min : refusé"
+   "text": "M03 tente de modifier au-delà de 30 min : refusé",
+   "rezept": {
+    "familie": "be/mitarbeiter-2.mjs",
+    "anker": [
+     "mitarbeiter-chat-schicht"
+    ]
+   }
   },
   {
    "id": "2026-12-02|qm|nk-bewerten|M08#v3",
@@ -2967,7 +3146,12 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "T7 ④ Le registre passe ses SIX étapes dans l'ordre ; une clôture tentée avant la sixième est REFUSÉE avec son motif"
+   "text": "T7 ④ Le registre passe ses SIX étapes dans l'ordre ; une clôture tentée avant la sixième est REFUSÉE avec son motif",
+   "rezept": {
+    "anker": [
+     "qm-ue-r2"
+    ]
+   }
   },
   {
    "id": "2026-12-02|qm|nk-ursache|M08#v3",
@@ -3014,7 +3198,12 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "T7 ④ Le registre passe ses SIX étapes dans l'ordre ; une clôture tentée avant la sixième est REFUSÉE avec son motif"
+   "text": "T7 ④ Le registre passe ses SIX étapes dans l'ordre ; une clôture tentée avant la sixième est REFUSÉE avec son motif",
+   "rezept": {
+    "anker": [
+     "qm-ue-r2"
+    ]
+   }
   },
   {
    "quelle": "v3",
@@ -3081,7 +3270,13 @@
    ],
    "kette": "T5",
    "glied": 5,
-   "text": "Krankmeldung (AU) de M02 : décision genehmigt"
+   "text": "Krankmeldung (AU) de M02 : décision genehmigt",
+   "rezept": {
+    "familie": "be/mitarbeiter-2.mjs",
+    "anker": [
+     "mitarbeiter-krank"
+    ]
+   }
   },
   {
    "id": "2026-12-02|qm|nk-schliessen-zu-frueh|M08#v3",
@@ -3122,7 +3317,12 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "T7 ④ Le registre passe ses SIX étapes dans l'ordre ; une clôture tentée avant la sixième est REFUSÉE avec son motif"
+   "text": "T7 ④ Le registre passe ses SIX étapes dans l'ordre ; une clôture tentée avant la sixième est REFUSÉE avec son motif",
+   "rezept": {
+    "anker": [
+     "qm-ue-r2"
+    ]
+   }
   },
   {
    "quelle": "v3",
@@ -3189,7 +3389,13 @@
    ],
    "kette": "T5",
    "glied": 5,
-   "text": "Krankmeldung (AU) de M08 : décision genehmigt"
+   "text": "Krankmeldung (AU) de M08 : décision genehmigt",
+   "rezept": {
+    "familie": "be/mitarbeiter-2.mjs",
+    "anker": [
+     "mitarbeiter-krank"
+    ]
+   }
   },
   {
    "quelle": "v3",
@@ -3256,7 +3462,13 @@
    ],
    "kette": "T5",
    "glied": 5,
-   "text": "Krankmeldung (AU) de M09 : décision genehmigt"
+   "text": "Krankmeldung (AU) de M09 : décision genehmigt",
+   "rezept": {
+    "familie": "be/mitarbeiter-2.mjs",
+    "anker": [
+     "mitarbeiter-krank"
+    ]
+   }
   },
   {
    "quelle": "v3",
@@ -3323,7 +3535,13 @@
    ],
    "kette": "T5",
    "glied": 5,
-   "text": "Krankmeldung (AU) de M12 : décision genehmigt"
+   "text": "Krankmeldung (AU) de M12 : décision genehmigt",
+   "rezept": {
+    "familie": "be/mitarbeiter-2.mjs",
+    "anker": [
+     "mitarbeiter-krank"
+    ]
+   }
   },
   {
    "id": "2026-12-02|qm|nk-massnahme|M08#v3",
@@ -3444,7 +3662,13 @@
    ],
    "kette": "T3",
    "glied": 5,
-   "text": "Beleg nr 3 contrôlé : 250 €"
+   "text": "Beleg nr 3 contrôlé : 250 €",
+   "rezept": {
+    "familie": "be/kraftstoff-1.mjs",
+    "anker": [
+     "kraftstoff-tankbeleg-pruefen"
+    ]
+   }
   },
   {
    "id": "2026-12-02|einsatzleiter|zeile-loeschen|B05-M02#v3",
@@ -3565,7 +3789,13 @@
    ],
    "kette": "T3",
    "glied": 5,
-   "text": "Beleg nr 18 contrôlé : 200 € (différence 30 €)"
+   "text": "Beleg nr 18 contrôlé : 200 € (différence 30 €)",
+   "rezept": {
+    "familie": "be/kraftstoff-1.mjs",
+    "anker": [
+     "kraftstoff-tankbeleg-pruefen"
+    ]
+   }
   },
   {
    "quelle": "v3",
@@ -3625,7 +3855,13 @@
    ],
    "kette": "T3",
    "glied": 5,
-   "text": "Beleg nr 27 contrôlé : 300 €"
+   "text": "Beleg nr 27 contrôlé : 300 €",
+   "rezept": {
+    "familie": "be/kraftstoff-1.mjs",
+    "anker": [
+     "kraftstoff-tankbeleg-pruefen"
+    ]
+   }
   },
   {
    "id": "2026-12-02|einsatzleiter|zeile-wiederherstellen|B05-M02#v3",
@@ -3677,7 +3913,12 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Le retour remet la ligne : le plan du monde est intact"
+   "text": "Le retour remet la ligne : le plan du monde est intact",
+   "rezept": {
+    "anker": [
+     "wochenplan.zeile"
+    ]
+   }
   },
   {
    "id": "2026-12-02|einsatzleiter|baustelle-loeschen|kaskade#v3",
@@ -3722,7 +3963,13 @@
     "spielbar": false,
     "motif": "même motif qu'au banc"
    },
-   "text": "T2 ⑪ Une LIGNE de personne est effacée dans le Kasten, puis une BAUSTELLE entière est effacée partout (cascade par liste) : la confirmation NOMME ce qui part, le Verlauf le garde, et un retour reste possible"
+   "text": "T2 ⑪ Une LIGNE de personne est effacée dans le Kasten, puis une BAUSTELLE entière est effacée partout (cascade par liste) : la confirmation NOMME ce qui part, le Verlauf le garde, et un retour reste possible",
+   "rezept": {
+    "familie": "be/einsatzleiter-1.mjs",
+    "anker": [
+     "einsatzleiter-plan-baustelle-supprimer"
+    ]
+   }
   },
   {
    "id": "2026-12-02|einsatzleiter|zelle-dokument-refus|M06#v3",
@@ -3815,7 +4062,13 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Konflikt de Belegung, Auszug, Auszug zurücknehmen ; Problem Mitarbeiter"
+   "text": "Konflikt de Belegung, Auszug, Auszug zurücknehmen ; Problem Mitarbeiter",
+   "rezept": {
+    "familie": "be/unterkunft-1.mjs",
+    "anker": [
+     "unterkunft-einquartieren"
+    ]
+   }
   },
   {
    "id": "2026-12-02|unterkunft|auszug|U03#v3",
@@ -3865,7 +4118,12 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Konflikt de Belegung, Auszug, Auszug zurücknehmen ; Problem Mitarbeiter"
+   "text": "Konflikt de Belegung, Auszug, Auszug zurücknehmen ; Problem Mitarbeiter",
+   "rezept": {
+    "anker": [
+     "uh-r1"
+    ]
+   }
   },
   {
    "id": "2026-12-02|unterkunft|auszug-zuruecknehmen|U03#v3",
@@ -3913,7 +4171,12 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Auszug zurücknehmen : le lit redevient occupé, le coût du monde est intact"
+   "text": "Auszug zurücknehmen : le lit redevient occupé, le coût du monde est intact",
+   "rezept": {
+    "anker": [
+     "uh-r1"
+    ]
+   }
   },
   {
    "id": "2026-12-02|unterkunft|problem-lesen|M09#v3",
@@ -3996,7 +4259,12 @@
     "spielbar": true
    },
    "notiz": "Un champ neutre : le geste ne change aucun nombre de l'oracle.",
-   "text": "Session A écrit (plan)"
+   "text": "Session A écrit (plan)",
+   "rezept": {
+    "anker": [
+     "wochenplan.zeile"
+    ]
+   }
   },
   {
    "id": "2026-12-02|master|cas-sitzung-b|plan#v3",
@@ -4045,7 +4313,12 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Session B périmée refusée (plan)"
+   "text": "Session B périmée refusée (plan)",
+   "rezept": {
+    "anker": [
+     "wochenplan.zeile"
+    ]
+   }
   },
   {
    "id": "2026-12-02|master|cas-sitzung-a|material#v3",
@@ -4092,7 +4365,13 @@
     "spielbar": true
    },
    "notiz": "Un champ neutre : le geste ne change aucun nombre de l'oracle.",
-   "text": "Session A écrit (material)"
+   "text": "Session A écrit (material)",
+   "rezept": {
+    "familie": "be/material-1.mjs",
+    "anker": [
+     "material-nachbestell-radar"
+    ]
+   }
   },
   {
    "id": "2026-12-02|master|cas-sitzung-b|material#v3",
@@ -4143,7 +4422,13 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Session B périmée refusée (material)"
+   "text": "Session B périmée refusée (material)",
+   "rezept": {
+    "familie": "be/material-1.mjs",
+    "anker": [
+     "material-nachbestell-radar"
+    ]
+   }
   },
   {
    "id": "2026-12-02|master|cas-sitzung-a|fuel#v3",
@@ -4190,7 +4475,13 @@
     "spielbar": true
    },
    "notiz": "Un champ neutre : le geste ne change aucun nombre de l'oracle.",
-   "text": "Session A écrit (fuel)"
+   "text": "Session A écrit (fuel)",
+   "rezept": {
+    "familie": "be/kraftstoff-1.mjs",
+    "anker": [
+     "kraftstoff-annehmen"
+    ]
+   }
   },
   {
    "id": "2026-12-02|master|cas-sitzung-b|fuel#v3",
@@ -4242,7 +4533,13 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Session B périmée refusée (fuel)"
+   "text": "Session B périmée refusée (fuel)",
+   "rezept": {
+    "familie": "be/kraftstoff-1.mjs",
+    "anker": [
+     "kraftstoff-annehmen"
+    ]
+   }
   },
   {
    "id": "2026-12-02|master|cas-sitzung-a|kosten#v3",
@@ -4288,7 +4585,13 @@
     "spielbar": true
    },
    "notiz": "Un champ neutre : le geste ne change aucun nombre de l'oracle.",
-   "text": "Session A écrit (kosten)"
+   "text": "Session A écrit (kosten)",
+   "rezept": {
+    "familie": "be/verwaltung-3.mjs",
+    "anker": [
+     "verwaltung-kosten-erfassen"
+    ]
+   }
   },
   {
    "id": "2026-12-02|master|cas-sitzung-b|kosten#v3",
@@ -4339,7 +4642,13 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Session B périmée refusée (kosten)"
+   "text": "Session B périmée refusée (kosten)",
+   "rezept": {
+    "familie": "be/verwaltung-3.mjs",
+    "anker": [
+     "verwaltung-kosten-erfassen"
+    ]
+   }
   },
   {
    "id": "2026-12-02|master|cas-sitzung-a|unterkunft#v3",
@@ -4386,7 +4695,12 @@
     "spielbar": true
    },
    "notiz": "Un champ neutre : le geste ne change aucun nombre de l'oracle.",
-   "text": "Session A écrit (unterkunft)"
+   "text": "Session A écrit (unterkunft)",
+   "rezept": {
+    "anker": [
+     "uh-r1"
+    ]
+   }
   },
   {
    "id": "2026-12-02|master|cas-sitzung-b|unterkunft#v3",
@@ -4437,7 +4751,12 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Session B périmée refusée (unterkunft)"
+   "text": "Session B périmée refusée (unterkunft)",
+   "rezept": {
+    "anker": [
+     "uh-r1"
+    ]
+   }
   },
   {
    "id": "2026-12-02|master|cas-verlauf-lesen|5-module#v3",
@@ -4897,7 +5216,13 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Fin de mois : Büro de novembre contrôlé par le Büro-Kalender (saisie par exception), Ist verrouillés ; Klärungen préparées"
+   "text": "Fin de mois : Büro de novembre contrôlé par le Büro-Kalender (saisie par exception), Ist verrouillés ; Klärungen préparées",
+   "rezept": {
+    "familie": "be/lohn-3.mjs",
+    "anker": [
+     "lohn-buero-pruefen"
+    ]
+   }
   },
   {
    "id": "2026-12-02|lohn|ist-klaerungen-lesen|november#v3",
@@ -4985,7 +5310,13 @@
     "spielbar": false,
     "motif": "le monde VT2609 date ces Verluste et ce Schaden du 03.12 (datensatz.json, material.ausgaben) : le jouer le 02.12 avancerait d'un jour un coût que l'oracle place le 03.12. Joué à sa date (lot K6)"
    },
-   "text": "Verlust Werkzeugkoffer (B06), Funkgeräte (B04) ; Schaden ATWS-Set (B03)"
+   "text": "Verlust Werkzeugkoffer (B06), Funkgeräte (B04) ; Schaden ATWS-Set (B03)",
+   "rezept": {
+    "familie": "be/material-1.mjs",
+    "anker": [
+     "material-rueckgabe-radar"
+    ]
+   }
   },
   {
    "id": "2026-12-02|material|code-unbekannt|scan#v3",
@@ -5553,7 +5884,12 @@
    ],
    "kette": "T1",
    "glied": 4,
-   "text": "L'Einsatzleitung constate la Durchführung de la Schicht M03 (B01 06:00-18:00)"
+   "text": "L'Einsatzleitung constate la Durchführung de la Schicht M03 (B01 06:00-18:00)",
+   "rezept": {
+    "anker": [
+     "df.durchgefuehrt"
+    ]
+   }
   },
   {
    "quelle": "v3",
@@ -5622,7 +5958,12 @@
    ],
    "kette": "T1",
    "glied": 4,
-   "text": "L'Einsatzleitung constate la Durchführung de la Schicht M04 (B07 06:00-18:00)"
+   "text": "L'Einsatzleitung constate la Durchführung de la Schicht M04 (B07 06:00-18:00)",
+   "rezept": {
+    "anker": [
+     "df.durchgefuehrt"
+    ]
+   }
   },
   {
    "quelle": "v3",
@@ -5691,7 +6032,12 @@
    ],
    "kette": "T1",
    "glied": 4,
-   "text": "L'Einsatzleitung constate la Durchführung de la Schicht M05 (B01 06:00-18:00)"
+   "text": "L'Einsatzleitung constate la Durchführung de la Schicht M05 (B01 06:00-18:00)",
+   "rezept": {
+    "anker": [
+     "df.durchgefuehrt"
+    ]
+   }
   },
   {
    "quelle": "v3",
@@ -5760,7 +6106,12 @@
    ],
    "kette": "T1",
    "glied": 4,
-   "text": "L'Einsatzleitung constate la Durchführung de la Schicht M07 (B07 06:00-18:00)"
+   "text": "L'Einsatzleitung constate la Durchführung de la Schicht M07 (B07 06:00-18:00)",
+   "rezept": {
+    "anker": [
+     "df.durchgefuehrt"
+    ]
+   }
   },
   {
    "quelle": "v3",
@@ -5943,7 +6294,12 @@
    ],
    "kette": "T1",
    "glied": 4,
-   "text": "L'Einsatzleitung constate la Durchführung de la Schicht M10 (B03 06:00-18:20)"
+   "text": "L'Einsatzleitung constate la Durchführung de la Schicht M10 (B03 06:00-18:20)",
+   "rezept": {
+    "anker": [
+     "df.durchgefuehrt"
+    ]
+   }
   },
   {
    "quelle": "v3",
@@ -6000,7 +6356,13 @@
    ],
    "kette": "T3",
    "glied": 4,
-   "text": "M06 dépose le Tankbeleg de l'Anfrage nr 7 : 350 €"
+   "text": "M06 dépose le Tankbeleg de l'Anfrage nr 7 : 350 €",
+   "rezept": {
+    "familie": "be/kraftstoff-1.mjs",
+    "anker": [
+     "kraftstoff-tankbeleg-pruefen"
+    ]
+   }
   },
   {
    "quelle": "v3",
@@ -6057,7 +6419,13 @@
    ],
    "kette": "T3",
    "glied": 4,
-   "text": "M08 dépose le Tankbeleg de l'Anfrage nr 11 : 400 €"
+   "text": "M08 dépose le Tankbeleg de l'Anfrage nr 11 : 400 €",
+   "rezept": {
+    "familie": "be/kraftstoff-1.mjs",
+    "anker": [
+     "kraftstoff-tankbeleg-pruefen"
+    ]
+   }
   },
   {
    "quelle": "v3",
@@ -6114,7 +6482,13 @@
    ],
    "kette": "T3",
    "glied": 4,
-   "text": "M04 dépose le Tankbeleg de l'Anfrage nr 26 : 300 €"
+   "text": "M04 dépose le Tankbeleg de l'Anfrage nr 26 : 300 €",
+   "rezept": {
+    "familie": "be/kraftstoff-1.mjs",
+    "anker": [
+     "kraftstoff-tankbeleg-pruefen"
+    ]
+   }
   }
  ]
 }
