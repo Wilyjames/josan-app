@@ -277,7 +277,7 @@ Chaque phase a une porte de sortie, et la suivante ne commence pas avant.
 | A. Le socle | Poser sur `v2-socle` ce que le LAUF 3 a laissé hors du socle, qui ne touche que `scripts/` et `docs/` : `l3-diag-401` (l'horloge contre le garde de session), `l3-tag-2026-11-26` et `l3-tag2-2026-11-26`, les audits des lots 1, 4, 9 et 10 | Suite complète verte sur la tête du socle |
 | B. Le Drehbuch structuré | Liens re-dérivés du code (`liens.mjs`, `LIENS-LAUF-4.json`) ; conversion des 1 164 gestes ; gestes de la troisième semaine ; scénarios des tests passés placés ; jeu de non-régression ; gestes de contrôle et de couverture ; une perturbation transversale par jour ; `deckung-plan.mjs` version 4 | Zéro élément sans geste ; zéro fonction sans ses liens d'amont et d'aval ; zéro scénario passé sans place ni motif ; zéro défaut passé sans geste ; liste des exclusions remise à Wilfrid |
 | C. Le banc des 21 jours | `banc-spielen`, instantanés, oracle et invariants chaque soir ; les défauts de logique corrigés ici et livrés par la chaîne habituelle | 100 % au banc, oracle fermé chaque soir, 5 522 contrôles joués, chaque lien relu |
-| D. L'écran à blanc | Recettes branchées sur le Drehbuch, ancres confrontées au balisage du banc, copie figée servie (§12, décision 2), profils connectés sur son adresse, passage à blanc qui ouvre chaque écran et lit chaque ancre sans rien écrire | Zéro ancre manquante, zéro recette sans geste |
+| D. L'écran à blanc | Exécuteur Playwright écrit (contexte et `storageState` par rôle, horloge de la maison injectée) ; recettes sur mesure branchées sur le Drehbuch, ancres confrontées au balisage du banc, copie figée servie (§12, décision 2), profils connectés sur son adresse, passage à blanc qui ouvre chaque écran et lit chaque ancre sans rien écrire | Zéro ancre manquante, zéro recette sans geste |
 | E. Le J0 relu | Diagnose D0 en lecture seule ; relecture des tables du lot 532 contre l'objet KV ; le reliquat du jour 1 du LAUF 3 traité (§12, décision 3) | Le staging égale l'instantané du banc au J0 |
 | F. Les 21 jours à l'écran | Jour par jour, sur la copie figée ; comparateur après chaque jour ; un rouge se corrige le jour même et le jour se rejoue depuis son instantané | Comparateur sans écart ouvert pour le jour, avant d'ouvrir le suivant |
 | G. La fin | Seitenabdeckung et Gate Sweep régénérés avec leurs colonnes banc et écran ; oracle ; bilan ; BEFUNDE ; KAMPAGNE ; le paquet sorti du lauf livré par la chaîne habituelle, le même sur les deux mondes | Les critères du §11 |
@@ -293,7 +293,7 @@ Chaque phase a une porte de sortie, et la suivante ne commence pas avant.
 7. **Un échec nomme sa cause** (session, écran, couche, monde) ; le comparateur nomme sa couche (logique, affichage, serveur, outil, monde).
 8. **Le banc reste après le test.** Les 21 jours rejoués au second étage des bancs gardent la justesse des chiffres et des droits à chaque correctif.
 9. **Pas un agent par jour.** Le joueur est un programme ; un agent n'intervient que pour instruire un rouge, et seulement dans la limite de la mémoire libre.
-10. **La machine respire.** Le banc n'ouvre aucun Chrome ; l'écran en ouvre trois au plus (clause 198) ; une seule suite complète à la fois, annoncée (clause 387).
+10. **La machine respire.** Le banc n'ouvre aucun Chrome ; l'écran tient dans un seul navigateur Playwright, trois contextes au plus en jeu à la fois (clause 198) ; une seule suite complète à la fois, annoncée (clause 387).
 
 ## 10. Le volume et la durée
 
