@@ -17,7 +17,7 @@
 //  Aucune base, aucun navigateur, aucun réseau.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
-import { mkdtempSync, mkdirSync, writeFileSync, rmSync, readFileSync, existsSync } from "node:fs";
+import { mkdtempSync, mkdirSync, writeFileSync, rmSync, readFileSync, existsSync, cpSync } from "node:fs";
 import { tmpdir } from "node:os";
 import process from "node:process";
 import { RACINE } from "../../../scripts/v10/lauf4/geste-schema.mjs";
@@ -334,5 +334,52 @@ describe("LAUF 4 · bilan (Wortlaut 545)", () => {
     const beispiel = vorlage.split("## 8. Un exemple")[1].split("\n").filter((l) => /^\d+\. /.test(l));
     const tete = bilanTagMd(MODELL, TAG).split("## 1. Ce que Wilfrid doit savoir\n\n")[1].split("\n\n## 2.")[0].split("\n");
     expect(beispiel).toEqual(tete);
+  });
+
+  it("⑨ le plan de couverture du lot K11 : trous, familles, exclusions signées ou non, maillons attendus", () => {
+    const dir = mkdtempSync(join(tmpdir(), "lauf4-bilan-k11-"));
+    try {
+      cpSync(DIR, dir, { recursive: true });
+      writeFileSync(join(dir, "DECKUNG-PLAN-LAUF-4.json"), JSON.stringify({
+        version: 4, ok: false,
+        resume: ["Le plan est ouvert : 12 trou(s)."],
+        familien: {
+          funktion: { gesamt: 765, ausgeschlossen: 1, banc: 10, ecran: 9, beide: 9, trous: 755 },
+          lien: { gesamt: 0, ausgeschlossen: 0, banc: 0, ecran: 0, beide: 0, trous: 0 },
+        },
+        fehlendeQuellen: ["liens"],
+        trous: { gesamt: 12, parFamille: { funktion: [{ key: "funktion:BE|lohn|lohn-datev", fehlt: ["banc", "ecran"] }], kette: [{ key: "kette:T5|2", fehlt: ["banc"] }] } },
+        ausschluesse: {
+          angewendet: [{ id: "profil-modul:lohn|zeiterfassung", motif: "vue relevée par erreur", signiert: { von: "Wilfrid", am: "2026-10-12" } }],
+          nichtAngewendet: [{ id: "funktion:BE|master|master-cleanup", motif: "le cleanup VT2609 n'est pas joué" }],
+        },
+        ketten: [{ id: "T5", name: "L'absence qui cogne partout", maillons: 9 }, { id: "T8", name: "Le mois qui se ferme", maillons: 12 }],
+        nichtZuDecken: [{ key: "klausel:198", klasse: "prozedur" }],
+      }));
+      const m = bilanRechnen(liesQuellen({ dir }));
+      // la case exclue par une exclusion signée
+      const mx = matrix(m, m.tage);
+      expect(mx.lignes.find((l) => l.modul === "zeiterfassung").zellen[mx.profile.indexOf("lohn")]).toBe("exclu");
+      // T5 : un maillon vert sur les neuf attendus, la chaîne n'est pas verte
+      const t5 = ketten(m, m.tage).find((k) => k.kette === "T5");
+      expect(t5.soll).toBe(9);
+      expect(t5.zeilen).toHaveLength(9);
+      expect(t5.gruen).toBe(false);
+      expect(t5.zeilen[1].zustand).toBe("aucun geste");
+      const md = bilanLaufMd(m);
+      expect(prosaFehler(md)).toEqual([]);
+      expect(md).toMatch(/T5 L'absence qui cogne partout : pas verte, 1 maillon vert sur 9 \(9 attendus au plan de couverture\)/);
+      expect(md).toMatch(/\| funktion \| 765 \| 1 \| 10 \| 9 \| 9 \| 755 \|/);
+      expect(md).toMatch(/\| lien \| inconnu \(liens absent\) \|/);
+      expect(md).toMatch(/Éléments sans geste : 12, par exemple `funktion:BE\|lohn\|lohn-datev`/);
+      expect(md).toMatch(/signée par Wilfrid le 2026-10-12/);
+      expect(md).toMatch(/master-cleanup \(le cleanup VT2609 n'est pas joué ; non signée, elle ne vaut pas\)/);
+      expect(md).toMatch(/le plan de couverture compte 12 trous/i);
+      expect(md).toMatch(/1 exclusion attend la signature de Wilfrid/i);
+      // sans plan, le nombre de maillons attendus se dit inconnu
+      expect(bilanLaufMd(MODELL)).toMatch(/nombre de maillons attendus inconnu : plan de couverture absent/);
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
   });
 });

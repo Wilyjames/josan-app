@@ -601,17 +601,56 @@ function zelleZustand(liste) {
   return "en cours";
 }
 
+/**
+ * Les exclusions du plan de couverture. Forme du lot K11 :
+ * `ausschluesse: { angewendet: [ { id, motif, signiert: { von, am } } ], nichtAngewendet: [ … ] }` ;
+ * une liste simple est lue aussi. Chaque exclusion rendue porte `signiert`
+ * (vrai, faux) : une exclusion non signée ne vaut pas (§12, décision 4).
+ */
 function ausschluesse(deckung) {
   if (!deckung || !deckung.inhalt) return [];
   const i = deckung.inhalt;
-  return [].concat(i.ausschluesse || i.exclusions || i.ausgeschlossen || i.fonctionsExclues || []).filter((x) => x && typeof x === "object");
+  const a = i.ausschluesse ?? i.exclusions ?? i.ausgeschlossen ?? i.fonctionsExclues ?? [];
+  if (a && !Array.isArray(a) && typeof a === "object") {
+    return [
+      ...[].concat(a.angewendet || []).filter((x) => x && typeof x === "object").map((x) => ({ ...x, signiert: x.signiert || true })),
+      ...[].concat(a.nichtAngewendet || []).filter((x) => x && typeof x === "object").map((x) => ({ ...x, signiert: false })),
+    ];
+  }
+  return [].concat(a).filter((x) => x && typeof x === "object");
 }
 
+/** La case de matrice qu'une exclusion vise : `profil` et `modul` (ou `view`), ou une clef « profil-modul:<profil>|<vue> ». */
+function ausschlussZelle(x) {
+  if (x.profil && (x.modul || x.view)) return `${x.profil}\u0000${x.modul || x.view}`;
+  const m = String(x.id || x.key || "").match(/^profil-modul:([^|]+)\|(.+)$/);
+  return m ? `${m[1]}\u0000${m[2]}` : null;
+}
+
+/**
+ * Les trous du plan de couverture : { gesamt, parFamille: [[famille, n]], beispiele } ou null.
+ * Forme du lot K11 : `trous: { gesamt, parFamille: { <famille>: [ { key, fehlt } ] } }` ;
+ * une liste simple d'éléments sans geste est lue aussi.
+ */
 function ohneGeste(deckung) {
   if (!deckung || !deckung.inhalt) return null;
   const i = deckung.inhalt;
+  if (i.trous && typeof i.trous === "object" && typeof i.trous.gesamt === "number") {
+    const pf = i.trous.parFamille && typeof i.trous.parFamille === "object" ? i.trous.parFamille : {};
+    const parFamille = Object.entries(pf).map(([f, l]) => [f, Array.isArray(l) ? l.length : Number(l) || 0]);
+    const beispiele = Object.values(pf).flatMap((l) => (Array.isArray(l) ? l.slice(0, 2) : [])).map((x) => (typeof x === "string" ? x : x.key || x.id || ""));
+    return { gesamt: i.trous.gesamt, parFamille, beispiele };
+  }
   const l = i.elementeOhneGeste ?? i.ohneGeste ?? i.sansGeste ?? i.fonctionsSansGeste;
-  return Array.isArray(l) ? l : null;
+  return Array.isArray(l) ? { gesamt: l.length, parFamille: [], beispiele: l.map((x) => (typeof x === "string" ? x : x.id || x.key || "")) } : null;
+}
+
+/** Le nombre de maillons attendus de chaque chaîne, d'après le plan de couverture (lot K11 : `ketten[].maillons`). */
+function erwarteteGlieder(deckung) {
+  const m = new Map();
+  const k = deckung && deckung.inhalt && Array.isArray(deckung.inhalt.ketten) ? deckung.inhalt.ketten : [];
+  for (const x of k) if (x && x.id && Number.isInteger(x.maillons)) m.set(String(x.id), x.maillons);
+  return m;
 }
 
 export function matrix(modell, tage, { erwartet = true } = {}) {
@@ -625,7 +664,7 @@ export function matrix(modell, tage, { erwartet = true } = {}) {
   const pm = erwartet && modell.relevé
     ? new Map([...modell.relevé].map(([p, r]) => [p, new Set(r.menue.map((e) => e.view))]))
     : null;
-  const exclus = new Set(ausschluesse(modell.quellen.deckung).filter((x) => x.profil && (x.modul || x.view)).map((x) => `${x.profil}\u0000${x.modul || x.view}`));
+  const exclus = new Set(ausschluesse(modell.quellen.deckung).filter((x) => x.signiert).map(ausschlussZelle).filter(Boolean));
   const profile = new Set(ein.map((e) => e.profil));
   const module = new Set(ein.flatMap((e) => e.faelle));
   if (pm) for (const [p, mods] of pm) { profile.add(p); for (const m of mods) module.add(m); }
@@ -662,6 +701,10 @@ export function aufgabenStand(modell, tage) {
 
 export function ketten(modell, tage) {
   const ein = modell.eintraege.filter((e) => tage.includes(e.tag) && e.g.kette);
+  // Sur le lauf entier, le plan de couverture dit combien de maillons chaque
+  // chaîne attend : un maillon attendu sans geste est un trou. Sur un jour, on
+  // ne montre que les maillons joués ce jour.
+  const erwartet = tage.length > 1 ? erwarteteGlieder(modell.quellen.deckung) : new Map();
   const out = [];
   for (const k of Object.keys(KETTEN)) {
     const eigen = ein.filter((e) => e.g.kette === k);
@@ -671,7 +714,8 @@ export function ketten(modell, tage) {
       if (!glieder.has(n)) glieder.set(n, []);
       glieder.get(n).push(e);
     }
-    const max = glieder.size ? Math.max(...glieder.keys()) : 0;
+    const soll = erwartet.has(k) ? erwartet.get(k) : null;
+    const max = Math.max(glieder.size ? Math.max(...glieder.keys()) : 0, eigen.length ? soll || 0 : 0);
     const zeilen = [];
     for (let n = 1; n <= max; n++) {
       const l = glieder.get(n) || [];
@@ -685,7 +729,7 @@ export function ketten(modell, tage) {
         texte: l.map((e) => e.g.text),
       });
     }
-    out.push({ kette: k, name: KETTEN[k], anzahl: eigen.length, zeilen, gruen: max > 0 && zeilen.every((z) => z.zustand === "vert") });
+    out.push({ kette: k, name: KETTEN[k], anzahl: eigen.length, soll, zeilen, gruen: max > 0 && zeilen.every((z) => z.zustand === "vert") });
   }
   return out;
 }
@@ -759,7 +803,9 @@ function blockaden(modell, z, tage) {
   if (sansCause) b.push(`${plural(sansCause, "écart du comparateur ne nomme", "écarts du comparateur ne nomment")} pas sa cause`);
   if (z.passSansPreuve.length) b.push(`${plural(z.passSansPreuve.length, "PASS du comparateur porte", "PASS du comparateur portent")} sur un geste sans deux preuves vertes`);
   const og = ohneGeste(modell.quellen.deckung);
-  if (tage.length > 1 && og && og.length) b.push(`le plan de couverture compte ${plural(og.length, "élément", "éléments")} sans geste`);
+  if (tage.length > 1 && og && og.gesamt) b.push(`le plan de couverture compte ${plural(og.gesamt, "trou", "trous")}, élément${og.gesamt > 1 ? "s" : ""} sans geste jouable au banc ou à l'écran`);
+  const nonSignees = ausschluesse(modell.quellen.deckung).filter((x) => !x.signiert).length;
+  if (tage.length > 1 && nonSignees) b.push(`${plural(nonSignees, "exclusion attend", "exclusions attendent")} la signature de Wilfrid`);
   return b;
 }
 
@@ -951,7 +997,8 @@ function kettenAbschnitt(modell, tage) {
   for (const k of alle) {
     if (!k.anzahl) continue;
     const vertes = k.zeilen.filter((z) => z.zustand === "vert").length;
-    out.push(`${k.kette} ${k.name} : ${k.gruen ? "verte" : "pas verte"}, ${pl(vertes, "maillon vert", "maillons verts")} sur ${k.zeilen.length}.`, "");
+    const soll = tage.length > 1 ? (k.soll === null ? " (nombre de maillons attendus inconnu : plan de couverture absent)" : ` (${k.soll} attendus au plan de couverture)`) : "";
+    out.push(`${k.kette} ${k.name} : ${k.gruen ? "verte" : "pas verte"}, ${pl(vertes, "maillon vert", "maillons verts")} sur ${k.zeilen.length}${soll}.`, "");
     out.push(...tabelle(["Maillon", "Gestes", "Jours", "Banc vert", "Écran vert", "État", "Ce qu'il fait"], k.zeilen.map((z) => [
       String(z.glied), String(z.anzahl), z.tage.map((t) => `${t.slice(8, 10)}.${t.slice(5, 7)}`).join(", ") || "aucun",
       String(z.bancVert), String(z.ecranVert), z.zustand, zelle(z.texte.slice(0, 2).map((t) => sauber(t, 60)).join(" ; ") + (z.texte.length > 2 ? ` ; et ${z.texte.length - 2} autres` : ""), 160),
@@ -1070,10 +1117,29 @@ function deckungAbschnitt(modell) {
   const d = modell.quellen.deckung;
   if (d.absent) return ["Le plan de couverture (DECKUNG-PLAN-LAUF-4.json) est absent : le nombre d'éléments sans geste est inconnu."];
   if (d.fehler) return [`Le plan de couverture est illisible (${sauber(d.fehler, 100)}) : le nombre d'éléments sans geste est inconnu.`];
+  const i = d.inhalt || {};
+  const out = ["Le plan de couverture dit, pour chaque chose à couvrir, les gestes jouables qui la couvrent au banc et à l'écran. C'est un plan : ce qui est joué se lit dans les sections précédentes.", ""];
+  if (Array.isArray(i.resume) && i.resume.length) out.push(`Son verdict : ${sauber(i.resume[0], 200)}`, "");
+  if (i.familien && typeof i.familien === "object") {
+    // Une famille dont le plan n'a pas eu la source compte zéro chez lui ;
+    // ici elle se dit inconnue (les liens viennent de K1, le reste de K10).
+    const fehlt = new Set([].concat(i.fehlendeQuellen || []).map(String));
+    const quelleVon = { lien: "liens", "profil-modul": "profile", aufgabe: "profile", "profil-refus": "profile" };
+    const n = (v) => (typeof v === "number" ? String(v) : "inconnu");
+    out.push(...tabelle(["Famille", "À couvrir", "Exclus", "Banc", "Écran", "Les deux", "Trous"], Object.entries(i.familien).map(([f, v]) => {
+      if (fehlt.has(quelleVon[f])) return [zelle(f), `inconnu (${quelleVon[f]} absent)`, "inconnu", "inconnu", "inconnu", "inconnu", "inconnu"];
+      return [zelle(f), n(v && v.gesamt), n(v && v.ausgeschlossen), n(v && v.banc), n(v && v.ecran), n(v && v.beide), n(v && v.trous)];
+    })), "");
+    if (fehlt.size) out.push(`Sources que le plan n'a pas eues : ${[...fehlt].join(", ")}. Ses trous ne comptent donc pas encore ces familles.`, "");
+  }
   const og = ohneGeste(d);
+  out.push(og
+    ? `Éléments sans geste : ${og.gesamt}${og.beispiele.length ? `, par exemple ${og.beispiele.slice(0, 8).map((x) => `\`${sauber(x, 80)}\``).join(", ")}` : ""}.`
+    : "Éléments sans geste : inconnu (le plan ne porte pas de liste lisible).");
   const ex = ausschluesse(d);
-  const out = [og ? `Éléments sans geste : ${og.length}${og.length ? `, dont ${og.slice(0, 10).map((x) => `\`${sauber(typeof x === "string" ? x : x.id || JSON.stringify(x), 80)}\``).join(", ")}${og.length > 10 ? ", et d'autres" : ""}` : ""}.` : "Éléments sans geste : inconnu (le plan ne porte pas de liste lisible)."];
-  out.push("", `Exclusions : ${ex.length}${ex.length ? `, chacune avec son motif : ${ex.slice(0, 10).map((x) => `${sauber(x.id || x.funktion || x.modul || "?", 60)} (${sauber(x.motif || x.grund || "motif non écrit", 60)}${x.signiert === false || x.signe === false ? ", non signée" : ""})`).join(" ; ")}${ex.length > 10 ? " ; et d'autres" : ""}` : ""}.`);
+  const signiert = (x) => (x.signiert && typeof x.signiert === "object" ? `signée par ${sauber(x.signiert.von || "?", 30)}${x.signiert.am ? ` le ${sauber(x.signiert.am, 20)}` : ""}` : x.signiert ? "signée" : "non signée, elle ne vaut pas");
+  out.push("", `Exclusions : ${ex.length}${ex.length ? `, chacune avec son motif : ${ex.slice(0, 20).map((x) => `${sauber(x.id || x.key || x.funktion || x.modul || "?", 60)} (${sauber(x.motif || x.grund || "motif non écrit", 80)} ; ${signiert(x)})`).join(" ; ")}${ex.length > 20 ? " ; et d'autres" : ""}` : ""}.`);
+  if (Array.isArray(i.nichtZuDecken) && i.nichtZuDecken.length) out.push("", `Tenus à part, sans geste par nature (procédure, clauses remplacées) : ${i.nichtZuDecken.length}.`);
   return out;
 }
 
