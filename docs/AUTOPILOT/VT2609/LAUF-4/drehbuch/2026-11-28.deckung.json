@@ -59,6 +59,37 @@
    "text": "Verwaltung ouvre l'écran « Dokumentation » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-11-28|k10-mitarbeiter-tache-mitarbeiter-woche-ln-sakra-bereich#deckung",
+   "tag": "2026-11-28",
+   "uhr": "2026-11-28T09:30",
+   "akteur": {
+    "profil": "mitarbeiter",
+    "konto": "p-vt2609-m01"
+   },
+   "quelle": "deckung",
+   "herkunft": "releve/mitarbeiter.json#aufgaben/mitarbeiter:woche:ln-sakra-bereich",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "mitarbeiter",
+     "schirm": "antr",
+     "anker": "antr"
+    }
+   ],
+   "deckt": [
+    "ma-tab:antr"
+   ],
+   "kontrollen": [],
+   "aufgabe": [
+    "mitarbeiter:woche:ln-sakra-bereich"
+   ],
+   "text": "Mitarbeiter fait : Sakra (ou équipe sans Sakra) : déposer le Leistungsnachweis du Leistungszeitraum, répondre à une réclamation de LN ou corriger un LN refusé (cloche ln_abgelehnt (relevé K10, économie)."
+  },
+  {
    "id": "2026-11-28|k10-teamleiter-ziele#deckung",
    "tag": "2026-11-28",
    "uhr": "2026-11-28T09:48",

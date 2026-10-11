@@ -1,5 +1,5 @@
 {
- "erzeugt": "2026-10-11T22:34:30.856Z",
+ "erzeugt": "2026-10-11T22:34:41.380Z",
  "fenster": {
   "von": "2026-11-26",
   "bis": "2026-12-16"
@@ -12380,6 +12380,3284 @@
     {
      "datei": "src/modules/datencenter/repository.js:364",
      "befund": "tore.json liste datencenterRepository.dokumentSetzen et bearbStatusSetzen comme lecture sans garde alors que le façade est enveloppé par torWache(dateien) (src/modules/datencenter/repository.js:364-368) : le balayage sous-compte deux portes d'écriture."
+    }
+   ]
+  },
+  "mitarbeiter": {
+   "drole": null,
+   "konto": "p-vt2609-m01…m15",
+   "label": "Mitarbeiter",
+   "start": "heute",
+   "metier": "heute",
+   "menue": [
+    {
+     "view": "heute",
+     "label": "Heute",
+     "gruppe": "MA-TABBAR",
+     "komponente": "SakraMappe (avec LageMitarbeiter, JosanBand, AssistentFrage, MaAbweichungMelden et MaGrosseWarnung ; MaDokument prend la place de la Mappe quand un document est ouvert)",
+     "datei": "src/components/SakraMappe.jsx ; src/modules/smart/components/LageMitarbeiter.jsx ; src/modules/assistent/components/AssistentFrage.jsx ; src/modules/audit/components/MaAbweichungMelden.jsx ; src/components/MaDokument.jsx ; src/legacy/App.jsx (MaGrosseWarnung ligne 19015)",
+     "renderZeile": "src/legacy/App.jsx:19467",
+     "funktionell": true,
+     "befund": "",
+     "kannSchreiben": [
+      {
+       "tor": "dokumentAblage.unterschreiben",
+       "was": "Signer sa zone d'un document de la Schicht (LN, Einweisung, Checkliste) sur le pad de MaDokument, direct ou mis en file hors réseau (src/components/MaDokument.jsx:380 et :366-379)"
+      },
+      {
+       "tor": "dokumentAblage.anManagerZurueck",
+       "was": "Rendre le LN signé au LN-Manager (src/components/MaDokument.jsx:349)"
+      },
+      {
+       "tor": "dokumentAblage.korrekturAnfordern",
+       "was": "Demander la correction d'un champ au manager sans toucher la cellule (src/components/MaDokument.jsx:330)"
+      },
+      {
+       "tor": "dokumentAblage.geoeffnet",
+       "was": "Consigner l'ouverture du document par la personne (src/components/MaDokument.jsx:169)"
+      },
+      {
+       "tor": "materialRepository.nichtErhaltenMelden",
+       "was": "Bouton « Nicht erhalten » sur une ligne de matériel attendu : crée la tâche chez la Materialverwaltung (src/components/SakraMappe.jsx:465, câblé à src/legacy/App.jsx:19478)"
+      },
+      {
+       "tor": "nichtkonformitaetenRepository.erfassen",
+       "was": "Signaler un écart (titre, chantier proposé depuis sa Schicht du jour, date, photo facultative) : src/modules/audit/components/MaAbweichungMelden.jsx:116"
+      }
+     ],
+     "nurLesen": "Accueil du jour : Schicht (Treffpunkt, Funktion, Kunde, A-Nr.), Kontakte, Hinweise, propriété de la mesure, Einweisung, Checkliste, Leistungsnachweis, Dokumente, Material attendu, lien vers le Schicht-Chat ; « Noch offen vor der Schicht », « Zur Unterschrift », Aushänge à confirmer ; Lage en trois horizons (LageMitarbeiter) ; phrase du JosanBand ; assistant « was fehlt » (gehZu seulement) ; bannière LN fehlt / Tankbeleg fehlt ; la liste de ses propres signalements d'écart. Une section non lue écrit « nicht gemessen », jamais « rien ». Écriture sans porte de tore.json : seulement la mémoire locale de l'assistant sur l'appareil (verlaufMerken dans la fonction stellen de src/modules/assistent/components/AssistentFrage.jsx) ; l'assistant n'a que la porte gehZu (App.jsx:19490), donc il ne fait que naviguer.",
+     "verweigert": [
+      {
+       "tor": "dokumentAblage.unterschreiben",
+       "bereich": "aucun (porte ohneWache, la garde est darfZoneUnterschreiben)",
+       "motif": "Diese Zone unterschreibt nur die Person, die sie auf diesem Dokument betrifft. (src/lib/dokument/objekt.js:166, rendu par src/lib/dokument/unterschrift.js:338-351 : zone d'un autre homme, d'une autre fonction, ou déjà signée)"
+      },
+      {
+       "tor": "dokumentAblage.unterschreiben",
+       "bereich": "aucun (porte ohneWache, la garde est darfZoneUnterschreiben)",
+       "motif": "Vue empruntée : MaDokument ne monte aucun fil de signature, `unterschriftFaeden = nurLesen ? {} : …` (src/components/MaDokument.jsx:361) ; le retour au manager et la demande de correction sont aussi retirés (:497 et :499)"
+      },
+      {
+       "tor": "dokumentAblage.korrigieren",
+       "bereich": "dateien",
+       "motif": "Un Mitarbeiter ne réécrit pas un document : ni champ, ni version, ni état. `darfSchreiben={false} darfSenden={false}` (src/components/MaDokument.jsx:486-488), donc ni korrigieren, ni versionAnlegen, ni versenden n'apparaissent"
+      },
+      {
+       "tor": "nichtkonformitaetenRepository.erfassen",
+       "bereich": "nichtkonformitaet_melden",
+       "motif": "Nur-Lese-Modus: nichts wird geschrieben. (src/modules/audit/components/MaAbweichungMelden.jsx:94-95 et :151 : bouton d'envoi inerte quand nurLesen est vrai)"
+      },
+      {
+       "tor": "materialRepository.nichtErhaltenMelden",
+       "bereich": "material",
+       "motif": "Nur-Ansicht, im Namen des Mitarbeiters wird hier nichts gespeichert. (MA_ANSICHT_SPERRWORT, src/lib/roles.js:786, drapeau nurLesen posé à src/legacy/App.jsx:19075) ; garde : `onNichtErhalten={nurLesen?null:…}` (src/legacy/App.jsx:19478), le bouton n'est pas rendu"
+      }
+     ],
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-27/mitarbeiter/26",
+      "DREHBUCH-14-TAGE.json#2026-11-27/mitarbeiter/30",
+      "DREHBUCH-14-TAGE.json#2026-11-27/mitarbeiter/31",
+      "DREHBUCH-14-TAGE.json#2026-11-28/mitarbeiter/25",
+      "DREHBUCH-14-TAGE.json#2026-11-28/mitarbeiter/27",
+      "DREHBUCH-14-TAGE.json#2026-11-29/mitarbeiter/21",
+      "DREHBUCH-14-TAGE.json#2026-12-01/mitarbeiter/22",
+      "DREHBUCH-14-TAGE.json#2026-12-01/mitarbeiter/23",
+      "DREHBUCH-14-TAGE.json#2026-12-04/mitarbeiter/18",
+      "DREHBUCH-14-TAGE.json#2026-12-05/mitarbeiter/18",
+      "DREHBUCH-14-TAGE.json#2026-12-05/mitarbeiter/20",
+      "DREHBUCH-14-TAGE.json#2026-12-09/mitarbeiter/4"
+     ]
+    },
+    {
+     "view": "plan",
+     "label": "Plan",
+     "gruppe": "MA-TABBAR",
+     "komponente": "MaPlan (avec SchichtBestaetigung, GanzeWocheLeiste, RichtigstellungMarke, Zeiterfassung en vue sakra, MaGrosseWarnung)",
+     "datei": "src/legacy/App.jsx (MaPlan ligne 19901) ; src/modules/bestaetigung/components/SchichtBestaetigung.jsx ; src/modules/bestaetigung/components/GanzeWocheLeiste.jsx",
+     "renderZeile": "src/legacy/App.jsx:19509",
+     "funktionell": true,
+     "befund": "",
+     "kannSchreiben": [
+      {
+       "tor": "bestaetigungRepository.antwort",
+       "was": "Schicht bestätigen, unsicher ou ablehnen (refus avec motif obligatoire), sur la carte de la Schicht : src/legacy/App.jsx:20109 puis src/modules/bestaetigung/befehle.js:160 ; la cloche de l'en-tête appelle la porte directement à :19385"
+      },
+      {
+       "tor": "bestaetigungRepository.wocheBestaetigen",
+       "was": "« Ganze Woche bestätigen » / « Wochenplan bestätigen (n) » : src/legacy/App.jsx:20131 puis src/modules/bestaetigung/befehle.js:214"
+      },
+      {
+       "tor": "zeitbefundRepository.istSetzen",
+       "was": "Déclarer son Ist-Zeit von/bis d'une Schicht passée : saveIst src/legacy/App.jsx:19986, setIst :2013, istDurchZeitbefund :1995"
+      },
+      {
+       "tor": "zeitbefundRepository.melden",
+       "was": "Sakra seulement : « Team melden », anwesend/abwesend pour son équipe le jour même (src/legacy/App.jsx:20377 puis mutiereAnwesen :2105)"
+      },
+      {
+       "tor": "durchfuehrungRepository.sakraMeldung",
+       "was": "Sakra seulement : la ligne de Verlauf de la Meldung d'équipe (src/legacy/App.jsx:20401)"
+      },
+      {
+       "tor": "lohnKlaerungRepository.anlegen",
+       "was": "Ist-Zeit d'un mois clos : ouvrir une Klärung motivée chez la Lohn au lieu de modifier (src/legacy/App.jsx:20004)"
+      },
+      {
+       "tor": "notificationsRepository.sende",
+       "was": "Cloche ist_abweichung vers dispo:einsatzleiter quand l'Ist sort de la tolérance (src/legacy/App.jsx:20024) et cloche lohn_klaerung vers dispo:lohn (:20006)"
+      }
+     ],
+     "nurLesen": "Semaine choisie (WeekPicker), cartes de jour avec Schicht, Treffpunkt, Ansprechpartner, Sakra de la Schicht, collègues « Mit: », Hinweis, statut de confirmation, RichtigstellungMarke, jours libres, absences, compte à rebours « NÄCHSTE SCHICHT », PSA et Sicherheit par Funktion, barre « Plan bestätigt », vue sakra de la Zeiterfassung le jour où il est Sakra. Écritures SANS porte de tore.json (setters App.jsx → spiegelSchreiben, sSeriell) : Anwesenheit unterwegs/vor Ort/Feierabend (state:anwesen, statuts de déplacement exclus de la porte Zeitbefund, src/legacy/App.jsx:2082-2104 et :20343), Leistungsnachweis hochladen / digital erfasst / entfernen (state:ln, :19921 et :20466-20467), PSA vollständig (state:psaq, :20513), Problem melden, Absage « Kann nicht » et Standort senden (state:msgs, :20142, :20499, :20567).",
+     "verweigert": [
+      {
+       "tor": "bestaetigungRepository.antwort",
+       "bereich": "bestaetigung",
+       "motif": "Nur die eigene Schicht: <Name> kann nicht für <Name2> antworten, stellvertretend antwortet die Einsatzplanung (src/modules/bestaetigung/repository.js:81, appelée à :305) : répondre pour un autre homme est refusé"
+      },
+      {
+       "tor": "bestaetigungRepository.wocheBestaetigen",
+       "bereich": "bestaetigung",
+       "motif": "Même refus, même garde antwortRechtFehler : Nur die eigene Schicht (src/modules/bestaetigung/repository.js:81, appelée à :329)"
+      },
+      {
+       "tor": "bestaetigungRepository.antwort",
+       "bereich": "bestaetigung",
+       "motif": "Die Schicht ist vorbei, nachträglich bestätigt nur die Einsatzleitung. (src/modules/bestaetigung/befehle.js:155 ; la barre du bas nomme les jours « Vorbei » au lieu de les offrir, src/legacy/App.jsx:20544)"
+      },
+      {
+       "tor": "zeitbefundRepository.melden",
+       "bereich": "zeitbefund",
+       "motif": "Trois refus : « Nur für das eigene Team, diese Schicht gehört zu einer anderen Baustelle », « Nur für heute, ältere Tage meldet die Einsatzleitung », « Der Sakra meldet, er qualifiziert nicht, den Grund trägt die Einsatzleitung ein » (src/modules/zeitbefund/logic.js:178-183, jugés à src/modules/zeitbefund/repository.js:252-253)"
+      },
+      {
+       "tor": "bestaetigungRepository.antwort",
+       "bereich": "bestaetigung",
+       "motif": "Nur-Ansicht, im Namen des Mitarbeiters wird hier nichts gespeichert. (MA_ANSICHT_SPERRWORT, src/lib/roles.js:786, drapeau nurLesen posé à src/legacy/App.jsx:19075) ; garde : `if(nurLesen)return sperrHinweis()` src/legacy/App.jsx:20110, boutons `gesperrt` :19907"
+      },
+      {
+       "tor": "bestaetigungRepository.wocheBestaetigen",
+       "bereich": "bestaetigung",
+       "motif": "Nur-Ansicht, im Namen des Mitarbeiters wird hier nichts gespeichert. (MA_ANSICHT_SPERRWORT, src/lib/roles.js:786, drapeau nurLesen posé à src/legacy/App.jsx:19075) ; garde : src/legacy/App.jsx:20132 et GanzeWocheLeiste busy={bstBusy||nurLesen} :20284"
+      },
+      {
+       "tor": "zeitbefundRepository.istSetzen",
+       "bereich": "zeitbefund",
+       "motif": "Nur-Ansicht, im Namen des Mitarbeiters wird hier nichts gespeichert. (MA_ANSICHT_SPERRWORT, src/lib/roles.js:786, drapeau nurLesen posé à src/legacy/App.jsx:19075) ; garde : src/legacy/App.jsx:19986 et bouton Zeiten erfassen :20487"
+      },
+      {
+       "tor": "zeitbefundRepository.melden",
+       "bereich": "zeitbefund",
+       "motif": "Nur-Ansicht, im Namen des Mitarbeiters wird hier nichts gespeichert. (MA_ANSICHT_SPERRWORT, src/lib/roles.js:786, drapeau nurLesen posé à src/legacy/App.jsx:19075) ; garde : boutons Team melden src/legacy/App.jsx:20377"
+      },
+      {
+       "tor": "lohnKlaerungRepository.anlegen",
+       "bereich": "lohn",
+       "motif": "Nur-Ansicht, im Namen des Mitarbeiters wird hier nichts gespeichert. (MA_ANSICHT_SPERRWORT, src/lib/roles.js:786, drapeau nurLesen posé à src/legacy/App.jsx:19075) ; garde : saveIst src/legacy/App.jsx:19986 (la branche mois clos n'est jamais atteinte)"
+      }
+     ],
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-26/mitarbeiter/0",
+      "DREHBUCH-14-TAGE.json#2026-11-26/mitarbeiter/2",
+      "DREHBUCH-14-TAGE.json#2026-11-26/mitarbeiter/3",
+      "DREHBUCH-14-TAGE.json#2026-11-26/mitarbeiter/4",
+      "DREHBUCH-14-TAGE.json#2026-11-26/mitarbeiter/5",
+      "DREHBUCH-14-TAGE.json#2026-11-26/mitarbeiter/6",
+      "DREHBUCH-14-TAGE.json#2026-11-26/mitarbeiter/7",
+      "DREHBUCH-14-TAGE.json#2026-11-26/mitarbeiter/8",
+      "DREHBUCH-14-TAGE.json#2026-11-26/mitarbeiter/9",
+      "DREHBUCH-14-TAGE.json#2026-11-26/mitarbeiter/10",
+      "DREHBUCH-14-TAGE.json#2026-11-26/mitarbeiter/11",
+      "DREHBUCH-14-TAGE.json#2026-11-26/mitarbeiter/12",
+      "DREHBUCH-14-TAGE.json#2026-11-26/mitarbeiter/13",
+      "DREHBUCH-14-TAGE.json#2026-11-26/mitarbeiter/14",
+      "DREHBUCH-14-TAGE.json#2026-11-26/mitarbeiter/15",
+      "DREHBUCH-14-TAGE.json#2026-11-26/mitarbeiter/17",
+      "DREHBUCH-14-TAGE.json#2026-11-27/mitarbeiter/0",
+      "DREHBUCH-14-TAGE.json#2026-11-27/mitarbeiter/1",
+      "DREHBUCH-14-TAGE.json#2026-11-27/mitarbeiter/2",
+      "DREHBUCH-14-TAGE.json#2026-11-27/mitarbeiter/3",
+      "DREHBUCH-14-TAGE.json#2026-11-27/mitarbeiter/5",
+      "DREHBUCH-14-TAGE.json#2026-11-27/mitarbeiter/6",
+      "DREHBUCH-14-TAGE.json#2026-11-27/mitarbeiter/7",
+      "DREHBUCH-14-TAGE.json#2026-11-27/mitarbeiter/9",
+      "DREHBUCH-14-TAGE.json#2026-11-27/mitarbeiter/10",
+      "DREHBUCH-14-TAGE.json#2026-11-27/mitarbeiter/12",
+      "DREHBUCH-14-TAGE.json#2026-11-27/mitarbeiter/13",
+      "DREHBUCH-14-TAGE.json#2026-11-27/mitarbeiter/14",
+      "DREHBUCH-14-TAGE.json#2026-11-27/mitarbeiter/15",
+      "DREHBUCH-14-TAGE.json#2026-11-27/mitarbeiter/16",
+      "DREHBUCH-14-TAGE.json#2026-11-28/mitarbeiter/0",
+      "DREHBUCH-14-TAGE.json#2026-11-28/mitarbeiter/1",
+      "DREHBUCH-14-TAGE.json#2026-11-28/mitarbeiter/2",
+      "DREHBUCH-14-TAGE.json#2026-11-28/mitarbeiter/3",
+      "DREHBUCH-14-TAGE.json#2026-11-28/mitarbeiter/4",
+      "DREHBUCH-14-TAGE.json#2026-11-28/mitarbeiter/5",
+      "DREHBUCH-14-TAGE.json#2026-11-28/mitarbeiter/6",
+      "DREHBUCH-14-TAGE.json#2026-11-28/mitarbeiter/7",
+      "DREHBUCH-14-TAGE.json#2026-11-28/mitarbeiter/8",
+      "DREHBUCH-14-TAGE.json#2026-11-28/mitarbeiter/9",
+      "DREHBUCH-14-TAGE.json#2026-11-28/mitarbeiter/10",
+      "DREHBUCH-14-TAGE.json#2026-11-28/mitarbeiter/11",
+      "DREHBUCH-14-TAGE.json#2026-11-28/mitarbeiter/12",
+      "DREHBUCH-14-TAGE.json#2026-11-28/mitarbeiter/13",
+      "DREHBUCH-14-TAGE.json#2026-11-29/mitarbeiter/0",
+      "DREHBUCH-14-TAGE.json#2026-11-29/mitarbeiter/1",
+      "DREHBUCH-14-TAGE.json#2026-11-29/mitarbeiter/2",
+      "DREHBUCH-14-TAGE.json#2026-11-29/mitarbeiter/3",
+      "DREHBUCH-14-TAGE.json#2026-11-29/mitarbeiter/4",
+      "DREHBUCH-14-TAGE.json#2026-11-29/mitarbeiter/5",
+      "DREHBUCH-14-TAGE.json#2026-11-29/mitarbeiter/6",
+      "DREHBUCH-14-TAGE.json#2026-11-29/mitarbeiter/7",
+      "DREHBUCH-14-TAGE.json#2026-11-29/mitarbeiter/8",
+      "DREHBUCH-14-TAGE.json#2026-11-29/mitarbeiter/9",
+      "DREHBUCH-14-TAGE.json#2026-11-29/mitarbeiter/10",
+      "DREHBUCH-14-TAGE.json#2026-11-29/mitarbeiter/11",
+      "DREHBUCH-14-TAGE.json#2026-11-29/mitarbeiter/12",
+      "DREHBUCH-14-TAGE.json#2026-11-29/mitarbeiter/13",
+      "DREHBUCH-14-TAGE.json#2026-11-29/mitarbeiter/14",
+      "DREHBUCH-14-TAGE.json#2026-11-30/mitarbeiter/0",
+      "DREHBUCH-14-TAGE.json#2026-11-30/mitarbeiter/1",
+      "DREHBUCH-14-TAGE.json#2026-11-30/mitarbeiter/2",
+      "DREHBUCH-14-TAGE.json#2026-11-30/mitarbeiter/3",
+      "DREHBUCH-14-TAGE.json#2026-11-30/mitarbeiter/4",
+      "DREHBUCH-14-TAGE.json#2026-11-30/mitarbeiter/6",
+      "DREHBUCH-14-TAGE.json#2026-11-30/mitarbeiter/7",
+      "DREHBUCH-14-TAGE.json#2026-11-30/mitarbeiter/8",
+      "DREHBUCH-14-TAGE.json#2026-11-30/mitarbeiter/9",
+      "DREHBUCH-14-TAGE.json#2026-11-30/mitarbeiter/10",
+      "DREHBUCH-14-TAGE.json#2026-11-30/mitarbeiter/11",
+      "DREHBUCH-14-TAGE.json#2026-11-30/mitarbeiter/13",
+      "DREHBUCH-14-TAGE.json#2026-11-30/mitarbeiter/14",
+      "DREHBUCH-14-TAGE.json#2026-12-01/mitarbeiter/0",
+      "DREHBUCH-14-TAGE.json#2026-12-01/mitarbeiter/3",
+      "DREHBUCH-14-TAGE.json#2026-12-01/mitarbeiter/5",
+      "DREHBUCH-14-TAGE.json#2026-12-01/mitarbeiter/7",
+      "DREHBUCH-14-TAGE.json#2026-12-01/mitarbeiter/8",
+      "DREHBUCH-14-TAGE.json#2026-12-01/mitarbeiter/9",
+      "DREHBUCH-14-TAGE.json#2026-12-01/mitarbeiter/10",
+      "DREHBUCH-14-TAGE.json#2026-12-01/mitarbeiter/13",
+      "DREHBUCH-14-TAGE.json#2026-12-02/mitarbeiter/2",
+      "DREHBUCH-14-TAGE.json#2026-12-02/mitarbeiter/3",
+      "DREHBUCH-14-TAGE.json#2026-12-02/mitarbeiter/4",
+      "DREHBUCH-14-TAGE.json#2026-12-02/mitarbeiter/6",
+      "DREHBUCH-14-TAGE.json#2026-12-02/mitarbeiter/9",
+      "DREHBUCH-14-TAGE.json#2026-12-03/mitarbeiter/0",
+      "DREHBUCH-14-TAGE.json#2026-12-03/mitarbeiter/1",
+      "DREHBUCH-14-TAGE.json#2026-12-03/mitarbeiter/2",
+      "DREHBUCH-14-TAGE.json#2026-12-03/mitarbeiter/3",
+      "DREHBUCH-14-TAGE.json#2026-12-03/mitarbeiter/4",
+      "DREHBUCH-14-TAGE.json#2026-12-03/mitarbeiter/5",
+      "DREHBUCH-14-TAGE.json#2026-12-03/mitarbeiter/6",
+      "DREHBUCH-14-TAGE.json#2026-12-03/mitarbeiter/7",
+      "DREHBUCH-14-TAGE.json#2026-12-03/mitarbeiter/9",
+      "DREHBUCH-14-TAGE.json#2026-12-03/mitarbeiter/10",
+      "DREHBUCH-14-TAGE.json#2026-12-03/mitarbeiter/11",
+      "DREHBUCH-14-TAGE.json#2026-12-03/mitarbeiter/12",
+      "DREHBUCH-14-TAGE.json#2026-12-03/mitarbeiter/13",
+      "DREHBUCH-14-TAGE.json#2026-12-03/mitarbeiter/14",
+      "DREHBUCH-14-TAGE.json#2026-12-04/mitarbeiter/1",
+      "DREHBUCH-14-TAGE.json#2026-12-04/mitarbeiter/5",
+      "DREHBUCH-14-TAGE.json#2026-12-04/mitarbeiter/8",
+      "DREHBUCH-14-TAGE.json#2026-12-04/mitarbeiter/10",
+      "DREHBUCH-14-TAGE.json#2026-12-05/mitarbeiter/0",
+      "DREHBUCH-14-TAGE.json#2026-12-05/mitarbeiter/1",
+      "DREHBUCH-14-TAGE.json#2026-12-05/mitarbeiter/2",
+      "DREHBUCH-14-TAGE.json#2026-12-05/mitarbeiter/3",
+      "DREHBUCH-14-TAGE.json#2026-12-05/mitarbeiter/4",
+      "DREHBUCH-14-TAGE.json#2026-12-05/mitarbeiter/5",
+      "DREHBUCH-14-TAGE.json#2026-12-05/mitarbeiter/6",
+      "DREHBUCH-14-TAGE.json#2026-12-05/mitarbeiter/7",
+      "DREHBUCH-14-TAGE.json#2026-12-05/mitarbeiter/8",
+      "DREHBUCH-14-TAGE.json#2026-12-05/mitarbeiter/9",
+      "DREHBUCH-14-TAGE.json#2026-12-05/mitarbeiter/10",
+      "DREHBUCH-14-TAGE.json#2026-12-05/mitarbeiter/11",
+      "DREHBUCH-14-TAGE.json#2026-12-05/mitarbeiter/12",
+      "DREHBUCH-14-TAGE.json#2026-12-05/mitarbeiter/13",
+      "DREHBUCH-14-TAGE.json#2026-12-05/mitarbeiter/14",
+      "DREHBUCH-14-TAGE.json#2026-12-06/mitarbeiter/0",
+      "DREHBUCH-14-TAGE.json#2026-12-06/mitarbeiter/1",
+      "DREHBUCH-14-TAGE.json#2026-12-06/mitarbeiter/2",
+      "DREHBUCH-14-TAGE.json#2026-12-06/mitarbeiter/3",
+      "DREHBUCH-14-TAGE.json#2026-12-06/mitarbeiter/4",
+      "DREHBUCH-14-TAGE.json#2026-12-06/mitarbeiter/5",
+      "DREHBUCH-14-TAGE.json#2026-12-06/mitarbeiter/6",
+      "DREHBUCH-14-TAGE.json#2026-12-06/mitarbeiter/7",
+      "DREHBUCH-14-TAGE.json#2026-12-06/mitarbeiter/8",
+      "DREHBUCH-14-TAGE.json#2026-12-06/mitarbeiter/9",
+      "DREHBUCH-14-TAGE.json#2026-12-06/mitarbeiter/10",
+      "DREHBUCH-14-TAGE.json#2026-12-06/mitarbeiter/11",
+      "DREHBUCH-14-TAGE.json#2026-12-06/mitarbeiter/12",
+      "DREHBUCH-14-TAGE.json#2026-12-06/mitarbeiter/13",
+      "DREHBUCH-14-TAGE.json#2026-12-07/mitarbeiter/2",
+      "DREHBUCH-14-TAGE.json#2026-12-08/mitarbeiter/0",
+      "DREHBUCH-14-TAGE.json#2026-12-08/mitarbeiter/4",
+      "DREHBUCH-14-TAGE.json#2026-12-08/mitarbeiter/5",
+      "DREHBUCH-14-TAGE.json#2026-12-08/mitarbeiter/6",
+      "DREHBUCH-14-TAGE.json#2026-12-08/mitarbeiter/7",
+      "DREHBUCH-14-TAGE.json#2026-12-08/mitarbeiter/8",
+      "DREHBUCH-14-TAGE.json#2026-12-08/mitarbeiter/9",
+      "DREHBUCH-14-TAGE.json#2026-11-26/mitarbeiter/18",
+      "DREHBUCH-14-TAGE.json#2026-11-26/mitarbeiter/20",
+      "DREHBUCH-14-TAGE.json#2026-11-26/mitarbeiter/21",
+      "DREHBUCH-14-TAGE.json#2026-11-28/mitarbeiter/27",
+      "DREHBUCH-14-TAGE.json#2026-11-29/mitarbeiter/22",
+      "DREHBUCH-14-TAGE.json#2026-11-30/mitarbeiter/23",
+      "DREHBUCH-14-TAGE.json#2026-12-01/mitarbeiter/19",
+      "DREHBUCH-14-TAGE.json#2026-12-09/mitarbeiter/4"
+     ]
+    },
+    {
+     "view": "stunden",
+     "label": "Stunden",
+     "gruppe": "MA-TABBAR",
+     "komponente": "MaStunden",
+     "datei": "src/legacy/App.jsx (MaStunden ligne 20607)",
+     "renderZeile": "src/legacy/App.jsx:19514",
+     "funktionell": true,
+     "befund": "",
+     "kannSchreiben": [],
+     "nurLesen": "Lecture seule, sans aucun montant (cahier §23) : Netto-Arbeitsstunden du mois et total, Verlauf par Tag / Woche / Monat, courbe des heures par semaine, Urlaubsanspruch, Genommen, Übertrag (verfällt 30.03.), Resturlaub verfügbar, Stundenkonto (Wochen × Ziel). L'Urlaubskonto vient de useVerwaltung() → verwaltungRepository.uebersicht (src/legacy/App.jsx:20610) : non vérifié si le serveur ouvre state:verwaltung au compte mitarbeiter (RLS hors dépôt) ; lohn est, lui, fermé au compte mitarbeiter (src/modules/lohn/meineAbrechnungen.js:5-8).",
+     "verweigert": [],
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-26/mitarbeiter/31",
+      "DREHBUCH-14-TAGE.json#2026-11-29/mitarbeiter/23",
+      "DREHBUCH-14-TAGE.json#2026-11-29/mitarbeiter/25",
+      "DREHBUCH-14-TAGE.json#2026-12-09/mitarbeiter/4"
+     ]
+    },
+    {
+     "view": "chat",
+     "label": "Chat",
+     "gruppe": "MA-TABBAR",
+     "komponente": "MaChat (avec MaChatSchichten pour le segment Schichten et MaAnschlaege pour le Schwarzes Brett)",
+     "datei": "src/legacy/App.jsx (MaChat ligne 20771) ; src/modules/chat/components/MaChatSchichten.jsx ; src/modules/anschlaege/components/MaAnschlaege.jsx",
+     "renderZeile": "src/legacy/App.jsx:19515",
+     "funktionell": true,
+     "befund": "",
+     "kannSchreiben": [
+      {
+       "tor": "chatRepository.senden",
+       "was": "Écrire dans le chat de Schicht (groupe ou privé, pièce jointe) : src/modules/chat/components/MaChatSchichten.jsx:363 via src/modules/chat/hooks.js:46"
+      },
+      {
+       "tor": "chatRepository.nachrichtBearbeiten",
+       "was": "Corriger son message pendant 30 minutes (MaChatSchichten.jsx:302, hooks.js:56)"
+      },
+      {
+       "tor": "chatRepository.nachrichtZuruecknehmen",
+       "was": "Retirer son message avec un motif obligatoire, il reste marqué « Gelöscht » (MaChatSchichten.jsx:324, hooks.js:62)"
+      },
+      {
+       "tor": "chatRepository.alsGelesen",
+       "was": "Quitter la lecture d'un fil à l'ouverture (MaChatSchichten.jsx:288)"
+      },
+      {
+       "tor": "chatRepository.lesungZuruecknehmen",
+       "was": "Remettre un fil en non lu (MaChatSchichten.jsx:428, hooks.js:68)"
+      },
+      {
+       "tor": "anschlaegeRepository.alsGelesen",
+       "was": "« gelesen & verstanden ✓ » sur un avis du Schwarzes Brett (MaAnschlaege.jsx:140, anschlaege/hooks.js:157)"
+      },
+      {
+       "tor": "anschlaegeRepository.lesungZuruecknehmen",
+       "was": "Retirer sa lecture par erreur avec un motif obligatoire (MaAnschlaege.jsx:46, anschlaege/hooks.js:194)"
+      }
+     ],
+     "nurLesen": "Segment Schichten : fils de groupe et privés de ses Schichten, non lus, pièces jointes, fils archivés ; segment Disposition : fil par thème (Allgemein, Problem, Lohn, Kraftstoff, Material, LN, src/lib/roles.js:1007) avec les réponses de la Disposition ; Schwarzes Brett : avis ciblés, « Geändert am … bitte erneut lesen ». Écritures SANS porte de tore.json : le fil Disposition s'écrit dans state:msgs par setMsgs (src/legacy/App.jsx:20793 et setMsgs :1928), édition et suppression sous 30 minutes sans motif (:20830).",
+     "verweigert": [
+      {
+       "tor": "chatRepository.nachrichtBearbeiten",
+       "bereich": "nachrichten",
+       "motif": "Réponse { verboten } : nichtMeins (le message d'un autre), fensterAbgelaufen (plus de 30 minutes), archiviert, zurueckgezogen, nurLesen (src/modules/chat/logic.js:737-752, fenêtre BEARBEITEN_FENSTER_MIN à :725) ; l'écran ne sait dire que archiviert ou nurLesen (MaChatSchichten.jsx:298)"
+      },
+      {
+       "tor": "chatRepository.nachrichtZuruecknehmen",
+       "bereich": "nachrichten",
+       "motif": "Même verdict darfBearbeiten (src/modules/chat/logic.js:737-752), le message d'un autre homme et la fenêtre de 30 minutes sont refusés"
+      },
+      {
+       "tor": "chatRepository.senden",
+       "bereich": "nachrichten",
+       "motif": "Nur-Ansicht, im Namen des Mitarbeiters wird hier nichts gespeichert. (MA_ANSICHT_SPERRWORT, src/lib/roles.js:786, drapeau nurLesen posé à src/legacy/App.jsx:19075) ; garde : `if (nurLesen || …) return` src/modules/chat/components/MaChatSchichten.jsx:331, champ Disposition désactivé avec le mot src/legacy/App.jsx:20835-20836"
+      },
+      {
+       "tor": "chatRepository.alsGelesen",
+       "bereich": "nachrichten",
+       "motif": "Vue empruntée : aucune quittance de lecture au nom de l'homme, `if (nurLesen) return` (src/modules/chat/components/MaChatSchichten.jsx:288 ; règle src/lib/roles.js:742-745, grund fremde_augen)"
+      },
+      {
+       "tor": "anschlaegeRepository.alsGelesen",
+       "bereich": "lesequittung",
+       "motif": "Vue empruntée : `quittiert` est faux (src/lib/roles.js:742-745), ni « gelesen & verstanden » ni le retrait ne sont rendus (src/modules/anschlaege/components/MaAnschlaege.jsx:134 et :140)"
+      }
+     ],
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-26/mitarbeiter/19",
+      "DREHBUCH-14-TAGE.json#2026-11-27/mitarbeiter/25",
+      "DREHBUCH-14-TAGE.json#2026-11-28/mitarbeiter/19",
+      "DREHBUCH-14-TAGE.json#2026-11-30/mitarbeiter/17",
+      "DREHBUCH-14-TAGE.json#2026-12-02/mitarbeiter/19",
+      "DREHBUCH-14-TAGE.json#2026-12-03/mitarbeiter/17",
+      "DREHBUCH-14-TAGE.json#2026-12-05/mitarbeiter/17",
+      "DREHBUCH-14-TAGE.json#2026-12-08/mitarbeiter/13",
+      "DREHBUCH-14-TAGE.json#2026-11-28/mitarbeiter/18",
+      "DREHBUCH-14-TAGE.json#2026-11-29/mitarbeiter/19",
+      "DREHBUCH-14-TAGE.json#2026-11-29/mitarbeiter/25",
+      "DREHBUCH-14-TAGE.json#2026-12-05/mitarbeiter/19",
+      "DREHBUCH-14-TAGE.json#2026-12-09/mitarbeiter/4"
+     ]
+    },
+    {
+     "view": "material",
+     "label": "Material",
+     "gruppe": "MA-TABBAR",
+     "komponente": "MaterialMaBereich (avec MaMaterialSheet et MaterialScan)",
+     "datei": "src/modules/material/components/MaterialMaBereich.jsx",
+     "renderZeile": "src/legacy/App.jsx:19546",
+     "funktionell": true,
+     "befund": "",
+     "kannSchreiben": [
+      {
+       "tor": "materialRepository.bewegungBuchen",
+       "was": "Scanner le QR et « Mitnehmen » (Ausgabe sur une de ses Baustellen) : src/modules/material/components/MaterialMaBereich.jsx:514"
+      },
+      {
+       "tor": "materialRepository.rueckgabeEinreichen",
+       "was": "« Zurückbringen » avec photo obligatoire, la Rückgabe part en Prüfung : src/modules/material/components/MaterialMaBereich.jsx:520-524"
+      },
+      {
+       "tor": "materialRepository.uebergabeBestaetigen",
+       "was": "Confirmer la réception d'une Übergabe au lieu d'engagement : annehmen, teilweise ou ablehnen avec motif (MaterialMaBereich.jsx:296, :326, :362)"
+      }
+     ],
+     "nurLesen": "Mein Material : positions encore chez lui, pièces par chantier, Rückgaben en Prüfung, historique de ses mouvements avec photos et statut (Storno, fehlgeschlagen, akzeptiert/abgelehnt), badge d'onglet maMatOffen (src/legacy/App.jsx:19421), Übergaben à confirmer.",
+     "verweigert": [
+      {
+       "tor": "planungRepository.writeWeekZusammengefuehrt",
+       "bereich": "plan",
+       "motif": "Keine Berechtigung: Rolle „mitarbeiter“ hat kein Schreibrecht „Einsatztabelle“, den Plan schreibt die Einsatzplanung (src/data/repositories/planung.js:603 via planRechtFehler :583, appelé à :807). L'écran l'expose : quand il prend une quantité différente de celle du plan, MaterialMaBereich.jsx:517 appelle onPlanMengeAendern → updateWeek (src/legacy/App.jsx:2372) → saveT (:2327). Voir fehlerDerApp."
+      },
+      {
+       "tor": "planungRepository.writeWeek",
+       "bereich": "plan",
+       "motif": "Même garde planRechtFehler (src/data/repositories/planung.js:583-603, writeWeek à :789), même chemin updateWeek"
+      },
+      {
+       "tor": "materialRepository.bewegungBuchen",
+       "bereich": "material",
+       "motif": "Diese Menge ist nicht im Lager verfügbar (src/modules/material/repository.js:720) ; Diese Baustelle existiert nicht mehr in der Einsatzplanung (:706) ; Empfänger ist auf dieser Baustelle nicht eingeplant, ein Grund ist Pflicht (:717)"
+      },
+      {
+       "tor": "materialRepository.rueckgabeEinreichen",
+       "bereich": "material",
+       "motif": "Foto der Rückgabe ist Pflicht (src/modules/material/components/MaterialMaBereich.jsx:520)"
+      },
+      {
+       "tor": "materialRepository.bewegungBuchen",
+       "bereich": "material",
+       "motif": "Nur-Ansicht, im Namen des Mitarbeiters wird hier nichts gespeichert. (MA_ANSICHT_SPERRWORT, src/lib/roles.js:786, drapeau nurLesen posé à src/legacy/App.jsx:19075) ; garde : bouton QR désactivé src/modules/material/components/MaterialMaBereich.jsx:183-186 et `if (nurLesen) return toast(…)` dans buchen :508"
+      },
+      {
+       "tor": "materialRepository.uebergabeBestaetigen",
+       "bereich": "material",
+       "motif": "Nur-Ansicht, im Namen des Mitarbeiters wird hier nichts gespeichert. (MA_ANSICHT_SPERRWORT, src/lib/roles.js:786, drapeau nurLesen posé à src/legacy/App.jsx:19075) ; garde : boutons Übergabe `disabled={nurLesen}` et `if(nurLesen)return` src/modules/material/components/MaterialMaBereich.jsx:290-292, :299-301, :339-342"
+      }
+     ],
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-12-03/mitarbeiter/15",
+      "DREHBUCH-14-TAGE.json#2026-12-03/mitarbeiter/16",
+      "DREHBUCH-14-TAGE.json#2026-12-07/mitarbeiter/13",
+      "DREHBUCH-14-TAGE.json#2026-12-08/mitarbeiter/10",
+      "DREHBUCH-14-TAGE.json#2026-12-08/mitarbeiter/11",
+      "DREHBUCH-14-TAGE.json#2026-12-09/mitarbeiter/0",
+      "DREHBUCH-14-TAGE.json#2026-12-09/mitarbeiter/1",
+      "DREHBUCH-14-TAGE.json#2026-12-09/mitarbeiter/2",
+      "DREHBUCH-14-TAGE.json#2026-11-28/mitarbeiter/20",
+      "DREHBUCH-14-TAGE.json#2026-11-29/mitarbeiter/25",
+      "DREHBUCH-14-TAGE.json#2026-11-30/mitarbeiter/22",
+      "DREHBUCH-14-TAGE.json#2026-12-02/mitarbeiter/20",
+      "DREHBUCH-14-TAGE.json#2026-12-09/mitarbeiter/4"
+     ]
+    },
+    {
+     "view": "antr",
+     "label": "Anträge",
+     "gruppe": "MA-TABBAR",
+     "komponente": "MaAntraege (avec AntragModal, KraftstoffBereich, MaSonstigeAntraege, SakraLnBereich, MaStellungnahme, MaNkErklaerungen)",
+     "datei": "src/legacy/App.jsx (MaAntraege ligne 20853, AntragModal 21301, submit 19160) ; src/modules/kraftstoff/components/KraftstoffBereich.jsx ; src/modules/antraege/components/MaSonstigeAntraege.jsx ; src/modules/ln/components/SakraLnBereich.jsx ; src/modules/notation/components/MaStellungnahme.jsx ; src/modules/audit/components/MaNkErklaerungen.jsx",
+     "renderZeile": "src/legacy/App.jsx:19526",
+     "funktionell": true,
+     "befund": "",
+     "kannSchreiben": [
+      {
+       "tor": "abwesenheitTor.erfassen",
+       "was": "Urlaub (Art Urlaub / Unbezahlt frei / Fortbildung / Sonstiges), Krankmeldung (+ AU facultative), Gespräch anfragen, Sonstiger Antrag : submit src/legacy/App.jsx:19160, porte à :19223 (classée lecture dans tore.json mais elle écrit state:antraege)"
+      },
+      {
+       "tor": "notificationsRepository.sende",
+       "was": "Cloche antrag_neu vers le décideur : krank → einsatzleiter, urlaub et vorschuss → verwaltung, lohn, teamleiter, chefin, sonstige → teamleiter (src/legacy/App.jsx:19244-19258)"
+      },
+      {
+       "tor": "sonstigeAntraegeRepository.antragStellen",
+       "was": "Schicht-Tausch (avec Kollege nommé) et Vorschuss : MaSonstigeAntraege.jsx:176 → src/modules/antraege/repository.js:263"
+      },
+      {
+       "tor": "sonstigeAntraegeRepository.tauschKollegeAntwort",
+       "was": "Répondre ja/nein (nein avec motif) à une demande de Tausch d'un collègue : MaSonstigeAntraege.jsx:311 → antraege/repository.js:408"
+      },
+      {
+       "tor": "sonstigeAntraegeRepository.tauschZurueckziehen",
+       "was": "Retirer sa propre demande de Tausch avec motif : MaSonstigeAntraege.jsx:339 → antraege/repository.js:986"
+      },
+      {
+       "tor": "sonstigeAntraegeRepository.checkinBuchen",
+       "was": "Check-in « Ich bin vor Ort » sur une Schicht de la semaine : MaSonstigeAntraege.jsx:45 → antraege/repository.js:1427"
+      },
+      {
+       "tor": "kraftstoffRepository.einreichen",
+       "was": "Neue Kraftstoff-Anfrage (Stepper 5 étapes, Schicht du jour proposée ou motif hors planning de la liste fermée) : KraftstoffAnfrage.jsx:377"
+      },
+      {
+       "tor": "kraftstoffRepository.tuevAbweisen",
+       "was": "Procès-verbal du refus d'un véhicule sans TÜV valable, cloche au Fuhrpark : KraftstoffAnfrage.jsx:262"
+      },
+      {
+       "tor": "kraftstoffRepository.belegEinreichen",
+       "was": "Tankbeleg einreichen (photo, montant) : MeineAnfragen.jsx:413 (BelegUpload)"
+      },
+      {
+       "tor": "kraftstoffRepository.belegErgaenzen",
+       "was": "Tankbeleg nachreichen, un second ticket ne remplace jamais le premier : MeineAnfragen.jsx:454"
+      },
+      {
+       "tor": "kraftstoffRepository.chatSenden",
+       "was": "Répondre dans le fil du Tankbeleg : MeineAnfragen.jsx:419 → TransaktionsChat.jsx:45"
+      },
+      {
+       "tor": "lnRepository.einreichen",
+       "was": "Sakra (ou toute l'équipe sans Sakra) : déposer le Leistungsnachweis d'un Leistungszeitraum : SakraLnBereich.jsx:75 → ln/hooks.js:75"
+      },
+      {
+       "tor": "lnRepository.entfernen",
+       "was": "Sakra : retirer un LN déposé, avec motif obligatoire : SakraLnBereich.jsx:132 → ln/repository.js:288"
+      },
+      {
+       "tor": "kanalRepository.senden",
+       "was": "Sakra : écrire dans le canal des Sakras avec le LN-Manager : src/modules/ln/components/SakraKanal.jsx:49"
+      },
+      {
+       "tor": "kanalRepository.alsGelesen",
+       "was": "Sakra : quittance de lecture du canal à l'ouverture : SakraKanal.jsx:30"
+      },
+      {
+       "tor": "notationRepository.stellungnahmeAntworten",
+       "was": "Donner sa version quand une Stellungnahme est demandée : src/modules/notation/components/MaStellungnahme.jsx:89 → notation/hooks.js:105"
+      },
+      {
+       "tor": "nichtkonformitaetenRepository.erklaerungAbgeben",
+       "was": "Donner son explication à une question de l'analyse qualité, sans sanction : src/modules/audit/components/MaNkErklaerungen.jsx:37"
+      }
+     ],
+     "nurLesen": "Liste de ses Anträge avec statut (eingereicht, genehmigt, abgelehnt, Rückfrage…), pastille 📎 AU, Réclamations de LN ouvertes (« Leistungsnachweis angefordert »), solde et Belege Kraftstoff (Meine Anfragen), ligne « Meine Woche » (estimation, décaissé, reste, hors planning), TAUSCH-ANFRAGEN AN MICH dans le Bereich Schicht-Tausch, Check-in déjà fait, cartes Stellungnahme et Erklärung quand elles existent. Brouillon Kraftstoff gardé sur l'appareil (KraftstoffAnfrage.jsx:74). VerbrauchMeineWoche calcule sa ligne à partir de sa seule fiche et de ses seules Anfragen (src/modules/kraftstoff/components/VerbrauchMeineWoche.jsx:34-39).",
+     "verweigert": [
+      {
+       "tor": "sonstigeAntraegeRepository.tauschKollegeAntwort",
+       "bereich": "antraege",
+       "motif": "Nur der angefragte Kollege kann zusagen oder ablehnen (src/modules/antraege/repository.js:415) ; Diese Anfrage wartet nicht mehr auf dich (:416) : répondre pour un autre homme est refusé"
+      },
+      {
+       "tor": "sonstigeAntraegeRepository.tauschZurueckziehen",
+       "bereich": "antraege",
+       "motif": "nur der Antragsteller oder die zuständige Stelle zieht diesen Antrag zurück (src/modules/antraege/repository.js:1000) ; dieser Antrag lässt sich nicht mehr zurückziehen, die Entscheidung läuft bereits (:1002)"
+      },
+      {
+       "tor": "notationRepository.stellungnahmeAntworten",
+       "bereich": "notation",
+       "motif": "Mitarbeiter ist in dieser Stellungnahme nicht genannt (src/modules/notation/repository.js:656)"
+      },
+      {
+       "tor": "nichtkonformitaetenRepository.erklaerungAbgeben",
+       "bereich": "nichtkonformitaet_melden",
+       "motif": "Diese Frage ist an eine andere Person gerichtet. (src/lib/audit/nichtkonformitaeten.js:125, jugé par darfErklaerungAbgeben :160-167 sur la personne de la session) ; Diese Frage ist bereits beantwortet. (:127)"
+      },
+      {
+       "tor": "kraftstoffRepository.einreichen",
+       "bereich": "kraftstoff",
+       "motif": "Kraftstoff-Anfrage ohne Mitarbeiter, es gibt niemanden, an den ausgezahlt wird (src/modules/kraftstoff/repository.js:535) ; la liste fermée des motifs hors planning et « Sonstiges » exigent un mot (motivFehler :550-551)"
+      },
+      {
+       "tor": "lnRepository.entfernen",
+       "bereich": "ln",
+       "motif": "Grund ist Pflicht (src/modules/ln/repository.js:294)"
+      },
+      {
+       "tor": "abwesenheitTor.erfassen",
+       "bereich": "aucun (porte ohne torWache)",
+       "motif": "Nur-Ansicht, im Namen des Mitarbeiters wird hier nichts gespeichert. (MA_ANSICHT_SPERRWORT, src/lib/roles.js:786, drapeau nurLesen posé à src/legacy/App.jsx:19075) ; garde : `if(nurLesen)return sperrHinweis()` dans submit src/legacy/App.jsx:19166 et boutons Urlaub / Krank / Gespräch / Sonstiger `gesperrt` :20903-20910"
+      },
+      {
+       "tor": "sonstigeAntraegeRepository.antragStellen",
+       "bereich": "antraege",
+       "motif": "Nur-Ansicht, im Namen des Mitarbeiters wird hier nichts gespeichert. (MA_ANSICHT_SPERRWORT, src/lib/roles.js:786, drapeau nurLesen posé à src/legacy/App.jsx:19075) ; garde : MaSonstigeAntraege reçoit nurLesen (src/legacy/App.jsx:20892)"
+      },
+      {
+       "tor": "sonstigeAntraegeRepository.checkinBuchen",
+       "bereich": "antraege",
+       "motif": "Nur-Ansicht, im Namen des Mitarbeiters wird hier nichts gespeichert. (MA_ANSICHT_SPERRWORT, src/lib/roles.js:786, drapeau nurLesen posé à src/legacy/App.jsx:19075) ; garde : MaSonstigeAntraege reçoit nurLesen (src/legacy/App.jsx:20892)"
+      },
+      {
+       "tor": "kraftstoffRepository.einreichen",
+       "bereich": "kraftstoff",
+       "motif": "Nur-Ansicht, im Namen des Mitarbeiters wird hier nichts gespeichert. (MA_ANSICHT_SPERRWORT, src/lib/roles.js:786, drapeau nurLesen posé à src/legacy/App.jsx:19075) ; garde : onglet « Neue Anfrage » `disabled={nurLesen}` src/modules/kraftstoff/components/KraftstoffBereich.jsx:29"
+      },
+      {
+       "tor": "kraftstoffRepository.belegEinreichen",
+       "bereich": "kraftstoff",
+       "motif": "Nur-Ansicht, im Namen des Mitarbeiters wird hier nichts gespeichert. (MA_ANSICHT_SPERRWORT, src/lib/roles.js:786, drapeau nurLesen posé à src/legacy/App.jsx:19075) ; garde : « Beleg fehlt » sans upload src/modules/kraftstoff/components/MeineAnfragen.jsx:414"
+      },
+      {
+       "tor": "lnRepository.einreichen",
+       "bereich": "ln",
+       "motif": "Nur-Ansicht, im Namen des Mitarbeiters wird hier nichts gespeichert. (MA_ANSICHT_SPERRWORT, src/lib/roles.js:786, drapeau nurLesen posé à src/legacy/App.jsx:19075) ; garde : SakraLnBereich reçoit nurLesen (src/legacy/App.jsx:20887)"
+      }
+     ],
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-26/mitarbeiter/1",
+      "DREHBUCH-14-TAGE.json#2026-11-26/mitarbeiter/16",
+      "DREHBUCH-14-TAGE.json#2026-11-27/mitarbeiter/4",
+      "DREHBUCH-14-TAGE.json#2026-11-27/mitarbeiter/8",
+      "DREHBUCH-14-TAGE.json#2026-11-30/mitarbeiter/12",
+      "DREHBUCH-14-TAGE.json#2026-11-27/mitarbeiter/11",
+      "DREHBUCH-14-TAGE.json#2026-11-30/mitarbeiter/5",
+      "DREHBUCH-14-TAGE.json#2026-12-01/mitarbeiter/4",
+      "DREHBUCH-14-TAGE.json#2026-12-01/mitarbeiter/6",
+      "DREHBUCH-14-TAGE.json#2026-12-01/mitarbeiter/11",
+      "DREHBUCH-14-TAGE.json#2026-12-01/mitarbeiter/14",
+      "DREHBUCH-14-TAGE.json#2026-12-01/mitarbeiter/15",
+      "DREHBUCH-14-TAGE.json#2026-12-02/mitarbeiter/1",
+      "DREHBUCH-14-TAGE.json#2026-12-02/mitarbeiter/7",
+      "DREHBUCH-14-TAGE.json#2026-12-02/mitarbeiter/8",
+      "DREHBUCH-14-TAGE.json#2026-12-02/mitarbeiter/11",
+      "DREHBUCH-14-TAGE.json#2026-12-04/mitarbeiter/0",
+      "DREHBUCH-14-TAGE.json#2026-12-04/mitarbeiter/2",
+      "DREHBUCH-14-TAGE.json#2026-12-04/mitarbeiter/11",
+      "DREHBUCH-14-TAGE.json#2026-12-07/mitarbeiter/3",
+      "DREHBUCH-14-TAGE.json#2026-11-27/mitarbeiter/17",
+      "DREHBUCH-14-TAGE.json#2026-11-27/mitarbeiter/18",
+      "DREHBUCH-14-TAGE.json#2026-11-27/mitarbeiter/19",
+      "DREHBUCH-14-TAGE.json#2026-11-27/mitarbeiter/20",
+      "DREHBUCH-14-TAGE.json#2026-11-27/mitarbeiter/21",
+      "DREHBUCH-14-TAGE.json#2026-11-27/mitarbeiter/22",
+      "DREHBUCH-14-TAGE.json#2026-11-27/mitarbeiter/23",
+      "DREHBUCH-14-TAGE.json#2026-11-28/mitarbeiter/14",
+      "DREHBUCH-14-TAGE.json#2026-11-28/mitarbeiter/15",
+      "DREHBUCH-14-TAGE.json#2026-11-28/mitarbeiter/16",
+      "DREHBUCH-14-TAGE.json#2026-11-28/mitarbeiter/17",
+      "DREHBUCH-14-TAGE.json#2026-11-29/mitarbeiter/15",
+      "DREHBUCH-14-TAGE.json#2026-11-29/mitarbeiter/16",
+      "DREHBUCH-14-TAGE.json#2026-11-29/mitarbeiter/17",
+      "DREHBUCH-14-TAGE.json#2026-12-01/mitarbeiter/16",
+      "DREHBUCH-14-TAGE.json#2026-12-01/mitarbeiter/17",
+      "DREHBUCH-14-TAGE.json#2026-12-01/mitarbeiter/18",
+      "DREHBUCH-14-TAGE.json#2026-12-02/mitarbeiter/15",
+      "DREHBUCH-14-TAGE.json#2026-12-02/mitarbeiter/16",
+      "DREHBUCH-14-TAGE.json#2026-12-02/mitarbeiter/17",
+      "DREHBUCH-14-TAGE.json#2026-12-04/mitarbeiter/12",
+      "DREHBUCH-14-TAGE.json#2026-12-04/mitarbeiter/13",
+      "DREHBUCH-14-TAGE.json#2026-12-04/mitarbeiter/14",
+      "DREHBUCH-14-TAGE.json#2026-12-05/mitarbeiter/15",
+      "DREHBUCH-14-TAGE.json#2026-12-05/mitarbeiter/16",
+      "DREHBUCH-14-TAGE.json#2026-12-06/mitarbeiter/14",
+      "DREHBUCH-14-TAGE.json#2026-12-07/mitarbeiter/14",
+      "DREHBUCH-14-TAGE.json#2026-11-30/mitarbeiter/15",
+      "DREHBUCH-14-TAGE.json#2026-12-07/mitarbeiter/0",
+      "DREHBUCH-14-TAGE.json#2026-12-07/mitarbeiter/1",
+      "DREHBUCH-14-TAGE.json#2026-12-07/mitarbeiter/4",
+      "DREHBUCH-14-TAGE.json#2026-12-07/mitarbeiter/5",
+      "DREHBUCH-14-TAGE.json#2026-12-07/mitarbeiter/6",
+      "DREHBUCH-14-TAGE.json#2026-12-07/mitarbeiter/7",
+      "DREHBUCH-14-TAGE.json#2026-12-07/mitarbeiter/8",
+      "DREHBUCH-14-TAGE.json#2026-12-07/mitarbeiter/9",
+      "DREHBUCH-14-TAGE.json#2026-12-07/mitarbeiter/10",
+      "DREHBUCH-14-TAGE.json#2026-12-07/mitarbeiter/11",
+      "DREHBUCH-14-TAGE.json#2026-12-07/mitarbeiter/12",
+      "DREHBUCH-14-TAGE.json#2026-12-08/mitarbeiter/1",
+      "DREHBUCH-14-TAGE.json#2026-12-08/mitarbeiter/2",
+      "DREHBUCH-14-TAGE.json#2026-12-08/mitarbeiter/3",
+      "DREHBUCH-14-TAGE.json#2026-11-26/mitarbeiter/18",
+      "DREHBUCH-14-TAGE.json#2026-11-26/mitarbeiter/22",
+      "DREHBUCH-14-TAGE.json#2026-11-26/mitarbeiter/23",
+      "DREHBUCH-14-TAGE.json#2026-11-27/mitarbeiter/24",
+      "DREHBUCH-14-TAGE.json#2026-11-27/mitarbeiter/27",
+      "DREHBUCH-14-TAGE.json#2026-11-27/mitarbeiter/28",
+      "DREHBUCH-14-TAGE.json#2026-11-27/mitarbeiter/29",
+      "DREHBUCH-14-TAGE.json#2026-11-27/mitarbeiter/32",
+      "DREHBUCH-14-TAGE.json#2026-11-27/mitarbeiter/34",
+      "DREHBUCH-14-TAGE.json#2026-11-28/mitarbeiter/18",
+      "DREHBUCH-14-TAGE.json#2026-11-28/mitarbeiter/21",
+      "DREHBUCH-14-TAGE.json#2026-11-28/mitarbeiter/23",
+      "DREHBUCH-14-TAGE.json#2026-11-29/mitarbeiter/25",
+      "DREHBUCH-14-TAGE.json#2026-12-01/mitarbeiter/19",
+      "DREHBUCH-14-TAGE.json#2026-12-01/mitarbeiter/21",
+      "DREHBUCH-14-TAGE.json#2026-12-02/mitarbeiter/18",
+      "DREHBUCH-14-TAGE.json#2026-12-04/mitarbeiter/15",
+      "DREHBUCH-14-TAGE.json#2026-12-08/mitarbeiter/12",
+      "DREHBUCH-14-TAGE.json#2026-12-09/mitarbeiter/4"
+     ]
+    },
+    {
+     "view": "profil",
+     "label": "Profil",
+     "gruppe": "MA-TABBAR",
+     "komponente": "MaProfil (avec MaFahrzeugPanel, MaUnterkunftPanel, MaFahrgemeinschaftPanel, PushOptIn)",
+     "datei": "src/legacy/App.jsx (MaProfil ligne 20944, MaFahrzeugPanel 19775, MaUnterkunftPanel 19590, MaFahrgemeinschaftPanel 19653) ; src/modules/notifications/components/PushOptIn.jsx ; src/modules/fuhrpark/components/FahrzeugProtokollSheet.jsx",
+     "renderZeile": "src/legacy/App.jsx:19548",
+     "funktionell": true,
+     "befund": "",
+     "kannSchreiben": [
+      {
+       "tor": "fuhrparkRepository.protokollAnlegen",
+       "was": "Mein Fahrzeug : Übernahme / Rückgabe avec protocole signé sur le téléphone (FahrzeugProtokollSheet.jsx:73, ouvert à src/legacy/App.jsx:19895)"
+      },
+      {
+       "tor": "fuhrparkRepository.panneMelden",
+       "was": "Panne melden avec description obligatoire, le Fuhrpark est prévenu (src/legacy/App.jsx:19806 → fuhrpark/hooks.js:95)"
+      },
+      {
+       "tor": "fuhrparkRepository.fahrzeugAnfrageStellen",
+       "was": "Fahrzeug anfragen (véhicule facultatif, motif obligatoire) : src/legacy/App.jsx:19831 → fuhrpark/hooks.js:71"
+      },
+      {
+       "tor": "notificationsRepository.sende",
+       "was": "Meine Unterkunft › Problem melden : unterkunftProblemMelden prévient unterkunft, verwaltung, einsatzleiter (src/legacy/App.jsx:19606 → src/modules/unterkunft/repository.js:2040-2048)"
+      },
+      {
+       "tor": "fahrgemeinschaftenRepository.empfangBestaetigen",
+       "was": "« Ich komme » sur une Fahrgemeinschaft confirmée (src/legacy/App.jsx:19716)"
+      },
+      {
+       "tor": "fahrgemeinschaftenRepository.empfangZurueckziehen",
+       "was": "« Doch nicht mitfahren » avec motif obligatoire, le Fahrer est prévenu (src/legacy/App.jsx:19745)"
+      },
+      {
+       "tor": "fahrgemeinschaftenRepository.mitfahrtAbsagen",
+       "was": "« Nicht mitfahren » avec motif (src/legacy/App.jsx:19765)"
+      },
+      {
+       "tor": "fgProblemRepository.melden",
+       "was": "Problem melden sur une Fahrgemeinschaft (src/legacy/App.jsx:19676 et :19760)"
+      },
+      {
+       "tor": "notificationsRepository.savePushSubscription",
+       "was": "Activer le Push de l'appareil (PushOptIn.jsx:40 → src/modules/notifications/push.js:228 et :244)"
+      }
+     ],
+     "nurLesen": "Profilfoto, MEINE LOHNABRECHNUNGEN (lues par la fonction serveur meine_lohnabrechnungen, src/modules/lohn/meineAbrechnungen.js:42), MEINE DATEN avec « Meine Angaben » (ses trous, jamais un rang), MEINE NACHWEISE, MEINE UNTERWEISUNGEN & SCHULUNGEN (lecture seule, ArbSchG §12, src/legacy/App.jsx:20991), ANZEIGE (thème, taille, police, sur CET appareil), langue, Geburtstag, Notfallkontakt, Verfügbarkeit 21 jours, Mein Fahrzeug, Meine Unterkunft (période, contact, jamais les finances), Meine Fahrgemeinschaft (jamais les adresses privées des autres). Écritures SANS porte de tore.json : Stammdaten de sa fiche (adresse de départ, téléphone, langue, Geburtstag, Notfallkontakt, setupOk) par setStammdaten qui dépose le blob Stammdaten entier (src/legacy/App.jsx:20958 → :2396 → src/lib/lohnsaetze.js:460, garde = RLS non lue ici), Nachweise (state:qualis, :21000), Verfügbarkeit (state:verf, :20960), Foto (sSet foto:<id>, :21024), mot de passe (supabase.auth.updateUser, :21033).",
+     "verweigert": [
+      {
+       "tor": "fahrgemeinschaftenRepository.empfangZurueckziehen",
+       "bereich": "fahrgemeinschaft",
+       "motif": "Für diese Person liegt keine Zusage vor. (src/modules/fahrgemeinschaft/repository.js:1194) : on ne retire que sa propre Zusage"
+      },
+      {
+       "tor": "fahrgemeinschaftenRepository.empfangBestaetigen",
+       "bereich": "fahrgemeinschaft",
+       "motif": "Wer bestätigt? / Fahrgemeinschaft nicht gefunden. (src/modules/fahrgemeinschaft/repository.js:1141-1148) ; la confirmation est écrite pour SA clé maId, jamais pour un autre passager"
+      },
+      {
+       "tor": "fuhrparkRepository.panneMelden",
+       "bereich": "fuhrpark",
+       "motif": "Nur-Ansicht, im Namen des Mitarbeiters wird hier nichts gespeichert. (MA_ANSICHT_SPERRWORT, src/lib/roles.js:786, drapeau nurLesen posé à src/legacy/App.jsx:19075) ; garde : `if(nurLesen)return toast(…)` src/legacy/App.jsx:19791 et bouton `gesperrt` :19850"
+      },
+      {
+       "tor": "fuhrparkRepository.fahrzeugAnfrageStellen",
+       "bereich": "fuhrpark",
+       "motif": "Nur-Ansicht, im Namen des Mitarbeiters wird hier nichts gespeichert. (MA_ANSICHT_SPERRWORT, src/lib/roles.js:786, drapeau nurLesen posé à src/legacy/App.jsx:19075) ; garde : src/legacy/App.jsx:19823 et boutons `gesperrt` :19851 et :19856"
+      },
+      {
+       "tor": "fuhrparkRepository.protokollAnlegen",
+       "bereich": "fuhrpark",
+       "motif": "Nur-Ansicht, im Namen des Mitarbeiters wird hier nichts gespeichert. (MA_ANSICHT_SPERRWORT, src/lib/roles.js:786, drapeau nurLesen posé à src/legacy/App.jsx:19075) ; garde : bouton « Rückgabe / Protokoll » `gesperrt` src/legacy/App.jsx:19849, pas de deep-link ?fz sous nurLesen :19783"
+      },
+      {
+       "tor": "fahrgemeinschaftenRepository.empfangBestaetigen",
+       "bereich": "fahrgemeinschaft",
+       "motif": "Nur-Ansicht, im Namen des Mitarbeiters wird hier nichts gespeichert. (MA_ANSICHT_SPERRWORT, src/lib/roles.js:786, drapeau nurLesen posé à src/legacy/App.jsx:19075) ; garde : src/legacy/App.jsx:19715, :19738 et :19751 (`if(nurLesen)return toast(…)`), MaFahrgemeinschaftPanel reçoit nurLesen :19560"
+      },
+      {
+       "tor": "fgProblemRepository.melden",
+       "bereich": "fahrgemeinschaft",
+       "motif": "Nur-Ansicht, im Namen des Mitarbeiters wird hier nichts gespeichert. (MA_ANSICHT_SPERRWORT, src/lib/roles.js:786, drapeau nurLesen posé à src/legacy/App.jsx:19075) ; garde : src/legacy/App.jsx:19669 (`if(nurLesen)return toast(…)` dans melden)"
+      },
+      {
+       "tor": "notificationsRepository.sende",
+       "bereich": "meldungen",
+       "motif": "Nur-Ansicht, im Namen des Mitarbeiters wird hier nichts gespeichert. (MA_ANSICHT_SPERRWORT, src/lib/roles.js:786, drapeau nurLesen posé à src/legacy/App.jsx:19075) ; garde : Problem melden Unterkunft : src/legacy/App.jsx:19599 et boutons `gesperrt` :19637 et :19643"
+      },
+      {
+       "tor": "notificationsRepository.savePushSubscription",
+       "bereich": "aucun (porte ohne torWache)",
+       "motif": "Vue empruntée : la section BENACHRICHTIGUNGEN et la section Passwort ne sont pas rendues du tout, `{!viewAs&&<Sec …>}` (src/legacy/App.jsx:21238 et :21240), la permission demandée serait celle du navigateur du visiteur"
+      }
+     ],
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-26/mitarbeiter/28",
+      "DREHBUCH-14-TAGE.json#2026-11-26/mitarbeiter/31",
+      "DREHBUCH-14-TAGE.json#2026-11-27/mitarbeiter/36",
+      "DREHBUCH-14-TAGE.json#2026-11-29/mitarbeiter/25",
+      "DREHBUCH-14-TAGE.json#2026-12-01/mitarbeiter/19",
+      "DREHBUCH-14-TAGE.json#2026-12-02/mitarbeiter/18",
+      "DREHBUCH-14-TAGE.json#2026-12-09/mitarbeiter/3",
+      "DREHBUCH-14-TAGE.json#2026-12-09/mitarbeiter/4"
+     ]
+    }
+   ],
+   "ohneMenue": [],
+   "tore": {
+    "offen": 0,
+    "zu": 20,
+    "ohneWache": 482,
+    "unaufgeloest": 0
+   },
+   "funktionen": [
+    {
+     "szenario": "BE|mitarbeiter|mitarbeiter-schicht-bestaetigen",
+     "funktion": "Plan › Schicht bestätigen / unsicher / ablehnen",
+     "result": "PASS",
+     "anker": "mitarbeiter-schicht-bestaetigen",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|mitarbeiter|mitarbeiter-ganze-woche",
+     "funktion": "Plan › Ganze Woche bestätigen",
+     "result": "PASS",
+     "anker": "mitarbeiter-ganze-woche",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|mitarbeiter|mitarbeiter-ist-zeit",
+     "funktion": "Plan › Ist-Zeit erfassen (et sa correction après clôture)",
+     "result": "PASS",
+     "anker": "mitarbeiter-ist-zeit",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|mitarbeiter|mitarbeiter-ln",
+     "funktion": "Plan › Leistungsnachweis hochladen / digital erfasst / entfernen",
+     "result": "PASS",
+     "anker": "mitarbeiter-ln",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|mitarbeiter|mitarbeiter-anwesenheit",
+     "funktion": "Plan › Anwesenheit melden (unterwegs / vor Ort / Feierabend)",
+     "result": "PASS",
+     "anker": "mitarbeiter-anwesenheit",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|mitarbeiter|mitarbeiter-sakra-team",
+     "funktion": "Plan › Team melden (Sakra)",
+     "result": "PASS",
+     "anker": "mitarbeiter-sakra-team",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|mitarbeiter|mitarbeiter-problem-melden",
+     "funktion": "Plan › Problem auf dieser Baustelle melden",
+     "result": "PASS",
+     "anker": "mitarbeiter-problem-melden",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|mitarbeiter|mitarbeiter-kann-nicht",
+     "funktion": "Plan › « Kann nicht — Einsatzleitung informieren » (Absage)",
+     "result": "PASS",
+     "anker": "mitarbeiter-kann-nicht",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|mitarbeiter|mitarbeiter-psa",
+     "funktion": "Plan › PSA & Kleidung — case « vollständig »",
+     "result": "PASS",
+     "anker": "mitarbeiter-psa",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|mitarbeiter|mitarbeiter-notfall",
+     "funktion": "Plan › Notfall (112, GF anrufen, Standort senden)",
+     "result": "PASS",
+     "anker": "mitarbeiter-notfall",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|mitarbeiter|mitarbeiter-wecker",
+     "funktion": "Plan › Wecker laden (.ics) & Browser-Erinnerung",
+     "result": "PASS",
+     "anker": "mitarbeiter-wecker",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|mitarbeiter|mitarbeiter-stunden",
+     "funktion": "Stunden › Verlauf & Urlaubskonto (lecture seule)",
+     "result": "PASS",
+     "anker": "mitarbeiter-stunden",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|mitarbeiter|mitarbeiter-chat-schicht",
+     "funktion": "Chat › Team-Chat par Schicht (groupe et privé)",
+     "result": "PASS",
+     "anker": "mitarbeiter-chat-schicht",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|mitarbeiter|mitarbeiter-chat-dispo",
+     "funktion": "Chat › Disposition-Chat (par thème)",
+     "result": "PASS",
+     "anker": "mitarbeiter-chat-dispo",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|mitarbeiter|mitarbeiter-schwarzes-brett",
+     "funktion": "Chat › Schwarzes Brett — lire et signer « gelesen & verstanden »",
+     "result": "PASS",
+     "anker": "mitarbeiter-schwarzes-brett",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|mitarbeiter|mitarbeiter-kraftstoff-anfrage",
+     "funktion": "Anträge › ⛽ Kraftstoff — Neue Anfrage (Stepper 5 étapes)",
+     "result": "PASS",
+     "anker": "mitarbeiter-kraftstoff-anfrage",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|mitarbeiter|mitarbeiter-kraftstoff-beleg",
+     "funktion": "Anträge › ⛽ Kraftstoff — Tankbeleg einreichen / nachreichen",
+     "result": "PASS",
+     "anker": "mitarbeiter-kraftstoff-beleg",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|mitarbeiter|mitarbeiter-urlaub",
+     "funktion": "Anträge › 🏖 Urlaub beantragen",
+     "result": "PASS",
+     "anker": "mitarbeiter-urlaub",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|mitarbeiter|mitarbeiter-krank",
+     "funktion": "Anträge › 🤒 Krankmeldung (+ AU-Bescheinigung)",
+     "result": "PASS",
+     "anker": "mitarbeiter-krank",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|mitarbeiter|mitarbeiter-gespraech",
+     "funktion": "Anträge › 💬 Gespräch anfragen",
+     "result": "PASS",
+     "anker": "mitarbeiter-gespraech",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|mitarbeiter|mitarbeiter-sonstige",
+     "funktion": "Anträge › 📝 Sonstiger Antrag",
+     "result": "PASS",
+     "anker": "mitarbeiter-sonstige",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|mitarbeiter|mitarbeiter-tausch",
+     "funktion": "Anträge › 🔄 Schicht-Tausch beantragen",
+     "result": "PASS",
+     "anker": "mitarbeiter-tausch",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|mitarbeiter|mitarbeiter-tausch-antwort",
+     "funktion": "Anträge › Répondre à une demande de Tausch d'un collègue",
+     "result": "PASS",
+     "anker": "mitarbeiter-tausch-antwort",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|mitarbeiter|mitarbeiter-vorschuss",
+     "funktion": "Anträge › 💶 Vorschuss beantragen",
+     "result": "PASS",
+     "anker": "mitarbeiter-vorschuss",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|mitarbeiter|mitarbeiter-checkin",
+     "funktion": "Anträge › 📍 Check-in « Ich bin vor Ort »",
+     "result": "PASS",
+     "anker": "mitarbeiter-checkin",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|mitarbeiter|mitarbeiter-material-qr",
+     "funktion": "Material › QR-Code scannen & mitnehmen",
+     "result": "PASS",
+     "anker": "mitarbeiter-material-qr",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|mitarbeiter|mitarbeiter-material-zurueck",
+     "funktion": "Material › Zurückbringen (ins Lager) — Foto Pflicht",
+     "result": "PASS",
+     "anker": "mitarbeiter-material-zurueck",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|mitarbeiter|mitarbeiter-material-uebergabe",
+     "funktion": "Material › Übergabe am Einsatzort bestätigen (annehmen / teilweise / ablehnen)",
+     "result": "PASS",
+     "anker": "mitarbeiter-material-uebergabe",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|mitarbeiter|mitarbeiter-foto",
+     "funktion": "Profil › Profilfoto ändern / entfernen",
+     "result": "PASS",
+     "anker": "mitarbeiter-foto",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|mitarbeiter|mitarbeiter-lohnabrechnung",
+     "funktion": "Profil › Lohnabrechnungen herunterladen",
+     "result": "PASS",
+     "anker": "mitarbeiter-lohnabrechnung",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|mitarbeiter|mitarbeiter-meine-daten",
+     "funktion": "Profil › Meine Daten — Startpunkt (adresse) & Telefon",
+     "result": "PASS",
+     "anker": "mitarbeiter-meine-daten",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|mitarbeiter|mitarbeiter-nachweise",
+     "funktion": "Profil › Nachweise (Sehtest, Tauglichkeit …) — réponse à un document demandé",
+     "result": "PASS",
+     "anker": "mitarbeiter-nachweise",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|mitarbeiter|mitarbeiter-sprache-notfall",
+     "funktion": "Profil › Sprache, Geburtstag & Notfallkontakt",
+     "result": "PASS",
+     "anker": "mitarbeiter-sprache-notfall",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|mitarbeiter|mitarbeiter-verfuegbarkeit",
+     "funktion": "Profil › Meine Verfügbarkeit — 21 prochains jours",
+     "result": "PASS",
+     "anker": "mitarbeiter-verfuegbarkeit",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|mitarbeiter|mitarbeiter-push",
+     "funktion": "Profil › Benachrichtigungen (Push)",
+     "result": "braucht Staging (500)",
+     "anker": "mitarbeiter-push",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|mitarbeiter|mitarbeiter-passwort",
+     "funktion": "Profil › Passwort ändern",
+     "result": "PASS",
+     "anker": "mitarbeiter-passwort",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|mitarbeiter|mitarbeiter-fahrzeug",
+     "funktion": "Profil › Mein Fahrzeug — Übernahme/Rückgabe, Panne, Fahrzeug anfragen",
+     "result": "PASS",
+     "anker": "mitarbeiter-fahrzeug",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|mitarbeiter|mitarbeiter-unterkunft",
+     "funktion": "Profil › Meine Unterkunft — Problem melden",
+     "result": "PASS",
+     "anker": "mitarbeiter-unterkunft",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|mitarbeiter|mitarbeiter-fahrgemeinschaft",
+     "funktion": "Profil › Meine Fahrgemeinschaft — Ich komme / Doch nicht / Kann nicht / Problem",
+     "result": "PASS",
+     "anker": "mitarbeiter-fahrgemeinschaft",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|mitarbeiter|mitarbeiter-cloche",
+     "funktion": "Cloche › Bestätigen/Ablehnen directement depuis la notification",
+     "result": "PASS",
+     "anker": "mitarbeiter-cloche",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|mitarbeiter|mitarbeiter-connexion",
+     "funktion": "Connexion & langue — écran de départ",
+     "result": "PASS",
+     "anker": "mitarbeiter-connexion",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|mitarbeiter|mitarbeiter-erstlogin · H2|mitarbeiter|mitarbeiter-erstlogin",
+     "funktion": "FirstLogin — premier démarrage (assistant de bienvenue)",
+     "result": "PASS",
+     "anker": "mitarbeiter-erstlogin",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|mitarbeiter|mitarbeiter-sans-fiche · H2|mitarbeiter|mitarbeiter-sans-fiche",
+     "funktion": "Compte sans fiche — « Kein Mitarbeiter-Datensatz »",
+     "result": "PASS",
+     "anker": "mitarbeiter-sans-fiche",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|mitarbeiter|mitarbeiter-hors-ligne",
+     "funktion": "Hors ligne — la file d'attente qui ne perd rien",
+     "result": "PASS",
+     "anker": "mitarbeiter-hors-ligne",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|mitarbeiter|mitarbeiter-neue-version",
+     "funktion": "Neue Version : la mise à jour sans geste (service worker)",
+     "result": "PASS",
+     "anker": "mitarbeiter-neue-version",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "U|kontrolle-vorbereiten|kontrolle-vorbereiten-r1",
+     "funktion": "Kontrolle vorbereiten › Depuis akte.kontrolle-vorbereiten",
+     "result": "PASS",
+     "anker": "kontrolle-vorbereiten-r1",
+     "schirm": "kontrolle-vorbereiten",
+     "datei": "src/modules/projekte/components/KontrolleVorbereiten.jsx"
+    },
+    {
+     "szenario": "U|kontrolle-vorbereiten|kontrolle-vorbereiten-r2",
+     "funktion": "Kontrolle vorbereiten › Cliquer chaque kontrolle.umfang-waehlen",
+     "result": "PASS",
+     "anker": "kontrolle-vorbereiten-r2",
+     "schirm": "kontrolle-vorbereiten",
+     "datei": "src/modules/projekte/components/KontrolleVorbereiten.jsx"
+    },
+    {
+     "szenario": "U|kontrolle-vorbereiten|kontrolle-vorbereiten-r3",
+     "funktion": "Kontrolle vorbereiten › Sans jour choisi",
+     "result": "PASS",
+     "anker": "kontrolle-vorbereiten-r3",
+     "schirm": "kontrolle-vorbereiten",
+     "datei": "src/modules/projekte/components/KontrolleVorbereiten.jsx"
+    },
+    {
+     "szenario": "U|kontrolle-vorbereiten|kontrolle-vorbereiten-r4",
+     "funktion": "Kontrolle vorbereiten › Choisir un jour par kontrolle.tag-waehlen, puis kontrolle.vorbereiten",
+     "result": "PASS",
+     "anker": "kontrolle-vorbereiten-r4",
+     "schirm": "kontrolle-vorbereiten",
+     "datei": "src/modules/projekte/components/KontrolleVorbereiten.jsx"
+    },
+    {
+     "szenario": "U|kontrolle-vorbereiten|kontrolle-vorbereiten-r5",
+     "funktion": "Kontrolle vorbereiten › Lire kontrolle.manko",
+     "result": "PASS",
+     "anker": "kontrolle-vorbereiten-r5",
+     "schirm": "kontrolle-vorbereiten",
+     "datei": "src/modules/projekte/components/KontrolleVorbereiten.jsx"
+    },
+    {
+     "szenario": "U|kontrolle-vorbereiten|kontrolle-vorbereiten-r6",
+     "funktion": "Kontrolle vorbereiten › Sans droit d'écriture",
+     "result": "PASS",
+     "anker": "kontrolle-vorbereiten-r6",
+     "schirm": "kontrolle-vorbereiten",
+     "datei": "src/modules/projekte/components/KontrolleVorbereiten.jsx"
+    },
+    {
+     "szenario": "U|kontrolle-vorbereiten|kontrolle-vorbereiten-r7",
+     "funktion": "Kontrolle vorbereiten › À 375 px",
+     "result": "PASS",
+     "anker": "kontrolle-vorbereiten-r7",
+     "schirm": "kontrolle-vorbereiten",
+     "datei": "src/modules/projekte/components/KontrolleVorbereiten.jsx"
+    },
+    {
+     "szenario": "U|kontrolle-vorbereiten|kontrolle-vorbereiten-r8",
+     "funktion": "Kontrolle vorbereiten › Profil Teamleiter, Geschäftsführung ou Administrator, modèle non libéré",
+     "result": "PASS",
+     "anker": "kontrolle-vorbereiten-r8",
+     "schirm": "kontrolle-vorbereiten",
+     "datei": "src/modules/projekte/components/KontrolleVorbereiten.jsx"
+    },
+    {
+     "szenario": "U|kontrolle-vorbereiten|kontrolle-vorbereiten-r9",
+     "funktion": "Kontrolle vorbereiten › Modèle libéré",
+     "result": "PASS",
+     "anker": "kontrolle-vorbereiten-r9",
+     "schirm": "kontrolle-vorbereiten",
+     "datei": "src/modules/projekte/components/KontrolleVorbereiten.jsx"
+    },
+    {
+     "szenario": "U|menue|menue-r1",
+     "funktion": "Le menu (tiroir ☰) — groupes repliés, ordre par l'usage, chiffres de la file › Le repli VOULU survit au rechargement, et il n'est pas un accordéon",
+     "result": "PASS",
+     "anker": "menue-r1",
+     "schirm": "menue",
+     "datei": "src/legacy/App.jsx"
+    },
+    {
+     "szenario": "U|menue|menue-r2",
+     "funktion": "Le menu (tiroir ☰) — groupes repliés, ordre par l'usage, chiffres de la file › Un chiffre non mesuré ne porte aucune pastille et le dit, jamais zéro",
+     "result": "PASS",
+     "anker": "menue-r2",
+     "schirm": "menue",
+     "datei": "src/legacy/App.jsx"
+    },
+    {
+     "szenario": "U|menue|menue-r3",
+     "funktion": "Le menu (tiroir ☰) — groupes repliés, ordre par l'usage, chiffres de la file › L'ordre par l'usage s'éteint et se rallume, et dit quand il n'a rien mesuré",
+     "result": "PASS",
+     "anker": "menue-r3",
+     "schirm": "menue",
+     "datei": "src/legacy/App.jsx"
+    },
+    {
+     "szenario": "U|mobbar|mobbar-r1",
+     "funktion": "La barre mobile — quatre entrées et « Mehr », sous 430 px › Elle n'existe qu'au téléphone, et le contenu ne dort pas dessous",
+     "result": "PASS",
+     "anker": "mobbar-r1",
+     "schirm": "mobbar",
+     "datei": "src/legacy/App.jsx"
+    },
+    {
+     "szenario": "U|mobbar|mobbar-r2",
+     "funktion": "La barre mobile — quatre entrées et « Mehr », sous 430 px › L'entrée de l'écran ouvert est allumée, et « Mehr » ouvre le tiroir",
+     "result": "PASS",
+     "anker": "mobbar-r2",
+     "schirm": "mobbar",
+     "datei": "src/legacy/App.jsx"
+    },
+    {
+     "szenario": "U|kraftstoff-meine-woche|kfm-r1",
+     "funktion": "Kraftstoff — la ligne de la semaine du Mitarbeiter, sur son profil › Le Mitarbeiter lit sa semaine : estimation, décaissé, reste, hors planning",
+     "result": "PASS",
+     "anker": "kfm-r1",
+     "schirm": "kraftstoff-meine-woche",
+     "datei": "src/modules/kraftstoff/components/VerbrauchMeineWoche.jsx"
+    },
+    {
+     "szenario": "U|kraftstoff-anfrage-motiv|kfa-r1",
+     "funktion": "Kraftstoff-Anfrage, étape ① — la Schicht du jour proposée, et la liste fermée des motifs › La Schicht du jour est proposée, le Mitarbeiter confirme",
+     "result": "PASS",
+     "anker": "kfa-r1",
+     "schirm": "kraftstoff-anfrage-motiv",
+     "datei": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx"
+    },
+    {
+     "szenario": "U|kraftstoff-anfrage-motiv|kfa-r2",
+     "funktion": "Kraftstoff-Anfrage, étape ① — la Schicht du jour proposée, et la liste fermée des motifs › « Sonstiges » exige un mot, les autres motifs non",
+     "result": "PASS",
+     "anker": "kfa-r2",
+     "schirm": "kraftstoff-anfrage-motiv",
+     "datei": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx"
+    },
+    {
+     "szenario": "U|sakra-mappe|sm-r1",
+     "funktion": "Sakra-Mappe — l'accueil du jour du Mitarbeiter (section 5, écran 16) › Un jour AVEC vacation nomme tout, et un champ vide dit « nicht angegeben »",
+     "result": "PASS",
+     "anker": "sm-r1",
+     "schirm": "sakra-mappe",
+     "datei": "src/components/SakraMappe.jsx"
+    },
+    {
+     "szenario": "U|sakra-mappe|sm-r2",
+     "funktion": "Sakra-Mappe — l'accueil du jour du Mitarbeiter (section 5, écran 16) › Ce qui n'a pas été mesuré est NOMMÉ, et ne se lit jamais « rien »",
+     "result": "PASS",
+     "anker": "sm-r2",
+     "schirm": "sakra-mappe",
+     "datei": "src/components/SakraMappe.jsx"
+    },
+    {
+     "szenario": "U|sakra-mappe|sm-r3",
+     "funktion": "Sakra-Mappe — l'accueil du jour du Mitarbeiter (section 5, écran 16) › Un jour SANS vacation et un plan NON LU ne disent pas la même phrase",
+     "result": "PASS",
+     "anker": "sm-r3",
+     "schirm": "sakra-mappe",
+     "datei": "src/components/SakraMappe.jsx"
+    },
+    {
+     "szenario": "U|sakra-mappe|sm-r4",
+     "funktion": "Sakra-Mappe — l'accueil du jour du Mitarbeiter (section 5, écran 16) › Les documents de la Schicht s'ouvrent, et le bouton dit s'il reste une zone à signer",
+     "result": "braucht Staging (500)",
+     "anker": "sm-r4",
+     "schirm": "sakra-mappe",
+     "datei": "src/components/SakraMappe.jsx"
+    },
+    {
+     "szenario": "U|ln-unterwegs|uw-r1",
+     "funktion": "Unterwegs — la Mappe du jour sans réseau, et les gestes qui attendent le serveur › Avec réseau, la Mappe du jour est gardée sur l'appareil et le dit",
+     "result": "PASS",
+     "anker": "uw-r1",
+     "schirm": "ln-unterwegs",
+     "datei": "src/components/UnterwegsLeiste.jsx"
+    },
+    {
+     "szenario": "U|ln-unterwegs|uw-r2",
+     "funktion": "Unterwegs — la Mappe du jour sans réseau, et les gestes qui attendent le serveur › Sans réseau, la Mappe vient de l'appareil avec sa date ; sans copie, « nicht gelesen » avec la cause",
+     "result": "braucht Staging (500)",
+     "anker": "uw-r2",
+     "schirm": "ln-unterwegs",
+     "datei": "src/components/UnterwegsLeiste.jsx"
+    },
+    {
+     "szenario": "U|ln-unterwegs|uw-r3",
+     "funktion": "Unterwegs — la Mappe du jour sans réseau, et les gestes qui attendent le serveur › Signer sans réseau : « lokal erfasst, nicht bestätigt », l'heure du geste, rien de « gespeichert »",
+     "result": "braucht Staging (500)",
+     "anker": "uw-r3",
+     "schirm": "ln-unterwegs",
+     "datei": "src/components/UnterwegsLeiste.jsx"
+    },
+    {
+     "szenario": "U|ln-unterwegs|uw-r4",
+     "funktion": "Unterwegs — la Mappe du jour sans réseau, et les gestes qui attendent le serveur › Le réseau revient : la signature part par la porte et se confirme",
+     "result": "braucht Staging (500)",
+     "anker": "uw-r4",
+     "schirm": "ln-unterwegs",
+     "datei": "src/components/UnterwegsLeiste.jsx"
+    },
+    {
+     "szenario": "U|ln-unterwegs|uw-r5",
+     "funktion": "Unterwegs — la Mappe du jour sans réseau, et les gestes qui attendent le serveur › Un conflit est nommé, jamais écrasé : le document a changé pendant l'absence de réseau",
+     "result": "braucht Staging (500)",
+     "anker": "uw-r5",
+     "schirm": "ln-unterwegs",
+     "datei": "src/components/UnterwegsLeiste.jsx"
+    },
+    {
+     "szenario": "U|ln-unterwegs|uw-r6",
+     "funktion": "Unterwegs — la Mappe du jour sans réseau, et les gestes qui attendent le serveur › Écarter demande un motif, et le geste revient du panier",
+     "result": "braucht Staging (500)",
+     "anker": "uw-r6",
+     "schirm": "ln-unterwegs",
+     "datei": "src/components/UnterwegsLeiste.jsx"
+    },
+    {
+     "szenario": "U|ma-dokument|mad-r1",
+     "funktion": "Ma-Dokument — le Mitarbeiter ouvre et signe le document de sa Schicht › La Sakra signe sa zone depuis sa Mappe, et le client signe sur son appareil",
+     "result": "braucht Staging (500)",
+     "anker": "mad-r1",
+     "schirm": "ma-dokument",
+     "datei": "src/components/MaDokument.jsx"
+    },
+    {
+     "szenario": "U|ma-dokument|mad-r2",
+     "funktion": "Ma-Dokument — le Mitarbeiter ouvre et signe le document de sa Schicht › Une zone qui n'est pas la sienne reste fermée AVEC son motif",
+     "result": "braucht Staging (500)",
+     "anker": "mad-r2",
+     "schirm": "ma-dokument",
+     "datei": "src/components/MaDokument.jsx"
+    },
+    {
+     "szenario": "U|ma-dokument|mad-r3",
+     "funktion": "Ma-Dokument — le Mitarbeiter ouvre et signe le document de sa Schicht › Le LN signé revient au Manager, et avant la signature le refus porte son motif (S38)",
+     "result": "braucht Staging (500)",
+     "anker": "mad-r3",
+     "schirm": "ma-dokument",
+     "datei": "src/components/MaDokument.jsx"
+    },
+    {
+     "szenario": "U|ma-dokument|mad-r4",
+     "funktion": "Ma-Dokument — le Mitarbeiter ouvre et signe le document de sa Schicht › Trois manques, trois phrases — et jamais un panneau vide",
+     "result": "braucht Staging (500)",
+     "anker": "mad-r4",
+     "schirm": "ma-dokument",
+     "datei": "src/components/MaDokument.jsx"
+    },
+    {
+     "szenario": "U|ma-abweichung|ma-abw-r1",
+     "funktion": "Abweichung melden — la porte du Mitarbeiter, et ce qu il voit ensuite › Le chantier de sa Schicht du jour est propose, et l ecran dit d ou il vient",
+     "result": "PASS",
+     "anker": "ma-abw-r1",
+     "schirm": "ma-abweichung",
+     "datei": "src/modules/audit/components/MaAbweichungMelden.jsx"
+    },
+    {
+     "szenario": "U|ma-abweichung|ma-abw-r2",
+     "funktion": "Abweichung melden — la porte du Mitarbeiter, et ce qu il voit ensuite › Un signalement entre par la porte du registre, et revient avec son etat",
+     "result": "PASS",
+     "anker": "ma-abw-r2",
+     "schirm": "ma-abweichung",
+     "datei": "src/modules/audit/components/MaAbweichungMelden.jsx"
+    },
+    {
+     "szenario": "U|ma-abweichung|ma-abw-r3",
+     "funktion": "Abweichung melden — la porte du Mitarbeiter, et ce qu il voit ensuite › Le bouton d envoi refuse, et il dit lequel de ses champs manque",
+     "result": "PASS",
+     "anker": "ma-abw-r3",
+     "schirm": "ma-abweichung",
+     "datei": "src/modules/audit/components/MaAbweichungMelden.jsx"
+    },
+    {
+     "szenario": "U|ma-abweichung|ma-abw-r4",
+     "funktion": "Abweichung melden — la porte du Mitarbeiter, et ce qu il voit ensuite › Il ne voit que ce qu il a signale lui-meme",
+     "result": "PASS",
+     "anker": "ma-abw-r4",
+     "schirm": "ma-abweichung",
+     "datei": "src/modules/audit/components/MaAbweichungMelden.jsx"
+    },
+    {
+     "szenario": "U|ma-abweichung|ma-abw-r5",
+     "funktion": "Abweichung melden — la porte du Mitarbeiter, et ce qu il voit ensuite › Une liste non lue n est pas une liste vide",
+     "result": "PASS",
+     "anker": "ma-abw-r5",
+     "schirm": "ma-abweichung",
+     "datei": "src/modules/audit/components/MaAbweichungMelden.jsx"
+    },
+    {
+     "szenario": "U|ma-abweichung|ma-abw-r6",
+     "funktion": "Abweichung melden — la porte du Mitarbeiter, et ce qu il voit ensuite › Le champ de la photo n existe que si l hote sait la ranger",
+     "result": "PASS",
+     "anker": "ma-abw-r6",
+     "schirm": "ma-abweichung",
+     "datei": "src/modules/audit/components/MaAbweichungMelden.jsx"
+    },
+    {
+     "szenario": "U|telefon-hochformat-474|hoch474-wochenplan-reihe",
+     "funktion": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Au téléphone, la Dispo vient d'abord, repliée, la grille après (502)",
+     "result": "PASS",
+     "anker": "hoch474-wochenplan-reihe",
+     "schirm": "telefon-hochformat-474",
+     "datei": "src/modules/einsatzsteuerung/components/DispoFalten.jsx"
+    },
+    {
+     "szenario": "U|telefon-hochformat-474|hoch474-wochenplan-woche",
+     "funktion": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › La barre de la semaine tient dans la largeur, ses deux flèches comprises",
+     "result": "PASS",
+     "anker": "hoch474-wochenplan-woche",
+     "schirm": "telefon-hochformat-474",
+     "datei": "src/modules/einsatzsteuerung/components/DispoFalten.jsx"
+    },
+    {
+     "szenario": "U|telefon-hochformat-474|hoch474-lage",
+     "funktion": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Lage tient au téléphone en portrait",
+     "result": "PASS",
+     "anker": "hoch474-lage",
+     "schirm": "telefon-hochformat-474",
+     "datei": "src/modules/einsatzsteuerung/components/DispoFalten.jsx"
+    },
+    {
+     "szenario": "U|telefon-hochformat-474|hoch474-assistent",
+     "funktion": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Josan-Assistent tient au téléphone en portrait",
+     "result": "PASS",
+     "anker": "hoch474-assistent",
+     "schirm": "telefon-hochformat-474",
+     "datei": "src/modules/einsatzsteuerung/components/DispoFalten.jsx"
+    },
+    {
+     "szenario": "U|telefon-hochformat-474|hoch474-entscheidungen",
+     "funktion": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Entscheidungen tient au téléphone en portrait",
+     "result": "PASS",
+     "anker": "hoch474-entscheidungen",
+     "schirm": "telefon-hochformat-474",
+     "datei": "src/modules/einsatzsteuerung/components/DispoFalten.jsx"
+    },
+    {
+     "szenario": "U|telefon-hochformat-474|hoch474-gfcockpit",
+     "funktion": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Zahlen-Cockpit tient au téléphone en portrait",
+     "result": "PASS",
+     "anker": "hoch474-gfcockpit",
+     "schirm": "telefon-hochformat-474",
+     "datei": "src/modules/einsatzsteuerung/components/DispoFalten.jsx"
+    },
+    {
+     "szenario": "U|telefon-hochformat-474|hoch474-berichte",
+     "funktion": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Berichte tient au téléphone en portrait",
+     "result": "PASS",
+     "anker": "hoch474-berichte",
+     "schirm": "telefon-hochformat-474",
+     "datei": "src/modules/einsatzsteuerung/components/DispoFalten.jsx"
+    },
+    {
+     "szenario": "U|telefon-hochformat-474|hoch474-koord",
+     "funktion": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Koordination tient au téléphone en portrait",
+     "result": "PASS",
+     "anker": "hoch474-koord",
+     "schirm": "telefon-hochformat-474",
+     "datei": "src/modules/einsatzsteuerung/components/DispoFalten.jsx"
+    },
+    {
+     "szenario": "U|telefon-hochformat-474|hoch474-todosall",
+     "funktion": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Alle Aufgaben tient au téléphone en portrait",
+     "result": "PASS",
+     "anker": "hoch474-todosall",
+     "schirm": "telefon-hochformat-474",
+     "datei": "src/modules/einsatzsteuerung/components/DispoFalten.jsx"
+    },
+    {
+     "szenario": "U|telefon-hochformat-474|hoch474-ziele",
+     "funktion": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Ziele tient au téléphone en portrait",
+     "result": "PASS",
+     "anker": "hoch474-ziele",
+     "schirm": "telefon-hochformat-474",
+     "datei": "src/modules/einsatzsteuerung/components/DispoFalten.jsx"
+    },
+    {
+     "szenario": "U|telefon-hochformat-474|hoch474-ueberwachung",
+     "funktion": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Überwachung tient au téléphone en portrait",
+     "result": "PASS",
+     "anker": "hoch474-ueberwachung",
+     "schirm": "telefon-hochformat-474",
+     "datei": "src/modules/einsatzsteuerung/components/DispoFalten.jsx"
+    },
+    {
+     "szenario": "U|telefon-hochformat-474|hoch474-cockpit",
+     "funktion": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Cockpit tient au téléphone en portrait",
+     "result": "PASS",
+     "anker": "hoch474-cockpit",
+     "schirm": "telefon-hochformat-474",
+     "datei": "src/modules/einsatzsteuerung/components/DispoFalten.jsx"
+    },
+    {
+     "szenario": "U|telefon-hochformat-474|hoch474-monat",
+     "funktion": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Monat & Statistik tient au téléphone en portrait",
+     "result": "PASS",
+     "anker": "hoch474-monat",
+     "schirm": "telefon-hochformat-474",
+     "datei": "src/modules/einsatzsteuerung/components/DispoFalten.jsx"
+    },
+    {
+     "szenario": "U|telefon-hochformat-474|hoch474-finanzen",
+     "funktion": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Kosten & Erlöse tient au téléphone en portrait",
+     "result": "PASS",
+     "anker": "hoch474-finanzen",
+     "schirm": "telefon-hochformat-474",
+     "datei": "src/modules/einsatzsteuerung/components/DispoFalten.jsx"
+    },
+    {
+     "szenario": "U|telefon-hochformat-474|hoch474-rentab",
+     "funktion": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Rentabilität je Baustelle tient au téléphone en portrait",
+     "result": "PASS",
+     "anker": "hoch474-rentab",
+     "schirm": "telefon-hochformat-474",
+     "datei": "src/modules/einsatzsteuerung/components/DispoFalten.jsx"
+    },
+    {
+     "szenario": "U|telefon-hochformat-474|hoch474-statzuord",
+     "funktion": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Kosten-Zuordnung tient au téléphone en portrait",
+     "result": "PASS",
+     "anker": "hoch474-statzuord",
+     "schirm": "telefon-hochformat-474",
+     "datei": "src/modules/einsatzsteuerung/components/DispoFalten.jsx"
+    },
+    {
+     "szenario": "U|telefon-hochformat-474|hoch474-statkosten",
+     "funktion": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Kostenmodell tient au téléphone en portrait",
+     "result": "PASS",
+     "anker": "hoch474-statkosten",
+     "schirm": "telefon-hochformat-474",
+     "datei": "src/modules/einsatzsteuerung/components/DispoFalten.jsx"
+    },
+    {
+     "szenario": "U|telefon-hochformat-474|hoch474-defizit",
+     "funktion": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Wirtschaft tient au téléphone en portrait",
+     "result": "PASS",
+     "anker": "hoch474-defizit",
+     "schirm": "telefon-hochformat-474",
+     "datei": "src/modules/einsatzsteuerung/components/DispoFalten.jsx"
+    },
+    {
+     "szenario": "U|telefon-hochformat-474|hoch474-plan",
+     "funktion": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Wochenplan tient au téléphone en portrait",
+     "result": "PASS",
+     "anker": "hoch474-plan",
+     "schirm": "telefon-hochformat-474",
+     "datei": "src/modules/einsatzsteuerung/components/DispoFalten.jsx"
+    },
+    {
+     "szenario": "U|telefon-hochformat-474|hoch474-quartal",
+     "funktion": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Wochen-Übersicht tient au téléphone en portrait",
+     "result": "PASS",
+     "anker": "hoch474-quartal",
+     "schirm": "telefon-hochformat-474",
+     "datei": "src/modules/einsatzsteuerung/components/DispoFalten.jsx"
+    },
+    {
+     "szenario": "U|telefon-hochformat-474|hoch474-bilanz",
+     "funktion": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Wochenbilanz tient au téléphone en portrait",
+     "result": "PASS",
+     "anker": "hoch474-bilanz",
+     "schirm": "telefon-hochformat-474",
+     "datei": "src/modules/einsatzsteuerung/components/DispoFalten.jsx"
+    },
+    {
+     "szenario": "U|telefon-hochformat-474|hoch474-postfach",
+     "funktion": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Baustellen-Postfach tient au téléphone en portrait",
+     "result": "PASS",
+     "anker": "hoch474-postfach",
+     "schirm": "telefon-hochformat-474",
+     "datei": "src/modules/einsatzsteuerung/components/DispoFalten.jsx"
+    },
+    {
+     "szenario": "U|telefon-hochformat-474|hoch474-datencenter",
+     "funktion": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Datencenter tient au téléphone en portrait",
+     "result": "PASS",
+     "anker": "hoch474-datencenter",
+     "schirm": "telefon-hochformat-474",
+     "datei": "src/modules/einsatzsteuerung/components/DispoFalten.jsx"
+    },
+    {
+     "szenario": "U|telefon-hochformat-474|hoch474-fuel",
+     "funktion": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Kraftstoff tient au téléphone en portrait",
+     "result": "PASS",
+     "anker": "hoch474-fuel",
+     "schirm": "telefon-hochformat-474",
+     "datei": "src/modules/einsatzsteuerung/components/DispoFalten.jsx"
+    },
+    {
+     "szenario": "U|telefon-hochformat-474|hoch474-material",
+     "funktion": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Material tient au téléphone en portrait",
+     "result": "PASS",
+     "anker": "hoch474-material",
+     "schirm": "telefon-hochformat-474",
+     "datei": "src/modules/einsatzsteuerung/components/DispoFalten.jsx"
+    },
+    {
+     "szenario": "U|telefon-hochformat-474|hoch474-matverfolgung",
+     "funktion": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Material-QR tient au téléphone en portrait",
+     "result": "PASS",
+     "anker": "hoch474-matverfolgung",
+     "schirm": "telefon-hochformat-474",
+     "datei": "src/modules/einsatzsteuerung/components/DispoFalten.jsx"
+    },
+    {
+     "szenario": "U|telefon-hochformat-474|hoch474-ln",
+     "funktion": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Leistungsnachweise tient au téléphone en portrait",
+     "result": "PASS",
+     "anker": "hoch474-ln",
+     "schirm": "telefon-hochformat-474",
+     "datei": "src/modules/einsatzsteuerung/components/DispoFalten.jsx"
+    },
+    {
+     "szenario": "U|telefon-hochformat-474|hoch474-notation",
+     "funktion": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Notation & Stellungnahme tient au téléphone en portrait",
+     "result": "PASS",
+     "anker": "hoch474-notation",
+     "schirm": "telefon-hochformat-474",
+     "datei": "src/modules/einsatzsteuerung/components/DispoFalten.jsx"
+    },
+    {
+     "szenario": "U|telefon-hochformat-474|hoch474-wa",
+     "funktion": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › WhatsApp tient au téléphone en portrait",
+     "result": "PASS",
+     "anker": "hoch474-wa",
+     "schirm": "telefon-hochformat-474",
+     "datei": "src/modules/einsatzsteuerung/components/DispoFalten.jsx"
+    },
+    {
+     "szenario": "U|telefon-hochformat-474|hoch474-unbest",
+     "funktion": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Bestätigungen (Dispo) tient au téléphone en portrait",
+     "result": "PASS",
+     "anker": "hoch474-unbest",
+     "schirm": "telefon-hochformat-474",
+     "datei": "src/modules/einsatzsteuerung/components/DispoFalten.jsx"
+    },
+    {
+     "szenario": "U|telefon-hochformat-474|hoch474-durchfuehrung",
+     "funktion": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Durchführung tient au téléphone en portrait",
+     "result": "PASS",
+     "anker": "hoch474-durchfuehrung",
+     "schirm": "telefon-hochformat-474",
+     "datei": "src/modules/einsatzsteuerung/components/DispoFalten.jsx"
+    },
+    {
+     "szenario": "U|telefon-hochformat-474|hoch474-msgs",
+     "funktion": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Mitteilungen tient au téléphone en portrait",
+     "result": "PASS",
+     "anker": "hoch474-msgs",
+     "schirm": "telefon-hochformat-474",
+     "datei": "src/modules/einsatzsteuerung/components/DispoFalten.jsx"
+    },
+    {
+     "szenario": "U|telefon-hochformat-474|hoch474-antr",
+     "funktion": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Anträge tient au téléphone en portrait",
+     "result": "PASS",
+     "anker": "hoch474-antr",
+     "schirm": "telefon-hochformat-474",
+     "datei": "src/modules/einsatzsteuerung/components/DispoFalten.jsx"
+    },
+    {
+     "szenario": "U|telefon-hochformat-474|hoch474-abwesenheiten",
+     "funktion": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Abwesenheiten tient au téléphone en portrait",
+     "result": "PASS",
+     "anker": "hoch474-abwesenheiten",
+     "schirm": "telefon-hochformat-474",
+     "datei": "src/modules/einsatzsteuerung/components/DispoFalten.jsx"
+    },
+    {
+     "szenario": "U|telefon-hochformat-474|hoch474-todos",
+     "funktion": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Meine Aufgaben tient au téléphone en portrait",
+     "result": "PASS",
+     "anker": "hoch474-todos",
+     "schirm": "telefon-hochformat-474",
+     "datei": "src/modules/einsatzsteuerung/components/DispoFalten.jsx"
+    },
+    {
+     "szenario": "U|telefon-hochformat-474|hoch474-unterkunft",
+     "funktion": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Unterkunft tient au téléphone en portrait",
+     "result": "PASS",
+     "anker": "hoch474-unterkunft",
+     "schirm": "telefon-hochformat-474",
+     "datei": "src/modules/einsatzsteuerung/components/DispoFalten.jsx"
+    },
+    {
+     "szenario": "U|telefon-hochformat-474|hoch474-fahrgemeinschaft",
+     "funktion": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Fahrgemeinschaft tient au téléphone en portrait",
+     "result": "PASS",
+     "anker": "hoch474-fahrgemeinschaft",
+     "schirm": "telefon-hochformat-474",
+     "datei": "src/modules/einsatzsteuerung/components/DispoFalten.jsx"
+    },
+    {
+     "szenario": "U|telefon-hochformat-474|hoch474-fzliste",
+     "funktion": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Fahrzeugliste tient au téléphone en portrait",
+     "result": "PASS",
+     "anker": "hoch474-fzliste",
+     "schirm": "telefon-hochformat-474",
+     "datei": "src/modules/einsatzsteuerung/components/DispoFalten.jsx"
+    },
+    {
+     "szenario": "U|telefon-hochformat-474|hoch474-fzzuord",
+     "funktion": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Auto und Mitarbeiter tient au téléphone en portrait",
+     "result": "PASS",
+     "anker": "hoch474-fzzuord",
+     "schirm": "telefon-hochformat-474",
+     "datei": "src/modules/einsatzsteuerung/components/DispoFalten.jsx"
+    },
+    {
+     "szenario": "U|telefon-hochformat-474|hoch474-fzprotokoll",
+     "funktion": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Übergabe-Protokolle tient au téléphone en portrait",
+     "result": "PASS",
+     "anker": "hoch474-fzprotokoll",
+     "schirm": "telefon-hochformat-474",
+     "datei": "src/modules/einsatzsteuerung/components/DispoFalten.jsx"
+    },
+    {
+     "szenario": "U|telefon-hochformat-474|hoch474-fzpostfach",
+     "funktion": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Fahrzeugpostfach tient au téléphone en portrait",
+     "result": "PASS",
+     "anker": "hoch474-fzpostfach",
+     "schirm": "telefon-hochformat-474",
+     "datei": "src/modules/einsatzsteuerung/components/DispoFalten.jsx"
+    },
+    {
+     "szenario": "U|telefon-hochformat-474|hoch474-fzfuehrerschein",
+     "funktion": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Führerscheine tient au téléphone en portrait",
+     "result": "PASS",
+     "anker": "hoch474-fzfuehrerschein",
+     "schirm": "telefon-hochformat-474",
+     "datei": "src/modules/einsatzsteuerung/components/DispoFalten.jsx"
+    },
+    {
+     "szenario": "U|telefon-hochformat-474|hoch474-fzadac",
+     "funktion": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › ADAC tient au téléphone en portrait",
+     "result": "PASS",
+     "anker": "hoch474-fzadac",
+     "schirm": "telefon-hochformat-474",
+     "datei": "src/modules/einsatzsteuerung/components/DispoFalten.jsx"
+    },
+    {
+     "szenario": "U|telefon-hochformat-474|hoch474-fzwartung",
+     "funktion": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › TÜV & Wartung tient au téléphone en portrait",
+     "result": "PASS",
+     "anker": "hoch474-fzwartung",
+     "schirm": "telefon-hochformat-474",
+     "datei": "src/modules/einsatzsteuerung/components/DispoFalten.jsx"
+    },
+    {
+     "szenario": "U|telefon-hochformat-474|hoch474-fzereignis",
+     "funktion": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Ereignisse tient au téléphone en portrait",
+     "result": "PASS",
+     "anker": "hoch474-fzereignis",
+     "schirm": "telefon-hochformat-474",
+     "datei": "src/modules/einsatzsteuerung/components/DispoFalten.jsx"
+    },
+    {
+     "szenario": "U|telefon-hochformat-474|hoch474-fzfahrten",
+     "funktion": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Fahrten je Fahrzeug tient au téléphone en portrait",
+     "result": "PASS",
+     "anker": "hoch474-fzfahrten",
+     "schirm": "telefon-hochformat-474",
+     "datei": "src/modules/einsatzsteuerung/components/DispoFalten.jsx"
+    },
+    {
+     "szenario": "U|telefon-hochformat-474|hoch474-fzversicherung",
+     "funktion": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Versicherung tient au téléphone en portrait",
+     "result": "PASS",
+     "anker": "hoch474-fzversicherung",
+     "schirm": "telefon-hochformat-474",
+     "datei": "src/modules/einsatzsteuerung/components/DispoFalten.jsx"
+    },
+    {
+     "szenario": "U|telefon-hochformat-474|hoch474-fzkosten",
+     "funktion": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Kfz-Kosten tient au téléphone en portrait",
+     "result": "PASS",
+     "anker": "hoch474-fzkosten",
+     "schirm": "telefon-hochformat-474",
+     "datei": "src/modules/einsatzsteuerung/components/DispoFalten.jsx"
+    },
+    {
+     "szenario": "U|telefon-hochformat-474|hoch474-dokumente",
+     "funktion": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Dokumente & Scheine tient au téléphone en portrait",
+     "result": "PASS",
+     "anker": "hoch474-dokumente",
+     "schirm": "telefon-hochformat-474",
+     "datei": "src/modules/einsatzsteuerung/components/DispoFalten.jsx"
+    },
+    {
+     "szenario": "U|telefon-hochformat-474|hoch474-schulungen",
+     "funktion": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Schulungen tient au téléphone en portrait",
+     "result": "PASS",
+     "anker": "hoch474-schulungen",
+     "schirm": "telefon-hochformat-474",
+     "datei": "src/modules/einsatzsteuerung/components/DispoFalten.jsx"
+    },
+    {
+     "szenario": "U|telefon-hochformat-474|hoch474-urlaubverw",
+     "funktion": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Urlaub tient au téléphone en portrait",
+     "result": "PASS",
+     "anker": "hoch474-urlaubverw",
+     "schirm": "telefon-hochformat-474",
+     "datei": "src/modules/einsatzsteuerung/components/DispoFalten.jsx"
+    },
+    {
+     "szenario": "U|telefon-hochformat-474|hoch474-bestaetigungen",
+     "funktion": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Bestätigungen tient au téléphone en portrait",
+     "result": "PASS",
+     "anker": "hoch474-bestaetigungen",
+     "schirm": "telefon-hochformat-474",
+     "datei": "src/modules/einsatzsteuerung/components/DispoFalten.jsx"
+    },
+    {
+     "szenario": "U|telefon-hochformat-474|hoch474-kosten",
+     "funktion": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Kosten tient au téléphone en portrait",
+     "result": "PASS",
+     "anker": "hoch474-kosten",
+     "schirm": "telefon-hochformat-474",
+     "datei": "src/modules/einsatzsteuerung/components/DispoFalten.jsx"
+    },
+    {
+     "szenario": "U|telefon-hochformat-474|hoch474-psakleidung",
+     "funktion": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › PSA & Kleidung tient au téléphone en portrait",
+     "result": "PASS",
+     "anker": "hoch474-psakleidung",
+     "schirm": "telefon-hochformat-474",
+     "datei": "src/modules/einsatzsteuerung/components/DispoFalten.jsx"
+    },
+    {
+     "szenario": "U|telefon-hochformat-474|hoch474-medizinisch",
+     "funktion": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Medizin. Unterlagen tient au téléphone en portrait",
+     "result": "PASS",
+     "anker": "hoch474-medizinisch",
+     "schirm": "telefon-hochformat-474",
+     "datei": "src/modules/einsatzsteuerung/components/DispoFalten.jsx"
+    },
+    {
+     "szenario": "U|telefon-hochformat-474|hoch474-lohnauto",
+     "funktion": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Lohn tient au téléphone en portrait",
+     "result": "PASS",
+     "anker": "hoch474-lohnauto",
+     "schirm": "telefon-hochformat-474",
+     "datei": "src/modules/einsatzsteuerung/components/DispoFalten.jsx"
+    },
+    {
+     "szenario": "U|telefon-hochformat-474|hoch474-lohn",
+     "funktion": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Lohnabrechnungen tient au téléphone en portrait",
+     "result": "PASS",
+     "anker": "hoch474-lohn",
+     "schirm": "telefon-hochformat-474",
+     "datei": "src/modules/einsatzsteuerung/components/DispoFalten.jsx"
+    },
+    {
+     "szenario": "U|telefon-hochformat-474|hoch474-lohnmonat",
+     "funktion": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Lohn-Monat tient au téléphone en portrait",
+     "result": "PASS",
+     "anker": "hoch474-lohnmonat",
+     "schirm": "telefon-hochformat-474",
+     "datei": "src/modules/einsatzsteuerung/components/DispoFalten.jsx"
+    },
+    {
+     "szenario": "U|telefon-hochformat-474|hoch474-loehne",
+     "funktion": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Stundenlöhne tient au téléphone en portrait",
+     "result": "PASS",
+     "anker": "hoch474-loehne",
+     "schirm": "telefon-hochformat-474",
+     "datei": "src/modules/einsatzsteuerung/components/DispoFalten.jsx"
+    },
+    {
+     "szenario": "U|telefon-hochformat-474|hoch474-speicher",
+     "funktion": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Speicher tient au téléphone en portrait",
+     "result": "PASS",
+     "anker": "hoch474-speicher",
+     "schirm": "telefon-hochformat-474",
+     "datei": "src/modules/einsatzsteuerung/components/DispoFalten.jsx"
+    },
+    {
+     "szenario": "U|telefon-hochformat-474|hoch474-stamm",
+     "funktion": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Stammdaten tient au téléphone en portrait",
+     "result": "PASS",
+     "anker": "hoch474-stamm",
+     "schirm": "telefon-hochformat-474",
+     "datei": "src/modules/einsatzsteuerung/components/DispoFalten.jsx"
+    },
+    {
+     "szenario": "U|telefon-hochformat-474|hoch474-projekte",
+     "funktion": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Projekte & Nachträge tient au téléphone en portrait",
+     "result": "PASS",
+     "anker": "hoch474-projekte",
+     "schirm": "telefon-hochformat-474",
+     "datei": "src/modules/einsatzsteuerung/components/DispoFalten.jsx"
+    },
+    {
+     "szenario": "U|telefon-hochformat-474|hoch474-qmcockpit",
+     "funktion": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › QM-Übersicht tient au téléphone en portrait",
+     "result": "PASS",
+     "anker": "hoch474-qmcockpit",
+     "schirm": "telefon-hochformat-474",
+     "datei": "src/modules/einsatzsteuerung/components/DispoFalten.jsx"
+    },
+    {
+     "szenario": "U|telefon-hochformat-474|hoch474-abweichungen",
+     "funktion": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Abweichungen & Maßnahmen tient au téléphone en portrait",
+     "result": "PASS",
+     "anker": "hoch474-abweichungen",
+     "schirm": "telefon-hochformat-474",
+     "datei": "src/modules/einsatzsteuerung/components/DispoFalten.jsx"
+    },
+    {
+     "szenario": "U|telefon-hochformat-474|hoch474-auditmappe",
+     "funktion": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Audit-Mappe tient au téléphone en portrait",
+     "result": "PASS",
+     "anker": "hoch474-auditmappe",
+     "schirm": "telefon-hochformat-474",
+     "datei": "src/modules/einsatzsteuerung/components/DispoFalten.jsx"
+    },
+    {
+     "szenario": "U|telefon-hochformat-474|hoch474-dokumentation",
+     "funktion": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Dokumentation tient au téléphone en portrait",
+     "result": "PASS",
+     "anker": "hoch474-dokumentation",
+     "schirm": "telefon-hochformat-474",
+     "datei": "src/modules/einsatzsteuerung/components/DispoFalten.jsx"
+    },
+    {
+     "szenario": "U|telefon-hochformat-474|hoch474-verlauf",
+     "funktion": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Verlauf tient au téléphone en portrait",
+     "result": "PASS",
+     "anker": "hoch474-verlauf",
+     "schirm": "telefon-hochformat-474",
+     "datei": "src/modules/einsatzsteuerung/components/DispoFalten.jsx"
+    },
+    {
+     "szenario": "U|telefon-hochformat-474|hoch474-diagnose",
+     "funktion": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › System-Health tient au téléphone en portrait",
+     "result": "PASS",
+     "anker": "hoch474-diagnose",
+     "schirm": "telefon-hochformat-474",
+     "datei": "src/modules/einsatzsteuerung/components/DispoFalten.jsx"
+    },
+    {
+     "szenario": "U|telefon-hochformat-474|hoch474-konto",
+     "funktion": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Mein Konto tient au téléphone en portrait",
+     "result": "PASS",
+     "anker": "hoch474-konto",
+     "schirm": "telefon-hochformat-474",
+     "datei": "src/modules/einsatzsteuerung/components/DispoFalten.jsx"
+    },
+    {
+     "szenario": "U|telefon-hochformat-474|hoch474-showroom",
+     "funktion": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Showroom tient au téléphone en portrait",
+     "result": "PASS",
+     "anker": "hoch474-showroom",
+     "schirm": "telefon-hochformat-474",
+     "datei": "src/modules/einsatzsteuerung/components/DispoFalten.jsx"
+    },
+    {
+     "szenario": "U|telefon-hochformat-474|hoch474-ma-heute",
+     "funktion": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › L'onglet heute du Mitarbeiter tient au téléphone en portrait",
+     "result": "PASS",
+     "anker": "hoch474-ma-heute",
+     "schirm": "telefon-hochformat-474",
+     "datei": "src/modules/einsatzsteuerung/components/DispoFalten.jsx"
+    },
+    {
+     "szenario": "U|telefon-hochformat-474|hoch474-ma-plan",
+     "funktion": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › L'onglet plan du Mitarbeiter tient au téléphone en portrait",
+     "result": "PASS",
+     "anker": "hoch474-ma-plan",
+     "schirm": "telefon-hochformat-474",
+     "datei": "src/modules/einsatzsteuerung/components/DispoFalten.jsx"
+    },
+    {
+     "szenario": "U|telefon-hochformat-474|hoch474-ma-stunden",
+     "funktion": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › L'onglet stunden du Mitarbeiter tient au téléphone en portrait",
+     "result": "PASS",
+     "anker": "hoch474-ma-stunden",
+     "schirm": "telefon-hochformat-474",
+     "datei": "src/modules/einsatzsteuerung/components/DispoFalten.jsx"
+    },
+    {
+     "szenario": "U|telefon-hochformat-474|hoch474-ma-chat",
+     "funktion": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › L'onglet chat du Mitarbeiter tient au téléphone en portrait",
+     "result": "PASS",
+     "anker": "hoch474-ma-chat",
+     "schirm": "telefon-hochformat-474",
+     "datei": "src/modules/einsatzsteuerung/components/DispoFalten.jsx"
+    },
+    {
+     "szenario": "U|telefon-hochformat-474|hoch474-ma-material",
+     "funktion": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › L'onglet material du Mitarbeiter tient au téléphone en portrait",
+     "result": "PASS",
+     "anker": "hoch474-ma-material",
+     "schirm": "telefon-hochformat-474",
+     "datei": "src/modules/einsatzsteuerung/components/DispoFalten.jsx"
+    },
+    {
+     "szenario": "U|telefon-hochformat-474|hoch474-ma-antr",
+     "funktion": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › L'onglet antr du Mitarbeiter tient au téléphone en portrait",
+     "result": "PASS",
+     "anker": "hoch474-ma-antr",
+     "schirm": "telefon-hochformat-474",
+     "datei": "src/modules/einsatzsteuerung/components/DispoFalten.jsx"
+    },
+    {
+     "szenario": "U|telefon-hochformat-474|hoch474-ma-profil",
+     "funktion": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › L'onglet profil du Mitarbeiter tient au téléphone en portrait",
+     "result": "PASS",
+     "anker": "hoch474-ma-profil",
+     "schirm": "telefon-hochformat-474",
+     "datei": "src/modules/einsatzsteuerung/components/DispoFalten.jsx"
+    }
+   ],
+   "aufgaben": [
+    {
+     "id": "mitarbeiter:tag:mappe-lesen",
+     "takt": "tag",
+     "titel": "Le matin, ouvrir Heute et lire la Mappe du jour : Schicht, Treffpunkt, Kontakte, Hinweise, Material attendu, et les points « Noch offen vor der Schicht » avant de partir",
+     "view": "heute",
+     "tore": [],
+     "beleg": "src/components/SakraMappe.jsx:75 (Kopfpunkte) et :119 (SakraMappe), rendue par src/legacy/App.jsx:19467 ; la phrase du JosanBand src/lib/smart/beifahrerMitarbeiter.js:152",
+     "quelle": "v3",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-28/mitarbeiter/25",
+      "DREHBUCH-14-TAGE.json#2026-11-28/mitarbeiter/27"
+     ]
+    },
+    {
+     "id": "mitarbeiter:tag:schicht-bestaetigen",
+     "takt": "tag",
+     "titel": "Confirmer, marquer incertaine (?) ou refuser avec motif chaque Schicht affectée, aussi depuis la cloche « Neue Schicht zugewiesen, bitte bestätigen »",
+     "view": "plan",
+     "tore": [
+      "bestaetigungRepository.antwort"
+     ],
+     "beleg": "src/legacy/App.jsx:20109 (antworte) puis src/modules/bestaetigung/befehle.js:160 ; la cloche offre le même geste depuis l'en-tête de tout onglet, App.jsx:19341 (onEntscheidung) qui appelle la porte à :19385",
+     "quelle": "cahier",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-26/mitarbeiter/0",
+      "DREHBUCH-14-TAGE.json#2026-11-26/mitarbeiter/2",
+      "DREHBUCH-14-TAGE.json#2026-11-26/mitarbeiter/3",
+      "DREHBUCH-14-TAGE.json#2026-11-26/mitarbeiter/4",
+      "DREHBUCH-14-TAGE.json#2026-11-26/mitarbeiter/5",
+      "DREHBUCH-14-TAGE.json#2026-11-26/mitarbeiter/6",
+      "DREHBUCH-14-TAGE.json#2026-11-26/mitarbeiter/7",
+      "DREHBUCH-14-TAGE.json#2026-11-26/mitarbeiter/8",
+      "DREHBUCH-14-TAGE.json#2026-11-26/mitarbeiter/9",
+      "DREHBUCH-14-TAGE.json#2026-11-26/mitarbeiter/10",
+      "DREHBUCH-14-TAGE.json#2026-11-26/mitarbeiter/11",
+      "DREHBUCH-14-TAGE.json#2026-11-26/mitarbeiter/12",
+      "DREHBUCH-14-TAGE.json#2026-11-26/mitarbeiter/13",
+      "DREHBUCH-14-TAGE.json#2026-11-26/mitarbeiter/14",
+      "DREHBUCH-14-TAGE.json#2026-11-26/mitarbeiter/15",
+      "DREHBUCH-14-TAGE.json#2026-11-26/mitarbeiter/17",
+      "DREHBUCH-14-TAGE.json#2026-11-27/mitarbeiter/0",
+      "DREHBUCH-14-TAGE.json#2026-11-27/mitarbeiter/1",
+      "DREHBUCH-14-TAGE.json#2026-11-27/mitarbeiter/2",
+      "DREHBUCH-14-TAGE.json#2026-11-27/mitarbeiter/3",
+      "DREHBUCH-14-TAGE.json#2026-11-27/mitarbeiter/5",
+      "DREHBUCH-14-TAGE.json#2026-11-27/mitarbeiter/6",
+      "DREHBUCH-14-TAGE.json#2026-11-27/mitarbeiter/7",
+      "DREHBUCH-14-TAGE.json#2026-11-27/mitarbeiter/9",
+      "DREHBUCH-14-TAGE.json#2026-11-27/mitarbeiter/10",
+      "DREHBUCH-14-TAGE.json#2026-11-27/mitarbeiter/12",
+      "DREHBUCH-14-TAGE.json#2026-11-27/mitarbeiter/13",
+      "DREHBUCH-14-TAGE.json#2026-11-27/mitarbeiter/14",
+      "DREHBUCH-14-TAGE.json#2026-11-27/mitarbeiter/15",
+      "DREHBUCH-14-TAGE.json#2026-11-27/mitarbeiter/16",
+      "DREHBUCH-14-TAGE.json#2026-11-28/mitarbeiter/0",
+      "DREHBUCH-14-TAGE.json#2026-11-28/mitarbeiter/1",
+      "DREHBUCH-14-TAGE.json#2026-11-28/mitarbeiter/2",
+      "DREHBUCH-14-TAGE.json#2026-11-28/mitarbeiter/3",
+      "DREHBUCH-14-TAGE.json#2026-11-28/mitarbeiter/4",
+      "DREHBUCH-14-TAGE.json#2026-11-28/mitarbeiter/5",
+      "DREHBUCH-14-TAGE.json#2026-11-28/mitarbeiter/6",
+      "DREHBUCH-14-TAGE.json#2026-11-28/mitarbeiter/7",
+      "DREHBUCH-14-TAGE.json#2026-11-28/mitarbeiter/8",
+      "DREHBUCH-14-TAGE.json#2026-11-28/mitarbeiter/9",
+      "DREHBUCH-14-TAGE.json#2026-11-28/mitarbeiter/10",
+      "DREHBUCH-14-TAGE.json#2026-11-28/mitarbeiter/11",
+      "DREHBUCH-14-TAGE.json#2026-11-28/mitarbeiter/12",
+      "DREHBUCH-14-TAGE.json#2026-11-28/mitarbeiter/13",
+      "DREHBUCH-14-TAGE.json#2026-11-29/mitarbeiter/0",
+      "DREHBUCH-14-TAGE.json#2026-11-29/mitarbeiter/1",
+      "DREHBUCH-14-TAGE.json#2026-11-29/mitarbeiter/2",
+      "DREHBUCH-14-TAGE.json#2026-11-29/mitarbeiter/3",
+      "DREHBUCH-14-TAGE.json#2026-11-29/mitarbeiter/4",
+      "DREHBUCH-14-TAGE.json#2026-11-29/mitarbeiter/5",
+      "DREHBUCH-14-TAGE.json#2026-11-29/mitarbeiter/6",
+      "DREHBUCH-14-TAGE.json#2026-11-29/mitarbeiter/7",
+      "DREHBUCH-14-TAGE.json#2026-11-29/mitarbeiter/8",
+      "DREHBUCH-14-TAGE.json#2026-11-29/mitarbeiter/9",
+      "DREHBUCH-14-TAGE.json#2026-11-29/mitarbeiter/10",
+      "DREHBUCH-14-TAGE.json#2026-11-29/mitarbeiter/11",
+      "DREHBUCH-14-TAGE.json#2026-11-29/mitarbeiter/12",
+      "DREHBUCH-14-TAGE.json#2026-11-29/mitarbeiter/13",
+      "DREHBUCH-14-TAGE.json#2026-11-29/mitarbeiter/14",
+      "DREHBUCH-14-TAGE.json#2026-11-30/mitarbeiter/0",
+      "DREHBUCH-14-TAGE.json#2026-11-30/mitarbeiter/1",
+      "DREHBUCH-14-TAGE.json#2026-11-30/mitarbeiter/2",
+      "DREHBUCH-14-TAGE.json#2026-11-30/mitarbeiter/3",
+      "DREHBUCH-14-TAGE.json#2026-11-30/mitarbeiter/4",
+      "DREHBUCH-14-TAGE.json#2026-11-30/mitarbeiter/6",
+      "DREHBUCH-14-TAGE.json#2026-11-30/mitarbeiter/7",
+      "DREHBUCH-14-TAGE.json#2026-11-30/mitarbeiter/8",
+      "DREHBUCH-14-TAGE.json#2026-11-30/mitarbeiter/9",
+      "DREHBUCH-14-TAGE.json#2026-11-30/mitarbeiter/10",
+      "DREHBUCH-14-TAGE.json#2026-11-30/mitarbeiter/11",
+      "DREHBUCH-14-TAGE.json#2026-11-30/mitarbeiter/13",
+      "DREHBUCH-14-TAGE.json#2026-11-30/mitarbeiter/14",
+      "DREHBUCH-14-TAGE.json#2026-12-01/mitarbeiter/0",
+      "DREHBUCH-14-TAGE.json#2026-12-01/mitarbeiter/3",
+      "DREHBUCH-14-TAGE.json#2026-12-01/mitarbeiter/5",
+      "DREHBUCH-14-TAGE.json#2026-12-01/mitarbeiter/7",
+      "DREHBUCH-14-TAGE.json#2026-12-01/mitarbeiter/8",
+      "DREHBUCH-14-TAGE.json#2026-12-01/mitarbeiter/9",
+      "DREHBUCH-14-TAGE.json#2026-12-01/mitarbeiter/10",
+      "DREHBUCH-14-TAGE.json#2026-12-01/mitarbeiter/13",
+      "DREHBUCH-14-TAGE.json#2026-12-02/mitarbeiter/2",
+      "DREHBUCH-14-TAGE.json#2026-12-02/mitarbeiter/3",
+      "DREHBUCH-14-TAGE.json#2026-12-02/mitarbeiter/4",
+      "DREHBUCH-14-TAGE.json#2026-12-02/mitarbeiter/6",
+      "DREHBUCH-14-TAGE.json#2026-12-02/mitarbeiter/9",
+      "DREHBUCH-14-TAGE.json#2026-12-03/mitarbeiter/0",
+      "DREHBUCH-14-TAGE.json#2026-12-03/mitarbeiter/1",
+      "DREHBUCH-14-TAGE.json#2026-12-03/mitarbeiter/2",
+      "DREHBUCH-14-TAGE.json#2026-12-03/mitarbeiter/3",
+      "DREHBUCH-14-TAGE.json#2026-12-03/mitarbeiter/4",
+      "DREHBUCH-14-TAGE.json#2026-12-03/mitarbeiter/5",
+      "DREHBUCH-14-TAGE.json#2026-12-03/mitarbeiter/6",
+      "DREHBUCH-14-TAGE.json#2026-12-03/mitarbeiter/7",
+      "DREHBUCH-14-TAGE.json#2026-12-03/mitarbeiter/9",
+      "DREHBUCH-14-TAGE.json#2026-12-03/mitarbeiter/10",
+      "DREHBUCH-14-TAGE.json#2026-12-03/mitarbeiter/11",
+      "DREHBUCH-14-TAGE.json#2026-12-03/mitarbeiter/12",
+      "DREHBUCH-14-TAGE.json#2026-12-03/mitarbeiter/13",
+      "DREHBUCH-14-TAGE.json#2026-12-03/mitarbeiter/14",
+      "DREHBUCH-14-TAGE.json#2026-12-04/mitarbeiter/1",
+      "DREHBUCH-14-TAGE.json#2026-12-04/mitarbeiter/5",
+      "DREHBUCH-14-TAGE.json#2026-12-04/mitarbeiter/8",
+      "DREHBUCH-14-TAGE.json#2026-12-04/mitarbeiter/10",
+      "DREHBUCH-14-TAGE.json#2026-12-05/mitarbeiter/0",
+      "DREHBUCH-14-TAGE.json#2026-12-05/mitarbeiter/1",
+      "DREHBUCH-14-TAGE.json#2026-12-05/mitarbeiter/2",
+      "DREHBUCH-14-TAGE.json#2026-12-05/mitarbeiter/3",
+      "DREHBUCH-14-TAGE.json#2026-12-05/mitarbeiter/4",
+      "DREHBUCH-14-TAGE.json#2026-12-05/mitarbeiter/5",
+      "DREHBUCH-14-TAGE.json#2026-12-05/mitarbeiter/6",
+      "DREHBUCH-14-TAGE.json#2026-12-05/mitarbeiter/7",
+      "DREHBUCH-14-TAGE.json#2026-12-05/mitarbeiter/8",
+      "DREHBUCH-14-TAGE.json#2026-12-05/mitarbeiter/9",
+      "DREHBUCH-14-TAGE.json#2026-12-05/mitarbeiter/10",
+      "DREHBUCH-14-TAGE.json#2026-12-05/mitarbeiter/11",
+      "DREHBUCH-14-TAGE.json#2026-12-05/mitarbeiter/12",
+      "DREHBUCH-14-TAGE.json#2026-12-05/mitarbeiter/13",
+      "DREHBUCH-14-TAGE.json#2026-12-05/mitarbeiter/14",
+      "DREHBUCH-14-TAGE.json#2026-12-06/mitarbeiter/0",
+      "DREHBUCH-14-TAGE.json#2026-12-06/mitarbeiter/1",
+      "DREHBUCH-14-TAGE.json#2026-12-06/mitarbeiter/2",
+      "DREHBUCH-14-TAGE.json#2026-12-06/mitarbeiter/3",
+      "DREHBUCH-14-TAGE.json#2026-12-06/mitarbeiter/4",
+      "DREHBUCH-14-TAGE.json#2026-12-06/mitarbeiter/5",
+      "DREHBUCH-14-TAGE.json#2026-12-06/mitarbeiter/6",
+      "DREHBUCH-14-TAGE.json#2026-12-06/mitarbeiter/7",
+      "DREHBUCH-14-TAGE.json#2026-12-06/mitarbeiter/8",
+      "DREHBUCH-14-TAGE.json#2026-12-06/mitarbeiter/9",
+      "DREHBUCH-14-TAGE.json#2026-12-06/mitarbeiter/10",
+      "DREHBUCH-14-TAGE.json#2026-12-06/mitarbeiter/11",
+      "DREHBUCH-14-TAGE.json#2026-12-06/mitarbeiter/12",
+      "DREHBUCH-14-TAGE.json#2026-12-06/mitarbeiter/13",
+      "DREHBUCH-14-TAGE.json#2026-12-07/mitarbeiter/2",
+      "DREHBUCH-14-TAGE.json#2026-12-08/mitarbeiter/0",
+      "DREHBUCH-14-TAGE.json#2026-12-08/mitarbeiter/4",
+      "DREHBUCH-14-TAGE.json#2026-12-08/mitarbeiter/5",
+      "DREHBUCH-14-TAGE.json#2026-12-08/mitarbeiter/6",
+      "DREHBUCH-14-TAGE.json#2026-12-08/mitarbeiter/7",
+      "DREHBUCH-14-TAGE.json#2026-12-08/mitarbeiter/8",
+      "DREHBUCH-14-TAGE.json#2026-12-08/mitarbeiter/9",
+      "DREHBUCH-14-TAGE.json#2026-11-26/mitarbeiter/18",
+      "DREHBUCH-14-TAGE.json#2026-11-26/mitarbeiter/20",
+      "DREHBUCH-14-TAGE.json#2026-11-29/mitarbeiter/22"
+     ]
+    },
+    {
+     "id": "mitarbeiter:tag:anwesenheit-melden",
+     "takt": "tag",
+     "titel": "Le jour de la Schicht, poser unterwegs, puis vor Ort, puis Feierabend sur la carte de la Schicht",
+     "view": "plan",
+     "tore": [],
+     "beleg": "src/legacy/App.jsx:20340 (anw-btns, isToday) → mutiereAnwesen :2105 ; statuts de déplacement écrits par l'ancienne plume state:anwesen (sSeriell) hors porte tore.json, :2082-2104",
+     "quelle": "cahier",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-26/mitarbeiter/0",
+      "DREHBUCH-14-TAGE.json#2026-11-26/mitarbeiter/2",
+      "DREHBUCH-14-TAGE.json#2026-11-26/mitarbeiter/3",
+      "DREHBUCH-14-TAGE.json#2026-11-26/mitarbeiter/4",
+      "DREHBUCH-14-TAGE.json#2026-11-26/mitarbeiter/5",
+      "DREHBUCH-14-TAGE.json#2026-11-26/mitarbeiter/6",
+      "DREHBUCH-14-TAGE.json#2026-11-26/mitarbeiter/7",
+      "DREHBUCH-14-TAGE.json#2026-11-26/mitarbeiter/8",
+      "DREHBUCH-14-TAGE.json#2026-11-26/mitarbeiter/9",
+      "DREHBUCH-14-TAGE.json#2026-11-26/mitarbeiter/10",
+      "DREHBUCH-14-TAGE.json#2026-11-26/mitarbeiter/11",
+      "DREHBUCH-14-TAGE.json#2026-11-26/mitarbeiter/12",
+      "DREHBUCH-14-TAGE.json#2026-11-26/mitarbeiter/13",
+      "DREHBUCH-14-TAGE.json#2026-11-26/mitarbeiter/14",
+      "DREHBUCH-14-TAGE.json#2026-11-26/mitarbeiter/15",
+      "DREHBUCH-14-TAGE.json#2026-11-26/mitarbeiter/17",
+      "DREHBUCH-14-TAGE.json#2026-11-27/mitarbeiter/0",
+      "DREHBUCH-14-TAGE.json#2026-11-27/mitarbeiter/1",
+      "DREHBUCH-14-TAGE.json#2026-11-27/mitarbeiter/2",
+      "DREHBUCH-14-TAGE.json#2026-11-27/mitarbeiter/3",
+      "DREHBUCH-14-TAGE.json#2026-11-27/mitarbeiter/5",
+      "DREHBUCH-14-TAGE.json#2026-11-27/mitarbeiter/6",
+      "DREHBUCH-14-TAGE.json#2026-11-27/mitarbeiter/7",
+      "DREHBUCH-14-TAGE.json#2026-11-27/mitarbeiter/9",
+      "DREHBUCH-14-TAGE.json#2026-11-27/mitarbeiter/10",
+      "DREHBUCH-14-TAGE.json#2026-11-27/mitarbeiter/12",
+      "DREHBUCH-14-TAGE.json#2026-11-27/mitarbeiter/13",
+      "DREHBUCH-14-TAGE.json#2026-11-27/mitarbeiter/14",
+      "DREHBUCH-14-TAGE.json#2026-11-27/mitarbeiter/15",
+      "DREHBUCH-14-TAGE.json#2026-11-27/mitarbeiter/16",
+      "DREHBUCH-14-TAGE.json#2026-11-28/mitarbeiter/0",
+      "DREHBUCH-14-TAGE.json#2026-11-28/mitarbeiter/1",
+      "DREHBUCH-14-TAGE.json#2026-11-28/mitarbeiter/2",
+      "DREHBUCH-14-TAGE.json#2026-11-28/mitarbeiter/3",
+      "DREHBUCH-14-TAGE.json#2026-11-28/mitarbeiter/4",
+      "DREHBUCH-14-TAGE.json#2026-11-28/mitarbeiter/5",
+      "DREHBUCH-14-TAGE.json#2026-11-28/mitarbeiter/6",
+      "DREHBUCH-14-TAGE.json#2026-11-28/mitarbeiter/7",
+      "DREHBUCH-14-TAGE.json#2026-11-28/mitarbeiter/8",
+      "DREHBUCH-14-TAGE.json#2026-11-28/mitarbeiter/9",
+      "DREHBUCH-14-TAGE.json#2026-11-28/mitarbeiter/10",
+      "DREHBUCH-14-TAGE.json#2026-11-28/mitarbeiter/11",
+      "DREHBUCH-14-TAGE.json#2026-11-28/mitarbeiter/12",
+      "DREHBUCH-14-TAGE.json#2026-11-28/mitarbeiter/13",
+      "DREHBUCH-14-TAGE.json#2026-11-29/mitarbeiter/0",
+      "DREHBUCH-14-TAGE.json#2026-11-29/mitarbeiter/1",
+      "DREHBUCH-14-TAGE.json#2026-11-29/mitarbeiter/2",
+      "DREHBUCH-14-TAGE.json#2026-11-29/mitarbeiter/3",
+      "DREHBUCH-14-TAGE.json#2026-11-29/mitarbeiter/4",
+      "DREHBUCH-14-TAGE.json#2026-11-29/mitarbeiter/5",
+      "DREHBUCH-14-TAGE.json#2026-11-29/mitarbeiter/6",
+      "DREHBUCH-14-TAGE.json#2026-11-29/mitarbeiter/7",
+      "DREHBUCH-14-TAGE.json#2026-11-29/mitarbeiter/8",
+      "DREHBUCH-14-TAGE.json#2026-11-29/mitarbeiter/9",
+      "DREHBUCH-14-TAGE.json#2026-11-29/mitarbeiter/10",
+      "DREHBUCH-14-TAGE.json#2026-11-29/mitarbeiter/11",
+      "DREHBUCH-14-TAGE.json#2026-11-29/mitarbeiter/12",
+      "DREHBUCH-14-TAGE.json#2026-11-29/mitarbeiter/13",
+      "DREHBUCH-14-TAGE.json#2026-11-29/mitarbeiter/14",
+      "DREHBUCH-14-TAGE.json#2026-11-30/mitarbeiter/0",
+      "DREHBUCH-14-TAGE.json#2026-11-30/mitarbeiter/1",
+      "DREHBUCH-14-TAGE.json#2026-11-30/mitarbeiter/2",
+      "DREHBUCH-14-TAGE.json#2026-11-30/mitarbeiter/3",
+      "DREHBUCH-14-TAGE.json#2026-11-30/mitarbeiter/4",
+      "DREHBUCH-14-TAGE.json#2026-11-30/mitarbeiter/6",
+      "DREHBUCH-14-TAGE.json#2026-11-30/mitarbeiter/7",
+      "DREHBUCH-14-TAGE.json#2026-11-30/mitarbeiter/8",
+      "DREHBUCH-14-TAGE.json#2026-11-30/mitarbeiter/9",
+      "DREHBUCH-14-TAGE.json#2026-11-30/mitarbeiter/10",
+      "DREHBUCH-14-TAGE.json#2026-11-30/mitarbeiter/11",
+      "DREHBUCH-14-TAGE.json#2026-11-30/mitarbeiter/13",
+      "DREHBUCH-14-TAGE.json#2026-11-30/mitarbeiter/14",
+      "DREHBUCH-14-TAGE.json#2026-12-01/mitarbeiter/0",
+      "DREHBUCH-14-TAGE.json#2026-12-01/mitarbeiter/3",
+      "DREHBUCH-14-TAGE.json#2026-12-01/mitarbeiter/5",
+      "DREHBUCH-14-TAGE.json#2026-12-01/mitarbeiter/7",
+      "DREHBUCH-14-TAGE.json#2026-12-01/mitarbeiter/8",
+      "DREHBUCH-14-TAGE.json#2026-12-01/mitarbeiter/9",
+      "DREHBUCH-14-TAGE.json#2026-12-01/mitarbeiter/10",
+      "DREHBUCH-14-TAGE.json#2026-12-01/mitarbeiter/13",
+      "DREHBUCH-14-TAGE.json#2026-12-02/mitarbeiter/2",
+      "DREHBUCH-14-TAGE.json#2026-12-02/mitarbeiter/3",
+      "DREHBUCH-14-TAGE.json#2026-12-02/mitarbeiter/4",
+      "DREHBUCH-14-TAGE.json#2026-12-02/mitarbeiter/6",
+      "DREHBUCH-14-TAGE.json#2026-12-02/mitarbeiter/9",
+      "DREHBUCH-14-TAGE.json#2026-12-03/mitarbeiter/0",
+      "DREHBUCH-14-TAGE.json#2026-12-03/mitarbeiter/1",
+      "DREHBUCH-14-TAGE.json#2026-12-03/mitarbeiter/2",
+      "DREHBUCH-14-TAGE.json#2026-12-03/mitarbeiter/3",
+      "DREHBUCH-14-TAGE.json#2026-12-03/mitarbeiter/4",
+      "DREHBUCH-14-TAGE.json#2026-12-03/mitarbeiter/5",
+      "DREHBUCH-14-TAGE.json#2026-12-03/mitarbeiter/6",
+      "DREHBUCH-14-TAGE.json#2026-12-03/mitarbeiter/7",
+      "DREHBUCH-14-TAGE.json#2026-12-03/mitarbeiter/9",
+      "DREHBUCH-14-TAGE.json#2026-12-03/mitarbeiter/10",
+      "DREHBUCH-14-TAGE.json#2026-12-03/mitarbeiter/11",
+      "DREHBUCH-14-TAGE.json#2026-12-03/mitarbeiter/12",
+      "DREHBUCH-14-TAGE.json#2026-12-03/mitarbeiter/13",
+      "DREHBUCH-14-TAGE.json#2026-12-03/mitarbeiter/14",
+      "DREHBUCH-14-TAGE.json#2026-12-04/mitarbeiter/1",
+      "DREHBUCH-14-TAGE.json#2026-12-04/mitarbeiter/5",
+      "DREHBUCH-14-TAGE.json#2026-12-04/mitarbeiter/8",
+      "DREHBUCH-14-TAGE.json#2026-12-04/mitarbeiter/10",
+      "DREHBUCH-14-TAGE.json#2026-12-05/mitarbeiter/0",
+      "DREHBUCH-14-TAGE.json#2026-12-05/mitarbeiter/1",
+      "DREHBUCH-14-TAGE.json#2026-12-05/mitarbeiter/2",
+      "DREHBUCH-14-TAGE.json#2026-12-05/mitarbeiter/3",
+      "DREHBUCH-14-TAGE.json#2026-12-05/mitarbeiter/4",
+      "DREHBUCH-14-TAGE.json#2026-12-05/mitarbeiter/5",
+      "DREHBUCH-14-TAGE.json#2026-12-05/mitarbeiter/6",
+      "DREHBUCH-14-TAGE.json#2026-12-05/mitarbeiter/7",
+      "DREHBUCH-14-TAGE.json#2026-12-05/mitarbeiter/8",
+      "DREHBUCH-14-TAGE.json#2026-12-05/mitarbeiter/9",
+      "DREHBUCH-14-TAGE.json#2026-12-05/mitarbeiter/10",
+      "DREHBUCH-14-TAGE.json#2026-12-05/mitarbeiter/11",
+      "DREHBUCH-14-TAGE.json#2026-12-05/mitarbeiter/12",
+      "DREHBUCH-14-TAGE.json#2026-12-05/mitarbeiter/13",
+      "DREHBUCH-14-TAGE.json#2026-12-05/mitarbeiter/14",
+      "DREHBUCH-14-TAGE.json#2026-12-06/mitarbeiter/0",
+      "DREHBUCH-14-TAGE.json#2026-12-06/mitarbeiter/1",
+      "DREHBUCH-14-TAGE.json#2026-12-06/mitarbeiter/2",
+      "DREHBUCH-14-TAGE.json#2026-12-06/mitarbeiter/3",
+      "DREHBUCH-14-TAGE.json#2026-12-06/mitarbeiter/4",
+      "DREHBUCH-14-TAGE.json#2026-12-06/mitarbeiter/5",
+      "DREHBUCH-14-TAGE.json#2026-12-06/mitarbeiter/6",
+      "DREHBUCH-14-TAGE.json#2026-12-06/mitarbeiter/7",
+      "DREHBUCH-14-TAGE.json#2026-12-06/mitarbeiter/8",
+      "DREHBUCH-14-TAGE.json#2026-12-06/mitarbeiter/9",
+      "DREHBUCH-14-TAGE.json#2026-12-06/mitarbeiter/10",
+      "DREHBUCH-14-TAGE.json#2026-12-06/mitarbeiter/11",
+      "DREHBUCH-14-TAGE.json#2026-12-06/mitarbeiter/12",
+      "DREHBUCH-14-TAGE.json#2026-12-06/mitarbeiter/13",
+      "DREHBUCH-14-TAGE.json#2026-12-07/mitarbeiter/2",
+      "DREHBUCH-14-TAGE.json#2026-12-08/mitarbeiter/0",
+      "DREHBUCH-14-TAGE.json#2026-12-08/mitarbeiter/4",
+      "DREHBUCH-14-TAGE.json#2026-12-08/mitarbeiter/5",
+      "DREHBUCH-14-TAGE.json#2026-12-08/mitarbeiter/6",
+      "DREHBUCH-14-TAGE.json#2026-12-08/mitarbeiter/7",
+      "DREHBUCH-14-TAGE.json#2026-12-08/mitarbeiter/8",
+      "DREHBUCH-14-TAGE.json#2026-12-08/mitarbeiter/9",
+      "DREHBUCH-14-TAGE.json#2026-11-26/mitarbeiter/18",
+      "DREHBUCH-14-TAGE.json#2026-11-26/mitarbeiter/21",
+      "DREHBUCH-14-TAGE.json#2026-11-29/mitarbeiter/22",
+      "DREHBUCH-14-TAGE.json#2026-12-01/mitarbeiter/19"
+     ]
+    },
+    {
+     "id": "mitarbeiter:tag:psa-bestaetigen",
+     "takt": "tag",
+     "titel": "Avant le départ, dérouler PSA & Kleidung de sa Funktion et cocher « PSA vollständig, hiermit bestätigt »",
+     "view": "plan",
+     "tore": [],
+     "beleg": "src/legacy/App.jsx:20513 (case, state:psaq via setPsaq :2045) ; liste psaFuer",
+     "quelle": "cahier",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-26/mitarbeiter/18",
+      "DREHBUCH-14-TAGE.json#2026-11-30/mitarbeiter/23"
+     ]
+    },
+    {
+     "id": "mitarbeiter:tag:ist-zeit-erfassen",
+     "takt": "tag",
+     "titel": "Le soir, déclarer l'Ist-Zeit réelle (von/bis) de la Schicht quand elle diffère du plan ; l'écart sort en cloche vers l'Einsatzleitung",
+     "view": "plan",
+     "tore": [
+      "zeitbefundRepository.istSetzen",
+      "notificationsRepository.sende"
+     ],
+     "beleg": "src/legacy/App.jsx:19986 (saveIst) ; ligne Ist :20478 ; setIst :2013 → istDurchZeitbefund :1995 ; cloche ist_abweichung :20024",
+     "quelle": "v3",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-26/mitarbeiter/21",
+      "DREHBUCH-14-TAGE.json#2026-11-29/mitarbeiter/22"
+     ]
+    },
+    {
+     "id": "mitarbeiter:tag:ln-hochladen-plan",
+     "takt": "tag",
+     "titel": "Déposer le Leistungsnachweis de la Schicht (photo/PDF ou « digital erfasst ») ; la bannière « LEISTUNGSNACHWEIS FEHLT » reste jusqu'au traitement",
+     "view": "plan",
+     "tore": [],
+     "beleg": "src/legacy/App.jsx:19921 (upLn) et ligne LN :20430 (state:ln via setLnState :1951, sans porte) ; bannière MaGrosseWarnung :19015",
+     "quelle": "app",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-29/mitarbeiter/22"
+     ]
+    },
+    {
+     "id": "mitarbeiter:tag:sakra-team-melden",
+     "takt": "tag",
+     "titel": "Sakra : en fin de Schicht, signaler qui était vraiment là (anwesend/abwesend) pour sa propre équipe, le jour même",
+     "view": "plan",
+     "tore": [
+      "zeitbefundRepository.melden",
+      "durchfuehrungRepository.sakraMeldung"
+     ],
+     "beleg": "src/legacy/App.jsx:20358 (bloc « Team melden (Sakra) »), :20377 (bouton), :20401 (sakraMeldung) ; garde sakraFehler src/modules/zeitbefund/logic.js:186",
+     "quelle": "v3",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-29/mitarbeiter/22"
+     ]
+    },
+    {
+     "id": "mitarbeiter:tag:problem-absage-melden",
+     "takt": "tag",
+     "titel": "Signaler un problème sur la Baustelle ou se décommander (« Kann nicht », motif obligatoire) : le message part à l'Einsatzleitung",
+     "view": "plan",
+     "tore": [],
+     "beleg": "src/legacy/App.jsx:20497 (Problem melden, sendProblem :20142) et :20498 (Absage, :20499) ; écrits dans state:msgs sans porte",
+     "quelle": "cahier",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-29/mitarbeiter/22",
+      "DREHBUCH-14-TAGE.json#2026-12-01/mitarbeiter/19"
+     ]
+    },
+    {
+     "id": "mitarbeiter:tag:notfall-standort",
+     "takt": "tag",
+     "titel": "En urgence : appeler le 112 ou la Geschäftsführung, envoyer sa position GPS à l'Einsatzleitung",
+     "view": "plan",
+     "tore": [],
+     "beleg": "src/legacy/App.jsx:20559 (bloc Notfall), :20567-20572 (Standort senden, state:msgs)",
+     "quelle": "cahier",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-30/mitarbeiter/23",
+      "DREHBUCH-14-TAGE.json#2026-12-01/mitarbeiter/19"
+     ]
+    },
+    {
+     "id": "mitarbeiter:tag:abweichung-melden",
+     "takt": "tag",
+     "titel": "Signaler un écart constaté sur le chantier (titre, chantier de sa Schicht du jour, date, photo) ; il ne voit ensuite que ses propres signalements",
+     "view": "heute",
+     "tore": [
+      "nichtkonformitaetenRepository.erfassen"
+     ],
+     "beleg": "src/modules/audit/components/MaAbweichungMelden.jsx:116 ; rendu src/legacy/App.jsx:19494",
+     "quelle": "v3",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-12-01/mitarbeiter/22",
+      "DREHBUCH-14-TAGE.json#2026-12-01/mitarbeiter/23"
+     ]
+    },
+    {
+     "id": "mitarbeiter:tag:dokument-unterschreiben",
+     "takt": "tag",
+     "titel": "Ouvrir depuis « Zur Unterschrift » ou la section Dokumente, signer sa zone (Sakra : Einweisung, Checkliste, LN) sur le pad, puis rendre le LN signé au manager",
+     "view": "heute",
+     "tore": [
+      "dokumentAblage.unterschreiben",
+      "dokumentAblage.anManagerZurueck",
+      "dokumentAblage.korrekturAnfordern"
+     ],
+     "beleg": "src/components/SakraMappe.jsx:164 (Zur Unterschrift) ; src/components/MaDokument.jsx:380 (unterschreiben), :349 (anManagerZurueck), :330 (korrekturAnfordern) ; hors réseau par la file de gestes :366-379",
+     "quelle": "v3",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-27/mitarbeiter/26",
+      "DREHBUCH-14-TAGE.json#2026-11-27/mitarbeiter/30",
+      "DREHBUCH-14-TAGE.json#2026-11-27/mitarbeiter/31",
+      "DREHBUCH-14-TAGE.json#2026-11-29/mitarbeiter/21",
+      "DREHBUCH-14-TAGE.json#2026-12-04/mitarbeiter/18",
+      "DREHBUCH-14-TAGE.json#2026-12-05/mitarbeiter/18",
+      "DREHBUCH-14-TAGE.json#2026-12-05/mitarbeiter/20"
+     ]
+    },
+    {
+     "id": "mitarbeiter:tag:material-nicht-erhalten",
+     "takt": "tag",
+     "titel": "Si le matériel attendu pour la Schicht n'est pas arrivé, appuyer sur « Nicht erhalten » sur la ligne de l'équipement",
+     "view": "heute",
+     "tore": [
+      "materialRepository.nichtErhaltenMelden"
+     ],
+     "beleg": "src/components/SakraMappe.jsx:465 ; src/legacy/App.jsx:19478 (onNichtErhalten) → src/modules/material/hooks.js:68",
+     "quelle": "app",
+     "v3": []
+    },
+    {
+     "id": "mitarbeiter:tag:material-mitnehmen",
+     "takt": "tag",
+     "titel": "Au départ du dépôt, scanner le QR et prendre le matériel de la Schicht (Mitnehmen) sur la bonne Baustelle",
+     "view": "material",
+     "tore": [
+      "materialRepository.bewegungBuchen"
+     ],
+     "beleg": "src/modules/material/components/MaterialMaBereich.jsx:514 ; scan :183",
+     "quelle": "cahier",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-30/mitarbeiter/22"
+     ]
+    },
+    {
+     "id": "mitarbeiter:tag:material-zurueckbringen",
+     "takt": "tag",
+     "titel": "Au retour, rendre le matériel (Zurückbringen, photo obligatoire, Zustand intact / defekt) : la Rückgabe part en Prüfung chez le Material",
+     "view": "material",
+     "tore": [
+      "materialRepository.rueckgabeEinreichen"
+     ],
+     "beleg": "src/modules/material/components/MaterialMaBereich.jsx:520 (photo Pflicht) et :524",
+     "quelle": "v3",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-12-03/mitarbeiter/15",
+      "DREHBUCH-14-TAGE.json#2026-12-03/mitarbeiter/16",
+      "DREHBUCH-14-TAGE.json#2026-12-07/mitarbeiter/13",
+      "DREHBUCH-14-TAGE.json#2026-12-08/mitarbeiter/10",
+      "DREHBUCH-14-TAGE.json#2026-12-08/mitarbeiter/11",
+      "DREHBUCH-14-TAGE.json#2026-12-09/mitarbeiter/0",
+      "DREHBUCH-14-TAGE.json#2026-12-09/mitarbeiter/1",
+      "DREHBUCH-14-TAGE.json#2026-12-09/mitarbeiter/2",
+      "DREHBUCH-14-TAGE.json#2026-11-28/mitarbeiter/20",
+      "DREHBUCH-14-TAGE.json#2026-11-30/mitarbeiter/22",
+      "DREHBUCH-14-TAGE.json#2026-12-02/mitarbeiter/20"
+     ]
+    },
+    {
+     "id": "mitarbeiter:tag:material-uebergabe-bestaetigen",
+     "takt": "tag",
+     "titel": "Quand le dépôt a posé le matériel au lieu d'engagement, le contrôler sur place puis confirmer la réception (voll, teilweise ou ablehnen avec motif)",
+     "view": "material",
+     "tore": [
+      "materialRepository.uebergabeBestaetigen"
+     ],
+     "beleg": "src/modules/material/components/MaterialMaBereich.jsx:196 (section ÜBERGABE AM EINSATZORT BESTÄTIGEN), :296, :326, :362",
+     "quelle": "app",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-30/mitarbeiter/22"
+     ]
+    },
+    {
+     "id": "mitarbeiter:tag:kraftstoff-anfrage",
+     "takt": "tag",
+     "titel": "Poser une Kraftstoff-Anfrage depuis la Schicht confirmée du jour (ou un motif hors planning de la liste fermée), après contrôle du TÜV du véhicule",
+     "view": "antr",
+     "tore": [
+      "kraftstoffRepository.einreichen",
+      "kraftstoffRepository.tuevAbweisen"
+     ],
+     "beleg": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:377 (einreichen) et :262 (tuevAbweisen) ; brouillon gardé :64-74",
+     "quelle": "v3",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-26/mitarbeiter/22",
+      "DREHBUCH-14-TAGE.json#2026-11-27/mitarbeiter/32",
+      "DREHBUCH-14-TAGE.json#2026-11-27/mitarbeiter/34",
+      "DREHBUCH-14-TAGE.json#2026-12-08/mitarbeiter/12"
+     ]
+    },
+    {
+     "id": "mitarbeiter:tag:tankbeleg-einreichen",
+     "takt": "tag",
+     "titel": "Après le plein, déposer le Tankbeleg (photo, montant) ; nachreichen un second ticket retrouvé ; répondre dans le fil du Beleg",
+     "view": "antr",
+     "tore": [
+      "kraftstoffRepository.belegEinreichen",
+      "kraftstoffRepository.belegErgaenzen",
+      "kraftstoffRepository.chatSenden"
+     ],
+     "beleg": "src/modules/kraftstoff/components/MeineAnfragen.jsx:413 (BelegUpload), :454 (BelegNachreichen), :419 (chatSenden) ; bannière TANKBELEG FEHLT src/legacy/App.jsx:19030",
+     "quelle": "v3",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-27/mitarbeiter/17",
+      "DREHBUCH-14-TAGE.json#2026-11-27/mitarbeiter/18",
+      "DREHBUCH-14-TAGE.json#2026-11-27/mitarbeiter/19",
+      "DREHBUCH-14-TAGE.json#2026-11-27/mitarbeiter/20",
+      "DREHBUCH-14-TAGE.json#2026-11-27/mitarbeiter/21",
+      "DREHBUCH-14-TAGE.json#2026-11-27/mitarbeiter/22",
+      "DREHBUCH-14-TAGE.json#2026-11-27/mitarbeiter/23",
+      "DREHBUCH-14-TAGE.json#2026-11-28/mitarbeiter/14",
+      "DREHBUCH-14-TAGE.json#2026-11-28/mitarbeiter/15",
+      "DREHBUCH-14-TAGE.json#2026-11-28/mitarbeiter/16",
+      "DREHBUCH-14-TAGE.json#2026-11-28/mitarbeiter/17",
+      "DREHBUCH-14-TAGE.json#2026-11-29/mitarbeiter/15",
+      "DREHBUCH-14-TAGE.json#2026-11-29/mitarbeiter/16",
+      "DREHBUCH-14-TAGE.json#2026-11-29/mitarbeiter/17",
+      "DREHBUCH-14-TAGE.json#2026-12-01/mitarbeiter/16",
+      "DREHBUCH-14-TAGE.json#2026-12-01/mitarbeiter/17",
+      "DREHBUCH-14-TAGE.json#2026-12-01/mitarbeiter/18",
+      "DREHBUCH-14-TAGE.json#2026-12-02/mitarbeiter/15",
+      "DREHBUCH-14-TAGE.json#2026-12-02/mitarbeiter/16",
+      "DREHBUCH-14-TAGE.json#2026-12-02/mitarbeiter/17",
+      "DREHBUCH-14-TAGE.json#2026-12-04/mitarbeiter/12",
+      "DREHBUCH-14-TAGE.json#2026-12-04/mitarbeiter/13",
+      "DREHBUCH-14-TAGE.json#2026-12-04/mitarbeiter/14",
+      "DREHBUCH-14-TAGE.json#2026-12-05/mitarbeiter/15",
+      "DREHBUCH-14-TAGE.json#2026-12-05/mitarbeiter/16",
+      "DREHBUCH-14-TAGE.json#2026-12-06/mitarbeiter/14",
+      "DREHBUCH-14-TAGE.json#2026-12-07/mitarbeiter/14",
+      "DREHBUCH-14-TAGE.json#2026-11-27/mitarbeiter/27",
+      "DREHBUCH-14-TAGE.json#2026-11-27/mitarbeiter/32"
+     ]
+    },
+    {
+     "id": "mitarbeiter:tag:krankmeldung",
+     "takt": "tag",
+     "titel": "Se déclarer krank (jour, AU facultative) : le dossier part chez l'Einsatzleitung avec priorité kritisch",
+     "view": "antr",
+     "tore": [
+      "abwesenheitTor.erfassen",
+      "notificationsRepository.sende"
+     ],
+     "beleg": "src/legacy/App.jsx:20904 (bouton) → submit :19160, porte :19223, cloche :19258 (ANTRAG_ZIELE krank → dispo:einsatzleiter :19244) ; modal :21301",
+     "quelle": "cahier",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-27/mitarbeiter/11",
+      "DREHBUCH-14-TAGE.json#2026-11-30/mitarbeiter/5",
+      "DREHBUCH-14-TAGE.json#2026-12-01/mitarbeiter/4",
+      "DREHBUCH-14-TAGE.json#2026-12-01/mitarbeiter/6",
+      "DREHBUCH-14-TAGE.json#2026-12-01/mitarbeiter/11",
+      "DREHBUCH-14-TAGE.json#2026-12-01/mitarbeiter/14",
+      "DREHBUCH-14-TAGE.json#2026-12-01/mitarbeiter/15",
+      "DREHBUCH-14-TAGE.json#2026-12-02/mitarbeiter/1",
+      "DREHBUCH-14-TAGE.json#2026-12-02/mitarbeiter/7",
+      "DREHBUCH-14-TAGE.json#2026-12-02/mitarbeiter/8",
+      "DREHBUCH-14-TAGE.json#2026-12-02/mitarbeiter/11",
+      "DREHBUCH-14-TAGE.json#2026-12-04/mitarbeiter/0",
+      "DREHBUCH-14-TAGE.json#2026-12-04/mitarbeiter/2",
+      "DREHBUCH-14-TAGE.json#2026-12-04/mitarbeiter/11",
+      "DREHBUCH-14-TAGE.json#2026-12-07/mitarbeiter/3",
+      "DREHBUCH-14-TAGE.json#2026-11-26/mitarbeiter/18",
+      "DREHBUCH-14-TAGE.json#2026-11-27/mitarbeiter/24",
+      "DREHBUCH-14-TAGE.json#2026-11-27/mitarbeiter/28",
+      "DREHBUCH-14-TAGE.json#2026-11-27/mitarbeiter/32",
+      "DREHBUCH-14-TAGE.json#2026-11-28/mitarbeiter/18",
+      "DREHBUCH-14-TAGE.json#2026-12-02/mitarbeiter/18",
+      "DREHBUCH-14-TAGE.json#2026-12-04/mitarbeiter/15"
+     ]
+    },
+    {
+     "id": "mitarbeiter:tag:checkin-vor-ort",
+     "takt": "tag",
+     "titel": "Annoncer « Ich bin vor Ort » sur une Schicht de la semaine (Check-in, ponctualité enregistrée)",
+     "view": "antr",
+     "tore": [
+      "sonstigeAntraegeRepository.checkinBuchen"
+     ],
+     "beleg": "src/modules/antraege/components/MaSonstigeAntraege.jsx:45 → src/modules/antraege/repository.js:1427 ; entrée src/legacy/App.jsx:20914",
+     "quelle": "cahier",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-28/mitarbeiter/21"
+     ]
+    },
+    {
+     "id": "mitarbeiter:tag:chat-schicht",
+     "takt": "tag",
+     "titel": "Échanger dans le chat de la Schicht (groupe ou privé, pièce jointe), corriger ou retirer son message dans les 30 minutes",
+     "view": "chat",
+     "tore": [
+      "chatRepository.senden",
+      "chatRepository.nachrichtBearbeiten",
+      "chatRepository.nachrichtZuruecknehmen",
+      "chatRepository.alsGelesen"
+     ],
+     "beleg": "src/modules/chat/components/MaChatSchichten.jsx:363 (senden), :302 (bearbeiten), :324 (zuruecknehmen), :288 (alsGelesen)",
+     "quelle": "cahier",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-26/mitarbeiter/19",
+      "DREHBUCH-14-TAGE.json#2026-11-27/mitarbeiter/25",
+      "DREHBUCH-14-TAGE.json#2026-11-28/mitarbeiter/19",
+      "DREHBUCH-14-TAGE.json#2026-11-30/mitarbeiter/17",
+      "DREHBUCH-14-TAGE.json#2026-12-02/mitarbeiter/19",
+      "DREHBUCH-14-TAGE.json#2026-12-03/mitarbeiter/17",
+      "DREHBUCH-14-TAGE.json#2026-12-05/mitarbeiter/17",
+      "DREHBUCH-14-TAGE.json#2026-12-08/mitarbeiter/13",
+      "DREHBUCH-14-TAGE.json#2026-11-28/mitarbeiter/18",
+      "DREHBUCH-14-TAGE.json#2026-11-29/mitarbeiter/19"
+     ]
+    },
+    {
+     "id": "mitarbeiter:tag:chat-dispo",
+     "takt": "tag",
+     "titel": "Écrire à la Disposition par thème (Allgemein, Problem, Lohn, Kraftstoff, Material, LN) et lire la réponse du service concerné",
+     "view": "chat",
+     "tore": [],
+     "beleg": "src/legacy/App.jsx:20771 (MaChat), sendDispo :20791-20797 (state:msgs via setMsgs :1928, sans porte) ; thèmes src/lib/roles.js:1007",
+     "quelle": "cahier",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-29/mitarbeiter/19",
+      "DREHBUCH-14-TAGE.json#2026-12-05/mitarbeiter/19"
+     ]
+    },
+    {
+     "id": "mitarbeiter:tag:schwarzes-brett-quittieren",
+     "takt": "tag",
+     "titel": "Lire les avis du Schwarzes Brett et signer « gelesen & verstanden » ; relire quand l'avis est « Geändert »",
+     "view": "chat",
+     "tore": [
+      "anschlaegeRepository.alsGelesen",
+      "anschlaegeRepository.lesungZuruecknehmen"
+     ],
+     "beleg": "src/modules/anschlaege/components/MaAnschlaege.jsx:140 (alsGelesen), :46 (retrait avec motif) ; rappel sur Heute src/modules/anschlaege/components/MappeAushaenge.jsx:49",
+     "quelle": "cahier",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-29/mitarbeiter/19"
+     ]
+    },
+    {
+     "id": "mitarbeiter:tag:cloche-abarbeiten",
+     "takt": "tag",
+     "titel": "Plusieurs fois par jour, ouvrir la cloche et traiter « Zu erledigen » avant les Infos : accuser les cloches kritisch (« Zur Kenntnis genommen »), repousser (Erinnerung) ou ouvrir l'écran visé",
+     "view": "heute",
+     "tore": [
+      "notificationsRepository.markGelesen",
+      "notificationsRepository.bestaetigen",
+      "notificationsRepository.erinnern"
+     ],
+     "beleg": "src/modules/notifications/hooks.js:88-97 ; src/modules/notifications/components/NotificationBell.jsx:142-195 ; src/modules/notifications/logic.js:359-379 ; cloche montée dans l'en-tête src/legacy/App.jsx:19336",
+     "quelle": "app",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-30/mitarbeiter/20",
+      "DREHBUCH-14-TAGE.json#2026-12-09/mitarbeiter/5"
+     ]
+    },
+    {
+     "id": "mitarbeiter:woche:ganze-woche-bestaetigen",
+     "takt": "woche",
+     "titel": "Une fois par semaine, « Ganze Woche bestätigen » pour toutes les Schichten encore offen ; relire les jours « Vorbei » ou « Nicht bestätigbar »",
+     "view": "plan",
+     "tore": [
+      "bestaetigungRepository.wocheBestaetigen"
+     ],
+     "beleg": "src/legacy/App.jsx:20131 (wocheOk) et barre du bas :20522 ; src/modules/bestaetigung/befehle.js:214",
+     "quelle": "cahier",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-26/mitarbeiter/18",
+      "DREHBUCH-14-TAGE.json#2026-11-29/mitarbeiter/22"
+     ]
+    },
+    {
+     "id": "mitarbeiter:woche:verfuegbarkeit-melden",
+     "takt": "woche",
+     "titel": "Marquer sa disponibilité des 21 prochains jours : frei, möchte zusätzlich arbeiten, nicht verfügbar",
+     "view": "profil",
+     "tore": [],
+     "beleg": "src/legacy/App.jsx:21221 (grille, ligne 20960 cycVerf, state:verf via setVerf :2024, sans porte)",
+     "quelle": "cahier",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-26/mitarbeiter/28"
+     ]
+    },
+    {
+     "id": "mitarbeiter:woche:stunden-pruefen",
+     "takt": "woche",
+     "titel": "Relire ses Netto-Stunden de la semaine et du mois dans Stunden (Tag, Woche, Monat, courbe)",
+     "view": "stunden",
+     "tore": [],
+     "beleg": "src/legacy/App.jsx:20607 (MaStunden), sections VERLAUF :20653 et NETTO-STUNDEN JE WOCHE :20667",
+     "quelle": "app",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-26/mitarbeiter/31",
+      "DREHBUCH-14-TAGE.json#2026-11-29/mitarbeiter/23",
+      "DREHBUCH-14-TAGE.json#2026-11-29/mitarbeiter/25"
+     ]
+    },
+    {
+     "id": "mitarbeiter:woche:kraftstoff-woche-lesen",
+     "takt": "woche",
+     "titel": "Lire sa ligne « Meine Woche » : estimation de consommation, décaissé, reste et hors planning",
+     "view": "antr",
+     "tore": [],
+     "beleg": "src/modules/kraftstoff/components/VerbrauchMeineWoche.jsx:18 ; monté src/modules/kraftstoff/components/KraftstoffBereich.jsx:33",
+     "quelle": "v3",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-26/mitarbeiter/23",
+      "DREHBUCH-14-TAGE.json#2026-11-28/mitarbeiter/23"
+     ]
+    },
+    {
+     "id": "mitarbeiter:woche:tausch-anfragen-antworten",
+     "takt": "woche",
+     "titel": "Demander un Schicht-Tausch avec un collègue nommé, répondre ja/nein (nein avec motif) à la demande d'un collègue, ou retirer la sienne",
+     "view": "antr",
+     "tore": [
+      "sonstigeAntraegeRepository.antragStellen",
+      "sonstigeAntraegeRepository.tauschKollegeAntwort",
+      "sonstigeAntraegeRepository.tauschZurueckziehen"
+     ],
+     "beleg": "src/modules/antraege/components/MaSonstigeAntraege.jsx:176, :311, :339 ; section TAUSCH-ANFRAGEN AN MICH :371",
+     "quelle": "cahier",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-27/mitarbeiter/24",
+      "DREHBUCH-14-TAGE.json#2026-11-27/mitarbeiter/32",
+      "DREHBUCH-14-TAGE.json#2026-12-01/mitarbeiter/19"
+     ]
+    },
+    {
+     "id": "mitarbeiter:woche:urlaub-beantragen",
+     "takt": "woche",
+     "titel": "Demander Urlaub, Unbezahlt frei, Fortbildung ou Sonstiges (période, pièce facultative) ; suivre le statut dans la liste de ses Anträge",
+     "view": "antr",
+     "tore": [
+      "abwesenheitTor.erfassen",
+      "notificationsRepository.sende"
+     ],
+     "beleg": "src/legacy/App.jsx:20903 (bouton Urlaub) → submit :19160, porte :19223, cloche vers verwaltung, lohn, teamleiter, chefin :19245 ; liste :20929 ; modal :21301",
+     "quelle": "cahier",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-30/mitarbeiter/15",
+      "DREHBUCH-14-TAGE.json#2026-12-07/mitarbeiter/0",
+      "DREHBUCH-14-TAGE.json#2026-12-07/mitarbeiter/1",
+      "DREHBUCH-14-TAGE.json#2026-12-07/mitarbeiter/4",
+      "DREHBUCH-14-TAGE.json#2026-12-07/mitarbeiter/5",
+      "DREHBUCH-14-TAGE.json#2026-12-07/mitarbeiter/6",
+      "DREHBUCH-14-TAGE.json#2026-12-07/mitarbeiter/7",
+      "DREHBUCH-14-TAGE.json#2026-12-07/mitarbeiter/8",
+      "DREHBUCH-14-TAGE.json#2026-12-07/mitarbeiter/9",
+      "DREHBUCH-14-TAGE.json#2026-12-07/mitarbeiter/10",
+      "DREHBUCH-14-TAGE.json#2026-12-07/mitarbeiter/11",
+      "DREHBUCH-14-TAGE.json#2026-12-07/mitarbeiter/12",
+      "DREHBUCH-14-TAGE.json#2026-12-08/mitarbeiter/1",
+      "DREHBUCH-14-TAGE.json#2026-12-08/mitarbeiter/2",
+      "DREHBUCH-14-TAGE.json#2026-12-08/mitarbeiter/3",
+      "DREHBUCH-14-TAGE.json#2026-11-26/mitarbeiter/18",
+      "DREHBUCH-14-TAGE.json#2026-11-27/mitarbeiter/32",
+      "DREHBUCH-14-TAGE.json#2026-12-01/mitarbeiter/21"
+     ]
+    },
+    {
+     "id": "mitarbeiter:woche:gespraech-sonstiger-antrag",
+     "takt": "woche",
+     "titel": "Demander un Gespräch ou déposer un Sonstiger Antrag (ex. vêtement de travail manquant)",
+     "view": "antr",
+     "tore": [
+      "abwesenheitTor.erfassen",
+      "notificationsRepository.sende"
+     ],
+     "beleg": "src/legacy/App.jsx:20905 (Gespräch) et :20910 (Sonstiger Antrag) → submit :19160 ; destinataire sonstige → teamleiter :19253",
+     "quelle": "cahier",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-26/mitarbeiter/18",
+      "DREHBUCH-14-TAGE.json#2026-11-27/mitarbeiter/24",
+      "DREHBUCH-14-TAGE.json#2026-11-27/mitarbeiter/32"
+     ]
+    },
+    {
+     "id": "mitarbeiter:woche:ln-sakra-bereich",
+     "takt": "woche",
+     "titel": "Sakra (ou équipe sans Sakra) : déposer le Leistungsnachweis du Leistungszeitraum, répondre à une réclamation de LN ou corriger un LN refusé (cloche ln_abgelehnt), écrire dans le canal des Sakras",
+     "view": "antr",
+     "tore": [
+      "lnRepository.einreichen",
+      "lnRepository.entfernen",
+      "kanalRepository.senden"
+     ],
+     "beleg": "src/legacy/App.jsx:20897 (entrée si istLnPflichtig :20867) ; src/modules/ln/components/SakraLnBereich.jsx:75 et :132 ; src/modules/ln/components/SakraKanal.jsx:49 ; réclamations :20918",
+     "quelle": "app",
+     "v3": []
+    },
+    {
+     "id": "mitarbeiter:woche:stellungnahme-erklaerung",
+     "takt": "woche",
+     "titel": "Répondre quand l'Einsatzleitung demande une Stellungnahme ou que la qualité demande une Erklärung (sans sanction)",
+     "view": "antr",
+     "tore": [
+      "notationRepository.stellungnahmeAntworten",
+      "nichtkonformitaetenRepository.erklaerungAbgeben"
+     ],
+     "beleg": "src/modules/notation/components/MaStellungnahme.jsx:89 ; src/modules/audit/components/MaNkErklaerungen.jsx:37 ; montés src/legacy/App.jsx:19542 et :19545",
+     "quelle": "app",
+     "v3": []
+    },
+    {
+     "id": "mitarbeiter:woche:fahrzeug-pflegen",
+     "takt": "woche",
+     "titel": "Mein Fahrzeug : Übernahme / Rückgabe avec protocole, Panne melden, ou Fahrzeug anfragen (motif obligatoire)",
+     "view": "profil",
+     "tore": [
+      "fuhrparkRepository.protokollAnlegen",
+      "fuhrparkRepository.panneMelden",
+      "fuhrparkRepository.fahrzeugAnfrageStellen"
+     ],
+     "beleg": "src/legacy/App.jsx:19775 (MaFahrzeugPanel), :19806 (panneMelden), :19831 (fahrzeugAnfrageStellen), :19895 (protokole) ; scan QR ?fz :19783",
+     "quelle": "cahier",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-27/mitarbeiter/36"
+     ]
+    },
+    {
+     "id": "mitarbeiter:woche:unterkunft-problem",
+     "takt": "woche",
+     "titel": "Signaler un problème dans sa Unterkunft (Heizung, Schlüssel, Platz, Sauberkeit) : unterkunft, verwaltung et einsatzleiter sont prévenus",
+     "view": "profil",
+     "tore": [
+      "notificationsRepository.sende"
+     ],
+     "beleg": "src/legacy/App.jsx:19590 (MaUnterkunftPanel), :19606 (unterkunftProblemMelden) → src/modules/unterkunft/repository.js:2040-2048",
+     "quelle": "cahier",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-27/mitarbeiter/36",
+      "DREHBUCH-14-TAGE.json#2026-12-01/mitarbeiter/19"
+     ]
+    },
+    {
+     "id": "mitarbeiter:woche:fahrgemeinschaft-antworten",
+     "takt": "woche",
+     "titel": "Fahrgemeinschaft : « Ich komme », « Doch nicht mitfahren » ou « Nicht mitfahren » avec motif, ou Problem melden",
+     "view": "profil",
+     "tore": [
+      "fahrgemeinschaftenRepository.empfangBestaetigen",
+      "fahrgemeinschaftenRepository.empfangZurueckziehen",
+      "fahrgemeinschaftenRepository.mitfahrtAbsagen",
+      "fgProblemRepository.melden"
+     ],
+     "beleg": "src/legacy/App.jsx:19653 (MaFahrgemeinschaftPanel), :19716, :19745, :19765, :19676 et :19760",
+     "quelle": "cahier",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-27/mitarbeiter/36"
+     ]
+    },
+    {
+     "id": "mitarbeiter:woche:wecker-push",
+     "takt": "woche",
+     "titel": "Charger les rappels de ses Schichten (.ics : 3 jours, 1 jour, 2 heures avant) et activer le Push sur le téléphone",
+     "view": "plan",
+     "tore": [],
+     "beleg": "src/legacy/App.jsx:20265 (btn-ics, buildICS) et :20267 (Push aufs Handy, askNotif :20175) ; Push de l'appareil src/modules/notifications/push.js:228",
+     "quelle": "cahier",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-30/mitarbeiter/23",
+      "DREHBUCH-14-TAGE.json#2026-12-09/mitarbeiter/3"
+     ]
+    },
+    {
+     "id": "mitarbeiter:monat:lohnabrechnung-holen",
+     "takt": "monat",
+     "titel": "Chaque mois, télécharger sa Lohnabrechnung dans Profil",
+     "view": "profil",
+     "tore": [],
+     "beleg": "src/legacy/App.jsx:21061 (MEINE LOHNABRECHNUNGEN) ; lecture serveur src/modules/lohn/meineAbrechnungen.js:42 (meine_lohnabrechnungen)",
+     "quelle": "app",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-26/mitarbeiter/28"
+     ]
+    },
+    {
+     "id": "mitarbeiter:monat:urlaubskonto-pruefen",
+     "takt": "monat",
+     "titel": "Contrôler son Urlaubskonto (Anspruch, Genommen, Übertrag qui verfällt le 30.03., Resturlaub) et le Stundenkonto avant de poser des jours",
+     "view": "stunden",
+     "tore": [],
+     "beleg": "src/legacy/App.jsx:20671 (URLAUB & STUNDENKONTO) ; dont :20757 (Übertrag verfällt 30.03.)",
+     "quelle": "v3",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-29/mitarbeiter/23",
+      "DREHBUCH-14-TAGE.json#2026-12-01/mitarbeiter/21"
+     ]
+    },
+    {
+     "id": "mitarbeiter:monat:ist-korrektur-nach-abschluss",
+     "takt": "monat",
+     "titel": "Mois clos : demander une Korrektur motivée de son Ist-Zeit à la Lohn au lieu de la modifier",
+     "view": "plan",
+     "tore": [
+      "abschlussRepository.istGeschlossen",
+      "lohnKlaerungRepository.anlegen",
+      "notificationsRepository.sende"
+     ],
+     "beleg": "src/legacy/App.jsx:19994 (istGeschlossen), :20004 (lohnKlaerungRepository.anlegen), :20006 (cloche vers dispo:lohn)",
+     "quelle": "v3",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-29/mitarbeiter/22"
+     ]
+    },
+    {
+     "id": "mitarbeiter:monat:vorschuss-beantragen",
+     "takt": "monat",
+     "titel": "Demander un Vorschuss (montant) ; la Lohn le déduit du mois (vorschussAbziehen)",
+     "view": "antr",
+     "tore": [
+      "sonstigeAntraegeRepository.antragStellen"
+     ],
+     "beleg": "src/modules/antraege/components/MaSonstigeAntraege.jsx:176 (ansicht vorschuss) → src/modules/antraege/repository.js:263 ; entrée src/legacy/App.jsx:20913",
+     "quelle": "cahier",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-26/mitarbeiter/1",
+      "DREHBUCH-14-TAGE.json#2026-11-26/mitarbeiter/16",
+      "DREHBUCH-14-TAGE.json#2026-11-27/mitarbeiter/4",
+      "DREHBUCH-14-TAGE.json#2026-11-27/mitarbeiter/8",
+      "DREHBUCH-14-TAGE.json#2026-11-30/mitarbeiter/12",
+      "DREHBUCH-14-TAGE.json#2026-11-27/mitarbeiter/24",
+      "DREHBUCH-14-TAGE.json#2026-11-27/mitarbeiter/29",
+      "DREHBUCH-14-TAGE.json#2026-11-28/mitarbeiter/21"
+     ]
+    },
+    {
+     "id": "mitarbeiter:monat:nachweise-erneuern",
+     "takt": "monat",
+     "titel": "Déposer ou renouveler ses Nachweise (Sehtest, Tauglichkeit…) avec date d'échéance avant J-30, quand la cloche « Dokument läuft ab » ou « Unterlage angefordert » arrive",
+     "view": "profil",
+     "tore": [],
+     "beleg": "src/legacy/App.jsx:21000 (addQuali, state:qualis via setQualis :1947) et section :21136 ; cloche src/modules/verwaltung/repository.js:2351 et src/modules/datencenter/repository.js:324",
+     "quelle": "cahier",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-26/mitarbeiter/28"
+     ]
+    },
+    {
+     "id": "mitarbeiter:monat:meine-daten-pflegen",
+     "takt": "monat",
+     "titel": "Tenir à jour son adresse de départ (base du calcul carburant), son téléphone, sa langue, son Geburtstag et son Notfallkontakt",
+     "view": "profil",
+     "tore": [],
+     "beleg": "src/legacy/App.jsx:20958 (updMe) et section MEINE DATEN :21066 ; Sprache / Notfallkontakt :21209",
+     "quelle": "cahier",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-26/mitarbeiter/28",
+      "DREHBUCH-14-TAGE.json#2026-12-02/mitarbeiter/18"
+     ]
+    },
+    {
+     "id": "mitarbeiter:monat:unterweisungen-lesen",
+     "takt": "monat",
+     "titel": "Relire ses Unterweisungen et Schulungen inscrites par la Verwaltung (lecture seule, échéances) et son Einweisung dans Ma-Dokument",
+     "view": "profil",
+     "tore": [],
+     "beleg": "src/legacy/App.jsx:21156 (MEINE UNTERWEISUNGEN & SCHULUNGEN, eigeneUnterweisungen :20991)",
+     "quelle": "v3",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-12-04/mitarbeiter/18"
+     ]
+    }
+   ],
+   "nichtGetragen": [
+    {
+     "titel": "Le Mitarbeiter dépose lui-même l'AU manquante d'une Krankmeldung (« TÉLÉVERSE son AU », le palier ERINNERT s'éteint, le dossier se ferme)",
+     "herkunft": "cahier §AA (« jusqu'au dépôt par le Mitarbeiter ou la Verwaltung ») ; DREHBUCH-14-TAGE.json#2026-11-30/mitarbeiter/18",
+     "beweis": "Cherché dans tout le rendu Mitarbeiter (src/legacy/App.jsx:19015-21250 : MaAntraege, MaProfil, AntragModal) : aucun champ fichier sur une Krankmeldung existante ; la liste de ses Anträge n'est pas cliquable (:20929-20944). Le seul dépôt a posteriori est AuFehlt « AU nachreichen » dans l'écran Dispo src/modules/abwesenheit/components/AbwesenheitenView.jsx:406 (porte mitAuNachgereicht src/modules/abwesenheit/logic.js:450), réservé aux profils qui voient `abwesenheiten`. L'app lui promet pourtant le contraire : « Die AU kannst du auch später nachreichen » (App.jsx:21431) et la cloche au_fehlt J+3/J+7/J+14 ouvre {tab:\"antr\"} (src/modules/abwesenheit/logic.js:383-389)."
+    },
+    {
+     "titel": "Browser-Erinnerung (rappel local du navigateur) en plus du Wecker .ics",
+     "herkunft": "cahier §AB point 18 ; fonction BE mitarbeiter-wecker « Wecker laden (.ics) & Browser-Erinnerung »",
+     "beweis": "Cherché `new Notification` dans src/ : zéro occurrence hors commentaire (src/legacy/App.jsx:20154). Le bouton a été remplacé par « Push aufs Handy » (askNotif App.jsx:20175, bouton :20267) qui passe par subscribeToPush (src/modules/notifications/push.js) : un abonnement serveur, pas un rappel local. Le Wecker .ics reste (App.jsx:20265)."
+    },
+    {
+     "titel": "Préparer la Baustellenkontrolle (bouton, une par chantier, la veille de l'Einsatzzeitraum) au nom du Mitarbeiter",
+     "herkunft": "DREHBUCH-14-TAGE.json#2026-11-30/mitarbeiter/19 (et la couverture DREHBUCH-14-TAGE.json#2026-11-26/mitarbeiter/26, DREHBUCH-14-TAGE.json#2026-11-30/mitarbeiter/21)",
+     "beweis": "Cherché `kontrolle` dans le rendu Mitarbeiter src/legacy/App.jsx:19015-21478 : deux occurrences, toutes deux des commentaires (:19970, :20365). Le geste vit dans src/modules/projekte/components/KontrolleVorbereiten.jsx monté par AkteAnsicht.jsx (écran Akte de la Disposition). Le v3 l'attribue au profil Mitarbeiter, l'app ne l'y porte pas."
+    },
+    {
+     "titel": "L'alerte « Tankgeld sur plusieurs jours » (jours, euros de la semaine) signalée d'elle-même au demandeur",
+     "herkunft": "DREHBUCH-14-TAGE.json#2026-12-01/mitarbeiter/20",
+     "beweis": "Cherché `tankgeld` dans les cinq composants que le Mitarbeiter voit (KraftstoffAnfrage, MeineAnfragen, VerbrauchMeineWoche, KraftstoffBereich, TransaktionsChat dans src/modules/kraftstoff/components) : zéro occurrence. Le calcul vit dans src/modules/unterkunft/tankgeld.js (en-tête l.1-40 : « quelqu'un d'autre doit aussi pouvoir la faire ») et le bloc « Tankgeld oder Unterkunft prüfen » dans le Leitstand Kraftstoff, src/modules/kraftstoff/components/LeitstandAnfragen.jsx:275-302 ; la cloche de dépassement va au profil Kraftstoff (src/modules/kraftstoff/verbrauchSchaetzung.js:318-327). Le Mitarbeiter pose la demande (KraftstoffAnfrage.jsx:377) mais ne voit aucune alerte."
+    },
+    {
+     "titel": "Le menu en tiroir (☰) avec groupes repliés, ordre par l'usage et chiffres de la file, et la barre mobile à quatre entrées et « Mehr », pour le Mitarbeiter",
+     "herkunft": "DREHBUCH-14-TAGE.json#2026-11-26/mitarbeiter/27 et DREHBUCH-14-TAGE.json#2026-11-27/mitarbeiter/35 ; DREHBUCH-14-TAGE.json#2026-11-29/mitarbeiter/18 pour le tiroir",
+     "beweis": "Le Mitarbeiter n'a pas de tiroir : src/legacy/App.jsx:19284-19285 le dit (« cet écran-ci n'a pas ce tiroir »). Il a la barre d'onglets fixe heute, plan, stunden, chat, material, antr, profil (:19417-19424, MA_ADRESS_TABS src/lib/navigation/adresse.js:216), sans groupes ni ordre par l'usage ; seules pastilles : chat (dispoUnread :19420) et material (maMatOffen :19421). NAVG (:3393) et mobbarAnsichten (:4196) ne servent que l'App Disposition."
+    },
+    {
+     "titel": "Meine Aufgaben (mécanisme Todo transversal) pour le Mitarbeiter",
+     "herkunft": "cahier §AP « Tous les profils ont Meine Aufgaben » (le §W précise « 14/14 comptes Dispo »)",
+     "beweis": "La vue todos (MEINE AUFGABEN, App.jsx:3431) n'est rendue que dans l'App Disposition (:6047-6051, AufgabeSchirm / TodoEcke) ; aucun des sept onglets du Mitarbeiter ne la porte et le module src/modules/todo n'est pas importé dans le rendu MA (src/legacy/App.jsx:19015-21250). Si le cahier ne vise que les 14 comptes Dispo, cette ligne est sans objet pour lui."
+    }
+   ],
+   "zuErledigen": {
+    "geliefert": [
+     {
+      "box": "Cloche du Mitarbeiter, section « Zu erledigen »",
+      "wo": "NotificationBell (who {art:\"ma\", id}) dans l'en-tête de l'app Mitarbeiter, visible sur les sept onglets, NotificationCenter",
+      "beleg": "src/legacy/App.jsx:19336 ; src/modules/notifications/components/NotificationCenter.jsx:466-467 ; src/modules/notifications/logic.js:216 (istOffen) et :238 (gruppiere)",
+      "was": "Tout ce qui lui est adressé (ma:<id>, ma:*) en priorité kritisch tant que non accusé et wichtig tant que non lu, trié par échéance puis priorité, avec « Als Nächstes » et regroupement dès six lignes. Événements lus qui lui parviennent : schicht_zuweisung (wichtig, ereignisse.js:341-350), schicht_aenderung (kritisch, :397-399), baustelle_storniert (wichtig, :214-216), baustelle_geloescht (kritisch, :302-304), schicht_nicht_durchgefuehrt (kritisch, durchfuehrung/repository.js:360), material_ausgegeben (:694-696) et material_rueckgabe_faellig (:803-805) en wichtig, mitteilung (wichtig, :1723-1726), tausch_anfrage (antraege/repository.js:390), stellungnahme_offen (notation/repository.js:90), Erklärung qualité (nichtkonformitaeten.js:739), ln_angefordert (ln/anfrageRepository.js:99), ln_abgelehnt (ln/hooks.js:213), tankbeleg_fehlt (kraftstoff/repository.js:2084), kraftstoff_rueckzahlung (kritisch, :2014), au_fehlt (abwesenheit/logic.js:383), dokument_ablauf (verwaltung/repository.js:2351), unterlage_angefordert (datencenter/repository.js:324)."
+     },
+     {
+      "box": "Gestes inline de la cloche (Handlungen)",
+      "wo": "AKTIONEN_REGISTRY et aktionenFuer, exécutés par NotificationBell.handleAktion et onEntscheidung du Mitarbeiter",
+      "beleg": "src/modules/notifications/logic.js:267-303 et :359-379 ; src/modules/notifications/components/NotificationBell.jsx:142-195 ; src/legacy/App.jsx:19341-19385",
+      "was": "Bestätigen / Ablehnen directement sur schicht_zuweisung et schicht_aenderung (écrit la vraie Bestätigung par bestaetigungRepository.antwort, désarmé quand la Schicht est vorbei), « Korrigieren & neu hochladen » sur ln_abgelehnt, « Zur Kenntnis » sur baustelle_storniert, accusé obligatoire sur toute cloche kritisch, Erinnerung (snooze) sur le reste, et « Antworten » sur un relais de l'assistant (notificationsRepository.sende puis zurueckziehen, NotificationBell.jsx:188-189). Le geste « Tankbeleg hochladen » (beleg_fehlt) n'est jamais émis hors démo."
+     },
+     {
+      "box": "Heute : Noch offen vor der Schicht (une seule source mesurée)",
+      "wo": "Onglet heute, SakraMappe, en-tête Kopfpunkte par Schicht",
+      "beleg": "src/components/SakraMappe.jsx:75 ; src/lib/sakra-mappe.js:794 (mappeKopf) ; liste fermée src/lib/kompass.js:453-467 ; monde mesuré src/legacy/App.jsx:19134-19139",
+      "was": "Les points ouverts de la file commune pour sa Schicht, bornés aux six règles einweisung_fehlt, material_nicht_bereit, ln_fehlt, schicht_unbestaetigt, pflicht_vor_einsatz, nachweis_laeuft_ab. L'écran Mitarbeiter ne mesure qu'une source, les manques « Nicht erhalten » qu'il a lui-même signalés : seule material_nicht_bereit peut donner un point, les cinq autres règles s'affichent sous « Nicht gemessen » (kompass.js:517-524, SakraMappe.jsx:107-115)."
+     },
+     {
+      "box": "Heute : Zur Unterschrift",
+      "wo": "Onglet heute, SakraMappe, liste des documents à signer quel que soit le jour",
+      "beleg": "src/components/SakraMappe.jsx:164",
+      "was": "Les documents (LN, Einweisung, Checkliste) dont une zone attend sa signature, avec le compte des signatures possibles, les pièces « Nur zur Information » et celles qui attendent des Pflichtangaben ; bouton « Öffnen und unterschreiben »."
+     },
+     {
+      "box": "Heute : Aushänge zu bestätigen",
+      "wo": "Onglet heute, MappeAushaenge",
+      "beleg": "src/modules/anschlaege/components/MappeAushaenge.jsx:29-52",
+      "was": "Les avis du Schwarzes Brett « noch nicht bestätigt » ou « geändert seit deiner Bestätigung », avec un bouton vers l'onglet Chat pour lire et signer."
+     },
+     {
+      "box": "Heute : phrase du Beifahrer (JosanBand) et Lage du Mitarbeiter",
+      "wo": "Bande en tête de chaque onglet et carte LageMitarbeiter sur Heute",
+      "beleg": "src/legacy/App.jsx:19439 ; src/lib/smart/beifahrerMitarbeiter.js:152 ; src/modules/smart/components/LageMitarbeiter.jsx:72 (montée App.jsx:19464)",
+      "was": "Une à trois phrases : points de la file (même monde à une source que ci-dessus), pièces qui expirent (Vorschau restreinte à ses pièces), demande en attente de réponse (antragOffen) ; la Lage compte ses Schichten, points ouverts et Nachweise qui expirent sur trois horizons ; chaque source non lue le dit."
+     },
+     {
+      "box": "Bannière « LEISTUNGSNACHWEIS FEHLT » et « TANKBELEG FEHLT »",
+      "wo": "Onglets heute et plan, MaGrosseWarnung",
+      "beleg": "src/legacy/App.jsx:19015-19034 (montée :19507 et :19508)",
+      "was": "Les jours de Schicht sans LN déposé (lnFehltFuerMa) et les Anfragen payées sans Beleg (belegFehlt) ; elle reste tant que l'élément n'est pas traité."
+     },
+     {
+      "box": "Anträge : Leistungsnachweis angefordert",
+      "wo": "Onglet antr, liste lnAnfragen",
+      "beleg": "src/legacy/App.jsx:20871 et :20918",
+      "was": "Les réclamations de LN ouvertes qui le concernent (Sakra ou toute l'équipe), avec nombre de rappels, qui ouvrent le Bereich LN."
+     },
+     {
+      "box": "Anträge : Tausch-Anfragen an mich, Stellungnahme erbeten, Deine Erklärung ist gefragt",
+      "wo": "Onglet antr : MaSonstigeAntraege (Bereich Tausch), MaStellungnahme, MaNkErklaerungen",
+      "beleg": "src/modules/antraege/components/MaSonstigeAntraege.jsx:286 et :371 ; src/legacy/App.jsx:19542 et :19545",
+      "was": "La demande de Tausch d'un collègue qui attend sa réponse, la Stellungnahme que l'Einsatzleitung demande, la question de l'analyse qualité qui n'attend que sa version."
+     },
+     {
+      "box": "Anträge : Meine Anfragen (Tankbeleg fehlt)",
+      "wo": "Onglet antr, Kraftstoff, MeineAnfragen",
+      "beleg": "src/modules/kraftstoff/components/MeineAnfragen.jsx:388 et :413",
+      "was": "Ses Kraftstoff-Anfragen avec le chip « Tankbeleg fehlt » et le dépôt du Beleg, le solde et les retenues sur salaire proposées."
+     },
+     {
+      "box": "Material : Übergabe am Einsatzort bestätigen",
+      "wo": "Onglet material, MaterialMaBereich, pastille d'onglet maMatOffen",
+      "beleg": "src/modules/material/components/MaterialMaBereich.jsx:196 ; src/legacy/App.jsx:19421",
+      "was": "Les Ausgaben posées par le dépôt qu'il doit contrôler puis confirmer (voll, teilweise, ablehnen), et le nombre de positions encore chez lui à rapporter."
+     },
+     {
+      "box": "Chat : Schwarzes Brett ungelesen et Disposition ungelesen",
+      "wo": "Onglet chat : MaAnschlaege, pastille d'onglet dispoUnread",
+      "beleg": "src/modules/anschlaege/components/MaAnschlaege.jsx:61 ; src/legacy/App.jsx:19420",
+      "was": "Le compte « neu » des avis non signés et le nombre de messages de la Disposition non lus."
+     },
+     {
+      "box": "Profil : Meine Angaben",
+      "wo": "Onglet profil, section MEINE DATEN",
+      "beleg": "src/legacy/App.jsx:21093 (meineAngaben)",
+      "was": "Ses lacunes à combler (« unvollständig »), ses scheine et leur échéance, ses absences validées et ses jours de Verfügbarkeit ; jamais un rang ni une note."
+     }
+    ],
+    "fehlend": [
+     {
+      "box": "Mein Postfach (concept §3.5 et §4 dernière ligne du tableau : « une seule boîte qui réunit ses entrées de tous les domaines », coque src/modules/gemeinsam/Postfach.jsx, lot 3 du §7)",
+      "beweis": "Cherché `mein postfach`, `meinPostfach`, `postfachLogik`, `gemeinsam/Postfach` dans src (hors tests) : zéro occurrence. ls src/modules/gemeinsam : JosanWahl.jsx, josanWahlOptionen.js, __tests__, donc ni Postfach.jsx ni postfachLogik.js. Les sept onglets du Mitarbeiter sont heute, plan, stunden, chat, material, antr, profil (src/legacy/App.jsx:19418 ; MA_ADRESS_TABS src/lib/navigation/adresse.js:216), aucun n'est un Postfach. Les entrées existent éparpillées (liste des boîtes livrées ci-dessus) mais aucune coque ne les réunit, ne les trie par urgence et ne donne les trois lectures Zu erledigen / Nach Zeitraum / Abdeckung (concept §3.3) ; la cloche dit « il s'est passé quelque chose » et son filtre de période (logic.js:384) n'a pas de lecture Abdeckung."
+     },
+     {
+      "box": "Compteur « zu erledigen » dans le menu du Mitarbeiter (concept §4 : « avec un compteur zu erledigen dans le menu »)",
+      "beweis": "src/legacy/App.jsx:19418-19421 : la barre n'a de pastille que sur chat (dispoUnread) et material (maMatOffen) ; heute, plan et antr n'en portent pas. Le badge de la cloche compte les non lues et les kritisch sans accusé (src/modules/notifications/logic.js:401), pas l'ensemble « zu erledigen » du Mitarbeiter (qui inclurait Zur Unterschrift, Aushänge, Tankbeleg fehlt, Übergaben)."
+     },
+     {
+      "box": "Les cinq règles de la file commune que l'écran Mitarbeiter ne mesure pas dans « Noch offen vor der Schicht » : schicht_unbestaetigt, einweisung_fehlt, ln_fehlt, pflicht_vor_einsatz, nachweis_laeuft_ab",
+      "beweis": "src/legacy/App.jsx:19134-19139 construit maWelt avec la seule clé nichtErhaltenGemeldet (le commentaire le dit : « Les cinq autres règles de la liste fermée de la Mappe restent ABSENTES »). mappeKopf range une règle sans source dans `stumm` (src/lib/kompass.js:517-524) et l'en-tête écrit « Nicht gemessen » (src/components/SakraMappe.jsx:107-115). Conséquence : l'en-tête ne compte jamais « Einweisung fehlt », « LN fehlt » ni « Schicht unbestätigt » pour lui ; ces faits ne lui arrivent que dans les sections de la Mappe (Einweisung, Leistungsnachweis), la bannière MaGrosseWarnung (App.jsx:19015), le statut du Plan et la cloche."
+     },
+     {
+      "box": "Sources de Mein Postfach du concept §3.5 sans entrée propre : semaines Kraftstoff figées, réponses de la Lohnbuchhaltung",
+      "beweis": "Cherché `figé`/`eingefroren` côté Mitarbeiter dans src/modules/kraftstoff/components/VerbrauchMeineWoche.jsx : la ligne « Meine Woche » est une estimation en cours, sans état figé. Les réponses de la Lohn lui arrivent seulement comme cloches (lohn_freigabe src/modules/lohn/repository.js:590, buero_pruefung src/modules/lohn/buero.js:361, nachweis_erzeugt :931) ; aucune entrée d'état ne les garde une fois la cloche lue. Non lu en détail : le moteur de la semaine figée de la clause 523 ①."
+     }
+    ]
+   },
+   "fehlerDerApp": [
+    {
+     "datei": "src/modules/notifications/logic.js:292 ; src/modules/kraftstoff/repository.js:2084 ; src/legacy/App.jsx:19395",
+     "befund": "La cloche tankbeleg_fehlt adressée au Mitarbeiter (ziel {tab:\"antr\"}) reçoit du registre l'action Dispo « Mitarbeiter erinnern » vers {view:\"fuel\"} ; handleAktion remplace son ziel par celui de l'action et l'onOpen du Mitarbeiter ne lit que z.tab : le bouton principal ne mène nulle part. Le type MA prévu (beleg_fehlt, « Tankbeleg hochladen », logic.js:281) n'est émis que par la démo (notifications/repository.js:154)."
+    },
+    {
+     "datei": "src/modules/abwesenheit/logic.js:383-389 ; src/legacy/App.jsx:20853-20944",
+     "befund": "La cloche au_fehlt (J+3, J+7, J+14) envoie le Mitarbeiter sur l'onglet Anträge, qui n'offre aucun dépôt d'AU sur une Krankmeldung existante ; seul AbwesenheitenView.jsx:406 le fait, côté Dispo. Le modal dit pourtant « Die AU kannst du auch später nachreichen » (App.jsx:21431)."
+    },
+    {
+     "datei": "src/modules/verwaltung/repository.js:2357 ; src/legacy/App.jsx:21136",
+     "befund": "La cloche dokument_ablauf dit « Bitte lade das neue Dokument in deiner Personalakte hoch » et ouvre {tab:\"profil\"}, mais le Profil n'a pas de Personalakte : son seul dépôt (MEINE NACHWEISE) écrit state:qualis (App.jsx:21000), alors que dokumentAblaufMelden relit S.maDokumente de state:verwaltung (repository.js:2257-2259). Non vérifié : si la Verwaltung rapproche les deux magasins ailleurs."
+    },
+    {
+     "datei": "src/modules/zeitbefund/einbindung.js:177 ; src/legacy/App.jsx:1995-1998 ; src/modules/zeitbefund/logic.js:63",
+     "befund": "L'Ist-Zeit que le Mitarbeiter déclare lui-même (MaPlan.saveIst → setIst) passe par istSetzen avec le canal par défaut « einsatzleiter » : KANAELE (logic.js:63) n'a pas de canal Mitarbeiter, donc la provenance enregistrée (quellen.ist) nomme l'Einsatzleitung."
+    },
+    {
+     "datei": "src/modules/material/components/MaterialMaBereich.jsx:517 ; src/legacy/App.jsx:2372 ; src/data/repositories/planung.js:603",
+     "befund": "Prendre une quantité différente de celle du plan appelle onPlanMengeAendern → updateWeek → writeWeekZusammengefuehrt, que planRechtFehler refuse à la session Mitarbeiter (drole \"mitarbeiter\" posé App.jsx:1314, aucun Bereich de la matrice ne le contient) : le matériel est bien mouvementé (toast « Mitgenommen »), puis un toast d'erreur « Keine Berechtigung … Einsatztabelle » tombe, et l'écran garde la quantité modifiée en local (setData optimiste)."
+    },
+    {
+     "datei": "src/components/SakraMappe.jsx:385 ; src/legacy/App.jsx:19482-19484",
+     "befund": "« Zum Leistungsnachweis » passe {tab:\"antr\", teil:\"ln\"} mais le gehZu de l'App ne lit jamais `teil` (aucune occurrence dans App.jsx) : le Sakra arrive sur la liste des Anträge, pas sur le Bereich Leistungsnachweise (qui s'ouvre par `bereich:\"ln\"`, :20887)."
+    },
+    {
+     "datei": "src/modules/antraege/repository.js:390-395 ; src/modules/antraege/components/MaSonstigeAntraege.jsx:368-371",
+     "befund": "La cloche tausch_anfrage (« deine Zusage fehlt ») vise {tab:\"antr\"} sans bereich:\"tausch\" ; la boîte « TAUSCH-ANFRAGEN AN MICH » ne s'affiche que dans le Bereich Schicht-Tausch (ansicht === \"tausch\"), donc la réponse du collègue est à un appui de plus, et la liste principale des Anträge n'en montre ni compte ni pastille."
+    },
+    {
+     "datei": "src/modules/chat/components/MaChatSchichten.jsx:298",
+     "befund": "sageRefus ne sait dire que « archiviert » ou « nurLesen » : un refus fensterAbgelaufen ou nichtMeins (src/modules/chat/logic.js:746-751) s'affiche avec le mot Nur-Ansicht."
     }
    ]
   }
