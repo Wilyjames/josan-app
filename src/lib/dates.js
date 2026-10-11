@@ -56,7 +56,25 @@ export function dayDate(mon,tag){const m=revDate(mon);if(!m)return null;const t=
 // ses appelants annoncent — « une Date valide ou null » — n'était donc tenu qu'à
 // moitié, et la moitié qui cédait alimentait `dayDate`, `weekLabel`, `tageBis` (NaN
 // au lieu de null), `berlinDatum` et `berlinZeit`.
-export function revDate(x){if(x instanceof Date)return isNaN(x)?null:x;if(typeof x==="string"){const d=new Date(x);return isNaN(d)?null:d;}return null;}
+// 12.10.2026, LAUF 4 (relevé du lot K12 sur le rouge S29) — UN JOUR NU SE LIT
+// OÙ IL A ÉTÉ ÉCRIT. `isoDay` écrit « 2026-10-12 » à l'heure de la maison ;
+// `new Date("2026-10-12")` le relisait à MINUIT UTC, soit 02:00 à Berlin en
+// été. Les deux heures d'écart ne se voyaient pas le jour, mais entre minuit
+// et 02:00 elles décalaient tout ce qui compare un jour écrit à l'instant
+// présent : mesuré à 00:47, `weekIndexForDate(data, today0())` rendait -1 et
+// le portail du Mitarbeiter perdait la semaine du jour (App.jsx l.13432).
+// Le même banc rendait vert sous TZ=UTC, où l'écart est nul : la preuve que
+// l'heure, et non la logique, tranchait.
+// Une chaîne qui porte une HEURE reste un INSTANT (« …T00:00:00.000Z », ce que
+// `packWeek` écrit) : elle se lit comme avant. Seul le jour nu change de
+// lecture, pour répondre à la main qui l'a écrit.
+// Le débordement reste refusé : « 2026-02-30 » ne fait pas un jour, hier par
+// `Invalid Date`, aujourd'hui parce que les trois nombres ne se relisent pas.
+export function revDate(x){if(x instanceof Date)return isNaN(x)?null:x;if(typeof x==="string"){
+  const n=/^(\d{4})-(\d{2})-(\d{2})$/.exec(x);
+  if(n){const [,a,m,j]=n.map(Number);const d=new Date(a,m-1,j);
+    return (d.getFullYear()===a&&d.getMonth()===m-1&&d.getDate()===j)?d:null;}
+  const d=new Date(x);return isNaN(d)?null:d;}return null;}
 export const today0=()=>{const t=new Date();t.setHours(0,0,0,0);return t;};
 
 // ------------------------------------------------------------
