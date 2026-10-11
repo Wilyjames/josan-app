@@ -1,5 +1,5 @@
 {
-  "erzeugtAm": "2026-10-11T22:11:30.867Z",
+  "erzeugtAm": "2026-10-11T22:15:32.407Z",
   "quellen": {
    "konzept": "docs/KONZEPT-VOLLUNTERNEHMENSTEST-LAUF-4-2026-10-11.md §3 bis, point 1 ; Wortlaut 539 à 546",
    "relevé": "scripts/v10/lauf4/liens.mjs",
@@ -84,7 +84,7 @@
    "fonctionsSansRien": 232,
    "sites": 1635,
    "sitesNonResolus": 22,
-   "ecrituresHorsPortes": 115
+   "ecrituresHorsPortes": 82
   },
   "liens": [
     {"id":"abschlussRepository.oeffnen>kv:state:eventlog","fait":"kv:state:eventlog","art":"journal","ecrivain":{"porte":"abschlussRepository.oeffnen","modul":"abschluss","datei":"src/modules/abschluss/repository.js","zeile":302,"profile":["master","gf","lohn"],"rechte":["master","gf","lohn"],"ecriture":{"datei":"src/lib/verlauf.js","zeile":277},"via":["src/lib/verlauf.js#logEreignis@src/modules/abschluss/repository.js:363"]},"domaene":"lohn","lecteurs":[{"modul":"components","ecran":"logHolen","datei":"src/components/RichtigstellungMarke.jsx","zeile":48,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm","mitarbeiter"],"weg":"aufruf","via":["src/lib/verlauf.js#verlaufListe"]},{"modul":"components","ecran":"markenHolen","datei":"src/components/RichtigstellungMarke.jsx","zeile":112,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm","mitarbeiter"],"weg":"aufruf","via":["src/lib/verlauf.js#verlaufListe","src/lib/verlauf.js#richtigstellungenMitArchiv"]},{"modul":"legacy","ecran":"Dispo","datei":"src/legacy/App.jsx","zeile":4165,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"aufruf","via":["src/lib/verlauf.js#verlaufListe"]},{"modul":"dokumentation","ecran":"DokumentationBereich","datei":"src/modules/dokumentation/components/DokumentationBereich.jsx","zeile":108,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"aufruf","via":["src/lib/verlauf.js#verlaufListe","dokumentationRepository.zusammenstellen"]},{"modul":"erfahrung","ecran":"ErfahrungAbschnitt","datei":"src/modules/erfahrung/components/ErfahrungAbschnitt.jsx","zeile":388,"profile":["master","gf","teamleiter","einsatzleiter","verwaltung","material","unterkunft","fahrgemeinschaft","lnb","qm"],"weg":"aufruf","via":["src/lib/verlauf.js#verlaufListe","src/lib/erfahrung/lesen.js#erfahrungsQuellenLesen","src/modules/erfahrung/hooks.js#useErfahrungsQuellen"]},{"modul":"projekte","ecran":"AkteAnsicht","datei":"src/modules/projekte/components/AkteAnsicht.jsx","zeile":229,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"direkt"},{"modul":"verlauf","ecran":"VerlaufView","datei":"src/modules/verlauf/components/VerlaufView.jsx","zeile":266,"profile":["master","gf","teamleiter","verwaltung","qm"],"weg":"aufruf","via":["src/lib/verlauf.js#verlaufListe"]}],"provenance":"code seul (ajouté)"},
@@ -4176,7 +4176,7 @@
     "doc": "docs/TEST-ULTIME/DATA-LINEAGE.md",
     "zeile": 616,
     "titel": "n°280 — LE FAIT « NUMÉROS VIVANTS DU REGISTRE » PREND UNE AUTORITÉ (20.08.2026)",
-    "motif": "le fait nommé (kv:state:rechnreg, kv:state:rechnreg.rows) n'est écrit par aucune porte d'écriture du Gate Sweep"
+    "motif": "le fait nommé (kv:state:rechnreg) n'est écrit par aucune porte d'écriture du Gate Sweep"
    },
    {
     "doc": "docs/TEST-ULTIME/DATA-LINEAGE.md",
@@ -4188,13 +4188,13 @@
     "doc": "docs/TEST-ULTIME/DATA-LINEAGE.md",
     "zeile": 687,
     "titel": "n°283 — fin.rechnungen : UNE autorité, DEUX consommateurs, et un seul objet",
-    "motif": "le fait nommé (kv:state:finanzen, kv:state:finanzen.rechnungen) n'est écrit par aucune porte d'écriture du Gate Sweep"
+    "motif": "le fait nommé (kv:state:finanzen) n'est écrit par aucune porte d'écriture du Gate Sweep"
    },
    {
     "doc": "docs/TEST-ULTIME/DATA-LINEAGE.md",
     "zeile": 721,
     "titel": "FAIT — « LES MAJORATIONS DU MOIS D'UN MITARBEITER » · re-tracé le 2026-08-20 (RETEST P1 l.129)",
-    "motif": "le fait nommé (kv:app:stammdaten.zuschlaege, kv:plan:week) n'est écrit par aucune porte d'écriture du Gate Sweep"
+    "motif": "le fait nommé est écrit par une porte, mais aucun lecteur hors de son module ne correspond aux noms de l'entrée"
    },
    {
     "doc": "docs/TEST-ULTIME/DATA-LINEAGE.md",
@@ -4506,7 +4506,7 @@
     "doc": "docs/TEST-ULTIME/DATA-LINEAGE.md",
     "zeile": 1695,
     "titel": "FAIT ADJACENT : « la catégorie d'un type de document ».",
-    "motif": "le fait nommé (kv:state:verwaltung.dokumentTypen) n'est écrit par aucune porte d'écriture du Gate Sweep"
+    "motif": "le fait nommé est écrit par une porte, mais aucun lecteur hors de son module ne correspond aux noms de l'entrée"
    },
    {
     "doc": "docs/TEST-ULTIME/DATA-LINEAGE.md",
@@ -4626,7 +4626,7 @@
     "doc": "docs/TEST-ULTIME/DATA-LINEAGE.md",
     "zeile": 1999,
     "titel": "conducteur courant d'un véhicule",
-    "motif": "le fait nommé (kv:state:fuhrpark.fahrzeuge) n'est écrit par aucune porte d'écriture du Gate Sweep"
+    "motif": "le fait nommé est écrit par une porte, mais aucun lecteur hors de son module ne correspond aux noms de l'entrée"
    },
    {
     "doc": "docs/TEST-ULTIME/DATA-LINEAGE.md",
@@ -4638,7 +4638,7 @@
     "doc": "docs/TEST-ULTIME/DATA-LINEAGE.md",
     "zeile": 2001,
     "titel": "date d'un Ereignis",
-    "motif": "le fait nommé (kv:state:fuhrpark.ereignisse) n'est écrit par aucune porte d'écriture du Gate Sweep"
+    "motif": "le fait nommé est écrit par une porte, mais aucun lecteur hors de son module ne correspond aux noms de l'entrée"
    },
    {
     "doc": "docs/TEST-ULTIME/DATA-LINEAGE.md",
@@ -4650,7 +4650,7 @@
     "doc": "docs/TEST-ULTIME/DATA-LINEAGE.md",
     "zeile": 2003,
     "titel": "prime d'assurance",
-    "motif": "le fait nommé (kv:state:fuhrpark.versicherungen) n'est écrit par aucune porte d'écriture du Gate Sweep"
+    "motif": "le fait nommé est écrit par une porte, mais aucun lecteur hors de son module ne correspond aux noms de l'entrée"
    },
    {
     "doc": "docs/TEST-ULTIME/DATA-LINEAGE.md",
@@ -4668,7 +4668,7 @@
     "doc": "docs/TEST-ULTIME/EVENT-EFFECT.md",
     "zeile": 10,
     "titel": "Verwaltung crée une Schulung (Speichern)",
-    "motif": "le fait nommé (kv:state:verwaltung.schulungen) n'est écrit par aucune porte d'écriture du Gate Sweep"
+    "motif": "le fait nommé est écrit par une porte, mais aucun lecteur hors de son module ne correspond aux noms de l'entrée"
    },
    {
     "doc": "docs/TEST-ULTIME/EVENT-EFFECT.md",
@@ -4794,7 +4794,7 @@
     "doc": "docs/TEST-ULTIME/EVENT-EFFECT.md",
     "zeile": 231,
     "titel": "Ausgabe QR / remise au Lager",
-    "motif": "le fait nommé (kv:state:material.bewegungen) n'est écrit par aucune porte d'écriture du Gate Sweep"
+    "motif": "le fait nommé est écrit par une porte, mais aucun lecteur hors de son module ne correspond aux noms de l'entrée"
    },
    {
     "doc": "docs/TEST-ULTIME/EVENT-EFFECT.md",
@@ -4842,7 +4842,7 @@
     "doc": "docs/TEST-ULTIME/EVENT-EFFECT.md",
     "zeile": 429,
     "titel": "plan:week:10.08-16.08.76 reçoit un bloc",
-    "motif": "le fait nommé est écrit par une porte, mais aucun lecteur hors de son module ne correspond aux noms de l'entrée"
+    "motif": "le fait nommé (kv:plan:week) n'est écrit par aucune porte d'écriture du Gate Sweep"
    },
    {
     "doc": "docs/TEST-ULTIME/EVENT-EFFECT.md",
@@ -4992,7 +4992,7 @@
     "doc": "docs/TEST-ULTIME/EVENT-EFFECT.md",
     "zeile": 968,
     "titel": "une catégorie reçoit un QR par pièce",
-    "motif": "le fait nommé (kv:state:material.qrEinzelKategorien) n'est écrit par aucune porte d'écriture du Gate Sweep"
+    "motif": "le fait nommé est écrit par une porte, mais aucun lecteur hors de son module ne correspond aux noms de l'entrée"
    },
    {
     "doc": "docs/TEST-ULTIME/EVENT-EFFECT.md",
@@ -5022,7 +5022,7 @@
     "doc": "docs/TEST-ULTIME/EVENT-EFFECT.md",
     "zeile": 987,
     "titel": "la personne choisit un profil (ProfilWahl) ou entre dans la Disposition",
-    "motif": "le fait nommé (kv:state:dispoprofiles, kv:state:dispoprofiles) n'est écrit par aucune porte d'écriture du Gate Sweep"
+    "motif": "le fait nommé (kv:state:dispoprofiles) n'est écrit par aucune porte d'écriture du Gate Sweep"
    },
    {
     "doc": "docs/TEST-ULTIME/EVENT-EFFECT.md",
@@ -5178,7 +5178,7 @@
     "doc": "docs/TEST-ULTIME/EVENT-EFFECT.md",
     "zeile": 1591,
     "titel": "select.st-sel = Storniert sur la carte du jour",
-    "motif": "le fait nommé est écrit par une porte, mais aucun lecteur hors de son module ne correspond aux noms de l'entrée"
+    "motif": "le fait nommé (kv:plan:week) n'est écrit par aucune porte d'écriture du Gate Sweep"
    },
    {
     "doc": "docs/TEST-ULTIME/EVENT-EFFECT.md",
@@ -7058,8 +7058,6 @@
     "orte": [
      "src/lib/baustelleCascade.js:954",
      "src/lib/baustelleCascade.js:955",
-     "src/modules/chat/repository.js:1079",
-     "src/modules/chat/repository.js:1099",
      "src/modules/chat/repository.js:151"
     ]
    },
@@ -7074,64 +7072,7 @@
      "src/legacy/App.jsx:14418",
      "src/legacy/App.jsx:14419",
      "src/legacy/App.jsx:20463",
-     "src/lib/baustelleCascade.js:1189",
-     "src/modules/dateien/repository.js:681",
-     "src/modules/ln/managementRepository.js:1229",
-     "src/modules/ln/repository.js:398"
-    ]
-   },
-   {
-    "fait": "kv:file:demo-mat-rueckgabe-foto",
-    "orte": [
-     "src/modules/material/repository.js:2398"
-    ]
-   },
-   {
-    "fait": "kv:file:kfd-demo-5",
-    "orte": [
-     "src/modules/kraftstoff/repository.js:2674"
-    ]
-   },
-   {
-    "fait": "kv:file:kfd-demo-6",
-    "orte": [
-     "src/modules/kraftstoff/repository.js:2696"
-    ]
-   },
-   {
-    "fait": "kv:file:kfd-demo-ln7",
-    "orte": [
-     "src/modules/ln/managementRepository.js:1254"
-    ]
-   },
-   {
-    "fait": "kv:file:kfd-demo-za",
-    "orte": [
-     "src/modules/kraftstoff/repository.js:2717"
-    ]
-   },
-   {
-    "fait": "kv:file:kfd-demo-zb",
-    "orte": [
-     "src/modules/kraftstoff/repository.js:2761"
-    ]
-   },
-   {
-    "fait": "kv:file:kfd-demo-zm",
-    "orte": [
-     "src/modules/kraftstoff/repository.js:2732"
-    ]
-   },
-   {
-    "fait": "kv:file:kfd-demo-zp",
-    "orte": [
-     "src/modules/kraftstoff/repository.js:2747"
-    ]
-   },
-   {
-    "fait": "kv:file:lnf-demo-kl",
-    "orte": [
-     "src/modules/ln/managementRepository.js:1238"
+     "src/lib/baustelleCascade.js:1189"
     ]
    },
    {
@@ -7149,28 +7090,10 @@
     ]
    },
    {
-    "fait": "kv:plan:index",
-    "orte": [
-     "src/modules/kraftstoff/repository.js:2619"
-    ]
-   },
-   {
-    "fait": "kv:plan:week:*",
-    "orte": [
-     "src/modules/kraftstoff/repository.js:2620"
-    ]
-   },
-   {
     "fait": "kv:state:abschluss",
     "orte": [
      "src/legacy/App.jsx:1864",
      "src/legacy/App.jsx:1878"
-    ]
-   },
-   {
-    "fait": "kv:state:anschlaege",
-    "orte": [
-     "src/modules/anschlaege/repository.js:427"
     ]
    },
    {
@@ -7195,12 +7118,6 @@
     ]
    },
    {
-    "fait": "kv:state:baustellenfotos",
-    "orte": [
-     "src/modules/dateien/repository.js:704"
-    ]
-   },
-   {
     "fait": "kv:state:brett",
     "orte": [
      "src/legacy/App.jsx:2950"
@@ -7210,12 +7127,6 @@
     "fait": "kv:state:brettack",
     "orte": [
      "src/legacy/App.jsx:2950"
-    ]
-   },
-   {
-    "fait": "kv:state:buero",
-    "orte": [
-     "src/modules/lohn/buero.js:757"
     ]
    },
    {
@@ -7229,14 +7140,7 @@
    {
     "fait": "kv:state:conf2",
     "orte": [
-     "src/legacy/App.jsx:1137",
-     "src/modules/bestaetigung/repository.js:808"
-    ]
-   },
-   {
-    "fait": "kv:state:dateien_status",
-    "orte": [
-     "src/modules/dateien/repository.js:718"
+     "src/legacy/App.jsx:1137"
     ]
    },
    {
@@ -7261,22 +7165,9 @@
     ]
    },
    {
-    "fait": "kv:state:erinner",
-    "orte": [
-     "src/modules/bestaetigung/repository.js:829"
-    ]
-   },
-   {
     "fait": "kv:state:eventlog",
     "orte": [
-     "src/lib/verlauf.js:342",
-     "src/modules/ln/managementRepository.js:1313"
-    ]
-   },
-   {
-    "fait": "kv:state:fahrgemeinschaft",
-    "orte": [
-     "src/modules/fahrgemeinschaft/repository.js:524"
+     "src/lib/verlauf.js:342"
     ]
    },
    {
@@ -7299,23 +7190,10 @@
     ]
    },
    {
-    "fait": "kv:state:fuelreq",
-    "orte": [
-     "src/modules/kraftstoff/repository.js:2775",
-     "src/modules/ln/managementRepository.js:1268"
-    ]
-   },
-   {
     "fait": "kv:state:fuelwk",
     "orte": [
      "src/legacy/App.jsx:1864",
      "src/legacy/App.jsx:1878"
-    ]
-   },
-   {
-    "fait": "kv:state:fuhrpark",
-    "orte": [
-     "src/modules/fuhrpark/repository.js:1601"
     ]
    },
    {
@@ -7340,24 +7218,10 @@
     ]
    },
    {
-    "fait": "kv:state:koordination",
-    "orte": [
-     "src/modules/koordination/repository.js:1896"
-    ]
-   },
-   {
     "fait": "kv:state:ln",
     "orte": [
      "src/legacy/App.jsx:1864",
-     "src/legacy/App.jsx:1878",
-     "src/modules/ln/managementRepository.js:1206",
-     "src/modules/ln/repository.js:453"
-    ]
-   },
-   {
-    "fait": "kv:state:lnklaerung",
-    "orte": [
-     "src/modules/ln/klaerung.js:171"
+     "src/legacy/App.jsx:1878"
     ]
    },
    {
@@ -7375,22 +7239,9 @@
     ]
    },
    {
-    "fait": "kv:state:lohnklaerung",
-    "orte": [
-     "src/modules/lohn/repository.js:978"
-    ]
-   },
-   {
-    "fait": "kv:state:lohnkonfig",
-    "orte": [
-     "src/modules/lohn/repository.js:970"
-    ]
-   },
-   {
     "fait": "kv:state:material",
     "orte": [
-     "src/modules/material/repository.js:1895",
-     "src/modules/material/repository.js:2402"
+     "src/modules/material/repository.js:1895"
     ]
    },
    {
@@ -7407,35 +7258,10 @@
     ]
    },
    {
-    "fait": "kv:state:notation",
-    "orte": [
-     "src/modules/notation/repository.js:1090"
-    ]
-   },
-   {
     "fait": "kv:state:notifstatus",
     "orte": [
-     "src/modules/notifications/repository.js:184",
      "src/modules/notifications/repository.js:438",
      "src/modules/notifications/repository.js:620"
-    ]
-   },
-   {
-    "fait": "kv:state:notifv2",
-    "orte": [
-     "src/modules/notifications/repository.js:183"
-    ]
-   },
-   {
-    "fait": "kv:state:personalakte",
-    "orte": [
-     "src/modules/einsatzsteuerung/saat.js:606"
-    ]
-   },
-   {
-    "fait": "kv:state:planungsfaelle",
-    "orte": [
-     "src/modules/bestaetigung/repository.js:828"
     ]
    },
    {
@@ -7460,12 +7286,6 @@
     ]
    },
    {
-    "fait": "kv:state:sakrakanal",
-    "orte": [
-     "src/modules/ln/kanalRepository.js:147"
-    ]
-   },
-   {
     "fait": "kv:state:sentinelle",
     "orte": [
      "src/lib/sentinelle.js:59"
@@ -7479,31 +7299,6 @@
     ]
    },
    {
-    "fait": "kv:state:sonstige_antraege",
-    "orte": [
-     "src/modules/antraege/repository.js:1702"
-    ]
-   },
-   {
-    "fait": "kv:state:statistik",
-    "orte": [
-     "src/modules/statistik/repository.js:784"
-    ]
-   },
-   {
-    "fait": "kv:state:tankbelegzuordnung",
-    "orte": [
-     "src/modules/kraftstoff/repository.js:2800",
-     "src/modules/ln/managementRepository.js:1281"
-    ]
-   },
-   {
-    "fait": "kv:state:unterkunft",
-    "orte": [
-     "src/modules/unterkunft/repository.js:736"
-    ]
-   },
-   {
     "fait": "kv:state:verf",
     "orte": [
      "src/legacy/App.jsx:1864",
@@ -7513,10 +7308,7 @@
    {
     "fait": "kv:state:verwaltung",
     "orte": [
-     "src/modules/einsatzsteuerung/saat.js:584",
-     "src/modules/einsatzsteuerung/saat.js:598",
-     "src/modules/verwaltung/repository.js:108",
-     "src/modules/verwaltung/repository.js:3483"
+     "src/modules/verwaltung/repository.js:108"
     ]
    },
    {
@@ -7525,12 +7317,6 @@
      "src/legacy/App.jsx:1136",
      "src/legacy/App.jsx:1864",
      "src/legacy/App.jsx:1878"
-    ]
-   },
-   {
-    "fait": "kv:state:warueck",
-    "orte": [
-     "src/modules/bestaetigung/repository.js:827"
     ]
    },
    {

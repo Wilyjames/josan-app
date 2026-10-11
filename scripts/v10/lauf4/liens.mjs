@@ -1234,7 +1234,7 @@ export function dokumenteKonfrontieren(erg, deps) {
       continue;
     }
     zaehler.ohneLien++; pd.ohneLien++;
-    const schluessel = alle.filter((t) => t.art === "schluessel").map((t) => "kv:" + t.wert);
+    const schluessel = [...new Set(alle.filter((t) => t.art === "schluessel").map((t) => "kv:" + (t.basis || t.wert)))];
     let motif;
     if (!alle.some((t) => ["schluessel", "tabelle", "porte"].includes(t.art))) motif = "décrit un calcul, un écran ou un geste, sans fait écrit par une porte nommé";
     else if (schluessel.length && schluessel.every((k) => ![...schreiberVonFakt.keys()].some((f) => f.startsWith("kv:") && schluesselTreffen(f.slice(3), k.slice(3)))))
@@ -5678,6 +5678,10 @@ export async function liensBerechnen(racine = RACINE) {
   const hors = new Map();
   for (const s of erg.sites) {
     if (s.modus === "liest" || SYSTEM_DATEI.test(s.datei) || gedeckt.has(s.datei + ":" + s.zeile)) continue;
+    // un semis de démo, une sauvegarde, un retour d'usine ne sont pas des gestes de l'app
+    const e = karte.einheitAn(s.datei, s.zeile);
+    const name = e ? (e.objekt && e.methode ? e.objekt + "." + e.methode : e.name) : "";
+    if (SYSTEM_EINHEIT.test(name) || /\bsaat\.js$/.test(s.datei)) continue;
     for (const w of s.werte.length ? s.werte : ["?"]) {
       const k = s.art + ":" + w;
       if (!hors.has(k)) hors.set(k, []);
