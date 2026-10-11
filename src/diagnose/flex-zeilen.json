@@ -1,8 +1,8 @@
 {
- "erzeugtAm": "2026-10-09T23:17:16.070Z",
+ "erzeugtAm": "2026-10-11T16:59:20.683Z",
  "quelle": "scripts/v10/gardes/flex-zeilen-sweep.mjs",
  "vokabular": {
-  "reihen": 465,
+  "reihen": 466,
   "wachsend": 259,
   "festeBreiten": 12
  },
