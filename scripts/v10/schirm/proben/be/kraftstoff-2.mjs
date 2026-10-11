@@ -129,6 +129,7 @@
 import { warten, eur, hatBetrag } from "../_vt2609-kampagne.mjs";
 import { toastsHorchen, toastsHolen } from "../_rz-el-gemeinsam.mjs";
 import { naviZu } from "../_a9-navi.mjs";
+import { waehlen } from "../_hauswahl.mjs";
 // 24.09.2026 — la fenetre de la sequence finale : le montant de la chaine S
 // vient du carnet de la fenetre (SEQUENZ-STAND.json), jamais d une constante.
 import { fensterPruefen, ketteSLesen, KETTE_S } from "./_schluss-fenster.mjs";
@@ -981,8 +982,14 @@ const zuordLesen = (page) => page.evaluate(() => {
       zeile: q(c, ".kf-item-z"),
       knoepfe: akt ? [...akt.querySelectorAll("button")].map((b) => ({ txt: n(b.innerText), zu: !!b.disabled, klasse: String(b.className || "") })) : [],
       formOffen: !!c.querySelector(".kf-lt-form"),
-      hatAuswahl: !!c.querySelector(".kf-lt-form select"),
-      gewaehlt: (() => { const s = c.querySelector(".kf-lt-form select"); return s && s.selectedOptions[0] ? n(s.selectedOptions[0].text) : null; })(),
+      // Audit lot 1 : la liste du panneau peut etre une JosanWahl.
+      hatAuswahl: !!c.querySelector(".kf-lt-form select, .kf-lt-form .jw-knopf"),
+      gewaehlt: (() => {
+        const s = c.querySelector(".kf-lt-form select");
+        if (s) return s.selectedOptions[0] ? n(s.selectedOptions[0].text) : null;
+        const j = c.querySelector(".kf-lt-form .jw-knopf .jw-wert");
+        return j ? n(j.innerText) : null;
+      })(),
       optionen: [...c.querySelectorAll(".kf-lt-form select option")].map((op) => n(op.text)),
       txt: n(c.innerText).slice(0, 600),
     };
@@ -1094,7 +1101,24 @@ const zuordKlick = (page, schluessel, selektor, { text = null } = {}) =>
  *  `ziel` vaut null pour GARDER l option pre-selectionnee (celle du chantier
  *  deja rattache, ou celle du Vorschlag) : c est ainsi qu on corrige une
  *  Zuordnung sans deplacer un seul euro. */
-const zuordFormular = (page, schluessel, { ziel = null, note = "" }) =>
+// AUDIT DU 08.10.2026 (lot 1) : le Baustellenkasten du panneau est une
+// JosanWahl (clause 459) ; `form.querySelector("select")` ne la trouvait
+// plus et TOUT rattachement sortait BLOCKED « aucun selecteur ». Sur la forme
+// de la maison, la carte recoit un repere, le Kasten se choisit par waehlen()
+// (texte exact, sinon contenu, comme avant), et le libelle choisi se relit
+// sur le bouton ; `ziel` null garde toujours la ligne pre-selectionnee.
+async function zuordFormular(page, schluessel, opts) {
+  const r = await zuordFormularRoh(page, schluessel, opts);
+  if (!r.ok || !r.hauswahl) return r;
+  if (opts && opts.ziel) {
+    const w = await waehlen(page, null, { innerhalb: "[data-be-ziel=\"ks-karte\"] .kf-lt-form", index: 0 }, String(opts.ziel), { marke: "ks-zuord-kasten" });
+    if (!w.ok) return { ok: false, grund: `le Baustellenkasten « ${opts.ziel} » n est pas dans le selecteur : ${w.grund}`, optionen: w.optionen || null };
+    return { ...r, gewaehlt: w.text };
+  }
+  return r;
+}
+
+const zuordFormularRoh = (page, schluessel, { ziel = null, note = "" }) =>
   page.evaluate(({ schluessel, ziel, note }) => {
     const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
     const q = (c, s) => { const e = c.querySelector(s); return e ? n(e.innerText) : ""; };
@@ -1104,6 +1128,18 @@ const zuordFormular = (page, schluessel, { ziel = null, note = "" }) =>
     const form = c.querySelector(".kf-lt-form");
     if (!form) return { ok: false, grund: "le panneau de Zuordnung ne s est pas ouvert dans la carte" };
     const sel = form.querySelector("select");
+    const jw = sel ? null : form.querySelector(".jw-knopf");
+    if (jw) {
+      document.querySelectorAll("[data-be-ziel=\"ks-karte\"]").forEach((x) => x.removeAttribute("data-be-ziel"));
+      c.setAttribute("data-be-ziel", "ks-karte");
+      const ta = form.querySelector("textarea");
+      if (!ta) return { ok: false, grund: "aucun champ de note dans le panneau" };
+      ta.focus();
+      Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, "value").set.call(ta, String(note));
+      ta.dispatchEvent(new Event("input", { bubbles: true }));
+      ta.dispatchEvent(new Event("change", { bubbles: true }));
+      return { ok: true, hauswahl: true, gewaehlt: n((jw.querySelector(".jw-wert") || {}).innerText) || null, optionen: null };
+    }
     if (!sel) return { ok: false, grund: "aucun selecteur de Baustellenkasten dans le panneau (l ecran dit alors « Keine Baustelle in den geladenen Wochen. »)",
       hinweis: n((form.querySelector(".hint") || {}).innerText) };
     if (ziel) {
