@@ -31,8 +31,11 @@
 //    IDEMPOTENCE         le geste rejoué : le monde ne change pas
 //    AUDIT               l'acte est au journal (state:eventlog), avec l'acteur
 //                        et le motif
-//    NOTIFICATION        l'avis existe pour le bon destinataire, livré à sa
-//                        cloche par la règle de l'app, et à lui seul
+//    NOTIFICATION        l'avis existe pour le destinataire que le geste nomme
+//                        (`kontrollParameter.NOTIFICATION.an`, un nom ou une
+//                        liste), livré à sa cloche par la règle de l'app, et à
+//                        lui seul : aucun autre avis ne part, et aucune autre
+//                        cloche ne le reçoit
 //    RÜCKWEG             le geste inverse remet l'état d'avant
 //
 //  Paramètres facultatifs d'un essai : `geste.kontrollParameter[<contrôle>]`
@@ -340,10 +343,18 @@ export const PRUEFER = {
     if (k.erwartet === "refus") return neu.length ? r("NOTIFICATION", FAIL, s.text, "un refus a fait partir un avis", mesure)
       : r("NOTIFICATION", PASS, s.text, "refus : aucun avis", mesure);
     if (!neu.length) return r("NOTIFICATION", FAIL, s.text, "aucun avis n'est parti", mesure);
-    const an = k.param("NOTIFICATION").an || (k.geste.erwartet && k.geste.erwartet.an) || null;
-    if (!an) return r("NOTIFICATION", PASS, s.text, `avis pour ${[...new Set(neu.map((n) => n.an))].join(", ")} (destinataire non dit par le geste)`, mesure);
-    const seine = neu.filter((n) => n.an === an);
-    if (!seine.length) return r("NOTIFICATION", FAIL, s.text, `aucun avis pour « ${an} » (partis : ${neu.map((n) => n.an).join(", ")})`, mesure);
+    // Le geste nomme son destinataire, ou ses destinataires quand un même
+    // geste en sert plusieurs (`an: ["dispo:lohn", "ma:m01"]`).
+    const annonce = [].concat(k.param("NOTIFICATION").an || (k.geste.erwartet && k.geste.erwartet.an) || []);
+    if (!annonce.length) return r("NOTIFICATION", PASS, s.text, `avis pour ${[...new Set(neu.map((n) => n.an))].join(", ")} (destinataire non dit par le geste)`, mesure);
+    // « ET POUR LUI SEUL » (§5) se juge sur TOUS les avis du geste, pas sur le
+    // seul avis attendu : un second avis parti à quelqu'un que le geste ne
+    // nomme pas est précisément ce que ce contrôle doit voir.
+    const fremd = [...new Set(neu.map((n) => n.an).filter((x) => !annonce.includes(x)))];
+    if (fremd.length) return r("NOTIFICATION", FAIL, s.text, `le geste fait aussi partir un avis non annoncé pour ${fremd.join(", ")}`, mesure);
+    const an = annonce[0];
+    const seine = neu.filter((n) => annonce.includes(n.an));
+    if (!seine.length) return r("NOTIFICATION", FAIL, s.text, `aucun avis pour « ${annonce.join(", ")} » (partis : ${neu.map((n) => n.an).join(", ")})`, mesure);
     // La livraison, par la règle de l'app (wirdGeliefert) : la cloche du destinataire, et nulle autre.
     const ids = new Set(seine.map((n) => n.id));
     const empfaenger = [
@@ -357,10 +368,11 @@ export const PRUEFER = {
     }
     mesure.erreicht = erreicht;
     // Le master voit toute adresse « dispo » (SIEHT_ALLE_DISPO, notifications/logic.js:70) : il n'est pas « un autre ».
-    const andere = erreicht.filter((w) => w !== an && w !== "dispo:master");
-    if (!erreicht.includes(an)) return r("NOTIFICATION", FAIL, s.text, `l'avis pour « ${an} » n'arrive pas à sa cloche`, mesure);
+    const andere = erreicht.filter((w) => !annonce.includes(w) && w !== "dispo:master");
+    const fehlt = annonce.filter((w) => !erreicht.includes(w));
+    if (fehlt.length) return r("NOTIFICATION", FAIL, s.text, `l'avis pour « ${fehlt.join(", ")} » n'arrive pas à sa cloche`, mesure);
     if (andere.length) return r("NOTIFICATION", FAIL, s.text, `l'avis pour « ${an} » arrive aussi chez ${andere.join(", ")}`, mesure);
-    return r("NOTIFICATION", PASS, s.text, `avis « ${seine[0].typ || seine[0].titel} » à ${an}, et à lui seul`, mesure);
+    return r("NOTIFICATION", PASS, s.text, `avis « ${seine[0].typ || seine[0].titel} » à ${annonce.join(", ")}, et à ${annonce.length > 1 ? "eux seuls" : "lui seul"}`, mesure);
   },
 
   async "RÜCKWEG"(k) {

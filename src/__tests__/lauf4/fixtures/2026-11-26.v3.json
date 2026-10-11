@@ -580,7 +580,10 @@
       ],
       "kontrollParameter": {
         "NOTIFICATION": {
-          "an": "dispo:verwaltung"
+          "an": [
+            "dispo:verwaltung",
+            "dispo:lohn"
+          ]
         },
         "RÜCKWEG": {
           "tor": "sonstigeAntraegeRepository.antragLoeschen",
@@ -643,7 +646,10 @@
       ],
       "kontrollParameter": {
         "NOTIFICATION": {
-          "an": "ma:m01"
+          "an": [
+            "ma:m01",
+            "dispo:lohn"
+          ]
         }
       },
       "deckt": [

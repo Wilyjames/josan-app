@@ -1,6 +1,6 @@
 {
   "tag": "2026-11-26",
-  "erzeugt": "2026-10-11T18:55:22.752Z",
+  "erzeugt": "2026-10-11T22:26:23.122Z",
   "quellen": {
     "drehbuch": "src/__tests__/lauf4/fixtures",
     "banc": "docs/AUTOPILOT/VT2609/LAUF-4/BANC-ESSAI/BEWEIS-BANC-2026-11-26.jsonl",
