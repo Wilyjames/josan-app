@@ -79,16 +79,35 @@ Deux points que la relance en isolé tranche, et qui n'allaient pas de soi :
   in 20000ms.` se reproduit avec six fichiers seuls en moins de 30 s au total, pas seulement
   sous une suite de 2142 fichiers. L'attente ne se débloque jamais ; ce n'est pas une lenteur
   de machine.
-- **`v10.oeil-sol-propre-port-libre` échoue même hors concurrence.** C'était le candidat le
-  plus plausible à l'instabilité — il prend des ports (4173) — et un simple conflit de port
-  aurait disparu en isolé. Il n'a pas disparu : les trois essais restent rouges.
+- **`v10.oeil-sol-propre-port-libre` n'est pas un conflit de port.** C'était le candidat le
+  plus plausible à l'instabilité — il prend des ports (4173) — et un conflit aurait disparu en
+  isolé. Il n'a pas disparu : la cause est `dist/ absent` (voir §6), donc l'environnement.
 
 Nuance sur la seule cause « horloge ou fuseau » : `agenten-konf2-S29` est déterministe à date
 fixe, mais son verdict dépend du jour de la mesure (`weekIndexForDate(data, heute)` rend `-1`
 parce que le jeu de données ne porte pas la semaine courante). Il bougera donc tout seul avec
 le calendrier, sans pour autant être instable.
 
-## 6. Les treize fichiers autrefois rouges faute de xlsx
+## 6. Détail des 9 essais rouges — carte pour K0
+
+Je ne corrige rien ; « lecture » est mon avis de mesureur, à trancher par K0.
+**Trois des neuf tombaient faute de `dist/`** : après un `npm run build`, le fichier de l'Œil
+passe (3/3 verts, EXIT 0) et les cinq autres restent rouges à l'identique (6 essais).
+Le socle est donc à **5 fichiers / 6 essais rouges** dès que le build précède la suite.
+
+| Fichier | Test | Première ligne d'erreur | Lecture |
+| --- | --- | --- | --- |
+| `n298-registre-ausloeser` | ⑪ ce dépôt-ci pointe sur le dossier de crochets VERSIONNÉ | `arme-le : git config core.hooksPath scripts/githooks: expected '' to be 'scripts/githooks'` | **environnement** — le clone du conteneur n'arme pas `core.hooksPath` |
+| `v10.oeil-sol-propre-port-libre` | l'ŒIL demenage quand 4173 est pris | `OEIL: dist/ absent. Lancer d'abord: npm run build` → `expected 2 to be +0` | **environnement** — vert après `npm run build` |
+| `v10.oeil-sol-propre-port-libre` | le VOLET MOBILE demenage aussi | `MOBIL: dist/ absent…` (+ `4173 : PRIS (bind refuse) alors que rien n'y repond en HTTP`) | **environnement** — build manquant ; le bind 4173 est refusé ici |
+| `v10.oeil-sol-propre-port-libre` | 4173 libre : les deux outils y restent | `OEIL: dist/ absent…` → `expected 2 to be +0` | **environnement** — vert après `npm run build` |
+| `agenten-szenario-94-…-glocke-und-abbruch` | 10:01 la platte est pleine — la coupure survit au toast | `Error: Test timed out in 20000ms.` | **défaut d'app probable** — aucun timer factice en jeu ; la platte pleine laisse une attente pendante au lieu d'échouer |
+| `lauf4/schnappschuss` | ⑤ refuse une adresse de script en dehors du dépôt pour `--werte` | `expected true to be false` (`imDepot("C:/Users/wilfr/…/ailleurs.json")`) | **banc non portable** — sous Linux ce chemin Windows n'est pas absolu, la garde le résout donc *dans* le dépôt |
+| `agenten-konf2-S29-…-sonde-nie-anlegte` | ④ une case semée trois semaines plus loin n'est offerte à personne | `expected -1 to be +0` (`weekIndexForDate(data, heute)`) | **banc périmé** — le jeu de données ne porte pas la semaine du jour |
+| `wortlaut-516-ln-aus-echten-daten` | ① AUCUNE grappe n'est passée pour `kunde_nicht_geregelt`… | `expected false to be true` (`Array.isArray(v.entwurf.sids)`) | **défaut d'app** — données de `demoData`, donc pas un instantané périmé : le LN ne porte pas ses `sids` |
+| `wortlaut-516-ln-aus-echten-daten` | ④ « ohne LN » tombe après le document dérivé | `expected 2 to be 6` (`vorher.ohneLn`) | **défaut d'app** — 2 Schichten sur 6 seulement comptent « ohne LN » avant le document |
+
+## 7. Les treize fichiers autrefois rouges faute de xlsx
 
 Tous les treize sont **verts**. Aucun n'apparaît dans les six rouges, aucun ne déclare de
 `skip`/`todo` (donc aucun n'est l'un des deux fichiers sautés), et aucun n'est mentionné une
@@ -110,11 +129,11 @@ seule fois dans le journal de la suite.
 | `src/lib/__tests__/wortlaut-440-das-ganze-jahr-der-dispo.test.js` | vert |
 | `src/lib/dispo/__tests__/kw42-klassor-8-hiba-ohne-wochenendkopf.test.js` | vert |
 
-## 7. Lecture pour la coordination
+## 8. Lecture pour la coordination
 
 Le blocage réseau est levé et il masquait bien treize faux rouges : ils sont tous verts.
-Il reste six fichiers rouges (9 essais sur 30 523), sans aucun rapport avec xlsx : cinq de
-cause « autre » et un de cause « horloge ou fuseau ». Le socle n'est donc pas vert, mais la
-distance au vert est de six fichiers, connus, nommés ci-dessus et tous déterministes : trois
-passages rendent exactement le même verdict, donc ils se reproduiront tels quels chez qui les
-reprendra.
+Il reste six fichiers rouges (9 essais sur 30 523), sans aucun rapport avec xlsx, et tous
+déterministes : trois passages rendent exactement le même verdict. Trois de ces neuf essais
+ne tenaient qu'au `dist/` absent — **un `npm run build` avant la suite ramène le socle à cinq
+fichiers / six essais rouges**, dont deux de banc (un daté, un non portable sous Linux), trois
+de défaut d'app présumé et un d'environnement (crochets git non armés dans le clone).
