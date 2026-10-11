@@ -659,6 +659,38 @@
    "text": "Einsatzleitung ouvre l'écran « Mitteilungen » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-11-30|k10-lnb-refus-fahrgemeinschaft#deckung",
+   "tag": "2026-11-30",
+   "uhr": "2026-11-30T14:12",
+   "akteur": {
+    "profil": "lnb",
+    "konto": "p-rolle-lnb"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#lnb/tore/zu/fahrgemeinschaft",
+   "tor": "fahrgemeinschaftenRepository.ablehnen",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Fahrgemeinschaften“ nicht schreiben"
+   },
+   "lesen": [
+    {
+     "profil": "lnb",
+     "schirm": "lage",
+     "anker": "lage"
+    }
+   ],
+   "deckt": [
+    "ansicht:lage",
+    "tor:fahrgemeinschaftenRepository.ablehnen"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "LN-Management essaie fahrgemeinschaftenRepository.ablehnen (domaine fahrgemeinschaft) depuis « lage » : refusé."
+  },
+  {
    "id": "2026-11-30|k10-fuhrpark-postfach#deckung",
    "tag": "2026-11-30",
    "uhr": "2026-11-30T14:30",
@@ -858,6 +890,38 @@
    ],
    "kontrollen": [],
    "text": "Verwaltung ouvre l'écran « Monat & Statistik » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-11-30|k10-lnb-refus-unterkunft#deckung",
+   "tag": "2026-11-30",
+   "uhr": "2026-11-30T16:18",
+   "akteur": {
+    "profil": "lnb",
+    "konto": "p-rolle-lnb"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#lnb/tore/zu/unterkunft",
+   "tor": "unterkunftEntscheidungRegelnRepository.parameterSetzen",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Unterkunft“ nicht schreiben"
+   },
+   "lesen": [
+    {
+     "profil": "lnb",
+     "schirm": "lage",
+     "anker": "lage"
+    }
+   ],
+   "deckt": [
+    "ansicht:lage",
+    "tor:unterkunftEntscheidungRegelnRepository.parameterSetzen"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "LN-Management essaie unterkunftEntscheidungRegelnRepository.parameterSetzen (domaine unterkunft) depuis « lage » : refusé."
   },
   {
    "id": "2026-11-30|k10-kraftstoff-quartal#deckung",

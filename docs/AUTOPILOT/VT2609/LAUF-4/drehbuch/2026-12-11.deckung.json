@@ -784,6 +784,38 @@
    "text": "Einsatzleitung ouvre l'écran « TÜV & Wartung » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-11|k10-lnb-refus-sakra#deckung",
+   "tag": "2026-12-11",
+   "uhr": "2026-12-11T15:18",
+   "akteur": {
+    "profil": "lnb",
+    "konto": "p-rolle-lnb"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#lnb/tore/zu/sakra",
+   "tor": "kanalRepository.alsGelesen",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Sakra-Kanal“ nicht schreiben"
+   },
+   "lesen": [
+    {
+     "profil": "lnb",
+     "schirm": "lage",
+     "anker": "lage"
+    }
+   ],
+   "deckt": [
+    "ansicht:lage",
+    "tor:kanalRepository.alsGelesen"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "LN-Management essaie kanalRepository.alsGelesen (domaine sakra) depuis « lage » : refusé."
+  },
+  {
    "id": "2026-12-11|k10-fuhrpark-tache-fuhrpark-monat-abschluss-vorbereiten#deckung",
    "tag": "2026-12-11",
    "uhr": "2026-12-11T15:36",

@@ -719,6 +719,38 @@
    "text": "Einsatzleitung ouvre l'écran « Unterkunft » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-03|k10-lnb-refus-ziele#deckung",
+   "tag": "2026-12-03",
+   "uhr": "2026-12-03T14:30",
+   "akteur": {
+    "profil": "lnb",
+    "konto": "p-rolle-lnb"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#lnb/tore/zu/ziele",
+   "tor": "koordinationRepository.zielLoeschen",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Tages- & Wochenziele“ nicht schreiben"
+   },
+   "lesen": [
+    {
+     "profil": "lnb",
+     "schirm": "lage",
+     "anker": "lage"
+    }
+   ],
+   "deckt": [
+    "ansicht:lage",
+    "tor:koordinationRepository.zielLoeschen"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "LN-Management essaie koordinationRepository.zielLoeschen (domaine ziele) depuis « lage » : refusé."
+  },
+  {
    "id": "2026-12-03|k10-fuhrpark-todos#deckung",
    "tag": "2026-12-03",
    "uhr": "2026-12-03T14:48",
@@ -918,6 +950,38 @@
    ],
    "kontrollen": [],
    "text": "Verwaltung ouvre l'écran « Wochenbilanz » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-12-03|k10-lnb-refus-abwesenheit#deckung",
+   "tag": "2026-12-03",
+   "uhr": "2026-12-03T16:36",
+   "akteur": {
+    "profil": "lnb",
+    "konto": "p-rolle-lnb"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#lnb/tore/zu/abwesenheit",
+   "tor": "verwaltungRepository.einsatzFreigabeAnfordern",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Abwesenheiten“ nicht schreiben"
+   },
+   "lesen": [
+    {
+     "profil": "lnb",
+     "schirm": "lage",
+     "anker": "lage"
+    }
+   ],
+   "deckt": [
+    "ansicht:lage",
+    "tor:verwaltungRepository.einsatzFreigabeAnfordern"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "LN-Management essaie verwaltungRepository.einsatzFreigabeAnfordern (domaine abwesenheit) depuis « lage » : refusé."
   },
   {
    "id": "2026-12-03|k10-kraftstoff-msgs#deckung",

@@ -658,6 +658,38 @@
    "text": "Einsatzleitung ouvre l'écran « Material-QR » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-11-26|k10-lnb-refus-audit-mappe#deckung",
+   "tag": "2026-11-26",
+   "uhr": "2026-11-26T13:48",
+   "akteur": {
+    "profil": "lnb",
+    "konto": "p-rolle-lnb"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#lnb/tore/zu/audit_mappe",
+   "tor": "auditMappeRepository.anlegen",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Audit-Mappe vorbereiten“ nicht schreiben"
+   },
+   "lesen": [
+    {
+     "profil": "lnb",
+     "schirm": "lage",
+     "anker": "lage"
+    }
+   ],
+   "deckt": [
+    "ansicht:lage",
+    "tor:auditMappeRepository.anlegen"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "LN-Management essaie auditMappeRepository.anlegen (domaine audit_mappe) depuis « lage » : refusé."
+  },
+  {
    "id": "2026-11-26|k10-fuhrpark-monat#deckung",
    "tag": "2026-11-26",
    "uhr": "2026-11-26T14:06",
@@ -857,6 +889,38 @@
    ],
    "kontrollen": [],
    "text": "Einsatzleitung ouvre l'écran « Mein Konto » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-11-26|k10-lnb-refus-qm-freigabe#deckung",
+   "tag": "2026-11-26",
+   "uhr": "2026-11-26T15:54",
+   "akteur": {
+    "profil": "lnb",
+    "konto": "p-rolle-lnb"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#lnb/tore/zu/qm_freigabe",
+   "tor": "qmFreigabeRepository.freigabeErteilen",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „QM-Freigabe der Vorlagen“ nicht schreiben"
+   },
+   "lesen": [
+    {
+     "profil": "lnb",
+     "schirm": "abweichungen",
+     "anker": "abweichungen"
+    }
+   ],
+   "deckt": [
+    "ansicht:abweichungen",
+    "tor:qmFreigabeRepository.freigabeErteilen"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "LN-Management essaie qmFreigabeRepository.freigabeErteilen (domaine qm_freigabe) depuis « abweichungen » : refusé."
   },
   {
    "id": "2026-11-26|k10-kraftstoff-lage#deckung",

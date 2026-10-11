@@ -576,6 +576,38 @@
    "text": "Einsatzleitung ouvre l'écran « Wochen-Übersicht » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-13|k10-lnb-refus-abschluss#deckung",
+   "tag": "2026-12-13",
+   "uhr": "2026-12-13T13:24",
+   "akteur": {
+    "profil": "lnb",
+    "konto": "p-rolle-lnb"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#lnb/tore/zu/abschluss",
+   "tor": "abschlussRepository.oeffnen",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Monatsabschluss“ nicht schreiben"
+   },
+   "lesen": [
+    {
+     "profil": "lnb",
+     "schirm": "monat",
+     "anker": "monat"
+    }
+   ],
+   "deckt": [
+    "ansicht:monat",
+    "tor:abschlussRepository.oeffnen"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "LN-Management essaie abschlussRepository.oeffnen (domaine abschluss) depuis « monat » : refusé."
+  },
+  {
    "id": "2026-12-13|k10-material-tache-material-monat-dokumentation#deckung",
    "tag": "2026-12-13",
    "uhr": "2026-12-13T13:42",
@@ -778,6 +810,38 @@
    ],
    "kontrollen": [],
    "text": "Einsatzleitung ouvre l'écran « Fahrten je Fahrzeug » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-12-13|k10-lnb-refus-lohn#deckung",
+   "tag": "2026-12-13",
+   "uhr": "2026-12-13T15:30",
+   "akteur": {
+    "profil": "lnb",
+    "konto": "p-rolle-lnb"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#lnb/tore/zu/lohn",
+   "tor": "lohnKlaerungRepository.anlegen",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Lohn-Freigabe“ nicht schreiben"
+   },
+   "lesen": [
+    {
+     "profil": "lnb",
+     "schirm": "lage",
+     "anker": "lage"
+    }
+   ],
+   "deckt": [
+    "ansicht:lage",
+    "tor:lohnKlaerungRepository.anlegen"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "LN-Management essaie lohnKlaerungRepository.anlegen (domaine lohn) depuis « lage » : refusé."
   },
   {
    "id": "2026-12-13|k10-fuhrpark-tache-fuhrpark-tag-tagesbericht#deckung",

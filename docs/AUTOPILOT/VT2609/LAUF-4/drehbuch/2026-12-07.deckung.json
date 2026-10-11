@@ -753,6 +753,38 @@
    "text": "Einsatzleitung ouvre l'écran « Übergabe-Protokolle » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-07|k10-lnb-refus-kette#deckung",
+   "tag": "2026-12-07",
+   "uhr": "2026-12-07T14:54",
+   "akteur": {
+    "profil": "lnb",
+    "konto": "p-rolle-lnb"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#lnb/tore/zu/kette",
+   "tor": "kettenRepository.abbrechen",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Handlungsketten“ nicht schreiben"
+   },
+   "lesen": [
+    {
+     "profil": "lnb",
+     "schirm": "lage",
+     "anker": "lage"
+    }
+   ],
+   "deckt": [
+    "ansicht:lage",
+    "tor:kettenRepository.abbrechen"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "LN-Management essaie kettenRepository.abbrechen (domaine kette) depuis « lage » : refusé."
+  },
+  {
    "id": "2026-12-07|k10-fuhrpark-konto#deckung",
    "tag": "2026-12-07",
    "uhr": "2026-12-07T15:12",

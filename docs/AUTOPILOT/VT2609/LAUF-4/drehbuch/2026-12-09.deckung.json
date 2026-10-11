@@ -759,6 +759,38 @@
    "text": "Einsatzleitung ouvre l'écran « Führerscheine » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-09|k10-lnb-refus-nichtkonformitaet#deckung",
+   "tag": "2026-12-09",
+   "uhr": "2026-12-09T15:06",
+   "akteur": {
+    "profil": "lnb",
+    "konto": "p-rolle-lnb"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#lnb/tore/zu/nichtkonformitaet",
+   "tor": "nichtkonformitaetenRepository.bewerten",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Nichtkonformitäten bewerten & Maßnahmen (QM-Register)“ nicht schreiben"
+   },
+   "lesen": [
+    {
+     "profil": "lnb",
+     "schirm": "abweichungen",
+     "anker": "abweichungen"
+    }
+   ],
+   "deckt": [
+    "ansicht:abweichungen",
+    "tor:nichtkonformitaetenRepository.bewerten"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "LN-Management essaie nichtkonformitaetenRepository.bewerten (domaine nichtkonformitaet) depuis « abweichungen » : refusé."
+  },
+  {
    "id": "2026-12-09|k10-fuhrpark-tache-fuhrpark-tag-glocke-zu-erledigen#deckung",
    "tag": "2026-12-09",
    "uhr": "2026-12-09T15:24",

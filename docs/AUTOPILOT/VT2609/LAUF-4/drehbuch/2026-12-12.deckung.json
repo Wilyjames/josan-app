@@ -784,6 +784,38 @@
    "text": "Einsatzleitung ouvre l'écran « Ereignisse » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-12|k10-lnb-refus-buero#deckung",
+   "tag": "2026-12-12",
+   "uhr": "2026-12-12T15:24",
+   "akteur": {
+    "profil": "lnb",
+    "konto": "p-rolle-lnb"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#lnb/tore/zu/buero",
+   "tor": "bueroRepository.bearbeiten",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Büro-Stunden“ nicht schreiben"
+   },
+   "lesen": [
+    {
+     "profil": "lnb",
+     "schirm": "lage",
+     "anker": "lage"
+    }
+   ],
+   "deckt": [
+    "ansicht:lage",
+    "tor:bueroRepository.bearbeiten"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "LN-Management essaie bueroRepository.bearbeiten (domaine buero) depuis « lage » : refusé."
+  },
+  {
    "id": "2026-12-12|k10-fuhrpark-tache-fuhrpark-tag-meine-aufgaben#deckung",
    "tag": "2026-12-12",
    "uhr": "2026-12-12T15:42",

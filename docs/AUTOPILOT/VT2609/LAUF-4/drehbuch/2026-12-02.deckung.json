@@ -719,6 +719,38 @@
    "text": "Einsatzleitung ouvre l'écran « Meine Aufgaben » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-02|k10-lnb-refus-berichte-lesen#deckung",
+   "tag": "2026-12-02",
+   "uhr": "2026-12-02T14:24",
+   "akteur": {
+    "profil": "lnb",
+    "konto": "p-rolle-lnb"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#lnb/tore/zu/berichte_lesen",
+   "tor": "koordinationRepository.berichtAlsGelesen",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Berichte lesen“ nicht schreiben"
+   },
+   "lesen": [
+    {
+     "profil": "lnb",
+     "schirm": "lage",
+     "anker": "lage"
+    }
+   ],
+   "deckt": [
+    "ansicht:lage",
+    "tor:koordinationRepository.berichtAlsGelesen"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "LN-Management essaie koordinationRepository.berichtAlsGelesen (domaine berichte_lesen) depuis « lage » : refusé."
+  },
+  {
    "id": "2026-12-02|k10-fuhrpark-msgs#deckung",
    "tag": "2026-12-02",
    "uhr": "2026-12-02T14:42",
@@ -918,6 +950,38 @@
    ],
    "kontrollen": [],
    "text": "Verwaltung ouvre l'écran « Wochen-Übersicht » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-12-02|k10-lnb-refus-verwaltung#deckung",
+   "tag": "2026-12-02",
+   "uhr": "2026-12-02T16:30",
+   "akteur": {
+    "profil": "lnb",
+    "konto": "p-rolle-lnb"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#lnb/tore/zu/verwaltung",
+   "tor": "funktionenRepository.funktionenBestaetigen",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben"
+   },
+   "lesen": [
+    {
+     "profil": "lnb",
+     "schirm": "lage",
+     "anker": "lage"
+    }
+   ],
+   "deckt": [
+    "ansicht:lage",
+    "tor:funktionenRepository.funktionenBestaetigen"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "LN-Management essaie funktionenRepository.funktionenBestaetigen (domaine verwaltung) depuis « lage » : refusé."
   },
   {
    "id": "2026-12-02|k10-kraftstoff-datencenter#deckung",

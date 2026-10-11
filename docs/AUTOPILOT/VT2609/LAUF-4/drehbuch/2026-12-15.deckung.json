@@ -598,6 +598,38 @@
    "text": "Einsatzleitung ouvre l'écran « Datencenter » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-15|k10-lnb-refus-antraege#deckung",
+   "tag": "2026-12-15",
+   "uhr": "2026-12-15T13:36",
+   "akteur": {
+    "profil": "lnb",
+    "konto": "p-rolle-lnb"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#lnb/tore/zu/antraege",
+   "tor": "sonstigeAntraegeRepository.abzugStornieren",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Anträge (Urlaub, Tausch, Vorschuss)“ nicht schreiben"
+   },
+   "lesen": [
+    {
+     "profil": "lnb",
+     "schirm": "lage",
+     "anker": "lage"
+    }
+   ],
+   "deckt": [
+    "ansicht:lage",
+    "tor:sonstigeAntraegeRepository.abzugStornieren"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "LN-Management essaie sonstigeAntraegeRepository.abzugStornieren (domaine antraege) depuis « lage » : refusé."
+  },
+  {
    "id": "2026-12-15|k10-fuhrpark-lage#deckung",
    "tag": "2026-12-15",
    "uhr": "2026-12-15T13:54",
@@ -797,6 +829,38 @@
    ],
    "kontrollen": [],
    "text": "Einsatzleitung ouvre l'écran « Abweichungen & Maßnahmen » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-12-15|k10-lnb-refus-notation#deckung",
+   "tag": "2026-12-15",
+   "uhr": "2026-12-15T15:42",
+   "akteur": {
+    "profil": "lnb",
+    "konto": "p-rolle-lnb"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#lnb/tore/zu/notation",
+   "tor": "notationRepository.bewertungHinzufuegen",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Bewertungen & Schuldfrage“ nicht schreiben"
+   },
+   "lesen": [
+    {
+     "profil": "lnb",
+     "schirm": "lage",
+     "anker": "lage"
+    }
+   ],
+   "deckt": [
+    "ansicht:lage",
+    "tor:notationRepository.bewertungHinzufuegen"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "LN-Management essaie notationRepository.bewertungHinzufuegen (domaine notation) depuis « lage » : refusé."
   },
   {
    "id": "2026-12-15|k10-fuhrpark-tache-fuhrpark-monat-dokumentation#deckung",

@@ -630,6 +630,38 @@
    "text": "Einsatzleitung ouvre l'écran « Material » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-16|k10-lnb-refus-bestaetigung#deckung",
+   "tag": "2026-12-16",
+   "uhr": "2026-12-16T13:42",
+   "akteur": {
+    "profil": "lnb",
+    "konto": "p-rolle-lnb"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#lnb/tore/zu/bestaetigung",
+   "tor": "bestaetigungRepository.antwort",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Bestätigungen (stellvertretend)“ nicht schreiben"
+   },
+   "lesen": [
+    {
+     "profil": "lnb",
+     "schirm": "plan",
+     "anker": "plan"
+    }
+   ],
+   "deckt": [
+    "ansicht:plan",
+    "tor:bestaetigungRepository.antwort"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "LN-Management essaie bestaetigungRepository.antwort (domaine bestaetigung) depuis « plan » : refusé."
+  },
+  {
    "id": "2026-12-16|k10-fuhrpark-assistent#deckung",
    "tag": "2026-12-16",
    "uhr": "2026-12-16T14:00",
@@ -829,6 +861,38 @@
    ],
    "kontrollen": [],
    "text": "Einsatzleitung ouvre l'écran « Dokumentation » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-12-16|k10-lnb-refus-projekte#deckung",
+   "tag": "2026-12-16",
+   "uhr": "2026-12-16T15:48",
+   "akteur": {
+    "profil": "lnb",
+    "konto": "p-rolle-lnb"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#lnb/tore/zu/projekte",
+   "tor": "aktenRepository.setzen",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Projekte & Kataloge“ nicht schreiben (porte aktenRepository.setzen, darfSchreiben)"
+   },
+   "lesen": [
+    {
+     "profil": "lnb",
+     "schirm": "lage",
+     "anker": "lage"
+    }
+   ],
+   "deckt": [
+    "ansicht:lage",
+    "tor:aktenRepository.setzen"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "LN-Management essaie aktenRepository.setzen (domaine projekte) depuis « lage » : refusé."
   },
   {
    "id": "2026-12-16|k10-fuhrpark-tache-fuhrpark-monat-abweichung-melden#deckung",

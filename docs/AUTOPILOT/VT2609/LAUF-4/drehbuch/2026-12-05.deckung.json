@@ -747,6 +747,38 @@
    "text": "Einsatzleitung ouvre l'écran « Fahrzeugliste » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-05|k10-lnb-refus-lohn-abzuege#deckung",
+   "tag": "2026-12-05",
+   "uhr": "2026-12-05T14:42",
+   "akteur": {
+    "profil": "lnb",
+    "konto": "p-rolle-lnb"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#lnb/tore/zu/lohn_abzuege",
+   "tor": "kraftstoffRepository.lohnabzugAblehnen",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Lohnabzüge“ nicht schreiben"
+   },
+   "lesen": [
+    {
+     "profil": "lnb",
+     "schirm": "lage",
+     "anker": "lage"
+    }
+   ],
+   "deckt": [
+    "ansicht:lage",
+    "tor:kraftstoffRepository.lohnabzugAblehnen"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "LN-Management essaie kraftstoffRepository.lohnabzugAblehnen (domaine lohn_abzuege) depuis « lage » : refusé."
+  },
+  {
    "id": "2026-12-05|k10-fuhrpark-abweichungen#deckung",
    "tag": "2026-12-05",
    "uhr": "2026-12-05T15:00",

@@ -784,6 +784,38 @@
    "text": "Einsatzleitung ouvre l'écran « ADAC » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-10|k10-lnb-refus-nichtkonformitaet-abschluss#deckung",
+   "tag": "2026-12-10",
+   "uhr": "2026-12-10T15:12",
+   "akteur": {
+    "profil": "lnb",
+    "konto": "p-rolle-lnb"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#lnb/tore/zu/nichtkonformitaet_abschluss",
+   "tor": "nichtkonformitaetenRepository.schliessen",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Nichtkonformität abschließen“ nicht schreiben"
+   },
+   "lesen": [
+    {
+     "profil": "lnb",
+     "schirm": "abweichungen",
+     "anker": "abweichungen"
+    }
+   ],
+   "deckt": [
+    "ansicht:abweichungen",
+    "tor:nichtkonformitaetenRepository.schliessen"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "LN-Management essaie nichtkonformitaetenRepository.schliessen (domaine nichtkonformitaet_abschluss) depuis « abweichungen » : refusé."
+  },
+  {
    "id": "2026-12-10|k10-fuhrpark-tache-fuhrpark-tag-fahrgemeinschaft-fahrzeug#deckung",
    "tag": "2026-12-10",
    "uhr": "2026-12-10T15:30",

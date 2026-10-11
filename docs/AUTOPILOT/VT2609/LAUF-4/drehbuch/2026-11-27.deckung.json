@@ -658,6 +658,38 @@
    "text": "Einsatzleitung ouvre l'écran « Notation & Stellungnahme » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-11-27|k10-lnb-refus-plan#deckung",
+   "tag": "2026-11-27",
+   "uhr": "2026-11-27T13:54",
+   "akteur": {
+    "profil": "lnb",
+    "konto": "p-rolle-lnb"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#lnb/tore/zu/plan",
+   "tor": "planungRepository.planKonfliktWahlSetzen",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Einsatztabelle“ nicht schreiben"
+   },
+   "lesen": [
+    {
+     "profil": "lnb",
+     "schirm": "plan",
+     "anker": "plan"
+    }
+   ],
+   "deckt": [
+    "ansicht:plan",
+    "tor:planungRepository.planKonfliktWahlSetzen"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "LN-Management essaie planungRepository.planKonfliktWahlSetzen (domaine plan) depuis « plan » : refusé."
+  },
+  {
    "id": "2026-11-27|k10-fuhrpark-plan#deckung",
    "tag": "2026-11-27",
    "uhr": "2026-11-27T14:12",
@@ -857,6 +889,38 @@
    ],
    "kontrollen": [],
    "text": "Einsatzleitung ouvre l'écran « Showroom » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-11-27|k10-lnb-refus-kosten#deckung",
+   "tag": "2026-11-27",
+   "uhr": "2026-11-27T16:00",
+   "akteur": {
+    "profil": "lnb",
+    "konto": "p-rolle-lnb"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#lnb/tore/zu/kosten",
+   "tor": "befundRepository.aufgabeTrennen",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Kosten-Zuordnung“ nicht schreiben"
+   },
+   "lesen": [
+    {
+     "profil": "lnb",
+     "schirm": "lage",
+     "anker": "lage"
+    }
+   ],
+   "deckt": [
+    "ansicht:lage",
+    "tor:befundRepository.aufgabeTrennen"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "LN-Management essaie befundRepository.aufgabeTrennen (domaine kosten) depuis « lage » : refusé."
   },
   {
    "id": "2026-11-27|k10-kraftstoff-assistent#deckung",

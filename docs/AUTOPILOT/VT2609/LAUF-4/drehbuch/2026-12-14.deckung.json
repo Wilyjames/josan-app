@@ -601,6 +601,38 @@
    "text": "Einsatzleitung ouvre l'écran « Wochenbilanz » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-14|k10-lnb-refus-anschlaege#deckung",
+   "tag": "2026-12-14",
+   "uhr": "2026-12-14T13:30",
+   "akteur": {
+    "profil": "lnb",
+    "konto": "p-rolle-lnb"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#lnb/tore/zu/anschlaege",
+   "tor": "anschlaegeRepository.aendern",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Schwarzes Brett (Aushänge)“ nicht schreiben"
+   },
+   "lesen": [
+    {
+     "profil": "lnb",
+     "schirm": "lage",
+     "anker": "lage"
+    }
+   ],
+   "deckt": [
+    "ansicht:lage",
+    "tor:anschlaegeRepository.aendern"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "LN-Management essaie anschlaegeRepository.aendern (domaine anschlaege) depuis « lage » : refusé."
+  },
+  {
    "id": "2026-12-14|k10-material-tache-material-monat-abweichung-melden#deckung",
    "tag": "2026-12-14",
    "uhr": "2026-12-14T13:48",
@@ -803,6 +835,38 @@
    ],
    "kontrollen": [],
    "text": "Einsatzleitung ouvre l'écran « Lohn (automatisch) » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-12-14|k10-lnb-refus-material#deckung",
+   "tag": "2026-12-14",
+   "uhr": "2026-12-14T15:36",
+   "akteur": {
+    "profil": "lnb",
+    "konto": "p-rolle-lnb"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#lnb/tore/zu/material",
+   "tor": "materialRepository.ausgabeStornieren",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Material“ nicht schreiben"
+   },
+   "lesen": [
+    {
+     "profil": "lnb",
+     "schirm": "lage",
+     "anker": "lage"
+    }
+   ],
+   "deckt": [
+    "ansicht:lage",
+    "tor:materialRepository.ausgabeStornieren"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "LN-Management essaie materialRepository.ausgabeStornieren (domaine material) depuis « lage » : refusé."
   },
   {
    "id": "2026-12-14|k10-fuhrpark-tache-fuhrpark-woche-wochenbericht#deckung",

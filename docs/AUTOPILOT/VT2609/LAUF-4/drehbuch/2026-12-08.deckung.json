@@ -728,6 +728,38 @@
    "text": "Einsatzleitung ouvre l'écran « Fahrzeugpostfach » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-08|k10-lnb-refus-erfahrung#deckung",
+   "tag": "2026-12-08",
+   "uhr": "2026-12-08T15:00",
+   "akteur": {
+    "profil": "lnb",
+    "konto": "p-rolle-lnb"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#lnb/tore/zu/erfahrung",
+   "tor": "lehrenRepository.lehreSchliessen",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Erfahrungsgedächtnis (Lehren)“ nicht schreiben"
+   },
+   "lesen": [
+    {
+     "profil": "lnb",
+     "schirm": "lage",
+     "anker": "lage"
+    }
+   ],
+   "deckt": [
+    "ansicht:lage",
+    "tor:lehrenRepository.lehreSchliessen"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "LN-Management essaie lehrenRepository.lehreSchliessen (domaine erfahrung) depuis « lage » : refusé."
+  },
+  {
    "id": "2026-12-08|k10-fuhrpark-showroom#deckung",
    "tag": "2026-12-08",
    "uhr": "2026-12-08T15:18",
