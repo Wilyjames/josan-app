@@ -51,13 +51,18 @@ import { darfNoteKorrigieren, NOTATION_KORREKTUR_ROLLEN } from "../modules/notat
 let geklickt = [];
 
 const trifft = (k, teil) => {
-  const [tag, ...klassen] = teil.split(".");
+  // 11.10.2026 (LAUF 4, K0) : l audit du 08.10 (lot 1) ecarte le bouton de la
+  // JosanWahl par `button:not(.jw-knopf)`. Sans `:not(...)`, ce selecteur ne
+  // trouvait AUCUN bouton ici, alors que le navigateur les trouve tous.
+  const nicht = [];
+  const rest = teil.replace(/:not\(([^)]*)\)/g, (_, innen) => { nicht.push(innen); return ""; });
+  const [tag, ...klassen] = rest.split(".");
   if (tag && k.tag !== tag.toLowerCase()) return false;
   const meine = String(k.className || "").split(/\s+/);
-  return klassen.every((c) => meine.includes(c));
+  return klassen.every((c) => meine.includes(c)) && !nicht.some((x) => trifft(k, x));
 };
 /** Un selecteur CSS reduit a ce que l ecran emploie : listes separees par des
- *  virgules, descendants separes par des espaces, tag et classes. */
+ *  virgules, descendants separes par des espaces, tag, classes et `:not(...)`. */
 const passt = (k, sel) => String(sel).split(",").map((s) => s.trim()).filter(Boolean).some((einzel) => {
   const teile = einzel.split(/\s+/);
   if (!trifft(k, teile.pop())) return false;
@@ -125,7 +130,14 @@ const affaireKarte = (name) => el("div.kf-item.rot", "", [
 
 /** L ecran complet, dans l ORDRE de StellungnahmeBereich : STELLUNGNAHMEN,
  *  puis NOTEN-ÜBERSICHT. */
-const schirm = ({ affaire = null, karten = [], ohneNote = [] } = {}) => {
+const schirm = ({ affaire = null, karten = [], ohneNote = [], hauswahl = false } = {}) => {
+  // `hauswahl` : le choix du premier Mitarbeiter est une JosanWahl
+  // (StellungnahmeBereich.jsx l.879, JosanWahl.jsx l.232) ; feuille fermee,
+  // il n y a pas de `select`, seulement son bouton `.jw-knopf`.
+  const wahl = hauswahl
+    ? el("button.jw-knopf", "Mitarbeiter auswählen …")
+    : el("select.inp.no-print.w-text", "", [], { options: [{ value: "", text: "Mitarbeiter auswählen …" },
+      ...ohneNote.map((nm, i) => ({ value: "m" + (i + 1), text: nm }))] });
   const wurzel = el("div.kf-lt", "", [
     el("section.sec", "", [
       el("div.sec-h", "", [el("span.sec-t", "STELLUNGNAHMEN (1 offen)")]),
@@ -138,8 +150,7 @@ const schirm = ({ affaire = null, karten = [], ohneNote = [] } = {}) => {
         ...(ohneNote.length ? [el("div.kf-item.grau.ma-ohne-note", "", [
           el("div.kf-item-h", "", [el("b.kf-item-t", "☆ Noch keine Bewertungen. (2)")]),
           el("div.kf-lt-akt.no-print.st-akt", "", [
-            el("select.inp.no-print.w-text", "", [], { options: [{ value: "", text: "Mitarbeiter auswählen …" },
-              ...ohneNote.map((nm, i) => ({ value: "m" + (i + 1), text: nm }))] }),
+            wahl,
             el("button.btn-ghost.sm", "📄 LN verspätet -3"),
           ]),
         ])] : []),
@@ -275,6 +286,14 @@ describe("BE · chefin-note-korrektur — derriere la porte, la lecture vise l h
     expect(lu.karten).toEqual([M01]);
     // La porte S75 est lue, elle : c est le chemin SANS `ziel` qui s en sert.
     expect(lu.saat).toMatchObject({ da: true, anzahl: 2 });
+  });
+
+  it("⑩bis LA PORTE EN JosanWahl : le compte est INCONNU (null, pas zero), et le bouton de la liste n est pas un bouton de notation", () => {
+    const doc = schirm({ karten: [notenKarte(M01)], ohneNote: [M02], hauswahl: true });
+    const lu = imSchirm(doc, notenUebersichtLesen, null);
+    expect(lu).toMatchObject({ bereit: true, da: true, name: M01 });
+    expect(lu.saat).toMatchObject({ da: true, anzahl: null, wahlArt: "hauswahl" });
+    expect(lu.saat.knoepfe).toEqual(["📄 LN verspätet -3"]);
   });
 
   it("⑪ L ECRAN PAS ENCORE RENDU NE VAUT PAS UN « aucune carte »", () => {

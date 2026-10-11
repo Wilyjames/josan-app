@@ -109,7 +109,7 @@ import {
   DATENSATZ, norm, warten, schreibungenAbwarten,
 } from "../_vt2609-kampagne.mjs";
 import {
-  zumWochenplan, wocheSichern, wochenKopf, tagIndex, montagVon,
+  zumWochenplan, wocheSichern, wochenKopf, wochenKopfVoll, tagIndex, montagVon,
   kartenLesen, karteOeffnen, kastenAnlegen, tagAbschnitt,
   feldSetzen, feldVerlassen, klickSelektor, toastsHorchen, toastsHolen,
 } from "../_rz-el-gemeinsam.mjs";
@@ -1707,22 +1707,36 @@ export const GESTE = {
   "einsatzleiter-plan-semaine-naviguer": async (page, o, g) => {
     const plan = await zumPlan(page, o, g);
     if (!plan.ok) return { statut: "BLOCKED", grund: plan.grund };
-    const wp = (p) => p.evaluate(() => {
-      const w = document.querySelector(".wp");
-      if (!w) return { da: false };
-      const bs = [...w.querySelectorAll("button")];
-      const s = w.querySelector("select");
-      return {
-        da: true,
-        zurueck: { da: !!bs[0], gesperrt: !!(bs[0] && bs[0].disabled) },
-        vor: { da: !!bs[1], gesperrt: !!(bs[1] && bs[1].disabled) },
-        index: s ? s.selectedIndex : null,
-        anzahl: s ? s.options.length : 0,
-      };
-    });
+    // AUDIT DU 08.10.2026 (lot 1) : le selecteur de semaine est une JosanWahl
+    // depuis la clause 459 (App.jsx l.3342 : chevron ‹, JosanWahl, chevron ›).
+    // `.wp select` n existe plus (index null, anzahl 0 : le chevron rendait
+    // FAIL sur un ecran sain), et `.wp button` [1] etait devenu le BOUTON de
+    // la liste, plus le chevron ›. Les chevrons sont les seuls `button`
+    // ENFANTS DIRECTS de `.wp` (celui de la liste vit dans `div.jw`) ; le rang
+    // et le nombre de semaines se lisent par wochenKopfVoll (_hauswahl).
+    const wp = async (p) => {
+      const b = await p.evaluate(() => {
+        const w = document.querySelector(".wp");
+        if (!w) return { da: false };
+        const bs = [...w.querySelectorAll(":scope > button")];
+        return {
+          da: true,
+          zurueck: { da: !!bs[0], gesperrt: !!(bs[0] && bs[0].disabled) },
+          vor: { da: !!bs[1], gesperrt: !!(bs[1] && bs[1].disabled) },
+        };
+      });
+      if (!b.da) return b;
+      const k = await wochenKopfVoll(p);
+      return { ...b, index: k.gewaehlt, anzahl: (k.wochen || []).length, wahlArt: k.wochenArt || k.wahlArt || null };
+    };
     const start = await wp(page);
     if (!start.da) {
       return { statut: "BLOCKED", grund: "le selecteur de semaine `.wp` n est pas rendu : `data.weeks.length` vaut zero" };
+    }
+    if (start.index == null) {
+      return { statut: "BLOCKED", lu: { start },
+        grund: "le rang de la semaine affichee ne se lit pas dans la liste de la maison (le libelle du bouton ne "
+          + "correspond a aucune ligne de la feuille) : sans ce rang, le deplacement du chevron ne se mesure pas" };
     }
     const kopfStart = await wochenKopf(page);
     const tageStart = kopfStart.tage;
@@ -1756,7 +1770,7 @@ export const GESTE = {
     {
       const knopf = richtung === "zurueck" ? 0 : 1;
       const erwartet = richtung === "zurueck" ? start.index - 1 : start.index + 1;
-      await page.evaluate((k) => { const b = [...document.querySelectorAll(".wp button")][k]; if (b && !b.disabled) b.click(); }, knopf);
+      await page.evaluate((k) => { const b = [...document.querySelectorAll(".wp > button")][k]; if (b && !b.disabled) b.click(); }, knopf);
       await warten(1500);
       const kopfNach = await wochenKopf(page);
       const wpNach = await wp(page);

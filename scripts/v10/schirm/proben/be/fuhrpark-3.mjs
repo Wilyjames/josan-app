@@ -105,6 +105,7 @@ import {
   warten, hatBetrag, schreibungenAbwarten, tagLabelsVon,
 } from "../_vt2609-kampagne.mjs";
 import { naviZu } from "../_a9-navi.mjs";
+import { waehlen } from "../_hauswahl.mjs";
 
 /** Les marques de ce lot. Elles sont FIXES : un rejeu retrouve ses propres
  *  objets au lieu d en semer de nouveaux (Rejouer ecrase et duplique, 12.09). */
@@ -358,8 +359,35 @@ async function plusOeffnen(page, o, eintrag) {
 
 /** Remplit le formulaire d Ereignis, scope a sa boite `.kf-item.blau` — jamais
  *  le « Filter Fahrzeug » qui vit a cote (meme piege que rz-fp-ereignis). */
-const ereignisFormularFuellen = (page, { typWert, datum, kosten, beschreibung }) => page.evaluate(
-  ({ typWert, datum, kosten, beschreibung }) => {
+//
+//  AUDIT DU 08.10.2026 (lot 1) : Fahrzeug et Ereignistyp sont des JosanWahl
+//  (FuhrparkBereich.jsx l.1660 et l.1664) ; « 0 select(s) » et le
+//  formulaire n etait jamais rempli. Le Fahrzeug se prend au RANG 0 (la
+//  premiere plaque offerte, comme avant : la liste n a pas d invite), le Typ
+//  par son rang dans EREIGNIS_TYPEN (fuhrpark/logic.js l.495), libelles
+//  traduits ; les deux se relisent sur leur bouton, puis les champs texte.
+const EREIGNIS_TYPEN = ["panne", "unfall", "wartung", "tuev", "sonstiges"];
+async function ereignisFormularFuellen(page, w) {
+  const form = await page.evaluate(() => {
+    const box = document.querySelector(".kf-item.blau");
+    return box ? { da: true, nativ: box.querySelectorAll("select").length, hauswahl: box.querySelectorAll(".jw-knopf").length } : { da: false };
+  });
+  if (!form.da) return { ok: false, grund: "formulaire introuvable (.kf-item.blau absent)" };
+  if (form.nativ >= 2 || form.hauswahl < 2) return ereignisFormularFuellenRoh(page, w);
+  const rang = EREIGNIS_TYPEN.indexOf(String(w.typWert));
+  const fz = await waehlen(page, null, { innerhalb: ".kf-item.blau", index: 0 }, 0, { marke: "fp-ereignis-fahrzeug" });
+  const ty = rang < 0 ? { ok: false, grund: `« ${w.typWert} » n est pas dans EREIGNIS_TYPEN` }
+    : await waehlen(page, null, { innerhalb: ".kf-item.blau", index: 1 }, rang, { marke: "fp-ereignis-typ" });
+  const t = await ereignisFormularFuellenRoh(page, { ...w, ohneListen: true });
+  const fahrzeug = fz.ok ? fz.text : null;
+  const typ = ty.ok ? ty.text : null;
+  return { ...t, ok: !!fahrzeug && !!typ && !!t.ok, fahrzeug, typ,
+    grund: !fahrzeug ? `aucune option de vehicule dans la liste${fz.grund ? " : " + fz.grund : ""}`
+      : !typ ? `aucune option de type de rang « ${w.typWert} »${ty.grund ? " : " + ty.grund : ""}` : t.grund };
+}
+
+const ereignisFormularFuellenRoh = (page, { typWert, datum, kosten, beschreibung, ohneListen = false }) => page.evaluate(
+  ({ typWert, datum, kosten, beschreibung, ohneListen }) => {
     const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
     const box = document.querySelector(".kf-item.blau");
     if (!box) return { ok: false, grund: "formulaire introuvable (.kf-item.blau absent)" };
@@ -382,14 +410,14 @@ const ereignisFormularFuellen = (page, { typWert, datum, kosten, beschreibung })
       return true;
     };
     const selects = [...box.querySelectorAll("select")];
-    if (selects.length < 2) return { ok: false, grund: `${selects.length} select(s) dans le formulaire, 2 attendus (Fahrzeug, Ereignistyp)` };
+    if (!ohneListen && selects.length < 2) return { ok: false, grund: `${selects.length} select(s) dans le formulaire, 2 attendus (Fahrzeug, Ereignistyp)` };
     // Le vehicule n est pas ecrit en dur : on prend la PREMIERE option offerte
     // et on relit son libelle — le parc du staging bouge (un autre lot efface
     // des vehicules), un Kennzeichen grave ici serait un faux rouge.
-    const fahrzeug = setSel(selects[0], (o) => !!o.value);
+    const fahrzeug = ohneListen ? "(liste de la maison)" : setSel(selects[0], (o) => !!o.value);
     // La valeur d une option de type est la CLE brute du catalogue
     // (logic.js#EREIGNIS_TYPEN) : elle ne se traduit jamais.
-    const typ = setSel(selects[1], (o) => o.value === typWert);
+    const typ = ohneListen ? "(liste de la maison)" : setSel(selects[1], (o) => o.value === typWert);
     const datumFeld = box.querySelector('input[type="date"]');
     const okDatum = datum ? setTxt(datumFeld, datum) : true;
     const kostenFeld = box.querySelector('input[type="number"]');
@@ -404,7 +432,7 @@ const ereignisFormularFuellen = (page, { typWert, datum, kosten, beschreibung })
         : !typ ? `aucune option de type dont la valeur soit « ${typWert} »`
           : !okText ? "aucun textarea « Beschreibung » dans le formulaire" : undefined,
     };
-  }, { typWert, datum, kosten, beschreibung });
+  }, { typWert, datum, kosten, beschreibung, ohneListen });
 
 /** « Speichern » du formulaire ouvert : `.kf-item.blau .kf-lt-akt button.btn-prim`
  *  (classe, jamais le mot). Rend le rectangle du bouton : un bouton hors ecran
@@ -627,7 +655,26 @@ const versTabelle = (page) => page.evaluate(() => {
   };
 });
 
-const versFormularFuellen = (page, werte) => page.evaluate((w) => {
+// AUDIT DU 08.10.2026 (lot 1) : le Fahrzeug du contrat est une JosanWahl
+// (FuhrparkBereich.jsx l.1883, sans invite : le rang 0 est la premiere
+// plaque, comme la premiere option a valeur d avant). A la CREATION il se
+// choisit d abord par waehlen() ; les champs suivent dans l ancien poseur,
+// qui ne touche plus la liste.
+async function versFormularFuellen(page, werte) {
+  const w = werte || {};
+  if (!w.fahrzeugWaehlen) return versFormularFuellenRoh(page, w);
+  const hauswahl = await page.evaluate(() => {
+    const box = document.querySelector(".kf-item.blau");
+    return !!(box && !box.querySelector("select") && box.querySelector(".jw-knopf"));
+  });
+  if (!hauswahl) return versFormularFuellenRoh(page, w);
+  const fz = await waehlen(page, null, { innerhalb: ".kf-item.blau", index: 0 }, 0, { marke: "fp-vers-fahrzeug" });
+  const r = await versFormularFuellenRoh(page, { ...w, fahrzeugWaehlen: false });
+  if (!fz.ok) return { ...r, ok: false, fahrzeug: null, grund: `aucune option de vehicule dans la liste : ${fz.grund}` };
+  return { ...r, fahrzeug: fz.text };
+}
+
+const versFormularFuellenRoh = (page, werte) => page.evaluate((w) => {
   const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
   const box = document.querySelector(".kf-item.blau");
   if (!box) return { ok: false, grund: "formulaire introuvable (.kf-item.blau absent)" };

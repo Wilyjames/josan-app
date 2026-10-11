@@ -250,8 +250,22 @@ const uhrQuelle = (offsetMs) => `(() => {
   __josanUhrDate.parse = RealDate.parse; __josanUhrDate.UTC = RealDate.UTC;
   Object.defineProperty(__josanUhrDate, "name", { value: "Date" });
   window.Date = __josanUhrDate;
+  // 09.10.2026 (LAUF 3, jour 1) : UN SAUT D HORLOGE N EST PAS UNE INACTIVITE.
+  // Le garde de session de l app (SitzungsWache, clause 395 : 25 min sans
+  // geste, puis deconnexion) vit dans le morceau App-*.js, donc il lit l heure
+  // FEINTE. rz-ma-schicht pose l heure de 06:00 a 13:00 sans aucun geste
+  // entre les deux : au battement suivant (5 s), le garde voyait sept heures
+  // d inactivite et deconnectait (signOut local) ; les lectures en vol
+  // repartaient sans jeton et rendaient 401, puis l ecran de connexion.
+  // Trois Mitarbeiter sur trois. Poser l heure, c est faire venir la personne
+  // a cette heure-la : on le signale comme le ferait son doigt, par un
+  // pointerdown sur window (le garde ecoute window). Un evenement emis sur
+  // window ne descend pas au document : la Sentinelle (fenetre de chargement)
+  // et la cloche, qui ecoutent le document, ne le voient pas. Un clic pose par le DOM
+  // (.click()) n emet aucun pointerdown : sans cette ligne, aucun geste de
+  // recette ne compte comme une presence.
   window.__josanUhr = {
-    setzen: (iso) => { offset = new RealDate(iso).getTime() - RealDate.now(); try { sessionStorage.setItem("__josanUhrZiel", iso); } catch (e) {} return offset; },
+    setzen: (iso) => { offset = new RealDate(iso).getTime() - RealDate.now(); try { sessionStorage.setItem("__josanUhrZiel", iso); } catch (e) {} try { window.dispatchEvent(new Event("pointerdown")); } catch (e) {} return offset; },
     offset: () => offset, echt: () => RealDate.now(), ziel: () => new RealDate(RealDate.now() + offset).toISOString(),
   };
 })();`;

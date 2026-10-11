@@ -176,6 +176,9 @@ describe("S94 · la coupure se DÉPOSE — cellule « Backup (coupure) » du tab
     for (const k of Object.keys(MEM)) delete MEM[k];
   });
 
+  // LAUF 4, K0 (11.10.2026) : ce cas met ~21,5 s sur cette machine (sammleBackup
+  // relit beaucoup de cles) ; le delai par defaut de vitest (20000ms) le coupe
+  // avant la fin, pas une faute du banc ni de l app. Delai propre au cas.
   it("10:01 la platte est pleine — la coupure survit au toast : elle NOMME l'étape, ce qui est écrit et ce qui reste", async () => {
     const photo = await sammleBackup();
     LAGER = new Map();
@@ -223,7 +226,7 @@ describe("S94 · la coupure se DÉPOSE — cellule « Backup (coupure) » du tab
     const log = await sGet(EVENTLOG_KEY, []);
     expect(log.some((e) => e && e.aktion === "backup_wiederhergestellt"),
       "la reprise a sa ligne").toBe(true);
-  });
+  }, 40000);
 
   it("l'accusé de lecture efface le bandeau et ne répare RIEN d'autre", async () => {
     const photo = await sammleBackup();
