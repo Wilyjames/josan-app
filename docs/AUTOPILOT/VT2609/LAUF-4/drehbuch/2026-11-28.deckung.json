@@ -31,6 +31,90 @@
    "text": "Administrator ouvre l'écran « Koordination » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-11-28|k10-verwaltung-dokumentation#deckung",
+   "tag": "2026-11-28",
+   "uhr": "2026-11-28T09:12",
+   "akteur": {
+    "profil": "verwaltung",
+    "konto": "p-rolle-verwaltung"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#verwaltung/menue/dokumentation",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "verwaltung",
+     "schirm": "dokumentation",
+     "anker": "dokumentation"
+    }
+   ],
+   "deckt": [
+    "ansicht:dokumentation"
+   ],
+   "kontrollen": [],
+   "text": "Verwaltung ouvre l'écran « Dokumentation » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-11-28|k10-teamleiter-ziele#deckung",
+   "tag": "2026-11-28",
+   "uhr": "2026-11-28T09:48",
+   "akteur": {
+    "profil": "teamleiter",
+    "konto": "p-rolle-teamleiter"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#teamleiter/menue/ziele",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "teamleiter",
+     "schirm": "ziele",
+     "anker": "ziele"
+    }
+   ],
+   "deckt": [
+    "ansicht:ziele"
+   ],
+   "kontrollen": [],
+   "text": "Teamleiter ouvre l'écran « Ziele » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-11-28|k10-lohn-durchfuehrung#deckung",
+   "tag": "2026-11-28",
+   "uhr": "2026-11-28T10:06",
+   "akteur": {
+    "profil": "lohn",
+    "konto": "p-rolle-lohn"
+   },
+   "quelle": "deckung",
+   "herkunft": "releve/lohn.json#menue/durchfuehrung",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "lohn",
+     "schirm": "durchfuehrung",
+     "anker": "durchfuehrung"
+    }
+   ],
+   "deckt": [
+    "ansicht:durchfuehrung"
+   ],
+   "kontrollen": [],
+   "text": "Lohnbuchhaltung ouvre l'écran « Durchführung » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
    "id": "2026-11-28|k10-master-fzzuord#deckung",
    "tag": "2026-11-28",
    "uhr": "2026-11-28T10:24",
@@ -57,6 +141,174 @@
    ],
    "kontrollen": [],
    "text": "Administrator ouvre l'écran « Auto ↔ Mitarbeiter » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-11-28|k10-teamleiter-abwesenheiten#deckung",
+   "tag": "2026-11-28",
+   "uhr": "2026-11-28T11:54",
+   "akteur": {
+    "profil": "teamleiter",
+    "konto": "p-rolle-teamleiter"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#teamleiter/menue/abwesenheiten",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "teamleiter",
+     "schirm": "abwesenheiten",
+     "anker": "abwesenheiten"
+    }
+   ],
+   "deckt": [
+    "ansicht:abwesenheiten"
+   ],
+   "kontrollen": [],
+   "text": "Teamleiter ouvre l'écran « Abwesenheiten » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-11-28|k10-gf-lage#deckung",
+   "tag": "2026-11-28",
+   "uhr": "2026-11-28T12:30",
+   "akteur": {
+    "profil": "gf",
+    "konto": "p-rolle-chefin"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#gf/menue/lage",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "gf",
+     "schirm": "lage",
+     "anker": "lage"
+    }
+   ],
+   "deckt": [
+    "ansicht:lage"
+   ],
+   "kontrollen": [],
+   "text": "Geschäftsführung ouvre l'écran « Lage » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-11-28|k10-einsatzleiter-wa#deckung",
+   "tag": "2026-11-28",
+   "uhr": "2026-11-28T14:00",
+   "akteur": {
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#einsatzleiter/menue/wa",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "wa",
+     "anker": "wa"
+    }
+   ],
+   "deckt": [
+    "ansicht:wa"
+   ],
+   "kontrollen": [],
+   "text": "Einsatzleitung ouvre l'écran « WhatsApp » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-11-28|k10-gf-wa#deckung",
+   "tag": "2026-11-28",
+   "uhr": "2026-11-28T14:36",
+   "akteur": {
+    "profil": "gf",
+    "konto": "p-rolle-chefin"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#gf/menue/wa",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "gf",
+     "schirm": "wa",
+     "anker": "wa"
+    }
+   ],
+   "deckt": [
+    "ansicht:wa"
+   ],
+   "kontrollen": [],
+   "text": "Geschäftsführung ouvre l'écran « WhatsApp » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-11-28|k10-verwaltung-lage#deckung",
+   "tag": "2026-11-28",
+   "uhr": "2026-11-28T16:06",
+   "akteur": {
+    "profil": "verwaltung",
+    "konto": "p-rolle-verwaltung"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#verwaltung/menue/lage",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "verwaltung",
+     "schirm": "lage",
+     "anker": "lage"
+    }
+   ],
+   "deckt": [
+    "ansicht:lage"
+   ],
+   "kontrollen": [],
+   "text": "Verwaltung ouvre l'écran « Lage » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-11-28|k10-gf-urlaubverw#deckung",
+   "tag": "2026-11-28",
+   "uhr": "2026-11-28T16:42",
+   "akteur": {
+    "profil": "gf",
+    "konto": "p-rolle-chefin"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#gf/menue/urlaubverw",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "gf",
+     "schirm": "urlaubverw",
+     "anker": "urlaubverw"
+    }
+   ],
+   "deckt": [
+    "ansicht:urlaubverw"
+   ],
+   "kontrollen": [],
+   "text": "Geschäftsführung ouvre l'écran « Urlaub » et en consulte le contenu (relevé K10, économie)."
   }
  ]
 }

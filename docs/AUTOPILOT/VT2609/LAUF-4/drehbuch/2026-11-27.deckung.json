@@ -31,6 +31,90 @@
    "text": "Administrator ouvre l'écran « Berichte » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-11-27|k10-verwaltung-abweichungen#deckung",
+   "tag": "2026-11-27",
+   "uhr": "2026-11-27T09:06",
+   "akteur": {
+    "profil": "verwaltung",
+    "konto": "p-rolle-verwaltung"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#verwaltung/menue/abweichungen",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "verwaltung",
+     "schirm": "abweichungen",
+     "anker": "abweichungen"
+    }
+   ],
+   "deckt": [
+    "ansicht:abweichungen"
+   ],
+   "kontrollen": [],
+   "text": "Verwaltung ouvre l'écran « Abweichungen & Maßnahmen » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-11-27|k10-teamleiter-assistent#deckung",
+   "tag": "2026-11-27",
+   "uhr": "2026-11-27T09:42",
+   "akteur": {
+    "profil": "teamleiter",
+    "konto": "p-rolle-teamleiter"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#teamleiter/menue/assistent",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "teamleiter",
+     "schirm": "assistent",
+     "anker": "assistent"
+    }
+   ],
+   "deckt": [
+    "ansicht:assistent"
+   ],
+   "kontrollen": [],
+   "text": "Teamleiter ouvre l'écran « Josan-Assistent » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-11-27|k10-lohn-unbest#deckung",
+   "tag": "2026-11-27",
+   "uhr": "2026-11-27T10:00",
+   "akteur": {
+    "profil": "lohn",
+    "konto": "p-rolle-lohn"
+   },
+   "quelle": "deckung",
+   "herkunft": "releve/lohn.json#menue/unbest",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "lohn",
+     "schirm": "unbest",
+     "anker": "unbest"
+    }
+   ],
+   "deckt": [
+    "ansicht:unbest"
+   ],
+   "kontrollen": [],
+   "text": "Lohnbuchhaltung ouvre l'écran « Bestätigungen » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
    "id": "2026-11-27|k10-master-fzliste#deckung",
    "tag": "2026-11-27",
    "uhr": "2026-11-27T10:18",
@@ -59,6 +143,34 @@
    "text": "Administrator ouvre l'écran « Fahrzeugliste » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-11-27|k10-teamleiter-antr#deckung",
+   "tag": "2026-11-27",
+   "uhr": "2026-11-27T11:48",
+   "akteur": {
+    "profil": "teamleiter",
+    "konto": "p-rolle-teamleiter"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#teamleiter/menue/antr",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "teamleiter",
+     "schirm": "antr",
+     "anker": "antr"
+    }
+   ],
+   "deckt": [
+    "ansicht:antr"
+   ],
+   "kontrollen": [],
+   "text": "Teamleiter ouvre l'écran « Anträge » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
    "id": "2026-11-27|k10-master-konto#deckung",
    "tag": "2026-11-27",
    "uhr": "2026-11-27T12:24",
@@ -85,6 +197,118 @@
    ],
    "kontrollen": [],
    "text": "Administrator ouvre l'écran « Mein Konto » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-11-27|k10-einsatzleiter-notation#deckung",
+   "tag": "2026-11-27",
+   "uhr": "2026-11-27T13:54",
+   "akteur": {
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#einsatzleiter/menue/notation",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "notation",
+     "anker": "notation"
+    }
+   ],
+   "deckt": [
+    "ansicht:notation"
+   ],
+   "kontrollen": [],
+   "text": "Einsatzleitung ouvre l'écran « Notation & Stellungnahme » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-11-27|k10-gf-ln#deckung",
+   "tag": "2026-11-27",
+   "uhr": "2026-11-27T14:30",
+   "akteur": {
+    "profil": "gf",
+    "konto": "p-rolle-chefin"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#gf/menue/ln",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "gf",
+     "schirm": "ln",
+     "anker": "ln"
+    }
+   ],
+   "deckt": [
+    "ansicht:ln"
+   ],
+   "kontrollen": [],
+   "text": "Geschäftsführung ouvre l'écran « Leistungsnachweise » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-11-27|k10-einsatzleiter-showroom#deckung",
+   "tag": "2026-11-27",
+   "uhr": "2026-11-27T16:00",
+   "akteur": {
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#einsatzleiter/menue/showroom",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "showroom",
+     "anker": "showroom"
+    }
+   ],
+   "deckt": [
+    "ansicht:showroom"
+   ],
+   "kontrollen": [],
+   "text": "Einsatzleitung ouvre l'écran « Showroom » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-11-27|k10-gf-schulungen#deckung",
+   "tag": "2026-11-27",
+   "uhr": "2026-11-27T16:36",
+   "akteur": {
+    "profil": "gf",
+    "konto": "p-rolle-chefin"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#gf/menue/schulungen",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "gf",
+     "schirm": "schulungen",
+     "anker": "schulungen"
+    }
+   ],
+   "deckt": [
+    "ansicht:schulungen"
+   ],
+   "kontrollen": [],
+   "text": "Geschäftsführung ouvre l'écran « Schulungen » et en consulte le contenu (relevé K10, économie)."
   }
  ]
 }

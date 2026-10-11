@@ -3,6 +3,90 @@
  "quelle": "deckung",
  "gesten": [
   {
+   "id": "2026-12-12|k10-verwaltung-fzkosten#deckung",
+   "tag": "2026-12-12",
+   "uhr": "2026-12-12T08:30",
+   "akteur": {
+    "profil": "verwaltung",
+    "konto": "p-rolle-verwaltung"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#verwaltung/menue/fzkosten",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "verwaltung",
+     "schirm": "fzkosten",
+     "anker": "fzkosten"
+    }
+   ],
+   "deckt": [
+    "ansicht:fzkosten"
+   ],
+   "kontrollen": [],
+   "text": "Verwaltung ouvre l'écran « Kfz-Kosten » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-12-12|k10-gf-auditmappe#deckung",
+   "tag": "2026-12-12",
+   "uhr": "2026-12-12T09:06",
+   "akteur": {
+    "profil": "gf",
+    "konto": "p-rolle-chefin"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#gf/menue/auditmappe",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "gf",
+     "schirm": "auditmappe",
+     "anker": "auditmappe"
+    }
+   ],
+   "deckt": [
+    "ansicht:auditmappe"
+   ],
+   "kontrollen": [],
+   "text": "Geschäftsführung ouvre l'écran « Audit-Mappe » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-12-12|k10-lohn-plan#deckung",
+   "tag": "2026-12-12",
+   "uhr": "2026-12-12T09:24",
+   "akteur": {
+    "profil": "lohn",
+    "konto": "p-rolle-lohn"
+   },
+   "quelle": "deckung",
+   "herkunft": "releve/lohn.json#menue/plan",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "lohn",
+     "schirm": "plan",
+     "anker": "plan"
+    }
+   ],
+   "deckt": [
+    "ansicht:plan"
+   ],
+   "kontrollen": [],
+   "text": "Lohnbuchhaltung ouvre l'écran « Wochenplan » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
    "id": "2026-12-12|k10-master-msgs#deckung",
    "tag": "2026-12-12",
    "uhr": "2026-12-12T09:42",
@@ -31,6 +115,65 @@
    "text": "Administrator ouvre l'écran « Mitteilungen » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-12|k10-teamleiter-ln#deckung",
+   "tag": "2026-12-12",
+   "uhr": "2026-12-12T11:12",
+   "akteur": {
+    "profil": "teamleiter",
+    "konto": "p-rolle-teamleiter"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#teamleiter/menue/ln",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "teamleiter",
+     "schirm": "ln",
+     "anker": "ln"
+    }
+   ],
+   "deckt": [
+    "ansicht:ln"
+   ],
+   "kontrollen": [],
+   "text": "Teamleiter ouvre l'écran « Leistungsnachweise » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-12-12|k10-lohn-tache-lohn-woche-wochenbilanz#deckung",
+   "tag": "2026-12-12",
+   "uhr": "2026-12-12T11:30",
+   "akteur": {
+    "profil": "lohn",
+    "konto": "p-rolle-lohn"
+   },
+   "quelle": "deckung",
+   "herkunft": "releve/lohn.json#aufgaben/lohn:woche:wochenbilanz",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "lohn",
+     "schirm": "bilanz",
+     "anker": "bilanz"
+    }
+   ],
+   "deckt": [
+    "ansicht:bilanz"
+   ],
+   "kontrollen": [],
+   "aufgabe": [
+    "lohn:woche:wochenbilanz"
+   ],
+   "text": "Lohnbuchhaltung fait : Lire la Wochenbilanz (heures, gens, Einsätze, doubles) et la Wochen-Übersicht pour savoir quelle semaine nourrit quel mois (relevé K10, économie)."
+  },
+  {
    "id": "2026-12-12|k10-master-medizinisch#deckung",
    "tag": "2026-12-12",
    "uhr": "2026-12-12T11:48",
@@ -57,6 +200,118 @@
    ],
    "kontrollen": [],
    "text": "Administrator ouvre l'écran « Medizin. Unterlagen » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-12-12|k10-einsatzleiter-plan#deckung",
+   "tag": "2026-12-12",
+   "uhr": "2026-12-12T13:18",
+   "akteur": {
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#einsatzleiter/menue/plan",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "plan",
+     "anker": "plan"
+    }
+   ],
+   "deckt": [
+    "ansicht:plan"
+   ],
+   "kontrollen": [],
+   "text": "Einsatzleitung ouvre l'écran « Wochenplan » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-12-12|k10-gf-quartal#deckung",
+   "tag": "2026-12-12",
+   "uhr": "2026-12-12T13:54",
+   "akteur": {
+    "profil": "gf",
+    "konto": "p-rolle-chefin"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#gf/menue/quartal",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "gf",
+     "schirm": "quartal",
+     "anker": "quartal"
+    }
+   ],
+   "deckt": [
+    "ansicht:quartal"
+   ],
+   "kontrollen": [],
+   "text": "Geschäftsführung ouvre l'écran « Wochen-Übersicht » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-12-12|k10-einsatzleiter-fzereignis#deckung",
+   "tag": "2026-12-12",
+   "uhr": "2026-12-12T15:24",
+   "akteur": {
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#einsatzleiter/menue/fzereignis",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "fzereignis",
+     "anker": "fzereignis"
+    }
+   ],
+   "deckt": [
+    "ansicht:fzereignis"
+   ],
+   "kontrollen": [],
+   "text": "Einsatzleitung ouvre l'écran « Ereignisse » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-12-12|k10-gf-fzwartung#deckung",
+   "tag": "2026-12-12",
+   "uhr": "2026-12-12T16:00",
+   "akteur": {
+    "profil": "gf",
+    "konto": "p-rolle-chefin"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#gf/menue/fzwartung",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "gf",
+     "schirm": "fzwartung",
+     "anker": "fzwartung"
+    }
+   ],
+   "deckt": [
+    "ansicht:fzwartung"
+   ],
+   "kontrollen": [],
+   "text": "Geschäftsführung ouvre l'écran « TÜV & Wartung » et en consulte le contenu (relevé K10, économie)."
   }
  ]
 }

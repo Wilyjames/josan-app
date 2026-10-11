@@ -31,6 +31,90 @@
    "text": "Administrator ouvre l'écran « Alle Aufgaben » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-11-29|k10-verwaltung-showroom#deckung",
+   "tag": "2026-11-29",
+   "uhr": "2026-11-29T09:18",
+   "akteur": {
+    "profil": "verwaltung",
+    "konto": "p-rolle-verwaltung"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#verwaltung/menue/showroom",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "verwaltung",
+     "schirm": "showroom",
+     "anker": "showroom"
+    }
+   ],
+   "deckt": [
+    "ansicht:showroom"
+   ],
+   "kontrollen": [],
+   "text": "Verwaltung ouvre l'écran « Showroom » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-11-29|k10-teamleiter-ueberwachung#deckung",
+   "tag": "2026-11-29",
+   "uhr": "2026-11-29T09:54",
+   "akteur": {
+    "profil": "teamleiter",
+    "konto": "p-rolle-teamleiter"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#teamleiter/menue/ueberwachung",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "teamleiter",
+     "schirm": "ueberwachung",
+     "anker": "ueberwachung"
+    }
+   ],
+   "deckt": [
+    "ansicht:ueberwachung"
+   ],
+   "kontrollen": [],
+   "text": "Teamleiter ouvre l'écran « Überwachung » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-11-29|k10-lohn-msgs#deckung",
+   "tag": "2026-11-29",
+   "uhr": "2026-11-29T10:12",
+   "akteur": {
+    "profil": "lohn",
+    "konto": "p-rolle-lohn"
+   },
+   "quelle": "deckung",
+   "herkunft": "releve/lohn.json#menue/msgs",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "lohn",
+     "schirm": "msgs",
+     "anker": "msgs"
+    }
+   ],
+   "deckt": [
+    "ansicht:msgs"
+   ],
+   "kontrollen": [],
+   "text": "Lohnbuchhaltung ouvre l'écran « Mitteilungen » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
    "id": "2026-11-29|k10-master-fzprotokoll#deckung",
    "tag": "2026-11-29",
    "uhr": "2026-11-29T10:30",
@@ -57,6 +141,174 @@
    ],
    "kontrollen": [],
    "text": "Administrator ouvre l'écran « Übergabe-Protokolle » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-11-29|k10-teamleiter-unterkunft#deckung",
+   "tag": "2026-11-29",
+   "uhr": "2026-11-29T12:00",
+   "akteur": {
+    "profil": "teamleiter",
+    "konto": "p-rolle-teamleiter"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#teamleiter/menue/unterkunft",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "teamleiter",
+     "schirm": "unterkunft",
+     "anker": "unterkunft"
+    }
+   ],
+   "deckt": [
+    "ansicht:unterkunft"
+   ],
+   "kontrollen": [],
+   "text": "Teamleiter ouvre l'écran « Unterkunft » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-11-29|k10-gf-assistent#deckung",
+   "tag": "2026-11-29",
+   "uhr": "2026-11-29T12:36",
+   "akteur": {
+    "profil": "gf",
+    "konto": "p-rolle-chefin"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#gf/menue/assistent",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "gf",
+     "schirm": "assistent",
+     "anker": "assistent"
+    }
+   ],
+   "deckt": [
+    "ansicht:assistent"
+   ],
+   "kontrollen": [],
+   "text": "Geschäftsführung ouvre l'écran « Josan-Assistent » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-11-29|k10-einsatzleiter-unbest#deckung",
+   "tag": "2026-11-29",
+   "uhr": "2026-11-29T14:06",
+   "akteur": {
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#einsatzleiter/menue/unbest",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "unbest",
+     "anker": "unbest"
+    }
+   ],
+   "deckt": [
+    "ansicht:unbest"
+   ],
+   "kontrollen": [],
+   "text": "Einsatzleitung ouvre l'écran « Bestätigungen » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-11-29|k10-gf-unbest#deckung",
+   "tag": "2026-11-29",
+   "uhr": "2026-11-29T14:42",
+   "akteur": {
+    "profil": "gf",
+    "konto": "p-rolle-chefin"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#gf/menue/unbest",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "gf",
+     "schirm": "unbest",
+     "anker": "unbest"
+    }
+   ],
+   "deckt": [
+    "ansicht:unbest"
+   ],
+   "kontrollen": [],
+   "text": "Geschäftsführung ouvre l'écran « Bestätigungen » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-11-29|k10-verwaltung-assistent#deckung",
+   "tag": "2026-11-29",
+   "uhr": "2026-11-29T16:12",
+   "akteur": {
+    "profil": "verwaltung",
+    "konto": "p-rolle-verwaltung"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#verwaltung/menue/assistent",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "verwaltung",
+     "schirm": "assistent",
+     "anker": "assistent"
+    }
+   ],
+   "deckt": [
+    "ansicht:assistent"
+   ],
+   "kontrollen": [],
+   "text": "Verwaltung ouvre l'écran « Josan-Assistent » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-11-29|k10-gf-bestaetigungen#deckung",
+   "tag": "2026-11-29",
+   "uhr": "2026-11-29T16:48",
+   "akteur": {
+    "profil": "gf",
+    "konto": "p-rolle-chefin"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#gf/menue/bestaetigungen",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "gf",
+     "schirm": "bestaetigungen",
+     "anker": "bestaetigungen"
+    }
+   ],
+   "deckt": [
+    "ansicht:bestaetigungen"
+   ],
+   "kontrollen": [],
+   "text": "Geschäftsführung ouvre l'écran « Bestätigungen » et en consulte le contenu (relevé K10, économie)."
   }
  ]
 }

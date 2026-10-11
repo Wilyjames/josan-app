@@ -3,6 +3,34 @@
  "quelle": "deckung",
  "gesten": [
   {
+   "id": "2026-12-01|k10-gf-psakleidung#deckung",
+   "tag": "2026-12-01",
+   "uhr": "2026-12-01T08:00",
+   "akteur": {
+    "profil": "gf",
+    "konto": "p-rolle-chefin"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#gf/menue/psakleidung",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "gf",
+     "schirm": "psakleidung",
+     "anker": "psakleidung"
+    }
+   ],
+   "deckt": [
+    "ansicht:psakleidung"
+   ],
+   "kontrollen": [],
+   "text": "Geschäftsführung ouvre l'écran « PSA & Kleidung » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
    "id": "2026-12-01|k10-master-cockpit#deckung",
    "tag": "2026-12-01",
    "uhr": "2026-12-01T08:36",
@@ -31,6 +59,62 @@
    "text": "Administrator ouvre l'écran « Cockpit » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-01|k10-teamleiter-monat#deckung",
+   "tag": "2026-12-01",
+   "uhr": "2026-12-01T10:06",
+   "akteur": {
+    "profil": "teamleiter",
+    "konto": "p-rolle-teamleiter"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#teamleiter/menue/monat",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "teamleiter",
+     "schirm": "monat",
+     "anker": "monat"
+    }
+   ],
+   "deckt": [
+    "ansicht:monat"
+   ],
+   "kontrollen": [],
+   "text": "Teamleiter ouvre l'écran « Monat & Statistik » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-12-01|k10-lohn-abwesenheiten#deckung",
+   "tag": "2026-12-01",
+   "uhr": "2026-12-01T10:24",
+   "akteur": {
+    "profil": "lohn",
+    "konto": "p-rolle-lohn"
+   },
+   "quelle": "deckung",
+   "herkunft": "releve/lohn.json#menue/abwesenheiten",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "lohn",
+     "schirm": "abwesenheiten",
+     "anker": "abwesenheiten"
+    }
+   ],
+   "deckt": [
+    "ansicht:abwesenheiten"
+   ],
+   "kontrollen": [],
+   "text": "Lohnbuchhaltung ouvre l'écran « Abwesenheiten » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
    "id": "2026-12-01|k10-master-fzfuehrerschein#deckung",
    "tag": "2026-12-01",
    "uhr": "2026-12-01T10:42",
@@ -57,6 +141,146 @@
    ],
    "kontrollen": [],
    "text": "Administrator ouvre l'écran « Führerscheine » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-12-01|k10-teamleiter-stamm#deckung",
+   "tag": "2026-12-01",
+   "uhr": "2026-12-01T12:12",
+   "akteur": {
+    "profil": "teamleiter",
+    "konto": "p-rolle-teamleiter"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#teamleiter/menue/stamm",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "teamleiter",
+     "schirm": "stamm",
+     "anker": "stamm"
+    }
+   ],
+   "deckt": [
+    "ansicht:stamm"
+   ],
+   "kontrollen": [],
+   "text": "Teamleiter ouvre l'écran « Stammdaten » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-12-01|k10-gf-berichte#deckung",
+   "tag": "2026-12-01",
+   "uhr": "2026-12-01T12:48",
+   "akteur": {
+    "profil": "gf",
+    "konto": "p-rolle-chefin"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#gf/menue/berichte",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "gf",
+     "schirm": "berichte",
+     "anker": "berichte"
+    }
+   ],
+   "deckt": [
+    "ansicht:berichte"
+   ],
+   "kontrollen": [],
+   "text": "Geschäftsführung ouvre l'écran « Berichte » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-12-01|k10-einsatzleiter-abwesenheiten#deckung",
+   "tag": "2026-12-01",
+   "uhr": "2026-12-01T14:18",
+   "akteur": {
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#einsatzleiter/menue/abwesenheiten",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "abwesenheiten",
+     "anker": "abwesenheiten"
+    }
+   ],
+   "deckt": [
+    "ansicht:abwesenheiten"
+   ],
+   "kontrollen": [],
+   "text": "Einsatzleitung ouvre l'écran « Abwesenheiten » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-12-01|k10-gf-antr#deckung",
+   "tag": "2026-12-01",
+   "uhr": "2026-12-01T14:54",
+   "akteur": {
+    "profil": "gf",
+    "konto": "p-rolle-chefin"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#gf/menue/antr",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "gf",
+     "schirm": "antr",
+     "anker": "antr"
+    }
+   ],
+   "deckt": [
+    "ansicht:antr"
+   ],
+   "kontrollen": [],
+   "text": "Geschäftsführung ouvre l'écran « Anträge » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-12-01|k10-verwaltung-plan#deckung",
+   "tag": "2026-12-01",
+   "uhr": "2026-12-01T16:24",
+   "akteur": {
+    "profil": "verwaltung",
+    "konto": "p-rolle-verwaltung"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#verwaltung/menue/plan",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "verwaltung",
+     "schirm": "plan",
+     "anker": "plan"
+    }
+   ],
+   "deckt": [
+    "ansicht:plan"
+   ],
+   "kontrollen": [],
+   "text": "Verwaltung ouvre l'écran « Wochenplan » et en consulte le contenu (relevé K10, économie)."
   }
  ]
 }

@@ -3,6 +3,90 @@
  "quelle": "deckung",
  "gesten": [
   {
+   "id": "2026-12-14|k10-verwaltung-urlaubverw#deckung",
+   "tag": "2026-12-14",
+   "uhr": "2026-12-14T08:42",
+   "akteur": {
+    "profil": "verwaltung",
+    "konto": "p-rolle-verwaltung"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#verwaltung/menue/urlaubverw",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "verwaltung",
+     "schirm": "urlaubverw",
+     "anker": "urlaubverw"
+    }
+   ],
+   "deckt": [
+    "ansicht:urlaubverw"
+   ],
+   "kontrollen": [],
+   "text": "Verwaltung ouvre l'écran « Urlaub » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-12-14|k10-gf-verlauf#deckung",
+   "tag": "2026-12-14",
+   "uhr": "2026-12-14T09:18",
+   "akteur": {
+    "profil": "gf",
+    "konto": "p-rolle-chefin"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#gf/menue/verlauf",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "gf",
+     "schirm": "verlauf",
+     "anker": "verlauf"
+    }
+   ],
+   "deckt": [
+    "ansicht:verlauf"
+   ],
+   "kontrollen": [],
+   "text": "Geschäftsführung ouvre l'écran « Verlauf (wer hat was getan) » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-12-14|k10-lohn-bilanz#deckung",
+   "tag": "2026-12-14",
+   "uhr": "2026-12-14T09:36",
+   "akteur": {
+    "profil": "lohn",
+    "konto": "p-rolle-lohn"
+   },
+   "quelle": "deckung",
+   "herkunft": "releve/lohn.json#menue/bilanz",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "lohn",
+     "schirm": "bilanz",
+     "anker": "bilanz"
+    }
+   ],
+   "deckt": [
+    "ansicht:bilanz"
+   ],
+   "kontrollen": [],
+   "text": "Lohnbuchhaltung ouvre l'écran « Wochenbilanz » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
    "id": "2026-12-14|k10-master-abwesenheiten#deckung",
    "tag": "2026-12-14",
    "uhr": "2026-12-14T09:54",
@@ -31,6 +115,65 @@
    "text": "Administrator ouvre l'écran « Abwesenheiten » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-14|k10-teamleiter-wa#deckung",
+   "tag": "2026-12-14",
+   "uhr": "2026-12-14T11:24",
+   "akteur": {
+    "profil": "teamleiter",
+    "konto": "p-rolle-teamleiter"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#teamleiter/menue/wa",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "teamleiter",
+     "schirm": "wa",
+     "anker": "wa"
+    }
+   ],
+   "deckt": [
+    "ansicht:wa"
+   ],
+   "kontrollen": [],
+   "text": "Teamleiter ouvre l'écran « WhatsApp » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-12-14|k10-lohn-tache-lohn-monat-lohnabrechnungen-hochladen#deckung",
+   "tag": "2026-12-14",
+   "uhr": "2026-12-14T11:42",
+   "akteur": {
+    "profil": "lohn",
+    "konto": "p-rolle-lohn"
+   },
+   "quelle": "deckung",
+   "herkunft": "releve/lohn.json#aufgaben/lohn:monat:lohnabrechnungen-hochladen",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "lohn",
+     "schirm": "lohn",
+     "anker": "lohn"
+    }
+   ],
+   "deckt": [
+    "ansicht:lohn"
+   ],
+   "kontrollen": [],
+   "aufgabe": [
+    "lohn:monat:lohnabrechnungen-hochladen"
+   ],
+   "text": "Lohnbuchhaltung fait : Déposer la Lohnabrechnung PDF de chaque homme pour le mois : il est prévenu par une cloche et la lit dans son profil (relevé K10, économie)."
+  },
+  {
    "id": "2026-12-14|k10-master-qmcockpit#deckung",
    "tag": "2026-12-14",
    "uhr": "2026-12-14T12:00",
@@ -57,6 +200,118 @@
    ],
    "kontrollen": [],
    "text": "Administrator ouvre l'écran « QM-Übersicht » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-12-14|k10-einsatzleiter-bilanz#deckung",
+   "tag": "2026-12-14",
+   "uhr": "2026-12-14T13:30",
+   "akteur": {
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#einsatzleiter/menue/bilanz",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "bilanz",
+     "anker": "bilanz"
+    }
+   ],
+   "deckt": [
+    "ansicht:bilanz"
+   ],
+   "kontrollen": [],
+   "text": "Einsatzleitung ouvre l'écran « Wochenbilanz » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-12-14|k10-gf-datencenter#deckung",
+   "tag": "2026-12-14",
+   "uhr": "2026-12-14T14:06",
+   "akteur": {
+    "profil": "gf",
+    "konto": "p-rolle-chefin"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#gf/menue/datencenter",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "gf",
+     "schirm": "datencenter",
+     "anker": "datencenter"
+    }
+   ],
+   "deckt": [
+    "ansicht:datencenter"
+   ],
+   "kontrollen": [],
+   "text": "Geschäftsführung ouvre l'écran « Datencenter » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-12-14|k10-einsatzleiter-lohnauto#deckung",
+   "tag": "2026-12-14",
+   "uhr": "2026-12-14T15:36",
+   "akteur": {
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#einsatzleiter/menue/lohnauto",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "lohnauto",
+     "anker": "lohnauto"
+    }
+   ],
+   "deckt": [
+    "ansicht:lohnauto"
+   ],
+   "kontrollen": [],
+   "text": "Einsatzleitung ouvre l'écran « Lohn (automatisch) » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-12-14|k10-gf-fzfahrten#deckung",
+   "tag": "2026-12-14",
+   "uhr": "2026-12-14T16:12",
+   "akteur": {
+    "profil": "gf",
+    "konto": "p-rolle-chefin"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#gf/menue/fzfahrten",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "gf",
+     "schirm": "fzfahrten",
+     "anker": "fzfahrten"
+    }
+   ],
+   "deckt": [
+    "ansicht:fzfahrten"
+   ],
+   "kontrollen": [],
+   "text": "Geschäftsführung ouvre l'écran « Fahrten je Fahrzeug » et en consulte le contenu (relevé K10, économie)."
   }
  ]
 }

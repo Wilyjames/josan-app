@@ -3,6 +3,62 @@
  "quelle": "deckung",
  "gesten": [
   {
+   "id": "2026-12-08|k10-verwaltung-abwesenheiten#deckung",
+   "tag": "2026-12-08",
+   "uhr": "2026-12-08T08:06",
+   "akteur": {
+    "profil": "verwaltung",
+    "konto": "p-rolle-verwaltung"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#verwaltung/menue/abwesenheiten",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "verwaltung",
+     "schirm": "abwesenheiten",
+     "anker": "abwesenheiten"
+    }
+   ],
+   "deckt": [
+    "ansicht:abwesenheiten"
+   ],
+   "kontrollen": [],
+   "text": "Verwaltung ouvre l'écran « Abwesenheiten » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-12-08|k10-gf-stamm#deckung",
+   "tag": "2026-12-08",
+   "uhr": "2026-12-08T08:42",
+   "akteur": {
+    "profil": "gf",
+    "konto": "p-rolle-chefin"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#gf/menue/stamm",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "gf",
+     "schirm": "stamm",
+     "anker": "stamm"
+    }
+   ],
+   "deckt": [
+    "ansicht:stamm"
+   ],
+   "kontrollen": [],
+   "text": "Geschäftsführung ouvre l'écran « Stammdaten » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
    "id": "2026-12-08|k10-master-ln#deckung",
    "tag": "2026-12-08",
    "uhr": "2026-12-08T09:18",
@@ -31,6 +87,65 @@
    "text": "Administrator ouvre l'écran « Leistungsnachweise » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-08|k10-teamleiter-datencenter#deckung",
+   "tag": "2026-12-08",
+   "uhr": "2026-12-08T10:48",
+   "akteur": {
+    "profil": "teamleiter",
+    "konto": "p-rolle-teamleiter"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#teamleiter/menue/datencenter",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "teamleiter",
+     "schirm": "datencenter",
+     "anker": "datencenter"
+    }
+   ],
+   "deckt": [
+    "ansicht:datencenter"
+   ],
+   "kontrollen": [],
+   "text": "Teamleiter ouvre l'écran « Datencenter » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-12-08|k10-lohn-tache-lohn-tag-lage-ist-abweichung#deckung",
+   "tag": "2026-12-08",
+   "uhr": "2026-12-08T11:06",
+   "akteur": {
+    "profil": "lohn",
+    "konto": "p-rolle-lohn"
+   },
+   "quelle": "deckung",
+   "herkunft": "releve/lohn.json#aufgaben/lohn:tag:lage-ist-abweichung",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "lohn",
+     "schirm": "lage",
+     "anker": "lage"
+    }
+   ],
+   "deckt": [
+    "ansicht:lage"
+   ],
+   "kontrollen": [],
+   "aufgabe": [
+    "lohn:tag:lage-ist-abweichung"
+   ],
+   "text": "Lohnbuchhaltung fait : Lire dans la Lage les faits du Lohn (Ist-Stunden weichen vom Plan ab, Monat lässt sich nicht abschließen) et ouvrir le Lohn-Monat qui les traite (relevé K10, économie)."
+  },
+  {
    "id": "2026-12-08|k10-master-dokumente#deckung",
    "tag": "2026-12-08",
    "uhr": "2026-12-08T11:24",
@@ -57,6 +172,118 @@
    ],
    "kontrollen": [],
    "text": "Administrator ouvre l'écran « Dokumente & Scheine » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-12-08|k10-einsatzleiter-lage#deckung",
+   "tag": "2026-12-08",
+   "uhr": "2026-12-08T12:54",
+   "akteur": {
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#einsatzleiter/menue/lage",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "lage",
+     "anker": "lage"
+    }
+   ],
+   "deckt": [
+    "ansicht:lage"
+   ],
+   "kontrollen": [],
+   "text": "Einsatzleitung ouvre l'écran « Lage » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-12-08|k10-gf-statzuord#deckung",
+   "tag": "2026-12-08",
+   "uhr": "2026-12-08T13:30",
+   "akteur": {
+    "profil": "gf",
+    "konto": "p-rolle-chefin"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#gf/menue/statzuord",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "gf",
+     "schirm": "statzuord",
+     "anker": "statzuord"
+    }
+   ],
+   "deckt": [
+    "ansicht:statzuord"
+   ],
+   "kontrollen": [],
+   "text": "Geschäftsführung ouvre l'écran « Kosten-Zuordnung » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-12-08|k10-einsatzleiter-fzpostfach#deckung",
+   "tag": "2026-12-08",
+   "uhr": "2026-12-08T15:00",
+   "akteur": {
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#einsatzleiter/menue/fzpostfach",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "fzpostfach",
+     "anker": "fzpostfach"
+    }
+   ],
+   "deckt": [
+    "ansicht:fzpostfach"
+   ],
+   "kontrollen": [],
+   "text": "Einsatzleitung ouvre l'écran « Fahrzeugpostfach » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-12-08|k10-gf-fzprotokoll#deckung",
+   "tag": "2026-12-08",
+   "uhr": "2026-12-08T15:36",
+   "akteur": {
+    "profil": "gf",
+    "konto": "p-rolle-chefin"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#gf/menue/fzprotokoll",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "gf",
+     "schirm": "fzprotokoll",
+     "anker": "fzprotokoll"
+    }
+   ],
+   "deckt": [
+    "ansicht:fzprotokoll"
+   ],
+   "kontrollen": [],
+   "text": "Geschäftsführung ouvre l'écran « Übergabe-Protokolle » et en consulte le contenu (relevé K10, économie)."
   }
  ]
 }

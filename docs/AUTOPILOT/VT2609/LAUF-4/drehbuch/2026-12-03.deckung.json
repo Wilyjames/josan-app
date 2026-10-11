@@ -3,6 +3,34 @@
  "quelle": "deckung",
  "gesten": [
   {
+   "id": "2026-12-03|k10-gf-lohnauto#deckung",
+   "tag": "2026-12-03",
+   "uhr": "2026-12-03T08:12",
+   "akteur": {
+    "profil": "gf",
+    "konto": "p-rolle-chefin"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#gf/menue/lohnauto",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "gf",
+     "schirm": "lohnauto",
+     "anker": "lohnauto"
+    }
+   ],
+   "deckt": [
+    "ansicht:lohnauto"
+   ],
+   "kontrollen": [],
+   "text": "Geschäftsführung ouvre l'écran « Lohn (automatisch) » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
    "id": "2026-12-03|k10-master-statkosten#deckung",
    "tag": "2026-12-03",
    "uhr": "2026-12-03T08:48",
@@ -31,6 +59,62 @@
    "text": "Administrator ouvre l'écran « Kostenmodell » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-03|k10-teamleiter-rentab#deckung",
+   "tag": "2026-12-03",
+   "uhr": "2026-12-03T10:18",
+   "akteur": {
+    "profil": "teamleiter",
+    "konto": "p-rolle-teamleiter"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#teamleiter/menue/rentab",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "teamleiter",
+     "schirm": "rentab",
+     "anker": "rentab"
+    }
+   ],
+   "deckt": [
+    "ansicht:rentab"
+   ],
+   "kontrollen": [],
+   "text": "Teamleiter ouvre l'écran « Rentabilität je Baustelle » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-12-03|k10-lohn-lohn#deckung",
+   "tag": "2026-12-03",
+   "uhr": "2026-12-03T10:36",
+   "akteur": {
+    "profil": "lohn",
+    "konto": "p-rolle-lohn"
+   },
+   "quelle": "deckung",
+   "herkunft": "releve/lohn.json#menue/lohn",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "lohn",
+     "schirm": "lohn",
+     "anker": "lohn"
+    }
+   ],
+   "deckt": [
+    "ansicht:lohn"
+   ],
+   "kontrollen": [],
+   "text": "Lohnbuchhaltung ouvre l'écran « Lohnabrechnungen » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
    "id": "2026-12-03|k10-master-fzwartung#deckung",
    "tag": "2026-12-03",
    "uhr": "2026-12-03T10:54",
@@ -57,6 +141,146 @@
    ],
    "kontrollen": [],
    "text": "Administrator ouvre l'écran « TÜV & Wartung » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-12-03|k10-teamleiter-abweichungen#deckung",
+   "tag": "2026-12-03",
+   "uhr": "2026-12-03T12:24",
+   "akteur": {
+    "profil": "teamleiter",
+    "konto": "p-rolle-teamleiter"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#teamleiter/menue/abweichungen",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "teamleiter",
+     "schirm": "abweichungen",
+     "anker": "abweichungen"
+    }
+   ],
+   "deckt": [
+    "ansicht:abweichungen"
+   ],
+   "kontrollen": [],
+   "text": "Teamleiter ouvre l'écran « Abweichungen & Maßnahmen » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-12-03|k10-gf-todosall#deckung",
+   "tag": "2026-12-03",
+   "uhr": "2026-12-03T13:00",
+   "akteur": {
+    "profil": "gf",
+    "konto": "p-rolle-chefin"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#gf/menue/todosall",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "gf",
+     "schirm": "todosall",
+     "anker": "todosall"
+    }
+   ],
+   "deckt": [
+    "ansicht:todosall"
+   ],
+   "kontrollen": [],
+   "text": "Geschäftsführung ouvre l'écran « Alle Aufgaben » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-12-03|k10-einsatzleiter-unterkunft#deckung",
+   "tag": "2026-12-03",
+   "uhr": "2026-12-03T14:30",
+   "akteur": {
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#einsatzleiter/menue/unterkunft",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "unterkunft",
+     "anker": "unterkunft"
+    }
+   ],
+   "deckt": [
+    "ansicht:unterkunft"
+   ],
+   "kontrollen": [],
+   "text": "Einsatzleitung ouvre l'écran « Unterkunft » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-12-03|k10-gf-todos#deckung",
+   "tag": "2026-12-03",
+   "uhr": "2026-12-03T15:06",
+   "akteur": {
+    "profil": "gf",
+    "konto": "p-rolle-chefin"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#gf/menue/todos",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "gf",
+     "schirm": "todos",
+     "anker": "todos"
+    }
+   ],
+   "deckt": [
+    "ansicht:todos"
+   ],
+   "kontrollen": [],
+   "text": "Geschäftsführung ouvre l'écran « Meine Aufgaben » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-12-03|k10-verwaltung-bilanz#deckung",
+   "tag": "2026-12-03",
+   "uhr": "2026-12-03T16:36",
+   "akteur": {
+    "profil": "verwaltung",
+    "konto": "p-rolle-verwaltung"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#verwaltung/menue/bilanz",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "verwaltung",
+     "schirm": "bilanz",
+     "anker": "bilanz"
+    }
+   ],
+   "deckt": [
+    "ansicht:bilanz"
+   ],
+   "kontrollen": [],
+   "text": "Verwaltung ouvre l'écran « Wochenbilanz » et en consulte le contenu (relevé K10, économie)."
   }
  ]
 }
