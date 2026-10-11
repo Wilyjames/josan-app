@@ -24,7 +24,7 @@
 //
 //  IDEMPOTENT : deux appels rendent le même monde.
 // ============================================================
-import { readFileSync } from "node:fs";
+import { DATENSATZ as SOL_ENTFALTEN } from "./entfalten.js";
 import { MEM, sGet, sSet, setDemo, setGlobalDemo } from "../../../lib/storage.js";
 import { setVerlaufAkteur } from "../../../lib/verlauf.js";
 import { _resetDemo } from "../../../modules/notifications/repository.js";
@@ -38,8 +38,14 @@ import { fuhrparkRepository } from "../../../modules/fuhrpark/repository.js";
 import { unterkunftRepository, unterkunftZuordnungRepository } from "../../../modules/unterkunft/repository.js";
 import { materialRepository } from "../../../modules/material/repository.js";
 
-export const DATENSATZ = JSON.parse(
-  readFileSync(new URL("./datensatz.json", import.meta.url), "utf8"));
+// 11.10.2026 · LAUF 4 — UN SEUL SOL EN MÉMOIRE. Depuis le 08.10, `entfalten.js` lisait
+// datensatz.json de son côté (pour les sondes hors vitest), et ce module du sien : deux objets pour
+// un fichier. La dérivation « ausgleich » remet à zéro les Ausgleich et les deltas dans le
+// calendrier de CE module, puis rejoue le monde par `kalenderEntfalten`, qui lisait L'AUTRE : elle
+// mesurait le monde déjà résolu, trouvait des écarts nuls et ne refermait plus aucune cellule. Les
+// cinq commandes de WELT.md ne re-dérivaient plus l'oracle depuis ce jour-là (mesuré le 11.10 sur
+// origin/v2-socle). Ce module prend donc le sol que `entfalten.js` a lu : un fichier, un objet.
+export const DATENSATZ = SOL_ENTFALTEN;
 /** Le jour par jour des 14 jours — dans le sol, exporté d'ici. */
 export const KALENDER = DATENSATZ.kalender;
 /** Les trois actes du cahier (BB) — le temps métier. */
