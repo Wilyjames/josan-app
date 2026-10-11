@@ -845,12 +845,12 @@
    "text": "M01, sans chantier cette semaine, demande au fil de la Lohnbuchhaltung si son Vorschuss de 300 € est retenu en décembre"
   },
   {
-   "id": "2026-12-16|mitarbeiter|urlaub-antrag|M02#woche3",
+   "id": "2026-12-16|mitarbeiter|urlaub-antrag|M14#woche3",
    "tag": "2026-12-16",
    "uhr": "2026-12-16T07:10",
    "akteur": {
     "profil": "mitarbeiter",
-    "konto": "p-vt2609-m02"
+    "konto": "p-vt2609-m14"
    },
    "quelle": "woche3",
    "herkunft": "K7 woche3",
@@ -858,7 +858,7 @@
    "tor": "abwesenheitTor.erfassen",
    "torOrt": "src/modules/abwesenheit/repository.js:97",
    "eingabe": {
-    "mitarbeiter": "Emre Kaya (M02)",
+    "mitarbeiter": "Stefan Huber (M14)",
     "typ": "urlaub",
     "von": "2026-12-21",
     "bis": "2026-12-31",
@@ -868,7 +868,7 @@
     "ergebnis": "ok",
     "werte": [
      {
-      "was": "Antrag Urlaub M02",
+      "was": "Antrag Urlaub M14",
       "wert": "offen, 21.12 au 31.12, aucun conflit"
      }
     ]
@@ -890,13 +890,13 @@
      "profil": "einsatzleiter",
      "schirm": "abwesenheiten",
      "anker": "abw-volet-uebersicht",
-     "zustand": "Urlaub M02 beantragt"
+     "zustand": "Urlaub M14 beantragt"
     },
     {
      "profil": "verwaltung",
      "schirm": "urlaubverw",
      "anker": "verwaltung-urlaubskonto-bearbeiten",
-     "zustand": "compte de M02 encore inchangé"
+     "zustand": "compte de M14 encore inchangé"
     }
    ],
    "kontrollen": [],
@@ -917,7 +917,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "M02, entre deux chantiers, demande son Urlaub de fin d'année du 21.12 au 31.12"
+   "text": "M14, entre deux chantiers, demande son Urlaub de fin d'année du 21.12 au 31.12"
   },
   {
    "id": "2026-12-16|fuhrpark|fahrzeuge|KA-VT2603#woche3",
@@ -3401,7 +3401,7 @@
    "text": "La Verwaltung relit aux Stammdaten l'arrivée et le départ du 14.12 : même date, même nom que dans le plan et la paie"
   },
   {
-   "id": "2026-12-16|einsatzleiter|urlaub-sehen|M02#woche3",
+   "id": "2026-12-16|einsatzleiter|urlaub-sehen|M14#woche3",
    "tag": "2026-12-16",
    "uhr": "2026-12-16T10:45",
    "akteur": {
@@ -3415,17 +3415,17 @@
    "torOrt": null,
    "eingabe": {
     "schirm": "Anträge",
-    "antrag": "Urlaub Emre Kaya (M02), 21.12 au 31.12"
+    "antrag": "Urlaub Stefan Huber (M14), 21.12 au 31.12"
    },
    "erwartet": {
     "ergebnis": "ok",
     "werte": [
      {
-      "was": "Antrag M02",
+      "was": "Antrag M14",
       "wert": "visible, sans bouton de décision : l'Einsatzleitung ne tranche que les Krankmeldungen"
      },
      {
-      "was": "Plan de M02 du 21.12 au 31.12",
+      "was": "Plan de M14 du 21.12 au 31.12",
       "wert": "aucune Schicht touchée, aucune Einsatz-Freigabe demandée"
      }
     ]
@@ -3450,7 +3450,7 @@
     "funktion:BE|einsatzleiter|einsatzleiter-antr-urlaub-voir"
    ],
    "nach": [
-    "2026-12-16|mitarbeiter|urlaub-antrag|M02#woche3"
+    "2026-12-16|mitarbeiter|urlaub-antrag|M14#woche3"
    ],
    "liens": [
     "abwesenheit › einsatzsteuerung"
@@ -3461,7 +3461,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "L'Einsatzleitung voit la demande d'Urlaub de M02 sans pouvoir la décider, et constate qu'aucune Schicht n'est touchée"
+   "text": "L'Einsatzleitung voit la demande d'Urlaub de M14 sans pouvoir la décider, et constate qu'aucune Schicht n'est touchée"
   },
   {
    "id": "2026-12-16|projektmanager|projekt-personal|B08#woche3",
@@ -4154,73 +4154,6 @@
    "text": "M09, sans chantier cette semaine, lit à la pause la retenue de son Vorschuss : le même montant que la Lohn a coupé"
   },
   {
-   "id": "2026-12-16|mitarbeiter|urlaub-antrag|M13#woche3",
-   "tag": "2026-12-16",
-   "uhr": "2026-12-16T12:20",
-   "akteur": {
-    "profil": "mitarbeiter",
-    "konto": "p-vt2609-m13"
-   },
-   "quelle": "woche3",
-   "herkunft": "K7 woche3",
-   "modul": "abwesenheit",
-   "tor": "abwesenheitTor.erfassen",
-   "torOrt": "src/modules/abwesenheit/repository.js:97",
-   "eingabe": {
-    "mitarbeiter": "Piotr Zieliński (M13)",
-    "typ": "urlaub",
-    "von": "2026-12-21",
-    "bis": "2026-12-31",
-    "notiz": "Jahresende"
-   },
-   "erwartet": {
-    "ergebnis": "ok",
-    "werte": [
-     {
-      "was": "Antrag Urlaub M13",
-      "wert": "offen, 21.12 au 31.12, aucun conflit"
-     }
-    ]
-   },
-   "lesen": [
-    {
-     "profil": "mitarbeiter",
-     "schirm": "ma:antr",
-     "anker": "ma-antrag-urlaub",
-     "zustand": "offen"
-    },
-    {
-     "profil": "gf",
-     "schirm": "antr",
-     "anker": "teamleiter-antrag-urlaub",
-     "zustand": "demande à décider"
-    },
-    {
-     "profil": "einsatzleiter",
-     "schirm": "abwesenheiten",
-     "anker": "abw-volet-uebersicht",
-     "zustand": "Urlaub M13 beantragt"
-    }
-   ],
-   "kontrollen": [],
-   "deckt": [
-    "funktion:BE|mitarbeiter|mitarbeiter-urlaub",
-    "ma-tab:antr",
-    "tor:abwesenheitTor.erfassen"
-   ],
-   "nach": [],
-   "liens": [
-    "abwesenheit › antraege"
-   ],
-   "banc": {
-    "spielbar": true
-   },
-   "ecran": {
-    "spielbar": true
-   },
-   "text": "M13, sans chantier à Saarbrücken, demande lui aussi son Urlaub du 21.12 au 31.12"
-  },
-  {
    "id": "2026-12-16|mitarbeiter|aushang-gelesen|M07#woche3",
    "tag": "2026-12-16",
    "uhr": "2026-12-16T12:30",
@@ -4796,7 +4729,7 @@
    "text": "T10 continue : la Statistik rend la source fuhrpark de décembre, chaque position sur sa Baustelle"
   },
   {
-   "id": "2026-12-16|gf|urlaub-entscheiden|M02#woche3",
+   "id": "2026-12-16|gf|urlaub-entscheiden|M14#woche3",
    "tag": "2026-12-16",
    "uhr": "2026-12-16T14:35",
    "akteur": {
@@ -4809,7 +4742,7 @@
    "tor": "abwesenheitTor.entscheiden",
    "torOrt": "src/modules/abwesenheit/repository.js:132",
    "eingabe": {
-    "antrag": "Urlaub Emre Kaya (M02), 21.12 au 31.12",
+    "antrag": "Urlaub Stefan Huber (M14), 21.12 au 31.12",
     "status": "genehmigt",
     "grund": "Jahresende, kein Einsatz geplant"
    },
@@ -4817,11 +4750,11 @@
     "ergebnis": "ok",
     "werte": [
      {
-      "was": "Antrag M02",
+      "was": "Antrag M14",
       "wert": "genehmigt"
      },
      {
-      "was": "Urlaubskonto M02",
+      "was": "Urlaubskonto M14",
       "wert": "9 jours décomptés (21.12 au 25.12 et 28.12 au 31.12, lundi à vendredi)"
      },
      {
@@ -4865,7 +4798,7 @@
     "tor:abwesenheitTor.entscheiden"
    ],
    "nach": [
-    "2026-12-16|mitarbeiter|urlaub-antrag|M02#woche3"
+    "2026-12-16|mitarbeiter|urlaub-antrag|M14#woche3"
    ],
    "liens": [
     "abwesenheit › verwaltung",
@@ -4878,10 +4811,10 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "La Geschäftsführung accorde l'Urlaub de fin d'année de Emre Kaya (M02) ; le compte de congés se décompte d'un coup"
+   "text": "La Geschäftsführung accorde l'Urlaub de fin d'année de Stefan Huber (M14) ; le compte de congés se décompte d'un coup"
   },
   {
-   "id": "2026-12-16|gf|urlaub-entscheiden|M13#woche3",
+   "id": "2026-12-16|gf|urlaub-entscheiden|M04#woche3",
    "tag": "2026-12-16",
    "uhr": "2026-12-16T14:40",
    "akteur": {
@@ -4894,7 +4827,7 @@
    "tor": "abwesenheitTor.entscheiden",
    "torOrt": "src/modules/abwesenheit/repository.js:132",
    "eingabe": {
-    "antrag": "Urlaub Piotr Zieliński (M13), 21.12 au 31.12",
+    "antrag": "Urlaub Oliver Grant (M04), 21.12 au 31.12",
     "status": "genehmigt",
     "grund": "Jahresende, kein Einsatz geplant"
    },
@@ -4902,11 +4835,11 @@
     "ergebnis": "ok",
     "werte": [
      {
-      "was": "Antrag M13",
+      "was": "Antrag M04",
       "wert": "genehmigt"
      },
      {
-      "was": "Urlaubskonto M13",
+      "was": "Urlaubskonto M04",
       "wert": "9 jours décomptés (21.12 au 25.12 et 28.12 au 31.12, lundi à vendredi)"
      },
      {
@@ -4950,7 +4883,7 @@
     "tor:abwesenheitTor.entscheiden"
    ],
    "nach": [
-    "2026-12-16|mitarbeiter|urlaub-antrag|M13#woche3"
+    "2026-12-12|mitarbeiter|urlaub-antrag|M04#woche3"
    ],
    "liens": [
     "abwesenheit › verwaltung",
@@ -4963,7 +4896,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "La Geschäftsführung accorde l'Urlaub de fin d'année de Piotr Zieliński (M13) ; le compte de congés se décompte d'un coup"
+   "text": "La Geschäftsführung accorde l'Urlaub de fin d'année demandé le 12.12 par Oliver Grant (M04) ; le compte de congés se décompte d'un coup"
   },
   {
    "id": "2026-12-16|lnb|sakra-kanal|B08-M11#woche3",

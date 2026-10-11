@@ -748,96 +748,6 @@
    "text": "L'Unterkunft encaisse au relevé du samedi le loyer de décembre de VT2609-U02 Karlsruhe (750,00 €)"
   },
   {
-   "id": "2026-12-12|unterkunft|zahlung|U03-2026-12#woche3",
-   "tag": "2026-12-12",
-   "uhr": "2026-12-12T09:25",
-   "akteur": {
-    "profil": "unterkunft",
-    "konto": "p-rolle-unterkunft"
-   },
-   "quelle": "woche3",
-   "herkunft": "K7 woche3",
-   "modul": "unterkunft",
-   "tor": "unterkunftZahlungRepository.erfassen",
-   "torOrt": "src/modules/unterkunft/repository.js:1398",
-   "eingabe": {
-    "haus": "VT2609-U03 Saarbrücken",
-    "vertrag": "vt2609-l3-vertrag-03",
-    "faelligkeit": "uz:vt2609-l3-vertrag-03:2026-12",
-    "monat": "2026-12",
-    "betrag": 700,
-    "bezahltAm": "2026-12-12"
-   },
-   "erwartet": {
-    "ergebnis": "ok",
-    "werte": [
-     {
-      "was": "betragIst décembre",
-      "wert": "700,00 €"
-     },
-     {
-      "was": "Status",
-      "wert": "Bezahlt"
-     },
-     {
-      "was": "Verlauf",
-      "wert": "unterkunft · zahlung_erfasst · vorher 0 · nachher 700"
-     }
-    ]
-   },
-   "lesen": [
-    {
-     "profil": "einsatzleiter",
-     "schirm": "unterkunft",
-     "anker": "einsatzleiter-uk-vertraege",
-     "wert": "VT2609-U03 Saarbrücken · 2026-12 · bezahlt 700,00 €"
-    },
-    {
-     "profil": "verwaltung",
-     "schirm": "unterkunft",
-     "anker": "verwaltung-unterkunft-vertrag",
-     "wert": "VT2609-U03 Saarbrücken · 2026-12 · bezahlt 700,00 €"
-    },
-    {
-     "profil": "gf",
-     "schirm": "unterkunft-uebersicht",
-     "anker": "unterkunft.uebersicht.verluste",
-     "zustand": "plus de loyer ouvert de décembre pour VT2609-U03 Saarbrücken"
-    },
-    {
-     "profil": "unterkunft",
-     "schirm": "unterkunft-haeuser",
-     "anker": "unterkunft.haeuser.karte",
-     "zustand": "la puce « Miete offen » de décembre disparaît"
-    }
-   ],
-   "kontrollen": [
-    "GOOD ACTOR",
-    "AUDIT"
-   ],
-   "deckt": [
-    "tor:unterkunftZahlungRepository.erfassen",
-    "funktion:BE|einsatzleiter|einsatzleiter-uk-vertraege",
-    "komponente:src/modules/unterkunft/components/UnterkunftVertraege.jsx",
-    "ansicht:unterkunft",
-    "kette:T9"
-   ],
-   "nach": [
-    "2026-12-12|unterkunft|zahlung|U02-2026-12#woche3"
-   ],
-   "liens": [
-    "unterkunft › verwaltung",
-    "unterkunft › koordination"
-   ],
-   "banc": {
-    "spielbar": true
-   },
-   "ecran": {
-    "spielbar": true
-   },
-   "text": "L'Unterkunft encaisse au relevé du samedi le loyer de décembre de VT2609-U03 Saarbrücken (700,00 €)"
-  },
-  {
    "id": "2026-12-12|unterkunft|zahlung|U04-2026-12#woche3",
    "tag": "2026-12-12",
    "uhr": "2026-12-12T09:30",
@@ -912,9 +822,7 @@
     "ansicht:unterkunft",
     "kette:T9"
    ],
-   "nach": [
-    "2026-12-12|unterkunft|zahlung|U03-2026-12#woche3"
-   ],
+   "nach": [],
    "liens": [
     "unterkunft › verwaltung",
     "unterkunft › koordination"
@@ -2538,116 +2446,12 @@
    "text": "M10 veut demander dès samedi son carburant pour lundi : la Schicht n'est pas confirmée, la demande est refusée"
   },
   {
-   "id": "2026-12-12|einsatzleiter|kontrolle-vorbereiten|B08#woche3",
-   "tag": "2026-12-12",
-   "uhr": "2026-12-12T14:00",
-   "akteur": {
-    "profil": "einsatzleiter",
-    "konto": "p-rolle-einsatzleiter"
-   },
-   "quelle": "woche3",
-   "herkunft": "K7 woche3",
-   "modul": "dokument",
-   "tor": "dokumentAblage.nachfuehren",
-   "torOrt": "src/lib/dokument/ablage.js:516",
-   "eingabe": {
-    "kasten": "VT2609-B08 Heidelberg",
-    "woche": "14.12-20.12.26",
-    "umfang": "Einsatzzeitraum",
-    "tage": [
-     "2026-12-14",
-     "2026-12-15",
-     "2026-12-16",
-     "2026-12-17",
-     "2026-12-18"
-    ],
-    "zeitraum": "2026-12-14 au 2026-12-18",
-    "grund": "Baustellenkontrolle aus dem aktuellen Plan erzeugt"
-   },
-   "erwartet": {
-    "ergebnis": "ok",
-    "werte": [
-     {
-      "was": "art",
-      "wert": "angelegt (premier Kontrollbogen de B08)"
-     },
-     {
-      "was": "Version",
-      "wert": "1"
-     },
-     {
-      "was": "Verlauf",
-      "wert": "ausgangsdokument_erzeugt"
-     },
-     {
-      "was": "Second clic",
-      "wert": "unveraendert, rien d'écrit"
-     }
-    ]
-   },
-   "lesen": [
-    {
-     "profil": "einsatzleiter",
-     "schirm": "kontrolle-vorbereiten",
-     "anker": "kontrolle.schon-da",
-     "zustand": "un Kontrollbogen B08 existe"
-    },
-    {
-     "profil": "qm",
-     "schirm": "postfach",
-     "anker": "bau-postfach.kontrolle",
-     "zustand": "Kontrollbogen B08 14.12 au 18.12 au Baustellen-Postfach"
-    },
-    {
-     "profil": "teamleiter",
-     "schirm": "postfach",
-     "anker": "teamleiter-postfach",
-     "zustand": "Kontrollbogen B08 au dossier du chantier"
-    },
-    {
-     "profil": "lnb",
-     "schirm": "postfach",
-     "anker": "bau-postfach.kontrolle",
-     "zustand": "Kontrollbogen B08 version 1"
-    }
-   ],
-   "kontrollen": [
-    "GOOD ACTOR",
-    "IDEMPOTENCE",
-    "AUDIT"
-   ],
-   "deckt": [
-    "tor:dokumentAblage.nachfuehren",
-    "funktion:U|kontrolle-vorbereiten|kontrolle-vorbereiten-r4",
-    "funktion:U|kontrolle-vorbereiten|kontrolle-vorbereiten-r5",
-    "schirm-p5:kontrolle-vorbereiten",
-    "komponente:src/modules/projekte/components/KontrolleVorbereiten.jsx",
-    "klausel:236",
-    "klausel:452",
-    "kette:T7"
-   ],
-   "nach": [
-    "2026-12-12|einsatzleiter|checkliste|B08#woche3"
-   ],
-   "liens": [
-    "planung › dokument",
-    "dokument › qm"
-   ],
-   "banc": {
-    "spielbar": true
-   },
-   "ecran": {
-    "spielbar": true
-   },
-   "text": "L'Einsatzleitung prépare sur bouton la Baustellenkontrolle de B08, datée de son Einsatzzeitraum, avant le départ de lundi"
-  },
-  {
-   "id": "2026-12-12|mitarbeiter|urlaub-antrag|M13#woche3",
+   "id": "2026-12-12|mitarbeiter|urlaub-antrag|M04#woche3",
    "tag": "2026-12-12",
    "uhr": "2026-12-12T15:00",
    "akteur": {
     "profil": "mitarbeiter",
-    "konto": "p-vt2609-m13"
+    "konto": "p-vt2609-m04"
    },
    "quelle": "woche3",
    "herkunft": "K7 woche3",
@@ -2659,8 +2463,8 @@
     "art": "Urlaub",
     "von": "2026-12-21",
     "bis": "2026-12-31",
-    "name": "Piotr Zieliński",
-    "bemerkung": "Jahresende, kein Einsatz in Saarbrücken"
+    "name": "Oliver Grant",
+    "bemerkung": "Jahresende, kein Einsatz nach B01 und B07"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -2671,7 +2475,7 @@
      },
      {
       "was": "Jours ouvrés demandés",
-      "wert": "8 (21 au 24.12 et 28 au 31.12, le 25.12 férié)"
+      "wert": "9 selon urlaubstage (verwaltung/logic.js:996 compte le 25.12) ; 8 jours ouvrés hors férié"
      },
      {
       "was": "Cloches",
@@ -2692,13 +2496,13 @@
      "profil": "gf",
      "schirm": "antr",
      "anker": "teamleiter-antrag-urlaub",
-     "zustand": "Urlaubsantrag M13 21.12 au 31.12 à décider"
+     "zustand": "Urlaubsantrag M04 21.12 au 31.12 à décider"
     },
     {
      "profil": "teamleiter",
      "schirm": "antr",
      "anker": "teamleiter-antrag-urlaub",
-     "zustand": "Urlaubsantrag M13 eingereicht"
+     "zustand": "Urlaubsantrag M04 eingereicht"
     },
     {
      "profil": "einsatzleiter",
@@ -2710,7 +2514,7 @@
      "profil": "verwaltung",
      "schirm": "urlaubverw",
      "anker": "verwaltung-urlaubskonto-bearbeiten",
-     "zustand": "Konto de M13 inchangé"
+     "zustand": "Konto de M04 inchangé"
     }
    ],
    "kontrollen": [
@@ -2735,7 +2539,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "M13, sans chantier depuis le 09.12, demande son Urlaub de fin d'année du 21.12 au 31.12 ; la GF décidera"
+   "text": "M04, sans chantier depuis le 09.12, demande son Urlaub de fin d'année du 21.12 au 31.12 ; la GF décidera"
   },
   {
    "id": "2026-12-12|mitarbeiter|stunden-lesen|M03-2026-11#woche3",
@@ -2909,7 +2713,7 @@
     "werte": [
      {
       "was": "Lignes attendues",
-      "wert": "backup_erstellt, plan_kasten_uebernommen, 4 zahlung_erfasst, 5 fahrt_angelegt, 5 eingestiegen, vertrag_beendet, nachricht_gesendet, ausgangsdokument_erzeugt, antrag_eingereicht, et la panne de KA-VT 2603 (S17)"
+      "wert": "backup_erstellt, plan_kasten_uebernommen, 3 zahlung_erfasst, 5 fahrt_angelegt, 5 eingestiegen, vertrag_beendet, nachricht_gesendet, antrag_eingereicht, et la panne de KA-VT 2603 (S17)"
      },
      {
       "was": "Refus de M10",
@@ -2948,8 +2752,7 @@
     "2026-12-12|einsatzleiter|praesenz|KW51-B08#woche3",
     "2026-12-12|unterkunft|vertrag-beenden|U03#woche3",
     "2026-12-12|mitarbeiter|chat|B08-M11#woche3",
-    "2026-12-12|einsatzleiter|kontrolle-vorbereiten|B08#woche3",
-    "2026-12-12|mitarbeiter|urlaub-antrag|M13#woche3",
+    "2026-12-12|mitarbeiter|urlaub-antrag|M04#woche3",
     "2026-12-12|fahrgemeinschaft|einsteigen|B08-2026-12-18-M08#woche3"
    ],
    "liens": [

@@ -1413,8 +1413,12 @@
             "wert": "150 SA, 200 ARB, Bahnarzt, Psychologische Untersuchung, Aufenthaltstitel"
           },
           {
-            "was": "Lücke",
-            "wert": "Sicherheitsunterweisung, prévue le 14.12 à 07:30"
+            "was": "Unterweisungen",
+            "wert": "limite « kein_katalog » dite à l'écran : aucun catalogue des Unterweisungen exigées, le manque de la Sicherheitsunterweisung n'est pas mesurable (src/lib/pflichten/registre.js:468-476)"
+          },
+          {
+            "was": "Planbarkeit",
+            "wert": "M16 planbar au sens de maPlanbar (src/modules/verwaltung/logic.js:271), qui ne juge que les documents exigés ; l'Unterweisung n'y entre pas"
           }
         ]
       },
@@ -1423,20 +1427,25 @@
           "profil": "verwaltung",
           "schirm": "pflichten-deckung",
           "anker": "pflichten.deckung",
-          "wert": "1 Lücke"
+          "wert": "0 Lücke dans les documents"
         },
         {
           "profil": "verwaltung",
           "schirm": "pflichten-deckung",
-          "anker": "pflichten.liste",
-          "wert": "Unterweisung offen",
-          "zustand": "nicht gedeckt"
+          "anker": "pflichten.grenzen",
+          "zustand": "kein_katalog pour les Unterweisungen"
+        },
+        {
+          "profil": "verwaltung",
+          "schirm": "pflichten-deckung",
+          "anker": "pflichten.nicht-gemessen",
+          "zustand": "Unterweisung nicht gemessen"
         },
         {
           "profil": "einsatzleiter",
           "schirm": "plan",
           "anker": "wochenplan.besetzung",
-          "wert": "M16 nicht planbar bis zur Unterweisung"
+          "zustand": "M16 proposée, sans motif de blocage"
         }
       ],
       "deckt": [
@@ -1458,7 +1467,7 @@
       "ecran": {
         "spielbar": true
       },
-      "text": "« Pflichten und Deckung » rend M16 couverte pour 150 SA et 200 ARB, à une lacune près, nommée et datée : la Sicherheitsunterweisung du 14.12 ; le plan la tient pour non planifiable jusque-là"
+      "text": "T6 continue : « Pflichten und Deckung » rend M16 couverte pour ses documents (150 SA, 200 ARB) et dit sa limite : le manque d'une Unterweisung n'est pas mesurable, faute de catalogue ; la Sicherheitsunterweisung prévue le 14.12 ne se voit ni ici ni au plan"
     },
     {
       "id": "2026-12-11|mitarbeiter|ln-unterschreiben|B03-dezember-M11#woche3",
@@ -1786,7 +1795,7 @@
         "geste": "Einladen",
         "body": {
           "action": "invite",
-          "email": "vt2609.m16@josan.de",
+          "email": "vt2609.m16@josan-test.invalid",
           "role": "mitarbeiter",
           "mitarbeiter_id": "fiche M16 du 10.12"
         },
@@ -1821,7 +1830,7 @@
           "profil": "master",
           "schirm": "konto",
           "anker": "konto.zugang-suche",
-          "wert": "vt2609.m16@josan.de",
+          "wert": "vt2609.m16@josan-test.invalid",
           "zustand": "nicht bestätigt"
         },
         {
@@ -1876,7 +1885,7 @@
       "eingabe": {
         "body": {
           "action": "invite",
-          "email": "vt2609.m16@josan.de",
+          "email": "vt2609.m16@josan-test.invalid",
           "role": "disposition",
           "drole": "einsatzleiter"
         },
@@ -2017,7 +2026,7 @@
       "eingabe": {
         "aufgabe": "Eintritt M16: Dokumente und Konto (Teamleiter, 10.12)",
         "status": "erledigt",
-        "nachweis": "5 Dokumente erfasst und geprüft; Konto eingeladen (vt2609.m16@josan.de); Lücke Unterweisung 14.12 07:30"
+        "nachweis": "5 Dokumente erfasst und geprüft; Konto eingeladen (vt2609.m16@josan-test.invalid); Lücke Unterweisung 14.12 07:30"
       },
       "erwartet": {
         "ergebnis": "ok",

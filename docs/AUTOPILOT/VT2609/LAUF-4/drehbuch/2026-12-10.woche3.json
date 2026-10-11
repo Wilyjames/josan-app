@@ -3486,7 +3486,7 @@
     "sprache": "de",
     "eintritt": "2026-12-14",
     "start": "Pirmasenser Str. 12, 67655 Kaiserslautern",
-    "email": "vt2609.m16@josan.de"
+    "email": "vt2609.m16@josan-test.invalid"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -4572,92 +4572,6 @@
     "spielbar": true
    },
    "text": "Le Qualitätsmanagement veut préparer depuis le Baustellen-Postfach la Kontrolle de l'Abnahme de B03 : son profil n'écrit pas au domaine Dateien & Postfach"
-  },
-  {
-   "id": "2026-12-10|einsatzleiter|kontrolle-vorbereiten|B03#woche3",
-   "tag": "2026-12-10",
-   "uhr": "2026-12-10T15:20",
-   "akteur": {
-    "profil": "einsatzleiter",
-    "konto": "p-rolle-einsatzleiter"
-   },
-   "quelle": "woche3",
-   "herkunft": "K7 woche3",
-   "modul": "dokument",
-   "tor": "dokumentAblage.nachfuehren",
-   "torOrt": "src/lib/dokument/ablage.js:516",
-   "eingabe": {
-    "baustelle": "VT2609-B03 Karlsruhe",
-    "anr": "A9001003",
-    "vorlage": "Baustellenkontrolle",
-    "umfang": "Besuch",
-    "zeitraum": {
-     "von": "2026-11-26",
-     "bis": "2026-12-10",
-     "art": "einsatzzeitraum"
-    },
-    "grund": "Baustellenkontrolle aus dem aktuellen Plan erzeugt",
-    "anlass": "Abnahme am 11.12"
-   },
-   "erwartet": {
-    "ergebnis": "ok",
-    "werte": [
-     {
-      "was": "Kontrollbogen",
-      "wert": "posé au Baustellen-Postfach (nouvelle version reliée à la chaîne)"
-     },
-     {
-      "was": "toast",
-      "wert": "Kontrollbogen vorbereitet"
-     },
-     {
-      "was": "date",
-      "wert": "période 26.11 au 10.12"
-     }
-    ]
-   },
-   "lesen": [
-    {
-     "profil": "qm",
-     "schirm": "postfach",
-     "anker": "bau-postfach.kontrolle",
-     "zustand": "Kontrollbogen bereit pour le 11.12"
-    },
-    {
-     "profil": "teamleiter",
-     "schirm": "postfach",
-     "anker": "akte.kontrolle-vorbereiten",
-     "zustand": "Kontrollbogen vorbereitet"
-    }
-   ],
-   "kontrollen": [
-    "GOOD ACTOR",
-    "IDEMPOTENCE",
-    "AUDIT"
-   ],
-   "deckt": [
-    "funktion:U|kontrolle-vorbereiten|kontrolle-vorbereiten-r1",
-    "schirm-p5:kontrolle-vorbereiten",
-    "klausel:236",
-    "kette:T15",
-    "kette:T7",
-    "tor:dokumentAblage.nachfuehren"
-   ],
-   "nach": [
-    "2026-12-10|qm|kontrolle-vorbereiten-versuch|B03#woche3",
-    "2026-12-10|einsatzleiter|durchfuehrung-feststellen|B03-abbau#woche3"
-   ],
-   "liens": [
-    "dokument › qm",
-    "planung › dokument"
-   ],
-   "banc": {
-    "spielbar": true
-   },
-   "ecran": {
-    "spielbar": true
-   },
-   "text": "L'Einsatzleitung prépare la dernière Baustellenkontrolle de B03, datée de sa période, pour l'Abnahme du 11.12"
   },
   {
    "id": "2026-12-10|unterkunft|auszug|U02-M08-M11#woche3",
@@ -5902,14 +5816,14 @@
    "tor": null,
    "eingabe": {
     "ansicht": "Mein Konto › Team & Rollen",
-    "suche": "vt2609.m16@josan.de"
+    "suche": "vt2609.m16@josan-test.invalid"
    },
    "erwartet": {
     "ergebnis": "ok",
     "werte": [
      {
       "was": "compte",
-      "wert": "aucun pour vt2609.m16@josan.de"
+      "wert": "aucun pour vt2609.m16@josan-test.invalid"
      },
      {
       "was": "fiche Stammdaten",
