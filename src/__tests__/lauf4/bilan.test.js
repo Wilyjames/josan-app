@@ -61,7 +61,7 @@ const LOHN = [
   geste({ profil: "lohn", familie: "abzug", heure: "09:30", objet: "a", kette: "T3", glied: 1, liens: ["L-beleg-abzug"] }),
   geste({ profil: "lohn", familie: "zuschlag", heure: "08:05", objet: "b", kette: "T8", glied: 1, aufgabe: ["lohn-zuschlaege"] }),
   geste({ profil: "lohn", familie: "monat-sperre", heure: "17:45", objet: "c2" }),
-  geste({ profil: "lohn", familie: "export", heure: "12:00", objet: "i" }),
+  geste({ profil: "lohn", familie: "export", heure: "12:00", objet: "i", liens: ["L-hors-registre"] }),
   geste({ profil: "lohn", familie: "akte", heure: "13:15", objet: "m" }),
   geste({ profil: "lohn", familie: "lesen", heure: "06:30", objet: "ohne", tor: null }),
 ];
@@ -157,13 +157,17 @@ beforeAll(() => {
   ecrisJsonl(join(DIR, `BEWEIS-${TAG}.jsonl`), ECRAN);
   writeFileSync(join(DIR, `VERGLEICH-${TAG}.json`), JSON.stringify(VERGLEICH));
   writeFileSync(join(DIR, `VOLUMEN-${TAG}.json`), JSON.stringify({ tag: TAG, debut: { octets_total: 1000000 }, fin: { octets_total: 1012345 } }));
+  // Le registre au format réel du lot K1 (scripts/v10/lauf4/liens.mjs) : un
+  // écrivain (ecrivain.modul) et plusieurs lecteurs (lecteurs[].modul), jamais
+  // un simple von/nach. L-vorschuss-lohnmonat et L-beleg-abzug sont cités par
+  // un geste de LOHN ; L-dokument-plan par le geste du TAG2 ; L-sans-geste par
+  // aucun ; L-hors-registre n'est cité ici que par un geste, jamais écrit ici.
   writeFileSync(join(DIR, "LIENS-LAUF-4.json"), JSON.stringify({
     liens: [
-      { id: "L-vorschuss-lohnmonat", von: { modul: "antraege" }, nach: { modul: "lohn" } },
-      { id: "L-beleg-abzug", von: { modul: "kraftstoff" }, nach: { modul: "lohn" } },
-      { id: "L-dokument-plan", von: { modul: "verwaltung" }, nach: { modul: "planung" } },
-      { id: "L-sans-geste", von: { modul: "fuhrpark" }, nach: { modul: "statistik" } },
-      { id: "L-raye", von: { modul: "x" }, nach: { modul: "y" }, gestrichen: true, preuve: "plus lu par le code" },
+      { id: "L-vorschuss-lohnmonat", fait: "tabelle:vorschuss", art: "metier", ecrivain: { porte: "antraege.posted", modul: "antraege" }, lecteurs: [{ modul: "lohn" }] },
+      { id: "L-beleg-abzug", fait: "tabelle:kraftstoff_beleg", art: "metier", ecrivain: { porte: "kraftstoff.erfasst", modul: "kraftstoff" }, lecteurs: [{ modul: "lohn" }] },
+      { id: "L-dokument-plan", fait: "tabelle:dokument_plan", art: "metier", ecrivain: { porte: "verwaltung.geplant", modul: "verwaltung" }, lecteurs: [{ modul: "planung" }, { modul: "lohn" }] },
+      { id: "L-sans-geste", fait: "tabelle:fuhrpark_status", art: "metier", ecrivain: { porte: "fuhrpark.erfasst", modul: "fuhrpark" }, lecteurs: [{ modul: "statistik" }] },
     ],
   }));
   // Le relevé au format du lot K10 : menue[].view, aufgaben[] avec takt et renvois v3.
@@ -324,13 +328,21 @@ describe("LAUF 4 · bilan (Wortlaut 545)", () => {
     expect(k.T8.gruen).toBe(false);
     expect(k.T6.zeilen[0].zustand).toBe("non joué");
     expect(k.T1.anzahl).toBe(0);
-    // les liens : un joué, les autres ouverts, le rayé à part
-    const li = Object.fromEntries(liens(MODELL, MODELL.tage).zeilen.map((l) => [l.id, l.zustand]));
+    // les liens : un joué, les autres ouverts, un cité par un geste mais absent du registre
+    const lignesLiens = liens(MODELL, MODELL.tage).zeilen;
+    const li = Object.fromEntries(lignesLiens.map((l) => [l.id, l.zustand]));
     expect(li).toEqual({
-      "L-beleg-abzug": "rouge", "L-dokument-plan": "non joué", "L-raye": "rayé",
+      "L-beleg-abzug": "rouge", "L-dokument-plan": "non joué", "L-hors-registre": "rouge",
       "L-sans-geste": "sans geste", "L-vorschuss-lohnmonat": "joué des deux côtés",
     });
     expect(md).toMatch(/registre des liens \(LIENS-LAUF-4\.json\) en porte 4 hors liens rayés/);
+    // le nom du lien vient de la forme réelle du lot K1 (ecrivain.modul, lecteurs[].modul),
+    // jamais von/nach ; un lien absent du registre n'invente pas de nom
+    const nomDe = Object.fromEntries(lignesLiens.map((l) => [l.id, l.name]));
+    expect(nomDe["L-vorschuss-lohnmonat"]).toBe("antraege › lohn");
+    expect(nomDe["L-dokument-plan"]).toBe("verwaltung › lohn, planung");
+    expect(nomDe["L-hors-registre"]).toBe("");
+    expect(md).toMatch(/1 lien nommé par des gestes et absent du registre : `L-hors-registre`/);
     // la ligne de preuve qui ne renvoie à aucun geste ne colore rien
     expect(md).toMatch(/1 ligne de preuve ne renvoie à aucun geste du Drehbuch/);
   });

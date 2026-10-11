@@ -830,9 +830,16 @@ function liensRegister(liens) {
 }
 
 function lienName(l) {
-  const seite = (x) => (x && typeof x === "object" ? x.modul || x.module || x.tor || x.id : x);
-  const von = seite(l.von ?? l.schreiber ?? l.de ?? l.from);
-  const nach = seite(l.nach ?? l.leser ?? l.vers ?? l.to);
+  const modul = (x) => (x && typeof x === "object" ? x.modul || x.module || x.tor || x.id : x);
+  // La forme réelle du lot K1 (scripts/v10/lauf4/liens.mjs) : un écrivain et
+  // plusieurs lecteurs, chacun avec son module.
+  if (l.ecrivain && Array.isArray(l.lecteurs)) {
+    const von = modul(l.ecrivain);
+    const vers = [...new Set(l.lecteurs.map(modul).filter(Boolean))].sort();
+    return von && vers.length ? `${sauber(von)} › ${vers.map((v) => sauber(v)).join(", ")}` : "";
+  }
+  const von = modul(l.von ?? l.schreiber ?? l.de ?? l.from);
+  const nach = modul(l.nach ?? l.leser ?? l.vers ?? l.to);
   return von && nach ? `${sauber(von)} › ${sauber(nach)}` : "";
 }
 
