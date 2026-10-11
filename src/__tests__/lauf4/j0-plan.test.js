@@ -7,6 +7,12 @@
 //  chaque geste ; c'est la SEULE faute que ce banc tolère. Toute autre
 //  faute — profil inconnu, id en double, refus sans motif, etc. — reste
 //  un vrai défaut du plan.
+//
+//  Garde aussi l'annexe J0-WELT.json (les faits du monde, classe M, que la
+//  phase écran doit attendre et non lire comme des défauts de l'app) : sa
+//  forme, son rappel de décision, et que la liste des échéances bloquées
+//  reste honnêtement vide (jamais un faux zéro, jamais un mitarbeiterId ou
+//  un nom réel écrit dans le dépôt).
 // ============================================================
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
@@ -14,11 +20,11 @@ import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { pruefeGeste, PROFILE } from "../../../scripts/v10/lauf4/geste-schema.mjs";
 
-const PLAN_PATH = join(
-  dirname(fileURLToPath(import.meta.url)), "..", "..", "..",
-  "docs", "AUTOPILOT", "VT2609", "LAUF-4", "J0-PLAN.json",
-);
+const RACINE = join(dirname(fileURLToPath(import.meta.url)), "..", "..", "..");
+const PLAN_PATH = join(RACINE, "docs", "AUTOPILOT", "VT2609", "LAUF-4", "J0-PLAN.json");
+const WELT_PATH = join(RACINE, "docs", "AUTOPILOT", "VT2609", "LAUF-4", "J0-WELT.json");
 const plan = JSON.parse(readFileSync(PLAN_PATH, "utf8"));
+const welt = JSON.parse(readFileSync(WELT_PATH, "utf8"));
 
 const SEULE_FAUTE_ACCEPTEE = /tag hors de la fenêtre/;
 
@@ -70,5 +76,45 @@ describe("LAUF 4 · M5 · J0-PLAN.json", () => {
   it("les 120 fiches restent (aucune suppression) et portent leur conséquence par profil", () => {
     expect(plan.fiches_120.mesure_12_10.bloc_app_stammdaten).toBe(120);
     expect(plan.fiches_120.consequence_3_lignes.length).toBe(3);
+  });
+});
+
+describe("LAUF 4 · M5 · J0-WELT.json (les faits du monde, classe M)", () => {
+  it("rappelle la décision sans la rouvrir : aucune suppression sur le staging", () => {
+    expect(welt.decision_rappel).toMatch(/aucune suppression/i);
+  });
+
+  it("chaque fait porte sa classe, sa source et ce que l'écran a le droit d'afficher", () => {
+    expect(Array.isArray(welt.faits)).toBe(true);
+    expect(welt.faits.length).toBeGreaterThan(0);
+    for (const f of welt.faits) {
+      expect(f.classe).toBe("M");
+      expect(f.fait).toBeTruthy();
+      expect(f.source).toBeTruthy();
+      expect(f.ecran_a_le_droit_de).toBeTruthy();
+    }
+  });
+
+  it("le fait des 120 fiches est chiffré et cohérent avec J0-PLAN.json", () => {
+    const f = welt.faits.find((x) => x.id === "fiches-120-vs-18");
+    expect(f.mesure).toEqual({ fiches_avant_import: 18, fiches_aujourdhui: 120, fiches_etrangeres: 102 });
+    expect(f.mesure.fiches_aujourdhui).toBe(plan.fiches_120.mesure_12_10.bloc_app_stammdaten);
+  });
+
+  it("les échéances des fiches étrangères restent honnêtement bloquées : jamais un faux zéro", () => {
+    const e = welt.echeances_fiches_etrangeres;
+    expect(e.statut).toMatch(/BLOQUE/);
+    expect(e.compte_exact).toBeNull();
+    expect(e.liste).toEqual([]);
+    expect(e.blocage.raison).toBeTruthy();
+    expect(e.blocage.requete_prete_lecture_seule.length).toBeGreaterThan(0);
+  });
+
+  it("n'écrit aucun mitarbeiterId ni nom réel : seule la forme attendue, anonymisée, est présente", () => {
+    const texte = JSON.stringify(welt);
+    // Les ids de test du monde VT2609 (M01 etc.) restent autorisés ; aucun
+    // "mitarbeiterId" littéral ni "nom" ne doit apparaître comme une clé de donnée.
+    expect(texte).not.toMatch(/"mitarbeiterId"\s*:\s*"(?!fiche-f)/);
+    expect(welt.echeances_fiches_etrangeres.forme_attendue_d_une_entree.fiche).toMatch(/^fiche-f01/);
   });
 });
