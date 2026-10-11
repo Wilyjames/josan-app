@@ -143,10 +143,15 @@ describe("LAUF 4 · les essais du Gate Sweep (Wortlaut 541)", () => {
     }
     for (const p of [...nachKontrolle("RÜCKWEG")]) {
       if (p.stand !== "gruen" && p.grund !== "R0") continue;
-      const pass = tagDesPassages.get(p.porte);
+      // Un contrôle gruen se compare à sa propre porte ; un R0 se compare à ce qu'il
+      // défait (son `hin.tor`), jamais au passage de sa propre porte (souvent fusionné
+      // plus tôt, dans le passage d'une AUTRE porte qu'il défait lui-même).
+      const ref = p.stand === "gruen" ? p.porte : (FAKTEN[p.porte].hin && FAKTEN[p.porte].hin.tor) || null;
+      const pass = ref && tagDesPassages.get(ref);
+      if (!pass) continue; // hin introuvable dans le code (noté « aucune » par le lot) : pas de comparatif possible
       const t = p.geste.tag;
       const morgen = new Date(pass + "T12:00:00Z"); morgen.setUTCDate(morgen.getUTCDate() + 1);
-      expect(t === pass || t === morgen.toISOString().slice(0, 10) || (p.grund === "R0" && t <= pass), `${p.geste.id} : passage ${pass}`).toBe(true);
+      expect(t === pass || t === morgen.toISOString().slice(0, 10), `${p.geste.id} : passage de ${ref} le ${pass}`).toBe(true);
     }
     // chaque essai se joue au jour où l'objet de la porte existe, ou après
     for (const p of PRUEF) expect(p.geste.tag >= FAKTEN[p.porte].tag || p.kontrolle === "RÜCKWEG" || p.grund === "R0" || p.kontrolle === "GOOD ACTOR" || p.geste.kontrollen.includes("GOOD ACTOR"), p.geste.id).toBe(true);
