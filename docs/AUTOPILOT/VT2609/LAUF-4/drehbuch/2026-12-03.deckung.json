@@ -478,6 +478,38 @@
    "text": "Geschäftsführung ouvre l'écran « Alle Aufgaben » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-03|k10-unterkunft-refus-kette#deckung",
+   "tag": "2026-12-03",
+   "uhr": "2026-12-03T13:00",
+   "akteur": {
+    "profil": "unterkunft",
+    "konto": "p-rolle-unterkunft"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#unterkunft/tore/zu/kette",
+   "tor": "kettenRepository.abbrechen",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Unterkunft“ darf im Bereich „Handlungsketten“ nicht schreiben"
+   },
+   "lesen": [
+    {
+     "profil": "unterkunft",
+     "schirm": "lage",
+     "anker": "lage"
+    }
+   ],
+   "deckt": [
+    "ansicht:lage",
+    "tor:kettenRepository.abbrechen"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Unterkunft essaie kettenRepository.abbrechen (domaine kette) depuis « lage » : refusé."
+  },
+  {
    "id": "2026-12-03|k10-teamleiter-refus-fuhrpark#deckung",
    "tag": "2026-12-03",
    "uhr": "2026-12-03T13:36",

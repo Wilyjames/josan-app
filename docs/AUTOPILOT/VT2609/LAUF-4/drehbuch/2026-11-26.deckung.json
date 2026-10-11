@@ -481,6 +481,38 @@
    "text": "Administrator ouvre l'écran « Dokumentation » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-11-26|k10-unterkunft-refus-fahrgemeinschaft#deckung",
+   "tag": "2026-11-26",
+   "uhr": "2026-11-26T12:18",
+   "akteur": {
+    "profil": "unterkunft",
+    "konto": "p-rolle-unterkunft"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#unterkunft/tore/zu/fahrgemeinschaft",
+   "tor": "fahrgemeinschaftenRepository.ablehnen",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Unterkunft“ darf im Bereich „Fahrgemeinschaften“ nicht schreiben"
+   },
+   "lesen": [
+    {
+     "profil": "unterkunft",
+     "schirm": "fahrgemeinschaft",
+     "anker": "fahrgemeinschaft"
+    }
+   ],
+   "deckt": [
+    "ansicht:fahrgemeinschaft",
+    "tor:fahrgemeinschaftenRepository.ablehnen"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Unterkunft essaie fahrgemeinschaftenRepository.ablehnen (domaine fahrgemeinschaft) depuis « fahrgemeinschaft » : refusé."
+  },
+  {
    "id": "2026-11-26|k10-statistiker-rentab#deckung",
    "tag": "2026-11-26",
    "uhr": "2026-11-26T13:12",
@@ -616,6 +648,38 @@
    ],
    "kontrollen": [],
    "text": "Geschäftsführung ouvre l'écran « Material-QR » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-11-26|k10-unterkunft-refus-kosten#deckung",
+   "tag": "2026-11-26",
+   "uhr": "2026-11-26T14:24",
+   "akteur": {
+    "profil": "unterkunft",
+    "konto": "p-rolle-unterkunft"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#unterkunft/tore/zu/kosten",
+   "tor": "befundRepository.aufgabeTrennen",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Unterkunft“ darf im Bereich „Kosten-Zuordnung“ nicht schreiben"
+   },
+   "lesen": [
+    {
+     "profil": "unterkunft",
+     "schirm": "lage",
+     "anker": "lage"
+    }
+   ],
+   "deckt": [
+    "ansicht:lage",
+    "tor:befundRepository.aufgabeTrennen"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Unterkunft essaie befundRepository.aufgabeTrennen (domaine kosten) depuis « lage » : refusé."
   },
   {
    "id": "2026-11-26|k10-einsatzleiter-refus-lohn-export#deckung",

@@ -399,6 +399,38 @@
    "text": "Administrator ouvre l'écran « Lohn-Monat » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-13|k10-unterkunft-refus-plan#deckung",
+   "tag": "2026-12-13",
+   "uhr": "2026-12-13T11:54",
+   "akteur": {
+    "profil": "unterkunft",
+    "konto": "p-rolle-unterkunft"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#unterkunft/tore/zu/plan",
+   "tor": "planungRepository.planKonfliktWahlSetzen",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Unterkunft“ darf im Bereich „Einsatztabelle“ nicht schreiben"
+   },
+   "lesen": [
+    {
+     "profil": "unterkunft",
+     "schirm": "plan",
+     "anker": "plan"
+    }
+   ],
+   "deckt": [
+    "ansicht:plan",
+    "tor:planungRepository.planKonfliktWahlSetzen"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Unterkunft essaie planungRepository.planKonfliktWahlSetzen (domaine plan) depuis « plan » : refusé."
+  },
+  {
    "id": "2026-12-13|k10-statistiker-lage#deckung",
    "tag": "2026-12-13",
    "uhr": "2026-12-13T12:48",
@@ -537,6 +569,38 @@
    ],
    "kontrollen": [],
    "text": "Geschäftsführung ouvre l'écran « Baustellen-Postfach » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-12-13|k10-unterkunft-refus-material#deckung",
+   "tag": "2026-12-13",
+   "uhr": "2026-12-13T14:00",
+   "akteur": {
+    "profil": "unterkunft",
+    "konto": "p-rolle-unterkunft"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#unterkunft/tore/zu/material",
+   "tor": "materialRepository.ausgabeStornieren",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Unterkunft“ darf im Bereich „Material“ nicht schreiben"
+   },
+   "lesen": [
+    {
+     "profil": "unterkunft",
+     "schirm": "lage",
+     "anker": "lage"
+    }
+   ],
+   "deckt": [
+    "ansicht:lage",
+    "tor:materialRepository.ausgabeStornieren"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Unterkunft essaie materialRepository.ausgabeStornieren (domaine material) depuis « lage » : refusé."
   },
   {
    "id": "2026-12-13|k10-teamleiter-refus-verwaltung#deckung",

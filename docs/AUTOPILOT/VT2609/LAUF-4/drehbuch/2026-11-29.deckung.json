@@ -481,6 +481,38 @@
    "text": "Geschäftsführung ouvre l'écran « Josan-Assistent » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-11-29|k10-unterkunft-refus-ziele#deckung",
+   "tag": "2026-11-29",
+   "uhr": "2026-11-29T12:36",
+   "akteur": {
+    "profil": "unterkunft",
+    "konto": "p-rolle-unterkunft"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#unterkunft/tore/zu/ziele",
+   "tor": "koordinationRepository.zielLoeschen",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Unterkunft“ darf im Bereich „Tages- & Wochenziele“ nicht schreiben"
+   },
+   "lesen": [
+    {
+     "profil": "unterkunft",
+     "schirm": "lage",
+     "anker": "lage"
+    }
+   ],
+   "deckt": [
+    "ansicht:lage",
+    "tor:koordinationRepository.zielLoeschen"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Unterkunft essaie koordinationRepository.zielLoeschen (domaine ziele) depuis « lage » : refusé."
+  },
+  {
    "id": "2026-11-29|k10-teamleiter-refus-bestaetigung#deckung",
    "tag": "2026-11-29",
    "uhr": "2026-11-29T13:12",
@@ -648,6 +680,38 @@
    ],
    "kontrollen": [],
    "text": "Geschäftsführung ouvre l'écran « Bestätigungen » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-11-29|k10-unterkunft-refus-verlauf#deckung",
+   "tag": "2026-11-29",
+   "uhr": "2026-11-29T14:42",
+   "akteur": {
+    "profil": "unterkunft",
+    "konto": "p-rolle-unterkunft"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#unterkunft/tore/zu/verlauf",
+   "tor": "verlaufRepository.richtigstellen",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Unterkunft“ darf im Bereich „Verlauf richtigstellen“ nicht schreiben (porte verlaufRepository.richtigstellen, darfSchreiben)"
+   },
+   "lesen": [
+    {
+     "profil": "unterkunft",
+     "schirm": "lage",
+     "anker": "lage"
+    }
+   ],
+   "deckt": [
+    "ansicht:lage",
+    "tor:verlaufRepository.richtigstellen"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Unterkunft essaie verlaufRepository.richtigstellen (domaine verlauf) depuis « lage » : refusé."
   },
   {
    "id": "2026-11-29|k10-einsatzleiter-refus-ziele#deckung",

@@ -478,6 +478,38 @@
    "text": "Geschäftsführung ouvre l'écran « Berichte » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-01|k10-unterkunft-refus-lohn-abzuege#deckung",
+   "tag": "2026-12-01",
+   "uhr": "2026-12-01T12:48",
+   "akteur": {
+    "profil": "unterkunft",
+    "konto": "p-rolle-unterkunft"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#unterkunft/tore/zu/lohn_abzuege",
+   "tor": "kraftstoffRepository.lohnabzugAblehnen",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Unterkunft“ darf im Bereich „Lohnabzüge“ nicht schreiben"
+   },
+   "lesen": [
+    {
+     "profil": "unterkunft",
+     "schirm": "lage",
+     "anker": "lage"
+    }
+   ],
+   "deckt": [
+    "ansicht:lage",
+    "tor:kraftstoffRepository.lohnabzugAblehnen"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Unterkunft essaie kraftstoffRepository.lohnabzugAblehnen (domaine lohn_abzuege) depuis « lage » : refusé."
+  },
+  {
    "id": "2026-12-01|k10-teamleiter-refus-lohn-export#deckung",
    "tag": "2026-12-01",
    "uhr": "2026-12-01T13:24",
@@ -645,6 +677,38 @@
    ],
    "kontrollen": [],
    "text": "Geschäftsführung ouvre l'écran « Anträge » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-12-01|k10-unterkunft-refus-einsatz-freigabe#deckung",
+   "tag": "2026-12-01",
+   "uhr": "2026-12-01T14:54",
+   "akteur": {
+    "profil": "unterkunft",
+    "konto": "p-rolle-unterkunft"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#unterkunft/tore/zu/einsatz_freigabe",
+   "tor": "verwaltungRepository.einsatzFreigabeEntscheiden",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Unterkunft“ darf im Bereich „Einsatz-Freigabe zurücknehmen“ nicht schreiben"
+   },
+   "lesen": [
+    {
+     "profil": "unterkunft",
+     "schirm": "plan",
+     "anker": "plan"
+    }
+   ],
+   "deckt": [
+    "ansicht:plan",
+    "tor:verwaltungRepository.einsatzFreigabeEntscheiden"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Unterkunft essaie verwaltungRepository.einsatzFreigabeEntscheiden (domaine einsatz_freigabe) depuis « plan » : refusé."
   },
   {
    "id": "2026-12-01|k10-einsatzleiter-refus-lohn-abzuege#deckung",

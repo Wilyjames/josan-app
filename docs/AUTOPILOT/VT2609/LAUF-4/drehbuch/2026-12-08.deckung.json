@@ -487,6 +487,38 @@
    "text": "Geschäftsführung ouvre l'écran « Kosten-Zuordnung » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-08|k10-unterkunft-refus-ln#deckung",
+   "tag": "2026-12-08",
+   "uhr": "2026-12-08T13:30",
+   "akteur": {
+    "profil": "unterkunft",
+    "konto": "p-rolle-unterkunft"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#unterkunft/tore/zu/ln",
+   "tor": "klaerungRepository.abschliessen",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Unterkunft“ darf im Bereich „Leistungsnachweise“ nicht schreiben"
+   },
+   "lesen": [
+    {
+     "profil": "unterkunft",
+     "schirm": "lage",
+     "anker": "lage"
+    }
+   ],
+   "deckt": [
+    "ansicht:lage",
+    "tor:klaerungRepository.abschliessen"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Unterkunft essaie klaerungRepository.abschliessen (domaine ln) depuis « lage » : refusé."
+  },
+  {
    "id": "2026-12-08|k10-teamleiter-refus-tankbeleg-zuordnung#deckung",
    "tag": "2026-12-08",
    "uhr": "2026-12-08T14:06",

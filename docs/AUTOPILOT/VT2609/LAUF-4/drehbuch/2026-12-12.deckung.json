@@ -371,6 +371,38 @@
    "text": "Administrator ouvre l'écran « Medizin. Unterlagen » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-12|k10-unterkunft-refus-audit-mappe#deckung",
+   "tag": "2026-12-12",
+   "uhr": "2026-12-12T11:48",
+   "akteur": {
+    "profil": "unterkunft",
+    "konto": "p-rolle-unterkunft"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#unterkunft/tore/zu/audit_mappe",
+   "tor": "auditMappeRepository.anlegen",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Unterkunft“ darf im Bereich „Audit-Mappe vorbereiten“ nicht schreiben"
+   },
+   "lesen": [
+    {
+     "profil": "unterkunft",
+     "schirm": "lage",
+     "anker": "lage"
+    }
+   ],
+   "deckt": [
+    "ansicht:lage",
+    "tor:auditMappeRepository.anlegen"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Unterkunft essaie auditMappeRepository.anlegen (domaine audit_mappe) depuis « lage » : refusé."
+  },
+  {
    "id": "2026-12-12|k10-fahrgemeinschaft-showroom#deckung",
    "tag": "2026-12-12",
    "uhr": "2026-12-12T12:42",
@@ -509,6 +541,38 @@
    ],
    "kontrollen": [],
    "text": "Geschäftsführung ouvre l'écran « Wochen-Übersicht » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-12-12|k10-unterkunft-refus-lohn#deckung",
+   "tag": "2026-12-12",
+   "uhr": "2026-12-12T13:54",
+   "akteur": {
+    "profil": "unterkunft",
+    "konto": "p-rolle-unterkunft"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#unterkunft/tore/zu/lohn",
+   "tor": "lohnKlaerungRepository.anlegen",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Unterkunft“ darf im Bereich „Lohn-Freigabe“ nicht schreiben"
+   },
+   "lesen": [
+    {
+     "profil": "unterkunft",
+     "schirm": "lage",
+     "anker": "lage"
+    }
+   ],
+   "deckt": [
+    "ansicht:lage",
+    "tor:lohnKlaerungRepository.anlegen"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Unterkunft essaie lohnKlaerungRepository.anlegen (domaine lohn) depuis « lage » : refusé."
   },
   {
    "id": "2026-12-12|k10-teamleiter-refus-unterkunft#deckung",

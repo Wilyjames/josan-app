@@ -346,6 +346,38 @@
    "text": "Administrator ouvre l'écran « Schulungen » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-09|k10-unterkunft-refus-abschluss#deckung",
+   "tag": "2026-12-09",
+   "uhr": "2026-12-09T11:30",
+   "akteur": {
+    "profil": "unterkunft",
+    "konto": "p-rolle-unterkunft"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#unterkunft/tore/zu/abschluss",
+   "tor": "abschlussRepository.oeffnen",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Unterkunft“ darf im Bereich „Monatsabschluss“ nicht schreiben"
+   },
+   "lesen": [
+    {
+     "profil": "unterkunft",
+     "schirm": "monat",
+     "anker": "monat"
+    }
+   ],
+   "deckt": [
+    "ansicht:monat",
+    "tor:abschlussRepository.oeffnen"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Unterkunft essaie abschlussRepository.oeffnen (domaine abschluss) depuis « monat » : refusé."
+  },
+  {
    "id": "2026-12-09|k10-fahrgemeinschaft-abweichungen#deckung",
    "tag": "2026-12-09",
    "uhr": "2026-12-09T12:24",
@@ -484,6 +516,38 @@
    ],
    "kontrollen": [],
    "text": "Geschäftsführung ouvre l'écran « Kostenmodell » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-12-09|k10-unterkunft-refus-ln-anforderung#deckung",
+   "tag": "2026-12-09",
+   "uhr": "2026-12-09T13:36",
+   "akteur": {
+    "profil": "unterkunft",
+    "konto": "p-rolle-unterkunft"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#unterkunft/tore/zu/ln_anforderung",
+   "tor": "lnAnfrageRepository.anfordern",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Unterkunft“ darf im Bereich „LN anfordern“ nicht schreiben"
+   },
+   "lesen": [
+    {
+     "profil": "unterkunft",
+     "schirm": "lage",
+     "anker": "lage"
+    }
+   ],
+   "deckt": [
+    "ansicht:lage",
+    "tor:lnAnfrageRepository.anfordern"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Unterkunft essaie lnAnfrageRepository.anfordern (domaine ln_anforderung) depuis « lage » : refusé."
   },
   {
    "id": "2026-12-09|k10-teamleiter-refus-buero#deckung",

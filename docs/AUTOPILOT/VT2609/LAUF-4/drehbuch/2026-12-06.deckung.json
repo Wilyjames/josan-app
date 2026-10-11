@@ -506,6 +506,38 @@
    "text": "Geschäftsführung ouvre l'écran « Kosten & Erlöse » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-06|k10-unterkunft-refus-nichtkonformitaet-abschluss#deckung",
+   "tag": "2026-12-06",
+   "uhr": "2026-12-06T13:18",
+   "akteur": {
+    "profil": "unterkunft",
+    "konto": "p-rolle-unterkunft"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#unterkunft/tore/zu/nichtkonformitaet_abschluss",
+   "tor": "nichtkonformitaetenRepository.schliessen",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Unterkunft“ darf im Bereich „Nichtkonformität abschließen“ nicht schreiben"
+   },
+   "lesen": [
+    {
+     "profil": "unterkunft",
+     "schirm": "abweichungen",
+     "anker": "abweichungen"
+    }
+   ],
+   "deckt": [
+    "ansicht:abweichungen",
+    "tor:nichtkonformitaetenRepository.schliessen"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Unterkunft essaie nichtkonformitaetenRepository.schliessen (domaine nichtkonformitaet_abschluss) depuis « abweichungen » : refusé."
+  },
+  {
    "id": "2026-12-06|k10-teamleiter-refus-dokument-archivieren#deckung",
    "tag": "2026-12-06",
    "uhr": "2026-12-06T13:54",

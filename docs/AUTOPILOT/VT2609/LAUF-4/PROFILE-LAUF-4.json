@@ -16015,6 +16015,100 @@
      "v3": [],
      "deckung": [
       "2026-11-30|k10-unterkunft-lage#deckung"
+     ],
+     "verweigert": [
+      {
+       "tor": "auditMappeRepository.anlegen",
+       "motif": "Keine Berechtigung: Rolle „Unterkunft“ darf im Bereich „Audit-Mappe vorbereiten“ nicht schreiben"
+      },
+      {
+       "tor": "lohnExportRepository.hinterlegen",
+       "motif": "Keine Berechtigung: Rolle „Unterkunft“ darf im Bereich „Lohn-Export“ nicht schreiben"
+      },
+      {
+       "tor": "fuhrparkRepository.einstellungenSpeichern",
+       "motif": "Keine Berechtigung: Rolle „Unterkunft“ darf im Bereich „Fuhrpark“ nicht schreiben"
+      },
+      {
+       "tor": "koordinationRepository.berichtAlsGelesen",
+       "motif": "Keine Berechtigung: Rolle „Unterkunft“ darf im Bereich „Berichte lesen“ nicht schreiben"
+      },
+      {
+       "tor": "koordinationRepository.zielLoeschen",
+       "motif": "Keine Berechtigung: Rolle „Unterkunft“ darf im Bereich „Tages- & Wochenziele“ nicht schreiben"
+      },
+      {
+       "tor": "kraftstoffRepository.ablehnen",
+       "motif": "Keine Berechtigung: Rolle „Unterkunft“ darf im Bereich „Kraftstoff“ nicht schreiben"
+      },
+      {
+       "tor": "kraftstoffRepository.lohnabzugAblehnen",
+       "motif": "Keine Berechtigung: Rolle „Unterkunft“ darf im Bereich „Lohnabzüge“ nicht schreiben"
+      },
+      {
+       "tor": "kettenRepository.abbrechen",
+       "motif": "Keine Berechtigung: Rolle „Unterkunft“ darf im Bereich „Handlungsketten“ nicht schreiben"
+      },
+      {
+       "tor": "lehrenRepository.lehreSchliessen",
+       "motif": "Keine Berechtigung: Rolle „Unterkunft“ darf im Bereich „Erfahrungsgedächtnis (Lehren)“ nicht schreiben"
+      },
+      {
+       "tor": "kanalRepository.alsGelesen",
+       "motif": "Keine Berechtigung: Rolle „Unterkunft“ darf im Bereich „Sakra-Kanal“ nicht schreiben"
+      },
+      {
+       "tor": "klaerungRepository.abschliessen",
+       "motif": "Keine Berechtigung: Rolle „Unterkunft“ darf im Bereich „Leistungsnachweise“ nicht schreiben"
+      },
+      {
+       "tor": "lnAnfrageRepository.anfordern",
+       "motif": "Keine Berechtigung: Rolle „Unterkunft“ darf im Bereich „LN anfordern“ nicht schreiben"
+      },
+      {
+       "tor": "lnManagementRepository.tankbelegZuordnen",
+       "motif": "Keine Berechtigung: Rolle „Unterkunft“ darf im Bereich „Tankbeleg zuordnen“ nicht schreiben"
+      },
+      {
+       "tor": "bueroRepository.bearbeiten",
+       "motif": "Keine Berechtigung: Rolle „Unterkunft“ darf im Bereich „Büro-Stunden“ nicht schreiben"
+      },
+      {
+       "tor": "lohnKlaerungRepository.anlegen",
+       "motif": "Keine Berechtigung: Rolle „Unterkunft“ darf im Bereich „Lohn-Freigabe“ nicht schreiben"
+      },
+      {
+       "tor": "materialRepository.ausgabeStornieren",
+       "motif": "Keine Berechtigung: Rolle „Unterkunft“ darf im Bereich „Material“ nicht schreiben"
+      },
+      {
+       "tor": "notationRepository.bewertungHinzufuegen",
+       "motif": "Keine Berechtigung: Rolle „Unterkunft“ darf im Bereich „Bewertungen & Schuldfrage“ nicht schreiben"
+      },
+      {
+       "tor": "aktenRepository.setzen",
+       "motif": "Keine Berechtigung: Rolle „Unterkunft“ darf im Bereich „Projekte & Kataloge“ nicht schreiben (porte aktenRepository.setzen, darfSchreiben)"
+      },
+      {
+       "tor": "befundRepository.aufgabeTrennen",
+       "motif": "Keine Berechtigung: Rolle „Unterkunft“ darf im Bereich „Kosten-Zuordnung“ nicht schreiben"
+      },
+      {
+       "tor": "entscheidungRepository.korrigieren",
+       "motif": "Keine Berechtigung: Rolle „Unterkunft“ darf im Bereich „Entscheidungen vorschlagen & berichtigen“ nicht schreiben"
+      },
+      {
+       "tor": "entscheidungRepository.statusSetzen",
+       "motif": "Keine Berechtigung: Rolle „Unterkunft“ darf im Bereich „Entscheidungen umsetzen“ nicht schreiben"
+      },
+      {
+       "tor": "verlaufRepository.richtigstellen",
+       "motif": "Keine Berechtigung: Rolle „Unterkunft“ darf im Bereich „Verlauf richtigstellen“ nicht schreiben (porte verlaufRepository.richtigstellen, darfSchreiben)"
+      },
+      {
+       "tor": "funktionenRepository.funktionenBestaetigen",
+       "motif": "Keine Berechtigung: Rolle „Unterkunft“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben"
+      }
      ]
     },
     {
@@ -16033,6 +16127,12 @@
      "v3": [],
      "deckung": [
       "2026-12-02|k10-unterkunft-monat#deckung"
+     ],
+     "verweigert": [
+      {
+       "tor": "abschlussRepository.oeffnen",
+       "motif": "Keine Berechtigung: Rolle „Unterkunft“ darf im Bereich „Monatsabschluss“ nicht schreiben"
+      }
      ]
     },
     {
@@ -16042,6 +16142,28 @@
      "v3": [],
      "deckung": [
       "2026-12-03|k10-unterkunft-plan#deckung"
+     ],
+     "verweigert": [
+      {
+       "tor": "bestaetigungRepository.antwort",
+       "motif": "Keine Berechtigung: Rolle „Unterkunft“ darf im Bereich „Bestätigungen (stellvertretend)“ nicht schreiben"
+      },
+      {
+       "tor": "planungRepository.planKonfliktWahlSetzen",
+       "motif": "Keine Berechtigung: Rolle „Unterkunft“ darf im Bereich „Einsatztabelle“ nicht schreiben"
+      },
+      {
+       "tor": "durchfuehrungRepository.alleDurchgefuehrt",
+       "motif": "Keine Berechtigung: Rolle „Unterkunft“ darf im Bereich „Durchführung“ nicht schreiben"
+      },
+      {
+       "tor": "verwaltungRepository.einsatzFreigabeEntscheiden",
+       "motif": "Keine Berechtigung: Rolle „Unterkunft“ darf im Bereich „Einsatz-Freigabe zurücknehmen“ nicht schreiben"
+      },
+      {
+       "tor": "zeitbefundRepository.abrechnungNachtragen",
+       "motif": "Keine Berechtigung: Rolle „Unterkunft“ darf im Bereich „Zeiterfassung“ nicht schreiben"
+      }
      ]
     },
     {
@@ -16096,6 +16218,12 @@
      "v3": [],
      "deckung": [
       "2026-12-09|k10-unterkunft-abwesenheiten#deckung"
+     ],
+     "verweigert": [
+      {
+       "tor": "sonstigeAntraegeRepository.abzugStornieren",
+       "motif": "Keine Berechtigung: Rolle „Unterkunft“ darf im Bereich „Anträge (Urlaub, Tausch, Vorschuss)“ nicht schreiben"
+      }
      ]
     },
     {
@@ -16123,6 +16251,12 @@
      "v3": [],
      "deckung": [
       "2026-12-11|k10-unterkunft-fahrgemeinschaft#deckung"
+     ],
+     "verweigert": [
+      {
+       "tor": "fahrgemeinschaftenRepository.ablehnen",
+       "motif": "Keine Berechtigung: Rolle „Unterkunft“ darf im Bereich „Fahrgemeinschaften“ nicht schreiben"
+      }
      ]
     },
     {
@@ -16132,6 +16266,20 @@
      "v3": [],
      "deckung": [
       "2026-12-12|k10-unterkunft-abweichungen#deckung"
+     ],
+     "verweigert": [
+      {
+       "tor": "nichtkonformitaetenRepository.bewerten",
+       "motif": "Keine Berechtigung: Rolle „Unterkunft“ darf im Bereich „Nichtkonformitäten bewerten & Maßnahmen (QM-Register)“ nicht schreiben"
+      },
+      {
+       "tor": "nichtkonformitaetenRepository.schliessen",
+       "motif": "Keine Berechtigung: Rolle „Unterkunft“ darf im Bereich „Nichtkonformität abschließen“ nicht schreiben"
+      },
+      {
+       "tor": "qmFreigabeRepository.freigabeErteilen",
+       "motif": "Keine Berechtigung: Rolle „Unterkunft“ darf im Bereich „QM-Freigabe der Vorlagen“ nicht schreiben"
+      }
      ]
     },
     {
@@ -16141,6 +16289,16 @@
      "v3": [],
      "deckung": [
       "2026-12-13|k10-unterkunft-dokumentation#deckung"
+     ],
+     "verweigert": [
+      {
+       "tor": "dateienRepository.baustelleArchivieren",
+       "motif": "Keine Berechtigung: Rolle „Unterkunft“ darf im Bereich „Dateien & Postfach“ nicht schreiben (porte dateienRepository.baustelleArchivieren, darfDateien)"
+      },
+      {
+       "tor": "dokumentAblage.archivieren",
+       "motif": "Keine Berechtigung: Rolle „Unterkunft“ darf im Bereich „Leistungsnachweis archivieren“ nicht schreiben"
+      }
      ]
     },
     {
