@@ -31,6 +31,34 @@
    "text": "Administrator ouvre l'écran « Alle Aufgaben » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-11-29|k10-qm-lage#deckung",
+   "tag": "2026-11-29",
+   "uhr": "2026-11-29T08:42",
+   "akteur": {
+    "profil": "qm",
+    "konto": "p-rolle-qm"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#qm/menue/lage",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "qm",
+     "schirm": "lage",
+     "anker": "lage"
+    }
+   ],
+   "deckt": [
+    "ansicht:lage"
+   ],
+   "kontrollen": [],
+   "text": "Qualitätsmanagement ouvre l'écran « Lage » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
    "id": "2026-11-29|k10-verwaltung-showroom#deckung",
    "tag": "2026-11-29",
    "uhr": "2026-11-29T09:18",
@@ -172,6 +200,34 @@
    ],
    "kontrollen": [],
    "text": "Administrator ouvre l'écran « Übergabe-Protokolle » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-11-29|k10-qm-bestaetigungen#deckung",
+   "tag": "2026-11-29",
+   "uhr": "2026-11-29T10:48",
+   "akteur": {
+    "profil": "qm",
+    "konto": "p-rolle-qm"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#qm/menue/bestaetigungen",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "qm",
+     "schirm": "bestaetigungen",
+     "anker": "bestaetigungen"
+    }
+   ],
+   "deckt": [
+    "ansicht:bestaetigungen"
+   ],
+   "kontrollen": [],
+   "text": "Qualitätsmanagement ouvre l'écran « Bestätigungen » et en consulte le contenu (relevé K10, économie)."
   },
   {
    "id": "2026-11-29|k10-fahrgemeinschaft-quartal#deckung",

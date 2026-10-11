@@ -146,6 +146,34 @@
    "text": "Administrator ouvre l'écran « Mitteilungen » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-12|k10-qm-durchfuehrung#deckung",
+   "tag": "2026-12-12",
+   "uhr": "2026-12-12T10:00",
+   "akteur": {
+    "profil": "qm",
+    "konto": "p-rolle-qm"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#qm/menue/durchfuehrung",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "qm",
+     "schirm": "durchfuehrung",
+     "anker": "durchfuehrung"
+    }
+   ],
+   "deckt": [
+    "ansicht:durchfuehrung"
+   ],
+   "kontrollen": [],
+   "text": "Qualitätsmanagement ouvre l'écran « Durchführung » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
    "id": "2026-12-12|k10-unterkunft-abweichungen#deckung",
    "tag": "2026-12-12",
    "uhr": "2026-12-12T10:36",

@@ -87,6 +87,34 @@
    "text": "Administrator ouvre l'écran « Kraftstoff » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-06|k10-qm-bilanz#deckung",
+   "tag": "2026-12-06",
+   "uhr": "2026-12-06T09:24",
+   "akteur": {
+    "profil": "qm",
+    "konto": "p-rolle-qm"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#qm/menue/bilanz",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "qm",
+     "schirm": "bilanz",
+     "anker": "bilanz"
+    }
+   ],
+   "deckt": [
+    "ansicht:bilanz"
+   ],
+   "kontrollen": [],
+   "text": "Qualitätsmanagement ouvre l'écran « Wochenbilanz » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
    "id": "2026-12-06|k10-unterkunft-postfach#deckung",
    "tag": "2026-12-06",
    "uhr": "2026-12-06T10:00",
@@ -197,6 +225,34 @@
    ],
    "kontrollen": [],
    "text": "Administrator ouvre l'écran « Versicherung » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-12-06|k10-qm-konto#deckung",
+   "tag": "2026-12-06",
+   "uhr": "2026-12-06T11:30",
+   "akteur": {
+    "profil": "qm",
+    "konto": "p-rolle-qm"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#qm/menue/konto",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "qm",
+     "schirm": "konto",
+     "anker": "konto"
+    }
+   ],
+   "deckt": [
+    "ansicht:konto"
+   ],
+   "kontrollen": [],
+   "text": "Qualitätsmanagement ouvre l'écran « Mein Konto » et en consulte le contenu (relevé K10, économie)."
   },
   {
    "id": "2026-12-06|k10-fahrgemeinschaft-unterkunft#deckung",
