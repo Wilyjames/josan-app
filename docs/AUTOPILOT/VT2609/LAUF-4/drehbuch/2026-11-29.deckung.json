@@ -286,6 +286,34 @@
    "text": "Geschäftsführung ouvre l'écran « Josan-Assistent » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-11-29|k10-statistiker-quartal#deckung",
+   "tag": "2026-11-29",
+   "uhr": "2026-11-29T13:30",
+   "akteur": {
+    "profil": "statistiker",
+    "konto": "p-rolle-statistiker"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#statistiker/menue/quartal",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "statistiker",
+     "schirm": "quartal",
+     "anker": "quartal"
+    }
+   ],
+   "deckt": [
+    "ansicht:quartal"
+   ],
+   "kontrollen": [],
+   "text": "Statistiker ouvre l'écran « Wochen-Übersicht » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
    "id": "2026-11-29|k10-einsatzleiter-unbest#deckung",
    "tag": "2026-11-29",
    "uhr": "2026-11-29T14:06",

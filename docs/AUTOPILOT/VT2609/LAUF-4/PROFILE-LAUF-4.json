@@ -1,5 +1,5 @@
 {
- "erzeugt": "2026-10-11T22:35:01.647Z",
+ "erzeugt": "2026-10-11T22:35:11.777Z",
  "fenster": {
   "von": "2026-11-26",
   "bis": "2026-12-16"
@@ -16645,6 +16645,631 @@
     },
     {
      "ref": "DREHBUCH-14-TAGE.json#2026-12-08/fahrgemeinschaft/0",
+     "texte": "EXPÉRIENCE · les écrans de ce profil sont mesurés à TROIS réglages, par les instruments de la maison et jamais à l'œil : téléphone vertical à 375 px, mode sombre (prefers-color-scheme), police au cran 140 %. La règle : aucun défilement horizontal de la page, aucun texte coupé ni chevauchant, aucune hauteur qui suit les données sans borne, chaque panneau défile dans son cadre avec son en-tête hors du défilement, et le menu reste tenu au cran 140 %",
+     "preuve": "aucun data-anker ni fonction de la Seitenabdeckung ne porte ce renvoi dans le code d'aujourd'hui"
+    }
+   ],
+   "zuErledigen": {
+    "boitesVues": [
+     "postfach",
+     "todos",
+     "msgs"
+    ],
+    "coquilleCommune": false,
+    "note": "Pas de Postfach commun par profil (KONZEPT-POSTFACH-PRO-PROFIL-2026-10-09.md) ; seules des boîtes ponctuelles existent, listées dans boitesVues."
+   },
+   "fehlerDerApp": []
+  },
+  "statistiker": {
+   "drole": "statistiker",
+   "konto": "p-rolle-statistiker",
+   "label": "Statistiker",
+   "start": "lage",
+   "metier": "rentab",
+   "menue": [
+    {
+     "view": "lage",
+     "label": "Lage",
+     "gruppe": "SMART",
+     "v3": [],
+     "deckung": [
+      "2026-12-13|k10-statistiker-lage#deckung"
+     ]
+    },
+    {
+     "view": "assistent",
+     "label": "Josan-Assistent",
+     "gruppe": "SMART",
+     "v3": [],
+     "deckung": [
+      "2026-12-14|k10-statistiker-assistent#deckung"
+     ]
+    },
+    {
+     "view": "monat",
+     "label": "Monat & Statistik",
+     "gruppe": "STEUERUNG",
+     "v3": [],
+     "deckung": [
+      "2026-12-15|k10-statistiker-monat#deckung"
+     ]
+    },
+    {
+     "view": "finanzen",
+     "label": "Kosten & Erlöse",
+     "gruppe": "STEUERUNG",
+     "v3": [],
+     "deckung": [
+      "2026-12-16|k10-statistiker-finanzen#deckung"
+     ]
+    },
+    {
+     "view": "rentab",
+     "label": "Rentabilität je Baustelle",
+     "gruppe": "STATISTIK",
+     "v3": [],
+     "deckung": [
+      "2026-11-26|k10-statistiker-rentab#deckung"
+     ]
+    },
+    {
+     "view": "statzuord",
+     "label": "Kosten-Zuordnung",
+     "gruppe": "STATISTIK",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-30/statistiker/8"
+     ],
+     "deckung": []
+    },
+    {
+     "view": "statkosten",
+     "label": "Kostenmodell",
+     "gruppe": "STATISTIK",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-12-03/statistiker/1"
+     ],
+     "deckung": []
+    },
+    {
+     "view": "defizit",
+     "label": "Wirtschaft",
+     "gruppe": "STATISTIK",
+     "v3": [],
+     "deckung": [
+      "2026-11-27|k10-statistiker-defizit#deckung"
+     ]
+    },
+    {
+     "view": "plan",
+     "label": "Wochenplan",
+     "gruppe": "PLANUNG",
+     "v3": [],
+     "deckung": [
+      "2026-11-28|k10-statistiker-plan#deckung"
+     ]
+    },
+    {
+     "view": "quartal",
+     "label": "Wochen-Übersicht",
+     "gruppe": "PLANUNG",
+     "v3": [],
+     "deckung": [
+      "2026-11-29|k10-statistiker-quartal#deckung"
+     ]
+    },
+    {
+     "view": "bilanz",
+     "label": "Wochenbilanz",
+     "gruppe": "PLANUNG",
+     "v3": [],
+     "deckung": [
+      "2026-11-30|k10-statistiker-bilanz#deckung"
+     ]
+    },
+    {
+     "view": "postfach",
+     "label": "Baustellen-Postfach",
+     "gruppe": "PLANUNG",
+     "v3": [],
+     "deckung": [
+      "2026-12-01|k10-statistiker-postfach#deckung"
+     ]
+    },
+    {
+     "view": "datencenter",
+     "label": "Datencenter",
+     "gruppe": "PLANUNG",
+     "v3": [],
+     "deckung": [
+      "2026-12-02|k10-statistiker-datencenter#deckung"
+     ]
+    },
+    {
+     "view": "msgs",
+     "label": "Mitteilungen",
+     "gruppe": "KOMMUNIKATION",
+     "v3": [],
+     "deckung": [
+      "2026-12-03|k10-statistiker-msgs#deckung"
+     ]
+    },
+    {
+     "view": "todos",
+     "label": "Meine Aufgaben",
+     "gruppe": "MEINE AUFGABEN",
+     "v3": [],
+     "deckung": [
+      "2026-12-04|k10-statistiker-todos#deckung"
+     ]
+    },
+    {
+     "view": "projekte",
+     "label": "Projekte & Nachträge",
+     "gruppe": "PROJEKTMANAGEMENT",
+     "v3": [],
+     "deckung": [
+      "2026-12-05|k10-statistiker-projekte#deckung"
+     ]
+    },
+    {
+     "view": "abweichungen",
+     "label": "Abweichungen & Maßnahmen",
+     "gruppe": "QUALITÄT",
+     "v3": [],
+     "deckung": [
+      "2026-12-06|k10-statistiker-abweichungen#deckung"
+     ]
+    },
+    {
+     "view": "dokumentation",
+     "label": "Dokumentation",
+     "gruppe": "PROTOKOLL",
+     "v3": [],
+     "deckung": [
+      "2026-12-07|k10-statistiker-dokumentation#deckung"
+     ]
+    },
+    {
+     "view": "konto",
+     "label": "Mein Konto",
+     "gruppe": "TEAM",
+     "v3": [],
+     "deckung": [
+      "2026-12-08|k10-statistiker-konto#deckung"
+     ]
+    },
+    {
+     "view": "showroom",
+     "label": "Showroom",
+     "gruppe": "TEAM",
+     "v3": [],
+     "deckung": [
+      "2026-12-09|k10-statistiker-showroom#deckung"
+     ]
+    }
+   ],
+   "ohneMenue": [],
+   "tore": {
+    "offen": 92,
+    "zu": 391,
+    "ohneWache": 19,
+    "unaufgeloest": 0
+   },
+   "funktionen": [
+    {
+     "szenario": "BE|statistiker|statistiker-kostenmodell-aendern",
+     "funktion": "Kosten-Inventar › Wirkung einer Kategorie ändern (Kosten-Zuordnung › panneau du haut)",
+     "result": "PASS",
+     "anker": "statistiker-kostenmodell-aendern",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|statistiker|statistiker-kostenmodell-standard",
+     "funktion": "Kosten-Inventar › Auf Standard zurücksetzen",
+     "result": "PASS",
+     "anker": "statistiker-kostenmodell-standard",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|statistiker|statistiker-vorschlag-entscheiden",
+     "funktion": "Kosten-Zuordnung › un Vorschlag : annehmen / manuell zuordnen / ablehnen",
+     "result": "PASS",
+     "anker": "statistiker-vorschlag-entscheiden",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|statistiker|statistiker-alle-annehmen",
+     "funktion": "Kosten-Zuordnung › Alle offenen Vorschläge annehmen",
+     "result": "PASS",
+     "anker": "statistiker-alle-annehmen",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|statistiker|statistiker-masse-ablehnen",
+     "funktion": "Kosten-Zuordnung › Auswahl ou Alle ablehnen → Pauschal-Umlage",
+     "result": "PASS",
+     "anker": "statistiker-masse-ablehnen",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|statistiker|statistiker-alle-zuruecksetzen · H2|statistiker|statistiker-alle-zuruecksetzen",
+     "funktion": "Kosten-Zuordnung › Alle Zuordnungen zurücksetzen",
+     "result": "PASS",
+     "anker": "statistiker-alle-zuruecksetzen",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|statistiker|statistiker-leistungszeitraum",
+     "funktion": "Rentabilität › Rechnungen — Leistungszeitraum übernehmen / ändern",
+     "result": "PASS",
+     "anker": "statistiker-leistungszeitraum",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|statistiker|statistiker-leistungszeitraum-reset",
+     "funktion": "Rentabilität › Rechnungen — Leistungszeitraum zurücksetzen",
+     "result": "PASS",
+     "anker": "statistiker-leistungszeitraum-reset",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|statistiker|statistiker-periode",
+     "funktion": "Rentabilität / Defizit-Analyse › Zeitraum wählen (Tag/Woche/Monat/Jahr) et trier",
+     "result": "PASS",
+     "anker": "statistiker-periode",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|statistiker|statistiker-rentab-export",
+     "funktion": "Rentabilität › Exports (PDF/Excel Premium, CSV, DATEV)",
+     "result": "PASS",
+     "anker": "statistiker-rentab-export",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|statistiker|statistiker-rentab-analysieren",
+     "funktion": "Rentabilität › « Analysieren » / « Details » (ouvrir la Defizit-Analyse d'un chantier)",
+     "result": "PASS",
+     "anker": "statistiker-rentab-analysieren",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|statistiker|statistiker-alarme",
+     "funktion": "Wirtschafts-Cockpit › lire et ouvrir une alarme",
+     "result": "PASS",
+     "anker": "statistiker-alarme",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|statistiker|statistiker-pilotage",
+     "funktion": "Wirtschafts-Cockpit › ouvrir une ligne du Baustellen-Pilotage",
+     "result": "PASS",
+     "anker": "statistiker-pilotage",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|statistiker|statistiker-entscheidung-vorschlagen",
+     "funktion": "Wirtschafts-Cockpit › Entscheidung vorschlagen",
+     "result": "PASS",
+     "anker": "statistiker-entscheidung-vorschlagen",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|statistiker|statistiker-entscheidung-korrigieren",
+     "funktion": "Wirtschafts-Cockpit › Vorschlag korrigieren (avant qu'un humain n'ait tranché)",
+     "result": "PASS",
+     "anker": "statistiker-entscheidung-korrigieren",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|statistiker|statistiker-wirtschaftsregeln-aendern",
+     "funktion": "Wirtschafts-Cockpit › Wirtschafts-Regeln ändern (seuils Grün/Orange, Verwaltungsmethode)",
+     "result": "PASS",
+     "anker": "statistiker-wirtschaftsregeln-aendern",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|statistiker|statistiker-wirtschaftsregeln-reset",
+     "funktion": "Wirtschafts-Cockpit › Wirtschafts-Regeln auf Standard zurücksetzen",
+     "result": "PASS",
+     "anker": "statistiker-wirtschaftsregeln-reset",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|statistiker|statistiker-simulation",
+     "funktion": "Wirtschafts-Cockpit › Simulation (§L, « ändert nie die echten Daten »)",
+     "result": "PASS",
+     "anker": "statistiker-simulation",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|statistiker|statistiker-eigene-kosten-erfassen",
+     "funktion": "Kostenmodell › Eigene Kosten erfassen",
+     "result": "PASS",
+     "anker": "statistiker-eigene-kosten-erfassen",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|statistiker|statistiker-eigene-kosten-korrigieren",
+     "funktion": "Kostenmodell › Eigene Kosten korrigieren",
+     "result": "PASS",
+     "anker": "statistiker-eigene-kosten-korrigieren",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|statistiker|statistiker-eigene-kosten-loeschen",
+     "funktion": "Kostenmodell › Eigene Kosten löschen (→ Papierkorb)",
+     "result": "PASS",
+     "anker": "statistiker-eigene-kosten-loeschen",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|statistiker|statistiker-eigene-kosten-wiederherstellen",
+     "funktion": "Kostenmodell › Eigene Kosten wiederherstellen",
+     "result": "PASS",
+     "anker": "statistiker-eigene-kosten-wiederherstellen",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|statistiker|statistiker-remontees",
+     "funktion": "Kostenmodell › Remontées aus den Abteilungen (lecture)",
+     "result": "PASS",
+     "anker": "statistiker-remontees",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|statistiker|statistiker-defizit",
+     "funktion": "Defizit-Analyse › choisir une Baustelle et lire les Maßnahmen chiffrées",
+     "result": "PASS",
+     "anker": "statistiker-defizit",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|statistiker|statistiker-finanzen-rechnung",
+     "funktion": "Kosten & Erlöse (Finanzen) › Rechnungs-Nr. am Kasten setzen / manuelle Rechnung erfassen",
+     "result": "PASS",
+     "anker": "statistiker-finanzen-rechnung",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|statistiker|statistiker-bilanz",
+     "funktion": "Wochenbilanz › lire les neuf blocs (dont le bloc 04, Kraftstoff en euros)",
+     "result": "PASS",
+     "anker": "statistiker-bilanz",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|statistiker|statistiker-projekte-lecture",
+     "funktion": "Projekte & Nachträge › lecture seule",
+     "result": "PASS",
+     "anker": "statistiker-projekte-lecture",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|statistiker|statistiker-mitteilungen",
+     "funktion": "Mitteilungen › un onglet sans sujet assigné",
+     "result": "PASS",
+     "anker": "statistiker-mitteilungen",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|statistiker|statistiker-socle-lecture",
+     "funktion": "Wochenplan, Baustellen-Postfach, Datencenter › lecture seule (le socle STATS_BASE)",
+     "result": "PASS",
+     "anker": "statistiker-socle-lecture",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "U|wirtschaft|wi-r1",
+     "funktion": "Wirtschaft — trois niveaux d'Erlös, la complétude avant le mot déficit, la descente par identifiants, le simulateur (update 9) › La complétude se lit AVANT le verdict, et une base trouée ne dit jamais « bestätigt »",
+     "result": "PASS",
+     "anker": "wi-r1",
+     "schirm": "wirtschaft",
+     "datei": "src/modules/statistik/components/Wirtschaft.jsx"
+    },
+    {
+     "szenario": "U|wirtschaft|wi-r2",
+     "funktion": "Wirtschaft — trois niveaux d'Erlös, la complétude avant le mot déficit, la descente par identifiants, le simulateur (update 9) › « Befund anlegen » refuse en le disant tant qu'une des cinq obligations manque",
+     "result": "PASS",
+     "anker": "wi-r2",
+     "schirm": "wirtschaft",
+     "datei": "src/modules/statistik/components/Wirtschaft.jsx"
+    },
+    {
+     "szenario": "U|wirtschaft|wi-r3",
+     "funktion": "Wirtschaft — trois niveaux d'Erlös, la complétude avant le mot déficit, la descente par identifiants, le simulateur (update 9) › Le simulateur calcule au bouton et n'écrit rien",
+     "result": "PASS",
+     "anker": "wi-r3",
+     "schirm": "wirtschaft",
+     "datei": "src/modules/statistik/components/Wirtschaft.jsx"
+    }
+   ],
+   "aufgaben": [
+    {
+     "id": "statistiker:tag:couverture-kostenmodell-5-fonction-s-de-l-ap",
+     "takt": "tag",
+     "titel": "Couverture · Kostenmodell : 5 fonction(s) de l'app jouées PAR LEUR ANCRE — Eigene Kosten erfassen [statistiker-eigene-kosten-erfassen] ; Eigene Kosten korrigieren [statistiker-eigene-kosten-korrigieren] ; Eigene Kosten l",
+     "beleg": "Seitenabdeckung:statistiker-eigene-kosten-erfassen",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-26/statistiker/0"
+     ]
+    },
+    {
+     "id": "statistiker:tag:couverture-wirtschafts-cockpit-7-fonction-s-",
+     "takt": "tag",
+     "titel": "Couverture · Wirtschafts-Cockpit : 7 fonction(s) de l'app jouées PAR LEUR ANCRE — lire et ouvrir une alarme [statistiker-alarme] ; ouvrir une ligne du Baustellen-Pilotage [statistiker-pilotage] ; Entscheidung vorschlagen",
+     "beleg": "Seitenabdeckung:statistiker-alarme",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-26/statistiker/1"
+     ]
+    },
+    {
+     "id": "statistiker:tag:couverture-defizit-analyse-1-fonction-s-de-l",
+     "takt": "tag",
+     "titel": "Couverture · Defizit-Analyse : 1 fonction(s) de l'app jouées PAR LEUR ANCRE — choisir une Baustelle et lire les Maßnahmen chiffrées [statistiker-defizit]",
+     "beleg": "Seitenabdeckung:statistiker-defizit",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-27/statistiker/0"
+     ]
+    },
+    {
+     "id": "statistiker:tag:couverture-mitteilungen-1-fonction-s-de-l-ap",
+     "takt": "tag",
+     "titel": "Couverture · Mitteilungen : 1 fonction(s) de l'app jouées PAR LEUR ANCRE — un onglet sans sujet assigné [statistiker-mitteilungen]",
+     "beleg": "Seitenabdeckung:statistiker-mitteilungen",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-27/statistiker/1"
+     ]
+    },
+    {
+     "id": "statistiker:woche:couverture-wochenbilanz-1-fonction-s-de-l-ap",
+     "takt": "woche",
+     "titel": "Couverture · Wochenbilanz : 1 fonction(s) de l'app jouées PAR LEUR ANCRE — lire les neuf blocs (dont le bloc 04, Kraftstoff en euros) [statistiker-bilanz]",
+     "beleg": "Seitenabdeckung:statistiker-bilanz",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-27/statistiker/2"
+     ]
+    },
+    {
+     "id": "statistiker:tag:couverture-kosten-erlose-1-fonction-s-de-l-a",
+     "takt": "tag",
+     "titel": "Couverture · Kosten & Erlöse : 1 fonction(s) de l'app jouées PAR LEUR ANCRE — Rechnungs-Nr. am Kasten setzen / manuelle Rechnung erfassen [statistiker-finanzen-rechnung]",
+     "beleg": "Seitenabdeckung:statistiker-finanzen-rechnung",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-28/statistiker/0"
+     ]
+    },
+    {
+     "id": "statistiker:tag:couverture-projekte-nachtrage-1-fonction-s-d",
+     "takt": "tag",
+     "titel": "Couverture · Projekte & Nachträge : 1 fonction(s) de l'app jouées PAR LEUR ANCRE — lecture seule [statistiker-projekte-lecture]",
+     "beleg": "Seitenabdeckung:statistiker-projekte-lecture",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-28/statistiker/1"
+     ]
+    },
+    {
+     "id": "statistiker:woche:couverture-wochenplan-baustellen-postfach-da",
+     "takt": "woche",
+     "titel": "Couverture · Wochenplan, Baustellen-Postfach, Datencenter : 1 fonction(s) de l'app jouées PAR LEUR ANCRE — lecture seule (le socle STATS_BASE) [statistiker-socle-lecture]",
+     "beleg": "Seitenabdeckung:statistiker-socle-lecture",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-28/statistiker/2"
+     ]
+    },
+    {
+     "id": "statistiker:tag:couverture-kosten-inventar-2-fonction-s-de-l",
+     "takt": "tag",
+     "titel": "Couverture · Kosten-Inventar : 2 fonction(s) de l'app jouées PAR LEUR ANCRE — Wirkung einer Kategorie ändern (Kosten-Zuordnung › panneau du haut) [statistiker-kostenmodell-aendern] ; Auf Standard zurücksetzen [statistike",
+     "beleg": "Seitenabdeckung:statistiker-kostenmodell-aendern",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-29/statistiker/0"
+     ]
+    },
+    {
+     "id": "statistiker:tag:couverture-rentabilitat-4-fonction-s-de-l-ap",
+     "takt": "tag",
+     "titel": "Couverture · Rentabilität : 4 fonction(s) de l'app jouées PAR LEUR ANCRE — Rechnungen — Leistungszeitraum übernehmen / ändern [statistiker-leistungszeitraum] ; Rechnungen — Leistungszeitraum zurücksetzen [statistiker-lei",
+     "beleg": "Seitenabdeckung:statistiker-leistungszeitraum",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-29/statistiker/1"
+     ]
+    },
+    {
+     "id": "statistiker:tag:couverture-kosten-zuordnung-4-fonction-s-de-",
+     "takt": "tag",
+     "titel": "Couverture · Kosten-Zuordnung : 4 fonction(s) de l'app jouées PAR LEUR ANCRE — un Vorschlag : annehmen / manuell zuordnen / ablehnen [statistiker-vorschlag-entscheiden] ; Alle offenen Vorschläge annehmen [statistiker-all",
+     "beleg": "Seitenabdeckung:statistiker-vorschlag-entscheiden",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-30/statistiker/9"
+     ]
+    },
+    {
+     "id": "statistiker:monat:couverture-rentabilitat-defizit-analyse-1-fo",
+     "takt": "monat",
+     "titel": "Couverture · Rentabilität / Defizit-Analyse : 1 fonction(s) de l'app jouées PAR LEUR ANCRE — Zeitraum wählen (Tag/Woche/Monat/Jahr) et trier [statistiker-periode]",
+     "beleg": "Seitenabdeckung:statistiker-periode",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-30/statistiker/10"
+     ]
+    },
+    {
+     "id": "statistiker:tag:couverture-wirtschaft-3-fonction-s-de-l-app-",
+     "takt": "tag",
+     "titel": "Couverture · wirtschaft : 3 fonction(s) de l'app jouées PAR LEUR ANCRE — La complétude se lit AVANT le verdict, et une base trouée ne dit jamais « bestätigt » [wi-r1] ; « Befund anlegen » refuse en le disant tant qu'une ",
+     "beleg": "src/modules/statistik/components/Wirtschaft.jsx Seitenabdeckung:wi-r1",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-30/statistiker/11"
+     ]
+    }
+   ],
+   "nichtGetragen": [
+    {
+     "ref": "DREHBUCH-14-TAGE.json#2026-11-30/statistiker/8",
+     "texte": "T10 ③ Le Statistiker AFFECTE les mêmes Kfz-Kosten le jour même, dans une VAGUE SÉPARÉE (ils doivent exister avant d'être affectés, leçon §7.18 du LAUF 2)",
+     "preuve": "aucun data-anker ni fonction de la Seitenabdeckung ne porte ce renvoi dans le code d'aujourd'hui"
+    },
+    {
+     "ref": "DREHBUCH-14-TAGE.json#2026-12-03/statistiker/1",
+     "texte": "T1 ⑬ La Statistik rend les mêmes heures et le même coût de main d'œuvre pour la même Baustelle",
+     "preuve": "aucun data-anker ni fonction de la Seitenabdeckung ne porte ce renvoi dans le code d'aujourd'hui"
+    },
+    {
+     "ref": "DREHBUCH-14-TAGE.json#2026-12-03/statistiker/2",
+     "texte": "T10 ⑥ La Statistik rend 4 910 € par la source fuhrpark, chaque position sur SA Baustelle",
+     "preuve": "aucun data-anker ni fonction de la Seitenabdeckung ne porte ce renvoi dans le code d'aujourd'hui"
+    },
+    {
+     "ref": "DREHBUCH-14-TAGE.json#2026-12-03/statistiker/3",
+     "texte": "T3 ⑪ La Statistik rend Σ Belege à 8 400 € par la source kraftstoff ; le Leitstand rend Σ LIBÉRÉ, un autre chiffre, et les deux se lisent",
+     "preuve": "aucun data-anker ni fonction de la Seitenabdeckung ne porte ce renvoi dans le code d'aujourd'hui"
+    },
+    {
+     "ref": "DREHBUCH-14-TAGE.json#2026-12-03/statistiker/4",
+     "texte": "T4 ⑦ La Statistik rend 5 950 € par la source material, et la Kostenzuordnung dit par quelle Baustelle",
+     "preuve": "aucun data-anker ni fonction de la Seitenabdeckung ne porte ce renvoi dans le code d'aujourd'hui"
+    },
+    {
+     "ref": "DREHBUCH-14-TAGE.json#2026-12-03/statistiker/5",
+     "texte": "T8 ⑤ La Statistik et les Rechnungen de novembre se verrouillent ; une Kostenzuordnung de novembre refuse avec son motif",
+     "preuve": "aucun data-anker ni fonction de la Seitenabdeckung ne porte ce renvoi dans le code d'aujourd'hui"
+    },
+    {
+     "ref": "DREHBUCH-14-TAGE.json#2026-12-03/statistiker/6",
+     "texte": "T9 ⑦ La Statistik rend 6 500 € par la source unterkunft, par chantier",
+     "preuve": "aucun data-anker ni fonction de la Seitenabdeckung ne porte ce renvoi dans le code d'aujourd'hui"
+    },
+    {
+     "ref": "DREHBUCH-14-TAGE.json#2026-12-09/statistiker/1",
      "texte": "EXPÉRIENCE · les écrans de ce profil sont mesurés à TROIS réglages, par les instruments de la maison et jamais à l'œil : téléphone vertical à 375 px, mode sombre (prefers-color-scheme), police au cran 140 %. La règle : aucun défilement horizontal de la page, aucun texte coupé ni chevauchant, aucune hauteur qui suit les données sans borne, chaque panneau défile dans son cadre avec son en-tête hors du défilement, et le menu reste tenu au cran 140 %",
      "preuve": "aucun data-anker ni fonction de la Seitenabdeckung ne porte ce renvoi dans le code d'aujourd'hui"
     }

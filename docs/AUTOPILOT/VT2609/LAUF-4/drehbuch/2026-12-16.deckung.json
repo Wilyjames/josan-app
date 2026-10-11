@@ -258,6 +258,34 @@
    "text": "Administrator ouvre l'écran « Audit-Mappe » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-16|k10-statistiker-finanzen#deckung",
+   "tag": "2026-12-16",
+   "uhr": "2026-12-16T13:06",
+   "akteur": {
+    "profil": "statistiker",
+    "konto": "p-rolle-statistiker"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#statistiker/menue/finanzen",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "statistiker",
+     "schirm": "finanzen",
+     "anker": "finanzen"
+    }
+   ],
+   "deckt": [
+    "ansicht:finanzen"
+   ],
+   "kontrollen": [],
+   "text": "Statistiker ouvre l'écran « Kosten & Erlöse » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
    "id": "2026-12-16|k10-einsatzleiter-material#deckung",
    "tag": "2026-12-16",
    "uhr": "2026-12-16T13:42",

@@ -345,6 +345,34 @@
    "text": "Geschäftsführung ouvre l'écran « Kosten-Zuordnung » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-08|k10-statistiker-konto#deckung",
+   "tag": "2026-12-08",
+   "uhr": "2026-12-08T14:24",
+   "akteur": {
+    "profil": "statistiker",
+    "konto": "p-rolle-statistiker"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#statistiker/menue/konto",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "statistiker",
+     "schirm": "konto",
+     "anker": "konto"
+    }
+   ],
+   "deckt": [
+    "ansicht:konto"
+   ],
+   "kontrollen": [],
+   "text": "Statistiker ouvre l'écran « Mein Konto » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
    "id": "2026-12-08|k10-einsatzleiter-fzpostfach#deckung",
    "tag": "2026-12-08",
    "uhr": "2026-12-08T15:00",

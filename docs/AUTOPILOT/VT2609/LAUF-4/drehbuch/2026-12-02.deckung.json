@@ -283,6 +283,34 @@
    "text": "Geschäftsführung ouvre l'écran « Koordination » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-02|k10-statistiker-datencenter#deckung",
+   "tag": "2026-12-02",
+   "uhr": "2026-12-02T13:48",
+   "akteur": {
+    "profil": "statistiker",
+    "konto": "p-rolle-statistiker"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#statistiker/menue/datencenter",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "statistiker",
+     "schirm": "datencenter",
+     "anker": "datencenter"
+    }
+   ],
+   "deckt": [
+    "ansicht:datencenter"
+   ],
+   "kontrollen": [],
+   "text": "Statistiker ouvre l'écran « Datencenter » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
    "id": "2026-12-02|k10-einsatzleiter-todos#deckung",
    "tag": "2026-12-02",
    "uhr": "2026-12-02T14:24",
