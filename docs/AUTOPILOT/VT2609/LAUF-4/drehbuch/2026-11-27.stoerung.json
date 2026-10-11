@@ -46,8 +46,8 @@
       },
       "stoerung": {
         "id": "S02",
-        "art": "Zwei Büros auf derselben Fiche",
-        "titel": "Lohn und Verwaltung schreiben dieselbe Stammdaten-Zeile von M13, die Lohn-Seite ist veraltet",
+        "art": "Deux bureaux sur la même fiche",
+        "titel": "Le Lohn et la Verwaltung écrivent la même ligne de Stammdaten de M13 ; la page du Lohn est périmée",
         "module": [
           "stammdaten",
           "lohn",
@@ -112,8 +112,8 @@
       },
       "stoerung": {
         "id": "S02",
-        "art": "Zwei Büros auf derselben Fiche",
-        "titel": "Lohn und Verwaltung schreiben dieselbe Stammdaten-Zeile von M13, die Lohn-Seite ist veraltet",
+        "art": "Deux bureaux sur la même fiche",
+        "titel": "Le Lohn et la Verwaltung écrivent la même ligne de Stammdaten de M13 ; la page du Lohn est périmée",
         "module": [
           "stammdaten",
           "lohn",
@@ -182,8 +182,8 @@
       },
       "stoerung": {
         "id": "S02",
-        "art": "Zwei Büros auf derselben Fiche",
-        "titel": "Lohn und Verwaltung schreiben dieselbe Stammdaten-Zeile von M13, die Lohn-Seite ist veraltet",
+        "art": "Deux bureaux sur la même fiche",
+        "titel": "Le Lohn et la Verwaltung écrivent la même ligne de Stammdaten de M13 ; la page du Lohn est périmée",
         "module": [
           "stammdaten",
           "lohn",
@@ -247,8 +247,8 @@
       },
       "stoerung": {
         "id": "S02",
-        "art": "Zwei Büros auf derselben Fiche",
-        "titel": "Lohn und Verwaltung schreiben dieselbe Stammdaten-Zeile von M13, die Lohn-Seite ist veraltet",
+        "art": "Deux bureaux sur la même fiche",
+        "titel": "Le Lohn et la Verwaltung écrivent la même ligne de Stammdaten de M13 ; la page du Lohn est périmée",
         "module": [
           "stammdaten",
           "lohn",
@@ -308,8 +308,8 @@
       },
       "stoerung": {
         "id": "S02",
-        "art": "Zwei Büros auf derselben Fiche",
-        "titel": "Lohn und Verwaltung schreiben dieselbe Stammdaten-Zeile von M13, die Lohn-Seite ist veraltet",
+        "art": "Deux bureaux sur la même fiche",
+        "titel": "Le Lohn et la Verwaltung écrivent la même ligne de Stammdaten de M13 ; la page du Lohn est périmée",
         "module": [
           "stammdaten",
           "lohn",
@@ -370,8 +370,8 @@
       },
       "stoerung": {
         "id": "S02",
-        "art": "Zwei Büros auf derselben Fiche",
-        "titel": "Lohn und Verwaltung schreiben dieselbe Stammdaten-Zeile von M13, die Lohn-Seite ist veraltet",
+        "art": "Deux bureaux sur la même fiche",
+        "titel": "Le Lohn et la Verwaltung écrivent la même ligne de Stammdaten de M13 ; la page du Lohn est périmée",
         "module": [
           "stammdaten",
           "lohn",
@@ -379,6 +379,116 @@
         ]
       },
       "text": "Le Verlauf ne doit pas raconter un changement de Steuerklasse refusé (App.jsx journalise au changement du menu, avant l'écriture : à vérifier)"
+    },
+    {
+      "id": "2026-11-27|gf|stundenloehne-lesen|M13#stoerung",
+      "tag": "2026-11-27",
+      "uhr": "2026-11-27T09:30",
+      "akteur": {
+        "profil": "gf",
+        "konto": "p-rolle-chefin"
+      },
+      "quelle": "stoerung",
+      "herkunft": "K7 stoerung S02",
+      "modul": "lohn",
+      "tor": null,
+      "eingabe": {},
+      "erwartet": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "Ligne M13 aux Stundenlöhne",
+            "wert": "vollzeit_168 · Steuerklasse 1 · Grundlohn inchangé"
+          }
+        ]
+      },
+      "lesen": [
+        {
+          "profil": "gf",
+          "schirm": "loehne",
+          "anker": "lohn-stundenloehne",
+          "wert": "Piotr Zieliński · Steuerklasse 1"
+        }
+      ],
+      "kontrollen": [],
+      "deckt": [
+        "ansicht:loehne"
+      ],
+      "nach": [
+        "2026-11-27|lohn|stundenloehne-neu-lesen|M13#stoerung"
+      ],
+      "banc": {
+        "spielbar": true
+      },
+      "ecran": {
+        "spielbar": true
+      },
+      "stoerung": {
+        "id": "S02",
+        "art": "Deux bureaux sur la même fiche",
+        "titel": "Le Lohn et la Verwaltung écrivent la même ligne de Stammdaten de M13 ; la page du Lohn est périmée",
+        "module": [
+          "stammdaten",
+          "lohn",
+          "verlauf"
+        ]
+      },
+      "text": "La Geschäftsführung, qui tient aussi les taux, lit la même ligne : rien n'a bougé dans la paie"
+    },
+    {
+      "id": "2026-11-27|master|stamm-lesen|M13#stoerung",
+      "tag": "2026-11-27",
+      "uhr": "2026-11-27T09:35",
+      "akteur": {
+        "profil": "master",
+        "konto": "p-rolle-master"
+      },
+      "quelle": "stoerung",
+      "herkunft": "K7 stoerung S02",
+      "modul": "stammdaten",
+      "tor": null,
+      "eingabe": {},
+      "erwartet": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "Fiche M13 aux Stammdaten",
+            "wert": "Telefon 0151 2604 1313 ; une seule version de la ligne après la collision"
+          }
+        ]
+      },
+      "lesen": [
+        {
+          "profil": "master",
+          "schirm": "stamm",
+          "anker": "stammdaten.verbunden-oeffnen",
+          "wert": "Piotr Zieliński"
+        }
+      ],
+      "kontrollen": [],
+      "deckt": [
+        "funktion:BE|master|master-mitarbeiter-crud · H2|master|master-mitarbeiter-crud"
+      ],
+      "nach": [
+        "2026-11-27|verwaltung|stamm-lesen|M13#stoerung"
+      ],
+      "banc": {
+        "spielbar": true
+      },
+      "ecran": {
+        "spielbar": true
+      },
+      "stoerung": {
+        "id": "S02",
+        "art": "Deux bureaux sur la même fiche",
+        "titel": "Le Lohn et la Verwaltung écrivent la même ligne de Stammdaten de M13 ; la page du Lohn est périmée",
+        "module": [
+          "stammdaten",
+          "lohn",
+          "verlauf"
+        ]
+      },
+      "text": "Le Master relit la fiche et ses liens : la ligne de M13 est entière"
     }
   ]
 }

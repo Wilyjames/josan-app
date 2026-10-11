@@ -48,8 +48,8 @@
       },
       "stoerung": {
         "id": "S11",
-        "art": "Mitfahrer sagt am Sonntag ab",
-        "titel": "M02 sagt um 05:20 seine Mitfahrt in der Fahrgemeinschaft B05 ab ; die Fahrt wird ohne ihn bestätigt",
+        "art": "Un passager se désiste un dimanche",
+        "titel": "M02 annule à 05:20 son trajet dans la Fahrgemeinschaft de B05 ; la Fahrt est confirmée sans lui",
         "module": [
           "fahrgemeinschaft",
           "notifications",
@@ -128,8 +128,8 @@
       },
       "stoerung": {
         "id": "S11",
-        "art": "Mitfahrer sagt am Sonntag ab",
-        "titel": "M02 sagt um 05:20 seine Mitfahrt in der Fahrgemeinschaft B05 ab ; die Fahrt wird ohne ihn bestätigt",
+        "art": "Un passager se désiste un dimanche",
+        "titel": "M02 annule à 05:20 son trajet dans la Fahrgemeinschaft de B05 ; la Fahrt est confirmée sans lui",
         "module": [
           "fahrgemeinschaft",
           "notifications",
@@ -184,8 +184,8 @@
       },
       "stoerung": {
         "id": "S11",
-        "art": "Mitfahrer sagt am Sonntag ab",
-        "titel": "M02 sagt um 05:20 seine Mitfahrt in der Fahrgemeinschaft B05 ab ; die Fahrt wird ohne ihn bestätigt",
+        "art": "Un passager se désiste un dimanche",
+        "titel": "M02 annule à 05:20 son trajet dans la Fahrgemeinschaft de B05 ; la Fahrt est confirmée sans lui",
         "module": [
           "fahrgemeinschaft",
           "notifications",
@@ -240,8 +240,8 @@
       },
       "stoerung": {
         "id": "S11",
-        "art": "Mitfahrer sagt am Sonntag ab",
-        "titel": "M02 sagt um 05:20 seine Mitfahrt in der Fahrgemeinschaft B05 ab ; die Fahrt wird ohne ihn bestätigt",
+        "art": "Un passager se désiste un dimanche",
+        "titel": "M02 annule à 05:20 son trajet dans la Fahrgemeinschaft de B05 ; la Fahrt est confirmée sans lui",
         "module": [
           "fahrgemeinschaft",
           "notifications",
@@ -303,8 +303,8 @@
       },
       "stoerung": {
         "id": "S11",
-        "art": "Mitfahrer sagt am Sonntag ab",
-        "titel": "M02 sagt um 05:20 seine Mitfahrt in der Fahrgemeinschaft B05 ab ; die Fahrt wird ohne ihn bestätigt",
+        "art": "Un passager se désiste un dimanche",
+        "titel": "M02 annule à 05:20 son trajet dans la Fahrgemeinschaft de B05 ; la Fahrt est confirmée sans lui",
         "module": [
           "fahrgemeinschaft",
           "notifications",
@@ -365,8 +365,8 @@
       },
       "stoerung": {
         "id": "S11",
-        "art": "Mitfahrer sagt am Sonntag ab",
-        "titel": "M02 sagt um 05:20 seine Mitfahrt in der Fahrgemeinschaft B05 ab ; die Fahrt wird ohne ihn bestätigt",
+        "art": "Un passager se désiste un dimanche",
+        "titel": "M02 annule à 05:20 son trajet dans la Fahrgemeinschaft de B05 ; la Fahrt est confirmée sans lui",
         "module": [
           "fahrgemeinschaft",
           "notifications",
@@ -439,8 +439,8 @@
       },
       "stoerung": {
         "id": "S11",
-        "art": "Mitfahrer sagt am Sonntag ab",
-        "titel": "M02 sagt um 05:20 seine Mitfahrt in der Fahrgemeinschaft B05 ab ; die Fahrt wird ohne ihn bestätigt",
+        "art": "Un passager se désiste un dimanche",
+        "titel": "M02 annule à 05:20 son trajet dans la Fahrgemeinschaft de B05 ; la Fahrt est confirmée sans lui",
         "module": [
           "fahrgemeinschaft",
           "notifications",
@@ -494,8 +494,8 @@
       },
       "stoerung": {
         "id": "S11",
-        "art": "Mitfahrer sagt am Sonntag ab",
-        "titel": "M02 sagt um 05:20 seine Mitfahrt in der Fahrgemeinschaft B05 ab ; die Fahrt wird ohne ihn bestätigt",
+        "art": "Un passager se désiste un dimanche",
+        "titel": "M02 annule à 05:20 son trajet dans la Fahrgemeinschaft de B05 ; la Fahrt est confirmée sans lui",
         "module": [
           "fahrgemeinschaft",
           "notifications",
@@ -555,8 +555,8 @@
       },
       "stoerung": {
         "id": "S11",
-        "art": "Mitfahrer sagt am Sonntag ab",
-        "titel": "M02 sagt um 05:20 seine Mitfahrt in der Fahrgemeinschaft B05 ab ; die Fahrt wird ohne ihn bestätigt",
+        "art": "Un passager se désiste un dimanche",
+        "titel": "M02 annule à 05:20 son trajet dans la Fahrgemeinschaft de B05 ; la Fahrt est confirmée sans lui",
         "module": [
           "fahrgemeinschaft",
           "notifications",

@@ -53,8 +53,8 @@
       },
       "stoerung": {
         "id": "S09",
-        "art": "Tankbeleg in Verzug",
-        "titel": "Der Beleg der Anfrage nr 22 (M07, 250 €) fehlt am Morgen : Erinnerung, Lohn-Blick, Assistent",
+        "art": "Un Tankbeleg en retard",
+        "titel": "Le Beleg de la demande nr 22 (M07, 250 €) manque au matin : rappel, regard du Lohn, Assistant",
         "module": [
           "kraftstoff",
           "notifications",
@@ -133,8 +133,8 @@
       },
       "stoerung": {
         "id": "S09",
-        "art": "Tankbeleg in Verzug",
-        "titel": "Der Beleg der Anfrage nr 22 (M07, 250 €) fehlt am Morgen : Erinnerung, Lohn-Blick, Assistent",
+        "art": "Un Tankbeleg en retard",
+        "titel": "Le Beleg de la demande nr 22 (M07, 250 €) manque au matin : rappel, regard du Lohn, Assistant",
         "module": [
           "kraftstoff",
           "notifications",
@@ -191,8 +191,8 @@
       },
       "stoerung": {
         "id": "S09",
-        "art": "Tankbeleg in Verzug",
-        "titel": "Der Beleg der Anfrage nr 22 (M07, 250 €) fehlt am Morgen : Erinnerung, Lohn-Blick, Assistent",
+        "art": "Un Tankbeleg en retard",
+        "titel": "Le Beleg de la demande nr 22 (M07, 250 €) manque au matin : rappel, regard du Lohn, Assistant",
         "module": [
           "kraftstoff",
           "notifications",
@@ -248,8 +248,8 @@
       },
       "stoerung": {
         "id": "S09",
-        "art": "Tankbeleg in Verzug",
-        "titel": "Der Beleg der Anfrage nr 22 (M07, 250 €) fehlt am Morgen : Erinnerung, Lohn-Blick, Assistent",
+        "art": "Un Tankbeleg en retard",
+        "titel": "Le Beleg de la demande nr 22 (M07, 250 €) manque au matin : rappel, regard du Lohn, Assistant",
         "module": [
           "kraftstoff",
           "notifications",
@@ -314,8 +314,8 @@
       },
       "stoerung": {
         "id": "S09",
-        "art": "Tankbeleg in Verzug",
-        "titel": "Der Beleg der Anfrage nr 22 (M07, 250 €) fehlt am Morgen : Erinnerung, Lohn-Blick, Assistent",
+        "art": "Un Tankbeleg en retard",
+        "titel": "Le Beleg de la demande nr 22 (M07, 250 €) manque au matin : rappel, regard du Lohn, Assistant",
         "module": [
           "kraftstoff",
           "notifications",
@@ -378,8 +378,8 @@
       },
       "stoerung": {
         "id": "S09",
-        "art": "Tankbeleg in Verzug",
-        "titel": "Der Beleg der Anfrage nr 22 (M07, 250 €) fehlt am Morgen : Erinnerung, Lohn-Blick, Assistent",
+        "art": "Un Tankbeleg en retard",
+        "titel": "Le Beleg de la demande nr 22 (M07, 250 €) manque au matin : rappel, regard du Lohn, Assistant",
         "module": [
           "kraftstoff",
           "notifications",
@@ -388,6 +388,120 @@
         ]
       },
       "text": "L'Assistant rend le même nombre que le Leitstand"
+    },
+    {
+      "id": "2026-12-04|gf|leitstand-lesen|belege#stoerung",
+      "tag": "2026-12-04",
+      "uhr": "2026-12-04T06:55",
+      "akteur": {
+        "profil": "gf",
+        "konto": "p-rolle-chefin"
+      },
+      "quelle": "stoerung",
+      "herkunft": "K7 stoerung S09",
+      "modul": "kraftstoff",
+      "tor": null,
+      "eingabe": {},
+      "erwartet": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "Leitstand vu par la Geschäftsführung",
+            "wert": "nr 22 : Stufe 2 ; nr 19 et nr 23 : sans relance manuelle"
+          }
+        ]
+      },
+      "lesen": [
+        {
+          "profil": "gf",
+          "schirm": "fuel",
+          "anker": "kraftstoff.beleg-erinnern",
+          "wert": "nr 22 · Stufe 2"
+        }
+      ],
+      "kontrollen": [],
+      "deckt": [
+        "funktion:BE|kraftstoff|kraftstoff-erinnern"
+      ],
+      "nach": [
+        "2026-12-04|kraftstoff|beleg-erinnern|nr22-M07#stoerung"
+      ],
+      "banc": {
+        "spielbar": true
+      },
+      "ecran": {
+        "spielbar": true
+      },
+      "stoerung": {
+        "id": "S09",
+        "art": "Un Tankbeleg en retard",
+        "titel": "Le Beleg de la demande nr 22 (M07, 250 €) manque au matin : rappel, regard du Lohn, Assistant",
+        "module": [
+          "kraftstoff",
+          "notifications",
+          "lohn",
+          "assistent"
+        ]
+      },
+      "text": "La Geschäftsführung lit le cran de relance"
+    },
+    {
+      "id": "2026-12-04|teamleiter|assistent-fragen|tankbelege#stoerung",
+      "tag": "2026-12-04",
+      "uhr": "2026-12-04T07:00",
+      "akteur": {
+        "profil": "teamleiter",
+        "konto": "p-rolle-teamleiter"
+      },
+      "quelle": "stoerung",
+      "herkunft": "K7 stoerung S09",
+      "modul": "assistent",
+      "tor": null,
+      "eingabe": {
+        "frage": "Welche Tankbelege fehlen heute?"
+      },
+      "erwartet": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "Réponse de l'Assistant sous le Teamleiter",
+            "wert": "le même nombre que sous le Master"
+          }
+        ]
+      },
+      "lesen": [
+        {
+          "profil": "teamleiter",
+          "schirm": "assistent",
+          "anker": "assistent.ergebnis",
+          "wert": "3 Tankbelege"
+        }
+      ],
+      "kontrollen": [],
+      "deckt": [
+        "ansicht:assistent"
+      ],
+      "nach": [
+        "2026-12-04|master|assistent-fragen|tankbelege#stoerung"
+      ],
+      "banc": {
+        "spielbar": true
+      },
+      "ecran": {
+        "spielbar": true
+      },
+      "stoerung": {
+        "id": "S09",
+        "art": "Un Tankbeleg en retard",
+        "titel": "Le Beleg de la demande nr 22 (M07, 250 €) manque au matin : rappel, regard du Lohn, Assistant",
+        "module": [
+          "kraftstoff",
+          "notifications",
+          "lohn",
+          "assistent"
+        ]
+      },
+      "text": "Sous un autre profil, l'Assistant rend le même nombre"
     }
   ]
 }

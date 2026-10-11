@@ -58,8 +58,8 @@
       },
       "stoerung": {
         "id": "S08",
-        "art": "Korrektur nach Monatsabschluss abgelehnt",
-        "titel": "Die Kfz-Steuer November von SB-VT 2604 soll nach dem Abschluss korrigiert werden ; der Fuhrpark wird zweimal abgewiesen",
+        "art": "Une correction refusée après la clôture du mois",
+        "titel": "La Kfz-Steuer de novembre de SB-VT 2604 doit être corrigée après la clôture ; le Fuhrpark est refusé deux fois",
         "module": [
           "fuhrpark",
           "abschluss",
@@ -119,8 +119,8 @@
       },
       "stoerung": {
         "id": "S08",
-        "art": "Korrektur nach Monatsabschluss abgelehnt",
-        "titel": "Die Kfz-Steuer November von SB-VT 2604 soll nach dem Abschluss korrigiert werden ; der Fuhrpark wird zweimal abgewiesen",
+        "art": "Une correction refusée après la clôture du mois",
+        "titel": "La Kfz-Steuer de novembre de SB-VT 2604 doit être corrigée après la clôture ; le Fuhrpark est refusé deux fois",
         "module": [
           "fuhrpark",
           "abschluss",
@@ -180,8 +180,8 @@
       },
       "stoerung": {
         "id": "S08",
-        "art": "Korrektur nach Monatsabschluss abgelehnt",
-        "titel": "Die Kfz-Steuer November von SB-VT 2604 soll nach dem Abschluss korrigiert werden ; der Fuhrpark wird zweimal abgewiesen",
+        "art": "Une correction refusée après la clôture du mois",
+        "titel": "La Kfz-Steuer de novembre de SB-VT 2604 doit être corrigée après la clôture ; le Fuhrpark est refusé deux fois",
         "module": [
           "fuhrpark",
           "abschluss",
@@ -242,8 +242,8 @@
       },
       "stoerung": {
         "id": "S08",
-        "art": "Korrektur nach Monatsabschluss abgelehnt",
-        "titel": "Die Kfz-Steuer November von SB-VT 2604 soll nach dem Abschluss korrigiert werden ; der Fuhrpark wird zweimal abgewiesen",
+        "art": "Une correction refusée après la clôture du mois",
+        "titel": "La Kfz-Steuer de novembre de SB-VT 2604 doit être corrigée après la clôture ; le Fuhrpark est refusé deux fois",
         "module": [
           "fuhrpark",
           "abschluss",
@@ -303,8 +303,8 @@
       },
       "stoerung": {
         "id": "S08",
-        "art": "Korrektur nach Monatsabschluss abgelehnt",
-        "titel": "Die Kfz-Steuer November von SB-VT 2604 soll nach dem Abschluss korrigiert werden ; der Fuhrpark wird zweimal abgewiesen",
+        "art": "Une correction refusée après la clôture du mois",
+        "titel": "La Kfz-Steuer de novembre de SB-VT 2604 doit être corrigée après la clôture ; le Fuhrpark est refusé deux fois",
         "module": [
           "fuhrpark",
           "abschluss",
@@ -312,6 +312,171 @@
         ]
       },
       "text": "La Statistik lit la même ligne, au même montant, sur B04"
+    },
+    {
+      "id": "2026-12-03|kraftstoff|kfzkosten-lesen|SB-VT2604#stoerung",
+      "tag": "2026-12-03",
+      "uhr": "2026-12-03T18:50",
+      "akteur": {
+        "profil": "kraftstoff",
+        "konto": "p-rolle-kraftstoff"
+      },
+      "quelle": "stoerung",
+      "herkunft": "K7 stoerung S08",
+      "modul": "fuhrpark",
+      "tor": null,
+      "eingabe": {},
+      "erwartet": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "Kfz-Kosten SB-VT 2604 (vue Kraftstoff)",
+            "wert": "Kfz-Steuer 50,00 € au 30.11"
+          }
+        ]
+      },
+      "lesen": [
+        {
+          "profil": "kraftstoff",
+          "schirm": "fzkosten",
+          "anker": "fuhrpark-kfzkosten-erfassen",
+          "wert": "Kfz-Steuer · 50,00 €"
+        }
+      ],
+      "kontrollen": [],
+      "deckt": [
+        "ansicht:fzkosten"
+      ],
+      "nach": [
+        "2026-12-03|fuhrpark|kfzkosten-lesen|SB-VT2604#stoerung"
+      ],
+      "banc": {
+        "spielbar": true
+      },
+      "ecran": {
+        "spielbar": true
+      },
+      "stoerung": {
+        "id": "S08",
+        "art": "Une correction refusée après la clôture du mois",
+        "titel": "La Kfz-Steuer de novembre de SB-VT 2604 doit être corrigée après la clôture ; le Fuhrpark est refusé deux fois",
+        "module": [
+          "fuhrpark",
+          "abschluss",
+          "statistik"
+        ]
+      },
+      "text": "Le Kraftstoff, qui voit le parc sans y écrire, lit le même montant"
+    },
+    {
+      "id": "2026-12-03|projektmanager|rentab-lesen|B04#stoerung",
+      "tag": "2026-12-03",
+      "uhr": "2026-12-03T18:55",
+      "akteur": {
+        "profil": "projektmanager",
+        "konto": "p-rolle-projektmanager"
+      },
+      "quelle": "stoerung",
+      "herkunft": "K7 stoerung S08",
+      "modul": "statistik",
+      "tor": null,
+      "eingabe": {},
+      "erwartet": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "Rentabilität B04",
+            "wert": "inchangée par les deux refus"
+          }
+        ]
+      },
+      "lesen": [
+        {
+          "profil": "projektmanager",
+          "schirm": "rentab",
+          "anker": "pm-rentabilitaet",
+          "wert": "B04"
+        }
+      ],
+      "kontrollen": [],
+      "deckt": [
+        "funktion:BE|projektmanager|pm-rentabilitaet"
+      ],
+      "nach": [
+        "2026-12-03|statistiker|fuhrpark-quelle-lesen|B04-november#stoerung"
+      ],
+      "banc": {
+        "spielbar": true
+      },
+      "ecran": {
+        "spielbar": true
+      },
+      "stoerung": {
+        "id": "S08",
+        "art": "Une correction refusée après la clôture du mois",
+        "titel": "La Kfz-Steuer de novembre de SB-VT 2604 doit être corrigée après la clôture ; le Fuhrpark est refusé deux fois",
+        "module": [
+          "fuhrpark",
+          "abschluss",
+          "statistik"
+        ]
+      },
+      "text": "Le Projektmanager lit la Rentabilität de B04 : aucun écart"
+    },
+    {
+      "id": "2026-12-03|master|abschluss-lesen|2026-11#stoerung",
+      "tag": "2026-12-03",
+      "uhr": "2026-12-03T19:00",
+      "akteur": {
+        "profil": "master",
+        "konto": "p-rolle-master"
+      },
+      "quelle": "stoerung",
+      "herkunft": "K7 stoerung S08",
+      "modul": "abschluss",
+      "tor": null,
+      "eingabe": {},
+      "erwartet": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "Monatsabschluss 2026-11",
+            "wert": "geschlossen ; aucune réouverture demandée (la Nachzahlung de 5 € entrera en décembre par sa propre pièce)"
+          }
+        ]
+      },
+      "lesen": [
+        {
+          "profil": "master",
+          "schirm": "lohnmonat",
+          "anker": "master-mois-reouvrir",
+          "wert": "2026-11 geschlossen"
+        }
+      ],
+      "kontrollen": [],
+      "deckt": [
+        "funktion:BE|master|master-mois-reouvrir · H2|master|master-mois-reouvrir"
+      ],
+      "nach": [
+        "2026-12-03|gf|abschluss-lesen|2026-11#stoerung"
+      ],
+      "banc": {
+        "spielbar": true
+      },
+      "ecran": {
+        "spielbar": true
+      },
+      "stoerung": {
+        "id": "S08",
+        "art": "Une correction refusée après la clôture du mois",
+        "titel": "La Kfz-Steuer de novembre de SB-VT 2604 doit être corrigée après la clôture ; le Fuhrpark est refusé deux fois",
+        "module": [
+          "fuhrpark",
+          "abschluss",
+          "statistik"
+        ]
+      },
+      "text": "Le Master, seul à pouvoir rouvrir, ne rouvre pas : la clôture tient"
     }
   ]
 }

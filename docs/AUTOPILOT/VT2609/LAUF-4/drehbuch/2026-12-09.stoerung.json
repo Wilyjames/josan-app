@@ -52,8 +52,8 @@
       },
       "stoerung": {
         "id": "S14",
-        "art": "LN-Zuordnung im geschlossenen Monat abgelehnt",
-        "titel": "Ein Leistungsnachweis von B07 aus dem November soll auf B01 umgehängt und dann entkoppelt werden ; der geschlossene November weist beides ab",
+        "art": "Une Zuordnung de LN refusée sur le mois clos",
+        "titel": "Un Leistungsnachweis de B07 daté de novembre doit passer sur B01, puis être détaché ; novembre clos refuse les deux",
         "module": [
           "ln",
           "abschluss",
@@ -118,8 +118,8 @@
       },
       "stoerung": {
         "id": "S14",
-        "art": "LN-Zuordnung im geschlossenen Monat abgelehnt",
-        "titel": "Ein Leistungsnachweis von B07 aus dem November soll auf B01 umgehängt und dann entkoppelt werden ; der geschlossene November weist beides ab",
+        "art": "Une Zuordnung de LN refusée sur le mois clos",
+        "titel": "Un Leistungsnachweis de B07 daté de novembre doit passer sur B01, puis être détaché ; novembre clos refuse les deux",
         "module": [
           "ln",
           "abschluss",
@@ -183,8 +183,8 @@
       },
       "stoerung": {
         "id": "S14",
-        "art": "LN-Zuordnung im geschlossenen Monat abgelehnt",
-        "titel": "Ein Leistungsnachweis von B07 aus dem November soll auf B01 umgehängt und dann entkoppelt werden ; der geschlossene November weist beides ab",
+        "art": "Une Zuordnung de LN refusée sur le mois clos",
+        "titel": "Un Leistungsnachweis de B07 daté de novembre doit passer sur B01, puis être détaché ; novembre clos refuse les deux",
         "module": [
           "ln",
           "abschluss",
@@ -244,8 +244,8 @@
       },
       "stoerung": {
         "id": "S14",
-        "art": "LN-Zuordnung im geschlossenen Monat abgelehnt",
-        "titel": "Ein Leistungsnachweis von B07 aus dem November soll auf B01 umgehängt und dann entkoppelt werden ; der geschlossene November weist beides ab",
+        "art": "Une Zuordnung de LN refusée sur le mois clos",
+        "titel": "Un Leistungsnachweis de B07 daté de novembre doit passer sur B01, puis être détaché ; novembre clos refuse les deux",
         "module": [
           "ln",
           "abschluss",
@@ -306,8 +306,8 @@
       },
       "stoerung": {
         "id": "S14",
-        "art": "LN-Zuordnung im geschlossenen Monat abgelehnt",
-        "titel": "Ein Leistungsnachweis von B07 aus dem November soll auf B01 umgehängt und dann entkoppelt werden ; der geschlossene November weist beides ab",
+        "art": "Une Zuordnung de LN refusée sur le mois clos",
+        "titel": "Un Leistungsnachweis de B07 daté de novembre doit passer sur B01, puis être détaché ; novembre clos refuse les deux",
         "module": [
           "ln",
           "abschluss",
@@ -361,8 +361,8 @@
       },
       "stoerung": {
         "id": "S14",
-        "art": "LN-Zuordnung im geschlossenen Monat abgelehnt",
-        "titel": "Ein Leistungsnachweis von B07 aus dem November soll auf B01 umgehängt und dann entkoppelt werden ; der geschlossene November weist beides ab",
+        "art": "Une Zuordnung de LN refusée sur le mois clos",
+        "titel": "Un Leistungsnachweis de B07 daté de novembre doit passer sur B01, puis être détaché ; novembre clos refuse les deux",
         "module": [
           "ln",
           "abschluss",
@@ -370,6 +370,116 @@
         ]
       },
       "text": "Le Nachweis-Paket de B07 au Datencenter est intact"
+    },
+    {
+      "id": "2026-12-09|lohn|lohnmonat-lesen|B07-november#stoerung",
+      "tag": "2026-12-09",
+      "uhr": "2026-12-09T10:25",
+      "akteur": {
+        "profil": "lohn",
+        "konto": "p-rolle-lohn"
+      },
+      "quelle": "stoerung",
+      "herkunft": "K7 stoerung S14",
+      "modul": "abschluss",
+      "tor": null,
+      "eingabe": {},
+      "erwartet": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "Lohn-Monat November (photo de clôture)",
+            "wert": "les heures de B07 inchangées"
+          }
+        ]
+      },
+      "lesen": [
+        {
+          "profil": "lohn",
+          "schirm": "lohnmonat",
+          "anker": "lm-volet-zeit",
+          "wert": "B07 novembre"
+        }
+      ],
+      "kontrollen": [],
+      "deckt": [
+        "ansicht:lohnmonat"
+      ],
+      "nach": [
+        "2026-12-09|lohn|abschluss-lesen|2026-11#stoerung"
+      ],
+      "banc": {
+        "spielbar": true
+      },
+      "ecran": {
+        "spielbar": true
+      },
+      "stoerung": {
+        "id": "S14",
+        "art": "Une Zuordnung de LN refusée sur le mois clos",
+        "titel": "Un Leistungsnachweis de B07 daté de novembre doit passer sur B01, puis être détaché ; novembre clos refuse les deux",
+        "module": [
+          "ln",
+          "abschluss",
+          "statistik"
+        ]
+      },
+      "text": "La photo de clôture de novembre ne bouge pas"
+    },
+    {
+      "id": "2026-12-09|einsatzleiter|postfach-lesen|B07#stoerung",
+      "tag": "2026-12-09",
+      "uhr": "2026-12-09T10:30",
+      "akteur": {
+        "profil": "einsatzleiter",
+        "konto": "p-rolle-einsatzleiter"
+      },
+      "quelle": "stoerung",
+      "herkunft": "K7 stoerung S14",
+      "modul": "ln",
+      "tor": null,
+      "eingabe": {},
+      "erwartet": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "Baustellen-Postfach B07",
+            "wert": "le LN de novembre à sa place"
+          }
+        ]
+      },
+      "lesen": [
+        {
+          "profil": "einsatzleiter",
+          "schirm": "postfach",
+          "anker": "teamleiter-postfach",
+          "wert": "B07"
+        }
+      ],
+      "kontrollen": [],
+      "deckt": [
+        "ansicht:postfach"
+      ],
+      "nach": [
+        "2026-12-09|lnb|ln-entkoppeln-refus|B07-november#stoerung"
+      ],
+      "banc": {
+        "spielbar": true
+      },
+      "ecran": {
+        "spielbar": true
+      },
+      "stoerung": {
+        "id": "S14",
+        "art": "Une Zuordnung de LN refusée sur le mois clos",
+        "titel": "Un Leistungsnachweis de B07 daté de novembre doit passer sur B01, puis être détaché ; novembre clos refuse les deux",
+        "module": [
+          "ln",
+          "abschluss",
+          "statistik"
+        ]
+      },
+      "text": "L'Einsatzleitung relit le dossier de B07 : rien n'a été déplacé"
     }
   ]
 }
