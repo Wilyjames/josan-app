@@ -146,6 +146,11 @@ export async function weltBauen() {
   if (_resetDemo) _resetDemo();
   lohnsaetzeVergessen();
   setBestaetigungsTor(null);
+  // 11.10.2026 · LAUF 4 : les taux à date d'effet sont un état de MODULE (lib/lohn.js#setLohnSdAm),
+  // que vider MEM ne vide pas. Un banc qui en pose (la variante `satzDatiert` de l'oracle) les
+  // laisserait au monde suivant, qui paierait M03 et M08 au taux d'un autre monde. Relire le magasin
+  // vide les remet à rien : même geste que l'app au démarrage.
+  await lohnRepository.konditionen();
 
   const ids = {
     mitarbeiter: {}, baustellen: {}, profile: {},

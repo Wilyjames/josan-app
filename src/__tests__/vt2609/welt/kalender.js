@@ -38,6 +38,9 @@ import { kraftstoffRepository } from "../../../modules/kraftstoff/repository.js"
 import { materialRepository } from "../../../modules/material/repository.js";
 import { fuhrparkRepository } from "../../../modules/fuhrpark/repository.js";
 import { statistikRepository } from "../../../modules/statistik/repository.js";
+import { unterkunftRepository, unterkunftZuordnungRepository } from "../../../modules/unterkunft/repository.js";
+import { projekteRepository } from "../../../modules/projekte/repository.js";
+import { abschlussRepository } from "../../../modules/abschluss/repository.js";
 // 08.10.2026 — `KALENDER` n'est plus lu ici : le dépliage du calendrier a
 // déménagé dans `entfalten.js`, qui lit le sol lui-même. Le nom restait
 // importé sans lecteur, et le lint le disait.
@@ -415,9 +418,134 @@ export async function kalenderSpielen(bisDatum = DATENSATZ.periode.bis) {
     await rechnungenSchreiben([r]);
   }
 
+  const woche3 = await woche3Spielen(bis);
+
   vi.setSystemTime(D(bisDatum));
   return { wochen, index, einsatzRef, entfaltet, antragIds, abzugIds, fuelIds, rueckzahlungIds,
-    materialIds, ereignisIds, kfzKostenIds, artikelId, rechnungen: spaete.map((r) => r.nr) };
+    materialIds, ereignisIds, kfzKostenIds, artikelId, rechnungen: spaete.map((r) => r.nr), woche3 };
+}
+
+// ------------------------------------------------------------
+//  ④ 11.10.2026 · LAUF 4 — LA CLÔTURE DE NOVEMBRE ET LA TROISIÈME SEMAINE.
+//
+//  Ce que le sol décrit sous `woche3` avec `spielt: true`, joué par la porte
+//  de chaque domaine, à sa date, sous son profil. Les absences, les journées
+//  de bureau et l'Unterweisung de la troisième semaine passent par les
+//  familles ci-dessus (ce sont des jetons du PLAN) ; ici, seulement ce qui
+//  n'est pas un jeton. Rien de tout cela ne pose un euro sur 2026 : c'est la
+//  règle du sol, et l'oracle la mesure (jalons du 09.12 et du 16.12).
+//
+//  LA CLÔTURE DE NOVEMBRE (le 03.12, jour 8) se joue APRÈS toutes les
+//  familles : le rejeu va famille par famille et non jour par jour, et aucune
+//  écriture qu'il pose après le 03.12 n'est datée de novembre (les Lohnabzüge
+//  de fin novembre tombent en décembre, Beleg + 3 jours). Elle ne change aucun
+//  nombre : le Lohn-Monat se recalcule (lohn/logic.js est pur), la clôture
+//  verrouille les écritures datées du mois. Sans photo, comme le banc
+//  buecher.test.js la joue : la photo est un geste d'écran.
+// ------------------------------------------------------------
+const W3 = () => DATENSATZ.woche3 || {};
+const w3Uhr = (iso, h) => { const d = D(iso); d.setHours(h); return d; };
+
+async function woche3Spielen(bis) {
+  const w3 = W3();
+  const out = { abschluss: null, auszuege: [], fahrzeugeFrei: [], projektId: null, planTag: null, ukZuordnungId: null };
+
+  // — la clôture de novembre, sous le Lohn (Lohn-Monat et Büro-Monat).
+  const ma = w3.monatsabschluss;
+  if (ma && ma.spielt && bis(ma.datum)) {
+    vi.setSystemTime(w3Uhr(ma.datum, 18));
+    await alsAkteur(AKTEURE.lohn, async () => {
+      await abschlussRepository.schliessen({ monat: ma.monat, akteur: AKTEURE.lohn.name, rolle: ma.rolle });
+      await bueroRepository.monatSchliessen(ma.monat, AKTEURE.lohn.name, ma.rolle);
+    });
+    out.abschluss = ma.monat;
+  }
+
+  // — l'Auszug, le lendemain de la fin des chantiers : chaque séjour qui finit avec eux est rendu.
+  const az = w3.auszug;
+  if (az && az.spielt && bis(az.datum)) {
+    vi.setSystemTime(w3Uhr(az.datum, 9));
+    await alsAkteur(AKTEURE.unterkunft, async () => {
+      for (const u of await unterkunftRepository.liste()) {
+        for (const b of (u.belegungen || []).filter((x) => x.bis === az.bis)) {
+          await unterkunftRepository.freigeben(u.id, b.id, az.bis, AKTEURE.unterkunft.name);
+          out.auszuege.push(`${u.name}|${b.maId}`);
+        }
+      }
+    });
+  }
+
+  // — les véhicules rendus, sauf celui que l'équipe du nouvel Auftrag garde.
+  const ff = w3.fahrzeugeFrei;
+  if (ff && ff.spielt && bis(ff.datum)) {
+    vi.setSystemTime(w3Uhr(ff.datum, 9));
+    await alsAkteur(AKTEURE.fuhrpark, async () => {
+      const liste = await fuhrparkRepository.liste();
+      for (const f of DATENSATZ.fahrzeuge) {
+        if ((ff.ausser || []).includes(f.id)) continue;
+        const fz = liste.find((x) => x.kennzeichen === f.kennzeichen);
+        if (!fz || !fz.mitarbeiterId) continue;
+        await fuhrparkRepository.zuordnen({ fahrzeugId: fz.id, mitarbeiterId: null,
+          mitarbeiterName: (maVon(fz.mitarbeiterId) || {}).name || "", akteur: AKTEURE.fuhrpark.name, rolle: "fuhrpark" });
+        out.fahrzeugeFrei.push(f.id);
+      }
+    });
+  }
+
+  // — le nouvel Auftrag : le Projekt et son budget (Projektmanager), puis le plan de sa
+  //   première semaine (Einsatzleitung) et les lits qu'elle demande (Unterkunft).
+  const a = w3.auftrag;
+  if (a && a.spielt && bis(a.projekt.datum)) {
+    vi.setSystemTime(w3Uhr(a.projekt.datum, 10));
+    const p = await alsAkteur(AKTEURE.projektmanager, () => projekteRepository.anlegen({
+      titel: a.name, kunde: a.kunde, anrs: [a.anr], von: a.leistungszeitraum.von, bis: a.leistungszeitraum.bis,
+      budget: a.projekt.budget }, AKTEURE.projektmanager.name));
+    out.projektId = p && p.id;
+  }
+  if (a && a.spielt && bis(a.planung.datum)) {
+    vi.setSystemTime(w3Uhr(a.planung.datum, 10));
+    const woche = auftragWocheBauen(a);
+    await alsAkteur(AKTEURE.einsatzleiter, async () => {
+      await planungRepository.writeWeek(woche.tag, woche);
+      const idx = (await planungRepository.listWeeks()) || [];
+      if (!idx.includes(woche.tag)) await planungRepository.writeIndex([...idx, woche.tag]);
+    });
+    out.planTag = woche.tag;
+    const uk = a.unterkunft;
+    if (uk && bis(uk.datum)) {
+      const ziel = DATENSATZ.unterkuenfte.find((x) => x.id === uk.unterkunftId);
+      const echt = (await unterkunftRepository.liste()).find((x) => x.name === (ziel || {}).name);
+      const z = await alsAkteur(AKTEURE.unterkunft, () => unterkunftZuordnungRepository.anlegen({
+        unterkunftId: echt.id, baustelle: a.name, von: uk.von, bis: uk.bis, geplant: uk.geplant,
+      }, AKTEURE.unterkunft.name));
+      out.ukZuordnungId = z && z.id;
+    }
+  }
+  return out;
+}
+
+/** La première semaine du nouvel Auftrag, à la forme de `wochenBauen` : un Kasten par homme, le
+ *  nom, le Kunde et l'A-Nummer de l'Auftrag sur chaque jour. Ses Schichten ne sont pas confirmées :
+ *  elles sont PLANIFIÉES, et le Bestätigungs-Tor les tient hors du Lohn tant que personne ne les
+ *  confirme (lib/woche.js:865). */
+export function auftragWocheBauen(a) {
+  const monday = montagVon(a.schichten[0].datum);
+  const tag = weekTagFor(monday);
+  const week = { tag, monday: monday.toISOString(), blocks: [] };
+  const je = new Map();
+  for (const s of a.schichten) {
+    if (montagVon(s.datum).getTime() !== monday.getTime()) throw new Error(`${a.key} : une seule semaine de plan (${s.datum})`);
+    if (!je.has(s.maId)) {
+      const b = emptyBlock();
+      b.pers = [{ perDay: Array.from({ length: 7 }, () => ({ funktion: "", gemeldet: "", abgerechnet: "", auto: "" })) }];
+      week.blocks.push(b); je.set(s.maId, b);
+    }
+    const b = je.get(s.maId); const d = wochentag(s.datum);
+    b.titles[d] = a.name;
+    b.days[d] = { ...leererTag(), uhrzeit: `${s.von}-${s.bis}`, kunde: a.kunde, anr: a.anr, status: "Erfolgreich" };
+    b.pers[0].perDay[d] = { funktion: s.funktion, gemeldet: maVon(s.maId).name, abgerechnet: "", auto: "", maId: s.maId, abMaId: "" };
+  }
+  return week;
 }
 
 export async function torenNeuSetzen() {

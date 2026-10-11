@@ -33,11 +33,17 @@ import { materialRepository } from "../../../modules/material/repository.js";
 import { ct } from "../../../modules/statistik/logic.js";
 import { weltBauen, DATENSATZ, KALENDER, PHASEN, ABSCHNITTE, phaseBis, AKTEURE, baustelleName, maVon } from "./welt.js";
 import { kalenderEntfalten } from "./kalender.js";
-import { mondeJusqua, mondeMitLohn, basis, zeile, transportMatrix, KEYS, MONATE, E2 } from "./messung.js";
+import { mondeJusqua, mondeMitLohn, basis, zeile, transportMatrix, KEYS, MONATE, E2, jalonMessen, woche3Messen } from "./messung.js";
 
 const ORAKEL = JSON.parse(readFileSync(new URL("./orakel.json", import.meta.url), "utf8"));
 const Z = ORAKEL.ziel;
 let W = null;
+// 11.10.2026 · LAUF 4 : le plan porte désormais la première semaine du nouvel Auftrag B08, en
+// janvier 2027 (sol, `woche3.auftrag`) : vingt Schichten PLANIFIÉES, non confirmées, hors de la
+// fenêtre. Les cas qui comptent les Schichten de la fenêtre les lisent par ce filtre ; le bloc
+// « troisième semaine » plus bas lit le nouvel Auftrag pour lui-même.
+const imFenster = (e) => isoDay(e.date) <= DATENSATZ.periode.bis;
+const EIN = () => W.einsaetze.filter(imFenster);
 
 beforeAll(async () => {
   vi.useFakeTimers({ now: new Date(2026, 8, 23), toFake: ["Date"] });
@@ -166,7 +172,7 @@ describe("§1 A · le sol : 15 hommes, 14 profils et le Sakra, 7 chantiers, 8 vo
   });
 
   it("sept chantiers dans le plan, avec A-Nummer et client ; huit voitures ; quatre logements ; huit articles", async () => {
-    const namen = new Set(W.einsaetze.map((e) => e.baustelle));
+    const namen = new Set(EIN().map((e) => e.baustelle));
     expect(namen.size).toBe(7);
     for (const b of DATENSATZ.baustellen) {
       const eins = W.einsaetze.filter((e) => e.baustelle === b.name);
@@ -207,8 +213,8 @@ describe("§2 C · 75/75 couples homme × fonction, et les treize codes", () => 
     expect(couples).toBe(75);
     const codes = new Set(W.einsaetze.map((e) => funktionsCode(e.funktion)));
     expect(codes.size).toBe(FUNKTIONS_KATALOG.length);
-    expect(W.einsaetze.filter((e) => e.unbestaetigt), "tout est confirmé").toHaveLength(0);
-    expect(W.einsaetze.filter((e) => !e.durchgefuehrt), "tout est constaté").toHaveLength(0);
+    expect(EIN().filter((e) => e.unbestaetigt), "tout est confirmé dans la fenêtre").toHaveLength(0);
+    expect(EIN().filter((e) => !e.durchgefuehrt), "tout est constaté dans la fenêtre").toHaveLength(0);
   });
 });
 
@@ -223,10 +229,21 @@ describe("§3 D/E · les cas nommés : Krank, Urlaub, UP, Büro, nuits, dimanche
     }
     const antraege = await sGet("state:antraege", []);
     expect(antraege.every((a) => a.status === "genehmigt")).toBe(true);
-    expect(antraege).toHaveLength(30);
-    expect(W.schulungen).toHaveLength(15);
+    // 11.10.2026 · LAUF 4 — CHANGEMENT D'ATTENDU, ET SON MOTIF : la troisième semaine ajoute six
+    // Urlaubsanträge (du 14 au 16.12), deux Krankmeldungen (M02, M12, le 14.12) et quatre
+    // Unterweisungen du nouvel Auftrag (le 15.12). Le compte se lit dans le sol, jamais en dur :
+    // les trente du LAUF 3 restent les trente d'avant la fin des chantiers.
+    const ende = DATENSATZ.baustellenEnde;
+    const anzahl = (pred) => ent.abwesenheiten.filter(pred).length;
+    expect(antraege).toHaveLength(anzahl((a) => a.typ === "krank" || a.typ === "urlaub"));
+    expect(antraege.filter((a) => a.von <= ende), "les trente du LAUF 3").toHaveLength(30);
+    expect(antraege.filter((a) => a.von > ende).map((a) => `${a.typ}|${a.mitarbeiterId}|${a.von}|${a.bis}`).sort()).toEqual([
+      "krank|m02|2026-12-14|2026-12-15", "krank|m12|2026-12-14|2026-12-14",
+      ...["m01", "m03", "m05", "m07", "m08", "m13"].map((m) => `urlaub|${m}|2026-12-14|2026-12-16`)].sort());
+    expect(W.schulungen).toHaveLength(anzahl((a) => a.typ === "up"));
+    expect(W.schulungen.filter((x) => x.von > ende).map((x) => x.mitarbeiterId).sort()).toEqual(DATENSATZ.woche3.auftrag.team.slice().sort());
     expect(ent.schichten).toHaveLength(ORAKEL.welt.schichten);
-    expect(W.einsaetze).toHaveLength(ORAKEL.welt.schichten);
+    expect(EIN()).toHaveLength(ORAKEL.welt.schichten);
   });
 
   // 08.10.2026 · LAUF 3 : la fenêtre du 26.11 au 09.12 n'a aucun Feiertag, et le banc le DIT au
@@ -426,10 +443,72 @@ describe("§4 T · B05 et B07 sont UNVOLLSTÄNDIG avant leurs Rechnungen, puis c
   });
 });
 
+// ============================================================
+//  11.10.2026 · LAUF 4 — LA TROISIÈME SEMAINE ET LES JALONS, CONFRONTÉS AUX MOTEURS.
+//  Chaque cas relit le monde rejoué par beforeAll (au 16.12) ou un monde rejoué à
+//  un jalon, et le confronte à l'oracle du disque : jamais l'oracle à lui-même.
+// ============================================================
+describe("LAUF 4 · la troisième semaine (10.12 au 16.12) et les quatre jalons", () => {
+  it("la troisième semaine ne pose aucun euro sur les chantiers : le Lohn, les Kosten et l'Erlös du 16.12 sont ceux du 09.12, donc ceux du cahier", () => {
+    const j09 = ORAKEL.jalons[DATENSATZ.baustellenEnde];
+    const bs = basis(W);
+    for (const key of KEYS) expect(E2(bs.get(baustelleName(key)).lohnCt / 100), `${key} · Lohn`).toBe(j09.lohnBaustelle[key]);
+    expect(E2(W.rent.summe.kosten)).toBe(j09.kosten.summe);
+    expect(E2(W.rent.summe.erloes)).toBe(j09.statistik.summe.erloes);
+    expect(E2(W.rent.summe.gewinn)).toBe(CAHIER_J.GESAMT.ergebnis);
+    expect(W.rent.zeilen.map((z) => z.baustelle).sort(), "sept lignes de Rentabilität en 2026, pas une de plus").toEqual(DATENSATZ.baustellen.map((b) => b.name).sort());
+  });
+
+  it("la paie de décembre vit après la clôture de novembre : le Brutto de décembre grandit des seules absences payées, homme par homme", () => {
+    const dez = MONATE[MONATE.length - 1];
+    const j09 = ORAKEL.jalons[DATENSATZ.baustellenEnde];
+    let summe = 0;
+    for (const m of DATENSATZ.mitarbeiter) {
+      const A = W.monat[dez].rows.find((x) => x.maId === m.id);
+      const erwartet = (ORAKEL.woche3.bruttoDezember[m.id] || { delta: 0 }).delta;
+      expect(E2(A.brutto - j09.bruttoJeMitarbeiter[m.id][dez]), `${m.testRolle} · Brutto de décembre, 09.12 → 16.12`).toBe(erwartet);
+      summe = E2(summe + A.brutto);
+    }
+    expect(E2(summe - j09.bruttoJeMonat[dez])).toBe(ORAKEL.woche3.bruttoDezember.summe);
+    // Et pas un euro de Schicht : le Lohn des Schichten de décembre est celui du 09.12.
+    expect(E2(W.monat[dez].rows.reduce((t, A) => t + A.grund + A.zuschlagSum, 0))).toBe(j09.lohnJeMonat[dez]);
+    // Témoin contraire : M12 est Teilzeit, sa Krankmeldung du 14.12 n'est pas payée (n° 64).
+    expect(ORAKEL.woche3.abwesenheiten.some((a) => a.maId === "m12" && a.typ === "krank")).toBe(true);
+    expect(ORAKEL.woche3.bruttoDezember.m12, "M12 : Krank non payé en Teilzeit").toBeUndefined();
+  });
+
+  it("l'Auszug, les véhicules rendus, la clôture de novembre et le nouvel Auftrag se relisent dans le monde comme l'oracle les dit", async () => {
+    const w3 = await woche3Messen(W);
+    expect(w3.unterkunft).toEqual(ORAKEL.woche3.unterkunft);
+    expect(w3.fuhrpark).toEqual(ORAKEL.woche3.fuhrpark);
+    expect(w3.monatsabschluss).toEqual(ORAKEL.woche3.monatsabschluss);
+    expect(w3.auftrag).toEqual(ORAKEL.woche3.auftrag);
+    const a = DATENSATZ.woche3.auftrag;
+    expect(w3.auftrag.projekt.kunde, "un des Kunden semés").toBe(DATENSATZ.baustellen.find((b) => b.key === "B02").kunde);
+    expect(w3.auftrag.plan.tage.every((d) => d > DATENSATZ.periode.bis && d.startsWith("2027-")), "planifié après la fenêtre, en 2027").toBe(true);
+    expect(W.einsaetze.filter((e) => e.baustelle === a.name).every((e) => e.unbestaetigt && e.anr === a.anr && e.kunde === a.kunde)).toBe(true);
+  });
+
+  it("les quatre jalons du disque sont ceux de ce monde : rejoué au 30.11, au 05.12 et au 09.12, il rend leurs nombres", async () => {
+    for (const bis of [phaseBis("A1"), phaseBis("A2"), DATENSATZ.baustellenEnde]) {
+      const WJ = await mondeMitLohn(bis);
+      const j = await jalonMessen(WJ, bis);
+      const o = ORAKEL.jalons[bis];
+      expect(j.lohnBaustelle, `${bis} · Lohn par chantier`).toEqual(o.lohnBaustelle);
+      expect(j.kosten, `${bis} · Kosten par source`).toEqual(o.kosten);
+      expect(j.statistik, `${bis} · Rentabilität`).toEqual(o.statistik);
+      expect(j.bruttoJeMitarbeiter, `${bis} · Brutto par homme`).toEqual(o.bruttoJeMitarbeiter);
+      expect(j.welt, `${bis} · la forme du monde`).toEqual(o.welt);
+    }
+    expect(Object.keys(ORAKEL.jalons).filter((k) => k !== "_")).toEqual(["2026-11-30", "2026-12-05", "2026-12-09", "2026-12-16"]);
+    W = await mondeMitLohn(DATENSATZ.periode.bis);
+  }, 300000);
+});
+
 describe("le monde est rejouable", () => {
   it("kalenderEntfalten est pur, la fenêtre est celle du cahier, les trois actes et les trois Abschnitte", () => {
     expect(JSON.stringify(kalenderEntfalten())).toBe(JSON.stringify(kalenderEntfalten()));
-    const tage = W.einsaetze.map((e) => isoDay(e.date)).sort();
+    const tage = EIN().map((e) => isoDay(e.date)).sort();
     expect(tage[0] >= KALENDER.von && tage[tage.length - 1] <= KALENDER.bis).toBe(true);
     // 11.10.2026 · LAUF 4 — CHANGEMENT D'ATTENDU, ET SON MOTIF : la fenêtre passe à vingt et un
     // jours (concept LAUF 4, §12 décision 1) et la troisième semaine est l'acte A4. Les trois actes

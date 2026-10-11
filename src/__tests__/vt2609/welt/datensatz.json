@@ -40,6 +40,412 @@
     ]
   },
   "baustellenEnde": "2026-12-09",
+  "woche3": {
+    "_": "La troisième semaine (acte A4, du 10.12 au 16.12.2026) : chaque objet une fois, avec sa date. `spielt: true` = joué par kalender.js, donc dans l'oracle ; `spielt: false` = décrit pour le Drehbuch, l'oracle dit son effet attendu.",
+    "unterweisung": "Baustelleneinweisung VT2609-B08 Ludwigshafen (UP)",
+    "abnahmen": {
+      "spielt": false,
+      "porte": "koordinationRepository.todoSpeichern puis todoStatus « geprueft » (l'Endabnahme d'une Aufgabe : l'app n'a pas d'Abnahme de chantier)",
+      "effet": "aucun euro",
+      "liste": [
+        {
+          "baustelle": "B01",
+          "datum": "2026-12-10"
+        },
+        {
+          "baustelle": "B02",
+          "datum": "2026-12-10"
+        },
+        {
+          "baustelle": "B03",
+          "datum": "2026-12-11"
+        },
+        {
+          "baustelle": "B04",
+          "datum": "2026-12-10"
+        },
+        {
+          "baustelle": "B05",
+          "datum": "2026-12-11"
+        },
+        {
+          "baustelle": "B06",
+          "datum": "2026-12-10"
+        },
+        {
+          "baustelle": "B07",
+          "datum": "2026-12-11"
+        }
+      ]
+    },
+    "schlussrechnung": {
+      "spielt": false,
+      "effet": "aucun euro : chacun des sept chantiers est facturé pour tout son Leistungszeitraum (26.11 au 09.12) par les huit Rechnungen du sol, la dernière le 08.12. Une Rechnung de plus sur B01 à B07 compterait le même euro deux fois.",
+      "porte": "statistikRepository.rechnungZeitraumSetzen (le Leistungszeitraum relu et accepté) ; l'app ne connaît ni Schluss- ni Abschlagsrechnung (grep : 0)"
+    },
+    "auszug": {
+      "spielt": true,
+      "datum": "2026-12-10",
+      "porte": "unterkunftRepository.freigeben",
+      "bis": "2026-12-09",
+      "effet": "aucun euro (les loyers se répartissent par les Zuordnungen, jamais par les Belegungen) ; aucune Belegung ouverte au-delà du 09.12"
+    },
+    "fahrzeugeFrei": {
+      "spielt": true,
+      "datum": "2026-12-11",
+      "porte": "fuhrparkRepository.zuordnen (mitarbeiterId null)",
+      "ausser": [
+        "vt2609-fz-02"
+      ],
+      "warum": "le Kombi Mannheim reste à M09, qui conduit l'équipe du nouvel Auftrag",
+      "effet": "aucun euro"
+    },
+    "monatsabschluss": {
+      "spielt": true,
+      "monat": "2026-11",
+      "datum": "2026-12-03",
+      "rolle": "lohn",
+      "porte": "abschlussRepository.schliessen et bueroRepository.monatSchliessen",
+      "effet": "aucun euro : le Lohn-Monat se recalcule, la clôture verrouille les écritures datées de novembre"
+    },
+    "auftrag": {
+      "spielt": true,
+      "key": "B08",
+      "name": "VT2609-B08 Ludwigshafen",
+      "kunde": "DB InfraGO · RB Südwest",
+      "anr": "A9001008",
+      "adresse": "Berliner Platz 1, 67059 Ludwigshafen am Rhein",
+      "warumKunde": "un des sept Kunden semés, et le seul qui porte déjà deux chantiers (B02, B07) : sa fiche dit « ein Kunde, zwei Baustellen »",
+      "machbarkeit": {
+        "spielt": false,
+        "datum": "2026-12-10",
+        "porte": "machbarkeit() (calcul pur) puis projekteRepository.varianteSpeichern sous le Projektmanager, varianteAnnehmen sous la GF"
+      },
+      "projekt": {
+        "datum": "2026-12-11",
+        "porte": "projekteRepository.anlegen",
+        "akteur": "projektmanager",
+        "budget": 14500
+      },
+      "planung": {
+        "datum": "2026-12-14",
+        "porte": "planungRepository.writeWeek",
+        "akteur": "einsatzleiter"
+      },
+      "leistungszeitraum": {
+        "von": "2027-01-04",
+        "bis": "2027-01-08"
+      },
+      "warumJanuar": "la semaine suivante de l'entreprise après la fin du test et la pause des fêtes (concept §12 décision 1 : elle s'arrête avant les fêtes, qui fausseraient le plan) ; et une Schicht planifiée en 2026 ouvrirait une ligne de chantier de 2026",
+      "team": [
+        "m04",
+        "m06",
+        "m09",
+        "m10"
+      ],
+      "fahrzeug": "vt2609-fz-02",
+      "unterkunft": {
+        "unterkunftId": "vt2609-uk-01",
+        "von": "2027-01-04",
+        "bis": "2027-01-08",
+        "geplant": 4,
+        "datum": "2026-12-14",
+        "porte": "unterkunftZuordnungRepository.anlegen"
+      },
+      "material": {
+        "spielt": false,
+        "regel": "réservé dans les lignes « mat » du Kasten (lib/woche.js:233), jamais par bewegungBuchen avec geplantFuer, qui coûte le jour même"
+      },
+      "schichten": [
+        {
+          "datum": "2027-01-04",
+          "maId": "m04",
+          "funktion": "250 BAE",
+          "von": "06:00",
+          "bis": "18:00"
+        },
+        {
+          "datum": "2027-01-04",
+          "maId": "m06",
+          "funktion": "250 BAE",
+          "von": "06:00",
+          "bis": "18:00"
+        },
+        {
+          "datum": "2027-01-04",
+          "maId": "m09",
+          "funktion": "250 BAE",
+          "von": "06:00",
+          "bis": "18:00"
+        },
+        {
+          "datum": "2027-01-04",
+          "maId": "m10",
+          "funktion": "200 ARB",
+          "von": "06:00",
+          "bis": "18:00"
+        },
+        {
+          "datum": "2027-01-05",
+          "maId": "m04",
+          "funktion": "250 BAE",
+          "von": "06:00",
+          "bis": "18:00"
+        },
+        {
+          "datum": "2027-01-05",
+          "maId": "m06",
+          "funktion": "250 BAE",
+          "von": "06:00",
+          "bis": "18:00"
+        },
+        {
+          "datum": "2027-01-05",
+          "maId": "m09",
+          "funktion": "250 BAE",
+          "von": "06:00",
+          "bis": "18:00"
+        },
+        {
+          "datum": "2027-01-05",
+          "maId": "m10",
+          "funktion": "200 ARB",
+          "von": "06:00",
+          "bis": "18:00"
+        },
+        {
+          "datum": "2027-01-06",
+          "maId": "m04",
+          "funktion": "250 BAE",
+          "von": "06:00",
+          "bis": "18:00"
+        },
+        {
+          "datum": "2027-01-06",
+          "maId": "m06",
+          "funktion": "250 BAE",
+          "von": "06:00",
+          "bis": "18:00"
+        },
+        {
+          "datum": "2027-01-06",
+          "maId": "m09",
+          "funktion": "250 BAE",
+          "von": "06:00",
+          "bis": "18:00"
+        },
+        {
+          "datum": "2027-01-06",
+          "maId": "m10",
+          "funktion": "200 ARB",
+          "von": "06:00",
+          "bis": "18:00"
+        },
+        {
+          "datum": "2027-01-07",
+          "maId": "m04",
+          "funktion": "250 BAE",
+          "von": "06:00",
+          "bis": "18:00"
+        },
+        {
+          "datum": "2027-01-07",
+          "maId": "m06",
+          "funktion": "250 BAE",
+          "von": "06:00",
+          "bis": "18:00"
+        },
+        {
+          "datum": "2027-01-07",
+          "maId": "m09",
+          "funktion": "250 BAE",
+          "von": "06:00",
+          "bis": "18:00"
+        },
+        {
+          "datum": "2027-01-07",
+          "maId": "m10",
+          "funktion": "200 ARB",
+          "von": "06:00",
+          "bis": "18:00"
+        },
+        {
+          "datum": "2027-01-08",
+          "maId": "m04",
+          "funktion": "250 BAE",
+          "von": "06:00",
+          "bis": "18:00"
+        },
+        {
+          "datum": "2027-01-08",
+          "maId": "m06",
+          "funktion": "250 BAE",
+          "von": "06:00",
+          "bis": "18:00"
+        },
+        {
+          "datum": "2027-01-08",
+          "maId": "m09",
+          "funktion": "250 BAE",
+          "von": "06:00",
+          "bis": "18:00"
+        },
+        {
+          "datum": "2027-01-08",
+          "maId": "m10",
+          "funktion": "200 ARB",
+          "von": "06:00",
+          "bis": "18:00"
+        }
+      ]
+    },
+    "einstellung": {
+      "spielt": false,
+      "datum": "2026-12-10",
+      "porte": "le geste « + Mitarbeiter » de l'écran (legacy/App.jsx:18051) ; aucune porte de repository",
+      "regel": "aucun euro en 2026 : sa première Schicht est sur B08 en 2027 ; son Unterweisung est une lecture (module Unterweisungen), jamais une Schulung payée en décembre, qui ajouterait un seizième homme payé au Lohnbuch de décembre"
+    },
+    "austritt": {
+      "spielt": false,
+      "person": "u310-b",
+      "name": "U310 Person B",
+      "personalnr": "P-U310-B",
+      "datum": "2026-12-15",
+      "grund": "Austritt",
+      "porte": "verwaltungRepository.mitarbeiterEntfernt (la cascade) et lib/stammdaten.js mitarbeiterEntfernen (le registre des sorties)",
+      "regel": "hors du monde de l'oracle (concept §12 décision 4) : M15 reste entier, aucun des quinze n'est touché"
+    },
+    "satzDatiert": {
+      "spielt": false,
+      "quelle": "docs/AUTOPILOT/VT2609/WELT-LAUF3-ERGAENZUNG.json, state:lohnkonditionen",
+      "regel": "variante dérivée par l'oracle (orakel.json#varianteSatzDatiert), sur les taux REBASÉS (`konditionen`) : même hausse (M03 +2,40 €) et même baisse (M08 −1,20 €) au 01.12 que le complément, à partir du Grundlohn du sol. Elle vaut dès que le staging porte ces taux, au J0 ou par un geste du Lohn en décembre (porte : lohnRepository.konditionenSetzen ; refusée pour un gueltigAb dans novembre clos)",
+      "konditionenErgaenzung": [
+        {
+          "mitarbeiterId": "m03",
+          "art": "grundlohn",
+          "schluessel": "",
+          "wert": 45.6,
+          "gueltigAb": "2026-11-26"
+        },
+        {
+          "mitarbeiterId": "m03",
+          "art": "grundlohn",
+          "schluessel": "",
+          "wert": 48,
+          "gueltigAb": "2026-12-01"
+        },
+        {
+          "mitarbeiterId": "m08",
+          "art": "grundlohn",
+          "schluessel": "",
+          "wert": 45.6,
+          "gueltigAb": "2026-11-26"
+        },
+        {
+          "mitarbeiterId": "m08",
+          "art": "grundlohn",
+          "schluessel": "",
+          "wert": 44.4,
+          "gueltigAb": "2026-12-01"
+        }
+      ],
+      "konditionen": [
+        {
+          "mitarbeiterId": "m03",
+          "art": "grundlohn",
+          "schluessel": "",
+          "wert": 51.6,
+          "gueltigAb": "2026-11-26"
+        },
+        {
+          "mitarbeiterId": "m03",
+          "art": "grundlohn",
+          "schluessel": "",
+          "wert": 54,
+          "gueltigAb": "2026-12-01"
+        },
+        {
+          "mitarbeiterId": "m08",
+          "art": "grundlohn",
+          "schluessel": "",
+          "wert": 51.6,
+          "gueltigAb": "2026-11-26"
+        },
+        {
+          "mitarbeiterId": "m08",
+          "art": "grundlohn",
+          "schluessel": "",
+          "wert": 50.4,
+          "gueltigAb": "2026-12-01"
+        }
+      ]
+    }
+  },
+  "stagingGrundloehne": {
+    "quelle": "docs/AUTOPILOT/VT2609/WELT-D0-DUMP.json (semis de septembre, stand « J0 · 2026-09-23 ») ; M03 et M08 confirmés au staging le 08.10 par WELT-LAUF3-ERGAENZUNG.json",
+    "je": {
+      "m01": {
+        "staging": 49.2,
+        "sol": 58.8
+      },
+      "m02": {
+        "staging": 46.8,
+        "sol": 52.8
+      },
+      "m03": {
+        "staging": 45.6,
+        "sol": 51.6
+      },
+      "m04": {
+        "staging": 51.6,
+        "sol": 60
+      },
+      "m05": {
+        "staging": 46.8,
+        "sol": 50.4
+      },
+      "m06": {
+        "staging": 44.4,
+        "sol": 49.2
+      },
+      "m07": {
+        "staging": 51.6,
+        "sol": 61.2
+      },
+      "m08": {
+        "staging": 45.6,
+        "sol": 51.6
+      },
+      "m09": {
+        "staging": 44.4,
+        "sol": 51.6
+      },
+      "m10": {
+        "staging": 50.4,
+        "sol": 60
+      },
+      "m11": {
+        "staging": 52.8,
+        "sol": 57.6
+      },
+      "m12": {
+        "staging": 43.2,
+        "sol": 49.2
+      },
+      "m13": {
+        "staging": 40.8,
+        "sol": 46.8
+      },
+      "m14": {
+        "staging": 60,
+        "sol": 68.4
+      },
+      "m15": {
+        "staging": 43.2,
+        "sol": 50.4
+      }
+    }
+  },
   "phasen": [
     {
       "id": "A1",
@@ -2909,6 +3315,12 @@
             "von": "2026-12-07",
             "bis": "2026-12-07",
             "grund": "Urlaubsantrag"
+          },
+          {
+            "typ": "urlaub",
+            "von": "2026-12-14",
+            "bis": "2026-12-16",
+            "grund": "Urlaubsantrag"
           }
         ],
         "buero": [
@@ -3043,6 +3455,12 @@
             "von": "2026-12-07",
             "bis": "2026-12-07",
             "grund": "Urlaubsantrag"
+          },
+          {
+            "typ": "krank",
+            "von": "2026-12-14",
+            "bis": "2026-12-15",
+            "grund": "Krankmeldung mit AU"
           }
         ],
         "buero": [
@@ -3170,6 +3588,12 @@
             "von": "2026-12-08",
             "bis": "2026-12-08",
             "grund": "Urlaubsantrag"
+          },
+          {
+            "typ": "urlaub",
+            "von": "2026-12-14",
+            "bis": "2026-12-16",
+            "grund": "Urlaubsantrag"
           }
         ],
         "buero": [
@@ -3180,6 +3604,11 @@
           },
           {
             "datum": "2026-12-07",
+            "von": "08:00",
+            "bis": "12:00"
+          },
+          {
+            "datum": "2026-12-11",
             "von": "08:00",
             "bis": "12:00"
           }
@@ -3298,6 +3727,12 @@
             "von": "2026-12-08",
             "bis": "2026-12-08",
             "grund": "Urlaubsantrag"
+          },
+          {
+            "typ": "up",
+            "von": "2026-12-15",
+            "bis": "2026-12-15",
+            "grund": "Baustelleneinweisung VT2609-B08 Ludwigshafen (UP)"
           }
         ],
         "buero": [
@@ -3425,6 +3860,12 @@
             "typ": "urlaub",
             "von": "2026-12-08",
             "bis": "2026-12-08",
+            "grund": "Urlaubsantrag"
+          },
+          {
+            "typ": "urlaub",
+            "von": "2026-12-14",
+            "bis": "2026-12-16",
             "grund": "Urlaubsantrag"
           }
         ],
@@ -3559,6 +4000,12 @@
             "von": "2026-12-07",
             "bis": "2026-12-07",
             "grund": "Urlaubsantrag"
+          },
+          {
+            "typ": "up",
+            "von": "2026-12-15",
+            "bis": "2026-12-15",
+            "grund": "Baustelleneinweisung VT2609-B08 Ludwigshafen (UP)"
           }
         ],
         "buero": [
@@ -3678,6 +4125,12 @@
             "typ": "urlaub",
             "von": "2026-12-07",
             "bis": "2026-12-07",
+            "grund": "Urlaubsantrag"
+          },
+          {
+            "typ": "urlaub",
+            "von": "2026-12-14",
+            "bis": "2026-12-16",
             "grund": "Urlaubsantrag"
           }
         ],
@@ -3813,6 +4266,12 @@
             "von": "2026-12-07",
             "bis": "2026-12-07",
             "grund": "Urlaubsantrag"
+          },
+          {
+            "typ": "urlaub",
+            "von": "2026-12-14",
+            "bis": "2026-12-16",
+            "grund": "Urlaubsantrag"
           }
         ],
         "buero": [
@@ -3935,6 +4394,12 @@
             "von": "2026-12-07",
             "bis": "2026-12-07",
             "grund": "Urlaubsantrag"
+          },
+          {
+            "typ": "up",
+            "von": "2026-12-15",
+            "bis": "2026-12-15",
+            "grund": "Baustelleneinweisung VT2609-B08 Ludwigshafen (UP)"
           }
         ],
         "buero": [
@@ -3945,6 +4410,11 @@
           },
           {
             "datum": "2026-12-04",
+            "von": "08:00",
+            "bis": "12:00"
+          },
+          {
+            "datum": "2026-12-14",
             "von": "08:00",
             "bis": "12:00"
           }
@@ -4064,6 +4534,12 @@
             "von": "2026-12-07",
             "bis": "2026-12-07",
             "grund": "Urlaubsantrag"
+          },
+          {
+            "typ": "up",
+            "von": "2026-12-15",
+            "bis": "2026-12-15",
+            "grund": "Baustelleneinweisung VT2609-B08 Ludwigshafen (UP)"
           }
         ],
         "buero": [
@@ -4204,6 +4680,11 @@
             "datum": "2026-12-03",
             "von": "08:00",
             "bis": "12:00"
+          },
+          {
+            "datum": "2026-12-11",
+            "von": "08:00",
+            "bis": "12:00"
           }
         ],
         "ausgleich": [
@@ -4325,6 +4806,12 @@
             "von": "2026-12-07",
             "bis": "2026-12-07",
             "grund": "Urlaubsantrag"
+          },
+          {
+            "typ": "krank",
+            "von": "2026-12-14",
+            "bis": "2026-12-14",
+            "grund": "Krankmeldung mit AU"
           }
         ],
         "buero": [
@@ -4449,6 +4936,12 @@
             "typ": "urlaub",
             "von": "2026-12-07",
             "bis": "2026-12-07",
+            "grund": "Urlaubsantrag"
+          },
+          {
+            "typ": "urlaub",
+            "von": "2026-12-14",
+            "bis": "2026-12-16",
             "grund": "Urlaubsantrag"
           }
         ],
@@ -4581,6 +5074,11 @@
           },
           {
             "datum": "2026-12-08",
+            "von": "08:00",
+            "bis": "12:00"
+          },
+          {
+            "datum": "2026-12-10",
             "von": "08:00",
             "bis": "12:00"
           }

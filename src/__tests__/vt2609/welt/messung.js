@@ -37,8 +37,11 @@ const [annee, mois, jour] = DATENSATZ.periode.bis.split("-").map(Number);
 export const ANKER = new Date(annee, mois - 1, jour);
 export const E2 = (x) => Math.round((+x || 0) * 100) / 100;
 
-export async function mondeJusqua(bis) {
+/** `vorKalender` (11.10.2026 · LAUF 4) : un geste joué entre le stock et le mouvement, pour une
+ *  VARIANTE du monde (le taux daté du complément du LAUF 3). Absent, le monde est celui du sol. */
+export async function mondeJusqua(bis, { vorKalender = null } = {}) {
   await weltBauen();
+  if (vorKalender) await vorKalender();
   await kalenderSpielen(bis);
   const index = await planungRepository.listWeeks();
   const weeks = [];
@@ -103,8 +106,8 @@ export async function lohnMonat(W, monat) {
   return mitAbzuegen(res, abzuegeJeMitarbeiter({ antraege: W.sonstige, kraftstoff, monat }));
 }
 
-export async function mondeMitLohn(bis = DATENSATZ.periode.bis) {
-  const W = await mondeJusqua(bis);
+export async function mondeMitLohn(bis = DATENSATZ.periode.bis, optionen = {}) {
+  const W = await mondeJusqua(bis, optionen);
   W.monat = {};
   for (const m of MONATE) W.monat[m] = await lohnMonat(W, m);
   return W;
@@ -309,4 +312,45 @@ export async function jalonMessen(W, bis) {
     rechnungenSumme: E2((W.fin.rechnungen || []).reduce((t, r) => t + (+r.betrag || 0), 0)),
   };
   return o;
+}
+
+// ============================================================
+//  11.10.2026 · LAUF 4 — CE QUE LA TROISIÈME SEMAINE A FAIT, LU DANS LE MONDE.
+//
+//  `W` est le monde au 16.12 (mondeMitLohn). Chaque fait de `woche3` joué par
+//  le calendrier est relu dans la clef que sa porte a écrite : le séjour rendu
+//  (state:unterkunft), le véhicule rendu (state:fuhrpark), le mois clos
+//  (state:monatsabschluss, state:bueroabschluss), le Projekt (state:projekte),
+//  la semaine planifiée (plan:week), les lits demandés
+//  (state:unterkunft_zuordnungen). Rien n'est recopié du sol.
+// ============================================================
+export async function woche3Messen(W) {
+  const w3 = DATENSATZ.woche3 || {};
+  const ende = DATENSATZ.baustellenEnde;
+  const a = w3.auftrag || {};
+  const uk = await sGet("state:unterkunft", {});
+  const belegungen = ((uk && uk.unterkuenfte) || []).flatMap((u) => (u.belegungen || []).map((b) => ({ haus: u.name, maId: b.maId, von: b.von, bis: b.bis || null })));
+  const fp = await sGet("state:fuhrpark", {});
+  const zugeordnet = ((fp && fp.fahrzeuge) || []).filter((f) => f.mitarbeiterId).map((f) => ({ kennzeichen: f.kennzeichen, maId: f.mitarbeiterId }));
+  const abschluss = await sGet("state:monatsabschluss", {});
+  const buero = await sGet("state:bueroabschluss", {});
+  const projekte = (await sGet("state:projekte", [])) || [];
+  const p = projekte.find((x) => x.titel === a.name) || null;
+  const auftragEins = W.einsaetze.filter((e) => e.baustelle === a.name);
+  const zu = await sGet("state:unterkunft_zuordnungen", {});
+  const ukZu = ((zu && zu.zuordnungen) || []).filter((z) => z.baustelle === a.name);
+  const status = (x) => (x && typeof x === "object" ? (x.status || (x.geschlossen ? "geschlossen" : null)) : x || null);
+  return {
+    unterkunft: { belegungen: belegungen.length, offenNachEnde: belegungen.filter((b) => !b.bis || b.bis > ende).length },
+    fuhrpark: { zugeordnet },
+    monatsabschluss: Object.fromEntries(MONATE.map((m) => [m, { lohn: status(abschluss && abschluss[m]), buero: status(buero && buero[m]) }])),
+    auftrag: {
+      projekt: p ? { titel: p.titel, kunde: p.kunde, anrs: p.anrs, zeitraum: p.zeitraum, budget: p.budget } : null,
+      plan: { schichten: auftragEins.length, unbestaetigt: auftragEins.filter((e) => e.unbestaetigt).length,
+        tage: [...new Set(auftragEins.map((e) => isoLokal(e.date)))].sort(),
+        lohn: E2(auftragEins.reduce((t, e) => t + (+W.geld.lohnBy[e.id] || 0), 0)) },
+      rentabilitaetZeile: W.rent.zeilen.some((z) => z.baustelle === a.name),
+      unterkunftZuordnungen: ukZu.map((z) => ({ von: z.von, bis: z.bis, geplant: z.geplant })),
+    },
+  };
 }
