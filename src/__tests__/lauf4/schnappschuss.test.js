@@ -138,7 +138,12 @@ describe("LAUF 4 · K15 · la garde SELECT (lecture seule)", () => {
 
   it("⑤ refuse une adresse de script en dehors du dépôt pour --werte", () => {
     expect(imDepot(RACINE)).toBe(true);
-    expect(imDepot("C:/Users/wilfr/AppData/Local/Temp/ailleurs.json")).toBe(false);
+    // Relevé de K7 : « C:/Users/… » n'est une adresse absolue que sur Windows ;
+    // sur Linux (le cloud) elle se résout SOUS le dépôt, et l'épreuve passait
+    // au rouge sans qu'aucun code soit en faute. Le voisin du dépôt, lui, est
+    // dehors dans les deux mondes.
+    expect(imDepot(`${RACINE}/../ailleurs.json`)).toBe(false);
+    expect(imDepot(`${RACINE}-voisin/ailleurs.json`)).toBe(false);
   });
 });
 

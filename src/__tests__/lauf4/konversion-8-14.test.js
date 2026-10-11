@@ -60,6 +60,20 @@ const KENNZEICHEN = new Set(SOL.fahrzeuge.map((f) => f.kennzeichen));
 export const HERKUNFT = /^DREHBUCH-14-TAGE\.json#(\d{4}-\d{2}-\d{2})\/([a-z]+)\/(\d+)$/;
 export const herkunftVon = (tag, profil, i) => `DREHBUCH-14-TAGE.json#${tag}/${profil}/${i}`;
 
+/**
+ * Exception nommée, et seulement elle : deux rattachements de Rechnung que la
+ * prose date du 07.12 et du 08.12 (RE-VT2609-9005, RE-VT2609-9007) sont joués
+ * dans la fenêtre de réouverture du mois que la chaîne T8 ⑨ ouvre et referme
+ * le 06.12 (rechnungRepository.bestaetigen refuse toute pose dont la période
+ * commence en novembre, mois clos depuis le 03.12 ; relevé de K7, décision de
+ * la coordination du 11.10.2026). Un geste de cette liste peut porter un tag
+ * antérieur au jour de sa prose ; aucun autre n'y a droit.
+ */
+export const REOUVERTURE_NOVEMBRE = new Set([
+  herkunftVon("2026-12-07", "lnb", 0),
+  herkunftVon("2026-12-08", "lnb", 1),
+]);
+
 /** Les gestes en prose des sept jours, chacun sous son origine. */
 export function prosaGesten() {
   const m = new Map();
@@ -160,7 +174,8 @@ export function pruefeTag(tag, datei, alle, prosa = prosaGesten()) {
     else {
       const veille = new Date(`${tag}T12:00:00`); veille.setDate(veille.getDate() - 1);
       const v = veille.toISOString().slice(0, 10);
-      if (h[1] !== tag && h[1] !== v) nenne(`herkunft d'un autre jour que ce jour ou la veille : ${g.herkunft}`);
+      if (h[1] !== tag && h[1] !== v && !REOUVERTURE_NOVEMBRE.has(g.herkunft))
+        nenne(`herkunft d'un autre jour que ce jour, la veille, ou la réouverture nommée : ${g.herkunft}`);
     }
     // La porte : celle du Gate Sweep ; les contrôles prouvés, ceux que le balayage dit applicables.
     if (g.tor) {
