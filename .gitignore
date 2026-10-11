@@ -125,3 +125,7 @@ docs/AUTOPILOT/VT2609/PROBE/.vorspiel-monat.json
 docs/AUTOPILOT/V10/BILD-SWEEP/**/*.png
 # 29.09 : les index du sweep (13 Mo de JSON qui ne pointent que vers les PNG hors depot) restent hors depot ; bilan, contraste et releve entrent.
 docs/AUTOPILOT/V10/BILD-SWEEP/**/index*.json
+# 11.10.2026 : les sorties de Playwright (captures, traces, rapport HTML) que
+# `playwright.config.mjs` fait naître à chaque course restent hors depot.
+test-results/
+playwright-report/
