@@ -109,7 +109,8 @@ function gespieltText(c) {
     const b = (c && c.beweis) || {};
     return [b.statut, b.grund, beweisLang(b)].filter(Boolean).join(" · ");
   }
-  return zustandZusatz(r) || zustandWort("offen");
+  // Non joué : l'état est déjà dit à côté ; seul un état inconnu ajoute un mot.
+  return zustandZusatz(r);
 }
 
 function Sec({ n, t, sub, children, kopf }) {
