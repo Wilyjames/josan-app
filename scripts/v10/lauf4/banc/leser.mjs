@@ -143,7 +143,7 @@ LESER.antraege = LESER.vorschuss;
 
 /** Le balisage d'un écran confronté à l'ancre et à la valeur attendues. */
 async function balisagePruefen(l, gelesen, z) {
-  const ziel = { e: gelesen.e || null, status: gelesen.status || null };
+  const ziel = { e: gelesen.e || null, status: gelesen.status || null, maId: z.maId };
   const r = await schirmRendern(l.schirm, ziel);
   if (!r.gerendert) return { gerendert: false, motif: r.motif, fehler: !!r.fehler };
   if (l.schirm === "buero") {
@@ -158,9 +158,16 @@ async function balisagePruefen(l, gelesen, z) {
   }
   const stuecke = ankerFinden(r.html, l.anker);
   if (!stuecke.length) return { gerendert: true, komponente: r.komponente, anker: false, ok: false, motif: `ancre « ${l.anker} » absente de ${r.komponente}` };
+  // Une liste (plusieurs pièces sous la même ancre) : il suffit qu'UNE pièce dise tout.
+  const passt = (stueck) => {
+    const t = sichtbar(stueck);
+    const status = (stueck.match(/data-status="([^"]+)"/) || [])[1];
+    const zahlen = (t.match(/-?\d[\d.]*,\d+|-?\d+(?:\.\d+)?/g) || []);
+    return (l.zustand == null || fold(t).includes(fold(l.zustand)) || (status && fold(status) === fold(l.zustand)))
+      && (l.wert == null || fold(t).includes(fold(l.wert)) || zahlen.some((x) => wertGleich(x, l.wert)));
+  };
   const text = sichtbar(stuecke.join(" "));
-  const ok = (l.zustand == null || fold(text).includes(fold(l.zustand)))
-    && (l.wert == null || fold(text).includes(fold(l.wert)));
+  const ok = stuecke.some(passt);
   return { gerendert: true, komponente: r.komponente, anker: true, text, ok, motif: ok ? null : `l'ancre « ${l.anker} » dit « ${text} »` };
 }
 

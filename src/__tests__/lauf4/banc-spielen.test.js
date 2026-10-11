@@ -158,13 +158,17 @@ describe("LAUF 4 · banc · le 26.11 des gestes d'essai", () => {
   it("⑦ le balisage de l'écran est rendu et lu par ancre là où le banc sait le rendre", () => {
     const lesen = TAG1.zeilen.flatMap((z) => z.lesen || []);
     const gerendert = lesen.filter((l) => l.balisage && l.balisage.gerendert);
-    expect(new Set(gerendert.map((l) => l.balisage.komponente))).toEqual(new Set(["SchichtBestaetigung", "BueroTab"]));
+    expect(new Set(gerendert.map((l) => l.balisage.komponente))).toEqual(new Set(["SchichtBestaetigung", "BueroTab", "MaSonstigeAntraege"]));
     for (const l of gerendert) expect(l.balisage.anker, `${l.schirm} ${l.anker}`).toBe(true);
     const best = zeile(TAG1, "2026-11-26|mitarbeiter|schicht-bestaetigen-essai|M01").lesen[0];
     expect(best.balisage.text).toMatch(/✓ bestätigt/);
     // Ce que le banc ne rend pas, il le dit au lieu de le colorer.
     const nicht = lesen.filter((l) => l.balisage && !l.balisage.gerendert);
-    expect(new Set(nicht.map((l) => l.schirm))).toEqual(new Set(["wochenplan", "vorschuss", "durchfuehrung", "lohn-monat"]));
+    expect(new Set(nicht.map((l) => l.schirm))).toEqual(new Set(["wochenplan", "durchfuehrung", "lohn-monat"]));
+    // Le Vorschuss se lit sur la liste du Mitarbeiter : 300,00 € et la puce de statut.
+    const vor = zeile(TAG1, "2026-11-26|gf|vorschuss-genehmigen|M01").lesen[0];
+    expect(vor.balisage).toMatchObject({ gerendert: true, komponente: "MaSonstigeAntraege", anker: true, ok: true });
+    expect(vor.balisage.text).toMatch(/300,00/);
   });
 
   it("⑧ chaque ligne dit le chemin MESURÉ : en MEM, le plan suit l'objet KV et la cloche le backend démo", () => {

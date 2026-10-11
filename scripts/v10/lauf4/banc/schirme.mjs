@@ -21,8 +21,12 @@
 //      validation. Ses lignes n'ont pas d'ancre : on les lit par `data-lbl` ;
 //    · « wochenplan » (Einsatzleitung) : `WochenboardGrid` (App.jsx:6402) et
 //      le Kasten (`PlanEdit`, App.jsx:6829) ne sont pas exportés : NON RENDU ;
-//    · « lohn-monat », « vorschuss », « antraege », « durchfuehrung » : non
-//      rendus à ce jour (lus par les lecteurs, pas par le balisage).
+//    · « vorschuss » (Mitarbeiter) : `MaSonstigeAntraege` en vue « vorschuss »
+//      (src/modules/antraege/components/MaSonstigeAntraege.jsx:281), la liste
+//      « MEINE VORSCHÜSSE » ; ses lignes n'ont pas d'ancre de la maison : on les
+//      lit par leur classe (`.kf-item`), le montant et la puce de statut ;
+//    · « lohn-monat », « antraege », « durchfuehrung » : non rendus à ce jour
+//      (lus par les lecteurs, pas par le balisage).
 //  Un écran non rendu ne fait pas rougir un geste : sa ligne de preuve dit
 //  « balisage : non rendu », et l'ancre reste à confronter à l'écran.
 // ============================================================
@@ -34,20 +38,28 @@ import { setActiveLang } from "../../../../src/i18n.js";
 import SchichtBestaetigung from "../../../../src/modules/bestaetigung/components/SchichtBestaetigung.jsx";
 import BueroTab from "../../../../src/modules/lohn/components/BueroTab.jsx";
 import { bueroRepository, BUERO_QK } from "../../../../src/modules/lohn/buero.js";
-import { stammdatenLesenNorm } from "../../../../src/__tests__/vt2609/welt/welt.js";
+import MaSonstigeAntraege from "../../../../src/modules/antraege/components/MaSonstigeAntraege.jsx";
+import { sonstigeAntraegeRepository } from "../../../../src/modules/antraege/repository.js";
+import { stammdatenLesenNorm, maVon } from "../../../../src/__tests__/vt2609/welt/welt.js";
 
 /** Le texte visible d'un fragment de balisage. */
 export const sichtbar = (html) => String(html || "").replace(/<[^>]+>/g, " ")
   .replace(/&nbsp;/g, " ").replace(/&amp;/g, "&").replace(/&quot;/g, "\"").replace(/&#x27;|&#39;/g, "'")
   .replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/\s+/g, " ").trim();
 
-/** Les fragments qui portent une ancre `data-anker="…"` (élément ouvrant et son texte jusqu'à la fin du bloc). */
+/** Les fragments qui portent l'ancre : `data-anker="…"` (l'attribut de la maison),
+ *  ou, quand l'écran n'en porte pas, une classe (« .kf-item ») ou un id (« #… »),
+ *  la forme que ANKER-RESOLUTION-LAUF3.json donne déjà (« classe .lm-det »). */
 export function ankerFinden(html, anker) {
   const s = String(html || "");
-  const marke = `data-anker="${anker}"`;
+  const a = String(anker || "");
+  const re0 = a.startsWith(".") ? new RegExp(`class="(?:[^"]*\\s)?${a.slice(1).replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?:\\s[^"]*)?"`, "g")
+    : a.startsWith("#") ? new RegExp(`id="${a.slice(1)}"`, "g") : null;
+  const treffer = [];
+  if (re0) { let m; while ((m = re0.exec(s))) treffer.push(m.index); }
+  else { const marke = `data-anker="${a}"`; let i = s.indexOf(marke); while (i >= 0) { treffer.push(i); i = s.indexOf(marke, i + marke.length); } }
   const out = [];
-  let i = s.indexOf(marke);
-  while (i >= 0) {
+  for (const i of treffer) {
     const start = s.lastIndexOf("<", i);
     const tag = (s.slice(start + 1).match(/^([a-zA-Z0-9]+)/) || [])[1];
     // L'élément jusqu'à sa fermeture du même niveau, en comptant les ouvertures du même tag.
@@ -60,7 +72,6 @@ export function ankerFinden(html, anker) {
       if (tiefe === 0) { ende = m.index + m[0].length; break; }
     }
     out.push(s.slice(start, ende));
-    i = s.indexOf(marke, i + marke.length);
   }
   return out;
 }
@@ -101,6 +112,21 @@ const RENDERER = {
     queryClient.clear();
     return { gerendert: true, html, komponente: "BueroTab" };
   },
+};
+// Les Vorschüsse du Mitarbeiter, comme son onglet « Anträge » les montre (MaAntraege, App.jsx:20892).
+RENDERER.vorschuss = async (ziel) => {
+  const ma = maVon(ziel.maId);
+  if (!ma) return { gerendert: false, motif: "aucun Mitarbeiter à rendre" };
+  const uebersicht = await sonstigeAntraegeRepository.uebersicht();
+  const papierkorb = await sonstigeAntraegeRepository.papierkorb();
+  queryClient.clear();
+  queryClient.setQueryData(["sonstige_antraege", "uebersicht"], uebersicht);
+  queryClient.setQueryData(["sonstige_antraege", "papierkorb"], papierkorb);
+  const html = renderToStaticMarkup(createElement(QueryClientProvider, { client: queryClient },
+    createElement(MaSonstigeAntraege, { me: { id: ma.id, name: ma.name }, mitarbeiter: [], week: null, toast: null,
+      onZurueck: () => {}, ansicht: "vorschuss", nurLesen: true })));
+  queryClient.clear();
+  return { gerendert: true, html, komponente: "MaSonstigeAntraege" };
 };
 RENDERER.bestaetigung = RENDERER.plan;
 
