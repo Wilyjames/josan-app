@@ -31,6 +31,37 @@
    "text": "Verwaltung ouvre l'écran « Schulungen » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-13|k10-kraftstoff-tache-kraftstoff-tag-meine-aufgaben#deckung",
+   "tag": "2026-12-13",
+   "uhr": "2026-12-13T08:54",
+   "akteur": {
+    "profil": "kraftstoff",
+    "konto": "p-rolle-kraftstoff"
+   },
+   "quelle": "deckung",
+   "herkunft": "releve/kraftstoff.json#aufgaben/kraftstoff:tag:meine-aufgaben",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "kraftstoff",
+     "schirm": "todos",
+     "anker": "todos"
+    }
+   ],
+   "deckt": [
+    "ansicht:todos"
+   ],
+   "kontrollen": [],
+   "aufgabe": [
+    "kraftstoff:tag:meine-aufgaben"
+   ],
+   "text": "Kraftstoff fait : Meine Aufgaben ouvrir chaque matin : tâches assignées par la direction (dont les Ziele du jour), tâches système et tâches perso, statut in Arbeit ou erledigt, r (relevé K10, économie)."
+  },
+  {
    "id": "2026-12-13|k10-gf-dokumentation#deckung",
    "tag": "2026-12-13",
    "uhr": "2026-12-13T09:12",

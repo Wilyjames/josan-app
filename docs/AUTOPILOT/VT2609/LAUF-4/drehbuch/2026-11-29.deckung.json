@@ -339,6 +339,34 @@
    "text": "Verwaltung ouvre l'écran « Josan-Assistent » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-11-29|k10-kraftstoff-plan#deckung",
+   "tag": "2026-11-29",
+   "uhr": "2026-11-29T16:30",
+   "akteur": {
+    "profil": "kraftstoff",
+    "konto": "p-rolle-kraftstoff"
+   },
+   "quelle": "deckung",
+   "herkunft": "releve/kraftstoff.json#menue/plan",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "kraftstoff",
+     "schirm": "plan",
+     "anker": "plan"
+    }
+   ],
+   "deckt": [
+    "ansicht:plan"
+   ],
+   "kontrollen": [],
+   "text": "Kraftstoff ouvre l'écran « Wochenplan » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
    "id": "2026-11-29|k10-gf-bestaetigungen#deckung",
    "tag": "2026-11-29",
    "uhr": "2026-11-29T16:48",

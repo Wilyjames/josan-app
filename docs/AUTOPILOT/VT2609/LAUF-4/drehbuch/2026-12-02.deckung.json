@@ -337,6 +337,34 @@
    ],
    "kontrollen": [],
    "text": "Verwaltung ouvre l'écran « Wochen-Übersicht » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-12-02|k10-kraftstoff-datencenter#deckung",
+   "tag": "2026-12-02",
+   "uhr": "2026-12-02T16:48",
+   "akteur": {
+    "profil": "kraftstoff",
+    "konto": "p-rolle-kraftstoff"
+   },
+   "quelle": "deckung",
+   "herkunft": "releve/kraftstoff.json#menue/datencenter",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "kraftstoff",
+     "schirm": "datencenter",
+     "anker": "datencenter"
+    }
+   ],
+   "deckt": [
+    "ansicht:datencenter"
+   ],
+   "kontrollen": [],
+   "text": "Kraftstoff ouvre l'écran « Datencenter » et en consulte le contenu (relevé K10, économie)."
   }
  ]
 }

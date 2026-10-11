@@ -31,6 +31,37 @@
    "text": "Verwaltung ouvre l'écran « Unterkunft » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-10|k10-kraftstoff-tache-kraftstoff-tag-beleg-chat#deckung",
+   "tag": "2026-12-10",
+   "uhr": "2026-12-10T08:36",
+   "akteur": {
+    "profil": "kraftstoff",
+    "konto": "p-rolle-kraftstoff"
+   },
+   "quelle": "deckung",
+   "herkunft": "releve/kraftstoff.json#aufgaben/kraftstoff:tag:beleg-chat",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "kraftstoff",
+     "schirm": "fuel",
+     "anker": "fuel"
+    }
+   ],
+   "deckt": [
+    "ansicht:fuel"
+   ],
+   "kontrollen": [],
+   "aufgabe": [
+    "kraftstoff:tag:beleg-chat"
+   ],
+   "text": "Kraftstoff fait : Rückfragen des Mitarbeiter dans le fil d'un Tankbeleg répondre (relevé K10, économie)."
+  },
+  {
    "id": "2026-12-10|k10-gf-qmcockpit#deckung",
    "tag": "2026-12-10",
    "uhr": "2026-12-10T08:54",

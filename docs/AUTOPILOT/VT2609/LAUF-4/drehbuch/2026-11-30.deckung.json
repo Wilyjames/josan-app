@@ -311,6 +311,34 @@
    "text": "Verwaltung ouvre l'écran « Monat & Statistik » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-11-30|k10-kraftstoff-quartal#deckung",
+   "tag": "2026-11-30",
+   "uhr": "2026-11-30T16:36",
+   "akteur": {
+    "profil": "kraftstoff",
+    "konto": "p-rolle-kraftstoff"
+   },
+   "quelle": "deckung",
+   "herkunft": "releve/kraftstoff.json#menue/quartal",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "kraftstoff",
+     "schirm": "quartal",
+     "anker": "quartal"
+    }
+   ],
+   "deckt": [
+    "ansicht:quartal"
+   ],
+   "kontrollen": [],
+   "text": "Kraftstoff ouvre l'écran « Wochen-Übersicht » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
    "id": "2026-11-30|k10-gf-kosten#deckung",
    "tag": "2026-11-30",
    "uhr": "2026-11-30T16:54",

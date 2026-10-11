@@ -59,6 +59,37 @@
    "text": "Verwaltung ouvre l'écran « Stammdaten » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-11-26|k10-kraftstoff-tache-kraftstoff-monat-abweichung-melden#deckung",
+   "tag": "2026-11-26",
+   "uhr": "2026-11-26T09:18",
+   "akteur": {
+    "profil": "kraftstoff",
+    "konto": "p-rolle-kraftstoff"
+   },
+   "quelle": "deckung",
+   "herkunft": "releve/kraftstoff.json#aufgaben/kraftstoff:monat:abweichung-melden",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "kraftstoff",
+     "schirm": "abweichungen",
+     "anker": "abweichungen"
+    }
+   ],
+   "deckt": [
+    "ansicht:abweichungen"
+   ],
+   "kontrollen": [],
+   "aufgabe": [
+    "kraftstoff:monat:abweichung-melden"
+   ],
+   "text": "Kraftstoff fait : Une anomalie constatée dans le domaine Kraftstoff signaler comme Abweichung (Nichtkonformität) et suivre son sort dans le registre (relevé K10, économie)."
+  },
+  {
    "id": "2026-11-26|k10-teamleiter-lage#deckung",
    "tag": "2026-11-26",
    "uhr": "2026-11-26T09:36",
@@ -337,6 +368,34 @@
    ],
    "kontrollen": [],
    "text": "Einsatzleitung ouvre l'écran « Mein Konto » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-11-26|k10-kraftstoff-lage#deckung",
+   "tag": "2026-11-26",
+   "uhr": "2026-11-26T16:12",
+   "akteur": {
+    "profil": "kraftstoff",
+    "konto": "p-rolle-kraftstoff"
+   },
+   "quelle": "deckung",
+   "herkunft": "releve/kraftstoff.json#menue/lage",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "kraftstoff",
+     "schirm": "lage",
+     "anker": "lage"
+    }
+   ],
+   "deckt": [
+    "ansicht:lage"
+   ],
+   "kontrollen": [],
+   "text": "Kraftstoff ouvre l'écran « Lage » et en consulte le contenu (relevé K10, économie)."
   },
   {
    "id": "2026-11-26|k10-gf-dokumente#deckung",

@@ -337,6 +337,34 @@
    ],
    "kontrollen": [],
    "text": "Verwaltung ouvre l'écran « Wochenbilanz » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-12-03|k10-kraftstoff-msgs#deckung",
+   "tag": "2026-12-03",
+   "uhr": "2026-12-03T16:54",
+   "akteur": {
+    "profil": "kraftstoff",
+    "konto": "p-rolle-kraftstoff"
+   },
+   "quelle": "deckung",
+   "herkunft": "releve/kraftstoff.json#menue/msgs",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "kraftstoff",
+     "schirm": "msgs",
+     "anker": "msgs"
+    }
+   ],
+   "deckt": [
+    "ansicht:msgs"
+   ],
+   "kontrollen": [],
+   "text": "Kraftstoff ouvre l'écran « Mitteilungen » et en consulte le contenu (relevé K10, économie)."
   }
  ]
 }

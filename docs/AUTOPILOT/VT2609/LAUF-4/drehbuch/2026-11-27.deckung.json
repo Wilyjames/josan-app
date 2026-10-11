@@ -339,6 +339,34 @@
    "text": "Einsatzleitung ouvre l'écran « Showroom » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-11-27|k10-kraftstoff-assistent#deckung",
+   "tag": "2026-11-27",
+   "uhr": "2026-11-27T16:18",
+   "akteur": {
+    "profil": "kraftstoff",
+    "konto": "p-rolle-kraftstoff"
+   },
+   "quelle": "deckung",
+   "herkunft": "releve/kraftstoff.json#menue/assistent",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "kraftstoff",
+     "schirm": "assistent",
+     "anker": "assistent"
+    }
+   ],
+   "deckt": [
+    "ansicht:assistent"
+   ],
+   "kontrollen": [],
+   "text": "Kraftstoff ouvre l'écran « Josan-Assistent » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
    "id": "2026-11-27|k10-gf-schulungen#deckung",
    "tag": "2026-11-27",
    "uhr": "2026-11-27T16:36",

@@ -31,6 +31,37 @@
    "text": "Verwaltung ouvre l'écran « Versicherung » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-11|k10-kraftstoff-tache-kraftstoff-woche-fg-konflikte#deckung",
+   "tag": "2026-12-11",
+   "uhr": "2026-12-11T08:42",
+   "akteur": {
+    "profil": "kraftstoff",
+    "konto": "p-rolle-kraftstoff"
+   },
+   "quelle": "deckung",
+   "herkunft": "releve/kraftstoff.json#aufgaben/kraftstoff:woche:fg-konflikte",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "kraftstoff",
+     "schirm": "fuel",
+     "anker": "fuel"
+    }
+   ],
+   "deckt": [
+    "ansicht:fuel"
+   ],
+   "kontrollen": [],
+   "aufgabe": [
+    "kraftstoff:woche:fg-konflikte"
+   ],
+   "text": "Kraftstoff fait : Conflits Fahrgemeinschaft contre Kraftstoff-Anfragen prüfen (équipes validées à N véhicules qui déposent plus de N demandes) (relevé K10, économie)."
+  },
+  {
    "id": "2026-12-11|k10-gf-abweichungen#deckung",
    "tag": "2026-12-11",
    "uhr": "2026-12-11T09:00",

@@ -31,6 +31,37 @@
    "text": "Verwaltung ouvre l'écran « Bestätigungen » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-15|k10-kraftstoff-tache-kraftstoff-woche-wochenbericht#deckung",
+   "tag": "2026-12-15",
+   "uhr": "2026-12-15T09:06",
+   "akteur": {
+    "profil": "kraftstoff",
+    "konto": "p-rolle-kraftstoff"
+   },
+   "quelle": "deckung",
+   "herkunft": "releve/kraftstoff.json#aufgaben/kraftstoff:woche:wochenbericht",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "kraftstoff",
+     "schirm": "todos",
+     "anker": "todos"
+    }
+   ],
+   "deckt": [
+    "ansicht:todos"
+   ],
+   "kontrollen": [],
+   "aufgabe": [
+    "kraftstoff:woche:wochenbericht"
+   ],
+   "text": "Kraftstoff fait : Wochenbericht de l'Abteilung Kraftstoff envoyer à la direction (KW, date ancrée sur le lundi) (relevé K10, économie)."
+  },
+  {
    "id": "2026-12-15|k10-gf-konto#deckung",
    "tag": "2026-12-15",
    "uhr": "2026-12-15T09:24",

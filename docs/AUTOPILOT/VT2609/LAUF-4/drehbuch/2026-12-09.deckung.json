@@ -31,6 +31,37 @@
    "text": "Verwaltung ouvre l'écran « Meine Aufgaben » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-09|k10-kraftstoff-tache-kraftstoff-tag-glocke-zu-erledigen#deckung",
+   "tag": "2026-12-09",
+   "uhr": "2026-12-09T08:30",
+   "akteur": {
+    "profil": "kraftstoff",
+    "konto": "p-rolle-kraftstoff"
+   },
+   "quelle": "deckung",
+   "herkunft": "releve/kraftstoff.json#aufgaben/kraftstoff:tag:glocke-zu-erledigen",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "kraftstoff",
+     "schirm": "lage",
+     "anker": "lage"
+    }
+   ],
+   "deckt": [
+    "ansicht:lage"
+   ],
+   "kontrollen": [],
+   "aufgabe": [
+    "kraftstoff:tag:glocke-zu-erledigen"
+   ],
+   "text": "Kraftstoff fait : Cloche et Kompass chaque matin : traiter « Zu erledigen » (Neue Kraftstoff-Anfrage, Tankbeleg seit zwei Wochen offen, Tankbeleg wiederhergestellt, Lohnabzug abg (relevé K10, économie)."
+  },
+  {
    "id": "2026-12-09|k10-gf-projekte#deckung",
    "tag": "2026-12-09",
    "uhr": "2026-12-09T08:48",

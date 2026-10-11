@@ -31,6 +31,37 @@
    "text": "Verwaltung ouvre l'écran « Kfz-Kosten » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-12|k10-kraftstoff-tache-kraftstoff-monat-abschluss-vorbereiten#deckung",
+   "tag": "2026-12-12",
+   "uhr": "2026-12-12T08:48",
+   "akteur": {
+    "profil": "kraftstoff",
+    "konto": "p-rolle-kraftstoff"
+   },
+   "quelle": "deckung",
+   "herkunft": "releve/kraftstoff.json#aufgaben/kraftstoff:monat:abschluss-vorbereiten",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "kraftstoff",
+     "schirm": "fuel",
+     "anker": "fuel"
+    }
+   ],
+   "deckt": [
+    "ansicht:fuel"
+   ],
+   "kontrollen": [],
+   "aufgabe": [
+    "kraftstoff:monat:abschluss-vorbereiten"
+   ],
+   "text": "Kraftstoff fait : Avant la clôture du mois : Anfragen, Belege, Rückzahlungen et Lohnabzüge du mois solder, car le mois clos refuse les corrections (Kraftstoff-Konten gelés) (relevé K10, économie)."
+  },
+  {
    "id": "2026-12-12|k10-gf-auditmappe#deckung",
    "tag": "2026-12-12",
    "uhr": "2026-12-12T09:06",
