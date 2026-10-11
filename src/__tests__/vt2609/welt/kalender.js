@@ -124,7 +124,11 @@ export function wochenBauen(schichten) {
 // ------------------------------------------------------------
 export async function kalenderSpielen(bisDatum = DATENSATZ.periode.bis) {
   const entfaltet = kalenderEntfalten();
-  const schichten = entfaltet.schichten.filter((s) => s.datum <= bisDatum);
+  // 11.10.2026 · LAUF 4 : le plan va jusqu'au jour du sol `j0Plan.bis` même quand le rejeu s'arrête
+  // avant (le J0, 25.11) : le staging porte déjà le plan du 26.11 (RAPPORTS/M2-PHASE-E.md §2.4).
+  // Ses Schichten restent PLANIFIÉES : la Bestätigung et la Durchführung, plus bas, s'arrêtent à `bisDatum`.
+  const planBis = DATENSATZ.j0Plan && DATENSATZ.j0Plan.bis > bisDatum ? DATENSATZ.j0Plan.bis : bisDatum;
+  const schichten = entfaltet.schichten.filter((s) => s.datum <= planBis);
   const { wochen, index, einsatzRef } = wochenBauen(schichten);
   const bis = (iso) => String(iso) <= bisDatum;
 

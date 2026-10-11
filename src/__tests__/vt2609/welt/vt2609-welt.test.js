@@ -151,7 +151,13 @@ describe("cahier · les tableaux ÉCRITS À LA MAIN et les moteurs disent le mê
 
 describe("§1 A · le sol : 15 hommes, 14 profils et le Sakra, 7 chantiers, 8 voitures, 4 logements", () => {
   it("quinze Mitarbeiter, six langues, cinq fonctions chacun, un Teilzeit et un Austritt", () => {
-    expect(W.sd.mitarbeiter).toHaveLength(15);
+    // 11.10.2026 · LAUF 4 — CHANGEMENT D'ATTENDU, ET SON MOTIF : le staging porte 120 fiches
+    // (relevé de la coordination, RAPPORTS/M2-PHASE-E.md) et le banc les porte, les 105 autres
+    // anonymes (sol : stagingPersonen). Le monde de l'oracle reste les quinze : aucune des 105 n'a
+    // de Stundenlohn ni de ligne de paie.
+    expect(W.sd.mitarbeiter).toHaveLength(DATENSATZ.stagingPersonen.fichen);
+    expect(DATENSATZ.mitarbeiter.every((m) => W.sd.mitarbeiter.some((x) => x.id === m.id))).toBe(true);
+    for (const monat of MONATE) expect(W.monat[monat].rows.map((A) => A.maId).sort(), `${monat} : quinze lignes de paie`).toEqual(DATENSATZ.mitarbeiter.map((m) => m.id).sort());
     expect(new Set(DATENSATZ.mitarbeiter.map((m) => m.sprache)).size, "six langues").toBe(6);
     for (const m of DATENSATZ.mitarbeiter) {
       const ma = W.sd.mitarbeiter.find((x) => x.id === m.id);
@@ -488,6 +494,16 @@ describe("LAUF 4 · la troisième semaine (10.12 au 16.12) et les quatre jalons"
     expect(w3.auftrag.plan.tage.every((d) => d > DATENSATZ.periode.bis && d.startsWith("2027-")), "planifié après la fenêtre, en 2027").toBe(true);
     expect(W.einsaetze.filter((e) => e.baustelle === a.name).every((e) => e.unbestaetigt && e.anr === a.anr && e.kunde === a.kunde)).toBe(true);
   });
+
+  it("au J0 (25.11), le banc porte le plan du 26.11 que le staging porte déjà : seize Schichten planifiées, aucune confirmée, aucun euro", async () => {
+    const W0 = await mondeMitLohn("2026-11-25");
+    const tag = W0.einsaetze.filter((e) => isoDay(e.date) === DATENSATZ.j0Plan.bis);
+    expect(tag).toHaveLength(16);
+    expect(W0.einsaetze.filter((e) => isoDay(e.date) !== DATENSATZ.j0Plan.bis), "rien d'autre au plan").toHaveLength(0);
+    expect(tag.every((e) => e.unbestaetigt && !e.durchgefuehrt)).toBe(true);
+    expect(E2(W0.rent.summe.lohn)).toBe(0);
+    W = await mondeMitLohn(DATENSATZ.periode.bis);
+  }, 300000);
 
   it("les quatre jalons du disque sont ceux de ce monde : rejoué au 30.11, au 05.12 et au 09.12, il rend leurs nombres", async () => {
     for (const bis of [phaseBis("A1"), phaseBis("A2"), DATENSATZ.baustellenEnde]) {

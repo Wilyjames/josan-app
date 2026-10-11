@@ -340,6 +340,37 @@ const konditionenRebasiert = () => {
   }
   return out;
 };
+/** 11.10.2026 · LAUF 4, relevé du staging par la coordination (branche lauf4-m2-phase-e,
+ *  RAPPORTS/M2-PHASE-E.md §2.4, §3, §5 ; D0-LAUF-4.json, vergleich_532.fiches) — deux faits du J0
+ *  que le banc doit porter pour compter comme l'écran :
+ *   1. le plan du jeudi 26.11 est DÉJÀ au staging (les courses du jour 1 du LAUF 3) ; le J0 du
+ *      LAUF 4 défait les quatre lignes en trop par leur Rückweg et garde les seize du Drehbuch v3 :
+ *      au J0 le banc pose donc le plan de ce jour-là, sans Bestätigung ni Durchführung ;
+ *   2. le staging porte 120 fiches de Mitarbeiter et non quinze : trois fiches d'essai d'avant le
+ *      LAUF 3 (« BE-Probe Verwaltung », deux personnes U310) et 102 fiches de l'import FIT ELBA du
+ *      09.10, actives et planifiables, dont 84 avec un elbaId, sans Stundenlohn (18 taux au staging).
+ *      Décision de la coordination : rien n'est supprimé au staging ; le banc les porte ANONYMES —
+ *      ni nom réel, ni téléphone, ni adresse dans le dépôt, seulement le nombre et la forme. Aucune
+ *      n'a de Schicht ni d'absence dans la fenêtre : aucune n'a de ligne de paie, l'argent ne bouge pas. */
+const J0_PLAN_BIS = "2026-11-26";
+const STAGING_PERSONEN = {
+  quelle: "lauf4-m2-phase-e : D0-LAUF-4.json (vergleich_532.fiches.bloc = 120) et RAPPORTS/M2-PHASE-E.md §5 point 2",
+  fichen: 120,
+  essai: [
+    { id: "be-probe-verwaltung", name: "BE-Probe Verwaltung", personalnr: "P-BE-PROBE", funktionen: [] },
+    { id: "u310-a", name: "U310 Person A", personalnr: "P-U310-A", funktionen: ["100 SI", "150 SA"] },
+    { id: "u310-b", name: "U310 Person B", personalnr: "P-U310-B", funktionen: ["150 SA"] },
+  ],
+  fit: { anzahl: 102, mitElbaId: 84, aktiv: true, planbarAmStaging: true },
+};
+const anonymePersonen = () => [
+  ...STAGING_PERSONEN.essai.map((p) => ({ ...p, quelle: "essai" })),
+  ...Array.from({ length: STAGING_PERSONEN.fit.anzahl }, (_, i) => {
+    const n = String(i + 1).padStart(3, "0");
+    return { id: `fit-anon-${n}`, name: `FIT Anonym ${n}`, personalnr: `FIT-ANON-${n}`, funktionen: ["100 SI"],
+      ...(i < STAGING_PERSONEN.fit.mitElbaId ? { elbaId: `ELBA-ANON-${n}` } : {}), quelle: "fit-elba" };
+  }),
+];
 const WOCHE3 = {
   _: "La troisième semaine (acte A4, du 10.12 au 16.12.2026) : chaque objet une fois, avec sa date. `spielt: true` = joué par kalender.js, donc dans l'oracle ; `spielt: false` = décrit pour le Drehbuch, l'oracle dit son effet attendu.",
   unterweisung: "Baustelleneinweisung VT2609-B08 Ludwigshafen (UP)",
@@ -901,6 +932,8 @@ const datensatz = {
   periodeLauf3: { von: TAGE_LAUF3[0], bis: TAGE_LAUF3[TAGE_LAUF3.length - 1], monate: ["2026-11", "2026-12"], tage: TAGE_LAUF3.length,
     sonntage: [...SONNTAGE].filter((d) => TAGE_LAUF3.includes(d)), samstage: [...SAMSTAGE].filter((d) => TAGE_LAUF3.includes(d)) },
   baustellenEnde: BAUSTELLEN_ENDE,
+  j0Plan: { bis: J0_PLAN_BIS, quelle: "RAPPORTS/M2-PHASE-E.md §2.4 et §4 (branche lauf4-m2-phase-e)" },
+  stagingPersonen: { ...STAGING_PERSONEN, personen: anonymePersonen() },
   woche3: { ...WOCHE3, satzDatiert: { ...WOCHE3.satzDatiert, konditionen: konditionenRebasiert() } },
   // 11.10.2026 · LAUF 4 : les Grundlöhne du staging (semis de septembre) contre ceux du sol. L'oracle
   // en dérive la variante `varianteGrundlohnStaging` : ce que l'écran montrera tant que le staging

@@ -122,7 +122,13 @@ export function stammdatenBauen() {
       //  l'adresse de départ arrivait toujours vide, jamais préremplie. Ce
       //  n'était pas un défaut de l'application, c'était le nom du champ.
       start: m.startpunkt, adresse: m.startpunkt, startpunkt: m.startpunkt,
-    })),
+    })).concat(
+      // 11.10.2026 · LAUF 4 : les 105 autres fiches du staging, ANONYMES (sol : stagingPersonen).
+      // Pas de Stundenlohn (le staging n'en porte que dix-huit) : rien ne les paie.
+      ((DATENSATZ.stagingPersonen && DATENSATZ.stagingPersonen.personen) || []).map((p) => ({
+        id: p.id, name: p.name, personalnr: p.personalnr, funktionen: [...p.funktionen],
+        ...(p.elbaId ? { elbaId: p.elbaId } : {}),
+      }))),
     kunden: [...new Set(DATENSATZ.baustellen.map((b) => b.kunde))],
     loehne,
     funktionsZusaetze: { ...DATENSATZ.funktionsZusaetze },
