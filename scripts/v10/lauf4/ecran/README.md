@@ -21,6 +21,7 @@ Rien ici ne se lance au cloud de construction : le jeu d'écran se fait sur le P
 | `beweis.mjs` | La ligne BEWEIS (clés du LAUF 2, puis celles du LAUF 4), jamais un secret |
 | `kopie.mjs` | La copie figée : figer, vérifier, servir, ou télécharger depuis le staging |
 | `anmelden.mjs` | L'état de session d'un compte, créé une fois par la porte de connexion de la maison |
+| `pruefen.mjs` | « L'écran saura-t-il jouer ce geste ? », sans navigateur ni base : pour les lots qui écrivent des gestes |
 | `kamera.mjs` | La fausse caméra du Material (vidéo de QR, BarcodeDetector par jsQR) |
 | `doublure.mjs` | La doublure de navigateur des bancs purs (aucun Chrome) |
 
@@ -74,6 +75,16 @@ Le premier dit, pour chacun des trente comptes (quinze rôles et M01 à M15), si
 Les états vivent dans `%USERPROFILE%\JosanV10\lauf4-state\<compte>.json` (`--state-dir` ou `JOSAN_LAUF4_STATE` pour changer). Un état porte un jeton : le joueur refuse un dossier d'états qui serait dans le dépôt. La connexion se fait dans un contexte sans trace, refermé avant le jeu ; `anmelden.mjs` refuse de démarrer si `DEBUG` demande les journaux de Playwright ou si `PWDEBUG` est posé (ils écriraient le texte tapé).
 
 Après chaque geste, le joueur réécrit l'état du compte : le refresh token tourne à chaque chargement de l'app, et le prochain contexte doit repartir du jeton vivant. Un compte ne s'ouvre jamais sur deux machines à la fois ni dans deux navigateurs.
+
+### 2 bis. Juger les gestes avant tout navigateur (depuis le cloud aussi)
+
+```
+node scripts/v10/lauf4/ecran/pruefen.mjs [--tag 2026-11-26] [--drehbuch D] [--banc-anker F]
+```
+
+Il lit les gestes et dit, geste par geste, ce qui empêcherait l'exécuteur générique de les jouer : une porte sans un seul pas, un pas sans ancre ou sans valeur, un écran qui n'est pas une adresse de l'app ou dont l'id n'est pas une vue (« wochenplan » est le libellé du menu, la vue est « plan »), un compte d'acteur ou de lecteur inconnu, un essai interdit sans ancre d'action ou dont `eingabe.basis` est fautif, une caméra mal décrite. Sortie 0 si tout est jouable, 1 sinon, chaque faute nommée avec l'id du geste.
+
+Il ne dit pas si une ancre existe dans l'app : cela se mesure à l'écran, ou avec `--banc-anker` quand le banc a rendu son balisage. Ce qu'il ne sait pas, il le compte à part au lieu de le déclarer vert. Il ne demande ni navigateur, ni base, ni état de session : les lots du cloud le lancent en secondes sur leurs propres gestes.
 
 ### 3. Jouer un jour à blanc, sans rien écrire
 
@@ -163,4 +174,4 @@ Le joueur relit la page dans l'ordre et rend la première cause qui manque : `si
 npx vitest run src/__tests__/lauf4/
 ```
 
-Les bancs `src/__tests__/lauf4/ecran-*.test.js` jouent le joueur sur `doublure.mjs`, sans navigateur ni réseau : ordre des gestes, choix du contexte, horloge injectée qui épargne la bibliothèque d'authentification, cause d'un échec, format BEWEIS, essai interdit, copie figée.
+Les bancs `src/__tests__/lauf4/ecran-*.test.js` jouent le joueur sur `doublure.mjs`, sans navigateur ni réseau : ordre des gestes, choix du contexte, horloge injectée qui épargne la bibliothèque d'authentification, cause d'un échec, format BEWEIS, essai interdit, copie figée, pas d'un geste, fausse caméra, et le juge des gestes.
