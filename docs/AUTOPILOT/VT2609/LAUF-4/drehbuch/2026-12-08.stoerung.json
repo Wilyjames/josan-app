@@ -15,7 +15,7 @@
       "herkunft": "K7 stoerung S13",
       "modul": "ln",
       "tor": "rechnungRepository.zeitraumZuordnen",
-      "torOrt": "src/modules/ln/rechnungRepository.js:137",
+      "torOrt": "src/modules/ln/rechnungRepository.js:149",
       "eingabe": {
         "nr": "RE-VT2609-9003-N1",
         "betrag": "2 600,00 €",
@@ -337,7 +337,7 @@
       "herkunft": "K7 stoerung S13",
       "modul": "ln",
       "tor": "rechnungRepository.zeitraumZuordnen",
-      "torOrt": "src/modules/ln/rechnungRepository.js:137",
+      "torOrt": "src/modules/ln/rechnungRepository.js:149",
       "eingabe": {
         "nr": "RE-VT2609-9003",
         "betrag": "28 000,00 €",
@@ -348,12 +348,27 @@
         ]
       },
       "erwartet": {
-        "ergebnis": "refus",
-        "motif": "Monat 2026-11 ist geschlossen - die Rechnungs-Zuordnung lässt sich nicht mehr ändern. Erst den Monatsabschluss öffnen.",
+        "ergebnis": "ok",
         "werte": [
           {
             "was": "Zuordnung RE-VT2609-9003",
-            "wert": "inchangée"
+            "wert": "inchangée, une seule, B03, 28 000,00 €"
+          },
+          {
+            "was": "Écriture",
+            "wert": "aucune : le lot est déjà posé à l'identique, la porte rend l'état sans rien geler (n°465)"
+          },
+          {
+            "was": "Verlauf",
+            "wert": "aucune seconde ligne rechnung_zeitraum_zugeordnet"
+          },
+          {
+            "was": "Cloche",
+            "wert": "aucune seconde cloche rechnung_zugeordnet"
+          },
+          {
+            "was": "Mois clos",
+            "wert": "novembre reste clos ; une écriture réelle datée du 26.11 serait toujours refusée, motif « Monat 2026-11 ist geschlossen - die Rechnungs-Zuordnung lässt sich nicht mehr ändern. Erst den Monatsabschluss öffnen. »"
           }
         ]
       },
@@ -366,7 +381,9 @@
         }
       ],
       "kontrollen": [
-        "CLOSED MONTH"
+        "CLOSED MONTH",
+        "DOUBLE CLICK",
+        "IDEMPOTENCE"
       ],
       "deckt": [
         "tor:rechnungRepository.zeitraumZuordnen"
@@ -390,7 +407,7 @@
           "notifications"
         ]
       },
-      "text": "Un re-clic sur la facture de base de B03 (dès le 26.11) est refusé par le mois clos, avant toute idempotence"
+      "text": "Un re-clic sur la facture de base de B03 (Leistungszeitraum dès le 26.11) rend le lot déjà posé sans rien réécrire : depuis le correctif n°465, la répétition est jugée avant le verrou du mois, et novembre clos ne refuse plus une lecture"
     },
     {
       "id": "2026-12-08|gf|erloes-lesen|B03#stoerung",

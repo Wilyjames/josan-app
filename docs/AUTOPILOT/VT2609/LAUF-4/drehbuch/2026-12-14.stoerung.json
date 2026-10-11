@@ -279,7 +279,7 @@
       "herkunft": "K7 stoerung S19",
       "modul": "ln",
       "tor": "rechnungRepository.zeitraumZuordnen",
-      "torOrt": "src/modules/ln/rechnungRepository.js:137",
+      "torOrt": "src/modules/ln/rechnungRepository.js:149",
       "eingabe": {
         "nr": "RE-VT2609-9003-S",
         "betrag": "1 400,00 €",
@@ -348,7 +348,7 @@
       "herkunft": "K7 stoerung S19",
       "modul": "ln",
       "tor": "rechnungRepository.zeitraumZuordnen",
-      "torOrt": "src/modules/ln/rechnungRepository.js:137",
+      "torOrt": "src/modules/ln/rechnungRepository.js:149",
       "eingabe": {
         "nr": "RE-VT2609-9003-S",
         "betrag": "1 400,00 €",
