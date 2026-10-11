@@ -2064,7 +2064,7 @@
    },
    "quelle": "v3",
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-28/fahrgemeinschaft/5",
-   "tor": "App.setMsgs",
+   "tor": "dispoNachricht.senden",
    "torImSweep": false,
    "torOrt": "src/legacy/App.jsx:1928",
    "eingabe": {
@@ -2792,7 +2792,7 @@
     "konto": "p-vt2609-m01"
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-28/mitarbeiter/0",
-   "tor": "App.mutiereAnwesen",
+   "tor": "anwesenheit.fahrtStatusMelden",
    "torImSweep": false,
    "torOrt": "src/legacy/App.jsx:2105",
    "aufruf": "src/legacy/App.jsx:20345",
@@ -2851,7 +2851,7 @@
     "konto": "p-vt2609-m02"
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-28/mitarbeiter/1",
-   "tor": "App.mutiereAnwesen",
+   "tor": "anwesenheit.fahrtStatusMelden",
    "torImSweep": false,
    "torOrt": "src/legacy/App.jsx:2105",
    "aufruf": "src/legacy/App.jsx:20345",
@@ -2910,7 +2910,7 @@
     "konto": "p-vt2609-m03"
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-28/mitarbeiter/2",
-   "tor": "App.mutiereAnwesen",
+   "tor": "anwesenheit.fahrtStatusMelden",
    "torImSweep": false,
    "torOrt": "src/legacy/App.jsx:2105",
    "aufruf": "src/legacy/App.jsx:20345",
@@ -2969,7 +2969,7 @@
     "konto": "p-vt2609-m04"
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-28/mitarbeiter/3",
-   "tor": "App.mutiereAnwesen",
+   "tor": "anwesenheit.fahrtStatusMelden",
    "torImSweep": false,
    "torOrt": "src/legacy/App.jsx:2105",
    "aufruf": "src/legacy/App.jsx:20345",
@@ -3028,7 +3028,7 @@
     "konto": "p-vt2609-m05"
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-28/mitarbeiter/4",
-   "tor": "App.mutiereAnwesen",
+   "tor": "anwesenheit.fahrtStatusMelden",
    "torImSweep": false,
    "torOrt": "src/legacy/App.jsx:2105",
    "aufruf": "src/legacy/App.jsx:20345",
@@ -3087,7 +3087,7 @@
     "konto": "p-vt2609-m06"
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-28/mitarbeiter/5",
-   "tor": "App.mutiereAnwesen",
+   "tor": "anwesenheit.fahrtStatusMelden",
    "torImSweep": false,
    "torOrt": "src/legacy/App.jsx:2105",
    "aufruf": "src/legacy/App.jsx:20345",
@@ -3146,7 +3146,7 @@
     "konto": "p-vt2609-m07"
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-28/mitarbeiter/6",
-   "tor": "App.mutiereAnwesen",
+   "tor": "anwesenheit.fahrtStatusMelden",
    "torImSweep": false,
    "torOrt": "src/legacy/App.jsx:2105",
    "aufruf": "src/legacy/App.jsx:20345",
@@ -3205,7 +3205,7 @@
     "konto": "p-vt2609-m08"
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-28/mitarbeiter/7",
-   "tor": "App.mutiereAnwesen",
+   "tor": "anwesenheit.fahrtStatusMelden",
    "torImSweep": false,
    "torOrt": "src/legacy/App.jsx:2105",
    "aufruf": "src/legacy/App.jsx:20345",
@@ -3264,7 +3264,7 @@
     "konto": "p-vt2609-m09"
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-28/mitarbeiter/8",
-   "tor": "App.mutiereAnwesen",
+   "tor": "anwesenheit.fahrtStatusMelden",
    "torImSweep": false,
    "torOrt": "src/legacy/App.jsx:2105",
    "aufruf": "src/legacy/App.jsx:20345",
@@ -3323,7 +3323,7 @@
     "konto": "p-vt2609-m11"
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-28/mitarbeiter/9",
-   "tor": "App.mutiereAnwesen",
+   "tor": "anwesenheit.fahrtStatusMelden",
    "torImSweep": false,
    "torOrt": "src/legacy/App.jsx:2105",
    "aufruf": "src/legacy/App.jsx:20345",
@@ -3382,7 +3382,7 @@
     "konto": "p-vt2609-m12"
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-28/mitarbeiter/10",
-   "tor": "App.mutiereAnwesen",
+   "tor": "anwesenheit.fahrtStatusMelden",
    "torImSweep": false,
    "torOrt": "src/legacy/App.jsx:2105",
    "aufruf": "src/legacy/App.jsx:20345",
@@ -3441,7 +3441,7 @@
     "konto": "p-vt2609-m13"
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-28/mitarbeiter/11",
-   "tor": "App.mutiereAnwesen",
+   "tor": "anwesenheit.fahrtStatusMelden",
    "torImSweep": false,
    "torOrt": "src/legacy/App.jsx:2105",
    "aufruf": "src/legacy/App.jsx:20345",
@@ -3500,7 +3500,7 @@
     "konto": "p-vt2609-m14"
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-28/mitarbeiter/12",
-   "tor": "App.mutiereAnwesen",
+   "tor": "anwesenheit.fahrtStatusMelden",
    "torImSweep": false,
    "torOrt": "src/legacy/App.jsx:2105",
    "aufruf": "src/legacy/App.jsx:20345",
@@ -3559,7 +3559,7 @@
     "konto": "p-vt2609-m15"
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-28/mitarbeiter/13",
-   "tor": "App.mutiereAnwesen",
+   "tor": "anwesenheit.fahrtStatusMelden",
    "torImSweep": false,
    "torOrt": "src/legacy/App.jsx:2105",
    "aufruf": "src/legacy/App.jsx:20345",
@@ -3665,7 +3665,7 @@
     "konto": "p-vt2609-m01"
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-28/mitarbeiter/0",
-   "tor": "App.mutiereAnwesen",
+   "tor": "anwesenheit.fahrtStatusMelden",
    "torImSweep": false,
    "torOrt": "src/legacy/App.jsx:2105",
    "aufruf": "src/legacy/App.jsx:20345",
@@ -3724,7 +3724,7 @@
     "konto": "p-vt2609-m02"
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-28/mitarbeiter/1",
-   "tor": "App.mutiereAnwesen",
+   "tor": "anwesenheit.fahrtStatusMelden",
    "torImSweep": false,
    "torOrt": "src/legacy/App.jsx:2105",
    "aufruf": "src/legacy/App.jsx:20345",
@@ -3783,7 +3783,7 @@
     "konto": "p-vt2609-m03"
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-28/mitarbeiter/2",
-   "tor": "App.mutiereAnwesen",
+   "tor": "anwesenheit.fahrtStatusMelden",
    "torImSweep": false,
    "torOrt": "src/legacy/App.jsx:2105",
    "aufruf": "src/legacy/App.jsx:20345",
@@ -3842,7 +3842,7 @@
     "konto": "p-vt2609-m04"
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-28/mitarbeiter/3",
-   "tor": "App.mutiereAnwesen",
+   "tor": "anwesenheit.fahrtStatusMelden",
    "torImSweep": false,
    "torOrt": "src/legacy/App.jsx:2105",
    "aufruf": "src/legacy/App.jsx:20345",
@@ -3901,7 +3901,7 @@
     "konto": "p-vt2609-m05"
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-28/mitarbeiter/4",
-   "tor": "App.mutiereAnwesen",
+   "tor": "anwesenheit.fahrtStatusMelden",
    "torImSweep": false,
    "torOrt": "src/legacy/App.jsx:2105",
    "aufruf": "src/legacy/App.jsx:20345",
@@ -3960,7 +3960,7 @@
     "konto": "p-vt2609-m06"
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-28/mitarbeiter/5",
-   "tor": "App.mutiereAnwesen",
+   "tor": "anwesenheit.fahrtStatusMelden",
    "torImSweep": false,
    "torOrt": "src/legacy/App.jsx:2105",
    "aufruf": "src/legacy/App.jsx:20345",
@@ -4019,7 +4019,7 @@
     "konto": "p-vt2609-m07"
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-28/mitarbeiter/6",
-   "tor": "App.mutiereAnwesen",
+   "tor": "anwesenheit.fahrtStatusMelden",
    "torImSweep": false,
    "torOrt": "src/legacy/App.jsx:2105",
    "aufruf": "src/legacy/App.jsx:20345",
@@ -4078,7 +4078,7 @@
     "konto": "p-vt2609-m08"
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-28/mitarbeiter/7",
-   "tor": "App.mutiereAnwesen",
+   "tor": "anwesenheit.fahrtStatusMelden",
    "torImSweep": false,
    "torOrt": "src/legacy/App.jsx:2105",
    "aufruf": "src/legacy/App.jsx:20345",
@@ -4137,7 +4137,7 @@
     "konto": "p-vt2609-m09"
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-28/mitarbeiter/8",
-   "tor": "App.mutiereAnwesen",
+   "tor": "anwesenheit.fahrtStatusMelden",
    "torImSweep": false,
    "torOrt": "src/legacy/App.jsx:2105",
    "aufruf": "src/legacy/App.jsx:20345",
@@ -4196,7 +4196,7 @@
     "konto": "p-vt2609-m11"
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-28/mitarbeiter/9",
-   "tor": "App.mutiereAnwesen",
+   "tor": "anwesenheit.fahrtStatusMelden",
    "torImSweep": false,
    "torOrt": "src/legacy/App.jsx:2105",
    "aufruf": "src/legacy/App.jsx:20345",
@@ -4255,7 +4255,7 @@
     "konto": "p-vt2609-m12"
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-28/mitarbeiter/10",
-   "tor": "App.mutiereAnwesen",
+   "tor": "anwesenheit.fahrtStatusMelden",
    "torImSweep": false,
    "torOrt": "src/legacy/App.jsx:2105",
    "aufruf": "src/legacy/App.jsx:20345",
@@ -4314,7 +4314,7 @@
     "konto": "p-vt2609-m13"
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-28/mitarbeiter/11",
-   "tor": "App.mutiereAnwesen",
+   "tor": "anwesenheit.fahrtStatusMelden",
    "torImSweep": false,
    "torOrt": "src/legacy/App.jsx:2105",
    "aufruf": "src/legacy/App.jsx:20345",
@@ -4373,7 +4373,7 @@
     "konto": "p-vt2609-m14"
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-28/mitarbeiter/12",
-   "tor": "App.mutiereAnwesen",
+   "tor": "anwesenheit.fahrtStatusMelden",
    "torImSweep": false,
    "torOrt": "src/legacy/App.jsx:2105",
    "aufruf": "src/legacy/App.jsx:20345",
@@ -4432,7 +4432,7 @@
     "konto": "p-vt2609-m15"
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-28/mitarbeiter/13",
-   "tor": "App.mutiereAnwesen",
+   "tor": "anwesenheit.fahrtStatusMelden",
    "torImSweep": false,
    "torOrt": "src/legacy/App.jsx:2105",
    "aufruf": "src/legacy/App.jsx:20345",
@@ -7034,7 +7034,7 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-28/einsatzleiter/22",
-   "tor": "App.setMsgs",
+   "tor": "dispoNachricht.senden",
    "torImSweep": false,
    "torOrt": "src/legacy/App.jsx:1928",
    "aufruf": "src/legacy/App.jsx:13204",
@@ -9156,7 +9156,7 @@
     "konto": "p-rolle-teamleiter"
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-28/teamleiter/2",
-   "tor": "App.setStammdaten",
+   "tor": "rechte.schreibrechtSetzen",
    "torImSweep": false,
    "torOrt": "src/legacy/App.jsx:2396",
    "aufruf": "src/legacy/App.jsx:17971",
@@ -10658,7 +10658,7 @@
     "konto": "p-rolle-verwaltung"
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-28/verwaltung/1",
-   "tor": "KundenStammdaten.speichern",
+   "tor": "kunde.stammdatenSpeichern",
    "torImSweep": false,
    "torOrt": "src/modules/verwaltung/components/KundenStammdaten.jsx:118",
    "aufruf": "src/modules/verwaltung/components/KundenStammdaten.jsx:257",
@@ -11474,7 +11474,7 @@
     "konto": "p-rolle-verwaltung"
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-28/verwaltung/2",
-   "tor": "App.mutiereStammdaten",
+   "tor": "stammdaten.neuerMitarbeiterMitSpur",
    "torImSweep": false,
    "torOrt": "src/legacy/App.jsx:2414",
    "aufruf": "src/legacy/App.jsx:18051",
@@ -12198,7 +12198,7 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-28/einsatzleiter/26",
-   "tor": "App.setMsgs",
+   "tor": "dispoNachricht.senden",
    "torImSweep": false,
    "torOrt": "src/legacy/App.jsx:1928",
    "aufruf": "src/legacy/App.jsx:12465",
@@ -12258,7 +12258,7 @@
     "konto": "p-rolle-verwaltung"
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-28/verwaltung/2",
-   "tor": "verwaltung/repository.dokumentRegelSetzen",
+   "tor": "verwaltung.dokumentRegelSetzen",
    "torImSweep": false,
    "torOrt": "src/modules/verwaltung/repository.js:3304",
    "aufruf": "src/legacy/App.jsx:17871",
@@ -12494,7 +12494,7 @@
     "konto": "p-rolle-gf"
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-28/gf/5",
-   "tor": "App.setStammdaten",
+   "tor": "rechte.schreibrechtSetzen",
    "torImSweep": false,
    "torOrt": "src/legacy/App.jsx:2396",
    "aufruf": "src/legacy/App.jsx:17971",
@@ -14526,7 +14526,7 @@
     "konto": "p-vt2609-m01"
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-28/mitarbeiter/0",
-   "tor": "App.mutiereAnwesen",
+   "tor": "anwesenheit.fahrtStatusMelden",
    "torImSweep": false,
    "torOrt": "src/legacy/App.jsx:2105",
    "aufruf": "src/legacy/App.jsx:20345",
@@ -14585,7 +14585,7 @@
     "konto": "p-vt2609-m14"
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-28/mitarbeiter/12",
-   "tor": "App.mutiereAnwesen",
+   "tor": "anwesenheit.fahrtStatusMelden",
    "torImSweep": false,
    "torOrt": "src/legacy/App.jsx:2105",
    "aufruf": "src/legacy/App.jsx:20345",
@@ -14644,7 +14644,7 @@
     "konto": "p-vt2609-m08"
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-28/mitarbeiter/7",
-   "tor": "App.mutiereAnwesen",
+   "tor": "anwesenheit.fahrtStatusMelden",
    "torImSweep": false,
    "torOrt": "src/legacy/App.jsx:2105",
    "aufruf": "src/legacy/App.jsx:20345",
@@ -14703,7 +14703,7 @@
     "konto": "p-vt2609-m02"
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-28/mitarbeiter/1",
-   "tor": "App.mutiereAnwesen",
+   "tor": "anwesenheit.fahrtStatusMelden",
    "torImSweep": false,
    "torOrt": "src/legacy/App.jsx:2105",
    "aufruf": "src/legacy/App.jsx:20345",
@@ -14762,7 +14762,7 @@
     "konto": "p-vt2609-m04"
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-28/mitarbeiter/3",
-   "tor": "App.mutiereAnwesen",
+   "tor": "anwesenheit.fahrtStatusMelden",
    "torImSweep": false,
    "torOrt": "src/legacy/App.jsx:2105",
    "aufruf": "src/legacy/App.jsx:20345",
@@ -14821,7 +14821,7 @@
     "konto": "p-vt2609-m07"
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-28/mitarbeiter/6",
-   "tor": "App.mutiereAnwesen",
+   "tor": "anwesenheit.fahrtStatusMelden",
    "torImSweep": false,
    "torOrt": "src/legacy/App.jsx:2105",
    "aufruf": "src/legacy/App.jsx:20345",
@@ -15102,7 +15102,7 @@
     "konto": "p-vt2609-m11"
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-28/mitarbeiter/9",
-   "tor": "App.mutiereAnwesen",
+   "tor": "anwesenheit.fahrtStatusMelden",
    "torImSweep": false,
    "torOrt": "src/legacy/App.jsx:2105",
    "aufruf": "src/legacy/App.jsx:20345",
@@ -15161,7 +15161,7 @@
     "konto": "p-vt2609-m03"
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-28/mitarbeiter/2",
-   "tor": "App.mutiereAnwesen",
+   "tor": "anwesenheit.fahrtStatusMelden",
    "torImSweep": false,
    "torOrt": "src/legacy/App.jsx:2105",
    "aufruf": "src/legacy/App.jsx:20345",
@@ -15220,7 +15220,7 @@
     "konto": "p-vt2609-m09"
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-28/mitarbeiter/8",
-   "tor": "App.mutiereAnwesen",
+   "tor": "anwesenheit.fahrtStatusMelden",
    "torImSweep": false,
    "torOrt": "src/legacy/App.jsx:2105",
    "aufruf": "src/legacy/App.jsx:20345",
@@ -15279,7 +15279,7 @@
     "konto": "p-vt2609-m12"
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-28/mitarbeiter/10",
-   "tor": "App.mutiereAnwesen",
+   "tor": "anwesenheit.fahrtStatusMelden",
    "torImSweep": false,
    "torOrt": "src/legacy/App.jsx:2105",
    "aufruf": "src/legacy/App.jsx:20345",
@@ -15338,7 +15338,7 @@
     "konto": "p-vt2609-m13"
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-28/mitarbeiter/11",
-   "tor": "App.mutiereAnwesen",
+   "tor": "anwesenheit.fahrtStatusMelden",
    "torImSweep": false,
    "torOrt": "src/legacy/App.jsx:2105",
    "aufruf": "src/legacy/App.jsx:20345",
@@ -15397,7 +15397,7 @@
     "konto": "p-vt2609-m15"
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-28/mitarbeiter/13",
-   "tor": "App.mutiereAnwesen",
+   "tor": "anwesenheit.fahrtStatusMelden",
    "torImSweep": false,
    "torOrt": "src/legacy/App.jsx:2105",
    "aufruf": "src/legacy/App.jsx:20345",
@@ -15678,7 +15678,7 @@
     "konto": "p-vt2609-m05"
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-28/mitarbeiter/4",
-   "tor": "App.mutiereAnwesen",
+   "tor": "anwesenheit.fahrtStatusMelden",
    "torImSweep": false,
    "torOrt": "src/legacy/App.jsx:2105",
    "aufruf": "src/legacy/App.jsx:20345",
@@ -15811,7 +15811,7 @@
     "konto": "p-vt2609-m06"
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-28/mitarbeiter/5",
-   "tor": "App.mutiereAnwesen",
+   "tor": "anwesenheit.fahrtStatusMelden",
    "torImSweep": false,
    "torOrt": "src/legacy/App.jsx:2105",
    "aufruf": "src/legacy/App.jsx:20345",
@@ -17233,7 +17233,7 @@
     "konto": "p-vt2609-m05"
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-28/mitarbeiter/22",
-   "tor": "App.setStammdaten",
+   "tor": "stammdaten.erstloginAbschliessen",
    "torImSweep": false,
    "torOrt": "src/legacy/App.jsx:2399",
    "aufruf": "src/legacy/App.jsx:21261",
