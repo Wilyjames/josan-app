@@ -31,8 +31,9 @@
 //       vaut que ligne signée par Wilfrid (§12, décision 4).
 //  Une source de liens ou de profils absente du socle est lue sur la branche
 //  de son lot (origin/lauf4-k1-liens, origin/lauf4-k10-profile) ; absente
-//  partout, elle n'est JAMAIS comptée pour zéro : sa famille est « source
-//  absente » et le plan reste fermé.
+//  partout, ou lue sans qu'aucun élément n'en sorte, elle n'est JAMAIS
+//  comptée pour zéro : sa famille est « source absente » et le plan reste
+//  fermé.
 //
 //  CE QU'IL ÉCRIT. LAUF-4/DECKUNG-PLAN-LAUF-4.json : pour chaque chose à
 //  couvrir, les gestes qui la couvrent au banc et à l'écran ; la liste des
@@ -532,11 +533,12 @@ export function planBerechnen({ inventar, gateSweep, gesten = [], drehbuchFehler
     if (e.banc.size && e.ecran.size) t.beide++;
   }
 
+  // Une source lue mais vide (une enveloppe que ce fichier ne sait pas lire) compte comme absente : jamais un zéro.
   const fehlendeQuellen = [];
-  if (!inventar) fehlendeQuellen.push("inventar");
-  if (!gateSweep) fehlendeQuellen.push("gateSweep");
-  if (!liens) fehlendeQuellen.push("liens");
-  if (!profile) fehlendeQuellen.push("profile");
+  if (!inventar || !(inventar.elemente || []).length) fehlendeQuellen.push("inventar");
+  if (!gateSweep || !(gateSweep.tore || []).length) fehlendeQuellen.push("gateSweep");
+  if (!liens || !liens.liste.length) fehlendeQuellen.push("liens");
+  if (!profile || !(profile.paare.length + profile.aufgaben.length + profile.verweigert.length)) fehlendeQuellen.push("profile");
   if (!ketten.length) fehlendeQuellen.push("ketten");
 
   const ok = trous.length === 0 && fehlendeQuellen.length === 0 && drehbuchFehler.length === 0 && unbekannt.length === 0;

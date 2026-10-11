@@ -181,6 +181,10 @@ describe("LAUF 4 · deckung-plan version 4 (Wortlaut 540)", () => {
     expect(ohne.fehlendeQuellen).toEqual(["liens", "profile"]);
     expect(ohne.familien.lien.gesamt).toBe(0);
     expect(ohne.unbekannteVerweise).toEqual([]); // le lien L1 n'est pas « inconnu » tant que la source manque
+    // une source lue dont aucun élément ne sort (enveloppe inconnue) est absente, pas zéro
+    const leer = rechne([geste()], { liens: liensNormalisieren({ kanten_unbekannt: [{ id: "x" }] }), profile: profileNormalisieren({ irgendwas: 1 }) });
+    expect(leer.fehlendeQuellen).toEqual(["liens", "profile"]);
+    expect(leer.ok).toBe(false);
     const aus = rechne([geste()], { ausschluesse: [
       { id: "funktion:BE|lohn|lohn-monat", motif: "décision", signiert: { von: "Wilfrid", am: "2026-10-12" } },
       { id: "ansicht:plan", motif: "pas encore signé" },
