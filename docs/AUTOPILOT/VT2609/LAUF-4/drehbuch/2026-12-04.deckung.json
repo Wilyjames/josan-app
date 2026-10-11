@@ -442,6 +442,38 @@
    "text": "Geschäftsführung ouvre l'écran « Überwachung » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-04|k10-teamleiter-refus-kraftstoff#deckung",
+   "tag": "2026-12-04",
+   "uhr": "2026-12-04T13:42",
+   "akteur": {
+    "profil": "teamleiter",
+    "konto": "p-rolle-teamleiter"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#teamleiter/tore/zu/kraftstoff",
+   "tor": "kraftstoffRepository.ablehnen",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Kraftstoff“ nicht schreiben"
+   },
+   "lesen": [
+    {
+     "profil": "teamleiter",
+     "schirm": "fuel",
+     "anker": "fuel"
+    }
+   ],
+   "deckt": [
+    "ansicht:fuel",
+    "tor:kraftstoffRepository.ablehnen"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Teamleiter essaie kraftstoffRepository.ablehnen (domaine kraftstoff) depuis « fuel » : refusé."
+  },
+  {
    "id": "2026-12-04|k10-statistiker-todos#deckung",
    "tag": "2026-12-04",
    "uhr": "2026-12-04T14:00",

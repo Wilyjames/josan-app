@@ -507,6 +507,38 @@
    "text": "Geschäftsführung ouvre l'écran « Baustellen-Postfach » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-13|k10-teamleiter-refus-verwaltung#deckung",
+   "tag": "2026-12-13",
+   "uhr": "2026-12-13T14:36",
+   "akteur": {
+    "profil": "teamleiter",
+    "konto": "p-rolle-teamleiter"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#teamleiter/tore/zu/verwaltung",
+   "tor": "funktionenRepository.funktionenBestaetigen",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben"
+   },
+   "lesen": [
+    {
+     "profil": "teamleiter",
+     "schirm": "lage",
+     "anker": "lage"
+    }
+   ],
+   "deckt": [
+    "ansicht:lage",
+    "tor:funktionenRepository.funktionenBestaetigen"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Teamleiter essaie funktionenRepository.funktionenBestaetigen (domaine verwaltung) depuis « lage » : refusé."
+  },
+  {
    "id": "2026-12-13|k10-lnb-plan#deckung",
    "tag": "2026-12-13",
    "uhr": "2026-12-13T14:54",

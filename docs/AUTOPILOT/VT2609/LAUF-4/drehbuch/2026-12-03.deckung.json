@@ -414,6 +414,38 @@
    "text": "Geschäftsführung ouvre l'écran « Alle Aufgaben » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-03|k10-teamleiter-refus-fuhrpark#deckung",
+   "tag": "2026-12-03",
+   "uhr": "2026-12-03T13:36",
+   "akteur": {
+    "profil": "teamleiter",
+    "konto": "p-rolle-teamleiter"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#teamleiter/tore/zu/fuhrpark",
+   "tor": "fuhrparkRepository.einstellungenSpeichern",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Fuhrpark“ nicht schreiben"
+   },
+   "lesen": [
+    {
+     "profil": "teamleiter",
+     "schirm": "lage",
+     "anker": "lage"
+    }
+   ],
+   "deckt": [
+    "ansicht:lage",
+    "tor:fuhrparkRepository.einstellungenSpeichern"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Teamleiter essaie fuhrparkRepository.einstellungenSpeichern (domaine fuhrpark) depuis « lage » : refusé."
+  },
+  {
    "id": "2026-12-03|k10-statistiker-msgs#deckung",
    "tag": "2026-12-03",
    "uhr": "2026-12-03T13:54",

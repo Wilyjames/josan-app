@@ -448,6 +448,38 @@
    "text": "Geschäftsführung ouvre l'écran « Rentabilität je Baustelle » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-07|k10-teamleiter-refus-ln#deckung",
+   "tag": "2026-12-07",
+   "uhr": "2026-12-07T14:00",
+   "akteur": {
+    "profil": "teamleiter",
+    "konto": "p-rolle-teamleiter"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#teamleiter/tore/zu/ln",
+   "tor": "klaerungRepository.abschliessen",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Leistungsnachweise“ nicht schreiben"
+   },
+   "lesen": [
+    {
+     "profil": "teamleiter",
+     "schirm": "ln",
+     "anker": "ln"
+    }
+   ],
+   "deckt": [
+    "ansicht:ln",
+    "tor:klaerungRepository.abschliessen"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Teamleiter essaie klaerungRepository.abschliessen (domaine ln) depuis « ln » : refusé."
+  },
+  {
    "id": "2026-12-07|k10-statistiker-dokumentation#deckung",
    "tag": "2026-12-07",
    "uhr": "2026-12-07T14:18",

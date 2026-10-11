@@ -442,6 +442,38 @@
    "text": "Geschäftsführung ouvre l'écran « Monat & Statistik » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-05|k10-teamleiter-refus-lohn-abzuege#deckung",
+   "tag": "2026-12-05",
+   "uhr": "2026-12-05T13:48",
+   "akteur": {
+    "profil": "teamleiter",
+    "konto": "p-rolle-teamleiter"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#teamleiter/tore/zu/lohn_abzuege",
+   "tor": "kraftstoffRepository.lohnabzugAblehnen",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Lohnabzüge“ nicht schreiben"
+   },
+   "lesen": [
+    {
+     "profil": "teamleiter",
+     "schirm": "lage",
+     "anker": "lage"
+    }
+   ],
+   "deckt": [
+    "ansicht:lage",
+    "tor:kraftstoffRepository.lohnabzugAblehnen"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Teamleiter essaie kraftstoffRepository.lohnabzugAblehnen (domaine lohn_abzuege) depuis « lage » : refusé."
+  },
+  {
    "id": "2026-12-05|k10-statistiker-projekte#deckung",
    "tag": "2026-12-05",
    "uhr": "2026-12-05T14:06",

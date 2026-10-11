@@ -479,6 +479,38 @@
    "text": "Geschäftsführung ouvre l'écran « Wochen-Übersicht » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-12|k10-teamleiter-refus-unterkunft#deckung",
+   "tag": "2026-12-12",
+   "uhr": "2026-12-12T14:30",
+   "akteur": {
+    "profil": "teamleiter",
+    "konto": "p-rolle-teamleiter"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#teamleiter/tore/zu/unterkunft",
+   "tor": "unterkunftEntscheidungRegelnRepository.parameterSetzen",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Unterkunft“ nicht schreiben"
+   },
+   "lesen": [
+    {
+     "profil": "teamleiter",
+     "schirm": "unterkunft",
+     "anker": "unterkunft"
+    }
+   ],
+   "deckt": [
+    "ansicht:unterkunft",
+    "tor:unterkunftEntscheidungRegelnRepository.parameterSetzen"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Teamleiter essaie unterkunftEntscheidungRegelnRepository.parameterSetzen (domaine unterkunft) depuis « unterkunft » : refusé."
+  },
+  {
    "id": "2026-12-12|k10-lnb-monat#deckung",
    "tag": "2026-12-12",
    "uhr": "2026-12-12T14:48",

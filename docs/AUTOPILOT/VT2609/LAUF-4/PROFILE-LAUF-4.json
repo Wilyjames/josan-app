@@ -2520,6 +2520,36 @@
      "v3": [],
      "deckung": [
       "2026-11-26|k10-teamleiter-lage#deckung"
+     ],
+     "verweigert": [
+      {
+       "tor": "auditMappeRepository.anlegen",
+       "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Audit-Mappe vorbereiten“ nicht schreiben"
+      },
+      {
+       "tor": "lohnExportRepository.hinterlegen",
+       "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Lohn-Export“ nicht schreiben"
+      },
+      {
+       "tor": "fuhrparkRepository.einstellungenSpeichern",
+       "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Fuhrpark“ nicht schreiben"
+      },
+      {
+       "tor": "kraftstoffRepository.lohnabzugAblehnen",
+       "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Lohnabzüge“ nicht schreiben"
+      },
+      {
+       "tor": "bueroRepository.bearbeiten",
+       "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Büro-Stunden“ nicht schreiben"
+      },
+      {
+       "tor": "lohnKlaerungRepository.anlegen",
+       "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Lohn-Freigabe“ nicht schreiben"
+      },
+      {
+       "tor": "funktionenRepository.funktionenBestaetigen",
+       "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben"
+      }
      ]
     },
     {
@@ -2583,6 +2613,12 @@
      "v3": [],
      "deckung": [
       "2026-12-01|k10-teamleiter-monat#deckung"
+     ],
+     "verweigert": [
+      {
+       "tor": "abschlussRepository.oeffnen",
+       "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Monatsabschluss“ nicht schreiben"
+      }
      ]
     },
     {
@@ -2592,6 +2628,12 @@
      "v3": [],
      "deckung": [
       "2026-12-02|k10-teamleiter-finanzen#deckung"
+     ],
+     "verweigert": [
+      {
+       "tor": "befundRepository.aufgabeTrennen",
+       "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Kosten-Zuordnung“ nicht schreiben"
+      }
      ]
     },
     {
@@ -2610,6 +2652,16 @@
      "v3": [],
      "deckung": [
       "2026-12-04|k10-teamleiter-plan#deckung"
+     ],
+     "verweigert": [
+      {
+       "tor": "bestaetigungRepository.antwort",
+       "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Bestätigungen (stellvertretend)“ nicht schreiben"
+      },
+      {
+       "tor": "verwaltungRepository.einsatzFreigabeEntscheiden",
+       "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Einsatz-Freigabe zurücknehmen“ nicht schreiben"
+      }
      ]
     },
     {
@@ -2655,6 +2707,16 @@
      "v3": [],
      "deckung": [
       "2026-12-09|k10-teamleiter-fuel#deckung"
+     ],
+     "verweigert": [
+      {
+       "tor": "kraftstoffRepository.ablehnen",
+       "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Kraftstoff“ nicht schreiben"
+      },
+      {
+       "tor": "lnManagementRepository.tankbelegZuordnen",
+       "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Tankbeleg zuordnen“ nicht schreiben"
+      }
      ]
     },
     {
@@ -2682,6 +2744,12 @@
      "v3": [],
      "deckung": [
       "2026-12-12|k10-teamleiter-ln#deckung"
+     ],
+     "verweigert": [
+      {
+       "tor": "klaerungRepository.abschliessen",
+       "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Leistungsnachweise“ nicht schreiben"
+      }
      ]
     },
     {
@@ -2763,6 +2831,12 @@
      "v3": [],
      "deckung": [
       "2026-11-29|k10-teamleiter-unterkunft#deckung"
+     ],
+     "verweigert": [
+      {
+       "tor": "unterkunftEntscheidungRegelnRepository.parameterSetzen",
+       "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Unterkunft“ nicht schreiben"
+      }
      ]
     },
     {
@@ -2772,6 +2846,12 @@
      "v3": [],
      "deckung": [
       "2026-11-30|k10-teamleiter-fahrgemeinschaft#deckung"
+     ],
+     "verweigert": [
+      {
+       "tor": "fahrgemeinschaftenRepository.ablehnen",
+       "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Fahrgemeinschaften“ nicht schreiben"
+      }
      ]
     },
     {
@@ -2808,6 +2888,12 @@
      "v3": [],
      "deckung": [
       "2026-12-04|k10-teamleiter-dokumentation#deckung"
+     ],
+     "verweigert": [
+      {
+       "tor": "dokumentAblage.archivieren",
+       "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Leistungsnachweis archivieren“ nicht schreiben"
+      }
      ]
     },
     {

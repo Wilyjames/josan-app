@@ -454,6 +454,38 @@
    "text": "Geschäftsführung ouvre l'écran « Kostenmodell » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-09|k10-teamleiter-refus-buero#deckung",
+   "tag": "2026-12-09",
+   "uhr": "2026-12-09T14:12",
+   "akteur": {
+    "profil": "teamleiter",
+    "konto": "p-rolle-teamleiter"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#teamleiter/tore/zu/buero",
+   "tor": "bueroRepository.bearbeiten",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Büro-Stunden“ nicht schreiben"
+   },
+   "lesen": [
+    {
+     "profil": "teamleiter",
+     "schirm": "lage",
+     "anker": "lage"
+    }
+   ],
+   "deckt": [
+    "ansicht:lage",
+    "tor:bueroRepository.bearbeiten"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Teamleiter essaie bueroRepository.bearbeiten (domaine buero) depuis « lage » : refusé."
+  },
+  {
    "id": "2026-12-09|k10-statistiker-showroom#deckung",
    "tag": "2026-12-09",
    "uhr": "2026-12-09T14:30",

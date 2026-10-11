@@ -414,6 +414,38 @@
    "text": "Geschäftsführung ouvre l'écran « Berichte » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-01|k10-teamleiter-refus-lohn-export#deckung",
+   "tag": "2026-12-01",
+   "uhr": "2026-12-01T13:24",
+   "akteur": {
+    "profil": "teamleiter",
+    "konto": "p-rolle-teamleiter"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#teamleiter/tore/zu/lohn_export",
+   "tor": "lohnExportRepository.hinterlegen",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Lohn-Export“ nicht schreiben"
+   },
+   "lesen": [
+    {
+     "profil": "teamleiter",
+     "schirm": "lage",
+     "anker": "lage"
+    }
+   ],
+   "deckt": [
+    "ansicht:lage",
+    "tor:lohnExportRepository.hinterlegen"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Teamleiter essaie lohnExportRepository.hinterlegen (domaine lohn_export) depuis « lage » : refusé."
+  },
+  {
    "id": "2026-12-01|k10-statistiker-postfach#deckung",
    "tag": "2026-12-01",
    "uhr": "2026-12-01T13:42",

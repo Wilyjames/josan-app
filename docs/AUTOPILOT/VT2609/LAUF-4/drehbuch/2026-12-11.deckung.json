@@ -479,6 +479,38 @@
    "text": "Geschäftsführung ouvre l'écran « Wochenplan » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-11|k10-teamleiter-refus-kosten#deckung",
+   "tag": "2026-12-11",
+   "uhr": "2026-12-11T14:24",
+   "akteur": {
+    "profil": "teamleiter",
+    "konto": "p-rolle-teamleiter"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#teamleiter/tore/zu/kosten",
+   "tor": "befundRepository.aufgabeTrennen",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Kosten-Zuordnung“ nicht schreiben"
+   },
+   "lesen": [
+    {
+     "profil": "teamleiter",
+     "schirm": "finanzen",
+     "anker": "finanzen"
+    }
+   ],
+   "deckt": [
+    "ansicht:finanzen",
+    "tor:befundRepository.aufgabeTrennen"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Teamleiter essaie befundRepository.aufgabeTrennen (domaine kosten) depuis « finanzen » : refusé."
+  },
+  {
    "id": "2026-12-11|k10-lnb-assistent#deckung",
    "tag": "2026-12-11",
    "uhr": "2026-12-11T14:42",

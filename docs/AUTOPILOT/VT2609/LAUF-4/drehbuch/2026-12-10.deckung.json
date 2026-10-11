@@ -479,6 +479,38 @@
    "text": "Geschäftsführung ouvre l'écran « Wirtschaft » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-10|k10-teamleiter-refus-lohn#deckung",
+   "tag": "2026-12-10",
+   "uhr": "2026-12-10T14:18",
+   "akteur": {
+    "profil": "teamleiter",
+    "konto": "p-rolle-teamleiter"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#teamleiter/tore/zu/lohn",
+   "tor": "lohnKlaerungRepository.anlegen",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Lohn-Freigabe“ nicht schreiben"
+   },
+   "lesen": [
+    {
+     "profil": "teamleiter",
+     "schirm": "lage",
+     "anker": "lage"
+    }
+   ],
+   "deckt": [
+    "ansicht:lage",
+    "tor:lohnKlaerungRepository.anlegen"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Teamleiter essaie lohnKlaerungRepository.anlegen (domaine lohn) depuis « lage » : refusé."
+  },
+  {
    "id": "2026-12-10|k10-lnb-lage#deckung",
    "tag": "2026-12-10",
    "uhr": "2026-12-10T14:36",
