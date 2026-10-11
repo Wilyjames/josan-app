@@ -1110,10 +1110,17 @@ export function fonctionsVon(erg, deps) {
     const docAval = moduleImText(z.downstream), docAmont = moduleImText(z.upstream);
     const codeAval = [...new Set(aval.flatMap((id) => (erg.lienParId.get(id).lecteurs.map((x) => x.modul))))].sort();
     const codeAmont = [...new Set(amont.map((id) => erg.lienParId.get(id).ecrivain.modul))].sort();
+    // le module de la fonction elle-même ne fait pas un lien ; la cloche et le
+    // Verlauf se lisent par la nature du lien, pas par un module
+    const eigene = new Set([...o.orte.map((x) => modulVon(x.datei)), ...aval.map((id) => erg.lienParId.get(id).ecrivain.modul)]);
+    const artenAval = new Set(aval.map((id) => erg.lienParId.get(id).art));
+    const artenAmont = new Set(amont.map((id) => erg.lienParId.get(id).art));
+    const gedeckt = (m, codeMods, arten) => codeMods.includes(m) || eigene.has(m)
+      || (m === "notifications" && arten.has("cloche")) || (m === "verlauf" && arten.has("journal"));
     eintrag.document = {
       aval: docAval, amont: docAmont,
-      avalSansCode: docAval.filter((m) => !codeAval.includes(m)),
-      amontSansCode: docAmont.filter((m) => !codeAmont.includes(m)),
+      avalSansCode: docAval.filter((m) => !gedeckt(m, codeAval, artenAval)),
+      amontSansCode: docAmont.filter((m) => !gedeckt(m, codeAmont, artenAmont)),
     };
     raus[z.szenario] = eintrag;
   }
@@ -1154,21 +1161,28 @@ export function dokumenteKonfrontieren(erg, deps) {
     if (t.art === "ecran") return zaehle(String(t.wert).replace(/^ecran\./, "")) > 0;
     return true;
   };
-  // ce que le document nomme, côté fait, côté écrivain, côté lecteur
+  // ce que le document nomme, côté fait, côté écrivain, côté lecteur. Un fichier se
+  // compare par son chemin (`repository.js` existe dans trente modules), une
+  // méthode seule n'est prise que dans son fichier.
+  const dateiPasst = (t, datei) => t.art === "datei" && (t.pfad === datei || datei.endsWith("/" + String(t.wert).replace(/^src\//, "")));
   const passt = (e, l) => {
     const alle = [...e.schreiber, ...e.leser, ...e.sonst];
     const [art, ...r] = l.fait.split(":"); const wert = r.join(":");
     const fakt = alle.some((t) => (t.art === "schluessel" && art === "kv" && schluesselTreffen(t.basis || t.wert, wert))
       || (t.art === "tabelle" && art === "tabelle" && t.wert === wert));
-    const namenVon = (seite) => new Set(seite.flatMap((t) => [t.wert, basis(t.wert), t.fn].filter(Boolean)));
-    const sAlle = namenVon(alle);
     const methode = l.ecrivain.porte.split(".")[1];
-    const schreib = sAlle.has(l.ecrivain.porte) || (e.schreiber.length ? namenVon(e.schreiber) : sAlle).has(methode)
-      || (l.ecrivain.via || []).some((v) => sAlle.has(String(v).split("@")[0]));
-    const les = l.lecteurs.some((x) => sAlle.has(basis(x.datei)) || sAlle.has(x.ecran || x.fonction)
-      || (x.via || []).some((v) => sAlle.has(v) || sAlle.has(String(v).split("#").pop())));
-    // le journal et la cloche traversent toutes les portes : sans l'écrivain nommé, rien n'est confirmé
-    if (l.art !== "metier") return schreib && (fakt || les);
+    const seite = e.schreiber.length ? e.schreiber : alle;
+    const schreibDirekt = alle.some((t) => t.art === "porte" && t.wert === l.ecrivain.porte)
+      || seite.some((t) => dateiPasst(t, l.ecrivain.datei) && t.fn === methode);
+    // par délégation (métier seulement) : la porte appelée est nommée
+    const schreibVia = (l.ecrivain.via || []).some((v) => { const name = String(v).split("@")[0]; return alle.some((t) => t.art === "porte" && t.wert === name); });
+    const namen = new Set(alle.filter((t) => ["funktion", "ecran"].includes(t.art)).map((t) => t.wert));
+    const les = l.lecteurs.some((x) => alle.some((t) => dateiPasst(t, x.datei) && (!t.fn || t.fn === (x.ecran || x.fonction)))
+      || namen.has(x.ecran || x.fonction)
+      || (x.via || []).some((v) => alle.some((t) => t.art === "porte" && t.wert === v)));
+    // le journal et la cloche traversent toutes les portes : sans la porte nommée, rien n'est confirmé
+    if (l.art !== "metier") return schreibDirekt && (fakt || les);
+    const schreib = schreibDirekt || schreibVia;
     return (fakt && (schreib || les)) || (schreib && les);
   };
   const zaehler = { eintraege: 0, bestaetigt: 0, gestrichen: 0, ohneLien: 0, proDoc: {} };
@@ -5756,7 +5770,6 @@ async function main(argv) {
   process.exitCode = fehlt ? 1 : 0;
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) await main(process.argv.slice(2));
 
 // ------------------------------------------------------------
 //  15. LE CHARGEUR D'App.jsx ET SES PROPS.
@@ -5917,3 +5930,6 @@ Relevé.prototype.propLeser = function (name) {
   this._propMemo.set(name, raus);
   return raus;
 };
+
+// La ligne de commande, en tout dernier : tout le module (prototypes compris) est chargé.
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) await main(process.argv.slice(2));
