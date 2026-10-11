@@ -132,6 +132,7 @@ export function ohneGrund(eingabe) {
 // ------------------------------------------------------------
 //  LE GÉNÉRATEUR
 // ------------------------------------------------------------
+const PHASEN = ["A", "B", "C", "D", "E"]; // passages, droit retiré, mois clos, Rückwege, verrou du mois
 const IM_DURCHGANG = new Set(["GOOD ACTOR", "DOUBLE CLICK", "IDEMPOTENCE", "AUDIT", "NOTIFICATION", "MISSING REASON", "RÜCKWEG"]);
 const ERWARTUNG_GRUEN = {
   "GOOD ACTOR": "la porte écrit pour le bon rôle",
@@ -154,7 +155,7 @@ const ERWARTUNG_GRUEN = {
 export function erzeugeKontrollen({ sweep = JSON.parse(readFileSync(SWEEP_PFAD, "utf8")), fakten = FAKTEN } = {}) {
   const tore = sweep.tore.filter((t) => t.schreibend);
   const schreibTore = new Map(tore.map((t) => [t.porte, t]));
-  const bericht = { fehlendeFakten: [], ohneFalschen: [], rechtNichtEntziehbar: [], refusOhneMotif: [], codeWiderspruch: [], zweifel: [], verschmolzen: [] };
+  const bericht = { fehlendeFakten: [], ohneFalschen: [], rechtNichtEntziehbar: [], refusOhneMotif: [], codeWiderspruch: [], sweepIrrtum: [], zweifel: [], verschmolzen: [] };
   const F = (p) => fakten[p];
   for (const t of tore) if (!F(t.porte)) bericht.fehlendeFakten.push(t.porte);
   if (bericht.fehlendeFakten.length) return { tage: {}, bericht };
@@ -311,21 +312,30 @@ export function erzeugeKontrollen({ sweep = JSON.parse(readFileSync(SWEEP_PFAD, 
     im.push(pruefung(t, "GOOD ACTOR", { ergebnis: "ok" }));
     const werte = [];
     const lesen = [objektLesen(f, a)];
+    // Un contrôle vert s'essaie sur ce qu'il affirme ; ce que la lecture de la source en dit reste à côté (`gelesen`).
     if (K["DOUBLE CLICK"].stand === "gruen") {
-      im.push(pruefung(t, "DOUBLE CLICK", { ergebnis: "ok", zweiterAufruf: { ergebnis: f.doppel.ergebnis, ...(f.doppel.ergebnis === "refus" ? motifVon(f.doppel) : {}) }, zaehlt: glatt(f.doppel.zaehlt) }));
-      werte.push({ was: "après deux appels en vol", wert: glatt(f.doppel.zaehlt) });
+      im.push(pruefung(t, "DOUBLE CLICK", { ergebnis: "ok", zaehlt: "une seule écriture", ...(f.doppel.ergebnis === "refus" ? { zweiterAufruf: { ergebnis: "refus", ...motifVon(f.doppel) } } : {}), gelesen: glatt(f.doppel.zaehlt) }));
+      werte.push({ was: "écritures après deux appels en vol", wert: 1 });
     }
     if (K["IDEMPOTENCE"].stand === "gruen") {
-      im.push(pruefung(t, "IDEMPOTENCE", { ergebnis: "ok", verhalten: glatt(f.idempotenz.verhalten), quelle: f.idempotenz.quelle || null }));
-      werte.push({ was: "après la répétition du geste", wert: glatt(f.idempotenz.verhalten) });
+      im.push(pruefung(t, "IDEMPOTENCE", { ergebnis: "ok", gelesen: glatt(f.idempotenz.verhalten), quelle: f.idempotenz.quelle || null }));
+      werte.push({ was: "écritures après la répétition du geste", wert: 1 });
     }
     if (K["AUDIT"].stand === "gruen") {
       im.push(pruefung(t, "AUDIT", { ergebnis: "ok", aktion: f.audit.aktion, quelle: f.audit.quelle || null }));
       lesen.push({ profil: verlaufLeser(a), schirm: "verlauf", anker: "verlauf-zeile", wert: f.audit.aktion });
     }
     if (K["NOTIFICATION"].stand === "gruen") {
-      im.push(pruefung(t, "NOTIFICATION", { ergebnis: "ok", an: f.glocke.map((x) => x.an) }));
-      for (const gl of f.glocke) lesen.push({ profil: gl.profil, ...(gl.konto ? { konto: gl.konto } : {}), schirm: "glocke", anker: "glocke", wert: gl.typ || gl.an });
+      const echte = f.glocke.filter((x) => x.an && !x.keine);
+      if (echte.length) {
+        im.push(pruefung(t, "NOTIFICATION", { ergebnis: "ok", an: echte.map((x) => x.an) }));
+        for (const gl of echte) lesen.push({ profil: gl.profil, ...(gl.konto ? { konto: gl.konto } : {}), schirm: "glocke", anker: "glocke", wert: gl.typ || gl.an, ...(gl.bedingung ? { bedingung: glatt(gl.bedingung) } : {}) });
+      } else {
+        // le vert du Gate Sweep cite une ligne qui n'envoie aucun avis : l'essai dit ce que la source fait
+        bericht.sweepIrrtum.push({ porte: t.porte, kontrolle: "NOTIFICATION", lecture: "aucun destinataire dans la source", zeile: `${t.datei}:${K["NOTIFICATION"].zeile}` });
+        im.push(pruefung(t, "NOTIFICATION", { ergebnis: "ok", erwartung: "la ligne citée par le Gate Sweep n'envoie aucun avis : aucune cloche ne sonne pour ce geste (vert du Gate Sweep contredit par la source)" }));
+        for (const gl of f.glocke) lesen.push({ profil: gl.profil, ...(gl.konto ? { konto: gl.konto } : {}), schirm: "glocke", anker: "glocke", zustand: "aucun avis de ce geste" });
+      }
     }
     for (const k of KONTROLLEN) {
       if (K[k].stand !== "ohne" || separat(k) || !IM_DURCHGANG.has(k)) continue;
@@ -417,10 +427,10 @@ export function erzeugeKontrollen({ sweep = JSON.parse(readFileSync(SWEEP_PFAD, 
         erwartet: erw,
         lesen: [objektLesen(f, p2)],
         pruefungen: [pruefung(t, k, { ergebnis: erw.ergebnis, ...(o.ergebnis === "refus" ? motifVon(o) : {}), erwartung: glatt(o.essai), ...(o.tor ? { ueber: o.tor } : {}) })],
-        nach: ftag === tag && pass ? [pass.id] : [],
+        nach: ftag === tag && pass && PHASEN.indexOf(fph) >= PHASEN.indexOf(ph) ? [pass.id] : [],
         text: `${k} (${code}) de ${t.porte} : ${glatt(o.essai)}`,
         extra: { funktion: f.funktion },
-      }), fph === "E" ? 10 - tiefe(t) : rang + (fph === "D" ? 50 : 0));
+      }), fph === "E" ? 10 - tiefe(t) : rang + (k === "RÜCKWEG" ? 50 : 0));
     }
     // ⑥ CLOSED MONTH gruen : après la clôture de novembre
     if (K["CLOSED MONTH"].stand === "gruen") {
@@ -429,7 +439,7 @@ export function erzeugeKontrollen({ sweep = JSON.parse(readFileSync(SWEEP_PFAD, 
         tag: ctag, profil: a, k: ak, familie: "monat-zu", t, tor: t.porte, eingabe: f.monat.eingabe,
         erwartet: refus(f.monat, `${t.porte}#CLOSED MONTH`), lesen: [objektLesen(f, a)],
         pruefungen: [pruefung(t, "CLOSED MONTH", { ergebnis: "refus", ...motifVon(f.monat) })],
-        nach: ctag === tag ? [pass.id] : [],
+        nach: ctag === tag && PHASEN.indexOf("C") >= PHASEN.indexOf(ph) ? [pass.id] : [],
         text: `${NAMEN[a] || a} écrit ${t.porte} daté de novembre après la clôture : refus`,
         extra: { funktion: f.funktion },
       }), rang);
