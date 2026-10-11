@@ -23,6 +23,8 @@ Rien ici ne se lance au cloud de construction : le jeu d'écran se fait sur le P
 | `anmelden.mjs` | L'état de session d'un compte, créé une fois par la porte de connexion de la maison |
 | `pruefen.mjs` | « L'écran saura-t-il jouer ce geste ? », sans navigateur ni base : pour les lots qui écrivent des gestes |
 | `chromium-resoudre.mjs` | Le Chromium déjà installé, trouvé sans réseau (`PLAYWRIGHT_BROWSERS_PATH`) |
+| `rezepte.mjs`, `rezepte/` | Les gabarits de pas, un par famille de recette : un geste sans pas propres prend ceux de sa famille |
+| `netz.mjs` | La garde réseau du jeu à blanc : ce que l'app écrit d'elle-même est arrêté, et compté |
 | `kamera.mjs` | La fausse caméra du Material (vidéo de QR, BarcodeDetector par jsQR) |
 | `doublure.mjs` | La doublure de navigateur des bancs purs (aucun Chrome) |
 
@@ -150,7 +152,17 @@ Les pas :
 | `{ "warte": "<ancre>" }` | Attendre une ancre | joué |
 | `{ "lies": "<ancre>", "wert": …, "zustand": … }` | Une relecture en cours de geste | présence seule |
 
-Une valeur `"$eingabe.<chemin>"` se lit dans `eingabe` du geste. Le contrôle `DOUBLE CLICK` fait du dernier clic qui agit un double clic ; `IDEMPOTENCE` rejoue les pas une fois avant la relecture. Un geste qui a une porte (`tor`) et aucun pas est `BLOCKED` avec la cause `rezept` : l'exécuteur ne devine pas un geste.
+Une valeur `"$eingabe.<chemin>"` se lit dans `eingabe` du geste, **dans l'ancre comme dans la valeur** : un gabarit de famille peut donc dire `{ "klick": "$eingabe.antwortAnker" }` sans connaître les trois réponses possibles d'une Schicht.
+
+### Un geste sans pas propres prend ceux de sa famille
+
+Réponse à la question de K7 du 12.10, pour K5, K6 et K7. **Non, chaque geste n'a pas à nommer ses propres pas, et il n'a jamais eu à les copier.** Trois chemins, dans cet ordre, et aucun ne devine quoi que ce soit :
+
+1. **Les pas du geste** (`rezept.schritte`, ou `eingabe.schritte`) passent avant tout. Un geste qui les porte ne regarde pas le catalogue.
+2. **Le gabarit de sa famille**, dans `rezepte/<familie>.json` (format et gardes : `rezepte/LISEZ-MOI.md`). L'appariement se fait sur `rezept.familie`, exacte ; à défaut de famille, sur `tor` quand un seul gabarit déclare cette porte (deux : aucun des deux ne s'applique, on ne choisit pas). Le gabarit dit ce qu'il exige du geste (`braucht`) ; une valeur qui manque n'est jamais remplacée par du vide, le geste est refusé avec la cause `rezept` et la clef manquante nommée. La preuve porte le gabarit qui a joué (`lu.rezept` vaut `katalog:<familie>`). Le geste, lui, n'apporte que `rezept.familie` et ses valeurs dans `eingabe` : c'est ce que 343 des gestes convertis portent déjà.
+3. **Rien d'autre.** Aucune recherche par gabarit d'id, par mot du `text`, ni par la recette `.schirm.mjs` de la maison : une recette puppeteer n'est pas une liste de pas, et la lire au vol serait deviner. Les ancres d'un gabarit se LISENT dans la recette de la maison de sa famille, et son champ `anmerkung` dit où — c'est le seul travail à faire, **seize fois** et non 621.
+
+Ce que cela demande au geste : `rezept.familie` (ou une porte qu'un seul gabarit déclare), et les valeurs que le gabarit exige. Ce que cela ne demande pas : les pas. Pour mesurer ce qu'un gabarit débloque, avant tout navigateur : `node scripts/v10/lauf4/ecran/pruefen.mjs --rezepte scripts/v10/lauf4/ecran/rezepte`. Le contrôle `DOUBLE CLICK` fait du dernier clic qui agit un double clic ; `IDEMPOTENCE` rejoue les pas une fois avant la relecture. Un geste qui a une porte (`tor`) et aucun pas est `BLOCKED` avec la cause `rezept` : l'exécuteur ne devine pas un geste.
 
 L'ancre se cherche sous `[data-anker]`, `[data-testid]` et `#id` (`selektorVon` de `_hauswahl.mjs`) ; une ancre proposée du Drehbuch résolue au LAUF 3 se lit par ses ancres réelles (`ANKER-RESOLUTION-LAUF3.json`). Avec `--banc-anker <fichier.json>` (la table `{ "<jour>|<profil>|<écran>": [ancres] }` que le banc rendra), chaque geste est confronté au balisage du banc avant le premier clic.
 
@@ -176,6 +188,7 @@ Le joueur relit la page dans l'ordre et rend la première cause qui manque : `si
 | `--kanal chrome` ou `chromium`, `--chrome-pfad P`, `--sichtbar` | Le navigateur |
 | `--trace-dir D`, `--ohne-trace` | Les traces des rouges |
 | `--banc-anker F` | La confrontation au balisage du banc |
+| `--rezepte D` | Le dossier des gabarits de famille (par défaut `scripts/v10/lauf4/ecran/rezepte`) ; `pruefen.mjs` prend la même option |
 | `--basis-loeschen` | Permettre un DELETE sans annulation constatée |
 | `--fortsetzen` | Reprendre un jour |
 | `--timeout-ms N` | Le délai des assertions qui réessaient (15 000 par défaut) |

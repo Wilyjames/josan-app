@@ -45,7 +45,8 @@ import {
   ankerSelektor, schirmAdresse, befundLesen, lesenPruefen, voletOeffnen, aktionLesen, klicken, fuellen, waehlen,
   refusInDerSeite, TOAST_QUELLE, toastsHolen, ankommen, navigieren, menueHatInDerSeite, schreibungenAbwarten,
 } from "./seite.mjs";
-import { schritteVon, pruefeSchritte, schreibt, wertAufloesen, aktionsAnker, mitDoppelklick, trockenAnker, trockenSchritte, ankerGegenBanc, schrittArt } from "./schritte.mjs";
+import { schritteVon, schritteFuer, schritteAufloesen, pruefeSchritte, schreibt, wertAufloesen, aktionsAnker, mitDoppelklick, trockenAnker, trockenSchritte, ankerGegenBanc, schrittArt } from "./schritte.mjs";
+import { katalogLesen, rezeptFuerGeste } from "./rezepte.mjs";
 import { kameraFolien, kameraVorbereiten, barcodeQuelle } from "./kamera.mjs";
 import { basisPruefen } from "./anmelden.mjs";
 import { gardeSetzen } from "./netz.mjs";
@@ -66,8 +67,9 @@ export class Spieler {
   constructor({
     browser, basis, dir, kontenErlaubt = () => true, trocken = false, maschine = null, traceDir = null,
     bancAnker = null, basisLoeschen = false, timeoutMs = 15000, log = console.log, apiNeu = null, kameraStarten = null,
-    kameraWurzel = null, pool = null, haltenMs = 2000,
+    kameraWurzel = null, pool = null, haltenMs = 2000, katalog = null,
   }) {
+    this.katalog = katalog;                 // Map<familie, gabarit> ; null = aucun catalogue
     this.basis = basis;
     this.trocken = trocken;
     this.maschine = maschine;
@@ -376,8 +378,12 @@ export class Spieler {
     // À blanc, un geste qui ne nomme que ses ancres se traverse : on vérifie
     // qu'elles sont là, sans toucher à rien (trockenSchritte). Le jeu réel,
     // lui, exige une recette : un clic ne se devine pas.
-    const abgeleitet = this.trocken ? trockenSchritte(g) : null;
-    const schritte = schritteVon(g) || abgeleitet;
+    const gefunden = schritteFuer(g, this.katalog, rezeptFuerGeste);
+    if (gefunden && gefunden.fehlt.length) {
+      return fertig({ statut: "BLOCKED", ursache: "rezept", klasse: "I", grund: `${gefunden.quelle} exige des valeurs que le geste ne porte pas : ${gefunden.fehlt.join(", ")}` });
+    }
+    const abgeleitet = this.trocken && !gefunden ? trockenSchritte(g) : null;
+    const schritte = gefunden ? schritteAufloesen(gefunden.schritte, g.eingabe) : abgeleitet;
     const sf = schritte ? pruefeSchritte(schritte) : [];
     if (sf.length) return fertig({ statut: "BLOCKED", ursache: "rezept", klasse: "I", grund: `pas illisibles : ${sf.join(" ; ")}` });
     if (this.bancAnker) {
@@ -405,13 +411,13 @@ export class Spieler {
         if (!schritte) {
           aktionsFehler = { ursache: "rezept", grund: "aucune recette : ni rezept.schritte, ni eingabe.schritte (l'exécuteur générique ne devine pas un geste)" };
         } else {
-          const z = await this.zumSchirm(e, g.rezept && g.rezept.schirm, g);
+          const z = await this.zumSchirm(e, (gefunden && gefunden.schirm) || (g.rezept && g.rezept.schirm), g);
           if (!z.ok) aktionsFehler = { ursache: z.ursache, grund: z.grund };
           else {
             await toastsHolen(e.page);
             const spiel = (g.kontrollen || []).includes("DOUBLE CLICK") && !this.trocken ? mitDoppelklick(schritte) : schritte;
             const r = await this.schritteSpielen(e, g, spiel);
-            lu = { schritte: r.log, ...(abgeleitet ? { rezept: "ancres seules : les pas restent à écrire" } : {}) };
+            lu = { schritte: r.log, rezept: abgeleitet ? "ancres seules : les pas restent à écrire" : (gefunden && gefunden.quelle) };
             aktionsGelesen = r.gelesen;
             assertions.push({ ok: r.ok, phrase: r.ok ? `pas joués (${r.log.length})` : r.grund });
             if (!r.ok) aktionsFehler = { ursache: r.ursache, grund: r.grund };
@@ -549,6 +555,9 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1
   const wurzel = join(process.env.USERPROFILE || homedir(), "JosanV10");
   const traceDir = flag("--ohne-trace") ? null : resolve(arg("--trace-dir", join(wurzel, "lauf4-traces", tag)));
   const bancAnker = arg("--banc-anker") ? JSON.parse(readFileSync(arg("--banc-anker"), "utf8")) : null;
+  const kat = katalogLesen(arg("--rezepte", undefined));
+  for (const f of kat.fehler) console.error(`  gabarit refusé : ${f}`);
+  if (kat.rezepte.size) console.log(`  catalogue : ${kat.rezepte.size} famille(s) — ${[...kat.rezepte.keys()].join(", ")}`);
   const { erlaubt, liste } = kontenFilter(arg("--konten"));
   const { chromium, request } = await import("@playwright/test");
   const kanal = arg("--kanal", "chrome");
@@ -561,7 +570,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1
   const browser = await chromium.launch(startOpts);
   const spieler = new Spieler({
     browser, basis, dir, kontenErlaubt: erlaubt, trocken, maschine: arg("--maschine", hostname()), traceDir,
-    bancAnker, basisLoeschen: flag("--basis-loeschen"), timeoutMs: Number(arg("--timeout-ms", 15000)),
+    bancAnker, basisLoeschen: flag("--basis-loeschen"), timeoutMs: Number(arg("--timeout-ms", 15000)), katalog: kat.rezepte,
     apiNeu: () => request.newContext(),
     kameraWurzel: join(wurzel, "lauf4-kamera"),
     kameraStarten: ({ profilDir, args: kArgs }) => chromium.launchPersistentContext(profilDir, {

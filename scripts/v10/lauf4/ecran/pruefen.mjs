@@ -35,7 +35,8 @@ import { fileURLToPath } from "node:url";
 import { liesDrehbuch, DREHBUCH_DIR, KONTROLLEN, RACINE } from "../geste-schema.mjs";
 import { ordneTag, fensterTage } from "./tagesplan.mjs";
 import { schirmAdresse, schirmForm } from "./seite.mjs";
-import { schritteVon, pruefeSchritte, aktionsAnker, trockenAnker, trockenSchritte, ankerGegenBanc } from "./schritte.mjs";
+import { schritteVon, schritteFuer, pruefeSchritte, aktionsAnker, trockenAnker, trockenSchritte, ankerGegenBanc } from "./schritte.mjs";
+import { katalogLesen, rezeptFuerGeste } from "./rezepte.mjs";
 import { kameraFolien } from "./kamera.mjs";
 import { pruefeBasis, basisNoetig } from "./verbot.mjs";
 import { kontoPruefen, kontoFuerLeser } from "./konten.mjs";
@@ -91,7 +92,7 @@ export function schirmArt(id, inventar) {
  * Les fautes d'UN geste, du point de vue de l'écran. Rend une liste de
  * phrases ; vide = l'exécuteur générique sait le jouer.
  */
-export function pruefeGesteAmSchirm(g, { bancAnker = null, inventar = null } = {}) {
+export function pruefeGesteAmSchirm(g, { bancAnker = null, inventar = null, katalog = null } = {}) {
   const f = [];
   const nenne = (m) => f.push(m);
   if (g.ecran && g.ecran.spielbar === false) return f;        // écarté avec son motif, et c'est écrit
@@ -115,10 +116,12 @@ export function pruefeGesteAmSchirm(g, { bancAnker = null, inventar = null } = {
         + (art ? ` ; ${art}` : nah.length ? ` ; voisines : ${nah.join(", ")}` : ""));
     }
   };
-  const schirm = g.rezept && g.rezept.schirm;
+  // Les pas d'abord : le gabarit de la famille peut donner l'écran de départ.
+  const gefunden = schritteFuer(g, katalog, rezeptFuerGeste);
+  if (gefunden && gefunden.fehlt.length) nenne(`${gefunden.quelle} exige des valeurs que le geste ne porte pas : ${gefunden.fehlt.join(", ")}`);
+  const schritte = gefunden && !gefunden.fehlt.length ? gefunden.schritte : schritteVon(g);
+  const schirm = (gefunden && gefunden.schirm) || (g.rezept && g.rezept.schirm);
   if (schirm) pruefeSchirm(schirm, "écran de départ");
-
-  const schritte = schritteVon(g);
   if (schritte) for (const x of pruefeSchritte(schritte)) nenne(x);
   for (const s of schritte || []) if (s.geh) pruefeSchirm(s.geh, "pas « geh »");
 
@@ -128,11 +131,11 @@ export function pruefeGesteAmSchirm(g, { bancAnker = null, inventar = null } = {
     if (basisNoetig(g)) for (const x of pruefeBasis(g.eingabe && g.eingabe.basis)) nenne(`essai par la base : ${x}`);
     if ((g.kontrollen || []).includes("WRONG ACTOR") && !(g.eingabe && g.eingabe.basis))
       nenne("WRONG ACTOR : la base doit être essayée aussi (eingabe.basis absent)");
-  } else if (g.tor !== null && !schritte) {
+  } else if (g.tor !== null && !schritte && !(gefunden && gefunden.fehlt.length)) {
     // Une porte sans pas, mais avec ses ancres : le jeu à blanc la traverse
     // (phase D), le jeu réel ne la joue pas. Les deux se disent, séparément.
     nenne(trockenSchritte(g)
-      ? `recette à écrire : la porte ${g.tor} n'a pas de pas ; ses ancres (${trockenSchritte(g).map((x) => x.warte).join(", ")}) suffisent au jeu à blanc, pas au jeu réel${g.rezept && g.rezept.familie ? ` (famille ${g.rezept.familie})` : ""}`
+      ? `recette à écrire : la porte ${g.tor} n'a pas de pas ; ses ancres (${trockenSchritte(g).map((x) => x.warte).join(", ")}) suffisent au jeu à blanc, pas au jeu réel${g.rezept && g.rezept.familie ? ` (famille ${g.rezept.familie} : un gabarit dans scripts/v10/lauf4/ecran/rezepte/${g.rezept.familie}.json jouerait les autres gestes de cette famille)` : ""}`
       : "aucune recette : une porte sans un seul pas ne se joue pas, et aucune ancre n'est nommée (rezept.schritte ou rezept.anker)");
   }
 
@@ -201,7 +204,10 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1
   const arg = (n, d = null) => { const i = args.indexOf(n); return i >= 0 && args[i + 1] && !args[i + 1].startsWith("--") ? args[i + 1] : d; };
   const still = args.includes("--still");
   const bancAnker = arg("--banc-anker") ? JSON.parse(readFileSync(arg("--banc-anker"), "utf8")) : null;
-  const r = pruefeFenster(arg("--drehbuch", DREHBUCH_DIR), { tag: arg("--tag"), bancAnker });
+  const kat = katalogLesen(arg("--rezepte", undefined));
+  for (const f of kat.fehler) console.error(`gabarit refusé : ${f}`);
+  if (kat.rezepte.size) console.log(`catalogue : ${kat.rezepte.size} famille(s) — ${[...kat.rezepte.keys()].join(", ")}`);
+  const r = pruefeFenster(arg("--drehbuch", DREHBUCH_DIR), { tag: arg("--tag"), bancAnker, katalog: kat.rezepte });
   for (const x of r.schema) console.error(`schéma : ${x}`);
   for (const t of r.tage) {
     if (!still) console.log(`${t.tag} : ${t.anzahl} geste(s), ${t.spielbar} jouable(s) à l'écran, ${t.fehler.length} à reprendre${t.uebersprungen ? `, ${t.uebersprungen} écarté(s) avec motif` : ""}`

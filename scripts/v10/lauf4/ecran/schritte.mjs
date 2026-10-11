@@ -36,6 +36,41 @@ export function schritteVon(g) {
   return r && r.length ? r : null;
 }
 
+/**
+ * Les pas d'un geste, valeurs résolues : « $eingabe.<chemin> » se lit dans
+ * `eingabe`, dans l'ANCRE comme dans la valeur. C'est ce qui permet à un
+ * gabarit de famille de dire « clique l'ancre que le geste nomme »
+ * (`{ "klick": "$eingabe.antwortAnker" }`) sans que le gabarit connaisse les
+ * trois réponses possibles d'une Schicht.
+ */
+export function schritteAufloesen(schritte, eingabe) {
+  return (schritte || []).map((s) => {
+    const art = artVon(s);
+    const out = { ...s };
+    if (art && typeof s[art] === "string") out[art] = wertAufloesen(s[art], eingabe);
+    for (const k of ["wert", "text"]) if (out[k] !== undefined) out[k] = wertAufloesen(out[k], eingabe);
+    return out;
+  });
+}
+
+/**
+ * Les pas à jouer : les siens d'abord, le gabarit de sa famille ensuite
+ * (rezepte.mjs). Rend { schritte, schirm, quelle, fehlt } ou null.
+ * `fehlt` non vide : le gabarit est le bon, le geste ne porte pas tout ce
+ * qu'il exige ; l'appelant refuse, il ne joue pas à moitié.
+ */
+export function schritteFuer(g, katalog = null, suche = null) {
+  const eigene = schritteVon(g);
+  if (eigene) return { schritte: eigene, schirm: (g.rezept && g.rezept.schirm) || null, quelle: "geste", fehlt: [] };
+  const treffer = (suche || (() => null))(g, katalog);
+  if (!treffer) return null;
+  return {
+    schritte: treffer.rezept.schritte,
+    schirm: (g.rezept && g.rezept.schirm) || treffer.rezept.schirm || null,
+    quelle: treffer.quelle, fehlt: treffer.fehlt,
+  };
+}
+
 /** Les fautes des pas (vide = jouables). */
 export function pruefeSchritte(schritte) {
   const f = [];
