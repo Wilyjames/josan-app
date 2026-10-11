@@ -853,9 +853,11 @@ Relevé.prototype.leserVon = function (fakt) {
     // fait (directement ; pour le journal, se tracer soi-même ne compte pas) n'en est
     // pas lectrice
     const torHier = [...(this.korpusAn.get(schluessel) || [])].map((p) => this.torNamen.get(p));
-    if (s.tiefe === 0 && ((torHier.length && torHier.every((t) => t.schreibend && this.torSchreibtDirekt(t, fakt)))
+    // une ligne d'une porte de LECTURE est une lecture, même si la méthode répare la clef en passant
+    const lesTor = torHier.some((t) => !t.schreibend);
+    if (s.tiefe === 0 && !lesTor && ((torHier.length && torHier.every((t) => t.schreibend && this.torSchreibtDirekt(t, fakt)))
       || (e && e.name && e.name !== "<module>" && this.schreibtIn(s.datei, e, fakt, faktArt(fakt) === "journal")))) continue;
-    raus.push({ datei: s.datei, zeile: s.zeile, einheit, weg: s.weg, via: s.via, ...(s.rpc ? { rpc: s.rpc } : {}), ...(s.kanal ? { kanal: s.kanal } : {}), ...(s.domaene ? { domaene: s.domaene } : {}) });
+    raus.push({ datei: s.datei, zeile: s.zeile, einheit, weg: s.weg, via: s.via, ...(s.rpc ? { rpc: s.rpc } : {}), ...(s.kanal ? { kanal: s.kanal } : {}), ...(s.domaene ? { domaene: s.domaene } : {}), ...(s.als ? { als: s.als } : {}) });
     if (s.tiefe >= 3 || /\.jsx$/.test(s.datei)) continue;
     // qui appelle cet endroit ?
     const ziele = [];
@@ -879,7 +881,9 @@ Relevé.prototype.leserVon = function (fakt) {
         const roh = (this.q.get(r.datei) || { zeilen: [] }).zeilen[r.zeile - 1] || "";
         const vl = /verlaufListe\(\s*(?:(["'])(\w+)\1|(\)))/.exec(roh);
         if (vl) domaene = vl[2] || null;
-        stapel.push({ datei: r.datei, zeile: r.zeile, weg: "aufruf", via: [...s.via, z.via], tiefe: s.tiefe + 1, domaene });
+        // le nom écrit sur la ligne, quand l'import le renomme (`useNotifications as useSmartMeldungen`)
+        const als = r.form && !String(r.form).includes(String(z.name).split(".").pop()) ? String(r.form) : null;
+        stapel.push({ datei: r.datei, zeile: r.zeile, weg: "aufruf", via: [...s.via, z.via], tiefe: s.tiefe + 1, domaene, ...(als ? { als } : {}) });
       }
     }
   }
@@ -905,7 +909,8 @@ Relevé.prototype.schreibtIn = function (datei, e, fakt, nurDirekt = false) {
     if (s.modus === "schreibt" && s.art === art && s.werte.some((w) => schluesselTreffen(w, wert))) return true;
   // …ou par ce qu'elle appelle (zugriffVerweigert lit le journal, puis l'écrit par logEreignis)
   if (!nurDirekt && !e.methode && e.name && e.name !== "<module>" && (this.karte.einheiten.get(datei) || []).some((u) => u.name === e.name))
-    return this.funktionFakten(datei, e.name).some((f) => f.fakt === fakt);
+    // une porte que l'unité appelle ou expose (un hook rend ses mutations) n'en fait pas un écrivain
+    return this.funktionFakten(datei, e.name).some((f) => f.fakt === fakt && !(f.via.length && f.via[0].porte));
   return false;
 };
 
@@ -1037,6 +1042,7 @@ export function erheben(racine, deps) {
           ...(l.via.length ? { via: l.via } : {}),
           ...(l.rpc ? { rpc: l.rpc } : {}),
           ...(l.kanal ? { kanal: l.kanal } : {}),
+          ...(l.als ? { als: l.als } : {}),
         })),
         provenance: "code seul (ajouté)",
       });

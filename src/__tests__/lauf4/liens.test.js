@@ -47,8 +47,10 @@ function liestAufZeile(text, l) {
   const via = l.via || [];
   if (!via.length) return false;
   const letzter = String(via[via.length - 1]);
-  const name = letzter.includes("#") ? letzter.split("#")[1] : letzter.split(".").pop();
-  return new RegExp("\\b" + name.replace(/\$/g, "\\$") + "\\b").test(text);
+  const name = letzter.includes("#") ? letzter.split("#")[1].split(".").pop() : letzter.split(".").pop();
+  // le nom tel que la ligne l'écrit, quand un import le renomme (`als`)
+  const namen = [name, ...(l.als ? [String(l.als).split(/[.(]/).filter(Boolean).pop()] : [])];
+  return namen.some((n) => new RegExp("\\b" + n.replace(/\$/g, "\\$") + "\\b").test(text));
 }
 
 /** Les fautes d'un relevé : lignes absentes, ligne qui ne porte pas le geste,
