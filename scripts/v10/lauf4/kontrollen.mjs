@@ -155,7 +155,7 @@ const ERWARTUNG_GRUEN = {
 export function erzeugeKontrollen({ sweep = JSON.parse(readFileSync(SWEEP_PFAD, "utf8")), fakten = FAKTEN } = {}) {
   const tore = sweep.tore.filter((t) => t.schreibend);
   const schreibTore = new Map(tore.map((t) => [t.porte, t]));
-  const bericht = { fehlendeFakten: [], ohneFalschen: [], rechtNichtEntziehbar: [], refusOhneMotif: [], codeWiderspruch: [], sweepIrrtum: [], zweifel: [], verschmolzen: [] };
+  const bericht = { fehlendeFakten: [], ohneFalschen: [], rechtNichtEntziehbar: [], refusOhneMotif: [], codeWiderspruch: [], sweepIrrtum: [], rueckwegAbweichung: [], zweifel: [], verschmolzen: [] };
   const F = (p) => fakten[p];
   for (const t of tore) if (!F(t.porte)) bericht.fehlendeFakten.push(t.porte);
   if (bericht.fehlendeFakten.length) return { tage: {}, bericht };
@@ -204,24 +204,29 @@ export function erzeugeKontrollen({ sweep = JSON.parse(readFileSync(SWEEP_PFAD, 
 
   // ---- le domaine, le mauvais acteur, le détenteur dont on retire le droit ----
   const bereichDer = (f) => (f.recht && f.recht.bereich && bereichVon(f.recht.bereich)) || null;
+  // le domaine de la garde de session (torWache) : celui du droit, ou celui que la source pose devant la porte
+  const wacheDer = (f) => bereichDer(f) || (f.wache && bereichVon(f.wache)) || null;
   const lrrTore = new Map(); // domaine -> portes dont le droit se retire
   for (const t of tore) {
     const f = F(t.porte);
     if (t.kontrollen["LIVE RIGHT REMOVED"].stand !== "gruen") continue;
-    const B = f.recht && f.recht.art === "matrix" ? bereichDer(f) : null;
+    const B = wacheDer(f);
     const schluessel = B ? B.bereich : `eigen:${t.porte}`;
     if (!lrrTore.has(schluessel)) lrrTore.set(schluessel, []);
     lrrTore.get(schluessel).push(t);
   }
   const halterVon = (schluessel, liste) => {
     if (schluessel.startsWith("eigen:")) {
-      const r = F(liste[0].porte).recht || {};
-      return { halter: r.halter || null, entziehbar: !!r.entziehbar && !!r.halter };
+      const f = F(liste[0].porte), r = f.recht || {};
+      return r.halter && r.entziehbar ? { halter: r.halter, entziehbar: true } : { halter: f.akteur, entziehbar: false };
     }
     const B = bereichVon(schluessel);
     const moeglich = B.standard.filter((p) => p !== "master" && !B.unentziehbar.includes(p));
     const zahl = {};
-    for (const t of liste) { const a = F(t.porte).akteur; if (moeglich.includes(a)) zahl[a] = (zahl[a] || 0) + 1; }
+    for (const t of liste) {
+      const f = F(t.porte), r = f.recht || {};
+      for (const a of [f.akteur, r.art === "eigen" ? r.halter : null]) if (a && moeglich.includes(a)) zahl[a] = (zahl[a] || 0) + 1;
+    }
     const beste = Object.entries(zahl).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))[0];
     if (beste) return { halter: beste[0], entziehbar: true };
     const erster = FALSCH_REIHE.find((p) => moeglich.includes(p));
@@ -445,6 +450,11 @@ export function erzeugeKontrollen({ sweep = JSON.parse(readFileSync(SWEEP_PFAD, 
       }), rang);
     }
     // ⑦ RÜCKWEG gruen qui n'est pas porté par le passage de la porte symétrique
+    if (R(t).stand === "gruen") {
+      const sym = ((R(t).beleg || "").match(/Symmetrisches Tor: (\w+)/) || [])[1];
+      const symTor = sym ? `${t.repository}.${sym}` : null;
+      if (f.rueckweg && symTor && f.rueckweg.tor !== symTor) bericht.rueckwegAbweichung.push({ porte: t.porte, sweep: symTor, quelle: f.rueckweg.tor });
+    }
     if (R(t).stand === "gruen" && !([...paarVon.values()].includes(t.porte))) {
       const rw = f.rueckweg;
       ablage(tag, "D", geste({
@@ -467,6 +477,7 @@ export function erzeugeKontrollen({ sweep = JSON.parse(readFileSync(SWEEP_PFAD, 
     const objekt = eigen ? schluessel.slice(6) : schluessel;
     const ecran = entziehbar ? null : { spielbar: false, motif: eigen ? "la garde de cette porte ne lit pas la Rechte-Matrix : aucun droit ne s'y retire pendant la session" : `la Rechte-Matrix refuse de retirer ce droit (« Diese Profile behalten ihr Schreibrecht », ${UNENTZIEHBAR_QUELLE}, Q9)` };
     const banc = eigen && !entziehbar ? { spielbar: false, motif: "la garde de cette porte ne lit pas la matrice des droits : aucun retrait à jouer" } : null;
+    // une porte « eigen » qui se dit entziehbar retire son droit par sa propre voie (décrite dans recht) : pas de cadre Rechte-Matrix
     if (!entziehbar) bericht.rechtNichtEntziehbar.push({ bereich: objekt, halter, tore: liste.map((t) => t.porte) });
     const entzug = eigen ? null : ablage(tag, "B", geste({
       tag, profil: "master", familie: "rechte-entzug", t: null, tor: RECHTE_TOR,
@@ -485,7 +496,7 @@ export function erzeugeKontrollen({ sweep = JSON.parse(readFileSync(SWEEP_PFAD, 
         tag, profil: halter, k: halter === "mitarbeiter" ? f.konto : undefined, familie: "recht-entzogen", t, tor: t.porte,
         eingabe: mitAkteur(f.eingabe, f.akteur, halter), erwartet: erw, lesen: [objektLesen(f, halter)],
         pruefungen: [pruefung(t, "LIVE RIGHT REMOVED", { ergebnis: "refus", motif: erw.motif, quelle: erw.quelle, halter, ...(eigen ? { garde: "eigen" } : { bereich: schluessel }) })],
-        nach: entzug ? [entzug.id] : [passageId.get(t.porte)].filter((x) => x && tag === passTag.get(t.porte)),
+        nach: entzug ? [entzug.id] : [passageId.get(t.porte)].filter((x) => x && tag === passTag.get(t.porte) && phase(t) === "A"),
         banc, ecran,
         text: `${NAMEN[halter] || halter}, droit retiré dans la même session, tente ${t.porte} : refus`,
         extra: { funktion: f.funktion },
