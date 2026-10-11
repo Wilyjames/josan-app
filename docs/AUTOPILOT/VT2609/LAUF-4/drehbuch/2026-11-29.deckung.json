@@ -59,6 +59,37 @@
    "text": "Verwaltung ouvre l'écran « Showroom » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-11-29|k10-mitarbeiter-tache-mitarbeiter-woche-stellungnahme-erklaerung#deckung",
+   "tag": "2026-11-29",
+   "uhr": "2026-11-29T09:36",
+   "akteur": {
+    "profil": "mitarbeiter",
+    "konto": "p-vt2609-m01"
+   },
+   "quelle": "deckung",
+   "herkunft": "releve/mitarbeiter.json#aufgaben/mitarbeiter:woche:stellungnahme-erklaerung",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "mitarbeiter",
+     "schirm": "antr",
+     "anker": "antr"
+    }
+   ],
+   "deckt": [
+    "ma-tab:antr"
+   ],
+   "kontrollen": [],
+   "aufgabe": [
+    "mitarbeiter:woche:stellungnahme-erklaerung"
+   ],
+   "text": "Mitarbeiter fait : Répondre quand l'Einsatzleitung demande une Stellungnahme ou que la qualité demande une Erklärung (sans sanction) (relevé K10, économie)."
+  },
+  {
    "id": "2026-11-29|k10-teamleiter-ueberwachung#deckung",
    "tag": "2026-11-29",
    "uhr": "2026-11-29T09:54",

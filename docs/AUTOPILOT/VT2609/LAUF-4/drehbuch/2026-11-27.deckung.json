@@ -59,6 +59,37 @@
    "text": "Verwaltung ouvre l'écran « Abweichungen & Maßnahmen » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-11-27|k10-mitarbeiter-tache-mitarbeiter-tag-material-nicht-erhalten#deckung",
+   "tag": "2026-11-27",
+   "uhr": "2026-11-27T09:24",
+   "akteur": {
+    "profil": "mitarbeiter",
+    "konto": "p-vt2609-m01"
+   },
+   "quelle": "deckung",
+   "herkunft": "releve/mitarbeiter.json#aufgaben/mitarbeiter:tag:material-nicht-erhalten",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "mitarbeiter",
+     "schirm": "heute",
+     "anker": "heute"
+    }
+   ],
+   "deckt": [
+    "ma-tab:heute"
+   ],
+   "kontrollen": [],
+   "aufgabe": [
+    "mitarbeiter:tag:material-nicht-erhalten"
+   ],
+   "text": "Mitarbeiter fait : Si le matériel attendu pour la Schicht n'est pas arrivé, appuyer sur « Nicht erhalten » sur la ligne de l'équipement (relevé K10, économie)."
+  },
+  {
    "id": "2026-11-27|k10-teamleiter-assistent#deckung",
    "tag": "2026-11-27",
    "uhr": "2026-11-27T09:42",
