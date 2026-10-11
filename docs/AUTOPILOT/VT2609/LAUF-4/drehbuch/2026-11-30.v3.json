@@ -5351,7 +5351,7 @@
         },
         {
           "profil": "lohn",
-          "schirm": "lohnmonat",
+          "schirm": "lohnauto",
           "anker": "lohn-absenzen-lohn"
         }
       ],
@@ -5418,7 +5418,7 @@
         },
         {
           "profil": "lohn",
-          "schirm": "lohnmonat",
+          "schirm": "lohnauto",
           "anker": "lohn-absenzen-lohn"
         }
       ],
@@ -5659,7 +5659,7 @@
         },
         {
           "profil": "lohn",
-          "schirm": "lohn",
+          "schirm": "lohnauto",
           "anker": "lohn-abzuege-vorschuss",
           "wert": "150,00 €"
         }
@@ -5720,7 +5720,7 @@
       "lesen": [
         {
           "profil": "lohn",
-          "schirm": "lohn",
+          "schirm": "lohnauto",
           "anker": "lohn-abzuege-kraftstoff-storno"
         }
       ],
@@ -5776,7 +5776,7 @@
       "lesen": [
         {
           "profil": "lohn",
-          "schirm": "lohn",
+          "schirm": "lohnauto",
           "anker": "lohn-abzuege-kraftstoff-storno"
         }
       ],
@@ -5832,7 +5832,7 @@
       "lesen": [
         {
           "profil": "lohn",
-          "schirm": "lohn",
+          "schirm": "lohnauto",
           "anker": "lohn-abzuege-kraftstoff-storno"
         }
       ],
@@ -5886,7 +5886,7 @@
       "lesen": [
         {
           "profil": "lohn",
-          "schirm": "lohnmonat",
+          "schirm": "lohnauto",
           "anker": "lohn-monat-ouvrir",
           "wert": "100,00 €"
         },
@@ -5950,7 +5950,7 @@
       "lesen": [
         {
           "profil": "lohn",
-          "schirm": "lohnmonat",
+          "schirm": "lohnauto",
           "anker": "lohn-monat-ouvrir",
           "wert": "50,00 €"
         },
@@ -6014,7 +6014,7 @@
       "lesen": [
         {
           "profil": "lohn",
-          "schirm": "lohnmonat",
+          "schirm": "lohnauto",
           "anker": "lohn-monat-ouvrir",
           "wert": "25,00 €"
         },
@@ -6709,6 +6709,172 @@
       "ecran": {
         "spielbar": true
       },
+      "id": "2026-11-30|einsatzleiter|funktion|U-ZE-01#v3",
+      "uhr": "2026-11-30T13:00",
+      "akteur": {
+        "profil": "einsatzleiter",
+        "konto": "p-rolle-einsatzleiter"
+      },
+      "herkunft": "DREHBUCH-14-TAGE.json#2026-11-30/einsatzleiter/16",
+      "tor": null,
+      "aufruf": "src/modules/zeitbefund/components/Zeiterfassung.jsx:171",
+      "lesePorte": "zeitbefundRepository.list",
+      "eingabe": {},
+      "erwartet": {
+        "ergebnis": "ok"
+      },
+      "lesen": [
+        {
+          "profil": "einsatzleiter",
+          "schirm": "zeiterfassung",
+          "anker": "U-ZE-01"
+        },
+        {
+          "profil": "lnb",
+          "schirm": "ln",
+          "anker": "ln-volet-praesenz"
+        },
+        {
+          "profil": "lohn",
+          "schirm": "lohnmonat",
+          "anker": "lm-volet-zeit"
+        }
+      ],
+      "kontrollen": [],
+      "deckt": [
+        "funktion:U|zeiterfassung|U-ZE-01"
+      ],
+      "rezept": {
+        "familie": "u-zeiterfassung.schirm.mjs",
+        "anker": [
+          "U-ZE-01"
+        ]
+      },
+      "text": "Zeiterfassung — la saisie des heures, centralisee › La grille, plan a cote du reel"
+    },
+    {
+      "quelle": "v3",
+      "tag": "2026-11-30",
+      "banc": {
+        "spielbar": true
+      },
+      "ecran": {
+        "spielbar": true
+      },
+      "id": "2026-11-30|lohn|funktion|lohn-abzuege-vorschuss#v3",
+      "uhr": "2026-11-30T13:00",
+      "akteur": {
+        "profil": "lohn",
+        "konto": "p-rolle-lohn"
+      },
+      "herkunft": "DREHBUCH-14-TAGE.json#2026-11-30/lohn/0",
+      "tor": "sonstigeAntraegeRepository.vorschussAbziehen",
+      "torOrt": "src/modules/antraege/repository.js:1627",
+      "aufruf": "src/modules/lohn/components/LohnabzuegeTab.jsx:359",
+      "eingabe": {},
+      "_eingabeOffen": true,
+      "erwartet": {
+        "ergebnis": "ok"
+      },
+      "lesen": [
+        {
+          "profil": "lohn",
+          "schirm": "lohnauto",
+          "anker": "lohn-monat-ouvrir"
+        },
+        {
+          "profil": "mitarbeiter",
+          "schirm": "antr",
+          "anker": "mitarbeiter-vorschuss"
+        },
+        {
+          "profil": "gf",
+          "schirm": "antr",
+          "anker": "chefin-vorschuss"
+        }
+      ],
+      "kontrollen": [
+        "GOOD ACTOR",
+        "DOUBLE CLICK",
+        "IDEMPOTENCE",
+        "AUDIT",
+        "NOTIFICATION"
+      ],
+      "deckt": [
+        "funktion:BE|lohn|lohn-abzuege-vorschuss",
+        "tor:sonstigeAntraegeRepository.vorschussAbziehen"
+      ],
+      "rezept": {
+        "familie": "be/lohn-4.mjs",
+        "anker": [
+          "lohn-abzuege-vorschuss"
+        ]
+      },
+      "text": "Abzüge › couper un Vorschuss au 15 (abziehen)"
+    },
+    {
+      "quelle": "v3",
+      "tag": "2026-11-30",
+      "banc": {
+        "spielbar": true
+      },
+      "ecran": {
+        "spielbar": true
+      },
+      "id": "2026-11-30|verwaltung|funktion|verwaltung-dokumenttyp-anlegen#v3",
+      "uhr": "2026-11-30T13:00",
+      "akteur": {
+        "profil": "verwaltung",
+        "konto": "p-rolle-verwaltung"
+      },
+      "herkunft": "DREHBUCH-14-TAGE.json#2026-11-30/verwaltung/0",
+      "tor": "verwaltungRepository.dokumentTypSpeichern",
+      "torOrt": "src/modules/verwaltung/repository.js:3000",
+      "aufruf": "src/modules/verwaltung/components/VerwaltungBereich.jsx:542",
+      "eingabe": {},
+      "_eingabeOffen": true,
+      "erwartet": {
+        "ergebnis": "ok"
+      },
+      "lesen": [
+        {
+          "profil": "verwaltung",
+          "schirm": "dokumente",
+          "anker": "verwaltung-dokument-hinzufuegen"
+        },
+        {
+          "profil": "verwaltung",
+          "schirm": "medizinisch",
+          "anker": "verwaltung-medizinisch-hochladen"
+        }
+      ],
+      "kontrollen": [
+        "GOOD ACTOR",
+        "DOUBLE CLICK",
+        "IDEMPOTENCE",
+        "AUDIT"
+      ],
+      "deckt": [
+        "funktion:BE|verwaltung|verwaltung-dokumenttyp-anlegen",
+        "tor:verwaltungRepository.dokumentTypSpeichern"
+      ],
+      "rezept": {
+        "familie": "be/verwaltung-1.mjs",
+        "anker": [
+          "verwaltung-dokumenttyp-anlegen"
+        ]
+      },
+      "text": "Dokumente & Scheine › « + Typ » — créer un Dokumenttyp"
+    },
+    {
+      "quelle": "v3",
+      "tag": "2026-11-30",
+      "banc": {
+        "spielbar": true
+      },
+      "ecran": {
+        "spielbar": true
+      },
       "id": "2026-11-30|material|funktion|material-woche-position-editer#v3",
       "uhr": "2026-11-30T13:00",
       "akteur": {
@@ -6988,6 +7154,65 @@
       "ecran": {
         "spielbar": true
       },
+      "id": "2026-11-30|statistiker|funktion|statistiker-vorschlag-entscheiden#v3",
+      "uhr": "2026-11-30T13:00",
+      "akteur": {
+        "profil": "statistiker",
+        "konto": "p-rolle-statistiker"
+      },
+      "herkunft": "DREHBUCH-14-TAGE.json#2026-11-30/statistiker/9",
+      "tor": "statistikRepository.zuordnungSetzen",
+      "torOrt": "src/modules/statistik/repository.js:794",
+      "aufruf": "src/lib/befehle.metier.js:306",
+      "eingabe": {},
+      "_eingabeOffen": true,
+      "erwartet": {
+        "ergebnis": "ok"
+      },
+      "lesen": [
+        {
+          "profil": "statistiker",
+          "schirm": "rentab",
+          "anker": "statistiker-rentab-analysieren"
+        },
+        {
+          "profil": "gf",
+          "schirm": "rentab",
+          "anker": "chefin-rentab-defizit"
+        },
+        {
+          "profil": "statistiker",
+          "schirm": "rentab",
+          "anker": "statistiker-alarme"
+        }
+      ],
+      "kontrollen": [
+        "GOOD ACTOR",
+        "DOUBLE CLICK",
+        "IDEMPOTENCE",
+        "AUDIT"
+      ],
+      "deckt": [
+        "funktion:BE|statistiker|statistiker-vorschlag-entscheiden",
+        "tor:statistikRepository.zuordnungSetzen"
+      ],
+      "rezept": {
+        "familie": "be/statistiker-1.mjs",
+        "anker": [
+          "statistiker-vorschlag-entscheiden"
+        ]
+      },
+      "text": "Kosten-Zuordnung › un Vorschlag : annehmen / manuell zuordnen / ablehnen"
+    },
+    {
+      "quelle": "v3",
+      "tag": "2026-11-30",
+      "banc": {
+        "spielbar": true
+      },
+      "ecran": {
+        "spielbar": true
+      },
       "id": "2026-11-30|lnb|funktion|lnb-postfach-dokument#v3",
       "uhr": "2026-11-30T13:00",
       "akteur": {
@@ -7084,65 +7309,6 @@
         ]
       },
       "text": "Baustellen-Postfach › Consulter (sans écrire)"
-    },
-    {
-      "quelle": "v3",
-      "tag": "2026-11-30",
-      "banc": {
-        "spielbar": true
-      },
-      "ecran": {
-        "spielbar": true
-      },
-      "id": "2026-11-30|einsatzleiter|funktion|kontrolle-vorbereiten-r4#v3",
-      "uhr": "2026-11-30T13:00",
-      "akteur": {
-        "profil": "einsatzleiter",
-        "konto": "p-rolle-einsatzleiter"
-      },
-      "herkunft": "DREHBUCH-14-TAGE.json#2026-11-30/mitarbeiter/21",
-      "tor": "dokumentAblage.nachfuehren",
-      "torOrt": "src/lib/dokument/ablage.js:516",
-      "aufruf": "src/modules/phasec/PhaseCSchirme.jsx:489",
-      "lesePorte": "qmFreigabeRepository.liste",
-      "eingabe": {},
-      "_eingabeOffen": true,
-      "erwartet": {
-        "ergebnis": "ok"
-      },
-      "lesen": [
-        {
-          "profil": "einsatzleiter",
-          "schirm": "kontrolle-vorbereiten",
-          "anker": "kontrolle-vorbereiten-r4"
-        },
-        {
-          "profil": "teamleiter",
-          "schirm": "postfach",
-          "anker": "teamleiter-postfach"
-        },
-        {
-          "profil": "einsatzleiter",
-          "schirm": "dokument-ansicht",
-          "anker": "dokument-ansicht-r1"
-        }
-      ],
-      "kontrollen": [
-        "GOOD ACTOR",
-        "IDEMPOTENCE",
-        "AUDIT"
-      ],
-      "deckt": [
-        "funktion:U|kontrolle-vorbereiten|kontrolle-vorbereiten-r4",
-        "tor:dokumentAblage.nachfuehren"
-      ],
-      "rezept": {
-        "familie": "u-kontrolle-vorbereiten.schirm.mjs",
-        "anker": [
-          "kontrolle-vorbereiten-r4"
-        ]
-      },
-      "text": "Kontrolle vorbereiten › Choisir un jour par kontrolle.tag-waehlen, puis kontrolle.vorbereiten"
     },
     {
       "quelle": "v3",
@@ -7296,6 +7462,172 @@
         ]
       },
       "text": "LN-Management › Sakra-Kanal"
+    },
+    {
+      "quelle": "v3",
+      "tag": "2026-11-30",
+      "banc": {
+        "spielbar": true
+      },
+      "ecran": {
+        "spielbar": true
+      },
+      "id": "2026-11-30|einsatzleiter|funktion|U-ZE-02#v3",
+      "uhr": "2026-11-30T13:01",
+      "akteur": {
+        "profil": "einsatzleiter",
+        "konto": "p-rolle-einsatzleiter"
+      },
+      "herkunft": "DREHBUCH-14-TAGE.json#2026-11-30/einsatzleiter/16",
+      "tor": "zeitbefundRepository.qualifizieren",
+      "torOrt": "src/modules/zeitbefund/repository.js:317",
+      "aufruf": "src/modules/zeitbefund/components/Zeiterfassung.jsx:301",
+      "eingabe": {},
+      "_eingabeOffen": true,
+      "erwartet": {
+        "ergebnis": "ok"
+      },
+      "lesen": [
+        {
+          "profil": "lohn",
+          "schirm": "lohnmonat",
+          "anker": "lm-volet-zeit"
+        },
+        {
+          "profil": "lnb",
+          "schirm": "ln",
+          "anker": "ln-volet-praesenz"
+        },
+        {
+          "profil": "einsatzleiter",
+          "schirm": "durchfuehrung",
+          "anker": "df-volet-zeit"
+        }
+      ],
+      "kontrollen": [
+        "GOOD ACTOR",
+        "DOUBLE CLICK",
+        "IDEMPOTENCE",
+        "AUDIT"
+      ],
+      "deckt": [
+        "funktion:U|zeiterfassung|U-ZE-02",
+        "tor:zeitbefundRepository.qualifizieren"
+      ],
+      "rezept": {
+        "familie": "u-zeiterfassung.schirm.mjs",
+        "anker": [
+          "U-ZE-02"
+        ]
+      },
+      "text": "Zeiterfassung — la saisie des heures, centralisee › La pastille, jamais le bouton"
+    },
+    {
+      "quelle": "v3",
+      "tag": "2026-11-30",
+      "banc": {
+        "spielbar": true
+      },
+      "ecran": {
+        "spielbar": true
+      },
+      "id": "2026-11-30|lohn|funktion|lohn-abzuege-vorschuss-storno#v3",
+      "uhr": "2026-11-30T13:01",
+      "akteur": {
+        "profil": "lohn",
+        "konto": "p-rolle-lohn"
+      },
+      "herkunft": "DREHBUCH-14-TAGE.json#2026-11-30/lohn/0",
+      "tor": "sonstigeAntraegeRepository.abzugStornieren",
+      "torOrt": "src/modules/antraege/repository.js:1615",
+      "aufruf": "src/modules/lohn/components/LohnabzuegeTab.jsx:418",
+      "eingabe": {},
+      "_eingabeOffen": true,
+      "erwartet": {
+        "ergebnis": "ok"
+      },
+      "lesen": [
+        {
+          "profil": "lohn",
+          "schirm": "lohnauto",
+          "anker": "lohn-abzuege-vorschuss"
+        },
+        {
+          "profil": "mitarbeiter",
+          "schirm": "antr",
+          "anker": "mitarbeiter-vorschuss"
+        }
+      ],
+      "kontrollen": [
+        "GOOD ACTOR",
+        "DOUBLE CLICK",
+        "IDEMPOTENCE",
+        "AUDIT",
+        "NOTIFICATION"
+      ],
+      "deckt": [
+        "funktion:BE|lohn|lohn-abzuege-vorschuss-storno",
+        "tor:sonstigeAntraegeRepository.abzugStornieren"
+      ],
+      "rezept": {
+        "familie": "be/lohn-4.mjs",
+        "anker": [
+          "lohn-abzuege-vorschuss-storno"
+        ]
+      },
+      "text": "Abzüge › reprendre une coupe de Vorschuss (abzugStornieren)"
+    },
+    {
+      "quelle": "v3",
+      "tag": "2026-11-30",
+      "banc": {
+        "spielbar": true
+      },
+      "ecran": {
+        "spielbar": true
+      },
+      "id": "2026-11-30|verwaltung|funktion|verwaltung-radare-dokumente#v3",
+      "uhr": "2026-11-30T13:01",
+      "akteur": {
+        "profil": "verwaltung",
+        "konto": "p-rolle-verwaltung"
+      },
+      "herkunft": "DREHBUCH-14-TAGE.json#2026-11-30/verwaltung/0",
+      "tor": null,
+      "aufruf": "src/modules/verwaltung/components/VerwaltungBereich.jsx:180",
+      "lesePorte": "verwaltungRepository.uebersicht",
+      "eingabe": {},
+      "erwartet": {
+        "ergebnis": "ok"
+      },
+      "lesen": [
+        {
+          "profil": "verwaltung",
+          "schirm": "dokumente",
+          "anker": "verwaltung-radare-dokumente"
+        },
+        {
+          "profil": "verwaltung",
+          "schirm": "dokumente",
+          "anker": "verwaltung-dokument-hinzufuegen"
+        },
+        {
+          "profil": "verwaltung",
+          "schirm": "dokumente",
+          "anker": "verwaltung-dokument-pruefen"
+        }
+      ],
+      "kontrollen": [],
+      "deckt": [
+        "funktion:BE|verwaltung|verwaltung-radare-dokumente"
+      ],
+      "rezept": {
+        "familie": "be/verwaltung-2.mjs",
+        "anker": [
+          "verwaltung-radare-dokumente"
+        ]
+      },
+      "text": "Dokumente & Scheine › les deux radars — « Wer ist nicht planbar » / « Läuft demnächst ab »"
     },
     {
       "quelle": "v3",
@@ -7588,6 +7920,60 @@
       "ecran": {
         "spielbar": true
       },
+      "id": "2026-11-30|statistiker|funktion|statistiker-alle-annehmen#v3",
+      "uhr": "2026-11-30T13:01",
+      "akteur": {
+        "profil": "statistiker",
+        "konto": "p-rolle-statistiker"
+      },
+      "herkunft": "DREHBUCH-14-TAGE.json#2026-11-30/statistiker/9",
+      "tor": "statistikRepository.zuordnungSetzen",
+      "torOrt": "src/modules/statistik/repository.js:794",
+      "aufruf": "src/lib/befehle.metier.js:306",
+      "eingabe": {},
+      "_eingabeOffen": true,
+      "erwartet": {
+        "ergebnis": "ok"
+      },
+      "lesen": [
+        {
+          "profil": "statistiker",
+          "schirm": "rentab",
+          "anker": "statistiker-rentab-analysieren"
+        },
+        {
+          "profil": "gf",
+          "schirm": "rentab",
+          "anker": "chefin-rentab-defizit"
+        }
+      ],
+      "kontrollen": [
+        "GOOD ACTOR",
+        "DOUBLE CLICK",
+        "IDEMPOTENCE",
+        "AUDIT"
+      ],
+      "deckt": [
+        "funktion:BE|statistiker|statistiker-alle-annehmen",
+        "tor:statistikRepository.zuordnungSetzen"
+      ],
+      "rezept": {
+        "familie": "be/statistiker-1.mjs",
+        "anker": [
+          "statistiker-alle-annehmen"
+        ]
+      },
+      "text": "Kosten-Zuordnung › Alle offenen Vorschläge annehmen"
+    },
+    {
+      "quelle": "v3",
+      "tag": "2026-11-30",
+      "banc": {
+        "spielbar": true
+      },
+      "ecran": {
+        "spielbar": true
+      },
       "id": "2026-11-30|lnb|funktion|lnb-datei-loeschen#v3",
       "uhr": "2026-11-30T13:01",
       "akteur": {
@@ -7835,6 +8221,167 @@
         ]
       },
       "text": "LN-Management › réclamer un Nachweis (LN anfordern) — chasser, pas décider"
+    },
+    {
+      "quelle": "v3",
+      "tag": "2026-11-30",
+      "banc": {
+        "spielbar": true
+      },
+      "ecran": {
+        "spielbar": true
+      },
+      "id": "2026-11-30|einsatzleiter|funktion|U-ZE-03#v3",
+      "uhr": "2026-11-30T13:02",
+      "akteur": {
+        "profil": "einsatzleiter",
+        "konto": "p-rolle-einsatzleiter"
+      },
+      "herkunft": "DREHBUCH-14-TAGE.json#2026-11-30/einsatzleiter/16",
+      "tor": "zeitbefundRepository.qualifizieren",
+      "torOrt": "src/modules/zeitbefund/repository.js:317",
+      "aufruf": "src/modules/zeitbefund/components/Zeiterfassung.jsx:473",
+      "eingabe": {},
+      "_eingabeOffen": true,
+      "erwartet": {
+        "ergebnis": "ok"
+      },
+      "lesen": [
+        {
+          "profil": "lohn",
+          "schirm": "lohnmonat",
+          "anker": "lm-volet-zeit"
+        },
+        {
+          "profil": "lnb",
+          "schirm": "ln",
+          "anker": "ln-volet-praesenz"
+        },
+        {
+          "profil": "einsatzleiter",
+          "schirm": "durchfuehrung",
+          "anker": "df-volet-zeit"
+        }
+      ],
+      "kontrollen": [
+        "GOOD ACTOR",
+        "DOUBLE CLICK",
+        "IDEMPOTENCE",
+        "AUDIT"
+      ],
+      "deckt": [
+        "funktion:U|zeiterfassung|U-ZE-03",
+        "tor:zeitbefundRepository.qualifizieren"
+      ],
+      "rezept": {
+        "familie": "u-zeiterfassung.schirm.mjs",
+        "anker": [
+          "U-ZE-03"
+        ]
+      },
+      "text": "Zeiterfassung — la saisie des heures, centralisee › Tous presents — ce qui est saute est nomme"
+    },
+    {
+      "quelle": "v3",
+      "tag": "2026-11-30",
+      "banc": {
+        "spielbar": true
+      },
+      "ecran": {
+        "spielbar": true
+      },
+      "id": "2026-11-30|lohn|funktion|lohn-abzuege-kraftstoff-decide#v3",
+      "uhr": "2026-11-30T13:02",
+      "akteur": {
+        "profil": "lohn",
+        "konto": "p-rolle-lohn"
+      },
+      "herkunft": "DREHBUCH-14-TAGE.json#2026-11-30/lohn/0",
+      "tor": "kraftstoffRepository.lohnabzugBestaetigen",
+      "torOrt": "src/modules/kraftstoff/repository.js:2542",
+      "aufruf": "src/modules/kraftstoff/hooks.js:365",
+      "eingabe": {},
+      "_eingabeOffen": true,
+      "erwartet": {
+        "ergebnis": "ok"
+      },
+      "lesen": [
+        {
+          "profil": "lohn",
+          "schirm": "lohnauto",
+          "anker": "lohn-monat-ouvrir"
+        },
+        {
+          "profil": "kraftstoff",
+          "schirm": "fuel",
+          "anker": "kraftstoff-lohnabzug-vorschlagen"
+        }
+      ],
+      "kontrollen": [
+        "GOOD ACTOR",
+        "DOUBLE CLICK",
+        "IDEMPOTENCE",
+        "AUDIT",
+        "NOTIFICATION"
+      ],
+      "deckt": [
+        "funktion:BE|lohn|lohn-abzuege-kraftstoff-decide · H2|lohn|lohn-abzuege-kraftstoff-decide",
+        "tor:kraftstoffRepository.lohnabzugBestaetigen"
+      ],
+      "rezept": {
+        "familie": "be/lohn-4.mjs",
+        "anker": [
+          "lohn-abzuege-kraftstoff-decide"
+        ]
+      },
+      "text": "Abzüge › décider une retenue carburant (bestätigen/ablehnen)"
+    },
+    {
+      "quelle": "v3",
+      "tag": "2026-11-30",
+      "banc": {
+        "spielbar": true
+      },
+      "ecran": {
+        "spielbar": true
+      },
+      "id": "2026-11-30|verwaltung|funktion|pfl-r1#v3",
+      "uhr": "2026-11-30T13:02",
+      "akteur": {
+        "profil": "verwaltung",
+        "konto": "p-rolle-verwaltung"
+      },
+      "herkunft": "DREHBUCH-14-TAGE.json#2026-11-30/verwaltung/1",
+      "tor": null,
+      "aufruf": "src/modules/verwaltung/components/VerwaltungBereich.jsx:1105",
+      "lesePorte": "verwaltungRepository.uebersicht",
+      "eingabe": {},
+      "erwartet": {
+        "ergebnis": "ok"
+      },
+      "lesen": [
+        {
+          "profil": "verwaltung",
+          "schirm": "pflichten-deckung",
+          "anker": "pfl-r1"
+        },
+        {
+          "profil": "verwaltung",
+          "schirm": "dokumente",
+          "anker": "verwaltung-dokument-pruefen"
+        }
+      ],
+      "kontrollen": [],
+      "deckt": [
+        "funktion:U|pflichten-deckung|pfl-r1"
+      ],
+      "rezept": {
+        "familie": "u-pflichten-deckung.schirm.mjs",
+        "anker": [
+          "pfl-r1"
+        ]
+      },
+      "text": "Pflichten und Deckung — ce qu'il faut établir, avant quand, et qui le valide › Une pièce qui expire avant la vacation se lit « échue » pour cette vacation"
     },
     {
       "quelle": "v3",
@@ -8118,6 +8665,61 @@
       "ecran": {
         "spielbar": true
       },
+      "id": "2026-11-30|statistiker|funktion|statistiker-masse-ablehnen#v3",
+      "uhr": "2026-11-30T13:02",
+      "akteur": {
+        "profil": "statistiker",
+        "konto": "p-rolle-statistiker"
+      },
+      "herkunft": "DREHBUCH-14-TAGE.json#2026-11-30/statistiker/9",
+      "tor": "statistikRepository.zuordnungenEntscheiden",
+      "torOrt": "src/modules/statistik/repository.js:880",
+      "aufruf": "src/modules/statistik/components/StatistikBereich.jsx:513",
+      "eingabe": {},
+      "_eingabeOffen": true,
+      "erwartet": {
+        "ergebnis": "ok"
+      },
+      "lesen": [
+        {
+          "profil": "statistiker",
+          "schirm": "rentab",
+          "anker": "statistiker-rentab-analysieren"
+        },
+        {
+          "profil": "gf",
+          "schirm": "rentab",
+          "anker": "chefin-rentab-defizit"
+        }
+      ],
+      "kontrollen": [
+        "GOOD ACTOR",
+        "DOUBLE CLICK",
+        "IDEMPOTENCE",
+        "AUDIT",
+        "NOTIFICATION"
+      ],
+      "deckt": [
+        "funktion:BE|statistiker|statistiker-masse-ablehnen",
+        "tor:statistikRepository.zuordnungenEntscheiden"
+      ],
+      "rezept": {
+        "familie": "be/statistiker-1.mjs",
+        "anker": [
+          "statistiker-masse-ablehnen"
+        ]
+      },
+      "text": "Kosten-Zuordnung › Auswahl ou Alle ablehnen → Pauschal-Umlage"
+    },
+    {
+      "quelle": "v3",
+      "tag": "2026-11-30",
+      "banc": {
+        "spielbar": true
+      },
+      "ecran": {
+        "spielbar": true
+      },
       "id": "2026-11-30|lnb|funktion|lnb-sakra-qualitaet#v3",
       "uhr": "2026-11-30T13:02",
       "akteur": {
@@ -8250,6 +8852,166 @@
         ]
       },
       "text": "Verlauf › lire le journal global de l'application"
+    },
+    {
+      "quelle": "v3",
+      "tag": "2026-11-30",
+      "banc": {
+        "spielbar": true
+      },
+      "ecran": {
+        "spielbar": true
+      },
+      "id": "2026-11-30|einsatzleiter|funktion|U-ZE-04#v3",
+      "uhr": "2026-11-30T13:03",
+      "akteur": {
+        "profil": "einsatzleiter",
+        "konto": "p-rolle-einsatzleiter"
+      },
+      "herkunft": "DREHBUCH-14-TAGE.json#2026-11-30/einsatzleiter/16",
+      "tor": "zeitbefundRepository.kastenNachPlan",
+      "torOrt": "src/modules/zeitbefund/repository.js:878",
+      "aufruf": "src/modules/zeitbefund/components/Zeiterfassung.jsx:493",
+      "eingabe": {},
+      "_eingabeOffen": true,
+      "erwartet": {
+        "ergebnis": "ok"
+      },
+      "lesen": [
+        {
+          "profil": "lnb",
+          "schirm": "ln",
+          "anker": "ln-volet-praesenz"
+        },
+        {
+          "profil": "lohn",
+          "schirm": "lohnmonat",
+          "anker": "lm-volet-zeit"
+        },
+        {
+          "profil": "einsatzleiter",
+          "schirm": "durchfuehrung",
+          "anker": "df-volet-zeit"
+        }
+      ],
+      "kontrollen": [
+        "GOOD ACTOR",
+        "DOUBLE CLICK",
+        "IDEMPOTENCE",
+        "AUDIT"
+      ],
+      "deckt": [
+        "funktion:U|zeiterfassung|U-ZE-04",
+        "tor:zeitbefundRepository.kastenNachPlan"
+      ],
+      "rezept": {
+        "familie": "u-zeiterfassung.schirm.mjs",
+        "anker": [
+          "U-ZE-04"
+        ]
+      },
+      "text": "Zeiterfassung — la saisie des heures, centralisee › Heures du plan — une DECISION, pas un defaut"
+    },
+    {
+      "quelle": "v3",
+      "tag": "2026-11-30",
+      "banc": {
+        "spielbar": true
+      },
+      "ecran": {
+        "spielbar": true
+      },
+      "id": "2026-11-30|lohn|funktion|lohn-abzuege-kraftstoff-storno#v3",
+      "uhr": "2026-11-30T13:03",
+      "akteur": {
+        "profil": "lohn",
+        "konto": "p-rolle-lohn"
+      },
+      "herkunft": "DREHBUCH-14-TAGE.json#2026-11-30/lohn/0",
+      "tor": "kraftstoffRepository.lohnabzugStornieren",
+      "torOrt": "src/modules/kraftstoff/repository.js:2553",
+      "aufruf": "src/modules/kraftstoff/hooks.js:380",
+      "eingabe": {},
+      "_eingabeOffen": true,
+      "erwartet": {
+        "ergebnis": "ok"
+      },
+      "lesen": [
+        {
+          "profil": "lohn",
+          "schirm": "lohnauto",
+          "anker": "lohn-monat-ouvrir"
+        },
+        {
+          "profil": "kraftstoff",
+          "schirm": "fuel",
+          "anker": "kraftstoff-lohnabzug-vorschlagen"
+        }
+      ],
+      "kontrollen": [
+        "GOOD ACTOR",
+        "DOUBLE CLICK",
+        "IDEMPOTENCE",
+        "AUDIT",
+        "NOTIFICATION"
+      ],
+      "deckt": [
+        "funktion:BE|lohn|lohn-abzuege-kraftstoff-storno",
+        "tor:kraftstoffRepository.lohnabzugStornieren"
+      ],
+      "rezept": {
+        "familie": "be/lohn-4.mjs",
+        "anker": [
+          "lohn-abzuege-kraftstoff-storno"
+        ]
+      },
+      "text": "Abzüge › reprendre une retenue carburant confirmée (lohnabzugStornieren)"
+    },
+    {
+      "quelle": "v3",
+      "tag": "2026-11-30",
+      "banc": {
+        "spielbar": true
+      },
+      "ecran": {
+        "spielbar": true
+      },
+      "id": "2026-11-30|verwaltung|funktion|pfl-r2#v3",
+      "uhr": "2026-11-30T13:03",
+      "akteur": {
+        "profil": "verwaltung",
+        "konto": "p-rolle-verwaltung"
+      },
+      "herkunft": "DREHBUCH-14-TAGE.json#2026-11-30/verwaltung/1",
+      "tor": null,
+      "aufruf": "src/modules/verwaltung/components/VerwaltungBereich.jsx:1110",
+      "eingabe": {},
+      "erwartet": {
+        "ergebnis": "ok"
+      },
+      "lesen": [
+        {
+          "profil": "verwaltung",
+          "schirm": "pflichten-deckung",
+          "anker": "pfl-r2"
+        },
+        {
+          "profil": "verwaltung",
+          "schirm": "dokumente",
+          "anker": "verwaltung-dokument-hinzufuegen"
+        }
+      ],
+      "kontrollen": [],
+      "deckt": [
+        "funktion:U|pflichten-deckung|pfl-r2"
+      ],
+      "rezept": {
+        "familie": "u-pflichten-deckung.schirm.mjs",
+        "anker": [
+          "pfl-r2"
+        ]
+      },
+      "text": "Pflichten und Deckung — ce qu'il faut établir, avant quand, et qui le valide › Le geste ouvre le formulaire sur LE type que la ligne nomme (S38)"
     },
     {
       "quelle": "v3",
@@ -8526,6 +9288,61 @@
       "ecran": {
         "spielbar": true
       },
+      "id": "2026-11-30|statistiker|funktion|statistiker-alle-zuruecksetzen#v3",
+      "uhr": "2026-11-30T13:03",
+      "akteur": {
+        "profil": "statistiker",
+        "konto": "p-rolle-statistiker"
+      },
+      "herkunft": "DREHBUCH-14-TAGE.json#2026-11-30/statistiker/9",
+      "tor": "statistikRepository.zuordnungenZuruecksetzen",
+      "torOrt": "src/modules/statistik/repository.js:863",
+      "aufruf": "src/modules/statistik/components/StatistikBereich.jsx:477",
+      "eingabe": {},
+      "_eingabeOffen": true,
+      "erwartet": {
+        "ergebnis": "ok"
+      },
+      "lesen": [
+        {
+          "profil": "statistiker",
+          "schirm": "statzuord",
+          "anker": "statistiker-vorschlag-entscheiden"
+        },
+        {
+          "profil": "statistiker",
+          "schirm": "rentab",
+          "anker": "statistiker-rentab-analysieren"
+        }
+      ],
+      "kontrollen": [
+        "GOOD ACTOR",
+        "DOUBLE CLICK",
+        "IDEMPOTENCE",
+        "AUDIT",
+        "NOTIFICATION"
+      ],
+      "deckt": [
+        "funktion:BE|statistiker|statistiker-alle-zuruecksetzen · H2|statistiker|statistiker-alle-zuruecksetzen",
+        "tor:statistikRepository.zuordnungenZuruecksetzen"
+      ],
+      "rezept": {
+        "familie": "be/statistiker-1.mjs",
+        "anker": [
+          "statistiker-alle-zuruecksetzen"
+        ]
+      },
+      "text": "Kosten-Zuordnung › Alle Zuordnungen zurücksetzen"
+    },
+    {
+      "quelle": "v3",
+      "tag": "2026-11-30",
+      "banc": {
+        "spielbar": true
+      },
+      "ecran": {
+        "spielbar": true
+      },
       "id": "2026-11-30|lnb|funktion|lnwb-r1#v3",
       "uhr": "2026-11-30T13:03",
       "akteur": {
@@ -8676,6 +9493,161 @@
         ]
       },
       "text": "Verlauf › Richtigstellung d'une ligne"
+    },
+    {
+      "quelle": "v3",
+      "tag": "2026-11-30",
+      "banc": {
+        "spielbar": true
+      },
+      "ecran": {
+        "spielbar": true
+      },
+      "id": "2026-11-30|einsatzleiter|funktion|U-ZE-05#v3",
+      "uhr": "2026-11-30T13:04",
+      "akteur": {
+        "profil": "einsatzleiter",
+        "konto": "p-rolle-einsatzleiter"
+      },
+      "herkunft": "DREHBUCH-14-TAGE.json#2026-11-30/einsatzleiter/16",
+      "tor": "zeitbefundRepository.kastenNachPlanZuruecknehmen",
+      "torOrt": "src/modules/zeitbefund/repository.js:1008",
+      "aufruf": "src/modules/zeitbefund/components/Zeiterfassung.jsx:567",
+      "eingabe": {},
+      "_eingabeOffen": true,
+      "erwartet": {
+        "ergebnis": "ok"
+      },
+      "lesen": [
+        {
+          "profil": "lnb",
+          "schirm": "ln",
+          "anker": "ln-volet-praesenz"
+        },
+        {
+          "profil": "lohn",
+          "schirm": "lohnmonat",
+          "anker": "lm-volet-zeit"
+        },
+        {
+          "profil": "einsatzleiter",
+          "schirm": "durchfuehrung",
+          "anker": "df-volet-zeit"
+        }
+      ],
+      "kontrollen": [
+        "GOOD ACTOR",
+        "DOUBLE CLICK",
+        "IDEMPOTENCE",
+        "AUDIT"
+      ],
+      "deckt": [
+        "funktion:U|zeiterfassung|U-ZE-05",
+        "tor:zeitbefundRepository.kastenNachPlanZuruecknehmen"
+      ],
+      "rezept": {
+        "familie": "u-zeiterfassung.schirm.mjs",
+        "anker": [
+          "U-ZE-05"
+        ]
+      },
+      "text": "Zeiterfassung — la saisie des heures, centralisee › Annulation dans la session"
+    },
+    {
+      "quelle": "v3",
+      "tag": "2026-11-30",
+      "banc": {
+        "spielbar": true
+      },
+      "ecran": {
+        "spielbar": true
+      },
+      "id": "2026-11-30|lohn|funktion|lohn-stundenloehne#v3",
+      "uhr": "2026-11-30T13:04",
+      "akteur": {
+        "profil": "lohn",
+        "konto": "p-rolle-lohn"
+      },
+      "herkunft": "DREHBUCH-14-TAGE.json#2026-11-30/lohn/1",
+      "tor": "LohnBereich.setLohnSatz",
+      "torImSweep": false,
+      "torOrt": "src/modules/lohn/components/LohnBereich.jsx:1676",
+      "aufruf": "src/modules/lohn/components/LohnBereich.jsx:1986",
+      "eingabe": {},
+      "_eingabeOffen": true,
+      "erwartet": {
+        "ergebnis": "ok"
+      },
+      "lesen": [
+        {
+          "profil": "lohn",
+          "schirm": "lohnauto",
+          "anker": "lohn-monat-ouvrir"
+        },
+        {
+          "profil": "mitarbeiter",
+          "schirm": "profil",
+          "anker": "mitarbeiter-lohnabrechnung"
+        },
+        {
+          "profil": "statistiker",
+          "schirm": "rentab",
+          "anker": "statistiker-rentab-analysieren"
+        }
+      ],
+      "kontrollen": [],
+      "deckt": [
+        "funktion:BE|lohn|lohn-stundenloehne"
+      ],
+      "rezept": {
+        "familie": "be/lohn-2.mjs",
+        "anker": [
+          "lohn-stundenloehne"
+        ]
+      },
+      "text": "Konditionen › Stundenlöhne — Grundlohn & Funktionszusatz"
+    },
+    {
+      "quelle": "v3",
+      "tag": "2026-11-30",
+      "banc": {
+        "spielbar": true
+      },
+      "ecran": {
+        "spielbar": true
+      },
+      "id": "2026-11-30|verwaltung|funktion|pfl-r3#v3",
+      "uhr": "2026-11-30T13:04",
+      "akteur": {
+        "profil": "verwaltung",
+        "konto": "p-rolle-verwaltung"
+      },
+      "herkunft": "DREHBUCH-14-TAGE.json#2026-11-30/verwaltung/1",
+      "tor": null,
+      "aufruf": "src/modules/verwaltung/components/VerwaltungBereich.jsx:1105",
+      "lesePorte": "verwaltungRepository.uebersicht",
+      "eingabe": {},
+      "erwartet": {
+        "ergebnis": "ok"
+      },
+      "lesen": [
+        {
+          "profil": "verwaltung",
+          "schirm": "pflichten-deckung",
+          "anker": "pfl-r3"
+        }
+      ],
+      "kontrollen": [],
+      "deckt": [
+        "funktion:U|pflichten-deckung|pfl-r3"
+      ],
+      "rezept": {
+        "familie": "u-pflichten-deckung.schirm.mjs",
+        "anker": [
+          "pfl-r3"
+        ]
+      },
+      "text": "Pflichten und Deckung — ce qu'il faut établir, avant quand, et qui le valide › Une source non lue produit une limite lisible, jamais un faux zéro"
     },
     {
       "quelle": "v3",
@@ -8970,6 +9942,57 @@
       "ecran": {
         "spielbar": true
       },
+      "id": "2026-11-30|statistiker|funktion|statistiker-periode#v3",
+      "uhr": "2026-11-30T13:04",
+      "akteur": {
+        "profil": "statistiker",
+        "konto": "p-rolle-statistiker"
+      },
+      "herkunft": "DREHBUCH-14-TAGE.json#2026-11-30/statistiker/10",
+      "tor": null,
+      "aufruf": "src/modules/statistik/components/StatistikBereich.jsx:204",
+      "eingabe": {},
+      "erwartet": {
+        "ergebnis": "ok"
+      },
+      "lesen": [
+        {
+          "profil": "statistiker",
+          "schirm": "rentab",
+          "anker": "statistiker-periode"
+        },
+        {
+          "profil": "statistiker",
+          "schirm": "defizit",
+          "anker": "statistiker-defizit"
+        },
+        {
+          "profil": "statistiker",
+          "schirm": "statkosten",
+          "anker": "statistiker-kostenmodell-aendern"
+        }
+      ],
+      "kontrollen": [],
+      "deckt": [
+        "funktion:BE|statistiker|statistiker-periode"
+      ],
+      "rezept": {
+        "familie": "be/statistiker-1.mjs",
+        "anker": [
+          "statistiker-periode"
+        ]
+      },
+      "text": "Rentabilität / Defizit-Analyse › Zeitraum wählen (Tag/Woche/Monat/Jahr) et trier"
+    },
+    {
+      "quelle": "v3",
+      "tag": "2026-11-30",
+      "banc": {
+        "spielbar": true
+      },
+      "ecran": {
+        "spielbar": true
+      },
       "id": "2026-11-30|lnb|funktion|lnwb-r2#v3",
       "uhr": "2026-11-30T13:04",
       "akteur": {
@@ -9056,6 +10079,162 @@
         ]
       },
       "text": "Monat & Statistik › Monat endgültig schließen"
+    },
+    {
+      "quelle": "v3",
+      "tag": "2026-11-30",
+      "banc": {
+        "spielbar": true
+      },
+      "ecran": {
+        "spielbar": true
+      },
+      "id": "2026-11-30|einsatzleiter|funktion|U-ZE-06#v3",
+      "uhr": "2026-11-30T13:05",
+      "akteur": {
+        "profil": "einsatzleiter",
+        "konto": "p-rolle-einsatzleiter"
+      },
+      "herkunft": "DREHBUCH-14-TAGE.json#2026-11-30/einsatzleiter/16",
+      "tor": null,
+      "aufruf": "src/modules/zeitbefund/components/Zeiterfassung.jsx:704",
+      "lesePorte": "zeitbefundRepository.list",
+      "eingabe": {},
+      "erwartet": {
+        "ergebnis": "ok"
+      },
+      "lesen": [
+        {
+          "profil": "einsatzleiter",
+          "schirm": "zeiterfassung",
+          "anker": "U-ZE-06"
+        },
+        {
+          "profil": "lohn",
+          "schirm": "lohnmonat",
+          "anker": "lm-volet-zeit"
+        }
+      ],
+      "kontrollen": [],
+      "deckt": [
+        "funktion:U|zeiterfassung|U-ZE-06"
+      ],
+      "rezept": {
+        "familie": "u-zeiterfassung.schirm.mjs",
+        "anker": [
+          "U-ZE-06"
+        ]
+      },
+      "text": "Zeiterfassung — la saisie des heures, centralisee › La cloture refuse en NOMMANT"
+    },
+    {
+      "quelle": "v3",
+      "tag": "2026-11-30",
+      "banc": {
+        "spielbar": true
+      },
+      "ecran": {
+        "spielbar": true
+      },
+      "id": "2026-11-30|lohn|funktion|lohn-zuschlag-saetze#v3",
+      "uhr": "2026-11-30T13:05",
+      "akteur": {
+        "profil": "lohn",
+        "konto": "p-rolle-lohn"
+      },
+      "herkunft": "DREHBUCH-14-TAGE.json#2026-11-30/lohn/1",
+      "tor": "LohnBereich.setRegel",
+      "torImSweep": false,
+      "torOrt": "src/modules/lohn/components/LohnBereich.jsx:1684",
+      "aufruf": "src/modules/lohn/components/LohnBereich.jsx:2012",
+      "eingabe": {},
+      "_eingabeOffen": true,
+      "erwartet": {
+        "ergebnis": "ok"
+      },
+      "lesen": [
+        {
+          "profil": "lohn",
+          "schirm": "lohnauto",
+          "anker": "lohn-monat-ouvrir"
+        },
+        {
+          "profil": "lohn",
+          "schirm": "lohnauto",
+          "anker": "lohn-export-datev"
+        },
+        {
+          "profil": "lohn",
+          "schirm": "lohnauto",
+          "anker": "lohn-nachweis-saetze"
+        }
+      ],
+      "kontrollen": [],
+      "deckt": [
+        "funktion:BE|lohn|lohn-zuschlag-saetze"
+      ],
+      "rezept": {
+        "familie": "be/lohn-2.mjs",
+        "anker": [
+          "lohn-zuschlag-saetze"
+        ]
+      },
+      "text": "Konditionen › Zuschlag-Sätze (règles + Lohnart DATEV)"
+    },
+    {
+      "quelle": "v3",
+      "tag": "2026-11-30",
+      "banc": {
+        "spielbar": true
+      },
+      "ecran": {
+        "spielbar": true
+      },
+      "id": "2026-11-30|verwaltung|funktion|verwaltung-unterkunft-vertrag#v3",
+      "uhr": "2026-11-30T13:05",
+      "akteur": {
+        "profil": "verwaltung",
+        "konto": "p-rolle-verwaltung"
+      },
+      "herkunft": "DREHBUCH-14-TAGE.json#2026-11-30/verwaltung/2",
+      "tor": "unterkunftVertragRepository.anlegen",
+      "torOrt": "src/modules/unterkunft/repository.js:1207",
+      "aufruf": "src/modules/unterkunft/components/UnterkunftVertraege.jsx:48",
+      "eingabe": {},
+      "_eingabeOffen": true,
+      "erwartet": {
+        "ergebnis": "ok"
+      },
+      "lesen": [
+        {
+          "profil": "einsatzleiter",
+          "schirm": "unterkunft",
+          "anker": "einsatzleiter-uk-vertraege"
+        },
+        {
+          "profil": "unterkunft",
+          "schirm": "unterkunft",
+          "anker": "unterkunft-vertrag-anlegen"
+        }
+      ],
+      "kontrollen": [
+        "GOOD ACTOR",
+        "DOUBLE CLICK",
+        "IDEMPOTENCE",
+        "AUDIT"
+      ],
+      "deckt": [
+        "funktion:BE|verwaltung|verwaltung-unterkunft-vertrag",
+        "tor:unterkunftVertragRepository.anlegen"
+      ],
+      "rezept": {
+        "familie": "be/verwaltung-4.mjs",
+        "anker": [
+          "verwaltung-unterkunft-vertrag"
+        ]
+      },
+      "_releveIncertain": "écran Unterkunft onglet 📄 : le registre cite plusieurs portes du module, j'ai retenu unterkunftVertragRepository.anlegen (UnterkunftVertraege.jsx:48) que la recette joue puis termine par beenden l.64, les paiements passant par unterkunftZahlungRepository.erfassen l.110 ; choix de la porte principale non tranché.",
+      "text": "Unterkunft › contrats & paiements — co-écriture"
     },
     {
       "quelle": "v3",
@@ -9175,7 +10354,7 @@
           "fuhrpark-tuev-waechter"
         ]
       },
-      "_releveIncertain": "aucun bouton : sentinelle montée globalement (App.jsx:2544), useEffect sur fp.fahrzeuge → sendeAlle(lot) l.59 puis raeumeAuf l.60 ; porte attribuée à notifications faute de porte fuhrpark, geste automatique.",
+      "_releveIncertain": "aucun bouton : sentinelle montée globalement (App.jsx:5499), useEffect sur fp.fahrzeuge → sendeAlle(lot) l.59 puis raeumeAuf l.60 ; porte attribuée à notifications faute de porte fuhrpark, geste automatique.",
       "text": "TÜV & Wartung › cloches automatiques (FuhrparkWaechter)"
     },
     {
@@ -9286,6 +10465,59 @@
         ]
       },
       "text": "Vorschläge › ↩ Ablehnung aufheben"
+    },
+    {
+      "quelle": "v3",
+      "tag": "2026-11-30",
+      "banc": {
+        "spielbar": true
+      },
+      "ecran": {
+        "spielbar": true
+      },
+      "id": "2026-11-30|statistiker|funktion|wi-r1#v3",
+      "uhr": "2026-11-30T13:05",
+      "akteur": {
+        "profil": "statistiker",
+        "konto": "p-rolle-statistiker"
+      },
+      "herkunft": "DREHBUCH-14-TAGE.json#2026-11-30/statistiker/11",
+      "tor": null,
+      "aufruf": "src/modules/statistik/components/Wirtschaft.jsx:244",
+      "lesePorte": "befundRepository.liste",
+      "eingabe": {},
+      "erwartet": {
+        "ergebnis": "ok"
+      },
+      "lesen": [
+        {
+          "profil": "statistiker",
+          "schirm": "wirtschaft",
+          "anker": "wi-r1"
+        },
+        {
+          "profil": "statistiker",
+          "schirm": "defizit",
+          "anker": "statistiker-defizit"
+        },
+        {
+          "profil": "gf",
+          "schirm": "rentab",
+          "anker": "chefin-rentab-defizit"
+        }
+      ],
+      "kontrollen": [],
+      "deckt": [
+        "funktion:U|wirtschaft|wi-r1",
+        "schirm-p5:wirtschaft"
+      ],
+      "rezept": {
+        "familie": "u-wirtschaft.schirm.mjs",
+        "anker": [
+          "wi-r1"
+        ]
+      },
+      "text": "Wirtschaft — trois niveaux d'Erlös, la complétude avant le mot déficit, la descente par identifiants, le simulateur (update 9) › La complétude se lit AVANT le verdict, et une base trouée ne dit jamais « bestätigt »"
     },
     {
       "quelle": "v3",
@@ -9453,6 +10685,97 @@
         ]
       },
       "text": "Monat & Statistik › Monat wieder öffnen"
+    },
+    {
+      "quelle": "v3",
+      "tag": "2026-11-30",
+      "banc": {
+        "spielbar": true
+      },
+      "ecran": {
+        "spielbar": true
+      },
+      "id": "2026-11-30|einsatzleiter|funktion|U-ZE-07#v3",
+      "uhr": "2026-11-30T13:06",
+      "akteur": {
+        "profil": "einsatzleiter",
+        "konto": "p-rolle-einsatzleiter"
+      },
+      "herkunft": "DREHBUCH-14-TAGE.json#2026-11-30/einsatzleiter/16",
+      "tor": null,
+      "aufruf": "src/modules/zeitbefund/components/Zeiterfassung.jsx:661",
+      "lesePorte": "zeitbefundRepository.list",
+      "eingabe": {},
+      "erwartet": {
+        "ergebnis": "ok"
+      },
+      "lesen": [
+        {
+          "profil": "einsatzleiter",
+          "schirm": "zeiterfassung",
+          "anker": "U-ZE-07"
+        }
+      ],
+      "kontrollen": [],
+      "deckt": [
+        "funktion:U|zeiterfassung|U-ZE-07"
+      ],
+      "rezept": {
+        "familie": "u-zeiterfassung.schirm.mjs",
+        "anker": [
+          "U-ZE-07"
+        ]
+      },
+      "text": "Zeiterfassung — la saisie des heures, centralisee › Clavier"
+    },
+    {
+      "quelle": "v3",
+      "tag": "2026-11-30",
+      "banc": {
+        "spielbar": true
+      },
+      "ecran": {
+        "spielbar": true
+      },
+      "id": "2026-11-30|lohn|funktion|lohn-pausenregeln#v3",
+      "uhr": "2026-11-30T13:06",
+      "akteur": {
+        "profil": "lohn",
+        "konto": "p-rolle-lohn"
+      },
+      "herkunft": "DREHBUCH-14-TAGE.json#2026-11-30/lohn/1",
+      "tor": "LohnBereich.pauseSchreiben",
+      "torImSweep": false,
+      "torOrt": "src/modules/lohn/components/LohnBereich.jsx:1697",
+      "aufruf": "src/modules/lohn/components/LohnBereich.jsx:2123",
+      "eingabe": {},
+      "_eingabeOffen": true,
+      "erwartet": {
+        "ergebnis": "ok"
+      },
+      "lesen": [
+        {
+          "profil": "lohn",
+          "schirm": "lohnauto",
+          "anker": "lohn-monat-ouvrir"
+        },
+        {
+          "profil": "lohn",
+          "schirm": "lohnauto",
+          "anker": "lohn-nachweis-pdf"
+        }
+      ],
+      "kontrollen": [],
+      "deckt": [
+        "funktion:BE|lohn|lohn-pausenregeln"
+      ],
+      "rezept": {
+        "familie": "be/lohn-2.mjs",
+        "anker": [
+          "lohn-pausenregeln"
+        ]
+      },
+      "text": "Konditionen › Pausenregeln"
     },
     {
       "quelle": "v3",
@@ -9679,6 +11002,61 @@
       "ecran": {
         "spielbar": true
       },
+      "id": "2026-11-30|statistiker|funktion|wi-r2#v3",
+      "uhr": "2026-11-30T13:06",
+      "akteur": {
+        "profil": "statistiker",
+        "konto": "p-rolle-statistiker"
+      },
+      "herkunft": "DREHBUCH-14-TAGE.json#2026-11-30/statistiker/11",
+      "tor": "befundRepository.befundAnlegen",
+      "torOrt": "src/modules/statistik/befunde.js:105",
+      "aufruf": "src/modules/statistik/components/Wirtschaft.jsx:266",
+      "eingabe": {},
+      "_eingabeOffen": true,
+      "erwartet": {
+        "ergebnis": "ok"
+      },
+      "lesen": [
+        {
+          "profil": "statistiker",
+          "schirm": "wirtschaft",
+          "anker": "wi-r2"
+        },
+        {
+          "profil": "gf",
+          "schirm": "rentab",
+          "anker": "chefin-rentab-defizit"
+        }
+      ],
+      "kontrollen": [
+        "GOOD ACTOR",
+        "DOUBLE CLICK",
+        "IDEMPOTENCE",
+        "AUDIT",
+        "NOTIFICATION"
+      ],
+      "deckt": [
+        "funktion:U|wirtschaft|wi-r2",
+        "tor:befundRepository.befundAnlegen"
+      ],
+      "rezept": {
+        "familie": "u-wirtschaft.schirm.mjs",
+        "anker": [
+          "wi-r2"
+        ]
+      },
+      "text": "Wirtschaft — trois niveaux d'Erlös, la complétude avant le mot déficit, la descente par identifiants, le simulateur (update 9) › « Befund anlegen » refuse en le disant tant qu'une des cinq obligations manque"
+    },
+    {
+      "quelle": "v3",
+      "tag": "2026-11-30",
+      "banc": {
+        "spielbar": true
+      },
+      "ecran": {
+        "spielbar": true
+      },
       "id": "2026-11-30|gf|funktion|chefin-rentab-defizit#v3",
       "uhr": "2026-11-30T13:07",
       "akteur": {
@@ -9716,6 +11094,55 @@
         ]
       },
       "text": "Rentabilität je Baustelle / Defizit-Analyse — lecture"
+    },
+    {
+      "quelle": "v3",
+      "tag": "2026-11-30",
+      "banc": {
+        "spielbar": true
+      },
+      "ecran": {
+        "spielbar": true
+      },
+      "id": "2026-11-30|lohn|funktion|lohn-absenzen-lohn#v3",
+      "uhr": "2026-11-30T13:07",
+      "akteur": {
+        "profil": "lohn",
+        "konto": "p-rolle-lohn"
+      },
+      "herkunft": "DREHBUCH-14-TAGE.json#2026-11-30/lohn/1",
+      "tor": "LohnBereich.setAbsenzRegel",
+      "torImSweep": false,
+      "torOrt": "src/modules/lohn/components/LohnBereich.jsx:1740",
+      "aufruf": "src/modules/lohn/components/LohnBereich.jsx:1893",
+      "eingabe": {},
+      "_eingabeOffen": true,
+      "erwartet": {
+        "ergebnis": "ok"
+      },
+      "lesen": [
+        {
+          "profil": "lohn",
+          "schirm": "lohnauto",
+          "anker": "lohn-monat-ouvrir"
+        },
+        {
+          "profil": "mitarbeiter",
+          "schirm": "profil",
+          "anker": "mitarbeiter-lohnabrechnung"
+        }
+      ],
+      "kontrollen": [],
+      "deckt": [
+        "funktion:BE|lohn|lohn-absenzen-lohn"
+      ],
+      "rezept": {
+        "familie": "be/lohn-2.mjs",
+        "anker": [
+          "lohn-absenzen-lohn"
+        ]
+      },
+      "text": "Konditionen › Absenzen × Lohn (payé/non payé par Vertragsart)"
     },
     {
       "quelle": "v3",
@@ -9933,6 +11360,111 @@
       "ecran": {
         "spielbar": true
       },
+      "id": "2026-11-30|statistiker|funktion|wi-r3#v3",
+      "uhr": "2026-11-30T13:07",
+      "akteur": {
+        "profil": "statistiker",
+        "konto": "p-rolle-statistiker"
+      },
+      "herkunft": "DREHBUCH-14-TAGE.json#2026-11-30/statistiker/11",
+      "tor": null,
+      "aufruf": "src/modules/statistik/components/Wirtschaft.jsx:231",
+      "eingabe": {},
+      "erwartet": {
+        "ergebnis": "ok"
+      },
+      "lesen": [
+        {
+          "profil": "statistiker",
+          "schirm": "wirtschaft",
+          "anker": "wi-r3"
+        },
+        {
+          "profil": "statistiker",
+          "schirm": "rentab",
+          "anker": "statistiker-simulation"
+        }
+      ],
+      "kontrollen": [],
+      "deckt": [
+        "funktion:U|wirtschaft|wi-r3"
+      ],
+      "rezept": {
+        "familie": "u-wirtschaft.schirm.mjs",
+        "anker": [
+          "wi-r3"
+        ]
+      },
+      "text": "Wirtschaft — trois niveaux d'Erlös, la complétude avant le mot déficit, la descente par identifiants, le simulateur (update 9) › Le simulateur calcule au bouton et n'écrit rien"
+    },
+    {
+      "quelle": "v3",
+      "tag": "2026-11-30",
+      "banc": {
+        "spielbar": true
+      },
+      "ecran": {
+        "spielbar": true
+      },
+      "id": "2026-11-30|einsatzleiter|funktion|kontrolle-vorbereiten-r4#v3",
+      "uhr": "2026-11-30T13:07",
+      "akteur": {
+        "profil": "einsatzleiter",
+        "konto": "p-rolle-einsatzleiter"
+      },
+      "herkunft": "DREHBUCH-14-TAGE.json#2026-11-30/mitarbeiter/21",
+      "tor": "dokumentAblage.nachfuehren",
+      "torOrt": "src/lib/dokument/ablage.js:516",
+      "aufruf": "src/modules/phasec/PhaseCSchirme.jsx:489",
+      "lesePorte": "qmFreigabeRepository.liste",
+      "eingabe": {},
+      "_eingabeOffen": true,
+      "erwartet": {
+        "ergebnis": "ok"
+      },
+      "lesen": [
+        {
+          "profil": "einsatzleiter",
+          "schirm": "kontrolle-vorbereiten",
+          "anker": "kontrolle-vorbereiten-r4"
+        },
+        {
+          "profil": "teamleiter",
+          "schirm": "postfach",
+          "anker": "teamleiter-postfach"
+        },
+        {
+          "profil": "einsatzleiter",
+          "schirm": "dokument-ansicht",
+          "anker": "dokument-ansicht-r1"
+        }
+      ],
+      "kontrollen": [
+        "GOOD ACTOR",
+        "IDEMPOTENCE",
+        "AUDIT"
+      ],
+      "deckt": [
+        "funktion:U|kontrolle-vorbereiten|kontrolle-vorbereiten-r4",
+        "tor:dokumentAblage.nachfuehren"
+      ],
+      "rezept": {
+        "familie": "u-kontrolle-vorbereiten.schirm.mjs",
+        "anker": [
+          "kontrolle-vorbereiten-r4"
+        ]
+      },
+      "text": "Kontrolle vorbereiten › Choisir un jour par kontrolle.tag-waehlen, puis kontrolle.vorbereiten"
+    },
+    {
+      "quelle": "v3",
+      "tag": "2026-11-30",
+      "banc": {
+        "spielbar": true
+      },
+      "ecran": {
+        "spielbar": true
+      },
       "id": "2026-11-30|gf|funktion|chefin-einsatzfreigabe-zurueck#v3",
       "uhr": "2026-11-30T13:08",
       "akteur": {
@@ -9978,6 +11510,60 @@
         ]
       },
       "text": "Urlaub › Einsatz-Freigabe zurücknehmen"
+    },
+    {
+      "quelle": "v3",
+      "tag": "2026-11-30",
+      "banc": {
+        "spielbar": true
+      },
+      "ecran": {
+        "spielbar": true
+      },
+      "id": "2026-11-30|lohn|funktion|lohn-konfig-auto#v3",
+      "uhr": "2026-11-30T13:08",
+      "akteur": {
+        "profil": "lohn",
+        "konto": "p-rolle-lohn"
+      },
+      "herkunft": "DREHBUCH-14-TAGE.json#2026-11-30/lohn/1",
+      "tor": "lohnRepository.konfigSetzen",
+      "torOrt": "src/modules/lohn/repository.js:627",
+      "aufruf": "src/modules/lohn/hooks.js:29",
+      "eingabe": {},
+      "_eingabeOffen": true,
+      "erwartet": {
+        "ergebnis": "ok"
+      },
+      "lesen": [
+        {
+          "profil": "lohn",
+          "schirm": "lohnauto",
+          "anker": "lohn-monat-ouvrir"
+        },
+        {
+          "profil": "mitarbeiter",
+          "schirm": "plan",
+          "anker": "mitarbeiter-schicht-bestaetigen"
+        }
+      ],
+      "kontrollen": [
+        "GOOD ACTOR",
+        "DOUBLE CLICK",
+        "IDEMPOTENCE",
+        "AUDIT"
+      ],
+      "deckt": [
+        "funktion:BE|lohn|lohn-konfig-auto",
+        "tor:lohnRepository.konfigSetzen"
+      ],
+      "rezept": {
+        "familie": "be/lohn-2.mjs",
+        "anker": [
+          "lohn-konfig-auto"
+        ]
+      },
+      "text": "Konditionen › Automatischer Lohn — réglages (v2)"
     },
     {
       "quelle": "v3",
@@ -10162,6 +11748,60 @@
       "ecran": {
         "spielbar": true
       },
+      "id": "2026-11-30|lohn|funktion|lohn-nachweis-saetze#v3",
+      "uhr": "2026-11-30T13:09",
+      "akteur": {
+        "profil": "lohn",
+        "konto": "p-rolle-lohn"
+      },
+      "herkunft": "DREHBUCH-14-TAGE.json#2026-11-30/lohn/1",
+      "tor": "LohnBereich.setNachweisSatz",
+      "torImSweep": false,
+      "torOrt": "src/modules/lohn/components/LohnBereich.jsx:1770",
+      "aufruf": "src/modules/lohn/components/LohnBereich.jsx:1860",
+      "eingabe": {},
+      "_eingabeOffen": true,
+      "erwartet": {
+        "ergebnis": "ok"
+      },
+      "lesen": [
+        {
+          "profil": "lohn",
+          "schirm": "lohnauto",
+          "anker": "lohn-nachweis-pdf"
+        },
+        {
+          "profil": "lohn",
+          "schirm": "lohnauto",
+          "anker": "lohn-zuschlag-saetze"
+        },
+        {
+          "profil": "lohn",
+          "schirm": "lohnauto",
+          "anker": "lohn-monat-ouvrir"
+        }
+      ],
+      "kontrollen": [],
+      "deckt": [
+        "funktion:BE|lohn|lohn-nachweis-saetze"
+      ],
+      "rezept": {
+        "familie": "be/lohn-2.mjs",
+        "anker": [
+          "lohn-nachweis-saetze"
+        ]
+      },
+      "text": "Konditionen › Nachweis-Sätze (ÜZ/NZ/SZ/FZ imprimés)"
+    },
+    {
+      "quelle": "v3",
+      "tag": "2026-11-30",
+      "banc": {
+        "spielbar": true
+      },
+      "ecran": {
+        "spielbar": true
+      },
       "id": "2026-11-30|material|funktion|material-storno-aufheben#v3",
       "uhr": "2026-11-30T13:09",
       "akteur": {
@@ -10266,6 +11906,60 @@
         ]
       },
       "text": "Zuordnung › ➕ Neue Periode (von–bis)"
+    },
+    {
+      "quelle": "v3",
+      "tag": "2026-11-30",
+      "banc": {
+        "spielbar": true
+      },
+      "ecran": {
+        "spielbar": true
+      },
+      "id": "2026-11-30|lohn|funktion|lohn-nachweis-pdf#v3",
+      "uhr": "2026-11-30T13:10",
+      "akteur": {
+        "profil": "lohn",
+        "konto": "p-rolle-lohn"
+      },
+      "herkunft": "DREHBUCH-14-TAGE.json#2026-11-30/lohn/2",
+      "tor": "lohnRepository.nachweisErzeugt",
+      "torOrt": "src/modules/lohn/repository.js:915",
+      "aufruf": "src/modules/lohn/components/NachweisTab.jsx:273",
+      "eingabe": {},
+      "_eingabeOffen": true,
+      "erwartet": {
+        "ergebnis": "ok"
+      },
+      "lesen": [
+        {
+          "profil": "mitarbeiter",
+          "schirm": "profil",
+          "anker": "mitarbeiter-lohnabrechnung"
+        },
+        {
+          "profil": "teamleiter",
+          "schirm": "verlauf",
+          "anker": "teamleiter-verlauf-lire"
+        }
+      ],
+      "kontrollen": [
+        "GOOD ACTOR",
+        "IDEMPOTENCE",
+        "AUDIT",
+        "NOTIFICATION"
+      ],
+      "deckt": [
+        "funktion:BE|lohn|lohn-nachweis-pdf",
+        "tor:lohnRepository.nachweisErzeugt"
+      ],
+      "rezept": {
+        "familie": "be/lohn-3.mjs",
+        "anker": [
+          "lohn-nachweis-pdf"
+        ]
+      },
+      "text": "Nachweis › générer le Stundenzettel (PDF Vorlage)"
     },
     {
       "quelle": "v3",
@@ -10390,6 +12084,55 @@
       "ecran": {
         "spielbar": true
       },
+      "id": "2026-11-30|lohn|funktion|lohn-nachweis-azk#v3",
+      "uhr": "2026-11-30T13:11",
+      "akteur": {
+        "profil": "lohn",
+        "konto": "p-rolle-lohn"
+      },
+      "herkunft": "DREHBUCH-14-TAGE.json#2026-11-30/lohn/2",
+      "tor": "NachweisTab.setVormonat",
+      "torImSweep": false,
+      "torOrt": "src/modules/lohn/components/NachweisTab.jsx:169",
+      "aufruf": "src/modules/lohn/components/NachweisTab.jsx:198",
+      "eingabe": {},
+      "_eingabeOffen": true,
+      "erwartet": {
+        "ergebnis": "ok"
+      },
+      "lesen": [
+        {
+          "profil": "lohn",
+          "schirm": "lohnauto",
+          "anker": "lohn-nachweis-pdf"
+        },
+        {
+          "profil": "lohn",
+          "schirm": "lohnauto",
+          "anker": "lohn-nachweis-buero-baustelle"
+        }
+      ],
+      "kontrollen": [],
+      "deckt": [
+        "funktion:BE|lohn|lohn-nachweis-azk"
+      ],
+      "rezept": {
+        "familie": "be/lohn-3.mjs",
+        "anker": [
+          "lohn-nachweis-azk"
+        ]
+      },
+      "text": "Nachweis › AZK Vormonat (la chaîne du compte-temps)"
+    },
+    {
+      "quelle": "v3",
+      "tag": "2026-11-30",
+      "banc": {
+        "spielbar": true
+      },
+      "ecran": {
+        "spielbar": true
+      },
       "id": "2026-11-30|material|funktion|material-sammel-rueckgabe#v3",
       "uhr": "2026-11-30T13:11",
       "akteur": {
@@ -10489,6 +12232,58 @@
         ]
       },
       "text": "Zuordnung › Historie › 🗑 Periode löschen"
+    },
+    {
+      "quelle": "v3",
+      "tag": "2026-11-30",
+      "banc": {
+        "spielbar": true
+      },
+      "ecran": {
+        "spielbar": true
+      },
+      "id": "2026-11-30|lohn|funktion|lohn-nachweis-buero-baustelle#v3",
+      "uhr": "2026-11-30T13:12",
+      "akteur": {
+        "profil": "lohn",
+        "konto": "p-rolle-lohn"
+      },
+      "herkunft": "DREHBUCH-14-TAGE.json#2026-11-30/lohn/2",
+      "tor": null,
+      "aufruf": "src/modules/lohn/components/NachweisTab.jsx:54",
+      "lesePorte": "bueroRepository.liste",
+      "eingabe": {},
+      "erwartet": {
+        "ergebnis": "ok"
+      },
+      "lesen": [
+        {
+          "profil": "lohn",
+          "schirm": "lohnauto",
+          "anker": "lohn-nachweis-buero-baustelle"
+        },
+        {
+          "profil": "lohn",
+          "schirm": "lohnauto",
+          "anker": "lohn-nachweis-pdf"
+        },
+        {
+          "profil": "lohn",
+          "schirm": "lohnauto",
+          "anker": "lohn-buero-abschluss"
+        }
+      ],
+      "kontrollen": [],
+      "deckt": [
+        "funktion:BE|lohn|lohn-nachweis-buero-baustelle"
+      ],
+      "rezept": {
+        "familie": "be/lohn-3.mjs",
+        "anker": [
+          "lohn-nachweis-buero-baustelle"
+        ]
+      },
+      "text": "Nachweis › Baustelle/Büro — deux documents indépendants"
     },
     {
       "quelle": "v3",
@@ -10880,7 +12675,7 @@
         },
         {
           "profil": "lohn",
-          "schirm": "lohnmonat",
+          "schirm": "lohnauto",
           "anker": "lohn-monat-ouvrir"
         },
         {
@@ -10949,7 +12744,7 @@
         },
         {
           "profil": "lohn",
-          "schirm": "lohnmonat",
+          "schirm": "lohnauto",
           "anker": "lohn-monat-ouvrir"
         },
         {
@@ -11195,7 +12990,7 @@
         },
         {
           "profil": "lohn",
-          "schirm": "lohnmonat",
+          "schirm": "lohnauto",
           "anker": "lohn-monat-ouvrir"
         },
         {
@@ -11559,7 +13354,7 @@
         },
         {
           "profil": "lohn",
-          "schirm": "lohnmonat",
+          "schirm": "lohnauto",
           "anker": "lohn-monat-ouvrir"
         },
         {
@@ -11628,7 +13423,7 @@
         },
         {
           "profil": "lohn",
-          "schirm": "lohnmonat",
+          "schirm": "lohnauto",
           "anker": "lohn-monat-ouvrir"
         },
         {
@@ -11697,7 +13492,7 @@
         },
         {
           "profil": "lohn",
-          "schirm": "lohnmonat",
+          "schirm": "lohnauto",
           "anker": "lohn-monat-ouvrir"
         },
         {
@@ -11766,7 +13561,7 @@
         },
         {
           "profil": "lohn",
-          "schirm": "lohnmonat",
+          "schirm": "lohnauto",
           "anker": "lohn-monat-ouvrir"
         },
         {
@@ -11835,7 +13630,7 @@
         },
         {
           "profil": "lohn",
-          "schirm": "lohnmonat",
+          "schirm": "lohnauto",
           "anker": "lohn-monat-ouvrir"
         },
         {
@@ -11904,7 +13699,7 @@
         },
         {
           "profil": "lohn",
-          "schirm": "lohnmonat",
+          "schirm": "lohnauto",
           "anker": "lohn-monat-ouvrir"
         },
         {
@@ -11973,7 +13768,7 @@
         },
         {
           "profil": "lohn",
-          "schirm": "lohnmonat",
+          "schirm": "lohnauto",
           "anker": "lohn-monat-ouvrir"
         },
         {
@@ -12101,7 +13896,7 @@
         },
         {
           "profil": "lohn",
-          "schirm": "lohnmonat",
+          "schirm": "lohnauto",
           "anker": "lohn-monat-ouvrir"
         },
         {
@@ -12229,7 +14024,7 @@
         },
         {
           "profil": "lohn",
-          "schirm": "lohnmonat",
+          "schirm": "lohnauto",
           "anker": "lohn-monat-ouvrir"
         },
         {
@@ -12357,7 +14152,7 @@
         },
         {
           "profil": "lohn",
-          "schirm": "lohnmonat",
+          "schirm": "lohnauto",
           "anker": "lohn-monat-ouvrir"
         },
         {
@@ -12392,8 +14187,55 @@
       "ecran": {
         "spielbar": true
       },
-      "id": "2026-11-30|mitarbeiter|funktion|fuhrpark-panne-melden-ma#v3",
+      "id": "2026-11-30|mitarbeiter|funktion|U-ZE-08#v3",
       "uhr": "2026-11-30T20:30",
+      "akteur": {
+        "profil": "mitarbeiter",
+        "konto": "p-vt2609-m10"
+      },
+      "herkunft": "DREHBUCH-14-TAGE.json#2026-11-30/einsatzleiter/16",
+      "tor": null,
+      "aufruf": "src/legacy/App.jsx:20213",
+      "lesePorte": "zeitbefundRepository.list",
+      "eingabe": {},
+      "erwartet": {
+        "ergebnis": "ok"
+      },
+      "lesen": [
+        {
+          "profil": "mitarbeiter",
+          "schirm": "zeiterfassung",
+          "anker": "U-ZE-08"
+        },
+        {
+          "profil": "mitarbeiter",
+          "schirm": "plan",
+          "anker": "ma-sakra-zeit"
+        }
+      ],
+      "kontrollen": [],
+      "deckt": [
+        "funktion:U|zeiterfassung|U-ZE-08"
+      ],
+      "rezept": {
+        "familie": "u-zeiterfassung.schirm.mjs",
+        "anker": [
+          "U-ZE-08"
+        ]
+      },
+      "text": "Zeiterfassung — la saisie des heures, centralisee › Vue sakra — son equipe, son jour"
+    },
+    {
+      "quelle": "v3",
+      "tag": "2026-11-30",
+      "banc": {
+        "spielbar": true
+      },
+      "ecran": {
+        "spielbar": true
+      },
+      "id": "2026-11-30|mitarbeiter|funktion|fuhrpark-panne-melden-ma#v3",
+      "uhr": "2026-11-30T20:31",
       "akteur": {
         "profil": "mitarbeiter",
         "konto": "p-vt2609-m10"
@@ -12448,7 +14290,7 @@
         "spielbar": true
       },
       "id": "2026-11-30|mitarbeiter|funktion|fuhrpark-anfrage-ma#v3",
-      "uhr": "2026-11-30T20:31",
+      "uhr": "2026-11-30T20:32",
       "akteur": {
         "profil": "mitarbeiter",
         "konto": "p-vt2609-m10"
@@ -12503,7 +14345,7 @@
         "spielbar": true
       },
       "id": "2026-11-30|mitarbeiter|funktion|fuhrpark-qr-selfservice-ma#v3",
-      "uhr": "2026-11-30T20:32",
+      "uhr": "2026-11-30T20:33",
       "akteur": {
         "profil": "mitarbeiter",
         "konto": "p-vt2609-m10"
@@ -12563,7 +14405,7 @@
         "spielbar": true
       },
       "id": "2026-11-30|mitarbeiter|funktion|mitarbeiter-cloche#v3",
-      "uhr": "2026-11-30T20:33",
+      "uhr": "2026-11-30T20:34",
       "akteur": {
         "profil": "mitarbeiter",
         "konto": "p-vt2609-m10"
@@ -12618,7 +14460,7 @@
         "spielbar": true
       },
       "id": "2026-11-30|mitarbeiter|funktion|kontrolle-vorbereiten-r1#v3",
-      "uhr": "2026-11-30T20:34",
+      "uhr": "2026-11-30T20:35",
       "akteur": {
         "profil": "mitarbeiter",
         "konto": "p-vt2609-m10"
@@ -12660,7 +14502,7 @@
         "spielbar": true
       },
       "id": "2026-11-30|mitarbeiter|funktion|kontrolle-vorbereiten-r2#v3",
-      "uhr": "2026-11-30T20:35",
+      "uhr": "2026-11-30T20:36",
       "akteur": {
         "profil": "mitarbeiter",
         "konto": "p-vt2609-m10"
@@ -12701,7 +14543,7 @@
         "spielbar": true
       },
       "id": "2026-11-30|mitarbeiter|funktion|kontrolle-vorbereiten-r3#v3",
-      "uhr": "2026-11-30T20:36",
+      "uhr": "2026-11-30T20:37",
       "akteur": {
         "profil": "mitarbeiter",
         "konto": "p-vt2609-m10"
@@ -12742,7 +14584,7 @@
         "spielbar": true
       },
       "id": "2026-11-30|mitarbeiter|funktion|kontrolle-vorbereiten-r5#v3",
-      "uhr": "2026-11-30T20:37",
+      "uhr": "2026-11-30T20:38",
       "akteur": {
         "profil": "mitarbeiter",
         "konto": "p-vt2609-m10"
@@ -12784,7 +14626,7 @@
         "spielbar": true
       },
       "id": "2026-11-30|mitarbeiter|funktion|kontrolle-vorbereiten-r6#v3",
-      "uhr": "2026-11-30T20:38",
+      "uhr": "2026-11-30T20:39",
       "akteur": {
         "profil": "mitarbeiter",
         "konto": "p-vt2609-m10"
@@ -12825,7 +14667,7 @@
         "spielbar": true
       },
       "id": "2026-11-30|mitarbeiter|funktion|kontrolle-vorbereiten-r7#v3",
-      "uhr": "2026-11-30T20:39",
+      "uhr": "2026-11-30T20:40",
       "akteur": {
         "profil": "mitarbeiter",
         "konto": "p-vt2609-m10"
@@ -12865,7 +14707,7 @@
         "spielbar": true
       },
       "id": "2026-11-30|mitarbeiter|funktion|mitarbeiter-material-qr#v3",
-      "uhr": "2026-11-30T20:40",
+      "uhr": "2026-11-30T20:41",
       "akteur": {
         "profil": "mitarbeiter",
         "konto": "p-vt2609-m10"
@@ -12920,7 +14762,7 @@
         "spielbar": true
       },
       "id": "2026-11-30|mitarbeiter|funktion|mitarbeiter-material-zurueck#v3",
-      "uhr": "2026-11-30T20:41",
+      "uhr": "2026-11-30T20:42",
       "akteur": {
         "profil": "mitarbeiter",
         "konto": "p-vt2609-m10"
@@ -12975,7 +14817,7 @@
         "spielbar": true
       },
       "id": "2026-11-30|mitarbeiter|funktion|mitarbeiter-material-uebergabe#v3",
-      "uhr": "2026-11-30T20:42",
+      "uhr": "2026-11-30T20:43",
       "akteur": {
         "profil": "mitarbeiter",
         "konto": "p-vt2609-m10"
@@ -13030,7 +14872,7 @@
         "spielbar": true
       },
       "id": "2026-11-30|mitarbeiter|funktion|mitarbeiter-psa#v3",
-      "uhr": "2026-11-30T20:43",
+      "uhr": "2026-11-30T20:44",
       "akteur": {
         "profil": "mitarbeiter",
         "konto": "p-vt2609-m10"
@@ -13074,7 +14916,7 @@
         "spielbar": true
       },
       "id": "2026-11-30|mitarbeiter|funktion|mitarbeiter-notfall#v3",
-      "uhr": "2026-11-30T20:44",
+      "uhr": "2026-11-30T20:45",
       "akteur": {
         "profil": "mitarbeiter",
         "konto": "p-vt2609-m10"
@@ -13123,7 +14965,7 @@
         "spielbar": true
       },
       "id": "2026-11-30|mitarbeiter|funktion|mitarbeiter-wecker#v3",
-      "uhr": "2026-11-30T20:45",
+      "uhr": "2026-11-30T20:46",
       "akteur": {
         "profil": "mitarbeiter",
         "konto": "p-vt2609-m10"
@@ -13164,7 +15006,7 @@
         "spielbar": true
       },
       "id": "2026-11-30|mitarbeiter|funktion|hoch474-wochenplan-reihe#v3",
-      "uhr": "2026-11-30T20:46",
+      "uhr": "2026-11-30T20:47",
       "akteur": {
         "profil": "mitarbeiter",
         "konto": "p-vt2609-m10"
@@ -13209,7 +15051,7 @@
         "spielbar": true
       },
       "id": "2026-11-30|mitarbeiter|funktion|hoch474-wochenplan-woche#v3",
-      "uhr": "2026-11-30T20:47",
+      "uhr": "2026-11-30T20:48",
       "akteur": {
         "profil": "mitarbeiter",
         "konto": "p-vt2609-m10"
@@ -13253,7 +15095,7 @@
         "spielbar": true
       },
       "id": "2026-11-30|mitarbeiter|funktion|hoch474-lage#v3",
-      "uhr": "2026-11-30T20:48",
+      "uhr": "2026-11-30T20:49",
       "akteur": {
         "profil": "mitarbeiter",
         "konto": "p-vt2609-m10"
@@ -13292,7 +15134,7 @@
         "spielbar": true
       },
       "id": "2026-11-30|mitarbeiter|funktion|hoch474-assistent#v3",
-      "uhr": "2026-11-30T20:49",
+      "uhr": "2026-11-30T20:50",
       "akteur": {
         "profil": "mitarbeiter",
         "konto": "p-vt2609-m10"
@@ -13331,7 +15173,7 @@
         "spielbar": true
       },
       "id": "2026-11-30|mitarbeiter|funktion|hoch474-entscheidungen#v3",
-      "uhr": "2026-11-30T20:50",
+      "uhr": "2026-11-30T20:51",
       "akteur": {
         "profil": "mitarbeiter",
         "konto": "p-vt2609-m10"
@@ -13370,7 +15212,7 @@
         "spielbar": true
       },
       "id": "2026-11-30|mitarbeiter|funktion|hoch474-gfcockpit#v3",
-      "uhr": "2026-11-30T20:51",
+      "uhr": "2026-11-30T20:52",
       "akteur": {
         "profil": "mitarbeiter",
         "konto": "p-vt2609-m10"
@@ -13409,7 +15251,7 @@
         "spielbar": true
       },
       "id": "2026-11-30|mitarbeiter|funktion|hoch474-berichte#v3",
-      "uhr": "2026-11-30T20:52",
+      "uhr": "2026-11-30T20:53",
       "akteur": {
         "profil": "mitarbeiter",
         "konto": "p-vt2609-m10"
@@ -13448,7 +15290,7 @@
         "spielbar": true
       },
       "id": "2026-11-30|mitarbeiter|funktion|hoch474-koord#v3",
-      "uhr": "2026-11-30T20:53",
+      "uhr": "2026-11-30T20:54",
       "akteur": {
         "profil": "mitarbeiter",
         "konto": "p-vt2609-m10"
@@ -13487,7 +15329,7 @@
         "spielbar": true
       },
       "id": "2026-11-30|mitarbeiter|funktion|hoch474-fzpostfach#v3",
-      "uhr": "2026-11-30T20:54",
+      "uhr": "2026-11-30T20:55",
       "akteur": {
         "profil": "mitarbeiter",
         "konto": "p-vt2609-m10"
@@ -13526,7 +15368,7 @@
         "spielbar": true
       },
       "id": "2026-11-30|mitarbeiter|funktion|hoch474-fzfuehrerschein#v3",
-      "uhr": "2026-11-30T20:55",
+      "uhr": "2026-11-30T20:56",
       "akteur": {
         "profil": "mitarbeiter",
         "konto": "p-vt2609-m10"
@@ -13565,7 +15407,7 @@
         "spielbar": true
       },
       "id": "2026-11-30|mitarbeiter|funktion|hoch474-fzadac#v3",
-      "uhr": "2026-11-30T20:56",
+      "uhr": "2026-11-30T20:57",
       "akteur": {
         "profil": "mitarbeiter",
         "konto": "p-vt2609-m10"
@@ -13604,7 +15446,7 @@
         "spielbar": true
       },
       "id": "2026-11-30|mitarbeiter|funktion|hoch474-fzwartung#v3",
-      "uhr": "2026-11-30T20:57",
+      "uhr": "2026-11-30T20:58",
       "akteur": {
         "profil": "mitarbeiter",
         "konto": "p-vt2609-m10"
@@ -13643,7 +15485,7 @@
         "spielbar": true
       },
       "id": "2026-11-30|mitarbeiter|funktion|hoch474-fzereignis#v3",
-      "uhr": "2026-11-30T20:58",
+      "uhr": "2026-11-30T20:59",
       "akteur": {
         "profil": "mitarbeiter",
         "konto": "p-vt2609-m10"
@@ -13682,7 +15524,7 @@
         "spielbar": true
       },
       "id": "2026-11-30|mitarbeiter|funktion|hoch474-fzfahrten#v3",
-      "uhr": "2026-11-30T20:59",
+      "uhr": "2026-11-30T21:00",
       "akteur": {
         "profil": "mitarbeiter",
         "konto": "p-vt2609-m10"
@@ -13721,7 +15563,7 @@
         "spielbar": true
       },
       "id": "2026-11-30|mitarbeiter|funktion|hoch474-fzversicherung#v3",
-      "uhr": "2026-11-30T21:00",
+      "uhr": "2026-11-30T21:01",
       "akteur": {
         "profil": "mitarbeiter",
         "konto": "p-vt2609-m10"
@@ -13760,7 +15602,7 @@
         "spielbar": true
       },
       "id": "2026-11-30|mitarbeiter|funktion|hoch474-fzkosten#v3",
-      "uhr": "2026-11-30T21:01",
+      "uhr": "2026-11-30T21:02",
       "akteur": {
         "profil": "mitarbeiter",
         "konto": "p-vt2609-m10"
