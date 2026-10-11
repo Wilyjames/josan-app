@@ -255,6 +255,34 @@
    "text": "Einsatzleitung ouvre l'écran « Bestätigungen » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-11-29|k10-fuhrpark-bilanz#deckung",
+   "tag": "2026-11-29",
+   "uhr": "2026-11-29T14:24",
+   "akteur": {
+    "profil": "fuhrpark",
+    "konto": "p-rolle-fuhrpark"
+   },
+   "quelle": "deckung",
+   "herkunft": "releve/fuhrpark.json#menue/bilanz",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "fuhrpark",
+     "schirm": "bilanz",
+     "anker": "bilanz"
+    }
+   ],
+   "deckt": [
+    "ansicht:bilanz"
+   ],
+   "kontrollen": [],
+   "text": "Fuhrpark ouvre l'écran « Wochenbilanz » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
    "id": "2026-11-29|k10-gf-unbest#deckung",
    "tag": "2026-11-29",
    "uhr": "2026-11-29T14:42",

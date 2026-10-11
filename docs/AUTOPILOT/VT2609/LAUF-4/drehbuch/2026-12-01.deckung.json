@@ -255,6 +255,34 @@
    "text": "Einsatzleitung ouvre l'écran « Abwesenheiten » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-01|k10-fuhrpark-datencenter#deckung",
+   "tag": "2026-12-01",
+   "uhr": "2026-12-01T14:36",
+   "akteur": {
+    "profil": "fuhrpark",
+    "konto": "p-rolle-fuhrpark"
+   },
+   "quelle": "deckung",
+   "herkunft": "releve/fuhrpark.json#menue/datencenter",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "fuhrpark",
+     "schirm": "datencenter",
+     "anker": "datencenter"
+    }
+   ],
+   "deckt": [
+    "ansicht:datencenter"
+   ],
+   "kontrollen": [],
+   "text": "Fuhrpark ouvre l'écran « Datencenter » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
    "id": "2026-12-01|k10-gf-antr#deckung",
    "tag": "2026-12-01",
    "uhr": "2026-12-01T14:54",

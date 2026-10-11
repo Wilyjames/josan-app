@@ -255,6 +255,34 @@
    "text": "Einsatzleitung ouvre l'écran « Unterkunft » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-03|k10-fuhrpark-todos#deckung",
+   "tag": "2026-12-03",
+   "uhr": "2026-12-03T14:48",
+   "akteur": {
+    "profil": "fuhrpark",
+    "konto": "p-rolle-fuhrpark"
+   },
+   "quelle": "deckung",
+   "herkunft": "releve/fuhrpark.json#menue/todos",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "fuhrpark",
+     "schirm": "todos",
+     "anker": "todos"
+    }
+   ],
+   "deckt": [
+    "ansicht:todos"
+   ],
+   "kontrollen": [],
+   "text": "Fuhrpark ouvre l'écran « Meine Aufgaben » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
    "id": "2026-12-03|k10-gf-todos#deckung",
    "tag": "2026-12-03",
    "uhr": "2026-12-03T15:06",

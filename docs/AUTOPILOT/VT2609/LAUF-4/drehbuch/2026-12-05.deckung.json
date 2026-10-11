@@ -255,6 +255,34 @@
    "text": "Einsatzleitung ouvre l'écran « Fahrzeugliste » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-05|k10-fuhrpark-abweichungen#deckung",
+   "tag": "2026-12-05",
+   "uhr": "2026-12-05T15:00",
+   "akteur": {
+    "profil": "fuhrpark",
+    "konto": "p-rolle-fuhrpark"
+   },
+   "quelle": "deckung",
+   "herkunft": "releve/fuhrpark.json#menue/abweichungen",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "fuhrpark",
+     "schirm": "abweichungen",
+     "anker": "abweichungen"
+    }
+   ],
+   "deckt": [
+    "ansicht:abweichungen"
+   ],
+   "kontrollen": [],
+   "text": "Fuhrpark ouvre l'écran « Abweichungen & Maßnahmen » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
    "id": "2026-12-05|k10-gf-fahrgemeinschaft#deckung",
    "tag": "2026-12-05",
    "uhr": "2026-12-05T15:18",

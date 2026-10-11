@@ -1,5 +1,5 @@
 {
- "erzeugt": "2026-10-11T22:34:04.136Z",
+ "erzeugt": "2026-10-11T22:34:20.921Z",
  "fenster": {
   "von": "2026-11-26",
   "bis": "2026-12-16"
@@ -9111,6 +9111,1570 @@
     {
      "datei": "src/modules/datencenter/repository.js:364",
      "befund": "Même écart d'inventaire : datencenterRepository.dokumentSetzen et bearbStatusSetzen sont listées lecture/sans garde dans tore.json, alors que le façade est enveloppé par torWache(dateien) (src/modules/datencenter/repository.js:364-368) ; deux portes d'écriture de plus que le balayage ne compte."
+    }
+   ]
+  },
+  "fuhrpark": {
+   "drole": "fuhrpark",
+   "konto": "p-rolle-fuhrpark",
+   "label": "Fuhrpark",
+   "start": "lage",
+   "metier": "fzliste",
+   "menue": [
+    {
+     "view": "lage",
+     "label": "Lage",
+     "gruppe": "SMART",
+     "komponente": "Lage (alias LageSchirm)",
+     "datei": "src/modules/smart/components/Lage.jsx",
+     "renderZeile": "src/legacy/App.jsx:5626",
+     "funktionell": true,
+     "befund": "",
+     "kannSchreiben": [
+      {
+       "tor": "dossierRepository.entscheiden",
+       "was": "Dossier du Kompass trancher (src/legacy/App.jsx:4879, dossierGeste art entscheiden)"
+      },
+      {
+       "tor": "dossierRepository.aufschieben",
+       "was": "Dossier reporter avec motif (src/legacy/App.jsx:4880)"
+      },
+      {
+       "tor": "dossierRepository.loesungBestaetigen",
+       "was": "Solution constatée d'un dossier confirmer (src/legacy/App.jsx:4881)"
+      },
+      {
+       "tor": "dossierRepository.wiederOeffnen",
+       "was": "Dossier clos rouvrir (src/legacy/App.jsx:4882)"
+      },
+      {
+       "tor": "dossierRepository.weitergeben",
+       "was": "Dossier passer à un autre profil (src/legacy/App.jsx:4883)"
+      }
+     ],
+     "nurLesen": "Salutation, Kompass, quatre horizons, sept dimensions, Dossiers, ordres à Josan. Règles propres : TÜV eines Fahrzeugs läuft ab (menu TÜV & Wartung) et Führerschein eines eingeplanten Fahrers (menu Führerscheine), src/lib/entscheidungen.js:709 et 723. Pas de bilan (src/legacy/App.jsx:4534).",
+     "verweigert": [],
+     "v3": []
+    },
+    {
+     "view": "assistent",
+     "label": "Josan-Assistent",
+     "gruppe": "SMART",
+     "komponente": "AssistentFrage (+ KatalogSchirm)",
+     "datei": "src/modules/assistent/components/AssistentFrage.jsx",
+     "renderZeile": "src/legacy/App.jsx:5899",
+     "funktionell": true,
+     "befund": "",
+     "kannSchreiben": [
+      {
+       "tor": "notificationsRepository.sende",
+       "was": "Ordre « Erinnere … » ou « Schick … » exécuté après le oui : cloche envoyée à la personne compétente (lib/assistent/geste.js, tueren.sende, src/legacy/App.jsx:5904)"
+      }
+     ],
+     "nurLesen": "Question (tapée ou dictée) vers le Faktenraum, réponse en blocs, favoris et historique sur l'appareil, catalogue « Was kann ich dich fragen » (KatalogSchirm, src/legacy/App.jsx:5936). Le Wörterbuch n'est rendu que pour master et chefin (src/legacy/App.jsx:5937), donc absent ici.",
+     "verweigert": [
+      {
+       "tor": "planungRepository.writeWeekZusammengefuehrt",
+       "bereich": "plan",
+       "motif": "Ordre « Plane … » : la porte planSchreiben (src/legacy/App.jsx:5915-5921) n'a aucune garde de droit avant updateWeek (src/lib/assistent/planTuer.js, aucun darfSchreiben), le refus tombe à la porte : Keine Berechtigung: Rolle „fuhrpark“ hat kein Schreibrecht „Einsatztabelle“, suivi de « den Plan schreibt die Einsatzplanung » (src/data/repositories/planung.js:603). Lu, non exécuté."
+      }
+     ],
+     "v3": []
+    },
+    {
+     "view": "monat",
+     "label": "Monat & Statistik",
+     "gruppe": "STEUERUNG",
+     "komponente": "MonatView",
+     "datei": "src/legacy/App.jsx",
+     "renderZeile": "src/legacy/App.jsx:5666",
+     "funktionell": true,
+     "befund": "",
+     "kannSchreiben": [],
+     "nurLesen": "Einsätze, Netto-Stunden, Lohnsumme (brutto, geschätzt), tableau Mitarbeiter avec Verdienst €, Funktionen, Top-Baustellen, Status (src/legacy/App.jsx:12136-12281), plus l'état du Monatsabschluss en lecture (MonatsAbschluss avec nurZustand, src/legacy/App.jsx:12282). Aucun bouton de clôture ni de réouverture : darfSchliessen = domaine abschluss (master, chefin, lohn), src/modules/abschluss/components/MonatsAbschluss.jsx:116, 310, 329, 419.",
+     "verweigert": [],
+     "v3": []
+    },
+    {
+     "view": "plan",
+     "label": "Wochenplan",
+     "gruppe": "PLANUNG",
+     "komponente": "PlanEdit",
+     "datei": "src/legacy/App.jsx",
+     "renderZeile": "src/legacy/App.jsx:5667",
+     "funktionell": true,
+     "befund": "",
+     "kannSchreiben": [],
+     "nurLesen": "Wochenplan complet en lecture seule (src/legacy/App.jsx:7442), bandeau « Nur Lesen … Änderungen nimmst du in deinem eigenen Bereich vor » (src/legacy/App.jsx:10852). Aucun geste d'écriture n'est rendu (mut() sort si nurLesen, src/legacy/App.jsx:7923).",
+     "verweigert": [],
+     "v3": []
+    },
+    {
+     "view": "quartal",
+     "label": "Wochen-Übersicht",
+     "gruppe": "PLANUNG",
+     "komponente": "QuartalView",
+     "datei": "src/legacy/App.jsx",
+     "renderZeile": "src/legacy/App.jsx:5674",
+     "funktionell": true,
+     "befund": "",
+     "kannSchreiben": [],
+     "nurLesen": "Matrice Mitarbeiter x Wochen (Schichten et heures), archive des semaines de plus de 8 semaines (src/legacy/App.jsx:12289-12360). Un clic sur une KW ouvre le Wochenplan.",
+     "verweigert": [
+      {
+       "tor": "planungRepository.writeIndex",
+       "bereich": "plan",
+       "motif": "Les colonnes « ＋ KW » (src/legacy/App.jsx:12344, anlegen passé à tous, src/legacy/App.jsx:5674-5675) créent une semaine par addWeek (src/legacy/App.jsx:2561) puis persistAll (src/legacy/App.jsx:2247-2250) : Keine Berechtigung: Rolle „Fuhrpark“ darf im Bereich „Einsatztabelle“ nicht schreiben (src/lib/torwache.js:80-81)"
+      },
+      {
+       "tor": "planungRepository.writeWeek",
+       "bereich": "plan",
+       "motif": "Même geste, deuxième porte de persistAll (src/legacy/App.jsx:2251-2253) : Keine Berechtigung: Rolle „fuhrpark“ hat kein Schreibrecht „Einsatztabelle“, suivi de « den Plan schreibt die Einsatzplanung » (src/data/repositories/planung.js:603). La semaine s'affiche d'abord (setData optimiste, src/legacy/App.jsx:2566-2572), le toast d'échec suit. Lu, non exécuté."
+      }
+     ],
+     "v3": []
+    },
+    {
+     "view": "bilanz",
+     "label": "Wochenbilanz",
+     "gruppe": "PLANUNG",
+     "komponente": "Bilanz (+ FuelSec pour la section 04)",
+     "datei": "src/legacy/App.jsx",
+     "renderZeile": "src/legacy/App.jsx:5676",
+     "funktionell": true,
+     "befund": "",
+     "kannSchreiben": [],
+     "nurLesen": "Sections 01, 02, 03, 05, 09 et 04 Auto · Kraftstoff (BILANZ_SECS.fuhrpark = socle + 04). La section 04 est rendue sans drole, sans setStammdaten et sans anfragen (src/legacy/App.jsx:11986) : tableau km/Liter/Kosten des seul plan, champs de paramètres jamais montrés.",
+     "verweigert": [],
+     "v3": []
+    },
+    {
+     "view": "postfach",
+     "label": "Baustellen-Postfach",
+     "gruppe": "PLANUNG",
+     "komponente": "BaustellenPostfach",
+     "datei": "src/modules/dateien/components/BaustellenPostfach.jsx",
+     "renderZeile": "src/legacy/App.jsx:5865",
+     "funktionell": true,
+     "befund": "",
+     "kannSchreiben": [
+      {
+       "tor": "lnPostfachRepository.prioritaetSetzen",
+       "was": "Priorität d'un dossier LN changer avec motif (src/modules/ln/components/LnPostfach.jsx:434, 562)"
+      },
+      {
+       "tor": "lnPostfachRepository.kwSchliessen",
+       "was": "Semaine documentaire fermer (src/modules/ln/components/LnPostfach.jsx:385, 1082)"
+      },
+      {
+       "tor": "dokumentAblage.zuordnen",
+       "was": "Baustelle et Leistungszeitraum d'un LN confirmer (src/modules/ln/components/LnPostfach.jsx:355, 603)"
+      },
+      {
+       "tor": "dokumentAblage.freigeben",
+       "was": "Fassung geprüft freigeben (src/modules/ln/components/LnPostfach.jsx:608-615)"
+      },
+      {
+       "tor": "dokumentAblage.akzeptieren",
+       "was": "LN annehmen (src/modules/ln/components/LnPostfach.jsx:628)"
+      },
+      {
+       "tor": "dokumentAblage.papierLnAnlegen",
+       "was": "Papier-Leistungsnachweis anlegen (src/modules/ln/components/LnPostfach.jsx:372, 849-857)"
+      }
+     ],
+     "nurLesen": "Dossier chantier en lecture ; le panneau « Dokument hinzufügen » n'est pas rendu (canLn, canRech, canTank, canFoto tous faux pour fuhrpark, src/modules/dateien/components/BaustellenPostfach.jsx:84-92, 394) et les corbeilles Tankbeleg/LN/Foto sont absentes. Le LN-Postfach intégré reste actif parce que postfachRechte juge sur le seul domaine dateien (src/modules/ln/postfachFile.js:382-400), que fuhrpark possède (src/lib/roles.js:1334-1335).",
+     "verweigert": [
+      {
+       "tor": "dokumentAblage.archivieren",
+       "bereich": "dokument_archivieren",
+       "motif": "Le bouton d'archivage du LN-Postfach est activé par postfachRechte (domaine dateien, src/modules/ln/components/LnPostfach.jsx:644) mais la porte demande dokument_archivieren (master, chefin) : Keine Berechtigung: Rolle „Fuhrpark“ darf im Bereich „Leistungsnachweis archivieren“ nicht schreiben (src/lib/torwache.js:80-81). Lu, non exécuté."
+      }
+     ],
+     "v3": []
+    },
+    {
+     "view": "datencenter",
+     "label": "Datencenter",
+     "gruppe": "PLANUNG",
+     "komponente": "DatencenterView",
+     "datei": "src/modules/datencenter/components/DatencenterView.jsx",
+     "renderZeile": "src/legacy/App.jsx:5861",
+     "funktionell": true,
+     "befund": "",
+     "kannSchreiben": [
+      {
+       "tor": "datencenterRepository.dokumentSetzen",
+       "was": "Pièce renommer, reclasser, retirer ou restaurer dans la couche document (src/modules/datencenter/components/DatencenterView.jsx:241, 245, 345 ; porte gardée par torWache dateien, src/modules/datencenter/repository.js:367)"
+      },
+      {
+       "tor": "datencenterRepository.bearbStatusSetzen",
+       "was": "Poser l'état de traitement d'une pièce par le menu « Stand » (src/modules/datencenter/components/DatencenterView.jsx:316 ; délègue à dateienRepository.statusSetzen)"
+      },
+      {
+       "tor": "dateienRepository.statusEntfernen",
+       "was": "Retirer entièrement l'état de traitement, motif obligatoire (src/modules/datencenter/components/DatencenterView.jsx:278, 308)"
+      },
+      {
+       "tor": "datencenterRepository.unterlageAnfordern",
+       "was": "Réclamer une pièce à son porteur depuis le dialogue Prüfen (src/modules/datencenter/components/DatencenterView.jsx:699)"
+      },
+      {
+       "tor": "dokumentregisterZeigerRepository.vorschlagBestaetigen",
+       "was": "Situationen : confirmer une proposition de Zeiger (src/modules/datencenter/components/DatencenterSituationen.jsx:53)"
+      },
+      {
+       "tor": "dokumentregisterZeigerRepository.vorschlagVerwerfen",
+       "was": "Situationen : rejeter une proposition de Zeiger avec motif (src/modules/datencenter/components/DatencenterSituationen.jsx:67)"
+      },
+      {
+       "tor": "datencenterRepository.einstellungenSpeichern",
+       "was": "Ordre des catégories et tri (src/modules/datencenter/components/DatencenterView.jsx:370-377 ; src/modules/datencenter/hooks.js:174)"
+      }
+     ],
+     "nurLesen": "Trois regards (Dokumente, Dossiers, Situationen), fiche, Nachweis-Paket, recherche texte intégral. « Mein Bereich » de fuhrpark : catégories Fahrzeug-Dokumente et Übergabe-Protokolle (src/modules/datencenter/logic.js:41-42) ; « Ganzes Haus » ouvre le reste sauf les catégories confidentielles.",
+     "verweigert": [],
+     "v3": []
+    },
+    {
+     "view": "msgs",
+     "label": "Mitteilungen",
+     "gruppe": "KOMMUNIKATION",
+     "komponente": "DispoChatFaeden + DispoPosteingang + MsgsView (avec SchwarzesBrett)",
+     "datei": "src/modules/chat/components/DispoChatFaeden.jsx",
+     "renderZeile": "src/legacy/App.jsx:5748",
+     "funktionell": true,
+     "befund": "",
+     "kannSchreiben": [
+      {
+       "tor": "chatRepository.senden",
+       "was": "Répondre dans un fil du courrier de l'Abteilung Fuhrpark (src/modules/chat/components/DispoPosteingang.jsx:37, fil DispoFaden ; chat/logic.js:427-438)"
+      },
+      {
+       "tor": "chatRepository.archivieren",
+       "was": "Fil de l'Abteilung archiver (src/modules/chat/components/DispoPosteingang.jsx:82)"
+      },
+      {
+       "tor": "chatRepository.reaktivieren",
+       "was": "Fil archivé réactiver (src/modules/chat/components/DispoPosteingang.jsx:89)"
+      },
+      {
+       "tor": "chatRepository.alsGelesen",
+       "was": "Marquer un fil comme lu (src/modules/chat/components/DispoChatFaeden.jsx:246)"
+      },
+      {
+       "tor": "notificationsRepository.sendeAlle",
+       "was": "Cloche « Neue Mitteilung » aux Mitarbeiter après un message ou un broadcast (src/legacy/App.jsx:13198-13200, mitteilungNotif)"
+      },
+      {
+       "tor": "anschlaegeRepository.alsGelesen",
+       "was": "Aushang lire et confirmer « gelesen & verstanden » (SchwarzesBrett.jsx, src/modules/anschlaege/hooks.js:157)"
+      }
+     ],
+     "nurLesen": "Trois blocs : fils de chantier de la semaine (Baustellen-Chat, lecture seule : darfDispoChatSchreiben faux, bandeau « Nur Lesen, für das Schreiben im Baustellen-Chat fehlt dir das Recht » src/modules/chat/components/DispoChatFaeden.jsx:303, chat/logic.js:301-307), courrier de l'Abteilung Fuhrpark, Schwarzes Brett et fils Mitarbeiter limités aux thèmes Allgemein et Problem (ROLE_TOPICS, src/lib/roles.js:1028-1030 ; src/legacy/App.jsx:4279). Écrit aussi sans porte tore.json : messages vers les Mitarbeiter par setMsgs (src/legacy/App.jsx:13198, 13213 ; state msgs) et message du jour aux équipes (MatTeamMsg, hors de cet écran).",
+     "verweigert": [],
+     "v3": []
+    },
+    {
+     "view": "todos",
+     "label": "Meine Aufgaben",
+     "gruppe": "MEINE AUFGABEN",
+     "komponente": "AufgabeSchirm + TodoEcke",
+     "datei": "src/modules/todo/components/AufgabeSchirm.jsx",
+     "renderZeile": "src/legacy/App.jsx:6047",
+     "funktionell": true,
+     "befund": "",
+     "kannSchreiben": [
+      {
+       "tor": "koordinationRepository.todoStatus",
+       "was": "Statut d'une tâche poser : in Arbeit, blockiert, erledigt, rouvrir (src/modules/todo/components/TodoEcke.jsx:591-610 ; src/modules/todo/components/AufgabeSchirm.jsx:35)"
+      },
+      {
+       "tor": "koordinationRepository.todoSpeichern",
+       "was": "Tâche perso (selbst) créer, ou reprendre une proposition système (src/modules/todo/components/TodoEcke.jsx:731-751, 804-825)"
+      },
+      {
+       "tor": "koordinationRepository.todoOrganisation",
+       "was": "Proposer une organisation (date, plan) sur une tâche reçue (todo/components/AufgabePanel.jsx)"
+      },
+      {
+       "tor": "koordinationRepository.todoOrganisationAkzeptieren",
+       "was": "Organisation proposée accepter"
+      },
+      {
+       "tor": "koordinationRepository.todoOrganisationZurueckziehen",
+       "was": "Organisation proposée retirer"
+      },
+      {
+       "tor": "koordinationRepository.todoNachricht",
+       "was": "Message sur le fil d'une tâche (src/modules/todo/components/TodoEcke.jsx:612)"
+      },
+      {
+       "tor": "koordinationRepository.todoLoeschen",
+       "was": "Tâche supprimer avec motif (src/modules/todo/components/TodoEcke.jsx:618)"
+      },
+      {
+       "tor": "koordinationRepository.zielRueckmelden",
+       "was": "Rendre compte d'un Ziel du jour ou de la semaine fixé par la direction"
+      },
+      {
+       "tor": "koordinationRepository.berichtSpeichern",
+       "was": "Tagesbericht ou Wochenbericht à la direction (BerichtBox, src/modules/todo/components/TodoEcke.jsx:90-129 ; destinataires fixes GF, Teamleiter, Admin)"
+      },
+      {
+       "tor": "koordinationRepository.berichtAnlageEntfernen",
+       "was": "Pièce jointe d'un de ses Berichte retirer (src/modules/todo/components/TodoEcke.jsx:167)"
+      },
+      {
+       "tor": "todoRepository.aufgabeErinnerungenSenden",
+       "was": "Rappels d'une tâche envoyer (todo/repository.js:97)"
+      }
+     ],
+     "nurLesen": "Mes tâches (assignées, système, selbst) avec compteurs offen/überfällig/kritisch/erledigt, onglets Meine/Heute/Fristen, calendrier, propositions système du profil (todo/logic.js:178-180 VORSCHLAG_ROLLE ; src/modules/todo/components/TodoEcke.jsx:301-345). Aucune proposition système n'est adressée au rôle fuhrpark dans todo/logic.js (rôles servis : lnb, kraftstoff, verwaltung, statistiker, einsatzleiter).",
+     "verweigert": [],
+     "v3": []
+    },
+    {
+     "view": "fahrgemeinschaft",
+     "label": "Fahrgemeinschaft",
+     "gruppe": "UNTERKUNFT & FAHRTEN",
+     "komponente": "FahrgemeinschaftBereich",
+     "datei": "src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx",
+     "renderZeile": "src/legacy/App.jsx:5972",
+     "funktionell": true,
+     "befund": "",
+     "kannSchreiben": [
+      {
+       "tor": "fahrgemeinschaftRepository.anlegen",
+       "was": "Onglet Fahrten : une Fahrt anlegen (Baustelle, Abfahrt, Ziel, Fahrer, Fahrzeug, Plätze) (src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx:196, 232)"
+      },
+      {
+       "tor": "fahrgemeinschaftRepository.aendern",
+       "was": "Fahrer, Fahrzeug, Abfahrtszeit et -ort d'une Fahrt corriger (src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx:186, 434)"
+      },
+      {
+       "tor": "fahrgemeinschaftRepository.einsteigen",
+       "was": "Mitfahrer eintragen (src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx:207, 377)"
+      },
+      {
+       "tor": "fahrgemeinschaftRepository.aussteigen",
+       "was": "Mitfahrer entfernen (src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx:392)"
+      },
+      {
+       "tor": "fahrgemeinschaftRepository.loeschen",
+       "was": "Fahrt löschen vers la corbeille (src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx:428)"
+      },
+      {
+       "tor": "fahrgemeinschaftRepository.wiederherstellen",
+       "was": "Fahrt wiederherstellen avec motif (src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx:96, 487)"
+      },
+      {
+       "tor": "fahrgemeinschaftenRepository.bestaetigen",
+       "was": "Onglet Vorschläge : une Fahrgemeinschaft proposée bestätigen (src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:339)"
+      },
+      {
+       "tor": "fahrgemeinschaftenRepository.ablehnen",
+       "was": "Une Fahrgemeinschaft proposée ablehnen (src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:348)"
+      },
+      {
+       "tor": "fahrgemeinschaftenRepository.durchgefuehrtSetzen",
+       "was": "Fahrgemeinschaft als durchgeführt markieren (src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:445, 519)"
+      },
+      {
+       "tor": "fahrgemeinschaftenRepository.bestaetigungAufheben",
+       "was": "Bestätigung aufheben (src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:456)"
+      },
+      {
+       "tor": "fahrgemeinschaftenRepository.ablehnungAufheben",
+       "was": "Ablehnung aufheben (src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:464)"
+      },
+      {
+       "tor": "fahrgemeinschaftenRepository.statusSetzen",
+       "was": "Statut d'une Fahrgemeinschaft poser (src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:472, 549, 578)"
+      },
+      {
+       "tor": "fahrgemeinschaftenRepository.aktualitaetPruefen",
+       "was": "Aktualität d'une bestätigten Fahrgemeinschaft prüfen après un changement de plan (src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:62)"
+      },
+      {
+       "tor": "fgVorschlagRepository.speichern",
+       "was": "Vorschlag de covoiturage enregistrer (src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:146)"
+      },
+      {
+       "tor": "fgProblemRepository.melden",
+       "was": "Problem d'une Fahrgemeinschaft melden, par exemple Fahrzeug-Problem (src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:137, 446, 548)"
+      },
+      {
+       "tor": "fgProblemRepository.geklaert",
+       "was": "Onglet Probleme : un problème als geklärt markieren (src/modules/fahrgemeinschaft/components/FgProbleme.jsx:33)"
+      },
+      {
+       "tor": "fgProblemRepository.wiederOeffnen",
+       "was": "Un problème klar rouvrir (src/modules/fahrgemeinschaft/components/FgProbleme.jsx:43, 99)"
+      },
+      {
+       "tor": "fgRegelnRepository.setzen",
+       "was": "Onglet Statistik : Regeln der Fahrgemeinschaften régler (src/modules/fahrgemeinschaft/components/FgStatistik.jsx:64)"
+      },
+      {
+       "tor": "notificationsRepository.sendeAlle",
+       "was": "Onglet Nicht optimiert : cloche « Kraftstoff-Anfragen prüfen » au Kraftstoff pour chaque conflit (src/modules/fahrgemeinschaft/components/FgNichtOptimiert.jsx:20)"
+      }
+     ],
+     "nurLesen": "Cinq onglets : Vorschläge, Fahrten (jour choisi), Nicht optimiert, Probleme, Statistik (src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx:264-269) ; les véhicules viennent de useFuhrpark (ligne 41). fahrgemeinschaft compte fuhrpark parmi ses écrivains (src/lib/roles.js:1311), donc tout est ouvert.",
+     "verweigert": [],
+     "v3": []
+    },
+    {
+     "view": "fzliste",
+     "label": "Fahrzeugliste",
+     "gruppe": "FUHRPARK",
+     "komponente": "FuhrparkBereich",
+     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+     "renderZeile": "src/legacy/App.jsx:5965",
+     "funktionell": true,
+     "befund": "",
+     "kannSchreiben": [
+      {
+       "tor": "fuhrparkRepository.speichern",
+       "was": "« ＋ Fahrzeug hinzufügen » et ✎ Bearbeiten : Kennzeichen, Name, Typ, Status (verfügbar, unterwegs, Werkstatt, stillgelegt), Fahrer, TÜV bis, Verbrauch, Notiz (src/modules/fuhrpark/components/FuhrparkBereich.jsx:218-384, 488, 492)"
+      },
+      {
+       "tor": "fuhrparkRepository.loeschen",
+       "was": "🗑 Fahrzeug löschen avec cascade comptée, mot LÖSCHEN et motif (src/modules/fuhrpark/components/FuhrparkBereich.jsx:390-426, 210)"
+      },
+      {
+       "tor": "fuhrparkRepository.einstellungenSpeichern",
+       "was": "Einstellungen Verbrauch (Auto & Bus) pour le calcul du carburant (src/modules/fuhrpark/components/FuhrparkBereich.jsx:102-153, 464)"
+      }
+     ],
+     "nurLesen": "Liste des véhicules (TÜV-Ampel : grün plus de 30 jours, orange 30 jours au plus, rot 7 jours ou expiré), Effizienz-Score par véhicule (FahrzeugKarte, src/modules/fuhrpark/components/FuhrparkBereich.jsx:154-216), section « WAS DER FUHRPARK UNNÖTIG KOSTET » (src/modules/fuhrpark/components/FuhrparkBereich.jsx:450-462), réglages Verbrauch.",
+     "verweigert": [],
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-26/fuhrpark/0",
+      "DREHBUCH-14-TAGE.json#2026-11-30/fuhrpark/10",
+      "DREHBUCH-14-TAGE.json#2026-12-07/fuhrpark/2"
+     ]
+    },
+    {
+     "view": "fzzuord",
+     "label": "Auto ↔ Mitarbeiter",
+     "gruppe": "FUHRPARK",
+     "komponente": "FuhrparkBereich",
+     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+     "renderZeile": "src/legacy/App.jsx:5965",
+     "funktionell": true,
+     "befund": "",
+     "kannSchreiben": [
+      {
+       "tor": "fuhrparkRepository.zuordnen",
+       "was": "Aktueller Fahrer (sofort) d'un véhicule poser ou retirer ; refus si TÜV expiré ou Führerschein non valable (src/modules/fuhrpark/components/FuhrparkBereich.jsx:642-880, 1369)"
+      },
+      {
+       "tor": "fuhrparkRepository.zuordnungPeriodeSpeichern",
+       "was": "➕ Neue Periode (von bis) pour un Fahrer (src/modules/fuhrpark/components/FuhrparkBereich.jsx:1370)"
+      },
+      {
+       "tor": "fuhrparkRepository.zuordnungPeriodeBearbeiten",
+       "was": "✎ bornes d'une période dans la Historie (src/modules/fuhrpark/components/FuhrparkBereich.jsx:1370)"
+      },
+      {
+       "tor": "fuhrparkRepository.zuordnungPeriodeLoeschen",
+       "was": "🗑 période supprimer (src/modules/fuhrpark/components/FuhrparkBereich.jsx:1371)"
+      },
+      {
+       "tor": "fuhrparkRepository.fuehrerscheinSetzen",
+       "was": "Führerschein-Datenbank : numéro, classe, Gültig bis, privatAuto par Mitarbeiter (src/modules/fuhrpark/components/FuhrparkBereich.jsx:881-989, 888)"
+      },
+      {
+       "tor": "fuhrparkRepository.protokollAnlegen",
+       "was": "📝 Übergabe / Rückgabe-Protokoll unterschreiben (km, Tank, Zustand, Signatur) (src/modules/fuhrpark/components/FahrzeugProtokollSheet.jsx:73)"
+      },
+      {
+       "tor": "fuhrparkRepository.fahrzeugDokumentAnlegen",
+       "was": "📥 Papier-Protokoll hochladen dans le Fahrzeugpostfach (src/modules/fuhrpark/components/FuhrparkBereich.jsx:1018)"
+      },
+      {
+       "tor": "fuhrparkRepository.protokollWiderrufen",
+       "was": "↩ Protokoll widerrufen avec motif (src/modules/fuhrpark/components/FuhrparkBereich.jsx:1118)"
+      }
+     ],
+     "nurLesen": "Führerschein-Datenbank, recommandation « WELCHES FAHRZEUG » (src/modules/fuhrpark/components/FuhrparkBereich.jsx:576-640), cartes Zuordnung avec Historie des périodes, liste des Protokolle, QR de véhicule imprimable.",
+     "verweigert": [],
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-26/fuhrpark/0",
+      "DREHBUCH-14-TAGE.json#2026-11-28/fuhrpark/3",
+      "DREHBUCH-14-TAGE.json#2026-11-30/fuhrpark/12"
+     ]
+    },
+    {
+     "view": "fzprotokoll",
+     "label": "Übergabe-Protokolle",
+     "gruppe": "FUHRPARK",
+     "komponente": "FuhrparkBereich",
+     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+     "renderZeile": "src/legacy/App.jsx:5965",
+     "funktionell": true,
+     "befund": "",
+     "kannSchreiben": [
+      {
+       "tor": "fuhrparkRepository.fahrzeugAnfrageErledigen",
+       "was": "FAHRZEUG-ANFRAGEN DER MITARBEITER : ✓ Beantworten (src/modules/fuhrpark/components/FuhrparkBereich.jsx:1178, 1183-1210)"
+      },
+      {
+       "tor": "fuhrparkRepository.protokollAnlegen",
+       "was": "📝 Protokoll unterschreiben par véhicule (src/modules/fuhrpark/components/FahrzeugProtokollSheet.jsx:73 ; bouton src/modules/fuhrpark/components/FuhrparkBereich.jsx:1237, section 1212-1264)"
+      },
+      {
+       "tor": "fuhrparkRepository.fahrzeugDokumentAnlegen",
+       "was": "📥 Papier-Protokoll hochladen (src/modules/fuhrpark/components/FuhrparkBereich.jsx:1018, 1238)"
+      },
+      {
+       "tor": "fuhrparkRepository.protokollWiderrufen",
+       "was": "↩ Protokoll widerrufen, motif obligatoire (src/modules/fuhrpark/components/FuhrparkBereich.jsx:1118, liste 1102-1160)"
+      }
+     ],
+     "nurLesen": "Liste ÜBERGABE / RÜCKGABE-PROTOKOLLE, Fahrzeug-Anfragen offen des Mitarbeiter, Übergabe je Fahrzeug (src/modules/fuhrpark/components/FuhrparkBereich.jsx:1161-1264).",
+     "verweigert": [],
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-26/fuhrpark/0",
+      "DREHBUCH-14-TAGE.json#2026-11-28/fuhrpark/2",
+      "DREHBUCH-14-TAGE.json#2026-11-28/fuhrpark/3",
+      "DREHBUCH-14-TAGE.json#2026-12-03/fuhrpark/0",
+      "DREHBUCH-14-TAGE.json#2026-12-07/fuhrpark/2"
+     ]
+    },
+    {
+     "view": "fzpostfach",
+     "label": "Fahrzeugpostfach",
+     "gruppe": "FUHRPARK",
+     "komponente": "FuhrparkBereich",
+     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+     "renderZeile": "src/legacy/App.jsx:5965",
+     "funktionell": true,
+     "befund": "",
+     "kannSchreiben": [
+      {
+       "tor": "fuhrparkRepository.fahrzeugDokumentAnlegen",
+       "was": "📎 Dokument hochladen par véhicule (Art : Übergabeprotokoll, Fahrzeugschein, Versicherung, TÜV, Rechnung …) (src/modules/fuhrpark/components/FuhrparkBereich.jsx:1018)"
+      },
+      {
+       "tor": "fuhrparkRepository.fahrzeugDokumentLoeschen",
+       "was": "🗑 Dokument entfernen, motif obligatoire (src/modules/fuhrpark/components/FuhrparkBereich.jsx:1042)"
+      }
+     ],
+     "nurLesen": "Postfach par véhicule : tous les documents du véhicule, ouverture 👁 Öffnen (LeseKnopf, ouvert même en lecture seule, src/modules/fuhrpark/components/FuhrparkBereich.jsx:990-1000), téléchargement du dossier (PostfachDownload).",
+     "verweigert": [],
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-28/fuhrpark/1",
+      "DREHBUCH-14-TAGE.json#2026-12-07/fuhrpark/4"
+     ]
+    },
+    {
+     "view": "fzfuehrerschein",
+     "label": "Führerscheine",
+     "gruppe": "FUHRPARK",
+     "komponente": "FuhrparkBereich",
+     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+     "renderZeile": "src/legacy/App.jsx:5965",
+     "funktionell": true,
+     "befund": "",
+     "kannSchreiben": [
+      {
+       "tor": "fuhrparkRepository.fuehrerscheinSetzen",
+       "was": "Führerschein de chaque Mitarbeiter prüfen et erfassen (Nummer, Klasse, Gültig bis) (src/modules/fuhrpark/components/FuhrparkBereich.jsx:888)"
+      }
+     ],
+     "nurLesen": "Tableau Führerschein de tous les Mitarbeiter avec statut et bestand erfasst/gesamt (src/modules/fuhrpark/components/FuhrparkBereich.jsx:881-989).",
+     "verweigert": [],
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-26/fuhrpark/0"
+     ]
+    },
+    {
+     "view": "fzadac",
+     "label": "ADAC",
+     "gruppe": "FUHRPARK",
+     "komponente": "FuhrparkBereich",
+     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+     "renderZeile": "src/legacy/App.jsx:5965",
+     "funktionell": true,
+     "befund": "",
+     "kannSchreiben": [
+      {
+       "tor": "fuhrparkRepository.speichern",
+       "was": "✎ ADAC par véhicule : Häkchen, Nr., Gültig bis (src/modules/fuhrpark/components/FuhrparkBereich.jsx:1305)"
+      },
+      {
+       "tor": "fuhrparkRepository.fahrzeugDokumentAnlegen",
+       "was": "📮 ADAC-Ausweis hochladen dans le Fahrzeugpostfach (src/modules/fuhrpark/components/FuhrparkBereich.jsx:1018 ; artStart adac, 1346)"
+      }
+     ],
+     "nurLesen": "ADAC-SCHUTZ Übersicht : combien de véhicules ont l'ADAC, numéro et validité (src/modules/fuhrpark/components/FuhrparkBereich.jsx:1299-1349).",
+     "verweigert": [],
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-29/fuhrpark/0",
+      "DREHBUCH-14-TAGE.json#2026-12-07/fuhrpark/4"
+     ]
+    },
+    {
+     "view": "fzwartung",
+     "label": "TÜV & Wartung",
+     "gruppe": "FUHRPARK",
+     "komponente": "FuhrparkBereich",
+     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+     "renderZeile": "src/legacy/App.jsx:5965",
+     "funktionell": true,
+     "befund": "",
+     "kannSchreiben": [],
+     "nurLesen": "Écran de lecture : TÜV FÄLLIG / DEMNÄCHST (radar J-60 orange, J-30 rouge ou expiré), ALLE TÜV-TERMINE, WARTUNGEN & TÜV-EREIGNISSE (src/modules/fuhrpark/components/FuhrparkBereich.jsx:1405-1543). Aucune écriture dans ce composant ; les cloches viennent de FuhrparkWaechter (src/modules/fuhrpark/components/FuhrparkWaechter.jsx).",
+     "verweigert": [],
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-30/fuhrpark/11",
+      "DREHBUCH-14-TAGE.json#2026-12-01/fuhrpark/14",
+      "DREHBUCH-14-TAGE.json#2026-12-03/fuhrpark/0",
+      "DREHBUCH-14-TAGE.json#2026-12-03/fuhrpark/1",
+      "DREHBUCH-14-TAGE.json#2026-12-07/fuhrpark/3"
+     ]
+    },
+    {
+     "view": "fzereignis",
+     "label": "Ereignisse",
+     "gruppe": "FUHRPARK",
+     "komponente": "FuhrparkBereich",
+     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+     "renderZeile": "src/legacy/App.jsx:5965",
+     "funktionell": true,
+     "befund": "",
+     "kannSchreiben": [
+      {
+       "tor": "fuhrparkRepository.ereignisSpeichern",
+       "was": "＋ Ereignis (Panne, Unfall, Wartung, TÜV, Sonstiges) avec Kosten et fichier (src/modules/fuhrpark/components/FuhrparkBereich.jsx:1555)"
+      },
+      {
+       "tor": "fuhrparkRepository.ereignisLoeschen",
+       "was": "🗑 Ereignis entfernen (src/modules/fuhrpark/components/FuhrparkBereich.jsx:1577)"
+      },
+      {
+       "tor": "fuhrparkRepository.panneStatusSetzen",
+       "was": "Cycle de la Panne : 💶 Kosten schätzen, Rechnung anhängen, ➡ an die Leitung senden, ✓ Erledigt (src/modules/fuhrpark/components/FuhrparkBereich.jsx:1614, 1628)"
+      }
+     ],
+     "nurLesen": "Liste des Ereignisse avec statut de Panne, pièces jointes, factures (src/modules/fuhrpark/components/FuhrparkBereich.jsx:1544-1745).",
+     "verweigert": [],
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-28/fuhrpark/0",
+      "DREHBUCH-14-TAGE.json#2026-12-01/fuhrpark/0",
+      "DREHBUCH-14-TAGE.json#2026-12-01/fuhrpark/13",
+      "DREHBUCH-14-TAGE.json#2026-12-07/fuhrpark/0",
+      "DREHBUCH-14-TAGE.json#2026-12-01/fuhrpark/14",
+      "DREHBUCH-14-TAGE.json#2026-12-07/fuhrpark/2",
+      "DREHBUCH-14-TAGE.json#2026-12-07/fuhrpark/3"
+     ]
+    },
+    {
+     "view": "fzfahrten",
+     "label": "Fahrten je Fahrzeug",
+     "gruppe": "FUHRPARK",
+     "komponente": "FuhrparkBereich",
+     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+     "renderZeile": "src/legacy/App.jsx:5965",
+     "funktionell": true,
+     "befund": "",
+     "kannSchreiben": [],
+     "nurLesen": "Écran de lecture : FAHRTEN JE FAHRZEUG reconstitués du plan (Einsätze mit Auto) et des Kraftstoff-Anfragen genehmigten, par Tag, Woche, Monat, Alle (src/modules/fuhrpark/components/FuhrparkBereich.jsx:1746-1851). Aucune écriture.",
+     "verweigert": [],
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-29/fuhrpark/1",
+      "DREHBUCH-14-TAGE.json#2026-12-07/fuhrpark/4"
+     ]
+    },
+    {
+     "view": "fzversicherung",
+     "label": "Versicherung",
+     "gruppe": "FUHRPARK",
+     "komponente": "FuhrparkBereich",
+     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+     "renderZeile": "src/legacy/App.jsx:5965",
+     "funktionell": true,
+     "befund": "",
+     "kannSchreiben": [
+      {
+       "tor": "fuhrparkRepository.versicherungSpeichern",
+       "was": "＋ Versicherung et ✎ : Nummer, Zeitraum, Beitrag, Status par véhicule (src/modules/fuhrpark/components/FuhrparkBereich.jsx:1858)"
+      },
+      {
+       "tor": "fuhrparkRepository.versicherungLoeschen",
+       "was": "🗑 Vertrag löschen (src/modules/fuhrpark/components/FuhrparkBereich.jsx:1875)"
+      }
+     ],
+     "nurLesen": "Contrats d'assurance par véhicule (src/modules/fuhrpark/components/FuhrparkBereich.jsx:1852-1904) ; l'entrée est aussi visible pour la Verwaltung (src/lib/roles.js:334-339).",
+     "verweigert": [],
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-29/fuhrpark/3",
+      "DREHBUCH-14-TAGE.json#2026-11-30/fuhrpark/8"
+     ]
+    },
+    {
+     "view": "fzkosten",
+     "label": "Kfz-Kosten",
+     "gruppe": "FUHRPARK",
+     "komponente": "FuhrparkBereich",
+     "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+     "renderZeile": "src/legacy/App.jsx:5965",
+     "funktionell": true,
+     "befund": "",
+     "kannSchreiben": [
+      {
+       "tor": "fuhrparkRepository.kfzKostenSpeichern",
+       "was": "＋ Kfz-Kosten (Steuer, Versicherung, Leasing, Reparatur, Sonstiges) par véhicule et Baustelle (src/modules/fuhrpark/components/FuhrparkBereich.jsx:1914)"
+      },
+      {
+       "tor": "fuhrparkRepository.kfzKostenLoeschen",
+       "was": "🗑 Kostenposition entfernen (src/modules/fuhrpark/components/FuhrparkBereich.jsx:1934)"
+      }
+     ],
+     "nurLesen": "Kfz-Kosten par véhicule : Steuer, Versicherung, Leasing, Reparatur, Sonstiges ; elles alimentent la Statistik et sont visibles pour la Verwaltung (src/modules/fuhrpark/components/FuhrparkBereich.jsx:1905-2022).",
+     "verweigert": [],
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-29/fuhrpark/2",
+      "DREHBUCH-14-TAGE.json#2026-11-30/fuhrpark/0",
+      "DREHBUCH-14-TAGE.json#2026-11-30/fuhrpark/1",
+      "DREHBUCH-14-TAGE.json#2026-11-30/fuhrpark/2",
+      "DREHBUCH-14-TAGE.json#2026-11-30/fuhrpark/3",
+      "DREHBUCH-14-TAGE.json#2026-11-30/fuhrpark/4",
+      "DREHBUCH-14-TAGE.json#2026-11-30/fuhrpark/5",
+      "DREHBUCH-14-TAGE.json#2026-11-30/fuhrpark/6",
+      "DREHBUCH-14-TAGE.json#2026-11-30/fuhrpark/7",
+      "DREHBUCH-14-TAGE.json#2026-12-01/fuhrpark/1",
+      "DREHBUCH-14-TAGE.json#2026-12-01/fuhrpark/2",
+      "DREHBUCH-14-TAGE.json#2026-12-01/fuhrpark/3",
+      "DREHBUCH-14-TAGE.json#2026-12-01/fuhrpark/4",
+      "DREHBUCH-14-TAGE.json#2026-12-01/fuhrpark/5",
+      "DREHBUCH-14-TAGE.json#2026-12-01/fuhrpark/6",
+      "DREHBUCH-14-TAGE.json#2026-12-01/fuhrpark/7",
+      "DREHBUCH-14-TAGE.json#2026-12-01/fuhrpark/8",
+      "DREHBUCH-14-TAGE.json#2026-12-01/fuhrpark/9",
+      "DREHBUCH-14-TAGE.json#2026-12-01/fuhrpark/10",
+      "DREHBUCH-14-TAGE.json#2026-12-01/fuhrpark/11",
+      "DREHBUCH-14-TAGE.json#2026-12-01/fuhrpark/12",
+      "DREHBUCH-14-TAGE.json#2026-12-04/fuhrpark/0",
+      "DREHBUCH-14-TAGE.json#2026-12-07/fuhrpark/1",
+      "DREHBUCH-14-TAGE.json#2026-12-08/fuhrpark/0",
+      "DREHBUCH-14-TAGE.json#2026-11-30/fuhrpark/8"
+     ]
+    },
+    {
+     "view": "abweichungen",
+     "label": "Abweichungen & Maßnahmen",
+     "gruppe": "QUALITÄT",
+     "komponente": "NkRegister",
+     "datei": "src/modules/audit/components/NkRegister.jsx",
+     "renderZeile": "src/legacy/App.jsx:5941",
+     "funktionell": true,
+     "befund": "",
+     "kannSchreiben": [
+      {
+       "tor": "nichtkonformitaetenRepository.erfassen",
+       "was": "« Abweichung erfassen » : une Nichtkonformität signaler (src/modules/audit/components/NkRegister.jsx:216-221 ; domaine nichtkonformitaet_melden ouvert à tous les profils)"
+      },
+      {
+       "tor": "nichtkonformitaetenRepository.erklaerungAbgeben",
+       "was": "Répondre à une Erklärung demandée par le QM (domaine nichtkonformitaet_melden)"
+      }
+     ],
+     "nurLesen": "Registre filtré par nkSichtbarFuer : le profil ne voit que ce qu'il a lui-même signalé (src/modules/audit/components/NkRegister.jsx:146-150 ; audit/rechte.js), filtres offen, Wirksamkeit offen, nicht wirksam, geschlossen, alle.",
+     "verweigert": [
+      {
+       "tor": "nichtkonformitaetenRepository.bewerten",
+       "bereich": "nichtkonformitaet",
+       "motif": "Boutons « Bewerten », « Ursachen festhalten », « Wirksamkeit prüfen », « Erklärung anfordern » rendus désactivés avec l'info-bulle « Dein Profil darf in diesem Bereich nicht schreiben : Nichtkonformitäten bewerten & Maßnahmen (QM-Register) » (src/modules/audit/components/NkRegister.jsx:104-124, 397-429) ; porte : Keine Berechtigung: Rolle „Fuhrpark“ darf im Bereich „Nichtkonformitäten bewerten & Maßnahmen (QM-Register)“ nicht schreiben (src/lib/torwache.js:80-81)"
+      },
+      {
+       "tor": "nichtkonformitaetenRepository.schliessen",
+       "bereich": "nichtkonformitaet_abschluss",
+       "motif": "Bouton « Dossier schließen » / « Wieder öffnen » désactivé avec l'info-bulle de Geste (src/modules/audit/components/NkRegister.jsx:433-439) ; porte : Keine Berechtigung: Rolle „Fuhrpark“ darf im Bereich „Nichtkonformität abschließen“ nicht schreiben (src/lib/torwache.js:80-81)"
+      },
+      {
+       "tor": "nichtkonformitaetenRepository.sofortmassnahme",
+       "bereich": "nichtkonformitaet",
+       "motif": "Bouton « Sofortmaßnahme » désactivé (src/modules/audit/components/NkRegister.jsx:403-405) ; porte : Keine Berechtigung: Rolle „Fuhrpark“ darf im Bereich „Nichtkonformitäten bewerten & Maßnahmen (QM-Register)“ nicht schreiben (src/lib/torwache.js:80-81)"
+      }
+     ],
+     "v3": []
+    },
+    {
+     "view": "dokumentation",
+     "label": "Dokumentation",
+     "gruppe": "PROTOKOLL",
+     "komponente": "DokumentationBereich",
+     "datei": "src/modules/dokumentation/components/DokumentationBereich.jsx",
+     "renderZeile": "src/legacy/App.jsx:5884",
+     "funktionell": true,
+     "befund": "",
+     "kannSchreiben": [
+      {
+       "tor": "dokumentationRepository.erstellen",
+       "was": "Documentation de l'Abteilung Fuhrpark par jour, semaine, mois ou an produire et télécharger (src/modules/dokumentation/components/DokumentationBereich.jsx:142, 166, 180 ; modules/dokumentation/logic.js:192-197, abteilungenFuer)"
+      },
+      {
+       "tor": "dokumentationRepository.senden",
+       "was": "Documentation envoyer à la Geschäftsführung, au Teamleiter ou à l'Administrator (src/modules/dokumentation/components/DokumentationBereich.jsx:188)"
+      },
+      {
+       "tor": "dokumentationRepository.archivMitBelegen",
+       "was": "Documentation archiver avec pièces justificatives en ZIP (src/modules/dokumentation/components/DokumentationBereich.jsx:146)"
+      },
+      {
+       "tor": "dokumentationRepository.postfachArchiv",
+       "was": "Postfach complet archiver (src/modules/dokumentation/components/DokumentationBereich.jsx:453)"
+      }
+     ],
+     "nurLesen": "Choix période/objet, aperçu avant envoi (zusammenstellen), liste des archives de l'Abteilung Fuhrpark. Le réglage des seuils (regelnSpeichern) n'est rendu que pour master et chefin (REGELT_SCHWELLEN, src/modules/dokumentation/components/DokumentationBereich.jsx:61, 86, 314).",
+     "verweigert": [],
+     "v3": []
+    },
+    {
+     "view": "konto",
+     "label": "Mein Konto",
+     "gruppe": "TEAM",
+     "komponente": "KontoView",
+     "datei": "src/legacy/App.jsx",
+     "renderZeile": "src/legacy/App.jsx:6057",
+     "funktionell": true,
+     "befund": "",
+     "kannSchreiben": [],
+     "nurLesen": "« Mein Zugang » : nom, téléphone, anniversaire, photo, changement de mot de passe, changement de profil si plusieurs profils (src/legacy/App.jsx:17244-17300 ; écrit sans porte tore.json : setDispoProfiles, sSet foto, PasswordModal), section BENACHRICHTIGUNGEN (push). Les sections « ANZEIGE » (master) et « TEAM & ROLLEN » (istAdmin) ne sont pas rendues (src/legacy/App.jsx:17525, 17548).",
+     "verweigert": [],
+     "v3": []
+    },
+    {
+     "view": "showroom",
+     "label": "Showroom",
+     "gruppe": "TEAM",
+     "komponente": "ShowroomView",
+     "datei": "src/legacy/App.jsx",
+     "renderZeile": "src/legacy/App.jsx:6061",
+     "funktionell": true,
+     "befund": "",
+     "kannSchreiben": [],
+     "nurLesen": "Fil d'équipe public et messages privés entre accès Dispo : publier, répondre, épingler ses propres posts, messages privés par personne ou par fonction (src/legacy/App.jsx:17623-17700). Écrit sans porte tore.json (setShowroom, setDispoMsgs). Le vidage du fil et la gestion des posts d'autrui sont réservés à istAdmin (canManage).",
+     "verweigert": [],
+     "v3": []
+    }
+   ],
+   "ohneMenue": [],
+   "tore": {
+    "offen": 160,
+    "zu": 323,
+    "ohneWache": 19,
+    "unaufgeloest": 0
+   },
+   "funktionen": [
+    {
+     "szenario": "BE|fuhrpark|fuhrpark-fahrzeug-anlegen",
+     "funktion": "Fahrzeugliste › ＋ Fahrzeug hinzufügen / ✎ Bearbeiten",
+     "result": "PASS",
+     "anker": "fuhrpark-fahrzeug-anlegen",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|fuhrpark|fuhrpark-fahrzeug-loeschen",
+     "funktion": "Fahrzeugliste › 🗑 Löschen",
+     "result": "PASS",
+     "anker": "fuhrpark-fahrzeug-loeschen",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|fuhrpark|fuhrpark-verbrauch-einstellungen",
+     "funktion": "Fahrzeugliste › EINSTELLUNGEN — Verbrauch (Auto & Bus)",
+     "result": "PASS",
+     "anker": "fuhrpark-verbrauch-einstellungen",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|fuhrpark|fuhrpark-unnoetige-kosten",
+     "funktion": "Fahrzeugliste › WAS DER FUHRPARK UNNÖTIG KOSTET",
+     "result": "PASS",
+     "anker": "fuhrpark-unnoetige-kosten",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|fuhrpark|fuhrpark-fuehrerschein-datenbank",
+     "funktion": "Zuordnung › FÜHRERSCHEIN-DATENBANK",
+     "result": "PASS",
+     "anker": "fuhrpark-fuehrerschein-datenbank",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|fuhrpark|fuhrpark-welches-fahrzeug",
+     "funktion": "Zuordnung › WELCHES FAHRZEUG (recommandation)",
+     "result": "PASS",
+     "anker": "fuhrpark-welches-fahrzeug",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|fuhrpark|fuhrpark-zuordnen-sofort",
+     "funktion": "Zuordnung › Aktueller Fahrer (sofort)",
+     "result": "PASS",
+     "anker": "fuhrpark-zuordnen-sofort",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|fuhrpark|fuhrpark-zuordnen-periode",
+     "funktion": "Zuordnung › ➕ Neue Periode (von–bis)",
+     "result": "PASS",
+     "anker": "fuhrpark-zuordnen-periode",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|fuhrpark|fuhrpark-periode-bearbeiten",
+     "funktion": "Zuordnung › Historie › ✎ Periode bearbeiten",
+     "result": "PASS",
+     "anker": "fuhrpark-periode-bearbeiten",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|fuhrpark|fuhrpark-periode-loeschen",
+     "funktion": "Zuordnung › Historie › 🗑 Periode löschen",
+     "result": "PASS",
+     "anker": "fuhrpark-periode-loeschen",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|fuhrpark|fuhrpark-protokoll-unterschreiben",
+     "funktion": "Zuordnung / Übergabe-Protokolle › 📝 Übergabe / Rückgabe-Protokoll unterschreiben",
+     "result": "PASS",
+     "anker": "fuhrpark-protokoll-unterschreiben",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|fuhrpark|fuhrpark-protokoll-papier-hochladen",
+     "funktion": "Zuordnung / Übergabe-Protokolle › 📥 Papier-Protokoll hochladen",
+     "result": "PASS",
+     "anker": "fuhrpark-protokoll-papier-hochladen",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|fuhrpark|fuhrpark-qr-drucken",
+     "funktion": "Zuordnung / Übergabe-Protokolle › 🖨 Fahrzeug-QR drucken",
+     "result": "PASS",
+     "anker": "fuhrpark-qr-drucken",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|fuhrpark|fuhrpark-anfrage-beantworten",
+     "funktion": "Übergabe-Protokolle › FAHRZEUG-ANFRAGEN DER MITARBEITER › ✓ Beantworten",
+     "result": "PASS",
+     "anker": "fuhrpark-anfrage-beantworten",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|fuhrpark|fuhrpark-protokoll-widerrufen",
+     "funktion": "Übergabe-Protokolle › ↩ Protokoll widerrufen",
+     "result": "PASS",
+     "anker": "fuhrpark-protokoll-widerrufen",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|fuhrpark|fuhrpark-postfach-hochladen",
+     "funktion": "Fahrzeugpostfach › 📎 Dokument hochladen",
+     "result": "PASS",
+     "anker": "fuhrpark-postfach-hochladen",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|fuhrpark|fuhrpark-postfach-oeffnen",
+     "funktion": "Fahrzeugpostfach › 👁 Öffnen",
+     "result": "PASS",
+     "anker": "fuhrpark-postfach-oeffnen",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|fuhrpark|fuhrpark-postfach-loeschen",
+     "funktion": "Fahrzeugpostfach › 🗑 Dokument entfernen",
+     "result": "PASS",
+     "anker": "fuhrpark-postfach-loeschen",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|fuhrpark|fuhrpark-adac-bearbeiten",
+     "funktion": "ADAC › ✎ Bearbeiten",
+     "result": "PASS",
+     "anker": "fuhrpark-adac-bearbeiten",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|fuhrpark|fuhrpark-adac-postfach",
+     "funktion": "ADAC › 📮 ADAC-Ausweis hochladen",
+     "result": "PASS",
+     "anker": "fuhrpark-adac-postfach",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|fuhrpark|fuhrpark-tuev-radar",
+     "funktion": "TÜV & Wartung › TÜV FÄLLIG / DEMNÄCHST (radar)",
+     "result": "PASS",
+     "anker": "fuhrpark-tuev-radar",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|fuhrpark|fuhrpark-tuev-waechter",
+     "funktion": "TÜV & Wartung › cloches automatiques (FuhrparkWaechter)",
+     "result": "PASS",
+     "anker": "fuhrpark-tuev-waechter",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|fuhrpark|fuhrpark-ereignis-anlegen",
+     "funktion": "Ereignisse › ＋ Ereignis (Panne/Unfall/Wartung/TÜV/Sonstiges)",
+     "result": "PASS",
+     "anker": "fuhrpark-ereignis-anlegen",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|fuhrpark|fuhrpark-ereignis-loeschen",
+     "funktion": "Ereignisse › 🗑 Ereignis entfernen",
+     "result": "PASS",
+     "anker": "fuhrpark-ereignis-loeschen",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|fuhrpark|fuhrpark-panne-schaetzen",
+     "funktion": "Ereignisse › 💶 Kosten schätzen (cycle Panne)",
+     "result": "PASS",
+     "anker": "fuhrpark-panne-schaetzen",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|fuhrpark|fuhrpark-panne-leitung",
+     "funktion": "Ereignisse › ➡ Rechnung an die Leitung senden",
+     "result": "PASS",
+     "anker": "fuhrpark-panne-leitung",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|fuhrpark|fuhrpark-panne-erledigt",
+     "funktion": "Ereignisse › ✓ Erledigt (Panne réparée)",
+     "result": "PASS",
+     "anker": "fuhrpark-panne-erledigt",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|fuhrpark|fuhrpark-fahrten",
+     "funktion": "Fahrten je Fahrzeug (Tag/Woche/Monat/Alle)",
+     "result": "PASS",
+     "anker": "fuhrpark-fahrten",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|fuhrpark|fuhrpark-versicherung-anlegen",
+     "funktion": "Versicherung › ＋ Versicherung / ✎ Bearbeiten",
+     "result": "PASS",
+     "anker": "fuhrpark-versicherung-anlegen",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|fuhrpark|fuhrpark-versicherung-loeschen",
+     "funktion": "Versicherung › 🗑 Vertrag löschen",
+     "result": "PASS",
+     "anker": "fuhrpark-versicherung-loeschen",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|fuhrpark|fuhrpark-kfzkosten-erfassen",
+     "funktion": "Kfz-Kosten › ＋ Kfz-Kosten",
+     "result": "PASS",
+     "anker": "fuhrpark-kfzkosten-erfassen",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|fuhrpark|fuhrpark-kfzkosten-loeschen",
+     "funktion": "Kfz-Kosten › 🗑 Kostenposition entfernen",
+     "result": "PASS",
+     "anker": "fuhrpark-kfzkosten-loeschen",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|fuhrpark|fuhrpark-panne-melden-ma",
+     "funktion": "(côté Mitarbeiter) Mein Fahrzeug › ⚠ Panne melden",
+     "result": "PASS",
+     "anker": "fuhrpark-panne-melden-ma",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|fuhrpark|fuhrpark-anfrage-ma",
+     "funktion": "(côté Mitarbeiter) Mein Fahrzeug › 🙋 Fahrzeug anfragen",
+     "result": "PASS",
+     "anker": "fuhrpark-anfrage-ma",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|fuhrpark|fuhrpark-qr-selfservice-ma",
+     "funktion": "(côté Mitarbeiter) QR self-service › Übernahme / Rückgabe sans Manager",
+     "result": "PASS",
+     "anker": "fuhrpark-qr-selfservice-ma",
+     "schirm": null,
+     "datei": null
+    }
+   ],
+   "aufgaben": [
+    {
+     "id": "fuhrpark:tag:glocke-zu-erledigen",
+     "takt": "tag",
+     "titel": "Cloche et Kompass chaque matin : traiter « Zu erledigen » (Fahrzeug-Anfrage, Panne gemeldet, Protokoll prüfen, TÜV läuft ab ou ABGELAUFEN, Fahrzeug-Problem d'une Fahrgemeinschaft)",
+     "view": "lage",
+     "tore": [],
+     "beleg": "src/modules/fuhrpark/repository.js:1058, 1176, 1254, 1291, 1304 ; src/modules/fuhrpark/components/FuhrparkWaechter.jsx:32-45 ; src/modules/fahrgemeinschaft/repository.js:1332 ; src/modules/notifications/logic.js:216-243",
+     "quelle": "app",
+     "v3": []
+    },
+    {
+     "id": "fuhrpark:tag:fahrzeug-anfragen",
+     "takt": "tag",
+     "titel": "Fahrzeug-Anfragen des Mitarbeiter beantworter (ein Auto verlangt) et noter la réponse",
+     "view": "fzprotokoll",
+     "tore": [
+      "fuhrparkRepository.fahrzeugAnfrageErledigen"
+     ],
+     "beleg": "src/modules/fuhrpark/components/FuhrparkBereich.jsx:1178, 1183-1210 ; src/modules/fuhrpark/repository.js:1058 ; cahier §11 Fuhrpark 16",
+     "quelle": "v3",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-28/fuhrpark/2",
+      "DREHBUCH-14-TAGE.json#2026-12-03/fuhrpark/0"
+     ]
+    },
+    {
+     "id": "fuhrpark:tag:zuordnung",
+     "takt": "tag",
+     "titel": "Véhicule affecter à un Fahrer avant la Schicht : Aktueller Fahrer (sofort) ou Neue Periode (von bis), en respectant les refus TÜV expiré et Führerschein non valable",
+     "view": "fzzuord",
+     "tore": [
+      "fuhrparkRepository.zuordnen",
+      "fuhrparkRepository.zuordnungPeriodeSpeichern"
+     ],
+     "beleg": "src/modules/fuhrpark/components/FuhrparkBereich.jsx:642-880, 1369-1371 ; src/modules/fuhrpark/logic.js:318, 349 (chevauchement) ; cahier §11 Fuhrpark 5 à 8",
+     "quelle": "v3",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-26/fuhrpark/0",
+      "DREHBUCH-14-TAGE.json#2026-11-28/fuhrpark/3",
+      "DREHBUCH-14-TAGE.json#2026-11-30/fuhrpark/12"
+     ]
+    },
+    {
+     "id": "fuhrpark:tag:uebergabe-protokoll",
+     "takt": "tag",
+     "titel": "Übergabe et Rückgabe d'un véhicule consigner dans un Protokoll signé (km, Tank, Zustand, Unterschrift) ; contrôler les Protokolle pris en libre-service par QR (cloche « Protokoll prüfen »)",
+     "view": "fzprotokoll",
+     "tore": [
+      "fuhrparkRepository.protokollAnlegen",
+      "fuhrparkRepository.fahrzeugDokumentAnlegen",
+      "fuhrparkRepository.protokollWiderrufen"
+     ],
+     "beleg": "src/modules/fuhrpark/components/FahrzeugProtokollSheet.jsx:73 ; src/modules/fuhrpark/components/FuhrparkBereich.jsx:1102-1160, 1212-1264 ; src/modules/fuhrpark/repository.js:1176 ; cahier §11 Fuhrpark 9 à 15",
+     "quelle": "v3",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-26/fuhrpark/0",
+      "DREHBUCH-14-TAGE.json#2026-11-28/fuhrpark/2",
+      "DREHBUCH-14-TAGE.json#2026-11-28/fuhrpark/3",
+      "DREHBUCH-14-TAGE.json#2026-12-07/fuhrpark/2"
+     ]
+    },
+    {
+     "id": "fuhrpark:tag:panne",
+     "takt": "tag",
+     "titel": "Une Panne gemeldet traiter de bout en bout : Ereignis, Kosten schätzen, Rechnung anhängen, an die Leitung senden, ✓ Erledigt (le Mitarbeiter et l'Einsatzleitung sont prévenus)",
+     "view": "fzereignis",
+     "tore": [
+      "fuhrparkRepository.ereignisSpeichern",
+      "fuhrparkRepository.panneStatusSetzen"
+     ],
+     "beleg": "src/modules/fuhrpark/components/FuhrparkBereich.jsx:1555, 1614, 1628 ; src/modules/fuhrpark/repository.js:1291-1385 ; cahier §11 Fuhrpark 17 à 22",
+     "quelle": "v3",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-28/fuhrpark/0",
+      "DREHBUCH-14-TAGE.json#2026-12-01/fuhrpark/0",
+      "DREHBUCH-14-TAGE.json#2026-12-01/fuhrpark/13",
+      "DREHBUCH-14-TAGE.json#2026-12-01/fuhrpark/14"
+     ]
+    },
+    {
+     "id": "fuhrpark:tag:tuev-radar",
+     "takt": "tag",
+     "titel": "TÜV-Radar prüfen (J-60 orange, J-30 rouge ou abgelaufen) et planifier les Nachuntersuchungen ; un véhicule au TÜV expiré ne peut ni recevoir de Fahrer ni de Kraftstoff-Anfrage",
+     "view": "fzwartung",
+     "tore": [],
+     "beleg": "src/modules/fuhrpark/components/FuhrparkBereich.jsx:1405-1543 ; src/modules/fuhrpark/components/FuhrparkWaechter.jsx:32-60 ; src/lib/entscheidungen.js:709 ; src/modules/kraftstoff/repository.js:474 ; cahier §11 Fuhrpark 5",
+     "quelle": "v3",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-30/fuhrpark/11",
+      "DREHBUCH-14-TAGE.json#2026-12-03/fuhrpark/0",
+      "DREHBUCH-14-TAGE.json#2026-12-03/fuhrpark/1"
+     ]
+    },
+    {
+     "id": "fuhrpark:tag:fuehrerschein",
+     "takt": "tag",
+     "titel": "Führerschein-Datenbank à jour : permis de chaque conducteur planifié (numéro, classe, validité) ; un permis expiré bloque l'affectation et alimente la règle du Kompass",
+     "view": "fzfuehrerschein",
+     "tore": [
+      "fuhrparkRepository.fuehrerscheinSetzen"
+     ],
+     "beleg": "src/modules/fuhrpark/components/FuhrparkBereich.jsx:881-989, 888 ; src/lib/entscheidungen.js:723 ; src/modules/fuhrpark/logic.js:702 (FS_KLASSEN) ; cahier §11 Fuhrpark 3 et 4",
+     "quelle": "v3",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-26/fuhrpark/0",
+      "DREHBUCH-14-TAGE.json#2026-11-28/fuhrpark/3",
+      "DREHBUCH-14-TAGE.json#2026-11-30/fuhrpark/12"
+     ]
+    },
+    {
+     "id": "fuhrpark:tag:fahrgemeinschaft-fahrzeug",
+     "takt": "tag",
+     "titel": "Fahrgemeinschaften : véhicule et conducteur confirmer, problèmes de Fahrzeug (Fahrzeug-Problem) clarifier, Fahrten du jour corriger",
+     "view": "fahrgemeinschaft",
+     "tore": [
+      "fahrgemeinschaftenRepository.bestaetigen",
+      "fahrgemeinschaftRepository.aendern",
+      "fgProblemRepository.geklaert"
+     ],
+     "beleg": "src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:339 ; src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx:186, 434 ; src/modules/fahrgemeinschaft/components/FgProbleme.jsx:33 ; src/modules/fahrgemeinschaft/repository.js:1332",
+     "quelle": "app",
+     "v3": []
+    },
+    {
+     "id": "fuhrpark:woche:wartung-ereignis",
+     "takt": "woche",
+     "titel": "Wartung ou TÜV-Nachuntersuchung comme Ereignis enregistrer (Kosten, Anhang) et rendre le véhicule disponible le jour même",
+     "view": "fzereignis",
+     "tore": [
+      "fuhrparkRepository.ereignisSpeichern"
+     ],
+     "beleg": "src/modules/fuhrpark/components/FuhrparkBereich.jsx:1555 ; src/modules/fuhrpark/repository.js:1379-1385 (Fahrzeug wieder verfügbar)",
+     "quelle": "v3",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-12-07/fuhrpark/0",
+      "DREHBUCH-14-TAGE.json#2026-12-07/fuhrpark/2",
+      "DREHBUCH-14-TAGE.json#2026-12-07/fuhrpark/3"
+     ]
+    },
+    {
+     "id": "fuhrpark:woche:fahrten-abgleich",
+     "takt": "woche",
+     "titel": "Fahrten je Fahrzeug de la semaine rapprocher du plan (Einsätze mit Auto) et des Kraftstoff-Anfragen genehmigten",
+     "view": "fzfahrten",
+     "tore": [],
+     "beleg": "src/modules/fuhrpark/components/FuhrparkBereich.jsx:1746-1851 ; cahier §11 Fuhrpark 12",
+     "quelle": "v3",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-29/fuhrpark/1",
+      "DREHBUCH-14-TAGE.json#2026-12-07/fuhrpark/4"
+     ]
+    },
+    {
+     "id": "fuhrpark:woche:fahrzeugpostfach",
+     "takt": "woche",
+     "titel": "Fahrzeugpostfach pflegen : Fahrzeugschein, Versicherung, TÜV-Bericht, Rechnungen et Protokolle par véhicule déposer ou retirer",
+     "view": "fzpostfach",
+     "tore": [
+      "fuhrparkRepository.fahrzeugDokumentAnlegen",
+      "fuhrparkRepository.fahrzeugDokumentLoeschen"
+     ],
+     "beleg": "src/modules/fuhrpark/components/FuhrparkBereich.jsx:1002-1100 (1018, 1042), 1265-1298",
+     "quelle": "v3",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-28/fuhrpark/1",
+      "DREHBUCH-14-TAGE.json#2026-12-07/fuhrpark/4"
+     ]
+    },
+    {
+     "id": "fuhrpark:woche:effizienz-kosten",
+     "takt": "woche",
+     "titel": "Efficacité par véhicule et « Was der Fuhrpark unnötig kostet » lire, décider stilllegen, rendre ou regrouper",
+     "view": "fzliste",
+     "tore": [],
+     "beleg": "src/modules/fuhrpark/components/FuhrparkBereich.jsx:154-216, 450-462 ; src/modules/fuhrpark/effizienz.js ; cahier §11 Fuhrpark 25",
+     "quelle": "v3",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-30/fuhrpark/10",
+      "DREHBUCH-14-TAGE.json#2026-12-07/fuhrpark/2"
+     ]
+    },
+    {
+     "id": "fuhrpark:monat:kfz-kosten",
+     "takt": "monat",
+     "titel": "Kfz-Kosten du mois enregistrer par véhicule et Baustelle : Steuer, Versicherung, Leasing, Reparaturen, Sonstiges (4.910 € attendus au cahier)",
+     "view": "fzkosten",
+     "tore": [
+      "fuhrparkRepository.kfzKostenSpeichern",
+      "fuhrparkRepository.kfzKostenLoeschen"
+     ],
+     "beleg": "src/modules/fuhrpark/components/FuhrparkBereich.jsx:1905-2022 (1914, 1934) ; cahier §5 M (tableau Fuhrpark 4.910 €), §16 BE (ligne Fuhrpark Kfz-Kosten erfassen)",
+     "quelle": "v3",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-29/fuhrpark/2",
+      "DREHBUCH-14-TAGE.json#2026-11-30/fuhrpark/0",
+      "DREHBUCH-14-TAGE.json#2026-11-30/fuhrpark/1",
+      "DREHBUCH-14-TAGE.json#2026-11-30/fuhrpark/2",
+      "DREHBUCH-14-TAGE.json#2026-11-30/fuhrpark/3",
+      "DREHBUCH-14-TAGE.json#2026-11-30/fuhrpark/4",
+      "DREHBUCH-14-TAGE.json#2026-11-30/fuhrpark/5",
+      "DREHBUCH-14-TAGE.json#2026-11-30/fuhrpark/6",
+      "DREHBUCH-14-TAGE.json#2026-11-30/fuhrpark/7",
+      "DREHBUCH-14-TAGE.json#2026-11-30/fuhrpark/8",
+      "DREHBUCH-14-TAGE.json#2026-12-01/fuhrpark/1",
+      "DREHBUCH-14-TAGE.json#2026-12-01/fuhrpark/2",
+      "DREHBUCH-14-TAGE.json#2026-12-01/fuhrpark/3",
+      "DREHBUCH-14-TAGE.json#2026-12-01/fuhrpark/4",
+      "DREHBUCH-14-TAGE.json#2026-12-01/fuhrpark/5",
+      "DREHBUCH-14-TAGE.json#2026-12-01/fuhrpark/6",
+      "DREHBUCH-14-TAGE.json#2026-12-01/fuhrpark/7",
+      "DREHBUCH-14-TAGE.json#2026-12-01/fuhrpark/8",
+      "DREHBUCH-14-TAGE.json#2026-12-01/fuhrpark/9",
+      "DREHBUCH-14-TAGE.json#2026-12-01/fuhrpark/10",
+      "DREHBUCH-14-TAGE.json#2026-12-01/fuhrpark/11",
+      "DREHBUCH-14-TAGE.json#2026-12-01/fuhrpark/12",
+      "DREHBUCH-14-TAGE.json#2026-12-04/fuhrpark/0",
+      "DREHBUCH-14-TAGE.json#2026-12-07/fuhrpark/1",
+      "DREHBUCH-14-TAGE.json#2026-12-08/fuhrpark/0"
+     ]
+    },
+    {
+     "id": "fuhrpark:monat:versicherung",
+     "takt": "monat",
+     "titel": "Versicherungsverträge pflegen : Nummer, Zeitraum, Beitrag, Status par véhicule",
+     "view": "fzversicherung",
+     "tore": [
+      "fuhrparkRepository.versicherungSpeichern",
+      "fuhrparkRepository.versicherungLoeschen"
+     ],
+     "beleg": "src/modules/fuhrpark/components/FuhrparkBereich.jsx:1852-1904 (1858, 1875) ; cahier §11 Fuhrpark 24",
+     "quelle": "v3",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-29/fuhrpark/3",
+      "DREHBUCH-14-TAGE.json#2026-11-30/fuhrpark/8"
+     ]
+    },
+    {
+     "id": "fuhrpark:monat:adac",
+     "takt": "monat",
+     "titel": "ADAC-Schutz tenir : quels véhicules l'ont, numéro et validité, Ausweis déposé dans le Fahrzeugpostfach",
+     "view": "fzadac",
+     "tore": [
+      "fuhrparkRepository.speichern",
+      "fuhrparkRepository.fahrzeugDokumentAnlegen"
+     ],
+     "beleg": "src/modules/fuhrpark/components/FuhrparkBereich.jsx:1299-1349 (1305, 1346)",
+     "quelle": "v3",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-29/fuhrpark/0",
+      "DREHBUCH-14-TAGE.json#2026-12-07/fuhrpark/4"
+     ]
+    },
+    {
+     "id": "fuhrpark:monat:fahrzeugbestand",
+     "takt": "monat",
+     "titel": "Fahrzeugbestand pflegen : véhicule ajouter, modifier (Status verfügbar, unterwegs, Werkstatt, stillgelegt), supprimer avec cascade, Verbrauch Auto et Bus régler, QR de véhicule imprimer",
+     "view": "fzliste",
+     "tore": [
+      "fuhrparkRepository.speichern",
+      "fuhrparkRepository.loeschen",
+      "fuhrparkRepository.einstellungenSpeichern"
+     ],
+     "beleg": "src/modules/fuhrpark/components/FuhrparkBereich.jsx:102-153, 218-426, 464, 488, 1379-1381 ; cahier §11 Fuhrpark 1 et 2",
+     "quelle": "v3",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-28/fuhrpark/3",
+      "DREHBUCH-14-TAGE.json#2026-11-30/fuhrpark/10"
+     ]
+    },
+    {
+     "id": "fuhrpark:monat:abschluss-vorbereiten",
+     "takt": "monat",
+     "titel": "Avant la clôture du mois : Kfz-Kosten, Pannen et Ereignisse du mois saisir et solder, car le mois clos refuse toute écriture datée dans le mois",
+     "view": "fzkosten",
+     "tore": [],
+     "beleg": "src/modules/fuhrpark/repository.js:140-150 (monatsWache), 1217 ; cahier §14 AV (Fuhrpark parmi les corrections refusées) et §16 BG",
+     "quelle": "cahier",
+     "v3": []
+    },
+    {
+     "id": "fuhrpark:tag:meine-aufgaben",
+     "takt": "tag",
+     "titel": "Meine Aufgaben ouvrir chaque matin : tâches assignées par la direction (dont les Ziele du jour), tâches système et tâches perso, statut in Arbeit ou erledigt, rendre compte des Ziele",
+     "view": "todos",
+     "tore": [
+      "koordinationRepository.todoStatus",
+      "koordinationRepository.zielRueckmelden",
+      "koordinationRepository.todoSpeichern"
+     ],
+     "beleg": "src/modules/todo/components/AufgabeSchirm.jsx:23-40 ; src/modules/todo/components/TodoEcke.jsx:591-610, 731-751 ; cahier §7 (tableau des Ziele, workflow Aufgabe)",
+     "quelle": "cahier",
+     "v3": []
+    },
+    {
+     "id": "fuhrpark:tag:tagesbericht",
+     "takt": "tag",
+     "titel": "Tagesbericht de l'Abteilung Fuhrpark envoyer à la direction (GF, Teamleiter, Admin), en fin de journée",
+     "view": "todos",
+     "tore": [
+      "koordinationRepository.berichtSpeichern"
+     ],
+     "beleg": "src/modules/todo/components/TodoEcke.jsx:90-129 (BerichtBox), 186-232 (BerichtFormular, choix Tagesbericht ou Wochenbericht) ; cahier §13 AO",
+     "quelle": "cahier",
+     "v3": []
+    },
+    {
+     "id": "fuhrpark:woche:wochenbericht",
+     "takt": "woche",
+     "titel": "Wochenbericht de l'Abteilung Fuhrpark envoyer à la direction (KW, date ancrée sur le lundi)",
+     "view": "todos",
+     "tore": [
+      "koordinationRepository.berichtSpeichern"
+     ],
+     "beleg": "src/modules/todo/components/TodoEcke.jsx:63-90, 186-232 ; cahier §13 AO (trois Wochenberichte KW 39, 40, 41)",
+     "quelle": "cahier",
+     "v3": []
+    },
+    {
+     "id": "fuhrpark:monat:dokumentation",
+     "takt": "monat",
+     "titel": "Documentation mensuelle de l'Abteilung Fuhrpark produire (PDF, ZIP avec pièces), l'envoyer à la Geschäftsführung ou au Teamleiter et l'archiver",
+     "view": "dokumentation",
+     "tore": [
+      "dokumentationRepository.erstellen",
+      "dokumentationRepository.senden",
+      "dokumentationRepository.archivMitBelegen"
+     ],
+     "beleg": "src/modules/dokumentation/components/DokumentationBereich.jsx:142-188 ; src/modules/dokumentation/logic.js:192-197 (abteilungenFuer)",
+     "quelle": "app",
+     "v3": []
+    },
+    {
+     "id": "fuhrpark:monat:abweichung-melden",
+     "takt": "monat",
+     "titel": "Une anomalie constatée dans le domaine Fuhrpark signaler comme Abweichung (Nichtkonformität) et suivre son sort dans le registre",
+     "view": "abweichungen",
+     "tore": [
+      "nichtkonformitaetenRepository.erfassen",
+      "nichtkonformitaetenRepository.erklaerungAbgeben"
+     ],
+     "beleg": "src/modules/audit/components/NkRegister.jsx:216-221 ; src/lib/roles.js:1655 (domaine ouvert à tous les profils)",
+     "quelle": "app",
+     "v3": []
+    }
+   ],
+   "nichtGetragen": [],
+   "zuErledigen": {
+    "geliefert": [
+     {
+      "box": "Cloche, section « Zu erledigen »",
+      "wo": "Cloche de la maison (NotificationCenter)",
+      "beleg": "src/modules/notifications/components/NotificationCenter.jsx:467 ; src/modules/notifications/logic.js:216-243",
+      "was": "Cloches adressées à dispo:fuhrpark en priorité hoch, wichtig ou kritisch : Fahrzeug-Anfrage (src/modules/fuhrpark/repository.js:1058), Panne gemeldet (1291, 1304), Protokoll prüfen pour une prise en libre-service par QR (1176) et Protokoll widerrufen (1254), TÜV läuft ab en trois étages 60, 30 et 7 jours (src/modules/fuhrpark/components/FuhrparkWaechter.jsx:32-45), Kraftstoff-Anfrage abgelehnt TÜV abgelaufen (src/modules/kraftstoff/repository.js:474), Fahrzeug-Problem in Fahrgemeinschaft (src/modules/fahrgemeinschaft/repository.js:1332)."
+     },
+     {
+      "box": "Pastilles du menu et Kompass",
+      "wo": "Menü TÜV & Wartung, Führerscheine, entrée Lage",
+      "beleg": "src/lib/entscheidungen.js:709 (fahrzeug_tuev_laeuft_ab vers fzwartung), :723 (fuehrerschein_laeuft_ab vers fzfuehrerschein), :1268",
+      "was": "TÜV d'un véhicule en service qui expire dans 30 jours ou est abgelaufen ; Führerschein non valable d'un conducteur planifié."
+     },
+     {
+      "box": "FAHRZEUG-ANFRAGEN DER MITARBEITER",
+      "wo": "Entrée Übergabe-Protokolle",
+      "beleg": "src/modules/fuhrpark/components/FuhrparkBereich.jsx:1183-1210",
+      "was": "Liste des demandes de véhicule des Mitarbeiter, à beantworten."
+     },
+     {
+      "box": "TÜV FÄLLIG / DEMNÄCHST",
+      "wo": "Entrée TÜV & Wartung",
+      "beleg": "src/modules/fuhrpark/components/FuhrparkBereich.jsx:1444-1470",
+      "was": "Véhicules dans la fenêtre J-60 / J-30 ou abgelaufen."
+     },
+     {
+      "box": "Fahrzeugpostfach",
+      "wo": "Entrée fzpostfach",
+      "beleg": "src/modules/fuhrpark/components/FuhrparkBereich.jsx:1265-1298",
+      "was": "Dossier documentaire par véhicule (déposer, ouvrir, retirer) avec nombre de documents ; ce n'est PAS une liste « à traiter » : aucun filtre de pièces manquantes ou à valider."
+     },
+     {
+      "box": "Meine Aufgaben",
+      "wo": "Entrée todos",
+      "beleg": "src/modules/todo/components/AufgabeSchirm.jsx:23-40 ; src/modules/todo/components/TodoEcke.jsx:679",
+      "was": "Tâches assignées par la direction et tâches perso. Aucune proposition système n'est adressée au rôle fuhrpark dans TodoEcke (src/modules/todo/logic.js:178-180)."
+     },
+     {
+      "box": "Posteingang de l'Abteilung Fuhrpark",
+      "wo": "Entrée msgs (DispoPosteingang)",
+      "beleg": "src/modules/chat/components/DispoPosteingang.jsx:37-60 ; src/modules/chat/logic.js:432",
+      "was": "Fils que les Mitarbeiter adressent à l'Abteilung Fuhrpark."
+     }
+    ],
+    "fehlend": [
+     {
+      "box": "Fuhrpark-Postfach (concept §4 : TÜV, assurances, pièces de véhicule, Verbrauch à régler 523 ②, retours ADAC ; écran qui traite : Fuhrpark)",
+      "beweis": "La coque src/modules/gemeinsam/Postfach.jsx n'existe pas (ls src/modules/gemeinsam : JosanWahl.jsx, josanWahlOptionen.js, __tests__). grep -rniE 'Fuhrpark-Postfach|postfachLogik' src hors bancs : 0 résultat. Le « Fahrzeugpostfach » (entrée fzpostfach) est un dépôt de documents par véhicule, pas la boîte du concept. Sources du concept sans cloche ni règle : l'échéance d'assurance (aucune occurrence de versicherung dans FuhrparkWaechter.jsx, lib/vorschau/fuhrpark.js, lib/entscheidungen.js) et l'échéance ADAC (adacBis lu seulement par le livre de bord src/modules/dokumentation/buecher/fuhrpark.js:77-119) ; « Verbrauch à régler 523 ② » : aucune source dans src/modules/fuhrpark. Existent seulement : TÜV (FuhrparkWaechter) et Führerschein (règle du Kompass)."
+     }
+    ]
+   },
+   "fehlerDerApp": [
+    {
+     "datei": "src/modules/ln/postfachFile.js:382-400",
+     "befund": "postfachRechte juge tous les gestes du LN-Postfach intégré (zuordnen, freigeben, annehmen, korrektur, abschluss, prioritaet) sur le seul domaine dateien, que fuhrpark possède (src/lib/roles.js:1334-1335), alors que le panneau « Dokument hinzufügen » du même écran refuse LN, Rechnung, Tankbeleg et Foto à ce profil (src/modules/dateien/components/BaustellenPostfach.jsx:84-92, 394) et que le cahier §12 AM dit qu'une catégorie ne donne pas les autres. Le bouton d'archivage est en plus activé alors que la porte demande dokument_archivieren (src/modules/ln/components/LnPostfach.jsx:644 ; src/lib/dokument/ablage.js:1484). Lu, non exécuté."
+    },
+    {
+     "datei": "src/legacy/App.jsx:11986",
+     "befund": "La section 04 « Auto · Kraftstoff » de la Wochenbilanz est rendue sans anfragen, sans drole et sans setStammdaten (<FuelSec week sd/>), alors que FuelSec fusionne les Kraftstoff-Anfragen genehmigten et les Besondere Fahrten dans sa table (src/legacy/App.jsx:12021-12037) et que l'autre appelant les passe (src/legacy/App.jsx:14763) : la Bilanz du Fuhrpark n'en voit aucune. Lu, non exécuté."
+    },
+    {
+     "datei": "src/legacy/App.jsx:12227-12237",
+     "befund": "MonatView montre la Lohnsumme et le Verdienst nominatif par Mitarbeiter à tout profil ayant l'entrée monat (STATS_BASE, src/lib/roles.js:197), sans filtre par profil ; la Bilanz, elle, filtre (bilanzAbschnitte). Lu, non exécuté."
+    },
+    {
+     "datei": "src/legacy/App.jsx:12344",
+     "befund": "La Wochen-Übersicht offre « ＋ KW » à fuhrpark (anlegen passé à tous, src/legacy/App.jsx:5674-5675) : la semaine s'affiche (src/legacy/App.jsx:2566-2572) puis writeIndex/writeWeek sont refusés (src/lib/torwache.js:80-81, src/data/repositories/planung.js:603) et l'échec n'arrive qu'en toast. Lu, non exécuté."
+    },
+    {
+     "datei": "src/modules/fahrgemeinschaft/components/FgNichtOptimiert.jsx:23",
+     "befund": "Sans objet pour fuhrpark (la cloche va à kraftstoff) mais même schéma : prioritaet « warnung » est inconnue de istOffen (src/modules/notifications/logic.js:216-222, commentaire 37-39 « non décidé »), la cloche tombe dans Infos et jamais dans Zu erledigen."
+    },
+    {
+     "datei": "src/modules/datencenter/repository.js:364",
+     "befund": "tore.json liste datencenterRepository.dokumentSetzen et bearbStatusSetzen comme lecture sans garde alors que le façade est enveloppé par torWache(dateien) (src/modules/datencenter/repository.js:364-368) : le balayage sous-compte deux portes d'écriture."
     }
    ]
   }

@@ -255,6 +255,34 @@
    "text": "Einsatzleitung ouvre l'écran « Material-QR » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-11-26|k10-fuhrpark-monat#deckung",
+   "tag": "2026-11-26",
+   "uhr": "2026-11-26T14:06",
+   "akteur": {
+    "profil": "fuhrpark",
+    "konto": "p-rolle-fuhrpark"
+   },
+   "quelle": "deckung",
+   "herkunft": "releve/fuhrpark.json#menue/monat",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "fuhrpark",
+     "schirm": "monat",
+     "anker": "monat"
+    }
+   ],
+   "deckt": [
+    "ansicht:monat"
+   ],
+   "kontrollen": [],
+   "text": "Fuhrpark ouvre l'écran « Monat & Statistik » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
    "id": "2026-11-26|k10-gf-matverfolgung#deckung",
    "tag": "2026-11-26",
    "uhr": "2026-11-26T14:24",

@@ -255,6 +255,34 @@
    "text": "Einsatzleitung ouvre l'écran « WhatsApp » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-11-28|k10-fuhrpark-quartal#deckung",
+   "tag": "2026-11-28",
+   "uhr": "2026-11-28T14:18",
+   "akteur": {
+    "profil": "fuhrpark",
+    "konto": "p-rolle-fuhrpark"
+   },
+   "quelle": "deckung",
+   "herkunft": "releve/fuhrpark.json#menue/quartal",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "fuhrpark",
+     "schirm": "quartal",
+     "anker": "quartal"
+    }
+   ],
+   "deckt": [
+    "ansicht:quartal"
+   ],
+   "kontrollen": [],
+   "text": "Fuhrpark ouvre l'écran « Wochen-Übersicht » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
    "id": "2026-11-28|k10-gf-wa#deckung",
    "tag": "2026-11-28",
    "uhr": "2026-11-28T14:36",

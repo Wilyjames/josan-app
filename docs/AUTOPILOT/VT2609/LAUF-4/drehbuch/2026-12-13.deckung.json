@@ -317,6 +317,37 @@
    "text": "Einsatzleitung ouvre l'écran « Fahrten je Fahrzeug » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-13|k10-fuhrpark-tache-fuhrpark-tag-tagesbericht#deckung",
+   "tag": "2026-12-13",
+   "uhr": "2026-12-13T15:48",
+   "akteur": {
+    "profil": "fuhrpark",
+    "konto": "p-rolle-fuhrpark"
+   },
+   "quelle": "deckung",
+   "herkunft": "releve/fuhrpark.json#aufgaben/fuhrpark:tag:tagesbericht",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "fuhrpark",
+     "schirm": "todos",
+     "anker": "todos"
+    }
+   ],
+   "deckt": [
+    "ansicht:todos"
+   ],
+   "kontrollen": [],
+   "aufgabe": [
+    "fuhrpark:tag:tagesbericht"
+   ],
+   "text": "Fuhrpark fait : Tagesbericht de l'Abteilung Fuhrpark envoyer à la direction (GF, Teamleiter, Admin), en fin de journée (relevé K10, économie)."
+  },
+  {
    "id": "2026-12-13|k10-gf-fzereignis#deckung",
    "tag": "2026-12-13",
    "uhr": "2026-12-13T16:06",

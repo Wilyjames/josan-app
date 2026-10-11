@@ -289,6 +289,34 @@
    "text": "Einsatzleitung ouvre l'écran « Fahrzeugpostfach » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-08|k10-fuhrpark-showroom#deckung",
+   "tag": "2026-12-08",
+   "uhr": "2026-12-08T15:18",
+   "akteur": {
+    "profil": "fuhrpark",
+    "konto": "p-rolle-fuhrpark"
+   },
+   "quelle": "deckung",
+   "herkunft": "releve/fuhrpark.json#menue/showroom",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "fuhrpark",
+     "schirm": "showroom",
+     "anker": "showroom"
+    }
+   ],
+   "deckt": [
+    "ansicht:showroom"
+   ],
+   "kontrollen": [],
+   "text": "Fuhrpark ouvre l'écran « Showroom » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
    "id": "2026-12-08|k10-gf-fzprotokoll#deckung",
    "tag": "2026-12-08",
    "uhr": "2026-12-08T15:36",

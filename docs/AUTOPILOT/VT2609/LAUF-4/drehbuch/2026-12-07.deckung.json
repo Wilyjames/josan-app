@@ -286,6 +286,34 @@
    "text": "Einsatzleitung ouvre l'écran « Übergabe-Protokolle » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-07|k10-fuhrpark-konto#deckung",
+   "tag": "2026-12-07",
+   "uhr": "2026-12-07T15:12",
+   "akteur": {
+    "profil": "fuhrpark",
+    "konto": "p-rolle-fuhrpark"
+   },
+   "quelle": "deckung",
+   "herkunft": "releve/fuhrpark.json#menue/konto",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "fuhrpark",
+     "schirm": "konto",
+     "anker": "konto"
+    }
+   ],
+   "deckt": [
+    "ansicht:konto"
+   ],
+   "kontrollen": [],
+   "text": "Fuhrpark ouvre l'écran « Mein Konto » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
    "id": "2026-12-07|k10-gf-fzzuord#deckung",
    "tag": "2026-12-07",
    "uhr": "2026-12-07T15:30",
