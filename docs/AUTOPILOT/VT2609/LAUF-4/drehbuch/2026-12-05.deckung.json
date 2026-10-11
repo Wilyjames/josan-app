@@ -253,6 +253,34 @@
    ],
    "kontrollen": [],
    "text": "Geschäftsführung ouvre l'écran « Fahrgemeinschaft » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-12-05|k10-verwaltung-datencenter#deckung",
+   "tag": "2026-12-05",
+   "uhr": "2026-12-05T16:48",
+   "akteur": {
+    "profil": "verwaltung",
+    "konto": "p-rolle-verwaltung"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#verwaltung/menue/datencenter",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "verwaltung",
+     "schirm": "datencenter",
+     "anker": "datencenter"
+    }
+   ],
+   "deckt": [
+    "ansicht:datencenter"
+   ],
+   "kontrollen": [],
+   "text": "Verwaltung ouvre l'écran « Datencenter » et en consulte le contenu (relevé K10, économie)."
   }
  ]
 }

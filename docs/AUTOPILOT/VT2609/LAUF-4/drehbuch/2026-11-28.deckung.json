@@ -31,6 +31,34 @@
    "text": "Administrator ouvre l'écran « Koordination » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-11-28|k10-verwaltung-dokumentation#deckung",
+   "tag": "2026-11-28",
+   "uhr": "2026-11-28T09:12",
+   "akteur": {
+    "profil": "verwaltung",
+    "konto": "p-rolle-verwaltung"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#verwaltung/menue/dokumentation",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "verwaltung",
+     "schirm": "dokumentation",
+     "anker": "dokumentation"
+    }
+   ],
+   "deckt": [
+    "ansicht:dokumentation"
+   ],
+   "kontrollen": [],
+   "text": "Verwaltung ouvre l'écran « Dokumentation » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
    "id": "2026-11-28|k10-teamleiter-ziele#deckung",
    "tag": "2026-11-28",
    "uhr": "2026-11-28T09:48",
@@ -225,6 +253,34 @@
    ],
    "kontrollen": [],
    "text": "Geschäftsführung ouvre l'écran « WhatsApp » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-11-28|k10-verwaltung-lage#deckung",
+   "tag": "2026-11-28",
+   "uhr": "2026-11-28T16:06",
+   "akteur": {
+    "profil": "verwaltung",
+    "konto": "p-rolle-verwaltung"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#verwaltung/menue/lage",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "verwaltung",
+     "schirm": "lage",
+     "anker": "lage"
+    }
+   ],
+   "deckt": [
+    "ansicht:lage"
+   ],
+   "kontrollen": [],
+   "text": "Verwaltung ouvre l'écran « Lage » et en consulte le contenu (relevé K10, économie)."
   },
   {
    "id": "2026-11-28|k10-gf-urlaubverw#deckung",

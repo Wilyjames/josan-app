@@ -3,6 +3,34 @@
  "quelle": "deckung",
  "gesten": [
   {
+   "id": "2026-12-16|k10-verwaltung-kosten#deckung",
+   "tag": "2026-12-16",
+   "uhr": "2026-12-16T08:54",
+   "akteur": {
+    "profil": "verwaltung",
+    "konto": "p-rolle-verwaltung"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#verwaltung/menue/kosten",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "verwaltung",
+     "schirm": "kosten",
+     "anker": "kosten"
+    }
+   ],
+   "deckt": [
+    "ansicht:kosten"
+   ],
+   "kontrollen": [],
+   "text": "Verwaltung ouvre l'écran « Kosten » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
    "id": "2026-12-16|k10-gf-showroom#deckung",
    "tag": "2026-12-16",
    "uhr": "2026-12-16T09:30",

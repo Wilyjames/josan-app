@@ -3,6 +3,34 @@
  "quelle": "deckung",
  "gesten": [
   {
+   "id": "2026-12-13|k10-verwaltung-schulungen#deckung",
+   "tag": "2026-12-13",
+   "uhr": "2026-12-13T08:36",
+   "akteur": {
+    "profil": "verwaltung",
+    "konto": "p-rolle-verwaltung"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#verwaltung/menue/schulungen",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "verwaltung",
+     "schirm": "schulungen",
+     "anker": "schulungen"
+    }
+   ],
+   "deckt": [
+    "ansicht:schulungen"
+   ],
+   "kontrollen": [],
+   "text": "Verwaltung ouvre l'écran « Schulungen » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
    "id": "2026-12-13|k10-gf-dokumentation#deckung",
    "tag": "2026-12-13",
    "uhr": "2026-12-13T09:12",

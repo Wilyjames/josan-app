@@ -31,6 +31,34 @@
    "text": "Administrator ouvre l'écran « Zahlen-Cockpit » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-11-26|k10-verwaltung-stamm#deckung",
+   "tag": "2026-11-26",
+   "uhr": "2026-11-26T09:00",
+   "akteur": {
+    "profil": "verwaltung",
+    "konto": "p-rolle-verwaltung"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#verwaltung/menue/stamm",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "verwaltung",
+     "schirm": "stamm",
+     "anker": "stamm"
+    }
+   ],
+   "deckt": [
+    "ansicht:stamm"
+   ],
+   "kontrollen": [],
+   "text": "Verwaltung ouvre l'écran « Stammdaten » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
    "id": "2026-11-26|k10-teamleiter-lage#deckung",
    "tag": "2026-11-26",
    "uhr": "2026-11-26T09:36",

@@ -227,6 +227,34 @@
    "text": "Geschäftsführung ouvre l'écran « Durchführung » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-11-30|k10-verwaltung-monat#deckung",
+   "tag": "2026-11-30",
+   "uhr": "2026-11-30T16:18",
+   "akteur": {
+    "profil": "verwaltung",
+    "konto": "p-rolle-verwaltung"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#verwaltung/menue/monat",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "verwaltung",
+     "schirm": "monat",
+     "anker": "monat"
+    }
+   ],
+   "deckt": [
+    "ansicht:monat"
+   ],
+   "kontrollen": [],
+   "text": "Verwaltung ouvre l'écran « Monat & Statistik » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
    "id": "2026-11-30|k10-gf-kosten#deckung",
    "tag": "2026-11-30",
    "uhr": "2026-11-30T16:54",

@@ -3,6 +3,34 @@
  "quelle": "deckung",
  "gesten": [
   {
+   "id": "2026-12-07|k10-verwaltung-antr#deckung",
+   "tag": "2026-12-07",
+   "uhr": "2026-12-07T08:00",
+   "akteur": {
+    "profil": "verwaltung",
+    "konto": "p-rolle-verwaltung"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#verwaltung/menue/antr",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "verwaltung",
+     "schirm": "antr",
+     "anker": "antr"
+    }
+   ],
+   "deckt": [
+    "ansicht:antr"
+   ],
+   "kontrollen": [],
+   "text": "Verwaltung ouvre l'écran « Anträge » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
    "id": "2026-12-07|k10-gf-speicher#deckung",
    "tag": "2026-12-07",
    "uhr": "2026-12-07T08:36",

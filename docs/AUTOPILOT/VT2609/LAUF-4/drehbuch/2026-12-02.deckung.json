@@ -253,6 +253,34 @@
    ],
    "kontrollen": [],
    "text": "Geschäftsführung ouvre l'écran « Abwesenheiten » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-12-02|k10-verwaltung-quartal#deckung",
+   "tag": "2026-12-02",
+   "uhr": "2026-12-02T16:30",
+   "akteur": {
+    "profil": "verwaltung",
+    "konto": "p-rolle-verwaltung"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#verwaltung/menue/quartal",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "verwaltung",
+     "schirm": "quartal",
+     "anker": "quartal"
+    }
+   ],
+   "deckt": [
+    "ansicht:quartal"
+   ],
+   "kontrollen": [],
+   "text": "Verwaltung ouvre l'écran « Wochen-Übersicht » et en consulte le contenu (relevé K10, économie)."
   }
  ]
 }

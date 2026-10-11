@@ -3,6 +3,34 @@
  "quelle": "deckung",
  "gesten": [
   {
+   "id": "2026-12-14|k10-verwaltung-urlaubverw#deckung",
+   "tag": "2026-12-14",
+   "uhr": "2026-12-14T08:42",
+   "akteur": {
+    "profil": "verwaltung",
+    "konto": "p-rolle-verwaltung"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#verwaltung/menue/urlaubverw",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "verwaltung",
+     "schirm": "urlaubverw",
+     "anker": "urlaubverw"
+    }
+   ],
+   "deckt": [
+    "ansicht:urlaubverw"
+   ],
+   "kontrollen": [],
+   "text": "Verwaltung ouvre l'écran « Urlaub » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
    "id": "2026-12-14|k10-gf-verlauf#deckung",
    "tag": "2026-12-14",
    "uhr": "2026-12-14T09:18",

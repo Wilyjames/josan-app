@@ -253,6 +253,34 @@
    ],
    "kontrollen": [],
    "text": "Geschäftsführung ouvre l'écran « Meine Aufgaben » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-12-03|k10-verwaltung-bilanz#deckung",
+   "tag": "2026-12-03",
+   "uhr": "2026-12-03T16:36",
+   "akteur": {
+    "profil": "verwaltung",
+    "konto": "p-rolle-verwaltung"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#verwaltung/menue/bilanz",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "verwaltung",
+     "schirm": "bilanz",
+     "anker": "bilanz"
+    }
+   ],
+   "deckt": [
+    "ansicht:bilanz"
+   ],
+   "kontrollen": [],
+   "text": "Verwaltung ouvre l'écran « Wochenbilanz » et en consulte le contenu (relevé K10, économie)."
   }
  ]
 }
