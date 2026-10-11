@@ -205,9 +205,28 @@ les deux fonctions réparées, comme les six classées `manque-de-mesure`, reste
 Les treize rouges de mesure n'ont **pas** été touchés : sept recettes à réécrire et six
 semis à poser ne sont pas de mon ressort ici, et la liste qui les nomme est le livrable.
 
+## 7. Complément du 12.10 au soir (coordination)
+
+Les trois constats sont inscrits au format maison dans `BEFUNDE-M6.jsonl` (une ligne
+chacun : `erwartet` / `gemessen`, classe, `datei:zeile`) — ⓵ en **A**, ⓶ en **B**, ⓷ en
+**instrument**. ⓷ y figure même s'il vit chez K12 : le constat m'appartient, la réparation
+non, et le fichier le dit.
+
+`onKlaerung` est allé plus loin que mon premier passage : **la vue lohn du Lohn-Monat le
+reçoit** (`App.jsx:5830`), par **passage** de `zbKlaerungOeffnen` depuis son hôte et non par
+une copie — deux navigations divergeraient au premier deep-link ajouté d'un seul côté, ce
+que le commentaire en tête de `oeffneZiel` dit déjà. Quatre montages sur cinq l'ont
+désormais. Les **deux absences qui restent sont voulues et nommées** : la vue `sakra` (le
+Mitarbeiter ne pose pas de Klärung) et la vue `ln` (le LN-Manager a son propre panneau de
+fils dans le même écran). Les câbler demanderait un **ciblage de fil qui n'existe pas dans
+l'app** — une fonction neuve à décider, pas une réparation ; leur bouton porte déjà son
+motif. Et `i18n.auto.js` n'a reçu que les trois clés de mes écrans, rien d'autre.
+
 ### Bancs rejoués
 
 `deckung-rot-pforten` 31 ✓ · `d3-bericht-leser-kette` 28 ✓ ·
 `agenten-phase2-verwaltung-berichte-eingang` 22 ✓ · `z2-schirm-vier-tueren-eine-wahrheit`
-45 ✓ · `z2-rendu-bureau-und-telefon` 25 ✓ · `i18n.coverage` 10 ✓ · `i18n.doublons` 5 ✓.
-Lint à zéro sur les neuf fichiers touchés.
+45 ✓ · `z2-rendu-bureau-und-telefon` 25 ✓ · `i18n.coverage` 10 ✓ · `i18n.doublons` 5 ✓ ·
+`ln/klaerung` + `n52-klaerung-porte` 11 ✓ · `ln/management` 66 ✓. Lint à zéro sur les dix
+fichiers touchés, règle `react-hooks` active (les quatre lectures neuves sont au niveau
+racine de leur composant, sans early return avant elles).

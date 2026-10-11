@@ -5820,7 +5820,15 @@ function Dispo(props){
             onKlaerung={zbKlaerungOeffnen}/>:<KeineWoche go={go}/>)}
         </>}
         {view==="lohn"&&<LohnView {...props}/>}
-        {view==="lohnmonat"&&<LohnMonatView {...props} oeffneZiel={oeffneZiel}/>}
+        {/* 12.10.2026 · M6 — LE FIL DE KLÄRUNG S'OUVRE PAR LA MÊME PORTE.
+            Le Lohn-Monat voit les Klärungen d'une case depuis ce jour ; il
+            doit pouvoir aller au fil, comme le volet « Zeiterfassung » de
+            cet écran-ci le fait déjà. On lui PASSE `zbKlaerungOeffnen` au
+            lieu d'en recopier une seconde dans LohnMonatView : deux
+            navigations divergeraient au premier deep-link ajouté d'un seul
+            côté — la leçon écrite en tête de `oeffneZiel`. */}
+        {view==="lohnmonat"&&<LohnMonatView {...props} oeffneZiel={oeffneZiel}
+          onKlaerung={zbKlaerungOeffnen}/>}
         {view==="loehne"&&<LohnSaetzeView {...props} satzZiel={satzZiel}/>}
         {/* P7 (Wortlaut §24/§11) : profil LOHN optimisé — calcul automatique
             paramétrable (un composant à 3 onglets) : Lohn-Monat automatisch
@@ -15741,6 +15749,10 @@ function LohnMonatView({data,lohnAb,setLohnAb,toast,setStammdaten,updateWeek,ist
   // I1 (update 16) — le taux horaire en centimes, {maId: cent}. `null` = pas
   // donné : l'écart s'écrit alors en minutes seules et les euros disent
   // « unbekannt », jamais « 0,00 € ».
+  // 12.10.2026 · M6 (U-ZE-10) — la porte du fil de Klärung, PASSÉE par
+  // l'hôte (`zbKlaerungOeffnen`) et non recopiée ici. `null` = ce montage
+  // n'est pas câblé au fil, et le bouton de la case le DIT lui-même.
+  onKlaerung=null,
   saetzeCent=null}){
   const befundKarteHier=useMemo(()=>karteOder(befund,{ist}),[befund,ist]);
   // §10 : « Son salaire ne doit pas non plus pouvoir être libéré ou payé tant
@@ -16433,7 +16445,7 @@ function LohnMonatView({data,lohnAb,setLohnAb,toast,setStammdaten,updateWeek,ist
       durchfuehrung={durchfuehrung!=null?durchfuehrung:null}
       antraege={antraege!=null?antraege:null} conf={conf2!=null?conf2:null}
       saetzeCent={saetzeCent!=null?saetzeCent:null}
-      klaerungen={zbKlaerungen}
+      klaerungen={zbKlaerungen} onKlaerung={onKlaerung}
       toast={toast}/>}
   </div>);
 }
