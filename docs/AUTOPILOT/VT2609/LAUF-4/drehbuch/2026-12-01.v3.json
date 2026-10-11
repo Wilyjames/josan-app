@@ -72,7 +72,12 @@
    ],
    "kette": "T1",
    "glied": 1,
-   "text": "Schicht M01 · VT2609-B05 Darmstadt · 100 SI · 06:00-18:00"
+   "text": "Schicht M01 · VT2609-B05 Darmstadt · 100 SI · 06:00-18:00",
+   "rezept": {
+    "anker": [
+     "wochenplan.zeile"
+    ]
+   }
   },
   {
    "quelle": "v3",
@@ -144,7 +149,12 @@
    ],
    "kette": "T1",
    "glied": 1,
-   "text": "Schicht M04 · VT2609-B07 Kaiserslautern · 225 ARB W · 06:00-18:00"
+   "text": "Schicht M04 · VT2609-B07 Kaiserslautern · 225 ARB W · 06:00-18:00",
+   "rezept": {
+    "anker": [
+     "wochenplan.zeile"
+    ]
+   }
   },
   {
    "quelle": "v3",
@@ -216,7 +226,12 @@
    ],
    "kette": "T1",
    "glied": 1,
-   "text": "Schicht M06 · VT2609-B02 Mannheim · 375 HIB · 06:00-18:00"
+   "text": "Schicht M06 · VT2609-B02 Mannheim · 375 HIB · 06:00-18:00",
+   "rezept": {
+    "anker": [
+     "wochenplan.zeile"
+    ]
+   }
   },
   {
    "quelle": "v3",
@@ -288,7 +303,12 @@
    ],
    "kette": "T1",
    "glied": 1,
-   "text": "Schicht M08 · VT2609-B03 Karlsruhe · 150 SA · 06:00-18:00"
+   "text": "Schicht M08 · VT2609-B03 Karlsruhe · 150 SA · 06:00-18:00",
+   "rezept": {
+    "anker": [
+     "wochenplan.zeile"
+    ]
+   }
   },
   {
    "quelle": "v3",
@@ -360,7 +380,12 @@
    ],
    "kette": "T1",
    "glied": 1,
-   "text": "Schicht M09 · VT2609-B02 Mannheim · 175 SA W · 22:00-06:00 · NACHT → NZ"
+   "text": "Schicht M09 · VT2609-B02 Mannheim · 175 SA W · 22:00-06:00 · NACHT → NZ",
+   "rezept": {
+    "anker": [
+     "wochenplan.zeile"
+    ]
+   }
   },
   {
    "quelle": "v3",
@@ -432,7 +457,12 @@
    ],
    "kette": "T1",
    "glied": 1,
-   "text": "Schicht M10 · VT2609-B02 Mannheim · 300 SAS · 06:00-12:00 · double journée — matin"
+   "text": "Schicht M10 · VT2609-B02 Mannheim · 300 SAS · 06:00-12:00 · double journée — matin",
+   "rezept": {
+    "anker": [
+     "wochenplan.zeile"
+    ]
+   }
   },
   {
    "quelle": "v3",
@@ -504,7 +534,12 @@
    ],
    "kette": "T1",
    "glied": 1,
-   "text": "Schicht M10 · VT2609-B03 Karlsruhe · 325 BÜP · 13:00-19:00 · double journée — après-midi, l'autre chantier"
+   "text": "Schicht M10 · VT2609-B03 Karlsruhe · 325 BÜP · 13:00-19:00 · double journée — après-midi, l'autre chantier",
+   "rezept": {
+    "anker": [
+     "wochenplan.zeile"
+    ]
+   }
   },
   {
    "quelle": "v3",
@@ -576,7 +611,12 @@
    ],
    "kette": "T1",
    "glied": 1,
-   "text": "Schicht M13 · VT2609-B04 Saarbrücken · 150 SA · 06:00-18:00"
+   "text": "Schicht M13 · VT2609-B04 Saarbrücken · 150 SA · 06:00-18:00",
+   "rezept": {
+    "anker": [
+     "wochenplan.zeile"
+    ]
+   }
   },
   {
    "quelle": "v3",
@@ -655,7 +695,13 @@
    ],
    "kette": "T1",
    "glied": 2,
-   "text": "M01 confirme sa Schicht (B05 06:00-18:00)"
+   "text": "M01 confirme sa Schicht (B05 06:00-18:00)",
+   "rezept": {
+    "familie": "be/mitarbeiter-1.mjs",
+    "anker": [
+     "mitarbeiter-schicht-bestaetigen"
+    ]
+   }
   },
   {
    "quelle": "v3",
@@ -734,7 +780,13 @@
    ],
    "kette": "T1",
    "glied": 2,
-   "text": "M04 confirme sa Schicht (B07 06:00-18:00)"
+   "text": "M04 confirme sa Schicht (B07 06:00-18:00)",
+   "rezept": {
+    "familie": "be/mitarbeiter-1.mjs",
+    "anker": [
+     "mitarbeiter-schicht-bestaetigen"
+    ]
+   }
   },
   {
    "quelle": "v3",
@@ -813,7 +865,13 @@
    ],
    "kette": "T1",
    "glied": 2,
-   "text": "M06 confirme sa Schicht (B02 06:00-18:00)"
+   "text": "M06 confirme sa Schicht (B02 06:00-18:00)",
+   "rezept": {
+    "familie": "be/mitarbeiter-1.mjs",
+    "anker": [
+     "mitarbeiter-schicht-bestaetigen"
+    ]
+   }
   },
   {
    "quelle": "v3",
@@ -892,7 +950,13 @@
    ],
    "kette": "T1",
    "glied": 2,
-   "text": "M08 confirme sa Schicht (B03 06:00-18:00)"
+   "text": "M08 confirme sa Schicht (B03 06:00-18:00)",
+   "rezept": {
+    "familie": "be/mitarbeiter-1.mjs",
+    "anker": [
+     "mitarbeiter-schicht-bestaetigen"
+    ]
+   }
   },
   {
    "quelle": "v3",
@@ -971,7 +1035,13 @@
    ],
    "kette": "T1",
    "glied": 2,
-   "text": "M09 confirme sa Schicht (B02 22:00-06:00)"
+   "text": "M09 confirme sa Schicht (B02 22:00-06:00)",
+   "rezept": {
+    "familie": "be/mitarbeiter-1.mjs",
+    "anker": [
+     "mitarbeiter-schicht-bestaetigen"
+    ]
+   }
   },
   {
    "quelle": "v3",
@@ -1050,7 +1120,13 @@
    ],
    "kette": "T1",
    "glied": 2,
-   "text": "M10 confirme sa Schicht (B02 06:00-12:00)"
+   "text": "M10 confirme sa Schicht (B02 06:00-12:00)",
+   "rezept": {
+    "familie": "be/mitarbeiter-1.mjs",
+    "anker": [
+     "mitarbeiter-schicht-bestaetigen"
+    ]
+   }
   },
   {
    "quelle": "v3",
@@ -1129,7 +1205,13 @@
    ],
    "kette": "T1",
    "glied": 2,
-   "text": "M10 confirme sa Schicht (B03 13:00-19:00)"
+   "text": "M10 confirme sa Schicht (B03 13:00-19:00)",
+   "rezept": {
+    "familie": "be/mitarbeiter-1.mjs",
+    "anker": [
+     "mitarbeiter-schicht-bestaetigen"
+    ]
+   }
   },
   {
    "quelle": "v3",
@@ -1208,7 +1290,13 @@
    ],
    "kette": "T1",
    "glied": 2,
-   "text": "M13 confirme sa Schicht (B04 06:00-18:00)"
+   "text": "M13 confirme sa Schicht (B04 06:00-18:00)",
+   "rezept": {
+    "familie": "be/mitarbeiter-1.mjs",
+    "anker": [
+     "mitarbeiter-schicht-bestaetigen"
+    ]
+   }
   },
   {
    "quelle": "v3",
@@ -1384,7 +1472,13 @@
    ],
    "kette": "T5",
    "glied": 1,
-   "text": "M05 : Krankmeldung (AU) du 01.12."
+   "text": "M05 : Krankmeldung (AU) du 01.12.",
+   "rezept": {
+    "familie": "be/mitarbeiter-2.mjs",
+    "anker": [
+     "mitarbeiter-krank"
+    ]
+   }
   },
   {
    "quelle": "v3",
@@ -1678,7 +1772,13 @@
    ],
    "kette": "T5",
    "glied": 1,
-   "text": "M07 : Krankmeldung (AU) du 01.12."
+   "text": "M07 : Krankmeldung (AU) du 01.12.",
+   "rezept": {
+    "familie": "be/mitarbeiter-2.mjs",
+    "anker": [
+     "mitarbeiter-krank"
+    ]
+   }
   },
   {
    "quelle": "v3",
@@ -1736,7 +1836,13 @@
    ],
    "kette": "T5",
    "glied": 1,
-   "text": "M11 : Krankmeldung (AU) du 01.12."
+   "text": "M11 : Krankmeldung (AU) du 01.12.",
+   "rezept": {
+    "familie": "be/mitarbeiter-2.mjs",
+    "anker": [
+     "mitarbeiter-krank"
+    ]
+   }
   },
   {
    "quelle": "v3",
@@ -1794,7 +1900,13 @@
    ],
    "kette": "T5",
    "glied": 1,
-   "text": "M14 : Krankmeldung (AU) du 01.12."
+   "text": "M14 : Krankmeldung (AU) du 01.12.",
+   "rezept": {
+    "familie": "be/mitarbeiter-2.mjs",
+    "anker": [
+     "mitarbeiter-krank"
+    ]
+   }
   },
   {
    "quelle": "v3",
@@ -1852,7 +1964,13 @@
    ],
    "kette": "T5",
    "glied": 1,
-   "text": "M15 : Krankmeldung (AU) du 01.12."
+   "text": "M15 : Krankmeldung (AU) du 01.12.",
+   "rezept": {
+    "familie": "be/mitarbeiter-2.mjs",
+    "anker": [
+     "mitarbeiter-krank"
+    ]
+   }
   },
   {
    "quelle": "v3",
@@ -2365,7 +2483,13 @@
    "kette": "T3",
    "glied": 1,
    "notiz": "La prose range cette Anfrage sous l'Einsatzleitung ; l'app l'envoie depuis l'écran du Mitarbeiter (kalender.js, 17.09.2026 : l'Einsatzleitung n'a pas la vue « fuel »). Le geste est donc joué sous le compte de l'homme.",
-   "text": "M06 envoie la Kraftstoff-Anfrage nr 7 (VT2609-B02 Mannheim, 350 € · OCR erroné, montant saisi prioritaire)"
+   "text": "M06 envoie la Kraftstoff-Anfrage nr 7 (VT2609-B02 Mannheim, 350 € · OCR erroné, montant saisi prioritaire)",
+   "rezept": {
+    "familie": "be/mitarbeiter-2.mjs",
+    "anker": [
+     "mitarbeiter-kraftstoff-anfrage"
+    ]
+   }
   },
   {
    "quelle": "v3",
@@ -2432,7 +2556,13 @@
    "kette": "T3",
    "glied": 1,
    "notiz": "La prose range cette Anfrage sous l'Einsatzleitung ; l'app l'envoie depuis l'écran du Mitarbeiter (kalender.js, 17.09.2026 : l'Einsatzleitung n'a pas la vue « fuel »). Le geste est donc joué sous le compte de l'homme.",
-   "text": "M08 envoie la Kraftstoff-Anfrage nr 11 (VT2609-B03 Karlsruhe, 400 € · Beleg supérieur puis Betrag corrigé)"
+   "text": "M08 envoie la Kraftstoff-Anfrage nr 11 (VT2609-B03 Karlsruhe, 400 € · Beleg supérieur puis Betrag corrigé)",
+   "rezept": {
+    "familie": "be/mitarbeiter-2.mjs",
+    "anker": [
+     "mitarbeiter-kraftstoff-anfrage"
+    ]
+   }
   },
   {
    "quelle": "v3",
@@ -2499,7 +2629,13 @@
    "kette": "T3",
    "glied": 1,
    "notiz": "La prose range cette Anfrage sous l'Einsatzleitung ; l'app l'envoie depuis l'écran du Mitarbeiter (kalender.js, 17.09.2026 : l'Einsatzleitung n'a pas la vue « fuel »). Le geste est donc joué sous le compte de l'homme.",
-   "text": "M04 envoie la Kraftstoff-Anfrage nr 26 (VT2609-B07 Kaiserslautern, 300 € · exact)"
+   "text": "M04 envoie la Kraftstoff-Anfrage nr 26 (VT2609-B07 Kaiserslautern, 300 € · exact)",
+   "rezept": {
+    "familie": "be/mitarbeiter-2.mjs",
+    "anker": [
+     "mitarbeiter-kraftstoff-anfrage"
+    ]
+   }
   },
   {
    "quelle": "v3",
@@ -2569,7 +2705,13 @@
    ],
    "kette": "T4",
    "glied": 1,
-   "text": "Ausgabe par QR : 2 × VT2609 Signalmittel → VT2609-B07 Kaiserslautern, destinataire M04"
+   "text": "Ausgabe par QR : 2 × VT2609 Signalmittel → VT2609-B07 Kaiserslautern, destinataire M04",
+   "rezept": {
+    "familie": "be/material-1.mjs",
+    "anker": [
+     "material-rueckgabe-radar"
+    ]
+   }
   },
   {
    "id": "2026-12-01|mitarbeiter|krank-und-checkin|M05#v3",
@@ -2622,7 +2764,13 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Krank et pointage : M05 pointe malgré sa Krankmeldung, une Klärung AH s'ouvre"
+   "text": "Krank et pointage : M05 pointe malgré sa Krankmeldung, une Klärung AH s'ouvre",
+   "rezept": {
+    "familie": "be/einsatzleiter-3.mjs",
+    "anker": [
+     "einsatzleiter-durch-klaerung-lohn"
+    ]
+   }
   },
   {
    "id": "2026-12-01|gf|recht-entziehen|kraftstoff#v3",
@@ -2713,7 +2861,13 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Droit kraftstoff retiré en session vivante : Annehmen refusé sans reload ; droit restauré, la même action passe (AQ)"
+   "text": "Droit kraftstoff retiré en session vivante : Annehmen refusé sans reload ; droit restauré, la même action passe (AQ)",
+   "rezept": {
+    "familie": "be/kraftstoff-1.mjs",
+    "anker": [
+     "kraftstoff-annehmen"
+    ]
+   }
   },
   {
    "id": "2026-12-01|gf|recht-zurueckgeben|kraftstoff#v3",
@@ -2826,7 +2980,13 @@
    ],
    "kette": "T5",
    "glied": 7,
-   "text": "Schulung de M02 enregistrée (8 h)"
+   "text": "Schulung de M02 enregistrée (8 h)",
+   "rezept": {
+    "familie": "be/verwaltung-2.mjs",
+    "anker": [
+     "verwaltung-schulung-anlegen"
+    ]
+   }
   },
   {
    "quelle": "v3",
@@ -2892,7 +3052,13 @@
    ],
    "kette": "T3",
    "glied": 3,
-   "text": "Anfrage nr 7 libérée : 350 €"
+   "text": "Anfrage nr 7 libérée : 350 €",
+   "rezept": {
+    "familie": "be/kraftstoff-1.mjs",
+    "anker": [
+     "kraftstoff-annehmen"
+    ]
+   }
   },
   {
    "quelle": "v3",
@@ -2962,7 +3128,13 @@
    ],
    "kette": "T5",
    "glied": 7,
-   "text": "Schulung de M03 enregistrée (8 h)"
+   "text": "Schulung de M03 enregistrée (8 h)",
+   "rezept": {
+    "familie": "be/verwaltung-2.mjs",
+    "anker": [
+     "verwaltung-schulung-anlegen"
+    ]
+   }
   },
   {
    "quelle": "v3",
@@ -3028,7 +3200,13 @@
    ],
    "kette": "T3",
    "glied": 3,
-   "text": "Anfrage nr 11 libérée : 400 €"
+   "text": "Anfrage nr 11 libérée : 400 €",
+   "rezept": {
+    "familie": "be/kraftstoff-1.mjs",
+    "anker": [
+     "kraftstoff-annehmen"
+    ]
+   }
   },
   {
    "quelle": "v3",
@@ -3098,7 +3276,13 @@
    ],
    "kette": "T5",
    "glied": 7,
-   "text": "Schulung de M12 enregistrée (8 h)"
+   "text": "Schulung de M12 enregistrée (8 h)",
+   "rezept": {
+    "familie": "be/verwaltung-2.mjs",
+    "anker": [
+     "verwaltung-schulung-anlegen"
+    ]
+   }
   },
   {
    "quelle": "v3",
@@ -3164,7 +3348,13 @@
    ],
    "kette": "T3",
    "glied": 3,
-   "text": "Anfrage nr 26 libérée : 300 €"
+   "text": "Anfrage nr 26 libérée : 300 €",
+   "rezept": {
+    "familie": "be/kraftstoff-1.mjs",
+    "anker": [
+     "kraftstoff-annehmen"
+    ]
+   }
   },
   {
    "id": "2026-12-01|kraftstoff|annehmen-wieder-erlaubt|nr26#v3",
@@ -3262,7 +3452,13 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Krank + Arbeit : M05 est krank le 01.12. et pointe quand même → Klärung AH ; UP + Schicht : on tente d'assigner une Schicht à M03, en Sicherheitsunterweisung ce jour, et le plan refuse en NOMMANT ; Tausch (M09), Unterkunft Problem, Baustellenproblem, Notfall 112 testé, Standort senden, GPS indisponible"
+   "text": "Krank + Arbeit : M05 est krank le 01.12. et pointe quand même → Klärung AH ; UP + Schicht : on tente d'assigner une Schicht à M03, en Sicherheitsunterweisung ce jour, et le plan refuse en NOMMANT ; Tausch (M09), Unterkunft Problem, Baustellenproblem, Notfall 112 testé, Standort senden, GPS indisponible",
+   "rezept": {
+    "familie": "be/mitarbeiter-3.mjs",
+    "anker": [
+     "mitarbeiter-tausch"
+    ]
+   }
   },
   {
    "id": "2026-12-01|einsatzleiter|schicht-bei-up|M03#v3",
@@ -3308,7 +3504,13 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Krank + Arbeit : M05 est krank le 01.12. et pointe quand même → Klärung AH ; UP + Schicht : on tente d'assigner une Schicht à M03, en Sicherheitsunterweisung ce jour, et le plan refuse en NOMMANT ; Tausch (M09), Unterkunft Problem, Baustellenproblem, Notfall 112 testé, Standort senden, GPS indisponible"
+   "text": "Krank + Arbeit : M05 est krank le 01.12. et pointe quand même → Klärung AH ; UP + Schicht : on tente d'assigner une Schicht à M03, en Sicherheitsunterweisung ce jour, et le plan refuse en NOMMANT ; Tausch (M09), Unterkunft Problem, Baustellenproblem, Notfall 112 testé, Standort senden, GPS indisponible",
+   "rezept": {
+    "familie": "be/einsatzleiter-1.mjs",
+    "anker": [
+     "einsatzleiter-plan-equipe-affecter"
+    ]
+   }
   },
   {
    "quelle": "v3",
@@ -3365,7 +3567,13 @@
    ],
    "kette": "T10",
    "glied": 4,
-   "text": "Ereignis panne · N-VT 2606 Sprinter Nürnberg · Panne auf der Fahrt zur Baustelle B06 — Getriebe · 2200 €"
+   "text": "Ereignis panne · N-VT 2606 Sprinter Nürnberg · Panne auf der Fahrt zur Baustelle B06 — Getriebe · 2200 €",
+   "rezept": {
+    "familie": "be/fuhrpark-3.mjs",
+    "anker": [
+     "fuhrpark-ereignis-anlegen"
+    ]
+   }
   },
   {
    "id": "2026-12-01|teamleiter|aufgabe-blockiert|material-rueckgaben#v3",
@@ -3416,7 +3624,13 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Aufgabe blockiert ; Organisation zurücknehmen ; Prüfung aufheben"
+   "text": "Aufgabe blockiert ; Organisation zurücknehmen ; Prüfung aufheben",
+   "rezept": {
+    "familie": "be/teamleiter-2.mjs",
+    "anker": [
+     "teamleiter-ueberwachung-zugewiesen"
+    ]
+   }
   },
   {
    "id": "2026-12-01|verwaltung|dokument-anfordern|M06#v3",
@@ -3465,7 +3679,13 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Document de M06 : nicht planbar, Dokument anfordern"
+   "text": "Document de M06 : nicht planbar, Dokument anfordern",
+   "rezept": {
+    "familie": "be/verwaltung-2.mjs",
+    "anker": [
+     "verwaltung-radare-dokumente"
+    ]
+   }
   },
   {
    "quelle": "v3",
@@ -3528,7 +3748,13 @@
    ],
    "kette": "T10",
    "glied": 2,
-   "text": "Kfz-Kosten leasing · KA-VT 2603 · Leasingrate Dezember · 300 €"
+   "text": "Kfz-Kosten leasing · KA-VT 2603 · Leasingrate Dezember · 300 €",
+   "rezept": {
+    "familie": "be/fuhrpark-4.mjs",
+    "anker": [
+     "fuhrpark-kfzkosten-erfassen"
+    ]
+   }
   },
   {
    "quelle": "v3",
@@ -3591,7 +3817,13 @@
    ],
    "kette": "T10",
    "glied": 2,
-   "text": "Kfz-Kosten versicherung · KA-VT 2603 · Kfz-Versicherung Q4 · 120 €"
+   "text": "Kfz-Kosten versicherung · KA-VT 2603 · Kfz-Versicherung Q4 · 120 €",
+   "rezept": {
+    "familie": "be/fuhrpark-4.mjs",
+    "anker": [
+     "fuhrpark-kfzkosten-erfassen"
+    ]
+   }
   },
   {
    "quelle": "v3",
@@ -3654,7 +3886,13 @@
    ],
    "kette": "T10",
    "glied": 2,
-   "text": "Kfz-Kosten leasing · DA-VT 2605 · Leasingrate Dezember · 300 €"
+   "text": "Kfz-Kosten leasing · DA-VT 2605 · Leasingrate Dezember · 300 €",
+   "rezept": {
+    "familie": "be/fuhrpark-4.mjs",
+    "anker": [
+     "fuhrpark-kfzkosten-erfassen"
+    ]
+   }
   },
   {
    "quelle": "v3",
@@ -3717,7 +3955,13 @@
    ],
    "kette": "T10",
    "glied": 2,
-   "text": "Kfz-Kosten sonstiges · DA-VT 2605 · Reifenwechsel · 150 €"
+   "text": "Kfz-Kosten sonstiges · DA-VT 2605 · Reifenwechsel · 150 €",
+   "rezept": {
+    "familie": "be/fuhrpark-4.mjs",
+    "anker": [
+     "fuhrpark-kfzkosten-erfassen"
+    ]
+   }
   },
   {
    "quelle": "v3",
@@ -3780,7 +4024,13 @@
    ],
    "kette": "T10",
    "glied": 2,
-   "text": "Kfz-Kosten leasing · F-VT 2601 · Leasingrate Dezember · 300 €"
+   "text": "Kfz-Kosten leasing · F-VT 2601 · Leasingrate Dezember · 300 €",
+   "rezept": {
+    "familie": "be/fuhrpark-4.mjs",
+    "anker": [
+     "fuhrpark-kfzkosten-erfassen"
+    ]
+   }
   },
   {
    "quelle": "v3",
@@ -3843,7 +4093,13 @@
    ],
    "kette": "T10",
    "glied": 2,
-   "text": "Kfz-Kosten versicherung · MA-VT 2602 · Kfz-Versicherung Q4 · 100 €"
+   "text": "Kfz-Kosten versicherung · MA-VT 2602 · Kfz-Versicherung Q4 · 100 €",
+   "rezept": {
+    "familie": "be/fuhrpark-4.mjs",
+    "anker": [
+     "fuhrpark-kfzkosten-erfassen"
+    ]
+   }
   },
   {
    "quelle": "v3",
@@ -3906,7 +4162,13 @@
    ],
    "kette": "T10",
    "glied": 2,
-   "text": "Kfz-Kosten versicherung · KL-VT 2607 · Kfz-Versicherung Q4 · 110 €"
+   "text": "Kfz-Kosten versicherung · KL-VT 2607 · Kfz-Versicherung Q4 · 110 €",
+   "rezept": {
+    "familie": "be/fuhrpark-4.mjs",
+    "anker": [
+     "fuhrpark-kfzkosten-erfassen"
+    ]
+   }
   },
   {
    "quelle": "v3",
@@ -3969,7 +4231,13 @@
    ],
    "kette": "T10",
    "glied": 2,
-   "text": "Kfz-Kosten versicherung · AB-VT 2608 · Kfz-Versicherung Q4 · 110 €"
+   "text": "Kfz-Kosten versicherung · AB-VT 2608 · Kfz-Versicherung Q4 · 110 €",
+   "rezept": {
+    "familie": "be/fuhrpark-4.mjs",
+    "anker": [
+     "fuhrpark-kfzkosten-erfassen"
+    ]
+   }
   },
   {
    "quelle": "v3",
@@ -4032,7 +4300,13 @@
    ],
    "kette": "T10",
    "glied": 2,
-   "text": "Kfz-Kosten versicherung · F-VT 2601 · Kfz-Versicherung Q4 · 100 €"
+   "text": "Kfz-Kosten versicherung · F-VT 2601 · Kfz-Versicherung Q4 · 100 €",
+   "rezept": {
+    "familie": "be/fuhrpark-4.mjs",
+    "anker": [
+     "fuhrpark-kfzkosten-erfassen"
+    ]
+   }
   },
   {
    "quelle": "v3",
@@ -4095,7 +4369,13 @@
    ],
    "kette": "T10",
    "glied": 2,
-   "text": "Kfz-Kosten versicherung · DA-VT 2605 · Kfz-Versicherung Q4 · 100 €"
+   "text": "Kfz-Kosten versicherung · DA-VT 2605 · Kfz-Versicherung Q4 · 100 €",
+   "rezept": {
+    "familie": "be/fuhrpark-4.mjs",
+    "anker": [
+     "fuhrpark-kfzkosten-erfassen"
+    ]
+   }
   },
   {
    "id": "2026-12-01|teamleiter|organisation-zuruecknehmen|einsatzleiter#v3",
@@ -4142,7 +4422,13 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Aufgabe blockiert ; Organisation zurücknehmen ; Prüfung aufheben"
+   "text": "Aufgabe blockiert ; Organisation zurücknehmen ; Prüfung aufheben",
+   "rezept": {
+    "familie": "be/einsatzleiter-5.mjs",
+    "anker": [
+     "einsatzleiter-todos-meine-aufgaben"
+    ]
+   }
   },
   {
    "id": "2026-12-01|verwaltung|au-m10-lesen|M10#v3",
@@ -4243,7 +4529,13 @@
    ],
    "kette": "T10",
    "glied": 2,
-   "text": "Kfz-Kosten versicherung · SB-VT 2604 · Kfz-Versicherung Q4 · 100 €"
+   "text": "Kfz-Kosten versicherung · SB-VT 2604 · Kfz-Versicherung Q4 · 100 €",
+   "rezept": {
+    "familie": "be/fuhrpark-4.mjs",
+    "anker": [
+     "fuhrpark-kfzkosten-erfassen"
+    ]
+   }
   },
   {
    "quelle": "v3",
@@ -4306,7 +4598,13 @@
    ],
    "kette": "T10",
    "glied": 2,
-   "text": "Kfz-Kosten versicherung · N-VT 2606 · Kfz-Versicherung Q4 · 100 €"
+   "text": "Kfz-Kosten versicherung · N-VT 2606 · Kfz-Versicherung Q4 · 100 €",
+   "rezept": {
+    "familie": "be/fuhrpark-4.mjs",
+    "anker": [
+     "fuhrpark-kfzkosten-erfassen"
+    ]
+   }
   },
   {
    "id": "2026-12-01|teamleiter|pruefung-aufheben|einsatzleiter#v3",
@@ -4353,7 +4651,13 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Aufgabe blockiert ; Organisation zurücknehmen ; Prüfung aufheben"
+   "text": "Aufgabe blockiert ; Organisation zurücknehmen ; Prüfung aufheben",
+   "rezept": {
+    "familie": "be/teamleiter-1.mjs",
+    "anker": [
+     "teamleiter-aufgabe-pruefung-aufheben"
+    ]
+   }
   },
   {
    "id": "2026-12-01|einsatzleiter|krank-entscheiden|M14#v3",
@@ -4476,7 +4780,13 @@
    ],
    "kette": "T5",
    "glied": 5,
-   "text": "Krankmeldung (AU) de M05 : décision genehmigt"
+   "text": "Krankmeldung (AU) de M05 : décision genehmigt",
+   "rezept": {
+    "familie": "be/mitarbeiter-2.mjs",
+    "anker": [
+     "mitarbeiter-krank"
+    ]
+   }
   },
   {
    "id": "2026-12-01|einsatzleiter|ersatz-vorschlagen|krank#v3",
@@ -4576,7 +4886,13 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Panne B06 (Sprinter Nürnberg) : Ereignis, Kosten schätzen, Werkstatt, Rechnung à la Leitung"
+   "text": "Panne B06 (Sprinter Nürnberg) : Ereignis, Kosten schätzen, Werkstatt, Rechnung à la Leitung",
+   "rezept": {
+    "familie": "be/fuhrpark-3.mjs",
+    "anker": [
+     "fuhrpark-panne-schaetzen"
+    ]
+   }
   },
   {
    "quelle": "v3",
@@ -4643,7 +4959,13 @@
    ],
    "kette": "T5",
    "glied": 5,
-   "text": "Krankmeldung (AU) de M07 : décision genehmigt"
+   "text": "Krankmeldung (AU) de M07 : décision genehmigt",
+   "rezept": {
+    "familie": "be/mitarbeiter-2.mjs",
+    "anker": [
+     "mitarbeiter-krank"
+    ]
+   }
   },
   {
    "quelle": "v3",
@@ -4710,7 +5032,13 @@
    ],
    "kette": "T5",
    "glied": 5,
-   "text": "Krankmeldung (AU) de M11 : décision genehmigt"
+   "text": "Krankmeldung (AU) de M11 : décision genehmigt",
+   "rezept": {
+    "familie": "be/mitarbeiter-2.mjs",
+    "anker": [
+     "mitarbeiter-krank"
+    ]
+   }
   },
   {
    "quelle": "v3",
@@ -4827,7 +5155,13 @@
    ],
    "kette": "T5",
    "glied": 5,
-   "text": "Krankmeldung (AU) de M15 : décision genehmigt"
+   "text": "Krankmeldung (AU) de M15 : décision genehmigt",
+   "rezept": {
+    "familie": "be/mitarbeiter-2.mjs",
+    "anker": [
+     "mitarbeiter-krank"
+    ]
+   }
   },
   {
    "id": "2026-12-01|fuhrpark|panne-an-leitung|N-VT2606#v3",
@@ -4875,7 +5209,13 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "La Rechnung de la panne part à la Leitung"
+   "text": "La Rechnung de la panne part à la Leitung",
+   "rezept": {
+    "familie": "be/fuhrpark-3.mjs",
+    "anker": [
+     "fuhrpark-panne-leitung"
+    ]
+   }
   },
   {
    "id": "2026-12-01|unterkunft|entscheidung-lesen|B02#v3",
@@ -5033,7 +5373,13 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "T3 ⑧ L'Unterkunft-Entscheidung compare la route tous les jours à un lit sur place : formule, source, économie, urgence ; les seuils 150 € / 2 jours et 400 € / 5 jours se lisent en clair, et le temps de volant n'est PAS compté comme un coût"
+   "text": "T3 ⑧ L'Unterkunft-Entscheidung compare la route tous les jours à un lit sur place : formule, source, économie, urgence ; les seuils 150 € / 2 jours et 400 € / 5 jours se lisent en clair, et le temps de volant n'est PAS compté comme un coût",
+   "rezept": {
+    "familie": "u-unterkunft-entscheidung.schirm.mjs",
+    "anker": [
+     "ue-r2"
+    ]
+   }
   },
   {
    "id": "2026-12-01|unterkunft|vertrag-lesen|U01-dezember#v3",
@@ -5182,7 +5528,13 @@
    ],
    "kette": "T3",
    "glied": 6,
-   "text": "Lohnabzug proposé pour M11 : 35 €"
+   "text": "Lohnabzug proposé pour M11 : 35 €",
+   "rezept": {
+    "familie": "be/lohn-4.mjs",
+    "anker": [
+     "lohn-abzuege-kraftstoff-storno"
+    ]
+   }
   },
   {
    "id": "2026-12-01|lohn|pruefassistent-lesen|tankgeld#v3",
@@ -5290,7 +5642,13 @@
    ],
    "kette": "T3",
    "glied": 10,
-   "text": "Le Lohn confirme le Lohnabzug de M11 (35 €)"
+   "text": "Le Lohn confirme le Lohnabzug de M11 (35 €)",
+   "rezept": {
+    "familie": "be/lohn-1.mjs",
+    "anker": [
+     "lohn-monat-ouvrir"
+    ]
+   }
   },
   {
    "quelle": "v3",
@@ -5353,7 +5711,13 @@
    ],
    "kette": "T10",
    "glied": 3,
-   "text": "Affecte la position « Leasingrate Dezember » (300 €) à VT2609-B03 Karlsruhe, manuell"
+   "text": "Affecte la position « Leasingrate Dezember » (300 €) à VT2609-B03 Karlsruhe, manuell",
+   "rezept": {
+    "familie": "be/statistiker-1.mjs",
+    "anker": [
+     "statistiker-vorschlag-entscheiden"
+    ]
+   }
   },
   {
    "quelle": "v3",
@@ -5416,7 +5780,13 @@
    ],
    "kette": "T10",
    "glied": 3,
-   "text": "Affecte la position « Kfz-Versicherung Q4 » (120 €) à VT2609-B03 Karlsruhe, manuell"
+   "text": "Affecte la position « Kfz-Versicherung Q4 » (120 €) à VT2609-B03 Karlsruhe, manuell",
+   "rezept": {
+    "familie": "be/statistiker-1.mjs",
+    "anker": [
+     "statistiker-vorschlag-entscheiden"
+    ]
+   }
   },
   {
    "quelle": "v3",
@@ -5479,7 +5849,13 @@
    ],
    "kette": "T10",
    "glied": 3,
-   "text": "Affecte la position « Leasingrate Dezember » (300 €) à VT2609-B05 Darmstadt, manuell"
+   "text": "Affecte la position « Leasingrate Dezember » (300 €) à VT2609-B05 Darmstadt, manuell",
+   "rezept": {
+    "familie": "be/statistiker-1.mjs",
+    "anker": [
+     "statistiker-vorschlag-entscheiden"
+    ]
+   }
   },
   {
    "quelle": "v3",
@@ -5542,7 +5918,13 @@
    ],
    "kette": "T10",
    "glied": 3,
-   "text": "Affecte la position « Reifenwechsel » (150 €) à VT2609-B05 Darmstadt, manuell"
+   "text": "Affecte la position « Reifenwechsel » (150 €) à VT2609-B05 Darmstadt, manuell",
+   "rezept": {
+    "familie": "be/statistiker-1.mjs",
+    "anker": [
+     "statistiker-vorschlag-entscheiden"
+    ]
+   }
   },
   {
    "quelle": "v3",
@@ -5605,7 +5987,13 @@
    ],
    "kette": "T10",
    "glied": 3,
-   "text": "Affecte la position « Leasingrate Dezember » (300 €) à VT2609-B02 Mannheim, manuell"
+   "text": "Affecte la position « Leasingrate Dezember » (300 €) à VT2609-B02 Mannheim, manuell",
+   "rezept": {
+    "familie": "be/statistiker-1.mjs",
+    "anker": [
+     "statistiker-vorschlag-entscheiden"
+    ]
+   }
   },
   {
    "quelle": "v3",
@@ -5668,7 +6056,13 @@
    ],
    "kette": "T10",
    "glied": 3,
-   "text": "Affecte la position « Kfz-Versicherung Q4 » (100 €) à VT2609-B02 Mannheim, manuell"
+   "text": "Affecte la position « Kfz-Versicherung Q4 » (100 €) à VT2609-B02 Mannheim, manuell",
+   "rezept": {
+    "familie": "be/statistiker-1.mjs",
+    "anker": [
+     "statistiker-vorschlag-entscheiden"
+    ]
+   }
   },
   {
    "quelle": "v3",
@@ -5731,7 +6125,13 @@
    ],
    "kette": "T10",
    "glied": 3,
-   "text": "Affecte la position « Kfz-Versicherung Q4 » (110 €) à VT2609-B07 Kaiserslautern, manuell"
+   "text": "Affecte la position « Kfz-Versicherung Q4 » (110 €) à VT2609-B07 Kaiserslautern, manuell",
+   "rezept": {
+    "familie": "be/statistiker-1.mjs",
+    "anker": [
+     "statistiker-vorschlag-entscheiden"
+    ]
+   }
   },
   {
    "quelle": "v3",
@@ -5794,7 +6194,13 @@
    ],
    "kette": "T10",
    "glied": 3,
-   "text": "Affecte la position « Kfz-Versicherung Q4 » (110 €) à VT2609-B07 Kaiserslautern, manuell"
+   "text": "Affecte la position « Kfz-Versicherung Q4 » (110 €) à VT2609-B07 Kaiserslautern, manuell",
+   "rezept": {
+    "familie": "be/statistiker-1.mjs",
+    "anker": [
+     "statistiker-vorschlag-entscheiden"
+    ]
+   }
   },
   {
    "quelle": "v3",
@@ -5857,7 +6263,13 @@
    ],
    "kette": "T10",
    "glied": 3,
-   "text": "Affecte la position « Kfz-Versicherung Q4 » (100 €) à VT2609-B01 Frankfurt, manuell"
+   "text": "Affecte la position « Kfz-Versicherung Q4 » (100 €) à VT2609-B01 Frankfurt, manuell",
+   "rezept": {
+    "familie": "be/statistiker-1.mjs",
+    "anker": [
+     "statistiker-vorschlag-entscheiden"
+    ]
+   }
   },
   {
    "quelle": "v3",
@@ -5920,7 +6332,13 @@
    ],
    "kette": "T10",
    "glied": 3,
-   "text": "Affecte la position « Kfz-Versicherung Q4 » (100 €) à VT2609-B01 Frankfurt, manuell"
+   "text": "Affecte la position « Kfz-Versicherung Q4 » (100 €) à VT2609-B01 Frankfurt, manuell",
+   "rezept": {
+    "familie": "be/statistiker-1.mjs",
+    "anker": [
+     "statistiker-vorschlag-entscheiden"
+    ]
+   }
   },
   {
    "quelle": "v3",
@@ -5983,7 +6401,13 @@
    ],
    "kette": "T10",
    "glied": 3,
-   "text": "Affecte la position « Kfz-Versicherung Q4 » (100 €) à VT2609-B04 Saarbrücken, manuell"
+   "text": "Affecte la position « Kfz-Versicherung Q4 » (100 €) à VT2609-B04 Saarbrücken, manuell",
+   "rezept": {
+    "familie": "be/statistiker-1.mjs",
+    "anker": [
+     "statistiker-vorschlag-entscheiden"
+    ]
+   }
   },
   {
    "quelle": "v3",
@@ -6046,7 +6470,13 @@
    ],
    "kette": "T10",
    "glied": 3,
-   "text": "Affecte la position « Kfz-Versicherung Q4 » (100 €) à VT2609-B04 Saarbrücken, manuell"
+   "text": "Affecte la position « Kfz-Versicherung Q4 » (100 €) à VT2609-B04 Saarbrücken, manuell",
+   "rezept": {
+    "familie": "be/statistiker-1.mjs",
+    "anker": [
+     "statistiker-vorschlag-entscheiden"
+    ]
+   }
   },
   {
    "quelle": "v3",
@@ -6336,7 +6766,12 @@
    ],
    "kette": "T1",
    "glied": 4,
-   "text": "L'Einsatzleitung constate la Durchführung de la Schicht M10 (B02 06:00-12:00)"
+   "text": "L'Einsatzleitung constate la Durchführung de la Schicht M10 (B02 06:00-12:00)",
+   "rezept": {
+    "anker": [
+     "df.durchgefuehrt"
+    ]
+   }
   },
   {
    "quelle": "v3",
@@ -7551,7 +7986,12 @@
    ],
    "kette": "T1",
    "glied": 4,
-   "text": "L'Einsatzleitung constate la Durchführung de la Schicht M01 (B05 06:00-18:00)"
+   "text": "L'Einsatzleitung constate la Durchführung de la Schicht M01 (B05 06:00-18:00)",
+   "rezept": {
+    "anker": [
+     "df.durchgefuehrt"
+    ]
+   }
   },
   {
    "quelle": "v3",
@@ -7620,7 +8060,12 @@
    ],
    "kette": "T1",
    "glied": 4,
-   "text": "L'Einsatzleitung constate la Durchführung de la Schicht M04 (B07 06:00-18:00)"
+   "text": "L'Einsatzleitung constate la Durchführung de la Schicht M04 (B07 06:00-18:00)",
+   "rezept": {
+    "anker": [
+     "df.durchgefuehrt"
+    ]
+   }
   },
   {
    "quelle": "v3",
@@ -7689,7 +8134,12 @@
    ],
    "kette": "T1",
    "glied": 4,
-   "text": "L'Einsatzleitung constate la Durchführung de la Schicht M06 (B02 06:00-18:00)"
+   "text": "L'Einsatzleitung constate la Durchführung de la Schicht M06 (B02 06:00-18:00)",
+   "rezept": {
+    "anker": [
+     "df.durchgefuehrt"
+    ]
+   }
   },
   {
    "quelle": "v3",
@@ -7758,7 +8208,12 @@
    ],
    "kette": "T1",
    "glied": 4,
-   "text": "L'Einsatzleitung constate la Durchführung de la Schicht M08 (B03 06:00-18:00)"
+   "text": "L'Einsatzleitung constate la Durchführung de la Schicht M08 (B03 06:00-18:00)",
+   "rezept": {
+    "anker": [
+     "df.durchgefuehrt"
+    ]
+   }
   },
   {
    "quelle": "v3",
@@ -7827,7 +8282,12 @@
    ],
    "kette": "T1",
    "glied": 4,
-   "text": "L'Einsatzleitung constate la Durchführung de la Schicht M13 (B04 06:00-18:00)"
+   "text": "L'Einsatzleitung constate la Durchführung de la Schicht M13 (B04 06:00-18:00)",
+   "rezept": {
+    "anker": [
+     "df.durchgefuehrt"
+    ]
+   }
   },
   {
    "quelle": "v3",
@@ -8051,7 +8511,12 @@
    ],
    "kette": "T1",
    "glied": 4,
-   "text": "L'Einsatzleitung constate la Durchführung de la Schicht M10 (B03 13:00-19:00)"
+   "text": "L'Einsatzleitung constate la Durchführung de la Schicht M10 (B03 13:00-19:00)",
+   "rezept": {
+    "anker": [
+     "df.durchgefuehrt"
+    ]
+   }
   },
   {
    "quelle": "v3",
@@ -8108,7 +8573,13 @@
    ],
    "kette": "T3",
    "glied": 4,
-   "text": "M05 dépose le Tankbeleg de l'Anfrage nr 3 : 250 €"
+   "text": "M05 dépose le Tankbeleg de l'Anfrage nr 3 : 250 €",
+   "rezept": {
+    "familie": "be/kraftstoff-1.mjs",
+    "anker": [
+     "kraftstoff-tankbeleg-pruefen"
+    ]
+   }
   },
   {
    "id": "2026-12-01|qm|abweichung-empfangen|M08#v3",
@@ -8222,7 +8693,13 @@
    ],
    "kette": "T3",
    "glied": 4,
-   "text": "M02 dépose le Tankbeleg de l'Anfrage nr 18 : 200 €"
+   "text": "M02 dépose le Tankbeleg de l'Anfrage nr 18 : 200 €",
+   "rezept": {
+    "familie": "be/kraftstoff-1.mjs",
+    "anker": [
+     "kraftstoff-tankbeleg-pruefen"
+    ]
+   }
   },
   {
    "quelle": "v3",
@@ -8279,7 +8756,13 @@
    ],
    "kette": "T3",
    "glied": 4,
-   "text": "M07 dépose le Tankbeleg de l'Anfrage nr 27 : 300 €"
+   "text": "M07 dépose le Tankbeleg de l'Anfrage nr 27 : 300 €",
+   "rezept": {
+    "familie": "be/kraftstoff-1.mjs",
+    "anker": [
+     "kraftstoff-tankbeleg-pruefen"
+    ]
+   }
   },
   {
    "id": "2026-12-01|mitarbeiter|unterkunft-problem|M09#v3",

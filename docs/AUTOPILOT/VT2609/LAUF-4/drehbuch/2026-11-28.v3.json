@@ -72,7 +72,12 @@
    ],
    "kette": "T1",
    "glied": 1,
-   "text": "Schicht M01 · VT2609-B05 Darmstadt · 250 BAE · 06:00-17:38 · Samstag (kein SZ) · (Schicht justierbar : -22 min nettes, l'heure de fin ci-dessus en tient compte)"
+   "text": "Schicht M01 · VT2609-B05 Darmstadt · 250 BAE · 06:00-17:38 · Samstag (kein SZ) · (Schicht justierbar : -22 min nettes, l'heure de fin ci-dessus en tient compte)",
+   "rezept": {
+    "anker": [
+     "wochenplan.zeile"
+    ]
+   }
   },
   {
    "quelle": "v3",
@@ -144,7 +149,12 @@
    ],
    "kette": "T1",
    "glied": 1,
-   "text": "Schicht M02 · VT2609-B05 Darmstadt · 250 BAE · 06:00-17:46 · Samstag (kein SZ) · (Schicht justierbar : -14 min nettes, l'heure de fin ci-dessus en tient compte)"
+   "text": "Schicht M02 · VT2609-B05 Darmstadt · 250 BAE · 06:00-17:46 · Samstag (kein SZ) · (Schicht justierbar : -14 min nettes, l'heure de fin ci-dessus en tient compte)",
+   "rezept": {
+    "anker": [
+     "wochenplan.zeile"
+    ]
+   }
   },
   {
    "quelle": "v3",
@@ -216,7 +226,12 @@
    ],
    "kette": "T1",
    "glied": 1,
-   "text": "Schicht M03 · VT2609-B01 Frankfurt · 275 MO LF · 06:00-18:00 · Samstag (kein SZ)"
+   "text": "Schicht M03 · VT2609-B01 Frankfurt · 275 MO LF · 06:00-18:00 · Samstag (kein SZ)",
+   "rezept": {
+    "anker": [
+     "wochenplan.zeile"
+    ]
+   }
   },
   {
    "quelle": "v3",
@@ -288,7 +303,12 @@
    ],
    "kette": "T1",
    "glied": 1,
-   "text": "Schicht M04 · VT2609-B01 Frankfurt · 300 SAS · 06:00-17:48 · Samstag (kein SZ) · (Schicht justierbar : -12 min nettes, l'heure de fin ci-dessus en tient compte)"
+   "text": "Schicht M04 · VT2609-B01 Frankfurt · 300 SAS · 06:00-17:48 · Samstag (kein SZ) · (Schicht justierbar : -12 min nettes, l'heure de fin ci-dessus en tient compte)",
+   "rezept": {
+    "anker": [
+     "wochenplan.zeile"
+    ]
+   }
   },
   {
    "quelle": "v3",
@@ -360,7 +380,12 @@
    ],
    "kette": "T1",
    "glied": 1,
-   "text": "Schicht M05 · VT2609-B01 Frankfurt · 275 MO LF · 06:00-18:08 · Samstag (kein SZ) · (Schicht justierbar : +8 min nettes, l'heure de fin ci-dessus en tient compte)"
+   "text": "Schicht M05 · VT2609-B01 Frankfurt · 275 MO LF · 06:00-18:08 · Samstag (kein SZ) · (Schicht justierbar : +8 min nettes, l'heure de fin ci-dessus en tient compte)",
+   "rezept": {
+    "anker": [
+     "wochenplan.zeile"
+    ]
+   }
   },
   {
    "quelle": "v3",
@@ -432,7 +457,12 @@
    ],
    "kette": "T1",
    "glied": 1,
-   "text": "Schicht M06 · VT2609-B02 Mannheim · 250 BAE · 06:00-18:14 · Samstag (kein SZ) · (Schicht justierbar : +14 min nettes, l'heure de fin ci-dessus en tient compte)"
+   "text": "Schicht M06 · VT2609-B02 Mannheim · 250 BAE · 06:00-18:14 · Samstag (kein SZ) · (Schicht justierbar : +14 min nettes, l'heure de fin ci-dessus en tient compte)",
+   "rezept": {
+    "anker": [
+     "wochenplan.zeile"
+    ]
+   }
   },
   {
    "quelle": "v3",
@@ -504,7 +534,12 @@
    ],
    "kette": "T1",
    "glied": 1,
-   "text": "Schicht M07 · VT2609-B06 Nürnberg · 300 SAS · 06:00-17:52 · Samstag (kein SZ) · (Schicht justierbar : -8 min nettes, l'heure de fin ci-dessus en tient compte)"
+   "text": "Schicht M07 · VT2609-B06 Nürnberg · 300 SAS · 06:00-17:52 · Samstag (kein SZ) · (Schicht justierbar : -8 min nettes, l'heure de fin ci-dessus en tient compte)",
+   "rezept": {
+    "anker": [
+     "wochenplan.zeile"
+    ]
+   }
   },
   {
    "quelle": "v3",
@@ -576,7 +611,12 @@
    ],
    "kette": "T1",
    "glied": 1,
-   "text": "Schicht M08 · VT2609-B03 Karlsruhe · 275 MO LF · 06:00-17:40 · Samstag (kein SZ) · (Schicht justierbar : -20 min nettes, l'heure de fin ci-dessus en tient compte)"
+   "text": "Schicht M08 · VT2609-B03 Karlsruhe · 275 MO LF · 06:00-17:40 · Samstag (kein SZ) · (Schicht justierbar : -20 min nettes, l'heure de fin ci-dessus en tient compte)",
+   "rezept": {
+    "anker": [
+     "wochenplan.zeile"
+    ]
+   }
   },
   {
    "quelle": "v3",
@@ -648,7 +688,12 @@
    ],
    "kette": "T1",
    "glied": 1,
-   "text": "Schicht M09 · VT2609-B02 Mannheim · 250 BAE · 06:00-18:00 · Samstag (kein SZ)"
+   "text": "Schicht M09 · VT2609-B02 Mannheim · 250 BAE · 06:00-18:00 · Samstag (kein SZ)",
+   "rezept": {
+    "anker": [
+     "wochenplan.zeile"
+    ]
+   }
   },
   {
    "quelle": "v3",
@@ -720,7 +765,12 @@
    ],
    "kette": "T1",
    "glied": 1,
-   "text": "Schicht M11 · VT2609-B03 Karlsruhe · 275 MO LF · 06:00-17:57 · Samstag (kein SZ) · (Schicht justierbar : -3 min nettes, l'heure de fin ci-dessus en tient compte)"
+   "text": "Schicht M11 · VT2609-B03 Karlsruhe · 275 MO LF · 06:00-17:57 · Samstag (kein SZ) · (Schicht justierbar : -3 min nettes, l'heure de fin ci-dessus en tient compte)",
+   "rezept": {
+    "anker": [
+     "wochenplan.zeile"
+    ]
+   }
   },
   {
    "quelle": "v3",
@@ -792,7 +842,12 @@
    ],
    "kette": "T1",
    "glied": 1,
-   "text": "Schicht M12 · VT2609-B04 Saarbrücken · 225 ARB W · 06:00-18:00 · Samstag (kein SZ)"
+   "text": "Schicht M12 · VT2609-B04 Saarbrücken · 225 ARB W · 06:00-18:00 · Samstag (kein SZ)",
+   "rezept": {
+    "anker": [
+     "wochenplan.zeile"
+    ]
+   }
   },
   {
    "quelle": "v3",
@@ -864,7 +919,12 @@
    ],
    "kette": "T1",
    "glied": 1,
-   "text": "Schicht M13 · VT2609-B04 Saarbrücken · 250 BAE · 06:00-18:00 · Samstag (kein SZ)"
+   "text": "Schicht M13 · VT2609-B04 Saarbrücken · 250 BAE · 06:00-18:00 · Samstag (kein SZ)",
+   "rezept": {
+    "anker": [
+     "wochenplan.zeile"
+    ]
+   }
   },
   {
    "quelle": "v3",
@@ -936,7 +996,12 @@
    ],
    "kette": "T1",
    "glied": 1,
-   "text": "Schicht M14 · VT2609-B06 Nürnberg · 275 MO LF · 06:00-17:38 · Samstag (kein SZ) · (Schicht justierbar : -22 min nettes, l'heure de fin ci-dessus en tient compte)"
+   "text": "Schicht M14 · VT2609-B06 Nürnberg · 275 MO LF · 06:00-17:38 · Samstag (kein SZ) · (Schicht justierbar : -22 min nettes, l'heure de fin ci-dessus en tient compte)",
+   "rezept": {
+    "anker": [
+     "wochenplan.zeile"
+    ]
+   }
   },
   {
    "quelle": "v3",
@@ -1008,7 +1073,12 @@
    ],
    "kette": "T1",
    "glied": 1,
-   "text": "Schicht M15 · VT2609-B06 Nürnberg · 250 BAE · 06:00-18:00 · Samstag (kein SZ)"
+   "text": "Schicht M15 · VT2609-B06 Nürnberg · 250 BAE · 06:00-18:00 · Samstag (kein SZ)",
+   "rezept": {
+    "anker": [
+     "wochenplan.zeile"
+    ]
+   }
   },
   {
    "quelle": "v3",
@@ -1081,7 +1151,12 @@
    ],
    "kette": "T9",
    "glied": 3,
-   "text": "Fahrgemeinschaft VT2609-B01 Frankfurt · 06:00 · Fahrer M03 (F-VT 2601) · Mitfahrer M04, M05 · Treffpunkt Sammelplatz VT2609 Frankfurt"
+   "text": "Fahrgemeinschaft VT2609-B01 Frankfurt · 06:00 · Fahrer M03 (F-VT 2601) · Mitfahrer M04, M05 · Treffpunkt Sammelplatz VT2609 Frankfurt",
+   "rezept": {
+    "anker": [
+     "fg.vorschlag"
+    ]
+   }
   },
   {
    "quelle": "v3",
@@ -1153,7 +1228,12 @@
    ],
    "kette": "T9",
    "glied": 3,
-   "text": "Fahrgemeinschaft VT2609-B02 Mannheim · 06:00 · Fahrer M09 (MA-VT 2602) · Mitfahrer M06 · Treffpunkt Sammelplatz VT2609 Mannheim"
+   "text": "Fahrgemeinschaft VT2609-B02 Mannheim · 06:00 · Fahrer M09 (MA-VT 2602) · Mitfahrer M06 · Treffpunkt Sammelplatz VT2609 Mannheim",
+   "rezept": {
+    "anker": [
+     "fg.vorschlag"
+    ]
+   }
   },
   {
    "quelle": "v3",
@@ -1225,7 +1305,12 @@
    ],
    "kette": "T9",
    "glied": 3,
-   "text": "Fahrgemeinschaft VT2609-B03 Karlsruhe · 06:00 · Fahrer M11 (KA-VT 2603) · Mitfahrer M08 · Treffpunkt Sammelplatz VT2609 Karlsruhe"
+   "text": "Fahrgemeinschaft VT2609-B03 Karlsruhe · 06:00 · Fahrer M11 (KA-VT 2603) · Mitfahrer M08 · Treffpunkt Sammelplatz VT2609 Karlsruhe",
+   "rezept": {
+    "anker": [
+     "fg.vorschlag"
+    ]
+   }
   },
   {
    "quelle": "v3",
@@ -1297,7 +1382,12 @@
    ],
    "kette": "T9",
    "glied": 3,
-   "text": "Fahrgemeinschaft VT2609-B04 Saarbrücken · 06:00 · Fahrer M13 (SB-VT 2604) · Mitfahrer M12 · Treffpunkt Sammelplatz VT2609 Saarbrücken"
+   "text": "Fahrgemeinschaft VT2609-B04 Saarbrücken · 06:00 · Fahrer M13 (SB-VT 2604) · Mitfahrer M12 · Treffpunkt Sammelplatz VT2609 Saarbrücken",
+   "rezept": {
+    "anker": [
+     "fg.vorschlag"
+    ]
+   }
   },
   {
    "quelle": "v3",
@@ -1369,7 +1459,12 @@
    ],
    "kette": "T9",
    "glied": 3,
-   "text": "Fahrgemeinschaft VT2609-B05 Darmstadt · 06:00 · Fahrer M01 (DA-VT 2605) · Mitfahrer M02 · Treffpunkt Sammelplatz VT2609 Darmstadt"
+   "text": "Fahrgemeinschaft VT2609-B05 Darmstadt · 06:00 · Fahrer M01 (DA-VT 2605) · Mitfahrer M02 · Treffpunkt Sammelplatz VT2609 Darmstadt",
+   "rezept": {
+    "anker": [
+     "fg.vorschlag"
+    ]
+   }
   },
   {
    "quelle": "v3",
@@ -1442,7 +1537,12 @@
    ],
    "kette": "T9",
    "glied": 3,
-   "text": "Fahrgemeinschaft VT2609-B06 Nürnberg · 06:00 · Fahrer M14 (N-VT 2606) · Mitfahrer M07, M15 · Treffpunkt Sammelplatz VT2609 Nürnberg"
+   "text": "Fahrgemeinschaft VT2609-B06 Nürnberg · 06:00 · Fahrer M14 (N-VT 2606) · Mitfahrer M07, M15 · Treffpunkt Sammelplatz VT2609 Nürnberg",
+   "rezept": {
+    "anker": [
+     "fg.vorschlag"
+    ]
+   }
   },
   {
    "quelle": "v3",
@@ -1521,7 +1621,13 @@
    ],
    "kette": "T1",
    "glied": 2,
-   "text": "M01 confirme sa Schicht (B05 06:00-17:38)"
+   "text": "M01 confirme sa Schicht (B05 06:00-17:38)",
+   "rezept": {
+    "familie": "be/mitarbeiter-1.mjs",
+    "anker": [
+     "mitarbeiter-schicht-bestaetigen"
+    ]
+   }
   },
   {
    "quelle": "v3",
@@ -1600,7 +1706,13 @@
    ],
    "kette": "T1",
    "glied": 2,
-   "text": "M02 confirme sa Schicht (B05 06:00-17:46)"
+   "text": "M02 confirme sa Schicht (B05 06:00-17:46)",
+   "rezept": {
+    "familie": "be/mitarbeiter-1.mjs",
+    "anker": [
+     "mitarbeiter-schicht-bestaetigen"
+    ]
+   }
   },
   {
    "quelle": "v3",
@@ -1679,7 +1791,13 @@
    ],
    "kette": "T1",
    "glied": 2,
-   "text": "M03 confirme sa Schicht (B01 06:00-18:00)"
+   "text": "M03 confirme sa Schicht (B01 06:00-18:00)",
+   "rezept": {
+    "familie": "be/mitarbeiter-1.mjs",
+    "anker": [
+     "mitarbeiter-schicht-bestaetigen"
+    ]
+   }
   },
   {
    "quelle": "v3",
@@ -1758,7 +1876,13 @@
    ],
    "kette": "T1",
    "glied": 2,
-   "text": "M04 confirme sa Schicht (B01 06:00-17:48)"
+   "text": "M04 confirme sa Schicht (B01 06:00-17:48)",
+   "rezept": {
+    "familie": "be/mitarbeiter-1.mjs",
+    "anker": [
+     "mitarbeiter-schicht-bestaetigen"
+    ]
+   }
   },
   {
    "quelle": "v3",
@@ -1837,7 +1961,13 @@
    ],
    "kette": "T1",
    "glied": 2,
-   "text": "M05 confirme sa Schicht (B01 06:00-18:08)"
+   "text": "M05 confirme sa Schicht (B01 06:00-18:08)",
+   "rezept": {
+    "familie": "be/mitarbeiter-1.mjs",
+    "anker": [
+     "mitarbeiter-schicht-bestaetigen"
+    ]
+   }
   },
   {
    "quelle": "v3",
@@ -1916,7 +2046,13 @@
    ],
    "kette": "T1",
    "glied": 2,
-   "text": "M06 confirme sa Schicht (B02 06:00-18:14)"
+   "text": "M06 confirme sa Schicht (B02 06:00-18:14)",
+   "rezept": {
+    "familie": "be/mitarbeiter-1.mjs",
+    "anker": [
+     "mitarbeiter-schicht-bestaetigen"
+    ]
+   }
   },
   {
    "id": "2026-11-28|mitarbeiter|fg-problem-melden|B06#v3",
@@ -2037,7 +2173,13 @@
    ],
    "kette": "T1",
    "glied": 2,
-   "text": "M07 confirme sa Schicht (B06 06:00-17:52)"
+   "text": "M07 confirme sa Schicht (B06 06:00-17:52)",
+   "rezept": {
+    "familie": "be/mitarbeiter-1.mjs",
+    "anker": [
+     "mitarbeiter-schicht-bestaetigen"
+    ]
+   }
   },
   {
    "quelle": "v3",
@@ -2116,7 +2258,13 @@
    ],
    "kette": "T1",
    "glied": 2,
-   "text": "M08 confirme sa Schicht (B03 06:00-17:40)"
+   "text": "M08 confirme sa Schicht (B03 06:00-17:40)",
+   "rezept": {
+    "familie": "be/mitarbeiter-1.mjs",
+    "anker": [
+     "mitarbeiter-schicht-bestaetigen"
+    ]
+   }
   },
   {
    "quelle": "v3",
@@ -2195,7 +2343,13 @@
    ],
    "kette": "T1",
    "glied": 2,
-   "text": "M09 confirme sa Schicht (B02 06:00-18:00)"
+   "text": "M09 confirme sa Schicht (B02 06:00-18:00)",
+   "rezept": {
+    "familie": "be/mitarbeiter-1.mjs",
+    "anker": [
+     "mitarbeiter-schicht-bestaetigen"
+    ]
+   }
   },
   {
    "quelle": "v3",
@@ -2274,7 +2428,13 @@
    ],
    "kette": "T1",
    "glied": 2,
-   "text": "M11 confirme sa Schicht (B03 06:00-17:57)"
+   "text": "M11 confirme sa Schicht (B03 06:00-17:57)",
+   "rezept": {
+    "familie": "be/mitarbeiter-1.mjs",
+    "anker": [
+     "mitarbeiter-schicht-bestaetigen"
+    ]
+   }
   },
   {
    "quelle": "v3",
@@ -2353,7 +2513,13 @@
    ],
    "kette": "T1",
    "glied": 2,
-   "text": "M12 confirme sa Schicht (B04 06:00-18:00)"
+   "text": "M12 confirme sa Schicht (B04 06:00-18:00)",
+   "rezept": {
+    "familie": "be/mitarbeiter-1.mjs",
+    "anker": [
+     "mitarbeiter-schicht-bestaetigen"
+    ]
+   }
   },
   {
    "quelle": "v3",
@@ -2432,7 +2598,13 @@
    ],
    "kette": "T1",
    "glied": 2,
-   "text": "M13 confirme sa Schicht (B04 06:00-18:00)"
+   "text": "M13 confirme sa Schicht (B04 06:00-18:00)",
+   "rezept": {
+    "familie": "be/mitarbeiter-1.mjs",
+    "anker": [
+     "mitarbeiter-schicht-bestaetigen"
+    ]
+   }
   },
   {
    "quelle": "v3",
@@ -2511,7 +2683,13 @@
    ],
    "kette": "T1",
    "glied": 2,
-   "text": "M14 confirme sa Schicht (B06 06:00-17:38)"
+   "text": "M14 confirme sa Schicht (B06 06:00-17:38)",
+   "rezept": {
+    "familie": "be/mitarbeiter-1.mjs",
+    "anker": [
+     "mitarbeiter-schicht-bestaetigen"
+    ]
+   }
   },
   {
    "quelle": "v3",
@@ -2590,7 +2768,13 @@
    ],
    "kette": "T1",
    "glied": 2,
-   "text": "M15 confirme sa Schicht (B06 06:00-18:00)"
+   "text": "M15 confirme sa Schicht (B06 06:00-18:00)",
+   "rezept": {
+    "familie": "be/mitarbeiter-1.mjs",
+    "anker": [
+     "mitarbeiter-schicht-bestaetigen"
+    ]
+   }
   },
   {
    "quelle": "v3",
@@ -3457,7 +3641,13 @@
     "spielbar": false,
     "motif": "même motif qu'au banc"
    },
-   "text": "Troisième Krankmeldung sans AU (M11)"
+   "text": "Troisième Krankmeldung sans AU (M11)",
+   "rezept": {
+    "familie": "be/einsatzleiter-4.mjs",
+    "anker": [
+     "einsatzleiter-antr-au-fehlt"
+    ]
+   }
   },
   {
    "quelle": "v3",
@@ -4350,7 +4540,13 @@
    "kette": "T3",
    "glied": 1,
    "notiz": "La prose range cette Anfrage sous l'Einsatzleitung ; l'app l'envoie depuis l'écran du Mitarbeiter (kalender.js, 17.09.2026 : l'Einsatzleitung n'a pas la vue « fuel »). Le geste est donc joué sous le compte de l'homme.",
-   "text": "M03 envoie la Kraftstoff-Anfrage nr 2 (VT2609-B01 Frankfurt, 300 € · exact)"
+   "text": "M03 envoie la Kraftstoff-Anfrage nr 2 (VT2609-B01 Frankfurt, 300 € · exact)",
+   "rezept": {
+    "familie": "be/mitarbeiter-2.mjs",
+    "anker": [
+     "mitarbeiter-kraftstoff-anfrage"
+    ]
+   }
   },
   {
    "quelle": "v3",
@@ -4417,7 +4613,13 @@
    "kette": "T3",
    "glied": 1,
    "notiz": "La prose range cette Anfrage sous l'Einsatzleitung ; l'app l'envoie depuis l'écran du Mitarbeiter (kalender.js, 17.09.2026 : l'Einsatzleitung n'a pas la vue « fuel »). Le geste est donc joué sous le compte de l'homme.",
-   "text": "M11 envoie la Kraftstoff-Anfrage nr 10 (VT2609-B03 Karlsruhe, 335 € · Beleg inférieur → Lohnabzug (Klärung M11))"
+   "text": "M11 envoie la Kraftstoff-Anfrage nr 10 (VT2609-B03 Karlsruhe, 335 € · Beleg inférieur → Lohnabzug (Klärung M11))",
+   "rezept": {
+    "familie": "be/mitarbeiter-2.mjs",
+    "anker": [
+     "mitarbeiter-kraftstoff-anfrage"
+    ]
+   }
   },
   {
    "quelle": "v3",
@@ -4484,7 +4686,13 @@
    "kette": "T3",
    "glied": 1,
    "notiz": "La prose range cette Anfrage sous l'Einsatzleitung ; l'app l'envoie depuis l'écran du Mitarbeiter (kalender.js, 17.09.2026 : l'Einsatzleitung n'a pas la vue « fuel »). Le geste est donc joué sous le compte de l'homme.",
-   "text": "M14 envoie la Kraftstoff-Anfrage nr 21 (VT2609-B06 Nürnberg, 400 € · refus puis reopen)"
+   "text": "M14 envoie la Kraftstoff-Anfrage nr 21 (VT2609-B06 Nürnberg, 400 € · refus puis reopen)",
+   "rezept": {
+    "familie": "be/mitarbeiter-2.mjs",
+    "anker": [
+     "mitarbeiter-kraftstoff-anfrage"
+    ]
+   }
   },
   {
    "quelle": "v3",
@@ -4554,7 +4762,13 @@
    ],
    "kette": "T4",
    "glied": 1,
-   "text": "Ausgabe par QR : 1 × VT2609 Warnmittel → VT2609-B01 Frankfurt, destinataire M05"
+   "text": "Ausgabe par QR : 1 × VT2609 Warnmittel → VT2609-B01 Frankfurt, destinataire M05",
+   "rezept": {
+    "familie": "be/material-1.mjs",
+    "anker": [
+     "material-rueckgabe-radar"
+    ]
+   }
   },
   {
    "quelle": "v3",
@@ -4600,7 +4814,13 @@
     "ma-tab:chat"
    ],
    "nach": [],
-   "text": "M03 écrit au chat de groupe de sa Schicht (B01)"
+   "text": "M03 écrit au chat de groupe de sa Schicht (B01)",
+   "rezept": {
+    "familie": "be/mitarbeiter-2.mjs",
+    "anker": [
+     "mitarbeiter-chat-schicht"
+    ]
+   }
   },
   {
    "quelle": "v3",
@@ -4670,7 +4890,13 @@
    ],
    "kette": "T4",
    "glied": 1,
-   "text": "Ausgabe par QR : 2 × VT2609 Signalmittel → VT2609-B05 Darmstadt, destinataire M01"
+   "text": "Ausgabe par QR : 2 × VT2609 Signalmittel → VT2609-B05 Darmstadt, destinataire M01",
+   "rezept": {
+    "familie": "be/material-1.mjs",
+    "anker": [
+     "material-rueckgabe-radar"
+    ]
+   }
   },
   {
    "quelle": "v3",
@@ -4740,7 +4966,13 @@
    ],
    "kette": "T4",
    "glied": 1,
-   "text": "Ausgabe par QR : 2 × VT2609 Funkgerät → VT2609-B01 Frankfurt, destinataire M03"
+   "text": "Ausgabe par QR : 2 × VT2609 Funkgerät → VT2609-B01 Frankfurt, destinataire M03",
+   "rezept": {
+    "familie": "be/material-1.mjs",
+    "anker": [
+     "material-rueckgabe-radar"
+    ]
+   }
   },
   {
    "quelle": "v3",
@@ -4810,7 +5042,13 @@
    ],
    "kette": "T4",
    "glied": 1,
-   "text": "Ausgabe par QR : 2 × VT2609 Funkgerät → VT2609-B02 Mannheim, destinataire M09"
+   "text": "Ausgabe par QR : 2 × VT2609 Funkgerät → VT2609-B02 Mannheim, destinataire M09",
+   "rezept": {
+    "familie": "be/material-1.mjs",
+    "anker": [
+     "material-rueckgabe-radar"
+    ]
+   }
   },
   {
    "quelle": "v3",
@@ -4858,7 +5096,13 @@
    "nach": [
     "2026-11-28|mitarbeiter|chat-gruppe|M03-B01#v3"
    ],
-   "text": "M04 relit le message de groupe et répond"
+   "text": "M04 relit le message de groupe et répond",
+   "rezept": {
+    "familie": "be/mitarbeiter-2.mjs",
+    "anker": [
+     "mitarbeiter-chat-schicht"
+    ]
+   }
   },
   {
    "quelle": "v3",
@@ -4928,7 +5172,13 @@
    ],
    "kette": "T4",
    "glied": 1,
-   "text": "Ausgabe par QR : 1 × VT2609 Werkzeugkoffer → VT2609-B03 Karlsruhe, destinataire M11"
+   "text": "Ausgabe par QR : 1 × VT2609 Werkzeugkoffer → VT2609-B03 Karlsruhe, destinataire M11",
+   "rezept": {
+    "familie": "be/material-1.mjs",
+    "anker": [
+     "material-rueckgabe-radar"
+    ]
+   }
   },
   {
    "quelle": "v3",
@@ -4977,7 +5227,13 @@
    "nach": [
     "2026-11-28|mitarbeiter|chat-gruppe|M03-B01#v3"
    ],
-   "text": "M03 envoie un message privé avec pièce jointe à M04, qui le relit"
+   "text": "M03 envoie un message privé avec pièce jointe à M04, qui le relit",
+   "rezept": {
+    "familie": "be/mitarbeiter-2.mjs",
+    "anker": [
+     "mitarbeiter-chat-schicht"
+    ]
+   }
   },
   {
    "quelle": "v3",
@@ -5031,7 +5287,13 @@
    "nach": [
     "2026-11-28|mitarbeiter|chat-privat|M03-B01#v3"
    ],
-   "text": "M03 modifie son message sous 30 min"
+   "text": "M03 modifie son message sous 30 min",
+   "rezept": {
+    "familie": "be/mitarbeiter-2.mjs",
+    "anker": [
+     "mitarbeiter-chat-schicht"
+    ]
+   }
   },
   {
    "quelle": "v3",
@@ -5084,7 +5346,13 @@
    "nach": [
     "2026-11-28|mitarbeiter|chat-gruppe|M03-B01#v3"
    ],
-   "text": "M03 supprime son message de groupe sous 30 min"
+   "text": "M03 supprime son message de groupe sous 30 min",
+   "rezept": {
+    "familie": "be/mitarbeiter-2.mjs",
+    "anker": [
+     "mitarbeiter-chat-schicht"
+    ]
+   }
   },
   {
    "id": "2026-11-28|mitarbeiter|chat-lesen|M03#v3",
@@ -5187,7 +5455,13 @@
    ],
    "kette": "T3",
    "glied": 3,
-   "text": "Anfrage nr 2 libérée : 300 €"
+   "text": "Anfrage nr 2 libérée : 300 €",
+   "rezept": {
+    "familie": "be/kraftstoff-1.mjs",
+    "anker": [
+     "kraftstoff-annehmen"
+    ]
+   }
   },
   {
    "quelle": "v3",
@@ -5253,7 +5527,13 @@
    ],
    "kette": "T3",
    "glied": 3,
-   "text": "Anfrage nr 10 libérée : 335 €"
+   "text": "Anfrage nr 10 libérée : 335 €",
+   "rezept": {
+    "familie": "be/kraftstoff-1.mjs",
+    "anker": [
+     "kraftstoff-annehmen"
+    ]
+   }
   },
   {
    "quelle": "v3",
@@ -5319,7 +5599,13 @@
    ],
    "kette": "T3",
    "glied": 3,
-   "text": "Anfrage nr 21 libérée : 400 €"
+   "text": "Anfrage nr 21 libérée : 400 €",
+   "rezept": {
+    "familie": "be/kraftstoff-1.mjs",
+    "anker": [
+     "kraftstoff-annehmen"
+    ]
+   }
   },
   {
    "quelle": "v3",
@@ -5363,7 +5649,13 @@
    "nach": [
     "2026-11-28|mitarbeiter|chat-bearbeiten|M03-B01#v3"
    ],
-   "text": "M03 tente de modifier au-delà de 30 min : refusé"
+   "text": "M03 tente de modifier au-delà de 30 min : refusé",
+   "rezept": {
+    "familie": "be/mitarbeiter-2.mjs",
+    "anker": [
+     "mitarbeiter-chat-schicht"
+    ]
+   }
   },
   {
    "id": "2026-11-28|master|verbunden-dossier|fakten#v3",
@@ -5634,7 +5926,13 @@
    ],
    "kette": "T3",
    "glied": 5,
-   "text": "Beleg nr 1 contrôlé : 250 € (différence 50 €)"
+   "text": "Beleg nr 1 contrôlé : 250 € (différence 50 €)",
+   "rezept": {
+    "familie": "be/kraftstoff-1.mjs",
+    "anker": [
+     "kraftstoff-tankbeleg-pruefen"
+    ]
+   }
   },
   {
    "id": "2026-11-28|einsatzleiter|assistent-delegation|woche#v3",
@@ -5801,7 +6099,13 @@
    ],
    "kette": "T3",
    "glied": 5,
-   "text": "Beleg nr 5 contrôlé : 350 €"
+   "text": "Beleg nr 5 contrôlé : 350 €",
+   "rezept": {
+    "familie": "be/kraftstoff-1.mjs",
+    "anker": [
+     "kraftstoff-tankbeleg-pruefen"
+    ]
+   }
   },
   {
    "quelle": "v3",
@@ -5861,7 +6165,13 @@
    ],
    "kette": "T3",
    "glied": 5,
-   "text": "Beleg nr 8 contrôlé : 300 €"
+   "text": "Beleg nr 8 contrôlé : 300 €",
+   "rezept": {
+    "familie": "be/kraftstoff-1.mjs",
+    "anker": [
+     "kraftstoff-tankbeleg-pruefen"
+    ]
+   }
   },
   {
    "quelle": "v3",
@@ -5921,7 +6231,13 @@
    ],
    "kette": "T3",
    "glied": 5,
-   "text": "Beleg nr 9 contrôlé : 300 €"
+   "text": "Beleg nr 9 contrôlé : 300 €",
+   "rezept": {
+    "familie": "be/kraftstoff-1.mjs",
+    "anker": [
+     "kraftstoff-tankbeleg-pruefen"
+    ]
+   }
   },
   {
    "quelle": "v3",
@@ -5981,7 +6297,13 @@
    ],
    "kette": "T3",
    "glied": 5,
-   "text": "Beleg nr 13 contrôlé : 300 €"
+   "text": "Beleg nr 13 contrôlé : 300 €",
+   "rezept": {
+    "familie": "be/kraftstoff-1.mjs",
+    "anker": [
+     "kraftstoff-tankbeleg-pruefen"
+    ]
+   }
   },
   {
    "quelle": "v3",
@@ -6041,7 +6363,13 @@
    ],
    "kette": "T3",
    "glied": 5,
-   "text": "Beleg nr 17 contrôlé : 200 €"
+   "text": "Beleg nr 17 contrôlé : 200 €",
+   "rezept": {
+    "familie": "be/kraftstoff-1.mjs",
+    "anker": [
+     "kraftstoff-tankbeleg-pruefen"
+    ]
+   }
   },
   {
    "quelle": "v3",
@@ -6101,7 +6429,13 @@
    ],
    "kette": "T3",
    "glied": 5,
-   "text": "Beleg nr 20 contrôlé : 500 €"
+   "text": "Beleg nr 20 contrôlé : 500 €",
+   "rezept": {
+    "familie": "be/kraftstoff-1.mjs",
+    "anker": [
+     "kraftstoff-tankbeleg-pruefen"
+    ]
+   }
   },
   {
    "id": "2026-11-28|einsatzleiter|adresse-im-pfad|kasten#v3",
@@ -14597,7 +14931,12 @@
    ],
    "kette": "T1",
    "glied": 4,
-   "text": "L'Einsatzleitung constate la Durchführung de la Schicht M01 (B05 06:00-17:38)"
+   "text": "L'Einsatzleitung constate la Durchführung de la Schicht M01 (B05 06:00-17:38)",
+   "rezept": {
+    "anker": [
+     "df.durchgefuehrt"
+    ]
+   }
   },
   {
    "quelle": "v3",
@@ -14666,7 +15005,12 @@
    ],
    "kette": "T1",
    "glied": 4,
-   "text": "L'Einsatzleitung constate la Durchführung de la Schicht M14 (B06 06:00-17:38)"
+   "text": "L'Einsatzleitung constate la Durchführung de la Schicht M14 (B06 06:00-17:38)",
+   "rezept": {
+    "anker": [
+     "df.durchgefuehrt"
+    ]
+   }
   },
   {
    "quelle": "v3",
@@ -14735,7 +15079,12 @@
    ],
    "kette": "T1",
    "glied": 4,
-   "text": "L'Einsatzleitung constate la Durchführung de la Schicht M08 (B03 06:00-17:40)"
+   "text": "L'Einsatzleitung constate la Durchführung de la Schicht M08 (B03 06:00-17:40)",
+   "rezept": {
+    "anker": [
+     "df.durchgefuehrt"
+    ]
+   }
   },
   {
    "quelle": "v3",
@@ -15158,7 +15507,12 @@
    ],
    "kette": "T1",
    "glied": 4,
-   "text": "L'Einsatzleitung constate la Durchführung de la Schicht M02 (B05 06:00-17:46)"
+   "text": "L'Einsatzleitung constate la Durchführung de la Schicht M02 (B05 06:00-17:46)",
+   "rezept": {
+    "anker": [
+     "df.durchgefuehrt"
+    ]
+   }
   },
   {
    "quelle": "v3",
@@ -15227,7 +15581,12 @@
    ],
    "kette": "T1",
    "glied": 4,
-   "text": "L'Einsatzleitung constate la Durchführung de la Schicht M04 (B01 06:00-17:48)"
+   "text": "L'Einsatzleitung constate la Durchführung de la Schicht M04 (B01 06:00-17:48)",
+   "rezept": {
+    "anker": [
+     "df.durchgefuehrt"
+    ]
+   }
   },
   {
    "quelle": "v3",
@@ -15296,7 +15655,12 @@
    ],
    "kette": "T1",
    "glied": 4,
-   "text": "L'Einsatzleitung constate la Durchführung de la Schicht M07 (B06 06:00-17:52)"
+   "text": "L'Einsatzleitung constate la Durchführung de la Schicht M07 (B06 06:00-17:52)",
+   "rezept": {
+    "anker": [
+     "df.durchgefuehrt"
+    ]
+   }
   },
   {
    "quelle": "v3",
@@ -15424,7 +15788,12 @@
    ],
    "kette": "T1",
    "glied": 4,
-   "text": "L'Einsatzleitung constate la Durchführung de la Schicht M11 (B03 06:00-17:57)"
+   "text": "L'Einsatzleitung constate la Durchführung de la Schicht M11 (B03 06:00-17:57)",
+   "rezept": {
+    "anker": [
+     "df.durchgefuehrt"
+    ]
+   }
   },
   {
    "quelle": "v3",
@@ -15552,7 +15921,12 @@
    ],
    "kette": "T1",
    "glied": 4,
-   "text": "L'Einsatzleitung constate la Durchführung de la Schicht M03 (B01 06:00-18:00)"
+   "text": "L'Einsatzleitung constate la Durchführung de la Schicht M03 (B01 06:00-18:00)",
+   "rezept": {
+    "anker": [
+     "df.durchgefuehrt"
+    ]
+   }
   },
   {
    "quelle": "v3",
@@ -15621,7 +15995,12 @@
    ],
    "kette": "T1",
    "glied": 4,
-   "text": "L'Einsatzleitung constate la Durchführung de la Schicht M09 (B02 06:00-18:00)"
+   "text": "L'Einsatzleitung constate la Durchführung de la Schicht M09 (B02 06:00-18:00)",
+   "rezept": {
+    "anker": [
+     "df.durchgefuehrt"
+    ]
+   }
   },
   {
    "quelle": "v3",
@@ -15690,7 +16069,12 @@
    ],
    "kette": "T1",
    "glied": 4,
-   "text": "L'Einsatzleitung constate la Durchführung de la Schicht M12 (B04 06:00-18:00)"
+   "text": "L'Einsatzleitung constate la Durchführung de la Schicht M12 (B04 06:00-18:00)",
+   "rezept": {
+    "anker": [
+     "df.durchgefuehrt"
+    ]
+   }
   },
   {
    "quelle": "v3",
@@ -15759,7 +16143,12 @@
    ],
    "kette": "T1",
    "glied": 4,
-   "text": "L'Einsatzleitung constate la Durchführung de la Schicht M13 (B04 06:00-18:00)"
+   "text": "L'Einsatzleitung constate la Durchführung de la Schicht M13 (B04 06:00-18:00)",
+   "rezept": {
+    "anker": [
+     "df.durchgefuehrt"
+    ]
+   }
   },
   {
    "quelle": "v3",
@@ -15828,7 +16217,12 @@
    ],
    "kette": "T1",
    "glied": 4,
-   "text": "L'Einsatzleitung constate la Durchführung de la Schicht M15 (B06 06:00-18:00)"
+   "text": "L'Einsatzleitung constate la Durchführung de la Schicht M15 (B06 06:00-18:00)",
+   "rezept": {
+    "anker": [
+     "df.durchgefuehrt"
+    ]
+   }
   },
   {
    "quelle": "v3",
@@ -15897,7 +16291,12 @@
    ],
    "kette": "T1",
    "glied": 4,
-   "text": "L'Einsatzleitung constate la Durchführung de la Schicht M05 (B01 06:00-18:08)"
+   "text": "L'Einsatzleitung constate la Durchführung de la Schicht M05 (B01 06:00-18:08)",
+   "rezept": {
+    "anker": [
+     "df.durchgefuehrt"
+    ]
+   }
   },
   {
    "quelle": "v3",
@@ -15966,7 +16365,12 @@
    ],
    "kette": "T1",
    "glied": 4,
-   "text": "L'Einsatzleitung constate la Durchführung de la Schicht M06 (B02 06:00-18:14)"
+   "text": "L'Einsatzleitung constate la Durchführung de la Schicht M06 (B02 06:00-18:14)",
+   "rezept": {
+    "anker": [
+     "df.durchgefuehrt"
+    ]
+   }
   },
   {
    "id": "2026-11-28|mitarbeiter|rueckgabe-voll|a03#v3",
@@ -16014,7 +16418,13 @@
     "spielbar": false,
     "motif": "le monde VT2609 ne rend aucun Material avant le 07.12 (a19 à a24, rendus du 07.12 au 09.12) : une Rückgabe le 28.11 changerait ce qui est consommé, donc le coût de 5 950 € de l'oracle. Elle est jouée aux dates du monde (lot K6)"
    },
-   "text": "Rückgabe complète"
+   "text": "Rückgabe complète",
+   "rezept": {
+    "familie": "be/material-3.mjs",
+    "anker": [
+     "material-rueckgabe-freigeben"
+    ]
+   }
   },
   {
    "id": "2026-11-28|mitarbeiter|rueckgabe-teil|a13#v3",
@@ -16063,7 +16473,13 @@
     "spielbar": false,
     "motif": "le monde VT2609 ne rend aucun Material avant le 07.12 (a19 à a24, rendus du 07.12 au 09.12) : une Rückgabe le 28.11 changerait ce qui est consommé, donc le coût de 5 950 € de l'oracle. Elle est jouée aux dates du monde (lot K6)"
    },
-   "text": "Teilrückgabe"
+   "text": "Teilrückgabe",
+   "rezept": {
+    "familie": "be/material-3.mjs",
+    "anker": [
+     "material-rueckgabe-freigeben"
+    ]
+   }
   },
   {
    "id": "2026-11-28|material|rueckgabe-ablehnen|ohne-foto#v3",
@@ -16110,7 +16526,13 @@
     "spielbar": false,
     "motif": "le monde VT2609 ne rend aucun Material avant le 07.12 (a19 à a24, rendus du 07.12 au 09.12) : une Rückgabe le 28.11 changerait ce qui est consommé, donc le coût de 5 950 € de l'oracle. Elle est jouée aux dates du monde (lot K6)"
    },
-   "text": "Refus d'une Rückgabe sans photo"
+   "text": "Refus d'une Rückgabe sans photo",
+   "rezept": {
+    "familie": "be/material-3.mjs",
+    "anker": [
+     "material-rueckgabe-ablehnen"
+    ]
+   }
   },
   {
    "id": "2026-11-28|mitarbeiter|rueckgabe-kette|a03#v3",
@@ -16222,7 +16644,13 @@
    ],
    "kette": "T3",
    "glied": 4,
-   "text": "M01 dépose le Tankbeleg de l'Anfrage nr 4 : 300 €"
+   "text": "M01 dépose le Tankbeleg de l'Anfrage nr 4 : 300 €",
+   "rezept": {
+    "familie": "be/kraftstoff-1.mjs",
+    "anker": [
+     "kraftstoff-tankbeleg-pruefen"
+    ]
+   }
   },
   {
    "quelle": "v3",
@@ -16279,7 +16707,13 @@
    ],
    "kette": "T3",
    "glied": 4,
-   "text": "M09 dépose le Tankbeleg de l'Anfrage nr 6 : 300 €"
+   "text": "M09 dépose le Tankbeleg de l'Anfrage nr 6 : 300 €",
+   "rezept": {
+    "familie": "be/kraftstoff-1.mjs",
+    "anker": [
+     "kraftstoff-tankbeleg-pruefen"
+    ]
+   }
   },
   {
    "quelle": "v3",
@@ -16336,7 +16770,13 @@
    ],
    "kette": "T3",
    "glied": 4,
-   "text": "M13 dépose le Tankbeleg de l'Anfrage nr 14 : 300 €"
+   "text": "M13 dépose le Tankbeleg de l'Anfrage nr 14 : 300 €",
+   "rezept": {
+    "familie": "be/kraftstoff-1.mjs",
+    "anker": [
+     "kraftstoff-tankbeleg-pruefen"
+    ]
+   }
   },
   {
    "quelle": "v3",
@@ -16393,7 +16833,13 @@
    ],
    "kette": "T3",
    "glied": 4,
-   "text": "M05 dépose le Tankbeleg de l'Anfrage nr 25 : 200 €"
+   "text": "M05 dépose le Tankbeleg de l'Anfrage nr 25 : 200 €",
+   "rezept": {
+    "familie": "be/kraftstoff-1.mjs",
+    "anker": [
+     "kraftstoff-tankbeleg-pruefen"
+    ]
+   }
   },
   {
    "quelle": "v3",
