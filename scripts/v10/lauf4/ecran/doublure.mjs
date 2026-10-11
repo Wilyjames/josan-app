@@ -1,5 +1,5 @@
 // ============================================================
-//  LAUF 4 · K9 · LA DOUBLURE DU NAVIGATEUR, POUR LES BANCS PURS (Wortlaut 540 et 541).
+//  LAUF 4 · K9 · LA DOUBLURE DU NAVIGATEUR, POUR LES BANCS PURS (Wortlaut 540, Wortlaut 541).
 //
 //  Aucun Chrome, aucun réseau : un navigateur, des contextes, des pages et
 //  des localisateurs qui imitent ce que le joueur demande à Playwright, sur

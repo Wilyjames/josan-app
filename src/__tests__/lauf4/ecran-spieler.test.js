@@ -1,5 +1,5 @@
 // ============================================================
-//  LAUF 4 · K9 · LE JOUEUR DE L'ÉCRAN, SANS NAVIGATEUR (Wortlaut 540 et 541).
+//  LAUF 4 · K9 · LE JOUEUR DE L'ÉCRAN, SANS NAVIGATEUR (Wortlaut 540, Wortlaut 541).
 //
 //  Le joueur (scripts/v10/lauf4/ecran/spielen.mjs) joue ici des gestes sur
 //  une doublure de navigateur (scripts/v10/lauf4/ecran/doublure.mjs) : aucun

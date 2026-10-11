@@ -1,0 +1,97 @@
+// ============================================================
+//  LAUF 4 · K9 · UN CONTEXTE PAR COMPTE (Wortlaut 540, Wortlaut 541).
+//
+//  Le joueur de l'écran ouvre chaque profil dans son propre contexte, avec
+//  son état de session lu hors du dépôt. Ce banc garde, sur une doublure de
+//  navigateur (aucun Chrome) :
+//    ① chaque profil du Drehbuch a son compte (gf joue sous p-rolle-chefin) ;
+//    ② le compte de chaque lecteur : le sien, celui de l'acteur, celui du profil ;
+//    ③ un dossier d'états dans le dépôt est refusé (un état porte un jeton) ;
+//    ④ un compte, un seul contexte ; trois au plus ; le plus ancien refermé et son état écrit ;
+//    ⑤ un compte réservé à l'autre machine n'est jamais ouvert ; un état d'une
+//      autre origine ou sans session est refusé avec sa cause ;
+//    ⑥ un état sans session n'écrase jamais l'état d'un compte.
+// ============================================================
+import { describe, it, expect } from "vitest";
+import { join } from "node:path";
+import process from "node:process";
+import {
+  PROFIL_KONTO, MITARBEITER_KONTEN, kontoFuerLeser, stateDir, kontenFilter, stateBefund, stateSchreiben, KontextPool, kontoPruefen,
+} from "../../../scripts/v10/lauf4/ecran/konten.mjs";
+import { PROFILE } from "../../../scripts/v10/lauf4/geste-schema.mjs";
+import { FakeBrowser, fakeState, fakeStateFs } from "../../../scripts/v10/lauf4/ecran/doublure.mjs";
+
+const BASIS = "http://lauf4.staging.localhost:4609";
+const ORIGIN = "http://lauf4.staging.localhost:4609";
+
+describe("LAUF 4 · K9 · les comptes et leurs contextes", () => {
+  it("① chaque profil de bureau du Drehbuch a son compte ; quinze Mitarbeiter", () => {
+    for (const p of PROFILE.filter((x) => x !== "mitarbeiter")) expect(PROFIL_KONTO[p], p).toMatch(/^p-rolle-/);
+    expect(PROFIL_KONTO.gf).toBe("p-rolle-chefin");
+    expect(MITARBEITER_KONTEN).toHaveLength(15);
+    expect(MITARBEITER_KONTEN[2]).toBe("p-vt2609-m03");
+    expect(kontoPruefen("P-VT2609-M03@josan-test.invalid")).toBe("p-vt2609-m03");
+    expect(() => kontoPruefen("../etc/passwd")).toThrow(/invalide/);
+  });
+
+  it("② le compte du lecteur : le sien, sinon celui de l'acteur du même profil, sinon celui du profil", () => {
+    const geste = { akteur: { profil: "mitarbeiter", konto: "p-vt2609-m03" } };
+    expect(kontoFuerLeser({ profil: "lohn" }, geste)).toBe("p-rolle-lohn");
+    expect(kontoFuerLeser({ profil: "mitarbeiter" }, geste)).toBe("p-vt2609-m03");
+    expect(kontoFuerLeser({ profil: "mitarbeiter", konto: "p-vt2609-m07" }, geste)).toBe("p-vt2609-m07");
+    expect(() => kontoFuerLeser({ profil: "mitarbeiter" }, { akteur: { profil: "lohn", konto: "p-rolle-lohn" } })).toThrow(/sans konto/);
+  });
+
+  it("③ le dossier des états vit hors du dépôt, par défaut sous %USERPROFILE%\\JosanV10\\lauf4-state", () => {
+    expect(stateDir({ env: { USERPROFILE: "/u/wilfrid" } })).toBe(join("/u/wilfrid", "JosanV10", "lauf4-state"));
+    expect(stateDir({ env: { JOSAN_LAUF4_STATE: "/tmp/x" } })).toBe("/tmp/x");
+    expect(() => stateDir({ stateDir: join(process.cwd(), "docs") })).toThrow(/jamais dans le dépôt/);
+  });
+
+  it("④ un compte, un contexte ; trois au plus ; le plus ancien refermé, son état écrit", async () => {
+    const browser = new FakeBrowser();
+    const konten = ["p-rolle-lohn", "p-rolle-qm", "p-rolle-gf", "p-vt2609-m01"];
+    const fs = fakeStateFs(Object.fromEntries(konten.map((k) => [k, fakeState(k)])));
+    const eingerichtet = [];
+    const pool = new KontextPool({ browser, basisUrl: BASIS, dir: "/tmp/s", fs, einrichten: async (_c, k) => { eingerichtet.push(k); } });
+    const a = await pool.fuer("p-rolle-lohn");
+    expect(await pool.fuer("p-rolle-lohn")).toBe(a);
+    await pool.fuer("p-rolle-qm");
+    await pool.fuer("p-rolle-gf");
+    await pool.fuer("p-rolle-lohn");                 // le plus récent désormais
+    await pool.fuer("p-vt2609-m01");                 // un quatrième : qm, le plus ancien, sort
+    expect(browser.offen().sort()).toEqual(["p-rolle-gf", "p-rolle-lohn", "p-vt2609-m01"]);
+    expect(fs.geschrieben.some((p) => p.endsWith("p-rolle-qm.json"))).toBe(true);
+    expect(eingerichtet).toEqual(["p-rolle-lohn", "p-rolle-qm", "p-rolle-gf", "p-vt2609-m01"]);
+    await pool.alleSchliessen();
+    expect(browser.offen()).toEqual([]);
+  });
+
+  it("⑤ l'autre machine, l'autre origine, l'état sans session : refusés avec leur cause", async () => {
+    const browser = new FakeBrowser();
+    const { erlaubt, liste } = kontenFilter("p-rolle-lohn, p-vt2609-m01\n# commentaire", () => "");
+    expect(liste).toEqual(["p-rolle-lohn", "p-vt2609-m01"]);
+    expect(kontenFilter("@liste.txt", () => "p-rolle-qm\np-rolle-lnb").liste).toEqual(["p-rolle-qm", "p-rolle-lnb"]);
+    const fs = fakeStateFs({
+      "p-rolle-lohn": fakeState("p-rolle-lohn", { origin: "https://josan-app-staging.josan-cockpit.workers.dev" }),
+      "p-vt2609-m01": fakeState("p-vt2609-m01", { mitSitzung: false }),
+      "p-rolle-qm": fakeState("p-rolle-qm"),
+    });
+    const pool = new KontextPool({ browser, basisUrl: BASIS, dir: "/tmp/s", fs, kontenErlaubt: erlaubt });
+    await expect(pool.fuer("p-rolle-qm")).rejects.toMatchObject({ ursache: "konto" });
+    await expect(pool.fuer("p-rolle-lohn")).rejects.toThrow(/workers\.dev, pas pour http:\/\/lauf4\.staging\.localhost:4609/);
+    await expect(pool.fuer("p-vt2609-m01")).rejects.toMatchObject({ ursache: "sitzung" });
+    expect(browser.kontexte).toEqual([]);
+  });
+
+  it("⑥ un état sans session n'est jamais écrit par-dessus un état vivant", () => {
+    const ecrits = [];
+    const io = { schreiben: (p, d) => ecrits.push([p, d]), umbenennen: () => {}, mkdir: () => {} };
+    expect(stateSchreiben("/s/p-rolle-lohn.json", fakeState("p-rolle-lohn", { mitSitzung: false }), ORIGIN, io)).toMatchObject({ geschrieben: false });
+    expect(ecrits).toEqual([]);
+    expect(stateSchreiben("/s/p-rolle-lohn.json", fakeState("p-rolle-lohn"), ORIGIN, io)).toMatchObject({ geschrieben: true });
+    expect(ecrits).toHaveLength(1);
+    expect(stateBefund(fakeState("x"), ORIGIN)).toMatchObject({ ok: true, befund: { perime: false, relevable: true } });
+    expect(JSON.stringify(stateBefund(fakeState("x"), ORIGIN))).not.toMatch(/jeton-doublure/);
+  });
+});

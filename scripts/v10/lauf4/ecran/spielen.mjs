@@ -1,5 +1,5 @@
 // ============================================================
-//  LAUF 4 · K9 · LE JOUEUR DE L'ÉCRAN (Wortlaut 540 et 541, concept §4.2, §5, §12 décisions 2 et 8).
+//  LAUF 4 · K9 · LE JOUEUR DE L'ÉCRAN (Wortlaut 540, Wortlaut 541, concept §4.2, §5, §12 décisions 2 et 8).
 //
 //  Un seul exécuteur lit les gestes structurés d'un jour (liesDrehbuch,
 //  scripts/v10/lauf4/geste-schema.mjs) et les joue dans Chrome par

@@ -1,5 +1,5 @@
 // ============================================================
-//  LAUF 4 · K9 · LA PREUVE D'ÉCRAN, AU FORMAT DU LAUF 2 (Wortlaut 540 et 541).
+//  LAUF 4 · K9 · LA PREUVE D'ÉCRAN, AU FORMAT DU LAUF 2 (Wortlaut 540, Wortlaut 541).
 //
 //  Une ligne JSON par geste joué, dans
 //    docs/AUTOPILOT/VT2609/LAUF-4/BEWEIS-<jour>.jsonl

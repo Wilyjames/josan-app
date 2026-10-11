@@ -90,7 +90,8 @@ export function kontoFuerLeser(leser, geste) {
 export function kontenFilter(spec, lire = (p) => readFileSync(p, "utf8")) {
   if (!spec) return { erlaubt: () => true, liste: null };
   const roh = String(spec).startsWith("@") ? lire(String(spec).slice(1)) : String(spec);
-  const liste = [...new Set(roh.split(/[\s,;]+/).map((s) => s.trim()).filter((s) => s && !s.startsWith("#")).map(kontoPruefen))];
+  const ohneKommentar = roh.split(/\r?\n/).map((l) => l.replace(/#.*$/, "")).join("\n");
+  const liste = [...new Set(ohneKommentar.split(/[\s,;]+/).map((s) => s.trim()).filter(Boolean).map(kontoPruefen))];
   const set = new Set(liste);
   return { erlaubt: (k) => set.has(kontoPruefen(k)), liste };
 }

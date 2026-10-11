@@ -1,5 +1,5 @@
 // ============================================================
-//  LAUF 4 · K9 · LES ESSAIS INTERDITS, DEUX FOIS (Wortlaut 540 et 541, concept §5).
+//  LAUF 4 · K9 · LES ESSAIS INTERDITS, DEUX FOIS (Wortlaut 540, Wortlaut 541, concept §5).
 //
 //  À l'écran, un geste interdit se tente deux fois :
 //    1. PAR L'INTERFACE : le profil sans droit ouvre l'écran ; l'action doit
