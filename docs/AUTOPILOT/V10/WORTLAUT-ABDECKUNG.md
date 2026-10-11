@@ -2,14 +2,14 @@
 
 Genere par scripts/v10/loi/wortlaut-abdeckung.mjs — ne pas editer a la
 main : ce fichier est un CALCUL, la source est le Wortlaut et le code.
-Compile le 2026-10-11 19:07.
+Compile le 2026-10-11 19:27.
 
 ## Le compte
 
-520 entrees marquees dans le Wortlaut, dont 5 aux numeros
+522 entrees marquees dans le Wortlaut, dont 5 aux numeros
 ambigus d'avant la numerotation continue (section dediee). Sur les
 autres, 510 portent au moins une preuve (citation au code
-livre, Revier a la table, dossier) ; 5 n'en portent AUCUNE : la
+livre, Revier a la table, dossier) ; 7 n'en portent AUCUNE : la
 premiere dette de la Campagne Zero, listee ci-dessous.
 
 Et sur ces 510, 133 ne tiennent qu'a une REVENDICATION de Revier,
@@ -25,6 +25,8 @@ section, et la colonne "preuve" de la table le dit entree par entree.
 539 : LE TEST D'ENTREPRISE DE QUATORZE JOURS EST RESTRUCTURÉ ET OPTIMISÉ. Reçu le 11.10.2026. Le LAUF 3 est arrêté au
 540 : TOUT EST REJOUÉ DEUX FOIS, AU BANC ET À L'ÉCRAN, DU PREMIER AU DERNIER JOUR. Reçu le 11.10.2026. Réponse à la q
 541 : LE GATE SWEEP ET LA SEITENABDECKUNG SE REJOUENT ENTIERS À L'ÉCRAN, PAS SEULEMENT AU BANC. Reçu le 11.10.2026. P
+542 : LES SCÉNARIOS METTENT LA TRANSVERSALITÉ AU CENTRE, ET LE TEST SIMULE TROIS SEMAINES DE LA VIE DE L'ENTREPRISE S
+543 : LA TRANSVERSALITÉ DE CHACUNE DES 765 FONCTIONS EST VÉRIFIÉE ; LE TEST APPREND DE TOUS LES TESTS DÉJÀ FAITS ; IL
 
 ## Les numeros ambigus par construction (lecon G4)
 
@@ -701,3 +703,5 @@ aller lire, et le compte ne doit pas monter en silence.
 | 539 | LE TEST D'ENTREPRISE DE QUATORZE JOURS EST RESTRUCTURÉ ET OPTIMISÉ. Reçu le 11.10.2026. Le LAUF 3 est arrêté au | aucune | — | 0 | — |
 | 540 | TOUT EST REJOUÉ DEUX FOIS, AU BANC ET À L'ÉCRAN, DU PREMIER AU DERNIER JOUR. Reçu le 11.10.2026. Réponse à la q | aucune | — | 0 | — |
 | 541 | LE GATE SWEEP ET LA SEITENABDECKUNG SE REJOUENT ENTIERS À L'ÉCRAN, PAS SEULEMENT AU BANC. Reçu le 11.10.2026. P | aucune | — | 0 | — |
+| 542 | LES SCÉNARIOS METTENT LA TRANSVERSALITÉ AU CENTRE, ET LE TEST SIMULE TROIS SEMAINES DE LA VIE DE L'ENTREPRISE S | aucune | — | 0 | — |
+| 543 | LA TRANSVERSALITÉ DE CHACUNE DES 765 FONCTIONS EST VÉRIFIÉE ; LE TEST APPREND DE TOUS LES TESTS DÉJÀ FAITS ; IL | aucune | — | 0 | — |

@@ -65,7 +65,7 @@ for f in docs/KONZEPT*.md; do d=$(git log --diff-filter=A --format=%ad --date=sh
 
 ### Dimanche 11.10
 
-27. [Vollunternehmenstest, quatrième lauf](KONZEPT-VOLLUNTERNEHMENSTEST-LAUF-4-2026-10-11.md). Le LAUF 3 restructuré après son arrêt au jour 1 : chaque geste écrit une fois en données, joué par le code de l'app au banc puis par le profil à l'écran, jugé par l'oracle et par un comparateur qui nomme la couche fautive ; les 765 fonctions, les 661 portes et les 5 522 contrôles de leurs portes d'écriture joués deux fois du 26.11 au 09.12.2026 ; le banc vert sur les quatorze jours avant le premier geste d'écran ; l'écran sur une copie figée du paquet en ligne ; le Gate Sweep et la Seitenabdeckung rejoués entiers à l'écran aussi ; clauses 539 à 541 ; décisions prises au §12.
+27. [Vollunternehmenstest, quatrième lauf](KONZEPT-VOLLUNTERNEHMENSTEST-LAUF-4-2026-10-11.md). Trois semaines de la vie de l'entreprise sur l'app, du 26.11 au 16.12.2026, sur ce qui est déjà semé au staging : chaque geste écrit une fois en données, joué par le code de l'app au banc puis par le profil à l'écran, jugé par l'oracle et par un comparateur qui nomme la couche fautive ; la transversalité de chacune des 765 fonctions vérifiée par ses liens d'amont et d'aval, chaînes T1 à T17, une perturbation transversale par jour ; les 661 portes et les 5 522 contrôles de leurs portes d'écriture rejoués entiers au banc et à l'écran ; les tests déjà faits donnent leurs scénarios, leurs liens et un jeu de non-régression ; clauses 539 à 543 ; décisions prises au §12.
 
 ## Les quatre versions de l'assistant, et pourquoi elles coexistent
 

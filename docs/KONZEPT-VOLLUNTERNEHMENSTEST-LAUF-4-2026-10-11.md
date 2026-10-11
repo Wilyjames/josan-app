@@ -1,21 +1,23 @@
-# Vollunternehmenstest, quatrième lauf : toute l'app rejouée deux fois, au banc et à l'écran, du premier au dernier jour
+# Vollunternehmenstest, quatrième lauf : trois semaines de la vie de l'entreprise, chaque fonction rejouée deux fois, au banc et à l'écran, dans ses liens avec les autres
 
-Écrit le 11.10.2026 sur l'ordre de Wilfrid, en trois messages du même après-midi : « non on doit restructurer ce test et l optimiser..je ne suis pas satisfait », puis « est ce que toutes les fonctions , modules , le seitenabdeckung , le gatesweep eest totalement simulé du debuta la fn? on doit faire ce test de telle en sorte que tout cela soit resimuler au banc et a l ecran du debut a la fin », puis « le test doit retester le gate wsweep et le seitenabdeckung mm a l ecran » (clauses 539, 540 et 541).
+Écrit le 11.10.2026 sur l'ordre de Wilfrid, en quatre messages du même après-midi et du soir : « non on doit restructurer ce test et l optimiser..je ne suis pas satisfait », puis « est ce que toutes les fonctions , modules , le seitenabdeckung , le gatesweep eest totalement simulé du debuta la fn? on doit faire ce test de telle en sorte que tout cela soit resimuler au banc et a l ecran du debut a la fin », puis « le test doit retester le gate wsweep et le seitenabdeckung mm a l ecran », puis « les scenarios doivent insister sur la transversalite  des fonctions  et le test doit simuler la vie de l entreprise sur l app pendant 2 ou 3 seaines » (clauses 539 à 542).
 
-Ce document est un concept. Il ne déclare rien de livré. Il remplace la méthode du LAUF 3 (`KONZEPT-VOLLUNTERNEHMENSTEST-LAUF-3-2026-10-08.md`, clauses 479 à 482) et garde ce qui y reste vrai : la demande du 08.10 (tout tester, la transversalité, les interactions, la justesse des chiffres, de la façon la plus optimisée), le monde VT2609 déjà semé sur le staging, aucune donnée nouvelle hors des compléments de mise à jour (clause 480), la fenêtre du 26.11 au 09.12.2026, l'oracle dérivé, les quatorze chaînes T1 à T14 et la règle « même nombre partout » (§6 et §7 du LAUF 3, qui restent la référence de ces deux sujets). Ce qui change, c'est la façon de jouer. Le LAUF 3 prouvait chaque chose une seule fois, « à l'étage qui lui convient » (son §10, point 2). Le LAUF 4 prouve chaque chose deux fois, au banc et à l'écran, dans l'ordre de la vie de l'entreprise.
+Ce document est un concept. Il ne déclare rien de livré. Il remplace la méthode du LAUF 3 (`KONZEPT-VOLLUNTERNEHMENSTEST-LAUF-3-2026-10-08.md`, clauses 479 à 482) et garde ce qui y reste vrai : la demande du 08.10 (tout tester, la transversalité, les interactions, la justesse des chiffres, de la façon la plus optimisée), le monde VT2609 déjà semé sur le staging, aucune donnée nouvelle hors des compléments de mise à jour (clause 480), le départ de la fenêtre au jeudi 26.11.2026, l'oracle dérivé, les quatorze chaînes T1 à T14 et la règle « même nombre partout » (§6 et §7 du LAUF 3, qui restent la référence de ces deux sujets). Ce qui change, c'est la durée, trois semaines au lieu de deux (§12, décision 1), la place de la transversalité, qui devient la colonne vertébrale des scénarios (§3 bis), et la façon de jouer. Le LAUF 3 prouvait chaque chose une seule fois, « à l'étage qui lui convient » (son §10, point 2). Le LAUF 4 prouve chaque chose deux fois, au banc et à l'écran, dans l'ordre de la vie de l'entreprise.
 
-## 0. Le résumé en dix lignes
+## 0. Le résumé en douze lignes
 
-1. Tout ce que l'app contient est joué deux fois, au banc puis à l'écran, du jour 1 au jour 14 : les 765 fonctions de la Seitenabdeckung, les 661 portes du Gate Sweep et les 5 522 contrôles de leurs portes d'écriture, les 30 modules qui portent ces portes, les vues, les écrans P5, les onglets du Mitarbeiter, les composants, et les clauses qui décrivent un comportement de l'app.
-2. Un geste s'écrit une seule fois, en données et non plus en prose : qui joue, quel jour, à quelle heure, par quelle porte, avec quelles valeurs, ce qu'on doit relire ensuite et où. Les 1 164 gestes en prose du Drehbuch du LAUF 3 sont convertis.
-3. Deux joueurs lisent le même geste. Le banc le joue par le code de l'app sur le monde en mémoire, horloge pilotée, sans réseau. L'écran le joue par le profil du rôle, dans Chrome, contre la base du staging.
-4. Un comparateur met côte à côte l'oracle, le banc et l'écran, geste par geste. L'endroit où ils divergent désigne la couche fautive : la logique, l'affichage, le serveur, l'outil ou le monde.
-5. Le banc passe d'abord, les quatorze jours entiers, à 100 %. Aucun geste ne se joue à l'écran avant. Une erreur de scénario ou de recette se trouve en minutes au banc, au lieu d'heures à l'écran.
-6. Le Gate Sweep cesse d'être une lecture du code : chaque contrôle devient un essai réel. Le mauvais rôle essaie, le droit est retiré pendant la session, le mois clos refuse, le double clic n'écrit qu'une fois, le Rückweg remet l'état. Les « sans objet » sont joués aussi, parce que chacun affirme un comportement. Rien de tout cela ne reste au banc seulement : le Gate Sweep et la Seitenabdeckung sont rejoués entiers à l'écran (clause 541).
-7. À l'écran, un geste interdit se tente deux fois : par l'interface (l'action absente, ou refusée avec son motif) et par la base avec la session du profil (la base doit refuser). C'est là que se cachent les fuites du genre de la paie ouverte au Statistiker (fermée le 09.10 par la migration 20261009150000).
-8. L'écran joue sur une copie figée du paquet en ligne, servie sur la machine sous une adresse qui contient « staging » et branchée sur la base du staging : les déploiements des autres fenêtres n'arrêtent plus la journée.
-9. Chaque jour se ferme par un instantané du monde, pris en lecture seule, au banc et à l'écran : un jour se rejoue sans rejouer ceux d'avant.
-10. Le test est fini quand chaque élément porte deux preuves vertes, quand l'oracle ferme au banc et à l'écran, et quand le comparateur n'a plus un seul écart ouvert. Les décisions sont prises au §12, selon ma recommandation (clause 482).
+1. Le test simule trois semaines de la vie de l'entreprise sur l'app, du jeudi 26.11 au mercredi 16.12.2026 : le mois change au jour 6, novembre se clôt au jour 8, les sept chantiers finissent au jour 14 et un nouvel Auftrag naît dans la troisième semaine. L'oracle est re-dérivé sur les 21 jours, jamais recopié.
+2. La transversalité est la colonne vertébrale des scénarios. Chaque geste appartient à une chaîne ; aucune fonction ne se joue sans que ce qui la nourrit soit joué avant, ni sans que son effet soit relu ensuite dans un autre module, par un autre profil. Chaque lien entre deux modules (un fait écrit ici, lu là) est mesuré dans une matrice, au banc et à l'écran.
+3. Tout ce que l'app contient est joué deux fois, au banc puis à l'écran, du jour 1 au jour 21 : les 765 fonctions de la Seitenabdeckung, les 661 portes du Gate Sweep et les 5 522 contrôles de leurs portes d'écriture, les 30 modules qui portent ces portes, les vues, les écrans P5, les onglets du Mitarbeiter, les composants, et les clauses qui décrivent un comportement de l'app.
+4. Un geste s'écrit une seule fois, en données et non plus en prose : qui joue, quel jour, à quelle heure, par quelle porte, avec quelles valeurs, ce qu'on doit relire ensuite et où. Les 1 164 gestes en prose du Drehbuch du LAUF 3 sont convertis.
+5. Deux joueurs lisent le même geste. Le banc le joue par le code de l'app sur le monde en mémoire, horloge pilotée, sans réseau. L'écran le joue par le profil du rôle, dans Chrome, contre la base du staging.
+6. Un comparateur met côte à côte l'oracle, le banc et l'écran, geste par geste. L'endroit où ils divergent désigne la couche fautive : la logique, l'affichage, le serveur, l'outil ou le monde.
+7. Le banc passe d'abord, les 21 jours entiers, à 100 %. Aucun geste ne se joue à l'écran avant. Une erreur de scénario ou de recette se trouve en minutes au banc, au lieu d'heures à l'écran.
+8. Le Gate Sweep cesse d'être une lecture du code : chaque contrôle devient un essai réel. Le mauvais rôle essaie, le droit est retiré pendant la session, le mois clos refuse, le double clic n'écrit qu'une fois, le Rückweg remet l'état. Les « sans objet » sont joués aussi, parce que chacun affirme un comportement. Rien de tout cela ne reste au banc seulement : le Gate Sweep et la Seitenabdeckung sont rejoués entiers à l'écran (clause 541).
+9. À l'écran, un geste interdit se tente deux fois : par l'interface (l'action absente, ou refusée avec son motif) et par la base avec la session du profil (la base doit refuser). C'est là que se cachent les fuites du genre de la paie ouverte au Statistiker (fermée le 09.10 par la migration 20261009150000).
+10. L'écran joue sur une copie figée du paquet en ligne, servie sur la machine sous une adresse qui contient « staging » et branchée sur la base du staging : les déploiements des autres fenêtres n'arrêtent plus la journée.
+11. Chaque jour se ferme par un instantané du monde, pris en lecture seule, au banc et à l'écran : un jour se rejoue sans rejouer ceux d'avant.
+12. Le test est fini quand chaque élément et chaque lien portent deux preuves vertes, quand l'oracle ferme au banc et à l'écran, et quand le comparateur n'a plus un seul écart ouvert. Les décisions sont prises au §12, selon ma recommandation (clause 482).
 
 ## 1. Pourquoi le LAUF 3 est arrêté, et ce qu'on en garde
 
@@ -45,6 +47,24 @@ Les quatre causes de l'échec du LAUF 3, dans l'ordre de leur poids :
 
 Ce qu'on garde du LAUF 3, sans le refaire : le monde VT2609 sur le staging et son J0 (TÜV, Projekte B01 à B07, octobre clos) ; `welt.js`, `kalender.js`, `messung.js` et l'oracle dérivé ; l'inventaire `scripts/v10/kampagne/app-struktur.mjs` ; les ancres ; les recettes auditées (788 fichiers sous `scripts/v10/schirm/proben/`) ; `spielen.mjs`, `tag.mjs`, le pool et l'horloge corrigée ; les quatorze chaînes et le tableau « même nombre partout ».
 
+## 1 bis. Ce que les tests déjà faits apprennent au LAUF 4
+
+Clause 543 : « apprend egalement de tout les test qui ont deja ete fait dans l app ». L'app a déjà été testée sous bien des formes ; le LAUF 4 ne repart d'aucune page blanche. Ce qui a été fait, et ce qu'il en prend :
+
+| Test déjà fait | Ce qu'il a laissé | Ce que le LAUF 4 en prend |
+|---|---|---|
+| Les scénarios du quotidien (`docs/SZENARIEN.md`, `150-SZENARIEN-ALLTAG.md`, `200-SZENARIEN.md`, `TEST-FINAL/150-SCENARIOS.md`, `TEST-FINAL-100.md`), juillet et août | Des centaines de situations réelles, rédigées par profil | Chaque scénario est placé dans les trois semaines, au jour où il arriverait, ou écarté avec son motif écrit (doublon d'un autre, fonction retirée) |
+| Le test ultime (`docs/TEST-ULTIME/`), août | Les chaînes K1 à K12 ; DATA-LINEAGE (environ 225 faits, chacun avec son écrivain et ses consommateurs) ; IMPACT-GRAPH (environ 290 nœuds et arêtes) ; EVENT-EFFECT (environ 188 événements et leur écran aval) ; INVARIANTS (environ 160 invariants transversaux, dont la conservation de l'argent) ; LECONS-ET-OUTILS ; FLAKY | La carte de départ de la transversalité (§3 bis) : chaque fait, arête, événement et invariant devient un lien ou une assertion jouée ; la carte est re-dérivée du code d'aujourd'hui, une arête morte est rayée avec sa preuve, une arête nouvelle est ajoutée, aucune n'est inventée |
+| La série des défauts (`docs/TEST-ULTIME/REGISTRE-DEFAUTS.md`) | 331 bancs `n<NNN>-*.test.js`, un par défaut corrigé | Ils restent au banc, dans la suite. Le LAUF 4 ajoute leur pendant à l'écran : chaque défaut corrigé reçoit un geste à l'endroit de l'histoire où il était apparu, pour prouver qu'il ne revient pas là où les gens travaillent |
+| Les mondes de test VT10F et VT-LNS, septembre | Le monde en mémoire avec l'horloge pilotée ; 6 et 15 constats | Le joueur du banc part de leur `WELT-API` ; leurs constats deviennent des gestes de non-régression |
+| LAUF 1 et LAUF 2 du VT2609 (10 et 11.09) | 1 008 pas, 970 PASS, oracle à 96,1 % ; 88 constats dans `BEFUNDE.jsonl` ; `KAMPAGNE.md` §9, `REZEPTE.md`, `FREIE-GESTEN.md` | Chaque constat de classe A, B, C ou D devient un geste de non-régression ; les gestes libres deviennent des gestes du Drehbuch ; les décisions de septembre (Lohnabzug au lieu de Rückzahlung, onze Prüfungsscheine, Abgerechnet als strict) sont des attendus, pas des surprises |
+| La Seitenabdeckung (bloc BE, tours du 23.09 au 08.10) | 765 fonctions avec leur amont, leur aval, le mauvais rôle, le Rückweg, le mois clos, l'avis et le Verlauf écrits pour chacune | Les colonnes `upstream` et `downstream` sont la seconde source des liens du §3 bis ; les autres colonnes deviennent des contrôles mesurés (§6) |
+| Le Gate Sweep (depuis le 11.09) | 661 portes, la ligne de source de chaque contrôle | Les essais du §5 ; un rouge d'écran se lit contre la ligne de source |
+| Le LAUF 3 (08 et 09.10) | L'inventaire de 1 415 éléments, le Drehbuch v3, l'audit des recettes en dix lots, 11 constats d'audit, l'horloge contre le garde de session | Tout est repris (§1) ; ses six constats du jour 1 deviennent des contrôles automatiques du joueur d'écran |
+| Les leçons de l'instrument (LECONS-ET-OUTILS, FLAKY, la mémoire des fenêtres) | Les pièges déjà payés : la valeur se lit par ancre et non par mot ; un 200 ne prouve pas une page ; « Wird geladen » n'est pas un sol vide ; deux navigateurs sur un compte tuent la session ; une navigation tue la recette en vol ; une sonde ne change pas ce qu'elle mesure ; une heure de Berlin ne s'écrit pas en dur ; une recette lit son composant ; un saut d'horloge n'est pas une inactivité ; une source absente n'est pas un zéro | Chacun devient un contrôle du joueur d'écran ou du comparateur, écrit une fois, au lieu d'une règle à se rappeler |
+
+Les constats déjà consignés (331 défauts de la série n, 88 du VT2609, 15 du VT-LNS, 6 du VT10F, 11 de l'audit du LAUF 3) forment ainsi un **jeu de non-régression joué dans l'histoire**, au banc et à l'écran. Un défaut corrigé qui revient est une classe A ou B, le jour même.
+
 ## 2. La règle : tout, deux fois, du premier au dernier jour
 
 « Tout » veut dire chaque élément des registres qui existent déjà, sans en retirer un seul :
@@ -65,6 +85,23 @@ Trois précisions, pour que personne ne lise plus que ce qui est vrai :
 2. **Les clauses de procédure** (par exemple la 198, trois Chrome à la fois) ne décrivent pas l'app. Elles ne reçoivent pas de geste ; elles se prouvent par la conduite du test, et leur liste est tenue à part, dans le registre de couverture.
 3. **Plus de motif de confort.** Dans le LAUF 3, 336 éléments n'avaient qu'un motif (121 « processus », 192 « partie d'un autre », 16 exclus, 7 « banc »). Ici, « partie d'un autre » n'est permis que si le geste de l'autre élément lit aussi celui-ci par son ancre ; le motif « banc » n'existe plus ; un élément exclu l'est par une liste que Wilfrid signe, chaque ligne avec son motif (§12, décision 4).
 
+## 2 bis. Ce qui est déjà semé au staging, et à quoi chaque semis sert
+
+Clause 543 : « le test doit utiliser ce qui a deja ete semé dans le staging ». La clause 480 tient : aucun nouveau monde n'entre. L'inventaire du LAUF 3 (son §2, lecture du 08.10) reste la référence ; chaque semis y trouve un usage :
+
+| Ce que le staging porte | Ce que le LAUF 4 en fait |
+|---|---|
+| Les quinze Mitarbeiter M01 à M15, leurs fiches, contrats, documents, taux datés | L'entreprise des trois semaines, telle quelle |
+| « BE-Probe Verwaltung » et les deux personnes du monde U310 | Hors du monde de l'oracle : l'Austritt de la troisième semaine se joue sur l'une des deux personnes U310 (§12, décision 4), M15 reste entier |
+| Les comptes de test (les rôles, `p-rolle-qm`, le témoin, M01 à M15) et leurs profils Chrome | Les joueurs de l'écran ; reconnectés une fois sur l'adresse de la copie figée |
+| Septembre clos, octobre clos au J0 du LAUF 3, les semaines de plan du 21.09 au 19.10 | Le passé de l'entreprise : Vormonat, historique, Verlauf, Akte. Les écrans des trois semaines doivent les relire justes |
+| Les sept Kunden, les sept Projekte B01 à B07 (du 26.11 au 09.12, avec budget), les contrats de logement de novembre et décembre, les dates TÜV et Nachuntersuchung décalées sur la fenêtre (compléments du J0 du LAUF 3) | Les deux premières semaines vivent les chantiers ; la troisième vit leur fin (Abnahme, Schlussrechnung, retour du Material, Auszug) ; le nouvel Auftrag naît chez un des sept Kunden déjà semés |
+| Le monde de démonstration (289 clefs `demo:*`) | Le Tutorial et le Werksreset à l'écran, sans écriture serveur |
+| Les tables du lot 532 (planning, cloche, fiches, Stundenlöhne) et leurs copies KV | Relues au J0 contre l'instantané du banc ; leur égalité avec le chemin KV est mesurée chaque jour par le comparateur |
+| Le reliquat du jour 1 du LAUF 3 | Traité en phase E (§12, décision 3) |
+
+Ce qui s'écrit pendant le test s'écrit par l'app, geste par geste, comme dans la vie réelle : une embauche, un nouveau chantier, des Schichten, des Belege. Rien n'est semé par script. Le volume écrit est mesuré chaque jour, comme le prévoyait le §2 bis du LAUF 3.
+
 ## 3. Le geste, écrit une seule fois
 
 Le nouveau Drehbuch est `docs/AUTOPILOT/VT2609/DREHBUCH-LAUF-4.json`. Une entrée par geste :
@@ -82,14 +119,51 @@ Le nouveau Drehbuch est `docs/AUTOPILOT/VT2609/DREHBUCH-LAUF-4.json`. Une entré
 | `deckt` | les éléments de l'inventaire qu'il couvre | `funktion:BE\|mitarbeiter\|mitarbeiter-schicht-bestaetigen`, `tor:bestaetigungRepository.antwort` |
 | `rezept` | la recette d'écran et ses ancres | la recette de la famille, ses ancres |
 | `nach` | les gestes dont il dépend | la Schicht posée la veille par l'Einsatzleiter |
+| `kette`, `glied` | la chaîne à laquelle il appartient, et son rang dans elle (§3 bis) | T1, maillon 2 |
+| `liens` | les liens entre modules qu'il ouvre ou qu'il ferme (§3 bis) | Bestätigung › Wochenplan, Bestätigung › Kraftstoff |
 | `text` | la phrase d'intention, gardée de la prose | « M03 confirme sa Schicht du jour » |
 
 D'où viennent les gestes :
 
 1. **La conversion des 1 164 gestes en prose** du Drehbuch v3 (`DREHBUCH-14-TAGE.json`, du 26.11 au 09.12 : 125, 125, 124, 124, 124, 89, 55, 87, 49, 52, 57, 48, 46, 59). Chaque phrase donne un ou plusieurs gestes structurés ; sa prose reste dans `text`.
-2. **Les gestes de contrôle**, engendrés depuis `gate-sweep.json` : pour chaque porte d'écriture et chaque contrôle, un essai placé au premier jour où l'objet de la porte existe dans le monde (le banc le sait), les essais de mois clos après la clôture de novembre du 03.12, le Rückweg le jour même ou le lendemain.
+2. **Les gestes de la troisième semaine**, du jeudi 10.12 au mercredi 16.12, écrits directement en données : la fin des chantiers et le nouvel Auftrag (chaînes T15 à T17 du §3 bis), la vie de décembre après la clôture de novembre, et la suite des quatorze chaînes.
+3. **Les gestes de contrôle**, engendrés depuis `gate-sweep.json` : pour chaque porte d'écriture et chaque contrôle, un essai placé au premier jour où l'objet de la porte existe dans le monde (le banc le sait), les essais de mois clos après la clôture de novembre du 03.12, le Rückweg le jour même ou le lendemain.
 3. **Les gestes de couverture** : tout élément de l'inventaire qu'aucun geste ne couvre en reçoit un. `deckung-plan.mjs` passe en version 4 et refuse le départ tant qu'un élément n'a pas de geste.
 4. **Le banc juge la conversion.** Un geste structuré que le banc ne sait pas jouer est un défaut de conversion, trouvé en secondes.
+
+## 3 bis. La transversalité, colonne vertébrale des scénarios
+
+Clauses 542 et 543 : « les scenarios doivent insister sur la transversalite des fonctions », « le test doit verifier la transversalite de toutes les fonctions ». Une fonction est transversale quand ce qu'elle écrit est lu ailleurs, par un autre module ou un autre profil, et quand ce qu'elle lit vient d'ailleurs. Le LAUF 4 vérifie cela pour **chacune des 765 fonctions**, pas seulement pour celles qui tombent dans une chaîne.
+
+**1. Le lien est l'unité de mesure.** Un lien est un fait écrit par une porte dans un module, et lu par un autre module : la Schicht posée au Wochenplan et lue par la Zeiterfassung, la Lohn-Monat et la Statistik ; le Beleg de Kraftstoff lu par le Lohnabzug ; le document expiré lu par le plan qui refuse. Les liens viennent de trois sources, confrontées :
+
+1. le code d'aujourd'hui : chaque porte d'écriture du Gate Sweep, la clef ou la table qu'elle écrit, et les modules qui la lisent, relevés par le banc (`liens.mjs`) ;
+2. les colonnes `upstream` et `downstream` des 765 lignes de la Seitenabdeckung ;
+3. les cartes du test ultime : DATA-LINEAGE, IMPACT-GRAPH, EVENT-EFFECT.
+
+Un lien que le code porte et que les documents ignorent est ajouté ; un lien que les documents nomment et que le code ne porte plus est rayé avec sa preuve. Le résultat est `docs/AUTOPILOT/VT2609/LIENS-LAUF-4.json`, et une matrice module par module.
+
+**2. Aucune fonction ne se joue seule.** Chaque geste dit les liens qu'il ouvre et ceux qu'il ferme (champs `liens`, `kette`, `glied`). Une fonction n'est vérifiée en transversalité que si :
+
+1. ce qui la nourrit a été joué avant, dans l'histoire, par le profil qui le fait dans la vie réelle ;
+2. son effet est relu par **chacun** de ses lecteurs, dans les autres modules et sous les autres profils, avec la même valeur, le même statut, le même nom et la même date ;
+3. les deux points précédents sont vrais au banc et à l'écran.
+
+**3. Les chaînes s'étendent sur les trois semaines.** Les quatorze chaînes T1 à T14 du LAUF 3 restent la carte ; elles vont jusqu'au 16.12, et trois chaînes naissent de la troisième semaine :
+
+| Chaîne | Maillons | Ce qu'on mesure au bout |
+|---|---|---|
+| T15 La fin d'un chantier | Dernière Schicht › dernier LN et Nachweis-Paket › Abnahme › Schlussrechnung (Leistungszeitraum) › retour du Material, Eigentum soldé › véhicule libéré › Auszug de l'Unterkunft › Fahrgemeinschaft dissoute › Statistik et Rentabilität finales › DATEV | Le chantier clos sur chaque écran qui le montre ; aucun coût, lit ni véhicule qui lui reste attaché |
+| T16 Le nouvel Auftrag | Un des sept Kunden semés › Machbarkeit (Projektmanager) › Projekt et budget › Baustelle › planification de la semaine suivante › Unterkunft, Fuhrpark, Material réservés › Checkliste | Le nouveau chantier existe partout où un chantier existe, avec son budget et son plan |
+| T17 Une personne arrive, une autre part | Embauche par l'app › documents, Unterweisung, Einführung › première Schicht ; Austritt d'une personne U310 › dernière paie › Akte › plus planifiable | L'arrivée et le départ se lisent dans chaque module qui connaît une personne ; le départ ne casse aucun historique |
+
+Une chaîne est verte quand chacun de ses maillons l'est, au banc et à l'écran.
+
+**4. Chaque jour porte une perturbation transversale.** La vie d'une entreprise n'est pas une suite de gestes réussis. Chacun des 21 jours porte au moins un événement qui traverse au moins trois modules : une maladie sans AU, une panne, un document qui expire, un taux qui change au 01.12, une correction après la clôture, deux bureaux qui modifient le même objet, un droit retiré, un Beleg en retard, un lit réservé deux fois, une Schicht refusée. Le Drehbuch les nomme jour par jour.
+
+**5. Les invariants transversaux se jugent chaque soir.** Les invariants du test ultime (environ 160, dont « aucun euro perdu, créé ou compté deux fois ») sont relus au banc chaque soir et à l'écran aux jalons ; un invariant faux est une classe A.
+
+**6. « Même fait partout ».** La règle « même nombre partout » du LAUF 3 s'étend aux faits qui ne sont pas des nombres : un statut, un nom (Abgerechnet als), une date, un motif. Un fait écrit une fois se lit identique chez tous ses lecteurs.
 
 ## 4. Deux joueurs, un comparateur
 
@@ -101,7 +175,7 @@ Un banc vitest, `scripts/v10/lauf4/banc-spielen.test.js`, sur le monde en mémoi
 2. Pour chaque geste, dans l'ordre : il appelle la porte sous le rôle de l'acteur, note « accepté » ou « refusé » avec le motif, joue les contrôles du geste (§5), relit les valeurs par les lecteurs de `messung.js`, puis rend l'écran du rôle en balisage statique (`react-dom/server`, l'usage de la maison dans 211 bancs) et y vérifie les ancres et les valeurs de `lesen`.
 3. Il écrit `BEWEIS-BANC-<jour>.jsonl` et l'instantané `SCHNAPPSCHUSS-BANC-<jour>.json`.
 4. Il juge l'oracle chaque soir, et pas seulement aux trois jalons : au banc, la mesure ne coûte rien.
-5. Une fois vert, il entre au second étage des bancs ([[bancs-deux-etages]]) : chaque correctif posé ensuite rejoue les quatorze jours, et une régression de chiffre ou de droit se voit le jour où elle arrive, pas au prochain lauf.
+5. Une fois vert, il entre au second étage des bancs ([[bancs-deux-etages]]) : chaque correctif posé ensuite rejoue les 21 jours, et une régression de chiffre ou de droit se voit le jour où elle arrive, pas au prochain lauf.
 
 ### 4.2 Le joueur de l'écran
 
@@ -179,7 +253,7 @@ Le tableau des valeurs et de leurs lecteurs reste celui du §7 du LAUF 3 (heures
 
 1. **L'oracle juge les deux joueurs.** Une valeur est juste quand l'oracle, le banc et l'écran sont égaux.
 2. **« Même nombre partout » se joue au banc aussi** : chaque écran qui montre une valeur est rendu en balisage et relu ; un écart entre deux rendus est un défaut de classe A ou B avant même l'écran.
-3. **Le banc juge l'oracle chaque soir.** Les jalons du 30.11, du 05.12 et du 09.12 restent ceux de l'écran.
+3. **Le banc juge l'oracle chaque soir.** Les jalons de l'écran sont le 30.11, le 05.12, le 09.12 (fin des sept chantiers) et le 16.12 (fin du test).
 
 ## 8. Le déroulé, en sept phases
 
@@ -188,11 +262,11 @@ Chaque phase a une porte de sortie, et la suivante ne commence pas avant.
 | Phase | Ce qu'elle fait | Sa porte de sortie |
 |---|---|---|
 | A. Le socle | Poser sur `v2-socle` ce que le LAUF 3 a laissé hors du socle, qui ne touche que `scripts/` et `docs/` : `l3-diag-401` (l'horloge contre le garde de session), `l3-tag-2026-11-26` et `l3-tag2-2026-11-26`, les audits des lots 1, 4, 9 et 10 | Suite complète verte sur la tête du socle |
-| B. Le Drehbuch structuré | Conversion des 1 164 gestes, gestes de contrôle, gestes de couverture ; `deckung-plan.mjs` version 4 | Zéro élément sans geste ; liste des exclusions remise à Wilfrid |
-| C. Le banc des quatorze jours | `banc-spielen`, instantanés, oracle chaque soir ; les défauts de logique corrigés ici et livrés par la chaîne habituelle | 100 % au banc, oracle fermé chaque soir, 5 522 contrôles joués |
+| B. Le Drehbuch structuré | Liens re-dérivés du code (`liens.mjs`, `LIENS-LAUF-4.json`) ; conversion des 1 164 gestes ; gestes de la troisième semaine ; scénarios des tests passés placés ; jeu de non-régression ; gestes de contrôle et de couverture ; une perturbation transversale par jour ; `deckung-plan.mjs` version 4 | Zéro élément sans geste ; zéro fonction sans ses liens d'amont et d'aval ; zéro scénario passé sans place ni motif ; zéro défaut passé sans geste ; liste des exclusions remise à Wilfrid |
+| C. Le banc des 21 jours | `banc-spielen`, instantanés, oracle et invariants chaque soir ; les défauts de logique corrigés ici et livrés par la chaîne habituelle | 100 % au banc, oracle fermé chaque soir, 5 522 contrôles joués, chaque lien relu |
 | D. L'écran à blanc | Recettes branchées sur le Drehbuch, ancres confrontées au balisage du banc, copie figée servie (§12, décision 2), profils connectés sur son adresse, passage à blanc qui ouvre chaque écran et lit chaque ancre sans rien écrire | Zéro ancre manquante, zéro recette sans geste |
 | E. Le J0 relu | Diagnose D0 en lecture seule ; relecture des tables du lot 532 contre l'objet KV ; le reliquat du jour 1 du LAUF 3 traité (§12, décision 3) | Le staging égale l'instantané du banc au J0 |
-| F. Les quatorze jours à l'écran | Jour par jour, sur la copie figée ; comparateur après chaque jour ; un rouge se corrige le jour même et le jour se rejoue depuis son instantané | Comparateur sans écart ouvert pour le jour, avant d'ouvrir le suivant |
+| F. Les 21 jours à l'écran | Jour par jour, sur la copie figée ; comparateur après chaque jour ; un rouge se corrige le jour même et le jour se rejoue depuis son instantané | Comparateur sans écart ouvert pour le jour, avant d'ouvrir le suivant |
 | G. La fin | Seitenabdeckung et Gate Sweep régénérés avec leurs colonnes banc et écran ; oracle ; bilan ; BEFUNDE ; KAMPAGNE ; le paquet sorti du lauf livré par la chaîne habituelle, le même sur les deux mondes | Les critères du §11 |
 
 ## 9. Ce qui rend ce test plus rapide et plus solide que le LAUF 3
@@ -204,7 +278,7 @@ Chaque phase a une porte de sortie, et la suivante ne commence pas avant.
 5. **Les contrôles se regroupent.** Bon acteur, double clic, idempotence, audit et motif se jouent dans le même passage ; le mauvais acteur par profil et par écran ; le droit retiré par droit ; la version périmée par module ; le mois clos en une séance.
 6. **Un jour se rejoue seul**, depuis son instantané, au banc comme à l'écran.
 7. **Un échec nomme sa cause** (session, écran, couche, monde) ; le comparateur nomme sa couche (logique, affichage, serveur, outil, monde).
-8. **Le banc reste après le test.** Les quatorze jours rejoués au second étage des bancs gardent la justesse des chiffres et des droits à chaque correctif.
+8. **Le banc reste après le test.** Les 21 jours rejoués au second étage des bancs gardent la justesse des chiffres et des droits à chaque correctif.
 9. **Pas un agent par jour.** Le joueur est un programme ; un agent n'intervient que pour instruire un rouge, et seulement dans la limite de la mémoire libre.
 10. **La machine respire.** Le banc n'ouvre aucun Chrome ; l'écran en ouvre trois au plus (clause 198) ; une seule suite complète à la fois, annoncée (clause 387).
 
@@ -212,22 +286,29 @@ Chaque phase a une porte de sortie, et la suivante ne commence pas avant.
 
 | Ce qui se joue à l'écran | Nombre |
 |---|---|
-| Gestes de l'histoire, convertis | environ 1 164, davantage si une phrase se découpe |
+| Gestes de l'histoire, convertis (jours 1 à 14) | environ 1 164, davantage si une phrase se découpe |
+| Gestes de la troisième semaine (jours 15 à 21, fin des chantiers, nouvel Auftrag, arrivée et départ) | environ 420, au rythme des jours 9 à 14 |
+| Lectures d'aval qu'aucun geste de l'histoire ne fait déjà (transversalité de toutes les fonctions) | environ 700, regroupées par profil et par écran |
+| Gestes de non-régression des défauts passés qui ne tombent pas déjà dans l'histoire | à compter en phase B |
 | Essais courts ajoutés : mauvais acteur, droit retiré, version périmée | 485, 485, 486 |
 | Essais courts ajoutés : mois clos, motif manquant, Rückweg, M2 après la clôture | 150, 118, 121, 337 |
 | Essais courts ajoutés : les portes qui sont elles-mêmes un Rückweg (R0) | 180 |
 | Lectures de cloche, avis attendus et avis absents (N0) | au plus 249 lectures, regroupées par destinataire et par jour |
 | Contrôles joués dans le passage du geste (bon acteur, double clic, idempotence, audit, G0, R2, I0, les 29 autres codes) | sans geste ajouté |
 | Lecture finale des deux registres à l'écran sous master | 661 portes, 765 fonctions |
-| Total | environ 3 800 pas, et la lecture finale |
+| Total | environ 4 900 pas, et la lecture finale |
 
-Au rythme du LAUF 2 (1 008 pas en une journée de jeu), l'écran demande près de quatre journées de jeu, hors rouges. C'est une estimation : le jour 1 la vérifie, et le §8 garde l'ordre quoi qu'il arrive. Le banc a une cible, moins d'une heure pour les quatorze jours, mesurée en phase C.
+Au rythme du LAUF 2 (1 008 pas en une journée de jeu), l'écran demande environ cinq journées de jeu, hors rouges ; deux semaines au lieu de trois en demanderaient environ quatre et demie, parce que les contrôles des portes et les lectures d'aval ne dépendent pas de la durée. C'est une estimation : le jour 1 la vérifie, et le §8 garde l'ordre quoi qu'il arrive. Le banc a une cible, moins d'une heure pour les quatorze jours, mesurée en phase C.
 
 ## 11. Les critères de fin
 
 | Critère | Mesure |
 |---|---|
 | Chaque élément porte deux preuves | Registre de couverture : chaque fonction, porte, vue, écran, onglet, composant et clause de comportement vert au banc ET à l'écran ; exclusions signées seulement |
+| Toutes les fonctions sont vérifiées en transversalité | 765 sur 765 : amont joué avant, effet relu par chacun de ses lecteurs, au banc et à l'écran ; chaque lien de `LIENS-LAUF-4.json` joué des deux côtés ; la matrice des modules sans case ouverte |
+| Les chaînes sont closes | T1 à T17 vertes, maillon par maillon, au banc et à l'écran |
+| Les invariants tiennent | Les invariants transversaux du test ultime, chaque soir au banc et aux jalons à l'écran |
+| Les défauts passés ne reviennent pas | Chaque défaut consigné (série n, VT2609, VT-LNS, VT10F, audit du LAUF 3) rejoué vert au banc et à l'écran |
 | Les portes ont été jouées | `gate-sweep.json` porte les colonnes code, banc et écran : les 5 522 contrôles joués au banc ET à l'écran, chacun avec sa ligne de preuve, 0 rouge ; les 159 portes de lecture lues à l'écran ; le tableau lu à l'écran sous master, porte par porte |
 | La Seitenabdeckung est complète | 765 sur 765, deux colonnes vertes, suites mesurées, régénérée depuis les preuves d'écran de ce lauf seulement ; l'écran Diagnose lu sous master, fonction par fonction |
 | L'oracle ferme | Au banc chaque soir, à l'écran aux trois jalons et à la fin, 100 % |
@@ -239,13 +320,13 @@ Au rythme du LAUF 2 (1 008 pas en une journée de jeu), l'écran demande près d
 
 Prises le 11.10.2026, sur la règle de Wilfrid (clause 482 : « s il ya les decisions a prendre tu les prend selon ton vorschlag »). Chacune porte son motif, pour se défaire en une phrase.
 
-1. **La fenêtre et le monde ne changent pas** : du 26.11 au 09.12.2026, le monde VT2609 du staging, aucune donnée nouvelle (clause 480). Motif : la restructuration porte sur la méthode, et le J0 du LAUF 3 a été vérifié vert.
+1. **Trois semaines, du jeudi 26.11 au mercredi 16.12.2026**, sur le monde VT2609 du staging, sans donnée nouvelle semée (clause 480). Wilfrid a laissé le choix entre deux et trois semaines (clause 542). Motifs : la troisième semaine est celle où les liens se referment, parce que les sept chantiers semés finissent le 09.12 et que leur fin (Abnahme, Schlussrechnung, retour du Material, Auszug, DATEV) traverse presque tous les modules ; elle laisse vivre décembre après la clôture de novembre (corrections après coup, taux du 01.12, Vormonat) ; c'est la longueur du cahier V10 d'origine, sa forme la plus dense ; et elle coûte peu, environ un dixième de jeu d'écran en plus, parce que les contrôles des portes et les lectures d'aval ne dépendent pas de la durée. Elle s'arrête avant les fêtes, qui fausseraient le plan. L'oracle est re-dérivé par le générateur sur les 21 jours, jamais recopié. Revenir à deux semaines tient en une phrase : le Drehbuch des jours 1 à 14 existe déjà.
 2. **L'écran joue sur une copie figée du paquet en ligne.** Le `dist` du paquet servi au J0 (empreinte vérifiée contre les deux mondes) est servi sur la machine sous l'adresse `lauf4.staging.localhost`, qui contient « staging » : `umgebungVonHost` (`src/lib/umgebung.js`) branche alors l'app sur la base du staging, sans rien construire de nouveau. Motif : les déploiements des autres fenêtres n'arrêtent plus la journée, et le paquet joué est octet pour octet celui qui est en ligne. Exception : les gestes qui dépendent des en-têtes du Worker (micro, caméra) ou de l'adresse publique (lien partagé, push) se jouent sur l'adresse du staging, dans une fenêtre sans déploiement annoncée aux autres fenêtres.
 3. **Le reliquat du jour 1 du LAUF 3** (les 22 pas de la seconde course, et le Vorschuss de 300 € de M01 écrit par la première) est mesuré en phase E. Ce qui a un Rückweg est défait par lui à l'écran, et compte comme preuve de RÜCKWEG ; le reste est inscrit dans l'oracle avec une note écrite. Motif : ne rien effacer à la main, et ne rien laisser que l'oracle ignore.
-4. **Une exclusion n'existe que signée par Wilfrid.** Les trois candidats connus sont joués autrement plutôt qu'exclus : le Werksreset au banc et, à l'écran, sur le monde de démo local qui n'écrit rien au serveur ; l'Austritt sur une personne que le test crée lui-même au jour 2 (la création est elle-même une fonction à prouver), et non sur M15 qui porte le monde ; le cleanup VT2609 n'est pas joué ([[donnees-de-test-ne-pas-effacer]]), et il est la seule ligne de la liste à signer, si Wilfrid ne veut pas qu'il soit joué à la toute fin.
+4. **Une exclusion n'existe que signée par Wilfrid.** Les trois candidats connus sont joués autrement plutôt qu'exclus : le Werksreset au banc et, à l'écran, sur le monde de démo local qui n'écrit rien au serveur ; l'Austritt sur l'une des deux personnes U310 déjà semées, et non sur M15 qui porte le monde (clause 543 : on utilise ce qui est semé) ; l'embauche de la chaîne T17 se joue par l'app, comme une embauche réelle ; le cleanup VT2609 n'est pas joué ([[donnees-de-test-ne-pas-effacer]]), et il est la seule ligne de la liste à signer, si Wilfrid ne veut pas qu'il soit joué à la toute fin.
 5. **Les agents** (clause 481) servent à la conversion de la phase B, par familles de gestes, deux Opus au plus à la fois, chacun dans son worktree, jugés par le banc ; et à l'instruction d'un rouge. Le jeu d'écran se joue en série depuis une seule fenêtre. Motif : la mémoire libre de la machine (de 590 à 940 Mo mesurés le 08.10) et la leçon du LAUF 3, où l'agent par jour attendait des processus qu'il ne pouvait pas voir.
 6. **Les registres du LAUF 3** (`BEWEIS-2026-11-26.jsonl`, les journaux de voie) sont archivés sous `docs/AUTOPILOT/VT2609/PROBE/LAUF-3-2026-10-09/`. Motif : un registre d'un autre lauf ne doit pas colorer la couverture de celui-ci.
-7. **Le banc des quatorze jours entre au second étage des bancs** une fois vert. Motif : il est le gardien de la justesse des chiffres et des droits après le test.
+7. **Le banc des 21 jours entre au second étage des bancs** une fois vert. Motif : il est le gardien de la justesse des chiffres et des droits après le test.
 
 ## 13. Ce qui reste à Wilfrid
 
@@ -260,6 +341,8 @@ Prises le 11.10.2026, sur la règle de Wilfrid (clause 482 : « s il ya les deci
 | Ce concept | `docs/KONZEPT-VOLLUNTERNEHMENSTEST-LAUF-4-2026-10-11.md` |
 | Le Drehbuch structuré | `docs/AUTOPILOT/VT2609/DREHBUCH-LAUF-4.json` |
 | Le plan de couverture | `docs/AUTOPILOT/VT2609/DECKUNG-PLAN-LAUF-4.json`, par `deckung-plan.mjs` version 4 |
+| Les liens entre modules et leur matrice | `docs/AUTOPILOT/VT2609/LIENS-LAUF-4.json`, par `scripts/v10/lauf4/liens.mjs` |
+| La place des scénarios et des défauts passés | `docs/AUTOPILOT/VT2609/HERITAGE-LAUF-4.json` : chaque scénario et chaque défaut, son geste ou son motif |
 | Le joueur du banc, le comparateur | `scripts/v10/lauf4/` |
 | Les preuves | `BEWEIS-BANC-<jour>.jsonl`, `BEWEIS-<jour>.jsonl`, `VERGLEICH-<jour>.json`, instantanés du banc et de l'écran, sous `docs/AUTOPILOT/VT2609/LAUF-4/` |
 | Les registres régénérés | `src/diagnose/seiten-abdeckung.json`, `src/diagnose/gate-sweep.json`, avec leurs colonnes banc et écran |
