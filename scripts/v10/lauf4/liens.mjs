@@ -1094,6 +1094,11 @@ export function hookPorten(q, tore) {
 
 export function fonctionsVon(erg, deps) {
   const { liens } = erg;
+  const schreiberVonFakt = new Map();
+  for (const [porte, p] of Object.entries(erg.portes)) for (const f of p.fakten) {
+    if (!schreiberVonFakt.has(f)) schreiberVonFakt.set(f, []);
+    schreiberVonFakt.get(f).push(porte);
+  }
   const abdeckung = JSON.parse(readFileSync(join(deps.racine, "src/diagnose/seiten-abdeckung.json"), "utf8"));
   const orte = deps.funktionsOrte;
   // les sites d'appel de chaque porte écrivain d'un lien
@@ -1151,7 +1156,19 @@ export function fonctionsVon(erg, deps) {
     if (!o.orte.length) motive.push("aucun site dans le code d'aujourd'hui : " + (o.motif || "sans motif"));
     else {
       if (!aval.length) motive.push("aval vide : ses " + o.orte.length + " site(s) n'appellent aucune porte d'écriture dont le fait est lu dans un autre module");
-      if (!amont.length) motive.push("amont vide : aucun lecteur d'un fait écrit dans un autre module n'est dans ses sites");
+      if (!amont.length) {
+        // le vide se distingue de l'oubli : ses unités lisent-elles un fait, et de qui ?
+        const gelesen = new Map();
+        for (const b of bereiche) for (let z = b.von; z <= b.bis; z++)
+          for (const si of (erg.R.siteAn.get(b.datei + ":" + z) || []))
+            if (si.modus === "liest") for (const w of si.werte) gelesen.set(si.art + ":" + w, modulVon(b.datei));
+        const fremd = [...gelesen].filter(([f, mod]) => (schreiberVonFakt.get(f) || []).some((porte) => erg.portes[porte].modul !== mod));
+        motive.push(!gelesen.size
+          ? "amont vide : ses sites ne lisent aucun fait (une fonction de présentation, ou qui reçoit ses données en argument)"
+          : fremd.length
+            ? `amont vide : ses sites lisent ${gelesen.size} fait(s), dont ${fremd.length} écrit(s) hors de son module, mais la lecture relevée pour ces liens est dans une autre unité (un hook, le plus souvent, dont l'objet arrive par une prop)`
+            : `amont vide : ses sites lisent ${gelesen.size} fait(s), tous écrits dans son module ou par aucune porte : aucun lien entre modules n'y entre`);
+      }
     }
     if (motive.length) eintrag.motif = motive.join(" ; ");
     // la confrontation à la prose du registre (indice, pas source)
