@@ -115,6 +115,34 @@
    "text": "Administrator ouvre l'écran « Audit-Mappe » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-16|k10-einsatzleiter-material#deckung",
+   "tag": "2026-12-16",
+   "uhr": "2026-12-16T13:42",
+   "akteur": {
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#einsatzleiter/menue/material",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "material",
+     "anker": "material"
+    }
+   ],
+   "deckt": [
+    "ansicht:material"
+   ],
+   "kontrollen": [],
+   "text": "Einsatzleitung ouvre l'écran « Material » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
    "id": "2026-12-16|k10-gf-material#deckung",
    "tag": "2026-12-16",
    "uhr": "2026-12-16T14:18",
@@ -141,6 +169,34 @@
    ],
    "kontrollen": [],
    "text": "Geschäftsführung ouvre l'écran « Material » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-12-16|k10-einsatzleiter-dokumentation#deckung",
+   "tag": "2026-12-16",
+   "uhr": "2026-12-16T15:48",
+   "akteur": {
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#einsatzleiter/menue/dokumentation",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "dokumentation",
+     "anker": "dokumentation"
+    }
+   ],
+   "deckt": [
+    "ansicht:dokumentation"
+   ],
+   "kontrollen": [],
+   "text": "Einsatzleitung ouvre l'écran « Dokumentation » et en consulte le contenu (relevé K10, économie)."
   },
   {
    "id": "2026-12-16|k10-gf-fzkosten#deckung",

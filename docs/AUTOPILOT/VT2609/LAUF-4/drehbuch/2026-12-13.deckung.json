@@ -115,6 +115,34 @@
    "text": "Administrator ouvre l'écran « Lohn-Monat » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-13|k10-einsatzleiter-quartal#deckung",
+   "tag": "2026-12-13",
+   "uhr": "2026-12-13T13:24",
+   "akteur": {
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#einsatzleiter/menue/quartal",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "quartal",
+     "anker": "quartal"
+    }
+   ],
+   "deckt": [
+    "ansicht:quartal"
+   ],
+   "kontrollen": [],
+   "text": "Einsatzleitung ouvre l'écran « Wochen-Übersicht » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
    "id": "2026-12-13|k10-gf-postfach#deckung",
    "tag": "2026-12-13",
    "uhr": "2026-12-13T14:00",
@@ -141,6 +169,34 @@
    ],
    "kontrollen": [],
    "text": "Geschäftsführung ouvre l'écran « Baustellen-Postfach » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-12-13|k10-einsatzleiter-fzfahrten#deckung",
+   "tag": "2026-12-13",
+   "uhr": "2026-12-13T15:30",
+   "akteur": {
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#einsatzleiter/menue/fzfahrten",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "fzfahrten",
+     "anker": "fzfahrten"
+    }
+   ],
+   "deckt": [
+    "ansicht:fzfahrten"
+   ],
+   "kontrollen": [],
+   "text": "Einsatzleitung ouvre l'écran « Fahrten je Fahrzeug » et en consulte le contenu (relevé K10, économie)."
   },
   {
    "id": "2026-12-13|k10-gf-fzereignis#deckung",

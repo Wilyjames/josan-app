@@ -171,6 +171,34 @@
    "text": "Geschäftsführung ouvre l'écran « Rentabilität je Baustelle » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-07|k10-einsatzleiter-fzprotokoll#deckung",
+   "tag": "2026-12-07",
+   "uhr": "2026-12-07T14:54",
+   "akteur": {
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#einsatzleiter/menue/fzprotokoll",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "fzprotokoll",
+     "anker": "fzprotokoll"
+    }
+   ],
+   "deckt": [
+    "ansicht:fzprotokoll"
+   ],
+   "kontrollen": [],
+   "text": "Einsatzleitung ouvre l'écran « Übergabe-Protokolle » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
    "id": "2026-12-07|k10-gf-fzzuord#deckung",
    "tag": "2026-12-07",
    "uhr": "2026-12-07T15:30",

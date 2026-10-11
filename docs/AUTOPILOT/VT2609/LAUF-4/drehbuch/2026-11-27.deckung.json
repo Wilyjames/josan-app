@@ -143,6 +143,34 @@
    "text": "Administrator ouvre l'écran « Mein Konto » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-11-27|k10-einsatzleiter-notation#deckung",
+   "tag": "2026-11-27",
+   "uhr": "2026-11-27T13:54",
+   "akteur": {
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#einsatzleiter/menue/notation",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "notation",
+     "anker": "notation"
+    }
+   ],
+   "deckt": [
+    "ansicht:notation"
+   ],
+   "kontrollen": [],
+   "text": "Einsatzleitung ouvre l'écran « Notation & Stellungnahme » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
    "id": "2026-11-27|k10-gf-ln#deckung",
    "tag": "2026-11-27",
    "uhr": "2026-11-27T14:30",
@@ -169,6 +197,34 @@
    ],
    "kontrollen": [],
    "text": "Geschäftsführung ouvre l'écran « Leistungsnachweise » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-11-27|k10-einsatzleiter-showroom#deckung",
+   "tag": "2026-11-27",
+   "uhr": "2026-11-27T16:00",
+   "akteur": {
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#einsatzleiter/menue/showroom",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "showroom",
+     "anker": "showroom"
+    }
+   ],
+   "deckt": [
+    "ansicht:showroom"
+   ],
+   "kontrollen": [],
+   "text": "Einsatzleitung ouvre l'écran « Showroom » et en consulte le contenu (relevé K10, économie)."
   },
   {
    "id": "2026-11-27|k10-gf-schulungen#deckung",

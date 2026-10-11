@@ -171,6 +171,34 @@
    "text": "Geschäftsführung ouvre l'écran « Kosten & Erlöse » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-06|k10-einsatzleiter-fzzuord#deckung",
+   "tag": "2026-12-06",
+   "uhr": "2026-12-06T14:48",
+   "akteur": {
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#einsatzleiter/menue/fzzuord",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "fzzuord",
+     "anker": "fzzuord"
+    }
+   ],
+   "deckt": [
+    "ansicht:fzzuord"
+   ],
+   "kontrollen": [],
+   "text": "Einsatzleitung ouvre l'écran « Auto ↔ Mitarbeiter » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
    "id": "2026-12-06|k10-gf-fzliste#deckung",
    "tag": "2026-12-06",
    "uhr": "2026-12-06T15:24",

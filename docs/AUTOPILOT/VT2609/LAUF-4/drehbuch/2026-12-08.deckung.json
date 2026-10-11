@@ -115,6 +115,34 @@
    "text": "Administrator ouvre l'écran « Dokumente & Scheine » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-08|k10-einsatzleiter-lage#deckung",
+   "tag": "2026-12-08",
+   "uhr": "2026-12-08T12:54",
+   "akteur": {
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#einsatzleiter/menue/lage",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "lage",
+     "anker": "lage"
+    }
+   ],
+   "deckt": [
+    "ansicht:lage"
+   ],
+   "kontrollen": [],
+   "text": "Einsatzleitung ouvre l'écran « Lage » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
    "id": "2026-12-08|k10-gf-statzuord#deckung",
    "tag": "2026-12-08",
    "uhr": "2026-12-08T13:30",
@@ -141,6 +169,34 @@
    ],
    "kontrollen": [],
    "text": "Geschäftsführung ouvre l'écran « Kosten-Zuordnung » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-12-08|k10-einsatzleiter-fzpostfach#deckung",
+   "tag": "2026-12-08",
+   "uhr": "2026-12-08T15:00",
+   "akteur": {
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#einsatzleiter/menue/fzpostfach",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "fzpostfach",
+     "anker": "fzpostfach"
+    }
+   ],
+   "deckt": [
+    "ansicht:fzpostfach"
+   ],
+   "kontrollen": [],
+   "text": "Einsatzleitung ouvre l'écran « Fahrzeugpostfach » et en consulte le contenu (relevé K10, économie)."
   },
   {
    "id": "2026-12-08|k10-gf-fzprotokoll#deckung",

@@ -171,6 +171,34 @@
    "text": "Geschäftsführung ouvre l'écran « Alle Aufgaben » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-03|k10-einsatzleiter-unterkunft#deckung",
+   "tag": "2026-12-03",
+   "uhr": "2026-12-03T14:30",
+   "akteur": {
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#einsatzleiter/menue/unterkunft",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "unterkunft",
+     "anker": "unterkunft"
+    }
+   ],
+   "deckt": [
+    "ansicht:unterkunft"
+   ],
+   "kontrollen": [],
+   "text": "Einsatzleitung ouvre l'écran « Unterkunft » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
    "id": "2026-12-03|k10-gf-todos#deckung",
    "tag": "2026-12-03",
    "uhr": "2026-12-03T15:06",

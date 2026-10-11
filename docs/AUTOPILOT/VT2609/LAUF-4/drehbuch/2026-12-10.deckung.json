@@ -115,6 +115,34 @@
    "text": "Administrator ouvre l'écran « Urlaub » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-10|k10-einsatzleiter-cockpit#deckung",
+   "tag": "2026-12-10",
+   "uhr": "2026-12-10T13:06",
+   "akteur": {
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#einsatzleiter/menue/cockpit",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "cockpit",
+     "anker": "cockpit"
+    }
+   ],
+   "deckt": [
+    "ansicht:cockpit"
+   ],
+   "kontrollen": [],
+   "text": "Einsatzleitung ouvre l'écran « Cockpit » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
    "id": "2026-12-10|k10-gf-defizit#deckung",
    "tag": "2026-12-10",
    "uhr": "2026-12-10T13:42",
@@ -141,6 +169,34 @@
    ],
    "kontrollen": [],
    "text": "Geschäftsführung ouvre l'écran « Wirtschaft » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-12-10|k10-einsatzleiter-fzadac#deckung",
+   "tag": "2026-12-10",
+   "uhr": "2026-12-10T15:12",
+   "akteur": {
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#einsatzleiter/menue/fzadac",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "fzadac",
+     "anker": "fzadac"
+    }
+   ],
+   "deckt": [
+    "ansicht:fzadac"
+   ],
+   "kontrollen": [],
+   "text": "Einsatzleitung ouvre l'écran « ADAC » et en consulte le contenu (relevé K10, économie)."
   },
   {
    "id": "2026-12-10|k10-gf-fzfuehrerschein#deckung",

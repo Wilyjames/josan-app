@@ -1,5 +1,5 @@
 {
- "erzeugt": "2026-10-11T23:07:50.369Z",
+ "erzeugt": "2026-10-11T23:07:50.667Z",
  "fenster": {
   "von": "2026-11-26",
   "bis": "2026-12-16"
@@ -3330,6 +3330,1812 @@
      "postfach",
      "todos",
      "ln",
+     "msgs"
+    ],
+    "coquilleCommune": false,
+    "note": "Pas de Postfach commun par profil (KONZEPT-POSTFACH-PRO-PROFIL-2026-10-09.md) ; seules des boîtes ponctuelles existent, listées dans boitesVues."
+   },
+   "fehlerDerApp": []
+  },
+  "einsatzleiter": {
+   "drole": "einsatzleiter",
+   "konto": "p-rolle-einsatzleiter",
+   "label": "Einsatzleitung",
+   "start": "lage",
+   "metier": "cockpit",
+   "menue": [
+    {
+     "view": "lage",
+     "label": "Lage",
+     "gruppe": "SMART",
+     "v3": [],
+     "deckung": [
+      "2026-12-08|k10-einsatzleiter-lage#deckung"
+     ]
+    },
+    {
+     "view": "assistent",
+     "label": "Josan-Assistent",
+     "gruppe": "SMART",
+     "v3": [],
+     "deckung": [
+      "2026-12-09|k10-einsatzleiter-assistent#deckung"
+     ]
+    },
+    {
+     "view": "cockpit",
+     "label": "Cockpit",
+     "gruppe": "STEUERUNG",
+     "v3": [],
+     "deckung": [
+      "2026-12-10|k10-einsatzleiter-cockpit#deckung"
+     ]
+    },
+    {
+     "view": "monat",
+     "label": "Monat & Statistik",
+     "gruppe": "STEUERUNG",
+     "v3": [],
+     "deckung": [
+      "2026-12-11|k10-einsatzleiter-monat#deckung"
+     ]
+    },
+    {
+     "view": "plan",
+     "label": "Wochenplan",
+     "gruppe": "PLANUNG",
+     "v3": [],
+     "deckung": [
+      "2026-12-12|k10-einsatzleiter-plan#deckung"
+     ]
+    },
+    {
+     "view": "quartal",
+     "label": "Wochen-Übersicht",
+     "gruppe": "PLANUNG",
+     "v3": [],
+     "deckung": [
+      "2026-12-13|k10-einsatzleiter-quartal#deckung"
+     ]
+    },
+    {
+     "view": "bilanz",
+     "label": "Wochenbilanz",
+     "gruppe": "PLANUNG",
+     "v3": [],
+     "deckung": [
+      "2026-12-14|k10-einsatzleiter-bilanz#deckung"
+     ]
+    },
+    {
+     "view": "postfach",
+     "label": "Baustellen-Postfach",
+     "gruppe": "PLANUNG",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-12-09/einsatzleiter/17"
+     ],
+     "deckung": []
+    },
+    {
+     "view": "datencenter",
+     "label": "Datencenter",
+     "gruppe": "PLANUNG",
+     "v3": [],
+     "deckung": [
+      "2026-12-15|k10-einsatzleiter-datencenter#deckung"
+     ]
+    },
+    {
+     "view": "material",
+     "label": "Material",
+     "gruppe": "PLANUNG",
+     "v3": [],
+     "deckung": [
+      "2026-12-16|k10-einsatzleiter-material#deckung"
+     ]
+    },
+    {
+     "view": "matverfolgung",
+     "label": "Material-QR",
+     "gruppe": "PLANUNG",
+     "v3": [],
+     "deckung": [
+      "2026-11-26|k10-einsatzleiter-matverfolgung#deckung"
+     ]
+    },
+    {
+     "view": "notation",
+     "label": "Notation & Stellungnahme",
+     "gruppe": "PLANUNG",
+     "v3": [],
+     "deckung": [
+      "2026-11-27|k10-einsatzleiter-notation#deckung"
+     ]
+    },
+    {
+     "view": "wa",
+     "label": "WhatsApp",
+     "gruppe": "KOMMUNIKATION",
+     "v3": [],
+     "deckung": [
+      "2026-11-28|k10-einsatzleiter-wa#deckung"
+     ]
+    },
+    {
+     "view": "unbest",
+     "label": "Bestätigungen",
+     "gruppe": "KOMMUNIKATION",
+     "v3": [],
+     "deckung": [
+      "2026-11-29|k10-einsatzleiter-unbest#deckung"
+     ]
+    },
+    {
+     "view": "durchfuehrung",
+     "label": "Durchführung",
+     "gruppe": "KOMMUNIKATION",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-26/einsatzleiter/25"
+     ],
+     "deckung": []
+    },
+    {
+     "view": "msgs",
+     "label": "Mitteilungen",
+     "gruppe": "KOMMUNIKATION",
+     "v3": [],
+     "deckung": [
+      "2026-11-30|k10-einsatzleiter-msgs#deckung"
+     ]
+    },
+    {
+     "view": "antr",
+     "label": "Anträge",
+     "gruppe": "KOMMUNIKATION",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-12-01/einsatzleiter/11"
+     ],
+     "deckung": []
+    },
+    {
+     "view": "abwesenheiten",
+     "label": "Abwesenheiten",
+     "gruppe": "KOMMUNIKATION",
+     "v3": [],
+     "deckung": [
+      "2026-12-01|k10-einsatzleiter-abwesenheiten#deckung"
+     ]
+    },
+    {
+     "view": "todos",
+     "label": "Meine Aufgaben",
+     "gruppe": "MEINE AUFGABEN",
+     "v3": [],
+     "deckung": [
+      "2026-12-02|k10-einsatzleiter-todos#deckung"
+     ]
+    },
+    {
+     "view": "unterkunft",
+     "label": "Unterkunft",
+     "gruppe": "UNTERKUNFT & FAHRTEN",
+     "v3": [],
+     "deckung": [
+      "2026-12-03|k10-einsatzleiter-unterkunft#deckung"
+     ]
+    },
+    {
+     "view": "fahrgemeinschaft",
+     "label": "Fahrgemeinschaft",
+     "gruppe": "UNTERKUNFT & FAHRTEN",
+     "v3": [],
+     "deckung": [
+      "2026-12-04|k10-einsatzleiter-fahrgemeinschaft#deckung"
+     ]
+    },
+    {
+     "view": "fzliste",
+     "label": "Fahrzeugliste",
+     "gruppe": "FUHRPARK",
+     "v3": [],
+     "deckung": [
+      "2026-12-05|k10-einsatzleiter-fzliste#deckung"
+     ]
+    },
+    {
+     "view": "fzzuord",
+     "label": "Auto ↔ Mitarbeiter",
+     "gruppe": "FUHRPARK",
+     "v3": [],
+     "deckung": [
+      "2026-12-06|k10-einsatzleiter-fzzuord#deckung"
+     ]
+    },
+    {
+     "view": "fzprotokoll",
+     "label": "Übergabe-Protokolle",
+     "gruppe": "FUHRPARK",
+     "v3": [],
+     "deckung": [
+      "2026-12-07|k10-einsatzleiter-fzprotokoll#deckung"
+     ]
+    },
+    {
+     "view": "fzpostfach",
+     "label": "Fahrzeugpostfach",
+     "gruppe": "FUHRPARK",
+     "v3": [],
+     "deckung": [
+      "2026-12-08|k10-einsatzleiter-fzpostfach#deckung"
+     ]
+    },
+    {
+     "view": "fzfuehrerschein",
+     "label": "Führerscheine",
+     "gruppe": "FUHRPARK",
+     "v3": [],
+     "deckung": [
+      "2026-12-09|k10-einsatzleiter-fzfuehrerschein#deckung"
+     ]
+    },
+    {
+     "view": "fzadac",
+     "label": "ADAC",
+     "gruppe": "FUHRPARK",
+     "v3": [],
+     "deckung": [
+      "2026-12-10|k10-einsatzleiter-fzadac#deckung"
+     ]
+    },
+    {
+     "view": "fzwartung",
+     "label": "TÜV & Wartung",
+     "gruppe": "FUHRPARK",
+     "v3": [],
+     "deckung": [
+      "2026-12-11|k10-einsatzleiter-fzwartung#deckung"
+     ]
+    },
+    {
+     "view": "fzereignis",
+     "label": "Ereignisse",
+     "gruppe": "FUHRPARK",
+     "v3": [],
+     "deckung": [
+      "2026-12-12|k10-einsatzleiter-fzereignis#deckung"
+     ]
+    },
+    {
+     "view": "fzfahrten",
+     "label": "Fahrten je Fahrzeug",
+     "gruppe": "FUHRPARK",
+     "v3": [],
+     "deckung": [
+      "2026-12-13|k10-einsatzleiter-fzfahrten#deckung"
+     ]
+    },
+    {
+     "view": "lohnauto",
+     "label": "Lohn (automatisch)",
+     "gruppe": "VERWALTUNG",
+     "v3": [],
+     "deckung": [
+      "2026-12-14|k10-einsatzleiter-lohnauto#deckung"
+     ]
+    },
+    {
+     "view": "abweichungen",
+     "label": "Abweichungen & Maßnahmen",
+     "gruppe": "QUALITÄT",
+     "v3": [],
+     "deckung": [
+      "2026-12-15|k10-einsatzleiter-abweichungen#deckung"
+     ]
+    },
+    {
+     "view": "dokumentation",
+     "label": "Dokumentation",
+     "gruppe": "PROTOKOLL",
+     "v3": [],
+     "deckung": [
+      "2026-12-16|k10-einsatzleiter-dokumentation#deckung"
+     ]
+    },
+    {
+     "view": "konto",
+     "label": "Mein Konto",
+     "gruppe": "TEAM",
+     "v3": [],
+     "deckung": [
+      "2026-11-26|k10-einsatzleiter-konto#deckung"
+     ]
+    },
+    {
+     "view": "showroom",
+     "label": "Showroom",
+     "gruppe": "TEAM",
+     "v3": [],
+     "deckung": [
+      "2026-11-27|k10-einsatzleiter-showroom#deckung"
+     ]
+    }
+   ],
+   "ohneMenue": [],
+   "tore": {
+    "offen": 279,
+    "zu": 204,
+    "ohneWache": 19,
+    "unaufgeloest": 0
+   },
+   "funktionen": [
+    {
+     "szenario": "BE|einsatzleiter|einsatzleiter-cockpit-accueil",
+     "funktion": "Cockpit — la vue du jour (Cockpit › Heute im Einsatz / Warnungen)",
+     "result": "PASS",
+     "anker": "einsatzleiter-cockpit-accueil",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|einsatzleiter|einsatzleiter-cockpit-ist-zeiten · H2|einsatzleiter|einsatzleiter-cockpit-ist-zeiten",
+     "funktion": "Cockpit — bestätigen/ablehnen des Ist-Zeiten hors tolérance",
+     "result": "PASS",
+     "anker": "einsatzleiter-cockpit-ist-zeiten",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|einsatzleiter|einsatzleiter-plan-semaine-naviguer",
+     "funktion": "Wochenplan › WeekPicker — choisir la semaine",
+     "result": "PASS",
+     "anker": "einsatzleiter-plan-semaine-naviguer",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|einsatzleiter|einsatzleiter-plan-kasten-poser",
+     "funktion": "Wochenplan › Kasten — poser une nouvelle case de chantier",
+     "result": "PASS",
+     "anker": "einsatzleiter-plan-kasten-poser",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|einsatzleiter|einsatzleiter-plan-kasten-nommer",
+     "funktion": "Wochenplan › Kasten — nommer le chantier et son adresse",
+     "result": "PASS",
+     "anker": "einsatzleiter-plan-kasten-nommer",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|einsatzleiter|einsatzleiter-plan-equipe-affecter",
+     "funktion": "Wochenplan › Kasten — affecter un homme à une cellule (l'équipe)",
+     "result": "PASS",
+     "anker": "einsatzleiter-plan-equipe-affecter",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|einsatzleiter|einsatzleiter-plan-jour-desactiver",
+     "funktion": "Wochenplan › Kasten — désactiver un jour",
+     "result": "PASS",
+     "anker": "einsatzleiter-plan-jour-desactiver",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|einsatzleiter|einsatzleiter-plan-schicht-supprimer",
+     "funktion": "Wochenplan › Kasten — supprimer un jour de Schicht (miniature ×)",
+     "result": "PASS",
+     "anker": "einsatzleiter-plan-schicht-supprimer",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|einsatzleiter|einsatzleiter-plan-kasten-dupliquer",
+     "funktion": "Wochenplan › Kasten — dupliquer un Kasten",
+     "result": "PASS",
+     "anker": "einsatzleiter-plan-kasten-dupliquer",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|einsatzleiter|einsatzleiter-plan-baustelle-supprimer",
+     "funktion": "Wochenplan › Kasten — supprimer une Baustelle entière (delB, cascade)",
+     "result": "PASS",
+     "anker": "einsatzleiter-plan-baustelle-supprimer",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|einsatzleiter|einsatzleiter-plan-semaine-copier",
+     "funktion": "Wochenplan — copier la semaine (+7 jours)",
+     "result": "PASS",
+     "anker": "einsatzleiter-plan-semaine-copier",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|einsatzleiter|einsatzleiter-plan-material-auto",
+     "funktion": "Wochenplan › Kasten — Material posé et colonne « mit Auto »",
+     "result": "PASS",
+     "anker": "einsatzleiter-plan-material-auto",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|einsatzleiter|einsatzleiter-plan-stellungnahme-banner",
+     "funktion": "Wochenplan › Kasten — bandeau Stellungnahme ouverte",
+     "result": "PASS",
+     "anker": "einsatzleiter-plan-stellungnahme-banner",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|einsatzleiter|einsatzleiter-plan-fuhrpark-lecture",
+     "funktion": "Fuhrpark — lire véhicules et Führerscheine en planifiant",
+     "result": "PASS",
+     "anker": "einsatzleiter-plan-fuhrpark-lecture",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|einsatzleiter|einsatzleiter-quartal-bilanz-lecture",
+     "funktion": "Wochen-Übersicht & Wochenbilanz — lecture, huit blocs sur neuf",
+     "result": "PASS",
+     "anker": "einsatzleiter-quartal-bilanz-lecture",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|einsatzleiter|einsatzleiter-unbest-board-lecture",
+     "funktion": "Bestätigungen › Unbestätigt-Board — qui n'a pas confirmé",
+     "result": "PASS",
+     "anker": "einsatzleiter-unbest-board-lecture",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|einsatzleiter|einsatzleiter-unbest-erinnern",
+     "funktion": "Bestätigungen — relancer tous les non-confirmés (⏰ Alle erinnern)",
+     "result": "PASS",
+     "anker": "einsatzleiter-unbest-erinnern",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|einsatzleiter|einsatzleiter-unbest-rueckmeldung-erfassen",
+     "funktion": "Bestätigungen — saisir une réponse au nom du Mitarbeiter (stellvertretend)",
+     "result": "PASS",
+     "anker": "einsatzleiter-unbest-rueckmeldung-erfassen",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|einsatzleiter|einsatzleiter-unbest-valider",
+     "funktion": "Bestätigungen — Validieren & übernehmen (appliquer une réponse recueillie)",
+     "result": "PASS",
+     "anker": "einsatzleiter-unbest-valider",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|einsatzleiter|einsatzleiter-unbest-verwerfen",
+     "funktion": "Bestätigungen — Verwerfen une réponse (écarter, motif obligatoire)",
+     "result": "PASS",
+     "anker": "einsatzleiter-unbest-verwerfen",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|einsatzleiter|einsatzleiter-unbest-fall-erledigt",
+     "funktion": "Bestätigungen — marquer un Planungs-Fall comme résolu",
+     "result": "PASS",
+     "anker": "einsatzleiter-unbest-fall-erledigt",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|einsatzleiter|einsatzleiter-wa-rueckmeldung",
+     "funktion": "WhatsApp-Rückmeldung — envoyer le plan, relancer, marquer bestätigt, retirer un jour",
+     "result": "PASS",
+     "anker": "einsatzleiter-wa-rueckmeldung",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|einsatzleiter|einsatzleiter-durch-alle-bestaetigen",
+     "funktion": "Durchführung — « Alle offenen als durchgeführt bestätigen »",
+     "result": "PASS",
+     "anker": "einsatzleiter-durch-alle-bestaetigen",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|einsatzleiter|einsatzleiter-durch-nicht-durchgefuehrt",
+     "funktion": "Durchführung — « Nicht durchgeführt » (Schicht non payée, motif obligatoire)",
+     "result": "PASS",
+     "anker": "einsatzleiter-durch-nicht-durchgefuehrt",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|einsatzleiter|einsatzleiter-durch-zuruecknehmen",
+     "funktion": "Durchführung — « Feststellung zurücknehmen »",
+     "result": "PASS",
+     "anker": "einsatzleiter-durch-zuruecknehmen",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|einsatzleiter|einsatzleiter-praesenz-kontrolle",
+     "funktion": "Durchführung › Präsenz-Kontrolle — Plan ⇄ Realität",
+     "result": "PASS",
+     "anker": "einsatzleiter-praesenz-kontrolle",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|einsatzleiter|einsatzleiter-durch-klaerung-ln",
+     "funktion": "Durchführung › Klärungen des LN-Managements — répondre",
+     "result": "PASS",
+     "anker": "einsatzleiter-durch-klaerung-ln",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|einsatzleiter|einsatzleiter-durch-klaerung-lohn",
+     "funktion": "Durchführung › Klärungen des Lohnbüros — répondre (Bloc 13)",
+     "result": "PASS",
+     "anker": "einsatzleiter-durch-klaerung-lohn",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|einsatzleiter|einsatzleiter-antr-krank-decider",
+     "funktion": "Anträge — décider une Krankmeldung (seule exception d'Anträge qu'elle tranche)",
+     "result": "PASS",
+     "anker": "einsatzleiter-antr-krank-decider",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|einsatzleiter|einsatzleiter-antr-urlaub-voir",
+     "funktion": "Anträge — voir un Urlaub ou un Tausch (sans pouvoir décider)",
+     "result": "PASS",
+     "anker": "einsatzleiter-antr-urlaub-voir",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|einsatzleiter|einsatzleiter-antr-telephonique",
+     "funktion": "Anträge — saisir une absence signalée par téléphone (« Telefonisch gemeldet »)",
+     "result": "PASS",
+     "anker": "einsatzleiter-antr-telephonique",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|einsatzleiter|einsatzleiter-antr-au-fehlt",
+     "funktion": "Anträge — AU manquante encore visible (le dossier reste ouvert)",
+     "result": "PASS",
+     "anker": "einsatzleiter-antr-au-fehlt",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|einsatzleiter|einsatzleiter-freigabe-decider",
+     "funktion": "Abwesenheiten › Einsatz-Freigabe — décider si l'homme sort de ses Schichten planifiées",
+     "result": "PASS",
+     "anker": "einsatzleiter-freigabe-decider",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|einsatzleiter|einsatzleiter-freigabe-zuruecknehmen",
+     "funktion": "Abwesenheiten › Einsatz-Freigabe — reprendre une décision déjà tranchée",
+     "result": "PASS",
+     "anker": "einsatzleiter-freigabe-zuruecknehmen",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|einsatzleiter|einsatzleiter-uk-bett-zuweisen",
+     "funktion": "Unterkunft — assigner un lit pour une période (belegen)",
+     "result": "PASS",
+     "anker": "einsatzleiter-uk-bett-zuweisen",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|einsatzleiter|einsatzleiter-uk-vertraege",
+     "funktion": "Unterkunft › Verträge & Zahlungen — suivre l'échéancier",
+     "result": "PASS",
+     "anker": "einsatzleiter-uk-vertraege",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|einsatzleiter|einsatzleiter-fg-vorschlag-valider",
+     "funktion": "Fahrgemeinschaft — valider ou refuser un Vorschlag de covoiturage",
+     "result": "PASS",
+     "anker": "einsatzleiter-fg-vorschlag-valider",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|einsatzleiter|einsatzleiter-fg-fahrer-fehlt",
+     "funktion": "Fahrgemeinschaft — « Fahrer fehlt » (cascade automatique depuis la Durchführung)",
+     "result": "PASS",
+     "anker": "einsatzleiter-fg-fahrer-fehlt",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|einsatzleiter|einsatzleiter-msgs-envoyer",
+     "funktion": "Mitteilungen — écrire à un Mitarbeiter / diffuser à tous",
+     "result": "PASS",
+     "anker": "einsatzleiter-msgs-envoyer",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|einsatzleiter|einsatzleiter-brett-publier",
+     "funktion": "Mitteilungen › Schwarzes Brett — publier un Anschlag",
+     "result": "PASS",
+     "anker": "einsatzleiter-brett-publier",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|einsatzleiter|einsatzleiter-lohn-suivi-lecture",
+     "funktion": "Lohn (automatisch) — suivi Büro/Baustelle, en lecture, jamais le taux (Q23)",
+     "result": "PASS",
+     "anker": "einsatzleiter-lohn-suivi-lecture",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|einsatzleiter|einsatzleiter-postfach-foto",
+     "funktion": "Baustellen-Postfach — ajouter/valider une photo de chantier",
+     "result": "PASS",
+     "anker": "einsatzleiter-postfach-foto",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|einsatzleiter|einsatzleiter-todos-meine-aufgaben",
+     "funktion": "Meine Aufgaben — le coin todo (trois sources, répondre avec Frist)",
+     "result": "PASS",
+     "anker": "einsatzleiter-todos-meine-aufgaben",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|einsatzleiter|einsatzleiter-todos-ziele-bericht",
+     "funktion": "Meine Aufgaben › Ziele & Bericht — lire ses objectifs, signaler un fait accompli, rendre compte",
+     "result": "PASS",
+     "anker": "einsatzleiter-todos-ziele-bericht",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "U|zeiterfassung|U-ZE-01",
+     "funktion": "Zeiterfassung — la saisie des heures, centralisee › La grille, plan a cote du reel",
+     "result": "PASS",
+     "anker": "U-ZE-01",
+     "schirm": "zeiterfassung",
+     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx"
+    },
+    {
+     "szenario": "U|zeiterfassung|U-ZE-02",
+     "funktion": "Zeiterfassung — la saisie des heures, centralisee › La pastille, jamais le bouton",
+     "result": "FAIL",
+     "anker": "U-ZE-02",
+     "schirm": "zeiterfassung",
+     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx"
+    },
+    {
+     "szenario": "U|zeiterfassung|U-ZE-03",
+     "funktion": "Zeiterfassung — la saisie des heures, centralisee › Tous presents — ce qui est saute est nomme",
+     "result": "FAIL",
+     "anker": "U-ZE-03",
+     "schirm": "zeiterfassung",
+     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx"
+    },
+    {
+     "szenario": "U|zeiterfassung|U-ZE-04",
+     "funktion": "Zeiterfassung — la saisie des heures, centralisee › Heures du plan — une DECISION, pas un defaut",
+     "result": "PASS",
+     "anker": "U-ZE-04",
+     "schirm": "zeiterfassung",
+     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx"
+    },
+    {
+     "szenario": "U|zeiterfassung|U-ZE-05",
+     "funktion": "Zeiterfassung — la saisie des heures, centralisee › Annulation dans la session",
+     "result": "PASS",
+     "anker": "U-ZE-05",
+     "schirm": "zeiterfassung",
+     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx"
+    },
+    {
+     "szenario": "U|zeiterfassung|U-ZE-06",
+     "funktion": "Zeiterfassung — la saisie des heures, centralisee › La cloture refuse en NOMMANT",
+     "result": "PASS",
+     "anker": "U-ZE-06",
+     "schirm": "zeiterfassung",
+     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx"
+    },
+    {
+     "szenario": "U|zeiterfassung|U-ZE-07",
+     "funktion": "Zeiterfassung — la saisie des heures, centralisee › Clavier",
+     "result": "PASS",
+     "anker": "U-ZE-07",
+     "schirm": "zeiterfassung",
+     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx"
+    },
+    {
+     "szenario": "U|zeiterfassung|U-ZE-08",
+     "funktion": "Zeiterfassung — la saisie des heures, centralisee › Vue sakra — son equipe, son jour",
+     "result": "FAIL",
+     "anker": "U-ZE-08",
+     "schirm": "zeiterfassung",
+     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx"
+    },
+    {
+     "szenario": "U|zeiterfassung|U-ZE-09",
+     "funktion": "Zeiterfassung — la saisie des heures, centralisee › Les trois vides ne se confondent pas",
+     "result": "FAIL",
+     "anker": "U-ZE-09",
+     "schirm": "zeiterfassung",
+     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx"
+    },
+    {
+     "szenario": "U|zeiterfassung|U-ZE-10",
+     "funktion": "Zeiterfassung — la saisie des heures, centralisee › La case et son passe",
+     "result": "FAIL",
+     "anker": "U-ZE-10",
+     "schirm": "zeiterfassung",
+     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx"
+    },
+    {
+     "szenario": "U|zeiterfassung|U-ZE-11",
+     "funktion": "Zeiterfassung — la saisie des heures, centralisee › Telephone, 375 px",
+     "result": "PASS",
+     "anker": "U-ZE-11",
+     "schirm": "zeiterfassung",
+     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx"
+    },
+    {
+     "szenario": "U|zeiterfassung|U-ZE-12",
+     "funktion": "Zeiterfassung — la saisie des heures, centralisee › Les deux sorties",
+     "result": "PASS",
+     "anker": "U-ZE-12",
+     "schirm": "zeiterfassung",
+     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx"
+    },
+    {
+     "szenario": "U|zeiterfassung|U-ZE-13",
+     "funktion": "Zeiterfassung — la saisie des heures, centralisee › Les cinq portes montrent la MEME journee",
+     "result": "PASS",
+     "anker": "U-ZE-13",
+     "schirm": "zeiterfassung",
+     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx"
+    },
+    {
+     "szenario": "U|akte|akte-r1",
+     "funktion": "Akte › Ouvrir un Kasten du Wochenplan, puis « Akte »",
+     "result": "PASS",
+     "anker": "akte-r1",
+     "schirm": "akte",
+     "datei": "src/modules/projekte/components/AkteAnsicht.jsx"
+    },
+    {
+     "szenario": "U|akte|akte-r2",
+     "funktion": "Akte › Lire akte.identitaet",
+     "result": "PASS",
+     "anker": "akte-r2",
+     "schirm": "akte",
+     "datei": "src/modules/projekte/components/AkteAnsicht.jsx"
+    },
+    {
+     "szenario": "U|akte|akte-r3",
+     "funktion": "Akte › Lire akte.schichten",
+     "result": "PASS",
+     "anker": "akte-r3",
+     "schirm": "akte",
+     "datei": "src/modules/projekte/components/AkteAnsicht.jsx"
+    },
+    {
+     "szenario": "U|akte|akte-r4",
+     "funktion": "Akte › Cliquer le premier akte.dokument-oeffnen",
+     "result": "PASS",
+     "anker": "akte-r4",
+     "schirm": "akte",
+     "datei": "src/modules/projekte/components/AkteAnsicht.jsx"
+    },
+    {
+     "szenario": "U|akte|akte-r5",
+     "funktion": "Akte › Revenir, cliquer akte.checkliste-oeffnen",
+     "result": "PASS",
+     "anker": "akte-r5",
+     "schirm": "akte",
+     "datei": "src/modules/projekte/components/AkteAnsicht.jsx"
+    },
+    {
+     "szenario": "U|akte|akte-r6",
+     "funktion": "Akte › Lire akte.entscheidungen",
+     "result": "PASS",
+     "anker": "akte-r6",
+     "schirm": "akte",
+     "datei": "src/modules/projekte/components/AkteAnsicht.jsx"
+    },
+    {
+     "szenario": "U|akte|akte-r7",
+     "funktion": "Akte › À 375 px",
+     "result": "PASS",
+     "anker": "akte-r7",
+     "schirm": "akte",
+     "datei": "src/modules/projekte/components/AkteAnsicht.jsx"
+    },
+    {
+     "szenario": "U|akte|akte-r8",
+     "funktion": "Akte › Lire akte.audit-schirm sans rien cliquer",
+     "result": "PASS",
+     "anker": "akte-r8",
+     "schirm": "akte",
+     "datei": "src/modules/projekte/components/AkteAnsicht.jsx"
+    },
+    {
+     "szenario": "U|akte|akte-r9",
+     "funktion": "Akte › Cliquer akte.audit-probe-starten",
+     "result": "PASS",
+     "anker": "akte-r9",
+     "schirm": "akte",
+     "datei": "src/modules/projekte/components/AkteAnsicht.jsx"
+    },
+    {
+     "szenario": "U|akte|akte-r10",
+     "funktion": "Akte › Lire akte.audit-maengel",
+     "result": "PASS",
+     "anker": "akte-r10",
+     "schirm": "akte",
+     "datei": "src/modules/projekte/components/AkteAnsicht.jsx"
+    },
+    {
+     "szenario": "U|akte|akte-r11",
+     "funktion": "Akte › Cliquer akte.audit-paket-vorbereiten",
+     "result": "PASS",
+     "anker": "akte-r11",
+     "schirm": "akte",
+     "datei": "src/modules/projekte/components/AkteAnsicht.jsx"
+    },
+    {
+     "szenario": "U|dokument-ansicht|dokument-ansicht-r1",
+     "funktion": "Dokument-Ansicht › Depuis akte.dokument-oeffnen",
+     "result": "PASS",
+     "anker": "dokument-ansicht-r1",
+     "schirm": "dokument-ansicht",
+     "datei": "src/modules/dateien/components/DokumentAnsicht.jsx"
+    },
+    {
+     "szenario": "U|dokument-ansicht|dokument-ansicht-r2",
+     "funktion": "Dokument-Ansicht › Lire dokument.offen",
+     "result": "PASS",
+     "anker": "dokument-ansicht-r2",
+     "schirm": "dokument-ansicht",
+     "datei": "src/modules/dateien/components/DokumentAnsicht.jsx"
+    },
+    {
+     "szenario": "U|dokument-ansicht|dokument-ansicht-r3",
+     "funktion": "Dokument-Ansicht › Lire dokument.vorschau",
+     "result": "PASS",
+     "anker": "dokument-ansicht-r3",
+     "schirm": "dokument-ansicht",
+     "datei": "src/modules/dateien/components/DokumentAnsicht.jsx"
+    },
+    {
+     "szenario": "U|dokument-ansicht|dokument-ansicht-r4",
+     "funktion": "Dokument-Ansicht › Cliquer dokument.pdf",
+     "result": "PASS",
+     "anker": "dokument-ansicht-r4",
+     "schirm": "dokument-ansicht",
+     "datei": "src/modules/dateien/components/DokumentAnsicht.jsx"
+    },
+    {
+     "szenario": "U|dokument-ansicht|dokument-ansicht-r5",
+     "funktion": "Dokument-Ansicht › Lire dokument.empfaenger",
+     "result": "PASS",
+     "anker": "dokument-ansicht-r5",
+     "schirm": "dokument-ansicht",
+     "datei": "src/modules/dateien/components/DokumentAnsicht.jsx"
+    },
+    {
+     "szenario": "U|dokument-ansicht|dokument-ansicht-r6",
+     "funktion": "Dokument-Ansicht › Lire dokument.synthese",
+     "result": "PASS",
+     "anker": "dokument-ansicht-r6",
+     "schirm": "dokument-ansicht",
+     "datei": "src/modules/dateien/components/DokumentAnsicht.jsx"
+    },
+    {
+     "szenario": "U|dokument-ansicht|dokument-ansicht-r7",
+     "funktion": "Dokument-Ansicht › Lire dokument.dimensionen",
+     "result": "PASS",
+     "anker": "dokument-ansicht-r7",
+     "schirm": "dokument-ansicht",
+     "datei": "src/modules/dateien/components/DokumentAnsicht.jsx"
+    },
+    {
+     "szenario": "U|dokument-ansicht|dokument-ansicht-r8",
+     "funktion": "Dokument-Ansicht › Avec une Pflichtangabe ouverte",
+     "result": "PASS",
+     "anker": "dokument-ansicht-r8",
+     "schirm": "dokument-ansicht",
+     "datei": "src/modules/dateien/components/DokumentAnsicht.jsx"
+    },
+    {
+     "szenario": "U|dokument-ansicht|dokument-ansicht-r9",
+     "funktion": "Dokument-Ansicht › Changer ensuite une cellule par le bouton de correction",
+     "result": "PASS",
+     "anker": "dokument-ansicht-r9",
+     "schirm": "dokument-ansicht",
+     "datei": "src/modules/dateien/components/DokumentAnsicht.jsx"
+    },
+    {
+     "szenario": "U|dokument-ansicht|dokument-ansicht-r10",
+     "funktion": "Dokument-Ansicht › Lire dokument.umlauf",
+     "result": "PASS",
+     "anker": "dokument-ansicht-r10",
+     "schirm": "dokument-ansicht",
+     "datei": "src/modules/dateien/components/DokumentAnsicht.jsx"
+    },
+    {
+     "szenario": "U|dokument-ansicht|dokument-ansicht-r11",
+     "funktion": "Dokument-Ansicht › Dans dokument.sammelverantwortlicher",
+     "result": "PASS",
+     "anker": "dokument-ansicht-r11",
+     "schirm": "dokument-ansicht",
+     "datei": "src/modules/dateien/components/DokumentAnsicht.jsx"
+    },
+    {
+     "szenario": "U|dokument-ansicht|dokument-ansicht-r12",
+     "funktion": "Dokument-Ansicht › Cliquer dokument.korrektur-anfordern",
+     "result": "PASS",
+     "anker": "dokument-ansicht-r12",
+     "schirm": "dokument-ansicht",
+     "datei": "src/modules/dateien/components/DokumentAnsicht.jsx"
+    },
+    {
+     "szenario": "U|dokument-ansicht|dokument-ansicht-r13",
+     "funktion": "Dokument-Ansicht › Avec une case obligatoire ouverte",
+     "result": "PASS",
+     "anker": "dokument-ansicht-r13",
+     "schirm": "dokument-ansicht",
+     "datei": "src/modules/dateien/components/DokumentAnsicht.jsx"
+    },
+    {
+     "szenario": "U|dokument-ansicht|dokument-ansicht-r14",
+     "funktion": "Dokument-Ansicht › Décocher un dokument.empfaenger-waehlen",
+     "result": "PASS",
+     "anker": "dokument-ansicht-r14",
+     "schirm": "dokument-ansicht",
+     "datei": "src/modules/dateien/components/DokumentAnsicht.jsx"
+    },
+    {
+     "szenario": "U|dokument-ansicht|dokument-ansicht-r15",
+     "funktion": "Dokument-Ansicht › Sur un document figé",
+     "result": "FAIL",
+     "anker": "dokument-ansicht-r15",
+     "schirm": "dokument-ansicht",
+     "datei": "src/modules/dateien/components/DokumentAnsicht.jsx"
+    },
+    {
+     "szenario": "U|dokument-ansicht|dokument-ansicht-r16",
+     "funktion": "Dokument-Ansicht › Cliquer le dernier dokument.version-oeffnen",
+     "result": "PASS",
+     "anker": "dokument-ansicht-r16",
+     "schirm": "dokument-ansicht",
+     "datei": "src/modules/dateien/components/DokumentAnsicht.jsx"
+    },
+    {
+     "szenario": "U|dokument-ansicht|dokument-ansicht-r17",
+     "funktion": "Dokument-Ansicht › À 375 px",
+     "result": "PASS",
+     "anker": "dokument-ansicht-r17",
+     "schirm": "dokument-ansicht",
+     "datei": "src/modules/dateien/components/DokumentAnsicht.jsx"
+    },
+    {
+     "szenario": "U|dokument-ansicht|dokument-ansicht-r18",
+     "funktion": "Dokument-Ansicht › Cliquer dokument.pdf-ansehen",
+     "result": "PASS",
+     "anker": "dokument-ansicht-r18",
+     "schirm": "dokument-ansicht",
+     "datei": "src/modules/dateien/components/DokumentAnsicht.jsx"
+    },
+    {
+     "szenario": "U|dokument-ansicht|dokument-ansicht-r19",
+     "funktion": "Dokument-Ansicht › Sur un Leistungsnachweis InfraGO reçu, ouvrir dokument.unterschrift-oeffnen de la zone SAK",
+     "result": "FAIL",
+     "anker": "dokument-ansicht-r19",
+     "schirm": "dokument-ansicht",
+     "datei": "src/modules/dateien/components/DokumentAnsicht.jsx"
+    },
+    {
+     "szenario": "U|dokument-ansicht|dokument-ansicht-r20",
+     "funktion": "Dokument-Ansicht › Sur ce même document, avant toute signature, dokument.zurueck-an-manager est grisé ET son ",
+     "result": "FAIL",
+     "anker": "dokument-ansicht-r20",
+     "schirm": "dokument-ansicht",
+     "datei": "src/modules/dateien/components/DokumentAnsicht.jsx"
+    },
+    {
+     "szenario": "U|dokument-ansicht|dokument-ansicht-r21",
+     "funktion": "Dokument-Ansicht › Sur un Leistungsnachweis dont une Pflichtangabe manque, dokument.freigeben reste actif (dé",
+     "result": "PASS",
+     "anker": "dokument-ansicht-r21",
+     "schirm": "dokument-ansicht",
+     "datei": "src/modules/dateien/components/DokumentAnsicht.jsx"
+    },
+    {
+     "szenario": "U|dokument-ansicht|dokument-ansicht-r22",
+     "funktion": "Dokument-Ansicht › Puis changer une cellule par le bouton de correction",
+     "result": "PASS",
+     "anker": "dokument-ansicht-r22",
+     "schirm": "dokument-ansicht",
+     "datei": "src/modules/dateien/components/DokumentAnsicht.jsx"
+    },
+    {
+     "szenario": "U|dokument-ansicht|dokument-ansicht-r23",
+     "funktion": "Dokument-Ansicht › dokument.synthese porte quatre lignes au-dessus de l'aperçu",
+     "result": "PASS",
+     "anker": "dokument-ansicht-r23",
+     "schirm": "dokument-ansicht",
+     "datei": "src/modules/dateien/components/DokumentAnsicht.jsx"
+    },
+    {
+     "szenario": "U|dokument-ansicht|dokument-ansicht-r24",
+     "funktion": "Dokument-Ansicht › dokument.umlauf montre les QUATRE faits séparés ; celui qui n'a pas été observé porte « ni",
+     "result": "PASS",
+     "anker": "dokument-ansicht-r24",
+     "schirm": "dokument-ansicht",
+     "datei": "src/modules/dateien/components/DokumentAnsicht.jsx"
+    },
+    {
+     "szenario": "U|dokument-ansicht|dokument-ansicht-r25",
+     "funktion": "Dokument-Ansicht › Dans la rangée d'envoi, dokument.sammelverantwortlicher propose la Sakra de chaque Schicht",
+     "result": "PASS",
+     "anker": "dokument-ansicht-r25",
+     "schirm": "dokument-ansicht",
+     "datei": "src/modules/dateien/components/DokumentAnsicht.jsx"
+    },
+    {
+     "szenario": "U|dokument-ansicht|dokument-ansicht-r26",
+     "funktion": "Dokument-Ansicht › Sur un Leistungsnachweis reçu, dokument.korrektur-anfordern exige un motif, pose la demand",
+     "result": "PASS",
+     "anker": "dokument-ansicht-r26",
+     "schirm": "dokument-ansicht",
+     "datei": "src/modules/dateien/components/DokumentAnsicht.jsx"
+    },
+    {
+     "szenario": "U|baustellen-checkliste|baustellen-checkliste-r1",
+     "funktion": "Baustellen-Checkliste › Depuis akte.checkliste-oeffnen",
+     "result": "PASS",
+     "anker": "baustellen-checkliste-r1",
+     "schirm": "baustellen-checkliste",
+     "datei": "src/modules/projekte/components/Checkliste.jsx"
+    },
+    {
+     "szenario": "U|baustellen-checkliste|baustellen-checkliste-r2",
+     "funktion": "Baustellen-Checkliste › Sans AKTE",
+     "result": "braucht Staging (500)",
+     "anker": "baustellen-checkliste-r2",
+     "schirm": "baustellen-checkliste",
+     "datei": "src/modules/projekte/components/Checkliste.jsx"
+    },
+    {
+     "szenario": "U|baustellen-checkliste|baustellen-checkliste-r3",
+     "funktion": "Baustellen-Checkliste › Lire checkliste.auftrag",
+     "result": "PASS",
+     "anker": "baustellen-checkliste-r3",
+     "schirm": "baustellen-checkliste",
+     "datei": "src/modules/projekte/components/Checkliste.jsx"
+    },
+    {
+     "szenario": "U|baustellen-checkliste|baustellen-checkliste-r4",
+     "funktion": "Baustellen-Checkliste › Rapprochement ambigu",
+     "result": "braucht Staging (500)",
+     "anker": "baustellen-checkliste-r4",
+     "schirm": "baustellen-checkliste",
+     "datei": "src/modules/projekte/components/Checkliste.jsx"
+    },
+    {
+     "szenario": "U|baustellen-checkliste|baustellen-checkliste-r5",
+     "funktion": "Baustellen-Checkliste › Lire checkliste.personal",
+     "result": "braucht Staging (500)",
+     "anker": "baustellen-checkliste-r5",
+     "schirm": "baustellen-checkliste",
+     "datei": "src/modules/projekte/components/Checkliste.jsx"
+    },
+    {
+     "szenario": "U|baustellen-checkliste|baustellen-checkliste-r6",
+     "funktion": "Baustellen-Checkliste › Lire checkliste.offen",
+     "result": "PASS",
+     "anker": "baustellen-checkliste-r6",
+     "schirm": "baustellen-checkliste",
+     "datei": "src/modules/projekte/components/Checkliste.jsx"
+    },
+    {
+     "szenario": "U|baustellen-checkliste|baustellen-checkliste-r7",
+     "funktion": "Baustellen-Checkliste › Cliquer checkliste.entwurf-speichern",
+     "result": "PASS",
+     "anker": "baustellen-checkliste-r7",
+     "schirm": "baustellen-checkliste",
+     "datei": "src/modules/projekte/components/Checkliste.jsx"
+    },
+    {
+     "szenario": "U|baustellen-checkliste|baustellen-checkliste-r8",
+     "funktion": "Baustellen-Checkliste › À 375 px",
+     "result": "PASS",
+     "anker": "baustellen-checkliste-r8",
+     "schirm": "baustellen-checkliste",
+     "datei": "src/modules/projekte/components/Checkliste.jsx"
+    },
+    {
+     "szenario": "U|import-vorschau|iv-r1",
+     "funktion": "Import-Vorschau — les quatre états d'une lecture de classeur › Les quatre états, un par écran",
+     "result": "PASS",
+     "anker": "iv-r1",
+     "schirm": "import-vorschau",
+     "datei": "src/modules/einsatzsteuerung/components/ImportVorschau.jsx"
+    },
+    {
+     "szenario": "U|import-vorschau|iv-r2",
+     "funktion": "Import-Vorschau — les quatre états d'une lecture de classeur › La porte refuse et dit pourquoi",
+     "result": "PASS",
+     "anker": "iv-r2",
+     "schirm": "import-vorschau",
+     "datei": "src/modules/einsatzsteuerung/components/ImportVorschau.jsx"
+    },
+    {
+     "szenario": "U|import-vorschau|iv-r3",
+     "funktion": "Import-Vorschau — les quatre états d'une lecture de classeur › Les comptes s'alignent à droite",
+     "result": "PASS",
+     "anker": "iv-r3",
+     "schirm": "import-vorschau",
+     "datei": "src/modules/einsatzsteuerung/components/ImportVorschau.jsx"
+    },
+    {
+     "szenario": "U|schicht-detail|sd-r1",
+     "funktion": "Schicht-Detail — le panneau plein d'une cellule du Wochenplan › Ouvrir le panneau depuis une cellule",
+     "result": "PASS",
+     "anker": "sd-r1",
+     "schirm": "schicht-detail",
+     "datei": "src/modules/einsatzsteuerung/components/SchichtDetail.jsx"
+    },
+    {
+     "szenario": "U|schicht-detail|sd-r2",
+     "funktion": "Schicht-Detail — le panneau plein d'une cellule du Wochenplan › Une consigne critique porte sa pastille",
+     "result": "PASS",
+     "anker": "sd-r2",
+     "schirm": "schicht-detail",
+     "datei": "src/modules/einsatzsteuerung/components/SchichtDetail.jsx"
+    },
+    {
+     "szenario": "U|schicht-detail|sd-r3",
+     "funktion": "Schicht-Detail — le panneau plein d'une cellule du Wochenplan › Sans chantier, les deux portes de la phase C refusent ET disent pourquoi",
+     "result": "PASS",
+     "anker": "sd-r3",
+     "schirm": "schicht-detail",
+     "datei": "src/modules/einsatzsteuerung/components/SchichtDetail.jsx"
+    },
+    {
+     "szenario": "U|schicht-detail|sd-r4",
+     "funktion": "Schicht-Detail — le panneau plein d'une cellule du Wochenplan › Le panneau documentaire paraît quand il est câblé",
+     "result": "PASS",
+     "anker": "sd-r4",
+     "schirm": "schicht-detail",
+     "datei": "src/modules/einsatzsteuerung/components/SchichtDetail.jsx"
+    },
+    {
+     "szenario": "U|nachweis-panel|nw-r1",
+     "funktion": "Nachweis dieser Schicht — le panneau documentaire (source de tous les documents) › Le statut du matériel en séjour",
+     "result": "braucht Staging (500)",
+     "anker": "nw-r1",
+     "schirm": "nachweis-panel",
+     "datei": "src/modules/einsatzsteuerung/components/NachweisPanel.jsx"
+    },
+    {
+     "szenario": "U|nachweis-panel|nw-r2",
+     "funktion": "Nachweis dieser Schicht — le panneau documentaire (source de tous les documents) › La colonne InfraGO est GSM-R, et GSM-R n'entre pas dans la remarque",
+     "result": "braucht Staging (500)",
+     "anker": "nw-r2",
+     "schirm": "nachweis-panel",
+     "datei": "src/modules/einsatzsteuerung/components/NachweisPanel.jsx"
+    },
+    {
+     "szenario": "U|nachweis-panel|nw-r3",
+     "funktion": "Nachweis dieser Schicht — le panneau documentaire (source de tous les documents) › Rien ne se ressaisit : le panneau lit le Kasten",
+     "result": "PASS",
+     "anker": "nw-r3",
+     "schirm": "nachweis-panel",
+     "datei": "src/modules/einsatzsteuerung/components/NachweisPanel.jsx"
+    },
+    {
+     "szenario": "U|nachweis-panel|nw-r4",
+     "funktion": "Nachweis dieser Schicht — le panneau documentaire (source de tous les documents) › Ce qui manque ne se tait pas",
+     "result": "PASS",
+     "anker": "nw-r4",
+     "schirm": "nachweis-panel",
+     "datei": "src/modules/einsatzsteuerung/components/NachweisPanel.jsx"
+    },
+    {
+     "szenario": "U|wochenplan-zelle-zusatz|wp-r1",
+     "funktion": "Wochenplan — la bande du Zusatz d'une cellule › La bande se replie au pouce et le lien descend",
+     "result": "braucht Staging (500)",
+     "anker": "wp-r1",
+     "schirm": "wochenplan-zelle-zusatz",
+     "datei": "src/legacy/App.jsx"
+    },
+    {
+     "szenario": "U|wochenplan-material|ma-r1",
+     "funktion": "Wochenplan — la table de Material d'un jour › Menge, Einheit et Box s'alignent à droite ; hors ATWS la Box reste VIDE",
+     "result": "braucht Staging (500)",
+     "anker": "ma-r1",
+     "schirm": "wochenplan-material",
+     "datei": "src/legacy/App.jsx"
+    },
+    {
+     "szenario": "U|navigation|nav-r1",
+     "funktion": "La navigation — l'adresse de l'endroit, Retour, lien, et le fil d'Ariane sous la barre du haut › Chaque endroit a une adresse, et Retour y revient",
+     "result": "PASS",
+     "anker": "nav-r1",
+     "schirm": "navigation",
+     "datei": "src/modules/navigation/NavFaden.jsx"
+    },
+    {
+     "szenario": "U|navigation|nav-r2",
+     "funktion": "La navigation — l'adresse de l'endroit, Retour, lien, et le fil d'Ariane sous la barre du haut › Un rechargement rouvre le même endroit, et une adresse n'est pas un droit",
+     "result": "PASS",
+     "anker": "nav-r2",
+     "schirm": "navigation",
+     "datei": "src/modules/navigation/NavFaden.jsx"
+    },
+    {
+     "szenario": "U|navigation|nav-r3",
+     "funktion": "La navigation — l'adresse de l'endroit, Retour, lien, et le fil d'Ariane sous la barre du haut › « Link kopieren » donne l'adresse, sans nom",
+     "result": "PASS",
+     "anker": "nav-r3",
+     "schirm": "navigation",
+     "datei": "src/modules/navigation/NavFaden.jsx"
+    },
+    {
+     "szenario": "U|navigation|faden-r1",
+     "funktion": "La navigation — l'adresse de l'endroit, Retour, lien, et le fil d'Ariane sous la barre du haut › Le fil dit où l'on est, avec les mots du menu",
+     "result": "PASS",
+     "anker": "faden-r1",
+     "schirm": "navigation",
+     "datei": "src/modules/navigation/NavFaden.jsx"
+    },
+    {
+     "szenario": "U|navigation|faden-r2",
+     "funktion": "La navigation — l'adresse de l'endroit, Retour, lien, et le fil d'Ariane sous la barre du haut › Remonter d'un niveau referme la chose ouverte",
+     "result": "PASS",
+     "anker": "faden-r2",
+     "schirm": "navigation",
+     "datei": "src/modules/navigation/NavFaden.jsx"
+    },
+    {
+     "szenario": "U|navigation|faden-r3",
+     "funktion": "La navigation — l'adresse de l'endroit, Retour, lien, et le fil d'Ariane sous la barre du haut › Au téléphone, le seul parent, à hauteur de pouce",
+     "result": "PASS",
+     "anker": "faden-r3",
+     "schirm": "navigation",
+     "datei": "src/modules/navigation/NavFaden.jsx"
+    },
+    {
+     "szenario": "U|nav-lupe|lupe-r1",
+     "funktion": "La loupe étendue — écrans du profil, chose trouvée ouverte, passage à Josan › Les écrans du profil se trouvent par leur nom ou leur groupe",
+     "result": "PASS",
+     "anker": "lupe-r1",
+     "schirm": "nav-lupe",
+     "datei": "src/components/GlobalSearch.jsx"
+    },
+    {
+     "szenario": "U|nav-lupe|lupe-r2",
+     "funktion": "La loupe étendue — écrans du profil, chose trouvée ouverte, passage à Josan › Une personne s'ouvre sur sa Personalakte, et l'adresse ne porte pas son nom",
+     "result": "PASS",
+     "anker": "lupe-r2",
+     "schirm": "nav-lupe",
+     "datei": "src/components/GlobalSearch.jsx"
+    },
+    {
+     "szenario": "U|nav-lupe|lupe-r3",
+     "funktion": "La loupe étendue — écrans du profil, chose trouvée ouverte, passage à Josan › Quand rien ne répond, la phrase passe à Josan",
+     "result": "PASS",
+     "anker": "lupe-r3",
+     "schirm": "nav-lupe",
+     "datei": "src/components/GlobalSearch.jsx"
+    },
+    {
+     "szenario": "U|nav-favoriten|fav-r1",
+     "funktion": "Le groupe « Favoriten » — au-dessus des quinze groupes du menu, une copie › L'étoile retient l'endroit, chose comprise, au-dessus des quinze groupes",
+     "result": "PASS",
+     "anker": "fav-r1",
+     "schirm": "nav-favoriten",
+     "datei": "src/legacy/App.jsx"
+    },
+    {
+     "szenario": "U|nav-favoriten|fav-r2",
+     "funktion": "Le groupe « Favoriten » — au-dessus des quinze groupes du menu, une copie › Un favori rouvre l'endroit, et un huitième ne s'ajoute pas",
+     "result": "PASS",
+     "anker": "fav-r2",
+     "schirm": "nav-favoriten",
+     "datei": "src/legacy/App.jsx"
+    },
+    {
+     "szenario": "U|nav-tasten|tasten-r1",
+     "funktion": "La feuille des raccourcis — ouverte par « ? » › « ? » ouvre la feuille, qui ne montre que les écrans du profil",
+     "result": "PASS",
+     "anker": "tasten-r1",
+     "schirm": "nav-tasten",
+     "datei": "src/modules/navigation/Tastenblatt.jsx"
+    },
+    {
+     "szenario": "U|nav-tasten|tasten-r2",
+     "funktion": "La feuille des raccourcis — ouverte par « ? » › « G puis W » ouvre le Wochenplan ; dans un champ, rien ne part",
+     "result": "PASS",
+     "anker": "tasten-r2",
+     "schirm": "nav-tasten",
+     "datei": "src/modules/navigation/Tastenblatt.jsx"
+    }
+   ],
+   "aufgaben": [
+    {
+     "id": "einsatzleiter:tag:t2-import-vorschau-du-classeur-dispo-lauf3-r",
+     "takt": "tag",
+     "titel": "T2 ⑨ Import-Vorschau du classeur DISPO-LAUF3-REGELN-463-466.xlsx, EN LECTURE SEULE : l'aperçu « cellule → chantier, jour, champ » se relit entièrement ; les quatre têtes de la Dispo y sont jugées une par une — « Absperrp",
+     "beleg": "src/modules/einsatzsteuerung/components/ImportVorschau.jsx:164",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-28/einsatzleiter/20"
+     ]
+    },
+    {
+     "id": "einsatzleiter:tag:couverture-mitteilungen-2-fonction-s-de-l-ap",
+     "takt": "tag",
+     "titel": "Couverture · Mitteilungen : 2 fonction(s) de l'app jouées PAR LEUR ANCRE — Mitteilungen — écrire à un Mitarbeiter / diffuser à tous [einsatzleiter-msgs-envoyer] ; Schwarzes Brett — publier un Anschlag [einsatzleiter-bret",
+     "beleg": "Seitenabdeckung:einsatzleiter-msgs-envoyer",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-28/einsatzleiter/22"
+     ]
+    },
+    {
+     "id": "einsatzleiter:tag:couverture-nav-favoriten-2-fonction-s-de-l-a",
+     "takt": "tag",
+     "titel": "Couverture · nav-favoriten : 2 fonction(s) de l'app jouées PAR LEUR ANCRE — L'étoile retient l'endroit, chose comprise, au-dessus des quinze groupes [fav-r1] ; Un favori rouvre l'endroit, et un huitième ne s'ajoute pas [",
+     "beleg": "src/legacy/App.jsx Seitenabdeckung:fav-r1",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-28/einsatzleiter/23"
+     ]
+    },
+    {
+     "id": "einsatzleiter:woche:couverture-nav-tasten-2-fonction-s-de-l-app-",
+     "takt": "woche",
+     "titel": "Couverture · nav-tasten : 2 fonction(s) de l'app jouées PAR LEUR ANCRE — « ? » ouvre la feuille, qui ne montre que les écrans du profil [tasten-r1] ; « G puis W » ouvre le Wochenplan ; dans un champ, rien ne part [tasten",
+     "beleg": "src/modules/navigation/Tastenblatt.jsx Seitenabdeckung:tasten-r1",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-28/einsatzleiter/24"
+     ]
+    },
+    {
+     "id": "einsatzleiter:tag:couverture-schicht-detail-4-fonction-s-de-l-",
+     "takt": "tag",
+     "titel": "Couverture · schicht-detail : 4 fonction(s) de l'app jouées PAR LEUR ANCRE — Ouvrir le panneau depuis une cellule [sd-r1] ; Une consigne critique porte sa pastille [sd-r2] ; Sans chantier, les deux portes de la phase C r",
+     "beleg": "src/modules/einsatzsteuerung/components/SchichtDetail.jsx Seitenabdeckung:sd-r1",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-28/einsatzleiter/25"
+     ]
+    },
+    {
+     "id": "einsatzleiter:tag:couverture-whatsapp-ruckmeldung-1-fonction-s",
+     "takt": "tag",
+     "titel": "Couverture · WhatsApp-Rückmeldung : 1 fonction(s) de l'app jouées PAR LEUR ANCRE — WhatsApp-Rückmeldung — envoyer le plan, relancer, marquer bestätigt, retirer un jour [einsatzleiter-wa-rueckmeldung]",
+     "beleg": "Seitenabdeckung:einsatzleiter-wa-rueckmeldung",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-28/einsatzleiter/26"
+     ]
+    },
+    {
+     "id": "einsatzleiter:woche:couverture-wochenplan-1-2-8-fonction-s-de-l-",
+     "takt": "woche",
+     "titel": "Couverture · Wochenplan (1/2) : 8 fonction(s) de l'app jouées PAR LEUR ANCRE — WeekPicker — choisir la semaine [einsatzleiter-plan-semaine-naviguer] ; Kasten — poser une nouvelle case de chantier [einsatzleiter-plan-kast",
+     "beleg": "Seitenabdeckung:einsatzleiter-plan-semaine-naviguer",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-28/einsatzleiter/27"
+     ]
+    },
+    {
+     "id": "einsatzleiter:woche:couverture-wochenplan-material-1-fonction-s-",
+     "takt": "woche",
+     "titel": "Couverture · wochenplan-material : 1 fonction(s) de l'app jouées PAR LEUR ANCRE — Menge, Einheit et Box s'alignent à droite ; hors ATWS la Box reste VIDE [ma-r1]",
+     "beleg": "src/legacy/App.jsx Seitenabdeckung:ma-r1",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-28/einsatzleiter/28"
+     ]
+    },
+    {
+     "id": "einsatzleiter:tag:couverture-zeiterfassung-2-2-5-fonction-s-de",
+     "takt": "tag",
+     "titel": "Couverture · zeiterfassung (2/2) : 5 fonction(s) de l'app jouées PAR LEUR ANCRE — Les trois vides ne se confondent pas [U-ZE-09] ; La case et son passe [U-ZE-10] ; Telephone, 375 px [U-ZE-11] ; Les deux sorties [U-ZE-12]",
+     "beleg": "src/modules/zeitbefund/components/Zeiterfassung.jsx Seitenabdeckung:U-ZE-09",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-28/einsatzleiter/29"
+     ]
+    },
+    {
+     "id": "einsatzleiter:tag:couverture-abwesenheiten-2-fonction-s-de-l-a",
+     "takt": "tag",
+     "titel": "Couverture · Abwesenheiten : 2 fonction(s) de l'app jouées PAR LEUR ANCRE — Einsatz-Freigabe — décider si l'homme sort de ses Schichten planifiées [einsatzleiter-freigabe-decider] ; Einsatz-Freigabe — reprendre une décis",
+     "beleg": "Seitenabdeckung:einsatzleiter-freigabe-decider",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-29/einsatzleiter/17"
+     ]
+    },
+    {
+     "id": "einsatzleiter:woche:couverture-akte-1-2-8-fonction-s-de-l-app-jo",
+     "takt": "woche",
+     "titel": "Couverture · akte (1/2) : 8 fonction(s) de l'app jouées PAR LEUR ANCRE — Ouvrir un Kasten du Wochenplan, puis « Akte » [akte-r1] ; Lire akte.identitaet [akte-r2] ; Lire akte.schichten [akte-r3] ; Cliquer le premier akte.",
+     "beleg": "src/modules/projekte/components/AkteAnsicht.jsx Seitenabdeckung:akte-r1",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-29/einsatzleiter/18"
+     ]
+    },
+    {
+     "id": "einsatzleiter:tag:couverture-akte-2-2-3-fonction-s-de-l-app-jo",
+     "takt": "tag",
+     "titel": "Couverture · akte (2/2) : 3 fonction(s) de l'app jouées PAR LEUR ANCRE — Cliquer akte.audit-probe-starten [akte-r9] ; Lire akte.audit-maengel [akte-r10] ; Cliquer akte.audit-paket-vorbereiten [akte-r11]",
+     "beleg": "src/modules/projekte/components/AkteAnsicht.jsx Seitenabdeckung:akte-r9",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-29/einsatzleiter/19"
+     ]
+    },
+    {
+     "id": "einsatzleiter:tag:couverture-antrage-4-fonction-s-de-l-app-jou",
+     "takt": "tag",
+     "titel": "Couverture · Anträge : 4 fonction(s) de l'app jouées PAR LEUR ANCRE — Anträge — décider une Krankmeldung (seule exception d'Anträge qu'elle tranche) [einsatzleiter-antr-krank-decider] ; Anträge — voir un Urlaub ou un Tau",
+     "beleg": "Seitenabdeckung:einsatzleiter-antr-krank-decider",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-29/einsatzleiter/20"
+     ]
+    },
+    {
+     "id": "einsatzleiter:tag:couverture-baustellen-checkliste-8-fonction-",
+     "takt": "tag",
+     "titel": "Couverture · baustellen-checkliste : 8 fonction(s) de l'app jouées PAR LEUR ANCRE — Depuis akte.checkliste-oeffnen [baustellen-checkliste-r1] ; Sans AKTE [baustellen-checkliste-r2] ; Lire checkliste.auftrag [baustellen-c",
+     "beleg": "src/modules/projekte/components/Checkliste.jsx Seitenabdeckung:baustellen-checkliste-r1",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-29/einsatzleiter/21"
+     ]
+    },
+    {
+     "id": "einsatzleiter:tag:couverture-baustellen-postfach-1-fonction-s-",
+     "takt": "tag",
+     "titel": "Couverture · Baustellen-Postfach : 1 fonction(s) de l'app jouées PAR LEUR ANCRE — Baustellen-Postfach — ajouter/valider une photo de chantier [einsatzleiter-postfach-foto]",
+     "beleg": "Seitenabdeckung:einsatzleiter-postfach-foto",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-29/einsatzleiter/22"
+     ]
+    },
+    {
+     "id": "einsatzleiter:tag:couverture-bestatigungen-6-fonction-s-de-l-a",
+     "takt": "tag",
+     "titel": "Couverture · Bestätigungen : 6 fonction(s) de l'app jouées PAR LEUR ANCRE — Unbestätigt-Board — qui n'a pas confirmé [einsatzleiter-unbest-board-lecture] ; Bestätigungen — relancer tous les non-confirmés (⏰ Alle erinnern",
+     "beleg": "Seitenabdeckung:einsatzleiter-unbest-board-lecture",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-29/einsatzleiter/23"
+     ]
+    },
+    {
+     "id": "einsatzleiter:tag:couverture-cockpit-2-fonction-s-de-l-app-jou",
+     "takt": "tag",
+     "titel": "Couverture · Cockpit : 2 fonction(s) de l'app jouées PAR LEUR ANCRE — Heute im Einsatz / Warnungen) [einsatzleiter-cockpit-accueil] ; Cockpit — bestätigen/ablehnen des Ist-Zeiten hors tolérance [einsatzleiter-cockpit-ist",
+     "beleg": "Seitenabdeckung:einsatzleiter-cockpit-accueil",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-29/einsatzleiter/24"
+     ]
+    },
+    {
+     "id": "einsatzleiter:tag:couverture-dokument-ansicht-1-4-8-fonction-s",
+     "takt": "tag",
+     "titel": "Couverture · dokument-ansicht (1/4) : 8 fonction(s) de l'app jouées PAR LEUR ANCRE — Depuis akte.dokument-oeffnen [dokument-ansicht-r1] ; Lire dokument.offen [dokument-ansicht-r2] ; Lire dokument.vorschau [dokument-ansic",
+     "beleg": "src/modules/dateien/components/DokumentAnsicht.jsx Seitenabdeckung:dokument-ansicht-r1",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-29/einsatzleiter/25"
+     ]
+    },
+    {
+     "id": "einsatzleiter:tag:couverture-dokument-ansicht-2-4-8-fonction-s",
+     "takt": "tag",
+     "titel": "Couverture · dokument-ansicht (2/4) : 8 fonction(s) de l'app jouées PAR LEUR ANCRE — Changer ensuite une cellule par le bouton de correction [dokument-ansicht-r9] ; Lire dokument.umlauf [dokument-ansicht-r10] ; Dans doku",
+     "beleg": "src/modules/dateien/components/DokumentAnsicht.jsx Seitenabdeckung:dokument-ansicht-r9",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-29/einsatzleiter/26"
+     ]
+    },
+    {
+     "id": "einsatzleiter:tag:couverture-dokument-ansicht-3-4-8-fonction-s",
+     "takt": "tag",
+     "titel": "Couverture · dokument-ansicht (3/4) : 8 fonction(s) de l'app jouées PAR LEUR ANCRE — À 375 px [dokument-ansicht-r17] ; Cliquer dokument.pdf-ansehen [dokument-ansicht-r18] ; Sur un Leistungsnachweis InfraGO reçu, ouvrir d",
+     "beleg": "src/modules/dateien/components/DokumentAnsicht.jsx Seitenabdeckung:dokument-ansicht-r17",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-29/einsatzleiter/27"
+     ]
+    },
+    {
+     "id": "einsatzleiter:tag:couverture-dokument-ansicht-4-4-2-fonction-s",
+     "takt": "tag",
+     "titel": "Couverture · dokument-ansicht (4/4) : 2 fonction(s) de l'app jouées PAR LEUR ANCRE — Dans la rangée d'envoi, dokument.sammelverantwortlicher propose la Sakra de chaque Schicht [dokument-ansicht-r25] ; Sur un Leistungsnac",
+     "beleg": "src/modules/dateien/components/DokumentAnsicht.jsx Seitenabdeckung:dokument-ansicht-r25",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-29/einsatzleiter/28"
+     ]
+    },
+    {
+     "id": "einsatzleiter:tag:couverture-durchfuhrung-6-fonction-s-de-l-ap",
+     "takt": "tag",
+     "titel": "Couverture · Durchführung : 6 fonction(s) de l'app jouées PAR LEUR ANCRE — Durchführung — « Alle offenen als durchgeführt bestätigen » [einsatzleiter-durch-alle-bestaetigen] ; Durchführung — « Nicht durchgeführt » (Schic",
+     "beleg": "Seitenabdeckung:einsatzleiter-durch-alle-bestaetigen",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-29/einsatzleiter/29"
+     ]
+    },
+    {
+     "id": "einsatzleiter:tag:couverture-fahrgemeinschaft-2-fonction-s-de-",
+     "takt": "tag",
+     "titel": "Couverture · Fahrgemeinschaft : 2 fonction(s) de l'app jouées PAR LEUR ANCRE — Fahrgemeinschaft — valider ou refuser un Vorschlag de covoiturage [einsatzleiter-fg-vorschlag-valider] ; Fahrgemeinschaft — « Fahrer fehlt » ",
+     "beleg": "Seitenabdeckung:einsatzleiter-fg-vorschlag-valider",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-29/einsatzleiter/30"
+     ]
+    },
+    {
+     "id": "einsatzleiter:tag:couverture-fuhrpark-1-fonction-s-de-l-app-jo",
+     "takt": "tag",
+     "titel": "Couverture · Fuhrpark : 1 fonction(s) de l'app jouées PAR LEUR ANCRE — Fuhrpark — lire véhicules et Führerscheine en planifiant [einsatzleiter-plan-fuhrpark-lecture]",
+     "beleg": "Seitenabdeckung:einsatzleiter-plan-fuhrpark-lecture",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-29/einsatzleiter/31"
+     ]
+    },
+    {
+     "id": "einsatzleiter:tag:couverture-import-vorschau-3-fonction-s-de-l",
+     "takt": "tag",
+     "titel": "Couverture · import-vorschau : 3 fonction(s) de l'app jouées PAR LEUR ANCRE — Les quatre états, un par écran [iv-r1] ; La porte refuse et dit pourquoi [iv-r2] ; Les comptes s'alignent à droite [iv-r3]",
+     "beleg": "src/modules/einsatzsteuerung/components/ImportVorschau.jsx Seitenabdeckung:iv-r1",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-29/einsatzleiter/32"
+     ]
+    },
+    {
+     "id": "einsatzleiter:tag:couverture-lohn-1-fonction-s-de-l-app-jouees",
+     "takt": "tag",
+     "titel": "Couverture · Lohn : 1 fonction(s) de l'app jouées PAR LEUR ANCRE — Lohn (automatisch) — suivi Büro/Baustelle, en lecture, jamais le taux (Q23) [einsatzleiter-lohn-suivi-lecture]",
+     "beleg": "Seitenabdeckung:einsatzleiter-lohn-suivi-lecture",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-29/einsatzleiter/33"
+     ]
+    },
+    {
+     "id": "einsatzleiter:tag:couverture-meine-aufgaben-2-fonction-s-de-l-",
+     "takt": "tag",
+     "titel": "Couverture · Meine Aufgaben : 2 fonction(s) de l'app jouées PAR LEUR ANCRE — Meine Aufgaben — le coin todo (trois sources, répondre avec Frist) [einsatzleiter-todos-meine-aufgaben] ; Ziele & Bericht — lire ses objectifs,",
+     "beleg": "Seitenabdeckung:einsatzleiter-todos-meine-aufgaben",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-29/einsatzleiter/34"
+     ]
+    },
+    {
+     "id": "einsatzleiter:tag:couverture-nachweis-panel-4-fonction-s-de-l-",
+     "takt": "tag",
+     "titel": "Couverture · nachweis-panel : 4 fonction(s) de l'app jouées PAR LEUR ANCRE — Le statut du matériel en séjour [nw-r1] ; La colonne InfraGO est GSM-R, et GSM-R n'entre pas dans la remarque [nw-r2] ; Rien ne se ressaisit : ",
+     "beleg": "src/modules/einsatzsteuerung/components/NachweisPanel.jsx Seitenabdeckung:nw-r1",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-29/einsatzleiter/35"
+     ]
+    },
+    {
+     "id": "einsatzleiter:tag:couverture-nav-lupe-3-fonction-s-de-l-app-jo",
+     "takt": "tag",
+     "titel": "Couverture · nav-lupe : 3 fonction(s) de l'app jouées PAR LEUR ANCRE — Les écrans du profil se trouvent par leur nom ou leur groupe [lupe-r1] ; Une personne s'ouvre sur sa Personalakte, et l'adresse ne porte pas son nom ",
+     "beleg": "src/components/GlobalSearch.jsx Seitenabdeckung:lupe-r1",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-29/einsatzleiter/36"
+     ]
+    },
+    {
+     "id": "einsatzleiter:tag:couverture-navigation-6-fonction-s-de-l-app-",
+     "takt": "tag",
+     "titel": "Couverture · navigation : 6 fonction(s) de l'app jouées PAR LEUR ANCRE — Chaque endroit a une adresse, et Retour y revient [nav-r1] ; Un rechargement rouvre le même endroit, et une adresse n'est pas un droit [nav-r2] ; «",
+     "beleg": "src/modules/navigation/NavFaden.jsx Seitenabdeckung:nav-r1",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-29/einsatzleiter/37"
+     ]
+    },
+    {
+     "id": "einsatzleiter:tag:couverture-unterkunft-2-fonction-s-de-l-app-",
+     "takt": "tag",
+     "titel": "Couverture · Unterkunft : 2 fonction(s) de l'app jouées PAR LEUR ANCRE — Unterkunft — assigner un lit pour une période (belegen) [einsatzleiter-uk-bett-zuweisen] ; Verträge & Zahlungen — suivre l'échéancier [einsatzleite",
+     "beleg": "Seitenabdeckung:einsatzleiter-uk-bett-zuweisen",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-29/einsatzleiter/38"
+     ]
+    },
+    {
+     "id": "einsatzleiter:woche:couverture-wochen-ubersicht-wochenbilanz-1-f",
+     "takt": "woche",
+     "titel": "Couverture · Wochen-Übersicht & Wochenbilanz : 1 fonction(s) de l'app jouées PAR LEUR ANCRE — Wochen-Übersicht & Wochenbilanz — lecture, huit blocs sur neuf [einsatzleiter-quartal-bilanz-lecture]",
+     "beleg": "Seitenabdeckung:einsatzleiter-quartal-bilanz-lecture",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-29/einsatzleiter/39"
+     ]
+    },
+    {
+     "id": "einsatzleiter:woche:couverture-wochenplan-2-2-3-fonction-s-de-l-",
+     "takt": "woche",
+     "titel": "Couverture · Wochenplan (2/2) : 3 fonction(s) de l'app jouées PAR LEUR ANCRE — Wochenplan — copier la semaine (+7 jours) [einsatzleiter-plan-semaine-copier] ; Kasten — Material posé et colonne « mit Auto » [einsatzleiter",
+     "beleg": "Seitenabdeckung:einsatzleiter-plan-semaine-copier",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-29/einsatzleiter/40"
+     ]
+    },
+    {
+     "id": "einsatzleiter:woche:couverture-wochenplan-zelle-zusatz-1-fonctio",
+     "takt": "woche",
+     "titel": "Couverture · wochenplan-zelle-zusatz : 1 fonction(s) de l'app jouées PAR LEUR ANCRE — La bande se replie au pouce et le lien descend [wp-r1]",
+     "beleg": "src/legacy/App.jsx Seitenabdeckung:wp-r1",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-29/einsatzleiter/41"
+     ]
+    },
+    {
+     "id": "einsatzleiter:tag:couverture-zeiterfassung-1-2-8-fonction-s-de",
+     "takt": "tag",
+     "titel": "Couverture · zeiterfassung (1/2) : 8 fonction(s) de l'app jouées PAR LEUR ANCRE — La grille, plan a cote du reel [U-ZE-01] ; La pastille, jamais le bouton [U-ZE-02] ; Tous presents — ce qui est saute est nomme [U-ZE-03] ",
+     "beleg": "src/modules/zeitbefund/components/Zeiterfassung.jsx Seitenabdeckung:U-ZE-01",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-30/einsatzleiter/16"
+     ]
+    }
+   ],
+   "nichtGetragen": [
+    {
+     "ref": "DREHBUCH-14-TAGE.json#2026-11-26/einsatzleiter/24",
+     "texte": "T1 ① La Schicht de référence du lauf est posée dans le Wochenplan en lignes (B01, la ligne de la Baustelle, Früh et Tag sur la même ligne) ; son « abgerechnet als » est laissé VIDE, donc il vaut « wie gemeldet »",
+     "preuve": "aucun data-anker ni fonction de la Seitenabdeckung ne porte ce renvoi dans le code d'aujourd'hui"
+    },
+    {
+     "ref": "DREHBUCH-14-TAGE.json#2026-11-26/einsatzleiter/25",
+     "texte": "T1 ④ L'Einsatzleitung CONSTATE la Durchführung de la Schicht de référence à l'heure de fin",
+     "preuve": "aucun data-anker ni fonction de la Seitenabdeckung ne porte ce renvoi dans le code d'aujourd'hui"
+    },
+    {
+     "ref": "DREHBUCH-14-TAGE.json#2026-11-26/einsatzleiter/26",
+     "texte": "T1 ⑤ La Zeiterfassung rend le Soll, l'Ist et leur écart pour la même Schicht ; une Klärung s'ouvre sur l'écart et se nomme",
+     "preuve": "aucun data-anker ni fonction de la Seitenabdeckung ne porte ce renvoi dans le code d'aujourd'hui"
+    },
+    {
+     "ref": "DREHBUCH-14-TAGE.json#2026-11-26/einsatzleiter/27",
+     "texte": "T2 ① « Woche vorschlagen » au Planungsassistent : il rend un PLAN (et non une liste) dans son panneau unique à trois onglets, chaque proposition avec sa raison en phrase de métier ; le panneau garde une hauteur normale et défile à l'intérieur ; il s'ouvre REPLIÉ, tous les jours fermés",
+     "preuve": "aucun data-anker ni fonction de la Seitenabdeckung ne porte ce renvoi dans le code d'aujourd'hui"
+    },
+    {
+     "ref": "DREHBUCH-14-TAGE.json#2026-11-26/einsatzleiter/28",
+     "texte": "T2 ② Le brouillon de semaine est ACCEPTÉ : les Kästen naissent du brouillon, aucun n'écrit sans un oui",
+     "preuve": "aucun data-anker ni fonction de la Seitenabdeckung ne porte ce renvoi dans le code d'aujourd'hui"
+    },
+    {
+     "ref": "DREHBUCH-14-TAGE.json#2026-11-26/einsatzleiter/29",
+     "texte": "T4 ② La Baustellen-Checkliste porte une LIGNE PAR ARTICLE planifié, avec son Eigentum (Josan ou Fremdfirma, posé une fois au Baustellenkasten) ; toutes les vues du matériel (Material, Material-QR, la Material-Lage et le Verbrauch) sont dans le menu de l'Einsatzleitung, et ses notifications de matériel s'ouvrent chez elle",
+     "preuve": "aucun data-anker ni fonction de la Seitenabdeckung ne porte ce renvoi dans le code d'aujourd'hui"
+    },
+    {
+     "ref": "DREHBUCH-14-TAGE.json#2026-11-27/einsatzleiter/18",
+     "texte": "T1 ⑥ Le Nachweis-Panel de la Schicht rend les mêmes heures que la Zeiterfassung, au centime et à la minute",
+     "preuve": "aucun data-anker ni fonction de la Seitenabdeckung ne porte ce renvoi dans le code d'aujourd'hui"
+    },
+    {
+     "ref": "DREHBUCH-14-TAGE.json#2026-11-27/einsatzleiter/19",
+     "texte": "T2 ③ « Tag duplizieren » sur un Baustellenkasten : à 100 % (Mitarbeiter, Ansprechpartner, nom, A-Nummer, matériel), le vécu NON copié, les heures restant vides",
+     "preuve": "aucun data-anker ni fonction de la Seitenabdeckung ne porte ce renvoi dans le code d'aujourd'hui"
+    },
+    {
+     "ref": "DREHBUCH-14-TAGE.json#2026-11-27/einsatzleiter/20",
+     "texte": "T2 ④ Un Material du Kasten est MODIFIÉ (quantité, Box d'un ATWS) et reçoit plusieurs statuts le même jour (Aufbau et Vorhaltung)",
+     "preuve": "aucun data-anker ni fonction de la Seitenabdeckung ne porte ce renvoi dans le code d'aujourd'hui"
+    },
+    {
+     "ref": "DREHBUCH-14-TAGE.json#2026-11-27/einsatzleiter/21",
+     "texte": "T2 ⑤ Le Zusatz de la cellule (Art der Arbeit, Betra, SiPla, interne Nr.) est saisi dans le Schicht-Detail",
+     "preuve": "aucun data-anker ni fonction de la Seitenabdeckung ne porte ce renvoi dans le code d'aujourd'hui"
+    },
+    {
+     "ref": "DREHBUCH-14-TAGE.json#2026-11-27/einsatzleiter/22",
+     "texte": "T2 ⑦ La Baustellen-Checkliste est RECALCULÉE depuis le plan modifié — une seule par A-Nummer, sur tous ses jours, l'annexe Personal dans l'ordre du temps",
+     "preuve": "aucun data-anker ni fonction de la Seitenabdeckung ne porte ce renvoi dans le code d'aujourd'hui"
+    },
+    {
+     "ref": "DREHBUCH-14-TAGE.json#2026-11-28/einsatzleiter/17",
+     "texte": "T12 ⑥ Une DÉLÉGATION est confiée à l'Assistant (« schlage die Woche vor ») : il exécute, le Kasten existe après, et rien n'a été écrit sans un oui",
+     "preuve": "aucun data-anker ni fonction de la Seitenabdeckung ne porte ce renvoi dans le code d'aujourd'hui"
+    },
+    {
+     "ref": "DREHBUCH-14-TAGE.json#2026-11-28/einsatzleiter/18",
+     "texte": "T13 ① L'ADRESSE est dans le chemin : un Kasten rouvert au rechargement de la page retrouve le même Kasten, et le fil d'Ariane dit où l'on est",
+     "preuve": "aucun data-anker ni fonction de la Seitenabdeckung ne porte ce renvoi dans le code d'aujourd'hui"
+    },
+    {
+     "ref": "DREHBUCH-14-TAGE.json#2026-11-28/einsatzleiter/19",
+     "texte": "T13 ② « Link kopieren » donne un lien profond ; ouvert sous un AUTRE profil qui n'a pas le droit, il est refusé PROPREMENT et nomme son motif",
+     "preuve": "aucun data-anker ni fonction de la Seitenabdeckung ne porte ce renvoi dans le code d'aujourd'hui"
+    },
+    {
+     "ref": "DREHBUCH-14-TAGE.json#2026-11-28/einsatzleiter/21",
+     "texte": "T2 ⑩ Import RÉEL du classeur DISPO-LAUF3-KW49.xlsx dans le Wochenplan : la semaine du 30.11 au 06.12 entre par l'import, et ses 73 lignes de plan se retrouvent dans la grille, puis dans le Lohn et dans le Leistungsnachweis. Un réimport du même classeur ne duplique rien et n'écrase aucune correction humaine (règle 31 du Wortlaut 223)",
+     "preuve": "aucun data-anker ni fonction de la Seitenabdeckung ne porte ce renvoi dans le code d'aujourd'hui"
+    },
+    {
+     "ref": "DREHBUCH-14-TAGE.json#2026-11-29/einsatzleiter/16",
+     "texte": "T13 ④ La loupe étendue, les favoris (groupe « Favoriten » en tête du menu) et le jeu court de raccourcis",
+     "preuve": "aucun data-anker ni fonction de la Seitenabdeckung ne porte ce renvoi dans le code d'aujourd'hui"
+    },
+    {
+     "ref": "DREHBUCH-14-TAGE.json#2026-12-01/einsatzleiter/11",
+     "texte": "T5 ⑤ L'Einsatzleitung DÉCIDE une Krankmeldung du 01.12. (la seule exception d'Anträge qu'elle tranche)",
+     "preuve": "aucun data-anker ni fonction de la Seitenabdeckung ne porte ce renvoi dans le code d'aujourd'hui"
+    },
+    {
+     "ref": "DREHBUCH-14-TAGE.json#2026-12-01/einsatzleiter/12",
+     "texte": "T5 ⑥ Le Planungsassistent propose un REMPLAÇANT pour la Schicht libérée ; le remplaçant s'écrit en « abgerechnet als », « gemeldet als » garde le nom annoncé",
+     "preuve": "aucun data-anker ni fonction de la Seitenabdeckung ne porte ce renvoi dans le code d'aujourd'hui"
+    },
+    {
+     "ref": "DREHBUCH-14-TAGE.json#2026-12-02/einsatzleiter/6",
+     "texte": "T2 ⑪ Une LIGNE de personne est effacée dans le Kasten, puis une BAUSTELLE entière est effacée partout (cascade par liste) : la confirmation NOMME ce qui part, le Verlauf le garde, et un retour reste possible",
+     "preuve": "aucun data-anker ni fonction de la Seitenabdeckung ne porte ce renvoi dans le code d'aujourd'hui"
+    },
+    {
+     "ref": "DREHBUCH-14-TAGE.json#2026-12-02/einsatzleiter/7",
+     "texte": "T6 ⑤ Le plan REFUSE une cellule pour M06 et DIT pourquoi, en nommant le document et sa date",
+     "preuve": "aucun data-anker ni fonction de la Seitenabdeckung ne porte ce renvoi dans le code d'aujourd'hui"
+    },
+    {
+     "ref": "DREHBUCH-14-TAGE.json#2026-12-09/einsatzleiter/14",
+     "texte": "T11 ⑦ Le Bautagebuch de l'Einsatzleitung porte les SEPT chantiers, la variante « für den Auftraggeber » sans données internes comprise",
+     "preuve": "aucun data-anker ni fonction de la Seitenabdeckung ne porte ce renvoi dans le code d'aujourd'hui"
+    },
+    {
+     "ref": "DREHBUCH-14-TAGE.json#2026-12-09/einsatzleiter/15",
+     "texte": "T11 ⑧ La Dokument-Ansicht montre le PDF avant de partir, avec ses QUATRE sorties (télécharger, imprimer, WhatsApp, envoyer dans l'app) ; l'envoi est ouvert à tous, et c'est celui qui a signé ou reçu qui le rend au manager",
+     "preuve": "aucun data-anker ni fonction de la Seitenabdeckung ne porte ce renvoi dans le code d'aujourd'hui"
+    },
+    {
+     "ref": "DREHBUCH-14-TAGE.json#2026-12-09/einsatzleiter/16",
+     "texte": "EXPÉRIENCE · les écrans de ce profil sont mesurés à TROIS réglages, par les instruments de la maison et jamais à l'œil : téléphone vertical à 375 px, mode sombre (prefers-color-scheme), police au cran 140 %. La règle : aucun défilement horizontal de la page, aucun texte coupé ni chevauchant, aucune hauteur qui suit les données sans borne, chaque panneau défile dans son cadre avec son en-tête hors du défilement, et le menu reste tenu au cran 140 %",
+     "preuve": "aucun data-anker ni fonction de la Seitenabdeckung ne porte ce renvoi dans le code d'aujourd'hui"
+    },
+    {
+     "ref": "DREHBUCH-14-TAGE.json#2026-12-09/einsatzleiter/17",
+     "texte": "CLOCHES · ce profil relit les cloches que les maillons de chaîne lui ont envoyées (T6 4, T9 5) : chacune est ARRIVÉE, elle nomme son objet, elle s'ouvre sur lui, et elle se retire une fois lue. Une cloche attendue qui manque est un défaut, et une cloche arrivée chez le mauvais profil aussi",
+     "preuve": "aucun data-anker ni fonction de la Seitenabdeckung ne porte ce renvoi dans le code d'aujourd'hui"
+    }
+   ],
+   "zuErledigen": {
+    "boitesVues": [
+     "postfach",
+     "todos",
      "msgs"
     ],
     "coquilleCommune": false,

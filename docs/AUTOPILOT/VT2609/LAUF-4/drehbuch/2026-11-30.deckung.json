@@ -143,6 +143,34 @@
    "text": "Geschäftsführung ouvre l'écran « Entscheidungen » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-11-30|k10-einsatzleiter-msgs#deckung",
+   "tag": "2026-11-30",
+   "uhr": "2026-11-30T14:12",
+   "akteur": {
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#einsatzleiter/menue/msgs",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "msgs",
+     "anker": "msgs"
+    }
+   ],
+   "deckt": [
+    "ansicht:msgs"
+   ],
+   "kontrollen": [],
+   "text": "Einsatzleitung ouvre l'écran « Mitteilungen » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
    "id": "2026-11-30|k10-gf-durchfuehrung#deckung",
    "tag": "2026-11-30",
    "uhr": "2026-11-30T14:48",
