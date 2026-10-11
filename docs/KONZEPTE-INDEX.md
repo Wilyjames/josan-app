@@ -63,6 +63,10 @@ for f in docs/KONZEPT*.md; do d=$(git log --diff-filter=A --format=%ad --date=sh
 25. [Vollunternehmenstest, troisième lauf](KONZEPT-VOLLUNTERNEHMENSTEST-LAUF-3-2026-10-08.md). La vie de l'entreprise sur 14 jours rejouée sur l'app d'aujourd'hui : le monde VT2609 déjà semé sur le staging, rien de nouveau semé hors des mises à jour (480), fenêtre du 26.11 au 09.12.2026, les 644 fonctions couvertes avant de jouer, quatorze chaînes transversales, « même nombre partout », Gate Sweep et Seitenabdeckung à 100 % ; clauses 479 à 482 ; décisions prises au §11 ; préparé par des agents.
 26. [Un Postfach par profil, les extensions du Datencenter](KONZEPT-POSTFACH-PRO-PROFIL-2026-10-09.md). Une seule coque de boîte, déclinée par domaine (Kraftstoff, Material, Lohn, Unterkunft, Fuhrpark, Verwaltung, Dispo, QM, et « Mein Postfach » du Mitarbeiter) : ce que ce profil doit traiter, ce qu'il a reçu, ses alarmes et ses périodes figées, lus dans le Datencenter et les files du domaine, chaque entrée avec son geste vers l'écran qui traite ; trois lectures (zu erledigen, nach Zeitraum, Abdeckung) ; une source muette se dit ; clauses 523 ③, 524, 525 ; sept questions en QCM au §8.
 
+### Dimanche 11.10
+
+27. [Vollunternehmenstest, quatrième lauf](KONZEPT-VOLLUNTERNEHMENSTEST-LAUF-4-2026-10-11.md). Le LAUF 3 restructuré après son arrêt au jour 1 : chaque geste écrit une fois en données, joué par le code de l'app au banc puis par le profil à l'écran, jugé par l'oracle et par un comparateur qui nomme la couche fautive ; les 765 fonctions, les 661 portes et les 5 522 contrôles de leurs portes d'écriture joués deux fois du 26.11 au 09.12.2026 ; le banc vert sur les quatorze jours avant le premier geste d'écran ; l'écran sur une copie figée du paquet en ligne ; le Gate Sweep et la Seitenabdeckung rejoués entiers à l'écran aussi ; clauses 539 à 541 ; décisions prises au §12.
+
 ## Les quatre versions de l'assistant, et pourquoi elles coexistent
 
 Les versions 1 à 4 du Josan-Assistent sont nées le même jour, dans cet ordre, et
