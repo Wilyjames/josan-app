@@ -318,6 +318,11 @@ describe("GATE SWEEP · ce que la maison montre", () => {
 // ------------------------------------------------------------
 //  ④ WORTLAUT 541 — LES COLONNES BANC ET ÉCRAN, À CÔTÉ DU CODE.
 // ------------------------------------------------------------
+/** L'id du geste que porte une ligne de preuve, ou null si la ligne n'en porte pas. */
+function idDerZeile(zeile) {
+  try { return JSON.parse(zeile).id; } catch { return null; }
+}
+
 describe("GATE SWEEP · les colonnes banc et écran du LAUF 4 (Wortlaut 541)", () => {
   it("chaque contrôle de chaque porte porte ses trois colonnes, chacune dans un état connu", () => {
     const mauvais = [];
@@ -355,8 +360,7 @@ describe("GATE SWEEP · les colonnes banc et écran du LAUF 4 (Wortlaut 541)", (
       expect(c.beweis.datei, "le fichier de preuve porte le nom de son côté").toMatch(DATEI_MUSTER[s]);
       const zeilen = readFileSync(join(LAUF4_DIR, c.beweis.datei), "utf8").split("\n");
       const zeile = zeilen[c.beweis.zeile - 1] || "";
-      let id = null;
-      try { id = JSON.parse(zeile).id; } catch { id = null; }
+      const id = idDerZeile(zeile);
       if (id !== c.beweis.geste) faux.push(`${t.porte} · ${k} · ${s} : ${c.beweis.datei}:${c.beweis.zeile} ne porte pas ${c.beweis.geste}`);
     }
     expect(faux, faux.slice(0, 10).join(" | ")).toEqual([]);

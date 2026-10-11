@@ -403,7 +403,7 @@ export function SeitenAbdeckung({ abdeckung = ABDECKUNG, start = {} }) {
             );
           })}
           <div className="kf-item-z"><span>{tt("Tore der Funktion")}</span>
-            <span className="fns">{(offen.tore || []).join(" · ") || tt("noch kein Geste des LAUF 4 nennt ein Tor")}</span></div>
+            <span className="fns">{(offen.tore || []).join(" · ") || tt("noch keine Geste des LAUF 4 nennt ein Tor")}</span></div>
           {FOLGEN_REIHE.map((f) => (
             <div key={f} className="kf-item-z" data-folge={f}>
               <span>{folgeName(f)}</span>

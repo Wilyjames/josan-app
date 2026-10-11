@@ -694,6 +694,11 @@ describe("SEITEN-ABDECKUNG · le registre", () => {
 // ------------------------------------------------------------
 //  ④ WORTLAUT 541 — LE BANC ET L'ÉCRAN DU LAUF 4, FONCTION PAR FONCTION.
 // ------------------------------------------------------------
+/** L'id du geste que porte une ligne de preuve, ou null si la ligne n'en porte pas. */
+function idDerZeile(zeile) {
+  try { return JSON.parse(zeile).id; } catch { return null; }
+}
+
 describe("SEITEN-ABDECKUNG · les colonnes banc et écran du LAUF 4 (Wortlaut 541)", () => {
   it("chaque fonction porte banc et écran dans un état connu, et ses quatre suites des deux côtés", () => {
     const mauvais = [];
@@ -742,8 +747,7 @@ describe("SEITEN-ABDECKUNG · les colonnes banc et écran du LAUF 4 (Wortlaut 54
       if (!gruenMitBeweis(c)) { faux.push(`${wo} : vert sans preuve`); return; }
       if (!DATEI_MUSTER[s].test(c.beweis.datei)) faux.push(`${wo} : ${c.beweis.datei} n'est pas un fichier du côté ${s}`);
       const zeile = readFileSync(join(LAUF4_DIR, c.beweis.datei), "utf8").split("\n")[c.beweis.zeile - 1] || "";
-      let id = null;
-      try { id = JSON.parse(zeile).id; } catch { id = null; }
+      const id = idDerZeile(zeile);
       if (id !== c.beweis.geste) faux.push(`${wo} : ${c.beweis.datei}:${c.beweis.zeile} ne porte pas ${c.beweis.geste}`);
     };
     for (const z of LAUF4.zeilen) for (const s of SEITEN) {

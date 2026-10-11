@@ -216,11 +216,13 @@ export function kontrolleAusDeckt(d) {
 
 const torAusDeckt = (d) => (String(d || "").startsWith("tor:") ? String(d).slice(4).trim() : null);
 
-/** Le verdict d'un contrôle nommé dans un objet `kontrollen`, sinon celui de la ligne. */
+/** Le verdict d'un contrôle nommé dans un objet `kontrollen`, sinon celui de la ligne ; et son statut brut. */
 function verdiktFuer(z, k) {
-  if (z.kontrollen && !Array.isArray(z.kontrollen) && typeof z.kontrollen === "object" && k in z.kontrollen)
-    return verdictVon(z.kontrollen[k]);
-  return z.verdikt;
+  if (z.kontrollen && !Array.isArray(z.kontrollen) && typeof z.kontrollen === "object" && k in z.kontrollen) {
+    const roh = z.kontrollen[k];
+    return { v: verdictVon(roh), roh: roh === undefined || roh === null ? "" : String(roh) };
+  }
+  return { v: z.verdikt, roh: z.roh };
 }
 
 const kontrollNamen = (kn) => (Array.isArray(kn) ? kn.map(String)
@@ -235,19 +237,19 @@ export function kontrollZiele(z, toreIndex) {
   const verwaist = [];
   const ohneTor = [];
   const gesehen = new Set();
-  const setze = (porte, k, v) => {
+  const setze = (porte, k, { v, roh }) => {
     const key = porte + "\u0000" + k;
     if (gesehen.has(key)) return;
     gesehen.add(key);
     if (v === null) return; // geste déclaré non joué : rien ne se colore
-    ziele.push({ porte, kontrolle: k, verdikt: v });
+    ziele.push({ porte, kontrolle: k, verdikt: v, roh });
   };
   const namen = kontrollNamen(z.kontrollen);
   for (const k of namen) if (!KONTROLLEN.includes(k)) verwaist.push(`contrôle inconnu « ${k} »`);
   const lesePorte = (porte) => {
     const t = toreIndex.get(porte);
     if (!t) { verwaist.push(`porte inconnue « ${porte} »`); return; }
-    if (!t.schreibend) for (const k of KONTROLLEN) setze(porte, k, z.verdikt);
+    if (!t.schreibend) for (const k of KONTROLLEN) setze(porte, k, { v: z.verdikt, roh: z.roh });
     return t;
   };
   if (z.tor) {
@@ -301,7 +303,7 @@ export function zelle(treffer) {
   if (rot) {
     return {
       stand: FAIL,
-      beweis: { ...beweisVon(rot.z), statut: rot.z.roh || "(statut absent)", ...(rot.z.grund ? { grund: rot.z.grund } : {}) },
+      beweis: { ...beweisVon(rot.z), statut: (rot.roh !== undefined ? rot.roh : rot.z.roh) || "(statut absent)", ...(rot.z.grund ? { grund: rot.z.grund } : {}) },
       n: treffer.length,
     };
   }
@@ -349,7 +351,7 @@ export function torZellen(tore, seite) {
     for (const ziel of r.ziele) {
       const key = ziel.porte + "\u0000" + ziel.kontrolle;
       if (!treffer.has(key)) treffer.set(key, []);
-      treffer.get(key).push({ verdikt: ziel.verdikt, z });
+      treffer.get(key).push({ verdikt: ziel.verdikt, roh: ziel.roh, z });
     }
   }
   const zellen = new Map();
