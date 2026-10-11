@@ -26,7 +26,8 @@
 //       liste est tenue à part.
 //
 //  CE QU'IL LIT, chaque source dans le fichier qui la porte :
-//    ansicht     src/lib/roles.js (DISPO_ALLOW, les profils qui voient la vue),
+//    ansicht     src/lib/roles.js (DISPO_ALLOW, les profils qui voient la vue ;
+//                « chefin » du code s'écrit « gf », comme dans le Drehbuch),
 //                NAVG de src/legacy/App.jsx (libellé, groupe de menu), et les
 //                onglets `tab==="…"` d'une vue, sous l'id « <vue>/<onglet> » ;
 //    ma-tab      la barre de l'app Mitarbeiter (fonction MA d'App.jsx) ;
@@ -63,6 +64,8 @@ export const ERSTE_KLAUSEL = 195;
 /** L'ordre des familles dans le fichier. */
 export const ARTEN = Object.freeze(["ansicht", "ma-tab", "schirm-p5", "funktion", "komponente", "klausel"]);
 
+/** Le code nomme la Geschäftsführung « chefin » ; le Drehbuch et geste-schema.mjs disent « gf ». */
+export const profilName = (p) => (p === "chefin" ? "gf" : p);
 const lesen = (repo, p) => readFileSync(join(repo, p), "utf8").replace(/\r\n/g, "\n");
 const nachId = (a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
 const einmalig = (l) => [...new Set(l)].sort();
@@ -117,7 +120,7 @@ export function inventar({ repo = RACINE, DISPO_ALLOW } = {}) {
   const ansichten = new Map();
   for (const [profil, liste] of Object.entries(DISPO_ALLOW)) for (const v of liste) {
     if (!ansichten.has(v)) ansichten.set(v, new Set());
-    ansichten.get(v).add(profil);
+    ansichten.get(v).add(profilName(profil));
   }
 
   // ---- 2. La barre de l'app Mitarbeiter ---------------------------
@@ -187,13 +190,13 @@ export function inventar({ repo = RACINE, DISPO_ALLOW } = {}) {
     })),
     ...maTabs.map((t) => ({ art: "ma-tab", id: t.id, titel: t.titel, profile: ["mitarbeiter"], komponenten: ["MA"] })),
     ...p5.schirme.map((s) => ({
-      art: "schirm-p5", id: s.id, titel: s.titel, profile: [...(s.profile || [])].sort(), klausel: s.klausel || null,
+      art: "schirm-p5", id: s.id, titel: s.titel, profile: [...new Set((s.profile || []).map(profilName))].sort(), klausel: s.klausel || null,
       datei: s.datei || null, rezepte: (s.rezepte || []).length,
       anker: einmalig([...(s.anker || []), ...(s.tueren || []).flatMap((t) => t.anker || [])].map(String)),
       sichten: einmalig((s.tueren || []).map((t) => t.sicht).filter(Boolean)),
     })),
     ...ab.zeilen.map((z) => ({
-      art: "funktion", id: z.szenario || z.funktion, titel: z.funktion, profile: [z.profil], ergebnis: z.result,
+      art: "funktion", id: z.szenario || z.funktion, titel: z.funktion, profile: [profilName(z.profil)], ergebnis: z.result,
       anker: z.anker || null,
     })),
     ...dateien.map((p) => {
@@ -286,7 +289,7 @@ export function vergleich(alt, neu) {
 //  La 293 écrit que « la clause 254 qui faisait primer le jour tombe » : elle
 //  n'en lève que le point ⑦, la 254 reste « verhalten » pour ses points ② à ⑥.
 // ============================================================
-export const URTEIL_BIS = 545;
+export const URTEIL_BIS = 547;
 export const KLAUSEL_URTEIL = {
   "196": {"k":"verhalten","w":"le Verlauf se remet à zéro, l'écran Verlauf lit les deux clés"},
   "195": {"k":"verhalten","w":"chaque Abteilung documente son activité, planifié face au réalisé; le Verlauf n'est plus qu'une annexe"},
@@ -637,6 +640,8 @@ export const KLAUSEL_URTEIL = {
   "543": {"k":"prozedur","m":"Règle la vérification de transversalité et l'usage des semis du test ; rien dans l'app."},
   "544": {"k":"prozedur","m":"Répartit le test entre cloud et machine, et ses agents ; conduite de la campagne."},
   "545": {"k":"prozedur","m":"Fixe la couverture du test par profil et module ; conduite du test seulement."},
+  "546": {"k":"prozedur","m":"dit d'où viennent les attendus du test : le code d'aujourd'hui, jamais un test passé ; rien dans l'app"},
+  "547": {"k":"prozedur","m":"fixe la vitesse du test et le nombre d'agents du cloud et de la machine ; rien dans l'app"},
 };
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {

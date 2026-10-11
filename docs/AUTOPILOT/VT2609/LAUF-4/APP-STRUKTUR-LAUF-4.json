@@ -6,11 +6,11 @@
   "p5Erzeugt": "2026-09-30",
   "gateSweepErzeugt": "2026-10-10T08:32:31.063Z",
   "ersteKlausel": 195,
-  "letzteKlausel": 545,
-  "urteilBis": 545
+  "letzteKlausel": 547,
+  "urteilBis": 547
  },
  "summe": {
-  "elemente": 1524,
+  "elemente": 1526,
   "ansicht": 76,
   "ansichtMenu": 68,
   "ansichtOnglet": 8,
@@ -21,9 +21,9 @@
   "komponenteModules": 186,
   "komponenteGeteilt": 24,
   "komponenteApp": 65,
-  "klausel": 349,
+  "klausel": 351,
   "klauselVerhalten": 260,
-  "klauselProzedur": 87,
+  "klauselProzedur": 89,
   "klauselErsetzt": 2,
   "klauselNichtBeurteilt": 0,
   "zuDecken": 1435,
@@ -111,10 +111,10 @@
    "titel": "Abweichungen & Maßnahmen",
    "gruppe": "QUALITÄT",
    "profile": [
-    "chefin",
     "einsatzleiter",
     "fahrgemeinschaft",
     "fuhrpark",
+    "gf",
     "kraftstoff",
     "lnb",
     "lohn",
@@ -135,9 +135,9 @@
    "titel": "Abwesenheiten",
    "gruppe": "KOMMUNIKATION",
    "profile": [
-    "chefin",
     "einsatzleiter",
     "fahrgemeinschaft",
+    "gf",
     "lohn",
     "master",
     "teamleiter",
@@ -152,8 +152,8 @@
    "titel": "Anträge",
    "gruppe": "KOMMUNIKATION",
    "profile": [
-    "chefin",
     "einsatzleiter",
+    "gf",
     "lohn",
     "master",
     "teamleiter",
@@ -167,10 +167,10 @@
    "titel": "Josan-Assistent",
    "gruppe": "SMART",
    "profile": [
-    "chefin",
     "einsatzleiter",
     "fahrgemeinschaft",
     "fuhrpark",
+    "gf",
     "kraftstoff",
     "lnb",
     "lohn",
@@ -191,7 +191,7 @@
    "titel": "Audit-Mappe",
    "gruppe": "QUALITÄT",
    "profile": [
-    "chefin",
+    "gf",
     "master",
     "qm"
    ],
@@ -203,7 +203,7 @@
    "titel": "Berichte",
    "gruppe": "GESCHÄFTSFÜHRUNG",
    "profile": [
-    "chefin",
+    "gf",
     "master",
     "qm"
    ],
@@ -215,7 +215,7 @@
    "titel": "Bestätigungen",
    "gruppe": "PERSONAL & KOSTEN",
    "profile": [
-    "chefin",
+    "gf",
     "master",
     "qm",
     "verwaltung"
@@ -228,10 +228,10 @@
    "titel": "Wochenbilanz",
    "gruppe": "PLANUNG",
    "profile": [
-    "chefin",
     "einsatzleiter",
     "fahrgemeinschaft",
     "fuhrpark",
+    "gf",
     "kraftstoff",
     "lnb",
     "lohn",
@@ -252,8 +252,8 @@
    "titel": "Cockpit",
    "gruppe": "STEUERUNG",
    "profile": [
-    "chefin",
     "einsatzleiter",
+    "gf",
     "master",
     "teamleiter"
    ],
@@ -267,10 +267,10 @@
    "titel": "Datencenter",
    "gruppe": "PLANUNG",
    "profile": [
-    "chefin",
     "einsatzleiter",
     "fahrgemeinschaft",
     "fuhrpark",
+    "gf",
     "kraftstoff",
     "lnb",
     "lohn",
@@ -293,7 +293,7 @@
    "titel": "Wirtschaft",
    "gruppe": "STATISTIK",
    "profile": [
-    "chefin",
+    "gf",
     "master",
     "statistiker"
    ],
@@ -315,10 +315,10 @@
    "titel": "Dokumentation",
    "gruppe": "PROTOKOLL",
    "profile": [
-    "chefin",
     "einsatzleiter",
     "fahrgemeinschaft",
     "fuhrpark",
+    "gf",
     "kraftstoff",
     "lnb",
     "lohn",
@@ -341,7 +341,7 @@
    "titel": "Dokumente & Scheine",
    "gruppe": "PERSONAL & KOSTEN",
    "profile": [
-    "chefin",
+    "gf",
     "master",
     "qm",
     "verwaltung"
@@ -354,8 +354,8 @@
    "titel": "Durchführung",
    "gruppe": "KOMMUNIKATION",
    "profile": [
-    "chefin",
     "einsatzleiter",
+    "gf",
     "lohn",
     "master",
     "qm",
@@ -369,7 +369,7 @@
    "titel": "Entscheidungen",
    "gruppe": "SMART",
    "profile": [
-    "chefin",
+    "gf",
     "master",
     "qm"
    ],
@@ -381,10 +381,10 @@
    "titel": "Fahrgemeinschaft",
    "gruppe": "UNTERKUNFT & FAHRTEN",
    "profile": [
-    "chefin",
     "einsatzleiter",
     "fahrgemeinschaft",
     "fuhrpark",
+    "gf",
     "master",
     "qm",
     "teamleiter",
@@ -400,7 +400,7 @@
    "titel": "Kosten & Erlöse",
    "gruppe": "STEUERUNG",
    "profile": [
-    "chefin",
+    "gf",
     "master",
     "statistiker",
     "teamleiter"
@@ -415,7 +415,7 @@
    "titel": "Kosten & Erlöse › onglet baustellen",
    "gruppe": "STEUERUNG",
    "profile": [
-    "chefin",
+    "gf",
     "master",
     "statistiker",
     "teamleiter"
@@ -431,7 +431,7 @@
    "titel": "Kosten & Erlöse › onglet bericht",
    "gruppe": "STEUERUNG",
    "profile": [
-    "chefin",
+    "gf",
     "master",
     "statistiker",
     "teamleiter"
@@ -447,7 +447,7 @@
    "titel": "Kosten & Erlöse › onglet blick",
    "gruppe": "STEUERUNG",
    "profile": [
-    "chefin",
+    "gf",
     "master",
     "statistiker",
     "teamleiter"
@@ -463,7 +463,7 @@
    "titel": "Kosten & Erlöse › onglet daten",
    "gruppe": "STEUERUNG",
    "profile": [
-    "chefin",
+    "gf",
     "master",
     "statistiker",
     "teamleiter"
@@ -479,7 +479,7 @@
    "titel": "Kosten & Erlöse › onglet renta",
    "gruppe": "STEUERUNG",
    "profile": [
-    "chefin",
+    "gf",
     "master",
     "statistiker",
     "teamleiter"
@@ -495,7 +495,7 @@
    "titel": "Kosten & Erlöse › onglet zeit",
    "gruppe": "STEUERUNG",
    "profile": [
-    "chefin",
+    "gf",
     "master",
     "statistiker",
     "teamleiter"
@@ -511,7 +511,7 @@
    "titel": "Kraftstoff",
    "gruppe": "PLANUNG",
    "profile": [
-    "chefin",
+    "gf",
     "kraftstoff",
     "lohn",
     "master",
@@ -528,9 +528,9 @@
    "titel": "ADAC",
    "gruppe": "FUHRPARK",
    "profile": [
-    "chefin",
     "einsatzleiter",
     "fuhrpark",
+    "gf",
     "kraftstoff",
     "master"
    ],
@@ -542,9 +542,9 @@
    "titel": "Ereignisse",
    "gruppe": "FUHRPARK",
    "profile": [
-    "chefin",
     "einsatzleiter",
     "fuhrpark",
+    "gf",
     "kraftstoff",
     "master"
    ],
@@ -556,9 +556,9 @@
    "titel": "Fahrten je Fahrzeug",
    "gruppe": "FUHRPARK",
    "profile": [
-    "chefin",
     "einsatzleiter",
     "fuhrpark",
+    "gf",
     "kraftstoff",
     "master"
    ],
@@ -570,9 +570,9 @@
    "titel": "Führerscheine",
    "gruppe": "FUHRPARK",
    "profile": [
-    "chefin",
     "einsatzleiter",
     "fuhrpark",
+    "gf",
     "kraftstoff",
     "master"
    ],
@@ -584,8 +584,8 @@
    "titel": "Kfz-Kosten",
    "gruppe": "FUHRPARK",
    "profile": [
-    "chefin",
     "fuhrpark",
+    "gf",
     "kraftstoff",
     "master",
     "verwaltung"
@@ -598,10 +598,10 @@
    "titel": "Fahrzeugliste",
    "gruppe": "FUHRPARK",
    "profile": [
-    "chefin",
     "einsatzleiter",
     "fahrgemeinschaft",
     "fuhrpark",
+    "gf",
     "kraftstoff",
     "master",
     "qm"
@@ -614,9 +614,9 @@
    "titel": "Fahrzeugpostfach",
    "gruppe": "FUHRPARK",
    "profile": [
-    "chefin",
     "einsatzleiter",
     "fuhrpark",
+    "gf",
     "kraftstoff",
     "master"
    ],
@@ -628,9 +628,9 @@
    "titel": "Übergabe-Protokolle",
    "gruppe": "FUHRPARK",
    "profile": [
-    "chefin",
     "einsatzleiter",
     "fuhrpark",
+    "gf",
     "kraftstoff",
     "master"
    ],
@@ -642,8 +642,8 @@
    "titel": "Versicherung",
    "gruppe": "FUHRPARK",
    "profile": [
-    "chefin",
     "fuhrpark",
+    "gf",
     "kraftstoff",
     "master",
     "verwaltung"
@@ -656,9 +656,9 @@
    "titel": "TÜV & Wartung",
    "gruppe": "FUHRPARK",
    "profile": [
-    "chefin",
     "einsatzleiter",
     "fuhrpark",
+    "gf",
     "kraftstoff",
     "master"
    ],
@@ -670,10 +670,10 @@
    "titel": "Auto ↔ Mitarbeiter",
    "gruppe": "FUHRPARK",
    "profile": [
-    "chefin",
     "einsatzleiter",
     "fahrgemeinschaft",
     "fuhrpark",
+    "gf",
     "kraftstoff",
     "master"
    ],
@@ -685,7 +685,7 @@
    "titel": "Zahlen-Cockpit",
    "gruppe": "GESCHÄFTSFÜHRUNG",
    "profile": [
-    "chefin",
+    "gf",
     "master"
    ],
    "komponenten": []
@@ -696,10 +696,10 @@
    "titel": "Mein Konto",
    "gruppe": "TEAM",
    "profile": [
-    "chefin",
     "einsatzleiter",
     "fahrgemeinschaft",
     "fuhrpark",
+    "gf",
     "kraftstoff",
     "lnb",
     "lohn",
@@ -722,7 +722,7 @@
    "titel": "Koordination",
    "gruppe": "KOORDINATION",
    "profile": [
-    "chefin",
+    "gf",
     "master",
     "teamleiter"
    ],
@@ -734,7 +734,7 @@
    "titel": "Kosten",
    "gruppe": "PERSONAL & KOSTEN",
    "profile": [
-    "chefin",
+    "gf",
     "master",
     "verwaltung"
    ],
@@ -746,10 +746,10 @@
    "titel": "Lage",
    "gruppe": "SMART",
    "profile": [
-    "chefin",
     "einsatzleiter",
     "fahrgemeinschaft",
     "fuhrpark",
+    "gf",
     "kraftstoff",
     "lnb",
     "lohn",
@@ -770,7 +770,7 @@
    "titel": "Leistungsnachweise",
    "gruppe": "PLANUNG",
    "profile": [
-    "chefin",
+    "gf",
     "lnb",
     "master",
     "qm",
@@ -786,7 +786,7 @@
    "titel": "Stundenlöhne",
    "gruppe": "VERWALTUNG",
    "profile": [
-    "chefin",
+    "gf",
     "lohn",
     "master",
     "qm"
@@ -801,7 +801,7 @@
    "titel": "Lohnabrechnungen",
    "gruppe": "VERWALTUNG",
    "profile": [
-    "chefin",
+    "gf",
     "lohn",
     "master"
    ],
@@ -815,8 +815,8 @@
    "titel": "Lohn (automatisch)",
    "gruppe": "VERWALTUNG",
    "profile": [
-    "chefin",
     "einsatzleiter",
+    "gf",
     "lohn",
     "master",
     "qm"
@@ -831,7 +831,7 @@
    "titel": "Lohn-Monat",
    "gruppe": "VERWALTUNG",
    "profile": [
-    "chefin",
+    "gf",
     "lohn",
     "master"
    ],
@@ -845,8 +845,8 @@
    "titel": "Material",
    "gruppe": "PLANUNG",
    "profile": [
-    "chefin",
     "einsatzleiter",
+    "gf",
     "master",
     "material",
     "qm",
@@ -862,8 +862,8 @@
    "titel": "Material-QR",
    "gruppe": "PLANUNG",
    "profile": [
-    "chefin",
     "einsatzleiter",
+    "gf",
     "master",
     "material",
     "teamleiter"
@@ -878,7 +878,7 @@
    "titel": "Medizin. Unterlagen",
    "gruppe": "PERSONAL & KOSTEN",
    "profile": [
-    "chefin",
+    "gf",
     "master",
     "verwaltung"
    ],
@@ -890,10 +890,10 @@
    "titel": "Monat & Statistik",
    "gruppe": "STEUERUNG",
    "profile": [
-    "chefin",
     "einsatzleiter",
     "fahrgemeinschaft",
     "fuhrpark",
+    "gf",
     "kraftstoff",
     "lnb",
     "lohn",
@@ -916,10 +916,10 @@
    "titel": "Mitteilungen",
    "gruppe": "KOMMUNIKATION",
    "profile": [
-    "chefin",
     "einsatzleiter",
     "fahrgemeinschaft",
     "fuhrpark",
+    "gf",
     "kraftstoff",
     "lnb",
     "lohn",
@@ -944,8 +944,8 @@
    "titel": "Notation & Stellungnahme",
    "gruppe": "PLANUNG",
    "profile": [
-    "chefin",
     "einsatzleiter",
+    "gf",
     "master",
     "teamleiter"
    ],
@@ -959,10 +959,10 @@
    "titel": "Wochenplan",
    "gruppe": "PLANUNG",
    "profile": [
-    "chefin",
     "einsatzleiter",
     "fahrgemeinschaft",
     "fuhrpark",
+    "gf",
     "kraftstoff",
     "lnb",
     "lohn",
@@ -985,10 +985,10 @@
    "titel": "Baustellen-Postfach",
    "gruppe": "PLANUNG",
    "profile": [
-    "chefin",
     "einsatzleiter",
     "fahrgemeinschaft",
     "fuhrpark",
+    "gf",
     "kraftstoff",
     "lnb",
     "lohn",
@@ -1011,7 +1011,7 @@
    "titel": "Projekte & Nachträge",
    "gruppe": "PROJEKTMANAGEMENT",
    "profile": [
-    "chefin",
+    "gf",
     "master",
     "projektmanager",
     "qm",
@@ -1028,7 +1028,7 @@
    "titel": "PSA & Kleidung",
    "gruppe": "PERSONAL & KOSTEN",
    "profile": [
-    "chefin",
+    "gf",
     "master",
     "qm",
     "verwaltung"
@@ -1041,7 +1041,7 @@
    "titel": "QM-Übersicht",
    "gruppe": "QUALITÄT",
    "profile": [
-    "chefin",
+    "gf",
     "master",
     "qm"
    ],
@@ -1053,10 +1053,10 @@
    "titel": "Wochen-Übersicht",
    "gruppe": "PLANUNG",
    "profile": [
-    "chefin",
     "einsatzleiter",
     "fahrgemeinschaft",
     "fuhrpark",
+    "gf",
     "kraftstoff",
     "lnb",
     "lohn",
@@ -1079,7 +1079,7 @@
    "titel": "Rentabilität je Baustelle",
    "gruppe": "STATISTIK",
    "profile": [
-    "chefin",
+    "gf",
     "master",
     "projektmanager",
     "statistiker",
@@ -1093,7 +1093,7 @@
    "titel": "Schulungen",
    "gruppe": "PERSONAL & KOSTEN",
    "profile": [
-    "chefin",
+    "gf",
     "master",
     "qm",
     "verwaltung"
@@ -1106,10 +1106,10 @@
    "titel": "Showroom",
    "gruppe": "TEAM",
    "profile": [
-    "chefin",
     "einsatzleiter",
     "fahrgemeinschaft",
     "fuhrpark",
+    "gf",
     "kraftstoff",
     "lnb",
     "lohn",
@@ -1132,7 +1132,7 @@
    "titel": "Speicher",
    "gruppe": "VERWALTUNG",
    "profile": [
-    "chefin",
+    "gf",
     "lnb",
     "master"
    ],
@@ -1146,7 +1146,7 @@
    "titel": "Stammdaten",
    "gruppe": "VERWALTUNG",
    "profile": [
-    "chefin",
+    "gf",
     "master",
     "teamleiter",
     "verwaltung"
@@ -1161,7 +1161,7 @@
    "titel": "Kostenmodell",
    "gruppe": "STATISTIK",
    "profile": [
-    "chefin",
+    "gf",
     "master",
     "statistiker"
    ],
@@ -1173,7 +1173,7 @@
    "titel": "Kosten-Zuordnung",
    "gruppe": "STATISTIK",
    "profile": [
-    "chefin",
+    "gf",
     "master",
     "statistiker"
    ],
@@ -1185,10 +1185,10 @@
    "titel": "Meine Aufgaben",
    "gruppe": "MEINE AUFGABEN",
    "profile": [
-    "chefin",
     "einsatzleiter",
     "fahrgemeinschaft",
     "fuhrpark",
+    "gf",
     "kraftstoff",
     "lnb",
     "lohn",
@@ -1212,7 +1212,7 @@
    "titel": "Alle Aufgaben",
    "gruppe": "KOORDINATION",
    "profile": [
-    "chefin",
+    "gf",
     "master",
     "teamleiter"
    ],
@@ -1224,7 +1224,7 @@
    "titel": "Überwachung",
    "gruppe": "KOORDINATION",
    "profile": [
-    "chefin",
+    "gf",
     "master",
     "teamleiter"
    ],
@@ -1236,8 +1236,8 @@
    "titel": "Bestätigungen",
    "gruppe": "KOMMUNIKATION",
    "profile": [
-    "chefin",
     "einsatzleiter",
+    "gf",
     "lohn",
     "master",
     "teamleiter"
@@ -1250,9 +1250,9 @@
    "titel": "Unterkunft",
    "gruppe": "UNTERKUNFT & FAHRTEN",
    "profile": [
-    "chefin",
     "einsatzleiter",
     "fahrgemeinschaft",
+    "gf",
     "master",
     "qm",
     "teamleiter",
@@ -1269,7 +1269,7 @@
    "titel": "Urlaub",
    "gruppe": "PERSONAL & KOSTEN",
    "profile": [
-    "chefin",
+    "gf",
     "master",
     "verwaltung"
    ],
@@ -1281,7 +1281,7 @@
    "titel": "Verlauf (wer hat was getan)",
    "gruppe": "PROTOKOLL",
    "profile": [
-    "chefin",
+    "gf",
     "master",
     "qm",
     "teamleiter"
@@ -1296,8 +1296,8 @@
    "titel": "WhatsApp",
    "gruppe": "KOMMUNIKATION",
    "profile": [
-    "chefin",
     "einsatzleiter",
+    "gf",
     "master",
     "teamleiter"
    ],
@@ -1309,7 +1309,7 @@
    "titel": "Ziele",
    "gruppe": "KOORDINATION",
    "profile": [
-    "chefin",
+    "gf",
     "master",
     "teamleiter"
    ],
@@ -1397,8 +1397,8 @@
    "id": "akte",
    "titel": "Akte",
    "profile": [
-    "chefin",
     "einsatzleiter",
+    "gf",
     "lnb",
     "master",
     "teamleiter",
@@ -1451,10 +1451,10 @@
    "id": "assistent-befehl",
    "titel": "Un ordre appelé depuis l'écran de l'assistant, et son retour en arrière",
    "profile": [
-    "chefin",
     "einsatzleiter",
     "fahrgemeinschaft",
     "fuhrpark",
+    "gf",
     "kraftstoff",
     "lnb",
     "lohn",
@@ -1492,10 +1492,10 @@
    "id": "assistent-heute",
    "titel": "L'onglet « Heute » de l'assistant — le matin, le soir, les ordres permanents",
    "profile": [
-    "chefin",
     "einsatzleiter",
     "fahrgemeinschaft",
     "fuhrpark",
+    "gf",
     "kraftstoff",
     "lnb",
     "lohn",
@@ -1535,7 +1535,7 @@
    "id": "audit-mappe",
    "titel": "Audit-Mappe — préparer un audit de la DB, de la chaîne des preuves au paquet",
    "profile": [
-    "chefin",
+    "gf",
     "master",
     "qm"
    ],
@@ -1581,8 +1581,8 @@
    "id": "baustellen-checkliste",
    "titel": "Baustellen-Checkliste",
    "profile": [
-    "chefin",
     "einsatzleiter",
+    "gf",
     "lnb",
     "master",
     "teamleiter"
@@ -1621,7 +1621,7 @@
    "id": "bericht-leser",
    "titel": "Bericht-Leser — le rapport en pleine page, ses pièces et ses tâches",
    "profile": [
-    "chefin",
+    "gf",
     "master",
     "teamleiter"
    ],
@@ -1671,7 +1671,7 @@
    "id": "bilanz",
    "titel": "Was hat Josan verhindert ? — la semaine choisie et sa photo de la file",
    "profile": [
-    "chefin",
+    "gf",
     "master",
     "qm",
     "teamleiter"
@@ -1695,7 +1695,7 @@
    "id": "bilanz-listen",
    "titel": "Was hat Josan verhindert ? — les cinq listes de la boucle fermée",
    "profile": [
-    "chefin",
+    "gf",
     "master",
     "qm",
     "teamleiter"
@@ -1721,7 +1721,7 @@
    "id": "buero-kalender",
    "titel": "Buero-Kalender — la saisie des heures de bureau par exception",
    "profile": [
-    "chefin",
+    "gf",
     "lohn",
     "master"
    ],
@@ -1766,7 +1766,7 @@
    "id": "datencenter-blicke-suche",
    "titel": "Datencenter : les trois regards et la recherche avec les mots de la maison et le texte des pièces",
    "profile": [
-    "chefin",
+    "gf",
     "lnb",
     "master",
     "teamleiter",
@@ -1792,7 +1792,7 @@
    "id": "datencenter-dossiers",
    "titel": "Datencenter : les dossiers par objet, avec la couverture des personnes et la rubrique « Vom System erzeugt »",
    "profile": [
-    "chefin",
+    "gf",
     "lnb",
     "master",
     "teamleiter",
@@ -1818,7 +1818,7 @@
    "id": "datencenter-fiche",
    "titel": "Datencenter : la fiche d'une pièce, origine, versions, « qui s'en sert », liens clos, exigences couvertes",
    "profile": [
-    "chefin",
+    "gf",
     "lnb",
     "master",
     "teamleiter",
@@ -1845,7 +1845,7 @@
    "id": "datencenter-nachweis-paket",
    "titel": "Datencenter : le Nachweis-Paket d'un Kasten et d'une période, avec sa couverture",
    "profile": [
-    "chefin",
+    "gf",
     "lnb",
     "master",
     "teamleiter",
@@ -1875,7 +1875,7 @@
    "id": "datencenter-zu-klaeren",
    "titel": "Datencenter : « Zu klären », la file des Zeiger à confirmer, les exigences ouvertes, les pièces sans Zeiger",
    "profile": [
-    "chefin",
+    "gf",
     "lnb",
     "master",
     "teamleiter",
@@ -1903,8 +1903,8 @@
    "id": "dokument-ansicht",
    "titel": "Dokument-Ansicht",
    "profile": [
-    "chefin",
     "einsatzleiter",
+    "gf",
     "lnb",
     "master",
     "verwaltung"
@@ -1966,8 +1966,8 @@
    "id": "erfahrung-karte",
    "titel": "Erfahrung — la leçon et la statistique avec son périmètre, à la préparation",
    "profile": [
-    "chefin",
     "einsatzleiter",
+    "gf",
     "lnb",
     "master",
     "material",
@@ -2018,8 +2018,8 @@
    "id": "import-vorschau",
    "titel": "Import-Vorschau — les quatre états d'une lecture de classeur",
    "profile": [
-    "chefin",
     "einsatzleiter",
+    "gf",
     "master",
     "teamleiter"
    ],
@@ -2049,10 +2049,10 @@
    "id": "josan-tiroir",
    "titel": "Le tiroir de Josan — le contexte de l'écran, ce que Josan y voit, la question sur place",
    "profile": [
-    "chefin",
     "einsatzleiter",
     "fahrgemeinschaft",
     "fuhrpark",
+    "gf",
     "kraftstoff",
     "lnb",
     "lohn",
@@ -2090,10 +2090,10 @@
    "id": "kontrolle-vorbereiten",
    "titel": "Kontrolle vorbereiten",
    "profile": [
-    "chefin",
     "einsatzleiter",
     "fahrgemeinschaft",
     "fuhrpark",
+    "gf",
     "kraftstoff",
     "lnb",
     "lohn",
@@ -2178,7 +2178,7 @@
    "id": "kraftstoff-verbrauch-woche",
    "titel": "Kraftstoff — la semaine estimée, ce qui s'en défalque, le hors planning et le seuil",
    "profile": [
-    "chefin",
+    "gf",
     "kraftstoff",
     "master"
    ],
@@ -2206,7 +2206,7 @@
    "id": "kunden",
    "titel": "Kunden (onglet des Stammdaten)",
    "profile": [
-    "chefin",
+    "gf",
     "master",
     "verwaltung"
    ],
@@ -2244,10 +2244,10 @@
    "id": "lage",
    "titel": "Lage — l'écran d'arrivée de chaque profil : Kompass, horizons, les sept dimensions, les ordres à Josan",
    "profile": [
-    "chefin",
     "einsatzleiter",
     "fahrgemeinschaft",
     "fuhrpark",
+    "gf",
     "kraftstoff",
     "lnb",
     "lohn",
@@ -2289,8 +2289,8 @@
    "id": "ln-postfach",
    "titel": "Leistungsnachweis-Postfach — un seul endroit, quatre tris, une seule Zuordnung",
    "profile": [
-    "chefin",
     "einsatzleiter",
+    "gf",
     "lnb",
     "master",
     "teamleiter",
@@ -2431,7 +2431,7 @@
    "id": "lnw-bearbeiten",
    "titel": "Leistungsnachweis bearbeiten — le Leistungsnachweis-Manager corrige à la main, avant l'envoi (Wortlaut 263 ②)",
    "profile": [
-    "chefin",
+    "gf",
     "lnb",
     "master",
     "verwaltung"
@@ -2463,7 +2463,7 @@
    "id": "lnw-vorbereitung",
    "titel": "LNW-Vorbereitung (onglet)",
    "profile": [
-    "chefin",
+    "gf",
     "lnb",
     "master",
     "verwaltung"
@@ -2547,7 +2547,7 @@
    "id": "machbarkeit",
    "titel": "Machbarkeit prüfen — le plan réalisable d'un Auftrag, ses options et leur prix, avant de l'accepter",
    "profile": [
-    "chefin",
+    "gf",
     "master",
     "projektmanager",
     "statistiker",
@@ -2582,10 +2582,10 @@
    "id": "menue",
    "titel": "Le menu (tiroir ☰) — groupes repliés, ordre par l'usage, chiffres de la file",
    "profile": [
-    "chefin",
     "einsatzleiter",
     "fahrgemeinschaft",
     "fuhrpark",
+    "gf",
     "kraftstoff",
     "lnb",
     "lohn",
@@ -2615,10 +2615,10 @@
    "id": "mobbar",
    "titel": "La barre mobile — quatre entrées et « Mehr », sous 430 px",
    "profile": [
-    "chefin",
     "einsatzleiter",
     "fahrgemeinschaft",
     "fuhrpark",
+    "gf",
     "kraftstoff",
     "lnb",
     "lohn",
@@ -2648,8 +2648,8 @@
    "id": "nachweis-panel",
    "titel": "Nachweis dieser Schicht — le panneau documentaire (source de tous les documents)",
    "profile": [
-    "chefin",
     "einsatzleiter",
+    "gf",
     "lnb",
     "master",
     "teamleiter"
@@ -2683,10 +2683,10 @@
    "id": "nav-favoriten",
    "titel": "Le groupe « Favoriten » — au-dessus des quinze groupes du menu, une copie",
    "profile": [
-    "chefin",
     "einsatzleiter",
     "fahrgemeinschaft",
     "fuhrpark",
+    "gf",
     "kraftstoff",
     "lnb",
     "lohn",
@@ -2714,10 +2714,10 @@
    "id": "nav-lupe",
    "titel": "La loupe étendue — écrans du profil, chose trouvée ouverte, passage à Josan",
    "profile": [
-    "chefin",
     "einsatzleiter",
     "fahrgemeinschaft",
     "fuhrpark",
+    "gf",
     "kraftstoff",
     "lnb",
     "lohn",
@@ -2745,10 +2745,10 @@
    "id": "nav-tasten",
    "titel": "La feuille des raccourcis — ouverte par « ? »",
    "profile": [
-    "chefin",
     "einsatzleiter",
     "fahrgemeinschaft",
     "fuhrpark",
+    "gf",
     "kraftstoff",
     "lnb",
     "lohn",
@@ -2777,10 +2777,10 @@
    "id": "navigation",
    "titel": "La navigation — l'adresse de l'endroit, Retour, lien, et le fil d'Ariane sous la barre du haut",
    "profile": [
-    "chefin",
     "einsatzleiter",
     "fahrgemeinschaft",
     "fuhrpark",
+    "gf",
     "kraftstoff",
     "lnb",
     "lohn",
@@ -2811,10 +2811,10 @@
    "id": "nk-register",
    "titel": "Abweichungen & Maßnahmen — le registre des écarts, et les six étapes de R13",
    "profile": [
-    "chefin",
     "einsatzleiter",
     "fahrgemeinschaft",
     "fuhrpark",
+    "gf",
     "kraftstoff",
     "lnb",
     "lohn",
@@ -2903,7 +2903,7 @@
    "id": "pflichten-deckung",
    "titel": "Pflichten und Deckung — ce qu'il faut établir, avant quand, et qui le valide",
    "profile": [
-    "chefin",
+    "gf",
     "master",
     "verwaltung"
    ],
@@ -2928,7 +2928,7 @@
    "id": "qm-uebersicht",
    "titel": "QM-Übersicht — les six espaces du concept, ranges depuis la file unique",
    "profile": [
-    "chefin",
+    "gf",
     "master",
     "qm"
    ],
@@ -3027,8 +3027,8 @@
    "id": "schicht-detail",
    "titel": "Schicht-Detail — le panneau plein d'une cellule du Wochenplan",
    "profile": [
-    "chefin",
     "einsatzleiter",
+    "gf",
     "lnb",
     "master",
     "teamleiter"
@@ -3062,7 +3062,7 @@
    "id": "stammdaten-kombinationen",
    "titel": "Stammdaten — les Kombinationen (un code propre pour une paire)",
    "profile": [
-    "chefin",
+    "gf",
     "master",
     "verwaltung"
    ],
@@ -3091,10 +3091,10 @@
    "id": "telefon-hochformat-474",
    "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502)",
    "profile": [
-    "chefin",
     "einsatzleiter",
     "fahrgemeinschaft",
     "fuhrpark",
+    "gf",
     "kraftstoff",
     "lnb",
     "lohn",
@@ -3132,9 +3132,9 @@
    "id": "unterkunft-entscheidung",
    "titel": "Unterkunft-Entscheidung — le logement se décide avec sa formule, sa source, son économie et son urgence, et rien ne se réserve tout seul (update 13)",
    "profile": [
-    "chefin",
     "einsatzleiter",
     "fahrgemeinschaft",
+    "gf",
     "master",
     "teamleiter",
     "unterkunft",
@@ -3219,7 +3219,7 @@
    "id": "unterkunft-haeuser",
    "titel": "Unterkünfte — la carte de chaque logement, son contrat, son occupation et son loyer, et la porte de création",
    "profile": [
-    "chefin",
+    "gf",
     "master",
     "unterkunft",
     "verwaltung"
@@ -3254,8 +3254,8 @@
    "id": "unterkunft-uebersicht",
    "titel": "Unterkunft-Übersicht — les quatre chiffres qui commandent, ce qui coûte pour rien, et les occupations à relancer",
    "profile": [
-    "chefin",
     "einsatzleiter",
+    "gf",
     "master",
     "teamleiter",
     "unterkunft",
@@ -3287,7 +3287,7 @@
    "id": "wirtschaft",
    "titel": "Wirtschaft — trois niveaux d'Erlös, la complétude avant le mot déficit, la descente par identifiants, le simulateur (update 9)",
    "profile": [
-    "chefin",
+    "gf",
     "master",
     "statistiker"
    ],
@@ -3370,8 +3370,8 @@
    "id": "wochenplan-material",
    "titel": "Wochenplan — la table de Material d'un jour",
    "profile": [
-    "chefin",
     "einsatzleiter",
+    "gf",
     "master",
     "material",
     "teamleiter"
@@ -3400,8 +3400,8 @@
    "id": "wochenplan-zelle-zusatz",
    "titel": "Wochenplan — la bande du Zusatz d'une cellule",
    "profile": [
-    "chefin",
     "einsatzleiter",
+    "gf",
     "lnb",
     "master",
     "teamleiter"
@@ -3422,8 +3422,8 @@
    "id": "zeiterfassung",
    "titel": "Zeiterfassung — la saisie des heures, centralisee",
    "profile": [
-    "chefin",
     "einsatzleiter",
+    "gf",
     "lnb",
     "lohn",
     "master",
@@ -18282,6 +18282,22 @@
    "klasse": "prozedur",
    "beurteilt": true,
    "motif": "Fixe la couverture du test par profil et module ; conduite du test seulement."
+  },
+  {
+   "art": "klausel",
+   "id": "546",
+   "titel": "LE CODE D'AUJOURD'HUI FAIT FOI ; LES TESTS PASSÉS SONT DES PISTES, PAS DES ATTENDUS.",
+   "klasse": "prozedur",
+   "beurteilt": true,
+   "motif": "dit d'où viennent les attendus du test : le code d'aujourd'hui, jamais un test passé ; rien dans l'app"
+  },
+  {
+   "art": "klausel",
+   "id": "547",
+   "titel": "LE TEST VA AU PLUS VITE, AVEC TOUS LES AGENTS QUE LE CLOUD ET LA MACHINE PEUVENT PORTER.",
+   "klasse": "prozedur",
+   "beurteilt": true,
+   "motif": "fixe la vitesse du test et le nombre d'agents du cloud et de la machine ; rien dans l'app"
   }
  ],
  "vergleichLauf3": {
@@ -18431,7 +18447,7 @@
   },
   "klausel": {
    "lauf3": 331,
-   "lauf4": 349,
+   "lauf4": 351,
    "neu": [
     "522",
     "523",
@@ -18450,13 +18466,15 @@
     "542",
     "543",
     "544",
-    "545"
+    "545",
+    "546",
+    "547"
    ],
    "weg": []
   },
   "gesamt": {
    "lauf3": 1415,
-   "lauf4": 1524
+   "lauf4": 1526
   }
  }
 }
