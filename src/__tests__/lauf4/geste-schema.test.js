@@ -52,6 +52,11 @@ describe("LAUF 4 · schéma du geste", () => {
     expect(pruefeGeste({ ...GUT, banc: { spielbar: "false", motif: "x" } }).join()).toMatch(/banc\.spielbar est un booléen/);
     expect(pruefeGeste({ ...GUT, ecran: [] }).join()).toMatch(/ecran est un objet/);
     expect(pruefeGeste({ ...GUT, banc: { spielbar: true } })).toEqual([]);
+    // Second relevé de K11 : un objet à la place d'une liste levait une
+    // TypeError au lieu d'une faute nommée.
+    expect(pruefeGeste({ ...GUT, kontrollen: {} }).join()).toMatch(/kontrollen est une liste/);
+    expect(pruefeGeste({ ...GUT, lesen: { profil: "x" } }).join()).toMatch(/lesen est une liste/);
+    expect(pruefeGeste({ ...GUT, nach: {} }).join()).toMatch(/nach est une liste/);
   });
 
   it("③ le Drehbuch posé est conforme au schéma", () => {

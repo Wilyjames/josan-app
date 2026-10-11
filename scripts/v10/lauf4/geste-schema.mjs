@@ -124,11 +124,19 @@ export function pruefeGeste(g, ort = "") {
     const art = String(d).split(":")[0];
     if (!DECKT_ARTEN.includes(art)) nenne(`élément couvert de sorte inconnue : ${d}`);
   }
-  for (const k of g.kontrollen || []) if (!KONTROLLEN.includes(k)) nenne(`contrôle inconnu : ${k}`);
-  for (const l of g.lesen || []) {
+  // Relevé de K11 (second point) : un objet à la place d'une liste levait une
+  // TypeError au lieu d'une faute nommée — le schéma plantait sans juger.
+  if (g.kontrollen !== undefined && !Array.isArray(g.kontrollen))
+    nenne(`kontrollen est une liste ; reçu : ${JSON.stringify(g.kontrollen)}`);
+  else for (const k of g.kontrollen || []) if (!KONTROLLEN.includes(k)) nenne(`contrôle inconnu : ${k}`);
+  if (g.lesen !== undefined && !Array.isArray(g.lesen))
+    nenne(`lesen est une liste de lecteurs ; reçu : ${JSON.stringify(g.lesen)}`);
+  else for (const l of g.lesen || []) {
     if (!l || !l.profil || !l.schirm || !l.anker) nenne("chaque lecteur nomme profil, schirm et anker");
     else if (!PROFILE.includes(l.profil)) nenne(`profil de lecteur inconnu : ${l.profil}`);
   }
+  if (g.nach !== undefined && !Array.isArray(g.nach))
+    nenne(`nach est une liste d'ids ; reçu : ${JSON.stringify(g.nach)}`);
   if (g.kette && !/^T([1-9]|1[0-7])$/.test(g.kette)) nenne(`chaîne inconnue : ${g.kette} (T1 à T17)`);
   if (g.kette && !(Number.isInteger(g.glied) && g.glied > 0)) nenne("glied est un entier positif quand kette est posé");
   for (const seite of ["banc", "ecran"]) {
@@ -173,7 +181,7 @@ export function liesDrehbuch(dir = DREHBUCH_DIR) {
   for (const g of gesten) if (g && g.id) ids.set(g.id, (ids.get(g.id) || 0) + 1);
   for (const [id, n] of ids) if (n > 1) fehler.push(`id en double (${n} fois) : ${id}`);
   const parId = new Map(gesten.filter((g) => g && g.id).map((g) => [g.id, g]));
-  for (const g of gesten) for (const v of (g && g.nach) || []) {
+  for (const g of gesten) for (const v of (g && Array.isArray(g.nach) && g.nach) || []) {
     const vor = parId.get(v);
     if (!vor) fehler.push(`[${g.id}] nach renvoie à un geste absent : ${v}`);
     else if (vor.uhr > g.uhr) fehler.push(`[${g.id}] nach renvoie à un geste plus tardif : ${v}`);
