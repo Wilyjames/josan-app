@@ -50,7 +50,11 @@ Ce qu'on garde du LAUF 3, sans le refaire : le monde VT2609 sur le staging et so
 
 ## 1 bis. Ce que les tests déjà faits apprennent au LAUF 4
 
-Clause 543 : « apprend egalement de tout les test qui ont deja ete fait dans l app ». L'app a déjà été testée sous bien des formes ; le LAUF 4 ne repart d'aucune page blanche. Ce qui a été fait, et ce qu'il en prend :
+Clause 543 : « apprend egalement de tout les test qui ont deja ete fait dans l app ». L'app a déjà été testée sous bien des formes ; le LAUF 4 ne repart d'aucune page blanche.
+
+Clause 546, qui borne la précédente : « les test passé ne doivent pas trop influencer puique le code a tellement evoluer ». Le code d'aujourd'hui fait foi. Un test passé est une piste, jamais un attendu : un scénario, un défaut, un lien ou une tâche qui en vient n'entre que si le code d'aujourd'hui porte encore le chemin qu'il vise, prouvé par fichier et ligne, et il est écarté avec sa preuve sinon ; aucune valeur attendue ne vient d'un test passé ; un geste de non-régression n'est ajouté que s'il prouve ce que l'histoire ne joue pas déjà.
+
+Ce qui a été fait, et ce que le LAUF 4 en prend, sous cette règle :
 
 | Test déjà fait | Ce qu'il a laissé | Ce que le LAUF 4 en prend |
 |---|---|---|
@@ -311,20 +315,26 @@ Les portes de sortie du §8 bornent le **jeu** (aucun geste d'écran avant le ba
 
 | Lot | Où | Agents | Ce qu'il possède et écrit | Il attend |
 |---|---|---|---|---|
-| K1 Les liens | cloud | Opus | `scripts/v10/lauf4/liens.mjs`, `LAUF-4/LIENS-LAUF-4.json`, `src/__tests__/lauf4/liens.test.js` | rien |
-| K2 Le joueur du banc et le comparateur | cloud | Opus | `scripts/v10/lauf4/banc/`, `scripts/v10/lauf4/vergleich.mjs`, `src/__tests__/lauf4/banc-*.test.js` | le schéma |
-| K3 L'oracle des 21 jours | cloud | Opus | `src/__tests__/vt2609/welt/` (générateur, calendrier, `orakel.json` re-dérivé) | rien |
-| K4 Les essais du Gate Sweep | cloud | Sonnet | `scripts/v10/lauf4/kontrollen.mjs`, `drehbuch/*.kontrolle.json` | le schéma |
-| K5 Conversion, jours 1 à 7 | cloud | Opus | `drehbuch/2026-11-26.v3.json` à `2026-12-02.v3.json` | le schéma |
-| K6 Conversion, jours 8 à 14 | cloud | Opus | `drehbuch/2026-12-03.v3.json` à `2026-12-09.v3.json` | le schéma |
-| K7 La troisième semaine et les perturbations | cloud | Opus | `drehbuch/*.woche3.json`, `drehbuch/*.stoerung.json` | le schéma |
-| K8 L'héritage des tests passés | cloud | Opus, Sonnet pour le relevé | `LAUF-4/HERITAGE-LAUF-4.json`, `drehbuch/*.regression.json` | le schéma |
-| K9 L'exécuteur Playwright, en code | cloud | Opus | `scripts/v10/lauf4/ecran/`, ses bancs purs ; aucun navigateur au cloud | le schéma |
-| K10 Le travail de chaque profil | cloud | Opus, Sonnet pour le relevé | `LAUF-4/PROFILE-LAUF-4.json`, `drehbuch/*.deckung.json` (les gestes qui manquent pour qu'un profil fasse tout son travail) | le schéma |
-| M1 Phase A, coordination, intégration, poses | machine | cette fenêtre | `v2-socle` | |
-| M2 La copie figée, les profils sur son adresse, les premiers gestes d'écran, le D0 (phases D et E) | machine | cette fenêtre ; un agent local dès que la mémoire libre dépasse 2 Go | | K9 |
+| K1 Les liens | cloud | Opus 5 | `scripts/v10/lauf4/liens.mjs`, `LAUF-4/LIENS-LAUF-4.json`, `src/__tests__/lauf4/liens.test.js` | rien |
+| K2 Le joueur du banc et le comparateur | cloud | Opus 5 | `scripts/v10/lauf4/banc/`, `scripts/v10/lauf4/vergleich.mjs`, `src/__tests__/lauf4/banc-*.test.js` | le schéma |
+| K3 L'oracle des 21 jours | cloud | Opus 5 | `src/__tests__/vt2609/welt/` (générateur, calendrier, `orakel.json` re-dérivé) | rien |
+| K4 Les essais du Gate Sweep | cloud | Sonnet 5 | `scripts/v10/lauf4/kontrollen.mjs`, `drehbuch/*.kontrolle.json` | le schéma |
+| K5 Conversion, jours 1 à 7 | cloud | Sonnet 5 | `drehbuch/2026-11-26.v3.json` à `2026-12-02.v3.json` | le schéma |
+| K6 Conversion, jours 8 à 14 | cloud | Sonnet 5 | `drehbuch/2026-12-03.v3.json` à `2026-12-09.v3.json` | le schéma |
+| K7 La troisième semaine et les perturbations | cloud | Opus 5 | `drehbuch/*.woche3.json`, `drehbuch/*.stoerung.json` | le schéma |
+| K8 L'héritage des tests passés | cloud | Sonnet 5 | `LAUF-4/HERITAGE-LAUF-4.json`, `drehbuch/*.regression.json` | le schéma |
+| K9 L'exécuteur Playwright, en code | cloud | Opus 5 | `scripts/v10/lauf4/ecran/`, ses bancs purs ; aucun navigateur au cloud | le schéma |
+| K10 Le travail de chaque profil | cloud | Sonnet 5 | `LAUF-4/PROFILE-LAUF-4.json`, `drehbuch/*.deckung.json` (les gestes qui manquent pour qu'un profil fasse tout son travail) | le schéma |
+| K0 La suite complète de la phase A | cloud | Sonnet 5 | la branche `lauf4-phase-a` (corrections de bancs seulement) | rien |
+| K11 Le plan de couverture, version 4 | cloud | Sonnet 5 | `scripts/v10/lauf4/deckung-plan.mjs`, `scripts/v10/lauf4/app-struktur-4.mjs`, `LAUF-4/APP-STRUKTUR-LAUF-4.json`, `LAUF-4/DECKUNG-PLAN-LAUF-4.json` | les sorties de K1 et K10, lues sur leurs branches |
+| K12 Les registres à colonnes banc et écran | cloud | Opus 5 | `src/__tests__/gate-sweep.test.js`, `src/__tests__/seiten-abdeckung.test.js`, les deux registres de `src/diagnose/`, les écrans de `src/modules/diagnose/` : le seul lot qui change l'app, à déployer par la chaîne habituelle | rien |
+| K13 Le bilan et la journée de chaque profil | cloud | Sonnet 5 | `scripts/v10/lauf4/bilan.mjs`, `LAUF-4/BILAN-VORLAGE.md` | les formats de K2, K9, K11 |
+| M1 Phase A, coordination, intégration, poses | machine | Opus 5 (cette fenêtre) | `v2-socle` | |
+| M2 La copie figée, les profils sur son adresse, les premiers gestes d'écran, le D0 (phases D et E) | machine | Opus 5, agent local en lecture seule sur le staging | `LAUF-4/COPIE-FIGEE.json`, `LAUF-4/RAPPORTS/M2-PHASE-E.md` | K9 pour l'écran |
 
-Chaque session du cloud part de `origin/v2-socle` (la branche par défaut `main` date du 15.07), lance `npm ci` avec `TZ=Europe/Berlin`, travaille sur la branche `lauf4-k<N>-…`, lance elle-même ses sous-agents Sonnet ou Opus selon la nature du travail (Sonnet pour le relevé mécanique, Opus pour le jugement), pousse souvent, et écrit son compte rendu dans `LAUF-4/RAPPORTS/K<N>.md` sur sa branche. Une session du cloud ne prévient pas quand elle finit : je lis sa branche. J'intègre lot par lot sur `v2-socle`, après le banc du schéma et les bancs du lot.
+**Le modèle de chaque lot (clause 548 : Sonnet 5 et Opus 5, jamais 5.5 ; « tu doit savoir ce que tu lance avec sonnet 5 et ce que u lance acec opus 5 »).** Opus 5 là où une erreur passerait sans bruit et se propagerait : l'oracle, le joueur du banc et le comparateur, l'exécuteur d'écran, le code de l'app et le SQL, l'invention des scénarios et des liens, et le classement de chaque rouge. Sonnet 5 là où le travail est un relevé ou une conversion qu'un validateur ou un banc juge : la conversion du Drehbuch (jugée par le schéma des gestes), les essais engendrés depuis le Gate Sweep, l'héritage, le travail de chaque profil, le plan de couverture, le bilan, la suite complète. Sur la machine : K14 (correctif des dates, SQL) en Opus 5, K15 (instantané et D0) en Sonnet 5. Au jeu de l'écran (phase F), Sonnet 5 conduit les journées, Opus 5 classe chaque écart du comparateur. Une session du cloud prend le modèle choisi dans son menu : le lancer ne le fixe pas, il se vérifie avant chaque reprise.
+
+Chaque session du cloud part de `origin/v2-socle` (la branche par défaut `main` date du 15.07), lance `npm ci` avec `TZ=Europe/Berlin`, travaille sur la branche `lauf4-k<N>-…`, sans sous-agent depuis le 11.10 au soir (économie du quota), pousse souvent, et écrit son compte rendu dans `LAUF-4/RAPPORTS/K<N>.md` sur sa branche. Une session du cloud ne prévient pas quand elle finit : je lis sa branche. J'intègre lot par lot sur `v2-socle`, après le banc du schéma et les bancs du lot.
 
 Le maximum d'agents est borné par deux mesures relues avant chaque vague : le quota du compte (`get_usage`, fenêtre de cinq heures et semaine ; une vague nouvelle ne part pas au-delà de 70 % de la fenêtre de cinq heures) et la mémoire libre de la machine (un agent local par tranche de 2 Go, jamais sous 500 Mo, clause 285).
 
@@ -384,7 +394,7 @@ Prises le 11.10.2026, sur la règle de Wilfrid (clause 482 : « s il ya les deci
 2. **L'écran joue sur une copie figée du paquet en ligne.** Le `dist` du paquet servi au J0 (empreinte vérifiée contre les deux mondes) est servi sur la machine sous l'adresse `lauf4.staging.localhost`, qui contient « staging » : `umgebungVonHost` (`src/lib/umgebung.js`) branche alors l'app sur la base du staging, sans rien construire de nouveau. Motif : les déploiements des autres fenêtres n'arrêtent plus la journée, et le paquet joué est octet pour octet celui qui est en ligne. Exception : les gestes qui dépendent des en-têtes du Worker (micro, caméra) ou de l'adresse publique (lien partagé, push) se jouent sur l'adresse du staging, dans une fenêtre sans déploiement annoncée aux autres fenêtres.
 3. **Le reliquat du jour 1 du LAUF 3** (les 22 pas de la seconde course, et le Vorschuss de 300 € de M01 écrit par la première) est mesuré en phase E. Ce qui a un Rückweg est défait par lui à l'écran, et compte comme preuve de RÜCKWEG ; le reste est inscrit dans l'oracle avec une note écrite. Motif : ne rien effacer à la main, et ne rien laisser que l'oracle ignore.
 4. **Une exclusion n'existe que signée par Wilfrid.** Les trois candidats connus sont joués autrement plutôt qu'exclus : le Werksreset au banc et, à l'écran, sur le monde de démo local qui n'écrit rien au serveur ; l'Austritt sur l'une des deux personnes U310 déjà semées, et non sur M15 qui porte le monde (clause 543 : on utilise ce qui est semé) ; l'embauche de la chaîne T17 se joue par l'app, comme une embauche réelle ; le cleanup VT2609 n'est pas joué ([[donnees-de-test-ne-pas-effacer]]), et il est la seule ligne de la liste à signer, si Wilfrid ne veut pas qu'il soit joué à la toute fin.
-5. **Les agents Sonnet et Opus** (clauses 481 et 544) construisent les lots du §8 bis, autant que le quota et la mémoire le permettent : dix sessions du cloud, chacune avec ses sous-agents, et sur la machine un agent par tranche de 2 Go libres. Sonnet pour le relevé mécanique, Opus pour le jugement. Ils instruisent aussi les rouges. Le jeu d'écran se joue en série depuis une seule fenêtre. Motif : la mémoire libre de la machine (de 590 à 940 Mo mesurés le 08.10) et la leçon du LAUF 3, où l'agent par jour attendait des processus qu'il ne pouvait pas voir.
+5. **Les agents Sonnet et Opus** (clauses 481 et 544) construisent les lots du §8 bis, autant que le quota et la mémoire le permettent : quatorze sessions du cloud, chacune avec ses sous-agents, et sur la machine un agent par tranche de 2 Go libres. Sonnet pour le relevé mécanique, Opus pour le jugement. Ils instruisent aussi les rouges. Le jeu d'écran se joue en série depuis une seule fenêtre. Motif : la mémoire libre de la machine (de 590 à 940 Mo mesurés le 08.10) et la leçon du LAUF 3, où l'agent par jour attendait des processus qu'il ne pouvait pas voir.
 6. **Les registres du LAUF 3** (`BEWEIS-2026-11-26.jsonl`, les journaux de voie) sont archivés sous `docs/AUTOPILOT/VT2609/PROBE/LAUF-3-2026-10-09/`. Motif : un registre d'un autre lauf ne doit pas colorer la couverture de celui-ci.
 7. **Le banc des 21 jours entre au second étage des bancs** une fois vert. Motif : il est le gardien de la justesse des chiffres et des droits après le test.
 8. **L'écran se joue avec Playwright** (question de Wilfrid du 11.10 : « est ce possiste de le faire avec playwright? »). `@playwright/test` entre en dépendance de développement ; le navigateur est le Chrome déjà installé (canal `chrome`), rien n'est téléchargé. Motifs : un contexte par rôle dans un seul navigateur au lieu de trente Chrome, sur une machine qui a de 600 à 900 Mo libres ; l'attente et les assertions qui réessaient, contre les faux rouges du LAUF 3 ; la trace de chaque rouge ; la fausse caméra. Le joueur de l'écran devait de toute façon être réécrit pour lire des gestes en données : c'est le moment de changer d'outil. Le banc reste sous vitest, l'horloge reste celle de la maison, le push reste sur un vrai Chrome (§4.2).
