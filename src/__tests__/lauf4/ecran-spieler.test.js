@@ -21,6 +21,7 @@ import { Spieler, tagSpielen, gestenFilter } from "../../../scripts/v10/lauf4/ec
 import { KontextPool } from "../../../scripts/v10/lauf4/ecran/konten.mjs";
 import { FakeBrowser, neueSzene, fakeState, fakeStateFs } from "../../../scripts/v10/lauf4/ecran/doublure.mjs";
 import { beweisZeile, pruefeBeweisZeile } from "../../../scripts/v10/lauf4/ecran/beweis.mjs";
+import { ankommen, voletOeffnen } from "../../../scripts/v10/lauf4/ecran/seite.mjs";
 
 const BASIS = "http://lauf4.staging.localhost:4609";
 
@@ -247,6 +248,62 @@ describe("LAUF 4 · K9 · le joueur de l'écran sur une doublure", () => {
     expect(r.grund).toMatch(/aucune recette/);
     expect(b.browser.journal.map((j) => j.tat)).not.toContain("click");
     await b.spieler.pool.alleSchliessen();
+  });
+
+  it("⑧ ter le volet d'un lecteur s'ouvre par son ancre avant qu'on juge, et un volet fermé le dit", async () => {
+    // mesure du lot M3, 12.10 : huit absences sur onze venaient d'un volet fermé
+    const sz = szenen();
+    const el = sz["p-rolle-einsatzleiter"];
+    el.anker["wochenplan.karte"][0].sichtbar = false;
+    el.anker["df-volet-zeit"] = [{ text: "Zeiterfassung", onClick: (s) => { s.anker["wochenplan.karte"][0].sichtbar = true; } }];
+    const AVEC = { ...GESTE, lesen: [{ profil: "einsatzleiter", schirm: "durchfuehrung › Zeiterfassung", anker: "wochenplan.karte", voletAnker: "df-volet-zeit" }] };
+    let b = buehne({ szenen: sz });
+    let r = await b.spieler.geste(AVEC);
+    expect(r.grund).toBe("");
+    expect(r.statut).toBe("PASS");
+    expect(b.browser.journal.filter((j) => j.tat === "click").map((j) => j.anker)).toContain("df-volet-zeit");
+    expect(r.gelesen.find((x) => x.anker === "wochenplan.karte")).toMatchObject({ volet: "Zeiterfassung", voletAnker: "df-volet-zeit" });
+    await b.spieler.pool.alleSchliessen();
+    // le volet dont l'ancre manque : « le volet ne s'est pas ouvert », jamais « ancre absente »
+    const sz2 = szenen();
+    sz2["p-rolle-einsatzleiter"].anker["wochenplan.karte"][0].sichtbar = false;
+    b = buehne({ szenen: sz2 });
+    r = await b.spieler.geste(AVEC);
+    expect([r.statut, r.ursache]).toEqual(["BLOCKED", "schicht"]);
+    expect(r.grund).toMatch(/le volet ne s'est pas ouvert : df-volet-zeit/);
+    await b.spieler.pool.alleSchliessen();
+    // un lecteur qui nomme un volet SANS ancre : le motif cite le volet
+    const sz3 = szenen();
+    sz3["p-rolle-einsatzleiter"].anker["wochenplan.karte"][0].sichtbar = false;
+    b = buehne({ szenen: sz3 });
+    r = await b.spieler.geste({ ...AVEC, lesen: [{ ...AVEC.lesen[0], voletAnker: undefined }] });
+    expect(r.grund).toMatch(/le volet « Zeiterfassung » n'a pas d'ancre pour s'ouvrir \(lesen\[\]\.voletAnker\)/);
+    await b.spieler.pool.alleSchliessen();
+    expect(await voletOeffnen({}, { anker: "x" })).toEqual({ ok: true, grund: "aucun volet nommé" });
+  });
+
+  it("⑧ quater un rabattement n'est pas une arrivée, et la garde réseau ne vit qu'à blanc", async () => {
+    // mesure du lot M3 : pfad=/vorschuss sous master, l'app a montré le Wochenplan
+    const b = buehne({ szenen: szenen() });
+    const e = await b.spieler.eintrag("p-rolle-einsatzleiter");
+    e.page.szene.navigation = (p) => !p.startsWith("/vorschuss");
+    const refus = await ankommen(e.page, BASIS, "/vorschuss");
+    expect(refus).toMatchObject({ ok: false, ursache: "schirm" });
+    expect(refus.grund).toContain("a rabattu /vorschuss sur /plan/kw48-2026");
+    expect(refus.grund).toContain("Nicht freigegeben");
+    expect(await ankommen(e.page, BASIS, "/plan/kw48-2026")).toMatchObject({ ok: true });
+    expect(await ankommen(e.page, BASIS, "/")).toMatchObject({ ok: true });
+    // au jeu réel, aucune garde réseau : les gestes doivent écrire
+    expect(b.browser.kontexte[0].routen).toEqual([]);
+    await b.spieler.pool.alleSchliessen();
+    const t = buehne({ szenen: szenen(), trocken: true });
+    await t.spieler.eintrag("p-vt2609-m03");
+    expect(t.browser.kontexte[0].routen).toHaveLength(1);
+    expect(t.browser.kontexte[0].__lauf4.garde).toBe(true);
+    // ce que l'app tente d'écrire d'elle-même est arrêté ET porté à la preuve
+    expect(await t.browser.kontexte[0].anfrageSpielen("PATCH", "https://abcdefgh.supabase.co/rest/v1/app_state")).toBe("abort");
+    expect(t.spieler.schreibungenEinsammeln()).toEqual([{ konto: "p-vt2609-m03", methode: "PATCH", pfad: "/rest/v1/app_state", grund: expect.stringMatching(/arrêtée/), blockiert: true }]);
+    await t.spieler.pool.alleSchliessen();
   });
 
   it("⑨ la journée : ordre du Drehbuch, une ligne par geste, code de sortie, reprise sans rejouer le vert", async () => {

@@ -271,6 +271,27 @@ export async function wiederholtPruefen(pruefung, { timeoutMs = 15000, taktMs = 
 }
 
 /** La lecture d'un lecteur de `lesen` : l'ancre présente, visible, avec la valeur et l'état attendus. */
+/**
+ * LE VOLET D'UN LECTEUR S'OUVRE AVANT QU'ON LE JUGE (mesure du lot M3, 12.10 :
+ * huit absences sur onze venaient de là). Un lecteur n'a pas de pas : il nomme
+ * son volet dans `lesen[].voletAnker`, et c'est par cette ANCRE qu'il s'ouvre
+ * — jamais par son libellé (essayé : le clic part, le volet ne s'ouvre pas).
+ * Rend { ok, grund } ; un volet qui ne s'ouvre pas le DIT, au lieu de laisser
+ * dire « ancre absente ».
+ */
+export async function voletOeffnen(page, leser, { timeoutMs = 8000 } = {}) {
+  const anker = leser && leser.voletAnker;
+  if (!anker) return { ok: true, grund: "aucun volet nommé" };
+  const schon = await lesenPruefen(page, { anker: leser.anker }, { timeoutMs: 1200 });
+  if (schon.ok) return { ok: true, grund: "le volet est déjà ouvert" };
+  const k = await klicken(page, anker, { timeoutMs });
+  if (!k.ok) return { ok: false, grund: `le volet ne s'est pas ouvert : ${anker} ${k.grund}` };
+  const danach = await lesenPruefen(page, { anker: leser.anker }, { timeoutMs });
+  return danach.ok
+    ? { ok: true, grund: `volet ouvert par ${anker}` }
+    : { ok: false, grund: `le volet ne s'est pas ouvert : ${anker} cliqué, ${leser.anker} reste absent` };
+}
+
 export async function lesenPruefen(page, leser, opts = {}) {
   return wiederholtPruefen(async () => {
     const r = await ankerLesen(page, leser.anker);
@@ -410,6 +431,17 @@ export const TOAST_QUELLE = `(() => {
   beobachten();
 })();`;
 
+/**
+ * Le refus affiché, qu'il soit passé (le guetteur l'a vu) ou encore à
+ * l'écran : un toast vit trois secondes, et un refus d'adresse arrive pendant
+ * qu'on recharge. On lit les deux.
+ */
+export async function refusGelesen(page) {
+  const vus = (await toastsHolen(page)).filter((t) => t.typ === "err" || t.typ === "warn").map((t) => t.text);
+  const jetzt = await page.evaluate(refusInDerSeite).catch(() => null);
+  return [...new Set([...vus, ...(jetzt ? [jetzt] : [])])].join(" · ") || null;
+}
+
 /** Les toasts vus depuis le dernier appel (et vide la boîte). */
 export async function toastsHolen(page) {
   return page.evaluate(() => { const l = window.__rzToasts || []; window.__rzToasts = []; return l; }).catch(() => []);
@@ -452,6 +484,20 @@ export async function ankommen(page, basisUrl, pfad, { timeoutMs = 90000 } = {})
     if (!h.ok) return { ok: false, ursache: "schirm", grund: "« Profil wählen » traversé, la maison ne s'est pas posée" };
   }
   await page.keyboard.press("Shift").catch(() => {});
+  // 12.10.2026, mesure du lot M3 : un RABATTEMENT n'est pas une arrivée.
+  // `pfad=/vorschuss` sous master, l'app a refusé l'adresse (une adresse n'est
+  // pas un droit : `go` juge, écrit au Verlauf et garde l'écran courant) et a
+  // montré le Wochenplan ; `ankommen` répondait « maison posée ». On compare
+  // donc le chemin obtenu au chemin demandé, et un autre écran est un refus
+  // nommé, jamais un oui.
+  const ziel = new URL(url).pathname;
+  if (ziel !== "/") {
+    const jetzt = await page.evaluate(() => location.pathname).catch(() => null);
+    if (jetzt && jetzt !== ziel && !jetzt.startsWith(`${ziel}/`)) {
+      const refus = await refusGelesen(page);
+      return { ok: false, ursache: "schirm", grund: `l'app a rabattu ${ziel} sur ${jetzt} : l'adresse est refusée à ce profil${refus ? ` (« ${refus} »)` : ""}` };
+    }
+  }
   return { ok: true, grund: "maison posée" };
 }
 
@@ -475,8 +521,7 @@ export async function navigieren(page, pfad, { haltenMs = 2000, warten = (ms) =>
   await warten(haltenMs);
   const jetzt = await page.evaluate(() => location.pathname);
   if (jetzt === pfad || jetzt.startsWith(pfad + "/")) return { ok: true, grund: `écran ${pfad}` };
-  const toasts = await toastsHolen(page);
-  const refus = toasts.filter((t) => t.typ === "err" || t.typ === "warn").map((t) => t.text).join(" · ");
+  const refus = await refusGelesen(page);
   return { ok: false, ursache: "schirm", grund: `l'adresse ${pfad} n'a pas tenu (l'app est sur ${jetzt})${refus ? ` : « ${refus} »` : ""}` };
 }
 

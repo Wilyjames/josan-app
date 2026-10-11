@@ -42,12 +42,13 @@ import { ursacheBenennen, klasseVon } from "./ursache.mjs";
 import { beweisZeile, beweisSchreiben, beweisDatei, statusLesen } from "./beweis.mjs";
 import { pruefeBasis, basisAnfrage, anfrageBeschreibung, basisUrteil, uiUrteil, verbotVerdikt, basisNoetig, loeschenErlaubt } from "./verbot.mjs";
 import {
-  ankerSelektor, schirmAdresse, befundLesen, lesenPruefen, aktionLesen, klicken, fuellen, waehlen,
+  ankerSelektor, schirmAdresse, befundLesen, lesenPruefen, voletOeffnen, aktionLesen, klicken, fuellen, waehlen,
   refusInDerSeite, TOAST_QUELLE, toastsHolen, ankommen, navigieren, menueHatInDerSeite, schreibungenAbwarten,
 } from "./seite.mjs";
 import { schritteVon, pruefeSchritte, schreibt, wertAufloesen, aktionsAnker, mitDoppelklick, trockenAnker, trockenSchritte, ankerGegenBanc, schrittArt } from "./schritte.mjs";
 import { kameraFolien, kameraVorbereiten, barcodeQuelle } from "./kamera.mjs";
 import { basisPruefen } from "./anmelden.mjs";
+import { gardeSetzen } from "./netz.mjs";
 import { STANDARD_HOST, STANDARD_PORT } from "./kopie.mjs";
 import { resoudreCheminChromium } from "./chromium-resoudre.mjs";
 
@@ -92,7 +93,14 @@ export class Spieler {
     await context.addInitScript(ZAEHLER_QUELLE);
     await context.addInitScript(TOAST_QUELLE);
     await context.addInitScript(uhrQuelle(versatzFuer(this.uhr || `${new Date().toISOString().slice(0, 10)}T06:00`)));
-    context.__lauf4 = { konto, schreibungen: [], apikey: null, chunk: false };
+    context.__lauf4 = { konto, schreibungen: [], apikey: null, chunk: false, garde: false };
+    // À BLANC, LA GARDE EST SUR LE RÉSEAU (mesure du lot M3, 12.10) : l'app
+    // rejoue d'elle-même des écritures en se chargeant, que nul clic n'a
+    // demandées. On les arrête du côté du navigateur, et on les compte.
+    if (this.trocken) {
+      context.__lauf4.garde = await gardeSetzen(context, (x) => context.__lauf4.schreibungen.push(x));
+      if (!context.__lauf4.garde) this.log(`  ${konto} : AUCUNE garde réseau (ce contexte n'a pas de route) — le jeu à blanc n'est pas sûr`);
+    }
     context.on("request", (req) => {
       try {
         const u = new URL(req.url());
@@ -300,14 +308,22 @@ export class Spieler {
       try { e = await this.eintrag(konto); } catch (err) { const x = { ...leser, konto, ok: false, ursache: err.ursache || "sitzung", grund: err.message }; gelesen.push(x); erste = erste || x; continue; }
       const z = await this.zumSchirm(e, leser.schirm, g);
       if (!z.ok) { const x = { ...leser, konto, ok: false, ursache: z.ursache, grund: z.grund }; gelesen.push(x); erste = erste || x; continue; }
+      // Le volet du lecteur s'ouvre AVANT qu'on juge son ancre : un lecteur
+      // n'a pas de pas, et une ancre cachée dans un volet fermé n'est pas une
+      // ancre absente (mesure du lot M3 : huit absences sur onze).
+      const v = await voletOeffnen(e.page, leser, { timeoutMs: this.timeoutMs });
+      if (!v.ok) { const x = { ...leser, konto, ok: false, ursache: "schicht", grund: v.grund }; gelesen.push(x); erste = erste || x; continue; }
+      const volet = (() => { try { return schirmAdresse(leser.schirm, g.tag).volet; } catch { return null; } })();
       const w = this.trocken
         ? await lesenPruefen(e.page, { anker: leser.anker }, { timeoutMs: this.timeoutMs })
         : await lesenPruefen(e.page, leser, { timeoutMs: this.timeoutMs });
-      const x = { profil: leser.profil, konto, schirm: leser.schirm, anker: leser.anker, sel: w.sel, erwartet: { wert: leser.wert, zustand: leser.zustand }, ok: w.ok, gelesen: w.gelesen || null, versuche: w.versuche };
+      const x = { profil: leser.profil, konto, schirm: leser.schirm, anker: leser.anker, sel: w.sel, erwartet: { wert: leser.wert, zustand: leser.zustand }, ok: w.ok, gelesen: w.gelesen || null, versuche: w.versuche, ...(volet ? { volet, voletAnker: leser.voletAnker || null } : {}) };
       if (!w.ok) {
         const u = await this.ursache(e.page, { anker: leser.anker });
         x.ursache = this.trocken && u.ursache === "wert" ? "objekt" : u.ursache;
-        x.grund = u.ursache === "wert" ? `${leser.anker} : lu « ${(w.gelesen && (w.gelesen.anzeige || w.gelesen.text)) || ""} », attendu ${JSON.stringify({ wert: leser.wert, zustand: leser.zustand })}` : u.grund;
+        x.grund = u.ursache === "wert"
+          ? `${leser.anker} : lu « ${(w.gelesen && (w.gelesen.anzeige || w.gelesen.text)) || ""} », attendu ${JSON.stringify({ wert: leser.wert, zustand: leser.zustand })}`
+          : `${u.grund}${volet && !leser.voletAnker ? ` ; le volet « ${volet} » n'a pas d'ancre pour s'ouvrir (lesen[].voletAnker)` : ""}`;
         erste = erste || x;
       }
       gelesen.push(x);

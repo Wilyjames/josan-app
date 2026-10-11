@@ -46,7 +46,9 @@ describe("LAUF 4 · K9 · le juge des gestes, sans navigateur", () => {
   it("② les lecteurs : un écran lisible, et un compte pour chacun", () => {
     expect(fautes({ lesen: [{ profil: "lohn", schirm: "loehne", anker: "lohn.zeile" }] })).toBe("");
     expect(fautes({ lesen: [{ profil: "mitarbeiter", schirm: "ma/plan", anker: "x" }] })).toBe("");   // le compte de l'acteur, même profil
-    expect(fautes({ akteur: { profil: "lohn", konto: "p-rolle-lohn" }, lesen: [{ profil: "mitarbeiter", schirm: "ma/plan", anker: "x" }] }))
+    // l'homme que le geste nomme (ici dans son id, « …|M03 ») sert au lecteur
+    expect(fautes({ akteur: { profil: "lohn", konto: "p-rolle-lohn" }, lesen: [{ profil: "mitarbeiter", schirm: "ma/plan", anker: "x" }] })).toBe("");
+    expect(fautes({ id: "2026-11-26|lohn|sans-homme", akteur: { profil: "lohn", konto: "p-rolle-lohn" }, eingabe: {}, lesen: [{ profil: "mitarbeiter", schirm: "ma/plan", anker: "x" }] }))
       .toMatch(/lecteur 0 : lecteur mitarbeiter sans konto/);
     expect(fautes({ lesen: [{ profil: "lohn", schirm: "Lohn Monat", anker: "x" }] })).toMatch(/lecteur 0 \(lohn\) : écran illisible/);
   });
