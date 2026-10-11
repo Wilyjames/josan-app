@@ -85,6 +85,62 @@
    ],
    "kontrollen": [],
    "text": "Administrator ouvre l'écran « Dokumentation » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-11-26|k10-gf-matverfolgung#deckung",
+   "tag": "2026-11-26",
+   "uhr": "2026-11-26T14:24",
+   "akteur": {
+    "profil": "gf",
+    "konto": "p-rolle-chefin"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#gf/menue/matverfolgung",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "gf",
+     "schirm": "matverfolgung",
+     "anker": "matverfolgung"
+    }
+   ],
+   "deckt": [
+    "ansicht:matverfolgung"
+   ],
+   "kontrollen": [],
+   "text": "Geschäftsführung ouvre l'écran « Material-QR » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-11-26|k10-gf-dokumente#deckung",
+   "tag": "2026-11-26",
+   "uhr": "2026-11-26T16:30",
+   "akteur": {
+    "profil": "gf",
+    "konto": "p-rolle-chefin"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#gf/menue/dokumente",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "gf",
+     "schirm": "dokumente",
+     "anker": "dokumente"
+    }
+   ],
+   "deckt": [
+    "ansicht:dokumente"
+   ],
+   "kontrollen": [],
+   "text": "Geschäftsführung ouvre l'écran « Dokumente & Scheine » et en consulte le contenu (relevé K10, économie)."
   }
  ]
 }

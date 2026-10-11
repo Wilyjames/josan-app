@@ -3,6 +3,34 @@
  "quelle": "deckung",
  "gesten": [
   {
+   "id": "2026-12-10|k10-gf-qmcockpit#deckung",
+   "tag": "2026-12-10",
+   "uhr": "2026-12-10T08:54",
+   "akteur": {
+    "profil": "gf",
+    "konto": "p-rolle-chefin"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#gf/menue/qmcockpit",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "gf",
+     "schirm": "qmcockpit",
+     "anker": "qmcockpit"
+    }
+   ],
+   "deckt": [
+    "ansicht:qmcockpit"
+   ],
+   "kontrollen": [],
+   "text": "Geschäftsführung ouvre l'écran « QM-Übersicht » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
    "id": "2026-12-10|k10-master-wa#deckung",
    "tag": "2026-12-10",
    "uhr": "2026-12-10T09:30",
@@ -57,6 +85,62 @@
    ],
    "kontrollen": [],
    "text": "Administrator ouvre l'écran « Urlaub » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-12-10|k10-gf-defizit#deckung",
+   "tag": "2026-12-10",
+   "uhr": "2026-12-10T13:42",
+   "akteur": {
+    "profil": "gf",
+    "konto": "p-rolle-chefin"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#gf/menue/defizit",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "gf",
+     "schirm": "defizit",
+     "anker": "defizit"
+    }
+   ],
+   "deckt": [
+    "ansicht:defizit"
+   ],
+   "kontrollen": [],
+   "text": "Geschäftsführung ouvre l'écran « Wirtschaft » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-12-10|k10-gf-fzfuehrerschein#deckung",
+   "tag": "2026-12-10",
+   "uhr": "2026-12-10T15:48",
+   "akteur": {
+    "profil": "gf",
+    "konto": "p-rolle-chefin"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#gf/menue/fzfuehrerschein",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "gf",
+     "schirm": "fzfuehrerschein",
+     "anker": "fzfuehrerschein"
+    }
+   ],
+   "deckt": [
+    "ansicht:fzfuehrerschein"
+   ],
+   "kontrollen": [],
+   "text": "Geschäftsführung ouvre l'écran « Führerscheine » et en consulte le contenu (relevé K10, économie)."
   }
  ]
 }

@@ -57,6 +57,90 @@
    ],
    "kontrollen": [],
    "text": "Administrator ouvre l'écran « Übergabe-Protokolle » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-11-29|k10-gf-assistent#deckung",
+   "tag": "2026-11-29",
+   "uhr": "2026-11-29T12:36",
+   "akteur": {
+    "profil": "gf",
+    "konto": "p-rolle-chefin"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#gf/menue/assistent",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "gf",
+     "schirm": "assistent",
+     "anker": "assistent"
+    }
+   ],
+   "deckt": [
+    "ansicht:assistent"
+   ],
+   "kontrollen": [],
+   "text": "Geschäftsführung ouvre l'écran « Josan-Assistent » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-11-29|k10-gf-unbest#deckung",
+   "tag": "2026-11-29",
+   "uhr": "2026-11-29T14:42",
+   "akteur": {
+    "profil": "gf",
+    "konto": "p-rolle-chefin"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#gf/menue/unbest",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "gf",
+     "schirm": "unbest",
+     "anker": "unbest"
+    }
+   ],
+   "deckt": [
+    "ansicht:unbest"
+   ],
+   "kontrollen": [],
+   "text": "Geschäftsführung ouvre l'écran « Bestätigungen » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-11-29|k10-gf-bestaetigungen#deckung",
+   "tag": "2026-11-29",
+   "uhr": "2026-11-29T16:48",
+   "akteur": {
+    "profil": "gf",
+    "konto": "p-rolle-chefin"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#gf/menue/bestaetigungen",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "gf",
+     "schirm": "bestaetigungen",
+     "anker": "bestaetigungen"
+    }
+   ],
+   "deckt": [
+    "ansicht:bestaetigungen"
+   ],
+   "kontrollen": [],
+   "text": "Geschäftsführung ouvre l'écran « Bestätigungen » et en consulte le contenu (relevé K10, économie)."
   }
  ]
 }

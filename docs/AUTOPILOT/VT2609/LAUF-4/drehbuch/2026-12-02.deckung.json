@@ -3,6 +3,34 @@
  "quelle": "deckung",
  "gesten": [
   {
+   "id": "2026-12-02|k10-gf-medizinisch#deckung",
+   "tag": "2026-12-02",
+   "uhr": "2026-12-02T08:06",
+   "akteur": {
+    "profil": "gf",
+    "konto": "p-rolle-chefin"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#gf/menue/medizinisch",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "gf",
+     "schirm": "medizinisch",
+     "anker": "medizinisch"
+    }
+   ],
+   "deckt": [
+    "ansicht:medizinisch"
+   ],
+   "kontrollen": [],
+   "text": "Geschäftsführung ouvre l'écran « Medizin. Unterlagen » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
    "id": "2026-12-02|k10-master-statzuord#deckung",
    "tag": "2026-12-02",
    "uhr": "2026-12-02T08:42",
@@ -57,6 +85,62 @@
    ],
    "kontrollen": [],
    "text": "Administrator ouvre l'écran « ADAC » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-12-02|k10-gf-koord#deckung",
+   "tag": "2026-12-02",
+   "uhr": "2026-12-02T12:54",
+   "akteur": {
+    "profil": "gf",
+    "konto": "p-rolle-chefin"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#gf/menue/koord",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "gf",
+     "schirm": "koord",
+     "anker": "koord"
+    }
+   ],
+   "deckt": [
+    "ansicht:koord"
+   ],
+   "kontrollen": [],
+   "text": "Geschäftsführung ouvre l'écran « Koordination » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-12-02|k10-gf-abwesenheiten#deckung",
+   "tag": "2026-12-02",
+   "uhr": "2026-12-02T15:00",
+   "akteur": {
+    "profil": "gf",
+    "konto": "p-rolle-chefin"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#gf/menue/abwesenheiten",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "gf",
+     "schirm": "abwesenheiten",
+     "anker": "abwesenheiten"
+    }
+   ],
+   "deckt": [
+    "ansicht:abwesenheiten"
+   ],
+   "kontrollen": [],
+   "text": "Geschäftsführung ouvre l'écran « Abwesenheiten » et en consulte le contenu (relevé K10, économie)."
   }
  ]
 }

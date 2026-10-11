@@ -3,6 +3,34 @@
  "quelle": "deckung",
  "gesten": [
   {
+   "id": "2026-12-06|k10-gf-loehne#deckung",
+   "tag": "2026-12-06",
+   "uhr": "2026-12-06T08:30",
+   "akteur": {
+    "profil": "gf",
+    "konto": "p-rolle-chefin"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#gf/menue/loehne",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "gf",
+     "schirm": "loehne",
+     "anker": "loehne"
+    }
+   ],
+   "deckt": [
+    "ansicht:loehne"
+   ],
+   "kontrollen": [],
+   "text": "Geschäftsführung ouvre l'écran « Stundenlöhne » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
    "id": "2026-12-06|k10-master-fuel#deckung",
    "tag": "2026-12-06",
    "uhr": "2026-12-06T09:06",
@@ -57,6 +85,62 @@
    ],
    "kontrollen": [],
    "text": "Administrator ouvre l'écran « Versicherung » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-12-06|k10-gf-finanzen#deckung",
+   "tag": "2026-12-06",
+   "uhr": "2026-12-06T13:18",
+   "akteur": {
+    "profil": "gf",
+    "konto": "p-rolle-chefin"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#gf/menue/finanzen",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "gf",
+     "schirm": "finanzen",
+     "anker": "finanzen"
+    }
+   ],
+   "deckt": [
+    "ansicht:finanzen"
+   ],
+   "kontrollen": [],
+   "text": "Geschäftsführung ouvre l'écran « Kosten & Erlöse » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-12-06|k10-gf-fzliste#deckung",
+   "tag": "2026-12-06",
+   "uhr": "2026-12-06T15:24",
+   "akteur": {
+    "profil": "gf",
+    "konto": "p-rolle-chefin"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#gf/menue/fzliste",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "gf",
+     "schirm": "fzliste",
+     "anker": "fzliste"
+    }
+   ],
+   "deckt": [
+    "ansicht:fzliste"
+   ],
+   "kontrollen": [],
+   "text": "Geschäftsführung ouvre l'écran « Fahrzeugliste » et en consulte le contenu (relevé K10, économie)."
   }
  ]
 }

@@ -3,6 +3,34 @@
  "quelle": "deckung",
  "gesten": [
   {
+   "id": "2026-12-12|k10-gf-auditmappe#deckung",
+   "tag": "2026-12-12",
+   "uhr": "2026-12-12T09:06",
+   "akteur": {
+    "profil": "gf",
+    "konto": "p-rolle-chefin"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#gf/menue/auditmappe",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "gf",
+     "schirm": "auditmappe",
+     "anker": "auditmappe"
+    }
+   ],
+   "deckt": [
+    "ansicht:auditmappe"
+   ],
+   "kontrollen": [],
+   "text": "Geschäftsführung ouvre l'écran « Audit-Mappe » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
    "id": "2026-12-12|k10-master-msgs#deckung",
    "tag": "2026-12-12",
    "uhr": "2026-12-12T09:42",
@@ -57,6 +85,62 @@
    ],
    "kontrollen": [],
    "text": "Administrator ouvre l'écran « Medizin. Unterlagen » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-12-12|k10-gf-quartal#deckung",
+   "tag": "2026-12-12",
+   "uhr": "2026-12-12T13:54",
+   "akteur": {
+    "profil": "gf",
+    "konto": "p-rolle-chefin"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#gf/menue/quartal",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "gf",
+     "schirm": "quartal",
+     "anker": "quartal"
+    }
+   ],
+   "deckt": [
+    "ansicht:quartal"
+   ],
+   "kontrollen": [],
+   "text": "Geschäftsführung ouvre l'écran « Wochen-Übersicht » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-12-12|k10-gf-fzwartung#deckung",
+   "tag": "2026-12-12",
+   "uhr": "2026-12-12T16:00",
+   "akteur": {
+    "profil": "gf",
+    "konto": "p-rolle-chefin"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#gf/menue/fzwartung",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "gf",
+     "schirm": "fzwartung",
+     "anker": "fzwartung"
+    }
+   ],
+   "deckt": [
+    "ansicht:fzwartung"
+   ],
+   "kontrollen": [],
+   "text": "Geschäftsführung ouvre l'écran « TÜV & Wartung » et en consulte le contenu (relevé K10, économie)."
   }
  ]
 }

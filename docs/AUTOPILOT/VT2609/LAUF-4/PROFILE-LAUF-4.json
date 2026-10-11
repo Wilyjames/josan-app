@@ -1,5 +1,5 @@
 {
- "erzeugt": "2026-10-11T22:32:57.604Z",
+ "erzeugt": "2026-10-11T23:07:49.901Z",
  "fenster": {
   "von": "2026-11-26",
   "bis": "2026-12-16"
@@ -1348,6 +1348,1149 @@
     {
      "ref": "DREHBUCH-14-TAGE.json#2026-12-09/master/3",
      "texte": "SESSION DE 25 MINUTES · au TEMPS RÉEL, hors de l'horloge de test, une seule fois et seule sur le pool : une session ouverte reste inactive vingt-cinq minutes, l'avertissement de la dernière minute paraît, puis la session se ferme d'elle-même ; un mouvement de souris pendant l'attente la prolonge, et une horloge illisible ou qui recule ne déconnecte PAS",
+     "preuve": "aucun data-anker ni fonction de la Seitenabdeckung ne porte ce renvoi dans le code d'aujourd'hui"
+    }
+   ],
+   "zuErledigen": {
+    "boitesVues": [
+     "postfach",
+     "todos",
+     "ln",
+     "msgs"
+    ],
+    "coquilleCommune": false,
+    "note": "Pas de Postfach commun par profil (KONZEPT-POSTFACH-PRO-PROFIL-2026-10-09.md) ; seules des boîtes ponctuelles existent, listées dans boitesVues."
+   },
+   "fehlerDerApp": []
+  },
+  "gf": {
+   "drole": "chefin",
+   "konto": "p-rolle-chefin",
+   "label": "Geschäftsführung",
+   "start": "lage",
+   "metier": "gfcockpit",
+   "menue": [
+    {
+     "view": "lage",
+     "label": "Lage",
+     "gruppe": "SMART",
+     "v3": [],
+     "deckung": [
+      "2026-11-28|k10-gf-lage#deckung"
+     ]
+    },
+    {
+     "view": "assistent",
+     "label": "Josan-Assistent",
+     "gruppe": "SMART",
+     "v3": [],
+     "deckung": [
+      "2026-11-29|k10-gf-assistent#deckung"
+     ]
+    },
+    {
+     "view": "entscheidungen",
+     "label": "Entscheidungen",
+     "gruppe": "SMART",
+     "v3": [],
+     "deckung": [
+      "2026-11-30|k10-gf-entscheidungen#deckung"
+     ]
+    },
+    {
+     "view": "gfcockpit",
+     "label": "Zahlen-Cockpit",
+     "gruppe": "GESCHÄFTSFÜHRUNG",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-26/gf/3"
+     ],
+     "deckung": []
+    },
+    {
+     "view": "berichte",
+     "label": "Berichte",
+     "gruppe": "GESCHÄFTSFÜHRUNG",
+     "v3": [],
+     "deckung": [
+      "2026-12-01|k10-gf-berichte#deckung"
+     ]
+    },
+    {
+     "view": "koord",
+     "label": "Koordination",
+     "gruppe": "KOORDINATION",
+     "v3": [],
+     "deckung": [
+      "2026-12-02|k10-gf-koord#deckung"
+     ]
+    },
+    {
+     "view": "todosall",
+     "label": "Alle Aufgaben",
+     "gruppe": "KOORDINATION",
+     "v3": [],
+     "deckung": [
+      "2026-12-03|k10-gf-todosall#deckung"
+     ]
+    },
+    {
+     "view": "ziele",
+     "label": "Ziele",
+     "gruppe": "KOORDINATION",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-26/gf/3"
+     ],
+     "deckung": []
+    },
+    {
+     "view": "ueberwachung",
+     "label": "Überwachung",
+     "gruppe": "KOORDINATION",
+     "v3": [],
+     "deckung": [
+      "2026-12-04|k10-gf-ueberwachung#deckung"
+     ]
+    },
+    {
+     "view": "cockpit",
+     "label": "Cockpit",
+     "gruppe": "STEUERUNG",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-26/gf/3"
+     ],
+     "deckung": []
+    },
+    {
+     "view": "monat",
+     "label": "Monat & Statistik",
+     "gruppe": "STEUERUNG",
+     "v3": [],
+     "deckung": [
+      "2026-12-05|k10-gf-monat#deckung"
+     ]
+    },
+    {
+     "view": "finanzen",
+     "label": "Kosten & Erlöse",
+     "gruppe": "STEUERUNG",
+     "v3": [],
+     "deckung": [
+      "2026-12-06|k10-gf-finanzen#deckung"
+     ]
+    },
+    {
+     "view": "rentab",
+     "label": "Rentabilität je Baustelle",
+     "gruppe": "STATISTIK",
+     "v3": [],
+     "deckung": [
+      "2026-12-07|k10-gf-rentab#deckung"
+     ]
+    },
+    {
+     "view": "statzuord",
+     "label": "Kosten-Zuordnung",
+     "gruppe": "STATISTIK",
+     "v3": [],
+     "deckung": [
+      "2026-12-08|k10-gf-statzuord#deckung"
+     ]
+    },
+    {
+     "view": "statkosten",
+     "label": "Kostenmodell",
+     "gruppe": "STATISTIK",
+     "v3": [],
+     "deckung": [
+      "2026-12-09|k10-gf-statkosten#deckung"
+     ]
+    },
+    {
+     "view": "defizit",
+     "label": "Wirtschaft",
+     "gruppe": "STATISTIK",
+     "v3": [],
+     "deckung": [
+      "2026-12-10|k10-gf-defizit#deckung"
+     ]
+    },
+    {
+     "view": "plan",
+     "label": "Wochenplan",
+     "gruppe": "PLANUNG",
+     "v3": [],
+     "deckung": [
+      "2026-12-11|k10-gf-plan#deckung"
+     ]
+    },
+    {
+     "view": "quartal",
+     "label": "Wochen-Übersicht",
+     "gruppe": "PLANUNG",
+     "v3": [],
+     "deckung": [
+      "2026-12-12|k10-gf-quartal#deckung"
+     ]
+    },
+    {
+     "view": "bilanz",
+     "label": "Wochenbilanz",
+     "gruppe": "PLANUNG",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-30/gf/3",
+      "DREHBUCH-14-TAGE.json#2026-11-30/gf/3"
+     ],
+     "deckung": []
+    },
+    {
+     "view": "postfach",
+     "label": "Baustellen-Postfach",
+     "gruppe": "PLANUNG",
+     "v3": [],
+     "deckung": [
+      "2026-12-13|k10-gf-postfach#deckung"
+     ]
+    },
+    {
+     "view": "datencenter",
+     "label": "Datencenter",
+     "gruppe": "PLANUNG",
+     "v3": [],
+     "deckung": [
+      "2026-12-14|k10-gf-datencenter#deckung"
+     ]
+    },
+    {
+     "view": "fuel",
+     "label": "Kraftstoff",
+     "gruppe": "PLANUNG",
+     "v3": [],
+     "deckung": [
+      "2026-12-15|k10-gf-fuel#deckung"
+     ]
+    },
+    {
+     "view": "material",
+     "label": "Material",
+     "gruppe": "PLANUNG",
+     "v3": [],
+     "deckung": [
+      "2026-12-16|k10-gf-material#deckung"
+     ]
+    },
+    {
+     "view": "matverfolgung",
+     "label": "Material-QR",
+     "gruppe": "PLANUNG",
+     "v3": [],
+     "deckung": [
+      "2026-11-26|k10-gf-matverfolgung#deckung"
+     ]
+    },
+    {
+     "view": "ln",
+     "label": "Leistungsnachweise",
+     "gruppe": "PLANUNG",
+     "v3": [],
+     "deckung": [
+      "2026-11-27|k10-gf-ln#deckung"
+     ]
+    },
+    {
+     "view": "notation",
+     "label": "Notation & Stellungnahme",
+     "gruppe": "PLANUNG",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-12-06/gf/0"
+     ],
+     "deckung": []
+    },
+    {
+     "view": "wa",
+     "label": "WhatsApp",
+     "gruppe": "KOMMUNIKATION",
+     "v3": [],
+     "deckung": [
+      "2026-11-28|k10-gf-wa#deckung"
+     ]
+    },
+    {
+     "view": "unbest",
+     "label": "Bestätigungen",
+     "gruppe": "KOMMUNIKATION",
+     "v3": [],
+     "deckung": [
+      "2026-11-29|k10-gf-unbest#deckung"
+     ]
+    },
+    {
+     "view": "durchfuehrung",
+     "label": "Durchführung",
+     "gruppe": "KOMMUNIKATION",
+     "v3": [],
+     "deckung": [
+      "2026-11-30|k10-gf-durchfuehrung#deckung"
+     ]
+    },
+    {
+     "view": "msgs",
+     "label": "Mitteilungen",
+     "gruppe": "KOMMUNIKATION",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-27/gf/4"
+     ],
+     "deckung": []
+    },
+    {
+     "view": "antr",
+     "label": "Anträge",
+     "gruppe": "KOMMUNIKATION",
+     "v3": [],
+     "deckung": [
+      "2026-12-01|k10-gf-antr#deckung"
+     ]
+    },
+    {
+     "view": "abwesenheiten",
+     "label": "Abwesenheiten",
+     "gruppe": "KOMMUNIKATION",
+     "v3": [],
+     "deckung": [
+      "2026-12-02|k10-gf-abwesenheiten#deckung"
+     ]
+    },
+    {
+     "view": "todos",
+     "label": "Meine Aufgaben",
+     "gruppe": "MEINE AUFGABEN",
+     "v3": [],
+     "deckung": [
+      "2026-12-03|k10-gf-todos#deckung"
+     ]
+    },
+    {
+     "view": "unterkunft",
+     "label": "Unterkunft",
+     "gruppe": "UNTERKUNFT & FAHRTEN",
+     "v3": [],
+     "deckung": [
+      "2026-12-04|k10-gf-unterkunft#deckung"
+     ]
+    },
+    {
+     "view": "fahrgemeinschaft",
+     "label": "Fahrgemeinschaft",
+     "gruppe": "UNTERKUNFT & FAHRTEN",
+     "v3": [],
+     "deckung": [
+      "2026-12-05|k10-gf-fahrgemeinschaft#deckung"
+     ]
+    },
+    {
+     "view": "fzliste",
+     "label": "Fahrzeugliste",
+     "gruppe": "FUHRPARK",
+     "v3": [],
+     "deckung": [
+      "2026-12-06|k10-gf-fzliste#deckung"
+     ]
+    },
+    {
+     "view": "fzzuord",
+     "label": "Auto ↔ Mitarbeiter",
+     "gruppe": "FUHRPARK",
+     "v3": [],
+     "deckung": [
+      "2026-12-07|k10-gf-fzzuord#deckung"
+     ]
+    },
+    {
+     "view": "fzprotokoll",
+     "label": "Übergabe-Protokolle",
+     "gruppe": "FUHRPARK",
+     "v3": [],
+     "deckung": [
+      "2026-12-08|k10-gf-fzprotokoll#deckung"
+     ]
+    },
+    {
+     "view": "fzpostfach",
+     "label": "Fahrzeugpostfach",
+     "gruppe": "FUHRPARK",
+     "v3": [],
+     "deckung": [
+      "2026-12-09|k10-gf-fzpostfach#deckung"
+     ]
+    },
+    {
+     "view": "fzfuehrerschein",
+     "label": "Führerscheine",
+     "gruppe": "FUHRPARK",
+     "v3": [],
+     "deckung": [
+      "2026-12-10|k10-gf-fzfuehrerschein#deckung"
+     ]
+    },
+    {
+     "view": "fzadac",
+     "label": "ADAC",
+     "gruppe": "FUHRPARK",
+     "v3": [],
+     "deckung": [
+      "2026-12-11|k10-gf-fzadac#deckung"
+     ]
+    },
+    {
+     "view": "fzwartung",
+     "label": "TÜV & Wartung",
+     "gruppe": "FUHRPARK",
+     "v3": [],
+     "deckung": [
+      "2026-12-12|k10-gf-fzwartung#deckung"
+     ]
+    },
+    {
+     "view": "fzereignis",
+     "label": "Ereignisse",
+     "gruppe": "FUHRPARK",
+     "v3": [],
+     "deckung": [
+      "2026-12-13|k10-gf-fzereignis#deckung"
+     ]
+    },
+    {
+     "view": "fzfahrten",
+     "label": "Fahrten je Fahrzeug",
+     "gruppe": "FUHRPARK",
+     "v3": [],
+     "deckung": [
+      "2026-12-14|k10-gf-fzfahrten#deckung"
+     ]
+    },
+    {
+     "view": "fzversicherung",
+     "label": "Versicherung",
+     "gruppe": "FUHRPARK",
+     "v3": [],
+     "deckung": [
+      "2026-12-15|k10-gf-fzversicherung#deckung"
+     ]
+    },
+    {
+     "view": "fzkosten",
+     "label": "Kfz-Kosten",
+     "gruppe": "FUHRPARK",
+     "v3": [],
+     "deckung": [
+      "2026-12-16|k10-gf-fzkosten#deckung"
+     ]
+    },
+    {
+     "view": "dokumente",
+     "label": "Dokumente & Scheine",
+     "gruppe": "PERSONAL & KOSTEN",
+     "v3": [],
+     "deckung": [
+      "2026-11-26|k10-gf-dokumente#deckung"
+     ]
+    },
+    {
+     "view": "schulungen",
+     "label": "Schulungen",
+     "gruppe": "PERSONAL & KOSTEN",
+     "v3": [],
+     "deckung": [
+      "2026-11-27|k10-gf-schulungen#deckung"
+     ]
+    },
+    {
+     "view": "urlaubverw",
+     "label": "Urlaub",
+     "gruppe": "PERSONAL & KOSTEN",
+     "v3": [],
+     "deckung": [
+      "2026-11-28|k10-gf-urlaubverw#deckung"
+     ]
+    },
+    {
+     "view": "bestaetigungen",
+     "label": "Bestätigungen",
+     "gruppe": "PERSONAL & KOSTEN",
+     "v3": [],
+     "deckung": [
+      "2026-11-29|k10-gf-bestaetigungen#deckung"
+     ]
+    },
+    {
+     "view": "kosten",
+     "label": "Kosten",
+     "gruppe": "PERSONAL & KOSTEN",
+     "v3": [],
+     "deckung": [
+      "2026-11-30|k10-gf-kosten#deckung"
+     ]
+    },
+    {
+     "view": "psakleidung",
+     "label": "PSA & Kleidung",
+     "gruppe": "PERSONAL & KOSTEN",
+     "v3": [],
+     "deckung": [
+      "2026-12-01|k10-gf-psakleidung#deckung"
+     ]
+    },
+    {
+     "view": "medizinisch",
+     "label": "Medizin. Unterlagen",
+     "gruppe": "PERSONAL & KOSTEN",
+     "v3": [],
+     "deckung": [
+      "2026-12-02|k10-gf-medizinisch#deckung"
+     ]
+    },
+    {
+     "view": "lohnauto",
+     "label": "Lohn (automatisch)",
+     "gruppe": "VERWALTUNG",
+     "v3": [],
+     "deckung": [
+      "2026-12-03|k10-gf-lohnauto#deckung"
+     ]
+    },
+    {
+     "view": "lohn",
+     "label": "Lohnabrechnungen",
+     "gruppe": "VERWALTUNG",
+     "v3": [],
+     "deckung": [
+      "2026-12-04|k10-gf-lohn#deckung"
+     ]
+    },
+    {
+     "view": "lohnmonat",
+     "label": "Lohn-Monat",
+     "gruppe": "VERWALTUNG",
+     "v3": [],
+     "deckung": [
+      "2026-12-05|k10-gf-lohnmonat#deckung"
+     ]
+    },
+    {
+     "view": "loehne",
+     "label": "Stundenlöhne",
+     "gruppe": "VERWALTUNG",
+     "v3": [],
+     "deckung": [
+      "2026-12-06|k10-gf-loehne#deckung"
+     ]
+    },
+    {
+     "view": "speicher",
+     "label": "Speicher",
+     "gruppe": "VERWALTUNG",
+     "v3": [],
+     "deckung": [
+      "2026-12-07|k10-gf-speicher#deckung"
+     ]
+    },
+    {
+     "view": "stamm",
+     "label": "Stammdaten",
+     "gruppe": "VERWALTUNG",
+     "v3": [],
+     "deckung": [
+      "2026-12-08|k10-gf-stamm#deckung"
+     ]
+    },
+    {
+     "view": "projekte",
+     "label": "Projekte & Nachträge",
+     "gruppe": "PROJEKTMANAGEMENT",
+     "v3": [],
+     "deckung": [
+      "2026-12-09|k10-gf-projekte#deckung"
+     ]
+    },
+    {
+     "view": "qmcockpit",
+     "label": "QM-Übersicht",
+     "gruppe": "QUALITÄT",
+     "v3": [],
+     "deckung": [
+      "2026-12-10|k10-gf-qmcockpit#deckung"
+     ]
+    },
+    {
+     "view": "abweichungen",
+     "label": "Abweichungen & Maßnahmen",
+     "gruppe": "QUALITÄT",
+     "v3": [],
+     "deckung": [
+      "2026-12-11|k10-gf-abweichungen#deckung"
+     ]
+    },
+    {
+     "view": "auditmappe",
+     "label": "Audit-Mappe",
+     "gruppe": "QUALITÄT",
+     "v3": [],
+     "deckung": [
+      "2026-12-12|k10-gf-auditmappe#deckung"
+     ]
+    },
+    {
+     "view": "dokumentation",
+     "label": "Dokumentation",
+     "gruppe": "PROTOKOLL",
+     "v3": [],
+     "deckung": [
+      "2026-12-13|k10-gf-dokumentation#deckung"
+     ]
+    },
+    {
+     "view": "verlauf",
+     "label": "Verlauf (wer hat was getan)",
+     "gruppe": "PROTOKOLL",
+     "v3": [],
+     "deckung": [
+      "2026-12-14|k10-gf-verlauf#deckung"
+     ]
+    },
+    {
+     "view": "konto",
+     "label": "Mein Konto",
+     "gruppe": "TEAM",
+     "v3": [],
+     "deckung": [
+      "2026-12-15|k10-gf-konto#deckung"
+     ]
+    },
+    {
+     "view": "showroom",
+     "label": "Showroom",
+     "gruppe": "TEAM",
+     "v3": [],
+     "deckung": [
+      "2026-12-16|k10-gf-showroom#deckung"
+     ]
+    }
+   ],
+   "ohneMenue": [],
+   "tore": {
+    "offen": 483,
+    "zu": 0,
+    "ohneWache": 19,
+    "unaufgeloest": 0
+   },
+   "funktionen": [
+    {
+     "szenario": "BE|gf|chefin-digest",
+     "funktion": "Zahlen-Cockpit › Morgen-Digest — « Heute zuerst »",
+     "result": "PASS",
+     "anker": "chefin-digest",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|gf|chefin-kacheln",
+     "funktion": "Zahlen-Cockpit › Dashboards je Abteilung — la tuile cliquable",
+     "result": "PASS",
+     "anker": "chefin-kacheln",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|gf|chefin-mitarbeiter-dashboard",
+     "funktion": "Zahlen-Cockpit › Mitarbeiter-Dashboard — la ligne qui ouvre le dossier",
+     "result": "PASS",
+     "anker": "chefin-mitarbeiter-dashboard",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|gf|chefin-zuweisen",
+     "funktion": "Zahlen-Cockpit › Aufgabe zuweisen",
+     "result": "PASS",
+     "anker": "chefin-zuweisen",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|gf|chefin-bericht-lesen",
+     "funktion": "Berichte › Bericht lesen",
+     "result": "PASS",
+     "anker": "chefin-bericht-lesen",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|gf|chefin-bericht-archivieren",
+     "funktion": "Berichte › Bericht archivieren",
+     "result": "PASS",
+     "anker": "chefin-bericht-archivieren",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|gf|chefin-bericht-wiederherstellen",
+     "funktion": "Berichte › Archiv › Bericht wiederherstellen",
+     "result": "PASS",
+     "anker": "chefin-bericht-wiederherstellen",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|gf|chefin-bericht-loeschen",
+     "funktion": "Berichte › Bericht löschen",
+     "result": "PASS",
+     "anker": "chefin-bericht-loeschen",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|gf|chefin-organisation-zuruecknehmen",
+     "funktion": "Koordination › Organisation d'une tâche — la retirer",
+     "result": "PASS",
+     "anker": "chefin-organisation-zuruecknehmen",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|gf|chefin-pruefung-aufheben",
+     "funktion": "Koordination › Prüfung d'une tâche — l'annuler",
+     "result": "PASS",
+     "anker": "chefin-pruefung-aufheben",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|gf|chefin-aufgabe-pruefen",
+     "funktion": "Alle Aufgaben › Aufgabe prüfen (abschließen ou renvoyer « unzureichend »)",
+     "result": "PASS",
+     "anker": "chefin-aufgabe-pruefen",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|gf|chefin-ziel-pruefen",
+     "funktion": "Ziele › Ziel prüfen (jour/semaine)",
+     "result": "PASS",
+     "anker": "chefin-ziel-pruefen",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|gf|chefin-ueberwachung",
+     "funktion": "Überwachung › radar des escalades",
+     "result": "PASS",
+     "anker": "chefin-ueberwachung",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|gf|chefin-schuldfrage",
+     "funktion": "Notation & Stellungnahme › Schuldfrage entscheiden",
+     "result": "PASS",
+     "anker": "chefin-schuldfrage",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|gf|chefin-note-korrektur",
+     "funktion": "Notation & Stellungnahme › Note corriger (retirer un point manuellement)",
+     "result": "PASS",
+     "anker": "chefin-note-korrektur",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|gf|chefin-vorschuss",
+     "funktion": "Anträge › Vorschuss genehmigen / ablehnen",
+     "result": "PASS",
+     "anker": "chefin-vorschuss",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|gf|chefin-fuel-annehmen",
+     "funktion": "Kraftstoff › Anfrage freigeben (« Annehmen »)",
+     "result": "PASS",
+     "anker": "chefin-fuel-annehmen",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|gf|chefin-fuel-ablehnen",
+     "funktion": "Kraftstoff › Anfrage ablehnen",
+     "result": "PASS",
+     "anker": "chefin-fuel-ablehnen",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|gf|chefin-einsatzfreigabe-zurueck",
+     "funktion": "Urlaub › Einsatz-Freigabe zurücknehmen",
+     "result": "PASS",
+     "anker": "chefin-einsatzfreigabe-zurueck",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|gf|chefin-nachtrag",
+     "funktion": "Projekte › Nachtrag genehmigen / ablehnen",
+     "result": "PASS",
+     "anker": "chefin-nachtrag",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|gf|chefin-durchfuehrung",
+     "funktion": "Durchführung › corriger le constat d'une Schicht",
+     "result": "PASS",
+     "anker": "chefin-durchfuehrung",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|gf|chefin-lohn-freigeben",
+     "funktion": "Lohn (automatisch) › Lohn freigeben",
+     "result": "PASS",
+     "anker": "chefin-lohn-freigeben",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|gf|chefin-lohn-freigabe-zurueck",
+     "funktion": "Lohn (automatisch) › Lohn-Freigabe zurücknehmen",
+     "result": "PASS",
+     "anker": "chefin-lohn-freigabe-zurueck",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|gf|chefin-lohn-export",
+     "funktion": "Lohn-Monat › Export (CSV / DATEV / PDF / Excel)",
+     "result": "PASS",
+     "anker": "chefin-lohn-export",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|gf|chefin-lohn-abzuege",
+     "funktion": "Lohnabrechnungen › Lohnabzüge — inscrire une retenue",
+     "result": "PASS",
+     "anker": "chefin-lohn-abzuege",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|gf|chefin-monat-schliessen",
+     "funktion": "Monat & Statistik › Monat endgültig schließen",
+     "result": "PASS",
+     "anker": "chefin-monat-schliessen",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|gf|chefin-monat-oeffnen",
+     "funktion": "Monat & Statistik › Monat wieder öffnen",
+     "result": "PASS",
+     "anker": "chefin-monat-oeffnen",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|gf|chefin-schreibrechte",
+     "funktion": "Stammdaten › Schreibrechte — régler la matrice des droits",
+     "result": "PASS",
+     "anker": "chefin-schreibrechte",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|gf|chefin-material-admin",
+     "funktion": "Material-QR › Administrator-Werkzeuge (Storno, Suppression, Audit)",
+     "result": "PASS",
+     "anker": "chefin-material-admin",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|gf|chefin-bestaetigung-stellvertretend",
+     "funktion": "Bestätigungen › répondre stellvertretend (à la place du Mitarbeiter)",
+     "result": "PASS",
+     "anker": "chefin-bestaetigung-stellvertretend",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|gf|chefin-ma-ansicht",
+     "funktion": "Mitarbeiter-Ansicht › regarder par les yeux d'un salarié",
+     "result": "PASS",
+     "anker": "chefin-ma-ansicht",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|gf|chefin-kosten-zuordnung · H2|gf|chefin-kosten-zuordnung",
+     "funktion": "Kosten-Zuordnung / Kostenmodell — lire et corriger la répartition",
+     "result": "PASS",
+     "anker": "chefin-kosten-zuordnung",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|gf|chefin-rentab-defizit",
+     "funktion": "Rentabilität je Baustelle / Defizit-Analyse — lecture",
+     "result": "PASS",
+     "anker": "chefin-rentab-defizit",
+     "schirm": null,
+     "datei": null
+    }
+   ],
+   "aufgaben": [
+    {
+     "id": "gf:tag:couverture-berichte-4-fonction-s-de-l-app-jo",
+     "takt": "tag",
+     "titel": "Couverture · Berichte : 4 fonction(s) de l'app jouées PAR LEUR ANCRE — Bericht lesen [chefin-bericht-lesen] ; Bericht archivieren [chefin-bericht-archivieren] ; Archiv › Bericht wiederherstellen [chefin-bericht-wiederher",
+     "beleg": "Seitenabdeckung:chefin-bericht-lesen",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-28/gf/0"
+     ]
+    },
+    {
+     "id": "gf:tag:couverture-koordination-2-fonction-s-de-l-ap",
+     "takt": "tag",
+     "titel": "Couverture · Koordination : 2 fonction(s) de l'app jouées PAR LEUR ANCRE — Organisation d'une tâche — la retirer [chefin-organisation-zuruecknehmen] ; Prüfung d'une tâche — l'annuler [chefin-pruefung-aufheben]",
+     "beleg": "Seitenabdeckung:chefin-organisation-zuruecknehmen",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-28/gf/1"
+     ]
+    },
+    {
+     "id": "gf:tag:couverture-lohn-2-fonction-s-de-l-app-jouees",
+     "takt": "tag",
+     "titel": "Couverture · Lohn : 2 fonction(s) de l'app jouées PAR LEUR ANCRE — Lohn freigeben [chefin-lohn-freigeben] ; Lohn-Freigabe zurücknehmen [chefin-lohn-freigabe-zurueck]",
+     "beleg": "Seitenabdeckung:chefin-lohn-freigeben",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-28/gf/2"
+     ]
+    },
+    {
+     "id": "gf:tag:couverture-material-qr-1-fonction-s-de-l-app",
+     "takt": "tag",
+     "titel": "Couverture · Material-QR : 1 fonction(s) de l'app jouées PAR LEUR ANCRE — Administrator-Werkzeuge (Storno, Suppression, Audit) [chefin-material-admin]",
+     "beleg": "Seitenabdeckung:chefin-material-admin",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-28/gf/3"
+     ]
+    },
+    {
+     "id": "gf:tag:couverture-notation-stellungnahme-2-fonction",
+     "takt": "tag",
+     "titel": "Couverture · Notation & Stellungnahme : 2 fonction(s) de l'app jouées PAR LEUR ANCRE — Schuldfrage entscheiden [chefin-schuldfrage] ; Note corriger (retirer un point manuellement) [chefin-note-korrektur]",
+     "beleg": "Seitenabdeckung:chefin-schuldfrage",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-28/gf/4"
+     ]
+    },
+    {
+     "id": "gf:tag:couverture-stammdaten-1-fonction-s-de-l-app-",
+     "takt": "tag",
+     "titel": "Couverture · Stammdaten : 1 fonction(s) de l'app jouées PAR LEUR ANCRE — Schreibrechte — régler la matrice des droits [chefin-schreibrechte]",
+     "beleg": "Seitenabdeckung:chefin-schreibrechte",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-28/gf/5"
+     ]
+    },
+    {
+     "id": "gf:tag:couverture-zahlen-cockpit-4-fonction-s-de-l-",
+     "takt": "tag",
+     "titel": "Couverture · Zahlen-Cockpit : 4 fonction(s) de l'app jouées PAR LEUR ANCRE — Morgen-Digest — « Heute zuerst » [chefin-digest] ; Dashboards je Abteilung — la tuile cliquable [chefin-kacheln] ; Mitarbeiter-Dashboard — la l",
+     "beleg": "Seitenabdeckung:chefin-digest",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-28/gf/6"
+     ]
+    },
+    {
+     "id": "gf:tag:couverture-alle-aufgaben-1-fonction-s-de-l-a",
+     "takt": "tag",
+     "titel": "Couverture · Alle Aufgaben : 1 fonction(s) de l'app jouées PAR LEUR ANCRE — Aufgabe prüfen (abschließen ou renvoyer « unzureichend ») [chefin-aufgabe-pruefen]",
+     "beleg": "Seitenabdeckung:chefin-aufgabe-pruefen",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-29/gf/0"
+     ]
+    },
+    {
+     "id": "gf:tag:couverture-bestatigungen-1-fonction-s-de-l-a",
+     "takt": "tag",
+     "titel": "Couverture · Bestätigungen : 1 fonction(s) de l'app jouées PAR LEUR ANCRE — répondre stellvertretend (à la place du Mitarbeiter) [chefin-bestaetigung-stellvertretend]",
+     "beleg": "Seitenabdeckung:chefin-bestaetigung-stellvertretend",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-29/gf/1"
+     ]
+    },
+    {
+     "id": "gf:tag:couverture-kosten-zuordnung-kostenmodell-1-f",
+     "takt": "tag",
+     "titel": "Couverture · Kosten-Zuordnung / Kostenmodell : 1 fonction(s) de l'app jouées PAR LEUR ANCRE — Kosten-Zuordnung / Kostenmodell — lire et corriger la répartition [chefin-kosten-zuordnung]",
+     "beleg": "Seitenabdeckung:chefin-kosten-zuordnung",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-29/gf/2"
+     ]
+    },
+    {
+     "id": "gf:monat:couverture-lohn-monat-1-fonction-s-de-l-app-",
+     "takt": "monat",
+     "titel": "Couverture · Lohn-Monat : 1 fonction(s) de l'app jouées PAR LEUR ANCRE — Export (CSV / DATEV / PDF / Excel) [chefin-lohn-export]",
+     "beleg": "Seitenabdeckung:chefin-lohn-export",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-29/gf/3"
+     ]
+    },
+    {
+     "id": "gf:tag:couverture-mitarbeiter-ansicht-1-fonction-s-",
+     "takt": "tag",
+     "titel": "Couverture · Mitarbeiter-Ansicht : 1 fonction(s) de l'app jouées PAR LEUR ANCRE — regarder par les yeux d'un salarié [chefin-ma-ansicht]",
+     "beleg": "Seitenabdeckung:chefin-ma-ansicht",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-29/gf/4"
+     ]
+    },
+    {
+     "id": "gf:tag:couverture-projekte-1-fonction-s-de-l-app-jo",
+     "takt": "tag",
+     "titel": "Couverture · Projekte : 1 fonction(s) de l'app jouées PAR LEUR ANCRE — Nachtrag genehmigen / ablehnen [chefin-nachtrag]",
+     "beleg": "Seitenabdeckung:chefin-nachtrag",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-29/gf/5"
+     ]
+    },
+    {
+     "id": "gf:tag:couverture-uberwachung-1-fonction-s-de-l-app",
+     "takt": "tag",
+     "titel": "Couverture · Überwachung : 1 fonction(s) de l'app jouées PAR LEUR ANCRE — radar des escalades [chefin-ueberwachung]",
+     "beleg": "Seitenabdeckung:chefin-ueberwachung",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-29/gf/6"
+     ]
+    },
+    {
+     "id": "gf:woche:couverture-ziele-1-fonction-s-de-l-app-jouee",
+     "takt": "woche",
+     "titel": "Couverture · Ziele : 1 fonction(s) de l'app jouées PAR LEUR ANCRE — Ziel prüfen (jour/semaine) [chefin-ziel-pruefen]",
+     "beleg": "Seitenabdeckung:chefin-ziel-pruefen",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-29/gf/7"
+     ]
+    },
+    {
+     "id": "gf:tag:t12-la-bilanz-et-ses-listes-rendent-les-sept",
+     "takt": "tag",
+     "titel": "T12 ⑧ La BILANZ et ses listes rendent les sept dimensions du SMART ; le Kompass n'est visible que de la Geschäftsführung",
+     "beleg": "src/modules/smart/components/BilanzSchirm.jsx:39",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-30/gf/3"
+     ]
+    },
+    {
+     "id": "gf:tag:couverture-antrage-1-fonction-s-de-l-app-jou",
+     "takt": "tag",
+     "titel": "Couverture · Anträge : 1 fonction(s) de l'app jouées PAR LEUR ANCRE — Vorschuss genehmigen / ablehnen [chefin-vorschuss]",
+     "beleg": "Seitenabdeckung:chefin-vorschuss",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-30/gf/4"
+     ]
+    },
+    {
+     "id": "gf:tag:couverture-durchfuhrung-1-fonction-s-de-l-ap",
+     "takt": "tag",
+     "titel": "Couverture · Durchführung : 1 fonction(s) de l'app jouées PAR LEUR ANCRE — corriger le constat d'une Schicht [chefin-durchfuehrung]",
+     "beleg": "Seitenabdeckung:chefin-durchfuehrung",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-30/gf/5"
+     ]
+    },
+    {
+     "id": "gf:tag:couverture-kraftstoff-2-fonction-s-de-l-app-",
+     "takt": "tag",
+     "titel": "Couverture · Kraftstoff : 2 fonction(s) de l'app jouées PAR LEUR ANCRE — Anfrage freigeben (« Annehmen ») [chefin-fuel-annehmen] ; Anfrage ablehnen [chefin-fuel-ablehnen]",
+     "beleg": "Seitenabdeckung:chefin-fuel-annehmen",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-30/gf/6"
+     ]
+    },
+    {
+     "id": "gf:tag:couverture-lohnabrechnungen-1-fonction-s-de-",
+     "takt": "tag",
+     "titel": "Couverture · Lohnabrechnungen : 1 fonction(s) de l'app jouées PAR LEUR ANCRE — Lohnabzüge — inscrire une retenue [chefin-lohn-abzuege]",
+     "beleg": "Seitenabdeckung:chefin-lohn-abzuege",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-30/gf/7"
+     ]
+    },
+    {
+     "id": "gf:monat:couverture-monat-statistik-2-fonction-s-de-l",
+     "takt": "monat",
+     "titel": "Couverture · Monat & Statistik : 2 fonction(s) de l'app jouées PAR LEUR ANCRE — Monat endgültig schließen [chefin-monat-schliessen] ; Monat wieder öffnen [chefin-monat-oeffnen]",
+     "beleg": "Seitenabdeckung:chefin-monat-schliessen",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-30/gf/8"
+     ]
+    },
+    {
+     "id": "gf:tag:couverture-rentabilitat-je-baustelle-defizit",
+     "takt": "tag",
+     "titel": "Couverture · Rentabilität je Baustelle / Defizit-Analyse : 1 fonction(s) de l'app jouées PAR LEUR ANCRE — Rentabilität je Baustelle / Defizit-Analyse — lecture [chefin-rentab-defizit]",
+     "beleg": "Seitenabdeckung:chefin-rentab-defizit",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-30/gf/9"
+     ]
+    },
+    {
+     "id": "gf:tag:couverture-urlaub-1-fonction-s-de-l-app-joue",
+     "takt": "tag",
+     "titel": "Couverture · Urlaub : 1 fonction(s) de l'app jouées PAR LEUR ANCRE — Einsatz-Freigabe zurücknehmen [chefin-einsatzfreigabe-zurueck]",
+     "beleg": "Seitenabdeckung:chefin-einsatzfreigabe-zurueck",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-30/gf/10"
+     ]
+    }
+   ],
+   "nichtGetragen": [
+    {
+     "ref": "DREHBUCH-14-TAGE.json#2026-11-26/gf/3",
+     "texte": "T11 ① Le Digest du matin et les vingt Ziele sont posés au Zahlen-Cockpit de la Geschäftsführung",
+     "preuve": "aucun data-anker ni fonction de la Seitenabdeckung ne porte ce renvoi dans le code d'aujourd'hui"
+    },
+    {
+     "ref": "DREHBUCH-14-TAGE.json#2026-11-27/gf/4",
+     "texte": "T11 ④ Le Schwarzes Brett publie un Aushang (cible, pièce jointe) ; « gelesen & verstanden » est demandé et se compte",
+     "preuve": "aucun data-anker ni fonction de la Seitenabdeckung ne porte ce renvoi dans le code d'aujourd'hui"
+    },
+    {
+     "ref": "DREHBUCH-14-TAGE.json#2026-11-27/gf/5",
+     "texte": "T5 ③ La Geschäftsführung DÉCIDE le Vorschuss (genehmigt), avec son motif",
+     "preuve": "aucun data-anker ni fonction de la Seitenabdeckung ne porte ce renvoi dans le code d'aujourd'hui"
+    },
+    {
+     "ref": "DREHBUCH-14-TAGE.json#2026-12-01/gf/6",
+     "texte": "T14 ③ Un droit est RETIRÉ en session vivante : l'action refuse SANS rechargement ; le droit rendu, la même action passe",
+     "preuve": "aucun data-anker ni fonction de la Seitenabdeckung ne porte ce renvoi dans le code d'aujourd'hui"
+    },
+    {
+     "ref": "DREHBUCH-14-TAGE.json#2026-12-06/gf/0",
+     "texte": "T11 ⑤ La Notation et la Schuldfrage sont posées sur un fait du lauf, avec la Stellungnahme de l'intéressé",
+     "preuve": "aucun data-anker ni fonction de la Seitenabdeckung ne porte ce renvoi dans le code d'aujourd'hui"
+    },
+    {
+     "ref": "DREHBUCH-14-TAGE.json#2026-12-07/gf/12",
+     "texte": "EXPÉRIENCE · les écrans de ce profil sont mesurés à TROIS réglages, par les instruments de la maison et jamais à l'œil : téléphone vertical à 375 px, mode sombre (prefers-color-scheme), police au cran 140 %. La règle : aucun défilement horizontal de la page, aucun texte coupé ni chevauchant, aucune hauteur qui suit les données sans borne, chaque panneau défile dans son cadre avec son en-tête hors du défilement, et le menu reste tenu au cran 140 %",
+     "preuve": "aucun data-anker ni fonction de la Seitenabdeckung ne porte ce renvoi dans le code d'aujourd'hui"
+    },
+    {
+     "ref": "DREHBUCH-14-TAGE.json#2026-12-09/gf/0",
+     "texte": "CLOCHES · ce profil relit les cloches que les maillons de chaîne lui ont envoyées (T10 4, T5 2) : chacune est ARRIVÉE, elle nomme son objet, elle s'ouvre sur lui, et elle se retire une fois lue. Une cloche attendue qui manque est un défaut, et une cloche arrivée chez le mauvais profil aussi",
      "preuve": "aucun data-anker ni fonction de la Seitenabdeckung ne porte ce renvoi dans le code d'aujourd'hui"
     }
    ],
