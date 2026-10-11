@@ -87,6 +87,34 @@
    "text": "Administrator ouvre l'écran « Baustellen-Postfach » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-05|k10-unterkunft-bilanz#deckung",
+   "tag": "2026-12-05",
+   "uhr": "2026-12-05T09:54",
+   "akteur": {
+    "profil": "unterkunft",
+    "konto": "p-rolle-unterkunft"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#unterkunft/menue/bilanz",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "unterkunft",
+     "schirm": "bilanz",
+     "anker": "bilanz"
+    }
+   ],
+   "deckt": [
+    "ansicht:bilanz"
+   ],
+   "kontrollen": [],
+   "text": "Unterkunft ouvre l'écran « Wochenbilanz » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
    "id": "2026-12-05|k10-teamleiter-quartal#deckung",
    "tag": "2026-12-05",
    "uhr": "2026-12-05T10:30",

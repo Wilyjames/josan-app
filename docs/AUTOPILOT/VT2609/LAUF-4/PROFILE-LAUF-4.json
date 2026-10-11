@@ -1,5 +1,5 @@
 {
- "erzeugt": "2026-10-11T22:34:41.380Z",
+ "erzeugt": "2026-10-11T22:34:51.668Z",
  "fenster": {
   "von": "2026-11-26",
   "bis": "2026-12-16"
@@ -15660,6 +15660,594 @@
      "befund": "sageRefus ne sait dire que « archiviert » ou « nurLesen » : un refus fensterAbgelaufen ou nichtMeins (src/modules/chat/logic.js:746-751) s'affiche avec le mot Nur-Ansicht."
     }
    ]
+  },
+  "unterkunft": {
+   "drole": "unterkunft",
+   "konto": "p-rolle-unterkunft",
+   "label": "Unterkunft",
+   "start": "lage",
+   "metier": "unterkunft",
+   "menue": [
+    {
+     "view": "lage",
+     "label": "Lage",
+     "gruppe": "SMART",
+     "v3": [],
+     "deckung": [
+      "2026-11-30|k10-unterkunft-lage#deckung"
+     ]
+    },
+    {
+     "view": "assistent",
+     "label": "Josan-Assistent",
+     "gruppe": "SMART",
+     "v3": [],
+     "deckung": [
+      "2026-12-01|k10-unterkunft-assistent#deckung"
+     ]
+    },
+    {
+     "view": "monat",
+     "label": "Monat & Statistik",
+     "gruppe": "STEUERUNG",
+     "v3": [],
+     "deckung": [
+      "2026-12-02|k10-unterkunft-monat#deckung"
+     ]
+    },
+    {
+     "view": "plan",
+     "label": "Wochenplan",
+     "gruppe": "PLANUNG",
+     "v3": [],
+     "deckung": [
+      "2026-12-03|k10-unterkunft-plan#deckung"
+     ]
+    },
+    {
+     "view": "quartal",
+     "label": "Wochen-Übersicht",
+     "gruppe": "PLANUNG",
+     "v3": [],
+     "deckung": [
+      "2026-12-04|k10-unterkunft-quartal#deckung"
+     ]
+    },
+    {
+     "view": "bilanz",
+     "label": "Wochenbilanz",
+     "gruppe": "PLANUNG",
+     "v3": [],
+     "deckung": [
+      "2026-12-05|k10-unterkunft-bilanz#deckung"
+     ]
+    },
+    {
+     "view": "postfach",
+     "label": "Baustellen-Postfach",
+     "gruppe": "PLANUNG",
+     "v3": [],
+     "deckung": [
+      "2026-12-06|k10-unterkunft-postfach#deckung"
+     ]
+    },
+    {
+     "view": "datencenter",
+     "label": "Datencenter",
+     "gruppe": "PLANUNG",
+     "v3": [],
+     "deckung": [
+      "2026-12-07|k10-unterkunft-datencenter#deckung"
+     ]
+    },
+    {
+     "view": "msgs",
+     "label": "Mitteilungen",
+     "gruppe": "KOMMUNIKATION",
+     "v3": [],
+     "deckung": [
+      "2026-12-08|k10-unterkunft-msgs#deckung"
+     ]
+    },
+    {
+     "view": "abwesenheiten",
+     "label": "Abwesenheiten",
+     "gruppe": "KOMMUNIKATION",
+     "v3": [],
+     "deckung": [
+      "2026-12-09|k10-unterkunft-abwesenheiten#deckung"
+     ]
+    },
+    {
+     "view": "todos",
+     "label": "Meine Aufgaben",
+     "gruppe": "MEINE AUFGABEN",
+     "v3": [],
+     "deckung": [
+      "2026-12-10|k10-unterkunft-todos#deckung"
+     ]
+    },
+    {
+     "view": "unterkunft",
+     "label": "Unterkunft",
+     "gruppe": "UNTERKUNFT & FAHRTEN",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-27/unterkunft/0"
+     ],
+     "deckung": []
+    },
+    {
+     "view": "fahrgemeinschaft",
+     "label": "Fahrgemeinschaft",
+     "gruppe": "UNTERKUNFT & FAHRTEN",
+     "v3": [],
+     "deckung": [
+      "2026-12-11|k10-unterkunft-fahrgemeinschaft#deckung"
+     ]
+    },
+    {
+     "view": "abweichungen",
+     "label": "Abweichungen & Maßnahmen",
+     "gruppe": "QUALITÄT",
+     "v3": [],
+     "deckung": [
+      "2026-12-12|k10-unterkunft-abweichungen#deckung"
+     ]
+    },
+    {
+     "view": "dokumentation",
+     "label": "Dokumentation",
+     "gruppe": "PROTOKOLL",
+     "v3": [],
+     "deckung": [
+      "2026-12-13|k10-unterkunft-dokumentation#deckung"
+     ]
+    },
+    {
+     "view": "konto",
+     "label": "Mein Konto",
+     "gruppe": "TEAM",
+     "v3": [],
+     "deckung": [
+      "2026-12-14|k10-unterkunft-konto#deckung"
+     ]
+    },
+    {
+     "view": "showroom",
+     "label": "Showroom",
+     "gruppe": "TEAM",
+     "v3": [],
+     "deckung": [
+      "2026-12-15|k10-unterkunft-showroom#deckung"
+     ]
+    }
+   ],
+   "ohneMenue": [],
+   "tore": {
+    "offen": 98,
+    "zu": 385,
+    "ohneWache": 19,
+    "unaufgeloest": 0
+   },
+   "funktionen": [
+    {
+     "szenario": "BE|unterkunft|unterkunft-anlegen",
+     "funktion": "Unterkünfte › + (Unterkunft anlegen)",
+     "result": "PASS",
+     "anker": "unterkunft-anlegen",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|unterkunft|unterkunft-aendern",
+     "funktion": "Unterkünfte › ✏️ Ändern",
+     "result": "PASS",
+     "anker": "unterkunft-aendern",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|unterkunft|unterkunft-loeschen",
+     "funktion": "Unterkünfte › 🗑 Löschen",
+     "result": "PASS",
+     "anker": "unterkunft-loeschen",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|unterkunft|unterkunft-einquartieren",
+     "funktion": "Unterkünfte › + einquartieren (loger une équipe)",
+     "result": "PASS",
+     "anker": "unterkunft-einquartieren",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|unterkunft|unterkunft-belegung-datum",
+     "funktion": "Unterkünfte › champs von/bis d'une Belegung (déplacer un séjour)",
+     "result": "PASS",
+     "anker": "unterkunft-belegung-datum",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|unterkunft|unterkunft-auszieht-heute",
+     "funktion": "Unterkünfte › ↩ auszieht heute (freigeben)",
+     "result": "PASS",
+     "anker": "unterkunft-auszieht-heute",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|unterkunft|unterkunft-auszug-zuruecknehmen",
+     "funktion": "Unterkünfte › ↺ Auszug zurücknehmen",
+     "result": "PASS",
+     "anker": "unterkunft-auszug-zuruecknehmen",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|unterkunft|unterkunft-zahlung-erfassen-legacy",
+     "funktion": "Unterkünfte › 💶 Zahlung erfassen (encaissement rapide)",
+     "result": "PASS",
+     "anker": "unterkunft-zahlung-erfassen-legacy",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|unterkunft|unterkunft-zahlung-loeschen-legacy",
+     "funktion": "Unterkünfte › × (Zahlung löschen, legacy)",
+     "result": "PASS",
+     "anker": "unterkunft-zahlung-loeschen-legacy",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|unterkunft|unterkunft-zuordnung-anlegen",
+     "funktion": "Baustellen › + Zuordnung anlegen",
+     "result": "PASS",
+     "anker": "unterkunft-zuordnung-anlegen",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|unterkunft|unterkunft-zuordnung-beenden",
+     "funktion": "Baustellen › ⏹ Zuordnung beenden",
+     "result": "PASS",
+     "anker": "unterkunft-zuordnung-beenden",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|unterkunft|unterkunft-zuordnung-wieder-oeffnen",
+     "funktion": "Baustellen › ↺ Zuordnung wieder öffnen (Beendete Zuordnungen)",
+     "result": "PASS",
+     "anker": "unterkunft-zuordnung-wieder-oeffnen",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|unterkunft|unterkunft-vertrag-anlegen",
+     "funktion": "Verträge › + Vertrag anlegen",
+     "result": "PASS",
+     "anker": "unterkunft-vertrag-anlegen",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|unterkunft|unterkunft-vertrag-beenden",
+     "funktion": "Verträge › ⏹ Vertrag beenden",
+     "result": "PASS",
+     "anker": "unterkunft-vertrag-beenden",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|unterkunft|unterkunft-vertrag-wieder-oeffnen",
+     "funktion": "Verträge › ↺ Vertrag wieder öffnen",
+     "result": "PASS",
+     "anker": "unterkunft-vertrag-wieder-oeffnen",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|unterkunft|unterkunft-zahlung-korrigieren",
+     "funktion": "Verträge › Gezahlten Betrag korrigieren",
+     "result": "PASS",
+     "anker": "unterkunft-zahlung-korrigieren",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|unterkunft|unterkunft-faelligkeit-loeschen",
+     "funktion": "Verträge › 🗑 Fälligkeit löschen",
+     "result": "PASS",
+     "anker": "unterkunft-faelligkeit-loeschen",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|unterkunft|unterkunft-regeln",
+     "funktion": "Verträge › Regeln einstellen",
+     "result": "PASS",
+     "anker": "unterkunft-regeln",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|unterkunft|unterkunft-schwarzes-brett",
+     "funktion": "Mitteilungen › Schwarzes Brett — Veröffentlichen",
+     "result": "PASS",
+     "anker": "unterkunft-schwarzes-brett",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|unterkunft|unterkunft-msgs",
+     "funktion": "Mitteilungen › fils « Allgemein » et « Problem »",
+     "result": "PASS",
+     "anker": "unterkunft-msgs",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "U|unterkunft-entscheidung|ue-r1",
+     "funktion": "Unterkunft-Entscheidung — le logement se décide avec sa formule, sa source, son économie et son urgence, et rien ne se réserve tout seul (update 13) › Un cas de logement montre sa formule, sa source, son économie et son urgence, et dit ce qu'il n'a pas mesuré",
+     "result": "PASS",
+     "anker": "ue-r1",
+     "schirm": "unterkunft-entscheidung",
+     "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx"
+    },
+    {
+     "szenario": "U|unterkunft-entscheidung|ue-r2",
+     "funktion": "Unterkunft-Entscheidung — le logement se décide avec sa formule, sa source, son économie et son urgence, et rien ne se réserve tout seul (update 13) › Rien ne se réserve tout seul : la décision se tient avec sa raison, se reprend avec un motif, et une offre externe ne fabrique pas de maison",
+     "result": "PASS",
+     "anker": "ue-r2",
+     "schirm": "unterkunft-entscheidung",
+     "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx"
+    },
+    {
+     "szenario": "U|unterkunft-uebersicht|uu-r1",
+     "funktion": "Unterkunft-Übersicht — les quatre chiffres qui commandent, ce qui coûte pour rien, et les occupations à relancer › Les quatre chiffres-clés se lisent, et aucun ne cache ce qu'il additionne",
+     "result": "PASS",
+     "anker": "uu-r1",
+     "schirm": "unterkunft-uebersicht",
+     "datei": "src/modules/unterkunft/components/UnterkunftUebersicht.jsx"
+    },
+    {
+     "szenario": "U|unterkunft-uebersicht|uu-r2",
+     "funktion": "Unterkunft-Übersicht — les quatre chiffres qui commandent, ce qui coûte pour rien, et les occupations à relancer › Un parc vide le DIT, et les trois panneaux n'apparaissent que s'ils ont un objet",
+     "result": "PASS",
+     "anker": "uu-r2",
+     "schirm": "unterkunft-uebersicht",
+     "datei": "src/modules/unterkunft/components/UnterkunftUebersicht.jsx"
+    },
+    {
+     "szenario": "U|unterkunft-uebersicht|uu-r3",
+     "funktion": "Unterkunft-Übersicht — les quatre chiffres qui commandent, ce qui coûte pour rien, et les occupations à relancer › Une ligne d'alerte est une PORTE, et une ligne qui ne mène nulle part n'en a pas l'air",
+     "result": "PASS",
+     "anker": "uu-r3",
+     "schirm": "unterkunft-uebersicht",
+     "datei": "src/modules/unterkunft/components/UnterkunftUebersicht.jsx"
+    },
+    {
+     "szenario": "U|unterkunft-uebersicht|uu-r4",
+     "funktion": "Unterkunft-Übersicht — les quatre chiffres qui commandent, ce qui coûte pour rien, et les occupations à relancer › « Noch aktuell » est une QUESTION, pas une résiliation, et un lit libre ne demande rien",
+     "result": "PASS",
+     "anker": "uu-r4",
+     "schirm": "unterkunft-uebersicht",
+     "datei": "src/modules/unterkunft/components/UnterkunftUebersicht.jsx"
+    },
+    {
+     "szenario": "U|unterkunft-haeuser|uh-r1",
+     "funktion": "Unterkünfte — la carte de chaque logement, son contrat, son occupation et son loyer, et la porte de création › Une carte dit le prix de SON contrat et la période du MÊME contrat",
+     "result": "PASS",
+     "anker": "uh-r1",
+     "schirm": "unterkunft-haeuser",
+     "datei": "src/modules/unterkunft/components/UnterkunftHaeuser.jsx"
+    },
+    {
+     "szenario": "U|unterkunft-haeuser|uh-r2",
+     "funktion": "Unterkünfte — la carte de chaque logement, son contrat, son occupation et son loyer, et la porte de création › Créer un logement est une écriture, et l'état vide a une forme",
+     "result": "PASS",
+     "anker": "uh-r2",
+     "schirm": "unterkunft-haeuser",
+     "datei": "src/modules/unterkunft/components/UnterkunftHaeuser.jsx"
+    },
+    {
+     "szenario": "U|unterkunft-haeuser|uh-r3",
+     "funktion": "Unterkünfte — la carte de chaque logement, son contrat, son occupation et son loyer, et la porte de création › Ce qu'on peut saisir, on peut le corriger — et seuls les champs CHANGÉS partent",
+     "result": "PASS",
+     "anker": "uh-r3",
+     "schirm": "unterkunft-haeuser",
+     "datei": "src/modules/unterkunft/components/UnterkunftHaeuser.jsx"
+    },
+    {
+     "szenario": "U|unterkunft-haeuser|uh-r4",
+     "funktion": "Unterkünfte — la carte de chaque logement, son contrat, son occupation et son loyer, et la porte de création › Loger quelqu'un : le nom s'écrit librement, le double lit AVERTIT et ne refuse pas",
+     "result": "PASS",
+     "anker": "uh-r4",
+     "schirm": "unterkunft-haeuser",
+     "datei": "src/modules/unterkunft/components/UnterkunftHaeuser.jsx"
+    },
+    {
+     "szenario": "U|unterkunft-haeuser|uh-r5",
+     "funktion": "Unterkünfte — la carte de chaque logement, son contrat, son occupation et son loyer, et la porte de création › Un paiement propose le RESTE du mois, jamais le loyer entier, et zéro est un message",
+     "result": "PASS",
+     "anker": "uh-r5",
+     "schirm": "unterkunft-haeuser",
+     "datei": "src/modules/unterkunft/components/UnterkunftHaeuser.jsx"
+    },
+    {
+     "szenario": "U|unterkunft-haeuser|uh-r6",
+     "funktion": "Unterkünfte — la carte de chaque logement, son contrat, son occupation et son loyer, et la porte de création › La distance se calcule, et un calcul qui échoue dit pourquoi",
+     "result": "PASS",
+     "anker": "uh-r6",
+     "schirm": "unterkunft-haeuser",
+     "datei": "src/modules/unterkunft/components/UnterkunftHaeuser.jsx"
+    },
+    {
+     "szenario": "U|unterkunft-haeuser|uh-r7",
+     "funktion": "Unterkünfte — la carte de chaque logement, son contrat, son occupation et son loyer, et la porte de création › Le statut se DÉCIDE, et « Voll » se reconnaît tout seul",
+     "result": "PASS",
+     "anker": "uh-r7",
+     "schirm": "unterkunft-haeuser",
+     "datei": "src/modules/unterkunft/components/UnterkunftHaeuser.jsx"
+    },
+    {
+     "szenario": "U|unterkunft-haeuser|uh-r8",
+     "funktion": "Unterkünfte — la carte de chaque logement, son contrat, son occupation et son loyer, et la porte de création › Supprimer nomme la maison, exige le mot, et ne ment pas sur ce qui part",
+     "result": "PASS",
+     "anker": "uh-r8",
+     "schirm": "unterkunft-haeuser",
+     "datei": "src/modules/unterkunft/components/UnterkunftHaeuser.jsx"
+    }
+   ],
+   "aufgaben": [
+    {
+     "id": "unterkunft:monat:couverture-unterkunft-haeuser-8-fonction-s-d",
+     "takt": "monat",
+     "titel": "Couverture · unterkunft-haeuser : 8 fonction(s) de l'app jouées PAR LEUR ANCRE — Une carte dit le prix de SON contrat et la période du MÊME contrat [uh-r1] ; Créer un logement est une écriture, et l'état vide a une forme",
+     "beleg": "src/modules/unterkunft/components/UnterkunftHaeuser.jsx Seitenabdeckung:uh-r1",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-26/unterkunft/0"
+     ]
+    },
+    {
+     "id": "unterkunft:tag:couverture-unterkunft-uebersicht-4-fonction-",
+     "takt": "tag",
+     "titel": "Couverture · unterkunft-uebersicht : 4 fonction(s) de l'app jouées PAR LEUR ANCRE — Les quatre chiffres-clés se lisent, et aucun ne cache ce qu'il additionne [uu-r1] ; Un parc vide le DIT, et les trois panneaux n'apparai",
+     "beleg": "src/modules/unterkunft/components/UnterkunftUebersicht.jsx Seitenabdeckung:uu-r1",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-27/unterkunft/2"
+     ]
+    },
+    {
+     "id": "unterkunft:tag:couverture-baustellen-3-fonction-s-de-l-app-",
+     "takt": "tag",
+     "titel": "Couverture · Baustellen : 3 fonction(s) de l'app jouées PAR LEUR ANCRE — + Zuordnung anlegen [unterkunft-zuordnung-anlegen] ; ⏹ Zuordnung beenden [unterkunft-zuordnung-beenden] ; ↺ Zuordnung wieder öffnen (Beendete Zuord",
+     "beleg": "Seitenabdeckung:unterkunft-zuordnung-anlegen",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-28/unterkunft/0"
+     ]
+    },
+    {
+     "id": "unterkunft:tag:couverture-unterkunfte-1-2-8-fonction-s-de-l",
+     "takt": "tag",
+     "titel": "Couverture · Unterkünfte (1/2) : 8 fonction(s) de l'app jouées PAR LEUR ANCRE — + (Unterkunft anlegen) [unterkunft-anlegen] ; ✏️ Ändern [unterkunft-aendern] ; 🗑 Löschen [unterkunft-loeschen] ; + einquartieren (loger une",
+     "beleg": "Seitenabdeckung:unterkunft-anlegen",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-28/unterkunft/1"
+     ]
+    },
+    {
+     "id": "unterkunft:tag:couverture-mitteilungen-2-fonction-s-de-l-ap",
+     "takt": "tag",
+     "titel": "Couverture · Mitteilungen : 2 fonction(s) de l'app jouées PAR LEUR ANCRE — Schwarzes Brett — Veröffentlichen [unterkunft-schwarzes-brett] ; fils « Allgemein » et « Problem » [unterkunft-msgs]",
+     "beleg": "Seitenabdeckung:unterkunft-schwarzes-brett",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-29/unterkunft/0"
+     ]
+    },
+    {
+     "id": "unterkunft:tag:couverture-unterkunfte-2-2-1-fonction-s-de-l",
+     "takt": "tag",
+     "titel": "Couverture · Unterkünfte (2/2) : 1 fonction(s) de l'app jouées PAR LEUR ANCRE — × (Zahlung löschen, legacy) [unterkunft-zahlung-loeschen-legacy]",
+     "beleg": "Seitenabdeckung:unterkunft-zahlung-loeschen-legacy",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-29/unterkunft/1"
+     ]
+    },
+    {
+     "id": "unterkunft:tag:couverture-unterkunft-entscheidung-2-fonctio",
+     "takt": "tag",
+     "titel": "Couverture · unterkunft-entscheidung : 2 fonction(s) de l'app jouées PAR LEUR ANCRE — Un cas de logement montre sa formule, sa source, son économie et son urgence, et dit ce qu'il n'a pas mesuré [ue-r1] ; Rien ne se rése",
+     "beleg": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx Seitenabdeckung:ue-r1",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-30/unterkunft/0"
+     ]
+    },
+    {
+     "id": "unterkunft:tag:couverture-vertrage-6-fonction-s-de-l-app-jo",
+     "takt": "tag",
+     "titel": "Couverture · Verträge : 6 fonction(s) de l'app jouées PAR LEUR ANCRE — + Vertrag anlegen [unterkunft-vertrag-anlegen] ; ⏹ Vertrag beenden [unterkunft-vertrag-beenden] ; ↺ Vertrag wieder öffnen [unterkunft-vertrag-wieder-",
+     "beleg": "Seitenabdeckung:unterkunft-vertrag-anlegen",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-30/unterkunft/1"
+     ]
+    },
+    {
+     "id": "unterkunft:tag:t3-l-unterkunft-entscheidung-compare-la-rout",
+     "takt": "tag",
+     "titel": "T3 ⑧ L'Unterkunft-Entscheidung compare la route tous les jours à un lit sur place : formule, source, économie, urgence ; les seuils 150 € / 2 jours et 400 € / 5 jours se lisent en clair, et le temps de volant n'est PAS c",
+     "beleg": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:467",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-12-01/unterkunft/0"
+     ]
+    }
+   ],
+   "nichtGetragen": [
+    {
+     "ref": "DREHBUCH-14-TAGE.json#2026-11-27/unterkunft/0",
+     "texte": "T9 ① L'Unterkunft-Übersicht rend les quatre logements et leurs dix lits occupés au J0, avec leurs cartes",
+     "preuve": "aucun data-anker ni fonction de la Seitenabdeckung ne porte ce renvoi dans le code d'aujourd'hui"
+    },
+    {
+     "ref": "DREHBUCH-14-TAGE.json#2026-11-27/unterkunft/1",
+     "texte": "T9 ② « Entfernung berechnen » fait le relevé de distance, et le relevé S'ENREGISTRE (il ne vit plus dans l'état du composant)",
+     "preuve": "aucun data-anker ni fonction de la Seitenabdeckung ne porte ce renvoi dans le code d'aujourd'hui"
+    },
+    {
+     "ref": "DREHBUCH-14-TAGE.json#2026-12-01/unterkunft/1",
+     "texte": "T9 ④ La décision prise, un VERTRAG est posé pour le reste du mois ; une Unterkunft déjà utilisée près du chantier est proposée en premier avec son prix connu et sa source",
+     "preuve": "aucun data-anker ni fonction de la Seitenabdeckung ne porte ce renvoi dans le code d'aujourd'hui"
+    },
+    {
+     "ref": "DREHBUCH-14-TAGE.json#2026-12-01/unterkunft/2",
+     "texte": "T9 ⑤ Une Belegung en double sur le même lit AVERTIT, et ne s'écrit pas en silence",
+     "preuve": "aucun data-anker ni fonction de la Seitenabdeckung ne porte ce renvoi dans le code d'aujourd'hui"
+    },
+    {
+     "ref": "DREHBUCH-14-TAGE.json#2026-12-01/unterkunft/3",
+     "texte": "T9 ⑥ La Prüfung de l'Unterkunft-Entscheidung tourne TOUTE SEULE en arrière-plan (Wächter) : l'alerte est là sans que personne ait ouvert l'écran, et c'est le Wächter qui l'a posée, pas le rendu",
+     "preuve": "aucun data-anker ni fonction de la Seitenabdeckung ne porte ce renvoi dans le code d'aujourd'hui"
+    },
+    {
+     "ref": "DREHBUCH-14-TAGE.json#2026-12-03/unterkunft/0",
+     "texte": "T8 ⑥ La Monatssperre de l'Unterkunft est posée ; une Zahlung de novembre refuse avec son motif",
+     "preuve": "aucun data-anker ni fonction de la Seitenabdeckung ne porte ce renvoi dans le code d'aujourd'hui"
+    },
+    {
+     "ref": "DREHBUCH-14-TAGE.json#2026-12-07/unterkunft/0",
+     "texte": "T9 ⑧ L'Auszug est posé, puis repris (Auszug zurücknehmen) ; l'économie RÉELLE se compare à l'économie prévue, et jamais « −0 »",
+     "preuve": "aucun data-anker ni fonction de la Seitenabdeckung ne porte ce renvoi dans le code d'aujourd'hui"
+    },
+    {
+     "ref": "DREHBUCH-14-TAGE.json#2026-12-07/unterkunft/1",
+     "texte": "EXPÉRIENCE · les écrans de ce profil sont mesurés à TROIS réglages, par les instruments de la maison et jamais à l'œil : téléphone vertical à 375 px, mode sombre (prefers-color-scheme), police au cran 140 %. La règle : aucun défilement horizontal de la page, aucun texte coupé ni chevauchant, aucune hauteur qui suit les données sans borne, chaque panneau défile dans son cadre avec son en-tête hors du défilement, et le menu reste tenu au cran 140 %",
+     "preuve": "aucun data-anker ni fonction de la Seitenabdeckung ne porte ce renvoi dans le code d'aujourd'hui"
+    },
+    {
+     "ref": "DREHBUCH-14-TAGE.json#2026-12-08/unterkunft/1",
+     "texte": "T9 ⑨ La Zahlung du reste du mois est saisie : Teilzahlung, Restbetrag, correction et suppression ; le Leerstand se lit à part",
+     "preuve": "aucun data-anker ni fonction de la Seitenabdeckung ne porte ce renvoi dans le code d'aujourd'hui"
+    },
+    {
+     "ref": "DREHBUCH-14-TAGE.json#2026-12-09/unterkunft/0",
+     "texte": "CLOCHES · ce profil relit les cloches que les maillons de chaîne lui ont envoyées (T3 7) : chacune est ARRIVÉE, elle nomme son objet, elle s'ouvre sur lui, et elle se retire une fois lue. Une cloche attendue qui manque est un défaut, et une cloche arrivée chez le mauvais profil aussi",
+     "preuve": "aucun data-anker ni fonction de la Seitenabdeckung ne porte ce renvoi dans le code d'aujourd'hui"
+    }
+   ],
+   "zuErledigen": {
+    "boitesVues": [
+     "postfach",
+     "todos",
+     "msgs"
+    ],
+    "coquilleCommune": false,
+    "note": "Pas de Postfach commun par profil (KONZEPT-POSTFACH-PRO-PROFIL-2026-10-09.md) ; seules des boîtes ponctuelles existent, listées dans boitesVues."
+   },
+   "fehlerDerApp": []
   }
  }
 }

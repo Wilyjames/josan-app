@@ -146,6 +146,34 @@
    "text": "Administrator ouvre l'écran « Durchführung » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-11|k10-unterkunft-fahrgemeinschaft#deckung",
+   "tag": "2026-12-11",
+   "uhr": "2026-12-11T10:30",
+   "akteur": {
+    "profil": "unterkunft",
+    "konto": "p-rolle-unterkunft"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#unterkunft/menue/fahrgemeinschaft",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "unterkunft",
+     "schirm": "fahrgemeinschaft",
+     "anker": "fahrgemeinschaft"
+    }
+   ],
+   "deckt": [
+    "ansicht:fahrgemeinschaft"
+   ],
+   "kontrollen": [],
+   "text": "Unterkunft ouvre l'écran « Fahrgemeinschaft » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
    "id": "2026-12-11|k10-teamleiter-matverfolgung#deckung",
    "tag": "2026-12-11",
    "uhr": "2026-12-11T11:06",

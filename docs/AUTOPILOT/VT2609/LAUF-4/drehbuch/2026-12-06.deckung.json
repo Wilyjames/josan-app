@@ -87,6 +87,34 @@
    "text": "Administrator ouvre l'écran « Kraftstoff » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-06|k10-unterkunft-postfach#deckung",
+   "tag": "2026-12-06",
+   "uhr": "2026-12-06T10:00",
+   "akteur": {
+    "profil": "unterkunft",
+    "konto": "p-rolle-unterkunft"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#unterkunft/menue/postfach",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "unterkunft",
+     "schirm": "postfach",
+     "anker": "postfach"
+    }
+   ],
+   "deckt": [
+    "ansicht:postfach"
+   ],
+   "kontrollen": [],
+   "text": "Unterkunft ouvre l'écran « Baustellen-Postfach » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
    "id": "2026-12-06|k10-teamleiter-bilanz#deckung",
    "tag": "2026-12-06",
    "uhr": "2026-12-06T10:36",

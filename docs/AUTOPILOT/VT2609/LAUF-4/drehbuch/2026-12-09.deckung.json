@@ -146,6 +146,34 @@
    "text": "Administrator ouvre l'écran « Notation & Stellungnahme » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-09|k10-unterkunft-abwesenheiten#deckung",
+   "tag": "2026-12-09",
+   "uhr": "2026-12-09T10:18",
+   "akteur": {
+    "profil": "unterkunft",
+    "konto": "p-rolle-unterkunft"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#unterkunft/menue/abwesenheiten",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "unterkunft",
+     "schirm": "abwesenheiten",
+     "anker": "abwesenheiten"
+    }
+   ],
+   "deckt": [
+    "ansicht:abwesenheiten"
+   ],
+   "kontrollen": [],
+   "text": "Unterkunft ouvre l'écran « Abwesenheiten » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
    "id": "2026-12-09|k10-teamleiter-fuel#deckung",
    "tag": "2026-12-09",
    "uhr": "2026-12-09T10:54",

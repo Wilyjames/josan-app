@@ -115,6 +115,34 @@
    "text": "Administrator ouvre l'écran « Material-QR » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-07|k10-unterkunft-datencenter#deckung",
+   "tag": "2026-12-07",
+   "uhr": "2026-12-07T10:06",
+   "akteur": {
+    "profil": "unterkunft",
+    "konto": "p-rolle-unterkunft"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#unterkunft/menue/datencenter",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "unterkunft",
+     "schirm": "datencenter",
+     "anker": "datencenter"
+    }
+   ],
+   "deckt": [
+    "ansicht:datencenter"
+   ],
+   "kontrollen": [],
+   "text": "Unterkunft ouvre l'écran « Datencenter » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
    "id": "2026-12-07|k10-teamleiter-postfach#deckung",
    "tag": "2026-12-07",
    "uhr": "2026-12-07T10:42",

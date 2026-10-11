@@ -59,6 +59,34 @@
    "text": "Administrator ouvre l'écran « Kosten-Zuordnung » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-02|k10-unterkunft-monat#deckung",
+   "tag": "2026-12-02",
+   "uhr": "2026-12-02T09:36",
+   "akteur": {
+    "profil": "unterkunft",
+    "konto": "p-rolle-unterkunft"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#unterkunft/menue/monat",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "unterkunft",
+     "schirm": "monat",
+     "anker": "monat"
+    }
+   ],
+   "deckt": [
+    "ansicht:monat"
+   ],
+   "kontrollen": [],
+   "text": "Unterkunft ouvre l'écran « Monat & Statistik » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
    "id": "2026-12-02|k10-teamleiter-finanzen#deckung",
    "tag": "2026-12-02",
    "uhr": "2026-12-02T10:12",
