@@ -1,0 +1,286 @@
+// ============================================================
+//  LAUF 4 · LE COMPARATEUR (Wortlaut 540, concept §4.3).
+//
+//  Concept : docs/KONZEPT-VOLLUNTERNEHMENSTEST-LAUF-4-2026-10-11.md, §4.3.
+//  Pour chaque geste d'un jour, il met côte à côte trois témoins :
+//    · l'ORACLE  : `erwartet` du geste (ergebnis, motif, werte) et, quand une
+//                  valeur cite `orakel`, le nombre lu à ce chemin dans le
+//                  fichier d'oracle (src/__tests__/vt2609/welt/orakel.json
+//                  par défaut, ou celui que le lot de l'oracle désigne) ;
+//    · le BANC   : la ligne du geste dans BEWEIS-BANC-<jour>.jsonl, écrite
+//                  par le joueur du banc (scripts/v10/lauf4/banc/) ;
+//    · l'ÉCRAN   : la ligne du geste dans BEWEIS-<jour>.jsonl, au format du
+//                  LAUF 2 (docs/AUTOPILOT/VT2609/PROBE/LAUF-2-2026-09-11/ :
+//                  id, statut PASS|FAIL|BLOCKED|OHNE|FREI, grund, lu,
+//                  assertions…), plus ce que le joueur d'écran du LAUF 4 y
+//                  ajoute quand il le sait : `ergebnis` (ok|refus de l'action
+//                  à l'écran), `basis` ({ ergebnis } de l'essai par la base
+//                  avec la session du profil), `werte` ([{ was, wert }]) et
+//                  `ursache` (session|ecran|couche|outil|monde).
+//  Il classe chaque geste PASS, A, B, C, I ou M (tableau du §4.3) et écrit
+//  VERGLEICH-<jour>.json. Un geste qu'un des deux joueurs n'a pas encore
+//  joué n'est pas classé : il reste OFFEN, avec le côté qui manque. Un
+//  OFFEN n'est jamais un PASS.
+//
+//  L'ORACLE NE SE CORRIGE JAMAIS pour faire passer un geste (§4.3) : ce
+//  module ne lit l'oracle qu'en lecture et n'écrit que VERGLEICH-<jour>.json.
+//  Pur : ni app, ni réseau, ni base.
+//
+//  Usage :
+//    node scripts/v10/lauf4/vergleich.mjs --tag 2026-11-26
+//         [--drehbuch <dossier>] [--banc <fichier>] [--ecran <fichier>]
+//         [--orakel <fichier>] [--aus <dossier>]
+//  Sortie 0 si aucun geste n'est en A, B, C, I ou M ; 1 sinon ; 2 si une
+//  entrée manque ou est illisible.
+// ============================================================
+import { readFileSync, writeFileSync, existsSync, mkdirSync } from "node:fs";
+import { join, dirname, relative } from "node:path";
+import { fileURLToPath } from "node:url";
+import { liesDrehbuch, RACINE, DREHBUCH_DIR } from "./geste-schema.mjs";
+
+export const LAUF4_DIR = join(RACINE, "docs", "AUTOPILOT", "VT2609", "LAUF-4");
+export const ORAKEL_STANDARD = join(RACINE, "src", "__tests__", "vt2609", "welt", "orakel.json");
+
+/** Les classes du §4.3, dans l'ordre où le comparateur les cherche. */
+export const KLASSEN = Object.freeze({
+  PASS: "Oracle, banc et écran égaux",
+  A: "La logique : le banc diffère de l'oracle (moteur de l'app, ou monde qui ne porte pas ce que l'oracle croit)",
+  B: "L'affichage ou le chemin des tables : le banc égale l'oracle, l'écran lit autre chose",
+  C: "Le serveur : refusé au banc et accepté par la base, ou accepté au banc et refusé par la base",
+  I: "L'outil : la recette n'a pas pu lire, cause nommée",
+  M: "Le monde : il ne porte pas l'objet du geste",
+});
+/** Les états qui ne sont pas une classe : un témoin manque encore. */
+export const OFFEN = "OFFEN";
+
+/** Les statuts d'écran du LAUF 2 qui disent « la recette n'a pas pu lire ». */
+const ECRAN_OUTIL = new Set(["BLOCKED", "OHNE", "FREI"]);
+const URSACHE_OUTIL = new Set(["session", "ecran", "couche", "outil"]);
+
+// ------------------------------------------------------------
+//  Les valeurs : « 300,00 € », « 1.943,72 », 300, « 5,5 h » se comparent.
+// ------------------------------------------------------------
+/** Un nombre lu dans une valeur d'écran ou de banc, ou null si ce n'en est pas un. */
+export function alsZahl(w) {
+  if (typeof w === "number") return Number.isFinite(w) ? w : null;
+  if (typeof w !== "string") return null;
+  const s = w.trim().replace(/−|–|—/g, "-").replace(/\s|€|EUR|h$|Std\.?$/gi, "");
+  if (!/^[+-]?[\d.,]+$/.test(s)) return null;
+  // Format allemand (1.943,72) d'abord, puis le point décimal (1943.72).
+  const de = /,\d{1,2}$/.test(s) || /^\d{1,3}(\.\d{3})+(,\d+)?$/.test(s);
+  const n = Number(de ? s.replace(/\./g, "").replace(",", ".") : s.replace(/,/g, ""));
+  return Number.isFinite(n) ? n : null;
+}
+
+const norm = (w) => String(w == null ? "" : w).normalize("NFC").trim().replace(/\s+/g, " ").toLowerCase();
+
+/** Deux valeurs disent-elles la même chose ? Les nombres au centime, le reste au mot près. */
+export function wertGleich(a, b) {
+  if (a == null || b == null) return a == null && b == null;
+  const x = alsZahl(a); const y = alsZahl(b);
+  if (x !== null && y !== null) return Math.round(x * 100) === Math.round(y * 100);
+  if (typeof a === "object" || typeof b === "object") return JSON.stringify(a) === JSON.stringify(b);
+  return norm(a) === norm(b);
+}
+
+/** Lit `a.b.c` (ou `a/b/c`, ou `a[0]`) dans un objet ; rend { gefunden, wert }. */
+export function pfadLesen(obj, pfad) {
+  const teile = String(pfad || "").replace(/\[(\d+)\]/g, ".$1").split(/[./]/).filter(Boolean);
+  let o = obj;
+  for (const t of teile) {
+    if (o == null || typeof o !== "object" || !(t in o)) return { gefunden: false, wert: undefined };
+    o = o[t];
+  }
+  return { gefunden: teile.length > 0, wert: o };
+}
+
+// ------------------------------------------------------------
+//  Les entrées
+// ------------------------------------------------------------
+/** Une ligne JSON par geste ; rend { zeilen: Map(id → ligne), fehler }. La
+ *  dernière ligne d'un même id gagne : un jour rejoué réécrit son geste. */
+export function liesJsonl(datei) {
+  const zeilen = new Map();
+  const fehler = [];
+  if (!datei || !existsSync(datei)) return { zeilen, fehler, fehlt: true };
+  readFileSync(datei, "utf8").split(/\r?\n/).forEach((l, i) => {
+    if (!l.trim()) return;
+    try {
+      const z = JSON.parse(l);
+      if (!z || !z.id) fehler.push(`${datei}:${i + 1} : ligne sans id`);
+      else zeilen.set(String(z.id), z);
+    } catch (e) { fehler.push(`${datei}:${i + 1} : JSON illisible (${e.message})`); }
+  });
+  return { zeilen, fehler, fehlt: false };
+}
+
+// ------------------------------------------------------------
+//  Le jugement d'un geste
+// ------------------------------------------------------------
+/** Les valeurs attendues, avec ce que l'oracle dit à leur chemin. */
+function orakelWerte(geste, orakel) {
+  const out = [];
+  for (const w of (geste.erwartet && geste.erwartet.werte) || []) {
+    const e = { was: w.was, wert: w.wert !== undefined ? w.wert : null, orakel: w.orakel || null };
+    if (w.orakel && orakel) {
+      const r = pfadLesen(orakel, w.orakel);
+      e.orakelGefunden = r.gefunden;
+      e.orakelWert = r.gefunden ? r.wert : null;
+    }
+    // L'attendu : l'oracle quand il est cité et trouvé, sinon la valeur écrite.
+    e.soll = e.orakelGefunden ? e.orakelWert : e.wert;
+    out.push(e);
+  }
+  return out;
+}
+
+const wertVon = (liste, was) => {
+  const t = (liste || []).find((x) => x && norm(x.was) === norm(was));
+  return t ? { gefunden: true, wert: t.wert !== undefined ? t.wert : t.gelesen } : { gefunden: false, wert: undefined };
+};
+
+/** Le refus vu par l'écran : la base d'abord (l'essai qui tranche, §4.2), puis l'action. */
+function ecranErgebnis(e) {
+  if (e.basis && e.basis.ergebnis) return { ergebnis: e.basis.ergebnis, durch: "basis" };
+  if (e.ergebnis) return { ergebnis: e.ergebnis, durch: "ecran" };
+  return { ergebnis: null, durch: null };
+}
+
+/**
+ * Classe un geste. `banc` et `ecran` sont les lignes des deux BEWEIS (ou
+ * undefined), `orakel` l'objet d'oracle (ou null).
+ * Rend { id, klasse | null, stand, motif, banc, ecran, orakel }.
+ */
+export function vergleicheGeste(geste, banc, ecran, orakel) {
+  const id = geste.id;
+  const soll = (geste.erwartet && geste.erwartet.ergebnis) || null;
+  const werte = orakelWerte(geste, orakel);
+  const r = (klasse, motif, extra = {}) => ({
+    id, klasse, stand: klasse || OFFEN, motif,
+    banc: banc ? { verdict: banc.verdict, ergebnis: banc.ergebnis && banc.ergebnis.erhalten, motif: banc.motif || null } : null,
+    ecran: ecran ? { statut: ecran.statut, ergebnis: ecranErgebnis(ecran).ergebnis, grund: ecran.grund || null } : null,
+    orakel: { ergebnis: soll, werte },
+    ...extra,
+  });
+
+  // ① LE BANC D'ABORD : aucun geste ne se juge à l'écran avant d'avoir été joué au banc (§8).
+  if (!banc) return r(null, "pas de ligne au banc : le geste n'a pas été joué au banc", { fehlt: "banc" });
+  if (banc.verdict === "MONDE") return r("M", `le monde ne porte pas l'objet du geste : ${banc.motif || "objet absent"}`);
+  if (banc.verdict === "NICHT_SPIELBAR")
+    return r(null, `le banc ne sait pas jouer ce geste : ${banc.motif || "sans motif"}`, { fehlt: "banc" });
+  // Le joueur du banc lui-même a cassé (porte introuvable, appel impossible) :
+  // c'est l'outil, du côté du banc, jamais l'app ni l'oracle.
+  if (banc.verdict === "FEHLER") return r("I", `l'outil du banc n'a pas pu jouer le geste : ${banc.motif || "sans motif"}`);
+
+  // ② LE BANC CONTRE L'ORACLE : l'issue, puis chaque valeur citée.
+  const bancIst = banc.ergebnis && banc.ergebnis.erhalten;
+  if (soll && bancIst && soll !== bancIst)
+    return r("A", `l'oracle attend « ${soll} », le banc obtient « ${bancIst} »${banc.ergebnis.motif ? ` (${banc.ergebnis.motif})` : ""}`);
+  for (const w of werte) {
+    if (w.orakel && w.orakelGefunden === false) return r("A", `l'oracle ne porte pas le chemin « ${w.orakel} » cité par « ${w.was} »`);
+    if (w.soll == null) continue;
+    const b = wertVon(banc.werte, w.was);
+    if (!b.gefunden) return r("A", `le banc n'a pas lu « ${w.was} »`);
+    if (!wertGleich(b.wert, w.soll)) return r("A", `« ${w.was} » : oracle ${JSON.stringify(w.soll)}, banc ${JSON.stringify(b.wert)}`);
+  }
+  if (banc.verdict && banc.verdict !== "PASS")
+    return r("A", `le banc juge le geste ${banc.verdict} : ${banc.motif || "sans motif"}`);
+
+  // ③ L'ÉCRAN.
+  if (!ecran) return r(null, "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran", { fehlt: "ecran" });
+  const ursache = ecran.ursache ? String(ecran.ursache).toLowerCase() : null;
+  if (ursache === "monde") return r("M", `l'écran ne trouve pas l'objet dans le monde : ${ecran.grund || ""}`.trim());
+  if (ECRAN_OUTIL.has(ecran.statut) || (ursache && URSACHE_OUTIL.has(ursache)))
+    return r("I", `la recette n'a pas pu lire (${ecran.statut}${ursache ? `, cause ${ursache}` : ""}) : ${ecran.grund || "cause non nommée"}`);
+
+  // ④ LE SERVEUR : le même geste tranché autrement par la base.
+  const ee = ecranErgebnis(ecran);
+  if (bancIst === "refus" && ee.ergebnis === "ok")
+    return r("C", `refusé au banc, accepté à l'écran${ee.durch === "basis" ? " par la base" : ""} : le serveur laisse passer`);
+  if (bancIst === "ok" && ee.ergebnis === "refus")
+    return r("C", `accepté au banc, refusé à l'écran${ee.durch === "basis" ? " par la base" : ""} : le serveur refuse à tort`);
+
+  // ⑤ L'AFFICHAGE : les valeurs que les deux ont lues.
+  for (const w of werte) {
+    const s = wertVon(ecran.werte, w.was);
+    if (!s.gefunden) continue;
+    const b = wertVon(banc.werte, w.was);
+    const ref = b.gefunden ? b.wert : w.soll;
+    if (ref != null && !wertGleich(s.wert, ref))
+      return r("B", `« ${w.was} » : banc ${JSON.stringify(ref)}, écran ${JSON.stringify(s.wert)}`);
+  }
+  if (ecran.statut === "FAIL") return r("B", `l'écran ne relit pas ce que le banc a relu : ${ecran.grund || "sans motif"}`);
+  if (ecran.statut !== "PASS") return r("I", `statut d'écran inconnu « ${ecran.statut} »`);
+  return r("PASS", "oracle, banc et écran égaux");
+}
+
+/** Le jour entier : rend l'objet VERGLEICH (sans l'écrire). */
+export function vergleicheTag({ tag, gesten, banc, ecran, orakel, quellen = {} }) {
+  const eigene = gesten.filter((g) => g && g.tag === tag)
+    .sort((a, b) => (a.uhr < b.uhr ? -1 : a.uhr > b.uhr ? 1 : 0));
+  const zeilen = eigene.map((g) => vergleicheGeste(g, banc.get(g.id), ecran.get(g.id), orakel));
+  const summe = { PASS: 0, A: 0, B: 0, C: 0, I: 0, M: 0, OFFEN: 0 };
+  for (const z of zeilen) summe[z.stand] = (summe[z.stand] || 0) + 1;
+  const ids = new Set(eigene.map((g) => g.id));
+  const fremd = [...banc.keys(), ...ecran.keys()].filter((id) => !ids.has(id) && String(id).startsWith(tag + "|"));
+  return {
+    tag, erzeugt: new Date().toISOString(), quellen,
+    klassen: KLASSEN, summe,
+    offen: summe.A + summe.B + summe.C + summe.I + summe.M,
+    ohneGeste: [...new Set(fremd)].sort(),
+    gesten: zeilen,
+  };
+}
+
+// ------------------------------------------------------------
+//  La ligne de commande
+// ------------------------------------------------------------
+function argumente(argv) {
+  const a = {};
+  for (let i = 0; i < argv.length; i++) if (argv[i].startsWith("--")) a[argv[i].slice(2)] = argv[i + 1], i++;
+  return a;
+}
+
+export function vergleichLaufen(opt) {
+  const tag = opt.tag;
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(String(tag || ""))) throw new Error("--tag AAAA-MM-JJ est obligatoire");
+  const dreh = opt.drehbuch || DREHBUCH_DIR;
+  const aus = opt.aus || LAUF4_DIR;
+  const bancDatei = opt.banc || join(LAUF4_DIR, `BEWEIS-BANC-${tag}.jsonl`);
+  const ecranDatei = opt.ecran || join(LAUF4_DIR, `BEWEIS-${tag}.jsonl`);
+  const orakelDatei = opt.orakel || ORAKEL_STANDARD;
+  const { gesten, fehler } = liesDrehbuch(dreh);
+  if (fehler.length) throw new Error(`Drehbuch non conforme (${fehler.length} faute(s)) : ${fehler.slice(0, 3).join(" ; ")}`);
+  const banc = liesJsonl(bancDatei);
+  const ecran = liesJsonl(ecranDatei);
+  const lese = [...banc.fehler, ...ecran.fehler];
+  if (lese.length) throw new Error(lese.join(" ; "));
+  const orakel = existsSync(orakelDatei) ? JSON.parse(readFileSync(orakelDatei, "utf8")) : null;
+  const rel = (p) => relative(RACINE, p);
+  const v = vergleicheTag({
+    tag, gesten, banc: banc.zeilen, ecran: ecran.zeilen, orakel,
+    quellen: {
+      drehbuch: rel(dreh), banc: banc.fehlt ? null : rel(bancDatei),
+      ecran: ecran.fehlt ? null : rel(ecranDatei), orakel: orakel ? rel(orakelDatei) : null,
+    },
+  });
+  mkdirSync(aus, { recursive: true });
+  const datei = join(aus, `VERGLEICH-${tag}.json`);
+  writeFileSync(datei, JSON.stringify(v, null, 2) + "\n");
+  return { v, datei };
+}
+
+if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
+  try {
+    const { v, datei } = vergleichLaufen(argumente(process.argv.slice(2)));
+    const s = v.summe;
+    console.log(`LAUF 4 · vergleich ${v.tag} : ${v.gesten.length} gestes · PASS ${s.PASS} · A ${s.A} · B ${s.B} · C ${s.C} · I ${s.I} · M ${s.M} · OFFEN ${s.OFFEN} → ${relative(RACINE, datei)}`);
+    for (const z of v.gesten.filter((x) => x.klasse && x.klasse !== "PASS")) console.log(`  ${z.klasse}  ${z.id} : ${z.motif}`);
+    process.exit(v.offen ? 1 : 0);
+  } catch (e) {
+    console.error(`LAUF 4 · vergleich : ${e.message}`);
+    process.exit(2);
+  }
+}
+// Le dossier de ce module, pour les bancs qui le cherchent.
+export const VERGLEICH_DIR = dirname(fileURLToPath(import.meta.url));
