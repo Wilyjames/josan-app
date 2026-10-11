@@ -586,6 +586,38 @@
    "text": "Geschäftsführung ouvre l'écran « WhatsApp » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-11-28|k10-einsatzleiter-refus-berichte-lesen#deckung",
+   "tag": "2026-11-28",
+   "uhr": "2026-11-28T15:12",
+   "akteur": {
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#einsatzleiter/tore/zu/berichte_lesen",
+   "tor": "koordinationRepository.berichtAlsGelesen",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Berichte lesen“ nicht schreiben"
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "lage",
+     "anker": "lage"
+    }
+   ],
+   "deckt": [
+    "ansicht:lage",
+    "tor:koordinationRepository.berichtAlsGelesen"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Einsatzleitung essaie koordinationRepository.berichtAlsGelesen (domaine berichte_lesen) depuis « lage » : refusé."
+  },
+  {
    "id": "2026-11-28|k10-lnb-todos#deckung",
    "tag": "2026-11-28",
    "uhr": "2026-11-28T15:30",

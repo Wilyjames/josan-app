@@ -586,6 +586,38 @@
    "text": "Geschäftsführung ouvre l'écran « Bestätigungen » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-11-29|k10-einsatzleiter-refus-ziele#deckung",
+   "tag": "2026-11-29",
+   "uhr": "2026-11-29T15:18",
+   "akteur": {
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#einsatzleiter/tore/zu/ziele",
+   "tor": "koordinationRepository.zielLoeschen",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Tages- & Wochenziele“ nicht schreiben"
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "lage",
+     "anker": "lage"
+    }
+   ],
+   "deckt": [
+    "ansicht:lage",
+    "tor:koordinationRepository.zielLoeschen"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Einsatzleitung essaie koordinationRepository.zielLoeschen (domaine ziele) depuis « lage » : refusé."
+  },
+  {
    "id": "2026-11-29|k10-lnb-speicher#deckung",
    "tag": "2026-11-29",
    "uhr": "2026-11-29T15:36",

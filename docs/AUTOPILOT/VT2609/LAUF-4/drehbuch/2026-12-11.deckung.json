@@ -651,6 +651,38 @@
    "text": "Geschäftsführung ouvre l'écran « ADAC » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-11|k10-einsatzleiter-refus-projekte#deckung",
+   "tag": "2026-12-11",
+   "uhr": "2026-12-11T16:30",
+   "akteur": {
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#einsatzleiter/tore/zu/projekte",
+   "tor": "aktenRepository.setzen",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Projekte & Kataloge“ nicht schreiben (porte aktenRepository.setzen, darfSchreiben)"
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "lage",
+     "anker": "lage"
+    }
+   ],
+   "deckt": [
+    "ansicht:lage",
+    "tor:aktenRepository.setzen"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Einsatzleitung essaie aktenRepository.setzen (domaine projekte) depuis « lage » : refusé."
+  },
+  {
    "id": "2026-12-11|k10-projektmanager-postfach#deckung",
    "tag": "2026-12-11",
    "uhr": "2026-12-11T16:48",

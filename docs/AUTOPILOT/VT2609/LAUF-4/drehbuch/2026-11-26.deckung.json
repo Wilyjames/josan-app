@@ -31,6 +31,38 @@
    "text": "Administrator ouvre l'écran « Zahlen-Cockpit » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-11-26|k10-einsatzleiter-refus-verwaltung#deckung",
+   "tag": "2026-11-26",
+   "uhr": "2026-11-26T08:06",
+   "akteur": {
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#einsatzleiter/tore/zu/verwaltung",
+   "tor": "funktionenRepository.funktionenBestaetigen",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben"
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "lage",
+     "anker": "lage"
+    }
+   ],
+   "deckt": [
+    "ansicht:lage",
+    "tor:funktionenRepository.funktionenBestaetigen"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Einsatzleitung essaie funktionenRepository.funktionenBestaetigen (domaine verwaltung) depuis « lage » : refusé."
+  },
+  {
    "id": "2026-11-26|k10-projektmanager-dokumentation#deckung",
    "tag": "2026-11-26",
    "uhr": "2026-11-26T08:24",
@@ -552,6 +584,38 @@
    ],
    "kontrollen": [],
    "text": "Geschäftsführung ouvre l'écran « Material-QR » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-11-26|k10-einsatzleiter-refus-lohn-export#deckung",
+   "tag": "2026-11-26",
+   "uhr": "2026-11-26T15:00",
+   "akteur": {
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#einsatzleiter/tore/zu/lohn_export",
+   "tor": "lohnExportRepository.hinterlegen",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Lohn-Export“ nicht schreiben"
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "lohnauto",
+     "anker": "lohnauto"
+    }
+   ],
+   "deckt": [
+    "ansicht:lohnauto",
+    "tor:lohnExportRepository.hinterlegen"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Einsatzleitung essaie lohnExportRepository.hinterlegen (domaine lohn_export) depuis « lohnauto » : refusé."
   },
   {
    "id": "2026-11-26|k10-lnb-datencenter#deckung",

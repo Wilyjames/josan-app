@@ -526,6 +526,38 @@
    "text": "Geschäftsführung ouvre l'écran « Kraftstoff » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-15|k10-einsatzleiter-refus-abschluss#deckung",
+   "tag": "2026-12-15",
+   "uhr": "2026-12-15T14:48",
+   "akteur": {
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#einsatzleiter/tore/zu/abschluss",
+   "tor": "abschlussRepository.oeffnen",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Monatsabschluss“ nicht schreiben"
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "monat",
+     "anker": "monat"
+    }
+   ],
+   "deckt": [
+    "ansicht:monat",
+    "tor:abschlussRepository.oeffnen"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Einsatzleitung essaie abschlussRepository.oeffnen (domaine abschluss) depuis « monat » : refusé."
+  },
+  {
    "id": "2026-12-15|k10-lnb-bilanz#deckung",
    "tag": "2026-12-15",
    "uhr": "2026-12-15T15:06",
@@ -664,6 +696,38 @@
    ],
    "kontrollen": [],
    "text": "Geschäftsführung ouvre l'écran « Versicherung » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-12-15|k10-einsatzleiter-refus-entscheidung#deckung",
+   "tag": "2026-12-15",
+   "uhr": "2026-12-15T16:54",
+   "akteur": {
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#einsatzleiter/tore/zu/entscheidung",
+   "tor": "entscheidungRepository.statusSetzen",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Entscheidungen umsetzen“ nicht schreiben"
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "lage",
+     "anker": "lage"
+    }
+   ],
+   "deckt": [
+    "ansicht:lage",
+    "tor:entscheidungRepository.statusSetzen"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Einsatzleitung essaie entscheidungRepository.statusSetzen (domaine entscheidung) depuis « lage » : refusé."
   }
  ]
 }

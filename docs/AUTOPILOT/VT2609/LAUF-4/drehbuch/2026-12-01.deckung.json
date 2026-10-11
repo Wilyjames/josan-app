@@ -583,6 +583,38 @@
    "text": "Geschäftsführung ouvre l'écran « Anträge » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-01|k10-einsatzleiter-refus-lohn-abzuege#deckung",
+   "tag": "2026-12-01",
+   "uhr": "2026-12-01T15:30",
+   "akteur": {
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#einsatzleiter/tore/zu/lohn_abzuege",
+   "tor": "kraftstoffRepository.lohnabzugAblehnen",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Lohnabzüge“ nicht schreiben"
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "lohnauto",
+     "anker": "lohnauto"
+    }
+   ],
+   "deckt": [
+    "ansicht:lohnauto",
+    "tor:kraftstoffRepository.lohnabzugAblehnen"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Einsatzleitung essaie kraftstoffRepository.lohnabzugAblehnen (domaine lohn_abzuege) depuis « lohnauto » : refusé."
+  },
+  {
    "id": "2026-12-01|k10-lnb-dokumentation#deckung",
    "tag": "2026-12-01",
    "uhr": "2026-12-01T15:48",

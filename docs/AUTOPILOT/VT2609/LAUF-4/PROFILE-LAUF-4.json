@@ -3437,6 +3437,68 @@
      "v3": [],
      "deckung": [
       "2026-12-08|k10-einsatzleiter-lage#deckung"
+     ],
+     "verweigert": [
+      {
+       "tor": "auditMappeRepository.anlegen",
+       "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Audit-Mappe vorbereiten“ nicht schreiben"
+      },
+      {
+       "tor": "koordinationRepository.berichtAlsGelesen",
+       "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Berichte lesen“ nicht schreiben"
+      },
+      {
+       "tor": "koordinationRepository.zielLoeschen",
+       "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Tages- & Wochenziele“ nicht schreiben"
+      },
+      {
+       "tor": "kraftstoffRepository.ablehnen",
+       "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Kraftstoff“ nicht schreiben"
+      },
+      {
+       "tor": "lehrenRepository.lehreSchliessen",
+       "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Erfahrungsgedächtnis (Lehren)“ nicht schreiben"
+      },
+      {
+       "tor": "klaerungRepository.abschliessen",
+       "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Leistungsnachweise“ nicht schreiben"
+      },
+      {
+       "tor": "lnAnfrageRepository.anfordern",
+       "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „LN anfordern“ nicht schreiben"
+      },
+      {
+       "tor": "lnManagementRepository.tankbelegZuordnen",
+       "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Tankbeleg zuordnen“ nicht schreiben"
+      },
+      {
+       "tor": "bueroRepository.bearbeiten",
+       "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Büro-Stunden“ nicht schreiben"
+      },
+      {
+       "tor": "aktenRepository.setzen",
+       "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Projekte & Kataloge“ nicht schreiben (porte aktenRepository.setzen, darfSchreiben)"
+      },
+      {
+       "tor": "befundRepository.aufgabeTrennen",
+       "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Kosten-Zuordnung“ nicht schreiben"
+      },
+      {
+       "tor": "entscheidungRepository.korrigieren",
+       "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Entscheidungen vorschlagen & berichtigen“ nicht schreiben"
+      },
+      {
+       "tor": "entscheidungRepository.statusSetzen",
+       "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Entscheidungen umsetzen“ nicht schreiben"
+      },
+      {
+       "tor": "verlaufRepository.richtigstellen",
+       "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Verlauf richtigstellen“ nicht schreiben (porte verlaufRepository.richtigstellen, darfSchreiben)"
+      },
+      {
+       "tor": "funktionenRepository.funktionenBestaetigen",
+       "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben"
+      }
      ]
     },
     {
@@ -3464,6 +3526,12 @@
      "v3": [],
      "deckung": [
       "2026-12-11|k10-einsatzleiter-monat#deckung"
+     ],
+     "verweigert": [
+      {
+       "tor": "abschlussRepository.oeffnen",
+       "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Monatsabschluss“ nicht schreiben"
+      }
      ]
     },
     {
@@ -3626,6 +3694,12 @@
      "v3": [],
      "deckung": [
       "2026-12-05|k10-einsatzleiter-fzliste#deckung"
+     ],
+     "verweigert": [
+      {
+       "tor": "fuhrparkRepository.einstellungenSpeichern",
+       "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Fuhrpark“ nicht schreiben"
+      }
      ]
     },
     {
@@ -3707,6 +3781,20 @@
      "v3": [],
      "deckung": [
       "2026-12-14|k10-einsatzleiter-lohnauto#deckung"
+     ],
+     "verweigert": [
+      {
+       "tor": "lohnExportRepository.hinterlegen",
+       "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Lohn-Export“ nicht schreiben"
+      },
+      {
+       "tor": "kraftstoffRepository.lohnabzugAblehnen",
+       "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Lohnabzüge“ nicht schreiben"
+      },
+      {
+       "tor": "lohnKlaerungRepository.anlegen",
+       "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Lohn-Freigabe“ nicht schreiben"
+      }
      ]
     },
     {
@@ -3716,6 +3804,20 @@
      "v3": [],
      "deckung": [
       "2026-12-15|k10-einsatzleiter-abweichungen#deckung"
+     ],
+     "verweigert": [
+      {
+       "tor": "nichtkonformitaetenRepository.bewerten",
+       "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Nichtkonformitäten bewerten & Maßnahmen (QM-Register)“ nicht schreiben"
+      },
+      {
+       "tor": "nichtkonformitaetenRepository.schliessen",
+       "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Nichtkonformität abschließen“ nicht schreiben"
+      },
+      {
+       "tor": "qmFreigabeRepository.freigabeErteilen",
+       "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „QM-Freigabe der Vorlagen“ nicht schreiben"
+      }
      ]
     },
     {
@@ -3725,6 +3827,12 @@
      "v3": [],
      "deckung": [
       "2026-12-16|k10-einsatzleiter-dokumentation#deckung"
+     ],
+     "verweigert": [
+      {
+       "tor": "dokumentAblage.archivieren",
+       "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Leistungsnachweis archivieren“ nicht schreiben"
+      }
      ]
     },
     {

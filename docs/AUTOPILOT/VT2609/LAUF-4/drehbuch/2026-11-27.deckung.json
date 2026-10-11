@@ -554,6 +554,38 @@
    "text": "Geschäftsführung ouvre l'écran « Leistungsnachweise » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-11-27|k10-einsatzleiter-refus-fuhrpark#deckung",
+   "tag": "2026-11-27",
+   "uhr": "2026-11-27T15:06",
+   "akteur": {
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#einsatzleiter/tore/zu/fuhrpark",
+   "tor": "fuhrparkRepository.einstellungenSpeichern",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Fuhrpark“ nicht schreiben"
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "fzliste",
+     "anker": "fzliste"
+    }
+   ],
+   "deckt": [
+    "ansicht:fzliste",
+    "tor:fuhrparkRepository.einstellungenSpeichern"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Einsatzleitung essaie fuhrparkRepository.einstellungenSpeichern (domaine fuhrpark) depuis « fzliste » : refusé."
+  },
+  {
    "id": "2026-11-27|k10-lnb-msgs#deckung",
    "tag": "2026-11-27",
    "uhr": "2026-11-27T15:24",

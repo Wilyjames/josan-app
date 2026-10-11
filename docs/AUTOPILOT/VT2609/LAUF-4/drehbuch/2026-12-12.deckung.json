@@ -651,6 +651,38 @@
    "text": "Geschäftsführung ouvre l'écran « TÜV & Wartung » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-12|k10-einsatzleiter-refus-qm-freigabe#deckung",
+   "tag": "2026-12-12",
+   "uhr": "2026-12-12T16:36",
+   "akteur": {
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#einsatzleiter/tore/zu/qm_freigabe",
+   "tor": "qmFreigabeRepository.freigabeErteilen",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „QM-Freigabe der Vorlagen“ nicht schreiben"
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "abweichungen",
+     "anker": "abweichungen"
+    }
+   ],
+   "deckt": [
+    "ansicht:abweichungen",
+    "tor:qmFreigabeRepository.freigabeErteilen"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Einsatzleitung essaie qmFreigabeRepository.freigabeErteilen (domaine qm_freigabe) depuis « abweichungen » : refusé."
+  },
+  {
    "id": "2026-12-12|k10-projektmanager-datencenter#deckung",
    "tag": "2026-12-12",
    "uhr": "2026-12-12T16:54",

@@ -592,6 +592,38 @@
    "text": "Geschäftsführung ouvre l'écran « Übergabe-Protokolle » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-08|k10-einsatzleiter-refus-tankbeleg-zuordnung#deckung",
+   "tag": "2026-12-08",
+   "uhr": "2026-12-08T16:12",
+   "akteur": {
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#einsatzleiter/tore/zu/tankbeleg_zuordnung",
+   "tor": "lnManagementRepository.tankbelegZuordnen",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Tankbeleg zuordnen“ nicht schreiben"
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "lage",
+     "anker": "lage"
+    }
+   ],
+   "deckt": [
+    "ansicht:lage",
+    "tor:lnManagementRepository.tankbelegZuordnen"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Einsatzleitung essaie lnManagementRepository.tankbelegZuordnen (domaine tankbeleg_zuordnung) depuis « lage » : refusé."
+  },
+  {
    "id": "2026-12-08|k10-projektmanager-plan#deckung",
    "tag": "2026-12-08",
    "uhr": "2026-12-08T16:30",

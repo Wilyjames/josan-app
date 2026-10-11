@@ -555,6 +555,38 @@
    "text": "Geschäftsführung ouvre l'écran « Durchführung » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-11-30|k10-einsatzleiter-refus-kraftstoff#deckung",
+   "tag": "2026-11-30",
+   "uhr": "2026-11-30T15:24",
+   "akteur": {
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#einsatzleiter/tore/zu/kraftstoff",
+   "tor": "kraftstoffRepository.ablehnen",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Kraftstoff“ nicht schreiben"
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "lage",
+     "anker": "lage"
+    }
+   ],
+   "deckt": [
+    "ansicht:lage",
+    "tor:kraftstoffRepository.ablehnen"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Einsatzleitung essaie kraftstoffRepository.ablehnen (domaine kraftstoff) depuis « lage » : refusé."
+  },
+  {
    "id": "2026-11-30|k10-lnb-abweichungen#deckung",
    "tag": "2026-11-30",
    "uhr": "2026-11-30T15:42",

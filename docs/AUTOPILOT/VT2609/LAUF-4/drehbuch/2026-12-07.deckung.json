@@ -617,6 +617,38 @@
    "text": "Geschäftsführung ouvre l'écran « Auto ↔ Mitarbeiter » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-07|k10-einsatzleiter-refus-ln-anforderung#deckung",
+   "tag": "2026-12-07",
+   "uhr": "2026-12-07T16:06",
+   "akteur": {
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#einsatzleiter/tore/zu/ln_anforderung",
+   "tor": "lnAnfrageRepository.anfordern",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „LN anfordern“ nicht schreiben"
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "lage",
+     "anker": "lage"
+    }
+   ],
+   "deckt": [
+    "ansicht:lage",
+    "tor:lnAnfrageRepository.anfordern"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Einsatzleitung essaie lnAnfrageRepository.anfordern (domaine ln_anforderung) depuis « lage » : refusé."
+  },
+  {
    "id": "2026-12-07|k10-projektmanager-rentab#deckung",
    "tag": "2026-12-07",
    "uhr": "2026-12-07T16:24",

@@ -651,6 +651,38 @@
    "text": "Geschäftsführung ouvre l'écran « Führerscheine » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-10|k10-einsatzleiter-refus-lohn#deckung",
+   "tag": "2026-12-10",
+   "uhr": "2026-12-10T16:24",
+   "akteur": {
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#einsatzleiter/tore/zu/lohn",
+   "tor": "lohnKlaerungRepository.anlegen",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Lohn-Freigabe“ nicht schreiben"
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "lohnauto",
+     "anker": "lohnauto"
+    }
+   ],
+   "deckt": [
+    "ansicht:lohnauto",
+    "tor:lohnKlaerungRepository.anlegen"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Einsatzleitung essaie lohnKlaerungRepository.anlegen (domaine lohn) depuis « lohnauto » : refusé."
+  },
+  {
    "id": "2026-12-10|k10-projektmanager-bilanz#deckung",
    "tag": "2026-12-10",
    "uhr": "2026-12-10T16:42",
