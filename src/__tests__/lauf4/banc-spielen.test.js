@@ -243,7 +243,9 @@ describe("LAUF 4 · banc · les deux gestes du Drehbuch du 26.11", () => {
   }, 120000);
 
   it("② le Drehbuch seul, depuis le J0 : chaque geste du 26.11 reçoit sa ligne, et le comparateur classe le jour", async () => {
-    const r = await tagSpielen({ tag: "2026-11-26", dirs: [DREHBUCH_DIR], aus: AUS_DREHBUCH, start: J0 });
+    // Sans état fourni : le joueur part de l'instantané du J0 du dossier, ou le bâtit et l'y laisse.
+    const r = await tagSpielen({ tag: "2026-11-26", dirs: [DREHBUCH_DIR], aus: AUS_DREHBUCH });
+    expect(existsSync(schnappschussDatei(AUS_DREHBUCH, FENSTER.j0))).toBe(true);
     const eigene = dreh.gesten.filter((g) => g.tag === "2026-11-26");
     expect(r.zeilen.map((z) => z.id).sort()).toEqual(eigene.map((g) => g.id).sort());
     for (const z of r.zeilen) expect(["PASS", "FAIL", "MONDE", "NICHT_SPIELBAR", "FEHLER"]).toContain(z.verdict);
