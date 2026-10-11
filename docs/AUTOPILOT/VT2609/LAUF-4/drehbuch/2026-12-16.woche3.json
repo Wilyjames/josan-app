@@ -2300,6 +2300,79 @@
    "text": "T14 continue : une porte M2 écrit encore après la clôture ; la Lohn remet à M14 son Stundenzettel de novembre avec la colonne du Nachtrag"
   },
   {
+   "id": "2026-12-16|master|monat-oeffnen|2026-10-befund#woche3",
+   "tag": "2026-12-16",
+   "uhr": "2026-12-16T09:15",
+   "akteur": {
+    "profil": "master",
+    "konto": "p-rolle-master"
+   },
+   "quelle": "woche3",
+   "herkunft": "K7 woche3 (constats du verrou du mois, decision de Wilfrid du 12.10)",
+   "modul": "abschluss",
+   "tor": "abschlussRepository.oeffnen",
+   "torOrt": "src/modules/abschluss/repository.js:302",
+   "eingabe": {
+    "monat": "2026-10",
+    "grund": "Korrektur einer Rechnung aus dem Oktober, von der Buchhaltung angefordert",
+    "rolle": "master"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Monat 2026-10",
+      "wert": "offen"
+     },
+     {
+      "was": "Monat 2026-11",
+      "wert": "bleibt geschlossen"
+     },
+     {
+      "was": "Verlauf",
+      "wert": "une ligne d'ouverture avec son motif"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "master",
+     "schirm": "monat",
+     "anker": "master-mois-reouvrir",
+     "zustand": "Oktober offen, November geschlossen"
+    },
+    {
+     "profil": "lohn",
+     "schirm": "lohnmonat",
+     "anker": "lohn-monat-ouvrir",
+     "zustand": "Oktober offen"
+    },
+    {
+     "profil": "master",
+     "schirm": "verlauf",
+     "anker": "verlauf.liste",
+     "zustand": "monat_geoeffnet 2026-10 avec motif"
+    }
+   ],
+   "kontrollen": [
+    "GOOD ACTOR",
+    "MISSING REASON",
+    "AUDIT"
+   ],
+   "deckt": [
+    "tor:abschlussRepository.oeffnen",
+    "ansicht:monat",
+    "kette:T14"
+   ],
+   "kette": "T14",
+   "glied": 10,
+   "maillon": "monat-vor-dem-geschlossenen-offen",
+   "nach": [
+    "2026-12-16|lohn|closed-month|2026-11#woche3"
+   ],
+   "text": "Le Master rouvre octobre pour une correction de facture, novembre restant clos : l'etat dont le constat A a besoin, un mois ouvert AVANT un mois clos"
+  },
+  {
    "id": "2026-12-16|lohn|chat-antwort|M01#woche3",
    "tag": "2026-12-16",
    "uhr": "2026-12-16T09:20",
@@ -2371,6 +2444,110 @@
     "spielbar": true
    },
    "text": "La Lohn répond à M01 sur le fil de son Abteilung : ses 300 € sont retenus sur le Lohn de décembre"
+  },
+  {
+   "id": "2026-12-16|lnb|rechnung-zeitraum-ueber-abschluss|B05-RE-9005#woche3",
+   "tag": "2026-12-16",
+   "uhr": "2026-12-16T09:20",
+   "akteur": {
+    "profil": "lnb",
+    "konto": "p-rolle-lnb"
+   },
+   "quelle": "woche3",
+   "herkunft": "K7 woche3 (constats du verrou du mois, decision de Wilfrid du 12.10)",
+   "modul": "ln",
+   "tor": "rechnungRepository.bestaetigen",
+   "torOrt": "src/modules/ln/rechnungRepository.js:102",
+   "eingabe": {
+    "kasten": "le Kasten de VT2609-B05 Darmstadt dans la semaine 30.11-06.12.26",
+    "nr": "RE-VT2609-9005",
+    "betrag": 21000,
+    "zrVon": "2026-10-28",
+    "zrBis": "2026-11-30",
+    "manuell": true,
+    "hinweis": "Leistungszeitraum saisi a la main dans le controle unique : il commence dans octobre, rouvert a 09:15, et finit dans novembre, clos depuis le 03.12"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Zuordnung",
+      "wert": "ecrite, bestaetigt, manuell, zr_von 2026-10-28, zr_bis 2026-11-30"
+     },
+     {
+      "was": "Ce que le verrou a juge",
+      "wert": "le mois 2026-10 seulement (rechnungMonatVerriegelt(zrVon), src/modules/ln/rechnungRepository.js:80 et :121) ; 2026-11 n'a jamais ete demande"
+     },
+     {
+      "was": "Constat joue",
+      "wert": "classe A du registre : de l'argent se rattache a une periode qui finit dans un mois arrete, et l'app l'accepte"
+     },
+     {
+      "was": "Verlauf",
+      "wert": "rechnung_manuell_zugeordnet, avec von et bis"
+     },
+     {
+      "was": "Cloches",
+      "wert": "chefin et projektmanager"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "statistiker",
+     "schirm": "rentab",
+     "anker": "statistiker-leistungszeitraum",
+     "wert": "28.10.2026 au 30.11.2026",
+     "zustand": "Leistungszeitraum d'une Rechnung dont la fin tombe dans le mois clos"
+    },
+    {
+     "profil": "statistiker",
+     "schirm": "rentab",
+     "anker": "statistiker-rentab-analysieren",
+     "wert": "21 000,00 €",
+     "zustand": "l'Erloes de RE-VT2609-9005 compte sur B05 avec cette periode"
+    },
+    {
+     "profil": "gf",
+     "schirm": "rentab",
+     "anker": "chefin-rentab-defizit",
+     "zustand": "la ligne de B05 porte la Rechnung"
+    },
+    {
+     "profil": "lnb",
+     "schirm": "ln",
+     "anker": "lnb-rechnung-abgleich",
+     "wert": "RE-VT2609-9005 · 21 000,00 €",
+     "zustand": "zugeordnet, manuell"
+    },
+    {
+     "profil": "master",
+     "schirm": "verlauf",
+     "anker": "verlauf.liste",
+     "zustand": "rechnung_manuell_zugeordnet avec von 2026-10-28 et bis 2026-11-30"
+    }
+   ],
+   "kontrollen": [
+    "GOOD ACTOR",
+    "IDEMPOTENCE",
+    "AUDIT",
+    "NOTIFICATION"
+   ],
+   "deckt": [
+    "tor:rechnungRepository.bestaetigen",
+    "ansicht:ln",
+    "ansicht:rentab",
+    "kette:T14",
+    "funktion:BE|lnb|lnb-rechnung-manuel-zeitraum-anr"
+   ],
+   "kette": "T14",
+   "glied": 11,
+   "maillon": "periode-ueber-den-abschluss",
+   "nach": [
+    "2026-12-16|lohn|closed-month|2026-11#woche3",
+    "2026-12-16|master|monat-oeffnen|2026-10-befund#woche3"
+   ],
+   "text": "Le LN-Management rattache RE-VT2609-9005 avec un Leistungszeitraum du 28.10 au 30.11 : le verrou ne juge que le debut, dans octobre ouvert, et laisse l'argent se poser sur une periode qui finit dans novembre clos. C'est le constat A, joue tel que l'app se comporte"
   },
   {
    "id": "2026-12-16|verwaltung|akte-m16|M16#woche3",
@@ -2460,6 +2637,82 @@
    "text": "T6 continue : l'Akte de M16 porte ses pièces et son Unterweisung ; la Deckung de M16 est verte"
   },
   {
+   "id": "2026-12-16|lnb|rechnung-zuordnung-aufheben|B05-RE-9005#woche3",
+   "tag": "2026-12-16",
+   "uhr": "2026-12-16T09:30",
+   "akteur": {
+    "profil": "lnb",
+    "konto": "p-rolle-lnb"
+   },
+   "quelle": "woche3",
+   "herkunft": "K7 woche3 (constats du verrou du mois, decision de Wilfrid du 12.10)",
+   "modul": "ln",
+   "tor": "rechnungRepository.aufheben",
+   "torOrt": "src/modules/ln/rechnungRepository.js:249",
+   "eingabe": {
+    "kasten": "le Kasten de VT2609-B05 Darmstadt dans la semaine 30.11-06.12.26",
+    "grund": "Befund A aufgenommen, Zuordnung zurueckgenommen : der Leistungszeitraum endete im geschlossenen November"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Zuordnung",
+      "wert": "retiree"
+     },
+     {
+      "was": "Erloes de B05",
+      "wert": "revient a ce qu'il etait avant 09:20 : le constat est mesure, et aucun chiffre du lauf ne bouge"
+     },
+     {
+      "was": "Verlauf",
+      "wert": "rechnung_zuordnung_aufgehoben avec son motif"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "statistiker",
+     "schirm": "rentab",
+     "anker": "statistiker-rentab-analysieren",
+     "zustand": "la ligne de B05 ne porte plus cette Zuordnung"
+    },
+    {
+     "profil": "lnb",
+     "schirm": "ln",
+     "anker": "lnb-rechnung-abgleich",
+     "zustand": "sans Zuordnung"
+    },
+    {
+     "profil": "master",
+     "schirm": "verlauf",
+     "anker": "verlauf.liste",
+     "zustand": "rechnung_zuordnung_aufgehoben"
+    }
+   ],
+   "kontrollen": [
+    "GOOD ACTOR",
+    "MISSING REASON",
+    "IDEMPOTENCE",
+    "AUDIT",
+    "RÜCKWEG"
+   ],
+   "deckt": [
+    "tor:rechnungRepository.aufheben",
+    "ansicht:ln",
+    "kette:T14",
+    "funktion:BE|lnb|lnb-rechnung-manuel-zeitraum-anr"
+   ],
+   "kette": "T14",
+   "glied": 12,
+   "maillon": "rueckweg-des-befundes",
+   "nach": [
+    "2026-12-16|lohn|closed-month|2026-11#woche3",
+    "2026-12-16|lnb|rechnung-zeitraum-ueber-abschluss|B05-RE-9005#woche3"
+   ],
+   "text": "Le chemin de retour est joue aussitot : la Zuordnung du constat est retiree avec son motif, pour que le constat soit mesure sans changer un seul chiffre du lauf"
+  },
+  {
    "id": "2026-12-16|verwaltung|aufgabe-erledigt|M16#woche3",
    "tag": "2026-12-16",
    "uhr": "2026-12-16T09:35",
@@ -2536,6 +2789,75 @@
     "spielbar": true
    },
    "text": "La Verwaltung rapporte faite sa tâche d'arrivée de M16, avec la preuve de l'Akte complète"
+  },
+  {
+   "id": "2026-12-16|master|monat-schliessen|2026-10-befund#woche3",
+   "tag": "2026-12-16",
+   "uhr": "2026-12-16T09:35",
+   "akteur": {
+    "profil": "master",
+    "konto": "p-rolle-master"
+   },
+   "quelle": "woche3",
+   "herkunft": "K7 woche3 (constats du verrou du mois, decision de Wilfrid du 12.10)",
+   "modul": "abschluss",
+   "tor": "abschlussRepository.schliessen",
+   "torOrt": "src/modules/abschluss/repository.js:197",
+   "eingabe": {
+    "monat": "2026-10",
+    "notiz": "Korrektur erledigt, Oktober wieder geschlossen",
+    "rolle": "master"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "Monat 2026-10",
+      "wert": "geschlossen, comme avant 09:15"
+     },
+     {
+      "was": "Etat des mois",
+      "wert": "septembre, octobre et novembre clos, decembre ouvert : l'etat du J0 du lauf est rendu"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "master",
+     "schirm": "monat",
+     "anker": "master-mois-reouvrir",
+     "zustand": "Oktober geschlossen"
+    },
+    {
+     "profil": "lohn",
+     "schirm": "lohnmonat",
+     "anker": "lohn-monat-ouvrir",
+     "zustand": "Oktober geschlossen"
+    },
+    {
+     "profil": "master",
+     "schirm": "verlauf",
+     "anker": "verlauf.liste",
+     "zustand": "monat_geschlossen 2026-10"
+    }
+   ],
+   "kontrollen": [
+    "GOOD ACTOR",
+    "AUDIT"
+   ],
+   "deckt": [
+    "tor:abschlussRepository.schliessen",
+    "ansicht:monat",
+    "kette:T14"
+   ],
+   "kette": "T14",
+   "glied": 13,
+   "maillon": "monat-wieder-zu",
+   "nach": [
+    "2026-12-16|lohn|closed-month|2026-11#woche3",
+    "2026-12-16|lnb|rechnung-zuordnung-aufheben|B05-RE-9005#woche3"
+   ],
+   "text": "Le Master referme octobre : le monde du lauf est rendu tel qu'il etait, et seuls le Verlauf et le constat gardent le passage"
   },
   {
    "id": "2026-12-16|kraftstoff|beleg-pruefen|B08-M10#woche3",
@@ -2632,6 +2954,94 @@
     "spielbar": true
    },
    "text": "Le Kraftstoff prüft le Beleg de M10 en gardant la saisie (41,30 €) ; la demande se ferme et le Beleg se range sur B08"
+  },
+  {
+   "id": "2026-12-16|lnb|rechnung-zeitraum-tabellen|B05-RE-9005-klasse-c#woche3",
+   "tag": "2026-12-16",
+   "uhr": "2026-12-16T09:40",
+   "akteur": {
+    "profil": "lnb",
+    "konto": "p-rolle-lnb"
+   },
+   "quelle": "woche3",
+   "herkunft": "K7 woche3 (constats du verrou du mois, decision de Wilfrid du 12.10)",
+   "modul": "ln",
+   "tor": "rechnung_zeitraum_zuordnen",
+   "torOrt": "supabase/migrations/20260717360000_ln_rechnung_zeitraum.sql:416",
+   "eingabe": {
+    "weg": "le chemin des tables : la fonction serveur appelee avec la session du profil lnb, et non la porte du client",
+    "nr": "RE-VT2609-9005",
+    "von": "2026-11-26",
+    "bis": "2026-12-09",
+    "hinweis": "la MEME periode que le chemin KV refuse, parce qu'elle commence dans novembre clos"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "La base",
+      "wert": "accepte : rechnung_zeitraum_zuordnen ne consulte aucune cloture ; le mot « monat » n'apparait nulle part dans sa migration"
+     },
+     {
+      "was": "La porte du client, pour la meme saisie",
+      "wert": "refuse, motif « Monat 2026-11 ist geschlossen - die Rechnungs-Zuordnung laesst sich nicht mehr aendern. Erst den Monatsabschluss oeffnen. »"
+     },
+     {
+      "was": "Ce que le comparateur doit ecrire",
+      "wert": "classe C : refuse au banc, accepte a l'ecran par la base"
+     },
+     {
+      "was": "Rueckweg",
+      "wert": "la Zuordnung posee par la base est retiree par la meme voie aussitot apres la mesure, pour que l'Erloes de B05 ne bouge pas"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "lnb",
+     "schirm": "ln",
+     "anker": "lnb-rechnung-abgleich",
+     "zustand": "la Zuordnung existe du cote des tables"
+    },
+    {
+     "profil": "statistiker",
+     "schirm": "rentab",
+     "anker": "statistiker-leistungszeitraum",
+     "wert": "26.11.2026 au 09.12.2026",
+     "zustand": "la periode que le chemin KV n'a pas voulu ecrire"
+    },
+    {
+     "profil": "master",
+     "schirm": "verlauf",
+     "anker": "verlauf.liste",
+     "zustand": "rpc.rechnung_zeitraum_zuordnen au journal du serveur, sans ligne du cote du client"
+    }
+   ],
+   "kontrollen": [
+    "GOOD ACTOR",
+    "IDEMPOTENCE",
+    "AUDIT"
+   ],
+   "deckt": [
+    "ansicht:ln",
+    "ansicht:rentab",
+    "kette:T14"
+   ],
+   "kette": "T14",
+   "glied": 14,
+   "maillon": "klasse-c-der-beiden-wege",
+   "nach": [
+    "2026-12-16|lohn|closed-month|2026-11#woche3",
+    "2026-12-16|master|monat-schliessen|2026-10-befund#woche3"
+   ],
+   "text": "Le meme acte est tente par le chemin des tables avec la periode du 26.11 au 09.12 : la base l'accepte, la porte du client la refuse. C'est le constat C, et c'est au comparateur de l'ecrire",
+   "banc": {
+    "spielbar": false,
+    "motif": "le banc joue le chemin KV en memoire (planung.js : en mode DEMO toujours « kv ») : il rend le refus, et c'est justement l'ecart que ce geste mesure. Le cote serveur se joue a l'ecran, par la requete du contexte du profil"
+   },
+   "ecran": {
+    "spielbar": true
+   }
   },
   {
    "id": "2026-12-16|fuhrpark|postfach-rechnung|KA-VT2603#woche3",
