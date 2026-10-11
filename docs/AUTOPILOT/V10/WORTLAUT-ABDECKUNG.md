@@ -2,17 +2,17 @@
 
 Genere par scripts/v10/loi/wortlaut-abdeckung.mjs — ne pas editer a la
 main : ce fichier est un CALCUL, la source est le Wortlaut et le code.
-Compile le 2026-10-11 20:25.
+Compile le 2026-10-12 00:26.
 
 ## Le compte
 
 526 entrees marquees dans le Wortlaut, dont 5 aux numeros
 ambigus d'avant la numerotation continue (section dediee). Sur les
-autres, 512 portent au moins une preuve (citation au code
-livre, Revier a la table, dossier) ; 9 n'en portent AUCUNE : la
+autres, 513 portent au moins une preuve (citation au code
+livre, Revier a la table, dossier) ; 8 n'en portent AUCUNE : la
 premiere dette de la Campagne Zero, listee ci-dessous.
 
-Et sur ces 512, 133 ne tiennent qu'a une REVENDICATION de Revier,
+Et sur ces 513, 133 ne tiennent qu'a une REVENDICATION de Revier,
 sans une seule citation au code ni un dossier. Ce n'est pas une dette (le
 travail hors de src, clause 491, n'a pas d'autre preuve possible), mais ce
 n'est pas la meme chose qu'une preuve qu'on peut aller lire : elles ont leur
@@ -22,7 +22,6 @@ section, et la colonne "preuve" de la table le dit entree par entree.
 
 523 : LE KRAFTSTOFF A UN DOSSIER PAR MITARBEITER QUI ARCHIVE SA
 525 : LE MATÉRIEL LOUÉ SE FAIT DANS L'APP ; CHAQUE PROFIL A SON POSTFACH
-540 : TOUT EST REJOUÉ DEUX FOIS, AU BANC ET À L'ÉCRAN, DU PREMIER AU DERNIER JOUR. Reçu le 11.10.2026. Réponse à la q
 541 : LE GATE SWEEP ET LA SEITENABDECKUNG SE REJOUENT ENTIERS À L'ÉCRAN, PAS SEULEMENT AU BANC. Reçu le 11.10.2026. P
 543 : LA TRANSVERSALITÉ DE CHACUNE DES 765 FONCTIONS EST VÉRIFIÉE ; LE TEST APPREND DE TOUS LES TESTS DÉJÀ FAITS ; IL
 544 : LE TEST SE CONSTRUIT ET SE JOUE SUR LE CLOUD ET SUR LA MACHINE EN MÊME TEMPS, PAR DES AGENTS SONNET ET OPUS, AU
@@ -698,12 +697,12 @@ aller lire, et le compte ne doit pas monter en silence.
 | 527 | LA KW 42 EST REMPLACÉE PAR L'ONGLET « 12.10.26-18.10.26 » DU CLASSEUR, SELON LES EXIGENCES DE L'APPLICATION. Ce | code | — | 3 | — |
 | 528 | LES SIX NOMS INCOMPLETS DE LA KW 42 SONT RELIÉS À LEUR FICHE, ET UNE FICHE « FRAU VON JURI » EST CRÉÉE. Les six | code | — | 2 | — |
 | 531 | LA CLOCHE BOUGE QUAND QUELQUE CHOSE ARRIVE ; LA SYNCHRONISATION NE PERD PLUS UNE CLÉ SUR DEUX ; LA CARTE « SYNC | code | — | 13 | — |
-| 532 | LES GROS OBJETS PASSENT AUX TABLES MÉTIER, DOMAINE PAR DOMAINE, JAMAIS PAR UNE BASCULE GÉNÉRALE. Reçu le 10.10. | code | — | 21 | — |
+| 532 | LES GROS OBJETS PASSENT AUX TABLES MÉTIER, DOMAINE PAR DOMAINE, JAMAIS PAR UNE BASCULE GÉNÉRALE. Reçu le 10.10. | code | — | 23 | — |
 | 536 | LA DICTÉE DE L'ASSISTANT DIT OÙ ELLE BLOQUE, ET ELLE SE RATTRAPE QUAND ELLE LE PEUT. Troisième demande sur la v | code | — | 6 | — |
 | 537 | LA CAMÉRA DU SCAN MATERIAL DIT OÙ ELLE SE LIBÈRE, COMME LA DICTÉE DEPUIS 536. Défaut repéré pendant 536 : un re | code | — | 4 | — |
 | 538 | DANS UNE RÉPONSE DE L'ASSISTANT, LE NOM D'UNE CARTE N'EST JAMAIS ÉCRASÉ PAR SA PASTILLE. Cause : `.ja-pille` en | code | — | 1 | — |
 | 539 | LE TEST D'ENTREPRISE DE QUATORZE JOURS EST RESTRUCTURÉ ET OPTIMISÉ. Reçu le 11.10.2026. Le LAUF 3 est arrêté au | code | — | 1 | — |
-| 540 | TOUT EST REJOUÉ DEUX FOIS, AU BANC ET À L'ÉCRAN, DU PREMIER AU DERNIER JOUR. Reçu le 11.10.2026. Réponse à la q | aucune | — | 0 | — |
+| 540 | TOUT EST REJOUÉ DEUX FOIS, AU BANC ET À L'ÉCRAN, DU PREMIER AU DERNIER JOUR. Reçu le 11.10.2026. Réponse à la q | code | — | 2 | — |
 | 541 | LE GATE SWEEP ET LA SEITENABDECKUNG SE REJOUENT ENTIERS À L'ÉCRAN, PAS SEULEMENT AU BANC. Reçu le 11.10.2026. P | aucune | — | 0 | — |
 | 542 | LES SCÉNARIOS METTENT LA TRANSVERSALITÉ AU CENTRE, ET LE TEST SIMULE TROIS SEMAINES DE LA VIE DE L'ENTREPRISE S | code | — | 1 | — |
 | 543 | LA TRANSVERSALITÉ DE CHACUNE DES 765 FONCTIONS EST VÉRIFIÉE ; LE TEST APPREND DE TOUS LES TESTS DÉJÀ FAITS ; IL | aucune | — | 0 | — |
