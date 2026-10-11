@@ -8375,12 +8375,7 @@
    "torOrt": "src/modules/abwesenheit/repository.js:132",
    "aufruf": "src/legacy/App.jsx:12914",
    "eingabe": {
-    "datum": "2026-11-26",
-    "mitarbeiter": "M01",
-    "baustelle": "VT2609-B05 Darmstadt",
-    "anr": "A9001005",
-    "schicht": "13:00-19:00",
-    "text": "VT2609 · Anträge › décider un Urlaub / Vorschuss / Tausch / Sonstiges"
+    "grund": "VT2609 · Anträge › décider un Urlaub / Vorschuss / Tausch / Sonstiges"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -8436,11 +8431,10 @@
    "torOrt": "src/modules/lohn/buero.js:208",
    "aufruf": "src/modules/lohn/components/BueroTab.jsx:370",
    "eingabe": {
+    "maId": "m01",
     "datum": "2026-11-26",
-    "monat": "2026-11",
-    "mitarbeiter": "M01",
-    "baustelle": "VT2609-B05 Darmstadt",
-    "text": "VT2609 · Büro › saisir une heure (eintragen)"
+    "notiz": "VT2609 · Büro › saisir une heure (eintragen)",
+    "akteur": "p-rolle-lohn"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -8484,10 +8478,12 @@
    "quelle": "v3",
    "tag": "2026-11-26",
    "banc": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte abwesenheitTor.erfassen (src/modules/abwesenheit/repository.js:97) : type d'absence non connu du contexte (champ neu.typ)"
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte abwesenheitTor.erfassen (src/modules/abwesenheit/repository.js:97) : type d'absence non connu du contexte (champ neu.typ)"
    },
    "id": "2026-11-26|verwaltung|funktion|verwaltung-abwesenheit-telefonisch#v3",
    "uhr": "2026-11-26T13:00",
@@ -8591,10 +8587,12 @@
    "quelle": "v3",
    "tag": "2026-11-26",
    "banc": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte kraftstoffRepository.annehmen (src/modules/kraftstoff/repository.js:2480) : reference a un objet existant (anfrageId) non disponible depuis le contexte seul (champ anfrageId)"
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte kraftstoffRepository.annehmen (src/modules/kraftstoff/repository.js:2480) : reference a un objet existant (anfrageId) non disponible depuis le contexte seul (champ anfrageId)"
    },
    "id": "2026-11-26|kraftstoff|funktion|kraftstoff-annehmen#v3",
    "uhr": "2026-11-26T13:00",
@@ -8702,10 +8700,12 @@
    "quelle": "v3",
    "tag": "2026-11-26",
    "banc": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte statistikRepository.eigeneKostenSpeichern (src/modules/statistik/repository.js:849) : valeur d'enum (kategorie) non verifiable sans lire plus de code (champ kategorie)"
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte statistikRepository.eigeneKostenSpeichern (src/modules/statistik/repository.js:849) : valeur d'enum (kategorie) non verifiable sans lire plus de code (champ kategorie)"
    },
    "id": "2026-11-26|statistiker|funktion|statistiker-eigene-kosten-erfassen#v3",
    "uhr": "2026-11-26T13:00",
@@ -8766,10 +8766,12 @@
    "quelle": "v3",
    "tag": "2026-11-26",
    "banc": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte klaerungRepository.fragen (src/modules/ln/klaerung.js:56) : champ (ref) sans correspondance connue dans le contexte (champ ref)"
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte klaerungRepository.fragen (src/modules/ln/klaerung.js:56) : champ (ref) sans correspondance connue dans le contexte (champ ref)"
    },
    "id": "2026-11-26|lnb|funktion|lnb-klaerung-fragen#v3",
    "uhr": "2026-11-26T13:00",
@@ -8827,10 +8829,12 @@
    "quelle": "v3",
    "tag": "2026-11-26",
    "banc": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte projekteRepository.nachtragErfassen (src/modules/projekte/repository.js:440) : champ (projektId) sans correspondance connue dans le contexte (champ projektId)"
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte projekteRepository.nachtragErfassen (src/modules/projekte/repository.js:440) : champ (projektId) sans correspondance connue dans le contexte (champ projektId)"
    },
    "id": "2026-11-26|projektmanager|funktion|pm-nachtrag-candidat#v3",
    "uhr": "2026-11-26T13:00",
@@ -9238,10 +9242,12 @@
    "quelle": "v3",
    "tag": "2026-11-26",
    "banc": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte kontrolleRepository.setzen (src/modules/durchfuehrung/kontrolle.js:172) : champ (tag) sans correspondance connue dans le contexte (champ tag)"
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte kontrolleRepository.setzen (src/modules/durchfuehrung/kontrolle.js:172) : champ (tag) sans correspondance connue dans le contexte (champ tag)"
    },
    "id": "2026-11-26|teamleiter|funktion|teamleiter-praesenz-kontrolle#v3",
    "uhr": "2026-11-26T13:01",
@@ -9303,10 +9309,12 @@
    "quelle": "v3",
    "tag": "2026-11-26",
    "banc": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte bueroRepository.bearbeiten (src/modules/lohn/buero.js:311) : reference a un objet existant (id) non disponible depuis le contexte seul ; bearbeiten agit sur un objet deja cree (champ id)"
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte bueroRepository.bearbeiten (src/modules/lohn/buero.js:311) : reference a un objet existant (id) non disponible depuis le contexte seul ; bearbeiten agit sur un objet deja cree (champ id)"
    },
    "id": "2026-11-26|lohn|funktion|lohn-buero-bearbeiten#v3",
    "uhr": "2026-11-26T13:01",
@@ -9363,10 +9371,12 @@
    "quelle": "v3",
    "tag": "2026-11-26",
    "banc": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte verwaltungRepository.dokumentTypPflichtUmschalten (src/modules/verwaltung/repository.js:3032) : reference a un objet existant (id) non disponible depuis le contexte seul ; dokumentTypPflichtUmschalten agit sur un objet deja cree (champ id)"
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte verwaltungRepository.dokumentTypPflichtUmschalten (src/modules/verwaltung/repository.js:3032) : reference a un objet existant (id) non disponible depuis le contexte seul ; dokumentTypPflichtUmschalten agit sur un objet deja cree (champ id)"
    },
    "id": "2026-11-26|verwaltung|funktion|verwaltung-dokumenttyp-pflicht#v3",
    "uhr": "2026-11-26T13:01",
@@ -9473,10 +9483,12 @@
    "quelle": "v3",
    "tag": "2026-11-26",
    "banc": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte kraftstoffRepository.ablehnen (src/modules/kraftstoff/repository.js:2497) : reference a un objet existant (anfrageId) non disponible depuis le contexte seul (champ anfrageId)"
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte kraftstoffRepository.ablehnen (src/modules/kraftstoff/repository.js:2497) : reference a un objet existant (anfrageId) non disponible depuis le contexte seul (champ anfrageId)"
    },
    "id": "2026-11-26|kraftstoff|funktion|kraftstoff-ablehnen#v3",
    "uhr": "2026-11-26T13:01",
@@ -9533,10 +9545,12 @@
    "quelle": "v3",
    "tag": "2026-11-26",
    "banc": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte unterkunftRepository.anlegen (src/modules/unterkunft/repository.js:93) : champ (daten) sans correspondance connue dans le contexte (champ daten)"
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte unterkunftRepository.anlegen (src/modules/unterkunft/repository.js:93) : champ (daten) sans correspondance connue dans le contexte (champ daten)"
    },
    "id": "2026-11-26|unterkunft|funktion|uh-r2#v3",
    "uhr": "2026-11-26T13:01",
@@ -9591,10 +9605,12 @@
    "quelle": "v3",
    "tag": "2026-11-26",
    "banc": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte statistikRepository.eigeneKostenSpeichern (src/modules/statistik/repository.js:849) : valeur d'enum (kategorie) non verifiable sans lire plus de code (champ kategorie)"
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte statistikRepository.eigeneKostenSpeichern (src/modules/statistik/repository.js:849) : valeur d'enum (kategorie) non verifiable sans lire plus de code (champ kategorie)"
    },
    "id": "2026-11-26|statistiker|funktion|statistiker-eigene-kosten-korrigieren#v3",
    "uhr": "2026-11-26T13:01",
@@ -9650,10 +9666,12 @@
    "quelle": "v3",
    "tag": "2026-11-26",
    "banc": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte klaerungRepository.abschliessen (src/modules/ln/klaerung.js:129) : reference a un objet existant (id) non disponible depuis le contexte seul ; abschliessen agit sur un objet deja cree (champ id)"
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte klaerungRepository.abschliessen (src/modules/ln/klaerung.js:129) : reference a un objet existant (id) non disponible depuis le contexte seul ; abschliessen agit sur un objet deja cree (champ id)"
    },
    "id": "2026-11-26|lnb|funktion|lnb-klaerung-reponse-cloture#v3",
    "uhr": "2026-11-26T13:01",
@@ -9711,10 +9729,12 @@
    "quelle": "v3",
    "tag": "2026-11-26",
    "banc": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte projekteRepository.nachtragStatus (src/modules/projekte/repository.js:485) : reference a un objet existant (id) non disponible depuis le contexte seul ; nachtragStatus agit sur un objet deja cree (champ id)"
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte projekteRepository.nachtragStatus (src/modules/projekte/repository.js:485) : reference a un objet existant (id) non disponible depuis le contexte seul ; nachtragStatus agit sur un objet deja cree (champ id)"
    },
    "id": "2026-11-26|projektmanager|funktion|pm-nachtrag-circuit#v3",
    "uhr": "2026-11-26T13:01",
@@ -9818,10 +9838,12 @@
    "quelle": "v3",
    "tag": "2026-11-26",
    "banc": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte durchfuehrungRepository.setzen (src/modules/durchfuehrung/repository.js:232) : champ (tag) sans correspondance connue dans le contexte (champ tag)"
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte durchfuehrungRepository.setzen (src/modules/durchfuehrung/repository.js:232) : champ (tag) sans correspondance connue dans le contexte (champ tag)"
    },
    "id": "2026-11-26|teamleiter|funktion|teamleiter-durchfuehrung-abschluss#v3",
    "uhr": "2026-11-26T13:02",
@@ -9883,10 +9905,12 @@
    "quelle": "v3",
    "tag": "2026-11-26",
    "banc": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte bueroRepository.pruefen (src/modules/lohn/buero.js:373) : reference a un objet existant (id) non disponible depuis le contexte seul ; pruefen agit sur un objet deja cree (champ id)"
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte bueroRepository.pruefen (src/modules/lohn/buero.js:373) : reference a un objet existant (id) non disponible depuis le contexte seul ; pruefen agit sur un objet deja cree (champ id)"
    },
    "id": "2026-11-26|lohn|funktion|lohn-buero-pruefen#v3",
    "uhr": "2026-11-26T13:02",
@@ -9948,10 +9972,12 @@
    "quelle": "v3",
    "tag": "2026-11-26",
    "banc": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte verwaltungRepository.dokumentTypSpeichern (src/modules/verwaltung/repository.js:3000) : valeur d'enum (typ) non verifiable sans lire plus de code (champ typ)"
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte verwaltungRepository.dokumentTypSpeichern (src/modules/verwaltung/repository.js:3000) : valeur d'enum (typ) non verifiable sans lire plus de code (champ typ)"
    },
    "id": "2026-11-26|verwaltung|funktion|verwaltung-dokumenttyp-warnung#v3",
    "uhr": "2026-11-26T13:02",
@@ -10058,10 +10084,12 @@
    "quelle": "v3",
    "tag": "2026-11-26",
    "banc": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte kraftstoffRepository.anfrageWiederOeffnen (src/modules/kraftstoff/repository.js:2551) : reference a un objet existant (anfrageId) non disponible depuis le contexte seul (champ anfrageId)"
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte kraftstoffRepository.anfrageWiederOeffnen (src/modules/kraftstoff/repository.js:2551) : reference a un objet existant (anfrageId) non disponible depuis le contexte seul (champ anfrageId)"
    },
    "id": "2026-11-26|kraftstoff|funktion|kraftstoff-wieder-oeffnen#v3",
    "uhr": "2026-11-26T13:02",
@@ -10123,10 +10151,12 @@
    "quelle": "v3",
    "tag": "2026-11-26",
    "banc": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte unterkunftRepository.aendern (src/modules/unterkunft/repository.js:129) : champ (patch) sans correspondance connue dans le contexte (champ patch)"
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte unterkunftRepository.aendern (src/modules/unterkunft/repository.js:129) : champ (patch) sans correspondance connue dans le contexte (champ patch)"
    },
    "id": "2026-11-26|unterkunft|funktion|uh-r3#v3",
    "uhr": "2026-11-26T13:02",
@@ -10181,10 +10211,12 @@
    "quelle": "v3",
    "tag": "2026-11-26",
    "banc": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte statistikRepository.eigeneKostenLoeschen (src/modules/statistik/repository.js:897) : reference a un objet existant (id) non disponible depuis le contexte seul ; eigeneKostenLoeschen agit sur un objet deja cree (champ id)"
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte statistikRepository.eigeneKostenLoeschen (src/modules/statistik/repository.js:897) : reference a un objet existant (id) non disponible depuis le contexte seul ; eigeneKostenLoeschen agit sur un objet deja cree (champ id)"
    },
    "id": "2026-11-26|statistiker|funktion|statistiker-eigene-kosten-loeschen#v3",
    "uhr": "2026-11-26T13:02",
@@ -10240,10 +10272,12 @@
    "quelle": "v3",
    "tag": "2026-11-26",
    "banc": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte rechnungRepository.bestaetigen (src/modules/ln/rechnungRepository.js:102) : champ (key) sans correspondance connue dans le contexte (champ key)"
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte rechnungRepository.bestaetigen (src/modules/ln/rechnungRepository.js:102) : champ (key) sans correspondance connue dans le contexte (champ key)"
    },
    "id": "2026-11-26|lnb|funktion|lnb-rechnung-abgleich#v3",
    "uhr": "2026-11-26T13:02",
@@ -10412,10 +10446,12 @@
    "quelle": "v3",
    "tag": "2026-11-26",
    "banc": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte projekteRepository.nachtragErfassen (src/modules/projekte/repository.js:440) : champ (projektId) sans correspondance connue dans le contexte (champ projektId)"
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte projekteRepository.nachtragErfassen (src/modules/projekte/repository.js:440) : champ (projektId) sans correspondance connue dans le contexte (champ projektId)"
    },
    "id": "2026-11-26|teamleiter|funktion|teamleiter-nachtrag-einreichen#v3",
    "uhr": "2026-11-26T13:03",
@@ -10473,10 +10509,12 @@
    "quelle": "v3",
    "tag": "2026-11-26",
    "banc": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte bueroRepository.pruefungAufheben (src/modules/lohn/buero.js:463) : reference a un objet existant (id) non disponible depuis le contexte seul ; pruefungAufheben agit sur un objet deja cree (champ id)"
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte bueroRepository.pruefungAufheben (src/modules/lohn/buero.js:463) : reference a un objet existant (id) non disponible depuis le contexte seul ; pruefungAufheben agit sur un objet deja cree (champ id)"
    },
    "id": "2026-11-26|lohn|funktion|lohn-buero-pruefung-aufheben#v3",
    "uhr": "2026-11-26T13:03",
@@ -10533,10 +10571,12 @@
    "quelle": "v3",
    "tag": "2026-11-26",
    "banc": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte verwaltungRepository.dokumentTypLoeschen (src/modules/verwaltung/repository.js:3016) : reference a un objet existant (id) non disponible depuis le contexte seul ; dokumentTypLoeschen agit sur un objet deja cree (champ id)"
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte verwaltungRepository.dokumentTypLoeschen (src/modules/verwaltung/repository.js:3016) : reference a un objet existant (id) non disponible depuis le contexte seul ; dokumentTypLoeschen agit sur un objet deja cree (champ id)"
    },
    "id": "2026-11-26|verwaltung|funktion|verwaltung-dokumenttyp-loeschen-retour#v3",
    "uhr": "2026-11-26T13:03",
@@ -10638,10 +10678,12 @@
    "quelle": "v3",
    "tag": "2026-11-26",
    "banc": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte kraftstoffRepository.freigabeKorrigieren (src/modules/kraftstoff/repository.js:2552) : reference a un objet existant (anfrageId) non disponible depuis le contexte seul (champ anfrageId)"
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte kraftstoffRepository.freigabeKorrigieren (src/modules/kraftstoff/repository.js:2552) : reference a un objet existant (anfrageId) non disponible depuis le contexte seul (champ anfrageId)"
    },
    "id": "2026-11-26|kraftstoff|funktion|kraftstoff-freigabe-korrigieren#v3",
    "uhr": "2026-11-26T13:03",
@@ -10703,10 +10745,12 @@
    "quelle": "v3",
    "tag": "2026-11-26",
    "banc": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte unterkunftRepository.belegen (src/modules/unterkunft/repository.js:253) : pas d'horaire dans le contexte (champ von)"
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte unterkunftRepository.belegen (src/modules/unterkunft/repository.js:253) : pas d'horaire dans le contexte (champ von)"
    },
    "id": "2026-11-26|unterkunft|funktion|uh-r4#v3",
    "uhr": "2026-11-26T13:03",
@@ -10783,11 +10827,9 @@
    "torOrt": "src/modules/statistik/repository.js:898",
    "aufruf": "src/modules/statistik/components/StatistikBereich.jsx:1355",
    "eingabe": {
-    "datum": "2026-11-26",
-    "monat": "2026-11",
-    "mitarbeiter": "M01",
-    "baustelle": "VT2609-B05 Darmstadt",
-    "text": "VT2609 · Kostenmodell › Eigene Kosten wiederherstellen"
+    "akteur": "p-rolle-statistiker",
+    "drole": "statistiker",
+    "grund": "VT2609 · Kostenmodell › Eigene Kosten wiederherstellen"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -10827,10 +10869,12 @@
    "quelle": "v3",
    "tag": "2026-11-26",
    "banc": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte rechnungRepository.bestaetigen (src/modules/ln/rechnungRepository.js:102) : champ (key) sans correspondance connue dans le contexte (champ key)"
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte rechnungRepository.bestaetigen (src/modules/ln/rechnungRepository.js:102) : champ (key) sans correspondance connue dans le contexte (champ key)"
    },
    "id": "2026-11-26|lnb|funktion|lnb-rechnung-manuel-zeitraum-anr#v3",
    "uhr": "2026-11-26T13:03",
@@ -10892,10 +10936,12 @@
    "quelle": "v3",
    "tag": "2026-11-26",
    "banc": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte projekteRepository.nachtragStatus (src/modules/projekte/repository.js:485) : reference a un objet existant (id) non disponible depuis le contexte seul ; nachtragStatus agit sur un objet deja cree (champ id)"
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte projekteRepository.nachtragStatus (src/modules/projekte/repository.js:485) : reference a un objet existant (id) non disponible depuis le contexte seul ; nachtragStatus agit sur un objet deja cree (champ id)"
    },
    "id": "2026-11-26|projektmanager|funktion|pm-nachtrag-abrechnen#v3",
    "uhr": "2026-11-26T13:03",
@@ -10999,10 +11045,12 @@
    "quelle": "v3",
    "tag": "2026-11-26",
    "banc": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte planungRepository.writeWeekZusammengefuehrt (src/data/repositories/planung.js:812) : champ (tag) sans correspondance connue dans le contexte (champ tag)"
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte planungRepository.writeWeekZusammengefuehrt (src/data/repositories/planung.js:812) : champ (tag) sans correspondance connue dans le contexte (champ tag)"
    },
    "id": "2026-11-26|teamleiter|funktion|teamleiter-plan-kasten#v3",
    "uhr": "2026-11-26T13:04",
@@ -11063,10 +11111,12 @@
    "quelle": "v3",
    "tag": "2026-11-26",
    "banc": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte bueroRepository.loeschen (src/modules/lohn/buero.js:244) : reference a un objet existant (id) non disponible depuis le contexte seul ; loeschen agit sur un objet deja cree (champ id)"
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte bueroRepository.loeschen (src/modules/lohn/buero.js:244) : reference a un objet existant (id) non disponible depuis le contexte seul ; loeschen agit sur un objet deja cree (champ id)"
    },
    "id": "2026-11-26|lohn|funktion|lohn-buero-corbeille#v3",
    "uhr": "2026-11-26T13:04",
@@ -11122,10 +11172,12 @@
    "quelle": "v3",
    "tag": "2026-11-26",
    "banc": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte verwaltungRepository.psaArtikelSpeichern (src/modules/verwaltung/repository.js:3126) : champ (groesse) sans correspondance connue dans le contexte (champ groesse)"
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte verwaltungRepository.psaArtikelSpeichern (src/modules/verwaltung/repository.js:3126) : champ (groesse) sans correspondance connue dans le contexte (champ groesse)"
    },
    "id": "2026-11-26|verwaltung|funktion|verwaltung-psa-artikel#v3",
    "uhr": "2026-11-26T13:04",
@@ -11232,10 +11284,12 @@
    "quelle": "v3",
    "tag": "2026-11-26",
    "banc": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte kraftstoffRepository.belegPruefen (src/modules/kraftstoff/repository.js:2510) : reference a un objet existant (belegId) non disponible depuis le contexte seul (champ belegId)"
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte kraftstoffRepository.belegPruefen (src/modules/kraftstoff/repository.js:2510) : reference a un objet existant (belegId) non disponible depuis le contexte seul (champ belegId)"
    },
    "id": "2026-11-26|kraftstoff|funktion|kraftstoff-tankbeleg-pruefen#v3",
    "uhr": "2026-11-26T13:04",
@@ -11297,10 +11351,12 @@
    "quelle": "v3",
    "tag": "2026-11-26",
    "banc": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte unterkunftRepository.zahlungErfassen (src/modules/unterkunft/repository.js:478) : aucun montant reel dans le monde pour ce geste (champ betrag)"
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte unterkunftRepository.zahlungErfassen (src/modules/unterkunft/repository.js:478) : aucun montant reel dans le monde pour ce geste (champ betrag)"
    },
    "id": "2026-11-26|unterkunft|funktion|uh-r5#v3",
    "uhr": "2026-11-26T13:04",
@@ -11412,10 +11468,12 @@
    "quelle": "v3",
    "tag": "2026-11-26",
    "banc": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte kanalRepository.senden (src/modules/ln/kanalRepository.js:34) : pas de nom d'expediteur (champ vonName)"
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte kanalRepository.senden (src/modules/ln/kanalRepository.js:34) : pas de nom d'expediteur (champ vonName)"
    },
    "id": "2026-11-26|lnb|funktion|lnb-sakra-kanal#v3",
    "uhr": "2026-11-26T13:04",
@@ -11471,10 +11529,12 @@
    "quelle": "v3",
    "tag": "2026-11-26",
    "banc": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte anschlaegeRepository.erstellen (src/modules/anschlaege/repository.js:72) : champ (zielgruppe) sans correspondance connue dans le contexte (champ zielgruppe)"
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte anschlaegeRepository.erstellen (src/modules/anschlaege/repository.js:72) : champ (zielgruppe) sans correspondance connue dans le contexte (champ zielgruppe)"
    },
    "id": "2026-11-26|projektmanager|funktion|pm-aushang-veroeffentlichen#v3",
    "uhr": "2026-11-26T13:04",
@@ -11586,10 +11646,12 @@
    "quelle": "v3",
    "tag": "2026-11-26",
    "banc": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte bueroRepository.konditionSetzen (src/modules/lohn/buero.js:522) : champ (patch) sans correspondance connue dans le contexte (champ patch)"
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte bueroRepository.konditionSetzen (src/modules/lohn/buero.js:522) : champ (patch) sans correspondance connue dans le contexte (champ patch)"
    },
    "id": "2026-11-26|lohn|funktion|lohn-buero-konditionen#v3",
    "uhr": "2026-11-26T13:05",
@@ -11650,10 +11712,12 @@
    "quelle": "v3",
    "tag": "2026-11-26",
    "banc": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte verwaltungRepository.psaBestellungSpeichern (src/modules/verwaltung/repository.js:3129) : champ (b) sans correspondance connue dans le contexte (champ b)"
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte verwaltungRepository.psaBestellungSpeichern (src/modules/verwaltung/repository.js:3129) : champ (b) sans correspondance connue dans le contexte (champ b)"
    },
    "id": "2026-11-26|verwaltung|funktion|verwaltung-psa-bestellung-anlegen#v3",
    "uhr": "2026-11-26T13:05",
@@ -11760,10 +11824,12 @@
    "quelle": "v3",
    "tag": "2026-11-26",
    "banc": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte kraftstoffRepository.pruefungWiederOeffnen (src/modules/kraftstoff/repository.js:2556) : reference a un objet existant (belegId) non disponible depuis le contexte seul (champ belegId)"
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte kraftstoffRepository.pruefungWiederOeffnen (src/modules/kraftstoff/repository.js:2556) : reference a un objet existant (belegId) non disponible depuis le contexte seul (champ belegId)"
    },
    "id": "2026-11-26|kraftstoff|funktion|kraftstoff-pruefung-wieder-oeffnen#v3",
    "uhr": "2026-11-26T13:05",
@@ -11820,10 +11886,12 @@
    "quelle": "v3",
    "tag": "2026-11-26",
    "banc": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte unterkunftRepository.aendern (src/modules/unterkunft/repository.js:129) : champ (patch) sans correspondance connue dans le contexte (champ patch)"
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte unterkunftRepository.aendern (src/modules/unterkunft/repository.js:129) : champ (patch) sans correspondance connue dans le contexte (champ patch)"
    },
    "id": "2026-11-26|unterkunft|funktion|uh-r6#v3",
    "uhr": "2026-11-26T13:05",
@@ -11935,10 +12003,12 @@
    "quelle": "v3",
    "tag": "2026-11-26",
    "banc": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte anschlaegeRepository.aendern (src/modules/anschlaege/repository.js:144) : reference a un objet existant (id) non disponible depuis le contexte seul ; aendern agit sur un objet deja cree (champ id)"
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte anschlaegeRepository.aendern (src/modules/anschlaege/repository.js:144) : reference a un objet existant (id) non disponible depuis le contexte seul ; aendern agit sur un objet deja cree (champ id)"
    },
    "id": "2026-11-26|projektmanager|funktion|pm-aushang-suivi#v3",
    "uhr": "2026-11-26T13:05",
@@ -12012,12 +12082,9 @@
    "aufruf": "src/modules/phasec/PhaseCSchirme.jsx:748",
    "lesePorte": "qmFreigabeRepository.liste",
    "eingabe": {
-    "datum": "2026-11-26",
-    "mitarbeiter": "M01",
-    "baustelle": "VT2609-B05 Darmstadt",
-    "anr": "A9001005",
-    "schicht": "13:00-19:00",
-    "text": "VT2609 · Kontrolle vorbereiten › Modèle libéré"
+    "grund": "VT2609 · Kontrolle vorbereiten › Modèle libéré",
+    "von": "13:00",
+    "drole": "teamleiter"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -12128,11 +12195,9 @@
    "torOrt": "src/modules/lohn/buero.js:582",
    "aufruf": "src/modules/lohn/components/BueroTab.jsx:856",
    "eingabe": {
-    "datum": "2026-11-26",
     "monat": "2026-11",
-    "mitarbeiter": "M01",
-    "baustelle": "VT2609-B05 Darmstadt",
-    "text": "VT2609 · Büro › fermer / rouvrir le mois (photo + DATEV Büro)"
+    "akteur": "p-rolle-lohn",
+    "rolle": "lohn"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -12177,10 +12242,12 @@
    "quelle": "v3",
    "tag": "2026-11-26",
    "banc": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte verwaltungRepository.psaBestellungLiefern (src/modules/verwaltung/repository.js:3130) : reference a un objet existant (id) non disponible depuis le contexte seul ; psaBestellungLiefern agit sur un objet deja cree (champ id)"
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte verwaltungRepository.psaBestellungLiefern (src/modules/verwaltung/repository.js:3130) : reference a un objet existant (id) non disponible depuis le contexte seul ; psaBestellungLiefern agit sur un objet deja cree (champ id)"
    },
    "id": "2026-11-26|verwaltung|funktion|verwaltung-psa-livraison#v3",
    "uhr": "2026-11-26T13:06",
@@ -12240,10 +12307,12 @@
    "quelle": "v3",
    "tag": "2026-11-26",
    "banc": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte materialRepository.fehlschlagVerbuchen (src/modules/material/repository.js:2292) : reference a un objet existant (id) non disponible depuis le contexte seul ; fehlschlagVerbuchen agit sur un objet deja cree (champ id)"
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte materialRepository.fehlschlagVerbuchen (src/modules/material/repository.js:2292) : reference a un objet existant (id) non disponible depuis le contexte seul ; fehlschlagVerbuchen agit sur un objet deja cree (champ id)"
    },
    "id": "2026-11-26|material|funktion|material-nicht-angekommen#v3",
    "uhr": "2026-11-26T13:06",
@@ -12306,10 +12375,12 @@
    "quelle": "v3",
    "tag": "2026-11-26",
    "banc": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte kraftstoffRepository.erinnern (src/modules/kraftstoff/repository.js:2537) : reference a un objet existant (belegId) non disponible depuis le contexte seul (champ belegId)"
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte kraftstoffRepository.erinnern (src/modules/kraftstoff/repository.js:2537) : reference a un objet existant (belegId) non disponible depuis le contexte seul (champ belegId)"
    },
    "id": "2026-11-26|kraftstoff|funktion|kraftstoff-erinnern#v3",
    "uhr": "2026-11-26T13:06",
@@ -12366,10 +12437,12 @@
    "quelle": "v3",
    "tag": "2026-11-26",
    "banc": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte unterkunftRepository.aendern (src/modules/unterkunft/repository.js:129) : champ (patch) sans correspondance connue dans le contexte (champ patch)"
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte unterkunftRepository.aendern (src/modules/unterkunft/repository.js:129) : champ (patch) sans correspondance connue dans le contexte (champ patch)"
    },
    "id": "2026-11-26|unterkunft|funktion|uh-r7#v3",
    "uhr": "2026-11-26T13:06",
@@ -12574,10 +12647,12 @@
    "quelle": "v3",
    "tag": "2026-11-26",
    "banc": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte verwaltungRepository.psaBestellungLoeschen (src/modules/verwaltung/repository.js:3141) : reference a un objet existant (id) non disponible depuis le contexte seul ; psaBestellungLoeschen agit sur un objet deja cree (champ id)"
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte verwaltungRepository.psaBestellungLoeschen (src/modules/verwaltung/repository.js:3141) : reference a un objet existant (id) non disponible depuis le contexte seul ; psaBestellungLoeschen agit sur un objet deja cree (champ id)"
    },
    "id": "2026-11-26|verwaltung|funktion|verwaltung-psa-bestellung-loeschen-retour#v3",
    "uhr": "2026-11-26T13:07",
@@ -12632,10 +12707,12 @@
    "quelle": "v3",
    "tag": "2026-11-26",
    "banc": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte materialRepository.fehlschlagAufheben (src/modules/material/repository.js:2294) : reference a un objet existant (id) non disponible depuis le contexte seul ; fehlschlagAufheben agit sur un objet deja cree (champ id)"
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte materialRepository.fehlschlagAufheben (src/modules/material/repository.js:2294) : reference a un objet existant (id) non disponible depuis le contexte seul ; fehlschlagAufheben agit sur un objet deja cree (champ id)"
    },
    "id": "2026-11-26|material|funktion|material-fehlschlag-aufheben#v3",
    "uhr": "2026-11-26T13:07",
@@ -12698,10 +12775,12 @@
    "quelle": "v3",
    "tag": "2026-11-26",
    "banc": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte kraftstoffRepository.belegverlustErfassen (src/modules/kraftstoff/repository.js:2385) : champ (transaktionId) sans correspondance connue dans le contexte (champ transaktionId)"
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte kraftstoffRepository.belegverlustErfassen (src/modules/kraftstoff/repository.js:2385) : champ (transaktionId) sans correspondance connue dans le contexte (champ transaktionId)"
    },
    "id": "2026-11-26|kraftstoff|funktion|kraftstoff-belegverlust#v3",
    "uhr": "2026-11-26T13:07",
@@ -12778,11 +12857,9 @@
    "torOrt": "src/modules/unterkunft/repository.js:174",
    "aufruf": "src/modules/unterkunft/components/UnterkunftHaeuser.jsx:659",
    "eingabe": {
-    "datum": "2026-11-26",
-    "unterkunft": "VT2609-U01 Mannheim",
-    "mitarbeiter": "M01",
-    "monat": "2026-11",
-    "text": "VT2609 · Unterkünfte — la carte de chaque logement, son contrat, son occupation et son loyer, et la porte de création › Supprimer nomme la maison, exige le mot, et ne ment pas sur ce qui part"
+    "id": "vt2609-uk-01",
+    "akteur": "p-rolle-unterkunft",
+    "grund": "VT2609 · Unterkünfte — la carte de chaque logement, son contrat, son occupation et son loyer, et la porte de création › Supprimer nomme la maison, exige le mot, et ne ment pas sur ce qui part"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -12825,10 +12902,12 @@
    "quelle": "v3",
    "tag": "2026-11-26",
    "banc": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte entscheidungRepository.vorschlagen (src/modules/statistik/entscheidungen.js:60) : champ (daten) sans correspondance connue dans le contexte (champ daten)"
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte entscheidungRepository.vorschlagen (src/modules/statistik/entscheidungen.js:60) : champ (daten) sans correspondance connue dans le contexte (champ daten)"
    },
    "id": "2026-11-26|statistiker|funktion|statistiker-entscheidung-vorschlagen#v3",
    "uhr": "2026-11-26T13:07",
@@ -12901,11 +12980,10 @@
    "torOrt": "src/modules/abschluss/repository.js:302",
    "aufruf": "src/modules/abschluss/components/MonatsAbschluss.jsx:229",
    "eingabe": {
-    "datum": "2026-11-26",
     "monat": "2026-11",
-    "mitarbeiter": "M01",
-    "baustelle": "VT2609-B05 Darmstadt",
-    "text": "VT2609 · Lohn-Monat › Monat wieder öffnen (réouverture d'un mois clos)"
+    "grund": "VT2609 · Lohn-Monat › Monat wieder öffnen (réouverture d'un mois clos)",
+    "akteur": "p-rolle-master",
+    "rolle": "master"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -12945,10 +13023,12 @@
    "quelle": "v3",
    "tag": "2026-11-26",
    "banc": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte lohnExportRepository.hinterlegen (src/modules/dateien/lohnexport.js:344) : champ (eintrag) sans correspondance connue dans le contexte (champ eintrag)"
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte lohnExportRepository.hinterlegen (src/modules/dateien/lohnexport.js:344) : champ (eintrag) sans correspondance connue dans le contexte (champ eintrag)"
    },
    "id": "2026-11-26|lohn|funktion|lohn-export-pdf#v3",
    "uhr": "2026-11-26T13:08",
@@ -13024,10 +13104,15 @@
    "torOrt": "src/modules/verwaltung/repository.js:3123",
    "aufruf": "src/modules/verwaltung/components/VerwaltungBereich.jsx:940",
    "eingabe": {
-    "datum": "2026-11-26",
-    "mitarbeiter": "M01",
-    "name": "Jonas Weber",
-    "text": "VT2609 · Unterlagenkasten › « Funktionen bearbeiten »"
+    "maId": "m01",
+    "funktionen": [
+     "100 SI",
+     "150 SA",
+     "250 BAE",
+     "300 SAS",
+     "325 BÜP"
+    ],
+    "akteur": "p-rolle-verwaltung"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -13066,10 +13151,12 @@
    "quelle": "v3",
    "tag": "2026-11-26",
    "banc": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte materialRepository.bewegungMengeKorrigieren (src/modules/material/repository.js:2316) : reference a un objet existant (id) non disponible depuis le contexte seul ; bewegungMengeKorrigieren agit sur un objet deja cree (champ id)"
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte materialRepository.bewegungMengeKorrigieren (src/modules/material/repository.js:2316) : reference a un objet existant (id) non disponible depuis le contexte seul ; bewegungMengeKorrigieren agit sur un objet deja cree (champ id)"
    },
    "id": "2026-11-26|material|funktion|material-menge-korrigieren#v3",
    "uhr": "2026-11-26T13:08",
@@ -13132,10 +13219,12 @@
    "quelle": "v3",
    "tag": "2026-11-26",
    "banc": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte entscheidungRepository.korrigieren (src/modules/statistik/entscheidungen.js:150) : reference a un objet existant (id) non disponible depuis le contexte seul ; korrigieren agit sur un objet deja cree (champ id)"
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte entscheidungRepository.korrigieren (src/modules/statistik/entscheidungen.js:150) : reference a un objet existant (id) non disponible depuis le contexte seul ; korrigieren agit sur un objet deja cree (champ id)"
    },
    "id": "2026-11-26|statistiker|funktion|statistiker-entscheidung-korrigieren#v3",
    "uhr": "2026-11-26T13:08",
@@ -13192,10 +13281,12 @@
    "quelle": "v3",
    "tag": "2026-11-26",
    "banc": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte lohnExportRepository.hinterlegen (src/modules/dateien/lohnexport.js:344) : champ (eintrag) sans correspondance connue dans le contexte (champ eintrag)"
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte lohnExportRepository.hinterlegen (src/modules/dateien/lohnexport.js:344) : champ (eintrag) sans correspondance connue dans le contexte (champ eintrag)"
    },
    "id": "2026-11-26|lohn|funktion|lohn-export-excel#v3",
    "uhr": "2026-11-26T13:09",
@@ -13255,10 +13346,12 @@
    "quelle": "v3",
    "tag": "2026-11-26",
    "banc": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte verwaltungRepository.dokumentSpeichern (src/modules/verwaltung/repository.js:3053) : reference a un objet existant (typId) non disponible depuis le contexte seul (champ typId)"
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte verwaltungRepository.dokumentSpeichern (src/modules/verwaltung/repository.js:3053) : reference a un objet existant (typId) non disponible depuis le contexte seul (champ typId)"
    },
    "id": "2026-11-26|verwaltung|funktion|verwaltung-dokument-hinzufuegen#v3",
    "uhr": "2026-11-26T13:09",
@@ -13313,10 +13406,12 @@
    "quelle": "v3",
    "tag": "2026-11-26",
    "banc": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte materialRepository.annahmeKorrigieren (src/modules/material/repository.js:2317) : champ (bewegungId) sans correspondance connue dans le contexte (champ bewegungId)"
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte materialRepository.annahmeKorrigieren (src/modules/material/repository.js:2317) : champ (bewegungId) sans correspondance connue dans le contexte (champ bewegungId)"
    },
    "id": "2026-11-26|material|funktion|material-annahme-korrigieren#v3",
    "uhr": "2026-11-26T13:09",
@@ -13373,10 +13468,12 @@
    "quelle": "v3",
    "tag": "2026-11-26",
    "banc": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte materialRepository.qrEinzelKategorieSetzen (src/modules/material/repository.js:2295) : valeur d'enum (kategorie) non verifiable sans lire plus de code (champ kategorie)"
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte materialRepository.qrEinzelKategorieSetzen (src/modules/material/repository.js:2295) : valeur d'enum (kategorie) non verifiable sans lire plus de code (champ kategorie)"
    },
    "id": "2026-11-26|master|funktion|material-etiketten-qr-einzel#v3",
    "uhr": "2026-11-26T13:09",
@@ -13437,10 +13534,12 @@
    "quelle": "v3",
    "tag": "2026-11-26",
    "banc": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte wirtschaftRegelnRepository.setzen (src/modules/statistik/entscheidungen.js:248) : champ (patch) sans correspondance connue dans le contexte (champ patch)"
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte wirtschaftRegelnRepository.setzen (src/modules/statistik/entscheidungen.js:248) : champ (patch) sans correspondance connue dans le contexte (champ patch)"
    },
    "id": "2026-11-26|statistiker|funktion|statistiker-wirtschaftsregeln-aendern#v3",
    "uhr": "2026-11-26T13:09",
@@ -13500,10 +13599,12 @@
    "quelle": "v3",
    "tag": "2026-11-26",
    "banc": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte lohnExportRepository.hinterlegen (src/modules/dateien/lohnexport.js:344) : champ (eintrag) sans correspondance connue dans le contexte (champ eintrag)"
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte lohnExportRepository.hinterlegen (src/modules/dateien/lohnexport.js:344) : champ (eintrag) sans correspondance connue dans le contexte (champ eintrag)"
    },
    "id": "2026-11-26|lohn|funktion|lohn-export-csv#v3",
    "uhr": "2026-11-26T13:10",
@@ -13563,10 +13664,12 @@
    "quelle": "v3",
    "tag": "2026-11-26",
    "banc": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte verwaltungRepository.dokumentPruefen (src/modules/verwaltung/repository.js:3069) : reference a un objet existant (id) non disponible depuis le contexte seul ; dokumentPruefen agit sur un objet deja cree (champ id)"
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte verwaltungRepository.dokumentPruefen (src/modules/verwaltung/repository.js:3069) : reference a un objet existant (id) non disponible depuis le contexte seul ; dokumentPruefen agit sur un objet deja cree (champ id)"
    },
    "id": "2026-11-26|verwaltung|funktion|verwaltung-dokument-pruefen#v3",
    "uhr": "2026-11-26T13:10",
@@ -13627,10 +13730,12 @@
    "quelle": "v3",
    "tag": "2026-11-26",
    "banc": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte materialRepository.verlustBuchen (src/modules/material/repository.js:2320) : valeur d'enum (art) non verifiable sans lire plus de code (champ art)"
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte materialRepository.verlustBuchen (src/modules/material/repository.js:2320) : valeur d'enum (art) non verifiable sans lire plus de code (champ art)"
    },
    "id": "2026-11-26|material|funktion|material-verlust-melden#v3",
    "uhr": "2026-11-26T13:10",
@@ -13709,11 +13814,8 @@
    "torOrt": "src/modules/statistik/entscheidungen.js:285",
    "aufruf": "src/modules/statistik/components/WirtschaftCockpit.jsx:284",
    "eingabe": {
-    "datum": "2026-11-26",
-    "monat": "2026-11",
-    "mitarbeiter": "M01",
-    "baustelle": "VT2609-B05 Darmstadt",
-    "text": "VT2609 · Wirtschafts-Cockpit › Wirtschafts-Regeln auf Standard zurücksetzen"
+    "akteur": "p-rolle-statistiker",
+    "grund": "VT2609 · Wirtschafts-Cockpit › Wirtschafts-Regeln auf Standard zurücksetzen"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -13757,10 +13859,12 @@
    "quelle": "v3",
    "tag": "2026-11-26",
    "banc": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte lohnExportRepository.hinterlegen (src/modules/dateien/lohnexport.js:344) : champ (eintrag) sans correspondance connue dans le contexte (champ eintrag)"
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte lohnExportRepository.hinterlegen (src/modules/dateien/lohnexport.js:344) : champ (eintrag) sans correspondance connue dans le contexte (champ eintrag)"
    },
    "id": "2026-11-26|lohn|funktion|lohn-export-datev#v3",
    "uhr": "2026-11-26T13:11",
@@ -13820,10 +13924,12 @@
    "quelle": "v3",
    "tag": "2026-11-26",
    "banc": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte verwaltungRepository.dokumentLoeschen (src/modules/verwaltung/repository.js:3063) : reference a un objet existant (id) non disponible depuis le contexte seul ; dokumentLoeschen agit sur un objet deja cree (champ id)"
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte verwaltungRepository.dokumentLoeschen (src/modules/verwaltung/repository.js:3063) : reference a un objet existant (id) non disponible depuis le contexte seul ; dokumentLoeschen agit sur un objet deja cree (champ id)"
    },
    "id": "2026-11-26|verwaltung|funktion|verwaltung-dokument-entfernen-retour#v3",
    "uhr": "2026-11-26T13:11",
@@ -13879,10 +13985,12 @@
    "quelle": "v3",
    "tag": "2026-11-26",
    "banc": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte materialRepository.verlustBuchen (src/modules/material/repository.js:2320) : valeur d'enum (art) non verifiable sans lire plus de code (champ art)"
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte materialRepository.verlustBuchen (src/modules/material/repository.js:2320) : valeur d'enum (art) non verifiable sans lire plus de code (champ art)"
    },
    "id": "2026-11-26|material|funktion|material-schaden-melden#v3",
    "uhr": "2026-11-26T13:11",
@@ -14007,11 +14115,11 @@
    "torOrt": "src/modules/lohn/repository.js:542",
    "aufruf": "src/modules/lohn/components/LohnBereich.jsx:683",
    "eingabe": {
-    "datum": "2026-11-26",
     "monat": "2026-11",
-    "mitarbeiter": "M01",
-    "baustelle": "VT2609-B05 Darmstadt",
-    "text": "VT2609 · Lohn-Monat › Lohn freigeben (par salarié)"
+    "mitarbeiterId": "m01",
+    "name": "Jonas Weber",
+    "akteur": "p-rolle-lohn",
+    "drole": "lohn"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -14056,10 +14164,12 @@
    "quelle": "v3",
    "tag": "2026-11-26",
    "banc": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte materialRepository.bewegungLoeschen (src/modules/material/repository.js:2285) : reference a un objet existant (id) non disponible depuis le contexte seul ; bewegungLoeschen agit sur un objet deja cree (champ id)"
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte materialRepository.bewegungLoeschen (src/modules/material/repository.js:2285) : reference a un objet existant (id) non disponible depuis le contexte seul ; bewegungLoeschen agit sur un objet deja cree (champ id)"
    },
    "id": "2026-11-26|material|funktion|material-journal-supprimer-ligne#v3",
    "uhr": "2026-11-26T13:12",
@@ -14137,11 +14247,11 @@
    "torOrt": "src/modules/lohn/repository.js:599",
    "aufruf": "src/modules/lohn/components/LohnBereich.jsx:695",
    "eingabe": {
-    "datum": "2026-11-26",
     "monat": "2026-11",
-    "mitarbeiter": "M01",
-    "baustelle": "VT2609-B05 Darmstadt",
-    "text": "VT2609 · Lohn-Monat › Freigabe zurücknehmen"
+    "mitarbeiterId": "m01",
+    "grund": "VT2609 · Lohn-Monat › Freigabe zurücknehmen",
+    "akteur": "p-rolle-lohn",
+    "drole": "lohn"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -17841,10 +17951,12 @@
    "quelle": "v3",
    "tag": "2026-11-26",
    "banc": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte notificationsRepository.savePushSubscription (src/modules/notifications/repository.js:1469) : champ (sub) sans correspondance connue dans le contexte (champ sub)"
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte notificationsRepository.savePushSubscription (src/modules/notifications/repository.js:1469) : champ (sub) sans correspondance connue dans le contexte (champ sub)"
    },
    "id": "2026-11-26|mitarbeiter|funktion|mitarbeiter-push#v3",
    "uhr": "2026-11-26T20:40",
