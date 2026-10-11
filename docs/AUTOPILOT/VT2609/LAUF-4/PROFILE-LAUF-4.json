@@ -1,5 +1,5 @@
 {
- "erzeugt": "2026-10-11T22:34:51.668Z",
+ "erzeugt": "2026-10-11T22:35:01.647Z",
  "fenster": {
   "von": "2026-11-26",
   "bis": "2026-12-16"
@@ -16235,6 +16235,417 @@
     {
      "ref": "DREHBUCH-14-TAGE.json#2026-12-09/unterkunft/0",
      "texte": "CLOCHES · ce profil relit les cloches que les maillons de chaîne lui ont envoyées (T3 7) : chacune est ARRIVÉE, elle nomme son objet, elle s'ouvre sur lui, et elle se retire une fois lue. Une cloche attendue qui manque est un défaut, et une cloche arrivée chez le mauvais profil aussi",
+     "preuve": "aucun data-anker ni fonction de la Seitenabdeckung ne porte ce renvoi dans le code d'aujourd'hui"
+    }
+   ],
+   "zuErledigen": {
+    "boitesVues": [
+     "postfach",
+     "todos",
+     "msgs"
+    ],
+    "coquilleCommune": false,
+    "note": "Pas de Postfach commun par profil (KONZEPT-POSTFACH-PRO-PROFIL-2026-10-09.md) ; seules des boîtes ponctuelles existent, listées dans boitesVues."
+   },
+   "fehlerDerApp": []
+  },
+  "fahrgemeinschaft": {
+   "drole": "fahrgemeinschaft",
+   "konto": "p-rolle-fahrgemeinschaft",
+   "label": "Fahrgemeinschaft",
+   "start": "lage",
+   "metier": "fahrgemeinschaft",
+   "menue": [
+    {
+     "view": "lage",
+     "label": "Lage",
+     "gruppe": "SMART",
+     "v3": [],
+     "deckung": [
+      "2026-12-16|k10-fahrgemeinschaft-lage#deckung"
+     ]
+    },
+    {
+     "view": "assistent",
+     "label": "Josan-Assistent",
+     "gruppe": "SMART",
+     "v3": [],
+     "deckung": [
+      "2026-11-26|k10-fahrgemeinschaft-assistent#deckung"
+     ]
+    },
+    {
+     "view": "monat",
+     "label": "Monat & Statistik",
+     "gruppe": "STEUERUNG",
+     "v3": [],
+     "deckung": [
+      "2026-11-27|k10-fahrgemeinschaft-monat#deckung"
+     ]
+    },
+    {
+     "view": "plan",
+     "label": "Wochenplan",
+     "gruppe": "PLANUNG",
+     "v3": [],
+     "deckung": [
+      "2026-11-28|k10-fahrgemeinschaft-plan#deckung"
+     ]
+    },
+    {
+     "view": "quartal",
+     "label": "Wochen-Übersicht",
+     "gruppe": "PLANUNG",
+     "v3": [],
+     "deckung": [
+      "2026-11-29|k10-fahrgemeinschaft-quartal#deckung"
+     ]
+    },
+    {
+     "view": "bilanz",
+     "label": "Wochenbilanz",
+     "gruppe": "PLANUNG",
+     "v3": [],
+     "deckung": [
+      "2026-11-30|k10-fahrgemeinschaft-bilanz#deckung"
+     ]
+    },
+    {
+     "view": "postfach",
+     "label": "Baustellen-Postfach",
+     "gruppe": "PLANUNG",
+     "v3": [],
+     "deckung": [
+      "2026-12-01|k10-fahrgemeinschaft-postfach#deckung"
+     ]
+    },
+    {
+     "view": "datencenter",
+     "label": "Datencenter",
+     "gruppe": "PLANUNG",
+     "v3": [],
+     "deckung": [
+      "2026-12-02|k10-fahrgemeinschaft-datencenter#deckung"
+     ]
+    },
+    {
+     "view": "msgs",
+     "label": "Mitteilungen",
+     "gruppe": "KOMMUNIKATION",
+     "v3": [],
+     "deckung": [
+      "2026-12-03|k10-fahrgemeinschaft-msgs#deckung"
+     ]
+    },
+    {
+     "view": "abwesenheiten",
+     "label": "Abwesenheiten",
+     "gruppe": "KOMMUNIKATION",
+     "v3": [],
+     "deckung": [
+      "2026-12-04|k10-fahrgemeinschaft-abwesenheiten#deckung"
+     ]
+    },
+    {
+     "view": "todos",
+     "label": "Meine Aufgaben",
+     "gruppe": "MEINE AUFGABEN",
+     "v3": [],
+     "deckung": [
+      "2026-12-05|k10-fahrgemeinschaft-todos#deckung"
+     ]
+    },
+    {
+     "view": "unterkunft",
+     "label": "Unterkunft",
+     "gruppe": "UNTERKUNFT & FAHRTEN",
+     "v3": [],
+     "deckung": [
+      "2026-12-06|k10-fahrgemeinschaft-unterkunft#deckung"
+     ]
+    },
+    {
+     "view": "fahrgemeinschaft",
+     "label": "Fahrgemeinschaft",
+     "gruppe": "UNTERKUNFT & FAHRTEN",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-27/fahrgemeinschaft/5"
+     ],
+     "deckung": []
+    },
+    {
+     "view": "fzliste",
+     "label": "Fahrzeugliste",
+     "gruppe": "FUHRPARK",
+     "v3": [],
+     "deckung": [
+      "2026-12-07|k10-fahrgemeinschaft-fzliste#deckung"
+     ]
+    },
+    {
+     "view": "fzzuord",
+     "label": "Auto ↔ Mitarbeiter",
+     "gruppe": "FUHRPARK",
+     "v3": [],
+     "deckung": [
+      "2026-12-08|k10-fahrgemeinschaft-fzzuord#deckung"
+     ]
+    },
+    {
+     "view": "abweichungen",
+     "label": "Abweichungen & Maßnahmen",
+     "gruppe": "QUALITÄT",
+     "v3": [],
+     "deckung": [
+      "2026-12-09|k10-fahrgemeinschaft-abweichungen#deckung"
+     ]
+    },
+    {
+     "view": "dokumentation",
+     "label": "Dokumentation",
+     "gruppe": "PROTOKOLL",
+     "v3": [],
+     "deckung": [
+      "2026-12-10|k10-fahrgemeinschaft-dokumentation#deckung"
+     ]
+    },
+    {
+     "view": "konto",
+     "label": "Mein Konto",
+     "gruppe": "TEAM",
+     "v3": [],
+     "deckung": [
+      "2026-12-11|k10-fahrgemeinschaft-konto#deckung"
+     ]
+    },
+    {
+     "view": "showroom",
+     "label": "Showroom",
+     "gruppe": "TEAM",
+     "v3": [],
+     "deckung": [
+      "2026-12-12|k10-fahrgemeinschaft-showroom#deckung"
+     ]
+    }
+   ],
+   "ohneMenue": [],
+   "tore": {
+    "offen": 89,
+    "zu": 394,
+    "ohneWache": 19,
+    "unaufgeloest": 0
+   },
+   "funktionen": [
+    {
+     "szenario": "BE|fahrgemeinschaft|fg-analyse",
+     "funktion": "Vorschläge › Analyse aktualisieren (calcul des propositions)",
+     "result": "PASS",
+     "anker": "fg-analyse",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|fahrgemeinschaft|fg-bestaetigen",
+     "funktion": "Vorschläge › ✓ Bestätigen",
+     "result": "PASS",
+     "anker": "fg-bestaetigen",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|fahrgemeinschaft|fg-ablehnen",
+     "funktion": "Vorschläge › ✗ Ablehnen",
+     "result": "PASS",
+     "anker": "fg-ablehnen",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|fahrgemeinschaft|fg-bestaetigung-aufheben",
+     "funktion": "Vorschläge › ↩ Bestätigung zurücknehmen",
+     "result": "PASS",
+     "anker": "fg-bestaetigung-aufheben",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|fahrgemeinschaft|fg-ablehnung-aufheben",
+     "funktion": "Vorschläge › ↩ Ablehnung aufheben",
+     "result": "PASS",
+     "anker": "fg-ablehnung-aufheben",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|fahrgemeinschaft|fg-fahrer-wechseln",
+     "funktion": "Vorschläge › 🔁 Fahrer wechseln",
+     "result": "PASS",
+     "anker": "fg-fahrer-wechseln",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|fahrgemeinschaft|fg-treffpunkt-aendern",
+     "funktion": "Vorschläge › ✏ ändern (Treffpunkt / Abfahrtszeit)",
+     "result": "PASS",
+     "anker": "fg-treffpunkt-aendern",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|fahrgemeinschaft|fg-problem-melden-vorschlaege",
+     "funktion": "Vorschläge › ⚠ Problem melden",
+     "result": "PASS",
+     "anker": "fg-problem-melden-vorschlaege",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|fahrgemeinschaft|fg-durchgefuehrt",
+     "funktion": "Vorschläge › ✓ durchgeführt / ↩ Durchführung zurücknehmen",
+     "result": "PASS",
+     "anker": "fg-durchgefuehrt",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|fahrgemeinschaft|fg-fahrt-anlegen",
+     "funktion": "Fahrten › + Fahrt anlegen (manuelle)",
+     "result": "PASS",
+     "anker": "fg-fahrt-anlegen",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|fahrgemeinschaft|fg-fahrt-loeschen",
+     "funktion": "Fahrten › 🗑 Fahrt löschen",
+     "result": "PASS",
+     "anker": "fg-fahrt-loeschen",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|fahrgemeinschaft|fg-fahrt-wiederherstellen",
+     "funktion": "Fahrten › Papierkorb › ↩ Wiederherstellen",
+     "result": "PASS",
+     "anker": "fg-fahrt-wiederherstellen",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|fahrgemeinschaft|fg-einsteigen",
+     "funktion": "Fahrten › Einsteigen",
+     "result": "PASS",
+     "anker": "fg-einsteigen",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|fahrgemeinschaft|fg-aussteigen",
+     "funktion": "Fahrten › Aussteigen",
+     "result": "PASS",
+     "anker": "fg-aussteigen",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|fahrgemeinschaft|fg-nicht-optimiert",
+     "funktion": "Nicht optimiert › doublons, voitures vides, conflit Kraftstoff (lecture + relance)",
+     "result": "PASS",
+     "anker": "fg-nicht-optimiert",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|fahrgemeinschaft|fg-problem-klaeren",
+     "funktion": "Probleme › Klären",
+     "result": "PASS",
+     "anker": "fg-problem-klaeren",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|fahrgemeinschaft|fg-problem-wieder-oeffnen",
+     "funktion": "Probleme › ↺ Wieder öffnen",
+     "result": "PASS",
+     "anker": "fg-problem-wieder-oeffnen",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|fahrgemeinschaft|fg-regeln",
+     "funktion": "Statistik › Regeln einstellen",
+     "result": "PASS",
+     "anker": "fg-regeln",
+     "schirm": null,
+     "datei": null
+    }
+   ],
+   "aufgaben": [
+    {
+     "id": "fahrgemeinschaft:tag:couverture-probleme-2-fonction-s-de-l-app-jo",
+     "takt": "tag",
+     "titel": "Couverture · Probleme : 2 fonction(s) de l'app jouées PAR LEUR ANCRE — Klären [fg-problem-klaeren] ; ↺ Wieder öffnen [fg-problem-wieder-oeffnen]",
+     "beleg": "Seitenabdeckung:fg-problem-klaeren",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-28/fahrgemeinschaft/6"
+     ]
+    },
+    {
+     "id": "fahrgemeinschaft:tag:couverture-vorschlage-2-2-1-fonction-s-de-l-",
+     "takt": "tag",
+     "titel": "Couverture · Vorschläge (2/2) : 1 fonction(s) de l'app jouées PAR LEUR ANCRE — ✓ durchgeführt / ↩ Durchführung zurücknehmen [fg-durchgefuehrt]",
+     "beleg": "Seitenabdeckung:fg-durchgefuehrt",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-28/fahrgemeinschaft/7"
+     ]
+    },
+    {
+     "id": "fahrgemeinschaft:tag:couverture-fahrten-5-fonction-s-de-l-app-jou",
+     "takt": "tag",
+     "titel": "Couverture · Fahrten : 5 fonction(s) de l'app jouées PAR LEUR ANCRE — + Fahrt anlegen (manuelle) [fg-fahrt-anlegen] ; 🗑 Fahrt löschen [fg-fahrt-loeschen] ; Papierkorb › ↩ Wiederherstellen [fg-fahrt-wiederherstellen] ; E",
+     "beleg": "Seitenabdeckung:fg-fahrt-anlegen",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-29/fahrgemeinschaft/5"
+     ]
+    },
+    {
+     "id": "fahrgemeinschaft:tag:couverture-statistik-1-fonction-s-de-l-app-j",
+     "takt": "tag",
+     "titel": "Couverture · Statistik : 1 fonction(s) de l'app jouées PAR LEUR ANCRE — Regeln einstellen [fg-regeln]",
+     "beleg": "Seitenabdeckung:fg-regeln",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-29/fahrgemeinschaft/6"
+     ]
+    },
+    {
+     "id": "fahrgemeinschaft:tag:couverture-nicht-optimiert-1-fonction-s-de-l",
+     "takt": "tag",
+     "titel": "Couverture · Nicht optimiert : 1 fonction(s) de l'app jouées PAR LEUR ANCRE — doublons, voitures vides, conflit Kraftstoff (lecture + relance) [fg-nicht-optimiert]",
+     "beleg": "Seitenabdeckung:fg-nicht-optimiert",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-30/fahrgemeinschaft/3"
+     ]
+    },
+    {
+     "id": "fahrgemeinschaft:tag:couverture-vorschlage-1-2-8-fonction-s-de-l-",
+     "takt": "tag",
+     "titel": "Couverture · Vorschläge (1/2) : 8 fonction(s) de l'app jouées PAR LEUR ANCRE — Analyse aktualisieren (calcul des propositions) [fg-analyse] ; ✓ Bestätigen [fg-bestaetigen] ; ✗ Ablehnen [fg-ablehnen] ; ↩ Bestätigung zurüc",
+     "beleg": "Seitenabdeckung:fg-analyse",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-30/fahrgemeinschaft/4"
+     ]
+    }
+   ],
+   "nichtGetragen": [
+    {
+     "ref": "DREHBUCH-14-TAGE.json#2026-11-27/fahrgemeinschaft/5",
+     "texte": "T9 ③ Le Startpunkt d'une Fahrgemeinschaft est l'UNTERKUNFT active quand un lit l'est ; après confirmation les adresses privées disparaissent et seul le Treffpunkt reste",
+     "preuve": "aucun data-anker ni fonction de la Seitenabdeckung ne porte ce renvoi dans le code d'aujourd'hui"
+    },
+    {
+     "ref": "DREHBUCH-14-TAGE.json#2026-12-08/fahrgemeinschaft/0",
+     "texte": "EXPÉRIENCE · les écrans de ce profil sont mesurés à TROIS réglages, par les instruments de la maison et jamais à l'œil : téléphone vertical à 375 px, mode sombre (prefers-color-scheme), police au cran 140 %. La règle : aucun défilement horizontal de la page, aucun texte coupé ni chevauchant, aucune hauteur qui suit les données sans borne, chaque panneau défile dans son cadre avec son en-tête hors du défilement, et le menu reste tenu au cran 140 %",
      "preuve": "aucun data-anker ni fonction de la Seitenabdeckung ne porte ce renvoi dans le code d'aujourd'hui"
     }
    ],

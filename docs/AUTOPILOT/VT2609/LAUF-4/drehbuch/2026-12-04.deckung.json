@@ -199,6 +199,34 @@
    "text": "Administrator ouvre l'écran « Ereignisse » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-04|k10-fahrgemeinschaft-abwesenheiten#deckung",
+   "tag": "2026-12-04",
+   "uhr": "2026-12-04T11:54",
+   "akteur": {
+    "profil": "fahrgemeinschaft",
+    "konto": "p-rolle-fahrgemeinschaft"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#fahrgemeinschaft/menue/abwesenheiten",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "fahrgemeinschaft",
+     "schirm": "abwesenheiten",
+     "anker": "abwesenheiten"
+    }
+   ],
+   "deckt": [
+    "ansicht:abwesenheiten"
+   ],
+   "kontrollen": [],
+   "text": "Fahrgemeinschaft ouvre l'écran « Abwesenheiten » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
    "id": "2026-12-04|k10-teamleiter-dokumentation#deckung",
    "tag": "2026-12-04",
    "uhr": "2026-12-04T12:30",

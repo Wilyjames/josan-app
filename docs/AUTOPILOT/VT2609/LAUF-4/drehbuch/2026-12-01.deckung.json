@@ -171,6 +171,34 @@
    "text": "Administrator ouvre l'écran « Führerscheine » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-01|k10-fahrgemeinschaft-postfach#deckung",
+   "tag": "2026-12-01",
+   "uhr": "2026-12-01T11:36",
+   "akteur": {
+    "profil": "fahrgemeinschaft",
+    "konto": "p-rolle-fahrgemeinschaft"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#fahrgemeinschaft/menue/postfach",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "fahrgemeinschaft",
+     "schirm": "postfach",
+     "anker": "postfach"
+    }
+   ],
+   "deckt": [
+    "ansicht:postfach"
+   ],
+   "kontrollen": [],
+   "text": "Fahrgemeinschaft ouvre l'écran « Baustellen-Postfach » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
    "id": "2026-12-01|k10-teamleiter-stamm#deckung",
    "tag": "2026-12-01",
    "uhr": "2026-12-01T12:12",
