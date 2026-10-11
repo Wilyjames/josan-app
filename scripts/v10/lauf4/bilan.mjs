@@ -530,7 +530,7 @@ export function bilanRechnen(q) {
     const vglPass = vgl.klassen.length > 0 && vgl.klassen.every((e) => e.klasse === "PASS");
     const juste = vgl.bekannt ? zweiVert && vglPass : null;
     return {
-      g, tag: g.tag, uhr: g.uhr, profil: g.akteur && g.akteur.profil, schluessel: profilSchluessel(g),
+      g, tag: g.tag, uhr: g.uhr, profil: (g.akteur && g.akteur.profil) || "profil inconnu", schluessel: profilSchluessel(g),
       rang: rang.get(g.id), faelle: faelleDesGestes(g, relevé, q.torModul), banc, ecran, vgl, zweiVert, juste,
       passSansPreuve: vglPass && !zweiVert,
     };
@@ -629,11 +629,11 @@ export function matrix(modell, tage, { erwartet = true } = {}) {
   const profile = new Set(ein.map((e) => e.profil));
   const module = new Set(ein.flatMap((e) => e.faelle));
   if (pm) for (const [p, mods] of pm) { profile.add(p); for (const m of mods) module.add(m); }
-  const pl = [...profile].sort(profilOrdnung);
+  const spalten = [...profile].sort(profilOrdnung);
   const ml = [...module].sort();
   const lignes = ml.map((m) => ({
     modul: m,
-    zellen: pl.map((p) => {
+    zellen: spalten.map((p) => {
       const k = `${p}\u0000${m}`;
       const z = zelleZustand(zellen.get(k) || []);
       if (z) return z;
@@ -642,7 +642,7 @@ export function matrix(modell, tage, { erwartet = true } = {}) {
       return "";
     }),
   }));
-  return { profile: pl, lignes, profileBekannt: !!pm };
+  return { profile: spalten, lignes, profileBekannt: !!pm };
 }
 
 /** Les tâches de métier de chaque profil (relevé K10) et leur état sur la portée. */
@@ -850,7 +850,7 @@ function zehnZeilen(modell, z, tage) {
     `4. Juste (oracle, banc et écran égaux, deux preuves vertes) : ${justeSatz(z)}.`,
     `5. Le comparateur par classe : ${klassenSatz(z)}.`,
     `6. Défauts de l'app trouvés (classes A, B et C) : ${z.klassen ? defauts.length : "inconnu"}${defautTexte ? ` ; ${defautTexte}${defauts.length > 2 ? ` ; et ${pl(defauts.length - 2, "autre", "autres")} au §6` : ""}` : ""}.`,
-    `7. Profils : ${pl(profils.size, "profil a joué", "profils ont joué")}, dont ${pl(pVert, "entièrement vert", "entièrement verts")} au banc et à l'écran${absentsProfils.length ? ` ; sans aucun geste : ${absentsProfils.join(", ")}` : ""}${comptesMa.length ? ` ; comptes Mitarbeiter sans geste : ${comptesMa.join(", ")}` : ""}.`,
+    `7. Profils : ${pl(profils.size, "profil a joué", "profils ont joué")}${z.ein.some((e) => e.profil === "mitarbeiter") ? " (chaque Mitarbeiter sous son compte)" : ""}, dont ${pl(pVert, "entièrement vert", "entièrement verts")} au banc et à l'écran${absentsProfils.length ? ` ; sans aucun geste : ${absentsProfils.join(", ")}` : ""}${comptesMa.length ? ` ; comptes Mitarbeiter sans geste : ${comptesMa.join(", ")}` : ""}.`,
     `8. Chaînes : ${pl(kGruen, "verte", "vertes")} sur 17 (${kMit} ${kMit > 1 ? "portent" : "porte"} au moins un geste) ; liens : ${pl(lJoues, "joué", "joués")} des deux côtés, ${pl(lOuverts, "ouvert", "ouverts")}${li.registerBekannt ? ` sur ${zahl(li.registerAnzahl)} au registre` : tage.length > 1 ? ", registre des liens absent" : ""}.`,
     `9. ${orakel.charAt(0).toUpperCase() + orakel.slice(1)} ; volume écrit dans la base : ${vol.satz}.`,
     `10. Ce qui bloque : ${bl.length ? bl.slice(0, 4).join(" ; ") + (bl.length > 4 ? ` ; et ${pl(bl.length - 4, "autre point", "autres points")} au §${tage.length > 1 ? 10 : 9}` : "") : "rien de connu"}.`,

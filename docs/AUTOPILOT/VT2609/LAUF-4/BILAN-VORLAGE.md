@@ -110,7 +110,7 @@ Les dix lignes de tête du bilan d'un jour, rendues par le banc sur ses exemples
 4. Juste (oracle, banc et écran égaux, deux preuves vertes) : 2 sur 12 gestes comparés (16,7 %).
 5. Le comparateur par classe : PASS 3, A 1, B 1, C 2, I 1, M 1, classe inconnue 1.
 6. Défauts de l'app trouvés (classes A, B et C) : 4 ; A sur `lohn|abzug|a` (le moteur compte le Lohnabzug deux fois) ; B sur `lohn|zuschlag|b` (l'écran lit le chemin KV, pas la table) ; et 2 autres au §6.
-7. Profils : 3 profils ont joué, dont 0 entièrement vert au banc et à l'écran ; sans aucun geste : master, gf, teamleiter, verwaltung, material, fuhrpark, kraftstoff, unterkunft, fahrgemeinschaft, statistiker, lnb, projektmanager, qm.
+7. Profils : 3 profils ont joué (chaque Mitarbeiter sous son compte), dont 0 entièrement vert au banc et à l'écran ; sans aucun geste : master, gf, teamleiter, verwaltung, material, fuhrpark, kraftstoff, unterkunft, fahrgemeinschaft, statistiker, lnb, projektmanager, qm.
 8. Chaînes : 1 verte sur 17 (3 portent au moins un geste) ; liens : 1 joué des deux côtés, 1 ouvert.
 9. Oracle du soir au banc : 40 sur 40 (100 %), fermé ; à l'écran : 38 sur 40 (95 %), ouvert ; volume écrit dans la base : 12345 octets de plus entre le début du 30.11 et la fin du 30.11.
 10. Ce qui bloque : 2 gestes ne sont pas verts au banc : l'écran ne se joue pas avant (§8) ; 1 geste se déclare non jouable, avec son motif ; 2 écarts ouverts de l'outil ou du monde (classes I et M) ; 1 écart du comparateur ne nomme pas sa cause ; et 1 autre point au §9.
