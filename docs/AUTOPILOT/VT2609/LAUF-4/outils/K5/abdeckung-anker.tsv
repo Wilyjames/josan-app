@@ -1,0 +1,765 @@
+mitarbeiter	mitarbeiter-schicht-bestaetigen	Plan › Schicht bestätigen / unsicher / ablehnen
+mitarbeiter	mitarbeiter-ganze-woche	Plan › Ganze Woche bestätigen
+mitarbeiter	mitarbeiter-ist-zeit	Plan › Ist-Zeit erfassen (et sa correction après clôture)
+mitarbeiter	mitarbeiter-ln	Plan › Leistungsnachweis hochladen / digital erfasst / entfernen
+mitarbeiter	mitarbeiter-anwesenheit	Plan › Anwesenheit melden (unterwegs / vor Ort / Feierabend)
+mitarbeiter	mitarbeiter-sakra-team	Plan › Team melden (Sakra)
+mitarbeiter	mitarbeiter-problem-melden	Plan › Problem auf dieser Baustelle melden
+mitarbeiter	mitarbeiter-kann-nicht	Plan › « Kann nicht — Einsatzleitung informieren » (Absage)
+mitarbeiter	mitarbeiter-psa	Plan › PSA & Kleidung — case « vollständig »
+mitarbeiter	mitarbeiter-notfall	Plan › Notfall (112, GF anrufen, Standort senden)
+mitarbeiter	mitarbeiter-wecker	Plan › Wecker laden (.ics) & Browser-Erinnerung
+mitarbeiter	mitarbeiter-stunden	Stunden › Verlauf & Urlaubskonto (lecture seule)
+mitarbeiter	mitarbeiter-chat-schicht	Chat › Team-Chat par Schicht (groupe et privé)
+mitarbeiter	mitarbeiter-chat-dispo	Chat › Disposition-Chat (par thème)
+mitarbeiter	mitarbeiter-schwarzes-brett	Chat › Schwarzes Brett — lire et signer « gelesen & verstanden »
+mitarbeiter	mitarbeiter-kraftstoff-anfrage	Anträge › ⛽ Kraftstoff — Neue Anfrage (Stepper 5 étapes)
+mitarbeiter	mitarbeiter-kraftstoff-beleg	Anträge › ⛽ Kraftstoff — Tankbeleg einreichen / nachreichen
+mitarbeiter	mitarbeiter-urlaub	Anträge › 🏖 Urlaub beantragen
+mitarbeiter	mitarbeiter-krank	Anträge › 🤒 Krankmeldung (+ AU-Bescheinigung)
+mitarbeiter	mitarbeiter-gespraech	Anträge › 💬 Gespräch anfragen
+mitarbeiter	mitarbeiter-sonstige	Anträge › 📝 Sonstiger Antrag
+mitarbeiter	mitarbeiter-tausch	Anträge › 🔄 Schicht-Tausch beantragen
+mitarbeiter	mitarbeiter-tausch-antwort	Anträge › Répondre à une demande de Tausch d'un collègue
+mitarbeiter	mitarbeiter-vorschuss	Anträge › 💶 Vorschuss beantragen
+mitarbeiter	mitarbeiter-checkin	Anträge › 📍 Check-in « Ich bin vor Ort »
+mitarbeiter	mitarbeiter-material-qr	Material › QR-Code scannen & mitnehmen
+mitarbeiter	mitarbeiter-material-zurueck	Material › Zurückbringen (ins Lager) — Foto Pflicht
+mitarbeiter	mitarbeiter-material-uebergabe	Material › Übergabe am Einsatzort bestätigen (annehmen / teilweise / ablehnen)
+mitarbeiter	mitarbeiter-foto	Profil › Profilfoto ändern / entfernen
+mitarbeiter	mitarbeiter-lohnabrechnung	Profil › Lohnabrechnungen herunterladen
+mitarbeiter	mitarbeiter-meine-daten	Profil › Meine Daten — Startpunkt (adresse) & Telefon
+mitarbeiter	mitarbeiter-nachweise	Profil › Nachweise (Sehtest, Tauglichkeit …) — réponse à un document demandé
+mitarbeiter	mitarbeiter-sprache-notfall	Profil › Sprache, Geburtstag & Notfallkontakt
+mitarbeiter	mitarbeiter-verfuegbarkeit	Profil › Meine Verfügbarkeit — 21 prochains jours
+mitarbeiter	mitarbeiter-push	Profil › Benachrichtigungen (Push)
+mitarbeiter	mitarbeiter-passwort	Profil › Passwort ändern
+mitarbeiter	mitarbeiter-fahrzeug	Profil › Mein Fahrzeug — Übernahme/Rückgabe, Panne, Fahrzeug anfragen
+mitarbeiter	mitarbeiter-unterkunft	Profil › Meine Unterkunft — Problem melden
+mitarbeiter	mitarbeiter-fahrgemeinschaft	Profil › Meine Fahrgemeinschaft — Ich komme / Doch nicht / Kann nicht / Problem
+mitarbeiter	mitarbeiter-cloche	Cloche › Bestätigen/Ablehnen directement depuis la notification
+mitarbeiter	mitarbeiter-connexion	Connexion & langue — écran de départ
+mitarbeiter	mitarbeiter-erstlogin	FirstLogin — premier démarrage (assistant de bienvenue)
+mitarbeiter	mitarbeiter-sans-fiche	Compte sans fiche — « Kein Mitarbeiter-Datensatz »
+mitarbeiter	mitarbeiter-hors-ligne	Hors ligne — la file d'attente qui ne perd rien
+mitarbeiter	mitarbeiter-neue-version	Neue Version : la mise à jour sans geste (service worker)
+einsatzleiter	einsatzleiter-cockpit-accueil	Cockpit — la vue du jour (Cockpit › Heute im Einsatz / Warnungen)
+einsatzleiter	einsatzleiter-cockpit-ist-zeiten	Cockpit — bestätigen/ablehnen des Ist-Zeiten hors tolérance
+einsatzleiter	einsatzleiter-plan-semaine-naviguer	Wochenplan › WeekPicker — choisir la semaine
+einsatzleiter	einsatzleiter-plan-kasten-poser	Wochenplan › Kasten — poser une nouvelle case de chantier
+einsatzleiter	einsatzleiter-plan-kasten-nommer	Wochenplan › Kasten — nommer le chantier et son adresse
+einsatzleiter	einsatzleiter-plan-equipe-affecter	Wochenplan › Kasten — affecter un homme à une cellule (l'équipe)
+einsatzleiter	einsatzleiter-plan-jour-desactiver	Wochenplan › Kasten — désactiver un jour
+einsatzleiter	einsatzleiter-plan-schicht-supprimer	Wochenplan › Kasten — supprimer un jour de Schicht (miniature ×)
+einsatzleiter	einsatzleiter-plan-kasten-dupliquer	Wochenplan › Kasten — dupliquer un Kasten
+einsatzleiter	einsatzleiter-plan-baustelle-supprimer	Wochenplan › Kasten — supprimer une Baustelle entière (delB, cascade)
+einsatzleiter	einsatzleiter-plan-semaine-copier	Wochenplan — copier la semaine (+7 jours)
+einsatzleiter	einsatzleiter-plan-material-auto	Wochenplan › Kasten — Material posé et colonne « mit Auto »
+einsatzleiter	einsatzleiter-plan-stellungnahme-banner	Wochenplan › Kasten — bandeau Stellungnahme ouverte
+einsatzleiter	einsatzleiter-plan-fuhrpark-lecture	Fuhrpark — lire véhicules et Führerscheine en planifiant
+einsatzleiter	einsatzleiter-quartal-bilanz-lecture	Wochen-Übersicht & Wochenbilanz — lecture, huit blocs sur neuf
+einsatzleiter	einsatzleiter-unbest-board-lecture	Bestätigungen › Unbestätigt-Board — qui n'a pas confirmé
+einsatzleiter	einsatzleiter-unbest-erinnern	Bestätigungen — relancer tous les non-confirmés (⏰ Alle erinnern)
+einsatzleiter	einsatzleiter-unbest-rueckmeldung-erfassen	Bestätigungen — saisir une réponse au nom du Mitarbeiter (stellvertretend)
+einsatzleiter	einsatzleiter-unbest-valider	Bestätigungen — Validieren & übernehmen (appliquer une réponse recueillie)
+einsatzleiter	einsatzleiter-unbest-verwerfen	Bestätigungen — Verwerfen une réponse (écarter, motif obligatoire)
+einsatzleiter	einsatzleiter-unbest-fall-erledigt	Bestätigungen — marquer un Planungs-Fall comme résolu
+einsatzleiter	einsatzleiter-wa-rueckmeldung	WhatsApp-Rückmeldung — envoyer le plan, relancer, marquer bestätigt, retirer un jour
+einsatzleiter	einsatzleiter-durch-alle-bestaetigen	Durchführung — « Alle offenen als durchgeführt bestätigen »
+einsatzleiter	einsatzleiter-durch-nicht-durchgefuehrt	Durchführung — « Nicht durchgeführt » (Schicht non payée, motif obligatoire)
+einsatzleiter	einsatzleiter-durch-zuruecknehmen	Durchführung — « Feststellung zurücknehmen »
+einsatzleiter	einsatzleiter-praesenz-kontrolle	Durchführung › Präsenz-Kontrolle — Plan ⇄ Realität
+einsatzleiter	einsatzleiter-durch-klaerung-ln	Durchführung › Klärungen des LN-Managements — répondre
+einsatzleiter	einsatzleiter-durch-klaerung-lohn	Durchführung › Klärungen des Lohnbüros — répondre (Bloc 13)
+einsatzleiter	einsatzleiter-antr-krank-decider	Anträge — décider une Krankmeldung (seule exception d'Anträge qu'elle tranche)
+einsatzleiter	einsatzleiter-antr-urlaub-voir	Anträge — voir un Urlaub ou un Tausch (sans pouvoir décider)
+einsatzleiter	einsatzleiter-antr-telephonique	Anträge — saisir une absence signalée par téléphone (« Telefonisch gemeldet »)
+einsatzleiter	einsatzleiter-antr-au-fehlt	Anträge — AU manquante encore visible (le dossier reste ouvert)
+einsatzleiter	einsatzleiter-freigabe-decider	Abwesenheiten › Einsatz-Freigabe — décider si l'homme sort de ses Schichten planifiées
+einsatzleiter	einsatzleiter-freigabe-zuruecknehmen	Abwesenheiten › Einsatz-Freigabe — reprendre une décision déjà tranchée
+einsatzleiter	einsatzleiter-uk-bett-zuweisen	Unterkunft — assigner un lit pour une période (belegen)
+einsatzleiter	einsatzleiter-uk-vertraege	Unterkunft › Verträge & Zahlungen — suivre l'échéancier
+einsatzleiter	einsatzleiter-fg-vorschlag-valider	Fahrgemeinschaft — valider ou refuser un Vorschlag de covoiturage
+einsatzleiter	einsatzleiter-fg-fahrer-fehlt	Fahrgemeinschaft — « Fahrer fehlt » (cascade automatique depuis la Durchführung)
+einsatzleiter	einsatzleiter-msgs-envoyer	Mitteilungen — écrire à un Mitarbeiter / diffuser à tous
+einsatzleiter	einsatzleiter-brett-publier	Mitteilungen › Schwarzes Brett — publier un Anschlag
+einsatzleiter	einsatzleiter-lohn-suivi-lecture	Lohn (automatisch) — suivi Büro/Baustelle, en lecture, jamais le taux (Q23)
+einsatzleiter	einsatzleiter-postfach-foto	Baustellen-Postfach — ajouter/valider une photo de chantier
+einsatzleiter	einsatzleiter-todos-meine-aufgaben	Meine Aufgaben — le coin todo (trois sources, répondre avec Frist)
+einsatzleiter	einsatzleiter-todos-ziele-bericht	Meine Aufgaben › Ziele & Bericht — lire ses objectifs, signaler un fait accompli, rendre compte
+gf	chefin-digest	Zahlen-Cockpit › Morgen-Digest — « Heute zuerst »
+gf	chefin-kacheln	Zahlen-Cockpit › Dashboards je Abteilung — la tuile cliquable
+gf	chefin-mitarbeiter-dashboard	Zahlen-Cockpit › Mitarbeiter-Dashboard — la ligne qui ouvre le dossier
+gf	chefin-zuweisen	Zahlen-Cockpit › Aufgabe zuweisen
+gf	chefin-bericht-lesen	Berichte › Bericht lesen
+gf	chefin-bericht-archivieren	Berichte › Bericht archivieren
+gf	chefin-bericht-wiederherstellen	Berichte › Archiv › Bericht wiederherstellen
+gf	chefin-bericht-loeschen	Berichte › Bericht löschen
+gf	chefin-organisation-zuruecknehmen	Koordination › Organisation d'une tâche — la retirer
+gf	chefin-pruefung-aufheben	Koordination › Prüfung d'une tâche — l'annuler
+gf	chefin-aufgabe-pruefen	Alle Aufgaben › Aufgabe prüfen (abschließen ou renvoyer « unzureichend »)
+gf	chefin-ziel-pruefen	Ziele › Ziel prüfen (jour/semaine)
+gf	chefin-ueberwachung	Überwachung › radar des escalades
+gf	chefin-schuldfrage	Notation & Stellungnahme › Schuldfrage entscheiden
+gf	chefin-note-korrektur	Notation & Stellungnahme › Note corriger (retirer un point manuellement)
+gf	chefin-vorschuss	Anträge › Vorschuss genehmigen / ablehnen
+gf	chefin-fuel-annehmen	Kraftstoff › Anfrage freigeben (« Annehmen »)
+gf	chefin-fuel-ablehnen	Kraftstoff › Anfrage ablehnen
+gf	chefin-einsatzfreigabe-zurueck	Urlaub › Einsatz-Freigabe zurücknehmen
+gf	chefin-nachtrag	Projekte › Nachtrag genehmigen / ablehnen
+gf	chefin-durchfuehrung	Durchführung › corriger le constat d'une Schicht
+gf	chefin-lohn-freigeben	Lohn (automatisch) › Lohn freigeben
+gf	chefin-lohn-freigabe-zurueck	Lohn (automatisch) › Lohn-Freigabe zurücknehmen
+gf	chefin-lohn-export	Lohn-Monat › Export (CSV / DATEV / PDF / Excel)
+gf	chefin-lohn-abzuege	Lohnabrechnungen › Lohnabzüge — inscrire une retenue
+gf	chefin-monat-schliessen	Monat & Statistik › Monat endgültig schließen
+gf	chefin-monat-oeffnen	Monat & Statistik › Monat wieder öffnen
+gf	chefin-schreibrechte	Stammdaten › Schreibrechte — régler la matrice des droits
+gf	chefin-material-admin	Material-QR › Administrator-Werkzeuge (Storno, Suppression, Audit)
+gf	chefin-bestaetigung-stellvertretend	Bestätigungen › répondre stellvertretend (à la place du Mitarbeiter)
+gf	chefin-ma-ansicht	Mitarbeiter-Ansicht › regarder par les yeux d'un salarié
+gf	chefin-kosten-zuordnung	Kosten-Zuordnung / Kostenmodell — lire et corriger la répartition
+gf	chefin-rentab-defizit	Rentabilität je Baustelle / Defizit-Analyse — lecture
+teamleiter	teamleiter-koord-cockpit	Koordinations-Cockpit (koord › accueil)
+teamleiter	teamleiter-aufgabe-zuweisen	Alle Aufgaben › ＋ Aufgabe zuweisen
+teamleiter	teamleiter-aufgabe-statut	Alle Aufgaben › ligne d'une tâche — cycle de statut
+teamleiter	teamleiter-aufgabe-pruefung	Alle Aufgaben › Abschließen (geprüft) / Unzureichend
+teamleiter	teamleiter-aufgabe-pruefung-aufheben	Alle Aufgaben › Prüfung aufheben
+teamleiter	teamleiter-aufgabe-organisation	Überwachung › Organisation akzeptieren
+teamleiter	teamleiter-aufgabe-organisation-zurueck	Überwachung › Organisation zurücknehmen
+teamleiter	teamleiter-aufgabe-loeschen	Alle Aufgaben › 🗑 (corbeille d'une tâche)
+teamleiter	teamleiter-aufgabe-kommentare	Alle Aufgaben › 💬 Kommentare
+teamleiter	teamleiter-ziel-anlegen	Ziele › ＋ Ziel anlegen
+teamleiter	teamleiter-ziel-pruefung	Ziele › Prüfung (Abschließen / Unzureichend d'une Rückmeldung)
+teamleiter	teamleiter-ziel-verdict-manuel	Ziele › erreicht / verfehlt / offen (verdict direct, sans Rückmeldung)
+teamleiter	teamleiter-ziel-loeschen	Ziele › 🗑 Ziel löschen
+teamleiter	teamleiter-berichte-lesen	Koordination › Berichte der Abteilungen — lesen
+teamleiter	teamleiter-berichte-archiv	Koordination › Berichte — archivieren / wiederherstellen
+teamleiter	teamleiter-ueberwachung-abteilungen	Überwachung › toutes les Abteilungen (tableau + clic-through)
+teamleiter	teamleiter-ueberwachung-zugewiesen	Überwachung › tâches assignées (avancée & Organisation)
+teamleiter	teamleiter-eskalation-aufgabe-fallige	Aufgaben › escalade automatique (24 h sans réponse)
+teamleiter	teamleiter-praesenz-kontrolle	Durchführung › Präsenz-Kontrolle (l'appel du chantier)
+teamleiter	teamleiter-durchfuehrung-abschluss	Durchführung › Schicht durchgeführt / nicht durchgeführt (Ausfall)
+teamleiter	teamleiter-sakra-kanal	LN-Management › Sakra-Kanal
+teamleiter	teamleiter-ln-anfordern	LN-Management › réclamer un Nachweis (LN anfordern) — chasser, pas décider
+teamleiter	teamleiter-antrag-urlaub	Anträge › décider un Urlaub / Vorschuss / Tausch / Sonstiges
+teamleiter	teamleiter-nachtrag-einreichen	Projekte › Nachtrag erfassen & einreichen (sans décider)
+teamleiter	teamleiter-entscheidung-umsetzen	Entscheidungen umsetzen — un droit sans écran atteignable
+teamleiter	teamleiter-schreibrechte	Stammdaten › Schreibrechte — régler la matrice des domaines d'écriture
+teamleiter	teamleiter-verlauf-lire	Verlauf › lire le journal global de l'application
+teamleiter	teamleiter-verlauf-richtigstellen	Verlauf › Richtigstellung d'une ligne
+teamleiter	teamleiter-postfach	Baustellen-Postfach — le dossier complet d'un chantier
+teamleiter	teamleiter-unbest-board	Bestätigungen (unbest) — surveiller les confirmations, sans les signer
+teamleiter	teamleiter-plan-kasten	Wochenplan (plan) — poser un Kasten (droit rarement exercé)
+teamleiter	teamleiter-schwarzes-brett	Schwarzes Brett (msgs) — publier un Aushang
+lohn	lohn-monat-ouvrir	Lohn-Monat › ouvrir le mois, déplier une ligne
+lohn	lohn-export-pdf	Lohn-Monat › Export PDF (Premium)
+lohn	lohn-export-excel	Lohn-Monat › Export Excel (Premium)
+lohn	lohn-export-csv	Lohn-Monat › Export CSV
+lohn	lohn-export-datev	Lohn-Monat › Export DATEV
+lohn	lohn-freigeben	Lohn-Monat › Lohn freigeben (par salarié)
+lohn	lohn-freigabe-zurueck	Lohn-Monat › Freigabe zurücknehmen
+lohn	lohn-pruefassistent	Lohn-Monat › Prüfassistent (le panneau des anomalies)
+lohn	lohn-klaerung-anlegen	Klärung › Fall anlegen (« Klärung erforderlich »)
+lohn	lohn-klaerung-fragen	Klärung › poser la question à l'Einsatzleitung (« Frage gesendet »)
+lohn	lohn-klaerung-geklaert	Klärung › trancher (« geklärt »)
+lohn	lohn-klaerung-freigeben	Klärung › libérer pour la paie (« für Lohn freigegeben »)
+lohn	lohn-klaerung-freigabe-zurueck	Klärung › reprendre une libération (« für Lohn freigegeben » → « geklärt »)
+lohn	lohn-klaerung-verwerfen	Klärung › écarter un cas / le reprendre (corbeille)
+lohn	lohn-stundenloehne	Konditionen › Stundenlöhne — Grundlohn & Funktionszusatz
+lohn	lohn-zuschlag-saetze	Konditionen › Zuschlag-Sätze (règles + Lohnart DATEV)
+lohn	lohn-pausenregeln	Konditionen › Pausenregeln
+lohn	lohn-absenzen-lohn	Konditionen › Absenzen × Lohn (payé/non payé par Vertragsart)
+lohn	lohn-konfig-auto	Konditionen › Automatischer Lohn — réglages (v2)
+lohn	lohn-nachweis-saetze	Konditionen › Nachweis-Sätze (ÜZ/NZ/SZ/FZ imprimés)
+lohn	lohn-nachweis-pdf	Nachweis › générer le Stundenzettel (PDF Vorlage)
+lohn	lohn-nachweis-azk	Nachweis › AZK Vormonat (la chaîne du compte-temps)
+lohn	lohn-nachweis-buero-baustelle	Nachweis › Baustelle/Büro — deux documents indépendants
+lohn	lohn-verlauf-exports	Mitarbeiter-Verlauf › exports (PDF Vorlage, Übersicht, CSV)
+lohn	lohn-buero-eintragen	Büro › saisir une heure (eintragen)
+lohn	lohn-buero-bearbeiten	Büro › corriger une écriture (bearbeiten)
+lohn	lohn-buero-pruefen	Büro › valider une ligne ou tout le mois (pruefen / monatPruefen)
+lohn	lohn-buero-pruefung-aufheben	Büro › reprendre une validation (pruefungAufheben)
+lohn	lohn-buero-corbeille	Büro › supprimer / restaurer une écriture (corbeille)
+lohn	lohn-buero-konditionen	Büro › régler la condition d'un homme (Fixgehalt/Soll)
+lohn	lohn-buero-abschluss	Büro › fermer / rouvrir le mois (photo + DATEV Büro)
+lohn	lohn-abzuege-vorschuss	Abzüge › couper un Vorschuss au 15 (abziehen)
+lohn	lohn-abzuege-vorschuss-storno	Abzüge › reprendre une coupe de Vorschuss (abzugStornieren)
+lohn	lohn-abzuege-kraftstoff-decide	Abzüge › décider une retenue carburant (bestätigen/ablehnen)
+lohn	lohn-abzuege-kraftstoff-storno	Abzüge › reprendre une retenue carburant confirmée (lohnabzugStornieren)
+lohn	lohn-abschluss-schliessen	Monatsabschluss › fermer le mois (photo)
+lohn	lohn-abschluss-erzwungen	Monatsabschluss › fermer malgré des points ouverts (trotzdem schließen)
+lohn	lohn-abschluss-oeffnen	Monatsabschluss › rouvrir le mois (motif, point de restauration)
+lohn	lohn-suche-globale	Recherche globale › « Mitarbeiter suchen … »
+verwaltung	verwaltung-stamm-nouveau-mitarbeiter	Stammdaten › « + Mitarbeiter » — entrée d'un nouvel homme
+verwaltung	verwaltung-stamm-mitarbeiter-entfernen	Stammdaten › « × » — un départ (Austritt)
+verwaltung	verwaltung-sperrregel	Stammdaten › « Sperrregel für die Planung ändern? » — le régime documentaire
+verwaltung	verwaltung-eigener-verlauf	Stammdaten › journal filtré — relire ses propres écritures
+verwaltung	verwaltung-dokumenttyp-anlegen	Dokumente & Scheine › « + Typ » — créer un Dokumenttyp
+verwaltung	verwaltung-dokumenttyp-pflicht	Dokumenttypen-Register › « ⚠ Pflicht » — armer/désarmer le blocage
+verwaltung	verwaltung-dokumenttyp-warnung	Dokumenttypen-Register › « Warnung (Tage vor Ablauf) » — l'escalier d'alerte
+verwaltung	verwaltung-dokumenttyp-loeschen-retour	Dokumenttypen-Register › 🗑 supprimer et ↩ rendre un Dokumenttyp
+verwaltung	verwaltung-funktionen	Unterlagenkasten › « Funktionen bearbeiten »
+verwaltung	verwaltung-dokument-hinzufuegen	Unterlagenkasten › « ＋ Dokument hinzufügen » — déposer une pièce
+verwaltung	verwaltung-dokument-pruefen	Unterlagenkasten › « ✓ geprüft / ? unklar / ✕ ungültig » — le contrôle
+verwaltung	verwaltung-dokument-entfernen-retour	Unterlagenkasten › 🗑 retirer et ↩ rendre un document
+verwaltung	verwaltung-dokument-endgueltig	Archivierte Dokumente › « 🗑 Endgültig löschen » — la purge Art. 17 DSGVO
+verwaltung	verwaltung-radare-dokumente	Dokumente & Scheine › les deux radars — « Wer ist nicht planbar » / « Läuft demnächst ab »
+verwaltung	verwaltung-schulung-anlegen	Schulungen › « ＋ Schulung »
+verwaltung	verwaltung-schulung-bezahlt	Schulungen › « ⏳ offen — bezahlt? » — marquer réglé
+verwaltung	verwaltung-schulung-loeschen-retour	Schulungen › 🗑 entfernen et ↩ wiederherstellen
+verwaltung	verwaltung-urlaub-vorlage	Urlaub-Verwaltung › « 📤 Vorlage hochladen » — le formulaire officiel
+verwaltung	verwaltung-urlaubskonto-bearbeiten	Urlaub-Verwaltung › « ✎ bearbeiten » — corriger le compte de congés
+verwaltung	verwaltung-verfall-aufheben	Urlaub-Verwaltung › « ↩ Verfall aufheben » — démentir une péremption
+verwaltung	verwaltung-abwesenheit-telefonisch	Anträge › « ☎ Abwesenheit erfassen » — un appel téléphonique reçu
+verwaltung	verwaltung-kosten-erfassen	Kosten › « ＋ Kostenposition »
+verwaltung	verwaltung-verpflegung-baustelle	Kosten › « ＋ » — Verpflegung je Baustelle
+verwaltung	verwaltung-kosten-loeschen-retour	Kosten › 🗑 entfernen et ↩ wiederherstellen
+verwaltung	verwaltung-medizinisch-hochladen	Medizinische Unterlagen › « ＋ Hochladen »
+verwaltung	verwaltung-medizinisch-oeffnen	Medizinische Unterlagen › « 🔓 Öffnen (protokolliert) »
+verwaltung	verwaltung-medizinisch-loeschen	Medizinische Unterlagen › « 🗑 löschen »
+verwaltung	verwaltung-psa-artikel	PSA & Kleidung › « ＋ PSA-Artikel » et sa corbeille
+verwaltung	verwaltung-psa-bestellung-anlegen	PSA & Kleidung › « ＋ » — commander
+verwaltung	verwaltung-psa-livraison	PSA & Kleidung › « ✓ Buchen » et « ↩ zurücknehmen » — la livraison
+verwaltung	verwaltung-psa-bestellung-loeschen-retour	PSA & Kleidung › 🗑 entfernen et ↩ wiederherstellen la Bestellung
+verwaltung	verwaltung-datencenter-pruefen	Datencenter › « Dokument prüfen » — Bearbeitungsstand & Notiz
+verwaltung	verwaltung-datencenter-anfordern	Datencenter › « 📨 Dokument anfordern » — réclamer la pièce à celui qui l'a
+verwaltung	verwaltung-bestaetigungen	Bestätigungen › « WER HAT FÜR WEN BESTÄTIGT » — Personalakte, lecture seule
+verwaltung	verwaltung-unterkunft-vertrag	Unterkunft › contrats & paiements — co-écriture
+material	material-woche-position-editer	Material › Woche (bearbeiten) — éditer une position matérielle
+material	material-bedarf-historie	Material › Woche — « Bedarf aus der Historie » (prévision proposée)
+material	material-message-equipe-jour	Material › Woche — message au jour à l'équipe (MatTeamMsg)
+material	material-verlauf-filtrable	Material › Verlauf — consulter le journal du matériel (filtrable)
+material	material-artikel-anlegen	Material › Bestand & Radar — « + Artikel » (créer une fiche d'inventaire)
+material	material-artikel-modifier	Material › Bestand & Radar — modifier un article (formulaire ✎ / édition rapide)
+material	material-artikel-supprimer	Material › Bestand & Radar — supprimer un article (🗑)
+material	material-nachbestell-radar	Material › Bestand & Radar — NACHBESTELL-RADAR (lecture)
+material	material-rueckgabe-radar	Material › Bestand & Radar — RÜCKGABE-RADAR (lecture + lien)
+material	material-kaskade-storno	Material › Bestand & Radar — kaskade « MATERIAL-AUSGANG ANNULLIERT »
+material	material-engpass-avant-einsatz	Material › Woche — alerte « Materialprüfung vor Einsatz erforderlich » (Engpass)
+material	material-lage-bestandslage	Material › Lage & Analyse — BESTANDSLAGE (les neuf états réels)
+material	material-lage-reutilisation	Material › Lage & Analyse — « Vor dem Neu-Ausgeben » (réutilisation)
+material	material-lage-cout-pour-rien	Material › Lage & Analyse — « Was das Material umsonst kostet » (pertes, immobilisé, surstock)
+material	material-qr-scannen	Material-QR › Scannen — résoudre un code (caméra ou saisie manuelle)
+material	material-ausgeben-direkt	Material-QR › Artikel — Ausgeben (sortie directe vers un chantier)
+material	material-ausgeben-depot	Material-QR › Artikel — Ausgeben « am Ausgabeort ablegen » (remise différée, à confirmer)
+material	material-zuruecknehmen-direkt	Material-QR › Artikel — Zurücknehmen (retour direct au comptoir)
+material	material-storno-position	QR-Verfolgung › Übersicht — « Ganze Position stornieren » & Journal › « ↩ Storno »
+material	material-storno-aufheben	QR-Verfolgung › Journal — « ↺ Storno aufheben »
+material	material-transferieren	QR-Verfolgung › Übersicht / Bericht — « ⇄ Transferieren » (Baustelle → Baustelle)
+material	material-sammel-rueckgabe	QR-Verfolgung › Übersicht — Sammel-Rückgabe (retour par exception)
+material	material-rueckgabe-freigeben	QR-Verfolgung › Prüfung — « ✓ Freigeben » (une Rückgabe soumise par un Mitarbeiter)
+material	material-rueckgabe-ablehnen	QR-Verfolgung › Prüfung — « Ablehnen » (une Rückgabe soumise, refusée)
+material	material-rueckgabe-decision-changer	QR-Verfolgung › Prüfung — « ↩ Entscheidung ändern » (démentir une Freigabe ou un refus)
+material	material-vorschlaege-radar	QR-Verfolgung › Vorschläge — accepter / refuser un Vorschlag du radar
+material	material-nicht-angekommen	QR-Verfolgung › Journal — « ⚠ Nicht angekommen » (Fehlschlag) & la veille automatique des 14 jours
+material	material-fehlschlag-aufheben	QR-Verfolgung › Journal — « ↺ Fehlschlag aufheben »
+material	material-menge-korrigieren	QR-Verfolgung › Journal — « ✎ Menge » (corriger la quantité d'une écriture)
+material	material-annahme-korrigieren	QR-Verfolgung › Journal — « ✎ Doch voll erhalten / Doch abgelehnt / Teilannahme » (corriger une réponse d'Übergabe)
+material	material-verlust-melden	QR-Verfolgung › Journal — « ✖ Verlust » (l'objet perdu)
+material	material-schaden-melden	QR-Verfolgung › Journal — « 💥 Schaden » (matériel détruit sur place)
+material	material-journal-supprimer-ligne	QR-Verfolgung › Journal — 🗑 supprimer une ligne / réinitialiser tout le tableau (Administrator)
+material	material-etiketten-qr-einzel	QR-Verfolgung › Artikel — Étiquettes QR & « Individuelle QR-Codes je Kategorie » (Administrator)
+material	material-ma-mitnehmen	Mitarbeiter › Material — « ➡ Mitnehmen » (scan QR pour prendre)
+material	material-ma-rueckgabe-einreichen	Mitarbeiter › Material — « Noch bei mir » › « ↩ Ins Lager zurückbringen » (Rückgabe einreichen)
+material	material-ma-uebergabe-bestaetigen	Mitarbeiter › Material — « Übergabe am Einsatzort bestätigen » (Alles annehmen / Teilannahme / Ablehnen)
+material	material-ma-mein-verlauf	Mitarbeiter › Material — « Mein Verlauf » (lecture personnelle)
+material	material-aushang-publier	Mitteilungen › Schwarzes Brett — publier / modifier / supprimer un Aushang
+material	material-mitarbeiter-entfernt	Cascade — un Mitarbeiter est retiré du Datencenter alors qu'il porte du matériel
+fuhrpark	fuhrpark-fahrzeug-anlegen	Fahrzeugliste › ＋ Fahrzeug hinzufügen / ✎ Bearbeiten
+fuhrpark	fuhrpark-fahrzeug-loeschen	Fahrzeugliste › 🗑 Löschen
+fuhrpark	fuhrpark-verbrauch-einstellungen	Fahrzeugliste › EINSTELLUNGEN — Verbrauch (Auto & Bus)
+fuhrpark	fuhrpark-unnoetige-kosten	Fahrzeugliste › WAS DER FUHRPARK UNNÖTIG KOSTET
+fuhrpark	fuhrpark-fuehrerschein-datenbank	Zuordnung › FÜHRERSCHEIN-DATENBANK
+fuhrpark	fuhrpark-welches-fahrzeug	Zuordnung › WELCHES FAHRZEUG (recommandation)
+fuhrpark	fuhrpark-zuordnen-sofort	Zuordnung › Aktueller Fahrer (sofort)
+fuhrpark	fuhrpark-zuordnen-periode	Zuordnung › ➕ Neue Periode (von–bis)
+fuhrpark	fuhrpark-periode-bearbeiten	Zuordnung › Historie › ✎ Periode bearbeiten
+fuhrpark	fuhrpark-periode-loeschen	Zuordnung › Historie › 🗑 Periode löschen
+fuhrpark	fuhrpark-protokoll-unterschreiben	Zuordnung / Übergabe-Protokolle › 📝 Übergabe / Rückgabe-Protokoll unterschreiben
+fuhrpark	fuhrpark-protokoll-papier-hochladen	Zuordnung / Übergabe-Protokolle › 📥 Papier-Protokoll hochladen
+fuhrpark	fuhrpark-qr-drucken	Zuordnung / Übergabe-Protokolle › 🖨 Fahrzeug-QR drucken
+fuhrpark	fuhrpark-anfrage-beantworten	Übergabe-Protokolle › FAHRZEUG-ANFRAGEN DER MITARBEITER › ✓ Beantworten
+fuhrpark	fuhrpark-protokoll-widerrufen	Übergabe-Protokolle › ↩ Protokoll widerrufen
+fuhrpark	fuhrpark-postfach-hochladen	Fahrzeugpostfach › 📎 Dokument hochladen
+fuhrpark	fuhrpark-postfach-oeffnen	Fahrzeugpostfach › 👁 Öffnen
+fuhrpark	fuhrpark-postfach-loeschen	Fahrzeugpostfach › 🗑 Dokument entfernen
+fuhrpark	fuhrpark-adac-bearbeiten	ADAC › ✎ Bearbeiten
+fuhrpark	fuhrpark-adac-postfach	ADAC › 📮 ADAC-Ausweis hochladen
+fuhrpark	fuhrpark-tuev-radar	TÜV & Wartung › TÜV FÄLLIG / DEMNÄCHST (radar)
+fuhrpark	fuhrpark-tuev-waechter	TÜV & Wartung › cloches automatiques (FuhrparkWaechter)
+fuhrpark	fuhrpark-ereignis-anlegen	Ereignisse › ＋ Ereignis (Panne/Unfall/Wartung/TÜV/Sonstiges)
+fuhrpark	fuhrpark-ereignis-loeschen	Ereignisse › 🗑 Ereignis entfernen
+fuhrpark	fuhrpark-panne-schaetzen	Ereignisse › 💶 Kosten schätzen (cycle Panne)
+fuhrpark	fuhrpark-panne-leitung	Ereignisse › ➡ Rechnung an die Leitung senden
+fuhrpark	fuhrpark-panne-erledigt	Ereignisse › ✓ Erledigt (Panne réparée)
+fuhrpark	fuhrpark-fahrten	Fahrten je Fahrzeug (Tag/Woche/Monat/Alle)
+fuhrpark	fuhrpark-versicherung-anlegen	Versicherung › ＋ Versicherung / ✎ Bearbeiten
+fuhrpark	fuhrpark-versicherung-loeschen	Versicherung › 🗑 Vertrag löschen
+fuhrpark	fuhrpark-kfzkosten-erfassen	Kfz-Kosten › ＋ Kfz-Kosten
+fuhrpark	fuhrpark-kfzkosten-loeschen	Kfz-Kosten › 🗑 Kostenposition entfernen
+fuhrpark	fuhrpark-panne-melden-ma	(côté Mitarbeiter) Mein Fahrzeug › ⚠ Panne melden
+fuhrpark	fuhrpark-anfrage-ma	(côté Mitarbeiter) Mein Fahrzeug › 🙋 Fahrzeug anfragen
+fuhrpark	fuhrpark-qr-selfservice-ma	(côté Mitarbeiter) QR self-service › Übernahme / Rückgabe sans Manager
+kraftstoff	kraftstoff-annehmen	Leitstand › Anfragen › ✓ Annehmen
+kraftstoff	kraftstoff-ablehnen	Leitstand › Anfragen › ✕ Ablehnen
+kraftstoff	kraftstoff-wieder-oeffnen	Leitstand › Anfragen › ↩ Entscheidung zurücknehmen (rouvrir un refus)
+kraftstoff	kraftstoff-freigabe-korrigieren	Leitstand › Anfragen › ✎ Freigegeben — Korrigieren
+kraftstoff	kraftstoff-tankbeleg-pruefen	Leitstand › Belege & Konten › Prüfung (Eingabe behalten / OCR übernehmen / Korrigieren)
+kraftstoff	kraftstoff-pruefung-wieder-oeffnen	Leitstand › Belege › ↩ Prüfung wieder öffnen
+kraftstoff	kraftstoff-erinnern	Leitstand › Belege › 🔔 Erinnern
+kraftstoff	kraftstoff-belegverlust	Leitstand › Belege › 🚫 Beleg verloren (Belegverlust erfassen)
+kraftstoff	kraftstoff-belegverlust-zuruecknehmen	Leitstand › Belege › ↩ Belegverlust zurücknehmen
+kraftstoff	kraftstoff-buchung-zuruecknehmen	Leitstand › Belege › ↩ Buchung zurücknehmen (dette « argent manquant » posée par erreur)
+kraftstoff	kraftstoff-aufrechnung	Leitstand › Belege › Aufrechnung (case à cocher par Mitarbeiter)
+kraftstoff	kraftstoff-lohnabzug-vorschlagen	Leitstand › Belege › 💶 Vom Lohn abziehen (proposer une retenue sur salaire)
+kraftstoff	kraftstoff-tankbeleg-papierkorb	Leitstand › Belege › Papierkorb — Tankbeleg wiederherstellen
+kraftstoff	kraftstoff-rueckzahlung-anfordern	Leitstand › Rückzahlungen › ↩ Rückzahlung anfordern
+kraftstoff	kraftstoff-rueckzahlung-erledigen	Leitstand › Rückzahlungen › ✓ Zurückgezahlt / ⚖ Mit Lohn aufgerechnet
+kraftstoff	kraftstoff-nicht-zurueckgezahlt	Leitstand › Rückzahlungen › ✗ Nicht zurückgezahlt → fehlendes Geld
+kraftstoff	kraftstoff-rueckzahlung-wieder-oeffnen	Leitstand › Rückzahlungen › ↩ Rückzahlung wieder öffnen
+kraftstoff	kraftstoff-zuordnung-manuell	Leitstand › Zuordnung › 🛠 Zuordnen (rattacher un Tankbeleg à un chantier)
+kraftstoff	kraftstoff-zuordnung-auto	Leitstand › Zuordnung › 🔗 Vorschlag übernehmen / Alle automatischen Vorschläge übernehmen
+kraftstoff	kraftstoff-zuordnung-aufheben	Leitstand › Zuordnung › ✕ Zuordnung aufheben
+kraftstoff	kraftstoff-bericht	Leitstand › Bericht › Σ Bericht — Baustellen vs Besonderheiten
+kraftstoff	kraftstoff-abweichungen	Leitstand › Bericht › ⚖️ Kraftstoff — Abweichungen (Vorschlag ≠ gesendet)
+kraftstoff	kraftstoff-auswertung-berechnen	Kraftstoff › Auswertung (Wochen-Tabelle) › berechnen
+kraftstoff	kraftstoff-whatsapp-bericht	Kraftstoff › Auswertung › 📲 WhatsApp-Bericht (Woche / Monat) à la Chefin
+kraftstoff	kraftstoff-parametres	Kraftstoff › Auswertung › Adressen & Budget (Parameter)
+kraftstoff	kraftstoff-postfach-hochladen	Baustellen-Postfach › 📎 Tankbeleg hochladen (dépôt direct)
+kraftstoff	kraftstoff-postfach-entfernen	Baustellen-Postfach › 🗑 Tankbeleg entfernen
+kraftstoff	kraftstoff-fuhrpark-lecture	Fuhrpark (onze écrans, dont Kfz-Kosten) — Nur-Lesen
+unterkunft	unterkunft-anlegen	Unterkünfte › + (Unterkunft anlegen)
+unterkunft	unterkunft-aendern	Unterkünfte › ✏️ Ändern
+unterkunft	unterkunft-loeschen	Unterkünfte › 🗑 Löschen
+unterkunft	unterkunft-einquartieren	Unterkünfte › + einquartieren (loger une équipe)
+unterkunft	unterkunft-belegung-datum	Unterkünfte › champs von/bis d'une Belegung (déplacer un séjour)
+unterkunft	unterkunft-auszieht-heute	Unterkünfte › ↩ auszieht heute (freigeben)
+unterkunft	unterkunft-auszug-zuruecknehmen	Unterkünfte › ↺ Auszug zurücknehmen
+unterkunft	unterkunft-zahlung-erfassen-legacy	Unterkünfte › 💶 Zahlung erfassen (encaissement rapide)
+unterkunft	unterkunft-zahlung-loeschen-legacy	Unterkünfte › × (Zahlung löschen, legacy)
+unterkunft	unterkunft-zuordnung-anlegen	Baustellen › + Zuordnung anlegen
+unterkunft	unterkunft-zuordnung-beenden	Baustellen › ⏹ Zuordnung beenden
+unterkunft	unterkunft-zuordnung-wieder-oeffnen	Baustellen › ↺ Zuordnung wieder öffnen (Beendete Zuordnungen)
+unterkunft	unterkunft-vertrag-anlegen	Verträge › + Vertrag anlegen
+unterkunft	unterkunft-vertrag-beenden	Verträge › ⏹ Vertrag beenden
+unterkunft	unterkunft-vertrag-wieder-oeffnen	Verträge › ↺ Vertrag wieder öffnen
+unterkunft	unterkunft-zahlung-korrigieren	Verträge › Gezahlten Betrag korrigieren
+unterkunft	unterkunft-faelligkeit-loeschen	Verträge › 🗑 Fälligkeit löschen
+unterkunft	unterkunft-regeln	Verträge › Regeln einstellen
+unterkunft	unterkunft-schwarzes-brett	Mitteilungen › Schwarzes Brett — Veröffentlichen
+unterkunft	unterkunft-msgs	Mitteilungen › fils « Allgemein » et « Problem »
+fahrgemeinschaft	fg-analyse	Vorschläge › Analyse aktualisieren (calcul des propositions)
+fahrgemeinschaft	fg-bestaetigen	Vorschläge › ✓ Bestätigen
+fahrgemeinschaft	fg-ablehnen	Vorschläge › ✗ Ablehnen
+fahrgemeinschaft	fg-bestaetigung-aufheben	Vorschläge › ↩ Bestätigung zurücknehmen
+fahrgemeinschaft	fg-ablehnung-aufheben	Vorschläge › ↩ Ablehnung aufheben
+fahrgemeinschaft	fg-fahrer-wechseln	Vorschläge › 🔁 Fahrer wechseln
+fahrgemeinschaft	fg-treffpunkt-aendern	Vorschläge › ✏ ändern (Treffpunkt / Abfahrtszeit)
+fahrgemeinschaft	fg-problem-melden-vorschlaege	Vorschläge › ⚠ Problem melden
+fahrgemeinschaft	fg-durchgefuehrt	Vorschläge › ✓ durchgeführt / ↩ Durchführung zurücknehmen
+fahrgemeinschaft	fg-fahrt-anlegen	Fahrten › + Fahrt anlegen (manuelle)
+fahrgemeinschaft	fg-fahrt-loeschen	Fahrten › 🗑 Fahrt löschen
+fahrgemeinschaft	fg-fahrt-wiederherstellen	Fahrten › Papierkorb › ↩ Wiederherstellen
+fahrgemeinschaft	fg-einsteigen	Fahrten › Einsteigen
+fahrgemeinschaft	fg-aussteigen	Fahrten › Aussteigen
+fahrgemeinschaft	fg-nicht-optimiert	Nicht optimiert › doublons, voitures vides, conflit Kraftstoff (lecture + relance)
+fahrgemeinschaft	fg-problem-klaeren	Probleme › Klären
+fahrgemeinschaft	fg-problem-wieder-oeffnen	Probleme › ↺ Wieder öffnen
+fahrgemeinschaft	fg-regeln	Statistik › Regeln einstellen
+statistiker	statistiker-kostenmodell-aendern	Kosten-Inventar › Wirkung einer Kategorie ändern (Kosten-Zuordnung › panneau du haut)
+statistiker	statistiker-kostenmodell-standard	Kosten-Inventar › Auf Standard zurücksetzen
+statistiker	statistiker-vorschlag-entscheiden	Kosten-Zuordnung › un Vorschlag : annehmen / manuell zuordnen / ablehnen
+statistiker	statistiker-alle-annehmen	Kosten-Zuordnung › Alle offenen Vorschläge annehmen
+statistiker	statistiker-masse-ablehnen	Kosten-Zuordnung › Auswahl ou Alle ablehnen → Pauschal-Umlage
+statistiker	statistiker-alle-zuruecksetzen	Kosten-Zuordnung › Alle Zuordnungen zurücksetzen
+statistiker	statistiker-leistungszeitraum	Rentabilität › Rechnungen — Leistungszeitraum übernehmen / ändern
+statistiker	statistiker-leistungszeitraum-reset	Rentabilität › Rechnungen — Leistungszeitraum zurücksetzen
+statistiker	statistiker-periode	Rentabilität / Defizit-Analyse › Zeitraum wählen (Tag/Woche/Monat/Jahr) et trier
+statistiker	statistiker-rentab-export	Rentabilität › Exports (PDF/Excel Premium, CSV, DATEV)
+statistiker	statistiker-rentab-analysieren	Rentabilität › « Analysieren » / « Details » (ouvrir la Defizit-Analyse d'un chantier)
+statistiker	statistiker-alarme	Wirtschafts-Cockpit › lire et ouvrir une alarme
+statistiker	statistiker-pilotage	Wirtschafts-Cockpit › ouvrir une ligne du Baustellen-Pilotage
+statistiker	statistiker-entscheidung-vorschlagen	Wirtschafts-Cockpit › Entscheidung vorschlagen
+statistiker	statistiker-entscheidung-korrigieren	Wirtschafts-Cockpit › Vorschlag korrigieren (avant qu'un humain n'ait tranché)
+statistiker	statistiker-wirtschaftsregeln-aendern	Wirtschafts-Cockpit › Wirtschafts-Regeln ändern (seuils Grün/Orange, Verwaltungsmethode)
+statistiker	statistiker-wirtschaftsregeln-reset	Wirtschafts-Cockpit › Wirtschafts-Regeln auf Standard zurücksetzen
+statistiker	statistiker-simulation	Wirtschafts-Cockpit › Simulation (§L, « ändert nie die echten Daten »)
+statistiker	statistiker-eigene-kosten-erfassen	Kostenmodell › Eigene Kosten erfassen
+statistiker	statistiker-eigene-kosten-korrigieren	Kostenmodell › Eigene Kosten korrigieren
+statistiker	statistiker-eigene-kosten-loeschen	Kostenmodell › Eigene Kosten löschen (→ Papierkorb)
+statistiker	statistiker-eigene-kosten-wiederherstellen	Kostenmodell › Eigene Kosten wiederherstellen
+statistiker	statistiker-remontees	Kostenmodell › Remontées aus den Abteilungen (lecture)
+statistiker	statistiker-defizit	Defizit-Analyse › choisir une Baustelle et lire les Maßnahmen chiffrées
+statistiker	statistiker-finanzen-rechnung	Kosten & Erlöse (Finanzen) › Rechnungs-Nr. am Kasten setzen / manuelle Rechnung erfassen
+statistiker	statistiker-bilanz	Wochenbilanz › lire les neuf blocs (dont le bloc 04, Kraftstoff en euros)
+statistiker	statistiker-projekte-lecture	Projekte & Nachträge › lecture seule
+statistiker	statistiker-mitteilungen	Mitteilungen › un onglet sans sujet assigné
+statistiker	statistiker-socle-lecture	Wochenplan, Baustellen-Postfach, Datencenter › lecture seule (le socle STATS_BASE)
+lnb	lnb-liste-travail	Leistungsnachweise › Liste de travail (« Nach Baustellenbox » / « Nach Tag »)
+lnb	lnb-ouvrir-avant-decider	Leistungsnachweise › Ouvrir le fichier avant de pouvoir décider
+lnb	lnb-akzeptieren	Leistungsnachweise › ✓ Akzeptieren
+lnb	lnb-ablehnen	Leistungsnachweise › ✕ Ablehnen (motif + note, escalade dès le 1ᵉʳ refus)
+lnb	lnb-akzeptanz-zurueck	Leistungsnachweise › Akzeptanz zurücknehmen
+lnb	lnb-entkoppeln	Leistungsnachweise › Entkoppeln (le chantier a disparu)
+lnb	lnb-neu-zuordnen	Leistungsnachweise › Re-Zuordnung (jour → jour, LN mal affecté)
+lnb	lnb-box-akzeptieren	Leistungsnachweise › Vorschlag akzeptieren (Leistungszeitraum d'une Baustellenbox)
+lnb	lnb-box-manuell	Leistungsnachweise › Zuordnung manuelle (période ajustée à la main)
+lnb	lnb-zeitraum-multi	Leistungsnachweise › Un LN sur PLUSIEURS chantiers (par période ou par A-Nummer)
+lnb	lnb-box-zuordnung-aufheben	Leistungsnachweise › Zuordnung zurücknehmen (Leistungszeitraum confirmé, retiré)
+lnb	lnb-box-neu-zuordnen	Leistungsnachweise › Réassignation d'une Baustellenbox à une AUTRE box
+lnb	lnb-ln-hochladen	Leistungsnachweise › Uploader lui-même un LN (3ᵉ source)
+lnb	lnb-als-erhalten	Leistungsnachweise › « per WhatsApp / analog erhalten »
+lnb	lnb-sakra-anschreiben	Leistungsnachweise › Écrire au Sakra / Relancer tous les manquants
+lnb	lnb-ln-anfordern	Leistungsnachweise › LN anfordern (réclamation formelle, avec suivi)
+lnb	lnb-datei-loeschen	Leistungsnachweise › 🗑 Datei löschen / Wiederherstellen (corbeille)
+lnb	lnb-klaerung-fragen	Klärung › Poser une question à l'Einsatzleitung
+lnb	lnb-klaerung-reponse-cloture	Klärung › Lire la réponse et clore par une décision
+lnb	lnb-sakra-kanal	Sakra-Kanal › Message de groupe / annonce épinglée
+lnb	lnb-rechnung-abgleich	Rechnung › Bestätigen & RE setzen / Ablehnen / Wiederherstellen
+lnb	lnb-rechnung-manuel-zeitraum-anr	Rechnung › Zuordnen manuell / par Leistungszeitraum / par A-Nummer / aufheben
+lnb	lnb-tankbeleg	Tankbelege › Zuordnen (manuell / Zeitraum / A-Nr), freigeben / verwerfen, löschen
+lnb	lnb-postfach-dokument	Baustellen-Postfach › Dokument hinzufügen (LN / Rechnung / Tankbeleg unifié)
+lnb	lnb-sakra-qualitaet	Leistungsnachweise › Sakra-Qualität (taux de rejet, lecture)
+projektmanager	pm-projekt-anlegen	Projekte › Neues Projekt (créer une Maßnahme)
+projektmanager	pm-baustellen-uebernehmen	Projekte › Baustellen übernehmen (rattacher les numéros du plan)
+projektmanager	pm-projekt-bearbeiten	Projekte › Soll, Budget, Preise, Ist-Korrektur
+projektmanager	pm-katalog-preis	Projekte › Kundenkatalog — prix de vente par code, par client
+projektmanager	pm-projekt-loeschen	Projekte › Projekt löschen (avec ses Nachträge)
+projektmanager	pm-nachtrag-candidat	Nachträge › « Als Nachtrag erfassen » (le candidat détecté par la machine)
+projektmanager	pm-nachtrag-circuit	Nachträge › Faire avancer le circuit (Prüfung → Eingereicht)
+projektmanager	pm-nachtrag-decision	Nachträge › La décision du client — ce que le Projektmanager voit sans pouvoir trancher
+projektmanager	pm-nachtrag-abrechnen	Nachträge › Abrechnet (dernière étape, définitive)
+projektmanager	pm-pdf-export	Projekte / Nachträge › Export PDF
+projektmanager	pm-aushang-veroeffentlichen	Schwarzes Brett › Veröffentlichen (publier un Aushang)
+projektmanager	pm-aushang-suivi	Schwarzes Brett › Ändern / Löschen / Lesung zurücknehmen / Erinnern
+projektmanager	pm-postfach-lecture	Baustellen-Postfach › Consulter (sans écrire)
+projektmanager	pm-rentabilitaet	Rentabilität je Baustelle (lecture, écran partagé avec le Statistiker)
+master	master-demo-globale-on	Diagnose › MASTER-SCHALTER › Demo einschalten
+master	master-demo-globale-off	Diagnose › MASTER-SCHALTER › Demo AUSSCHALTEN
+master	master-werksreset	Diagnose › MASTER-SCHALTER › Werksreset ausführen (Sortie d'usine)
+master	master-auto-pruefungen	Diagnose › AUTOMATISCHE PRÜFUNGEN — les onze auto-contrôles
+master	master-journal-leeren	Diagnose › FEHLER & BUGS › Journal leeren
+master	master-warnungen-bereiche	Diagnose › WARNUNGEN ALLER BEREICHE
+master	master-backfill-tables	Diagnose › SYNCHRO › Tables aus KV befüllen (Backfill)
+master	master-lese-umschalter	Diagnose › SYNCHRO › Lese-Umschalter (Team) — bascule KV/Tables par domaine
+master	master-v2-rollen	Diagnose › SYNCHRO › v2-Rollen simulieren / setzen
+master	master-lupe-sentinelle	Diagnose › SYSTEM-LUPE › Sentinelle (Konstate)
+master	master-lupe-datei	Diagnose › SYSTEM-LUPE › Datei-Integrität
+master	master-lupe-warteschlange	Diagnose › SYSTEM-LUPE › Warteschlange
+master	master-backup-herunterladen	Diagnose › DATENSICHERUNG › Backup herunterladen
+master	master-backup-restaurer	Diagnose › DATENSICHERUNG › Aus Datei wiederherstellen
+master	master-backup-rueckgaengig	Diagnose › DATENSICHERUNG › Letzte Wiederherstellung rückgängig
+master	master-backup-mois-reouvert	Diagnose › DATENSICHERUNG › Stand vor Monats-Wiedereröffnung wiederherstellen
+master	master-dashboards-zuruecksetzen	Diagnose › ADMINISTRATOR-WERKZEUGE › Alle Dashboards zurücksetzen
+master	master-baustellen-waisen	Diagnose › ADMINISTRATOR-WERKZEUGE › Verwaiste Baustellendaten löschen
+master	master-protokolle-leeren	Diagnose › ADMINISTRATOR-WERKZEUGE › Nur Protokolle leeren
+master	master-einladen	Mein Konto › Team & Rollen › Einladen
+master	master-rollen-editer	Mein Konto › Team & Rollen › ✎ Rollen (changer les profils d'un compte)
+master	master-passwort-reset	Mein Konto › Team & Rollen › Passwort zurücksetzen
+master	master-aktivieren-deaktivieren	Mein Konto › Team & Rollen › Aktivieren / Deaktivieren
+master	master-compte-supprimer	Mein Konto › Team & Rollen › Löschen (supprimer un accès)
+master	master-ma-konto-einladen	Stammdaten › Mitarbeiter › Konto › Einladen (compte du Mitarbeiter)
+master	master-schreibrecht-case	Stammdaten › Schreibrechte › cocher/décocher une case
+master	master-schreibrecht-standard	Stammdaten › Schreibrechte › Standard (effacer une surcharge)
+master	master-sperrregel	Stammdaten › Nachweise › Sperrregel für die Planung
+master	master-mitarbeiter-crud	Stammdaten › Mitarbeiter › ajouter / retirer un Mitarbeiter
+master	master-speicher-freigeben	Speicher › libérer les fichiers (LN, AU, Lohn)
+master	master-mois-reouvrir	Lohn-Monat › Monat wieder öffnen (réouverture d'un mois clos)
+master	master-personalakte-trennen	Verwaltung › Personalakte trennen (migration automatique, PAS un bouton du Master)
+einsatzleiter	U-ZE-01	Zeiterfassung — la saisie des heures, centralisee › La grille, plan a cote du reel	[zeiterfassung]
+einsatzleiter	U-ZE-02	Zeiterfassung — la saisie des heures, centralisee › La pastille, jamais le bouton	[zeiterfassung]
+einsatzleiter	U-ZE-03	Zeiterfassung — la saisie des heures, centralisee › Tous presents — ce qui est saute est nomme	[zeiterfassung]
+einsatzleiter	U-ZE-04	Zeiterfassung — la saisie des heures, centralisee › Heures du plan — une DECISION, pas un defaut	[zeiterfassung]
+einsatzleiter	U-ZE-05	Zeiterfassung — la saisie des heures, centralisee › Annulation dans la session	[zeiterfassung]
+einsatzleiter	U-ZE-06	Zeiterfassung — la saisie des heures, centralisee › La cloture refuse en NOMMANT	[zeiterfassung]
+einsatzleiter	U-ZE-07	Zeiterfassung — la saisie des heures, centralisee › Clavier	[zeiterfassung]
+einsatzleiter	U-ZE-08	Zeiterfassung — la saisie des heures, centralisee › Vue sakra — son equipe, son jour	[zeiterfassung]
+einsatzleiter	U-ZE-09	Zeiterfassung — la saisie des heures, centralisee › Les trois vides ne se confondent pas	[zeiterfassung]
+einsatzleiter	U-ZE-10	Zeiterfassung — la saisie des heures, centralisee › La case et son passe	[zeiterfassung]
+einsatzleiter	U-ZE-11	Zeiterfassung — la saisie des heures, centralisee › Telephone, 375 px	[zeiterfassung]
+einsatzleiter	U-ZE-12	Zeiterfassung — la saisie des heures, centralisee › Les deux sorties	[zeiterfassung]
+einsatzleiter	U-ZE-13	Zeiterfassung — la saisie des heures, centralisee › Les cinq portes montrent la MEME journee	[zeiterfassung]
+lohn	U-BK-01	Buero-Kalender — la saisie des heures de bureau par exception › Le volet et la grille du mois	[buero-kalender]
+lohn	U-BK-02	Buero-Kalender — la saisie des heures de bureau par exception › Ce qui se pose SANS clic	[buero-kalender]
+lohn	U-BK-03	Buero-Kalender — la saisie des heures de bureau par exception › Le clic pose une ABSENCE	[buero-kalender]
+lohn	U-BK-04	Buero-Kalender — la saisie des heures de bureau par exception › La reprise du mois, et sa seconde passe	[buero-kalender]
+lohn	U-BK-05	Buero-Kalender — la saisie des heures de bureau par exception › Mois clos, droit retire, telephone	[buero-kalender]
+einsatzleiter	akte-r1	Akte › Ouvrir un Kasten du Wochenplan, puis « Akte »	[akte]
+einsatzleiter	akte-r2	Akte › Lire akte.identitaet	[akte]
+einsatzleiter	akte-r3	Akte › Lire akte.schichten	[akte]
+einsatzleiter	akte-r4	Akte › Cliquer le premier akte.dokument-oeffnen	[akte]
+einsatzleiter	akte-r5	Akte › Revenir, cliquer akte.checkliste-oeffnen	[akte]
+einsatzleiter	akte-r6	Akte › Lire akte.entscheidungen	[akte]
+einsatzleiter	akte-r7	Akte › À 375 px	[akte]
+einsatzleiter	akte-r8	Akte › Lire akte.audit-schirm sans rien cliquer	[akte]
+einsatzleiter	akte-r9	Akte › Cliquer akte.audit-probe-starten	[akte]
+einsatzleiter	akte-r10	Akte › Lire akte.audit-maengel	[akte]
+einsatzleiter	akte-r11	Akte › Cliquer akte.audit-paket-vorbereiten	[akte]
+einsatzleiter	dokument-ansicht-r1	Dokument-Ansicht › Depuis akte.dokument-oeffnen	[dokument-ansicht]
+einsatzleiter	dokument-ansicht-r2	Dokument-Ansicht › Lire dokument.offen	[dokument-ansicht]
+einsatzleiter	dokument-ansicht-r3	Dokument-Ansicht › Lire dokument.vorschau	[dokument-ansicht]
+einsatzleiter	dokument-ansicht-r4	Dokument-Ansicht › Cliquer dokument.pdf	[dokument-ansicht]
+einsatzleiter	dokument-ansicht-r5	Dokument-Ansicht › Lire dokument.empfaenger	[dokument-ansicht]
+einsatzleiter	dokument-ansicht-r6	Dokument-Ansicht › Lire dokument.synthese	[dokument-ansicht]
+einsatzleiter	dokument-ansicht-r7	Dokument-Ansicht › Lire dokument.dimensionen	[dokument-ansicht]
+einsatzleiter	dokument-ansicht-r8	Dokument-Ansicht › Avec une Pflichtangabe ouverte	[dokument-ansicht]
+einsatzleiter	dokument-ansicht-r9	Dokument-Ansicht › Changer ensuite une cellule par le bouton de correction	[dokument-ansicht]
+einsatzleiter	dokument-ansicht-r10	Dokument-Ansicht › Lire dokument.umlauf	[dokument-ansicht]
+einsatzleiter	dokument-ansicht-r11	Dokument-Ansicht › Dans dokument.sammelverantwortlicher	[dokument-ansicht]
+einsatzleiter	dokument-ansicht-r12	Dokument-Ansicht › Cliquer dokument.korrektur-anfordern	[dokument-ansicht]
+einsatzleiter	dokument-ansicht-r13	Dokument-Ansicht › Avec une case obligatoire ouverte	[dokument-ansicht]
+einsatzleiter	dokument-ansicht-r14	Dokument-Ansicht › Décocher un dokument.empfaenger-waehlen	[dokument-ansicht]
+einsatzleiter	dokument-ansicht-r15	Dokument-Ansicht › Sur un document figé	[dokument-ansicht]
+einsatzleiter	dokument-ansicht-r16	Dokument-Ansicht › Cliquer le dernier dokument.version-oeffnen	[dokument-ansicht]
+einsatzleiter	dokument-ansicht-r17	Dokument-Ansicht › À 375 px	[dokument-ansicht]
+einsatzleiter	dokument-ansicht-r18	Dokument-Ansicht › Cliquer dokument.pdf-ansehen	[dokument-ansicht]
+einsatzleiter	dokument-ansicht-r19	Dokument-Ansicht › Sur un Leistungsnachweis InfraGO reçu, ouvrir dokument.unterschrift-oeffnen de la zone SAK	[dokument-ansicht]
+einsatzleiter	dokument-ansicht-r20	Dokument-Ansicht › Sur ce même document, avant toute signature, dokument.zurueck-an-manager est grisé ET son 	[dokument-ansicht]
+einsatzleiter	dokument-ansicht-r21	Dokument-Ansicht › Sur un Leistungsnachweis dont une Pflichtangabe manque, dokument.freigeben reste actif (dé	[dokument-ansicht]
+einsatzleiter	dokument-ansicht-r22	Dokument-Ansicht › Puis changer une cellule par le bouton de correction	[dokument-ansicht]
+einsatzleiter	dokument-ansicht-r23	Dokument-Ansicht › dokument.synthese porte quatre lignes au-dessus de l'aperçu	[dokument-ansicht]
+einsatzleiter	dokument-ansicht-r24	Dokument-Ansicht › dokument.umlauf montre les QUATRE faits séparés ; celui qui n'a pas été observé porte « ni	[dokument-ansicht]
+einsatzleiter	dokument-ansicht-r25	Dokument-Ansicht › Dans la rangée d'envoi, dokument.sammelverantwortlicher propose la Sakra de chaque Schicht	[dokument-ansicht]
+einsatzleiter	dokument-ansicht-r26	Dokument-Ansicht › Sur un Leistungsnachweis reçu, dokument.korrektur-anfordern exige un motif, pose la demand	[dokument-ansicht]
+einsatzleiter	baustellen-checkliste-r1	Baustellen-Checkliste › Depuis akte.checkliste-oeffnen	[baustellen-checkliste]
+einsatzleiter	baustellen-checkliste-r2	Baustellen-Checkliste › Sans AKTE	[baustellen-checkliste]
+einsatzleiter	baustellen-checkliste-r3	Baustellen-Checkliste › Lire checkliste.auftrag	[baustellen-checkliste]
+einsatzleiter	baustellen-checkliste-r4	Baustellen-Checkliste › Rapprochement ambigu	[baustellen-checkliste]
+einsatzleiter	baustellen-checkliste-r5	Baustellen-Checkliste › Lire checkliste.personal	[baustellen-checkliste]
+einsatzleiter	baustellen-checkliste-r6	Baustellen-Checkliste › Lire checkliste.offen	[baustellen-checkliste]
+einsatzleiter	baustellen-checkliste-r7	Baustellen-Checkliste › Cliquer checkliste.entwurf-speichern	[baustellen-checkliste]
+einsatzleiter	baustellen-checkliste-r8	Baustellen-Checkliste › À 375 px	[baustellen-checkliste]
+mitarbeiter	kontrolle-vorbereiten-r1	Kontrolle vorbereiten › Depuis akte.kontrolle-vorbereiten	[kontrolle-vorbereiten]
+mitarbeiter	kontrolle-vorbereiten-r2	Kontrolle vorbereiten › Cliquer chaque kontrolle.umfang-waehlen	[kontrolle-vorbereiten]
+mitarbeiter	kontrolle-vorbereiten-r3	Kontrolle vorbereiten › Sans jour choisi	[kontrolle-vorbereiten]
+mitarbeiter	kontrolle-vorbereiten-r4	Kontrolle vorbereiten › Choisir un jour par kontrolle.tag-waehlen, puis kontrolle.vorbereiten	[kontrolle-vorbereiten]
+mitarbeiter	kontrolle-vorbereiten-r5	Kontrolle vorbereiten › Lire kontrolle.manko	[kontrolle-vorbereiten]
+mitarbeiter	kontrolle-vorbereiten-r6	Kontrolle vorbereiten › Sans droit d'écriture	[kontrolle-vorbereiten]
+mitarbeiter	kontrolle-vorbereiten-r7	Kontrolle vorbereiten › À 375 px	[kontrolle-vorbereiten]
+mitarbeiter	kontrolle-vorbereiten-r8	Kontrolle vorbereiten › Profil Teamleiter, Geschäftsführung ou Administrator, modèle non libéré	[kontrolle-vorbereiten]
+mitarbeiter	kontrolle-vorbereiten-r9	Kontrolle vorbereiten › Modèle libéré	[kontrolle-vorbereiten]
+lnb	lnw-vorbereitung-r1	LNW-Vorbereitung (onglet) › Ouvrir le module LN, onglet LNW-Vorbereitung	[lnw-vorbereitung]
+lnb	lnw-vorbereitung-r2	LNW-Vorbereitung (onglet) › Ouvrir lnw.baustelle-waehlen	[lnw-vorbereitung]
+lnb	lnw-vorbereitung-r3	LNW-Vorbereitung (onglet) › Choisir un chantier sans AKTE	[lnw-vorbereitung]
+lnb	lnw-vorbereitung-r4	LNW-Vorbereitung (onglet) › Choisir un chantier avec AKTE	[lnw-vorbereitung]
+lnb	lnw-vorbereitung-r5	LNW-Vorbereitung (onglet) › À 375 px	[lnw-vorbereitung]
+verwaltung	kunden-r1	Kunden (onglet des Stammdaten) › Ouvrir les Stammdaten, onglet Kunden	[kunden]
+verwaltung	kunden-r2	Kunden (onglet des Stammdaten) › Cliquer un kunden.waehlen	[kunden]
+verwaltung	kunden-r3	Kunden (onglet des Stammdaten) › Sans droit d'écriture	[kunden]
+verwaltung	kunden-r4	Kunden (onglet des Stammdaten) › Dans kunden.fiche	[kunden]
+verwaltung	kunden-r5	Kunden (onglet des Stammdaten) › Lire kunden.codes	[kunden]
+verwaltung	kunden-r6	Kunden (onglet des Stammdaten) › Taper dans kunden.neu-name puis kunden.neu-anlegen	[kunden]
+verwaltung	kunden-r7	Kunden (onglet des Stammdaten) › À 375 px	[kunden]
+einsatzleiter	iv-r1	Import-Vorschau — les quatre états d'une lecture de classeur › Les quatre états, un par écran	[import-vorschau]
+einsatzleiter	iv-r2	Import-Vorschau — les quatre états d'une lecture de classeur › La porte refuse et dit pourquoi	[import-vorschau]
+einsatzleiter	iv-r3	Import-Vorschau — les quatre états d'une lecture de classeur › Les comptes s'alignent à droite	[import-vorschau]
+einsatzleiter	sd-r1	Schicht-Detail — le panneau plein d'une cellule du Wochenplan › Ouvrir le panneau depuis une cellule	[schicht-detail]
+einsatzleiter	sd-r2	Schicht-Detail — le panneau plein d'une cellule du Wochenplan › Une consigne critique porte sa pastille	[schicht-detail]
+einsatzleiter	sd-r3	Schicht-Detail — le panneau plein d'une cellule du Wochenplan › Sans chantier, les deux portes de la phase C refusent ET disent pourquoi	[schicht-detail]
+einsatzleiter	sd-r4	Schicht-Detail — le panneau plein d'une cellule du Wochenplan › Le panneau documentaire paraît quand il est câblé	[schicht-detail]
+einsatzleiter	nw-r1	Nachweis dieser Schicht — le panneau documentaire (source de tous les documents) › Le statut du matériel en séjour	[nachweis-panel]
+einsatzleiter	nw-r2	Nachweis dieser Schicht — le panneau documentaire (source de tous les documents) › La colonne InfraGO est GSM-R, et GSM-R n'entre pas dans la remarque	[nachweis-panel]
+einsatzleiter	nw-r3	Nachweis dieser Schicht — le panneau documentaire (source de tous les documents) › Rien ne se ressaisit : le panneau lit le Kasten	[nachweis-panel]
+einsatzleiter	nw-r4	Nachweis dieser Schicht — le panneau documentaire (source de tous les documents) › Ce qui manque ne se tait pas	[nachweis-panel]
+einsatzleiter	wp-r1	Wochenplan — la bande du Zusatz d'une cellule › La bande se replie au pouce et le lien descend	[wochenplan-zelle-zusatz]
+einsatzleiter	ma-r1	Wochenplan — la table de Material d'un jour › Menge, Einheit et Box s'alignent à droite ; hors ATWS la Box reste VIDE	[wochenplan-material]
+verwaltung	ko-r1	Stammdaten — les Kombinationen (un code propre pour une paire) › Le code s'aligne à droite, et une collision se lit dans sa pastille	[stammdaten-kombinationen]
+mitarbeiter	menue-r1	Le menu (tiroir ☰) — groupes repliés, ordre par l'usage, chiffres de la file › Le repli VOULU survit au rechargement, et il n'est pas un accordéon	[menue]
+mitarbeiter	menue-r2	Le menu (tiroir ☰) — groupes repliés, ordre par l'usage, chiffres de la file › Un chiffre non mesuré ne porte aucune pastille et le dit, jamais zéro	[menue]
+mitarbeiter	menue-r3	Le menu (tiroir ☰) — groupes repliés, ordre par l'usage, chiffres de la file › L'ordre par l'usage s'éteint et se rallume, et dit quand il n'a rien mesuré	[menue]
+mitarbeiter	mobbar-r1	La barre mobile — quatre entrées et « Mehr », sous 430 px › Elle n'existe qu'au téléphone, et le contenu ne dort pas dessous	[mobbar]
+mitarbeiter	mobbar-r2	La barre mobile — quatre entrées et « Mehr », sous 430 px › L'entrée de l'écran ouvert est allumée, et « Mehr » ouvre le tiroir	[mobbar]
+einsatzleiter	nav-r1	La navigation — l'adresse de l'endroit, Retour, lien, et le fil d'Ariane sous la barre du haut › Chaque endroit a une adresse, et Retour y revient	[navigation]
+einsatzleiter	nav-r2	La navigation — l'adresse de l'endroit, Retour, lien, et le fil d'Ariane sous la barre du haut › Un rechargement rouvre le même endroit, et une adresse n'est pas un droit	[navigation]
+einsatzleiter	nav-r3	La navigation — l'adresse de l'endroit, Retour, lien, et le fil d'Ariane sous la barre du haut › « Link kopieren » donne l'adresse, sans nom	[navigation]
+einsatzleiter	faden-r1	La navigation — l'adresse de l'endroit, Retour, lien, et le fil d'Ariane sous la barre du haut › Le fil dit où l'on est, avec les mots du menu	[navigation]
+einsatzleiter	faden-r2	La navigation — l'adresse de l'endroit, Retour, lien, et le fil d'Ariane sous la barre du haut › Remonter d'un niveau referme la chose ouverte	[navigation]
+einsatzleiter	faden-r3	La navigation — l'adresse de l'endroit, Retour, lien, et le fil d'Ariane sous la barre du haut › Au téléphone, le seul parent, à hauteur de pouce	[navigation]
+kraftstoff	kfv-r1	Kraftstoff — la semaine estimée, ce qui s'en défalque, le hors planning et le seuil › La semaine estimée par Mitarbeiter, et la source de la consommation dite	[kraftstoff-verbrauch-woche]
+kraftstoff	kfv-r2	Kraftstoff — la semaine estimée, ce qui s'en défalque, le hors planning et le seuil › Un Tankgeld pour une Schicht se défalque, un motif hors planning compte à part	[kraftstoff-verbrauch-woche]
+kraftstoff	kfv-r3	Kraftstoff — la semaine estimée, ce qui s'en défalque, le hors planning et le seuil › Au-delà du seuil, l'alerte se lit, rien n'est bloqué	[kraftstoff-verbrauch-woche]
+mitarbeiter	kfm-r1	Kraftstoff — la ligne de la semaine du Mitarbeiter, sur son profil › Le Mitarbeiter lit sa semaine : estimation, décaissé, reste, hors planning	[kraftstoff-meine-woche]
+mitarbeiter	kfa-r1	Kraftstoff-Anfrage, étape ① — la Schicht du jour proposée, et la liste fermée des motifs › La Schicht du jour est proposée, le Mitarbeiter confirme	[kraftstoff-anfrage-motiv]
+mitarbeiter	kfa-r2	Kraftstoff-Anfrage, étape ① — la Schicht du jour proposée, et la liste fermée des motifs › « Sonstiges » exige un mot, les autres motifs non	[kraftstoff-anfrage-motiv]
+einsatzleiter	lupe-r1	La loupe étendue — écrans du profil, chose trouvée ouverte, passage à Josan › Les écrans du profil se trouvent par leur nom ou leur groupe	[nav-lupe]
+einsatzleiter	lupe-r2	La loupe étendue — écrans du profil, chose trouvée ouverte, passage à Josan › Une personne s'ouvre sur sa Personalakte, et l'adresse ne porte pas son nom	[nav-lupe]
+einsatzleiter	lupe-r3	La loupe étendue — écrans du profil, chose trouvée ouverte, passage à Josan › Quand rien ne répond, la phrase passe à Josan	[nav-lupe]
+einsatzleiter	fav-r1	Le groupe « Favoriten » — au-dessus des quinze groupes du menu, une copie › L'étoile retient l'endroit, chose comprise, au-dessus des quinze groupes	[nav-favoriten]
+einsatzleiter	fav-r2	Le groupe « Favoriten » — au-dessus des quinze groupes du menu, une copie › Un favori rouvre l'endroit, et un huitième ne s'ajoute pas	[nav-favoriten]
+einsatzleiter	tasten-r1	La feuille des raccourcis — ouverte par « ? » › « ? » ouvre la feuille, qui ne montre que les écrans du profil	[nav-tasten]
+einsatzleiter	tasten-r2	La feuille des raccourcis — ouverte par « ? » › « G puis W » ouvre le Wochenplan ; dans un champ, rien ne part	[nav-tasten]
+mitarbeiter	sm-r1	Sakra-Mappe — l'accueil du jour du Mitarbeiter (section 5, écran 16) › Un jour AVEC vacation nomme tout, et un champ vide dit « nicht angegeben »	[sakra-mappe]
+mitarbeiter	sm-r2	Sakra-Mappe — l'accueil du jour du Mitarbeiter (section 5, écran 16) › Ce qui n'a pas été mesuré est NOMMÉ, et ne se lit jamais « rien »	[sakra-mappe]
+mitarbeiter	sm-r3	Sakra-Mappe — l'accueil du jour du Mitarbeiter (section 5, écran 16) › Un jour SANS vacation et un plan NON LU ne disent pas la même phrase	[sakra-mappe]
+mitarbeiter	sm-r4	Sakra-Mappe — l'accueil du jour du Mitarbeiter (section 5, écran 16) › Les documents de la Schicht s'ouvrent, et le bouton dit s'il reste une zone à signer	[sakra-mappe]
+teamleiter	bl-r1	Bericht-Leser — le rapport en pleine page, ses pièces et ses tâches › Le lecteur prend la page, et « Zurück » ne perd aucun filtre	[bericht-leser]
+teamleiter	bl-r2	Bericht-Leser — le rapport en pleine page, ses pièces et ses tâches › Une pièce se joint, se relit et se retire — et l'état le dit	[bericht-leser]
+teamleiter	bl-r3	Bericht-Leser — le rapport en pleine page, ses pièces et ses tâches › Une tâche née du rapport garde son lien, et un lien mort le DIT	[bericht-leser]
+teamleiter	bl-r4	Bericht-Leser — le rapport en pleine page, ses pièces et ses tâches › « Gelesen » est un accusé, pas un état inventé	[bericht-leser]
+statistiker	wi-r1	Wirtschaft — trois niveaux d'Erlös, la complétude avant le mot déficit, la descente par identifiants, le simulateur (update 9) › La complétude se lit AVANT le verdict, et une base trouée ne dit jamais « bestätigt »	[wirtschaft]
+statistiker	wi-r2	Wirtschaft — trois niveaux d'Erlös, la complétude avant le mot déficit, la descente par identifiants, le simulateur (update 9) › « Befund anlegen » refuse en le disant tant qu'une des cinq obligations manque	[wirtschaft]
+statistiker	wi-r3	Wirtschaft — trois niveaux d'Erlös, la complétude avant le mot déficit, la descente par identifiants, le simulateur (update 9) › Le simulateur calcule au bouton et n'écrit rien	[wirtschaft]
+unterkunft	ue-r1	Unterkunft-Entscheidung — le logement se décide avec sa formule, sa source, son économie et son urgence, et rien ne se réserve tout seul (update 13) › Un cas de logement montre sa formule, sa source, son économie et son urgence, et dit ce qu'il n'a pas mesuré	[unterkunft-entscheidung]
+unterkunft	ue-r2	Unterkunft-Entscheidung — le logement se décide avec sa formule, sa source, son économie et son urgence, et rien ne se réserve tout seul (update 13) › Rien ne se réserve tout seul : la décision se tient avec sa raison, se reprend avec un motif, et une offre externe ne fabrique pas de maison	[unterkunft-entscheidung]
+unterkunft	uu-r1	Unterkunft-Übersicht — les quatre chiffres qui commandent, ce qui coûte pour rien, et les occupations à relancer › Les quatre chiffres-clés se lisent, et aucun ne cache ce qu'il additionne	[unterkunft-uebersicht]
+unterkunft	uu-r2	Unterkunft-Übersicht — les quatre chiffres qui commandent, ce qui coûte pour rien, et les occupations à relancer › Un parc vide le DIT, et les trois panneaux n'apparaissent que s'ils ont un objet	[unterkunft-uebersicht]
+unterkunft	uu-r3	Unterkunft-Übersicht — les quatre chiffres qui commandent, ce qui coûte pour rien, et les occupations à relancer › Une ligne d'alerte est une PORTE, et une ligne qui ne mène nulle part n'en a pas l'air	[unterkunft-uebersicht]
+unterkunft	uu-r4	Unterkunft-Übersicht — les quatre chiffres qui commandent, ce qui coûte pour rien, et les occupations à relancer › « Noch aktuell » est une QUESTION, pas une résiliation, et un lit libre ne demande rien	[unterkunft-uebersicht]
+unterkunft	uh-r1	Unterkünfte — la carte de chaque logement, son contrat, son occupation et son loyer, et la porte de création › Une carte dit le prix de SON contrat et la période du MÊME contrat	[unterkunft-haeuser]
+unterkunft	uh-r2	Unterkünfte — la carte de chaque logement, son contrat, son occupation et son loyer, et la porte de création › Créer un logement est une écriture, et l'état vide a une forme	[unterkunft-haeuser]
+unterkunft	uh-r3	Unterkünfte — la carte de chaque logement, son contrat, son occupation et son loyer, et la porte de création › Ce qu'on peut saisir, on peut le corriger — et seuls les champs CHANGÉS partent	[unterkunft-haeuser]
+unterkunft	uh-r4	Unterkünfte — la carte de chaque logement, son contrat, son occupation et son loyer, et la porte de création › Loger quelqu'un : le nom s'écrit librement, le double lit AVERTIT et ne refuse pas	[unterkunft-haeuser]
+unterkunft	uh-r5	Unterkünfte — la carte de chaque logement, son contrat, son occupation et son loyer, et la porte de création › Un paiement propose le RESTE du mois, jamais le loyer entier, et zéro est un message	[unterkunft-haeuser]
+unterkunft	uh-r6	Unterkünfte — la carte de chaque logement, son contrat, son occupation et son loyer, et la porte de création › La distance se calcule, et un calcul qui échoue dit pourquoi	[unterkunft-haeuser]
+unterkunft	uh-r7	Unterkünfte — la carte de chaque logement, son contrat, son occupation et son loyer, et la porte de création › Le statut se DÉCIDE, et « Voll » se reconnaît tout seul	[unterkunft-haeuser]
+unterkunft	uh-r8	Unterkünfte — la carte de chaque logement, son contrat, son occupation et son loyer, et la porte de création › Supprimer nomme la maison, exige le mot, et ne ment pas sur ce qui part	[unterkunft-haeuser]
+lnb	lnwb-r1	Leistungsnachweis bearbeiten — le Leistungsnachweis-Manager corrige à la main, avant l'envoi (Wortlaut 263 ②) › Toutes les informations se corrigent, et chaque correction porte son origine	[lnw-bearbeiten]
+lnb	lnwb-r2	Leistungsnachweis bearbeiten — le Leistungsnachweis-Manager corrige à la main, avant l'envoi (Wortlaut 263 ②) › Ce qui ne se corrige pas porte son motif, et un enregistrement vide ne s'écrit pas	[lnw-bearbeiten]
+lnb	lnwb-r3	Leistungsnachweis bearbeiten — le Leistungsnachweis-Manager corrige à la main, avant l'envoi (Wortlaut 263 ②) › Une signature gèle le contenu : la correction passe par une version neuve	[lnw-bearbeiten]
+lnb	lnp-r1	Leistungsnachweis-Postfach — un seul endroit, quatre tris, une seule Zuordnung › L'osmose : rangé d'un côté, rangé de l'autre, sans double saisie	[ln-postfach]
+lnb	lnp-r2	Leistungsnachweis-Postfach — un seul endroit, quatre tris, une seule Zuordnung › Un LN de cinq jours se lit sous chacun de ses jours, et il compte UNE fois	[ln-postfach]
+lnb	lnp-r3	Leistungsnachweis-Postfach — un seul endroit, quatre tris, une seule Zuordnung › Un scan sans période se range sous sa réception, marqué, et il réclame son rangement	[ln-postfach]
+lnb	lnp-r4	Leistungsnachweis-Postfach — un seul endroit, quatre tris, une seule Zuordnung › Réaffecter un LN accepté conserve son PDF et rouvre le réexamen	[ln-postfach]
+lnb	lnp-r5	Leistungsnachweis-Postfach — un seul endroit, quatre tris, une seule Zuordnung › Un inconnu ne s'écrit jamais zéro, et la clôture d'une semaine ne se fait pas toute seule	[ln-postfach]
+lnb	lnp-r6	Leistungsnachweis-Postfach — un seul endroit, quatre tris, une seule Zuordnung › Décision 30 : une pièce à cheval vit dans le groupe de son début, et chaque groupe traversé porte une référence non comptée	[ln-postfach]
+lnb	lnp-r7	Leistungsnachweis-Postfach — un seul endroit, quatre tris, une seule Zuordnung › Le radar : le plan ne fait aucune obligation ; le constat ou la confirmation motivée du manager en fait une	[ln-postfach]
+lnb	lnp-r8	Leistungsnachweis-Postfach — un seul endroit, quatre tris, une seule Zuordnung › La file du Postfach est la file générale : même tâche, priorité motivée, aucune échéance inventée	[ln-postfach]
+lnb	lnp-r9	Leistungsnachweis-Postfach — un seul endroit, quatre tris, une seule Zuordnung › La scène du §13, rejouée sur un monde inventé	[ln-postfach]
+master	dcnp-r1	Datencenter : le Nachweis-Paket d'un Kasten et d'une période, avec sa couverture › Le paquet porte sa couverture, et « vollständig » ne s'allume que sans lacune	[datencenter-nachweis-paket]
+master	dcnp-r2	Datencenter : le Nachweis-Paket d'un Kasten et d'une période, avec sa couverture › Sans choix, le bouton refuse en le disant	[datencenter-nachweis-paket]
+master	dcb-r1	Datencenter : les trois regards et la recherche avec les mots de la maison et le texte des pièces › Les trois regards s'ouvrent, et le chemin les porte	[datencenter-blicke-suche]
+master	dcb-r2	Datencenter : les trois regards et la recherche avec les mots de la maison et le texte des pièces › La recherche comprend les mots de la maison et dit ce qu'elle n'a pas lu	[datencenter-blicke-suche]
+master	dcz-r1	Datencenter : « Zu klären », la file des Zeiger à confirmer, les exigences ouvertes, les pièces sans Zeiger › Confirmer une proposition la retire de la file et la compte comme preuve	[datencenter-zu-klaeren]
+master	dcz-r2	Datencenter : « Zu klären », la file des Zeiger à confirmer, les exigences ouvertes, les pièces sans Zeiger › Écarter exige un motif, et un profil hors du domaine est refusé avec le sien	[datencenter-zu-klaeren]
+master	dcz-r3	Datencenter : « Zu klären », la file des Zeiger à confirmer, les exigences ouvertes, les pièces sans Zeiger › Une source absente se dit absente	[datencenter-zu-klaeren]
+master	dcd-r1	Datencenter : les dossiers par objet, avec la couverture des personnes et la rubrique « Vom System erzeugt » › Un dossier par objet, la couverture d'une personne dite ou « nicht gemessen »	[datencenter-dossiers]
+master	dcd-r2	Datencenter : les dossiers par objet, avec la couverture des personnes et la rubrique « Vom System erzeugt » › Clause 451 : les pièces du système sont à part et restent lisibles	[datencenter-dossiers]
+master	dcf-r1	Datencenter : la fiche d'une pièce, origine, versions, « qui s'en sert », liens clos, exigences couvertes › La fiche s'ouvre même sans fichier, et son adresse se copie	[datencenter-fiche]
+master	nk-r1	Abweichungen & Maßnahmen — le registre des écarts, et les six étapes de R13 › Un registre non lu n'est pas un registre vide	[nk-register]
+master	nk-r2	Abweichungen & Maßnahmen — le registre des écarts, et les six étapes de R13 › Les six étapes, dans l'ordre, et la clôture qui se refuse	[nk-register]
+master	nk-r3	Abweichungen & Maßnahmen — le registre des écarts, et les six étapes de R13 › Un geste que la matrice refuse est fermé, et il dit quel domaine le refuse	[nk-register]
+master	nk-r4	Abweichungen & Maßnahmen — le registre des écarts, et les six étapes de R13 › Celui qui ne peut que signaler ne voit que ce qu'il a signalé	[nk-register]
+master	nk-r5	Abweichungen & Maßnahmen — le registre des écarts, et les six étapes de R13 › L'efficacité se vérifie à part, et elle peut conclure que la mesure n'a pas agi	[nk-register]
+mitarbeiter	uw-r1	Unterwegs — la Mappe du jour sans réseau, et les gestes qui attendent le serveur › Avec réseau, la Mappe du jour est gardée sur l'appareil et le dit	[ln-unterwegs]
+mitarbeiter	uw-r2	Unterwegs — la Mappe du jour sans réseau, et les gestes qui attendent le serveur › Sans réseau, la Mappe vient de l'appareil avec sa date ; sans copie, « nicht gelesen » avec la cause	[ln-unterwegs]
+mitarbeiter	uw-r3	Unterwegs — la Mappe du jour sans réseau, et les gestes qui attendent le serveur › Signer sans réseau : « lokal erfasst, nicht bestätigt », l'heure du geste, rien de « gespeichert »	[ln-unterwegs]
+mitarbeiter	uw-r4	Unterwegs — la Mappe du jour sans réseau, et les gestes qui attendent le serveur › Le réseau revient : la signature part par la porte et se confirme	[ln-unterwegs]
+mitarbeiter	uw-r5	Unterwegs — la Mappe du jour sans réseau, et les gestes qui attendent le serveur › Un conflit est nommé, jamais écrasé : le document a changé pendant l'absence de réseau	[ln-unterwegs]
+mitarbeiter	uw-r6	Unterwegs — la Mappe du jour sans réseau, et les gestes qui attendent le serveur › Écarter demande un motif, et le geste revient du panier	[ln-unterwegs]
+mitarbeiter	mad-r1	Ma-Dokument — le Mitarbeiter ouvre et signe le document de sa Schicht › La Sakra signe sa zone depuis sa Mappe, et le client signe sur son appareil	[ma-dokument]
+mitarbeiter	mad-r2	Ma-Dokument — le Mitarbeiter ouvre et signe le document de sa Schicht › Une zone qui n'est pas la sienne reste fermée AVEC son motif	[ma-dokument]
+mitarbeiter	mad-r3	Ma-Dokument — le Mitarbeiter ouvre et signe le document de sa Schicht › Le LN signé revient au Manager, et avant la signature le refus porte son motif (S38)	[ma-dokument]
+mitarbeiter	mad-r4	Ma-Dokument — le Mitarbeiter ouvre et signe le document de sa Schicht › Trois manques, trois phrases — et jamais un panneau vide	[ma-dokument]
+verwaltung	pfl-r1	Pflichten und Deckung — ce qu'il faut établir, avant quand, et qui le valide › Une pièce qui expire avant la vacation se lit « échue » pour cette vacation	[pflichten-deckung]
+verwaltung	pfl-r2	Pflichten und Deckung — ce qu'il faut établir, avant quand, et qui le valide › Le geste ouvre le formulaire sur LE type que la ligne nomme (S38)	[pflichten-deckung]
+verwaltung	pfl-r3	Pflichten und Deckung — ce qu'il faut établir, avant quand, et qui le valide › Une source non lue produit une limite lisible, jamais un faux zéro	[pflichten-deckung]
+projektmanager	mb-r1	Machbarkeit prüfen — le plan réalisable d'un Auftrag, ses options et leur prix, avant de l'accepter › Le tableau du §1 nomme les nuits sans couverture, et l'option A nomme ce qu'elle découvre ailleurs	[machbarkeit]
+projektmanager	mb-r2	Machbarkeit prüfen — le plan réalisable d'un Auftrag, ses options et leur prix, avant de l'accepter › Une source non lue ne rend pas « faisable »	[machbarkeit]
+projektmanager	mb-r3	Machbarkeit prüfen — le plan réalisable d'un Auftrag, ses options et leur prix, avant de l'accepter › La variante est tracée, l'acceptation est un second geste, le plan ne bouge pas	[machbarkeit]
+lnb	erf-r1	Erfahrung — la leçon et la statistique avec son périmètre, à la préparation › Six dossiers passés du même client, quatre retours « Unterschrift fehlt » : la statistique le dit avec son périmètre	[erfahrung-karte]
+lnb	erf-r2	Erfahrung — la leçon et la statistique avec son périmètre, à la préparation › Sous trois cas, la carte compte et ne conclut pas	[erfahrung-karte]
+lnb	erf-r3	Erfahrung — la leçon et la statistique avec son périmètre, à la préparation › Le Teamleiter tient la leçon ; elle revient au dossier suivant avec son action, et ouvre sa source	[erfahrung-karte]
+lnb	erf-r4	Erfahrung — la leçon et la statistique avec son périmètre, à la préparation › Close avec motif, la leçon ne réapparaît plus ; rouverte avec motif, elle revient	[erfahrung-karte]
+lnb	erf-r5	Erfahrung — la leçon et la statistique avec son périmètre, à la préparation › Une portée qu'on ne peut pas vérifier ici n'est ni valable ni cachée ; sans droit, aucun geste	[erfahrung-karte]
+master	lage-r1	Lage — l'écran d'arrivée de chaque profil : Kompass, horizons, les sept dimensions, les ordres à Josan › Une file non lue n'est pas une file vide	[lage]
+master	lage-r2	Lage — l'écran d'arrivée de chaque profil : Kompass, horizons, les sept dimensions, les ordres à Josan › Les sept dimensions, nommées, chacune avec son compte ou le mot de son manque	[lage]
+master	lage-r3	Lage — l'écran d'arrivée de chaque profil : Kompass, horizons, les sept dimensions, les ordres à Josan › Später reporte à demain six heures, et la tâche revient avec le matin	[lage]
+qm	qm-ue-r1	QM-Übersicht — les six espaces du concept, ranges depuis la file unique › Un monde non lu n est pas un monde vide	[qm-uebersicht]
+qm	qm-ue-r2	QM-Übersicht — les six espaces du concept, ranges depuis la file unique › Les six espaces du §8, dans l ordre du concept, avec leurs Aufgaben	[qm-uebersicht]
+qm	qm-ue-r3	QM-Übersicht — les six espaces du concept, ranges depuis la file unique › Un zero et un inconnu ne se disent pas avec la meme phrase	[qm-uebersicht]
+qm	qm-ue-r4	QM-Übersicht — les six espaces du concept, ranges depuis la file unique › Un espace hors de portee du profil se nomme, il ne se tait pas	[qm-uebersicht]
+qm	qm-ue-r5	QM-Übersicht — les six espaces du concept, ranges depuis la file unique › Ce que la file lui montre hors de ses six espaces, et les regles qu aucun espace ne range	[qm-uebersicht]
+qm	qm-ue-r6	QM-Übersicht — les six espaces du concept, ranges depuis la file unique › Un fait ouvert mene a l ecran ou il se traite	[qm-uebersicht]
+qm	amp-r1	Audit-Mappe — préparer un audit de la DB, de la chaîne des preuves au paquet › Un monde non lu n'est pas une Mappe vide	[audit-mappe]
+qm	amp-r2	Audit-Mappe — préparer un audit de la DB, de la chaîne des preuves au paquet › La Mappe choisie montre sa version et sa chaîne	[audit-mappe]
+mitarbeiter	ma-abw-r1	Abweichung melden — la porte du Mitarbeiter, et ce qu il voit ensuite › Le chantier de sa Schicht du jour est propose, et l ecran dit d ou il vient	[ma-abweichung]
+mitarbeiter	ma-abw-r2	Abweichung melden — la porte du Mitarbeiter, et ce qu il voit ensuite › Un signalement entre par la porte du registre, et revient avec son etat	[ma-abweichung]
+mitarbeiter	ma-abw-r3	Abweichung melden — la porte du Mitarbeiter, et ce qu il voit ensuite › Le bouton d envoi refuse, et il dit lequel de ses champs manque	[ma-abweichung]
+mitarbeiter	ma-abw-r4	Abweichung melden — la porte du Mitarbeiter, et ce qu il voit ensuite › Il ne voit que ce qu il a signale lui-meme	[ma-abweichung]
+mitarbeiter	ma-abw-r5	Abweichung melden — la porte du Mitarbeiter, et ce qu il voit ensuite › Une liste non lue n est pas une liste vide	[ma-abweichung]
+mitarbeiter	ma-abw-r6	Abweichung melden — la porte du Mitarbeiter, et ce qu il voit ensuite › Le champ de la photo n existe que si l hote sait la ranger	[ma-abweichung]
+master	bilanz-r1	Was hat Josan verhindert ? — la semaine choisie et sa photo de la file › La première ouverture de la semaine pose la photo, une seule	[bilanz]
+master	bilanz-r2	Was hat Josan verhindert ? — la semaine choisie et sa photo de la file › Sans photo, aucun bilan inventé	[bilanz]
+master	bilanz-listen-r1	Was hat Josan verhindert ? — les cinq listes de la boucle fermée › Cinq listes, chacune lue ou dite non lue	[bilanz-listen]
+master	tiroir-r1	Le tiroir de Josan — le contexte de l'écran, ce que Josan y voit, la question sur place › La pastille compte CET écran, le tiroir s'ouvre sur lui	[josan-tiroir]
+master	tiroir-r2	Le tiroir de Josan — le contexte de l'écran, ce que Josan y voit, la question sur place › Échap ferme, et l'écran n'a pas bougé	[josan-tiroir]
+master	heute-r1	L'onglet « Heute » de l'assistant — le matin, le soir, les ordres permanents › Un ordre permanent dû se prépare et attend son oui	[assistent-heute]
+master	befehl-r1	Un ordre appelé depuis l'écran de l'assistant, et son retour en arrière › Plane, puis rückgängig : la cellule redevient libre et la personne est prévenue	[assistent-befehl]
+mitarbeiter	hoch474-wochenplan-reihe	Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Au téléphone, la Dispo vient d'abord, repliée, la grille après (502)	[telefon-hochformat-474]
+mitarbeiter	hoch474-wochenplan-woche	Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › La barre de la semaine tient dans la largeur, ses deux flèches comprises	[telefon-hochformat-474]
+mitarbeiter	hoch474-lage	Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Lage tient au téléphone en portrait	[telefon-hochformat-474]
+mitarbeiter	hoch474-assistent	Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Josan-Assistent tient au téléphone en portrait	[telefon-hochformat-474]
+mitarbeiter	hoch474-entscheidungen	Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Entscheidungen tient au téléphone en portrait	[telefon-hochformat-474]
+mitarbeiter	hoch474-gfcockpit	Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Zahlen-Cockpit tient au téléphone en portrait	[telefon-hochformat-474]
+mitarbeiter	hoch474-berichte	Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Berichte tient au téléphone en portrait	[telefon-hochformat-474]
+mitarbeiter	hoch474-koord	Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Koordination tient au téléphone en portrait	[telefon-hochformat-474]
+mitarbeiter	hoch474-todosall	Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Alle Aufgaben tient au téléphone en portrait	[telefon-hochformat-474]
+mitarbeiter	hoch474-ziele	Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Ziele tient au téléphone en portrait	[telefon-hochformat-474]
+mitarbeiter	hoch474-ueberwachung	Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Überwachung tient au téléphone en portrait	[telefon-hochformat-474]
+mitarbeiter	hoch474-cockpit	Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Cockpit tient au téléphone en portrait	[telefon-hochformat-474]
+mitarbeiter	hoch474-monat	Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Monat & Statistik tient au téléphone en portrait	[telefon-hochformat-474]
+mitarbeiter	hoch474-finanzen	Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Kosten & Erlöse tient au téléphone en portrait	[telefon-hochformat-474]
+mitarbeiter	hoch474-rentab	Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Rentabilität je Baustelle tient au téléphone en portrait	[telefon-hochformat-474]
+mitarbeiter	hoch474-statzuord	Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Kosten-Zuordnung tient au téléphone en portrait	[telefon-hochformat-474]
+mitarbeiter	hoch474-statkosten	Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Kostenmodell tient au téléphone en portrait	[telefon-hochformat-474]
+mitarbeiter	hoch474-defizit	Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Wirtschaft tient au téléphone en portrait	[telefon-hochformat-474]
+mitarbeiter	hoch474-plan	Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Wochenplan tient au téléphone en portrait	[telefon-hochformat-474]
+mitarbeiter	hoch474-quartal	Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Wochen-Übersicht tient au téléphone en portrait	[telefon-hochformat-474]
+mitarbeiter	hoch474-bilanz	Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Wochenbilanz tient au téléphone en portrait	[telefon-hochformat-474]
+mitarbeiter	hoch474-postfach	Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Baustellen-Postfach tient au téléphone en portrait	[telefon-hochformat-474]
+mitarbeiter	hoch474-datencenter	Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Datencenter tient au téléphone en portrait	[telefon-hochformat-474]
+mitarbeiter	hoch474-fuel	Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Kraftstoff tient au téléphone en portrait	[telefon-hochformat-474]
+mitarbeiter	hoch474-material	Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Material tient au téléphone en portrait	[telefon-hochformat-474]
+mitarbeiter	hoch474-matverfolgung	Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Material-QR tient au téléphone en portrait	[telefon-hochformat-474]
+mitarbeiter	hoch474-ln	Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Leistungsnachweise tient au téléphone en portrait	[telefon-hochformat-474]
+mitarbeiter	hoch474-notation	Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Notation & Stellungnahme tient au téléphone en portrait	[telefon-hochformat-474]
+mitarbeiter	hoch474-wa	Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › WhatsApp tient au téléphone en portrait	[telefon-hochformat-474]
+mitarbeiter	hoch474-unbest	Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Bestätigungen (Dispo) tient au téléphone en portrait	[telefon-hochformat-474]
+mitarbeiter	hoch474-durchfuehrung	Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Durchführung tient au téléphone en portrait	[telefon-hochformat-474]
+mitarbeiter	hoch474-msgs	Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Mitteilungen tient au téléphone en portrait	[telefon-hochformat-474]
+mitarbeiter	hoch474-antr	Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Anträge tient au téléphone en portrait	[telefon-hochformat-474]
+mitarbeiter	hoch474-abwesenheiten	Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Abwesenheiten tient au téléphone en portrait	[telefon-hochformat-474]
+mitarbeiter	hoch474-todos	Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Meine Aufgaben tient au téléphone en portrait	[telefon-hochformat-474]
+mitarbeiter	hoch474-unterkunft	Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Unterkunft tient au téléphone en portrait	[telefon-hochformat-474]
+mitarbeiter	hoch474-fahrgemeinschaft	Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Fahrgemeinschaft tient au téléphone en portrait	[telefon-hochformat-474]
+mitarbeiter	hoch474-fzliste	Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Fahrzeugliste tient au téléphone en portrait	[telefon-hochformat-474]
+mitarbeiter	hoch474-fzzuord	Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Auto und Mitarbeiter tient au téléphone en portrait	[telefon-hochformat-474]
+mitarbeiter	hoch474-fzprotokoll	Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Übergabe-Protokolle tient au téléphone en portrait	[telefon-hochformat-474]
+mitarbeiter	hoch474-fzpostfach	Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Fahrzeugpostfach tient au téléphone en portrait	[telefon-hochformat-474]
+mitarbeiter	hoch474-fzfuehrerschein	Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Führerscheine tient au téléphone en portrait	[telefon-hochformat-474]
+mitarbeiter	hoch474-fzadac	Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › ADAC tient au téléphone en portrait	[telefon-hochformat-474]
+mitarbeiter	hoch474-fzwartung	Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › TÜV & Wartung tient au téléphone en portrait	[telefon-hochformat-474]
+mitarbeiter	hoch474-fzereignis	Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Ereignisse tient au téléphone en portrait	[telefon-hochformat-474]
+mitarbeiter	hoch474-fzfahrten	Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Fahrten je Fahrzeug tient au téléphone en portrait	[telefon-hochformat-474]
+mitarbeiter	hoch474-fzversicherung	Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Versicherung tient au téléphone en portrait	[telefon-hochformat-474]
+mitarbeiter	hoch474-fzkosten	Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Kfz-Kosten tient au téléphone en portrait	[telefon-hochformat-474]
+mitarbeiter	hoch474-dokumente	Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Dokumente & Scheine tient au téléphone en portrait	[telefon-hochformat-474]
+mitarbeiter	hoch474-schulungen	Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Schulungen tient au téléphone en portrait	[telefon-hochformat-474]
+mitarbeiter	hoch474-urlaubverw	Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Urlaub tient au téléphone en portrait	[telefon-hochformat-474]
+mitarbeiter	hoch474-bestaetigungen	Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Bestätigungen tient au téléphone en portrait	[telefon-hochformat-474]
+mitarbeiter	hoch474-kosten	Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Kosten tient au téléphone en portrait	[telefon-hochformat-474]
+mitarbeiter	hoch474-psakleidung	Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › PSA & Kleidung tient au téléphone en portrait	[telefon-hochformat-474]
+mitarbeiter	hoch474-medizinisch	Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Medizin. Unterlagen tient au téléphone en portrait	[telefon-hochformat-474]
+mitarbeiter	hoch474-lohnauto	Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Lohn tient au téléphone en portrait	[telefon-hochformat-474]
+mitarbeiter	hoch474-lohn	Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Lohnabrechnungen tient au téléphone en portrait	[telefon-hochformat-474]
+mitarbeiter	hoch474-lohnmonat	Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Lohn-Monat tient au téléphone en portrait	[telefon-hochformat-474]
+mitarbeiter	hoch474-loehne	Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Stundenlöhne tient au téléphone en portrait	[telefon-hochformat-474]
+mitarbeiter	hoch474-speicher	Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Speicher tient au téléphone en portrait	[telefon-hochformat-474]
+mitarbeiter	hoch474-stamm	Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Stammdaten tient au téléphone en portrait	[telefon-hochformat-474]
+mitarbeiter	hoch474-projekte	Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Projekte & Nachträge tient au téléphone en portrait	[telefon-hochformat-474]
+mitarbeiter	hoch474-qmcockpit	Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › QM-Übersicht tient au téléphone en portrait	[telefon-hochformat-474]
+mitarbeiter	hoch474-abweichungen	Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Abweichungen & Maßnahmen tient au téléphone en portrait	[telefon-hochformat-474]
+mitarbeiter	hoch474-auditmappe	Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Audit-Mappe tient au téléphone en portrait	[telefon-hochformat-474]
+mitarbeiter	hoch474-dokumentation	Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Dokumentation tient au téléphone en portrait	[telefon-hochformat-474]
+mitarbeiter	hoch474-verlauf	Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Verlauf tient au téléphone en portrait	[telefon-hochformat-474]
+mitarbeiter	hoch474-diagnose	Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › System-Health tient au téléphone en portrait	[telefon-hochformat-474]
+mitarbeiter	hoch474-konto	Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Mein Konto tient au téléphone en portrait	[telefon-hochformat-474]
+mitarbeiter	hoch474-showroom	Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Showroom tient au téléphone en portrait	[telefon-hochformat-474]
+mitarbeiter	hoch474-ma-heute	Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › L'onglet heute du Mitarbeiter tient au téléphone en portrait	[telefon-hochformat-474]
+mitarbeiter	hoch474-ma-plan	Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › L'onglet plan du Mitarbeiter tient au téléphone en portrait	[telefon-hochformat-474]
+mitarbeiter	hoch474-ma-stunden	Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › L'onglet stunden du Mitarbeiter tient au téléphone en portrait	[telefon-hochformat-474]
+mitarbeiter	hoch474-ma-chat	Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › L'onglet chat du Mitarbeiter tient au téléphone en portrait	[telefon-hochformat-474]
+mitarbeiter	hoch474-ma-material	Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › L'onglet material du Mitarbeiter tient au téléphone en portrait	[telefon-hochformat-474]
+mitarbeiter	hoch474-ma-antr	Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › L'onglet antr du Mitarbeiter tient au téléphone en portrait	[telefon-hochformat-474]
+mitarbeiter	hoch474-ma-profil	Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › L'onglet profil du Mitarbeiter tient au téléphone en portrait	[telefon-hochformat-474]
