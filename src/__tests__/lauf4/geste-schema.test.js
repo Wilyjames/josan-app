@@ -36,6 +36,12 @@ describe("LAUF 4 · schéma du geste", () => {
     expect(pruefeGeste({ ...GUT, tag: "2026-12-17", id: "2026-12-17|x", uhr: "2026-12-17T08:00" }).join()).toMatch(/fenêtre/);
     expect(pruefeGeste({ ...GUT, kontrollen: ["TRIPLE CLICK"] }).join()).toMatch(/contrôle inconnu/);
     expect(pruefeGeste({ ...GUT, banc: { spielbar: false } }).join()).toMatch(/motif/);
+    // Relevé de K11 : une face écrite à plat, ou un booléen écrit en chaîne,
+    // laissait jouer le geste des deux côtés (Wortlaut 540, Wortlaut 541).
+    expect(pruefeGeste({ ...GUT, ecran: false }).join()).toMatch(/ecran est un objet/);
+    expect(pruefeGeste({ ...GUT, banc: { spielbar: "false", motif: "x" } }).join()).toMatch(/banc\.spielbar est un booléen/);
+    expect(pruefeGeste({ ...GUT, ecran: [] }).join()).toMatch(/ecran est un objet/);
+    expect(pruefeGeste({ ...GUT, banc: { spielbar: true } })).toEqual([]);
   });
 
   it("③ le Drehbuch posé est conforme au schéma", () => {

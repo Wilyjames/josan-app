@@ -315,24 +315,26 @@ Les portes de sortie du §8 bornent le **jeu** (aucun geste d'écran avant le ba
 
 | Lot | Où | Agents | Ce qu'il possède et écrit | Il attend |
 |---|---|---|---|---|
-| K1 Les liens | cloud | Opus | `scripts/v10/lauf4/liens.mjs`, `LAUF-4/LIENS-LAUF-4.json`, `src/__tests__/lauf4/liens.test.js` | rien |
-| K2 Le joueur du banc et le comparateur | cloud | Opus | `scripts/v10/lauf4/banc/`, `scripts/v10/lauf4/vergleich.mjs`, `src/__tests__/lauf4/banc-*.test.js` | le schéma |
-| K3 L'oracle des 21 jours | cloud | Opus | `src/__tests__/vt2609/welt/` (générateur, calendrier, `orakel.json` re-dérivé) | rien |
-| K4 Les essais du Gate Sweep | cloud | Sonnet | `scripts/v10/lauf4/kontrollen.mjs`, `drehbuch/*.kontrolle.json` | le schéma |
-| K5 Conversion, jours 1 à 7 | cloud | Opus | `drehbuch/2026-11-26.v3.json` à `2026-12-02.v3.json` | le schéma |
-| K6 Conversion, jours 8 à 14 | cloud | Opus | `drehbuch/2026-12-03.v3.json` à `2026-12-09.v3.json` | le schéma |
-| K7 La troisième semaine et les perturbations | cloud | Opus | `drehbuch/*.woche3.json`, `drehbuch/*.stoerung.json` | le schéma |
-| K8 L'héritage des tests passés | cloud | Opus, Sonnet pour le relevé | `LAUF-4/HERITAGE-LAUF-4.json`, `drehbuch/*.regression.json` | le schéma |
-| K9 L'exécuteur Playwright, en code | cloud | Opus | `scripts/v10/lauf4/ecran/`, ses bancs purs ; aucun navigateur au cloud | le schéma |
-| K10 Le travail de chaque profil | cloud | Opus, Sonnet pour le relevé | `LAUF-4/PROFILE-LAUF-4.json`, `drehbuch/*.deckung.json` (les gestes qui manquent pour qu'un profil fasse tout son travail) | le schéma |
-| K0 La suite complète de la phase A | cloud | Opus | la branche `lauf4-phase-a` (corrections de bancs seulement) | rien |
-| K11 Le plan de couverture, version 4 | cloud | Opus, Sonnet pour le relevé | `scripts/v10/lauf4/deckung-plan.mjs`, `scripts/v10/lauf4/app-struktur-4.mjs`, `LAUF-4/APP-STRUKTUR-LAUF-4.json`, `LAUF-4/DECKUNG-PLAN-LAUF-4.json` | les sorties de K1 et K10, lues sur leurs branches |
-| K12 Les registres à colonnes banc et écran | cloud | Opus, Sonnet pour les traductions | `src/__tests__/gate-sweep.test.js`, `src/__tests__/seiten-abdeckung.test.js`, les deux registres de `src/diagnose/`, les écrans de `src/modules/diagnose/` : le seul lot qui change l'app, à déployer par la chaîne habituelle | rien |
-| K13 Le bilan et la journée de chaque profil | cloud | Opus | `scripts/v10/lauf4/bilan.mjs`, `LAUF-4/BILAN-VORLAGE.md` | les formats de K2, K9, K11 |
-| M1 Phase A, coordination, intégration, poses | machine | cette fenêtre | `v2-socle` | |
-| M2 La copie figée, les profils sur son adresse, les premiers gestes d'écran, le D0 (phases D et E) | machine | un agent local Opus, lancé à 1,9 Go libres, en lecture seule sur le staging ; ensuite cette fenêtre pour les profils et l'écran | `LAUF-4/COPIE-FIGEE.json`, `LAUF-4/RAPPORTS/M2-PHASE-E.md` | K9 pour l'écran |
+| K1 Les liens | cloud | Opus 5 | `scripts/v10/lauf4/liens.mjs`, `LAUF-4/LIENS-LAUF-4.json`, `src/__tests__/lauf4/liens.test.js` | rien |
+| K2 Le joueur du banc et le comparateur | cloud | Opus 5 | `scripts/v10/lauf4/banc/`, `scripts/v10/lauf4/vergleich.mjs`, `src/__tests__/lauf4/banc-*.test.js` | le schéma |
+| K3 L'oracle des 21 jours | cloud | Opus 5 | `src/__tests__/vt2609/welt/` (générateur, calendrier, `orakel.json` re-dérivé) | rien |
+| K4 Les essais du Gate Sweep | cloud | Sonnet 5 | `scripts/v10/lauf4/kontrollen.mjs`, `drehbuch/*.kontrolle.json` | le schéma |
+| K5 Conversion, jours 1 à 7 | cloud | Sonnet 5 | `drehbuch/2026-11-26.v3.json` à `2026-12-02.v3.json` | le schéma |
+| K6 Conversion, jours 8 à 14 | cloud | Sonnet 5 | `drehbuch/2026-12-03.v3.json` à `2026-12-09.v3.json` | le schéma |
+| K7 La troisième semaine et les perturbations | cloud | Opus 5 | `drehbuch/*.woche3.json`, `drehbuch/*.stoerung.json` | le schéma |
+| K8 L'héritage des tests passés | cloud | Sonnet 5 | `LAUF-4/HERITAGE-LAUF-4.json`, `drehbuch/*.regression.json` | le schéma |
+| K9 L'exécuteur Playwright, en code | cloud | Opus 5 | `scripts/v10/lauf4/ecran/`, ses bancs purs ; aucun navigateur au cloud | le schéma |
+| K10 Le travail de chaque profil | cloud | Sonnet 5 | `LAUF-4/PROFILE-LAUF-4.json`, `drehbuch/*.deckung.json` (les gestes qui manquent pour qu'un profil fasse tout son travail) | le schéma |
+| K0 La suite complète de la phase A | cloud | Sonnet 5 | la branche `lauf4-phase-a` (corrections de bancs seulement) | rien |
+| K11 Le plan de couverture, version 4 | cloud | Sonnet 5 | `scripts/v10/lauf4/deckung-plan.mjs`, `scripts/v10/lauf4/app-struktur-4.mjs`, `LAUF-4/APP-STRUKTUR-LAUF-4.json`, `LAUF-4/DECKUNG-PLAN-LAUF-4.json` | les sorties de K1 et K10, lues sur leurs branches |
+| K12 Les registres à colonnes banc et écran | cloud | Opus 5 | `src/__tests__/gate-sweep.test.js`, `src/__tests__/seiten-abdeckung.test.js`, les deux registres de `src/diagnose/`, les écrans de `src/modules/diagnose/` : le seul lot qui change l'app, à déployer par la chaîne habituelle | rien |
+| K13 Le bilan et la journée de chaque profil | cloud | Sonnet 5 | `scripts/v10/lauf4/bilan.mjs`, `LAUF-4/BILAN-VORLAGE.md` | les formats de K2, K9, K11 |
+| M1 Phase A, coordination, intégration, poses | machine | Opus 5 (cette fenêtre) | `v2-socle` | |
+| M2 La copie figée, les profils sur son adresse, les premiers gestes d'écran, le D0 (phases D et E) | machine | Opus 5, agent local en lecture seule sur le staging | `LAUF-4/COPIE-FIGEE.json`, `LAUF-4/RAPPORTS/M2-PHASE-E.md` | K9 pour l'écran |
 
-Chaque session du cloud part de `origin/v2-socle` (la branche par défaut `main` date du 15.07), lance `npm ci` avec `TZ=Europe/Berlin`, travaille sur la branche `lauf4-k<N>-…`, lance elle-même ses sous-agents Sonnet ou Opus selon la nature du travail (Sonnet pour le relevé mécanique, Opus pour le jugement), pousse souvent, et écrit son compte rendu dans `LAUF-4/RAPPORTS/K<N>.md` sur sa branche. Une session du cloud ne prévient pas quand elle finit : je lis sa branche. J'intègre lot par lot sur `v2-socle`, après le banc du schéma et les bancs du lot.
+**Le modèle de chaque lot (clause 548 : Sonnet 5 et Opus 5, jamais 5.5 ; « tu doit savoir ce que tu lance avec sonnet 5 et ce que u lance acec opus 5 »).** Opus 5 là où une erreur passerait sans bruit et se propagerait : l'oracle, le joueur du banc et le comparateur, l'exécuteur d'écran, le code de l'app et le SQL, l'invention des scénarios et des liens, et le classement de chaque rouge. Sonnet 5 là où le travail est un relevé ou une conversion qu'un validateur ou un banc juge : la conversion du Drehbuch (jugée par le schéma des gestes), les essais engendrés depuis le Gate Sweep, l'héritage, le travail de chaque profil, le plan de couverture, le bilan, la suite complète. Sur la machine : K14 (correctif des dates, SQL) en Opus 5, K15 (instantané et D0) en Sonnet 5. Au jeu de l'écran (phase F), Sonnet 5 conduit les journées, Opus 5 classe chaque écart du comparateur. Une session du cloud prend le modèle choisi dans son menu : le lancer ne le fixe pas, il se vérifie avant chaque reprise.
+
+Chaque session du cloud part de `origin/v2-socle` (la branche par défaut `main` date du 15.07), lance `npm ci` avec `TZ=Europe/Berlin`, travaille sur la branche `lauf4-k<N>-…`, sans sous-agent depuis le 11.10 au soir (économie du quota), pousse souvent, et écrit son compte rendu dans `LAUF-4/RAPPORTS/K<N>.md` sur sa branche. Une session du cloud ne prévient pas quand elle finit : je lis sa branche. J'intègre lot par lot sur `v2-socle`, après le banc du schéma et les bancs du lot.
 
 Le maximum d'agents est borné par deux mesures relues avant chaque vague : le quota du compte (`get_usage`, fenêtre de cinq heures et semaine ; une vague nouvelle ne part pas au-delà de 70 % de la fenêtre de cinq heures) et la mémoire libre de la machine (un agent local par tranche de 2 Go, jamais sous 500 Mo, clause 285).
 
