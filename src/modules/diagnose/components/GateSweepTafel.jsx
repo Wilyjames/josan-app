@@ -359,6 +359,10 @@ export function SeitenAbdeckung({ abdeckung = ABDECKUNG, start = {} }) {
           <span title={tt("Auf Anweisung ausgelassen (497): nicht spielbar ohne echte E-Mail oder ohne die gemeinsame Testwelt zu zerstören.")}>
             {tt("ausgelassen (497)")}: <b>{s.ausgelassen}</b>
             {s.quoteSpielbar != null ? ` · ${tt("Abdeckung des Spielbaren")}: ${s.quoteSpielbar} %` : ""}</span>) : null}
+        {/* Wortlaut 541 (audit M6) : une mesure que la recette n'a pas pu faire n'est pas une réponse fausse de l'app. */}
+        {s.blockiert ? (
+          <span title={tt("Die Rezeptur konnte die Frage nie stellen (BLOCKED): die Voraussetzung fehlte. Das ist keine falsche Antwort der Anwendung, und es zählt nicht zum Spielbaren.")}>
+            {tt("nie gemessen (BLOCKED)")}: <b>{s.blockiert}</b></span>) : null}
         {/* Wortlaut 500 : les recettes dont la précondition vit dans les semis du staging sortent du jouable en local. */}
         {s.brauchtStaging ? (
           <span title={tt("Braucht die Testwelt des Staging (500): die Voraussetzung liegt nur in den Daten des Staging und lässt sich lokal nicht ehrlich nachstellen.")}>
@@ -403,6 +407,9 @@ export function SeitenAbdeckung({ abdeckung = ABDECKUNG, start = {} }) {
           <div className="kf-item-z"><span>{tt("Nachlauf")}</span><span className="fns">{offen.downstream || "—"}</span></div>
           <div className="kf-item-z"><span>{tt("Falsche Rolle")}</span><span className="fns">{offen.wrongRole || "—"}</span></div>
           <div className="kf-item-z"><span>{tt("Orakel")}</span><span className="fns">{offen.orakel || "—"}</span></div>
+          {offen.blockiert ? (
+            <div className="kf-item-z" data-blockiert="1"><span>{tt("nie gemessen (BLOCKED)")}</span>
+              <span className="fns">{offen.blockiert.motif}</span></div>) : null}
           {["banc", "ecran"].map((sp) => {
             const r = funktionZustand(offen, sp);
             return (

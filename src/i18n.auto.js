@@ -13584,6 +13584,8 @@ export default {
     "unlesbare Zeilen": "Lignes illisibles",
     "nicht zuordenbar": "Non attribuables",
     "nur lesende Tore": "Portes de lecture seulement",
+    "nie gemessen (BLOCKED)": "jamais mesuré (BLOCKED)",
+    "Die Rezeptur konnte die Frage nie stellen (BLOCKED): die Voraussetzung fehlte. Das ist keine falsche Antwort der Anwendung, und es zählt nicht zum Spielbaren.": "La recette n'a jamais pu poser la question (BLOCKED) : la précondition manquait. Ce n'est pas une réponse fausse de l'application, et cela ne compte pas dans le jouable.",
   },
   "en": {
     "Neue Benachrichtigung": "New notification",
@@ -27148,6 +27150,8 @@ export default {
     "unlesbare Zeilen": "Unreadable lines",
     "nicht zuordenbar": "Not assignable",
     "nur lesende Tore": "Read-only gates",
+    "nie gemessen (BLOCKED)": "never measured (BLOCKED)",
+    "Die Rezeptur konnte die Frage nie stellen (BLOCKED): die Voraussetzung fehlte. Das ist keine falsche Antwort der Anwendung, und es zählt nicht zum Spielbaren.": "The recipe could never ask the question (BLOCKED): the precondition was missing. This is not a wrong answer from the application, and it does not count towards what is playable.",
   },
   "tr": {
     "Neue Benachrichtigung": "Yeni bildirim",
@@ -40712,6 +40716,8 @@ export default {
     "unlesbare Zeilen": "Okunamayan satırlar",
     "nicht zuordenbar": "Atanamayan",
     "nur lesende Tore": "Yalnızca okuma kapıları",
+    "nie gemessen (BLOCKED)": "hiç ölçülmedi (BLOCKED)",
+    "Die Rezeptur konnte die Frage nie stellen (BLOCKED): die Voraussetzung fehlte. Das ist keine falsche Antwort der Anwendung, und es zählt nicht zum Spielbaren.": "Tarif soruyu hiç soramadı (BLOCKED): ön koşul yoktu. Bu, uygulamanın yanlış bir yanıtı değildir ve oynanabilir sayıya girmez.",
   },
   "pl": {
     "Neue Benachrichtigung": "Nowe powiadomienie",
@@ -54282,6 +54288,8 @@ export default {
     "unlesbare Zeilen": "Nieczytelne wiersze",
     "nicht zuordenbar": "Nieprzypisane",
     "nur lesende Tore": "Tylko bramy odczytu",
+    "nie gemessen (BLOCKED)": "nigdy nie zmierzono (BLOCKED)",
+    "Die Rezeptur konnte die Frage nie stellen (BLOCKED): die Voraussetzung fehlte. Das ist keine falsche Antwort der Anwendung, und es zählt nicht zum Spielbaren.": "Przepis nigdy nie mógł zadać pytania (BLOCKED): brakowało warunku wstępnego. To nie jest błędna odpowiedź aplikacji i nie liczy się do grywalnego.",
   },
   "ro": {
     "Neue Benachrichtigung": "Notificare nouă",
@@ -67847,5 +67855,7 @@ export default {
     "unlesbare Zeilen": "Rânduri ilizibile",
     "nicht zuordenbar": "Neatribuibile",
     "nur lesende Tore": "Doar porți de citire",
+    "nie gemessen (BLOCKED)": "niciodată măsurat (BLOCKED)",
+    "Die Rezeptur konnte die Frage nie stellen (BLOCKED): die Voraussetzung fehlte. Das ist keine falsche Antwort der Anwendung, und es zählt nicht zum Spielbaren.": "Rețeta nu a putut pune niciodată întrebarea (BLOCKED): precondiția lipsea. Aceasta nu este un răspuns greșit al aplicației și nu intră în numărul jucabil.",
   }
 };
