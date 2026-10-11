@@ -85,7 +85,7 @@ node scripts/v10/lauf4/ecran/pruefen.mjs [--tag 2026-11-26] [--drehbuch D] [--ba
 
 Il lit les gestes et dit, geste par geste, ce qui empêcherait l'exécuteur générique de les jouer : une porte sans un seul pas, un pas sans ancre ou sans valeur, un écran qui n'est pas une adresse de l'app ou dont l'id n'est pas une vue (« wochenplan » est le libellé du menu, la vue est « plan »), un compte d'acteur ou de lecteur inconnu, un essai interdit sans ancre d'action ou dont `eingabe.basis` est fautif, une caméra mal décrite. Sortie 0 si tout est jouable, 1 sinon, chaque faute nommée avec l'id du geste.
 
-Il ne dit pas si une ancre existe dans l'app : cela se mesure à l'écran, ou avec `--banc-anker` quand le banc a rendu son balisage. Ce qu'il ne sait pas, il le compte à part au lieu de le déclarer vert. Il ne demande ni navigateur, ni base, ni état de session : les lots du cloud le lancent en secondes sur leurs propres gestes.
+Il sépare deux états : « jouable pour de bon » et « jouable à blanc, recette à écrire » (une porte sans pas, mais avec ses ancres). Il ne dit pas si une ancre existe dans l'app : cela se mesure à l'écran, ou avec `--banc-anker` quand le banc a rendu son balisage. Ce qu'il ne sait pas, il le compte à part au lieu de le déclarer vert. Il ne demande ni navigateur, ni base, ni état de session : les lots du cloud le lancent en secondes sur leurs propres gestes.
 
 ### 3. Jouer un jour à blanc, sans rien écrire
 
@@ -94,6 +94,8 @@ node scripts/v10/lauf4/ecran/spielen.mjs --tag 2026-11-26 --trocken
 ```
 
 À blanc, le joueur ne clique sur aucune action qui agit, ne remplit aucun champ, n'envoie aucune requête vers la base. Il ouvre l'écran de chaque geste (seulement s'il est au menu du profil, parce qu'une adresse refusée s'écrit au Verlauf), lit l'ancre de l'action, puis chaque ancre de `lesen` sous le profil de chaque lecteur, et écrit `docs/AUTOPILOT/VT2609/LAUF-4/TROCKEN-2026-11-26.jsonl` (statuts `ANKER_OK`, `ANKER_FEHLT`, `BLOCKED`, `SKIP`). Ce qu'il ne peut pas empêcher, il le mesure : les écritures que l'app fait d'elle-même en ouvrant un écran sont comptées par geste, dans `schreibungen` (méthode et chemin seulement).
+
+Un geste qui ne nomme que sa famille de recette et ses ancres (`rezept`: `{ familie, anker }`, sans `schritte`) est traversé à blanc : chaque ancre nommée est attendue, rien n'est touché, et la preuve dit « ancres seules : les pas restent à écrire ». Le jeu réel, lui, le refuse avec la cause `rezept` : un clic ne se devine pas, l'ancre peut être une ligne ou une carte, et un clic au hasard écrirait dans le monde du test.
 
 C'est la porte de sortie de la phase D : zéro ancre manquante, zéro recette sans geste.
 

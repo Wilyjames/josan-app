@@ -104,6 +104,23 @@ export function trockenAnker(schritte) {
 }
 
 /**
+ * LES ANCRES SEULES, POUR LE JEU À BLANC. 343 gestes convertis nomment leur
+ * famille de recette et leurs ancres (« rezept »: { familie, anker }) sans
+ * dire leurs pas : la prose du Drehbuch v3 jouait « la fonction PAR SON
+ * ANCRE ». Un clic ne s'en déduit pas sans risque — l'ancre peut être une
+ * ligne, une carte, une bande, et un clic au hasard ÉCRIRAIT dans le monde du
+ * test. Mais un jeu à blanc ne clique rien : il peut donc traverser ces
+ * gestes et vérifier que chaque ancre nommée est là, ce qui est justement la
+ * porte de sortie de la phase D (« zéro ancre manquante »). On rend donc des
+ * pas d'ATTENTE, jamais un pas qui agit, et le BEWEIS dit « ancres seules ».
+ */
+export function trockenSchritte(g) {
+  if (schritteVon(g)) return null;
+  const anker = [...new Set([...((g && g.rezept && g.rezept.anker) || []), ...((g && g.anker) || [])].filter((a) => typeof a === "string" && a.trim()))];
+  return anker.length ? anker.map((a) => ({ warte: a })) : null;
+}
+
+/**
  * Avant le premier clic, les ancres du geste sont confrontées au balisage
  * que le banc a rendu pour le même écran, le même rôle et le même jour
  * (concept §4.2, premier changement de méthode). `bancAnker` est la table

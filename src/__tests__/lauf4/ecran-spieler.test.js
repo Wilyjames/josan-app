@@ -226,6 +226,29 @@ describe("LAUF 4 · K9 · le joueur de l'écran sur une doublure", () => {
     await b.spieler.pool.alleSchliessen();
   });
 
+  it("⑧ bis un geste à ancres seules : traversé à blanc sans un clic, refusé au jeu réel", async () => {
+    const SANS_PAS = { ...GESTE, id: "2026-11-26|mitarbeiter|ancres-seules|M03", rezept: { familie: "rz-ma-schicht", schirm: "ma/plan", anker: ["bestaetigung.zeile"] }, lesen: [] };
+    let b = buehne({ szenen: szenen(), trocken: true });
+    let r = await b.spieler.geste(SANS_PAS);
+    expect(r.statut).toBe("ANKER_OK");
+    expect(r.lu.rezept).toMatch(/ancres seules/);
+    expect(b.browser.journal.map((j) => j.tat)).not.toContain("click");
+    await b.spieler.pool.alleSchliessen();
+    // l'ancre absente est un rouge nommé, même à blanc
+    b = buehne({ szenen: szenen(), trocken: true });
+    delete b.browser.szenen["p-vt2609-m03"].anker["bestaetigung.zeile"];
+    r = await b.spieler.geste(SANS_PAS);
+    expect([r.statut, r.ursache]).toEqual(["ANKER_FEHLT", "objekt"]);
+    await b.spieler.pool.alleSchliessen();
+    // le jeu réel exige une recette : un clic ne se devine pas
+    b = buehne({ szenen: szenen() });
+    r = await b.spieler.geste(SANS_PAS);
+    expect([r.statut, r.ursache]).toEqual(["BLOCKED", "rezept"]);
+    expect(r.grund).toMatch(/aucune recette/);
+    expect(b.browser.journal.map((j) => j.tat)).not.toContain("click");
+    await b.spieler.pool.alleSchliessen();
+  });
+
   it("⑨ la journée : ordre du Drehbuch, une ligne par geste, code de sortie, reprise sans rejouer le vert", async () => {
     const dir = mkdtempSync(join(tmpdir(), "lauf4-tag-"));
     try {

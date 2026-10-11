@@ -45,7 +45,7 @@ import {
   ankerSelektor, schirmAdresse, befundLesen, lesenPruefen, aktionLesen, klicken, fuellen, waehlen,
   refusInDerSeite, TOAST_QUELLE, toastsHolen, ankommen, navigieren, menueHatInDerSeite, schreibungenAbwarten,
 } from "./seite.mjs";
-import { schritteVon, pruefeSchritte, schreibt, wertAufloesen, aktionsAnker, mitDoppelklick, trockenAnker, ankerGegenBanc, schrittArt } from "./schritte.mjs";
+import { schritteVon, pruefeSchritte, schreibt, wertAufloesen, aktionsAnker, mitDoppelklick, trockenAnker, trockenSchritte, ankerGegenBanc, schrittArt } from "./schritte.mjs";
 import { kameraFolien, kameraVorbereiten, barcodeQuelle } from "./kamera.mjs";
 import { basisPruefen } from "./anmelden.mjs";
 import { STANDARD_HOST, STANDARD_PORT } from "./kopie.mjs";
@@ -357,7 +357,11 @@ export class Spieler {
       const offen = vorgaengerOffen(g, statusParId, heuteIds);
       if (offen) return fertig({ statut: "BLOCKED", ursache: "nach", klasse: klasseVon("nach"), grund: `le geste dont il dépend n'est pas vert : ${offen} (${statusParId.get(offen) || "non joué"})` });
     }
-    const schritte = schritteVon(g);
+    // À blanc, un geste qui ne nomme que ses ancres se traverse : on vérifie
+    // qu'elles sont là, sans toucher à rien (trockenSchritte). Le jeu réel,
+    // lui, exige une recette : un clic ne se devine pas.
+    const abgeleitet = this.trocken ? trockenSchritte(g) : null;
+    const schritte = schritteVon(g) || abgeleitet;
     const sf = schritte ? pruefeSchritte(schritte) : [];
     if (sf.length) return fertig({ statut: "BLOCKED", ursache: "rezept", klasse: "I", grund: `pas illisibles : ${sf.join(" ; ")}` });
     if (this.bancAnker) {
@@ -391,7 +395,7 @@ export class Spieler {
             await toastsHolen(e.page);
             const spiel = (g.kontrollen || []).includes("DOUBLE CLICK") && !this.trocken ? mitDoppelklick(schritte) : schritte;
             const r = await this.schritteSpielen(e, g, spiel);
-            lu = { schritte: r.log };
+            lu = { schritte: r.log, ...(abgeleitet ? { rezept: "ancres seules : les pas restent à écrire" } : {}) };
             aktionsGelesen = r.gelesen;
             assertions.push({ ok: r.ok, phrase: r.ok ? `pas joués (${r.log.length})` : r.grund });
             if (!r.ok) aktionsFehler = { ursache: r.ursache, grund: r.grund };

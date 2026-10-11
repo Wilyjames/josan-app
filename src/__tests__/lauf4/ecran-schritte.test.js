@@ -20,7 +20,7 @@ import { readFileSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import {
-  SCHRITT_ARTEN, schrittArt, schritteVon, pruefeSchritte, schreibt, wertAufloesen, aktionsAnker, mitDoppelklick, trockenAnker, ankerGegenBanc,
+  SCHRITT_ARTEN, schrittArt, schritteVon, pruefeSchritte, schreibt, wertAufloesen, aktionsAnker, mitDoppelklick, trockenAnker, trockenSchritte, ankerGegenBanc,
 } from "../../../scripts/v10/lauf4/ecran/schritte.mjs";
 import { ankerSelektor, schirmAdresse, schirmForm, montagVon, zahlLesen, wertPasst, zustandPasst, wiederholtPruefen } from "../../../scripts/v10/lauf4/ecran/seite.mjs";
 import { kameraArgs, kameraFolien, kameraVorbereiten, barcodeQuelle } from "../../../scripts/v10/lauf4/ecran/kamera.mjs";
@@ -79,6 +79,16 @@ describe("LAUF 4 · K9 · les pas d'un geste", () => {
     expect(d.map(schrittArt)).toEqual(["geh", "warte", "klick", "klick", "lies", "doppelklick"]);
     expect(d[2]).toEqual({ klick: "ma-tab-plan", nav: true });
     expect(s[5]).toEqual({ klick: "weiter" });                    // l'original n'est pas touché
+  });
+
+  it("④ bis un geste qui ne nomme que ses ancres se traverse à blanc, et jamais par un clic", () => {
+    const g = { tor: "planungRepository.writeWeek", rezept: { familie: "rz-el-schicht", anker: ["wochenplan.besetzung", "wochenplan.karte"] } };
+    expect(trockenSchritte(g)).toEqual([{ warte: "wochenplan.besetzung" }, { warte: "wochenplan.karte" }]);
+    expect(trockenSchritte(g).some(schreibt)).toBe(false);                 // aucun pas qui agit
+    expect(pruefeSchritte(trockenSchritte(g))).toEqual([]);
+    expect(trockenSchritte({ ...g, anker: ["wochenplan.besetzung", "autre"] }).map((x) => x.warte)).toEqual(["wochenplan.besetzung", "wochenplan.karte", "autre"]);
+    expect(trockenSchritte({ tor: "x.y", rezept: { familie: "f", anker: [] } })).toBe(null);
+    expect(trockenSchritte({ tor: "x.y", rezept: { schritte: [{ klick: "a" }], anker: ["b"] } })).toBe(null);
   });
 
   it("⑤ une ancre que le banc n'a pas rendue arrête la recette avant le premier clic", () => {

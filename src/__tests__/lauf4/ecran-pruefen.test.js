@@ -26,7 +26,12 @@ const fautes = (g, o) => pruefeGesteAmSchirm({ ...BON, ...g }, o).join(" | ");
 describe("LAUF 4 · K9 · le juge des gestes, sans navigateur", () => {
   it("① un geste complet passe ; ce qui manque est nommé, geste par geste", () => {
     expect(pruefeGesteAmSchirm(BON)).toEqual([]);
-    expect(fautes({ rezept: { schirm: "ma/plan" } })).toMatch(/aucune recette/);
+    expect(fautes({ rezept: { schirm: "ma/plan" } })).toMatch(/aucune recette.*aucune ancre n'est nommée/);
+    // une porte sans pas MAIS avec ses ancres : le jeu à blanc la traverse, le jeu réel non
+    expect(fautes({ rezept: { familie: "rz-ma-schicht", schirm: "ma/plan", anker: ["bestaetigung.ja"] } }))
+      .toMatch(/recette à écrire : la porte bestaetigungRepository\.antwort n'a pas de pas ; ses ancres \(bestaetigung\.ja\) suffisent au jeu à blanc, pas au jeu réel \(famille rz-ma-schicht\)/);
+    expect(pruefeTag([{ ...BON, rezept: { familie: "f", schirm: "ma/plan", anker: ["x"] } }], "2026-11-26"))
+      .toMatchObject({ anzahl: 1, spielbar: 0, nurTrocken: 1 });
     expect(fautes({ tor: null, rezept: { schirm: "ma/plan" } })).toBe("");            // une lecture n'a pas besoin de pas
     expect(fautes({ rezept: { schirm: "wochenplan-entier", schritte: [{ klick: "a" }] } })).toMatch(/écran de départ : écran illisible/);
     expect(fautes({ rezept: { schirm: "ma/inconnu", schritte: [{ klick: "a" }] } })).toMatch(/onglet du Mitarbeiter sans adresse/);

@@ -35,7 +35,7 @@ import { fileURLToPath } from "node:url";
 import { liesDrehbuch, DREHBUCH_DIR, KONTROLLEN, RACINE } from "../geste-schema.mjs";
 import { ordneTag, fensterTage } from "./tagesplan.mjs";
 import { schirmAdresse, schirmForm } from "./seite.mjs";
-import { schritteVon, pruefeSchritte, aktionsAnker, trockenAnker, ankerGegenBanc } from "./schritte.mjs";
+import { schritteVon, pruefeSchritte, aktionsAnker, trockenAnker, trockenSchritte, ankerGegenBanc } from "./schritte.mjs";
 import { kameraFolien } from "./kamera.mjs";
 import { pruefeBasis, basisNoetig } from "./verbot.mjs";
 import { kontoPruefen, kontoFuerLeser } from "./konten.mjs";
@@ -129,7 +129,11 @@ export function pruefeGesteAmSchirm(g, { bancAnker = null, inventar = null } = {
     if ((g.kontrollen || []).includes("WRONG ACTOR") && !(g.eingabe && g.eingabe.basis))
       nenne("WRONG ACTOR : la base doit être essayée aussi (eingabe.basis absent)");
   } else if (g.tor !== null && !schritte) {
-    nenne("aucune recette : une porte sans un seul pas ne se joue pas (rezept.schritte ou rezept.anker)");
+    // Une porte sans pas, mais avec ses ancres : le jeu à blanc la traverse
+    // (phase D), le jeu réel ne la joue pas. Les deux se disent, séparément.
+    nenne(trockenSchritte(g)
+      ? `recette à écrire : la porte ${g.tor} n'a pas de pas ; ses ancres (${trockenSchritte(g).map((x) => x.warte).join(", ")}) suffisent au jeu à blanc, pas au jeu réel${g.rezept && g.rezept.familie ? ` (famille ${g.rezept.familie})` : ""}`
+      : "aucune recette : une porte sans un seul pas ne se joue pas, et aucune ancre n'est nommée (rezept.schritte ou rezept.anker)");
   }
 
   for (const [i, l] of (g.lesen || []).entries()) {
@@ -159,12 +163,14 @@ export function pruefeTag(gesten, tag, opts = {}) {
   const { plan, fehler: ordnung } = ordneTag(gesten, tag);
   const fehler = ordnung.map((m) => ({ id: "(ordre du jour)", fehler: [m] }));
   const profile = new Set(), schirme = new Set(), kontrollen = new Set();
-  let spielbar = 0, uebersprungen = 0, ohneAnkerPruefung = 0;
+  let spielbar = 0, uebersprungen = 0, ohneAnkerPruefung = 0, nurTrocken = 0;
   for (const g of plan) {
     if (g.ecran && g.ecran.spielbar === false) { uebersprungen++; continue; }
     const f = pruefeGesteAmSchirm(g, opts);
-    if (f.length) fehler.push({ id: g.id, fehler: f });
-    else spielbar++;
+    if (f.length) {
+      fehler.push({ id: g.id, fehler: f });
+      if (f.length === 1 && f[0].startsWith("recette à écrire")) nurTrocken++;
+    } else spielbar++;
     if (!opts.bancAnker) ohneAnkerPruefung++;
     profile.add(g.akteur && g.akteur.profil);
     if (g.rezept && g.rezept.schirm) schirme.add(typeof g.rezept.schirm === "string" ? g.rezept.schirm : JSON.stringify(g.rezept.schirm));
@@ -172,7 +178,7 @@ export function pruefeTag(gesten, tag, opts = {}) {
     for (const k of g.kontrollen || []) kontrollen.add(k);
   }
   return {
-    tag, anzahl: plan.length, spielbar, uebersprungen, fehler, ohneAnkerPruefung,
+    tag, anzahl: plan.length, spielbar, uebersprungen, fehler, ohneAnkerPruefung, nurTrocken,
     profile: [...profile].filter(Boolean).sort(), schirme: [...schirme].sort(), kontrollen: [...kontrollen].sort(),
   };
 }
@@ -185,6 +191,7 @@ export function pruefeFenster(dir = DREHBUCH_DIR, { tag = null, ...opts } = {}) 
     schema, tage,
     anzahl: tage.reduce((n, r) => n + r.anzahl, 0),
     spielbar: tage.reduce((n, r) => n + r.spielbar, 0),
+    nurTrocken: tage.reduce((n, r) => n + r.nurTrocken, 0),
     fehler: tage.reduce((n, r) => n + r.fehler.length, 0),
   };
 }
@@ -203,6 +210,6 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1
   }
   const ohne = r.tage.reduce((n, t) => n + t.ohneAnkerPruefung, 0);
   if (ohne) console.log(`  ${ohne} geste(s) dont les ancres ne sont pas confrontées (sans --banc-anker, elles se mesurent à l'écran)`);
-  console.log(`LAUF 4 · écran · pruefen : ${r.anzahl} geste(s), ${r.spielbar} jouable(s), ${r.fehler} à reprendre, ${r.schema.length} faute(s) de schéma.`);
+  console.log(`LAUF 4 · écran · pruefen : ${r.anzahl} geste(s), ${r.spielbar} jouable(s) pour de bon, ${r.nurTrocken} de plus à blanc (recette à écrire), ${r.fehler} à reprendre, ${r.schema.length} faute(s) de schéma.`);
   process.exit(r.fehler || r.schema.length ? 1 : 0);
 }
