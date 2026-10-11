@@ -14,7 +14,10 @@
 //    ⑦ DOUBLE CLICK se joue par un vrai double clic ; `nach` retient un geste.
 // ============================================================
 import { describe, it, expect } from "vitest";
-import { Spieler } from "../../../scripts/v10/lauf4/ecran/spielen.mjs";
+import { mkdtempSync, writeFileSync, readFileSync, rmSync, mkdirSync } from "node:fs";
+import { join } from "node:path";
+import { tmpdir } from "node:os";
+import { Spieler, tagSpielen, gestenFilter } from "../../../scripts/v10/lauf4/ecran/spielen.mjs";
 import { KontextPool } from "../../../scripts/v10/lauf4/ecran/konten.mjs";
 import { FakeBrowser, neueSzene, fakeState, fakeStateFs } from "../../../scripts/v10/lauf4/ecran/doublure.mjs";
 import { beweisZeile, pruefeBeweisZeile } from "../../../scripts/v10/lauf4/ecran/beweis.mjs";
@@ -221,5 +224,37 @@ describe("LAUF 4 · K9 · le joueur de l'écran sur une doublure", () => {
     expect(b.browser.szenen["p-rolle-einsatzleiter"].jw["wirtschaft.baustelle-wahl"].wert).toBe("b01");
     expect(b.browser.szenen["p-rolle-einsatzleiter"].blattOffen).toBe(null);
     await b.spieler.pool.alleSchliessen();
+  });
+
+  it("⑨ la journée : ordre du Drehbuch, une ligne par geste, code de sortie, reprise sans rejouer le vert", async () => {
+    const dir = mkdtempSync(join(tmpdir(), "lauf4-tag-"));
+    try {
+      const drehbuch = join(dir, "drehbuch");
+      mkdirSync(drehbuch);
+      const spaeter = { ...GESTE, id: "2026-11-26|einsatzleiter|lesen|M03", uhr: "2026-11-26T09:00", akteur: { profil: "einsatzleiter", konto: "p-rolle-einsatzleiter" }, tor: null, rezept: { schirm: "plan" }, lesen: [GESTE.lesen[1]], nach: [GESTE.id] };
+      writeFileSync(join(drehbuch, "2026-11-26.v3.json"), JSON.stringify({ tag: "2026-11-26", quelle: "v3", gesten: [spaeter, GESTE] }));
+      let b = buehne({ szenen: szenen() });
+      let r = await tagSpielen({ tag: "2026-11-26", spieler: b.spieler, drehbuch, beweisDir: dir, log: () => {} });
+      expect(r.exit).toBe(0);
+      expect(r.zaehler).toEqual({ PASS: 2 });
+      const zeilen = readFileSync(r.datei, "utf8").trim().split("\n").map((l) => JSON.parse(l));
+      expect(zeilen.map((z) => z.id)).toEqual([GESTE.id, spaeter.id]);
+      expect(r.datei.endsWith("BEWEIS-2026-11-26.jsonl")).toBe(true);
+      expect(b.browser.offen()).toEqual([]);                      // tout est refermé, états écrits
+      b = buehne({ szenen: szenen() });
+      r = await tagSpielen({ tag: "2026-11-26", spieler: b.spieler, drehbuch, beweisDir: dir, fortsetzen: true, log: () => {} });
+      expect(r.zaehler).toEqual({ schon: 2 });
+      expect(b.browser.kontexte).toEqual([]);
+      b = buehne({ szenen: szenen() });
+      b.browser.szenen["p-rolle-einsatzleiter"].anker["wochenplan.karte"][0].text = "leer";
+      r = await tagSpielen({ tag: "2026-11-26", spieler: b.spieler, drehbuch, beweisDir: join(dir, "zwei"), log: () => {} });
+      expect(r.exit).toBe(1);
+      expect(r.zaehler).toEqual({ FAIL: 1, BLOCKED: 1 });         // le second attend le premier (nach), qui est rouge
+      writeFileSync(join(drehbuch, "2026-11-26.v3.json"), JSON.stringify({ tag: "2026-11-26", quelle: "v3", gesten: [{ ...GESTE, deckt: [] }] }));
+      r = await tagSpielen({ tag: "2026-11-26", spieler: b.spieler, drehbuch, beweisDir: dir, log: () => {} });
+      expect(r.exit).toBe(2);
+      expect(gestenFilter({ profil: "lohn" })(GESTE)).toBe(false);
+      expect(gestenFilter({ ab: "05:00", bis: "06:00" })(GESTE)).toBe(true);
+    } finally { rmSync(dir, { recursive: true, force: true }); }
   });
 });

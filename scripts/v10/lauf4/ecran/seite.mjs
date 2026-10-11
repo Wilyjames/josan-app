@@ -440,7 +440,8 @@ export function geheInDerSeite(pfad) {
  * l'adresse TIENNE avant de dire l'écran ouvert. Rend { ok, grund }.
  */
 export async function navigieren(page, pfad, { haltenMs = 2000, warten = (ms) => new Promise((r) => setTimeout(r, ms)) } = {}) {
-  await page.evaluate(geheInDerSeite, pfad);
+  const art = await page.evaluate(geheInDerSeite, pfad);
+  if (art === "schon") return { ok: true, grund: `déjà sur ${pfad}` };
   await warten(haltenMs);
   const jetzt = await page.evaluate(() => location.pathname);
   if (jetzt === pfad || jetzt.startsWith(pfad + "/")) return { ok: true, grund: `écran ${pfad}` };
