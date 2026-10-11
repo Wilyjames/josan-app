@@ -70,9 +70,11 @@
 //        précision 3) : la vue ou l'onglet du Mitarbeiter nommé par son
 //        `schirm`, l'écran P5 et le composant qui portent son `anker`. Une
 //        fonction ne se couvre jamais par l'ancre d'une lecture : seulement
-//        par le `deckt` du geste qui la joue. Un `schirm` qui n'est l'id
-//        d'aucune vue, d'aucun onglet ni d'aucun écran P5 de l'inventaire ne
-//        couvre rien ; le plan le liste, sans le compter pour une faute.
+//        par le `deckt` du geste qui la joue. Un `schirm` se lit par son id ;
+//        une précision qui le suit (« lohnauto › Büro », « defizit (Wirtschaft) »)
+//        ou sa sorte devant (« ma-tab:plan ») est admise. Un `schirm` qui n'est
+//        l'id d'aucune vue, d'aucun onglet ni d'aucun écran P5 de l'inventaire
+//        ne couvre rien ; le plan le liste, sans le compter pour une faute.
 //    R4. Un geste couvre une colonne quand ce côté n'est pas déclaré (§2 :
 //        tout se joue deux fois) ou l'est par `{ spielbar: true }`. Toute
 //        autre forme (`false`, `spielbar` en texte, objet vide) ne la couvre
@@ -358,10 +360,15 @@ export function planBerechnen({ inventar, gateSweep, gesten = [], drehbuchFehler
   }
   const fremdeSchirme = new Map(); // schirm d'une lecture qui ne nomme ni vue, ni onglet, ni écran P5 -> nombre
   /** Les vues, onglets et écrans P5 qu'une lecture nomme par son schirm. */
+  // Un schirm s'écrit par son id ; une précision qui suit (« lohnauto › Büro », « defizit (Wirtschaft) »)
+  // ou une sorte qui précède (« ma-tab:plan ») se lit : c'est bien une lecture sur cette vue.
   const lesenSchirm = (l) => {
     const aus = [];
-    const s = l && l.schirm ? String(l.schirm) : null;
-    if (!s) return aus;
+    const roh = l && l.schirm ? String(l.schirm).trim() : null;
+    if (!roh) return aus;
+    const art = (roh.match(/^(ansicht|ma-tab|schirm-p5):/) || [])[1] || null;
+    const s = roh.replace(/^(ansicht|ma-tab|schirm-p5):/, "").split(/\s+›\s+|\s+\(/)[0].trim();
+    if (art) { if (el.has(`${art}:${s}`)) aus.push(`${art}:${s}`); return aus; }
     if (l.profil === "mitarbeiter" && el.has(`ma-tab:${s}`)) aus.push(`ma-tab:${s}`);
     else if (el.has(`ansicht:${s}`)) aus.push(`ansicht:${s}`);
     if (el.has(`schirm-p5:${s}`)) aus.push(`schirm-p5:${s}`);

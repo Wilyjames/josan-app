@@ -196,6 +196,12 @@ describe("LAUF 4 · deckung-plan version 4 (Wortlaut 540)", () => {
     const nurLesen = rechne([nu("2026-11-26|lohn|l|L", { lesen: [{ profil: "lohn", schirm: "x", anker: "lohn-monat" }] })]);
     expect(trou(nurLesen, "funktion:BE|lohn|lohn-monat")).toBeTruthy();
     expect(nurLesen.schirmeAusserhalbDesInventars).toEqual([{ schirm: "x", lesungen: 1 }]);
+    // une précision après l'id, ou la sorte devant, se lit ; un nom qui n'est pas un id, non
+    const deko = rechne([nu("2026-11-26|lohn|d|L", { lesen: [{ profil: "lohn", schirm: "lohnmonat › Zuschläge", anker: "a" }, { profil: "lohn", schirm: "zeiterfassung (Klärung)", anker: "b" }, { profil: "lohn", schirm: "ma-tab:plan", anker: "c" }, { profil: "lohn", schirm: "cloche", anker: "d" }] })]);
+    expect(trou(deko, "ansicht:lohnmonat")).toBeUndefined();
+    expect(trou(deko, "schirm-p5:zeiterfassung")).toBeUndefined();
+    expect(trou(deko, "ma-tab:plan")).toBeUndefined();
+    expect(deko.schirmeAusserhalbDesInventars).toEqual([{ schirm: "cloche", lesungen: 1 }]);
   });
 
   it("liens, maillons et comptes : couverts par le geste qui les joue", () => {
