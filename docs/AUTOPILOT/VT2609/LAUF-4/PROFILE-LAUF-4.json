@@ -1,5 +1,5 @@
 {
- "erzeugt": "2026-10-11T22:35:11.777Z",
+ "erzeugt": "2026-10-11T22:35:21.818Z",
  "fenster": {
   "von": "2026-11-26",
   "bis": "2026-12-16"
@@ -17278,6 +17278,733 @@
     "boitesVues": [
      "postfach",
      "todos",
+     "msgs"
+    ],
+    "coquilleCommune": false,
+    "note": "Pas de Postfach commun par profil (KONZEPT-POSTFACH-PRO-PROFIL-2026-10-09.md) ; seules des boîtes ponctuelles existent, listées dans boitesVues."
+   },
+   "fehlerDerApp": []
+  },
+  "lnb": {
+   "drole": "lnb",
+   "konto": "p-rolle-lnb",
+   "label": "LN-Management",
+   "start": "lage",
+   "metier": "ln",
+   "menue": [
+    {
+     "view": "lage",
+     "label": "Lage",
+     "gruppe": "SMART",
+     "v3": [],
+     "deckung": [
+      "2026-12-10|k10-lnb-lage#deckung"
+     ]
+    },
+    {
+     "view": "assistent",
+     "label": "Josan-Assistent",
+     "gruppe": "SMART",
+     "v3": [],
+     "deckung": [
+      "2026-12-11|k10-lnb-assistent#deckung"
+     ]
+    },
+    {
+     "view": "monat",
+     "label": "Monat & Statistik",
+     "gruppe": "STEUERUNG",
+     "v3": [],
+     "deckung": [
+      "2026-12-12|k10-lnb-monat#deckung"
+     ]
+    },
+    {
+     "view": "plan",
+     "label": "Wochenplan",
+     "gruppe": "PLANUNG",
+     "v3": [],
+     "deckung": [
+      "2026-12-13|k10-lnb-plan#deckung"
+     ]
+    },
+    {
+     "view": "quartal",
+     "label": "Wochen-Übersicht",
+     "gruppe": "PLANUNG",
+     "v3": [],
+     "deckung": [
+      "2026-12-14|k10-lnb-quartal#deckung"
+     ]
+    },
+    {
+     "view": "bilanz",
+     "label": "Wochenbilanz",
+     "gruppe": "PLANUNG",
+     "v3": [],
+     "deckung": [
+      "2026-12-15|k10-lnb-bilanz#deckung"
+     ]
+    },
+    {
+     "view": "postfach",
+     "label": "Baustellen-Postfach",
+     "gruppe": "PLANUNG",
+     "v3": [],
+     "deckung": [
+      "2026-12-16|k10-lnb-postfach#deckung"
+     ]
+    },
+    {
+     "view": "datencenter",
+     "label": "Datencenter",
+     "gruppe": "PLANUNG",
+     "v3": [],
+     "deckung": [
+      "2026-11-26|k10-lnb-datencenter#deckung"
+     ]
+    },
+    {
+     "view": "ln",
+     "label": "Leistungsnachweise",
+     "gruppe": "PLANUNG",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-12-08/lnb/3"
+     ],
+     "deckung": []
+    },
+    {
+     "view": "msgs",
+     "label": "Mitteilungen",
+     "gruppe": "KOMMUNIKATION",
+     "v3": [],
+     "deckung": [
+      "2026-11-27|k10-lnb-msgs#deckung"
+     ]
+    },
+    {
+     "view": "todos",
+     "label": "Meine Aufgaben",
+     "gruppe": "MEINE AUFGABEN",
+     "v3": [],
+     "deckung": [
+      "2026-11-28|k10-lnb-todos#deckung"
+     ]
+    },
+    {
+     "view": "speicher",
+     "label": "Speicher",
+     "gruppe": "VERWALTUNG",
+     "v3": [],
+     "deckung": [
+      "2026-11-29|k10-lnb-speicher#deckung"
+     ]
+    },
+    {
+     "view": "abweichungen",
+     "label": "Abweichungen & Maßnahmen",
+     "gruppe": "QUALITÄT",
+     "v3": [],
+     "deckung": [
+      "2026-11-30|k10-lnb-abweichungen#deckung"
+     ]
+    },
+    {
+     "view": "dokumentation",
+     "label": "Dokumentation",
+     "gruppe": "PROTOKOLL",
+     "v3": [],
+     "deckung": [
+      "2026-12-01|k10-lnb-dokumentation#deckung"
+     ]
+    },
+    {
+     "view": "konto",
+     "label": "Mein Konto",
+     "gruppe": "TEAM",
+     "v3": [],
+     "deckung": [
+      "2026-12-02|k10-lnb-konto#deckung"
+     ]
+    },
+    {
+     "view": "showroom",
+     "label": "Showroom",
+     "gruppe": "TEAM",
+     "v3": [],
+     "deckung": [
+      "2026-12-03|k10-lnb-showroom#deckung"
+     ]
+    }
+   ],
+   "ohneMenue": [],
+   "tore": {
+    "offen": 150,
+    "zu": 333,
+    "ohneWache": 19,
+    "unaufgeloest": 0
+   },
+   "funktionen": [
+    {
+     "szenario": "BE|lnb|lnb-liste-travail",
+     "funktion": "Leistungsnachweise › Liste de travail (« Nach Baustellenbox » / « Nach Tag »)",
+     "result": "PASS",
+     "anker": "lnb-liste-travail",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|lnb|lnb-ouvrir-avant-decider",
+     "funktion": "Leistungsnachweise › Ouvrir le fichier avant de pouvoir décider",
+     "result": "PASS",
+     "anker": "lnb-ouvrir-avant-decider",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|lnb|lnb-akzeptieren",
+     "funktion": "Leistungsnachweise › ✓ Akzeptieren",
+     "result": "PASS",
+     "anker": "lnb-akzeptieren",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|lnb|lnb-ablehnen",
+     "funktion": "Leistungsnachweise › ✕ Ablehnen (motif + note, escalade dès le 1ᵉʳ refus)",
+     "result": "PASS",
+     "anker": "lnb-ablehnen",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|lnb|lnb-akzeptanz-zurueck",
+     "funktion": "Leistungsnachweise › Akzeptanz zurücknehmen",
+     "result": "PASS",
+     "anker": "lnb-akzeptanz-zurueck",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|lnb|lnb-entkoppeln",
+     "funktion": "Leistungsnachweise › Entkoppeln (le chantier a disparu)",
+     "result": "PASS",
+     "anker": "lnb-entkoppeln",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|lnb|lnb-neu-zuordnen",
+     "funktion": "Leistungsnachweise › Re-Zuordnung (jour → jour, LN mal affecté)",
+     "result": "PASS",
+     "anker": "lnb-neu-zuordnen",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|lnb|lnb-box-akzeptieren",
+     "funktion": "Leistungsnachweise › Vorschlag akzeptieren (Leistungszeitraum d'une Baustellenbox)",
+     "result": "PASS",
+     "anker": "lnb-box-akzeptieren",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|lnb|lnb-box-manuell",
+     "funktion": "Leistungsnachweise › Zuordnung manuelle (période ajustée à la main)",
+     "result": "PASS",
+     "anker": "lnb-box-manuell",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|lnb|lnb-zeitraum-multi",
+     "funktion": "Leistungsnachweise › Un LN sur PLUSIEURS chantiers (par période ou par A-Nummer)",
+     "result": "PASS",
+     "anker": "lnb-zeitraum-multi",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|lnb|lnb-box-zuordnung-aufheben",
+     "funktion": "Leistungsnachweise › Zuordnung zurücknehmen (Leistungszeitraum confirmé, retiré)",
+     "result": "PASS",
+     "anker": "lnb-box-zuordnung-aufheben",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|lnb|lnb-box-neu-zuordnen",
+     "funktion": "Leistungsnachweise › Réassignation d'une Baustellenbox à une AUTRE box",
+     "result": "PASS",
+     "anker": "lnb-box-neu-zuordnen",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|lnb|lnb-ln-hochladen",
+     "funktion": "Leistungsnachweise › Uploader lui-même un LN (3ᵉ source)",
+     "result": "PASS",
+     "anker": "lnb-ln-hochladen",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|lnb|lnb-als-erhalten",
+     "funktion": "Leistungsnachweise › « per WhatsApp / analog erhalten »",
+     "result": "PASS",
+     "anker": "lnb-als-erhalten",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|lnb|lnb-sakra-anschreiben",
+     "funktion": "Leistungsnachweise › Écrire au Sakra / Relancer tous les manquants",
+     "result": "PASS",
+     "anker": "lnb-sakra-anschreiben",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|lnb|lnb-ln-anfordern",
+     "funktion": "Leistungsnachweise › LN anfordern (réclamation formelle, avec suivi)",
+     "result": "PASS",
+     "anker": "lnb-ln-anfordern",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|lnb|lnb-datei-loeschen",
+     "funktion": "Leistungsnachweise › 🗑 Datei löschen / Wiederherstellen (corbeille)",
+     "result": "PASS",
+     "anker": "lnb-datei-loeschen",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|lnb|lnb-klaerung-fragen",
+     "funktion": "Klärung › Poser une question à l'Einsatzleitung",
+     "result": "PASS",
+     "anker": "lnb-klaerung-fragen",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|lnb|lnb-klaerung-reponse-cloture",
+     "funktion": "Klärung › Lire la réponse et clore par une décision",
+     "result": "PASS",
+     "anker": "lnb-klaerung-reponse-cloture",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|lnb|lnb-sakra-kanal",
+     "funktion": "Sakra-Kanal › Message de groupe / annonce épinglée",
+     "result": "PASS",
+     "anker": "lnb-sakra-kanal",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|lnb|lnb-rechnung-abgleich · H2|lnb|lnb-rechnung-abgleich",
+     "funktion": "Rechnung › Bestätigen & RE setzen / Ablehnen / Wiederherstellen",
+     "result": "PASS",
+     "anker": "lnb-rechnung-abgleich",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|lnb|lnb-rechnung-manuel-zeitraum-anr",
+     "funktion": "Rechnung › Zuordnen manuell / par Leistungszeitraum / par A-Nummer / aufheben",
+     "result": "PASS",
+     "anker": "lnb-rechnung-manuel-zeitraum-anr",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|lnb|lnb-tankbeleg · H2|lnb|lnb-tankbeleg",
+     "funktion": "Tankbelege › Zuordnen (manuell / Zeitraum / A-Nr), freigeben / verwerfen, löschen",
+     "result": "PASS",
+     "anker": "lnb-tankbeleg",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|lnb|lnb-postfach-dokument",
+     "funktion": "Baustellen-Postfach › Dokument hinzufügen (LN / Rechnung / Tankbeleg unifié)",
+     "result": "PASS",
+     "anker": "lnb-postfach-dokument",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|lnb|lnb-sakra-qualitaet",
+     "funktion": "Leistungsnachweise › Sakra-Qualität (taux de rejet, lecture)",
+     "result": "PASS",
+     "anker": "lnb-sakra-qualitaet",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "U|lnw-vorbereitung|lnw-vorbereitung-r1",
+     "funktion": "LNW-Vorbereitung (onglet) › Ouvrir le module LN, onglet LNW-Vorbereitung",
+     "result": "PASS",
+     "anker": "lnw-vorbereitung-r1",
+     "schirm": "lnw-vorbereitung",
+     "datei": "src/modules/ln/components/LnwTab.jsx"
+    },
+    {
+     "szenario": "U|lnw-vorbereitung|lnw-vorbereitung-r2",
+     "funktion": "LNW-Vorbereitung (onglet) › Ouvrir lnw.baustelle-waehlen",
+     "result": "PASS",
+     "anker": "lnw-vorbereitung-r2",
+     "schirm": "lnw-vorbereitung",
+     "datei": "src/modules/ln/components/LnwTab.jsx"
+    },
+    {
+     "szenario": "U|lnw-vorbereitung|lnw-vorbereitung-r3",
+     "funktion": "LNW-Vorbereitung (onglet) › Choisir un chantier sans AKTE",
+     "result": "braucht Staging (500)",
+     "anker": "lnw-vorbereitung-r3",
+     "schirm": "lnw-vorbereitung",
+     "datei": "src/modules/ln/components/LnwTab.jsx"
+    },
+    {
+     "szenario": "U|lnw-vorbereitung|lnw-vorbereitung-r4",
+     "funktion": "LNW-Vorbereitung (onglet) › Choisir un chantier avec AKTE",
+     "result": "PASS",
+     "anker": "lnw-vorbereitung-r4",
+     "schirm": "lnw-vorbereitung",
+     "datei": "src/modules/ln/components/LnwTab.jsx"
+    },
+    {
+     "szenario": "U|lnw-vorbereitung|lnw-vorbereitung-r5",
+     "funktion": "LNW-Vorbereitung (onglet) › À 375 px",
+     "result": "PASS",
+     "anker": "lnw-vorbereitung-r5",
+     "schirm": "lnw-vorbereitung",
+     "datei": "src/modules/ln/components/LnwTab.jsx"
+    },
+    {
+     "szenario": "U|lnw-bearbeiten|lnwb-r1",
+     "funktion": "Leistungsnachweis bearbeiten — le Leistungsnachweis-Manager corrige à la main, avant l'envoi (Wortlaut 263 ②) › Toutes les informations se corrigent, et chaque correction porte son origine",
+     "result": "PASS",
+     "anker": "lnwb-r1",
+     "schirm": "lnw-bearbeiten",
+     "datei": "src/modules/ln/components/LnwBearbeiten.jsx"
+    },
+    {
+     "szenario": "U|lnw-bearbeiten|lnwb-r2",
+     "funktion": "Leistungsnachweis bearbeiten — le Leistungsnachweis-Manager corrige à la main, avant l'envoi (Wortlaut 263 ②) › Ce qui ne se corrige pas porte son motif, et un enregistrement vide ne s'écrit pas",
+     "result": "PASS",
+     "anker": "lnwb-r2",
+     "schirm": "lnw-bearbeiten",
+     "datei": "src/modules/ln/components/LnwBearbeiten.jsx"
+    },
+    {
+     "szenario": "U|lnw-bearbeiten|lnwb-r3",
+     "funktion": "Leistungsnachweis bearbeiten — le Leistungsnachweis-Manager corrige à la main, avant l'envoi (Wortlaut 263 ②) › Une signature gèle le contenu : la correction passe par une version neuve",
+     "result": "FAIL",
+     "anker": "lnwb-r3",
+     "schirm": "lnw-bearbeiten",
+     "datei": "src/modules/ln/components/LnwBearbeiten.jsx"
+    },
+    {
+     "szenario": "U|ln-postfach|lnp-r1",
+     "funktion": "Leistungsnachweis-Postfach — un seul endroit, quatre tris, une seule Zuordnung › L'osmose : rangé d'un côté, rangé de l'autre, sans double saisie",
+     "result": "PASS",
+     "anker": "lnp-r1",
+     "schirm": "ln-postfach",
+     "datei": "src/modules/ln/components/LnPostfach.jsx"
+    },
+    {
+     "szenario": "U|ln-postfach|lnp-r2",
+     "funktion": "Leistungsnachweis-Postfach — un seul endroit, quatre tris, une seule Zuordnung › Un LN de cinq jours se lit sous chacun de ses jours, et il compte UNE fois",
+     "result": "PASS",
+     "anker": "lnp-r2",
+     "schirm": "ln-postfach",
+     "datei": "src/modules/ln/components/LnPostfach.jsx"
+    },
+    {
+     "szenario": "U|ln-postfach|lnp-r3",
+     "funktion": "Leistungsnachweis-Postfach — un seul endroit, quatre tris, une seule Zuordnung › Un scan sans période se range sous sa réception, marqué, et il réclame son rangement",
+     "result": "PASS",
+     "anker": "lnp-r3",
+     "schirm": "ln-postfach",
+     "datei": "src/modules/ln/components/LnPostfach.jsx"
+    },
+    {
+     "szenario": "U|ln-postfach|lnp-r4",
+     "funktion": "Leistungsnachweis-Postfach — un seul endroit, quatre tris, une seule Zuordnung › Réaffecter un LN accepté conserve son PDF et rouvre le réexamen",
+     "result": "PASS",
+     "anker": "lnp-r4",
+     "schirm": "ln-postfach",
+     "datei": "src/modules/ln/components/LnPostfach.jsx"
+    },
+    {
+     "szenario": "U|ln-postfach|lnp-r5",
+     "funktion": "Leistungsnachweis-Postfach — un seul endroit, quatre tris, une seule Zuordnung › Un inconnu ne s'écrit jamais zéro, et la clôture d'une semaine ne se fait pas toute seule",
+     "result": "braucht Staging (500)",
+     "anker": "lnp-r5",
+     "schirm": "ln-postfach",
+     "datei": "src/modules/ln/components/LnPostfach.jsx"
+    },
+    {
+     "szenario": "U|ln-postfach|lnp-r6",
+     "funktion": "Leistungsnachweis-Postfach — un seul endroit, quatre tris, une seule Zuordnung › Décision 30 : une pièce à cheval vit dans le groupe de son début, et chaque groupe traversé porte une référence non comptée",
+     "result": "PASS",
+     "anker": "lnp-r6",
+     "schirm": "ln-postfach",
+     "datei": "src/modules/ln/components/LnPostfach.jsx"
+    },
+    {
+     "szenario": "U|ln-postfach|lnp-r7",
+     "funktion": "Leistungsnachweis-Postfach — un seul endroit, quatre tris, une seule Zuordnung › Le radar : le plan ne fait aucune obligation ; le constat ou la confirmation motivée du manager en fait une",
+     "result": "FAIL",
+     "anker": "lnp-r7",
+     "schirm": "ln-postfach",
+     "datei": "src/modules/ln/components/LnPostfach.jsx"
+    },
+    {
+     "szenario": "U|ln-postfach|lnp-r8",
+     "funktion": "Leistungsnachweis-Postfach — un seul endroit, quatre tris, une seule Zuordnung › La file du Postfach est la file générale : même tâche, priorité motivée, aucune échéance inventée",
+     "result": "PASS",
+     "anker": "lnp-r8",
+     "schirm": "ln-postfach",
+     "datei": "src/modules/ln/components/LnPostfach.jsx"
+    },
+    {
+     "szenario": "U|ln-postfach|lnp-r9",
+     "funktion": "Leistungsnachweis-Postfach — un seul endroit, quatre tris, une seule Zuordnung › La scène du §13, rejouée sur un monde inventé",
+     "result": "braucht Staging (500)",
+     "anker": "lnp-r9",
+     "schirm": "ln-postfach",
+     "datei": "src/modules/ln/components/LnPostfach.jsx"
+    },
+    {
+     "szenario": "U|erfahrung-karte|erf-r1",
+     "funktion": "Erfahrung — la leçon et la statistique avec son périmètre, à la préparation › Six dossiers passés du même client, quatre retours « Unterschrift fehlt » : la statistique le dit avec son périmètre",
+     "result": "braucht Staging (500)",
+     "anker": "erf-r1",
+     "schirm": "erfahrung-karte",
+     "datei": "src/modules/erfahrung/components/ErfahrungAbschnitt.jsx"
+    },
+    {
+     "szenario": "U|erfahrung-karte|erf-r2",
+     "funktion": "Erfahrung — la leçon et la statistique avec son périmètre, à la préparation › Sous trois cas, la carte compte et ne conclut pas",
+     "result": "PASS",
+     "anker": "erf-r2",
+     "schirm": "erfahrung-karte",
+     "datei": "src/modules/erfahrung/components/ErfahrungAbschnitt.jsx"
+    },
+    {
+     "szenario": "U|erfahrung-karte|erf-r3",
+     "funktion": "Erfahrung — la leçon et la statistique avec son périmètre, à la préparation › Le Teamleiter tient la leçon ; elle revient au dossier suivant avec son action, et ouvre sa source",
+     "result": "braucht Staging (500)",
+     "anker": "erf-r3",
+     "schirm": "erfahrung-karte",
+     "datei": "src/modules/erfahrung/components/ErfahrungAbschnitt.jsx"
+    },
+    {
+     "szenario": "U|erfahrung-karte|erf-r4",
+     "funktion": "Erfahrung — la leçon et la statistique avec son périmètre, à la préparation › Close avec motif, la leçon ne réapparaît plus ; rouverte avec motif, elle revient",
+     "result": "PASS",
+     "anker": "erf-r4",
+     "schirm": "erfahrung-karte",
+     "datei": "src/modules/erfahrung/components/ErfahrungAbschnitt.jsx"
+    },
+    {
+     "szenario": "U|erfahrung-karte|erf-r5",
+     "funktion": "Erfahrung — la leçon et la statistique avec son périmètre, à la préparation › Une portée qu'on ne peut pas vérifier ici n'est ni valable ni cachée ; sans droit, aucun geste",
+     "result": "braucht Staging (500)",
+     "anker": "erf-r5",
+     "schirm": "erfahrung-karte",
+     "datei": "src/modules/erfahrung/components/ErfahrungAbschnitt.jsx"
+    }
+   ],
+   "aufgaben": [
+    {
+     "id": "lnb:tag:couverture-klarung-2-fonction-s-de-l-app-jou",
+     "takt": "tag",
+     "titel": "Couverture · Klärung : 2 fonction(s) de l'app jouées PAR LEUR ANCRE — Poser une question à l'Einsatzleitung [lnb-klaerung-fragen] ; Lire la réponse et clore par une décision [lnb-klaerung-reponse-cloture]",
+     "beleg": "Seitenabdeckung:lnb-klaerung-fragen",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-26/lnb/1"
+     ]
+    },
+    {
+     "id": "lnb:tag:couverture-rechnung-2-fonction-s-de-l-app-jo",
+     "takt": "tag",
+     "titel": "Couverture · Rechnung : 2 fonction(s) de l'app jouées PAR LEUR ANCRE — Bestätigen & RE setzen / Ablehnen / Wiederherstellen [lnb-rechnung-abgleich] ; Zuordnen manuell / par Leistungszeitraum / par A-Nummer / aufheben [ln",
+     "beleg": "Seitenabdeckung:lnb-rechnung-abgleich",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-26/lnb/2"
+     ]
+    },
+    {
+     "id": "lnb:tag:couverture-sakra-kanal-1-fonction-s-de-l-app",
+     "takt": "tag",
+     "titel": "Couverture · Sakra-Kanal : 1 fonction(s) de l'app jouées PAR LEUR ANCRE — Message de groupe / annonce épinglée [lnb-sakra-kanal]",
+     "beleg": "Seitenabdeckung:lnb-sakra-kanal",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-26/lnb/3"
+     ]
+    },
+    {
+     "id": "lnb:tag:t1-le-lnw-se-corrige-a-la-main-avant-l-envoi",
+     "takt": "tag",
+     "titel": "T1 ⑧ Le LNW se corrige à la main avant l'envoi (LNW bearbeiten), et la correction se date",
+     "beleg": "src/modules/ln/components/LnwBearbeiten.jsx:158",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-27/lnb/1"
+     ]
+    },
+    {
+     "id": "lnb:monat:t1-le-ln-signe-arrive-au-leistungsnachweis-p",
+     "takt": "monat",
+     "titel": "T1 ⑩ Le LN signé arrive au Leistungsnachweis-Postfach, s'y trie (jour, semaine, mois, année) et reçoit sa Zuordnung à sa Baustelle",
+     "beleg": "src/modules/ln/components/LnPostfach.jsx:785",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-28/lnb/0"
+     ]
+    },
+    {
+     "id": "lnb:tag:la-marque-geplant-n-est-plus-une-porte-un-le",
+     "takt": "tag",
+     "titel": "LA MARQUE « GEPLANT » N'EST PLUS UNE PORTE · un Leistungsnachweis dont des lignes portent « geplant » S'ENVOIE au client : l'app AVERTIT au lieu de refuser, et le message DIT quoi faire. Un avertissement qui n'explique r",
+     "beleg": "src/modules/ln/components/LnwBearbeiten.jsx:158",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-28/lnb/1"
+     ]
+    },
+    {
+     "id": "lnb:tag:couverture-leistungsnachweise-1-3-8-fonction",
+     "takt": "tag",
+     "titel": "Couverture · Leistungsnachweise (1/3) : 8 fonction(s) de l'app jouées PAR LEUR ANCRE — Liste de travail (« Nach Baustellenbox » / « Nach Tag ») [lnb-liste-travail] ; Ouvrir le fichier avant de pouvoir décider [lnb-ouvrir",
+     "beleg": "Seitenabdeckung:lnb-liste-travail",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-28/lnb/2"
+     ]
+    },
+    {
+     "id": "lnb:woche:couverture-ln-postfach-1-2-8-fonction-s-de-l",
+     "takt": "woche",
+     "titel": "Couverture · ln-postfach (1/2) : 8 fonction(s) de l'app jouées PAR LEUR ANCRE — L'osmose : rangé d'un côté, rangé de l'autre, sans double saisie [lnp-r1] ; Un LN de cinq jours se lit sous chacun de ses jours, et il compt",
+     "beleg": "src/modules/ln/components/LnPostfach.jsx Seitenabdeckung:lnp-r1",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-28/lnb/3"
+     ]
+    },
+    {
+     "id": "lnb:tag:couverture-lnw-vorbereitung-5-fonction-s-de-",
+     "takt": "tag",
+     "titel": "Couverture · lnw-vorbereitung : 5 fonction(s) de l'app jouées PAR LEUR ANCRE — Ouvrir le module LN, onglet LNW-Vorbereitung [lnw-vorbereitung-r1] ; Ouvrir lnw.baustelle-waehlen [lnw-vorbereitung-r2] ; Choisir un chantier",
+     "beleg": "src/modules/ln/components/LnwTab.jsx Seitenabdeckung:lnw-vorbereitung-r1",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-28/lnb/4"
+     ]
+    },
+    {
+     "id": "lnb:tag:couverture-leistungsnachweise-2-3-8-fonction",
+     "takt": "tag",
+     "titel": "Couverture · Leistungsnachweise (2/3) : 8 fonction(s) de l'app jouées PAR LEUR ANCRE — Zuordnung manuelle (période ajustée à la main) [lnb-box-manuell] ; Un LN sur PLUSIEURS chantiers (par période ou par A-Nummer) [lnb-z",
+     "beleg": "Seitenabdeckung:lnb-box-manuell",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-29/lnb/1"
+     ]
+    },
+    {
+     "id": "lnb:tag:couverture-ln-postfach-2-2-1-fonction-s-de-l",
+     "takt": "tag",
+     "titel": "Couverture · ln-postfach (2/2) : 1 fonction(s) de l'app jouées PAR LEUR ANCRE — La scène du §13, rejouée sur un monde inventé [lnp-r9]",
+     "beleg": "src/modules/ln/components/LnPostfach.jsx Seitenabdeckung:lnp-r9",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-29/lnb/2"
+     ]
+    },
+    {
+     "id": "lnb:tag:couverture-tankbelege-1-fonction-s-de-l-app-",
+     "takt": "tag",
+     "titel": "Couverture · Tankbelege : 1 fonction(s) de l'app jouées PAR LEUR ANCRE — Zuordnen (manuell / Zeitraum / A-Nr), freigeben / verwerfen, löschen [lnb-tankbeleg]",
+     "beleg": "Seitenabdeckung:lnb-tankbeleg",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-29/lnb/3"
+     ]
+    },
+    {
+     "id": "lnb:tag:couverture-baustellen-postfach-1-fonction-s-",
+     "takt": "tag",
+     "titel": "Couverture · Baustellen-Postfach : 1 fonction(s) de l'app jouées PAR LEUR ANCRE — Dokument hinzufügen (LN / Rechnung / Tankbeleg unifié) [lnb-postfach-dokument]",
+     "beleg": "Seitenabdeckung:lnb-postfach-dokument",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-30/lnb/1"
+     ]
+    },
+    {
+     "id": "lnb:tag:couverture-leistungsnachweise-3-3-2-fonction",
+     "takt": "tag",
+     "titel": "Couverture · Leistungsnachweise (3/3) : 2 fonction(s) de l'app jouées PAR LEUR ANCRE — 🗑 Datei löschen / Wiederherstellen (corbeille) [lnb-datei-loeschen] ; Sakra-Qualität (taux de rejet, lecture) [lnb-sakra-qualitaet]",
+     "beleg": "Seitenabdeckung:lnb-datei-loeschen",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-30/lnb/2"
+     ]
+    },
+    {
+     "id": "lnb:tag:couverture-lnw-bearbeiten-3-fonction-s-de-l-",
+     "takt": "tag",
+     "titel": "Couverture · lnw-bearbeiten : 3 fonction(s) de l'app jouées PAR LEUR ANCRE — Toutes les informations se corrigent, et chaque correction porte son origine [lnwb-r1] ; Ce qui ne se corrige pas porte son motif, et un enregi",
+     "beleg": "src/modules/ln/components/LnwBearbeiten.jsx Seitenabdeckung:lnwb-r1",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-30/lnb/3"
+     ]
+    },
+    {
+     "id": "lnb:tag:couverture-erfahrung-karte-5-fonction-s-de-l",
+     "takt": "tag",
+     "titel": "Couverture · erfahrung-karte : 5 fonction(s) de l'app jouées PAR LEUR ANCRE — Six dossiers passés du même client, quatre retours « Unterschrift fehlt » : la statistique le dit avec son périmètre [erf-r1] ; Sous trois cas",
+     "beleg": "src/modules/erfahrung/components/ErfahrungAbschnitt.jsx Seitenabdeckung:erf-r1",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-12-08/lnb/4"
+     ]
+    }
+   ],
+   "nichtGetragen": [
+    {
+     "ref": "DREHBUCH-14-TAGE.json#2026-11-27/lnb/0",
+     "texte": "T1 ⑦ La LNW-Vorbereitung prend le DERNIER état modifié, dit sa source et sa date, et rend les mêmes heures",
+     "preuve": "aucun data-anker ni fonction de la Seitenabdeckung ne porte ce renvoi dans le code d'aujourd'hui"
+    },
+    {
+     "ref": "DREHBUCH-14-TAGE.json#2026-11-27/lnb/2",
+     "texte": "T2 ⑥ La Bemerkung du Leistungsnachweis SUIT la modification de matériel, sans une seule ressaisie",
+     "preuve": "aucun data-anker ni fonction de la Seitenabdeckung ne porte ce renvoi dans le code d'aujourd'hui"
+    },
+    {
+     "ref": "DREHBUCH-14-TAGE.json#2026-11-27/lnb/3",
+     "texte": "LNW-VORBEREITUNG, « BAUSTELLE WÄHLEN » · la liste s'ouvre et le chantier SE SÉLECTIONNE : le choix se pose, il se relit après, et la préparation suit. Un menu maison posé dans une section à débordement caché se coupe ([[une-feuille-absolue-dans-une-section-a-overflow-cache-se-coupe]]) : la mesure se fait par elementFromPoint sur l'option visée, jamais à l'œil sur une capture",
+     "preuve": "aucun data-anker ni fonction de la Seitenabdeckung ne porte ce renvoi dans le code d'aujourd'hui"
+    },
+    {
+     "ref": "DREHBUCH-14-TAGE.json#2026-12-06/lnb/0",
+     "texte": "EXPÉRIENCE · les écrans de ce profil sont mesurés à TROIS réglages, par les instruments de la maison et jamais à l'œil : téléphone vertical à 375 px, mode sombre (prefers-color-scheme), police au cran 140 %. La règle : aucun défilement horizontal de la page, aucun texte coupé ni chevauchant, aucune hauteur qui suit les données sans borne, chaque panneau défile dans son cadre avec son en-tête hors du défilement, et le menu reste tenu au cran 140 %",
+     "preuve": "aucun data-anker ni fonction de la Seitenabdeckung ne porte ce renvoi dans le code d'aujourd'hui"
+    },
+    {
+     "ref": "DREHBUCH-14-TAGE.json#2026-12-08/lnb/3",
+     "texte": "T1 ⑭ La Rechnung de la Baustelle de référence porte le Leistungszeitraum qui contient la Schicht, et son montant se retrouve au DATEV",
+     "preuve": "aucun data-anker ni fonction de la Seitenabdeckung ne porte ce renvoi dans le code d'aujourd'hui"
+    },
+    {
+     "ref": "DREHBUCH-14-TAGE.json#2026-12-09/lnb/1",
+     "texte": "CLOCHES · ce profil relit les cloches que les maillons de chaîne lui ont envoyées (T1 9) : chacune est ARRIVÉE, elle nomme son objet, elle s'ouvre sur lui, et elle se retire une fois lue. Une cloche attendue qui manque est un défaut, et une cloche arrivée chez le mauvais profil aussi",
+     "preuve": "aucun data-anker ni fonction de la Seitenabdeckung ne porte ce renvoi dans le code d'aujourd'hui"
+    }
+   ],
+   "zuErledigen": {
+    "boitesVues": [
+     "postfach",
+     "todos",
+     "ln",
      "msgs"
     ],
     "coquilleCommune": false,

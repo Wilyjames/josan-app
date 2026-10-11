@@ -376,6 +376,34 @@
    "text": "Geschäftsführung ouvre l'écran « Wochenplan » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-11|k10-lnb-assistent#deckung",
+   "tag": "2026-12-11",
+   "uhr": "2026-12-11T14:42",
+   "akteur": {
+    "profil": "lnb",
+    "konto": "p-rolle-lnb"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#lnb/menue/assistent",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "lnb",
+     "schirm": "assistent",
+     "anker": "assistent"
+    }
+   ],
+   "deckt": [
+    "ansicht:assistent"
+   ],
+   "kontrollen": [],
+   "text": "LN-Management ouvre l'écran « Josan-Assistent » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
    "id": "2026-12-11|k10-einsatzleiter-fzwartung#deckung",
    "tag": "2026-12-11",
    "uhr": "2026-12-11T15:18",

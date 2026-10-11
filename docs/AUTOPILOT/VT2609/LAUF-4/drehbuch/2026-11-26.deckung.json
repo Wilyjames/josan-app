@@ -398,6 +398,34 @@
    "text": "Geschäftsführung ouvre l'écran « Material-QR » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-11-26|k10-lnb-datencenter#deckung",
+   "tag": "2026-11-26",
+   "uhr": "2026-11-26T15:18",
+   "akteur": {
+    "profil": "lnb",
+    "konto": "p-rolle-lnb"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#lnb/menue/datencenter",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "lnb",
+     "schirm": "datencenter",
+     "anker": "datencenter"
+    }
+   ],
+   "deckt": [
+    "ansicht:datencenter"
+   ],
+   "kontrollen": [],
+   "text": "LN-Management ouvre l'écran « Datencenter » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
    "id": "2026-11-26|k10-einsatzleiter-konto#deckung",
    "tag": "2026-11-26",
    "uhr": "2026-11-26T15:54",

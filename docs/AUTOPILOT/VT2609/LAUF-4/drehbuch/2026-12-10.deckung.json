@@ -376,6 +376,34 @@
    "text": "Geschäftsführung ouvre l'écran « Wirtschaft » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-10|k10-lnb-lage#deckung",
+   "tag": "2026-12-10",
+   "uhr": "2026-12-10T14:36",
+   "akteur": {
+    "profil": "lnb",
+    "konto": "p-rolle-lnb"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#lnb/menue/lage",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "lnb",
+     "schirm": "lage",
+     "anker": "lage"
+    }
+   ],
+   "deckt": [
+    "ansicht:lage"
+   ],
+   "kontrollen": [],
+   "text": "LN-Management ouvre l'écran « Lage » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
    "id": "2026-12-10|k10-einsatzleiter-fzadac#deckung",
    "tag": "2026-12-10",
    "uhr": "2026-12-10T15:12",
