@@ -87,6 +87,34 @@
    "text": "Administrator ouvre l'écran « Wochenbilanz » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-04|k10-qm-plan#deckung",
+   "tag": "2026-12-04",
+   "uhr": "2026-12-04T09:12",
+   "akteur": {
+    "profil": "qm",
+    "konto": "p-rolle-qm"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#qm/menue/plan",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "qm",
+     "schirm": "plan",
+     "anker": "plan"
+    }
+   ],
+   "deckt": [
+    "ansicht:plan"
+   ],
+   "kontrollen": [],
+   "text": "Qualitätsmanagement ouvre l'écran « Wochenplan » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
    "id": "2026-12-04|k10-unterkunft-quartal#deckung",
    "tag": "2026-12-04",
    "uhr": "2026-12-04T09:48",
@@ -197,6 +225,34 @@
    ],
    "kontrollen": [],
    "text": "Administrator ouvre l'écran « Ereignisse » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-12-04|k10-qm-dokumentation#deckung",
+   "tag": "2026-12-04",
+   "uhr": "2026-12-04T11:18",
+   "akteur": {
+    "profil": "qm",
+    "konto": "p-rolle-qm"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#qm/menue/dokumentation",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "qm",
+     "schirm": "dokumentation",
+     "anker": "dokumentation"
+    }
+   ],
+   "deckt": [
+    "ansicht:dokumentation"
+   ],
+   "kontrollen": [],
+   "text": "Qualitätsmanagement ouvre l'écran « Dokumentation » et en consulte le contenu (relevé K10, économie)."
   },
   {
    "id": "2026-12-04|k10-fahrgemeinschaft-abwesenheiten#deckung",

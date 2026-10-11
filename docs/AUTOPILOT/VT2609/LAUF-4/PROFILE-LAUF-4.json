@@ -1,5 +1,5 @@
 {
- "erzeugt": "2026-10-11T22:35:31.671Z",
+ "erzeugt": "2026-10-11T22:35:42.938Z",
  "fenster": {
   "von": "2026-11-26",
   "bis": "2026-12-16"
@@ -18390,6 +18390,473 @@
     "boitesVues": [
      "postfach",
      "todos",
+     "msgs"
+    ],
+    "coquilleCommune": false,
+    "note": "Pas de Postfach commun par profil (KONZEPT-POSTFACH-PRO-PROFIL-2026-10-09.md) ; seules des boîtes ponctuelles existent, listées dans boitesVues."
+   },
+   "fehlerDerApp": []
+  },
+  "qm": {
+   "drole": "qm",
+   "konto": "p-rolle-qm",
+   "label": "Qualitätsmanagement",
+   "start": "lage",
+   "metier": "postfach",
+   "menue": [
+    {
+     "view": "lage",
+     "label": "Lage",
+     "gruppe": "SMART",
+     "v3": [],
+     "deckung": [
+      "2026-11-29|k10-qm-lage#deckung"
+     ]
+    },
+    {
+     "view": "assistent",
+     "label": "Josan-Assistent",
+     "gruppe": "SMART",
+     "v3": [],
+     "deckung": [
+      "2026-11-30|k10-qm-assistent#deckung"
+     ]
+    },
+    {
+     "view": "entscheidungen",
+     "label": "Entscheidungen",
+     "gruppe": "SMART",
+     "v3": [],
+     "deckung": [
+      "2026-12-01|k10-qm-entscheidungen#deckung"
+     ]
+    },
+    {
+     "view": "berichte",
+     "label": "Berichte",
+     "gruppe": "GESCHÄFTSFÜHRUNG",
+     "v3": [],
+     "deckung": [
+      "2026-12-02|k10-qm-berichte#deckung"
+     ]
+    },
+    {
+     "view": "monat",
+     "label": "Monat & Statistik",
+     "gruppe": "STEUERUNG",
+     "v3": [],
+     "deckung": [
+      "2026-12-03|k10-qm-monat#deckung"
+     ]
+    },
+    {
+     "view": "plan",
+     "label": "Wochenplan",
+     "gruppe": "PLANUNG",
+     "v3": [],
+     "deckung": [
+      "2026-12-04|k10-qm-plan#deckung"
+     ]
+    },
+    {
+     "view": "quartal",
+     "label": "Wochen-Übersicht",
+     "gruppe": "PLANUNG",
+     "v3": [],
+     "deckung": [
+      "2026-12-05|k10-qm-quartal#deckung"
+     ]
+    },
+    {
+     "view": "bilanz",
+     "label": "Wochenbilanz",
+     "gruppe": "PLANUNG",
+     "v3": [],
+     "deckung": [
+      "2026-12-06|k10-qm-bilanz#deckung"
+     ]
+    },
+    {
+     "view": "postfach",
+     "label": "Baustellen-Postfach",
+     "gruppe": "PLANUNG",
+     "v3": [],
+     "deckung": [
+      "2026-12-07|k10-qm-postfach#deckung"
+     ]
+    },
+    {
+     "view": "datencenter",
+     "label": "Datencenter",
+     "gruppe": "PLANUNG",
+     "v3": [],
+     "deckung": [
+      "2026-12-08|k10-qm-datencenter#deckung"
+     ]
+    },
+    {
+     "view": "fuel",
+     "label": "Kraftstoff",
+     "gruppe": "PLANUNG",
+     "v3": [],
+     "deckung": [
+      "2026-12-09|k10-qm-fuel#deckung"
+     ]
+    },
+    {
+     "view": "material",
+     "label": "Material",
+     "gruppe": "PLANUNG",
+     "v3": [],
+     "deckung": [
+      "2026-12-10|k10-qm-material#deckung"
+     ]
+    },
+    {
+     "view": "ln",
+     "label": "Leistungsnachweise",
+     "gruppe": "PLANUNG",
+     "v3": [],
+     "deckung": [
+      "2026-12-11|k10-qm-ln#deckung"
+     ]
+    },
+    {
+     "view": "durchfuehrung",
+     "label": "Durchführung",
+     "gruppe": "KOMMUNIKATION",
+     "v3": [],
+     "deckung": [
+      "2026-12-12|k10-qm-durchfuehrung#deckung"
+     ]
+    },
+    {
+     "view": "msgs",
+     "label": "Mitteilungen",
+     "gruppe": "KOMMUNIKATION",
+     "v3": [],
+     "deckung": [
+      "2026-12-13|k10-qm-msgs#deckung"
+     ]
+    },
+    {
+     "view": "todos",
+     "label": "Meine Aufgaben",
+     "gruppe": "MEINE AUFGABEN",
+     "v3": [],
+     "deckung": [
+      "2026-12-14|k10-qm-todos#deckung"
+     ]
+    },
+    {
+     "view": "unterkunft",
+     "label": "Unterkunft",
+     "gruppe": "UNTERKUNFT & FAHRTEN",
+     "v3": [],
+     "deckung": [
+      "2026-12-15|k10-qm-unterkunft#deckung"
+     ]
+    },
+    {
+     "view": "fahrgemeinschaft",
+     "label": "Fahrgemeinschaft",
+     "gruppe": "UNTERKUNFT & FAHRTEN",
+     "v3": [],
+     "deckung": [
+      "2026-12-16|k10-qm-fahrgemeinschaft#deckung"
+     ]
+    },
+    {
+     "view": "fzliste",
+     "label": "Fahrzeugliste",
+     "gruppe": "FUHRPARK",
+     "v3": [],
+     "deckung": [
+      "2026-11-26|k10-qm-fzliste#deckung"
+     ]
+    },
+    {
+     "view": "dokumente",
+     "label": "Dokumente & Scheine",
+     "gruppe": "PERSONAL & KOSTEN",
+     "v3": [],
+     "deckung": [
+      "2026-11-27|k10-qm-dokumente#deckung"
+     ]
+    },
+    {
+     "view": "schulungen",
+     "label": "Schulungen",
+     "gruppe": "PERSONAL & KOSTEN",
+     "v3": [],
+     "deckung": [
+      "2026-11-28|k10-qm-schulungen#deckung"
+     ]
+    },
+    {
+     "view": "bestaetigungen",
+     "label": "Bestätigungen",
+     "gruppe": "PERSONAL & KOSTEN",
+     "v3": [],
+     "deckung": [
+      "2026-11-29|k10-qm-bestaetigungen#deckung"
+     ]
+    },
+    {
+     "view": "psakleidung",
+     "label": "PSA & Kleidung",
+     "gruppe": "PERSONAL & KOSTEN",
+     "v3": [],
+     "deckung": [
+      "2026-11-30|k10-qm-psakleidung#deckung"
+     ]
+    },
+    {
+     "view": "lohnauto",
+     "label": "Lohn (automatisch)",
+     "gruppe": "VERWALTUNG",
+     "v3": [],
+     "deckung": [
+      "2026-12-01|k10-qm-lohnauto#deckung"
+     ]
+    },
+    {
+     "view": "loehne",
+     "label": "Stundenlöhne",
+     "gruppe": "VERWALTUNG",
+     "v3": [],
+     "deckung": [
+      "2026-12-02|k10-qm-loehne#deckung"
+     ]
+    },
+    {
+     "view": "projekte",
+     "label": "Projekte & Nachträge",
+     "gruppe": "PROJEKTMANAGEMENT",
+     "v3": [],
+     "deckung": [
+      "2026-12-03|k10-qm-projekte#deckung"
+     ]
+    },
+    {
+     "view": "qmcockpit",
+     "label": "QM-Übersicht",
+     "gruppe": "QUALITÄT",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-12-06/qm/2"
+     ],
+     "deckung": []
+    },
+    {
+     "view": "abweichungen",
+     "label": "Abweichungen & Maßnahmen",
+     "gruppe": "QUALITÄT",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-12-01/qm/0"
+     ],
+     "deckung": []
+    },
+    {
+     "view": "auditmappe",
+     "label": "Audit-Mappe",
+     "gruppe": "QUALITÄT",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-12-09/qm/0"
+     ],
+     "deckung": []
+    },
+    {
+     "view": "dokumentation",
+     "label": "Dokumentation",
+     "gruppe": "PROTOKOLL",
+     "v3": [],
+     "deckung": [
+      "2026-12-04|k10-qm-dokumentation#deckung"
+     ]
+    },
+    {
+     "view": "verlauf",
+     "label": "Verlauf (wer hat was getan)",
+     "gruppe": "PROTOKOLL",
+     "v3": [],
+     "deckung": [
+      "2026-12-05|k10-qm-verlauf#deckung"
+     ]
+    },
+    {
+     "view": "konto",
+     "label": "Mein Konto",
+     "gruppe": "TEAM",
+     "v3": [],
+     "deckung": [
+      "2026-12-06|k10-qm-konto#deckung"
+     ]
+    },
+    {
+     "view": "showroom",
+     "label": "Showroom",
+     "gruppe": "TEAM",
+     "v3": [],
+     "deckung": [
+      "2026-12-07|k10-qm-showroom#deckung"
+     ]
+    }
+   ],
+   "ohneMenue": [],
+   "tore": {
+    "offen": 84,
+    "zu": 399,
+    "ohneWache": 19,
+    "unaufgeloest": 0
+   },
+   "funktionen": [
+    {
+     "szenario": "U|qm-uebersicht|qm-ue-r1",
+     "funktion": "QM-Übersicht — les six espaces du concept, ranges depuis la file unique › Un monde non lu n est pas un monde vide",
+     "result": "PASS",
+     "anker": "qm-ue-r1",
+     "schirm": "qm-uebersicht",
+     "datei": "src/modules/audit/components/QmUebersicht.jsx"
+    },
+    {
+     "szenario": "U|qm-uebersicht|qm-ue-r2",
+     "funktion": "QM-Übersicht — les six espaces du concept, ranges depuis la file unique › Les six espaces du §8, dans l ordre du concept, avec leurs Aufgaben",
+     "result": "PASS",
+     "anker": "qm-ue-r2",
+     "schirm": "qm-uebersicht",
+     "datei": "src/modules/audit/components/QmUebersicht.jsx"
+    },
+    {
+     "szenario": "U|qm-uebersicht|qm-ue-r3",
+     "funktion": "QM-Übersicht — les six espaces du concept, ranges depuis la file unique › Un zero et un inconnu ne se disent pas avec la meme phrase",
+     "result": "PASS",
+     "anker": "qm-ue-r3",
+     "schirm": "qm-uebersicht",
+     "datei": "src/modules/audit/components/QmUebersicht.jsx"
+    },
+    {
+     "szenario": "U|qm-uebersicht|qm-ue-r4",
+     "funktion": "QM-Übersicht — les six espaces du concept, ranges depuis la file unique › Un espace hors de portee du profil se nomme, il ne se tait pas",
+     "result": "PASS",
+     "anker": "qm-ue-r4",
+     "schirm": "qm-uebersicht",
+     "datei": "src/modules/audit/components/QmUebersicht.jsx"
+    },
+    {
+     "szenario": "U|qm-uebersicht|qm-ue-r5",
+     "funktion": "QM-Übersicht — les six espaces du concept, ranges depuis la file unique › Ce que la file lui montre hors de ses six espaces, et les regles qu aucun espace ne range",
+     "result": "PASS",
+     "anker": "qm-ue-r5",
+     "schirm": "qm-uebersicht",
+     "datei": "src/modules/audit/components/QmUebersicht.jsx"
+    },
+    {
+     "szenario": "U|qm-uebersicht|qm-ue-r6",
+     "funktion": "QM-Übersicht — les six espaces du concept, ranges depuis la file unique › Un fait ouvert mene a l ecran ou il se traite",
+     "result": "PASS",
+     "anker": "qm-ue-r6",
+     "schirm": "qm-uebersicht",
+     "datei": "src/modules/audit/components/QmUebersicht.jsx"
+    },
+    {
+     "szenario": "U|audit-mappe|amp-r1",
+     "funktion": "Audit-Mappe — préparer un audit de la DB, de la chaîne des preuves au paquet › Un monde non lu n'est pas une Mappe vide",
+     "result": "PASS",
+     "anker": "amp-r1",
+     "schirm": "audit-mappe",
+     "datei": "src/modules/audit/components/AuditMappe.jsx"
+    },
+    {
+     "szenario": "U|audit-mappe|amp-r2",
+     "funktion": "Audit-Mappe — préparer un audit de la DB, de la chaîne des preuves au paquet › La Mappe choisie montre sa version et sa chaîne",
+     "result": "PASS",
+     "anker": "amp-r2",
+     "schirm": "audit-mappe",
+     "datei": "src/modules/audit/components/AuditMappe.jsx"
+    }
+   ],
+   "aufgaben": [
+    {
+     "id": "qm:tag:couverture-qm-uebersicht-6-fonction-s-de-l-a",
+     "takt": "tag",
+     "titel": "Couverture · qm-uebersicht : 6 fonction(s) de l'app jouées PAR LEUR ANCRE — Un monde non lu n est pas un monde vide [qm-ue-r1] ; Les six espaces du §8, dans l ordre du concept, avec leurs Aufgaben [qm-ue-r2] ; Un zero et",
+     "beleg": "src/modules/audit/components/QmUebersicht.jsx Seitenabdeckung:qm-ue-r1",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-12-01/qm/1"
+     ]
+    },
+    {
+     "id": "qm:tag:couverture-audit-mappe-2-fonction-s-de-l-app",
+     "takt": "tag",
+     "titel": "Couverture · audit-mappe : 2 fonction(s) de l'app jouées PAR LEUR ANCRE — Un monde non lu n'est pas une Mappe vide [amp-r1] ; La Mappe choisie montre sa version et sa chaîne [amp-r2]",
+     "beleg": "src/modules/audit/components/AuditMappe.jsx Seitenabdeckung:amp-r1",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-12-09/qm/2"
+     ]
+    }
+   ],
+   "nichtGetragen": [
+    {
+     "ref": "DREHBUCH-14-TAGE.json#2026-12-01/qm/0",
+     "texte": "T7 ③ Le Qualitätsmanager reçoit l'écart au registre des Abweichungen et Maßnahmen (R13) et ouvre son dossier ; son écran d'atterrissage est le Baustellen-Postfach",
+     "preuve": "aucun data-anker ni fonction de la Seitenabdeckung ne porte ce renvoi dans le code d'aujourd'hui"
+    },
+    {
+     "ref": "DREHBUCH-14-TAGE.json#2026-12-02/qm/0",
+     "texte": "T7 ④ Le registre passe ses SIX étapes dans l'ordre ; une clôture tentée avant la sixième est REFUSÉE avec son motif",
+     "preuve": "aucun data-anker ni fonction de la Seitenabdeckung ne porte ce renvoi dans le code d'aujourd'hui"
+    },
+    {
+     "ref": "DREHBUCH-14-TAGE.json#2026-12-02/qm/1",
+     "texte": "T7 ⑤ Une Maßnahme est posée, avec son responsable et sa Frist ; le QM PROPOSE, il n'ordonne pas",
+     "preuve": "aucun data-anker ni fonction de la Seitenabdeckung ne porte ce renvoi dans le code d'aujourd'hui"
+    },
+    {
+     "ref": "DREHBUCH-14-TAGE.json#2026-12-06/qm/0",
+     "texte": "T7 ⑥ La WIRKSAMKEIT de la Maßnahme se vérifie À PART de sa réalisation : une mesure faite n'est pas une mesure efficace",
+     "preuve": "aucun data-anker ni fonction de la Seitenabdeckung ne porte ce renvoi dans le code d'aujourd'hui"
+    },
+    {
+     "ref": "DREHBUCH-14-TAGE.json#2026-12-06/qm/1",
+     "texte": "T7 ⑦ La Kontrolle jouée reçoit la QM-FREIGABE ; sans elle, rien ne se clôt",
+     "preuve": "aucun data-anker ni fonction de la Seitenabdeckung ne porte ce renvoi dans le code d'aujourd'hui"
+    },
+    {
+     "ref": "DREHBUCH-14-TAGE.json#2026-12-06/qm/2",
+     "texte": "T7 ⑧ La QM-Übersicht rend l'état des écarts, des mesures et des contrôles ; un registre qu'on n'a pas lu n'est PAS un registre vide, et l'écran le dit",
+     "preuve": "aucun data-anker ni fonction de la Seitenabdeckung ne porte ce renvoi dans le code d'aujourd'hui"
+    },
+    {
+     "ref": "DREHBUCH-14-TAGE.json#2026-12-06/qm/3",
+     "texte": "QM-ÜBERSICHT, HAUTEUR BORNÉE ET DÉFILEMENT INTÉRIEUR · les six colonnes et la file d'attente de l'Übersicht prennent une hauteur BORNÉE, et chacune défile DANS son cadre, son en-tête hors du défilement : la hauteur ne suit plus le nombre d'écarts. Mesuré sur l'écran plein de l'acte 3, après quatorze jours d'écarts, et jamais sur trois lignes",
+     "preuve": "aucun data-anker ni fonction de la Seitenabdeckung ne porte ce renvoi dans le code d'aujourd'hui"
+    },
+    {
+     "ref": "DREHBUCH-14-TAGE.json#2026-12-07/qm/0",
+     "texte": "T7 ⑨ Le Qualitätsmanager LIT le Lohn (loehne, lohnauto) en lecture seule pour signaler ce qui manque, et n'écrit rien, ne valide rien, ne clôt rien",
+     "preuve": "aucun data-anker ni fonction de la Seitenabdeckung ne porte ce renvoi dans le code d'aujourd'hui"
+    },
+    {
+     "ref": "DREHBUCH-14-TAGE.json#2026-12-08/qm/0",
+     "texte": "EXPÉRIENCE · les écrans de ce profil sont mesurés à TROIS réglages, par les instruments de la maison et jamais à l'œil : téléphone vertical à 375 px, mode sombre (prefers-color-scheme), police au cran 140 %. La règle : aucun défilement horizontal de la page, aucun texte coupé ni chevauchant, aucune hauteur qui suit les données sans borne, chaque panneau défile dans son cadre avec son en-tête hors du défilement, et le menu reste tenu au cran 140 %",
+     "preuve": "aucun data-anker ni fonction de la Seitenabdeckung ne porte ce renvoi dans le code d'aujourd'hui"
+    },
+    {
+     "ref": "DREHBUCH-14-TAGE.json#2026-12-09/qm/0",
+     "texte": "T7 ⑩ L'Audit-Mappe rend la dette NOMMÉE (ce qui est prouvé, ce qui ne l'est pas, et par quoi)",
+     "preuve": "aucun data-anker ni fonction de la Seitenabdeckung ne porte ce renvoi dans le code d'aujourd'hui"
+    },
+    {
+     "ref": "DREHBUCH-14-TAGE.json#2026-12-09/qm/1",
+     "texte": "CLOCHES · ce profil relit les cloches que les maillons de chaîne lui ont envoyées (T7 2) : chacune est ARRIVÉE, elle nomme son objet, elle s'ouvre sur lui, et elle se retire une fois lue. Une cloche attendue qui manque est un défaut, et une cloche arrivée chez le mauvais profil aussi",
+     "preuve": "aucun data-anker ni fonction de la Seitenabdeckung ne porte ce renvoi dans le code d'aujourd'hui"
+    }
+   ],
+   "zuErledigen": {
+    "boitesVues": [
+     "postfach",
+     "todos",
+     "ln",
      "msgs"
     ],
     "coquilleCommune": false,
