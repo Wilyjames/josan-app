@@ -59,6 +59,31 @@
    "text": "Projektmanager ouvre l'écran « Showroom » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-11-28|k10-mitarbeiter-refus-plan-lohnklaerungrepository-anlegen#deckung",
+   "tag": "2026-11-28",
+   "uhr": "2026-11-28T08:54",
+   "akteur": {
+    "profil": "mitarbeiter",
+    "konto": "p-vt2609-m01"
+   },
+   "quelle": "deckung",
+   "herkunft": "releve/mitarbeiter.json#menue/plan/verweigert",
+   "tor": "lohnKlaerungRepository.anlegen",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Nur-Ansicht, im Namen des Mitarbeiters wird hier nichts gespeichert. (MA_ANSICHT_SPERRWORT, src/lib/roles.js:786, drapeau nurLesen posé à src/legacy/App.jsx:19075) ; garde : saveIst src/legacy/App.jsx:19986 (la branche mois clos n'est jamais atteinte)"
+   },
+   "deckt": [
+    "ma-tab:plan",
+    "tor:lohnKlaerungRepository.anlegen"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Mitarbeiter essaie lohnKlaerungRepository.anlegen depuis « Plan » : refusé."
+  },
+  {
    "id": "2026-11-28|k10-verwaltung-dokumentation#deckung",
    "tag": "2026-11-28",
    "uhr": "2026-11-28T09:12",
@@ -230,6 +255,31 @@
    "text": "Qualitätsmanagement ouvre l'écran « Schulungen » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-11-28|k10-mitarbeiter-refus-antr-lnrepository-einreichen#deckung",
+   "tag": "2026-11-28",
+   "uhr": "2026-11-28T11:00",
+   "akteur": {
+    "profil": "mitarbeiter",
+    "konto": "p-vt2609-m01"
+   },
+   "quelle": "deckung",
+   "herkunft": "releve/mitarbeiter.json#menue/antr/verweigert",
+   "tor": "lnRepository.einreichen",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Nur-Ansicht, im Namen des Mitarbeiters wird hier nichts gespeichert. (MA_ANSICHT_SPERRWORT, src/lib/roles.js:786, drapeau nurLesen posé à src/legacy/App.jsx:19075) ; garde : SakraLnBereich reçoit nurLesen (src/legacy/App.jsx:20887)"
+   },
+   "deckt": [
+    "ma-tab:antr",
+    "tor:lnRepository.einreichen"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Mitarbeiter essaie lnRepository.einreichen depuis « Anträge » : refusé."
+  },
+  {
    "id": "2026-11-28|k10-fahrgemeinschaft-plan#deckung",
    "tag": "2026-11-28",
    "uhr": "2026-11-28T11:18",
@@ -256,6 +306,31 @@
    ],
    "kontrollen": [],
    "text": "Fahrgemeinschaft ouvre l'écran « Wochenplan » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-11-28|k10-lohn-refus-unbest-rueckrepository-erinnern#deckung",
+   "tag": "2026-11-28",
+   "uhr": "2026-11-28T11:36",
+   "akteur": {
+    "profil": "lohn",
+    "konto": "p-rolle-lohn"
+   },
+   "quelle": "deckung",
+   "herkunft": "releve/lohn.json#menue/unbest/verweigert",
+   "tor": "rueckRepository.erinnern",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Lohnbuchhaltung“ darf im Bereich „Bestätigungen (stellvertretend)“ nicht schreiben"
+   },
+   "deckt": [
+    "ansicht:unbest",
+    "tor:rueckRepository.erinnern"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Lohnbuchhaltung essaie rueckRepository.erinnern depuis « Bestätigungen » : refusé."
   },
   {
    "id": "2026-11-28|k10-teamleiter-abwesenheiten#deckung",
@@ -370,6 +445,31 @@
    "text": "Statistiker ouvre l'écran « Wochenplan » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-11-28|k10-fuhrpark-refus-assistent-planungrepository-writeweekzusammengefue#deckung",
+   "tag": "2026-11-28",
+   "uhr": "2026-11-28T13:42",
+   "akteur": {
+    "profil": "fuhrpark",
+    "konto": "p-rolle-fuhrpark"
+   },
+   "quelle": "deckung",
+   "herkunft": "releve/fuhrpark.json#menue/assistent/verweigert",
+   "tor": "planungRepository.writeWeekZusammengefuehrt",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Ordre « Plane … » : la porte planSchreiben (src/legacy/App.jsx:5915-5921) n'a aucune garde de droit avant updateWeek (src/lib/assistent/planTuer.js, aucun darfSchreiben), le refus tombe à la porte : Keine Berechtigung: Rolle „fuhrpark“ hat kein Schreibrecht „Einsatztabelle“, suivi de « den Plan schreibt die Einsatzplanung » (src/data/repositories/planung.js:603). Lu, non exécuté."
+   },
+   "deckt": [
+    "ansicht:assistent",
+    "tor:planungRepository.writeWeekZusammengefuehrt"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Fuhrpark essaie planungRepository.writeWeekZusammengefuehrt depuis « Josan-Assistent » : refusé."
+  },
+  {
    "id": "2026-11-28|k10-einsatzleiter-wa#deckung",
    "tag": "2026-11-28",
    "uhr": "2026-11-28T14:00",
@@ -480,6 +580,31 @@
    ],
    "kontrollen": [],
    "text": "LN-Management ouvre l'écran « Meine Aufgaben » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-11-28|k10-kraftstoff-refus-fzzuord-fuhrparkrepository-protokollwiderrufen#deckung",
+   "tag": "2026-11-28",
+   "uhr": "2026-11-28T15:48",
+   "akteur": {
+    "profil": "kraftstoff",
+    "konto": "p-rolle-kraftstoff"
+   },
+   "quelle": "deckung",
+   "herkunft": "releve/kraftstoff.json#menue/fzzuord/verweigert",
+   "tor": "fuhrparkRepository.protokollWiderrufen",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Kraftstoff“ darf im Bereich „Fuhrpark“ nicht schreiben"
+   },
+   "deckt": [
+    "ansicht:fzzuord",
+    "tor:fuhrparkRepository.protokollWiderrufen"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Kraftstoff essaie fuhrparkRepository.protokollWiderrufen depuis « Auto ↔ Mitarbeiter » : refusé."
   },
   {
    "id": "2026-11-28|k10-verwaltung-lage#deckung",

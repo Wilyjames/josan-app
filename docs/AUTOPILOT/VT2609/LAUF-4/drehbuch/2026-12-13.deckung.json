@@ -31,6 +31,31 @@
    "text": "Projektmanager ouvre l'écran « Mitteilungen » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-13|k10-mitarbeiter-refus-heute-nichtkonformitaetenrepository-erfassen#deckung",
+   "tag": "2026-12-13",
+   "uhr": "2026-12-13T08:18",
+   "akteur": {
+    "profil": "mitarbeiter",
+    "konto": "p-vt2609-m01"
+   },
+   "quelle": "deckung",
+   "herkunft": "releve/mitarbeiter.json#menue/heute/verweigert",
+   "tor": "nichtkonformitaetenRepository.erfassen",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Nur-Lese-Modus: nichts wird geschrieben. (src/modules/audit/components/MaAbweichungMelden.jsx:94-95 et :151 : bouton d'envoi inerte quand nurLesen est vrai)"
+   },
+   "deckt": [
+    "ma-tab:heute",
+    "tor:nichtkonformitaetenRepository.erfassen"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Mitarbeiter essaie nichtkonformitaetenRepository.erfassen depuis « Heute » : refusé."
+  },
+  {
    "id": "2026-12-13|k10-verwaltung-schulungen#deckung",
    "tag": "2026-12-13",
    "uhr": "2026-12-13T08:36",
@@ -202,6 +227,31 @@
    "text": "Qualitätsmanagement ouvre l'écran « Mitteilungen » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-13|k10-mitarbeiter-refus-antr-kraftstoffrepository-einreichen#deckung",
+   "tag": "2026-12-13",
+   "uhr": "2026-12-13T10:24",
+   "akteur": {
+    "profil": "mitarbeiter",
+    "konto": "p-vt2609-m01"
+   },
+   "quelle": "deckung",
+   "herkunft": "releve/mitarbeiter.json#menue/antr/verweigert",
+   "tor": "kraftstoffRepository.einreichen",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Kraftstoff-Anfrage ohne Mitarbeiter, es gibt niemanden, an den ausgezahlt wird (src/modules/kraftstoff/repository.js:535) ; la liste fermée des motifs hors planning et « Sonstiges » exigent un mot (motivFehler :550-551)"
+   },
+   "deckt": [
+    "ma-tab:antr",
+    "tor:kraftstoffRepository.einreichen"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Mitarbeiter essaie kraftstoffRepository.einreichen depuis « Anträge » : refusé."
+  },
+  {
    "id": "2026-12-13|k10-unterkunft-dokumentation#deckung",
    "tag": "2026-12-13",
    "uhr": "2026-12-13T10:42",
@@ -345,6 +395,31 @@
    "text": "Statistiker ouvre l'écran « Lage » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-13|k10-material-refus-datencenter-dateienrepository-statusentfernen#deckung",
+   "tag": "2026-12-13",
+   "uhr": "2026-12-13T13:06",
+   "akteur": {
+    "profil": "material",
+    "konto": "p-rolle-material"
+   },
+   "quelle": "deckung",
+   "herkunft": "releve/material.json#menue/datencenter/verweigert",
+   "tor": "dateienRepository.statusEntfernen",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Materialwirtschaft“ darf im Bereich „Dateien & Postfach“ nicht schreiben"
+   },
+   "deckt": [
+    "ansicht:datencenter",
+    "tor:dateienRepository.statusEntfernen"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Materialwirtschaft essaie dateienRepository.statusEntfernen depuis « Datencenter » : refusé."
+  },
+  {
    "id": "2026-12-13|k10-einsatzleiter-quartal#deckung",
    "tag": "2026-12-13",
    "uhr": "2026-12-13T13:24",
@@ -458,6 +533,31 @@
    ],
    "kontrollen": [],
    "text": "LN-Management ouvre l'écran « Wochenplan » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-12-13|k10-kraftstoff-refus-fzzuord-fuhrparkrepository-zuordnungperiodespeic#deckung",
+   "tag": "2026-12-13",
+   "uhr": "2026-12-13T15:12",
+   "akteur": {
+    "profil": "kraftstoff",
+    "konto": "p-rolle-kraftstoff"
+   },
+   "quelle": "deckung",
+   "herkunft": "releve/kraftstoff.json#menue/fzzuord/verweigert",
+   "tor": "fuhrparkRepository.zuordnungPeriodeSpeichern",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Kraftstoff“ darf im Bereich „Fuhrpark“ nicht schreiben"
+   },
+   "deckt": [
+    "ansicht:fzzuord",
+    "tor:fuhrparkRepository.zuordnungPeriodeSpeichern"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Kraftstoff essaie fuhrparkRepository.zuordnungPeriodeSpeichern depuis « Auto ↔ Mitarbeiter » : refusé."
   },
   {
    "id": "2026-12-13|k10-einsatzleiter-fzfahrten#deckung",

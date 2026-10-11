@@ -59,6 +59,31 @@
    "text": "Projektmanager ouvre l'écran « Dokumentation » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-11-26|k10-mitarbeiter-refus-plan-zeitbefundrepository-melden#deckung",
+   "tag": "2026-11-26",
+   "uhr": "2026-11-26T08:42",
+   "akteur": {
+    "profil": "mitarbeiter",
+    "konto": "p-vt2609-m01"
+   },
+   "quelle": "deckung",
+   "herkunft": "releve/mitarbeiter.json#menue/plan/verweigert",
+   "tor": "zeitbefundRepository.melden",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Trois refus : « Nur für das eigene Team, diese Schicht gehört zu einer anderen Baustelle », « Nur für heute, ältere Tage meldet die Einsatzleitung », « Der Sakra meldet, er qualifiziert nicht, den Grund trägt die Einsatzleitung ein » (src/modules/zeitbefund/logic.js:178-183, jugés à src/modules/zeitbefund/repository.js:252-253)"
+   },
+   "deckt": [
+    "ma-tab:plan",
+    "tor:zeitbefundRepository.melden"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Mitarbeiter essaie zeitbefundRepository.melden depuis « Plan » : refusé."
+  },
+  {
    "id": "2026-11-26|k10-verwaltung-stamm#deckung",
    "tag": "2026-11-26",
    "uhr": "2026-11-26T09:00",
@@ -230,6 +255,31 @@
    "text": "Qualitätsmanagement ouvre l'écran « Fahrzeugliste » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-11-26|k10-mitarbeiter-refus-antr-sonstigeantraegerepository-checkinbuchen#deckung",
+   "tag": "2026-11-26",
+   "uhr": "2026-11-26T10:48",
+   "akteur": {
+    "profil": "mitarbeiter",
+    "konto": "p-vt2609-m01"
+   },
+   "quelle": "deckung",
+   "herkunft": "releve/mitarbeiter.json#menue/antr/verweigert",
+   "tor": "sonstigeAntraegeRepository.checkinBuchen",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Nur-Ansicht, im Namen des Mitarbeiters wird hier nichts gespeichert. (MA_ANSICHT_SPERRWORT, src/lib/roles.js:786, drapeau nurLesen posé à src/legacy/App.jsx:19075) ; garde : MaSonstigeAntraege reçoit nurLesen (src/legacy/App.jsx:20892)"
+   },
+   "deckt": [
+    "ma-tab:antr",
+    "tor:sonstigeAntraegeRepository.checkinBuchen"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Mitarbeiter essaie sonstigeAntraegeRepository.checkinBuchen depuis « Anträge » : refusé."
+  },
+  {
    "id": "2026-11-26|k10-fahrgemeinschaft-assistent#deckung",
    "tag": "2026-11-26",
    "uhr": "2026-11-26T11:06",
@@ -256,6 +306,31 @@
    ],
    "kontrollen": [],
    "text": "Fahrgemeinschaft ouvre l'écran « Josan-Assistent » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-11-26|k10-lohn-refus-quartal-planungrepository-writeindex#deckung",
+   "tag": "2026-11-26",
+   "uhr": "2026-11-26T11:24",
+   "akteur": {
+    "profil": "lohn",
+    "konto": "p-rolle-lohn"
+   },
+   "quelle": "deckung",
+   "herkunft": "releve/lohn.json#menue/quartal/verweigert",
+   "tor": "planungRepository.writeIndex",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Lohnbuchhaltung“ darf im Bereich „Einsatztabelle“ nicht schreiben"
+   },
+   "deckt": [
+    "ansicht:quartal",
+    "tor:planungRepository.writeIndex"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Lohnbuchhaltung essaie planungRepository.writeIndex depuis « Wochen-Übersicht » : refusé."
   },
   {
    "id": "2026-11-26|k10-teamleiter-msgs#deckung",
@@ -370,6 +445,31 @@
    "text": "Statistiker ouvre l'écran « Rentabilität je Baustelle » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-11-26|k10-material-refus-abweichungen-nichtkonformitaetenrepository-schliessen#deckung",
+   "tag": "2026-11-26",
+   "uhr": "2026-11-26T13:30",
+   "akteur": {
+    "profil": "material",
+    "konto": "p-rolle-material"
+   },
+   "quelle": "deckung",
+   "herkunft": "releve/material.json#menue/abweichungen/verweigert",
+   "tor": "nichtkonformitaetenRepository.schliessen",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Materialwirtschaft“ darf im Bereich „Nichtkonformität abschließen“ nicht schreiben"
+   },
+   "deckt": [
+    "ansicht:abweichungen",
+    "tor:nichtkonformitaetenRepository.schliessen"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Materialwirtschaft essaie nichtkonformitaetenRepository.schliessen depuis « Abweichungen & Maßnahmen » : refusé."
+  },
+  {
    "id": "2026-11-26|k10-einsatzleiter-matverfolgung#deckung",
    "tag": "2026-11-26",
    "uhr": "2026-11-26T13:48",
@@ -480,6 +580,31 @@
    ],
    "kontrollen": [],
    "text": "LN-Management ouvre l'écran « Datencenter » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-11-26|k10-kraftstoff-refus-fzzuord-fuhrparkrepository-protokollanlegen#deckung",
+   "tag": "2026-11-26",
+   "uhr": "2026-11-26T15:36",
+   "akteur": {
+    "profil": "kraftstoff",
+    "konto": "p-rolle-kraftstoff"
+   },
+   "quelle": "deckung",
+   "herkunft": "releve/kraftstoff.json#menue/fzzuord/verweigert",
+   "tor": "fuhrparkRepository.protokollAnlegen",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Kraftstoff“ darf im Bereich „Fuhrpark“ nicht schreiben"
+   },
+   "deckt": [
+    "ansicht:fzzuord",
+    "tor:fuhrparkRepository.protokollAnlegen"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Kraftstoff essaie fuhrparkRepository.protokollAnlegen depuis « Auto ↔ Mitarbeiter » : refusé."
   },
   {
    "id": "2026-11-26|k10-einsatzleiter-konto#deckung",

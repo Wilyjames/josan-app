@@ -143,6 +143,31 @@
    "text": "Qualitätsmanagement ouvre l'écran « Baustellen-Postfach » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-07|k10-mitarbeiter-refus-material-materialrepository-rueckgabeeinreichen#deckung",
+   "tag": "2026-12-07",
+   "uhr": "2026-12-07T09:48",
+   "akteur": {
+    "profil": "mitarbeiter",
+    "konto": "p-vt2609-m01"
+   },
+   "quelle": "deckung",
+   "herkunft": "releve/mitarbeiter.json#menue/material/verweigert",
+   "tor": "materialRepository.rueckgabeEinreichen",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Foto der Rückgabe ist Pflicht (src/modules/material/components/MaterialMaBereich.jsx:520)"
+   },
+   "deckt": [
+    "ma-tab:material",
+    "tor:materialRepository.rueckgabeEinreichen"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Mitarbeiter essaie materialRepository.rueckgabeEinreichen depuis « Material » : refusé."
+  },
+  {
    "id": "2026-12-07|k10-unterkunft-datencenter#deckung",
    "tag": "2026-12-07",
    "uhr": "2026-12-07T10:06",
@@ -311,6 +336,31 @@
    "text": "Fahrgemeinschaft ouvre l'écran « Fahrzeugliste » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-07|k10-material-refus-postfach-dokumentablage-zuordnen#deckung",
+   "tag": "2026-12-07",
+   "uhr": "2026-12-07T12:30",
+   "akteur": {
+    "profil": "material",
+    "konto": "p-rolle-material"
+   },
+   "quelle": "deckung",
+   "herkunft": "releve/material.json#menue/postfach/verweigert",
+   "tor": "dokumentAblage.zuordnen",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Materialwirtschaft“ darf im Bereich „Dateien & Postfach“ nicht schreiben"
+   },
+   "deckt": [
+    "ansicht:postfach",
+    "tor:dokumentAblage.zuordnen"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Materialwirtschaft essaie dokumentAblage.zuordnen depuis « Baustellen-Postfach » : refusé."
+  },
+  {
    "id": "2026-12-07|k10-teamleiter-showroom#deckung",
    "tag": "2026-12-07",
    "uhr": "2026-12-07T12:48",
@@ -426,6 +476,31 @@
    "text": "Statistiker ouvre l'écran « Dokumentation » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-07|k10-kraftstoff-refus-quartal-planungrepository-writeweek#deckung",
+   "tag": "2026-12-07",
+   "uhr": "2026-12-07T14:36",
+   "akteur": {
+    "profil": "kraftstoff",
+    "konto": "p-rolle-kraftstoff"
+   },
+   "quelle": "deckung",
+   "herkunft": "releve/kraftstoff.json#menue/quartal/verweigert",
+   "tor": "planungRepository.writeWeek",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Même geste, deuxième porte de persistAll (src/legacy/App.jsx:2251-2253) : Keine Berechtigung: Rolle „kraftstoff“ hat kein Schreibrecht „Einsatztabelle“, suivi de « den Plan schreibt die Einsatzplanung » (src/data/repositories/planung.js:603). La semaine s'affiche d'abord (setData optimiste, src/legacy/App.jsx:2566-2572), le toast d'échec suit. Lu, non exécuté."
+   },
+   "deckt": [
+    "ansicht:quartal",
+    "tor:planungRepository.writeWeek"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Kraftstoff essaie planungRepository.writeWeek depuis « Wochen-Übersicht » : refusé."
+  },
+  {
    "id": "2026-12-07|k10-einsatzleiter-fzprotokoll#deckung",
    "tag": "2026-12-07",
    "uhr": "2026-12-07T14:54",
@@ -536,6 +611,31 @@
    ],
    "kontrollen": [],
    "text": "Projektmanager ouvre l'écran « Rentabilität je Baustelle » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-12-07|k10-kraftstoff-refus-fzkosten-fuhrparkrepository-kfzkostenloeschen#deckung",
+   "tag": "2026-12-07",
+   "uhr": "2026-12-07T16:42",
+   "akteur": {
+    "profil": "kraftstoff",
+    "konto": "p-rolle-kraftstoff"
+   },
+   "quelle": "deckung",
+   "herkunft": "releve/kraftstoff.json#menue/fzkosten/verweigert",
+   "tor": "fuhrparkRepository.kfzKostenLoeschen",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Kraftstoff“ darf im Bereich „Fuhrpark“ nicht schreiben"
+   },
+   "deckt": [
+    "ansicht:fzkosten",
+    "tor:fuhrparkRepository.kfzKostenLoeschen"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Kraftstoff essaie fuhrparkRepository.kfzKostenLoeschen depuis « Kfz-Kosten » : refusé."
   }
  ]
 }

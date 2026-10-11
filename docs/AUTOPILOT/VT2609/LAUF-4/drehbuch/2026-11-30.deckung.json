@@ -59,6 +59,31 @@
    "text": "Qualitätsmanagement ouvre l'écran « Josan-Assistent » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-11-30|k10-mitarbeiter-refus-chat-chatrepository-nachrichtzuruecknehmen#deckung",
+   "tag": "2026-11-30",
+   "uhr": "2026-11-30T09:06",
+   "akteur": {
+    "profil": "mitarbeiter",
+    "konto": "p-vt2609-m01"
+   },
+   "quelle": "deckung",
+   "herkunft": "releve/mitarbeiter.json#menue/chat/verweigert",
+   "tor": "chatRepository.nachrichtZuruecknehmen",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Même verdict darfBearbeiten (src/modules/chat/logic.js:737-752), le message d'un autre homme et la fenêtre de 30 minutes sont refusés"
+   },
+   "deckt": [
+    "ma-tab:chat",
+    "tor:chatRepository.nachrichtZuruecknehmen"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Mitarbeiter essaie chatRepository.nachrichtZuruecknehmen depuis « Chat » : refusé."
+  },
+  {
    "id": "2026-11-30|k10-unterkunft-lage#deckung",
    "tag": "2026-11-30",
    "uhr": "2026-11-30T09:24",
@@ -199,6 +224,31 @@
    "text": "Qualitätsmanagement ouvre l'écran « PSA & Kleidung » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-11-30|k10-mitarbeiter-refus-profil-fahrgemeinschaftenrepository-empfangbest#deckung",
+   "tag": "2026-11-30",
+   "uhr": "2026-11-30T11:12",
+   "akteur": {
+    "profil": "mitarbeiter",
+    "konto": "p-vt2609-m01"
+   },
+   "quelle": "deckung",
+   "herkunft": "releve/mitarbeiter.json#menue/profil/verweigert",
+   "tor": "fahrgemeinschaftenRepository.empfangBestaetigen",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Wer bestätigt? / Fahrgemeinschaft nicht gefunden. (src/modules/fahrgemeinschaft/repository.js:1141-1148) ; la confirmation est écrite pour SA clé maId, jamais pour un autre passager"
+   },
+   "deckt": [
+    "ma-tab:profil",
+    "tor:fahrgemeinschaftenRepository.empfangBestaetigen"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Mitarbeiter essaie fahrgemeinschaftenRepository.empfangBestaetigen depuis « Profil » : refusé."
+  },
+  {
    "id": "2026-11-30|k10-fahrgemeinschaft-bilanz#deckung",
    "tag": "2026-11-30",
    "uhr": "2026-11-30T11:30",
@@ -225,6 +275,31 @@
    ],
    "kontrollen": [],
    "text": "Fahrgemeinschaft ouvre l'écran « Wochenbilanz » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-11-30|k10-lohn-refus-abweichungen-nichtkonformitaetenrepository-massnahmeh#deckung",
+   "tag": "2026-11-30",
+   "uhr": "2026-11-30T11:48",
+   "akteur": {
+    "profil": "lohn",
+    "konto": "p-rolle-lohn"
+   },
+   "quelle": "deckung",
+   "herkunft": "releve/lohn.json#menue/abweichungen/verweigert",
+   "tor": "nichtkonformitaetenRepository.massnahmeHinzufuegen",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Lohnbuchhaltung“ darf im Bereich „Nichtkonformitäten bewerten & Maßnahmen (QM-Register)“ nicht schreiben"
+   },
+   "deckt": [
+    "ansicht:abweichungen",
+    "tor:nichtkonformitaetenRepository.massnahmeHinzufuegen"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Lohnbuchhaltung essaie nichtkonformitaetenRepository.massnahmeHinzufuegen depuis « Abweichungen & Maßnahmen » : refusé."
   },
   {
    "id": "2026-11-30|k10-teamleiter-fahrgemeinschaft#deckung",
@@ -339,6 +414,31 @@
    "text": "Statistiker ouvre l'écran « Wochenbilanz » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-11-30|k10-fuhrpark-refus-quartal-planungrepository-writeweek#deckung",
+   "tag": "2026-11-30",
+   "uhr": "2026-11-30T13:54",
+   "akteur": {
+    "profil": "fuhrpark",
+    "konto": "p-rolle-fuhrpark"
+   },
+   "quelle": "deckung",
+   "herkunft": "releve/fuhrpark.json#menue/quartal/verweigert",
+   "tor": "planungRepository.writeWeek",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Même geste, deuxième porte de persistAll (src/legacy/App.jsx:2251-2253) : Keine Berechtigung: Rolle „fuhrpark“ hat kein Schreibrecht „Einsatztabelle“, suivi de « den Plan schreibt die Einsatzplanung » (src/data/repositories/planung.js:603). La semaine s'affiche d'abord (setData optimiste, src/legacy/App.jsx:2566-2572), le toast d'échec suit. Lu, non exécuté."
+   },
+   "deckt": [
+    "ansicht:quartal",
+    "tor:planungRepository.writeWeek"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Fuhrpark essaie planungRepository.writeWeek depuis « Wochen-Übersicht » : refusé."
+  },
+  {
    "id": "2026-11-30|k10-einsatzleiter-msgs#deckung",
    "tag": "2026-11-30",
    "uhr": "2026-11-30T14:12",
@@ -449,6 +549,31 @@
    ],
    "kontrollen": [],
    "text": "LN-Management ouvre l'écran « Abweichungen & Maßnahmen » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-11-30|k10-kraftstoff-refus-fzpostfach-fuhrparkrepository-fahrzeugdokumentloesc#deckung",
+   "tag": "2026-11-30",
+   "uhr": "2026-11-30T16:00",
+   "akteur": {
+    "profil": "kraftstoff",
+    "konto": "p-rolle-kraftstoff"
+   },
+   "quelle": "deckung",
+   "herkunft": "releve/kraftstoff.json#menue/fzpostfach/verweigert",
+   "tor": "fuhrparkRepository.fahrzeugDokumentLoeschen",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Kraftstoff“ darf im Bereich „Fuhrpark“ nicht schreiben"
+   },
+   "deckt": [
+    "ansicht:fzpostfach",
+    "tor:fuhrparkRepository.fahrzeugDokumentLoeschen"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Kraftstoff essaie fuhrparkRepository.fahrzeugDokumentLoeschen depuis « Fahrzeugpostfach » : refusé."
   },
   {
    "id": "2026-11-30|k10-verwaltung-monat#deckung",

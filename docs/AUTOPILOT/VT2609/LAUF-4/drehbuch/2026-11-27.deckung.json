@@ -59,6 +59,31 @@
    "text": "Projektmanager ouvre l'écran « Mein Konto » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-11-27|k10-mitarbeiter-refus-plan-zeitbefundrepository-istsetzen#deckung",
+   "tag": "2026-11-27",
+   "uhr": "2026-11-27T08:48",
+   "akteur": {
+    "profil": "mitarbeiter",
+    "konto": "p-vt2609-m01"
+   },
+   "quelle": "deckung",
+   "herkunft": "releve/mitarbeiter.json#menue/plan/verweigert",
+   "tor": "zeitbefundRepository.istSetzen",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Nur-Ansicht, im Namen des Mitarbeiters wird hier nichts gespeichert. (MA_ANSICHT_SPERRWORT, src/lib/roles.js:786, drapeau nurLesen posé à src/legacy/App.jsx:19075) ; garde : src/legacy/App.jsx:19986 et bouton Zeiten erfassen :20487"
+   },
+   "deckt": [
+    "ma-tab:plan",
+    "tor:zeitbefundRepository.istSetzen"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Mitarbeiter essaie zeitbefundRepository.istSetzen depuis « Plan » : refusé."
+  },
+  {
    "id": "2026-11-27|k10-verwaltung-abweichungen#deckung",
    "tag": "2026-11-27",
    "uhr": "2026-11-27T09:06",
@@ -230,6 +255,31 @@
    "text": "Qualitätsmanagement ouvre l'écran « Dokumente & Scheine » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-11-27|k10-mitarbeiter-refus-antr-kraftstoffrepository-belegeinreichen#deckung",
+   "tag": "2026-11-27",
+   "uhr": "2026-11-27T10:54",
+   "akteur": {
+    "profil": "mitarbeiter",
+    "konto": "p-vt2609-m01"
+   },
+   "quelle": "deckung",
+   "herkunft": "releve/mitarbeiter.json#menue/antr/verweigert",
+   "tor": "kraftstoffRepository.belegEinreichen",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Nur-Ansicht, im Namen des Mitarbeiters wird hier nichts gespeichert. (MA_ANSICHT_SPERRWORT, src/lib/roles.js:786, drapeau nurLesen posé à src/legacy/App.jsx:19075) ; garde : « Beleg fehlt » sans upload src/modules/kraftstoff/components/MeineAnfragen.jsx:414"
+   },
+   "deckt": [
+    "ma-tab:antr",
+    "tor:kraftstoffRepository.belegEinreichen"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Mitarbeiter essaie kraftstoffRepository.belegEinreichen depuis « Anträge » : refusé."
+  },
+  {
    "id": "2026-11-27|k10-fahrgemeinschaft-monat#deckung",
    "tag": "2026-11-27",
    "uhr": "2026-11-27T11:12",
@@ -256,6 +306,31 @@
    ],
    "kontrollen": [],
    "text": "Fahrgemeinschaft ouvre l'écran « Monat & Statistik » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-11-27|k10-lohn-refus-unbest-rueckrepository-erfassen#deckung",
+   "tag": "2026-11-27",
+   "uhr": "2026-11-27T11:30",
+   "akteur": {
+    "profil": "lohn",
+    "konto": "p-rolle-lohn"
+   },
+   "quelle": "deckung",
+   "herkunft": "releve/lohn.json#menue/unbest/verweigert",
+   "tor": "rueckRepository.erfassen",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Lohnbuchhaltung“ darf im Bereich „Bestätigungen (stellvertretend)“ nicht schreiben"
+   },
+   "deckt": [
+    "ansicht:unbest",
+    "tor:rueckRepository.erfassen"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Lohnbuchhaltung essaie rueckRepository.erfassen depuis « Bestätigungen » : refusé."
   },
   {
    "id": "2026-11-27|k10-teamleiter-antr#deckung",
@@ -370,6 +445,31 @@
    "text": "Statistiker ouvre l'écran « Wirtschaft » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-11-27|k10-material-refus-abweichungen-nichtkonformitaetenrepository-sofortmass#deckung",
+   "tag": "2026-11-27",
+   "uhr": "2026-11-27T13:36",
+   "akteur": {
+    "profil": "material",
+    "konto": "p-rolle-material"
+   },
+   "quelle": "deckung",
+   "herkunft": "releve/material.json#menue/abweichungen/verweigert",
+   "tor": "nichtkonformitaetenRepository.sofortmassnahme",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Materialwirtschaft“ darf im Bereich „Nichtkonformitäten bewerten & Maßnahmen (QM-Register)“ nicht schreiben"
+   },
+   "deckt": [
+    "ansicht:abweichungen",
+    "tor:nichtkonformitaetenRepository.sofortmassnahme"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Materialwirtschaft essaie nichtkonformitaetenRepository.sofortmassnahme depuis « Abweichungen & Maßnahmen » : refusé."
+  },
+  {
    "id": "2026-11-27|k10-einsatzleiter-notation#deckung",
    "tag": "2026-11-27",
    "uhr": "2026-11-27T13:54",
@@ -480,6 +580,31 @@
    ],
    "kontrollen": [],
    "text": "LN-Management ouvre l'écran « Mitteilungen » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-11-27|k10-kraftstoff-refus-fzzuord-fuhrparkrepository-fahrzeugdokumentanleg#deckung",
+   "tag": "2026-11-27",
+   "uhr": "2026-11-27T15:42",
+   "akteur": {
+    "profil": "kraftstoff",
+    "konto": "p-rolle-kraftstoff"
+   },
+   "quelle": "deckung",
+   "herkunft": "releve/kraftstoff.json#menue/fzzuord/verweigert",
+   "tor": "fuhrparkRepository.fahrzeugDokumentAnlegen",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Kraftstoff“ darf im Bereich „Fuhrpark“ nicht schreiben"
+   },
+   "deckt": [
+    "ansicht:fzzuord",
+    "tor:fuhrparkRepository.fahrzeugDokumentAnlegen"
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "text": "Kraftstoff essaie fuhrparkRepository.fahrzeugDokumentAnlegen depuis « Auto ↔ Mitarbeiter » : refusé."
   },
   {
    "id": "2026-11-27|k10-einsatzleiter-showroom#deckung",
