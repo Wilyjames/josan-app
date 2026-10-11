@@ -77,16 +77,28 @@ const ALLE = [...LOHN, ...MA, ...EL];
 const id = (familie, objet) => ALLE.find((g) => g.id.includes(`|${familie}|${objet}`)).id;
 
 const PASS_ECRAN = (gid, extra = {}) => ({ id: gid, tag: TAG, statut: "PASS", grund: "", lu: { zeile: "ok" }, assertions: [{ ok: true, phrase: "ok" }], ...extra });
-const PASS_BANC = (gid, extra = {}) => ({ id: gid, tag: TAG, statut: "PASS", ergebnis: "ok", gelesen: [{ anker: "x", wert: "1" }], ...extra });
+// La ligne du banc au format du joueur du lot K2 (scripts/v10/lauf4/banc/spieler.mjs) :
+// verdict, motif, ergebnis { erwartet, erhalten }, kontrollen, lesen, werte.
+const PASS_BANC = (gid, extra = {}) => ({
+  id: gid, tag: TAG, welt: "MEM", verdict: "PASS", motif: "vert",
+  ergebnis: { erwartet: "ok", erhalten: "ok", motif: null, art: "ok" },
+  kontrollen: [{ kontrolle: "GOOD ACTOR", verdict: "PASS", stand: "gruen", motif: "accepté" }],
+  lesen: [{ profil: "einsatzleiter", schirm: "wochenplan", anker: "wp-zeile", gelesen: { wert: "1" }, ok: true }],
+  werte: [], ...extra,
+});
 
 // Le banc : tout vert sauf le geste « ohne » (aucune ligne) et le Vorschuss
 // du Mitarbeiter (non jouable). Le geste « c2 » est rejoué : rouge puis vert.
 const BANC = [
   ...LOHN.filter((g) => !g.id.endsWith("|ohne")).map((g) => PASS_BANC(g.id)),
-  { id: id("monat-sperre", "c2"), statut: "FAIL", grund: "premier essai", ergebnis: "refus" },
+  { id: id("monat-sperre", "c2"), verdict: "FAIL", motif: "premier essai", ergebnis: { erwartet: "ok", erhalten: "refus" } },
   PASS_BANC(id("monat-sperre", "c2")),
   PASS_BANC(id("schicht-bestaetigen", "M03")),
-  ...EL.map((g) => PASS_BANC(g.id)),
+  PASS_BANC(EL[0].id),
+  PASS_BANC(EL[1].id, {
+    motif: "vert ; contrôles non jouables au banc : STALE VERSION/CAS",
+    kontrollen: [{ kontrolle: "GOOD ACTOR", verdict: "PASS" }, { kontrolle: "STALE VERSION/CAS", verdict: "NICHT_SPIELBAR" }],
+  }),
   { art: "orakel", tag: TAG, geprueft: 40, gleich: 40 },
   { id: "geste-fantome", statut: "PASS", gelesen: [1] },
 ];
@@ -178,7 +190,7 @@ describe("LAUF 4 · bilan (Wortlaut 545)", () => {
   it("① chaque classe du comparateur est comptée juste, la classe mal écrite à part", () => {
     const z = zaehlen(MODELL, [TAG]);
     expect(KLASSEN).toEqual(["PASS", "A", "B", "C", "I", "M"]);
-    expect(z.klassen).toEqual({ PASS: 3, A: 1, B: 1, C: 2, I: 1, M: 1, "?": 1 });
+    expect(z.klassen).toEqual({ PASS: 3, A: 1, B: 1, C: 2, I: 1, M: 1, OFFEN: 0, "?": 1 });
     expect(z.defauts.map((d) => d.klasse).sort()).toEqual(["A", "B", "C", "C"]);
     // la cause manquante se dit, elle n'est pas inventée
     const c2 = z.ecarts.find((e) => e.id === id("monat-sperre", "c2"));
@@ -385,6 +397,81 @@ describe("LAUF 4 · bilan (Wortlaut 545)", () => {
       expect(md).toMatch(/1 exclusion attend la signature de Wilfrid/i);
       // sans plan, le nombre de maillons attendus se dit inconnu
       expect(bilanLaufMd(MODELL)).toMatch(/nombre de maillons attendus inconnu : plan de couverture absent/);
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  it("⑩ le format du lot K2 : verdicts MONDE, FEHLER et NICHT_SPIELBAR, lecture prouvée par lesen, OFFEN, contrôles et oracle", () => {
+    const T = "2026-11-26";
+    const dir = mkdtempSync(join(tmpdir(), "lauf4-bilan-k2-"));
+    try {
+      mkdirSync(join(dir, "drehbuch"));
+      const G = (profil, familie, objet, heure, extra = {}) => ({ ...geste({ tag: T, profil, familie, objet, heure }), ...extra });
+      const g1 = G("einsatzleiter", "schicht-setzen", "M02-B05", "06:10", { tor: "planungRepository.writeWeekZusammengefuehrt", kontrollen: ["GOOD ACTOR"] });
+      const g2 = G("einsatzleiter", "schicht-setzen", "M01-B05", "06:05", { tor: "planungRepository.writeWeekZusammengefuehrt", kontrollen: ["GOOD ACTOR", "AUDIT"] });
+      const g3 = G("lohn", "stunden-relesen", "M01", "20:00", { tor: null, lesen: [{ profil: "lohn", schirm: "buero", anker: "buero-erfassung-kalender" }],
+        erwartet: { ergebnis: "ok", werte: [{ was: "Stunden M01", wert: 4, orakel: "lohnMonat.m01.stunden" }] } });
+      const g4 = G("mitarbeiter", "schicht-bestaetigen", "M01", "12:30", { akteur: { profil: "mitarbeiter", konto: "p-vt2609-m01" } });
+      const g5 = G("mitarbeiter", "vorschuss-antrag", "M01", "12:40", { akteur: { profil: "mitarbeiter", konto: "p-vt2609-m01" }, banc: { spielbar: false, motif: "porte à nommer" } });
+      const g6 = G("gf", "vorschuss-entscheiden", "M12", "09:30", { tor: "sonstigeAntraegeRepository.antragBearbeiten" });
+      writeFileSync(join(dir, "drehbuch", `${T}.v3.json`), JSON.stringify({ tag: T, quelle: "v3", gesten: [g1, g2, g3, g4, g5, g6] }));
+      // Les lignes telles que banc/spieler.mjs les écrit (raccourcies).
+      const kopf = (g) => ({ id: g.id, tag: T, uhr: g.uhr, quelle: "v3", tor: g.tor, akteur: g.akteur, kette: null, glied: null, welt: "MEM", pfad: { planung: "kv", meldungen: "demo" } });
+      writeFileSync(join(dir, `BEWEIS-BANC-${T}.jsonl`), [
+        { ...kopf(g1), verdict: "PASS", motif: "vert", aufruf: { modus: "adaptateur" }, ergebnis: { erwartet: "ok", erhalten: "ok", motif: null, art: "ok" },
+          kontrollen: [{ kontrolle: "GOOD ACTOR", verdict: "PASS", stand: "gruen", motif: "accepté pour einsatzleiter" }],
+          lesen: [{ profil: "einsatzleiter", schirm: "wochenplan", anker: "wochenplan.zeile", gelesen: { wert: "06:00-18:00" }, ok: true }], werte: [], dauer_ms: 15 },
+        { ...kopf(g2), verdict: "FAIL", motif: "contrôle(s) en échec : AUDIT (aucune ligne d'acte)", ergebnis: { erwartet: "ok", erhalten: "ok" },
+          kontrollen: [{ kontrolle: "GOOD ACTOR", verdict: "PASS" }, { kontrolle: "AUDIT", verdict: "FAIL", motif: "aucune ligne d'acte" }], lesen: [], werte: [] },
+        { ...kopf(g3), verdict: "PASS", motif: "vert", aufruf: null, ergebnis: null, kontrollen: [],
+          lesen: [{ profil: "lohn", schirm: "buero", anker: "buero-erfassung-kalender", soll: { wert: 4 }, gelesen: { wert: 4 }, ok: true }], werte: [] },
+        { ...kopf(g4), verdict: "MONDE", motif: "la semaine 23.11-29.11.26 n'existe pas au plan", dauer_ms: 2 },
+        { ...kopf(g5), verdict: "NICHT_SPIELBAR", motif: "porte à nommer", dauer_ms: 0 },
+        { ...kopf(g6), verdict: "FEHLER", motif: "porte introuvable : sonstigeAntraegeRepository.antragBearbeiten", dauer_ms: 1 },
+      ].map((l) => JSON.stringify(l)).join("\n") + "\n");
+      // Le comparateur tel que vergleich.mjs l'écrit.
+      const orakel = (werte = []) => ({ ergebnis: "ok", werte });
+      writeFileSync(join(dir, `VERGLEICH-${T}.json`), JSON.stringify({
+        tag: T, erzeugt: "2026-10-11T19:00:00.000Z", quellen: {}, klassen: { PASS: "Oracle, banc et écran égaux" },
+        summe: { PASS: 0, A: 1, B: 0, C: 0, I: 1, M: 1, OFFEN: 3 }, offen: 3, ohneGeste: [],
+        gesten: [
+          { id: g1.id, klasse: null, stand: "OFFEN", motif: "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran", fehlt: "ecran", banc: { verdict: "PASS" }, ecran: null, orakel: orakel() },
+          { id: g2.id, klasse: "A", stand: "A", motif: "le banc juge le geste FAIL : contrôle(s) en échec : AUDIT (aucune ligne d'acte)", banc: { verdict: "FAIL" }, ecran: null, orakel: orakel() },
+          { id: g3.id, klasse: null, stand: "OFFEN", motif: "pas de ligne à l'écran", fehlt: "ecran", banc: { verdict: "PASS" }, ecran: null,
+            orakel: orakel([{ was: "Stunden M01", wert: 4, orakel: "lohnMonat.m01.stunden", orakelGefunden: true, orakelWert: 4, soll: 4 }]) },
+          { id: g4.id, klasse: "M", stand: "M", motif: "le monde ne porte pas l'objet du geste : la semaine 23.11-29.11.26 n'existe pas au plan", banc: { verdict: "MONDE" }, ecran: null, orakel: orakel() },
+          { id: g5.id, klasse: null, stand: "OFFEN", motif: "le banc ne sait pas jouer ce geste : porte à nommer", fehlt: "banc", banc: { verdict: "NICHT_SPIELBAR" }, ecran: null, orakel: orakel() },
+          { id: g6.id, klasse: "I", stand: "I", motif: "l'outil du banc n'a pas pu jouer le geste : porte introuvable", banc: { verdict: "FEHLER" }, ecran: null, orakel: orakel() },
+        ],
+      }));
+      const m = bilanRechnen(liesQuellen({ dir }));
+      const st = Object.fromEntries(m.eintraege.map((e) => [e.g.id, e.banc.statut]));
+      expect(st).toEqual({ [g1.id]: "PASS", [g2.id]: "FAIL", [g3.id]: "PASS", [g4.id]: "MONDE", [g5.id]: "NICHT_SPIELBAR", [g6.id]: "FEHLER" });
+      const z = zaehlen(m, [T]);
+      // NICHT_SPIELBAR n'est pas joué ; MONDE et FEHLER sont joués et ne sont pas verts
+      expect(z.banc.joues).toBe(5);
+      expect(z.banc.PASS).toBe(2);
+      expect(z.kontrollen.banc).toEqual({ essayes: 3, PASS: 2, FAIL: 1, NICHT_SPIELBAR: 0, autres: 0 });
+      expect(z.kontrollen.ecran).toBeNull();
+      // OFFEN n'est ni une classe inconnue ni un PASS, ni un écart
+      expect(z.klassen).toEqual({ PASS: 0, A: 1, B: 0, C: 0, I: 1, M: 1, OFFEN: 3, "?": 0 });
+      expect(z.ecarts.map((e) => e.klasse).sort()).toEqual(["A", "I", "M"]);
+      expect(z.defauts).toHaveLength(1);
+      expect(z.juste).toBe(0);
+      // l'oracle tiré des entrées : au banc, un geste cite l'oracle et l'égale ; à l'écran, pas encore jugé
+      expect(m.proTag[T].orakel.banc).toMatchObject({ geprueft: 1, gleich: 1, geschlossen: true });
+      const md = bilanTagMd(m, T);
+      expect(prosaFehler(md)).toEqual([]);
+      expect(md).toMatch(/1 en échec de l'outil, 1 sans l'objet du monde/);
+      expect(md).toMatch(/contrôles du Gate Sweep : 3 essayés, 2 verts, 1 rouge, 0 non jouable/);
+      expect(md).toMatch(/PASS 0, A 1, B 0, C 0, I 1, M 1, OFFEN 3\./);
+      expect(md).toMatch(/\| OFFEN \| 3 \|/);
+      expect(md).toMatch(/3 gestes restent OFFEN : 1 sans le banc, 2 sans l'écran/);
+      expect(md).toMatch(/monde sans l'objet : la semaine 23\.11-29\.11\.26 n'existe pas au plan/);
+      expect(md).toMatch(/OFFEN, il manque le banc/);
+      expect(md).toMatch(/Oracle du soir au banc : 1 sur 1 \(100 %\), fermé/);
+      expect(md).not.toMatch(/classe inconnue/);
     } finally {
       rmSync(dir, { recursive: true, force: true });
     }

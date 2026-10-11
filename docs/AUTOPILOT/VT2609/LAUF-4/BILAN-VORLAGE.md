@@ -19,23 +19,28 @@ Les documents s'écrivent sous `docs/AUTOPILOT/VT2609/LAUF-4/`. L'outil ne joue 
 ## 2. Les règles de lecture
 
 1. **Un geste sans preuve n'est jamais vert.** Sans ligne de preuve, un geste est « non joué », ou « non jouable » s'il le déclare (`banc.spielbar` ou `ecran.spielbar` à `false`, avec son motif). Il n'entre jamais dans les verts.
-2. **Un PASS doit porter sa preuve.** Une ligne PASS qui ne porte aucun des champs de preuve (`lu`, `gelesen`, `werte`, `messung`, `beweis`, `be`, `anker`, `ergebnis`, `assertions`, `kontrollen`) est un « vert sans preuve ». Une ligne PASS dont une assertion dit `ok: false` est un rouge (« vert contredit »).
+2. **Un PASS doit porter sa preuve.** Une ligne PASS qui ne porte aucun des champs de preuve (`lu`, `gelesen`, `lesen`, `werte`, `messung`, `beweis`, `be`, `anker`, `ergebnis`, `basis`, `assertions`, `kontrollen`) est un « vert sans preuve ». Une lecture du banc du lot K2 (`tor` nul, `ergebnis` nul) se prouve par sa liste `lesen`. Une ligne PASS dont une assertion dit `ok: false` est un rouge (« vert contredit »).
 3. **Le dernier verdict gagne.** Un geste rejoué garde la dernière ligne écrite. Les lignes d'un même geste qui diffèrent par `rezept`, `spieler`, `kontrolle`, `weg` ou `essai` (par exemple les deux essais du mauvais acteur, par l'interface et par la base) sont jugées chacune ; le verdict du geste est le pire des deux.
 4. **Un inconnu se dit inconnu, jamais zéro.** Un jour sans comparateur rend « inconnu » pour les justes et pour chaque classe ; un jour sans mesure de volume rend « inconnu » ; un registre absent le dit en toutes lettres.
 5. **Juste veut dire trois fois égal.** Un geste est juste quand il est vert au banc, vert à l'écran, et que le comparateur le classe PASS. Un PASS du comparateur sur un geste qui n'a pas ses deux preuves vertes n'est pas compté juste ; il est nommé.
 6. **Une classe A, B ou C est un défaut de l'app** (§4.3), même quand un des deux côtés dit vrai. Les classes I et M sont l'outil et le monde.
+7. **OFFEN n'est ni une classe ni un PASS.** Le comparateur du lot K2 laisse `klasse` à null et écrit `stand: "OFFEN"` avec `fehlt` (banc ou ecran) quand un témoin manque encore. Le bilan le compte à part, dit le côté qui manque, et ne le compte jamais juste ni comme un écart.
 
 Le verdict d'un côté, du pire au meilleur :
+
+Le statut se lit dans `statut`, `status` ou `verdict` (le banc du lot K2 écrit `verdict`), sinon dans `ok` en booléen.
 
 | Statut lu | Mot du bilan | Compté joué | Compté vert |
 |---|---|---|---|
 | FAIL, ou un PASS contredit | rouge | oui | non |
+| FEHLER (le banc de K2 n'a pas pu jouer le geste) | outil en échec | oui | non |
 | BLOCKED | bloqué | oui | non |
+| MONDE (le banc de K2 : le monde ne porte pas l'objet) | monde sans l'objet | oui | non |
 | PASS sans champ de preuve | vert sans preuve | oui | non |
 | OHNE, ou un statut illisible | sans verdict | oui | non |
 | FREI | libre, sans verdict | oui | non |
 | SKIP | sauté | non | non |
-| aucune ligne, le geste se déclare non jouable | non jouable | non | non |
+| NICHT_SPIELBAR écrit par le banc, ou aucune ligne et le geste se déclare non jouable | non jouable | non | non |
 | aucune ligne | non joué | non | non |
 | PASS avec sa preuve | vert | oui | oui |
 
@@ -44,9 +49,9 @@ Le verdict d'un côté, du pire au meilleur :
 | Source | Lot | Ce que le bilan en relit | Si elle manque |
 |---|---|---|---|
 | `drehbuch/<jour>.<quelle>.json` | K5 à K8, K10, K4 | les gestes, par `liesDrehbuch` de `geste-schema.mjs` : `id`, `tag`, `uhr`, `akteur`, `quelle`, `tor`, `text`, `kette` et `glied`, `liens`, `nach`, `herkunft`, `aufgabe`, `deckt`, `banc` et `ecran` | aucun geste : le bilan le dit ; une faute de schéma est un point qui bloque |
-| `BEWEIS-BANC-<jour>.jsonl` | K2 | une ligne par geste joué : `id` (ou `geste`), `statut` (PASS, FAIL, BLOCKED, OHNE, SKIP ; ou `ok` en booléen), `grund`, et au moins un champ de preuve (`gelesen`, `ergebnis`, `werte`, `kontrollen`…) ; une ligne `art: "orakel"` porte le jugement du soir, `geprueft` et `gleich` | chaque geste du jour est « non joué » au banc |
+| `BEWEIS-BANC-<jour>.jsonl` | K2 | la ligne de `banc/spieler.mjs`, une par geste : `id`, `verdict` (PASS, FAIL, FEHLER, MONDE, NICHT_SPIELBAR), `motif`, `ergebnis` (`erwartet`, `erhalten`), `kontrollen` (`kontrolle`, `verdict` PASS, FAIL ou NICHT_SPIELBAR), `lesen`, `werte` ; les contrôles du Gate Sweep sont comptés depuis `kontrollen` ; une ligne `art: "orakel"` (`geprueft`, `gleich`), si le banc en écrit un jour, prime pour l'oracle du soir | chaque geste du jour est « non joué » au banc ; contrôles inconnus |
 | `BEWEIS-<jour>.jsonl` | K9 | le format du LAUF 2 : `id`, `statut`, `grund`, `spieler`, `rezept`, `lu`, `assertions`, `be` ; une ligne `art: "orakel"` aux jalons | chaque geste du jour est « non joué » à l'écran |
-| `VERGLEICH-<jour>.json` | K2 | `{ tag, gesten: [ { id, klasse, ursache, richtung?, offen? } ], orakel?: { banc, ecran } }` ; la liste peut aussi s'appeler `eintraege`, ou être la racine ; `klasse` vaut PASS, A, B, C, I ou M ; `ursache` dit la cause, `richtung` le sens d'un C (« le serveur laisse passer » ou « refuse à tort ») | justes et classes inconnus pour ce jour |
+| `VERGLEICH-<jour>.json` | K2 | la forme de `vergleich.mjs` : `{ tag, summe, gesten: [ { id, klasse, stand, motif, fehlt?, banc: { verdict }, ecran, orakel: { ergebnis, werte } } ] }` ; `klasse` vaut PASS, A, B, C, I ou M, ou null avec `stand: "OFFEN"` ; `motif` dit la cause (et le sens d'un C) ; l'oracle du jour se tire des entrées dont une valeur cite un chemin d'oracle (`orakel.werte[].orakel`) : au banc, jugées si le banc a joué, égales si non classées A ; à l'écran, jugées si classées PASS, B ou C, égales si PASS. Un bloc `orakel: { banc, ecran }` à la racine, s'il existe, prime ; `ursache`, `richtung` et une liste à la racine sont aussi lus | justes, classes et oracle inconnus pour ce jour |
 | `VOLUMEN-<jour>.json` | M2, la fenêtre de jeu | la forme du LAUF 3 (`tag.mjs`) : `debut.octets_total` et `fin.octets_total`, ou `erreur` | volume inconnu, « non mesuré » |
 | `DECKUNG-PLAN-LAUF-4.json` | K11 | la forme de `deckung-plan.mjs` version 4 : `resume`, `familien` (`gesamt`, `ausgeschlossen`, `banc`, `ecran`, `beide`, `trous` par famille), `fehlendeQuellen`, `trous.gesamt` et `trous.parFamille`, `ausschluesse.angewendet` et `ausschluesse.nichtAngewendet` (chacune avec `id`, `motif`, `signiert`), `ketten[].maillons` (le nombre de maillons attendus de chaque chaîne), `nichtZuDecken` ; une exclusion signée de clef « profil-modul:<profil>\|<vue> » marque sa case « exclu » dans la matrice | éléments sans geste et maillons attendus inconnus |
 | `LIENS-LAUF-4.json` | K1 | `{ liens: [ { id, von, nach, gestrichen?, preuve? } ] }` ; `von` et `nach` nomment leur module (`modul`) ; un lien `gestrichen` est rayé et ne compte pas | nombre de liens attendus inconnu ; seuls les liens que les gestes nomment paraissent |
@@ -67,7 +72,7 @@ Une case de la matrice, un maillon de chaîne, une tâche de métier et un lien 
 | État | Quand |
 |---|---|
 | vert | chaque geste est vert au banc et à l'écran, et le comparateur n'a aucun écart sur eux |
-| rouge | un geste est rouge, bloqué, vert sans preuve ou sans verdict d'un côté, ou le comparateur a un écart sur lui |
+| rouge | un geste est rouge, bloqué, en échec de l'outil, sans l'objet du monde, vert sans preuve ou sans verdict d'un côté, ou le comparateur a un écart sur lui (OFFEN n'est pas un écart) |
 | banc seul | chaque geste est vert au banc, l'écran n'a pas encore tout joué |
 | en cours | une partie est jouée |
 | non joué | des gestes existent, aucune preuve verte |
@@ -79,7 +84,7 @@ Une chaîne est verte quand chacun de ses maillons l'est ; un maillon sans geste
 
 ## 5. La forme du bilan d'un jour, `BILAN-<jour>.md`
 
-1. **Ce que Wilfrid doit savoir, en dix lignes numérotées** : combien joué ; le banc ; l'écran ; combien juste ; le comparateur par classe ; les défauts de l'app trouvés (A, B, C) avec les deux premiers et leur cause ; les profils qui ont joué et ceux qui n'ont rien ; les chaînes et les liens ; l'oracle du soir et le volume écrit ; ce qui bloque.
+1. **Ce que Wilfrid doit savoir, en dix lignes numérotées** : combien joué ; le banc et ses contrôles du Gate Sweep ; l'écran et les siens ; combien juste ; le comparateur par classe ; les défauts de l'app trouvés (A, B, C) avec les deux premiers et leur cause ; les profils qui ont joué et ceux qui n'ont rien ; les chaînes et les liens ; l'oracle du soir et le volume écrit ; ce qui bloque.
 2. **La journée de chaque profil**, d'un bloc, dans l'ordre où le joueur joue le jour (l'heure, puis `nach`, puis le rang de la source, comme `ecran/tagesplan.mjs`) : l'heure, le geste, la porte, le verdict au banc, le verdict à l'écran, la classe du comparateur avec sa cause. Chaque Mitarbeiter a sa journée sous son compte (M01 à M15).
 3. **La matrice profil par module** du jour, avec ses seules cases jouées.
 4. **Les chaînes T1 à T17**, maillon par maillon.
@@ -102,13 +107,13 @@ Les mêmes dix lignes de tête, sur les 21 jours ; puis les trois semaines de ch
 
 ## 8. Un exemple
 
-Les dix lignes de tête du bilan d'un jour, rendues par le banc sur ses exemples (douze gestes, une entrée de chaque classe au comparateur) :
+Les dix lignes de tête du bilan d'un jour, rendues par le banc sur ses exemples (douze gestes, des preuves de banc au format du lot K2, une entrée de chaque classe au comparateur) :
 
 1. Joué : 12 gestes au Drehbuch sur 1 jour, 10 joués au banc et 10 à l'écran.
-2. Au banc : 10 joués sur 12, 10 verts (83,3 %), 0 rouge, 0 bloqué, 0 sans verdict, 0 vert sans preuve ; 1 non joué, 0 sauté et 1 non jouable.
-3. À l'écran : 10 joués sur 12, 5 verts (41,7 %), 2 rouges, 1 bloqué, 1 sans verdict, 1 vert sans preuve ; 2 non joués, 0 sauté et 0 non jouable.
+2. Au banc : 10 joués sur 12, 10 verts (83,3 %), 0 rouge, 0 bloqué, 0 en échec de l'outil, 0 sans l'objet du monde, 0 sans verdict, 0 vert sans preuve ; 1 non joué, 0 sauté et 1 non jouable ; contrôles du Gate Sweep : 11 essayés, 10 verts, 0 rouge, 1 non jouable.
+3. À l'écran : 10 joués sur 12, 5 verts (41,7 %), 2 rouges, 1 bloqué, 0 en échec de l'outil, 0 sans l'objet du monde, 1 sans verdict, 1 vert sans preuve ; 2 non joués, 0 sauté et 0 non jouable ; contrôles du Gate Sweep : inconnu.
 4. Juste (oracle, banc et écran égaux, deux preuves vertes) : 2 sur 12 gestes comparés (16,7 %).
-5. Le comparateur par classe : PASS 3, A 1, B 1, C 2, I 1, M 1, classe inconnue 1.
+5. Le comparateur par classe : PASS 3, A 1, B 1, C 2, I 1, M 1, OFFEN 0, classe inconnue 1.
 6. Défauts de l'app trouvés (classes A, B et C) : 4 ; A sur `lohn|abzug|a` (le moteur compte le Lohnabzug deux fois) ; B sur `lohn|zuschlag|b` (l'écran lit le chemin KV, pas la table) ; et 2 autres au §6.
 7. Profils : 3 profils ont joué (chaque Mitarbeiter sous son compte), dont 0 entièrement vert au banc et à l'écran ; sans aucun geste : master, gf, teamleiter, verwaltung, material, fuhrpark, kraftstoff, unterkunft, fahrgemeinschaft, statistiker, lnb, projektmanager, qm.
 8. Chaînes : 1 verte sur 17 (3 portent au moins un geste) ; liens : 1 joué des deux côtés, 1 ouvert.

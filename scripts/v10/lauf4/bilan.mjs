@@ -56,6 +56,9 @@ export const KLASSEN_SINN = Object.freeze({
   I: "l'outil : la recette n'a pas pu lire, cause nommée",
   M: "le monde ne porte pas l'objet",
 });
+/** L'état du comparateur quand un témoin manque encore : ni une classe, ni un PASS. */
+export const OFFEN = "OFFEN";
+
 /** Une classe A, B ou C est un défaut de l'app (§4.3), même quand un côté dit vrai. */
 export const DEFAUT_APP = Object.freeze(["A", "B", "C"]);
 
@@ -85,14 +88,16 @@ export const KETTEN = Object.freeze({
 
 /** Le verdict d'un côté (banc ou écran), du pire au meilleur. */
 export const STATUTS = Object.freeze({
-  FAIL: { rang: 8, mot: "rouge" },
-  BLOCKED: { rang: 7, mot: "bloqué" },
-  SANS_PREUVE: { rang: 6, mot: "vert sans preuve" },
-  OHNE: { rang: 5, mot: "sans verdict" },
-  FREI: { rang: 4.5, mot: "libre, sans verdict" },
-  SKIP: { rang: 4, mot: "sauté" },
-  NICHT_SPIELBAR: { rang: 3, mot: "non jouable" },
-  NICHT_GESPIELT: { rang: 2, mot: "non joué" },
+  FAIL: { rang: 12, mot: "rouge" },
+  FEHLER: { rang: 11, mot: "outil en échec" },          // le joueur du banc (K2) n'a pas pu jouer le geste
+  BLOCKED: { rang: 10, mot: "bloqué" },
+  MONDE: { rang: 9, mot: "monde sans l'objet" },        // le banc (K2) : le monde ne porte pas l'objet du geste
+  SANS_PREUVE: { rang: 8, mot: "vert sans preuve" },
+  OHNE: { rang: 7, mot: "sans verdict" },
+  FREI: { rang: 6, mot: "libre, sans verdict" },
+  SKIP: { rang: 5, mot: "sauté" },
+  NICHT_SPIELBAR: { rang: 4, mot: "non jouable" },
+  NICHT_GESPIELT: { rang: 3, mot: "non joué" },
   PASS: { rang: 1, mot: "vert" },
 });
 
@@ -221,6 +226,9 @@ const STATUT_MOTS = {
   BLOCKED: "BLOCKED", BLOQUE: "BLOCKED", BLOCKIERT: "BLOCKED",
   OHNE: "OHNE", FREI: "FREI",
   SKIP: "SKIP", SKIPPED: "SKIP", SAUTE: "SKIP", "SAUTÉ": "SKIP",
+  // Le joueur du banc du lot K2 (banc/spieler.mjs) écrit `verdict` : PASS,
+  // FAIL, FEHLER (l'outil), MONDE (le monde) ou NICHT_SPIELBAR.
+  FEHLER: "FEHLER", MONDE: "MONDE", WELT: "MONDE", NICHT_SPIELBAR: "NICHT_SPIELBAR",
 };
 
 function statutDerZeile(l) {
@@ -231,7 +239,7 @@ function statutDerZeile(l) {
 
 /** Les champs qui portent une preuve dans une ligne (au banc ou à l'écran). */
 export const BEWEIS_FELDER = Object.freeze([
-  "lu", "gelesen", "werte", "messung", "beweis", "be", "anker", "ergebnis", "assertions", "kontrollen",
+  "lu", "gelesen", "lesen", "werte", "messung", "beweis", "be", "anker", "ergebnis", "basis", "assertions", "kontrollen",
 ]);
 
 function beweisDerZeile(l) {
@@ -287,9 +295,60 @@ function orakelNorm(o) {
   const geprueft = o.geprueft ?? o.werte ?? o.total ?? o.gesamt ?? null;
   const gleich = o.gleich ?? o.ok ?? o.juste ?? o.pass ?? null;
   const geschlossen = o.geschlossen ?? o.ferme ?? null;
-  if (typeof geprueft === "number" && typeof gleich === "number") return { geprueft, gleich, geschlossen: geschlossen ?? gleich === geprueft };
+  if (typeof geprueft === "number" && typeof gleich === "number") {
+    // Rien à juger n'est ni fermé ni ouvert : aucune valeur ne cite l'oracle.
+    if (geprueft === 0) return { geprueft: 0, gleich: 0, geschlossen: null };
+    return { geprueft, gleich, geschlossen: geschlossen ?? gleich === geprueft };
+  }
   if (typeof geschlossen === "boolean") return { geprueft: null, gleich: null, geschlossen };
   return null;
+}
+
+/**
+ * L'oracle d'un jour, tiré des entrées du comparateur du lot K2 : chaque
+ * entrée porte `orakel.werte` (les valeurs du geste, avec le chemin
+ * d'oracle qu'elles citent) et `banc.verdict`. Au banc, un geste qui cite
+ * l'oracle et que le banc a pu jouer (ni MONDE, ni FEHLER, ni NICHT_SPIELBAR)
+ * est jugé ; il est égal à l'oracle s'il n'est pas classé A. À l'écran, un
+ * geste classé PASS, B ou C est jugé ; il est égal s'il est PASS (un A
+ * s'arrête au banc, un I ou un M ne lit rien). Rend null si les entrées ne
+ * portent pas cette forme.
+ */
+export function orakelAusVergleich(eintraege) {
+  if (!Array.isArray(eintraege) || !eintraege.some((e) => e && e.orakel && typeof e.orakel === "object")) return null;
+  const zitiert = eintraege.filter((e) => e && e.orakel && Array.isArray(e.orakel.werte) && e.orakel.werte.some((w) => w && w.orakel));
+  const kl = (e) => klasseNorm(e);
+  const bancGeprueft = zitiert.filter((e) => e.banc && !["MONDE", "FEHLER", "NICHT_SPIELBAR"].includes(e.banc.verdict));
+  const ecranGeprueft = zitiert.filter((e) => ["PASS", "B", "C"].includes(kl(e)));
+  const z = zitiert.length;
+  return {
+    banc: { zitiert: z, geprueft: bancGeprueft.length, gleich: bancGeprueft.filter((e) => kl(e) !== "A").length, geschlossen: bancGeprueft.length ? bancGeprueft.every((e) => kl(e) !== "A") : null },
+    ecran: { zitiert: z, geprueft: ecranGeprueft.length, gleich: ecranGeprueft.filter((e) => kl(e) === "PASS").length, geschlossen: ecranGeprueft.length ? ecranGeprueft.every((e) => kl(e) === "PASS") : null },
+  };
+}
+
+/**
+ * Les contrôles du Gate Sweep joués avec un geste : la forme du banc du lot
+ * K2 (`kontrollen: [ { kontrolle, verdict } ]`, verdict PASS, FAIL ou
+ * NICHT_SPIELBAR). Rend null si aucune ligne ne porte de liste `kontrollen` :
+ * inconnu, pas zéro.
+ */
+export function kontrollenZaehlen(zeilen) {
+  if (!zeilen || !zeilen.length) return null;
+  const letzte = new Map();
+  for (const l of zeilen) letzte.set(unterSchluessel(l), l);
+  const mit = [...letzte.values()].filter((l) => Array.isArray(l.kontrollen));
+  if (!mit.length) return null;
+  const c = { essayes: 0, PASS: 0, FAIL: 0, NICHT_SPIELBAR: 0, autres: 0, rouges: [] };
+  for (const l of mit) for (const k of l.kontrollen) {
+    if (!k || typeof k !== "object") continue;
+    c.essayes++;
+    const v = String(k.verdict ?? k.statut ?? "").toUpperCase();
+    if (v === "PASS" || v === "FAIL" || v === "NICHT_SPIELBAR") c[v]++;
+    else c.autres++;
+    if (v === "FAIL") c.rouges.push(sauber(k.kontrolle || "contrôle sans nom"));
+  }
+  return c;
 }
 
 // ------------------------------------------------------------------
@@ -303,9 +362,17 @@ function vergleichEintraege(v) {
   return Array.isArray(arr) ? arr : null;
 }
 
+/**
+ * La classe d'une entrée du comparateur. Le comparateur du lot K2
+ * (vergleich.mjs) laisse `klasse` à null et écrit `stand: "OFFEN"` quand un
+ * des deux témoins manque encore (`fehlt` : banc ou ecran) : ce n'est ni une
+ * classe ni un PASS, c'est « OFFEN ».
+ */
 function klasseNorm(e) {
-  const k = String(e.klasse ?? e.classe ?? e.class ?? e.klass ?? "").trim().toUpperCase();
-  return KLASSEN.includes(k) ? k : "?";
+  const roh = e.klasse ?? e.classe ?? e.class ?? e.klass;
+  if ((roh === null || roh === undefined) && (String(e.stand ?? "").toUpperCase() === OFFEN || e.fehlt)) return OFFEN;
+  const k = String(roh ?? "").trim().toUpperCase();
+  return KLASSEN.includes(k) || k === OFFEN ? k : "?";
 }
 
 function ursacheNorm(e) {
@@ -502,12 +569,16 @@ export function bilanRechnen(q) {
         roh: String(e.klasse ?? e.classe ?? e.class ?? ""),
         ursache: ursacheNorm(e),
         richtung: e.richtung ?? e.sens ?? null,
+        fehlt: e.fehlt ?? null,
         offen: !(e.offen === false || /^(geschlossen|clos|ferme|fermé)$/i.test(String(e.status ?? ""))),
       })),
       orakel: v && v.inhalt && !Array.isArray(v.inhalt) ? v.inhalt.orakel || null : null,
     };
-    const orakelBanc = orakelNorm(banc.orakel[banc.orakel.length - 1]) || orakelNorm(vgl.orakel && vgl.orakel.banc);
-    const orakelEcran = orakelNorm(ecran.orakel[ecran.orakel.length - 1]) || orakelNorm(vgl.orakel && vgl.orakel.ecran);
+    // L'oracle : la ligne « orakel » d'une preuve, sinon le bloc `orakel` du
+    // comparateur, sinon ce que ses entrées disent geste par geste (forme K2).
+    const abgeleitet = orakelAusVergleich(eintraege);
+    const orakelBanc = orakelNorm(banc.orakel[banc.orakel.length - 1]) || orakelNorm(vgl.orakel && vgl.orakel.banc) || (abgeleitet && abgeleitet.banc);
+    const orakelEcran = orakelNorm(ecran.orakel[ecran.orakel.length - 1]) || orakelNorm(vgl.orakel && vgl.orakel.ecran) || (abgeleitet && abgeleitet.ecran);
     proTag[tag] = {
       banc, ecran, vgl,
       stand: {
@@ -528,6 +599,7 @@ export function bilanRechnen(q) {
     const t = proTag[g.tag];
     const banc = seitenUrteil(t.banc.parGeste.get(g.id), g, "banc");
     const ecran = seitenUrteil(t.ecran.parGeste.get(g.id), g, "ecran");
+    const kontrollen = { banc: kontrollenZaehlen(t.banc.parGeste.get(g.id)), ecran: kontrollenZaehlen(t.ecran.parGeste.get(g.id)) };
     const vgl = t.vgl.bekannt
       ? { bekannt: true, klassen: t.vgl.eintraege.filter((e) => e.id === g.id) }
       : { bekannt: false, klassen: [] };
@@ -536,7 +608,7 @@ export function bilanRechnen(q) {
     const juste = vgl.bekannt ? zweiVert && vglPass : null;
     return {
       g, tag: g.tag, uhr: g.uhr, profil: (g.akteur && g.akteur.profil) || "profil inconnu", schluessel: profilSchluessel(g),
-      rang: rang.get(g.id), faelle: faelleDesGestes(g, relevé, q.torModul), banc, ecran, vgl, zweiVert, juste,
+      rang: rang.get(g.id), faelle: faelleDesGestes(g, relevé, q.torModul), banc, ecran, kontrollen, vgl, zweiVert, juste,
       passSansPreuve: vglPass && !zweiVert,
     };
   });
@@ -570,19 +642,29 @@ export function zaehlen(modell, tage) {
   const ecran = seitenZaehlung(ein, "ecran");
   const vglTage = tage.filter((t) => modell.proTag[t].vgl.bekannt);
   const ohneVgl = tage.filter((t) => !modell.proTag[t].vgl.bekannt);
-  const klassen = Object.fromEntries([...KLASSEN, "?"].map((k) => [k, 0]));
+  const klassen = Object.fromEntries([...KLASSEN, OFFEN, "?"].map((k) => [k, 0]));
   const ecarts = [];
+  const offen = [];
   const idsDrehbuch = new Set(modell.eintraege.map((e) => e.g.id));
   for (const t of vglTage) for (const e of modell.proTag[t].vgl.eintraege) {
     klassen[e.klasse]++;
-    if (e.klasse !== "PASS") ecarts.push({ ...e, tag: t, imDrehbuch: idsDrehbuch.has(e.id) });
+    if (e.klasse === OFFEN) offen.push({ ...e, tag: t });
+    else if (e.klasse !== "PASS") ecarts.push({ ...e, tag: t, imDrehbuch: idsDrehbuch.has(e.id) });
   }
+  const kontrollen = (seite) => {
+    const l = ein.map((e) => e.kontrollen && e.kontrollen[seite]).filter(Boolean);
+    if (!l.length) return null;
+    return l.reduce((a, c) => ({ essayes: a.essayes + c.essayes, PASS: a.PASS + c.PASS, FAIL: a.FAIL + c.FAIL, NICHT_SPIELBAR: a.NICHT_SPIELBAR + c.NICHT_SPIELBAR, autres: a.autres + c.autres }),
+      { essayes: 0, PASS: 0, FAIL: 0, NICHT_SPIELBAR: 0, autres: 0 });
+  };
   const einMitVgl = ein.filter((e) => e.vgl.bekannt);
   const juste = vglTage.length ? einMitVgl.filter((e) => e.juste).length : null;
   return {
     tage, ein, banc, ecran, vglTage, ohneVgl,
     klassen: vglTage.length ? klassen : null,
     ecarts,
+    offen,
+    kontrollen: { banc: kontrollen("banc"), ecran: kontrollen("ecran") },
     defauts: ecarts.filter((e) => DEFAUT_APP.includes(e.klasse)),
     juste,
     justeSur: einMitVgl.length,
@@ -597,8 +679,9 @@ export function zaehlen(modell, tage) {
 
 function zelleZustand(liste) {
   if (!liste.length) return null;
-  const schlecht = (s) => ["FAIL", "BLOCKED", "SANS_PREUVE", "OHNE", "FREI"].includes(s);
-  const ecart = liste.some((e) => e.vgl.klassen.some((k) => k.klasse !== "PASS"));
+  const schlecht = (s) => ["FAIL", "FEHLER", "BLOCKED", "MONDE", "SANS_PREUVE", "OHNE", "FREI"].includes(s);
+  // OFFEN n'est pas un écart : un témoin manque, ce que les verdicts des deux côtés disent déjà.
+  const ecart = liste.some((e) => e.vgl.klassen.some((k) => k.klasse !== "PASS" && k.klasse !== OFFEN));
   if (ecart || liste.some((e) => schlecht(e.banc.statut) || schlecht(e.ecran.statut))) return "rouge";
   if (liste.every((e) => e.zweiVert)) return "vert";
   if (liste.every((e) => e.banc.statut === "PASS")) return "banc seul";
@@ -820,13 +903,18 @@ function blockaden(modell, z, tage) {
 
 function statutZelle(u) {
   const mot = STATUTS[u.statut].mot;
-  return u.statut === "PASS" || !u.grund ? mot : `${mot} : ${u.grund}`;
+  // Un PASS du banc de K2 dit « vert », ou « vert ; contrôles non jouables au banc : … » : la note reste.
+  if (u.statut === "PASS") return u.grund && u.grund !== "vert" ? (u.grund.startsWith("vert") ? u.grund : `vert : ${u.grund}`) : mot;
+  return !u.grund ? mot : `${mot} : ${u.grund}`;
 }
 
 function vglZelle(e) {
   if (!e.vgl.bekannt) return "inconnu";
   if (!e.vgl.klassen.length) return "non comparé";
-  return e.vgl.klassen.map((k) => (k.klasse === "?" ? `classe inconnue (${k.roh || "vide"})` : k.klasse === "PASS" ? "PASS" : `${k.klasse} : ${k.ursache || "cause non écrite"}`)).join(" ; ");
+  return e.vgl.klassen.map((k) => (k.klasse === "?" ? `classe inconnue (${k.roh || "vide"})`
+    : k.klasse === "PASS" ? "PASS"
+    : k.klasse === OFFEN ? `OFFEN${k.fehlt ? `, il manque ${k.fehlt === "banc" ? "le banc" : k.fehlt === "ecran" ? "l'écran" : sauber(k.fehlt)}` : ""}`
+    : `${k.klasse} : ${k.ursache || "cause non écrite"}`)).join(" ; ");
 }
 
 function kurzId(id) {
@@ -844,7 +932,7 @@ function prozent(n, sur) {
 
 function seiteSatz(c, total) {
   if (!total) return "aucun geste";
-  return `${pl(c.joues, "joué", "joués")} sur ${total}, ${pl(c.PASS, "vert", "verts")}${prozent(c.PASS, total)}, ${pl(c.FAIL, "rouge", "rouges")}, ${pl(c.BLOCKED, "bloqué", "bloqués")}, ${c.OHNE + c.FREI} sans verdict, ${pl(c.SANS_PREUVE, "vert sans preuve", "verts sans preuve")} ; ${pl(c.NICHT_GESPIELT, "non joué", "non joués")}, ${pl(c.SKIP, "sauté", "sautés")} et ${pl(c.NICHT_SPIELBAR, "non jouable", "non jouables")}`;
+  return `${pl(c.joues, "joué", "joués")} sur ${total}, ${pl(c.PASS, "vert", "verts")}${prozent(c.PASS, total)}, ${pl(c.FAIL, "rouge", "rouges")}, ${pl(c.BLOCKED, "bloqué", "bloqués")}, ${c.FEHLER} en échec de l'outil, ${c.MONDE} sans l'objet du monde, ${c.OHNE + c.FREI} sans verdict, ${pl(c.SANS_PREUVE, "vert sans preuve", "verts sans preuve")} ; ${pl(c.NICHT_GESPIELT, "non joué", "non joués")}, ${pl(c.SKIP, "sauté", "sautés")} et ${pl(c.NICHT_SPIELBAR, "non jouable", "non jouables")}`;
 }
 
 function justeSatz(z) {
@@ -855,14 +943,20 @@ function justeSatz(z) {
 
 function klassenSatz(z) {
   if (!z.klassen) return "inconnu (aucun comparateur pour cette portée)";
-  const s = KLASSEN.map((k) => `${k} ${z.klassen[k]}`).join(", ");
+  const s = [...KLASSEN, OFFEN].map((k) => `${k} ${z.klassen[k]}`).join(", ");
   const inc = z.klassen["?"] ? `, classe inconnue ${z.klassen["?"]}` : "";
   const reste = z.ohneVgl.length ? ` ; inconnu pour ${z.ohneVgl.length} jour${z.ohneVgl.length > 1 ? "s" : ""}` : "";
   return s + inc + reste;
 }
 
+function kontrollenSatz(k) {
+  if (!k) return "contrôles du Gate Sweep : inconnu";
+  return `contrôles du Gate Sweep : ${pl(k.essayes, "essayé", "essayés")}, ${pl(k.PASS, "vert", "verts")}, ${pl(k.FAIL, "rouge", "rouges")}, ${pl(k.NICHT_SPIELBAR, "non jouable", "non jouables")}${k.autres ? `, ${k.autres} sans verdict` : ""}`;
+}
+
 function orakelZelle(o) {
   if (!o) return "inconnu";
+  if (o.geprueft === 0) return o.zitiert ? `pas encore jugé, ${pl(o.zitiert, "geste cite", "gestes citent")} l'oracle` : "rien à juger, aucune valeur ne cite l'oracle";
   if (o.geprueft === null) return o.geschlossen ? "fermé" : "ouvert";
   return `${o.gleich} sur ${o.geprueft}${prozent(o.gleich, o.geprueft)}${o.geschlossen ? ", fermé" : ", ouvert"}`;
 }
@@ -896,8 +990,8 @@ function zehnZeilen(modell, z, tage) {
   const n = z.ein.length;
   return [
     `1. Joué : ${pl(n, "geste", "gestes")} au Drehbuch sur ${pl(tage.length, "jour", "jours")}, ${pl(z.banc.joues, "joué", "joués")} au banc et ${z.ecran.joues} à l'écran.`,
-    `2. Au banc : ${seiteSatz(z.banc, n)}.`,
-    `3. À l'écran : ${seiteSatz(z.ecran, n)}.`,
+    `2. Au banc : ${seiteSatz(z.banc, n)} ; ${kontrollenSatz(z.kontrollen.banc)}.`,
+    `3. À l'écran : ${seiteSatz(z.ecran, n)} ; ${kontrollenSatz(z.kontrollen.ecran)}.`,
     `4. Juste (oracle, banc et écran égaux, deux preuves vertes) : ${justeSatz(z)}.`,
     `5. Le comparateur par classe : ${klassenSatz(z)}.`,
     `6. Défauts de l'app trouvés (classes A, B et C) : ${z.klassen ? defauts.length : "inconnu"}${defautTexte ? ` ; ${defautTexte}${defauts.length > 2 ? ` ; et ${pl(defauts.length - 2, "autre", "autres")} au §6` : ""}` : ""}.`,
@@ -910,10 +1004,11 @@ function zehnZeilen(modell, z, tage) {
 
 function soirs(modell, tage) {
   const o = tage.map((t) => modell.proTag[t].orakel.banc);
-  const ferme = o.filter((x) => x && x.geschlossen).length;
-  const ouvert = o.filter((x) => x && !x.geschlossen).length;
+  const ferme = o.filter((x) => x && x.geschlossen === true).length;
+  const ouvert = o.filter((x) => x && x.geschlossen === false).length;
+  const rien = o.filter((x) => x && x.geschlossen === null).length;
   const inconnu = o.filter((x) => !x).length;
-  return `fermé ${ferme} soir${ferme > 1 ? "s" : ""} sur ${tage.length}, ouvert ${ouvert}, inconnu ${inconnu}`;
+  return `fermé ${ferme} soir${ferme > 1 ? "s" : ""} sur ${tage.length}, ouvert ${ouvert}${rien ? `, sans jugement ${rien}` : ""}, inconnu ${inconnu}`;
 }
 
 function volumenSumme(modell, tage) {
@@ -1050,8 +1145,15 @@ function ecartsAbschnitt(modell, z) {
   if (!z.klassen) return ["Le comparateur n'a rien écrit pour cette portée : chaque classe est inconnue, aucune n'est à zéro."];
   out.push(...tabelle(["Classe", "Nombre", "Ce qu'elle désigne"], [
     ...KLASSEN.map((k) => [k, String(z.klassen[k]), KLASSEN_SINN[k]]),
-    ...(z.klassen["?"] ? [["classe inconnue", String(z.klassen["?"]), "une entrée du comparateur dont la classe n'est ni PASS, ni A, B, C, I ou M"]] : []),
+    [OFFEN, String(z.klassen[OFFEN]), "un témoin manque encore (le banc ou l'écran) : ni classé, ni PASS"],
+    ...(z.klassen["?"] ? [["classe inconnue", String(z.klassen["?"]), "une entrée du comparateur dont la classe n'est ni PASS, ni A, B, C, I ou M, ni OFFEN"]] : []),
   ]));
+  if (z.offen.length) {
+    const nb = z.offen.filter((e) => e.fehlt === "banc").length;
+    const ne = z.offen.filter((e) => e.fehlt === "ecran").length;
+    const autre = z.offen.length - nb - ne;
+    out.push("", `${pl(z.offen.length, "geste reste", "gestes restent")} OFFEN : ${nb} sans le banc, ${ne} sans l'écran${autre ? `, ${autre} sans témoin nommé` : ""}. Ils ne sont pas justes.`);
+  }
   if (z.ohneVgl.length) out.push("", `Le comparateur manque pour ${z.ohneVgl.length} jour${z.ohneVgl.length > 1 ? "s" : ""} (${z.ohneVgl.map((t) => `${t.slice(8, 10)}.${t.slice(5, 7)}`).join(", ")}) : pour eux, chaque classe est inconnue.`);
   const parId = new Map(modell.eintraege.map((e) => [e.g.id, e]));
   for (const k of [...KLASSEN.filter((x) => x !== "PASS"), "?"]) {
