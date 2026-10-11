@@ -3631,5 +3631,174 @@
       "kosten": -11081.76,
       "gewinn": 11081.76
     }
+  },
+  "winterTage": {
+    "_": "Les sept jours d'hiver des gestes de régression (sol : woche3.winterTage), hors fenêtre du test. `feiertagImSol` est ce que le MOTEUR voit : la liste du monde est vide, donc aucune majoration FZ, ce qui est le fait du calendrier et non du barème (la règle reste active à 125 %).",
+    "fzRegel": {
+      "proz": 125,
+      "aktiv": true
+    },
+    "tage": {
+      "2026-12-24": {
+        "name": "Heiligabend",
+        "wochentag": "Donnerstag",
+        "feiertagGesetzlich": false,
+        "laender": [],
+        "feiertagImSol": false,
+        "sonntagImSol": false,
+        "samstagImSol": false,
+        "monat": "2026-12",
+        "monatImLauf": true,
+        "monatsabschluss": null,
+        "schichtenImPlan": 0,
+        "davonUnbestaetigt": 0,
+        "lohn": 0,
+        "baustellen": []
+      },
+      "2026-12-25": {
+        "name": "1. Weihnachtstag",
+        "wochentag": "Freitag",
+        "feiertagGesetzlich": true,
+        "laender": [
+          "alle"
+        ],
+        "feiertagImSol": false,
+        "sonntagImSol": false,
+        "samstagImSol": false,
+        "monat": "2026-12",
+        "monatImLauf": true,
+        "monatsabschluss": null,
+        "schichtenImPlan": 0,
+        "davonUnbestaetigt": 0,
+        "lohn": 0,
+        "baustellen": []
+      },
+      "2026-12-26": {
+        "name": "2. Weihnachtstag",
+        "wochentag": "Samstag",
+        "feiertagGesetzlich": true,
+        "laender": [
+          "alle"
+        ],
+        "feiertagImSol": false,
+        "sonntagImSol": false,
+        "samstagImSol": false,
+        "monat": "2026-12",
+        "monatImLauf": true,
+        "monatsabschluss": null,
+        "schichtenImPlan": 0,
+        "davonUnbestaetigt": 0,
+        "lohn": 0,
+        "baustellen": []
+      },
+      "2026-12-31": {
+        "name": "Silvester",
+        "wochentag": "Donnerstag",
+        "feiertagGesetzlich": false,
+        "laender": [],
+        "feiertagImSol": false,
+        "sonntagImSol": false,
+        "samstagImSol": false,
+        "monat": "2026-12",
+        "monatImLauf": true,
+        "monatsabschluss": null,
+        "schichtenImPlan": 0,
+        "davonUnbestaetigt": 0,
+        "lohn": 0,
+        "baustellen": []
+      },
+      "2027-01-04": {
+        "name": "erster Werktag des Jahres",
+        "wochentag": "Montag",
+        "feiertagGesetzlich": false,
+        "laender": [],
+        "feiertagImSol": false,
+        "sonntagImSol": false,
+        "samstagImSol": false,
+        "monat": "2027-01",
+        "monatImLauf": false,
+        "monatsabschluss": null,
+        "schichtenImPlan": 4,
+        "davonUnbestaetigt": 4,
+        "lohn": 0,
+        "baustellen": [
+          "VT2609-B08 Ludwigshafen"
+        ]
+      },
+      "2027-01-06": {
+        "name": "Heilige Drei Könige",
+        "wochentag": "Mittwoch",
+        "feiertagGesetzlich": true,
+        "laender": [
+          "BW",
+          "BY",
+          "ST"
+        ],
+        "feiertagImSol": false,
+        "sonntagImSol": false,
+        "samstagImSol": false,
+        "monat": "2027-01",
+        "monatImLauf": false,
+        "monatsabschluss": null,
+        "schichtenImPlan": 4,
+        "davonUnbestaetigt": 4,
+        "lohn": 0,
+        "baustellen": [
+          "VT2609-B08 Ludwigshafen"
+        ]
+      },
+      "2027-01-07": {
+        "name": "Werktag",
+        "wochentag": "Donnerstag",
+        "feiertagGesetzlich": false,
+        "laender": [],
+        "feiertagImSol": false,
+        "sonntagImSol": false,
+        "samstagImSol": false,
+        "monat": "2027-01",
+        "monatImLauf": false,
+        "monatsabschluss": null,
+        "schichtenImPlan": 4,
+        "davonUnbestaetigt": 4,
+        "lohn": 0,
+        "baustellen": [
+          "VT2609-B08 Ludwigshafen"
+        ]
+      }
+    }
+  },
+  "monatsverriegelung": {
+    "_": "Ce que l'app FAIT aujourd'hui du verrou du mois sur le rattachement d'une facture (BEFUNDE du 12.10, classes A et C ; décision de Wilfrid : rien n'est resserré avant le test). Mesuré par les portes, sur un monde jetable.",
+    "datum": "2026-12-16",
+    "dezemberSchliessen": {
+      "ergebnis": "accepté",
+      "motif": null
+    },
+    "novemberOeffnen": {
+      "ergebnis": "accepté",
+      "motif": null
+    },
+    "monate": {
+      "2026-11": false,
+      "2026-12": true
+    },
+    "endetImGeschlossenenMonat": {
+      "von": "2026-11-26",
+      "bis": "2026-12-09",
+      "ergebnis": "accepté",
+      "motif": null
+    },
+    "beginntImGeschlossenenMonat": {
+      "von": "2026-12-10",
+      "bis": "2026-12-16",
+      "ergebnis": "refusé",
+      "motif": "Monat 2026-12 ist geschlossen — die Rechnungs-Zuordnung lässt sich nicht mehr ändern. Erst den Monatsabschluss öffnen."
+    },
+    "serverFunktion": {
+      "datei": "supabase/migrations/20260717360000_ln_rechnung_zeitraum.sql",
+      "zeile": "411",
+      "monatImText": 0,
+      "zeilen": 591
+    }
   }
 }

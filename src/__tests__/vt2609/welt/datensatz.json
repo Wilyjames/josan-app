@@ -1387,6 +1387,90 @@
       "porte": "verwaltungRepository.mitarbeiterEntfernt (la cascade) et lib/stammdaten.js mitarbeiterEntfernen (le registre des sorties)",
       "regel": "hors du monde de l'oracle (concept §12 décision 4) : M15 reste entier, aucun des quinze n'est touché"
     },
+    "monatsverriegelung": {
+      "spielt": true,
+      "datum": "2026-12-16",
+      "schritte": [
+        {
+          "was": "le Lohn clôt décembre",
+          "porte": "abschlussRepository.schliessen",
+          "monat": "2026-12"
+        },
+        {
+          "was": "le master rouvre novembre, motif écrit",
+          "porte": "abschlussRepository.oeffnen",
+          "monat": "2026-11"
+        },
+        {
+          "was": "le LNB rattache une facture dont la période finit dans décembre, clos",
+          "porte": "rechnungRepository.zeitraumZuordnen",
+          "von": "2026-11-26",
+          "bis": "2026-12-09"
+        }
+      ],
+      "erwartet": "accepté : le verrou ne juge que le DÉBUT de la période (rechnungRepository.js:104 et 140, rechnungMonatVerriegelt reçoit zrVon ou von, jamais bis)",
+      "klasseA": {
+        "datei": "src/modules/ln/rechnungRepository.js",
+        "zeilen": "104, 140"
+      },
+      "klasseC": {
+        "datei": "supabase/migrations/20260717360000_ln_rechnung_zeitraum.sql",
+        "zeile": "411",
+        "regel": "la fonction serveur rechnung_zeitraum_zuordnen n'a AUCUN verrou de mois : le mot « monat » n'y paraît pas. Le chemin des tables accepte donc ce que le chemin KV refuserait, et le banc le mesure en lisant le fichier."
+      }
+    },
+    "winterTage": [
+      {
+        "datum": "2026-12-24",
+        "name": "Heiligabend",
+        "feiertagGesetzlich": false,
+        "laender": []
+      },
+      {
+        "datum": "2026-12-25",
+        "name": "1. Weihnachtstag",
+        "feiertagGesetzlich": true,
+        "laender": [
+          "alle"
+        ]
+      },
+      {
+        "datum": "2026-12-26",
+        "name": "2. Weihnachtstag",
+        "feiertagGesetzlich": true,
+        "laender": [
+          "alle"
+        ]
+      },
+      {
+        "datum": "2026-12-31",
+        "name": "Silvester",
+        "feiertagGesetzlich": false,
+        "laender": []
+      },
+      {
+        "datum": "2027-01-04",
+        "name": "erster Werktag des Jahres",
+        "feiertagGesetzlich": false,
+        "laender": []
+      },
+      {
+        "datum": "2027-01-06",
+        "name": "Heilige Drei Könige",
+        "feiertagGesetzlich": true,
+        "laender": [
+          "BW",
+          "BY",
+          "ST"
+        ]
+      },
+      {
+        "datum": "2027-01-07",
+        "name": "Werktag",
+        "feiertagGesetzlich": false,
+        "laender": []
+      }
+    ],
     "satzDatiert": {
       "spielt": false,
       "quelle": "docs/AUTOPILOT/VT2609/WELT-LAUF3-ERGAENZUNG.json, state:lohnkonditionen",

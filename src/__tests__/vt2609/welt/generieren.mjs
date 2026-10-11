@@ -406,6 +406,37 @@ const WOCHE3 = {
   austritt: { spielt: false, person: "u310-b", name: "U310 Person B", personalnr: "P-U310-B", datum: "2026-12-15", grund: "Austritt",
     porte: "verwaltungRepository.mitarbeiterEntfernt (la cascade) et lib/stammdaten.js mitarbeiterEntfernen (le registre des sorties)",
     regel: "hors du monde de l'oracle (concept §12 décision 4) : M15 reste entier, aucun des quinze n'est touché" },
+  // 12.10.2026 · LAUF 4 — LES DEUX CONSTATS DU VERROU DU MOIS, JOUÉS LE 16.12 (BEFUNDE.jsonl du
+  // 12.10, classes A et C ; décision de Wilfrid : on ne resserre pas le verrou avant le test, parce
+  // que cela changerait ce que l'app REFUSE sur de l'argent). L'oracle attend donc ce que l'app FAIT
+  // aujourd'hui : la période qui FINIT dans un mois clos PASSE. Le jour se joue en trois gestes qui
+  // existent tous : le Lohn clôt décembre (le mois courant, donc permis), le master rouvre novembre
+  // pour une correction après coup (chaîne T8), et le LNB rattache une facture du 26.11 au 09.12.
+  monatsverriegelung: { spielt: true, datum: "2026-12-16",
+    schritte: [
+      { was: "le Lohn clôt décembre", porte: "abschlussRepository.schliessen", monat: "2026-12" },
+      { was: "le master rouvre novembre, motif écrit", porte: "abschlussRepository.oeffnen", monat: "2026-11" },
+      { was: "le LNB rattache une facture dont la période finit dans décembre, clos", porte: "rechnungRepository.zeitraumZuordnen", von: "2026-11-26", bis: "2026-12-09" },
+    ],
+    erwartet: "accepté : le verrou ne juge que le DÉBUT de la période (rechnungRepository.js:104 et 140, rechnungMonatVerriegelt reçoit zrVon ou von, jamais bis)",
+    klasseA: { datei: "src/modules/ln/rechnungRepository.js", zeilen: "104, 140" },
+    klasseC: { datei: "supabase/migrations/20260717360000_ln_rechnung_zeitraum.sql", zeile: "411",
+      regel: "la fonction serveur rechnung_zeitraum_zuordnen n'a AUCUN verrou de mois : le mot « monat » n'y paraît pas. Le chemin des tables accepte donc ce que le chemin KV refuserait, et le banc le mesure en lisant le fichier." } },
+  // 12.10.2026 · LAUF 4 — LES SEPT JOURS D'HIVER (lot K8, gestes de régression hors fenêtre).
+  // Le monde ne les joue pas ; l'oracle dit ce que les moteurs y répondent, pour que chaque geste de
+  // régression de K8 sache son attendu avant d'être écrit. 06.01 est férié en Bade-Wurtemberg et en
+  // Bavière, PAS en Rhénanie-Palatinat où vit le nouvel Auftrag ; le 24.12 et le 31.12 ne sont fériés
+  // nulle part en Allemagne. Et la liste `zuschlaege.feiertage` du monde est VIDE : le moteur ne
+  // majore donc aucun de ces jours, ce qui est le fait du calendrier et non du barème.
+  winterTage: [
+    { datum: "2026-12-24", name: "Heiligabend", feiertagGesetzlich: false, laender: [] },
+    { datum: "2026-12-25", name: "1. Weihnachtstag", feiertagGesetzlich: true, laender: ["alle"] },
+    { datum: "2026-12-26", name: "2. Weihnachtstag", feiertagGesetzlich: true, laender: ["alle"] },
+    { datum: "2026-12-31", name: "Silvester", feiertagGesetzlich: false, laender: [] },
+    { datum: "2027-01-04", name: "erster Werktag des Jahres", feiertagGesetzlich: false, laender: [] },
+    { datum: "2027-01-06", name: "Heilige Drei Könige", feiertagGesetzlich: true, laender: ["BW", "BY", "ST"] },
+    { datum: "2027-01-07", name: "Werktag", feiertagGesetzlich: false, laender: [] },
+  ],
   satzDatiert: { spielt: false, quelle: "docs/AUTOPILOT/VT2609/WELT-LAUF3-ERGAENZUNG.json, state:lohnkonditionen",
     regel: "variante dérivée par l'oracle (orakel.json#varianteSatzDatiert), sur les taux REBASÉS (`konditionen`) : même hausse (M03 +2,40 €) et même baisse (M08 −1,20 €) au 01.12 que le complément, à partir du Grundlohn du sol. Elle vaut dès que le staging porte ces taux, au J0 ou par un geste du Lohn en décembre (porte : lohnRepository.konditionenSetzen ; refusée pour un gueltigAb dans novembre clos)",
     konditionenErgaenzung: ERGAENZUNG_KONDITIONEN.map((k) => ({ mitarbeiterId: k.mitarbeiterId, art: k.art, schluessel: k.schluessel, wert: k.wert, gueltigAb: k.gueltigAb })) },
