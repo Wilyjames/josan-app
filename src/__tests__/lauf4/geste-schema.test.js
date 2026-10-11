@@ -1,0 +1,46 @@
+// ============================================================
+//  LAUF 4 · LE GESTE ÉCRIT UNE SEULE FOIS (Wortlaut 539 et 540).
+//  Le Drehbuch structuré du LAUF 4 (docs/AUTOPILOT/VT2609/LAUF-4/drehbuch/)
+//  doit rester lisible par les deux joueurs, le banc et l'écran : chaque
+//  fichier de jour respecte le schéma, chaque id est unique, chaque `nach`
+//  renvoie à un geste antérieur. Ce banc garde aussi le schéma lui-même :
+//  un refus attendu sans motif, une lecture sans lecteur, un profil inconnu
+//  sont refusés.
+// ============================================================
+import { describe, it, expect } from "vitest";
+import { liesDrehbuch, pruefeGeste, FENSTER, QUELLEN } from "../../../scripts/v10/lauf4/geste-schema.mjs";
+
+const GUT = {
+  id: "2026-11-26|mitarbeiter|schicht-bestaetigen|M01",
+  tag: "2026-11-26",
+  uhr: "2026-11-26T12:30",
+  akteur: { profil: "mitarbeiter", konto: "p-vt2609-m01" },
+  quelle: "v3",
+  tor: "bestaetigungRepository.antwort",
+  erwartet: { ergebnis: "ok" },
+  deckt: ["funktion:BE|mitarbeiter|mitarbeiter-schicht-bestaetigen"],
+  text: "M01 confirme sa Schicht",
+};
+
+describe("LAUF 4 · schéma du geste", () => {
+  it("① la fenêtre est de trois semaines, du 26.11 au 16.12.2026 (clause 542)", () => {
+    expect(FENSTER).toEqual({ von: "2026-11-26", bis: "2026-12-16", j0: "2026-11-25" });
+    expect(QUELLEN).toContain("kontrolle");
+  });
+
+  it("② un geste complet passe ; chaque manque est nommé", () => {
+    expect(pruefeGeste(GUT)).toEqual([]);
+    expect(pruefeGeste({ ...GUT, erwartet: { ergebnis: "refus" } }).join()).toMatch(/motif/);
+    expect(pruefeGeste({ ...GUT, tor: null }).join()).toMatch(/lecteur/);
+    expect(pruefeGeste({ ...GUT, akteur: { profil: "chef", konto: "x" } }).join()).toMatch(/profil inconnu/);
+    expect(pruefeGeste({ ...GUT, tag: "2026-12-17", id: "2026-12-17|x", uhr: "2026-12-17T08:00" }).join()).toMatch(/fenêtre/);
+    expect(pruefeGeste({ ...GUT, kontrollen: ["TRIPLE CLICK"] }).join()).toMatch(/contrôle inconnu/);
+    expect(pruefeGeste({ ...GUT, banc: { spielbar: false } }).join()).toMatch(/motif/);
+  });
+
+  it("③ le Drehbuch posé est conforme au schéma", () => {
+    const { gesten, fehler } = liesDrehbuch();
+    expect(fehler).toEqual([]);
+    expect(gesten.length).toBeGreaterThan(0);
+  });
+});

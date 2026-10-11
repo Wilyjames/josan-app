@@ -1,0 +1,52 @@
+{
+  "tag": "2026-11-26",
+  "quelle": "v3",
+  "_note": "Exemple de forme posé avec le schéma (scripts/v10/lauf4/geste-schema.mjs). Le lot de conversion des jours 1 à 7 remplace ce fichier par la conversion complète du 26.11 ; il garde ces deux gestes s'ils restent justes.",
+  "gesten": [
+    {
+      "id": "2026-11-26|mitarbeiter|schicht-bestaetigen|M01",
+      "tag": "2026-11-26",
+      "uhr": "2026-11-26T12:30",
+      "akteur": { "profil": "mitarbeiter", "konto": "p-vt2609-m01" },
+      "quelle": "v3",
+      "herkunft": "DREHBUCH-14-TAGE.json#2026-11-26/mitarbeiter/0",
+      "tor": "bestaetigungRepository.antwort",
+      "eingabe": { "baustelle": "B05", "schicht": "13:00-19:00", "antwort": "bestaetigt" },
+      "erwartet": { "ergebnis": "ok" },
+      "lesen": [
+        { "profil": "mitarbeiter", "schirm": "plan", "anker": "schicht-karte", "zustand": "bestätigt" },
+        { "profil": "einsatzleiter", "schirm": "wochenplan", "anker": "wp-zeile", "zustand": "bestätigt" }
+      ],
+      "kontrollen": ["GOOD ACTOR", "DOUBLE CLICK", "AUDIT"],
+      "deckt": ["funktion:BE|mitarbeiter|mitarbeiter-schicht-bestaetigen", "tor:bestaetigungRepository.antwort"],
+      "kette": "T1",
+      "glied": 2,
+      "banc": { "spielbar": true },
+      "ecran": { "spielbar": true },
+      "text": "M01 confirme sa Schicht (B05 13:00-19:00)"
+    },
+    {
+      "id": "2026-11-26|mitarbeiter|vorschuss-antrag|M01",
+      "tag": "2026-11-26",
+      "uhr": "2026-11-26T12:40",
+      "akteur": { "profil": "mitarbeiter", "konto": "p-vt2609-m01" },
+      "quelle": "v3",
+      "herkunft": "DREHBUCH-14-TAGE.json#2026-11-26/mitarbeiter/1",
+      "tor": null,
+      "eingabe": { "betrag": 300 },
+      "erwartet": { "ergebnis": "ok", "werte": [{ "was": "Vorschuss beantragt M01", "wert": "300,00 €" }] },
+      "lesen": [
+        { "profil": "mitarbeiter", "schirm": "antraege", "anker": "antrag-zeile", "wert": "300,00 €" },
+        { "profil": "lohn", "schirm": "vorschuss", "anker": "vorschuss-zeile", "wert": "300,00 €" }
+      ],
+      "kontrollen": [],
+      "deckt": ["funktion:BE|mitarbeiter|mitarbeiter-vorschuss"],
+      "nach": ["2026-11-26|mitarbeiter|schicht-bestaetigen|M01"],
+      "kette": "T5",
+      "glied": 1,
+      "banc": { "spielbar": false, "motif": "exemple de forme : la porte de la demande de Vorschuss est à nommer par le lot de conversion" },
+      "ecran": { "spielbar": true },
+      "text": "M01 demande un Vorschuss de 300 €"
+    }
+  ]
+}
