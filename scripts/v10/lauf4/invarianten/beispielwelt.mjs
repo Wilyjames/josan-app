@@ -118,6 +118,11 @@ export function beispielWelt() {
         belegungen: [
           { id: "b1", maId: "m01", name: "Max Mustermann", von: "2026-11-23", bis: "2026-11-27", bett: "Z1-A" },
           { id: "b2", maId: "m02", name: "Ayse Demir", von: "2026-11-23", bis: "2026-11-27", bett: "Z1-B" },
+          // Le lit de celui qui est parti le 20.11 : fermé à son départ, avec
+          // son motif — et le journal l'a dit à la maison.
+          { id: "b3", maId: "m03", name: "Hasan Yilmaz", von: "2026-11-02", bis: "2026-11-20",
+            bett: "Z2-A", beendetGrund: "Mitarbeiter entfernt", beendetVon: "Eva Leiter",
+            beendetAm: "2026-11-20T16:00:00.000Z" },
         ],
         zahlungen: [],
       }],
@@ -164,6 +169,10 @@ export function beispielWelt() {
         { id: "v5", ts: `${TAG}T10:00:00.000Z`, domaene: "lohn", aktion: "lohn_monat_geschlossen",
           akteur: "Eva Leiter", vorher: "offen", nachher: "geschlossen", ref: "2026-11",
           details: { erzwungen: false } },
+        { id: "v0", ts: "2026-11-20T16:00:00.000Z", domaene: "unterkunft", aktion: "belegung_beendet",
+          akteur: "Eva Leiter", grund: "Mitarbeiter entfernt", ref: "u1",
+          vorher: "2026-11-02→offen", nachher: "2026-11-02→2026-11-20",
+          details: { wer: "Hasan Yilmaz", mitarbeiterId: "m03", haus: "Pension Lindenweg", bett: "Z2-A" } },
         { id: "v6", ts: `${TAG}T11:00:00.000Z`, domaene: "lohn", aktion: "lohn_monat_wieder_geoeffnet",
           akteur: "Eva Leiter", vorher: "geschlossen", nachher: "offen", ref: "2026-11",
           grund: "Abzug zu korrigieren" },

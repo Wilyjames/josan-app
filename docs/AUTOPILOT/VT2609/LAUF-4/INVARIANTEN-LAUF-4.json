@@ -600,6 +600,70 @@
       "quelle": "Code: fuhrpark/repository.js 866-910 (Wache G8 vom 04.09); verwaltung/repository.js 1052-1072."
     },
     {
+      "id": "AUSTRITT-KEIN-OFFENES-BETT",
+      "familie": [
+        "IDENTITY",
+        "MONEY",
+        "STATUS"
+      ],
+      "satz": "Wer ausgetreten ist, haelt kein Bett mehr offen: seine Belegung ist zum Austritt geschlossen und nennt ihren Grund, und das frei gewordene Bett ist der Unterkunft gemeldet.",
+      "module": [
+        "unterkunft",
+        "verwaltung",
+        "statistik",
+        "notifications"
+      ],
+      "schreiber": [
+        {
+          "tor": "unterkunftRepository.mitarbeiterEntfernt",
+          "datei": "src/modules/unterkunft/repository.js",
+          "zeile": 684,
+          "schreibt": "state:unterkunft — jede offene `belegungen[]` des Menschen bekommt `bis`, `beendetGrund: \"Mitarbeiter entfernt\"`, `beendetVon`, `beendetAm`; Verlauf `belegung_beendet` (Z. 703) und EINE Glocke `uk-austritt:<maId>` an `dispo:unterkunft` (Z. 710)"
+        },
+        {
+          "tor": "verwaltungRepository.mitarbeiterEntfernt (die Kaskade)",
+          "datei": "src/modules/verwaltung/repository.js",
+          "zeile": 1112,
+          "schreibt": "ruft den Zweig der Unterkunft; ein Zweig, der faellt, wird in der Spur genannt und haelt die Kaskade nicht auf"
+        }
+      ],
+      "leser": [
+        {
+          "modul": "unterkunft",
+          "was": "kapazitaetsBilanz — die Betten gegen die laufenden Belegungen",
+          "datei": "src/modules/unterkunft/logic.js",
+          "zeile": 961
+        },
+        {
+          "modul": "unterkunft",
+          "was": "die laufenden Belegungen des Tages (`!z.beendet` und Zeitraum)",
+          "datei": "src/modules/unterkunft/logic.js",
+          "zeile": 334
+        },
+        {
+          "modul": "statistik",
+          "was": "Unterkunftskosten je Baustelle",
+          "datei": "src/modules/statistik/logic.js",
+          "zeile": 689
+        },
+        {
+          "modul": "notifications",
+          "was": "die Glocke beim Unterkunfts-Profil",
+          "datei": "src/modules/notifications/repository.js",
+          "zeile": 403
+        }
+      ],
+      "pruefung": "Fuer jede Id in `app:stammdaten.austritte`: in `state:unterkunft` (Liste ODER Umschlag `{unterkuenfte:[…]}`, beides kommt vor — n°125 b) darf keine `belegungen[]` mit dieser `maId` ohne `bis` stehen. Eine solche Belegung ist rot mit dem Paar (Austrittstag gegen die offene Belegung samt Haus und Bett). Eine GESCHLOSSENE Belegung des Ausgetretenen muss ihren Grund nennen (`beendetGrund`) und ihr Ende darf nicht VOR ihrem Anfang liegen (die Tuer setzt `bis = max(Austritt, von)`, Z. 692) ; fehlt der Grund, ist das ein zweites Paar. Zusaetzlich muss das Freiwerden benannt sein: Verlauf `belegung_beendet` mit `ref` des Hauses ODER Glocke `uk-austritt:<maId>` — sonst weiss die Unterkunft nicht, dass ein Bett frei ist, und bezahlt es weiter.",
+      "braucht": [
+        "app:stammdaten",
+        "state:unterkunft",
+        "state:eventlog",
+        "state:notifv2"
+      ],
+      "schwere": "blockierend",
+      "quelle": "Code: unterkunft/repository.js 684-716; verwaltung/repository.js 1110-1117; unterkunft/logic.js 330-355 und 961-975."
+    },
+    {
       "id": "FAHRZEUG-EIN-OFFENER-FAHRER",
       "familie": [
         "IDENTITY",

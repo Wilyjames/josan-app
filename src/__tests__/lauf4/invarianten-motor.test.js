@@ -43,11 +43,11 @@ function rotMit(welt, id, aTeil, bTeil, opt = {}) {
 afterEach(() => { vi.useRealTimers(); });
 
 describe("LAUF 4 · le monde juste, et ce que le moteur promet", () => {
-  it("un monde juste : aucun rouge, et dix-sept invariants vraiment mesurés", () => {
+  it("un monde juste : aucun rouge, et dix-huit invariants vraiment mesurés", () => {
     const b = invariantenPruefen(beispielWelt());
     expect(b.weltFehler).toEqual([]);
     expect(b.rot, b.text).toEqual([]);
-    expect(b.zusammen.gruen).toBeGreaterThanOrEqual(17);
+    expect(b.zusammen.gruen).toBeGreaterThanOrEqual(18);
     expect(b.blockierend).toEqual([]);
   });
 
@@ -76,7 +76,7 @@ describe("LAUF 4 · le monde juste, et ce que le moteur promet", () => {
     const b = invariantenPruefen({ tag: TAG, uhr: `${TAG}T20:00:00.000Z`, kv: {} });
     expect(b.zusammen.gruen).toBe(0);
     expect(b.zusammen.rot).toBe(0);
-    expect(b.zusammen.ohne_gegenstand).toBe(18);
+    expect(b.zusammen.ohne_gegenstand).toBe(19);
     for (const r of b.ergebnisse) expect(String(r.grund || "").length, r.id).toBeGreaterThan(5);
   });
 
@@ -196,6 +196,23 @@ describe("LAUF 4 · qui est parti est parti partout", () => {
       kv["state:fuhrpark"].fahrzeuge[1].mitarbeiterId = "m03";
     });
     rotMit(w, "AUSTRITT-KEIN-OFFENER-WAGEN", "2026-11-20", "m03");
+  });
+
+  it("AUSTRITT-KEIN-OFFENES-BETT : son lit est resté ouvert", () => {
+    const w = mit((welt, kv) => { delete kv["state:unterkunft"][0].belegungen[2].bis; });
+    rotMit(w, "AUSTRITT-KEIN-OFFENES-BETT", "2026-11-20", "Bett Z2-A");
+  });
+
+  it("AUSTRITT-KEIN-OFFENES-BETT : la Belegung est fermée sans dire pourquoi", () => {
+    const w = mit((welt, kv) => { kv["state:unterkunft"][0].belegungen[2].beendetGrund = ""; });
+    rotMit(w, "AUSTRITT-KEIN-OFFENES-BETT", "2026-11-20", "leer");
+  });
+
+  it("AUSTRITT-KEIN-OFFENES-BETT : le lit libéré n'a été dit à personne", () => {
+    const w = mit((welt, kv) => {
+      kv["state:eventlog"] = kv["state:eventlog"].filter((e) => e.aktion !== "belegung_beendet");
+    });
+    rotMit(w, "AUSTRITT-KEIN-OFFENES-BETT", "2026-11-20", "keines von beiden");
   });
 
   it("un Ausgetretener qui REVIENT n'est plus parti : la fiche vivante fait foi", () => {

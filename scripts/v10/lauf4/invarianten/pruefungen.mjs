@@ -395,6 +395,63 @@ export function AUSTRITT_KEIN_OFFENER_WAGEN(welt) {
 }
 
 // ============================================================
+//  ⑨ bis AUSTRITT-KEIN-OFFENES-BETT
+// ============================================================
+/** Les maisons, sous les deux formes que le magasin a portées : une liste
+ *  nue, ou l'enveloppe `{ unterkuenfte: [...] }` (n°125 b). */
+function haeuserVon(welt) {
+  const U = kvLesen(welt, "state:unterkunft", null);
+  if (Array.isArray(U)) return U.filter(istObjekt);
+  if (istObjekt(U) && Array.isArray(U.unterkuenfte)) return U.unterkuenfte.filter(istObjekt);
+  return [];
+}
+
+export function AUSTRITT_KEIN_OFFENES_BETT(welt) {
+  const sd = stammdaten(welt);
+  if (!sd) return ohne("`app:stammdaten` fehlt in der Welt");
+  const reg = istObjekt(sd.austritte) ? sd.austritte : {};
+  if (!Object.keys(reg).length) return ohne("niemand ist ausgetreten");
+  if (!kvDa(welt, "state:unterkunft")) return ohne("`state:unterkunft` fehlt in der Welt");
+  const haeuser = haeuserVon(welt);
+  const evs = verlaufEintraege(welt).filter((e) => String(e.aktion) === "belegung_beendet");
+  const alle = glocken(welt);
+  const paare = [];
+  let geprueft = 0;
+  for (const [id, aus] of Object.entries(reg)) {
+    if (!istObjekt(aus)) continue;
+    for (const u of haeuser) {
+      for (const b of (Array.isArray(u.belegungen) ? u.belegungen : []).filter(istObjekt)) {
+        if (b.maId !== id) continue;
+        geprueft++;
+        if (!b.bis) {
+          paare.push(paar(`Offenes Bett eines Ausgetretenen (${aus.name || id})`,
+            "Austrittstag", tagVon(aus.datum),
+            `unterkunft[${u.id}].belegungen[${b.id}]`,
+            `${u.name || u.id}${b.bett ? ` · Bett ${b.bett}` : ""} seit ${tagVon(b.von)}, ohne Ende`));
+          continue;
+        }
+        if (!clean(b.beendetGrund))
+          paare.push(paar(`Belegung beendet, ohne zu sagen warum (${aus.name || id})`,
+            `belegungen[${b.id}].bis`, tagVon(b.bis),
+            `belegungen[${b.id}].beendetGrund`, "leer"));
+        if (tagVon(b.bis) < tagVon(b.von))
+          paare.push(paar(`Belegung endet vor ihrem Anfang (${aus.name || id})`,
+            `belegungen[${b.id}].von`, tagVon(b.von),
+            `belegungen[${b.id}].bis`, tagVon(b.bis)));
+        const imVerlauf = evs.some((e) => String(refVon(e, "") || e.ref) === String(u.id));
+        const glocke = alle.some((n) => String(n.id) === `uk-austritt:${id}`);
+        if (!imVerlauf && !glocke)
+          paare.push(paar(`Bett frei geworden, ohne ein Wort (${aus.name || id})`,
+            `belegungen[${b.id}].bis`, tagVon(b.bis),
+            "Verlauf belegung_beendet / Glocke uk-austritt", "keines von beiden"));
+      }
+    }
+  }
+  if (!geprueft) return ohne("kein Bett eines Ausgetretenen in dieser Welt");
+  return paare.length ? rot(paare, geprueft) : gruen(geprueft);
+}
+
+// ============================================================
 //  ⑩ FAHRZEUG-EIN-OFFENER-FAHRER
 // ============================================================
 export function FAHRZEUG_EIN_OFFENER_FAHRER(welt) {
@@ -652,9 +709,7 @@ export function GLOCKE_HAT_EMPFAENGER(welt, G) {
 // ============================================================
 export function DOPPELBETT_NIE_STUMM(welt) {
   if (!kvDa(welt, "state:unterkunft")) return ohne("`state:unterkunft` fehlt in der Welt");
-  const U = kvLesen(welt, "state:unterkunft", null);
-  const haeuser = Array.isArray(U) ? U.filter(istObjekt)
-    : (istObjekt(U) && Array.isArray(U.unterkuenfte) ? U.unterkuenfte.filter(istObjekt) : []);
+  const haeuser = haeuserVon(welt);
   if (!haeuser.length) return ohne("keine Unterkunft in der Welt");
   const evs = verlaufEintraege(welt).filter((e) => String(e.aktion) === "bett_doppelt_belegt");
   const alle = glocken(welt);
@@ -757,6 +812,7 @@ export const PRUEFER = Object.freeze({
   "AUSTRITT-IM-REGISTER": AUSTRITT_IM_REGISTER,
   "AUSTRITT-KEINE-PLANUNG": AUSTRITT_KEINE_PLANUNG,
   "AUSTRITT-KEIN-OFFENER-WAGEN": AUSTRITT_KEIN_OFFENER_WAGEN,
+  "AUSTRITT-KEIN-OFFENES-BETT": AUSTRITT_KEIN_OFFENES_BETT,
   "FAHRZEUG-EIN-OFFENER-FAHRER": FAHRZEUG_EIN_OFFENER_FAHRER,
   "VORSCHUSS-REST": VORSCHUSS_REST,
   "RECHNUNG-EIN-BETRAG-JE-NUMMER": RECHNUNG_EIN_BETRAG_JE_NUMMER,
