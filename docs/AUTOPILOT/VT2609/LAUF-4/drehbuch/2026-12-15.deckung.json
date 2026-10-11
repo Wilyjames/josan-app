@@ -3,6 +3,34 @@
  "quelle": "deckung",
  "gesten": [
   {
+   "id": "2026-12-15|k10-projektmanager-projekte#deckung",
+   "tag": "2026-12-15",
+   "uhr": "2026-12-15T08:12",
+   "akteur": {
+    "profil": "projektmanager",
+    "konto": "p-rolle-projektmanager"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#projektmanager/menue/projekte",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "projektmanager",
+     "schirm": "projekte",
+     "anker": "projekte"
+    }
+   ],
+   "deckt": [
+    "ansicht:projekte"
+   ],
+   "kontrollen": [],
+   "text": "Projektmanager ouvre l'écran « Projekte & Nachträge » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
    "id": "2026-12-15|k10-verwaltung-bestaetigungen#deckung",
    "tag": "2026-12-15",
    "uhr": "2026-12-15T08:48",

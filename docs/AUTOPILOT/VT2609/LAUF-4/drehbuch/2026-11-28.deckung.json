@@ -31,6 +31,34 @@
    "text": "Administrator ouvre l'écran « Koordination » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-11-28|k10-projektmanager-showroom#deckung",
+   "tag": "2026-11-28",
+   "uhr": "2026-11-28T08:36",
+   "akteur": {
+    "profil": "projektmanager",
+    "konto": "p-rolle-projektmanager"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#projektmanager/menue/showroom",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "projektmanager",
+     "schirm": "showroom",
+     "anker": "showroom"
+    }
+   ],
+   "deckt": [
+    "ansicht:showroom"
+   ],
+   "kontrollen": [],
+   "text": "Projektmanager ouvre l'écran « Showroom » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
    "id": "2026-11-28|k10-verwaltung-dokumentation#deckung",
    "tag": "2026-11-28",
    "uhr": "2026-11-28T09:12",

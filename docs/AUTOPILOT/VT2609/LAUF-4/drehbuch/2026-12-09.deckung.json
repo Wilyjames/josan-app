@@ -489,6 +489,34 @@
    ],
    "kontrollen": [],
    "text": "Geschäftsführung ouvre l'écran « Fahrzeugpostfach » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-12-09|k10-projektmanager-quartal#deckung",
+   "tag": "2026-12-09",
+   "uhr": "2026-12-09T16:36",
+   "akteur": {
+    "profil": "projektmanager",
+    "konto": "p-rolle-projektmanager"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#projektmanager/menue/quartal",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "projektmanager",
+     "schirm": "quartal",
+     "anker": "quartal"
+    }
+   ],
+   "deckt": [
+    "ansicht:quartal"
+   ],
+   "kontrollen": [],
+   "text": "Projektmanager ouvre l'écran « Wochen-Übersicht » et en consulte le contenu (relevé K10, économie)."
   }
  ]
 }

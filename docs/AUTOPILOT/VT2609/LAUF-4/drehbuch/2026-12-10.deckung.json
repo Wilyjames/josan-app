@@ -489,6 +489,34 @@
    ],
    "kontrollen": [],
    "text": "Geschäftsführung ouvre l'écran « Führerscheine » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-12-10|k10-projektmanager-bilanz#deckung",
+   "tag": "2026-12-10",
+   "uhr": "2026-12-10T16:42",
+   "akteur": {
+    "profil": "projektmanager",
+    "konto": "p-rolle-projektmanager"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#projektmanager/menue/bilanz",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "projektmanager",
+     "schirm": "bilanz",
+     "anker": "bilanz"
+    }
+   ],
+   "deckt": [
+    "ansicht:bilanz"
+   ],
+   "kontrollen": [],
+   "text": "Projektmanager ouvre l'écran « Wochenbilanz » et en consulte le contenu (relevé K10, économie)."
   }
  ]
 }

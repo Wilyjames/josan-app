@@ -455,6 +455,34 @@
    ],
    "kontrollen": [],
    "text": "Geschäftsführung ouvre l'écran « Übergabe-Protokolle » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-12-08|k10-projektmanager-plan#deckung",
+   "tag": "2026-12-08",
+   "uhr": "2026-12-08T16:30",
+   "akteur": {
+    "profil": "projektmanager",
+    "konto": "p-rolle-projektmanager"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#projektmanager/menue/plan",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "projektmanager",
+     "schirm": "plan",
+     "anker": "plan"
+    }
+   ],
+   "deckt": [
+    "ansicht:plan"
+   ],
+   "kontrollen": [],
+   "text": "Projektmanager ouvre l'écran « Wochenplan » et en consulte le contenu (relevé K10, économie)."
   }
  ]
 }

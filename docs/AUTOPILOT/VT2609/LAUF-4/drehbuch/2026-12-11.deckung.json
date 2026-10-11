@@ -489,6 +489,34 @@
    ],
    "kontrollen": [],
    "text": "Geschäftsführung ouvre l'écran « ADAC » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-12-11|k10-projektmanager-postfach#deckung",
+   "tag": "2026-12-11",
+   "uhr": "2026-12-11T16:48",
+   "akteur": {
+    "profil": "projektmanager",
+    "konto": "p-rolle-projektmanager"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#projektmanager/menue/postfach",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "projektmanager",
+     "schirm": "postfach",
+     "anker": "postfach"
+    }
+   ],
+   "deckt": [
+    "ansicht:postfach"
+   ],
+   "kontrollen": [],
+   "text": "Projektmanager ouvre l'écran « Baustellen-Postfach » et en consulte le contenu (relevé K10, économie)."
   }
  ]
 }

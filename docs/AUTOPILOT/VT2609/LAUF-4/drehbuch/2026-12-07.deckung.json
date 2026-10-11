@@ -452,6 +452,34 @@
    ],
    "kontrollen": [],
    "text": "Geschäftsführung ouvre l'écran « Auto ↔ Mitarbeiter » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
+   "id": "2026-12-07|k10-projektmanager-rentab#deckung",
+   "tag": "2026-12-07",
+   "uhr": "2026-12-07T16:24",
+   "akteur": {
+    "profil": "projektmanager",
+    "konto": "p-rolle-projektmanager"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#projektmanager/menue/rentab",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "projektmanager",
+     "schirm": "rentab",
+     "anker": "rentab"
+    }
+   ],
+   "deckt": [
+    "ansicht:rentab"
+   ],
+   "kontrollen": [],
+   "text": "Projektmanager ouvre l'écran « Rentabilität je Baustelle » et en consulte le contenu (relevé K10, économie)."
   }
  ]
 }
