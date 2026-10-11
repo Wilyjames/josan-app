@@ -76,6 +76,12 @@
  },
  "drehbuchFehler": [],
  "unbekannteVerweise": [],
+ "toreAusserhalbDesRegisters": [],
+ "schirmeAusserhalbDesInventars": [
+  {"schirm":"antraege","lesungen":1},
+  {"schirm":"vorschuss","lesungen":1},
+  {"schirm":"wochenplan","lesungen":1}
+ ],
  "aliase": [],
  "ketten": [
   {"id":"T1","name":"Une Schicht, un chiffre, huit écrans","maillons":14,"konzept":14,"drehbuchV3":14},

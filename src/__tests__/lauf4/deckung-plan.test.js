@@ -256,4 +256,11 @@ describe("LAUF 4 · deckung-plan version 4 (Wortlaut 540)", () => {
     const zeile = text.split("\n").find((z) => z.includes('"key":"funktion:BE|lohn|lohn-monat"'));
     expect(zeile && JSON.parse(zeile.trim().replace(/,$/, ""))).toMatchObject({ key: "funktion:BE|lohn|lohn-monat", fehlt: ["banc", "ecran"] });
   });
+
+  it("une porte absente du Gate Sweep n'est ni un trou ni un renvoi inconnu : elle est listée à part, comme un constat", () => {
+    const plan = rechne([geste(), geste({ id: "2026-11-26|mitarbeiter|feierabend|M01", uhr: "2026-11-26T19:00", tor: "App.mutiereAnwesen", kontrollen: [], liens: [], kette: undefined, glied: undefined })]);
+    expect(plan.toreAusserhalbDesRegisters).toEqual([{ tor: "App.mutiereAnwesen", gesten: 1, beispiel: "2026-11-26|mitarbeiter|feierabend|M01" }]);
+    expect(plan.unbekannteVerweise).toEqual([]);
+    expect(Object.values(plan.trous.parFamille).flat().some((t) => t.key.includes("mutiereAnwesen"))).toBe(false);
+  });
 });

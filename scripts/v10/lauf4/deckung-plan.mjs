@@ -57,7 +57,10 @@
 //    R3. Une lecture couvre ce qu'elle lit (« partie d'un autre », §2,
 //        précision 3) : la vue ou l'onglet du Mitarbeiter nommé par son
 //        `schirm`, l'écran P5 et le composant qui portent son `anker`. Une
-//        fonction ne se couvre jamais par une lecture : c'est un acte.
+//        fonction ne se couvre jamais par une lecture : c'est un acte. Un
+//        `schirm` qui n'est l'id d'aucune vue, d'aucun onglet ni d'aucun écran
+//        P5 de l'inventaire ne couvre rien ; le plan le liste, sans le compter
+//        pour une faute (le joueur d'écran peut le lire quand même).
 //    R4. Un geste non jouable d'un côté (`banc` ou `ecran` à
 //        `spielbar: false`) ne couvre pas la colonne de ce côté. Sans
 //        déclaration, un geste est jouable des deux côtés (§2 : tout se joue
@@ -84,7 +87,10 @@
 //    node scripts/v10/lauf4/deckung-plan.mjs --drehbuch <dossier>   lit les gestes d'un autre dossier
 //  La sortie 1 est la porte de sortie de la phase B (§8) : elle tombe aussi
 //  quand une source manque, quand un fichier du Drehbuch viole le schéma, ou
-//  quand un geste couvre un élément qui n'existe pas.
+//  quand un geste couvre un élément qui n'existe pas. Une porte qu'un geste
+//  nomme et que le Gate Sweep ne connaît pas (une écriture d'App.jsx comme
+//  `App.mutiereAnwesen`) n'est pas un trou : elle est listée à part, comme un
+//  constat pour le registre des portes, et ne ferme pas la porte de sortie.
 // ============================================================
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { execFileSync } from "node:child_process";
@@ -320,6 +326,7 @@ export function planBerechnen({ inventar, gateSweep, gesten = [], drehbuchFehler
       else { if (!ankerExakt.has(a)) ankerExakt.set(a, []); ankerExakt.get(a).push(e.key); }
     }
   }
+  const fremdeSchirme = new Map(); // schirm d'une lecture qui ne nomme ni vue, ni onglet, ni écran P5 -> nombre
   const lesenDeckt = (l) => {
     const aus = [];
     const s = l && l.schirm ? String(l.schirm) : null;
@@ -327,6 +334,7 @@ export function planBerechnen({ inventar, gateSweep, gesten = [], drehbuchFehler
       if (l.profil === "mitarbeiter" && el.has(`ma-tab:${s}`)) aus.push(`ma-tab:${s}`);
       else if (el.has(`ansicht:${s}`)) aus.push(`ansicht:${s}`);
       if (el.has(`schirm-p5:${s}`)) aus.push(`schirm-p5:${s}`);
+      if (!aus.length) fremdeSchirme.set(s, (fremdeSchirme.get(s) || 0) + 1);
     }
     const a = l && l.anker ? String(l.anker) : null;
     if (a) {
@@ -338,6 +346,7 @@ export function planBerechnen({ inventar, gateSweep, gesten = [], drehbuchFehler
 
   // 4. les gestes
   const unbekannt = [];
+  const ausserhalb = new Map(); // porte nommée par un geste, absente du Gate Sweep -> ids des gestes
   const gesteTage = new Map();  // clé -> Set(jours)
   const gesteOrte = new Map();  // id -> lieux touchés
   const gestenSortiert = gesten.filter((g) => g && g.id).sort((a, b) => cmp(a.id, b.id));
@@ -362,7 +371,7 @@ export function planBerechnen({ inventar, gateSweep, gesten = [], drehbuchFehler
     if (g.tor) {
       const key = `tor:${g.tor}`;
       if (el.has(key)) keys.add(key);
-      else unbekannt.push({ geste: g.id, verweis: `tor ${g.tor} (absente de gate-sweep.json)` });
+      else { if (!ausserhalb.has(g.tor)) ausserhalb.set(g.tor, []); ausserhalb.get(g.tor).push(g.id); }
       if (torSchreibend.get(g.tor)) {
         for (const k of g.kontrollen || []) keys.add(`kontrolle:${g.tor}|${k}`);
         if (istOk(g)) keys.add(`kontrolle:${g.tor}|GOOD ACTOR`);
@@ -532,7 +541,8 @@ export function planBerechnen({ inventar, gateSweep, gesten = [], drehbuchFehler
 
   const ok = trous.length === 0 && fehlendeQuellen.length === 0 && drehbuchFehler.length === 0 && unbekannt.length === 0;
   const aliase = [...aliasVon.entries()].sort((a, b) => cmp(a[0], b[0])).map(([von, nach]) => ({ von, nach }));
-  const resume = resumeSchreiben({ familien, trous, fehlendeQuellen, gesten: g, drehbuchFehler, unbekannt, nichtZuDecken, ausgeschlossen, unsigniert, aliase, ok });
+  const toreAusserhalb = [...ausserhalb.entries()].sort((a, b) => cmp(a[0], b[0])).map(([tor, ids]) => ({ tor, gesten: ids.length, beispiel: ids[0] }));
+  const resume = resumeSchreiben({ familien, trous, fehlendeQuellen, gesten: g, drehbuchFehler, unbekannt, nichtZuDecken, ausgeschlossen, unsigniert, aliase, toreAusserhalb, ok });
 
   return {
     _: "Le plan de couverture du LAUF 4 (scripts/v10/lauf4/deckung-plan.mjs, version 4, Wortlaut 540). Pour chaque chose à couvrir, les gestes qui la couvrent au banc et à l'écran ; les trous par famille, par jour et par profil. Déterministe : aucune heure de calcul.",
@@ -546,6 +556,8 @@ export function planBerechnen({ inventar, gateSweep, gesten = [], drehbuchFehler
     gesten: g,
     drehbuchFehler: [...drehbuchFehler],
     unbekannteVerweise: unbekannt.sort((a, b) => cmp(a.geste + a.verweis, b.geste + b.verweis)),
+    toreAusserhalbDesRegisters: toreAusserhalb,
+    schirmeAusserhalbDesInventars: [...fremdeSchirme.entries()].sort((a, b) => cmp(a[0], b[0])).map(([schirm, lesungen]) => ({ schirm, lesungen })),
     aliase,
     ketten: ketten.map((k) => ({ id: k.id, name: k.name, maillons: k.glieder.length, konzept: k.konzept, drehbuchV3: k.drehbuchV3 })),
     tage: tagUebersicht,
@@ -566,7 +578,7 @@ export const REGELN = Object.freeze([
   "R6 Un trou est un élément à qui il manque le banc ou l'écran ; procédure et clauses remplacées sont tenues à part ; une exclusion ne vaut que signée.",
 ]);
 
-function resumeSchreiben({ familien, trous, fehlendeQuellen, gesten, drehbuchFehler, unbekannt, nichtZuDecken, ausgeschlossen, unsigniert, aliase, ok }) {
+function resumeSchreiben({ familien, trous, fehlendeQuellen, gesten, drehbuchFehler, unbekannt, nichtZuDecken, ausgeschlossen, unsigniert, aliase, toreAusserhalb, ok }) {
   const z = [];
   z.push(ok ? "Le plan est fermé : chaque chose à couvrir a son geste au banc et à l'écran." : `Le plan est ouvert : ${trous.length} trou(s).`);
   z.push(`Gestes lus : ${gesten.gesamt} (${Object.entries(gesten.parQuelle).map(([q, n]) => `${q} ${n}`).join(", ") || "aucun"}) ; jouables au banc seulement ${gesten.nurBanc.length}, à l'écran seulement ${gesten.nurEcran.length}, d'aucun côté ${gesten.keinerSeite.length}.`);
@@ -583,6 +595,7 @@ function resumeSchreiben({ familien, trous, fehlendeQuellen, gesten, drehbuchFeh
   if (aliase.length) z.push(`Anciens noms suivis vers l'inventaire d'aujourd'hui : ${aliase.length}.`);
   if (drehbuchFehler.length) z.push(`Fautes de schéma dans le Drehbuch : ${drehbuchFehler.length}.`);
   if (unbekannt.length) z.push(`Renvois de gestes vers un élément inconnu : ${unbekannt.length}.`);
+  if (toreAusserhalb.length) z.push(`Portes nommées par des gestes et absentes du Gate Sweep (constat pour le registre, pas un trou) : ${toreAusserhalb.length}, dans ${toreAusserhalb.reduce((n, t) => n + t.gesten, 0)} geste(s).`);
   return z;
 }
 
