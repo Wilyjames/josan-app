@@ -62,7 +62,7 @@ import BerichtChips from "./BerichtChips.jsx";
 import {
   BERICHT_STATUS, berichtStatus, berichtStatusRoh, berichtStatusMeta,
   berichtPeriode, berichtGelesenText, berichtAnlagen, anlageGroesse,
-  darfAnlageEntfernen, istArchiviert,
+  anlageEntfernenRefus, istArchiviert,
   // 29.09.2026 (D3) — tout ce que ce panneau montre se décide dans la
   // logique : l'écran ne fait que le porter.
   berichtOrt, berichtAbsaetze, berichtKennzahlen,
@@ -196,7 +196,11 @@ export default function BerichtLeser({
   const gelesen = istBerichtGelesen(b);
   const bearbeitet = istBerichtBearbeitet(b);
   const darfNachreichen = darfAnlageNachreichen(b, akteur, drole, schreibRechte);
-  const darfEntfernen = darfAnlageEntfernen(b, akteur, drole);
+  // 12.10.2026 (M6, bl-r2) : le motif voyage avec le droit. Le bouton ne
+  // disparaît plus quand il est refusé — il reste et il DIT pourquoi, comme
+  // ses deux voisins (« Als Aufgabe übernehmen », « Verknüpfen »).
+  const entfernenRefus = anlageEntfernenRefus(b, akteur, drole);
+  const darfEntfernen = !entfernenRefus;
   const vorlage = berichtAufgabeVorlage(b);
 
   /** Le motif EXACT du refus de complément — jamais un bouton muet. */
@@ -388,9 +392,14 @@ export default function BerichtLeser({
                       {tt("nachgereicht")}{a.ts ? " · " + zeitText(a.ts) : ""}
                     </span>
                   )}
-                  {onAnlageEntfernen && darfEntfernen && (
+                  {/* LE RETRAIT REFUSÉ RESTE ET DIT POURQUOI (M6, bl-r2).
+                      Sans `onAnlageEntfernen`, ce lecteur n'est pas câblé au
+                      geste : il n'y a pas de bouton à griser, il n'y a pas de
+                      geste — c'est la seule absence qui se justifie. */}
+                  {onAnlageEntfernen && (
                     <button type="button" className="btn-ghost sm"
                       data-anker="bericht-leser-anlage-entfernen"
+                      disabled={!darfEntfernen} title={entfernenRefus ? tt(entfernenRefus) : ""}
                       onClick={() => onAnlageEntfernen(b, a)}>
                       {tt("Anhang entfernen")}
                     </button>

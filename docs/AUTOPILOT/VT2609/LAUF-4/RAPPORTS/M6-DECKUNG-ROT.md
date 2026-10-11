@@ -105,7 +105,11 @@ Sept des onze tombent d'ailleurs sur **une seule cause** (un courriel réel, por
 `admin-accounts`) : le jour où un bac à sable de courriels existera, sept fonctions
 redeviendront jouables d'un coup.
 
-## 6. Les défauts d'app, par gravité
+## 6. Les défauts d'app, par gravité — **les deux premiers sont réparés**
+
+> **12.10.2026, même jour** — Wilfrid : « répare les deux défauts d'app ». C'est fait, et
+> chaque réparation a son garde au banc. Les deux sections ci-dessous gardent le constat
+> d'origine, suivi de ce qui a changé.
 
 ### ⓵ La Zeiterfassung ne reçoit JAMAIS ses Klärungen (U-ZE-10) — le plus grave
 
@@ -120,10 +124,28 @@ est grisé sur « Dieser Schirm ist ohne Klärungsfaden eingebunden. »
 L'écran est honnête (il dit « pas lu », il n'écrit pas zéro), mais **la fonction annoncée
 n'existe pas en service**. Un écran livré sans son hôte.
 
-*Réparation* : câbler `klaerungen` (et `onKlaerung`) aux cinq montages depuis
-`modules/ln/klaerung.js`. Le composant est prêt : il lit déjà la prop (`zeilenAus`,
-l. 253-255) et sait peindre les trois états. Le travail est côté hôtes, et la vue `lohn`
-du Lohn-Monat (l. 16411) est la plus exposée, puisque c'est là qu'on clôt un mois.
+**RÉPARÉ.** Les cinq hôtes passent désormais la prop, et tous lisent la **même file** que
+les trois lecteurs qui la portaient déjà (`KLAERUNG_QK` : DurchfuehrungBoard,
+BaustellenPostfach, LnManagementView) — aucune seconde copie :
+
+| hôte | vue | ce qui a été posé |
+|---|---|---|
+| `App.jsx` · `Dispo` (2 montages) | durchfuehrung, lohn | une lecture `zbKlaerQ`, passée aux deux |
+| `App.jsx` · `LohnMonatView` | lohn (Lohn-Monat) | sa propre lecture |
+| `App.jsx` · `MaPlan` | sakra | sa propre lecture |
+| `LnManagementView.jsx` | ln | **il lisait déjà la file** et la passait à tout le monde sauf à la Zeiterfassung |
+
+Trois points de doctrine tenus. Une lecture non faite descend en **`null`**, jamais en `[]`
+(`useQuery` rend `undefined` avant d'avoir lu ; un `|| []` aurait peint « aucune Klärung »
+sur un silence — le n°450 à l'échelle d'une case). `onKlaerung` n'a **pas** été ajouté là où
+il manquait : ouvrir un fil depuis la vue `lohn` ou `sakra` serait une fonction neuve, pas
+une réparation, et leur bouton porte déjà son motif. Et le composant n'a pas bougé d'une
+ligne : il lisait déjà la prop (`zeilenAus`, l. 253-255) et savait peindre les trois états.
+
+*Garde* : `deckung-rot-pforten.test.js`, « U-ZE-10 » — trois cas, dont un qui rougit si un
+montage neuf de la Zeiterfassung oublie la prop, et un qui refuse l'aplatissement en `[]`.
+*Reste à faire* : mesurer à l'écran, avec une Klärung « offen » semée sur une Schicht de la
+semaine jouée. La fonction n'est verte au registre que quand elle a été VUE.
 
 ### ⓶ Le retrait d'une pièce disparaît au lieu de dire pourquoi (bl-r2)
 
@@ -134,8 +156,29 @@ fautive. Dans le même écran, à cent lignes de là, les deux boutons voisins
 (`bericht-leser-aufgabe-neu` l. 481, `bericht-leser-aufgabe-verweis` l. 496) restent et
 portent leur motif. La fonction annonce « et l'état le dit » ; l'écran ne dit rien.
 
-*Réparation* : une ligne — rendre le bouton toujours, `disabled={!darfEntfernen}` et un
-`title` qui nomme laquelle des trois causes s'applique. Aucune règle ne change.
+**RÉPARÉ**, et la règle n'a pas changé d'un iota — c'est sa restitution qui a changé.
+
+`anlageEntfernenRefus(b, akteur, drole)` (`logic.js:846`) rend `null` ou **l'une de ses
+quatre causes, nommée** : rapport archivé, rapport lu, rapport déjà en cours, pas l'auteur
+ni son département. `darfAnlageEntfernen` n'est plus qu'une lecture de ce refus
+(`return anlageEntfernenRefus(…) === null;`) : **une seule règle pour les trois lecteurs**
+— les deux écrans et la porte `anlageEntfernen` du repository. Deux fonctions qui jugeraient
+chacune feraient deux vérités le jour où l'une bouge.
+
+Les deux écrans gardent le bouton et le grisent avec son motif : `BerichtLeser.jsx:395` et
+`BerichtEingang.jsx:137`. Le second n'était pas dans le constat, mais il porte le **même
+geste** avec la **même règle** : n'en corriger qu'un aurait laissé la maison avec deux
+doctrines pour un seul retrait. La seule absence qui reste est celle qui se justifie : sans
+`onAnlageEntfernen`, ce lecteur n'est pas câblé au geste — il n'y a pas de bouton à griser,
+il n'y a pas de geste.
+
+Trois phrases neuves posées dans les **cinq langues** (`i18n.auto.js`) ; la quatrième
+reprend celle que la maison disait déjà d'un rapport archivé — aucun mot neuf là où il y en
+avait un.
+
+*Gardes* : « bl-r2 » (six cas, dont les cinq langues) ; et les deux bancs voisins rejoués
+verts — `d3-bericht-leser-kette` (28, il monte vraiment le composant) et
+`agenten-phase2-verwaltung-berichte-eingang` (22).
 
 ### ⓷ Le registre lui-même (voir §3)
 
@@ -154,6 +197,17 @@ jouable — exactement comme la clause 500 le fait déjà pour le staging.
 ### Ce que ce lot n'a pas fait
 
 Aucun écran n'a été ouvert : pas de navigateur, pas de staging, pas de base. Les preuves
-sont des lectures de code et des appels aux portes PURES. Une porte qui tient ne prouve pas
-qu'un écran la montre : les six fonctions classées `manque-de-mesure` restent à mesurer
-pour de vrai, avec leurs semis, et elles sont nommées une à une dans le JSONL.
+sont des lectures de code et des appels aux portes PURES, et les deux réparations sont
+vérifiées au banc, pas à l'œil. Une porte qui tient ne prouve pas qu'un écran la montre :
+les deux fonctions réparées, comme les six classées `manque-de-mesure`, restent à mesurer
+à l'écran avec leurs semis. Elles sont nommées une à une dans le JSONL.
+
+Les treize rouges de mesure n'ont **pas** été touchés : sept recettes à réécrire et six
+semis à poser ne sont pas de mon ressort ici, et la liste qui les nomme est le livrable.
+
+### Bancs rejoués
+
+`deckung-rot-pforten` 31 ✓ · `d3-bericht-leser-kette` 28 ✓ ·
+`agenten-phase2-verwaltung-berichte-eingang` 22 ✓ · `z2-schirm-vier-tueren-eine-wahrheit`
+45 ✓ · `z2-rendu-bureau-und-telefon` 25 ✓ · `i18n.coverage` 10 ✓ · `i18n.doublons` 5 ✓.
+Lint à zéro sur les neuf fichiers touchés.

@@ -567,7 +567,15 @@ import { ABSCHLUSS_KEY } from "../modules/abschluss/repository.js";
 // lui donner le Lohn-Monat (mesure S79 : le Teamleiter). Elle devient vraie.
 import MonatsAbschluss from "../modules/abschluss/components/MonatsAbschluss.jsx";
 import { kostenJeKopf } from "../modules/unterkunft/logic.js";
-import { seedeDemoLnKlaerung } from "../modules/ln/klaerung.js";
+// 12.10.2026 · LAUF 4, lot M6 (recette U-ZE-10) — LA ZEITERFASSUNG REÇOIT
+// ENFIN SES KLÄRUNGEN. Le composant déclarait la prop `klaerungen` depuis le
+// rapport Z2 ; aucun de ses cinq hôtes ne la passait. Le compteur de la case
+// (`ze-klaerung-n`) ne pouvait donc JAMAIS paraître, et l'historique d'une
+// journée disait partout « Die Klärungen konnten nicht gelesen werden » —
+// honnête, mais la fonction annoncée n'existait pas en service. On lit la
+// MÊME file que les trois autres lecteurs (`KLAERUNG_QK` : DurchfuehrungBoard,
+// BaustellenPostfach, LnManagementView), jamais une seconde copie.
+import { seedeDemoLnKlaerung, klaerungRepository, KLAERUNG_QK } from "../modules/ln/klaerung.js";
 // 04.09.2026 — S20 : l'Ist-Zeit d'un mois CLOS ne s'écrit plus en silence ;
 // elle ouvre un cas de Klärung chez la paie (voir `saveIst`, MaPlan).
 import { lohnKlaerungRepository } from "../modules/lohn/klaerung.js";
@@ -4248,6 +4256,12 @@ function Dispo(props){
   //  personne et le jour qu'on y cherche — plutôt que de promettre un saut qui
   //  n'aurait pas lieu, et de laisser quelqu'un chercher en silence.
   // ============================================================
+  //  UNE LECTURE NON FAITE NE COMPTE PAS ZÉRO : `useQuery` rend `undefined`
+  //  tant qu'il n'a pas lu, et c'est `null` qu'il faut passer — une liste
+  //  vide dirait « on a regardé, il n'y a aucune Klärung », ce qui est le
+  //  n°450 à l'échelle d'une case.
+  const zbKlaerQ=useQuery({queryKey:KLAERUNG_QK,queryFn:()=>klaerungRepository.liste()});
+  const zbKlaerungen=zbKlaerQ.data===undefined?null:(zbKlaerQ.data||[]);
   const zbKlaerungOeffnen=(ref)=>{
     const nom=(ref&&clean(ref.name))||"";
     const jour=(ref&&String(ref.tag||"").slice(0,10))||"";
@@ -5715,7 +5729,7 @@ function Dispo(props){
             drole={drole} schreibRechte={(data&&data.stammdaten&&data.stammdaten.schreibrechte)||null}
             anwesen={props.anwesen} ist={props.ist} durchfuehrung={props.durchfuehrung}
             antraege={props.antraege} conf={props.conf2} toast={props.toast}
-            saetzeCent={props.saetzeCent}
+            saetzeCent={props.saetzeCent} klaerungen={zbKlaerungen}
             onKlaerung={zbKlaerungOeffnen}/>}
         </>:<KeineWoche go={go}/>)}
         {/* ============================================================
@@ -5802,7 +5816,7 @@ function Dispo(props){
             schreibRechte={(data&&data.stammdaten&&data.stammdaten.schreibrechte)||null}
             anwesen={props.anwesen} ist={props.ist} durchfuehrung={props.durchfuehrung}
             antraege={props.antraege} conf={props.conf2} toast={props.toast}
-            saetzeCent={props.saetzeCent}
+            saetzeCent={props.saetzeCent} klaerungen={zbKlaerungen}
             onKlaerung={zbKlaerungOeffnen}/>:<KeineWoche go={go}/>)}
         </>}
         {view==="lohn"&&<LohnView {...props}/>}
@@ -15740,6 +15754,10 @@ function LohnMonatView({data,lohnAb,setLohnAb,toast,setStammdaten,updateWeek,ist
   const darfExport=darfLohn("lohn_export",drole||"",(sd&&sd.schreibrechte)||null);
   const[seg,setSeg]=useState("alle");
   const[nurOk,setNurOk]=useState(false);
+  // M6 (U-ZE-10) : les Klärungen de la case, même file que les autres
+  // lecteurs. `undefined` → `null` : une lecture non faite ne compte pas zéro.
+  const zbKlaerQ=useQuery({queryKey:KLAERUNG_QK,queryFn:()=>klaerungRepository.liste()});
+  const zbKlaerungen=zbKlaerQ.data===undefined?null:(zbKlaerQ.data||[]);
   const all=useMemo(()=>allEinsaetze(data).map(e=>({...e,date:dayDate(e.monday,e.tag)}))
     .filter(e=>e.date&&e.wirk.zaehlt),[data]);
   // ============================================================
@@ -16415,6 +16433,7 @@ function LohnMonatView({data,lohnAb,setLohnAb,toast,setStammdaten,updateWeek,ist
       durchfuehrung={durchfuehrung!=null?durchfuehrung:null}
       antraege={antraege!=null?antraege:null} conf={conf2!=null?conf2:null}
       saetzeCent={saetzeCent!=null?saetzeCent:null}
+      klaerungen={zbKlaerungen}
       toast={toast}/>}
   </div>);
 }
@@ -19916,6 +19935,11 @@ function MaPlan({data,name,wi,setWi,week,me,hinweise,conf,setConf,abs,toast,msgs
         setTimeout(()=>el.classList.remove("mcard-flash"),1800);}},120);
   },[schichtZiel&&schichtZiel.t]);
   const[istOpen,setIstOpen]=useState({});
+  // M6 (U-ZE-10) : la vue Sakra MONTRE les fils de la case, elle n'en ouvre
+  // aucun (le Mitarbeiter ne pose pas de Klärung : `onKlaerung` reste absent,
+  // et son bouton porte déjà le motif). `undefined` → `null`.
+  const zbKlaerQ=useQuery({queryKey:KLAERUNG_QK,queryFn:()=>klaerungRepository.liste()});
+  const zbKlaerungen=zbKlaerQ.data===undefined?null:(zbKlaerQ.data||[]);
   const tol=+data.stammdaten.istToleranz||15;
   const upLn=async(ev)=>{const f=ev.target.files&&ev.target.files[0];ev.target.value="";
     if(nurLesen)return sperrHinweis();
@@ -20216,6 +20240,7 @@ function MaPlan({data,name,wi,setWi,week,me,hinweise,conf,setConf,abs,toast,msgs
         anwesen={anwesen!=null?anwesen:null} ist={ist!=null?ist:null}
         durchfuehrung={durchfuehrung!=null?durchfuehrung:null}
         antraege={antraege!=null?antraege:null} conf={conf2!=null?conf2:null}
+        klaerungen={zbKlaerungen}
         toast={toast}/>
     </div>}
     {next&&(()=>{const diff=next.start-now;

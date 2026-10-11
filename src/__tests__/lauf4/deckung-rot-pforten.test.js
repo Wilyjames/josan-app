@@ -31,6 +31,10 @@ import {
 import { vorschlaegeFuer, INDIZ } from "../../lib/dokument/vorschlaege.js";
 import { personenMitCodes, darfZoneUnterschreiben, RECHT_ART } from "../../lib/dokument/unterschrift.js";
 import { korrekturPruefen } from "../../lib/dokument/korrektur.js";
+import {
+  anlageEntfernenRefus, darfAnlageEntfernen, ANLAGE_ENTFERNEN_REFUS,
+} from "../../modules/koordination/logic.js";
+import auto from "../../i18n.auto.js";
 
 // La racine se tire du FICHIER, jamais du dossier courant : un banc lancé
 // depuis ailleurs lirait alors un autre arbre ([[apercu-depuis-un-arbre-perime]]).
@@ -121,31 +125,50 @@ describe("U-ZE-02 · « abwesend » sans motif n'écrit rien, il ouvre le champ"
 
 // ------------------------------------------------------------
 //  U-ZE-10 — « La case et son passé », section Klärung.
-//  DÉFAUT D'APP : la prop `klaerungen` n'est passée par AUCUN hôte, donc le
-//  compteur `ze-klaerung-n` ne peut jamais paraître et l'historique dit
-//  toujours « nicht gelesen ». [[ecran-livre-sans-hote]]
+//
+//  DÉFAUT D'APP TROUVÉ LE 12.10 ET RÉPARÉ LE MÊME JOUR : la prop `klaerungen`
+//  était déclarée depuis le rapport Z2 et AUCUN des cinq hôtes ne la passait.
+//  Le compteur ze-klaerung-n ne pouvait jamais paraître, et l'historique
+//  disait partout « nicht gelesen » ([[ecran-livre-sans-hote]]).
+//
+//  CE BANC GARDE LA RÉPARATION, il ne raconte plus le défaut : si un montage
+//  neuf de la Zeiterfassung oublie la prop, ou si quelqu'un aplatit la lecture
+//  non faite en `[]`, il rougit. C'est la seule façon qu'un écran ne reperde
+//  pas sa donnée en silence.
 // ------------------------------------------------------------
-describe("U-ZE-10 · aucun hôte ne passe les Klärungen à la Zeiterfassung", () => {
+describe("U-ZE-10 · les cinq hôtes passent leurs Klärungen à la Zeiterfassung", () => {
   it("le composant attend la prop, avec `null` pour défaut", () => {
     const src = quelle("src/modules/zeitbefund/components/Zeiterfassung.jsx");
     expect(src).toContain("klaerungen = null,");
     expect(src).toContain('data-anker="ze-klaerung-n"');
     expect(src).toContain('data-anker="ze-klaerung-ungemessen"');
-    // Rien ne la charge de l'intérieur : pas de requête des Klärungen ici.
-    expect(/klaerungenQ|useKlaerungen/.test(src)).toBe(false);
   });
 
-  it("les cinq montages de l'écran ne la passent jamais", () => {
+  it("CHACUN des cinq montages la passe", () => {
     const hotes = ["src/legacy/App.jsx", "src/modules/ln/components/LnManagementView.jsx"];
     let montages = 0;
     for (const h of hotes) {
       const src = quelle(h);
-      for (const m of src.matchAll(/<Zeiterfassung\b[\s\S]{0,1600}?\/>/g)) {
+      for (const m of src.matchAll(/<Zeiterfassung\b[\s\S]{0,2000}?\/>/g)) {
         montages += 1;
-        expect(m[0]).not.toMatch(/\bklaerungen\s*=/);
+        expect(m[0], `un montage de la Zeiterfassung sans ses Klärungen dans ${h}`)
+          .toMatch(/\bklaerungen=/);
       }
     }
-    expect(montages).toBeGreaterThanOrEqual(5);
+    expect(montages).toBe(5);
+  });
+
+  it("tous lisent la MÊME file, et une lecture non faite descend en `null`", () => {
+    for (const h of ["src/legacy/App.jsx", "src/modules/ln/components/LnManagementView.jsx"]) {
+      const src = quelle(h);
+      expect(src).toContain("KLAERUNG_QK");
+      // Jamais `|| []` sur le chemin de cette prop : une liste vide dirait
+      // « on a regardé, il n'y a aucune Klärung » sur une lecture refusée.
+      expect(src).toMatch(/data === undefined \? null|data===undefined\?null/);
+    }
+    // Trois lecteurs portaient déjà cette file : la Zeiterfassung n'en ouvre
+    // pas une quatrième copie.
+    expect(quelle("src/modules/ln/klaerung.js")).toContain('export const KLAERUNG_QK = ["ln", "klaerung"];');
   });
 });
 
@@ -315,30 +338,83 @@ describe("dcz-r1 · le moteur des propositions rend bien une proposition", () =>
 
 // ------------------------------------------------------------
 //  bl-r2 — « Une pièce se joint, se relit et se retire — et l'état le DIT ».
-//  DÉFAUT D'APP : le retrait refusé fait DISPARAÎTRE le bouton, sans motif,
-//  dans un écran où ses deux voisins immédiats sont grisés AVEC leur title.
-//  [[refus-motif-obligatoire]], [[garde-fou-cache-manque]]
+//
+//  DÉFAUT D'APP TROUVÉ LE 12.10 ET RÉPARÉ LE MÊME JOUR : le retrait refusé
+//  faisait DISPARAÎTRE le bouton, sans un mot, dans un écran où ses deux
+//  voisins immédiats sont grisés AVEC leur title. La règle était juste, sa
+//  restitution ne l'était pas ([[refus-motif-obligatoire]],
+//  [[garde-fou-cache-manque]]).
+//
+//  CE BANC GARDE LA RÉPARATION sur ses deux faces : le motif NOMMÉ côté règle
+//  pure, et les deux écrans qui le montrent au lieu d'escamoter le geste.
 // ------------------------------------------------------------
-describe("bl-r2 · le retrait d'une pièce disparaît au lieu de dire pourquoi", () => {
-  const src = quelle("src/modules/koordination/components/BerichtLeser.jsx");
+describe("bl-r2 · le retrait refusé reste, et il dit pourquoi", () => {
+  const b = (o) => ({ status: "neu", autor: "Timon Neuber", abteilung: "bau", ...o });
 
-  it("le bouton de retrait est MONTÉ SOUS CONDITION — pas grisé", () => {
-    expect(src).toContain("{onAnlageEntfernen && darfEntfernen && (");
-    const i = src.indexOf('data-anker="bericht-leser-anlage-entfernen"');
-    expect(i).toBeGreaterThan(0);
-    // Dans les signes qui portent ce bouton : ni `disabled`, ni `title`.
-    const bloc = src.slice(i - 200, i + 200);
-    expect(/disabled=/.test(bloc)).toBe(false);
-    expect(/title=/.test(bloc)).toBe(false);
+  it("la règle nomme chacune de ses quatre causes", () => {
+    expect(anlageEntfernenRefus(b({}), "Timon Neuber")).toBe(null);
+    expect(anlageEntfernenRefus(b({ autor: "" }), "", "bau")).toBe(null);
+    expect(anlageEntfernenRefus(b({}), "Wilfrid"))
+      .toBe(ANLAGE_ENTFERNEN_REFUS.NICHT_VERFASSER);
+    expect(anlageEntfernenRefus(b({ gelesenAm: "2026-12-08T09:00:00.000Z" }), "Timon Neuber"))
+      .toBe(ANLAGE_ENTFERNEN_REFUS.GELESEN);
+    expect(anlageEntfernenRefus(b({ status: "in_bearbeitung" }), "Timon Neuber"))
+      .toBe(ANLAGE_ENTFERNEN_REFUS.NICHT_MEHR_NEU);
+    expect(anlageEntfernenRefus(b({ archiviert: true }), "Timon Neuber"))
+      .toBe(ANLAGE_ENTFERNEN_REFUS.ARCHIVIERT);
+    // Chaque motif est une PHRASE, pas un code : c'est un title d'écran.
+    for (const t of Object.values(ANLAGE_ENTFERNEN_REFUS)) {
+      expect(t.length).toBeGreaterThan(20);
+      expect(t.endsWith(".")).toBe(true);
+    }
   });
 
-  it("ses deux voisins du même écran, eux, portent le refus et son motif", () => {
+  it("le droit n'est plus qu'une lecture du refus : une seule règle", () => {
+    expect(darfAnlageEntfernen(b({}), "Timon Neuber")).toBe(true);
+    expect(darfAnlageEntfernen(b({}), "Wilfrid")).toBe(false);
+    expect(quelle("src/modules/koordination/logic.js"))
+      .toContain("return anlageEntfernenRefus(b, akteur, drole) === null;");
+  });
+
+  it("le lecteur montre le bouton grisé avec son motif", () => {
+    const src = quelle("src/modules/koordination/components/BerichtLeser.jsx");
+    const i = src.indexOf('data-anker="bericht-leser-anlage-entfernen"');
+    expect(i).toBeGreaterThan(0);
+    const bloc = src.slice(i, i + 260);
+    expect(bloc).toContain("disabled={!darfEntfernen}");
+    expect(bloc).toContain("title={entfernenRefus ? tt(entfernenRefus)");
+    // Et le geste ne dépend plus du droit pour EXISTER.
+    expect(src).not.toContain("{onAnlageEntfernen && darfEntfernen && (");
+  });
+
+  it("l'écran d'entrée applique la même doctrine, pas une seconde", () => {
+    const src = quelle("src/modules/koordination/components/BerichtEingang.jsx");
+    expect(src).toContain("anlageEntfernenRefus(b, akteur, drole)");
+    expect(src).toContain("disabled={!!entfernenRefus}");
+    expect(src).toContain("title={entfernenRefus ? tt(entfernenRefus)");
+  });
+
+  it("les deux voisins du lecteur portaient déjà le refus et son motif", () => {
+    const src = quelle("src/modules/koordination/components/BerichtLeser.jsx");
     for (const anker of ["bericht-leser-aufgabe-neu", "bericht-leser-aufgabe-verweis"]) {
       const i = src.indexOf(`data-anker="${anker}"`);
       expect(i).toBeGreaterThan(0);
       const bloc = src.slice(i, i + 320);
       expect(/disabled=/.test(bloc)).toBe(true);
       expect(/title=/.test(bloc)).toBe(true);
+    }
+  });
+
+  it("les trois phrases neuves se disent dans les cinq langues", () => {
+    const neuves = [ANLAGE_ENTFERNEN_REFUS.GELESEN, ANLAGE_ENTFERNEN_REFUS.NICHT_MEHR_NEU,
+      ANLAGE_ENTFERNEN_REFUS.NICHT_VERFASSER];
+    for (const l of ["fr", "en", "tr", "pl", "ro"]) {
+      for (const t of neuves) {
+        expect(auto[l][t], `${t} manque en ${l}`).toBeTruthy();
+        expect(auto[l][t]).not.toBe(t);
+      }
+      // Et le quatrième motif REPREND une phrase que la maison disait déjà.
+      expect(auto[l][ANLAGE_ENTFERNEN_REFUS.ARCHIVIERT]).toBeTruthy();
     }
   });
 });
