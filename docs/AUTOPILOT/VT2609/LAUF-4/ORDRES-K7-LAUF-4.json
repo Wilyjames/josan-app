@@ -1,0 +1,126 @@
+{
+ "_": "Les ordres du lot K7 (troisième semaine, T15 à T17), dérivés du plan de couverture. AUCUNE SOURCE NE DATE CES MAILLONS PAR JOUR : la prose du Drehbuch v3 s'arrête au 09.12 (jour 14) ; dater chacun des jours 15 à 21 (10.12 au 16.12) est le travail de conversion de K7, pas une donnée lue ailleurs.",
+ "lot": "K7",
+ "fenetre": {
+  "von": "2026-12-10",
+  "bis": "2026-12-16"
+ },
+ "note": "sans jour : voir l'avertissement ci-dessus",
+ "totalMaillons": 24,
+ "chaines": [
+  {
+   "kette": "T15",
+   "nom": "La fin d'un chantier",
+   "maillons": [
+    {
+     "key": "kette:T15|1",
+     "titel": "T15 La fin d'un chantier, maillon 1 : Dernière Schicht"
+    },
+    {
+     "key": "kette:T15|2",
+     "titel": "T15 La fin d'un chantier, maillon 2 : dernier LN et Nachweis-Paket"
+    },
+    {
+     "key": "kette:T15|3",
+     "titel": "T15 La fin d'un chantier, maillon 3 : Abnahme"
+    },
+    {
+     "key": "kette:T15|4",
+     "titel": "T15 La fin d'un chantier, maillon 4 : Schlussrechnung (Leistungszeitraum)"
+    },
+    {
+     "key": "kette:T15|5",
+     "titel": "T15 La fin d'un chantier, maillon 5 : retour du Material, Eigentum soldé"
+    },
+    {
+     "key": "kette:T15|6",
+     "titel": "T15 La fin d'un chantier, maillon 6 : véhicule libéré"
+    },
+    {
+     "key": "kette:T15|7",
+     "titel": "T15 La fin d'un chantier, maillon 7 : Auszug de l'Unterkunft"
+    },
+    {
+     "key": "kette:T15|8",
+     "titel": "T15 La fin d'un chantier, maillon 8 : Fahrgemeinschaft dissoute"
+    },
+    {
+     "key": "kette:T15|9",
+     "titel": "T15 La fin d'un chantier, maillon 9 : Statistik et Rentabilität finales"
+    },
+    {
+     "key": "kette:T15|10",
+     "titel": "T15 La fin d'un chantier, maillon 10 : DATEV"
+    }
+   ]
+  },
+  {
+   "kette": "T16",
+   "nom": "Le nouvel Auftrag",
+   "maillons": [
+    {
+     "key": "kette:T16|1",
+     "titel": "T16 Le nouvel Auftrag, maillon 1 : Un des sept Kunden semés"
+    },
+    {
+     "key": "kette:T16|2",
+     "titel": "T16 Le nouvel Auftrag, maillon 2 : Machbarkeit (Projektmanager)"
+    },
+    {
+     "key": "kette:T16|3",
+     "titel": "T16 Le nouvel Auftrag, maillon 3 : Projekt et budget"
+    },
+    {
+     "key": "kette:T16|4",
+     "titel": "T16 Le nouvel Auftrag, maillon 4 : Baustelle"
+    },
+    {
+     "key": "kette:T16|5",
+     "titel": "T16 Le nouvel Auftrag, maillon 5 : planification de la semaine suivante"
+    },
+    {
+     "key": "kette:T16|6",
+     "titel": "T16 Le nouvel Auftrag, maillon 6 : Unterkunft, Fuhrpark, Material réservés"
+    },
+    {
+     "key": "kette:T16|7",
+     "titel": "T16 Le nouvel Auftrag, maillon 7 : Checkliste"
+    }
+   ]
+  },
+  {
+   "kette": "T17",
+   "nom": "Une personne arrive, une autre part",
+   "maillons": [
+    {
+     "key": "kette:T17|1",
+     "titel": "T17 Une personne arrive, une autre part, maillon 1 : Embauche par l'app"
+    },
+    {
+     "key": "kette:T17|2",
+     "titel": "T17 Une personne arrive, une autre part, maillon 2 : documents, Unterweisung, Einführung"
+    },
+    {
+     "key": "kette:T17|3",
+     "titel": "T17 Une personne arrive, une autre part, maillon 3 : première Schicht"
+    },
+    {
+     "key": "kette:T17|4",
+     "titel": "T17 Une personne arrive, une autre part, maillon 4 : Austritt d'une personne U310"
+    },
+    {
+     "key": "kette:T17|5",
+     "titel": "T17 Une personne arrive, une autre part, maillon 5 : dernière paie"
+    },
+    {
+     "key": "kette:T17|6",
+     "titel": "T17 Une personne arrive, une autre part, maillon 6 : Akte"
+    },
+    {
+     "key": "kette:T17|7",
+     "titel": "T17 Une personne arrive, une autre part, maillon 7 : plus planifiable"
+    }
+   ]
+  }
+ ]
+}

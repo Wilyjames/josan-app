@@ -1,0 +1,2772 @@
+{
+ "_": "Les ordres du lot K5, dérivés du plan de couverture (scripts/v10/lauf4/ordres-par-jour.mjs). Pour chaque jour, ce que la prose du Drehbuch v3 nomme et que le Drehbuch structuré ne couvre pas encore, ni au banc ni à l'écran. Un élément absent de la prose d'un jour n'y figure pas : voir DECKUNG-PLAN-LAUF-4.json pour le total, qui compte aussi ce qu'aucun jour ne nomme.",
+ "lot": "K5",
+ "fenetre": {
+  "von": "2026-11-26",
+  "bis": "2026-12-02"
+ },
+ "planDe": {
+  "dossier": "docs/AUTOPILOT/VT2609/LAUF-4/drehbuch",
+  "gesten": 877,
+  "fehler": 0
+ },
+ "totalOrdres": 673,
+ "jours": [
+  {
+   "tag": "2026-11-26",
+   "funktion": [
+    {
+     "key": "funktion:BE|kraftstoff|kraftstoff-belegverlust",
+     "titel": "Leitstand › Belege › 🚫 Beleg verloren (Belegverlust erfassen)"
+    },
+    {
+     "key": "funktion:BE|kraftstoff|kraftstoff-erinnern",
+     "titel": "Leitstand › Belege › 🔔 Erinnern"
+    },
+    {
+     "key": "funktion:BE|kraftstoff|kraftstoff-freigabe-korrigieren",
+     "titel": "Leitstand › Anfragen › ✎ Freigegeben — Korrigieren"
+    },
+    {
+     "key": "funktion:BE|kraftstoff|kraftstoff-pruefung-wieder-oeffnen · H2|kraftstoff|kraftstoff-pruefung-wieder-oeffnen",
+     "titel": "Leitstand › Belege › ↩ Prüfung wieder öffnen"
+    },
+    {
+     "key": "funktion:BE|kraftstoff|kraftstoff-wieder-oeffnen",
+     "titel": "Leitstand › Anfragen › ↩ Entscheidung zurücknehmen (rouvrir un refus)"
+    },
+    {
+     "key": "funktion:BE|lnb|lnb-klaerung-fragen",
+     "titel": "Klärung › Poser une question à l'Einsatzleitung"
+    },
+    {
+     "key": "funktion:BE|lnb|lnb-rechnung-manuel-zeitraum-anr",
+     "titel": "Rechnung › Zuordnen manuell / par Leistungszeitraum / par A-Nummer / aufheben"
+    },
+    {
+     "key": "funktion:BE|lnb|lnb-sakra-kanal",
+     "titel": "Sakra-Kanal › Message de groupe / annonce épinglée"
+    },
+    {
+     "key": "funktion:BE|lohn|lohn-buero-bearbeiten",
+     "titel": "Büro › corriger une écriture (bearbeiten)"
+    },
+    {
+     "key": "funktion:BE|lohn|lohn-buero-corbeille",
+     "titel": "Büro › supprimer / restaurer une écriture (corbeille)"
+    },
+    {
+     "key": "funktion:BE|lohn|lohn-buero-konditionen",
+     "titel": "Büro › régler la condition d'un homme (Fixgehalt/Soll)"
+    },
+    {
+     "key": "funktion:BE|lohn|lohn-buero-pruefung-aufheben",
+     "titel": "Büro › reprendre une validation (pruefungAufheben)"
+    },
+    {
+     "key": "funktion:BE|lohn|lohn-export-csv",
+     "titel": "Lohn-Monat › Export CSV"
+    },
+    {
+     "key": "funktion:BE|lohn|lohn-export-excel",
+     "titel": "Lohn-Monat › Export Excel (Premium)"
+    },
+    {
+     "key": "funktion:BE|lohn|lohn-export-pdf",
+     "titel": "Lohn-Monat › Export PDF (Premium)"
+    },
+    {
+     "key": "funktion:BE|lohn|lohn-freigeben",
+     "titel": "Lohn-Monat › Lohn freigeben (par salarié)"
+    },
+    {
+     "key": "funktion:BE|lohn|lohn-suche-globale",
+     "titel": "Recherche globale › « Mitarbeiter suchen … »"
+    },
+    {
+     "key": "funktion:BE|master|master-demo-globale-off",
+     "titel": "Diagnose › MASTER-SCHALTER › Demo AUSSCHALTEN"
+    },
+    {
+     "key": "funktion:BE|master|master-demo-globale-on",
+     "titel": "Diagnose › MASTER-SCHALTER › Demo einschalten"
+    },
+    {
+     "key": "funktion:BE|master|master-journal-leeren",
+     "titel": "Diagnose › FEHLER & BUGS › Journal leeren"
+    },
+    {
+     "key": "funktion:BE|master|master-lese-umschalter",
+     "titel": "Diagnose › SYNCHRO › Lese-Umschalter (Team) — bascule KV/Tables par domaine"
+    },
+    {
+     "key": "funktion:BE|master|master-v2-rollen",
+     "titel": "Diagnose › SYNCHRO › v2-Rollen simulieren / setzen"
+    },
+    {
+     "key": "funktion:BE|master|master-warnungen-bereiche",
+     "titel": "Diagnose › WARNUNGEN ALLER BEREICHE"
+    },
+    {
+     "key": "funktion:BE|material|material-annahme-korrigieren",
+     "titel": "QR-Verfolgung › Journal — « ✎ Doch voll erhalten / Doch abgelehnt / Teilannahme » (corriger une réponse d'Übergabe)"
+    },
+    {
+     "key": "funktion:BE|material|material-engpass-avant-einsatz",
+     "titel": "Material › Woche — alerte « Materialprüfung vor Einsatz erforderlich » (Engpass)"
+    },
+    {
+     "key": "funktion:BE|material|material-etiketten-qr-einzel",
+     "titel": "QR-Verfolgung › Artikel — Étiquettes QR & « Individuelle QR-Codes je Kategorie » (Administrator)"
+    },
+    {
+     "key": "funktion:BE|material|material-fehlschlag-aufheben",
+     "titel": "QR-Verfolgung › Journal — « ↺ Fehlschlag aufheben »"
+    },
+    {
+     "key": "funktion:BE|material|material-journal-supprimer-ligne",
+     "titel": "QR-Verfolgung › Journal — 🗑 supprimer une ligne / réinitialiser tout le tableau (Administrator)"
+    },
+    {
+     "key": "funktion:BE|material|material-kaskade-storno",
+     "titel": "Material › Bestand & Radar — kaskade « MATERIAL-AUSGANG ANNULLIERT »"
+    },
+    {
+     "key": "funktion:BE|material|material-lage-bestandslage",
+     "titel": "Material › Lage & Analyse — BESTANDSLAGE (les neuf états réels)"
+    },
+    {
+     "key": "funktion:BE|material|material-lage-cout-pour-rien",
+     "titel": "Material › Lage & Analyse — « Was das Material umsonst kostet » (pertes, immobilisé, surstock)"
+    },
+    {
+     "key": "funktion:BE|material|material-lage-reutilisation",
+     "titel": "Material › Lage & Analyse — « Vor dem Neu-Ausgeben » (réutilisation)"
+    },
+    {
+     "key": "funktion:BE|material|material-menge-korrigieren",
+     "titel": "QR-Verfolgung › Journal — « ✎ Menge » (corriger la quantité d'une écriture)"
+    },
+    {
+     "key": "funktion:BE|material|material-nicht-angekommen",
+     "titel": "QR-Verfolgung › Journal — « ⚠ Nicht angekommen » (Fehlschlag) & la veille automatique des 14 jours"
+    },
+    {
+     "key": "funktion:BE|material|material-rueckgabe-radar",
+     "titel": "Material › Bestand & Radar — RÜCKGABE-RADAR (lecture + lien)"
+    },
+    {
+     "key": "funktion:BE|material|material-schaden-melden",
+     "titel": "QR-Verfolgung › Journal — « 💥 Schaden » (matériel détruit sur place)"
+    },
+    {
+     "key": "funktion:BE|material|material-verlust-melden",
+     "titel": "QR-Verfolgung › Journal — « ✖ Verlust » (l'objet perdu)"
+    },
+    {
+     "key": "funktion:BE|mitarbeiter|mitarbeiter-foto",
+     "titel": "Profil › Profilfoto ändern / entfernen"
+    },
+    {
+     "key": "funktion:BE|mitarbeiter|mitarbeiter-lohnabrechnung",
+     "titel": "Profil › Lohnabrechnungen herunterladen"
+    },
+    {
+     "key": "funktion:BE|mitarbeiter|mitarbeiter-meine-daten",
+     "titel": "Profil › Meine Daten — Startpunkt (adresse) & Telefon"
+    },
+    {
+     "key": "funktion:BE|mitarbeiter|mitarbeiter-nachweise",
+     "titel": "Profil › Nachweise (Sehtest, Tauglichkeit …) — réponse à un document demandé"
+    },
+    {
+     "key": "funktion:BE|mitarbeiter|mitarbeiter-passwort",
+     "titel": "Profil › Passwort ändern"
+    },
+    {
+     "key": "funktion:BE|mitarbeiter|mitarbeiter-push",
+     "titel": "Profil › Benachrichtigungen (Push)"
+    },
+    {
+     "key": "funktion:BE|mitarbeiter|mitarbeiter-sans-fiche · H2|mitarbeiter|mitarbeiter-sans-fiche",
+     "titel": "Compte sans fiche — « Kein Mitarbeiter-Datensatz »"
+    },
+    {
+     "key": "funktion:BE|mitarbeiter|mitarbeiter-sprache-notfall",
+     "titel": "Profil › Sprache, Geburtstag & Notfallkontakt"
+    },
+    {
+     "key": "funktion:BE|mitarbeiter|mitarbeiter-verfuegbarkeit",
+     "titel": "Profil › Meine Verfügbarkeit — 21 prochains jours"
+    },
+    {
+     "key": "funktion:BE|projektmanager|pm-aushang-suivi",
+     "titel": "Schwarzes Brett › Ändern / Löschen / Lesung zurücknehmen / Erinnern"
+    },
+    {
+     "key": "funktion:BE|projektmanager|pm-aushang-veroeffentlichen",
+     "titel": "Schwarzes Brett › Veröffentlichen (publier un Aushang)"
+    },
+    {
+     "key": "funktion:BE|projektmanager|pm-nachtrag-abrechnen",
+     "titel": "Nachträge › Abrechnet (dernière étape, définitive)"
+    },
+    {
+     "key": "funktion:BE|statistiker|statistiker-alarme",
+     "titel": "Wirtschafts-Cockpit › lire et ouvrir une alarme"
+    },
+    {
+     "key": "funktion:BE|statistiker|statistiker-eigene-kosten-korrigieren",
+     "titel": "Kostenmodell › Eigene Kosten korrigieren"
+    },
+    {
+     "key": "funktion:BE|statistiker|statistiker-eigene-kosten-loeschen",
+     "titel": "Kostenmodell › Eigene Kosten löschen (→ Papierkorb)"
+    },
+    {
+     "key": "funktion:BE|statistiker|statistiker-eigene-kosten-wiederherstellen",
+     "titel": "Kostenmodell › Eigene Kosten wiederherstellen"
+    },
+    {
+     "key": "funktion:BE|statistiker|statistiker-entscheidung-korrigieren",
+     "titel": "Wirtschafts-Cockpit › Vorschlag korrigieren (avant qu'un humain n'ait tranché)"
+    },
+    {
+     "key": "funktion:BE|statistiker|statistiker-pilotage",
+     "titel": "Wirtschafts-Cockpit › ouvrir une ligne du Baustellen-Pilotage"
+    },
+    {
+     "key": "funktion:BE|statistiker|statistiker-remontees",
+     "titel": "Kostenmodell › Remontées aus den Abteilungen (lecture)"
+    },
+    {
+     "key": "funktion:BE|teamleiter|teamleiter-durchfuehrung-abschluss",
+     "titel": "Durchführung › Schicht durchgeführt / nicht durchgeführt (Ausfall)"
+    },
+    {
+     "key": "funktion:BE|teamleiter|teamleiter-nachtrag-einreichen",
+     "titel": "Projekte › Nachtrag erfassen & einreichen (sans décider)"
+    },
+    {
+     "key": "funktion:BE|teamleiter|teamleiter-plan-kasten",
+     "titel": "Wochenplan (plan) — poser un Kasten (droit rarement exercé)"
+    },
+    {
+     "key": "funktion:BE|teamleiter|teamleiter-praesenz-kontrolle · H2|teamleiter|teamleiter-praesenz-kontrolle",
+     "titel": "Durchführung › Präsenz-Kontrolle (l'appel du chantier)"
+    },
+    {
+     "key": "funktion:BE|verwaltung|verwaltung-abwesenheit-telefonisch",
+     "titel": "Anträge › « ☎ Abwesenheit erfassen » — un appel téléphonique reçu"
+    },
+    {
+     "key": "funktion:BE|verwaltung|verwaltung-dokument-entfernen-retour",
+     "titel": "Unterlagenkasten › 🗑 retirer et ↩ rendre un document"
+    },
+    {
+     "key": "funktion:BE|verwaltung|verwaltung-dokument-pruefen",
+     "titel": "Unterlagenkasten › « ✓ geprüft / ? unklar / ✕ ungültig » — le contrôle"
+    },
+    {
+     "key": "funktion:BE|verwaltung|verwaltung-dokumenttyp-loeschen-retour",
+     "titel": "Dokumenttypen-Register › 🗑 supprimer et ↩ rendre un Dokumenttyp"
+    },
+    {
+     "key": "funktion:BE|verwaltung|verwaltung-dokumenttyp-pflicht",
+     "titel": "Dokumenttypen-Register › « ⚠ Pflicht » — armer/désarmer le blocage"
+    },
+    {
+     "key": "funktion:BE|verwaltung|verwaltung-dokumenttyp-warnung",
+     "titel": "Dokumenttypen-Register › « Warnung (Tage vor Ablauf) » — l'escalier d'alerte"
+    },
+    {
+     "key": "funktion:BE|verwaltung|verwaltung-funktionen",
+     "titel": "Unterlagenkasten › « Funktionen bearbeiten »"
+    },
+    {
+     "key": "funktion:BE|verwaltung|verwaltung-psa-artikel",
+     "titel": "PSA & Kleidung › « ＋ PSA-Artikel » et sa corbeille"
+    },
+    {
+     "key": "funktion:BE|verwaltung|verwaltung-psa-bestellung-anlegen",
+     "titel": "PSA & Kleidung › « ＋ » — commander"
+    },
+    {
+     "key": "funktion:BE|verwaltung|verwaltung-psa-bestellung-loeschen-retour",
+     "titel": "PSA & Kleidung › 🗑 entfernen et ↩ wiederherstellen la Bestellung"
+    },
+    {
+     "key": "funktion:U|kontrolle-vorbereiten|kontrolle-vorbereiten-r9",
+     "titel": "Kontrolle vorbereiten › Modèle libéré"
+    },
+    {
+     "key": "funktion:U|menue|menue-r1",
+     "titel": "Le menu (tiroir ☰) — groupes repliés, ordre par l'usage, chiffres de la file › Le repli VOULU survit au rechargement, et il n'est pas un accordéon"
+    },
+    {
+     "key": "funktion:U|menue|menue-r2",
+     "titel": "Le menu (tiroir ☰) — groupes repliés, ordre par l'usage, chiffres de la file › Un chiffre non mesuré ne porte aucune pastille et le dit, jamais zéro"
+    },
+    {
+     "key": "funktion:U|menue|menue-r3",
+     "titel": "Le menu (tiroir ☰) — groupes repliés, ordre par l'usage, chiffres de la file › L'ordre par l'usage s'éteint et se rallume, et dit quand il n'a rien mesuré"
+    },
+    {
+     "key": "funktion:U|telefon-hochformat-474|hoch474-bestaetigungen",
+     "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Bestätigungen tient au téléphone en portrait"
+    },
+    {
+     "key": "funktion:U|telefon-hochformat-474|hoch474-cockpit",
+     "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Cockpit tient au téléphone en portrait"
+    },
+    {
+     "key": "funktion:U|telefon-hochformat-474|hoch474-dokumente",
+     "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Dokumente & Scheine tient au téléphone en portrait"
+    },
+    {
+     "key": "funktion:U|telefon-hochformat-474|hoch474-finanzen",
+     "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Kosten & Erlöse tient au téléphone en portrait"
+    },
+    {
+     "key": "funktion:U|telefon-hochformat-474|hoch474-kosten",
+     "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Kosten tient au téléphone en portrait"
+    },
+    {
+     "key": "funktion:U|telefon-hochformat-474|hoch474-lohnauto",
+     "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Lohn tient au téléphone en portrait"
+    },
+    {
+     "key": "funktion:U|telefon-hochformat-474|hoch474-medizinisch",
+     "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Medizin. Unterlagen tient au téléphone en portrait"
+    },
+    {
+     "key": "funktion:U|telefon-hochformat-474|hoch474-monat",
+     "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Monat & Statistik tient au téléphone en portrait"
+    },
+    {
+     "key": "funktion:U|telefon-hochformat-474|hoch474-psakleidung",
+     "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › PSA & Kleidung tient au téléphone en portrait"
+    },
+    {
+     "key": "funktion:U|telefon-hochformat-474|hoch474-rentab",
+     "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Rentabilität je Baustelle tient au téléphone en portrait"
+    },
+    {
+     "key": "funktion:U|telefon-hochformat-474|hoch474-schulungen",
+     "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Schulungen tient au téléphone en portrait"
+    },
+    {
+     "key": "funktion:U|telefon-hochformat-474|hoch474-statzuord",
+     "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Kosten-Zuordnung tient au téléphone en portrait"
+    },
+    {
+     "key": "funktion:U|telefon-hochformat-474|hoch474-todosall",
+     "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Alle Aufgaben tient au téléphone en portrait"
+    },
+    {
+     "key": "funktion:U|telefon-hochformat-474|hoch474-ueberwachung",
+     "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Überwachung tient au téléphone en portrait"
+    },
+    {
+     "key": "funktion:U|telefon-hochformat-474|hoch474-urlaubverw",
+     "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Urlaub tient au téléphone en portrait"
+    },
+    {
+     "key": "funktion:U|telefon-hochformat-474|hoch474-ziele",
+     "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Ziele tient au téléphone en portrait"
+    },
+    {
+     "key": "funktion:U|unterkunft-haeuser|uh-r1",
+     "titel": "Unterkünfte — la carte de chaque logement, son contrat, son occupation et son loyer, et la porte de création › Une carte dit le prix de SON contrat et la période du MÊME contrat"
+    },
+    {
+     "key": "funktion:U|unterkunft-haeuser|uh-r2",
+     "titel": "Unterkünfte — la carte de chaque logement, son contrat, son occupation et son loyer, et la porte de création › Créer un logement est une écriture, et l'état vide a une forme"
+    },
+    {
+     "key": "funktion:U|unterkunft-haeuser|uh-r3",
+     "titel": "Unterkünfte — la carte de chaque logement, son contrat, son occupation et son loyer, et la porte de création › Ce qu'on peut saisir, on peut le corriger — et seuls les champs CHANGÉS partent"
+    },
+    {
+     "key": "funktion:U|unterkunft-haeuser|uh-r4",
+     "titel": "Unterkünfte — la carte de chaque logement, son contrat, son occupation et son loyer, et la porte de création › Loger quelqu'un : le nom s'écrit librement, le double lit AVERTIT et ne refuse pas"
+    },
+    {
+     "key": "funktion:U|unterkunft-haeuser|uh-r5",
+     "titel": "Unterkünfte — la carte de chaque logement, son contrat, son occupation et son loyer, et la porte de création › Un paiement propose le RESTE du mois, jamais le loyer entier, et zéro est un message"
+    },
+    {
+     "key": "funktion:U|unterkunft-haeuser|uh-r6",
+     "titel": "Unterkünfte — la carte de chaque logement, son contrat, son occupation et son loyer, et la porte de création › La distance se calcule, et un calcul qui échoue dit pourquoi"
+    },
+    {
+     "key": "funktion:U|unterkunft-haeuser|uh-r7",
+     "titel": "Unterkünfte — la carte de chaque logement, son contrat, son occupation et son loyer, et la porte de création › Le statut se DÉCIDE, et « Voll » se reconnaît tout seul"
+    },
+    {
+     "key": "funktion:U|unterkunft-haeuser|uh-r8",
+     "titel": "Unterkünfte — la carte de chaque logement, son contrat, son occupation et son loyer, et la porte de création › Supprimer nomme la maison, exige le mot, et ne ment pas sur ce qui part"
+    }
+   ],
+   "ansicht": [
+    {
+     "key": "ansicht:fzfuehrerschein",
+     "titel": null
+    },
+    {
+     "key": "ansicht:gfcockpit",
+     "titel": null
+    },
+    {
+     "key": "ansicht:koord",
+     "titel": null
+    },
+    {
+     "key": "ansicht:lage",
+     "titel": null
+    },
+    {
+     "key": "ansicht:todos",
+     "titel": null
+    },
+    {
+     "key": "ansicht:ziele",
+     "titel": null
+    }
+   ],
+   "schirm-p5": [
+    {
+     "key": "schirm-p5:bericht-leser",
+     "titel": null
+    },
+    {
+     "key": "schirm-p5:josan-tiroir",
+     "titel": null
+    },
+    {
+     "key": "schirm-p5:kraftstoff-verbrauch-woche",
+     "titel": null
+    },
+    {
+     "key": "schirm-p5:lage",
+     "titel": null
+    },
+    {
+     "key": "schirm-p5:schicht-detail",
+     "titel": null
+    }
+   ],
+   "_compte": 109
+  },
+  {
+   "tag": "2026-11-27",
+   "funktion": [
+    {
+     "key": "funktion:BE|master|master-backup-herunterladen",
+     "titel": "Diagnose › DATENSICHERUNG › Backup herunterladen"
+    },
+    {
+     "key": "funktion:BE|master|master-backup-mois-reouvert · H2|master|master-backup-mois-reouvert",
+     "titel": "Diagnose › DATENSICHERUNG › Stand vor Monats-Wiedereröffnung wiederherstellen"
+    },
+    {
+     "key": "funktion:BE|master|master-dashboards-zuruecksetzen",
+     "titel": "Diagnose › ADMINISTRATOR-WERKZEUGE › Alle Dashboards zurücksetzen"
+    },
+    {
+     "key": "funktion:BE|master|master-lupe-datei",
+     "titel": "Diagnose › SYSTEM-LUPE › Datei-Integrität"
+    },
+    {
+     "key": "funktion:BE|master|master-mitarbeiter-crud · H2|master|master-mitarbeiter-crud",
+     "titel": "Stammdaten › Mitarbeiter › ajouter / retirer un Mitarbeiter"
+    },
+    {
+     "key": "funktion:BE|master|master-protokolle-leeren",
+     "titel": "Diagnose › ADMINISTRATOR-WERKZEUGE › Nur Protokolle leeren"
+    },
+    {
+     "key": "funktion:BE|master|master-schreibrecht-case · H2|master|master-schreibrecht-case",
+     "titel": "Stammdaten › Schreibrechte › cocher/décocher une case"
+    },
+    {
+     "key": "funktion:BE|master|master-schreibrecht-standard · H2|master|master-schreibrecht-standard",
+     "titel": "Stammdaten › Schreibrechte › Standard (effacer une surcharge)"
+    },
+    {
+     "key": "funktion:BE|master|master-sperrregel · H2|master|master-sperrregel",
+     "titel": "Stammdaten › Nachweise › Sperrregel für die Planung"
+    },
+    {
+     "key": "funktion:BE|material|material-ausgeben-depot",
+     "titel": "Material-QR › Artikel — Ausgeben « am Ausgabeort ablegen » (remise différée, à confirmer)"
+    },
+    {
+     "key": "funktion:BE|material|material-ausgeben-direkt",
+     "titel": "Material-QR › Artikel — Ausgeben (sortie directe vers un chantier)"
+    },
+    {
+     "key": "funktion:BE|material|material-zuruecknehmen-direkt",
+     "titel": "Material-QR › Artikel — Zurücknehmen (retour direct au comptoir)"
+    },
+    {
+     "key": "funktion:BE|mitarbeiter|mitarbeiter-connexion",
+     "titel": "Connexion & langue — écran de départ"
+    },
+    {
+     "key": "funktion:BE|mitarbeiter|mitarbeiter-fahrzeug",
+     "titel": "Profil › Mein Fahrzeug — Übernahme/Rückgabe, Panne, Fahrzeug anfragen"
+    },
+    {
+     "key": "funktion:BE|mitarbeiter|mitarbeiter-gespraech",
+     "titel": "Anträge › 💬 Gespräch anfragen"
+    },
+    {
+     "key": "funktion:BE|mitarbeiter|mitarbeiter-sonstige",
+     "titel": "Anträge › 📝 Sonstiger Antrag"
+    },
+    {
+     "key": "funktion:BE|mitarbeiter|mitarbeiter-tausch",
+     "titel": "Anträge › 🔄 Schicht-Tausch beantragen"
+    },
+    {
+     "key": "funktion:BE|mitarbeiter|mitarbeiter-tausch-antwort",
+     "titel": "Anträge › Répondre à une demande de Tausch d'un collègue"
+    },
+    {
+     "key": "funktion:BE|mitarbeiter|mitarbeiter-unterkunft",
+     "titel": "Profil › Meine Unterkunft — Problem melden"
+    },
+    {
+     "key": "funktion:BE|projektmanager|pm-baustellen-uebernehmen",
+     "titel": "Projekte › Baustellen übernehmen (rattacher les numéros du plan)"
+    },
+    {
+     "key": "funktion:BE|projektmanager|pm-katalog-preis",
+     "titel": "Projekte › Kundenkatalog — prix de vente par code, par client"
+    },
+    {
+     "key": "funktion:BE|projektmanager|pm-projekt-anlegen",
+     "titel": "Projekte › Neues Projekt (créer une Maßnahme)"
+    },
+    {
+     "key": "funktion:BE|projektmanager|pm-projekt-bearbeiten",
+     "titel": "Projekte › Soll, Budget, Preise, Ist-Korrektur"
+    },
+    {
+     "key": "funktion:BE|projektmanager|pm-projekt-loeschen",
+     "titel": "Projekte › Projekt löschen (avec ses Nachträge)"
+    },
+    {
+     "key": "funktion:BE|statistiker|statistiker-bilanz",
+     "titel": "Wochenbilanz › lire les neuf blocs (dont le bloc 04, Kraftstoff en euros)"
+    },
+    {
+     "key": "funktion:BE|statistiker|statistiker-mitteilungen",
+     "titel": "Mitteilungen › un onglet sans sujet assigné"
+    },
+    {
+     "key": "funktion:BE|teamleiter|teamleiter-entscheidung-umsetzen",
+     "titel": "Entscheidungen umsetzen — un droit sans écran atteignable"
+    },
+    {
+     "key": "funktion:BE|teamleiter|teamleiter-eskalation-aufgabe-fallige",
+     "titel": "Aufgaben › escalade automatique (24 h sans réponse)"
+    },
+    {
+     "key": "funktion:BE|teamleiter|teamleiter-schwarzes-brett",
+     "titel": "Schwarzes Brett (msgs) — publier un Aushang"
+    },
+    {
+     "key": "funktion:BE|teamleiter|teamleiter-ziel-anlegen",
+     "titel": "Ziele › ＋ Ziel anlegen"
+    },
+    {
+     "key": "funktion:BE|teamleiter|teamleiter-ziel-loeschen",
+     "titel": "Ziele › 🗑 Ziel löschen"
+    },
+    {
+     "key": "funktion:BE|teamleiter|teamleiter-ziel-pruefung",
+     "titel": "Ziele › Prüfung (Abschließen / Unzureichend d'une Rückmeldung)"
+    },
+    {
+     "key": "funktion:BE|teamleiter|teamleiter-ziel-verdict-manuel",
+     "titel": "Ziele › erreicht / verfehlt / offen (verdict direct, sans Rückmeldung)"
+    },
+    {
+     "key": "funktion:BE|verwaltung|verwaltung-dokument-endgueltig",
+     "titel": "Archivierte Dokumente › « 🗑 Endgültig löschen » — la purge Art. 17 DSGVO"
+    },
+    {
+     "key": "funktion:BE|verwaltung|verwaltung-kosten-erfassen",
+     "titel": "Kosten › « ＋ Kostenposition »"
+    },
+    {
+     "key": "funktion:BE|verwaltung|verwaltung-kosten-loeschen-retour",
+     "titel": "Kosten › 🗑 entfernen et ↩ wiederherstellen"
+    },
+    {
+     "key": "funktion:BE|verwaltung|verwaltung-schulung-bezahlt",
+     "titel": "Schulungen › « ⏳ offen — bezahlt? » — marquer réglé"
+    },
+    {
+     "key": "funktion:BE|verwaltung|verwaltung-schulung-loeschen-retour",
+     "titel": "Schulungen › 🗑 entfernen et ↩ wiederherstellen"
+    },
+    {
+     "key": "funktion:BE|verwaltung|verwaltung-urlaub-vorlage",
+     "titel": "Urlaub-Verwaltung › « 📤 Vorlage hochladen » — le formulaire officiel"
+    },
+    {
+     "key": "funktion:BE|verwaltung|verwaltung-urlaubskonto-bearbeiten",
+     "titel": "Urlaub-Verwaltung › « ✎ bearbeiten » — corriger le compte de congés"
+    },
+    {
+     "key": "funktion:BE|verwaltung|verwaltung-verfall-aufheben",
+     "titel": "Urlaub-Verwaltung › « ↩ Verfall aufheben » — démentir une péremption"
+    },
+    {
+     "key": "funktion:BE|verwaltung|verwaltung-verpflegung-baustelle",
+     "titel": "Kosten › « ＋ » — Verpflegung je Baustelle"
+    },
+    {
+     "key": "funktion:U|kraftstoff-anfrage-motiv|kfa-r2",
+     "titel": "Kraftstoff-Anfrage, étape ① — la Schicht du jour proposée, et la liste fermée des motifs › « Sonstiges » exige un mot, les autres motifs non"
+    },
+    {
+     "key": "funktion:U|mobbar|mobbar-r1",
+     "titel": "La barre mobile — quatre entrées et « Mehr », sous 430 px › Elle n'existe qu'au téléphone, et le contenu ne dort pas dessous"
+    },
+    {
+     "key": "funktion:U|mobbar|mobbar-r2",
+     "titel": "La barre mobile — quatre entrées et « Mehr », sous 430 px › L'entrée de l'écran ouvert est allumée, et « Mehr » ouvre le tiroir"
+    },
+    {
+     "key": "funktion:U|telefon-hochformat-474|hoch474-abweichungen",
+     "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Abweichungen & Maßnahmen tient au téléphone en portrait"
+    },
+    {
+     "key": "funktion:U|telefon-hochformat-474|hoch474-bilanz",
+     "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Wochenbilanz tient au téléphone en portrait"
+    },
+    {
+     "key": "funktion:U|telefon-hochformat-474|hoch474-datencenter",
+     "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Datencenter tient au téléphone en portrait"
+    },
+    {
+     "key": "funktion:U|telefon-hochformat-474|hoch474-defizit",
+     "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Wirtschaft tient au téléphone en portrait"
+    },
+    {
+     "key": "funktion:U|telefon-hochformat-474|hoch474-fuel",
+     "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Kraftstoff tient au téléphone en portrait"
+    },
+    {
+     "key": "funktion:U|telefon-hochformat-474|hoch474-loehne",
+     "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Stundenlöhne tient au téléphone en portrait"
+    },
+    {
+     "key": "funktion:U|telefon-hochformat-474|hoch474-lohn",
+     "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Lohnabrechnungen tient au téléphone en portrait"
+    },
+    {
+     "key": "funktion:U|telefon-hochformat-474|hoch474-lohnmonat",
+     "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Lohn-Monat tient au téléphone en portrait"
+    },
+    {
+     "key": "funktion:U|telefon-hochformat-474|hoch474-plan",
+     "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Wochenplan tient au téléphone en portrait"
+    },
+    {
+     "key": "funktion:U|telefon-hochformat-474|hoch474-postfach",
+     "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Baustellen-Postfach tient au téléphone en portrait"
+    },
+    {
+     "key": "funktion:U|telefon-hochformat-474|hoch474-projekte",
+     "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Projekte & Nachträge tient au téléphone en portrait"
+    },
+    {
+     "key": "funktion:U|telefon-hochformat-474|hoch474-qmcockpit",
+     "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › QM-Übersicht tient au téléphone en portrait"
+    },
+    {
+     "key": "funktion:U|telefon-hochformat-474|hoch474-quartal",
+     "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Wochen-Übersicht tient au téléphone en portrait"
+    },
+    {
+     "key": "funktion:U|telefon-hochformat-474|hoch474-speicher",
+     "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Speicher tient au téléphone en portrait"
+    },
+    {
+     "key": "funktion:U|telefon-hochformat-474|hoch474-stamm",
+     "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Stammdaten tient au téléphone en portrait"
+    },
+    {
+     "key": "funktion:U|telefon-hochformat-474|hoch474-statkosten",
+     "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Kostenmodell tient au téléphone en portrait"
+    },
+    {
+     "key": "funktion:U|unterkunft-uebersicht|uu-r1",
+     "titel": "Unterkunft-Übersicht — les quatre chiffres qui commandent, ce qui coûte pour rien, et les occupations à relancer › Les quatre chiffres-clés se lisent, et aucun ne cache ce qu'il additionne"
+    },
+    {
+     "key": "funktion:U|unterkunft-uebersicht|uu-r2",
+     "titel": "Unterkunft-Übersicht — les quatre chiffres qui commandent, ce qui coûte pour rien, et les occupations à relancer › Un parc vide le DIT, et les trois panneaux n'apparaissent que s'ils ont un objet"
+    },
+    {
+     "key": "funktion:U|unterkunft-uebersicht|uu-r3",
+     "titel": "Unterkunft-Übersicht — les quatre chiffres qui commandent, ce qui coûte pour rien, et les occupations à relancer › Une ligne d'alerte est une PORTE, et une ligne qui ne mène nulle part n'en a pas l'air"
+    },
+    {
+     "key": "funktion:U|unterkunft-uebersicht|uu-r4",
+     "titel": "Unterkunft-Übersicht — les quatre chiffres qui commandent, ce qui coûte pour rien, et les occupations à relancer › « Noch aktuell » est une QUESTION, pas une résiliation, et un lit libre ne demande rien"
+    }
+   ],
+   "ansicht": [
+    {
+     "key": "ansicht:msgs",
+     "titel": null
+    }
+   ],
+   "schirm-p5": [
+    {
+     "key": "schirm-p5:baustellen-checkliste",
+     "titel": null
+    },
+    {
+     "key": "schirm-p5:lnw-bearbeiten",
+     "titel": null
+    },
+    {
+     "key": "schirm-p5:lnw-vorbereitung",
+     "titel": null
+    },
+    {
+     "key": "schirm-p5:nachweis-panel",
+     "titel": null
+    },
+    {
+     "key": "schirm-p5:pflichten-deckung",
+     "titel": null
+    },
+    {
+     "key": "schirm-p5:stammdaten-kombinationen",
+     "titel": null
+    },
+    {
+     "key": "schirm-p5:unterkunft-haeuser",
+     "titel": null
+    },
+    {
+     "key": "schirm-p5:wochenplan-zelle-zusatz",
+     "titel": null
+    }
+   ],
+   "_compte": 74
+  },
+  {
+   "tag": "2026-11-28",
+   "funktion": [
+    {
+     "key": "funktion:BE|einsatzleiter|einsatzleiter-brett-publier",
+     "titel": "Mitteilungen › Schwarzes Brett — publier un Anschlag"
+    },
+    {
+     "key": "funktion:BE|einsatzleiter|einsatzleiter-msgs-envoyer",
+     "titel": "Mitteilungen — écrire à un Mitarbeiter / diffuser à tous"
+    },
+    {
+     "key": "funktion:BE|einsatzleiter|einsatzleiter-plan-baustelle-supprimer",
+     "titel": "Wochenplan › Kasten — supprimer une Baustelle entière (delB, cascade)"
+    },
+    {
+     "key": "funktion:BE|einsatzleiter|einsatzleiter-plan-jour-desactiver",
+     "titel": "Wochenplan › Kasten — désactiver un jour"
+    },
+    {
+     "key": "funktion:BE|einsatzleiter|einsatzleiter-plan-kasten-dupliquer",
+     "titel": "Wochenplan › Kasten — dupliquer un Kasten"
+    },
+    {
+     "key": "funktion:BE|einsatzleiter|einsatzleiter-plan-kasten-nommer",
+     "titel": "Wochenplan › Kasten — nommer le chantier et son adresse"
+    },
+    {
+     "key": "funktion:BE|einsatzleiter|einsatzleiter-plan-kasten-poser",
+     "titel": "Wochenplan › Kasten — poser une nouvelle case de chantier"
+    },
+    {
+     "key": "funktion:BE|einsatzleiter|einsatzleiter-plan-schicht-supprimer",
+     "titel": "Wochenplan › Kasten — supprimer un jour de Schicht (miniature ×)"
+    },
+    {
+     "key": "funktion:BE|einsatzleiter|einsatzleiter-wa-rueckmeldung",
+     "titel": "WhatsApp-Rückmeldung — envoyer le plan, relancer, marquer bestätigt, retirer un jour"
+    },
+    {
+     "key": "funktion:BE|fahrgemeinschaft|fg-durchgefuehrt",
+     "titel": "Vorschläge › ✓ durchgeführt / ↩ Durchführung zurücknehmen"
+    },
+    {
+     "key": "funktion:BE|fahrgemeinschaft|fg-problem-wieder-oeffnen",
+     "titel": "Probleme › ↺ Wieder öffnen"
+    },
+    {
+     "key": "funktion:BE|fuhrpark|fuhrpark-anfrage-beantworten",
+     "titel": "Übergabe-Protokolle › FAHRZEUG-ANFRAGEN DER MITARBEITER › ✓ Beantworten"
+    },
+    {
+     "key": "funktion:BE|fuhrpark|fuhrpark-ereignis-loeschen",
+     "titel": "Ereignisse › 🗑 Ereignis entfernen"
+    },
+    {
+     "key": "funktion:BE|fuhrpark|fuhrpark-panne-erledigt",
+     "titel": "Ereignisse › ✓ Erledigt (Panne réparée)"
+    },
+    {
+     "key": "funktion:BE|fuhrpark|fuhrpark-panne-leitung",
+     "titel": "Ereignisse › ➡ Rechnung an die Leitung senden"
+    },
+    {
+     "key": "funktion:BE|fuhrpark|fuhrpark-panne-schaetzen",
+     "titel": "Ereignisse › 💶 Kosten schätzen (cycle Panne)"
+    },
+    {
+     "key": "funktion:BE|fuhrpark|fuhrpark-postfach-hochladen",
+     "titel": "Fahrzeugpostfach › 📎 Dokument hochladen"
+    },
+    {
+     "key": "funktion:BE|fuhrpark|fuhrpark-postfach-loeschen",
+     "titel": "Fahrzeugpostfach › 🗑 Dokument entfernen"
+    },
+    {
+     "key": "funktion:BE|fuhrpark|fuhrpark-postfach-oeffnen",
+     "titel": "Fahrzeugpostfach › 👁 Öffnen"
+    },
+    {
+     "key": "funktion:BE|fuhrpark|fuhrpark-protokoll-papier-hochladen",
+     "titel": "Zuordnung / Übergabe-Protokolle › 📥 Papier-Protokoll hochladen"
+    },
+    {
+     "key": "funktion:BE|fuhrpark|fuhrpark-protokoll-unterschreiben",
+     "titel": "Zuordnung / Übergabe-Protokolle › 📝 Übergabe / Rückgabe-Protokoll unterschreiben"
+    },
+    {
+     "key": "funktion:BE|fuhrpark|fuhrpark-protokoll-widerrufen",
+     "titel": "Übergabe-Protokolle › ↩ Protokoll widerrufen"
+    },
+    {
+     "key": "funktion:BE|fuhrpark|fuhrpark-qr-drucken",
+     "titel": "Zuordnung / Übergabe-Protokolle › 🖨 Fahrzeug-QR drucken"
+    },
+    {
+     "key": "funktion:BE|gf|chefin-bericht-archivieren",
+     "titel": "Berichte › Bericht archivieren"
+    },
+    {
+     "key": "funktion:BE|gf|chefin-bericht-lesen",
+     "titel": "Berichte › Bericht lesen"
+    },
+    {
+     "key": "funktion:BE|gf|chefin-bericht-loeschen",
+     "titel": "Berichte › Bericht löschen"
+    },
+    {
+     "key": "funktion:BE|gf|chefin-bericht-wiederherstellen",
+     "titel": "Berichte › Archiv › Bericht wiederherstellen"
+    },
+    {
+     "key": "funktion:BE|gf|chefin-digest",
+     "titel": "Zahlen-Cockpit › Morgen-Digest — « Heute zuerst »"
+    },
+    {
+     "key": "funktion:BE|gf|chefin-kacheln",
+     "titel": "Zahlen-Cockpit › Dashboards je Abteilung — la tuile cliquable"
+    },
+    {
+     "key": "funktion:BE|gf|chefin-lohn-freigabe-zurueck",
+     "titel": "Lohn (automatisch) › Lohn-Freigabe zurücknehmen"
+    },
+    {
+     "key": "funktion:BE|gf|chefin-material-admin",
+     "titel": "Material-QR › Administrator-Werkzeuge (Storno, Suppression, Audit)"
+    },
+    {
+     "key": "funktion:BE|gf|chefin-mitarbeiter-dashboard",
+     "titel": "Zahlen-Cockpit › Mitarbeiter-Dashboard — la ligne qui ouvre le dossier"
+    },
+    {
+     "key": "funktion:BE|gf|chefin-note-korrektur",
+     "titel": "Notation & Stellungnahme › Note corriger (retirer un point manuellement)"
+    },
+    {
+     "key": "funktion:BE|gf|chefin-organisation-zuruecknehmen",
+     "titel": "Koordination › Organisation d'une tâche — la retirer"
+    },
+    {
+     "key": "funktion:BE|gf|chefin-pruefung-aufheben",
+     "titel": "Koordination › Prüfung d'une tâche — l'annuler"
+    },
+    {
+     "key": "funktion:BE|gf|chefin-schreibrechte",
+     "titel": "Stammdaten › Schreibrechte — régler la matrice des droits"
+    },
+    {
+     "key": "funktion:BE|gf|chefin-zuweisen",
+     "titel": "Zahlen-Cockpit › Aufgabe zuweisen"
+    },
+    {
+     "key": "funktion:BE|kraftstoff|kraftstoff-aufrechnung",
+     "titel": "Leitstand › Belege › Aufrechnung (case à cocher par Mitarbeiter)"
+    },
+    {
+     "key": "funktion:BE|kraftstoff|kraftstoff-belegverlust-zuruecknehmen",
+     "titel": "Leitstand › Belege › ↩ Belegverlust zurücknehmen"
+    },
+    {
+     "key": "funktion:BE|kraftstoff|kraftstoff-buchung-zuruecknehmen",
+     "titel": "Leitstand › Belege › ↩ Buchung zurücknehmen (dette « argent manquant » posée par erreur)"
+    },
+    {
+     "key": "funktion:BE|kraftstoff|kraftstoff-fuhrpark-lecture",
+     "titel": "Fuhrpark (onze écrans, dont Kfz-Kosten) — Nur-Lesen"
+    },
+    {
+     "key": "funktion:BE|kraftstoff|kraftstoff-nicht-zurueckgezahlt",
+     "titel": "Leitstand › Rückzahlungen › ✗ Nicht zurückgezahlt → fehlendes Geld"
+    },
+    {
+     "key": "funktion:BE|kraftstoff|kraftstoff-rueckzahlung-anfordern",
+     "titel": "Leitstand › Rückzahlungen › ↩ Rückzahlung anfordern"
+    },
+    {
+     "key": "funktion:BE|kraftstoff|kraftstoff-rueckzahlung-erledigen",
+     "titel": "Leitstand › Rückzahlungen › ✓ Zurückgezahlt / ⚖ Mit Lohn aufgerechnet"
+    },
+    {
+     "key": "funktion:BE|lnb|lnb-ablehnen",
+     "titel": "Leistungsnachweise › ✕ Ablehnen (motif + note, escalade dès le 1ᵉʳ refus)"
+    },
+    {
+     "key": "funktion:BE|lnb|lnb-akzeptanz-zurueck",
+     "titel": "Leistungsnachweise › Akzeptanz zurücknehmen"
+    },
+    {
+     "key": "funktion:BE|lnb|lnb-box-akzeptieren",
+     "titel": "Leistungsnachweise › Vorschlag akzeptieren (Leistungszeitraum d'une Baustellenbox)"
+    },
+    {
+     "key": "funktion:BE|lnb|lnb-entkoppeln",
+     "titel": "Leistungsnachweise › Entkoppeln (le chantier a disparu)"
+    },
+    {
+     "key": "funktion:BE|lnb|lnb-liste-travail",
+     "titel": "Leistungsnachweise › Liste de travail (« Nach Baustellenbox » / « Nach Tag »)"
+    },
+    {
+     "key": "funktion:BE|lnb|lnb-neu-zuordnen",
+     "titel": "Leistungsnachweise › Re-Zuordnung (jour → jour, LN mal affecté)"
+    },
+    {
+     "key": "funktion:BE|lnb|lnb-ouvrir-avant-decider",
+     "titel": "Leistungsnachweise › Ouvrir le fichier avant de pouvoir décider"
+    },
+    {
+     "key": "funktion:BE|lohn|lohn-verlauf-exports",
+     "titel": "Mitarbeiter-Verlauf › exports (PDF Vorlage, Übersicht, CSV)"
+    },
+    {
+     "key": "funktion:BE|material|material-ma-mitnehmen",
+     "titel": "Mitarbeiter › Material — « ➡ Mitnehmen » (scan QR pour prendre)"
+    },
+    {
+     "key": "funktion:BE|material|material-ma-rueckgabe-einreichen",
+     "titel": "Mitarbeiter › Material — « Noch bei mir » › « ↩ Ins Lager zurückbringen » (Rückgabe einreichen)"
+    },
+    {
+     "key": "funktion:BE|material|material-ma-uebergabe-bestaetigen",
+     "titel": "Mitarbeiter › Material — « Übergabe am Einsatzort bestätigen » (Alles annehmen / Teilannahme / Ablehnen)"
+    },
+    {
+     "key": "funktion:BE|mitarbeiter|mitarbeiter-erstlogin · H2|mitarbeiter|mitarbeiter-erstlogin",
+     "titel": "FirstLogin — premier démarrage (assistant de bienvenue)"
+    },
+    {
+     "key": "funktion:BE|mitarbeiter|mitarbeiter-neue-version",
+     "titel": "Neue Version : la mise à jour sans geste (service worker)"
+    },
+    {
+     "key": "funktion:BE|mitarbeiter|mitarbeiter-vorschuss",
+     "titel": "Anträge › 💶 Vorschuss beantragen"
+    },
+    {
+     "key": "funktion:BE|statistiker|statistiker-projekte-lecture",
+     "titel": "Projekte & Nachträge › lecture seule"
+    },
+    {
+     "key": "funktion:BE|statistiker|statistiker-socle-lecture",
+     "titel": "Wochenplan, Baustellen-Postfach, Datencenter › lecture seule (le socle STATS_BASE)"
+    },
+    {
+     "key": "funktion:BE|teamleiter|teamleiter-postfach",
+     "titel": "Baustellen-Postfach — le dossier complet d'un chantier"
+    },
+    {
+     "key": "funktion:BE|teamleiter|teamleiter-schreibrechte",
+     "titel": "Stammdaten › Schreibrechte — régler la matrice des domaines d'écriture"
+    },
+    {
+     "key": "funktion:BE|unterkunft|unterkunft-aendern",
+     "titel": "Unterkünfte › ✏️ Ändern"
+    },
+    {
+     "key": "funktion:BE|unterkunft|unterkunft-anlegen",
+     "titel": "Unterkünfte › + (Unterkunft anlegen)"
+    },
+    {
+     "key": "funktion:BE|unterkunft|unterkunft-belegung-datum",
+     "titel": "Unterkünfte › champs von/bis d'une Belegung (déplacer un séjour)"
+    },
+    {
+     "key": "funktion:BE|unterkunft|unterkunft-einquartieren",
+     "titel": "Unterkünfte › + einquartieren (loger une équipe)"
+    },
+    {
+     "key": "funktion:BE|unterkunft|unterkunft-loeschen",
+     "titel": "Unterkünfte › 🗑 Löschen"
+    },
+    {
+     "key": "funktion:BE|unterkunft|unterkunft-zuordnung-anlegen",
+     "titel": "Baustellen › + Zuordnung anlegen"
+    },
+    {
+     "key": "funktion:BE|unterkunft|unterkunft-zuordnung-beenden",
+     "titel": "Baustellen › ⏹ Zuordnung beenden"
+    },
+    {
+     "key": "funktion:BE|unterkunft|unterkunft-zuordnung-wieder-oeffnen",
+     "titel": "Baustellen › ↺ Zuordnung wieder öffnen (Beendete Zuordnungen)"
+    },
+    {
+     "key": "funktion:BE|verwaltung|verwaltung-bestaetigungen",
+     "titel": "Bestätigungen › « WER HAT FÜR WEN BESTÄTIGT » — Personalakte, lecture seule"
+    },
+    {
+     "key": "funktion:BE|verwaltung|verwaltung-eigener-verlauf",
+     "titel": "Stammdaten › journal filtré — relire ses propres écritures"
+    },
+    {
+     "key": "funktion:BE|verwaltung|verwaltung-sperrregel · H2|verwaltung|verwaltung-sperrregel",
+     "titel": "Stammdaten › « Sperrregel für die Planung ändern? » — le régime documentaire"
+    },
+    {
+     "key": "funktion:BE|verwaltung|verwaltung-stamm-mitarbeiter-entfernen",
+     "titel": "Stammdaten › « × » — un départ (Austritt)"
+    },
+    {
+     "key": "funktion:BE|verwaltung|verwaltung-stamm-nouveau-mitarbeiter",
+     "titel": "Stammdaten › « + Mitarbeiter » — entrée d'un nouvel homme"
+    },
+    {
+     "key": "funktion:U|assistent-befehl|befehl-r1",
+     "titel": "Un ordre appelé depuis l'écran de l'assistant, et son retour en arrière › Plane, puis rückgängig : la cellule redevient libre et la personne est prévenue"
+    },
+    {
+     "key": "funktion:U|buero-kalender|U-BK-01",
+     "titel": "Buero-Kalender — la saisie des heures de bureau par exception › Le volet et la grille du mois"
+    },
+    {
+     "key": "funktion:U|buero-kalender|U-BK-02",
+     "titel": "Buero-Kalender — la saisie des heures de bureau par exception › Ce qui se pose SANS clic"
+    },
+    {
+     "key": "funktion:U|buero-kalender|U-BK-03",
+     "titel": "Buero-Kalender — la saisie des heures de bureau par exception › Le clic pose une ABSENCE"
+    },
+    {
+     "key": "funktion:U|buero-kalender|U-BK-04",
+     "titel": "Buero-Kalender — la saisie des heures de bureau par exception › La reprise du mois, et sa seconde passe"
+    },
+    {
+     "key": "funktion:U|buero-kalender|U-BK-05",
+     "titel": "Buero-Kalender — la saisie des heures de bureau par exception › Mois clos, droit retire, telephone"
+    },
+    {
+     "key": "funktion:U|josan-tiroir|tiroir-r1",
+     "titel": "Le tiroir de Josan — le contexte de l'écran, ce que Josan y voit, la question sur place › La pastille compte CET écran, le tiroir s'ouvre sur lui"
+    },
+    {
+     "key": "funktion:U|josan-tiroir|tiroir-r2",
+     "titel": "Le tiroir de Josan — le contexte de l'écran, ce que Josan y voit, la question sur place › Échap ferme, et l'écran n'a pas bougé"
+    },
+    {
+     "key": "funktion:U|kraftstoff-meine-woche|kfm-r1",
+     "titel": "Kraftstoff — la ligne de la semaine du Mitarbeiter, sur son profil › Le Mitarbeiter lit sa semaine : estimation, décaissé, reste, hors planning"
+    },
+    {
+     "key": "funktion:U|kunden|kunden-r1",
+     "titel": "Kunden (onglet des Stammdaten) › Ouvrir les Stammdaten, onglet Kunden"
+    },
+    {
+     "key": "funktion:U|kunden|kunden-r2",
+     "titel": "Kunden (onglet des Stammdaten) › Cliquer un kunden.waehlen"
+    },
+    {
+     "key": "funktion:U|kunden|kunden-r3",
+     "titel": "Kunden (onglet des Stammdaten) › Sans droit d'écriture"
+    },
+    {
+     "key": "funktion:U|kunden|kunden-r4",
+     "titel": "Kunden (onglet des Stammdaten) › Dans kunden.fiche"
+    },
+    {
+     "key": "funktion:U|kunden|kunden-r5",
+     "titel": "Kunden (onglet des Stammdaten) › Lire kunden.codes"
+    },
+    {
+     "key": "funktion:U|kunden|kunden-r6",
+     "titel": "Kunden (onglet des Stammdaten) › Taper dans kunden.neu-name puis kunden.neu-anlegen"
+    },
+    {
+     "key": "funktion:U|kunden|kunden-r7",
+     "titel": "Kunden (onglet des Stammdaten) › À 375 px"
+    },
+    {
+     "key": "funktion:U|ln-postfach|lnp-r1",
+     "titel": "Leistungsnachweis-Postfach — un seul endroit, quatre tris, une seule Zuordnung › L'osmose : rangé d'un côté, rangé de l'autre, sans double saisie"
+    },
+    {
+     "key": "funktion:U|ln-postfach|lnp-r2",
+     "titel": "Leistungsnachweis-Postfach — un seul endroit, quatre tris, une seule Zuordnung › Un LN de cinq jours se lit sous chacun de ses jours, et il compte UNE fois"
+    },
+    {
+     "key": "funktion:U|ln-postfach|lnp-r3",
+     "titel": "Leistungsnachweis-Postfach — un seul endroit, quatre tris, une seule Zuordnung › Un scan sans période se range sous sa réception, marqué, et il réclame son rangement"
+    },
+    {
+     "key": "funktion:U|ln-postfach|lnp-r4",
+     "titel": "Leistungsnachweis-Postfach — un seul endroit, quatre tris, une seule Zuordnung › Réaffecter un LN accepté conserve son PDF et rouvre le réexamen"
+    },
+    {
+     "key": "funktion:U|ln-postfach|lnp-r5",
+     "titel": "Leistungsnachweis-Postfach — un seul endroit, quatre tris, une seule Zuordnung › Un inconnu ne s'écrit jamais zéro, et la clôture d'une semaine ne se fait pas toute seule"
+    },
+    {
+     "key": "funktion:U|ln-postfach|lnp-r6",
+     "titel": "Leistungsnachweis-Postfach — un seul endroit, quatre tris, une seule Zuordnung › Décision 30 : une pièce à cheval vit dans le groupe de son début, et chaque groupe traversé porte une référence non comptée"
+    },
+    {
+     "key": "funktion:U|ln-postfach|lnp-r7",
+     "titel": "Leistungsnachweis-Postfach — un seul endroit, quatre tris, une seule Zuordnung › Le radar : le plan ne fait aucune obligation ; le constat ou la confirmation motivée du manager en fait une"
+    },
+    {
+     "key": "funktion:U|ln-postfach|lnp-r8",
+     "titel": "Leistungsnachweis-Postfach — un seul endroit, quatre tris, une seule Zuordnung › La file du Postfach est la file générale : même tâche, priorité motivée, aucune échéance inventée"
+    },
+    {
+     "key": "funktion:U|lnw-vorbereitung|lnw-vorbereitung-r1",
+     "titel": "LNW-Vorbereitung (onglet) › Ouvrir le module LN, onglet LNW-Vorbereitung"
+    },
+    {
+     "key": "funktion:U|lnw-vorbereitung|lnw-vorbereitung-r2",
+     "titel": "LNW-Vorbereitung (onglet) › Ouvrir lnw.baustelle-waehlen"
+    },
+    {
+     "key": "funktion:U|lnw-vorbereitung|lnw-vorbereitung-r3",
+     "titel": "LNW-Vorbereitung (onglet) › Choisir un chantier sans AKTE"
+    },
+    {
+     "key": "funktion:U|lnw-vorbereitung|lnw-vorbereitung-r4",
+     "titel": "LNW-Vorbereitung (onglet) › Choisir un chantier avec AKTE"
+    },
+    {
+     "key": "funktion:U|lnw-vorbereitung|lnw-vorbereitung-r5",
+     "titel": "LNW-Vorbereitung (onglet) › À 375 px"
+    },
+    {
+     "key": "funktion:U|machbarkeit|mb-r1",
+     "titel": "Machbarkeit prüfen — le plan réalisable d'un Auftrag, ses options et leur prix, avant de l'accepter › Le tableau du §1 nomme les nuits sans couverture, et l'option A nomme ce qu'elle découvre ailleurs"
+    },
+    {
+     "key": "funktion:U|machbarkeit|mb-r2",
+     "titel": "Machbarkeit prüfen — le plan réalisable d'un Auftrag, ses options et leur prix, avant de l'accepter › Une source non lue ne rend pas « faisable »"
+    },
+    {
+     "key": "funktion:U|machbarkeit|mb-r3",
+     "titel": "Machbarkeit prüfen — le plan réalisable d'un Auftrag, ses options et leur prix, avant de l'accepter › La variante est tracée, l'acceptation est un second geste, le plan ne bouge pas"
+    },
+    {
+     "key": "funktion:U|nav-favoriten|fav-r1",
+     "titel": "Le groupe « Favoriten » — au-dessus des quinze groupes du menu, une copie › L'étoile retient l'endroit, chose comprise, au-dessus des quinze groupes"
+    },
+    {
+     "key": "funktion:U|nav-favoriten|fav-r2",
+     "titel": "Le groupe « Favoriten » — au-dessus des quinze groupes du menu, une copie › Un favori rouvre l'endroit, et un huitième ne s'ajoute pas"
+    },
+    {
+     "key": "funktion:U|nav-tasten|tasten-r1",
+     "titel": "La feuille des raccourcis — ouverte par « ? » › « ? » ouvre la feuille, qui ne montre que les écrans du profil"
+    },
+    {
+     "key": "funktion:U|nav-tasten|tasten-r2",
+     "titel": "La feuille des raccourcis — ouverte par « ? » › « G puis W » ouvre le Wochenplan ; dans un champ, rien ne part"
+    },
+    {
+     "key": "funktion:U|sakra-mappe|sm-r1",
+     "titel": "Sakra-Mappe — l'accueil du jour du Mitarbeiter (section 5, écran 16) › Un jour AVEC vacation nomme tout, et un champ vide dit « nicht angegeben »"
+    },
+    {
+     "key": "funktion:U|sakra-mappe|sm-r2",
+     "titel": "Sakra-Mappe — l'accueil du jour du Mitarbeiter (section 5, écran 16) › Ce qui n'a pas été mesuré est NOMMÉ, et ne se lit jamais « rien »"
+    },
+    {
+     "key": "funktion:U|sakra-mappe|sm-r3",
+     "titel": "Sakra-Mappe — l'accueil du jour du Mitarbeiter (section 5, écran 16) › Un jour SANS vacation et un plan NON LU ne disent pas la même phrase"
+    },
+    {
+     "key": "funktion:U|sakra-mappe|sm-r4",
+     "titel": "Sakra-Mappe — l'accueil du jour du Mitarbeiter (section 5, écran 16) › Les documents de la Schicht s'ouvrent, et le bouton dit s'il reste une zone à signer"
+    },
+    {
+     "key": "funktion:U|schicht-detail|sd-r1",
+     "titel": "Schicht-Detail — le panneau plein d'une cellule du Wochenplan › Ouvrir le panneau depuis une cellule"
+    },
+    {
+     "key": "funktion:U|schicht-detail|sd-r2",
+     "titel": "Schicht-Detail — le panneau plein d'une cellule du Wochenplan › Une consigne critique porte sa pastille"
+    },
+    {
+     "key": "funktion:U|schicht-detail|sd-r3",
+     "titel": "Schicht-Detail — le panneau plein d'une cellule du Wochenplan › Sans chantier, les deux portes de la phase C refusent ET disent pourquoi"
+    },
+    {
+     "key": "funktion:U|schicht-detail|sd-r4",
+     "titel": "Schicht-Detail — le panneau plein d'une cellule du Wochenplan › Le panneau documentaire paraît quand il est câblé"
+    },
+    {
+     "key": "funktion:U|telefon-hochformat-474|hoch474-auditmappe",
+     "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Audit-Mappe tient au téléphone en portrait"
+    },
+    {
+     "key": "funktion:U|telefon-hochformat-474|hoch474-diagnose",
+     "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › System-Health tient au téléphone en portrait"
+    },
+    {
+     "key": "funktion:U|telefon-hochformat-474|hoch474-dokumentation",
+     "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Dokumentation tient au téléphone en portrait"
+    },
+    {
+     "key": "funktion:U|telefon-hochformat-474|hoch474-durchfuehrung",
+     "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Durchführung tient au téléphone en portrait"
+    },
+    {
+     "key": "funktion:U|telefon-hochformat-474|hoch474-konto",
+     "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Mein Konto tient au téléphone en portrait"
+    },
+    {
+     "key": "funktion:U|telefon-hochformat-474|hoch474-ln",
+     "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Leistungsnachweise tient au téléphone en portrait"
+    },
+    {
+     "key": "funktion:U|telefon-hochformat-474|hoch474-ma-heute",
+     "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › L'onglet heute du Mitarbeiter tient au téléphone en portrait"
+    },
+    {
+     "key": "funktion:U|telefon-hochformat-474|hoch474-ma-plan",
+     "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › L'onglet plan du Mitarbeiter tient au téléphone en portrait"
+    },
+    {
+     "key": "funktion:U|telefon-hochformat-474|hoch474-material",
+     "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Material tient au téléphone en portrait"
+    },
+    {
+     "key": "funktion:U|telefon-hochformat-474|hoch474-matverfolgung",
+     "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Material-QR tient au téléphone en portrait"
+    },
+    {
+     "key": "funktion:U|telefon-hochformat-474|hoch474-msgs",
+     "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Mitteilungen tient au téléphone en portrait"
+    },
+    {
+     "key": "funktion:U|telefon-hochformat-474|hoch474-notation",
+     "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Notation & Stellungnahme tient au téléphone en portrait"
+    },
+    {
+     "key": "funktion:U|telefon-hochformat-474|hoch474-showroom",
+     "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Showroom tient au téléphone en portrait"
+    },
+    {
+     "key": "funktion:U|telefon-hochformat-474|hoch474-unbest",
+     "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Bestätigungen (Dispo) tient au téléphone en portrait"
+    },
+    {
+     "key": "funktion:U|telefon-hochformat-474|hoch474-verlauf",
+     "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Verlauf tient au téléphone en portrait"
+    },
+    {
+     "key": "funktion:U|telefon-hochformat-474|hoch474-wa",
+     "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › WhatsApp tient au téléphone en portrait"
+    },
+    {
+     "key": "funktion:U|wochenplan-material|ma-r1",
+     "titel": "Wochenplan — la table de Material d'un jour › Menge, Einheit et Box s'alignent à droite ; hors ATWS la Box reste VIDE"
+    },
+    {
+     "key": "funktion:U|zeiterfassung|U-ZE-09",
+     "titel": "Zeiterfassung — la saisie des heures, centralisee › Les trois vides ne se confondent pas"
+    },
+    {
+     "key": "funktion:U|zeiterfassung|U-ZE-10",
+     "titel": "Zeiterfassung — la saisie des heures, centralisee › La case et son passe"
+    },
+    {
+     "key": "funktion:U|zeiterfassung|U-ZE-11",
+     "titel": "Zeiterfassung — la saisie des heures, centralisee › Telephone, 375 px"
+    },
+    {
+     "key": "funktion:U|zeiterfassung|U-ZE-12",
+     "titel": "Zeiterfassung — la saisie des heures, centralisee › Les deux sorties"
+    },
+    {
+     "key": "funktion:U|zeiterfassung|U-ZE-13",
+     "titel": "Zeiterfassung — la saisie des heures, centralisee › Les cinq portes montrent la MEME journee"
+    }
+   ],
+   "ansicht": [
+    {
+     "key": "ansicht:monat",
+     "titel": null
+    },
+    {
+     "key": "ansicht:quartal",
+     "titel": null
+    },
+    {
+     "key": "ansicht:ueberwachung",
+     "titel": null
+    }
+   ],
+   "schirm-p5": [
+    {
+     "key": "schirm-p5:assistent-befehl",
+     "titel": null
+    },
+    {
+     "key": "schirm-p5:import-vorschau",
+     "titel": null
+    },
+    {
+     "key": "schirm-p5:kunden",
+     "titel": null
+    },
+    {
+     "key": "schirm-p5:machbarkeit",
+     "titel": null
+    },
+    {
+     "key": "schirm-p5:navigation",
+     "titel": null
+    }
+   ],
+   "_compte": 149
+  },
+  {
+   "tag": "2026-11-29",
+   "funktion": [
+    {
+     "key": "funktion:BE|einsatzleiter|einsatzleiter-antr-telephonique",
+     "titel": "Anträge — saisir une absence signalée par téléphone (« Telefonisch gemeldet »)"
+    },
+    {
+     "key": "funktion:BE|einsatzleiter|einsatzleiter-antr-urlaub-voir",
+     "titel": "Anträge — voir un Urlaub ou un Tausch (sans pouvoir décider)"
+    },
+    {
+     "key": "funktion:BE|einsatzleiter|einsatzleiter-cockpit-accueil",
+     "titel": "Cockpit — la vue du jour (Cockpit › Heute im Einsatz / Warnungen)"
+    },
+    {
+     "key": "funktion:BE|einsatzleiter|einsatzleiter-cockpit-ist-zeiten · H2|einsatzleiter|einsatzleiter-cockpit-ist-zeiten",
+     "titel": "Cockpit — bestätigen/ablehnen des Ist-Zeiten hors tolérance"
+    },
+    {
+     "key": "funktion:BE|einsatzleiter|einsatzleiter-durch-klaerung-ln",
+     "titel": "Durchführung › Klärungen des LN-Managements — répondre"
+    },
+    {
+     "key": "funktion:BE|einsatzleiter|einsatzleiter-durch-zuruecknehmen",
+     "titel": "Durchführung — « Feststellung zurücknehmen »"
+    },
+    {
+     "key": "funktion:BE|einsatzleiter|einsatzleiter-fg-fahrer-fehlt",
+     "titel": "Fahrgemeinschaft — « Fahrer fehlt » (cascade automatique depuis la Durchführung)"
+    },
+    {
+     "key": "funktion:BE|einsatzleiter|einsatzleiter-fg-vorschlag-valider",
+     "titel": "Fahrgemeinschaft — valider ou refuser un Vorschlag de covoiturage"
+    },
+    {
+     "key": "funktion:BE|einsatzleiter|einsatzleiter-freigabe-decider",
+     "titel": "Abwesenheiten › Einsatz-Freigabe — décider si l'homme sort de ses Schichten planifiées"
+    },
+    {
+     "key": "funktion:BE|einsatzleiter|einsatzleiter-freigabe-zuruecknehmen",
+     "titel": "Abwesenheiten › Einsatz-Freigabe — reprendre une décision déjà tranchée"
+    },
+    {
+     "key": "funktion:BE|einsatzleiter|einsatzleiter-lohn-suivi-lecture",
+     "titel": "Lohn (automatisch) — suivi Büro/Baustelle, en lecture, jamais le taux (Q23)"
+    },
+    {
+     "key": "funktion:BE|einsatzleiter|einsatzleiter-plan-fuhrpark-lecture",
+     "titel": "Fuhrpark — lire véhicules et Führerscheine en planifiant"
+    },
+    {
+     "key": "funktion:BE|einsatzleiter|einsatzleiter-plan-material-auto",
+     "titel": "Wochenplan › Kasten — Material posé et colonne « mit Auto »"
+    },
+    {
+     "key": "funktion:BE|einsatzleiter|einsatzleiter-plan-semaine-copier",
+     "titel": "Wochenplan — copier la semaine (+7 jours)"
+    },
+    {
+     "key": "funktion:BE|einsatzleiter|einsatzleiter-plan-stellungnahme-banner",
+     "titel": "Wochenplan › Kasten — bandeau Stellungnahme ouverte"
+    },
+    {
+     "key": "funktion:BE|einsatzleiter|einsatzleiter-postfach-foto",
+     "titel": "Baustellen-Postfach — ajouter/valider une photo de chantier"
+    },
+    {
+     "key": "funktion:BE|einsatzleiter|einsatzleiter-quartal-bilanz-lecture",
+     "titel": "Wochen-Übersicht & Wochenbilanz — lecture, huit blocs sur neuf"
+    },
+    {
+     "key": "funktion:BE|einsatzleiter|einsatzleiter-todos-meine-aufgaben",
+     "titel": "Meine Aufgaben — le coin todo (trois sources, répondre avec Frist)"
+    },
+    {
+     "key": "funktion:BE|einsatzleiter|einsatzleiter-todos-ziele-bericht",
+     "titel": "Meine Aufgaben › Ziele & Bericht — lire ses objectifs, signaler un fait accompli, rendre compte"
+    },
+    {
+     "key": "funktion:BE|einsatzleiter|einsatzleiter-uk-bett-zuweisen",
+     "titel": "Unterkunft — assigner un lit pour une période (belegen)"
+    },
+    {
+     "key": "funktion:BE|einsatzleiter|einsatzleiter-uk-vertraege",
+     "titel": "Unterkunft › Verträge & Zahlungen — suivre l'échéancier"
+    },
+    {
+     "key": "funktion:BE|einsatzleiter|einsatzleiter-unbest-board-lecture",
+     "titel": "Bestätigungen › Unbestätigt-Board — qui n'a pas confirmé"
+    },
+    {
+     "key": "funktion:BE|einsatzleiter|einsatzleiter-unbest-erinnern",
+     "titel": "Bestätigungen — relancer tous les non-confirmés (⏰ Alle erinnern)"
+    },
+    {
+     "key": "funktion:BE|einsatzleiter|einsatzleiter-unbest-fall-erledigt",
+     "titel": "Bestätigungen — marquer un Planungs-Fall comme résolu"
+    },
+    {
+     "key": "funktion:BE|einsatzleiter|einsatzleiter-unbest-rueckmeldung-erfassen",
+     "titel": "Bestätigungen — saisir une réponse au nom du Mitarbeiter (stellvertretend)"
+    },
+    {
+     "key": "funktion:BE|einsatzleiter|einsatzleiter-unbest-valider",
+     "titel": "Bestätigungen — Validieren & übernehmen (appliquer une réponse recueillie)"
+    },
+    {
+     "key": "funktion:BE|einsatzleiter|einsatzleiter-unbest-verwerfen",
+     "titel": "Bestätigungen — Verwerfen une réponse (écarter, motif obligatoire)"
+    },
+    {
+     "key": "funktion:BE|fahrgemeinschaft|fg-aussteigen",
+     "titel": "Fahrten › Aussteigen"
+    },
+    {
+     "key": "funktion:BE|fahrgemeinschaft|fg-einsteigen",
+     "titel": "Fahrten › Einsteigen"
+    },
+    {
+     "key": "funktion:BE|fahrgemeinschaft|fg-fahrt-anlegen",
+     "titel": "Fahrten › + Fahrt anlegen (manuelle)"
+    },
+    {
+     "key": "funktion:BE|fahrgemeinschaft|fg-fahrt-loeschen",
+     "titel": "Fahrten › 🗑 Fahrt löschen"
+    },
+    {
+     "key": "funktion:BE|fahrgemeinschaft|fg-fahrt-wiederherstellen",
+     "titel": "Fahrten › Papierkorb › ↩ Wiederherstellen"
+    },
+    {
+     "key": "funktion:BE|fahrgemeinschaft|fg-regeln",
+     "titel": "Statistik › Regeln einstellen"
+    },
+    {
+     "key": "funktion:BE|fuhrpark|fuhrpark-adac-bearbeiten",
+     "titel": "ADAC › ✎ Bearbeiten"
+    },
+    {
+     "key": "funktion:BE|fuhrpark|fuhrpark-fahrten",
+     "titel": "Fahrten je Fahrzeug (Tag/Woche/Monat/Alle)"
+    },
+    {
+     "key": "funktion:BE|fuhrpark|fuhrpark-kfzkosten-loeschen",
+     "titel": "Kfz-Kosten › 🗑 Kostenposition entfernen"
+    },
+    {
+     "key": "funktion:BE|fuhrpark|fuhrpark-versicherung-anlegen",
+     "titel": "Versicherung › ＋ Versicherung / ✎ Bearbeiten"
+    },
+    {
+     "key": "funktion:BE|fuhrpark|fuhrpark-versicherung-loeschen",
+     "titel": "Versicherung › 🗑 Vertrag löschen"
+    },
+    {
+     "key": "funktion:BE|gf|chefin-aufgabe-pruefen",
+     "titel": "Alle Aufgaben › Aufgabe prüfen (abschließen ou renvoyer « unzureichend »)"
+    },
+    {
+     "key": "funktion:BE|gf|chefin-bestaetigung-stellvertretend",
+     "titel": "Bestätigungen › répondre stellvertretend (à la place du Mitarbeiter)"
+    },
+    {
+     "key": "funktion:BE|gf|chefin-kosten-zuordnung · H2|gf|chefin-kosten-zuordnung",
+     "titel": "Kosten-Zuordnung / Kostenmodell — lire et corriger la répartition"
+    },
+    {
+     "key": "funktion:BE|gf|chefin-ma-ansicht",
+     "titel": "Mitarbeiter-Ansicht › regarder par les yeux d'un salarié"
+    },
+    {
+     "key": "funktion:BE|gf|chefin-ueberwachung",
+     "titel": "Überwachung › radar des escalades"
+    },
+    {
+     "key": "funktion:BE|gf|chefin-ziel-pruefen",
+     "titel": "Ziele › Ziel prüfen (jour/semaine)"
+    },
+    {
+     "key": "funktion:BE|kraftstoff|kraftstoff-abweichungen",
+     "titel": "Leitstand › Bericht › ⚖️ Kraftstoff — Abweichungen (Vorschlag ≠ gesendet)"
+    },
+    {
+     "key": "funktion:BE|kraftstoff|kraftstoff-auswertung-berechnen",
+     "titel": "Kraftstoff › Auswertung (Wochen-Tabelle) › berechnen"
+    },
+    {
+     "key": "funktion:BE|kraftstoff|kraftstoff-bericht",
+     "titel": "Leitstand › Bericht › Σ Bericht — Baustellen vs Besonderheiten"
+    },
+    {
+     "key": "funktion:BE|kraftstoff|kraftstoff-parametres",
+     "titel": "Kraftstoff › Auswertung › Adressen & Budget (Parameter)"
+    },
+    {
+     "key": "funktion:BE|kraftstoff|kraftstoff-rueckzahlung-wieder-oeffnen",
+     "titel": "Leitstand › Rückzahlungen › ↩ Rückzahlung wieder öffnen"
+    },
+    {
+     "key": "funktion:BE|kraftstoff|kraftstoff-whatsapp-bericht",
+     "titel": "Kraftstoff › Auswertung › 📲 WhatsApp-Bericht (Woche / Monat) à la Chefin"
+    },
+    {
+     "key": "funktion:BE|kraftstoff|kraftstoff-zuordnung-auto · H2|kraftstoff|kraftstoff-zuordnung-auto",
+     "titel": "Leitstand › Zuordnung › 🔗 Vorschlag übernehmen / Alle automatischen Vorschläge übernehmen"
+    },
+    {
+     "key": "funktion:BE|kraftstoff|kraftstoff-zuordnung-manuell",
+     "titel": "Leitstand › Zuordnung › 🛠 Zuordnen (rattacher un Tankbeleg à un chantier)"
+    },
+    {
+     "key": "funktion:BE|lnb|lnb-als-erhalten",
+     "titel": "Leistungsnachweise › « per WhatsApp / analog erhalten »"
+    },
+    {
+     "key": "funktion:BE|lnb|lnb-box-manuell",
+     "titel": "Leistungsnachweise › Zuordnung manuelle (période ajustée à la main)"
+    },
+    {
+     "key": "funktion:BE|lnb|lnb-box-neu-zuordnen",
+     "titel": "Leistungsnachweise › Réassignation d'une Baustellenbox à une AUTRE box"
+    },
+    {
+     "key": "funktion:BE|lnb|lnb-box-zuordnung-aufheben",
+     "titel": "Leistungsnachweise › Zuordnung zurücknehmen (Leistungszeitraum confirmé, retiré)"
+    },
+    {
+     "key": "funktion:BE|lnb|lnb-tankbeleg · H2|lnb|lnb-tankbeleg",
+     "titel": "Tankbelege › Zuordnen (manuell / Zeitraum / A-Nr), freigeben / verwerfen, löschen"
+    },
+    {
+     "key": "funktion:BE|lnb|lnb-zeitraum-multi",
+     "titel": "Leistungsnachweise › Un LN sur PLUSIEURS chantiers (par période ou par A-Nummer)"
+    },
+    {
+     "key": "funktion:BE|lohn|lohn-abschluss-erzwungen",
+     "titel": "Monatsabschluss › fermer malgré des points ouverts (trotzdem schließen)"
+    },
+    {
+     "key": "funktion:BE|lohn|lohn-klaerung-freigabe-zurueck",
+     "titel": "Klärung › reprendre une libération (« für Lohn freigegeben » → « geklärt »)"
+    },
+    {
+     "key": "funktion:BE|lohn|lohn-klaerung-freigeben",
+     "titel": "Klärung › libérer pour la paie (« für Lohn freigegeben »)"
+    },
+    {
+     "key": "funktion:BE|lohn|lohn-klaerung-verwerfen",
+     "titel": "Klärung › écarter un cas / le reprendre (corbeille)"
+    },
+    {
+     "key": "funktion:BE|material|material-aushang-publier",
+     "titel": "Mitteilungen › Schwarzes Brett — publier / modifier / supprimer un Aushang"
+    },
+    {
+     "key": "funktion:BE|material|material-mitarbeiter-entfernt · H2|material|material-mitarbeiter-entfernt",
+     "titel": "Cascade — un Mitarbeiter est retiré du Datencenter alors qu'il porte du matériel"
+    },
+    {
+     "key": "funktion:BE|mitarbeiter|mitarbeiter-ganze-woche",
+     "titel": "Plan › Ganze Woche bestätigen"
+    },
+    {
+     "key": "funktion:BE|mitarbeiter|mitarbeiter-hors-ligne",
+     "titel": "Hors ligne — la file d'attente qui ne perd rien"
+    },
+    {
+     "key": "funktion:BE|mitarbeiter|mitarbeiter-ist-zeit",
+     "titel": "Plan › Ist-Zeit erfassen (et sa correction après clôture)"
+    },
+    {
+     "key": "funktion:BE|mitarbeiter|mitarbeiter-kann-nicht",
+     "titel": "Plan › « Kann nicht — Einsatzleitung informieren » (Absage)"
+    },
+    {
+     "key": "funktion:BE|mitarbeiter|mitarbeiter-ln",
+     "titel": "Plan › Leistungsnachweis hochladen / digital erfasst / entfernen"
+    },
+    {
+     "key": "funktion:BE|mitarbeiter|mitarbeiter-problem-melden",
+     "titel": "Plan › Problem auf dieser Baustelle melden"
+    },
+    {
+     "key": "funktion:BE|mitarbeiter|mitarbeiter-sakra-team",
+     "titel": "Plan › Team melden (Sakra)"
+    },
+    {
+     "key": "funktion:BE|mitarbeiter|mitarbeiter-schwarzes-brett",
+     "titel": "Chat › Schwarzes Brett — lire et signer « gelesen & verstanden »"
+    },
+    {
+     "key": "funktion:BE|projektmanager|pm-pdf-export",
+     "titel": "Projekte / Nachträge › Export PDF"
+    },
+    {
+     "key": "funktion:BE|statistiker|statistiker-leistungszeitraum-reset",
+     "titel": "Rentabilität › Rechnungen — Leistungszeitraum zurücksetzen"
+    },
+    {
+     "key": "funktion:BE|teamleiter|teamleiter-aufgabe-kommentare",
+     "titel": "Alle Aufgaben › 💬 Kommentare"
+    },
+    {
+     "key": "funktion:BE|teamleiter|teamleiter-aufgabe-loeschen",
+     "titel": "Alle Aufgaben › 🗑 (corbeille d'une tâche)"
+    },
+    {
+     "key": "funktion:BE|teamleiter|teamleiter-aufgabe-organisation",
+     "titel": "Überwachung › Organisation akzeptieren"
+    },
+    {
+     "key": "funktion:BE|teamleiter|teamleiter-aufgabe-organisation-zurueck",
+     "titel": "Überwachung › Organisation zurücknehmen"
+    },
+    {
+     "key": "funktion:BE|teamleiter|teamleiter-aufgabe-pruefung-aufheben",
+     "titel": "Alle Aufgaben › Prüfung aufheben"
+    },
+    {
+     "key": "funktion:BE|teamleiter|teamleiter-aufgabe-zuweisen",
+     "titel": "Alle Aufgaben › ＋ Aufgabe zuweisen"
+    },
+    {
+     "key": "funktion:BE|teamleiter|teamleiter-koord-cockpit",
+     "titel": "Koordinations-Cockpit (koord › accueil)"
+    },
+    {
+     "key": "funktion:BE|teamleiter|teamleiter-ueberwachung-abteilungen",
+     "titel": "Überwachung › toutes les Abteilungen (tableau + clic-through)"
+    },
+    {
+     "key": "funktion:BE|teamleiter|teamleiter-ueberwachung-zugewiesen",
+     "titel": "Überwachung › tâches assignées (avancée & Organisation)"
+    },
+    {
+     "key": "funktion:BE|unterkunft|unterkunft-msgs",
+     "titel": "Mitteilungen › fils « Allgemein » et « Problem »"
+    },
+    {
+     "key": "funktion:BE|unterkunft|unterkunft-schwarzes-brett",
+     "titel": "Mitteilungen › Schwarzes Brett — Veröffentlichen"
+    },
+    {
+     "key": "funktion:BE|verwaltung|verwaltung-datencenter-anfordern",
+     "titel": "Datencenter › « 📨 Dokument anfordern » — réclamer la pièce à celui qui l'a"
+    },
+    {
+     "key": "funktion:BE|verwaltung|verwaltung-datencenter-pruefen",
+     "titel": "Datencenter › « Dokument prüfen » — Bearbeitungsstand & Notiz"
+    },
+    {
+     "key": "funktion:BE|verwaltung|verwaltung-medizinisch-hochladen",
+     "titel": "Medizinische Unterlagen › « ＋ Hochladen »"
+    },
+    {
+     "key": "funktion:BE|verwaltung|verwaltung-medizinisch-loeschen",
+     "titel": "Medizinische Unterlagen › « 🗑 löschen »"
+    },
+    {
+     "key": "funktion:BE|verwaltung|verwaltung-medizinisch-oeffnen",
+     "titel": "Medizinische Unterlagen › « 🔓 Öffnen (protokolliert) »"
+    },
+    {
+     "key": "funktion:U|akte|akte-r1",
+     "titel": "Akte › Ouvrir un Kasten du Wochenplan, puis « Akte »"
+    },
+    {
+     "key": "funktion:U|akte|akte-r10",
+     "titel": "Akte › Lire akte.audit-maengel"
+    },
+    {
+     "key": "funktion:U|akte|akte-r11",
+     "titel": "Akte › Cliquer akte.audit-paket-vorbereiten"
+    },
+    {
+     "key": "funktion:U|akte|akte-r2",
+     "titel": "Akte › Lire akte.identitaet"
+    },
+    {
+     "key": "funktion:U|akte|akte-r3",
+     "titel": "Akte › Lire akte.schichten"
+    },
+    {
+     "key": "funktion:U|akte|akte-r4",
+     "titel": "Akte › Cliquer le premier akte.dokument-oeffnen"
+    },
+    {
+     "key": "funktion:U|akte|akte-r5",
+     "titel": "Akte › Revenir, cliquer akte.checkliste-oeffnen"
+    },
+    {
+     "key": "funktion:U|akte|akte-r6",
+     "titel": "Akte › Lire akte.entscheidungen"
+    },
+    {
+     "key": "funktion:U|akte|akte-r7",
+     "titel": "Akte › À 375 px"
+    },
+    {
+     "key": "funktion:U|akte|akte-r8",
+     "titel": "Akte › Lire akte.audit-schirm sans rien cliquer"
+    },
+    {
+     "key": "funktion:U|akte|akte-r9",
+     "titel": "Akte › Cliquer akte.audit-probe-starten"
+    },
+    {
+     "key": "funktion:U|assistent-heute|heute-r1",
+     "titel": "L'onglet « Heute » de l'assistant — le matin, le soir, les ordres permanents › Un ordre permanent dû se prépare et attend son oui"
+    },
+    {
+     "key": "funktion:U|baustellen-checkliste|baustellen-checkliste-r1",
+     "titel": "Baustellen-Checkliste › Depuis akte.checkliste-oeffnen"
+    },
+    {
+     "key": "funktion:U|baustellen-checkliste|baustellen-checkliste-r2",
+     "titel": "Baustellen-Checkliste › Sans AKTE"
+    },
+    {
+     "key": "funktion:U|baustellen-checkliste|baustellen-checkliste-r3",
+     "titel": "Baustellen-Checkliste › Lire checkliste.auftrag"
+    },
+    {
+     "key": "funktion:U|baustellen-checkliste|baustellen-checkliste-r4",
+     "titel": "Baustellen-Checkliste › Rapprochement ambigu"
+    },
+    {
+     "key": "funktion:U|baustellen-checkliste|baustellen-checkliste-r5",
+     "titel": "Baustellen-Checkliste › Lire checkliste.personal"
+    },
+    {
+     "key": "funktion:U|baustellen-checkliste|baustellen-checkliste-r6",
+     "titel": "Baustellen-Checkliste › Lire checkliste.offen"
+    },
+    {
+     "key": "funktion:U|baustellen-checkliste|baustellen-checkliste-r7",
+     "titel": "Baustellen-Checkliste › Cliquer checkliste.entwurf-speichern"
+    },
+    {
+     "key": "funktion:U|baustellen-checkliste|baustellen-checkliste-r8",
+     "titel": "Baustellen-Checkliste › À 375 px"
+    },
+    {
+     "key": "funktion:U|bericht-leser|bl-r1",
+     "titel": "Bericht-Leser — le rapport en pleine page, ses pièces et ses tâches › Le lecteur prend la page, et « Zurück » ne perd aucun filtre"
+    },
+    {
+     "key": "funktion:U|bericht-leser|bl-r2",
+     "titel": "Bericht-Leser — le rapport en pleine page, ses pièces et ses tâches › Une pièce se joint, se relit et se retire — et l'état le dit"
+    },
+    {
+     "key": "funktion:U|bericht-leser|bl-r3",
+     "titel": "Bericht-Leser — le rapport en pleine page, ses pièces et ses tâches › Une tâche née du rapport garde son lien, et un lien mort le DIT"
+    },
+    {
+     "key": "funktion:U|bericht-leser|bl-r4",
+     "titel": "Bericht-Leser — le rapport en pleine page, ses pièces et ses tâches › « Gelesen » est un accusé, pas un état inventé"
+    },
+    {
+     "key": "funktion:U|dokument-ansicht|dokument-ansicht-r1",
+     "titel": "Dokument-Ansicht › Depuis akte.dokument-oeffnen"
+    },
+    {
+     "key": "funktion:U|dokument-ansicht|dokument-ansicht-r10",
+     "titel": "Dokument-Ansicht › Lire dokument.umlauf"
+    },
+    {
+     "key": "funktion:U|dokument-ansicht|dokument-ansicht-r11",
+     "titel": "Dokument-Ansicht › Dans dokument.sammelverantwortlicher"
+    },
+    {
+     "key": "funktion:U|dokument-ansicht|dokument-ansicht-r12",
+     "titel": "Dokument-Ansicht › Cliquer dokument.korrektur-anfordern"
+    },
+    {
+     "key": "funktion:U|dokument-ansicht|dokument-ansicht-r13",
+     "titel": "Dokument-Ansicht › Avec une case obligatoire ouverte"
+    },
+    {
+     "key": "funktion:U|dokument-ansicht|dokument-ansicht-r14",
+     "titel": "Dokument-Ansicht › Décocher un dokument.empfaenger-waehlen"
+    },
+    {
+     "key": "funktion:U|dokument-ansicht|dokument-ansicht-r15",
+     "titel": "Dokument-Ansicht › Sur un document figé"
+    },
+    {
+     "key": "funktion:U|dokument-ansicht|dokument-ansicht-r16",
+     "titel": "Dokument-Ansicht › Cliquer le dernier dokument.version-oeffnen"
+    },
+    {
+     "key": "funktion:U|dokument-ansicht|dokument-ansicht-r17",
+     "titel": "Dokument-Ansicht › À 375 px"
+    },
+    {
+     "key": "funktion:U|dokument-ansicht|dokument-ansicht-r18",
+     "titel": "Dokument-Ansicht › Cliquer dokument.pdf-ansehen"
+    },
+    {
+     "key": "funktion:U|dokument-ansicht|dokument-ansicht-r19",
+     "titel": "Dokument-Ansicht › Sur un Leistungsnachweis InfraGO reçu, ouvrir dokument.unterschrift-oeffnen de la zone SAK"
+    },
+    {
+     "key": "funktion:U|dokument-ansicht|dokument-ansicht-r2",
+     "titel": "Dokument-Ansicht › Lire dokument.offen"
+    },
+    {
+     "key": "funktion:U|dokument-ansicht|dokument-ansicht-r20",
+     "titel": "Dokument-Ansicht › Sur ce même document, avant toute signature, dokument.zurueck-an-manager est grisé ET son "
+    },
+    {
+     "key": "funktion:U|dokument-ansicht|dokument-ansicht-r21",
+     "titel": "Dokument-Ansicht › Sur un Leistungsnachweis dont une Pflichtangabe manque, dokument.freigeben reste actif (dé"
+    },
+    {
+     "key": "funktion:U|dokument-ansicht|dokument-ansicht-r22",
+     "titel": "Dokument-Ansicht › Puis changer une cellule par le bouton de correction"
+    },
+    {
+     "key": "funktion:U|dokument-ansicht|dokument-ansicht-r23",
+     "titel": "Dokument-Ansicht › dokument.synthese porte quatre lignes au-dessus de l'aperçu"
+    },
+    {
+     "key": "funktion:U|dokument-ansicht|dokument-ansicht-r24",
+     "titel": "Dokument-Ansicht › dokument.umlauf montre les QUATRE faits séparés ; celui qui n'a pas été observé porte « ni"
+    },
+    {
+     "key": "funktion:U|dokument-ansicht|dokument-ansicht-r25",
+     "titel": "Dokument-Ansicht › Dans la rangée d'envoi, dokument.sammelverantwortlicher propose la Sakra de chaque Schicht"
+    },
+    {
+     "key": "funktion:U|dokument-ansicht|dokument-ansicht-r26",
+     "titel": "Dokument-Ansicht › Sur un Leistungsnachweis reçu, dokument.korrektur-anfordern exige un motif, pose la demand"
+    },
+    {
+     "key": "funktion:U|dokument-ansicht|dokument-ansicht-r3",
+     "titel": "Dokument-Ansicht › Lire dokument.vorschau"
+    },
+    {
+     "key": "funktion:U|dokument-ansicht|dokument-ansicht-r4",
+     "titel": "Dokument-Ansicht › Cliquer dokument.pdf"
+    },
+    {
+     "key": "funktion:U|dokument-ansicht|dokument-ansicht-r5",
+     "titel": "Dokument-Ansicht › Lire dokument.empfaenger"
+    },
+    {
+     "key": "funktion:U|dokument-ansicht|dokument-ansicht-r6",
+     "titel": "Dokument-Ansicht › Lire dokument.synthese"
+    },
+    {
+     "key": "funktion:U|dokument-ansicht|dokument-ansicht-r7",
+     "titel": "Dokument-Ansicht › Lire dokument.dimensionen"
+    },
+    {
+     "key": "funktion:U|dokument-ansicht|dokument-ansicht-r8",
+     "titel": "Dokument-Ansicht › Avec une Pflichtangabe ouverte"
+    },
+    {
+     "key": "funktion:U|dokument-ansicht|dokument-ansicht-r9",
+     "titel": "Dokument-Ansicht › Changer ensuite une cellule par le bouton de correction"
+    },
+    {
+     "key": "funktion:U|import-vorschau|iv-r1",
+     "titel": "Import-Vorschau — les quatre états d'une lecture de classeur › Les quatre états, un par écran"
+    },
+    {
+     "key": "funktion:U|import-vorschau|iv-r2",
+     "titel": "Import-Vorschau — les quatre états d'une lecture de classeur › La porte refuse et dit pourquoi"
+    },
+    {
+     "key": "funktion:U|import-vorschau|iv-r3",
+     "titel": "Import-Vorschau — les quatre états d'une lecture de classeur › Les comptes s'alignent à droite"
+    },
+    {
+     "key": "funktion:U|lage|lage-r1",
+     "titel": "Lage — l'écran d'arrivée de chaque profil : Kompass, horizons, les sept dimensions, les ordres à Josan › Une file non lue n'est pas une file vide"
+    },
+    {
+     "key": "funktion:U|lage|lage-r2",
+     "titel": "Lage — l'écran d'arrivée de chaque profil : Kompass, horizons, les sept dimensions, les ordres à Josan › Les sept dimensions, nommées, chacune avec son compte ou le mot de son manque"
+    },
+    {
+     "key": "funktion:U|lage|lage-r3",
+     "titel": "Lage — l'écran d'arrivée de chaque profil : Kompass, horizons, les sept dimensions, les ordres à Josan › Später reporte à demain six heures, et la tâche revient avec le matin"
+    },
+    {
+     "key": "funktion:U|ln-postfach|lnp-r9",
+     "titel": "Leistungsnachweis-Postfach — un seul endroit, quatre tris, une seule Zuordnung › La scène du §13, rejouée sur un monde inventé"
+    },
+    {
+     "key": "funktion:U|ma-dokument|mad-r1",
+     "titel": "Ma-Dokument — le Mitarbeiter ouvre et signe le document de sa Schicht › La Sakra signe sa zone depuis sa Mappe, et le client signe sur son appareil"
+    },
+    {
+     "key": "funktion:U|ma-dokument|mad-r2",
+     "titel": "Ma-Dokument — le Mitarbeiter ouvre et signe le document de sa Schicht › Une zone qui n'est pas la sienne reste fermée AVEC son motif"
+    },
+    {
+     "key": "funktion:U|ma-dokument|mad-r3",
+     "titel": "Ma-Dokument — le Mitarbeiter ouvre et signe le document de sa Schicht › Le LN signé revient au Manager, et avant la signature le refus porte son motif (S38)"
+    },
+    {
+     "key": "funktion:U|ma-dokument|mad-r4",
+     "titel": "Ma-Dokument — le Mitarbeiter ouvre et signe le document de sa Schicht › Trois manques, trois phrases — et jamais un panneau vide"
+    },
+    {
+     "key": "funktion:U|nachweis-panel|nw-r1",
+     "titel": "Nachweis dieser Schicht — le panneau documentaire (source de tous les documents) › Le statut du matériel en séjour"
+    },
+    {
+     "key": "funktion:U|nachweis-panel|nw-r2",
+     "titel": "Nachweis dieser Schicht — le panneau documentaire (source de tous les documents) › La colonne InfraGO est GSM-R, et GSM-R n'entre pas dans la remarque"
+    },
+    {
+     "key": "funktion:U|nachweis-panel|nw-r3",
+     "titel": "Nachweis dieser Schicht — le panneau documentaire (source de tous les documents) › Rien ne se ressaisit : le panneau lit le Kasten"
+    },
+    {
+     "key": "funktion:U|nachweis-panel|nw-r4",
+     "titel": "Nachweis dieser Schicht — le panneau documentaire (source de tous les documents) › Ce qui manque ne se tait pas"
+    },
+    {
+     "key": "funktion:U|nav-lupe|lupe-r1",
+     "titel": "La loupe étendue — écrans du profil, chose trouvée ouverte, passage à Josan › Les écrans du profil se trouvent par leur nom ou leur groupe"
+    },
+    {
+     "key": "funktion:U|nav-lupe|lupe-r2",
+     "titel": "La loupe étendue — écrans du profil, chose trouvée ouverte, passage à Josan › Une personne s'ouvre sur sa Personalakte, et l'adresse ne porte pas son nom"
+    },
+    {
+     "key": "funktion:U|nav-lupe|lupe-r3",
+     "titel": "La loupe étendue — écrans du profil, chose trouvée ouverte, passage à Josan › Quand rien ne répond, la phrase passe à Josan"
+    },
+    {
+     "key": "funktion:U|navigation|faden-r1",
+     "titel": "La navigation — l'adresse de l'endroit, Retour, lien, et le fil d'Ariane sous la barre du haut › Le fil dit où l'on est, avec les mots du menu"
+    },
+    {
+     "key": "funktion:U|navigation|faden-r2",
+     "titel": "La navigation — l'adresse de l'endroit, Retour, lien, et le fil d'Ariane sous la barre du haut › Remonter d'un niveau referme la chose ouverte"
+    },
+    {
+     "key": "funktion:U|navigation|faden-r3",
+     "titel": "La navigation — l'adresse de l'endroit, Retour, lien, et le fil d'Ariane sous la barre du haut › Au téléphone, le seul parent, à hauteur de pouce"
+    },
+    {
+     "key": "funktion:U|navigation|nav-r1",
+     "titel": "La navigation — l'adresse de l'endroit, Retour, lien, et le fil d'Ariane sous la barre du haut › Chaque endroit a une adresse, et Retour y revient"
+    },
+    {
+     "key": "funktion:U|navigation|nav-r2",
+     "titel": "La navigation — l'adresse de l'endroit, Retour, lien, et le fil d'Ariane sous la barre du haut › Un rechargement rouvre le même endroit, et une adresse n'est pas un droit"
+    },
+    {
+     "key": "funktion:U|navigation|nav-r3",
+     "titel": "La navigation — l'adresse de l'endroit, Retour, lien, et le fil d'Ariane sous la barre du haut › « Link kopieren » donne l'adresse, sans nom"
+    },
+    {
+     "key": "funktion:U|stammdaten-kombinationen|ko-r1",
+     "titel": "Stammdaten — les Kombinationen (un code propre pour une paire) › Le code s'aligne à droite, et une collision se lit dans sa pastille"
+    },
+    {
+     "key": "funktion:U|telefon-hochformat-474|hoch474-abwesenheiten",
+     "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Abwesenheiten tient au téléphone en portrait"
+    },
+    {
+     "key": "funktion:U|telefon-hochformat-474|hoch474-antr",
+     "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Anträge tient au téléphone en portrait"
+    },
+    {
+     "key": "funktion:U|telefon-hochformat-474|hoch474-fahrgemeinschaft",
+     "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Fahrgemeinschaft tient au téléphone en portrait"
+    },
+    {
+     "key": "funktion:U|telefon-hochformat-474|hoch474-fzliste",
+     "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Fahrzeugliste tient au téléphone en portrait"
+    },
+    {
+     "key": "funktion:U|telefon-hochformat-474|hoch474-fzprotokoll",
+     "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Übergabe-Protokolle tient au téléphone en portrait"
+    },
+    {
+     "key": "funktion:U|telefon-hochformat-474|hoch474-fzzuord",
+     "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Auto und Mitarbeiter tient au téléphone en portrait"
+    },
+    {
+     "key": "funktion:U|telefon-hochformat-474|hoch474-ma-antr",
+     "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › L'onglet antr du Mitarbeiter tient au téléphone en portrait"
+    },
+    {
+     "key": "funktion:U|telefon-hochformat-474|hoch474-ma-chat",
+     "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › L'onglet chat du Mitarbeiter tient au téléphone en portrait"
+    },
+    {
+     "key": "funktion:U|telefon-hochformat-474|hoch474-ma-material",
+     "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › L'onglet material du Mitarbeiter tient au téléphone en portrait"
+    },
+    {
+     "key": "funktion:U|telefon-hochformat-474|hoch474-ma-profil",
+     "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › L'onglet profil du Mitarbeiter tient au téléphone en portrait"
+    },
+    {
+     "key": "funktion:U|telefon-hochformat-474|hoch474-ma-stunden",
+     "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › L'onglet stunden du Mitarbeiter tient au téléphone en portrait"
+    },
+    {
+     "key": "funktion:U|telefon-hochformat-474|hoch474-todos",
+     "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Meine Aufgaben tient au téléphone en portrait"
+    },
+    {
+     "key": "funktion:U|telefon-hochformat-474|hoch474-unterkunft",
+     "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Unterkunft tient au téléphone en portrait"
+    },
+    {
+     "key": "funktion:U|wochenplan-zelle-zusatz|wp-r1",
+     "titel": "Wochenplan — la bande du Zusatz d'une cellule › La bande se replie au pouce et le lien descend"
+    }
+   ],
+   "ansicht": [
+    {
+     "key": "ansicht:bestaetigungen",
+     "titel": null
+    },
+    {
+     "key": "ansicht:lohn",
+     "titel": null
+    },
+    {
+     "key": "ansicht:showroom",
+     "titel": null
+    },
+    {
+     "key": "ansicht:unbest",
+     "titel": null
+    }
+   ],
+   "schirm-p5": [
+    {
+     "key": "schirm-p5:menue",
+     "titel": null
+    },
+    {
+     "key": "schirm-p5:mobbar",
+     "titel": null
+    },
+    {
+     "key": "schirm-p5:nav-favoriten",
+     "titel": null
+    },
+    {
+     "key": "schirm-p5:nav-lupe",
+     "titel": null
+    },
+    {
+     "key": "schirm-p5:nav-tasten",
+     "titel": null
+    }
+   ],
+   "_compte": 188
+  },
+  {
+   "tag": "2026-11-30",
+   "funktion": [
+    {
+     "key": "funktion:BE|fahrgemeinschaft|fg-ablehnen",
+     "titel": "Vorschläge › ✗ Ablehnen"
+    },
+    {
+     "key": "funktion:BE|fahrgemeinschaft|fg-ablehnung-aufheben",
+     "titel": "Vorschläge › ↩ Ablehnung aufheben"
+    },
+    {
+     "key": "funktion:BE|fahrgemeinschaft|fg-analyse",
+     "titel": "Vorschläge › Analyse aktualisieren (calcul des propositions)"
+    },
+    {
+     "key": "funktion:BE|fahrgemeinschaft|fg-bestaetigung-aufheben",
+     "titel": "Vorschläge › ↩ Bestätigung zurücknehmen"
+    },
+    {
+     "key": "funktion:BE|fahrgemeinschaft|fg-fahrer-wechseln",
+     "titel": "Vorschläge › 🔁 Fahrer wechseln"
+    },
+    {
+     "key": "funktion:BE|fahrgemeinschaft|fg-nicht-optimiert",
+     "titel": "Nicht optimiert › doublons, voitures vides, conflit Kraftstoff (lecture + relance)"
+    },
+    {
+     "key": "funktion:BE|fahrgemeinschaft|fg-problem-melden-vorschlaege",
+     "titel": "Vorschläge › ⚠ Problem melden"
+    },
+    {
+     "key": "funktion:BE|fahrgemeinschaft|fg-treffpunkt-aendern",
+     "titel": "Vorschläge › ✏ ändern (Treffpunkt / Abfahrtszeit)"
+    },
+    {
+     "key": "funktion:BE|fuhrpark|fuhrpark-anfrage-ma",
+     "titel": "(côté Mitarbeiter) Mein Fahrzeug › 🙋 Fahrzeug anfragen"
+    },
+    {
+     "key": "funktion:BE|fuhrpark|fuhrpark-fahrzeug-anlegen",
+     "titel": "Fahrzeugliste › ＋ Fahrzeug hinzufügen / ✎ Bearbeiten"
+    },
+    {
+     "key": "funktion:BE|fuhrpark|fuhrpark-fahrzeug-loeschen",
+     "titel": "Fahrzeugliste › 🗑 Löschen"
+    },
+    {
+     "key": "funktion:BE|fuhrpark|fuhrpark-fuehrerschein-datenbank",
+     "titel": "Zuordnung › FÜHRERSCHEIN-DATENBANK"
+    },
+    {
+     "key": "funktion:BE|fuhrpark|fuhrpark-panne-melden-ma",
+     "titel": "(côté Mitarbeiter) Mein Fahrzeug › ⚠ Panne melden"
+    },
+    {
+     "key": "funktion:BE|fuhrpark|fuhrpark-periode-bearbeiten",
+     "titel": "Zuordnung › Historie › ✎ Periode bearbeiten"
+    },
+    {
+     "key": "funktion:BE|fuhrpark|fuhrpark-periode-loeschen",
+     "titel": "Zuordnung › Historie › 🗑 Periode löschen"
+    },
+    {
+     "key": "funktion:BE|fuhrpark|fuhrpark-qr-selfservice-ma",
+     "titel": "(côté Mitarbeiter) QR self-service › Übernahme / Rückgabe sans Manager"
+    },
+    {
+     "key": "funktion:BE|fuhrpark|fuhrpark-unnoetige-kosten",
+     "titel": "Fahrzeugliste › WAS DER FUHRPARK UNNÖTIG KOSTET"
+    },
+    {
+     "key": "funktion:BE|fuhrpark|fuhrpark-verbrauch-einstellungen",
+     "titel": "Fahrzeugliste › EINSTELLUNGEN — Verbrauch (Auto & Bus)"
+    },
+    {
+     "key": "funktion:BE|fuhrpark|fuhrpark-welches-fahrzeug",
+     "titel": "Zuordnung › WELCHES FAHRZEUG (recommandation)"
+    },
+    {
+     "key": "funktion:BE|fuhrpark|fuhrpark-zuordnen-periode",
+     "titel": "Zuordnung › ➕ Neue Periode (von–bis)"
+    },
+    {
+     "key": "funktion:BE|fuhrpark|fuhrpark-zuordnen-sofort",
+     "titel": "Zuordnung › Aktueller Fahrer (sofort)"
+    },
+    {
+     "key": "funktion:BE|gf|chefin-durchfuehrung",
+     "titel": "Durchführung › corriger le constat d'une Schicht"
+    },
+    {
+     "key": "funktion:BE|gf|chefin-einsatzfreigabe-zurueck",
+     "titel": "Urlaub › Einsatz-Freigabe zurücknehmen"
+    },
+    {
+     "key": "funktion:BE|gf|chefin-fuel-ablehnen",
+     "titel": "Kraftstoff › Anfrage ablehnen"
+    },
+    {
+     "key": "funktion:BE|gf|chefin-fuel-annehmen",
+     "titel": "Kraftstoff › Anfrage freigeben (« Annehmen »)"
+    },
+    {
+     "key": "funktion:BE|gf|chefin-lohn-abzuege",
+     "titel": "Lohnabrechnungen › Lohnabzüge — inscrire une retenue"
+    },
+    {
+     "key": "funktion:BE|gf|chefin-monat-oeffnen",
+     "titel": "Monat & Statistik › Monat wieder öffnen"
+    },
+    {
+     "key": "funktion:BE|gf|chefin-monat-schliessen",
+     "titel": "Monat & Statistik › Monat endgültig schließen"
+    },
+    {
+     "key": "funktion:BE|gf|chefin-rentab-defizit",
+     "titel": "Rentabilität je Baustelle / Defizit-Analyse — lecture"
+    },
+    {
+     "key": "funktion:BE|gf|chefin-vorschuss",
+     "titel": "Anträge › Vorschuss genehmigen / ablehnen"
+    },
+    {
+     "key": "funktion:BE|lnb|lnb-datei-loeschen",
+     "titel": "Leistungsnachweise › 🗑 Datei löschen / Wiederherstellen (corbeille)"
+    },
+    {
+     "key": "funktion:BE|lnb|lnb-postfach-dokument",
+     "titel": "Baustellen-Postfach › Dokument hinzufügen (LN / Rechnung / Tankbeleg unifié)"
+    },
+    {
+     "key": "funktion:BE|lnb|lnb-sakra-qualitaet",
+     "titel": "Leistungsnachweise › Sakra-Qualität (taux de rejet, lecture)"
+    },
+    {
+     "key": "funktion:BE|lohn|lohn-abzuege-kraftstoff-storno",
+     "titel": "Abzüge › reprendre une retenue carburant confirmée (lohnabzugStornieren)"
+    },
+    {
+     "key": "funktion:BE|lohn|lohn-abzuege-vorschuss-storno",
+     "titel": "Abzüge › reprendre une coupe de Vorschuss (abzugStornieren)"
+    },
+    {
+     "key": "funktion:BE|lohn|lohn-konfig-auto",
+     "titel": "Konditionen › Automatischer Lohn — réglages (v2)"
+    },
+    {
+     "key": "funktion:BE|lohn|lohn-nachweis-saetze",
+     "titel": "Konditionen › Nachweis-Sätze (ÜZ/NZ/SZ/FZ imprimés)"
+    },
+    {
+     "key": "funktion:BE|lohn|lohn-pausenregeln",
+     "titel": "Konditionen › Pausenregeln"
+    },
+    {
+     "key": "funktion:BE|lohn|lohn-zuschlag-saetze",
+     "titel": "Konditionen › Zuschlag-Sätze (règles + Lohnart DATEV)"
+    },
+    {
+     "key": "funktion:BE|material|material-artikel-anlegen",
+     "titel": "Material › Bestand & Radar — « + Artikel » (créer une fiche d'inventaire)"
+    },
+    {
+     "key": "funktion:BE|material|material-artikel-modifier",
+     "titel": "Material › Bestand & Radar — modifier un article (formulaire ✎ / édition rapide)"
+    },
+    {
+     "key": "funktion:BE|material|material-artikel-supprimer",
+     "titel": "Material › Bestand & Radar — supprimer un article (🗑)"
+    },
+    {
+     "key": "funktion:BE|material|material-bedarf-historie",
+     "titel": "Material › Woche — « Bedarf aus der Historie » (prévision proposée)"
+    },
+    {
+     "key": "funktion:BE|material|material-message-equipe-jour",
+     "titel": "Material › Woche — message au jour à l'équipe (MatTeamMsg)"
+    },
+    {
+     "key": "funktion:BE|material|material-nachbestell-radar",
+     "titel": "Material › Bestand & Radar — NACHBESTELL-RADAR (lecture)"
+    },
+    {
+     "key": "funktion:BE|material|material-rueckgabe-ablehnen",
+     "titel": "QR-Verfolgung › Prüfung — « Ablehnen » (une Rückgabe soumise, refusée)"
+    },
+    {
+     "key": "funktion:BE|material|material-rueckgabe-decision-changer",
+     "titel": "QR-Verfolgung › Prüfung — « ↩ Entscheidung ändern » (démentir une Freigabe ou un refus)"
+    },
+    {
+     "key": "funktion:BE|material|material-rueckgabe-freigeben",
+     "titel": "QR-Verfolgung › Prüfung — « ✓ Freigeben » (une Rückgabe soumise par un Mitarbeiter)"
+    },
+    {
+     "key": "funktion:BE|material|material-sammel-rueckgabe",
+     "titel": "QR-Verfolgung › Übersicht — Sammel-Rückgabe (retour par exception)"
+    },
+    {
+     "key": "funktion:BE|material|material-storno-aufheben",
+     "titel": "QR-Verfolgung › Journal — « ↺ Storno aufheben »"
+    },
+    {
+     "key": "funktion:BE|material|material-storno-position",
+     "titel": "QR-Verfolgung › Übersicht — « Ganze Position stornieren » & Journal › « ↩ Storno »"
+    },
+    {
+     "key": "funktion:BE|material|material-transferieren",
+     "titel": "QR-Verfolgung › Übersicht / Bericht — « ⇄ Transferieren » (Baustelle → Baustelle)"
+    },
+    {
+     "key": "funktion:BE|material|material-verlauf-filtrable",
+     "titel": "Material › Verlauf — consulter le journal du matériel (filtrable)"
+    },
+    {
+     "key": "funktion:BE|material|material-vorschlaege-radar",
+     "titel": "QR-Verfolgung › Vorschläge — accepter / refuser un Vorschlag du radar"
+    },
+    {
+     "key": "funktion:BE|material|material-woche-position-editer",
+     "titel": "Material › Woche (bearbeiten) — éditer une position matérielle"
+    },
+    {
+     "key": "funktion:BE|mitarbeiter|mitarbeiter-material-qr",
+     "titel": "Material › QR-Code scannen & mitnehmen"
+    },
+    {
+     "key": "funktion:BE|mitarbeiter|mitarbeiter-material-uebergabe",
+     "titel": "Material › Übergabe am Einsatzort bestätigen (annehmen / teilweise / ablehnen)"
+    },
+    {
+     "key": "funktion:BE|mitarbeiter|mitarbeiter-notfall",
+     "titel": "Plan › Notfall (112, GF anrufen, Standort senden)"
+    },
+    {
+     "key": "funktion:BE|mitarbeiter|mitarbeiter-psa",
+     "titel": "Plan › PSA & Kleidung — case « vollständig »"
+    },
+    {
+     "key": "funktion:BE|mitarbeiter|mitarbeiter-wecker",
+     "titel": "Plan › Wecker laden (.ics) & Browser-Erinnerung"
+    },
+    {
+     "key": "funktion:BE|projektmanager|pm-postfach-lecture",
+     "titel": "Baustellen-Postfach › Consulter (sans écrire)"
+    },
+    {
+     "key": "funktion:BE|projektmanager|pm-rentabilitaet",
+     "titel": "Rentabilität je Baustelle (lecture, écran partagé avec le Statistiker)"
+    },
+    {
+     "key": "funktion:BE|statistiker|statistiker-alle-annehmen",
+     "titel": "Kosten-Zuordnung › Alle offenen Vorschläge annehmen"
+    },
+    {
+     "key": "funktion:BE|statistiker|statistiker-alle-zuruecksetzen · H2|statistiker|statistiker-alle-zuruecksetzen",
+     "titel": "Kosten-Zuordnung › Alle Zuordnungen zurücksetzen"
+    },
+    {
+     "key": "funktion:BE|statistiker|statistiker-masse-ablehnen",
+     "titel": "Kosten-Zuordnung › Auswahl ou Alle ablehnen → Pauschal-Umlage"
+    },
+    {
+     "key": "funktion:BE|teamleiter|teamleiter-ln-anfordern",
+     "titel": "LN-Management › réclamer un Nachweis (LN anfordern) — chasser, pas décider"
+    },
+    {
+     "key": "funktion:BE|teamleiter|teamleiter-sakra-kanal",
+     "titel": "LN-Management › Sakra-Kanal"
+    },
+    {
+     "key": "funktion:BE|teamleiter|teamleiter-unbest-board",
+     "titel": "Bestätigungen (unbest) — surveiller les confirmations, sans les signer"
+    },
+    {
+     "key": "funktion:BE|teamleiter|teamleiter-verlauf-lire",
+     "titel": "Verlauf › lire le journal global de l'application"
+    },
+    {
+     "key": "funktion:BE|teamleiter|teamleiter-verlauf-richtigstellen",
+     "titel": "Verlauf › Richtigstellung d'une ligne"
+    },
+    {
+     "key": "funktion:BE|unterkunft|unterkunft-faelligkeit-loeschen",
+     "titel": "Verträge › 🗑 Fälligkeit löschen"
+    },
+    {
+     "key": "funktion:BE|unterkunft|unterkunft-regeln",
+     "titel": "Verträge › Regeln einstellen"
+    },
+    {
+     "key": "funktion:BE|unterkunft|unterkunft-vertrag-anlegen",
+     "titel": "Verträge › + Vertrag anlegen"
+    },
+    {
+     "key": "funktion:BE|unterkunft|unterkunft-vertrag-beenden",
+     "titel": "Verträge › ⏹ Vertrag beenden"
+    },
+    {
+     "key": "funktion:BE|unterkunft|unterkunft-vertrag-wieder-oeffnen",
+     "titel": "Verträge › ↺ Vertrag wieder öffnen"
+    },
+    {
+     "key": "funktion:BE|verwaltung|verwaltung-dokumenttyp-anlegen",
+     "titel": "Dokumente & Scheine › « + Typ » — créer un Dokumenttyp"
+    },
+    {
+     "key": "funktion:BE|verwaltung|verwaltung-unterkunft-vertrag",
+     "titel": "Unterkunft › contrats & paiements — co-écriture"
+    },
+    {
+     "key": "funktion:U|bilanz-listen|bilanz-listen-r1",
+     "titel": "Was hat Josan verhindert ? — les cinq listes de la boucle fermée › Cinq listes, chacune lue ou dite non lue"
+    },
+    {
+     "key": "funktion:U|bilanz|bilanz-r1",
+     "titel": "Was hat Josan verhindert ? — la semaine choisie et sa photo de la file › La première ouverture de la semaine pose la photo, une seule"
+    },
+    {
+     "key": "funktion:U|bilanz|bilanz-r2",
+     "titel": "Was hat Josan verhindert ? — la semaine choisie et sa photo de la file › Sans photo, aucun bilan inventé"
+    },
+    {
+     "key": "funktion:U|kontrolle-vorbereiten|kontrolle-vorbereiten-r1",
+     "titel": "Kontrolle vorbereiten › Depuis akte.kontrolle-vorbereiten"
+    },
+    {
+     "key": "funktion:U|kontrolle-vorbereiten|kontrolle-vorbereiten-r2",
+     "titel": "Kontrolle vorbereiten › Cliquer chaque kontrolle.umfang-waehlen"
+    },
+    {
+     "key": "funktion:U|kontrolle-vorbereiten|kontrolle-vorbereiten-r3",
+     "titel": "Kontrolle vorbereiten › Sans jour choisi"
+    },
+    {
+     "key": "funktion:U|kontrolle-vorbereiten|kontrolle-vorbereiten-r4",
+     "titel": "Kontrolle vorbereiten › Choisir un jour par kontrolle.tag-waehlen, puis kontrolle.vorbereiten"
+    },
+    {
+     "key": "funktion:U|kontrolle-vorbereiten|kontrolle-vorbereiten-r5",
+     "titel": "Kontrolle vorbereiten › Lire kontrolle.manko"
+    },
+    {
+     "key": "funktion:U|kontrolle-vorbereiten|kontrolle-vorbereiten-r6",
+     "titel": "Kontrolle vorbereiten › Sans droit d'écriture"
+    },
+    {
+     "key": "funktion:U|kontrolle-vorbereiten|kontrolle-vorbereiten-r7",
+     "titel": "Kontrolle vorbereiten › À 375 px"
+    },
+    {
+     "key": "funktion:U|kontrolle-vorbereiten|kontrolle-vorbereiten-r8",
+     "titel": "Kontrolle vorbereiten › Profil Teamleiter, Geschäftsführung ou Administrator, modèle non libéré"
+    },
+    {
+     "key": "funktion:U|kraftstoff-verbrauch-woche|kfv-r1",
+     "titel": "Kraftstoff — la semaine estimée, ce qui s'en défalque, le hors planning et le seuil › La semaine estimée par Mitarbeiter, et la source de la consommation dite"
+    },
+    {
+     "key": "funktion:U|kraftstoff-verbrauch-woche|kfv-r2",
+     "titel": "Kraftstoff — la semaine estimée, ce qui s'en défalque, le hors planning et le seuil › Un Tankgeld pour une Schicht se défalque, un motif hors planning compte à part"
+    },
+    {
+     "key": "funktion:U|kraftstoff-verbrauch-woche|kfv-r3",
+     "titel": "Kraftstoff — la semaine estimée, ce qui s'en défalque, le hors planning et le seuil › Au-delà du seuil, l'alerte se lit, rien n'est bloqué"
+    },
+    {
+     "key": "funktion:U|lnw-bearbeiten|lnwb-r1",
+     "titel": "Leistungsnachweis bearbeiten — le Leistungsnachweis-Manager corrige à la main, avant l'envoi (Wortlaut 263 ②) › Toutes les informations se corrigent, et chaque correction porte son origine"
+    },
+    {
+     "key": "funktion:U|lnw-bearbeiten|lnwb-r2",
+     "titel": "Leistungsnachweis bearbeiten — le Leistungsnachweis-Manager corrige à la main, avant l'envoi (Wortlaut 263 ②) › Ce qui ne se corrige pas porte son motif, et un enregistrement vide ne s'écrit pas"
+    },
+    {
+     "key": "funktion:U|lnw-bearbeiten|lnwb-r3",
+     "titel": "Leistungsnachweis bearbeiten — le Leistungsnachweis-Manager corrige à la main, avant l'envoi (Wortlaut 263 ②) › Une signature gèle le contenu : la correction passe par une version neuve"
+    },
+    {
+     "key": "funktion:U|pflichten-deckung|pfl-r1",
+     "titel": "Pflichten und Deckung — ce qu'il faut établir, avant quand, et qui le valide › Une pièce qui expire avant la vacation se lit « échue » pour cette vacation"
+    },
+    {
+     "key": "funktion:U|pflichten-deckung|pfl-r2",
+     "titel": "Pflichten und Deckung — ce qu'il faut établir, avant quand, et qui le valide › Le geste ouvre le formulaire sur LE type que la ligne nomme (S38)"
+    },
+    {
+     "key": "funktion:U|pflichten-deckung|pfl-r3",
+     "titel": "Pflichten und Deckung — ce qu'il faut établir, avant quand, et qui le valide › Une source non lue produit une limite lisible, jamais un faux zéro"
+    },
+    {
+     "key": "funktion:U|telefon-hochformat-474|hoch474-assistent",
+     "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Josan-Assistent tient au téléphone en portrait"
+    },
+    {
+     "key": "funktion:U|telefon-hochformat-474|hoch474-berichte",
+     "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Berichte tient au téléphone en portrait"
+    },
+    {
+     "key": "funktion:U|telefon-hochformat-474|hoch474-entscheidungen",
+     "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Entscheidungen tient au téléphone en portrait"
+    },
+    {
+     "key": "funktion:U|telefon-hochformat-474|hoch474-fzadac",
+     "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › ADAC tient au téléphone en portrait"
+    },
+    {
+     "key": "funktion:U|telefon-hochformat-474|hoch474-fzereignis",
+     "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Ereignisse tient au téléphone en portrait"
+    },
+    {
+     "key": "funktion:U|telefon-hochformat-474|hoch474-fzfahrten",
+     "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Fahrten je Fahrzeug tient au téléphone en portrait"
+    },
+    {
+     "key": "funktion:U|telefon-hochformat-474|hoch474-fzfuehrerschein",
+     "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Führerscheine tient au téléphone en portrait"
+    },
+    {
+     "key": "funktion:U|telefon-hochformat-474|hoch474-fzkosten",
+     "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Kfz-Kosten tient au téléphone en portrait"
+    },
+    {
+     "key": "funktion:U|telefon-hochformat-474|hoch474-fzpostfach",
+     "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Fahrzeugpostfach tient au téléphone en portrait"
+    },
+    {
+     "key": "funktion:U|telefon-hochformat-474|hoch474-fzversicherung",
+     "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Versicherung tient au téléphone en portrait"
+    },
+    {
+     "key": "funktion:U|telefon-hochformat-474|hoch474-fzwartung",
+     "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › TÜV & Wartung tient au téléphone en portrait"
+    },
+    {
+     "key": "funktion:U|telefon-hochformat-474|hoch474-gfcockpit",
+     "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Zahlen-Cockpit tient au téléphone en portrait"
+    },
+    {
+     "key": "funktion:U|telefon-hochformat-474|hoch474-koord",
+     "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Koordination tient au téléphone en portrait"
+    },
+    {
+     "key": "funktion:U|telefon-hochformat-474|hoch474-lage",
+     "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Lage tient au téléphone en portrait"
+    },
+    {
+     "key": "funktion:U|telefon-hochformat-474|hoch474-wochenplan-reihe",
+     "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Au téléphone, la Dispo vient d'abord, repliée, la grille après (502)"
+    },
+    {
+     "key": "funktion:U|telefon-hochformat-474|hoch474-wochenplan-woche",
+     "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › La barre de la semaine tient dans la largeur, ses deux flèches comprises"
+    },
+    {
+     "key": "funktion:U|unterkunft-entscheidung|ue-r1",
+     "titel": "Unterkunft-Entscheidung — le logement se décide avec sa formule, sa source, son économie et son urgence, et rien ne se réserve tout seul (update 13) › Un cas de logement montre sa formule, sa source, son économie et son urgence, et dit ce qu'il n'a pas mesuré"
+    },
+    {
+     "key": "funktion:U|unterkunft-entscheidung|ue-r2",
+     "titel": "Unterkunft-Entscheidung — le logement se décide avec sa formule, sa source, son économie et son urgence, et rien ne se réserve tout seul (update 13) › Rien ne se réserve tout seul : la décision se tient avec sa raison, se reprend avec un motif, et une offre externe ne fabrique pas de maison"
+    },
+    {
+     "key": "funktion:U|wirtschaft|wi-r1",
+     "titel": "Wirtschaft — trois niveaux d'Erlös, la complétude avant le mot déficit, la descente par identifiants, le simulateur (update 9) › La complétude se lit AVANT le verdict, et une base trouée ne dit jamais « bestätigt »"
+    },
+    {
+     "key": "funktion:U|wirtschaft|wi-r2",
+     "titel": "Wirtschaft — trois niveaux d'Erlös, la complétude avant le mot déficit, la descente par identifiants, le simulateur (update 9) › « Befund anlegen » refuse en le disant tant qu'une des cinq obligations manque"
+    },
+    {
+     "key": "funktion:U|wirtschaft|wi-r3",
+     "titel": "Wirtschaft — trois niveaux d'Erlös, la complétude avant le mot déficit, la descente par identifiants, le simulateur (update 9) › Le simulateur calcule au bouton et n'écrit rien"
+    },
+    {
+     "key": "funktion:U|zeiterfassung|U-ZE-01",
+     "titel": "Zeiterfassung — la saisie des heures, centralisee › La grille, plan a cote du reel"
+    },
+    {
+     "key": "funktion:U|zeiterfassung|U-ZE-02",
+     "titel": "Zeiterfassung — la saisie des heures, centralisee › La pastille, jamais le bouton"
+    },
+    {
+     "key": "funktion:U|zeiterfassung|U-ZE-03",
+     "titel": "Zeiterfassung — la saisie des heures, centralisee › Tous presents — ce qui est saute est nomme"
+    },
+    {
+     "key": "funktion:U|zeiterfassung|U-ZE-04",
+     "titel": "Zeiterfassung — la saisie des heures, centralisee › Heures du plan — une DECISION, pas un defaut"
+    },
+    {
+     "key": "funktion:U|zeiterfassung|U-ZE-05",
+     "titel": "Zeiterfassung — la saisie des heures, centralisee › Annulation dans la session"
+    },
+    {
+     "key": "funktion:U|zeiterfassung|U-ZE-06",
+     "titel": "Zeiterfassung — la saisie des heures, centralisee › La cloture refuse en NOMMANT"
+    },
+    {
+     "key": "funktion:U|zeiterfassung|U-ZE-07",
+     "titel": "Zeiterfassung — la saisie des heures, centralisee › Clavier"
+    },
+    {
+     "key": "funktion:U|zeiterfassung|U-ZE-08",
+     "titel": "Zeiterfassung — la saisie des heures, centralisee › Vue sakra — son equipe, son jour"
+    }
+   ],
+   "ansicht": [
+    {
+     "key": "ansicht:bilanz",
+     "titel": null
+    },
+    {
+     "key": "ansicht:fzversicherung",
+     "titel": null
+    },
+    {
+     "key": "ansicht:kosten",
+     "titel": null
+    }
+   ],
+   "schirm-p5": [
+    {
+     "key": "schirm-p5:bilanz",
+     "titel": null
+    },
+    {
+     "key": "schirm-p5:bilanz-listen",
+     "titel": null
+    },
+    {
+     "key": "schirm-p5:kontrolle-vorbereiten",
+     "titel": null
+    },
+    {
+     "key": "schirm-p5:telefon-hochformat-474",
+     "titel": null
+    }
+   ],
+   "_compte": 133
+  },
+  {
+   "tag": "2026-12-01",
+   "funktion": [
+    {
+     "key": "funktion:U|ma-abweichung|ma-abw-r1",
+     "titel": "Abweichung melden — la porte du Mitarbeiter, et ce qu il voit ensuite › Le chantier de sa Schicht du jour est propose, et l ecran dit d ou il vient"
+    },
+    {
+     "key": "funktion:U|ma-abweichung|ma-abw-r2",
+     "titel": "Abweichung melden — la porte du Mitarbeiter, et ce qu il voit ensuite › Un signalement entre par la porte du registre, et revient avec son etat"
+    },
+    {
+     "key": "funktion:U|ma-abweichung|ma-abw-r3",
+     "titel": "Abweichung melden — la porte du Mitarbeiter, et ce qu il voit ensuite › Le bouton d envoi refuse, et il dit lequel de ses champs manque"
+    },
+    {
+     "key": "funktion:U|ma-abweichung|ma-abw-r4",
+     "titel": "Abweichung melden — la porte du Mitarbeiter, et ce qu il voit ensuite › Il ne voit que ce qu il a signale lui-meme"
+    },
+    {
+     "key": "funktion:U|ma-abweichung|ma-abw-r5",
+     "titel": "Abweichung melden — la porte du Mitarbeiter, et ce qu il voit ensuite › Une liste non lue n est pas une liste vide"
+    },
+    {
+     "key": "funktion:U|ma-abweichung|ma-abw-r6",
+     "titel": "Abweichung melden — la porte du Mitarbeiter, et ce qu il voit ensuite › Le champ de la photo n existe que si l hote sait la ranger"
+    },
+    {
+     "key": "funktion:U|nk-register|nk-r1",
+     "titel": "Abweichungen & Maßnahmen — le registre des écarts, et les six étapes de R13 › Un registre non lu n'est pas un registre vide"
+    },
+    {
+     "key": "funktion:U|nk-register|nk-r2",
+     "titel": "Abweichungen & Maßnahmen — le registre des écarts, et les six étapes de R13 › Les six étapes, dans l'ordre, et la clôture qui se refuse"
+    },
+    {
+     "key": "funktion:U|nk-register|nk-r3",
+     "titel": "Abweichungen & Maßnahmen — le registre des écarts, et les six étapes de R13 › Un geste que la matrice refuse est fermé, et il dit quel domaine le refuse"
+    },
+    {
+     "key": "funktion:U|nk-register|nk-r4",
+     "titel": "Abweichungen & Maßnahmen — le registre des écarts, et les six étapes de R13 › Celui qui ne peut que signaler ne voit que ce qu'il a signalé"
+    },
+    {
+     "key": "funktion:U|nk-register|nk-r5",
+     "titel": "Abweichungen & Maßnahmen — le registre des écarts, et les six étapes de R13 › L'efficacité se vérifie à part, et elle peut conclure que la mesure n'a pas agi"
+    },
+    {
+     "key": "funktion:U|qm-uebersicht|qm-ue-r3",
+     "titel": "QM-Übersicht — les six espaces du concept, ranges depuis la file unique › Un zero et un inconnu ne se disent pas avec la meme phrase"
+    },
+    {
+     "key": "funktion:U|qm-uebersicht|qm-ue-r4",
+     "titel": "QM-Übersicht — les six espaces du concept, ranges depuis la file unique › Un espace hors de portee du profil se nomme, il ne se tait pas"
+    },
+    {
+     "key": "funktion:U|qm-uebersicht|qm-ue-r5",
+     "titel": "QM-Übersicht — les six espaces du concept, ranges depuis la file unique › Ce que la file lui montre hors de ses six espaces, et les regles qu aucun espace ne range"
+    },
+    {
+     "key": "funktion:U|qm-uebersicht|qm-ue-r6",
+     "titel": "QM-Übersicht — les six espaces du concept, ranges depuis la file unique › Un fait ouvert mene a l ecran ou il se traite"
+    }
+   ],
+   "ansicht": [
+    {
+     "key": "ansicht:abweichungen",
+     "titel": null
+    },
+    {
+     "key": "ansicht:fzwartung",
+     "titel": null
+    },
+    {
+     "key": "ansicht:urlaubverw",
+     "titel": null
+    }
+   ],
+   "schirm-p5": [
+    {
+     "key": "schirm-p5:ma-abweichung",
+     "titel": null
+    },
+    {
+     "key": "schirm-p5:unterkunft-entscheidung",
+     "titel": null
+    }
+   ],
+   "_compte": 20
+  },
+  {
+   "tag": "2026-12-02",
+   "_compte": 0
+  }
+ ]
+}
