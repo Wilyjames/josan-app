@@ -65,7 +65,7 @@ export function alsZahl(w) {
   if (typeof w === "number") return Number.isFinite(w) ? w : null;
   if (typeof w !== "string") return null;
   const s = w.trim().replace(/−|–|—/g, "-").replace(/\s|€|EUR|h$|Std\.?$/gi, "");
-  if (!/^[+-]?[\d.,]+$/.test(s)) return null;
+  if (!/^[+-]?[\d.,]+$/.test(s) || !/\d/.test(s)) return null;
   // Format allemand (1.943,72) d'abord, puis le point décimal (1943.72).
   const de = /,\d{1,2}$/.test(s) || /^\d{1,3}(\.\d{3})+(,\d+)?$/.test(s);
   const n = Number(de ? s.replace(/\./g, "").replace(",", ".") : s.replace(/,/g, ""));
@@ -88,7 +88,8 @@ export function pfadLesen(obj, pfad) {
   const teile = String(pfad || "").replace(/\[(\d+)\]/g, ".$1").split(/[./]/).filter(Boolean);
   let o = obj;
   for (const t of teile) {
-    if (o == null || typeof o !== "object" || !(t in o)) return { gefunden: false, wert: undefined };
+    // Le chemin propre de l'objet seulement : « constructor » n'est pas une valeur d'oracle.
+    if (o == null || typeof o !== "object" || !Object.prototype.hasOwnProperty.call(o, t)) return { gefunden: false, wert: undefined };
     o = o[t];
   }
   return { gefunden: teile.length > 0, wert: o };
@@ -165,6 +166,8 @@ export function vergleicheGeste(geste, banc, ecran, orakel) {
 
   // ① LE BANC D'ABORD : aucun geste ne se juge à l'écran avant d'avoir été joué au banc (§8).
   if (!banc) return r(null, "pas de ligne au banc : le geste n'a pas été joué au banc", { fehlt: "banc" });
+  // Une ligne de banc sans verdict (tronquée, d'un autre outil) n'est jamais un oui.
+  if (!banc.verdict) return r("I", "la ligne du banc n'a pas de verdict : témoin illisible");
   if (banc.verdict === "MONDE") return r("M", `le monde ne porte pas l'objet du geste : ${banc.motif || "objet absent"}`);
   if (banc.verdict === "NICHT_SPIELBAR")
     return r(null, `le banc ne sait pas jouer ce geste : ${banc.motif || "sans motif"}`, { fehlt: "banc" });
