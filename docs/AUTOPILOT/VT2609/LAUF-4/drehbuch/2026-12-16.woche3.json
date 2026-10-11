@@ -1223,7 +1223,8 @@
      "profil": "mitarbeiter",
      "schirm": "ma:profil",
      "anker": "mitarbeiter-fahrgemeinschaft",
-     "zustand": "M08 voit sa Fahrgemeinschaft B08"
+     "zustand": "M08 voit sa Fahrgemeinschaft B08",
+     "konto": "p-vt2609-m08"
     }
    ],
    "kontrollen": [],
@@ -1308,7 +1309,8 @@
      "profil": "mitarbeiter",
      "schirm": "ma:material",
      "anker": "material-ma-mein-verlauf",
-     "zustand": "M11 : 8 pièces noch bei mir"
+     "zustand": "M11 : 8 pièces noch bei mir",
+     "konto": "p-vt2609-m11"
     }
    ],
    "kontrollen": [],
@@ -1916,7 +1918,8 @@
      "profil": "mitarbeiter",
      "schirm": "ma-abweichung",
      "anker": "ma-abw-r4",
-     "zustand": "M16 voit son écart, et lui seul"
+     "zustand": "M16 voit son écart, et lui seul",
+     "konto": "p-vt2609-m16"
     }
    ],
    "kontrollen": [],
@@ -2916,7 +2919,8 @@
      "profil": "mitarbeiter",
      "schirm": "ma:antr",
      "anker": "mitarbeiter-kraftstoff-beleg",
-     "zustand": "geprüft"
+     "zustand": "geprüft",
+     "konto": "p-vt2609-m10"
     },
     {
      "profil": "kraftstoff",
@@ -3257,7 +3261,15 @@
      "profil": "mitarbeiter",
      "schirm": "ma-abweichung",
      "anker": "ma-abw-r4",
-     "zustand": "M16 voit la Maßnahme de son écart"
+     "zustand": "M16 voit la Maßnahme de son écart",
+     "konto": "p-vt2609-m16"
+    },
+    {
+     "profil": "mitarbeiter",
+     "schirm": "ma-abweichung",
+     "anker": "ma-abw-r4",
+     "zustand": "M16 voit la Maßnahme de son écart",
+     "konto": "p-vt2609-m11"
     }
    ],
    "kontrollen": [
@@ -3486,13 +3498,43 @@
      "profil": "mitarbeiter",
      "schirm": "ma:chat",
      "anker": "mitarbeiter-chat-dispo",
-     "zustand": "M11 : message Material du 18.12"
+     "zustand": "M11 : message Material du 18.12",
+     "konto": "p-vt2609-m08"
+    },
+    {
+     "profil": "mitarbeiter",
+     "schirm": "ma:chat",
+     "anker": "mitarbeiter-chat-dispo",
+     "zustand": "M11 : message Material du 18.12",
+     "konto": "p-vt2609-m11"
+    },
+    {
+     "profil": "mitarbeiter",
+     "schirm": "ma:chat",
+     "anker": "mitarbeiter-chat-dispo",
+     "zustand": "M11 : message Material du 18.12",
+     "konto": "p-vt2609-m10"
     },
     {
      "profil": "mitarbeiter",
      "schirm": "ma:plan",
      "anker": "mitarbeiter-cloche",
-     "zustand": "M08 et M10 : cloche Material"
+     "zustand": "M08 et M10 : cloche Material",
+     "konto": "p-vt2609-m08"
+    },
+    {
+     "profil": "mitarbeiter",
+     "schirm": "ma:plan",
+     "anker": "mitarbeiter-cloche",
+     "zustand": "M08 et M10 : cloche Material",
+     "konto": "p-vt2609-m11"
+    },
+    {
+     "profil": "mitarbeiter",
+     "schirm": "ma:plan",
+     "anker": "mitarbeiter-cloche",
+     "zustand": "M08 et M10 : cloche Material",
+     "konto": "p-vt2609-m10"
     },
     {
      "profil": "einsatzleiter",
@@ -5340,7 +5382,8 @@
      "profil": "mitarbeiter",
      "schirm": "sakra-mappe",
      "anker": "sm-r4",
-     "zustand": "message du LN-Management lu par M11"
+     "zustand": "message du LN-Management lu par M11",
+     "konto": "p-vt2609-m11"
     },
     {
      "profil": "teamleiter",

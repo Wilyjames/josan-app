@@ -199,7 +199,15 @@
      "profil": "mitarbeiter",
      "schirm": "ma:profil",
      "anker": "mitarbeiter-fahrgemeinschaft",
-     "wert": "DU FÄHRST"
+     "wert": "DU FÄHRST",
+     "konto": "p-vt2609-m11"
+    },
+    {
+     "profil": "mitarbeiter",
+     "schirm": "ma:profil",
+     "anker": "mitarbeiter-fahrgemeinschaft",
+     "wert": "DU FÄHRST",
+     "konto": "p-vt2609-m08"
     },
     {
      "profil": "fuhrpark",
@@ -818,7 +826,8 @@
      "profil": "mitarbeiter",
      "schirm": "ma:material",
      "anker": "material-ma-mein-verlauf",
-     "wert": "8 Stück noch bei mir"
+     "wert": "8 Stück noch bei mir",
+     "konto": "p-vt2609-m11"
     },
     {
      "profil": "einsatzleiter",
@@ -1054,7 +1063,8 @@
      "profil": "mitarbeiter",
      "schirm": "ma:profil",
      "anker": "mitarbeiter-unterkunft",
-     "wert": "VT2609-U01 Mannheim, Käfertaler Str. 190"
+     "wert": "VT2609-U01 Mannheim, Käfertaler Str. 190",
+     "konto": "p-vt2609-m16"
     },
     {
      "profil": "statistiker",
@@ -3143,7 +3153,22 @@
      "profil": "mitarbeiter",
      "schirm": "ma:chat",
      "anker": "mitarbeiter-schwarzes-brett",
-     "zustand": "neu, zu bestätigen"
+     "zustand": "neu, zu bestätigen",
+     "konto": "p-vt2609-m08"
+    },
+    {
+     "profil": "mitarbeiter",
+     "schirm": "ma:chat",
+     "anker": "mitarbeiter-schwarzes-brett",
+     "zustand": "neu, zu bestätigen",
+     "konto": "p-vt2609-m11"
+    },
+    {
+     "profil": "mitarbeiter",
+     "schirm": "ma:chat",
+     "anker": "mitarbeiter-schwarzes-brett",
+     "zustand": "neu, zu bestätigen",
+     "konto": "p-vt2609-m16"
     },
     {
      "profil": "projektmanager",
@@ -3155,7 +3180,22 @@
      "profil": "mitarbeiter",
      "schirm": "ma:heute",
      "anker": "sakra-mappe-aushaenge",
-     "zustand": "in der Sakra-Mappe"
+     "zustand": "in der Sakra-Mappe",
+     "konto": "p-vt2609-m08"
+    },
+    {
+     "profil": "mitarbeiter",
+     "schirm": "ma:heute",
+     "anker": "sakra-mappe-aushaenge",
+     "zustand": "in der Sakra-Mappe",
+     "konto": "p-vt2609-m11"
+    },
+    {
+     "profil": "mitarbeiter",
+     "schirm": "ma:heute",
+     "anker": "sakra-mappe-aushaenge",
+     "zustand": "in der Sakra-Mappe",
+     "konto": "p-vt2609-m16"
     }
    ],
    "kontrollen": [
@@ -3649,7 +3689,8 @@
      "profil": "mitarbeiter",
      "schirm": "ma:heute",
      "anker": "sm-r1",
-     "zustand": "Nachricht in der Sakra-Mappe"
+     "zustand": "Nachricht in der Sakra-Mappe",
+     "konto": "p-vt2609-m11"
     },
     {
      "profil": "teamleiter",
@@ -4507,13 +4548,15 @@
      "profil": "mitarbeiter",
      "schirm": "ma:chat",
      "anker": "mitarbeiter-chat-dispo",
-     "zustand": "neu"
+     "zustand": "neu",
+     "konto": "p-vt2609-m16"
     },
     {
      "profil": "mitarbeiter",
      "schirm": "ma:profil",
      "anker": "mitarbeiter-unterkunft",
-     "wert": "VT2609-U01 Mannheim bis 18.12"
+     "wert": "VT2609-U01 Mannheim bis 18.12",
+     "konto": "p-vt2609-m16"
     },
     {
      "profil": "unterkunft",
@@ -4928,7 +4971,8 @@
      "profil": "mitarbeiter",
      "schirm": "ma:stunden",
      "anker": "mitarbeiter-stunden",
-     "wert": "9:00 h am 15.12"
+     "wert": "9:00 h am 15.12",
+     "konto": "p-vt2609-m16"
     },
     {
      "profil": "lohn",
@@ -5265,7 +5309,8 @@
      "profil": "mitarbeiter",
      "schirm": "ma:stunden",
      "anker": "ma-stunden-kopf",
-     "wert": "9:00 h"
+     "wert": "9:00 h",
+     "konto": "p-vt2609-m16"
     },
     {
      "profil": "lnb",

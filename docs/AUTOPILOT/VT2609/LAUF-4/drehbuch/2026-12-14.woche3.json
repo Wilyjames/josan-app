@@ -61,7 +61,15 @@
      "profil": "mitarbeiter",
      "schirm": "ma:profil",
      "anker": "mitarbeiter-fahrgemeinschaft",
-     "zustand": "Treffpunkt Sammelplatz VT2609 Karlsruhe, 05:00"
+     "zustand": "Treffpunkt Sammelplatz VT2609 Karlsruhe, 05:00",
+     "konto": "p-vt2609-m11"
+    },
+    {
+     "profil": "mitarbeiter",
+     "schirm": "ma:profil",
+     "anker": "mitarbeiter-fahrgemeinschaft",
+     "zustand": "Treffpunkt Sammelplatz VT2609 Karlsruhe, 05:00",
+     "konto": "p-vt2609-m08"
     }
    ],
    "kontrollen": [],
@@ -140,7 +148,22 @@
      "profil": "mitarbeiter",
      "schirm": "ma:plan",
      "anker": "mitarbeiter-schicht-bestaetigen",
-     "zustand": "bestätigt"
+     "zustand": "bestätigt",
+     "konto": "p-vt2609-m08"
+    },
+    {
+     "profil": "mitarbeiter",
+     "schirm": "ma:plan",
+     "anker": "mitarbeiter-schicht-bestaetigen",
+     "zustand": "bestätigt",
+     "konto": "p-vt2609-m10"
+    },
+    {
+     "profil": "mitarbeiter",
+     "schirm": "ma:plan",
+     "anker": "mitarbeiter-schicht-bestaetigen",
+     "zustand": "bestätigt",
+     "konto": "p-vt2609-m11"
     }
    ],
    "kontrollen": [],
@@ -220,7 +243,8 @@
      "profil": "mitarbeiter",
      "schirm": "ma:profil",
      "anker": "mitarbeiter-fahrzeug",
-     "zustand": "KA-VT 2603 wieder einsatzbereit"
+     "zustand": "KA-VT 2603 wieder einsatzbereit",
+     "konto": "p-vt2609-m11"
     }
    ],
    "kontrollen": [],
@@ -296,7 +320,8 @@
      "profil": "mitarbeiter",
      "schirm": "ma:profil",
      "anker": "mitarbeiter-fahrzeug",
-     "zustand": "KA-VT 2603 übernommen"
+     "zustand": "KA-VT 2603 übernommen",
+     "konto": "p-vt2609-m11"
     },
     {
      "profil": "einsatzleiter",
@@ -986,7 +1011,8 @@
      "profil": "mitarbeiter",
      "schirm": "ma:material",
      "anker": "ma-material-scan",
-     "zustand": "reserviert"
+     "zustand": "reserviert",
+     "konto": "p-vt2609-m11"
     }
    ],
    "kontrollen": [],
@@ -1260,7 +1286,8 @@
      "schirm": "ma:antr",
      "anker": "kraftstoff.meine-anfragen",
      "wert": "150,00 €",
-     "zustand": "angenommen"
+     "zustand": "angenommen",
+     "konto": "p-vt2609-m10"
     },
     {
      "profil": "kraftstoff",
@@ -1351,7 +1378,8 @@
      "profil": "mitarbeiter",
      "schirm": "kraftstoff-meine-woche",
      "anker": "kfm-r1",
-     "zustand": "semaine B08 estimée"
+     "zustand": "semaine B08 estimée",
+     "konto": "p-vt2609-m10"
     },
     {
      "profil": "gf",
@@ -2017,7 +2045,8 @@
      "profil": "mitarbeiter",
      "schirm": "ma-dokument",
      "anker": "mad-r1",
-     "zustand": "LN KW51 à signer le 18.12 par la Sakra"
+     "zustand": "LN KW51 à signer le 18.12 par la Sakra",
+     "konto": "p-vt2609-m08"
     }
    ],
    "kontrollen": [],
@@ -2522,7 +2551,8 @@
      "profil": "mitarbeiter",
      "schirm": "ma:plan",
      "anker": "mitarbeiter-schicht-bestaetigen",
-     "zustand": "2 Schichten offen"
+     "zustand": "2 Schichten offen",
+     "konto": "p-vt2609-m16"
     },
     {
      "profil": "einsatzleiter",
@@ -3716,7 +3746,15 @@
      "profil": "mitarbeiter",
      "schirm": "ma:profil",
      "anker": "mitarbeiter-fahrgemeinschaft",
-     "zustand": "rien tant que non bestätigt"
+     "zustand": "rien tant que non bestätigt",
+     "konto": "p-vt2609-m10"
+    },
+    {
+     "profil": "mitarbeiter",
+     "schirm": "ma:profil",
+     "anker": "mitarbeiter-fahrgemeinschaft",
+     "zustand": "rien tant que non bestätigt",
+     "konto": "p-vt2609-m16"
     }
    ],
    "kontrollen": [
@@ -3799,7 +3837,22 @@
      "profil": "mitarbeiter",
      "schirm": "sakra-mappe",
      "anker": "sm-r1",
-     "zustand": "consigne LN KW51"
+     "zustand": "consigne LN KW51",
+     "konto": "p-vt2609-m08"
+    },
+    {
+     "profil": "mitarbeiter",
+     "schirm": "sakra-mappe",
+     "anker": "sm-r1",
+     "zustand": "consigne LN KW51",
+     "konto": "p-vt2609-m11"
+    },
+    {
+     "profil": "mitarbeiter",
+     "schirm": "sakra-mappe",
+     "anker": "sm-r1",
+     "zustand": "consigne LN KW51",
+     "konto": "p-vt2609-m10"
     }
    ],
    "kontrollen": [
@@ -4561,13 +4614,43 @@
      "profil": "mitarbeiter",
      "schirm": "ma:chat",
      "anker": "mitarbeiter-schwarzes-brett",
-     "zustand": "neu"
+     "zustand": "neu",
+     "konto": "p-vt2609-m08"
+    },
+    {
+     "profil": "mitarbeiter",
+     "schirm": "ma:chat",
+     "anker": "mitarbeiter-schwarzes-brett",
+     "zustand": "neu",
+     "konto": "p-vt2609-m10"
+    },
+    {
+     "profil": "mitarbeiter",
+     "schirm": "ma:chat",
+     "anker": "mitarbeiter-schwarzes-brett",
+     "zustand": "neu",
+     "konto": "p-vt2609-m11"
     },
     {
      "profil": "mitarbeiter",
      "schirm": "sakra-mappe",
      "anker": "sakra-mappe-aushaenge",
-     "zustand": "1 Aushang"
+     "zustand": "1 Aushang",
+     "konto": "p-vt2609-m08"
+    },
+    {
+     "profil": "mitarbeiter",
+     "schirm": "sakra-mappe",
+     "anker": "sakra-mappe-aushaenge",
+     "zustand": "1 Aushang",
+     "konto": "p-vt2609-m10"
+    },
+    {
+     "profil": "mitarbeiter",
+     "schirm": "sakra-mappe",
+     "anker": "sakra-mappe-aushaenge",
+     "zustand": "1 Aushang",
+     "konto": "p-vt2609-m11"
     },
     {
      "profil": "teamleiter",
@@ -5620,7 +5703,8 @@
      "profil": "mitarbeiter",
      "schirm": "ma:plan",
      "anker": "mitarbeiter-schicht-bestaetigen",
-     "zustand": "2 offen, relance reçue"
+     "zustand": "2 offen, relance reçue",
+     "konto": "p-vt2609-m16"
     },
     {
      "profil": "teamleiter",
@@ -5632,7 +5716,8 @@
      "profil": "mitarbeiter",
      "schirm": "ma:heute",
      "anker": "schale-glocke",
-     "zustand": "Push"
+     "zustand": "Push",
+     "konto": "p-vt2609-m16"
     }
    ],
    "kontrollen": [

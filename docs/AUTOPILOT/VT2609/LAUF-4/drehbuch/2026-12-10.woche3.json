@@ -144,7 +144,16 @@
      "schirm": "ma:plan",
      "anker": "mitarbeiter-schicht-bestaetigen",
      "wert": "VT2609-B03 Karlsruhe · 06:00-12:00 · 200 ARB",
-     "zustand": "offen"
+     "zustand": "offen",
+     "konto": "p-vt2609-m08"
+    },
+    {
+     "profil": "mitarbeiter",
+     "schirm": "ma:plan",
+     "anker": "mitarbeiter-schicht-bestaetigen",
+     "wert": "VT2609-B03 Karlsruhe · 06:00-12:00 · 200 ARB",
+     "zustand": "offen",
+     "konto": "p-vt2609-m11"
     },
     {
      "profil": "teamleiter",
@@ -581,7 +590,8 @@
      "schirm": "ma:material",
      "anker": "material-ma-mein-verlauf",
      "wert": "2 × VT2609 Funkgerät · VT2609-B03 Karlsruhe",
-     "zustand": "noch bei mir"
+     "zustand": "noch bei mir",
+     "konto": "p-vt2609-m11"
     },
     {
      "profil": "einsatzleiter",
@@ -3874,7 +3884,8 @@
      "profil": "mitarbeiter",
      "schirm": "ma:material",
      "anker": "material-ma-mein-verlauf",
-     "zustand": "zurückgegeben"
+     "zustand": "zurückgegeben",
+     "konto": "p-vt2609-m11"
     },
     {
      "profil": "einsatzleiter",
@@ -4397,7 +4408,8 @@
      "profil": "mitarbeiter",
      "schirm": "ma:antr",
      "anker": "mitarbeiter-ln",
-     "wert": "Leistungsnachweis angefordert"
+     "wert": "Leistungsnachweis angefordert",
+     "konto": "p-vt2609-m11"
     },
     {
      "profil": "teamleiter",
@@ -5468,7 +5480,15 @@
      "profil": "mitarbeiter",
      "schirm": "ma:profil",
      "anker": "mitarbeiter-fahrgemeinschaft",
-     "zustand": "Beendet"
+     "zustand": "Beendet",
+     "konto": "p-vt2609-m11"
+    },
+    {
+     "profil": "mitarbeiter",
+     "schirm": "ma:profil",
+     "anker": "mitarbeiter-fahrgemeinschaft",
+     "zustand": "Beendet",
+     "konto": "p-vt2609-m08"
     },
     {
      "profil": "einsatzleiter",

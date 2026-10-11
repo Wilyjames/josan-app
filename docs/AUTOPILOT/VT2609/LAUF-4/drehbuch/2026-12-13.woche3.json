@@ -1231,13 +1231,15 @@
           "profil": "mitarbeiter",
           "schirm": "ma:chat",
           "anker": "chat-abt-karte",
-          "zustand": "Einsatzleitung · Antwort, 1 non lu"
+          "zustand": "Einsatzleitung · Antwort, 1 non lu",
+          "konto": "p-vt2609-m10"
         },
         {
           "profil": "mitarbeiter",
           "schirm": "ma:chat",
           "anker": "schale-glocke-panel",
-          "zustand": "Neue Nachricht de l'Einsatzleitung"
+          "zustand": "Neue Nachricht de l'Einsatzleitung",
+          "konto": "p-vt2609-m10"
         },
         {
           "profil": "master",
@@ -1497,7 +1499,8 @@
           "profil": "mitarbeiter",
           "schirm": "ma:chat",
           "anker": "mitarbeiter-chat-dispo",
-          "zustand": "Mitteilung de la Disposition : Wochenplan bestätigen, 5 offen"
+          "zustand": "Mitteilung de la Disposition : Wochenplan bestätigen, 5 offen",
+          "konto": "p-vt2609-m10"
         },
         {
           "profil": "einsatzleiter",

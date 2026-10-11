@@ -528,13 +528,15 @@
           "schirm": "sakra-mappe",
           "anker": "sakra-mappe-zur-unterschrift",
           "wert": "LN B03 01.12 bis 10.12",
-          "zustand": "zur Unterschrift"
+          "zustand": "zur Unterschrift",
+          "konto": "p-vt2609-m11"
         },
         {
           "profil": "mitarbeiter",
           "schirm": "ma:plan",
           "anker": "schale-glocke-panel",
-          "wert": "Leistungsnachweis B03"
+          "wert": "Leistungsnachweis B03",
+          "konto": "p-vt2609-m11"
         },
         {
           "profil": "lnb",
@@ -1278,7 +1280,24 @@
           "schirm": "ma:plan",
           "anker": "ma-plan-naechste",
           "wert": "B08 Mo 14.12 06:00-16:00",
-          "zustand": "unbestätigt"
+          "zustand": "unbestätigt",
+          "konto": "p-vt2609-m08"
+        },
+        {
+          "profil": "mitarbeiter",
+          "schirm": "ma:plan",
+          "anker": "ma-plan-naechste",
+          "wert": "B08 Mo 14.12 06:00-16:00",
+          "zustand": "unbestätigt",
+          "konto": "p-vt2609-m11"
+        },
+        {
+          "profil": "mitarbeiter",
+          "schirm": "ma:plan",
+          "anker": "ma-plan-naechste",
+          "wert": "B08 Mo 14.12 06:00-16:00",
+          "zustand": "unbestätigt",
+          "konto": "p-vt2609-m10"
         },
         {
           "profil": "einsatzleiter",
@@ -3050,7 +3069,8 @@
           "profil": "mitarbeiter",
           "schirm": "ma:profil",
           "anker": "mitarbeiter-fahrzeug",
-          "wert": "KA-VT 2603 (2026-12-14 – 2026-12-18)"
+          "wert": "KA-VT 2603 (2026-12-14 – 2026-12-18)",
+          "konto": "p-vt2609-m11"
         },
         {
           "profil": "kraftstoff",
@@ -3496,7 +3516,8 @@
           "profil": "mitarbeiter",
           "schirm": "sakra-mappe",
           "anker": "sakra-mappe-material-erwartet",
-          "wert": "Material B08 (M11)"
+          "wert": "Material B08 (M11)",
+          "konto": "p-vt2609-m11"
         }
       ],
       "deckt": [
@@ -3685,13 +3706,15 @@
           "profil": "mitarbeiter",
           "schirm": "ma:chat",
           "anker": "mitarbeiter-chat-dispo",
-          "wert": "MATERIAL · VT2609-B08 Heidelberg · Mo"
+          "wert": "MATERIAL · VT2609-B08 Heidelberg · Mo",
+          "konto": "p-vt2609-m11"
         },
         {
           "profil": "mitarbeiter",
           "schirm": "ma:chat",
           "anker": "schale-glocke-panel",
-          "wert": "Material-Mitteilung"
+          "wert": "Material-Mitteilung",
+          "konto": "p-vt2609-m11"
         }
       ],
       "deckt": [

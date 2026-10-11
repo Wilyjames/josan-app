@@ -373,7 +373,15 @@
      "profil": "mitarbeiter",
      "schirm": "ma:plan",
      "anker": "ma-plan-naechste",
-     "wert": "VT2609-B08 Heidelberg · 06:00-16:00 · 150 SA (M08)"
+     "wert": "VT2609-B08 Heidelberg · 06:00-16:00 · 150 SA (M08)",
+     "konto": "p-vt2609-m16"
+    },
+    {
+     "profil": "mitarbeiter",
+     "schirm": "ma:plan",
+     "anker": "ma-plan-naechste",
+     "wert": "VT2609-B08 Heidelberg · 06:00-16:00 · 150 SA (M08)",
+     "konto": "p-vt2609-m08"
     },
     {
      "profil": "einsatzleiter",
@@ -992,7 +1000,15 @@
      "profil": "mitarbeiter",
      "schirm": "ma:profil",
      "anker": "mitarbeiter-fahrgemeinschaft",
-     "zustand": "M11 lit sa Fahrt du 14.12 : 05:00, Treffpunkt Sammelplatz VT2609 Karlsruhe, KA-VT 2603"
+     "zustand": "M11 lit sa Fahrt du 14.12 : 05:00, Treffpunkt Sammelplatz VT2609 Karlsruhe, KA-VT 2603",
+     "konto": "p-vt2609-m11"
+    },
+    {
+     "profil": "mitarbeiter",
+     "schirm": "ma:profil",
+     "anker": "mitarbeiter-fahrgemeinschaft",
+     "zustand": "M11 lit sa Fahrt du 14.12 : 05:00, Treffpunkt Sammelplatz VT2609 Karlsruhe, KA-VT 2603",
+     "konto": "p-vt2609-m08"
     },
     {
      "profil": "unterkunft",
@@ -1089,7 +1105,15 @@
      "profil": "mitarbeiter",
      "schirm": "ma:profil",
      "anker": "mitarbeiter-fahrgemeinschaft",
-     "zustand": "M08 lit sa place dans la Fahrt de M11 du 14.12, Treffpunkt Sammelplatz VT2609 Karlsruhe, 05:00"
+     "zustand": "M08 lit sa place dans la Fahrt de M11 du 14.12, Treffpunkt Sammelplatz VT2609 Karlsruhe, 05:00",
+     "konto": "p-vt2609-m08"
+    },
+    {
+     "profil": "mitarbeiter",
+     "schirm": "ma:profil",
+     "anker": "mitarbeiter-fahrgemeinschaft",
+     "zustand": "M08 lit sa place dans la Fahrt de M11 du 14.12, Treffpunkt Sammelplatz VT2609 Karlsruhe, 05:00",
+     "konto": "p-vt2609-m11"
     }
    ],
    "kontrollen": [
