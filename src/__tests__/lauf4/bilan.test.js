@@ -19,6 +19,7 @@
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { mkdtempSync, mkdirSync, writeFileSync, rmSync, readFileSync, existsSync } from "node:fs";
 import { tmpdir } from "node:os";
+import process from "node:process";
 import { RACINE } from "../../../scripts/v10/lauf4/geste-schema.mjs";
 import { join } from "node:path";
 import {
