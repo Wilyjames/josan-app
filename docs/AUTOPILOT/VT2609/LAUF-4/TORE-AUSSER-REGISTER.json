@@ -1,0 +1,413 @@
+{
+  "was": "Les portes nommées par un geste du LAUF 4 et absentes du registre du Gate Sweep.",
+  "warum": "Une liste d'exclusions se signe : toute porte hors registre est ici, avec sa classe et son motif ; une porte nouvelle hors registre rend le banc rouge.",
+  "gezeichnet": "coordination du LAUF 4, 2026-10-12, à l'intégration des onze lots",
+  "regel_etage_ecran": "/^(App\\.|storage\\.|MsgsView\\.|LohnBereich\\.|NachweisTab\\.|Stammdaten\\.|KundenStammdaten\\.|backupHerunterladen$|mutiereAnwesen$|darfEingeplantWerden$)/",
+  "stand": {
+    "gesamt": 47,
+    "etage_ecran": 25,
+    "domaene_fehlt": 22
+  },
+  "tore": [
+    {
+      "tor": "App.cycVerf",
+      "klasse": "etage-ecran",
+      "genannt_von": [
+        "2026-12-14.woche3.json"
+      ],
+      "grund": "Le geste nomme l'étage de l'écran (un composant, un setter de App, le magasin brut) au lieu de la porte de domaine : à renommer par le lot qui l'a écrit."
+    },
+    {
+      "tor": "App.mutiereAnwesen",
+      "klasse": "etage-ecran",
+      "genannt_von": [
+        "2026-11-26.v3.json",
+        "2026-11-27.v3.json",
+        "2026-11-28.v3.json",
+        "2026-11-29.v3.json",
+        "2026-11-30.v3.json",
+        "2026-12-01.v3.json",
+        "2026-12-02.v3.json",
+        "2026-12-14.woche3.json"
+      ],
+      "grund": "Le geste nomme l'étage de l'écran (un composant, un setter de App, le magasin brut) au lieu de la porte de domaine : à renommer par le lot qui l'a écrit."
+    },
+    {
+      "tor": "App.mutiereStammdaten",
+      "klasse": "etage-ecran",
+      "genannt_von": [
+        "2026-11-27.v3.json",
+        "2026-11-28.v3.json"
+      ],
+      "grund": "Le geste nomme l'étage de l'écran (un composant, un setter de App, le magasin brut) au lieu de la porte de domaine : à renommer par le lot qui l'a écrit."
+    },
+    {
+      "tor": "App.savePassword",
+      "klasse": "etage-ecran",
+      "genannt_von": [
+        "2026-11-26.v3.json"
+      ],
+      "grund": "Le geste nomme l'étage de l'écran (un composant, un setter de App, le magasin brut) au lieu de la porte de domaine : à renommer par le lot qui l'a écrit."
+    },
+    {
+      "tor": "App.setFuelwk",
+      "klasse": "etage-ecran",
+      "genannt_von": [
+        "2026-11-29.v3.json"
+      ],
+      "grund": "Le geste nomme l'étage de l'écran (un composant, un setter de App, le magasin brut) au lieu de la porte de domaine : à renommer par le lot qui l'a écrit."
+    },
+    {
+      "tor": "App.setLnState",
+      "klasse": "etage-ecran",
+      "genannt_von": [
+        "2026-11-29.v3.json"
+      ],
+      "grund": "Le geste nomme l'étage de l'écran (un composant, un setter de App, le magasin brut) au lieu de la porte de domaine : à renommer par le lot qui l'a écrit."
+    },
+    {
+      "tor": "App.setMsgs",
+      "klasse": "etage-ecran",
+      "genannt_von": [
+        "2026-11-26.v3.json",
+        "2026-11-27.v3.json",
+        "2026-11-28.v3.json",
+        "2026-11-29.v3.json",
+        "2026-11-30.v3.json",
+        "2026-12-01.v3.json"
+      ],
+      "grund": "Le geste nomme l'étage de l'écran (un composant, un setter de App, le magasin brut) au lieu de la porte de domaine : à renommer par le lot qui l'a écrit."
+    },
+    {
+      "tor": "App.setPsaq",
+      "klasse": "etage-ecran",
+      "genannt_von": [
+        "2026-11-26.v3.json",
+        "2026-11-30.v3.json"
+      ],
+      "grund": "Le geste nomme l'étage de l'écran (un composant, un setter de App, le magasin brut) au lieu de la porte de domaine : à renommer par le lot qui l'a écrit."
+    },
+    {
+      "tor": "App.setQualis",
+      "klasse": "etage-ecran",
+      "genannt_von": [
+        "2026-11-26.v3.json"
+      ],
+      "grund": "Le geste nomme l'étage de l'écran (un composant, un setter de App, le magasin brut) au lieu de la porte de domaine : à renommer par le lot qui l'a écrit."
+    },
+    {
+      "tor": "App.setStammdaten",
+      "klasse": "etage-ecran",
+      "genannt_von": [
+        "2026-11-26.v3.json",
+        "2026-11-27.v3.json",
+        "2026-11-28.v3.json",
+        "2026-11-29.v3.json",
+        "2026-12-01.v3.json",
+        "2026-12-02.v3.json"
+      ],
+      "grund": "Le geste nomme l'étage de l'écran (un composant, un setter de App, le magasin brut) au lieu de la porte de domaine : à renommer par le lot qui l'a écrit."
+    },
+    {
+      "tor": "App.setVerf",
+      "klasse": "etage-ecran",
+      "genannt_von": [
+        "2026-11-26.v3.json"
+      ],
+      "grund": "Le geste nomme l'étage de l'écran (un composant, un setter de App, le magasin brut) au lieu de la porte de domaine : à renommer par le lot qui l'a écrit."
+    },
+    {
+      "tor": "App.upFoto",
+      "klasse": "etage-ecran",
+      "genannt_von": [
+        "2026-11-26.v3.json"
+      ],
+      "grund": "Le geste nomme l'étage de l'écran (un composant, un setter de App, le magasin brut) au lieu de la porte de domaine : à renommer par le lot qui l'a écrit."
+    },
+    {
+      "tor": "KundenStammdaten.speichern",
+      "klasse": "etage-ecran",
+      "genannt_von": [
+        "2026-11-28.v3.json"
+      ],
+      "grund": "Le geste nomme l'étage de l'écran (un composant, un setter de App, le magasin brut) au lieu de la porte de domaine : à renommer par le lot qui l'a écrit."
+    },
+    {
+      "tor": "LohnBereich.pauseSchreiben",
+      "klasse": "etage-ecran",
+      "genannt_von": [
+        "2026-11-30.v3.json"
+      ],
+      "grund": "Le geste nomme l'étage de l'écran (un composant, un setter de App, le magasin brut) au lieu de la porte de domaine : à renommer par le lot qui l'a écrit."
+    },
+    {
+      "tor": "LohnBereich.setAbsenzRegel",
+      "klasse": "etage-ecran",
+      "genannt_von": [
+        "2026-11-30.v3.json"
+      ],
+      "grund": "Le geste nomme l'étage de l'écran (un composant, un setter de App, le magasin brut) au lieu de la porte de domaine : à renommer par le lot qui l'a écrit."
+    },
+    {
+      "tor": "LohnBereich.setLohnSatz",
+      "klasse": "etage-ecran",
+      "genannt_von": [
+        "2026-11-30.v3.json"
+      ],
+      "grund": "Le geste nomme l'étage de l'écran (un composant, un setter de App, le magasin brut) au lieu de la porte de domaine : à renommer par le lot qui l'a écrit."
+    },
+    {
+      "tor": "LohnBereich.setNachweisSatz",
+      "klasse": "etage-ecran",
+      "genannt_von": [
+        "2026-11-30.v3.json"
+      ],
+      "grund": "Le geste nomme l'étage de l'écran (un composant, un setter de App, le magasin brut) au lieu de la porte de domaine : à renommer par le lot qui l'a écrit."
+    },
+    {
+      "tor": "LohnBereich.setRegel",
+      "klasse": "etage-ecran",
+      "genannt_von": [
+        "2026-11-30.v3.json"
+      ],
+      "grund": "Le geste nomme l'étage de l'écran (un composant, un setter de App, le magasin brut) au lieu de la porte de domaine : à renommer par le lot qui l'a écrit."
+    },
+    {
+      "tor": "MsgsView.send",
+      "klasse": "etage-ecran",
+      "genannt_von": [
+        "2026-11-29.v3.json"
+      ],
+      "grund": "Le geste nomme l'étage de l'écran (un composant, un setter de App, le magasin brut) au lieu de la porte de domaine : à renommer par le lot qui l'a écrit."
+    },
+    {
+      "tor": "NachweisTab.setVormonat",
+      "klasse": "etage-ecran",
+      "genannt_von": [
+        "2026-11-30.v3.json"
+      ],
+      "grund": "Le geste nomme l'étage de l'écran (un composant, un setter de App, le magasin brut) au lieu de la porte de domaine : à renommer par le lot qui l'a écrit."
+    },
+    {
+      "tor": "Stammdaten.schreibListe",
+      "klasse": "etage-ecran",
+      "genannt_von": [
+        "2026-11-29.v3.json"
+      ],
+      "grund": "Le geste nomme l'étage de l'écran (un composant, un setter de App, le magasin brut) au lieu de la porte de domaine : à renommer par le lot qui l'a écrit."
+    },
+    {
+      "tor": "admin-accounts.invite",
+      "klasse": "domaene-fehlt",
+      "genannt_von": [
+        "2026-12-11.woche3.json"
+      ],
+      "grund": "Porte de domaine que la découverte du Gate Sweep n'atteint pas : le registre de 661 portes est incomplet (constat du 12.10, classe I)."
+    },
+    {
+      "tor": "aufschub.spaeter",
+      "klasse": "domaene-fehlt",
+      "genannt_von": [
+        "2026-11-29.v3.json"
+      ],
+      "grund": "Porte de domaine que la découverte du Gate Sweep n'atteint pas : le registre de 661 portes est incomplet (constat du 12.10, classe I)."
+    },
+    {
+      "tor": "backendFlag.setzeReadFrom",
+      "klasse": "domaene-fehlt",
+      "genannt_von": [
+        "2026-11-26.v3.json"
+      ],
+      "grund": "Porte de domaine que la découverte du Gate Sweep n'atteint pas : le registre de 661 portes est incomplet (constat du 12.10, classe I)."
+    },
+    {
+      "tor": "backendFlag.setzeRollenV2",
+      "klasse": "domaene-fehlt",
+      "genannt_von": [
+        "2026-11-26.v3.json"
+      ],
+      "grund": "Porte de domaine que la découverte du Gate Sweep n'atteint pas : le registre de 661 portes est incomplet (constat du 12.10, classe I)."
+    },
+    {
+      "tor": "backup.adminProtokolleLoeschen",
+      "klasse": "domaene-fehlt",
+      "genannt_von": [
+        "2026-11-27.v3.json"
+      ],
+      "grund": "Porte de domaine que la découverte du Gate Sweep n'atteint pas : le registre de 661 portes est incomplet (constat du 12.10, classe I)."
+    },
+    {
+      "tor": "backup.backupWiederherstellen",
+      "klasse": "domaene-fehlt",
+      "genannt_von": [
+        "2026-11-27.v3.json"
+      ],
+      "grund": "Porte de domaine que la découverte du Gate Sweep n'atteint pas : le registre de 661 portes est incomplet (constat du 12.10, classe I)."
+    },
+    {
+      "tor": "backup.dashboardsZuruecksetzen",
+      "klasse": "domaene-fehlt",
+      "genannt_von": [
+        "2026-11-27.v3.json"
+      ],
+      "grund": "Porte de domaine que la découverte du Gate Sweep n'atteint pas : le registre de 661 portes est incomplet (constat du 12.10, classe I)."
+    },
+    {
+      "tor": "backupHerunterladen",
+      "klasse": "etage-ecran",
+      "genannt_von": [
+        "2026-12-12.woche3.json",
+        "2026-12-13.woche3.json"
+      ],
+      "grund": "Le geste nomme l'étage de l'écran (un composant, un setter de App, le magasin brut) au lieu de la porte de domaine : à renommer par le lot qui l'a écrit."
+    },
+    {
+      "tor": "baustelleCascade.verwaisteBaustellendatenBereinigen",
+      "klasse": "domaene-fehlt",
+      "genannt_von": [
+        "2026-11-27.v3.json"
+      ],
+      "grund": "Porte de domaine que la découverte du Gate Sweep n'atteint pas : le registre de 661 portes est incomplet (constat du 12.10, classe I)."
+    },
+    {
+      "tor": "darfEingeplantWerden",
+      "klasse": "etage-ecran",
+      "genannt_von": [
+        "2026-12-15.woche3.json"
+      ],
+      "grund": "Le geste nomme l'étage de l'écran (un composant, un setter de App, le magasin brut) au lieu de la porte de domaine : à renommer par le lot qui l'a écrit."
+    },
+    {
+      "tor": "dauerauftraege.dauerauftragMerken",
+      "klasse": "domaene-fehlt",
+      "genannt_von": [
+        "2026-11-29.v3.json"
+      ],
+      "grund": "Porte de domaine que la découverte du Gate Sweep n'atteint pas : le registre de 661 portes est incomplet (constat du 12.10, classe I)."
+    },
+    {
+      "tor": "errorLog.clearFehler",
+      "klasse": "domaene-fehlt",
+      "genannt_von": [
+        "2026-11-26.v3.json"
+      ],
+      "grund": "Porte de domaine que la découverte du Gate Sweep n'atteint pas : le registre de 661 portes est incomplet (constat du 12.10, classe I)."
+    },
+    {
+      "tor": "global.globalDemoAktivieren",
+      "klasse": "domaene-fehlt",
+      "genannt_von": [
+        "2026-11-26.v3.json"
+      ],
+      "grund": "Porte de domaine que la découverte du Gate Sweep n'atteint pas : le registre de 661 portes est incomplet (constat du 12.10, classe I)."
+    },
+    {
+      "tor": "global.globalDemoDeaktivieren",
+      "klasse": "domaene-fehlt",
+      "genannt_von": [
+        "2026-11-26.v3.json"
+      ],
+      "grund": "Porte de domaine que la découverte du Gate Sweep n'atteint pas : le registre de 661 portes est incomplet (constat du 12.10, classe I)."
+    },
+    {
+      "tor": "lohnsaetze.stammdatenSchreiben",
+      "klasse": "domaene-fehlt",
+      "genannt_von": [
+        "2026-11-27.stoerung.json",
+        "2026-12-14.woche3.json"
+      ],
+      "grund": "Porte de domaine que la découverte du Gate Sweep n'atteint pas : le registre de 661 portes est incomplet (constat du 12.10, classe I)."
+    },
+    {
+      "tor": "merkliste.merkSchreiben",
+      "klasse": "domaene-fehlt",
+      "genannt_von": [
+        "2026-11-28.v3.json"
+      ],
+      "grund": "Porte de domaine que la découverte du Gate Sweep n'atteint pas : le registre de 661 portes est incomplet (constat du 12.10, classe I)."
+    },
+    {
+      "tor": "mutiereAnwesen",
+      "klasse": "etage-ecran",
+      "genannt_von": [
+        "2026-12-15.woche3.json"
+      ],
+      "grund": "Le geste nomme l'étage de l'écran (un composant, un setter de App, le magasin brut) au lieu de la porte de domaine : à renommer par le lot qui l'a écrit."
+    },
+    {
+      "tor": "stammdaten.mitarbeiterEntfernen",
+      "klasse": "domaene-fehlt",
+      "genannt_von": [
+        "2026-12-14.woche3.json"
+      ],
+      "grund": "Porte de domaine que la découverte du Gate Sweep n'atteint pas : le registre de 661 portes est incomplet (constat du 12.10, classe I)."
+    },
+    {
+      "tor": "stammdaten.neuerMitarbeiterMitSpur",
+      "klasse": "domaene-fehlt",
+      "genannt_von": [
+        "2026-12-10.woche3.json"
+      ],
+      "grund": "Porte de domaine que la découverte du Gate Sweep n'atteint pas : le registre de 661 portes est incomplet (constat du 12.10, classe I)."
+    },
+    {
+      "tor": "stammdaten.rechtUmschalten",
+      "klasse": "domaene-fehlt",
+      "genannt_von": [
+        "2026-12-05.stoerung.json",
+        "2026-12-16.stoerung.json"
+      ],
+      "grund": "Porte de domaine que la découverte du Gate Sweep n'atteint pas : le registre de 661 portes est incomplet (constat du 12.10, classe I)."
+    },
+    {
+      "tor": "stammdaten.rechteStandard",
+      "klasse": "domaene-fehlt",
+      "genannt_von": [
+        "2026-12-05.stoerung.json",
+        "2026-12-16.stoerung.json"
+      ],
+      "grund": "Porte de domaine que la découverte du Gate Sweep n'atteint pas : le registre de 661 portes est incomplet (constat du 12.10, classe I)."
+    },
+    {
+      "tor": "storage.sSet",
+      "klasse": "etage-ecran",
+      "genannt_von": [
+        "2026-11-29.v3.json"
+      ],
+      "grund": "Le geste nomme l'étage de l'écran (un composant, un setter de App, le magasin brut) au lieu de la porte de domaine : à renommer par le lot qui l'a écrit."
+    },
+    {
+      "tor": "unterkunft/repository.unterkunftProblemMelden",
+      "klasse": "domaene-fehlt",
+      "genannt_von": [
+        "2026-11-27.v3.json",
+        "2026-12-01.v3.json"
+      ],
+      "grund": "Porte de domaine que la découverte du Gate Sweep n'atteint pas : le registre de 661 portes est incomplet (constat du 12.10, classe I)."
+    },
+    {
+      "tor": "useLnManagement.sakraAnschreiben",
+      "klasse": "domaene-fehlt",
+      "genannt_von": [
+        "2026-11-29.v3.json"
+      ],
+      "grund": "Porte de domaine que la découverte du Gate Sweep n'atteint pas : le registre de 661 portes est incomplet (constat du 12.10, classe I)."
+    },
+    {
+      "tor": "verwaltung.dokumentRegelSetzen",
+      "klasse": "domaene-fehlt",
+      "genannt_von": [
+        "2026-11-27.v3.json"
+      ],
+      "grund": "Porte de domaine que la découverte du Gate Sweep n'atteint pas : le registre de 661 portes est incomplet (constat du 12.10, classe I)."
+    },
+    {
+      "tor": "verwaltung/repository.dokumentRegelSetzen",
+      "klasse": "domaene-fehlt",
+      "genannt_von": [
+        "2026-11-28.v3.json"
+      ],
+      "grund": "Porte de domaine que la découverte du Gate Sweep n'atteint pas : le registre de 661 portes est incomplet (constat du 12.10, classe I)."
+    }
+  ]
+}
