@@ -116,8 +116,16 @@ export function pruefeGeste(g, ort = "") {
   if (g.kette && !/^T([1-9]|1[0-7])$/.test(g.kette)) nenne(`chaîne inconnue : ${g.kette} (T1 à T17)`);
   if (g.kette && !(Number.isInteger(g.glied) && g.glied > 0)) nenne("glied est un entier positif quand kette est posé");
   for (const seite of ["banc", "ecran"]) {
+    if (g[seite] === undefined) continue;
     const s = g[seite];
-    if (s && s.spielbar === false && !s.motif) nenne(`${seite} : un geste non jouable porte son motif`);
+    // Relevé de K11 : « ecran: false » et « spielbar: "false" » passaient tous
+    // deux, et le geste se jouait alors des deux côtés. Une face est un objet,
+    // et spielbar y est un vrai booléen : la chaîne « false » est vraie en JS.
+    if (s === null || typeof s !== "object" || Array.isArray(s))
+      nenne(`${seite} est un objet { spielbar, motif } ; reçu : ${JSON.stringify(s)}`);
+    else if (typeof s.spielbar !== "boolean")
+      nenne(`${seite}.spielbar est un booléen, pas ${typeof s.spielbar} (${JSON.stringify(s.spielbar)})`);
+    else if (s.spielbar === false && !s.motif) nenne(`${seite} : un geste non jouable porte son motif`);
   }
   return f;
 }
