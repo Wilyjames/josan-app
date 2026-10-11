@@ -179,7 +179,20 @@ Un banc vitest, `scripts/v10/lauf4/banc-spielen.test.js`, sur le monde en mémoi
 
 ### 4.2 Le joueur de l'écran
 
-`tag.mjs` et `spielen.mjs` lisent `DREHBUCH-LAUF-4.json` au lieu de la prose. Chaque geste appelle sa recette avec `eingabe` ; la recette lit les ancres de `lesen`. Deux changements :
+Le joueur de l'écran est écrit avec Playwright (§12, décision 8), à la place des recettes puppeteer du LAUF 3. Un seul exécuteur de gestes lit `DREHBUCH-LAUF-4.json` : chaque geste ouvre l'écran de son rôle, saisit `eingabe`, et lit les ancres de `lesen`. Une recette sur mesure n'existe plus que pour les gestes qu'un exécuteur générique ne sait pas jouer (feuille JosanWahl, signature, caméra), et les 664 recettes `.schirm.mjs` restent la référence de ce que chaque écran demande. Ce que Playwright apporte au test :
+
+1. **Un navigateur, un contexte par rôle.** Chaque profil est un contexte isolé du même Chromium, avec son état de session enregistré une fois (`storageState`), au lieu d'un Chrome entier par profil : la machine porte les seize rôles et les quinze Mitarbeiter sans trente processus.
+2. **L'attente et l'assertion qui réessaient.** Un localisateur attend que l'élément soit là, visible et stable avant d'agir ; une assertion réessaie jusqu'à son délai. « Wird geladen » n'est plus lu comme un sol vide.
+3. **La trace de chaque rouge.** Chaque geste en échec garde sa trace (capture avant et après chaque action, DOM, réseau, console), lisible pas à pas : la cause d'une classe I se lit au lieu de se deviner.
+4. **La fausse caméra.** Une vidéo de QR fournie au Chromium joue l'Ausgabe et la Rückgabe du Material sans téléphone.
+5. **La base essayée avec la session du profil**, par la requête du contexte, pour le second essai du mauvais acteur (§5).
+
+Deux limites, écrites pour qu'on ne les redécouvre pas :
+
+1. **L'horloge reste celle de la maison.** L'horloge intégrée de Playwright fausse `Date` partout dans la page, y compris dans la bibliothèque d'authentification ; le 10.09, c'est exactement ce qui faisait rafraîchir le jeton en boucle jusqu'au refus 429. Le joueur injecte donc l'horloge de `schirm.mjs` (qui rend l'heure réelle aux appels venus de `/assets/supabase-*`) par `addInitScript`, avec le geste d'activité du correctif `l3-diag-401`.
+2. **Le push reste sur un vrai Chrome.** La réception d'un push par le service du navigateur ne se joue pas de façon sûre dans un Chromium piloté ; ces gestes restent sur un profil Chrome réel, avec l'exception de l'adresse publique (§12, décision 2).
+
+Deux changements de méthode s'ajoutent :
 
 1. **Avant de jouer, chaque recette est confrontée au balisage que le banc a rendu** pour le même écran, le même rôle et le même jour : une ancre que le composant ne porte pas arrête la recette avant le premier clic. C'est la réponse à « une recette écrite sans lire son composant ».
 2. **Un échec nomme sa cause.** La phrase « la colonne du 2026-11-26 n'est plus affichée » couvrait quatre causes (session perdue, écran quitté, feuille JosanWahl restée ouverte, monde). La recette relit dans l'ordre : session vivante, écran présent, couche ouverte, objet du monde ; elle rend la première qui manque.
@@ -327,6 +340,7 @@ Prises le 11.10.2026, sur la règle de Wilfrid (clause 482 : « s il ya les deci
 5. **Les agents** (clause 481) servent à la conversion de la phase B, par familles de gestes, deux Opus au plus à la fois, chacun dans son worktree, jugés par le banc ; et à l'instruction d'un rouge. Le jeu d'écran se joue en série depuis une seule fenêtre. Motif : la mémoire libre de la machine (de 590 à 940 Mo mesurés le 08.10) et la leçon du LAUF 3, où l'agent par jour attendait des processus qu'il ne pouvait pas voir.
 6. **Les registres du LAUF 3** (`BEWEIS-2026-11-26.jsonl`, les journaux de voie) sont archivés sous `docs/AUTOPILOT/VT2609/PROBE/LAUF-3-2026-10-09/`. Motif : un registre d'un autre lauf ne doit pas colorer la couverture de celui-ci.
 7. **Le banc des 21 jours entre au second étage des bancs** une fois vert. Motif : il est le gardien de la justesse des chiffres et des droits après le test.
+8. **L'écran se joue avec Playwright** (question de Wilfrid du 11.10 : « est ce possiste de le faire avec playwright? »). `@playwright/test` entre en dépendance de développement ; le navigateur est le Chrome déjà installé (canal `chrome`), rien n'est téléchargé. Motifs : un contexte par rôle dans un seul navigateur au lieu de trente Chrome, sur une machine qui a de 600 à 900 Mo libres ; l'attente et les assertions qui réessaient, contre les faux rouges du LAUF 3 ; la trace de chaque rouge ; la fausse caméra. Le joueur de l'écran devait de toute façon être réécrit pour lire des gestes en données : c'est le moment de changer d'outil. Le banc reste sous vitest, l'horloge reste celle de la maison, le push reste sur un vrai Chrome (§4.2).
 
 ## 13. Ce qui reste à Wilfrid
 
