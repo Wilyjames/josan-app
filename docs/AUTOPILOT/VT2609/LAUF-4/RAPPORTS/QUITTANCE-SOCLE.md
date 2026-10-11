@@ -58,7 +58,37 @@ Détail des deux cas qui demandaient un regard :
 
 Aucun rouge n'a pour cause « xlsx ».
 
-## 5. Les treize fichiers autrefois rouges faute de xlsx
+## 5. Stabilité : les six rouges sont déterministes
+
+Les six fichiers rouges ont été rejoués seuls, deux fois, dans le même fuseau
+(`TZ=Europe/Berlin npx vitest run` sur les six chemins), pour distinguer un échec réel
+d'une instabilité.
+
+| Passage | Fichiers | Essais | Durée |
+| --- | --- | --- | --- |
+| Suite complète (2142 fichiers) | 6 rouges | 9 rouges / 30 506 verts | 581,7 s |
+| Relance 1 (les 6 seuls) | 6 rouges | 9 rouges / 95 verts | 32,0 s |
+| Relance 2 (les 6 seuls) | 6 rouges | 9 rouges / 95 verts | 27,2 s |
+
+Le `diff` des libellés d'essais rouges est **vide** entre les trois passages : mêmes 9 essais,
+mêmes messages d'erreur, même ordre de causes. **Aucun des six n'est instable.**
+
+Deux points que la relance en isolé tranche, et qui n'allaient pas de soi :
+
+- **Le timeout de `agenten-szenario-94` n'est pas un effet de charge.** `Error: Test timed out
+  in 20000ms.` se reproduit avec six fichiers seuls en moins de 30 s au total, pas seulement
+  sous une suite de 2142 fichiers. L'attente ne se débloque jamais ; ce n'est pas une lenteur
+  de machine.
+- **`v10.oeil-sol-propre-port-libre` échoue même hors concurrence.** C'était le candidat le
+  plus plausible à l'instabilité — il prend des ports (4173) — et un simple conflit de port
+  aurait disparu en isolé. Il n'a pas disparu : les trois essais restent rouges.
+
+Nuance sur la seule cause « horloge ou fuseau » : `agenten-konf2-S29` est déterministe à date
+fixe, mais son verdict dépend du jour de la mesure (`weekIndexForDate(data, heute)` rend `-1`
+parce que le jeu de données ne porte pas la semaine courante). Il bougera donc tout seul avec
+le calendrier, sans pour autant être instable.
+
+## 6. Les treize fichiers autrefois rouges faute de xlsx
 
 Tous les treize sont **verts**. Aucun n'apparaît dans les six rouges, aucun ne déclare de
 `skip`/`todo` (donc aucun n'est l'un des deux fichiers sautés), et aucun n'est mentionné une
@@ -80,9 +110,11 @@ seule fois dans le journal de la suite.
 | `src/lib/__tests__/wortlaut-440-das-ganze-jahr-der-dispo.test.js` | vert |
 | `src/lib/dispo/__tests__/kw42-klassor-8-hiba-ohne-wochenendkopf.test.js` | vert |
 
-## 6. Lecture pour la coordination
+## 7. Lecture pour la coordination
 
 Le blocage réseau est levé et il masquait bien treize faux rouges : ils sont tous verts.
 Il reste six fichiers rouges (9 essais sur 30 523), sans aucun rapport avec xlsx : cinq de
 cause « autre » et un de cause « horloge ou fuseau ». Le socle n'est donc pas vert, mais la
-distance au vert est de six fichiers, connus et nommés ci-dessus.
+distance au vert est de six fichiers, connus, nommés ci-dessus et tous déterministes : trois
+passages rendent exactement le même verdict, donc ils se reproduiront tels quels chez qui les
+reprendra.
