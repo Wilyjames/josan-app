@@ -1,5 +1,5 @@
 {
- "erzeugt": "2026-10-11T22:35:21.818Z",
+ "erzeugt": "2026-10-11T22:35:31.671Z",
  "fenster": {
   "von": "2026-11-26",
   "bis": "2026-12-16"
@@ -18005,6 +18005,391 @@
      "postfach",
      "todos",
      "ln",
+     "msgs"
+    ],
+    "coquilleCommune": false,
+    "note": "Pas de Postfach commun par profil (KONZEPT-POSTFACH-PRO-PROFIL-2026-10-09.md) ; seules des boîtes ponctuelles existent, listées dans boitesVues."
+   },
+   "fehlerDerApp": []
+  },
+  "projektmanager": {
+   "drole": "projektmanager",
+   "konto": "p-rolle-projektmanager",
+   "label": "Projektmanager",
+   "start": "lage",
+   "metier": "projekte",
+   "menue": [
+    {
+     "view": "lage",
+     "label": "Lage",
+     "gruppe": "SMART",
+     "v3": [],
+     "deckung": [
+      "2026-12-04|k10-projektmanager-lage#deckung"
+     ]
+    },
+    {
+     "view": "assistent",
+     "label": "Josan-Assistent",
+     "gruppe": "SMART",
+     "v3": [],
+     "deckung": [
+      "2026-12-05|k10-projektmanager-assistent#deckung"
+     ]
+    },
+    {
+     "view": "monat",
+     "label": "Monat & Statistik",
+     "gruppe": "STEUERUNG",
+     "v3": [],
+     "deckung": [
+      "2026-12-06|k10-projektmanager-monat#deckung"
+     ]
+    },
+    {
+     "view": "rentab",
+     "label": "Rentabilität je Baustelle",
+     "gruppe": "STATISTIK",
+     "v3": [],
+     "deckung": [
+      "2026-12-07|k10-projektmanager-rentab#deckung"
+     ]
+    },
+    {
+     "view": "plan",
+     "label": "Wochenplan",
+     "gruppe": "PLANUNG",
+     "v3": [],
+     "deckung": [
+      "2026-12-08|k10-projektmanager-plan#deckung"
+     ]
+    },
+    {
+     "view": "quartal",
+     "label": "Wochen-Übersicht",
+     "gruppe": "PLANUNG",
+     "v3": [],
+     "deckung": [
+      "2026-12-09|k10-projektmanager-quartal#deckung"
+     ]
+    },
+    {
+     "view": "bilanz",
+     "label": "Wochenbilanz",
+     "gruppe": "PLANUNG",
+     "v3": [],
+     "deckung": [
+      "2026-12-10|k10-projektmanager-bilanz#deckung"
+     ]
+    },
+    {
+     "view": "postfach",
+     "label": "Baustellen-Postfach",
+     "gruppe": "PLANUNG",
+     "v3": [],
+     "deckung": [
+      "2026-12-11|k10-projektmanager-postfach#deckung"
+     ]
+    },
+    {
+     "view": "datencenter",
+     "label": "Datencenter",
+     "gruppe": "PLANUNG",
+     "v3": [],
+     "deckung": [
+      "2026-12-12|k10-projektmanager-datencenter#deckung"
+     ]
+    },
+    {
+     "view": "msgs",
+     "label": "Mitteilungen",
+     "gruppe": "KOMMUNIKATION",
+     "v3": [],
+     "deckung": [
+      "2026-12-13|k10-projektmanager-msgs#deckung"
+     ]
+    },
+    {
+     "view": "todos",
+     "label": "Meine Aufgaben",
+     "gruppe": "MEINE AUFGABEN",
+     "v3": [],
+     "deckung": [
+      "2026-12-14|k10-projektmanager-todos#deckung"
+     ]
+    },
+    {
+     "view": "projekte",
+     "label": "Projekte & Nachträge",
+     "gruppe": "PROJEKTMANAGEMENT",
+     "v3": [],
+     "deckung": [
+      "2026-12-15|k10-projektmanager-projekte#deckung"
+     ]
+    },
+    {
+     "view": "abweichungen",
+     "label": "Abweichungen & Maßnahmen",
+     "gruppe": "QUALITÄT",
+     "v3": [],
+     "deckung": [
+      "2026-12-16|k10-projektmanager-abweichungen#deckung"
+     ]
+    },
+    {
+     "view": "dokumentation",
+     "label": "Dokumentation",
+     "gruppe": "PROTOKOLL",
+     "v3": [],
+     "deckung": [
+      "2026-11-26|k10-projektmanager-dokumentation#deckung"
+     ]
+    },
+    {
+     "view": "konto",
+     "label": "Mein Konto",
+     "gruppe": "TEAM",
+     "v3": [],
+     "deckung": [
+      "2026-11-27|k10-projektmanager-konto#deckung"
+     ]
+    },
+    {
+     "view": "showroom",
+     "label": "Showroom",
+     "gruppe": "TEAM",
+     "v3": [],
+     "deckung": [
+      "2026-11-28|k10-projektmanager-showroom#deckung"
+     ]
+    }
+   ],
+   "ohneMenue": [],
+   "tore": {
+    "offen": 74,
+    "zu": 409,
+    "ohneWache": 19,
+    "unaufgeloest": 0
+   },
+   "funktionen": [
+    {
+     "szenario": "BE|projektmanager|pm-projekt-anlegen",
+     "funktion": "Projekte › Neues Projekt (créer une Maßnahme)",
+     "result": "PASS",
+     "anker": "pm-projekt-anlegen",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|projektmanager|pm-baustellen-uebernehmen",
+     "funktion": "Projekte › Baustellen übernehmen (rattacher les numéros du plan)",
+     "result": "PASS",
+     "anker": "pm-baustellen-uebernehmen",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|projektmanager|pm-projekt-bearbeiten",
+     "funktion": "Projekte › Soll, Budget, Preise, Ist-Korrektur",
+     "result": "PASS",
+     "anker": "pm-projekt-bearbeiten",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|projektmanager|pm-katalog-preis",
+     "funktion": "Projekte › Kundenkatalog — prix de vente par code, par client",
+     "result": "PASS",
+     "anker": "pm-katalog-preis",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|projektmanager|pm-projekt-loeschen",
+     "funktion": "Projekte › Projekt löschen (avec ses Nachträge)",
+     "result": "PASS",
+     "anker": "pm-projekt-loeschen",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|projektmanager|pm-nachtrag-candidat",
+     "funktion": "Nachträge › « Als Nachtrag erfassen » (le candidat détecté par la machine)",
+     "result": "PASS",
+     "anker": "pm-nachtrag-candidat",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|projektmanager|pm-nachtrag-circuit",
+     "funktion": "Nachträge › Faire avancer le circuit (Prüfung → Eingereicht)",
+     "result": "PASS",
+     "anker": "pm-nachtrag-circuit",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|projektmanager|pm-nachtrag-decision",
+     "funktion": "Nachträge › La décision du client — ce que le Projektmanager voit sans pouvoir trancher",
+     "result": "PASS",
+     "anker": "pm-nachtrag-decision",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|projektmanager|pm-nachtrag-abrechnen",
+     "funktion": "Nachträge › Abrechnet (dernière étape, définitive)",
+     "result": "PASS",
+     "anker": "pm-nachtrag-abrechnen",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|projektmanager|pm-pdf-export",
+     "funktion": "Projekte / Nachträge › Export PDF",
+     "result": "PASS",
+     "anker": "pm-pdf-export",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|projektmanager|pm-aushang-veroeffentlichen",
+     "funktion": "Schwarzes Brett › Veröffentlichen (publier un Aushang)",
+     "result": "PASS",
+     "anker": "pm-aushang-veroeffentlichen",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|projektmanager|pm-aushang-suivi",
+     "funktion": "Schwarzes Brett › Ändern / Löschen / Lesung zurücknehmen / Erinnern",
+     "result": "PASS",
+     "anker": "pm-aushang-suivi",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|projektmanager|pm-postfach-lecture",
+     "funktion": "Baustellen-Postfach › Consulter (sans écrire)",
+     "result": "PASS",
+     "anker": "pm-postfach-lecture",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "BE|projektmanager|pm-rentabilitaet",
+     "funktion": "Rentabilität je Baustelle (lecture, écran partagé avec le Statistiker)",
+     "result": "PASS",
+     "anker": "pm-rentabilitaet",
+     "schirm": null,
+     "datei": null
+    },
+    {
+     "szenario": "U|machbarkeit|mb-r1",
+     "funktion": "Machbarkeit prüfen — le plan réalisable d'un Auftrag, ses options et leur prix, avant de l'accepter › Le tableau du §1 nomme les nuits sans couverture, et l'option A nomme ce qu'elle découvre ailleurs",
+     "result": "PASS",
+     "anker": "mb-r1",
+     "schirm": "machbarkeit",
+     "datei": "src/modules/projekte/components/MachbarkeitPanel.jsx"
+    },
+    {
+     "szenario": "U|machbarkeit|mb-r2",
+     "funktion": "Machbarkeit prüfen — le plan réalisable d'un Auftrag, ses options et leur prix, avant de l'accepter › Une source non lue ne rend pas « faisable »",
+     "result": "braucht Staging (500)",
+     "anker": "mb-r2",
+     "schirm": "machbarkeit",
+     "datei": "src/modules/projekte/components/MachbarkeitPanel.jsx"
+    },
+    {
+     "szenario": "U|machbarkeit|mb-r3",
+     "funktion": "Machbarkeit prüfen — le plan réalisable d'un Auftrag, ses options et leur prix, avant de l'accepter › La variante est tracée, l'acceptation est un second geste, le plan ne bouge pas",
+     "result": "PASS",
+     "anker": "mb-r3",
+     "schirm": "machbarkeit",
+     "datei": "src/modules/projekte/components/MachbarkeitPanel.jsx"
+    }
+   ],
+   "aufgaben": [
+    {
+     "id": "projektmanager:tag:couverture-nachtrage-4-fonction-s-de-l-app-j",
+     "takt": "tag",
+     "titel": "Couverture · Nachträge : 4 fonction(s) de l'app jouées PAR LEUR ANCRE — « Als Nachtrag erfassen » (le candidat détecté par la machine) [pm-nachtrag-candidat] ; Faire avancer le circuit (Prüfung → Eingereicht) [pm-nachtra",
+     "beleg": "Seitenabdeckung:pm-nachtrag-candidat",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-26/projektmanager/0"
+     ]
+    },
+    {
+     "id": "projektmanager:tag:couverture-schwarzes-brett-2-fonction-s-de-l",
+     "takt": "tag",
+     "titel": "Couverture · Schwarzes Brett : 2 fonction(s) de l'app jouées PAR LEUR ANCRE — Veröffentlichen (publier un Aushang) [pm-aushang-veroeffentlichen] ; Ändern / Löschen / Lesung zurücknehmen / Erinnern [pm-aushang-suivi]",
+     "beleg": "Seitenabdeckung:pm-aushang-veroeffentlichen",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-26/projektmanager/1"
+     ]
+    },
+    {
+     "id": "projektmanager:tag:couverture-projekte-5-fonction-s-de-l-app-jo",
+     "takt": "tag",
+     "titel": "Couverture · Projekte : 5 fonction(s) de l'app jouées PAR LEUR ANCRE — Neues Projekt (créer une Maßnahme) [pm-projekt-anlegen] ; Baustellen übernehmen (rattacher les numéros du plan) [pm-baustellen-uebernehmen] ; Soll, B",
+     "beleg": "Seitenabdeckung:pm-projekt-anlegen",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-27/projektmanager/1"
+     ]
+    },
+    {
+     "id": "projektmanager:tag:couverture-machbarkeit-3-fonction-s-de-l-app",
+     "takt": "tag",
+     "titel": "Couverture · machbarkeit : 3 fonction(s) de l'app jouées PAR LEUR ANCRE — Le tableau du §1 nomme les nuits sans couverture, et l'option A nomme ce qu'elle découvre ailleurs [mb-r1] ; Une source non lue ne rend pas « fais",
+     "beleg": "src/modules/projekte/components/MachbarkeitPanel.jsx Seitenabdeckung:mb-r1",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-28/projektmanager/1"
+     ]
+    },
+    {
+     "id": "projektmanager:tag:couverture-projekte-nachtrage-1-fonction-s-d",
+     "takt": "tag",
+     "titel": "Couverture · Projekte / Nachträge : 1 fonction(s) de l'app jouées PAR LEUR ANCRE — Export PDF [pm-pdf-export]",
+     "beleg": "Seitenabdeckung:pm-pdf-export",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-29/projektmanager/0"
+     ]
+    },
+    {
+     "id": "projektmanager:tag:couverture-baustellen-postfach-1-fonction-s-",
+     "takt": "tag",
+     "titel": "Couverture · Baustellen-Postfach : 1 fonction(s) de l'app jouées PAR LEUR ANCRE — Consulter (sans écrire) [pm-postfach-lecture]",
+     "beleg": "Seitenabdeckung:pm-postfach-lecture",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-30/projektmanager/0"
+     ]
+    },
+    {
+     "id": "projektmanager:tag:couverture-rentabilitat-je-baustelle-1-fonct",
+     "takt": "tag",
+     "titel": "Couverture · Rentabilität je Baustelle : 1 fonction(s) de l'app jouées PAR LEUR ANCRE — Rentabilität je Baustelle (lecture, écran partagé avec le Statistiker) [pm-rentabilitaet]",
+     "beleg": "Seitenabdeckung:pm-rentabilitaet",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-30/projektmanager/1"
+     ]
+    }
+   ],
+   "nichtGetragen": [
+    {
+     "ref": "DREHBUCH-14-TAGE.json#2026-11-28/projektmanager/0",
+     "texte": "T2 ⑧ « Machbarkeit prüfen » sur un Auftrag à planifier avant l'acte 2 : l'écran dit ce qui manque, jamais un verdict sans motif",
+     "preuve": "aucun data-anker ni fonction de la Seitenabdeckung ne porte ce renvoi dans le code d'aujourd'hui"
+    },
+    {
+     "ref": "DREHBUCH-14-TAGE.json#2026-12-07/projektmanager/0",
+     "texte": "EXPÉRIENCE · les écrans de ce profil sont mesurés à TROIS réglages, par les instruments de la maison et jamais à l'œil : téléphone vertical à 375 px, mode sombre (prefers-color-scheme), police au cran 140 %. La règle : aucun défilement horizontal de la page, aucun texte coupé ni chevauchant, aucune hauteur qui suit les données sans borne, chaque panneau défile dans son cadre avec son en-tête hors du défilement, et le menu reste tenu au cran 140 %",
+     "preuve": "aucun data-anker ni fonction de la Seitenabdeckung ne porte ce renvoi dans le code d'aujourd'hui"
+    }
+   ],
+   "zuErledigen": {
+    "boitesVues": [
+     "postfach",
+     "todos",
      "msgs"
     ],
     "coquilleCommune": false,

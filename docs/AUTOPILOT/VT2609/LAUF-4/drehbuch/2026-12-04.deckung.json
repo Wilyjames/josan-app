@@ -423,6 +423,34 @@
    "text": "Geschäftsführung ouvre l'écran « Unterkunft » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-04|k10-projektmanager-lage#deckung",
+   "tag": "2026-12-04",
+   "uhr": "2026-12-04T16:06",
+   "akteur": {
+    "profil": "projektmanager",
+    "konto": "p-rolle-projektmanager"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#projektmanager/menue/lage",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "projektmanager",
+     "schirm": "lage",
+     "anker": "lage"
+    }
+   ],
+   "deckt": [
+    "ansicht:lage"
+   ],
+   "kontrollen": [],
+   "text": "Projektmanager ouvre l'écran « Lage » et en consulte le contenu (relevé K10, économie)."
+  },
+  {
    "id": "2026-12-04|k10-verwaltung-postfach#deckung",
    "tag": "2026-12-04",
    "uhr": "2026-12-04T16:42",
