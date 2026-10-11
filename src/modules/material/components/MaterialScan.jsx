@@ -9,10 +9,15 @@ import { useEffect, useRef, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { clean } from "../../../lib/format.js";
 import { scanArtikel } from "../logic.js";
+import { KAMERA_TEXT, kameraGrund, kameraCode } from "../kamera.js";
+import { plattformVon } from "../../assistent/stimme.js";
 
 export default function MaterialScan({ inventar = [], onErkannt, onClose, toast }) {
   const [code, setCode] = useState("");
   const [kamera, setKamera] = useState(false);
+  // Clause 537 : la phrase d'un échec de la caméra et son code brut. Elle
+  // reste dans la fenêtre (un toast s'efface en 7 s, le chemin a six étapes).
+  const [kameraFehler, setKameraFehler] = useState(null);
   const videoRef = useRef(null);
   const streamRef = useRef(null);
   const hatDetector = typeof window !== "undefined" && "BarcodeDetector" in window
@@ -51,8 +56,12 @@ export default function MaterialScan({ inventar = [], onErkannt, onClose, toast 
     let stop = false, timer = null;
     const detector = new window.BarcodeDetector({ formats: ["qr_code"] });
     (async () => {
+      // Clause 537 : seule une erreur de l'ACCÈS est un refus de la caméra ;
+      // un `play()` refusé de l'aperçu ne l'est pas.
+      let zugriff = true;
       try {
         const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" } });
+        zugriff = false;
         streamRef.current = stream;
         if (videoRef.current) { videoRef.current.srcObject = stream; await videoRef.current.play(); }
         const tick = async () => {
@@ -65,12 +74,13 @@ export default function MaterialScan({ inventar = [], onErkannt, onClose, toast 
         };
         tick();
       // 09.10.2026 : un REFUS d'accès n'est pas une caméra absente, et la
-      // personne ne peut le lever que si l'écran le lui dit.
+      // personne ne peut le lever que si l'écran le lui dit. 10.10.2026,
+      // clause 537 : et l'écran lui dit OÙ, selon son appareil.
       } catch (e) {
-        const verweigert = e && (e.name === "NotAllowedError" || e.name === "SecurityError");
         setKamera(false);
-        toast && toast(!verweigert ? tt("Kamera nicht verfügbar — bitte Code manuell eingeben")
-          : tt("Kamera-Zugriff nicht erlaubt — bitte in den Einstellungen des Telefons (App → Berechtigungen → Kamera) erlauben, oder den Code manuell eingeben"), "warn");
+        const grund = zugriff ? kameraGrund(e, plattformVon()) : null;
+        const text = !grund ? tt("Kamera nicht verfügbar — bitte Code manuell eingeben") : tt(KAMERA_TEXT[grund]);
+        setKameraFehler({ text, code: kameraCode(e) });
       }
     })();
     return () => { stop = true; if (timer) clearTimeout(timer); stopKamera(); };
@@ -94,11 +104,17 @@ export default function MaterialScan({ inventar = [], onErkannt, onClose, toast 
           {hatDetector && (
             <div style={{ marginTop: 10 }}>
               {!kamera
-                ? <button className="btn-prim" onClick={() => setKamera(true)}>📸 {tt("Kamera-Scanner öffnen")}</button>
+                ? <button className="btn-prim" onClick={() => { setKameraFehler(null); setKamera(true); }}>📸 {tt("Kamera-Scanner öffnen")}</button>
                 : <div style={{ position: "relative" }}>
                     <video ref={videoRef} playsInline muted style={{ width: "100%", borderRadius: 10, background: "#000" }} />
                     <button className="btn-ghost sm" style={{ marginTop: 6 }} onClick={() => { stopKamera(); setKamera(false); }}>{tt("Kamera stoppen")}</button>
                   </div>}
+              {kameraFehler ? (
+                <p className="hint" role="alert" data-anker="material.kamera-fehler" style={{ marginTop: 8 }}>
+                  {kameraFehler.text}
+                  {kameraFehler.code ? <span data-anker="material.kamera-code"> ({kameraFehler.code})</span> : null}
+                </p>
+              ) : null}
             </div>
           )}
 

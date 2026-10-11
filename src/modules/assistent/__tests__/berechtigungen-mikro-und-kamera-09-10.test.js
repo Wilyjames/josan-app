@@ -15,6 +15,7 @@
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { diktatGrund } from "../stimme.js";
+import { kameraGrund } from "../../material/kamera.js";
 import AUTO from "../../../i18n.auto.js";
 
 const lies = (p) => readFileSync(new URL(p, import.meta.url), "utf8");
@@ -59,8 +60,13 @@ describe("09.10 · le micro et la caméra se demandent", () => {
   });
 
   it("② la caméra distingue un accès refusé d'une caméra absente", () => {
+    // 10.10.2026, clause 537 : la phrase du refus disait « App →
+    // Berechtigungen → Kamera », faux pour l'APK (une TWA) ; elle suit
+    // maintenant l'appareil. Détail : material/__tests__/wortlaut-537-die-kamera-sagt-wo.test.js.
     const scan = lies("../../material/components/MaterialScan.jsx");
-    expect(scan).toMatch(/NotAllowedError/);
-    expect(scan).toMatch(/Kamera-Zugriff nicht erlaubt/);
+    expect(scan).toMatch(/kameraGrund\(e, plattformVon\(\)\)/);
+    expect(scan).not.toMatch(/App → Berechtigungen/);
+    expect(kameraGrund({ name: "NotAllowedError" }, "android")).toBe("kamera_verweigert_android");
+    expect(kameraGrund({ name: "NotFoundError" }, "android")).toBeNull();
   });
 });

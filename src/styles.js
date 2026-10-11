@@ -16172,9 +16172,9 @@ input[type=month].inp{width:calc(15ch + 44px)}
 .ja-zahl{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;padding:0 var(--sp-2);border-radius:11px;background:var(--st-neutral-fl);color:var(--tinte);font-size:var(--fs-sm);font-variant-numeric:tabular-nums;letter-spacing:0}
 .ja-karten{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:var(--sp-2)}
 .ja-karte{display:flex;flex-direction:column;gap:var(--sp-1);padding:var(--sp-3);border:var(--bd-soft);border-radius:var(--r-s);background:var(--flaeche-hoch);min-width:0}
-.ja-karte-kopf{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-2);min-width:0}
+.ja-karte-kopf{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;column-gap:var(--sp-3);row-gap:2px;min-width:0}
 .ja-name{font-size:var(--fs-lg);line-height:1.4;color:var(--tinte);overflow-wrap:break-word;min-width:0}
-.ja-pille{flex:0 0 auto;padding:2px var(--sp-2);border-radius:var(--r-s);background:var(--akzent-weich);color:var(--akzent-tx);font-size:var(--fs-sm);font-weight:800;white-space:nowrap}
+.ja-pille{flex:0 1 auto;max-width:100%;padding:2px var(--sp-2);border-radius:var(--r-s);background:var(--akzent-weich);color:var(--akzent-tx);font-size:var(--fs-sm);font-weight:800;white-space:normal;overflow-wrap:break-word}
 .ja-karte-z{font-size:var(--fs-md);line-height:1.5;color:var(--tx-muted);font-variant-numeric:tabular-nums;overflow-wrap:break-word}
 .ja-namen{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:var(--sp-2)}
 .ja-nam{padding:var(--sp-1) var(--sp-3);border:var(--bd-soft);border-radius:var(--r-l);background:var(--flaeche-hoch);color:var(--tinte);font-size:var(--fs-lg);line-height:1.5}
