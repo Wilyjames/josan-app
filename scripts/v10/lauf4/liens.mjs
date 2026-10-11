@@ -837,6 +837,88 @@ Relevé.prototype.queryKeysIndex = function () {
 
 /** Tous les lecteurs d'un fait, tous modules confondus (le filtre du module
  *  écrivain vient après). Rend Array<{ datei, zeile, einheit, weg, via[] }>. */
+/** LA PROP QUI PORTE L'OBJET D'UN HOOK. Un écran range le hook dans une
+ *  variable (`const mat = useMaterial()`) et la passe à ses enfants
+ *  (`<MaterialAktionSheet mat={mat} …>`) ; l'enfant lit alors les mêmes faits
+ *  sans jamais appeler le hook. Rend les enfants qui consomment la prop,
+ *  [{ datei, zeile, via }]. Un seul niveau de descente. */
+Relevé.prototype.durchProp = function (datei, zeile) {
+  this._durchPropMemo = this._durchPropMemo || new Map();
+  const schluessel = datei + ":" + zeile;
+  if (this._durchPropMemo.has(schluessel)) return this._durchPropMemo.get(schluessel);
+  const raus = [];
+  const d = this.q.get(datei);
+  const m = d && /(?:const|let)\s*(?:\{[^}]*\}|([A-Za-z_$][\w$]*))\s*=\s*(use[A-Z][\w$]*)\s*\(/.exec(d.nz[zeile - 1] || "");
+  if (m && m[1]) {
+    const eltern = this.karte.einheitAn(datei, zeile);
+    const name = m[1];
+    if (eltern) {
+      const prop = new RegExp("\\b([A-Za-z_$][\\w$]*)\\s*=\\s*\\{\\s*" + name.replace(/\$/g, "\\$") + "\\s*\\}");
+      const von = eltern.methodeVon || eltern.von, bis = eltern.methodeBis || eltern.bis;
+      for (let z = von - 1; z < bis && z < d.zeilen.length; z++) {
+        const zeileText = d.zeilen[z] || "";
+        for (const b of zeileText.matchAll(/<([A-Z][\w$]*)\b/g)) {
+          const kopf = (zeileText.slice(b.index) + " " + (d.zeilen[z + 1] || "") + " " + (d.zeilen[z + 2] || "")).split(/\/?>/)[0];
+          const pm = prop.exec(kopf);
+          if (!pm) continue;
+          const kind = this.komponentenOrt(datei, b[1]);
+          if (!kind) continue;
+          const zz = this.verbrauchtProp(kind, pm[1]);
+          // la preuve sur la ligne de l'enfant est le NOM DE LA PROP : le chemin finit par lui
+          if (zz) raus.push({ datei: kind.datei, zeile: zz, via: kind.name + "#" + pm[1] });
+        }
+      }
+    }
+  }
+  this._durchPropMemo.set(schluessel, raus);
+  return raus;
+};
+
+/** Où vit le composant `name` vu depuis `vonDatei` : son import résolu (y
+ *  compris paresseux et par défaut), sinon son unité du même fichier. */
+Relevé.prototype.komponentenOrt = function (vonDatei, name) {
+  const imp = (this.sch.importe.get(vonDatei) || new Map()).get(name);
+  if (imp && imp.name !== "*") {
+    const z = aufloesen(this.q, vonDatei, imp.quelle);
+    if (z) {
+      const units = this.karte.einheiten.get(z) || [];
+      const gesucht = imp.name === "default"
+        ? (units.find((u) => new RegExp("export\\s+default\\s+(?:function\\s+)?" + u.name + "\\b").test(this.q.get(z).text)) || {}).name
+        : imp.name;
+      const u = gesucht && units.find((x) => x.name === gesucht);
+      if (u) return { datei: z, ...u };
+    }
+  }
+  const e = (this.karte.einheiten.get(vonDatei) || []).find((u) => u.name === name);
+  if (!e) return null;
+  // le composant paresseux : `const X = faul(() => import("…"))`
+  const def = this.q.get(vonDatei).zeilen.slice(e.von - 1, e.bis).join(" ");
+  const lz = /\bimport\(\s*["']([^"']+)["']\s*\)/.exec(def);
+  if (lz) {
+    const z = aufloesen(this.q, vonDatei, lz[1]);
+    const units = z ? (this.karte.einheiten.get(z) || []) : [];
+    const u = units.find((x) => new RegExp("export\\s+default\\s+(?:function\\s+)?" + x.name + "\\b").test(this.q.get(z).text));
+    if (u) return { datei: z, ...u };
+  }
+  return { datei: vonDatei, ...e };
+};
+
+/** La ligne où un composant consomme la prop `prop` (`props.prop`, ou `prop`
+ *  déstructuré dans ses paramètres) ; 0 s'il ne la consomme pas. */
+Relevé.prototype.verbrauchtProp = function (c, prop) {
+  const n = prop.replace(/\$/g, "\\$");
+  const zugriff = new RegExp("\\bprops\\s*\\.\\s*" + n + "\\b");
+  const param = new RegExp("[({,]\\s*" + n + "\\s*[,}=)]");
+  const d = this.q.get(c.datei);
+  const von = c.methodeVon || c.von, bis = c.methodeBis || c.bis;
+  for (let i = von - 1; i < bis && i < d.nz.length; i++) {
+    const z = d.nz[i] || "";
+    if (zugriff.test(z)) return i + 1;
+    if (i < von + 2 && param.test(z)) return i + 1;
+  }
+  return 0;
+};
+
 Relevé.prototype.leserVon = function (fakt) {
   if (!this.queryKeySites) this.queryKeysIndex();
   const raus = [];
@@ -884,6 +966,11 @@ Relevé.prototype.leserVon = function (fakt) {
         // le nom écrit sur la ligne, quand l'import le renomme (`useNotifications as useSmartMeldungen`)
         const als = r.form && !String(r.form).includes(String(z.name).split(".").pop()) ? String(r.form) : null;
         stapel.push({ datei: r.datei, zeile: r.zeile, weg: "aufruf", via: [...s.via, z.via], tiefe: s.tiefe + 1, domaene, ...(als ? { als } : {}) });
+        // …et l'écran à qui ce référent PASSE l'objet du hook par une prop
+        // (`const mat = useMaterial()` puis `<MaterialAktionSheet mat={mat} …>`) :
+        // la lecture vit dans le hook, l'écran qui l'affiche est lecteur lui aussi.
+        for (const w of this.durchProp(r.datei, r.zeile))
+          stapel.push({ datei: w.datei, zeile: w.zeile, weg: "props", via: [...s.via, z.via, w.via], tiefe: s.tiefe + 1, domaene });
       }
     }
   }
