@@ -331,7 +331,8 @@
     "ma-tab:plan",
     "kette:T17",
     "kontrolle:bestaetigungRepository.antwort|GOOD ACTOR",
-    "kontrolle:bestaetigungRepository.antwort|NOTIFICATION"
+    "kontrolle:bestaetigungRepository.antwort|NOTIFICATION",
+    "kette:T17|3"
    ],
    "nach": [
     "2026-12-14|einsatzleiter|erste-schicht-setzen|B08-M16#woche3",
@@ -2243,7 +2244,8 @@
     "funktion:BE|verwaltung|verwaltung-bestaetigungen",
     "ansicht:dokumente",
     "ansicht:bestaetigungen",
-    "kette:T17"
+    "kette:T17",
+    "kette:T17|6"
    ],
    "nach": [
     "2026-12-14|verwaltung|austritt|U310-B#woche3"
@@ -2816,7 +2818,8 @@
     "funktion:BE|statistiker|statistiker-periode",
     "ansicht:rentab",
     "schirm-p5:wirtschaft",
-    "kette:T15"
+    "kette:T15",
+    "kette:T15|9"
    ],
    "nach": [
     "2026-12-14|lnb|schlussrechnung-zuordnen|B03-RE-VT2609-9003-S#woche3",
@@ -3296,7 +3299,8 @@
     "funktion:BE|einsatzleiter|einsatzleiter-plan-equipe-affecter",
     "komponente:src/modules/einsatzsteuerung/components/NamensWahl.jsx",
     "ansicht:plan",
-    "kette:T17"
+    "kette:T17",
+    "kette:T17|7"
    ],
    "nach": [
     "2026-12-14|verwaltung|austritt|U310-B#woche3"
@@ -5003,7 +5007,8 @@
     "tor:durchfuehrungRepository.setzen",
     "ansicht:durchfuehrung",
     "kette:T17",
-    "kontrolle:durchfuehrungRepository.setzen|GOOD ACTOR"
+    "kontrolle:durchfuehrungRepository.setzen|GOOD ACTOR",
+    "kette:T17|3"
    ],
    "nach": [
     "2026-12-15|mitarbeiter|schicht-bestaetigen|B08-M16#woche3",

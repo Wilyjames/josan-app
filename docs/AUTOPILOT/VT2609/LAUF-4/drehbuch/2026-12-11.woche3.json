@@ -379,7 +379,8 @@
         "schirm-p5:lnw-vorbereitung",
         "klausel:410",
         "klausel:237",
-        "kette:T15"
+        "kette:T15",
+        "kette:T15|2"
       ],
       "nach": [
         "2026-12-10|einsatzleiter|durchfuehrung-feststellen|B03-abbau#woche3"
@@ -636,7 +637,8 @@
         "funktion:BE|einsatzleiter|einsatzleiter-plan-kasten-poser",
         "funktion:BE|einsatzleiter|einsatzleiter-plan-kasten-nommer",
         "ansicht:plan",
-        "kette:T16"
+        "kette:T16",
+        "kette:T16|4"
       ],
       "nach": [
         "2026-12-10|gf|variante-annehmen|B08#woche3"
@@ -993,7 +995,8 @@
         "funktion:BE|verwaltung|verwaltung-dokument-hinzufuegen",
         "funktion:BE|verwaltung|verwaltung-dokument-pruefen",
         "ansicht:dokumente",
-        "kette:T17"
+        "kette:T17",
+        "kette:T17|2"
       ],
       "nach": [
         "2026-12-10|verwaltung|mitarbeiter-anlegen|M16#woche3"
@@ -1323,7 +1326,8 @@
         "funktion:BE|einsatzleiter|einsatzleiter-plan-equipe-affecter",
         "funktion:U|schicht-detail|sd-r1",
         "ansicht:plan",
-        "kette:T16"
+        "kette:T16",
+        "kette:T16|5"
       ],
       "nach": [
         "2026-12-11|einsatzleiter|woche-vorschlagen|KW51-B08#woche3"
@@ -1554,7 +1558,8 @@
         "funktion:U|sakra-mappe|sm-r1",
         "schirm-p5:sakra-mappe",
         "klausel:448",
-        "kette:T15"
+        "kette:T15",
+        "kette:T15|2"
       ],
       "nach": [
         "2026-12-11|lnb|lnw-vorbereiten|B03-dezember#woche3",
@@ -2303,7 +2308,8 @@
         "funktion:BE|lnb|lnb-akzeptieren",
         "funktion:BE|lnb|lnb-ouvrir-avant-decider",
         "ansicht:ln",
-        "kette:T15"
+        "kette:T15",
+        "kette:T15|2"
       ],
       "nach": [
         "2026-12-11|mitarbeiter|ln-unterschreiben|B03-dezember-M11#woche3",
@@ -2396,7 +2402,8 @@
         "schirm-p5:unterkunft-entscheidung",
         "klausel:269",
         "klausel:271",
-        "kette:T16"
+        "kette:T16",
+        "kette:T16|6"
       ],
       "nach": [
         "2026-12-11|einsatzleiter|woche-planen|KW51-B08#woche3",
@@ -2563,7 +2570,8 @@
         "funktion:BE|unterkunft|unterkunft-einquartieren",
         "funktion:BE|einsatzleiter|einsatzleiter-uk-bett-zuweisen",
         "schirm-p5:unterkunft-haeuser",
-        "kette:T16"
+        "kette:T16",
+        "kette:T16|6"
       ],
       "nach": [
         "2026-12-11|unterkunft|unterkunft-entscheidung|M16-B08#woche3"
@@ -3001,7 +3009,8 @@
       "deckt": [
         "funktion:U|datencenter-nachweis-paket|dcnp-r1",
         "schirm-p5:datencenter-nachweis-paket",
-        "kette:T15"
+        "kette:T15",
+        "kette:T15|2"
       ],
       "nach": [
         "2026-12-11|lnb|ln-akzeptieren|B03-dezember#woche3",
@@ -3095,7 +3104,8 @@
         "tor:fuhrparkRepository.zuordnungPeriodeSpeichern",
         "funktion:BE|fuhrpark|fuhrpark-zuordnen-periode",
         "ansicht:fzzuord",
-        "kette:T16"
+        "kette:T16",
+        "kette:T16|6"
       ],
       "nach": [
         "2026-12-11|einsatzleiter|woche-planen|KW51-B08#woche3"
@@ -3525,7 +3535,8 @@
         "funktion:BE|einsatzleiter|einsatzleiter-plan-material-auto",
         "funktion:U|wochenplan-material|ma-r1",
         "schirm-p5:wochenplan-material",
-        "kette:T16"
+        "kette:T16",
+        "kette:T16|6"
       ],
       "nach": [
         "2026-12-11|einsatzleiter|woche-planen|KW51-B08#woche3"
@@ -4162,7 +4173,8 @@
         "tor:dokumentAblage.unterschreiben",
         "funktion:U|dokument-ansicht|dokument-ansicht-r10",
         "klausel:236",
-        "kette:T15"
+        "kette:T15",
+        "kette:T15|3"
       ],
       "nach": [
         "2026-12-11|master|nachweis-paket|B03#woche3",
@@ -4251,7 +4263,8 @@
         "klausel:235",
         "klausel:246",
         "klausel:256",
-        "kette:T16"
+        "kette:T16",
+        "kette:T16|7"
       ],
       "nach": [
         "2026-12-11|einsatzleiter|material-planen|B08#woche3",
@@ -4684,7 +4697,8 @@
         "tor:qmFreigabeRepository.freigabeErteilen",
         "funktion:U|kontrolle-vorbereiten|kontrolle-vorbereiten-r8",
         "kontrolle:qmFreigabeRepository.freigabeErteilen|IDEMPOTENCE",
-        "kette:T15"
+        "kette:T15",
+        "kette:T15|3"
       ],
       "nach": [
         "2026-12-11|qm|abnahme-kontrolle|B03#woche3"

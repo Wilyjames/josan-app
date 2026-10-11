@@ -1567,7 +1567,8 @@
     "funktion:BE|verwaltung|verwaltung-schulung-anlegen",
     "ansicht:schulungen",
     "schirm-p5:pflichten-deckung",
-    "kette:T17"
+    "kette:T17",
+    "kette:T17|2"
    ],
    "nach": [
     "2026-12-11|verwaltung|konto-einladen|M16#woche3"
@@ -2267,7 +2268,8 @@
     "funktion:BE|mitarbeiter|mitarbeiter-connexion",
     "ma-tab:profil",
     "klausel:208",
-    "kette:T17"
+    "kette:T17",
+    "kette:T17|2"
    ],
    "nach": [
     "2026-12-14|verwaltung|unterweisung|M16#woche3"
@@ -2586,7 +2588,8 @@
     "tor:planungRepository.writeWeek",
     "funktion:BE|einsatzleiter|einsatzleiter-plan-equipe-affecter",
     "ansicht:plan",
-    "kette:T17"
+    "kette:T17",
+    "kette:T17|3"
    ],
    "nach": [
     "2026-12-11|einsatzleiter|woche-planen|KW51-B08#woche3",
@@ -3059,7 +3062,8 @@
     "tor:rechnungRepository.zeitraumZuordnen",
     "funktion:BE|lnb|lnb-rechnung-manuel-zeitraum-anr",
     "komponente:src/modules/ln/components/RechnungAbgleich.jsx",
-    "kette:T15"
+    "kette:T15",
+    "kette:T15|4"
    ],
    "nach": [
     "2026-12-11|qm|qm-freigabe|B03-abnahme#woche3",
@@ -3244,7 +3248,8 @@
     "tor:fuhrparkRepository.mitarbeiterEntfernt",
     "tor:unterkunftRepository.mitarbeiterEntfernt",
     "ansicht:stamm",
-    "kette:T17"
+    "kette:T17",
+    "kette:T17|4"
    ],
    "nach": [
     "2026-12-14|einsatzleiter|erste-schicht-setzen|B08-M16#woche3"
@@ -3672,7 +3677,8 @@
     "funktion:BE|lohn|lohn-monat-ouvrir",
     "ansicht:lohnmonat",
     "komponente:src/modules/lohn/components/LohnBereich.jsx",
-    "kette:T17"
+    "kette:T17",
+    "kette:T17|5"
    ],
    "nach": [
     "2026-12-14|verwaltung|austritt|U310-B#woche3"

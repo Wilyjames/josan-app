@@ -229,7 +229,7 @@ describe("LAUF 4 · K7 · la troisième semaine et les perturbations (Wortlaut 5
         if (art === "funktion" && !FUNKTIONEN.has(wert)) fautes.push(`${g.id} : ${d}`);
         if (art === "tor" && !TORE.has(wert)) fautes.push(`${g.id} : ${d}`);
         if (["ansicht", "schirm-p5", "ma-tab", "komponente", "klausel"].includes(art) && !ELEMENTE.has(d)) fautes.push(`${g.id} : ${d}`);
-        if (art === "kette" && !/^T([1-9]|1[0-7])$/.test(wert)) fautes.push(`${g.id} : ${d}`);
+        if (art === "kette" && !/^T([1-9]|1[0-7])(\|[1-9][0-9]?)?$/.test(wert)) fautes.push(`${g.id} : ${d}`);
       }
       for (const l of g.lesen || []) {
         if (!SCHIRME.has(l.schirm)) fautes.push(`${g.id} : écran ${l.schirm}`);

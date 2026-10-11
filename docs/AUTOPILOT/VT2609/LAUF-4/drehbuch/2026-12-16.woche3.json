@@ -2112,7 +2112,8 @@
     "tor:lohnExportRepository.hinterlegen",
     "kontrolle:lohnExportRepository.hinterlegen|GOOD ACTOR",
     "kontrolle:lohnExportRepository.hinterlegen|IDEMPOTENCE",
-    "kontrolle:lohnExportRepository.hinterlegen|AUDIT"
+    "kontrolle:lohnExportRepository.hinterlegen|AUDIT",
+    "kette:T15|10"
    ],
    "nach": [
     "2026-12-15|statistiker|statistik-final|B03#woche3",

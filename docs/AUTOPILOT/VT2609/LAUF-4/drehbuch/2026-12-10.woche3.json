@@ -183,7 +183,8 @@
     "funktion:BE|einsatzleiter|einsatzleiter-plan-equipe-affecter",
     "ansicht:plan",
     "kette:T15",
-    "tor:planungRepository.writeWeek"
+    "tor:planungRepository.writeWeek",
+    "kette:T15|1"
    ],
    "nach": [
     "2026-12-10|projektmanager|projekt-zeitraum-verlaengern|B03#woche3"
@@ -270,7 +271,8 @@
     "funktion:BE|mitarbeiter|mitarbeiter-schicht-bestaetigen",
     "ma-tab:plan",
     "kette:T15",
-    "tor:bestaetigungRepository.antwort"
+    "tor:bestaetigungRepository.antwort",
+    "kette:T15|1"
    ],
    "nach": [
     "2026-12-10|einsatzleiter|letzte-schicht-setzen|B03-abbau#woche3"
@@ -356,7 +358,8 @@
     "funktion:BE|mitarbeiter|mitarbeiter-schicht-bestaetigen",
     "ma-tab:plan",
     "kette:T15",
-    "tor:bestaetigungRepository.antwort"
+    "tor:bestaetigungRepository.antwort",
+    "kette:T15|1"
    ],
    "nach": [
     "2026-12-10|einsatzleiter|letzte-schicht-setzen|B03-abbau#woche3"
@@ -1745,7 +1748,8 @@
     "schirm-p5:kunden",
     "ansicht:projekte",
     "klausel:257",
-    "kette:T16"
+    "kette:T16",
+    "kette:T16|1"
    ],
    "nach": [],
    "kette": "T16",
@@ -2060,7 +2064,8 @@
     "funktion:BE|projektmanager|pm-projekt-anlegen",
     "ansicht:projekte",
     "kette:T16",
-    "tor:projekteRepository.anlegen"
+    "tor:projekteRepository.anlegen",
+    "kette:T16|3"
    ],
    "nach": [
     "2026-12-10|projektmanager|kunde-lesen|FSG-Suedwest#woche3",
@@ -2232,7 +2237,8 @@
     "funktion:U|machbarkeit|mb-r3",
     "schirm-p5:machbarkeit",
     "kette:T16",
-    "tor:projekteRepository.varianteSpeichern"
+    "tor:projekteRepository.varianteSpeichern",
+    "kette:T16|2"
    ],
    "nach": [
     "2026-12-10|projektmanager|projekt-anlegen|B08#woche3"
@@ -2700,7 +2706,8 @@
     "funktion:U|machbarkeit|mb-r3",
     "schirm-p5:machbarkeit",
     "kette:T16",
-    "tor:projekteRepository.varianteAnnehmen"
+    "tor:projekteRepository.varianteAnnehmen",
+    "kette:T16|2"
    ],
    "nach": [
     "2026-12-10|projektmanager|machbarkeit-variante|B08#woche3",
@@ -3183,7 +3190,8 @@
     "funktion:BE|einsatzleiter|einsatzleiter-durch-alle-bestaetigen",
     "ansicht:durchfuehrung",
     "kette:T15",
-    "tor:durchfuehrungRepository.setzen"
+    "tor:durchfuehrungRepository.setzen",
+    "kette:T15|1"
    ],
    "nach": [
     "2026-12-10|mitarbeiter|schicht-bestaetigen|B03-abbau-M11#woche3",
@@ -3451,7 +3459,8 @@
     "funktion:BE|mitarbeiter|mitarbeiter-material-zurueck",
     "ma-tab:material",
     "kette:T15",
-    "tor:materialRepository.rueckgabeEinreichen"
+    "tor:materialRepository.rueckgabeEinreichen",
+    "kette:T15|5"
    ],
    "nach": [
     "2026-12-10|einsatzleiter|durchfuehrung-feststellen|B03-abbau#woche3",
@@ -3549,7 +3558,8 @@
    "deckt": [
     "funktion:BE|verwaltung|verwaltung-stamm-nouveau-mitarbeiter",
     "ansicht:stamm",
-    "kette:T17"
+    "kette:T17",
+    "kette:T17|1"
    ],
    "nach": [
     "2026-12-10|gf|variante-annehmen|B08#woche3",
@@ -3917,7 +3927,8 @@
     "funktion:BE|material|material-rueckgabe-freigeben",
     "ansicht:matverfolgung",
     "kette:T15",
-    "tor:materialRepository.rueckgabeEntscheiden"
+    "tor:materialRepository.rueckgabeEntscheiden",
+    "kette:T15|5"
    ],
    "nach": [
     "2026-12-10|mitarbeiter|rueckgabe-einreichen|B03-funk-M11#woche3"
@@ -4136,7 +4147,8 @@
     "funktion:BE|fuhrpark|fuhrpark-periode-bearbeiten",
     "ansicht:fzzuord",
     "kette:T15",
-    "tor:fuhrparkRepository.zuordnungPeriodeBearbeiten"
+    "tor:fuhrparkRepository.zuordnungPeriodeBearbeiten",
+    "kette:T15|6"
    ],
    "nach": [
     "2026-12-10|einsatzleiter|durchfuehrung-feststellen|B03-abbau#woche3",
@@ -4339,7 +4351,8 @@
     "funktion:BE|lohn|lohn-stundenloehne",
     "ansicht:loehne",
     "kette:T17",
-    "tor:lohnRepository.konditionenSetzen"
+    "tor:lohnRepository.konditionenSetzen",
+    "kette:T17|1"
    ],
    "nach": [
     "2026-12-10|verwaltung|mitarbeiter-anlegen|M16#woche3"
@@ -4661,7 +4674,8 @@
     "funktion:BE|unterkunft|unterkunft-auszieht-heute",
     "ansicht:unterkunft",
     "kette:T15",
-    "tor:unterkunftRepository.freigeben"
+    "tor:unterkunftRepository.freigeben",
+    "kette:T15|7"
    ],
    "nach": [
     "2026-12-10|einsatzleiter|durchfuehrung-feststellen|B03-abbau#woche3"
@@ -4745,7 +4759,8 @@
     "funktion:BE|unterkunft|unterkunft-zuordnung-beenden",
     "ansicht:unterkunft",
     "kette:T15",
-    "tor:unterkunftZuordnungRepository.beenden"
+    "tor:unterkunftZuordnungRepository.beenden",
+    "kette:T15|7"
    ],
    "nach": [
     "2026-12-10|unterkunft|auszug|U02-M08-M11#woche3"
@@ -5511,7 +5526,8 @@
    "deckt": [
     "ansicht:fahrgemeinschaft",
     "kette:T15",
-    "tor:fahrgemeinschaftenRepository.statusSetzen"
+    "tor:fahrgemeinschaftenRepository.statusSetzen",
+    "kette:T15|8"
    ],
    "nach": [
     "2026-12-10|fuhrpark|fahrzeug-freigeben|KA-VT2603-B03#woche3",
