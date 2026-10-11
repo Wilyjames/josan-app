@@ -395,7 +395,7 @@
     {
       "id": "JEDER-AKT-HAT-SEINE-GLOCKE",
       "satz_vorschlag": "Jeder Akt, der jemanden betrifft, hat seinen Hinweis bei ihm.",
-      "motiv": "In dieser Allgemeinheit hat der Satz keinen Leser: es gibt im Code keine Tafel `Akt -> Empfaenger`, sondern benannte Ketten (Antrag entschieden, Bett doppelt, Rechnung zugeordnet, Monat geschlossen), jede mit ihrer eigenen Glocken-Id. Ein allgemeiner Satz waere entweder leer oder erfunden. Er lebt als ENTSCHEID-HAT-GLOCKE, DOPPELBETT-NIE-STUMM und GLOCKE-HAT-EMPFAENGER."
+      "motiv": "In dieser Allgemeinheit hat der Satz keinen Leser: es gibt im Code keine Tafel `Akt -> Empfaenger`, sondern benannte Ketten, jede mit ihrer eigenen Glocken-Id: Antrag entschieden (antraege/repository.js Z. 546), Bett doppelt belegt (unterkunft/repository.js Z. 287), Rechnung zugeordnet (ln/rechnungRepository.js Z. 55), Monat geschlossen (abschluss/repository.js Z. 273). Ein allgemeiner Satz waere entweder leer oder erfunden. Er lebt als ENTSCHEID-HAT-GLOCKE, DOPPELBETT-NIE-STUMM und GLOCKE-HAT-EMPFAENGER."
     },
     {
       "id": "MONATSKONTO-STIMMT-MIT-ERFASSUNG",
