@@ -22,7 +22,7 @@
     "C": 0,
     "I": 37,
     "M": 37,
-    "OFFEN": 80
+    "OFFEN": 81
   },
   "offen": 136,
   "ohneGeste": [],
@@ -1012,11 +1012,11 @@
       "id": "2026-12-01|lohn|konditionen-lesen|M03-M08#stoerung",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 120 ligne(s) au données de base, aucune ne porte « M08 44,40 € ab 01.12.2026 » (états vus : vollzeit_168, stamm, teilzeit_100) ; 120 ligne(s) au données de base, aucune ne porte « M03 48,00 € ab 01.12.2026 » (états vus : vollzeit_168, stamm, teilzeit_100) ; 120 ligne(s) au données de base, aucune ne porte « 2 Versionen je Person » (états vus : vollzeit_168, stamm, teilzeit_100)",
+      "motif": "le monde ne porte pas l'objet du geste : 120 ligne(s) au données de base, aucune ne porte « M08 44,40 € ab 01.12.2026 » (aucun montant sur ces lignes) ; 120 ligne(s) au données de base, aucune ne porte « M03 48,00 € ab 01.12.2026 » (aucun montant sur ces lignes) ; 120 ligne(s) au données de base, aucune ne porte « 2 Versionen je Person » (états vus : vollzeit_168, stamm, teilzeit_100)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "120 ligne(s) au données de base, aucune ne porte « M08 44,40 € ab 01.12.2026 » (états vus : vollzeit_168, stamm, teilzeit_100) ; 120 ligne(s) au données de base, aucune ne porte « M03 48,00 € ab 01.12.2026 » (états vus : vollzeit_168, stamm, teilzeit_100) ; 120 ligne(s) au données de base, aucune ne porte « 2 Versionen je Person » (états vus : vollzeit_168, stamm, teilzeit_100)"
+        "motif": "120 ligne(s) au données de base, aucune ne porte « M08 44,40 € ab 01.12.2026 » (aucun montant sur ces lignes) ; 120 ligne(s) au données de base, aucune ne porte « M03 48,00 € ab 01.12.2026 » (aucun montant sur ces lignes) ; 120 ligne(s) au données de base, aucune ne porte « 2 Versionen je Person » (états vus : vollzeit_168, stamm, teilzeit_100)"
       },
       "ecran": null,
       "orakel": {
@@ -1330,11 +1330,11 @@
       "id": "2026-12-01|statistiker|kondition-november-falscher-akteur|M08#stoerung",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : relecture en échec : loehne (120 ligne(s) au données de base, aucune ne porte « M08 45,60 € bis 30.11.2026 » (états vus : vollzeit_168, stamm, teilzeit_100))",
+      "motif": "le banc juge le geste FAIL : relecture en échec : loehne (120 ligne(s) au données de base, aucune ne porte « M08 45,60 € bis 30.11.2026 » (aucun montant sur ces lignes))",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "refus",
-        "motif": "relecture en échec : loehne (120 ligne(s) au données de base, aucune ne porte « M08 45,60 € bis 30.11.2026 » (états vus : vollzeit_168, stamm, teilzeit_100))"
+        "motif": "relecture en échec : loehne (120 ligne(s) au données de base, aucune ne porte « M08 45,60 € bis 30.11.2026 » (aucun montant sur ces lignes))"
       },
       "ecran": null,
       "orakel": {
@@ -2917,6 +2917,23 @@
     },
     {
       "id": "2026-12-01|k10-material-datencenter#deckung",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "banc": {
+        "verdict": "PASS",
+        "ergebnis": null,
+        "motif": "vert"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": []
+      },
+      "fehlt": "ecran"
+    },
+    {
+      "id": "2026-12-01|k10-einsatzleiter-nichtgetragen-experience#deckung",
       "klasse": null,
       "stand": "OFFEN",
       "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",

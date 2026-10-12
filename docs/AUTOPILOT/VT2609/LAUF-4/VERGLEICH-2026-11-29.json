@@ -22,7 +22,7 @@
     "C": 0,
     "I": 76,
     "M": 62,
-    "OFFEN": 440
+    "OFFEN": 441
   },
   "offen": 377,
   "ohneGeste": [],
@@ -3549,6 +3549,23 @@
     },
     {
       "id": "2026-11-29|k10-material-bilanz#deckung",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "banc": {
+        "verdict": "PASS",
+        "ergebnis": null,
+        "motif": "vert"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": []
+      },
+      "fehlt": "ecran"
+    },
+    {
+      "id": "2026-11-29|k10-gf-nichtgetragen-cloches#deckung",
       "klasse": null,
       "stand": "OFFEN",
       "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",

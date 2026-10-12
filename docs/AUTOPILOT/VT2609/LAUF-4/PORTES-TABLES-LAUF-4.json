@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-10-12T21:53:39.355Z",
+ "erzeugtAm": "2026-10-12T23:45:30.997Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "relevé": "scripts/v10/lauf4/liens.mjs (option --tabellen)",
@@ -878,7 +878,7 @@
   "bueroRepository.bearbeiten": {
    "modul": "lohn",
    "datei": "src/modules/lohn/buero.js",
-   "zeile": 311,
+   "zeile": 317,
    "art": "kv",
    "tablesDeService": [
     "notifications"
@@ -920,7 +920,7 @@
   "bueroRepository.konditionEntfernen": {
    "modul": "lohn",
    "datei": "src/modules/lohn/buero.js",
-   "zeile": 558,
+   "zeile": 575,
    "art": "kv",
    "kv": [
     "state:buerokonfig"
@@ -937,7 +937,7 @@
   "bueroRepository.konditionSetzen": {
    "modul": "lohn",
    "datei": "src/modules/lohn/buero.js",
-   "zeile": 522,
+   "zeile": 539,
    "art": "kv",
    "kv": [
     "state:buerokonfig"
@@ -954,7 +954,7 @@
   "bueroRepository.loeschen": {
    "modul": "lohn",
    "datei": "src/modules/lohn/buero.js",
-   "zeile": 244,
+   "zeile": 250,
    "art": "kv",
    "kv": [
     "state:buero"
@@ -971,7 +971,7 @@
   "bueroRepository.monatOeffnen": {
    "modul": "lohn",
    "datei": "src/modules/lohn/buero.js",
-   "zeile": 708,
+   "zeile": 725,
    "art": "kv",
    "tablesDeService": [
     "notifications"
@@ -996,7 +996,7 @@
   "bueroRepository.monatPruefen": {
    "modul": "lohn",
    "datei": "src/modules/lohn/buero.js",
-   "zeile": 404,
+   "zeile": 414,
    "art": "kv",
    "tablesDeService": [
     "notifications"
@@ -1021,7 +1021,7 @@
   "bueroRepository.monatSchliessen": {
    "modul": "lohn",
    "datei": "src/modules/lohn/buero.js",
-   "zeile": 582,
+   "zeile": 599,
    "art": "kv",
    "tablesDeService": [
     "notifications"
@@ -1046,7 +1046,7 @@
   "bueroRepository.pruefen": {
    "modul": "lohn",
    "datei": "src/modules/lohn/buero.js",
-   "zeile": 373,
+   "zeile": 379,
    "art": "kv",
    "tablesDeService": [
     "notifications"
@@ -1071,7 +1071,7 @@
   "bueroRepository.pruefungAufheben": {
    "modul": "lohn",
    "datei": "src/modules/lohn/buero.js",
-   "zeile": 463,
+   "zeile": 477,
    "art": "kv",
    "tablesDeService": [
     "notifications"
@@ -1096,7 +1096,7 @@
   "bueroRepository.wiederherstellen": {
    "modul": "lohn",
    "datei": "src/modules/lohn/buero.js",
-   "zeile": 274,
+   "zeile": 280,
    "art": "kv",
    "kv": [
     "state:buero"

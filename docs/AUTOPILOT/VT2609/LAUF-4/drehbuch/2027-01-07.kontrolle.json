@@ -6,7 +6,7 @@
   {
    "id": "2027-01-07|master|passage-ecran-final|backup.dashboardsZuruecksetzen#kontrolle",
    "tag": "2027-01-07",
-   "uhr": "2027-01-07T23:49",
+   "uhr": "2027-01-07T23:48",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -73,7 +73,7 @@
   {
    "id": "2027-01-07|master|passage-ecran-final|backup.adminProtokolleLoeschen#kontrolle",
    "tag": "2027-01-07",
-   "uhr": "2027-01-07T23:50",
+   "uhr": "2027-01-07T23:49",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -140,7 +140,7 @@
   {
    "id": "2027-01-07|master|passage-ecran-final|baustelleCascade.verwaisteBaustellendatenBereinigen#kontrolle",
    "tag": "2027-01-07",
-   "uhr": "2027-01-07T23:51",
+   "uhr": "2027-01-07T23:50",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -202,6 +202,82 @@
    ],
    "nach": [
     "2026-11-27|master|passage|baustelleCascade.verwaisteBaustellendatenBereinigen#kontrolle"
+   ]
+  },
+  {
+   "id": "2027-01-07|gf|passage-ecran-final|materialRepository.bewegungenLeeren#kontrolle",
+   "tag": "2027-01-07",
+   "uhr": "2027-01-07T23:51",
+   "akteur": {
+    "profil": "gf",
+    "konto": "p-rolle-chefin"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.bewegungenLeeren (src/modules/material/repository.js:2286)",
+   "tor": "materialRepository.bewegungenLeeren",
+   "eingabe": {
+    "wer": "Bettina Rau",
+    "grund": "LAUF 4, essai : remise à zéro du tableau de bord Material",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:material"
+     }
+    }
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "écritures après deux appels en vol",
+      "wert": 1
+     },
+     {
+      "was": "écritures après la répétition du geste",
+      "wert": 1
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "gf",
+     "schirm": "QR-Verfolgung › Journal › Administrator-Werkzeuge › Material-Dashboard zurücksetzen",
+     "anker": "material-journal-supprimer-ligne"
+    },
+    {
+     "profil": "gf",
+     "schirm": "verlauf",
+     "anker": "verlauf-zeile",
+     "wert": "material_dashboard_zurueckgesetzt"
+    },
+    {
+     "profil": "gf",
+     "schirm": "glocke",
+     "anker": "glocke",
+     "zustand": "aucun avis de ce geste"
+    }
+   ],
+   "kontrollen": [],
+   "pruefungen": [],
+   "deckt": [
+    "tor:materialRepository.bewegungenLeeren"
+   ],
+   "banc": {
+    "spielbar": false,
+    "motif": "déjà joué au banc le 2026-11-26 (monde jetable) ; voir 2026-11-26|gf|passage|materialRepository.bewegungenLeeren#kontrolle"
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Bettina Rau : tout le tableau de bord Material remis à zéro : toutes les Bewegungen, toutes les Rückgaben et les décisions de Vorschläge (l'inventaire reste) (materialRepository.bewegungenLeeren), essai d'écran de la porte destructrice, rejoué en séance finale (le banc l'a déjà joué le 2026-11-26, monde jetable)",
+   "funktion": [
+    "BE|material|material-journal-supprimer-ligne",
+    "BE|gf|chefin-material-admin"
+   ],
+   "nach": [
+    "2026-11-26|gf|passage|materialRepository.bewegungenLeeren#kontrolle"
    ]
   },
   {

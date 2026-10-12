@@ -1999,6 +1999,10 @@
      "weekTag": "23.11-29.11.26",
      "bi": 2,
      "tag": 3
+    },
+    "basis": {
+     "art": "rpc",
+     "rpc": "schicht_ablehnen"
     }
    },
    "erwartet": {
@@ -2170,6 +2174,10 @@
      "weekTag": "23.11-29.11.26",
      "bi": 2,
      "tag": 3
+    },
+    "basis": {
+     "art": "rpc",
+     "rpc": "schicht_ablehnen"
     }
    },
    "erwartet": {
@@ -2398,7 +2406,11 @@
        "f": "275 MO LF"
       }
      }
-    ]
+    ],
+    "basis": {
+     "art": "rpc",
+     "rpc": "woche_bestaetigen"
+    }
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -2580,7 +2592,11 @@
        "f": "275 MO LF"
       }
      }
-    ]
+    ],
+    "basis": {
+     "art": "rpc",
+     "rpc": "woche_bestaetigen"
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -13554,7 +13570,11 @@
     "betragVorschlag": 300,
     "dateiId": null,
     "dateiIds": [],
-    "maId": "m03"
+    "maId": "m03",
+    "basis": {
+     "art": "rpc",
+     "rpc": "kraftstoff_anfrage_einreichen"
+    }
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -13714,7 +13734,11 @@
     "betragVorschlag": 300,
     "dateiId": null,
     "dateiIds": [],
-    "maId": "m03"
+    "maId": "m03",
+    "basis": {
+     "art": "rpc",
+     "rpc": "kraftstoff_anfrage_einreichen"
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -16702,7 +16726,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund ist Pflicht",
-    "quelle": "src/modules/lohn/buero.js:316"
+    "quelle": "src/modules/lohn/buero.js:322"
    },
    "lesen": [
     {
@@ -16723,7 +16747,7 @@
      "bedeutung": "Das Tor macht nichts rückgängig: ein Grund ist nicht geschuldet",
      "ergebnis": "refus",
      "motif": "Grund ist Pflicht",
-     "quelle": "src/modules/lohn/buero.js:316",
+     "quelle": "src/modules/lohn/buero.js:322",
      "erwartung": "le code G0 du Gate Sweep dit qu'aucun motif n'est dû ; la source exige pourtant un motif : sans motif, refus avant toute écriture"
     }
    ],
@@ -16835,7 +16859,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée avec les mêmes valeurs, la porte réécrit la ligne (korrigiert.warStunden prend 3,5), ajoute une seconde ligne buero_bearbeitet et une seconde cloche ; rien ne détecte la répétition",
-     "quelle": "src/modules/lohn/buero.js:351"
+     "quelle": "src/modules/lohn/buero.js:357"
     },
     {
      "porte": "bueroRepository.bearbeiten",
@@ -16845,7 +16869,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "buero_bearbeitet",
-     "quelle": "src/modules/lohn/buero.js:352"
+     "quelle": "src/modules/lohn/buero.js:358"
     },
     {
      "porte": "bueroRepository.bearbeiten",
@@ -17142,7 +17166,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "buero_erfasst",
-     "quelle": "src/modules/lohn/buero.js:234"
+     "quelle": "src/modules/lohn/buero.js:240"
     },
     {
      "porte": "bueroRepository.eintragen",
@@ -17439,7 +17463,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée avec le même patch, la porte fusionne les mêmes valeurs (von et ts rafraîchis) et ajoute une seconde ligne de Verlauf ; la clé reste unique",
-     "quelle": "src/modules/lohn/buero.js:529"
+     "quelle": "src/modules/lohn/buero.js:546"
     },
     {
      "porte": "bueroRepository.konditionSetzen",
@@ -17449,7 +17473,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "buero_kondition",
-     "quelle": "src/modules/lohn/buero.js:530"
+     "quelle": "src/modules/lohn/buero.js:547"
     },
     {
      "porte": "bueroRepository.konditionSetzen",
@@ -17761,7 +17785,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "buero_monat_geprueft",
-     "quelle": "src/modules/lohn/buero.js:419"
+     "quelle": "src/modules/lohn/buero.js:433"
     },
     {
      "porte": "bueroRepository.monatPruefen",
@@ -18046,7 +18070,7 @@
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "Büro-Monat {monat} ist bereits geschlossen.",
-      "quelle": "src/modules/lohn/buero.js:589"
+      "quelle": "src/modules/lohn/buero.js:606"
      },
      "gelesen": "un seul verrou, une seule photo figée, une seule ligne buero_monat_geschlossen et une seule paire de cloches (GF et Lohn)"
     },
@@ -18058,7 +18082,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée sur le mois déjà clos, la porte relit l'état et refuse : la photo figée n'est pas écrasée, aucune seconde ligne de Verlauf, aucun second avis",
-     "quelle": "src/modules/lohn/buero.js:589"
+     "quelle": "src/modules/lohn/buero.js:606"
     },
     {
      "porte": "bueroRepository.monatSchliessen",
@@ -18068,7 +18092,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "buero_monat_geschlossen",
-     "quelle": "src/modules/lohn/buero.js:652"
+     "quelle": "src/modules/lohn/buero.js:669"
     },
     {
      "porte": "bueroRepository.monatSchliessen",
@@ -18205,7 +18229,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Büro-Monat {monat} ist bereits geschlossen.",
-    "quelle": "src/modules/lohn/buero.js:589",
+    "quelle": "src/modules/lohn/buero.js:606",
     "werte": [
      {
       "was": "collision du magasin",
@@ -18242,7 +18266,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Büro-Monat {monat} ist bereits geschlossen.",
-     "quelle": "src/modules/lohn/buero.js:589",
+     "quelle": "src/modules/lohn/buero.js:606",
      "kollision": {
       "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:289",
@@ -18360,7 +18384,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée sur une ligne déjà validée, la porte reconstruit le haken (ts neuf), ajoute une seconde ligne de Verlauf ; la cloche garde son id déterministe et ne s'empile pas",
-     "quelle": "src/modules/lohn/buero.js:378"
+     "quelle": "src/modules/lohn/buero.js:388"
     },
     {
      "porte": "bueroRepository.pruefen",
@@ -18370,7 +18394,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "buero_geprueft",
-     "quelle": "src/modules/lohn/buero.js:380"
+     "quelle": "src/modules/lohn/buero.js:390"
     },
     {
      "porte": "bueroRepository.pruefen",
@@ -40425,7 +40449,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund ist Pflicht",
-    "quelle": "src/modules/lohn/buero.js:560"
+    "quelle": "src/modules/lohn/buero.js:577"
    },
    "lesen": [
     {
@@ -40446,7 +40470,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund ist Pflicht",
-     "quelle": "src/modules/lohn/buero.js:560"
+     "quelle": "src/modules/lohn/buero.js:577"
     }
    ],
    "deckt": [
@@ -40549,7 +40573,7 @@
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "Keine Kondition vorhanden",
-      "quelle": "src/modules/lohn/buero.js:565"
+      "quelle": "src/modules/lohn/buero.js:582"
      },
      "gelesen": "une seule ligne buero_kondition_entfernt ; la clé de m03 a disparu une seule fois, le second appel ne trouve plus rien"
     },
@@ -40561,7 +40585,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée sur l'homme dont la clé est déjà retirée, la porte relit la liste, ne trouve aucune condition et refuse : aucune seconde ligne de Verlauf",
-     "quelle": "src/modules/lohn/buero.js:565"
+     "quelle": "src/modules/lohn/buero.js:582"
     },
     {
      "porte": "bueroRepository.konditionEntfernen",
@@ -40571,7 +40595,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "buero_kondition_entfernt",
-     "quelle": "src/modules/lohn/buero.js:569"
+     "quelle": "src/modules/lohn/buero.js:586"
     },
     {
      "porte": "bueroRepository.konditionEntfernen",
@@ -40710,7 +40734,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Keine Kondition vorhanden",
-    "quelle": "src/modules/lohn/buero.js:565",
+    "quelle": "src/modules/lohn/buero.js:582",
     "werte": [
      {
       "was": "collision du magasin",
@@ -40747,7 +40771,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Keine Kondition vorhanden",
-     "quelle": "src/modules/lohn/buero.js:565",
+     "quelle": "src/modules/lohn/buero.js:582",
      "kollision": {
       "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:289",
@@ -40802,7 +40826,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund ist Pflicht",
-    "quelle": "src/modules/lohn/buero.js:259"
+    "quelle": "src/modules/lohn/buero.js:265"
    },
    "lesen": [
     {
@@ -40823,7 +40847,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund ist Pflicht",
-     "quelle": "src/modules/lohn/buero.js:259"
+     "quelle": "src/modules/lohn/buero.js:265"
     }
    ],
    "deckt": [
@@ -40933,7 +40957,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée sur la ligne déjà à la corbeille, la porte rend false avant tout contrôle : aucune seconde ligne de Verlauf, le motif du premier appel reste",
-     "quelle": "src/modules/lohn/buero.js:248"
+     "quelle": "src/modules/lohn/buero.js:254"
     },
     {
      "porte": "bueroRepository.loeschen",
@@ -40943,7 +40967,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "buero_geloescht",
-     "quelle": "src/modules/lohn/buero.js:264"
+     "quelle": "src/modules/lohn/buero.js:270"
     },
     {
      "porte": "bueroRepository.loeschen",
@@ -41173,7 +41197,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund ist Pflicht",
-    "quelle": "src/modules/lohn/buero.js:716"
+    "quelle": "src/modules/lohn/buero.js:733"
    },
    "lesen": [
     {
@@ -41194,7 +41218,7 @@
      "bedeutung": "Das Tor macht nichts rückgängig: ein Grund ist nicht geschuldet",
      "ergebnis": "refus",
      "motif": "Grund ist Pflicht",
-     "quelle": "src/modules/lohn/buero.js:716",
+     "quelle": "src/modules/lohn/buero.js:733",
      "erwartung": "le code G0 du Gate Sweep dit qu'aucun motif n'est dû ; la source exige pourtant un motif : sur un mois clos, sans motif, refus"
     }
    ],
@@ -41304,7 +41328,7 @@
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "Büro-Monat {monat} ist nicht geschlossen.",
-      "quelle": "src/modules/lohn/buero.js:715"
+      "quelle": "src/modules/lohn/buero.js:732"
      },
      "gelesen": "une seule réouverture, une seule ligne geoeffnet dans le verlauf du mois et une seule paire de cloches (GF et Lohn)"
     },
@@ -41316,7 +41340,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée sur le mois déjà rouvert, la porte relit l'état et refuse : aucune seconde ligne de Verlauf, aucun second avis",
-     "quelle": "src/modules/lohn/buero.js:715"
+     "quelle": "src/modules/lohn/buero.js:732"
     },
     {
      "porte": "bueroRepository.monatOeffnen",
@@ -41326,7 +41350,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "buero_monat_geoeffnet",
-     "quelle": "src/modules/lohn/buero.js:726"
+     "quelle": "src/modules/lohn/buero.js:743"
     },
     {
      "porte": "bueroRepository.monatOeffnen",
@@ -41478,7 +41502,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Büro-Monat {monat} ist nicht geschlossen.",
-    "quelle": "src/modules/lohn/buero.js:715",
+    "quelle": "src/modules/lohn/buero.js:732",
     "werte": [
      {
       "was": "collision du magasin",
@@ -41515,7 +41539,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Büro-Monat {monat} ist nicht geschlossen.",
-     "quelle": "src/modules/lohn/buero.js:715",
+     "quelle": "src/modules/lohn/buero.js:732",
      "kollision": {
       "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:289",
@@ -41570,7 +41594,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund ist Pflicht",
-    "quelle": "src/modules/lohn/buero.js:467"
+    "quelle": "src/modules/lohn/buero.js:481"
    },
    "lesen": [
     {
@@ -41591,7 +41615,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund ist Pflicht",
-     "quelle": "src/modules/lohn/buero.js:467"
+     "quelle": "src/modules/lohn/buero.js:481"
     }
    ],
    "deckt": [
@@ -41695,7 +41719,7 @@
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "Dieser Eintrag ist nicht geprüft",
-      "quelle": "src/modules/lohn/buero.js:471"
+      "quelle": "src/modules/lohn/buero.js:488"
      },
      "gelesen": "une seule reprise (un seul gepruefetZurueck, une seule ligne buero_pruefung_aufgehoben) et une seule cloche chez m01"
     },
@@ -41707,7 +41731,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée sur la ligne dont le haken est déjà retiré, la porte relit la ligne et refuse : aucune seconde ligne de Verlauf, aucune seconde cloche",
-     "quelle": "src/modules/lohn/buero.js:471"
+     "quelle": "src/modules/lohn/buero.js:488"
     },
     {
      "porte": "bueroRepository.pruefungAufheben",
@@ -41717,7 +41741,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "buero_pruefung_aufgehoben",
-     "quelle": "src/modules/lohn/buero.js:478"
+     "quelle": "src/modules/lohn/buero.js:495"
     },
     {
      "porte": "bueroRepository.pruefungAufheben",
@@ -41859,7 +41883,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Dieser Eintrag ist nicht geprüft",
-    "quelle": "src/modules/lohn/buero.js:471",
+    "quelle": "src/modules/lohn/buero.js:488",
     "werte": [
      {
       "was": "collision du magasin",
@@ -41896,7 +41920,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Dieser Eintrag ist nicht geprüft",
-     "quelle": "src/modules/lohn/buero.js:471",
+     "quelle": "src/modules/lohn/buero.js:488",
      "kollision": {
       "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:289",
@@ -42658,7 +42682,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte destructrice : l'essai d'écran est retardé en séance finale (2027-01-07), pour ne pas détruire le monde partagé en mi-parcours ; voir 2027-01-07|gf|passage-ecran-final|materialRepository.bewegungenLeeren#kontrolle"
    },
    "text": "Bettina Rau : tout le tableau de bord Material remis à zéro : toutes les Bewegungen, toutes les Rückgaben et les décisions de Vorschläge (l'inventaire reste) (materialRepository.bewegungenLeeren), passage du geste",
    "funktion": [
@@ -50829,7 +50854,7 @@
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "Dieser Eintrag ist nicht im Papierkorb",
-      "quelle": "src/modules/lohn/buero.js:280"
+      "quelle": "src/modules/lohn/buero.js:286"
      },
      "gelesen": "une seule ligne reprise et une seule ligne buero_wiederhergestellt au Verlauf"
     },
@@ -50841,7 +50866,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée sur une ligne déjà revenue, la porte relit la ligne, voit qu'elle n'est plus à la corbeille et refuse : aucune seconde ligne de Verlauf",
-     "quelle": "src/modules/lohn/buero.js:280"
+     "quelle": "src/modules/lohn/buero.js:286"
     },
     {
      "porte": "bueroRepository.wiederherstellen",
@@ -50851,7 +50876,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "buero_wiederhergestellt",
-     "quelle": "src/modules/lohn/buero.js:285"
+     "quelle": "src/modules/lohn/buero.js:291"
     },
     {
      "porte": "bueroRepository.wiederherstellen",
@@ -50998,7 +51023,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Dieser Eintrag ist nicht im Papierkorb",
-    "quelle": "src/modules/lohn/buero.js:280",
+    "quelle": "src/modules/lohn/buero.js:286",
     "werte": [
      {
       "was": "collision du magasin",
@@ -51035,7 +51060,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Dieser Eintrag ist nicht im Papierkorb",
-     "quelle": "src/modules/lohn/buero.js:280",
+     "quelle": "src/modules/lohn/buero.js:286",
      "kollision": {
       "motif": "Kollision: {key}",
       "quelle": "src/supabase.js:289",

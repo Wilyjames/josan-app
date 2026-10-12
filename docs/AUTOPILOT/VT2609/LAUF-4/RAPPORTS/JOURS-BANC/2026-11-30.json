@@ -1,43 +1,43 @@
 {
   "tag": "2026-11-30",
-  "kopf": "2fc36a669",
+  "kopf": "72fb3858a",
   "gemessenAm": "2026-11-30T22:59:00.000Z",
   "herkunft": "SCHNAPPSCHUSS-BANC-2026-11-29.json",
   "banc": {
-    "gesamt": 727,
-    "spielbar": 661,
+    "gesamt": 728,
+    "spielbar": 662,
     "ausgeschlossen": 66,
     "ordnung": 0
   },
   "schirm": {
-    "spielbar": 87,
+    "spielbar": 107,
     "ausgeschlossen": 237,
-    "fehlerhaft": 403,
+    "fehlerhaft": 384,
     "ursachen": {
-      "essai interdit sans ancre": 252,
-      "basis fautif": 75,
-      "WRONG ACTOR sans basis": 75,
-      "aucune recette": 151,
+      "aucune recette": 146,
+      "essai interdit sans ancre": 238,
+      "basis fautif": 61,
+      "WRONG ACTOR sans basis": 61,
       "autre": 114
     }
   },
-  "gespielt": 661,
+  "gespielt": 662,
   "summe": {
     "FEHLER": 64,
-    "PASS": 209,
+    "PASS": 211,
     "MONDE": 63,
-    "FAIL": 301,
+    "FAIL": 300,
     "NICHT_SPIELBAR": 24
   },
   "dauer": {
-    "aufbau_ms": 42,
-    "gesten_ms": 59621,
-    "gesamt_ms": 59663
+    "aufbau_ms": 55,
+    "gesten_ms": 68230,
+    "gesamt_ms": 68285
   },
   "klassen": {
     "FEHLER": 64,
     "MONDE": 63,
-    "FAIL": 301,
+    "FAIL": 300,
     "NICHT_SPIELBAR": 24
   },
   "ecarts": [
@@ -434,13 +434,6 @@
       "zitat": "relecture en échec : fuel (1 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « offen » (états vus : eingereicht))"
     },
     {
-      "id": "2026-11-30|mitarbeiter|vorschuss-antrag|M12#v3",
-      "tor": "sonstigeAntraegeRepository.antragStellen",
-      "verdict": "FAIL",
-      "klasse": null,
-      "zitat": "relecture en échec : ma-tab:antr (1 ligne(s) au écran des Anträge, aucune ne porte « 150,00 € » (états vus : beantragt)) ; Vorschuss beantragt M12 (1 ligne(s) au écran des Anträge, aucune ne porte « 150,00 € » (états vus : beantragt))"
-    },
-    {
       "id": "2026-11-30|material|ausgabe-qr|verbrauch-M08#v3",
       "tor": "materialRepository.bewegungBuchen",
       "verdict": "FAIL",
@@ -648,7 +641,7 @@
       "tor": "sonstigeAntraegeRepository.antragBearbeiten",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : lohnauto (1 ligne(s) au registre des Abzüge, aucune ne porte « 150,00 € » (états vus : kraftstoff))"
+      "zitat": "relecture en échec : lohnauto (1 ligne(s) au registre des Abzüge, aucune ne porte « 150,00 € » (montants vus : 50,00 €))"
     },
     {
       "id": "2026-11-30|kraftstoff|belege-erinnern|3-tage#v3",
@@ -3238,11 +3231,11 @@
   },
   "vergleich": {
     "PASS": 0,
-    "A": 301,
+    "A": 300,
     "B": 0,
     "C": 0,
     "I": 64,
     "M": 63,
-    "OFFEN": 299
+    "OFFEN": 301
   }
 }
