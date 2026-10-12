@@ -151,7 +151,17 @@
           "assistent"
         ]
       },
-      "text": "La Lohnbuchhaltung repose deux fois la même version de M08 : elle n'existe qu'une fois"
+      "text": "La Lohnbuchhaltung repose deux fois la même version de M08 : elle n'existe qu'une fois",
+      "rezept": {
+        "familie": "kondition-doppelklick",
+        "schirm": "loehne",
+        "schritte": [
+          {
+            "klick": "lohn-stundenloehne"
+          }
+        ],
+        "quelle": "fiche BE|lohn|lohn-stundenloehne de src/diagnose/seiten-abdeckung.json ; ecran : l ecran que l acteur lit dans ce geste"
+      }
     },
     {
       "id": "2026-12-01|lohn|kondition-oktober|M03#stoerung",
