@@ -5748,6 +5748,11 @@ function Dispo(props){
             la Disposition parlerait toute seule dans un fil parallèle, en
             croyant avoir répondu. Le droit est tenu deux fois : par le
             composant et par la porte.
+            12.10.2026 · n°485 (constat VT2609 n°27) — et cette clé est celle du
+            CHANTIER, plus celle du Kasten : deux Kästen du même nom dans la
+            même semaine partagent le fil du plus petit index, l'équipe est
+            l'union des deux, et les messages des anciens index se lisent avec
+            (`chat/logic.js`, `baustelleFadenGruppen`).
             05.09.2026, S61 — `me={null}` : le bureau écrivait SANS NOM. Le
             composant envoie `vonName: michName || drole`, donc c'était le SLUG
             DU RÔLE (« einsatzleiter ») qui signait la bulle, alors que l'écran

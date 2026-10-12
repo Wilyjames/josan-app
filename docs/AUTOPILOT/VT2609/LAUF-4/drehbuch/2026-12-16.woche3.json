@@ -787,7 +787,7 @@
       "herkunft": "K7 woche3",
       "modul": "chat",
       "tor": "chatRepository.senden",
-      "torOrt": "src/modules/chat/repository.js:592",
+      "torOrt": "src/modules/chat/repository.js:705",
       "eingabe": {
         "mitarbeiter": "Jonas Weber (M01)",
         "faden": "Abteilung Lohnbuchhaltung",
@@ -2384,7 +2384,7 @@
       "herkunft": "K7 woche3",
       "modul": "chat",
       "tor": "chatRepository.dispoSenden",
-      "torOrt": "src/modules/chat/repository.js:671",
+      "torOrt": "src/modules/chat/repository.js:784",
       "eingabe": {
         "faden": "Abteilung Lohnbuchhaltung, fil de Jonas Weber (M01)",
         "text": "Ja: 300,00 € wurden mit dem Gehalt am 15.12. verrechnet (Lohn Dezember)."

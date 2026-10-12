@@ -253,13 +253,27 @@ describe("LAUF 4 · héritage des tests passés (Wortlaut 543 et 546)", () => {
     // Et le bloc de tête compte juste.
     const bloc = HERITAGE.kontrolle.korrekturen || {};
     expect(bloc.anzahl, "le compte écrit suit les lignes").toBe(korrigiert.length);
-    expect((bloc.offen || []).length, "ce qui reste ouvert est nommé").toBeGreaterThan(0);
     for (const offen of bloc.offen || []) {
       const id = String(offen).split(" ")[0];
       const z = zeilen.find((x) => x.id === id);
       expect(z, `${id} : une ligne ouverte qui n'existe pas`).toBeTruthy();
       expect(z.korrektur, `${id} : annoncé ouvert ET corrigé`).toBeUndefined();
     }
+    // 12.10.2026 · n°485 — CE QUI REMPLACE « LA LISTE OUVERTE N'EST PAS VIDE ».
+    // Cette ligne exigeait `offen.length > 0`, c'est-à-dire qu'il RESTE quelque
+    // chose : elle est devenue fausse le soir où le dernier défaut a été
+    // corrigé (ordre de Wilfrid, « corrige les 3 défauts restants aussi »), et
+    // elle ne gardait rien de ce qu'on voulait garder. Ce qu'on veut garder est
+    // qu'AUCUN défaut constaté présent ne disparaisse en silence : chacun porte
+    // son correctif, ou il est NOMMÉ comme laissé ouvert. Les `defaut-a-jouer`
+    // sont hors de ce compte : ce sont des défauts POSÉS en gestes du drehbuch
+    // pour la course, pas des défauts à corriger dans src.
+    const genannt = new Set((bloc.offen || []).map((o) => String(o).split(" ")[0]));
+    const stumm = zeilen
+      .filter((z) => ["present", "partiel"].includes((z.kontrolle || {}).verdict))
+      .filter((z) => !z.korrektur && !genannt.has(z.id))
+      .map((z) => z.id);
+    expect(stumm, "un défaut présent ni corrigé ni nommé ouvert").toEqual([]);
   });
 
   it("⑨ les invariants : chacun jouable chaque soir (formule, valeurs, lecteurs) ou périmé avec sa preuve", () => {

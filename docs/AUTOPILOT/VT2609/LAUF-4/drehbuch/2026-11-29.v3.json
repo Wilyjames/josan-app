@@ -11936,7 +11936,7 @@
       "herkunft": "DREHBUCH-14-TAGE.json#2026-11-29/verwaltung/3",
       "tor": "Stammdaten.schreibListe",
       "torImSweep": false,
-      "torOrt": "src/legacy/App.jsx:18599",
+      "torOrt": "src/legacy/App.jsx:18604",
       "aufruf": "src/legacy/App.jsx:18626",
       "eingabe": {
         "datum": "2026-11-29",
@@ -20837,7 +20837,7 @@
       },
       "herkunft": "DREHBUCH-14-TAGE.json#2026-11-29/mitarbeiter/19",
       "tor": "chatRepository.senden",
-      "torOrt": "src/modules/chat/repository.js:592",
+      "torOrt": "src/modules/chat/repository.js:705",
       "aufruf": "src/modules/chat/components/MaChatSchichten.jsx:363",
       "lesePorte": "chatRepository.nachrichten",
       "eingabe": {

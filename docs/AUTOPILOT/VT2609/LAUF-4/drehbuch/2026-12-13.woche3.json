@@ -1119,7 +1119,7 @@
       },
       "modul": "chat",
       "tor": "chatRepository.senden",
-      "torOrt": "src/modules/chat/repository.js:592",
+      "torOrt": "src/modules/chat/repository.js:705",
       "eingabe": {
         "onglet": "Chat › Schichten › An eine Abteilung schreiben",
         "abteilung": "Einsatzleitung",
@@ -1199,7 +1199,7 @@
       },
       "modul": "chat",
       "tor": "chatRepository.dispoSenden",
-      "torOrt": "src/modules/chat/repository.js:671",
+      "torOrt": "src/modules/chat/repository.js:784",
       "eingabe": {
         "ansicht": "Mitteilungen › Posteingang",
         "faden": "Tobias Reim · Einsatzleitung",
@@ -1560,7 +1560,7 @@
       },
       "modul": "chat",
       "tor": "chatRepository.alsGelesen",
-      "torOrt": "src/modules/chat/repository.js:771",
+      "torOrt": "src/modules/chat/repository.js:884",
       "eingabe": {
         "onglet": "Chat › Schichten",
         "fil": "Einsatzleitung"

@@ -2167,7 +2167,7 @@
       "herkunft": "K7 woche3",
       "modul": "chat",
       "tor": "chatRepository.senden",
-      "torOrt": "src/modules/chat/repository.js:592",
+      "torOrt": "src/modules/chat/repository.js:705",
       "eingabe": {
         "fil": "VT2609-B08 Heidelberg (14.12 au 18.12)",
         "text": "Montag 14.12.: Abfahrt 05:00 am Sammelplatz VT2609 Karlsruhe, Léa fährt mit mir. Tobias, du kommst direkt aus Mannheim, Beginn 06:00."

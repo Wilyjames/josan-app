@@ -5606,7 +5606,7 @@
       },
       "herkunft": "DREHBUCH-14-TAGE.json#2026-11-26/mitarbeiter/19",
       "tor": "chatRepository.senden",
-      "torOrt": "src/modules/chat/repository.js:592",
+      "torOrt": "src/modules/chat/repository.js:705",
       "aufruf": "src/modules/chat/hooks.js:46",
       "eingabe": {
         "konversation": "Schicht B06 2026-11-26 06:00-18:00",
@@ -5920,7 +5920,7 @@
       },
       "herkunft": "DREHBUCH-14-TAGE.json#2026-11-26/mitarbeiter/19",
       "tor": "chatRepository.senden",
-      "torOrt": "src/modules/chat/repository.js:592",
+      "torOrt": "src/modules/chat/repository.js:705",
       "aufruf": "src/modules/chat/hooks.js:46",
       "eingabe": {
         "konversation": "Schicht B06 2026-11-26 06:00-18:00",
@@ -6303,7 +6303,7 @@
       },
       "herkunft": "DREHBUCH-14-TAGE.json#2026-11-26/mitarbeiter/19",
       "tor": "chatRepository.senden",
-      "torOrt": "src/modules/chat/repository.js:592",
+      "torOrt": "src/modules/chat/repository.js:705",
       "aufruf": "src/modules/chat/hooks.js:46",
       "eingabe": {
         "konversation": "M07 ↔ M14",
@@ -6397,7 +6397,7 @@
       },
       "herkunft": "DREHBUCH-14-TAGE.json#2026-11-26/mitarbeiter/19",
       "tor": "chatRepository.nachrichtBearbeiten",
-      "torOrt": "src/modules/chat/repository.js:782",
+      "torOrt": "src/modules/chat/repository.js:895",
       "aufruf": "src/modules/chat/hooks.js:56",
       "eingabe": {
         "nachricht": "privat",
@@ -6523,7 +6523,7 @@
       },
       "herkunft": "DREHBUCH-14-TAGE.json#2026-11-26/mitarbeiter/19",
       "tor": "chatRepository.nachrichtZuruecknehmen",
-      "torOrt": "src/modules/chat/repository.js:786",
+      "torOrt": "src/modules/chat/repository.js:899",
       "aufruf": "src/modules/chat/hooks.js:62",
       "eingabe": {
         "nachricht": "gruppe"
@@ -7518,7 +7518,7 @@
       },
       "herkunft": "DREHBUCH-14-TAGE.json#2026-11-26/mitarbeiter/19",
       "tor": "chatRepository.nachrichtBearbeiten",
-      "torOrt": "src/modules/chat/repository.js:782",
+      "torOrt": "src/modules/chat/repository.js:895",
       "aufruf": "src/modules/chat/hooks.js:56",
       "eingabe": {
         "nachricht": "privat",
