@@ -55,6 +55,10 @@ const TAG = arg("--tag", "2026-11-26");
 // l'heure reste réglable à part pour que rien ne soit confondu.
 const UHR = arg("--uhr", TAG);
 const SEULEMENT = (arg("--seulement", "") || "").split(",").filter(Boolean);
+// Comment le serveur a été lancé : la note DOIT le porter. Jamais
+// `preview_start` par NOM, qui lit le launch.json du checkout principal.
+const SERVEUR = arg("--serveur", "kopie.mjs servieren sur la copie figee du J0 (lauf4-dist-B5qs7fIN), empreintes relues avant de servir ; aucun preview_start, aucun Vite");
+const QUAND_MEME = arg("--quand-meme", null);
 const ECRIRE = process.argv.includes("--ecrire");
 const FICHIER = join(W, "docs/AUTOPILOT/VT2609/LAUF-4/P5-A-OUVRIR.json");
 const ETATS = "C:/Users/wilfr/JosanV10/lauf4-state";
@@ -84,6 +88,34 @@ const d = JSON.parse(readFileSync(FICHIER, "utf8"));
 let aVerifier = (d.schirme || []).filter((s) => s.ouverture && s.ouverture.hote);
 if (SEULEMENT.length) aVerifier = aVerifier.filter((s) => SEULEMENT.includes(s.id));
 console.log(`### PROUVER L OUVERTURE · ${aVerifier.length} P5 · profil ${PROFIL} · semaine du ${TAG} · horloge au ${UHR} · ${BASE}\n`);
+
+// ------------------------------------------------------------
+//  AVANT TOUTE MESURE : DATER LE PAQUET QUE CE SERVEUR SERT.
+//
+//  Le vérificateur d'avant-fonte classe NON VÉRIFIABLE toute preuve dont la
+//  note ne porte pas comment le serveur a été lancé ET le marqueur relevé
+//  AVANT la mesure, avec son compte. Ce n'est pas une formalité : le piège du
+//  13.10 a servi l'app de l'arbre principal (4fb68befc, 2 082 commits de
+//  retard) à une fenêtre qui croyait mesurer la sienne. Une mesure sur un
+//  paquet non daté ne prouve rien, donc on refuse de la faire.
+//
+//  `--serveur` dit comment le serveur a été lancé, et la note le porte. Aucun
+//  `preview_start` par NOM : il lit le launch.json du checkout principal.
+// ------------------------------------------------------------
+const { datierLeServi } = await import("./paquet-servi.mjs");
+const paquet = await datierLeServi(BASE);
+console.log(`-- le paquet servi, relevé AVANT de mesurer --`);
+if (paquet.grund) { console.error("  ✗ " + paquet.grund); process.exit(1); }
+console.log(`   entree ${paquet.entree} · ${paquet.fichiers.length} fichiers lus, ${Math.round(paquet.octets / 1024)} Ko`);
+console.log(`   marqueurs vus ${paquet.vus.length}/${paquet.marqueurs.length}${paquet.vus.length ? " : " + paquet.vus.join(", ") : ""}`);
+console.log(`   ${paquet.verdict}`);
+console.log(`   serveur : ${SERVEUR}\n`);
+if (!paquet.ok && !QUAND_MEME) {
+  console.error("REFUS : le paquet servi ne porte aucun marqueur de cet arbre. Une preuve faite ici serait classee NON VERIFIABLE.");
+  console.error("Lance le serveur sur TON arbre (kopie.mjs servieren --kopie <copie figee>, ou Vite par URL dans ton arbre — jamais preview_start par NOM),");
+  console.error("ou passe --quand-meme \"<motif>\" si tu mesures sciemment un autre paquet, et le motif voyagera avec la preuve.");
+  process.exit(1);
+}
 
 /** Les ancres propres du panneau presentes dans la page, en un aller-retour. */
 const siennes = (page, liste) => page.evaluate((l) => {
@@ -234,6 +266,19 @@ try {
   if (nav) await nav.close();
   console.log("\nBILAN : " + JSON.stringify(compte));
   const mes = (d.schirme || []).filter((s) => s.ouverture && s.ouverture.mesuree_a_l_ecran).length;
-  d.porte_3 = { ...(d.porte_3 || {}), mesurees_a_l_ecran: mes, verifie_le: new Date().toISOString().slice(0, 10), verifie_sur: BASE, profil_du_verificateur: PROFIL, semaine_du_verificateur: TAG, horloge_du_verificateur: UHR };
+  // LA PREUVE PORTE SA PROVENANCE, sinon elle est NON VERIFIABLE : comment le
+  // serveur a ete lance, et le marqueur releve AVANT la mesure avec son compte.
+  d.porte_3 = {
+    ...(d.porte_3 || {}), mesurees_a_l_ecran: mes, verifie_le: new Date().toISOString().slice(0, 10), verifie_sur: BASE,
+    profil_du_verificateur: PROFIL, semaine_du_verificateur: TAG, horloge_du_verificateur: UHR,
+    paquet_servi: paquet ? {
+      serveur_lance_comment: SERVEUR,
+      entree: paquet.entree,
+      marqueurs_releves_avant_la_mesure: { vus: paquet.vus, sur: paquet.marqueurs.length, manquants: paquet.manquants },
+      fichiers_lus: paquet.fichiers.length, octets_lus: paquet.octets,
+      verdict: paquet.verdict, releve_le: paquet.releve_le,
+      mesure_quand_meme: QUAND_MEME || null,
+    } : null,
+  };
   if (ECRIRE) { writeFileSync(FICHIER, JSON.stringify(d, null, 1) + "\n", "utf8"); console.log("P5-A-OUVRIR.json reecrit · ouvertures PROUVEES : " + mes); }
 }

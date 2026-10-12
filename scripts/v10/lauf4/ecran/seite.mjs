@@ -43,12 +43,36 @@ export function ankerResolution(datei = join(RACINE, "docs", "AUTOPILOT", "VT260
   return RESOLUTION;
 }
 
-/** Le sélecteur CSS d'une ancre (ou d'un sélecteur déjà écrit), résolution comprise. */
+/**
+ * Le sélecteur CSS d'une ancre (ou d'un sélecteur déjà écrit), résolution
+ * comprise.
+ *
+ * QUATRE ÉCRITURES, PAS TROIS. `selektorVon` (la maison) cherche sous
+ * `data-anker`, `data-testid` et `id`. Mais l'app pose aussi `data-geste` sur
+ * des boutons réels : le bouton générique `dossier.geste` de
+ * `DossierSchirm.jsx` s'y désambigue, et `FgVorschlaege.jsx` en pose aussi.
+ * Découverte du lot K16V, décision de la coordination du 13.10 : le juge et le
+ * joueur apprennent cette forme, parce qu'une ancre que l'APP POSE elle-même
+ * et que l'exécuteur ignore fabrique des « sans ancre » FAUX.
+ *
+ * On l'ajoute ICI plutôt que dans `selektorVon` : cette fonction appartient au
+ * lot des sondes de la maison (`scripts/v10/schirm/proben/_hauswahl.mjs`), et
+ * ce lot n'écrit pas chez les autres. Aucun fichier de `src/` n'est touché :
+ * l'app pose déjà l'attribut, c'est l'exécuteur qui ne le lisait pas.
+ */
 export function ankerSelektor(anker, resolution = ankerResolution()) {
   const a = String(anker || "").trim();
   if (!a) throw new Error("ancre vide");
   const echte = resolution && Array.isArray(resolution[a]) && resolution[a].length ? resolution[a] : [a];
-  return echte.map((x) => selektorVon(x)).join(",");
+  return echte.map((x) => mitGeste(selektorVon(x), x)).join(",");
+}
+
+/** `data-geste` ajouté à la liste des écritures, pour une ancre nommée. */
+function mitGeste(selektor, cible) {
+  const c = String(cible);
+  // un sélecteur déjà écrit (`.btn-prim`, `[data-x]`) n'est pas une ancre
+  if (selektor === c) return selektor;
+  return `${selektor},[data-geste="${c.replace(/"/g, '\\"')}"]`;
 }
 
 // ------------------------------------------------------------
