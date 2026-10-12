@@ -41,7 +41,17 @@
    "quelle": "deckung",
    "herkunft": "releve/mitarbeiter.json#menue/heute/verweigert",
    "tor": "nichtkonformitaetenRepository.erfassen",
-   "eingabe": {},
+   "eingabe": {
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "state:nichtkonformitaeten"
+     },
+     "hinweis": "la porte écrit la clef « state:nichtkonformitaeten » du magasin (lib/audit/nichtkonformitaeten.js (KEY)) : l'essai la vise, et la base doit refuser"
+    }
+   },
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Nur-Lese-Modus: nichts wird geschrieben. (src/modules/audit/components/MaAbweichungMelden.jsx:94-95 et :151 : bouton d'envoi inerte quand nurLesen est vrai)"
@@ -53,7 +63,17 @@
    "kontrollen": [
     "WRONG ACTOR"
    ],
-   "text": "Mitarbeiter essaie nichtkonformitaetenRepository.erfassen depuis « Heute » : refusé."
+   "text": "Mitarbeiter essaie nichtkonformitaetenRepository.erfassen depuis « Heute » : refusé.",
+   "rezept": {
+    "anker": [
+     "ma.abweichung.senden"
+    ],
+    "schirm": "ma:heute",
+    "quelle": "ancre relevee a la main dans le code ou l inventaire ; l ecran de depart est celui que deckt nomme (ancre d action posee par K7)",
+    "ankerVorschlag": [
+     "ma.abweichung.senden"
+    ]
+   }
   },
   {
    "id": "2026-12-13|k10-verwaltung-schulungen#deckung",
@@ -237,7 +257,17 @@
    "quelle": "deckung",
    "herkunft": "releve/mitarbeiter.json#menue/antr/verweigert",
    "tor": "kraftstoffRepository.einreichen",
-   "eingabe": {},
+   "eingabe": {
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "state:fuelreq"
+     },
+     "hinweis": "la porte écrit la clef « state:fuelreq » du magasin (kraftstoff/repository.js (FUELREQ_KEY)) : l'essai la vise, et la base doit refuser"
+    }
+   },
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Kraftstoff-Anfrage ohne Mitarbeiter, es gibt niemanden, an den ausgezahlt wird (src/modules/kraftstoff/repository.js:535) ; la liste fermée des motifs hors planning et « Sonstiges » exigent un mot (motivFehler :550-551)"
@@ -249,7 +279,17 @@
    "kontrollen": [
     "WRONG ACTOR"
    ],
-   "text": "Mitarbeiter essaie kraftstoffRepository.einreichen depuis « Anträge » : refusé."
+   "text": "Mitarbeiter essaie kraftstoffRepository.einreichen depuis « Anträge » : refusé.",
+   "rezept": {
+    "anker": [
+     "mitarbeiter-kraftstoff-anfrage"
+    ],
+    "schirm": "ma:antr",
+    "quelle": "fiche BE|mitarbeiter|mitarbeiter-kraftstoff-anfrage de src/diagnose/seiten-abdeckung.json ; l ecran de depart est celui que deckt nomme (ancre d action posee par K7)",
+    "ankerVorschlag": [
+     "mitarbeiter-kraftstoff-anfrage"
+    ]
+   }
   },
   {
    "id": "2026-12-13|k10-unterkunft-dokumentation#deckung",
@@ -417,7 +457,11 @@
    "kontrollen": [
     "WRONG ACTOR"
    ],
-   "text": "Materialwirtschaft essaie dateienRepository.statusEntfernen depuis « Datencenter » : refusé."
+   "text": "Materialwirtschaft essaie dateienRepository.statusEntfernen depuis « Datencenter » : refusé.",
+   "ecran": {
+    "spielbar": false,
+    "motif": "le retrait d un statut de fichier n a pas d ancre : appele depuis DatencenterView.jsx, dont aucune balise d action n est balisee pour ce geste"
+   }
   },
   {
    "id": "2026-12-13|k10-einsatzleiter-quartal#deckung",
@@ -545,7 +589,17 @@
    "quelle": "deckung",
    "herkunft": "releve/kraftstoff.json#menue/fzzuord/verweigert",
    "tor": "fuhrparkRepository.zuordnungPeriodeSpeichern",
-   "eingabe": {},
+   "eingabe": {
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "state:fuhrpark"
+     },
+     "hinweis": "la porte écrit la clef « state:fuhrpark » du magasin (fuhrpark/repository.js:158) : l'essai la vise, et la base doit refuser"
+    }
+   },
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Keine Berechtigung: Rolle „Kraftstoff“ darf im Bereich „Fuhrpark“ nicht schreiben"
@@ -557,7 +611,17 @@
    "kontrollen": [
     "WRONG ACTOR"
    ],
-   "text": "Kraftstoff essaie fuhrparkRepository.zuordnungPeriodeSpeichern depuis « Auto ↔ Mitarbeiter » : refusé."
+   "text": "Kraftstoff essaie fuhrparkRepository.zuordnungPeriodeSpeichern depuis « Auto ↔ Mitarbeiter » : refusé.",
+   "rezept": {
+    "anker": [
+     "fuhrpark-zuordnen-periode"
+    ],
+    "schirm": "fzzuord",
+    "quelle": "fiche BE|fuhrpark|fuhrpark-zuordnen-periode de src/diagnose/seiten-abdeckung.json ; l ecran de depart est celui que deckt nomme (ancre d action posee par K7)",
+    "ankerVorschlag": [
+     "fuhrpark-zuordnen-periode"
+    ]
+   }
   },
   {
    "id": "2026-12-13|k10-einsatzleiter-fzfahrten#deckung",
