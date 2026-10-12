@@ -1,0 +1,138 @@
+{
+ "tor": "dossierRepository.anlegen",
+ "herkunft": "src/diagnose/gate-sweep.json#dossierRepository.anlegen (src/modules/smart/dossierRepository.js:108)",
+ "gestenSansRecette": 6,
+ "eingabeKeysFrequence": {
+  "fakt": 6,
+  "profil": 6,
+  "wer": 6,
+  "rolle": 6,
+  "woche": 6,
+  "jetzt": 6,
+  "_zweitesOnglet": 1
+ },
+ "schirmHints": [
+  "master: Lage › Verbunden › le dossier s'ouvre sur le fait",
+  "master: verlauf",
+  "master: glocke",
+  "mitarbeiter: Lage › Verbunden › le dossier s'ouvre sur le fait"
+ ],
+ "exemplePassage": {
+  "id": "2026-11-28|master|passage|dossierRepository.anlegen#kontrolle",
+  "akteur": {
+   "profil": "master",
+   "konto": "p-rolle-master"
+  },
+  "eingabe": {
+   "fakt": {
+    "id": "beleg_fehlt:VT2609-B04",
+    "regel": "beleg_fehlt",
+    "text": "Tankbeleg fehlt",
+    "ursache": "Zur Betankung wurde kein Beleg nachgereicht.",
+    "schwere": "orange",
+    "besitzer": "kraftstoff",
+    "baustelle": "VT2609-B04 Saarbrücken",
+    "ziel": "fuel",
+    "anzahl": 1
+   },
+   "profil": "master",
+   "wer": "Wilfrid Nya",
+   "rolle": "master",
+   "woche": "2026-11-23",
+   "jetzt": "2026-11-28T10:00:00.000Z"
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Wilfrid Nya : un dossier de décision (state:dossiers) sur un fait de la file (ici « Tankbeleg fehlt » de VT2609-B04), au stand « offen » (dossierRepository.anlegen), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-28|master|passage|dossierRepository.anlegen#kontrolle",
+   "profil": "master",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "fakt",
+    "profil",
+    "wer",
+    "rolle",
+    "woche",
+    "jetzt"
+   ]
+  },
+  {
+   "id": "2026-11-28|mitarbeiter|falscher-akteur|dossierRepository.anlegen#kontrolle",
+   "profil": "mitarbeiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "fakt",
+    "profil",
+    "wer",
+    "rolle",
+    "woche",
+    "jetzt"
+   ]
+  },
+  {
+   "id": "2026-11-28|master|veraltet|dossierRepository.anlegen#kontrolle",
+   "profil": "master",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "fakt",
+    "profil",
+    "wer",
+    "rolle",
+    "woche",
+    "jetzt",
+    "_zweitesOnglet"
+   ]
+  },
+  {
+   "id": "2026-11-28|master|recht-entzogen|dossierRepository.anlegen#kontrolle",
+   "profil": "master",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "fakt",
+    "profil",
+    "wer",
+    "rolle",
+    "woche",
+    "jetzt"
+   ]
+  },
+  {
+   "id": "2026-11-28|master|ohne-r2|dossierRepository.anlegen#kontrolle",
+   "profil": "master",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "fakt",
+    "profil",
+    "wer",
+    "rolle",
+    "woche",
+    "jetzt"
+   ]
+  },
+  {
+   "id": "2026-12-04|master|ohne-m2|dossierRepository.anlegen#kontrolle",
+   "profil": "master",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "fakt",
+    "profil",
+    "wer",
+    "rolle",
+    "woche",
+    "jetzt"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [],
+ "registre": []
+}
