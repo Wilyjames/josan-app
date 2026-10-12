@@ -1,35 +1,64 @@
 # LE COMPTE VIVANT DU SOMBRE ET DU RESPONSIVE (M3, le juge)
 
-Ordre de Wilfrid, 12.10 : « corrige les tous, que rien ne reste ». M6 corrige `styles.js`, M4 `src/modules/**`, K14 `src/legacy/App.jsx`. Je juge, et ce fichier est le thermomètre. Une ligne par vague, la plus récente en haut.
-
-**Ce que le juge sait faire, et ce qu'il ne sait pas.** Il résout la cascade de `src/styles.js` hors ligne, avec l'instrument que M6 a versé au socle, et rend trois verdicts jamais un oui ou un non : **CORRIGE** (la valeur a changé *et* la même règle gagne, donc la règle a été réécrite là où elle était fausse), **RECOUVERT** (la valeur a changé mais un autre sélecteur gagne : l'ancienne valeur vit encore là où le nouveau ne matche pas, c'est un pansement et il repart à l'écrivain), **TOUJOURS_PRESENT** (rien n'a bougé, la correction a manqué sa cible). Il ne voit **pas** une faute de mise en page : celle-là demande un build frais, et je le dis au lieu de la compter verte.
+Ordre de Wilfrid, 12.10 : « corrige les tous, que rien ne reste ». M6 corrige `styles.js`, M4 `src/modules/**`, K14 `src/legacy/App.jsx`. Je juge, et ce fichier est le thermomètre. La vague la plus récente en haut.
 
 ---
 
-## Vague 1 à 3 de M6 · ancre `2a137d028` · jugée le 12.10
+## Vague 4 · tête `0c2074274` · jugée avec l'outil de M6
 
-**Reste 160 défauts sur 188 · 22 corrigés mesurés · 2 à refaire · 85 en attente d'un autre moyen.**
+**Reste 14 groupes de contraste à corriger sur 184 · 69 n'ont plus rien à corriger · 101 attendent le build frais.**
 
-| verdict | nombre | ce que cela veut dire |
-|---|---|---|
-| **CORRIGE** | **22** | la règle réécrite là où elle était fausse. `div.sec-sub` (#5F656F → #9AA4B2), `div.antrag-d` (#28384B → #A4AFBE), `span.wm-d`, `span.wm-n`, `button.linkbtn.del` (#A2332F → #E39A96) |
-| **RECOUVERT** | **2** | `span.wm-slot-t`, aux deux thèmes : la valeur change mais un autre sélecteur gagne. Pansement, retour à M6 |
-| **TOUJOURS_PRESENT** | **75** | la couleur n'a pas bougé. Les plus graves : `div.psa-fn` (J0 1,06), `div.gf-kachel-haupt` (1,15), `td.r.tnum.st-rot` (2,32), `span.datum-anzeige` (2,64), `span.lnp-hinweis` (2,72), `button.linkbtn` (4,45, plusieurs fois) |
-| **NON_JUGEABLE** | **85** | la cascade ne rend rien ni avant ni après : la couleur est héritée, ou mon chemin DOM est trop court. **Ce ne sont pas des défauts qui restent**, et ils ne repartent pas à l'écrivain : ils demandent un build frais ou un examen à la main |
+| | groupes | occurrences | |
+|---|---|---|---|
+| **SOUS LE SEUIL** | **14** | **158** | les vrais défauts qui restent, couleur et fond résolus |
+| **AU-DESSUS DU SEUIL** | 69 | 718 | plus rien à corriger |
+| **PAS PU ÉTABLIR** | 101 | 425 | la cascade ne conclut pas : pour le build frais |
 
-Les **37 constats INFO** (couleurs en dur) et les **51 d'un autre ordre** (écrans P5 sans adresse, 500 sur `app_state`) ne bougent pas : constats motivés, pas des défauts de thème.
+### Les 14 qui restent, avec leur fond résolu
 
-### Ce qui part à M6 de cette vague
+| occ. | sélecteur | thème | ratio | couleur sur fond |
+|---|---|---|---|---|
+| 48× | `div.psa-fn` | sombre | **1,06** | `#1A2738` sur `#1B222D` |
+| 24× | `span.td-cal-n` | clair | 2,52 | `#9AA0A8` sur `#FAFAF8` |
+| 19× | `td.r.pet` | clair | 2,87 | `#B0893C` sur `#F7F1E3` |
+| 12× | `span.lnp-hinweis` | sombre | 2,72 | `#5F656F` sur `#1B222D` |
+| 12× | `button.linkbtn` | clair | 3,75 | `#8F7434` sur `#F4EBD6` |
+| 12× | `div.gf-kachel-haupt` | sombre | **1,15** | `#1A2738` sur `#151B24` |
+| 4× | `b` | clair | 2,18 | `#45505F` sur `#0C1826` |
+| 4× | `button.linkbtn.no-print` | clair | 3,78 | `#8F7434` sur `#F1ECE2` |
 
-1. **`span.wm-slot-t` est recouvert, pas corrigé** (deux groupes). Un autre sélecteur gagne : l'ancienne valeur reste partout où il ne matche pas.
-2. **`div.psa-fn` à 1,06 et `div.gf-kachel-haupt` à 1,15 n'ont pas bougé** : tous deux restent `#1A2738` en sombre, soit du presque-noir sur fond sombre. Ce sont deux des dix-huit illisibles.
-3. **`button.linkbtn` revient plusieurs fois à 4,45 en clair**, inchangé : `#8F7434`. Il portait huit déclarations concurrentes quand je l'ai relevé.
+`div.psa-fn` et `div.gf-kachel-haupt` sont deux des dix-huit illisibles : du presque-noir sur fond sombre.
+
+### Une faute de mon juge, que son outil a révélée
+
+**Mon juge comparait la couleur, pas le contraste.** Or une correction peut porter sur le **fond** : c'est exactement ce que M6 a fait sur le quartier `.lnp-*`, où le texte était juste et le fond fautif. Mon juge voyait `color` inchangée et disait TOUJOURS_PRESENT, alors que le contraste était réparé. C'est ainsi que j'ai annoncé 75 « toujours là » quand son instruction en trouve 14.
+
+Je garde mon juge pour ce que son outil ne fait pas, et qui compte : **distinguer la règle réécrite du pansement** (`RECOUVERT`). C'est lui qui a renvoyé `span.wm-slot-t` à M6, qui l'a refait en entier et a prouvé que ses deux lignes étaient mortes. Pour le contraste, l'instruction de M6 fait foi : elle résout le fond.
+
+### Les 37 INFO et les 51 d'un autre ordre ne bougent pas
+
+Couleurs en dur (constats motivés), écrans P5 sans adresse, 500 sur `app_state`.
+
+---
+
+## Vagues 1 à 3 de M6 · ancre `2a137d028` · jugées par la cascade
+
+22 **CORRIGE** (la même règle réécrite : `div.sec-sub` #5F656F → #9AA4B2, `div.antrag-d` #28384B → #A4AFBE, `span.wm-d`, `span.wm-n`, `button.linkbtn.del`), 2 **RECOUVERT** (`span.wm-slot-t`, depuis refait en entier), le reste relu par la vague 4 ci-dessus.
+
+**`.mp-l` et `.antrag-d` en `var(--tx-body)` : c'est le travail de M6 fondu** (commit `c043c2f85`, mesuré avant/après depuis l'ancre `1b6c54fec`), pas un défaut réparé par ailleurs comme je l'avais supposé. Mon avertissement sur le paquet figé reste vrai, sa cause était fausse.
 
 ---
 
 ## Ce qui manque à la mesure, et que je ne compte pas vert
 
-- **Les 15 onglets Mitarbeiter ne sont pas mesurés.** Le compte `p-vt2609-m01` est enrôlé, mais l'auditeur rend **zéro mesure** : `ankommen` ne se pose pas, parce que le portail du salarié n'est pas la coque de bureau que cette fonction attend (`hausInDerSeite`). À reprendre avec une pose propre au portail.
-- **Chaque vue n'est mesurée que sous un seul profil**, alors que l'inventaire en donne jusqu'à quinze par vue. Un écran peut rendre autrement selon le profil.
+Limites **acceptées** de la phase D, couvertes en phase F par les vrais profils et le LESEPLAN-P5 de K9 :
+
+- **Les 15 onglets Mitarbeiter ne sont pas mesurés** : le compte `p-vt2609-m01` est enrôlé, mais l'auditeur rend zéro mesure, parce que le portail du salarié n'est pas la coque de bureau qu'`ankommen` attend.
+- **Chaque vue n'est mesurée que sous un seul profil**, alors que l'inventaire en donne jusqu'à quinze.
 - **Les 50 panneaux P5** restent sans chemin d'ouverture nommé.
-- **Mon audit mesure la copie figée du paquet du J0**, pas le code d'aujourd'hui : il dit l'état du test, pas l'état du code. C'est pourquoi le juge lit la feuille de travail et non la page.
+- **`ln-postfach.referenz-waehlen` n'est pas mesurée** : absente de l'écran, quatre onglets essayés. M6 suppose qu'elle paraît pendant une Zuordnung en cours ; c'est une hypothèse, pas une mesure, et elle attend le build frais.
+- **Mon audit mesure la copie figée du paquet du J0**, pas le code du jour : il dit l'état du test, pas l'état du code.
+
+## Le build frais
+
+Décidé le 12.10 : un build par vague de jugement, sur la tête jugée, et l'instrument hors ligne pour tout ce qu'il sait conclure. **Pas encore fait** : 5 Mo libres et onze `node` actifs au moment où j'ai regardé, les trois écrivains travaillent. [juge-les-muets.mjs](../../../../scripts/v10/lauf4/harmonie/juge-les-muets.mjs) est prêt, il exige son `--commit` et mesure les styles calculés aux deux thèmes. Il servira sur le port 4610, pour garder le 4609 avec la copie du J0 : l'état du test d'un côté, l'état du code de l'autre.
