@@ -310,9 +310,9 @@ export default function MonatsAbschluss({ monat, monatLabel, pruefung, lohnRes, 
             {darfSchliessen && !nurZustand && (
               <div className="kf-beleg-row" style={{ marginTop: 10 }}>
                 {pruefung && pruefung.bereit
-                  ? <button className="btn-prim" disabled={busy} onClick={() => schliessen(false)}>
+                  ? <button className="btn-prim" disabled={busy} data-anker="lohn-abschluss-schliessen" onClick={() => schliessen(false)}>
                     🔒 {tt("Monat schließen")}</button>
-                  : <button className="btn-ghost" disabled={busy} onClick={() => schliessen(true)}
+                  : <button className="btn-ghost" disabled={busy} data-anker="lohn-abschluss-erzwungen" onClick={() => schliessen(true)}
                     title={tt("Der Monat wird geschlossen, obwohl noch Punkte offen sind. Das wird festgehalten.")}>
                     🔒 {tt("Trotzdem schließen")}</button>}
                 {pruefung && !pruefung.bereit &&

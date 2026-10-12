@@ -86,7 +86,20 @@
           "notifications"
         ]
       },
-      "text": "L'Einsatzleitung pose la première Schicht de M16 avant son Unterweisung : le plan accepte, aucun garde ne la retient"
+      "text": "L'Einsatzleitung pose la première Schicht de M16 avant son Unterweisung : le plan accepte, aucun garde ne la retient",
+      "rezept": {
+        "familie": "planen-vor-unterweisung",
+        "schirm": "plan",
+        "schritte": [
+          {
+            "klick": "einsatzleiter-plan-schicht-supprimer"
+          }
+        ],
+        "quelle": "fiche BE|einsatzleiter|einsatzleiter-plan-schicht-supprimer de src/diagnose/seiten-abdeckung.json ; ecran : la vue que le titre de la fiche nomme ; 4 fiches pour cette porte, choisie sur le titre « Wochenplan › Kasten ; supprimer un jour de Schicht (miniature ×) »",
+        "ankerVorschlag": [
+          "einsatzleiter-plan-schicht-supprimer"
+        ]
+      }
     },
     {
       "id": "2026-12-13|verwaltung|pflichten-lesen|M16#stoerung",
@@ -292,7 +305,20 @@
           "notifications"
         ]
       },
-      "text": "Le Teamleiter pose l'Aufgabe qui manque à l'app : l'Unterweisung avant toute Schicht"
+      "text": "Le Teamleiter pose l'Aufgabe qui manque à l'app : l'Unterweisung avant toute Schicht",
+      "rezept": {
+        "familie": "aufgabe-unterweisung",
+        "schirm": "todosall",
+        "schritte": [
+          {
+            "klick": "teamleiter-aufgabe-zuweisen"
+          }
+        ],
+        "quelle": "fiche BE|teamleiter|teamleiter-aufgabe-zuweisen de src/diagnose/seiten-abdeckung.json ; ecran : la vue que le titre de la fiche nomme",
+        "ankerVorschlag": [
+          "teamleiter-aufgabe-zuweisen"
+        ]
+      }
     },
     {
       "id": "2026-12-13|verwaltung|glocke-lesen|aufgabe-M16#stoerung",
@@ -381,7 +407,7 @@
         },
         {
           "profil": "einsatzleiter",
-          "schirm": "lage",
+          "schirm": "lage › lage",
           "anker": "schale-glocke-panel",
           "wert": "Aufgabe"
         }
@@ -489,7 +515,20 @@
           "notifications"
         ]
       },
-      "text": "Rückweg : l'Einsatzleitung retire la ligne de M16 ; elle sera replanifiée le 14.12 après l'Unterweisung"
+      "text": "Rückweg : l'Einsatzleitung retire la ligne de M16 ; elle sera replanifiée le 14.12 après l'Unterweisung",
+      "rezept": {
+        "familie": "zeile-zuruecknehmen",
+        "schirm": "plan",
+        "schritte": [
+          {
+            "klick": "einsatzleiter-plan-kasten-poser"
+          }
+        ],
+        "quelle": "fiche BE|einsatzleiter|einsatzleiter-plan-kasten-poser de src/diagnose/seiten-abdeckung.json ; ecran : la vue que le titre de la fiche nomme ; 4 fiches pour cette porte, choisie sur le titre « Wochenplan › Kasten ; poser une nouvelle case de chantier »",
+        "ankerVorschlag": [
+          "einsatzleiter-plan-kasten-poser"
+        ]
+      }
     },
     {
       "id": "2026-12-13|einsatzleiter|wochenplan-lesen|B08-1512#stoerung",

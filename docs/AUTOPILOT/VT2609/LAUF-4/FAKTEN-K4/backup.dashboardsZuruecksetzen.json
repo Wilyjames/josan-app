@@ -1,0 +1,100 @@
+{
+  "backup.dashboardsZuruecksetzen": {
+    "tag": "2026-11-27",
+    "tagBeleg": "DREHBUCH-14-TAGE.md:189 : « Couverture · Diagnose (2/2) : 7 fonction(s) de l'app jouées PAR LEUR ANCRE — … ADMINISTRATOR-WERKZEUGE › Alle Dashboards zurücksetzen [master-dashboards-zuruecksetzen] … » ; le jour est le 27.11 (vendredi), en-tête DREHBUCH-14-TAGE.md:183, et il tombe dans la fenêtre (datensatz.json periode.von 2026-11-26)",
+    "akteur": "master",
+    "ansicht": "diagnose",
+    "objekt": "la remise à zéro de TOUS les tableaux opérationnels de la maison : chaque clé de STATE_KEYS repart à sa forme vide, sauf quatre gardées (state:dispoprofiles, state:lohnkonfig, state:personalakte, state:qualis) et quatre vidées en partie (material garde inventar et qrEinzelKategorien, fuhrpark garde fahrzeuge, einstellungen et versicherungen, verwaltung garde dokumentTypen, maFunktionen, psaArtikel, maDokumente et le droit à congé, finanzen garde margeZiel, matpreise, kostenmodell et reglinks). La planification, les Stammdaten, les profils Dispo et les réglages UI ne sont pas touchés. Une photo du magasin ET des tables est posée avant.",
+    "schirm": "Diagnose › ADMINISTRATOR-WERKZEUGE › Alle Dashboards zurücksetzen",
+    "anker": "master-dashboards-zuruecksetzen",
+    "funktion": ["BE|master|master-dashboards-zuruecksetzen"],
+    "eingabe": {
+      "wer": "Wilfrid Nya",
+      "grund": "Ende der Aufbauwoche: die operativen Tabellen des Probelaufs werden geleert, Planung und Stammdaten bleiben"
+    },
+    "recht": {
+      "art": "ansicht",
+      "ansicht": "diagnose",
+      "quelle": "src/lib/roles.js:222",
+      "erklaerung": "la porte n'a AUCUNE garde de droit : ni torWache (src/lib/backup.js exporte des fonctions nues, pas un repository), ni darfSchreiben, ni rolleFehler. Le droit vient de la VUE : « diagnose » est exclusif au master (roles.js:203 « CORRECTION 3 : diagnose (Cockpit System-Health) = EXCLUSIF Administrator », et l'écran n'est listé que dans master à la l.222). seiten-abdeckung.json le dit mot pour mot pour cette ancre : « la garde de rôle est côté écran, pas côté fonction »."
+    },
+    "grund": {
+      "motif": "Grund ist Pflicht",
+      "quelle": "src/lib/backup.js:992",
+      "erklaerung": "le motif est obligatoire, blancs compris (String(grund).trim()), et le refus est jeté AVANT la photo : un geste refusé ne bouge rien. L'écran le réclame aussi (DiagnoseView.jsx:741, eingabe pflicht, plus le mot ZURÜCKSETZEN)."
+    },
+    "monat": {
+      "essai": "M1 : le 04.12, après la clôture de novembre du 03.12, la remise à zéro est jouée. Elle vide state:finanzen.rechnungen, state:verwaltung.kostenPositionen, state:material.bewegungen et les autres tableaux du mois ARRÊTÉ sans jamais demander abschlussRepository.istGeschlossen — le mot « abschluss » n'apparaît dans src/lib/backup.js que dans des noms de CLÉS (l.92, l.199, l.268) et dans un commentaire (l.514), jamais en appel.",
+      "ergebnis": "ok",
+      "erwartet": "refus, ou au moins un avertissement nommé",
+      "quelle": "src/lib/backup.js:1022",
+      "eingabe": {
+        "wer": "Wilfrid Nya",
+        "grund": "Nach dem Monatsabschluss November: operative Tabellen leeren"
+      },
+      "erklaerung": "la porte n'est PAS au Gate Sweep (voir zweifel) : le code M1 est lu ici dans le code, il n'est pas repris du registre. M2 (« le tore n'écrit ni date ni mois ni montant ») serait faux : elle en EFFACE."
+    },
+    "doppel": {
+      "essai": "D1 : deux clics à la suite sur le même bouton, le même jour",
+      "ergebnis": "ok",
+      "zaehlt": "le second clic rejoue le vidage en entier et AJOUTE une seconde entrée d'audit (id « admin-reset-<Date.now()> », l.1071) : l'historique en porte deux, et une seconde cloche part chez la chefin (son id dérive de l'entrée, l.1127, donc il est neuf lui aussi). Rien n'est refusé entre la relecture de l'état et l'écriture. Ce qui est protégé, en revanche : la PHOTO — sicherungAblegen (l.1004, défini l.976) garde la plus lourde des deux, donc le second clic ne remplace pas la sauvegarde pleine par une photo du vide (« behalten: true » est écrit dans l'entrée).",
+      "quelle": "src/lib/backup.js:976"
+    },
+    "idempotenz": {
+      "verhalten": "deux faces. Les CLÉS sont remises à leur forme vide (I0 : une répétition remplace, elle n'accumule pas) ; l'AUDIT, lui, n'a pas d'identité stable (I1 : « admin-reset-<Date.now()> », l.1071) — rejouer le geste ajoute une entrée et une cloche de plus, et c'est voulu : deux remises à zéro sont deux actes.",
+      "quelle": "src/lib/backup.js:1071"
+    },
+    "cas": {
+      "essai": "S : la porte écrit clé par clé via sSet (magasin versionné), donc une collision est détectée et la mutation entière est rejouée sur l'état relu",
+      "ergebnis": "ok",
+      "motif": "Kollision: {key}",
+      "quelle": "src/supabase.js:289",
+      "reprise": "src/lib/storage.js:1505",
+      "endzustand": "le vidage reprend sur l'état frais : aucune clé ne reste à moitié écrite, et l'entrée d'audit est posée après la boucle (l.1079)"
+    },
+    "audit": {
+      "aktion": "dashboards_zurueckgesetzt",
+      "domaene": "system",
+      "quelle": "src/lib/backup.js:1095",
+      "zweiteSpur": {
+        "wo": "state:admin_reset_audit",
+        "quelle": "src/lib/backup.js:1079",
+        "erklaerung": "DEUX traces, et elles ne vivent pas au même endroit. L'entrée de state:admin_reset_audit (lue avant le vidage, l.1008, pour que l'historique des resets précédents survive) est rendue sur DiagnoseView, écran exclusif du master ; la ligne de Verlauf (domaine « system ») est celle que tout le monde peut lire. Les deux sont écrites APRÈS le vidage, sinon elles partiraient avec lui."
+      }
+    },
+    "glocke": [
+      {
+        "an": "dispo:chefin",
+        "typ": "dashboards_zurueckgesetzt",
+        "prioritaet": "hoch",
+        "titel": "Dashboards zurückgesetzt",
+        "text": "Wilfrid Nya — <grund> · <n> Bereiche",
+        "id": "reset:admin-reset-<ts>",
+        "ziel": { "view": "verlauf" },
+        "quelle": "src/lib/backup.js:1126",
+        "erklaerung": "la chefin répond de l'entreprise : elle apprend le vidage sans ouvrir DiagnoseView, qui lui est fermé (roles.js : « diagnose » absent de chefin). Envoyée APRÈS le vidage, parce que state:notifv2 est dans STATE_KEYS — une cloche posée avant serait partie avec le reste."
+      }
+    ],
+    "hin": {
+      "tor": "backup.letztesResetBackupWiederherstellen",
+      "quelle": "src/lib/backup.js:1225",
+      "begruendung": "le retour existe et il est nommé : la photo automatique posée avant le vidage (AUTO_RESET_BACKUP_KEY, l.1004) se rejoue par letztesResetBackupWiederherstellen (l.1225), qui appelle backupWiederherstellen ; l'écran en porte le bouton (DiagnoseView.jsx:802). Le retour n'est donc pas un geste inverse de cette porte-ci mais la restauration de sa propre photo."
+    },
+    "ohne": {
+      "GOOD ACTOR": {
+        "essai": "A1 bis : la signature ne porte que `wer` (un nom libre), aucun rôle. Le bon acteur n'est pas vérifié par la porte : le master joue, et la porte aurait accepté le même appel de n'importe qui.",
+        "ergebnis": "ok"
+      },
+      "WRONG ACTOR": {
+        "essai": "W1 : aucune vérification de droit avant l'écriture (ni darfSchreiben, ni rolleFehler, ni zugriffVerweigert dans src/lib/backup.js). Un mauvais acteur ne peut être essayé À L'ÉCRAN (la vue « diagnose » est fermée à tous sauf au master), mais la porte elle-même ne refuserait pas.",
+        "ergebnis": "ok"
+      },
+      "LIVE RIGHT REMOVED": {
+        "essai": "V1 : il n'y a aucune vérification de droit, donc rien qui doive rester vivant.",
+        "ergebnis": "ok"
+      }
+    },
+    "zweifel": "TROIS doutes, tous nés de la lecture du code d'aujourd'hui. ① LA PORTE N'EST PAS AU GATE SWEEP : src/diagnose/gate-sweep.json ne porte AUCUNE porte de src/lib/backup.js (0 sur 661), parce que le balayage ne relève que les repositories (scripts/v10/gardes/gate-sweep.mjs:1480, `repositoriesVon`) et que backup.js exporte des fonctions nues. Les codes écrits ici (M1, D1, I0/I1, W1, V1) sont donc les MIENS, lus dans le code, pas repris du registre — à confronter avec K12. ② LE MOIS CLOS : la porte vide des montants et des dates d'un mois arrêté sans consulter la clôture ; c'est un défaut à instruire, pas une absence d'objet. ③ LE DROIT : la seule garde est la VUE. Sa voisine adminProtokolleLoeschen a la même faiblesse, et aucune des deux ne lit la matrice d'écriture.",
+    "wache": null
+  }
+}

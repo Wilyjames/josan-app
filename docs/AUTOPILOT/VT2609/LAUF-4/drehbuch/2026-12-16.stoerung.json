@@ -67,8 +67,8 @@
       "quelle": "stoerung",
       "herkunft": "K7 stoerung S21",
       "modul": "rechte",
-      "tor": "stammdaten.rechtUmschalten",
-      "torOrt": "src/legacy/App.jsx:18004",
+      "tor": "rechte.schreibrechtSetzen",
+      "torOrt": "src/legacy/App.jsx:2404",
       "eingabe": {
         "bereich": "Kosten-Zuordnung",
         "rolle": "Statistiker",
@@ -121,7 +121,8 @@
         "spielbar": true
       },
       "ecran": {
-        "spielbar": true
+        "spielbar": false,
+        "motif": "la matrice des droits d ecriture en Stammdaten ne porte aucune ancre (aucun data-anker ne contient « recht ») ; le nom de la porte est d ailleurs un nom SIGNE le 12.10, dont la porte reste a creer"
       },
       "stoerung": {
         "id": "S21",
@@ -134,7 +135,9 @@
           "verlauf"
         ]
       },
-      "text": "Le Master retire au Statistiker le droit d'écrire la Kosten-Zuordnung, session ouverte"
+      "text": "Le Master retire au Statistiker le droit d'écrire la Kosten-Zuordnung, session ouverte",
+      "torImSweep": false,
+      "torSchreiber": "App.setStammdaten"
     },
     {
       "id": "2026-12-16|statistiker|glocke-entzogen|kosten#stoerung",
@@ -255,7 +258,13 @@
           "verlauf"
         ]
       },
-      "text": "Sans recharger, le Statistiker confirme une Zuordnung : refus de la porte"
+      "text": "Sans recharger, le Statistiker confirme une Zuordnung : refus de la porte",
+      "rezept": {
+        "familie": "zuordnung-refus",
+        "anker": [
+          "statistiker-vorschlag-entscheiden"
+        ]
+      }
     },
     {
       "id": "2026-12-16|master|verlauf-lesen|recht-kosten#stoerung",
@@ -330,8 +339,8 @@
       "quelle": "stoerung",
       "herkunft": "K7 stoerung S21",
       "modul": "rechte",
-      "tor": "stammdaten.rechteStandard",
-      "torOrt": "src/legacy/App.jsx:18007",
+      "tor": "rechte.schreibrechtZuruecksetzen",
+      "torOrt": "src/legacy/App.jsx:2404",
       "eingabe": {
         "bereich": "Kosten-Zuordnung",
         "geste": "Standard"
@@ -373,7 +382,8 @@
         "spielbar": true
       },
       "ecran": {
-        "spielbar": true
+        "spielbar": false,
+        "motif": "meme raison : aucune ancre sur la matrice des droits, et le nom est un nom signe dont la porte reste a creer"
       },
       "stoerung": {
         "id": "S21",
@@ -386,7 +396,9 @@
           "verlauf"
         ]
       },
-      "text": "Rückweg : le Master rend le droit (Standard)"
+      "text": "Rückweg : le Master rend le droit (Standard)",
+      "torImSweep": false,
+      "torSchreiber": "App.setStammdaten"
     },
     {
       "id": "2026-12-16|statistiker|glocke-erhalten|kosten#stoerung",
@@ -512,7 +524,20 @@
           "verlauf"
         ]
       },
-      "text": "Le même geste passe, et ne change rien"
+      "text": "Le même geste passe, et ne change rien",
+      "rezept": {
+        "familie": "zuordnung-wiederholt",
+        "schirm": "statzuord",
+        "schritte": [
+          {
+            "klick": "statistiker-vorschlag-entscheiden"
+          }
+        ],
+        "quelle": "fiche BE|statistiker|statistiker-vorschlag-entscheiden de src/diagnose/seiten-abdeckung.json ; ecran : la vue que le titre de la fiche nomme ; 2 fiches pour cette porte, choisie sur le titre « Kosten-Zuordnung › un Vorschlag : annehmen / manuell zuordnen / ablehnen »",
+        "ankerVorschlag": [
+          "statistiker-vorschlag-entscheiden"
+        ]
+      }
     },
     {
       "id": "2026-12-16|teamleiter|verlauf-lesen|recht-kosten#stoerung",

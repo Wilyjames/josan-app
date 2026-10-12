@@ -333,18 +333,37 @@ describe("S29(2) ③ — un Tausch déposé sans nommer la case ne tombe pas, et
 // ============================================================
 describe("S29(2) ④ — le portail du Mitarbeiter ne connaît que la semaine d'aujourd'hui", () => {
   it("une case semée trois semaines plus loin n'est offerte à personne : le <select> reste vide", async () => {
-    const spaeterMontag = new Date(montag);
+    // 12.10.2026 — `heute`/`montag` de tête de fichier sont gelés À L'IMPORT
+    // du module (commode : tout le fichier partage le même lundi). Mesuré :
+    // `revDate` (dates.js) relit "AAAA-MM-JJ" en UTC minuit, alors que
+    // `montag` pose ce même jour en minuit LOCAL (setHours) — l'écart (le
+    // décalage CEST/CET) ouvre, chaque lundi, une fenêtre d'environ deux
+    // heures après minuit heure de Berlin où `weekIndexForDate` ne retrouve
+    // plus la semaine qu'il vient lui-même de construire. Un `heute` gelé À
+    // L'IMPORT, dans une suite complète de plusieurs minutes, reporte ce
+    // risque sur toute la durée du run (le fichier peut être chargé par un
+    // worker vitest n'importe quand pendant la fenêtre, l'échec s'observant
+    // parfois bien après que l'horloge murale ait dépassé deux heures). On
+    // recalcule donc ici, à l'EXÉCUTION de ce test précis, pour que le seul
+    // risque restant soit la vraie fenêtre de deux heures — pas la durée
+    // d'une suite. Le bug lui-même (`revDate` vs `setHours`) reste latent
+    // dans dates.js/woche.js ; il n'est pas touché ici.
+    const heuteCeTest = new Date();
+    const montagCeTest = new Date(heuteCeTest);
+    montagCeTest.setHours(0, 0, 0, 0);
+    montagCeTest.setDate(montagCeTest.getDate() - ((montagCeTest.getDay() + 6) % 7));
+    const spaeterMontag = new Date(montagCeTest);
     spaeterMontag.setDate(spaeterMontag.getDate() + 21);
     const spaet = woche("P-KETTE-S29-K2-WOCHE+3", spaeterMontag);
-    const data = { weeks: [woche(TAG, montag), spaet] };
+    const data = { weeks: [woche(TAG, montagCeTest), spaet] };
     // App.jsx l.13432 : `weekIndexForDate(data, today0())` — une seule semaine.
-    const twi = weekIndexForDate(data, heute);
+    const twi = weekIndexForDate(data, heuteCeTest);
     expect(twi).toBe(0);
     // La semaine future PORTE bien la case (le semis a réussi)…
     expect(refWieDerBildschirm(spaet).length).toBe(1);
     // …mais l'homme ne la voit pas : son écran ne lui offre que la semaine 0,
     // et une semaine SANS sa case ne remplit pas le <select>.
-    const leereWoche = { ...woche(TAG, montag) };
+    const leereWoche = { ...woche(TAG, montagCeTest) };
     leereWoche.blocks = [{ ...leereWoche.blocks[0],
       pers: [{ perDay: Array(7).fill(null).map(() => ({ funktion: "SI", gemeldet: "", abgerechnet: "" })) }] }];
     expect(refWieDerBildschirm(leereWoche).length).toBe(0);

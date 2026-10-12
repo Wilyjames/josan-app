@@ -82,7 +82,20 @@
           "statistik"
         ]
       },
-      "text": "M11 signale la panne des freins de la Pritsche, après la création de la Fahrgemeinschaft B08"
+      "text": "M11 signale la panne des freins de la Pritsche, après la création de la Fahrgemeinschaft B08",
+      "rezept": {
+        "familie": "panne-melden",
+        "schirm": "fzereignis",
+        "schritte": [
+          {
+            "klick": "fuhrpark-panne-melden-ma"
+          }
+        ],
+        "quelle": "fiche BE|fuhrpark|fuhrpark-panne-melden-ma de src/diagnose/seiten-abdeckung.json ; ecran : la vue que deckt nomme ; aucune fiche sous le profil mitarbeiter, celle du profil fuhrpark est prise",
+        "ankerVorschlag": [
+          "fuhrpark-panne-melden-ma"
+        ]
+      }
     },
     {
       "id": "2026-12-12|fuhrpark|glocke-lesen|panne-KA-VT2603#stoerung",
@@ -196,7 +209,13 @@
           "statistik"
         ]
       },
-      "text": "Estimer sans chiffre est refusé"
+      "text": "Estimer sans chiffre est refusé",
+      "rezept": {
+        "familie": "panne-schaetzen-ohne-kosten",
+        "anker": [
+          "fuhrpark-panne-schaetzen"
+        ]
+      }
     },
     {
       "id": "2026-12-12|fuhrpark|panne-schaetzen|KA-VT2603#stoerung",
@@ -263,7 +282,20 @@
           "statistik"
         ]
       },
-      "text": "Le Fuhrpark estime la réparation à 180 €"
+      "text": "Le Fuhrpark estime la réparation à 180 €",
+      "rezept": {
+        "familie": "panne-schaetzen",
+        "schirm": "fzereignis",
+        "schritte": [
+          {
+            "klick": "fuhrpark-panne-schaetzen"
+          }
+        ],
+        "quelle": "fiche BE|fuhrpark|fuhrpark-panne-schaetzen de src/diagnose/seiten-abdeckung.json ; ecran : la vue que le titre de la fiche nomme ; 3 fiches pour cette porte, choisie sur le titre « Ereignisse › 💶 Kosten schätzen (cycle Panne) »",
+        "ankerVorschlag": [
+          "fuhrpark-panne-schaetzen"
+        ]
+      }
     },
     {
       "id": "2026-12-12|fuhrpark|panne-an-leitung|KA-VT2603#stoerung",
@@ -328,7 +360,20 @@
           "statistik"
         ]
       },
-      "text": "La panne remonte à la Geschäftsführung avec son estimation"
+      "text": "La panne remonte à la Geschäftsführung avec son estimation",
+      "rezept": {
+        "familie": "panne-an-leitung",
+        "schirm": "fzereignis",
+        "schritte": [
+          {
+            "klick": "fuhrpark-panne-schaetzen"
+          }
+        ],
+        "quelle": "fiche BE|fuhrpark|fuhrpark-panne-schaetzen de src/diagnose/seiten-abdeckung.json ; ecran : la vue que le titre de la fiche nomme ; 3 fiches pour cette porte, choisie sur le titre « Ereignisse › 💶 Kosten schätzen (cycle Panne) »",
+        "ankerVorschlag": [
+          "fuhrpark-panne-schaetzen"
+        ]
+      }
     },
     {
       "id": "2026-12-12|gf|glocke-lesen|panne-leitung#stoerung",
@@ -419,7 +464,8 @@
           "profil": "mitarbeiter",
           "schirm": "ma:plan",
           "anker": "plan.fg-indikator",
-          "wert": "Fahrer Sarah Collins"
+          "wert": "Fahrer Sarah Collins",
+          "konto": "p-vt2609-m11"
         }
       ],
       "kontrollen": [],

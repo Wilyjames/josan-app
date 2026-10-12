@@ -2,17 +2,17 @@
 
 Genere par scripts/v10/loi/wortlaut-abdeckung.mjs — ne pas editer a la
 main : ce fichier est un CALCUL, la source est le Wortlaut et le code.
-Compile le 2026-10-12 00:28.
+Compile le 2026-10-12 08:05.
 
 ## Le compte
 
 527 entrees marquees dans le Wortlaut, dont 5 aux numeros
 ambigus d'avant la numerotation continue (section dediee). Sur les
-autres, 514 portent au moins une preuve (citation au code
-livre, Revier a la table, dossier) ; 8 n'en portent AUCUNE : la
+autres, 517 portent au moins une preuve (citation au code
+livre, Revier a la table, dossier) ; 5 n'en portent AUCUNE : la
 premiere dette de la Campagne Zero, listee ci-dessous.
 
-Et sur ces 514, 133 ne tiennent qu'a une REVENDICATION de Revier,
+Et sur ces 517, 133 ne tiennent qu'a une REVENDICATION de Revier,
 sans une seule citation au code ni un dossier. Ce n'est pas une dette (le
 travail hors de src, clause 491, n'a pas d'autre preuve possible), mais ce
 n'est pas la meme chose qu'une preuve qu'on peut aller lire : elles ont leur
@@ -22,10 +22,7 @@ section, et la colonne "preuve" de la table le dit entree par entree.
 
 523 : LE KRAFTSTOFF A UN DOSSIER PAR MITARBEITER QUI ARCHIVE SA
 525 : LE MATÉRIEL LOUÉ SE FAIT DANS L'APP ; CHAQUE PROFIL A SON POSTFACH
-543 : LA TRANSVERSALITÉ DE CHACUNE DES 765 FONCTIONS EST VÉRIFIÉE ; LE TEST APPREND DE TOUS LES TESTS DÉJÀ FAITS ; IL
 544 : LE TEST SE CONSTRUIT ET SE JOUE SUR LE CLOUD ET SUR LA MACHINE EN MÊME TEMPS, PAR DES AGENTS SONNET ET OPUS, AU
-545 : CHAQUE PROFIL, CHACUN DE SES MODULES, TOUT SON TRAVAIL. Reçu le 11.10.2026. Les seize profils du test (master,
-546 : LE CODE D'AUJOURD'HUI FAIT FOI ; LES TESTS PASSÉS SONT DES PISTES, PAS DES ATTENDUS. Reçu le 11.10.2026. Précis
 547 : LE TEST VA AU PLUS VITE, AVEC TOUS LES AGENTS QUE LE CLOUD ET LA MACHINE PEUVENT PORTER. Reçu le 11.10.2026. Re
 548 : SONNET 5 ET OPUS 5, JAMAIS 5.5 ; ET JE SAIS CE QUE JE LANCE AVEC CHACUN. Reçu le 12.10.2026, en deux messages q
 
@@ -520,7 +517,7 @@ aller lire, et le compte ne doit pas monter en silence.
 | 348 | LE PLAN SE LIT À L'HORIZONTALE, COMME AVANT. Reçu le 02.10.2026 vers | code | — | 3 | — |
 | 349 | LA VERSION DE BUREAU AUSSI. Reçu le 02.10.2026 vers 02h55, juste | code | — | 1 | — |
 | 350 | LES NOMS DE LA DÉMONSTRATION SONT REMPLACÉS PAR DES NOMS INVENTÉS. | code | — | 2 | — |
-| 351 | LES DEUX MANQUES DU TUTORIAL SE CORRIGENT. Reçu le 02.10.2026 vers | code | — | 3 | — |
+| 351 | LES DEUX MANQUES DU TUTORIAL SE CORRIGENT. Reçu le 02.10.2026 vers | code | — | 4 | — |
 | 352 | TOUT CE QUI EST À DÉPLOYER PART EN PRODUCTION, SI TOUT EST VERT. | Revier seul | FENSTER-1 (Kette und Umschaltung) | 0 | — |
 | 353 | LE MODULE JOSAN-ASSISTENT SE REFAIT : HARMONIEUX, RAFFINÉ, LES TAILLES | code | FENSTER-4 (Josan-Assistent, Gestaltung) | 1 | — |
 | 354 | TOUT SE CORRIGE, ET CE QUI EST VERT BASCULE. Donné le 02.10.2026 vers | Revier seul | FENSTER-4 (Korrekturen, Umschaltung durch FENSTER-1) | 0 | — |
@@ -575,7 +572,7 @@ aller lire, et le compte ne doit pas monter en silence.
 | 404 | UN CLIC SUR UN KASTEN N'OUVRE QUE LE KASTEN DU JOUR CLIQUÉ, PAS LE KASTEN ENTIER AVEC LES AUTRES JOURS. | code | FENSTER-Wochenplan (Raster 399 bis 412, Umsetzung auf wp-399-402) | 1 | — |
 | 405 | LE MODE SOMBRE EST AMÉLIORÉ ET OPTIMISÉ. | Revier seul | FENSTER-Responsive (403 und 405, neu zu vergeben nach dem Verschwinden von Taeches manquantes) | 0 | — |
 | 406 | FRÜH, SPÄT ET NACHT RESTENT SUR LA MÊME LIGNE DU KASTEN : AUCUNE LIGNE SUPPLÉMENTAIRE POUR UNE SCHICHT. | code | FENSTER-Wochenplan (Raster 399 bis 412, Umsetzung auf wp-399-402) | 1 | — |
-| 407 | L'APPLICATION A UN SYSTÈME DE NAVIGATION TRÈS MODERNE, PROFESSIONNEL ET TRÈS POUSSÉ. | code | FENSTER-Reprise (Konzept Navigation, Lose N1 bis N6) | 22 | — |
+| 407 | L'APPLICATION A UN SYSTÈME DE NAVIGATION TRÈS MODERNE, PROFESSIONNEL ET TRÈS POUSSÉ. | code | FENSTER-Reprise (Konzept Navigation, Lose N1 bis N6) | 23 | — |
 | 408 | LE LN-MANAGEMENT PEUT OUVRIR L'AKTE LUI-MÊME, ET UN GUIDE LUI DIT LES | code | — | 3 | — |
 | 409 | LA VERWALTUNG INVITE LES MITARBEITER, ET LE SERVEUR L'ACCEPTE. | code | FENSTER-Wochenplan (Einladung: Edge Function admin-accounts in Produktion zu deployen) | 1 | — |
 | 410 | LA LEISTUNGSNACHWEIS-VORBEREITUNG PREND LE DERNIER ÉTAT MODIFIÉ, D'OÙ QU'IL VIENNE ; TOUT SE RECALCULE À CHAQUE | code | — | 22 | — |
@@ -684,7 +681,7 @@ aller lire, et le compte ne doit pas monter en silence.
 | 513 | LA SIGNATURE DU BAUÜBERWACHER DOIT ÊTRE LA PLUS SIMPLE POSSIBLE ; À | code | — | 6 | — |
 | 514 | LA MARQUE « GEPLANT » SUR LES LIGNES D'UN LEISTUNGSNACHWEIS NE BLOQUE | code | — | 9 | — |
 | 515 | SUPPRIMER COMPLÈTEMENT TOUTE LA PLANIFICATION DE LA KW 41 EN | code | — | 3 | — |
-| 516 | EN PRODUCTION, SUR LES VRAIES DONNÉES, IL N'Y A TOUJOURS PAS | code | — | 6 | — |
+| 516 | EN PRODUCTION, SUR LES VRAIES DONNÉES, IL N'Y A TOUJOURS PAS | code | — | 7 | — |
 | 517 | LA SEITENABDECKUNG CONTINUE, PUIS WILFRID TESTE SUR L ÉCRAN. Reçu le 08.10.2026, après 473, 497 et 500. État : | code | — | 3 | — |
 | 518 | L'ÜBERSICHT DU QUALITÄTSMANAGER ENTRE DANS L'INVENTAIRE DU | code | — | 3 | — |
 | 519 | UN MITARBEITER PORTE PLUSIEURS FONCTIONS À LA FOIS, ET SA ZUORDNUNG | code | — | 2 | — |
@@ -701,13 +698,13 @@ aller lire, et le compte ne doit pas monter en silence.
 | 536 | LA DICTÉE DE L'ASSISTANT DIT OÙ ELLE BLOQUE, ET ELLE SE RATTRAPE QUAND ELLE LE PEUT. Troisième demande sur la v | code | — | 6 | — |
 | 537 | LA CAMÉRA DU SCAN MATERIAL DIT OÙ ELLE SE LIBÈRE, COMME LA DICTÉE DEPUIS 536. Défaut repéré pendant 536 : un re | code | — | 4 | — |
 | 538 | DANS UNE RÉPONSE DE L'ASSISTANT, LE NOM D'UNE CARTE N'EST JAMAIS ÉCRASÉ PAR SA PASTILLE. Cause : `.ja-pille` en | code | — | 1 | — |
-| 539 | LE TEST D'ENTREPRISE DE QUATORZE JOURS EST RESTRUCTURÉ ET OPTIMISÉ. Reçu le 11.10.2026. Le LAUF 3 est arrêté au | code | — | 1 | — |
-| 540 | TOUT EST REJOUÉ DEUX FOIS, AU BANC ET À L'ÉCRAN, DU PREMIER AU DERNIER JOUR. Reçu le 11.10.2026. Réponse à la q | code | — | 3 | — |
-| 541 | LE GATE SWEEP ET LA SEITENABDECKUNG SE REJOUENT ENTIERS À L'ÉCRAN, PAS SEULEMENT AU BANC. Reçu le 11.10.2026. P | code | — | 1 | — |
-| 542 | LES SCÉNARIOS METTENT LA TRANSVERSALITÉ AU CENTRE, ET LE TEST SIMULE TROIS SEMAINES DE LA VIE DE L'ENTREPRISE S | code | — | 1 | — |
-| 543 | LA TRANSVERSALITÉ DE CHACUNE DES 765 FONCTIONS EST VÉRIFIÉE ; LE TEST APPREND DE TOUS LES TESTS DÉJÀ FAITS ; IL | aucune | — | 0 | — |
+| 539 | LE TEST D'ENTREPRISE DE QUATORZE JOURS EST RESTRUCTURÉ ET OPTIMISÉ. Reçu le 11.10.2026. Le LAUF 3 est arrêté au | code | — | 2 | — |
+| 540 | TOUT EST REJOUÉ DEUX FOIS, AU BANC ET À L'ÉCRAN, DU PREMIER AU DERNIER JOUR. Reçu le 11.10.2026. Réponse à la q | code | — | 21 | — |
+| 541 | LE GATE SWEEP ET LA SEITENABDECKUNG SE REJOUENT ENTIERS À L'ÉCRAN, PAS SEULEMENT AU BANC. Reçu le 11.10.2026. P | code | — | 20 | — |
+| 542 | LES SCÉNARIOS METTENT LA TRANSVERSALITÉ AU CENTRE, ET LE TEST SIMULE TROIS SEMAINES DE LA VIE DE L'ENTREPRISE S | code | — | 3 | — |
+| 543 | LA TRANSVERSALITÉ DE CHACUNE DES 765 FONCTIONS EST VÉRIFIÉE ; LE TEST APPREND DE TOUS LES TESTS DÉJÀ FAITS ; IL | code | — | 2 | — |
 | 544 | LE TEST SE CONSTRUIT ET SE JOUE SUR LE CLOUD ET SUR LA MACHINE EN MÊME TEMPS, PAR DES AGENTS SONNET ET OPUS, AU | aucune | — | 0 | — |
-| 545 | CHAQUE PROFIL, CHACUN DE SES MODULES, TOUT SON TRAVAIL. Reçu le 11.10.2026. Les seize profils du test (master, | aucune | — | 0 | — |
-| 546 | LE CODE D'AUJOURD'HUI FAIT FOI ; LES TESTS PASSÉS SONT DES PISTES, PAS DES ATTENDUS. Reçu le 11.10.2026. Précis | aucune | — | 0 | — |
+| 545 | CHAQUE PROFIL, CHACUN DE SES MODULES, TOUT SON TRAVAIL. Reçu le 11.10.2026. Les seize profils du test (master, | code | — | 2 | — |
+| 546 | LE CODE D'AUJOURD'HUI FAIT FOI ; LES TESTS PASSÉS SONT DES PISTES, PAS DES ATTENDUS. Reçu le 11.10.2026. Précis | code | — | 9 | — |
 | 547 | LE TEST VA AU PLUS VITE, AVEC TOUS LES AGENTS QUE LE CLOUD ET LA MACHINE PEUVENT PORTER. Reçu le 11.10.2026. Re | aucune | — | 0 | — |
 | 548 | SONNET 5 ET OPUS 5, JAMAIS 5.5 ; ET JE SAIS CE QUE JE LANCE AVEC CHACUN. Reçu le 12.10.2026, en deux messages q | aucune | — | 0 | — |

@@ -1,0 +1,44 @@
+{
+ "_": "Les ordres du lot K6, dérivés du plan de couverture (scripts/v10/lauf4/ordres-par-jour.mjs). Pour chaque jour, ce que la prose du Drehbuch v3 nomme et que le Drehbuch structuré ne couvre pas encore, ni au banc ni à l'écran. Un élément absent de la prose d'un jour n'y figure pas : voir DECKUNG-PLAN-LAUF-4.json pour le total, qui compte aussi ce qu'aucun jour ne nomme.",
+ "lot": "K6",
+ "fenetre": {
+  "von": "2026-12-03",
+  "bis": "2026-12-09"
+ },
+ "planDe": {
+  "dossier": "docs/AUTOPILOT/VT2609/LAUF-4/drehbuch",
+  "gesten": 3835,
+  "fehler": 0
+ },
+ "totalOrdres": 0,
+ "jours": [
+  {
+   "tag": "2026-12-03",
+   "_compte": 0
+  },
+  {
+   "tag": "2026-12-04",
+   "_compte": 0
+  },
+  {
+   "tag": "2026-12-05",
+   "_compte": 0
+  },
+  {
+   "tag": "2026-12-06",
+   "_compte": 0
+  },
+  {
+   "tag": "2026-12-07",
+   "_compte": 0
+  },
+  {
+   "tag": "2026-12-08",
+   "_compte": 0
+  },
+  {
+   "tag": "2026-12-09",
+   "_compte": 0
+  }
+ ]
+}

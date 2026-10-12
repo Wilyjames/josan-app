@@ -1,0 +1,357 @@
+// ============================================================
+//  LAUF 4 · PORTE SANS ÉCRAN CONSTRUIT (K11, sur ordre de Wilfrid, 12.10.2026 :
+//  « il ne faut pas qu'il y ait une fonctionnalité codée sans écran »).
+//
+//  Le complément inverse de TORE-AUSSER-REGISTER (un geste appelle une porte
+//  que le registre ne connaît pas) : ici, pour CHAQUE porte d'écriture du
+//  registre (et les fonctions d'écriture nues hors registre, qui échappent
+//  au balayage parce qu'il ne relève que les objets *Repository/*Tor,
+//  scripts/v10/gardes/gate-sweep.mjs:1480), on cherche dans le CODE
+//  D'AUJOURD'HUI l'appelante d'écran réelle — pas l'ancre déclarée, la
+//  preuve : le fichier et la ligne du composant qui appelle la porte, en
+//  remontant la chaîne d'appel (un hook, un autre repository) jusqu'à un
+//  composant rendu, ou jusqu'à l'épuiser.
+//
+//  LA MÉTHODE, ET SA LIMITE ÉCRITE. Pour une porte `repo.methode`, on
+//  cherche l'occurrence textuelle `repo.methode(` dans tout `src/` (hors
+//  bancs, hors le fichier qui définit la porte). Un appelant `.jsx` qui
+//  rend du JSX est la preuve ; un appelant `.js` (hook, repository qui
+//  cascade) est un INTERMÉDIAIRE : on remonte à la fonction exportée qui le
+//  contient et on cherche QUI L'APPELLE, jusqu'à 4 niveaux. Cette méthode
+//  ne lit ni les alias dynamiques ni les appels via une variable renommée à
+//  l'import ; un faux négatif se nomme comme tel (classe `tor-ohne-schirm`)
+//  plutôt que de se faire passer pour un trou vrai : à relire par un humain
+//  avant d'agir.
+//
+//  LES QUATRE CLASSES :
+//    ecran-construit              : une appelante .jsx rendue est prouvée.
+//    ecran-declare-sans-appelante : un schirm/ancre est déclaré (FAKTEN de
+//                                   kontrollen.mjs, ou l'ancre de la
+//                                   Seitenabdeckung) mais aucune appelante
+//                                   n'est prouvée dans le code.
+//    tor-ohne-schirm               : aucun schirm déclaré ET aucune
+//                                   appelante trouvée. Le constat que
+//                                   Wilfrid veut voir.
+//    hors-perimetre                : nommé à la main (HORS_PERIMETRE
+//                                   ci-dessous), avec son motif — jamais
+//                                   déduit automatiquement.
+//
+//  Lecture seule : ce script n'écrit QUE son propre rapport, ne touche à
+//  aucun fichier de l'app, aucune base, aucun réseau.
+//
+//  Usage : node scripts/v10/lauf4/schirm-deckung-tore.mjs
+//  Écrit docs/AUTOPILOT/VT2609/LAUF-4/SCHIRM-DECKUNG-TORE.jsonl (une ligne
+//  par porte) et SCHIRM-DECKUNG-TORE.md (la synthèse).
+// ============================================================
+import { readFileSync, readdirSync, statSync, writeFileSync, existsSync, unlinkSync } from "node:fs";
+import { join, dirname, resolve, relative } from "node:path";
+import { fileURLToPath, pathToFileURL } from "node:url";
+import { RACINE } from "./geste-schema.mjs";
+
+const SRC = join(RACINE, "src");
+const LAUF4 = join(RACINE, "docs", "AUTOPILOT", "VT2609", "LAUF-4");
+const r = (p) => JSON.parse(readFileSync(p, "utf8"));
+
+// ---- 1. l'index du code : chaque fichier .js/.jsx sous src/, hors bancs ----
+function fichiersSrc() {
+  const aus = [];
+  const marche = (d) => {
+    for (const e of readdirSync(join(SRC, d)).sort()) {
+      const rel = d ? `${d}/${e}` : e;
+      if (e === "__tests__" || e === "node_modules" || e.startsWith(".")) continue;
+      const abs = join(SRC, rel);
+      if (statSync(abs).isDirectory()) marche(rel);
+      else if (/\.(js|jsx)$/.test(e) && !/\.test\.(js|jsx)$/.test(e)) aus.push("src/" + rel);
+    }
+  };
+  marche("");
+  return aus;
+}
+const FICHIERS = fichiersSrc();
+const CODE = new Map(FICHIERS.map((f) => [f, readFileSync(join(RACINE, f), "utf8")]));
+/** Un fichier .jsx qui rend vraiment du JSX (balise, ou ancre) : un composant, pas un pur utilitaire. */
+const EST_COMPOSANT = new Map(FICHIERS.map((f) => [f, /\.jsx$/.test(f) && /<[A-Za-z][\w.]*[\s/>]|data-anker=/.test(CODE.get(f))]));
+
+/** Le numéro de ligne (1-based) d'un index de caractère. */
+const ligneDe = (texte, idx) => texte.slice(0, idx).split("\n").length;
+/** Échappe un nom pour l'insérer sans risque dans une RegExp (un alias mal extrait pourrait
+ *  porter un caractère spécial). */
+const regEch = (nom) => String(nom).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+/** Le nom de la fonction exportée qui contient la ligne `idx` d'un fichier : la dernière
+ *  `export (async )?function NOM(` ou `export const NOM = (…) =>` avant idx. */
+function fonctionExportanteA(fichier, idx) {
+  const texte = CODE.get(fichier);
+  // La fonction fléchée classique (`= (…) =>`), ET la convention « commande » de cette app
+  // (`export const X = befehlDefinieren("X", {…})` : src/modules/bestaetigung/befehle.js
+  // notamment) — une fabrique quelconque appelée juste après le `=`.
+  const re = /^export\s+(?:async\s+)?function\s+(\w+)\s*\(|^export\s+const\s+(\w+)\s*=\s*(?:async\s*)?\(|^export\s+const\s+(\w+)\s*=\s*\w+\(/gm;
+  let dernier = null, m;
+  while ((m = re.exec(texte))) { if (m.index > idx) break; dernier = { nom: m[1] || m[2] || m[3], index: m.index }; }
+  return dernier;
+}
+
+/** Les occurrences `nomExporte(` ou de son ALIAS d'import résolu (`import { nomExporte as
+ *  Alias } from "…"`, la même panne que pour un repository : src/modules/bestaetigung/
+ *  hooks.js importe `wocheBestaetigen as wocheBefehl`). Sans `cheminDefAbs` (fonction de
+ *  premier niveau sans fichier connu), se rabat sur la recherche littérale seule. */
+function appelsDeFonction(nomExporte, cheminDefAbs, exclure) {
+  if (!cheminDefAbs) return appelsDe(nomExporte, exclure);
+  const aus = [];
+  for (const f of FICHIERS) {
+    if (exclure.has(f)) continue;
+    let alias = nomExporte; // par défaut, le nom littéral (un fichier qui ne l'importe pas ne matchera simplement rien).
+    for (const e of IMPORTS_PAR_FICHIER.get(f)) {
+      if (e.cible !== cheminDefAbs && e.cibleAlt !== cheminDefAbs) continue;
+      if (e.nommes.has(nomExporte)) alias = e.nommes.get(nomExporte);
+    }
+    const re = new RegExp(`\\b${regEch(alias)}\\(`, "g");
+    const texte = CODE.get(f);
+    let m;
+    while ((m = re.exec(texte))) aus.push({ fichier: f, index: m.index, ligne: ligneDe(texte, m.index) });
+  }
+  return aus;
+}
+
+/** Toutes les occurrences `motif(` dans tout le code, hors les fichiers de `exclure`. */
+function appelsDe(motif, exclure) {
+  const aus = [];
+  const re = new RegExp(motif.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\(", "g");
+  for (const f of FICHIERS) {
+    if (exclure.has(f)) continue;
+    const texte = CODE.get(f);
+    let m;
+    while ((m = re.exec(texte))) aus.push({ fichier: f, index: m.index, ligne: ligneDe(texte, m.index) });
+  }
+  return aus;
+}
+
+/** Index UNE SEULE FOIS, pour chaque fichier, ses imports relatifs résolus en chemin
+ *  absolu, avec l'alias local de chaque membre nommé (et, séparément, l'alias d'un import
+ *  par défaut). Un lookup par porte est ensuite O(1) par fichier, au lieu de reparser
+ *  chaque fichier à chaque porte (ce qui ne tenait pas dans le budget de temps). */
+const IMPORTS_PAR_FICHIER = new Map();
+for (const f of FICHIERS) {
+  const texte = CODE.get(f);
+  const dir = dirname(join(RACINE, f));
+  const entrees = [];
+  const re = /import\s+([\s\S]*?)\s+from\s+["']([^"']+)["'];?/g;
+  let m;
+  while ((m = re.exec(texte))) {
+    const spec = m[2];
+    if (!spec.startsWith(".")) continue;
+    let cible = resolve(dir, spec);
+    if (!/\.(js|jsx)$/.test(cible)) cible += ".js";
+    const bloc = m[1].trim();
+    const nommes = new Map();
+    const blocNomme = bloc.match(/\{([\s\S]*)\}/);
+    if (blocNomme) for (const part of blocNomme[1].split(",")) {
+      const mm = part.trim().match(/^(\w+)(?:\s+as\s+(\w+))?$/);
+      if (mm) nommes.set(mm[1], mm[2] || mm[1]);
+    }
+    const defaut = (bloc.match(/^(\w+)/) || [])[1] || null;
+    entrees.push({ cible, cibleAlt: cible.replace(/\.js$/, ".jsx"), nommes, defaut });
+  }
+  IMPORTS_PAR_FICHIER.set(f, entrees);
+}
+
+/** Les occurrences `alias.methode(` dans tout le code, où `alias` est RÉSOLU par import
+ *  réel (résolu une fois, voir IMPORTS_PAR_FICHIER) du fichier `cheminDefAbs` dans chaque
+ *  fichier candidat — pas supposé depuis le nom de la porte : couvre un alias à l'import
+ *  (`as MAGASIN`) que la recherche littérale manque. */
+function appelsDePorte(repoVar, methode, cheminDefAbs, exclure) {
+  const aus = [];
+  const dynCandidats = [];
+  for (const f of FICHIERS) {
+    if (exclure.has(f)) continue;
+    let alias = null;
+    for (const e of IMPORTS_PAR_FICHIER.get(f)) {
+      if (e.cible !== cheminDefAbs && e.cibleAlt !== cheminDefAbs) continue;
+      if (e.nommes.has(repoVar)) { alias = e.nommes.get(repoVar); break; }
+      if (e.defaut) { alias = e.defaut; break; }
+    }
+    if (!alias) continue;
+    const re = new RegExp(`\\b${regEch(alias)}\\.${regEch(methode)}\\(`, "g");
+    const texte = CODE.get(f);
+    let m;
+    const avant = aus.length;
+    while ((m = re.exec(texte))) aus.push({ fichier: f, index: m.index, ligne: ligneDe(texte, m.index) });
+    if (aus.length === avant) dynCandidats.push({ fichier: f, alias, texte });
+  }
+  // Ceinture et bretelles : le nom littéral `repoVar.methode(`, pour les fichiers qui
+  // réexportent le repository sous son nom d'origine sans alias détecté ci-dessus.
+  for (const a of appelsDe(`${repoVar}.${methode}`, exclure)) if (!aus.some((x) => x.fichier === a.fichier && x.ligne === a.ligne)) aus.push(a);
+  // On ajoute TOUJOURS les candidats dynamiques, même quand un appel littéral existe déjà
+  // ailleurs (souvent un semis de démo, jamais rendu) : remonteAppelants choisit lui-même le
+  // premier composant parmi toutes les pistes, littérale ou par clé.
+  // L'APPEL PAR CLÉ DYNAMIQUE (`REGISTER[nom](args)`, trouvé sur NkRegister.jsx) : la
+  // méthode n'est jamais écrite en littéral `.methode(`, elle arrive par une variable. Preuve
+  // indirecte mais réelle : le fichier accède à l'alias par crochet (`alias[`) ET cite la
+  // méthode comme chaîne littérale ailleurs dans le même fichier (un bouton, un motif).
+  for (const c of dynCandidats) {
+    if (!new RegExp(`\\b${regEch(c.alias)}\\[`).test(c.texte)) continue;
+    const reChaine = new RegExp(`["']${regEch(methode)}["']`, "g");
+    let m;
+    while ((m = reChaine.exec(c.texte))) aus.push({ fichier: c.fichier, index: m.index, ligne: ligneDe(c.texte, m.index), dynamique: true });
+  }
+  return aus;
+}
+
+/** Remonte la chaîne d'appel d'un nom de fonction/porte, jusqu'à 4 niveaux, à la
+ *  recherche d'un composant .jsx rendu. Rend { trouve, chemin } ; `chemin` est la
+ *  liste des maillons (fichier:ligne, nom de la fonction intermédiaire). */
+function remonteAppelants(motifInitial, fichierDefinition, repoVar, methode) {
+  const chemin = [];
+  const vus = new Set();
+  let motif = motifInitial;
+  let fichierDef = fichierDefinition;
+  let exclure = new Set(fichierDefinition ? [fichierDefinition] : []);
+  for (let niveau = 0; niveau < 4; niveau++) {
+    const appels = niveau === 0 && repoVar
+      ? appelsDePorte(repoVar, methode, join(RACINE, fichierDefinition), exclure)
+      : appelsDeFonction(motif, fichierDef && join(RACINE, fichierDef), exclure);
+    if (!appels.length) return { trouve: false, chemin, motifEpuise: motif };
+    // Un composant rendu : la preuve, on s'arrête là.
+    const direct = appels.find((a) => EST_COMPOSANT.get(a.fichier));
+    if (direct) { chemin.push({ fichier: direct.fichier, ligne: direct.ligne, nature: "composant", ...(direct.dynamique ? { dynamique: true } : {}) }); return { trouve: true, chemin }; }
+    // Sinon, le premier intermédiaire non encore vu : on remonte à SA fonction exportante.
+    const prochain = appels.find((a) => !vus.has(`${a.fichier}:${a.ligne}`));
+    if (!prochain) return { trouve: false, chemin, motifEpuise: motif };
+    vus.add(`${prochain.fichier}:${prochain.ligne}`);
+    const fe = fonctionExportanteA(prochain.fichier, prochain.index);
+    chemin.push({ fichier: prochain.fichier, ligne: prochain.ligne, nature: "intermediaire", via: fe && fe.nom });
+    if (!fe) return { trouve: false, chemin, motifEpuise: motif };
+    motif = fe.nom;
+    fichierDef = prochain.fichier;
+    exclure = new Set([prochain.fichier]);
+  }
+  return { trouve: false, chemin, motifEpuise: motif };
+}
+
+// ---- 2. les sources déclarées : FAKTEN (K4), Seitenabdeckung, Liens --------
+import { execFileSync } from "node:child_process";
+import { tmpdir } from "node:os";
+/** FAKTEN (schirm/anker déclarés par porte) vit sur la branche du lot K4, pas encore sur
+ *  v2-socle : lu là en lecture seule (git show), patché pour ses deux imports relatifs vers
+ *  des chemins absolus, écrit dans le dossier temporaire du système (jamais dans ce dépôt,
+ *  ce fichier n'est pas à ce lot), importé, puis effacé. */
+async function faktenLire() {
+  let texte;
+  try { texte = execFileSync("git", ["-C", RACINE, "show", "origin/lauf4-k4-kontrollen:scripts/v10/lauf4/kontrollen.mjs"], { maxBuffer: 1 << 28 }).toString(); }
+  catch { return null; }
+  texte = texte.replace('"./geste-schema.mjs"', JSON.stringify(join(RACINE, "scripts", "v10", "lauf4", "geste-schema.mjs")))
+               .replace('"../../../src/lib/roles.js"', JSON.stringify(join(RACINE, "src", "lib", "roles.js")));
+  const tmp = join(tmpdir(), `k11-lecture-k4-kontrollen-${process.pid}.mjs`);
+  writeFileSync(tmp, texte);
+  try { return (await import(pathToFileURL(tmp).href)).FAKTEN; }
+  finally { try { unlinkSync(tmp); } catch {} }
+}
+
+// ---- 3. les portes : 502 du registre + les fonctions nues hors registre ---
+const GATE_SWEEP = r(join(SRC, "diagnose", "gate-sweep.json"));
+const SEITEN = r(join(SRC, "diagnose", "seiten-abdeckung.json"));
+const LIENS_CHEMIN = [join(LAUF4, "LIENS-LAUF-4.json"), join(RACINE, "docs", "AUTOPILOT", "VT2609", "LIENS-LAUF-4.json")];
+const LIENS = (LIENS_CHEMIN.find(existsSync) && r(LIENS_CHEMIN.find(existsSync))) || { liens: [] };
+
+/** L'ancre déclarée d'une porte : FAKTEN (K4, schirm+anker relevés porte par porte) en
+ *  priorité, sinon le premier lien dont elle est l'écrivain (LIENS-LAUF-4.json, K1). */
+function ankerDeclaree(porte) {
+  const f = FAKTEN && FAKTEN[porte];
+  if (f && (f.schirm || f.anker)) return { source: "kontrollen.mjs (FAKTEN, K4)", ecran: f.schirm || null, anker: f.anker || null };
+  const viaLien = (LIENS.liens || []).find((l) => l.ecrivain && l.ecrivain.porte === porte);
+  if (viaLien) return { source: "LIENS-LAUF-4.json (K1)", ecran: (viaLien.lecteurs || [])[0] && viaLien.lecteurs[0].ecran, anker: null };
+  return null;
+}
+
+/** Les fonctions d'écriture nues (hors des objets *Repository/*Tor que le balayage relève),
+ *  listées à la main, une porte par une (clause du 12.10) : src/lib/backup.js et
+ *  src/modules/demo/global.js. ÉCRIT au sens « une primitive de stockage ou logEreignis dans
+ *  son corps, ou un appel à une autre fonction du même fichier déjà jugée ÉCRIT », vérifié
+ *  ligne par ligne avant d'entrer ici (pas déduit sans relecture : la détection automatique a
+ *  donné deux faux positifs, écartés après lecture — loeschungenNachDerPhoto, letzteBackupSpur).
+ */
+const FONCTIONS_NUES = [
+  { porte: "backup.sicherungAblegen", fichier: "src/lib/backup.js", ligne: 976 },
+  { porte: "backup.dashboardsZuruecksetzen", fichier: "src/lib/backup.js", ligne: 990 },
+  { porte: "backup.monatOeffnenSicherung", fichier: "src/lib/backup.js", ligne: 1181 },
+  { porte: "backup.letzteWiederherstellungRueckgaengig", fichier: "src/lib/backup.js", ligne: 1208 },
+  { porte: "backup.letztesResetBackupWiederherstellen", fichier: "src/lib/backup.js", ligne: 1225 },
+  { porte: "backup.adminProtokolleLoeschen", fichier: "src/lib/backup.js", ligne: 1240 },
+  { porte: "backup.backupAbgelehnt", fichier: "src/lib/backup.js", ligne: 1479 },
+  { porte: "backup.backupWiederherstellen", fichier: "src/lib/backup.js", ligne: 1531 },
+  { porte: "backup.wiederherstellungAbbruchQuittieren", fichier: "src/lib/backup.js", ligne: 1883 },
+  { porte: "global.globalDemoAktivieren", fichier: "src/modules/demo/global.js", ligne: 62 },
+  { porte: "global.globalDemoDeaktivieren", fichier: "src/modules/demo/global.js", ligne: 213 },
+  { porte: "global.demoRaumLeeren", fichier: "src/modules/demo/global.js", ligne: 465 },
+  { porte: "global.werksReset", fichier: "src/modules/demo/global.js", ligne: 506 },
+];
+
+const HORS_PERIMETRE = new Set([
+  // Aucune porte de ce balayage n'a encore été rangée ici : une porte classée
+  // tor-ohne-schirm reste visible jusqu'à ce qu'un humain la nomme ici, avec son motif,
+  // plutôt que ce script ne la fasse disparaître de sa propre initiative.
+]);
+
+function classerPorte(porte, fichierDefinition, nomAppel, repoVar, methode) {
+  const { trouve, chemin } = remonteAppelants(nomAppel, fichierDefinition, repoVar, methode);
+  if (trouve) return { classe: "ecran-construit", chemin };
+  const decl = ankerDeclaree(porte);
+  if (HORS_PERIMETRE.has(porte)) return { classe: "hors-perimetre", motif: HORS_PERIMETRE.get(porte), chemin };
+  if (decl) return { classe: "ecran-declare-sans-appelante", declaration: decl, chemin };
+  return { classe: "tor-ohne-schirm", chemin };
+}
+
+// ---- 4. l'exécution ---------------------------------------------------------
+const FAKTEN = await faktenLire();
+const lignesJsonl = [];
+const compte = { "ecran-construit": 0, "ecran-declare-sans-appelante": 0, "tor-ohne-schirm": 0, "hors-perimetre": 0 };
+
+let _i = 0;
+for (const t of (GATE_SWEEP.tore || []).filter((x) => x.schreibend)) {
+  if (++_i % 25 === 0) console.error(`… ${_i}`);
+  const [repoVar, methode] = t.porte.split(".");
+  const res = classerPorte(t.porte, t.datei, t.porte, repoVar, methode);
+  compte[res.classe]++;
+  lignesJsonl.push({ porte: t.porte, modul: t.modul, definition: `${t.datei}:${t.zeile}`, source: "gate-sweep.json", ...res });
+}
+for (const n of FONCTIONS_NUES) {
+  const nomNu = n.porte.split(".")[1];
+  // Fonction nue, pas une méthode d'objet : pas d'alias d'objet à résoudre, le nom littéral suffit.
+  const res = classerPorte(n.porte, n.fichier, nomNu, null, null);
+  compte[res.classe]++;
+  lignesJsonl.push({ porte: n.porte, modul: n.fichier.split("/").slice(-2, -1)[0], definition: `${n.fichier}:${n.ligne}`, source: "hors registre (fonction nue)", ...res });
+}
+
+lignesJsonl.sort((a, b) => (a.porte < b.porte ? -1 : 1));
+writeFileSync(join(LAUF4, "SCHIRM-DECKUNG-TORE.jsonl"), lignesJsonl.map((l) => JSON.stringify(l)).join("\n") + "\n");
+
+const md = [];
+md.push("# Porte sans écran construit (K11, 12.10.2026)");
+md.push("");
+md.push("Ordre de Wilfrid (12.10) : « il ne faut pas qu'il y ait une fonctionnalité codée sans écran ». Le complément inverse de TORE-AUSSER-REGISTER. Pour chaque porte d'écriture (502 du registre, " + FONCTIONS_NUES.length + " fonctions nues hors registre), la preuve côté code de l'appelante d'écran réelle, fichier et ligne, en remontant la chaîne d'appel jusqu'à 4 niveaux.");
+md.push("");
+const declares = lignesJsonl.filter((x) => x.classe === "ecran-declare-sans-appelante");
+const declaresDejaConnusSansEcran = declares.filter((l) => /^aucun/i.test(l.declaration.ecran || ""));
+const declaresAVerifier = declares.filter((l) => !/^aucun/i.test(l.declaration.ecran || ""));
+md.push(`| Classe | Nombre |\n|---|---|\n| ecran-construit | ${compte["ecran-construit"]} |\n| ecran-declare-sans-appelante | ${compte["ecran-declare-sans-appelante"]} (dont ${declaresDejaConnusSansEcran.length} où K4 avait déjà noté « aucun écran », ${declaresAVerifier.length} avec un schirm nommé qu'aucune appelante ne confirme ici) |\n| tor-ohne-schirm | ${compte["tor-ohne-schirm"]} |\n| hors-perimetre | ${compte["hors-perimetre"]} |`);
+md.push("");
+md.push("Méthode et sa limite : recherche textuelle de l'appel (avec résolution d'alias d'import et de l'accès par clé dynamique `objet[nom](…)`), remontée sur 4 niveaux au plus. Un faux négatif reste possible (un renommage que ces deux résolutions ne couvrent pas) ; chaque ligne porte le chemin exploré pour qu'un humain le rejoue.");
+md.push("");
+md.push("## Les tor-ohne-schirm (constat pour la vague d'après-test)");
+md.push("");
+for (const l of lignesJsonl.filter((x) => x.classe === "tor-ohne-schirm"))
+  md.push(`- \`${l.porte}\` (${l.definition}) — aucune appelante trouvée dans le code ; chemin exploré : ${(l.chemin || []).map((c) => `${c.fichier}:${c.ligne}`).join(" ← ") || "aucun appel trouvé du tout"}`);
+md.push("");
+md.push(`## Les ecran-declare-sans-appelante avec un schirm nommé (${declaresAVerifier.length}, à revérifier)`);
+md.push("");
+for (const l of declaresAVerifier)
+  md.push(`- \`${l.porte}\` (${l.definition}) — déclaré par ${l.declaration.source}, écran « ${l.declaration.ecran} »${(l.chemin || []).length ? ` ; chemin exploré, sans composant au bout : ${l.chemin.map((c) => `${c.fichier}:${c.ligne}`).join(" ← ")}` : " ; aucun appel littéral de la porte trouvé ailleurs dans le code"}`);
+md.push("");
+md.push(`## Les ecran-declare-sans-appelante déjà notés « aucun écran » par K4 (${declaresDejaConnusSansEcran.length}, confirmation indépendante)`);
+md.push("");
+for (const l of declaresDejaConnusSansEcran)
+  md.push(`- \`${l.porte}\` (${l.definition}) — ${l.declaration.ecran}`);
+writeFileSync(join(LAUF4, "SCHIRM-DECKUNG-TORE.md"), md.join("\n") + "\n");
+
+console.log(`SCHIRM-DECKUNG-TORE : ${lignesJsonl.length} portes (${(GATE_SWEEP.tore || []).filter((x) => x.schreibend).length} du registre + ${FONCTIONS_NUES.length} nues)`);
+for (const [k, v] of Object.entries(compte)) console.log(`  ${k.padEnd(30)} ${v}`);

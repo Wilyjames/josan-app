@@ -170,6 +170,40 @@ export function tageBis(ziel,jetzt=new Date()){
 // d'afficher un horodatage de trace : jamais un jour/mois sans année, jamais
 // l'heure du navigateur d'un Mitarbeiter en déplacement.
 export const BERLIN_TZ="Europe/Berlin";
+// ------------------------------------------------------------
+//  12.10.2026, LAUF 4 (relevé du lot K12 sur le rouge S29) — LE JOUR DE
+//  BERLIN D'UN INSTANT, et pourquoi il manquait.
+//
+//  La maison écrit ses jours en clair (« 2026-10-12 ») et les relit par
+//  `revDate`, qui en fait MINUIT UTC — un instant qui ne dépend pas du fuseau
+//  du lecteur, et c'est voulu : l'étalon n°252 (R11 A12, « la fin de l'Einsatz
+//  est 23:59:59 À BERLIN, jamais dans le fuseau du lecteur ») veut que
+//  l'entreprise décide, pas le navigateur. Mais minuit UTC vaut 01:00 ou 02:00
+//  à Berlin : comparer un JOUR ÉCRIT à l'INSTANT PRÉSENT se trompait donc de
+//  jour pendant les deux premières heures de chaque nuit.
+//
+//  Mesuré le 12.10 à 00:47 : `weekIndexForDate` rendait -1 et le portail du
+//  Mitarbeiter ne trouvait plus la semaine du jour (App.jsx l.13432) ; l'homme
+//  qui ouvre son plan en rentrant d'une Schicht de nuit voyait un écran sans
+//  sa semaine. Le même banc rendait vert sous TZ=UTC, où l'écart est nul.
+//
+//  La réponse n'est pas de changer `revDate` — on l'a essayé, et les bancs du
+//  n°278 et de l'étalon n°252 l'ont refusé d'une même voix : un jour nu doit
+//  rester un instant stable. La réponse est de comparer des JOURS DE BERLIN,
+//  et c'est ce que rend cette fonction, par la technique déjà éprouvée de
+//  `berlinTeile` (material/logic.js, étalon n°252) : Intl, jamais un décalage
+//  écrit à la main, parce que l'heure d'été se déplace.
+// ------------------------------------------------------------
+const BERLIN_TAG_FMT=new Intl.DateTimeFormat("en-CA",{timeZone:BERLIN_TZ,year:"numeric",month:"2-digit",day:"2-digit"});
+/** Le jour CALENDAIRE de Berlin auquel un instant appartient, « AAAA-MM-JJ ». */
+export function berlinTag(x){const d=revDate(x);if(!d||isNaN(d))return "";
+  const p={};for(const t of BERLIN_TAG_FMT.formatToParts(d))if(t.type!=="literal")p[t.type]=t.value;
+  return `${p.year}-${p.month}-${p.day}`;}
+/** Un jour de Berlin avancé de `n` jours calendaires. L'arithmétique se fait en
+ *  UTC, où aucun jour ne dure 23 ni 25 heures : seule la DATE est en jeu. */
+export function berlinTagPlus(tag,n){const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(String(tag||""));
+  if(!m)return "";const d=new Date(Date.UTC(+m[1],+m[2]-1,+m[3]+Number(n||0)));
+  return isNaN(d)?"":d.toISOString().slice(0,10);}
 export function berlinDatum(iso){const d=revDate(iso);
   return d?d.toLocaleDateString("de-DE",{timeZone:BERLIN_TZ,day:"2-digit",month:"2-digit",year:"numeric"}):"—";}
 export function berlinZeit(iso){const d=revDate(iso);

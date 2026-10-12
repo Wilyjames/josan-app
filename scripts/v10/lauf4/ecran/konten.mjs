@@ -67,16 +67,40 @@ export function stateDir({ stateDir: d = null, env = process.env } = {}) {
 export const statePfad = (dir, konto) => join(dir, `${kontoPruefen(konto)}.json`);
 
 /**
+ * L'HOMME QUE LE GESTE NOMME, quand un lecteur Mitarbeiter ne dit pas son
+ * compte. On ne choisit JAMAIS un homme au hasard : on lit celui que le geste
+ * nomme lui-même, et seulement quand il n'en nomme qu'un.
+ *   1. `eingabe.maId` (ou `mitarbeiterId`, ou `maIds` à un seul élément) ;
+ *   2. à défaut, le suffixe de l'id du geste (« …|M03 », « …|M03#v3 ») : la
+ *      convention du Drehbuch, où l'id finit par l'objet du geste.
+ * L'id doit être l'un des quinze hommes du monde VT2609 ; sinon, rien n'est
+ * rendu, et le lecteur reste une faute. La preuve porte le compte qui a lu
+ * (`gelesen[].konto`) : une lecture déduite se relit, elle ne se cache pas.
+ */
+export function maAusGeste(geste) {
+  const e = (geste && geste.eingabe) || {};
+  const einer = Array.isArray(e.maIds) && e.maIds.length === 1 ? e.maIds[0] : null;
+  const aus = [e.maId, e.mitarbeiterId, einer].find((x) => typeof x === "string" && /^m\d{2}$/i.test(x.trim()));
+  const roh = aus || (/\|M(\d{2})(?:#|$)/.exec(String((geste && geste.id) || "")) || [])[1];
+  if (!roh) return null;
+  const konto = `p-vt2609-${String(roh).toLowerCase().replace(/^m?/, "m")}`;
+  return MITARBEITER_KONTEN.includes(konto) ? konto : null;
+}
+
+/**
  * Le compte qui lit, pour un lecteur de `lesen` : le sien s'il le nomme, celui
- * de l'acteur si c'est le même profil, sinon le compte du profil de bureau.
- * Un lecteur Mitarbeiter sans compte nommé est une faute : on ne choisit pas
- * un homme au hasard.
+ * de l'acteur si c'est le même profil, l'homme que le geste nomme (ci-dessus),
+ * sinon le compte du profil de bureau.
  */
 export function kontoFuerLeser(leser, geste) {
   if (leser && leser.konto) return kontoPruefen(leser.konto);
   const akteur = (geste && geste.akteur) || {};
   if (leser && leser.profil === akteur.profil && akteur.konto) return kontoPruefen(akteur.konto);
-  if (leser && leser.profil === "mitarbeiter") throw new Error("lecteur mitarbeiter sans konto : le geste doit nommer le compte de l'homme qui lit");
+  if (leser && leser.profil === "mitarbeiter") {
+    const k = maAusGeste(geste);
+    if (k) return k;
+    throw new Error("lecteur mitarbeiter sans konto : le geste doit nommer le compte de l'homme qui lit (eingabe.maId, ou l'id du geste « …|M03 »)");
+  }
   const k = leser && PROFIL_KONTO[leser.profil];
   if (!k) throw new Error(`profil de lecteur sans compte connu : ${leser && leser.profil}`);
   return k;

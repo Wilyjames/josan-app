@@ -8,7 +8,7 @@ import { queryClient } from "../../data/queryClient.js";
 import { aufSchreiben } from "../../lib/storage.js";
 import { datencenterRepository, DATENCENTER_QK } from "./repository.js";
 import { sammleDokumente, sortiereDokumente, filtereDokumente, zaehleNachKategorie, wendeOverlayAn,
-  nurMeineKategorien, bearbBilanz, datencenterBadge } from "./logic.js";
+  nurMeineKategorien, nurSichtbareKategorien, bearbBilanz, datencenterBadge } from "./logic.js";
 
 export const QUELLEN_QK = ["datencenter", "quellen"];
 
@@ -119,9 +119,14 @@ export function useDatencenter(weeks, { drole = "" } = {}) {
       : aktive),
     [aktive, roh, einst.dokumente, papierkorb, statusQ.data]
   );
-  const meine = useMemo(() => (nurMeine ? nurMeineKategorien(alle, drole) : alle), [alle, nurMeine, drole]);
+  // n°468 : « Ganzes Haus » élargit la vue, il ne donne pas un droit. Le voile
+  // de la santé et de la paie (`nurSichtbareKategorien`) tient des deux côtés.
+  const meine = useMemo(
+    () => (nurMeine ? nurMeineKategorien(alle, drole) : nurSichtbareKategorien(alle, drole)),
+    [alle, nurMeine, drole]);
   const meineAktive = useMemo(
-    () => (nurMeine ? nurMeineKategorien(aktive, drole) : aktive), [aktive, nurMeine, drole]);
+    () => (nurMeine ? nurMeineKategorien(aktive, drole) : nurSichtbareKategorien(aktive, drole)),
+    [aktive, nurMeine, drole]);
   const zahlen = useMemo(() => bearbBilanz(meineAktive), [meineAktive]);
   const imPapierkorb = useMemo(
     () => wendeOverlayAn(roh, einst.dokumente || {}, { papierkorb: true }).length,

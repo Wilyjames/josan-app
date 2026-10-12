@@ -39,7 +39,7 @@
 //  Le banc reste comme garde-fou : si un jour `aktionenFuer` s'assouplit, ou
 //  si un producteur se met à poser `gelesen_am`, c'est ICI que ça rougit.
 // ============================================================
-import { describe, it, expect, beforeEach } from "vitest";
+import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 import { MEM, setDemo } from "../../../lib/storage.js";
 import { _kvBackend, _resetDemo } from "../repository.js";
 import { aktionenFuer, gruppiere, istOffen } from "../logic.js";
@@ -52,6 +52,27 @@ beforeEach(() => {
   setDemo(false); // le chemin KV — celui qui tourne en production
   _resetDemo && _resetDemo();
 });
+
+// 12.10.2026 — L'HORLOGE REVIENT TOUJOURS AU VRAI, même si un témoin a
+// échoué au milieu : un banc qui laisse `Date` faussé derrière lui fait
+// mentir les suivants.
+afterEach(() => { vi.useRealTimers(); });
+
+// Ce banc date DEUX lectures du même objet et exige qu'elles diffèrent. Sous
+// la charge de la suite complète, les deux tombaient dans la MÊME
+// milliseconde (R17, rouge du 12.10) : la mesure supposait qu'une
+// milliseconde sépare toujours deux actes, ce que rien ne promet. On POSE donc
+// l'heure de chaque lecture, au lieu d'espérer que l'horloge avance.
+//
+// Seul `Date` est faussé (`toFake`) : `setTimeout` et les promesses restent
+// réels, sinon les portes du magasin (`sSeriell`) attendraient un tick que
+// personne n'avancerait. Ce qui est prouvé ne change pas d'un cheveu — la
+// relecture REDATE, elle ne recopie pas — et c'est désormais prouvé sur deux
+// instants NOMMÉS, pas sur deux hasards d'horloge.
+const uhrPosieren = (iso) => {
+  vi.useFakeTimers({ toFake: ["Date"] });
+  vi.setSystemTime(new Date(iso));
+};
 
 const holen = async (id) => (await _kvBackend.list(WHO)).find((n) => n && n.id === id) || null;
 const hatSnooze = (n) => aktionenFuer(n).some((a) => a.kind === "snooze");
@@ -68,6 +89,7 @@ describe("R17 · rejeu FONCTIONNEL — le snooze réveille-t-il vraiment ?", () 
     expect(neuf.gelesen_am, "à l'émission, rien n'est lu").toBeFalsy();
     expect(hatSnooze(neuf), "non lue : le bouton « Erinnerung » est là").toBe(true);
 
+    uhrPosieren("2026-09-03T10:00:00.000Z");
     await _kvBackend.markGelesen(WHO, "r17n-1");
     const lue = await holen("r17n-1");
     expect(lue.gelesen_am, "la cloche a posé la date").toBeTruthy();
@@ -82,10 +104,13 @@ describe("R17 · rejeu FONCTIONNEL — le snooze réveille-t-il vraiment ?", () 
     // …et la lecture suivante se repose : `_setStatusErstmals` teste `!neu[k]`,
     // donc le `null` du snooze (falsy) est bien réécrit. Un futur passage à
     // `!(k in neu)` tuerait le snooze en silence : ce témoin l'attrape.
+    uhrPosieren("2026-09-03T10:00:01.000Z"); // une seconde plus tard, dite
     await _kvBackend.markGelesen(WHO, "r17n-1");
     const relue = await holen("r17n-1");
     expect(relue.gelesen_am, "la relecture se date de nouveau").toBeTruthy();
     expect(relue.gelesen_am).not.toBe(lue.gelesen_am);
+    expect(relue.gelesen_am > lue.gelesen_am,
+      "et elle se date APRÈS : une recopie rendrait la même date").toBe(true);
   });
 
   it("SAIN — la Frist est réellement repoussée par le même geste", async () => {
