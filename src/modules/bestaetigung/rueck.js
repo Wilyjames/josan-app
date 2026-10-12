@@ -45,7 +45,8 @@ export function unbestaetigteZeilen(week, statusMap, { waState = {}, erinnerunge
     // quand il devait etre plein — le mecanisme rendait invisible la population
     // pour laquelle il existe.
     if (!e.wirk.zaehlt && !e.unbestaetigt) continue;
-    const st = (statusMap.get(e.id) || { st: "offen" }).st;
+    const eintrag = statusMap.get(e.id) || { st: "offen" };
+    const st = eintrag.st;
     // « Le board des non confirmés indexe par nom BRUT : un homme fait deux
     // lignes et prend deux crans de relance » (02.09.2026, agents). n°321 :
     // tout le reste du module COMPARE les noms (`gleicherName`) ou les indexe
@@ -61,9 +62,18 @@ export function unbestaetigteZeilen(week, statusMap, { waState = {}, erinnerunge
     // montre.
     const nk = namensSchluessel(e.name);
     if (!proName.has(nk))
-      proName.set(nk, { name: e.name, offen: [], pendeln: [], geaendert: [], abgelehnt: [], gesamt: 0 });
+      proName.set(nk, { name: e.name, offen: [], pendeln: [], geaendert: [], abgelehnt: [],
+        abgelehntEntschieden: [], gesamt: 0 });
     const z = proName.get(nk);
     z.gesamt++;
+    // 12.10.2026 — Wilfrid : « la proposition traitée par l'Einsatzleiter ne
+    // doit pas paraître comme si elle était non traitée ». Un refus que
+    // l'Einsatzleitung a ELLE-MÊME inscrit (`stellvertretend`, posé par
+    // `wendeRueckAn` et par `antwort` en procuration) est une décision prise :
+    // il quitte la liste à traiter et se lit dans « Entschieden ». Le refus
+    // donné par le Mitarbeiter dans l'app reste ici (S-002) : personne ne
+    // l'a encore traité.
+    if (st === "abgelehnt" && eintrag.stellvertretend) { z.abgelehntEntschieden.push(e); continue; }
     if (z[st]) z[st].push(e);
   }
   const zeilen = [];
@@ -201,8 +211,38 @@ export function wendeRueckAn(schichten, rueck, anwendungen) {
     if (rueck.grund) eintrag.grund = rueck.grund;
     eintrag.stellvertretend = true;
     eintrag.erfasst_von = rueck.erfasst_von || "";
+    // 12.10.2026 — la marque du retour qui a écrit l'entrée : le chemin retour
+    // (`nimmRueckZurueck`) ne reprend que ce que CE retour a posé.
+    if (rueck.id) eintrag.rueck_id = rueck.id;
     neu[a.schichtKey] = eintrag;
     angewendet.push(a.schichtKey);
   }
   return { schichten: neu, angewendet, uebersprungen };
+}
+
+// ------------------------------------------------------------
+//  12.10.2026 — Wilfrid : « le chemin retour doit pouvoir se faire ».
+//  Une décision de l'Einsatzleitung se reprend : chaque Schicht qu'elle a
+//  écrite retrouve l'entrée d'AVANT (`rueck.vorher`, gardé à la validation),
+//  ou redevient « offen » si elle n'en avait pas. Une Schicht sur laquelle
+//  quelqu'un a répondu depuis (l'entrée ne porte plus `rueck_id`) n'est pas
+//  touchée : la dernière décision reste la dernière.
+// ------------------------------------------------------------
+/** Une décision validée se reprend si son état d'avant a été gardé. */
+export const zuruecknehmbar = (r) =>
+  !!(r && r.st === "validiert" && r.vorher && (r.angewendet || []).length);
+
+export function nimmRueckZurueck(schichten, rueck) {
+  const neu = { ...(schichten || {}) };
+  const vorher = (rueck && rueck.vorher) || {};
+  const wiederhergestellt = [];
+  const uebersprungen = [];
+  for (const k of (rueck && rueck.angewendet) || []) {
+    const jetzt = neu[k];
+    if (!jetzt || jetzt.rueck_id !== rueck.id) { uebersprungen.push(k); continue; }
+    if (vorher[k]) neu[k] = vorher[k];
+    else delete neu[k];
+    wiederhergestellt.push(k);
+  }
+  return { schichten: neu, wiederhergestellt, uebersprungen };
 }
