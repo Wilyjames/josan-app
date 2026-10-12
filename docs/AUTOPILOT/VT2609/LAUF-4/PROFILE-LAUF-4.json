@@ -12719,6 +12719,7 @@
   "mitarbeiter": {
    "drole": null,
    "konto": "p-vt2609-m01…m15",
+   "kontoNote": "Quinze comptes dans le monde VT2609 (src/__tests__/vt2609/welt/datensatz.json#mitarbeiter), m01 à m15, aucun autre : m16 à m18 n'existent pas (mesuré au banc, nuit du 11 au 12.10, signalé par la coordination après le constat de K13 du 12.10). M15 (Burak Şahin) a austritt: 2026-12-07, dans la fenêtre des 21 jours : un geste daté après le 07.12 sous ce compte jouerait un homme parti. Les gestes de ce lot jouent tous sous p-vt2609-m01 (sans austritt), jamais sous m15.",
    "label": "Mitarbeiter",
    "start": "heute",
    "metier": "heute",
