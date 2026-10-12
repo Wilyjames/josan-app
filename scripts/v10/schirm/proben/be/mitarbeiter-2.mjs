@@ -100,6 +100,13 @@ import { fensterPruefen, ketteSLesen, ketteSSchreiben, KETTE_S } from "./_schlus
 // du redepot et garde du Leitstand, dans UN contrat lu aussi par kraftstoff-1
 // et gf-2 (voir son en-tete).
 import { KS_SAAT_KETTEN, ksSaatMarke, ksBelegEtikett, saatKetteFaellig } from "./_ks-beleg.mjs";
+import { waehlen, lireWahl, wahlOptionenLesen } from "../_hauswahl.mjs";
+
+// Les themes du fil Disposition, copie de `TOPICS` (src/lib/roles.js
+// l.1007) : l option ecrit ce mot brut, sans tt(), dans les six langues.
+const THEMEN = { allgemein: "Allgemein", problem: "Problem", lohn: "Lohn", kraftstoff: "Kraftstoff", material: "Material", ln: "LN" };
+// La liste du theme : la seule JosanWahl de la rangee d envoi (App.jsx l.20761).
+const THEMA_WAHL = { innerhalb: ".chat-input.big .chat-send-row", index: 0 };
 
 // ------------------------------------------------------------
 //  23.09.2026 (tour 3) — UNE ECRITURE MET UNE A TROIS MINUTES A RENDRE LA
@@ -2298,43 +2305,41 @@ export const GESTE = {
     if (!(await segment(page, 1))) return { statut: "BLOCKED", grund: "le segment « Disposition » (2e bouton de .seg2.wide) est introuvable sur l onglet Chat" };
     await warten(900);
 
+    // 09.10.2026, audit lot 1 : depuis la clause 459 le theme est une
+    // JosanWahl (`<JosanWahl className="inp tsel">`, App.jsx l.20761). La
+    // balise `select.tsel` n existe plus : la porte restait BLOCKED a chaque
+    // tour. La liste se lit par sa feuille, se pose par son LIBELLE (les
+    // options ecrivent `TOPICS[t]`, roles.js l.1007, sans tt()), et la tenue
+    // se relit sur le bouton.
     const porte = await bis(page, () => {
       const ta = document.querySelector(".chat-input.big .chat-ta");
-      const sel = document.querySelector(".chat-input.big select.tsel");
-      if (!ta || !sel) return null;
-      return { ok: true, gesperrt: !!ta.disabled, themen: [...sel.options].map((x) => x.value), gewaehlt: sel.value };
+      const k = document.querySelector(".chat-input.big .chat-send-row .tsel .jw-knopf");
+      if (!ta || !k) return null;
+      return { ok: true, gesperrt: !!ta.disabled };
     }, 15);
     if (!porte || !porte.ok) {
       const ecran = await page.evaluate(() => String((document.querySelector(".chatwrap") || document.body).innerText || "").replace(/\s+/g, " ").slice(0, 240));
-      return { statut: "BLOCKED", lu: { ecran }, grund: "le fil Disposition n offre ni sa zone de saisie (.chat-input.big .chat-ta) ni son selecteur de theme (select.tsel)" };
+      return { statut: "BLOCKED", lu: { ecran }, grund: "le fil Disposition n offre ni sa zone de saisie (.chat-input.big .chat-ta) ni son selecteur de theme (.tsel .jw-knopf)" };
     }
     if (porte.gesperrt) return { statut: "BLOCKED", lu: porte, grund: "la zone de saisie du fil Disposition est desactivee (vue empruntee : « Nur-Ansicht »)" };
-
-    const thema = porte.themen.includes("material") ? "material" : porte.themen[0];
+    const opt = await wahlOptionenLesen(page, THEMA_WAHL);
+    if (!opt.ok) return { statut: "BLOCKED", lu: porte, grund: `la liste des themes ne se lit pas : ${opt.grund}` };
+    porte.themen = (opt.optionen || []).map((x) => x.text);
+    const thema = porte.themen.includes(THEMEN.material) ? "material" : (Object.keys(THEMEN).find((k) => THEMEN[k] === porte.themen[0]) || "allgemein");
     // Le LIBELLE de l option choisie, releve AVANT l envoi : c est le mot que
     // la pastille de la bulle devra redire. Il n est pas traduit — l ecran
     // ecrit `TOPICS[t]` des deux cotes (le selecteur et la pastille), une
     // seule table allemande brute — donc la comparaison tient dans les six
     // langues de la maison.
-    const poseTheme = await page.evaluate((v) => {
-      const sel = document.querySelector(".chat-input.big select.tsel");
-      if (!sel) return null;
-      const opt = [...sel.options].find((o) => o.value === v);
-      if (!opt) return null;
-      const setter = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "value").set;
-      setter.call(sel, opt.value);
-      sel.dispatchEvent(new Event("change", { bubbles: true }));
-      return { ok: true, label: String(opt.text || "").replace(/\s+/g, " ").trim() };
-    }, thema);
-    if (!poseTheme || !poseTheme.ok) return { statut: "FAIL", lu: porte, grund: `le theme « ${thema} » n a pas pu etre pose dans le selecteur` };
+    const r = await waehlen(page, o, THEMA_WAHL, THEMEN[thema], { genau: true });
+    const poseTheme = r.ok ? { ok: true, label: N(r.text) } : null;
+    if (!poseTheme || !poseTheme.ok) return { statut: "FAIL", lu: { porte, wahl: r }, grund: `le theme « ${thema} » n a pas pu etre pose dans le selecteur : ${r.grund || ""}` };
     await warten(300);
     // La valeur a-t-elle TENU ? Un `change` avale par un re-rendu laisserait le
     // fil sur « allgemein », et le message partirait chez l Einsatzleitung au
     // lieu du destinataire que la fonction promet.
-    const gehalten = await page.evaluate(() => {
-      const sel = document.querySelector(".chat-input.big select.tsel");
-      return sel ? String(sel.value || "") : null;
-    });
+    const relu = await lireWahl(page, THEMA_WAHL);
+    const gehalten = relu.ok ? (Object.keys(THEMEN).find((k) => THEMEN[k] === N(relu.text)) || N(relu.text)) : null;
     if (gehalten !== thema) {
       return { statut: "FAIL", lu: { porte, thema, selektor_wert: gehalten },
         grund: `le selecteur n a pas garde le theme pose : il vaut « ${gehalten} » et non « ${thema} » — le message partirait vers un autre destinataire que celui de la fonction` };
@@ -2788,7 +2793,11 @@ export const GESTE = {
         const zeilen = (gemessen && gemessen.length) ? gemessen : await antraegeZeilen(p);
         const von = freierTag(zeilen, "2026-11-02", 20);
         if (!von) return { grund: "aucun jour ouvre libre entre le 02.11 et le 21.11 : chaque candidat est deja porte par une demande de ce Mitarbeiter (garde S25)" };
-        const art = await modalSelect(p, 0, "Urlaub");
+        // 09.10.2026, audit lot 1 : l Art est une JosanWahl (App.jsx
+        // l.21328) ; `modalSelect` cherchait un `select` et rendait FAUX en
+        // silence. « Urlaub » est le rang 0 (l.21329), libelle traduit.
+        const art = (await waehlen(p, o, { innerhalb: ".modal-bg .modal:not(.frage-box)", index: 0 }, 0, { marke: "antrag-art" })).ok;
+        if (!art) return { grund: "l Art « Urlaub » (1re liste de la modale, rang 0) n a pas pu etre posee" };
         const d1 = await modalDatum(p, 0, von);
         const d2 = await modalDatum(p, 1, von);
         const txt = await modalTextarea(p, 0, `${marque} · Kontrolle der Bildschirm-Rezepte`);

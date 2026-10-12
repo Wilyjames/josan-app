@@ -1,0 +1,3541 @@
+[
+  {
+    "deckt": "funktion:BE|mitarbeiter|mitarbeiter-sans-fiche · H2|mitarbeiter|mitarbeiter-sans-fiche",
+    "herkunft": "2026-11-26/mitarbeiter/25",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": "src/legacy/App.jsx:3092",
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "mitarbeiter",
+    "lesen": [
+      {
+        "profil": "mitarbeiter",
+        "schirm": "ma",
+        "anker": "mitarbeiter-sans-fiche"
+      },
+      {
+        "profil": "verwaltung",
+        "schirm": "stamm",
+        "anker": "verwaltung-stamm-nouveau-mitarbeiter"
+      }
+    ],
+    "sicher": true,
+    "notiz": "App.jsx:3092 maOhneAkte (maStartZiel===keine_akte) rend l'écran fixe avec le seul bouton Abmelden ; aucune écriture, la fiche se crée côté Stammdaten."
+  },
+  {
+    "deckt": "funktion:U|kontrolle-vorbereiten|kontrolle-vorbereiten-r9",
+    "herkunft": "2026-11-26/mitarbeiter/26",
+    "art": "schreiben",
+    "tor": "qmFreigabeRepository.freigabeZurueckziehen",
+    "torImSweep": true,
+    "torOrt": "src/modules/projekte/qmFreigabe.js:174",
+    "aufruf": "src/modules/phasec/PhaseCSchirme.jsx:748",
+    "weitereTore": [],
+    "lesePorte": "qmFreigabeRepository.liste",
+    "akteur": "teamleiter",
+    "lesen": [
+      {
+        "profil": "teamleiter",
+        "schirm": "kontrolle-vorbereiten",
+        "anker": "kontrolle-vorbereiten-r9"
+      },
+      {
+        "profil": "einsatzleiter",
+        "schirm": "kontrolle-vorbereiten",
+        "anker": "kontrolle-vorbereiten-r5"
+      }
+    ],
+    "sicher": true,
+    "notiz": "kontrolle.freigabe-zurueckziehen (KontrolleVorbereiten.jsx:332) → zurueckziehen() avec motif Pflicht → freigabeZurueckziehenGeste l.748 → qmFreigabeRepository.freigabeZurueckziehen ; acteur corrigé en teamleiter."
+  },
+  {
+    "deckt": "funktion:U|menue|menue-r1",
+    "herkunft": "2026-11-26/mitarbeiter/27",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": "src/legacy/App.jsx:5267",
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "mitarbeiter",
+    "lesen": [
+      {
+        "profil": "mitarbeiter",
+        "schirm": "menue",
+        "anker": "menue-r1"
+      }
+    ],
+    "sicher": true,
+    "notiz": "cadenas menue-gruppe-pin l.5267 → menueSetzen → lokalesMenueSchreiben (App.jsx:4146) ; préférence d'appareil en stockage local, aucune porte ni donnée métier."
+  },
+  {
+    "deckt": "funktion:U|menue|menue-r2",
+    "herkunft": "2026-11-26/mitarbeiter/27",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": "src/legacy/App.jsx:4577",
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "mitarbeiter",
+    "lesen": [
+      {
+        "profil": "mitarbeiter",
+        "schirm": "menue",
+        "anker": "menue-r2"
+      }
+    ],
+    "sicher": true,
+    "notiz": "le title « Nicht gemessen » (l.4577) vient du compteur de groupe quand zahl vaut null ; affichage pur, aucune écriture."
+  },
+  {
+    "deckt": "funktion:U|menue|menue-r3",
+    "herkunft": "2026-11-26/mitarbeiter/27",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": "src/legacy/App.jsx:5321",
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "mitarbeiter",
+    "lesen": [
+      {
+        "profil": "mitarbeiter",
+        "schirm": "menue",
+        "anker": "menue-r3"
+      }
+    ],
+    "sicher": true,
+    "notiz": "menue-ordnung-schalter l.5321 → menueSetzen({nachNutzung}) ; stockage local de l'appareil (lokalesMenueSchreiben), aucune porte."
+  },
+  {
+    "deckt": "funktion:BE|mitarbeiter|mitarbeiter-foto",
+    "herkunft": "2026-11-26/mitarbeiter/28",
+    "art": "schreiben",
+    "tor": "App.upFoto",
+    "torImSweep": false,
+    "torOrt": "src/legacy/App.jsx:21027",
+    "aufruf": "src/legacy/App.jsx:21043",
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "mitarbeiter",
+    "lesen": [
+      {
+        "profil": "einsatzleiter",
+        "schirm": "msgs",
+        "anker": "einsatzleiter-msgs-envoyer"
+      },
+      {
+        "profil": "mitarbeiter",
+        "schirm": "chat",
+        "anker": "mitarbeiter-chat-schicht"
+      }
+    ],
+    "sicher": true,
+    "notiz": "onChange l.21043 → upFoto → sSet(\"foto:\"+me.id) l.21027 (retrait l.21049 sSet null) ; écrit la clé foto: sans porte de repository."
+  },
+  {
+    "deckt": "funktion:BE|mitarbeiter|mitarbeiter-lohnabrechnung",
+    "herkunft": "2026-11-26/mitarbeiter/28",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": "src/legacy/App.jsx:21064",
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "mitarbeiter",
+    "lesen": [
+      {
+        "profil": "mitarbeiter",
+        "schirm": "profil",
+        "anker": "mitarbeiter-lohnabrechnung"
+      }
+    ],
+    "sicher": true,
+    "notiz": "onClick l.21064 → down(l) → getFile puis downloadDataUrl ; la liste vient de meineLohnabrechnungen() (lohn/meineAbrechnungen.js:42, fonction serveur propre au compte), pas d'une porte du sweep."
+  },
+  {
+    "deckt": "funktion:BE|mitarbeiter|mitarbeiter-meine-daten",
+    "herkunft": "2026-11-26/mitarbeiter/28",
+    "art": "schreiben",
+    "tor": "App.setStammdaten",
+    "torImSweep": false,
+    "torOrt": "src/legacy/App.jsx:2399",
+    "aufruf": "src/legacy/App.jsx:21132",
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "mitarbeiter",
+    "lesen": [
+      {
+        "profil": "master",
+        "schirm": "stamm",
+        "anker": "master-mitarbeiter-crud"
+      },
+      {
+        "profil": "mitarbeiter",
+        "schirm": "antr",
+        "anker": "mitarbeiter-kraftstoff-anfrage"
+      }
+    ],
+    "sicher": true,
+    "notiz": "onBlur l.21132 (adresse) et l.21135 (tel) → updMe → setStammdaten → stammdatenFolge.plane → stammdatenSchreiben (lib/lohnsaetze.js:460) → sSet app:stammdaten ; aucune porte nommée."
+  },
+  {
+    "deckt": "funktion:BE|mitarbeiter|mitarbeiter-nachweise",
+    "herkunft": "2026-11-26/mitarbeiter/28",
+    "art": "schreiben",
+    "tor": "App.setQualis",
+    "torImSweep": false,
+    "torOrt": "src/legacy/App.jsx:1948",
+    "aufruf": "src/legacy/App.jsx:21005",
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "mitarbeiter",
+    "lesen": [
+      {
+        "profil": "verwaltung",
+        "schirm": "dokumente",
+        "anker": "verwaltung-radare-dokumente"
+      },
+      {
+        "profil": "mitarbeiter",
+        "schirm": "profil",
+        "anker": "mitarbeiter-nachweise"
+      }
+    ],
+    "sicher": true,
+    "notiz": "bouton Speichern l.21151 → addQuali l.21005 → setQualis → spiegelSchreiben(\"state:qualis\") l.1948 ; saveFile pour la pièce jointe ; pas de porte nommée."
+  },
+  {
+    "deckt": "funktion:BE|mitarbeiter|mitarbeiter-sprache-notfall",
+    "herkunft": "2026-11-26/mitarbeiter/28",
+    "art": "schreiben",
+    "tor": "App.setStammdaten",
+    "torImSweep": false,
+    "torOrt": "src/legacy/App.jsx:2399",
+    "aufruf": "src/legacy/App.jsx:21211",
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "mitarbeiter",
+    "lesen": [
+      {
+        "profil": "master",
+        "schirm": "stamm",
+        "anker": "master-mitarbeiter-crud"
+      },
+      {
+        "profil": "mitarbeiter",
+        "schirm": "profil",
+        "anker": "mitarbeiter-sprache-notfall"
+      }
+    ],
+    "sicher": true,
+    "notiz": "onChange langue l.21211, onBlur geburtstag l.21215 et notfall → updMe → setStammdaten l.2399 → sSet app:stammdaten ; sans porte nommée."
+  },
+  {
+    "deckt": "funktion:BE|mitarbeiter|mitarbeiter-verfuegbarkeit",
+    "herkunft": "2026-11-26/mitarbeiter/28",
+    "art": "schreiben",
+    "tor": "App.setVerf",
+    "torImSweep": false,
+    "torOrt": "src/legacy/App.jsx:2024",
+    "aufruf": "src/legacy/App.jsx:21231",
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "mitarbeiter",
+    "lesen": [
+      {
+        "profil": "einsatzleiter",
+        "schirm": "plan",
+        "anker": "einsatzleiter-plan-equipe-affecter"
+      }
+    ],
+    "sicher": true,
+    "notiz": "onClick l.21231 → cycVerf → setVerf → spiegelSchreiben(\"state:verf\") l.2024 ; sans porte nommée."
+  },
+  {
+    "deckt": "funktion:BE|mitarbeiter|mitarbeiter-push",
+    "herkunft": "2026-11-26/mitarbeiter/28",
+    "art": "schreiben",
+    "tor": "notificationsRepository.savePushSubscription",
+    "torImSweep": true,
+    "torOrt": "src/modules/notifications/repository.js:1469",
+    "aufruf": "src/modules/notifications/components/PushOptIn.jsx:40",
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "mitarbeiter",
+    "lesen": [
+      {
+        "profil": "mitarbeiter",
+        "schirm": "plan",
+        "anker": "ma-plan.push"
+      }
+    ],
+    "sicher": true,
+    "notiz": "PushOptIn.aktivieren l.40 → subscribeToPush → notificationsRepository.savePushSubscription (push.js:244) ; la porte est classée R au sweep mais elle écrit l'abonnement de l'appareil."
+  },
+  {
+    "deckt": "funktion:BE|mitarbeiter|mitarbeiter-passwort",
+    "herkunft": "2026-11-26/mitarbeiter/28",
+    "art": "schreiben",
+    "tor": "App.savePassword",
+    "torImSweep": false,
+    "torOrt": "src/legacy/App.jsx:21035",
+    "aufruf": "src/legacy/App.jsx:21244",
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "mitarbeiter",
+    "lesen": [
+      {
+        "profil": "mitarbeiter",
+        "schirm": "ma",
+        "anker": "mitarbeiter-connexion"
+      }
+    ],
+    "sicher": true,
+    "notiz": "onClick l.21244 → savePassword → supabase.auth.updateUser({password}) l.21035 ; écriture d'authentification, hors repository."
+  },
+  {
+    "deckt": "funktion:U|telefon-hochformat-474|hoch474-todosall",
+    "herkunft": "2026-11-26/mitarbeiter/29",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": null,
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "mitarbeiter",
+    "lesen": [
+      {
+        "profil": "mitarbeiter",
+        "schirm": "telefon-hochformat-474",
+        "anker": "hoch474-todosall"
+      }
+    ],
+    "sicher": true,
+    "notiz": "contrôle de largeur au téléphone en portrait (360, 375, 412 px) de la vue « todosall », sans défilement horizontal (DispoFalten.jsx pour le Wochenplan) ; mise en page seule, aucune porte."
+  },
+  {
+    "deckt": "funktion:U|telefon-hochformat-474|hoch474-ziele",
+    "herkunft": "2026-11-26/mitarbeiter/29",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": null,
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "mitarbeiter",
+    "lesen": [
+      {
+        "profil": "mitarbeiter",
+        "schirm": "telefon-hochformat-474",
+        "anker": "hoch474-ziele"
+      }
+    ],
+    "sicher": true,
+    "notiz": "contrôle de largeur au téléphone en portrait (360, 375, 412 px) de la vue « ziele », sans défilement horizontal (DispoFalten.jsx pour le Wochenplan) ; mise en page seule, aucune porte."
+  },
+  {
+    "deckt": "funktion:U|telefon-hochformat-474|hoch474-ueberwachung",
+    "herkunft": "2026-11-26/mitarbeiter/29",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": null,
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "mitarbeiter",
+    "lesen": [
+      {
+        "profil": "mitarbeiter",
+        "schirm": "telefon-hochformat-474",
+        "anker": "hoch474-ueberwachung"
+      }
+    ],
+    "sicher": true,
+    "notiz": "contrôle de largeur au téléphone en portrait (360, 375, 412 px) de la vue « ueberwachung », sans défilement horizontal (DispoFalten.jsx pour le Wochenplan) ; mise en page seule, aucune porte."
+  },
+  {
+    "deckt": "funktion:U|telefon-hochformat-474|hoch474-cockpit",
+    "herkunft": "2026-11-26/mitarbeiter/29",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": null,
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "mitarbeiter",
+    "lesen": [
+      {
+        "profil": "mitarbeiter",
+        "schirm": "telefon-hochformat-474",
+        "anker": "hoch474-cockpit"
+      }
+    ],
+    "sicher": true,
+    "notiz": "contrôle de largeur au téléphone en portrait (360, 375, 412 px) de la vue « cockpit », sans défilement horizontal (DispoFalten.jsx pour le Wochenplan) ; mise en page seule, aucune porte."
+  },
+  {
+    "deckt": "funktion:U|telefon-hochformat-474|hoch474-monat",
+    "herkunft": "2026-11-26/mitarbeiter/29",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": null,
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "mitarbeiter",
+    "lesen": [
+      {
+        "profil": "mitarbeiter",
+        "schirm": "telefon-hochformat-474",
+        "anker": "hoch474-monat"
+      }
+    ],
+    "sicher": true,
+    "notiz": "contrôle de largeur au téléphone en portrait (360, 375, 412 px) de la vue « monat », sans défilement horizontal (DispoFalten.jsx pour le Wochenplan) ; mise en page seule, aucune porte."
+  },
+  {
+    "deckt": "funktion:U|telefon-hochformat-474|hoch474-finanzen",
+    "herkunft": "2026-11-26/mitarbeiter/29",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": null,
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "mitarbeiter",
+    "lesen": [
+      {
+        "profil": "mitarbeiter",
+        "schirm": "telefon-hochformat-474",
+        "anker": "hoch474-finanzen"
+      }
+    ],
+    "sicher": true,
+    "notiz": "contrôle de largeur au téléphone en portrait (360, 375, 412 px) de la vue « finanzen », sans défilement horizontal (DispoFalten.jsx pour le Wochenplan) ; mise en page seule, aucune porte."
+  },
+  {
+    "deckt": "funktion:U|telefon-hochformat-474|hoch474-rentab",
+    "herkunft": "2026-11-26/mitarbeiter/29",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": null,
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "mitarbeiter",
+    "lesen": [
+      {
+        "profil": "mitarbeiter",
+        "schirm": "telefon-hochformat-474",
+        "anker": "hoch474-rentab"
+      }
+    ],
+    "sicher": true,
+    "notiz": "contrôle de largeur au téléphone en portrait (360, 375, 412 px) de la vue « rentab », sans défilement horizontal (DispoFalten.jsx pour le Wochenplan) ; mise en page seule, aucune porte."
+  },
+  {
+    "deckt": "funktion:U|telefon-hochformat-474|hoch474-statzuord",
+    "herkunft": "2026-11-26/mitarbeiter/29",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": null,
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "mitarbeiter",
+    "lesen": [
+      {
+        "profil": "mitarbeiter",
+        "schirm": "telefon-hochformat-474",
+        "anker": "hoch474-statzuord"
+      }
+    ],
+    "sicher": true,
+    "notiz": "contrôle de largeur au téléphone en portrait (360, 375, 412 px) de la vue « statzuord », sans défilement horizontal (DispoFalten.jsx pour le Wochenplan) ; mise en page seule, aucune porte."
+  },
+  {
+    "deckt": "funktion:U|telefon-hochformat-474|hoch474-dokumente",
+    "herkunft": "2026-11-26/mitarbeiter/30",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": null,
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "mitarbeiter",
+    "lesen": [
+      {
+        "profil": "mitarbeiter",
+        "schirm": "telefon-hochformat-474",
+        "anker": "hoch474-dokumente"
+      }
+    ],
+    "sicher": true,
+    "notiz": "contrôle de largeur au téléphone en portrait (360, 375, 412 px) de la vue « dokumente », sans défilement horizontal (DispoFalten.jsx pour le Wochenplan) ; mise en page seule, aucune porte."
+  },
+  {
+    "deckt": "funktion:U|telefon-hochformat-474|hoch474-schulungen",
+    "herkunft": "2026-11-26/mitarbeiter/30",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": null,
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "mitarbeiter",
+    "lesen": [
+      {
+        "profil": "mitarbeiter",
+        "schirm": "telefon-hochformat-474",
+        "anker": "hoch474-schulungen"
+      }
+    ],
+    "sicher": true,
+    "notiz": "contrôle de largeur au téléphone en portrait (360, 375, 412 px) de la vue « schulungen », sans défilement horizontal (DispoFalten.jsx pour le Wochenplan) ; mise en page seule, aucune porte."
+  },
+  {
+    "deckt": "funktion:U|telefon-hochformat-474|hoch474-urlaubverw",
+    "herkunft": "2026-11-26/mitarbeiter/30",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": null,
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "mitarbeiter",
+    "lesen": [
+      {
+        "profil": "mitarbeiter",
+        "schirm": "telefon-hochformat-474",
+        "anker": "hoch474-urlaubverw"
+      }
+    ],
+    "sicher": true,
+    "notiz": "contrôle de largeur au téléphone en portrait (360, 375, 412 px) de la vue « urlaubverw », sans défilement horizontal (DispoFalten.jsx pour le Wochenplan) ; mise en page seule, aucune porte."
+  },
+  {
+    "deckt": "funktion:U|telefon-hochformat-474|hoch474-bestaetigungen",
+    "herkunft": "2026-11-26/mitarbeiter/30",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": null,
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "mitarbeiter",
+    "lesen": [
+      {
+        "profil": "mitarbeiter",
+        "schirm": "telefon-hochformat-474",
+        "anker": "hoch474-bestaetigungen"
+      }
+    ],
+    "sicher": true,
+    "notiz": "contrôle de largeur au téléphone en portrait (360, 375, 412 px) de la vue « bestaetigungen », sans défilement horizontal (DispoFalten.jsx pour le Wochenplan) ; mise en page seule, aucune porte."
+  },
+  {
+    "deckt": "funktion:U|telefon-hochformat-474|hoch474-kosten",
+    "herkunft": "2026-11-26/mitarbeiter/30",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": null,
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "mitarbeiter",
+    "lesen": [
+      {
+        "profil": "mitarbeiter",
+        "schirm": "telefon-hochformat-474",
+        "anker": "hoch474-kosten"
+      }
+    ],
+    "sicher": true,
+    "notiz": "contrôle de largeur au téléphone en portrait (360, 375, 412 px) de la vue « kosten », sans défilement horizontal (DispoFalten.jsx pour le Wochenplan) ; mise en page seule, aucune porte."
+  },
+  {
+    "deckt": "funktion:U|telefon-hochformat-474|hoch474-psakleidung",
+    "herkunft": "2026-11-26/mitarbeiter/30",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": null,
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "mitarbeiter",
+    "lesen": [
+      {
+        "profil": "mitarbeiter",
+        "schirm": "telefon-hochformat-474",
+        "anker": "hoch474-psakleidung"
+      }
+    ],
+    "sicher": true,
+    "notiz": "contrôle de largeur au téléphone en portrait (360, 375, 412 px) de la vue « psakleidung », sans défilement horizontal (DispoFalten.jsx pour le Wochenplan) ; mise en page seule, aucune porte."
+  },
+  {
+    "deckt": "funktion:U|telefon-hochformat-474|hoch474-medizinisch",
+    "herkunft": "2026-11-26/mitarbeiter/30",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": null,
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "mitarbeiter",
+    "lesen": [
+      {
+        "profil": "mitarbeiter",
+        "schirm": "telefon-hochformat-474",
+        "anker": "hoch474-medizinisch"
+      }
+    ],
+    "sicher": true,
+    "notiz": "contrôle de largeur au téléphone en portrait (360, 375, 412 px) de la vue « medizinisch », sans défilement horizontal (DispoFalten.jsx pour le Wochenplan) ; mise en page seule, aucune porte."
+  },
+  {
+    "deckt": "funktion:U|telefon-hochformat-474|hoch474-lohnauto",
+    "herkunft": "2026-11-26/mitarbeiter/30",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": null,
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "mitarbeiter",
+    "lesen": [
+      {
+        "profil": "mitarbeiter",
+        "schirm": "telefon-hochformat-474",
+        "anker": "hoch474-lohnauto"
+      }
+    ],
+    "sicher": true,
+    "notiz": "contrôle de largeur au téléphone en portrait (360, 375, 412 px) de la vue « lohnauto », sans défilement horizontal (DispoFalten.jsx pour le Wochenplan) ; mise en page seule, aucune porte."
+  },
+  {
+    "deckt": "funktion:BE|mitarbeiter|mitarbeiter-kraftstoff-anfrage",
+    "herkunft": "2026-11-27/mitarbeiter/32",
+    "art": "schreiben",
+    "tor": "kraftstoffRepository.einreichen",
+    "torImSweep": true,
+    "torOrt": "src/modules/kraftstoff/repository.js:2325",
+    "aufruf": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:377",
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "mitarbeiter",
+    "lesen": [
+      {
+        "profil": "kraftstoff",
+        "schirm": "fuel",
+        "anker": "kraftstoff-annehmen"
+      },
+      {
+        "profil": "gf",
+        "schirm": "fuel",
+        "anker": "chefin-fuel-annehmen"
+      }
+    ],
+    "sicher": true,
+    "notiz": "bouton Senden du Stepper l.377 → kraftstoff.einreichen (hooks.js:59) → kraftstoffRepository.einreichen ; la demande attend l'Annehmen du Leitstand ; le refus TÜV passe à part par tuevAbweisen (l.262)."
+  },
+  {
+    "deckt": "funktion:BE|mitarbeiter|mitarbeiter-kraftstoff-beleg",
+    "herkunft": "2026-11-27/mitarbeiter/32",
+    "art": "schreiben",
+    "tor": "kraftstoffRepository.belegEinreichen",
+    "torImSweep": true,
+    "torOrt": "src/modules/kraftstoff/repository.js:2371",
+    "aufruf": "src/modules/kraftstoff/components/MeineAnfragen.jsx:82",
+    "weitereTore": [
+      "kraftstoffRepository.belegErgaenzen"
+    ],
+    "lesePorte": null,
+    "akteur": "mitarbeiter",
+    "lesen": [
+      {
+        "profil": "kraftstoff",
+        "schirm": "fuel",
+        "anker": "kraftstoff-tankbeleg-pruefen"
+      },
+      {
+        "profil": "lnb",
+        "schirm": "ln",
+        "anker": "lnb-tankbeleg"
+      },
+      {
+        "profil": "lohn",
+        "schirm": "loehne",
+        "anker": "lohn-abzuege-kraftstoff-decide"
+      }
+    ],
+    "sicher": true,
+    "notiz": "BelegUpload l.82 → onEinreichen → hooks.js:64 → kraftstoffRepository.belegEinreichen ; le « nachreichen » d'un second ticket passe par belegErgaenzen (hooks.js:88)."
+  },
+  {
+    "deckt": "funktion:BE|mitarbeiter|mitarbeiter-urlaub",
+    "herkunft": "2026-11-27/mitarbeiter/32",
+    "art": "schreiben",
+    "tor": "abwesenheitTor.erfassen",
+    "torImSweep": true,
+    "torOrt": "src/modules/abwesenheit/repository.js:97",
+    "aufruf": "src/legacy/App.jsx:19223",
+    "weitereTore": [
+      "notificationsRepository.sende"
+    ],
+    "lesePorte": null,
+    "akteur": "mitarbeiter",
+    "lesen": [
+      {
+        "profil": "teamleiter",
+        "schirm": "antr",
+        "anker": "teamleiter-antrag-urlaub"
+      },
+      {
+        "profil": "verwaltung",
+        "schirm": "urlaubverw",
+        "anker": "verwaltung-urlaubskonto-bearbeiten"
+      },
+      {
+        "profil": "einsatzleiter",
+        "schirm": "abwesenheiten",
+        "anker": "einsatzleiter-freigabe-decider"
+      }
+    ],
+    "sicher": true,
+    "notiz": "onClick l.20903 → modal → submit l.19160 → abwesenheitTor.erfassen l.19223, puis cloches verwaltung, lohn, teamleiter, chefin. La porte est classée R au sweep mais elle écrit state:antraege."
+  },
+  {
+    "deckt": "funktion:BE|mitarbeiter|mitarbeiter-krank",
+    "herkunft": "2026-11-27/mitarbeiter/32",
+    "art": "schreiben",
+    "tor": "abwesenheitTor.erfassen",
+    "torImSweep": true,
+    "torOrt": "src/modules/abwesenheit/repository.js:97",
+    "aufruf": "src/legacy/App.jsx:19223",
+    "weitereTore": [
+      "notificationsRepository.sende"
+    ],
+    "lesePorte": null,
+    "akteur": "mitarbeiter",
+    "lesen": [
+      {
+        "profil": "einsatzleiter",
+        "schirm": "antr",
+        "anker": "einsatzleiter-antr-krank-decider"
+      },
+      {
+        "profil": "einsatzleiter",
+        "schirm": "abwesenheiten",
+        "anker": "einsatzleiter-freigabe-decider"
+      }
+    ],
+    "sicher": true,
+    "notiz": "onClick l.20904 → modal → submit → abwesenheitTor.erfassen l.19223 ; cloche kritique à dispo:einsatzleiter. La porte est classée R au sweep mais elle écrit state:antraege."
+  },
+  {
+    "deckt": "funktion:BE|mitarbeiter|mitarbeiter-gespraech",
+    "herkunft": "2026-11-27/mitarbeiter/32",
+    "art": "schreiben",
+    "tor": "abwesenheitTor.erfassen",
+    "torImSweep": true,
+    "torOrt": "src/modules/abwesenheit/repository.js:97",
+    "aufruf": "src/legacy/App.jsx:19223",
+    "weitereTore": [
+      "notificationsRepository.sende"
+    ],
+    "lesePorte": null,
+    "akteur": "mitarbeiter",
+    "lesen": [
+      {
+        "profil": "teamleiter",
+        "schirm": "antr",
+        "anker": "teamleiter-antrag-urlaub"
+      },
+      {
+        "profil": "verwaltung",
+        "schirm": "antr",
+        "anker": "verwaltung-abwesenheit-telefonisch"
+      }
+    ],
+    "sicher": true,
+    "notiz": "onClick l.20905 → modal → submit → abwesenheitTor.erfassen l.19223 ; ANTRAG_ZIELE n'a pas de clef gespraech, la cloche retombe sur dispo:verwaltung. La porte est classée R au sweep mais elle écrit state:antraege."
+  },
+  {
+    "deckt": "funktion:BE|mitarbeiter|mitarbeiter-sonstige",
+    "herkunft": "2026-11-27/mitarbeiter/32",
+    "art": "schreiben",
+    "tor": "abwesenheitTor.erfassen",
+    "torImSweep": true,
+    "torOrt": "src/modules/abwesenheit/repository.js:97",
+    "aufruf": "src/legacy/App.jsx:19223",
+    "weitereTore": [
+      "notificationsRepository.sende"
+    ],
+    "lesePorte": null,
+    "akteur": "mitarbeiter",
+    "lesen": [
+      {
+        "profil": "teamleiter",
+        "schirm": "antr",
+        "anker": "teamleiter-antrag-urlaub"
+      },
+      {
+        "profil": "verwaltung",
+        "schirm": "antr",
+        "anker": "verwaltung-abwesenheit-telefonisch"
+      }
+    ],
+    "sicher": true,
+    "notiz": "onClick l.20910 → modal → submit → abwesenheitTor.erfassen l.19223 ; cloche unique à dispo:teamleiter. La porte est classée R au sweep mais elle écrit state:antraege."
+  },
+  {
+    "deckt": "funktion:BE|mitarbeiter|mitarbeiter-tausch",
+    "herkunft": "2026-11-27/mitarbeiter/32",
+    "art": "schreiben",
+    "tor": "sonstigeAntraegeRepository.antragStellen",
+    "torImSweep": true,
+    "torOrt": "src/modules/antraege/repository.js:1600",
+    "aufruf": "src/modules/antraege/components/MaSonstigeAntraege.jsx:176",
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "mitarbeiter",
+    "lesen": [
+      {
+        "profil": "einsatzleiter",
+        "schirm": "antr",
+        "anker": "einsatzleiter-antr-urlaub-voir"
+      },
+      {
+        "profil": "mitarbeiter",
+        "schirm": "antr",
+        "anker": "mitarbeiter-tausch-antwort"
+      },
+      {
+        "profil": "teamleiter",
+        "schirm": "antr",
+        "anker": "teamleiter-antrag-urlaub"
+      }
+    ],
+    "sicher": true,
+    "notiz": "Antrag senden l.176 → sa.antragStellen (hooks.js:43) → sonstigeAntraegeRepository.antragStellen ; accord du collègue puis décision, puis tauschUmsetzen."
+  },
+  {
+    "deckt": "funktion:BE|mitarbeiter|mitarbeiter-tausch-antwort",
+    "herkunft": "2026-11-27/mitarbeiter/32",
+    "art": "schreiben",
+    "tor": "sonstigeAntraegeRepository.tauschKollegeAntwort",
+    "torImSweep": true,
+    "torOrt": "src/modules/antraege/repository.js:1631",
+    "aufruf": "src/modules/antraege/components/MaSonstigeAntraege.jsx:311",
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "mitarbeiter",
+    "lesen": [
+      {
+        "profil": "einsatzleiter",
+        "schirm": "antr",
+        "anker": "einsatzleiter-antr-urlaub-voir"
+      },
+      {
+        "profil": "einsatzleiter",
+        "schirm": "plan",
+        "anker": "einsatzleiter-plan-equipe-affecter"
+      }
+    ],
+    "sicher": true,
+    "notiz": "boutons ✓ / ✕ l.311 → sa.tauschKollegeAntwort (hooks.js:54) → sonstigeAntraegeRepository.tauschKollegeAntwort."
+  },
+  {
+    "deckt": "funktion:BE|mitarbeiter|mitarbeiter-connexion",
+    "herkunft": "2026-11-27/mitarbeiter/33",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": "src/AuthGate.jsx:559",
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "mitarbeiter",
+    "lesen": [
+      {
+        "profil": "mitarbeiter",
+        "schirm": "ma",
+        "anker": "mitarbeiter-connexion"
+      }
+    ],
+    "sicher": true,
+    "notiz": "AuthGate l.559 supabase.auth.signInWithPassword ; ouvre une session, n'écrit aucune donnée métier ni porte de repository."
+  },
+  {
+    "deckt": "funktion:U|kraftstoff-anfrage-motiv|kfa-r1",
+    "herkunft": "2026-11-27/mitarbeiter/34",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:484",
+    "weitereTore": [],
+    "lesePorte": "planungRepository.readWeek",
+    "akteur": "mitarbeiter",
+    "lesen": [
+      {
+        "profil": "mitarbeiter",
+        "schirm": "kraftstoff-anfrage-motiv",
+        "anker": "kfa-r1"
+      },
+      {
+        "profil": "kraftstoff",
+        "schirm": "fuel",
+        "anker": "kraftstoff-annehmen"
+      }
+    ],
+    "sicher": true,
+    "notiz": "kraftstoff.schicht-heute-uebernehmen (l.484) choisit la Schicht dans le brouillon en état local ; le dépôt ne part qu'au Senden (kraftstoffRepository.einreichen), voir mitarbeiter-kraftstoff-anfrage."
+  },
+  {
+    "deckt": "funktion:U|kraftstoff-anfrage-motiv|kfa-r2",
+    "herkunft": "2026-11-27/mitarbeiter/34",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": "src/modules/kraftstoff/verbrauchSchaetzung.js:90",
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "mitarbeiter",
+    "lesen": [
+      {
+        "profil": "mitarbeiter",
+        "schirm": "kraftstoff-anfrage-motiv",
+        "anker": "kfa-r2"
+      }
+    ],
+    "sicher": true,
+    "notiz": "la validation de l'étape ① (verbrauchSchaetzung.js:90) refuse Sonstiges sans mot, en état local ; aucune porte avant le Senden."
+  },
+  {
+    "deckt": "funktion:U|mobbar|mobbar-r1",
+    "herkunft": "2026-11-27/mitarbeiter/35",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": "src/legacy/App.jsx:6127",
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "mitarbeiter",
+    "lesen": [
+      {
+        "profil": "mitarbeiter",
+        "schirm": "mobbar",
+        "anker": "mobbar-r1"
+      }
+    ],
+    "sicher": true,
+    "notiz": "la nav mobbar (l.6127) et sa cale mobbar-platz (l.6126) ne se montent que sous 430 px ; affichage seul."
+  },
+  {
+    "deckt": "funktion:U|mobbar|mobbar-r2",
+    "herkunft": "2026-11-27/mitarbeiter/35",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": "src/legacy/App.jsx:6136",
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "mitarbeiter",
+    "lesen": [
+      {
+        "profil": "mitarbeiter",
+        "schirm": "mobbar",
+        "anker": "mobbar-r2"
+      }
+    ],
+    "sicher": true,
+    "notiz": "mobbar-mehr l.6136 → setMenuOpen(true), état d'ouverture local ; aria-current sur l'entrée de l'écran ouvert ; aucune écriture."
+  },
+  {
+    "deckt": "funktion:BE|mitarbeiter|mitarbeiter-fahrzeug",
+    "herkunft": "2026-11-27/mitarbeiter/36",
+    "art": "schreiben",
+    "tor": "fuhrparkRepository.protokollAnlegen",
+    "torImSweep": true,
+    "torOrt": "src/modules/fuhrpark/repository.js:1493",
+    "aufruf": "src/modules/fuhrpark/components/FahrzeugProtokollSheet.jsx:73",
+    "weitereTore": [
+      "fuhrparkRepository.panneMelden",
+      "fuhrparkRepository.fahrzeugAnfrageStellen"
+    ],
+    "lesePorte": null,
+    "akteur": "mitarbeiter",
+    "lesen": [
+      {
+        "profil": "fuhrpark",
+        "schirm": "fzprotokoll",
+        "anker": "fuhrpark-protokoll-unterschreiben"
+      },
+      {
+        "profil": "fuhrpark",
+        "schirm": "fzereignis",
+        "anker": "fuhrpark-panne-schaetzen"
+      },
+      {
+        "profil": "fuhrpark",
+        "schirm": "fzprotokoll",
+        "anker": "fuhrpark-anfrage-beantworten"
+      }
+    ],
+    "sicher": true,
+    "notiz": "trois boutons du panneau (App.jsx:19806 Panne, 19831 Anfrage, Sheet l.73 Protokoll) → hooks fuhrpark → panneMelden, fahrzeugAnfrageStellen, protokollAnlegen ; tor = Rückgabe/Protokoll, premier bouton du panneau."
+  },
+  {
+    "deckt": "funktion:BE|mitarbeiter|mitarbeiter-unterkunft",
+    "herkunft": "2026-11-27/mitarbeiter/36",
+    "art": "schreiben",
+    "tor": "unterkunft/repository.unterkunftProblemMelden",
+    "torImSweep": false,
+    "torOrt": "src/modules/unterkunft/repository.js:2043",
+    "aufruf": "src/legacy/App.jsx:19606",
+    "weitereTore": [
+      "notificationsRepository.sende"
+    ],
+    "lesePorte": null,
+    "akteur": "mitarbeiter",
+    "lesen": [
+      {
+        "profil": "unterkunft",
+        "schirm": "msgs",
+        "anker": "unterkunft-msgs"
+      },
+      {
+        "profil": "einsatzleiter",
+        "schirm": "unterkunft",
+        "anker": "einsatzleiter-uk-bett-zuweisen"
+      }
+    ],
+    "sicher": true,
+    "notiz": "bouton Problem melden → problemMelden l.19606 → unterkunftProblemMelden (fonction libre : logEreignis + cloches vers unterkunft, verwaltung, einsatzleiter via melde) ; hors liste des portes."
+  },
+  {
+    "deckt": "funktion:BE|mitarbeiter|mitarbeiter-fahrgemeinschaft",
+    "herkunft": "2026-11-27/mitarbeiter/36",
+    "art": "schreiben",
+    "tor": "fahrgemeinschaftenRepository.empfangBestaetigen",
+    "torImSweep": true,
+    "torOrt": "src/modules/fahrgemeinschaft/repository.js:1141",
+    "aufruf": "src/legacy/App.jsx:19716",
+    "weitereTore": [
+      "fahrgemeinschaftenRepository.empfangZurueckziehen",
+      "fgProblemRepository.melden",
+      "fahrgemeinschaftenRepository.mitfahrtAbsagen"
+    ],
+    "lesePorte": null,
+    "akteur": "mitarbeiter",
+    "lesen": [
+      {
+        "profil": "fahrgemeinschaft",
+        "schirm": "fahrgemeinschaft",
+        "anker": "fg-problem-klaeren"
+      },
+      {
+        "profil": "einsatzleiter",
+        "schirm": "fahrgemeinschaft",
+        "anker": "einsatzleiter-fg-fahrer-fehlt"
+      }
+    ],
+    "sicher": true,
+    "notiz": "« Ich komme » l.19716 → empfangBestaetigen ; « Doch nicht » l.19745 → empfangZurueckziehen ; Problem l.19676 → fgProblemRepository.melden ; « Kann nicht » l.19760/19765 → melden puis mitfahrtAbsagen."
+  },
+  {
+    "deckt": "funktion:U|telefon-hochformat-474|hoch474-statkosten",
+    "herkunft": "2026-11-27/mitarbeiter/37",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": null,
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "mitarbeiter",
+    "lesen": [
+      {
+        "profil": "mitarbeiter",
+        "schirm": "telefon-hochformat-474",
+        "anker": "hoch474-statkosten"
+      }
+    ],
+    "sicher": true,
+    "notiz": "contrôle de largeur au téléphone en portrait (360, 375, 412 px) de la vue « statkosten », sans défilement horizontal (DispoFalten.jsx pour le Wochenplan) ; mise en page seule, aucune porte."
+  },
+  {
+    "deckt": "funktion:U|telefon-hochformat-474|hoch474-defizit",
+    "herkunft": "2026-11-27/mitarbeiter/37",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": null,
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "mitarbeiter",
+    "lesen": [
+      {
+        "profil": "mitarbeiter",
+        "schirm": "telefon-hochformat-474",
+        "anker": "hoch474-defizit"
+      }
+    ],
+    "sicher": true,
+    "notiz": "contrôle de largeur au téléphone en portrait (360, 375, 412 px) de la vue « defizit », sans défilement horizontal (DispoFalten.jsx pour le Wochenplan) ; mise en page seule, aucune porte."
+  },
+  {
+    "deckt": "funktion:U|telefon-hochformat-474|hoch474-plan",
+    "herkunft": "2026-11-27/mitarbeiter/37",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": null,
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "mitarbeiter",
+    "lesen": [
+      {
+        "profil": "mitarbeiter",
+        "schirm": "telefon-hochformat-474",
+        "anker": "hoch474-plan"
+      }
+    ],
+    "sicher": true,
+    "notiz": "contrôle de largeur au téléphone en portrait (360, 375, 412 px) de la vue « plan », sans défilement horizontal (DispoFalten.jsx pour le Wochenplan) ; mise en page seule, aucune porte."
+  },
+  {
+    "deckt": "funktion:U|telefon-hochformat-474|hoch474-quartal",
+    "herkunft": "2026-11-27/mitarbeiter/37",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": null,
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "mitarbeiter",
+    "lesen": [
+      {
+        "profil": "mitarbeiter",
+        "schirm": "telefon-hochformat-474",
+        "anker": "hoch474-quartal"
+      }
+    ],
+    "sicher": true,
+    "notiz": "contrôle de largeur au téléphone en portrait (360, 375, 412 px) de la vue « quartal », sans défilement horizontal (DispoFalten.jsx pour le Wochenplan) ; mise en page seule, aucune porte."
+  },
+  {
+    "deckt": "funktion:U|telefon-hochformat-474|hoch474-bilanz",
+    "herkunft": "2026-11-27/mitarbeiter/37",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": null,
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "mitarbeiter",
+    "lesen": [
+      {
+        "profil": "mitarbeiter",
+        "schirm": "telefon-hochformat-474",
+        "anker": "hoch474-bilanz"
+      }
+    ],
+    "sicher": true,
+    "notiz": "contrôle de largeur au téléphone en portrait (360, 375, 412 px) de la vue « bilanz », sans défilement horizontal (DispoFalten.jsx pour le Wochenplan) ; mise en page seule, aucune porte."
+  },
+  {
+    "deckt": "funktion:U|telefon-hochformat-474|hoch474-postfach",
+    "herkunft": "2026-11-27/mitarbeiter/37",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": null,
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "mitarbeiter",
+    "lesen": [
+      {
+        "profil": "mitarbeiter",
+        "schirm": "telefon-hochformat-474",
+        "anker": "hoch474-postfach"
+      }
+    ],
+    "sicher": true,
+    "notiz": "contrôle de largeur au téléphone en portrait (360, 375, 412 px) de la vue « postfach », sans défilement horizontal (DispoFalten.jsx pour le Wochenplan) ; mise en page seule, aucune porte."
+  },
+  {
+    "deckt": "funktion:U|telefon-hochformat-474|hoch474-datencenter",
+    "herkunft": "2026-11-27/mitarbeiter/37",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": null,
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "mitarbeiter",
+    "lesen": [
+      {
+        "profil": "mitarbeiter",
+        "schirm": "telefon-hochformat-474",
+        "anker": "hoch474-datencenter"
+      }
+    ],
+    "sicher": true,
+    "notiz": "contrôle de largeur au téléphone en portrait (360, 375, 412 px) de la vue « datencenter », sans défilement horizontal (DispoFalten.jsx pour le Wochenplan) ; mise en page seule, aucune porte."
+  },
+  {
+    "deckt": "funktion:U|telefon-hochformat-474|hoch474-fuel",
+    "herkunft": "2026-11-27/mitarbeiter/37",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": null,
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "mitarbeiter",
+    "lesen": [
+      {
+        "profil": "mitarbeiter",
+        "schirm": "telefon-hochformat-474",
+        "anker": "hoch474-fuel"
+      }
+    ],
+    "sicher": true,
+    "notiz": "contrôle de largeur au téléphone en portrait (360, 375, 412 px) de la vue « fuel », sans défilement horizontal (DispoFalten.jsx pour le Wochenplan) ; mise en page seule, aucune porte."
+  },
+  {
+    "deckt": "funktion:U|telefon-hochformat-474|hoch474-lohn",
+    "herkunft": "2026-11-27/mitarbeiter/38",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": null,
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "mitarbeiter",
+    "lesen": [
+      {
+        "profil": "mitarbeiter",
+        "schirm": "telefon-hochformat-474",
+        "anker": "hoch474-lohn"
+      }
+    ],
+    "sicher": true,
+    "notiz": "contrôle de largeur au téléphone en portrait (360, 375, 412 px) de la vue « lohn », sans défilement horizontal (DispoFalten.jsx pour le Wochenplan) ; mise en page seule, aucune porte."
+  },
+  {
+    "deckt": "funktion:U|telefon-hochformat-474|hoch474-lohnmonat",
+    "herkunft": "2026-11-27/mitarbeiter/38",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": null,
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "mitarbeiter",
+    "lesen": [
+      {
+        "profil": "mitarbeiter",
+        "schirm": "telefon-hochformat-474",
+        "anker": "hoch474-lohnmonat"
+      }
+    ],
+    "sicher": true,
+    "notiz": "contrôle de largeur au téléphone en portrait (360, 375, 412 px) de la vue « lohnmonat », sans défilement horizontal (DispoFalten.jsx pour le Wochenplan) ; mise en page seule, aucune porte."
+  },
+  {
+    "deckt": "funktion:U|telefon-hochformat-474|hoch474-loehne",
+    "herkunft": "2026-11-27/mitarbeiter/38",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": null,
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "mitarbeiter",
+    "lesen": [
+      {
+        "profil": "mitarbeiter",
+        "schirm": "telefon-hochformat-474",
+        "anker": "hoch474-loehne"
+      }
+    ],
+    "sicher": true,
+    "notiz": "contrôle de largeur au téléphone en portrait (360, 375, 412 px) de la vue « loehne », sans défilement horizontal (DispoFalten.jsx pour le Wochenplan) ; mise en page seule, aucune porte."
+  },
+  {
+    "deckt": "funktion:U|telefon-hochformat-474|hoch474-speicher",
+    "herkunft": "2026-11-27/mitarbeiter/38",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": null,
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "mitarbeiter",
+    "lesen": [
+      {
+        "profil": "mitarbeiter",
+        "schirm": "telefon-hochformat-474",
+        "anker": "hoch474-speicher"
+      }
+    ],
+    "sicher": true,
+    "notiz": "contrôle de largeur au téléphone en portrait (360, 375, 412 px) de la vue « speicher », sans défilement horizontal (DispoFalten.jsx pour le Wochenplan) ; mise en page seule, aucune porte."
+  },
+  {
+    "deckt": "funktion:U|telefon-hochformat-474|hoch474-stamm",
+    "herkunft": "2026-11-27/mitarbeiter/38",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": null,
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "mitarbeiter",
+    "lesen": [
+      {
+        "profil": "mitarbeiter",
+        "schirm": "telefon-hochformat-474",
+        "anker": "hoch474-stamm"
+      }
+    ],
+    "sicher": true,
+    "notiz": "contrôle de largeur au téléphone en portrait (360, 375, 412 px) de la vue « stamm », sans défilement horizontal (DispoFalten.jsx pour le Wochenplan) ; mise en page seule, aucune porte."
+  },
+  {
+    "deckt": "funktion:U|telefon-hochformat-474|hoch474-projekte",
+    "herkunft": "2026-11-27/mitarbeiter/38",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": null,
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "mitarbeiter",
+    "lesen": [
+      {
+        "profil": "mitarbeiter",
+        "schirm": "telefon-hochformat-474",
+        "anker": "hoch474-projekte"
+      }
+    ],
+    "sicher": true,
+    "notiz": "contrôle de largeur au téléphone en portrait (360, 375, 412 px) de la vue « projekte », sans défilement horizontal (DispoFalten.jsx pour le Wochenplan) ; mise en page seule, aucune porte."
+  },
+  {
+    "deckt": "funktion:U|telefon-hochformat-474|hoch474-qmcockpit",
+    "herkunft": "2026-11-27/mitarbeiter/38",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": null,
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "mitarbeiter",
+    "lesen": [
+      {
+        "profil": "mitarbeiter",
+        "schirm": "telefon-hochformat-474",
+        "anker": "hoch474-qmcockpit"
+      }
+    ],
+    "sicher": true,
+    "notiz": "contrôle de largeur au téléphone en portrait (360, 375, 412 px) de la vue « qmcockpit », sans défilement horizontal (DispoFalten.jsx pour le Wochenplan) ; mise en page seule, aucune porte."
+  },
+  {
+    "deckt": "funktion:U|telefon-hochformat-474|hoch474-abweichungen",
+    "herkunft": "2026-11-27/mitarbeiter/38",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": null,
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "mitarbeiter",
+    "lesen": [
+      {
+        "profil": "mitarbeiter",
+        "schirm": "telefon-hochformat-474",
+        "anker": "hoch474-abweichungen"
+      }
+    ],
+    "sicher": true,
+    "notiz": "contrôle de largeur au téléphone en portrait (360, 375, 412 px) de la vue « abweichungen », sans défilement horizontal (DispoFalten.jsx pour le Wochenplan) ; mise en page seule, aucune porte."
+  },
+  {
+    "deckt": "funktion:BE|mitarbeiter|mitarbeiter-vorschuss",
+    "herkunft": "2026-11-28/mitarbeiter/21",
+    "art": "schreiben",
+    "tor": "sonstigeAntraegeRepository.antragStellen",
+    "torImSweep": true,
+    "torOrt": "src/modules/antraege/repository.js:1600",
+    "aufruf": "src/modules/antraege/components/MaSonstigeAntraege.jsx:176",
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "mitarbeiter",
+    "lesen": [
+      {
+        "profil": "gf",
+        "schirm": "antr",
+        "anker": "chefin-vorschuss"
+      },
+      {
+        "profil": "lohn",
+        "schirm": "loehne",
+        "anker": "lohn-abzuege-vorschuss"
+      }
+    ],
+    "sicher": true,
+    "notiz": "même formulaire que le Tausch (ansicht vorschuss), antragStellen l.176 avec typ vorschuss ; la retenue se décide ensuite côté Lohn (Abzüge)."
+  },
+  {
+    "deckt": "funktion:BE|mitarbeiter|mitarbeiter-checkin",
+    "herkunft": "2026-11-28/mitarbeiter/21",
+    "art": "schreiben",
+    "tor": "sonstigeAntraegeRepository.checkinBuchen",
+    "torImSweep": true,
+    "torOrt": "src/modules/antraege/repository.js:1616",
+    "aufruf": "src/modules/antraege/components/MaSonstigeAntraege.jsx:45",
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "mitarbeiter",
+    "lesen": [
+      {
+        "profil": "einsatzleiter",
+        "schirm": "durchfuehrung",
+        "anker": "einsatzleiter-praesenz-kontrolle"
+      },
+      {
+        "profil": "gf",
+        "schirm": "notation",
+        "anker": "chefin-note-korrektur"
+      }
+    ],
+    "sicher": true,
+    "notiz": "bouton « Ich bin vor Ort » l.45 → sa.checkinBuchen (hooks.js:46) → sonstigeAntraegeRepository.checkinBuchen, horodaté serveur."
+  },
+  {
+    "deckt": "funktion:BE|mitarbeiter|mitarbeiter-erstlogin · H2|mitarbeiter|mitarbeiter-erstlogin",
+    "herkunft": "2026-11-28/mitarbeiter/22",
+    "art": "schreiben",
+    "tor": "App.setStammdaten",
+    "torImSweep": false,
+    "torOrt": "src/legacy/App.jsx:2399",
+    "aufruf": "src/legacy/App.jsx:21261",
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "mitarbeiter",
+    "lesen": [
+      {
+        "profil": "master",
+        "schirm": "stamm",
+        "anker": "master-mitarbeiter-crud"
+      },
+      {
+        "profil": "mitarbeiter",
+        "schirm": "ma",
+        "anker": "mitarbeiter-erstlogin"
+      }
+    ],
+    "sicher": true,
+    "notiz": "« Los geht's » l.21261 → save → patch → setStammdaten l.2399 → sSet app:stammdaten avec setupOk:true ; sans porte nommée."
+  },
+  {
+    "deckt": "funktion:U|kraftstoff-meine-woche|kfm-r1",
+    "herkunft": "2026-11-28/mitarbeiter/23",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": "src/modules/kraftstoff/components/VerbrauchMeineWoche.jsx:44",
+    "weitereTore": [],
+    "lesePorte": "kraftstoffRepository.uebersicht",
+    "akteur": "mitarbeiter",
+    "lesen": [
+      {
+        "profil": "mitarbeiter",
+        "schirm": "kraftstoff-meine-woche",
+        "anker": "kfm-r1"
+      },
+      {
+        "profil": "kraftstoff",
+        "schirm": "kraftstoff-verbrauch-woche",
+        "anker": "kfv-r1"
+      }
+    ],
+    "sicher": true,
+    "notiz": "VerbrauchMeineWoche (data-anker kraftstoff.meine-woche l.44) lit les semaines (planungRepository.readWeek) et useKraftstoff → kraftstoffRepository.uebersicht ; lecture seule, même calcul que le Leitstand."
+  },
+  {
+    "deckt": "funktion:BE|mitarbeiter|mitarbeiter-neue-version",
+    "herkunft": "2026-11-28/mitarbeiter/24",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": "public/sw.js:110",
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "mitarbeiter",
+    "lesen": [
+      {
+        "profil": "mitarbeiter",
+        "schirm": "ma",
+        "anker": "mitarbeiter-neue-version"
+      }
+    ],
+    "sicher": true,
+    "notiz": "service worker : install puis skipWaiting l.110 et clients.claim ; aucune écriture de donnée métier, le mécanisme ne passe par aucune porte."
+  },
+  {
+    "deckt": "funktion:U|sakra-mappe|sm-r1",
+    "herkunft": "2026-11-28/mitarbeiter/25",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": "src/legacy/App.jsx:19467",
+    "weitereTore": [],
+    "lesePorte": "planungRepository.readWeek",
+    "akteur": "mitarbeiter",
+    "lesen": [
+      {
+        "profil": "mitarbeiter",
+        "schirm": "sakra-mappe",
+        "anker": "sm-r1"
+      },
+      {
+        "profil": "einsatzleiter",
+        "schirm": "plan",
+        "anker": "einsatzleiter-plan-equipe-affecter"
+      }
+    ],
+    "sicher": true,
+    "notiz": "onglet Heute → SakraMappe l.19467 ← sakraMappe(data,name) sur les semaines chargées ; sakra-mappe-treffpunkt affiche « nicht angegeben » ; aucune écriture."
+  },
+  {
+    "deckt": "funktion:U|sakra-mappe|sm-r2",
+    "herkunft": "2026-11-28/mitarbeiter/25",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": "src/legacy/App.jsx:19467",
+    "weitereTore": [],
+    "lesePorte": "planungRepository.readWeek",
+    "akteur": "mitarbeiter",
+    "lesen": [
+      {
+        "profil": "mitarbeiter",
+        "schirm": "sakra-mappe",
+        "anker": "sm-r2"
+      },
+      {
+        "profil": "einsatzleiter",
+        "schirm": "plan",
+        "anker": "einsatzleiter-plan-equipe-affecter"
+      }
+    ],
+    "sicher": true,
+    "notiz": "chaque section muette porte sa puce sakra-mappe-stumm-zeile (SakraMappe.jsx:524) ; nommer le non mesuré, aucune écriture."
+  },
+  {
+    "deckt": "funktion:U|sakra-mappe|sm-r3",
+    "herkunft": "2026-11-28/mitarbeiter/25",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": "src/components/SakraMappe.jsx:246",
+    "weitereTore": [],
+    "lesePorte": "planungRepository.readWeek",
+    "akteur": "mitarbeiter",
+    "lesen": [
+      {
+        "profil": "mitarbeiter",
+        "schirm": "sakra-mappe",
+        "anker": "sm-r3"
+      },
+      {
+        "profil": "einsatzleiter",
+        "schirm": "plan",
+        "anker": "einsatzleiter-plan-equipe-affecter"
+      }
+    ],
+    "sicher": true,
+    "notiz": "sakra-mappe-frei (SakraMappe.jsx:246) distingue jour sans vacation et plan non lu ; lecture seule."
+  },
+  {
+    "deckt": "funktion:U|sakra-mappe|sm-r4",
+    "herkunft": "2026-11-28/mitarbeiter/25",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": "src/components/SakraMappe.jsx:430",
+    "weitereTore": [],
+    "lesePorte": "dokumentAblage.liste",
+    "akteur": "mitarbeiter",
+    "lesen": [
+      {
+        "profil": "mitarbeiter",
+        "schirm": "sakra-mappe",
+        "anker": "sm-r4"
+      },
+      {
+        "profil": "einsatzleiter",
+        "schirm": "dokument-ansicht",
+        "anker": "dokument-ansicht-r19"
+      }
+    ],
+    "sicher": true,
+    "notiz": "sakra-mappe-dokument-oeffnen (l.430) ouvre MaDokument ; la liste vient de dokumentAblage.liste (App.jsx:19087) ; l'ouverture consigne ensuite dokumentAblage.geoeffnet (MaDokument.jsx:169), voir ma-dokument."
+  },
+  {
+    "deckt": "funktion:U|telefon-hochformat-474|hoch474-material",
+    "herkunft": "2026-11-28/mitarbeiter/26",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": null,
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "mitarbeiter",
+    "lesen": [
+      {
+        "profil": "mitarbeiter",
+        "schirm": "telefon-hochformat-474",
+        "anker": "hoch474-material"
+      }
+    ],
+    "sicher": true,
+    "notiz": "contrôle de largeur au téléphone en portrait (360, 375, 412 px) de la vue « material », sans défilement horizontal (DispoFalten.jsx pour le Wochenplan) ; mise en page seule, aucune porte."
+  },
+  {
+    "deckt": "funktion:U|telefon-hochformat-474|hoch474-matverfolgung",
+    "herkunft": "2026-11-28/mitarbeiter/26",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": null,
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "mitarbeiter",
+    "lesen": [
+      {
+        "profil": "mitarbeiter",
+        "schirm": "telefon-hochformat-474",
+        "anker": "hoch474-matverfolgung"
+      }
+    ],
+    "sicher": true,
+    "notiz": "contrôle de largeur au téléphone en portrait (360, 375, 412 px) de la vue « matverfolgung », sans défilement horizontal (DispoFalten.jsx pour le Wochenplan) ; mise en page seule, aucune porte."
+  },
+  {
+    "deckt": "funktion:U|telefon-hochformat-474|hoch474-ln",
+    "herkunft": "2026-11-28/mitarbeiter/26",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": null,
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "mitarbeiter",
+    "lesen": [
+      {
+        "profil": "mitarbeiter",
+        "schirm": "telefon-hochformat-474",
+        "anker": "hoch474-ln"
+      }
+    ],
+    "sicher": true,
+    "notiz": "contrôle de largeur au téléphone en portrait (360, 375, 412 px) de la vue « ln », sans défilement horizontal (DispoFalten.jsx pour le Wochenplan) ; mise en page seule, aucune porte."
+  },
+  {
+    "deckt": "funktion:U|telefon-hochformat-474|hoch474-notation",
+    "herkunft": "2026-11-28/mitarbeiter/26",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": null,
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "mitarbeiter",
+    "lesen": [
+      {
+        "profil": "mitarbeiter",
+        "schirm": "telefon-hochformat-474",
+        "anker": "hoch474-notation"
+      }
+    ],
+    "sicher": true,
+    "notiz": "contrôle de largeur au téléphone en portrait (360, 375, 412 px) de la vue « notation », sans défilement horizontal (DispoFalten.jsx pour le Wochenplan) ; mise en page seule, aucune porte."
+  },
+  {
+    "deckt": "funktion:U|telefon-hochformat-474|hoch474-wa",
+    "herkunft": "2026-11-28/mitarbeiter/26",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": null,
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "mitarbeiter",
+    "lesen": [
+      {
+        "profil": "mitarbeiter",
+        "schirm": "telefon-hochformat-474",
+        "anker": "hoch474-wa"
+      }
+    ],
+    "sicher": true,
+    "notiz": "contrôle de largeur au téléphone en portrait (360, 375, 412 px) de la vue « wa », sans défilement horizontal (DispoFalten.jsx pour le Wochenplan) ; mise en page seule, aucune porte."
+  },
+  {
+    "deckt": "funktion:U|telefon-hochformat-474|hoch474-unbest",
+    "herkunft": "2026-11-28/mitarbeiter/26",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": null,
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "mitarbeiter",
+    "lesen": [
+      {
+        "profil": "mitarbeiter",
+        "schirm": "telefon-hochformat-474",
+        "anker": "hoch474-unbest"
+      }
+    ],
+    "sicher": true,
+    "notiz": "contrôle de largeur au téléphone en portrait (360, 375, 412 px) de la vue « unbest », sans défilement horizontal (DispoFalten.jsx pour le Wochenplan) ; mise en page seule, aucune porte."
+  },
+  {
+    "deckt": "funktion:U|telefon-hochformat-474|hoch474-durchfuehrung",
+    "herkunft": "2026-11-28/mitarbeiter/26",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": null,
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "mitarbeiter",
+    "lesen": [
+      {
+        "profil": "mitarbeiter",
+        "schirm": "telefon-hochformat-474",
+        "anker": "hoch474-durchfuehrung"
+      }
+    ],
+    "sicher": true,
+    "notiz": "contrôle de largeur au téléphone en portrait (360, 375, 412 px) de la vue « durchfuehrung », sans défilement horizontal (DispoFalten.jsx pour le Wochenplan) ; mise en page seule, aucune porte."
+  },
+  {
+    "deckt": "funktion:U|telefon-hochformat-474|hoch474-msgs",
+    "herkunft": "2026-11-28/mitarbeiter/26",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": null,
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "mitarbeiter",
+    "lesen": [
+      {
+        "profil": "mitarbeiter",
+        "schirm": "telefon-hochformat-474",
+        "anker": "hoch474-msgs"
+      }
+    ],
+    "sicher": true,
+    "notiz": "contrôle de largeur au téléphone en portrait (360, 375, 412 px) de la vue « msgs », sans défilement horizontal (DispoFalten.jsx pour le Wochenplan) ; mise en page seule, aucune porte."
+  },
+  {
+    "deckt": "funktion:U|telefon-hochformat-474|hoch474-auditmappe",
+    "herkunft": "2026-11-28/mitarbeiter/27",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": null,
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "mitarbeiter",
+    "lesen": [
+      {
+        "profil": "mitarbeiter",
+        "schirm": "telefon-hochformat-474",
+        "anker": "hoch474-auditmappe"
+      }
+    ],
+    "sicher": true,
+    "notiz": "contrôle de largeur au téléphone en portrait (360, 375, 412 px) de la vue « auditmappe », sans défilement horizontal (DispoFalten.jsx pour le Wochenplan) ; mise en page seule, aucune porte."
+  },
+  {
+    "deckt": "funktion:U|telefon-hochformat-474|hoch474-dokumentation",
+    "herkunft": "2026-11-28/mitarbeiter/27",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": null,
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "mitarbeiter",
+    "lesen": [
+      {
+        "profil": "mitarbeiter",
+        "schirm": "telefon-hochformat-474",
+        "anker": "hoch474-dokumentation"
+      }
+    ],
+    "sicher": true,
+    "notiz": "contrôle de largeur au téléphone en portrait (360, 375, 412 px) de la vue « dokumentation », sans défilement horizontal (DispoFalten.jsx pour le Wochenplan) ; mise en page seule, aucune porte."
+  },
+  {
+    "deckt": "funktion:U|telefon-hochformat-474|hoch474-verlauf",
+    "herkunft": "2026-11-28/mitarbeiter/27",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": null,
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "mitarbeiter",
+    "lesen": [
+      {
+        "profil": "mitarbeiter",
+        "schirm": "telefon-hochformat-474",
+        "anker": "hoch474-verlauf"
+      }
+    ],
+    "sicher": true,
+    "notiz": "contrôle de largeur au téléphone en portrait (360, 375, 412 px) de la vue « verlauf », sans défilement horizontal (DispoFalten.jsx pour le Wochenplan) ; mise en page seule, aucune porte."
+  },
+  {
+    "deckt": "funktion:U|telefon-hochformat-474|hoch474-diagnose",
+    "herkunft": "2026-11-28/mitarbeiter/27",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": null,
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "mitarbeiter",
+    "lesen": [
+      {
+        "profil": "mitarbeiter",
+        "schirm": "telefon-hochformat-474",
+        "anker": "hoch474-diagnose"
+      }
+    ],
+    "sicher": true,
+    "notiz": "contrôle de largeur au téléphone en portrait (360, 375, 412 px) de la vue « diagnose », sans défilement horizontal (DispoFalten.jsx pour le Wochenplan) ; mise en page seule, aucune porte."
+  },
+  {
+    "deckt": "funktion:U|telefon-hochformat-474|hoch474-konto",
+    "herkunft": "2026-11-28/mitarbeiter/27",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": null,
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "mitarbeiter",
+    "lesen": [
+      {
+        "profil": "mitarbeiter",
+        "schirm": "telefon-hochformat-474",
+        "anker": "hoch474-konto"
+      }
+    ],
+    "sicher": true,
+    "notiz": "contrôle de largeur au téléphone en portrait (360, 375, 412 px) de la vue « konto », sans défilement horizontal (DispoFalten.jsx pour le Wochenplan) ; mise en page seule, aucune porte."
+  },
+  {
+    "deckt": "funktion:U|telefon-hochformat-474|hoch474-showroom",
+    "herkunft": "2026-11-28/mitarbeiter/27",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": null,
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "mitarbeiter",
+    "lesen": [
+      {
+        "profil": "mitarbeiter",
+        "schirm": "telefon-hochformat-474",
+        "anker": "hoch474-showroom"
+      }
+    ],
+    "sicher": true,
+    "notiz": "contrôle de largeur au téléphone en portrait (360, 375, 412 px) de la vue « showroom », sans défilement horizontal (DispoFalten.jsx pour le Wochenplan) ; mise en page seule, aucune porte."
+  },
+  {
+    "deckt": "funktion:U|telefon-hochformat-474|hoch474-ma-heute",
+    "herkunft": "2026-11-28/mitarbeiter/27",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": null,
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "mitarbeiter",
+    "lesen": [
+      {
+        "profil": "mitarbeiter",
+        "schirm": "heute",
+        "anker": "hoch474-ma-heute"
+      }
+    ],
+    "sicher": true,
+    "notiz": "contrôle de largeur au téléphone en portrait (360, 375, 412 px) de l'onglet « heute » du Mitarbeiter (?dev=ma) ; mise en page seule, aucun bouton qui écrit."
+  },
+  {
+    "deckt": "funktion:U|telefon-hochformat-474|hoch474-ma-plan",
+    "herkunft": "2026-11-28/mitarbeiter/27",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": null,
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "mitarbeiter",
+    "lesen": [
+      {
+        "profil": "mitarbeiter",
+        "schirm": "plan",
+        "anker": "hoch474-ma-plan"
+      }
+    ],
+    "sicher": true,
+    "notiz": "contrôle de largeur au téléphone en portrait (360, 375, 412 px) de l'onglet « plan » du Mitarbeiter (?dev=ma) ; mise en page seule, aucun bouton qui écrit."
+  },
+  {
+    "deckt": "funktion:BE|mitarbeiter|mitarbeiter-chat-schicht",
+    "herkunft": "2026-11-29/mitarbeiter/19",
+    "art": "schreiben",
+    "tor": "chatRepository.senden",
+    "torImSweep": true,
+    "torOrt": "src/modules/chat/repository.js:592",
+    "aufruf": "src/modules/chat/components/MaChatSchichten.jsx:363",
+    "weitereTore": [],
+    "lesePorte": "chatRepository.nachrichten",
+    "akteur": "mitarbeiter",
+    "lesen": [
+      {
+        "profil": "mitarbeiter",
+        "schirm": "chat",
+        "anker": "mitarbeiter-chat-schicht"
+      }
+    ],
+    "sicher": true,
+    "notiz": "MaChatSchichten l.363 konv.senden (hooks.js:46) → chatRepository.senden ; l'ouverture du fil passe avant par schichtKonvId l.117 ; canal horizontal, seuls les collègues le relisent."
+  },
+  {
+    "deckt": "funktion:BE|mitarbeiter|mitarbeiter-chat-dispo",
+    "herkunft": "2026-11-29/mitarbeiter/19",
+    "art": "schreiben",
+    "tor": "App.setMsgs",
+    "torImSweep": false,
+    "torOrt": "src/legacy/App.jsx:1928",
+    "aufruf": "src/legacy/App.jsx:20793",
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "mitarbeiter",
+    "lesen": [
+      {
+        "profil": "einsatzleiter",
+        "schirm": "msgs",
+        "anker": "einsatzleiter-msgs-envoyer"
+      },
+      {
+        "profil": "unterkunft",
+        "schirm": "msgs",
+        "anker": "unterkunft-msgs"
+      }
+    ],
+    "sicher": true,
+    "notiz": "➤ l.20793 sendDispo → setMsgs (from ma, rm true) → state:msgs l.1928 ; le thème dirige vers Lohn, Kraftstoff, Material ou Einsatzleitung ; la modification/suppression des 30 minutes passe aussi par setMsgs."
+  },
+  {
+    "deckt": "funktion:BE|mitarbeiter|mitarbeiter-schwarzes-brett",
+    "herkunft": "2026-11-29/mitarbeiter/19",
+    "art": "schreiben",
+    "tor": "anschlaegeRepository.alsGelesen",
+    "torImSweep": true,
+    "torOrt": "src/modules/anschlaege/repository.js:328",
+    "aufruf": "src/modules/anschlaege/components/MaAnschlaege.jsx:140",
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "mitarbeiter",
+    "lesen": [
+      {
+        "profil": "einsatzleiter",
+        "schirm": "msgs",
+        "anker": "einsatzleiter-brett-publier"
+      },
+      {
+        "profil": "projektmanager",
+        "schirm": "msgs",
+        "anker": "pm-aushang-suivi"
+      }
+    ],
+    "sicher": true,
+    "notiz": "bouton « gelesen & verstanden » l.140 → an.alsGelesen (hooks.js:154) → anschlaegeRepository.alsGelesen ; le retrait de lecture passe par lesungZuruecknehmen."
+  },
+  {
+    "deckt": "funktion:BE|mitarbeiter|mitarbeiter-hors-ligne",
+    "herkunft": "2026-11-29/mitarbeiter/20",
+    "art": "schreiben",
+    "tor": "storage.sSet",
+    "torImSweep": false,
+    "torOrt": "src/lib/storage.js:666",
+    "aufruf": "src/lib/storage.js:762",
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "mitarbeiter",
+    "lesen": [
+      {
+        "profil": "mitarbeiter",
+        "schirm": "ma",
+        "anker": "mitarbeiter-hors-ligne"
+      }
+    ],
+    "sicher": false,
+    "notiz": "transversal : sSet l.666 met la clef en file via ausstandMerken (l.762, motif netz) quand le réseau manque ; incertain : ce n'est pas un bouton mais un mécanisme de stockage, donc tor = storage.sSet par défaut et pas une porte du sweep."
+  },
+  {
+    "deckt": "funktion:U|ma-dokument|mad-r1",
+    "herkunft": "2026-11-29/mitarbeiter/21",
+    "art": "schreiben",
+    "tor": "dokumentAblage.unterschreiben",
+    "torImSweep": true,
+    "torOrt": "src/lib/dokument/ablage.js:1824",
+    "aufruf": "src/components/MaDokument.jsx:380",
+    "weitereTore": [
+      "dokumentAblage.geoeffnet"
+    ],
+    "lesePorte": "dokumentAblage.liste",
+    "akteur": "mitarbeiter",
+    "lesen": [
+      {
+        "profil": "einsatzleiter",
+        "schirm": "dokument-ansicht",
+        "anker": "dokument-ansicht-r19"
+      },
+      {
+        "profil": "lnb",
+        "schirm": "ln-postfach",
+        "anker": "lnp-r8"
+      },
+      {
+        "profil": "mitarbeiter",
+        "schirm": "ma-dokument",
+        "anker": "mad-r1"
+      }
+    ],
+    "sicher": true,
+    "notiz": "pad de signature → onUnterschreiben l.380 → dokumentAblage.unterschreiben ; la zone client se signe sur l'appareil du Sakra ; l'ouverture du document consigne geoeffnet (l.169)."
+  },
+  {
+    "deckt": "funktion:U|ma-dokument|mad-r2",
+    "herkunft": "2026-11-29/mitarbeiter/21",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": "src/components/MaDokument.jsx:362",
+    "weitereTore": [],
+    "lesePorte": "dokumentAblage.liste",
+    "akteur": "mitarbeiter",
+    "lesen": [
+      {
+        "profil": "mitarbeiter",
+        "schirm": "ma-dokument",
+        "anker": "mad-r2"
+      }
+    ],
+    "sicher": true,
+    "notiz": "unterschriftPruefen (MaDokument.jsx:362) juge la zone (darfZoneUnterschreiben) et affiche le motif ; aucune porte sans signature."
+  },
+  {
+    "deckt": "funktion:U|ma-dokument|mad-r3",
+    "herkunft": "2026-11-29/mitarbeiter/21",
+    "art": "schreiben",
+    "tor": "dokumentAblage.anManagerZurueck",
+    "torImSweep": true,
+    "torOrt": "src/lib/dokument/ablage.js:1120",
+    "aufruf": "src/components/MaDokument.jsx:349",
+    "weitereTore": [],
+    "lesePorte": "dokumentAblage.liste",
+    "akteur": "mitarbeiter",
+    "lesen": [
+      {
+        "profil": "lnb",
+        "schirm": "ln-postfach",
+        "anker": "lnp-r8"
+      },
+      {
+        "profil": "einsatzleiter",
+        "schirm": "dokument-ansicht",
+        "anker": "dokument-ansicht-r20"
+      }
+    ],
+    "sicher": true,
+    "notiz": "dokument.zurueck-an-manager → anManagerZurueck l.349 → dokumentAblage.anManagerZurueck ; avant signature le bouton est grisé avec son title ; la cloche part chez les profils qui tiennent la vue ln."
+  },
+  {
+    "deckt": "funktion:U|ma-dokument|mad-r4",
+    "herkunft": "2026-11-29/mitarbeiter/21",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": "src/components/MaDokument.jsx:169",
+    "weitereTore": [],
+    "lesePorte": "dokumentAblage.liste",
+    "akteur": "mitarbeiter",
+    "lesen": [
+      {
+        "profil": "mitarbeiter",
+        "schirm": "ma-dokument",
+        "anker": "mad-r4"
+      }
+    ],
+    "sicher": true,
+    "notiz": "les trois manques (ungelesen, weg, ohne-vorlage) sont des états d'affichage de MaDokument sur dokumentAblage.liste ; aucune écriture."
+  },
+  {
+    "deckt": "funktion:BE|mitarbeiter|mitarbeiter-schicht-bestaetigen",
+    "herkunft": "2026-11-29/mitarbeiter/22",
+    "art": "schreiben",
+    "tor": "bestaetigungRepository.antwort",
+    "torImSweep": true,
+    "torOrt": "src/modules/bestaetigung/repository.js:303",
+    "aufruf": "src/legacy/App.jsx:20115",
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "mitarbeiter",
+    "lesen": [
+      {
+        "profil": "einsatzleiter",
+        "schirm": "unbest",
+        "anker": "einsatzleiter-unbest-board-lecture"
+      },
+      {
+        "profil": "teamleiter",
+        "schirm": "unbest",
+        "anker": "teamleiter-unbest-board"
+      },
+      {
+        "profil": "mitarbeiter",
+        "schirm": "antr",
+        "anker": "mitarbeiter-kraftstoff-anfrage"
+      }
+    ],
+    "sicher": true,
+    "notiz": "SchichtBestaetigung onAntwort l.20323 → antworte l.20115 → best.antworten (hooks.js:51) → commande schichtBestaetigen → bestaetigungRepository.antwort (befehle.js:160) ; un refus écrit aussi un message via setMsgs l.20117."
+  },
+  {
+    "deckt": "funktion:BE|mitarbeiter|mitarbeiter-ganze-woche",
+    "herkunft": "2026-11-29/mitarbeiter/22",
+    "art": "schreiben",
+    "tor": "bestaetigungRepository.wocheBestaetigen",
+    "torImSweep": true,
+    "torOrt": "src/modules/bestaetigung/repository.js:327",
+    "aufruf": "src/legacy/App.jsx:20136",
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "mitarbeiter",
+    "lesen": [
+      {
+        "profil": "einsatzleiter",
+        "schirm": "unbest",
+        "anker": "einsatzleiter-unbest-board-lecture"
+      },
+      {
+        "profil": "lohn",
+        "schirm": "lohnmonat",
+        "anker": "lohn-monat-ouvrir"
+      }
+    ],
+    "sicher": true,
+    "notiz": "GanzeWocheLeiste onAlle l.20285 et bouton l.20553 → wocheOk → best.wocheBestaetigen l.20136 (hooks.js:64) → commande wocheBestaetigen → bestaetigungRepository.wocheBestaetigen (befehle.js:214)."
+  },
+  {
+    "deckt": "funktion:BE|mitarbeiter|mitarbeiter-ist-zeit",
+    "herkunft": "2026-11-29/mitarbeiter/22",
+    "art": "schreiben",
+    "tor": "zeitbefundRepository.istSetzen",
+    "torImSweep": true,
+    "torOrt": "src/modules/zeitbefund/repository.js:368",
+    "aufruf": "src/legacy/App.jsx:20017",
+    "weitereTore": [
+      "notificationsRepository.sende",
+      "lohnKlaerungRepository.anlegen"
+    ],
+    "lesePorte": "abschlussRepository.istGeschlossen",
+    "akteur": "mitarbeiter",
+    "lesen": [
+      {
+        "profil": "einsatzleiter",
+        "schirm": "cockpit",
+        "anker": "einsatzleiter-cockpit-ist-zeiten"
+      },
+      {
+        "profil": "lohn",
+        "schirm": "lohnmonat",
+        "anker": "lohn-monat-ouvrir"
+      }
+    ],
+    "sicher": true,
+    "notiz": "saveIst l.19986 : mois ouvert → setIst l.20017 → istDurchZeitbefund → zeitbefundRepository.istSetzen puis cloche ist_abweichung ; mois clos → lohnKlaerungRepository.anlegen l.20004 + cloche à dispo:lohn."
+  },
+  {
+    "deckt": "funktion:BE|mitarbeiter|mitarbeiter-ln",
+    "herkunft": "2026-11-29/mitarbeiter/22",
+    "art": "schreiben",
+    "tor": "App.setLnState",
+    "torImSweep": false,
+    "torOrt": "src/legacy/App.jsx:1951",
+    "aufruf": "src/legacy/App.jsx:19932",
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "mitarbeiter",
+    "lesen": [
+      {
+        "profil": "lnb",
+        "schirm": "ln",
+        "anker": "lnb-liste-travail"
+      },
+      {
+        "profil": "lnb",
+        "schirm": "ln",
+        "anker": "lnb-akzeptieren"
+      }
+    ],
+    "sicher": true,
+    "notiz": "upLn l.19932 pose la meta dans setLnState → spiegelSchreiben(\"state:ln\") l.1951 (saveFile pour la pièce) ; « digital erfasst » l.20467 et « entfernen » l.20464 passent aussi par setLnState ; sans porte nommée."
+  },
+  {
+    "deckt": "funktion:BE|mitarbeiter|mitarbeiter-anwesenheit",
+    "herkunft": "2026-11-29/mitarbeiter/22",
+    "art": "schreiben",
+    "tor": "App.mutiereAnwesen",
+    "torImSweep": false,
+    "torOrt": "src/legacy/App.jsx:2132",
+    "aufruf": "src/legacy/App.jsx:20345",
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "mitarbeiter",
+    "lesen": [
+      {
+        "profil": "einsatzleiter",
+        "schirm": "durchfuehrung",
+        "anker": "einsatzleiter-praesenz-kontrolle"
+      },
+      {
+        "profil": "teamleiter",
+        "schirm": "durchfuehrung",
+        "anker": "teamleiter-praesenz-kontrolle"
+      },
+      {
+        "profil": "einsatzleiter",
+        "schirm": "durchfuehrung",
+        "anker": "einsatzleiter-durch-alle-bestaetigen"
+      }
+    ],
+    "sicher": true,
+    "notiz": "onClick l.20345 → mutiereAnwesen ; unterwegs, vorort, feierabend ne sont pas des PRAESENZ_STATUS, donc anwesenAuftrag rend fehlt et la file écrit state:anwesen par sSet l.2132 sans porte."
+  },
+  {
+    "deckt": "funktion:BE|mitarbeiter|mitarbeiter-sakra-team",
+    "herkunft": "2026-11-29/mitarbeiter/22",
+    "art": "schreiben",
+    "tor": "zeitbefundRepository.melden",
+    "torImSweep": true,
+    "torOrt": "src/modules/zeitbefund/repository.js:249",
+    "aufruf": "src/legacy/App.jsx:20389",
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "mitarbeiter",
+    "lesen": [
+      {
+        "profil": "einsatzleiter",
+        "schirm": "durchfuehrung",
+        "anker": "einsatzleiter-praesenz-kontrolle"
+      },
+      {
+        "profil": "teamleiter",
+        "schirm": "durchfuehrung",
+        "anker": "teamleiter-praesenz-kontrolle"
+      }
+    ],
+    "sicher": true,
+    "notiz": "onClick l.20389 → mutiereAnwesen avec von:\"sakra\" et statut anwesend/abwesend → anwesenAuftrag → zeitbefundRepository.melden (App.jsx:2113) ; sans plan chargé, repli sur sSet."
+  },
+  {
+    "deckt": "funktion:BE|mitarbeiter|mitarbeiter-problem-melden",
+    "herkunft": "2026-11-29/mitarbeiter/22",
+    "art": "schreiben",
+    "tor": "App.setMsgs",
+    "torImSweep": false,
+    "torOrt": "src/legacy/App.jsx:1928",
+    "aufruf": "src/legacy/App.jsx:20145",
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "mitarbeiter",
+    "lesen": [
+      {
+        "profil": "einsatzleiter",
+        "schirm": "msgs",
+        "anker": "einsatzleiter-msgs-envoyer"
+      },
+      {
+        "profil": "einsatzleiter",
+        "schirm": "cockpit",
+        "anker": "einsatzleiter-cockpit-accueil"
+      }
+    ],
+    "sicher": true,
+    "notiz": "« Jetzt melden » l.20601 → sendProblem → setMsgs l.20145 (topic problem) → spiegelSchreiben(\"state:msgs\") l.1928 ; sans porte."
+  },
+  {
+    "deckt": "funktion:BE|mitarbeiter|mitarbeiter-kann-nicht",
+    "herkunft": "2026-11-29/mitarbeiter/22",
+    "art": "schreiben",
+    "tor": "App.setMsgs",
+    "torImSweep": false,
+    "torOrt": "src/legacy/App.jsx:1928",
+    "aufruf": "src/legacy/App.jsx:20505",
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "mitarbeiter",
+    "lesen": [
+      {
+        "profil": "einsatzleiter",
+        "schirm": "msgs",
+        "anker": "einsatzleiter-msgs-envoyer"
+      },
+      {
+        "profil": "einsatzleiter",
+        "schirm": "plan",
+        "anker": "einsatzleiter-plan-equipe-affecter"
+      }
+    ],
+    "sicher": true,
+    "notiz": "bouton l.20507 → frage motif → setMsgs l.20505 (topic allgemein, « ABSAGE ») → state:msgs ; ne touche pas state:conf2, sans porte."
+  },
+  {
+    "deckt": "funktion:BE|mitarbeiter|mitarbeiter-stunden",
+    "herkunft": "2026-11-29/mitarbeiter/23",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": "src/legacy/App.jsx:20607",
+    "weitereTore": [],
+    "lesePorte": "planungRepository.readWeek",
+    "akteur": "mitarbeiter",
+    "lesen": [
+      {
+        "profil": "mitarbeiter",
+        "schirm": "stunden",
+        "anker": "mitarbeiter-stunden"
+      },
+      {
+        "profil": "lohn",
+        "schirm": "lohnmonat",
+        "anker": "lohn-monat-ouvrir"
+      },
+      {
+        "profil": "verwaltung",
+        "schirm": "urlaubverw",
+        "anker": "verwaltung-urlaubskonto-bearbeiten"
+      }
+    ],
+    "sicher": true,
+    "notiz": "MaStunden l.20607 lit les semaines chargées (planungRepository.readWeek) et le Urlaubskonto (useVerwaltung → verwaltungRepository.uebersicht) ; aucun bouton d'écriture."
+  },
+  {
+    "deckt": "funktion:U|telefon-hochformat-474|hoch474-antr",
+    "herkunft": "2026-11-29/mitarbeiter/24",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": null,
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "mitarbeiter",
+    "lesen": [
+      {
+        "profil": "mitarbeiter",
+        "schirm": "telefon-hochformat-474",
+        "anker": "hoch474-antr"
+      }
+    ],
+    "sicher": true,
+    "notiz": "contrôle de largeur au téléphone en portrait (360, 375, 412 px) de la vue « antr », sans défilement horizontal (DispoFalten.jsx pour le Wochenplan) ; mise en page seule, aucune porte."
+  },
+  {
+    "deckt": "funktion:U|telefon-hochformat-474|hoch474-abwesenheiten",
+    "herkunft": "2026-11-29/mitarbeiter/24",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": null,
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "mitarbeiter",
+    "lesen": [
+      {
+        "profil": "mitarbeiter",
+        "schirm": "telefon-hochformat-474",
+        "anker": "hoch474-abwesenheiten"
+      }
+    ],
+    "sicher": true,
+    "notiz": "contrôle de largeur au téléphone en portrait (360, 375, 412 px) de la vue « abwesenheiten », sans défilement horizontal (DispoFalten.jsx pour le Wochenplan) ; mise en page seule, aucune porte."
+  },
+  {
+    "deckt": "funktion:U|telefon-hochformat-474|hoch474-todos",
+    "herkunft": "2026-11-29/mitarbeiter/24",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": null,
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "mitarbeiter",
+    "lesen": [
+      {
+        "profil": "mitarbeiter",
+        "schirm": "telefon-hochformat-474",
+        "anker": "hoch474-todos"
+      }
+    ],
+    "sicher": true,
+    "notiz": "contrôle de largeur au téléphone en portrait (360, 375, 412 px) de la vue « todos », sans défilement horizontal (DispoFalten.jsx pour le Wochenplan) ; mise en page seule, aucune porte."
+  },
+  {
+    "deckt": "funktion:U|telefon-hochformat-474|hoch474-unterkunft",
+    "herkunft": "2026-11-29/mitarbeiter/24",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": null,
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "mitarbeiter",
+    "lesen": [
+      {
+        "profil": "mitarbeiter",
+        "schirm": "telefon-hochformat-474",
+        "anker": "hoch474-unterkunft"
+      }
+    ],
+    "sicher": true,
+    "notiz": "contrôle de largeur au téléphone en portrait (360, 375, 412 px) de la vue « unterkunft », sans défilement horizontal (DispoFalten.jsx pour le Wochenplan) ; mise en page seule, aucune porte."
+  },
+  {
+    "deckt": "funktion:U|telefon-hochformat-474|hoch474-fahrgemeinschaft",
+    "herkunft": "2026-11-29/mitarbeiter/24",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": null,
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "mitarbeiter",
+    "lesen": [
+      {
+        "profil": "mitarbeiter",
+        "schirm": "telefon-hochformat-474",
+        "anker": "hoch474-fahrgemeinschaft"
+      }
+    ],
+    "sicher": true,
+    "notiz": "contrôle de largeur au téléphone en portrait (360, 375, 412 px) de la vue « fahrgemeinschaft », sans défilement horizontal (DispoFalten.jsx pour le Wochenplan) ; mise en page seule, aucune porte."
+  },
+  {
+    "deckt": "funktion:U|telefon-hochformat-474|hoch474-fzliste",
+    "herkunft": "2026-11-29/mitarbeiter/24",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": null,
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "mitarbeiter",
+    "lesen": [
+      {
+        "profil": "mitarbeiter",
+        "schirm": "telefon-hochformat-474",
+        "anker": "hoch474-fzliste"
+      }
+    ],
+    "sicher": true,
+    "notiz": "contrôle de largeur au téléphone en portrait (360, 375, 412 px) de la vue « fzliste », sans défilement horizontal (DispoFalten.jsx pour le Wochenplan) ; mise en page seule, aucune porte."
+  },
+  {
+    "deckt": "funktion:U|telefon-hochformat-474|hoch474-fzzuord",
+    "herkunft": "2026-11-29/mitarbeiter/24",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": null,
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "mitarbeiter",
+    "lesen": [
+      {
+        "profil": "mitarbeiter",
+        "schirm": "telefon-hochformat-474",
+        "anker": "hoch474-fzzuord"
+      }
+    ],
+    "sicher": true,
+    "notiz": "contrôle de largeur au téléphone en portrait (360, 375, 412 px) de la vue « fzzuord », sans défilement horizontal (DispoFalten.jsx pour le Wochenplan) ; mise en page seule, aucune porte."
+  },
+  {
+    "deckt": "funktion:U|telefon-hochformat-474|hoch474-fzprotokoll",
+    "herkunft": "2026-11-29/mitarbeiter/24",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": null,
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "mitarbeiter",
+    "lesen": [
+      {
+        "profil": "mitarbeiter",
+        "schirm": "telefon-hochformat-474",
+        "anker": "hoch474-fzprotokoll"
+      }
+    ],
+    "sicher": true,
+    "notiz": "contrôle de largeur au téléphone en portrait (360, 375, 412 px) de la vue « fzprotokoll », sans défilement horizontal (DispoFalten.jsx pour le Wochenplan) ; mise en page seule, aucune porte."
+  },
+  {
+    "deckt": "funktion:U|telefon-hochformat-474|hoch474-ma-stunden",
+    "herkunft": "2026-11-29/mitarbeiter/25",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": null,
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "mitarbeiter",
+    "lesen": [
+      {
+        "profil": "mitarbeiter",
+        "schirm": "stunden",
+        "anker": "hoch474-ma-stunden"
+      }
+    ],
+    "sicher": true,
+    "notiz": "contrôle de largeur au téléphone en portrait (360, 375, 412 px) de l'onglet « stunden » du Mitarbeiter (?dev=ma) ; mise en page seule, aucun bouton qui écrit."
+  },
+  {
+    "deckt": "funktion:U|telefon-hochformat-474|hoch474-ma-chat",
+    "herkunft": "2026-11-29/mitarbeiter/25",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": null,
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "mitarbeiter",
+    "lesen": [
+      {
+        "profil": "mitarbeiter",
+        "schirm": "chat",
+        "anker": "hoch474-ma-chat"
+      }
+    ],
+    "sicher": true,
+    "notiz": "contrôle de largeur au téléphone en portrait (360, 375, 412 px) de l'onglet « chat » du Mitarbeiter (?dev=ma) ; mise en page seule, aucun bouton qui écrit."
+  },
+  {
+    "deckt": "funktion:U|telefon-hochformat-474|hoch474-ma-material",
+    "herkunft": "2026-11-29/mitarbeiter/25",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": null,
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "mitarbeiter",
+    "lesen": [
+      {
+        "profil": "mitarbeiter",
+        "schirm": "material",
+        "anker": "hoch474-ma-material"
+      }
+    ],
+    "sicher": true,
+    "notiz": "contrôle de largeur au téléphone en portrait (360, 375, 412 px) de l'onglet « material » du Mitarbeiter (?dev=ma) ; mise en page seule, aucun bouton qui écrit."
+  },
+  {
+    "deckt": "funktion:U|telefon-hochformat-474|hoch474-ma-antr",
+    "herkunft": "2026-11-29/mitarbeiter/25",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": null,
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "mitarbeiter",
+    "lesen": [
+      {
+        "profil": "mitarbeiter",
+        "schirm": "antr",
+        "anker": "hoch474-ma-antr"
+      }
+    ],
+    "sicher": true,
+    "notiz": "contrôle de largeur au téléphone en portrait (360, 375, 412 px) de l'onglet « antr » du Mitarbeiter (?dev=ma) ; mise en page seule, aucun bouton qui écrit."
+  },
+  {
+    "deckt": "funktion:U|telefon-hochformat-474|hoch474-ma-profil",
+    "herkunft": "2026-11-29/mitarbeiter/25",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": null,
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "mitarbeiter",
+    "lesen": [
+      {
+        "profil": "mitarbeiter",
+        "schirm": "profil",
+        "anker": "hoch474-ma-profil"
+      }
+    ],
+    "sicher": true,
+    "notiz": "contrôle de largeur au téléphone en portrait (360, 375, 412 px) de l'onglet « profil » du Mitarbeiter (?dev=ma) ; mise en page seule, aucun bouton qui écrit."
+  },
+  {
+    "deckt": "funktion:BE|mitarbeiter|mitarbeiter-cloche",
+    "herkunft": "2026-11-30/mitarbeiter/20",
+    "art": "schreiben",
+    "tor": "bestaetigungRepository.antwort",
+    "torImSweep": true,
+    "torOrt": "src/modules/bestaetigung/repository.js:303",
+    "aufruf": "src/legacy/App.jsx:19385",
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "mitarbeiter",
+    "lesen": [
+      {
+        "profil": "einsatzleiter",
+        "schirm": "unbest",
+        "anker": "einsatzleiter-unbest-board-lecture"
+      },
+      {
+        "profil": "mitarbeiter",
+        "schirm": "plan",
+        "anker": "mitarbeiter-schicht-bestaetigen"
+      }
+    ],
+    "sicher": true,
+    "notiz": "NotificationBell onEntscheidung l.19341 → bestaetigungRepository.antwort direct l.19385 (sans la commande schichtBestaetigen) ; refus avec motif Pflicht."
+  },
+  {
+    "deckt": "funktion:U|kontrolle-vorbereiten|kontrolle-vorbereiten-r1",
+    "herkunft": "2026-11-30/mitarbeiter/21",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": "src/modules/projekte/components/KontrolleVorbereiten.jsx:280",
+    "weitereTore": [],
+    "lesePorte": "qmFreigabeRepository.liste",
+    "akteur": "mitarbeiter",
+    "lesen": [
+      {
+        "profil": "mitarbeiter",
+        "schirm": "kontrolle-vorbereiten",
+        "anker": "kontrolle-vorbereiten-r1"
+      }
+    ],
+    "sicher": true,
+    "notiz": "kontrolle.konflikt (l.280) nomme les quatre versions du gabarit et celle qui fait foi ; lecture de la QM-Freigabe via qmFreigabeRepository.liste (PhaseCSchirme.jsx:146), rien n'est écrit."
+  },
+  {
+    "deckt": "funktion:U|kontrolle-vorbereiten|kontrolle-vorbereiten-r2",
+    "herkunft": "2026-11-30/mitarbeiter/21",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": "src/modules/projekte/components/KontrolleVorbereiten.jsx:357",
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "mitarbeiter",
+    "lesen": [
+      {
+        "profil": "mitarbeiter",
+        "schirm": "kontrolle-vorbereiten",
+        "anker": "kontrolle-vorbereiten-r2"
+      }
+    ],
+    "sicher": true,
+    "notiz": "kontrolle.umfang-waehlen (l.357) ne fait que changer la portée et la liste des jours en état local ; aucune écriture."
+  },
+  {
+    "deckt": "funktion:U|kontrolle-vorbereiten|kontrolle-vorbereiten-r3",
+    "herkunft": "2026-11-30/mitarbeiter/21",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": "src/modules/projekte/components/KontrolleVorbereiten.jsx:178",
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "mitarbeiter",
+    "lesen": [
+      {
+        "profil": "mitarbeiter",
+        "schirm": "kontrolle-vorbereiten",
+        "anker": "kontrolle-vorbereiten-r3"
+      }
+    ],
+    "sicher": true,
+    "notiz": "vorbereiten() l.178 : sans jour choisi, vorbereitung.refus pose le refus et son title avant tout appel ; aucune porte atteinte."
+  },
+  {
+    "deckt": "funktion:U|kontrolle-vorbereiten|kontrolle-vorbereiten-r4",
+    "herkunft": "2026-11-30/mitarbeiter/21",
+    "art": "schreiben",
+    "tor": "dokumentAblage.nachfuehren",
+    "torImSweep": true,
+    "torOrt": "src/lib/dokument/ablage.js:516",
+    "aufruf": "src/modules/phasec/PhaseCSchirme.jsx:489",
+    "weitereTore": [],
+    "lesePorte": "qmFreigabeRepository.liste",
+    "akteur": "einsatzleiter",
+    "lesen": [
+      {
+        "profil": "einsatzleiter",
+        "schirm": "kontrolle-vorbereiten",
+        "anker": "kontrolle-vorbereiten-r4"
+      },
+      {
+        "profil": "teamleiter",
+        "schirm": "postfach",
+        "anker": "teamleiter-postfach"
+      },
+      {
+        "profil": "einsatzleiter",
+        "schirm": "dokument-ansicht",
+        "anker": "dokument-ansicht-r1"
+      }
+    ],
+    "sicher": true,
+    "notiz": "kontrolle.vorbereiten (KontrolleVorbereiten.jsx:451) → onVorbereiten → kontrolleVorbereitenGeste l.477 → dokumentAblage.nachfuehren l.489 ; le droit dateien exclut le Mitarbeiter, acteur corrigé en einsatzleiter."
+  },
+  {
+    "deckt": "funktion:U|kontrolle-vorbereiten|kontrolle-vorbereiten-r5",
+    "herkunft": "2026-11-30/mitarbeiter/21",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": "src/modules/projekte/components/KontrolleVorbereiten.jsx:393",
+    "weitereTore": [],
+    "lesePorte": "qmFreigabeRepository.liste",
+    "akteur": "mitarbeiter",
+    "lesen": [
+      {
+        "profil": "mitarbeiter",
+        "schirm": "kontrolle-vorbereiten",
+        "anker": "kontrolle-vorbereiten-r5"
+      }
+    ],
+    "sicher": true,
+    "notiz": "kontrolle.manko (l.393) liste les manques calculés par kontrolleVorbereiten, dont QM-Freigabe lue par qmFreigabeRepository.liste ; lecture seule."
+  },
+  {
+    "deckt": "funktion:U|kontrolle-vorbereiten|kontrolle-vorbereiten-r6",
+    "herkunft": "2026-11-30/mitarbeiter/21",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": "src/modules/projekte/components/KontrolleVorbereiten.jsx:464",
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "mitarbeiter",
+    "lesen": [
+      {
+        "profil": "mitarbeiter",
+        "schirm": "kontrolle-vorbereiten",
+        "anker": "kontrolle-vorbereiten-r6"
+      }
+    ],
+    "sicher": true,
+    "notiz": "sans darfSchreiben (droit dateien) kontrolle.aktionen se réduit à la phrase du droit manquant (l.464) ; aucun geste, aucune porte."
+  },
+  {
+    "deckt": "funktion:U|kontrolle-vorbereiten|kontrolle-vorbereiten-r7",
+    "herkunft": "2026-11-30/mitarbeiter/21",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": null,
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "mitarbeiter",
+    "lesen": [
+      {
+        "profil": "mitarbeiter",
+        "schirm": "kontrolle-vorbereiten",
+        "anker": "kontrolle-vorbereiten-r7"
+      }
+    ],
+    "sicher": true,
+    "notiz": "mise en page à 375 px (une colonne, jours de 44 px) du panneau KontrolleVorbereiten ; lecture seule."
+  },
+  {
+    "deckt": "funktion:U|kontrolle-vorbereiten|kontrolle-vorbereiten-r8",
+    "herkunft": "2026-11-30/mitarbeiter/21",
+    "art": "schreiben",
+    "tor": "qmFreigabeRepository.freigabeErteilen",
+    "torImSweep": true,
+    "torOrt": "src/modules/projekte/qmFreigabe.js:143",
+    "aufruf": "src/modules/phasec/PhaseCSchirme.jsx:745",
+    "weitereTore": [],
+    "lesePorte": "qmFreigabeRepository.liste",
+    "akteur": "teamleiter",
+    "lesen": [
+      {
+        "profil": "teamleiter",
+        "schirm": "kontrolle-vorbereiten",
+        "anker": "kontrolle-vorbereiten-r8"
+      },
+      {
+        "profil": "einsatzleiter",
+        "schirm": "kontrolle-vorbereiten",
+        "anker": "kontrolle-vorbereiten-r5"
+      }
+    ],
+    "sicher": true,
+    "notiz": "kontrolle.freigeben (KontrolleVorbereiten.jsx:326) → freigeben() l.218 → onFreigeben → freigebenGeste l.745 → qmFreigabeRepository.freigabeErteilen ; droit qm_freigabe (master, chefin, teamleiter, qm), acteur corrigé en teamleiter."
+  },
+  {
+    "deckt": "funktion:BE|mitarbeiter|mitarbeiter-material-qr",
+    "herkunft": "2026-11-30/mitarbeiter/22",
+    "art": "schreiben",
+    "tor": "materialRepository.bewegungBuchen",
+    "torImSweep": true,
+    "torOrt": "src/modules/material/repository.js:2266",
+    "aufruf": "src/modules/material/components/MaterialMaBereich.jsx:514",
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "mitarbeiter",
+    "lesen": [
+      {
+        "profil": "material",
+        "schirm": "material",
+        "anker": "material-rueckgabe-radar"
+      },
+      {
+        "profil": "material",
+        "schirm": "matverfolgung",
+        "anker": "material-storno-position"
+      }
+    ],
+    "sicher": true,
+    "notiz": "MaMaterialSheet.buchen(\"nehmen\") l.514 → mat.bewegungBuchen (hooks.js:59) → materialRepository.bewegungBuchen, typ ausgabe."
+  },
+  {
+    "deckt": "funktion:BE|mitarbeiter|mitarbeiter-material-zurueck",
+    "herkunft": "2026-11-30/mitarbeiter/22",
+    "art": "schreiben",
+    "tor": "materialRepository.rueckgabeEinreichen",
+    "torImSweep": true,
+    "torOrt": "src/modules/material/repository.js:2298",
+    "aufruf": "src/modules/material/components/MaterialMaBereich.jsx:524",
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "mitarbeiter",
+    "lesen": [
+      {
+        "profil": "material",
+        "schirm": "matverfolgung",
+        "anker": "material-rueckgabe-freigeben"
+      },
+      {
+        "profil": "material",
+        "schirm": "matverfolgung",
+        "anker": "material-rueckgabe-ablehnen"
+      }
+    ],
+    "sicher": true,
+    "notiz": "buchen(\"zurueck\") l.524 (foto Pflicht, saveFile) → mat.rueckgabeEinreichen (hooks.js:87) → materialRepository.rueckgabeEinreichen ; le stock ne bouge qu'à la Freigabe."
+  },
+  {
+    "deckt": "funktion:BE|mitarbeiter|mitarbeiter-material-uebergabe",
+    "herkunft": "2026-11-30/mitarbeiter/22",
+    "art": "schreiben",
+    "tor": "materialRepository.uebergabeBestaetigen",
+    "torImSweep": true,
+    "torOrt": "src/modules/material/repository.js:2288",
+    "aufruf": "src/modules/material/components/MaterialMaBereich.jsx:296",
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "mitarbeiter",
+    "lesen": [
+      {
+        "profil": "material",
+        "schirm": "matverfolgung",
+        "anker": "material-nicht-angekommen"
+      },
+      {
+        "profil": "material",
+        "schirm": "material",
+        "anker": "material-rueckgabe-radar"
+      }
+    ],
+    "sicher": true,
+    "notiz": "trois issues (l.296 tout accepter, l.326 partiel, l.362 refus) → mat.uebergabeBestaetigen (hooks.js:78) → materialRepository.uebergabeBestaetigen."
+  },
+  {
+    "deckt": "funktion:BE|mitarbeiter|mitarbeiter-psa",
+    "herkunft": "2026-11-30/mitarbeiter/23",
+    "art": "schreiben",
+    "tor": "App.setPsaq",
+    "torImSweep": false,
+    "torOrt": "src/legacy/App.jsx:2045",
+    "aufruf": "src/legacy/App.jsx:20513",
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "mitarbeiter",
+    "lesen": [
+      {
+        "profil": "mitarbeiter",
+        "schirm": "plan",
+        "anker": "mitarbeiter-psa"
+      }
+    ],
+    "sicher": true,
+    "notiz": "case à cocher l.20513 → setPsaq → spiegelSchreiben(\"state:psaq\") l.2045 ; sans porte, et aucun écran de la Disposition ne relit state:psaq (seul MaPlan l.20512 l'affiche)."
+  },
+  {
+    "deckt": "funktion:BE|mitarbeiter|mitarbeiter-notfall",
+    "herkunft": "2026-11-30/mitarbeiter/23",
+    "art": "schreiben",
+    "tor": "App.setMsgs",
+    "torImSweep": false,
+    "torOrt": "src/legacy/App.jsx:1928",
+    "aufruf": "src/legacy/App.jsx:20571",
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "mitarbeiter",
+    "lesen": [
+      {
+        "profil": "einsatzleiter",
+        "schirm": "msgs",
+        "anker": "einsatzleiter-msgs-envoyer"
+      },
+      {
+        "profil": "einsatzleiter",
+        "schirm": "cockpit",
+        "anker": "einsatzleiter-cockpit-accueil"
+      }
+    ],
+    "sicher": true,
+    "notiz": "« Meinen Standort senden » : géolocalisation puis setMsgs l.20571 (topic problem, NOTFALL-STANDORT) → state:msgs ; les liens tel:112 et tel:chef (l.20561-20562) n'écrivent rien."
+  },
+  {
+    "deckt": "funktion:BE|mitarbeiter|mitarbeiter-wecker",
+    "herkunft": "2026-11-30/mitarbeiter/23",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": "src/legacy/App.jsx:20265",
+    "weitereTore": [
+      "notificationsRepository.savePushSubscription"
+    ],
+    "lesePorte": null,
+    "akteur": "mitarbeiter",
+    "lesen": [
+      {
+        "profil": "mitarbeiter",
+        "schirm": "plan",
+        "anker": "mitarbeiter-wecker"
+      }
+    ],
+    "sicher": true,
+    "notiz": "« Wecker laden » l.20265 → buildICS + downloadText, export local sans écriture ; le second bouton Push (askNotif l.20175 → subscribeToPush) écrit via savePushSubscription, détaillé à mitarbeiter-push."
+  },
+  {
+    "deckt": "funktion:U|telefon-hochformat-474|hoch474-wochenplan-reihe",
+    "herkunft": "2026-11-30/mitarbeiter/24",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": null,
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "mitarbeiter",
+    "lesen": [
+      {
+        "profil": "mitarbeiter",
+        "schirm": "telefon-hochformat-474",
+        "anker": "hoch474-wochenplan-reihe"
+      },
+      {
+        "profil": "einsatzleiter",
+        "schirm": "plan",
+        "anker": "wochenplan.raster"
+      }
+    ],
+    "sicher": true,
+    "notiz": "contrôle de mise en page du Wochenplan au téléphone en portrait : dispo.falten (DispoFalten.jsx) vient avant wochenplan.raster ; lecture seule, aucune porte."
+  },
+  {
+    "deckt": "funktion:U|telefon-hochformat-474|hoch474-wochenplan-woche",
+    "herkunft": "2026-11-30/mitarbeiter/24",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": null,
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "mitarbeiter",
+    "lesen": [
+      {
+        "profil": "mitarbeiter",
+        "schirm": "telefon-hochformat-474",
+        "anker": "hoch474-wochenplan-woche"
+      },
+      {
+        "profil": "einsatzleiter",
+        "schirm": "plan",
+        "anker": "einsatzleiter-plan-semaine-naviguer"
+      }
+    ],
+    "sicher": true,
+    "notiz": "contrôle de la barre de la semaine du Wochenplan à 360, 375 et 412 px, flèches comprises ; lecture seule, aucune porte."
+  },
+  {
+    "deckt": "funktion:U|telefon-hochformat-474|hoch474-lage",
+    "herkunft": "2026-11-30/mitarbeiter/24",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": null,
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "mitarbeiter",
+    "lesen": [
+      {
+        "profil": "mitarbeiter",
+        "schirm": "telefon-hochformat-474",
+        "anker": "hoch474-lage"
+      }
+    ],
+    "sicher": true,
+    "notiz": "contrôle de largeur au téléphone en portrait (360, 375, 412 px) de la vue « lage », sans défilement horizontal (DispoFalten.jsx pour le Wochenplan) ; mise en page seule, aucune porte."
+  },
+  {
+    "deckt": "funktion:U|telefon-hochformat-474|hoch474-assistent",
+    "herkunft": "2026-11-30/mitarbeiter/24",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": null,
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "mitarbeiter",
+    "lesen": [
+      {
+        "profil": "mitarbeiter",
+        "schirm": "telefon-hochformat-474",
+        "anker": "hoch474-assistent"
+      }
+    ],
+    "sicher": true,
+    "notiz": "contrôle de largeur au téléphone en portrait (360, 375, 412 px) de la vue « assistent », sans défilement horizontal (DispoFalten.jsx pour le Wochenplan) ; mise en page seule, aucune porte."
+  },
+  {
+    "deckt": "funktion:U|telefon-hochformat-474|hoch474-entscheidungen",
+    "herkunft": "2026-11-30/mitarbeiter/24",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": null,
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "mitarbeiter",
+    "lesen": [
+      {
+        "profil": "mitarbeiter",
+        "schirm": "telefon-hochformat-474",
+        "anker": "hoch474-entscheidungen"
+      }
+    ],
+    "sicher": true,
+    "notiz": "contrôle de largeur au téléphone en portrait (360, 375, 412 px) de la vue « entscheidungen », sans défilement horizontal (DispoFalten.jsx pour le Wochenplan) ; mise en page seule, aucune porte."
+  },
+  {
+    "deckt": "funktion:U|telefon-hochformat-474|hoch474-gfcockpit",
+    "herkunft": "2026-11-30/mitarbeiter/24",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": null,
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "mitarbeiter",
+    "lesen": [
+      {
+        "profil": "mitarbeiter",
+        "schirm": "telefon-hochformat-474",
+        "anker": "hoch474-gfcockpit"
+      }
+    ],
+    "sicher": true,
+    "notiz": "contrôle de largeur au téléphone en portrait (360, 375, 412 px) de la vue « gfcockpit », sans défilement horizontal (DispoFalten.jsx pour le Wochenplan) ; mise en page seule, aucune porte."
+  },
+  {
+    "deckt": "funktion:U|telefon-hochformat-474|hoch474-berichte",
+    "herkunft": "2026-11-30/mitarbeiter/24",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": null,
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "mitarbeiter",
+    "lesen": [
+      {
+        "profil": "mitarbeiter",
+        "schirm": "telefon-hochformat-474",
+        "anker": "hoch474-berichte"
+      }
+    ],
+    "sicher": true,
+    "notiz": "contrôle de largeur au téléphone en portrait (360, 375, 412 px) de la vue « berichte », sans défilement horizontal (DispoFalten.jsx pour le Wochenplan) ; mise en page seule, aucune porte."
+  },
+  {
+    "deckt": "funktion:U|telefon-hochformat-474|hoch474-koord",
+    "herkunft": "2026-11-30/mitarbeiter/24",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": null,
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "mitarbeiter",
+    "lesen": [
+      {
+        "profil": "mitarbeiter",
+        "schirm": "telefon-hochformat-474",
+        "anker": "hoch474-koord"
+      }
+    ],
+    "sicher": true,
+    "notiz": "contrôle de largeur au téléphone en portrait (360, 375, 412 px) de la vue « koord », sans défilement horizontal (DispoFalten.jsx pour le Wochenplan) ; mise en page seule, aucune porte."
+  },
+  {
+    "deckt": "funktion:U|telefon-hochformat-474|hoch474-fzpostfach",
+    "herkunft": "2026-11-30/mitarbeiter/25",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": null,
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "mitarbeiter",
+    "lesen": [
+      {
+        "profil": "mitarbeiter",
+        "schirm": "telefon-hochformat-474",
+        "anker": "hoch474-fzpostfach"
+      }
+    ],
+    "sicher": true,
+    "notiz": "contrôle de largeur au téléphone en portrait (360, 375, 412 px) de la vue « fzpostfach », sans défilement horizontal (DispoFalten.jsx pour le Wochenplan) ; mise en page seule, aucune porte."
+  },
+  {
+    "deckt": "funktion:U|telefon-hochformat-474|hoch474-fzfuehrerschein",
+    "herkunft": "2026-11-30/mitarbeiter/25",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": null,
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "mitarbeiter",
+    "lesen": [
+      {
+        "profil": "mitarbeiter",
+        "schirm": "telefon-hochformat-474",
+        "anker": "hoch474-fzfuehrerschein"
+      }
+    ],
+    "sicher": true,
+    "notiz": "contrôle de largeur au téléphone en portrait (360, 375, 412 px) de la vue « fzfuehrerschein », sans défilement horizontal (DispoFalten.jsx pour le Wochenplan) ; mise en page seule, aucune porte."
+  },
+  {
+    "deckt": "funktion:U|telefon-hochformat-474|hoch474-fzadac",
+    "herkunft": "2026-11-30/mitarbeiter/25",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": null,
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "mitarbeiter",
+    "lesen": [
+      {
+        "profil": "mitarbeiter",
+        "schirm": "telefon-hochformat-474",
+        "anker": "hoch474-fzadac"
+      }
+    ],
+    "sicher": true,
+    "notiz": "contrôle de largeur au téléphone en portrait (360, 375, 412 px) de la vue « fzadac », sans défilement horizontal (DispoFalten.jsx pour le Wochenplan) ; mise en page seule, aucune porte."
+  },
+  {
+    "deckt": "funktion:U|telefon-hochformat-474|hoch474-fzwartung",
+    "herkunft": "2026-11-30/mitarbeiter/25",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": null,
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "mitarbeiter",
+    "lesen": [
+      {
+        "profil": "mitarbeiter",
+        "schirm": "telefon-hochformat-474",
+        "anker": "hoch474-fzwartung"
+      }
+    ],
+    "sicher": true,
+    "notiz": "contrôle de largeur au téléphone en portrait (360, 375, 412 px) de la vue « fzwartung », sans défilement horizontal (DispoFalten.jsx pour le Wochenplan) ; mise en page seule, aucune porte."
+  },
+  {
+    "deckt": "funktion:U|telefon-hochformat-474|hoch474-fzereignis",
+    "herkunft": "2026-11-30/mitarbeiter/25",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": null,
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "mitarbeiter",
+    "lesen": [
+      {
+        "profil": "mitarbeiter",
+        "schirm": "telefon-hochformat-474",
+        "anker": "hoch474-fzereignis"
+      }
+    ],
+    "sicher": true,
+    "notiz": "contrôle de largeur au téléphone en portrait (360, 375, 412 px) de la vue « fzereignis », sans défilement horizontal (DispoFalten.jsx pour le Wochenplan) ; mise en page seule, aucune porte."
+  },
+  {
+    "deckt": "funktion:U|telefon-hochformat-474|hoch474-fzfahrten",
+    "herkunft": "2026-11-30/mitarbeiter/25",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": null,
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "mitarbeiter",
+    "lesen": [
+      {
+        "profil": "mitarbeiter",
+        "schirm": "telefon-hochformat-474",
+        "anker": "hoch474-fzfahrten"
+      }
+    ],
+    "sicher": true,
+    "notiz": "contrôle de largeur au téléphone en portrait (360, 375, 412 px) de la vue « fzfahrten », sans défilement horizontal (DispoFalten.jsx pour le Wochenplan) ; mise en page seule, aucune porte."
+  },
+  {
+    "deckt": "funktion:U|telefon-hochformat-474|hoch474-fzversicherung",
+    "herkunft": "2026-11-30/mitarbeiter/25",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": null,
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "mitarbeiter",
+    "lesen": [
+      {
+        "profil": "mitarbeiter",
+        "schirm": "telefon-hochformat-474",
+        "anker": "hoch474-fzversicherung"
+      }
+    ],
+    "sicher": true,
+    "notiz": "contrôle de largeur au téléphone en portrait (360, 375, 412 px) de la vue « fzversicherung », sans défilement horizontal (DispoFalten.jsx pour le Wochenplan) ; mise en page seule, aucune porte."
+  },
+  {
+    "deckt": "funktion:U|telefon-hochformat-474|hoch474-fzkosten",
+    "herkunft": "2026-11-30/mitarbeiter/25",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": null,
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "mitarbeiter",
+    "lesen": [
+      {
+        "profil": "mitarbeiter",
+        "schirm": "telefon-hochformat-474",
+        "anker": "hoch474-fzkosten"
+      }
+    ],
+    "sicher": true,
+    "notiz": "contrôle de largeur au téléphone en portrait (360, 375, 412 px) de la vue « fzkosten », sans défilement horizontal (DispoFalten.jsx pour le Wochenplan) ; mise en page seule, aucune porte."
+  },
+  {
+    "deckt": "funktion:U|ma-abweichung|ma-abw-r1",
+    "herkunft": "2026-12-01/mitarbeiter/23",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": "src/modules/audit/components/MaAbweichungMelden.jsx:149",
+    "weitereTore": [],
+    "lesePorte": "planungRepository.readWeek",
+    "akteur": "mitarbeiter",
+    "lesen": [
+      {
+        "profil": "mitarbeiter",
+        "schirm": "ma-abweichung",
+        "anker": "ma-abw-r1"
+      }
+    ],
+    "sicher": true,
+    "notiz": "ma.abweichung.oeffnen (l.149) ouvre le panneau ; le chantier du jour est proposé d'après la Schicht (wo-quelle l.172), champ effaçable ; aucune écriture avant Senden."
+  },
+  {
+    "deckt": "funktion:U|ma-abweichung|ma-abw-r2",
+    "herkunft": "2026-12-01/mitarbeiter/23",
+    "art": "schreiben",
+    "tor": "nichtkonformitaetenRepository.erfassen",
+    "torImSweep": true,
+    "torOrt": "src/lib/audit/nichtkonformitaeten.js:435",
+    "aufruf": "src/modules/audit/components/MaAbweichungMelden.jsx:116",
+    "weitereTore": [],
+    "lesePorte": "nichtkonformitaetenRepository.liste",
+    "akteur": "mitarbeiter",
+    "lesen": [
+      {
+        "profil": "master",
+        "schirm": "abweichungen",
+        "anker": "nk-r1"
+      },
+      {
+        "profil": "qm",
+        "schirm": "qm-uebersicht",
+        "anker": "qm-ue-r6"
+      },
+      {
+        "profil": "mitarbeiter",
+        "schirm": "ma-abweichung",
+        "anker": "ma-abw-r2"
+      }
+    ],
+    "sicher": true,
+    "notiz": "ma.abweichung.senden (l.202) → REGISTER.erfassen l.116 = nichtkonformitaetenRepository.erfassen (herkunft meldung, drole mitarbeiter) ; la photo passe avant par onFoto."
+  },
+  {
+    "deckt": "funktion:U|ma-abweichung|ma-abw-r3",
+    "herkunft": "2026-12-01/mitarbeiter/23",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": "src/modules/audit/components/MaAbweichungMelden.jsx:202",
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "mitarbeiter",
+    "lesen": [
+      {
+        "profil": "mitarbeiter",
+        "schirm": "ma-abweichung",
+        "anker": "ma-abw-r3"
+      }
+    ],
+    "sicher": true,
+    "notiz": "ma.abweichung.senden (l.202) reste désactivé tant qu'un champ manque, son title nomme le champ ; aucune porte atteinte."
+  },
+  {
+    "deckt": "funktion:U|ma-abweichung|ma-abw-r4",
+    "herkunft": "2026-12-01/mitarbeiter/23",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": "src/modules/audit/components/MaAbweichungMelden.jsx:211",
+    "weitereTore": [],
+    "lesePorte": "nichtkonformitaetenRepository.liste",
+    "akteur": "mitarbeiter",
+    "lesen": [
+      {
+        "profil": "mitarbeiter",
+        "schirm": "ma-abweichung",
+        "anker": "ma-abw-r4"
+      },
+      {
+        "profil": "qm",
+        "schirm": "qm-uebersicht",
+        "anker": "qm-ue-r6"
+      }
+    ],
+    "sicher": true,
+    "notiz": "ma.abweichung.meine (l.211) filtre le registre par nkSichtbarFuer sur ce qu'il a signalé lui-même (nichtkonformitaetenRepository.liste l.74) ; lecture seule."
+  },
+  {
+    "deckt": "funktion:U|ma-abweichung|ma-abw-r5",
+    "herkunft": "2026-12-01/mitarbeiter/23",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": "src/modules/audit/components/MaAbweichungMelden.jsx:213",
+    "weitereTore": [],
+    "lesePorte": "nichtkonformitaetenRepository.liste",
+    "akteur": "mitarbeiter",
+    "lesen": [
+      {
+        "profil": "mitarbeiter",
+        "schirm": "ma-abweichung",
+        "anker": "ma-abw-r5"
+      }
+    ],
+    "sicher": true,
+    "notiz": "ma.abweichung.ungelesen (l.213) écrit « nicht gemessen » tant que la liste n'est pas lue, jamais une liste vide ; lecture seule."
+  },
+  {
+    "deckt": "funktion:U|ma-abweichung|ma-abw-r6",
+    "herkunft": "2026-12-01/mitarbeiter/23",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": "src/modules/audit/components/MaAbweichungMelden.jsx:190",
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "mitarbeiter",
+    "lesen": [
+      {
+        "profil": "mitarbeiter",
+        "schirm": "ma-abweichung",
+        "anker": "ma-abw-r6"
+      }
+    ],
+    "sicher": true,
+    "notiz": "ma.abweichung.foto (MaAbweichungMelden.jsx:190) n'est rendu que si onFoto est une fonction ; App.jsx:19494 monte le composant sans onFoto, donc le champ photo est absent en production (constat) ; aucune écriture."
+  }
+]

@@ -1,0 +1,150 @@
+// ============================================================
+//  LAUF 4 · LES LIENS ENTRE MODULES (Wortlaut 543 : « le test doit verifier
+//  la transversalite de toutes les fonctions » ; clauses 542 et 546).
+//
+//  Concept : docs/KONZEPT-VOLLUNTERNEHMENSTEST-LAUF-4-2026-10-11.md, §3 bis,
+//  point 1. Le relevé (scripts/v10/lauf4/liens.mjs) tire du code
+//  d'aujourd'hui chaque fait écrit par une des portes d'écriture du Gate
+//  Sweep et lu par un autre module ; il écrit
+//  docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json. Ce banc garde quatre
+//  choses :
+//    ① le relevé est déterministe : deux courses, le même résultat ;
+//    ② chaque lien cite des lignes qui existent, et la ligne citée porte
+//       bien l'écriture ou la lecture qu'on lui prête ;
+//    ③ chacune des 765 fonctions de la Seitenabdeckung a sa ligne dans
+//       `fonctions`, même vide, et alors avec son motif ;
+//    ④ aucune porte d'écriture de src/diagnose/gate-sweep.json n'est oubliée.
+//  Il relit aussi le registre écrit : un registre en retard sur le code se
+//  voit ici, pas au jour du jeu.
+// ============================================================
+import { describe, it, expect, beforeAll } from "vitest";
+import { readFileSync, existsSync } from "node:fs";
+import { join, dirname } from "node:path";
+import { fileURLToPath } from "node:url";
+import { liensBerechnen, ZIEL_REL } from "../../../scripts/v10/lauf4/liens.mjs";
+
+const RACINE = join(dirname(fileURLToPath(import.meta.url)), "..", "..", "..");
+const ZIEL = join(RACINE, ZIEL_REL);
+const lies = (p) => JSON.parse(readFileSync(join(RACINE, p), "utf8"));
+
+const zeilenCache = new Map();
+function zeileVon(datei, zeile) {
+  if (!zeilenCache.has(datei)) {
+    const abs = join(RACINE, datei);
+    zeilenCache.set(datei, existsSync(abs) ? readFileSync(abs, "utf8").split("\n") : null);
+  }
+  const z = zeilenCache.get(datei);
+  return z && zeile >= 1 && zeile <= z.length ? z[zeile - 1] : null;
+}
+
+/** Une écriture se lit sur sa ligne : une primitive d'écriture, ou un appel rpc. */
+const SCHREIBT = /\bsSet\s*\(|\bschreibungVormerken\s*\(|\.\s*(?:setItem|removeItem)\s*\(|\.\s*rpc\s*\(|\.\s*from\s*\(|\.\s*(?:insert|update|upsert|delete)\s*\(/;
+
+/** Une lecture se lit sur sa ligne : une primitive de lecture, ou l'appel du
+ *  dernier maillon de son chemin (la porte ou la fonction par laquelle elle lit). */
+function liestAufZeile(text, l) {
+  if (/\bsGet(?:Praefix)?\s*\(|\.\s*getItem\s*\(|\.\s*rpc\s*\(|\.\s*from\s*\(|\.\s*select\s*\(|queryKey/.test(text)) return true;
+  const via = l.via || [];
+  if (!via.length) return false;
+  const letzter = String(via[via.length - 1]);
+  const name = letzter.includes("#") ? letzter.split("#")[1].split(".").pop() : letzter.split(".").pop();
+  // le nom tel que la ligne l'écrit, quand un import le renomme (`als`)
+  const namen = [name, ...(l.als ? [String(l.als).split(/[.(]/).filter(Boolean).pop()] : [])];
+  return namen.some((n) => new RegExp("\\b" + n.replace(/\$/g, "\\$") + "\\b").test(text));
+}
+
+/** Les fautes d'un relevé : lignes absentes, ligne qui ne porte pas le geste,
+ *  lecteur dans le module écrivain, provenance hors des deux valeurs permises. */
+function pruefeLiens(x) {
+  const fehler = [];
+  for (const l of x.liens) {
+    const e = l.ecrivain;
+    if (!zeileVon(e.datei, e.zeile)) fehler.push(`${l.id} : porte ${e.datei}:${e.zeile} absente`);
+    const w = zeileVon(e.ecriture.datei, e.ecriture.zeile);
+    if (!w || !SCHREIBT.test(w)) fehler.push(`${l.id} : écriture ${e.ecriture.datei}:${e.ecriture.zeile} sans primitive d'écriture`);
+    if (!l.lecteurs.length) fehler.push(`${l.id} : aucun lecteur`);
+    for (const r of l.lecteurs) {
+      const t = zeileVon(r.datei, r.zeile);
+      if (!t) fehler.push(`${l.id} : lecteur ${r.datei}:${r.zeile} absent`);
+      else if (!liestAufZeile(t, r)) fehler.push(`${l.id} : la ligne ${r.datei}:${r.zeile} ne lit pas`);
+      if (r.modul === e.modul) fehler.push(`${l.id} : lecteur dans le module écrivain ${e.modul}`);
+    }
+    if (!/^(code et document|code seul \(ajouté\))$/.test(l.provenance)) fehler.push(`${l.id} : provenance ${l.provenance}`);
+  }
+  return fehler;
+}
+
+let erste, zweite, registre;
+beforeAll(async () => {
+  erste = await liensBerechnen(RACINE);
+  zweite = await liensBerechnen(RACINE);
+  registre = existsSync(ZIEL) ? JSON.parse(readFileSync(ZIEL, "utf8")) : null;
+}, 600000);
+
+describe("LAUF 4 · liens entre modules (Wortlaut 543)", () => {
+  it("① le relevé est déterministe : deux courses, le même résultat", () => {
+    const ohneZeit = (x) => JSON.stringify({ ...x, erzeugtAm: null });
+    expect(ohneZeit(zweite)).toBe(ohneZeit(erste));
+    expect(erste.liens.length).toBeGreaterThan(0);
+  });
+
+  it("② chaque lien cite une écriture et des lectures dont les lignes existent et portent le geste", () => {
+    expect(pruefeLiens(erste).slice(0, 20)).toEqual([]);
+  });
+
+  it("③ chacune des 765 fonctions de la Seitenabdeckung a sa ligne, et un motif quand elle est vide", () => {
+    const abdeckung = lies("src/diagnose/seiten-abdeckung.json");
+    expect(abdeckung.zeilen.length).toBe(765);
+    const ids = new Set(erste.liens.map((l) => l.id));
+    const fehler = [];
+    for (const z of abdeckung.zeilen) {
+      const f = erste.fonctions[z.szenario];
+      if (!f) { fehler.push(`${z.szenario} : absente`); continue; }
+      if (!Array.isArray(f.amont) || !Array.isArray(f.aval)) fehler.push(`${z.szenario} : amont ou aval manquant`);
+      if ((!f.amont.length || !f.aval.length) && !f.motif) fehler.push(`${z.szenario} : vide sans motif`);
+      for (const id of [...f.amont, ...f.aval]) if (!ids.has(id)) fehler.push(`${z.szenario} : lien inconnu ${id}`);
+    }
+    expect(Object.keys(erste.fonctions).length).toBe(765);
+    expect(fehler.slice(0, 20)).toEqual([]);
+  });
+
+  it("④ aucune porte d'écriture du Gate Sweep n'est oubliée", () => {
+    const gs = lies("src/diagnose/gate-sweep.json");
+    const schreibend = gs.tore.filter((t) => t.schreibend).map((t) => t.porte).sort();
+    expect(schreibend.length).toBe(502);
+    expect(Object.keys(erste.portes).sort()).toEqual(schreibend);
+    const fehler = [];
+    for (const p of schreibend) {
+      const e = erste.portes[p];
+      if (!e.liens.length && !e.motif) fehler.push(`${p} : sans lien et sans motif`);
+      for (const id of e.liens) if (!erste.liens.some((l) => l.id === id && l.ecrivain.porte === p)) fehler.push(`${p} : lien ${id} absent`);
+    }
+    expect(fehler).toEqual([]);
+  });
+
+  it("⑤ la matrice compte exactement les liens, module écrivain par module lecteur", () => {
+    const m = {};
+    for (const l of erste.liens) for (const mod of new Set(l.lecteurs.map((x) => x.modul))) {
+      m[l.ecrivain.modul] = m[l.ecrivain.modul] || {};
+      m[l.ecrivain.modul][mod] = (m[l.ecrivain.modul][mod] || 0) + 1;
+    }
+    expect(erste.matrice).toEqual(m);
+  });
+
+  it("⑥ chaque document confronté est compté : confirmé, rayé avec sa preuve, ou hors des liens avec son motif", () => {
+    for (const r of erste.rayes) {
+      expect(r.provenance).toBe("document seul (rayé)");
+      expect(r.preuve && r.preuve.length).toBeGreaterThan(0);
+      expect(zeileVon(r.doc, r.zeile)).not.toBeNull();
+    }
+    const c = erste.quellen.documents;
+    expect(c.eintraege).toBe(c.bestaetigt + c.gestrichen + c.ohneLien);
+  });
+
+  it("⑦ le registre écrit est complet, et ses lignes valent encore dans le code d'aujourd'hui", () => {
+    expect(registre, `${ZIEL_REL} absent : lancer node scripts/v10/lauf4/liens.mjs`).not.toBeNull();
+    expect(Object.keys(registre.portes).length).toBe(502);
+    expect(Object.keys(registre.fonctions).length).toBe(765);
+    expect(pruefeLiens(registre).slice(0, 20), "registre en retard sur le code : relancer node scripts/v10/lauf4/liens.mjs").toEqual([]);
+  });
+});

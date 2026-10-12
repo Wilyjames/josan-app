@@ -137,6 +137,7 @@ import {
   warten, maName, DATENSATZ, schreibungenAbwarten,
 } from "../_vt2609-kampagne.mjs";
 import { naviZu } from "../_a9-navi.mjs";
+import { waehlen } from "../_hauswahl.mjs";
 
 // Le tampon de CE lancement : les objets fabriques ici s en servent pour
 // porter un nom unique, relisible, et jamais confondu avec ceux d hier.
@@ -729,14 +730,20 @@ async function aufgabeZuweisen(page, o, titel, { rolle = "chefin", prio = "wicht
     });
     const form = sek && sek.querySelector(".fp-form");
     if (!form) return { ok: false, grund: "le formulaire (.fp-form) ne s est pas ouvert" };
+    document.querySelectorAll("[data-be-ziel=\"gf-zuweisen\"]").forEach((x) => x.removeAttribute("data-be-ziel"));
+    form.setAttribute("data-be-ziel", "gf-zuweisen");
     const selects = [...form.querySelectorAll("select")];
-    if (selects.length < 2) return { ok: false, grund: `le formulaire porte ${selects.length} listes deroulantes, deux sont attendues (Abteilung, Priorität)` };
-    // Les OPTIONS portent un libelle traduit et une valeur brute : on vise la valeur.
-    const optA = [...selects[0].options].find((x) => x.value === rolle);
-    if (!optA) return { ok: false, grund: `la liste « An Abteilung » n offre pas la valeur « ${rolle} »` };
-    setze(selects[0], optA.value);
-    const optP = [...selects[1].options].find((x) => x.value === prio);
-    if (optP) setze(selects[1], optP.value);
+    const hauswahl = !selects.length && form.querySelectorAll(".jw-knopf").length >= 2;
+    if (!hauswahl && selects.length < 2) return { ok: false, grund: `le formulaire porte ${selects.length} listes deroulantes, deux sont attendues (Abteilung, Priorität)` };
+    let optA = null;
+    if (!hauswahl) {
+      // Les OPTIONS portent un libelle traduit et une valeur brute : on vise la valeur.
+      optA = [...selects[0].options].find((x) => x.value === rolle);
+      if (!optA) return { ok: false, grund: `la liste « An Abteilung » n offre pas la valeur « ${rolle} »` };
+      setze(selects[0], optA.value);
+      const optP = [...selects[1].options].find((x) => x.value === prio);
+      if (optP) setze(selects[1], optP.value);
+    }
     const datum = form.querySelector('input[type="date"]');
     if (datum && deadline) setze(datum, deadline);
     const titelFeld = [...form.querySelectorAll("input")].find((i) => i.type !== "date");
@@ -744,10 +751,32 @@ async function aufgabeZuweisen(page, o, titel, { rolle = "chefin", prio = "wicht
     setze(titelFeld, titel);
     const ta = form.querySelector("textarea");
     if (ta && text) setze(ta, text);
-    return { ok: true, abteilung: optA.value, titel };
+    return { ok: true, abteilung: optA ? optA.value : null, titel, hauswahl };
   }, { titel, rolle, prio, deadline, text });
   if (!gefuellt.ok) return { ok: false, grund: gefuellt.grund };
   await warten(300);
+  // AUDIT DU 08.10.2026 (lot 1) : « An Abteilung » et « Priorität » sont des
+  // JosanWahl (GfCockpit.jsx l.364 et l.369). Abteilung : rang 0 « — wählen — »
+  // puis KOORD_ROLLEN (koordination/logic.js l.33) ; Priorität : TODO_PRIO
+  // (l.78). Libelles traduits, valeurs absentes du DOM : le RANG, puis la
+  // relecture sur le bouton. Sans Abteilung, rien ne part.
+  if (gefuellt.hauswahl) {
+    const KOORD = ["einsatzleiter", "statistiker", "lohn", "kraftstoff", "fuhrpark", "verwaltung", "material", "lnb",
+      "teamleiter", "chefin", "master", "unterkunft", "fahrgemeinschaft", "projektmanager", "qm"];
+    const PRIO = ["info", "wichtig", "kritisch"];
+    const iA = KOORD.indexOf(rolle);
+    if (iA < 0) return { ok: false, grund: `la liste « An Abteilung » n offre pas la valeur « ${rolle} »` };
+    const a = await waehlen(page, null, { innerhalb: "[data-be-ziel=\"gf-zuweisen\"]", index: 0 }, iA + 1, { marke: "gf-zuweisen-abteilung" });
+    if (!a.ok) return { ok: false, grund: `la liste « An Abteilung » ne prend pas « ${rolle} » : ${a.grund}` };
+    gefuellt.abteilung = rolle;
+    gefuellt.abteilung_text = a.text;
+    const iP = PRIO.indexOf(prio);
+    if (iP >= 0) {
+      const p = await waehlen(page, null, { innerhalb: "[data-be-ziel=\"gf-zuweisen\"]", index: 1 }, iP, { marke: "gf-zuweisen-prio" });
+      gefuellt.prio_text = p.ok ? p.text : null;
+    }
+    await warten(300);
+  }
 
   // Meme guette que pour le Bericht, et pour la meme raison : dans
   // GfCockpit.jsx, `function ZuweisenBox` puis `const save = async` AWAIT

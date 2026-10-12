@@ -187,6 +187,7 @@
 import { warten, maName, schreibungenAbwarten } from "../_vt2609-kampagne.mjs";
 import { toastsHorchen, toastsHolen } from "../_rz-el-gemeinsam.mjs";
 import { naviZu } from "../_a9-navi.mjs";
+import { waehlen, wahlOptionenLesen } from "../_hauswahl.mjs";
 
 // ------------------------------------------------------------
 //  LES CONSTANTES DU LOT.
@@ -409,7 +410,8 @@ const fahrtenLesen = (page) => page.evaluate(() => {
       niemand: fakten.some((t) => t.startsWith("🧑")),
       ort: (fakten.find((t) => t.startsWith("📍")) || ""),
       warnung: n((c.querySelector(".warn-gross") || {}).innerText).slice(0, 220),
-      zustiegOffen: !!(akt && akt.querySelector("select.inp")),
+      // Audit lot 1 : la liste de montee est une JosanWahl (l.371).
+      zustiegOffen: !!(akt && akt.querySelector("select.inp, .jw-knopf")),
       knoepfe: knoepfe.map((k) => k.txt),
       knopfZeichen: knoepfe.map((k) => k.txt.slice(0, 1)),
       txt: n(c.innerText).slice(0, 700),
@@ -609,6 +611,31 @@ const karteKlick = (page, marke, selektor, { zeichen = null, nth = 0 } = {}) =>
     return { ok: true, libelle: n(el.innerText).slice(0, 80),
       rect: { x: Math.round(r.x), y: Math.round(r.y), w: Math.round(r.width), h: Math.round(r.height) } };
   }, { marke, selektor, zeichen, nth });
+
+/** AUDIT DU 08.10.2026 (lot 1) : la carte de Fahrt dont le titre porte
+ *  `marke` recoit un repere, pour que la liste de montee (une JosanWahl,
+ *  FahrgemeinschaftBereich.jsx l.371, dans `.uk-akt`) se vise dans CETTE
+ *  carte et nulle part ailleurs. */
+const fgKarteMarkieren = (page, marke) => page.evaluate((m) => {
+  const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+  const sek = [...document.querySelectorAll("section.sec")]
+    .find((s) => n((s.querySelector(".sec-h .sec-n") || {}).innerText) === "🚗");
+  document.querySelectorAll("[data-be-ziel=\"fg-karte\"]").forEach((x) => x.removeAttribute("data-be-ziel"));
+  const c = sek && [...sek.querySelectorAll(".uk-karte:not(.no-print)")]
+    .find((x) => n((x.querySelector(".uk-name") || {}).innerText).includes(m));
+  if (!c) return false;
+  c.setAttribute("data-be-ziel", "fg-karte");
+  return true;
+}, marke);
+const FG_ZUSTIEG = { innerhalb: "[data-be-ziel=\"fg-karte\"] .uk-akt", index: 0 };
+
+/** Le passager choisi dans la liste de montee de la carte `marke`, par son
+ *  NOM, en egalite (l option « — Mitarbeiter — » est le rang 0). */
+async function zustiegWaehlen(page, marke, name) {
+  if (!(await fgKarteMarkieren(page, marke))) return { ok: false, grund: `aucune carte de Fahrt dont le titre porte « ${marke} »` };
+  const r = await waehlen(page, null, FG_ZUSTIEG, name, { genau: true, marke: "fg-zustieg" });
+  return r.ok ? { ok: true, art: r.art, text: r.text } : { ok: false, grund: r.grund, optionen: r.optionen || null };
+}
 
 /** Pose une valeur dans un champ controle par React, dans la carte visee. */
 const karteSchreiben = (page, marke, selektor, wert) =>
@@ -897,7 +924,7 @@ async function einsteigenVersuch(page, marke, name, { sekunden = 12 } = {}) {
     if (!ouvre.ok) return { ok: false, grund: `le bouton « + Mitfahrer » est introuvable ou ferme (${ouvre.grund})` };
     await warten(700);
   }
-  const pose = await karteSchreiben(page, marke, ".uk-akt select.inp", name);
+  const pose = await zustiegWaehlen(page, marke, name);   // audit lot 1 : JosanWahl
   if (!pose.ok) return { ok: false, grund: `le nom « ${name} » n a pas pu etre choisi (${pose.grund})` };
   await warten(400);
   const envoi = await karteKlick(page, marke, ".uk-akt button.btn-prim");
@@ -943,7 +970,23 @@ async function ruhe(page) {
 /** Remplit la carte « + Neue Fahrt ». Les champs sont vises par leur FORME
  *  (le `list`, le `type`, le rang du `select`), jamais par leur etiquette :
  *  « Ziel (Baustelle) », « Fahrer », « Plätze » sont tous traduits. */
-const neueFahrtFuellen = (page, daten) => page.evaluate((d) => {
+// AUDIT DU 08.10.2026 (lot 1) : le Fahrer est une JosanWahl
+// (FahrgemeinschaftBereich.jsx l.522, premiere liste du `.fgrid` de la carte
+// « + Neue Fahrt ») : `select.inp` ne la trouvait plus. Les champs libres se
+// posent comme avant ; le Fahrer se choisit ensuite par son NOM, en
+// egalite, et se relit sur le bouton.
+async function neueFahrtFuellen(page, daten) {
+  const { fahrer, ...rest } = daten || {};
+  const r = await neueFahrtFuellenRoh(page, rest);
+  if (!r.ok || fahrer == null) return r;
+  await warten(300);
+  const w = await waehlen(page, null, { innerhalb: ".uk-karte.no-print .fgrid", index: 0 }, fahrer, { genau: true, marke: "fg-neue-fahrt-fahrer" });
+  if (!w.ok) return { ok: false, grund: `« ${fahrer} » n est pas une option du selecteur Fahrer : ${w.grund}`, optionen: w.optionen || null };
+  r.gesetzt.push("fahrer");
+  return r;
+}
+
+const neueFahrtFuellenRoh = (page, daten) => page.evaluate((d) => {
   const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
   const karte = document.querySelector(".uk-karte.no-print");
   if (!karte) return { ok: false, grund: "la carte « + Neue Fahrt » (.uk-karte.no-print) n est pas rendue" };
@@ -1131,7 +1174,7 @@ async function einsteigenTun(page, marke, name) {
     if (!ouvre.ok) return { ok: false, grund: `le bouton « + Mitfahrer » est introuvable ou ferme (${ouvre.grund})`, gesehen: ouvre.gesehen };
     await warten(700);
   }
-  const pose = await karteSchreiben(page, marke, ".uk-akt select.inp", name);
+  const pose = await zustiegWaehlen(page, marke, name);   // audit lot 1 : JosanWahl
   if (!pose.ok) return { ok: false, grund: `le nom « ${name} » n a pas pu etre choisi (${pose.grund})`, optionen: pose.optionen };
   await warten(400);
   const envoi = await karteKlick(page, marke, ".uk-akt button.btn-prim");
@@ -1149,17 +1192,26 @@ async function einsteigenTun(page, marke, name) {
  *  Les noms viennent du monde (`maName`) et doivent exister comme option du
  *  selecteur : sans quoi on prendrait un nom qui ne se choisit pas. */
 async function passagierWaehlen(page, marke, karte, versatz = 0) {
-  const lireOptionen = (m) => page.evaluate((mm) => {
-    const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
-    const sek = [...document.querySelectorAll("section.sec")]
-      .find((s) => n((s.querySelector(".sec-h .sec-n") || {}).innerText) === "🚗");
-    if (!sek) return null;
-    const c = [...sek.querySelectorAll(".uk-karte:not(.no-print)")]
-      .find((x) => n((x.querySelector(".uk-name") || {}).innerText).includes(mm));
-    const s = c ? c.querySelector(".uk-akt select.inp") : null;
-    if (!s) return null;
-    return [...s.options].map((o) => n(o.text)).filter(Boolean);
-  }, m);
+  // Audit lot 1 : la liste de montee est une JosanWahl ; ses options se
+  // lisent feuille ouverte (puis refermee), dans LA carte reperee.
+  const lireOptionen = async (m) => {
+    const lage = await page.evaluate((mm) => {
+      const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+      const sek = [...document.querySelectorAll("section.sec")]
+        .find((s) => n((s.querySelector(".sec-h .sec-n") || {}).innerText) === "🚗");
+      if (!sek) return null;
+      const c = [...sek.querySelectorAll(".uk-karte:not(.no-print)")]
+        .find((x) => n((x.querySelector(".uk-name") || {}).innerText).includes(mm));
+      const s = c ? c.querySelector(".uk-akt select.inp") : null;
+      if (s) return { nativ: [...s.options].map((o) => n(o.text)).filter(Boolean) };
+      return c && c.querySelector(".uk-akt .jw-knopf") ? { hauswahl: true } : null;
+    }, m);
+    if (!lage) return null;
+    if (lage.nativ) return lage.nativ;
+    if (!(await fgKarteMarkieren(page, m))) return null;
+    const o = await wahlOptionenLesen(page, FG_ZUSTIEG);
+    return o.ok ? o.optionen.map((x) => x.text).filter(Boolean) : null;
+  };
 
   // Le selecteur n existe que lorsque le panneau de montee est OUVERT : on
   // l ouvre pour LIRE ses options, au lieu de choisir un nom au hasard et de

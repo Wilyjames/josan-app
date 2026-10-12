@@ -33,9 +33,23 @@ for (const t of DREHBUCH.tage) {
 const MAILLONS = GESTEN.filter((g) => g.kette);
 const CHIFFRES = ["①", "②", "③", "④", "⑤", "⑥", "⑦", "⑧", "⑨", "⑩", "⑪", "⑫", "⑬", "⑭", "⑮"];
 
+// 11.10.2026 · LAUF 4 — CHANGEMENT D'ATTENDU, ET SON MOTIF. La fenêtre du monde passe à vingt et
+// un jours (concept LAUF 4, §12 décision 1) ; le Drehbuch v3 reste celui des QUATORZE jours du
+// LAUF 3, que les lots K5 et K6 convertissent jour par jour, et il ne se régénère pas. Le sol garde
+// donc la fenêtre du LAUF 3 mot pour mot sous `periodeLauf3`, et c'est elle que ce banc confronte au
+// Drehbuch. Le témoin contraire ci-dessous dit que les deux fenêtres diffèrent vraiment : un sol qui
+// aurait oublié de s'allonger ferait passer ce banc pour rien.
 describe("VT2609 · le Drehbuch v3, la fenêtre et les actes", () => {
-  it("la période du Drehbuch est celle du SOL, et le J0 est la veille du premier jour", () => {
-    expect(DREHBUCH.periode).toEqual(DATENSATZ.periode);
+  it("la fenêtre du LAUF 3 est gardée dans le sol, et le monde la prolonge de la troisième semaine", () => {
+    expect(DATENSATZ.periodeLauf3.tage).toBe(14);
+    expect(DATENSATZ.periode.von).toBe(DATENSATZ.periodeLauf3.von);
+    expect(DATENSATZ.periode.tage).toBe(21);
+    expect(DATENSATZ.periode.bis > DATENSATZ.periodeLauf3.bis).toBe(true);
+    expect(DATENSATZ.periodeLauf3.bis).toBe(DATENSATZ.baustellenEnde);
+  });
+
+  it("la période du Drehbuch est celle du SOL des quatorze jours, et le J0 est la veille du premier jour", () => {
+    expect(DREHBUCH.periode).toEqual(DATENSATZ.periodeLauf3);
     expect(DREHBUCH.version).toBe(3);
     const veille = new Date(`${DATENSATZ.periode.von}T00:00:00`);
     veille.setDate(veille.getDate() - 1);
@@ -44,10 +58,10 @@ describe("VT2609 · le Drehbuch v3, la fenêtre et les actes", () => {
   });
 
   it("chaque jour du Drehbuch est dans la fenêtre du sol, et il y en a autant que de jours", () => {
-    expect(DREHBUCH.tage.length).toBe(DATENSATZ.periode.tage);
+    expect(DREHBUCH.tage.length).toBe(DATENSATZ.periodeLauf3.tage);
     for (const t of DREHBUCH.tage) {
-      expect(t.datum >= DATENSATZ.periode.von).toBe(true);
-      expect(t.datum <= DATENSATZ.periode.bis).toBe(true);
+      expect(t.datum >= DATENSATZ.periodeLauf3.von).toBe(true);
+      expect(t.datum <= DATENSATZ.periodeLauf3.bis).toBe(true);
       // témoin contraire : un jour sans acte serait un jour hors des trois phases
       expect(DATENSATZ.phasen.some((p) => t.datum >= p.von && t.datum <= p.bis)).toBe(true);
       expect(t.akt).toBeTruthy();
@@ -398,7 +412,7 @@ describe("VT2609 · les gestes BLOCKED de septembre deviennent jouables", () => 
     d.setDate(d.getDate() + 3);
     const j3 = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
     expect(au.tag, `la Krankmeldung la plus ancienne est celle de ${krank.maId} au ${krank.von}`).toBe(j3);
-    expect(j3 <= DATENSATZ.periode.bis, "le J+3 doit tomber DANS la fenêtre").toBe(true);
+    expect(j3 <= DATENSATZ.periodeLauf3.bis, "le J+3 doit tomber DANS la fenêtre").toBe(true);
   });
 
   it("l'Ausfall de M13 tombe un jour où le sol lui donne une Schicht", () => {

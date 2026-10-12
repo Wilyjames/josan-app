@@ -1,0 +1,2546 @@
+[
+ {
+  "deckt": "funktion:U|unterkunft-haeuser|uh-r1",
+  "herkunft": "2026-11-26/unterkunft/0",
+  "art": "lesen",
+  "tor": null,
+  "torImSweep": false,
+  "torOrt": null,
+  "aufruf": "src/modules/unterkunft/components/UnterkunftBereich.jsx:82",
+  "weitereTore": [],
+  "lesePorte": "unterkunftRepository.liste",
+  "akteur": "unterkunft",
+  "lesen": [
+   {
+    "profil": "unterkunft",
+    "schirm": "unterkunft-haeuser",
+    "anker": "uh-r1"
+   },
+   {
+    "profil": "unterkunft",
+    "schirm": "unterkunft-uebersicht",
+    "anker": "uu-r1"
+   }
+  ],
+  "sicher": true,
+  "notiz": "Lecture de la carte (data-anker unterkunft.haeuser.karte, UnterkunftHaeuser.jsx:382) alimentée par unterkunftRepository.liste (UnterkunftBereich.jsx:82) ; aucun bouton n'écrit."
+ },
+ {
+  "deckt": "funktion:U|unterkunft-haeuser|uh-r2",
+  "herkunft": "2026-11-26/unterkunft/0",
+  "art": "schreiben",
+  "tor": "unterkunftRepository.anlegen",
+  "torImSweep": true,
+  "torOrt": "src/modules/unterkunft/repository.js:93",
+  "aufruf": "src/modules/unterkunft/components/UnterkunftHaeuser.jsx:220",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "unterkunft",
+  "lesen": [
+   {
+    "profil": "unterkunft",
+    "schirm": "unterkunft-uebersicht",
+    "anker": "uu-r2"
+   },
+   {
+    "profil": "statistiker",
+    "schirm": "rentab",
+    "anker": "statistiker-rentab-analysieren"
+   }
+  ],
+  "sicher": true,
+  "notiz": "Bouton unterkunft.haeuser.neu.anlegen (l.742) → anlegen() l.220 → unterkunftRepository.anlegen qui refuse la fiche incomplète ; le panneau n'existe que si darfIchSchreiben."
+ },
+ {
+  "deckt": "funktion:U|unterkunft-haeuser|uh-r3",
+  "herkunft": "2026-11-26/unterkunft/0",
+  "art": "schreiben",
+  "tor": "unterkunftRepository.aendern",
+  "torImSweep": true,
+  "torOrt": "src/modules/unterkunft/repository.js:129",
+  "aufruf": "src/modules/unterkunft/components/UnterkunftHaeuser.jsx:309",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "unterkunft",
+  "lesen": [
+   {
+    "profil": "unterkunft",
+    "schirm": "unterkunft-haeuser",
+    "anker": "uh-r3"
+   },
+   {
+    "profil": "fahrgemeinschaft",
+    "schirm": "fahrgemeinschaft",
+    "anker": "fg-analyse"
+   }
+  ],
+  "sicher": true,
+  "notiz": "aenderungSpeichern (l.296, bouton aendern.speichern l.674) n'envoie que les champs changés et appelle unterkunftRepository.aendern l.309 ; sans différence il sort avant la porte (« Nichts geändert »)."
+ },
+ {
+  "deckt": "funktion:U|unterkunft-haeuser|uh-r4",
+  "herkunft": "2026-11-26/unterkunft/0",
+  "art": "schreiben",
+  "tor": "unterkunftRepository.belegen",
+  "torImSweep": true,
+  "torOrt": "src/modules/unterkunft/repository.js:253",
+  "aufruf": "src/modules/unterkunft/components/UnterkunftHaeuser.jsx:238",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "unterkunft",
+  "lesen": [
+   {
+    "profil": "mitarbeiter",
+    "schirm": "profil",
+    "anker": "mitarbeiter-unterkunft"
+   },
+   {
+    "profil": "fahrgemeinschaft",
+    "schirm": "fahrgemeinschaft",
+    "anker": "fg-analyse"
+   },
+   {
+    "profil": "einsatzleiter",
+    "schirm": "schicht-detail",
+    "anker": "plan.schicht-detail"
+   }
+  ],
+  "sicher": true,
+  "notiz": "belegen() l.225 → commande unterkunftZuordnen (befehle.metier.js:175) dont schreiben appelle unterkunftRepository.belegen ; le double lit avertit (toast warn) sans refuser."
+ },
+ {
+  "deckt": "funktion:U|unterkunft-haeuser|uh-r5",
+  "herkunft": "2026-11-26/unterkunft/0",
+  "art": "schreiben",
+  "tor": "unterkunftRepository.zahlungErfassen",
+  "torImSweep": true,
+  "torOrt": "src/modules/unterkunft/repository.js:478",
+  "aufruf": "src/modules/unterkunft/components/UnterkunftHaeuser.jsx:336",
+  "weitereTore": [
+   "unterkunftZahlungRepository.erfassen"
+  ],
+  "lesePorte": null,
+  "akteur": "unterkunft",
+  "lesen": [
+   {
+    "profil": "unterkunft",
+    "schirm": "unterkunft-uebersicht",
+    "anker": "uu-r1"
+   },
+   {
+    "profil": "unterkunft",
+    "schirm": "unterkunft-haeuser",
+    "anker": "uh-r1"
+   },
+   {
+    "profil": "verwaltung",
+    "schirm": "unterkunft",
+    "anker": "verwaltung-unterkunft-vertrag"
+   }
+  ],
+  "sicher": true,
+  "notiz": "zahlungSpeichern l.331 : sans échéance sur le mois la porte legacy zahlungErfassen (l.336), avec échéance unterkunftZahlungRepository.erfassen (l.335) ; le montant proposé vient de restMieteFuerMonat (l.602)."
+ },
+ {
+  "deckt": "funktion:U|unterkunft-haeuser|uh-r6",
+  "herkunft": "2026-11-26/unterkunft/0",
+  "art": "schreiben",
+  "tor": "unterkunftRepository.aendern",
+  "torImSweep": true,
+  "torOrt": "src/modules/unterkunft/repository.js:129",
+  "aufruf": "src/modules/unterkunft/components/UnterkunftHaeuser.jsx:608",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "unterkunft",
+  "lesen": [
+   {
+    "profil": "fahrgemeinschaft",
+    "schirm": "fahrgemeinschaft",
+    "anker": "fg-analyse"
+   },
+   {
+    "profil": "kraftstoff",
+    "schirm": "fuel",
+    "anker": "kraftstoff.anfrage.unterkunft-pruefung"
+   },
+   {
+    "profil": "unterkunft",
+    "schirm": "unterkunft-haeuser",
+    "anker": "uh-r6"
+   }
+  ],
+  "sicher": true,
+  "notiz": "onClick km berechnen (l.604) : kmBerechnen (distanceKm, géocodage hors porte) puis unterkunftRepository.aendern({entfernungKm}) l.608 ; en échec le toast err et rien n'est écrit."
+ },
+ {
+  "deckt": "funktion:U|unterkunft-haeuser|uh-r7",
+  "herkunft": "2026-11-26/unterkunft/0",
+  "art": "schreiben",
+  "tor": "unterkunftRepository.aendern",
+  "torImSweep": true,
+  "torOrt": "src/modules/unterkunft/repository.js:129",
+  "aufruf": "src/modules/unterkunft/components/UnterkunftHaeuser.jsx:623",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "unterkunft",
+  "lesen": [
+   {
+    "profil": "unterkunft",
+    "schirm": "unterkunft-uebersicht",
+    "anker": "uu-r1"
+   },
+   {
+    "profil": "unterkunft",
+    "schirm": "unterkunft-haeuser",
+    "anker": "uh-r7"
+   }
+  ],
+  "sicher": true,
+  "notiz": "JosanWahl status onChange (l.619) → unterkunftRepository.aendern({status}) l.623 ; le title du champ dit que « Voll » se reconnaît aussi tout seul, sans ce geste."
+ },
+ {
+  "deckt": "funktion:U|unterkunft-haeuser|uh-r8",
+  "herkunft": "2026-11-26/unterkunft/0",
+  "art": "schreiben",
+  "tor": "unterkunftRepository.loeschen",
+  "torImSweep": true,
+  "torOrt": "src/modules/unterkunft/repository.js:174",
+  "aufruf": "src/modules/unterkunft/components/UnterkunftHaeuser.jsx:659",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "unterkunft",
+  "lesen": [
+   {
+    "profil": "fahrgemeinschaft",
+    "schirm": "fahrgemeinschaft",
+    "anker": "fg-analyse"
+   },
+   {
+    "profil": "statistiker",
+    "schirm": "rentab",
+    "anker": "statistiker-rentab-analysieren"
+   },
+   {
+    "profil": "unterkunft",
+    "schirm": "unterkunft-uebersicht",
+    "anker": "uu-r1"
+   }
+  ],
+  "sicher": true,
+  "notiz": "onClick Löschen (l.629) → frage() avec mot LÖSCHEN et motif Pflicht → unterkunftRepository.loeschen l.659 (pas de Papierkorb, contrats et paiements restent)."
+ },
+ {
+  "deckt": "funktion:BE|lnb|lnb-klaerung-fragen",
+  "herkunft": "2026-11-26/lnb/1",
+  "art": "schreiben",
+  "tor": "klaerungRepository.fragen",
+  "torImSweep": true,
+  "torOrt": "src/modules/ln/klaerung.js:56",
+  "aufruf": "src/modules/ln/components/LnManagementView.jsx:740",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "lnb",
+  "lesen": [
+   {
+    "profil": "einsatzleiter",
+    "schirm": "durchfuehrung",
+    "anker": "einsatzleiter-durch-klaerung-ln"
+   },
+   {
+    "profil": "lnb",
+    "schirm": "ln",
+    "anker": "lnb-klaerung-fragen"
+   }
+  ],
+  "sicher": true,
+  "notiz": "Lien « ? » ouvre le champ (klaerZiel) puis bouton Fragen → klaerungRepository.fragen l.740 ; l'Einsatzleiter répond dans DurchfuehrungBoard."
+ },
+ {
+  "deckt": "funktion:BE|lnb|lnb-klaerung-reponse-cloture",
+  "herkunft": "2026-11-26/lnb/1",
+  "art": "schreiben",
+  "tor": "klaerungRepository.abschliessen",
+  "torImSweep": true,
+  "torOrt": "src/modules/ln/klaerung.js:129",
+  "aufruf": "src/modules/ln/components/LnManagementView.jsx:720",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "lnb",
+  "lesen": [
+   {
+    "profil": "lnb",
+    "schirm": "ln",
+    "anker": "lnb-klaerung-reponse-cloture"
+   },
+   {
+    "profil": "einsatzleiter",
+    "schirm": "durchfuehrung",
+    "anker": "einsatzleiter-durch-klaerung-ln"
+   }
+  ],
+  "sicher": true,
+  "notiz": "Bouton Abschließen (bloc « beantwortet ») → klaerungRepository.abschliessen(k.id, entschTxt, akteur) l.720 ; la porte n'impose pas le statut beantwortet."
+ },
+ {
+  "deckt": "funktion:BE|lnb|lnb-rechnung-abgleich · H2|lnb|lnb-rechnung-abgleich",
+  "herkunft": "2026-11-26/lnb/2",
+  "art": "schreiben",
+  "tor": "rechnungRepository.bestaetigen",
+  "torImSweep": true,
+  "torOrt": "src/modules/ln/rechnungRepository.js:102",
+  "aufruf": "src/modules/ln/hooks.js:973",
+  "weitereTore": [
+   "rechnungRepository.ablehnen",
+   "rechnungRepository.vorschlagWiederherstellen"
+  ],
+  "lesePorte": null,
+  "akteur": "lnb",
+  "lesen": [
+   {
+    "profil": "projektmanager",
+    "schirm": "rentab",
+    "anker": "pm-rentabilitaet"
+   },
+   {
+    "profil": "statistiker",
+    "schirm": "rentab",
+    "anker": "statistiker-rentab-analysieren"
+   },
+   {
+    "profil": "lnb",
+    "schirm": "ln",
+    "anker": "lnb-rechnung-abgleich"
+   }
+  ],
+  "sicher": true,
+  "notiz": "RechnungAbgleich.jsx:342 → rechnungBestaetigen (hooks.js:969) pose d'abord le RE sur le plan (setRechnung, hors porte) puis rechnungRepository.bestaetigen l.973 ; ablehnen l.995 et vorschlagWiederherstellen l.1004 sont les autres boutons."
+ },
+ {
+  "deckt": "funktion:BE|lnb|lnb-rechnung-manuel-zeitraum-anr",
+  "herkunft": "2026-11-26/lnb/2",
+  "art": "schreiben",
+  "tor": "rechnungRepository.bestaetigen",
+  "torImSweep": true,
+  "torOrt": "src/modules/ln/rechnungRepository.js:102",
+  "aufruf": "src/modules/ln/hooks.js:1013",
+  "weitereTore": [
+   "rechnungRepository.zeitraumZuordnen",
+   "rechnungRepository.aufheben"
+  ],
+  "lesePorte": null,
+  "akteur": "lnb",
+  "lesen": [
+   {
+    "profil": "lnb",
+    "schirm": "ln",
+    "anker": "lnb-rechnung-manuel-zeitraum-anr"
+   },
+   {
+    "profil": "statistiker",
+    "schirm": "rentab",
+    "anker": "statistiker-rentab-analysieren"
+   },
+   {
+    "profil": "projektmanager",
+    "schirm": "rentab",
+    "anker": "pm-rentabilitaet"
+   }
+  ],
+  "sicher": true,
+  "notiz": "Mode manuel : RechnungAbgleich.jsx:124 → rechnungManuellZuordnen (hooks.js:1010) → bestaetigen l.1013 ; Zeitraum et A-Nummer passent par zeitraumZuordnen (l.1063, l.1097), aufheben l.1040."
+ },
+ {
+  "deckt": "funktion:BE|lnb|lnb-sakra-kanal",
+  "herkunft": "2026-11-26/lnb/3",
+  "art": "schreiben",
+  "tor": "kanalRepository.senden",
+  "torImSweep": true,
+  "torOrt": "src/modules/ln/kanalRepository.js:34",
+  "aufruf": "src/modules/ln/hooks.js:1192",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "lnb",
+  "lesen": [
+   {
+    "profil": "teamleiter",
+    "schirm": "ln",
+    "anker": "teamleiter-sakra-kanal"
+   },
+   {
+    "profil": "lnb",
+    "schirm": "ln",
+    "anker": "lnb-sakra-kanal"
+   }
+  ],
+  "sicher": true,
+  "notiz": "SakraKanal.jsx:45 senden → useSakraKanal.senden (hooks.js:1187) → kanalRepository.senden l.1192 ; Ctrl/Cmd+Entrée envoie aussi."
+ },
+ {
+  "deckt": "funktion:U|unterkunft-uebersicht|uu-r1",
+  "herkunft": "2026-11-27/unterkunft/2",
+  "art": "lesen",
+  "tor": null,
+  "torImSweep": false,
+  "torOrt": null,
+  "aufruf": "src/modules/unterkunft/components/UnterkunftBereich.jsx:82",
+  "weitereTore": [],
+  "lesePorte": "unterkunftRepository.liste",
+  "akteur": "unterkunft",
+  "lesen": [
+   {
+    "profil": "unterkunft",
+    "schirm": "unterkunft-uebersicht",
+    "anker": "uu-r1"
+   },
+   {
+    "profil": "unterkunft",
+    "schirm": "unterkunft-haeuser",
+    "anker": "uh-r1"
+   }
+  ],
+  "sicher": true,
+  "notiz": "Lecture seule des quatre chiffres (unterkunft.uebersicht.kennzahlen, UnterkunftUebersicht.jsx:549) calculés sur unterkunftRepository.liste ; aucun bouton d'écriture."
+ },
+ {
+  "deckt": "funktion:U|unterkunft-uebersicht|uu-r2",
+  "herkunft": "2026-11-27/unterkunft/2",
+  "art": "lesen",
+  "tor": null,
+  "torImSweep": false,
+  "torOrt": null,
+  "aufruf": "src/modules/unterkunft/components/UnterkunftBereich.jsx:82",
+  "weitereTore": [],
+  "lesePorte": "unterkunftRepository.liste",
+  "akteur": "unterkunft",
+  "lesen": [
+   {
+    "profil": "unterkunft",
+    "schirm": "unterkunft-uebersicht",
+    "anker": "uu-r2"
+   },
+   {
+    "profil": "unterkunft",
+    "schirm": "unterkunft-haeuser",
+    "anker": "uh-r2"
+   }
+  ],
+  "sicher": true,
+  "notiz": "Lecture : état vide (unterkunft.uebersicht.leer l.794) ou panneaux Optimierung et Verluste selon la liste des logements ; rien n'est écrit."
+ },
+ {
+  "deckt": "funktion:U|unterkunft-uebersicht|uu-r3",
+  "herkunft": "2026-11-27/unterkunft/2",
+  "art": "lesen",
+  "tor": null,
+  "torImSweep": false,
+  "torOrt": null,
+  "aufruf": "src/modules/unterkunft/components/UnterkunftUebersicht.jsx:145",
+  "weitereTore": [],
+  "lesePorte": "unterkunftRepository.liste",
+  "akteur": "unterkunft",
+  "lesen": [
+   {
+    "profil": "unterkunft",
+    "schirm": "unterkunft-uebersicht",
+    "anker": "uu-r3"
+   },
+   {
+    "profil": "unterkunft",
+    "schirm": "unterkunft-haeuser",
+    "anker": "unterkunft.haeuser.fokus"
+   }
+  ],
+  "sicher": true,
+  "notiz": "drowProps (l.145) donne à la ligne d'alerte role=button et onClick oeffneHaus : bascule d'onglet vers Unterkünfte avec focus, état local sans écriture."
+ },
+ {
+  "deckt": "funktion:U|unterkunft-uebersicht|uu-r4",
+  "herkunft": "2026-11-27/unterkunft/2",
+  "art": "schreiben",
+  "tor": "unterkunftRepository.nachfassBestaetigen",
+  "torImSweep": true,
+  "torOrt": "src/modules/unterkunft/repository.js:637",
+  "aufruf": "src/modules/unterkunft/components/UnterkunftUebersicht.jsx:282",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "unterkunft",
+  "lesen": [
+   {
+    "profil": "unterkunft",
+    "schirm": "unterkunft-uebersicht",
+    "anker": "unterkunft.uebersicht.nachfassen"
+   },
+   {
+    "profil": "unterkunft",
+    "schirm": "unterkunft-haeuser",
+    "anker": "uh-r1"
+   }
+  ],
+  "sicher": true,
+  "notiz": "Bouton nachfassen.geste (l.773) → nachfassen() l.278 → unterkunftRepository.nachfassBestaetigen(hausId, belegungId, {akteur, rolle}) l.282, garde nachfassLaeuft contre le double clic."
+ },
+ {
+  "deckt": "funktion:BE|unterkunft|unterkunft-zuordnung-anlegen",
+  "herkunft": "2026-11-28/unterkunft/0",
+  "art": "schreiben",
+  "tor": "unterkunftZuordnungRepository.anlegen",
+  "torImSweep": true,
+  "torOrt": "src/modules/unterkunft/repository.js:1045",
+  "aufruf": "src/modules/unterkunft/components/UnterkunftZuordnungen.jsx:54",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "unterkunft",
+  "lesen": [
+   {
+    "profil": "statistiker",
+    "schirm": "rentab",
+    "anker": "statistiker-rentab-analysieren"
+   },
+   {
+    "profil": "projektmanager",
+    "schirm": "rentab",
+    "anker": "pm-rentabilitaet"
+   },
+   {
+    "profil": "unterkunft",
+    "schirm": "unterkunft-uebersicht",
+    "anker": "uu-r1"
+   }
+  ],
+  "sicher": true,
+  "notiz": "Formulaire de l'onglet Zuordnungen → anlegen() → unterkunftZuordnungRepository.anlegen(form, akteur) l.54 ; nourrit aufteilungJeBaustelle lu par statistik/sammler.js."
+ },
+ {
+  "deckt": "funktion:BE|unterkunft|unterkunft-zuordnung-beenden",
+  "herkunft": "2026-11-28/unterkunft/0",
+  "art": "schreiben",
+  "tor": "unterkunftZuordnungRepository.beenden",
+  "torImSweep": true,
+  "torOrt": "src/modules/unterkunft/repository.js:1101",
+  "aufruf": "src/modules/unterkunft/components/UnterkunftZuordnungen.jsx:92",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "unterkunft",
+  "lesen": [
+   {
+    "profil": "statistiker",
+    "schirm": "rentab",
+    "anker": "statistiker-rentab-analysieren"
+   },
+   {
+    "profil": "projektmanager",
+    "schirm": "rentab",
+    "anker": "pm-rentabilitaet"
+   },
+   {
+    "profil": "unterkunft",
+    "schirm": "unterkunft-uebersicht",
+    "anker": "uu-r1"
+   }
+  ],
+  "sicher": true,
+  "notiz": "Bouton ⏹ → frage « Zuordnung beenden? » avec motif → unterkunftZuordnungRepository.beenden(z.id, heute(), akteur, grund) l.92."
+ },
+ {
+  "deckt": "funktion:BE|unterkunft|unterkunft-zuordnung-wieder-oeffnen",
+  "herkunft": "2026-11-28/unterkunft/0",
+  "art": "schreiben",
+  "tor": "unterkunftZuordnungRepository.wiederOeffnen",
+  "torImSweep": true,
+  "torOrt": "src/modules/unterkunft/repository.js:1155",
+  "aufruf": "src/modules/unterkunft/components/UnterkunftZuordnungen.jsx:107",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "unterkunft",
+  "lesen": [
+   {
+    "profil": "statistiker",
+    "schirm": "rentab",
+    "anker": "statistiker-rentab-analysieren"
+   },
+   {
+    "profil": "projektmanager",
+    "schirm": "rentab",
+    "anker": "pm-rentabilitaet"
+   },
+   {
+    "profil": "unterkunft",
+    "schirm": "unterkunft-uebersicht",
+    "anker": "uu-r1"
+   }
+  ],
+  "sicher": true,
+  "notiz": "Bouton ↺ des Beendete Zuordnungen → frage avec motif Pflicht → unterkunftZuordnungRepository.wiederOeffnen(z.id, motif, akteur) l.107."
+ },
+ {
+  "deckt": "funktion:BE|unterkunft|unterkunft-anlegen",
+  "herkunft": "2026-11-28/unterkunft/1",
+  "art": "schreiben",
+  "tor": "unterkunftRepository.anlegen",
+  "torImSweep": true,
+  "torOrt": "src/modules/unterkunft/repository.js:93",
+  "aufruf": "src/modules/unterkunft/components/UnterkunftHaeuser.jsx:220",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "unterkunft",
+  "lesen": [
+   {
+    "profil": "unterkunft",
+    "schirm": "unterkunft-uebersicht",
+    "anker": "uu-r2"
+   },
+   {
+    "profil": "statistiker",
+    "schirm": "rentab",
+    "anker": "statistiker-rentab-analysieren"
+   },
+   {
+    "profil": "fahrgemeinschaft",
+    "schirm": "fahrgemeinschaft",
+    "anker": "fg-analyse"
+   }
+  ],
+  "sicher": true,
+  "notiz": "Formulaire de création (bouton neu.anlegen l.742) → anlegen() l.220 → unterkunftRepository.anlegen ; la maison entre ensuite dans Statistik et dans le point de départ du covoiturage."
+ },
+ {
+  "deckt": "funktion:BE|unterkunft|unterkunft-aendern",
+  "herkunft": "2026-11-28/unterkunft/1",
+  "art": "schreiben",
+  "tor": "unterkunftRepository.aendern",
+  "torImSweep": true,
+  "torOrt": "src/modules/unterkunft/repository.js:129",
+  "aufruf": "src/modules/unterkunft/components/UnterkunftHaeuser.jsx:309",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "unterkunft",
+  "lesen": [
+   {
+    "profil": "fahrgemeinschaft",
+    "schirm": "fahrgemeinschaft",
+    "anker": "fg-analyse"
+   },
+   {
+    "profil": "kraftstoff",
+    "schirm": "fuel",
+    "anker": "kraftstoff.anfrage.unterkunft-pruefung"
+   },
+   {
+    "profil": "unterkunft",
+    "schirm": "unterkunft-haeuser",
+    "anker": "uh-r3"
+   }
+  ],
+  "sicher": true,
+  "notiz": "✏️ Ändern ouvre les champs, aenderungSpeichern l.296 → unterkunftRepository.aendern(id, patch, akteur) l.309 ; le km corrigé nourrit les propositions Fahrgemeinschaft."
+ },
+ {
+  "deckt": "funktion:BE|unterkunft|unterkunft-loeschen",
+  "herkunft": "2026-11-28/unterkunft/1",
+  "art": "schreiben",
+  "tor": "unterkunftRepository.loeschen",
+  "torImSweep": true,
+  "torOrt": "src/modules/unterkunft/repository.js:174",
+  "aufruf": "src/modules/unterkunft/components/UnterkunftHaeuser.jsx:659",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "unterkunft",
+  "lesen": [
+   {
+    "profil": "fahrgemeinschaft",
+    "schirm": "fahrgemeinschaft",
+    "anker": "fg-analyse"
+   },
+   {
+    "profil": "statistiker",
+    "schirm": "rentab",
+    "anker": "statistiker-rentab-analysieren"
+   },
+   {
+    "profil": "unterkunft",
+    "schirm": "unterkunft-uebersicht",
+    "anker": "uu-r2"
+   }
+  ],
+  "sicher": true,
+  "notiz": "🗑 Löschen → frage dangereuse avec mot LÖSCHEN et motif → unterkunftRepository.loeschen(u.id, akteur, motif) l.659, sans Papierkorb."
+ },
+ {
+  "deckt": "funktion:BE|unterkunft|unterkunft-einquartieren",
+  "herkunft": "2026-11-28/unterkunft/1",
+  "art": "schreiben",
+  "tor": "unterkunftRepository.belegen",
+  "torImSweep": true,
+  "torOrt": "src/modules/unterkunft/repository.js:253",
+  "aufruf": "src/modules/unterkunft/components/UnterkunftHaeuser.jsx:238",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "unterkunft",
+  "lesen": [
+   {
+    "profil": "mitarbeiter",
+    "schirm": "profil",
+    "anker": "mitarbeiter-unterkunft"
+   },
+   {
+    "profil": "fahrgemeinschaft",
+    "schirm": "fahrgemeinschaft",
+    "anker": "fg-analyse"
+   },
+   {
+    "profil": "einsatzleiter",
+    "schirm": "schicht-detail",
+    "anker": "plan.schicht-detail"
+   }
+  ],
+  "sicher": true,
+  "notiz": "belegen() l.225 → commande unterkunftZuordnen (befehle.metier.js:175) → unterkunftRepository.belegen ; le nom libre est rapproché d'un Mitarbeiter par gleicherName."
+ },
+ {
+  "deckt": "funktion:BE|unterkunft|unterkunft-belegung-datum",
+  "herkunft": "2026-11-28/unterkunft/1",
+  "art": "schreiben",
+  "tor": "unterkunftRepository.belegungAendern",
+  "torImSweep": true,
+  "torOrt": "src/modules/unterkunft/repository.js:360",
+  "aufruf": "src/modules/unterkunft/components/UnterkunftHaeuser.jsx:283",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "unterkunft",
+  "lesen": [
+   {
+    "profil": "statistiker",
+    "schirm": "rentab",
+    "anker": "statistiker-rentab-analysieren"
+   },
+   {
+    "profil": "unterkunft",
+    "schirm": "unterkunft-uebersicht",
+    "anker": "uu-r1"
+   },
+   {
+    "profil": "mitarbeiter",
+    "schirm": "profil",
+    "anker": "mitarbeiter-unterkunft"
+   }
+  ],
+  "sicher": true,
+  "notiz": "DatumFeld von/bis onBlur (l.508, l.513) → periodeSetzen l.279 → unterkunftRepository.belegungAendern l.283 ; un chevauchement est annoncé en warn, jamais refusé."
+ },
+ {
+  "deckt": "funktion:BE|unterkunft|unterkunft-auszieht-heute",
+  "herkunft": "2026-11-28/unterkunft/1",
+  "art": "schreiben",
+  "tor": "unterkunftRepository.freigeben",
+  "torImSweep": true,
+  "torOrt": "src/modules/unterkunft/repository.js:529",
+  "aufruf": "src/modules/unterkunft/components/UnterkunftHaeuser.jsx:518",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "unterkunft",
+  "lesen": [
+   {
+    "profil": "mitarbeiter",
+    "schirm": "profil",
+    "anker": "mitarbeiter-unterkunft"
+   },
+   {
+    "profil": "unterkunft",
+    "schirm": "unterkunft-uebersicht",
+    "anker": "uu-r1"
+   },
+   {
+    "profil": "statistiker",
+    "schirm": "rentab",
+    "anker": "statistiker-rentab-analysieren"
+   }
+  ],
+  "sicher": true,
+  "notiz": "Bouton « auszieht heute » (ligne de Belegung ouverte, sans confirmation) → unterkunftRepository.freigeben(u.id, b.id, heute(), akteur) l.518."
+ },
+ {
+  "deckt": "funktion:BE|unterkunft|unterkunft-auszug-zuruecknehmen",
+  "herkunft": "2026-11-28/unterkunft/1",
+  "art": "schreiben",
+  "tor": "unterkunftRepository.belegungWiederOeffnen",
+  "torImSweep": true,
+  "torOrt": "src/modules/unterkunft/repository.js:580",
+  "aufruf": "src/modules/unterkunft/components/UnterkunftHaeuser.jsx:529",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "unterkunft",
+  "lesen": [
+   {
+    "profil": "statistiker",
+    "schirm": "rentab",
+    "anker": "statistiker-rentab-analysieren"
+   },
+   {
+    "profil": "unterkunft",
+    "schirm": "unterkunft-uebersicht",
+    "anker": "uu-r1"
+   },
+   {
+    "profil": "mitarbeiter",
+    "schirm": "profil",
+    "anker": "mitarbeiter-unterkunft"
+   }
+  ],
+  "sicher": true,
+  "notiz": "Bouton ↺ Auszug zurücknehmen → frage avec motif Pflicht → unterkunftRepository.belegungWiederOeffnen(u.id, b.id, motif, akteur) l.529."
+ },
+ {
+  "deckt": "funktion:BE|unterkunft|unterkunft-zahlung-erfassen-legacy",
+  "herkunft": "2026-11-28/unterkunft/1",
+  "art": "schreiben",
+  "tor": "unterkunftRepository.zahlungErfassen",
+  "torImSweep": true,
+  "torOrt": "src/modules/unterkunft/repository.js:478",
+  "aufruf": "src/modules/unterkunft/components/UnterkunftHaeuser.jsx:336",
+  "weitereTore": [
+   "unterkunftZahlungRepository.erfassen"
+  ],
+  "lesePorte": null,
+  "akteur": "unterkunft",
+  "lesen": [
+   {
+    "profil": "unterkunft",
+    "schirm": "unterkunft-uebersicht",
+    "anker": "uu-r1"
+   },
+   {
+    "profil": "verwaltung",
+    "schirm": "unterkunft",
+    "anker": "verwaltung-unterkunft-vertrag"
+   }
+  ],
+  "sicher": true,
+  "notiz": "zahlungSpeichern l.331 : porte legacy zahlungErfassen l.336 quand aucune échéance ne tient le mois, sinon unterkunftZahlungRepository.erfassen l.335 (le texte de l'entrée cite encore l'ancienne porte)."
+ },
+ {
+  "deckt": "funktion:BE|fahrgemeinschaft|fg-problem-klaeren",
+  "herkunft": "2026-11-28/fahrgemeinschaft/6",
+  "art": "schreiben",
+  "tor": "fgProblemRepository.geklaert",
+  "torImSweep": true,
+  "torOrt": "src/modules/fahrgemeinschaft/repository.js:1471",
+  "aufruf": "src/modules/fahrgemeinschaft/components/FgProbleme.jsx:33",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "fahrgemeinschaft",
+  "lesen": [
+   {
+    "profil": "fahrgemeinschaft",
+    "schirm": "fahrgemeinschaft",
+    "anker": "fg-problem-klaeren"
+   },
+   {
+    "profil": "einsatzleiter",
+    "schirm": "postfach",
+    "anker": "einsatzleiter-fg-fahrer-fehlt"
+   }
+  ],
+  "sicher": true,
+  "notiz": "Bouton Klären → frage « Wie wurde es gelöst? » avec solution Pflicht → fgProblemRepository.geklaert(p.id, akteur, grund) l.33 ; retire les cloches du cas."
+ },
+ {
+  "deckt": "funktion:BE|fahrgemeinschaft|fg-problem-wieder-oeffnen",
+  "herkunft": "2026-11-28/fahrgemeinschaft/6",
+  "art": "schreiben",
+  "tor": "fgProblemRepository.wiederOeffnen",
+  "torImSweep": true,
+  "torOrt": "src/modules/fahrgemeinschaft/repository.js:1494",
+  "aufruf": "src/modules/fahrgemeinschaft/components/FgProbleme.jsx:43",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "fahrgemeinschaft",
+  "lesen": [
+   {
+    "profil": "fahrgemeinschaft",
+    "schirm": "fahrgemeinschaft",
+    "anker": "fg-problem-wieder-oeffnen"
+   },
+   {
+    "profil": "einsatzleiter",
+    "schirm": "postfach",
+    "anker": "einsatzleiter-fg-fahrer-fehlt"
+   }
+  ],
+  "sicher": true,
+  "notiz": "Bouton ↺ Wieder öffnen → frage avec motif Pflicht → fgProblemRepository.wiederOeffnen(p.id, motif, akteur) l.43 ; les destinataires fahrgemeinschaft et einsatzleiter sont re-notifiés."
+ },
+ {
+  "deckt": "funktion:BE|fahrgemeinschaft|fg-durchgefuehrt",
+  "herkunft": "2026-11-28/fahrgemeinschaft/7",
+  "art": "schreiben",
+  "tor": "fahrgemeinschaftenRepository.durchgefuehrtSetzen",
+  "torImSweep": true,
+  "torOrt": "src/modules/fahrgemeinschaft/repository.js:1123",
+  "aufruf": "src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:519",
+  "weitereTore": [
+   "fgProblemRepository.melden"
+  ],
+  "lesePorte": null,
+  "akteur": "fahrgemeinschaft",
+  "lesen": [
+   {
+    "profil": "fahrgemeinschaft",
+    "schirm": "fahrgemeinschaft",
+    "anker": "fg.reiter-statistik"
+   },
+   {
+    "profil": "einsatzleiter",
+    "schirm": "plan",
+    "anker": "plan.fg-indikator"
+   }
+  ],
+  "sicher": true,
+  "notiz": "Bouton ✓ durchgeführt (data-geste durchgefuehrt) → durchgefuehrtSetzen(f.id, true, …) l.519 ; le retour ↩ rappelle durchgefuehrtSetzen(false) l.445 puis fgProblemRepository.melden l.446."
+ },
+ {
+  "deckt": "funktion:BE|lnb|lnb-liste-travail",
+  "herkunft": "2026-11-28/lnb/2",
+  "art": "lesen",
+  "tor": null,
+  "torImSweep": false,
+  "torOrt": null,
+  "aufruf": "src/modules/ln/components/LnManagementView.jsx:163",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "lnb",
+  "lesen": [
+   {
+    "profil": "lnb",
+    "schirm": "ln",
+    "anker": "lnb-liste-travail"
+   },
+   {
+    "profil": "lnb",
+    "schirm": "ln",
+    "anker": "lnb-akzeptieren"
+   }
+  ],
+  "sicher": true,
+  "notiz": "Liste de travail calculée par lnManagementListe sur state:ln (useLnManagement, LnManagementView.jsx:163) ; aucune porte de lecture de tore.tsv ne l'alimente et rien n'est écrit."
+ },
+ {
+  "deckt": "funktion:BE|lnb|lnb-ouvrir-avant-decider",
+  "herkunft": "2026-11-28/lnb/2",
+  "art": "lesen",
+  "tor": null,
+  "torImSweep": false,
+  "torOrt": null,
+  "aufruf": "src/modules/ln/components/LnManagementView.jsx:327",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "lnb",
+  "lesen": [
+   {
+    "profil": "lnb",
+    "schirm": "ln",
+    "anker": "lnb-ouvrir-avant-decider"
+   },
+   {
+    "profil": "lnb",
+    "schirm": "ln",
+    "anker": "lnb-akzeptieren"
+   }
+  ],
+  "sicher": true,
+  "notiz": "oeffnen() l.327 : getFile + downloadDataUrl et marquage du fileId dans un ref React (geoeffnet), donc aucune écriture ; débloque les boutons Akzeptieren et Ablehnen."
+ },
+ {
+  "deckt": "funktion:BE|lnb|lnb-akzeptieren",
+  "herkunft": "2026-11-28/lnb/2",
+  "art": "schreiben",
+  "tor": "lnManagementRepository.akzeptieren",
+  "torImSweep": true,
+  "torOrt": "src/modules/ln/managementRepository.js:256",
+  "aufruf": "src/modules/ln/hooks.js:279",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "lnb",
+  "lesen": [
+   {
+    "profil": "lnb",
+    "schirm": "ln",
+    "anker": "lnb-rechnung-abgleich"
+   },
+   {
+    "profil": "projektmanager",
+    "schirm": "projekte",
+    "anker": "pm-nachtrag-candidat"
+   }
+  ],
+  "sicher": true,
+  "notiz": "Bouton « ✓ Akzeptieren » (LnManagementView.jsx:566) → frage → useLnManagement.akzeptieren → lnManagementRepository.akzeptieren l.279, puis setHaken(ln) sur le plan hors porte."
+ },
+ {
+  "deckt": "funktion:BE|lnb|lnb-ablehnen",
+  "herkunft": "2026-11-28/lnb/2",
+  "art": "schreiben",
+  "tor": "lnManagementRepository.ablehnen",
+  "torImSweep": true,
+  "torOrt": "src/modules/ln/managementRepository.js:412",
+  "aufruf": "src/modules/ln/hooks.js:350",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "lnb",
+  "lesen": [
+   {
+    "profil": "teamleiter",
+    "schirm": "koord",
+    "anker": "teamleiter-koord-cockpit"
+   },
+   {
+    "profil": "mitarbeiter",
+    "schirm": "plan",
+    "anker": "mitarbeiter-ln"
+   }
+  ],
+  "sicher": true,
+  "notiz": "ablehnenSenden (view l.373) → mgmt.ablehnen → lnManagementRepository.ablehnen l.350 (escalade au 2e refus émise par la porte), puis setHaken(ln,false) hors porte."
+ },
+ {
+  "deckt": "funktion:BE|lnb|lnb-akzeptanz-zurueck",
+  "herkunft": "2026-11-28/lnb/2",
+  "art": "schreiben",
+  "tor": "lnManagementRepository.akzeptanzZuruecknehmen",
+  "torImSweep": true,
+  "torOrt": "src/modules/ln/managementRepository.js:297",
+  "aufruf": "src/modules/ln/hooks.js:310",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "lnb",
+  "lesen": [
+   {
+    "profil": "lnb",
+    "schirm": "ln",
+    "anker": "lnb-akzeptieren"
+   },
+   {
+    "profil": "lnb",
+    "schirm": "ln",
+    "anker": "lnb-rechnung-abgleich"
+   }
+  ],
+  "sicher": true,
+  "notiz": "Panneau de reprise avec motif Pflicht → mgmt.akzeptanzZurueck → lnManagementRepository.akzeptanzZuruecknehmen l.310 ; réservé à lnEntscheider."
+ },
+ {
+  "deckt": "funktion:BE|lnb|lnb-entkoppeln",
+  "herkunft": "2026-11-28/lnb/2",
+  "art": "schreiben",
+  "tor": "lnManagementRepository.entkoppeln",
+  "torImSweep": true,
+  "torOrt": "src/modules/ln/managementRepository.js:370",
+  "aufruf": "src/modules/ln/hooks.js:331",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "lnb",
+  "lesen": [
+   {
+    "profil": "lnb",
+    "schirm": "ln",
+    "anker": "lnb-neu-zuordnen"
+   },
+   {
+    "profil": "lnb",
+    "schirm": "ln",
+    "anker": "lnb-rechnung-abgleich"
+   }
+  ],
+  "sicher": true,
+  "notiz": "Panneau Entkoppeln (view l.640, motif séparé) → mgmt.entkoppeln (view l.647) → lnManagementRepository.entkoppeln l.331, LN geprueft et mois non clos requis."
+ },
+ {
+  "deckt": "funktion:BE|lnb|lnb-neu-zuordnen",
+  "herkunft": "2026-11-28/lnb/2",
+  "art": "schreiben",
+  "tor": "lnManagementRepository.neuZuordnen",
+  "torImSweep": true,
+  "torOrt": "src/modules/ln/managementRepository.js:542",
+  "aufruf": "src/modules/ln/hooks.js:370",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "lnb",
+  "lesen": [
+   {
+    "profil": "lnb",
+    "schirm": "ln",
+    "anker": "lnb-akzeptieren"
+   },
+   {
+    "profil": "lnb",
+    "schirm": "ln",
+    "anker": "lnb-rechnung-abgleich"
+   }
+  ],
+  "sicher": true,
+  "notiz": "Panneau ↔ avec cible de reZuordnungZiele → mgmt.neuZuordnen (view l.419) → lnManagementRepository.neuZuordnen l.370 ; deux verrous de mois."
+ },
+ {
+  "deckt": "funktion:BE|lnb|lnb-box-akzeptieren",
+  "herkunft": "2026-11-28/lnb/2",
+  "art": "schreiben",
+  "tor": "lnManagementRepository.boxAkzeptieren",
+  "torImSweep": true,
+  "torOrt": "src/modules/ln/managementRepository.js:574",
+  "aufruf": "src/modules/ln/hooks.js:408",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "lnb",
+  "lesen": [
+   {
+    "profil": "lnb",
+    "schirm": "ln",
+    "anker": "lnb-rechnung-abgleich"
+   },
+   {
+    "profil": "projektmanager",
+    "schirm": "projekte",
+    "anker": "pm-nachtrag-candidat"
+   }
+  ],
+  "sicher": true,
+  "notiz": "Bouton « ✓ Vorschlag akzeptieren » (view l.880) → mgmt.boxAkzeptieren → lnManagementRepository.boxAkzeptieren l.408 ; le haken du plan (setHakenTage) n'est posé qu'après la porte."
+ },
+ {
+  "deckt": "funktion:U|ln-postfach|lnp-r1",
+  "herkunft": "2026-11-28/lnb/3",
+  "art": "schreiben",
+  "tor": "dokumentAblage.zuordnen",
+  "torImSweep": true,
+  "torOrt": "src/lib/dokument/ablage.js:1203",
+  "aufruf": "src/modules/ln/components/LnPostfach.jsx:355",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "lnb",
+  "lesen": [
+   {
+    "profil": "lnb",
+    "schirm": "postfach",
+    "anker": "bau-postfach-ln"
+   },
+   {
+    "profil": "lnb",
+    "schirm": "ln-postfach",
+    "anker": "lnp-r1"
+   }
+  ],
+  "sicher": true,
+  "notiz": "ln-postfach.zuordnen puis zu-speichern → zuordnenSenden l.346 → mitPorte(dokumentAblage.zuordnen) l.355 ; le même dossier se relit dans le Baustellen-Postfach."
+ },
+ {
+  "deckt": "funktion:U|ln-postfach|lnp-r2",
+  "herkunft": "2026-11-28/lnb/3",
+  "art": "lesen",
+  "tor": null,
+  "torImSweep": false,
+  "torOrt": null,
+  "aufruf": "src/modules/ln/components/LnPostfach.jsx:170",
+  "weitereTore": [],
+  "lesePorte": "dokumentAblage.liste",
+  "akteur": "lnb",
+  "lesen": [
+   {
+    "profil": "lnb",
+    "schirm": "ln-postfach",
+    "anker": "lnp-r2"
+   },
+   {
+    "profil": "lnb",
+    "schirm": "postfach",
+    "anker": "bau-postfach-ln"
+   }
+  ],
+  "sicher": true,
+  "notiz": "Boutons sicht-zeitraum et achse-tag/woche : état local de tri sur la liste dokumentAblage.liste (dokQ l.170) ; aucune écriture."
+ },
+ {
+  "deckt": "funktion:U|ln-postfach|lnp-r3",
+  "herkunft": "2026-11-28/lnb/3",
+  "art": "schreiben",
+  "tor": "dokumentAblage.papierLnAnlegen",
+  "torImSweep": true,
+  "torOrt": "src/lib/dokument/ablage.js:1287",
+  "aufruf": "src/modules/ln/components/LnPostfach.jsx:372",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "lnb",
+  "lesen": [
+   {
+    "profil": "lnb",
+    "schirm": "ln-postfach",
+    "anker": "lnp-r3"
+   },
+   {
+    "profil": "lnb",
+    "schirm": "postfach",
+    "anker": "bau-postfach-ln"
+   }
+  ],
+  "sicher": true,
+  "notiz": "ln-postfach.papier-anlegen + papier-datei → papierAnlegen l.371 → dokumentAblage.papierLnAnlegen l.372, entrée « nicht zugeordnet » sans période devinée."
+ },
+ {
+  "deckt": "funktion:U|ln-postfach|lnp-r4",
+  "herkunft": "2026-11-28/lnb/3",
+  "art": "schreiben",
+  "tor": "dokumentAblage.zuordnen",
+  "torImSweep": true,
+  "torOrt": "src/lib/dokument/ablage.js:1203",
+  "aufruf": "src/modules/ln/components/LnPostfach.jsx:355",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "lnb",
+  "lesen": [
+   {
+    "profil": "lnb",
+    "schirm": "postfach",
+    "anker": "bau-postfach-ln"
+   },
+   {
+    "profil": "lnb",
+    "schirm": "ln-postfach",
+    "anker": "lnp-r4"
+   }
+  ],
+  "sicher": true,
+  "notiz": "Réaffectation d'un LN accepté avec motif zu-grund → zuordnenSenden → dokumentAblage.zuordnen l.355 (PDF conservé, réexamen rouvert côté document)."
+ },
+ {
+  "deckt": "funktion:U|ln-postfach|lnp-r5",
+  "herkunft": "2026-11-28/lnb/3",
+  "art": "lesen",
+  "tor": null,
+  "torImSweep": false,
+  "torOrt": null,
+  "aufruf": "src/modules/ln/components/LnPostfach.jsx:170",
+  "weitereTore": [],
+  "lesePorte": "dokumentAblage.liste",
+  "akteur": "lnb",
+  "lesen": [
+   {
+    "profil": "lnb",
+    "schirm": "ln-postfach",
+    "anker": "lnp-r5"
+   },
+   {
+    "profil": "lnb",
+    "schirm": "postfach",
+    "anker": "bau-postfach-ln"
+   }
+  ],
+  "sicher": true,
+  "notiz": "Vue Deckung et filtre filter-von : lecture ; kw-schliessen (lnPostfachRepository.kwSchliessen l.385) reste grisé et n'est pas poussé par cette recette."
+ },
+ {
+  "deckt": "funktion:U|ln-postfach|lnp-r6",
+  "herkunft": "2026-11-28/lnb/3",
+  "art": "lesen",
+  "tor": null,
+  "torImSweep": false,
+  "torOrt": null,
+  "aufruf": "src/modules/ln/components/LnPostfach.jsx:170",
+  "weitereTore": [],
+  "lesePorte": "dokumentAblage.liste",
+  "akteur": "lnb",
+  "lesen": [
+   {
+    "profil": "lnb",
+    "schirm": "ln-postfach",
+    "anker": "lnp-r6"
+   },
+   {
+    "profil": "lnb",
+    "schirm": "postfach",
+    "anker": "bau-postfach-ln"
+   }
+  ],
+  "sicher": true,
+  "notiz": "achse-monat et referenz-waehlen : tri et sélection locaux sur dokumentAblage.liste, aucune écriture."
+ },
+ {
+  "deckt": "funktion:U|ln-postfach|lnp-r7",
+  "herkunft": "2026-11-28/lnb/3",
+  "art": "schreiben",
+  "tor": "lnPostfachRepository.erwartungBestaetigen",
+  "torImSweep": true,
+  "torOrt": "src/modules/ln/postfachRepository.js:284",
+  "aufruf": "src/modules/ln/components/LnPostfach.jsx:418",
+  "weitereTore": [
+   "lnPostfachRepository.erwartungZuruecknehmen"
+  ],
+  "lesePorte": null,
+  "akteur": "lnb",
+  "lesen": [
+   {
+    "profil": "lnb",
+    "schirm": "ln-postfach",
+    "anker": "lnp-r7"
+   },
+   {
+    "profil": "lnb",
+    "schirm": "ln-postfach",
+    "anker": "ln-postfach.deckung"
+   }
+  ],
+  "sicher": true,
+  "notiz": "erw-bestaetigen avec motif → bestaetigen l.418 → lnPostfachRepository.erwartungBestaetigen ; erw-zuruecknehmen l.421 → erwartungZuruecknehmen défait le geste."
+ },
+ {
+  "deckt": "funktion:U|ln-postfach|lnp-r8",
+  "herkunft": "2026-11-28/lnb/3",
+  "art": "schreiben",
+  "tor": "lnPostfachRepository.prioritaetSetzen",
+  "torImSweep": true,
+  "torOrt": "src/modules/ln/postfachRepository.js:431",
+  "aufruf": "src/modules/ln/components/LnPostfach.jsx:434",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "lnb",
+  "lesen": [
+   {
+    "profil": "lnb",
+    "schirm": "ln-postfach",
+    "anker": "lnp-r8"
+   },
+   {
+    "profil": "gf",
+    "schirm": "gfcockpit",
+    "anker": "gf.aufgabe"
+   }
+  ],
+  "sicher": true,
+  "notiz": "ln-postfach.prio puis prio-speichern → prioSetzen l.433 → lnPostfachRepository.prioritaetSetzen l.434 avec stufe et motif."
+ },
+ {
+  "deckt": "funktion:U|lnw-vorbereitung|lnw-vorbereitung-r1",
+  "herkunft": "2026-11-28/lnb/4",
+  "art": "lesen",
+  "tor": null,
+  "torImSweep": false,
+  "torOrt": null,
+  "aufruf": "src/modules/ln/components/LnwTab.jsx:419",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "lnb",
+  "lesen": [
+   {
+    "profil": "lnb",
+    "schirm": "lnw-vorbereitung",
+    "anker": "lnw-vorbereitung-r1"
+   }
+  ],
+  "sicher": true,
+  "notiz": "État vide lnw.leer (l.418) construit à partir des chantiers du plan (postfachBaustellen sur data.weeks) ; aucune porte de lecture ni d'écriture."
+ },
+ {
+  "deckt": "funktion:U|lnw-vorbereitung|lnw-vorbereitung-r2",
+  "herkunft": "2026-11-28/lnb/4",
+  "art": "lesen",
+  "tor": null,
+  "torImSweep": false,
+  "torOrt": null,
+  "aufruf": "src/modules/ln/components/LnwTab.jsx:390",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "lnb",
+  "lesen": [
+   {
+    "profil": "lnb",
+    "schirm": "lnw-vorbereitung",
+    "anker": "lnw-vorbereitung-r2"
+   }
+  ],
+  "sicher": true,
+  "notiz": "JosanWahl lnw.baustelle-waehlen (l.390) liste les chantiers de la semaine tirés du plan ; sélection locale, aucune écriture."
+ },
+ {
+  "deckt": "funktion:U|lnw-vorbereitung|lnw-vorbereitung-r3",
+  "herkunft": "2026-11-28/lnb/4",
+  "art": "lesen",
+  "tor": null,
+  "torImSweep": false,
+  "torOrt": null,
+  "aufruf": "src/modules/ln/components/LnwTab.jsx:432",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "lnb",
+  "lesen": [
+   {
+    "profil": "lnb",
+    "schirm": "lnw-vorbereitung",
+    "anker": "lnw-vorbereitung-r3"
+   }
+  ],
+  "sicher": true,
+  "notiz": "Chantier choisi sans groupe ni Akte : lnw.leer (l.432) et lnw.akte-fehlt (l.450) lus via sGet(AKTEN_KEY) dans LnManagementView.jsx:234 ; le bouton akte-anlegen (aktenRepository.konsolidieren l.280) n'est pas celui de cette fonction."
+ },
+ {
+  "deckt": "funktion:U|lnw-vorbereitung|lnw-vorbereitung-r4",
+  "herkunft": "2026-11-28/lnb/4",
+  "art": "lesen",
+  "tor": null,
+  "torImSweep": false,
+  "torOrt": null,
+  "aufruf": "src/modules/ln/components/LnwTab.jsx:164",
+  "weitereTore": [],
+  "lesePorte": "dokumentAblage.liste",
+  "akteur": "lnb",
+  "lesen": [
+   {
+    "profil": "lnb",
+    "schirm": "lnw-vorbereitung",
+    "anker": "lnw-vorbereitung-r4"
+   },
+   {
+    "profil": "lnb",
+    "schirm": "lnw-bearbeiten",
+    "anker": "lnwb-r1"
+   }
+  ],
+  "sicher": true,
+  "notiz": "Chantier avec Akte : LnwVorbereitung sous lnw.wahl se bâtit sur le plan et sur dokumentAblage.liste (dokQ l.164) ; lecture seule."
+ },
+ {
+  "deckt": "funktion:U|lnw-vorbereitung|lnw-vorbereitung-r5",
+  "herkunft": "2026-11-28/lnb/4",
+  "art": "lesen",
+  "tor": null,
+  "torImSweep": false,
+  "torOrt": null,
+  "aufruf": "src/modules/ln/components/LnwTab.jsx:390",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "lnb",
+  "lesen": [
+   {
+    "profil": "lnb",
+    "schirm": "lnw-vorbereitung",
+    "anker": "lnw-vorbereitung-r5"
+   }
+  ],
+  "sicher": true,
+  "notiz": "À 375 px : mise en page du sélecteur lnw.baustelle-waehlen (CSS), aucune porte ni écriture."
+ },
+ {
+  "deckt": "funktion:BE|unterkunft|unterkunft-schwarzes-brett",
+  "herkunft": "2026-11-29/unterkunft/0",
+  "art": "schreiben",
+  "tor": "anschlaegeRepository.erstellen",
+  "torImSweep": true,
+  "torOrt": "src/modules/anschlaege/repository.js:72",
+  "aufruf": "src/modules/anschlaege/hooks.js:119",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "unterkunft",
+  "lesen": [
+   {
+    "profil": "teamleiter",
+    "schirm": "msgs",
+    "anker": "teamleiter-schwarzes-brett"
+   },
+   {
+    "profil": "mitarbeiter",
+    "schirm": "chat",
+    "anker": "mitarbeiter-schwarzes-brett"
+   }
+  ],
+  "sicher": true,
+  "notiz": "SchwarzesBrett.jsx:266 Veröffentlichen → erstellen() l.118 → useAnschlaege.erstellen → anschlaegeRepository.erstellen l.119 (droit darfSchreiben anschlaege)."
+ },
+ {
+  "deckt": "funktion:BE|unterkunft|unterkunft-msgs",
+  "herkunft": "2026-11-29/unterkunft/0",
+  "art": "schreiben",
+  "tor": "MsgsView.send",
+  "torImSweep": false,
+  "torOrt": "src/legacy/App.jsx:13204",
+  "aufruf": "src/legacy/App.jsx:13204",
+  "weitereTore": [
+   "notificationsRepository.sendeAlle"
+  ],
+  "lesePorte": null,
+  "akteur": "unterkunft",
+  "lesen": [
+   {
+    "profil": "mitarbeiter",
+    "schirm": "chat",
+    "anker": "mitarbeiter-chat-dispo"
+   }
+  ],
+  "sicher": true,
+  "notiz": "send() l.13201 écrit le message par setMsgs (l.1928 → spiegelSchreiben state:msgs) sans porte, puis la cloche par notificationsRepository.sendeAlle (laeute l.13199)."
+ },
+ {
+  "deckt": "funktion:BE|unterkunft|unterkunft-zahlung-loeschen-legacy",
+  "herkunft": "2026-11-29/unterkunft/1",
+  "art": "schreiben",
+  "tor": "unterkunftRepository.zahlungLoeschen",
+  "torImSweep": true,
+  "torOrt": "src/modules/unterkunft/repository.js:507",
+  "aufruf": "src/modules/unterkunft/components/UnterkunftHaeuser.jsx:572",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "unterkunft",
+  "lesen": [
+   {
+    "profil": "unterkunft",
+    "schirm": "unterkunft-uebersicht",
+    "anker": "uu-r1"
+   },
+   {
+    "profil": "verwaltung",
+    "schirm": "unterkunft",
+    "anker": "verwaltung-unterkunft-vertrag"
+   }
+  ],
+  "sicher": true,
+  "notiz": "Bouton × de la puce de paiement → frage avec motif Pflicht → unterkunftRepository.zahlungLoeschen(u.id, z.id, akteur, motif) l.572."
+ },
+ {
+  "deckt": "funktion:BE|fahrgemeinschaft|fg-fahrt-anlegen",
+  "herkunft": "2026-11-29/fahrgemeinschaft/5",
+  "art": "schreiben",
+  "tor": "fahrgemeinschaftRepository.anlegen",
+  "torImSweep": true,
+  "torOrt": "src/modules/fahrgemeinschaft/repository.js:116",
+  "aufruf": "src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx:232",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "fahrgemeinschaft",
+  "lesen": [
+   {
+    "profil": "fahrgemeinschaft",
+    "schirm": "fahrgemeinschaft",
+    "anker": "fg-analyse"
+   },
+   {
+    "profil": "fahrgemeinschaft",
+    "schirm": "fahrgemeinschaft",
+    "anker": "fg.reiter-fahrten"
+   }
+  ],
+  "sicher": true,
+  "notiz": "anlegen() l.216 (formulaire, fuehrerscheine transmis à la porte) → fahrgemeinschaftRepository.anlegen l.232 ; l'autre appel l.196 vient du bouton fahrtAusVorschlag."
+ },
+ {
+  "deckt": "funktion:BE|fahrgemeinschaft|fg-fahrt-loeschen",
+  "herkunft": "2026-11-29/fahrgemeinschaft/5",
+  "art": "schreiben",
+  "tor": "fahrgemeinschaftRepository.loeschen",
+  "torImSweep": true,
+  "torOrt": "src/modules/fahrgemeinschaft/repository.js:223",
+  "aufruf": "src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx:428",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "fahrgemeinschaft",
+  "lesen": [
+   {
+    "profil": "fahrgemeinschaft",
+    "schirm": "fahrgemeinschaft",
+    "anker": "fg.reiter-fahrten"
+   },
+   {
+    "profil": "fahrgemeinschaft",
+    "schirm": "fahrgemeinschaft",
+    "anker": "fg-analyse"
+   }
+  ],
+  "sicher": true,
+  "notiz": "🗑 Fahrt löschen → frage avec motif Pflicht (Papierkorb) → fahrgemeinschaftRepository.loeschen(f.id, akteur, motif, recht) l.428."
+ },
+ {
+  "deckt": "funktion:BE|fahrgemeinschaft|fg-fahrt-wiederherstellen",
+  "herkunft": "2026-11-29/fahrgemeinschaft/5",
+  "art": "schreiben",
+  "tor": "fahrgemeinschaftRepository.wiederherstellen",
+  "torImSweep": true,
+  "torOrt": "src/modules/fahrgemeinschaft/repository.js:346",
+  "aufruf": "src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx:96",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "fahrgemeinschaft",
+  "lesen": [
+   {
+    "profil": "fahrgemeinschaft",
+    "schirm": "fahrgemeinschaft",
+    "anker": "fg.reiter-fahrten"
+   },
+   {
+    "profil": "fahrgemeinschaft",
+    "schirm": "fahrgemeinschaft",
+    "anker": "fg-analyse"
+   }
+  ],
+  "sicher": true,
+  "notiz": "Papierkorb ↩ Wiederherstellen → fahrtWiederherstellen l.87 (frage avec motif) → fahrgemeinschaftRepository.wiederherstellen l.96."
+ },
+ {
+  "deckt": "funktion:BE|fahrgemeinschaft|fg-einsteigen",
+  "herkunft": "2026-11-29/fahrgemeinschaft/5",
+  "art": "schreiben",
+  "tor": "fahrgemeinschaftRepository.einsteigen",
+  "torImSweep": true,
+  "torOrt": "src/modules/fahrgemeinschaft/repository.js:274",
+  "aufruf": "src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx:377",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "fahrgemeinschaft",
+  "lesen": [
+   {
+    "profil": "fahrgemeinschaft",
+    "schirm": "fahrgemeinschaft",
+    "anker": "fg.reiter-fahrten"
+   },
+   {
+    "profil": "fahrgemeinschaft",
+    "schirm": "fahrgemeinschaft",
+    "anker": "fg-analyse"
+   }
+  ],
+  "sicher": true,
+  "notiz": "Bouton Einsteigen avec le Mitarbeiter choisi (zustieg) → fahrgemeinschaftRepository.einsteigen(f.id, {maId, name}, akteur) l.377."
+ },
+ {
+  "deckt": "funktion:BE|fahrgemeinschaft|fg-aussteigen",
+  "herkunft": "2026-11-29/fahrgemeinschaft/5",
+  "art": "schreiben",
+  "tor": "fahrgemeinschaftRepository.aussteigen",
+  "torImSweep": true,
+  "torOrt": "src/modules/fahrgemeinschaft/repository.js:299",
+  "aufruf": "src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx:392",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "fahrgemeinschaft",
+  "lesen": [
+   {
+    "profil": "fahrgemeinschaft",
+    "schirm": "fahrgemeinschaft",
+    "anker": "fg.reiter-fahrten"
+   },
+   {
+    "profil": "fahrgemeinschaft",
+    "schirm": "fahrgemeinschaft",
+    "anker": "fg-analyse"
+   }
+  ],
+  "sicher": true,
+  "notiz": "Bouton Aussteigen de la ligne passager → fahrgemeinschaftRepository.aussteigen(f.id, maId ou nom, akteur, recht) l.392."
+ },
+ {
+  "deckt": "funktion:BE|fahrgemeinschaft|fg-regeln",
+  "herkunft": "2026-11-29/fahrgemeinschaft/6",
+  "art": "schreiben",
+  "tor": "fgRegelnRepository.setzen",
+  "torImSweep": true,
+  "torOrt": "src/modules/fahrgemeinschaft/repository.js:1386",
+  "aufruf": "src/modules/fahrgemeinschaft/components/FgStatistik.jsx:64",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "fahrgemeinschaft",
+  "lesen": [
+   {
+    "profil": "fahrgemeinschaft",
+    "schirm": "fahrgemeinschaft",
+    "anker": "fg-analyse"
+   },
+   {
+    "profil": "fahrgemeinschaft",
+    "schirm": "fahrgemeinschaft",
+    "anker": "fg.reiter-statistik"
+   }
+  ],
+  "sicher": true,
+  "notiz": "Panneau Regeln, speichern() → fgRegelnRepository.setzen(form, akteur) l.64 ; change ersparnisRechnen et le choix des candidats."
+ },
+ {
+  "deckt": "funktion:BE|lnb|lnb-box-manuell",
+  "herkunft": "2026-11-29/lnb/1",
+  "art": "schreiben",
+  "tor": "lnManagementRepository.boxManuellZuordnen",
+  "torImSweep": true,
+  "torOrt": "src/modules/ln/managementRepository.js:595",
+  "aufruf": "src/modules/ln/hooks.js:430",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "lnb",
+  "lesen": [
+   {
+    "profil": "lnb",
+    "schirm": "ln",
+    "anker": "lnb-rechnung-abgleich"
+   },
+   {
+    "profil": "projektmanager",
+    "schirm": "projekte",
+    "anker": "pm-nachtrag-candidat"
+   }
+  ],
+  "sicher": true,
+  "notiz": "Panneau « Manuell zuordnen » (jours von/bis) → mgmt.boxManuellZuordnen (view l.436) → lnManagementRepository.boxManuellZuordnen l.430."
+ },
+ {
+  "deckt": "funktion:BE|lnb|lnb-zeitraum-multi",
+  "herkunft": "2026-11-29/lnb/1",
+  "art": "schreiben",
+  "tor": "lnManagementRepository.zeitraumAlleZuordnen",
+  "torImSweep": true,
+  "torOrt": "src/modules/ln/managementRepository.js:619",
+  "aufruf": "src/modules/ln/hooks.js:474",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "lnb",
+  "lesen": [
+   {
+    "profil": "lnb",
+    "schirm": "ln",
+    "anker": "lnb-rechnung-manuel-zeitraum-anr"
+   },
+   {
+    "profil": "lnb",
+    "schirm": "ln",
+    "anker": "lnb-rechnung-abgleich"
+   }
+  ],
+  "sicher": true,
+  "notiz": "Mode zeitraum ou A-Nummer → zeitraumAufAlleAnwenden (hooks.js:444) coche d'abord le plan puis appelle lnManagementRepository.zeitraumAlleZuordnen l.474."
+ },
+ {
+  "deckt": "funktion:BE|lnb|lnb-box-zuordnung-aufheben",
+  "herkunft": "2026-11-29/lnb/1",
+  "art": "schreiben",
+  "tor": "lnManagementRepository.boxZuordnungAufheben",
+  "torImSweep": true,
+  "torOrt": "src/modules/ln/managementRepository.js:661",
+  "aufruf": "src/modules/ln/hooks.js:498",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "lnb",
+  "lesen": [
+   {
+    "profil": "lnb",
+    "schirm": "ln",
+    "anker": "lnb-box-akzeptieren"
+   },
+   {
+    "profil": "lnb",
+    "schirm": "ln",
+    "anker": "lnb-box-manuell"
+   }
+  ],
+  "sicher": true,
+  "notiz": "Panneau de reprise de la box avec motif Pflicht (view l.1028) → mgmt.boxZuordnungAufheben → lnManagementRepository.boxZuordnungAufheben l.498."
+ },
+ {
+  "deckt": "funktion:BE|lnb|lnb-box-neu-zuordnen",
+  "herkunft": "2026-11-29/lnb/1",
+  "art": "schreiben",
+  "tor": "lnManagementRepository.boxNeuZuordnen",
+  "torImSweep": true,
+  "torOrt": "src/modules/ln/managementRepository.js:695",
+  "aufruf": "src/modules/ln/hooks.js:530",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "lnb",
+  "lesen": [
+   {
+    "profil": "lnb",
+    "schirm": "ln",
+    "anker": "lnb-box-akzeptieren"
+   },
+   {
+    "profil": "lnb",
+    "schirm": "ln",
+    "anker": "lnb-rechnung-abgleich"
+   }
+  ],
+  "sicher": true,
+  "notiz": "Sélection de la box cible (view l.471) → mgmt.boxNeuZuordnen → lnManagementRepository.boxNeuZuordnen l.530."
+ },
+ {
+  "deckt": "funktion:BE|lnb|lnb-ln-hochladen",
+  "herkunft": "2026-11-29/lnb/1",
+  "art": "schreiben",
+  "tor": "lnManagementRepository.lnHochladen",
+  "torImSweep": true,
+  "torOrt": "src/modules/ln/managementRepository.js:723",
+  "aufruf": "src/modules/ln/hooks.js:711",
+  "weitereTore": [
+   "lnAnfrageRepository.erledigen"
+  ],
+  "lesePorte": null,
+  "akteur": "lnb",
+  "lesen": [
+   {
+    "profil": "lnb",
+    "schirm": "ln",
+    "anker": "lnb-box-manuell"
+   },
+   {
+    "profil": "lnb",
+    "schirm": "ln",
+    "anker": "lnb-box-akzeptieren"
+   }
+  ],
+  "sicher": true,
+  "notiz": "Sélecteur de fichier d'une box → lnSelbstHochladen (hooks.js:699) → lnManagementRepository.lnHochladen l.711 puis lnAnfrageRepository.erledigen l.733 pour fermer la réclamation."
+ },
+ {
+  "deckt": "funktion:BE|lnb|lnb-als-erhalten",
+  "herkunft": "2026-11-29/lnb/1",
+  "art": "schreiben",
+  "tor": "lnManagementRepository.alsErhalten",
+  "torImSweep": true,
+  "torOrt": "src/modules/ln/managementRepository.js:779",
+  "aufruf": "src/modules/ln/hooks.js:750",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "lnb",
+  "lesen": [
+   {
+    "profil": "lnb",
+    "schirm": "ln",
+    "anker": "lnb-akzeptieren"
+   },
+   {
+    "profil": "teamleiter",
+    "schirm": "koord",
+    "anker": "teamleiter-koord-cockpit"
+   }
+  ],
+  "sicher": true,
+  "notiz": "Bouton « per WhatsApp erhalten ✓ » (view l.582) → mgmt.alsErhalten → lnManagementRepository.alsErhalten l.750 (st whatsapp)."
+ },
+ {
+  "deckt": "funktion:BE|lnb|lnb-sakra-anschreiben",
+  "herkunft": "2026-11-29/lnb/1",
+  "art": "schreiben",
+  "tor": "useLnManagement.sakraAnschreiben",
+  "torImSweep": false,
+  "torOrt": "src/modules/ln/hooks.js:250",
+  "aufruf": "src/modules/ln/components/LnManagementView.jsx:428",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "lnb",
+  "lesen": [
+   {
+    "profil": "mitarbeiter",
+    "schirm": "chat",
+    "anker": "mitarbeiter-chat-dispo"
+   }
+  ],
+  "sicher": true,
+  "notiz": "schreibenSenden (view l.427) → sakraAnschreiben (hooks.js:769) → sendMitteilung écrit setMsgs l.250 (state:msgs, sans porte) puis logEreignis ; « Fehlende anmahnen » (view l.1155) écrit via anmahnen l.802."
+ },
+ {
+  "deckt": "funktion:BE|lnb|lnb-ln-anfordern",
+  "herkunft": "2026-11-29/lnb/1",
+  "art": "schreiben",
+  "tor": "lnAnfrageRepository.anfordern",
+  "torImSweep": true,
+  "torOrt": "src/modules/ln/anfrageRepository.js:57",
+  "aufruf": "src/modules/ln/hooks.js:650",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "lnb",
+  "lesen": [
+   {
+    "profil": "mitarbeiter",
+    "schirm": "antr",
+    "anker": "mitarbeiter-ln"
+   },
+   {
+    "profil": "lnb",
+    "schirm": "ln",
+    "anker": "lnb-ln-anfordern"
+   }
+  ],
+  "sicher": true,
+  "notiz": "Boutons « LN anfordern » ou « Erneut erinnern » (view l.871, l.888) → mgmt.lnAnfordern → lnAnfrageRepository.anfordern l.650 ; le refus de droit est dit par toast."
+ },
+ {
+  "deckt": "funktion:U|ln-postfach|lnp-r9",
+  "herkunft": "2026-11-29/lnb/2",
+  "art": "schreiben",
+  "tor": "dokumentAblage.papierLnAnlegen",
+  "torImSweep": true,
+  "torOrt": "src/lib/dokument/ablage.js:1287",
+  "aufruf": "src/modules/ln/components/LnPostfach.jsx:372",
+  "weitereTore": [
+   "dokumentAblage.zuordnen"
+  ],
+  "lesePorte": null,
+  "akteur": "lnb",
+  "lesen": [
+   {
+    "profil": "lnb",
+    "schirm": "postfach",
+    "anker": "bau-postfach-ln"
+   },
+   {
+    "profil": "lnb",
+    "schirm": "ln-postfach",
+    "anker": "lnp-r9"
+   }
+  ],
+  "sicher": true,
+  "notiz": "papier-anlegen puis zuordnen : papierAnlegen l.372 (papierLnAnlegen) en premier, zuordnenSenden l.355 (zuordnen) ensuite."
+ },
+ {
+  "deckt": "funktion:BE|lnb|lnb-tankbeleg · H2|lnb|lnb-tankbeleg",
+  "herkunft": "2026-11-29/lnb/3",
+  "art": "schreiben",
+  "tor": "lnManagementRepository.tankbelegZuordnen",
+  "torImSweep": true,
+  "torOrt": "src/modules/ln/managementRepository.js:1000",
+  "aufruf": "src/modules/ln/hooks.js:845",
+  "weitereTore": [
+   "lnManagementRepository.tankbelegMehrfachZuordnen",
+   "lnManagementRepository.tankbelegZuordnungFreigeben",
+   "lnManagementRepository.tankbelegZuordnungVerwerfen",
+   "lnManagementRepository.tankbelegAufheben",
+   "lnManagementRepository.tankbelegDateiLoeschen"
+  ],
+  "lesePorte": null,
+  "akteur": "lnb",
+  "lesen": [
+   {
+    "profil": "statistiker",
+    "schirm": "rentab",
+    "anker": "statistiker-rentab-analysieren"
+   },
+   {
+    "profil": "kraftstoff",
+    "schirm": "fuel",
+    "anker": "kraftstoff-zuordnung-manuell"
+   }
+  ],
+  "sicher": true,
+  "notiz": "Section TANKBELEGE (view l.1514) → mgmt.tankbelegZuordnen → lnManagementRepository.tankbelegZuordnen l.845 ; Zeitraum et A-Nr passent par tankbelegMehrfachZuordnen (l.925, l.944)."
+ },
+ {
+  "deckt": "funktion:U|unterkunft-entscheidung|ue-r1",
+  "herkunft": "2026-11-30/unterkunft/0",
+  "art": "lesen",
+  "tor": null,
+  "torImSweep": false,
+  "torOrt": null,
+  "aufruf": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:224",
+  "weitereTore": [],
+  "lesePorte": "unterkunftEntscheidungRepository.liste",
+  "akteur": "unterkunft",
+  "lesen": [
+   {
+    "profil": "unterkunft",
+    "schirm": "unterkunft-entscheidung",
+    "anker": "ue-r1"
+   },
+   {
+    "profil": "kraftstoff",
+    "schirm": "fuel",
+    "anker": "kraftstoff.anfrage.unterkunft-pruefung"
+   }
+  ],
+  "sicher": true,
+  "notiz": "Ouverture d'un cas : lecture de unterkunftEntscheidungRepository.liste (l.224) et du plan ; aucun bouton d'écriture n'est pressé."
+ },
+ {
+  "deckt": "funktion:U|unterkunft-entscheidung|ue-r2",
+  "herkunft": "2026-11-30/unterkunft/0",
+  "art": "schreiben",
+  "tor": "unterkunftEntscheidungRepository.entscheidungFesthalten",
+  "torImSweep": true,
+  "torOrt": "src/modules/unterkunft/repository.js:1738",
+  "aufruf": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:358",
+  "weitereTore": [
+   "unterkunftEntscheidungRepository.entscheidungZuruecknehmen"
+  ],
+  "lesePorte": null,
+  "akteur": "unterkunft",
+  "lesen": [
+   {
+    "profil": "unterkunft",
+    "schirm": "unterkunft-entscheidung",
+    "anker": "ue-r2"
+   },
+   {
+    "profil": "kraftstoff",
+    "schirm": "fuel",
+    "anker": "kraftstoff.anfrage.unterkunft-pruefung"
+   }
+  ],
+  "sicher": true,
+  "notiz": "fall.festhalten → festhalten() l.345 → entscheidungFesthalten l.358 ; fall.zuruecknehmen → zuruecknehmen l.442 → entscheidungZuruecknehmen l.446 ; fall.zuordnen (unterkunftZuordnungRepository.anlegen l.392) n'est pas pressé."
+ },
+ {
+  "deckt": "funktion:BE|unterkunft|unterkunft-vertrag-anlegen",
+  "herkunft": "2026-11-30/unterkunft/1",
+  "art": "schreiben",
+  "tor": "unterkunftVertragRepository.anlegen",
+  "torImSweep": true,
+  "torOrt": "src/modules/unterkunft/repository.js:1207",
+  "aufruf": "src/modules/unterkunft/components/UnterkunftVertraege.jsx:48",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "unterkunft",
+  "lesen": [
+   {
+    "profil": "unterkunft",
+    "schirm": "unterkunft-uebersicht",
+    "anker": "unterkunft.uebersicht.verluste"
+   },
+   {
+    "profil": "statistiker",
+    "schirm": "rentab",
+    "anker": "statistiker-rentab-analysieren"
+   },
+   {
+    "profil": "verwaltung",
+    "schirm": "unterkunft",
+    "anker": "verwaltung-unterkunft-vertrag"
+   }
+  ],
+  "sicher": true,
+  "notiz": "Formulaire Verträge, anlegen() → unterkunftVertragRepository.anlegen(form, akteur) l.48 ; permet planErzeugen (l.70) et alimente vertragsHinweis de l'Übersicht."
+ },
+ {
+  "deckt": "funktion:BE|unterkunft|unterkunft-vertrag-beenden",
+  "herkunft": "2026-11-30/unterkunft/1",
+  "art": "schreiben",
+  "tor": "unterkunftVertragRepository.beenden",
+  "torImSweep": true,
+  "torOrt": "src/modules/unterkunft/repository.js:1294",
+  "aufruf": "src/modules/unterkunft/components/UnterkunftVertraege.jsx:64",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "unterkunft",
+  "lesen": [
+   {
+    "profil": "unterkunft",
+    "schirm": "unterkunft-uebersicht",
+    "anker": "uu-r1"
+   },
+   {
+    "profil": "statistiker",
+    "schirm": "rentab",
+    "anker": "statistiker-rentab-analysieren"
+   }
+  ],
+  "sicher": true,
+  "notiz": "⏹ Vertrag beenden → frage avec motif → unterkunftVertragRepository.beenden(v.id, heute(), akteur, motif) l.64."
+ },
+ {
+  "deckt": "funktion:BE|unterkunft|unterkunft-vertrag-wieder-oeffnen",
+  "herkunft": "2026-11-30/unterkunft/1",
+  "art": "schreiben",
+  "tor": "unterkunftVertragRepository.wiederOeffnen",
+  "torImSweep": true,
+  "torOrt": "src/modules/unterkunft/repository.js:1262",
+  "aufruf": "src/modules/unterkunft/components/UnterkunftVertraege.jsx:186",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "unterkunft",
+  "lesen": [
+   {
+    "profil": "unterkunft",
+    "schirm": "unterkunft-uebersicht",
+    "anker": "uu-r1"
+   },
+   {
+    "profil": "statistiker",
+    "schirm": "rentab",
+    "anker": "statistiker-rentab-analysieren"
+   }
+  ],
+  "sicher": true,
+  "notiz": "↺ Vertrag wieder öffnen → frage avec motif Pflicht → unterkunftVertragRepository.wiederOeffnen(v.id, motif, akteur) l.186."
+ },
+ {
+  "deckt": "funktion:BE|unterkunft|unterkunft-zahlung-korrigieren",
+  "herkunft": "2026-11-30/unterkunft/1",
+  "art": "schreiben",
+  "tor": "unterkunftZahlungRepository.korrigieren",
+  "torImSweep": true,
+  "torOrt": "src/modules/unterkunft/repository.js:1448",
+  "aufruf": "src/modules/unterkunft/components/UnterkunftVertraege.jsx:163",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "unterkunft",
+  "lesen": [
+   {
+    "profil": "unterkunft",
+    "schirm": "unterkunft-uebersicht",
+    "anker": "uu-r1"
+   },
+   {
+    "profil": "verwaltung",
+    "schirm": "unterkunft",
+    "anker": "verwaltung-unterkunft-vertrag"
+   }
+  ],
+  "sicher": true,
+  "notiz": "Deux frage (montant puis motif Pflicht) → unterkunftZahlungRepository.korrigieren(z.id, {betragIst}, motif, akteur) l.163."
+ },
+ {
+  "deckt": "funktion:BE|unterkunft|unterkunft-faelligkeit-loeschen",
+  "herkunft": "2026-11-30/unterkunft/1",
+  "art": "schreiben",
+  "tor": "unterkunftZahlungRepository.loeschen",
+  "torImSweep": true,
+  "torOrt": "src/modules/unterkunft/repository.js:1486",
+  "aufruf": "src/modules/unterkunft/components/UnterkunftVertraege.jsx:175",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "unterkunft",
+  "lesen": [
+   {
+    "profil": "unterkunft",
+    "schirm": "unterkunft-uebersicht",
+    "anker": "unterkunft.uebersicht.verluste"
+   },
+   {
+    "profil": "verwaltung",
+    "schirm": "unterkunft",
+    "anker": "verwaltung-unterkunft-vertrag"
+   }
+  ],
+  "sicher": true,
+  "notiz": "🗑 Fälligkeit löschen → frage dangereuse avec motif → unterkunftZahlungRepository.loeschen(z.id, akteur, motif) l.175."
+ },
+ {
+  "deckt": "funktion:BE|unterkunft|unterkunft-regeln",
+  "herkunft": "2026-11-30/unterkunft/1",
+  "art": "schreiben",
+  "tor": "unterkunftRegelnRepository.setzen",
+  "torImSweep": true,
+  "torOrt": "src/modules/unterkunft/repository.js:1520",
+  "aufruf": "src/modules/unterkunft/components/UnterkunftVertraege.jsx:193",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "unterkunft",
+  "lesen": [
+   {
+    "profil": "unterkunft",
+    "schirm": "unterkunft-uebersicht",
+    "anker": "uu-r1"
+   },
+   {
+    "profil": "einsatzleiter",
+    "schirm": "schicht-detail",
+    "anker": "plan.schicht-detail"
+   }
+  ],
+  "sicher": true,
+  "notiz": "Panneau Regeln, regelnSpeichern() → unterkunftRegelnRepository.setzen(regelForm, akteur) l.193, réglage silencieux sans notification."
+ },
+ {
+  "deckt": "funktion:BE|fahrgemeinschaft|fg-nicht-optimiert",
+  "herkunft": "2026-11-30/fahrgemeinschaft/3",
+  "art": "schreiben",
+  "tor": "notificationsRepository.sendeAlle",
+  "torImSweep": true,
+  "torOrt": "src/modules/notifications/repository.js:1508",
+  "aufruf": "src/modules/fahrgemeinschaft/components/FgNichtOptimiert.jsx:20",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "fahrgemeinschaft",
+  "lesen": [
+   {
+    "profil": "fahrgemeinschaft",
+    "schirm": "fahrgemeinschaft",
+    "anker": "fg.reiter-nichtoptimiert"
+   },
+   {
+    "profil": "kraftstoff",
+    "schirm": "fuel",
+    "anker": "kraftstoff.leitstand"
+   }
+  ],
+  "sicher": false,
+  "notiz": "Les listes sont des fonctions pures, mais un useEffect (FgNichtOptimiert.jsx:20) pousse une cloche à dispo:kraftstoff par conflit à l'affichage, sans clic ; classement lesen ou schreiben discutable."
+ },
+ {
+  "deckt": "funktion:BE|fahrgemeinschaft|fg-analyse",
+  "herkunft": "2026-11-30/fahrgemeinschaft/4",
+  "art": "schreiben",
+  "tor": "fgVorschlagRepository.speichern",
+  "torImSweep": true,
+  "torOrt": "src/modules/fahrgemeinschaft/repository.js:645",
+  "aufruf": "src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:146",
+  "weitereTore": [
+   "fgProblemRepository.melden",
+   "notificationsRepository.sendeAlle"
+  ],
+  "lesePorte": null,
+  "akteur": "fahrgemeinschaft",
+  "lesen": [
+   {
+    "profil": "fahrgemeinschaft",
+    "schirm": "fahrgemeinschaft",
+    "anker": "fg-bestaetigen"
+   },
+   {
+    "profil": "einsatzleiter",
+    "schirm": "fahrgemeinschaft",
+    "anker": "einsatzleiter-fg-vorschlag-valider"
+   }
+  ],
+  "sicher": true,
+  "notiz": "analysieren() l.120 : fgAnalyse pure, puis fgVorschlagRepository.speichern l.146 ; les adresses douteuses déclenchent avant fgProblemRepository.melden (l.137) et sendeAlle (l.141)."
+ },
+ {
+  "deckt": "funktion:BE|fahrgemeinschaft|fg-bestaetigen",
+  "herkunft": "2026-11-30/fahrgemeinschaft/4",
+  "art": "schreiben",
+  "tor": "fahrgemeinschaftenRepository.bestaetigen",
+  "torImSweep": true,
+  "torOrt": "src/modules/fahrgemeinschaft/repository.js:721",
+  "aufruf": "src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:157",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "fahrgemeinschaft",
+  "lesen": [
+   {
+    "profil": "kraftstoff",
+    "schirm": "fuel",
+    "anker": "kraftstoff.anfrage"
+   },
+   {
+    "profil": "mitarbeiter",
+    "schirm": "profil",
+    "anker": "mitarbeiter-fahrgemeinschaft"
+   },
+   {
+    "profil": "einsatzleiter",
+    "schirm": "plan",
+    "anker": "plan.fg-indikator"
+   }
+  ],
+  "sicher": true,
+  "notiz": "bestaetigen() l.155 → commande fahrgemeinschaftBestaetigen (befehle.metier.js:99) dont schreiben appelle fahrgemeinschaftenRepository.bestaetigen ; invalide fahrgemeinschaft et kraftstoff."
+ },
+ {
+  "deckt": "funktion:BE|fahrgemeinschaft|fg-ablehnen",
+  "herkunft": "2026-11-30/fahrgemeinschaft/4",
+  "art": "schreiben",
+  "tor": "fahrgemeinschaftenRepository.ablehnen",
+  "torImSweep": true,
+  "torOrt": "src/modules/fahrgemeinschaft/repository.js:777",
+  "aufruf": "src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:172",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "fahrgemeinschaft",
+  "lesen": [
+   {
+    "profil": "fahrgemeinschaft",
+    "schirm": "fahrgemeinschaft",
+    "anker": "fg-analyse"
+   },
+   {
+    "profil": "einsatzleiter",
+    "schirm": "fahrgemeinschaft",
+    "anker": "einsatzleiter-fg-vorschlag-valider"
+   }
+  ],
+  "sicher": true,
+  "notiz": "ablehnen() l.166 : frage avec motif Pflicht → commande fahrgemeinschaftAblehnen (befehle.metier.js:349) → fahrgemeinschaftenRepository.ablehnen."
+ },
+ {
+  "deckt": "funktion:BE|fahrgemeinschaft|fg-bestaetigung-aufheben",
+  "herkunft": "2026-11-30/fahrgemeinschaft/4",
+  "art": "schreiben",
+  "tor": "fahrgemeinschaftenRepository.bestaetigungAufheben",
+  "torImSweep": true,
+  "torOrt": "src/modules/fahrgemeinschaft/repository.js:850",
+  "aufruf": "src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:456",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "fahrgemeinschaft",
+  "lesen": [
+   {
+    "profil": "mitarbeiter",
+    "schirm": "profil",
+    "anker": "mitarbeiter-fahrgemeinschaft"
+   },
+   {
+    "profil": "einsatzleiter",
+    "schirm": "plan",
+    "anker": "plan.fg-indikator"
+   },
+   {
+    "profil": "kraftstoff",
+    "schirm": "fuel",
+    "anker": "kraftstoff.anfrage"
+   }
+  ],
+  "sicher": true,
+  "notiz": "Bouton ↩ (data-geste bestaetigung-zuruecknehmen) → mitGrund → fahrgemeinschaftenRepository.bestaetigungAufheben(f.id, motif, akteur) l.456."
+ },
+ {
+  "deckt": "funktion:BE|fahrgemeinschaft|fg-ablehnung-aufheben",
+  "herkunft": "2026-11-30/fahrgemeinschaft/4",
+  "art": "schreiben",
+  "tor": "fahrgemeinschaftenRepository.ablehnungAufheben",
+  "torImSweep": true,
+  "torOrt": "src/modules/fahrgemeinschaft/repository.js:880",
+  "aufruf": "src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:464",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "fahrgemeinschaft",
+  "lesen": [
+   {
+    "profil": "fahrgemeinschaft",
+    "schirm": "fahrgemeinschaft",
+    "anker": "fg.reiter-vorschlaege"
+   },
+   {
+    "profil": "einsatzleiter",
+    "schirm": "fahrgemeinschaft",
+    "anker": "einsatzleiter-fg-vorschlag-valider"
+   }
+  ],
+  "sicher": true,
+  "notiz": "Bouton ↩ (data-geste ablehnung-aufheben) → mitGrund → fahrgemeinschaftenRepository.ablehnungAufheben(f.id, motif, akteur) l.464."
+ },
+ {
+  "deckt": "funktion:BE|fahrgemeinschaft|fg-fahrer-wechseln",
+  "herkunft": "2026-11-30/fahrgemeinschaft/4",
+  "art": "schreiben",
+  "tor": "fahrgemeinschaftenRepository.fahrerWechseln",
+  "torImSweep": true,
+  "torOrt": "src/modules/fahrgemeinschaft/repository.js:915",
+  "aufruf": "src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:487",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "fahrgemeinschaft",
+  "lesen": [
+   {
+    "profil": "einsatzleiter",
+    "schirm": "plan",
+    "anker": "plan.fg-indikator"
+   },
+   {
+    "profil": "mitarbeiter",
+    "schirm": "profil",
+    "anker": "mitarbeiter-fahrgemeinschaft"
+   }
+  ],
+  "sicher": true,
+  "notiz": "Deux frage (nouveau conducteur, motif) → fahrerWechseln(f.id, {fahrerId, fahrerName, fuehrerscheine}, motif, akteur) l.487 ; tore.tsv la classe R mais la porte écrit (sSet FAHRGN_KEY l.929)."
+ },
+ {
+  "deckt": "funktion:BE|fahrgemeinschaft|fg-treffpunkt-aendern",
+  "herkunft": "2026-11-30/fahrgemeinschaft/4",
+  "art": "schreiben",
+  "tor": "fahrgemeinschaftenRepository.aendern",
+  "torImSweep": true,
+  "torOrt": "src/modules/fahrgemeinschaft/repository.js:808",
+  "aufruf": "src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:537",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "fahrgemeinschaft",
+  "lesen": [
+   {
+    "profil": "mitarbeiter",
+    "schirm": "profil",
+    "anker": "mitarbeiter-fahrgemeinschaft"
+   },
+   {
+    "profil": "einsatzleiter",
+    "schirm": "plan",
+    "anker": "plan.fg-indikator"
+   }
+  ],
+  "sicher": true,
+  "notiz": "Bouton ✏ ändern (data-anker fg.treffpunkt-aendern) : deux frage puis fahrgemeinschaftenRepository.aendern(f.id, {treffpunkt, abfahrtZeit}, akteur) l.537."
+ },
+ {
+  "deckt": "funktion:BE|fahrgemeinschaft|fg-problem-melden-vorschlaege",
+  "herkunft": "2026-11-30/fahrgemeinschaft/4",
+  "art": "schreiben",
+  "tor": "fgProblemRepository.melden",
+  "torImSweep": true,
+  "torOrt": "src/modules/fahrgemeinschaft/repository.js:1447",
+  "aufruf": "src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:548",
+  "weitereTore": [
+   "fahrgemeinschaftenRepository.statusSetzen"
+  ],
+  "lesePorte": null,
+  "akteur": "fahrgemeinschaft",
+  "lesen": [
+   {
+    "profil": "fahrgemeinschaft",
+    "schirm": "fahrgemeinschaft",
+    "anker": "fg.reiter-probleme"
+   },
+   {
+    "profil": "einsatzleiter",
+    "schirm": "postfach",
+    "anker": "einsatzleiter-fg-fahrer-fehlt"
+   }
+  ],
+  "sicher": true,
+  "notiz": "Bouton ⚠ (data-geste problem-melden) : frage « Was ist das Problem? », fgProblemRepository.melden l.548 puis fahrgemeinschaftenRepository.statusSetzen(Problem) l.549."
+ },
+ {
+  "deckt": "funktion:BE|lnb|lnb-postfach-dokument",
+  "herkunft": "2026-11-30/lnb/1",
+  "art": "schreiben",
+  "tor": "lnManagementRepository.lnHochladen",
+  "torImSweep": true,
+  "torOrt": "src/modules/ln/managementRepository.js:723",
+  "aufruf": "src/modules/dateien/components/BaustellenPostfach.jsx:279",
+  "weitereTore": [
+   "lnManagementRepository.boxManuellZuordnen",
+   "rechnungRepository.zeitraumZuordnen",
+   "kraftstoffRepository.tankbelegDirektAnlegen",
+   "lnManagementRepository.tankbelegMehrfachZuordnen"
+  ],
+  "lesePorte": null,
+  "akteur": "lnb",
+  "lesen": [
+   {
+    "profil": "lnb",
+    "schirm": "ln",
+    "anker": "lnb-rechnung-abgleich"
+   },
+   {
+    "profil": "lnb",
+    "schirm": "ln",
+    "anker": "lnb-tankbeleg"
+   },
+   {
+    "profil": "statistiker",
+    "schirm": "rentab",
+    "anker": "statistiker-rentab-analysieren"
+   }
+  ],
+  "sicher": true,
+  "notiz": "Onglet LN : addLn l.266 → lnHochladen l.279 puis boxManuellZuordnen l.283 ; l'onglet Rechnung passe par zeitraumZuordnen (l.315), l'onglet Tankbeleg par tankbelegDirektAnlegen (l.345) et tankbelegMehrfachZuordnen (l.349)."
+ },
+ {
+  "deckt": "funktion:BE|lnb|lnb-datei-loeschen",
+  "herkunft": "2026-11-30/lnb/2",
+  "art": "schreiben",
+  "tor": "lnManagementRepository.dateiLoeschen",
+  "torImSweep": true,
+  "torOrt": "src/modules/ln/managementRepository.js:816",
+  "aufruf": "src/modules/ln/hooks.js:814",
+  "weitereTore": [
+   "lnManagementRepository.dateiWiederherstellen"
+  ],
+  "lesePorte": null,
+  "akteur": "lnb",
+  "lesen": [
+   {
+    "profil": "lnb",
+    "schirm": "ln",
+    "anker": "lnb-liste-travail"
+   },
+   {
+    "profil": "lnb",
+    "schirm": "ln",
+    "anker": "lnb-ln-hochladen"
+   }
+  ],
+  "sicher": true,
+  "notiz": "🗑 → dateiLoeschenFragen (view l.198, frage dangereuse) → mgmt.dateiLoeschen → lnManagementRepository.dateiLoeschen l.814 (Papierkorb) ; Wiederherstellen = dateiWiederherstellen l.513."
+ },
+ {
+  "deckt": "funktion:BE|lnb|lnb-sakra-qualitaet",
+  "herkunft": "2026-11-30/lnb/2",
+  "art": "lesen",
+  "tor": null,
+  "torImSweep": false,
+  "torOrt": null,
+  "aufruf": "src/modules/ln/hooks.js:155",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "lnb",
+  "lesen": [
+   {
+    "profil": "lnb",
+    "schirm": "ln",
+    "anker": "lnb-sakra-qualitaet"
+   }
+  ],
+  "sicher": true,
+  "notiz": "Section « SAKRA-QUALITÄT » (view l.1305) lit sakraQualitaet(data, lnState) calculé en useMemo (hooks.js:155) ; aucune porte ni écriture."
+ },
+ {
+  "deckt": "funktion:U|lnw-bearbeiten|lnwb-r1",
+  "herkunft": "2026-11-30/lnb/3",
+  "art": "schreiben",
+  "tor": "dokumentAblage.korrigieren",
+  "torImSweep": true,
+  "torOrt": "src/lib/dokument/ablage.js:635",
+  "aufruf": "src/modules/phasec/PhaseCSchirme.jsx:626",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "lnb",
+  "lesen": [
+   {
+    "profil": "lnb",
+    "schirm": "lnw-bearbeiten",
+    "anker": "lnwb-r1"
+   },
+   {
+    "profil": "lnb",
+    "schirm": "dokument-ansicht",
+    "anker": "dokument.bearbeiten"
+   }
+  ],
+  "sicher": true,
+  "notiz": "lnw-bearbeiten.speichern (LnwBearbeiten.jsx:128) → onKorrigieren de DokumentAnsicht → korrigierenGeste (PhaseCSchirme.jsx:622) → dokumentAblage.korrigieren l.626 ; la saisie seule reste dans l'état local entwurf."
+ },
+ {
+  "deckt": "funktion:U|lnw-bearbeiten|lnwb-r2",
+  "herkunft": "2026-11-30/lnb/3",
+  "art": "lesen",
+  "tor": null,
+  "torImSweep": false,
+  "torOrt": null,
+  "aufruf": "src/modules/ln/components/LnwBearbeiten.jsx:129",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "lnb",
+  "lesen": [
+   {
+    "profil": "lnb",
+    "schirm": "lnw-bearbeiten",
+    "anker": "lnwb-r2"
+   }
+  ],
+  "sicher": true,
+  "notiz": "Lecture : colonnes du bureau sans champ et enregistrement vide qui ne part pas (speichern sort l.129 si offeneZahl vaut 0, bouton grisé) ; aucune écriture."
+ },
+ {
+  "deckt": "funktion:U|lnw-bearbeiten|lnwb-r3",
+  "herkunft": "2026-11-30/lnb/3",
+  "art": "schreiben",
+  "tor": "dokumentAblage.unterschreiben",
+  "torImSweep": true,
+  "torOrt": "src/lib/dokument/ablage.js:1824",
+  "aufruf": "src/modules/phasec/PhaseCSchirme.jsx:719",
+  "weitereTore": [],
+  "lesePorte": null,
+  "akteur": "lnb",
+  "lesen": [
+   {
+    "profil": "lnb",
+    "schirm": "lnw-bearbeiten",
+    "anker": "lnwb-r3"
+   },
+   {
+    "profil": "lnb",
+    "schirm": "dokument-ansicht",
+    "anker": "dokument.unterschrift-speichern"
+   }
+  ],
+  "sicher": false,
+  "notiz": "L'écran lnw-bearbeiten ne fait que se verrouiller (lnw-bearbeiten.gesperrt) ; l'écriture est la signature qui la précède (unterschriftSpeichern → dokumentAblage.unterschreiben l.719), d'où un classement discutable."
+ }
+]

@@ -187,6 +187,7 @@ import { fileURLToPath } from "node:url";
 import { warten, schreibungenAbwarten, baustelleName } from "../_vt2609-kampagne.mjs";
 import { toastsHorchen, toastsHolen } from "../_rz-el-gemeinsam.mjs";
 import { naviZu } from "../_a9-navi.mjs";
+import { waehlen, wahlOptionenLesen, wocheLesen as hwWocheLesen } from "../_hauswahl.mjs";
 // 24.09.2026 — LES BOXES DE LA FAMILLE lnb (tour 6c : ln-hochladen,
 // als-erhalten, box-zuordnung-aufheben et box-neu-zuordnen BLOCKED « il manque
 // une Baustellenbox ohne LN sans depot etranger »). Chacune de ces ancres a
@@ -460,16 +461,25 @@ async function reiter(page, label) {
 async function wocheSetzen(page, tagISO) {
   const ziel = new Date(tagISO + "T12:00:00");
   for (let essai = 0; essai < 12; essai++) {
-    const info = await page.evaluate(() => {
+    let info = await page.evaluate(() => {
       const nn = (s) => String(s || "").replace(/\s+/g, " ").trim();
       const wp = document.querySelector(".wp");
       const sel = (wp && wp.querySelector("select"))
         || document.querySelector('select[aria-label="Woche wählen"]');
-      if (!sel) return null;
+      if (!sel) return wp && wp.querySelector(".jw-knopf") ? { hauswahl: true } : null;
       const opt = sel.options[sel.selectedIndex];
       return { texte: nn(opt ? opt.text : ""), index: sel.selectedIndex, total: sel.options.length,
         alle: [...sel.options].map((o) => nn(o.text)) };
     });
+    // AUDIT DU 08.10.2026 (lot 1) : le selecteur de semaine est une JosanWahl
+    // (App.jsx l.3342) ; le libelle, le rang et la liste se lisent par
+    // wocheLesen (_hauswahl). Les chevrons restent le premier et le dernier
+    // bouton de `.wp` (celui de la liste est au milieu).
+    if (info && info.hauswahl) {
+      const w = await hwWocheLesen(page);
+      info = w.da ? { texte: w.aktuell, index: w.gewaehlt == null ? -1 : w.gewaehlt, total: w.optionen.length,
+        alle: w.optionen.map((x) => x.text) } : null;
+    }
     if (!info) {
       return { ok: false,
         grund: "aucun selecteur de semaine dans le bandeau `.wp` de l ecran (App.jsx l.2025-2032)" };
@@ -2142,6 +2152,13 @@ export const GESTE = {
       const c = (a.idx != null && passt(alleKarten[a.idx])) ? alleKarten[a.idx] : alleKarten.find(passt);
       if (!c) return { ok: false, grund: `aucune carte « ${a.titel} »` };
       const el = c.querySelector(".ln-panel select.inp");
+      // Audit lot 1 : la liste est une JosanWahl (LnManagementView.jsx
+      // l.1039) ; la carte recoit un repere, la suite se joue hors d ici.
+      if (!el && c.querySelector(".ln-panel .jw-knopf")) {
+        document.querySelectorAll("[data-be-ziel=\"lnb2-karte\"]").forEach((x) => x.removeAttribute("data-be-ziel"));
+        c.setAttribute("data-be-ziel", "lnb2-karte");
+        return { ok: false, hauswahl: true };
+      }
       if (!el) return { ok: false, grund: "le panneau « ↔ An welche Baustelle gehört dieser LN? » n offre aucun selecteur" };
       const opts = [...el.options].map((o) => ({ value: o.value, text: nn(o.text) }));
       const frei = opts.filter((o) => !/✓$/.test(o.text));
@@ -2166,6 +2183,30 @@ export const GESTE = {
       return { ok: true, gewaehlt: opt.text, wert: opt.value,
         optionen: opts.map((o) => o.text), frei: frei.map((o) => o.text) };
     }, { titel: wahl.karte.titel, idx: woQ.i, ziel: zielWahl.karte.titel });
+    if (ziel.hauswahl) {
+      // Audit lot 1 : MEME LOI sur la liste de la maison. Les options se lisent
+      // feuille ouverte ; on ne garde que celles SANS « ✓ » en queue, on
+      // cherche la cible par le DEBUT « <titre> · », et sans elle rien ne part.
+      const W = { innerhalb: "[data-be-ziel=\"lnb2-karte\"] .ln-panel", index: 0 };
+      const o = await wahlOptionenLesen(page, W);
+      const opts = o.ok ? o.optionen.map((x, j) => ({ rang: j, text: n(x.text) })) : [];
+      const frei = opts.filter((x) => !/✓$/.test(x.text));
+      const zielNu = n(zielWahl.karte.titel).replace(/^[^\p{L}\p{N}]+/u, "");
+      const opt = frei.find((x) => x.text.startsWith(zielNu + " ·") || x.text === zielNu);
+      if (!opt) {
+        Object.assign(ziel, { ok: false, optionen: opts.map((x) => x.text),
+          grund: o.ok ? `la cible choisie « ${zielNu} » n est pas offerte sans « ✓ » par le selecteur (suffixe « ✓ » = !needsLn, l.903) : `
+            + "aucune autre box ne la remplace — `boxNeuZuordnen` ecrase la cle de la cible"
+            : `le panneau « ↔ » ne se lit pas : ${o.grund}` });
+      } else {
+        const r = await waehlen(page, null, W, opt.rang, { marke: "lnb2-box-ziel" });
+        if (r.ok && n(r.text) === opt.text) {
+          Object.assign(ziel, { ok: true, gewaehlt: r.text, wert: null, optionen: opts.map((x) => x.text), frei: frei.map((x) => x.text) });
+        } else {
+          Object.assign(ziel, { ok: false, grund: `la cible « ${opt.text} » ne se pose pas : ${r.grund || `relu « ${r.text} »`}` });
+        }
+      }
+    }
     lu.ziel_gewaehlt = ziel;
     if (!ziel.ok) {
       return { statut: "BLOCKED", lu,

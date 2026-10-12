@@ -132,6 +132,9 @@
 // ============================================================
 import { warten, schreibungenAbwarten, maName, baustelleName, hatBetrag } from "../_vt2609-kampagne.mjs";
 import { naviZu } from "../_a9-navi.mjs";
+// 09.10.2026, audit lot 1 : le lit d une occupation et la maison d une
+// Zuordnung sont des JosanWahl (clause 459) ; voir leurs deux gestes.
+import { waehlen, wahlOptionenLesen } from "../_hauswahl.mjs";
 // 24.09 — le guetteur de toasts partage (arme AVANT le clic, survit aux
 // rechargements) : un refus de la porte vit 2,6 s, un sondage le rate.
 import { toastsHorchen, toastsHolen } from "../_rz-el-gemeinsam.mjs";
@@ -1054,13 +1057,19 @@ async function einquartieren(page, haus, { wer, von, bis = "", bettWaehlen = tru
       const k = [...document.querySelectorAll(".uk-bereich .uk-karte")]
         .find((x) => n((x.querySelector(".uk-name") || {}).innerText).includes(t));
       const sel = k && k.querySelector("select[data-testid^=uk-bett-]");
-      if (!sel) return { ok: false, grund: "aucun selecteur de lit (select[data-testid^=uk-bett-]) dans le formulaire" };
       // Les lits DEJA occupes, lus dans les lignes de la carte : « 🛏 B2 » ou
       // « 🛏 B2 · ⚠ 1 doppelt ». On prend le premier lit qu aucune ligne ne
       // nomme — regle 15 : un lit pris ne serait pas refuse, seulement signale.
-      const belegt = new Set([...k.querySelectorAll("td[data-testid^=uk-bett-zeile-]")]
+      const belegtListe = k ? [...k.querySelectorAll("td[data-testid^=uk-bett-zeile-]")]
         .map((td) => n(td.innerText).replace(/^\u{1F6CF}️?\s*/u, "").split("·")[0].trim())
-        .filter((x) => x && x !== "—"));
+        .filter((x) => x && x !== "—") : [];
+      // 09.10.2026, audit lot 1 : le lit est une JosanWahl
+      // (UnterkunftHaeuser.jsx l.696) dont le BOUTON porte le data-testid ;
+      // le choix se fait hors de cet appel, par le rang (voir plus bas).
+      const jw = !sel && k ? k.querySelector(".jw-knopf[data-testid^=uk-bett-]") : null;
+      if (jw) return { ok: true, hauswahl: true, testid: jw.getAttribute("data-testid"), belegt: belegtListe };
+      if (!sel) return { ok: false, grund: "aucun selecteur de lit (select[data-testid^=uk-bett-]) dans le formulaire" };
+      const belegt = new Set(belegtListe);
       const opts = [...sel.options].slice(1);
       const frei = opts.find((o) => !belegt.has(String(o.value)));
       const ziel = frei || opts[0];
@@ -1071,6 +1080,23 @@ async function einquartieren(page, haus, { wer, von, bis = "", bettWaehlen = tru
       return { ok: true, gewaehlt: ziel.value, frei_gefunden: !!frei,
         belegt: [...belegt], angeboten: opts.map((o) => o.value) };
     }, haus);
+    if (bett && bett.hauswahl) {
+      // Les options : rang 0 « — kein bestimmtes Bett — », puis « 🛏 <lit> »
+      // (bettenListe, l.699) ; la valeur est ce qui suit le pictogramme.
+      const anker = `[data-testid="${bett.testid}"]`;
+      const o2 = await wahlOptionenLesen(page, anker);
+      const opts = o2.ok ? (o2.optionen || []).slice(1).map((x, i) => ({ value: String(x.text || "").replace(/\s+/g, " ").trim().replace(/^\u{1F6CF}️?\s*/u, ""), rang: i + 1 })) : [];
+      const belegt = new Set(bett.belegt);
+      const frei = opts.find((x) => !belegt.has(x.value));
+      const ziel = frei || opts[0];
+      if (!ziel) {
+        bett = { ok: false, grund: o2.ok ? "la maison n offre aucun lit : son nombre de places vaut 0 (bettenListe rend une liste vide)" : `la liste des lits ne se lit pas : ${o2.grund}` };
+      } else {
+        const w = await waehlen(page, null, anker, ziel.rang, { marke: "uk-bett" });
+        bett = w.ok ? { ok: true, gewaehlt: ziel.value, frei_gefunden: !!frei, belegt: [...belegt], angeboten: opts.map((x) => x.value), art: "hauswahl" }
+          : { ok: false, grund: `le lit « ${ziel.value} » ne se choisit pas : ${w.grund}` };
+      }
+    }
     gesetzt.bett = bett;
   }
 
@@ -2040,11 +2066,20 @@ export const GESTE = {
     // La maison se choisit par la VALEUR de son option : c est son id, et lui
     // seul est unique. Le libelle « 🏠 … » porte le nom, on s en sert pour
     // TROUVER l option, pas pour la designer.
-    const wahl = await page.evaluate((t) => {
+    let wahl = await page.evaluate((t) => {
       const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
       const karte = [...document.querySelectorAll(".uk-bereich .uk-karte")]
         .filter((k) => k.querySelector(".fgrid") && !k.querySelector(".uk-akt")).pop();
       const sel = karte && karte.querySelector("select.inp");
+      // 09.10.2026, audit lot 1 : la maison est une JosanWahl
+      // (UnterkunftZuordnungen.jsx l.277) ; la carte recoit son repere et le
+      // choix se fait hors de cet appel. L id de la maison n est plus dans le
+      // DOM : le rapport garde son libelle.
+      if (!sel && karte && karte.querySelector(".jw-knopf")) {
+        document.querySelectorAll("[data-be-ziel=\"ukz-neu\"]").forEach((x) => x.removeAttribute("data-be-ziel"));
+        karte.setAttribute("data-be-ziel", "ukz-neu");
+        return { ok: true, hauswahl: true };
+      }
       if (!sel) return { ok: false, grund: "aucun selecteur de maison dans le formulaire « + Neue Zuordnung »" };
       const opt = [...sel.options].find((x) => n(x.text).includes(t));
       if (!opt) return { ok: false, grund: `la maison « ${t} » n est pas proposee par le selecteur`, optionen: [...sel.options].map((x) => n(x.text).slice(0, 60)) };
@@ -2053,6 +2088,18 @@ export const GESTE = {
       sel.dispatchEvent(new Event("change", { bubbles: true }));
       return { ok: true, id: opt.value, sichtbar: n(opt.text) };
     }, haus.name);
+    if (wahl.ok && wahl.hauswahl) {
+      // Meme loi : l option dont le libelle « 🏠 <nom> » CONTIENT le nom.
+      const Z = { innerhalb: "[data-be-ziel=\"ukz-neu\"]", index: 0 };
+      const o2 = await wahlOptionenLesen(page, Z);
+      const texte = o2.ok ? (o2.optionen || []).map((x) => String(x.text || "").replace(/\s+/g, " ").trim()) : [];
+      const i = texte.findIndex((x) => x.includes(haus.name));
+      if (i < 0) wahl = { ok: false, grund: o2.ok ? `la maison « ${haus.name} » n est pas proposee par le selecteur` : `le selecteur de maison ne se lit pas : ${o2.grund}`, optionen: texte.map((x) => x.slice(0, 60)) };
+      else {
+        const w = await waehlen(page, null, Z, i, { marke: "ukz-haus" });
+        wahl = w.ok ? { ok: true, id: null, sichtbar: texte[i], art: "hauswahl" } : { ok: false, grund: `la maison « ${haus.name} » ne se choisit pas : ${w.grund}` };
+      }
+    }
     if (!wahl.ok) return { statut: "BLOCKED", lu: { haus: haus.name, wahl }, grund: wahl.grund };
 
     const ziel = { baustelle: baustelleName("B07"), von: tag, bis: monatsEnde(tag), geplant: 2, tatsaechlich: 1 };
