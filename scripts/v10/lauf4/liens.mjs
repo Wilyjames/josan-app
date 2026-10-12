@@ -6059,6 +6059,16 @@ async function main(argv) {
     process.exitCode = 0;
     return;
   }
+  // --ancres : les ancres que chaque vue porte vraiment, et les candidates des introuvables
+  if (argv.includes("--ancres")) {
+    const karte = await ECRANS.ecranKarte(RACINE);
+    const plan = existsSync(join(RACINE, PLAN_REL)) ? JSON.parse(readFileSync(join(RACINE, PLAN_REL), "utf8")) : null;
+    const a = ancresKarte(RACINE, karte, plan);
+    writeFileSync(join(RACINE, ANCRES_REL), JSON.stringify(a, null, 1) + "\n");
+    const s = a.summe;
+    console.log(`LAUF 4 · ancres : ${s.ancresDansLeCode} ancres dans le code sur ${s.vues} vues ; ${s.ancresIntrouvables} citées et absentes, dont ${s.avecCandidate} avec une candidate de leur propre vue et ${s.sansCandidate} sans ; ${s.lecturesConcernees} lectures nommées ; écrit ${ANCRES_REL}`);
+    return;
+  }
   // --tabellen : la carte { porte → table ou fonction serveur }, pour K4
   if (argv.includes("--tabellen")) {
     const karte = await ECRANS.ecranKarte(RACINE);
@@ -6800,6 +6810,107 @@ export function tablesKarte(erg, server) {
     portes: Object.fromEntries(Object.keys(portes).sort().map((k) => [k, portes[k]])),
     parTable: Object.fromEntries(Object.keys(parTable).sort().map((k) => [k, parTable[k]])),
     ambigues: ambigues.sort((a, b) => cmp(a.porte, b.porte)),
+  };
+}
+
+
+// ------------------------------------------------------------
+//  18. LES ANCRES QUE CHAQUE VUE PORTE VRAIMENT.
+//     Mesuré le 12.10 au soir : 7 463 des 13 516 lectures du Drehbuch citent
+//     une ancre que le code ne porte pas (780 ancres distinctes), et la
+//     correspondance mécanique par les mots n'en sauve que 57. Une recette
+//     d'écran ne trouvera donc pas son élément, et le geste n'est pas jouable
+//     (clause 546 : le code fait foi).
+//     Ce que les lots peuvent faire, eux, c'est citer une ancre qui existe
+//     DANS LA VUE que le geste ouvre. On leur donne donc la liste, vue par
+//     vue, avec le fichier et la ligne, puis pour chaque ancre introuvable
+//     les candidates de sa propre vue, triées par proximité de mots.
+// ------------------------------------------------------------
+
+export const ANCRES_REL = "docs/AUTOPILOT/VT2609/LAUF-4/ANCRES-PAR-VUE-LAUF-4.json";
+
+const mots = (a) => String(a).toLowerCase().split(/[^a-z0-9]+/).filter((w) => w.length >= 3);
+
+export function ancresParVue(racine, karte) {
+  const q = quelleLesen(racine);
+  const parVue = new Map();
+  const orte = new Map();
+  for (const [rel, d] of q) {
+    if (!/\.jsx$/.test(rel)) continue;
+    for (let i = 0; i < d.zeilen.length; i++)
+      for (const m of String(d.zeilen[i]).matchAll(/data-anker=\{?["`]([^"`{}]+)["`]/g)) {
+        if (!orte.has(m[1])) orte.set(m[1], { datei: rel, zeile: i + 1 });
+        for (const v of karte.ansichtenVon(rel, i + 1)) {
+          if (!parVue.has(v)) parVue.set(v, new Set());
+          parVue.get(v).add(m[1]);
+        }
+      }
+  }
+  return { parVue, orte };
+}
+
+export function ancresKarte(racine, karte, plan) {
+  const { parVue, orte } = ancresParVue(racine, karte);
+  const introuvables = {};
+  const drehbuch = drehbuchLesen(racine);
+  const citees = new Map();        // ancre → Map(vue → [gestes])
+  for (const t of drehbuch) for (const g of t.gesten || []) for (const l of g.lesen || []) {
+    if (!l || !l.anker || orte.has(l.anker)) continue;
+    let gefunden = false;
+    for (const a of orte.keys()) if (a.startsWith(l.anker) || a.endsWith(l.anker) || l.anker.startsWith(a)) { gefunden = true; break; }
+    if (gefunden) continue;
+    if (!citees.has(l.anker)) citees.set(l.anker, new Map());
+    const vue = l.schirm || "<sans vue>";
+    if (!citees.get(l.anker).has(vue)) citees.get(l.anker).set(vue, []);
+    const liste = citees.get(l.anker).get(vue);
+    if (liste.length < 4) liste.push(g.id);
+  }
+  for (const [anker, parV] of [...citees].sort((a, b) => cmp(a[0], b[0]))) {
+    const w = mots(anker);
+    const vues = {};
+    for (const [vue, gestes] of [...parV].sort((a, b) => cmp(a[0], b[0]))) {
+      // les ancres de CETTE vue, les plus proches d'abord ; la vue d'un geste est
+      // souvent une vue de l'app (`fuel`, `monat`), parfois un écran P5 ou une phrase
+      const dieser = parVue.get(vue) || new Set();
+      const note = (a) => { const m = mots(a); return w.filter((x) => m.some((y) => y.includes(x) || x.includes(y))).length; };
+      const kandidaten = [...dieser].map((a) => ({ anker: a, note: note(a) })).filter((x) => x.note > 0)
+        .sort((a, b) => b.note - a.note || cmp(a.anker, b.anker)).slice(0, 8)
+        .map((x) => ({ anker: x.anker, ...orte.get(x.anker) }));
+      vues[vue] = {
+        gestes, ancresDeLaVue: dieser.size,
+        ...(kandidaten.length ? { candidates: kandidaten } : {}),
+        ...(dieser.size ? {} : { motif: "cette vue n'est pas une vue de l'app ni un écran P5 que la carte connaît : le geste nomme un chemin de menu ou une phrase" }),
+      };
+    }
+    introuvables[anker] = vues;
+  }
+  const liste = Object.values(introuvables);
+  return {
+    erzeugtAm: new Date().toISOString(),
+    quellen: {
+      relevé: "scripts/v10/lauf4/liens.mjs (option --ancres)",
+      code: "les data-anker des .jsx de src/, avec leur fichier et leur ligne",
+      vues: "la carte des écrans du relevé : l'aiguillage de Dispo, les onglets du Mitarbeiter, DISPO_ALLOW",
+      drehbuch: DREHBUCH_REL,
+      regles: [
+        "une ancre est portée par une vue quand la ligne qui l'écrit est atteinte par cette vue",
+        "une ancre citée par un geste et absente du code est introuvable ; un préfixe de gabarit ou une abréviation de recette ne compte pas comme absente",
+        "les candidates sont les ancres de la VUE que le geste ouvre, triées par le nombre de mots communs ; c'est une proposition à valider, jamais un remplacement d'office",
+        "rien n'est écrit dans les fichiers d'un autre lot : cette carte se lit",
+      ],
+    },
+    summe: {
+      ancresDansLeCode: orte.size,
+      vues: parVue.size,
+      ancresIntrouvables: liste.length,
+      avecCandidate: liste.filter((v) => Object.values(v).some((x) => x.candidates)).length,
+      sansCandidate: liste.filter((v) => !Object.values(v).some((x) => x.candidates)).length,
+      lecturesConcernees: [...citees.values()].reduce((n, m) => n + [...m.values()].reduce((k, l) => k + l.length, 0), 0),
+      ...(plan ? { lecturesTotales: plan.summe.lectures } : {}),
+    },
+    parVue: Object.fromEntries([...parVue].sort((a, b) => cmp(a[0], b[0]))
+      .map(([v, s]) => [v, [...s].sort().map((a) => ({ anker: a, ...orte.get(a) }))])),
+    introuvables,
   };
 }
 
