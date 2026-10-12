@@ -60,11 +60,11 @@ export function inventarLesen(datei = join(RACINE, "docs", "AUTOPILOT", "VT2609"
 }
 
 /** La vue qu'un écran nomme, ou null (un chemin littéral, un onglet du Mitarbeiter). */
-export function ansichtVon(schirm) {
+export function ansichtVon(schirm, profil = null) {
   if (schirm && typeof schirm === "object") return String(schirm.view || schirm.schirm || "") || null;
   const roh = String(schirm == null ? "" : schirm).trim();
   if (!roh || roh.startsWith("/")) return null;
-  const { kopf } = schirmForm(roh);
+  const { kopf } = schirmForm(roh, { profil });
   return !kopf || /^ma[/:]/.test(kopf) ? null : kopf;
 }
 
@@ -100,15 +100,15 @@ export function pruefeGesteAmSchirm(g, { bancAnker = null, inventar = null, kata
   try { kontoPruefen(g.akteur && g.akteur.konto); } catch (e) { nenne(`acteur : ${e.message}`); }
 
   const inv = inventar || inventarLesen();
-  const pruefeSchirm = (schirm, wo) => {
-    try { schirmAdresse(schirm, g.tag); } catch (e) {
+  const pruefeSchirm = (schirm, wo, profil = (g.akteur && g.akteur.profil) || null) => {
+    try { schirmAdresse(schirm, g.tag, { profil }); } catch (e) {
       // Un écran que l'adresse ne sait pas lire est souvent autre chose qu'une
       // vue : on le DIT, au lieu de laisser chercher.
-      const art = schirmArt(ansichtVon(schirm) || "", inv);
+      const art = schirmArt(ansichtVon(schirm, profil) || "", inv);
       nenne(`${wo} : ${e.message}${art ? ` ; ${art}` : ""}`);
       return;
     }
-    const a = ansichtVon(schirm);
+    const a = ansichtVon(schirm, profil);
     if (a && inv.ansichten.size && !inv.ansichten.has(a)) {
       const art = schirmArt(a, inv);
       const nah = nachbarn(a, inv.ansichten, 4, inv.tabs);
@@ -140,7 +140,7 @@ export function pruefeGesteAmSchirm(g, { bancAnker = null, inventar = null, kata
   }
 
   for (const [i, l] of (g.lesen || []).entries()) {
-    pruefeSchirm(l.schirm, `lecteur ${i} (${l.profil})`);
+    pruefeSchirm(l.schirm, `lecteur ${i} (${l.profil})`, l.profil);
     try { kontoFuerLeser(l, g); } catch (e) { nenne(`lecteur ${i} : ${e.message}`); }
   }
 

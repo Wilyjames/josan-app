@@ -186,6 +186,16 @@ describe("LAUF 4 · K9 · les pas d'un geste", () => {
     expect(schirmAdresse("durchfuehrung › Zeiterfassung", "2026-11-26")).toEqual({ pfad: "/durchfuehrung/kw48-2026", view: "durchfuehrung", volet: "Zeiterfassung" });
     expect(schirmAdresse("ma-tab:antr › Kraftstoff (étape ①)", "2026-11-26")).toEqual({ pfad: "/ma/antr", view: "ma/antr", volet: "Kraftstoff › étape ①" });
     expect(schirmAdresse("plan (Kasten)", "2026-11-26").volet).toBe("Kasten");
+    // UN ONGLET NU EST UN ONGLET, POUR QUI N'A QUE DES ONGLETS (mesure du 12.10 :
+    // 804 lectures de Mitarbeiter, contre 751 écrans de bureau qui portent les mêmes mots).
+    expect(schirmAdresse("heute", "2026-11-26", { profil: "mitarbeiter" }).pfad).toBe("/ma/heute");
+    expect(schirmAdresse("plan", "2026-11-26", { profil: "mitarbeiter" }).pfad).toBe("/ma/plan");
+    expect(schirmAdresse("material", "2026-11-26", { profil: "mitarbeiter" }).pfad).toBe("/ma/material");
+    expect(schirmAdresse("plan", "2026-11-26", { profil: "einsatzleiter" }).pfad).toBe("/plan/kw48-2026");
+    expect(schirmAdresse("material", "2026-11-26", { profil: "lohn" }).pfad).toBe("/material/kw48-2026");
+    expect(schirmAdresse("heute", "2026-11-26").pfad).toBe("/heute");          // sans profil, le mot reste une vue
+    expect(schirmForm("heute", { profil: "mitarbeiter" })).toEqual({ kopf: "ma/heute", volet: null });
+    expect(schirmForm("loehne", { profil: "mitarbeiter" })).toEqual({ kopf: "loehne", volet: null });
     expect(() => schirmAdresse("Plan Entier", "2026-11-26")).toThrow(/illisible/);
     expect(() => schirmAdresse("", "2026-11-26")).toThrow(/non nommé/);
     // l'ancre : data-anker, data-testid, id ; et la résolution du LAUF 3 quand elle en a une

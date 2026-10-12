@@ -51,6 +51,9 @@ describe("LAUF 4 · K9 · le juge des gestes, sans navigateur", () => {
     expect(fautes({ id: "2026-11-26|lohn|sans-homme", akteur: { profil: "lohn", konto: "p-rolle-lohn" }, eingabe: {}, lesen: [{ profil: "mitarbeiter", schirm: "ma/plan", anker: "x" }] }))
       .toMatch(/lecteur 0 : lecteur mitarbeiter sans konto/);
     expect(fautes({ lesen: [{ profil: "lohn", schirm: "Lohn Monat", anker: "x" }] })).toMatch(/lecteur 0 \(lohn\) : écran illisible/);
+    // l'onglet nu d'un Mitarbeiter est un onglet ; le même mot est une vue pour un profil de bureau
+    expect(fautes({ lesen: [{ profil: "mitarbeiter", konto: "p-vt2609-m03", schirm: "heute", anker: "x" }] })).toBe("");
+    expect(fautes({ lesen: [{ profil: "lohn", schirm: "heute", anker: "x" }] })).toMatch(/« heute » n'est pas un id de vue/);
   });
 
   it("③ un essai interdit : son ancre d'action, et la base pour le mauvais acteur", () => {

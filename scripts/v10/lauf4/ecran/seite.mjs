@@ -70,9 +70,16 @@ export function montagVon(tag) {
  * précision n'en ont pas, et ils s'ouvrent par un pas (`klick` sur leur
  * ancre). On les garde donc, nommés, au lieu de les perdre : un échec dira
  * « volet Zeiterfassung » au lieu de « ancre absente ».
+ * UN ONGLET NU EST UN ONGLET, POUR QUI N'A QUE DES ONGLETS. Mesure du 12.10 :
+ * 804 lectures de Mitarbeiter nomment « heute », « plan », « antr » sans
+ * préfixe, et 751 écrans de bureau portent les mêmes mots comme VUES (`plan`
+ * et `material` sont l'un et l'autre). La résolution dépend donc du profil
+ * qui lit : un Mitarbeiter n'a pas de vues, seulement ses sept onglets, et un
+ * profil de bureau n'a pas d'onglets. `opts.profil` tranche ; sans lui, le mot
+ * reste une vue, comme avant.
  * Rend { kopf, volet } : la vue ou l'onglet, et ce qui la précisait.
  */
-export function schirmForm(schirm) {
+export function schirmForm(schirm, { profil = null } = {}) {
   const roh = String(schirm == null ? "" : schirm).trim();
   // La parenthèse se retire D'ABORD : elle peut elle-même porter un « › »
   // (« antr (KOMMUNIKATION › Anträge) »), et la couper laisserait une tête
@@ -85,6 +92,7 @@ export function schirmForm(schirm) {
   // L'onglet du Mitarbeiter, sous ses trois écritures, ramené à sa forme adressable.
   const tab = /^ma[-:/]([a-z]+)$/.exec(kopf) || /^ma-tab[-:/]([a-z]+)$/.exec(kopf);
   if (tab && MA_ADRESS_TABS.includes(tab[1])) kopf = `ma/${tab[1]}`;
+  else if (profil === "mitarbeiter" && MA_ADRESS_TABS.includes(kopf)) kopf = `ma/${kopf}`;
   else kopf = kopf.replace(/^ma-tab[:/]/, "ma/");
   return { kopf, volet };
 }
@@ -99,7 +107,7 @@ export function schirmForm(schirm) {
  *   { view, objekt }        un écran et la chose ouverte (kasten, akte, …)
  * Rend { pfad, view } ; view vaut null pour un chemin littéral.
  */
-export function schirmAdresse(schirm, tag) {
+export function schirmAdresse(schirm, tag, { profil = null } = {}) {
   if (schirm && typeof schirm === "object") {
     const view = String(schirm.view || schirm.schirm || "");
     return { pfad: adresseBauen({ view, montag: montagVon(tag), objekt: schirm.objekt || null }), view, volet: schirm.volet || null };
@@ -107,7 +115,7 @@ export function schirmAdresse(schirm, tag) {
   const roh = String(schirm == null ? "" : schirm).trim();
   if (!roh) throw new Error("écran non nommé");
   if (roh.startsWith("/")) return { pfad: roh, view: null, volet: null };
-  const { kopf, volet } = schirmForm(roh);
+  const { kopf, volet } = schirmForm(roh, { profil });
   if (!kopf) throw new Error(`écran non nommé (« ${roh} »)`);
   const ma = /^ma[/:]([a-z]+)$/.exec(kopf);
   if (ma) {

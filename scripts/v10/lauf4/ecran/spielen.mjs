@@ -129,7 +129,7 @@ export class Spieler {
   }
 
   /** Arrive dans l'app (la première fois), pose l'heure, puis va à l'écran. */
-  async zumSchirm(e, schirm, g) {
+  async zumSchirm(e, schirm, g, profil = (g.akteur && g.akteur.profil) || null) {
     if (!e.angekommen) {
       const a = await ankommen(e.page, this.basis, "/");
       if (!a.ok) return a;
@@ -139,7 +139,7 @@ export class Spieler {
     if (!u || !u.ok) return { ok: false, ursache: "sitzung", grund: (u && u.grund) || "l'horloge n'a pas pu être posée" };
     if (!schirm) return { ok: true, grund: "écran courant" };
     let ziel;
-    try { ziel = schirmAdresse(schirm, g.tag); } catch (err) { return { ok: false, ursache: "rezept", grund: err.message }; }
+    try { ziel = schirmAdresse(schirm, g.tag, { profil }); } catch (err) { return { ok: false, ursache: "rezept", grund: err.message }; }
     if (this.trocken && ziel.view && !(await e.page.evaluate(menueHatInDerSeite, ziel.view))) {
       return { ok: false, ursache: "schirm", grund: `l'écran ${ziel.view} n'est pas au menu de ce profil : à blanc on n'y va pas (une adresse refusée s'écrit au Verlauf)` };
     }
@@ -308,14 +308,14 @@ export class Spieler {
       if (!this.kontenErlaubt(konto)) { gelesen.push({ ...leser, konto, ok: null, grund: "lecteur joué par l'autre machine (--konten)" }); continue; }
       let e;
       try { e = await this.eintrag(konto); } catch (err) { const x = { ...leser, konto, ok: false, ursache: err.ursache || "sitzung", grund: err.message }; gelesen.push(x); erste = erste || x; continue; }
-      const z = await this.zumSchirm(e, leser.schirm, g);
+      const z = await this.zumSchirm(e, leser.schirm, g, leser.profil);
       if (!z.ok) { const x = { ...leser, konto, ok: false, ursache: z.ursache, grund: z.grund }; gelesen.push(x); erste = erste || x; continue; }
       // Le volet du lecteur s'ouvre AVANT qu'on juge son ancre : un lecteur
       // n'a pas de pas, et une ancre cachée dans un volet fermé n'est pas une
       // ancre absente (mesure du lot M3 : huit absences sur onze).
       const v = await voletOeffnen(e.page, leser, { timeoutMs: this.timeoutMs });
       if (!v.ok) { const x = { ...leser, konto, ok: false, ursache: "schicht", grund: v.grund }; gelesen.push(x); erste = erste || x; continue; }
-      const volet = (() => { try { return schirmAdresse(leser.schirm, g.tag).volet; } catch { return null; } })();
+      const volet = (() => { try { return schirmAdresse(leser.schirm, g.tag, { profil: leser.profil }).volet; } catch { return null; } })();
       const w = this.trocken
         ? await lesenPruefen(e.page, { anker: leser.anker }, { timeoutMs: this.timeoutMs })
         : await lesenPruefen(e.page, leser, { timeoutMs: this.timeoutMs });
