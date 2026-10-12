@@ -661,6 +661,39 @@
    }
   },
   {
+   "id": "2026-12-10|k10-mitarbeiter-nichtgetragen-ma-abw-r4#deckung",
+   "tag": "2026-12-10",
+   "uhr": "2026-12-10T11:36",
+   "akteur": {
+    "profil": "mitarbeiter",
+    "konto": "p-vt2609-m01"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#mitarbeiter/aufgaben/mitarbeiter:tag:ma-abw-r4",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "mitarbeiter",
+     "schirm": "heute",
+     "anker": "heute"
+    }
+   ],
+   "deckt": [
+    "ansicht:heute",
+    "funktion:ma-abw-r4",
+    "lien:DREHBUCH-14-TAGE.json#2026-11-30/mitarbeiter/18"
+   ],
+   "kontrollen": [],
+   "aufgabe": [
+    "mitarbeiter:tag:ma-abw-r4"
+   ],
+   "text": "Mitarbeiter fait : Le Mitarbeiter dépose lui-même l'AU manquante d'une Krankmeldung (« TÉLÉVERSE son AU », le palier ERINNERT s'éteint, le dossier se ferme)"
+  },
+  {
    "id": "2026-12-10|k10-fahrgemeinschaft-dokumentation#deckung",
    "tag": "2026-12-10",
    "uhr": "2026-12-10T12:30",

@@ -660,6 +660,38 @@
    }
   },
   {
+   "id": "2026-12-11|k10-mitarbeiter-nichtgetragen-mitarbeiter-wecker#deckung",
+   "tag": "2026-12-11",
+   "uhr": "2026-12-11T11:42",
+   "akteur": {
+    "profil": "mitarbeiter",
+    "konto": "p-vt2609-m01"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#mitarbeiter/aufgaben/mitarbeiter:tag:mitarbeiter-wecker",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "mitarbeiter",
+     "schirm": "plan",
+     "anker": "plan"
+    }
+   ],
+   "deckt": [
+    "ansicht:plan",
+    "funktion:mitarbeiter-wecker"
+   ],
+   "kontrollen": [],
+   "aufgabe": [
+    "mitarbeiter:tag:mitarbeiter-wecker"
+   ],
+   "text": "Mitarbeiter fait : Browser-Erinnerung (rappel local du navigateur) en plus du Wecker .ics"
+  },
+  {
    "id": "2026-12-11|k10-fahrgemeinschaft-konto#deckung",
    "tag": "2026-12-11",
    "uhr": "2026-12-11T12:36",

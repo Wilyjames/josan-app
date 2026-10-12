@@ -507,6 +507,39 @@
    }
   },
   {
+   "id": "2026-12-05|k10-einsatzleiter-nichtgetragen-nav-r2#deckung",
+   "tag": "2026-12-05",
+   "uhr": "2026-12-05T11:06",
+   "akteur": {
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#einsatzleiter/aufgaben/einsatzleiter:tag:nav-r2",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "plan",
+     "anker": "plan"
+    }
+   ],
+   "deckt": [
+    "ansicht:plan",
+    "funktion:nav-r2",
+    "lien:DREHBUCH-14-TAGE.json#2026-11-28/einsatzleiter/18"
+   ],
+   "kontrollen": [],
+   "aufgabe": [
+    "einsatzleiter:tag:nav-r2"
+   ],
+   "text": "Einsatzleitung fait : T13 ① L'ADRESSE est dans le chemin : un Kasten rouvert au rechargement de la page retrouve le même Kasten, et le fil d'Ariane dit où l'on est"
+  },
+  {
    "id": "2026-12-05|k10-qm-verlauf#deckung",
    "tag": "2026-12-05",
    "uhr": "2026-12-05T11:24",

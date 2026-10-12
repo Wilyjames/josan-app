@@ -507,6 +507,39 @@
    }
   },
   {
+   "id": "2026-12-06|k10-einsatzleiter-nichtgetragen-nav-r3#deckung",
+   "tag": "2026-12-06",
+   "uhr": "2026-12-06T11:12",
+   "akteur": {
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#einsatzleiter/aufgaben/einsatzleiter:tag:nav-r3",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "plan",
+     "anker": "plan"
+    }
+   ],
+   "deckt": [
+    "ansicht:plan",
+    "funktion:nav-r3",
+    "lien:DREHBUCH-14-TAGE.json#2026-11-28/einsatzleiter/19"
+   ],
+   "kontrollen": [],
+   "aufgabe": [
+    "einsatzleiter:tag:nav-r3"
+   ],
+   "text": "Einsatzleitung fait : T13 ② « Link kopieren » donne un lien profond ; ouvert sous un AUTRE profil qui n'a pas le droit, il est refusé PROPREMENT et nomme son motif"
+  },
+  {
    "id": "2026-12-06|k10-qm-konto#deckung",
    "tag": "2026-12-06",
    "uhr": "2026-12-06T11:30",

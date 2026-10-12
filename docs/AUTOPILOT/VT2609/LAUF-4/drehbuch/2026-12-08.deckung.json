@@ -585,6 +585,39 @@
    }
   },
   {
+   "id": "2026-12-08|k10-einsatzleiter-nichtgetragen-iv-r2#deckung",
+   "tag": "2026-12-08",
+   "uhr": "2026-12-08T11:24",
+   "akteur": {
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#einsatzleiter/aufgaben/einsatzleiter:tag:iv-r2",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "plan",
+     "anker": "plan"
+    }
+   ],
+   "deckt": [
+    "ansicht:plan",
+    "funktion:iv-r2",
+    "lien:DREHBUCH-14-TAGE.json#2026-12-02/einsatzleiter/7"
+   ],
+   "kontrollen": [],
+   "aufgabe": [
+    "einsatzleiter:tag:iv-r2"
+   ],
+   "text": "Einsatzleitung fait : T6 ⑤ Le plan REFUSE une cellule pour M06 et DIT pourquoi, en nommant le document et sa date"
+  },
+  {
    "id": "2026-12-08|k10-fahrgemeinschaft-fzzuord#deckung",
    "tag": "2026-12-08",
    "uhr": "2026-12-08T12:18",

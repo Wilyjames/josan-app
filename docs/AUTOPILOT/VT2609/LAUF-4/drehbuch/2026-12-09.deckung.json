@@ -612,6 +612,39 @@
    }
   },
   {
+   "id": "2026-12-09|k10-einsatzleiter-nichtgetragen-dokument-ansicht-r24#deckung",
+   "tag": "2026-12-09",
+   "uhr": "2026-12-09T11:30",
+   "akteur": {
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#einsatzleiter/aufgaben/einsatzleiter:tag:dokument-ansicht-r24",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "einsatzleiter",
+     "schirm": "dokumentation",
+     "anker": "dokumentation"
+    }
+   ],
+   "deckt": [
+    "ansicht:dokumentation",
+    "funktion:dokument-ansicht-r24",
+    "lien:DREHBUCH-14-TAGE.json#2026-12-09/einsatzleiter/15"
+   ],
+   "kontrollen": [],
+   "aufgabe": [
+    "einsatzleiter:tag:dokument-ansicht-r24"
+   ],
+   "text": "Einsatzleitung fait : T11 ⑧ La Dokument-Ansicht montre le PDF avant de partir, avec ses QUATRE sorties (télécharger, imprimer, WhatsApp, envoyer dans l'app) ; l'envoi est ouvert à to"
+  },
+  {
    "id": "2026-12-09|k10-fahrgemeinschaft-abweichungen#deckung",
    "tag": "2026-12-09",
    "uhr": "2026-12-09T12:24",

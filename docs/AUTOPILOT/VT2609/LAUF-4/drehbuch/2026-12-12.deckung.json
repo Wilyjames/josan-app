@@ -661,6 +661,41 @@
    }
   },
   {
+   "id": "2026-12-12|k10-mitarbeiter-nichtgetragen-menue-r1#deckung",
+   "tag": "2026-12-12",
+   "uhr": "2026-12-12T11:48",
+   "akteur": {
+    "profil": "mitarbeiter",
+    "konto": "p-vt2609-m01"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#mitarbeiter/aufgaben/mitarbeiter:tag:menue-r1",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "mitarbeiter",
+     "schirm": "heute",
+     "anker": "heute"
+    }
+   ],
+   "deckt": [
+    "ansicht:heute",
+    "funktion:menue-r1",
+    "lien:DREHBUCH-14-TAGE.json#2026-11-26/mitarbeiter/27",
+    "lien:DREHBUCH-14-TAGE.json#2026-11-27/mitarbeiter/35",
+    "lien:DREHBUCH-14-TAGE.json#2026-11-29/mitarbeiter/18"
+   ],
+   "kontrollen": [],
+   "aufgabe": [
+    "mitarbeiter:tag:menue-r1"
+   ],
+   "text": "Mitarbeiter fait : Le menu en tiroir (☰) avec groupes repliés, ordre par l'usage et chiffres de la file, et la barre mobile à quatre entrées et « Mehr », pour le Mitarbeiter"
+  },
+  {
    "id": "2026-12-12|k10-fahrgemeinschaft-showroom#deckung",
    "tag": "2026-12-12",
    "uhr": "2026-12-12T12:42",

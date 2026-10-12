@@ -734,6 +734,39 @@
    }
   },
   {
+   "id": "2026-12-14|k10-unterkunft-nichtgetragen-uh-r4#deckung",
+   "tag": "2026-12-14",
+   "uhr": "2026-12-14T12:00",
+   "akteur": {
+    "profil": "unterkunft",
+    "konto": "p-rolle-unterkunft"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#unterkunft/aufgaben/unterkunft:tag:uh-r4",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "unterkunft",
+     "schirm": "unterkunft",
+     "anker": "unterkunft"
+    }
+   ],
+   "deckt": [
+    "ansicht:unterkunft",
+    "funktion:uh-r4",
+    "lien:DREHBUCH-14-TAGE.json#2026-12-01/unterkunft/2"
+   ],
+   "kontrollen": [],
+   "aufgabe": [
+    "unterkunft:tag:uh-r4"
+   ],
+   "text": "Unterkunft fait : T9 ⑤ Une Belegung en double sur le même lit AVERTIT, et ne s'écrit pas en silence"
+  },
+  {
    "id": "2026-12-14|k10-statistiker-assistent#deckung",
    "tag": "2026-12-14",
    "uhr": "2026-12-14T12:54",
