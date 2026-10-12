@@ -83,7 +83,15 @@
      "grund": "Anfahrt über 400 km",
      "quelle": "hand"
     },
-    "akteur": "Rita Falk"
+    "akteur": "Rita Falk",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:unterkunft_entscheidungen"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -218,7 +226,15 @@
      "grund": "Anfahrt über 400 km",
      "quelle": "hand"
     },
-    "akteur": "Qualitätsmanagement"
+    "akteur": "Qualitätsmanagement",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:unterkunft_entscheidungen"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -422,7 +438,15 @@
     "id": "<id de la Entscheidung wahl unterkunft au schritt gewaehlt>",
     "schritt": "gebucht",
     "grund": "",
-    "akteur": "Rita Falk"
+    "akteur": "Rita Falk",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:unterkunft_entscheidungen"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -551,7 +575,15 @@
     "id": "<id de la Entscheidung wahl unterkunft au schritt gewaehlt>",
     "schritt": "gebucht",
     "grund": "",
-    "akteur": "Qualitätsmanagement"
+    "akteur": "Qualitätsmanagement",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:unterkunft_entscheidungen"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -1239,7 +1271,15 @@
    "eingabe": {
     "id": "<id du candidat posé par kandidatHinzufuegen>",
     "grund": "",
-    "akteur": "Rita Falk"
+    "akteur": "Rita Falk",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:unterkunft_entscheidungen"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -1294,7 +1334,15 @@
    "eingabe": {
     "id": "<id du candidat posé par kandidatHinzufuegen>",
     "grund": "LAUF 4, essai : Kandidat irrtümlich eingetragen",
-    "akteur": "Rita Falk"
+    "akteur": "Rita Falk",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:unterkunft_entscheidungen"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -1443,7 +1491,15 @@
    "eingabe": {
     "id": "<id du candidat posé par kandidatHinzufuegen>",
     "grund": "LAUF 4, essai : Kandidat irrtümlich eingetragen",
-    "akteur": "Qualitätsmanagement"
+    "akteur": "Qualitätsmanagement",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:unterkunft_entscheidungen"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
