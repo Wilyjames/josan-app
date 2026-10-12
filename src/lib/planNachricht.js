@@ -64,6 +64,10 @@ export const findetStatt = (e) => !!e && !niemandVorOrt(e.status);
 //  commande ; sinon rien ne change, on garde `tt`.
 // ============================================================
 const macheT = (sprache) => (sprache ? (s) => ttFor(sprache, s) : tt);
+/** 12.10.2026 — Wilfrid : « c'est Bitte kurz bestätigen.. Vielen Dank ». La
+ *  dernière demande du plan, une seule phrase pour le texte, la relance,
+ *  l'image et son texte d'accompagnement. */
+export const PLAN_BITTE = "Bitte kurz bestätigen. Vielen Dank.";
 /** La langue de la fiche du destinataire, « » si elle n'est pas renseignée. */
 export const spracheVon = (sd, name) => (maByName(sd, name) || {}).sprache || "";
 /** « 05.10. » — la date d'un jour de la semaine, telle que le message l'écrit. */
@@ -89,8 +93,12 @@ const telVon = (sd, n) => { const tm = maByName(sd, n); return (tm && tm.tel) ||
 /** Ce que le plan de la semaine d'UN Mitarbeiter dit, jour par jour.
  *  Les mêmes règles que le texte : n°320 (les noms se comparent), n°270 (un
  *  jour annulé est nommé, sans consigne), n°64 (Treffpunkt texte et lien
- *  séparés). Les libellés restent à l'appelant (texte ou image). */
-export function planModell(name, week, eins, wi, hinweise, sd) {
+ *  séparés). Les libellés restent à l'appelant (texte ou image).
+ *  `opts.statusVon(e)` : l'état de la réponse lu du tri-état (le juge du board
+ *  des Bestätigungen) ; sans lui, `antwort` vaut null et l'image ne prétend
+ *  rien — mesuré le 12.10 : lu de la seule porte, un jour « offen » sortait
+ *  « bestätigt » quand la porte n'était pas encore posée. */
+export function planModell(name, week, eins, wi, hinweise, sd, opts = {}) {
   const m = revDate(week.monday);
   const kw = m ? isoWeek(m) : "?";
   // n°320 : le document que le salarié reçoit sur son téléphone. Une espace
@@ -145,13 +153,16 @@ export function planModell(name, week, eins, wi, hinweise, sd) {
         // `unbestaetigt` est posé par la porte (`weekEinsaetze`), une seule fois,
         // pour toute la maison : on le LIT, on ne le recalcule pas.
         unbestaetigt: !!e.unbestaetigt,
+        antwort: opts.statusVon ? (opts.statusVon(e) || "offen") : null,
       };
     });
     tage.push({ tag: d, datum, einsaetze });
   }
   return { name, kw: String(kw).padStart(2, "0"), woche: week.tag,
     anzahl: echte.length, stunden: fmtH(echte.reduce((s, e) => s + e.net, 0)),
-    ausfaelle: ausfaelle.length, tage };
+    ausfaelle: ausfaelle.length, tage,
+    // les sept jours, travaillés ou non : l'agenda en image montre aussi « frei »
+    wochentage: [0, 1, 2, 3, 4, 5, 6].map((d) => ({ tag: d, datum: tagDatum(week.monday, d) })) };
 }
 
 const mitTel = (p) => (p.tel ? `${p.name} (+${p.tel})` : p.name);
@@ -203,7 +214,7 @@ export function planNachricht(name, week, eins, wi, hinweise, sd, opts = {}) {
     }
   }
   msg += opts.fuss != null ? opts.fuss
-    : `${T("Bitte kurz in der App bestätigen. Danke!")}\n\nJosan-Bahnbetrieb · Disposition`;
+    : `${T(PLAN_BITTE)}\n\nJosan-Bahnbetrieb · Disposition`;
   return msg;
 }
 
@@ -220,7 +231,7 @@ export function planBildBegleittext(name, week, eins, wi, hinweise, sd, opts = {
   for (const t of P.tage) for (const e of t.einsaetze)
     if (!e.ausfall && e.route) routen.push(`➡️ ${T(DAYS[t.tag])}, ${t.datum}: ${e.route}`);
   if (routen.length) msg += routen.join("\n") + "\n\n";
-  msg += `${T("Bitte kurz in der App bestätigen. Danke!")}\n\nJosan-Bahnbetrieb · Disposition`;
+  msg += `${T(PLAN_BITTE)}\n\nJosan-Bahnbetrieb · Disposition`;
   return msg;
 }
 
@@ -260,7 +271,7 @@ export function planErinnerung({ name, week, eins, wi, hinweise, sd, wartend = [
     // déjà dans les cinq langues, et le même geste s'y demande partout du
     // même mot (sans quoi la relance serait allemande pour cinq sixièmes
     // de la maison).
-    fuss: `${T("Bitte kurz in der App bestätigen. Danke!")}\n\nJosan-Bahnbetrieb · Disposition` });
+    fuss: `${T(PLAN_BITTE)}\n\nJosan-Bahnbetrieb · Disposition` });
 }
 
 /** Les Mitarbeiter à qui un message doit partir : ceux qui ont un Einsatz.
