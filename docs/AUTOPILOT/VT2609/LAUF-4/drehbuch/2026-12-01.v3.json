@@ -2795,7 +2795,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "sonstigeAntraegeRepository.checkinBuchen : le bouton \"📍 Ich bin vor Ort\" (MaSonstigeAntraege.jsx:60-62, CheckinBlock) porte la classe \"checkin-btn\" SANS data-anker ni data-testid, IDENTIQUE pour chaque Schicht de la semaine qui n'a pas encore de check-in. Rien dans le DOM ne porte eingabe.tag (la date visée) pour choisir la bonne ligne quand plusieurs Schichten de la semaine attendent encore leur check-in : décliné plutôt qu'inventé."
    },
    "text": "Krank et pointage : M05 pointe malgré sa Krankmeldung, une Klärung AH s'ouvre",
    "rezept": {
@@ -2952,7 +2953,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "verwaltungRepository.schulungSpeichern : SchulungenTab (src/modules/verwaltung/components/VerwaltungBereich.jsx:1272-1385) ne porte AUCUNE ancre — ni data-anker ni data-testid, vérifié sur tout le bloc — sur le bouton \"＋ Schulung\" (l.1325-1326), ni sur les champs Thema/Mitarbeiter/Von/Bis/Notiz, ni sur le bouton \"Speichern\" (l.1381). Seuls \"schulung-baustelle\" (l.1363) et \"schulung-kosten-verteilung\" (l.1337, lecture seule) ont une ancre, et aucun des deux ne suffit à remplir Thema/Von/Bis — Pflicht. Décliné plutôt qu'inventé."
    },
    "id": "2026-12-01|verwaltung|schulung-speichern|M02#v3",
    "uhr": "2026-12-01T07:30",
@@ -3101,7 +3103,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "verwaltungRepository.schulungSpeichern : SchulungenTab (src/modules/verwaltung/components/VerwaltungBereich.jsx:1272-1385) ne porte AUCUNE ancre — ni data-anker ni data-testid, vérifié sur tout le bloc — sur le bouton \"＋ Schulung\" (l.1325-1326), ni sur les champs Thema/Mitarbeiter/Von/Bis/Notiz, ni sur le bouton \"Speichern\" (l.1381). Seuls \"schulung-baustelle\" (l.1363) et \"schulung-kosten-verteilung\" (l.1337, lecture seule) ont une ancre, et aucun des deux ne suffit à remplir Thema/Von/Bis — Pflicht. Décliné plutôt qu'inventé."
    },
    "id": "2026-12-01|verwaltung|schulung-speichern|M03#v3",
    "uhr": "2026-12-01T07:31",
@@ -3250,7 +3253,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "verwaltungRepository.schulungSpeichern : SchulungenTab (src/modules/verwaltung/components/VerwaltungBereich.jsx:1272-1385) ne porte AUCUNE ancre — ni data-anker ni data-testid, vérifié sur tout le bloc — sur le bouton \"＋ Schulung\" (l.1325-1326), ni sur les champs Thema/Mitarbeiter/Von/Bis/Notiz, ni sur le bouton \"Speichern\" (l.1381). Seuls \"schulung-baustelle\" (l.1363) et \"schulung-kosten-verteilung\" (l.1337, lecture seule) ont une ancre, et aucun des deux ne suffit à remplir Thema/Von/Bis — Pflicht. Décliné plutôt qu'inventé."
    },
    "id": "2026-12-01|verwaltung|schulung-speichern|M12#v3",
    "uhr": "2026-12-01T07:32",
@@ -3486,7 +3490,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "sonstigeAntraegeRepository.antragStellen : pour typ=\"tausch\", le formulaire (MaSonstigeAntraege.jsx:222-236, AntragBlock fixTyp=\"tausch\") demande une Schicht et un Kollège choisis dans deux <JosanWahl> dont les options sont des libellés COMPOSÉS à l'écran (jour de semaine traduit + Baustelle + heure pour la Schicht, nom complet pour le Kollège) — eingabe.schicht/eingabe.kollege ne porte pas ces libellés dans le même format, et choisir « au hasard » dans la liste viserait presque toujours la mauvaise Schicht. Ni data-anker ni data-testid sur ces deux listes (ni sur le bouton « Senden », partagé avec vorschuss) ne permettent non plus de filtrer par la donnée réelle : décliné plutôt qu'inventé."
    },
    "text": "Krank + Arbeit : M05 est krank le 01.12. et pointe quand même → Klärung AH ; UP + Schicht : on tente d'assigner une Schicht à M03, en Sicherheitsunterweisung ce jour, et le plan refuse en NOMMANT ; Tausch (M09), Unterkunft Problem, Baustellenproblem, Notfall 112 testé, Standort senden, GPS indisponible",
    "rezept": {
@@ -3659,7 +3664,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "koordinationRepository.todoStatus (src/modules/koordination/repository.js:1744) : porte de la longue traîne (Part B) non relue individuellement dans cette passe — l'effort a porté sur les ~13 portes d'Anträge/Schulung/Verwaltung (Part A) et sur verwaltungRepository.uebertragVerfallAufheben/personalakteTrennen/dokumentAblaufMelden et nichtkonformitaetenRepository.erfassen (Mitarbeiter), qui ont pu être vérifiés avec confiance. Plutôt que de deviner une ancre pour cette porte-ci, le geste est écarté avec ce motif nommé, honnête, et repris tel quel pour chaque geste de la même porte dans cette fenêtre."
    },
    "text": "Aufgabe blockiert ; Organisation zurücknehmen ; Prüfung aufheben",
    "rezept": {
@@ -3721,6 +3727,12 @@
     "familie": "be/verwaltung-2.mjs",
     "anker": [
      "verwaltung-radare-dokumente"
+    ],
+    "schirm": "dokumente",
+    "schritte": [
+     {
+      "geh": "dokumente"
+     }
     ]
    }
   },
@@ -4467,7 +4479,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "koordinationRepository.todoOrganisationZurueckziehen (src/modules/koordination/repository.js:1748) : porte de la longue traîne (Part B) non relue individuellement dans cette passe — l'effort a porté sur les ~13 portes d'Anträge/Schulung/Verwaltung (Part A) et sur verwaltungRepository.uebertragVerfallAufheben/personalakteTrennen/dokumentAblaufMelden et nichtkonformitaetenRepository.erfassen (Mitarbeiter), qui ont pu être vérifiés avec confiance. Plutôt que de deviner une ancre pour cette porte-ci, le geste est écarté avec ce motif nommé, honnête, et repris tel quel pour chaque geste de la même porte dans cette fenêtre."
    },
    "text": "Aufgabe blockiert ; Organisation zurücknehmen ; Prüfung aufheben",
    "rezept": {
@@ -4698,7 +4711,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "koordinationRepository.todoPruefungAufheben (src/modules/koordination/repository.js:1749) : porte de la longue traîne (Part B) non relue individuellement dans cette passe — l'effort a porté sur les ~13 portes d'Anträge/Schulung/Verwaltung (Part A) et sur verwaltungRepository.uebertragVerfallAufheben/personalakteTrennen/dokumentAblaufMelden et nichtkonformitaetenRepository.erfassen (Mitarbeiter), qui ont pu être vérifiés avec confiance. Plutôt que de deviner une ancre pour cette porte-ci, le geste est écarté avec ce motif nommé, honnête, et repris tel quel pour chaque geste de la même porte dans cette fenêtre."
    },
    "text": "Aufgabe blockiert ; Organisation zurücknehmen ; Prüfung aufheben",
    "rezept": {
@@ -5427,7 +5441,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "unterkunftEntscheidungRepository.entscheidungFesthalten (src/modules/unterkunft/repository.js:1738) : porte de la longue traîne (Part B) non relue individuellement dans cette passe — l'effort a porté sur les ~13 portes d'Anträge/Schulung/Verwaltung (Part A) et sur verwaltungRepository.uebertragVerfallAufheben/personalakteTrennen/dokumentAblaufMelden et nichtkonformitaetenRepository.erfassen (Mitarbeiter), qui ont pu être vérifiés avec confiance. Plutôt que de deviner une ancre pour cette porte-ci, le geste est écarté avec ce motif nommé, honnête, et repris tel quel pour chaque geste de la même porte dans cette fenêtre."
    },
    "text": "T3 ⑧ L'Unterkunft-Entscheidung compare la route tous les jours à un lit sur place : formule, source, économie, urgence ; les seuils 150 € / 2 jours et 400 € / 5 jours se lisent en clair, et le temps de volant n'est PAS compté comme un coût",
    "rezept": {
@@ -7066,7 +7081,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "nichtkonformitaetenRepository.erfassen : profil \"master\" — ce geste passe par NkRegister.jsx (ErfassenPanel, écran \"abweichungen\"), dont l'envoi exige AUSSI Herkunft (nk.panel.herkunft) et Ziel (nk.panel.ziel-art / nk.panel.ziel) — eingabe ne porte ni l'un ni l'autre pour ce geste, et choisir une valeur au hasard changerait un classement réel sans source. Décliné plutôt qu'inventé."
    },
    "id": "2026-12-01|master|funktion|nk-r2#v3",
    "uhr": "2026-12-01T13:01",
@@ -7260,7 +7276,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "nichtkonformitaetenRepository.erfassen : profil \"master\" — ce geste passe par NkRegister.jsx (ErfassenPanel, écran \"abweichungen\"), dont l'envoi exige AUSSI Herkunft (nk.panel.herkunft) et Ziel (nk.panel.ziel-art / nk.panel.ziel) — eingabe ne porte ni l'un ni l'autre pour ce geste, et choisir une valeur au hasard changerait un classement réel sans source. Décliné plutôt qu'inventé."
    },
    "id": "2026-12-01|master|funktion|nk-r4#v3",
    "uhr": "2026-12-01T13:03",
@@ -7363,7 +7380,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "nichtkonformitaetenRepository.wirksamkeitPruefen (src/lib/audit/nichtkonformitaeten.js:673) : porte de la longue traîne (Part B) non relue individuellement dans cette passe — l'effort a porté sur les ~13 portes d'Anträge/Schulung/Verwaltung (Part A) et sur verwaltungRepository.uebertragVerfallAufheben/personalakteTrennen/dokumentAblaufMelden et nichtkonformitaetenRepository.erfassen (Mitarbeiter), qui ont pu être vérifiés avec confiance. Plutôt que de deviner une ancre pour cette porte-ci, le geste est écarté avec ce motif nommé, honnête, et repris tel quel pour chaque geste de la même porte dans cette fenêtre."
    },
    "id": "2026-12-01|master|funktion|nk-r5#v3",
    "uhr": "2026-12-01T13:04",
@@ -8508,6 +8526,28 @@
    "rezept": {
     "ankerVorschlag": [
      "ma-abweichung"
+    ],
+    "schirm": "ma-tab:heute",
+    "schritte": [
+     {
+      "klick": "[data-anker=\"ma.abweichung.oeffnen\"]",
+      "nav": true
+     },
+     {
+      "fuelle": "[data-anker=\"ma.abweichung.was\"] input",
+      "wert": "$eingabe.titel"
+     },
+     {
+      "fuelle": "[data-anker=\"ma.abweichung.wo\"] input",
+      "wert": "$eingabe.ort"
+     },
+     {
+      "fuelle": "[data-anker=\"ma.abweichung.wann\"] input[type=\"date\"]",
+      "wert": "$eingabe.wann"
+     },
+     {
+      "klick": "[data-anker=\"ma.abweichung.senden\"]"
+     }
     ]
    },
    "banc": {
@@ -9025,6 +9065,24 @@
    "rezept": {
     "anker": [
      "ma-abw-r2"
+    ],
+    "schirm": "ma-tab:heute",
+    "schritte": [
+     {
+      "klick": "[data-anker=\"ma.abweichung.oeffnen\"]",
+      "nav": true
+     },
+     {
+      "fuelle": "[data-anker=\"ma.abweichung.was\"] input",
+      "wert": "$eingabe.titel"
+     },
+     {
+      "fuelle": "[data-anker=\"ma.abweichung.text\"] textarea",
+      "wert": "$eingabe.beschreibung"
+     },
+     {
+      "klick": "[data-anker=\"ma.abweichung.senden\"]"
+     }
     ]
    },
    "text": "Abweichung melden — la porte du Mitarbeiter, et ce qu il voit ensuite › Un signalement entre par la porte du registre, et revient avec son etat"
