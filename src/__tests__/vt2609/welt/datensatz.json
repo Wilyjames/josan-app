@@ -1436,6 +1436,10 @@
       "entschieden": "mon sol fait foi, K7 déplace",
       "datum": "2026-12-16",
       "quelle": "docs/AUTOPILOT/VT2609/LAUF-4/drehbuch",
+      "planPforten": [
+        "planungRepository.writeWeek",
+        "zeitbefundRepository.kastenNachPlan"
+      ],
       "geldPforten": [
         "planungRepository.writeWeek",
         "zeitbefundRepository.kastenNachPlan",
@@ -1524,6 +1528,12 @@
         "zeile": "411",
         "regel": "la fonction serveur rechnung_zeitraum_zuordnen n'a AUCUN verrou de mois : le mot « monat » n'y paraît pas. Le chemin des tables accepte donc ce que le chemin KV refuserait, et le banc le mesure en lisant le fichier."
       }
+    },
+    "fensterErweitert": {
+      "von": "2026-11-26",
+      "bis": "2027-01-07",
+      "regel": "les échéances relevées au J0 tombent dans cette fenêtre (porte 5 §5, option 3) ; l'oracle mesure les avis au dernier jour du lauf ET au dernier jour d'hiver, parce qu'un palier franchi entre les deux ne sonne qu'une fois.",
+      "quelle": "docs/AUTOPILOT/VT2609/LAUF-4/ENTSCHEIDUNGEN-PORTE-5.md §5"
     },
     "winterTage": [
       {

@@ -20,7 +20,7 @@ Rien ici ne se lance au cloud de construction : le jeu d'écran se fait sur le P
 | `ursache.mjs` | La cause d'un échec, dans l'ordre : session, écran, couche, objet, valeur |
 | `beweis.mjs` | La ligne BEWEIS (clés du LAUF 2, puis celles du LAUF 4), jamais un secret |
 | `kopie.mjs` | La copie figée : figer, vérifier, servir, ou télécharger depuis le staging |
-| `anmelden.mjs` | L'état de session d'un compte, créé une fois par la porte de connexion de la maison |
+| `anmelden.mjs` | L'état de session d'un compte, créé une fois par la porte de connexion de la maison, sous la garde réseau de M3 |
 | `pruefen.mjs` | « L'écran saura-t-il jouer ce geste ? », sans navigateur ni base : pour les lots qui écrivent des gestes |
 | `chromium-resoudre.mjs` | Le Chromium déjà installé, trouvé sans réseau (`PLAYWRIGHT_BROWSERS_PATH`) |
 | `rezepte.mjs`, `rezepte/` | Les gabarits de pas, un par famille de recette : un geste sans pas propres prend ceux de sa famille |
@@ -176,6 +176,22 @@ Les pas :
 | `{ "lies": "<ancre>", "wert": …, "zustand": … }` | Une relecture en cours de geste | présence seule |
 
 Une valeur `"$eingabe.<chemin>"` se lit dans `eingabe` du geste, **dans l'ancre comme dans la valeur** : un gabarit de famille peut donc dire `{ "klick": "$eingabe.antwortAnker" }` sans connaître les trois réponses possibles d'une Schicht.
+
+### La garde réseau de la connexion, et les jours que les outils balaient
+
+Trois demandes du plan F1 (§5.1 et §4 point 5), mesurées le 12.10 au soir.
+
+**La connexion n'écrit rien par GARDE, et plus par marge.** Le contrôle d'innocuité de M3 avait relevé que `anmelden.mjs` n'écrivait rien, mais que rien ne l'en empêchait : la cascade des sentinelles pouvait partir en même temps que la connexion. La garde y est posée **avant la première page**, et ce n'est pas la garde scellée du jeu à blanc : se connecter exige d'atteindre la base. Elle suit les deux lois mesurées de M3 — passent les lectures, y compris celles faites en POST (`rpc/…_lesen`, `…_laden`, `…_holen`), et toute la porte des sessions (`/auth/v1/…`) ; s'arrête tout le reste, nommé ou non, les six chemins d'écriture mesurés compris. Chaque refus est compté sous `anmeldung:<compte>` et dit en fin de connexion. Et comme ailleurs : **si la garde ne peut pas être posée, la connexion ne commence pas** (la page ne s'ouvre pas).
+
+**Les jours que les outils balaient sont 28, pas 21.** `imFenster` comptait déjà les 21 jours de la fenêtre et les sept jours d'hiver ciblés, mais les outils de l'écran ne balayaient que les 21 : `pruefen.mjs` sans `--tag` jugeait 21 jours sur 28, et les sept derniers ne pouvaient pas être « déclarés fermés comme les autres ». Les jours du test s'appellent **`testTage()`** (21 + 7), et `pruefen.mjs` comme `leseplan.mjs` les prennent. `fensterTage()` garde ses 21 jours, et ce n'est pas un oubli : `joubar.mjs:40` compose ses jours de mesure en `[...fensterTage(), ...WINTERTAGE]`, et les y ajouter les lui compterait **deux fois** (mesuré : 35 entrées pour 28 jours).
+
+**Le jour zéro est un jour du test.** `FENSTER.j0` (2026-11-25) est la veille du jour 1, donc hors de la fenêtre par construction : `pruefeGeste` rend « tag hors de la fenêtre » pour chacun de ses gestes, et M5 l'avait nommée d'avance dans son plan (`J0-PLAN.json`, champ `avertissement_fenetre` : « la SEULE faute attendue, nommée et non corrigée »). Les outils de l'écran retirent donc cette faute, **et elle seule, pour cette date seule** (`ohneJ0Fensterfehler`) : tout le reste du schéma est jugé comme pour n'importe quel jour, et un geste réellement hors fenêtre reste refusé.
+
+```
+node scripts/v10/lauf4/ecran/pruefen.mjs --tag 2026-11-25 --drehbuch <dossier J0>
+```
+
+Mesuré sur les dix gestes du `J0-PLAN.json` de M5 : **zéro faute de schéma** (la fenêtre ne bloque plus), mais zéro geste jouable, pour deux raisons qui ne sont pas la fenêtre — les dix portent un `akteur.konto` qui n'est pas un compte (« compte exact non relevé par M5 »), et les dix n'ont ni recette ni une seule ancre, donc ils ne se traversent même pas à blanc. La vraie correction de la fenêtre tient d'ailleurs en un mot dans `imFenster` (`geste-schema.mjs`, qui n'est pas un fichier de ce lot) et vaudrait pour tous les lots qui lisent le Drehbuch.
 
 ### Un geste sans recette d'écran : refus nommé, pas d'improvisation
 

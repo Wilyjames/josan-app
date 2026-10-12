@@ -240,8 +240,8 @@ describe("LAUF 4 · deckung-plan version 4 (Wortlaut 540)", () => {
 
   it("R5 · les jours : une perturbation sur trois lieux réels, chaque profil chaque jour ouvré", () => {
     const tage = fensterTage();
-    expect(tage).toHaveLength(21);
-    expect(tage.filter((t) => t.werktag)).toHaveLength(15);
+    expect(tage).toHaveLength(28); // 21 jours de la fenêtre + 7 jours d'hiver ciblés (WINTERTAGE)
+    expect(tage.filter((t) => t.werktag)).toHaveLength(21); // 15 + 6 jours d'hiver ouvrés (le 26.12 est un samedi)
     const st = (n, over) => nu(`2026-11-26|einsatzleiter|stoerung|${n}`, { quelle: "stoerung", uhr: `2026-11-26T0${n}:00`, ...over });
     // des noms d'écran inventés ne sont pas des lieux
     const faux = rechne([st(6, { lesen: [{ profil: "lohn", schirm: "xx", anker: "a" }, { profil: "lohn", schirm: "yy", anker: "b" }, { profil: "lohn", schirm: "zz", anker: "c" }] })]);

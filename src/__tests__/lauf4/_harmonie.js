@@ -193,7 +193,14 @@ function vergleich(a, b) {
 //  D'où cette fonction : avant de toucher une règle, savoir combien de fois
 //  elle est écrite, où, et laquelle gagne la propriété visée.
 // ------------------------------------------------------------
-/** Toutes les déclarations d'un sélecteur dans une feuille, dans l'ordre. */
+/** Toutes les déclarations d'un sélecteur dans une feuille, dans l'ordre.
+ *
+ *  UN SÉLECTEUR À LA FOIS, PAS UNE LISTE GROUPÉE. Une règle qui vise
+ *  « .a,.b » est trouvée en demandant « .a » OU « .b », jamais la chaîne
+ *  entière avec sa virgule : la comparaison porte sur chaque sélecteur de la
+ *  règle, un par un. Oublié deux fois le 12.10, et chaque fois le banc a
+ *  rendu zéro déclaration pour une règle qui existait — un faux rouge que
+ *  j'ai d'abord cru vrai. */
 export async function vorkommen(sel, { ref = null } = {}) {
   const css = ref ? await feuilleVon(ref) : await feuilleJetzt();
   if (css === null) return null;

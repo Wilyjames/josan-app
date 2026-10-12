@@ -16,6 +16,7 @@ import { bueroRepository, bueroLohnMonat, bueroSoll } from "../../../modules/loh
 import { kraftstoffRepository } from "../../../modules/kraftstoff/repository.js";
 import { sonstigeAntraegeRepository } from "../../../modules/antraege/repository.js";
 import { verwaltungRepository } from "../../../modules/verwaltung/repository.js";
+import { warnStufe, WARNUNG_STANDARD } from "../../../modules/verwaltung/logic.js";
 import { statistikRepository } from "../../../modules/statistik/repository.js";
 import { kaestenDerWoche } from "../../../modules/ln/management.js";
 import { baustellenBasis, rentabilitaetJeBaustelle } from "../../../modules/statistik/logic.js";
@@ -412,9 +413,11 @@ export async function winterTageMessen(W) {
 export function k7KonfliktLesen() {
   const e = DATENSATZ.woche3.k7Entscheidung;
   const pforten = new Set(e.geldPforten);
+  const planPforten = new Set(e.planPforten || []);
   const dir = new URL(`../../../../${e.quelle}/`, import.meta.url);
   const dateien = readdirSync(dir).filter((f) => f.endsWith(".woche3.json")).sort();
   const gesten = [];
+  const ausserhalb = [];
   for (const f of dateien) {
     const j = JSON.parse(readFileSync(new URL(f, dir), "utf8"));
     for (const g of j.gesten || []) {
@@ -425,16 +428,42 @@ export function k7KonfliktLesen() {
       if (!m) continue;
       const nr = Number(m[1]);
       const tag = String(eing.datum || eing.tag || g.tag || "");
-      const alt = nr <= 7 && tag > DATENSATZ.baustellenEnde && tag <= DATENSATZ.periode.bis;
-      const neu = nr === 8 && tag >= DATENSATZ.periode.von && tag <= DATENSATZ.periode.bis;
+      // 12.10.2026 au soir — UN GESTE DE PLAN SE JUGE PAR LA SEMAINE QU'IL PLANIFIE, pas par le
+      // jour où il est joué. La première règle comptait le jour : elle accusait le plan définitif
+      // de B08 du 14.12 de faire travailler le nouvel Auftrag dans la fenêtre, alors que ses vingt
+      // Schichten sont datées du 04 au 08.01.2027 et que le Drehbuch le dit lui-même (« Kosten
+      // 2026 : 0,00 € »). Wilfrid a confirmé ce geste (ENTSCHEIDUNGEN-PORTE-5 §1) : il reste CONNU
+      // de l'oracle, et il est rangé pour ce qu'il est, un geste qui JOUE le sol (WOCHE3 auftrag
+      // planung : 14.12, B08 travaillé en 2027). L'accuser serait porter un motif faux.
+      const geplant = planPforten.has(g.tor) ? wochenBeginn(eing.woche) : null;
+      const wirkt = geplant || tag;
+      if (geplant && geplant > DATENSATZ.periode.bis) {
+        ausserhalb.push({ id: g.id, datei: f, tag, baustelle: `B0${nr}`, tor: g.tor,
+          geplanteWoche: String(eing.woche || ""), wirktAb: geplant,
+          grund: "geste de plan dont la semaine est HORS de la fenêtre : il joue le sol, il ne le contredit pas" });
+        continue;
+      }
+      const alt = nr <= 7 && wirkt > DATENSATZ.baustellenEnde && wirkt <= DATENSATZ.periode.bis;
+      const neu = nr === 8 && wirkt >= DATENSATZ.periode.von && wirkt <= DATENSATZ.periode.bis;
       if (alt || neu) gesten.push({ id: g.id, datei: f, tag, baustelle: `B0${nr}`, tor: g.tor,
         grund: alt ? "un chantier du cahier travaille après baustellenEnde" : "le nouvel Auftrag travaille dans la fenêtre" });
     }
   }
   const jeBaustelle = {};
   for (const g of gesten) jeBaustelle[g.baustelle] = (jeBaustelle[g.baustelle] || 0) + 1;
-  return { _: "Les gestes d'argent de K7 qui contredisent le sol, lus dans ses fichiers par la règle du sol. Aucun monde n'est bâti : c'est une lecture.",
-    entschieden: e.entschieden, dateien, anzahl: gesten.length, jeBaustelle, gesten };
+  return { _: "Les gestes d'argent de K7 lus dans ses fichiers par la règle du sol. `gesten` sont ceux qui contredisent le sol, `ausserhalb` ceux qui le jouent (un plan dont la semaine est hors fenêtre). Aucun monde n'est bâti : c'est une lecture.",
+    entschieden: e.entschieden, dateien, anzahl: gesten.length, jeBaustelle, gesten,
+    ausserhalb, bekannt: [...gesten, ...ausserhalb].map((g) => g.id) };
+}
+
+/** « 04.01-10.01.27 » rend « 2027-01-04 » : le LUNDI de la semaine planifiée. L'année n'est écrite
+ *  qu'à la fin ; une semaine qui franchit le nouvel an commence donc l'année d'avant. */
+function wochenBeginn(woche) {
+  const m = String(woche || "").match(/^(\d\d)\.(\d\d)-(\d\d)\.(\d\d)\.(\d\d)$/);
+  if (!m) return null;
+  const [, vt, vm, , bm, jj] = m;
+  const jahr = 2000 + Number(jj) - (Number(vm) > Number(bm) ? 1 : 0);
+  return `${jahr}-${vm}-${vt}`;
 }
 
 /** 12.10.2026 · LAUF 4 — LE VERROU DU MOIS, JOUÉ COMME LE DREHBUCH LE JOUE (16.12).
@@ -547,6 +576,21 @@ export async function dokumentAblaufMessen(W, now) {
   // On rattache donc par le document, et non par un nom — les fiches étrangères sont anonymes.
   const maVonDok = new Map((u.maDokumente || []).map((d) => [d.id, d.mitarbeiterId]));
   const typVonDok = new Map((u.maDokumente || []).map((d) => [d.id, ((u.dokumentTypen || []).find((t) => t.id === d.typId) || {}).name || null]));
+  // 12.10.2026 au soir — L'ATTENDU SE CALCULE PAR LA RÈGLE DE L'APP, il ne se suppose pas. La porte
+  // n'émet qu'UN avis par appel et par document, celui du palier courant (`warnStufe`, paliers par
+  // défaut [30, 7] jours, redéfinissables par type). La première dérivation attendait « un avis par
+  // échéance » en dur : c'était juste pour les sept échéances du 29.11 au 12.12, et faux dès que le
+  // relevé du J0 (porte 5 §5, option 3) apportera une échéance trop loin pour tout palier, ou un
+  // type dont les paliers ne portent pas 30. On lit donc les paliers du type et on demande à la
+  // fonction de l'app ce qu'elle dit, échéance par échéance.
+  const stufenVonTyp = new Map((u.dokumentTypen || []).map((t) =>
+    [t.name, (t.warnungTage && t.warnungTage.length ? t.warnungTage : WARNUNG_STANDARD).map(Number)]));
+  const jetzt = new Date(`${now}T08:00:00`);
+  const regelSagt = (e) => {
+    const st = stufenVonTyp.get(e.type_piece) || [...WARNUNG_STANDARD];
+    const s = warnStufe(e.echeance, st, jetzt);
+    return { paliere: st, stufe: s === null ? null : String(s), avis: s === null ? 0 : 1 };
+  };
   const alle = (await notificationsRepository.list({ art: "dispo", drole: "verwaltung" })) || [];
   const ab = alle.filter((m) => m.typ === "dokument_ablauf");
   const fremd = new Map(((DATENSATZ.stagingPersonen || {}).dokumentEcheancen || []).map((e) => [e.maId, e]));
@@ -566,12 +610,14 @@ export async function dokumentAblaufMessen(W, now) {
     fremdeFichen: { anzahl: nach.fremd.length, erwartet: fremd.size,
       je: [...fremd.values()].map((e) => {
         const a = nach.fremd.filter((x) => x.maId === e.maId);
+        const r = regelSagt(e);
         return { maId: e.maId, fiche: e.fiche, echeance: e.echeance, type: e.type_piece,
-          avis: a.length, stufen: a.map((x) => x.stufe).sort(), datum: [...new Set(a.map((x) => x.datum))] };
+          avis: a.length, stufen: a.map((x) => x.stufe).sort(), datum: [...new Set(a.map((x) => x.datum))],
+          regel: r };
       }) },
     welt: { anzahl: nach.welt.length, je: nach.welt.map((x) => ({ maId: x.maId, datum: x.datum, stufe: x.stufe, typ: x.typ })).sort((a, b) => a.maId.localeCompare(b.maId)) },
     sonstige: { anzahl: nach.sonstige.length, woher: nach.sonstige.map((x) => x.id) },
-    _: "Les avis « dokument_ablauf » que la porte envoie à la Verwaltung au jour `am`, rattachés par l'identifiant du DOCUMENT. `fremdeFichen` : les sept échéances mesurées au staging (anonymes, sol : stagingPersonen.dokumentEcheancen) ; `welt` : les pièces des quinze ; `sonstige` : ce qui ne vient pas d'un document du monde (le monde de démonstration en pose un).",
+    _: "Les avis « dokument_ablauf » que la porte envoie à la Verwaltung au jour `am`, rattachés par l'identifiant du DOCUMENT. `fremdeFichen` : les échéances relevées au staging (anonymes, sol : stagingPersonen.dokumentEcheancen), chacune avec `regel`, ce que la fonction de l'app (`warnStufe`) dit du palier courant au jour `am` ; `welt` : les pièces des quinze ; `sonstige` : ce qui ne vient pas d'un document du monde (le monde de démonstration en pose un).",
   };
 }
 
