@@ -1,8 +1,9 @@
-# LAUF 4 — Quittance du socle `v2-socle`
+# LAUF 4 — Quittances du socle `v2-socle`
 
 Mesure seule. Aucune réparation, aucun code poussé hors ce relevé.
 
-- Date de la mesure : 2026-10-12
+- Trois quittances du 2026-10-12 : `c8b34e8bd` (§1-8), `0e6139275` (§9), `ce3c434cf` (§10)
+- Date de la 1re mesure : 2026-10-12
 - Tête du socle mesurée : `c8b34e8bdbed85555bd0ed280c39c449501f50fb` (`c8b34e8bd`,
   2026-10-12 00:28:20 +0200 — « Wortlaut 548 : Sonnet 5 et Opus 5, jamais 5.5 ; le schéma
   refuse une face à plat ou un spielbar en chaîne »). C'est exactement la tête attendue.
@@ -129,7 +130,7 @@ seule fois dans le journal de la suite.
 | `src/lib/__tests__/wortlaut-440-das-ganze-jahr-der-dispo.test.js` | vert |
 | `src/lib/dispo/__tests__/kw42-klassor-8-hiba-ohne-wochenendkopf.test.js` | vert |
 
-## 8. Lecture pour la coordination
+## 8. Lecture pour la coordination — 1re quittance
 
 Le blocage réseau est levé et il masquait bien treize faux rouges : ils sont tous verts.
 Il reste six fichiers rouges (9 essais sur 30 523), sans aucun rapport avec xlsx, et tous
@@ -137,3 +138,116 @@ déterministes : trois passages rendent exactement le même verdict. Trois de ce
 ne tenaient qu'au `dist/` absent — **un `npm run build` avant la suite ramène le socle à cinq
 fichiers / six essais rouges**, dont deux de banc (un daté, un non portable sous Linux), trois
 de défaut d'app présumé et un d'environnement (crochets git non armés dans le clone).
+
+## 9. Quittance 2 — 12.10.2026, tête `0e6139275` (intégration des onze lots)
+
+**Build fait avant la suite, contrairement à la 1re quittance.** La 1re quittance avait joué la
+suite sans `dist/`, ce qui lui coûtait trois faux rouges (§6) ; ici `npm run build` précède la
+suite, donc les deux mesures ne sont pas directement comparables sur ces trois essais.
+
+- Tête : `0e61392758c92250ebae5e8d4ced994fe76626b9` (`0e6139275`, 2026-10-12 02:03:18 +0200,
+  « fusion de la tête du socle (lundi du plan au 21.12, trois défauts du contrôle vitest) »).
+- `npm ci` : **exit 0**, 452 paquets en 17 s. `package.json` et `package-lock.json` sont
+  inchangés depuis `c8b34e8bd`, donc aucune surprise d'installation.
+- xlsx : **0.20.3**. `npm run build` : **exit 0**.
+
+| Mesure | 1re quittance (`c8b34e8bd`, sans build) | 2e quittance (`0e6139275`, build fait) |
+| --- | --- | --- |
+| EXIT | 1 | **1** |
+| Fichiers rouges | 6 | **2** |
+| Fichiers verts | 2134 | **2165** |
+| Fichiers sautés | 2 | **2** |
+| Fichiers collectés | 2142 | **2169** |
+| Essais | 30 523 (9 rouges) | **30 866 (3 rouges, 30 854 verts, 9 sautés)** |
+| Durée | 581,74 s | **644,30 s** |
+
+### Ce qui s'est éteint
+
+Les quatre corrections annoncées tiennent, mesurées et non supposées : `lauf4/schnappschuss` ⑤
+(éteint par `3dc628a79`, quittancé 47/47 dès la tête `8d89d7d53`),
+`agenten-szenario-94`, et les deux essais de `wortlaut-516-ln-aus-echten-daten`. Les trois
+essais de `v10.oeil-sol-propre-port-libre` sont verts du seul fait du build.
+`agenten-konf2-S29`, que la 1re quittance donnait « horloge ou fuseau », est vert ici aussi.
+
+### Les deux fichiers rouges
+
+| Fichier | Test | Première ligne d'erreur | Lecture |
+| --- | --- | --- | --- |
+| `src/__tests__/audit-schirm-rendu.test.js` | `diagnose/GateSweepTafel` se peint sans poison | `montre un poison : undefined ×1 — « …title="Prüfstand · rot · MONDE · Schicht setzen : aucun Mitarbeiter « undefined » · 2026-11-26…M15-B0" »` | **défaut d'app — régression de l'intégration** (voir ci-dessous) |
+| `src/__tests__/audit-schirm-rendu.test.js` | aucun écran ne montre de poison NI ne tombe quand le lecteur n'a pas le droit | `poison(s) sur le chemin du REFUS : diagnose/GateSweepTafel : undefined ×1 …` | **idem** — le même poison sur le chemin du refus de droits |
+| `src/__tests__/n298-registre-ausloeser.test.js` | ⑪ ce dépôt-ci pointe sur le dossier de crochets VERSIONNÉ | `arme-le : git config core.hooksPath scripts/githooks: expected '' to be 'scripts/githooks'` | **environnement** — inchangé depuis la 1re quittance |
+
+### La régression, remontée à sa source
+
+`audit-schirm-rendu` était **vert** dans la 1re quittance. Quatre mesures la cernent :
+
+1. Rouge sur `0e6139275` dans la suite complète (2 essais sur 183).
+2. Rouge **hors suite**, fichier seul : ce n'est donc pas un effet de concurrence.
+3. **Vert 183/183 sur `c8b34e8bd`, build fait** : ce n'est ni mon build ni le banc, c'est une
+   régression entrée dans les 236 commits de l'intégration.
+4. Rouge aussi sur `ce3c434cf` (vague M) : elle **survit** au « tout vert » de ce commit.
+
+La cause n'est pas l'écran. `GateSweepTafel.jsx` l. 54 importe
+`src/diagnose/seiten-abdeckung.json`, qui porte **une** occurrence de « undefined » dans un
+message de banc (« Schicht setzen : aucun Mitarbeiter « undefined » »). Un générateur a
+interpolé une variable indéfinie dans ce texte, et l'audit compte toute occurrence de
+`undefined` dans le DOM comme un poison. `git log -S` sur cette chaîne désigne **`a731b5f7b`**
+(« le lecteur des colonnes lit la forme du joueur du banc… ») pour l'occurrence courante ; la
+chaîne apparaît aussi plus tôt en `4e3533625`. La correction se cherche donc du côté du
+générateur du message, pas de `GateSweepTafel`.
+
+### Les lots demandés, chiffrés
+
+- **Bancs `lauf4` : 28 fichiers, 370 essais, 0 rouge.** Le compte de 370 est exact.
+- **Registres : je ne trouve aucun groupe à 45 essais.** Tout ce qui porte `regist*` fait
+  10 fichiers / 198 essais, dont un seul rouge, le ⑪ de `n298` ci-dessus. Les deux plus proches
+  de 45 sont `s5-das-nichtkonformitaetenregister` (44) et
+  `k1-das-register-besitzt-die-dokumente` (39). À dire ce que désignent les 45.
+
+## 10. Quittance 3 — 12.10.2026, tête `ce3c434cf` (vague M, K14 final)
+
+**Build fait avant la suite, contrairement à la 1re quittance.** La tête avait avancé pendant
+la quittance 2 ; les deux sont donc gardées, chacune sur sa tête.
+
+- Tête : `ce3c434cf` (2026-10-12 02:18:49 +0200, « la vague M et K14 rejointes au code
+  d'aujourd'hui, tout vert »).
+- `npm ci` : **exit 0** (11 s), lock toujours inchangé. xlsx **0.20.3**. `npm run build` : **exit 0**.
+
+| Mesure | Valeur |
+| --- | --- |
+| EXIT | **1** |
+| Fichiers | **3 rouges, 2172 verts, 2 sautés** (2177) |
+| Essais | **5 rouges, 30 969 verts, 9 sautés** (30 983) |
+| Durée | 639,68 s (début 02:21:52) |
+
+### Les trois fichiers rouges
+
+| Fichier | Test | Première ligne d'erreur | Lecture |
+| --- | --- | --- | --- |
+| `src/__tests__/audit-schirm-rendu.test.js` (2 essais) | `GateSweepTafel` se peint sans poison / le chemin du REFUS | `montre un poison : undefined ×1 — « …aucun Mitarbeiter « undefined » · 2026-11-26…M15-B0 »` | **défaut d'app, régression déterministe** — survit à la vague M ; cause et commit en §9 |
+| `src/__tests__/n298-registre-ausloeser.test.js` | ⑪ le dossier de crochets VERSIONNÉ | `arme-le : git config core.hooksPath scripts/githooks: expected '' to be 'scripts/githooks'` | **environnement** — inchangé depuis la 1re quittance |
+| `src/data/repositories/__tests__/w2-zwei-planer-eine-woche.test.js` (2 essais) | ⑥ le refus du CAS est REJOUÉ… / ⑧ un enregistrement qui ne change rien ne consomme pas de version | `Error: Test timed out in 20000ms.` puis `expected undefined to be true` (`r.unveraendert`) | **effet de suite, PAS une régression** — voir ci-dessous |
+
+### `w2-zwei-planer-eine-woche` : rouge en suite, vert seul
+
+Nouveau dans cette tête : il était vert en quittance 2. Mais joué **seul**, il passe **16/16**
+sur `ce3c434cf` ET sur `0e6139275`. Ses deux rouges n'apparaissent donc que dans la suite
+complète : contention ou pollution d'ordre, pas un défaut que la vague M aurait introduit dans
+le code. À l'inverse d'`audit-schirm-rendu`, qui est rouge seul comme en suite. Mesuré sur un
+seul passage de la suite complète : un second passage dirait s'il est franchement instable.
+
+### Les lots demandés, chiffrés
+
+- **`lauf4` : 36 fichiers, 482 essais, 0 rouge.** **`koordination` : 43 fichiers, 866 essais,
+  0 rouge.** Ensemble : **79 fichiers, 1348 essais, 0 rouge** — annoncé 1 267, l'écart vient du
+  périmètre (j'ai pris tout chemin contenant `/lauf4/` ou `koordination`).
+- **`regist*` : 10 fichiers, 198 essais, 1 rouge** (le ⑪ de `n298`). Toujours aucun groupe à 45.
+
+### Lecture pour la coordination
+
+Le socle tient : 30 983 essais, 5 rouges. Deux seulement sont du travail réel, et un seul est
+du code : **`audit-schirm-rendu`**, régression déterministe de l'intégration dont la source est
+nommée en §9 (`seiten-abdeckung.json`, commit `a731b5f7b`) — c'est la seule qui doive être
+corrigée avant la suite du test. Le ⑪ de `n298` est un défaut d'environnement du clone, pas du
+socle. `w2` ne se reproduit pas hors suite. Les lots `lauf4` et `koordination` sont entièrement
+verts.
