@@ -1,0 +1,229 @@
+{
+  "tag": "2026-12-07",
+  "kopf": "77c7f4acf",
+  "gemessenAm": "2026-12-07T22:59:00.000Z",
+  "herkunft": "SCHNAPPSCHUSS-BANC-2026-12-06.json",
+  "joubar": {
+    "gesamt": 233,
+    "spielbar": 50,
+    "ausgeschlossen": 6,
+    "fehlerhaft": 177,
+    "ordnung": 0
+  },
+  "gespielt": 50,
+  "summe": {
+    "PASS": 28,
+    "MONDE": 2,
+    "FAIL": 5,
+    "FEHLER": 3,
+    "NICHT_SPIELBAR": 12
+  },
+  "dauer": {
+    "aufbau_ms": 52,
+    "gesten_ms": 516,
+    "gesamt_ms": 568
+  },
+  "klassen": {
+    "MONDE": 2,
+    "FAIL": 5,
+    "FEHLER": 3,
+    "NICHT_SPIELBAR": 12
+  },
+  "ecarts": [
+    {
+      "id": "2026-12-07|statistiker|kostenzuordnung-lesen|reifenwechsel#stoerung",
+      "tor": null,
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "0 ligne(s) au registre des Zuordnungen, aucune ne porte « Reifenwechsel · 150,00 € · B05 » ; 0 ligne(s) au registre des Zuordnungen, aucune ne porte « Reifenwechsel »"
+    },
+    {
+      "id": "2026-12-07|fuhrpark|kfzkosten-bezeichnung|reifenwechsel#stoerung",
+      "tor": "fuhrparkRepository.kfzKostenSpeichern",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Betrag ist Pflicht"
+    },
+    {
+      "id": "2026-12-07|verwaltung|kfzkosten-falscher-akteur|reifenwechsel#stoerung",
+      "tor": "fuhrparkRepository.kfzKostenSpeichern",
+      "verdict": "FEHLER",
+      "klasse": null,
+      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « fzkosten »"
+    },
+    {
+      "id": "2026-12-07|statistiker|kostenzuordnung-lesen|reifenwechsel-neu#stoerung",
+      "tor": null,
+      "verdict": "FEHLER",
+      "klasse": null,
+      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « rentab »"
+    },
+    {
+      "id": "2026-12-07|fuhrpark|kfzkosten-doppelklick|reifenwechsel#stoerung",
+      "tor": "fuhrparkRepository.kfzKostenSpeichern",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Betrag ist Pflicht"
+    },
+    {
+      "id": "2026-12-07|lnb|rechnung-9007s-refus|RE-VT2609-9007-S#v3",
+      "tor": "rechnungRepository.bestaetigen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "l'oracle attend « refus », le banc obtient « ok »"
+    },
+    {
+      "id": "2026-12-07|qm|t7-9-lohn-freigeben-versuch|2026-12#v3",
+      "tor": "lohnRepository.freigeben",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "refus attendu pour « Nur Administrator, Geschäftsführung, Lohnbuchhaltung dürfen den Lohn freigeben », obtenu « Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Lohn-Freigabe“ nicht schreiben »"
+    },
+    {
+      "id": "2026-12-07|gf|erfahrung-375|gf#v3",
+      "tor": null,
+      "verdict": "NICHT_SPIELBAR",
+      "klasse": null,
+      "zitat": "mise en page (375 px, mode sombre, cran 140 %) : le banc n'est pas un navigateur, il rend le balisage sans le mesurer"
+    },
+    {
+      "id": "2026-12-07|verwaltung|erfahrung-375|verwaltung#v3",
+      "tor": null,
+      "verdict": "NICHT_SPIELBAR",
+      "klasse": null,
+      "zitat": "mise en page (375 px, mode sombre, cran 140 %) : le banc n'est pas un navigateur, il rend le balisage sans le mesurer"
+    },
+    {
+      "id": "2026-12-07|unterkunft|erfahrung-375|unterkunft#v3",
+      "tor": null,
+      "verdict": "NICHT_SPIELBAR",
+      "klasse": null,
+      "zitat": "mise en page (375 px, mode sombre, cran 140 %) : le banc n'est pas un navigateur, il rend le balisage sans le mesurer"
+    },
+    {
+      "id": "2026-12-07|projektmanager|erfahrung-375|projektmanager#v3",
+      "tor": null,
+      "verdict": "NICHT_SPIELBAR",
+      "klasse": null,
+      "zitat": "mise en page (375 px, mode sombre, cran 140 %) : le banc n'est pas un navigateur, il rend le balisage sans le mesurer"
+    },
+    {
+      "id": "2026-12-07|fuhrpark|kfzkosten-bezeichnung-zurueck|reifenwechsel#stoerung",
+      "tor": "fuhrparkRepository.kfzKostenSpeichern",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Betrag ist Pflicht"
+    },
+    {
+      "id": "2026-12-07|teamleiter|verlauf-lesen|reifenwechsel#stoerung",
+      "tor": null,
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "500 ligne(s) au journal, aucune ne porte « kfz_kosten_geaendert » (états vus : zugriff_verweigert, rechnung_manuell_zugeordnet, anfrage_eingereicht, durchfuehrung_durchgefuehrt, checkin_gebucht, buero_geprueft)"
+    },
+    {
+      "id": "2026-12-07|gf|erfahrung-dunkel|gf#v3",
+      "tor": null,
+      "verdict": "NICHT_SPIELBAR",
+      "klasse": null,
+      "zitat": "mise en page (375 px, mode sombre, cran 140 %) : le banc n'est pas un navigateur, il rend le balisage sans le mesurer"
+    },
+    {
+      "id": "2026-12-07|verwaltung|erfahrung-dunkel|verwaltung#v3",
+      "tor": null,
+      "verdict": "NICHT_SPIELBAR",
+      "klasse": null,
+      "zitat": "mise en page (375 px, mode sombre, cran 140 %) : le banc n'est pas un navigateur, il rend le balisage sans le mesurer"
+    },
+    {
+      "id": "2026-12-07|unterkunft|erfahrung-dunkel|unterkunft#v3",
+      "tor": null,
+      "verdict": "NICHT_SPIELBAR",
+      "klasse": null,
+      "zitat": "mise en page (375 px, mode sombre, cran 140 %) : le banc n'est pas un navigateur, il rend le balisage sans le mesurer"
+    },
+    {
+      "id": "2026-12-07|projektmanager|erfahrung-dunkel|projektmanager#v3",
+      "tor": null,
+      "verdict": "NICHT_SPIELBAR",
+      "klasse": null,
+      "zitat": "mise en page (375 px, mode sombre, cran 140 %) : le banc n'est pas un navigateur, il rend le balisage sans le mesurer"
+    },
+    {
+      "id": "2026-12-07|statistiker|fuhrpark-quelle-lesen|B05#stoerung",
+      "tor": null,
+      "verdict": "FEHLER",
+      "klasse": null,
+      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « rentab »"
+    },
+    {
+      "id": "2026-12-07|gf|erfahrung-140|gf#v3",
+      "tor": null,
+      "verdict": "NICHT_SPIELBAR",
+      "klasse": null,
+      "zitat": "mise en page (375 px, mode sombre, cran 140 %) : le banc n'est pas un navigateur, il rend le balisage sans le mesurer"
+    },
+    {
+      "id": "2026-12-07|verwaltung|erfahrung-140|verwaltung#v3",
+      "tor": null,
+      "verdict": "NICHT_SPIELBAR",
+      "klasse": null,
+      "zitat": "mise en page (375 px, mode sombre, cran 140 %) : le banc n'est pas un navigateur, il rend le balisage sans le mesurer"
+    },
+    {
+      "id": "2026-12-07|unterkunft|erfahrung-140|unterkunft#v3",
+      "tor": null,
+      "verdict": "NICHT_SPIELBAR",
+      "klasse": null,
+      "zitat": "mise en page (375 px, mode sombre, cran 140 %) : le banc n'est pas un navigateur, il rend le balisage sans le mesurer"
+    },
+    {
+      "id": "2026-12-07|projektmanager|erfahrung-140|projektmanager#v3",
+      "tor": null,
+      "verdict": "NICHT_SPIELBAR",
+      "klasse": null,
+      "zitat": "mise en page (375 px, mode sombre, cran 140 %) : le banc n'est pas un navigateur, il rend le balisage sans le mesurer"
+    }
+  ],
+  "injouables": {
+    "ausgeschlossen": 6,
+    "fehlerhaft": {
+      "aucune recette": 74,
+      "essai interdit sans ancre": 103,
+      "basis fautif": 24,
+      "WRONG ACTOR sans basis": 24,
+      "schirm illisible": 12
+    },
+    "beispiele": [
+      {
+        "id": "2026-12-07|mitarbeiter|antrag-krank|M04#v3",
+        "erste": "aucune recette d'écran : rezept.schritte absent ; eingabe.schritte absent ; la famille « rz-ma-antrag » n'est pas au catalogue (0 famille(s) chargée(s)). L'exécuteur générique ne devine pas un geste (ni par son id, ni par les mots de son texte, ni par le nom de sa porte, ni en lisant une recette de la maison au vol). À écrire : écrire le gabarit scripts/v10/lauf4/ecran/rezepte/rz-ma-antrag.json (ses ancres se LISENT dans la recette de la maison de cette famille). Ses 3 ancre(s) nommée(s) (abw-volet-uebersicht, mitarbeiter-krank, wochenplan.besetzung) suffisent au jeu à blanc, pas au jeu réel."
+      },
+      {
+        "id": "2026-12-07|einsatzleiter|schicht-planen|M05#v3",
+        "erste": "aucune recette d'écran : rezept.schritte absent ; eingabe.schritte absent ; la famille « rz-el-schicht » n'est pas au catalogue (0 famille(s) chargée(s)). L'exécuteur générique ne devine pas un geste (ni par son id, ni par les mots de son texte, ni par le nom de sa porte, ni en lisant une recette de la maison au vol). À écrire : écrire le gabarit scripts/v10/lauf4/ecran/rezepte/rz-el-schicht.json (ses ancres se LISENT dans la recette de la maison de cette famille). Ses 1 ancre(s) nommée(s) (wochenplan.besetzung) suffisent au jeu à blanc, pas au jeu réel."
+      },
+      {
+        "id": "2026-12-07|mitarbeiter|antrag-urlaub|M01#v3",
+        "erste": "aucune recette d'écran : rezept.schritte absent ; eingabe.schritte absent ; la famille « rz-ma-antrag » n'est pas au catalogue (0 famille(s) chargée(s)). L'exécuteur générique ne devine pas un geste (ni par son id, ni par les mots de son texte, ni par le nom de sa porte, ni en lisant une recette de la maison au vol). À écrire : écrire le gabarit scripts/v10/lauf4/ecran/rezepte/rz-ma-antrag.json (ses ancres se LISENT dans la recette de la maison de cette famille). Ses 1 ancre(s) nommée(s) (ma-antrag-urlaub) suffisent au jeu à blanc, pas au jeu réel."
+      },
+      {
+        "id": "2026-12-07|mitarbeiter|antrag-urlaub|M02#v3",
+        "erste": "aucune recette d'écran : rezept.schritte absent ; eingabe.schritte absent ; la famille « rz-ma-antrag » n'est pas au catalogue (0 famille(s) chargée(s)). L'exécuteur générique ne devine pas un geste (ni par son id, ni par les mots de son texte, ni par le nom de sa porte, ni en lisant une recette de la maison au vol). À écrire : écrire le gabarit scripts/v10/lauf4/ecran/rezepte/rz-ma-antrag.json (ses ancres se LISENT dans la recette de la maison de cette famille). Ses 1 ancre(s) nommée(s) (ma-antrag-urlaub) suffisent au jeu à blanc, pas au jeu réel."
+      },
+      {
+        "id": "2026-12-07|mitarbeiter|antrag-urlaub|M06#v3",
+        "erste": "aucune recette d'écran : rezept.schritte absent ; eingabe.schritte absent ; la famille « rz-ma-antrag » n'est pas au catalogue (0 famille(s) chargée(s)). L'exécuteur générique ne devine pas un geste (ni par son id, ni par les mots de son texte, ni par le nom de sa porte, ni en lisant une recette de la maison au vol). À écrire : écrire le gabarit scripts/v10/lauf4/ecran/rezepte/rz-ma-antrag.json (ses ancres se LISENT dans la recette de la maison de cette famille). Ses 1 ancre(s) nommée(s) (ma-antrag-urlaub) suffisent au jeu à blanc, pas au jeu réel."
+      }
+    ]
+  },
+  "vergleich": {
+    "PASS": 0,
+    "A": 14,
+    "B": 0,
+    "C": 0,
+    "I": 3,
+    "M": 2,
+    "OFFEN": 214
+  }
+}

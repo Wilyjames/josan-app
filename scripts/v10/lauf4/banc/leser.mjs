@@ -32,11 +32,12 @@ import { sonstigeAntraegeRepository } from "../../../../src/modules/antraege/rep
 import { verlaufListe } from "../../../../src/lib/verlauf.js";
 import { notificationsRepository } from "../../../../src/modules/notifications/repository.js";
 import { kraftstoffRepository } from "../../../../src/modules/kraftstoff/repository.js";
-import { fahrgemeinschaftRepository } from "../../../../src/modules/fahrgemeinschaft/repository.js";
+import { fahrgemeinschaftRepository, fahrgemeinschaftenRepository } from "../../../../src/modules/fahrgemeinschaft/repository.js";
 import { statistikRepository } from "../../../../src/modules/statistik/repository.js";
 import { koordinationRepository } from "../../../../src/modules/koordination/repository.js";
 import { eintragVon, anwesenVorher } from "../../../../src/modules/durchfuehrung/logic.js";
 import { verwaltungRepository } from "../../../../src/modules/verwaltung/repository.js";
+import { abwesenheitTor } from "../../../../src/modules/abwesenheit/repository.js";
 import { stammdatenLesenNorm, maVon } from "../../../../src/__tests__/vt2609/welt/welt.js";
 import { lohnMonat, bueroMonatJeMitarbeiter } from "../../../../src/__tests__/vt2609/welt/messung.js";
 import { DROLE_VON_PROFIL } from "./akteure.mjs";
@@ -80,6 +81,17 @@ export async function weltLesen() {
 /** L'objet relu par une entrée de `lesen`. */
 export function zielVon(l, ctx) {
   const e = { ...((ctx.geste && ctx.geste.eingabe) || {}), ...((l && l.ref) || {}) };
+  // 12.10.2026 — LE GESTE NOMME SON HOMME COMME L'ÉCRAN LE MONTRE. Un eingabe
+  // écrit « mitarbeiter: "M03" » (le Leitstand du carburant), « empfaengerId »
+  // (le comptoir du matériel) ou « fahrer » (le covoiturage) là où le lecteur
+  // attendait `maId`. Sans cette lecture, un relevé sur l'écran du Mitarbeiter
+  // disait « aucun maId dans le geste » alors que le geste le nommait deux
+  // lignes plus haut. L'acteur ne vient qu'en DERNIER : un geste de la Lohn
+  // qui parle de M03 ne se relit pas sur l'écran de la Lohn.
+  if (!e.maId) for (const k of ["mitarbeiter", "empfaengerId", "empfaenger", "fahrer", "maName"]) {
+    const m = e[k] ? maVon(e[k]) : null;
+    if (m) { e.maId = m.id; break; }
+  }
   if (!e.maId && ctx.akteur && ctx.akteur.maId) e.maId = ctx.akteur.maId;
   if (!e.datum) e.datum = ctx.tag;
   return e;
@@ -163,6 +175,34 @@ export const LESER = {
 LESER.antraege = LESER.vorschuss;
 
 // ------------------------------------------------------------
+//  LES DEMANDES, DANS LEURS DEUX REGISTRES (12.10.2026)
+// ------------------------------------------------------------
+//  L'écran « Anträge » montre UNE liste ; la maison en tient DEUX. Un Urlaub
+//  et une Krankmeldung vivent sous `ABWESENHEIT_KEY` (abwesenheit/repository.js,
+//  porte `abwesenheitTor`), un Vorschuss et un Tausch sous le magasin des
+//  `sonstigeAntraege`. Un lecteur qui n'en lit qu'un déclare absente une
+//  demande que l'écran montre : c'est ce qui est arrivé à l'Urlaub de M02 du
+//  26.11, posé par `abwesenheitTor.erfassen` et cherché chez les Vorschüsse.
+LESER.antr = async (l, ctx) => {
+  const z = zielVon(l, ctx);
+  const soll = l.wert ?? l.zustand;
+  const abw = (await abwesenheitTor.liste()).filter((a) => a && (!z.maId || a.mitarbeiterId === z.maId));
+  const { antraege = [] } = await sonstigeAntraegeRepository.uebersicht();
+  const son = antraege.filter((a) => !z.maId || a.mitarbeiterId === z.maId);
+  const r = zeileSuchen([...abw.map((a) => ({ ...a, _reg: "abwesenheit" })),
+    ...son.map((a) => ({ ...a, _reg: "antraege" }))], soll, (a) => ({
+    wert: a.betrag ?? [a.von, a.bis].filter(Boolean).join(" → ") ?? null,
+    zustand: { code: a.status, label: a.status },
+    felder: { registre: a._reg, typ: a.typ, name: a.name, maId: a.mitarbeiterId,
+      von: a.von || null, bis: a.bis || null, grund: a.grund || null, status: a.status,
+      ohneAu: a.ohneAu === true ? "ohne AU" : null, betrag: a.betrag ?? null },
+  }), "écran des Anträge");
+  return r;
+};
+LESER["ma:antr"] = LESER.antr;
+LESER["ma-tab:antr"] = LESER.antr;
+
+// ------------------------------------------------------------
 //  LES ÉCRANS DE LISTE (12.10.2026)
 // ------------------------------------------------------------
 //  Un écran de liste (le journal, la cloche, les Anfragen, les trajets) montre
@@ -182,8 +222,16 @@ function zeileSuchen(liste, soll, projektion, was) {
       ...Object.values(z.felder || {})].filter((x) => x != null).join(" "));
     return morceaux.every((m) => corpus.includes(m));
   });
-  return treffer ? { gefunden: true, ...treffer }
-    : { gefunden: false, motif: `${lignes.length} ligne(s) au ${was}, aucune ne porte « ${soll} »` };
+  if (treffer) return { gefunden: true, ...treffer };
+  // 12.10.2026 — UN ROUGE QUI S'INSTRUIT. « aucune ligne ne porte "offen" »
+  // laisse le relecteur chercher ce que l'écran porte, LUI. Le lecteur nomme
+  // donc les états qu'il a vus : c'est ce qui sépare un mot que le Drehbuch a
+  // choisi hors de la maison (« offen » là où l'écran écrit « eingereicht »)
+  // d'une ligne réellement absente du monde.
+  const vus = [...new Set(lignes.map((z) => (z.zustand && (z.zustand.label || z.zustand.code)) || null)
+    .filter(Boolean))].slice(0, 6);
+  return { gefunden: false, motif: `${lignes.length} ligne(s) au ${was}, aucune ne porte « ${soll} »`
+    + (vus.length ? ` (états vus : ${vus.join(", ")})` : "") };
 }
 
 Object.assign(LESER, {
@@ -266,15 +314,25 @@ Object.assign(LESER, {
     }), "registre des Abzüge");
   },
 
-  // LES TRAJETS (modules/fahrgemeinschaft/repository.js:111, `liste`).
+  // LES TRAJETS ET LES COVOITURAGES CONFIRMÉS. Deux registres, deux clefs :
+  // les Fahrten (`fahrgemeinschaftRepository.liste`, repository.js:111, clef
+  // `state:fahrg`) et les Fahrgemeinschaften confirmées
+  // (`fahrgemeinschaftenRepository.liste`, clef `state:fahrgn`). Le Drehbuch
+  // nomme le même écran pour les deux : le lecteur lit les deux, sinon il
+  // dirait « aucune ligne » devant un covoiturage pourtant confirmé.
   async fahrgemeinschaft(l, ctx) {
     const z = zielVon(l, ctx);
-    const fahrten = (await fahrgemeinschaftRepository.liste()).filter((f) => !z.datum || f.datum === z.datum);
+    const beide = [...(await fahrgemeinschaftRepository.liste()), ...(await fahrgemeinschaftenRepository.liste())];
+    const fahrten = beide.filter((f) => !z.datum || f.datum === z.datum);
     return zeileSuchen(fahrten, l.wert ?? l.zustand, (f) => ({
-      wert: f.uhrzeit || null,
+      wert: f.uhrzeit || f.abfahrt || null,
       zustand: { code: f.status || "offen", label: f.status || "offen" },
-      felder: { baustelle: f.baustelle, uhrzeit: f.uhrzeit, fahrer: f.fahrer, fahrerName: f.fahrerName,
-        kennzeichen: f.kennzeichen, treffpunkt: f.treffpunkt, mitfahrer: (f.mitfahrer || []).join(" "),
+      felder: { baustelle: f.baustelle, uhrzeit: f.uhrzeit || f.abfahrt,
+        // Les deux registres ne nomment pas les gens pareil : une chaîne dans
+        // les Fahrten, un objet { maId, name } dans les FG confirmées.
+        fahrer: (f.fahrer && f.fahrer.name) || f.fahrerName || f.fahrer || null,
+        kennzeichen: f.kennzeichen, treffpunkt: f.treffpunkt,
+        mitfahrer: (f.mitfahrer || []).map((m) => (m && m.name) || m).join(" "),
         datum: f.datum, status: f.status },
     }), "tableau des Fahrgemeinschaften");
   },
@@ -335,10 +393,11 @@ LESER.cloche = LESER.lage;
 //  Jamais un alias entre deux écrans qui montrent deux choses : ce serait
 //  répondre à côté de la question du geste.
 export const SCHIRM_ALIAS = Object.freeze({
-  // La vue « Anträge » du Mitarbeiter et de la Dispo : le Vorschuss et son statut.
-  antr: "vorschuss",
-  "ma:antr": "vorschuss",
-  "ma-tab:antr": "vorschuss",
+  // La vue « Anträge » n'est plus un alias du Vorschuss : elle a son lecteur,
+  // qui lit les DEUX registres de la maison (voir `LESER.antr`).
+  // La journée du Mitarbeiter : son onglet et sa vue portent le même écran.
+  "ma-tab:heute": "heute",
+  "ma:heute": "heute",
   // Le Lohn-Monat, écrit avec et sans trait d'union.
   lohnmonat: "lohn-monat",
   // Le plan du Mitarbeiter : son onglet, sa carte de Schicht et son statut.

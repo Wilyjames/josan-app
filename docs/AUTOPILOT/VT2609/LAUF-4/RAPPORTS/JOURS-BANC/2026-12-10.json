@@ -1,0 +1,612 @@
+{
+  "tag": "2026-12-10",
+  "kopf": "77c7f4acf",
+  "gemessenAm": "2026-12-10T22:59:00.000Z",
+  "herkunft": "SCHNAPPSCHUSS-BANC-2026-12-09.json",
+  "joubar": {
+    "gesamt": 125,
+    "spielbar": 105,
+    "ausgeschlossen": 2,
+    "fehlerhaft": 18,
+    "ordnung": 0
+  },
+  "gespielt": 105,
+  "summe": {
+    "FAIL": 36,
+    "MONDE": 13,
+    "FEHLER": 27,
+    "PASS": 28,
+    "NICHT_SPIELBAR": 1
+  },
+  "dauer": {
+    "aufbau_ms": 79,
+    "gesten_ms": 11173,
+    "gesamt_ms": 11252
+  },
+  "klassen": {
+    "FAIL": 36,
+    "MONDE": 13,
+    "FEHLER": 27,
+    "NICHT_SPIELBAR": 1
+  },
+  "ecarts": [
+    {
+      "id": "2026-12-10|projektmanager|projekt-zeitraum-verlaengern|B03#woche3",
+      "tor": "projekteRepository.aendern",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Projekt nicht gefunden"
+    },
+    {
+      "id": "2026-12-10|einsatzleiter|letzte-schicht-setzen|B03-abbau#woche3",
+      "tor": "planungRepository.writeWeek",
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "Schicht setzen : eingabe.maId absent du geste (forme V3 brute ? le joueur attend maId)"
+    },
+    {
+      "id": "2026-12-10|einsatzleiter|zeile-hinzufuegen|B03-abbau-M10#stoerung",
+      "tor": "planungRepository.writeWeek",
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "Schicht setzen : eingabe.maId absent du geste (forme V3 brute ? le joueur attend maId)"
+    },
+    {
+      "id": "2026-12-10|mitarbeiter|glocke-lesen|neue-schicht-B03-M10#stoerung",
+      "tor": null,
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "la semaine 07.12-13.12.26 n'existe pas au plan"
+    },
+    {
+      "id": "2026-12-10|mitarbeiter|schicht-bestaetigen|B03-abbau-M08#woche3",
+      "tor": "bestaetigungRepository.antwort",
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "la semaine 07.12-13.12.26 n'existe pas au plan"
+    },
+    {
+      "id": "2026-12-10|mitarbeiter|schicht-bestaetigen|B03-abbau-M11#woche3",
+      "tor": "bestaetigungRepository.antwort",
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "la semaine 07.12-13.12.26 n'existe pas au plan"
+    },
+    {
+      "id": "2026-12-10|fahrgemeinschaft|fg-bestaetigen|B03-restabbau#woche3",
+      "tor": "fahrgemeinschaftenRepository.bestaetigen",
+      "verdict": "FEHLER",
+      "klasse": null,
+      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « ma:profil » ; aucun lecteur au banc pour l'écran « ma:profil » ; aucun lecteur au banc pour l'écran « fzfahrten »"
+    },
+    {
+      "id": "2026-12-10|mitarbeiter|fg-ich-komme|B03-M08#woche3",
+      "tor": "fahrgemeinschaftenRepository.empfangBestaetigen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Cannot destructure property 'maId' of 'undefined' as it is undefined."
+    },
+    {
+      "id": "2026-12-10|mitarbeiter|schicht-ablehnen|B03-abbau-M10#stoerung",
+      "tor": "bestaetigungRepository.antwort",
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "la semaine 07.12-13.12.26 n'existe pas au plan"
+    },
+    {
+      "id": "2026-12-10|einsatzleiter|glocke-ablehnung|M10-B03#stoerung",
+      "tor": null,
+      "verdict": "FEHLER",
+      "klasse": null,
+      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « lage › lage »"
+    },
+    {
+      "id": "2026-12-10|einsatzleiter|zeile-entfernen-ohne-grund|B03-abbau-M10#stoerung",
+      "tor": "bestaetigungRepository.zeileEntfernt",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "l'oracle attend « refus », le banc obtient « ok »"
+    },
+    {
+      "id": "2026-12-10|einsatzleiter|zeile-entfernen|B03-abbau-M10#stoerung",
+      "tor": "bestaetigungRepository.zeileEntfernt",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "contrôle(s) en échec : MISSING REASON (sans « grund », l'écriture passe)"
+    },
+    {
+      "id": "2026-12-10|einsatzleiter|wochenplan-lesen|B03-abbau#stoerung",
+      "tor": null,
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "aucun maId dans le geste : le monde ne peut pas etre interroge ; aucun maId dans le geste : le monde ne peut pas etre interroge"
+    },
+    {
+      "id": "2026-12-10|material|ausgabe-funk-abbau|B03-M11#woche3",
+      "tor": "materialRepository.bewegungBuchen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Empfänger ist auf dieser Baustelle nicht eingeplant — ein Grund ist Pflicht"
+    },
+    {
+      "id": "2026-12-10|einsatzleiter|cockpit-lesen|heute#woche3",
+      "tor": null,
+      "verdict": "FEHLER",
+      "klasse": null,
+      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « cockpit » ; aucun lecteur au banc pour l'écran « koord »"
+    },
+    {
+      "id": "2026-12-10|fuhrpark|tuev-radar|dezember#woche3",
+      "tor": null,
+      "verdict": "FEHLER",
+      "klasse": null,
+      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « fzwartung » ; aucun lecteur au banc pour l'écran « fzwartung »"
+    },
+    {
+      "id": "2026-12-10|gf|ziele-dezember|2026-12#woche3",
+      "tor": "koordinationRepository.zielSpeichern",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "relecture en échec : todos (0 ligne(s) au boîte « zu erledigen », aucune ne porte « Ziel offen »)"
+    },
+    {
+      "id": "2026-12-10|gf|ziel-dezember|B08#woche3",
+      "tor": "koordinationRepository.zielSpeichern",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "relecture en échec : todos (0 ligne(s) au boîte « zu erledigen », aucune ne porte « Ziel offen »)"
+    },
+    {
+      "id": "2026-12-10|gf|ziel-dezember|M16#woche3",
+      "tor": "koordinationRepository.zielSpeichern",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "relecture en échec : todos (0 ligne(s) au boîte « zu erledigen », aucune ne porte « Ziel offen »)"
+    },
+    {
+      "id": "2026-12-10|kraftstoff|leitstand-lesen|morgen#woche3",
+      "tor": null,
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "0 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « aucune retenue nouvelle » ; 0 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « 0 offen »"
+    },
+    {
+      "id": "2026-12-10|lohn|buero-kalender-lesen|2026-12#woche3",
+      "tor": null,
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "undefined n'a pas de ligne au Lohn-Monat 2026-12"
+    },
+    {
+      "id": "2026-12-10|lnb|ln-postfach-lesen|B03#woche3",
+      "tor": null,
+      "verdict": "FEHLER",
+      "klasse": null,
+      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « ln »"
+    },
+    {
+      "id": "2026-12-10|verwaltung|radar-dokumente|dezember#woche3",
+      "tor": null,
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "aucun maId dans le geste : le monde ne peut pas etre interroge"
+    },
+    {
+      "id": "2026-12-10|teamleiter|onboarding-aufgaben|M16#woche3",
+      "tor": "koordinationRepository.todoSpeichern",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "contrôle(s) en échec : NOTIFICATION (aucun avis n'est parti)"
+    },
+    {
+      "id": "2026-12-10|teamleiter|onboarding-aufgabe|M16-lohn#woche3",
+      "tor": "koordinationRepository.todoSpeichern",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "contrôle(s) en échec : NOTIFICATION (aucun avis n'est parti)"
+    },
+    {
+      "id": "2026-12-10|teamleiter|onboarding-aufgabe|M16-einsatz#woche3",
+      "tor": "koordinationRepository.todoSpeichern",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "contrôle(s) en échec : NOTIFICATION (aucun avis n'est parti)"
+    },
+    {
+      "id": "2026-12-10|teamleiter|onboarding-aufgabe|KA-VT2603#woche3",
+      "tor": "koordinationRepository.todoSpeichern",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "contrôle(s) en échec : NOTIFICATION (aucun avis n'est parti)"
+    },
+    {
+      "id": "2026-12-10|projektmanager|kunde-lesen|FSG-Suedwest#woche3",
+      "tor": null,
+      "verdict": "FEHLER",
+      "klasse": null,
+      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « stamm › kunden » ; aucun lecteur au banc pour l'écran « stamm › kunden » ; aucun lecteur au banc pour l'écran « projekte »"
+    },
+    {
+      "id": "2026-12-10|projektmanager|katalog-preis|FSG-150#woche3",
+      "tor": "projekteRepository.katalogSetzen",
+      "verdict": "FEHLER",
+      "klasse": null,
+      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « projekte » ; aucun lecteur au banc pour l'écran « projekte »"
+    },
+    {
+      "id": "2026-12-10|projektmanager|katalog-preis|FSG-175#woche3",
+      "tor": "projekteRepository.katalogSetzen",
+      "verdict": "FEHLER",
+      "klasse": null,
+      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « projekte » ; aucun lecteur au banc pour l'écran « projekte »"
+    },
+    {
+      "id": "2026-12-10|projektmanager|katalog-preis|FSG-200#woche3",
+      "tor": "projekteRepository.katalogSetzen",
+      "verdict": "FEHLER",
+      "klasse": null,
+      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « projekte » ; aucun lecteur au banc pour l'écran « projekte »"
+    },
+    {
+      "id": "2026-12-10|projektmanager|projekt-anlegen|B08#woche3",
+      "tor": "projekteRepository.anlegen",
+      "verdict": "FEHLER",
+      "klasse": null,
+      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « projekte » ; aucun lecteur au banc pour l'écran « projekte » ; aucun lecteur au banc pour l'écran « projekte » ; aucun lecteur au banc pour l'écran « projekte »"
+    },
+    {
+      "id": "2026-12-10|mitarbeiter|urlaub-antrag|M02#woche3",
+      "tor": "abwesenheitTor.erfassen",
+      "verdict": "FEHLER",
+      "klasse": null,
+      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « urlaubverw »"
+    },
+    {
+      "id": "2026-12-10|projektmanager|machbarkeit-variante|B08#woche3",
+      "tor": "projekteRepository.varianteSpeichern",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Projekt nicht gefunden"
+    },
+    {
+      "id": "2026-12-10|statistiker|projekte-lesen|B08#woche3",
+      "tor": null,
+      "verdict": "FEHLER",
+      "klasse": null,
+      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « projekte » ; aucun lecteur au banc pour l'écran « rentab »"
+    },
+    {
+      "id": "2026-12-10|mitarbeiter|vorschuss-antrag|M09#woche3",
+      "tor": "sonstigeAntraegeRepository.antragStellen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "relecture en échec : antr (1 ligne(s) au écran des Anträge, aucune ne porte « 250,00 € » (états vus : beantragt)) ; antr (1 ligne(s) au écran des Anträge, aucune ne porte « pas encore genehmigt » (états vus : beantragt))"
+    },
+    {
+      "id": "2026-12-10|mitarbeiter|vorschuss-zweiter|M09#woche3",
+      "tor": "sonstigeAntraegeRepository.antragStellen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "relecture en échec : ma:antr (1 ligne(s) au écran des Anträge, aucune ne porte « un Antrag de 250,00 € » (états vus : beantragt)) ; antr (1 ligne(s) au écran des Anträge, aucune ne porte « un seul Antrag » (états vus : beantragt))"
+    },
+    {
+      "id": "2026-12-10|gf|nachtrag-nach-abschluss|M14-2026-11-30#woche3",
+      "tor": "zeitbefundRepository.abrechnungNachtragen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Ohne Person und ohne Schicht oder Tag gibt es keinen Zeitbefund"
+    },
+    {
+      "id": "2026-12-10|projektmanager|variante-annehmen-refus|B08#woche3",
+      "tor": "projekteRepository.varianteAnnehmen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "refus attendu pour « Keine Berechtigung: ein Auftrag wird nur von der Geschäftsführung unter Bedingungen angenommen (projektmanager) », obtenu « Keine Berechtigung: ein Auftrag wird nur von der Geschäftsführung unter Bedingungen angenommen (ohne Rolle) »"
+    },
+    {
+      "id": "2026-12-10|gf|variante-annehmen|B08#woche3",
+      "tor": "projekteRepository.varianteAnnehmen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Keine Berechtigung: ein Auftrag wird nur von der Geschäftsführung unter Bedingungen angenommen (ohne Rolle)"
+    },
+    {
+      "id": "2026-12-10|lohn|nachtrag-lesen|M14-2026-11#woche3",
+      "tor": null,
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "undefined n'a pas de ligne au Lohn-Monat 2026-12"
+    },
+    {
+      "id": "2026-12-10|lohn|nachtrag-versuch|M14-2026-11-30#woche3",
+      "tor": "zeitbefundRepository.abrechnungNachtragen",
+      "verdict": "FEHLER",
+      "klasse": null,
+      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « durchfuehrung › zeiterfassung »"
+    },
+    {
+      "id": "2026-12-10|teamleiter|cloche-machbarkeit|B08#woche3",
+      "tor": null,
+      "verdict": "FEHLER",
+      "klasse": null,
+      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « projekte »"
+    },
+    {
+      "id": "2026-12-10|statistiker|zuordnung-november|B03#woche3",
+      "tor": "statistikRepository.zuordnungSetzen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "relecture en échec : statzuord (0 ligne(s) au registre des Zuordnungen, aucune ne porte « inchangé ») ; lohnmonat (undefined n'a pas de ligne au Lohn-Monat 2026-11)"
+    },
+    {
+      "id": "2026-12-10|kraftstoff|kfz-kosten-versuch|KA-VT2603#woche3",
+      "tor": "fuhrparkRepository.kfzKostenSpeichern",
+      "verdict": "FEHLER",
+      "klasse": null,
+      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « fzkosten » ; aucun lecteur au banc pour l'écran « statkosten »"
+    },
+    {
+      "id": "2026-12-10|einsatzleiter|durchfuehrung-feststellen|B03-abbau#woche3",
+      "tor": "durchfuehrungRepository.setzen",
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "Durchführung : aucun Mitarbeiter désigné"
+    },
+    {
+      "id": "2026-12-10|einsatzleiter|zeiterfassung-abbau|B03-M08#woche3",
+      "tor": "zeitbefundRepository.istSetzen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Ist-Zeiten gehören zu einer Schicht — ohne Schicht gibt es keine Stunden"
+    },
+    {
+      "id": "2026-12-10|einsatzleiter|zeiterfassung-abbau|B03-M11#woche3",
+      "tor": "zeitbefundRepository.istSetzen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Ist-Zeiten gehören zu einer Schicht — ohne Schicht gibt es keine Stunden"
+    },
+    {
+      "id": "2026-12-10|lohn|lohnmonat-lesen|M10-1012#stoerung",
+      "tor": null,
+      "verdict": "FEHLER",
+      "klasse": null,
+      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « durchfuehrung › zeiterfassung »"
+    },
+    {
+      "id": "2026-12-10|mitarbeiter|rueckgabe-einreichen|B03-funk-M11#woche3",
+      "tor": "materialRepository.rueckgabeEinreichen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Foto der Rückgabe ist Pflicht"
+    },
+    {
+      "id": "2026-12-10|verwaltung|mitarbeiter-anlegen|M16#woche3",
+      "tor": "stammdaten.neuerMitarbeiterMitSpur",
+      "verdict": "FEHLER",
+      "klasse": null,
+      "zitat": "porte inconnue du Gate Sweep, et introuvable (cherché : src/lib/stammdaten.js, src/modules/stammdaten/repository.js, src/data/repositories/stammdaten.js, src/data/stammdaten.js, src/lib/stammdaten/index.js, src/lib/stammdaten.js) : stammdaten.neuerMitarbeiterMitSpur"
+    },
+    {
+      "id": "2026-12-10|verwaltung|funktionen-bestaetigen|M16#woche3",
+      "tor": "funktionenRepository.funktionenBestaetigen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Mitarbeiter wählen"
+    },
+    {
+      "id": "2026-12-10|verwaltung|aufgabe-erledigt|M16#woche3",
+      "tor": "koordinationRepository.todoStatus",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Aufgabe nicht gefunden"
+    },
+    {
+      "id": "2026-12-10|fahrgemeinschaft|fg-durchgefuehrt|B03-restabbau#woche3",
+      "tor": "fahrgemeinschaftenRepository.durchgefuehrtSetzen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Fahrgemeinschaft nicht gefunden."
+    },
+    {
+      "id": "2026-12-10|verwaltung|pflichten-deckung|M16#woche3",
+      "tor": null,
+      "verdict": "FEHLER",
+      "klasse": null,
+      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « dokumente › pflichten-deckung »"
+    },
+    {
+      "id": "2026-12-10|material|rueckgabe-entscheiden|B03-funk#woche3",
+      "tor": "materialRepository.rueckgabeEntscheiden",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Rückgabe nicht gefunden"
+    },
+    {
+      "id": "2026-12-10|material|bestand-radar|dezember#woche3",
+      "tor": null,
+      "verdict": "FEHLER",
+      "klasse": null,
+      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « material »"
+    },
+    {
+      "id": "2026-12-10|verwaltung|aufgabe-pruefen-versuch|M16#woche3",
+      "tor": "koordinationRepository.todoStatus",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "refus attendu pour « Nur wer die Aufgabe gegeben hat, kann sie prüfen », obtenu « Aufgabe nicht gefunden »"
+    },
+    {
+      "id": "2026-12-10|fuhrpark|fahrzeug-freigeben|KA-VT2603-B03#woche3",
+      "tor": "fuhrparkRepository.zuordnungPeriodeBearbeiten",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Periode nicht gefunden"
+    },
+    {
+      "id": "2026-12-10|fuhrpark|fahrten-lesen|KA-VT2603#woche3",
+      "tor": null,
+      "verdict": "FEHLER",
+      "klasse": null,
+      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « fzfahrten »"
+    },
+    {
+      "id": "2026-12-10|lohn|konditionen-setzen|M16#woche3",
+      "tor": "lohnRepository.konditionenSetzen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Mitarbeiter ist Pflicht"
+    },
+    {
+      "id": "2026-12-10|lnb|ln-anfordern|B03#woche3",
+      "tor": "lnAnfrageRepository.anfordern",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Baustellenbox fehlt"
+    },
+    {
+      "id": "2026-12-10|lohn|aufgabe-erledigt|M16#woche3",
+      "tor": "koordinationRepository.todoStatus",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Aufgabe nicht gefunden"
+    },
+    {
+      "id": "2026-12-10|qm|kontrolle-vorbereiten-versuch|B03#woche3",
+      "tor": "dokumentAblage.nachfuehren",
+      "verdict": "FEHLER",
+      "klasse": null,
+      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « postfach » ; aucun lecteur au banc pour l'écran « postfach »"
+    },
+    {
+      "id": "2026-12-10|unterkunft|auszug|U02-M08-M11#woche3",
+      "tor": "unterkunftRepository.freigeben",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Belegung nicht gefunden."
+    },
+    {
+      "id": "2026-12-10|unterkunft|zuordnung-beenden|U02-B03#woche3",
+      "tor": "unterkunftZuordnungRepository.beenden",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Zuordnung nicht gefunden."
+    },
+    {
+      "id": "2026-12-10|mitarbeiter|unterkunft-lesen|M08#woche3",
+      "tor": null,
+      "verdict": "FEHLER",
+      "klasse": null,
+      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « ma:profil »"
+    },
+    {
+      "id": "2026-12-10|statistiker|rentab-B03|B03#woche3",
+      "tor": null,
+      "verdict": "FEHLER",
+      "klasse": null,
+      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « rentab » ; aucun lecteur au banc pour l'écran « rentab » ; aucun lecteur au banc pour l'écran « rentab »"
+    },
+    {
+      "id": "2026-12-10|mitarbeiter|chat-lohn|M06#woche3",
+      "tor": "chatRepository.senden",
+      "verdict": "NICHT_SPIELBAR",
+      "klasse": null,
+      "zitat": "Chat : le geste ne nomme pas la conversation"
+    },
+    {
+      "id": "2026-12-10|gf|urlaub-entscheiden|M02#woche3",
+      "tor": "abwesenheitTor.entscheiden",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : ok: false"
+    },
+    {
+      "id": "2026-12-10|teamleiter|aufgabe-pruefen|M16-verwaltung#woche3",
+      "tor": "koordinationRepository.todoStatus",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Aufgabe nicht gefunden"
+    },
+    {
+      "id": "2026-12-10|teamleiter|aufgabe-pruefen|M16-lohn#woche3",
+      "tor": "koordinationRepository.todoStatus",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Aufgabe nicht gefunden"
+    },
+    {
+      "id": "2026-12-10|mitarbeiter|lohnabrechnung-lesen|M03#woche3",
+      "tor": null,
+      "verdict": "FEHLER",
+      "klasse": null,
+      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « loehne »"
+    },
+    {
+      "id": "2026-12-10|mitarbeiter|stunden-lesen|M12#woche3",
+      "tor": null,
+      "verdict": "FEHLER",
+      "klasse": null,
+      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « urlaubverw »"
+    },
+    {
+      "id": "2026-12-10|mitarbeiter|ln-anfrage-lesen|M11#woche3",
+      "tor": null,
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "0 ligne(s) au écran des Anträge, aucune ne porte « angefordert »"
+    },
+    {
+      "id": "2026-12-10|mitarbeiter|urlaub-lesen|M02#woche3",
+      "tor": null,
+      "verdict": "FEHLER",
+      "klasse": null,
+      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « ma:stunden »"
+    },
+    {
+      "id": "2026-12-10|master|konto-lesen|M16#woche3",
+      "tor": null,
+      "verdict": "FEHLER",
+      "klasse": null,
+      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « stamm »"
+    }
+  ],
+  "injouables": {
+    "ausgeschlossen": 2,
+    "fehlerhaft": {
+      "essai interdit sans ancre": 18,
+      "basis fautif": 18,
+      "WRONG ACTOR sans basis": 18
+    },
+    "beispiele": [
+      {
+        "id": "2026-12-10|k10-kraftstoff-refus-abweichungen-nichtkonformitaetenrepository-sofortmass#deckung",
+        "erste": "essai interdit sans ancre d'action : ni rezept.schritte ni rezept.anker"
+      },
+      {
+        "id": "2026-12-10|k10-projektmanager-refus-dateien#deckung",
+        "erste": "essai interdit sans ancre d'action : ni rezept.schritte ni rezept.anker"
+      },
+      {
+        "id": "2026-12-10|k10-fahrgemeinschaft-refus-qm-freigabe#deckung",
+        "erste": "essai interdit sans ancre d'action : ni rezept.schritte ni rezept.anker"
+      },
+      {
+        "id": "2026-12-10|k10-verwaltung-refus-kette#deckung",
+        "erste": "essai interdit sans ancre d'action : ni rezept.schritte ni rezept.anker"
+      },
+      {
+        "id": "2026-12-10|k10-mitarbeiter-refus-antr-sonstigeantraegerepository-tauschzurueck#deckung",
+        "erste": "essai interdit sans ancre d'action : ni rezept.schritte ni rezept.anker"
+      }
+    ]
+  },
+  "vergleich": {
+    "PASS": 0,
+    "A": 45,
+    "B": 0,
+    "C": 0,
+    "I": 27,
+    "M": 13,
+    "OFFEN": 40
+  }
+}
