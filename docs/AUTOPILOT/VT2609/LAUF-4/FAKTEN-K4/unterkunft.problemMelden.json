@@ -1,0 +1,116 @@
+{
+  "unterkunft.problemMelden": {
+    "objekt": "le problème d'un logement signalé par l'homme qui y dort : une ligne de Verlauf problem_gemeldet dans le domaine unterkunft, et trois cloches d'avertissement, une par profil qui peut agir (unterkunft, verwaltung, einsatzleiter)",
+    "tag": "2026-11-27",
+    "tagBeleg": "LAUF-4/drehbuch/2026-11-27.v3.json#gesten/242 (herkunft DREHBUCH-14-TAGE.json#2026-11-27/mitarbeiter/36) : « VT2609 › Profil › Meine Unterkunft › Problem melden », 20:44, profil mitarbeiter, compte p-vt2609-m03, logement VT2609-U01 Mannheim",
+    "akteur": "mitarbeiter",
+    "ansicht": "profil",
+    "schirm": "Profil › Meine Unterkunft › Problem melden",
+    "anker": "mitarbeiter-unterkunft",
+    "funktion": [
+      "BE|mitarbeiter|mitarbeiter-unterkunft"
+    ],
+    "eingabe": {
+      "unterkunftId": "l'id de VT2609-U01 Mannheim, résolu par l'écran (uh.unterkunft.id, App.jsx:19637)",
+      "text": "Camille Perrin: Die Heizung in Zimmer 2 fällt nachts aus.",
+      "akteur": "Camille Perrin",
+      "mitarbeiter": "M03",
+      "monat": "2026-11",
+      "konto": "p-vt2609-m03"
+    },
+    "recht": {
+      "art": "ohne",
+      "bereich": "unterkunft",
+      "quelle": "src/modules/unterkunft/repository.js:2040",
+      "begruendung": "LA PORTE NE LIT AUCUN DROIT, ET C'EST ASSUMÉ PAR SON SUJET : celui qui signale est l'homme qui dort dans le logement, le profil le plus étroit de la maison. Elle ne vérifie que la présence du texte. Le seul verrou est à l'écran et il n'est pas un droit mais une vue : `nurLesen` refuse le geste dans la vue Mitarbeiter d'un autre (App.jsx:19630, mot de refus MA_ANSICHT_SPERRWORT). L'acteur arrive en argument, choisi par l'appelante, qui lui passe le NOM de la personne (App.jsx:19638) et non un identifiant de compte."
+    },
+    "doppel": {
+      "ergebnis": "defaut",
+      "quelle": "src/modules/unterkunft/repository.js:2045",
+      "zaehlt": "deux appels en vol font DEUX lignes de Verlauf et SIX cloches : la boucle sur UNTERKUNFT_PROBLEM_EMPFAENGER (l.2001) appelle melde sans aucun identifiant, donc chaque avis naît neuf. Rien ne compte, rien ne compare, rien ne se remplace."
+    },
+    "idempotenz": {
+      "verhalten": "defaut : le même problème signalé deux fois est écrit deux fois. Pas de clé déterministe (contrairement à la règle 19 de la maison, suivie par exemple par nichtPlanbarGlockeId chez verwaltung), pas de fenêtre de temps, pas de comparaison de texte. Une pression répétée du bouton remplit la cloche des trois profils.",
+      "quelle": "src/modules/unterkunft/repository.js:2046"
+    },
+    "cas": {
+      "zweite": {
+        "unterkunftId": "l'id de VT2609-U02 Karlsruhe",
+        "text": "M09: Kein Schlüssel für die Haustür.",
+        "akteur": "M09"
+      },
+      "ergebnis": "ok",
+      "quelle": "src/modules/unterkunft/repository.js:2043",
+      "endzustand": "deux signalements de deux hommes sur deux logements coexistent sans se toucher : la porte n'écrit que du journal et des cloches, elle ne modifie aucun objet partagé, donc il n'y a RIEN à faire collisionner. C'est le seul des onze contrôles où l'absence de version est sans conséquence."
+    },
+    "audit": {
+      "aktion": "problem_gemeldet",
+      "domaene": "unterkunft",
+      "quelle": "src/modules/unterkunft/repository.js:2043",
+      "begruendung": "la ligne porte le domaine, l'acteur, la référence (l'id du logement, ou null) et le détail {text, haus} ; le nom du logement y est résolu depuis la liste au moment du geste, donc il reste lisible même si le logement est renommé plus tard"
+    },
+    "glocke": [
+      {
+        "an": "dispo:unterkunft",
+        "profil": "unterkunft",
+        "typ": "unterkunft_problem",
+        "prioritaet": "warnung",
+        "quelle": "src/modules/unterkunft/repository.js:2046"
+      },
+      {
+        "an": "dispo:verwaltung",
+        "profil": "verwaltung",
+        "typ": "unterkunft_problem",
+        "prioritaet": "warnung",
+        "quelle": "src/modules/unterkunft/repository.js:2046"
+      },
+      {
+        "an": "dispo:einsatzleiter",
+        "profil": "einsatzleiter",
+        "typ": "unterkunft_problem",
+        "prioritaet": "warnung",
+        "quelle": "src/modules/unterkunft/repository.js:2046"
+      }
+    ],
+    "ohne": {
+      "GOOD ACTOR": {
+        "essai": "M03 (Camille Perrin, p-vt2609-m03) signale le 27.11 à 20:44 que le chauffage de sa chambre tombe la nuit : la ligne de Verlauf porte le domaine unterkunft et le nom du logement, et les trois profils voient l'avertissement dans leur cloche, avec le lien vers la vue unterkunft (ziel view)",
+        "ergebnis": "ok"
+      },
+      "WRONG ACTOR": {
+        "essai": "W? : INJOUABLE À LA PORTE, et c'est voulu : aucun rôle n'y est lu, n'importe quel acteur passe, parce que celui qui signale est par nature le plus petit profil de la maison. Ce qui SE JOUE à l'écran est l'autre chose : un profil dispo qui ouvre la vue Mitarbeiter d'un tiers est refusé par nurLesen (App.jsx:19630) avant d'atteindre la porte, et ce refus n'est pas un droit, c'est une frontière de vue.",
+        "ergebnis": "sans objet"
+      },
+      "LIVE RIGHT REMOVED": {
+        "essai": "V? : INJOUABLE pour la même raison. Mais une mesure VOISINE a du sens et elle est donnée ici : retirer « unterkunft » à un des trois destinataires dans la Rechte-Matrix ne change RIEN à l'envoi (la liste UNTERKUNFT_PROBLEM_EMPFAENGER est écrite en clair, l.2001) : l'avis arrive chez un profil qui ne peut plus ouvrir l'écran visé par ziel.view. La maison a écrit en face de cette liste la raison de son choix (les trois ont unterkunft dans leur DISPO_ALLOW), mais rien ne RELIT cette matrice au moment d'envoyer.",
+        "ergebnis": "sans objet"
+      },
+      "CLOSED MONTH": {
+        "essai": "M0 : le geste du 27.11 porte le mois 2026-11 dans le drehbuch ; rejoué le 04.12, après la clôture de novembre du 03.12, il passe encore : la porte n'écrit ni date ni montant, et aucun verrou n'est consulté",
+        "ergebnis": "ok"
+      },
+      "MISSING REASON": {
+        "essai": "G1 : le texte EST le motif, et il est exigé. Texte vide ou blanc : la porte JETTE « Beschreibung ist Pflicht. » avant toute écriture, donc ni Verlauf ni cloche ; l'écran demande d'ailleurs le champ en obligatoire (pflicht: true, App.jsx:19633). C'est le seul refus que cette porte sache prononcer.",
+        "ergebnis": "refus",
+        "motif": "Beschreibung ist Pflicht.",
+        "quelle": "src/modules/unterkunft/repository.js:2041"
+      },
+      "STALE VERSION/CAS": {
+        "essai": "C0 : sans objet par nature, voir cas : la porte n'écrit que du journal et des cloches, il n'y a aucun objet partagé à écraser",
+        "ergebnis": "ok"
+      },
+      "NOTIFICATION": {
+        "essai": "N3 : trois avis, un par profil de la liste, et pour eux SEULS : le Mitarbeiter qui signale ne reçoit rien (il sait), les autres profils (lnb, fuhrpark, statistiker) n'ont rien dans leur cloche. Lecture par destinataire, comme le drehbuch le demande : unterkunft et einsatzleiter relisent l'avis, chacun dans sa cloche. La priorité est « warnung », pas « wichtig » : l'avis ne hurle pas, il attend d'être vu.",
+        "ergebnis": "ok"
+      },
+      "RÜCKWEG": {
+        "essai": "R? : aucun chemin de retour. Un problème signalé ne se dé-signale pas : ni la porte ni le domaine n'ont d'inverse, et les trois cloches ne se retirent pas (aucun identifiant déterministe ne permettrait de les retrouver). Ce qui existe est la SUITE du geste (traiter le problème), pas son annulation.",
+        "ergebnis": "sans objet"
+      }
+    },
+    "zweifel": "① UN PROBLÈME SANS MAISON PASSE. L'appelante passe `unterkunftId: uh ? uh.unterkunft.id : null` (App.jsx:19637) : un homme SANS logement attribué peut donc signaler un problème, et la porte l'accepte (ref null, titre « Unterkunft-Problem » sans nom, détail haus null). Les trois profils reçoivent un avertissement qui ne dit pas de quelle maison il parle. La porte pourrait exiger l'id comme elle exige le texte ; elle ne le fait pas, et je ne le corrige pas. ② Un id INCONNU passe de la même façon : la recherche dans la liste rend undefined, et la porte continue (l.2042). ③ Le drehbuch cite torOrt unterkunft/repository.js:2043 : la fonction commence à la l.2040, donc dans la fenêtre ±3, mais la l.2043 est exactement la ligne du journal. En revanche son aufruf App.jsx:19606 est hors fenêtre : le geste de l'écran est à la l.19629 et l'appel à la l.19637. ④ Son histoire au Gate Sweep : la porte N'Y EST PAS (torImSweep false dans le drehbuch, et aucune des trois graphies n'apparaît dans src/diagnose/gate-sweep.json), alors qu'elle est, des trois portes de ce lot, la seule qui soit un vrai export de repository avec son domaine au journal. Son nom signé unterkunft.problemMelden diffère du nom du code (unterkunftProblemMelden) : c'est le seul écart entre les deux, et il explique pourquoi un balayage par nom la manquait. ⑤ Comme pour les deux autres portes, j'emploie ergebnis « defaut » quand le contrôle échoue, faute d'un mot du gabarit qui dise « la porte passe, et c'est le défaut ».",
+    "wache": "unterkunft",
+    "akteur_konto": "p-vt2609-m03",
+    "stand": "Fragment d'origine. LA TABLE FONDUE FAIT FOI (kontrollen.mjs sur v2-socle 076723b45) : la coordination y a normalise ergebnis « defaut » et « sans objet » en « ok » (son generateur ne lit machinalement que « refus », le reste est documentaire), et les controles qui passent EN ETANT le defaut sont portes au registre en stand ROT avec mes essais au mot. Mes textes (zaehlt, verhalten, endzustand) et mes zweifel portent la verite inchangee."
+  }
+}

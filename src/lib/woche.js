@@ -1,5 +1,5 @@
 import { clean, gleicherName, namensSchluessel, isX, splitUhrzeit, parseHM, slug } from "./format.js";
-import { revDate, dayDate, isoDay } from "./dates.js";
+import { revDate, dayDate, isoDay, berlinTag, berlinTagPlus } from "./dates.js";
 import { netMinutes, statusWirkung, maByName, isSakraFn } from "./lohn.js";
 import { psaFor, safeFor } from "./psa.js";
 // F1 (28.09.2026) : l'identité d'une Schicht, et update 15 : les Box d'un ATWS.
@@ -988,9 +988,21 @@ export function einsaetzeImZeitraum(data,name,von,bis){
     .map(x=>({weekTag:x.weekTag||x.tagLabel||"",baustelle:x.baustelle,datum:isoDay(x._d),
       bestaetigt:bestaetigungsStand(x)}));
 }
-export function weekIndexForDate(data,date){const t=date.getTime();
-  return data.weeks.findIndex(w=>{const m=revDate(w.monday);if(!m)return false;
-    return t>=m.getTime()&&t<m.getTime()+7*86400000;});}
+// 12.10.2026, LAUF 4 (relevé du lot K12 sur le rouge S29) — LA SEMAINE SE
+// COMPTE EN JOURS DE BERLIN, PAS EN MILLISECONDES DEPUIS MINUIT UTC.
+// L'ancienne écriture comparait l'INSTANT présent à `revDate(monday)`, qui
+// vaut minuit UTC, soit 01:00 ou 02:00 à Berlin. Entre minuit et cette
+// heure-là, l'instant présent tombait AVANT le lundi de sa propre semaine :
+// mesuré à 00:47 le 12.10, la fonction rendait -1 et le portail du
+// Mitarbeiter ne trouvait plus la semaine du jour (App.jsx l.13432). Le
+// défaut ne se voyait pas de jour, et c'est pour cela qu'il a vécu.
+// On compare donc ce qui se compare : le jour de Berlin d'aujourd'hui, et les
+// sept jours de Berlin de la semaine. Le fuseau du lecteur n'entre pas, comme
+// l'exige l'étalon n°252 ; les sept jours tiennent la nuit de bascule, parce
+// que l'arithmétique se fait sur la DATE et non sur une durée.
+export function weekIndexForDate(data,date){const heute=berlinTag(date);if(!heute)return -1;
+  return data.weeks.findIndex(w=>{const montag=berlinTag(w&&w.monday);if(!montag)return false;
+    return heute>=montag&&heute<=berlinTagPlus(montag,6);});}
 export function sakraOf(week,bi,d,sd,eins){
   const list=(eins||weekEinsaetze(week)).filter(x=>x.block===bi&&x.tag===d&&(isSakraFn(x.funktion)||isSakraFn(x.zweitfunktion)));
   if(!list.length)return null;const s=list[0];

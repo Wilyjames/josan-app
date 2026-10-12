@@ -178,6 +178,9 @@ export function gestenLesen(dir) {
       if (alt && String(alt.zeit || "") > String(o.zeit || "")) continue;
       nachId.set(o.id, {
         id: o.id, tag: o.tag, zeit: o.zeit || "", profil: o.profil_geste || o.profil, statut: o.statut,
+        // Le motif que la RECETTE a écrit. On ne l'écrase jamais : c'est lui
+        // qui dit pourquoi la mesure n'a pas pu se faire (Wortlaut 541, M6).
+        grund: String(o.grund || ""),
         text: String(o.text || ""),
         // Les ancres que la recette a NOMMÉES en rendant son verdict.
         be: Array.isArray(o.be) ? o.be.filter(Boolean).map(String) : [],
@@ -199,6 +202,44 @@ function orakelVon(geste) {
 }
 
 const JA_NEIN = (treffer) => (treffer ? "erwartet" : "nicht genannt");
+
+// ------------------------------------------------------------
+//  WORTLAUT 541 (12.10.2026, audit M6 du LAUF 4) — « L'APP A RÉPONDU FAUX »
+//  N'EST PAS « JE N'AI PAS PU DEMANDER ».
+//
+//  Mesuré sur les quinze rouges de ce registre : HUIT ne sont pas des réponses
+//  fausses de l'application. Ce sont des recettes qui ont rendu BLOCKED parce
+//  que leur précondition n'était pas là — « aucune ligne U310 en Praesenz
+//  offen dans la semaine affichée », « aucune pièce figée dans l'Akte de
+//  VT2609-B01 ». La question n'a jamais été posée à l'app ; la compter comme
+//  une réponse fausse accuse l'app de ce que le monde n'a pas semé, et cache
+//  les sept rouges qui, eux, sont vrais.
+//
+//  BLOCKED devient donc un QUATRIÈME état, à côté de PASS, FAIL et « nicht
+//  gespielt », et sort du compte du jouable comme la clause 500 le fait pour
+//  le staging. Le motif reste celui que la recette a écrit, jamais réécrit
+//  ici. Un BLOCKED SANS motif reste un rouge : une mesure qui ne dit pas
+//  pourquoi elle n'a pas pu se faire ne prouve rien.
+//
+//  Un geste PASS l'emporte toujours (la fonction a bien répondu une fois), et
+//  un seul vrai FAIL suffit à rougir : on ne gagne pas un état doux parce que
+//  les autres gestes étaient bloqués.
+// ------------------------------------------------------------
+export const BLOCKED_RESULT = "BLOCKED";
+export const istBlockiert = (g) => g && g.statut === "BLOCKED";
+/** Le motif de la recette, pour une ligne que personne n'a pu mesurer. */
+export const blockMotiv = (treffer) => {
+  const mit = treffer.find((g) => istBlockiert(g) && String(g.grund || "").trim());
+  return mit ? kurz(mit.grund, 200) : "";
+};
+
+/** Le verdict d'une ligne, la même règle pour les deux sources du registre. */
+export function urteilVon(treffer) {
+  if (!treffer.length) return "nicht gespielt";
+  if (treffer.some((g) => g.statut === "PASS")) return "PASS";
+  if (treffer.every(istBlockiert)) return blockMotiv(treffer) ? BLOCKED_RESULT : "FAIL";
+  return "FAIL";
+}
 
 /** UNE LIGNE PAR FONCTION : le registre pèse dans le build (l'écran
  *  l'importe statiquement) et doit rester lisible dans un diff. */
@@ -271,7 +312,7 @@ function zeileVon(fiche) {
   const treffer = nachAnker.length ? nachAnker : pool.filter((g) => kw.some((w) => g.suchtext.includes(w)));
   const kanal = nachAnker.length ? "anker" : (treffer.length ? "wort" : "");
   const bestanden = treffer.filter((g) => g.statut === "PASS");
-  const result = bestanden.length ? "PASS" : (treffer.length ? "FAIL" : "nicht gespielt");
+  const result = urteilVon(treffer);
   const zeuge = bestanden[0] || treffer[0] || null;
   const etappen = fiche.felder["Étapes"] || fiche.felder["Etapes"] || "";
   return {
@@ -293,6 +334,8 @@ function zeileVon(fiche) {
     verlauf: JA_NEIN(/(verlauf|trace|logereignis|aktion_label|journal)/i.test(fiche.rumpf)),
     orakel: orakelVon(zeuge),
     result,
+    // Wortlaut 541 : pourquoi la mesure n'a pas pu se faire, dans les mots de la recette.
+    ...(result === BLOCKED_RESULT ? { blockiert: { motif: blockMotiv(treffer) } } : {}),
     // Ce qui permet de relire le rapprochement au lieu de le croire.
     anker: fiche.anker,
     // Par quel canal cette ligne tient sa couleur : « anker » quand la recette
@@ -359,7 +402,8 @@ function zeilenAusZweiterQuelle(reg) {
         notification: "nicht gemessen",
         verlauf: "nicht gemessen",
         orakel: orakelVon(bestanden[0] || nachAnker[0] || null),
-        result: bestanden.length ? "PASS" : (nachAnker.length ? "FAIL" : "nicht gespielt"),
+        result: urteilVon(nachAnker),
+        ...(urteilVon(nachAnker) === BLOCKED_RESULT ? { blockiert: { motif: blockMotiv(nachAnker) } } : {}),
         anker: r.id,
         kanal: nachAnker.length ? "anker" : "",
         schluessel: [],
@@ -443,6 +487,8 @@ const SUMME = {
   pass: ZEILEN.filter((z) => z.result === "PASS").length,
   fail: ZEILEN.filter((z) => z.result === "FAIL").length,
   nichtGespielt: ZEILEN.filter((z) => z.result === "nicht gespielt").length,
+  // Wortlaut 541 : les mesures que personne n'a pu faire, hors du jouable.
+  blockiert: ZEILEN.filter((z) => z.result === BLOCKED_RESULT).length,
   ausgelassen: ZEILEN.filter((z) => z.result === AUSGELASSEN_RESULT).length,
   brauchtStaging: ZEILEN.filter((z) => z.result === STAGING_RESULT).length,
   gesten: GESTEN.length,
@@ -458,7 +504,7 @@ SUMME.quote = SUMME.funktionen ? Math.round((SUMME.pass / SUMME.funktionen) * 10
 SUMME.beruehrt = SUMME.funktionen ? Math.round(((SUMME.pass + SUMME.fail) / SUMME.funktionen) * 1000) / 10 : 0;
 // Wortlaut 497 : le taux du JOUABLE (les laissées hors du dénominateur), arrondi vers le bas.
 // Wortlaut 500 : le jouable EN LOCAL ôte aussi les recettes qui ont besoin des semis du staging.
-SUMME.spielbar = SUMME.funktionen - SUMME.ausgelassen - SUMME.brauchtStaging;
+SUMME.spielbar = SUMME.funktionen - SUMME.ausgelassen - SUMME.brauchtStaging - SUMME.blockiert;
 SUMME.quoteSpielbar = SUMME.spielbar ? Math.floor((SUMME.pass / SUMME.spielbar) * 1000) / 10 : 0;
 
 // ------------------------------------------------------------
@@ -599,7 +645,7 @@ describe("SEITEN-ABDECKUNG · ce que Result vaut", () => {
   });
 
   it("le taux est rendu tel qu'il est, jamais arrondi vers le haut", () => {
-    expect(SUMME.pass + SUMME.fail + SUMME.nichtGespielt + SUMME.ausgelassen + SUMME.brauchtStaging).toBe(SUMME.funktionen);
+    expect(SUMME.pass + SUMME.fail + SUMME.nichtGespielt + SUMME.ausgelassen + SUMME.brauchtStaging + SUMME.blockiert).toBe(SUMME.funktionen);
     expect(SUMME.quote).toBeGreaterThan(0);
     expect(SUMME.quote).toBeLessThanOrEqual(100);
     expect(SUMME.quoteSpielbar).toBeLessThanOrEqual(100);
@@ -618,6 +664,39 @@ describe("SEITEN-ABDECKUNG · ce que Result vaut", () => {
     for (const z of ZEILEN.filter((x) => x.result === AUSGELASSEN_RESULT)) {
       expect(z.ausgelassen && z.ausgelassen.klausel).toBe("497");
       expect(String(z.ausgelassen.motif || "").length).toBeGreaterThan(10);
+    }
+  });
+
+  it("GARDE 541 — un BLOCKED motivé n'est pas un rouge de l'app ; sans motif, il reste rouge", () => {
+    // ① La règle, sur des témoins écrits ici : ce que chaque mélange doit rendre.
+    const g = (statut, grund = "") => ({ statut, grund });
+    expect(urteilVon([])).toBe("nicht gespielt");
+    expect(urteilVon([g("PASS")])).toBe("PASS");
+    expect(urteilVon([g("FAIL", "la liste affiche 3 au lieu de 4")])).toBe("FAIL");
+    expect(urteilVon([g("BLOCKED", "aucune ligne U310 en Praesenz offen")]), "la question n'a pas été posée").toBe(BLOCKED_RESULT);
+    expect(urteilVon([g("BLOCKED", "")]), "un BLOCKED sans motif ne prouve rien : il reste rouge").toBe("FAIL");
+    expect(urteilVon([g("BLOCKED", "x"), g("BLOCKED", "")]), "un seul motif suffit à expliquer la famille").toBe(BLOCKED_RESULT);
+    expect(urteilVon([g("BLOCKED", "x"), g("FAIL", "y")]), "un vrai rouge ne se cache pas derrière un bloqué").toBe("FAIL");
+    expect(urteilVon([g("BLOCKED", "x"), g("PASS")]), "un PASS l'emporte : la fonction a répondu une fois").toBe("PASS");
+
+    // ② Le registre : chaque ligne bloquée porte le motif de SA recette, jamais réécrit.
+    const bloquees = ZEILEN.filter((z) => z.result === BLOCKED_RESULT);
+    expect(bloquees.length, "le témoin de mesure : l'audit M6 en a relevé huit").toBeGreaterThan(0);
+    for (const z of bloquees) {
+      expect(z.blockiert && String(z.blockiert.motif || "").length,
+        `${z.anker} se dit bloquée sans dire pourquoi`).toBeGreaterThan(10);
+      expect(z.gesten, `${z.anker} se dit bloquée sans un geste`).toBeGreaterThan(0);
+    }
+
+    // ③ Le compte : elles sortent du jouable, comme les clauses 497 et 500.
+    expect(SUMME.blockiert).toBe(bloquees.length);
+    expect(SUMME.spielbar).toBe(SUMME.funktionen - SUMME.ausgelassen - SUMME.brauchtStaging - SUMME.blockiert);
+    expect(SUMME.fail, "les rouges qui restent sont de vraies réponses fausses").toBeLessThan(15);
+
+    // ④ Et aucune ligne bloquée n'est en même temps laissée ou « braucht Staging ».
+    for (const z of bloquees) {
+      expect(AUSGELASSEN_JE_ANKER.has(z.anker), `${z.anker} ne peut pas être laissée ET bloquée`).toBe(false);
+      expect(STAGING_JE_ANKER.has(z.anker), `${z.anker} ne peut pas être « braucht Staging » ET bloquée`).toBe(false);
     }
   });
 

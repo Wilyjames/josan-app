@@ -69,7 +69,7 @@
       "herkunft": "K7 stoerung S10",
       "modul": "rechte",
       "tor": "stammdaten.rechtUmschalten",
-      "torOrt": "src/legacy/App.jsx:18004",
+      "torOrt": "src/legacy/App.jsx:18009",
       "eingabe": {
         "bereich": "Kraftstoff",
         "rolle": "Kraftstoff",
@@ -139,7 +139,20 @@
           "verlauf"
         ]
       },
-      "text": "Le Master décoche le Kraftstoff dans le domaine « Kraftstoff » pendant que sa session est ouverte"
+      "text": "Le Master décoche le Kraftstoff dans le domaine « Kraftstoff » pendant que sa session est ouverte",
+      "rezept": {
+        "familie": "schreibrecht-entziehen",
+        "schirm": "stamm",
+        "schritte": [
+          {
+            "klick": "master-schreibrecht-case"
+          }
+        ],
+        "quelle": "fiche BE|master|master-schreibrecht-case · H2|master|master-schreibrecht-case de src/diagnose/seiten-abdeckung.json ; ecran : la vue que le titre de la fiche nomme",
+        "ankerVorschlag": [
+          "master-schreibrecht-case"
+        ]
+      }
     },
     {
       "id": "2026-12-05|kraftstoff|glocke-entzogen|kraftstoff#stoerung",
@@ -210,7 +223,7 @@
       "herkunft": "K7 stoerung S10",
       "modul": "kraftstoff",
       "tor": "kraftstoffRepository.chatSenden",
-      "torOrt": "src/modules/kraftstoff/repository.js:2538",
+      "torOrt": "src/modules/kraftstoff/repository.js:2562",
       "eingabe": {
         "transaktion": "Anfrage nr 15 (M12, 300 €, freigegeben 04.12)",
         "text": "Bitte den Tankbeleg von gestern hochladen."
@@ -260,7 +273,13 @@
           "verlauf"
         ]
       },
-      "text": "Sans recharger, le Kraftstoff écrit à M12 sur sa transaction : refus de la porte"
+      "text": "Sans recharger, le Kraftstoff écrit à M12 sur sa transaction : refus de la porte",
+      "rezept": {
+        "familie": "chat-refus",
+        "anker": [
+          "kraftstoff.beleg"
+        ]
+      }
     },
     {
       "id": "2026-12-05|master|verlauf-lesen|recht-kraftstoff#stoerung",
@@ -336,7 +355,7 @@
       "herkunft": "K7 stoerung S10",
       "modul": "rechte",
       "tor": "stammdaten.rechteStandard",
-      "torOrt": "src/legacy/App.jsx:18007",
+      "torOrt": "src/legacy/App.jsx:18012",
       "eingabe": {
         "bereich": "Kraftstoff",
         "geste": "Standard"
@@ -391,7 +410,20 @@
           "verlauf"
         ]
       },
-      "text": "Rückweg : le Master remet le domaine au standard"
+      "text": "Rückweg : le Master remet le domaine au standard",
+      "rezept": {
+        "familie": "schreibrecht-standard",
+        "schirm": "stamm",
+        "schritte": [
+          {
+            "klick": "master-schreibrecht-standard"
+          }
+        ],
+        "quelle": "fiche BE|master|master-schreibrecht-standard · H2|master|master-schreibrecht-standard de src/diagnose/seiten-abdeckung.json ; ecran : la vue que le titre de la fiche nomme",
+        "ankerVorschlag": [
+          "master-schreibrecht-standard"
+        ]
+      }
     },
     {
       "id": "2026-12-05|kraftstoff|glocke-erhalten|kraftstoff#stoerung",
@@ -461,7 +493,7 @@
       "herkunft": "K7 stoerung S10",
       "modul": "kraftstoff",
       "tor": "kraftstoffRepository.chatSenden",
-      "torOrt": "src/modules/kraftstoff/repository.js:2538",
+      "torOrt": "src/modules/kraftstoff/repository.js:2562",
       "eingabe": {
         "transaktion": "Anfrage nr 15 (M12, 300 €, freigegeben 04.12)",
         "text": "Bitte den Tankbeleg von gestern hochladen."
@@ -484,7 +516,8 @@
           "profil": "mitarbeiter",
           "schirm": "ma:antr",
           "anker": "mitarbeiter-kraftstoff-beleg",
-          "wert": "Bitte den Tankbeleg von gestern hochladen."
+          "wert": "Bitte den Tankbeleg von gestern hochladen.",
+          "konto": "p-vt2609-m12"
         },
         {
           "profil": "kraftstoff",
@@ -508,7 +541,8 @@
         "spielbar": true
       },
       "ecran": {
-        "spielbar": true
+        "spielbar": false,
+        "motif": "aucune ancre dans src/modules/kraftstoff/components/TransaktionsChat.jsx, et l inventaire ne nomme aucune commande de chat sous le profil kraftstoff"
       },
       "stoerung": {
         "id": "S10",

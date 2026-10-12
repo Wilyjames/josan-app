@@ -1,0 +1,484 @@
+{
+ "profil": "projektmanager",
+ "drole": "projektmanager",
+ "erzeugt": "2026-10-11T23:32:47.507Z",
+ "remarque": "Propositions hors drehbuch/ : reprise directe par les lots de jours. Renommer id/tag/quelle au moment de l'incorporation dans un fichier de jour, pour éviter tout doublon avec drehbuch/.",
+ "propositions": [
+  {
+   "id": "2026-11-29|k10-projektmanager-type-projektmanager-tag-couverture-nachtrage-4-fo#deckung",
+   "tag": "2026-11-29",
+   "uhr": "2026-11-29T11:24",
+   "akteur": {
+    "profil": "projektmanager",
+    "konto": "p-rolle-projektmanager"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#projektmanager/aufgaben/projektmanager:tag:couverture-nachtrage-4-fonction-s-de-l-app-j",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "rezept": {
+    "familie": "projektmanager-projektmanager-tag-couverture-nachtrage-4-fo",
+    "anker": [
+     "Seitenabdeckung:pm-nachtrag-candidat"
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "projektmanager",
+     "schirm": "lage",
+     "anker": "lage"
+    }
+   ],
+   "deckt": [
+    "lien:DREHBUCH-14-TAGE.json#2026-11-26/projektmanager/0",
+    "ansicht:lage",
+    "funktion:projektmanager-tag-couverture-nachtrage-4-fo"
+   ],
+   "kontrollen": [],
+   "text": "Projektmanager, tâche type (tag) : Couverture · Nachträge : 4 fonction(s) de l'app jouées PAR LEUR ANCRE — « Als Nachtrag erfassen » (le candidat détecté par la machine) [pm-nachtrag-candidat] ; Faire avancer le cir"
+  },
+  {
+   "id": "2026-11-30|k10-projektmanager-type-projektmanager-tag-couverture-schwarzes-bret#deckung",
+   "tag": "2026-11-30",
+   "uhr": "2026-11-30T11:30",
+   "akteur": {
+    "profil": "projektmanager",
+    "konto": "p-rolle-projektmanager"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#projektmanager/aufgaben/projektmanager:tag:couverture-schwarzes-brett-2-fonction-s-de-l",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "rezept": {
+    "familie": "projektmanager-projektmanager-tag-couverture-schwarzes-bret",
+    "anker": [
+     "Seitenabdeckung:pm-aushang-veroeffentlichen"
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "projektmanager",
+     "schirm": "lage",
+     "anker": "lage"
+    }
+   ],
+   "deckt": [
+    "lien:DREHBUCH-14-TAGE.json#2026-11-26/projektmanager/1",
+    "ansicht:lage",
+    "funktion:projektmanager-tag-couverture-schwarzes-bret"
+   ],
+   "kontrollen": [],
+   "text": "Projektmanager, tâche type (tag) : Couverture · Schwarzes Brett : 2 fonction(s) de l'app jouées PAR LEUR ANCRE — Veröffentlichen (publier un Aushang) [pm-aushang-veroeffentlichen] ; Ändern / Löschen / Lesung zurückn"
+  },
+  {
+   "id": "2026-12-01|k10-projektmanager-type-projektmanager-tag-couverture-projekte-5-fon#deckung",
+   "tag": "2026-12-01",
+   "uhr": "2026-12-01T11:36",
+   "akteur": {
+    "profil": "projektmanager",
+    "konto": "p-rolle-projektmanager"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#projektmanager/aufgaben/projektmanager:tag:couverture-projekte-5-fonction-s-de-l-app-jo",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "rezept": {
+    "familie": "projektmanager-projektmanager-tag-couverture-projekte-5-fon",
+    "anker": [
+     "Seitenabdeckung:pm-projekt-anlegen"
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "projektmanager",
+     "schirm": "plan",
+     "anker": "plan"
+    }
+   ],
+   "deckt": [
+    "lien:DREHBUCH-14-TAGE.json#2026-11-27/projektmanager/1",
+    "ansicht:plan",
+    "funktion:projektmanager-tag-couverture-projekte-5-fon"
+   ],
+   "kontrollen": [],
+   "text": "Projektmanager, tâche type (tag) : Couverture · Projekte : 5 fonction(s) de l'app jouées PAR LEUR ANCRE — Neues Projekt (créer une Maßnahme) [pm-projekt-anlegen] ; Baustellen übernehmen (rattacher les numéros du pla"
+  },
+  {
+   "id": "2026-12-02|k10-projektmanager-type-projektmanager-tag-couverture-machbarkeit-3-#deckung",
+   "tag": "2026-12-02",
+   "uhr": "2026-12-02T11:42",
+   "akteur": {
+    "profil": "projektmanager",
+    "konto": "p-rolle-projektmanager"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#projektmanager/aufgaben/projektmanager:tag:couverture-machbarkeit-3-fonction-s-de-l-app",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "rezept": {
+    "familie": "projektmanager-projektmanager-tag-couverture-machbarkeit-3-",
+    "anker": [
+     "src/modules/projekte/components/MachbarkeitPanel.jsx Seitenabdeckung:mb-r1"
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "projektmanager",
+     "schirm": "lage",
+     "anker": "lage"
+    }
+   ],
+   "deckt": [
+    "lien:DREHBUCH-14-TAGE.json#2026-11-28/projektmanager/1",
+    "ansicht:lage",
+    "funktion:projektmanager-tag-couverture-machbarkeit-3-"
+   ],
+   "kontrollen": [],
+   "text": "Projektmanager, tâche type (tag) : Couverture · machbarkeit : 3 fonction(s) de l'app jouées PAR LEUR ANCRE — Le tableau du §1 nomme les nuits sans couverture, et l'option A nomme ce qu'elle découvre ailleurs [mb-r1]"
+  },
+  {
+   "id": "2026-12-03|k10-projektmanager-type-projektmanager-tag-couverture-projekte-nacht#deckung",
+   "tag": "2026-12-03",
+   "uhr": "2026-12-03T11:48",
+   "akteur": {
+    "profil": "projektmanager",
+    "konto": "p-rolle-projektmanager"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#projektmanager/aufgaben/projektmanager:tag:couverture-projekte-nachtrage-1-fonction-s-d",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "rezept": {
+    "familie": "projektmanager-projektmanager-tag-couverture-projekte-nacht",
+    "anker": [
+     "Seitenabdeckung:pm-pdf-export"
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "projektmanager",
+     "schirm": "projekte",
+     "anker": "projekte"
+    }
+   ],
+   "deckt": [
+    "lien:DREHBUCH-14-TAGE.json#2026-11-29/projektmanager/0",
+    "ansicht:projekte",
+    "funktion:projektmanager-tag-couverture-projekte-nacht"
+   ],
+   "kontrollen": [],
+   "text": "Projektmanager, tâche type (tag) : Couverture · Projekte / Nachträge : 1 fonction(s) de l'app jouées PAR LEUR ANCRE — Export PDF [pm-pdf-export]"
+  },
+  {
+   "id": "2026-12-04|k10-projektmanager-type-projektmanager-tag-couverture-baustellen-pos#deckung",
+   "tag": "2026-12-04",
+   "uhr": "2026-12-04T11:54",
+   "akteur": {
+    "profil": "projektmanager",
+    "konto": "p-rolle-projektmanager"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#projektmanager/aufgaben/projektmanager:tag:couverture-baustellen-postfach-1-fonction-s-",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "rezept": {
+    "familie": "projektmanager-projektmanager-tag-couverture-baustellen-pos",
+    "anker": [
+     "Seitenabdeckung:pm-postfach-lecture"
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "projektmanager",
+     "schirm": "lage",
+     "anker": "lage"
+    }
+   ],
+   "deckt": [
+    "lien:DREHBUCH-14-TAGE.json#2026-11-30/projektmanager/0",
+    "ansicht:lage",
+    "funktion:projektmanager-tag-couverture-baustellen-pos"
+   ],
+   "kontrollen": [],
+   "text": "Projektmanager, tâche type (tag) : Couverture · Baustellen-Postfach : 1 fonction(s) de l'app jouées PAR LEUR ANCRE — Consulter (sans écrire) [pm-postfach-lecture]"
+  },
+  {
+   "id": "2026-12-05|k10-projektmanager-type-projektmanager-tag-couverture-rentabilitat-j#deckung",
+   "tag": "2026-12-05",
+   "uhr": "2026-12-05T12:00",
+   "akteur": {
+    "profil": "projektmanager",
+    "konto": "p-rolle-projektmanager"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#projektmanager/aufgaben/projektmanager:tag:couverture-rentabilitat-je-baustelle-1-fonct",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "rezept": {
+    "familie": "projektmanager-projektmanager-tag-couverture-rentabilitat-j",
+    "anker": [
+     "Seitenabdeckung:pm-rentabilitaet"
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "projektmanager",
+     "schirm": "lage",
+     "anker": "lage"
+    }
+   ],
+   "deckt": [
+    "lien:DREHBUCH-14-TAGE.json#2026-11-30/projektmanager/1",
+    "ansicht:lage",
+    "funktion:projektmanager-tag-couverture-rentabilitat-j"
+   ],
+   "kontrollen": [],
+   "text": "Projektmanager, tâche type (tag) : Couverture · Rentabilität je Baustelle : 1 fonction(s) de l'app jouées PAR LEUR ANCRE — Rentabilität je Baustelle (lecture, écran partagé avec le Statistiker) [pm-rentabilitaet]"
+  }
+ ],
+ "essaisDeRefusDejaPosesDansDrehbuch": [
+  {
+   "id": "2026-11-26|k10-projektmanager-refus-kraftstoff#deckung",
+   "tor": "kraftstoffRepository.ablehnen",
+   "motif": "Keine Berechtigung: Rolle „Projektmanager“ darf im Bereich „Kraftstoff“ nicht schreiben",
+   "fichier": "2026-11-26.deckung.json"
+  },
+  {
+   "id": "2026-11-26|k10-projektmanager-refus-verwaltung#deckung",
+   "tor": "funktionenRepository.funktionenBestaetigen",
+   "motif": "Keine Berechtigung: Rolle „Projektmanager“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
+   "fichier": "2026-11-26.deckung.json"
+  },
+  {
+   "id": "2026-11-27|k10-projektmanager-refus-lohn-abzuege#deckung",
+   "tor": "kraftstoffRepository.lohnabzugAblehnen",
+   "motif": "Keine Berechtigung: Rolle „Projektmanager“ darf im Bereich „Lohnabzüge“ nicht schreiben",
+   "fichier": "2026-11-27.deckung.json"
+  },
+  {
+   "id": "2026-11-27|k10-projektmanager-refus-abwesenheit#deckung",
+   "tor": "verwaltungRepository.einsatzFreigabeAnfordern",
+   "motif": "Keine Berechtigung: Rolle „Projektmanager“ darf im Bereich „Abwesenheiten“ nicht schreiben",
+   "fichier": "2026-11-27.deckung.json"
+  },
+  {
+   "id": "2026-11-28|k10-projektmanager-refus-dokument-archivieren#deckung",
+   "tor": "dokumentAblage.archivieren",
+   "motif": "Keine Berechtigung: Rolle „Projektmanager“ darf im Bereich „Leistungsnachweis archivieren“ nicht schreiben",
+   "fichier": "2026-11-28.deckung.json"
+  },
+  {
+   "id": "2026-11-28|k10-projektmanager-refus-einsatz-freigabe#deckung",
+   "tor": "verwaltungRepository.einsatzFreigabeEntscheiden",
+   "motif": "Keine Berechtigung: Rolle „Projektmanager“ darf im Bereich „Einsatz-Freigabe zurücknehmen“ nicht schreiben",
+   "fichier": "2026-11-28.deckung.json"
+  },
+  {
+   "id": "2026-11-29|k10-projektmanager-refus-kette#deckung",
+   "tor": "kettenRepository.abbrechen",
+   "motif": "Keine Berechtigung: Rolle „Projektmanager“ darf im Bereich „Handlungsketten“ nicht schreiben",
+   "fichier": "2026-11-29.deckung.json"
+  },
+  {
+   "id": "2026-11-29|k10-projektmanager-refus-zeitbefund#deckung",
+   "tor": "zeitbefundRepository.abrechnungNachtragen",
+   "motif": "Keine Berechtigung: Rolle „Projektmanager“ darf im Bereich „Zeiterfassung“ nicht schreiben",
+   "fichier": "2026-11-29.deckung.json"
+  },
+  {
+   "id": "2026-11-30|k10-projektmanager-refus-erfahrung#deckung",
+   "tor": "lehrenRepository.lehreSchliessen",
+   "motif": "Keine Berechtigung: Rolle „Projektmanager“ darf im Bereich „Erfahrungsgedächtnis (Lehren)“ nicht schreiben",
+   "fichier": "2026-11-30.deckung.json"
+  },
+  {
+   "id": "2026-12-01|k10-projektmanager-refus-nichtkonformitaet#deckung",
+   "tor": "nichtkonformitaetenRepository.bewerten",
+   "motif": "Keine Berechtigung: Rolle „Projektmanager“ darf im Bereich „Nichtkonformitäten bewerten & Maßnahmen (QM-Register)“ nicht schreiben",
+   "fichier": "2026-12-01.deckung.json"
+  },
+  {
+   "id": "2026-12-02|k10-projektmanager-refus-nichtkonformitaet-abschluss#deckung",
+   "tor": "nichtkonformitaetenRepository.schliessen",
+   "motif": "Keine Berechtigung: Rolle „Projektmanager“ darf im Bereich „Nichtkonformität abschließen“ nicht schreiben",
+   "fichier": "2026-12-02.deckung.json"
+  },
+  {
+   "id": "2026-12-03|k10-projektmanager-refus-sakra#deckung",
+   "tor": "kanalRepository.alsGelesen",
+   "motif": "Keine Berechtigung: Rolle „Projektmanager“ darf im Bereich „Sakra-Kanal“ nicht schreiben",
+   "fichier": "2026-12-03.deckung.json"
+  },
+  {
+   "id": "2026-12-04|k10-projektmanager-refus-ln#deckung",
+   "tor": "klaerungRepository.abschliessen",
+   "motif": "Keine Berechtigung: Rolle „Projektmanager“ darf im Bereich „Leistungsnachweise“ nicht schreiben",
+   "fichier": "2026-12-04.deckung.json"
+  },
+  {
+   "id": "2026-12-05|k10-projektmanager-refus-ln-anforderung#deckung",
+   "tor": "lnAnfrageRepository.anfordern",
+   "motif": "Keine Berechtigung: Rolle „Projektmanager“ darf im Bereich „LN anfordern“ nicht schreiben",
+   "fichier": "2026-12-05.deckung.json"
+  },
+  {
+   "id": "2026-12-05|k10-projektmanager-refus-abschluss#deckung",
+   "tor": "abschlussRepository.oeffnen",
+   "motif": "Keine Berechtigung: Rolle „Projektmanager“ darf im Bereich „Monatsabschluss“ nicht schreiben",
+   "fichier": "2026-12-05.deckung.json"
+  },
+  {
+   "id": "2026-12-06|k10-projektmanager-refus-tankbeleg-zuordnung#deckung",
+   "tor": "lnManagementRepository.tankbelegZuordnen",
+   "motif": "Keine Berechtigung: Rolle „Projektmanager“ darf im Bereich „Tankbeleg zuordnen“ nicht schreiben",
+   "fichier": "2026-12-06.deckung.json"
+  },
+  {
+   "id": "2026-12-06|k10-projektmanager-refus-antraege#deckung",
+   "tor": "sonstigeAntraegeRepository.abzugStornieren",
+   "motif": "Keine Berechtigung: Rolle „Projektmanager“ darf im Bereich „Anträge (Urlaub, Tausch, Vorschuss)“ nicht schreiben",
+   "fichier": "2026-12-06.deckung.json"
+  },
+  {
+   "id": "2026-12-07|k10-projektmanager-refus-bestaetigung#deckung",
+   "tor": "bestaetigungRepository.antwort",
+   "motif": "Keine Berechtigung: Rolle „Projektmanager“ darf im Bereich „Bestätigungen (stellvertretend)“ nicht schreiben",
+   "fichier": "2026-12-07.deckung.json"
+  },
+  {
+   "id": "2026-12-07|k10-projektmanager-refus-buero#deckung",
+   "tor": "bueroRepository.bearbeiten",
+   "motif": "Keine Berechtigung: Rolle „Projektmanager“ darf im Bereich „Büro-Stunden“ nicht schreiben",
+   "fichier": "2026-12-07.deckung.json"
+  },
+  {
+   "id": "2026-12-08|k10-projektmanager-refus-audit-mappe#deckung",
+   "tor": "auditMappeRepository.anlegen",
+   "motif": "Keine Berechtigung: Rolle „Projektmanager“ darf im Bereich „Audit-Mappe vorbereiten“ nicht schreiben",
+   "fichier": "2026-12-08.deckung.json"
+  },
+  {
+   "id": "2026-12-08|k10-projektmanager-refus-lohn#deckung",
+   "tor": "lohnKlaerungRepository.anlegen",
+   "motif": "Keine Berechtigung: Rolle „Projektmanager“ darf im Bereich „Lohn-Freigabe“ nicht schreiben",
+   "fichier": "2026-12-08.deckung.json"
+  },
+  {
+   "id": "2026-12-09|k10-projektmanager-refus-plan#deckung",
+   "tor": "planungRepository.planKonfliktWahlSetzen",
+   "motif": "Keine Berechtigung: Rolle „Projektmanager“ darf im Bereich „Einsatztabelle“ nicht schreiben",
+   "fichier": "2026-12-09.deckung.json"
+  },
+  {
+   "id": "2026-12-09|k10-projektmanager-refus-material#deckung",
+   "tor": "materialRepository.ausgabeStornieren",
+   "motif": "Keine Berechtigung: Rolle „Projektmanager“ darf im Bereich „Material“ nicht schreiben",
+   "fichier": "2026-12-09.deckung.json"
+  },
+  {
+   "id": "2026-12-10|k10-projektmanager-refus-dateien#deckung",
+   "tor": "dateienRepository.baustelleArchivieren",
+   "motif": "Keine Berechtigung: Rolle „Projektmanager“ darf im Bereich „Dateien & Postfach“ nicht schreiben (porte dateienRepository.baustelleArchivieren, darfDateien)",
+   "fichier": "2026-12-10.deckung.json"
+  },
+  {
+   "id": "2026-12-10|k10-projektmanager-refus-notation#deckung",
+   "tor": "notationRepository.bewertungHinzufuegen",
+   "motif": "Keine Berechtigung: Rolle „Projektmanager“ darf im Bereich „Bewertungen & Schuldfrage“ nicht schreiben",
+   "fichier": "2026-12-10.deckung.json"
+  },
+  {
+   "id": "2026-12-11|k10-projektmanager-refus-lohn-export#deckung",
+   "tor": "lohnExportRepository.hinterlegen",
+   "motif": "Keine Berechtigung: Rolle „Projektmanager“ darf im Bereich „Lohn-Export“ nicht schreiben",
+   "fichier": "2026-12-11.deckung.json"
+  },
+  {
+   "id": "2026-12-11|k10-projektmanager-refus-qm-freigabe#deckung",
+   "tor": "qmFreigabeRepository.freigabeErteilen",
+   "motif": "Keine Berechtigung: Rolle „Projektmanager“ darf im Bereich „QM-Freigabe der Vorlagen“ nicht schreiben",
+   "fichier": "2026-12-11.deckung.json"
+  },
+  {
+   "id": "2026-12-12|k10-projektmanager-refus-durchfuehrung#deckung",
+   "tor": "durchfuehrungRepository.alleDurchgefuehrt",
+   "motif": "Keine Berechtigung: Rolle „Projektmanager“ darf im Bereich „Durchführung“ nicht schreiben",
+   "fichier": "2026-12-12.deckung.json"
+  },
+  {
+   "id": "2026-12-12|k10-projektmanager-refus-kosten#deckung",
+   "tor": "befundRepository.aufgabeTrennen",
+   "motif": "Keine Berechtigung: Rolle „Projektmanager“ darf im Bereich „Kosten-Zuordnung“ nicht schreiben",
+   "fichier": "2026-12-12.deckung.json"
+  },
+  {
+   "id": "2026-12-13|k10-projektmanager-refus-fahrgemeinschaft#deckung",
+   "tor": "fahrgemeinschaftenRepository.ablehnen",
+   "motif": "Keine Berechtigung: Rolle „Projektmanager“ darf im Bereich „Fahrgemeinschaften“ nicht schreiben",
+   "fichier": "2026-12-13.deckung.json"
+  },
+  {
+   "id": "2026-12-13|k10-projektmanager-refus-entscheidung-vorschlag#deckung",
+   "tor": "entscheidungRepository.korrigieren",
+   "motif": "Keine Berechtigung: Rolle „Projektmanager“ darf im Bereich „Entscheidungen vorschlagen & berichtigen“ nicht schreiben",
+   "fichier": "2026-12-13.deckung.json"
+  },
+  {
+   "id": "2026-12-14|k10-projektmanager-refus-fuhrpark#deckung",
+   "tor": "fuhrparkRepository.einstellungenSpeichern",
+   "motif": "Keine Berechtigung: Rolle „Projektmanager“ darf im Bereich „Fuhrpark“ nicht schreiben",
+   "fichier": "2026-12-14.deckung.json"
+  },
+  {
+   "id": "2026-12-14|k10-projektmanager-refus-entscheidung#deckung",
+   "tor": "entscheidungRepository.statusSetzen",
+   "motif": "Keine Berechtigung: Rolle „Projektmanager“ darf im Bereich „Entscheidungen umsetzen“ nicht schreiben",
+   "fichier": "2026-12-14.deckung.json"
+  },
+  {
+   "id": "2026-12-15|k10-projektmanager-refus-berichte-lesen#deckung",
+   "tor": "koordinationRepository.berichtAlsGelesen",
+   "motif": "Keine Berechtigung: Rolle „Projektmanager“ darf im Bereich „Berichte lesen“ nicht schreiben",
+   "fichier": "2026-12-15.deckung.json"
+  },
+  {
+   "id": "2026-12-15|k10-projektmanager-refus-unterkunft#deckung",
+   "tor": "unterkunftEntscheidungRegelnRepository.parameterSetzen",
+   "motif": "Keine Berechtigung: Rolle „Projektmanager“ darf im Bereich „Unterkunft“ nicht schreiben",
+   "fichier": "2026-12-15.deckung.json"
+  },
+  {
+   "id": "2026-12-16|k10-projektmanager-refus-ziele#deckung",
+   "tor": "koordinationRepository.zielLoeschen",
+   "motif": "Keine Berechtigung: Rolle „Projektmanager“ darf im Bereich „Tages- & Wochenziele“ nicht schreiben",
+   "fichier": "2026-12-16.deckung.json"
+  },
+  {
+   "id": "2026-12-16|k10-projektmanager-refus-verlauf#deckung",
+   "tor": "verlaufRepository.richtigstellen",
+   "motif": "Keine Berechtigung: Rolle „Projektmanager“ darf im Bereich „Verlauf richtigstellen“ nicht schreiben (porte verlaufRepository.richtigstellen, darfSchreiben)",
+   "fichier": "2026-12-16.deckung.json"
+  }
+ ]
+}

@@ -688,6 +688,10 @@ export function schulungFehler(s) {
   const x = s || {};
   if (!clean(x.thema)) return "Thema ist Pflicht";
   if (x.kosten != null && String(x.kosten) !== "" && !(+x.kosten >= 0)) return "Kosten dürfen nicht negativ sein";
+  // n°469 : une journée de formation dure entre rien et vingt-quatre heures.
+  // Vide reste permis : c'est « la journée du contrat ».
+  if (x.stundenProTag != null && String(x.stundenProTag).trim() !== ""
+    && !(+x.stundenProTag >= 0 && +x.stundenProTag <= 24)) return "Stunden/Tag liegt zwischen 0 und 24";
   if (x.ablaufAm && x.datum && x.ablaufAm < x.datum) return "Ablaufdatum liegt vor dem Kursdatum";
   // n°72 : la Schulung est une période von–bis — la fin ne précède pas le début.
   // 02.09.2026, agents (R07) — « la période à l'envers passe la validation par

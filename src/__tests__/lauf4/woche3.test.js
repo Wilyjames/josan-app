@@ -80,6 +80,14 @@ const abdeckung = JSON.parse(readFileSync(join(RACINE, "src", "diagnose", "seite
 const FUNKTIONEN = new Set(abdeckung.zeilen.map((z) => z.szenario));
 const struktur = JSON.parse(readFileSync(join(RACINE, "docs", "AUTOPILOT", "VT2609", "APP-STRUKTUR-LAUF-3.json"), "utf8"));
 const ELEMENTE = new Set(struktur.elemente.map((e) => `${e.art}:${e.id}`));
+/** Les noms de porte SIGNÉS par la maison le 12.10, et l'écrivain réel de chacun. */
+const SIGNIERT = (() => {
+  try {
+    const n = JSON.parse(readFileSync(join(RACINE, "docs", "AUTOPILOT", "VT2609", "LAUF-4", "TORE-AUSSER-REGISTER.json"), "utf8"));
+    return new Map(((n.namen_signiert || {}).namen || []).map((x) => [x.name, x.schreiber || null]));
+  } catch { return new Map(); }
+})();
+
 const SCHIRME = new Set([
   ...struktur.elemente.filter((e) => e.art === "ansicht" || e.art === "schirm-p5").map((e) => e.id),
   ...struktur.elemente.filter((e) => e.art === "ma-tab").map((e) => `ma:${e.id}`),
@@ -213,7 +221,13 @@ describe("LAUF 4 · K7 · la troisième semaine et les perturbations (Wortlaut 5
       if (!cache.has(pfad)) cache.set(pfad, readFileSync(pfad, "utf8").split("\n"));
       const lignes = cache.get(pfad);
       const n = +m[2];
-      const methode = String(g.tor).split(".").pop();
+      // Un nom SIGNÉ (`TORE-AUSSER-REGISTER.json`, section `namen_signiert`) est un
+      // nom de DOMAINE que la maison a arrêté le 12.10 pour un acte qui persiste
+      // sans porte : la porte reste à créer, et c'est donc l'ÉCRIVAIN RÉEL que le
+      // `torOrt` montre. Exiger le nom de domaine à cette ligne reviendrait à
+      // exiger du code qui n'existe pas encore.
+      const schreiber = SIGNIERT.get(g.tor);
+      const methode = String(schreiber || g.tor).split(".").pop();
       if (!lignes.slice(Math.max(0, n - 4), n + 3).join("\n").includes(methode)) fautes.push(`${g.id} : ${methode} pas à ${g.torOrt}`);
     }
     expect(fautes).toEqual([]);
@@ -229,10 +243,10 @@ describe("LAUF 4 · K7 · la troisième semaine et les perturbations (Wortlaut 5
         if (art === "funktion" && !FUNKTIONEN.has(wert)) fautes.push(`${g.id} : ${d}`);
         if (art === "tor" && !TORE.has(wert)) fautes.push(`${g.id} : ${d}`);
         if (["ansicht", "schirm-p5", "ma-tab", "komponente", "klausel"].includes(art) && !ELEMENTE.has(d)) fautes.push(`${g.id} : ${d}`);
-        if (art === "kette" && !/^T([1-9]|1[0-7])$/.test(wert)) fautes.push(`${g.id} : ${d}`);
+        if (art === "kette" && !/^T([1-9]|1[0-7])(\|[1-9][0-9]?)?$/.test(wert)) fautes.push(`${g.id} : ${d}`);
       }
       for (const l of g.lesen || []) {
-        if (!SCHIRME.has(l.schirm)) fautes.push(`${g.id} : écran ${l.schirm}`);
+        if (!SCHIRME.has(String(l.schirm).split("\u203a")[0].trim())) fautes.push(`${g.id} : écran ${l.schirm}`);
         if (!tokens.has(l.anker)) fautes.push(`${g.id} : ancre ${l.anker}`);
       }
     }

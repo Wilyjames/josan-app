@@ -133,7 +133,7 @@ const zahlen = (s) => [...String(s).matchAll(/(\d{1,3}(?: \d{3})+|\d+)(?:,(\d+))
 const enthaeltZahl = (obj, n) => {
   const s = JSON.stringify(obj);
   const formen = [String(n), n.toFixed(2), n.toLocaleString("de-DE"), n.toLocaleString("de-DE", { minimumFractionDigits: 2 }),
-    n.toLocaleString("fr-FR").replace(/ | /g, " ")];
+    n.toLocaleString("fr-FR").replace(/\u202F|\u00A0/g, " ")];
   return formen.some((x) => new RegExp(`(^|[^\\d])${x.replace(/[.]/g, "\\.")}([^\\d]|$)`).test(s));
 };
 

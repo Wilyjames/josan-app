@@ -76,7 +76,7 @@
       "herkunft": "K7 stoerung S09",
       "modul": "kraftstoff",
       "tor": "kraftstoffRepository.erinnern",
-      "torOrt": "src/modules/kraftstoff/repository.js:2537",
+      "torOrt": "src/modules/kraftstoff/repository.js:2561",
       "eingabe": {
         "anfrage": "nr 22",
         "mitarbeiter": "M07 Kamil Nowak",
@@ -107,7 +107,8 @@
           "profil": "mitarbeiter",
           "schirm": "ma:antr",
           "anker": "mitarbeiter-kraftstoff-beleg",
-          "wert": "Tankbeleg fehlt"
+          "wert": "Tankbeleg fehlt",
+          "konto": "p-vt2609-m07"
         }
       ],
       "kontrollen": [
@@ -142,7 +143,20 @@
           "assistent"
         ]
       },
-      "text": "Le Kraftstoff relance M07 pour le Beleg de l'Anfrage nr 22"
+      "text": "Le Kraftstoff relance M07 pour le Beleg de l'Anfrage nr 22",
+      "rezept": {
+        "familie": "beleg-erinnern",
+        "schirm": "fuel",
+        "schritte": [
+          {
+            "klick": "kraftstoff-erinnern"
+          }
+        ],
+        "quelle": "fiche BE|kraftstoff|kraftstoff-erinnern de src/diagnose/seiten-abdeckung.json ; ecran : l ecran que l acteur lit dans ce geste",
+        "ankerVorschlag": [
+          "kraftstoff-erinnern"
+        ]
+      }
     },
     {
       "id": "2026-12-04|kraftstoff|beleg-erinnern-refus|nr7-M06#stoerung",
@@ -156,7 +170,7 @@
       "herkunft": "K7 stoerung S09",
       "modul": "kraftstoff",
       "tor": "kraftstoffRepository.erinnern",
-      "torOrt": "src/modules/kraftstoff/repository.js:2537",
+      "torOrt": "src/modules/kraftstoff/repository.js:2561",
       "eingabe": {
         "anfrage": "nr 7",
         "mitarbeiter": "M06 Andrei Popescu",
@@ -200,7 +214,13 @@
           "assistent"
         ]
       },
-      "text": "Une relance sur le Beleg de M06, déposé le 02.12, est refusée"
+      "text": "Une relance sur le Beleg de M06, déposé le 02.12, est refusée",
+      "rezept": {
+        "familie": "beleg-erinnern-refus",
+        "anker": [
+          "kraftstoff.beleg"
+        ]
+      }
     },
     {
       "id": "2026-12-04|mitarbeiter|glocke-lesen|beleg-nr22-M07#stoerung",

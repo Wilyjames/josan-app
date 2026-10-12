@@ -81,7 +81,20 @@
           "notifications"
         ]
       },
-      "text": "M10, sur le chantier depuis 05:52, se souvient à 07:40 de pointer « Ich bin vor Ort »"
+      "text": "M10, sur le chantier depuis 05:52, se souvient à 07:40 de pointer « Ich bin vor Ort »",
+      "rezept": {
+        "familie": "checkin-spaet",
+        "schirm": "ma:antr",
+        "schritte": [
+          {
+            "klick": "mitarbeiter-checkin"
+          }
+        ],
+        "quelle": "fiche BE|mitarbeiter|mitarbeiter-checkin de src/diagnose/seiten-abdeckung.json ; ecran : l onglet du Mitarbeiter que la fiche nomme",
+        "ankerVorschlag": [
+          "mitarbeiter-checkin"
+        ]
+      }
     },
     {
       "id": "2026-11-29|einsatzleiter|praesenz-lesen|B03-M10#stoerung",
@@ -215,7 +228,16 @@
         "schicht": "29.11.2026 06:00-18:00 (Sonntag, SZ)",
         "funktion": "150 SA",
         "amNeu": "2026-11-29T05:52",
-        "grund": "laut Sakra vor Ort"
+        "grund": "laut Sakra vor Ort",
+        "basis": {
+          "art": "rest",
+          "tabelle": "app_state",
+          "methode": "PATCH",
+          "filter": {
+            "key": "state:sonstige_antraege"
+          },
+          "hinweis": "la porte écrit la clef « state:sonstige_antraege » du magasin (antraege/repository.js:1543) : l'essai la vise, et la base doit refuser"
+        }
       },
       "erwartet": {
         "ergebnis": "refus",
@@ -256,7 +278,13 @@
           "notifications"
         ]
       },
-      "text": "La Verwaltung, qui voit les Anträge, tente de corriger le pointage : ce n'est pas son droit"
+      "text": "La Verwaltung, qui voit les Anträge, tente de corriger le pointage : ce n'est pas son droit",
+      "rezept": {
+        "familie": "checkin-korrigieren-falscher-akteur",
+        "anker": [
+          "mitarbeiter-checkin"
+        ]
+      }
     },
     {
       "id": "2026-11-29|einsatzleiter|checkin-korrigieren-ohne-grund|B03-M10#stoerung",
@@ -315,7 +343,13 @@
           "notifications"
         ]
       },
-      "text": "L'Einsatzleitung corrige sans motif : refus"
+      "text": "L'Einsatzleitung corrige sans motif : refus",
+      "rezept": {
+        "familie": "checkin-korrigieren-ohne-grund",
+        "anker": [
+          "mitarbeiter-checkin"
+        ]
+      }
     },
     {
       "id": "2026-11-29|einsatzleiter|checkin-korrigieren|B03-M10#stoerung",
@@ -356,7 +390,8 @@
           "profil": "mitarbeiter",
           "schirm": "ma:antr",
           "anker": "mitarbeiter-checkin",
-          "wert": "05:52 · korrigiert"
+          "wert": "05:52 · korrigiert",
+          "konto": "p-vt2609-m10"
         },
         {
           "profil": "teamleiter",
@@ -385,7 +420,8 @@
         "spielbar": true
       },
       "ecran": {
-        "spielbar": true
+        "spielbar": false,
+        "motif": "src/modules/antraege/components/SonstigeAntraegeBereich.jsx ne porte aucun data-anker : la correction d un pointage n a pas d ancre"
       },
       "stoerung": {
         "id": "S04",
