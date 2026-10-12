@@ -28,7 +28,7 @@ import { sSet } from "../../../lib/storage.js";
 import { lohnRepository } from "../../../modules/lohn/repository.js";
 import { kalenderEntfalten } from "./kalender.js";
 import { mondeJusqua, mondeMitLohn, basis, zeile, transportMatrix, KEYS, MONATE, E2,
-  wirtschaftJeBaustelle, bueroMonatJeMitarbeiter, tankgeldSeuil, lohnkonditionenDatiert, jalonMessen, woche3Messen, winterTageMessen, verriegelungMessen, dokumentAblaufMessen, varianteK7Messen, winterGesteMessen, k7KonfliktLesen, lohnZeilenMessen } from "./messung.js";
+  wirtschaftJeBaustelle, bueroMonatJeMitarbeiter, tankgeldSeuil, lohnkonditionenDatiert, jalonMessen, woche3Messen, winterTageMessen, verriegelungMessen, dokumentAblaufMessen, varianteK7Messen, winterGesteMessen, k7KonfliktLesen, lohnZeilenMessen, verriegelungFamilieMessen } from "./messung.js";
 
 const MODUS = process.env.ORAKEL_ABLEITEN || "";
 const ORAKEL_PFAD = fileURLToPath(new URL("./orakel.json", import.meta.url));
@@ -544,6 +544,30 @@ describe.skipIf(MODUS !== "orakel")("dérivation · orakel.json", () => {
     expect(wg["2027-01-06"].monate[MONATE[MONATE.length - 1]]).toBe(true);
     expect(wg["2027-01-07"].ergebnis, "le verrou du mois refuse la reprise de la Freigabe").toBe("refusé");
     expect(wg["2027-01-07"].motif).toMatch(/geschlossen/);
+
+    // 13.10.2026 · LAUF 4 — LA FAMILLE ENTIÈRE DU VERROU DU MOIS, sur les portes qui écrivent de
+    // l'argent (ordre de la coordination du 13.10). Monde JETABLE : chaque porte est appelée avec
+    // un geste daté dans novembre, clos depuis le 03.12. Ce qui passe est un constat à trancher,
+    // pas une faute de la porte, et Wilfrid décide sur la liste entière.
+    const WF = await mondeMitLohn(DATENSATZ.periode.bis);
+    o.verriegelungFamilie = await verriegelungFamilieMessen(WF);
+    const fam = o.verriegelungFamilie;
+    expect(fam.monatGeschlossen, "novembre est bien clos quand la famille est mesurée").toBe(true);
+    expect(fam.pforten.zeitbefund.schicht, "la Schicht de la sonde est prise dans le monde, jamais fabriquée").toBeTruthy();
+    for (const p of fam.klassen.haltenFlach.pforten) {
+      expect(fam.pforten[p].ergebnis, `${p} tient`).toBe("refusé");
+      expect(fam.pforten[p].motif, `${p} nomme le mois dans son refus`).toMatch(/2026-11/);
+    }
+    expect(fam.pforten.zeitbefund.ergebnis, "le Zeitbefund refuse, et sans échappée").toBe("refusé");
+    expect(fam.pforten.durchfuehrung.ergebnis, "la Durchführung refuse sans motif écrit").toBe("refusé");
+    expect(fam.pforten.durchfuehrungMitGrund.ergebnis,
+      "et accepte avec un rôle permis ET un motif : c'est une porte de service, pas un trou").toBe("accepté");
+    for (const p of fam.klassen.ohneVerriegelung.pforten) {
+      expect(fam.pforten[p].ergebnis, `${p} n'a aucun verrou du mois`).toBe("accepté");
+      expect(fam.pforten[p].motif, `${p} ne refuse donc rien`).toBe(null);
+    }
+    expect(fam.summe, "quatre portes tiennent à plat, deux tiennent avec leur règle de correction, deux n'ont pas de verrou")
+      .toEqual({ pforten: 9, halten: 6, geben: 3, ohneVerriegelung: 2 });
 
     // 13.10.2026 · LAUF 4 — LES LIGNES DE LA PAIE, contre la taille de Stammdaten. L'oracle
     // demandait les quinze qu'il connaît et ne disait donc rien du nombre de lignes que le moteur

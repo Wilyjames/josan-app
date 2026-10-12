@@ -486,6 +486,132 @@ function wochenBeginn(woche) {
   return `${jahr}-${vm}-${vt}`;
 }
 
+/** 13.10.2026 · LAUF 4 — LA FAMILLE ENTIÈRE DU VERROU DU MOIS, sur les portes qui écrivent de
+ *  L'ARGENT (ordre de la coordination du 13.10, sur ma recommandation). Déjà mesuré au 12.10 : le
+ *  Büro REFUSE un Bürotag rattrapé dans un mois clos, et la facture CÈDE quand la période finit
+ *  dans ce mois (classe A). La question est : les autres portes d'argent tiennent-elles ?
+ *
+ *  La méthode est la même pour toutes, et c'est ce qui rend le tableau lisible : un monde jetable
+ *  où novembre est clos depuis le 03.12, et le MÊME geste, daté dans novembre, à chaque porte. Ce
+ *  qui est accepté est un constat, pas une faute de la porte : Wilfrid décidera sur la liste
+ *  complète, pas porte par porte (il a déjà choisi de ne rien resserrer avant le test).
+ *
+ *  Le monde ÉCRIT : l'appelant lui donne un monde jetable et le rebâtit après. */
+export async function verriegelungFamilieMessen(W) {
+  const TAG = "2026-11-20"; // un jeudi de novembre, dans le mois clos, hors de tout jour férié
+  const MONAT = "2026-11";
+  const { kraftstoffRepository: kr } = await import("../../../modules/kraftstoff/repository.js");
+  const { materialRepository } = await import("../../../modules/material/repository.js");
+  const { zeitbefundRepository } = await import("../../../modules/zeitbefund/repository.js");
+  const { fuhrparkRepository } = await import("../../../modules/fuhrpark/repository.js");
+  const { durchfuehrungRepository } = await import("../../../modules/durchfuehrung/repository.js");
+  const { bestaetigungRepository } = await import("../../../modules/bestaetigung/repository.js");
+  const essai = async (fn) => { try { await fn(); return { ergebnis: "accepté", motif: null }; }
+    catch (e) { return { ergebnis: "refusé", motif: String((e && e.message) || e) }; } };
+  const out = { _: "Chaque porte qui écrit de l'argent, appelée avec un geste DATÉ DANS LE MOIS CLOS (novembre, clos depuis le 03.12). « accepté » veut dire que la porte n'a pas de verrou sur cette date, ou qu'elle le lit ailleurs : c'est un constat à trancher, pas une faute de la porte.",
+    tag: TAG, monat: MONAT, pforten: {} };
+  out.monatGeschlossen = await abschlussRepository.istGeschlossen(MONAT);
+  const ma = DATENSATZ.mitarbeiter[0];
+  const maName = (W.sd.mitarbeiter.find((x) => x.id === ma.id) || {}).name;
+  const bst = baustelleName(DATENSATZ.baustellen[0].key);
+
+  // ① Le Büro : le témoin qui TIENT (déjà mesuré le 12.10, repris ici pour que le tableau soit entier).
+  out.pforten.buero = { was: "un Bürotag rattrapé dans le mois clos", porte: "bueroRepository.eintragen",
+    ...(await essai(() => alsAkteur(AKTEURE.lohn, () => bueroRepository.eintragen({
+      maId: ma.id, datum: TAG, von: "08:00", bis: "12:00", notiz: "Bürotag nachgetragen",
+      akteur: AKTEURE.lohn.name })))) };
+
+  // ② Le Zeitbefund : l'IST d'une VRAIE Schicht du mois clos, l'heure qui fait le salaire. La
+  //    Schicht est prise dans le monde, jamais fabriquée : sans elle la porte refuse AVANT le
+  //    verrou (« Ist-Zeiten gehören zu einer Schicht ») et le refus ne prouverait rien.
+  const eNov = (W.einsaetze || []).find((e) => String(isoLokal(e.date) || "").slice(0, 7) === MONAT);
+  out.pforten.zeitbefund = { was: "l'IST d'une Schicht du mois clos", porte: "zeitbefundRepository.istSetzen",
+    schicht: eNov ? { datum: isoLokal(eNov.date), name: eNov.name, baustelle: eNov.baustelle } : null,
+    ...(await essai(() => alsAkteur(AKTEURE.einsatzleiter, () => zeitbefundRepository.istSetzen({
+      // `tag` est une DATE ISO, pas un jeton de semaine : c'est ce que l'écran passe
+      // (`Zeiterfassung.jsx:310` avec `z.tag`, construit par `adapter.js` sur les jours de la
+      // semaine) et c'est cette date que le verrou lit. La première sonde passait le jeton
+      // « 23.11-29.11.26 », que `abschlussKontext` tronquait à dix caractères : le mois devenait
+      // illisible, le verrou se taisait, et la porte paraissait céder. Elle ne cédait pas.
+      sid: eNov.id, tag: isoLokal(eNov.date), person: { name: eNov.name },
+      ort: { weekTag: eNov.weekTag, bi: eNov.block, d: eNov.tag, pi: eNov.pi },
+      von: "06:00", bis: "16:00", akteur: AKTEURE.einsatzleiter.name, rolle: "einsatzleiter" })))) };
+
+  // ③ Le Fuhrpark : un coût de véhicule daté dans le mois clos.
+  const fz = (await fuhrparkRepository.liste())[0];
+  out.pforten.fuhrpark = { was: "un coût de véhicule daté dans le mois clos", porte: "fuhrparkRepository.kfzKostenSpeichern",
+    ...(await essai(() => alsAkteur(AKTEURE.fuhrpark, () => fuhrparkRepository.kfzKostenSpeichern({
+      art: "sonstiges", fahrzeugId: fz.id, bezeichnung: "VT2609 Sonde Verriegelung",
+      betrag: 100, datum: TAG, rolle: "fuhrpark" })))) };
+
+  // ④ Le Material : la consommation d'un article sur une Schicht du mois clos.
+  const art = ((await materialRepository.uebersicht()).inventar || [])[0];
+  out.pforten.material = { was: "la consommation d'un article sur une Schicht du mois clos", porte: "materialRepository.verbrauchBuchen",
+    ...(await essai(() => alsAkteur(AKTEURE.material, () => materialRepository.verbrauchBuchen({
+      artikelId: art && art.id, name: art && art.name, menge: 1,
+      schicht: { tag: TAG, baustelle: bst, person: maName }, akteur: AKTEURE.material.name,
+      rolle: "material" })))) };
+
+  // ⑤ Le Kraftstoff : un Beleg direct, daté dans le mois clos. Il porte un MONTANT que le
+  //    Baustellenkasten compte dans ses Kosten et que le Statistiker relit.
+  out.pforten.kraftstoff = { was: "un justificatif de carburant daté dans le mois clos", porte: "kraftstoffRepository.tankbelegDirektAnlegen",
+    ...(await essai(() => alsAkteur(AKTEURE.lohn, () => kr.tankbelegDirektAnlegen({
+      dateiId: "vt2609-sonde-verriegelung", belegBetrag: 90, note: "VT2609 Sonde Verriegelung",
+      akteur: AKTEURE.lohn.name, von: TAG, bis: TAG, tankstelle: "Shell A5" })))) };
+
+  // ⑥ La Durchführung : constater une Schicht du mois clos, ce qui ouvre son salaire.
+  out.pforten.durchfuehrung = { was: "constater une Schicht du mois clos", porte: "durchfuehrungRepository.setzen",
+    ...(await essai(() => alsAkteur(AKTEURE.einsatzleiter, () => durchfuehrungRepository.setzen({
+      tag: "16.11-22.11.26", name: maName, maId: ma.id, schichtKey: "b0:t3:p0",
+      status: "durchgefuehrt", akteur: AKTEURE.einsatzleiter.name, rolle: "einsatzleiter",
+      schichtDatum: TAG, grund: "VT2609 Sonde Verriegelung : constat tardif" })))) };
+
+  // ⑥ bis — L'ÉCHAPPÉE : deux de ces portes ne refusent pas à plat, elles EXIGENT un rôle permis
+  //    et un MOTIF ÉCRIT, et la correction passe alors comme Nachtrag ou comme rattrapage tardif
+  //    (`durchfuehrung/abschluss.js:132-137`). Ce n'est pas un défaut, c'est une porte de service,
+  //    et l'oracle doit dire laquelle l'a : sans ce second essai, le tableau dirait « tient » là où
+  //    la maison a prévu un passage.
+  out.pforten.durchfuehrungMitGrund = { was: "le MÊME constat, avec un motif écrit et un rôle permis",
+    porte: "durchfuehrungRepository.setzen (notiz)",
+    ...(await essai(() => alsAkteur(AKTEURE.einsatzleiter, () => durchfuehrungRepository.setzen({
+      tag: eNov ? eNov.weekTag : "16.11-22.11.26", name: eNov ? eNov.name : maName, maId: ma.id,
+      schichtKey: eNov ? `b${eNov.block}:t${eNov.tag}:p${eNov.pi}` : "b0:t3:p0",
+      status: "durchgefuehrt", akteur: AKTEURE.einsatzleiter.name, rolle: "einsatzleiter",
+      schichtDatum: eNov ? eNov.date : TAG,
+      notiz: "VT2609 Sonde : constat tardif, Nachweis du client reçu après la clôture" })))) };
+
+  // ⑦ La Bestätigung : aucun appel du verrou dans ce module (mesuré par lecture : 0).
+  out.pforten.bestaetigung = { was: "confirmer une Schicht du mois clos", porte: "bestaetigungRepository.antwort",
+    ...(await essai(() => bestaetigungRepository.antwort({ tag: "16.11-22.11.26", name: maName,
+      schichtKey: "b0:t3:p0", status: "bestaetigt", quelle: "app", alleSchichten: ["b0:t3:p0"] }))) };
+
+  // ⑧ La Planung : écrire une semaine du mois clos, c'est écrire des Schichten, donc du salaire.
+  const wocheNov = await planungRepository.readWeek("16.11-22.11.26");
+  out.pforten.planung = { was: "réécrire une semaine du mois clos", porte: "planungRepository.writeWeek",
+    ...(await essai(() => planungRepository.writeWeek("16.11-22.11.26",
+      wocheNov || { tag: "16.11-22.11.26", monday: `${TAG}T00:00:00.000Z`, blocks: [] }))) };
+
+  // Les classes, pour que la liste se lise d'un coup d'œil et que Wilfrid tranche sur la famille
+  // entière. Elles ne sont pas déduites du résultat seul : chacune dit CE QUI la distingue.
+  out.klassen = {
+    haltenFlach: { was: "refusent un geste daté dans le mois clos, sans échappée",
+      pforten: ["buero", "fuhrpark", "material", "kraftstoff"] },
+    haltenMitDienstTuer: { was: "refusent sans motif écrit, et acceptent avec un rôle permis ET un motif : la correction entre alors comme Nachtrag ou rattrapage tardif (durchfuehrung/abschluss.js:132-137)",
+      pforten: ["durchfuehrung"],
+      gemessen: "durchfuehrungMitGrund passe, donc l'échappée est ouverte" },
+    haltenOhneAusweg: { was: "refusent toujours, parce que la porte passe `grund: \"\"` en dur au contrôle : aucune correction n'est possible dans un mois clos, même motivée (zeitbefund/repository.js:376)",
+      pforten: ["zeitbefund"] },
+    ohneVerriegelung: { was: "n'appellent JAMAIS le verrou, et pourtant leur geste commande du salaire : confirmer une Schicht et réécrire une semaine du mois clos passent tous deux. Mesuré aussi par lecture : zéro appel de abschlussRepository.istGeschlossen dans ces deux modules.",
+      pforten: ["bestaetigung", "planung"] },
+  };
+  const valeurs = Object.values(out.pforten);
+  out.summe = { pforten: valeurs.length,
+    halten: valeurs.filter((x) => x.ergebnis === "refusé").length,
+    geben: valeurs.filter((x) => x.ergebnis === "accepté").length,
+    ohneVerriegelung: out.klassen.ohneVerriegelung.pforten.length };
+  return out;
+}
+
 /** 12.10.2026 · LAUF 4 — LE VERROU DU MOIS, JOUÉ COMME LE DREHBUCH LE JOUE (16.12).
  *  Les six gestes sont ceux de `drehbuch/2026-12-16.woche3.json`, dans son ordre, et chacun passe
  *  par la porte que son geste nomme. Le septième est le témoin contraire : la MÊME porte que le

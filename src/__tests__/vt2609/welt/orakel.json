@@ -3847,6 +3847,110 @@
       "erwartet": "refusé, et le motif nomme le mois : c'est le verrou du mois sur la Freigabe (`lohn/repository.js` monatZu)."
     }
   },
+  "verriegelungFamilie": {
+    "_": "Chaque porte qui écrit de l'argent, appelée avec un geste DATÉ DANS LE MOIS CLOS (novembre, clos depuis le 03.12). « accepté » veut dire que la porte n'a pas de verrou sur cette date, ou qu'elle le lit ailleurs : c'est un constat à trancher, pas une faute de la porte.",
+    "tag": "2026-11-20",
+    "monat": "2026-11",
+    "pforten": {
+      "buero": {
+        "was": "un Bürotag rattrapé dans le mois clos",
+        "porte": "bueroRepository.eintragen",
+        "ergebnis": "refusé",
+        "motif": "Büro-Monat 2026-11 ist geschlossen."
+      },
+      "zeitbefund": {
+        "was": "l'IST d'une Schicht du mois clos",
+        "porte": "zeitbefundRepository.istSetzen",
+        "schicht": {
+          "datum": "2026-11-26",
+          "name": "Jonas Weber",
+          "baustelle": "VT2609-B05 Darmstadt"
+        },
+        "ergebnis": "refusé",
+        "motif": "Grund ist Pflicht — ohne ihn ist die Änderung später nicht erklärbar"
+      },
+      "fuhrpark": {
+        "was": "un coût de véhicule daté dans le mois clos",
+        "porte": "fuhrparkRepository.kfzKostenSpeichern",
+        "ergebnis": "refusé",
+        "motif": "Monat 2026-11 ist geschlossen — Kfz-Kosten erfassen nicht mehr moeglich. Erst den Monatsabschluss oeffnen."
+      },
+      "material": {
+        "was": "la consommation d'un article sur une Schicht du mois clos",
+        "porte": "materialRepository.verbrauchBuchen",
+        "ergebnis": "refusé",
+        "motif": "Monat 2026-11 ist geschlossen — Verbrauch erfassen nicht mehr möglich. Erst den Monatsabschluss öffnen."
+      },
+      "kraftstoff": {
+        "was": "un justificatif de carburant daté dans le mois clos",
+        "porte": "kraftstoffRepository.tankbelegDirektAnlegen",
+        "ergebnis": "refusé",
+        "motif": "Monat 2026-11 ist abgeschlossen — zuerst den Monat wieder öffnen"
+      },
+      "durchfuehrung": {
+        "was": "constater une Schicht du mois clos",
+        "porte": "durchfuehrungRepository.setzen",
+        "ergebnis": "refusé",
+        "motif": "Grund ist Pflicht — ohne ihn ist die Änderung später nicht erklärbar"
+      },
+      "durchfuehrungMitGrund": {
+        "was": "le MÊME constat, avec un motif écrit et un rôle permis",
+        "porte": "durchfuehrungRepository.setzen (notiz)",
+        "ergebnis": "accepté",
+        "motif": null
+      },
+      "bestaetigung": {
+        "was": "confirmer une Schicht du mois clos",
+        "porte": "bestaetigungRepository.antwort",
+        "ergebnis": "accepté",
+        "motif": null
+      },
+      "planung": {
+        "was": "réécrire une semaine du mois clos",
+        "porte": "planungRepository.writeWeek",
+        "ergebnis": "accepté",
+        "motif": null
+      }
+    },
+    "monatGeschlossen": true,
+    "klassen": {
+      "haltenFlach": {
+        "was": "refusent un geste daté dans le mois clos, sans échappée",
+        "pforten": [
+          "buero",
+          "fuhrpark",
+          "material",
+          "kraftstoff"
+        ]
+      },
+      "haltenMitDienstTuer": {
+        "was": "refusent sans motif écrit, et acceptent avec un rôle permis ET un motif : la correction entre alors comme Nachtrag ou rattrapage tardif (durchfuehrung/abschluss.js:132-137)",
+        "pforten": [
+          "durchfuehrung"
+        ],
+        "gemessen": "durchfuehrungMitGrund passe, donc l'échappée est ouverte"
+      },
+      "haltenOhneAusweg": {
+        "was": "refusent toujours, parce que la porte passe `grund: \"\"` en dur au contrôle : aucune correction n'est possible dans un mois clos, même motivée (zeitbefund/repository.js:376)",
+        "pforten": [
+          "zeitbefund"
+        ]
+      },
+      "ohneVerriegelung": {
+        "was": "n'appellent JAMAIS le verrou, et pourtant leur geste commande du salaire : confirmer une Schicht et réécrire une semaine du mois clos passent tous deux. Mesuré aussi par lecture : zéro appel de abschlussRepository.istGeschlossen dans ces deux modules.",
+        "pforten": [
+          "bestaetigung",
+          "planung"
+        ]
+      }
+    },
+    "summe": {
+      "pforten": 9,
+      "halten": 6,
+      "geben": 3,
+      "ohneVerriegelung": 2
+    }
+  },
   "lohnZeilen": {
     "_": "Le nombre de LIGNES que `berechneLohnMonat` rend par mois, contre la taille de Stammdaten. Une ligne naît d'un Einsatz, pas d'une fiche : c'est ce que l'écran Lohn doit montrer.",
     "stammdaten": 120,
