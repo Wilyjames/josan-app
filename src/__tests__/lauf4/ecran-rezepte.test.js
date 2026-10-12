@@ -68,6 +68,22 @@ describe("LAUF 4 · K9 · les gabarits de recette, par famille", () => {
     expect(katalogLesen(REZEPTE_DIR).fehler).toEqual([]);
   });
 
+  // 12.10.2026, K7 — UN DOSSIER NUL N'EST PAS UN DOSSIER VIDE. Les deux CLI
+  //  (pruefen.mjs, spielen.mjs) lisent leur drapeau par `arg("--rezepte",
+  //  undefined)`, et `arg` est déclaré `(n, d = null)` : sans le drapeau,
+  //  c'est `null` qui partait au catalogue. Le défaut par paramètre ne prend
+  //  que pour `undefined`, et `existsSync(null)` rend `false` sans rien dire :
+  //  le catalogue revenait VIDE, et le juge accusait « aucun gabarit ne
+  //  déclare la porte … » sans l'avoir ouvert. Mesuré le 12.10 : 3 128 gestes
+  //  à reprendre sans le drapeau contre 3 124 avec lui, sur le même arbre.
+  it("un dossier nul, vide ou absent de l'appel vaut le dossier de la maison", () => {
+    const maison = [...katalogLesen(REZEPTE_DIR).rezepte.keys()];
+    for (const nul of [undefined, null, ""])
+      expect([...katalogLesen(nul).rezepte.keys()], `katalogLesen(${JSON.stringify(nul)})`).toEqual(maison);
+    // un chemin DONNÉ qui n'existe pas rend toujours un catalogue vide, sans faute
+    expect([...katalogLesen(join(tmpdir(), "nulle-part-lauf4-k7")).rezepte.keys()]).toEqual([]);
+  });
+
   it("③ l'appariement est nommé : la famille exacte, ou une porte qu'un seul gabarit déclare", () => {
     const { rezepte } = katalogMit(GABARIT);
     expect(rezeptFuerGeste(GESTE, rezepte)).toMatchObject({ quelle: "katalog:rz-ma-schicht", fehlt: [] });

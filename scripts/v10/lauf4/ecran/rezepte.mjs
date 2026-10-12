@@ -55,14 +55,25 @@ export function pruefeRezept(r, datei = "") {
   return f;
 }
 
-/** Lit le catalogue. Rend { rezepte: Map<familie, gabarit>, fehler }. */
+/** Lit le catalogue. Rend { rezepte: Map<familie, gabarit>, fehler }.
+ *
+ *  12.10.2026, K7 — UN DOSSIER NUL N'EST PAS UN DOSSIER VIDE. Le défaut par
+ *  paramètre ne prend que pour `undefined` : les deux CLI passaient le `null`
+ *  que leur `arg(nom, undefined)` rend quand le drapeau est absent, et
+ *  `existsSync(null)` rend `false` sans rien dire. Le catalogue revenait donc
+ *  VIDE chaque fois qu'on ne nommait pas `--rezepte`, et le juge accusait
+ *  « aucun gabarit ne déclare la porte … » sans l'avoir ouvert. Un dir nul,
+ *  vide ou absent vaut maintenant le dossier de la maison ; un chemin DONNÉ
+ *  qui n'existe pas rend toujours un catalogue vide, sans faute (c'est ce que
+ *  le banc `ecran-rezepte.test.js` mesure). */
 export function katalogLesen(dir = REZEPTE_DIR) {
   const rezepte = new Map();
   const fehler = [];
-  if (!existsSync(dir)) return { rezepte, fehler };
-  for (const datei of readdirSync(dir).filter((n) => n.endsWith(".json")).sort()) {
+  const ort = dir || REZEPTE_DIR;
+  if (!existsSync(ort)) return { rezepte, fehler };
+  for (const datei of readdirSync(ort).filter((n) => n.endsWith(".json")).sort()) {
     let r;
-    try { r = JSON.parse(readFileSync(join(dir, datei), "utf8")); }
+    try { r = JSON.parse(readFileSync(join(ort, datei), "utf8")); }
     catch (e) { fehler.push(`${datei} : JSON illisible (${e.message})`); continue; }
     const f = pruefeRezept(r, datei);
     if (f.length) { fehler.push(...f); continue; }
