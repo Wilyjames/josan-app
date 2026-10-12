@@ -67,6 +67,8 @@ Ce qui RESTE : le registre et ses 82 chapitres, le lecteur (`TutorialSpieler.jsx
 
 ## 6 La vidéo
 
+NOTE DU 12.10.2026, POSTÉRIEURE À CETTE SECTION : ordre de Wilfrid, mot pour mot : « non pas de video pour le tutoriel ca va trop peser... ca va prendre de l espace pour rien...le tutoriel doit etre interactif..et pedagogique..directement lier au modul et a l ecran... il doit etre animé..mais pas de video... ». Cette section est donc DÉPASSÉE : aucun clip, aucun emplacement vidéo, aucune chaîne de production. La mécanique retenue (animations CSS et JS seules, zéro actif binaire, accrochage par les `data-anker` du registre de ce lot : 82 chapitres, 34 modules, 271 ancres de pas, comptes relus et confirmés par le lot K16V) vit dans `docs/AUTOPILOT/VT2609/LAUF-4/K16V-TUTORIAL-ANIMIERT.md` (branche `lauf4-k16v-video`). Le texte d'origine reste ci-dessous pour le chemin de la décision.
+
 Mesuré dans le code : la maison a une chaîne de CAPTURES d'écran pilotées (`scripts/handbuch/aufnehmen.mjs`, Puppeteer sur le monde de démonstration, sorties .webp pour les notices). Aucune chaîne vidéo nommée n'a été trouvée dans le dépôt (pas de `video-*.mjs`, pas de film « Eine Woche mit Josan ») ; si elle existe ailleurs, elle n'est pas dans ce code. Le concept prévoit donc :
 
 1. La feuille locale de chaque module porte un EMPLACEMENT de clip court (le champ `video` du registre du module, `null` aujourd'hui) : absent, rien ne se montre, aucun cadre vide.
@@ -87,5 +89,5 @@ Le drapeau `josan:tutorial:integriert` (localStorage, sous le préfixe béni `jo
 1. Le Drehbuch du LAUF 4 joue la page actuelle les 29.11 et 04.12. La suppression (phase 2) vient-elle avant le LAUF 4 (alors ces deux journées se réécrivent sur la forme intégrée) ou après le 16.12 ?
 2. L'anneau de progression du profil entier (« Alle Kapitel gesehen ») : où vit-il sans la page ? Proposition : dans la feuille locale, une ligne « ton profil : x / y » qui ouvre la liste des modules.
 3. Master et Chefin voient aujourd'hui les chapitres des seize profils sur une seule page (Wortlaut 360). Cette vue transversale doit-elle survivre, et où ?
-4. Les clips vidéo : produits par la chaîne de captures étendue (screencast du monde d'exercice, une fois par langue), ou tournés autrement ? Et pesés comment dans une app qui vit aussi hors ligne ?
+4. TRANCHÉE le 12.10.2026 par Wilfrid : pas de vidéo (voir la note du §6 ; la mécanique animée retenue est au document K16V). La question d'origine, pour le chemin de la décision : les clips vidéo, produits par la chaîne de captures étendue, ou tournés autrement ?
 5. L'invitation de la première fois (une fois par appareil, sur josan-cockpit.de) : reste-t-elle, posée sur l'amorce du premier écran ouvert ?
