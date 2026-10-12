@@ -238,8 +238,8 @@
     {
       "nr": 6,
       "nom": "la signature des exclusions par Wilfrid",
-      "mesure": "le fichier d'exclusions porte la mention de signature (date), chaque ligne son motif, OU il est écrit qu'il n'y a aucune exclusion ; les trous de PROFIL-TAGE non résorbés y figurent ou bloquent",
-      "etat_12_10": "ROUGE — pas de liste remise ; seule ligne candidate connue : le cleanup VT2609",
+      "mesure": "la liste existe, porte sa mention de signature (date) et couvre les 276 éléments mesurés ; OU ces éléments ont reçu un geste jouable et la liste est vide ; les trous de PROFIL-TAGE#trous y figurent ou bloquent",
+      "etat_12_10": "ROUGE, et la liste n est pas vide : 343 gestes à ecran.spielbar false (233 motifs, source v3 pour 340), dont 340 aussi à banc.spielbar false — aucune preuve des deux côtés ; 276 éléments d inventaire (187 fonctions, 87 portes, 2 clauses) ne sont nommés que par ces gestes morts",
       "source": "concept §12 décision 4, §8 porte B, §2 précision 3"
     }
   ],
@@ -2345,5 +2345,28 @@
       "K11 : que le plan de couverture porte les sept jours"
     ],
     "regle_de_conduite": "les sept jours se jouent et se comparent ; ils se jugent par sept commandes nommées ; tant que les trois demandes ne sont pas faites, la conduite ne déclare pas un jour d hiver « fermé comme les autres » : elle dit ce qui l a jugé (comparateur) et ce qui ne l a pas vu (bilan, couverture)."
+  },
+  "exclusions_de_fait": {
+    "mesure": "F1, 12.10, sur liesDrehbuch : gestes dont ecran.spielbar === false, puis ceux dont banc.spielbar === false aussi, puis les éléments de deckt qu aucun geste vivant ne couvre plus",
+    "gestes_ecran_injouables": 343,
+    "dont_injouables_aussi_au_banc": 340,
+    "motifs_distincts": 233,
+    "motif_dominant": "« la porte X : champ Y sans valeur dans le Drehbuch v3 » — la phrase en prose ne portait pas la donnée qu il faut pour appeler la porte ; ce n est pas une décision de Wilfrid",
+    "par_source": {
+      "v3": 340,
+      "stoerung": 2,
+      "woche3": 1
+    },
+    "elements_sans_aucun_geste_vivant": {
+      "total": 276,
+      "funktion": 187,
+      "tor": 87,
+      "klausel": 2
+    },
+    "deux_chemins_avant_le_j0": [
+      "les lots de conversion donnent à ces gestes la valeur qui manque, et les 276 éléments retrouvent une preuve",
+      "la coordination rassemble les 276 en une liste motivée et la remet à Wilfrid pour signature (concept §2 précision 3 : le motif « banc » n existe plus)"
+    ],
+    "regle": "le dirigeant ne lance pas la phase F sur une liste que personne n a vue"
   }
 }
