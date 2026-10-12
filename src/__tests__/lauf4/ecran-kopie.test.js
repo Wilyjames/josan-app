@@ -1,0 +1,154 @@
+// ============================================================
+//  LAUF 4 · K9 · LA COPIE FIGÉE DU PAQUET EN LIGNE (Wortlaut 540, Wortlaut 541, §12 décision 2).
+//
+//  L'écran joue sur une copie figée du dist, servie sous une adresse qui
+//  contient « staging ». Ce banc garde, sans navigateur et sans réseau
+//  (seulement l'interface de bouclage de la machine pour le serveur) :
+//    ① un hôte qui ne mène pas au staging est refusé (localhost mènerait à la PRODUCTION) ;
+//    ② les en-têtes du Worker, moins HSTS et upgrade-insecure-requests (http local) ;
+//    ③ le repli SPA du Worker, /x servi par x.html, un morceau absent rend 404 ;
+//    ④ une copie touchée n'est plus figée, et n'est pas servie ;
+//    ⑤ le serveur de bouclage refuse le mauvais hôte et sert le bon ;
+//    ⑥ le téléchargement du paquet du staging (cloud) : entrée vérifiée, fichiers suivis de proche en proche.
+// ============================================================
+import { describe, it, expect } from "vitest";
+import { mkdtempSync, mkdirSync, writeFileSync, rmSync, readFileSync, existsSync } from "node:fs";
+import { join } from "node:path";
+import { tmpdir } from "node:os";
+import http from "node:http";
+import { Buffer } from "node:buffer";
+import {
+  eintrittAusIndex, headersParsen, headersFuer, hostErlaubt, pfadAufloesen, manifestBauen, manifestPruefen, servieren, einfrieren,
+  paketHolen, verweiseFinden, MANIFEST,
+} from "../../../scripts/v10/lauf4/ecran/kopie.mjs";
+
+const INDEX = '<!doctype html><html><head><script type="module" crossorigin src="/assets/index-B5qs7fIN.js"></script><link rel="stylesheet" href="/assets/index-Ab.css"></head><body><div id="root"></div></body></html>';
+const HEADERS = `# commentaire
+/*
+  Content-Security-Policy: default-src 'self'; connect-src 'self' https://*.supabase.co; frame-ancestors 'none'; upgrade-insecure-requests
+  Strict-Transport-Security: max-age=31536000
+  X-Frame-Options: DENY
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+`;
+
+function distBauen() {
+  const d = mkdtempSync(join(tmpdir(), "lauf4-dist-"));
+  mkdirSync(join(d, "assets"));
+  writeFileSync(join(d, "index.html"), INDEX);
+  writeFileSync(join(d, "_headers"), HEADERS);
+  writeFileSync(join(d, "datenschutz.html"), "<p>Datenschutz</p>");
+  writeFileSync(join(d, "assets", "index-B5qs7fIN.js"), 'import("./chunk-1.js");');
+  writeFileSync(join(d, "assets", "index-Ab.css"), "body{}");
+  writeFileSync(join(d, "assets", "chunk-1.js"), "export const x=1;");
+  return d;
+}
+const holen = (port, pfad, host) => new Promise((res, rej) => {
+  http.get({ host: "127.0.0.1", port, path: pfad, headers: { host } }, (r) => { let b = ""; r.on("data", (c) => { b += c; }); r.on("end", () => res({ status: r.statusCode, headers: r.headers, body: b })); }).on("error", rej);
+});
+
+describe("LAUF 4 · K9 · la copie figée", () => {
+  it("① seul un hôte du staging est servi : localhost irait sur la production", () => {
+    expect(hostErlaubt("lauf4.staging.localhost:4609")).toBe(true);
+    expect(hostErlaubt("josan-app-staging.josan-cockpit.workers.dev")).toBe(true);
+    expect(hostErlaubt("localhost:4609")).toBe(false);
+    expect(hostErlaubt("127.0.0.1:4609")).toBe(false);
+    expect(hostErlaubt("josan-cockpit.de")).toBe(false);
+    expect(hostErlaubt("")).toBe(false);
+  });
+
+  it("② les en-têtes du Worker, sans HSTS ni upgrade-insecure-requests", () => {
+    const r = headersParsen(HEADERS);
+    expect(r.map((x) => x.muster)).toEqual(["/*", "/assets/*"]);
+    const h = headersFuer("/assets/index-B5qs7fIN.js", r);
+    expect(h["Content-Security-Policy"]).toBe("default-src 'self'; connect-src 'self' https://*.supabase.co; frame-ancestors 'none'");
+    expect(h["Strict-Transport-Security"]).toBe(undefined);
+    expect(h["X-Frame-Options"]).toBe("DENY");
+    expect(h["Cache-Control"]).toMatch(/immutable/);
+    expect(headersFuer("/plan/kw48-2026", r)["Cache-Control"]).toBe(undefined);
+    expect(eintrittAusIndex(INDEX)).toBe("index-B5qs7fIN.js");
+  });
+
+  it("③ repli SPA, /x → x.html, morceau absent → 404, jamais hors de la copie", () => {
+    const d = distBauen();
+    try {
+      expect(pfadAufloesen(d, "/plan/kw48-2026")).toEqual({ datei: join(d, "index.html"), status: 200 });
+      expect(pfadAufloesen(d, "/datenschutz")).toEqual({ datei: join(d, "datenschutz.html"), status: 200 });
+      expect(pfadAufloesen(d, "/assets/fehlt.js")).toEqual({ datei: null, status: 404 });
+      expect(pfadAufloesen(d, "/assets/chunk-1.js").status).toBe(200);
+      expect(pfadAufloesen(d, "/../../etc/passwd")).toEqual({ datei: null, status: 403 });
+      expect(pfadAufloesen(d, "/%2e%2e/%2e%2e/etc/passwd")).toEqual({ datei: null, status: 403 });
+      expect(pfadAufloesen(d, "/%E0%A4%A")).toEqual({ datei: null, status: 400 });
+    } finally { rmSync(d, { recursive: true, force: true }); }
+  });
+
+  it("④ une copie touchée n'est plus figée", () => {
+    const d = distBauen();
+    try {
+      const m = manifestBauen(d);
+      expect(m.eintritt).toBe("index-B5qs7fIN.js");
+      expect(manifestPruefen(d, m)).toEqual([]);
+      writeFileSync(join(d, "assets", "chunk-1.js"), "export const x=2;");
+      writeFileSync(join(d, "assets", "neu.js"), "");
+      expect(manifestPruefen(d, m).sort()).toEqual(["ajouté : assets/neu.js", "modifié : assets/chunk-1.js"]);
+    } finally { rmSync(d, { recursive: true, force: true }); }
+  });
+
+  it("⑤ le serveur de bouclage : vérifie la copie, refuse le mauvais hôte, sert le bon", async () => {
+    const quelle = distBauen();
+    const wurzel = mkdtempSync(join(tmpdir(), "lauf4-kopie-"));
+    const log = [];
+    try {
+      const kopie = einfrieren({ von: quelle, nach: wurzel, erwartet: "index-B5qs7fIN.js", log: (m) => log.push(m) });
+      expect(existsSync(join(kopie, MANIFEST))).toBe(true);
+      expect(() => einfrieren({ von: quelle, nach: wurzel, erwartet: "index-ANDERS.js", log: () => {} })).toThrow(/ce n'est pas le paquet servi/);
+      const s = servieren({ kopie, port: 0, adressen: ["127.0.0.1"], log: (m) => log.push(m) });
+      const port = await s.bereit;
+      try {
+        const falsch = await holen(port, "/", "localhost:4609");
+        expect(falsch.status).toBe(421);
+        const gut = await holen(port, "/plan/kw48-2026", "lauf4.staging.localhost:4609");
+        expect(gut.status).toBe(200);
+        expect(gut.body).toContain("index-B5qs7fIN.js");
+        expect(gut.headers["content-security-policy"]).not.toMatch(/upgrade-insecure-requests/);
+        expect(gut.headers["strict-transport-security"]).toBe(undefined);
+        const js = await holen(port, "/assets/chunk-1.js", "lauf4.staging.localhost:4609");
+        expect(js.headers["content-type"]).toMatch(/javascript/);
+        expect((await holen(port, "/assets/fehlt.js", "lauf4.staging.localhost:4609")).status).toBe(404);
+      } finally { await s.schliessen(); }
+      writeFileSync(join(kopie, "assets", "chunk-1.js"), "touché");
+      expect(() => servieren({ kopie, port: 0, adressen: ["127.0.0.1"], log: () => {} })).toThrow(/non figée/);
+    } finally { rmSync(quelle, { recursive: true, force: true }); rmSync(wurzel, { recursive: true, force: true }); }
+  });
+
+  it("⑥ le paquet du staging, téléchargé de proche en proche (cloud), entrée vérifiée", async () => {
+    const quelle = distBauen();
+    writeFileSync(join(quelle, "assets", "index-B5qs7fIN.js"), 'const m=["assets/chunk-1.js","assets/index-Ab.css"];import("./chunk-1.js");fetch("/sw.js");');
+    writeFileSync(join(quelle, "sw.js"), "self.addEventListener('fetch',()=>{})");
+    const ziel = mkdtempSync(join(tmpdir(), "lauf4-dl-"));
+    const gefragt = [];
+    const holenDoublure = async (url) => {
+      const p = new URL(url).pathname;
+      gefragt.push(p);
+      const f = join(quelle, p === "/" ? "index.html" : p.slice(1));
+      if (!existsSync(f)) return { status: 200, headers: { "content-type": "text/html" }, body: Buffer.from(INDEX) };   // le repli SPA du Worker
+      const kopf = p === "/" ? { "content-type": "text/html", "content-security-policy": "default-src 'self'", "x-frame-options": "DENY", "strict-transport-security": "max-age=1" }
+        : { "content-type": p.endsWith(".css") ? "text/css" : "text/javascript", "cache-control": "public, max-age=31536000, immutable" };
+      return { status: 200, headers: kopf, body: readFileSync(f) };
+    };
+    try {
+      await expect(paketHolen({ von: "http://localhost:4173", ziel, erwartet: "index-B5qs7fIN.js", holen: holenDoublure, log: () => {} })).rejects.toThrow(/refusé/);
+      await expect(paketHolen({ von: "https://josan-app-staging.josan-cockpit.workers.dev", ziel, erwartet: "index-AUTRE.js", holen: holenDoublure, log: () => {} })).rejects.toThrow(/la coordination attend/);
+      gefragt.length = 0;
+      const r = await paketHolen({ von: "https://josan-app-staging.josan-cockpit.workers.dev", ziel, erwartet: "index-B5qs7fIN.js", holen: holenDoublure, log: () => {} });
+      expect(r.eintritt).toBe("index-B5qs7fIN.js");
+      for (const f of ["index.html", "assets/index-B5qs7fIN.js", "assets/chunk-1.js", "assets/index-Ab.css", "sw.js"]) expect(existsSync(join(ziel, f)), f).toBe(true);
+      expect(r.fehlend).toEqual([]);
+      const h = readFileSync(join(ziel, "_headers"), "utf8");
+      expect(h).toMatch(/content-security-policy: default-src 'self'/);
+      expect(h).toMatch(/Cache-Control: public/);
+      expect(new Set(gefragt).size).toBe(gefragt.length);           // chaque fichier une fois
+      expect(verweiseFinden('url(../fonts/x.woff2)', "/assets/a.css")).toEqual(["/fonts/x.woff2"]);
+    } finally { rmSync(quelle, { recursive: true, force: true }); rmSync(ziel, { recursive: true, force: true }); }
+  });
+});

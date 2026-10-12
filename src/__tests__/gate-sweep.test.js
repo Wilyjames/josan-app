@@ -367,7 +367,18 @@ describe("GATE SWEEP · les colonnes banc et écran du LAUF 4 (Wortlaut 541)", (
   });
 
   it("aucune preuve du LAUF 4 ne nomme une porte ou un contrôle inconnus : rien ne se perd en silence", () => {
-    for (const s of SEITEN) expect(SPALTEN.verwaist[s], `${s} : ${SPALTEN.verwaist[s].slice(0, 6).join(" | ")}`).toEqual([]);
+    // Une porte hors registre mais SIGNEE dans TORE-AUSSER-REGISTER.json n'est
+    // pas perdue en silence : la liste d'exclusions est son acte (12.10). Tout
+    // le reste, un controle inconnu en tete, reste un rouge.
+    const AUSSER = JSON.parse(readFileSync(join(LAUF4_DIR, "TORE-AUSSER-REGISTER.json"), "utf8"));
+    const gezeichnet = new Set(AUSSER.tore.map((t) => t.tor));
+    for (const s of SEITEN) {
+      const uebrig = SPALTEN.verwaist[s].filter((v) => {
+        const m = v.match(/porte inconnue « (.+?) »/);
+        return !(m && gezeichnet.has(m[1]));
+      });
+      expect(uebrig, `${s} : ${uebrig.slice(0, 6).join(" | ")}`).toEqual([]);
+    }
   });
 
   it("aucune ligne de preuve illisible, d'un autre jour que son fichier, ni de contrôle sans porte : un rouge ne se perd pas", () => {

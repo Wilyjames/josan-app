@@ -509,7 +509,10 @@ const feldSetzen = (page, wo, was, nth, wert, sek = null) => page.evaluate(({ wo
  *  un appel qui ne donne QUE `wert` est alors refuse, avec son motif et la
  *  dette qu il nomme. Deviner le libelle depuis la valeur rendrait un choix
  *  faux sans le dire. */
-const selectSetzen = async (page, wo, nth, { wert = null, text = null, genau = false, sek = null } = {}) => {
+// 09.10.2026, audit lot 1 : `rang` (le rang de l option dans le catalogue de
+// l app, source citee par l appelant) sert la JosanWahl quand l appel ne
+// connait que la valeur ; la voie native garde la valeur.
+const selectSetzen = async (page, wo, nth, { wert = null, text = null, genau = false, sek = null, rang = null } = {}) => {
   const sekWurzel = sek ? { sel: ".sec", textSel: ".sec-h > .sec-n", text: sek } : null;
   const cible = nth == null
     ? { sel: wo, innerhalb: sekWurzel, index: 0, sichtbar: true }
@@ -518,6 +521,12 @@ const selectSetzen = async (page, wo, nth, { wert = null, text = null, genau = f
 
   const f = await wahlFinden(page, cible);
   if (!f.ok) return { ok: false, art: f.art || null, grund: f.grund };
+  if (f.art === "hauswahl" && text == null && rang != null) {
+    const r = await waehlen(page, null, cible, rang, { marke: `${wo}-${nth}` });
+    if (!r.ok) return { ok: false, art: r.art || null, grund: r.grund };
+    const nach = await lireWahl(page, cible);
+    return { ok: true, art: r.art, gewaehlt: r.text, treffer: r.treffer, gelesen: nach.ok ? nach.text : null, rang };
+  }
   if (f.art === "hauswahl" && text == null && wert != null) {
     return { ok: false, art: "hauswahl",
       grund: `l appel ne donne que la valeur « ${wert} » et ${wo} est une JosanWahl (clause 459) : la feuille de la maison ne porte que des libelles, la valeur d une option n existe pas dans le DOM. DETTE : passer le `
@@ -1060,7 +1069,17 @@ export const GESTE = {
       // ④ LE CRAN DE LA FICHE : in_bearbeitung + note.
       const notiz = MOTIF(`controle d ecran du ${heute}, piece d essai ${LAUF4}`);
       const setzen = {
-        stand: await selectSetzen(page, '[data-testid="pruef-status"]', null, { wert: "in_bearbeitung" }),
+        // 09.10.2026 : sous la JosanWahl, selectSetzen refuse une valeur
+        // seule (la feuille ne porte que des libelles) ; « in_bearbeitung »
+        // est le rang 1 de BEARB_STATUS (datencenter/logic.js l.141), relu
+        // a son pictogramme « ◐ ».
+        stand: await (async () => {
+          const f = await wahlFinden(page, '[data-testid="pruef-status"]');
+          if (!f.ok || f.art !== "hauswahl") return selectSetzen(page, '[data-testid="pruef-status"]', null, { wert: "in_bearbeitung" });
+          const r = await waehlen(page, null, '[data-testid="pruef-status"]', 1, { marke: "pruef-status" });
+          return r.ok && String(r.text || "").startsWith("◐ ") ? { ok: true, art: "hauswahl", gewaehlt: r.text }
+            : { ok: false, grund: r.grund || `la ligne choisie (« ${r.text} ») n est pas « ◐ in_bearbeitung »` };
+        })(),
         notiz: await feldSetzen(page, ".modal-bg", '[data-testid="pruef-notiz"]', 0, notiz),
       };
       if (!setzen.stand.ok || !setzen.notiz.ok) {
@@ -2016,7 +2035,10 @@ async function bestellungAnlegen(page, { lesen, marke, lieferant, kandidaten }) 
   //  meme la valeur "" (« — frei (ohne Bestandsbuchung) — ») : c est ce qui
   //  fait paraitre le champ « Bezeichnung (frei) », et une recette ne se repose
   //  pas sur l etat initial d un composant qu une autre fenetre reecrit.
-  const artikelFrei = await selectSetzen(page, FORM, 0, { wert: "", sek: BESTELL_SEK });
+  //  09.10.2026 (audit lot 1) : sous la JosanWahl, « — frei — » est le rang 0
+  //  de la liste Artikel (VerwaltungBereich.jsx l.2529) et « offen » le rang
+  //  0 de la liste Status (l.2543).
+  const artikelFrei = await selectSetzen(page, FORM, 0, { wert: "", rang: 0, sek: BESTELL_SEK });
   if (!artikelFrei.ok) {
     return raus("BLOCKED", { vorher, artikelFrei },
       `le select « Artikel » du formulaire des Bestellungen refuse la valeur libre : ${artikelFrei.grund}`);
@@ -2028,7 +2050,7 @@ async function bestellungAnlegen(page, { lesen, marke, lieferant, kandidaten }) 
     //  aujourd hui, mais on ne pose pas un geste sur une promesse de composant).
     const wieder = await formularOeffnen();
     if (!wieder.ok) return raus("BLOCKED", { vorher, datum }, wieder.grund);
-    if (wieder.schon !== true) await selectSetzen(page, FORM, 0, { wert: "", sek: BESTELL_SEK });
+    if (wieder.schon !== true) await selectSetzen(page, FORM, 0, { wert: "", rang: 0, sek: BESTELL_SEK });
 
     const bezeichnung = `${marke} ${datum}`;
     //  Les champs se visent par leur TYPE dans le formulaire, jamais par leur
@@ -2041,7 +2063,7 @@ async function bestellungAnlegen(page, { lesen, marke, lieferant, kandidaten }) 
       lieferant: await feldSetzen(page, FORM, 'input:not([type="number"]):not([type="date"])', 1, lieferant, BESTELL_SEK),
       betrag: await feldSetzen(page, FORM, 'input[type="number"]', 1, "0", BESTELL_SEK),
       datum: await feldSetzen(page, FORM, 'input[type="date"]', 0, datum, BESTELL_SEK),
-      status: await selectSetzen(page, FORM, 1, { wert: "offen", sek: BESTELL_SEK }),
+      status: await selectSetzen(page, FORM, 1, { wert: "offen", rang: 0, sek: BESTELL_SEK }),
     };
     const fehlend = Object.entries(posen).filter(([, r]) => !r.ok).map(([k, r]) => `${k}: ${r.grund}`);
     if (fehlend.length) {
@@ -2119,6 +2141,16 @@ const datencenterLesen = (page) => page.evaluate(() => {
     const id = String(knopf.getAttribute("data-testid") || "").replace(/^pruefen-/, "");
     const tds = [...tr.querySelectorAll("td")];
     const sel = tr.querySelector("td select");
+    // 09.10.2026, audit lot 1 : la colonne « Stand » est une JosanWahl
+    // (DatencenterView.jsx l.600) ; sa valeur n est plus dans le DOM. Le
+    // bouton ecrit « <pictogramme> <libelle traduit> » (BEARB_META,
+    // datencenter/logic.js l.142 a l.147) : le pictogramme nomme l etat.
+    // Sans cette lecture, `stand` valait null et le suivi pose par la boite
+    // « Dokument prüfen » ne se relisait jamais.
+    const jwStand = sel ? null : tr.querySelector("td .jw-knopf .jw-wert");
+    const jwText = jwStand ? n(jwStand.textContent) : null;
+    const STAND_IC = { neu: "●", in_bearbeitung: "◐", bearbeitet: "✓", archiviert: "📦" };
+    const jwWert = jwText ? (Object.keys(STAND_IC).find((k) => jwText.startsWith(STAND_IC[k] + " ")) || null) : null;
     const notiz = tr.querySelector('[data-testid^="stand-notiz-"]');
     zeilen.push({
       id,
@@ -2127,8 +2159,8 @@ const datencenterLesen = (page) => page.evaluate(() => {
       bezug: n((tds[2] || {}).innerText || ""),
       datum: n((tds[3] || {}).innerText || ""),
       von: n((tds[4] || {}).innerText || ""),
-      stand: sel ? String(sel.value || "") : null,
-      standText: sel && sel.options[sel.selectedIndex] ? n(sel.options[sel.selectedIndex].text) : null,
+      stand: sel ? String(sel.value || "") : jwWert,
+      standText: sel && sel.options[sel.selectedIndex] ? n(sel.options[sel.selectedIndex].text) : jwText,
       notiz: notiz ? n(notiz.innerText).replace(/^✎\s*/, "") : "",
       //  ⑧ LA TROISIEME ABSENCE. `[data-testid="stand-weg-<id>"]` (« ✕ Stand
       //  entfernen ») n est rendu que sous `d.bearbStatus && d.bearbStatus
@@ -2321,7 +2353,15 @@ async function pruefDialogOeffnen(page, dokId) {
       text: n(m.innerText).slice(0, 500),
       gueltigBis: gu ? n(gu.innerText) : null,
       standChip: chip ? { text: n(chip.innerText), klasse: String(chip.className || "") } : null,
-      status: st ? String(st.value || "") : null,
+      // 09.10.2026, audit lot 1 : `pruef-status` est le BOUTON d une
+      // JosanWahl (DokumentPruefDialog.jsx l.124) ; sa `value` vaut « » et
+      // la piece neuve se lisait « pas neu ». L etat se lit au pictogramme du
+      // libelle (BEARB_META, datencenter/logic.js l.142 a l.147).
+      status: st ? (st.tagName === "SELECT" ? String(st.value || "") : (() => {
+        const t = n((st.querySelector(".jw-wert") || {}).textContent);
+        const ic = { neu: "●", in_bearbeitung: "◐", bearbeitet: "✓", archiviert: "📦" };
+        return Object.keys(ic).find((k) => t.startsWith(ic[k] + " ")) || t;
+      })()) : null,
       notiz: no ? String(no.value || "") : null,
       anfordern: !!an,
       anfordernTestId: an ? an.getAttribute("data-testid") : null,

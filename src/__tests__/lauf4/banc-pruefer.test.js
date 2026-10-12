@@ -1,0 +1,265 @@
+// ============================================================
+//  LAUF 4 · LES TÉMOINS CONTRAIRES DES EXÉCUTEURS (Wortlaut 540, §5).
+//
+//  Le §5 veut qu'un contrôle du Gate Sweep cesse d'être une lecture du code
+//  pour devenir un essai réel. Un essai qui ne sait que dire oui ne prouve
+//  rien : ce banc joue donc CHAQUE exécuteur de
+//  `scripts/v10/lauf4/banc/pruefer.mjs` deux fois, sur une porte dont on sait
+//  qu'elle est juste et sur une porte dont on sait où elle est fautive
+//  (`src/__tests__/lauf4/fixtures/falsche-tore.js`, une faute par porte).
+//  Vert d'un côté, rouge de l'autre : c'est la seule façon de savoir que le
+//  vert du jour veut dire quelque chose.
+//
+//  Il mesure aussi ce que le joueur fait d'un geste qu'il ne peut pas jouer :
+//  un essai qui lève devient un rouge NOMMÉ et jamais un banc qui s'arrête ;
+//  un geste déclaré non jouable au banc le reste ; une porte inconnue est une
+//  faute de conversion (FEHLER) ; un monde qui ne porte pas l'objet est un M.
+//
+//  À blanc : MEM, mode démo, horloge pilotée, aucun réseau. Les portes
+//  d'essai écrivent sur `state:lauf4_essai`, qui n'est à personne.
+// ============================================================
+import { describe, it, expect, beforeAll, afterAll, vi } from "vitest";
+import { KONTROLLEN, pruefeGeste } from "../../../scripts/v10/lauf4/geste-schema.mjs";
+import { weltJ0, gesteSpielen } from "../../../scripts/v10/lauf4/banc/spieler.mjs";
+import { zustandSetzen } from "../../../scripts/v10/lauf4/banc/sandkasten.mjs";
+import { ESSAI_KEY, ESSAI_BEREICH } from "./fixtures/falsche-tore.js";
+
+const TAG = "2026-11-26";
+const FIX = "src/__tests__/lauf4/fixtures/falsche-tore.js";
+const LOHN = { profil: "lohn", konto: "p-vt2609-lohn" };
+/** Le monde du J0, où le registre de l'essai existe et est vide. */
+let J0E = null;
+
+/** Un geste d'essai : une porte, un ou plusieurs contrôles, rien de plus. */
+function geste({ nom, tor, kontrollen, param = null, eingabe = null, ...rest }) {
+  const g = {
+    id: `${TAG}|lohn|essai-${nom}|E1`, tag: TAG, uhr: `${TAG}T09:00`, akteur: LOHN,
+    quelle: "kontrolle", herkunft: `${FIX} (porte d'essai du lot K2)`,
+    tor, torDatei: FIX,
+    eingabe: eingabe || { satzId: nom, maId: "m01", datum: TAG, text: "Essai LAUF 4", grund: "LAUF 4 · motif de l'essai" },
+    erwartet: { ergebnis: "ok" },
+    kontrollen,
+    deckt: kontrollen.length ? kontrollen.map((x) => `kontrolle:${x}`) : ["kontrolle:GOOD ACTOR"],
+    banc: { spielbar: true },
+    ecran: { spielbar: false, motif: "porte d'essai du banc : elle n'existe pas à l'écran" },
+    text: `Porte d'essai « ${tor} » : ${kontrollen.join(", ") || "aucun contrôle"}`,
+    ...rest,
+  };
+  if (param) g.kontrollParameter = param;
+  return g;
+}
+
+const RECHTE = { bereich: ESSAI_BEREICH };
+/** Le geste part toujours du même monde : un essai n'hérite jamais d'un autre. */
+async function spiel(g) {
+  await zustandSetzen(J0E);
+  expect(pruefeGeste(g), g.id).toEqual([]);
+  return gesteSpielen(g, { tag: TAG });
+}
+const kon = (z, name) => (z.kontrollen || []).find((x) => x.kontrolle === name);
+/** Le verdict et le motif d'un contrôle, en une ligne lisible. */
+async function essai(nom, tor, kontrolle, { param = null, ...rest } = {}) {
+  const z = await spiel(geste({ nom, tor, kontrollen: [kontrolle], param, ...rest }));
+  const k = kon(z, kontrolle);
+  expect(k, `${kontrolle} n'a pas été joué sur ${tor}`).toBeTruthy();
+  return { z, k };
+}
+
+beforeAll(async () => {
+  vi.useFakeTimers({ now: new Date(2026, 10, 25, 6), toFake: ["Date"] });
+  const j0 = await weltJ0();
+  J0E = { ...j0, mem: { ...j0.mem, [ESSAI_KEY]: [] } };
+}, 300000);
+afterAll(() => vi.useRealTimers());
+
+// ------------------------------------------------------------
+//  ① La porte juste : les onze exécuteurs trouvent leur vert
+// ------------------------------------------------------------
+describe("LAUF 4 · exécuteurs · la porte juste", () => {
+  let Z = null;
+  beforeAll(async () => {
+    Z = await spiel(geste({
+      nom: "juste", tor: "essaiRepository.schreiben", kontrollen: [...KONTROLLEN],
+      param: {
+        "WRONG ACTOR": RECHTE, "LIVE RIGHT REMOVED": RECHTE,
+        NOTIFICATION: { an: "ma:m01" },
+        "RÜCKWEG": { tor: "essaiRepository.rueckweg", torDatei: FIX,
+          eingabe: { satzId: "juste", maId: "m01", datum: TAG, grund: "LAUF 4 · Rückweg de l'essai" } },
+      },
+    }));
+  }, 120000);
+
+  it("① le geste est vert, et les onze contrôles ont été joués", () => {
+    expect(Z.verdict, Z.motif).toBe("PASS");
+    expect((Z.kontrollen || []).map((k) => k.kontrolle).sort()).toEqual([...KONTROLLEN].sort());
+    expect(Z.ergebnis.erhalten).toBe("ok");
+  });
+
+  it("② dix contrôles sur onze sont PASS ; la version périmée reste hors du banc", () => {
+    const parVerdict = {};
+    for (const k of Z.kontrollen) (parVerdict[k.verdict] = parVerdict[k.verdict] || []).push(k.kontrolle);
+    expect((parVerdict.PASS || []).sort()).toEqual(KONTROLLEN.filter((k) => k !== "STALE VERSION/CAS").sort());
+    expect(parVerdict.FAIL).toBeUndefined();
+    expect(kon(Z, "STALE VERSION/CAS").verdict).toBe("NICHT_SPIELBAR");
+    expect(kon(Z, "STALE VERSION/CAS").motif).toMatch(/storage\.js:691/);
+  });
+
+  it("③ chaque vert porte sa mesure, pas seulement son mot", () => {
+    expect(kon(Z, "WRONG ACTOR").mesure).toMatchObject({ bereich: ESSAI_BEREICH, ergebnis: "refus", geschrieben: [] });
+    expect(kon(Z, "WRONG ACTOR").mesure.akteur).not.toBe("lohn");
+    expect(kon(Z, "LIVE RIGHT REMOVED").mesure).toMatchObject({ entzogen: "lohn", ergebnis: "refus", geschrieben: [] });
+    expect(kon(Z, "CLOSED MONTH").mesure).toMatchObject({ monat: "2026-11", ergebnis: "refus" });
+    expect(kon(Z, "CLOSED MONTH").mesure.motif).toMatch(/geschlossen/);
+    expect(kon(Z, "MISSING REASON").mesure).toMatchObject({ feld: "grund", ergebnis: "refus" });
+    expect(kon(Z, "AUDIT").mesure.eintraege).toEqual([expect.objectContaining({
+      domaene: "lauf4-essai", aktion: "essai_geschrieben", akteur: "VT2609 Lohn · Sabine Krug",
+      grund: "LAUF 4 · motif de l'essai" })]);
+    expect(kon(Z, "NOTIFICATION").mesure).toMatchObject({ erreicht: ["ma:m01"] });
+    expect(kon(Z, "RÜCKWEG").mesure).toMatchObject({ tor: "essaiRepository.rueckweg", ergebnis: "ok", magasin: [] });
+  });
+});
+
+// ------------------------------------------------------------
+//  ② Les portes fautives : chaque exécuteur sait dire NON
+// ------------------------------------------------------------
+describe("LAUF 4 · exécuteurs · les portes fautives", () => {
+  it("① GOOD ACTOR : une porte qui refuse celui qui a le droit", async () => {
+    const { z, k } = await essai("good", "laxRepository.immerRefus", "GOOD ACTOR");
+    expect(k.verdict).toBe("FAIL");
+    expect(k.motif).toMatch(/refusé au bon acteur \(lohn\)/);
+    expect(z.verdict).toBe("FAIL");
+  });
+
+  it("② WRONG ACTOR : une porte sans garde laisse écrire un profil sans droit", async () => {
+    const { k } = await essai("wrong", "ohneWacheRepository.schreiben", "WRONG ACTOR", { param: { "WRONG ACTOR": RECHTE } });
+    expect(k.verdict).toBe("FAIL");
+    expect(k.motif).toMatch(/accepté sous « \w+ », qui n'a pas le droit « buero »/);
+    expect(k.mesure.ergebnis).toBe("ok");
+    expect(k.mesure.geschrieben).toEqual([ESSAI_KEY]);
+  });
+
+  it("③ LIVE RIGHT REMOVED : le droit retiré en cours de session ne change rien", async () => {
+    const { k } = await essai("live", "ohneWacheRepository.schreiben", "LIVE RIGHT REMOVED", { param: { "LIVE RIGHT REMOVED": RECHTE } });
+    expect(k.verdict).toBe("FAIL");
+    expect(k.motif).toMatch(/droit « buero » retiré à « lohn », l'écriture passe encore/);
+  });
+
+  it("④ CLOSED MONTH : une porte qui écrit encore une date du mois clos", async () => {
+    const { k } = await essai("mois", "laxRepository.ohneMonatsschloss", "CLOSED MONTH");
+    expect(k.verdict).toBe("FAIL");
+    expect(k.motif).toMatch(/2026-11 clos, l'écriture datée de 2026-11 passe/);
+    expect(k.mesure.monat).toBe("2026-11");
+  }, 60000);
+
+  it("⑤ MISSING REASON : une porte qui accepte sans motif", async () => {
+    const { k } = await essai("grund", "laxRepository.ohneGrund", "MISSING REASON");
+    expect(k.verdict).toBe("FAIL");
+    expect(k.motif).toMatch(/sans « grund », l'écriture passe/);
+  });
+
+  it("⑥ DOUBLE CLICK et IDEMPOTENCE : une porte qui ajoute à chaque appel", async () => {
+    const dc = await essai("dopp", "laxRepository.doppelt", "DOUBLE CLICK");
+    expect(dc.k.verdict).toBe("FAIL");
+    expect(dc.k.motif).toMatch(/deux appels en vol n'égalent pas un appel/);
+    expect(dc.k.mesure.abweichung).toEqual([ESSAI_KEY]);
+    const id = await essai("dopp2", "laxRepository.doppelt", "IDEMPOTENCE");
+    expect(id.k.verdict).toBe("FAIL");
+    expect(id.k.motif).toMatch(/le geste rejoué change le monde/);
+  });
+
+  it("⑦ AUDIT : une porte qui écrit sans rien dire au journal", async () => {
+    const { k } = await essai("audit", "laxRepository.ohneJournal", "AUDIT");
+    expect(k.verdict).toBe("FAIL");
+    expect(k.motif).toBe("aucune entrée au journal");
+    expect(k.mesure.eintraege).toEqual([]);
+  });
+
+  it("⑧ NOTIFICATION : aucun avis, l'avis au mauvais destinataire, l'avis qui part à deux, la cloche muette", async () => {
+    // a) la porte écrit et ne sonne pas.
+    const muet = await essai("avis0", "laxRepository.ohneJournal", "NOTIFICATION", { param: { NOTIFICATION: { an: "ma:m01" } } });
+    expect(muet.k.verdict).toBe("FAIL");
+    expect(muet.k.motif).toBe("aucun avis n'est parti");
+    // b) elle sonne, mais pas chez celui qui est dû.
+    const faux = await essai("avis1", "laxRepository.falscherEmpfaenger", "NOTIFICATION", { param: { NOTIFICATION: { an: "ma:m01" } } });
+    expect(faux.k.verdict).toBe("FAIL");
+    expect(faux.k.motif).toMatch(/avis non annoncé pour dispo:einsatzleiter/);
+    // c) elle sonne chez celui qui est dû ET chez un autre, que le geste ne nomme pas.
+    const deux = await essai("avis2", "laxRepository.zweiEmpfaenger", "NOTIFICATION", { param: { NOTIFICATION: { an: "ma:m01" } } });
+    expect(deux.k.verdict).toBe("FAIL");
+    expect(deux.k.motif).toMatch(/avis non annoncé pour dispo:verwaltung/);
+    expect(deux.k.mesure.avis.map((n) => n.an).sort()).toEqual(["dispo:verwaltung", "ma:m01"]);
+    // d) le geste annonce deux destinataires, la porte juste n'en sert qu'un :
+    //    la cloche qui manque est nommée, et ce n'est pas la porte qu'on accuse à tort.
+    const fehlt = await essai("avis3", "essaiRepository.schreiben", "NOTIFICATION",
+      { param: { NOTIFICATION: { an: ["ma:m01", "dispo:lohn"] } } });
+    expect(fehlt.k.verdict).toBe("FAIL");
+    expect(fehlt.k.motif).toMatch(/l'avis pour « dispo:lohn » n'arrive pas à sa cloche/);
+    // Témoin contraire : la même porte, pour le seul destinataire qu'elle sert, est verte.
+    const ok = await essai("avis4", "essaiRepository.schreiben", "NOTIFICATION", { param: { NOTIFICATION: { an: "ma:m01" } } });
+    expect(ok.k.verdict).toBe("PASS");
+    expect(ok.k.motif).toMatch(/à ma:m01, et à lui seul/);
+  });
+
+  it("⑨ RÜCKWEG : un geste inverse qui laisse une trace, et un qui refuse", async () => {
+    const spur = await essai("rw1", "essaiRepository.schreiben", "RÜCKWEG", {
+      param: { "RÜCKWEG": { tor: "laxRepository.rueckwegMitSpur", torDatei: FIX,
+        eingabe: { satzId: "rw1", maId: "m01", datum: TAG, grund: "LAUF 4 · Rückweg fautif" } } },
+    });
+    expect(spur.k.verdict).toBe("FAIL");
+    expect(spur.k.motif).toMatch(/ne remet pas l'état d'avant/);
+    expect(spur.k.mesure.magasin).toEqual([ESSAI_KEY]);
+    const nein = await essai("rw2", "essaiRepository.schreiben", "RÜCKWEG", {
+      param: { "RÜCKWEG": { tor: "laxRepository.rueckwegVerweigert", torDatei: FIX,
+        eingabe: { satzId: "rw2", maId: "m01", datum: TAG, grund: "LAUF 4 · Rückweg refusé" } } },
+    });
+    expect(nein.k.verdict).toBe("FAIL");
+    expect(nein.k.motif).toMatch(/refuse : Essai : dieser Rückweg ist nicht vorgesehen/);
+  });
+
+  it("⑩ STALE VERSION/CAS : une porte qui PORTE la collision la fait voir", async () => {
+    const { k } = await essai("stale", "kollisionRepository.schreiben", "STALE VERSION/CAS");
+    expect(k.verdict).toBe("PASS");
+    expect(k.motif).toMatch(/la seconde est refusée, collision nommée/);
+    expect(k.mesure).toMatchObject({ erste: "ok", zweite: "refus" });
+  });
+});
+
+// ------------------------------------------------------------
+//  ③ Ce que le joueur fait de ce qu'il ne peut pas jouer
+// ------------------------------------------------------------
+describe("LAUF 4 · le joueur devant l'injouable", () => {
+  it("① un essai qui lève devient un rouge NOMMÉ, et le geste continue", async () => {
+    const { z, k } = await essai("lev", "essaiRepository.schreiben", "STALE VERSION/CAS", {
+      param: { "STALE VERSION/CAS": { eingabe: { satzId: "lev", maId: "{{unbekannt:x}}", datum: TAG, grund: "x" } } },
+    });
+    expect(k.verdict).toBe("FAIL");
+    expect(k.motif).toMatch(/l'essai a levé : gabarit inconnu/);
+    // Le geste lui-même a bien été joué, et le banc n'est pas tombé.
+    expect(z.ergebnis.erhalten).toBe("ok");
+    expect(z.verdict).toBe("FAIL");
+    expect(Number.isInteger(z.dauer_ms)).toBe(true);
+  });
+
+  it("② un geste déclaré non jouable au banc le reste, avec son motif", async () => {
+    const z = await spiel(geste({ nom: "ns", tor: "essaiRepository.schreiben", kontrollen: ["GOOD ACTOR"],
+      banc: { spielbar: false, motif: "la porte de cet essai est à nommer par le lot de conversion" } }));
+    expect(z.verdict).toBe("NICHT_SPIELBAR");
+    expect(z.motif).toMatch(/à nommer par le lot de conversion/);
+    expect(z.kontrollen).toBeUndefined();
+  });
+
+  it("③ une porte que personne ne porte est une faute de conversion (FEHLER)", async () => {
+    const z = await spiel(geste({ nom: "nix", tor: "nirgendsRepository.schreiben", kontrollen: ["GOOD ACTOR"], torDatei: null }));
+    expect(z.verdict).toBe("FEHLER");
+    expect(z.motif).toMatch(/porte inconnue du Gate Sweep et sans torDatei/);
+  });
+
+  it("④ un monde qui ne porte pas l'objet du geste est un M, pas un rouge de l'app", async () => {
+    const z = await spiel(geste({ nom: "monde", tor: "bestaetigungRepository.antwort", kontrollen: ["GOOD ACTOR"],
+      // m05 ne travaille que sur B01 dans le monde du 12.10 (oracle K3) :
+      // la cellule m05/B02 est vide, et c'est le monde qui le dit.
+      torDatei: null, eingabe: { maId: "m05", baustelle: "B02", antwort: "bestaetigt" } }));
+    expect(z.verdict).toBe("MONDE");
+    expect(z.motif).toMatch(/n'existe pas au plan|aucune Schicht/);
+  });
+});

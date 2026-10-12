@@ -25,7 +25,11 @@ import { DATENSATZ, phaseBis, baustelleName } from "./welt.js";
 import { mondeMitLohn, basis, KEYS, MONATE, E2 } from "./messung.js";
 
 const ZIEL = join(process.cwd(), "docs", "AUTOPILOT", "VT2609");
-const JALONS = [phaseBis("A1"), phaseBis("A2"), DATENSATZ.periode.bis];
+// 11.10.2026 · LAUF 4 : les quatre jalons de l'écran (concept LAUF 4, §7 point 3) — 30.11, 05.12,
+// 09.12 (fin des sept chantiers) et 16.12 (fin du test). Leur version de référence vit désormais
+// dans orakel.json#jalons, dérivée par messung.js#jalonMessen ; ce banc garde son format pour les
+// sondes d'écran qui lisent docs/AUTOPILOT/VT2609/ORAKEL-<date>.json.
+const JALONS = [phaseBis("A1"), phaseBis("A2"), DATENSATZ.baustellenEnde, DATENSATZ.periode.bis];
 const DEMANDE = (process.env.VT2609_BIS || "").trim();
 const DATEN = DEMANDE === "alle" ? JALONS : DEMANDE ? [DEMANDE] : [phaseBis("A1")];
 

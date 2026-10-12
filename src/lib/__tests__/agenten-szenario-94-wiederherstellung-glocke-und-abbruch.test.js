@@ -176,6 +176,11 @@ describe("S94 · la coupure se DÉPOSE — cellule « Backup (coupure) » du tab
     for (const k of Object.keys(MEM)) delete MEM[k];
   });
 
+  // Deux passages complets de restauration + dix reprises de collision sur le
+  // premier : mesuré à ~21 s sur un conteneur cloud (vitest run, 11.10.2026),
+  // juste au-dessus du défaut de vitest (20000 ms) — jamais un blocage, une
+  // marge trop courte. Même garde que v10.oeil-sol-propre-port-libre.test.js
+  // pour ses cas réellement longs.
   it("10:01 la platte est pleine — la coupure survit au toast : elle NOMME l'étape, ce qui est écrit et ce qui reste", async () => {
     const photo = await sammleBackup();
     LAGER = new Map();
@@ -223,7 +228,7 @@ describe("S94 · la coupure se DÉPOSE — cellule « Backup (coupure) » du tab
     const log = await sGet(EVENTLOG_KEY, []);
     expect(log.some((e) => e && e.aktion === "backup_wiederhergestellt"),
       "la reprise a sa ligne").toBe(true);
-  });
+  }, 40000);
 
   it("l'accusé de lecture efface le bandeau et ne répare RIEN d'autre", async () => {
     const photo = await sammleBackup();

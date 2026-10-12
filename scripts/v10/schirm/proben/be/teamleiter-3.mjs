@@ -139,6 +139,48 @@ import { readFileSync } from "node:fs";
 import { baustelleName, warten, schreibungenAbwarten, hatBetrag, DATENSATZ } from "../_vt2609-kampagne.mjs";
 import { naviZu } from "../_a9-navi.mjs";
 import { paketName, refusUrteil, stummUrteil } from "./_ln-anfordern-refus.mjs";
+import { waehlen, lireWahl, wahlOptionenLesen } from "../_hauswahl.mjs";
+
+// 09.10.2026, audit lot 1 : LES DEUX LISTES DU VERLAUF SONT DES JOSANWAHL
+// (VerlaufView.jsx l.437 `verlauf.filter-bereich`, l.449
+// `verlauf.filter-zeitraum`). `setzeWert(".vlf-filter select…")` ne
+// trouvait aucun element et rendait null SANS le dire : la periode restait
+// celle du jour, le domaine « alle », et la lecture des traces LN attendait
+// 240 s une `einheit.value` qui n existe plus. Les options ne portent plus
+// leur valeur : la periode se pose par son rang (l.450 a l.454), le domaine
+// par son pictogramme (DOMAENE_IC, l.68 a l.73 ; meme table que
+// be/_master-gemeinsam).
+const VLF_ZEITRAUM = ["tag", "woche", "monat", "jahr", "alle"];
+const VLF_ZEITRAUM_ANKER = "verlauf.filter-zeitraum";
+const VLF_BEREICH_ANKER = "verlauf.filter-bereich";
+const VLF_DOMAENE_IC = { ln: "✅" };
+const vlfJw = (page) => page.evaluate((a) => !!document.querySelector(`.jw-knopf[data-anker="${a}"]`), VLF_ZEITRAUM_ANKER).catch(() => false);
+/** Pose la periode du Verlauf ; rend le libelle pose (pour la relecture). */
+async function vlfZeitraum(page, wert) {
+  if (!(await vlfJw(page))) { const r = await setzeWert(page, ".vlf-filter select.vlf-einheit", wert); return { ok: !!r, text: null, nativ: true }; }
+  const i = VLF_ZEITRAUM.indexOf(wert);
+  if (i < 0) return { ok: false, grund: `periode « ${wert} » hors de VLF_ZEITRAUM` };
+  const r = await waehlen(page, null, VLF_ZEITRAUM_ANKER, i, { marke: "tl3-vlf-zeitraum" });
+  return { ok: !!r.ok, text: r.text || null, grund: r.grund || null };
+}
+/** Les libelles des domaines offerts (sans « alle Bereiche », rang 0). */
+async function vlfBereiche(page) {
+  if (!(await vlfJw(page))) {
+    return page.evaluate(() => [...document.querySelectorAll(".vlf-filter select.inp:not(.vlf-einheit) option")].map((x) => x.value).filter(Boolean));
+  }
+  const r = await wahlOptionenLesen(page, VLF_BEREICH_ANKER);
+  return r.ok ? (r.optionen || []).slice(1).map((x) => String(x.text || "").replace(/\s+/g, " ").trim()) : [];
+}
+/** Pose le domaine : `wahl` est un libelle lu par vlfBereiche, « » pour
+ *  « alle Bereiche », ou un code natif. */
+async function vlfBereichSetzen(page, wahl) {
+  if (!(await vlfJw(page))) return setzeWert(page, ".vlf-filter select.inp:not(.vlf-einheit)", wahl);
+  if (!wahl) return waehlen(page, null, VLF_BEREICH_ANKER, 0, { marke: "tl3-vlf-bereich" });
+  const alle = await vlfBereiche(page);
+  const i = alle.indexOf(wahl);
+  if (i < 0) return { ok: false, grund: `le domaine « ${wahl} » n est pas offert` };
+  return waehlen(page, null, VLF_BEREICH_ANKER, i + 1, { marke: "tl3-vlf-bereich" });
+}
 
 // ------------------------------------------------------------
 //  LES OUTILS DE CE LOT (locaux expres : un lot ne modifie aucun fichier
@@ -478,8 +520,15 @@ async function verlaufLesen(page, o, { domaene = "", suche = "", sekunden = 20 }
   if (!da) return { ok: false, grund: "l ecran Verlauf est atteint mais ne rend pas sa barre de filtres (.vlf .vlf-filter) en 20 s" };
   // « alles » comme periode : un geste pose il y a une heure ne doit pas
   // tomber hors d une fenetre de jour mal placee par l horloge de test.
-  await setzeWert(page, ".vlf-filter select.vlf-einheit", "alle");
-  if (domaene) await setzeWert(page, ".vlf-filter select.inp:not(.vlf-einheit)", domaene);
+  // 09.10.2026 : par la liste de la maison (voir l en-tete VLF_*). Un
+  // domaine sans pictogramme propre s ecrit « • <clef> » (dIc, l.75).
+  await vlfZeitraum(page, "alle");
+  if (domaene && (await vlfJw(page))) {
+    const alle = await vlfBereiche(page);
+    const ic = VLF_DOMAENE_IC[domaene];
+    const pick = alle.find((t) => (ic ? t.startsWith(ic + " ") : (t === `• ${domaene}` || t.toLowerCase().endsWith(" " + domaene))));
+    if (pick) await vlfBereichSetzen(page, pick);
+  } else if (domaene) await setzeWert(page, ".vlf-filter select.inp:not(.vlf-einheit)", domaene);
   await setzeWert(page, ".vlf-filter input.vlf-such", suche || "");
   const gefunden = await abwarten(page, (s) => {
     const n = (x) => String(x || "").replace(/\s+/g, " ").trim();
@@ -562,8 +611,27 @@ export const GESTE = {
     // (1) la Baustelle. On lit leurs options AVANT de choisir : un canal sans
     // Sakra dans le plan n en offre aucune, et c est un fait du monde, pas un
     // defaut de l ecran.
-    const empfOpt = await optionen(page, ".kanal-compose select.inp", 0);
-    const bstOpt = await optionen(page, ".kanal-compose select.inp", 1);
+    // 09.10.2026, audit lot 1 : les deux listes sont des JosanWahl
+    // (SakraKanal.jsx l.160 et l.171) ; `optionen(".kanal-compose select")`
+    // rendait null, le message partait sans destinataire ni Baustelle sans
+    // que le rapport le dise. Les options se lisent dans la feuille : rang 0
+    // l option vide, puis « @ <nom> » et « 🚧 <Baustelle> » (valeur = ce qui
+    // suit le signe), et le choix se fait par le rang (`i`).
+    const kanalJw = await page.evaluate(() => !document.querySelector(".kanal-compose select") && !!document.querySelector(".kanal-compose .jw-knopf"));
+    const kanalOpt = async (index, zeichen) => {
+      if (!kanalJw) return optionen(page, ".kanal-compose select.inp", index);
+      const r = await wahlOptionenLesen(page, { innerhalb: ".kanal-compose", index });
+      if (!r.ok) return null;
+      return (r.optionen || []).map((x, i) => {
+        const t = String(x.text || "").replace(/\s+/g, " ").trim();
+        return { value: i === 0 ? "" : (t.startsWith(zeichen + " ") ? t.slice(zeichen.length + 1) : t), text: t, i };
+      });
+    };
+    const kanalSetzen = async (index, opt) => (kanalJw
+      ? (await waehlen(page, null, { innerhalb: ".kanal-compose", index }, opt.i, { marke: `tl3-kanal-${index}` })).ok
+      : setzeWert(page, ".kanal-compose select.inp", opt.value, index));
+    const empfOpt = await kanalOpt(0, "@");
+    const bstOpt = await kanalOpt(1, "🚧");
     const zielEmpf = (empfOpt || []).find((x) => x.value);
     const weltName = baustelleName(WELT_KEYS[0] || "");
     const zielBst = (bstOpt || []).find((x) => x.value && weltName && x.value.includes(weltName))
@@ -577,8 +645,10 @@ export const GESTE = {
       // aller-retour propre a chaque lauf.
       gesendet = { neu: false, grund: "le message marque de ce lot est deja au fil : il est relu, pas redepose" };
     } else {
-      if (zielEmpf) await setzeWert(page, ".kanal-compose select.inp", zielEmpf.value, 0);
-      if (zielBst) await setzeWert(page, ".kanal-compose select.inp", zielBst.value, 1);
+      if (zielEmpf) { await kanalSetzen(0, zielEmpf); await warten(300); }
+      // La liste des destinataires se remet a « » apres un choix (elle
+      // ajoute une pastille) : la Baustelle reste la 2e liste.
+      if (zielBst) { await kanalSetzen(1, zielBst); await warten(300); }
       const champ = await setzeWert(page, ".kanal-compose textarea.inp", text);
       if (!champ) {
         return { statut: "BLOCKED", lu: { avant, empfOpt, bstOpt },
@@ -808,13 +878,24 @@ export const GESTE = {
       if (!wo.ok) return { ok: false, grund: wo.grund, zeilen: [] };
       const da = await abwarten(page, () => (document.querySelector(".vlf .vlf-filter") ? { da: true } : null), null, 240);
       if (!da) return { ok: false, grund: "l ecran Verlauf ne rend pas sa barre de filtres (.vlf .vlf-filter) en 240 s", zeilen: [] };
-      await setzeWert(page, ".vlf-filter select.vlf-einheit", "tag");
-      await setzeWert(page, ".vlf-filter select.inp:not(.vlf-einheit)", "ln");
+      const zr = await vlfZeitraum(page, "tag");
+      await warten(300);
+      if (await vlfJw(page)) {
+        const lnText = (await vlfBereiche(page)).find((t) => t.startsWith(VLF_DOMAENE_IC.ln + " "));
+        if (lnText) await vlfBereichSetzen(page, lnText);
+      } else {
+        await setzeWert(page, ".vlf-filter select.inp:not(.vlf-einheit)", "ln");
+      }
+      await warten(300);
       await setzeWert(page, ".vlf-filter input.vlf-such", suche);
-      const stand = await bisWahr(() => page.evaluate((q) => {
+      const stand = await bisWahr(() => page.evaluate(({ q, tagText, anker }) => {
         const n = (x) => String(x || "").replace(/\s+/g, " ").trim();
         const such = document.querySelector(".vlf-filter input.vlf-such");
-        const einheit = document.querySelector(".vlf-filter select.vlf-einheit");
+        // Sous la JosanWahl, la periode se relit sur le bouton : son libelle
+        // doit etre celui que le choix « tag » vient de poser.
+        const jwE = document.querySelector(`.jw-knopf[data-anker="${anker}"] .jw-wert`);
+        const einheit = jwE ? { value: tagText && n(jwE.textContent) === n(tagText) ? "tag" : n(jwE.textContent) }
+          : document.querySelector(".vlf-filter select.vlf-einheit");
         const bereich = document.querySelector(".vlf-filter select.inp:not(.vlf-einheit)");
         const zahlText = n((document.querySelector(".vlf-zahl") || {}).innerText);
         const zahl = parseInt((zahlText.match(/\d+/) || ["-1"])[0], 10);
@@ -830,7 +911,7 @@ export const GESTE = {
         const gefiltert = !!such && such.value === q && !!einheit && einheit.value === "tag";
         const stabil = gefiltert && zahl >= 0 && ((zahl === 0 && leer) || (zeilen.length > 0 && zeilen.length === Math.min(zahl, 150)));
         return { zahlText, zahl, zeilen, leer, stabil, bereich: bereich ? bereich.value : null };
-      }, suche), (s) => s.stabil, 240);
+      }, { q: suche, tagText: zr.text, anker: VLF_ZEITRAUM_ANKER }), (s) => s.stabil, 240);
       const s = stand.wert || { zeilen: [], zahl: -1, zahlText: "" };
       if (!stand.ok) return { ok: false, grund: `la liste filtree du Verlauf ne se stabilise pas en 240 s (compte « ${s.zahlText || "illisible"} », ${s.zeilen.length} ligne(s) rendue(s))`, zeilen: s.zeilen };
       return { ok: true, zahl: s.zahl, zahlText: s.zahlText, bereich: s.bereich, zeilen: s.zeilen, gedeckelt: s.zahl > s.zeilen.length };
@@ -1768,15 +1849,15 @@ export const GESTE = {
         const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
         const sec = [...document.querySelectorAll("section.sec")].find((s) =>
           n((s.querySelector(".sec-n") || {}).innerText) === "✅" && s.querySelector(".sec-h button.btn-ghost"));
-        const g = sec && [...sec.querySelectorAll(".fgrid")].find((x) => x.querySelectorAll("label.f2 input.inp").length >= 2 && x.querySelector("select.inp"));
-        return g ? { felder: g.querySelectorAll("input.inp, select.inp").length } : null;
+        const g = sec && [...sec.querySelectorAll(".fgrid")].find((x) => x.querySelectorAll("label.f2 input.inp").length >= 2 && x.querySelector("select.inp, .jw-knopf"));
+        return g ? { felder: g.querySelectorAll("input.inp, select.inp, .jw-knopf").length } : null;
       }, null, 10);
       if (!formular) return { statut: "FAIL", lu: { navigation: wo, besucht, wirt }, grund: "« + Entscheidung vorschlagen » a ete clique et le formulaire de proposition (.fgrid avec deux label.f2 et un select) ne se monte pas en 10 s" };
       const gefuellt = await page.evaluate(({ m, p, v }) => {
         const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
         const sec = [...document.querySelectorAll("section.sec")].find((s) =>
           n((s.querySelector(".sec-n") || {}).innerText) === "✅" && s.querySelector(".sec-h button.btn-ghost"));
-        const g = sec && [...sec.querySelectorAll(".fgrid")].find((x) => x.querySelectorAll("label.f2 input.inp").length >= 2 && x.querySelector("select.inp"));
+        const g = sec && [...sec.querySelectorAll(".fgrid")].find((x) => x.querySelectorAll("label.f2 input.inp").length >= 2 && x.querySelector("select.inp, .jw-knopf"));
         if (!g) return null;
         const pose = (el, val) => {
           if (!el) return false;
@@ -1803,8 +1884,22 @@ export const GESTE = {
         // un champ de date. Les potentiels restent VIDES : zero dans le monde.
         const verantwortlich = [...g.querySelectorAll("label:not(.f2) input.inp")].find((x) => x.type !== "number" && x.type !== "date");
         const bereich = g.querySelector("select.inp");
-        return { problem: pose(f2[0], p), massnahme: pose(f2[1], m), verantwortlich: pose(verantwortlich, v), bereich: pose(bereich, "sonstiges") };
+        // 09.10.2026, audit lot 1 : le Bereich est une JosanWahl
+        // (WirtschaftCockpit.jsx l.811) ; le formulaire recoit son repere et
+        // le Bereich se pose hors de cet appel.
+        if (!bereich && g.querySelector(".jw-knopf")) {
+          document.querySelectorAll("[data-be-ziel=\"tl3-vorschlag\"]").forEach((x) => x.removeAttribute("data-be-ziel"));
+          g.setAttribute("data-be-ziel", "tl3-vorschlag");
+        }
+        return { problem: pose(f2[0], p), massnahme: pose(f2[1], m), verantwortlich: pose(verantwortlich, v),
+          bereich: bereich ? pose(bereich, "sonstiges") : (g.querySelector(".jw-knopf") ? "hauswahl" : false) };
       }, { m: massnahme, p: `${MARKE} · Prüfproblem dieser Bildschirmprobe (kein echter Befund)`, v: `${MARKE} · Teamleiter` });
+      // Le Bereich « sonstiges » : l option ecrit sa valeur telle quelle (l.812).
+      if (gefuellt && gefuellt.bereich === "hauswahl") {
+        await warten(300);
+        const w = await waehlen(page, null, { innerhalb: "[data-be-ziel=\"tl3-vorschlag\"]", index: 0 }, "sonstiges", { genau: true, marke: "tl3-vorschlag-bereich" });
+        gefuellt.bereich = !!w.ok;
+      }
       if (!gefuellt || !gefuellt.problem || !gefuellt.massnahme || !gefuellt.verantwortlich) {
         return { statut: "FAIL", lu: { navigation: wo, besucht, wirt, gefuellt },
           grund: "le formulaire de proposition est monte mais ses champs obligatoires (Problem, Maßnahme, Verantwortlich — entscheidungFehler, wirtschaft.js l.308-313) ne se laissent pas remplir" };
@@ -1814,7 +1909,7 @@ export const GESTE = {
         const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
         const sec = [...document.querySelectorAll("section.sec")].find((s) =>
           n((s.querySelector(".sec-n") || {}).innerText) === "✅" && s.querySelector(".sec-h button.btn-ghost"));
-        const g = sec && [...sec.querySelectorAll(".fgrid")].find((x) => x.querySelectorAll("label.f2 input.inp").length >= 2 && x.querySelector("select.inp"));
+        const g = sec && [...sec.querySelectorAll(".fgrid")].find((x) => x.querySelectorAll("label.f2 input.inp").length >= 2 && x.querySelector("select.inp, .jw-knopf"));
         const b = g && g.querySelector(".fakt button.btn-prim");
         if (!b || b.disabled) return { ok: false, grund: b ? "bouton ferme" : "aucun .fakt button.btn-prim" };
         b.scrollIntoView({ block: "center", behavior: "instant" });
@@ -2178,7 +2273,16 @@ export const GESTE = {
         gerendert: document.querySelectorAll(".vlf-e").length,
       };
     });
-    await setzeWert(page, ".vlf-filter select.vlf-einheit", "alle");
+    // 09.10.2026 : sous la JosanWahl, les options des deux listes ne sont pas
+    // dans le DOM ferme ; elles se lisent dans leur feuille, ici, avant tout
+    // geste (la premiere lecture les trouvait vides et le geste sortait FAIL
+    // « pas les filtres que la fiche nomme »).
+    if (await vlfJw(page)) {
+      const per = await wahlOptionenLesen(page, VLF_ZEITRAUM_ANKER);
+      grund0.filter.periode = per.ok ? (per.optionen || []).map((x) => String(x.text || "").trim()) : [];
+      grund0.filter.bereiche = ["", ...(await vlfBereiche(page))];
+    }
+    await vlfZeitraum(page, "alle");
     // La recherche libre est remise a vide : si l ecran est reste monte depuis
     // un autre geste de ce lot, une aiguille oubliee dans ce champ ferait lire
     // « sans filtre » une liste deja filtree.
@@ -2224,15 +2328,15 @@ export const GESTE = {
     }
     // Les domaines offerts se relisent APRES : archive depliee, `domaenen`
     // sort de `quelle`, qui inclut desormais l archive (l.339-341).
-    const bereiche = await page.evaluate(() =>
-      [...document.querySelectorAll(".vlf-filter select.inp:not(.vlf-einheit) option")].map((x) => x.value).filter(Boolean));
+    // Sous la JosanWahl, le domaine est son libelle « <pictogramme> <mot> ».
+    const bereiche = await vlfBereiche(page);
     const domaene = bereiche[0] || "";
     let mitFilter = ohneFilter;
     if (domaene) {
-      await setzeWert(page, ".vlf-filter select.inp:not(.vlf-einheit)", domaene);
+      await vlfBereichSetzen(page, domaene);
       await warten(1500);
       mitFilter = await zaehlen();
-      await setzeWert(page, ".vlf-filter select.inp:not(.vlf-einheit)", "");
+      await vlfBereichSetzen(page, "");
       await warten(600);
     }
     // ET LA RECHERCHE LIBRE, SUR LES LIGNES DE CE LOT : la marque isole ce
@@ -2510,12 +2614,26 @@ export const GESTE = {
       return { statut: "BLOCKED", lu: { navigation: wo },
         grund: `l ecran Baustellen-Postfach (vue « postfach ») n est pas atteignable par le menu : ${wo.grund}. Il appartient pourtant au socle commun STATS_BASE (roles.js l.135)` };
     }
+    // 09.10.2026, audit lot 1 : le selecteur de chantier est une JosanWahl
+    // (BaustellenPostfach.jsx l.1056, `inp w-text`) ; `select.w-text` ne se
+    // trouvait plus et le geste sortait BLOCKED « aucune Baustelle offerte ».
+    // Ses options se lisent dans la feuille, et le choix se fait par le rang.
+    const PF_WTEXT = ".plan-toolbar .jw.w-text";
+    let pfOptionen = null;
     const bereit = await abwarten(page, () => {
       const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
       const sel = document.querySelector(".plan-toolbar select.w-text");
-      if (!sel) return null;
+      if (!sel) {
+        const k = document.querySelector(".plan-toolbar .jw.w-text .jw-knopf");
+        return k ? { hauswahl: true, gewaehlt: n((k.querySelector(".jw-wert") || {}).textContent) } : null;
+      }
       return { optionen: [...sel.options].map((x) => n(x.text)).slice(0, 40), gewaehlt: sel.value };
     }, null, 30);
+    if (bereit && bereit.hauswahl) {
+      const r = await wahlOptionenLesen(page, PF_WTEXT);
+      pfOptionen = r.ok ? (r.optionen || []).map((x, i) => ({ text: String(x.text || "").replace(/\s+/g, " ").trim(), i })) : [];
+      bereit.optionen = pfOptionen.map((x) => x.text).slice(0, 40);
+    }
     if (!bereit) {
       const leer = await page.evaluate(() => {
         const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
@@ -2530,7 +2648,10 @@ export const GESTE = {
     let ziel = null;
     for (const k of WELT_KEYS) {
       const nom = baustelleName(k);
-      const opt = await page.evaluate((nm) => {
+      const opt = pfOptionen ? (() => {
+        const o2 = pfOptionen.find((x) => x.text.includes(nom));
+        return o2 ? { value: null, text: o2.text, i: o2.i } : null;
+      })() : await page.evaluate((nm) => {
         const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
         const sel = document.querySelector(".plan-toolbar select.w-text");
         if (!sel) return null;
@@ -2540,7 +2661,10 @@ export const GESTE = {
       if (opt) { ziel = { ...opt, key: k, weltName: nom }; break; }
     }
     if (!ziel) {
-      const erste = await page.evaluate(() => {
+      // Sous la JosanWahl, la premiere ligne de la feuille. Une liste sans
+      // Baustelle n ecrit que « Keine Treffer » (valeur vide, l.1061) : le
+      // dossier ne se relira alors pas, et le verdict plus bas le dit.
+      const erste = pfOptionen ? (pfOptionen.length ? { value: null, text: pfOptionen[0].text, i: 0 } : null) : await page.evaluate(() => {
         const sel = document.querySelector(".plan-toolbar select.w-text");
         const o2 = sel && [...sel.options].find((x) => x.value);
         return o2 ? { value: o2.value, text: (o2.text || "").replace(/\s+/g, " ").trim() } : null;
@@ -2551,7 +2675,12 @@ export const GESTE = {
       }
       ziel = { ...erste, key: null, weltName: null };
     }
-    await setzeWert(page, ".plan-toolbar select.w-text", ziel.value);
+    if (pfOptionen) {
+      const w = await waehlen(page, null, PF_WTEXT, ziel.i, { marke: "tl3-postfach-baustelle" });
+      if (!w.ok) return { statut: "BLOCKED", lu: { navigation: wo, ziel, selecteur: bereit }, grund: `le chantier « ${ziel.text} » ne se choisit pas : ${w.grund}` };
+    } else {
+      await setzeWert(page, ".plan-toolbar select.w-text", ziel.value);
+    }
 
     const dossier = await abwarten(page, (t) => {
       const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
