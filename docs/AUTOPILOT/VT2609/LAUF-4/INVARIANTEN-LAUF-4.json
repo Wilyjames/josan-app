@@ -47,7 +47,8 @@
       "state:notifv2",
       "state:durchfuehrung"
     ],
-    "adapter": "`weltAusSchnappschuss(snap)` (scripts/v10/lauf4/invarianten/welt.mjs) macht aus einem SCHNAPPSCHUSS-BANC-<tag>.json des Spielers (Los K2) ein Welt-Objekt: `zustand.mem` -> `kv`, `zustand.meldungen` -> `meldungen`, `erzeugt` -> `uhr`. Gemessen am 12.10: `zustand.mem` IST schon die Tabelle, die dieser Motor erwartet."
+    "adapter": "`weltAusSchnappschuss(snap)` (scripts/v10/lauf4/invarianten/welt.mjs) macht aus einem SCHNAPPSCHUSS-BANC-<tag>.json des Spielers (Los K2) ein Welt-Objekt: `zustand.mem` -> `kv`, `zustand.meldungen` -> `meldungen`, `erzeugt` -> `uhr`. Gemessen am 12.10: `zustand.mem` IST schon die Tabelle, die dieser Motor erwartet.",
+    "anker": "Jede Zitatzeile darf ein `anker` tragen: ein Stueck Text, das in der genannten Zeile (oder drei Zeilen darum) stehen MUSS. Der Bank des Registers prueft es. Grund, am 12.10 gemessen: die Zitate von src/legacy/App.jsx waren um 22 Zeilen verrutscht, weil der Sockel sich darunter bewegt hatte — und ein Bank, der nur fragt, ob die ZEILE existiert, sieht das nie. Eine Fundstelle prueft sich an ihrem Inhalt, nicht an ihrer Nummer."
   },
   "invarianten": [
     {
@@ -68,7 +69,8 @@
           "tor": "zeitbefundRepository.istSetzen",
           "datei": "src/modules/zeitbefund/repository.js",
           "zeile": 368,
-          "schreibt": "state:ist[<eKey>] = { von, bis, st?, ts, plan?, pause? } (Spiegel, Z. 389) und den Verlaufseintrag `zeitbefund_ist_gesetzt` mit `nachher: \"von–bis\"` (Z. 395)"
+          "schreibt": "state:ist[<eKey>] = { von, bis, st?, ts, plan?, pause? } (Spiegel, Z. 389) und den Verlaufseintrag `zeitbefund_ist_gesetzt` mit `nachher: \"von–bis\"` (Z. 395)",
+          "anker": "async istSetzen"
         }
       ],
       "leser": [
@@ -76,7 +78,8 @@
           "modul": "lohn",
           "was": "istEinsatz — die bezahlte Dauer",
           "datei": "src/lib/lohn.js",
-          "zeile": 621
+          "zeile": 621,
+          "anker": "export function istEinsatz"
         },
         {
           "modul": "ln",
@@ -88,7 +91,8 @@
           "modul": "verlauf",
           "was": "Verlaufsliste des Mitarbeiters",
           "datei": "src/lib/verlauf.js",
-          "zeile": 30
+          "zeile": 30,
+          "anker": "EVENTLOG_KEY"
         }
       ],
       "pruefung": "Fuer jede Zelle von `state:ist`: den JUENGSTEN Verlaufseintrag `zeitbefund_ist_gesetzt` zu derselben Schicht suchen (ueber `ref.sid`/`ref.tag`/`ref.name`, sonst ueber `details`), seine `nachher`-Spanne gegen `von–bis` der Zelle stellen. Verschieden => rot mit dem Paar (Zelle gegen Verlauf). Kein Eintrag im lebenden Fenster UND in keiner Archiv-Scheibe => `ohne_gegenstand` fuer diese Zelle (das lebende Fenster haelt nur 500 Eintraege, verlauf.js Z. 89).",
@@ -116,7 +120,8 @@
           "tor": "zeitbefundRepository.istSetzen",
           "datei": "src/modules/zeitbefund/repository.js",
           "zeile": 391,
-          "schreibt": "state:zeitbefunde[<id>].quellen.ist = { wer, wann, kanal }"
+          "schreibt": "state:zeitbefunde[<id>].quellen.ist = { wer, wann, kanal }",
+          "anker": "quellen"
         }
       ],
       "leser": [
@@ -159,7 +164,8 @@
           "tor": "bestaetigungRepository.antwort",
           "datei": "src/modules/bestaetigung/repository.js",
           "zeile": 137,
-          "schreibt": "state:conf2[<tag>_<name>].schichten[<sKey>] = { st, ts, quelle, v: fingerprint(snap), snap } (Z. 157, 169, 176)"
+          "schreibt": "state:conf2[<tag>_<name>].schichten[<sKey>] = { st, ts, quelle, v: fingerprint(snap), snap } (Z. 157, 169, 176)",
+          "anker": "async antwort"
         }
       ],
       "leser": [
@@ -167,7 +173,8 @@
           "modul": "bestaetigung",
           "was": "statusFuer — abgeleiteter Zustand `geaendert` samt Liste der Aenderungen",
           "datei": "src/modules/bestaetigung/logic.js",
-          "zeile": 199
+          "zeile": 199,
+          "anker": "gleicherFingerprint"
         },
         {
           "modul": "bestaetigung",
@@ -208,13 +215,15 @@
           "tor": "bestaetigungRepository.wocheBestaetigen",
           "datei": "src/modules/bestaetigung/repository.js",
           "zeile": 205,
-          "schreibt": "state:conf2[wKey(tag, name)] — und OHNE Wache: `tag` und `name` werden nicht geprueft (die Wache steht nur im Befehl, befehle.js Z. 201), so dass `wKey(undefined, undefined)` die Zeile `undefined_` schreibt"
+          "schreibt": "state:conf2[wKey(tag, name)] — und OHNE Wache: `tag` und `name` werden nicht geprueft (die Wache steht nur im Befehl, befehle.js Z. 201), so dass `wKey(undefined, undefined)` die Zeile `undefined_` schreibt",
+          "anker": "async wocheBestaetigen"
         },
         {
           "tor": "bestaetigungRepository.antwort",
           "datei": "src/modules/bestaetigung/repository.js",
           "zeile": 137,
-          "schreibt": "dieselbe Zeile, Schicht fuer Schicht; dieses Tor traegt seine Wachen im Magazin selbst (Z. 144)"
+          "schreibt": "dieselbe Zeile, Schicht fuer Schicht; dieses Tor traegt seine Wachen im Magazin selbst (Z. 144)",
+          "anker": "async antwort"
         }
       ],
       "leser": [
@@ -222,7 +231,8 @@
           "modul": "bestaetigung",
           "was": "wKey — die Zeile wird ueber Woche und Namen wiedergefunden",
           "datei": "src/modules/bestaetigung/logic.js",
-          "zeile": 56
+          "zeile": 56,
+          "anker": "export const wKey"
         },
         {
           "modul": "bestaetigung",
@@ -265,13 +275,15 @@
           "tor": "zeitbefundRepository.abrechnungSetzen / istSetzen",
           "datei": "src/modules/zeitbefund/repository.js",
           "zeile": 368,
-          "schreibt": "state:ist[<eKey>].abrechnung.minuten (Entscheidung) bzw. von/bis/st (Vorschlag)"
+          "schreibt": "state:ist[<eKey>].abrechnung.minuten (Entscheidung) bzw. von/bis/st (Vorschlag)",
+          "anker": "async istSetzen"
         },
         {
           "tor": "planungRepository.writeWeek",
           "datei": "src/data/repositories/planung.js",
           "zeile": 787,
-          "schreibt": "plan:week:<tag> — die geplante Spanne (uhrzeit)"
+          "schreibt": "plan:week:<tag> — die geplante Spanne (uhrzeit)",
+          "anker": "async writeWeek"
         }
       ],
       "leser": [
@@ -279,7 +291,8 @@
           "modul": "lohn",
           "was": "istEinsatz — die einzige Autoritaet",
           "datei": "src/lib/lohn.js",
-          "zeile": 621
+          "zeile": 621,
+          "anker": "export function istEinsatz"
         },
         {
           "modul": "lohn",
@@ -337,13 +350,15 @@
           "tor": "abschlussRepository.schliessen",
           "datei": "src/modules/abschluss/repository.js",
           "zeile": 197,
-          "schreibt": "state:monatsabschluss[<monat>] = { status: \"geschlossen\", geschlossenAm, verlauf: [{ aktion: \"geschlossen\", ts }] } (Z. 234)"
+          "schreibt": "state:monatsabschluss[<monat>] = { status: \"geschlossen\", geschlossenAm, verlauf: [{ aktion: \"geschlossen\", ts }] } (Z. 234)",
+          "anker": "async schliessen"
         },
         {
           "tor": "abschlussRepository.oeffnen",
           "datei": "src/modules/abschluss/repository.js",
           "zeile": 302,
-          "schreibt": "status: \"offen\", wiedergeoeffnetAm, verlauf: [{ aktion: \"geoeffnet\", ts }] (Z. 358)"
+          "schreibt": "status: \"offen\", wiedergeoeffnetAm, verlauf: [{ aktion: \"geoeffnet\", ts }] (Z. 358)",
+          "anker": "async oeffnen"
         }
       ],
       "leser": [
@@ -351,7 +366,8 @@
           "modul": "abschluss",
           "was": "istGeschlossen — die einzige Frage",
           "datei": "src/modules/abschluss/repository.js",
-          "zeile": 395
+          "zeile": 395,
+          "anker": "istGeschlossen"
         },
         {
           "modul": "zeitbefund",
@@ -417,7 +433,8 @@
           "modul": "legacy",
           "was": "PlanEdit — der Plan selbst",
           "datei": "src/legacy/App.jsx",
-          "zeile": 7474
+          "zeile": 7496,
+          "anker": "istGeschlossen"
         }
       ],
       "pruefung": "Aus `state:monatsabschluss[<monat>].verlauf` die SCHLIESS-INTERVALLE bauen (`geschlossen` oeffnet ein Intervall, `geoeffnet` schliesst es; ein noch offenes reicht bis `welt.uhr`). Dann drei Traeger gegen sie stellen: (a) `state:ist` — das Datum der Zelle kommt aus der Woche des Plans, der Schreibzeitpunkt aus `ts`; (b) die Vorschuss-Abzuege in `state:sonstige_antraege` — `abzuege[].monat` gegen `updatedAt` des Antrags; (c) die Rechnungs-Zuordnungen in `state:rechnungzuordnung` — `zr_von` UND `zr_bis` gegen `ts`. Liegt der Schreibzeitpunkt IN einem Schliess-Intervall des Monats, zu dem das Faktum datiert ist => rot mit dem Paar (Zeitpunkt der Schrift gegen Zeitpunkt der Schliessung). Ein Faktum ohne Zeitpunkt zaehlt nie als Verstoss (eine fehlende Angabe ist kein Beweis, zeitbefund/repository.js Z. 144).",
@@ -432,7 +449,7 @@
       "quelle": "Code: abschluss/repository.js 197-262 und 302-370; 14 Module mit `istGeschlossen`. Erbe: INVARIANTS.md 18.08 16:44 (die Migration, die die Lohn schliesst).",
       "bekannteBefunde": [
         {
-          "woher": "docs/AUTOPILOT/VT2609/BEFUNDE.jsonl, 12.10.2026 (Los K7, von der Koordination geprueft)",
+          "woher": "docs/AUTOPILOT/VT2609/BEFUNDE.jsonl, 12.10.2026 — n°466 (Klasse A, der Riegel prueft nur den Anfang der Periode) und n°467 (Klasse C, der Tabellenweg hat gar keinen Riegel), vom Los K7 gemessen und vom Los M4 numeriert und eingetragen",
           "klasse": "A und C",
           "satz": "Das Tor der Rechnungs-Zuordnung prueft nur den ANFANG des Leistungszeitraums (`rechnungMonatVerriegelt(zrVon)`, ln/rechnungRepository.js Z. 122 und 163 (nach n°465 vom 12.10, das die Wiederholungsfrage vor den Riegel gestellt hat)), und die Serverfunktion `rechnung_zeitraum_zuordnen` prueft den Monat gar nicht.",
           "folge": "Teil (c) dieser Pruefung wird am 07.12 rot werden, und das ist GEWOLLT: Wilfrid hat am 12.10 entschieden, den Befund nach dem LAUF 4 zu behandeln. Der Lauf soll ihn ZEIGEN. Kein Los flickt ihn unterwegs."
@@ -458,13 +475,15 @@
           "tor": "kaskade-journal.absichtSchreiben",
           "datei": "src/lib/kaskade-journal.js",
           "zeile": 168,
-          "schreibt": "state:kaskade_journal[] = { id, art, zweige: [], erledigt: {}, fehler: {}, offen: true, begonnenAm, letzterVersuchAm, versuche }"
+          "schreibt": "state:kaskade_journal[] = { id, art, zweige: [], erledigt: {}, fehler: {}, offen: true, begonnenAm, letzterVersuchAm, versuche }",
+          "anker": "absichtSchreiben"
         },
         {
           "tor": "kaskade-journal.zweigErledigt / zweigGescheitert / absichtSchliessen",
           "datei": "src/lib/kaskade-journal.js",
           "zeile": 199,
-          "schreibt": "erledigt[<zweig>] / fehler[<zweig>] / offen: false"
+          "schreibt": "erledigt[<zweig>] / fehler[<zweig>] / offen: false",
+          "anker": "zweigErledigt"
         }
       ],
       "leser": [
@@ -511,13 +530,15 @@
           "tor": "stammdaten.mitarbeiterEntfernen",
           "datei": "src/lib/stammdaten.js",
           "zeile": 225,
-          "schreibt": "app:stammdaten — `mitarbeiter` ohne ihn, `loehne` ohne seinen Satz, `austritte[<id>] = { name, datum, personalnr, steuerklasse, vertrag, satz }` (Z. 255)"
+          "schreibt": "app:stammdaten — `mitarbeiter` ohne ihn, `loehne` ohne seinen Satz, `austritte[<id>] = { name, datum, personalnr, steuerklasse, vertrag, satz }` (Z. 255)",
+          "anker": "mitarbeiterEntfernen"
         },
         {
           "tor": "verwaltungRepository.mitarbeiterEntfernt",
           "datei": "src/modules/verwaltung/repository.js",
           "zeile": 984,
-          "schreibt": "die Kaskade des Austritts (Dokumente und Nachweise archiviert, Freigaben entfallen, Antraege archiviert, Fuhrpark und Fahrgemeinschaft benachrichtigt)"
+          "schreibt": "die Kaskade des Austritts (Dokumente und Nachweise archiviert, Freigaben entfallen, Antraege archiviert, Fuhrpark und Fahrgemeinschaft benachrichtigt)",
+          "anker": "async mitarbeiterEntfernt"
         }
       ],
       "leser": [
@@ -525,13 +546,15 @@
           "modul": "lohn",
           "was": "ausgeschiedenerStamm — die Lohnkarte eines Menschen, der keine mehr hat",
           "datei": "src/lib/stammdaten.js",
-          "zeile": 181
+          "zeile": 181,
+          "anker": "ausgeschiedenerStamm"
         },
         {
           "modul": "lohn",
           "was": "austrittsDatum — nach Id, dann nach Namen",
           "datei": "src/lib/stammdaten.js",
-          "zeile": 208
+          "zeile": 208,
+          "anker": "export function austrittsDatum"
         },
         {
           "modul": "verwaltung",
@@ -571,13 +594,15 @@
           "tor": "planungRepository.writeWeek",
           "datei": "src/data/repositories/planung.js",
           "zeile": 787,
-          "schreibt": "plan:week:<tag>.blocks[].pers[].perDay[] = { funktion, gemeldet, abgerechnet, auto, maId, abMaId, ... }"
+          "schreibt": "plan:week:<tag>.blocks[].pers[].perDay[] = { funktion, gemeldet, abgerechnet, auto, maId, abMaId, ... }",
+          "anker": "async writeWeek"
         },
         {
           "tor": "stammdaten.mitarbeiterEntfernen",
           "datei": "src/lib/stammdaten.js",
           "zeile": 225,
-          "schreibt": "app:stammdaten.austritte[<id>].datum"
+          "schreibt": "app:stammdaten.austritte[<id>].datum",
+          "anker": "mitarbeiterEntfernen"
         }
       ],
       "leser": [
@@ -625,7 +650,8 @@
           "tor": "fuhrparkRepository.mitarbeiterEntfernt",
           "datei": "src/modules/fuhrpark/repository.js",
           "zeile": 886,
-          "schreibt": "state:fuhrpark — `fahrzeuge[].mitarbeiterId = null`, offene `zuordnungen` mit `bis`, `beendetVon`, `beendetAm`, `beendetGrund: \"Mitarbeiter entfernt\"`; Verlauf `fahrzeug_freigegeben` und `fahrzeug_zuordnungen_beendet`"
+          "schreibt": "state:fuhrpark — `fahrzeuge[].mitarbeiterId = null`, offene `zuordnungen` mit `bis`, `beendetVon`, `beendetAm`, `beendetGrund: \"Mitarbeiter entfernt\"`; Verlauf `fahrzeug_freigegeben` und `fahrzeug_zuordnungen_beendet`",
+          "anker": "async mitarbeiterEntfernt"
         }
       ],
       "leser": [
@@ -633,7 +659,8 @@
           "modul": "fuhrpark",
           "was": "historieVon — wer wann fuhr",
           "datei": "src/modules/fuhrpark/logic.js",
-          "zeile": 264
+          "zeile": 264,
+          "anker": "export function historieVon"
         },
         {
           "modul": "fuhrpark",
@@ -675,7 +702,8 @@
           "tor": "unterkunftRepository.mitarbeiterEntfernt",
           "datei": "src/modules/unterkunft/repository.js",
           "zeile": 684,
-          "schreibt": "state:unterkunft — jede offene `belegungen[]` des Menschen bekommt `bis`, `beendetGrund: \"Mitarbeiter entfernt\"`, `beendetVon`, `beendetAm`; Verlauf `belegung_beendet` (Z. 703) und EINE Glocke `uk-austritt:<maId>` an `dispo:unterkunft` (Z. 710)"
+          "schreibt": "state:unterkunft — jede offene `belegungen[]` des Menschen bekommt `bis`, `beendetGrund: \"Mitarbeiter entfernt\"`, `beendetVon`, `beendetAm`; Verlauf `belegung_beendet` (Z. 703) und EINE Glocke `uk-austritt:<maId>` an `dispo:unterkunft` (Z. 710)",
+          "anker": "async mitarbeiterEntfernt"
         },
         {
           "tor": "verwaltungRepository.mitarbeiterEntfernt (die Kaskade)",
@@ -738,13 +766,15 @@
           "tor": "fuhrparkRepository.zuordnen",
           "datei": "src/modules/fuhrpark/repository.js",
           "zeile": 288,
-          "schreibt": "state:fuhrpark — `fahrzeuge[].mitarbeiterId` und `zuordnungen` ueber `zuordnungenAktualisiert` (Z. 327), das die offene Periode VORHER schliesst"
+          "schreibt": "state:fuhrpark — `fahrzeuge[].mitarbeiterId` und `zuordnungen` ueber `zuordnungenAktualisiert` (Z. 327), das die offene Periode VORHER schliesst",
+          "anker": "async zuordnen"
         },
         {
           "tor": "fuhrpark.logic.zuordnungenAktualisiert",
           "datei": "src/modules/fuhrpark/logic.js",
           "zeile": 244,
-          "schreibt": "setzt `bis`, `beendetVon`, `beendetAm` auf die offene Periode desselben Fahrzeugs, dann die neue"
+          "schreibt": "setzt `bis`, `beendetVon`, `beendetAm` auf die offene Periode desselben Fahrzeugs, dann die neue",
+          "anker": "zuordnungenAktualisiert"
         }
       ],
       "leser": [
@@ -752,7 +782,8 @@
           "modul": "fuhrpark",
           "was": "historieVon — offene Periode zuerst",
           "datei": "src/modules/fuhrpark/logic.js",
-          "zeile": 264
+          "zeile": 264,
+          "anker": "export function historieVon"
         },
         {
           "modul": "fuhrpark",
@@ -791,7 +822,8 @@
           "tor": "antraegeRepository.vorschussAbziehen",
           "datei": "src/modules/antraege/repository.js",
           "zeile": 767,
-          "schreibt": "state:sonstige_antraege.antraege[] — `abzuege[] = { monat, betrag, grund }` (Z. 824) und `status = vollstaendig ? \"abgezogen\" : \"genehmigt\"` (Z. 828)"
+          "schreibt": "state:sonstige_antraege.antraege[] — `abzuege[] = { monat, betrag, grund }` (Z. 824) und `status = vollstaendig ? \"abgezogen\" : \"genehmigt\"` (Z. 828)",
+          "anker": "async vorschussAbziehen"
         },
         {
           "tor": "antraegeRepository.statusSetzen (genehmigt)",
@@ -805,7 +837,8 @@
           "modul": "antraege",
           "was": "vorschussRest — die einzige Autoritaet von §7",
           "datei": "src/modules/antraege/timeline.js",
-          "zeile": 240
+          "zeile": 240,
+          "anker": "export function vorschussRest"
         },
         {
           "modul": "lohn",
@@ -846,13 +879,15 @@
           "tor": "rechnungRepository.bestaetigen",
           "datei": "src/modules/ln/rechnungRepository.js",
           "zeile": 102,
-          "schreibt": "state:rechnungzuordnung[<wtag|bi>] = { nr, betrag, bestaetigt, ... } (Z. 113-119), Verlauf und Glocke an chefin/projektmanager"
+          "schreibt": "state:rechnungzuordnung[<wtag|bi>] = { nr, betrag, bestaetigt, ... } (Z. 113-119), Verlauf und Glocke an chefin/projektmanager",
+          "anker": "async bestaetigen"
         },
         {
           "tor": "rechnungRepository.zeitraumZuordnen",
           "datei": "src/modules/ln/rechnungRepository.js",
           "zeile": 149,
-          "schreibt": "denselben `nr`/`betrag` auf JEDEN Kasten des Zeitraums (Z. 169-171), und OHNE `zr_von`/`zr_bis`"
+          "schreibt": "denselben `nr`/`betrag` auf JEDEN Kasten des Zeitraums (Z. 169-171), und OHNE `zr_von`/`zr_bis`",
+          "anker": "async zeitraumZuordnen"
         }
       ],
       "leser": [
@@ -905,7 +940,8 @@
           "tor": "verlauf.logEreignis",
           "datei": "src/lib/verlauf.js",
           "zeile": 30,
-          "schreibt": "state:eventlog (lebendes Fenster, 500 Eintraege) und state:eventlog_archiv_tag_<tag> fuer den Ueberlauf"
+          "schreibt": "state:eventlog (lebendes Fenster, 500 Eintraege) und state:eventlog_archiv_tag_<tag> fuer den Ueberlauf",
+          "anker": "EVENTLOG_KEY"
         }
       ],
       "leser": [
@@ -1000,7 +1036,8 @@
           "tor": "notificationsRepository.sende",
           "datei": "src/modules/notifications/repository.js",
           "zeile": 330,
-          "schreibt": "state:notifv2[] = { id, an, typ, titel, text, ziel, ... }"
+          "schreibt": "state:notifv2[] = { id, an, typ, titel, text, ziel, ... }",
+          "anker": "KV_NOTIF_V2_KEY"
         }
       ],
       "leser": [
@@ -1014,7 +1051,8 @@
           "modul": "diagnose",
           "was": "Kontrolle ⑤ `meldungen_ohne_empfaenger`",
           "datei": "src/lib/diagnose.js",
-          "zeile": 140
+          "zeile": 140,
+          "anker": "meldungen_ohne_empfaenger"
         }
       ],
       "pruefung": "`state:notifv2` als `meldungen: [{ id, an }]` an `diagnose()` geben (Gesetz von src/lib/diagnose.js, importiert) samt `gueltigeZiele` = die bekannten Adressen der Welt (`ma:<id>` aller Mitarbeiter, `dispo:<rolle>` aller Rollen). Befund `meldungen_ohne_empfaenger` mit `schwere !== \"hinweis\"` => rot mit der Liste der Glocken. Kein `gueltigeZiele` bildbar => `ohne_gegenstand` (NICHT gruen: diagnose.js Z. 126-135 nennt genau diese Falle, ein Gruen, das nichts gemessen hat).",
@@ -1042,7 +1080,8 @@
           "tor": "unterkunftRepository.belegen",
           "datei": "src/modules/unterkunft/repository.js",
           "zeile": 253,
-          "schreibt": "state:unterkunft[].belegungen[] = { id, maId, name, von, bis, bett }; bei Konflikt Verlauf `bett_doppelt_belegt` (Z. 281) und Glocke `uk-bett-doppelt:<unterkunftId>:<belegungId>` an `dispo:unterkunft` (Z. 287)"
+          "schreibt": "state:unterkunft[].belegungen[] = { id, maId, name, von, bis, bett }; bei Konflikt Verlauf `bett_doppelt_belegt` (Z. 281) und Glocke `uk-bett-doppelt:<unterkunftId>:<belegungId>` an `dispo:unterkunft` (Z. 287)",
+          "anker": "async belegen"
         }
       ],
       "leser": [
@@ -1050,7 +1089,8 @@
           "modul": "unterkunft",
           "was": "bettKonflikte — die Warnung am Schirm",
           "datei": "src/modules/unterkunft/logic.js",
-          "zeile": 88
+          "zeile": 88,
+          "anker": "export function bettKonflikte"
         },
         {
           "modul": "unterkunft",
@@ -1091,7 +1131,8 @@
           "tor": "planungRepository.writeWeek / writeWeekZusammengefuehrt",
           "datei": "src/data/repositories/planung.js",
           "zeile": 787,
-          "schreibt": "plan:week:<tag> — Kaesten, Tage, Zuweisungen"
+          "schreibt": "plan:week:<tag> — Kaesten, Tage, Zuweisungen",
+          "anker": "async writeWeek"
         }
       ],
       "leser": [
@@ -1099,7 +1140,8 @@
           "modul": "diagnose",
           "was": "Kontrolle ③ `widerspruechliche_schichten` (schwere `fehler`)",
           "datei": "src/lib/diagnose.js",
-          "zeile": 100
+          "zeile": 100,
+          "anker": "widerspruechliche_schichten"
         },
         {
           "modul": "lib",
@@ -1138,7 +1180,8 @@
           "tor": "planungRepository.writeWeek (Backend `dual`/`tables`)",
           "datei": "src/data/repositories/planung.js",
           "zeile": 787,
-          "schreibt": "plan:week:<tag> UND plan_wochen/plan_bloecke/schichten/schicht_zeilen ueber `weekToRows` (Z. 157)"
+          "schreibt": "plan:week:<tag> UND plan_wochen/plan_bloecke/schichten/schicht_zeilen ueber `weekToRows` (Z. 157)",
+          "anker": "async writeWeek"
         }
       ],
       "leser": [
@@ -1146,13 +1189,15 @@
           "modul": "data",
           "was": "rowsToWeek — der Rueckweg aus den Tabellen",
           "datei": "src/data/repositories/planung.js",
-          "zeile": 303
+          "zeile": 303,
+          "anker": "export function rowsToWeek"
         },
         {
           "modul": "data",
           "was": "tabellenAbgleichen — die Regel der App fuer den Vergleich (`gleichwertig(ohneStand(.))`)",
           "datei": "src/data/repositories/planung.js",
-          "zeile": 486
+          "zeile": 486,
+          "anker": "tabellenAbgleichen"
         }
       ],
       "pruefung": "Nur wenn `welt.tabellen` da ist (am Bank in MEM ist sie es nicht): fuer jede Woche aus `welt.kv` die Zeilen mit `weekToRows` bilden und gegen `welt.tabellen.schichten` desselben `source_key` stellen — `datum`, `von`, `bis`, `typ`, `status` und die Zuweisungen. Verschieden => rot mit dem Paar (KV gegen Tabelle, Feld genannt). Die Datumsspalten der Tabellen werden dabei NICHT als Wahrheit gelesen: `plan_wochen.monday` und `schichten.datum` haben einen Tag Rueckstand (Migration 20261010100000, Los K14) — das Datum wird aus Wochentag und Wochentag-Index gerechnet, wie der Schnappschuss es tut. Keine `tabellen` => `ohne_gegenstand`.",
