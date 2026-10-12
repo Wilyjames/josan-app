@@ -1,6 +1,15 @@
 {
  "titel": "PORTE 6 · les éléments que seuls des gestes morts couvrent — liste à signer par Wilfrid",
  "regel": "concept §12 décision 4 et §2 précision 3 : une exclusion n'existe que signée, ligne par ligne avec son motif ; l'autre chemin est de rendre un geste jouable à ces éléments",
+ "historique": [
+  {
+   "quand": "2026-10-12",
+   "quoi": "ECRASEMENT : le commit 894e96df5 (lot M3, porte 3) a remplace les 226 elements signes par delegation (0a8d30c99) par son seul ajout propre (telefon-hochformat-474), perdant unterschrift_wilfrid et summe. 1620 lignes supprimees, 13 inserees.",
+   "corrige_par": "M7, commit e82dca4a3",
+   "quand_corrige": "2026-10-13",
+   "comment": "restaure depuis 0a8d30c99 (226 elements, unterschrift_wilfrid intacte) ; l ajout de M3 reintegre comme 227e entree sous le schema d origine (element/gesten/motif) ; puis remesure par liesDrehbuch (meme methode que quelle) : cette 227e entree (schirm-p5:telefon-hochformat-474) etait DEJA couverte par un geste vivant (2026-11-30|mitarbeiter|funktion|hoch474-wochenplan-reihe#v3, banc.spielbar=true) — M3 avait tort de l exclure, elle sort avec sa preuve. Les 226 d origine restent, intacts, sous la signature de Wilfrid."
+  }
+ ],
  "gemessen": "2026-10-12T22:06",
  "quelle": "liesDrehbuch sur la tête courante ; mort = banc.spielbar ET ecran.spielbar faux",
  "summe": {
