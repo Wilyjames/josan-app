@@ -133,6 +133,24 @@ export async function serviertePruefen({ basis, manifest, holen = holenMitFetch 
   if (!eintritt) return { ok: false, grund: "le manifeste de la copie ne nomme pas son morceau d'entrée : rien à confronter" };
   const erwartet = (manifest.dateien || {})[`assets/${eintritt}`] || (manifest.dateien || {})[eintritt] || null;
   if (!erwartet) return { ok: false, grund: `le manifeste ne porte pas le sha256 de son morceau d'entrée (${eintritt})`, eintritt };
+  // LA BARRE HAUTE DU VÉRIFICATEUR : le NOM du morceau d'entrée, relevé sur
+  // CE QUI EST SERVI (son `index.html`) et comparé au manifeste. Le nom porte
+  // l'empreinte du contenu, donc il prouve QUEL build répond. On le relève
+  // avant le contenu, pour que le refus dise « un autre build » au lieu d'un
+  // 404 qui laisserait croire à un serveur cassé.
+  try {
+    const i = await holen(new URL("/index.html", basis).toString());
+    if (i.status === 200) {
+      const serviert = eintrittAusIndex(i.body.toString("utf8"));
+      if (serviert && serviert !== eintritt) {
+        return {
+          ok: false, eintritt, erwartet, serviert,
+          grund: `UN AUTRE BUILD EST SERVI : son index.html nomme « ${serviert} » comme morceau d'entrée, le manifeste attend « ${eintritt} ».`
+            + " Le nom porte l'empreinte du contenu : ce n'est pas la copie figée",
+        };
+      }
+    }
+  } catch { /* l'index ne se lit pas : le sha256 ci-dessous le dira */ }
   const url = new URL(`/assets/${eintritt}`, basis).toString();
   let antwort;
   try { antwort = await holen(url); } catch (e) { return { ok: false, grund: `le morceau d'entrée ne se charge pas (${url}) : ${e.message}`, eintritt, erwartet }; }

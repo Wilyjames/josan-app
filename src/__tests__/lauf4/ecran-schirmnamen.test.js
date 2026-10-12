@@ -109,6 +109,9 @@ describe("LAUF 4 · K9 · les noms d'écran du Drehbuch", () => {
     // MESURÉ le 12.10 (soir, tête 04c24e2f4+, 513e porte fondue avec ses essais
     // du registre, 135 citations recalibrées) : 14 550 noms. ok et refus
     // suivent la même mesure, le garde-fou reste ok + refus = tout.
+    // 13.10 · train 3 puis train 4 : recompte indépendant à chaque train — les
+    // lots ne recalibrent pas ce compteur dans leurs branches, il se recalibre
+    // à la pose. Le chiffre ci-dessous est celui de l'ARBRE FUSIONNÉ, mesuré.
     expect(namen.length).toBe(14622);
     expect(ok).toBe(13898);
     expect(refus).toBe(724);
@@ -152,18 +155,19 @@ describe("LAUF 4 · K9 · les noms d'écran du Drehbuch", () => {
     expect(gezaehlt).toBe(715);
     // et les comptes de gestes n'ont pas bougé d'un pouce : l'échelle enrichit
     // le diagnostic, elle n'a jamais empêché le joueur d'arriver quelque part.
-    // CONFLIT DU TRAIN 3, RÉSOLU PAR LA MESURE ET NON PAR UN CÔTÉ. Les deux
-    // côtés montaient le même compteur depuis 2 684 : le socle +60 (K16 rouvre
-    // les soixante lecteurs d'écran P5 des 30.11, 01.12 et 02.12, écartés au
-    // motif « P5-A-OUVRIR : ouverture null », périmé depuis que `p5.mjs` ouvre
-    // par la table de l'app), et moi +7 (`data-geste` et la passe DSL).
-    // Prendre un côté aurait effacé l'autre. Mesuré sur l'arbre FUSIONNÉ :
-    // 2 751, soit 2 684 + 60 + 7 — les deux ensembles sont donc disjoints,
-    // et c'est une mesure, pas l'hypothèse qu'on m'avait dit de ne pas faire.
+    // CONFLIT DU COMPTEUR, RÉSOLU PAR LA MESURE ET NON PAR UN CÔTÉ, à chaque
+    // train. Les deux côtés le montent depuis la même base : le socle +60
+    // (K16 rouvre les soixante lecteurs d'écran P5 des 30.11, 01.12 et 02.12,
+    // écartés au motif « P5-A-OUVRIR : ouverture null », périmé depuis que
+    // `p5.mjs` ouvre par la table de l'app), et ce lot +7 (`data-geste` et la
+    // passe DSL). Prendre un côté effacerait l'autre, donc on mesure sur
+    // l'arbre fusionné et on pose la valeur mesurée.
+    // Mesuré sur l'arbre fusionné, trains 3 et 4 : 2 751, soit 2 684 + 60 + 7.
+    // Les deux ensembles sont donc disjoints, et c'est une mesure et non
+    // l'hypothèse qu'on avait demandé de ne pas faire. Le train 4 ne les a pas
+    // bougés. `nurTrocken` reste à 0 : aucun des soixante rouverts ne passe
+    // seulement à blanc (la seconde vérification demandée).
     expect(r.spielbar).toBe(2751);
-    // le socle n'a pas touché aux « à blanc seulement » : mon 0 tient, donc
-    // aucun des soixante rouverts ne passe qu'à blanc (la seconde vérification
-    // demandée par la coordination).
     expect(r.nurTrocken).toBe(0);
   });
 });

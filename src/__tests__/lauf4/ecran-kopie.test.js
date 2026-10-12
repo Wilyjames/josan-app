@@ -169,8 +169,23 @@ describe("LAUF 4 · K9 · la copie figée", () => {
 
     const bon = await serviertePruefen({ basis, manifest, holen: holen(corps) });
     expect(bon.ok).toBe(true);
+    // LA BARRE HAUTE DU VÉRIFICATEUR : le NOM du morceau d'entrée, relevé sur
+    // ce qui est SERVI. Un autre build le dit avant tout contenu, et le refus
+    // nomme les deux noms plutôt que de laisser croire à un serveur cassé.
+    const avecIndex = (nom, body) => async (u) => (u.endsWith("/index.html")
+      ? { status: 200, headers: {}, body: Buffer.from(`<script type="module" src="/assets/${nom}"></script>`) }
+      : { status: 200, headers: {}, body });
+    const meme = await serviertePruefen({ basis, manifest, holen: avecIndex("index-abc.js", corps) });
+    expect(meme.ok).toBe(true);
+    const autre = await serviertePruefen({ basis, manifest, holen: avecIndex("index-ZZZ.js", corps) });
+    expect(autre.ok).toBe(false);
+    expect(autre.serviert).toBe("index-ZZZ.js");
+    expect(autre.grund).toMatch(/UN AUTRE BUILD EST SERVI.*index-ZZZ\.js.*index-abc\.js/s);
+    expect(autre.grund).toMatch(/le nom porte l'empreinte du contenu/i);
     expect(bon.erhalten).toBe(sha);
-    expect(gefragt).toEqual([`${basis}/assets/index-abc.js`]);     // le MORCEAU D'ENTRÉE, pas l'index
+    // les DEUX barres : l'index pour le NOM du morceau d'entrée (l'identité du
+    // build), puis le morceau lui-même pour son CONTENU (aucun octet d'écart)
+    expect(gefragt).toEqual([`${basis}/index.html`, `${basis}/assets/index-abc.js`]);
 
     // un autre arbre répond : on refuse, et on dit les deux empreintes
     const faux = await serviertePruefen({ basis, manifest, holen: holen(Buffer.from("un autre arbre")) });
