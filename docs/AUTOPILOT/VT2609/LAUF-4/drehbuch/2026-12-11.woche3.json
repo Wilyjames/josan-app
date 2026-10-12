@@ -2192,7 +2192,35 @@
       "ecran": {
         "spielbar": true
       },
-      "text": "La Verwaltung rend compte de son Aufgabe d'arrivée avec sa preuve : documents saisis et contrôlés, compte invité, la lacune de l'Unterweisung nommée"
+      "text": "La Verwaltung rend compte de son Aufgabe d'arrivée avec sa preuve : documents saisis et contrôlés, compte invité, la lacune de l'Unterweisung nommée",
+      "rezept": {
+        "familie": "aufgabe-erledigt",
+        "schirm": "todos",
+        "schritte": [
+          {
+            "geh": "todos"
+          },
+          {
+            "klick": "aufgabe-panel-zeile",
+            "nav": true
+          },
+          {
+            "warte": "aufgabe-panel-befehle"
+          },
+          {
+            "klick": "aufgabe-panel-erledigen",
+            "nav": true
+          },
+          {
+            "fuelle": "aufg-eingabe-erledigen",
+            "wert": "$eingabe.nachweis"
+          },
+          {
+            "klick": "aufgabe-panel-bestaetigen"
+          }
+        ],
+        "quelle": "src/modules/todo/aufgabe.js:390 et AufgabePanel.jsx:241-320"
+      }
     },
     {
       "id": "2026-12-11|lnb|klaerung-abschliessen|B03-2026-12-10#woche3",
@@ -5431,7 +5459,27 @@
       "ecran": {
         "spielbar": true
       },
-      "text": "Le Teamleiter, qui a donné l'Aufgabe, la valide : la preuve de la Verwaltung est lue, celui qui a rendu compte ne juge pas lui-même"
+      "text": "Le Teamleiter, qui a donné l'Aufgabe, la valide : la preuve de la Verwaltung est lue, celui qui a rendu compte ne juge pas lui-même",
+      "rezept": {
+        "familie": "aufgabe-pruefen",
+        "schirm": "todosall",
+        "schritte": [
+          {
+            "geh": "todosall"
+          },
+          {
+            "klick": "aufgabe-panel-zeile",
+            "nav": true
+          },
+          {
+            "warte": "aufgabe-panel-befehle"
+          },
+          {
+            "klick": "aufgabe-panel-pruefen"
+          }
+        ],
+        "quelle": "src/modules/todo/aufgabe.js:390 et AufgabePanel.jsx:241-320"
+      }
     },
     {
       "id": "2026-12-11|teamleiter|wirkung-erfassen|B04#woche3",
