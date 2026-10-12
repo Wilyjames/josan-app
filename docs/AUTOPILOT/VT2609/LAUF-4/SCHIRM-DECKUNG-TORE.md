@@ -4,8 +4,8 @@ Ordre de Wilfrid (12.10) : « il ne faut pas qu'il y ait une fonctionnalité cod
 
 | Classe | Nombre |
 |---|---|
-| ecran-construit | 501 |
-| ecran-declare-sans-appelante | 18 (dont 10 où K4 avait déjà noté « aucun écran », 8 avec un schirm nommé qu'aucune appelante ne confirme ici) |
+| ecran-construit | 502 |
+| ecran-declare-sans-appelante | 17 (dont 10 où K4 avait déjà noté « aucun écran », 7 avec un schirm nommé qu'aucune appelante ne confirme ici) |
 | tor-ohne-schirm | 0 |
 | hors-perimetre | 0 |
 
@@ -14,13 +14,12 @@ Méthode et sa limite : recherche textuelle de l'appel (avec résolution d'alias
 ## Les tor-ohne-schirm (constat pour la vague d'après-test)
 
 
-## Les ecran-declare-sans-appelante avec un schirm nommé (8, à revérifier)
+## Les ecran-declare-sans-appelante avec un schirm nommé (7, à revérifier)
 
 - `dokumentAblage.heruntergeladen` (src/lib/dokument/ablage.js:1071) — déclaré par kontrollen.mjs (FAKTEN, K4), écran « Dokument-Ansicht › PDF herunterladen (le bouton télécharge sans appeler la porte) » ; aucun appel littéral de la porte trouvé ailleurs dans le code
 - `dokumentregisterRepository.ablegen` (src/modules/datencenter/registerRepository.js:221) — déclaré par kontrollen.mjs (FAKTEN, K4), écran « Datencenter (porte sans bouton : aucun écran ne l'appelle, seul le semis passe par ablegenViele) » ; aucun appel littéral de la porte trouvé ailleurs dans le code
 - `dokumentregisterRepository.ficheZuruecknehmen` (src/modules/datencenter/registerRepository.js:268) — déclaré par kontrollen.mjs (FAKTEN, K4), écran « Datencenter (porte de retour sans bouton : aucun écran ne l'appelle) » ; aucun appel littéral de la porte trouvé ailleurs dans le code
 - `dokumentregisterZeigerRepository.zeigerWiederOeffnen` (src/modules/datencenter/registerRepository.js:425) — déclaré par kontrollen.mjs (FAKTEN, K4), écran « Datencenter (porte de retour sans bouton : aucun écran ne l'appelle) » ; aucun appel littéral de la porte trouvé ailleurs dans le code
-- `ln.sakraAnschreiben` (src/modules/ln/hooks.js:769) — déclaré par LIENS-LAUF-4.json (K1), écran « logHolen » ; aucun appel littéral de la porte trouvé ailleurs dans le code
 - `todoRepository.aufgabeErinnerungenSenden` (src/modules/todo/repository.js:97) — déclaré par kontrollen.mjs (FAKTEN, K4), écran « Alle Aufgaben (aucun écran n'appelle la porte : todoRepository.aufgabeErinnerungenSenden n'a pas d'appelant hors tests) » ; aucun appel littéral de la porte trouvé ailleurs dans le code
 - `todoRepository.aufgabeErinnerungenZuruecknehmen` (src/modules/todo/repository.js:131) — déclaré par kontrollen.mjs (FAKTEN, K4), écran « Alle Aufgaben (aucun écran n'appelle la porte : todoRepository.aufgabeErinnerungenZuruecknehmen n'a pas d'appelant hors tests) » ; aucun appel littéral de la porte trouvé ailleurs dans le code
 - `unterkunftVertragRepository.aendern` (src/modules/unterkunft/repository.js:1228) — déclaré par kontrollen.mjs (FAKTEN, K4), écran « Unterkunft › Verträge & Zahlungen (aucun bouton n'appelle cette porte) » ; aucun appel littéral de la porte trouvé ailleurs dans le code
