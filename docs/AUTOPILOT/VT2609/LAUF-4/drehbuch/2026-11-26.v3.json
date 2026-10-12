@@ -4883,7 +4883,7 @@
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-26/einsatzleiter/16",
    "tor": "kraftstoffRepository.einreichen",
-   "torOrt": "src/modules/kraftstoff/repository.js:2325",
+   "torOrt": "src/modules/kraftstoff/repository.js:2349",
    "aufruf": "src/modules/kraftstoff/hooks.js:58",
    "eingabe": {
     "maId": "m03",
@@ -4957,7 +4957,7 @@
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-26/einsatzleiter/17",
    "tor": "kraftstoffRepository.einreichen",
-   "torOrt": "src/modules/kraftstoff/repository.js:2325",
+   "torOrt": "src/modules/kraftstoff/repository.js:2349",
    "aufruf": "src/modules/kraftstoff/hooks.js:58",
    "eingabe": {
     "maId": "m09",
@@ -5031,7 +5031,7 @@
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-26/einsatzleiter/18",
    "tor": "kraftstoffRepository.einreichen",
-   "torOrt": "src/modules/kraftstoff/repository.js:2325",
+   "torOrt": "src/modules/kraftstoff/repository.js:2349",
    "aufruf": "src/modules/kraftstoff/hooks.js:58",
    "eingabe": {
     "maId": "m10",
@@ -5105,7 +5105,7 @@
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-26/einsatzleiter/19",
    "tor": "kraftstoffRepository.einreichen",
-   "torOrt": "src/modules/kraftstoff/repository.js:2325",
+   "torOrt": "src/modules/kraftstoff/repository.js:2349",
    "aufruf": "src/modules/kraftstoff/hooks.js:58",
    "eingabe": {
     "maId": "m11",
@@ -5179,7 +5179,7 @@
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-26/einsatzleiter/20",
    "tor": "kraftstoffRepository.einreichen",
-   "torOrt": "src/modules/kraftstoff/repository.js:2325",
+   "torOrt": "src/modules/kraftstoff/repository.js:2349",
    "aufruf": "src/modules/kraftstoff/hooks.js:58",
    "eingabe": {
     "maId": "m13",
@@ -5253,7 +5253,7 @@
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-26/einsatzleiter/21",
    "tor": "kraftstoffRepository.einreichen",
-   "torOrt": "src/modules/kraftstoff/repository.js:2325",
+   "torOrt": "src/modules/kraftstoff/repository.js:2349",
    "aufruf": "src/modules/kraftstoff/hooks.js:58",
    "eingabe": {
     "maId": "m01",
@@ -5373,7 +5373,7 @@
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-26/einsatzleiter/22",
    "tor": "kraftstoffRepository.einreichen",
-   "torOrt": "src/modules/kraftstoff/repository.js:2325",
+   "torOrt": "src/modules/kraftstoff/repository.js:2349",
    "aufruf": "src/modules/kraftstoff/hooks.js:58",
    "eingabe": {
     "maId": "m14",
@@ -6904,7 +6904,7 @@
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-26/kraftstoff/0",
    "tor": "kraftstoffRepository.annehmen",
-   "torOrt": "src/modules/kraftstoff/repository.js:2480",
+   "torOrt": "src/modules/kraftstoff/repository.js:2504",
    "aufruf": "src/modules/kraftstoff/hooks.js:195",
    "eingabe": {
     "anfrage": "nr 1",
@@ -7088,7 +7088,7 @@
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-26/kraftstoff/1",
    "tor": "kraftstoffRepository.annehmen",
-   "torOrt": "src/modules/kraftstoff/repository.js:2480",
+   "torOrt": "src/modules/kraftstoff/repository.js:2504",
    "aufruf": "src/modules/kraftstoff/hooks.js:195",
    "eingabe": {
     "anfrage": "nr 5",
@@ -7211,7 +7211,7 @@
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-26/kraftstoff/2",
    "tor": "kraftstoffRepository.annehmen",
-   "torOrt": "src/modules/kraftstoff/repository.js:2480",
+   "torOrt": "src/modules/kraftstoff/repository.js:2504",
    "aufruf": "src/modules/kraftstoff/hooks.js:195",
    "eingabe": {
     "anfrage": "nr 8",
@@ -7284,7 +7284,7 @@
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-26/kraftstoff/3",
    "tor": "kraftstoffRepository.annehmen",
-   "torOrt": "src/modules/kraftstoff/repository.js:2480",
+   "torOrt": "src/modules/kraftstoff/repository.js:2504",
    "aufruf": "src/modules/kraftstoff/hooks.js:195",
    "eingabe": {
     "anfrage": "nr 9",
@@ -7357,7 +7357,7 @@
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-26/kraftstoff/4",
    "tor": "kraftstoffRepository.annehmen",
-   "torOrt": "src/modules/kraftstoff/repository.js:2480",
+   "torOrt": "src/modules/kraftstoff/repository.js:2504",
    "aufruf": "src/modules/kraftstoff/hooks.js:195",
    "eingabe": {
     "anfrage": "nr 13",
@@ -7430,7 +7430,7 @@
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-26/kraftstoff/5",
    "tor": "kraftstoffRepository.annehmen",
-   "torOrt": "src/modules/kraftstoff/repository.js:2480",
+   "torOrt": "src/modules/kraftstoff/repository.js:2504",
    "aufruf": "src/modules/kraftstoff/hooks.js:195",
    "eingabe": {
     "anfrage": "nr 17",
@@ -7555,7 +7555,7 @@
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-26/kraftstoff/6",
    "tor": "kraftstoffRepository.annehmen",
-   "torOrt": "src/modules/kraftstoff/repository.js:2480",
+   "torOrt": "src/modules/kraftstoff/repository.js:2504",
    "aufruf": "src/modules/kraftstoff/hooks.js:195",
    "eingabe": {
     "anfrage": "nr 20",
@@ -8646,8 +8646,7 @@
     "GOOD ACTOR",
     "DOUBLE CLICK",
     "IDEMPOTENCE",
-    "AUDIT",
-    "NOTIFICATION"
+    "AUDIT"
    ],
    "deckt": [
     "tor:lohnKlaerungRepository.anlegen"
@@ -9260,11 +9259,11 @@
    "tag": "2026-11-26",
    "banc": {
     "spielbar": false,
-    "motif": "porte kraftstoffRepository.annehmen (src/modules/kraftstoff/repository.js:2480) : reference a un objet existant (anfrageId) non disponible depuis le contexte seul (champ anfrageId)"
+    "motif": "porte kraftstoffRepository.annehmen (src/modules/kraftstoff/repository.js:2504) : reference a un objet existant (anfrageId) non disponible depuis le contexte seul (champ anfrageId)"
    },
    "ecran": {
     "spielbar": false,
-    "motif": "porte kraftstoffRepository.annehmen (src/modules/kraftstoff/repository.js:2480) : reference a un objet existant (anfrageId) non disponible depuis le contexte seul (champ anfrageId)"
+    "motif": "porte kraftstoffRepository.annehmen (src/modules/kraftstoff/repository.js:2504) : reference a un objet existant (anfrageId) non disponible depuis le contexte seul (champ anfrageId)"
    },
    "id": "2026-11-26|kraftstoff|funktion|kraftstoff-annehmen#v3",
    "uhr": "2026-11-26T13:00",
@@ -9274,7 +9273,7 @@
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-26/kraftstoff/8",
    "tor": "kraftstoffRepository.annehmen",
-   "torOrt": "src/modules/kraftstoff/repository.js:2480",
+   "torOrt": "src/modules/kraftstoff/repository.js:2504",
    "aufruf": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx:140",
    "eingabe": {
     "datum": "2026-11-26",
@@ -9546,8 +9545,7 @@
     "GOOD ACTOR",
     "DOUBLE CLICK",
     "IDEMPOTENCE",
-    "AUDIT",
-    "NOTIFICATION"
+    "AUDIT"
    ],
    "deckt": [
     "funktion:BE|projektmanager|pm-nachtrag-candidat",
@@ -11170,8 +11168,7 @@
     "GOOD ACTOR",
     "DOUBLE CLICK",
     "IDEMPOTENCE",
-    "AUDIT",
-    "NOTIFICATION"
+    "AUDIT"
    ],
    "deckt": [
     "funktion:BE|teamleiter|teamleiter-nachtrag-einreichen",
@@ -11966,11 +11963,11 @@
    "tag": "2026-11-26",
    "banc": {
     "spielbar": false,
-    "motif": "porte kraftstoffRepository.belegPruefen (src/modules/kraftstoff/repository.js:2510) : reference a un objet existant (belegId) non disponible depuis le contexte seul (champ belegId)"
+    "motif": "porte kraftstoffRepository.belegPruefen (src/modules/kraftstoff/repository.js:2534) : reference a un objet existant (belegId) non disponible depuis le contexte seul (champ belegId)"
    },
    "ecran": {
     "spielbar": false,
-    "motif": "porte kraftstoffRepository.belegPruefen (src/modules/kraftstoff/repository.js:2510) : reference a un objet existant (belegId) non disponible depuis le contexte seul (champ belegId)"
+    "motif": "porte kraftstoffRepository.belegPruefen (src/modules/kraftstoff/repository.js:2534) : reference a un objet existant (belegId) non disponible depuis le contexte seul (champ belegId)"
    },
    "id": "2026-11-26|kraftstoff|funktion|kraftstoff-tankbeleg-pruefen#v3",
    "uhr": "2026-11-26T13:04",
@@ -11980,7 +11977,7 @@
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-26/kraftstoff/8",
    "tor": "kraftstoffRepository.belegPruefen",
-   "torOrt": "src/modules/kraftstoff/repository.js:2510",
+   "torOrt": "src/modules/kraftstoff/repository.js:2534",
    "aufruf": "src/modules/kraftstoff/components/LeitstandBelege.jsx:69",
    "eingabe": {
     "datum": "2026-11-26",
@@ -14035,11 +14032,11 @@
    "tag": "2026-11-26",
    "banc": {
     "spielbar": false,
-    "motif": "porte verwaltungRepository.dokumentSpeichern (src/modules/verwaltung/repository.js:3053) : reference a un objet existant (typId) non disponible depuis le contexte seul (champ typId)"
+    "motif": "porte verwaltungRepository.dokumentSpeichern (src/modules/verwaltung/repository.js:3098) : reference a un objet existant (typId) non disponible depuis le contexte seul (champ typId)"
    },
    "ecran": {
     "spielbar": false,
-    "motif": "porte verwaltungRepository.dokumentSpeichern (src/modules/verwaltung/repository.js:3053) : reference a un objet existant (typId) non disponible depuis le contexte seul (champ typId)"
+    "motif": "porte verwaltungRepository.dokumentSpeichern (src/modules/verwaltung/repository.js:3098) : reference a un objet existant (typId) non disponible depuis le contexte seul (champ typId)"
    },
    "id": "2026-11-26|verwaltung|funktion|verwaltung-dokument-hinzufuegen#v3",
    "uhr": "2026-11-26T13:09",
@@ -14049,7 +14046,7 @@
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-26/verwaltung/4",
    "tor": "verwaltungRepository.dokumentSpeichern",
-   "torOrt": "src/modules/verwaltung/repository.js:3053",
+   "torOrt": "src/modules/verwaltung/repository.js:3098",
    "aufruf": "src/modules/verwaltung/components/VerwaltungBereich.jsx:968",
    "eingabe": {
     "datum": "2026-11-26",
@@ -14467,8 +14464,7 @@
     "GOOD ACTOR",
     "DOUBLE CLICK",
     "IDEMPOTENCE",
-    "AUDIT",
-    "NOTIFICATION"
+    "AUDIT"
    ],
    "deckt": [
     "funktion:BE|material|material-verlust-melden",
@@ -14723,8 +14719,7 @@
     "GOOD ACTOR",
     "DOUBLE CLICK",
     "IDEMPOTENCE",
-    "AUDIT",
-    "NOTIFICATION"
+    "AUDIT"
    ],
    "deckt": [
     "funktion:BE|material|material-schaden-melden",

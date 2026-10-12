@@ -69,7 +69,7 @@
       "herkunft": "K7 stoerung S10",
       "modul": "rechte",
       "tor": "stammdaten.rechtUmschalten",
-      "torOrt": "src/legacy/App.jsx:18009",
+      "torOrt": "src/legacy/App.jsx:18016",
       "eingabe": {
         "bereich": "Kraftstoff",
         "rolle": "Kraftstoff",
@@ -355,7 +355,7 @@
       "herkunft": "K7 stoerung S10",
       "modul": "rechte",
       "tor": "stammdaten.rechteStandard",
-      "torOrt": "src/legacy/App.jsx:18012",
+      "torOrt": "src/legacy/App.jsx:18019",
       "eingabe": {
         "bereich": "Kraftstoff",
         "geste": "Standard"

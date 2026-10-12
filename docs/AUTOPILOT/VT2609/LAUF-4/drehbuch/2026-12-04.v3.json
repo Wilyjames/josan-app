@@ -826,7 +826,7 @@
       "prosa": "Kraftstoff-Anfrage nr 15 pour M12, VT2609-B04 Saarbrücken, 300 € · véhicule changé",
       "text": "M12 demande 300 € de Kraftstoff (Anfrage nr 15) pour sa Schicht sur VT2609-B04 Saarbrücken (véhicule changé)",
       "tor": "kraftstoffRepository.einreichen",
-      "torOrt": "src/modules/kraftstoff/repository.js:2325",
+      "torOrt": "src/modules/kraftstoff/repository.js:2349",
       "knopf": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:793 « ⛽ Anfrage senden » (étape ⑤ du stepper, onglet Anträge ⛽ Kraftstoff)",
       "eingabe": {
         "nr": 15,
@@ -1017,7 +1017,7 @@
       "prosa": "Kraftstoff-Anfrage nr 16 pour M12, VT2609-B04 Saarbrücken, 300 € · Startpunkt changé",
       "text": "M12 demande 300 € de Kraftstoff (Anfrage nr 16) pour sa Schicht sur VT2609-B04 Saarbrücken (Startpunkt changé)",
       "tor": "kraftstoffRepository.einreichen",
-      "torOrt": "src/modules/kraftstoff/repository.js:2325",
+      "torOrt": "src/modules/kraftstoff/repository.js:2349",
       "knopf": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:793 « ⛽ Anfrage senden » (étape ⑤ du stepper, onglet Anträge ⛽ Kraftstoff)",
       "eingabe": {
         "nr": 16,
@@ -2435,7 +2435,7 @@
       "prosa": "Anfrage nr 15 libérée : 300 €",
       "text": "Le Kraftstoff libère l'Anfrage nr 15 de M12 : 300 €",
       "tor": "kraftstoffRepository.annehmen",
-      "torOrt": "src/modules/kraftstoff/repository.js:2480",
+      "torOrt": "src/modules/kraftstoff/repository.js:2504",
       "knopf": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx:421 « ✓ Annehmen » (Bearbeitungs-Notiz et montant)",
       "eingabe": {
         "nr": 15,
@@ -2533,7 +2533,7 @@
       "prosa": "Anfrage nr 16 libérée : 300 €",
       "text": "Le Kraftstoff libère l'Anfrage nr 16 de M12 : 300 €",
       "tor": "kraftstoffRepository.annehmen",
-      "torOrt": "src/modules/kraftstoff/repository.js:2480",
+      "torOrt": "src/modules/kraftstoff/repository.js:2504",
       "knopf": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx:421 « ✓ Annehmen » (Bearbeitungs-Notiz et montant)",
       "eingabe": {
         "nr": 16,
@@ -2799,7 +2799,7 @@
       "prosa": "T6 ⑥ Le document de M06 est RENOUVELÉ : l'alerte de l'ancien se tait, la Deckung passe au vert le jour même, et M06 redevient planifiable",
       "text": "La Verwaltung renouvelle le Pflichtdokument de M06 expiré le 02.12 : l'alerte se tait, la Deckung passe au vert, M06 redevient planifiable",
       "tor": "verwaltungRepository.dokumentSpeichern",
-      "torOrt": "src/modules/verwaltung/repository.js:3053",
+      "torOrt": "src/modules/verwaltung/repository.js:3098",
       "knopf": "PERSONAL & KOSTEN › Dokumente & Scheine, « Dokument hinzufügen » (VerwaltungBereich.jsx)",
       "eingabe": {
         "maId": "m06",
@@ -3313,7 +3313,7 @@
       "prosa": "T6 ⑦ L'Akte de M06 porte la pièce neuve ; « Personalakte trennen » sépare le médical du reste (DSGVO)",
       "text": "« Personalakte trennen » sépare le médical du reste de l'Akte de M06 (DSGVO)",
       "tor": "verwaltungRepository.personalakteTrennen",
-      "torOrt": "src/modules/verwaltung/repository.js:3052",
+      "torOrt": "src/modules/verwaltung/repository.js:3097",
       "eingabe": {
         "maId": "m06"
       },
@@ -3384,7 +3384,7 @@
       "prosa": "M01 dépose le Tankbeleg de l'Anfrage nr 19 : 200 €",
       "text": "M01 dépose le Tankbeleg de l'Anfrage nr 19 : 200 €",
       "tor": "kraftstoffRepository.belegEinreichen",
-      "torOrt": "src/modules/kraftstoff/repository.js:2371",
+      "torOrt": "src/modules/kraftstoff/repository.js:2395",
       "knopf": "src/modules/kraftstoff/components/MeineAnfragen.jsx:156 « Beleg senden »",
       "eingabe": {
         "nr": 19,
@@ -3477,7 +3477,7 @@
       "prosa": "Schulung de M04 enregistrée (8 h)",
       "text": "La Verwaltung enregistre la Schulung de M04 (Oliver Grant), 8 h, le 04.12",
       "tor": "verwaltungRepository.schulungSpeichern",
-      "torOrt": "src/modules/verwaltung/repository.js:3074",
+      "torOrt": "src/modules/verwaltung/repository.js:3119",
       "knopf": "src/modules/verwaltung/components/VerwaltungBereich.jsx:1326 « ＋ Schulung »",
       "eingabe": {
         "maId": "m04",
@@ -3646,7 +3646,7 @@
       "prosa": "Schulung de M05 enregistrée (8 h)",
       "text": "La Verwaltung enregistre la Schulung de M05 (Lukas Brandt), 8 h, le 04.12",
       "tor": "verwaltungRepository.schulungSpeichern",
-      "torOrt": "src/modules/verwaltung/repository.js:3074",
+      "torOrt": "src/modules/verwaltung/repository.js:3119",
       "knopf": "src/modules/verwaltung/components/VerwaltungBereich.jsx:1326 « ＋ Schulung »",
       "eingabe": {
         "maId": "m05",
@@ -3738,7 +3738,7 @@
       "prosa": "Schulung de M07 enregistrée (8 h)",
       "text": "La Verwaltung enregistre la Schulung de M07 (Kamil Nowak), 8 h, le 04.12",
       "tor": "verwaltungRepository.schulungSpeichern",
-      "torOrt": "src/modules/verwaltung/repository.js:3074",
+      "torOrt": "src/modules/verwaltung/repository.js:3119",
       "knopf": "src/modules/verwaltung/components/VerwaltungBereich.jsx:1326 « ＋ Schulung »",
       "eingabe": {
         "maId": "m07",
@@ -3885,7 +3885,7 @@
       "prosa": "Schulung de M08 enregistrée (8 h)",
       "text": "La Verwaltung enregistre la Schulung de M08 (Léa Martin), 8 h, le 04.12",
       "tor": "verwaltungRepository.schulungSpeichern",
-      "torOrt": "src/modules/verwaltung/repository.js:3074",
+      "torOrt": "src/modules/verwaltung/repository.js:3119",
       "knopf": "src/modules/verwaltung/components/VerwaltungBereich.jsx:1326 « ＋ Schulung »",
       "eingabe": {
         "maId": "m08",
@@ -3977,7 +3977,7 @@
       "prosa": "Schulung de M10 enregistrée (8 h)",
       "text": "La Verwaltung enregistre la Schulung de M10 (Tobias Reim), 8 h, le 04.12",
       "tor": "verwaltungRepository.schulungSpeichern",
-      "torOrt": "src/modules/verwaltung/repository.js:3074",
+      "torOrt": "src/modules/verwaltung/repository.js:3119",
       "knopf": "src/modules/verwaltung/components/VerwaltungBereich.jsx:1326 « ＋ Schulung »",
       "eingabe": {
         "maId": "m10",
@@ -4710,7 +4710,7 @@
       "prosa": "OCR faux (nr 7), Beleg illisible puis nachgereicht (nr 19), Beleg multiple (nr 4, 23), Tankbeleg direct Postfach, detach Zuordnung, Papierkorb, recover ; wording « unwiderruflich » comparé",
       "text": "M01 ajoute le ticket lisible de l'Anfrage nr 19 (« ➕ Beleg nachreichen ») ; le premier était illisible",
       "tor": "kraftstoffRepository.belegErgaenzen",
-      "torOrt": "src/modules/kraftstoff/repository.js:2384",
+      "torOrt": "src/modules/kraftstoff/repository.js:2408",
       "knopf": "src/modules/kraftstoff/components/MeineAnfragen.jsx:259 « ➕ Beleg nachreichen »",
       "eingabe": {
         "nr": 19,
@@ -4843,7 +4843,7 @@
       "prosa": "OCR faux (nr 7), Beleg illisible puis nachgereicht (nr 19), Beleg multiple (nr 4, 23), Tankbeleg direct Postfach, detach Zuordnung, Papierkorb, recover ; wording « unwiderruflich » comparé",
       "text": "Le Kraftstoff dépose un Tankbeleg directement dans le Postfach de VT2609-B06 Nürnberg (second ticket de nr 23, aucun euro ajouté)",
       "tor": "kraftstoffRepository.tankbelegDirektAnlegen",
-      "torOrt": "src/modules/kraftstoff/repository.js:2392",
+      "torOrt": "src/modules/kraftstoff/repository.js:2416",
       "knopf": "src/modules/dateien/components/BaustellenPostfach.jsx:514 « 📎 Tankbeleg »",
       "eingabe": {
         "baustelle": "B06",
@@ -4999,7 +4999,7 @@
       "prosa": "OCR faux (nr 7), Beleg illisible puis nachgereicht (nr 19), Beleg multiple (nr 4, 23), Tankbeleg direct Postfach, detach Zuordnung, Papierkorb, recover ; wording « unwiderruflich » comparé",
       "text": "Le Kraftstoff restaure le Tankbeleg depuis le Papierkorb, avec son motif ; le dialogue dit « unwiderruflich » là où il l'est, et seulement là",
       "tor": "kraftstoffRepository.tankbelegWiederherstellen",
-      "torOrt": "src/modules/kraftstoff/repository.js:2398",
+      "torOrt": "src/modules/kraftstoff/repository.js:2422",
       "knopf": "src/modules/kraftstoff/components/LeitstandBelege.jsx:436 (Papierkorb, RevisionKnopf)",
       "eingabe": {
         "baustelle": "B06",
@@ -6367,7 +6367,7 @@
       "prosa": "M07 dépose le Tankbeleg de l'Anfrage nr 22 : 250 €",
       "text": "M07 dépose le Tankbeleg de l'Anfrage nr 22 : 250 €",
       "tor": "kraftstoffRepository.belegEinreichen",
-      "torOrt": "src/modules/kraftstoff/repository.js:2371",
+      "torOrt": "src/modules/kraftstoff/repository.js:2395",
       "knopf": "src/modules/kraftstoff/components/MeineAnfragen.jsx:156 « Beleg senden »",
       "eingabe": {
         "nr": 22,
@@ -6460,7 +6460,7 @@
       "prosa": "M07 dépose le Tankbeleg de l'Anfrage nr 23 : 250 €",
       "text": "M07 dépose le Tankbeleg de l'Anfrage nr 23 : 250 €",
       "tor": "kraftstoffRepository.belegEinreichen",
-      "torOrt": "src/modules/kraftstoff/repository.js:2371",
+      "torOrt": "src/modules/kraftstoff/repository.js:2395",
       "knopf": "src/modules/kraftstoff/components/MeineAnfragen.jsx:156 « Beleg senden »",
       "eingabe": {
         "nr": 23,

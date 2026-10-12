@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-10-12T08:29:56.918Z",
+ "erzeugtAm": "2026-10-12T11:15:57.810Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "drehbuch": {
@@ -66009,7 +66009,7 @@
    ],
    "gestesCompte": 1,
    "definiEn": [
-    "src/legacy/App.jsx:21002"
+    "src/legacy/App.jsx:21013"
    ],
    "parCeQuElleAppelle": [
     "setVerf",
@@ -66031,8 +66031,8 @@
     "kv:state:anwesen"
    ],
    "orte": [
-    "src/legacy/App.jsx:2113",
-    "src/legacy/App.jsx:2140"
+    "src/legacy/App.jsx:2116",
+    "src/legacy/App.jsx:2143"
    ],
    "liensDuMemeFait": [
     "backup.dashboardsZuruecksetzen>kv:state:anwesen",
@@ -66697,8 +66697,8 @@
     "kv:state:anwesen"
    ],
    "orte": [
-    "src/legacy/App.jsx:2113",
-    "src/legacy/App.jsx:2140"
+    "src/legacy/App.jsx:2116",
+    "src/legacy/App.jsx:2143"
    ],
    "liensDuMemeFait": [
     "backup.dashboardsZuruecksetzen>kv:state:anwesen",
@@ -66746,14 +66746,16 @@
   },
   "rechte.schreibrechtSetzen": {
    "gestes": [
-    "2026-11-27|master|funktion|master-schreibrecht-case#v3",
-    "2026-11-28|gf|funktion|chefin-schreibrechte#v3",
-    "2026-11-28|teamleiter|funktion|teamleiter-schreibrechte#v3",
-    "2026-12-01|gf|recht-entziehen|kraftstoff#v3",
-    "2026-12-01|gf|recht-zurueckgeben|kraftstoff#v3",
-    "2026-12-16|master|schreibrecht-entziehen|kosten#stoerung"
+    "2026-11-26|master|rechte-entzug|abwesenheit|fahrgemeinschaft#kontrolle",
+    "2026-11-26|master|rechte-entzug|anschlaege|projektmanager#kontrolle",
+    "2026-11-26|master|rechte-entzug|buero|lohn#kontrolle",
+    "2026-11-26|master|rechte-entzug|entscheidung_vorschlag|statistiker#kontrolle",
+    "2026-11-26|master|rechte-entzug|lohn_export|lohn#kontrolle",
+    "2026-11-26|master|rechte-entzug|sakra|einsatzleiter#kontrolle",
+    "2026-11-26|master|rechte-rueckgabe|abwesenheit|fahrgemeinschaft#kontrolle",
+    "2026-11-26|master|rechte-rueckgabe|anschlaege|projektmanager#kontrolle"
    ],
-   "gestesCompte": 6,
+   "gestesCompte": 100,
    "motif": "le nom cité n'existe ni comme porte d'écriture ni comme porte de lecture, et le code ne porte aucune définition unique de ce nom : à reprendre par le lot qui a converti ce geste"
   },
   "rechte.schreibrechtZuruecksetzen": {
@@ -66817,7 +66819,7 @@
    ],
    "gestesCompte": 2,
    "definiEn": [
-    "src/legacy/App.jsx:18093"
+    "src/legacy/App.jsx:18100"
    ],
    "parCeQuElleAppelle": [
     "akteurPerson",
@@ -66835,18 +66837,11 @@
   },
   "stammdaten.rechtUmschalten": {
    "gestes": [
-    "2026-11-26|master|rechte-entzug|abwesenheit|fahrgemeinschaft#kontrolle",
-    "2026-11-26|master|rechte-entzug|anschlaege|projektmanager#kontrolle",
-    "2026-11-26|master|rechte-entzug|buero|lohn#kontrolle",
-    "2026-11-26|master|rechte-entzug|entscheidung_vorschlag|statistiker#kontrolle",
-    "2026-11-26|master|rechte-entzug|lohn_export|lohn#kontrolle",
-    "2026-11-26|master|rechte-entzug|sakra|einsatzleiter#kontrolle",
-    "2026-11-26|master|rechte-rueckgabe|abwesenheit|fahrgemeinschaft#kontrolle",
-    "2026-11-26|master|rechte-rueckgabe|anschlaege|projektmanager#kontrolle"
+    "2026-12-05|master|schreibrecht-entziehen|kraftstoff#stoerung"
    ],
-   "gestesCompte": 95,
+   "gestesCompte": 1,
    "definiEn": [
-    "src/legacy/App.jsx:18009"
+    "src/legacy/App.jsx:18016"
    ],
    "appellePortes": [
     "notificationsRepository.sende"
@@ -66870,7 +66865,7 @@
    ],
    "gestesCompte": 1,
    "definiEn": [
-    "src/legacy/App.jsx:18012"
+    "src/legacy/App.jsx:18019"
    ],
    "appellePortes": [
     "notificationsRepository.sende"

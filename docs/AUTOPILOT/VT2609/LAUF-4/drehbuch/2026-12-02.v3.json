@@ -2048,7 +2048,7 @@
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-12-02/einsatzleiter/5",
    "tor": "kraftstoffRepository.einreichen",
-   "torOrt": "src/modules/kraftstoff/repository.js:2325",
+   "torOrt": "src/modules/kraftstoff/repository.js:2349",
    "aufruf": "src/modules/kraftstoff/hooks.js:58",
    "eingabe": {
     "maId": "m05",
@@ -2407,7 +2407,7 @@
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-12-02/verwaltung/0",
    "tor": "verwaltungRepository.schulungSpeichern",
-   "torOrt": "src/modules/verwaltung/repository.js:3074",
+   "torOrt": "src/modules/verwaltung/repository.js:3119",
    "aufruf": "src/modules/verwaltung/components/VerwaltungBereich.jsx:1294",
    "eingabe": {
     "mitarbeiterId": "m01",
@@ -2590,7 +2590,7 @@
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-12-02/verwaltung/1",
    "tor": "verwaltungRepository.schulungSpeichern",
-   "torOrt": "src/modules/verwaltung/repository.js:3074",
+   "torOrt": "src/modules/verwaltung/repository.js:3119",
    "aufruf": "src/modules/verwaltung/components/VerwaltungBereich.jsx:1294",
    "eingabe": {
     "mitarbeiterId": "m06",
@@ -2667,7 +2667,7 @@
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-12-02/verwaltung/2",
    "tor": "verwaltungRepository.schulungSpeichern",
-   "torOrt": "src/modules/verwaltung/repository.js:3074",
+   "torOrt": "src/modules/verwaltung/repository.js:3119",
    "aufruf": "src/modules/verwaltung/components/VerwaltungBereich.jsx:1294",
    "eingabe": {
     "mitarbeiterId": "m11",
@@ -2744,7 +2744,7 @@
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-12-02/verwaltung/3",
    "tor": "verwaltungRepository.schulungSpeichern",
-   "torOrt": "src/modules/verwaltung/repository.js:3074",
+   "torOrt": "src/modules/verwaltung/repository.js:3119",
    "aufruf": "src/modules/verwaltung/components/VerwaltungBereich.jsx:1294",
    "eingabe": {
     "mitarbeiterId": "m13",
@@ -2821,7 +2821,7 @@
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-12-02/verwaltung/4",
    "tor": "verwaltungRepository.schulungSpeichern",
-   "torOrt": "src/modules/verwaltung/repository.js:3074",
+   "torOrt": "src/modules/verwaltung/repository.js:3119",
    "aufruf": "src/modules/verwaltung/components/VerwaltungBereich.jsx:1294",
    "eingabe": {
     "mitarbeiterId": "m14",
@@ -2898,7 +2898,7 @@
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-12-02/verwaltung/5",
    "tor": "verwaltungRepository.schulungSpeichern",
-   "torOrt": "src/modules/verwaltung/repository.js:3074",
+   "torOrt": "src/modules/verwaltung/repository.js:3119",
    "aufruf": "src/modules/verwaltung/components/VerwaltungBereich.jsx:1294",
    "eingabe": {
     "mitarbeiterId": "m15",
@@ -3693,7 +3693,7 @@
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-12-02/kraftstoff/0",
    "tor": "kraftstoffRepository.belegPruefen",
-   "torOrt": "src/modules/kraftstoff/repository.js:2510",
+   "torOrt": "src/modules/kraftstoff/repository.js:2534",
    "aufruf": "src/modules/kraftstoff/hooks.js:203",
    "eingabe": {
     "beleg": "nr 3",
@@ -3818,7 +3818,7 @@
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-12-02/kraftstoff/1",
    "tor": "kraftstoffRepository.belegPruefen",
-   "torOrt": "src/modules/kraftstoff/repository.js:2510",
+   "torOrt": "src/modules/kraftstoff/repository.js:2534",
    "aufruf": "src/modules/kraftstoff/hooks.js:203",
    "eingabe": {
     "beleg": "nr 18",
@@ -3889,7 +3889,7 @@
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-12-02/kraftstoff/2",
    "tor": "kraftstoffRepository.belegPruefen",
-   "torOrt": "src/modules/kraftstoff/repository.js:2510",
+   "torOrt": "src/modules/kraftstoff/repository.js:2534",
    "aufruf": "src/modules/kraftstoff/hooks.js:203",
    "eingabe": {
     "beleg": "nr 27",
@@ -4432,8 +4432,7 @@
     "GOOD ACTOR",
     "DOUBLE CLICK",
     "IDEMPOTENCE",
-    "AUDIT",
-    "NOTIFICATION"
+    "AUDIT"
    ],
    "deckt": [
     "tor:materialRepository.inventarFeld"
@@ -4488,7 +4487,6 @@
     "DOUBLE CLICK",
     "IDEMPOTENCE",
     "AUDIT",
-    "NOTIFICATION",
     "STALE VERSION/CAS"
    ],
    "deckt": [
@@ -5384,8 +5382,7 @@
     "GOOD ACTOR",
     "DOUBLE CLICK",
     "IDEMPOTENCE",
-    "AUDIT",
-    "NOTIFICATION"
+    "AUDIT"
    ],
    "deckt": [
     "tor:materialRepository.verlustBuchen"
@@ -5512,8 +5509,7 @@
     "GOOD ACTOR",
     "DOUBLE CLICK",
     "IDEMPOTENCE",
-    "AUDIT",
-    "NOTIFICATION"
+    "AUDIT"
    ],
    "kette": "T4",
    "glied": 5,
@@ -5564,8 +5560,7 @@
     "GOOD ACTOR",
     "DOUBLE CLICK",
     "IDEMPOTENCE",
-    "AUDIT",
-    "NOTIFICATION"
+    "AUDIT"
    ],
    "kette": "T4",
    "glied": 6,
@@ -6451,7 +6446,7 @@
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-12-02/mitarbeiter/15",
    "tor": "kraftstoffRepository.belegEinreichen",
-   "torOrt": "src/modules/kraftstoff/repository.js:2371",
+   "torOrt": "src/modules/kraftstoff/repository.js:2395",
    "aufruf": "src/modules/kraftstoff/hooks.js:63",
    "eingabe": {
     "anfrage": "nr 7",
@@ -6515,7 +6510,7 @@
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-12-02/mitarbeiter/16",
    "tor": "kraftstoffRepository.belegEinreichen",
-   "torOrt": "src/modules/kraftstoff/repository.js:2371",
+   "torOrt": "src/modules/kraftstoff/repository.js:2395",
    "aufruf": "src/modules/kraftstoff/hooks.js:63",
    "eingabe": {
     "anfrage": "nr 11",
@@ -6579,7 +6574,7 @@
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-12-02/mitarbeiter/17",
    "tor": "kraftstoffRepository.belegEinreichen",
-   "torOrt": "src/modules/kraftstoff/repository.js:2371",
+   "torOrt": "src/modules/kraftstoff/repository.js:2395",
    "aufruf": "src/modules/kraftstoff/hooks.js:63",
    "eingabe": {
     "anfrage": "nr 26",
