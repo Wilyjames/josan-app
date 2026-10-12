@@ -173,6 +173,8 @@ Les pas :
 | `{ "waehle": "<ancre>", "text": "…" }` | Une liste, JosanWahl ou native ; ou `"rang": n`, ou `"wert": "…"` (le `data-wert` de l'option) | arrêt |
 | `{ "taste": "Enter" }` | Une touche | arrêt |
 | `{ "bestaetige": true }` | La boîte de question de l'app : le mot demandé, puis le bouton principal | arrêt |
+| `{ "lade": "<ancre>", "name": "<nom.pdf>", "typ": "<type mime>" }` | Déposer un fichier dans un `input[type=file]`, même caché | n'agit pas à blanc |
+| `{ "zeichne": "<ancre>" }` | Un trait, pour une signature sur canvas | n'agit pas à blanc |
 | `{ "warte": "<ancre>" }` | Attendre une ancre | joué |
 | `{ "lies": "<ancre>", "wert": …, "zustand": … }` | Une relecture en cours de geste | présence seule |
 
@@ -254,6 +256,12 @@ L'échelle **enrichit, elle ne refuse pas** : l'autorité de ce qui est adressab
 | `QR-Verfolgung` | Que l'app n'en connaît ni l'id, ni le titre, ni l'onglet, ni l'écran P5 |
 
 Mesuré avant et après la pose, dans la même mesure : **9 577 noms résolus sur 13 942 (68,7 %) avant, 13 218 après (94,8 %)**, soit 3 641 noms gagnés et **aucun perdu** (l'id passe en premier, donc rien de ce qui se résolvait ne s'est cassé). Les 724 qui restent tiennent sur **cinq refus nommés** : 192 occurrences où le geste dit lui-même qu'il n'y a pas d'écran (24 formulations), et 532 sur **25 noms distincts**. Le premier refus couvre ces deux cas, d'où six lignes pour cinq raisons : 192 où le geste dit lui-même qu'il n'y a pas d'écran (ils doivent porter `ecran.spielbar: false`), 316 sur 18 noms que l'app ne connaît pas, 118 sections de menu, 43 débuts de titre, 34 titres ambigus, 21 onglets nommés sous un autre profil.
+
+**Déposer un fichier, et signer.** Le DSL n'avait ni dépôt ni trait, et 62 gestes en dépendaient (`belegEinreichen` 35, `dokumentAblage.unterschreiben` 13, `urlaubVorlageSetzen` 8, `belegErgaenzen` 6). `{ "lade": "<ancre>", "name": "Urlaubsantrag-Vorlage-2026.pdf" }` pose le fichier dans le champ **sans boîte de dialogue du système**, et sans chercher un élément visible : l'app cache ses `input[type=file]` derrière un bouton, et un champ caché ne se clique pas. **Le fichier est fabriqué en mémoire** : le geste nomme le nom et le type, l'exécuteur fabrique le plus petit contenu valide de ce type (un PDF d'une page, un PNG de 1×1, sinon du texte). Rien à versionner, rien à trouver sur le PC. `{ "zeichne": "<ancre>" }` trace le plus court trait qui compte comme une signature, en travers du quart central de l'élément, parce qu'un clic ne laisse rien sur un canvas. Les deux **agissent**, donc ne se jouent jamais à blanc.
+
+**Le double clic quand une confirmation suit.** `DOUBLE CLICK` faisait un vrai double clic sur le dernier clic qui agit. Quand ce clic ouvre une boîte de question, le second clic tombe sur le voile de la boîte, et ce voile l'**annule** (`.modal-bg` rend `onAbbrechen` quand la cible est lui-même, `Bestaetigen.jsx:76-77`) : le geste se terminait par une annulation, et on l'appelait un double clic joué. Quand un pas `bestaetige` suit le clic, le « deux fois » se joue donc en **rejouant le clic et sa confirmation** — ce que le contrôle veut savoir de toute façon : une seconde demande, confirmée, double-t-elle le fait ? Quand le dernier clic qui agit est déjà celui de la boîte, rien ne change : c'est bien un vrai double clic.
+
+**`braucht` ne se juge que sur les pas qui seront joués.** Un essai interdit ne joue jamais les pas du gabarit : `verbotSpielen` ne prend que les pas propres du geste et l'ancre de l'action. Lui réclamer les valeurs du gabarit le faisait tomber de jouable à fautif pour des pas que personne ne jouera. Et **une chaîne vide n'est pas une absence** : un contrôle `MISSING REASON` porte exprès `grund: ""` pour prouver que l'app refuse sans motif.
 
 ### Un écran P5 n'a pas d'adresse, il a une porte
 

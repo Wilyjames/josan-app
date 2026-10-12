@@ -86,7 +86,11 @@ export function fehlendeWerte(rezept, geste) {
     for (const k of Object.keys(s || {})) for (const pfad of zitiertePfade(s[k])) zitiert.add(pfad.split(".")[0]);
   }
   const alle = [...new Set([...(rezept.braucht || []), ...zitiert])];
-  return alle.filter((k) => e[k] === undefined || e[k] === null || e[k] === "");
+  // UNE CHAÎNE VIDE N'EST PAS UNE ABSENCE : un contrôle MISSING REASON porte
+  // exprès `grund: ""` pour prouver que l'app refuse sans motif. La compter
+  // comme manquante faisait tomber ces gestes de jouables à fautifs (mesure
+  // de CET, 12.10 au soir). Seuls `undefined` et `null` sont des absences.
+  return alle.filter((k) => e[k] === undefined || e[k] === null);
 }
 
 /**

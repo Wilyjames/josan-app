@@ -1,5 +1,5 @@
 {
-  "erzeugt": "2026-10-12T22:24:43.694Z",
+  "erzeugt": "2026-10-12T22:37:09.552Z",
   "quoi": "LAUF 4, lot K9 : la répétition à sec de l'écran, SANS NAVIGATEUR. La scène est construite depuis chaque geste (chaque ancre nommée est déclarée présente, chaque valeur attendue est déclarée telle quelle), donc tout rouge ici est une faute du Drehbuch ou de l'exécuteur, jamais de l'app, et un vert ne dit rien de l'app. Le jeu à blanc réel (spielen.mjs --trocken) demande la copie figée, les trente états de session et un Chrome : il se joue sur le PC.",
   "tage": [
     "2026-11-26",
@@ -1776,7 +1776,7 @@
           "statut": "BLOCKED",
           "ursache": "rezept",
           "klasse": "I",
-          "grund": "geste interdit sans ancre d'action (rezept.schritte ou rezept.anker)"
+          "grund": "geste interdit sans ancre d'action (rezept.schritte, rezept.anker, ou le gabarit de sa porte)"
         },
         {
           "id": "2026-12-04|gf|veraltet|dokumentregisterZeigerRepository.vorschlagBestaetigen#kontrolle",
@@ -1790,7 +1790,7 @@
           "statut": "BLOCKED",
           "ursache": "rezept",
           "klasse": "I",
-          "grund": "geste interdit sans ancre d'action (rezept.schritte ou rezept.anker)"
+          "grund": "geste interdit sans ancre d'action (rezept.schritte, rezept.anker, ou le gabarit de sa porte)"
         },
         {
           "id": "2026-12-04|master|passage|dokumentregisterZeigerRepository.zeigerSchliessen#kontrolle",
@@ -1804,14 +1804,14 @@
           "statut": "BLOCKED",
           "ursache": "rezept",
           "klasse": "I",
-          "grund": "geste interdit sans ancre d'action (rezept.schritte ou rezept.anker)"
+          "grund": "geste interdit sans ancre d'action (rezept.schritte, rezept.anker, ou le gabarit de sa porte)"
         },
         {
           "id": "2026-12-04|gf|veraltet|dokumentregisterZeigerRepository.zeigerSchliessen#kontrolle",
           "statut": "BLOCKED",
           "ursache": "rezept",
           "klasse": "I",
-          "grund": "geste interdit sans ancre d'action (rezept.schritte ou rezept.anker)"
+          "grund": "geste interdit sans ancre d'action (rezept.schritte, rezept.anker, ou le gabarit de sa porte)"
         },
         {
           "id": "2026-12-04|master|passage|dokumentregisterZeigerRepository.zeigerSetzen#kontrolle",
@@ -1825,7 +1825,7 @@
           "statut": "BLOCKED",
           "ursache": "rezept",
           "klasse": "I",
-          "grund": "geste interdit sans ancre d'action (rezept.schritte ou rezept.anker)"
+          "grund": "geste interdit sans ancre d'action (rezept.schritte, rezept.anker, ou le gabarit de sa porte)"
         },
         {
           "id": "2026-12-04|gf|veraltet|dokumentregisterZeigerRepository.zeigerSetzen#kontrolle",
@@ -2759,7 +2759,7 @@
           "statut": "BLOCKED",
           "ursache": "rezept",
           "klasse": "I",
-          "grund": "geste interdit sans ancre d'action (rezept.schritte ou rezept.anker)"
+          "grund": "geste interdit sans ancre d'action (rezept.schritte, rezept.anker, ou le gabarit de sa porte)"
         },
         {
           "id": "2026-12-09|gf|veraltet|auditMappeRepository.anlegen#kontrolle",
@@ -2787,14 +2787,14 @@
           "statut": "BLOCKED",
           "ursache": "rezept",
           "klasse": "I",
-          "grund": "geste interdit sans ancre d'action (rezept.schritte ou rezept.anker)"
+          "grund": "geste interdit sans ancre d'action (rezept.schritte, rezept.anker, ou le gabarit de sa porte)"
         },
         {
           "id": "2026-12-09|gf|veraltet|auditMappeRepository.befundSetzen#kontrolle",
           "statut": "BLOCKED",
           "ursache": "rezept",
           "klasse": "I",
-          "grund": "geste interdit sans ancre d'action (rezept.schritte ou rezept.anker)"
+          "grund": "geste interdit sans ancre d'action (rezept.schritte, rezept.anker, ou le gabarit de sa porte)"
         },
         {
           "id": "2026-12-09|qm|passage|auditMappeRepository.gleisSetzen#kontrolle",
@@ -2808,14 +2808,14 @@
           "statut": "BLOCKED",
           "ursache": "rezept",
           "klasse": "I",
-          "grund": "geste interdit sans ancre d'action (rezept.schritte ou rezept.anker)"
+          "grund": "geste interdit sans ancre d'action (rezept.schritte, rezept.anker, ou le gabarit de sa porte)"
         },
         {
           "id": "2026-12-09|gf|veraltet|auditMappeRepository.gleisSetzen#kontrolle",
           "statut": "BLOCKED",
           "ursache": "rezept",
           "klasse": "I",
-          "grund": "geste interdit sans ancre d'action (rezept.schritte ou rezept.anker)"
+          "grund": "geste interdit sans ancre d'action (rezept.schritte, rezept.anker, ou le gabarit de sa porte)"
         },
         {
           "id": "2026-12-09|qm|passage|auditMappeRepository.umfangSetzen#kontrolle",
@@ -2829,14 +2829,14 @@
           "statut": "BLOCKED",
           "ursache": "rezept",
           "klasse": "I",
-          "grund": "geste interdit sans ancre d'action (rezept.schritte ou rezept.anker)"
+          "grund": "geste interdit sans ancre d'action (rezept.schritte, rezept.anker, ou le gabarit de sa porte)"
         },
         {
           "id": "2026-12-09|gf|veraltet|auditMappeRepository.umfangSetzen#kontrolle",
           "statut": "BLOCKED",
           "ursache": "rezept",
           "klasse": "I",
-          "grund": "geste interdit sans ancre d'action (rezept.schritte ou rezept.anker)"
+          "grund": "geste interdit sans ancre d'action (rezept.schritte, rezept.anker, ou le gabarit de sa porte)"
         },
         {
           "id": "2026-12-09|master|rechte-entzug|audit_mappe|qm#kontrolle",
@@ -2850,42 +2850,42 @@
           "statut": "BLOCKED",
           "ursache": "rezept",
           "klasse": "I",
-          "grund": "geste interdit sans ancre d'action (rezept.schritte ou rezept.anker)"
+          "grund": "geste interdit sans ancre d'action (rezept.schritte, rezept.anker, ou le gabarit de sa porte)"
         },
         {
           "id": "2026-12-09|qm|recht-entzogen|auditMappeRepository.befundSetzen#kontrolle",
           "statut": "BLOCKED",
           "ursache": "rezept",
           "klasse": "I",
-          "grund": "geste interdit sans ancre d'action (rezept.schritte ou rezept.anker)"
+          "grund": "geste interdit sans ancre d'action (rezept.schritte, rezept.anker, ou le gabarit de sa porte)"
         },
         {
           "id": "2026-12-09|qm|recht-entzogen|auditMappeRepository.gleisSetzen#kontrolle",
           "statut": "BLOCKED",
           "ursache": "rezept",
           "klasse": "I",
-          "grund": "geste interdit sans ancre d'action (rezept.schritte ou rezept.anker)"
+          "grund": "geste interdit sans ancre d'action (rezept.schritte, rezept.anker, ou le gabarit de sa porte)"
         },
         {
           "id": "2026-12-09|qm|recht-entzogen|auditMappeRepository.umfangSetzen#kontrolle",
           "statut": "BLOCKED",
           "ursache": "rezept",
           "klasse": "I",
-          "grund": "geste interdit sans ancre d'action (rezept.schritte ou rezept.anker)"
+          "grund": "geste interdit sans ancre d'action (rezept.schritte, rezept.anker, ou le gabarit de sa porte)"
         },
         {
           "id": "2026-12-09|qm|recht-entzogen|auditMappeRepository.wiederherstellen#kontrolle",
           "statut": "BLOCKED",
           "ursache": "rezept",
           "klasse": "I",
-          "grund": "geste interdit sans ancre d'action (rezept.schritte ou rezept.anker)"
+          "grund": "geste interdit sans ancre d'action (rezept.schritte, rezept.anker, ou le gabarit de sa porte)"
         },
         {
           "id": "2026-12-09|qm|recht-entzogen|auditMappeRepository.zurueckziehen#kontrolle",
           "statut": "BLOCKED",
           "ursache": "rezept",
           "klasse": "I",
-          "grund": "geste interdit sans ancre d'action (rezept.schritte ou rezept.anker)"
+          "grund": "geste interdit sans ancre d'action (rezept.schritte, rezept.anker, ou le gabarit de sa porte)"
         },
         {
           "id": "2026-12-09|master|rechte-rueckgabe|audit_mappe|qm#kontrolle",
@@ -3103,14 +3103,14 @@
           "statut": "BLOCKED",
           "ursache": "rezept",
           "klasse": "I",
-          "grund": "geste interdit sans ancre d'action (rezept.schritte ou rezept.anker)"
+          "grund": "geste interdit sans ancre d'action (rezept.schritte, rezept.anker, ou le gabarit de sa porte)"
         },
         {
           "id": "2026-12-15|verwaltung|ohne-v1|fahrgemeinschaftRepository.mitarbeiterEntfernt#kontrolle",
           "statut": "BLOCKED",
           "ursache": "rezept",
           "klasse": "I",
-          "grund": "geste interdit sans ancre d'action (rezept.schritte ou rezept.anker)"
+          "grund": "geste interdit sans ancre d'action (rezept.schritte, rezept.anker, ou le gabarit de sa porte)"
         },
         {
           "id": "2026-12-15|verwaltung|ohne-m3|fahrgemeinschaftenRepository.mitarbeiterEntfernt#kontrolle",
@@ -3138,7 +3138,7 @@
           "statut": "BLOCKED",
           "ursache": "rezept",
           "klasse": "I",
-          "grund": "geste interdit sans ancre d'action (rezept.schritte ou rezept.anker)"
+          "grund": "geste interdit sans ancre d'action (rezept.schritte, rezept.anker, ou le gabarit de sa porte)"
         },
         {
           "id": "2026-12-15|gf|veraltet|fahrgemeinschaftRepository.mitarbeiterEntfernt#kontrolle",
@@ -3152,7 +3152,7 @@
           "statut": "BLOCKED",
           "ursache": "rezept",
           "klasse": "I",
-          "grund": "geste interdit sans ancre d'action (rezept.schritte ou rezept.anker)"
+          "grund": "geste interdit sans ancre d'action (rezept.schritte, rezept.anker, ou le gabarit de sa porte)"
         }
       ],
       "netz": {

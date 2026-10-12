@@ -84,7 +84,12 @@ describe("LAUF 4 · K9 · les gabarits de recette, par famille", () => {
   it("④ le gabarit dit ce qu'il exige, et une valeur qui manque refuse le geste au lieu de jouer à moitié", () => {
     const { rezepte } = katalogMit(GABARIT);
     expect(fehlendeWerte(GABARIT, GESTE)).toEqual([]);
-    expect(fehlendeWerte(GABARIT, { eingabe: { antwort: "" } })).toEqual(["antwort"]);
+    // UNE CHAÎNE VIDE N'EST PAS UNE ABSENCE : un contrôle MISSING REASON porte
+    // exprès `grund: ""` pour prouver que l'app refuse sans motif, et le
+    // compter comme manquant faisait tomber ces gestes de jouables à fautifs.
+    expect(fehlendeWerte(GABARIT, { eingabe: { antwort: "" } })).toEqual([]);
+    expect(fehlendeWerte(GABARIT, { eingabe: {} })).toEqual(["antwort"]);
+    expect(fehlendeWerte(GABARIT, { eingabe: { antwort: null } })).toEqual(["antwort"]);
     expect(rezeptFuerGeste({ ...GESTE, eingabe: {} }, rezepte).fehlt).toEqual(["antwort"]);
     expect(pruefeGesteAmSchirm({ ...GESTE, eingabe: {} }, { katalog: rezepte }).join())
       .toMatch(/katalog:rz-ma-schicht exige des valeurs que le geste ne porte pas : antwort/);
@@ -201,7 +206,8 @@ describe("LAUF 4 · K9 · les gabarits de recette, par famille", () => {
     const rez = { familie: "rz-woerterbuch", toren: ["w.x"], braucht: [], schritte: [{ klick: '[data-anker="woerterbuch-vorschlag"][data-id="${eingabe.id}"]' }] };
     expect(fehlendeWerte(rez, { eingabe: {} })).toEqual(["id"]);
     expect(fehlendeWerte(rez, { eingabe: { id: "K42" } })).toEqual([]);
-    expect(fehlendeWerte(rez, { eingabe: { id: "" } })).toEqual(["id"]);
+    expect(fehlendeWerte(rez, { eingabe: { id: "" } })).toEqual([]);         // une chaîne vide est portée, pas absente
+    expect(fehlendeWerte(rez, { eingabe: { id: null } })).toEqual(["id"]);
     // `braucht` et les chemins cités se cumulent, sans doublon
     const r2 = { ...rez, braucht: ["id", "grund"] };
     expect(fehlendeWerte(r2, { eingabe: { id: "K42" } })).toEqual(["grund"]);

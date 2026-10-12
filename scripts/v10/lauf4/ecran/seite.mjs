@@ -383,6 +383,62 @@ export async function klicken(page, anker, { doppelt = false, timeoutMs = 8000 }
   return { ok: true, art: doppelt ? "doppelklick" : "klick" };
 }
 
+/**
+ * UN FICHIER D'ÉPREUVE, fabriqué en mémoire. On ne dépose aucun fichier dans
+ * le dépôt et on ne dépend d'aucun fichier du PC : le geste nomme le nom et le
+ * type, l'exécuteur fabrique le plus petit contenu VALIDE de ce type. Un PDF
+ * d'une page, un PNG de 1×1, sinon du texte.
+ */
+export function probeDatei(name = "probe.pdf", typ = null) {
+  const art = String(typ || (/\.png$/i.test(name) ? "image/png" : /\.pdf$/i.test(name) ? "application/pdf" : "text/plain"));
+  if (art === "application/pdf") {
+    const pdf = "%PDF-1.4\n1 0 obj<</Type/Catalog/Pages 2 0 R>>endobj\n2 0 obj<</Type/Pages/Kids[3 0 R]/Count 1>>endobj\n"
+      + "3 0 obj<</Type/Page/Parent 2 0 R/MediaBox[0 0 72 72]>>endobj\ntrailer<</Root 1 0 R>>\n%%EOF\n";
+    return { name, mimeType: art, buffer: Buffer.from(pdf, "latin1") };
+  }
+  if (art === "image/png") {
+    const png = "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8DwHwAFAAH/q842iQAAAABJRU5ErkJggg==";
+    return { name, mimeType: art, buffer: Buffer.from(png, "base64") };
+  }
+  return { name, mimeType: art, buffer: Buffer.from(`LAUF 4, piece d'epreuve : ${name}\n`, "utf8") };
+}
+
+/**
+ * Un fichier déposé dans un champ de fichier. L'app en cache beaucoup
+ * (`input[type=file]` derrière un bouton), et un champ caché NE SE CLIQUE PAS :
+ * Playwright y pose les fichiers directement, sans boîte de dialogue du
+ * système. On ne cherche donc PAS un élément visible ici.
+ */
+export async function laden(page, anker, { name, typ = null, timeoutMs = 8000 } = {}) {
+  const el = page.locator(ankerSelektor(anker)).first();
+  try { await el.waitFor({ state: "attached", timeout: timeoutMs }); }
+  catch { return { ok: false, art: "absent", grund: `champ de fichier ${anker} absent` }; }
+  const z = await el.evaluate((e) => ({ tag: e.tagName, typ: (e.getAttribute("type") || "").toLowerCase(), aus: !!e.disabled }));
+  if (z.tag !== "INPUT" || z.typ !== "file") return { ok: false, art: "nichtdatei", grund: `${anker} n'est pas un input[type=file] (${z.tag}${z.typ ? ` type=${z.typ}` : ""})` };
+  if (z.aus) return { ok: false, art: "deaktiviert", grund: "champ de fichier désactivé" };
+  await el.setInputFiles(probeDatei(name, typ), { timeout: timeoutMs });
+  return { ok: true, art: "datei", name };
+}
+
+/**
+ * UN TRAIT, pour une signature. L'app fait signer sur un canvas : un clic ne
+ * laisse rien, il faut un mouvement. On trace le plus court trait qui compte
+ * comme une signature, en travers du quart central de l'élément.
+ */
+export async function zeichnen(page, anker, { timeoutMs = 8000 } = {}) {
+  const el = await sichtbaresElement(page, anker, timeoutMs);
+  if (!el) return { ok: false, art: "absent", grund: `surface à signer ${anker} absente ou invisible` };
+  const b = await el.boundingBox();
+  if (!b || b.width < 4 || b.height < 4) return { ok: false, art: "winzig", grund: `surface à signer ${anker} sans étendue (${b ? `${b.width}×${b.height}` : "aucune boîte"})` };
+  const y = b.y + b.height / 2;
+  await page.mouse.move(b.x + b.width * 0.3, y);
+  await page.mouse.down();
+  await page.mouse.move(b.x + b.width * 0.5, y - b.height * 0.15, { steps: 6 });
+  await page.mouse.move(b.x + b.width * 0.7, y, { steps: 6 });
+  await page.mouse.up();
+  return { ok: true, art: "strich" };
+}
+
 export async function fuellen(page, anker, wert, { timeoutMs = 8000 } = {}) {
   const el = await sichtbaresElement(page, anker, timeoutMs);
   if (!el) return { ok: false, art: "absent", grund: `champ ${anker} absent ou invisible` };

@@ -121,16 +121,26 @@ export function pruefeGesteAmSchirm(g, { bancAnker = null, inventar = null, kata
   };
   // Les pas d'abord : le gabarit de la famille peut donner l'écran de départ.
   const gefunden = schritteFuer(g, katalog, rezeptFuerGeste);
-  if (gefunden && gefunden.fehlt.length) nenne(`${gefunden.quelle} exige des valeurs que le geste ne porte pas : ${gefunden.fehlt.join(", ")}`);
+  // `braucht` NE SE JUGE QUE SUR LES PAS QUI SERONT JOUÉS. Un essai interdit
+  // ne joue jamais les pas du gabarit : `verbotSpielen` ne prend que les pas
+  // PROPRES du geste (`schritteVon`) et l'ancre de l'action. Lui réclamer les
+  // valeurs du gabarit le ferait tomber de jouable à fautif pour des pas que
+  // personne ne jouera (mesure de CET, 12.10 au soir).
+  const refusErwartet = !!(g.erwartet && g.erwartet.ergebnis === "refus");
+  if (gefunden && gefunden.fehlt.length && !refusErwartet) {
+    nenne(`${gefunden.quelle} exige des valeurs que le geste ne porte pas : ${gefunden.fehlt.join(", ")}`);
+  }
   const schritte = gefunden && !gefunden.fehlt.length ? gefunden.schritte : schritteVon(g);
   const schirm = (gefunden && gefunden.schirm) || (g.rezept && g.rezept.schirm);
   if (schirm) pruefeSchirm(schirm, "écran de départ");
   if (schritte) for (const x of pruefeSchritte(schritte)) nenne(x);
   for (const s of schritte || []) if (s.geh) pruefeSchirm(s.geh, "pas « geh »");
 
-  const refus = g.erwartet && g.erwartet.ergebnis === "refus";
+  const refus = refusErwartet;
   if (refus) {
-    if (!aktionsAnker(g, katalog, rezeptFuerGeste)) nenne("essai interdit sans ancre d'action : ni rezept.schritte, ni rezept.anker, ni le gabarit d'une famille ou d'une porte");
+    try {
+      if (!aktionsAnker(g, katalog, rezeptFuerGeste)) nenne("essai interdit sans ancre d'action : ni rezept.schritte, ni rezept.anker, ni le gabarit d'une famille ou d'une porte");
+    } catch (e) { nenne(`essai interdit : son ancre d'action ne se résout pas — ${e.message}`); }
     if (basisNoetig(g)) for (const x of pruefeBasis(g.eingabe && g.eingabe.basis)) nenne(`essai par la base : ${x}`);
     if ((g.kontrollen || []).includes("WRONG ACTOR") && !(g.eingabe && g.eingabe.basis))
       nenne("WRONG ACTOR : la base doit être essayée aussi (eingabe.basis absent)");

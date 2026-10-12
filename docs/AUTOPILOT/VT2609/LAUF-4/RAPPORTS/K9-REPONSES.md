@@ -299,3 +299,37 @@ Bancs : `ecran-schritte` ⑪ et ⑫, `ecran-rezepte` ⑧.
 
 **Effet mesuré aujourd'hui : aucun, et c'est normal.** Aucun gabarit du catalogue n'utilise encore l'interpolation (il n'y en a qu'un, `rz-dok-lohn-senden`), donc le juge rend les mêmes chiffres qu'avant : 7 267 gestes, 2 684 jouables, 3 128 à reprendre. La capacité est là pour les gabarits que CET écrit ; c'est en les posant que les gestes tomberont, et chaque gabarit se mesurera par `node scripts/v10/lauf4/ecran/pruefen.mjs`.
 
+## 8. Les trois défauts mesurés par CET, et un quatrième qui était le mien
+
+### (a) `braucht` sur un refus, et la chaîne vide — corrigés, et c'était urgent
+
+Deux fautes qui, ensemble, auraient fait tomber des gestes **de jouables à fautifs** dès le premier gabarit posé.
+
+1. Le juge appliquait le `braucht` du gabarit à **tous** les gestes, refus compris. Or `verbotSpielen` ne joue jamais les pas du gabarit : il ne prend que les pas **propres** du geste et l'ancre de l'action. Réclamer à un essai interdit les valeurs de pas que personne ne jouera est une fausse faute. `braucht` ne se juge plus que là où les pas seront joués ; le même geste attendu « ok », lui, les exige toujours (benché dans les deux sens).
+2. `fehlendeWerte` comptait `""` comme manquant. Un contrôle `MISSING REASON` porte **exprès** `grund: ""` pour prouver que l'app refuse sans motif : seuls `undefined` et `null` sont des absences.
+
+### (a bis) Le défaut était le mien : l'ancre de la retombée n'était pas résolue
+
+Trouvé en vérifiant (a). Ma retombée `aktionsAnker` sur le gabarit de la porte, poussée deux commits plus tôt, rendait l'ancre **telle quelle**. Un gabarit écrit avec l'interpolation (`mlv-storno-${eingabe.id}`) aurait donc fait chercher un `${eingabe.id}` **littéral** dans la page, parce que l'essai interdit vise cette ancre directement, sans passer par `schritteAufloesen`. Elle est résolue maintenant, et un chemin cité qui manque donne une faute nommée des deux côtés (juge et joueur) au lieu de lever au milieu du geste.
+
+### (b) Le double clic sur une boîte de question — corrigé, et plus étroitement que demandé
+
+Le voile de la boîte **annule** la question quand on le clique (`.modal-bg` rend `onAbbrechen` si la cible est lui-même, `Bestaetigen.jsx:76-77`), donc un vrai double clic sur le bouton qui l'ouvre finissait par une annulation.
+
+Mais la correction n'est pas « viser le bouton dans la boîte » dans tous les cas, et c'est mesuré : sur les 1 934 gestes `DOUBLE CLICK`, 669 portent des pas propres et **388 nomment déjà leur bouton de confirmation**. Pour ceux-là, `mitDoppelklick` prend le **dernier** clic qui agit, c'est-à-dire déjà le bouton dans la boîte : rien à corriger. Le défaut n'existe que quand le clic qui ouvre la boîte est le dernier qui agit, et un pas `bestaetige` suit. Dans ce seul cas, le « deux fois » se joue en **rejouant le clic et sa confirmation** — ce que le contrôle veut savoir de toute façon.
+
+**Une question pour la coordination** : pour les 388 gestes qui doublent le bouton de confirmation lui-même, le second clic part après la fermeture de la boîte et atterrit sur ce qui se trouve dessous. Je n'ai rien changé là, parce que redéfinir « DOUBLE CLICK » pour 1 934 gestes n'est pas à moi. Dites-moi si le sens voulu est « confirmer deux fois » ou « demander deux fois », et je l'écris.
+
+### (c) Dépôt de fichier et signature — faits, pas exclus
+
+62 gestes en dépendaient : `belegEinreichen` (35), `dokumentAblage.unterschreiben` (13), `urlaubVorlageSetzen` (8), `belegErgaenzen` (6). Deux sortes de pas de plus :
+
+| Le pas | Ce qu'il fait |
+|---|---|
+| `{ "lade": "<ancre>", "name": "<nom>", "typ": "<type mime>" }` | Pose le fichier dans l'`input[type=file]`, **sans boîte de dialogue du système** et sans chercher un élément visible (l'app les cache derrière un bouton, et un champ caché ne se clique pas) |
+| `{ "zeichne": "<ancre>" }` | Trace le plus court trait qui compte comme une signature, en travers du quart central de l'élément, parce qu'un clic ne laisse rien sur un canvas |
+
+**Le fichier est fabriqué en mémoire** : le geste nomme le nom et le type, l'exécuteur fabrique le plus petit contenu valide de ce type (PDF d'une page, PNG de 1×1, sinon du texte). Rien à versionner, rien à trouver sur le PC, et le nom s'interpole comme le reste. Les deux pas **agissent**, donc ne se jouent jamais à blanc, et `pruefeSchritte` refuse un `lade` sans `name`. Bancs : `ecran-schritte` ⑬, ⑭ et ⑮.
+
+**Effet mesuré sur le juge : aucun changement de chiffre** (7 267 gestes, 2 684 jouables, 3 128 à reprendre). Les quatre corrections sont **préventives** : elles enlèvent des régressions et des blocages que le premier gabarit posé aurait déclenchés. C'est en posant les gabarits que les gestes tomberont.
+

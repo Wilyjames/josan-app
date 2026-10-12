@@ -43,7 +43,7 @@ import { beweisZeile, beweisSchreiben, beweisDatei, statusLesen } from "./beweis
 import { pruefeBasis, basisAnfrage, anfrageBeschreibung, basisUrteil, uiUrteil, verbotVerdikt, basisNoetig, loeschenErlaubt } from "./verbot.mjs";
 import {
   ankerSelektor, schirmAdresse, befundLesen, lesenPruefen, voletOeffnen, aktionLesen, klicken, fuellen, waehlen,
-  refusInDerSeite, TOAST_QUELLE, toastsHolen, ankommen, navigieren, menueHatInDerSeite, schreibungenAbwarten,
+  refusInDerSeite, TOAST_QUELLE, toastsHolen, ankommen, navigieren, menueHatInDerSeite, schreibungenAbwarten, laden, zeichnen,
 } from "./seite.mjs";
 import { schritteVon, schritteFuer, schritteAufloesen, pruefeSchritte, schreibt, wertAufloesen, aktionsAnker, mitDoppelklick, trockenAnker, trockenSchritte, ankerGegenBanc, schrittArt } from "./schritte.mjs";
 import { katalogLesen, rezeptFuerGeste, rezeptFehlt } from "./rezepte.mjs";
@@ -230,7 +230,9 @@ export class Spieler {
         else if (art === "waehle") {
           const ziel = s.wert !== undefined ? { wert: wertAufloesen(s.wert, g.eingabe) } : s.rang !== undefined ? Number(s.rang) : wertAufloesen(s.text, g.eingabe);
           r = await waehlen(e.page, s.waehle, ziel, { timeoutMs: this.timeoutMs });
-        } else if (art === "taste") { await e.page.keyboard.press(String(s.taste)); r = { ok: true }; }
+        } else if (art === "lade") r = await laden(e.page, s.lade, { name: wertAufloesen(s.name, g.eingabe), typ: s.typ ? wertAufloesen(s.typ, g.eingabe) : null, timeoutMs: this.timeoutMs });
+        else if (art === "zeichne") r = await zeichnen(e.page, s.zeichne, { timeoutMs: this.timeoutMs });
+        else if (art === "taste") { await e.page.keyboard.press(String(s.taste)); r = { ok: true }; }
         else if (art === "bestaetige") r = await this.bestaetigen(e.page);
         else if (art === "warte") {
           const w = await lesenPruefen(e.page, { anker: s.warte, zustand: s.zustand }, { timeoutMs: this.timeoutMs });
@@ -324,8 +326,10 @@ export class Spieler {
     const start = g.rezept && g.rezept.schirm;
     const z = await this.zumSchirm(e, start || null, g);
     if (!z.ok) return { ok: false, ursache: z.ursache, grund: z.grund };
-    const anker = aktionsAnker(g, this.katalog, rezeptFuerGeste);
-    if (!anker) return { ok: false, ursache: "rezept", grund: "geste interdit sans ancre d'action (rezept.schritte ou rezept.anker)" };
+    let anker;
+    try { anker = aktionsAnker(g, this.katalog, rezeptFuerGeste); }
+    catch (err) { return { ok: false, ursache: "rezept", grund: `ancre d'action non résolue : ${err.message}` }; }
+    if (!anker) return { ok: false, ursache: "rezept", grund: "geste interdit sans ancre d'action (rezept.schritte, rezept.anker, ou le gabarit de sa porte)" };
     const aktion = await aktionLesen(e.page, anker, { timeoutMs: Math.min(this.timeoutMs, 8000) });
     let ui;
     if (!aktion.da || !aktion.sichtbar || aktion.deaktiviert || this.trocken) {

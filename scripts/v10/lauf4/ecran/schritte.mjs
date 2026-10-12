@@ -24,7 +24,7 @@
 //  le jeu à blanc a le droit de toucher. Le jeu lui-même est dans spielen.mjs.
 // ============================================================
 
-export const SCHRITT_ARTEN = Object.freeze(["geh", "klick", "doppelklick", "fuelle", "waehle", "taste", "bestaetige", "warte", "lies"]);
+export const SCHRITT_ARTEN = Object.freeze(["geh", "klick", "doppelklick", "fuelle", "waehle", "lade", "zeichne", "taste", "bestaetige", "warte", "lies"]);
 
 const artVon = (s) => SCHRITT_ARTEN.find((a) => s && Object.prototype.hasOwnProperty.call(s, a)) || null;
 export { artVon as schrittArt };
@@ -51,7 +51,7 @@ export function schritteAufloesen(schritte, eingabe) {
     // `zustand` se résout comme le reste depuis le 12.10 au soir : le même
     // gabarit sert alors au retrait (case cochée avant le clic) et à la rendue
     // (décochée), avec `{ "lies": "$eingabe.zelle", "zustand": "$eingabe.vorher" }`.
-    for (const k of ["wert", "text", "zustand"]) if (out[k] !== undefined) out[k] = wertAufloesen(out[k], eingabe);
+    for (const k of ["wert", "text", "zustand", "name", "typ"]) if (out[k] !== undefined) out[k] = wertAufloesen(out[k], eingabe);
     return out;
   });
 }
@@ -91,7 +91,8 @@ export function pruefeSchritte(schritte, eingabe = undefined) {
         }
       }
     }
-    if (["klick", "doppelklick", "fuelle", "waehle", "warte", "lies"].includes(art) && !String(s[art] || "").trim()) f.push(`pas ${i} : ${art} sans ancre`);
+    if (["klick", "doppelklick", "fuelle", "waehle", "lade", "zeichne", "warte", "lies"].includes(art) && !String(s[art] || "").trim()) f.push(`pas ${i} : ${art} sans ancre`);
+    if (art === "lade" && !String(s.name || "").trim()) f.push(`pas ${i} : lade sans name (le nom du fichier déposé)`);
     if (art === "fuelle" && s.wert === undefined) f.push(`pas ${i} : fuelle sans wert`);
     if (art === "waehle" && s.text === undefined && s.rang === undefined && s.wert === undefined) f.push(`pas ${i} : waehle sans text, rang ni wert`);
     if (art === "geh" && !s.geh) f.push(`pas ${i} : geh sans écran`);
@@ -103,7 +104,7 @@ export function pruefeSchritte(schritte, eingabe = undefined) {
 export function schreibt(s) {
   const art = artVon(s);
   if (art === "klick") return !s.nav;
-  return ["doppelklick", "fuelle", "waehle", "taste", "bestaetige"].includes(art);
+  return ["doppelklick", "fuelle", "waehle", "lade", "zeichne", "taste", "bestaetige"].includes(art);
 }
 
 /** « $eingabe.a.b » → la valeur dans `eingabe` ; toute autre valeur telle quelle. */
@@ -182,14 +183,21 @@ function ankerAusSchritten(s) {
  * eux, elle se comporte comme avant.
  */
 export function aktionsAnker(g, katalog = null, suche = null) {
-  const eigen = ankerAusSchritten(schritteVon(g));
-  if (eigen) return eigen;
-  const genannt = (g && g.rezept && Array.isArray(g.rezept.anker) && g.rezept.anker[0]) || null;
-  if (genannt) return genannt;
-  const treffer = katalog && suche ? suche(g, katalog) : null;
-  if (!treffer || !treffer.rezept) return null;
-  return ankerAusSchritten(treffer.rezept.schritte)
-    || (Array.isArray(treffer.rezept.anker) && treffer.rezept.anker[0]) || null;
+  const roh = ankerAusSchritten(schritteVon(g))
+    || ((g && g.rezept && Array.isArray(g.rezept.anker) && g.rezept.anker[0]) || null)
+    || (() => {
+      const treffer = katalog && suche ? suche(g, katalog) : null;
+      if (!treffer || !treffer.rezept) return null;
+      return ankerAusSchritten(treffer.rezept.schritte)
+        || (Array.isArray(treffer.rezept.anker) && treffer.rezept.anker[0]) || null;
+    })();
+  if (!roh) return null;
+  // RÉSOLUE, pas rendue telle quelle : l'essai interdit vise cette ancre
+  // directement (`verbotSpielen`), sans passer par `schritteAufloesen`, donc
+  // un `${eingabe.id}` non résolu ferait chercher un littéral dans la page.
+  // Un chemin cité qui manque LÈVE : l'appelant le nomme, il ne clique pas à
+  // côté (`wertAufloesen` dit lequel).
+  return wertAufloesen(roh, (g && g.eingabe) || {});
 }
 
 /**
@@ -198,7 +206,21 @@ export function aktionsAnker(g, katalog = null, suche = null) {
  */
 export function mitDoppelklick(schritte) {
   const s = (schritte || []).map((x) => ({ ...x }));
-  for (let i = s.length - 1; i >= 0; i--) if (artVon(s[i]) === "klick" && !s[i].nav) { s[i] = { doppelklick: s[i].klick }; break; }
+  for (let i = s.length - 1; i >= 0; i--) {
+    if (artVon(s[i]) !== "klick" || s[i].nav) continue;
+    // UNE BOÎTE DE QUESTION CHANGE LE SENS DE « DEUX FOIS ». Quand une
+    // confirmation suit ce clic, un vrai double clic enverrait son second clic
+    // sur le voile de la boîte, et ce voile l'ANNULE (`.modal-bg` rend
+    // `onAbbrechen` quand la cible est lui-même, `Bestaetigen.jsx:76-77`) : le
+    // geste se terminerait par une annulation, et on appellerait ça un double
+    // clic joué. Le « deux fois » se joue donc en REJOUANT le clic et sa
+    // confirmation, ce qui est d'ailleurs ce que le contrôle veut savoir : une
+    // seconde demande, confirmée, double-t-elle le fait ?
+    const danach = s.slice(i + 1);
+    if (danach.some((x) => artVon(x) === "bestaetige")) return [...s, ...s.slice(i).map((x) => ({ ...x }))];
+    s[i] = { doppelklick: s[i].klick };
+    return s;
+  }
   return s;
 }
 

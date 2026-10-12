@@ -23,7 +23,7 @@ import {
   SCHRITT_ARTEN, schrittArt, schritteVon, pruefeSchritte, schreibt, wertAufloesen, schritteAufloesen, aktionsAnker, mitDoppelklick, trockenAnker, trockenSchritte, ankerGegenBanc, zitiertePfade,
 } from "../../../scripts/v10/lauf4/ecran/schritte.mjs";
 import { rezeptFuerGeste } from "../../../scripts/v10/lauf4/ecran/rezepte.mjs";
-import { ankerSelektor, schirmAdresse, schirmForm, montagVon, zahlLesen, wertPasst, zustandPasst, wiederholtPruefen } from "../../../scripts/v10/lauf4/ecran/seite.mjs";
+import { ankerSelektor, schirmAdresse, schirmForm, montagVon, zahlLesen, wertPasst, zustandPasst, wiederholtPruefen, probeDatei } from "../../../scripts/v10/lauf4/ecran/seite.mjs";
 import { kameraArgs, kameraFolien, kameraVorbereiten, barcodeQuelle } from "../../../scripts/v10/lauf4/ecran/kamera.mjs";
 
 const ECRAN = join(dirname(fileURLToPath(import.meta.url)), "..", "..", "..", "scripts", "v10", "lauf4", "ecran");
@@ -31,7 +31,7 @@ const el = (x = {}) => ({ text: "", wert: null, anzeige: null, sichtbar: true, z
 
 describe("LAUF 4 · K9 · les pas d'un geste", () => {
   it("① la forme d'un pas, et la faute nommée quand elle manque", () => {
-    expect(SCHRITT_ARTEN).toEqual(["geh", "klick", "doppelklick", "fuelle", "waehle", "taste", "bestaetige", "warte", "lies"]);
+    expect(SCHRITT_ARTEN).toEqual(["geh", "klick", "doppelklick", "fuelle", "waehle", "lade", "zeichne", "taste", "bestaetige", "warte", "lies"]);
     expect(schrittArt({ klick: "a" })).toBe("klick");
     expect(schrittArt({ inconnu: "a" })).toBe(null);
     expect(pruefeSchritte([{ geh: "plan" }, { klick: "a" }, { fuelle: "b", wert: "x" }, { waehle: "c", rang: 0 }, { taste: "Enter" }, { bestaetige: true }])).toEqual([]);
@@ -287,5 +287,66 @@ describe("LAUF 4 · K9 · les pas d'un geste", () => {
     expect(zustandPasst({ zustand: { checked: "true" } }, "checked")).toBe(true);
     expect(zustandPasst({ zustand: { expanded: "false" } }, "unexpanded")).toBe(true);
     expect(zustandPasst({ zustand: { selected: "false" } }, "unselected")).toBe(true);
+  });
+
+  it("⑬ trois défauts mesurés par CET : braucht sur un refus, le double clic sur une boîte, et l'ancre non résolue", () => {
+    const kat = new Map([["f", { familie: "f", toren: ["t.x"], braucht: ["grund", "betrag"], schritte: [{ fuelle: "f-grund", wert: "$eingabe.grund" }, { klick: "lohn.speichern" }] }]]);
+
+    // (a) L'ANCRE DE LA RETOMBÉE EST RÉSOLUE. L'essai interdit la vise
+    // directement (`verbotSpielen`), sans passer par `schritteAufloesen` :
+    // rendue telle quelle, elle ferait chercher un `${eingabe.id}` littéral.
+    const kat2 = new Map([["g", { familie: "g", toren: ["t.y"], schritte: [{ klick: "mlv-storno-${eingabe.id}" }] }]]);
+    expect(aktionsAnker({ tor: "t.y", eingabe: { id: "K42" } }, kat2, rezeptFuerGeste)).toBe("mlv-storno-K42");
+    expect(() => aktionsAnker({ tor: "t.y", eingabe: {} }, kat2, rezeptFuerGeste)).toThrow(/valeur introuvable/);
+    // l'ancre propre du geste se résout aussi
+    expect(aktionsAnker({ rezept: { anker: ["z-${eingabe.id}"] }, eingabe: { id: "K7" } })).toBe("z-K7");
+
+    // (b) LE DOUBLE CLIC QUAND UNE CONFIRMATION SUIT. Le second clic d'un vrai
+    // double clic tomberait sur le voile de la boîte, qui l'ANNULE
+    // (Bestaetigen.jsx:76-77) : le geste finirait par une annulation et on
+    // appellerait ça un double clic joué.
+    expect(mitDoppelklick([{ klick: "loeschen" }, { bestaetige: true }]))
+      .toEqual([{ klick: "loeschen" }, { bestaetige: true }, { klick: "loeschen" }, { bestaetige: true }]);
+    // sans boîte, c'est bien un vrai double clic
+    expect(mitDoppelklick([{ klick: "a", nav: true }, { klick: "lohn.speichern" }]))
+      .toEqual([{ klick: "a", nav: true }, { doppelklick: "lohn.speichern" }]);
+    // le dernier clic qui agit est DANS la boîte : rien à rejouer, il se double
+    expect(mitDoppelklick([{ klick: "oeffnen", nav: true }, { klick: "fg.bestaetigen" }]))
+      .toEqual([{ klick: "oeffnen", nav: true }, { doppelklick: "fg.bestaetigen" }]);
+    expect(kat.size).toBe(1);
+  });
+
+  it("⑭ le DSL sait déposer un fichier et tracer une signature, et les deux ÉCRIVENT", () => {
+    // 62 gestes en dépendaient : urlaubVorlageSetzen (8), belegEinreichen (35),
+    // belegErgaenzen (6), dokumentAblage.unterschreiben (13).
+    expect(schrittArt({ lade: "kf-beleg-datei", name: "beleg.png" })).toBe("lade");
+    expect(schrittArt({ zeichne: "dok-signatur" })).toBe("zeichne");
+    // ils agissent, donc ils ne se jouent JAMAIS à blanc
+    expect(schreibt({ lade: "x", name: "a.pdf" })).toBe(true);
+    expect(schreibt({ zeichne: "x" })).toBe(true);
+    expect(trockenAnker([{ lade: "kf-beleg-datei", name: "a.pdf" }, { klick: "apres" }]))
+      .toEqual({ geprueft: ["kf-beleg-datei"], ungeprueft: ["apres"] });
+    // un dépôt sans nom de fichier est une faute nommée
+    expect(pruefeSchritte([{ lade: "x" }])).toEqual(["pas 0 : lade sans name (le nom du fichier déposé)"]);
+    expect(pruefeSchritte([{ lade: "", name: "a.pdf" }])).toEqual(["pas 0 : lade sans ancre"]);
+    expect(pruefeSchritte([{ zeichne: "" }])).toEqual(["pas 0 : zeichne sans ancre"]);
+    expect(pruefeSchritte([{ lade: "x", name: "a.pdf" }, { zeichne: "y" }])).toEqual([]);
+    // le nom du fichier s'interpole comme le reste
+    expect(schritteAufloesen([{ lade: "x", name: "${eingabe.fname}" }], { fname: "Urlaubsantrag-Vorlage-2026.pdf" })[0].name)
+      .toBe("Urlaubsantrag-Vorlage-2026.pdf");
+  });
+
+  it("⑮ le fichier d'épreuve est fabriqué en mémoire : aucun fichier dans le dépôt, aucun du PC", () => {
+    // Le geste nomme le nom et le type, l'exécuteur fabrique le plus petit
+    // contenu VALIDE de ce type : rien à versionner, rien à trouver sur le PC.
+    const pdf = probeDatei("Urlaubsantrag-Vorlage-2026.pdf");
+    expect(pdf).toMatchObject({ name: "Urlaubsantrag-Vorlage-2026.pdf", mimeType: "application/pdf" });
+    expect(pdf.buffer.subarray(0, 5).toString("latin1")).toBe("%PDF-");
+    const png = probeDatei("beleg.png");
+    expect(png.mimeType).toBe("image/png");
+    expect([...png.buffer.subarray(1, 4)]).toEqual([0x50, 0x4e, 0x47]);        // « PNG »
+    expect(probeDatei("notiz.txt").mimeType).toBe("text/plain");
+    expect(probeDatei("x", "image/png").mimeType).toBe("image/png");           // le type nommé gagne
+    for (const n of ["a.pdf", "b.png", "c.txt"]) expect(probeDatei(n).buffer.length).toBeGreaterThan(0);
   });
 });
