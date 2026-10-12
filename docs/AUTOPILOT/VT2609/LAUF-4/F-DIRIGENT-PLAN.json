@@ -2368,5 +2368,19 @@
       "la coordination rassemble les 276 en une liste motivée et la remet à Wilfrid pour signature (concept §2 précision 3 : le motif « banc » n existe plus)"
     ],
     "regle": "le dirigeant ne lance pas la phase F sur une liste que personne n a vue"
+  },
+  "dependances_entre_jours": {
+    "mesure": "F1, 12.10, sur les 3 835 gestes (champ nach)",
+    "liens_dans_le_meme_jour": 1750,
+    "liens_vers_un_jour_anterieur": 215,
+    "liens_vers_un_geste_absent": 0,
+    "jours_concernes": 20,
+    "les_plus_lies": {
+      "2026-12-14": 28,
+      "2026-12-15": 37,
+      "2026-12-16": 58
+    },
+    "ce_que_l_outil_ne_garde_pas": "vorgaengerOffen (ecran/tagesplan.mjs) passe un nach qui sort du jour et ne bloque que sur un predecesseur du meme jour qui n est pas PASS : aucun outil n empechera de jouer le 16.12 alors que les gestes dont ses 58 liens dependent n ont jamais passe",
+    "consequence": "l ordre des jours est la SEULE garde de ces 215 liens ; un jour saute, joue hors de son rang ou laisse rouge sans etre ferme empoisonne silencieusement les suivants, d autant plus qu on avance"
   }
 }
