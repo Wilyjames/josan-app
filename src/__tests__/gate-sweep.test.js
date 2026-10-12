@@ -373,6 +373,13 @@ describe("GATE SWEEP · les colonnes banc et écran du LAUF 4 (Wortlaut 541)", (
     const AUSSER = JSON.parse(readFileSync(join(LAUF4_DIR, "TORE-AUSSER-REGISTER.json"), "utf8"));
     const gezeichnet = new Set(AUSSER.tore.map((t) => t.tor));
     for (const s of SEITEN) {
+      // 13.10.2026 — UNE SIGNATURE NE COUVRE QU'UN NOM DE PORTE. Le motif ne
+      // reconnaît que « porte inconnue », jamais « ce n'est pas un nom de
+      // porte » : une valeur qui n'a pas la forme d'un nom (une phrase, la
+      // légende d'un motif recopiée dans le champ `tor`) ne peut donc pas être
+      // signée dans la liste d'exclusions. Signer « logEreignis
+      // (src/lib/verlauf.js) » comme une porte qu'on accepte de ne pas avoir
+      // écrirait la faute deux fois au lieu de la corriger.
       const uebrig = SPALTEN.verwaist[s].filter((v) => {
         const m = v.match(/porte inconnue « (.+?) »/);
         return !(m && gezeichnet.has(m[1]));
