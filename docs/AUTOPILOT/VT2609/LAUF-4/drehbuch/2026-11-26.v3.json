@@ -5625,7 +5625,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte materialRepository.bewegungBuchen : le seul appel réel vient de src/modules/material/components/MaterialAktionSheet.jsx:176 (confirmé par le champ `aufruf` du geste lui-même). Le formulaire « Ausgabe » qui y mène (MaterialAktionSheet.jsx:275-340 : Baustelle, Menge, Übergabeart, Empfänger, Zustand) et le bouton « ✓ Ausgabe verbindlich buchen » (ligne 339) ne portent AUCUN data-anker, data-testid ni id — rien à viser par klick/fuelle/waehle. De plus eingabe.uebergabeArt vaut « qr », une valeur qu'aucune option du JosanWahl « Übergabeart » (lignes 285-288 : seulement « direkt » et « depot », et src/modules/material/repository.js:778 ne connaît pas d'autre valeur par défaut) ne porte : même avec une ancre, ce choix ne pourrait pas être rejoué tel quel."
    },
    "id": "2026-11-26|material|ausgabe-qr|absperr-M03#v3",
    "uhr": "2026-11-26T07:00",
@@ -5787,7 +5788,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte materialRepository.bewegungBuchen : le seul appel réel vient de src/modules/material/components/MaterialAktionSheet.jsx:176 (confirmé par le champ `aufruf` du geste lui-même). Le formulaire « Ausgabe » qui y mène (MaterialAktionSheet.jsx:275-340 : Baustelle, Menge, Übergabeart, Empfänger, Zustand) et le bouton « ✓ Ausgabe verbindlich buchen » (ligne 339) ne portent AUCUN data-anker, data-testid ni id — rien à viser par klick/fuelle/waehle. De plus eingabe.uebergabeArt vaut « qr », une valeur qu'aucune option du JosanWahl « Übergabeart » (lignes 285-288 : seulement « direkt » et « depot », et src/modules/material/repository.js:778 ne connaît pas d'autre valeur par défaut) ne porte : même avec une ancre, ce choix ne pourrait pas être rejoué tel quel."
    },
    "id": "2026-11-26|material|ausgabe-qr|signal-M03#v3",
    "uhr": "2026-11-26T07:01",
@@ -5863,7 +5865,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte materialRepository.bewegungBuchen : le seul appel réel vient de src/modules/material/components/MaterialAktionSheet.jsx:176 (confirmé par le champ `aufruf` du geste lui-même). Le formulaire « Ausgabe » qui y mène (MaterialAktionSheet.jsx:275-340 : Baustelle, Menge, Übergabeart, Empfänger, Zustand) et le bouton « ✓ Ausgabe verbindlich buchen » (ligne 339) ne portent AUCUN data-anker, data-testid ni id — rien à viser par klick/fuelle/waehle. De plus eingabe.uebergabeArt vaut « qr », une valeur qu'aucune option du JosanWahl « Übergabeart » (lignes 285-288 : seulement « direkt » et « depot », et src/modules/material/repository.js:778 ne connaît pas d'autre valeur par défaut) ne porte : même avec une ancre, ce choix ne pourrait pas être rejoué tel quel."
    },
    "id": "2026-11-26|material|ausgabe-qr|be-M06#v3",
    "uhr": "2026-11-26T07:02",
@@ -5939,7 +5942,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte materialRepository.bewegungBuchen : le seul appel réel vient de src/modules/material/components/MaterialAktionSheet.jsx:176 (confirmé par le champ `aufruf` du geste lui-même). Le formulaire « Ausgabe » qui y mène (MaterialAktionSheet.jsx:275-340 : Baustelle, Menge, Übergabeart, Empfänger, Zustand) et le bouton « ✓ Ausgabe verbindlich buchen » (ligne 339) ne portent AUCUN data-anker, data-testid ni id — rien à viser par klick/fuelle/waehle. De plus eingabe.uebergabeArt vaut « qr », une valeur qu'aucune option du JosanWahl « Übergabeart » (lignes 285-288 : seulement « direkt » et « depot », et src/modules/material/repository.js:778 ne connaît pas d'autre valeur par défaut) ne porte : même avec une ancre, ce choix ne pourrait pas être rejoué tel quel."
    },
    "id": "2026-11-26|material|ausgabe-qr|atws-M11#v3",
    "uhr": "2026-11-26T07:03",
@@ -6069,7 +6073,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte materialRepository.bewegungBuchen : le seul appel réel vient de src/modules/material/components/MaterialAktionSheet.jsx:176 (confirmé par le champ `aufruf` du geste lui-même). Le formulaire « Ausgabe » qui y mène (MaterialAktionSheet.jsx:275-340 : Baustelle, Menge, Übergabeart, Empfänger, Zustand) et le bouton « ✓ Ausgabe verbindlich buchen » (ligne 339) ne portent AUCUN data-anker, data-testid ni id — rien à viser par klick/fuelle/waehle. De plus eingabe.uebergabeArt vaut « qr », une valeur qu'aucune option du JosanWahl « Übergabeart » (lignes 285-288 : seulement « direkt » et « depot », et src/modules/material/repository.js:778 ne connaît pas d'autre valeur par défaut) ne porte : même avec une ancre, ce choix ne pourrait pas être rejoué tel quel."
    },
    "id": "2026-11-26|material|ausgabe-qr|funk-M13#v3",
    "uhr": "2026-11-26T07:04",
@@ -6145,7 +6150,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte materialRepository.bewegungBuchen : le seul appel réel vient de src/modules/material/components/MaterialAktionSheet.jsx:176 (confirmé par le champ `aufruf` du geste lui-même). Le formulaire « Ausgabe » qui y mène (MaterialAktionSheet.jsx:275-340 : Baustelle, Menge, Übergabeart, Empfänger, Zustand) et le bouton « ✓ Ausgabe verbindlich buchen » (ligne 339) ne portent AUCUN data-anker, data-testid ni id — rien à viser par klick/fuelle/waehle. De plus eingabe.uebergabeArt vaut « qr », une valeur qu'aucune option du JosanWahl « Übergabeart » (lignes 285-288 : seulement « direkt » et « depot », et src/modules/material/repository.js:778 ne connaît pas d'autre valeur par défaut) ne porte : même avec une ancre, ce choix ne pourrait pas être rejoué tel quel."
    },
    "id": "2026-11-26|material|ausgabe-qr|warn-M02#v3",
    "uhr": "2026-11-26T07:05",
@@ -6311,7 +6317,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte fuhrparkRepository.zuordnen : son unique déclencheur est le JosanWahl « Aktueller Fahrer (sofort) » de ZuordnungKarte (src/modules/fuhrpark/components/FuhrparkBereich.jsx:818-822, onChange appelle directement tuZuordnen → zuordnen). Ce contrôle ne porte ni data-anker, ni data-testid, ni id : aucune ancre réelle à donner à un pas « waehle »."
    },
    "text": "T10 ① La Zuordnung d'un véhicule à un homme est posée, avec son Übergabe-Protokoll SIGNÉ (kilomètres, tank, état)"
   },
@@ -6322,7 +6329,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte materialRepository.bewegungBuchen : le seul appel réel vient de src/modules/material/components/MaterialAktionSheet.jsx:176 (confirmé par le champ `aufruf` du geste lui-même). Le formulaire « Ausgabe » qui y mène (MaterialAktionSheet.jsx:275-340 : Baustelle, Menge, Übergabeart, Empfänger, Zustand) et le bouton « ✓ Ausgabe verbindlich buchen » (ligne 339) ne portent AUCUN data-anker, data-testid ni id — rien à viser par klick/fuelle/waehle. De plus eingabe.uebergabeArt vaut « qr », une valeur qu'aucune option du JosanWahl « Übergabeart » (lignes 285-288 : seulement « direkt » et « depot », et src/modules/material/repository.js:778 ne connaît pas d'autre valeur par défaut) ne porte : même avec une ancre, ce choix ne pourrait pas être rejoué tel quel."
    },
    "id": "2026-11-26|material|ausgabe-qr|koffer-M14#v3",
    "uhr": "2026-11-26T07:06",
@@ -6601,7 +6609,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte fuhrparkRepository.protokollAnlegen : son unique déclencheur est src/modules/fuhrpark/components/FahrzeugProtokollSheet.jsx (lu en entier, lignes 1-208) : aucun champ (Mitarbeiter, Kilometerstand, Tankstand, Zustand, Mängel, Bedingungen, les deux cases à cocher, la signature) ni le bouton « … verbindlich unterschreiben » (ligne 191-200) ne porte data-anker, data-testid ou id dans tout le fichier (grep `data-anker` sur ce fichier : aucune occurrence)."
    },
    "text": "L'Übergabe-Protokoll signé (kilomètres, tank, état)",
    "rezept": {
@@ -11381,7 +11390,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte statistikRepository.eigeneKostenWiederherstellen : son unique déclencheur est le bouton « ↩ Wiederherstellen » du Papierkorb (src/modules/statistik/components/StatistikBereich.jsx:1596), qui ne porte ni data-anker, ni data-testid, ni id ; il ouvre ensuite une boîte frage() générique dont le bouton d'origine est déjà sans ancre."
    },
    "id": "2026-11-26|statistiker|funktion|statistiker-eigene-kosten-wiederherstellen#v3",
    "uhr": "2026-11-26T13:03",
