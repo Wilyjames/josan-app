@@ -24,13 +24,20 @@
 import { describe, it, expect } from "vitest";
 import { avantApres, ueberAlleBreiten, vorkommen, el, pile, BREITEN } from "./_harmonie.js";
 
+//  L'ANCRE EST FIGÉE, ET C'EST LE PARENT DU COMMIT QUI CORRIGE.
+//  `HEAD` ne peut pas servir : il bouge au commit, et la preuve se
+//  comparerait alors à elle-même — passée avant, rouge après. Payé ici
+//  même le 12.10, relevé par la coordination. 531c4c914 est le merge du
+//  socle qui précède `acc16004b` (la correction du champ de date).
+const AVANT = "531c4c914";
+
 const CHAMP = [el("span", ["datum-feld", "leer"])];
 const CALQUE = [...CHAMP, el("span", ["datum-anzeige"])];
 
 describe("M3 · einsatzleiter/plan/375 — l'invitation du champ de date tenait 20 px de trop", () => {
   it("le calibrage du champ passe de 11ch à 14ch, et par la MÊME règle", async () => {
     const [l] = await avantApres({
-      pile: pile("hell", ...CHAMP), props: ["min-width"], ctx: { breite: 375 },
+      pile: pile("hell", ...CHAMP), props: ["min-width"], ctx: { breite: 375 }, ref: AVANT,
     });
     expect(l.vorher.wert).toBe("min(100%,calc(11ch + 52px))");
     expect(l.nachher.wert).toBe("min(100%,calc(14ch + 52px))");
@@ -46,7 +53,7 @@ describe("M3 · einsatzleiter/plan/375 — l'invitation du champ de date tenait 
 
   it("`min(100%, …)` est CONSERVÉ : élargir ne peut pas faire déborder la page", async () => {
     const [l] = await avantApres({
-      pile: pile("hell", ...CHAMP), props: ["min-width"], ctx: { breite: 375 },
+      pile: pile("hell", ...CHAMP), props: ["min-width"], ctx: { breite: 375 }, ref: AVANT,
     });
     expect(l.nachher.wert.startsWith("min(100%,")).toBe(true);
     // C'est ce qui rend la correction sans risque : la boîte ne dépasse
@@ -55,7 +62,7 @@ describe("M3 · einsatzleiter/plan/375 — l'invitation du champ de date tenait 
   });
 
   it("la correction tient aux QUATRE largeurs et dans les deux thèmes", async () => {
-    const vues = await ueberAlleBreiten({ els: CHAMP, props: ["min-width"] });
+    const vues = await ueberAlleBreiten({ els: CHAMP, props: ["min-width"], ref: AVANT });
     expect(vues).toHaveLength(2 * BREITEN.length);
     for (const v of vues) {
       const [l] = v.lignes;
@@ -69,7 +76,7 @@ describe("M3 · einsatzleiter/plan/375 — l'invitation du champ de date tenait 
     const lignes = await avantApres({
       pile: pile("hell", ...CALQUE),
       props: ["text-overflow", "white-space", "overflow", "left", "right"],
-      ctx: { breite: 375 },
+      ctx: { breite: 375 }, ref: AVANT,
     });
     for (const l of lignes) expect(l.geaendert, `${l.prop} a bougé`).toBe(false);
     const par = Object.fromEntries(lignes.map((l) => [l.prop, l.nachher.wert]));
