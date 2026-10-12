@@ -215,13 +215,17 @@ describe("④ La facture rattachée puis stornée : l'app le dit et retire l'eur
 //  ⑤ LE CORRECTIF DU LOT K7 NE TOUCHE PAS CE VERDICT
 // ------------------------------------------------------------
 describe("⑤ Ce que le correctif K7 (n°465) change ici", () => {
-  it("K7 déplace le verrou du MOIS, pas un garde de storno — la base lue est celle d'avant", () => {
-    // L'état d'aujourd'hui : le mois est jugé AVANT le test de répétition.
-    const i1 = REPO_SRC.indexOf("const zuBest = await rechnungMonatVerriegelt(zrVon);");
-    const i2 = REPO_SRC.indexOf("if (altBest && altBest.bestaetigt");
+  it("le correctif n°465 est ARRIVÉ sur le socle, et il ne change rien au verdict", () => {
+    // Quand ce banc a été écrit, le mois était jugé AVANT le test de
+    // répétition, et la clause disait « quel que soit l'ordre des deux, aucun
+    // ne parle de storno ». Le correctif du lot K7 a depuis inversé les deux
+    // (un geste rejoué à l'identique n'écrit rien, donc n'a rien à protéger).
+    // La mesure d'aujourd'hui : l'ordre a changé, le verdict non.
+    const i1 = REPO_SRC.indexOf("if (altBest && altBest.bestaetigt");
+    const i2 = REPO_SRC.indexOf("const zuBest = await rechnungMonatVerriegelt(zrVon);");
     expect(i1).toBeGreaterThan(0);
     expect(i2).toBeGreaterThan(i1);
-    // Et quel que soit l'ordre des deux, aucun des deux ne parle de storno.
+    expect(REPO_SRC).toMatch(/n°465/);
     expect(/storn/i.test(REPO_SRC)).toBe(false);
   });
 });

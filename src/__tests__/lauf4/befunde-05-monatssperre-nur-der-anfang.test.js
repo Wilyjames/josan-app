@@ -2,12 +2,18 @@
 //  LAUF 4 · LOT M4 · CONSTAT ⑤ · n°466 (classe A) — LE VERROU DU MOIS NE
 //  JUGE QUE LE DÉBUT DE LA PÉRIODE, JAMAIS SA FIN.
 //
-//  LE CONSTAT, tel que BEFUNDE.jsonl l'inscrit (12.10.2026, lot K7, vérifié
-//  par la coordination). `src/modules/ln/rechnungRepository.js` :
-//    · `bestaetigen` l.104   → `rechnungMonatVerriegelt(zrVon)` ;
-//    · `zeitraumZuordnen` l.140 → `rechnungMonatVerriegelt(von)` ;
+//  LE CONSTAT, tel que BEFUNDE.jsonl l'inscrit (ligne 89, 12.10.2026, lot K7,
+//  vérifié par la coordination) — ET LES LIGNES D'AUJOURD'HUI, parce que le
+//  correctif n°465 du même lot est arrivé sur le socle entre-temps et a
+//  DÉPLACÉ les deux appels (clause 546) :
+//    · `bestaetigen` l.122, citée l.104 → `rechnungMonatVerriegelt(zrVon)` ;
+//    · `zeitraumZuordnen` l.163, citée l.140 → `rechnungMonatVerriegelt(von)` ;
 //    · et le garde lui-même réduit son argument au mois par `slice(0, 7)`
-//      (l.80), ce qui confirme qu'UN SEUL mois est jugé.
+//      (l.80, inchangée), ce qui confirme qu'UN SEUL mois est jugé.
+//  Le correctif n°465 ne touche pas ce constat : il fait passer le test de
+//  RÉPÉTITION devant le verrou (un geste rejoué à l'identique n'écrit rien,
+//  donc n'a rien à protéger) ; il ne donne pas la FIN de la période au garde.
+//  La section ① le mesure dans les deux sens.
 //  `bis` / `zrBis` ne sont jamais passés au garde. Une période qui COMMENCE
 //  dans un mois ouvert et FINIT dans un mois clos passe donc les deux portes,
 //  et de l'argent se rattache à un mois déjà arrêté.
@@ -81,11 +87,25 @@ beforeEach(() => {
 //  ① LES LIGNES D'AUJOURD'HUI (clause 546)
 // ------------------------------------------------------------
 describe("① n°466 · les trois lignes citées, relues dans le code d'aujourd'hui", () => {
-  it("l.104 juge `zrVon`, l.140 juge `von`, l.80 réduit au mois par slice(0, 7)", () => {
+  it("l.122 juge `zrVon`, l.163 juge `von`, l.80 réduit au mois par slice(0, 7)", () => {
     const l = SRC.split("\n");
-    expect(l[103]).toContain("const zuBest = await rechnungMonatVerriegelt(zrVon);");
-    expect(l[139]).toContain("const zuZeitraum = await rechnungMonatVerriegelt(von);");
+    // BEFUNDE cite l.104 et l.140 ; le correctif n°465 du lot K7 les a
+    // déplacées de dix-huit et vingt-trois lignes. Le code d'aujourd'hui fait
+    // foi, et le banc dit où elles sont.
+    expect(l[121]).toContain("const zuBest = await rechnungMonatVerriegelt(zrVon);");
+    expect(l[162]).toContain("const zuZeitraum = await rechnungMonatVerriegelt(von);");
     expect(l[79]).toContain('const m = String(datum || "").slice(0, 7);');
+  });
+
+  it("le correctif n°465 est bien là : la RÉPÉTITION passe devant le verrou", () => {
+    const i1 = SRC.indexOf("if (altBest && altBest.bestaetigt");
+    const i2 = SRC.indexOf("const zuBest = await rechnungMonatVerriegelt(zrVon);");
+    expect(i1).toBeGreaterThan(0);
+    expect(i2).toBeGreaterThan(i1);          // l'inverse de l'ordre d'avant
+    expect(SRC).toMatch(/n°465/);
+    // Et il ne donne toujours pas la FIN au garde : le constat n°466 tient.
+    expect(SRC).not.toMatch(/rechnungMonatVerriegelt\(zrBis\)/);
+    expect(SRC).not.toMatch(/rechnungMonatVerriegelt\(bis\)/);
   });
 
   it("le garde n'est JAMAIS appelé avec la fin de la période", () => {
@@ -95,7 +115,7 @@ describe("① n°466 · les trois lignes citées, relues dans le code d'aujourd'
       .filter((a) => a !== "datum");           // la définition elle-même
     // TROIS appels, et pas un ne porte une FIN de période : les deux de
     // l'aller jugent le DÉBUT du Leistungszeitraum, et le troisième — celui
-    // de `ablehnen` (l.186) — juge le mois du KASTEN, dérivé de sa clé.
+    // de `ablehnen` (l.210 aujourd'hui, l.186 avant le correctif n°465) — juge le mois du KASTEN, dérivé de sa clé.
     expect(appels).toEqual(["zrVon", "von", "`20${wo[3]}-${wo[2]}-01`"]);
     expect(appels.join(" ")).not.toMatch(/bis/i);
     // Et le garde ne prend qu'UN argument de date : il ne pourrait pas juger
@@ -202,7 +222,7 @@ describe("③ zeitraumZuordnen : le lot de Kästen qui enjambe la clôture", () 
 //  ④ LE TROISIÈME APPEL — L'ALLER ET LE RETOUR NE JUGENT PAS LE MÊME MOIS
 // ------------------------------------------------------------
 describe("④ n°466 · sur le MÊME Kasten de novembre clos : poser passe, refuser est interdit", () => {
-  it("`ablehnen` juge le mois du KASTEN (l.186) et refuse", async () => {
+  it("`ablehnen` juge le mois du KASTEN (l.210) et refuse", async () => {
     await monatSchliessen(MONAT_ZU);
     await expect(rechnungRepository.ablehnen({
       key: KASTEN_NOV, nr: NR, betrag: 4800, akteur: AKTEUR,
