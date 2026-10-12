@@ -48,18 +48,18 @@ describe("le plan en image dit tout ce que dit le texte", () => {
   const P = planModell("Ali Arbeiter", w, eins, 0, { "0_0": "Warnweste Pflicht" }, SD);
   const text = planNachricht("Ali Arbeiter", w, eins, 0, { "0_0": "Warnweste Pflicht" }, SD);
 
-  it("un agenda : sept lignes du lundi au dimanche, les jours sans travail disent « frei »", () => {
+  // Wilfrid, 12.10.2026 : « l'agenda ne doit pas montrer les jours vides ».
+  it("un agenda : une ligne par jour TRAVAILLÉ, dans l'ordre, et aucun jour vide", () => {
     const L = planBildLayout(P, T, messe);
     const tage = L.bloecke.filter((b) => b.art === "tag");
-    expect(tage.map((b) => b.tag)).toEqual([0, 1, 2, 3, 4, 5, 6]);
-    for (let i = 1; i < 7; i++) expect(tage[i].y).toBeGreaterThan(tage[i - 1].y);
-    const [mo, di, mi] = tage;
-    expect(mo.teile.some((t) => /P-BAU-BILD/.test(t.text || ""))).toBe(true);
-    expect(di.teile.some((t) => /P-BAU-BILD/.test(t.text || ""))).toBe(true);
-    expect(mi.teile.map((t) => t.text)).toEqual(["frei"]);
-    expect(mi.zustand).toBe("frei");
+    expect(tage.map((b) => b.tag)).toEqual([MO, DI]);
+    expect(tage[1].y).toBeGreaterThan(tage[0].y);
+    for (const b of tage) {
+      expect(b.teile.some((t) => /P-BAU-BILD/.test(t.text || ""))).toBe(true);
+      expect(b.teile.some((t) => /frei/i.test(t.text || ""))).toBe(false);
+    }
     expect(L.breite).toBe(BILD_BREITE);
-    expect(L.hoehe).toBeGreaterThan(tage[6].y + tage[6].hoehe);
+    expect(L.hoehe).toBeGreaterThan(tage[1].y + tage[1].hoehe);
   });
 
   it("l'état de la réponse se lit sur la date et à côté de l'horaire", () => {
@@ -75,7 +75,7 @@ describe("le plan en image dit tout ce que dit le texte", () => {
 
   it("sans état connu, l'image n'affirme AUCUN vert (mesuré le 12.10 : « offen » sortait « bestätigt »)", () => {
     const ohne = planModell("Ali Arbeiter", w, eins.map((e) => ({ ...e, unbestaetigt: false })), 0, {}, SD);
-    const tage = planBildLayout(ohne, T, messe).bloecke.filter((b) => b.art === "tag" && b.zustand !== "frei");
+    const tage = planBildLayout(ohne, T, messe).bloecke.filter((b) => b.art === "tag");
     for (const b of tage) {
       expect(b.zustand).toBe("neutral");
       expect(b.teile.some((t) => t.marke)).toBe(false);
