@@ -35,6 +35,7 @@ import {
 import { distanzRepository } from "../repository.js";
 import { holenMitQuelle } from "../strecke-holen.js";
 import { darfSchreiben } from "../../../lib/roles.js";
+import { C } from "../../../styles.js";
 import DistanzKorrektur from "./DistanzKorrektur.jsx";
 
 // `holenMitQuelle` a quitte ce fichier le 02.10 (clause 341) : l ecran
@@ -86,7 +87,7 @@ export default function GeoLauf({ matrix, mitarbeiter, baustellen, tt, toast, on
       <div className="geld-banner no-print reihe" id="geo-lauf"
         >
         <b>{tt("Entfernungs-Matrix")}</b>
-        <span className="fns" style={{ color: "#A2332F" }}>
+        <span className="fns" style={{ color: C.red }}>
           {tt("nichts zu berechnen")}
         </span>
         {ohneBaustelle && <span className="wchip red"
