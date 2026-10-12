@@ -26,7 +26,7 @@ Rien ici ne se lance au cloud de construction : le jeu d'écran se fait sur le P
 | `rezepte.mjs`, `rezepte/` | Les gabarits de pas, un par famille de recette : un geste sans pas propres prend ceux de sa famille |
 | `p5.mjs` | Les écrans P5 n'ont pas d'adresse : leur vue hôte et les ancres de leur porte, lues dans l'app |
 | `leseplan.mjs` | Qui lit quel P5, à quel passage, après quel geste : le plan de lecture de la fenêtre, pour la phase F |
-| `netz.mjs` | La garde réseau du jeu à blanc : ce que l'app écrit d'elle-même est arrêté, et compté |
+| `netz.mjs` | La garde réseau du jeu à blanc, scellée : seule la copie figée répond, tout le reste est abandonné et noté |
 | `kamera.mjs` | La fausse caméra du Material (vidéo de QR, BarcodeDetector par jsQR) |
 | `doublure.mjs` | La doublure de navigateur des bancs purs (aucun Chrome) |
 
@@ -97,7 +97,25 @@ Il sépare deux états : « jouable pour de bon » et « jouable à blanc, recet
 node scripts/v10/lauf4/ecran/spielen.mjs --tag 2026-11-26 --trocken
 ```
 
-À blanc, le joueur ne clique sur aucune action qui agit, ne remplit aucun champ, n'envoie aucune requête vers la base. Il ouvre l'écran de chaque geste (seulement s'il est au menu du profil, parce qu'une adresse refusée s'écrit au Verlauf), lit l'ancre de l'action, puis chaque ancre de `lesen` sous le profil de chaque lecteur, et écrit `docs/AUTOPILOT/VT2609/LAUF-4/TROCKEN-2026-11-26.jsonl` (statuts `ANKER_OK`, `ANKER_FEHLT`, `BLOCKED`, `SKIP`). **Et ce que l'app écrit d'elle-même est ARRÊTÉ, pas seulement compté.** Mesure du lot M3 : le joueur ne cliquait rien et le staging recevait des écritures à la première passe, parce que l'app rejoue sa cascade en se chargeant (les Wächter de la barre, les cloches). À blanc, chaque contexte reçoit donc une garde réseau (`netz.mjs`) : toute requête vers la base qui n'est pas une lecture est abandonnée du côté du navigateur, et chaque refus est porté au `TROCKEN-<jour>.jsonl` (`schreibungen`, avec `blockiert: true`). Passent : les lectures HTTP, les lectures faites en POST (`rpc/…_lesen`, `…_laden`, `…_holen`) et la porte des sessions (`/auth/v1/…`), sans laquelle le jeton ne se rafraîchit plus.
+À blanc, le joueur ne clique sur aucune action qui agit, ne remplit aucun champ, n'envoie aucune requête vers la base. Il ouvre l'écran de chaque geste (seulement s'il est au menu du profil, parce qu'une adresse refusée s'écrit au Verlauf), lit l'ancre de l'action, puis chaque ancre de `lesen` sous le profil de chaque lecteur, et écrit `docs/AUTOPILOT/VT2609/LAUF-4/TROCKEN-2026-11-26.jsonl` (statuts `ANKER_OK`, `ANKER_FEHLT`, `BLOCKED`, `SKIP`).
+
+**Et rien ne sort de la machine : la garde est SCELLÉE, par construction.** Demande du dirigeant de la phase F le 12.10, après la mesure du lot M3 (le joueur ne cliquait rien et le staging recevait des écritures à la première passe, parce que l'app rejoue sa cascade en se chargeant : les Wächter de la barre, les cloches). Une liste de chemins connus est une promesse, elle vaut ce que valent les mesures de la veille. La garde a donc été renversée :
+
+1. Chaque contexte route **tout** (`**/*`), pas seulement la base.
+2. **Une seule origine répond** : celle de la copie figée, servie en local (`http://lauf4.staging.localhost:4609`). Tout le reste est abandonné du côté du navigateur, quel que soit l'hôte, la méthode et le chemin, mesuré ou non, et une adresse illisible aussi.
+3. **Chaque refus est noté** sous le geste en cours, et la preuve s'écrit à côté du BEWEIS : `ABGEWIESEN-<jour>.json` (la règle, le mode, les refus groupés par cible avec leur nombre et les gestes, puis la liste entière). La note ne porte **que les NOMS** des paramètres de requête, jamais leurs valeurs ni un en-tête, parce qu'une valeur peut être un jeton ; l'écriture est refusée si la trace d'un secret s'y trouve.
+4. **Pas par promesse** : si la garde ne peut pas être posée (un contexte qui n'accepte pas de route), le jeu à blanc **ne démarre pas**, cause `garde`.
+5. **Ce qui sortirait malgré elle est mesuré**, pas supposé : une requête abandonnée échoue, une requête servie finit, donc toute fin vers une autre origine que la copie figée est une FUITE. Elle est notée `SORTIE MALGRÉ LA GARDE` et **fait rougir le jour**, même si tous les gestes sont verts.
+
+**La preuve se refait sans navigateur, sans base et sans réseau** — c'est ce qui sépare « par construction » d'une promesse :
+
+```
+node scripts/v10/lauf4/ecran/netz.mjs
+```
+
+Elle ne soumet pas à la garde une liste choisie par K9 : elle lit dans `src/` tous les hôtes extérieurs que l'app nomme, toutes ses fonctions rpc et toutes ses tables, et demande à la garde ce qu'elle en fait. Mesuré le 12.10 : **208 adresses construites par l'app (46 hôtes extérieurs, 34 fonctions rpc, 23 tables), 206 arrêtées, 2 passées — les deux de la copie figée.** En mode `--lesen-durchlassen` : 139 arrêtées, 69 passées, toutes vers la base et aucune en écriture. Le code de sortie vaut 1 si autre chose que les deux adresses de la copie passe.
+
+**Ce qu'un jeu à blanc scellé ne mesure pas, et il faut le dire :** les écrans arrivent sans leurs données. Il prouve que les écrans s'ouvrent, que les pas se résolvent et que les ancres de la coque existent ; il ne prouve pas l'existence d'une ancre qui n'apparaît qu'une fois les données chargées. Pour cette répétition-là, et **seulement sur demande explicite**, `--lesen-durchlassen` laisse repasser les LECTURES de la base : les lectures HTTP, celles faites en POST (`rpc/…_lesen`, `…_laden`, `…_holen`) et la porte des sessions (`/auth/v1/…`), sans laquelle le jeton ne se rafraîchit plus. Le tri ne se fait jamais par la méthode seule : chez Supabase, `POST /rest/v1/rpc/plan_woche_lesen` est une lecture (36 appels mesurés par M3 sur dix gestes), et la bloquer viderait les écrans qu'on vient vérifier. Aucune écriture ne passe pour autant, et la preuve porte `modus: "trocken-lesen-offen"` : ce mode n'est pas scellé, et il le dit.
 
 **Les service workers sont bloqués à blanc**, parce que Playwright n'intercepte pas leurs requêtes : `context.route` ne voit que le trafic des pages, et l'app enregistre un service worker en build de production (`src/main.jsx:137-141`), donc sur la copie figée. Sans ce blocage, la cascade sortait par cette porte sans qu'aucune route ne la voie — c'est le trou que la mesure de M3 montrait encore après la pose de la garde. Un service worker déjà posé par une session d'avant est retiré dans la page. Au jeu réel, rien de tout cela n'est bloqué : le service worker fait partie de l'app qu'on mesure. Le joueur écrit au démarrage que la garde est posée et les service workers bloqués, pour que la mesure le voie.
 
@@ -216,7 +234,8 @@ Le joueur relit la page dans l'ordre et rend la première cause qui manque : `si
 | Option | Effet |
 |---|---|
 | `--tag AAAA-MM-JJ` | Le jour (obligatoire) |
-| `--trocken` | À blanc |
+| `--trocken` | À blanc, scellé : seule la copie figée répond, tout le reste est abandonné et noté dans `ABGEWIESEN-<jour>.json` |
+| `--lesen-durchlassen` | Avec `--trocken` seulement : laisse repasser les LECTURES de la base (jeu à blanc non scellé, dit comme tel dans la preuve) |
 | `--basis URL` | L'adresse de la copie (par défaut `http://lauf4.staging.localhost:4609`) ; refusée si elle ne mène pas au staging |
 | `--state-dir D` | Le dossier des états de session |
 | `--konten liste` ou `@fichier`, `--maschine nom` | La répartition entre machines |

@@ -328,22 +328,30 @@ export class FakeContext {
   async route(filtre, gardien) { this.routen.push({ filtre, gardien }); }
   /**
    * Joue une requête à travers les gardes posées, comme le ferait le
-   * navigateur. Rend "continue", "abort" ou "sans-garde".
+   * navigateur. Rend "continue", "abort" ou "sans-garde", et fait comme le
+   * vrai : une requête servie FINIT (`requestfinished`), une requête
+   * abandonnée ÉCHOUE (`requestfailed`). C'est par là que le joueur mesure ce
+   * qui est sorti malgré la garde.
    */
   async anfrageSpielen(methode, url) {
     const u = new URL(url);
+    const anfrage = { url: () => url, method: () => methode, headers: () => ({}) };
+    let aus = null;
     for (const { filtre, gardien } of this.routen) {
-      const passt = typeof filtre === "function" ? filtre(u) : true;
+      const passt = typeof filtre === "function" ? filtre(u)
+        : String(filtre) === "**/*" ? true
+          : String(url).includes(String(filtre));
       if (!passt) continue;
-      let aus = null;
       await gardien({
-        request: () => ({ url: () => url, method: () => methode }),
+        request: () => anfrage,
         continue: async () => { aus = "continue"; },
         abort: async () => { aus = "abort"; },
       });
-      if (aus) return aus;
+      if (aus) break;
     }
-    return "sans-garde";
+    const sortie = aus || "sans-garde";
+    this.feuern(sortie === "abort" ? "requestfailed" : "requestfinished", anfrage);
+    return sortie;
   }
   on(ev, f) { (this.hoerer[ev] = this.hoerer[ev] || []).push(f); }
   feuern(ev, x) { for (const f of this.hoerer[ev] || []) f(x); }

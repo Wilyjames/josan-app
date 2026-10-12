@@ -65,6 +65,37 @@ Réponse au dirigeant de la phase F (12.10). La règle du §2 dit comment on ARR
 | Le lot qui tient `buero-kalender` | Les 8 passages sans porte : nommer la vue hôte, `<vue> › buero-kalender` (§2) |
 | K9 | Le plan, sa règle et son banc : faits (`leseplan.mjs`, banc `ecran-leseplan.test.js`) |
 
+## 2 ter. Le jeu à blanc est SCELLÉ : rien ne sort de la machine, et la preuve est la liste des refus
+
+Réponse au dirigeant de la phase F (12.10) : « l'exécuteur à sec doit refuser TOUTE sortie réseau par construction, pas par promesse ». La garde du matin ne le faisait pas. Elle fermait une **liste de chemins mesurés la veille** par M3 sur l'hôte de la base, et laissait passer tout le reste : un hôte que personne n'avait encore vu partait sans un mot. Une liste vaut ce que valent les mesures de la veille. La garde est donc renversée.
+
+**La règle.** À blanc, chaque contexte route **tout** (`**/*`), et **une seule origine répond** : celle de la copie figée, servie en local (`http://lauf4.staging.localhost:4609`). Tout le reste est abandonné du côté du navigateur, quel que soit l'hôte, la méthode et le chemin, mesuré ou non, et une adresse illisible aussi. Quatre conséquences, toutes tenues par le banc `ecran-netz.test.js` (sept épreuves) :
+
+1. **Chaque refus est noté** sous le geste en cours, et la preuve du jour s'écrit à côté du BEWEIS : `ABGEWIESEN-<jour>.json` (la règle, le mode, les refus groupés par cible avec leur nombre et les gestes concernés, puis la liste entière). La note ne porte **que les NOMS** des paramètres de requête, jamais leurs valeurs ni un en-tête, parce qu'une valeur peut être un jeton ; l'écriture est refusée si la trace d'un secret s'y trouve.
+2. **Sans garde, le jeu à blanc ne démarre pas** (cause `garde`). Un contexte qui n'accepte pas de route laisserait partir la cascade de l'app vers le staging, et nul ne le saurait avant la mesure du lendemain.
+3. **Ce qui sortirait malgré elle est mesuré**, pas supposé : une requête abandonnée échoue, une requête servie finit, donc toute fin vers une autre origine que la copie est une FUITE. Elle est notée `SORTIE MALGRÉ LA GARDE` et **fait rougir le jour**, même si tous les gestes sont verts.
+4. **Les service workers restent bloqués** : Playwright ne route pas leurs requêtes (`context.route` ne voit que le trafic des pages) et l'app en enregistre un en build de production (`src/main.jsx:137-141`), donc sur la copie figée.
+
+**La preuve, et elle se refait sans navigateur, sans base et sans réseau** : `node scripts/v10/lauf4/ecran/netz.mjs`. Elle ne soumet pas à la garde une liste choisie par K9 : elle lit dans `src/` tous les hôtes extérieurs que l'app nomme, toutes ses fonctions rpc et toutes ses tables, et demande à la garde ce qu'elle en fait.
+
+| Mesuré le 12.10 sur `src/` | Scellé | Avec `--lesen-durchlassen` |
+|---|---|---|
+| 208 adresses construites par l'app (46 hôtes extérieurs, 34 fonctions rpc, 23 tables) | **206 arrêtées** | 139 arrêtées |
+| | **2 passées**, les deux de la copie figée | 69 passées, toutes vers la base, aucune en écriture |
+
+Les cinq chemins d'écriture que M3 avait mesurés sont donc fermés, mais ce n'est plus la raison pour laquelle ils le sont : ils le sont parce qu'ils ne sont pas la copie figée. Le code de sortie de la mesure vaut 1 si autre chose que les deux adresses de la copie passe.
+
+**Ce qu'un jeu à blanc scellé ne mesure pas, et il faut le dire** : les écrans arrivent sans leurs données. Il prouve que les écrans s'ouvrent, que les pas se résolvent et que les ancres de la coque existent ; il ne prouve pas l'existence d'une ancre qui n'apparaît qu'une fois les données chargées. Pour cette répétition-là, et **seulement sur demande explicite**, `--lesen-durchlassen` laisse repasser les LECTURES de la base, et le tri ne se fait alors jamais par la méthode seule : chez Supabase, `POST /rest/v1/rpc/plan_woche_lesen` est une lecture (36 appels mesurés par M3 sur dix gestes), et la bloquer viderait les écrans qu'on vient vérifier. Aucune écriture ne passe pour autant, et la preuve porte `modus: "trocken-lesen-offen"` : ce mode n'est pas scellé, et il le dit lui-même.
+
+**Qui reprend quoi.**
+
+| Qui | Quoi |
+|---|---|
+| La coordination | Rien. `--trocken` est scellé par défaut, et le premier jeu à blanc sur le PC produira `ABGEWIESEN-<jour>.json` avec la liste réelle des requêtes que l'app a tentées |
+| M3 | Sa mesure du matin reste la raison d'être de la garde, mais sa liste n'en est plus le moyen : inutile de l'allonger quand un nouveau chemin d'écriture apparaît |
+| Celui qui veut une répétition avec les données | `--trocken --lesen-durchlassen`, en sachant que ce jeu n'est pas scellé et que la preuve le dira |
+| K9 | La garde, la preuve, la mesure reproductible et le banc : faits (`netz.mjs`, banc `ecran-netz.test.js`) |
+
 ## 3. Ce que le juge dit aujourd'hui, pour router le reste
 
 `node scripts/v10/lauf4/ecran/pruefen.mjs`, sur les 21 jours du socle : **3 825 gestes, 1 364 jouables pour de bon, 836 de plus à blanc, 2 118 à reprendre, zéro faute de schéma.** Les causes du reste, par poids, et chacune se voit sans navigateur :
