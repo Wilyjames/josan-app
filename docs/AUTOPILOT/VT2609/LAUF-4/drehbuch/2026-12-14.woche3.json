@@ -3339,7 +3339,17 @@
    "text": "La Schlussrechnung RE-VT2609-9003-S (1 400 €) est rattachée à B03 sur le Leistungszeitraum du 10.12 au 10.12 : B03 est le seul chantier qui a un jour dans ce Zeitraum ; la GF, le Projektmanager et la Statistik l'apprennent",
    "kette": "T15",
    "glied": 16,
-   "maillon": "schlussrechnung"
+   "maillon": "schlussrechnung",
+   "rezept": {
+    "familie": "schlussrechnung-zuordnen",
+    "schirm": "ln",
+    "schritte": [
+     {
+      "klick": "lnb-rechnung-manuel-zeitraum-anr"
+     }
+    ],
+    "quelle": "inventaire BE|lnb|lnb-rechnung-manuel-zeitraum-anr ; ni le champ ni le bouton ne sont balises dans l app"
+   }
   },
   {
    "id": "2026-12-14|statistiker|finanzen-schlussrechnung|B03#woche3",
@@ -4183,7 +4193,17 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Le LN-Management écrit aux Sakras de B08 dans le Sakra-Kanal : LN par ISO-Woche selon la Vorlage FSG 1.0, à faire signer le 18.12 après la Schicht"
+   "text": "Le LN-Management écrit aux Sakras de B08 dans le Sakra-Kanal : LN par ISO-Woche selon la Vorlage FSG 1.0, à faire signer le 18.12 après la Schicht",
+   "rezept": {
+    "familie": "sakra-kanal",
+    "schirm": "ln",
+    "schritte": [
+     {
+      "klick": "lnb-sakra-kanal"
+     }
+    ],
+    "quelle": "inventaire BE|lnb|lnb-sakra-kanal « Sakra-Kanal › Message de groupe / annonce épinglée »"
+   }
   },
   {
    "id": "2026-12-14|unterkunft|zahlung-november-refus|U01#woche3",
@@ -6025,7 +6045,17 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "La Geschäftsführung accorde l'Urlaub de M06 du 21.12 au 31.12 ; le compte de congés est débité, aucune Schicht n'est touchée, M06 reçoit la décision"
+   "text": "La Geschäftsführung accorde l'Urlaub de M06 du 21.12 au 31.12 ; le compte de congés est débité, aucune Schicht n'est touchée, M06 reçoit la décision",
+   "rezept": {
+    "familie": "urlaub-entscheiden",
+    "schirm": "antr",
+    "schritte": [
+     {
+      "klick": "teamleiter-antrag-urlaub"
+     }
+    ],
+    "quelle": "fiche BE|teamleiter|teamleiter-antrag-urlaub « Anträge › décider un Urlaub / Vorschuss / Tausch / Sonstiges » ; le registre ne porte aucune fiche de decision sous le profil gf, et la GF voit la meme vue antr"
+   }
   },
   {
    "id": "2026-12-14|statistiker|b08-ueberall|B08#woche3",
