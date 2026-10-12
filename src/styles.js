@@ -949,7 +949,14 @@ button.btn-wa:disabled{opacity:.55;cursor:default}
 .msgs-list{background:#fff;border:1px solid ${C.line};border-radius:16px;overflow:hidden}
 .msgs-item{display:flex;align-items:center;gap:10px;width:100%;padding:11px 12px;border:none;border-bottom:1px solid ${C.lineSoft};background:#fff;cursor:pointer;text-align:left;font-family:inherit}
 .msgs-item:last-child{border-bottom:none}
-.msgs-item.on{background:${C.primPale}}
+/* 12.10.2026 · meme decision pour la ligne ouverte du fil. Son voile sombre
+   avait DEUX defauts et non un : K14 l a mesure a 14 % d opacite, ce qui le
+   composait en un gris-charbon presque confondu avec le fond de la page (il
+   ne disait donc pas bien la selection) et faisait rater les six teintes.
+   Une ligne selectionnee se dit par sa BARRE laterale, l idiome des listes,
+   qui ne recouvre aucun point : le fond reste celui du repos dans les deux
+   themes. */
+.msgs-item.on{box-shadow:inset 3px 0 0 var(--akzent);font-weight:700}
 .mi-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
 .mi-body b{font-size:var(--fs-md);color:${C.ink}}
 .mi-body em{font-style:normal;font-size:var(--fs-xs);color:var(--tx-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -1349,8 +1356,45 @@ html{scroll-behavior:smooth}
 .msg-toolbar{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
 .tchip{display:inline-flex;gap:6px;align-items:center;background:#fff;border:1.5px solid ${C.line};border-radius:999px;padding:5px 12px;font-size:var(--fs-xs);font-weight:800;color:var(--tx-muted);transition:all .13s}
 .tchip i{width:8px;height:8px;border-radius:50%;display:inline-block}
+/* 12.10.2026 · LAUF 4, phase D · LE PONT DU THEME POUR LES POINTS DE SUJET.
+   Les six teintes de TOPIC_C (roles.js) sont des couleurs de DONNEE : leur
+   SENS compte autant que leur contraste, et on ne les change pas. Mais
+   elles etaient posees EN LIGNE depuis JavaScript, et un style en ligne n a
+   ni cascade ni [data-theme=dark] : il ne peut pas suivre le theme. En
+   sombre, quatre des six rataient le seuil non-text de 3:1 sur #1B222D
+   (allgemein 2,23, problem 1,75, material 1,84, ln 2,49) et deux passaient
+   de peu (lohn 3,59, kraftstoff 3,36). Le clair est intact pour les six.
+   LA FEUILLE FAIT DONC LE THEME, pas le JS : le marqueur apporte sa teinte
+   par --tc, et ici on l eclaircit juste assez pour le fond sombre. Un
+   melange uniforme preserve la TEINTE, donc les six restent reconnaissables
+   entre elles, ce qui est la contrainte de sens.
+   LE TAUX VIT A UN SEUL ENDROIT (--tc-aufhellung, declare au :root) : regle
+   une fois, il vaut pour les deux marqueurs. Sa valeur est PROVISOIRE et
+   attend la mesure de M3 sur les fonds finaux : la plus petite qui mette
+   les six au-dessus de 3:1 en les gardant distinguables.
+   CES DEUX REGLES SONT INERTES tant que les cinq ponts d App.jsx ne sont
+   pas poses : le style en ligne gagne sur elles, donc rien ne change a
+   l ecran en attendant, et rien ne casse. */
+[data-theme=dark] .tchip i,[data-theme=dark] .mi-dot{
+ background:color-mix(in oklab, var(--tc, transparent) var(--tc-aufhellung), white)}
 .tchip:hover{border-color:${C.prim};color:${C.ink}}
-.tchip.on{background:${C.ink};border-color:${C.ink};color:#fff}
+/* 12.10.2026 · LAUF 4, phase D · LA SELECTION SE DIT PAR CONTOUR, PAS PAR
+   APLAT (decision du chantier, sur les deux instruments : K14 pour la table
+   des teintes, M3 pour les fonds). Ce chip portait un APLAT, et cet aplat
+   ecrasait les points de donnee qu il est cense porter : en sombre les SIX
+   teintes rataient sur l or plein, en clair quatre rataient sur le
+   presque-noir. Six couleurs de donnee ne peuvent pas etre lisibles a la
+   fois sur blanc, sur presque-noir et sur or plein : le defaut n etait pas
+   les teintes, c etait l aplat.
+   LE PRECEDENT EST DANS CETTE FEUILLE : .mobbar button.on dit sa selection
+   par un trait de 2 px en accent, et son fond ne change pas. Meme geste ici.
+   LE FOND N EST PLUS DECLARE DU TOUT : celui du repos s applique, donc les
+   points n ont plus qu UN fond par theme (#fff et #1B222D) au lieu de
+   quatre. L anneau interieur epaissit le contour SANS changer la boite, donc
+   la rangee de chips ne bouge pas d un pixel. Et tout passe par les jetons,
+   qui portent deja leurs deux themes : une seule regle suffit, et la reprise
+   sombre qui suivait devient inutile.
+   Preuve : src/__tests__/lauf4/harmonie-kontur.test.js */
 .tchip-n{background:${C.red};color:#fff;border-radius:9px;font-size:var(--fs-3xs);min-width:15px;height:15px;display:inline-flex;align-items:center;justify-content:center;padding:0 4px}
 .msgs-list>.inp.msearch{margin:2px 6px 8px;width:calc(100% - 12px);max-width:calc(100% - 12px);border-radius:10px;background:${C.paper}}
 .mi-meta{display:flex;flex-direction:column;align-items:flex-end;gap:4px;margin-left:auto}
@@ -1412,7 +1456,18 @@ html{scroll-behavior:smooth}
 [data-theme=dark] .fl-lang{background:#161C26}
 [data-theme=dark] .fl-lang.on{background:#252118}
 [data-theme=dark] .tchip{background:#1B222D;border-color:#303C4C;color:#96A2B2}
-[data-theme=dark] .tchip.on{background:${C.prim};border-color:${C.prim};color:#221A08}
+/* 12.10.2026 · ET LA REGLE DU CONTOUR VIT APRES CELLE-CI, PAS AVANT. Mesure
+   faite en la posant plus haut : [data-theme=dark] .tchip a la MEME
+   specificite que .tchip.on (deux classes), donc l ORDRE tranchait, et le
+   REPOS gagnait sur la SELECTION en sombre. Le contour devenait invisible
+   (bord a 1,43 sur son fond). Corrige par la POSITION et non par un gain de
+   specificite : un selecteur alourdi pour gagner un duel d ordre est une
+   dette, la bonne place en est la reponse. */
+.tchip.on{border-color:var(--akzent);color:var(--akzent-tx);box-shadow:inset 0 0 0 1px var(--akzent)}
+/* 12.10.2026 : cette reprise posait l APLAT or du sombre, celui sur lequel
+   les six teintes rataient. Le contour ci-dessus passe par --akzent et
+   --akzent-tx, qui portent deja leurs deux themes : elle n a plus rien a
+   dire. */
 [data-theme=dark] .thread-head{background:#161C26;border-color:#232D3A}
 [data-theme=dark] .th-name{color:#E4EAF2}
 [data-theme=dark] .th-meta{color:#9AA6B4}
@@ -2297,7 +2352,8 @@ img,svg,canvas,video{max-width:100%;height:auto}
 /* Mitteilungen : trou dark-mode complet (panneaux + aperçus + bulles reçues) */
 [data-theme=dark] .msgs-list{background:#1B222D;border-color:#28323F}
 [data-theme=dark] .msgs-item{background:#1B222D;border-bottom-color:#242E3B}
-[data-theme=dark] .msgs-item.on{background:rgba(194,154,75,.14)}
+/* 12.10.2026 : le voile a 14 % est parti avec l aplat du chip ; la barre
+   laterale ci-dessus passe par --akzent et sert les deux themes. */
 [data-theme=dark] .msgs-item:not(.on):hover{background:#1F2835}
 [data-theme=dark] .mi-body b{color:#E4EAF2}
 [data-theme=dark] .mi-body em{color:#9AA6B4}
@@ -9280,6 +9336,13 @@ input[type=month].inp{width:calc(15ch + 44px)}
     null. Je ne convertis que les occurrences deja touchees aujourd hui, pour
     que le plafond DESCENDE ; les vingt-six autres sont un chantier a part. */
  --auf-akzent:#221A08;
+ /* 12.10.2026 · DE COMBIEN ON ECLAIRCIT UN POINT DE SUJET EN SOMBRE. Un
+    seul endroit pour un seul reglage : la regle qui l emploie vit a six
+    mille lignes d ici, et un taux ecrit en dur la-bas se dedoublerait au
+    premier besoin. PROVISOIRE : M3 mesure la plus petite valeur qui mette
+    les six teintes au-dessus de 3:1 sur #1B222D en les gardant
+    distinguables entre elles. */
+ --tc-aufhellung:55%;
  --fokus:${C.prim};
  /* Les cinq statuts, chacun avec sa surface. Un statut se lit dans sa
     pastille (charte 4B.6) : ces dix jetons sont ce qu une pastille peint,
