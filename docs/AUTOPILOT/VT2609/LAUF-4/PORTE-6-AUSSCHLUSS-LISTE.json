@@ -10,10 +10,10 @@
    "comment": "restaure depuis 0a8d30c99 (226 elements, unterschrift_wilfrid intacte) ; l ajout de M3 reintegre comme 227e entree sous le schema d origine (element/gesten/motif) ; puis remesure par liesDrehbuch (meme methode que quelle) : cette 227e entree (schirm-p5:telefon-hochformat-474) etait DEJA couverte par un geste vivant (2026-11-30|mitarbeiter|funktion|hoch474-wochenplan-reihe#v3, banc.spielbar=true) — M3 avait tort de l exclure, elle sort avec sa preuve. Les 226 d origine restent, intacts, sous la signature de Wilfrid."
   }
  ],
- "gemessen": "2026-10-12T22:06",
+ "gemessen": "2026-10-12T22:37",
  "quelle": "liesDrehbuch sur la tête courante ; mort = banc.spielbar ET ecran.spielbar faux",
  "summe": {
-  "gesten": 7236,
+  "gesten": 7267,
   "gestenMorts": 371,
   "elemente": 226,
   "sorten": {
@@ -1615,11 +1615,16 @@
    "motif": "porte materialRepository.annahmeKorrigieren (src/modules/material/repository.js:2317) : champ (bewegungId) sans correspondance connue dans le contexte (champ bewegungId)"
   }
  ],
- "sortis_2026_10_13": [
+ "sorties": [
   {
-   "element": "schirm-p5:telefon-hochformat-474",
-   "motif": "CE N EST PAS UN ECRAN. « telefon-hochformat-474 » est une CONTRAINTE DE LARGEUR (le telephone en portrait, 474 px) : l inventaire la range en schirm-p5 mais elle ne designe aucun panneau, donc aucun geste ne l ouvre. Ses 70 lecteurs du Drehbuch attendent une vue ordinaire mesuree a cette largeur. son titre le dit en clair (« Le telephone en portrait : chaque ecran tient dans sa largeur »), aucune ancre du code ne porte son nom, et aucun composant ne le monte. Ma mesure d harmonie couvre deja cette contrainte autrement : les quatre largeurs, dont 375 px.",
-   "preuve_sortie": "couvert par un geste vivant : 2026-11-30|mitarbeiter|funktion|hoch474-wochenplan-reihe#v3"
+   "quand": "2026-10-13",
+   "elements": [
+    {
+     "element": "schirm-p5:telefon-hochformat-474",
+     "motif": "CE N EST PAS UN ECRAN. « telefon-hochformat-474 » est une CONTRAINTE DE LARGEUR (le telephone en portrait, 474 px) : l inventaire la range en schirm-p5 mais elle ne designe aucun panneau, donc aucun geste ne l ouvre. Ses 70 lecteurs du Drehbuch attendent une vue ordinaire mesuree a cette largeur. son titre le dit en clair (« Le telephone en portrait : chaque ecran tient dans sa largeur »), aucune ancre du code ne porte son nom, et aucun composant ne le monte. Ma mesure d harmonie couvre deja cette contrainte autrement : les quatre largeurs, dont 375 px.",
+     "preuve_sortie": "couvert par un geste vivant : 2026-11-30|mitarbeiter|funktion|hoch474-wochenplan-reihe#v3"
+    }
+   ]
   }
  ]
 }
