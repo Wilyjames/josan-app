@@ -10,3 +10,5 @@ Branche `lauf4-k6a-tage`, partie de `origin/v2-socle` (9ca2f1ef2) ; deux fichier
 5. **Le juge** : 03.12 → 191/198 jouables, 04.12 → 117/124, `geste-schema` 0 faute. Les 7 non jouables de chaque jour vivent dans `<jour>.deckung.json` (K10/K11) et `.stoerung.json` (K7) — hors de ce lot, à signaler à leurs écrivains : essais interdits sans ancre ni `eingabe.basis`.
 
 Réserve : les pas des familles sans ancre posée (klaerung, zuordnung, kfz-kosten) s'appuient sur des sélecteurs CSS réels mais grossiers ; à affiner quand K9/M3 joue à blanc.
+
+**Relance porte 2 (12.10, après fusion du socle à 0a8d30c99, demande relayée)** : fusion sans conflit, mes deux fichiers intacts (seules les lignes `torOrt` recalées par l'intégration). `TZ=Europe/Berlin pruefen.mjs` sur mes deux `v3.json` : **0 à reprendre, 166/166 et 92/92 jouables**. Le socle a reçu entre-temps `<jour>.kontrolle.json` (K4, les essais du Gate Sweep) : ce sont ses 230/435 à reprendre sur 03.12/04.12, avec les `deckung.json` de K10/K11 déjà cités — tous hors du mandat « DEUX fichiers, et EUX SEULS ». Rien à reprendre côté K6A.
