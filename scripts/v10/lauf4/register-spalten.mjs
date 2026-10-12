@@ -62,10 +62,40 @@
 //     appellent (RÜCKWEG, CLOSED MONTH, NOTIFICATION, AUDIT) : FAIL si une
 //     porte échoue, PASS si toutes passent, « nicht gespielt » sinon. Une
 //     fonction qui ne fait que lire n'a pas de suite : « ohne Objekt ».
+//  6 bis. CE QU'UNE PREUVE A LE DROIT D'ÉCRIRE, figé à l'intégration de la
+//     nuit du 12.10 et vérifié ici même, pour que plus personne ne le devine.
+//
+//     TROIS FORMES DE `kontrollen` vivent dans les preuves, et les trois sont
+//     lues :
+//       a. la liste de NOMS, telle que le geste du Drehbuch l'écrit :
+//          ["GOOD ACTOR", "AUDIT"] — le verdict de la ligne vaut pour chacun ;
+//       b. l'objet NOM → VERDICT : { "AUDIT": "FAIL", "GOOD ACTOR": "PASS" } —
+//          un verdict par essai, et c'est LUI qui l'emporte sur celui de la
+//          ligne, y compris pour le statut que cite un rouge ;
+//       c. la liste d'OBJETS RÉSULTATS que le joueur du banc (lot K2) écrit :
+//          [{ kontrolle: "AUDIT", verdict: "PASS", … }], un par exécuteur joué.
+//          Sans cette forme, le lecteur criait « contrôle inconnu [object
+//          Object] » sur chaque ligne du joueur.
+//
+//     LE SÉPARATEUR D'UN `deckt` COMPOSÉ EST LA BARRE, JAMAIS LE DIÈSE :
+//     « kontrolle:<porte>|<CONTRÔLE> ». La porte se lit jusqu'à la DERNIÈRE
+//     barre, parce qu'un nom de contrôle peut porter une barre oblique
+//     (« STALE VERSION/CAS ») mais jamais une barre droite. Écrit avec un
+//     dièse, le nom entier devient la porte et rien ne s'y pose : la faute a
+//     coûté 1 434 fausses portes inconnues avant d'être vue. Mesuré ici :
+//     « kontrolle:lohnRepository.speichern#AUDIT » rend la porte
+//     « lohnRepository.speichern#AUDIT » et un contrôle vide.
+//
 //  7. Une preuve qui nomme une porte, un contrôle ou une ancre inconnus
 //     est « verwaist » : les bancs la nomment et rougissent, parce qu'une
 //     couverture qui ne se pose sur aucune ligne est une couverture perdue
-//     en silence. De même une ligne illisible, une ligne dont le `tag` n'est
+//     en silence. UNE SEULE EXCEPTION, et elle est signée : une porte absente
+//     du registre mais inscrite dans `LAUF-4/TORE-AUSSER-REGISTER.json` n'est
+//     pas perdue en silence, parce que la liste d'exclusions EST son acte,
+//     avec sa classe et son motif. Une porte hors registre qui n'y est pas
+//     signée rend les bancs rouges, et un CONTRÔLE inconnu reste rouge dans
+//     tous les cas : aucune signature ne couvre un nom de contrôle inventé.
+//     De même une ligne illisible, une ligne dont le `tag` n'est
 //     pas le jour de son fichier, et une ligne dont l'`empreinte` ne
 //     répond plus au geste du Drehbuch (le geste a changé depuis qu'il a
 //     été joué : sa preuve ne se reporte pas sur le geste nouveau).
