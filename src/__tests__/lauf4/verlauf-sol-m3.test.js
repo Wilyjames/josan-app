@@ -14,6 +14,7 @@
 import { describe, it, expect } from "vitest";
 import { readFileSync, existsSync } from "node:fs";
 import { resolve } from "node:path";
+import process from "node:process";
 
 const FICHIER = resolve(process.cwd(), "docs/AUTOPILOT/VT2609/LAUF-4/VERLAUF-SOL-2026-11-26.json");
 
