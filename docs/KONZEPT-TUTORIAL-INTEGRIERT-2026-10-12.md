@@ -86,8 +86,24 @@ Le drapeau `josan:tutorial:integriert` (localStorage, sous le préfixe béni `jo
 
 ## 9 Questions ouvertes pour Wilfrid
 
+TRANCHÉES par Wilfrid le 12.10.2026, toutes les cinq ; les réponses sont au §10. Les questions restent écrites ici pour le chemin de la décision.
+
 1. Le Drehbuch du LAUF 4 joue la page actuelle les 29.11 et 04.12. La suppression (phase 2) vient-elle avant le LAUF 4 (alors ces deux journées se réécrivent sur la forme intégrée) ou après le 16.12 ?
 2. L'anneau de progression du profil entier (« Alle Kapitel gesehen ») : où vit-il sans la page ? Proposition : dans la feuille locale, une ligne « ton profil : x / y » qui ouvre la liste des modules.
 3. Master et Chefin voient aujourd'hui les chapitres des seize profils sur une seule page (Wortlaut 360). Cette vue transversale doit-elle survivre, et où ?
 4. TRANCHÉE le 12.10.2026 par Wilfrid : pas de vidéo (voir la note du §6 ; la mécanique animée retenue est au document K16V). La question d'origine, pour le chemin de la décision : les clips vidéo, produits par la chaîne de captures étendue, ou tournés autrement ?
 5. L'invitation de la première fois (une fois par appareil, sur josan-cockpit.de) : reste-t-elle, posée sur l'amorce du premier écran ouvert ?
+
+## 10 Les réponses de Wilfrid (12.10.2026)
+
+Ordre, mot pour mot : « tranche tout selon tes vorschlag..le 4 doit etre sur tout appareil ».
+
+LECTURE DU « 4 », écrite pour qu'elle se vérifie. La liste remise à Wilfrid ne portait que les questions RESTANTES (1, 2, 3 et 5 ; la 4, la vidéo, avait été tranchée le même jour par « pas de video »). Son « 4 » est donc la quatrième de cette liste, c'est à dire la question n°5 de ce document : l'invitation de la première fois. « Sur tout appareil » ne peut viser qu'elle, puisque la n°4 ne demande plus rien.
+
+1. LE CALENDRIER (question 1) : la suppression des pages vient APRÈS le 16.12.2026, à la fin de la fenêtre du LAUF 4. Pendant le test, le drapeau reste fermé et le Drehbuch des 29.11 et 04.12 joue la page actuelle, inchangée. Raison : le LAUF 4 mesure l'app telle qu'elle est ; changer la porte du Tutorial en pleine fenêtre réécrirait deux journées du scénario et mêlerait deux causes dans une même mesure.
+2. L'ANNEAU DE PROGRESSION (question 2) : il vit dans la feuille locale de l'amorce, en une ligne « ton profil : x / y » qui ouvre la liste des modules du profil. Aucun compte inventé : progrès illisible, la ligne ne se montre pas (la règle des trois états tient).
+3. LA VUE TRANSVERSALE DE MASTER ET CHEFIN (question 3) : elle survit, et sans page. Depuis l'amorce de leur écran d'entrée (`gfcockpit` pour les deux, mesuré dans `KOMPASS_HEIMAT`), une entrée « Alle Profile » ouvre la liste des modules des seize profils, chacun joué dans le rôle de son profil, comme aujourd'hui. Le Wortlaut 360 est tenu.
+4. L'INVITATION DE LA PREMIÈRE FOIS (question 5) : elle reste, et elle vaut sur TOUT APPAREIL. La restriction au seul hôte `josan-cockpit.de` tombe ; l'invitation se montre une fois par appareil, posée sur l'amorce du premier écran ouvert.
+   RÉSERVE MESURÉE, qui va avec cette décision : les joueurs automatiques doivent pouvoir l'éteindre, sinon une feuille surgie masque les écrans qu'ils mesurent (c'est la raison écrite de la restriction d'aujourd'hui, `TutorialHost.jsx`, `erstesMalHier`). Les recettes d'écran ouvrent `http://localhost:4173`, ou `https://josan-cockpit.de` en `--produktion` (`scripts/v10/schirm/schirm.mjs`, `BASE`). La règle devient donc : l'invitation se montre PARTOUT, sauf si l'adresse porte `?tutorial=aus`, que les joueurs posent. Un seul critère, lisible, et un banc peut le vérifier.
+
+Les quatre décisions s'exécutent en PHASE 2 : la phase 1 ne touche pas l'invitation d'aujourd'hui, drapeau fermé et rendu inchangé pendant l'audit d'harmonie (lot M3).
