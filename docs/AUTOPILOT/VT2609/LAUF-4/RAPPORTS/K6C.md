@@ -1,0 +1,11 @@
+# LAUF 4 · K6C : les jours 07 et 08.12 repris au lot K6 silencieux
+
+Clause 548 : cette session tourne sur Claude Fable 5, pas sur Sonnet 5. Branche `lauf4-k6c-tage`, partie de `origin/v2-socle` (9ca2f1ef2), deux commits poussés (157c02bca le 07.12, ee6103d29 le 08.12). Gabarit : le 09.12 corrigé par K6 (c9d659a29, branche `lauf4-k6-tage8-14`) ; base de travail : les corrections K6 des deux jours (213427dbb, aba068d86 — schirm, kontrollen R2 de K11, basis des essais interdits), mêmes 80 et 119 gestes que le socle, vérifié champ par champ avant reprise.
+
+Ce que la passe ajoute, mesuré par le juge (`node scripts/v10/lauf4/ecran/pruefen.mjs --tag <jour>`) :
+1. 138 recettes de pas (55 + 83) : `rezept.schirm` + `rezept.schritte`, une famille par porte (43 portes), ancres lues dans les composants que `knopf` cite et dans les sondes `rz-*` du LAUF 3 (clause 546), valeurs littérales de l'eingabe — aucune ancre inventée.
+2. 49 kontos de lecteur Mitarbeiter (20 + 29), `p-vt2609-mNN` tiré de `eingabe.maId` ou de l'objet du geste.
+3. ERWARTET : les 38 + 94 renvois de K11 étaient déjà retirés par la base K6, vérifiés ici contre R2 (0 violation, 0 refus sans motif) ; les retraits CLOSED MONTH/STALE portent tous sur des écritures de décembre, mois ouvert.
+4. `2026-12-07|lnb|rechnung-9007s-refus` : mesuré par le banc (`befunde-02`, constat M4 n°467), la porte `bestaetigen` accepte une pièce stornée ; le refus vit dans la liste de choix de l'écran (`ausgangNummern`, rechnung.js:344) — motif corrigé, banc écarté avec motif, rien réparé. Le torOrt canonique `rechnungRepository.js:249` est inchangé ; les deux constats du verrou du mois (BEFUNDE l.89-90) restent joués par T14 au 16.12, le 07.12 porte leur geste-sujet.
+
+Verdict : 07.12 — 111 gestes, 101 jouables ; 08.12 — 148 gestes, 142 jouables ; `geste-schema.mjs` sur le dossier entier : 3 835 gestes, 0 faute. Les 8 + 6 gestes restants sont TOUS dans les fichiers compagnons `stoerung` (M6) et `deckung` (K10), hors du périmètre K6C (basis absente, ancre d'action absente) : à rendre à leurs lots. Réserve : la suite vitest n'a pas tourné ici (npm bloqué par le proxy sur xlsx, cdn.sheetjs.com 403) ; `konversion-8-14.test.js` est à repasser au premier banc venu — la passe ne touche ni id, ni prosa, ni tor, ni eingabe, ni nach.
