@@ -14,15 +14,27 @@
    "hote_devine": "cockpit",
    "quelle": "deduit du titre, A CONFIRMER",
    "ouverture": {
-    "hote": "cockpit",
+    "hote": "loehne",
     "anker": "buero-kalender-karte",
     "anker_dans": "src/modules/lohn/components/BueroTab.jsx",
     "autres_ancres": [],
-    "force_de_la_correspondance": "forte",
+    "force_de_la_correspondance": "instruite dans le composant",
     "mesuree_a_l_ecran": false,
     "trace": "ancre trouvee dans le code (src/modules/lohn/components/BueroTab.jsx), elle porte l id du panneau ; hote deduit du titre de l inventaire",
     "a_confirmer": "l'ancre est celle qui PORTE le nom du panneau ; que ce soit bien elle qui l'OUVRE se verifie a l'ecran, et la phase F le dira au premier essai",
-    "vu": "l'ancre « buero-kalender-karte » n'est pas sur l'hote « cockpit »"
+    "vu": "l'ancre « buero-kalender-karte » n'est pas sur l'hote « cockpit »",
+    "ancre_du_panneau": "buero-kalender-karte",
+    "chemin": [
+     {
+      "geh": "loehne"
+     },
+     {
+      "klick": "(l onglet Buero du module Lohn, a nommer)"
+     }
+    ],
+    "beweis": "src/modules/lohn/components/BueroTab.jsx porte l ancre ; LohnBereich.jsx:82 l importe comme un ONGLET du module Lohn. L hote est donc une vue du module Lohn (loehne / lohnauto / lohnmonat), pas cockpit comme je l avais devine depuis le titre.",
+    "pourquoi_mon_essai_echouait": null,
+    "reste_a_faire": "nommer l ancre de l onglet Buero : LohnBereich monte BueroTab sur un etat d onglet, et c est ce declencheur qu il faut lire."
    }
   },
   {
@@ -46,11 +58,23 @@
      "dokument.pdf-ansicht.unterschreiben-grund",
      "dokument.pdf-ansicht.bauueberwacher-grund"
     ],
-    "force_de_la_correspondance": "moyenne",
+    "force_de_la_correspondance": "instruite dans le composant",
     "mesuree_a_l_ecran": false,
     "trace": "ancre trouvee dans le code (src/modules/dateien/components/DokumentAnsicht.jsx), elle porte l id du panneau ; hote deduit du titre de l inventaire",
     "a_confirmer": "l'ancre est celle qui PORTE le nom du panneau ; que ce soit bien elle qui l'OUVRE se verifie a l'ecran, et la phase F le dira au premier essai",
-    "vu": "l'ancre « dokument.pdf-ansicht.unterschreiben » n'est pas sur l'hote « dokumente »"
+    "vu": "l'ancre « dokument.pdf-ansicht.unterschreiben » n'est pas sur l'hote « dokumente »",
+    "ancre_du_panneau": "dokument.pdf-ansicht.unterschreiben",
+    "chemin": [
+     {
+      "geh": "dokumente"
+     },
+     {
+      "klick": "(le geste qui monte DokumentAnsicht, a nommer)"
+     }
+    ],
+    "beweis": "src/modules/dateien/components/DokumentAnsicht.jsx porte l ancre. Mais cette ancre-la est celle du bouton SIGNER A L INTERIEUR du panneau, pas celle qui l ouvre : le panneau se monte ailleurs.",
+    "pourquoi_mon_essai_echouait": null,
+    "reste_a_faire": "trouver qui monte DokumentAnsicht (un clic sur une ligne de document, probablement)."
    }
   },
   {
@@ -104,15 +128,30 @@
    "hote_devine": "durchfuehrung",
    "quelle": "deduit du titre, A CONFIRMER",
    "ouverture": {
-    "hote": "durchfuehrung",
+    "hote": "projekte",
     "anker": "akte.kontrolle-vorbereiten",
     "anker_dans": "src/modules/projekte/components/AkteAnsicht.jsx",
     "autres_ancres": [],
-    "force_de_la_correspondance": "forte",
+    "force_de_la_correspondance": "instruite dans le composant",
     "mesuree_a_l_ecran": false,
     "trace": "ancre trouvee dans le code (src/modules/projekte/components/AkteAnsicht.jsx), elle porte l id du panneau ; hote deduit du titre de l inventaire",
     "a_confirmer": "l'ancre est celle qui PORTE le nom du panneau ; que ce soit bien elle qui l'OUVRE se verifie a l'ecran, et la phase F le dira au premier essai",
-    "vu": "l'ancre « akte.kontrolle-vorbereiten » n'est pas sur l'hote « durchfuehrung »"
+    "vu": "l'ancre « akte.kontrolle-vorbereiten » n'est pas sur l'hote « durchfuehrung »",
+    "ancre_du_panneau": "akte.kontrolle-vorbereiten",
+    "chemin": [
+     {
+      "geh": "projekte"
+     },
+     {
+      "klick": "(ouvrir une Akte)"
+     },
+     {
+      "klick": "akte.kontrolle-vorbereiten"
+     }
+    ],
+    "beweis": "src/modules/projekte/components/AkteAnsicht.jsx porte l ancre, et src/modules/phasec/anker.js la declare. L hote est donc l Akte d un projet, pas durchfuehrung comme je l avais devine : il faut d abord OUVRIR une Akte.",
+    "pourquoi_mon_essai_echouait": null,
+    "reste_a_faire": "nommer le geste qui ouvre une Akte depuis projekte."
    }
   },
   {
@@ -185,11 +224,23 @@
      "schicht-detail.kopf",
      "schicht-detail.phasec"
     ],
-    "force_de_la_correspondance": "forte",
+    "force_de_la_correspondance": "instruite dans le composant",
     "mesuree_a_l_ecran": false,
     "trace": "ancre trouvee dans le code (src/legacy/App.jsx), elle porte l id du panneau ; hote deduit du titre de l inventaire",
     "a_confirmer": "l'ancre est celle qui PORTE le nom du panneau ; que ce soit bien elle qui l'OUVRE se verifie a l'ecran, et la phase F le dira au premier essai",
-    "vu": "l'ancre « plan.schicht-detail » n'est pas sur l'hote « plan »"
+    "vu": "l'ancre « plan.schicht-detail » n'est pas sur l'hote « plan »",
+    "ancre_du_panneau": "plan.schicht-detail",
+    "chemin": [
+     {
+      "geh": "plan (une semaine QUI PORTE DES CHANTIERS)"
+     },
+     {
+      "klick": "wochenplan.zelle.zusatz.detail"
+     }
+    ],
+    "beweis": "App.jsx:11886 — le panneau est un MODAL (div.modal-bg data-anker=\"plan.schicht-detail\") que setZDetail monte. App.jsx:10095-10097 — le GESTE est le bouton data-anker=\"wochenplan.zelle.zusatz.detail\", libelle « Schicht-Details », onClick setZDetail({bi,d}). Lu dans le composant, pas devine.",
+    "pourquoi_mon_essai_echouait": "je visais kw49-2026, une semaine SANS chantier : sans cellule occupee, la bande zelle.zusatz n est pas rendue, donc le bouton n existe pas. Il faut une semaine peuplee (kw42-2026 en porte).",
+    "reste_a_faire": null
    }
   },
   {
@@ -241,11 +292,20 @@
      "wochenplan.zelle.zusatz.detail",
      "ze-zusatz-fehlt"
     ],
-    "force_de_la_correspondance": "moyenne",
+    "force_de_la_correspondance": "instruite dans le composant",
     "mesuree_a_l_ecran": false,
     "trace": "ancre trouvee dans le code (src/legacy/App.jsx), elle porte l id du panneau ; hote deduit du titre de l inventaire",
     "a_confirmer": "l'ancre est celle qui PORTE le nom du panneau ; que ce soit bien elle qui l'OUVRE se verifie a l'ecran, et la phase F le dira au premier essai",
-    "vu": "l'ancre « wochenplan.zelle.zusatz » n'est pas sur l'hote « plan »"
+    "vu": "l'ancre « wochenplan.zelle.zusatz » n'est pas sur l'hote « plan »",
+    "ancre_du_panneau": "wochenplan.zelle.zusatz",
+    "chemin": [
+     {
+      "geh": "plan (une semaine QUI PORTE DES CHANTIERS)"
+     }
+    ],
+    "beweis": "App.jsx:10083 — la bande est rendue INCONDITIONNELLEMENT dans une cellule occupee (div.k2-strip.k2-zusatz data-anker=\"wochenplan.zelle.zusatz\"), sans geste d ouverture. Elle n a donc pas de pas klick : elle EST la des que la cellule existe.",
+    "pourquoi_mon_essai_echouait": "meme cause : semaine vide.",
+    "reste_a_faire": null
    }
   },
   {
@@ -1212,6 +1272,9 @@
   "profil_du_verificateur": "master",
   "INATTEIGNABLE_exclusion_motivee": 1,
   "critere_resserre": "« le DOM a grandi » ne prouvait pas que le BON panneau s ouvre : deux ancres differentes de la coque donnaient le MEME delta (175 -> 188 ancres), donc je mesurais la meme chose deux fois. Le critere est maintenant qu une ancre PORTANT LE NOM DU PANNEAU apparaisse. Il fait tomber le compte de 3 a 1, et c est la verite : les deux autres ouvraient quelque chose, pas forcement leur panneau.",
-  "les_cinq_nulles_resolues": "les six nulles ne sont plus nulles : cinq ont recu leur ouverture en cherchant le producteur DANS LE COMPOSANT (methode de M6) — lnw-vorbereitung (ln + ln.lnw-vorbereitung, LnManagementView.jsx:1176), nav-lupe (plan + schale-suche-oeffnen, App.jsx:5546), datencenter-zu-klaeren (datencenter + datencenter.blick.situationen, DatencenterView.jsx:407), nk-register (abweichungen, qui est une VUE du menu QUALITAET et non un panneau), pflichten-deckung (dokumente + pflichten.wirt, VerwaltungBereich.jsx:1182) — et la sixieme est l exclusion."
+  "les_cinq_nulles_resolues": "les six nulles ne sont plus nulles : cinq ont recu leur ouverture en cherchant le producteur DANS LE COMPOSANT (methode de M6) — lnw-vorbereitung (ln + ln.lnw-vorbereitung, LnManagementView.jsx:1176), nav-lupe (plan + schale-suche-oeffnen, App.jsx:5546), datencenter-zu-klaeren (datencenter + datencenter.blick.situationen, DatencenterView.jsx:407), nk-register (abweichungen, qui est une VUE du menu QUALITAET et non un panneau), pflichten-deckung (dokumente + pflichten.wirt, VerwaltungBereich.jsx:1182) — et la sixieme est l exclusion.",
+  "DECOUVERTE_STRUCTURELLE": "LA PORTE 3 DEMANDE UNE CHAINE, PAS UNE ANCRE. Un P5 ne s ouvre pas d un seul geste : schicht-detail se montre par un bouton (wochenplan.zelle.zusatz.detail) qui vit LUI-MEME dans un autre P5 (wochenplan-zelle-zusatz), lequel n apparait que dans une cellule OCCUPEE du Wochenplan. Il faut donc, par P5 : l ecran hote, la suite de gestes, ET l etat de donnees que cet ecran exige. Mon champ ouverture.chemin porte desormais cette suite.",
+  "ET_UNE_CAUSE_DE_MES_ECHECS": "mes essais visaient kw49-2026, une semaine SANS chantier. Sans cellule occupee, la moitie des panneaux du Wochenplan n est pas rendue, et l ancre sort « absente » alors qu elle existe. Ce n est pas l ancre qui manquait, c est la DONNEE. A refaire sur une semaine peuplee (kw42-2026).",
+  "DISTINCTION_A_TENIR": "l ancre DU PANNEAU (qui prouve qu il est ouvert) et l ancre DU GESTE (qui l ouvre) sont deux choses. Je melangeais les deux, et c est pour cela que 30 ancres sortaient « absentes de l hote » : je cherchais le panneau avant de l avoir ouvert."
  }
 }
