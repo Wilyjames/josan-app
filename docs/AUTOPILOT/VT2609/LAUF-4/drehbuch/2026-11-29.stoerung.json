@@ -215,7 +215,16 @@
         "schicht": "29.11.2026 06:00-18:00 (Sonntag, SZ)",
         "funktion": "150 SA",
         "amNeu": "2026-11-29T05:52",
-        "grund": "laut Sakra vor Ort"
+        "grund": "laut Sakra vor Ort",
+        "basis": {
+          "art": "rest",
+          "tabelle": "app_state",
+          "methode": "PATCH",
+          "filter": {
+            "key": "state:sonstige_antraege"
+          },
+          "hinweis": "la porte écrit la clef « state:sonstige_antraege » du magasin (antraege/repository.js:1543) : l'essai la vise, et la base doit refuser"
+        }
       },
       "erwartet": {
         "ergebnis": "refus",
@@ -256,7 +265,13 @@
           "notifications"
         ]
       },
-      "text": "La Verwaltung, qui voit les Anträge, tente de corriger le pointage : ce n'est pas son droit"
+      "text": "La Verwaltung, qui voit les Anträge, tente de corriger le pointage : ce n'est pas son droit",
+      "rezept": {
+        "familie": "checkin-korrigieren-falscher-akteur",
+        "anker": [
+          "mitarbeiter-checkin"
+        ]
+      }
     },
     {
       "id": "2026-11-29|einsatzleiter|checkin-korrigieren-ohne-grund|B03-M10#stoerung",
@@ -315,7 +330,13 @@
           "notifications"
         ]
       },
-      "text": "L'Einsatzleitung corrige sans motif : refus"
+      "text": "L'Einsatzleitung corrige sans motif : refus",
+      "rezept": {
+        "familie": "checkin-korrigieren-ohne-grund",
+        "anker": [
+          "mitarbeiter-checkin"
+        ]
+      }
     },
     {
       "id": "2026-11-29|einsatzleiter|checkin-korrigieren|B03-M10#stoerung",
@@ -356,7 +377,8 @@
           "profil": "mitarbeiter",
           "schirm": "ma:antr",
           "anker": "mitarbeiter-checkin",
-          "wert": "05:52 · korrigiert"
+          "wert": "05:52 · korrigiert",
+          "konto": "p-vt2609-m10"
         },
         {
           "profil": "teamleiter",
