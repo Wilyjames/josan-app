@@ -2,7 +2,7 @@
   "_": "VT2609 · le SOL du cahier V10 complet sur 14 jours (docs/AUTOPILOT/VT2609/CAHIER-V10-14-TAGE.md), GÉNÉRÉ par generieren.mjs — ne pas éditer à la main : la spécification est dans le générateur, ce fichier est son dépliage. Les cibles sont celles du cahier ; les minutes des Ausgleich et les deltas des Schichten justierbar sont DÉRIVÉS par _orakel-ableiten.test.js.",
   "lauf": "VT2609",
   "runId": "VT2609-V10-360-14T",
-  "erzeugt": "2026-10-11",
+  "erzeugt": "2026-10-12",
   "periode": {
     "von": "2026-11-26",
     "bis": "2026-12-16",
