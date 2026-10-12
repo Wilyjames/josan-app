@@ -46,6 +46,25 @@ Le dossier `rezepte/` naît **vide**, et c'est voulu : un gabarit faux cliquerai
 
 La forme à préférer quand un doute subsiste, et qui passe avant toute table : `<vue> › <volet>`, par exemple `durchfuehrung › Zeiterfassung`.
 
+## 2 bis. Le partage des écrans P5 : qui lit quoi, à quel passage, après quel geste
+
+Réponse au dirigeant de la phase F (12.10). La règle du §2 dit comment on ARRIVE sur un P5 ; celle-ci dit dans quel ORDRE la journée les ouvre, et elle se lance : `node scripts/v10/lauf4/ecran/leseplan.mjs`.
+
+**La règle.** L'autorité est le Drehbuch, jamais une liste écrite à côté : chaque lecteur vit dans le `lesen` d'un geste, et l'ordre d'un jour est celui du joueur (`uhr`, puis `nach`, puis la source). Un **passage** réunit les lectures d'un même compte sur un même écran d'arrivée, faites d'affilée. Et la seule règle qui pouvait se tromper : **un geste qui écrit ferme tous les passages ouverts.** Ce qui se lit après lui est une relecture, et elle ne se regroupe jamais avec ce qui précède, sinon le « même fait partout » ne se vérifie plus. Un refus attendu n'écrit pas, donc ne ferme rien.
+
+**Mesuré le 12.10 sur le Drehbuch du socle (`a8aac20ce`)** : 434 lectures d'écran P5, en **308 passages**, sur 9 jours, 44 écrans P5 distincts, 12 profils. 282 passages arrivent par une vue hôte, 18 n'ont aucune arrivée, 8 butent sur `buero-kalender`, 16 lectures ne nomment aucun homme. **225 des 308 passages sont des relectures** (une écriture avait fermé le passage précédent) ; 77 passages groupent plus d'une lecture, le plus chargé en groupe neuf. Le jour le plus chargé est le 2026-11-29, 125 lectures. Les cinq profils les plus lecteurs, en passages : `mitarbeiter` 95, `einsatzleiter` 67, `lnb` 39, `unterkunft` 38, `qm` 14. Les cinq écrans les plus lus : `telefon-hochformat-474` 70, `dokument-ansicht` 35, `unterkunft-uebersicht` 27, `ln-postfach` 19, `akte` 18.
+
+**Le fichier livré à la phase F** : `docs/AUTOPILOT/VT2609/LAUF-4/LESEPLAN-P5.json`. Chaque passage y porte `nr`, `konto`, `profil`, `wirtSchirm`, `pfad`, `voletAnker` (les ancres à essayer, celle que le lecteur nomme lui-même d'abord), `nach` (l'id du geste après lequel le passage s'ouvre) et `lesungen` (chaque lecture avec son ancre, sa valeur et son état attendus). Le code de sortie vaut 1 dès qu'un lecteur nomme un écran sans porte connue, ou qu'une lecture n'a pas de compte : le plan se relance après chaque correction des lots de gestes.
+
+**Qui reprend quoi.**
+
+| Qui | Quoi |
+|---|---|
+| Le dirigeant de la phase F | Rien à écrire à la main : le plan se lance et se relit. Il ordonne les lectures par `tag`, puis `nr` du passage |
+| Les lots de gestes | Les 16 lectures sans compte, toutes sous un profil `mitarbeiter` (`ma-dokument` 8, `kraftstoff-meine-woche` 4, `kontrolle-vorbereiten` 2, `ma-abweichung` 2) : nommer l'homme (`eingabe.maId`, ou l'id du geste en « …\|M03 »). C'est la même faute que les 310 du §3 |
+| Le lot qui tient `buero-kalender` | Les 8 passages sans porte : nommer la vue hôte, `<vue> › buero-kalender` (§2) |
+| K9 | Le plan, sa règle et son banc : faits (`leseplan.mjs`, banc `ecran-leseplan.test.js`) |
+
 ## 3. Ce que le juge dit aujourd'hui, pour router le reste
 
 `node scripts/v10/lauf4/ecran/pruefen.mjs`, sur les 21 jours du socle : **3 825 gestes, 1 364 jouables pour de bon, 836 de plus à blanc, 2 118 à reprendre, zéro faute de schéma.** Les causes du reste, par poids, et chacune se voit sans navigateur :

@@ -207,7 +207,8 @@ describe("LAUF 4 · K9 · les pas d'un geste", () => {
 
   it("⑨ le README ne nomme aucune option que le code n'a pas, et n'oublie aucune option du joueur", () => {
     const readme = readFileSync(join(ECRAN, "README.md"), "utf8");
-    const code = ["spielen.mjs", "anmelden.mjs", "kopie.mjs"].map((f) => readFileSync(join(ECRAN, f), "utf8")).join("\n");
+    // tous les outils dont le README fait taper la ligne de commande
+    const code = ["spielen.mjs", "anmelden.mjs", "kopie.mjs", "pruefen.mjs", "leseplan.mjs"].map((f) => readFileSync(join(ECRAN, f), "utf8")).join("\n");
     const imCode = new Set([...code.matchAll(/"(--[a-z][a-z-]+)"/g)].map((m) => m[1]));
     const imReadme = new Set([...readme.matchAll(/--[a-z][a-z-]+/g)].map((m) => m[0]));
     expect([...imReadme].filter((o) => !imCode.has(o))).toEqual([]);

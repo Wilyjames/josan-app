@@ -25,6 +25,7 @@ Rien ici ne se lance au cloud de construction : le jeu d'écran se fait sur le P
 | `chromium-resoudre.mjs` | Le Chromium déjà installé, trouvé sans réseau (`PLAYWRIGHT_BROWSERS_PATH`) |
 | `rezepte.mjs`, `rezepte/` | Les gabarits de pas, un par famille de recette : un geste sans pas propres prend ceux de sa famille |
 | `p5.mjs` | Les écrans P5 n'ont pas d'adresse : leur vue hôte et les ancres de leur porte, lues dans l'app |
+| `leseplan.mjs` | Qui lit quel P5, à quel passage, après quel geste : le plan de lecture de la fenêtre, pour la phase F |
 | `netz.mjs` | La garde réseau du jeu à blanc : ce que l'app écrit d'elle-même est arrêté, et compté |
 | `kamera.mjs` | La fausse caméra du Material (vidéo de QR, BarcodeDetector par jsQR) |
 | `doublure.mjs` | La doublure de navigateur des bancs purs (aucun Chrome) |
@@ -173,6 +174,22 @@ Réponse au constat du lot M3 (phase H, 12.10) : 42 des 52 écrans P5 n'ont aucu
 La liste que M3 a levée (`docs/AUTOPILOT/VT2609/LAUF-4/P5-A-OUVRIR.json`, 42 entrées) est ainsi répondue sans être remplie à la main : 41 des 42 se résolvent par le registre, et elle ne garde que `buero-kalender`. Attention en la lisant : M3 y devinait l'hôte pour 30 entrées (`"quelle": "deduit du titre, A CONFIRMER"`), et le registre contredit au moins trois de ces devinettes — `dokument-ansicht` est sous `datencenter`, `baustellen-checkliste` et `kontrolle-vorbereiten` sous `plan`. L'autorité est le registre, jamais le titre.
 
 Un lecteur qui nomme lui-même sa vue (`durchfuehrung › Zeiterfassung`) passe avant toute table : c'est la forme à préférer quand un P5 a plusieurs portes (quatre en ont) et que la bonne importe.
+
+### Qui lit quel P5, à quel passage, après quel geste
+
+Demande du dirigeant de la phase F (12.10) : la règle ci-dessus dit comment on arrive sur un P5, elle ne dit pas dans quel ORDRE la journée les ouvre. `leseplan.mjs` rend cet ordre, et il ne décide rien : **l'autorité est le Drehbuch**, chaque lecteur vit dans le `lesen` d'un geste et l'ordre d'un jour est celui du joueur (`uhr`, puis `nach`, puis la source, par `tagesplan.mjs`).
+
+**Un passage** réunit les lectures d'un même compte sur un même écran d'arrivée, faites d'affilée. La seule règle qui pouvait se tromper est celle-ci : **un geste qui écrit ferme tous les passages ouverts.** Ce qui se lit après lui est une relecture, et elle ne se regroupe jamais avec ce qui précède, sinon le « même fait partout » (§3 bis du concept) ne se vérifierait plus. Un refus attendu n'écrit pas et ne ferme donc rien.
+
+```
+node scripts/v10/lauf4/ecran/leseplan.mjs                      # la fenêtre entière
+node scripts/v10/lauf4/ecran/leseplan.mjs --tag 2026-11-29     # un seul jour
+node scripts/v10/lauf4/ecran/leseplan.mjs --nach <fichier.json> --still
+```
+
+Mesuré le 12.10 sur le Drehbuch du socle (`a8aac20ce`) : **434 lectures d'écran P5, en 308 passages, sur 9 jours, 44 écrans P5 distincts, 12 profils.** 282 passages arrivent par une vue hôte, 18 n'ont aucune arrivée (l'écran courant suffit), 8 butent sur `buero-kalender` et 16 lectures ne nomment aucun homme. **225 des 308 passages sont des relectures**, ouvertes parce qu'une écriture a fermé le passage précédent ; 77 passages groupent plus d'une lecture, le plus chargé en groupe neuf. Le jour le plus chargé est le 2026-11-29 (125 lectures). La sortie est `docs/AUTOPILOT/VT2609/LAUF-4/LESEPLAN-P5.json`, et le code de sortie vaut 1 dès qu'un lecteur nomme un écran sans porte connue ou qu'une lecture n'a pas de compte.
+
+Ce que la phase F y trouve, passage par passage : `konto`, `profil`, `wirtSchirm`, `pfad`, `voletAnker` (les ancres à essayer, celle que le lecteur nomme lui-même d'abord), `nach` (l'id du geste après lequel ce passage s'ouvre) et `lesungen` (chaque lecture avec son ancre, sa valeur et son état attendus).
 
 ### Un geste sans pas propres prend ceux de sa famille
 
