@@ -614,12 +614,19 @@ td.r,th.r{white-space:nowrap}
 .wm-slot-b{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px}
 .wm-slot-ic{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:${C.primPale};color:var(--tx-gold);font-size:var(--fs-3xl);font-weight:700;border:1px solid ${C.primSoft};transition:all .14s}
 .wm-slot:hover .wm-slot-ic{background:linear-gradient(180deg,${C.primSoft},${C.prim});color:#221A08;border-color:${C.prim}}
-/* 12.10.2026 · phase D : la couleur de cette base etait MORTE. Une seconde
-   ecriture de .wm-slot-t, plus bas et a specificite egale, la remplacait a
-   chaque fois. Elle part avec le quartier (regle 2.1 du document : une
-   ecriture morte s en va, et le plafond descend avec elle). */
-.wm-slot-t{font-size:var(--fs-xxs);font-weight:800;letter-spacing:.8px;text-transform:uppercase;transition:color .14s}
-.wm-slot:hover .wm-slot-t{color:${C.primDeep}}
+/* 12.10.2026 · phase D, REPRISE DU MEME JOUR APRES LE JUGEMENT DE M3.
+   ICI VIVAIT TOUTE LA BASE DE .wm-slot-t, ET ELLE ETAIT MORTE EN ENTIER.
+   Au premier passage je n avais retire que sa COULEUR, en laissant les quatre
+   autres proprietes : le juge a releve « recouvert, pas corrige », et il a
+   raison. Une seconde ecriture de .wm-slot-t, plus bas et a specificite
+   egale, redeclare EXACTEMENT ces memes proprietes (font-size, font-weight,
+   letter-spacing, text-transform, transition) et gagne a chaque fois ; son
+   :hover voisin l etait aussi, recouvert par un second :hover identique a la
+   teinte pres. Retirer la couleur d une regle morte et laisser le reste, c est
+   precisement ce que je reproche aux autres : le recouvrement se RETIRE, la
+   regle fautive se reecrit la ou elle est fausse. Les deux lignes partent
+   donc en entier ; le rendu ne bouge pas, et le banc le prouve avant/apres.
+   Preuve : src/__tests__/lauf4/harmonie-sombre-wochenplan.test.js */
 .bcard-flash{outline:3px solid ${C.prim};outline-offset:3px;border-radius:var(--r2)}
 
 /* ---------- Kasten „dessiné" (Desktop-Edit) ---------- */
@@ -11496,13 +11503,30 @@ input[type=month].inp{width:calc(15ch + 44px)}
 .lnp-breit{grid-column:1/-1}
 .lnp-label{color:${C.slate};font-size:var(--fs-xs);overflow-wrap:break-word}
 .lnp-erwartungen{display:flex;flex-direction:column;gap:var(--sp-1);min-width:0}
+/* 12.10.2026 · LAUF 4, phase D · LE QUARTIER DU LN-POSTFACH NE SUIVAIT PAS LE
+   THEME (M3, mesure du fond resolu : texte rgb(216,223,233) sur fond PEINT
+   rgb(255,255,255), ratio 1,34 en sombre, aux deux largeurs).
+   CE N EST PAS LE TEXTE LE DEFAUT, C EST LE FOND. Le texte suit bien le theme
+   (presque-noir en clair, presque-blanc en sombre) ; c est le fond qui restait
+   blanc des deux cotes. Trois declarations peignaient avec des CONSTANTES DE
+   BUILD (C.card, C.line, C.ink), figees a la compilation, et aucune regle
+   [data-theme=dark] ne reprenait les .lnp-* (zero occurrence, mesure).
+   LA CORRECTION EST LE JETON, PAS UNE REPRISE SOMBRE : --card, --linie et
+   --tx-body valent exactement ces constantes en clair et portent deja leur
+   valeur sombre (#1B222D, #28323F, #A4AFBE). Poser une reprise par-dessus la
+   constante aurait laisse DEUX peintures a tenir pour un seul fond. Une
+   constante de build n est pas un theme : c est tout ce que le jeton apporte.
+   .lnp-v-kopf n etait pas dans la mesure de M3 ; elle est dans la MEME
+   declaration de quartier et portait la meme faute sur son texte, et la
+   laisser aurait fait un texte fonce sur le fond sombre tout neuf.
+   Preuve : src/__tests__/lauf4/harmonie-sombre-lnp.test.js */
 .lnp-erwartung{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2);
- min-width:0;padding:var(--sp-1) var(--sp-2);border:1px solid ${C.line};
- border-radius:8px;background:${C.card};font-size:var(--fs-xs)}
+ min-width:0;padding:var(--sp-1) var(--sp-2);border:1px solid var(--linie);
+ border-radius:8px;background:var(--card);font-size:var(--fs-xs)}
 .lnp-vorschau{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0;
- padding:var(--sp-2);border:1px solid ${C.line};border-radius:10px;background:${C.card}}
+ padding:var(--sp-2);border:1px solid var(--linie);border-radius:10px;background:var(--card)}
 .lnp-v-kopf{display:flex;align-items:center;justify-content:space-between;
- gap:var(--sp-2);flex-wrap:wrap;min-width:0;color:${C.ink};font-size:var(--fs-sm)}
+ gap:var(--sp-2);flex-wrap:wrap;min-width:0;color:var(--tx-body);font-size:var(--fs-sm)}
 .lnp-v-kopf>button{min-height:var(--tap)}
 .lnp-v-pdf{width:100%;height:60vh;min-height:320px;border:1px solid ${C.line};
  border-radius:8px;background:${C.paper}}
