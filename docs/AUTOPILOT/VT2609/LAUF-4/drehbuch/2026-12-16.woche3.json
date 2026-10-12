@@ -2481,19 +2481,20 @@
     "rolle": "master"
    },
    "erwartet": {
-    "ergebnis": "ok",
+    "ergebnis": "refus",
+    "motif": "Monat ist nicht geschlossen",
     "werte": [
      {
       "was": "Monat 2026-10",
-      "wert": "offen"
+      "wert": "reste OUVERT : il ne fut jamais arrete, le sol du monde ne ferme que novembre"
      },
      {
       "was": "Monat 2026-11",
-      "wert": "bleibt geschlossen"
+      "wert": "reste clos (ferme le 03.12 par le Lohn)"
      },
      {
       "was": "Verlauf",
-      "wert": "une ligne d'ouverture avec son motif"
+      "wert": "aucune ligne monat_geoeffnet : la porte refuse avant d'ecrire"
      }
     ]
    },
@@ -2502,7 +2503,7 @@
      "profil": "master",
      "schirm": "monat",
      "anker": "master-mois-reouvrir",
-     "zustand": "Oktober offen, November geschlossen"
+     "zustand": "Oktober nie geschlossen, November geschlossen"
     },
     {
      "profil": "lohn",
@@ -2514,13 +2515,11 @@
      "profil": "master",
      "schirm": "verlauf",
      "anker": "verlauf.liste",
-     "zustand": "monat_geoeffnet 2026-10 avec motif"
+     "zustand": "aucune ligne monat_geoeffnet 2026-10"
     }
    ],
    "kontrollen": [
-    "GOOD ACTOR",
-    "MISSING REASON",
-    "AUDIT"
+    "GOOD ACTOR"
    ],
    "deckt": [
     "tor:abschlussRepository.oeffnen",
@@ -2529,11 +2528,11 @@
    ],
    "kette": "T14",
    "glied": 10,
-   "maillon": "monat-vor-dem-geschlossenen-offen",
+   "maillon": "die-wiedereroeffnung-wird-verweigert",
    "nach": [
     "2026-12-16|lohn|closed-month|2026-11#woche3"
    ],
-   "text": "Le Master rouvre octobre pour une correction de facture, novembre restant clos : l'etat dont le constat A a besoin, un mois ouvert AVANT un mois clos",
+   "text": "Le Master essaie de rouvrir octobre pour laisser passer une correction : l'app refuse, « Monat ist nicht geschlossen », parce qu'octobre n'a jamais ete arrete. Le refus dit la regle, et l'etat dont le constat A a besoin est deja la, sans toucher a rien",
    "rezept": {
     "schirm": "lohnmonat",
     "schritte": [
@@ -2548,8 +2547,11 @@
     "ankerVorschlag": [
      "master-mois-reouvrir"
     ],
-    "quelle": "inventaire BE|master|master-mois-reouvrir « Lohn-Monat › Monat wieder öffnen » ; MonatsAbschluss.jsx (l écran, appel a :229) ne porte aucune ancre, le nom reste a resoudre",
-    "familie": "monat-oeffnen"
+    "quelle": "inventaire BE|master|master-mois-reouvrir « Lohn-Monat › Monat wieder öffnen » ; MonatsAbschluss.jsx (l ecran, appel a :229) ne porte aucune ancre, le nom reste a resoudre",
+    "familie": "monat-oeffnen",
+    "anker": [
+     "master-mois-reouvrir"
+    ]
    }
   },
   {
@@ -3045,7 +3047,7 @@
    "torOrt": "src/modules/abschluss/repository.js:197",
    "eingabe": {
     "monat": "2026-10",
-    "notiz": "Korrektur erledigt, Oktober wieder geschlossen",
+    "notiz": "Oktober nachtraeglich abgeschlossen: die Zuordnung vom 28.10 hat gezeigt, dass der Monat offen stand",
     "rolle": "master"
    },
    "erwartet": {
@@ -3053,11 +3055,15 @@
     "werte": [
      {
       "was": "Monat 2026-10",
-      "wert": "geschlossen, comme avant 09:15"
+      "wert": "geschlossen, pour la premiere fois"
      },
      {
-      "was": "Etat des mois",
-      "wert": "septembre, octobre et novembre clos, decembre ouvert : l'etat du J0 du lauf est rendu"
+      "was": "Monat 2026-11",
+      "wert": "reste clos"
+     },
+     {
+      "was": "Le trou du constat",
+      "wert": "bouche : une periode qui commence en octobre se fera desormais refuser"
      }
     ]
    },
@@ -3092,12 +3098,12 @@
    ],
    "kette": "T14",
    "glied": 13,
-   "maillon": "monat-wieder-zu",
+   "maillon": "oktober-endlich-zu",
    "nach": [
     "2026-12-16|lohn|closed-month|2026-11#woche3",
     "2026-12-16|lnb|rechnung-zuordnung-aufheben|B05-RE-9005#woche3"
    ],
-   "text": "Le Master referme octobre : le monde du lauf est rendu tel qu'il etait, et seuls le Verlauf et le constat gardent le passage",
+   "text": "Le Master ferme octobre, qui etait reste ouvert : c'est la premiere cloture de ce mois, et elle bouche le trou que le constat vient de montrer. Aucun euro ne bouge",
    "rezept": {
     "schirm": "lohnmonat",
     "schritte": [
