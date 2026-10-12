@@ -3218,7 +3218,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "kraftstoffRepository.einreichen : le Stepper du Mitarbeiter (src/modules/kraftstoff/components/KraftstoffAnfrage.jsx) ne porte AUCUNE ancre sur le bouton d'une Schicht de la liste (l.499-511, <button className=\"kfs-schicht\" ...> sans data-anker ni data-testid) : rien ne permet de viser CELLE qui correspond à eingabe.schicht (baustelle+datum) plutôt qu'une autre. Le bouton d'envoi final (l.793, « ⛽ Anfrage senden ») n'a lui non plus aucune ancre. Sans ancre par ligne ni sur l'envoi, aucun pas « klick »/« waehle » stable ne peut être écrit sans en inventer une."
    },
    "id": "2026-11-27|mitarbeiter|kraftstoff-anfrage|nr4#v3",
    "uhr": "2026-11-27T06:30",
@@ -3291,7 +3292,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "kraftstoffRepository.einreichen : le Stepper du Mitarbeiter (src/modules/kraftstoff/components/KraftstoffAnfrage.jsx) ne porte AUCUNE ancre sur le bouton d'une Schicht de la liste (l.499-511, <button className=\"kfs-schicht\" ...> sans data-anker ni data-testid) : rien ne permet de viser CELLE qui correspond à eingabe.schicht (baustelle+datum) plutôt qu'une autre. Le bouton d'envoi final (l.793, « ⛽ Anfrage senden ») n'a lui non plus aucune ancre. Sans ancre par ligne ni sur l'envoi, aucun pas « klick »/« waehle » stable ne peut être écrit sans en inventer une."
    },
    "id": "2026-11-27|mitarbeiter|kraftstoff-anfrage|nr6#v3",
    "uhr": "2026-11-27T06:31",
@@ -3364,7 +3366,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "kraftstoffRepository.einreichen : le Stepper du Mitarbeiter (src/modules/kraftstoff/components/KraftstoffAnfrage.jsx) ne porte AUCUNE ancre sur le bouton d'une Schicht de la liste (l.499-511, <button className=\"kfs-schicht\" ...> sans data-anker ni data-testid) : rien ne permet de viser CELLE qui correspond à eingabe.schicht (baustelle+datum) plutôt qu'une autre. Le bouton d'envoi final (l.793, « ⛽ Anfrage senden ») n'a lui non plus aucune ancre. Sans ancre par ligne ni sur l'envoi, aucun pas « klick »/« waehle » stable ne peut être écrit sans en inventer une."
    },
    "id": "2026-11-27|mitarbeiter|kraftstoff-anfrage|nr14#v3",
    "uhr": "2026-11-27T06:32",
@@ -3437,7 +3440,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "kraftstoffRepository.einreichen : le Stepper du Mitarbeiter (src/modules/kraftstoff/components/KraftstoffAnfrage.jsx) ne porte AUCUNE ancre sur le bouton d'une Schicht de la liste (l.499-511, <button className=\"kfs-schicht\" ...> sans data-anker ni data-testid) : rien ne permet de viser CELLE qui correspond à eingabe.schicht (baustelle+datum) plutôt qu'une autre. Le bouton d'envoi final (l.793, « ⛽ Anfrage senden ») n'a lui non plus aucune ancre. Sans ancre par ligne ni sur l'envoi, aucun pas « klick »/« waehle » stable ne peut être écrit sans en inventer une."
    },
    "id": "2026-11-27|mitarbeiter|kraftstoff-anfrage|nr25#v3",
    "uhr": "2026-11-27T06:33",
@@ -3823,7 +3827,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "kraftstoffRepository.einreichen : le Stepper du Mitarbeiter (src/modules/kraftstoff/components/KraftstoffAnfrage.jsx) ne porte AUCUNE ancre sur le bouton d'une Schicht de la liste (l.499-511, <button className=\"kfs-schicht\" ...> sans data-anker ni data-testid) : rien ne permet de viser CELLE qui correspond à eingabe.schicht (baustelle+datum) plutôt qu'une autre. Le bouton d'envoi final (l.793, « ⛽ Anfrage senden ») n'a lui non plus aucune ancre. Sans ancre par ligne ni sur l'envoi, aucun pas « klick »/« waehle » stable ne peut être écrit sans en inventer une."
    },
    "text": "L'Anfrage rejouée avec le même clientRequestId ne crée rien de plus",
    "rezept": {
@@ -4512,7 +4517,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "kraftstoffRepository.annehmen : le bouton « ✓ Annehmen » de src/modules/kraftstoff/components/LeitstandAnfragen.jsx:421 porte bien une ancre réelle (data-anker=\"kraftstoff.anfrage.annehmen\"), mais c'est LA MÊME chaîne sur CHAQUE carte AnfrageKarte de la liste — rien dans le DOM ne porte l'anfrageId ou le nom du Mitarbeiter pour distinguer « nr 1 » d'une autre. Une simulation de toute la fenêtre 2026-11-26→2026-12-02 (tous les gestes, dans l'ordre de `uhr`) montre qu'au moment de chaque `annehmen` de cette fenêtre il y a entre 2 et 7 Anfragen « eingereicht » ouvertes à la fois : cliquer la première ancre visible agirait presque toujours sur la MAUVAISE Anfrage. C'est exactement le cas « objet dont l'id ne se résout pas depuis eingabe seul » — décliné plutôt que fabriqué."
    },
    "id": "2026-11-27|kraftstoff|anfrage-annehmen|nr4#v3",
    "uhr": "2026-11-27T07:30",
@@ -4635,7 +4641,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "kraftstoffRepository.annehmen : le bouton « ✓ Annehmen » de src/modules/kraftstoff/components/LeitstandAnfragen.jsx:421 porte bien une ancre réelle (data-anker=\"kraftstoff.anfrage.annehmen\"), mais c'est LA MÊME chaîne sur CHAQUE carte AnfrageKarte de la liste — rien dans le DOM ne porte l'anfrageId ou le nom du Mitarbeiter pour distinguer « nr 1 » d'une autre. Une simulation de toute la fenêtre 2026-11-26→2026-12-02 (tous les gestes, dans l'ordre de `uhr`) montre qu'au moment de chaque `annehmen` de cette fenêtre il y a entre 2 et 7 Anfragen « eingereicht » ouvertes à la fois : cliquer la première ancre visible agirait presque toujours sur la MAUVAISE Anfrage. C'est exactement le cas « objet dont l'id ne se résout pas depuis eingabe seul » — décliné plutôt que fabriqué."
    },
    "id": "2026-11-27|kraftstoff|anfrage-annehmen|nr6#v3",
    "uhr": "2026-11-27T07:31",
@@ -4707,7 +4714,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "kraftstoffRepository.annehmen : le bouton « ✓ Annehmen » de src/modules/kraftstoff/components/LeitstandAnfragen.jsx:421 porte bien une ancre réelle (data-anker=\"kraftstoff.anfrage.annehmen\"), mais c'est LA MÊME chaîne sur CHAQUE carte AnfrageKarte de la liste — rien dans le DOM ne porte l'anfrageId ou le nom du Mitarbeiter pour distinguer « nr 1 » d'une autre. Une simulation de toute la fenêtre 2026-11-26→2026-12-02 (tous les gestes, dans l'ordre de `uhr`) montre qu'au moment de chaque `annehmen` de cette fenêtre il y a entre 2 et 7 Anfragen « eingereicht » ouvertes à la fois : cliquer la première ancre visible agirait presque toujours sur la MAUVAISE Anfrage. C'est exactement le cas « objet dont l'id ne se résout pas depuis eingabe seul » — décliné plutôt que fabriqué."
    },
    "id": "2026-11-27|kraftstoff|anfrage-annehmen|nr14#v3",
    "uhr": "2026-11-27T07:32",
@@ -4779,7 +4787,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "kraftstoffRepository.annehmen : le bouton « ✓ Annehmen » de src/modules/kraftstoff/components/LeitstandAnfragen.jsx:421 porte bien une ancre réelle (data-anker=\"kraftstoff.anfrage.annehmen\"), mais c'est LA MÊME chaîne sur CHAQUE carte AnfrageKarte de la liste — rien dans le DOM ne porte l'anfrageId ou le nom du Mitarbeiter pour distinguer « nr 1 » d'une autre. Une simulation de toute la fenêtre 2026-11-26→2026-12-02 (tous les gestes, dans l'ordre de `uhr`) montre qu'au moment de chaque `annehmen` de cette fenêtre il y a entre 2 et 7 Anfragen « eingereicht » ouvertes à la fois : cliquer la première ancre visible agirait presque toujours sur la MAUVAISE Anfrage. C'est exactement le cas « objet dont l'id ne se résout pas depuis eingabe seul » — décliné plutôt que fabriqué."
    },
    "id": "2026-11-27|kraftstoff|anfrage-annehmen|nr25#v3",
    "uhr": "2026-11-27T07:33",
@@ -13949,7 +13958,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "kraftstoffRepository.belegEinreichen : l'écran du Mitarbeiter (src/modules/kraftstoff/components/MeineAnfragen.jsx, bouton « Beleg senden » l.156, composant BelegUpload l.36-182) ne porte AUCUNE ancre — ni data-anker ni data-testid — nulle part dans tout le fichier : ni sur la carte d'une Anfrage, ni sur son champ Betrag, ni sur son bouton d'envoi. Même avec la bonne Anfrage repérée (eingabe.anfrage=\"nr 1\" ne se résout de toute façon en aucun sélecteur DOM), aucun pas « fuelle »/« klick » ne peut être écrit."
    },
    "id": "2026-11-27|mitarbeiter|tankbeleg-einreichen|nr1#v3",
    "uhr": "2026-11-27T19:30",
@@ -14012,7 +14022,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "kraftstoffRepository.belegEinreichen : l'écran du Mitarbeiter (src/modules/kraftstoff/components/MeineAnfragen.jsx, bouton « Beleg senden » l.156, composant BelegUpload l.36-182) ne porte AUCUNE ancre — ni data-anker ni data-testid — nulle part dans tout le fichier : ni sur la carte d'une Anfrage, ni sur son champ Betrag, ni sur son bouton d'envoi. Même avec la bonne Anfrage repérée (eingabe.anfrage=\"nr 1\" ne se résout de toute façon en aucun sélecteur DOM), aucun pas « fuelle »/« klick » ne peut être écrit."
    },
    "id": "2026-11-27|mitarbeiter|tankbeleg-einreichen|nr5#v3",
    "uhr": "2026-11-27T19:31",
@@ -14075,7 +14086,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "kraftstoffRepository.belegEinreichen : l'écran du Mitarbeiter (src/modules/kraftstoff/components/MeineAnfragen.jsx, bouton « Beleg senden » l.156, composant BelegUpload l.36-182) ne porte AUCUNE ancre — ni data-anker ni data-testid — nulle part dans tout le fichier : ni sur la carte d'une Anfrage, ni sur son champ Betrag, ni sur son bouton d'envoi. Même avec la bonne Anfrage repérée (eingabe.anfrage=\"nr 1\" ne se résout de toute façon en aucun sélecteur DOM), aucun pas « fuelle »/« klick » ne peut être écrit."
    },
    "id": "2026-11-27|mitarbeiter|tankbeleg-einreichen|nr8#v3",
    "uhr": "2026-11-27T19:32",
@@ -14138,7 +14150,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "kraftstoffRepository.belegEinreichen : l'écran du Mitarbeiter (src/modules/kraftstoff/components/MeineAnfragen.jsx, bouton « Beleg senden » l.156, composant BelegUpload l.36-182) ne porte AUCUNE ancre — ni data-anker ni data-testid — nulle part dans tout le fichier : ni sur la carte d'une Anfrage, ni sur son champ Betrag, ni sur son bouton d'envoi. Même avec la bonne Anfrage repérée (eingabe.anfrage=\"nr 1\" ne se résout de toute façon en aucun sélecteur DOM), aucun pas « fuelle »/« klick » ne peut être écrit."
    },
    "id": "2026-11-27|mitarbeiter|tankbeleg-einreichen|nr9#v3",
    "uhr": "2026-11-27T19:33",
@@ -14201,7 +14214,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "kraftstoffRepository.belegEinreichen : l'écran du Mitarbeiter (src/modules/kraftstoff/components/MeineAnfragen.jsx, bouton « Beleg senden » l.156, composant BelegUpload l.36-182) ne porte AUCUNE ancre — ni data-anker ni data-testid — nulle part dans tout le fichier : ni sur la carte d'une Anfrage, ni sur son champ Betrag, ni sur son bouton d'envoi. Même avec la bonne Anfrage repérée (eingabe.anfrage=\"nr 1\" ne se résout de toute façon en aucun sélecteur DOM), aucun pas « fuelle »/« klick » ne peut être écrit."
    },
    "id": "2026-11-27|mitarbeiter|tankbeleg-einreichen|nr13#v3",
    "uhr": "2026-11-27T19:34",
@@ -14264,7 +14278,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "kraftstoffRepository.belegEinreichen : l'écran du Mitarbeiter (src/modules/kraftstoff/components/MeineAnfragen.jsx, bouton « Beleg senden » l.156, composant BelegUpload l.36-182) ne porte AUCUNE ancre — ni data-anker ni data-testid — nulle part dans tout le fichier : ni sur la carte d'une Anfrage, ni sur son champ Betrag, ni sur son bouton d'envoi. Même avec la bonne Anfrage repérée (eingabe.anfrage=\"nr 1\" ne se résout de toute façon en aucun sélecteur DOM), aucun pas « fuelle »/« klick » ne peut être écrit."
    },
    "id": "2026-11-27|mitarbeiter|tankbeleg-einreichen|nr17#v3",
    "uhr": "2026-11-27T19:35",
@@ -14327,7 +14342,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "kraftstoffRepository.belegEinreichen : l'écran du Mitarbeiter (src/modules/kraftstoff/components/MeineAnfragen.jsx, bouton « Beleg senden » l.156, composant BelegUpload l.36-182) ne porte AUCUNE ancre — ni data-anker ni data-testid — nulle part dans tout le fichier : ni sur la carte d'une Anfrage, ni sur son champ Betrag, ni sur son bouton d'envoi. Même avec la bonne Anfrage repérée (eingabe.anfrage=\"nr 1\" ne se résout de toute façon en aucun sélecteur DOM), aucun pas « fuelle »/« klick » ne peut être écrit."
    },
    "id": "2026-11-27|mitarbeiter|tankbeleg-einreichen|nr20#v3",
    "uhr": "2026-11-27T19:36",
