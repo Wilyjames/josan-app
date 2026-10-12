@@ -14605,10 +14605,11 @@
     {
      "porte": "lohnKlaerungRepository.anlegen",
      "kontrolle": "NOTIFICATION",
-     "stand": "gruen",
-     "zeile": "src/modules/lohn/klaerung.js:512",
-     "erwartung": "la ligne citée par le Gate Sweep n'envoie aucun avis : aucune cloche ne sonne pour ce geste (vert du Gate Sweep contredit par la source)",
-     "ergebnis": "ok"
+     "stand": "ohne",
+     "grund": "N0",
+     "bedeutung": "Das Tor entscheidet nichts: kein Empfänger ist geschuldet",
+     "ergebnis": "ok",
+     "erwartung": "ohne N0 : sans objet pour cette porte (voir la légende gruende de gate-sweep.json)"
     }
    ],
    "deckt": [
@@ -15696,8 +15697,8 @@
     "DOUBLE CLICK",
     "IDEMPOTENCE",
     "AUDIT",
-    "NOTIFICATION",
-    "MISSING REASON"
+    "MISSING REASON",
+    "NOTIFICATION"
    ],
    "pruefungen": [
     {
@@ -15740,20 +15741,21 @@
     },
     {
      "porte": "lohnKlaerungRepository.geklaert",
-     "kontrolle": "NOTIFICATION",
-     "stand": "gruen",
-     "zeile": "src/modules/lohn/klaerung.js:572",
-     "erwartung": "la ligne citée par le Gate Sweep n'envoie aucun avis : aucune cloche ne sonne pour ce geste (vert du Gate Sweep contredit par la source)",
-     "ergebnis": "ok"
-    },
-    {
-     "porte": "lohnKlaerungRepository.geklaert",
      "kontrolle": "MISSING REASON",
      "stand": "ohne",
      "grund": "G0",
      "bedeutung": "Das Tor macht nichts rückgängig: ein Grund ist nicht geschuldet",
      "ergebnis": "ok",
      "erwartung": "G0 : la décision se pose sans champ de motif ; le texte de la décision est l'objet du geste, pas un motif (une décision vide est refusée, « Die Entscheidung ist Pflicht »)"
+    },
+    {
+     "porte": "lohnKlaerungRepository.geklaert",
+     "kontrolle": "NOTIFICATION",
+     "stand": "ohne",
+     "grund": "N0",
+     "bedeutung": "Das Tor entscheidet nichts: kein Empfänger ist geschuldet",
+     "ergebnis": "ok",
+     "erwartung": "ohne N0 : sans objet pour cette porte (voir la légende gruende de gate-sweep.json)"
     }
    ],
    "deckt": [
@@ -15761,8 +15763,8 @@
     "kontrolle:lohnKlaerungRepository.geklaert|DOUBLE CLICK",
     "kontrolle:lohnKlaerungRepository.geklaert|IDEMPOTENCE",
     "kontrolle:lohnKlaerungRepository.geklaert|AUDIT",
-    "kontrolle:lohnKlaerungRepository.geklaert|NOTIFICATION",
     "kontrolle:lohnKlaerungRepository.geklaert|MISSING REASON",
+    "kontrolle:lohnKlaerungRepository.geklaert|NOTIFICATION",
     "tor:lohnKlaerungRepository.geklaert"
    ],
    "banc": {
@@ -30517,10 +30519,11 @@
     {
      "porte": "lohnKlaerungRepository.verwerfenZuruecknehmen",
      "kontrolle": "NOTIFICATION",
-     "stand": "gruen",
-     "zeile": "src/modules/lohn/klaerung.js:711",
-     "erwartung": "la ligne citée par le Gate Sweep n'envoie aucun avis : aucune cloche ne sonne pour ce geste (vert du Gate Sweep contredit par la source)",
-     "ergebnis": "ok"
+     "stand": "ohne",
+     "grund": "N0",
+     "bedeutung": "Das Tor entscheidet nichts: kein Empfänger ist geschuldet",
+     "ergebnis": "ok",
+     "erwartung": "ohne N0 : sans objet pour cette porte (voir la légende gruende de gate-sweep.json)"
     },
     {
      "porte": "lohnKlaerungRepository.verwerfenZuruecknehmen",

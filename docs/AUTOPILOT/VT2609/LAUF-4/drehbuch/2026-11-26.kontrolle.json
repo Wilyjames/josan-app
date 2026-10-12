@@ -18248,7 +18248,7 @@
      "porte": "materialRepository.bewegungBuchen",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:701",
+     "zeile": "src/modules/material/repository.js:809",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -18613,7 +18613,7 @@
      "porte": "materialRepository.fehlschlagVerbuchen",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:1121",
+     "zeile": "src/modules/material/repository.js:1191",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -19807,7 +19807,7 @@
      "profil": "material",
      "schirm": "glocke",
      "anker": "glocke",
-     "wert": "material_bestand_niedrig"
+     "zustand": "aucun avis de ce geste"
     }
    ],
    "kontrollen": [
@@ -19864,13 +19864,11 @@
     {
      "porte": "materialRepository.verlustBuchen",
      "kontrolle": "NOTIFICATION",
-     "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:2013",
-     "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
+     "stand": "ohne",
+     "grund": "N0",
+     "bedeutung": "Das Tor entscheidet nichts: kein Empfänger ist geschuldet",
      "ergebnis": "ok",
-     "an": [
-      "dispo:material"
-     ]
+     "erwartung": "ohne N0 : sans objet pour cette porte (voir la légende gruende de gate-sweep.json)"
     }
    ],
    "deckt": [
@@ -22066,10 +22064,11 @@
     {
      "porte": "projekteRepository.nachtragErfassen",
      "kontrolle": "NOTIFICATION",
-     "stand": "gruen",
-     "zeile": "src/modules/projekte/repository.js:470",
-     "erwartung": "la ligne citée par le Gate Sweep n'envoie aucun avis : aucune cloche ne sonne pour ce geste (vert du Gate Sweep contredit par la source)",
-     "ergebnis": "ok"
+     "stand": "ohne",
+     "grund": "N0",
+     "bedeutung": "Das Tor entscheidet nichts: kein Empfänger ist geschuldet",
+     "ergebnis": "ok",
+     "erwartung": "ohne N0 : sans objet pour cette porte (voir la légende gruende de gate-sweep.json)"
     }
    ],
    "deckt": [
@@ -40613,12 +40612,6 @@
      "schirm": "verlauf",
      "anker": "verlauf-zeile",
      "wert": "ausgabe_storniert"
-    },
-    {
-     "profil": "material",
-     "schirm": "glocke",
-     "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
     }
    ],
    "kontrollen": [
@@ -40626,8 +40619,8 @@
     "DOUBLE CLICK",
     "IDEMPOTENCE",
     "AUDIT",
-    "NOTIFICATION",
-    "RÜCKWEG"
+    "RÜCKWEG",
+    "NOTIFICATION"
    ],
    "pruefungen": [
     {
@@ -40670,20 +40663,21 @@
     },
     {
      "porte": "materialRepository.ausgabeStornieren",
-     "kontrolle": "NOTIFICATION",
-     "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:1403",
-     "erwartung": "la ligne citée par le Gate Sweep n'envoie aucun avis : aucune cloche ne sonne pour ce geste (vert du Gate Sweep contredit par la source)",
-     "ergebnis": "ok"
-    },
-    {
-     "porte": "materialRepository.ausgabeStornieren",
      "kontrolle": "RÜCKWEG",
      "stand": "ohne",
      "grund": "R0",
      "bedeutung": "Dieses Tor IST ein Rückweg",
      "ergebnis": "ok",
      "erwartung": "R0 : la porte défait la sortie posée par bewegungBuchen ; l'écran QR-Verfolgung relit l'Ausgabe « storniert » et la quantité revenue au Lager"
+    },
+    {
+     "porte": "materialRepository.ausgabeStornieren",
+     "kontrolle": "NOTIFICATION",
+     "stand": "rot",
+     "grund": "N1",
+     "bedeutung": "Das Tor entscheidet und benachrichtigt niemanden",
+     "ergebnis": "ok",
+     "erwartung": "rot N1 : la garde manque dans la source, voir le zweifel du fait et TORE-AUSSER-REGISTER"
     }
    ],
    "deckt": [
@@ -40691,8 +40685,8 @@
     "kontrolle:materialRepository.ausgabeStornieren|DOUBLE CLICK",
     "kontrolle:materialRepository.ausgabeStornieren|IDEMPOTENCE",
     "kontrolle:materialRepository.ausgabeStornieren|AUDIT",
-    "kontrolle:materialRepository.ausgabeStornieren|NOTIFICATION",
     "kontrolle:materialRepository.ausgabeStornieren|RÜCKWEG",
+    "kontrolle:materialRepository.ausgabeStornieren|NOTIFICATION",
     "tor:materialRepository.ausgabeStornieren"
    ],
    "banc": {
@@ -41568,7 +41562,7 @@
      "porte": "materialRepository.bewegungMengeKorrigieren",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:1753",
+     "zeile": "src/modules/material/repository.js:1789",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -48996,7 +48990,7 @@
      "porte": "materialRepository.stornoAufheben",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:1940",
+     "zeile": "src/modules/material/repository.js:1965",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [

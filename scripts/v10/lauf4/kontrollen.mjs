@@ -351,7 +351,10 @@ export function erzeugeKontrollen({ sweep = JSON.parse(readFileSync(SWEEP_PFAD, 
     for (const k of KONTROLLEN) {
       if (K[k].stand !== "ohne" || separat(k) || !IM_DURCHGANG.has(k)) continue;
       const o = ohne(k);
-      im.push(pruefung(t, k, { ergebnis: "ok", erwartung: glatt(o.essai) }));
+      // un « ohne » qui n'avait pas d'essai préparé (grund nouvellement atteint par
+      // ce contrôle, p. ex. après une correction du balayage) : le motif se nomme
+      // honnêtement par son code, sans essai inventé.
+      im.push(pruefung(t, k, { ergebnis: "ok", erwartung: glatt((o && o.essai) || `ohne ${K[k].grund} : sans objet pour cette porte (voir la légende gruende de gate-sweep.json)`) }));
       if (k === "AUDIT") lesen.push({ profil: verlaufLeser(a), schirm: "verlauf", anker: "verlauf-zeile", zustand: "aucune ligne de ce geste" });
       if (k === "NOTIFICATION") lesen.push({ profil: a, ...(ak ? { konto: ak } : {}), schirm: "glocke", anker: "glocke", zustand: "aucun avis de ce geste" });
     }

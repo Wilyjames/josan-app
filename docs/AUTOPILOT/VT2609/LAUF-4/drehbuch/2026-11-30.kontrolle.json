@@ -3831,7 +3831,7 @@
      "profil": "material",
      "schirm": "glocke",
      "anker": "glocke",
-     "wert": "material_bestand_niedrig"
+     "zustand": "aucun avis de ce geste"
     }
    ],
    "kontrollen": [
@@ -3839,8 +3839,8 @@
     "DOUBLE CLICK",
     "IDEMPOTENCE",
     "AUDIT",
-    "NOTIFICATION",
-    "MISSING REASON"
+    "MISSING REASON",
+    "NOTIFICATION"
    ],
    "pruefungen": [
     {
@@ -3883,23 +3883,21 @@
     },
     {
      "porte": "materialRepository.inventarFeld",
-     "kontrolle": "NOTIFICATION",
-     "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:640",
-     "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
-     "ergebnis": "ok",
-     "an": [
-      "dispo:material"
-     ]
-    },
-    {
-     "porte": "materialRepository.inventarFeld",
      "kontrolle": "MISSING REASON",
      "stand": "ohne",
      "grund": "G0",
      "bedeutung": "Das Tor macht nichts rückgängig: ein Grund ist nicht geschuldet",
      "ergebnis": "ok",
      "erwartung": "G0 : poser un champ de la fiche ne défait rien et n'exige aucun motif ; l'édition rapide sans motif passe, la table relit la nouvelle valeur"
+    },
+    {
+     "porte": "materialRepository.inventarFeld",
+     "kontrolle": "NOTIFICATION",
+     "stand": "ohne",
+     "grund": "N0",
+     "bedeutung": "Das Tor entscheidet nichts: kein Empfänger ist geschuldet",
+     "ergebnis": "ok",
+     "erwartung": "ohne N0 : sans objet pour cette porte (voir la légende gruende de gate-sweep.json)"
     }
    ],
    "deckt": [
@@ -3907,8 +3905,8 @@
     "kontrolle:materialRepository.inventarFeld|DOUBLE CLICK",
     "kontrolle:materialRepository.inventarFeld|IDEMPOTENCE",
     "kontrolle:materialRepository.inventarFeld|AUDIT",
-    "kontrolle:materialRepository.inventarFeld|NOTIFICATION",
     "kontrolle:materialRepository.inventarFeld|MISSING REASON",
+    "kontrolle:materialRepository.inventarFeld|NOTIFICATION",
     "tor:materialRepository.inventarFeld"
    ],
    "banc": {
@@ -4117,7 +4115,7 @@
      "profil": "material",
      "schirm": "glocke",
      "anker": "glocke",
-     "wert": "material_bestand_niedrig"
+     "zustand": "aucun avis de ce geste"
     }
    ],
    "kontrollen": [
@@ -4125,8 +4123,8 @@
     "DOUBLE CLICK",
     "IDEMPOTENCE",
     "AUDIT",
-    "NOTIFICATION",
-    "MISSING REASON"
+    "MISSING REASON",
+    "NOTIFICATION"
    ],
    "pruefungen": [
     {
@@ -4169,23 +4167,21 @@
     },
     {
      "porte": "materialRepository.inventarSpeichern",
-     "kontrolle": "NOTIFICATION",
-     "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:593",
-     "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
-     "ergebnis": "ok",
-     "an": [
-      "dispo:material"
-     ]
-    },
-    {
-     "porte": "materialRepository.inventarSpeichern",
      "kontrolle": "MISSING REASON",
      "stand": "ohne",
      "grund": "G0",
      "bedeutung": "Das Tor macht nichts rückgängig: ein Grund ist nicht geschuldet",
      "ergebnis": "ok",
      "erwartung": "G0 : créer ou modifier une fiche ne défait rien et n'exige aucun motif ; le formulaire sans motif passe"
+    },
+    {
+     "porte": "materialRepository.inventarSpeichern",
+     "kontrolle": "NOTIFICATION",
+     "stand": "ohne",
+     "grund": "N0",
+     "bedeutung": "Das Tor entscheidet nichts: kein Empfänger ist geschuldet",
+     "ergebnis": "ok",
+     "erwartung": "ohne N0 : sans objet pour cette porte (voir la légende gruende de gate-sweep.json)"
     }
    ],
    "deckt": [
@@ -4193,8 +4189,8 @@
     "kontrolle:materialRepository.inventarSpeichern|DOUBLE CLICK",
     "kontrolle:materialRepository.inventarSpeichern|IDEMPOTENCE",
     "kontrolle:materialRepository.inventarSpeichern|AUDIT",
-    "kontrolle:materialRepository.inventarSpeichern|NOTIFICATION",
     "kontrolle:materialRepository.inventarSpeichern|MISSING REASON",
+    "kontrolle:materialRepository.inventarSpeichern|NOTIFICATION",
     "tor:materialRepository.inventarSpeichern"
    ],
    "banc": {
@@ -5168,7 +5164,7 @@
      "porte": "materialRepository.transferBuchen",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:1314",
+     "zeile": "src/modules/material/repository.js:1384",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [

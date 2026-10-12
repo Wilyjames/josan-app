@@ -11063,7 +11063,7 @@
      "porte": "materialRepository.rueckgabeEinreichen",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:1461",
+     "zeile": "src/modules/material/repository.js:1501",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -11421,7 +11421,7 @@
      "porte": "materialRepository.uebergabeBestaetigen",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:961",
+     "zeile": "src/modules/material/repository.js:1076",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -14957,10 +14957,11 @@
     {
      "porte": "projekteRepository.varianteSpeichern",
      "kontrolle": "NOTIFICATION",
-     "stand": "gruen",
-     "zeile": "src/modules/projekte/repository.js:339",
-     "erwartung": "la ligne citée par le Gate Sweep n'envoie aucun avis : aucune cloche ne sonne pour ce geste (vert du Gate Sweep contredit par la source)",
-     "ergebnis": "ok"
+     "stand": "ohne",
+     "grund": "N0",
+     "bedeutung": "Das Tor entscheidet nichts: kein Empfänger ist geschuldet",
+     "ergebnis": "ok",
+     "erwartung": "ohne N0 : sans objet pour cette porte (voir la légende gruende de gate-sweep.json)"
     }
    ],
    "deckt": [
@@ -15872,10 +15873,10 @@
      "wert": "dossier_aufgeschoben"
     },
     {
-     "profil": "kraftstoff",
+     "profil": "master",
      "schirm": "glocke",
      "anker": "glocke",
-     "wert": "entscheidung_vertagt"
+     "zustand": "aucun avis de ce geste"
     }
    ],
    "kontrollen": [
@@ -15932,13 +15933,11 @@
     {
      "porte": "dossierRepository.aufschieben",
      "kontrolle": "NOTIFICATION",
-     "stand": "gruen",
-     "zeile": "src/modules/smart/dossierRepository.js:160",
-     "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
+     "stand": "ohne",
+     "grund": "N0",
+     "bedeutung": "Das Tor entscheidet nichts: kein Empfänger ist geschuldet",
      "ergebnis": "ok",
-     "an": [
-      "dispo:kraftstoff"
-     ]
+     "erwartung": "ohne N0 : sans objet pour cette porte (voir la légende gruende de gate-sweep.json)"
     }
    ],
    "deckt": [
@@ -32608,10 +32607,10 @@
      "wert": "machbarkeit_variante_verworfen"
     },
     {
-     "profil": "teamleiter",
+     "profil": "projektmanager",
      "schirm": "glocke",
      "anker": "glocke",
-     "wert": "machbarkeit_angenommen (la cloche mb-ann:<varianteId> est RETIRÉE ; seulement si la variante écartée était « angenommen »)"
+     "zustand": "aucun avis de ce geste"
     }
    ],
    "kontrollen": [
@@ -32664,13 +32663,11 @@
     {
      "porte": "projekteRepository.varianteVerwerfen",
      "kontrolle": "NOTIFICATION",
-     "stand": "gruen",
-     "zeile": "src/modules/projekte/repository.js:416",
-     "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
+     "stand": "ohne",
+     "grund": "N0",
+     "bedeutung": "Das Tor entscheidet nichts: kein Empfänger ist geschuldet",
      "ergebnis": "ok",
-     "an": [
-      "dispo:teamleiter"
-     ]
+     "erwartung": "ohne N0 : sans objet pour cette porte (voir la légende gruende de gate-sweep.json)"
     },
     {
      "porte": "projekteRepository.varianteVerwerfen",
@@ -32971,18 +32968,6 @@
      "schirm": "verlauf",
      "anker": "verlauf-zeile",
      "wert": "dossier_wieder_geoeffnet"
-    },
-    {
-     "profil": "kraftstoff",
-     "schirm": "glocke",
-     "anker": "glocke",
-     "wert": "entscheidung_geoeffnet (reprise d'une décision, par la Koordination)"
-    },
-    {
-     "profil": "kraftstoff",
-     "schirm": "glocke",
-     "anker": "glocke",
-     "wert": "entscheidung_aufschub_zurueckgenommen (reprise d'un report, par la Koordination)"
     }
    ],
    "kontrollen": [
@@ -32990,8 +32975,8 @@
     "DOUBLE CLICK",
     "IDEMPOTENCE",
     "AUDIT",
-    "NOTIFICATION",
-    "RÜCKWEG"
+    "RÜCKWEG",
+    "NOTIFICATION"
    ],
    "pruefungen": [
     {
@@ -33039,24 +33024,21 @@
     },
     {
      "porte": "dossierRepository.wiederOeffnen",
-     "kontrolle": "NOTIFICATION",
-     "stand": "gruen",
-     "zeile": "src/modules/smart/dossierRepository.js:229",
-     "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
-     "ergebnis": "ok",
-     "an": [
-      "dispo:kraftstoff",
-      "dispo:kraftstoff"
-     ]
-    },
-    {
-     "porte": "dossierRepository.wiederOeffnen",
      "kontrolle": "RÜCKWEG",
      "stand": "ohne",
      "grund": "R0",
      "bedeutung": "Dieses Tor IST ein Rückweg",
      "ergebnis": "ok",
      "erwartung": "R0 : la porte défait la fermeture posée par entscheiden (ou le report posé par aufschieben) ; l'écran du dossier relit « offen » et la chronique garde la décision d'avant"
+    },
+    {
+     "porte": "dossierRepository.wiederOeffnen",
+     "kontrolle": "NOTIFICATION",
+     "stand": "rot",
+     "grund": "N1",
+     "bedeutung": "Das Tor entscheidet und benachrichtigt niemanden",
+     "ergebnis": "ok",
+     "erwartung": "rot N1 : la garde manque dans la source, voir le zweifel du fait et TORE-AUSSER-REGISTER"
     }
    ],
    "deckt": [
@@ -33064,8 +33046,8 @@
     "kontrolle:dossierRepository.wiederOeffnen|DOUBLE CLICK",
     "kontrolle:dossierRepository.wiederOeffnen|IDEMPOTENCE",
     "kontrolle:dossierRepository.wiederOeffnen|AUDIT",
-    "kontrolle:dossierRepository.wiederOeffnen|NOTIFICATION",
     "kontrolle:dossierRepository.wiederOeffnen|RÜCKWEG",
+    "kontrolle:dossierRepository.wiederOeffnen|NOTIFICATION",
     "tor:dossierRepository.wiederOeffnen"
    ],
    "banc": {

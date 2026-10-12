@@ -670,13 +670,19 @@ export function grundAmSchirm(zeilen, zeile, wurzel = SRC, name = "") {
  *  pourvu que la definition, ICI, appelle `notificationsRepository.sende(`.
  *  Rend un motif qui reconnait ces noms, ou `null`. Rien n'est declare : ce
  *  qui n'est pas branche sur la vraie cloche ne compte pas. */
+const DECLARATION_RE = /^\s*(?:export \s*)?(?:const|let|var|(?:async \s*)?function)\s+([A-Za-z_$][\w\$]*)\s*[=(]/;
 export function glockenVon(zeilen) {
   const namen = new Set();
   for (let i = 0; i < zeilen.length; i++) {
-    const m = /^\s*(?:export \s*)?(?:const|let|var|(?:async \s*)?function)\s+([A-Za-z_$][\w\$]*)\s*[=(]/
-      .exec(zeilen[i] || "");
+    const m = DECLARATION_RE.exec(zeilen[i] || "");
     if (!m) continue;
-    const fenster = zeilen.slice(i, i + 5).join(" ");
+    // LA FENÊTRE S'ARRÊTE À LA PROCHAINE DÉCLARATION (05.11.2026, SWEEP-IRRTUM) :
+    // sans cette borne, `invalidiere();` posé juste avant la vraie cloche
+    // `melde = (n) => notificationsRepository.sende(n)` héritait de SA preuve —
+    // neuf portes « gruen » sur une ligne qui n'envoie rien.
+    let fin = Math.min(i + 5, zeilen.length);
+    for (let j = i + 1; j < fin; j++) if (DECLARATION_RE.test(zeilen[j] || "")) { fin = j; break; }
+    const fenster = zeilen.slice(i, fin).join(" ");
     if (/notificationsRepository\s*\.\s*sende\s*\(/.test(fenster)) namen.add(m[1]);
   }
   if (!namen.size) return null;

@@ -25606,10 +25606,10 @@
      "wert": "dokumentregister_zeiger_geschlossen"
     },
     {
-     "profil": "verwaltung",
+     "profil": "master",
      "schirm": "glocke",
      "anker": "glocke",
-     "wert": "dokumentregister_vorschlag (la question est RETIRÉE de la cloche ; aucun avis de clôture pour une proposition non confirmée)"
+     "zustand": "aucun avis de ce geste"
     }
    ],
    "kontrollen": [
@@ -25667,13 +25667,11 @@
     {
      "porte": "dokumentregisterZeigerRepository.vorschlagVerwerfen",
      "kontrolle": "NOTIFICATION",
-     "stand": "gruen",
-     "zeile": "src/modules/datencenter/registerRepository.js:408",
-     "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
+     "stand": "ohne",
+     "grund": "N0",
+     "bedeutung": "Das Tor entscheidet nichts: kein Empfänger ist geschuldet",
      "ergebnis": "ok",
-     "an": [
-      "dispo:verwaltung"
-     ]
+     "erwartung": "ohne N0 : sans objet pour cette porte (voir la légende gruende de gate-sweep.json)"
     },
     {
      "porte": "dokumentregisterZeigerRepository.vorschlagVerwerfen",

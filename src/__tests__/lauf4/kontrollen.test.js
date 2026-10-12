@@ -89,8 +89,8 @@ describe("LAUF 4 · les essais du Gate Sweep (Wortlaut 541)", () => {
       if (s.stand === "ohne") expect(p.grund, key).toBe(s.grund);
     }
     expect([...soll.keys()].filter((k) => !ist.has(k))).toEqual([]);
-    expect(PRUEF.filter((p) => p.stand === "gruen").length).toBe(4090);
-    expect(PRUEF.filter((p) => p.stand === "ohne").length).toBe(1523);
+    expect(PRUEF.filter((p) => p.stand === "gruen").length).toBe(4072);
+    expect(PRUEF.filter((p) => p.stand === "ohne").length).toBe(1539);
   });
 
   it("④ kontrollen et deckt disent les membres du passage, et rien d'autre", () => {
