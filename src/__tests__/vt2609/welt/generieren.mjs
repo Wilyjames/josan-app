@@ -353,6 +353,21 @@ const konditionenRebasiert = () => {
  *      ni nom réel, ni téléphone, ni adresse dans le dépôt, seulement le nombre et la forme. Aucune
  *      n'a de Schicht ni d'absence dans la fenêtre : aucune n'a de ligne de paie, l'argent ne bouge pas. */
 const J0_PLAN_BIS = "2026-11-26";
+/** 12.10.2026 · LAUF 4 — LES SEPT ÉCHÉANCES DE DOCUMENT DES FICHES ÉTRANGÈRES, mesurées au staging
+ *  le 12.10 par la coordination sur l'ordre de Wilfrid et anonymisées à la source
+ *  (LAUF-4/J0-WELT.json#echeances_fiches_etrangeres : fiche-f01 à f07, le nom du type lu au
+ *  catalogue, la date d'échéance). C'est ce qui manquait à mon compte rendu du 11.10 : sans elles,
+ *  la phase F lirait sept avis `dokument_ablauf` comme autant de défauts. Elles se LISENT ici,
+ *  jamais recopiées, et se posent sur les sept premières fiches anonymes. */
+const J0WELT_PFAD = fileURLToPath(new URL("../../../../docs/AUTOPILOT/VT2609/LAUF-4/J0-WELT.json", import.meta.url));
+const ECHEANCEN_FREMD = (() => {
+  const j = JSON.parse(readFileSync(J0WELT_PFAD, "utf8")).echeances_fiches_etrangeres || {};
+  const l = j.liste || [];
+  if (l.length !== j.compte_exact) throw new Error(`J0-WELT : ${l.length} échéances listées pour un compte exact de ${j.compte_exact}`);
+  for (const x of l) if (x.echeance < TAGE[0] || x.echeance > TAGE[TAGE.length - 1])
+    throw new Error(`J0-WELT : l'échéance ${x.echeance} de ${x.fiche} est hors de la fenêtre`);
+  return l;
+})();
 const STAGING_PERSONEN = {
   quelle: "LAUF-4/SCHNAPPSCHUSS-STAGING-2026-10-12.json (tabellen.fiches : bloc 120, 193 lignes avec clef, 73 sans fiche toutes inactives) et RAPPORTS/M2-PHASE-E.md §5 point 2",
   fichen: 120,
@@ -362,6 +377,9 @@ const STAGING_PERSONEN = {
     { id: "u310-b", name: "U310 Person B", personalnr: "P-U310-B", funktionen: ["150 SA"] },
   ],
   fit: { anzahl: 102, mitElbaId: 84, aktiv: true, planbarAmStaging: true },
+  // Les sept échéances, chacune posée sur une fiche anonyme nommée ici : une place, un écrivain.
+  dokumentEcheancen: ECHEANCEN_FREMD.map((x, i) => ({ ...x, maId: `fit-anon-${String(i + 1).padStart(3, "0")}` })),
+  echeancenQuelle: "LAUF-4/J0-WELT.json#echeances_fiches_etrangeres (mesuré au staging le 12.10, anonymisé à la source)",
 };
 const anonymePersonen = () => [
   ...STAGING_PERSONEN.essai.map((p) => ({ ...p, quelle: "essai" })),

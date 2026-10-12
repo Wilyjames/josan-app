@@ -208,6 +208,22 @@ export async function weltBauen() {
       }
       await verwaltungRepository.urlaubSpeichern(m.id, { ...m.urlaubKonto }, AKTEURE.verwaltung.name);
     }
+    // 12.10.2026 · LAUF 4 — LES SEPT PIÈCES QUI EXPIRENT CHEZ LES FICHES ÉTRANGÈRES (sol :
+    // stagingPersonen.dokumentEcheancen, mesurées au staging). Elles seules : les 105 fiches
+    // anonymes n'ont pas d'autre dossier, et le staging n'en porte pas d'autre qui expire dans la
+    // fenêtre (`autres_pieces_dans_la_fenetre: 0`). Sans elles, le banc ne verrait pas les sept avis
+    // `dokument_ablauf` que l'écran montrera, et la phase F les lirait comme des défauts.
+    const typNachName = new Map(typen.map((t) => [t.name, t]));
+    for (const e of (DATENSATZ.stagingPersonen && DATENSATZ.stagingPersonen.dokumentEcheancen) || []) {
+      const typ = typNachName.get(e.type_piece);
+      if (!typ) throw new Error(`le catalogue des types ne porte pas « ${e.type_piece} » (échéance ${e.fiche}) : `
+        + `types lus : ${typen.map((t) => t.name).join(" | ")}`);
+      const dok = await verwaltungRepository.dokumentSpeichern({
+        mitarbeiterId: e.maId, typId: typ.id, ausgestelltAm: D.ausgestelltAm, ablaufAm: e.echeance,
+        fname: `${e.fiche}-${typ.name}.pdf`, pruefung: { status: "geprueft", wer: AKTEURE.verwaltung.name },
+      });
+      ids.dokumente.push(dok.id);
+    }
   });
 
   // ⑤ les HUIT Fahrzeuge, les permis des huit conducteurs, les Zuordnungen.

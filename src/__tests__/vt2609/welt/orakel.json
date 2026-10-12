@@ -3800,5 +3800,130 @@
       "monatImText": 0,
       "zeilen": 591
     }
+  },
+  "dokumentAblauf": {
+    "am": "2026-12-16",
+    "avisGesamt": 10,
+    "fremdeFichen": {
+      "anzahl": 7,
+      "erwartet": 7,
+      "je": [
+        {
+          "maId": "fit-anon-001",
+          "fiche": "fiche-f01",
+          "echeance": "2026-12-12",
+          "type": "Prüfungsschein 100 SI Sicherungsposten",
+          "avis": 1,
+          "stufen": [
+            "abgelaufen"
+          ],
+          "datum": [
+            "2026-12-12"
+          ]
+        },
+        {
+          "maId": "fit-anon-002",
+          "fiche": "fiche-f02",
+          "echeance": "2026-12-11",
+          "type": "Prüfungsschein 150 SA Sakra",
+          "avis": 1,
+          "stufen": [
+            "abgelaufen"
+          ],
+          "datum": [
+            "2026-12-11"
+          ]
+        },
+        {
+          "maId": "fit-anon-003",
+          "fiche": "fiche-f03",
+          "echeance": "2026-12-12",
+          "type": "Prüfungsschein 100 SI Sicherungsposten",
+          "avis": 1,
+          "stufen": [
+            "abgelaufen"
+          ],
+          "datum": [
+            "2026-12-12"
+          ]
+        },
+        {
+          "maId": "fit-anon-004",
+          "fiche": "fiche-f04",
+          "echeance": "2026-11-29",
+          "type": "Prüfungsschein 150 SA Sakra",
+          "avis": 1,
+          "stufen": [
+            "abgelaufen"
+          ],
+          "datum": [
+            "2026-11-29"
+          ]
+        },
+        {
+          "maId": "fit-anon-005",
+          "fiche": "fiche-f05",
+          "echeance": "2026-12-12",
+          "type": "Prüfungsschein 250 BAE Bahnerder",
+          "avis": 1,
+          "stufen": [
+            "abgelaufen"
+          ],
+          "datum": [
+            "2026-12-12"
+          ]
+        },
+        {
+          "maId": "fit-anon-006",
+          "fiche": "fiche-f06",
+          "echeance": "2026-12-04",
+          "type": "Bahnarzt-Untersuchung",
+          "avis": 1,
+          "stufen": [
+            "abgelaufen"
+          ],
+          "datum": [
+            "2026-12-04"
+          ]
+        },
+        {
+          "maId": "fit-anon-007",
+          "fiche": "fiche-f07",
+          "echeance": "2026-12-03",
+          "type": "Bahnarzt-Untersuchung",
+          "avis": 1,
+          "stufen": [
+            "abgelaufen"
+          ],
+          "datum": [
+            "2026-12-03"
+          ]
+        }
+      ]
+    },
+    "welt": {
+      "anzahl": 2,
+      "je": [
+        {
+          "maId": "m06",
+          "datum": "2026-12-02",
+          "stufe": "abgelaufen",
+          "typ": "Psychologische Untersuchung"
+        },
+        {
+          "maId": "m12",
+          "datum": "2026-12-06",
+          "stufe": "abgelaufen",
+          "typ": "Bahnarzt-Untersuchung"
+        }
+      ]
+    },
+    "sonstige": {
+      "anzahl": 1,
+      "woher": [
+        "dn07"
+      ]
+    },
+    "_": "Les avis « dokument_ablauf » que la porte envoie à la Verwaltung au jour `am`, rattachés par l'identifiant du DOCUMENT. `fremdeFichen` : les sept échéances mesurées au staging (anonymes, sol : stagingPersonen.dokumentEcheancen) ; `welt` : les pièces des quinze ; `sonstige` : ce qui ne vient pas d'un document du monde (le monde de démonstration en pose un)."
   }
 }

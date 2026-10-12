@@ -28,7 +28,7 @@ import { sSet } from "../../../lib/storage.js";
 import { lohnRepository } from "../../../modules/lohn/repository.js";
 import { kalenderEntfalten } from "./kalender.js";
 import { mondeJusqua, mondeMitLohn, basis, zeile, transportMatrix, KEYS, MONATE, E2,
-  wirtschaftJeBaustelle, bueroMonatJeMitarbeiter, tankgeldSeuil, lohnkonditionenDatiert, jalonMessen, woche3Messen, winterTageMessen, verriegelungMessen } from "./messung.js";
+  wirtschaftJeBaustelle, bueroMonatJeMitarbeiter, tankgeldSeuil, lohnkonditionenDatiert, jalonMessen, woche3Messen, winterTageMessen, verriegelungMessen, dokumentAblaufMessen } from "./messung.js";
 
 const MODUS = process.env.ORAKEL_ABLEITEN || "";
 const ORAKEL_PFAD = fileURLToPath(new URL("./orakel.json", import.meta.url));
@@ -538,6 +538,17 @@ describe.skipIf(MODUS !== "orakel")("dérivation · orakel.json", () => {
     expect(o.monatsverriegelung.beginntImGeschlossenenMonat.motif).toMatch(/geschlossen/);
     expect(o.monatsverriegelung.serverFunktion.monatImText,
       "classe C : la fonction serveur du rattachement n'a aucun verrou de mois").toBe(0);
+
+    // 12.10.2026 · LAUF 4 — LES SEPT ÉCHÉANCES DES FICHES ÉTRANGÈRES (J0-WELT.json, mesurées au
+    // staging). L'oracle attend leurs sept avis `dokument_ablauf` : sans eux, la phase F les lirait
+    // comme autant de défauts. Le lecteur ÉCRIT les avis : monde jetable, puis le monde est rebâti.
+    const WA = await mondeMitLohn(DATENSATZ.periode.bis);
+    o.dokumentAblauf = await dokumentAblaufMessen(WA, DATENSATZ.periode.bis);
+    const ech = DATENSATZ.stagingPersonen.dokumentEcheancen;
+    expect(o.dokumentAblauf.fremdeFichen.anzahl, "un avis par échéance mesurée au staging").toBe(ech.length);
+    for (const x of o.dokumentAblauf.fremdeFichen.je) expect(x.avis, `${x.fiche} · ${x.echeance}`).toBe(1);
+    expect(o.dokumentAblauf.welt.je.map((x) => x.maId), "et les deux pièces des quinze qui expirent dans la fenêtre").toEqual(["m06", "m12"]);
+    expect(o.dokumentAblauf.sonstige.woher, "un seul avis hors du monde : celui de la démonstration").toEqual(["dn07"]);
 
     await weltBauen();
 

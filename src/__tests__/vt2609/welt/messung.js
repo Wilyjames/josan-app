@@ -427,3 +427,46 @@ export async function verriegelungMessen() {
     monatImText: (sql.match(/monat/gi) || []).length, zeilen: sql.split("\n").length };
   return out;
 }
+
+/** 12.10.2026 · LAUF 4 — LES AVIS « dokument_ablauf » DE LA FENÊTRE, MESURÉS PAR LA PORTE.
+ *  `verwaltungRepository.dokumentAblaufMelden` est ce que l'écran appelle ; on le joue au jour dit
+ *  et on relit la cloche de la Verwaltung. Les sept échéances des fiches étrangères (sol :
+ *  stagingPersonen.dokumentEcheancen, mesurées au staging) doivent y paraître : sans elles, la
+ *  phase F lirait sept avis comme autant de défauts. Ce lecteur ÉCRIT dans MEM (il envoie les avis)
+ *  et se joue donc sur un monde jetable. */
+export async function dokumentAblaufMessen(W, now) {
+  const { notificationsRepository } = await import("../../../modules/notifications/repository.js");
+  await alsAkteur(AKTEURE.verwaltung, () => verwaltungRepository.dokumentAblaufMelden({
+    mitarbeiter: W.sd.mitarbeiter, now: new Date(`${now}T08:00:00`) }));
+  const u = await verwaltungRepository.uebersicht();
+  // Un avis porte l'identifiant du DOCUMENT, jamais celui de la personne : « dok-ablauf:<id>:<date>:<palier> ».
+  // On rattache donc par le document, et non par un nom — les fiches étrangères sont anonymes.
+  const maVonDok = new Map((u.maDokumente || []).map((d) => [d.id, d.mitarbeiterId]));
+  const typVonDok = new Map((u.maDokumente || []).map((d) => [d.id, ((u.dokumentTypen || []).find((t) => t.id === d.typId) || {}).name || null]));
+  const alle = (await notificationsRepository.list({ art: "dispo", drole: "verwaltung" })) || [];
+  const ab = alle.filter((m) => m.typ === "dokument_ablauf");
+  const fremd = new Map(((DATENSATZ.stagingPersonen || {}).dokumentEcheancen || []).map((e) => [e.maId, e]));
+  const quinze = new Set(DATENSATZ.mitarbeiter.map((m) => m.id));
+  const nach = { fremd: [], welt: [], sonstige: [] };
+  for (const m of ab) {
+    const t = String(m.id || "").match(/^dok-ablauf:([^:]+):([^:]+):(.+)$/);
+    if (!t) { nach.sonstige.push({ id: m.id, titel: m.titel || null }); continue; }
+    const [, dokId, datum, stufe] = t;
+    const maId = maVonDok.get(dokId) || null;
+    const e = { maId, datum, stufe, typ: typVonDok.get(dokId) || null };
+    if (fremd.has(maId)) nach.fremd.push(e);
+    else if (quinze.has(maId)) nach.welt.push(e);
+    else nach.sonstige.push({ id: m.id, titel: m.titel || null });
+  }
+  return { am: now, avisGesamt: ab.length,
+    fremdeFichen: { anzahl: nach.fremd.length, erwartet: fremd.size,
+      je: [...fremd.values()].map((e) => {
+        const a = nach.fremd.filter((x) => x.maId === e.maId);
+        return { maId: e.maId, fiche: e.fiche, echeance: e.echeance, type: e.type_piece,
+          avis: a.length, stufen: a.map((x) => x.stufe).sort(), datum: [...new Set(a.map((x) => x.datum))] };
+      }) },
+    welt: { anzahl: nach.welt.length, je: nach.welt.map((x) => ({ maId: x.maId, datum: x.datum, stufe: x.stufe, typ: x.typ })).sort((a, b) => a.maId.localeCompare(b.maId)) },
+    sonstige: { anzahl: nach.sonstige.length, woher: nach.sonstige.map((x) => x.id) },
+    _: "Les avis « dokument_ablauf » que la porte envoie à la Verwaltung au jour `am`, rattachés par l'identifiant du DOCUMENT. `fremdeFichen` : les sept échéances mesurées au staging (anonymes, sol : stagingPersonen.dokumentEcheancen) ; `welt` : les pièces des quinze ; `sonstige` : ce qui ne vient pas d'un document du monde (le monde de démonstration en pose un).",
+  };
+}

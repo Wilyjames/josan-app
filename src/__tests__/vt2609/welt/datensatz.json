@@ -81,6 +81,51 @@
       "aktiv": true,
       "planbarAmStaging": true
     },
+    "dokumentEcheancen": [
+      {
+        "fiche": "fiche-f01",
+        "type_piece": "Prüfungsschein 100 SI Sicherungsposten",
+        "echeance": "2026-12-12",
+        "maId": "fit-anon-001"
+      },
+      {
+        "fiche": "fiche-f02",
+        "type_piece": "Prüfungsschein 150 SA Sakra",
+        "echeance": "2026-12-11",
+        "maId": "fit-anon-002"
+      },
+      {
+        "fiche": "fiche-f03",
+        "type_piece": "Prüfungsschein 100 SI Sicherungsposten",
+        "echeance": "2026-12-12",
+        "maId": "fit-anon-003"
+      },
+      {
+        "fiche": "fiche-f04",
+        "type_piece": "Prüfungsschein 150 SA Sakra",
+        "echeance": "2026-11-29",
+        "maId": "fit-anon-004"
+      },
+      {
+        "fiche": "fiche-f05",
+        "type_piece": "Prüfungsschein 250 BAE Bahnerder",
+        "echeance": "2026-12-12",
+        "maId": "fit-anon-005"
+      },
+      {
+        "fiche": "fiche-f06",
+        "type_piece": "Bahnarzt-Untersuchung",
+        "echeance": "2026-12-04",
+        "maId": "fit-anon-006"
+      },
+      {
+        "fiche": "fiche-f07",
+        "type_piece": "Bahnarzt-Untersuchung",
+        "echeance": "2026-12-03",
+        "maId": "fit-anon-007"
+      }
+    ],
+    "echeancenQuelle": "LAUF-4/J0-WELT.json#echeances_fiches_etrangeres (mesuré au staging le 12.10, anonymisé à la source)",
     "personen": [
       {
         "id": "be-probe-verwaltung",
