@@ -3418,7 +3418,7 @@
       "prosa": "Beleg nr 12 contrôlé : 500 €",
       "text": "Le Kraftstoff contrôle le Tankbeleg de l'Anfrage nr 12 (M11) : 500 €",
       "tor": "kraftstoffRepository.belegPruefen",
-      "torOrt": "src/modules/kraftstoff/repository.js:2510",
+      "torOrt": "src/modules/kraftstoff/repository.js:2534",
       "knopf": "src/modules/kraftstoff/components/LeitstandBelege.jsx:161 « ✓ Eingabe behalten »",
       "eingabe": {
         "nr": 12,
@@ -4126,7 +4126,7 @@
       "prosa": "Bestellung PSA livrée : stock ET Kostenposition ; « Lieferung zurücknehmen » défait exactement les deux",
       "text": "La Verwaltung marque la Bestellung PSA livrée : le stock de l'article monte ET la Kostenposition naît",
       "tor": "verwaltungRepository.psaBestellungLiefern",
-      "torOrt": "src/modules/verwaltung/repository.js:3130",
+      "torOrt": "src/modules/verwaltung/repository.js:3175",
       "knopf": "src/modules/verwaltung/components/VerwaltungBereich.jsx:2572",
       "eingabe": {
         "artikel": "PSA & Kleidung",
@@ -4201,7 +4201,7 @@
       "prosa": "Bestellung PSA livrée : stock ET Kostenposition ; « Lieferung zurücknehmen » défait exactement les deux",
       "text": "« Lieferung zurücknehmen » défait exactement les deux : le stock et la Kostenposition",
       "tor": "verwaltungRepository.psaLieferungStornieren",
-      "torOrt": "src/modules/verwaltung/repository.js:3144",
+      "torOrt": "src/modules/verwaltung/repository.js:3189",
       "knopf": "src/modules/verwaltung/components/VerwaltungBereich.jsx:2582 « ↩ Lieferung zurücknehmen »",
       "eingabe": {
         "artikel": "PSA & Kleidung",
@@ -4341,7 +4341,7 @@
       "prosa": "Bestellung PSA livrée : stock ET Kostenposition ; « Lieferung zurücknehmen » défait exactement les deux",
       "text": "La Verwaltung pose à nouveau la livraison, correcte cette fois : la Kostenposition du sol (200 €) est là",
       "tor": "verwaltungRepository.psaBestellungLiefern",
-      "torOrt": "src/modules/verwaltung/repository.js:3130",
+      "torOrt": "src/modules/verwaltung/repository.js:3175",
       "eingabe": {
         "artikel": "PSA & Kleidung",
         "baustelle": "B04",

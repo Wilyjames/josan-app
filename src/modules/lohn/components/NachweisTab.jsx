@@ -306,7 +306,7 @@ export default function NachweisTab({ einsaetze, sd, ist = {}, toast, suche, bef
               {tt("AZK Vormonat (h)")}{" "}
               {/* 04.09 — RÈGLE (3) / R8 : largeur nommée en `ch` au lieu d'un
                   90 px isolé ; l'alignement à droite vient de R1. */}
-              <input className="inp w-menge" type="number" step="0.5"
+              <input className="inp w-menge" type="number" step="0.5" data-anker="lohn-nachweis-azk"
                 value={vormTipp != null ? vormTipp : azkVormonat}
                 onChange={(e) => setVormTipp(e.target.value)}
                 onBlur={vormonatUebernehmen}

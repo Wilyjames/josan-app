@@ -1,7 +1,7 @@
 {
   "tag": "2027-01-04",
   "quelle": "regression",
-  "_note": "Lot K8 : gestes de non-régression des jours d'hiver ciblés (décision de Wilfrid du 11.10.2026). Attendus tirés du code d'aujourd'hui, jamais d'un test passé. Les ancres « be » sont celles du canal de la Seitenabdeckung : les écrans de la paie, du Monatsabschluss, de l'Urlaub et de la Rentabilität ne portent pas de data-anker (relevé au compte rendu K8). Voir HERITAGE-LAUF-4.json.",
+  "_note": "Lot K8 : gestes de non-régression des jours d'hiver ciblés (décision de Wilfrid du 11.10.2026). Attendus tirés du code d'aujourd'hui, jamais d'un test passé. Les ancres de la paie, du Monatsabschluss et de l'Urlaub sont des data-anker depuis le défaut n°467 ; celles de la Rentabilität, des Anträge et du Lohn-Monat legacy restent du canal BE de la Seitenabdeckung, et ne sont que des lectures d'aval. Voir HERITAGE-LAUF-4.json.",
   "gesten": [
     {
       "quelle": "regression",
@@ -31,7 +31,7 @@
       },
       "rezept": {
         "schirm": "urlaubverw",
-        "ankerArt": "be",
+        "ankerArt": "data-anker",
         "schritte": [
           {
             "geh": "urlaubverw"
@@ -65,7 +65,7 @@
           "profil": "verwaltung",
           "schirm": "urlaubverw",
           "anker": "verwaltung-urlaubskonto-bearbeiten",
-          "ankerArt": "be",
+          "ankerArt": "data-anker",
           "zustand": "2027 ouvert, reste reporté, date de péremption du report affichée"
         },
         {
@@ -110,14 +110,10 @@
       "tor": null,
       "rezept": {
         "schirm": "lohnauto › Nachweis",
-        "ankerArt": "be",
+        "ankerArt": "data-anker",
         "schritte": [
           {
             "geh": "lohnauto"
-          },
-          {
-            "klick": "lohn-nachweis-azk",
-            "nav": true
           },
           {
             "lies": "lohn-nachweis-azk"
@@ -139,7 +135,7 @@
           "profil": "lohn",
           "schirm": "lohnauto › Nachweis",
           "anker": "lohn-nachweis-azk",
-          "ankerArt": "be",
+          "ankerArt": "data-anker",
           "zustand": "janvier : Vormonat = NEU de décembre"
         },
         {

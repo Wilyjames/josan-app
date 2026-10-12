@@ -267,7 +267,7 @@
       "herkunft": "K7 stoerung S20",
       "modul": "verwaltung",
       "tor": "verwaltungRepository.einsatzFreigabeEntscheiden",
-      "torOrt": "src/modules/verwaltung/repository.js:3095",
+      "torOrt": "src/modules/verwaltung/repository.js:3140",
       "eingabe": {
         "mitarbeiter": "M10 Tobias Reim",
         "art": "Krank",

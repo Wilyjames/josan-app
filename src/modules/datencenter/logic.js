@@ -866,6 +866,32 @@ export function nurMeineKategorien(dokumente, drole) {
   return (dokumente || []).filter((d) => erlaubt.has(d.kategorie));
 }
 
+/**
+ * 12.10.2026 · n°468 — CE QU'UN PROFIL A LE DROIT DE VOIR, « Ganzes Haus »
+ * COMPRIS. `kategorienFuer` dit le DOMAINE d'un profil, ce que lui montre
+ * « Mein Bereich ». Le bouton « Ganzes Haus » ne filtrait RIEN : il rendait
+ * la liste entière, donc les Krank- und Urlaubsnachweise et les
+ * Lohnabrechnungen de tout le monde, à n'importe quel profil connecté
+ * (Material, Statistiker, Kraftstoff, Fuhrpark, Unterkunft…). Le voile posé
+ * par l'audit du 24.07 ne tenait que dans la vue par défaut.
+ *
+ * Élargir la vue à toute la maison n'est pas obtenir un droit : la santé et
+ * la paie d'une personne restent à leur service. Un profil voit donc tout ce
+ * qui n'est pas confidentiel, PLUS le confidentiel de son propre domaine.
+ */
+export function sichtbareKategorien(drole) {
+  if (ALLES_ROLLEN.includes(drole)) return KATEGORIEN.map((k) => k.id);
+  const eigene = KATEGORIEN.filter((k) => (k.rollen || []).includes(drole)).map((k) => k.id);
+  const offen = KATEGORIEN.filter((k) => !VERTRAULICH.has(k.id)).map((k) => k.id);
+  return [...new Set([...eigene, ...offen])];
+}
+
+/** Le filtre du voile : il s'applique TOUJOURS, « Ganzes Haus » compris. */
+export function nurSichtbareKategorien(dokumente, drole) {
+  const erlaubt = new Set(sichtbareKategorien(drole));
+  return (dokumente || []).filter((d) => erlaubt.has(d.kategorie));
+}
+
 /** Badge de navigation : pièces du domaine du profil encore à traiter. */
 export function datencenterBadge(dokumente, drole) {
   return nurMeineKategorien(dokumente, drole)

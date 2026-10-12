@@ -1105,7 +1105,7 @@
       },
       "modul": "kraftstoff",
       "tor": "kraftstoffRepository.einreichen",
-      "torOrt": "src/modules/kraftstoff/repository.js:2325",
+      "torOrt": "src/modules/kraftstoff/repository.js:2349",
       "eingabe": {
         "onglet": "Anträge › ⛽ Kraftstoff › Neue Anfrage",
         "schicht": "Mo 14.12 06:00-16:00 · VT2609-B08 Heidelberg",

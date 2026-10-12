@@ -1,7 +1,7 @@
 {
   "tag": "2026-12-26",
   "quelle": "regression",
-  "_note": "Lot K8 : gestes de non-régression des jours d'hiver ciblés (décision de Wilfrid du 11.10.2026). Attendus tirés du code d'aujourd'hui, jamais d'un test passé. Les ancres « be » sont celles du canal de la Seitenabdeckung : les écrans de la paie, du Monatsabschluss, de l'Urlaub et de la Rentabilität ne portent pas de data-anker (relevé au compte rendu K8). Voir HERITAGE-LAUF-4.json.",
+  "_note": "Lot K8 : gestes de non-régression des jours d'hiver ciblés (décision de Wilfrid du 11.10.2026). Attendus tirés du code d'aujourd'hui, jamais d'un test passé. Les ancres de la paie, du Monatsabschluss et de l'Urlaub sont des data-anker depuis le défaut n°467 ; celles de la Rentabilität, des Anträge et du Lohn-Monat legacy restent du canal BE de la Seitenabdeckung, et ne sont que des lectures d'aval. Voir HERITAGE-LAUF-4.json.",
   "gesten": [
     {
       "quelle": "regression",
@@ -26,7 +26,7 @@
       ],
       "rezept": {
         "schirm": "lohnauto",
-        "ankerArt": "be",
+        "ankerArt": "data-anker",
         "schritte": [
           {
             "geh": "lohnauto"
@@ -56,7 +56,7 @@
           "profil": "lohn",
           "schirm": "lohnauto",
           "anker": "lohn-monat-ouvrir",
-          "ankerArt": "be",
+          "ankerArt": "data-anker",
           "zustand": "décembre ouvert, Feiertage 25.12 et 26.12 comptés"
         },
         {

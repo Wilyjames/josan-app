@@ -1467,7 +1467,7 @@
       "prosa": "Kraftstoff-Anfrage nr 19 pour M01, VT2609-B05 Darmstadt, 200 € · illisible puis Beleg nachreichen",
       "text": "M01 demande 200 € de Kraftstoff (Anfrage nr 19) pour sa Schicht sur VT2609-B05 Darmstadt (illisible puis Beleg nachreichen)",
       "tor": "kraftstoffRepository.einreichen",
-      "torOrt": "src/modules/kraftstoff/repository.js:2325",
+      "torOrt": "src/modules/kraftstoff/repository.js:2349",
       "knopf": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:793 « ⛽ Anfrage senden » (étape ⑤ du stepper, onglet Anträge ⛽ Kraftstoff)",
       "eingabe": {
         "nr": 19,
@@ -2031,7 +2031,7 @@
       "prosa": "Kraftstoff-Anfrage nr 22 pour M07, VT2609-B06 Nürnberg, 250 € · exact",
       "text": "M07 demande 250 € de Kraftstoff (Anfrage nr 22) pour sa Schicht sur VT2609-B06 Nürnberg (exact)",
       "tor": "kraftstoffRepository.einreichen",
-      "torOrt": "src/modules/kraftstoff/repository.js:2325",
+      "torOrt": "src/modules/kraftstoff/repository.js:2349",
       "knopf": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:793 « ⛽ Anfrage senden » (étape ⑤ du stepper, onglet Anträge ⛽ Kraftstoff)",
       "eingabe": {
         "nr": 22,
@@ -2282,7 +2282,7 @@
       "prosa": "Kraftstoff-Anfrage nr 23 pour M07, VT2609-B06 Nürnberg, 250 € · Beleg multiple",
       "text": "M07 demande 250 € de Kraftstoff (Anfrage nr 23) pour sa Schicht sur VT2609-B06 Nürnberg (Beleg multiple)",
       "tor": "kraftstoffRepository.einreichen",
-      "torOrt": "src/modules/kraftstoff/repository.js:2325",
+      "torOrt": "src/modules/kraftstoff/repository.js:2349",
       "knopf": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:793 « ⛽ Anfrage senden » (étape ⑤ du stepper, onglet Anträge ⛽ Kraftstoff)",
       "eingabe": {
         "nr": 23,
@@ -2589,7 +2589,7 @@
       "prosa": "Kraftstoff-Anfrage nr 29 pour M13, VT2609-B04 Saarbrücken · véhicule TÜV expiré → refus",
       "text": "M13 tente la Kraftstoff-Anfrage nr 29 pour VT2609-B04 Saarbrücken : le véhicule a son TÜV expiré, la porte refuse",
       "tor": "kraftstoffRepository.einreichen",
-      "torOrt": "src/modules/kraftstoff/repository.js:2325",
+      "torOrt": "src/modules/kraftstoff/repository.js:2349",
       "knopf": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:793 « ⛽ Anfrage senden » (étape ⑤ du stepper, onglet Anträge ⛽ Kraftstoff)",
       "eingabe": {
         "nr": 29,
@@ -2870,7 +2870,7 @@
       "prosa": "Beleg nr 7 contrôlé : 350 €",
       "text": "Le Kraftstoff contrôle le Tankbeleg de l'Anfrage nr 7 (M06) : 350 €",
       "tor": "kraftstoffRepository.belegPruefen",
-      "torOrt": "src/modules/kraftstoff/repository.js:2510",
+      "torOrt": "src/modules/kraftstoff/repository.js:2534",
       "knopf": "src/modules/kraftstoff/components/LeitstandBelege.jsx:161 « ✓ Eingabe behalten »",
       "eingabe": {
         "nr": 7,
@@ -3011,7 +3011,7 @@
       "prosa": "Beleg nr 11 contrôlé : 400 €",
       "text": "Le Kraftstoff contrôle le Tankbeleg de l'Anfrage nr 11 (M08) : 400 €",
       "tor": "kraftstoffRepository.belegPruefen",
-      "torOrt": "src/modules/kraftstoff/repository.js:2510",
+      "torOrt": "src/modules/kraftstoff/repository.js:2534",
       "knopf": "src/modules/kraftstoff/components/LeitstandBelege.jsx:161 « ✓ Eingabe behalten »",
       "eingabe": {
         "nr": 11,
@@ -3165,7 +3165,7 @@
       "prosa": "Schulung de M09 enregistrée (8 h)",
       "text": "La Verwaltung enregistre la Schulung de M09 (Mehmet Yıldız), 8 h, le 03.12",
       "tor": "verwaltungRepository.schulungSpeichern",
-      "torOrt": "src/modules/verwaltung/repository.js:3074",
+      "torOrt": "src/modules/verwaltung/repository.js:3119",
       "knopf": "src/modules/verwaltung/components/VerwaltungBereich.jsx:1326 « ＋ Schulung »",
       "eingabe": {
         "maId": "m09",
@@ -3385,7 +3385,7 @@
       "prosa": "Lohnabzug proposé pour M02 : 30 € ; le Lohn confirme",
       "text": "Le Kraftstoff propose de retenir 30 € sur le salaire de M02 (dette de carburant)",
       "tor": "kraftstoffRepository.lohnabzugVorschlagen",
-      "torOrt": "src/modules/kraftstoff/repository.js:2541",
+      "torOrt": "src/modules/kraftstoff/repository.js:2565",
       "knopf": "src/modules/kraftstoff/components/LeitstandBelege.jsx:530 « 💶 Vom Lohn abziehen »",
       "eingabe": {
         "maId": "m02",
@@ -3506,7 +3506,7 @@
       "prosa": "Anfrage nr 19 libérée : 200 €",
       "text": "Le Kraftstoff libère l'Anfrage nr 19 de M01 : 200 €",
       "tor": "kraftstoffRepository.annehmen",
-      "torOrt": "src/modules/kraftstoff/repository.js:2480",
+      "torOrt": "src/modules/kraftstoff/repository.js:2504",
       "knopf": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx:421 « ✓ Annehmen » (Bearbeitungs-Notiz et montant)",
       "eingabe": {
         "nr": 19,
@@ -3586,7 +3586,7 @@
       "prosa": "Anfrage nr 22 libérée : 250 €",
       "text": "Le Kraftstoff libère l'Anfrage nr 22 de M07 : 250 €",
       "tor": "kraftstoffRepository.annehmen",
-      "torOrt": "src/modules/kraftstoff/repository.js:2480",
+      "torOrt": "src/modules/kraftstoff/repository.js:2504",
       "knopf": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx:421 « ✓ Annehmen » (Bearbeitungs-Notiz et montant)",
       "eingabe": {
         "nr": 22,
@@ -3666,7 +3666,7 @@
       "prosa": "Anfrage nr 23 libérée : 250 €",
       "text": "Le Kraftstoff libère l'Anfrage nr 23 de M07 : 250 €",
       "tor": "kraftstoffRepository.annehmen",
-      "torOrt": "src/modules/kraftstoff/repository.js:2480",
+      "torOrt": "src/modules/kraftstoff/repository.js:2504",
       "knopf": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx:421 « ✓ Annehmen » (Bearbeitungs-Notiz et montant)",
       "eingabe": {
         "nr": 23,
@@ -3746,7 +3746,7 @@
       "prosa": "Lohnabzug proposé pour M02 : 30 € ; le Lohn confirme",
       "text": "Le Lohn confirme la retenue Kraftstoff de 30 € pour M02, au mois où le Kraftstoff l'a proposée",
       "tor": "kraftstoffRepository.lohnabzugBestaetigen",
-      "torOrt": "src/modules/kraftstoff/repository.js:2542",
+      "torOrt": "src/modules/kraftstoff/repository.js:2566",
       "knopf": "src/modules/lohn/components/LohnabzuegeTab.jsx:140 « 💶 Abzug bestätigen »",
       "eingabe": {
         "maId": "m02",
@@ -3825,7 +3825,7 @@
       "prosa": "Beleg nr 26 contrôlé : 300 €",
       "text": "Le Kraftstoff contrôle le Tankbeleg de l'Anfrage nr 26 (M04) : 300 €",
       "tor": "kraftstoffRepository.belegPruefen",
-      "torOrt": "src/modules/kraftstoff/repository.js:2510",
+      "torOrt": "src/modules/kraftstoff/repository.js:2534",
       "knopf": "src/modules/kraftstoff/components/LeitstandBelege.jsx:161 « ✓ Eingabe behalten »",
       "eingabe": {
         "nr": 26,

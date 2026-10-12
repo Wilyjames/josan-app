@@ -5643,7 +5643,7 @@
       "prosa": "COMPTES · la Verwaltung INVITE un Mitarbeiter, et elle seule : `list`, `invite` et `reinvite` lui sont ouverts, `setRole`, `resetPassword`, `setActive` et `delete` lui sont REFUSÉS avec leur motif ; après un envoi groupé qui atteint la limite d'Auth, l'invitation redevient disponible au lieu de disparaître, et un bouton invite d'un coup tous les invitables. Si la fonction serveur admin-accounts n'est pas en ligne sur le staging (clause 409), le geste sort BLOCKED en la nommant",
       "text": "La Verwaltung invite M09, et elle seule",
       "tor": "verwaltungRepository.mitarbeiterEntfernt",
-      "torOrt": "src/modules/verwaltung/repository.js:3048",
+      "torOrt": "src/modules/verwaltung/repository.js:3093",
       "eingabe": {
         "action": "invite",
         "maId": "m09"
