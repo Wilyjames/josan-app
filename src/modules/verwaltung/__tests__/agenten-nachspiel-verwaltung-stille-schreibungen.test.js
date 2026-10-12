@@ -88,7 +88,12 @@ describe("REJEU n°158 · verwaltung — la SAISINE de l'Einsatzleitung se dit",
 
 describe("REJEU n°158 · verwaltung — les autres noms de la dette, mesurés", () => {
   it("funktionenSetzen et psaBestellungLoeschen tracent (le détecteur de texte se trompait)", async () => {
-    const f = await gespielt(() => verwaltungRepository.funktionenSetzen("ma-1", ["fahrer"], "Wilfrid"));
+    // 12.10.2026 · n°473 — « fahrer » ne désigne aucune fonction du catalogue,
+    // et la porte le refuse depuis que c'est ELLE qui garde le catalogue (la
+    // liste part au miroir SQL, qui ne sait comparer que des codes). Le sujet
+    // de ce cas ne change pas d'un pouce : une écriture de la Zuordnung laisse
+    // une ligne au Verlauf. Elle se mesure donc sur une vraie fonction.
+    const f = await gespielt(() => verwaltungRepository.funktionenSetzen("ma-1", ["150 SA"], "Wilfrid"));
     expect(f.neu.length, "verwaltung.funktionenSetzen a écrit sans rien dire").toBeGreaterThan(0);
 
     const b = await verwaltungRepository.psaBestellungSpeichern(

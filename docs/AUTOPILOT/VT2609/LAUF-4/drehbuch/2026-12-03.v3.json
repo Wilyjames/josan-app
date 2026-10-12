@@ -3187,7 +3187,7 @@
       "prosa": "Schulung de M09 enregistrée (8 h)",
       "text": "La Verwaltung enregistre la Schulung de M09 (Mehmet Yıldız), 8 h, le 03.12",
       "tor": "verwaltungRepository.schulungSpeichern",
-      "torOrt": "src/modules/verwaltung/repository.js:3078",
+      "torOrt": "src/modules/verwaltung/repository.js:3119",
       "knopf": "src/modules/verwaltung/components/VerwaltungBereich.jsx:1326 « ＋ Schulung »",
       "eingabe": {
         "maId": "m09",

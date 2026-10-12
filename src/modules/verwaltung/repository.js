@@ -33,6 +33,10 @@ import { logEreignis, verlaufAkteur } from "../../lib/verlauf.js";
 // ajouter une fonction au Nachweis ajoutera son Schein (sauf si la table des
 // fusions la fait couvrir par le Schein d'une autre, comme SA W par SA).
 import { FUNKTIONS_KATALOG, FRUEHERE_KUERZEL, funktionsKuerzel, funktionsLabel } from "../../lib/funktionen.js";
+// n°473 : la MEME garde du catalogue que `funktionenBestaetigen` et que
+// l ecran de la Zuordnung — une fonction ecrite ici part au miroir SQL,
+// qui ne connait pas les anciennes graphies (voir le banc n°473).
+import { normCodes } from "../../lib/funktionsliste.js";
 // 05.09.2026 · S23 — la Schulung ne sonnait nulle part. Le payload vit dans
 // `notifications/ereignisse.js` (l'endroit des payloads de la maison), pas
 // ici : la Verwaltung décide, la cloche formule. (`notificationsRepository`
@@ -535,10 +539,29 @@ const kv = {
     // sur WARNUNG_STANDARD : une échéance sans alerte serait un piège.
     const warnungTage = warnungTageParsen(
       gereinigt.warnungTage != null ? gereinigt.warnungTage : typ.warnungTage);
+    // n°473 : les graphies que le catalogue ne reconnaît pas, mesurées AVANT
+    // la normalisation — une par une, pour pouvoir les nommer.
+    const verworfen = (Array.isArray(typ.voraussetzungFuerFunktionen) ? typ.voraussetzungFuerFunktionen : [])
+      .filter((x) => !normCodes([x]).length);
     const felder = {
       name: clean(gereinigt.name),
       kategorie: gereinigt.kategorie,
-      voraussetzungFuerFunktionen: Array.isArray(typ.voraussetzungFuerFunktionen) ? typ.voraussetzungFuerFunktionen : [],
+      // n°473 (12.10.2026, constat VT2609 n°56) — LA LISTE PART AU MIROIR,
+      // ELLE SORT DONC D'ICI DANS L'ÉCRITURE DU CATALOGUE. Le miroir SQL
+      // (`funktions_code`, migration 20260911100000) compare par le code à
+      // trois chiffres en tête et NE connaît PAS les anciennes graphies : son
+      // commentaire dit en toutes lettres qu'il compte sur l'application pour
+      // les avoir réécrites avant l'envoi. Ce champ était écrit BRUT : un
+      // « HIBA » saisi ici restait « HIBA » au miroir, que le serveur ne
+      // rapprochait d'aucune fonction, pendant que l'application le lisait
+      // « 375 HIB ». `normCodes` ramène chaque graphie sur son libellé de
+      // catalogue, sans doublon et triée par numéro.
+      //
+      // Rien n'est REFUSÉ ici, et c'est délibéré : un type déjà enregistré
+      // dont une ligne ne désigne plus aucune fonction serait condamné (le
+      // piège du 21.08 sur `kategorie`, juste au-dessus). Ce qui tombe est
+      // donc NOMMÉ au Verlauf (`funktionenVerworfen`) plutôt que tu.
+      voraussetzungFuerFunktionen: normCodes(typ.voraussetzungFuerFunktionen),
       // n°75 : PFLICHT = exigé de tout le monde — un Pflicht-Dokument
       // manquant/abgelaufen bloque le Mitarbeiter pour TOUTES les fonctions.
       //
@@ -583,7 +606,9 @@ const kv = {
       nachher: pflichtGeaendert ? (neu.pflicht ? "Pflicht" : "optional")
         : stufenGeaendert ? stufenNeu + " Tage" : neu.name,
       details: { name: neu.name, kategorie: neu.kategorie, pflicht: !!neu.pflicht,
-        funktionen: neu.voraussetzungFuerFunktionen, warnungTage: neu.warnungTage },
+        funktionen: neu.voraussetzungFuerFunktionen, warnungTage: neu.warnungTage,
+        // n°473 : ce que le catalogue n'a pas reconnu, dit au lieu d'être tu.
+        ...(verworfen.length ? { funktionenVerworfen: verworfen } : {}) },
     });
     return neu;
   },
@@ -2635,7 +2660,19 @@ const kv = {
     if (!maId) throw new Error("Mitarbeiter wählen");
     const S = norm(await sGet(VERWALTUNG_KEY, null));
     const alt = Array.isArray(S.maFunktionen[maId]) ? S.maFunktionen[maId] : [];
-    const neu = Array.isArray(funktionen) ? funktionen : [];
+    // n°473 (constat VT2609 n°56) — LA ZUORDNUNG PART AU MIROIR, ELLE SE
+    // NORMALISE DONC ICI. `normCodes` ramène « HIBA » sur « 375 HIB », la
+    // seule écriture que `funktions_code` du serveur sait rapprocher. Les deux
+    // appelants d'aujourd'hui (l'écran de la Verwaltung, `funktionenBestaetigen`)
+    // normalisent déjà : pour eux rien ne change, et la garde cesse d'être une
+    // convention entre appelants pour devenir celle de la porte.
+    //
+    // Refuser une liste dont RIEN ne survit est le mot de `funktionenBestaetigen`
+    // (Wortlaut 04.08, « pas de fonction sans code ») ; une liste VIDE reste un
+    // geste légitime, c'est ainsi qu'on déclasse un homme.
+    const roh = Array.isArray(funktionen) ? funktionen : [];
+    const neu = normCodes(roh);
+    if (roh.length && !neu.length) throw new Error("Keine dieser Funktionen steht im Katalog");
     // 17.09.2026 (Gate Sweep ⑦) — reposer la MÊME liste n'est pas une
     // décision : ni écriture, ni ligne de Verlauf (et `planbar` ne bouge pas).
     if (alt.length === neu.length && alt.every((f, i) => f === neu[i])) return neu;
@@ -2653,7 +2690,11 @@ const kv = {
       ref: { mitarbeiterId: maId },
       vorher: alt.join(", ") || "—", nachher: neu.join(", ") || "—",
       details: { mitarbeiterId: maId, vorher: alt, nachher: neu } });
-    return funktionen;
+    // n°473 : ce qui est RENDU est ce qui est ÉCRIT. `return funktionen`
+    // rendait la liste reçue, donc l'appelant qui relisait son propre retour
+    // (la cascade de `funktionenBestaetigen`, la cloche) pouvait parler d'une
+    // graphie que le magasin n'a pas gardée.
+    return neu;
   },
 
   // ---------- PSA & Kleidung : stock EPI ----------
