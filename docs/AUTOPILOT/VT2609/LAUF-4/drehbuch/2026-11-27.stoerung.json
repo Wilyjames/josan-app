@@ -108,7 +108,8 @@
         "spielbar": true
       },
       "ecran": {
-        "spielbar": true
+        "spielbar": false,
+        "motif": "les champs de la fiche d un Mitarbeiter en Stammdaten ne portent aucune ancre (les seules ancres stammdaten.* sont la recherche et les combinaisons de fonctions)"
       },
       "stoerung": {
         "id": "S02",
