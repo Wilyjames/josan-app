@@ -13,7 +13,7 @@
 // ============================================================
 import {
   gruen, rot, ohne, paar, kvLesen, kvDa, wochen, stammdaten, verlaufEintraege,
-  glocken, schliessIntervalle, imIntervall, zeitraumBeruehrt, messungenNachFakt,
+  glocken, glockenDateiDa, schliessIntervalle, imIntervall, zeitraumBeruehrt, messungenNachFakt,
   monatVon, tagVon, istObjekt,
 } from "./welt.mjs";
 import { mitDurchfuehrung } from "./gesetze.mjs";
@@ -164,6 +164,43 @@ export function BESTAETIGUNG_FINGERPRINT(welt, G) {
   }
   if (!geprueft) return ohne("keine bestätigte Schicht mit Unterschrift");
   return paare.length ? rot(paare, geprueft) : gruen(geprueft);
+}
+
+// ============================================================
+//  ③ bis BESTAETIGUNG-HAT-SUBJEKT
+// ============================================================
+export function BESTAETIGUNG_HAT_SUBJEKT(welt) {
+  if (!kvDa(welt, "state:conf2")) return ohne("`state:conf2` fehlt in der Welt");
+  const C2 = kvLesen(welt, "state:conf2", {}) || {};
+  const zeilen = Object.keys(C2);
+  if (!zeilen.length) return ohne("keine Bestätigungszeile in der Welt");
+  const bekannteWochen = new Set(wochen(welt).map((x) => x.tag));
+  const paare = [];
+  for (const k of zeilen) {
+    const rec = C2[k];
+    if (!istObjekt(rec)) continue;
+    // Die Zeile heisst `<wochenTag>_<namensSchluessel>` (bestaetigung/logic.js
+    // Z. 56). Beide Teile müssen da sein: ohne sie findet `statusFuer` die
+    // Zeile nie wieder, und sie liegt stumm im Magazin.
+    const i = k.indexOf("_");
+    const wocheTeil = i < 0 ? k : k.slice(0, i);
+    const nameTeil = i < 0 ? "" : k.slice(i + 1);
+    const fehlt = [];
+    if (!wocheTeil || wocheTeil === "undefined" || wocheTeil === "null") fehlt.push("Woche");
+    if (!clean(nameTeil)) fehlt.push("Mensch");
+    if (fehlt.length) {
+      paare.push(paar(`Bestätigungszeile ohne ${fehlt.join(" und ohne ")}`,
+        "state:conf2[…]", k,
+        "verlangt", "<wochenTag>_<namensSchluessel>",
+        { ts: rec.ts || null, schichten: Object.keys(rec.schichten || {}).length }));
+      continue;
+    }
+    // Eine Zeile, deren Woche die Welt nicht trägt, ist nicht automatisch
+    // falsch (eine alte Woche kann aus dem Monde gefallen sein) : sie wird
+    // nur gezählt, nicht angeklagt.
+    if (bekannteWochen.size && !bekannteWochen.has(wocheTeil)) continue;
+  }
+  return paare.length ? rot(paare, zeilen.length) : gruen(zeilen.length);
 }
 
 // ============================================================
@@ -655,7 +692,7 @@ export function KEIN_AKT_OHNE_SPUR(welt, G) {
 // ============================================================
 export function ENTSCHEID_HAT_GLOCKE(welt) {
   if (!kvDa(welt, "state:sonstige_antraege")) return ohne("`state:sonstige_antraege` fehlt in der Welt");
-  if (!kvDa(welt, "state:notifv2")) return ohne("`state:notifv2` fehlt in der Welt");
+  if (!glockenDateiDa(welt)) return ohne("die Welt trägt keine Glocken-Datei (weder `state:notifv2` noch `meldungen`)");
   const S = kvLesen(welt, "state:sonstige_antraege", {}) || {};
   const entschieden = (Array.isArray(S.antraege) ? S.antraege : [])
     .filter((a) => istObjekt(a) && (a.status === "genehmigt" || a.status === "abgelehnt") && a.mitarbeiterId);
@@ -684,7 +721,7 @@ export function ENTSCHEID_HAT_GLOCKE(welt) {
 //  ⑮ GLOCKE-HAT-EMPFAENGER
 // ============================================================
 export function GLOCKE_HAT_EMPFAENGER(welt, G) {
-  if (!kvDa(welt, "state:notifv2")) return ohne("`state:notifv2` fehlt in der Welt");
+  if (!glockenDateiDa(welt)) return ohne("die Welt trägt keine Glocken-Datei (weder `state:notifv2` noch `meldungen`)");
   const meldungen = glocken(welt).map((n) => ({ id: n.id, an: n.an }));
   if (!meldungen.length) return ohne("keine Glocke gestellt");
   const sd = stammdaten(welt);
@@ -693,7 +730,12 @@ export function GLOCKE_HAT_EMPFAENGER(welt, G) {
   const gueltigeZiele = [
     ...sd.mitarbeiter.filter(istObjekt).map((m) => "ma:" + m.id),
     ...Object.keys(DISPO_ALLOW).map((r) => "dispo:" + r),
-    "dispo", // le tronc commun, que `wirdGeliefert` route lui-même
+    "dispo",  // le tronc commun, que `wirdGeliefert` route lui-même
+    "ma:*",   // la diffusion à TOUS les Mitarbeiter : l'app la route
+              // (notifications/logic.js l. 137, `n.an === "ma:*"`). Elle
+              // manquait ici, et sept cloches du monde du banc passaient pour
+              // sans adresse le 12.10 — la liste des adresses valides se lit
+              // chez celui qui livre, pas de mémoire.
   ];
   const d = G.diagnose({ meldungen, gueltigeZiele });
   const befund = d.befunde.find((b) => b.pruefung === "meldungen_ohne_empfaenger");
@@ -806,6 +848,7 @@ export const PRUEFER = Object.freeze({
   "IST-SPANNE-GLEICH": IST_SPANNE_GLEICH,
   "IST-HAT-QUELLE": IST_HAT_QUELLE,
   "BESTAETIGUNG-FINGERPRINT": BESTAETIGUNG_FINGERPRINT,
+  "BESTAETIGUNG-HAT-SUBJEKT": BESTAETIGUNG_HAT_SUBJEKT,
   "DAUER-EINE-AUTORITAET": DAUER_EINE_AUTORITAET,
   "GESCHLOSSENER-MONAT-KEINE-SCHRIFT": GESCHLOSSENER_MONAT_KEINE_SCHRIFT,
   "KASKADE-NICHT-HALB": KASKADE_NICHT_HALB,

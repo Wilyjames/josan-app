@@ -130,10 +130,51 @@ export function verlaufEintraege(welt) {
   return out;
 }
 
-/** Les cloches posées (`state:notifv2`). */
+/** Les cloches posées. Deux porteurs, et c'est voulu : le sidecar
+ *  `state:notifv2` quand le monde vient du KV, et `welt.meldungen` quand il
+ *  vient de l'instantané du banc — là, le joueur garde la file des cloches à
+ *  côté du MEM (`zustand.meldungen`, mesuré le 12.10 sur
+ *  SCHNAPPSCHUSS-BANC-2026-11-26.json : 75 cloches, et aucune dans le KV). */
 export function glocken(welt) {
   const v = kvLesen(welt, "state:notifv2", null);
-  return Array.isArray(v) ? v.filter(istObjekt) : [];
+  const ausKv = Array.isArray(v) ? v.filter(istObjekt) : [];
+  const ausWelt = welt && Array.isArray(welt.meldungen) ? welt.meldungen.filter(istObjekt) : [];
+  return [...ausKv, ...ausWelt];
+}
+
+/** LA FILE DES CLOCHES EXISTE-T-ELLE DANS CE MONDE ? La question porte sur la
+ *  MATIÈRE, pas sur un porteur nommé : mesuré le 12.10, le monde du banc tient
+ *  ses 75 cloches hors du KV, et une garde qui n'interrogeait que
+ *  `state:notifv2` se taisait devant elles — une garde qui surveille un nom se
+ *  contourne. Si la file manque, on ne peut pas conclure qu'une cloche
+ *  précise est absente ; si elle est là, une cloche qui manque manque. */
+export function glockenDateiDa(welt) {
+  return kvDa(welt, "state:notifv2") || (welt && Array.isArray(welt.meldungen));
+}
+
+/** Le monde, tiré de l'instantané que le joueur du banc écrit (lot K2).
+ *
+ *  Mesuré le 12.10 sur `SCHNAPPSCHUSS-BANC-2026-11-26.json` : `zustand.mem`
+ *  EST déjà la table clef -> valeur que ce moteur attend, avec les clefs
+ *  nommées comme `sGet` les lit. Il n'y a donc rien à convertir — seulement à
+ *  dire où sont les trois choses :
+ *   · `zustand.mem`        -> `kv`
+ *   · `zustand.meldungen`  -> `meldungen` (la file des cloches, hors du KV)
+ *   · `erzeugt`            -> `uhr` (l'heure POSÉE du soir, pas celle de la machine)
+ *
+ *  `messungen` ne vient pas de l'instantané : le joueur les relève chez les
+ *  lecteurs et les passe à part. */
+export function weltAusSchnappschuss(snap, { messungen = null, tabellen = null } = {}) {
+  if (!istObjekt(snap)) return null;
+  const z = istObjekt(snap.zustand) ? snap.zustand : {};
+  return {
+    tag: tagVon(snap.tag),
+    uhr: snap.erzeugt || snap.uhr || "",
+    kv: istObjekt(z.mem) ? z.mem : {},
+    ...(Array.isArray(z.meldungen) ? { meldungen: z.meldungen } : {}),
+    ...(messungen ? { messungen } : {}),
+    ...(tabellen ? { tabellen } : {}),
+  };
 }
 
 /** Les intervalles PENDANT lesquels un mois était fermé, reconstruits depuis

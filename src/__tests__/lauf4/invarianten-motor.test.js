@@ -14,8 +14,10 @@
 // ============================================================
 import { describe, it, expect, vi, afterEach } from "vitest";
 import { invariantenPruefen } from "../../../scripts/v10/lauf4/invarianten/index.mjs";
-import { beispielWelt, beispielOrte, TAG, WOCHE_TAG }
+import { beispielWelt, beispielWeltMitTabellen, beispielOrte, TAG, WOCHE_TAG }
   from "../../../scripts/v10/lauf4/invarianten/beispielwelt.mjs";
+import { weltAusSchnappschuss } from "../../../scripts/v10/lauf4/invarianten/welt.mjs";
+import { existsSync, readFileSync } from "node:fs";
 import { weekToRows } from "../../data/repositories/planung.js";
 
 const ORTE = beispielOrte();
@@ -51,6 +53,14 @@ describe("LAUF 4 · le monde juste, et ce que le moteur promet", () => {
     expect(b.blockierend).toEqual([]);
   });
 
+  it("avec la règle des tables injectée, PLUS AUCUN invariant ne reste muet", () => {
+    const w = beispielWeltMitTabellen(weekToRows);
+    const b = invariantenPruefen(w, { gesetze: { weekToRows } });
+    expect(b.rot, b.text).toEqual([]);
+    expect(b.zusammen.ohne_gegenstand, JSON.stringify(b.ergebnisse.filter((r) => r.urteil === "ohne_gegenstand").map((r) => r.id))).toBe(0);
+    expect(b.zusammen.gruen).toBe(20);
+  });
+
   it("le moteur ne touche pas le monde qu'on lui donne", () => {
     const w = beispielWelt();
     const vorher = JSON.stringify(w);
@@ -76,7 +86,7 @@ describe("LAUF 4 · le monde juste, et ce que le moteur promet", () => {
     const b = invariantenPruefen({ tag: TAG, uhr: `${TAG}T20:00:00.000Z`, kv: {} });
     expect(b.zusammen.gruen).toBe(0);
     expect(b.zusammen.rot).toBe(0);
-    expect(b.zusammen.ohne_gegenstand).toBe(19);
+    expect(b.zusammen.ohne_gegenstand).toBe(20);
     for (const r of b.ergebnisse) expect(String(r.grund || "").length, r.id).toBeGreaterThan(5);
   });
 
@@ -366,6 +376,66 @@ describe("LAUF 4 · le plan lui-même", () => {
     const r = urteil(w, "PLAN-KV-UND-TABELLEN-GLEICH");
     expect(r.urteil).toBe("ohne_gegenstand");
     expect(r.grund).toMatch(/weekToRows/);
+  });
+});
+
+describe("LAUF 4 · la confirmation a un sujet", () => {
+  it("BESTAETIGUNG-HAT-SUBJEKT : la ligne `undefined_` du monde du banc", () => {
+    const w = mit((welt, kv) => {
+      // Exactement ce que le banc du 26.11 porte : wKey(undefined, undefined).
+      kv["state:conf2"]["undefined_"] = { ts: `${TAG}T17:10:00.000Z`, schichten: {},
+        gedeckt: { am: `${TAG}T17:10:00.000Z`, schluessel: [] } };
+    });
+    rotMit(w, "BESTAETIGUNG-HAT-SUBJEKT", "undefined_", "<wochenTag>_<namensSchluessel>");
+  });
+
+  it("BESTAETIGUNG-HAT-SUBJEKT : une ligne sans personne", () => {
+    const w = mit((welt, kv) => { kv["state:conf2"][`${WOCHE_TAG}_`] = { ts: `${TAG}T17:10:00.000Z`, schichten: {} }; });
+    rotMit(w, "BESTAETIGUNG-HAT-SUBJEKT", `${WOCHE_TAG}_`, "<wochenTag>_<namensSchluessel>");
+  });
+});
+
+describe("LAUF 4 · les cloches, où qu'elles vivent", () => {
+  it("une file de cloches HORS du KV est jugée, pas ignorée", () => {
+    // Le monde du banc tient ses cloches dans `zustand.meldungen` : une garde
+    // qui n'interrogeait que `state:notifv2` se taisait devant elles.
+    const w = beispielWelt();
+    w.meldungen = [...w.kv["state:notifv2"], { id: "x9", an: "" }];
+    delete w.kv["state:notifv2"];
+    rotMit(w, "GLOCKE-HAT-EMPFAENGER", "x9", "dispo:*");
+  });
+
+  it("`ma:*` est une adresse que l'app livre — elle ne compte pas pour manquante", () => {
+    const w = mit((welt, kv) => {
+      kv["state:notifv2"].push({ id: "mn01", an: "ma:*", typ: "schicht_zuweisung",
+        titel: "Neue Schicht zugewiesen" });
+    });
+    expect(urteil(w, "GLOCKE-HAT-EMPFAENGER").urteil).toBe("gruen");
+  });
+});
+
+describe("LAUF 4 · le monde que le joueur écrit vraiment", () => {
+  const PFAD = "docs/AUTOPILOT/VT2609/LAUF-4/SCHNAPPSCHUSS-BANC-2026-11-26.json";
+
+  it("l'instantané du banc se lit SANS conversion, et le moteur le juge", () => {
+    if (!existsSync(PFAD)) { expect(true).toBe(true); return; } // le lot K2 ne l'a pas encore posé
+    const snap = JSON.parse(readFileSync(PFAD, "utf8"));
+    const w = weltAusSchnappschuss(snap);
+    expect(w.tag).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+    expect(w.uhr).toBeTruthy();
+    expect(Object.keys(w.kv).length).toBeGreaterThan(5);
+    const vorher = JSON.stringify(w);
+    const b = invariantenPruefen(w);
+    // Aucun verdict figé ici : ce monde change à chaque tour du joueur. Ce que
+    // ce banc garde, c'est que le moteur le LIT — vingt verdicts valides, pas
+    // une panne, et le monde intact.
+    expect(b.weltFehler).toEqual([]);
+    expect(b.ergebnisse.length).toBe(20);
+    for (const r of b.ergebnisse) {
+      expect(["gruen", "rot", "ohne_gegenstand"]).toContain(r.urteil);
+      if (r.urteil === "ohne_gegenstand") expect(String(r.grund || "")).not.toMatch(/gescheitert/);
+    }
+    expect(JSON.stringify(w)).toBe(vorher);
   });
 });
 

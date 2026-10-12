@@ -189,6 +189,28 @@ export function beispielWelt() {
   };
 }
 
+/** LE MONDE JUSTE, AVEC SES TABLES — la réponse au seul invariant qui restait
+ *  muet dans l'exemple (`PLAN-KV-UND-TABELLEN-GLEICH`).
+ *
+ *  Il reste muet par CONSTRUCTION quand le monde vient de MEM : il n'y a pas
+ *  de tables à comparer, et c'est la vérité du banc, pas un trou. Dès qu'on
+ *  dispose de la règle de l'app (`weekToRows`, qu'on injecte parce que son
+ *  module tire le stockage), les tables se sèment AVEC elle — jamais à la
+ *  main, sinon l'exemple garderait un chiffre périmé le jour où la règle
+ *  change — et les vingt invariants sont alors tous mesurés.
+ *
+ *  @param {function} weekToRows  la règle de l'app (data/repositories/planung.js) */
+export function beispielWeltMitTabellen(weekToRows) {
+  const welt = beispielWelt();
+  if (typeof weekToRows !== "function") return welt;
+  const rows = weekToRows(welt.kv[`plan:week:${WOCHE_TAG}`]);
+  welt.tabellen = {
+    schichten: (rows && Array.isArray(rows.schichten) ? rows.schichten : []).map((x) => ({ ...x })),
+    baustellen: (rows && Array.isArray(rows.baustellen) ? rows.baustellen : []).map((x) => ({ ...x })),
+  };
+  return welt;
+}
+
 /** Les coordonnées du monde d'exemple, pour que les bancs n'aient pas à les
  *  recalculer : l'id de la case d'Einsatz et les deux clefs de la
  *  confirmation. */

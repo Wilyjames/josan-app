@@ -24,10 +24,10 @@ const SCHWEREN = ["blockierend", "befund"];
 const zeilenZahl = (datei) => readFileSync(datei, "utf8").split(/\r?\n/).length;
 
 describe("LAUF 4 · le registre des invariants", () => {
-  it("se lit, et porte dix-neuf invariants nommés une seule fois", () => {
+  it("se lit, et porte vingt invariants nommés une seule fois", () => {
     expect(existsSync(REGISTER_PFAD)).toBe(true);
     expect(Array.isArray(REG.invarianten)).toBe(true);
-    expect(REG.invarianten.length).toBe(19);
+    expect(REG.invarianten.length).toBe(20);
     const ids = REG.invarianten.map((i) => i.id);
     expect(new Set(ids).size).toBe(ids.length);
     for (const id of ids) expect(id).toMatch(/^[A-Z0-9]+(-[A-Z0-9]+)*$/);

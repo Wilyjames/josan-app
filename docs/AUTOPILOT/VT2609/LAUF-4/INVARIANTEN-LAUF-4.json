@@ -23,7 +23,8 @@
       "uhr": "ISO — die gestellte Uhr des Abends (der Motor fragt nie die echte Zeit)",
       "kv": "Objekt Schluessel -> Wert, die Schluessel OHNE Praefix `kv:`, genau wie `sGet` sie liest (z. B. `state:ist`, `plan:week:48-26`, `app:stammdaten`)",
       "tabellen": "optional — die Zeilen des Loses 532 ({ schichten, schicht_zeilen, plan_wochen, plan_bloecke, ... }); fehlt sie, sagt der Tabellen-Invariant `ohne_gegenstand`",
-      "messungen": "optional — Liste [{ fakt, wert, quelle: { modul, leser, datei, zeile } }], die Werte, die der Spieler bei den Lesern abgelesen hat; zwei Messungen desselben `fakt` mit verschiedenem `wert` sind ein Widerspruch"
+      "messungen": "optional — Liste [{ fakt, wert, quelle: { modul, leser, datei, zeile } }], die Werte, die der Spieler bei den Lesern abgelesen hat; zwei Messungen desselben `fakt` mit verschiedenem `wert` sind ein Widerspruch",
+      "meldungen": "optional — die Datei der Glocken, wenn sie neben dem KV lebt (`zustand.meldungen` des Bank-Schnappschusses); `glocken()` liest beide Traeger"
     },
     "kv_schluessel": [
       "plan:index",
@@ -45,7 +46,8 @@
       "state:eventlog_archiv_tag_<tag>",
       "state:notifv2",
       "state:durchfuehrung"
-    ]
+    ],
+    "adapter": "`weltAusSchnappschuss(snap)` (scripts/v10/lauf4/invarianten/welt.mjs) macht aus einem SCHNAPPSCHUSS-BANC-<tag>.json des Spielers (Los K2) ein Welt-Objekt: `zustand.mem` -> `kv`, `zustand.meldungen` -> `meldungen`, `erzeugt` -> `uhr`. Gemessen am 12.10: `zustand.mem` IST schon die Tabelle, die dieser Motor erwartet."
   },
   "invarianten": [
     {
@@ -188,6 +190,61 @@
       ],
       "schwere": "blockierend",
       "quelle": "Code: bestaetigung/repository.js 137-187; logic.js 159-209; lib/woche.js 79-121."
+    },
+    {
+      "id": "BESTAETIGUNG-HAT-SUBJEKT",
+      "familie": [
+        "IDENTITY",
+        "STATUS"
+      ],
+      "satz": "Jede Bestaetigungszeile nennt ihre Woche und ihren Menschen: eine Zeile `undefined_` findet kein Leser je wieder, und sie liegt stumm im Magazin.",
+      "module": [
+        "bestaetigung",
+        "planung",
+        "zeitbefund"
+      ],
+      "schreiber": [
+        {
+          "tor": "bestaetigungRepository.wocheBestaetigen",
+          "datei": "src/modules/bestaetigung/repository.js",
+          "zeile": 205,
+          "schreibt": "state:conf2[wKey(tag, name)] — und OHNE Wache: `tag` und `name` werden nicht geprueft (die Wache steht nur im Befehl, befehle.js Z. 201), so dass `wKey(undefined, undefined)` die Zeile `undefined_` schreibt"
+        },
+        {
+          "tor": "bestaetigungRepository.antwort",
+          "datei": "src/modules/bestaetigung/repository.js",
+          "zeile": 137,
+          "schreibt": "dieselbe Zeile, Schicht fuer Schicht; dieses Tor traegt seine Wachen im Magazin selbst (Z. 144)"
+        }
+      ],
+      "leser": [
+        {
+          "modul": "bestaetigung",
+          "was": "wKey — die Zeile wird ueber Woche und Namen wiedergefunden",
+          "datei": "src/modules/bestaetigung/logic.js",
+          "zeile": 56
+        },
+        {
+          "modul": "bestaetigung",
+          "was": "statusFuer / wochenStatus — sie suchen die Zeile ihrer Woche",
+          "datei": "src/modules/bestaetigung/logic.js",
+          "zeile": 210
+        },
+        {
+          "modul": "zeitbefund",
+          "was": "zb.versprechen — die Zusage im Zeitbefund des Tages",
+          "datei": "src/modules/zeitbefund/adapter.js",
+          "zeile": 166
+        }
+      ],
+      "pruefung": "Jede Zeile von `state:conf2` wird an ihrer Form gemessen: `<wochenTag>_<namensSchluessel>` (bestaetigung/logic.js Z. 56). Fehlt der Wochenteil oder heisst er `undefined`/`null`, oder fehlt der Namensteil, dann rot mit dem Paar (die Zeile, wie sie im Magazin steht, gegen die verlangte Form) samt `ts` und der Zahl ihrer Schichten. Eine Zeile, deren Woche die WELT nicht traegt, wird nur gezaehlt, nicht angeklagt: eine alte Woche darf aus dem Monde gefallen sein.",
+      "braucht": [
+        "state:conf2",
+        "plan:index",
+        "plan:week:<tag>"
+      ],
+      "schwere": "blockierend",
+      "quelle": "Code: bestaetigung/repository.js 205-230 (ohne Wache) gegen befehle.js 201 (die Wache, nur im Befehl) und repository.js 137-145 (das Nachbartor, das seine Wache IM Magazin traegt, wegen JOSAN-P1-023). Gemessen am 12.10 auf SCHNAPPSCHUSS-BANC-2026-11-26.json: `state:conf2` traegt genau EINE Zeile, und sie heisst `undefined_`."
     },
     {
       "id": "DAUER-EINE-AUTORITAET",
@@ -377,7 +434,7 @@
         {
           "woher": "docs/AUTOPILOT/VT2609/BEFUNDE.jsonl, 12.10.2026 (Los K7, von der Koordination geprueft)",
           "klasse": "A und C",
-          "satz": "Das Tor der Rechnungs-Zuordnung prueft nur den ANFANG des Leistungszeitraums (`rechnungMonatVerriegelt(zrVon)`, ln/rechnungRepository.js Z. 104 und 140), und die Serverfunktion `rechnung_zeitraum_zuordnen` prueft den Monat gar nicht.",
+          "satz": "Das Tor der Rechnungs-Zuordnung prueft nur den ANFANG des Leistungszeitraums (`rechnungMonatVerriegelt(zrVon)`, ln/rechnungRepository.js Z. 122 und 163 (nach n°465 vom 12.10, das die Wiederholungsfrage vor den Riegel gestellt hat)), und die Serverfunktion `rechnung_zeitraum_zuordnen` prueft den Monat gar nicht.",
           "folge": "Teil (c) dieser Pruefung wird am 07.12 rot werden, und das ist GEWOLLT: Wilfrid hat am 12.10 entschieden, den Befund nach dem LAUF 4 zu behandeln. Der Lauf soll ihn ZEIGEN. Kein Los flickt ihn unterwegs."
         }
       ]
@@ -794,8 +851,8 @@
         {
           "tor": "rechnungRepository.zeitraumZuordnen",
           "datei": "src/modules/ln/rechnungRepository.js",
-          "zeile": 137,
-          "schreibt": "denselben `nr`/`betrag` auf JEDEN Kasten des Zeitraums (Z. 153)"
+          "zeile": 149,
+          "schreibt": "denselben `nr`/`betrag` auf JEDEN Kasten des Zeitraums (Z. 169-171), und OHNE `zr_von`/`zr_bis`"
         }
       ],
       "leser": [
