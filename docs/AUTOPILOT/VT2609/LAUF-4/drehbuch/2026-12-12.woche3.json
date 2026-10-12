@@ -332,7 +332,21 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "L'Einsatzleitung ouvre le Kasten B08 de la semaine 14.12-20.12.26 pour préparer la semaine : sa présence se pose sur la semaine"
+   "text": "L'Einsatzleitung ouvre le Kasten B08 de la semaine 14.12-20.12.26 pour préparer la semaine : sa présence se pose sur la semaine",
+   "rezept": {
+    "familie": "praesenz",
+    "schirm": "plan",
+    "schritte": [
+     {
+      "klick": "plan-praesenz-tuer",
+      "nav": true
+     },
+     {
+      "klick": "plan-praesenz"
+     }
+    ],
+    "quelle": "App.jsx : « plan-praesenz-tuer » (:9654) ouvre la Dispo du plan, « plan-praesenz » porte la saisie"
+   }
   },
   {
    "id": "2026-12-12|einsatzleiter|wochenplan|KW51-B08#woche3",
