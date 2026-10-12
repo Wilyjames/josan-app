@@ -76,7 +76,7 @@ describe("le papierkorb Büro survit à CHACUNE des quatre écritures suivantes"
     const id = await jeterUneLigne("2026-08-05");
     const autre = await bueroRepository.eintragen({ maId: MA_ID, datum: "2026-08-06", stunden: 4, akteur: "Lohnbüro" });
     await bueroRepository.pruefen(autre.id, "Lohnbüro");
-    await bueroRepository.pruefungAufheben(autre.id, "Erreur de clic", "Lohnbüro");
+    await bueroRepository.pruefungAufheben(autre.id, "Erreur de clic", "Lohnbüro", "lohn");
     const rendue = await bueroRepository.wiederherstellen(id, "Lohnbüro");
     expect(rendue.id).toBe(id);
     expect(rendue.geloescht).toBe(false);
@@ -89,7 +89,7 @@ describe("le papierkorb Büro survit à CHACUNE des quatre écritures suivantes"
   it("une ligne déjà jetée ne se valide pas (pruefen) et ne se re-reprend pas (pruefungAufheben)", async () => {
     const id = await jeterUneLigne("2026-08-05");
     await expect(bueroRepository.pruefen(id, "Lohnbüro")).rejects.toThrow(/nicht gefunden/);
-    await expect(bueroRepository.pruefungAufheben(id, "motif", "Lohnbüro")).rejects.toThrow(/nicht gefunden/);
+    await expect(bueroRepository.pruefungAufheben(id, "motif", "Lohnbüro", "lohn")).rejects.toThrow(/nicht gefunden/);
   });
 
   it("monatPruefen ne valide pas une ligne jetée du même mois — elle reste à la corbeille", async () => {
