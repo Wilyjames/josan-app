@@ -66,10 +66,17 @@ const clefs = (tag) => [["bestaetigung", tag || "?"], ["unbestaetigt", tag || "?
  *  entièrement verte (c'est elle qui ouvre la porte de la paie), et
  *  combien de minutes comptent maintenant. Calculé ICI, une fois, et
  *  rendu — un écran qui le recalculerait ferait un second chiffre. */
-async function wochenWirkung(week, name) {
+async function wochenWirkung(week, name, { ohneProjektion = false } = {}) {
   if (!week || !name) return [];
   const d = await bestaetigungRepository.list(week.tag);
-  const map = wochenStatus(week, d.conf, d.conf2);
+  // 12.10.2026 — après un RETOUR ARRIÈRE, la marque v1 « semaine verte » que
+  // la décision avait fait poser est plus récente que les entrées remises en
+  // place : le last-write-wins la ferait gagner, et l'homme resterait vert.
+  // On juge donc la semaine sur le tri-état seul ; l'écran retire ou garde la
+  // marque selon ce verdict (`projiziere`, son unique écrivain).
+  const conf = ohneProjektion ? { ...d.conf } : d.conf;
+  if (ohneProjektion) delete conf[wKey(week.tag, name)];
+  const map = wochenStatus(week, conf, d.conf2);
   const gruen = legacyProjektion(week, name, map);
   const bilanz = wochenBilanz(week, map);
   return [
@@ -298,6 +305,42 @@ export const rueckmeldungValidieren = befehlDefinieren("rueckmeldungValidieren",
 
   verlauf: OHNE("écrit par le repository (whatsapp_rueckmeldung_validiert, avec les compteurs)"),
   meldungen: OHNE("la décision se lit dans le tri-état ; aucune cloche neuve à ce stade"),
+  invalidieren: ({ week }) => clefs(week && week.tag),
+});
+
+// ------------------------------------------------------------
+//  12.10.2026 — rueckmeldungZuruecknehmen : le chemin retour d'une décision
+//  de l'Einsatzleitung (Wilfrid : « le chemin retour doit pouvoir se faire »).
+//  Même domaine que valider : qui décide peut revenir sur sa décision.
+// ------------------------------------------------------------
+export const rueckmeldungZuruecknehmen = befehlDefinieren("rueckmeldungZuruecknehmen", {
+  bereich: "bestaetigung",
+  titel: "Entscheidung zurücknehmen",
+
+  rechte: ({ drole, schreibRechte = null }, rechte) => rechte.fehler("bestaetigung", drole, schreibRechte),
+  pruefen: ({ week, id }) => (!week || !id ? tt("Woche oder Rückmeldung fehlt") : null),
+
+  schreiben: ({ week, id, entschiedenVon }) =>
+    rueckRepository.zuruecknehmen({ id, week, entschiedenVon }),
+
+  // ④ ce que le retour a VRAIMENT remis, ce qu'il a laissé (une réponse plus
+  // récente existe), et la semaine après coup — le vert se recalcule ici.
+  auswirkungen: async ({ week }, res) => {
+    if (!res) return [];
+    const w = await wochenWirkung(week, res.rueck && res.rueck.name, { ohneProjektion: true });
+    return [
+      { was: "wiederhergestellt", anzahl: (res.wiederhergestellt || []).length,
+        text: `${(res.wiederhergestellt || []).length} Schicht(en) zurückgesetzt` },
+      ...((res.uebersprungen || []).length
+        ? [{ was: "uebersprungen", anzahl: res.uebersprungen.length,
+          text: `${res.uebersprungen.length} übersprungen — eine neuere Entscheidung gilt` }]
+        : []),
+      ...w,
+    ];
+  },
+
+  verlauf: OHNE("écrit par le repository (whatsapp_rueckmeldung_zurueckgenommen, avec les compteurs)"),
+  meldungen: OHNE("la décision reprise se lit dans le tri-état ; aucune cloche neuve"),
   invalidieren: ({ week }) => clefs(week && week.tag),
 });
 

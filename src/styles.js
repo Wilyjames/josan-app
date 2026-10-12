@@ -2488,7 +2488,7 @@ img,svg,canvas,video{max-width:100%;height:auto}
 .ub-rk-main{flex:1;min-width:250px;display:flex;flex-direction:column;gap:5px;font-size:var(--fs-md)}
 .ub-konflikt{background:${C.amberSoft};border:1px solid #EFD8BD;color:#7C4713;border-radius:10px;padding:7px 10px;font-size:var(--fs-xs);font-weight:700}
 .ub-hist{font-size:var(--fs-xs);color:var(--tx-muted);display:flex;flex-direction:column;gap:4px;padding:4px 2px}
-.ub-hist-i.verworfen{opacity:.7}
+.ub-hist-i.verworfen,.ub-hist-i.zurueckgenommen{opacity:.7}
 .ub-fall{background:#fff;border:1px solid #E8C9C7;border-left:4px solid ${C.red};border-radius:14px;padding:12px 14px;margin-bottom:9px;display:flex;flex-direction:column;gap:6px}
 .ub-fall-t{font-size:var(--fs-sm)}
 .ub-fall-b{font-size:var(--fs-sm);color:var(--tx-muted);line-height:1.5}

@@ -30,7 +30,7 @@ import { queryClient } from "../../data/queryClient.js";
 import { notificationsRepository, schichtGlockenErledigen, schichtenGlockenErledigen } from "../notifications/repository.js";
 import { zuweisungStatusNotif } from "../notifications/ereignisse.js";
 import { fingerprint, schnappschuss, sKey, wKey, leseLegacyConf, wochenStatus } from "./logic.js";
-import { wendeRueckAn, gedeckteEinsaetze, istRueckwirkend } from "./rueck.js";
+import { wendeRueckAn, gedeckteEinsaetze, istRueckwirkend, nimmRueckZurueck } from "./rueck.js";
 import { rueckwirkendFehler, ablehnungGrundFehler } from "./versionierung.js";
 import { abwesenheitsKonflikte, abwesenheitFallText, abwesenheitPendelnGrund, abwesenheitNotif } from "./absenz.js";
 import { logEreignis, verlaufAkteur } from "../../lib/verlauf.js";
@@ -566,6 +566,36 @@ const _rueckRepositoryRoh = {
     return (namen || []).length;
   },
 
+  /** 12.10.2026 — Wilfrid : « le chemin retour doit pouvoir se faire ».
+   *  Reprend une décision validée : chaque Schicht qu'elle a écrite retrouve
+   *  son entrée d'avant (`vorher`), sauf celles auxquelles quelqu'un a
+   *  répondu depuis (`nimmRueckZurueck`). Le retour reste au registre, marqué
+   *  « zurueckgenommen », et le Verlauf le dit.
+   *  @rueckweg validieren — une décision reprise se redécide par le même geste. */
+  async zuruecknehmen({ id, week, entschiedenVon }) {
+    const all = await sGet(RUECK_KEY, []);
+    const rueck = (all || []).find((r) => r.id === id && r.st === "validiert");
+    if (!rueck || !week || !rueck.vorher) return null;
+    const conf2 = await sGet(CONF2_KEY, {});
+    const k = wKey(rueck.tag, rueck.name);
+    const alt = conf2[k] || { schichten: {} };
+    const { schichten, wiederhergestellt, uebersprungen } = nimmRueckZurueck(alt.schichten, rueck);
+    const ts = new Date().toISOString();
+    if (wiederhergestellt.length)
+      await sSet(CONF2_KEY, { ...conf2, [k]: { ...alt, ts, schichten } });
+    await sSet(RUECK_KEY, (all || []).map((r) => r.id === id
+      ? { ...r, st: "zurueckgenommen", zurueckgenommen_von: entschiedenVon || "",
+          zurueckgenommen_am: ts, wiederhergestellt, nicht_zurueck: uebersprungen }
+      : r));
+    await spure({ aktion: "whatsapp_rueckmeldung_zurueckgenommen", akteur: entschiedenVon || null,
+      vorher: "validiert", nachher: "zurueckgenommen",
+      ref: { tag: rueck.tag, name: rueck.name, rueckId: id },
+      details: { antwort: rueck.antwort, wiederhergestellt: wiederhergestellt.length,
+        uebersprungen: uebersprungen.length } });
+    return { rueck: { ...rueck, st: "zurueckgenommen", zurueckgenommen_am: ts },
+      wiederhergestellt, uebersprungen };
+  },
+
   /** Validation Einsatzleiter : applique le statut (quelle:'whatsapp') sur les
    *  Schichten couvertes en LAST-WRITE-WINS (Wortlaut 18.07 : la dernière
    *  décision gagne, quelle que soit la source ; le MA peut toujours re-changer).
@@ -600,10 +630,13 @@ const _rueckRepositoryRoh = {
     const { schichten, angewendet, uebersprungen } = wendeRueckAn(basis, rueck, anwendungen);
     if (angewendet.length)
       await sSet(CONF2_KEY, { ...conf2, [k]: { ...alt, ts: jetzt.toISOString(), schichten } });
+    // 12.10.2026 — l'état d'AVANT, Schicht par Schicht : c'est lui que le
+    // chemin retour (`zuruecknehmen`) remet en place. `null` = sans réponse.
+    const vorher = Object.fromEntries(angewendet.map((sk) => [sk, basis[sk] || null]));
     // décision horodatée / tracée sur le retour
     const ts = jetzt.toISOString();
     await sSet(RUECK_KEY, (all || []).map((r) => r.id === id
-      ? { ...r, st: "validiert", entschieden_von: entschiedenVon || "", entschieden_am: ts, angewendet, uebersprungen }
+      ? { ...r, st: "validiert", entschieden_von: entschiedenVon || "", entschieden_am: ts, angewendet, uebersprungen, vorher }
       : r));
     await spure({ aktion: "whatsapp_rueckmeldung_validiert", akteur: entschiedenVon || null,
       vorher: "offen", nachher: "validiert",

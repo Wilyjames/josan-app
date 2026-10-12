@@ -16,7 +16,7 @@ import { useMemo, useState } from "react";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt, activeLocale } from "../../../i18n.js";
 import { frage } from "../../../lib/frage.js";
-import { waLink, uid, gleicherName } from "../../../lib/format.js";
+import { waLink, uid, gleicherName, namensSchluessel } from "../../../lib/format.js";
 import { maByName } from "../../../lib/lohn.js";
 // S38 (05.09.2026) : `schreibRollen` — pour NOMMER qui détient le domaine
 // dans le message de refus, au lieu de laisser deviner ce qu'il aurait fallu être.
@@ -35,11 +35,11 @@ import { akteurPerson, verlaufAkteur } from "../../../lib/verlauf.js";
 import { relanceStufe, BESTAETIGUNG_QUELLEN, QUELLE_WORT } from "../versionierung.js";
 import { rechteDienst } from "../../../lib/dienste.js";
 import { sKey, wKey, schichtEnde } from "../logic.js";
-import { neueRueckmeldung, vorZeit } from "../rueck.js";
+import { neueRueckmeldung, vorZeit, zuruecknehmbar } from "../rueck.js";
 import { rueckRepository } from "../repository.js";
 // §14.1 — l'écran ne décide plus qui a le droit ni ce qu'il faut rafraîchir :
 // il commande, et la commande porte les sept étapes.
-import { rueckmeldungErfassen, rueckmeldungValidieren, projektionAus } from "../befehle.js";
+import { rueckmeldungErfassen, rueckmeldungValidieren, rueckmeldungZuruecknehmen, projektionAus } from "../befehle.js";
 import { useUnbestaetigt } from "../hooks.js";
 
 const TAGE = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"];
@@ -143,9 +143,15 @@ export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, d
   // condition on proposerait de déshabiller un chantier pour vêtir l'autre.
   const ersatzFuer = (z) => {
     const busyNamen = new Set((ub.zeilen || []).map((x) => x.name));
+    // 12.10.2026 — un refus décidé par l'Einsatzleitung quitte `ub.zeilen` ;
+    // celui qui a refusé n'en devient pas disponible pour autant. On écarte
+    // donc tout nom qui porte un refus cette semaine, décidé ou non.
+    const abgelehnt = new Set(week ? weekEinsaetze(week)
+      .filter((e) => ((ub.statusMap && ub.statusMap.get(e.id)) || {}).st === "abgelehnt")
+      .map((e) => namensSchluessel(e.name)) : []);
     return ((sd && sd.mitarbeiter) || [])
       .map((m) => m.name).filter(Boolean)
-      .filter((n) => n !== z.name && !busyNamen.has(n))
+      .filter((n) => n !== z.name && !busyNamen.has(n) && !abgelehnt.has(namensSchluessel(n)))
       .slice(0, 6);
   };
   const telOf = (n) => { const m = maByName(sd, n); return (m && m.tel) || ""; };
@@ -367,10 +373,63 @@ export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, d
     } finally { setBusy(false); }
   };
 
+  // ============================================================
+  //  12.10.2026 — Wilfrid : « le chemin retour doit pouvoir se faire ».
+  //  Une décision de l'Einsatzleitung (validée ici ou saisie par
+  //  « Rückmeldung erfassen ») se reprend : les Schichten retrouvent leur état
+  //  d'avant. Même question que pour valider — un acte positif, révisable,
+  //  `gefahr: false` ; les phrases sont celles que la maison emploie déjà pour
+  //  un retour arrière, dans les cinq langues.
+  // ============================================================
+  const nimmZurueck = async (r) => {
+    if (busy) return;
+    if (!await frage({
+      titel: tt("Rückgängig") + "?", gefahr: false,
+      text: `${r.name} · ${r.umfang === "woche" ? tt("Ganze Woche") : tt("Schicht")} · `
+        + (r.antwort === "bestaetigt" ? tt("bestätigt") : tt("abgelehnt")),
+      details: tt("Eine festgehaltene Entscheidung lässt sich zurücknehmen; sie verschwindet nicht einfach."),
+      okLabel: tt("Ja, rückgängig machen"),
+    })) return;
+    setBusy(true);
+    try {
+      const { ergebnis: res, auswirkungen } = await rueckmeldungZuruecknehmen({
+        week, drole, schreibRechte, id: r.id, entschiedenVon: wer });
+      if (res) {
+        projiziere(r.name, auswirkungen);
+        const ueber = (res.uebersprungen || []).length;
+        toast(`${tt("Entscheidung zurückgenommen")} · ${r.name}`
+          + (ueber ? ` · ${ueber} ${tt("übersprungen (neuere Entscheidung gilt)")}` : ""));
+      }
+      ub.refresh();
+    } catch (e) { toast(e.message, "err"); } finally { setBusy(false); }
+  };
+
   const chip = (n, cls, lbl) => n > 0 && <span className={"ub-chip " + cls}>{n} {tt(lbl)}</span>;
+  // 12.10.2026 — TOUT ce qui a été décidé cette semaine, pas les six derniers :
+  // une décision qu'on ne voit plus ne peut pas se reprendre.
+  const wann = (r) => String(r.zurueckgenommen_am || r.entschieden_am || "");
   const entschiedene = ub.rueck.filter((r) => r.st !== "offen")
-    .sort((a, b) => String(b.entschieden_am || "").localeCompare(String(a.entschieden_am || ""))).slice(0, 6);
+    .sort((a, b) => wann(b).localeCompare(wann(a)));
   const erledigteFaelle = ub.faelle.filter((f) => f.status !== "offen").length;
+  // 12.10.2026 — « on doit voir les bestätigt et les non bestätigt » : la
+  // semaine en deux listes de noms, lues du MÊME tri-état que les couleurs du
+  // plan (vert : toutes ses Schichten confirmées ; rouge : au moins un refus).
+  const stand = (() => {
+    const pro = new Map();
+    for (const e of weekEinsaetze(week)) {
+      if (!(e.wirk.zaehlt || e.unbestaetigt) || !e.name) continue;
+      const k = namensSchluessel(e.name);
+      if (!pro.has(k)) pro.set(k, { name: e.name, st: [] });
+      pro.get(k).st.push(((ub.statusMap && ub.statusMap.get(e.id)) || { st: "offen" }).st);
+    }
+    const alle = [...pro.values()];
+    return {
+      bestaetigt: alle.filter((p) => p.st.every((s) => s === "bestaetigt")).map((p) => p.name),
+      abgelehnt: alle.filter((p) => p.st.includes("abgelehnt")).map((p) => p.name),
+    };
+  })();
+  const amText = (iso) => iso ? new Date(iso).toLocaleString(activeLocale(),
+    { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }) : "—";
 
   return (<div className="ub">
     {/* ---------- 1) Wer hat nicht bestätigt ---------- */}
@@ -549,6 +608,50 @@ export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, d
       </div>
     </section>
 
+    {/* ---------- 1b) Entschieden — 12.10.2026, Wilfrid : « la proposition
+        traitée par l'Einsatzleiter ne doit pas paraître comme si elle était
+        non traitée », « on doit voir les bestätigt et les non bestätigt »,
+        « le chemin retour doit pouvoir se faire ». Ce que l'Einsatzleitung a
+        décidé quitte la liste du dessus et se lit ICI, avec son retour
+        arrière. Les éléments gardent `.ub-hist-i <st>` : les sondes d'écran
+        de la VT2609 les lisent sous ce nom. ---------- */}
+    <section className="sec">
+      <div className="sec-h"><span className="sec-n">✓</span>
+        <span className="sec-t">{tt("Entschieden").toLocaleUpperCase(activeLocale())} ({entschiedene.length})</span></div>
+      <div className="sec-b">
+        <div className="ub-meta"><span className="bst-pill gruen">✓ {tt("Bestätigt")}: {stand.bestaetigt.length}</span>
+          {stand.bestaetigt.length > 0 && ` ${stand.bestaetigt.join(", ")}`}</div>
+        <div className="ub-meta"><span className="bst-pill rot">✕ {tt("Abgelehnt")}: {stand.abgelehnt.length}</span>
+          {stand.abgelehnt.length > 0 && ` ${stand.abgelehnt.join(", ")}`}</div>
+        {entschiedene.length ? <div className="ub-hist">
+          {entschiedene.map((r) => {
+            const ja = r.antwort === "bestaetigt";
+            const einsatz = r.umfang === "schicht"
+              ? weekEinsaetze(week).find((e) => gleicherName(e.name, r.name) && sKey(e) === r.schichtKey)
+              : null;
+            // Un refus décidé reste « Ersatz nötig » (S-002) : on le dit ici,
+            // avec les remplaçants, au lieu de le laisser dans la liste à faire.
+            const ersatz = r.st === "validiert" && !ja
+              ? relanceStufe({ abgelehnt: true, ersatzKandidaten: ersatzFuer({ name: r.name }) }) : null;
+            return (<div key={r.id} className={"ub-hist-i " + r.st}>
+              {r.st === "validiert"
+                ? <span className={"bst-pill " + (ja ? "gruen" : "rot")}>{ja ? "✓ " + tt("bestätigt") : "✕ " + tt("abgelehnt")}</span>
+                : <span>{ja ? tt("bestätigt") : tt("abgelehnt")}</span>}
+              {" "}<b>{r.name}</b> · {r.umfang === "woche" ? tt("Ganze Woche") : (einsatz ? schichtLabel(einsatz) : tt("Schicht"))}
+              {r.grund && <span className="bst-grund"> „{r.grund}“</span>}
+              {" — "}{r.st === "validiert" ? tt("validiert") : r.st === "verworfen" ? tt("verworfen") : tt("zurückgenommen")}
+              {" · "}{(r.st === "zurueckgenommen" ? r.zurueckgenommen_von : r.entschieden_von) || "—"} · {amText(wann(r))}
+              {(r.uebersprungen || []).length > 0 && ` · ${(r.uebersprungen).length} ${tt("übersprungen")}`}
+              {ersatz && <> <span className="kf-chip rot">{tt(ersatz.text)}</span>
+                {ersatz.aktion && <span className="fns"> {tt(ersatz.aktion)}</span>}</>}
+              {darf && zuruecknehmbar(r) && <>{" "}<button className="btn-ghost sm no-print" disabled={busy}
+                onClick={() => nimmZurueck(r)}>↩ {tt("Rückgängig")}</button></>}
+            </div>);
+          })}
+        </div> : <div className="hint">{tt("Noch nichts entschieden.")}</div>}
+      </div>
+    </section>
+
     {/* ---------- 2) File de validation Einsatzleiter ---------- */}
     <section className="sec">
       <div className="sec-h"><span className="sec-n">✓</span>
@@ -574,14 +677,6 @@ export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, d
           </div>}
         </div>);
       }) : <div className="hint">{tt("Keine offenen Rückmeldungen.")}</div>}
-      {entschiedene.length > 0 && <div className="ub-hist">
-        <b>{tt("Zuletzt entschieden")}:</b>
-        {entschiedene.map((r) => (<span key={r.id} className={"ub-hist-i " + r.st}>
-          {r.st === "validiert" ? "✓" : "✕"} {r.name} · {r.umfang === "woche" ? tt("Ganze Woche") : tt("Schicht")} {r.antwort === "bestaetigt" ? tt("bestätigt") : tt("abgelehnt")}
-          {" — "}{r.st === "validiert" ? tt("validiert") : tt("verworfen")} · {r.entschieden_von || "—"} ·{" "}
-          {new Date(r.entschieden_am).toLocaleString(activeLocale(), { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" })}
-          {(r.uebersprungen || []).length > 0 && ` · ${(r.uebersprungen).length} ${tt("übersprungen")}`}</span>))}
-      </div>}
       </div>
     </section>
 
