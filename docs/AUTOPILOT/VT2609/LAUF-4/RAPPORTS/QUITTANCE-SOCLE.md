@@ -603,3 +603,155 @@ Le compte annoncé par la coordination est donc exact à nouveau : **un seul rou
 `BEWEIS-BANC-2026-12-16.jsonl`, dont le rejeu est commandé. La règle adoptée après la troisième
 occurrence du motif — toute fonte qui touche `src/` régénère registre, jours et liens dans le
 même geste, avant le push — est écrite dans le commit du socle.
+
+## 20. Quittance 7 — 12.10.2026, tête `04c24e2f4` : **la pose a introduit 8 rouges**
+
+Build fait avant chaque passage. Tête réelle identique à celle nommée : `04c24e2f4` (20:14:12,
+« Le lot 8 au socle avec les tables du même geste »).
+
+`package.json` bouge pour la première fois en sept quittances : il gagne
+`"prepare": "node scripts/githooks-arm.mjs"`, le lock restant inchangé. Effet vérifié et non
+déduit : `git config --get core.hooksPath` rend désormais `scripts/githooks`. Le point porté
+depuis la §6 — le ⑪ vert par son banc, pas par un clone réparé — est **traité à la racine** :
+le clone s'arme lui-même à l'installation.
+
+### Deux passages, arbre vérifié propre avant chacun
+
+| Mesure | Passage 1 | Passage 2 |
+| --- | --- | --- |
+| Arbre avant | 0 modif | 0 modif |
+| EXIT | 1 | 1 |
+| Fichiers | 6 rouges, 2234 verts, 3 sautés (2243) | idem |
+| Essais | 8 rouges, 31 447 verts, 9 sautés (31 464) | idem |
+| Durée | 677,59 s | 672,51 s |
+
+`diff` des libellés rouges entre les deux passages : **vide**. Les 8 rouges sont déterministes.
+
+Les 9 bancs ciblés joués d'abord (horloge + artefacts + `schnappschuss`) sont **tous verts**,
+159 essais : le rejeu de K2 a bien éteint le rouge du balayage.
+
+### Ce sont des régressions, pas un héritage
+
+Les six fichiers étaient **tous verts à la quittance 6** (`77c7f4acf`, EXIT 0, 0 rouge sur
+2217 fichiers), vérifié dans le rapport JSON de cette mesure. Les 8 rouges sont donc entrés
+entre `77c7f4acf` et `04c24e2f4`. La vérification ciblée de la coordination (5 bancs, 88/88)
+ne pouvait structurellement pas les voir : aucun des six n'en fait partie.
+
+### Les quatre familles
+
+| Fichier · essai | Première ligne d'erreur | Famille |
+| --- | --- | --- |
+| `lauf4/ecran-leseplan` ④ | `{ tage: 14, passagen: 1174 } ≠ { tage: 14, passagen: 1176 }` | littéral de compte non recalé |
+| `lauf4/ecran-schirmnamen` ④ | `expected 14550 to be 14328` | littéral de compte non recalé |
+| `lauf4/ecran-schirmnamen` ⑤ | `expected 715 to be 728` | littéral de compte non recalé |
+| `lauf4/invarianten-register` | `expected [ …(2) ] to deeply equal []` — « là où une ancre est posée, la ligne citée porte encore ce qu'elle promet » | **ancre de ligne périmée** |
+| `lauf4/woche3` ⑨ | `expected [ …(5) ] to deeply equal []` — « chaque porte nommée existe dans le code, à la ligne dite (torOrt) » | **ancre de ligne périmée** |
+| `modules/ln/wortlaut-266-postfach-rendu` | `une couleur est écrite en dur: [ '#1B222D', '#28323F', '#A4AFBE' ]` | charte 4B |
+| `modules/ln/wortlaut-266-postfach-rendu` | `ces règles ne servent plus personne: [ 'lnp-' ]` | charte 4B |
+| `vt2609/welt/vt2609-welt` | `geste d'argent nouveau dans 2026-12-14.woche3.json : 2026-12-14\|einsatzleiter\|plan-endgueltig\|B08-KW01-2027#woche3 (planungRepository.writeWeek)` | **décision du 12.10 contredite** |
+
+### Lecture pour la coordination
+
+Trois familles sur quatre sont des artefacts en retard sur le code : trois littéraux de compte
+et deux ancres de ligne. **Le motif des ancres revient pour la quatrième fois aujourd'hui** —
+les 135 citations recalibrées n'ont couvert ni `invarianten-register` ni `woche3` ⑨. La règle
+adoptée après la §18 (registre, jours et liens dans le même geste) doit s'étendre à ces deux
+registres-là, sinon le motif reviendra une cinquième fois.
+
+Les deux autres familles ne sont pas des artefacts. La charte 4B du module `ln` porte trois
+couleurs en dur et des règles `lnp-` mortes. Et le dernier rouge n'est pas un retard mais une
+**règle de fond violée** : le banc vérifie qu'aucun geste d'argent nouveau de K7 ne contredit
+le sol, et il en trouve un, `B08-KW01-2027` au 14.12 par `planungRepository.writeWeek`. Celui-là
+mérite un œil avant la suite du test, parce qu'il touche une décision prise, pas un compte.
+
+## 21. Quittance 8 — 12.10.2026, tête `d7e24444e` : **un seul rouge, et c'est une décision**
+
+Build fait avant la suite ; un seul passage, comme fixé après la 7e. Arbre vérifié à 0 modif
+avant le passage. Tête réelle identique à celle nommée : `d7e24444e` (20:57:21). `npm ci`
+exit 0, `package.json` et le lock inchangés depuis `04c24e2f4`.
+
+| Mesure | Valeur |
+| --- | --- |
+| EXIT | **1** |
+| Fichiers | **1 rouge, 2239 verts, 3 sautés** (2243) |
+| Essais | **1 rouge, 31 454 verts, 9 sautés** (31 464) |
+| Durée | 684,00 s |
+
+### Les sept réparations tiennent
+
+Contrôle ciblé des six fichiers de la §20, joué avant la suite : **5 verts sur 6, 107 essais
+verts sur 108**. Les trois littéraux du Drehbuch, les deux ancres de ligne et les deux fautes
+de charte sont éteints. De 8 rouges à 1 — et le passage complet confirme qu'il n'y en a pas
+d'autre ailleurs : **l'unique rouge du socle est celui de la famille 4**.
+
+### Le rouge qui reste n'est pas un défaut : c'est une question posée à Wilfrid
+
+`vt2609-welt` l. 564 compare les gestes d'argent des sept fichiers de K7 à
+`ORAKEL.k7Konflikt.gesten`, la liste mesurée le jour de la décision. Le banc porte la décision
+en clair :
+
+> 12.10.2026 · LAUF 4 — Wilfrid a tranché : mon sol fait foi, K7 déplace ses gestes d'argent
+> hors de la fenêtre. […] DEUX états sont justes, et les deux sont verts : les gestes connus
+> sont encore là (K7 n'a pas bougé), ou il n'y en a plus (il a bougé). Rouge seulement si un
+> geste d'argent NOUVEAU paraît : le banc le nomme alors par son id et son fichier, et c'est le
+> seul signal qui doit réveiller quelqu'un.
+
+Le geste nouveau est `2026-12-14|einsatzleiter|plan-endgueltig|B08-KW01-2027#woche3`, dans
+`2026-12-14.woche3.json`, posé par `planungRepository.writeWeek` pour le chantier B08.
+
+Le banc fonctionne donc exactement comme prévu : il a réveillé quelqu'un. La question n'est pas
+« comment réparer » mais **« ce geste doit-il entrer dans l'oracle ? »** — si oui, `k7Konflikt`
+est re-dérivé et le banc reverdit ; si non, K7 retire le geste. L'analyse de la coordination est
+que le geste suit le calendrier du sol (`WOCHE3.auftrag.planung` au 14.12, B08 travaillé en
+2027). Ce n'est pas une mesure que je peux trancher : c'est une décision, et elle est portée à
+Wilfrid.
+
+### Lecture pour la coordination
+
+Le socle est sain à une décision près : **31 454 essais verts, un seul rouge, nommé, attendu et
+sans autre occurrence dans la suite complète**. Rien d'autre ne retient le test.
+
+## 22. Famille 4 close — tête `0a8d30c99` : le socle est sain
+
+Mesure ciblée, comme proposé en §21 : inutile de rejouer 31 464 essais pour un oracle
+re-dérivé. Arbre vérifié propre, build fait. Tête réelle identique à celle nommée :
+`0a8d30c99` (21:19:36, « La décision de Wilfrid appliquée : le geste d'argent de K7 entre à
+l'oracle, et les portes 5 et 6 tranchées »). `npm ci` exit 0.
+
+Périmètre élargi au-delà du seul banc de la famille 4 : **les sept lecteurs de l'oracle**, pour
+couvrir la re-dérivation et le champ non déterministe signalé.
+
+| Banc | Résultat |
+| --- | --- |
+| `vt2609/welt/vt2609-welt` | **vert** — la famille 4 est éteinte |
+| `vt10f/welt/vt10f-welt`, `vt10f/g2/vt10f-lohn-oracle`, `vt10f/g3/…-rentabilitaet` | vert |
+| `lauf4/banc-vergleich`, `seiten-abdeckung` | vert |
+| `vt10f/welt/_orakel-ableiten` | sauté (voir ci-dessous) |
+
+**6 fichiers verts, 1 sauté ; 164 essais verts, 2 sautés ; EXIT 0.**
+
+### Le champ non déterministe ne peut pas rougir le socle
+
+Le constat de la coordination — un champ `kfz` de jalon dont l'uuid change à chaque dérivation —
+est réel mais **confiné à l'outil**. `_orakel-ableiten.test.js` ne s'exécute que sous
+`ORAKEL_ABLEITEN=ausgleich` ou `=orakel` : c'est l'outil de dérivation, pas un banc de jugement,
+et il est sauté dans toute exécution ordinaire de la suite. Aucun banc qui juge le socle ne
+compare ce champ par valeur. Le bruit mérite d'être éteint chez K3, comme décidé, mais il ne
+menace aucune quittance — je l'ai établi en lisant la garde du banc plutôt qu'en dérivant
+l'oracle, pour ne pas écrire dans l'arbre que je mesure.
+
+### Portée de ce vert, et ce qu'il ne dit pas
+
+Ce vert porte sur le **périmètre de la re-dérivation**, non sur la tête entière : le dernier
+jugement complet du socle est la §21 (`d7e24444e`, un seul rouge, précisément celui qui vient
+d'être éteint). Par composition, le socle est sain — mais si quelque chose d'autre a changé dans
+`src/` entre `d7e24444e` et `0a8d30c99`, ce vert ne le couvre pas. La coordination annonce que
+la tête ne porte sinon que des documents (signature de la porte 6, décisions de la porte 5),
+hors du périmètre de jugement de vitest.
+
+### Lecture pour la coordination
+
+La décision de Wilfrid est appliquée et mesurée : **le socle est sain sans réserve connue**.
+Des 6 fichiers et 9 essais rouges de la 1re quittance, il ne reste rien. Huit quittances, une
+carte des rouges et cinq contrôles ciblés y ont mené, sans qu'une seule ligne de code soit
+touchée depuis ce poste.

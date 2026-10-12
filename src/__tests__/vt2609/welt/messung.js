@@ -412,9 +412,11 @@ export async function winterTageMessen(W) {
 export function k7KonfliktLesen() {
   const e = DATENSATZ.woche3.k7Entscheidung;
   const pforten = new Set(e.geldPforten);
+  const planPforten = new Set(e.planPforten || []);
   const dir = new URL(`../../../../${e.quelle}/`, import.meta.url);
   const dateien = readdirSync(dir).filter((f) => f.endsWith(".woche3.json")).sort();
   const gesten = [];
+  const ausserhalb = [];
   for (const f of dateien) {
     const j = JSON.parse(readFileSync(new URL(f, dir), "utf8"));
     for (const g of j.gesten || []) {
@@ -425,16 +427,42 @@ export function k7KonfliktLesen() {
       if (!m) continue;
       const nr = Number(m[1]);
       const tag = String(eing.datum || eing.tag || g.tag || "");
-      const alt = nr <= 7 && tag > DATENSATZ.baustellenEnde && tag <= DATENSATZ.periode.bis;
-      const neu = nr === 8 && tag >= DATENSATZ.periode.von && tag <= DATENSATZ.periode.bis;
+      // 12.10.2026 au soir — UN GESTE DE PLAN SE JUGE PAR LA SEMAINE QU'IL PLANIFIE, pas par le
+      // jour où il est joué. La première règle comptait le jour : elle accusait le plan définitif
+      // de B08 du 14.12 de faire travailler le nouvel Auftrag dans la fenêtre, alors que ses vingt
+      // Schichten sont datées du 04 au 08.01.2027 et que le Drehbuch le dit lui-même (« Kosten
+      // 2026 : 0,00 € »). Wilfrid a confirmé ce geste (ENTSCHEIDUNGEN-PORTE-5 §1) : il reste CONNU
+      // de l'oracle, et il est rangé pour ce qu'il est, un geste qui JOUE le sol (WOCHE3 auftrag
+      // planung : 14.12, B08 travaillé en 2027). L'accuser serait porter un motif faux.
+      const geplant = planPforten.has(g.tor) ? wochenBeginn(eing.woche) : null;
+      const wirkt = geplant || tag;
+      if (geplant && geplant > DATENSATZ.periode.bis) {
+        ausserhalb.push({ id: g.id, datei: f, tag, baustelle: `B0${nr}`, tor: g.tor,
+          geplanteWoche: String(eing.woche || ""), wirktAb: geplant,
+          grund: "geste de plan dont la semaine est HORS de la fenêtre : il joue le sol, il ne le contredit pas" });
+        continue;
+      }
+      const alt = nr <= 7 && wirkt > DATENSATZ.baustellenEnde && wirkt <= DATENSATZ.periode.bis;
+      const neu = nr === 8 && wirkt >= DATENSATZ.periode.von && wirkt <= DATENSATZ.periode.bis;
       if (alt || neu) gesten.push({ id: g.id, datei: f, tag, baustelle: `B0${nr}`, tor: g.tor,
         grund: alt ? "un chantier du cahier travaille après baustellenEnde" : "le nouvel Auftrag travaille dans la fenêtre" });
     }
   }
   const jeBaustelle = {};
   for (const g of gesten) jeBaustelle[g.baustelle] = (jeBaustelle[g.baustelle] || 0) + 1;
-  return { _: "Les gestes d'argent de K7 qui contredisent le sol, lus dans ses fichiers par la règle du sol. Aucun monde n'est bâti : c'est une lecture.",
-    entschieden: e.entschieden, dateien, anzahl: gesten.length, jeBaustelle, gesten };
+  return { _: "Les gestes d'argent de K7 lus dans ses fichiers par la règle du sol. `gesten` sont ceux qui contredisent le sol, `ausserhalb` ceux qui le jouent (un plan dont la semaine est hors fenêtre). Aucun monde n'est bâti : c'est une lecture.",
+    entschieden: e.entschieden, dateien, anzahl: gesten.length, jeBaustelle, gesten,
+    ausserhalb, bekannt: [...gesten, ...ausserhalb].map((g) => g.id) };
+}
+
+/** « 04.01-10.01.27 » rend « 2027-01-04 » : le LUNDI de la semaine planifiée. L'année n'est écrite
+ *  qu'à la fin ; une semaine qui franchit le nouvel an commence donc l'année d'avant. */
+function wochenBeginn(woche) {
+  const m = String(woche || "").match(/^(\d\d)\.(\d\d)-(\d\d)\.(\d\d)\.(\d\d)$/);
+  if (!m) return null;
+  const [, vt, vm, , bm, jj] = m;
+  const jahr = 2000 + Number(jj) - (Number(vm) > Number(bm) ? 1 : 0);
+  return `${jahr}-${vm}-${vt}`;
 }
 
 /** 12.10.2026 · LAUF 4 — LE VERROU DU MOIS, JOUÉ COMME LE DREHBUCH LE JOUE (16.12).

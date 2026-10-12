@@ -3848,7 +3848,7 @@
     }
   },
   "k7Konflikt": {
-    "_": "Les gestes d'argent de K7 qui contredisent le sol, lus dans ses fichiers par la règle du sol. Aucun monde n'est bâti : c'est une lecture.",
+    "_": "Les gestes d'argent de K7 lus dans ses fichiers par la règle du sol. `gesten` sont ceux qui contredisent le sol, `ausserhalb` ceux qui le jouent (un plan dont la semaine est hors fenêtre). Aucun monde n'est bâti : c'est une lecture.",
     "entschieden": "mon sol fait foi, K7 déplace",
     "dateien": [
       "2026-12-10.woche3.json",
@@ -3859,19 +3859,34 @@
       "2026-12-15.woche3.json",
       "2026-12-16.woche3.json"
     ],
-    "anzahl": 1,
-    "jeBaustelle": {
-      "B08": 1
-    },
-    "gesten": [
+    "anzahl": 0,
+    "jeBaustelle": {},
+    "gesten": [],
+    "ausserhalb": [
       {
         "id": "2026-12-14|einsatzleiter|plan-endgueltig|B08-KW01-2027#woche3",
         "datei": "2026-12-14.woche3.json",
         "tag": "2026-12-14",
         "baustelle": "B08",
         "tor": "planungRepository.writeWeek",
-        "grund": "le nouvel Auftrag travaille dans la fenêtre"
+        "geplanteWoche": "04.01-10.01.27",
+        "wirktAb": "2027-01-04",
+        "grund": "geste de plan dont la semaine est HORS de la fenêtre : il joue le sol, il ne le contredit pas"
+      },
+      {
+        "id": "2026-12-15|material|position-status|B08-2027-01-05#woche3",
+        "datei": "2026-12-15.woche3.json",
+        "tag": "2027-01-05",
+        "baustelle": "B08",
+        "tor": "planungRepository.writeWeek",
+        "geplanteWoche": "04.01-10.01.27",
+        "wirktAb": "2027-01-04",
+        "grund": "geste de plan dont la semaine est HORS de la fenêtre : il joue le sol, il ne le contredit pas"
       }
+    ],
+    "bekannt": [
+      "2026-12-14|einsatzleiter|plan-endgueltig|B08-KW01-2027#woche3",
+      "2026-12-15|material|position-status|B08-2027-01-05#woche3"
     ]
   },
   "monatsverriegelung": {
@@ -4095,7 +4110,14 @@
       "schichten": 13,
       "bestaetigt": 13,
       "rechnung": "RE-VT2609-9003-S",
-      "kfz": "a27acdb9-e56e-426b-a576-d6e0b70cad1e"
+      "kfz": {
+        "art": "sonstiges",
+        "betrag": 80,
+        "datum": "2026-12-11",
+        "kennzeichen": "KA-VT 2603",
+        "zugeordnet": "VT2609-B03 Karlsruhe",
+        "idGezogen": true
+      }
     },
     "lohnBaustelle": {
       "B05": 10200,
