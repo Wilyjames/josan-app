@@ -502,3 +502,71 @@ export async function varianteK7Messen(o) {
   v.rechnungen = (W.fin.rechnungen || []).length;
   return v;
 }
+
+/** 12.10.2026 · LAUF 4 — CE QUE CHAQUE GESTE DES SEPT JOURS D'HIVER ATTEND.
+ *  Les neuf gestes de régression des 24, 25, 26, 31.12 et des 04, 06, 07.01 (K8,
+ *  `drehbuch/<jour>.regression.json`) lisent des fenêtres, des verrous et des échéances. Ce lecteur
+ *  joue leurs portes dans l'ordre des jours et relit ce que les moteurs répondent : l'oracle dit
+ *  donc ce que le banc attend AU PASSAGE, non ce que la prose espère. Il ÉCRIT (Urlaub repris, Lohn
+ *  freigegeben, décembre clos) : monde jetable. */
+export async function winterGesteMessen(W) {
+  const { isoWeek } = await import("../../../lib/dates.js");
+  const { nachweisReihe, kategorienAusDaten } = await import("../../../modules/lohn/nachweis.js");
+  const { abschlussRepository } = await import("../../../modules/abschluss/repository.js");
+  const { lohnRepository } = await import("../../../modules/lohn/repository.js");
+  const dez = MONATE[MONATE.length - 1];
+  const essai = async (fn) => { try { const r = await fn(); return { ergebnis: "accepté", motif: null, wert: r && r.id ? r.id : null }; }
+    catch (e) { return { ergebnis: "refusé", motif: String((e && e.message) || e) }; } };
+  const m01 = DATENSATZ.mitarbeiter[0];
+  const ma01 = W.sd.mitarbeiter.find((x) => x.id === m01.id);
+  const kats = (monat) => kategorienAusDaten({ monat, ma: ma01, antraege: W.antraege,
+    schulungen: W.schulungen, einsaetze: W.einsaetze, feiertage: W.sd.zuschlaege.feiertage });
+
+  const o = { _: "Ce que les moteurs répondent aux neuf gestes des sept jours d'hiver (K8). Le monde ne porte AUCUN Feiertag : la règle FZ reste active à 125 % et ne mord sur rien, ce qui est le fait du calendrier. Les jours des gestes sont hors fenêtre : aucun euro de chantier n'y entre." };
+
+  // 24.12 · Einsatzleitung lit les Feiertage de la semaine 52.
+  o["2026-12-24"] = { geste: "lecture des Feiertage de la semaine", isoWoche: isoWeek(new Date(2026, 11, 24)),
+    feiertageImSol: [...(DATENSATZ.zuschlaege.feiertage || [])],
+    erwartet: "aucun Feiertag : la liste du monde est vide. Un geste qui attend le 25 et le 26.12 fériés attend un SEMIS, pas un comportement de l'app : le catalogue des Feiertage vit aux Stammdaten (`state:lohnsaetze#zuschlaege.feiertage`), et le LAUF 3 l'a laissé vide exprès (aucun férié dans sa fenêtre)." };
+
+  // 25.12 · le Mitarbeiter lit son jour ; 26.12 · le Lohn lit les Feiertage payés du mois.
+  const k = kats(dez);
+  const katNamen = [...new Set((k.tage || []).map((t) => t.art || t.kategorie || t.typ).filter(Boolean))];
+  const feiertagTage = (k.tage || []).filter((t) => /feiertag/i.test(JSON.stringify(t)));
+  o["2026-12-25"] = { geste: "le jour du 25.12 de M01", kategorienDesMonats: katNamen,
+    feiertagTage: feiertagTage.length, erwartet: "aucune catégorie Feiertag : le 25.12 n'est ni une Schicht ni une absence du monde, et la liste des Feiertage est vide." };
+  o["2026-12-26"] = { geste: "les Feiertage payés de décembre, par Mitarbeiter",
+    feiertagBetrag: E2((Object.entries(k.je || {}).filter(([n]) => /feiertag/i.test(n)).reduce((s, [, v]) => s + (+((v && v.betrag) || v) || 0), 0))),
+    erwartet: "0,00 € : personne n'a de jour férié payé en décembre dans ce monde." };
+
+  // 31.12 · Einsatzleitung lit le numéro de semaine du 28.12.2026.
+  o["2026-12-31"] = { geste: "numéro de la semaine du 28.12.2026", isoWoche: isoWeek(new Date(2026, 11, 28)),
+    isoWoche31: isoWeek(new Date(2026, 11, 31)), erwartet: "la semaine du 28.12.2026 est la 53 : 2026 a cinquante-trois semaines ISO, et la 53 court jusqu'au 03.01.2027." };
+
+  // 04.01 · la Verwaltung reprend l'Urlaub de l'année ; le Lohn lit l'AZK du Vormonat.
+  const vorher = ((await verwaltungRepository.uebersicht()).urlaubKonto || {})[m01.id] || null;
+  const ueb = await alsAkteur(AKTEURE.verwaltung, () => verwaltungRepository.urlaubJahrUebernehmen(m01.id, 2027, AKTEURE.verwaltung.name));
+  const nachher = ((await verwaltungRepository.uebersicht()).urlaubKonto || {})[m01.id] || null;
+  const reihe = nachweisReihe({ name: ma01.name, sd: W.sd, einsaetze: W.einsaetze, maId: m01.id, monate: MONATE,
+    ist: W.ist, merk: W.merk, kategorienVon: (monat) => kats(monat) });
+  const azkDez = (reihe.find((x) => x.bereich === "baustelle" && x.kopf && x.kopf.monat === dez) || {}).azk || null;
+  o["2027-01-04"] = { geste: "Urlaub 2027 repris, et l'AZK du Vormonat de janvier",
+    urlaub: { vorher, uebernommen: ueb && ueb.uebernommen, nachher },
+    azkDezember: azkDez ? { soll: azkDez.soll, ist: azkDez.ist, vormonat: azkDez.vormonat, neu: azkDez.neu } : null,
+    erwartet: "le compte d'Urlaub de 2027 porte le report de 2026 (`jahresUebergang`) ; l'AZK Vormonat de janvier 2027 doit égaler le NEU de décembre 2026, mesuré ici. Janvier n'a pas de Lohn-Monat dans ce monde : les deux mois du lauf sont novembre et décembre." };
+
+  // 06.01 · le Lohn libère décembre puis le clôt. 07.01 · il essaie de reprendre la Freigabe.
+  const frei = await essai(() => alsAkteur(AKTEURE.lohn, () => lohnRepository.freigeben({
+    monat: dez, mitarbeiterId: m01.id, name: ma01.name, akteur: AKTEURE.lohn.name, drole: "lohn",
+    stammdaten: W.sd, lohnRes: W.monat[dez] })));
+  const zu = await essai(() => alsAkteur(AKTEURE.lohn, () => abschlussRepository.schliessen({
+    monat: dez, akteur: AKTEURE.lohn.name, rolle: "lohn" })));
+  o["2027-01-06"] = { geste: "Lohn de décembre freigegeben, puis décembre clos", freigabe: frei, abschluss: zu,
+    monate: { [MONATE[0]]: await abschlussRepository.istGeschlossen(MONATE[0]), [dez]: await abschlussRepository.istGeschlossen(dez) },
+    erwartet: "les deux acceptés : au 06.01.2027 décembre est un mois PASSÉ, et la clôture ne refuse que l'avenir (`zukunftFehler`)." };
+  const zurueck = await essai(() => alsAkteur(AKTEURE.lohn, () => lohnRepository.freigabeZuruecknehmen({
+    monat: dez, mitarbeiterId: m01.id, grund: "Korrektur nach dem Abschluss", akteur: AKTEURE.lohn.name, drole: "lohn" })));
+  o["2027-01-07"] = { geste: "reprendre la Freigabe de décembre, mois clos", ...zurueck,
+    kontrolle: "CLOSED MONTH", erwartet: "refusé, et le motif nomme le mois : c'est le verrou du mois sur la Freigabe (`lohn/repository.js` monatZu)." };
+  return o;
+}

@@ -28,7 +28,7 @@ import { sSet } from "../../../lib/storage.js";
 import { lohnRepository } from "../../../modules/lohn/repository.js";
 import { kalenderEntfalten } from "./kalender.js";
 import { mondeJusqua, mondeMitLohn, basis, zeile, transportMatrix, KEYS, MONATE, E2,
-  wirtschaftJeBaustelle, bueroMonatJeMitarbeiter, tankgeldSeuil, lohnkonditionenDatiert, jalonMessen, woche3Messen, winterTageMessen, verriegelungMessen, dokumentAblaufMessen, varianteK7Messen } from "./messung.js";
+  wirtschaftJeBaustelle, bueroMonatJeMitarbeiter, tankgeldSeuil, lohnkonditionenDatiert, jalonMessen, woche3Messen, winterTageMessen, verriegelungMessen, dokumentAblaufMessen, varianteK7Messen, winterGesteMessen } from "./messung.js";
 
 const MODUS = process.env.ORAKEL_ABLEITEN || "";
 const ORAKEL_PFAD = fileURLToPath(new URL("./orakel.json", import.meta.url));
@@ -526,8 +526,30 @@ describe.skipIf(MODUS !== "orakel")("dérivation · orakel.json", () => {
     expect(o.winterTage.fzRegel, "la règle FZ reste active à 125 % : c'est le calendrier qui est vide").toEqual({ proz: 125, aktiv: true });
     expect(Object.values(o.winterTage.tage).filter((x) => x.schichtenImPlan).length, "trois jours d'hiver portent le plan de B08").toBe(3);
 
+    // 12.10.2026 · LAUF 4 — LES NEUF GESTES DES SEPT JOURS D'HIVER (K8) : ce que chaque contrôle
+    // attend AU PASSAGE, mesuré par les portes qu'ils nomment. Monde jetable (il écrit).
+    const WG = await mondeMitLohn(DATENSATZ.periode.bis);
+    o.winterGesten = await winterGesteMessen(WG);
+    const wg = o.winterGesten;
+    expect(wg["2026-12-24"].isoWoche, "le 24.12.2026 est dans la semaine 52").toBe(52);
+    expect(wg["2026-12-24"].feiertageImSol, "le monde ne porte aucun Feiertag").toEqual([]);
+    expect(wg["2026-12-25"].feiertagTage, "aucune catégorie Feiertag au 25.12").toBe(0);
+    expect(wg["2026-12-26"].feiertagBetrag, "aucun jour férié payé en décembre").toBe(0);
+    expect(wg["2026-12-31"].isoWoche, "la semaine du 28.12.2026 est la 53 : 2026 a 53 semaines ISO").toBe(53);
+    expect(wg["2027-01-04"].urlaub.uebernommen, "le passage d'année ne reporte QUE la poche de l'année qui s'ouvre, et elle est vide").toBe(0);
+    expect(wg["2027-01-04"].urlaub.nachher.jahr, "le compte reste donc celui de 2026").toBe(2026);
+    expect(wg["2027-01-04"].azkDezember.neu, "l'AZK Vormonat de janvier 2027 doit égaler ce NEU de décembre").toBe(-186.8);
+    expect(wg["2027-01-06"].freigabe.ergebnis).toBe("accepté");
+    expect(wg["2027-01-06"].abschluss.ergebnis, "au 06.01.2027 décembre est un mois passé").toBe("accepté");
+    expect(wg["2027-01-06"].monate[MONATE[MONATE.length - 1]]).toBe(true);
+    expect(wg["2027-01-07"].ergebnis, "le verrou du mois refuse la reprise de la Freigabe").toBe("refusé");
+    expect(wg["2027-01-07"].motif).toMatch(/geschlossen/);
+
     // 12.10.2026 · LAUF 4 — LE VERROU DU MOIS, SUR UN MONDE JETABLE (il clôt, rouvre et rattache).
     // L'oracle attend ce que l'app FAIT : la période qui FINIT dans un mois clos PASSE.
+    // Monde NEUF : les gestes d'hiver ci-dessus ont déjà clos décembre sur le monde précédent,
+    // et `schliessen` d'un mois déjà clos refuse. Sans ce monde neuf, la mesure dirait « refusé ».
+    await mondeMitLohn(DATENSATZ.periode.bis);
     o.monatsverriegelung = await verriegelungMessen();
     expect(o.monatsverriegelung.dezemberSchliessen.ergebnis, "décembre est le mois courant au 16.12").toBe("accepté");
     expect(o.monatsverriegelung.novemberOeffnen.ergebnis, "le master rouvre novembre avec son motif").toBe("accepté");

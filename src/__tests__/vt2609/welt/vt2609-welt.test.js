@@ -34,7 +34,7 @@ import { ct } from "../../../modules/statistik/logic.js";
 import { weltBauen, DATENSATZ, KALENDER, PHASEN, ABSCHNITTE, phaseBis, AKTEURE, baustelleName, maVon } from "./welt.js";
 import { kalenderEntfalten } from "./kalender.js";
 import { mondeJusqua, mondeMitLohn, basis, zeile, transportMatrix, KEYS, MONATE, E2, jalonMessen, woche3Messen,
-  winterTageMessen, verriegelungMessen, dokumentAblaufMessen } from "./messung.js";
+  winterTageMessen, verriegelungMessen, dokumentAblaufMessen, winterGesteMessen } from "./messung.js";
 
 const ORAKEL = JSON.parse(readFileSync(new URL("./orakel.json", import.meta.url), "utf8"));
 const Z = ORAKEL.ziel;
@@ -557,6 +557,20 @@ describe("LAUF 4 · les sept jours d'hiver de K8 et le verrou du mois", () => {
     expect(v.endetImGeschlossenenMonat.ergebnis, "classe A du 12.10, non corrigée avant le test (décision de Wilfrid)").toBe("accepté");
     expect(v.beginntImGeschlossenenMonat.ergebnis).toBe("refusé");
     expect(v.serverFunktion.monatImText, "classe C : aucun verrou de mois dans la fonction serveur").toBe(0);
+    W = await mondeMitLohn(DATENSATZ.periode.bis);
+  }, 300000);
+});
+
+describe("LAUF 4 · les neuf gestes des sept jours d'hiver", () => {
+  it("chaque geste de régression de K8 rend ce que l'oracle dit : semaines ISO, catégories, passage d'année, verrou du mois", async () => {
+    // Ce cas ÉCRIT (Urlaub repris, Lohn freigegeben, décembre clos) : le monde est rebâti après.
+    const g = await winterGesteMessen(W);
+    expect(g).toEqual(ORAKEL.winterGesten);
+    // Les deux faits que la prose de K8 attend et que l'app ne donne pas d'elle-même.
+    expect(g["2026-12-24"].feiertageImSol, "ni le 25 ni le 26.12 ne sont fériés dans ce monde").toEqual([]);
+    expect(g["2027-01-04"].urlaub.uebernommen, "le passage d'année ne reporte pas le reste de l'année").toBe(0);
+    // Et celui qu'elle donne : le verrou du mois refuse, en nommant le mois.
+    expect(g["2027-01-07"].ergebnis).toBe("refusé");
     W = await mondeMitLohn(DATENSATZ.periode.bis);
   }, 300000);
 });
