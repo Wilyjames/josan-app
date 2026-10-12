@@ -289,7 +289,21 @@
           "smart"
         ]
       },
-      "text": "M04 retouche le bouton : une seule tâche existe"
+      "text": "M04 retouche le bouton : une seule tâche existe",
+      "rezept": {
+        "familie": "material-nicht-erhalten-wiederholt",
+        "schirm": "ma:material",
+        "schritte": [
+          {
+            "klick": "sakra-mappe-material-oeffnen",
+            "nav": true
+          },
+          {
+            "klick": "sakra-mappe-material-nicht-erhalten"
+          }
+        ],
+        "quelle": "les ancres de la Sakra-Mappe du Mitarbeiter ; l onglet material la porte"
+      }
     },
     {
       "id": "2026-12-02|material|zurueckziehen-ohne-grund|B07-signal#stoerung",
