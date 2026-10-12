@@ -1150,7 +1150,20 @@ button.btn-wa:disabled{opacity:.55;cursor:default}
 @media(max-width:1020px){.zug-grid{grid-template-columns:1fr}.role-chip{display:none}}
 
 /* ===== V10.1: Themen, Kraftstoff, Finanzen, Lohn-Monat, MA breit ===== */
-.topic-chip{display:inline-block;font-style:normal;color:#fff;font-size:var(--fs-3xs);font-weight:900;padding:2px 7px;border-radius:8px;margin-right:6px;text-transform:uppercase;letter-spacing:.4px;vertical-align:middle}
+/* 12.10.2026 · LE CHIP DE SUJET NE PREND PAS LE PONT, ET C EST MESURE. Un
+   POINT se lit CONTRE le fond de la page : en sombre il doit s eclaircir,
+   d ou le melange. Un CHIP, lui, porte du TEXTE BLANC SUR sa couleur : s il
+   s eclaircit, c est son propre texte qu il perd. Au taux mesure, quatre des
+   six tombent sous le seuil du texte (le plus bas a 3,06), alors que la
+   teinte NUE les tient toutes de 4,45 a 9,12. Deux usages opposes de la
+   meme teinte, deux traitements : le chip garde donc sa teinte nue dans les
+   DEUX themes, et n a besoin d aucune reprise.
+   UNE DETTE QUE CETTE MESURE DECOUVRE, et que personne n avait relevee parce
+   qu elle porte sur le TEXTE du chip et non sur les points : le sujet le
+   plus pale tient son blanc a 4,45, soit un cheveu sous le seuil. C est un
+   defaut PREEXISTANT, dans la palette de donnee, donc un arbitrage de sens
+   qui ne m appartient pas : il est nomme au banc et remonte. */
+.topic-chip{display:inline-block;font-style:normal;color:#fff;font-size:var(--fs-3xs);font-weight:900;padding:2px 7px;border-radius:8px;margin-right:6px;text-transform:uppercase;letter-spacing:.4px;vertical-align:middle;background:var(--tc, transparent)}
 .tsel{flex:0 0 132px;width:132px}
 .fuel-cols{display:grid;grid-template-columns:1.25fr .95fr;gap:16px;align-items:start}
 .fuel-params{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px;max-width:430px}
@@ -1357,6 +1370,13 @@ html{scroll-behavior:smooth}
 .msg-toolbar{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
 .tchip{display:inline-flex;gap:6px;align-items:center;background:#fff;border:1.5px solid ${C.line};border-radius:999px;padding:5px 12px;font-size:var(--fs-xs);font-weight:800;color:var(--tx-muted);transition:all .13s}
 .tchip i{width:8px;height:8px;border-radius:50%;display:inline-block}
+/* 12.10.2026 · LA BASE CLAIRE DES DEUX POINTS, et elle manquait. J avais
+   ecrit la regle SOMBRE sans celle qui prend le relais en clair : K14 l a vu
+   au resolveur avant d ecrire, et il a bien fait de tenir position. Sans
+   elle, retirer le style en ligne rendait les points TRANSPARENTS en clair.
+   En clair la teinte reste NUE : les six y passent deja le seuil non-text
+   contre le fond de la page. */
+.tchip i,.mi-dot{background:var(--tc, transparent)}
 /* 12.10.2026 · LAUF 4, phase D · LE PONT DU THEME POUR LES POINTS DE SUJET.
    Les six teintes de TOPIC_C (roles.js) sont des couleurs de DONNEE : leur
    SENS compte autant que leur contraste, et on ne les change pas. Mais
