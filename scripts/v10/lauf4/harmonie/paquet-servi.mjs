@@ -59,13 +59,41 @@ const litterauxDe = (racine) => {
 };
 
 /**
- * Les marqueurs du jour : les littéraux que CET arbre porte et que l'arbre
- * principal n'a pas. Aucun marqueur n'est un RÉSULTAT (les deux arbres sont au
- * même point), pas une panne — et il se dit.
+ * Les marqueurs du jour : les littéraux que CET arbre porte et que l'arbre de
+ * RÉFÉRENCE n'a pas.
+ *
+ * CE QUE CETTE MESURE ÉTABLIT, et c'est moins que ce que son nom suggère : la
+ * LIGNÉE et le MILLÉSIME du paquet servi, pas son IDENTITÉ. Elle dit « bâti
+ * d'une source qui porte (ou non) ce que cet arbre a ajouté ». Deux branches
+ * nées du même socle portent les mêmes littéraux : le build de l'une passerait
+ * le test de l'autre. Pour l'identité, il faut `attenduEntree` (plus bas).
+ *
+ * ET UNE RÉFÉRENCE ABSENTE NE DONNE PAS UN BON RÉSULTAT, elle n'en donne
+ * AUCUN. Si l'arbre de référence manque — le cas d'une fenêtre cloud, qui n'a
+ * pas le checkout principal sous la main — `litterauxDe` rend un ensemble vide,
+ * la soustraction rend TOUS mes littéraux, et le paquet servi les porte
+ * forcément : le test « passe » par absence de référence et non par
+ * concordance. C'est le faux vert le plus dangereux de cette garde, donc elle
+ * refuse de rendre des marqueurs qu'elle sait non discriminants.
  */
-export function marqueursCalcules(autre = AUTRE_ARBRE) {
-  const mien = litterauxDe(W), sien = litterauxDe(autre);
-  return [...mien].filter((x) => !sien.has(x) && !x.endsWith(":")).sort();
+export function marqueursCalcules(reference = AUTRE_ARBRE) {
+  const mien = litterauxDe(W);
+  const propres = [...mien].filter((x) => !x.endsWith(":")).sort();
+  if (!existsSync(join(reference, "src"))) {
+    return {
+      marqueurs: [], reference, utilisable: false,
+      pourquoi: `l arbre de reference « ${reference} » n a pas de src/ : la soustraction rendrait TOUS les ${propres.length} litteraux de cet arbre, que le paquet servi porte forcement. Un « passe » viendrait de l absence de reference, pas d une concordance. Nomme une reference qui existe (--reference <chemin>), ou date le paquet par son ENTREE (--attendu-entree index-XXXX.js), qui prouve l identite et non la lignee.`,
+    };
+  }
+  const sien = litterauxDe(reference);
+  const marqueurs = propres.filter((x) => !sien.has(x));
+  if (!marqueurs.length) {
+    return {
+      marqueurs: [], reference, utilisable: false,
+      pourquoi: `cet arbre et « ${reference} » portent les MEMES litteraux : rien ne les departage. Ce n est pas une panne, c est un resultat — mais il ne peut pas servir de garde, donc la mesure doit se dater autrement (--attendu-entree).`,
+    };
+  }
+  return { marqueurs, reference, utilisable: true, pourquoi: null };
 }
 
 // `fetch` JETTE quand la connexion est refusée : sans catch, la garde meurt
@@ -85,8 +113,11 @@ const texte = async (u) => {
  * Date le paquet servi par `base`. Rend
  * { ok, entree, marqueurs, vus, manquants, fichiers, octets, verdict }.
  */
-export async function datierLeServi(base, { marqueurs = null } = {}) {
-  const M = marqueurs || marqueursCalcules();
+export async function datierLeServi(base, { marqueurs = null, reference = AUTRE_ARBRE, attenduEntree = null } = {}) {
+  // `marqueurs` passé à la main reste accepté (l'autocontrôle s'en sert) ;
+  // sinon on les calcule, et un calcul non utilisable est un REFUS, pas un oui.
+  const calc = marqueurs ? { marqueurs, reference: "(fournis a la main)", utilisable: true, pourquoi: null } : marqueursCalcules(reference);
+  const M = calc.marqueurs;
   const racine = base.replace(/\/+$/, "");
   const idx = await texte(racine + "/index.html");
   if (!idx.ok) return { ok: false, grund: `index.html ne se lit pas sur ${racine} — ${idx.grund} : le serveur ne sert pas, ou pas la` };
@@ -119,11 +150,30 @@ export async function datierLeServi(base, { marqueurs = null } = {}) {
   }
 
   const manquants = M.filter((m) => !vus.includes(m));
-  const verdict = !M.length ? "AUCUN marqueur calculable : les deux arbres portent les memes litteraux. C est un resultat, pas une panne — ce test ne peut pas les departager aujourd hui."
-    : vus.length === 0 ? "AUCUN marqueur dans ce que le serveur sert : le paquet est bati d une source qui ne les a pas (l arbre principal, ou plus ancien). UNE MESURE FAITE ICI NE PROUVE RIEN DE CET ARBRE."
+  // L ENTREE ATTENDUE PROUVE L IDENTITE, là où les marqueurs ne prouvent que la
+  // lignée : le nom du morceau d entrée porte l empreinte de son contenu, donc
+  // deux builds différents ne le partagent pas. C est la garde de K9
+  // (`einfrieren --erwartet`), appliquée au serveur au lieu du disque.
+  const entreeNue = String(entree || "").split("/").pop();
+  const identite = attenduEntree
+    ? (entreeNue === attenduEntree
+      ? { ok: true, dit: `ENTREE CONCORDANTE : le serveur sert bien ${attenduEntree}.` }
+      : { ok: false, dit: `ENTREE DISCORDANTE : attendu ${attenduEntree}, servi ${entreeNue || "(aucune)"}. Ce n est pas le paquet annonce.` })
+    : { ok: null, dit: "identite NON verifiee : aucune --attendu-entree donnee. Les marqueurs ne disent que la lignee, pas l identite — deux branches nees du meme socle portent les memes litteraux." };
+
+  const verdict = !calc.utilisable ? `MARQUEURS INUTILISABLES — ${calc.pourquoi}`
+    : vus.length === 0 ? "AUCUN marqueur dans ce que le serveur sert : le paquet est bati d une source qui ne les a pas (l arbre de reference, ou plus ancien). UNE MESURE FAITE ICI NE PROUVE RIEN DE CET ARBRE."
     : vus.length === M.length ? "TOUS les marqueurs : le paquet servi est bati d une source aussi recente que celle d ici."
     : `${vus.length}/${M.length} marqueurs : bati d une source de CET arbre, plus ancienne que sa tete (manque ${manquants.join(", ")}).`;
-  return { ok: vus.length > 0 || !M.length, entree, marqueurs: M, vus, manquants, fichiers: lus, octets, verdict, base: racine, releve_le: new Date().toISOString() };
+  // Un « ok » exige les DEUX quand les deux sont demandes : des marqueurs
+  // utilisables ET vus, et l entree concordante si elle a ete nommee.
+  const ok = calc.utilisable && vus.length > 0 && identite.ok !== false;
+  return {
+    ok, entree, entree_servie: entreeNue, marqueurs: M, marqueurs_utilisables: calc.utilisable, marqueurs_pourquoi: calc.pourquoi,
+    reference: calc.reference, vus, manquants, fichiers: lus, octets,
+    identite: identite.dit, identite_ok: identite.ok,
+    verdict: verdict + " " + identite.dit, base: racine, releve_le: new Date().toISOString(),
+  };
 }
 
 // ------------------------------------------------------------
@@ -138,9 +188,10 @@ export async function datierLeServi(base, { marqueurs = null } = {}) {
 async function selbsttest() {
   const { createServer } = await import("node:http");
   const { statSync } = await import("node:fs");
-  const M = marqueursCalcules();
-  console.log(`### AUTOCONTROLE · ${M.length} marqueurs calcules\n   ${M.join("\n   ")}\n`);
-  if (!M.length) { console.log("sans marqueur, l autocontrole n a rien a eprouver."); return 1; }
+  const calc = marqueursCalcules();
+  const M = calc.marqueurs;
+  console.log(`### AUTOCONTROLE · reference ${calc.reference} · ${M.length} marqueurs calcules\n   ${M.join("\n   ")}\n`);
+  if (!calc.utilisable) { console.log("marqueurs inutilisables : " + calc.pourquoi); return 1; }
 
   const servir = (racine) => new Promise((res) => {
     const s = createServer((q, p) => {
@@ -153,30 +204,42 @@ async function selbsttest() {
     s.listen(0, "127.0.0.1", () => res({ s, port: s.address().port }));
   });
 
+  const BON = "C:/Users/wilfr/JosanV10/lauf4-dist-B5qs7fIN";
+  const PERIME = join(AUTRE_ARBRE, "dist");
   const cas = [
-    { nom: "le paquet de CET arbre (copie figee du J0)", racine: "C:/Users/wilfr/JosanV10/lauf4-dist-B5qs7fIN", attendu: "des marqueurs" },
-    { nom: "le dist de l ARBRE PRINCIPAL", racine: join(AUTRE_ARBRE, "dist"), attendu: "aucun marqueur" },
+    { nom: "le paquet de CET arbre (copie figee du J0)", racine: BON, opts: { marqueurs: M }, veut: (r) => r.ok && r.vus.length > 0, attendu: "PASSE : des marqueurs vus" },
+    { nom: "le dist de l ARBRE PRINCIPAL", racine: PERIME, opts: { marqueurs: M }, veut: (r) => !r.ok && r.vus.length === 0, attendu: "REFUS : aucun marqueur" },
+    // Le cas que craint la coordination pour les fenetres cloud : sans arbre de
+    // reference, la soustraction rend TOUS les litteraux et le paquet les porte
+    // forcement. La garde doit REFUSER, pas se laisser flatter.
+    { nom: "le bon paquet, mais SANS arbre de reference", racine: BON, opts: { reference: "C:/un-arbre-qui-nexiste-pas" }, veut: (r) => !r.ok && r.marqueurs_utilisables === false, attendu: "REFUS : marqueurs non discriminants" },
+    // L identite, la ou les marqueurs ne disent que la lignee.
+    { nom: "le bon paquet, mais une ENTREE ATTENDUE qui ne colle pas", racine: BON, opts: { marqueurs: M, attenduEntree: "index-PASCELUILA.js" }, veut: (r) => !r.ok && r.identite_ok === false, attendu: "REFUS : entree discordante" },
+    { nom: "le bon paquet avec SON entree attendue", racine: BON, opts: { marqueurs: M, attenduEntree: "index-B5qs7fIN.js" }, veut: (r) => r.ok && r.identite_ok === true, attendu: "PASSE : entree concordante" },
   ];
   let fautes = 0;
   for (const c of cas) {
     if (!existsSync(join(c.racine, "index.html"))) { console.log(`  ? ${c.nom} : absent du disque, cas non joue (${c.racine})`); continue; }
     const { s, port } = await servir(c.racine);
     try {
-      const r = await datierLeServi(`http://127.0.0.1:${port}`, { marqueurs: M });
-      const bon = c.attendu === "des marqueurs" ? r.vus.length > 0 : r.vus.length === 0;
+      const r = await datierLeServi(`http://127.0.0.1:${port}`, c.opts);
+      const bon = c.veut(r);
       if (!bon) fautes += 1;
       console.log(`  ${bon ? "✔" : "✗ FAUTE"} ${c.nom}`);
-      console.log(`      entree ${r.entree} · ${r.fichiers.length} fichiers lus, ${Math.round(r.octets / 1024)} Ko`);
-      console.log(`      vus ${r.vus.length}/${M.length}${r.vus.length ? " (" + r.vus.join(", ") + ")" : ""} · attendu : ${c.attendu}`);
+      console.log(`      ok=${r.ok} · entree ${r.entree_servie} · vus ${r.vus.length}/${r.marqueurs.length} · utilisables ${r.marqueurs_utilisables} · identite ${r.identite_ok}`);
+      console.log(`      attendu : ${c.attendu}`);
     } finally { s.close(); }
   }
-  console.log(fautes ? `\n${fautes} FAUTE(S) : la garde ne distingue pas les deux paquets, elle ne garde rien.` : "\nLes deux cas tiennent : la garde VOIT le bon paquet et se TAIT sur l ancien.");
+  console.log(fautes ? `\n${fautes} FAUTE(S) : la garde ne distingue pas ces cas, elle ne garde rien.` : "\nLes cinq cas tiennent : la garde VOIT le bon paquet, se TAIT sur l ancien, REFUSE une reference absente et REFUSE une entree qui ne colle pas.");
   return fautes ? 1 : 0;
 }
 
 if (process.argv[1] && process.argv[1].endsWith("paquet-servi.mjs")) {
-  const i = process.argv.indexOf("--base");
+  const a = (n, d = null) => { const i = process.argv.indexOf(n); return i > 0 && process.argv[i + 1] ? process.argv[i + 1] : d; };
   if (process.argv.includes("--selbsttest")) process.exit(await selbsttest());
-  else if (i > 0) { const r = await datierLeServi(process.argv[i + 1]); console.log(JSON.stringify(r, null, 1)); process.exit(r.ok ? 0 : 1); }
-  else { console.log("emploi : --base http://… | --selbsttest"); process.exit(2); }
+  const base = a("--base");
+  if (!base) { console.log("emploi : --base http://… [--reference <arbre>] [--attendu-entree index-XXXX.js] | --selbsttest"); process.exit(2); }
+  const r = await datierLeServi(base, { reference: a("--reference", AUTRE_ARBRE), attenduEntree: a("--attendu-entree") });
+  console.log(JSON.stringify(r, null, 1));
+  process.exit(r.ok ? 0 : 1);
 }
