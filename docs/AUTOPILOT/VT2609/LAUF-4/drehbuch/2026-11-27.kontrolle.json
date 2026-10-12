@@ -5973,7 +5973,7 @@
      "porte": "materialRepository.verbrauchBuchen",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:333",
+     "zeile": "src/modules/material/repository.js:334",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -6225,8 +6225,8 @@
     "DOUBLE CLICK",
     "IDEMPOTENCE",
     "AUDIT",
-    "NOTIFICATION",
-    "MISSING REASON"
+    "MISSING REASON",
+    "NOTIFICATION"
    ],
    "pruefungen": [
     {
@@ -6269,20 +6269,21 @@
     },
     {
      "porte": "projekteRepository.aendern",
-     "kontrolle": "NOTIFICATION",
-     "stand": "gruen",
-     "zeile": "src/modules/projekte/repository.js:237",
-     "erwartung": "la ligne citée par le Gate Sweep n'envoie aucun avis : aucune cloche ne sonne pour ce geste (vert du Gate Sweep contredit par la source)",
-     "ergebnis": "ok"
-    },
-    {
-     "porte": "projekteRepository.aendern",
      "kontrolle": "MISSING REASON",
      "stand": "ohne",
      "grund": "G0",
      "bedeutung": "Das Tor macht nichts rückgängig: ein Grund ist nicht geschuldet",
      "ergebnis": "ok",
      "erwartung": "G0 : la modification sans motif passe ; à l'écran aucun champ de motif ne retient le blur du champ"
+    },
+    {
+     "porte": "projekteRepository.aendern",
+     "kontrolle": "NOTIFICATION",
+     "stand": "ohne",
+     "grund": "N0",
+     "bedeutung": "Das Tor entscheidet nichts: kein Empfänger ist geschuldet",
+     "ergebnis": "ok",
+     "erwartung": "ohne N0 : sans objet pour cette porte (voir la légende gruende de gate-sweep.json)"
     }
    ],
    "deckt": [
@@ -6290,8 +6291,8 @@
     "kontrolle:projekteRepository.aendern|DOUBLE CLICK",
     "kontrolle:projekteRepository.aendern|IDEMPOTENCE",
     "kontrolle:projekteRepository.aendern|AUDIT",
-    "kontrolle:projekteRepository.aendern|NOTIFICATION",
     "kontrolle:projekteRepository.aendern|MISSING REASON",
+    "kontrolle:projekteRepository.aendern|NOTIFICATION",
     "tor:projekteRepository.aendern"
    ],
    "banc": {
@@ -6525,8 +6526,8 @@
     "DOUBLE CLICK",
     "IDEMPOTENCE",
     "AUDIT",
-    "NOTIFICATION",
-    "MISSING REASON"
+    "MISSING REASON",
+    "NOTIFICATION"
    ],
    "pruefungen": [
     {
@@ -6569,20 +6570,21 @@
     },
     {
      "porte": "projekteRepository.anlegen",
-     "kontrolle": "NOTIFICATION",
-     "stand": "gruen",
-     "zeile": "src/modules/projekte/repository.js:209",
-     "erwartung": "la ligne citée par le Gate Sweep n'envoie aucun avis : aucune cloche ne sonne pour ce geste (vert du Gate Sweep contredit par la source)",
-     "ergebnis": "ok"
-    },
-    {
-     "porte": "projekteRepository.anlegen",
      "kontrolle": "MISSING REASON",
      "stand": "ohne",
      "grund": "G0",
      "bedeutung": "Das Tor macht nichts rückgängig: ein Grund ist nicht geschuldet",
      "ergebnis": "ok",
      "erwartung": "G0 : la création sans motif passe ; la porte ne demande qu'un titre ou une Projekt-Nr"
+    },
+    {
+     "porte": "projekteRepository.anlegen",
+     "kontrolle": "NOTIFICATION",
+     "stand": "ohne",
+     "grund": "N0",
+     "bedeutung": "Das Tor entscheidet nichts: kein Empfänger ist geschuldet",
+     "ergebnis": "ok",
+     "erwartung": "ohne N0 : sans objet pour cette porte (voir la légende gruende de gate-sweep.json)"
     }
    ],
    "deckt": [
@@ -6590,8 +6592,8 @@
     "kontrolle:projekteRepository.anlegen|DOUBLE CLICK",
     "kontrolle:projekteRepository.anlegen|IDEMPOTENCE",
     "kontrolle:projekteRepository.anlegen|AUDIT",
-    "kontrolle:projekteRepository.anlegen|NOTIFICATION",
     "kontrolle:projekteRepository.anlegen|MISSING REASON",
+    "kontrolle:projekteRepository.anlegen|NOTIFICATION",
     "tor:projekteRepository.anlegen"
    ],
    "banc": {
@@ -6829,8 +6831,8 @@
     "DOUBLE CLICK",
     "IDEMPOTENCE",
     "AUDIT",
-    "NOTIFICATION",
-    "MISSING REASON"
+    "MISSING REASON",
+    "NOTIFICATION"
    ],
    "pruefungen": [
     {
@@ -6873,20 +6875,21 @@
     },
     {
      "porte": "projekteRepository.katalogSetzen",
-     "kontrolle": "NOTIFICATION",
-     "stand": "gruen",
-     "zeile": "src/modules/projekte/repository.js:432",
-     "erwartung": "la ligne citée par le Gate Sweep n'envoie aucun avis : aucune cloche ne sonne pour ce geste (vert du Gate Sweep contredit par la source)",
-     "ergebnis": "ok"
-    },
-    {
-     "porte": "projekteRepository.katalogSetzen",
      "kontrolle": "MISSING REASON",
      "stand": "ohne",
      "grund": "G0",
      "bedeutung": "Das Tor macht nichts rückgängig: ein Grund ist nicht geschuldet",
      "ergebnis": "ok",
      "erwartung": "G0 : la saisie d'un prix sans motif passe ; à l'écran le blur du champ suffit, aucun champ de motif"
+    },
+    {
+     "porte": "projekteRepository.katalogSetzen",
+     "kontrolle": "NOTIFICATION",
+     "stand": "ohne",
+     "grund": "N0",
+     "bedeutung": "Das Tor entscheidet nichts: kein Empfänger ist geschuldet",
+     "ergebnis": "ok",
+     "erwartung": "ohne N0 : sans objet pour cette porte (voir la légende gruende de gate-sweep.json)"
     }
    ],
    "deckt": [
@@ -6894,8 +6897,8 @@
     "kontrolle:projekteRepository.katalogSetzen|DOUBLE CLICK",
     "kontrolle:projekteRepository.katalogSetzen|IDEMPOTENCE",
     "kontrolle:projekteRepository.katalogSetzen|AUDIT",
-    "kontrolle:projekteRepository.katalogSetzen|NOTIFICATION",
     "kontrolle:projekteRepository.katalogSetzen|MISSING REASON",
+    "kontrolle:projekteRepository.katalogSetzen|NOTIFICATION",
     "tor:projekteRepository.katalogSetzen"
    ],
    "banc": {
@@ -7492,8 +7495,8 @@
     "DOUBLE CLICK",
     "IDEMPOTENCE",
     "AUDIT",
-    "NOTIFICATION",
-    "MISSING REASON"
+    "MISSING REASON",
+    "NOTIFICATION"
    ],
    "pruefungen": [
     {
@@ -7536,20 +7539,21 @@
     },
     {
      "porte": "woerterbuchRepository.vorschlagen",
-     "kontrolle": "NOTIFICATION",
-     "stand": "gruen",
-     "zeile": "src/modules/smart/woerterbuchRepository.js:84",
-     "erwartung": "la ligne citée par le Gate Sweep n'envoie aucun avis : aucune cloche ne sonne pour ce geste (vert du Gate Sweep contredit par la source)",
-     "ergebnis": "ok"
-    },
-    {
-     "porte": "woerterbuchRepository.vorschlagen",
      "kontrolle": "MISSING REASON",
      "stand": "ohne",
      "grund": "G0",
      "bedeutung": "Das Tor macht nichts rückgängig: ein Grund ist nicht geschuldet",
      "ergebnis": "ok",
      "erwartung": "G0 : proposer un mot ne défait rien et n'a aucun champ grund ; la proposition passe sans motif"
+    },
+    {
+     "porte": "woerterbuchRepository.vorschlagen",
+     "kontrolle": "NOTIFICATION",
+     "stand": "ohne",
+     "grund": "N0",
+     "bedeutung": "Das Tor entscheidet nichts: kein Empfänger ist geschuldet",
+     "ergebnis": "ok",
+     "erwartung": "ohne N0 : sans objet pour cette porte (voir la légende gruende de gate-sweep.json)"
     }
    ],
    "deckt": [
@@ -7557,8 +7561,8 @@
     "kontrolle:woerterbuchRepository.vorschlagen|DOUBLE CLICK",
     "kontrolle:woerterbuchRepository.vorschlagen|IDEMPOTENCE",
     "kontrolle:woerterbuchRepository.vorschlagen|AUDIT",
-    "kontrolle:woerterbuchRepository.vorschlagen|NOTIFICATION",
     "kontrolle:woerterbuchRepository.vorschlagen|MISSING REASON",
+    "kontrolle:woerterbuchRepository.vorschlagen|NOTIFICATION",
     "tor:woerterbuchRepository.vorschlagen"
    ],
    "banc": {
@@ -11690,8 +11694,8 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:17973 (rechtUmschalten)",
-   "tor": "stammdaten.rechtUmschalten",
+   "herkunft": "src/legacy/App.jsx:17973 (schreibrechtSetzen)",
+   "tor": "rechte.schreibrechtSetzen",
    "eingabe": {
     "bereich": "entscheidung",
     "rolle": "chefin",
@@ -11862,8 +11866,8 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:17973 (rechtUmschalten)",
-   "tor": "stammdaten.rechtUmschalten",
+   "herkunft": "src/legacy/App.jsx:17973 (schreibrechtSetzen)",
+   "tor": "rechte.schreibrechtSetzen",
    "eingabe": {
     "bereich": "entscheidung",
     "rolle": "chefin",
@@ -11907,8 +11911,8 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:17973 (rechtUmschalten)",
-   "tor": "stammdaten.rechtUmschalten",
+   "herkunft": "src/legacy/App.jsx:17973 (schreibrechtSetzen)",
+   "tor": "rechte.schreibrechtSetzen",
    "eingabe": {
     "bereich": "ziele",
     "rolle": "chefin",
@@ -12078,8 +12082,8 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:17973 (rechtUmschalten)",
-   "tor": "stammdaten.rechtUmschalten",
+   "herkunft": "src/legacy/App.jsx:17973 (schreibrechtSetzen)",
+   "tor": "rechte.schreibrechtSetzen",
    "eingabe": {
     "bereich": "ziele",
     "rolle": "chefin",
@@ -14627,10 +14631,11 @@
     {
      "porte": "projekteRepository.loeschen",
      "kontrolle": "NOTIFICATION",
-     "stand": "gruen",
-     "zeile": "src/modules/projekte/repository.js:293",
-     "erwartung": "la ligne citée par le Gate Sweep n'envoie aucun avis : aucune cloche ne sonne pour ce geste (vert du Gate Sweep contredit par la source)",
-     "ergebnis": "ok"
+     "stand": "ohne",
+     "grund": "N0",
+     "bedeutung": "Das Tor entscheidet nichts: kein Empfänger ist geschuldet",
+     "ergebnis": "ok",
+     "erwartung": "ohne N0 : sans objet pour cette porte (voir la légende gruende de gate-sweep.json)"
     },
     {
      "porte": "projekteRepository.loeschen",

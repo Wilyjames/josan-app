@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-10-12T07:58:52.379Z",
+ "erzeugtAm": "2026-10-12T08:29:56.918Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "drehbuch": {
@@ -32,7 +32,7 @@
   "portesEcriture": 511,
   "chaines": 17,
   "portesCiteesInconnues": 43,
-  "lectures": 13666,
+  "lectures": 13663,
   "ancresIntrouvables": 781
  },
  "parJour": {
