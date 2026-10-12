@@ -103,11 +103,39 @@ export function wertAufloesen(v, eingabe) {
   return x;
 }
 
-/** L'ancre de l'action d'un geste : celle du dernier pas qui agit, sinon la première de rezept.anker. */
-export function aktionsAnker(g) {
-  const s = schritteVon(g) || [];
-  for (let i = s.length - 1; i >= 0; i--) if (schreibt(s[i]) && s[i][artVon(s[i])] && typeof s[i][artVon(s[i])] === "string") return s[i][artVon(s[i])];
-  return (g && g.rezept && Array.isArray(g.rezept.anker) && g.rezept.anker[0]) || null;
+/** L'ancre de l'action, dans une liste de pas : celle du DERNIER pas qui agit. */
+function ankerAusSchritten(s) {
+  for (let i = (s || []).length - 1; i >= 0; i--) {
+    const x = s[i];
+    if (schreibt(x) && x[artVon(x)] && typeof x[artVon(x)] === "string") return x[artVon(x)];
+  }
+  return null;
+}
+
+/**
+ * L'ancre de l'action d'un geste : celle du dernier pas qui agit, sinon la
+ * première de `rezept.anker`, SINON CELLE DU GABARIT DE SA FAMILLE ou de sa
+ * porte (`ecran/rezepte/`, apparié par `rezepte.mjs`).
+ *
+ * Le dernier chemin a été ajouté le 12.10 au soir, à la demande de la phase F.
+ * Il n'ajoute aucune devinette : un gabarit qui déclare une porte dans son
+ * champ `toren` DIT que ses pas la jouent, et `rezeptFuerGeste` refuse déjà
+ * d'apparier quand deux gabarits se disputent une porte. Un essai interdit
+ * engendré hérite donc de l'ancre du gabarit, au lieu de rester « sans ancre
+ * d'action » parce que le générateur ne la lui a pas recopiée.
+ *
+ * `katalog` et `suche` sont injectés pour que la fonction reste pure : sans
+ * eux, elle se comporte comme avant.
+ */
+export function aktionsAnker(g, katalog = null, suche = null) {
+  const eigen = ankerAusSchritten(schritteVon(g));
+  if (eigen) return eigen;
+  const genannt = (g && g.rezept && Array.isArray(g.rezept.anker) && g.rezept.anker[0]) || null;
+  if (genannt) return genannt;
+  const treffer = katalog && suche ? suche(g, katalog) : null;
+  if (!treffer || !treffer.rezept) return null;
+  return ankerAusSchritten(treffer.rezept.schritte)
+    || (Array.isArray(treffer.rezept.anker) && treffer.rezept.anker[0]) || null;
 }
 
 /**

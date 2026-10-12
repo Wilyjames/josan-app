@@ -22,6 +22,7 @@ import { fileURLToPath } from "node:url";
 import {
   SCHRITT_ARTEN, schrittArt, schritteVon, pruefeSchritte, schreibt, wertAufloesen, aktionsAnker, mitDoppelklick, trockenAnker, trockenSchritte, ankerGegenBanc,
 } from "../../../scripts/v10/lauf4/ecran/schritte.mjs";
+import { rezeptFuerGeste } from "../../../scripts/v10/lauf4/ecran/rezepte.mjs";
 import { ankerSelektor, schirmAdresse, schirmForm, montagVon, zahlLesen, wertPasst, zustandPasst, wiederholtPruefen } from "../../../scripts/v10/lauf4/ecran/seite.mjs";
 import { kameraArgs, kameraFolien, kameraVorbereiten, barcodeQuelle } from "../../../scripts/v10/lauf4/ecran/kamera.mjs";
 
@@ -74,6 +75,26 @@ describe("LAUF 4 · K9 · les pas d'un geste", () => {
     expect(aktionsAnker({ rezept: { schritte: s } })).toBe("weiter");
     expect(aktionsAnker({ rezept: { anker: ["lohn.speichern"] } })).toBe("lohn.speichern");
     expect(aktionsAnker({})).toBe(null);
+    // ET LE GABARIT DE LA PORTE, en dernier recours (demande de la phase F du
+    // 12.10) : un essai interdit engendré n'a pas l'ancre du geste de scénario
+    // qui joue la même porte, mais le gabarit qui DÉCLARE cette porte l'a.
+    const kat = new Map([
+      ["rz-a", { familie: "rz-a", toren: ["dok.erstellen"], schritte: [{ warte: "x" }, { klick: "dok.senden" }] }],
+      ["rz-b", { familie: "rz-b", toren: ["b.x"], anker: ["b-knopf"] }],
+      ["rz-c", { familie: "rz-c", toren: ["doppelt"], schritte: [{ klick: "c" }] }],
+      ["rz-d", { familie: "rz-d", toren: ["doppelt"], schritte: [{ klick: "d" }] }],
+    ]);
+    expect(aktionsAnker({ tor: "dok.erstellen" }, kat, rezeptFuerGeste)).toBe("dok.senden");
+    expect(aktionsAnker({ tor: "b.x" }, kat, rezeptFuerGeste)).toBe("b-knopf");
+    expect(aktionsAnker({ rezept: { familie: "rz-a" } }, kat, rezeptFuerGeste)).toBe("dok.senden");
+    // l'ancre du geste PASSE AVANT celle du gabarit : le geste a le dernier mot
+    expect(aktionsAnker({ tor: "dok.erstellen", rezept: { anker: ["mienne"] } }, kat, rezeptFuerGeste)).toBe("mienne");
+    // deux gabarits pour une porte : on ne choisit pas, donc toujours null
+    expect(aktionsAnker({ tor: "doppelt" }, kat, rezeptFuerGeste)).toBe(null);
+    // une porte qu'aucun gabarit ne déclare : null, et la faute reste nommée
+    expect(aktionsAnker({ tor: "personne.ne.la.declare" }, kat, rezeptFuerGeste)).toBe(null);
+    // sans catalogue, elle se comporte comme avant
+    expect(aktionsAnker({ tor: "dok.erstellen" })).toBe(null);
     // DOUBLE CLICK : le dernier clic qui agit devient un vrai double clic, les autres pas ne bougent pas
     const d = mitDoppelklick(s);
     expect(d.map(schrittArt)).toEqual(["geh", "warte", "klick", "klick", "lies", "doppelklick"]);

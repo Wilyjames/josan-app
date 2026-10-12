@@ -130,7 +130,7 @@ export function pruefeGesteAmSchirm(g, { bancAnker = null, inventar = null, kata
 
   const refus = g.erwartet && g.erwartet.ergebnis === "refus";
   if (refus) {
-    if (!aktionsAnker(g)) nenne("essai interdit sans ancre d'action : ni rezept.schritte ni rezept.anker");
+    if (!aktionsAnker(g, katalog, rezeptFuerGeste)) nenne("essai interdit sans ancre d'action : ni rezept.schritte, ni rezept.anker, ni le gabarit d'une famille ou d'une porte");
     if (basisNoetig(g)) for (const x of pruefeBasis(g.eingabe && g.eingabe.basis)) nenne(`essai par la base : ${x}`);
     if ((g.kontrollen || []).includes("WRONG ACTOR") && !(g.eingabe && g.eingabe.basis))
       nenne("WRONG ACTOR : la base doit être essayée aussi (eingabe.basis absent)");

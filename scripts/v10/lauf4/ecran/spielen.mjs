@@ -324,7 +324,7 @@ export class Spieler {
     const start = g.rezept && g.rezept.schirm;
     const z = await this.zumSchirm(e, start || null, g);
     if (!z.ok) return { ok: false, ursache: z.ursache, grund: z.grund };
-    const anker = aktionsAnker(g);
+    const anker = aktionsAnker(g, this.katalog, rezeptFuerGeste);
     if (!anker) return { ok: false, ursache: "rezept", grund: "geste interdit sans ancre d'action (rezept.schritte ou rezept.anker)" };
     const aktion = await aktionLesen(e.page, anker, { timeoutMs: Math.min(this.timeoutMs, 8000) });
     let ui;

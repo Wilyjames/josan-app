@@ -1,5 +1,5 @@
 {
-  "erzeugt": "2026-10-12T22:01:24.872Z",
+  "erzeugt": "2026-10-12T22:17:01.007Z",
   "quoi": "LAUF 4, lot K9 : la répétition à sec de l'écran, SANS NAVIGATEUR. La scène est construite depuis chaque geste (chaque ancre nommée est déclarée présente, chaque valeur attendue est déclarée telle quelle), donc tout rouge ici est une faute du Drehbuch ou de l'exécuteur, jamais de l'app, et un vert ne dit rien de l'app. Le jeu à blanc réel (spielen.mjs --trocken) demande la copie figée, les trente états de session et un Chrome : il se joue sur le PC.",
   "tage": [
     "2026-11-26",
@@ -31,10 +31,10 @@
     "2027-01-06",
     "2027-01-07"
   ],
-  "anzahl": 7236,
+  "anzahl": 7267,
   "zaehler": {
     "SKIP": 1455,
-    "ANKER_OK": 2456,
+    "ANKER_OK": 2487,
     "ANKER_FEHLT": 204,
     "BLOCKED": 3121
   },
@@ -249,11 +249,11 @@
     },
     {
       "tag": "2026-11-27",
-      "anzahl": 540,
+      "anzahl": 541,
       "schema": [],
       "zaehler": {
         "SKIP": 219,
-        "ANKER_OK": 97,
+        "ANKER_OK": 98,
         "ANKER_FEHLT": 3,
         "BLOCKED": 221
       },
@@ -444,15 +444,15 @@
         "durchgelassen": 0
       },
       "konten": 30,
-      "beweis": 540
+      "beweis": 541
     },
     {
       "tag": "2026-11-28",
-      "anzahl": 815,
+      "anzahl": 816,
       "schema": [],
       "zaehler": {
         "SKIP": 248,
-        "ANKER_OK": 115,
+        "ANKER_OK": 116,
         "ANKER_FEHLT": 1,
         "BLOCKED": 451
       },
@@ -640,15 +640,15 @@
         "durchgelassen": 0
       },
       "konten": 30,
-      "beweis": 815
+      "beweis": 816
     },
     {
       "tag": "2026-11-29",
-      "anzahl": 817,
+      "anzahl": 818,
       "schema": [],
       "zaehler": {
         "SKIP": 282,
-        "ANKER_OK": 138,
+        "ANKER_OK": 139,
         "ANKER_FEHLT": 1,
         "BLOCKED": 396
       },
@@ -836,15 +836,15 @@
         "durchgelassen": 0
       },
       "konten": 30,
-      "beweis": 817
+      "beweis": 818
     },
     {
       "tag": "2026-11-30",
-      "anzahl": 727,
+      "anzahl": 728,
       "schema": [],
       "zaehler": {
         "SKIP": 237,
-        "ANKER_OK": 100,
+        "ANKER_OK": 101,
         "ANKER_FEHLT": 1,
         "BLOCKED": 389
       },
@@ -1035,15 +1035,15 @@
         "durchgelassen": 0
       },
       "konten": 30,
-      "beweis": 727
+      "beweis": 728
     },
     {
       "tag": "2026-12-01",
-      "anzahl": 216,
+      "anzahl": 217,
       "schema": [],
       "zaehler": {
         "SKIP": 122,
-        "ANKER_OK": 73,
+        "ANKER_OK": 74,
         "BLOCKED": 21
       },
       "unlesbar": [
@@ -1237,15 +1237,15 @@
         "durchgelassen": 0
       },
       "konten": 30,
-      "beweis": 216
+      "beweis": 217
     },
     {
       "tag": "2026-12-02",
-      "anzahl": 205,
+      "anzahl": 206,
       "schema": [],
       "zaehler": {
         "SKIP": 80,
-        "ANKER_OK": 75,
+        "ANKER_OK": 76,
         "BLOCKED": 50
       },
       "unlesbar": [],
@@ -1432,14 +1432,14 @@
         "durchgelassen": 0
       },
       "konten": 30,
-      "beweis": 205
+      "beweis": 206
     },
     {
       "tag": "2026-12-03",
-      "anzahl": 443,
+      "anzahl": 444,
       "schema": [],
       "zaehler": {
-        "ANKER_OK": 174,
+        "ANKER_OK": 175,
         "ANKER_FEHLT": 39,
         "BLOCKED": 230
       },
@@ -1642,14 +1642,14 @@
         "durchgelassen": 0
       },
       "konten": 30,
-      "beweis": 443
+      "beweis": 444
     },
     {
       "tag": "2026-12-04",
-      "anzahl": 574,
+      "anzahl": 575,
       "schema": [],
       "zaehler": {
-        "ANKER_OK": 125,
+        "ANKER_OK": 126,
         "ANKER_FEHLT": 14,
         "BLOCKED": 435
       },
@@ -1847,15 +1847,15 @@
         "durchgelassen": 0
       },
       "konten": 30,
-      "beweis": 574
+      "beweis": 575
     },
     {
       "tag": "2026-12-05",
-      "anzahl": 208,
+      "anzahl": 210,
       "schema": [],
       "zaehler": {
         "ANKER_FEHLT": 31,
-        "ANKER_OK": 141,
+        "ANKER_OK": 143,
         "SKIP": 2,
         "BLOCKED": 34
       },
@@ -2060,16 +2060,16 @@
         "durchgelassen": 0
       },
       "konten": 30,
-      "beweis": 208
+      "beweis": 210
     },
     {
       "tag": "2026-12-06",
-      "anzahl": 264,
+      "anzahl": 266,
       "schema": [],
       "zaehler": {
         "ANKER_FEHLT": 42,
         "SKIP": 3,
-        "ANKER_OK": 143,
+        "ANKER_OK": 145,
         "BLOCKED": 76
       },
       "unlesbar": [
@@ -2297,14 +2297,14 @@
         "durchgelassen": 0
       },
       "konten": 30,
-      "beweis": 264
+      "beweis": 266
     },
     {
       "tag": "2026-12-07",
-      "anzahl": 234,
+      "anzahl": 236,
       "schema": [],
       "zaehler": {
-        "ANKER_OK": 91,
+        "ANKER_OK": 93,
         "ANKER_FEHLT": 32,
         "SKIP": 6,
         "BLOCKED": 105
@@ -2517,14 +2517,14 @@
         "durchgelassen": 0
       },
       "konten": 30,
-      "beweis": 234
+      "beweis": 236
     },
     {
       "tag": "2026-12-08",
-      "anzahl": 219,
+      "anzahl": 221,
       "schema": [],
       "zaehler": {
-        "ANKER_OK": 124,
+        "ANKER_OK": 126,
         "ANKER_FEHLT": 38,
         "BLOCKED": 52,
         "SKIP": 5
@@ -2733,14 +2733,14 @@
         "durchgelassen": 0
       },
       "konten": 29,
-      "beweis": 219
+      "beweis": 221
     },
     {
       "tag": "2026-12-09",
-      "anzahl": 233,
+      "anzahl": 235,
       "schema": [],
       "zaehler": {
-        "ANKER_OK": 194,
+        "ANKER_OK": 196,
         "BLOCKED": 37,
         "SKIP": 2
       },
@@ -2928,14 +2928,14 @@
         "durchgelassen": 0
       },
       "konten": 29,
-      "beweis": 233
+      "beweis": 235
     },
     {
       "tag": "2026-12-10",
-      "anzahl": 115,
+      "anzahl": 117,
       "schema": [],
       "zaehler": {
-        "ANKER_OK": 113,
+        "ANKER_OK": 115,
         "SKIP": 2
       },
       "unlesbar": [],
@@ -2961,14 +2961,14 @@
         "durchgelassen": 0
       },
       "konten": 24,
-      "beweis": 115
+      "beweis": 117
     },
     {
       "tag": "2026-12-11",
-      "anzahl": 127,
+      "anzahl": 129,
       "schema": [],
       "zaehler": {
-        "ANKER_OK": 123,
+        "ANKER_OK": 125,
         "SKIP": 4
       },
       "unlesbar": [],
@@ -3008,14 +3008,14 @@
         "durchgelassen": 0
       },
       "konten": 26,
-      "beweis": 127
+      "beweis": 129
     },
     {
       "tag": "2026-12-12",
-      "anzahl": 78,
+      "anzahl": 80,
       "schema": [],
       "zaehler": {
-        "ANKER_OK": 77,
+        "ANKER_OK": 79,
         "SKIP": 1
       },
       "unlesbar": [],
@@ -3034,14 +3034,14 @@
         "durchgelassen": 0
       },
       "konten": 22,
-      "beweis": 78
+      "beweis": 80
     },
     {
       "tag": "2026-12-13",
-      "anzahl": 72,
+      "anzahl": 74,
       "schema": [],
       "zaehler": {
-        "ANKER_OK": 71,
+        "ANKER_OK": 73,
         "SKIP": 1
       },
       "unlesbar": [],
@@ -3060,14 +3060,14 @@
         "durchgelassen": 0
       },
       "konten": 21,
-      "beweis": 72
+      "beweis": 74
     },
     {
       "tag": "2026-12-14",
-      "anzahl": 109,
+      "anzahl": 111,
       "schema": [],
       "zaehler": {
-        "ANKER_OK": 109
+        "ANKER_OK": 111
       },
       "unlesbar": [],
       "ursachen_zahl": 0,
@@ -3077,14 +3077,14 @@
         "durchgelassen": 0
       },
       "konten": 29,
-      "beweis": 109
+      "beweis": 111
     },
     {
       "tag": "2026-12-15",
-      "anzahl": 115,
+      "anzahl": 117,
       "schema": [],
       "zaehler": {
-        "ANKER_OK": 106,
+        "ANKER_OK": 108,
         "SKIP": 1,
         "BLOCKED": 8
       },
@@ -3160,14 +3160,14 @@
         "durchgelassen": 0
       },
       "konten": 26,
-      "beweis": 115
+      "beweis": 117
     },
     {
       "tag": "2026-12-16",
-      "anzahl": 132,
+      "anzahl": 133,
       "schema": [],
       "zaehler": {
-        "ANKER_OK": 128,
+        "ANKER_OK": 129,
         "SKIP": 4
       },
       "unlesbar": [],
@@ -3207,7 +3207,7 @@
         "durchgelassen": 0
       },
       "konten": 25,
-      "beweis": 132
+      "beweis": 133
     },
     {
       "tag": "2026-12-24",

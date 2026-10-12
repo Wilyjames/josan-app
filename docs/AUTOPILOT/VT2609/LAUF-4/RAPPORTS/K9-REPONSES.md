@@ -186,7 +186,7 @@ Pour re-mesurer sans navigateur : `npx vitest run src/__tests__/lauf4/ecran-netz
 
 `imFenster` comptait déjà les 21 jours et les sept jours d'hiver ; les outils de l'écran ne balayaient que les 21. **Fait**, mais pas comme demandé, et pour une raison mesurée : ajouter les `WINTERTAGE` dans `fensterTage()` les compterait **deux fois** dans `joubar.mjs:40`, qui compose ses jours en `[...fensterTage(), ...WINTERTAGE]` (mesuré avant correction : 35 entrées pour 28 jours distincts). `fensterTage()` garde donc ses 21 jours, et les jours du test s'appellent **`testTage()`** (21 + 7), que `pruefen.mjs` et `leseplan.mjs` prennent.
 
-Mesuré : `pruefen.mjs` sans `--tag` juge **28 jours, 7 236 gestes, 2 256 jouables pour de bon, 101 de plus à blanc, 3 525 à reprendre, 0 faute de schéma**, et `joubar.mjs` garde ses 28 jours distincts.
+Mesuré : `pruefen.mjs` sans `--tag` juge **28 jours, 7 267 gestes, 2 684 jouables pour de bon, 7 de plus à blanc, 3 128 à reprendre, 0 faute de schéma** (remesuré sur `0e7437f88` ; c'était 7 236 et 2 256 sur `3b96d032b`), et `joubar.mjs` garde ses 28 jours distincts.
 
 **Reste ouvert, et pas à moi** : `bilan.mjs:144` et `deckung-plan.mjs:164` définissent **leur propre** `fensterTage` sur 21 jours. La demande « `bilan.mjs --tag 2026-12-24` rend un bilan au lieu d'un refus » n'est donc pas réglée par ce commit : elle revient au lot qui tient ces deux outils, et la correction y est la même (un nom séparé, ou les sept jours ajoutés là où rien ne les respread).
 
@@ -219,13 +219,13 @@ Demande de la mobilisation du 12.10 : prouver le jeu à blanc sur ce qui est dé
 node scripts/v10/lauf4/ecran/probe.mjs --ab 2026-12-10 --bis 2026-12-16
 ```
 
-**748 gestes, 727 traversés (ANKER_OK), 13 SKIP annoncés, 8 BLOCKED.** Les huit sont tous du 15.12 et tous de cause `rezept` : ce sont les huit que le juge donne déjà à reprendre. **Zéro requête sortie, sur les sept jours.** Le code de sortie vaut 1 tant que ces huit n'ont pas leur recette. Les six autres jours passent entiers : 113, 123, 77, 71, 109 et 128 gestes traversés.
+**761 gestes, 740 traversés (ANKER_OK), 13 SKIP annoncés, 8 BLOCKED** (remesuré sur `0e7437f88` ; c'était 748 et 727 sur `3b96d032b`). Les huit sont tous du 15.12 et tous de cause `rezept` : ce sont les huit que le juge donne déjà à reprendre. **Zéro requête sortie, sur les sept jours.** Le code de sortie vaut 1 tant que ces huit n'ont pas leur recette. Les six autres jours passent entiers.
 
 ### ③ Les 28 jours, par cause
 
 | Statut et cause | Gestes | Pour qui |
 |---|---|---|
-| `ANKER_OK` | 2 456 | traversés |
+| `ANKER_OK` | 2 487 | traversés |
 | `BLOCKED` / `rezept` | 3 121 | les lots de gestes : `rezept.familie` puis un gabarit par famille (§1) |
 | `SKIP` / non jouable à l'écran | 1 455 | annoncés par le Drehbuch (`ecran.spielbar: false`), dont **242 pour un motif caduc, voir ci-dessous** |
 | `ANKER_FEHLT` / `objekt` | 204 | **201 ne sont pas des fautes** : le pas nomme un sélecteur CSS de descendance ou un `:nth-of-type` (97 sélecteurs distincts, par exemple `.wm-zelle.wm-neu.today .wm-slot` 30 fois, `.seg button:nth-of-type(4)` 27 fois) qu'une doublure ne peut porter sans maquetter le DOM de l'app. Ils se mesureront au PC. Les **3 autres sont de vraies fautes**, ci-dessous |
@@ -251,4 +251,27 @@ L'ancre répète l'écran. Le joueur cherche donc `[data-anker="ma/heute"]`, qui
 ### ② Le J0
 
 Pas encore jouable : au socle `3b96d032b`, les dix gestes du `J0-PLAN.json` n'ont **ni `rezept`, ni `rezept.schritte`** (zéro sur dix), et leur `akteur.konto` est toujours « compte exact non relevé par M5 ». La fenêtre, elle, ne bloque plus (§4.3 : 0 faute de schéma, sortie 0 chez le juge). Dès que M5 pousse les pas et les comptes, la mesure est d'une commande, et je la rendrai.
+
+## 6. L'ancre de l'action retombe sur le gabarit de la porte — fait, et ce que ça ferme vraiment
+
+Demande de la phase F du 12.10 au soir, présentée comme « le levier qui ferme les 1 461 essais interdits sans ancre ». **Le mécanisme est fait ; le levier, mesuré, n'est pas celui-là, et c'est K12 qui l'avait déjà écrit.**
+
+**Ce qui est fait.** `aktionsAnker` (`ecran/schritte.mjs`) cherche l'ancre de l'action dans cet ordre : le dernier pas qui agit du geste, puis `rezept.anker`, puis — nouveau — **le gabarit de sa famille ou de sa porte** (`ecran/rezepte/`, apparié par `rezeptFuerGeste`). Le juge et le joueur le passent tous les deux. Aucune devinette n'est ajoutée : un gabarit qui déclare une porte dans `toren` DIT que ses pas la jouent, le geste garde le dernier mot avec sa propre ancre, et deux gabarits qui se disputent une porte n'en fournissent aucune. La faute nomme ses trois sources. Bancs : `ecran-schritte` ⑤ et `ecran-pruefen` ③.
+
+**Ce que ça ferme aujourd'hui, mesuré avant/après sur le même arbre (`0e7437f88`) : 1 461 → 1 459, soit deux gestes.** Le catalogue contient un seul gabarit (`rz-dok-lohn-senden`, une porte). Je ne vous annonce pas davantage que ce que la mesure donne.
+
+**Pourquoi ce levier ne peut pas fermer 1 461, et K12 l'avait mesuré** (`ANCRES-ESSAIS-INTERDITS-K12.md`) : les 1 461 fautes se répartissent **à plat sur 497 portes, trois gestes par porte en moyenne, cinq au plus**. Mesuré de mon côté sur la tête d'aujourd'hui : un gabarit pour les **dix** portes les plus lourdes fermerait **62** gestes ; pour les **cinquante** premières, **259**. Atteindre 1 459 demanderait donc environ cinq cents gabarits, et K12 a mesuré que pour 171 de ces portes aucune ancre n'existe nulle part : ces gabarits-là sont du vrai travail à la source, pas une recopie.
+
+**Le levier que K12 a mesuré est l'HÉRITAGE, et il vaut 971 gestes** : pour 328 portes (959 gestes), l'ancre existe déjà sur un geste de scénario du même Drehbuch qui joue la même porte ; six portes de plus (12 gestes) l'ont au registre de couverture. K12 route cela vers **le générateur des essais (lot K4)**, et c'est la bonne place : c'est au générateur de recopier dans l'essai ce que le geste de scénario porte déjà.
+
+**Ce que je peux faire si la coordination le préfère chez moi**, et que je n'ai pas fait de ma propre initiative : `aktionsAnker` pourrait aussi retomber sur l'ancre d'un autre geste du même Drehbuch jouant la même porte. Je ne l'ai pas posé parce que ce serait l'exécuteur qui déciderait quel geste fait foi, sans qu'aucun auteur l'ait déclaré — exactement l'improvisation que le §1 bis refuse. Avec une règle écrite (« l'essai hérite du geste de scénario de même porte et de même jour, et de lui seul »), c'est quelques lignes de plus et un banc ; dites-le et je le pose.
+
+**Par où commencer, pour celui qui écrit les gabarits** : les douze portes les plus lourdes, qui valent 72 gestes à elles seules.
+
+| Gestes fermés | Porte |
+|---|---|
+| 12 | `verwaltungRepository.mitarbeiterEntfernt` |
+| 8 | `durchfuehrungRepository.setzen` |
+| 7 | `sonstigeAntraegeRepository.checkinKorrigieren` |
+| 5 | `planungRepository.writeWeek`, `kraftstoffRepository.annehmen`, `kraftstoffRepository.ablehnen`, `bilanzRepository.wochenbildVormerken`, `bueroRepository.konditionEntfernen`, `bueroRepository.monatOeffnen`, `bueroRepository.pruefungAufheben`, `lnDossierRepository.phaseZuruecknehmen`, `lohnRepository.freigabeZuruecknehmen` |
 
