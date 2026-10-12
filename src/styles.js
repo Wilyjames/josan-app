@@ -3166,7 +3166,24 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
 .td-cal-d{position:relative;min-height:52px;border:1px solid ${C.lineSoft};background:#fff;cursor:pointer;padding:4px 5px;text-align:left;display:flex;flex-direction:column;align-items:flex-start;gap:2px}
 .td-cal-d:hover{background:${C.shell}}
 .td-cal-d.aus{background:#FAFAF8;color:var(--tx-muted)}
-.td-cal-d.aus .td-cal-n{color:${C.slate2};opacity:.6}
+/* 12.10.2026 · LAUF 4, phase D · LE JOUR HORS DU MOIS : C ETAIT L OPACITE,
+   PAS LA TEINTE. M3 relevait 2,52, et c est le contraste de la teinte SEULE ;
+   l opacite de 60 % se compose par-dessus, et le vrai chiffre est 1,68. La
+   composition est deterministe, donc je l ai calculee a la main : aucune
+   couleur ne passe le seuil derriere cette opacite (le meilleur candidat de
+   la maison, --tx-body, tombe a 2,93). C est donc l opacite qui part, et l
+   atténuation se fait par la COULEUR seule.
+   LA HIERARCHIE EST GARDEE, et c est ce qui rend le geste honnete : le jour
+   DU mois reste le plus affirme (--tx-body, 7,83) et celui qui n en est pas
+   s adoucit (--tx-muted, 5,62). Les deux passent, et on voit encore lequel
+   est lequel.
+   ET CE N EST PAS UN CONTROLE DESACTIVE, que WCAG 1.4.3 exempterait : le JSX
+   le pose sur la negation de z.imMonat, un jour hors du mois affiche, et son
+   bouton garde son onClick. Verifie avant de le croire.
+   (Troisieme accent grave inverse mange par ce gabarit aujourd hui : un
+   commentaire de cette feuille n en porte AUCUN, jamais.)
+   Preuve : src/__tests__/lauf4/harmonie-kalender.test.js */
+.td-cal-d.aus .td-cal-n{color:var(--tx-muted)}
 .td-cal-d.heute{outline:2px solid ${C.prim};outline-offset:-2px}
 .td-cal-d.sel{background:#E7EEF6}
 .td-cal-d.hat{border-left:3px solid ${C.blue}}
