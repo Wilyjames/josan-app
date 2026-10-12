@@ -42,10 +42,23 @@ const LECTURES_EN_POST = [/\/rpc\/[a-z_]*lesen$/, /\/rpc\/[a-z_]*_holen$/, /\/au
 
 const inv = JSON.parse(readFileSync(`${W}/docs/AUTOPILOT/VT2609/APP-STRUKTUR-LAUF-3.json`, "utf8")).elemente || [];
 const MIENS = ["einsatzleiter", "lohn", "fuhrpark", "kraftstoff", "master"];
+// --art : « ansicht » (les 68 vues, par défaut) ou « schirm-p5 ». Dix des 52
+// écrans P5 ont une adresse et s'auditent comme une vue ; les 42 autres sont
+// des panneaux internes, nommés dans P5-A-OUVRIR.json, et l'auditeur les écarte
+// de lui-même avec le verdict NON_ADRESSABLE.
+const ART = arg("--art", "ansicht");
 const vuesDuProfil = inv
-  .filter((x) => x.art === "ansicht")
+  .filter((x) => x.art === ART)
   .filter((v) => MIENS.find((m) => (v.profile || []).includes(m)) === PROFIL)
-  .map((v) => v.id);
+  .map((v) => v.id)
+  // Les panneaux internes sont écartés ICI, pas mesurés puis refusés quatre
+  // fois chacun : ils sont déjà inscrits, un par un, dans P5-A-OUVRIR.json et
+  // dans les 42 constats BEFUNDE. Les porter aussi dans le journal des mesures
+  // y mettrait des centaines de lignes qui n'apprennent rien.
+  .filter((id) => {
+    if (ART !== "schirm-p5") return true;
+    try { seite.schirmAdresse(id, "2026-12-03"); return true; } catch { return false; }
+  });
 const lot = vuesDuProfil.slice(DE, A);
 
 // CONDAMNÉES par l'ordre du 12.10 : le Tutorial est supprimé en entier et
