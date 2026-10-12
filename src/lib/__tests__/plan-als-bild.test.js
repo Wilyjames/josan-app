@@ -6,9 +6,10 @@
 //  texte actuel ; qu'ils reçoivent plutôt une image avec tout ».
 //
 //  Ce banc tient trois promesses : l'image est lue du MÊME modèle que le
-//  texte (rien de ce que le texte dit ne manque à l'image), une carte par
-//  Schicht avec son état, et un texte d'accompagnement qui garde les routes
-//  qu'une image ne sait pas porter.
+//  texte (rien de ce que le texte dit ne manque à l'image), une ligne par
+//  jour travaillé avec son état, et, au PC, le chat du BON numéro ouvert
+//  sans texte, l'image ou le texte formaté prêts à coller (Wilfrid, 12.10 :
+//  « le bon chat + Ctrl+V »).
 // ============================================================
 import { describe, it, expect } from "vitest";
 import fs from "node:fs";
@@ -103,7 +104,9 @@ describe("le plan en image dit tout ce que dit le texte", () => {
     }
   });
 
-  it("la route n'est pas dessinée (une image ne se clique pas) : elle part dans le texte d'accompagnement", () => {
+  // Wilfrid, 12.10 : « un texte lunaire qui n'a rien à voir » — les routes en
+  // longues URL noyaient l'image. L'image porte le plan ; la légende la nomme.
+  it("ni l'image ni sa légende ne portent d'URL ; la légende tient en trois lignes", () => {
     const mitRoute = woche();
     mitRoute.blocks[0].days[MO].tp = "https://maps.google.com/?q=50.94,6.95";
     const ein2 = weekEinsaetze(mitRoute);
@@ -112,10 +115,9 @@ describe("le plan en image dit tout ce que dit le texte", () => {
     expect(e.route).not.toBe("");
     const karte = kartenFelder(e, T).map((f) => `${f.label || ""} ${f.text}`).join("\n");
     expect(karte).not.toContain("https://");
-    expect(karte).toContain("Link in der Nachricht");
+    expect(karte).not.toContain("Route");
     const begleit = planBildBegleittext("Ali Arbeiter", mitRoute, ein2, 0, {}, SD);
-    expect(begleit).toContain(e.route);
-    expect(begleit).toContain(PLAN_BITTE);
+    expect(begleit).toBe(`*JOSAN-BAHNBETRIEB · Einsatzplan KW ${P2.kw}*\nAli Arbeiter\n\n${PLAN_BITTE}`);
   });
 
   it("un jour annulé est une carte grise, sans consigne (n°270)", () => {
@@ -138,19 +140,30 @@ describe("le plan en image dit tout ce que dit le texte", () => {
   });
 });
 
-describe("l'écran WhatsApp envoie l'image", () => {
+describe("l'écran WhatsApp : le bon chat, puis Strg+V", () => {
   const APP = fs.readFileSync(path.resolve(process.cwd(), "src/legacy/App.jsx"), "utf8");
-  const i = APP.indexOf("const bildSenden=async()=>{");
-  const k = APP.slice(i, APP.indexOf("};", APP.indexOf("toast(kopiert?", i)) + 2);
-  it("au téléphone par le partage du système, au PC par le presse-papiers et le chat de l'homme", () => {
-    expect(i).toBeGreaterThan(-1);
-    expect(k).toMatch(/navigator\.share\(\{files:\[datei\],text:curBegleit\}\)/);
-    expect(k).toMatch(/navigator\.clipboard\.write\(\[new window\.ClipboardItem\(\{"image\/png":bild\.blob\}\)\]\)/);
-    expect(k).toMatch(/window\.open\(waLink\(curTel,curBegleit\)/);
-    expect(k).toMatch(/if\(!kopiert\)ladeBild\(datei\)/);
+  const stueck = (deb, fin) => { const i = APP.indexOf(deb); return i < 0 ? "" : APP.slice(i, APP.indexOf(fin, i) + fin.length); };
+  const bild = stueck("const bildSenden=async()=>{", "senden.\"));};");
+  const text = stueck("const textSenden=async(ev)=>{", "senden.\"));};");
+  it("le chat s'ouvre sur le BON numéro et SANS texte (au PC, le texte d'accompagnement était « lunaire »)", () => {
+    expect(APP).toMatch(/const chatOeffnen=\(\)=>window\.open\(waLink\(curTel,""\),"_blank","noopener"\)/);
   });
-  it("l'envoi pose la date d'envoi, comme le lien texte", () => {
-    expect(k).toMatch(/gesendet\(\)/);
+  it("l'image : partagée au téléphone, copiée au PC (téléchargée si le presse-papiers refuse), puis le chat", () => {
+    expect(bild).not.toBe("");
+    expect(bild).toMatch(/if\(amTelefon\(\)&&navigator\.canShare&&navigator\.canShare\(\{files:\[datei\]\}\)\)/);
+    expect(bild).toMatch(/navigator\.clipboard\.write\(\[new window\.ClipboardItem\(\{"image\/png":bild\.blob\}\)\]\)/);
+    expect(bild).toMatch(/if\(!kopiert\)ladeBild\(datei\);\s*chatOeffnen\(\);/);
+  });
+  it("le texte formaté : copié au PC (émoticônes et gras intacts au collage), puis le chat ; au téléphone, le lien", () => {
+    expect(text).not.toBe("");
+    expect(text).toMatch(/if\(amTelefon\(\)\)\{gesendet\(\);return;\}/);
+    expect(text).toMatch(/navigator\.clipboard\.writeText\(curMsg\)/);
+    expect(text).toMatch(/chatOeffnen\(\);/);
+    expect(APP).toMatch(/onClick=\{textSenden\}/);
+  });
+  it("la consigne reste affichée sous les boutons, et l'envoi pose la date d'envoi", () => {
+    expect(APP).toMatch(/kopiertHinweis&&kopiertHinweis\.fuer===cur&&<div className="hint wax-kopiert no-print">/);
+    expect(bild).toMatch(/gesendet\(\)/);
     expect(APP).toMatch(/const gesendet=\(\)=>setWaState\(\{\.\.\.waState,\[curKey\]:new Date\(\)\.toISOString\(\)\}\)/);
   });
 });

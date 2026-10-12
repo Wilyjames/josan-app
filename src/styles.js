@@ -573,6 +573,7 @@ td.r,th.r{white-space:nowrap}
 /* 12.10.2026 : l'aperçu du plan en image (WhatsApp) et sa bascule Text / Bild. */
 .wax-vorschau{display:flex;gap:8px;padding:10px 20px 0}
 .wax-vorschau .btn-ghost.on{font-weight:var(--fw-stark)}
+.wax-kopiert{margin:10px 20px 0;font-weight:var(--fw-stark)}
 .wax-bild{display:block;width:100%;max-width:560px;height:auto;margin-left:auto;border-radius:10px}
 button.btn-wa:disabled{opacity:.55;cursor:default}
 .wax-bubble{background:#DCF8C6;border-radius:12px;border-top-right-radius:3px;padding:12px 14px 8px;max-width:560px;margin-left:auto;font-size:var(--fs-sm);line-height:1.55;color:#0b1e12;white-space:pre-wrap;word-break:break-word;box-shadow:0 1px 1px rgba(0,0,0,.13);position:relative}

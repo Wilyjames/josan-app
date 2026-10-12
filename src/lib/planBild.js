@@ -91,7 +91,6 @@ export function kartenFelder(e, T) {
   feld("🧾 Kunde", `${e.kunde}${e.kunde && e.anr ? " · " : ""}${e.anr ? `A-Nr. ${e.anr}` : ""}`);
   feld("🗺 Adresse", e.addr);
   feld("📍 Treffpunkt", e.treffpunkt);
-  if (e.route) feld("➡️ Route", "Link in der Nachricht");
   feld("👤 Ansprechpartner", e.ap);
   if (e.sakra) feld("⭐ Sakra", e.sakra.du ? `Du bist Sakra dieser Schicht (${e.sakra.funktion})`
     : `${e.sakra.name}${e.sakra.tel ? ` (+${e.sakra.tel})` : ""}`);

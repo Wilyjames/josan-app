@@ -12591,10 +12591,17 @@ function WhatsAppExport({data,week,wi,hinweise,conf,setConf,waState,setWaState,t
   //  image avec tout, là ils ont rapidement l'info ». L'image est peinte du
   //  MÊME modèle que le texte (`planModell`), dans la langue de la fiche.
   //  WhatsApp ne prend pas d'image par un lien wa.me : au téléphone, le
-  //  partage du système l'emporte (on y choisit le contact) ; au PC, l'image
-  //  va dans le presse-papiers et le chat de l'homme s'ouvre avec le texte
-  //  d'accompagnement (les routes, qu'une image ne sait pas porter) : Strg+V,
-  //  puis Envoyer. Sans presse-papiers, l'image se télécharge.
+  //  partage du système l'emporte (on y choisit le contact).
+  //
+  //  12.10.2026 (soir) — MESURÉ CHEZ WILFRID, À L'APPLICATION WHATSAPP DE
+  //  WINDOWS : « WhatsApp sans image, avec un texte lunaire … même le texte
+  //  n'a pas d'émoticône ». Le lien wa.me ouvrait l'application avec le texte
+  //  d'accompagnement (routes en longues URL), et le passage par Windows y
+  //  perd les émoticônes. Son choix : « le bon chat + Ctrl+V ». Au PC le clic
+  //  copie donc l'image (ou le texte formaté) et ouvre le chat du BON numéro
+  //  SANS texte ; la consigne reste affichée sous les boutons. Coller garde
+  //  l'image, les émoticônes et la mise en forme. Sans presse-papiers,
+  //  l'image se télécharge.
   // ============================================================
   const[vorschau,setVorschau]=useState("text");
   const[bild,setBild]=useState(null); // { fuer, blob, url }
@@ -12620,12 +12627,16 @@ function WhatsAppExport({data,week,wi,hinweise,conf,setConf,waState,setWaState,t
   const bildBereit=!!(bild&&bild.fuer===bildFuer);
   const ladeBild=(datei)=>{const a=document.createElement("a");a.href=URL.createObjectURL(datei);a.download=datei.name;
     document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);};
+  const[kopiertHinweis,setKopiertHinweis]=useState(null); // { fuer, text }
+  const gesendet=()=>setWaState({...waState,[curKey]:new Date().toISOString()});
+  const amTelefon=()=>typeof window!=="undefined"&&!!window.matchMedia&&window.matchMedia("(pointer:coarse)").matches;
+  // le chat du BON numéro, sans texte : ce qui part est collé (Strg+V)
+  const chatOeffnen=()=>window.open(waLink(curTel,""),"_blank","noopener");
+  const hinweisZeigen=(text)=>{setKopiertHinweis({fuer:cur,text});toast(text);};
   const bildSenden=async()=>{
     if(!bildBereit)return;
     const datei=new File([bild.blob],`Einsatzplan-KW${curModell.kw}-${cur.replace(/[^\p{L}\p{N}]+/gu,"_")}.png`,{type:"image/png"});
-    const gesendet=()=>setWaState({...waState,[curKey]:new Date().toISOString()});
-    const telefon=typeof window!=="undefined"&&!!window.matchMedia&&window.matchMedia("(pointer:coarse)").matches;
-    if(telefon&&navigator.canShare&&navigator.canShare({files:[datei]})){
+    if(amTelefon()&&navigator.canShare&&navigator.canShare({files:[datei]})){
       try{await navigator.share({files:[datei],text:curBegleit});gesendet();}
       catch(e){if(!e||e.name!=="AbortError")console.warn("[wa] Teilen",e);}
       return;}
@@ -12634,10 +12645,21 @@ function WhatsAppExport({data,week,wi,hinweise,conf,setConf,waState,setWaState,t
       await navigator.clipboard.write([new window.ClipboardItem({"image/png":bild.blob})]);kopiert=true;}}
     catch{/* presse-papiers refusé : l'image se télécharge */}
     if(!kopiert)ladeBild(datei);
-    window.open(waLink(curTel,curBegleit),"_blank","noopener");
+    chatOeffnen();
     gesendet();
-    toast(kopiert?tt("Bild kopiert — im WhatsApp-Chat mit Strg+V einfügen und senden.")
+    hinweisZeigen(kopiert?tt("Bild kopiert — im WhatsApp-Chat mit Strg+V einfügen und senden.")
       :tt("Bild heruntergeladen — im WhatsApp-Chat anhängen und senden."));};
+  // le texte formaté, même geste au PC ; au téléphone le lien wa.me garde
+  // ses émoticônes et part tel quel
+  const textSenden=async(ev)=>{
+    if(amTelefon()){gesendet();return;}
+    ev.preventDefault();
+    let kopiert=false;
+    try{if(navigator.clipboard){await navigator.clipboard.writeText(curMsg);kopiert=true;}}catch{/* refusé : le lien porte le texte */}
+    if(!kopiert){window.open(waLink(curTel,curMsg),"_blank","noopener");gesendet();return;}
+    chatOeffnen();
+    gesendet();
+    hinweisZeigen(tt("Text kopiert — im WhatsApp-Chat mit Strg+V einfügen und senden."));};
   return(<div className="wax">
     <div className="wax-bar no-print">
       {darfConf&&<button className="btn-dark" onClick={sendAll}>📨 <span>{tt("Plan an alle senden")}</span></button>}
@@ -12682,11 +12704,14 @@ function WhatsAppExport({data,week,wi,hinweise,conf,setConf,waState,setWaState,t
               title={tt("Bestätigung kam per WhatsApp / Telefon? Hier manuell setzen.")}
               onClick={()=>go("unbest")}>💬 {tt("Rückmeldung erfassen")}</button>}
             <button className="btn-ghost sm" onClick={()=>copy(curMsg)}>{tt("Kopieren")}</button>
-            <a className="btn-wa" href={waLink(curTel,curMsg)} target="_blank" rel="noreferrer" onClick={()=>setWaState({...waState,[curKey]:new Date().toISOString()})}>{I.send}<span>WhatsApp</span></a>
+            <a className="btn-wa" href={waLink(curTel,curMsg)} target="_blank" rel="noreferrer" onClick={textSenden}>{I.send}<span>WhatsApp</span></a>
             <button className="btn-wa" disabled={!bildBereit} onClick={bildSenden}
               title={tt("Plan als Bild: am Handy über Teilen, am PC kopiert und im Chat einfügen.")}>
               🖼 <span>{bildBereit?tt("Als Bild senden"):tt("Wird geladen …")}</span></button></div>
         </div>
+        {/* 12.10.2026 — la consigne reste là le temps de coller : un toast
+            disparaît pendant que WhatsApp s'ouvre. */}
+        {kopiertHinweis&&kopiertHinweis.fuer===cur&&<div className="hint wax-kopiert no-print">📋 {kopiertHinweis.text}</div>}
         {/* S03 — le retrait JOUR PAR JOUR. Il n'apparaît que pour le rôle qui
             a le droit d'écrire dans « bestaetigung » ; les autres ne voient
             pas un bouton qui les refuserait. */}
