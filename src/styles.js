@@ -2038,7 +2038,23 @@ img,svg,canvas,video{max-width:100%;height:auto}
 .sec-n{background:transparent;color:#8F6E2C;font-weight:700;font-size:var(--fs-xl);box-shadow:none;border-radius:0}
 .sec-t{color:#1A2738;text-transform:none;letter-spacing:.01em;font-size:var(--fs-lg);font-weight:600;text-shadow:none}
 .sec-act .linkbtn{color:#8F6E2C}
-.sec-sub{color:#5F656F}
+/* 12.10.2026 · LAUF 4, phase D · sombre (M3 : contraste 2,72 · 84 occurrences) —
+   ICI VIVAIT « .sec-sub{color:#5F656F} », ET C'ÉTAIT LA VALEUR CLAIRE DU JETON,
+   RECOPIÉE EN DUR. Le jeton --tx-muted vaut #5F656F en clair et #9AA4B2 en
+   sombre ; la ligne 419 l'emploie correctement (color:var(--tx-muted)). Cette
+   copie-ci, posée PLUS BAS à spécificité égale, gagnait par l'ordre et figeait
+   la teinte claire dans les deux thèmes — sans rien changer en clair (même
+   valeur) et en cassant le sombre : 2,53 à 2,76 sur le dégradé de .sec-h, là
+   où le jeton rend 5,90 à 6,43. Un nom qui ne dit pas ce que la valeur EST,
+   c'est ce qu'une couleur en dur fait d'un jeton.
+   CORRIGÉ EN RETIRANT LA LIGNE, et non en posant une reprise
+   [data-theme=dark] par-dessus : une reprise aurait gardé DEUX couleurs en dur
+   à tenir, et le même écart serait revenu au premier changement de palette. La
+   419 redevient gagnante, donc le sombre est servi par le jeton, comme partout
+   ailleurs. Ses quatre voisines du même bloc (.sec-h, .sec-h:after, .sec-n,
+   .sec-t) ont bien leur reprise sombre ci-dessous : .sec-sub était la seule
+   sans — c'était le signe.
+   Preuve avant/après : src/__tests__/lauf4/harmonie-sombre-sec-sub.test.js */
 [data-theme=dark] .sec-h{background:linear-gradient(180deg,#1E2836,#18212D);border-bottom:1px solid #2A3543}
 [data-theme=dark] .sec-h:after{background:#D8B978;opacity:.9}
 [data-theme=dark] .sec-n{color:#E4C98D}
