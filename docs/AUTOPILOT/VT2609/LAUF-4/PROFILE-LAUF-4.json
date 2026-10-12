@@ -3392,25 +3392,18 @@
      "v3": [
       "DREHBUCH-14-TAGE.json#2026-11-30/teamleiter/2"
      ]
-    }
-   ],
-   "nichtGetragen": [
-    {
-     "ref": "DREHBUCH-14-TAGE.json#2026-11-26/teamleiter/1",
-     "texte": "T11 ② Les Ziele deviennent des Aufgaben pour les seize comptes (assignée, System, Selbst) ; l'Organisation est proposée puis acceptée",
-     "preuve": "aucun data-anker ni fonction de la Seitenabdeckung ne porte ce renvoi dans le code d'aujourd'hui"
     },
     {
-     "ref": "DREHBUCH-14-TAGE.json#2026-12-08/teamleiter/1",
-     "texte": "EXPÉRIENCE · les écrans de ce profil sont mesurés à TROIS réglages, par les instruments de la maison et jamais à l'œil : téléphone vertical à 375 px, mode sombre (prefers-color-scheme), police au cran 140 %. La règle : aucun défilement horizontal de la page, aucun texte coupé ni chevauchant, aucune hauteur qui suit les données sans borne, chaque panneau défile dans son cadre avec son en-tête hors du défilement, et le menu reste tenu au cran 140 %",
-     "preuve": "aucun data-anker ni fonction de la Seitenabdeckung ne porte ce renvoi dans le code d'aujourd'hui"
-    },
-    {
-     "ref": "DREHBUCH-14-TAGE.json#2026-12-09/teamleiter/0",
-     "texte": "CLOCHES · ce profil relit les cloches que les maillons de chaîne lui ont envoyées (T7 5) : chacune est ARRIVÉE, elle nomme son objet, elle s'ouvre sur lui, et elle se retire une fois lue. Une cloche attendue qui manque est un défaut, et une cloche arrivée chez le mauvais profil aussi",
-     "preuve": "aucun data-anker ni fonction de la Seitenabdeckung ne porte ce renvoi dans le code d'aujourd'hui"
+     "id": "teamleiter:tag:organisation-akzeptieren",
+     "takt": "tag",
+     "titel": "Überwachung : accepter (ou reprendre) l'Organisation (échéance) qu'un porteur a proposée pour une Aufgabe assignée",
+     "beleg": "src/modules/koordination/repository.js:671 (todoOrganisationAkzeptieren), Seitenabdeckung:teamleiter-aufgabe-organisation",
+     "v3": [
+      "DREHBUCH-14-TAGE.json#2026-11-26/teamleiter/1"
+     ]
     }
    ],
+   "nichtGetragen": [],
    "zuErledigen": {
     "boitesVues": [
      "postfach",
