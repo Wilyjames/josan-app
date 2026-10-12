@@ -65,6 +65,7 @@ const QUAND_MEME = arg("--quand-meme", null);
 // morceau d entree porte l empreinte de son contenu) et le serveur ne peut plus
 // lui glisser un autre paquet.
 const ATTENDU_ENTREE = arg("--attendu-entree", null);
+const MALGRE_LE_MONTAGE = arg("--malgre-le-montage", null);
 const REFERENCE = arg("--reference", "C:/Users/wilfr/josan-app");
 const ECRIRE = process.argv.includes("--ecrire");
 const FICHIER = join(W, "docs/AUTOPILOT/VT2609/LAUF-4/P5-A-OUVRIR.json");
@@ -169,7 +170,51 @@ const fermerLeVoile = async (page) => {
   await page.keyboard.press("Escape").catch(() => {});
   await page.waitForTimeout(700);
   v = await voileOuvert(page);
-  return { ferme: !v.ouvert, comment: v.ouvert ? `IL RESTE OUVERT (${v.quoi}) : les pas suivants seraient mesures sous un voile, donc faux` : "par Echap" };
+  if (!v.ouvert) return { ferme: true, comment: "par Echap" };
+  // L'EXCEPTION NOMMÉE : SIX voiles n'ont NI croix NI Échap, et pour eux le clic
+  // sur le FOND est la seule porte neutre. Recensés mécaniquement sur les 2 160
+  // ancres du dépôt, tous dans la coquille et au même code à la virgule :
+  // `plan.import-vorschau`, `plan.schicht-detail`, `kette.fenster`,
+  // `wochenplan.soll-bogen`, `wochenplan.schichten-bogen`,
+  // `wochenplan.duplizieren-bogen`. Pour ceux-là l'ancre à CONSTATER et la
+  // poignée de SORTIE sont le MÊME élément : on constate d'abord, on ferme
+  // ensuite — jamais l'inverse, sinon on referme avant d'avoir vu.
+  //
+  // Le cas se MESURE au lieu de se lire dans une liste : « pas de croix, Échap
+  // sans effet » se constate, et la règle vaut pour un septième si un lot en
+  // ajoute un. On clique le fond EN SON PROPRE POINT (le coin haut-gauche, hors
+  // de la boîte qu'il porte), parce que son onClick ne ferme que si la cible est
+  // le fond lui-même et non un enfant.
+  const fond = page.locator(".modal-bg").first();
+  if (await fond.count().catch(() => 0)) {
+    const boite = await fond.boundingBox().catch(() => null);
+    if (boite) await page.mouse.click(boite.x + 3, boite.y + 3).catch(() => {});
+    await page.waitForTimeout(700);
+    v = await voileOuvert(page);
+    if (!v.ouvert) return { ferme: true, comment: "par un clic sur le FOND, sa seule porte neutre : ce voile n a ni croix « × » ni Echap (les six voiles de la coquille sont dans ce cas)" };
+  }
+  return { ferme: false, comment: `IL RESTE OUVERT (${v.quoi}) apres la croix, Echap et le clic sur le fond : les pas suivants seraient mesures sous un voile, donc faux` };
+};
+
+/**
+ * LES ÉCRANS QUI ÉCRIVENT SANS AUCUN CLIC. Une garde par liste de verbes ne les
+ * rattrape pas : il n'y a pas de bouton du tout, l'écriture part d'un
+ * `useEffect` au montage. Relevé de la fenêtre de la porte 3 :
+ * `KontrolleVorbereiten` appelle `Promise.resolve(onVorbereiten({…}, {…,
+ * nachfuehrung: true}))` au montage. La seule garde qui tienne est
+ * `vorbereitung.refus` : ouvrir la Kontrolle SANS jour visé rend le refus
+ * `kein_tag` et l'effet sort.
+ *
+ * Tant que cette condition de sûreté n'a pas été PROUVÉE à l'écran, le
+ * vérificateur s'abstient et le DIT. Une abstention mesurée vaut mieux qu'une
+ * écriture faite en voulant « juste regarder ».
+ */
+const ECRIT_AU_MONTAGE = {
+  "kontrolle-vorbereiten": {
+    preuve: "KontrolleVorbereiten : un useEffect appelle onVorbereiten(...) au montage, sans clic",
+    surete: "ouvrir la Kontrolle SANS jour vise (vorbereitung.refus = kein_tag, l effet sort). Donc JAMAIS depuis une Schicht, qui passe un tag, sur une AKTE portant deja un Kontrollbogen.",
+    etat: "condition de surete NON encore prouvee a l ecran",
+  },
 };
 
 /** De quoi dire si l hote a rendu quelque chose, ou s il est vide. */
@@ -206,6 +251,16 @@ try {
   if (!pose.ok) throw new Error("la maison ne se pose pas : " + pose.grund);
 
   for (const s of aVerifier) {
+    // Un ecran qui ecrit AU MONTAGE ne s ouvre pas « pour voir ».
+    const montage = ECRIT_AU_MONTAGE[s.id];
+    if (montage && !MALGRE_LE_MONTAGE) {
+      s.ouverture.mesuree_a_l_ecran = false;
+      s.ouverture.cause_si_echec = `ABSTENTION : cet ecran ECRIT AU MONTAGE, sans aucun clic (${montage.preuve}). Condition de surete : ${montage.surete} — ${montage.etat}. Le vérificateur ne l ouvre pas tant qu elle n est pas prouvee ; passe --malgre-le-montage "<motif>" pour le faire sciemment, et le motif voyagera avec la preuve.`;
+      s.ouverture.ecrit_au_montage = montage;
+      compte.abstention_ecriture_au_montage = (compte.abstention_ecriture_au_montage || 0) + 1;
+      console.log(`  ⊘ ${s.id.padEnd(28)} ABSTENTION : ecrit au montage, sans clic — condition de surete non prouvee`);
+      continue;
+    }
     const essais = s.ouverture.portes && s.ouverture.portes.length
       ? s.ouverture.portes
       : [{ sicht: s.ouverture.hote, anker: s.ouverture.anker_alle || [s.ouverture.anker], weg: s.ouverture.chemin }];

@@ -123,12 +123,36 @@ export async function datierLeServi(base, { marqueurs = null, reference = AUTRE_
   if (!idx.ok) return { ok: false, grund: `index.html ne se lit pas sur ${racine} — ${idx.grund} : le serveur ne sert pas, ou pas la` };
 
   // Les morceaux que la page nomme elle-même (script + modulepreload).
-  const nommes = [...new Set([...idx.t.matchAll(/(?:src|href)="([^"]*\/?assets\/[^"]+\.js)"/g)].map((m) => m[1]))];
-  const entree = (nommes.find((x) => /\/index-[^/]+\.js$/.test(x)) || nommes[0] || null);
+  // UN SERVEUR VITE DE DÉVELOPPEMENT NE NOMME AUCUN `assets/*.js` : son
+  // index.html nomme `/@vite/client` et un module `/src/…`. Ma première version
+  // n'y trouvait rien, `entree` valait null, et `lire(null)` LEVAIT — sortie 1
+  // par PLANTAGE. Or un garde qui plante n'est pas un garde qui refuse : le
+  // script appelant ne distingue pas les deux, et c'est le sol même des passes
+  // du cloud, qui mesurent un Vite. On prend donc l'entrée du
+  // `<script type="module" src="…">` quel que soit son chemin.
+  const scripts = [...new Set([...idx.t.matchAll(/<script[^>]*\ssrc="([^"]+)"/g)].map((m) => m[1]))];
+  const prechargees = [...new Set([...idx.t.matchAll(/<link[^>]*\shref="([^"]+\.(?:js|jsx|ts|tsx|mjs))"/g)].map((m) => m[1]))];
+  const nommes = [...new Set([...scripts, ...prechargees])].filter((x) => !/^https?:\/\//.test(x) || x.includes(racine));
+  // Le type de serveur décide de la BARRE qui s'applique, donc on le nomme.
+  const viteDev = /\/@vite\/client|\/@react-refresh/.test(idx.t);
+  const entree = nommes.find((x) => /\/index-[^/]+\.js$/.test(x))
+    || nommes.find((x) => /\/src\/(main|index)\.[jt]sx?$/.test(x))
+    || nommes.find((x) => !/@vite|@react-refresh/.test(x))
+    || nommes[0] || null;
+  if (!entree) {
+    return {
+      ok: false,
+      grund: `index.html se lit sur ${racine} mais ne nomme AUCUN module : ni assets/*.js, ni /src/… Le serveur sert peut-etre autre chose qu une app (une page d erreur, un repli). ${scripts.length} <script src> et ${prechargees.length} <link> vus.`,
+      serveur: viteDev ? "vite-dev" : "inconnu",
+    };
+  }
   const vus = [];
   const lus = [];
   let octets = 0;
   const lire = async (chemin) => {
+    // Un chemin nul ne se lit pas : sans cette ligne, `lire(null)` LEVAIT et le
+    // garde mourait au lieu de refuser.
+    if (!chemin) return;
     if (lus.length >= maxFichiers || octets >= maxOctets) return;
     const u = chemin.startsWith("http") ? chemin : racine + (chemin.startsWith("/") ? "" : "/") + chemin.replace(/^\.\//, "");
     const r = await texte(u);
@@ -172,7 +196,10 @@ export async function datierLeServi(base, { marqueurs = null, reference = AUTRE_
     // Tous les marqueurs trouvés : inutile d'aller plus loin, la réponse
     // positive est complète.
     if (M.length && vus.length === M.length) break;
-    for (const m of t.matchAll(/["'](\.?\/?[\w./-]*assets\/[\w.-]+\.js)["']/g)) {
+    // Les deux formes de voisin : un morceau construit (`assets/x-HASH.js`) et
+    // un module servi par Vite en développement (`/src/…`, `/node_modules/
+    // .vite/deps/…`), avec son `?v=` que le dev server ajoute.
+    for (const m of t.matchAll(/["'](\.?\/?(?:[\w./-]*assets\/[\w.-]+\.js|\/(?:src|node_modules)\/[\w./@-]+\.[jt]sx?(?:\?[\w=.-]+)?))["']/g)) {
       const suivant = m[1];
       if (!vu.has(suivant.split("/").pop())) file.push(suivant);
     }
@@ -215,6 +242,14 @@ export async function datierLeServi(base, { marqueurs = null, reference = AUTRE_
   return {
     ok, entree, entree_servie: entreeNue, marqueurs: M, marqueurs_utilisables: calc.utilisable, marqueurs_pourquoi: calc.pourquoi,
     reference: calc.reference, vus, manquants, fichiers: lus, octets,
+    // LE TYPE DE SERVEUR DECIDE DE LA BARRE DE LA GRILLE : sur un Vite de
+    // developpement les modules ne sont pas minifies, donc la barre ① (les
+    // quatre marqueurs de NOMS, avec leur compte) s applique et vaut mieux que
+    // mes litteraux. On le dit au lieu de laisser deviner.
+    serveur: viteDev ? "vite-dev" : "paquet-construit",
+    barre_qui_s_applique: viteDev
+      ? "① source ou Vite non minifie : les quatre marqueurs de NOMS avec leur compte (kastenFortsetzen, WOCHENPLAN_DICHTE_KEY, uebersetzungenLaden, zeilenOrdnen)"
+      : "② (nom du morceau d entree + le commit du dist) ou ③ (ces litteraux, lignee et non identite)",
     fouille, zero_fiable: zeroFiable,
     preuve_de: "LIGNEE (le paquet est bati d une source qui porte ou non ce que cet arbre a ajoute)" + (identite.ok === true ? " et IDENTITE (entree concordante)" : ", PAS l identite — deux branches nees du meme socle portent les memes litteraux"),
     identite: identite.dit, identite_ok: identite.ok,
@@ -233,16 +268,75 @@ export async function datierLeServi(base, { marqueurs = null, reference = AUTRE_
 // ------------------------------------------------------------
 async function selbsttest() {
   const { createServer } = await import("node:http");
-  const { statSync } = await import("node:fs");
-  const calc = marqueursCalcules();
-  const M = calc.marqueurs;
-  console.log(`### AUTOCONTROLE · reference ${calc.reference} · ${M.length} marqueurs calcules\n   ${M.join("\n   ")}\n`);
-  if (!calc.utilisable) { console.log("marqueurs inutilisables : " + calc.pourquoi); return 1; }
+  const { mkdtempSync, mkdirSync, writeFileSync, rmSync, statSync } = await import("node:fs");
+  const { tmpdir } = await import("node:os");
+
+  // ----------------------------------------------------------
+  //  SES PROPRES PAQUETS, FABRIQUÉS ICI.
+  //
+  //  FAUTE RELEVÉE PAR DEUX FENÊTRES, et c'était la pire des deux : mes cas
+  //  pointaient `C:/Users/wilfr/…`, deux chemins absolus d'UNE machine. Ailleurs
+  //  — dans le cloud, précisément là où les trois passes vont se jouer — les
+  //  dossiers manquent, la boucle sautait chaque cas, `fautes` restait à zéro et
+  //  l'autocontrôle imprimait « les cas tiennent » avec sortie 0 SANS avoir joué
+  //  un seul cas. Un vert à vide, et c'est ma propre règle qui le condamne : un
+  //  « ok » ne vaut que si quelque chose prouve que la garde regarde.
+  //
+  //  Il fabrique donc ses paquets et les sert lui-même, en HTTP, depuis ce
+  //  processus. Il tient partout, et il garde la porte : zéro cas joué est une
+  //  FAUTE, pas un succès.
+  // ----------------------------------------------------------
+  const MARQUEUR = "josan:fixture:marqueur-de-controle";
+  const PROFOND = "josan:fixture:marqueur-profond";
+  const M = [MARQUEUR, PROFOND];
+  const racineTmp = mkdtempSync(join(tmpdir(), "paquet-servi-controle-"));
+  const poser = (nom, fichiers) => {
+    const d = join(racineTmp, nom);
+    for (const [chemin, contenu] of Object.entries(fichiers)) {
+      const f = join(d, chemin);
+      mkdirSync(join(f, ".."), { recursive: true });
+      writeFileSync(f, contenu, "utf8");
+    }
+    return d;
+  };
+  const page = (modules) => `<!doctype html><html><head>${modules.map((m) => `<script type="module" src="${m}"></script>`).join("")}</head><body></body></html>`;
+
+  const BON = poser("bon", {
+    "index.html": page(["/assets/index-FIXTURE1.js"]),
+    "assets/index-FIXTURE1.js": `const a="${MARQUEUR}";const b="${PROFOND}";export default [a,b];`,
+  });
+  // DEUX morceaux, et non un : avec un seul, la fouille est COMPLÈTE même sous
+  // un plafond de un, donc le zéro y est fiable à bon droit — mon cas « fouille
+  // coupée » ne mesurait rien. C'est l'autocontrôle qui me l'a appris, en
+  // refusant de valider une attente mal posée.
+  const PERIME = poser("perime", {
+    "index.html": page(["/assets/index-FIXTURE2.js"]),
+    "assets/index-FIXTURE2.js": 'import "/assets/suite-FIXTURE2.js";export default "rien de cet arbre ici";',
+    "assets/suite-FIXTURE2.js": "export default 'ni ici';",
+  });
+  // Le marqueur ne vit QUE dans un morceau profond : c'est le piège qu'une
+  // fenêtre a nommé (un littéral absent de l'entrée n'est pas un littéral
+  // absent) et le balayage transitif doit l'atteindre.
+  const PROFONDEUR = poser("profond", {
+    "index.html": page(["/assets/index-FIXTURE3.js"]),
+    "assets/index-FIXTURE3.js": 'import "/assets/milieu-FIXTURE3.js";export default 1;',
+    "assets/milieu-FIXTURE3.js": 'import "/assets/fond-FIXTURE3.js";export default 2;',
+    "assets/fond-FIXTURE3.js": `export default "${PROFOND}";`,
+  });
+  // La forme d'un Vite de DÉVELOPPEMENT : aucun `assets/*.js`, `/@vite/client`
+  // et un module `/src/…`. C'est le sol des trois passes du cloud, et c'est là
+  // que ma garde PLANTAIT au lieu de refuser.
+  const VITE = poser("vitedev", {
+    "index.html": `<!doctype html><html><head><script type="module" src="/@vite/client"></script><script type="module" src="/src/main.jsx"></script></head><body></body></html>`,
+    "@vite/client": "export default 'client';",
+    "src/main.jsx": `import "/src/lib/cles.js";export default 0;`,
+    "src/lib/cles.js": `export const K="${MARQUEUR}";`,
+  });
 
   const servir = (racine) => new Promise((res) => {
     const s = createServer((q, p) => {
-      const chemin = decodeURIComponent(q.url.split("?")[0]);
-      const f = join(racine, chemin === "/" ? "index.html" : chemin);
+      const c = decodeURIComponent(q.url.split("?")[0]);
+      const f = join(racine, c === "/" ? "index.html" : c);
       if (!existsSync(f) || !statSync(f).isFile()) { p.writeHead(404); return p.end("non"); }
       p.writeHead(200, { "content-type": /\.html$/.test(f) ? "text/html" : "application/javascript" });
       p.end(readFileSync(f));
@@ -250,45 +344,44 @@ async function selbsttest() {
     s.listen(0, "127.0.0.1", () => res({ s, port: s.address().port }));
   });
 
-  const BON = "C:/Users/wilfr/JosanV10/lauf4-dist-B5qs7fIN";
-  const PERIME = join(AUTRE_ARBRE, "dist");
   const cas = [
-    { nom: "le paquet de CET arbre (copie figee du J0)", racine: BON, opts: { marqueurs: M }, veut: (r) => r.ok && r.vus.length > 0, attendu: "PASSE : des marqueurs vus" },
-    { nom: "le dist de l ARBRE PRINCIPAL", racine: PERIME, opts: { marqueurs: M }, veut: (r) => !r.ok && r.vus.length === 0, attendu: "REFUS : aucun marqueur" },
-    // Le cas que craint la coordination pour les fenetres cloud : sans arbre de
-    // reference, la soustraction rend TOUS les litteraux et le paquet les porte
-    // forcement. La garde doit REFUSER, pas se laisser flatter.
-    { nom: "le bon paquet, mais SANS arbre de reference", racine: BON, opts: { reference: "C:/un-arbre-qui-nexiste-pas" }, veut: (r) => !r.ok && r.marqueurs_utilisables === false, attendu: "REFUS : marqueurs non discriminants" },
-    // L identite, la ou les marqueurs ne disent que la lignee.
-    { nom: "le bon paquet, mais une ENTREE ATTENDUE qui ne colle pas", racine: BON, opts: { marqueurs: M, attenduEntree: "index-PASCELUILA.js" }, veut: (r) => !r.ok && r.identite_ok === false, attendu: "REFUS : entree discordante" },
-    { nom: "le bon paquet avec SON entree attendue", racine: BON, opts: { marqueurs: M, attenduEntree: "index-B5qs7fIN.js" }, veut: (r) => r.ok && r.identite_ok === true, attendu: "PASSE : entree concordante" },
-    // LE CAS QU'A FAIT TROUVER LA FENÊTRE DES LECTURES : un littéral absent du
-    // morceau d'entrée n'est pas un littéral absent. Fouille coupée au premier
-    // morceau sur un paquet qui ne porte AUCUN marqueur : le zéro ne doit pas
-    // se donner pour une absence, il doit se dire INCONNU.
-    { nom: "le paquet perime, fouille COUPEE au premier morceau", racine: PERIME, opts: { marqueurs: M, maxFichiers: 1 }, veut: (r) => !r.ok && r.vus.length === 0 && r.zero_fiable === false && r.fouille.complete === false, attendu: "REFUS, et le zero dit NON FIABLE" },
-    // Et le même paquet, fouille entière : là le zéro vaut une absence.
-    { nom: "le paquet perime, fouille ENTIERE", racine: PERIME, opts: { marqueurs: M }, veut: (r) => !r.ok && r.vus.length === 0 && r.zero_fiable === true && r.fouille.complete === true, attendu: "REFUS, et le zero vaut une ABSENCE" },
+    { nom: "un paquet qui PORTE les marqueurs", racine: BON, opts: { marqueurs: M }, veut: (r) => r.ok && r.vus.length === 2, attendu: "PASSE : les deux marqueurs vus" },
+    { nom: "un paquet qui ne les porte PAS, fouille entiere", racine: PERIME, opts: { marqueurs: M }, veut: (r) => !r.ok && r.vus.length === 0 && r.zero_fiable === true && r.fouille.complete === true, attendu: "REFUS, et le zero vaut une ABSENCE" },
+    { nom: "le meme, fouille COUPEE au premier morceau", racine: PERIME, opts: { marqueurs: M, maxFichiers: 1 }, veut: (r) => !r.ok && r.vus.length === 0 && r.zero_fiable === false, attendu: "REFUS, et le zero dit NON FIABLE" },
+    { nom: "un marqueur qui ne vit QUE dans un morceau profond", racine: PROFONDEUR, opts: { marqueurs: [PROFOND] }, veut: (r) => r.ok && r.vus.includes(PROFOND) && r.fouille.morceaux_lus >= 3, attendu: "PASSE : le balayage transitif l atteint" },
+    { nom: "le meme, fouille coupee a l entree seule", racine: PROFONDEUR, opts: { marqueurs: [PROFOND], maxFichiers: 1 }, veut: (r) => !r.ok && r.zero_fiable === false, attendu: "REFUS : zero NON FIABLE, pas une absence" },
+    { nom: "un VITE DE DEVELOPPEMENT (aucun assets/*.js)", racine: VITE, opts: { marqueurs: M }, veut: (r) => !r.grund && r.serveur === "vite-dev" && r.vus.includes(MARQUEUR), attendu: "ne PLANTE pas, se dit vite-dev, et trouve le marqueur" },
+    { nom: "une ENTREE ATTENDUE qui ne colle pas", racine: BON, opts: { marqueurs: M, attenduEntree: "index-PASCELUILA.js" }, veut: (r) => !r.ok && r.identite_ok === false, attendu: "REFUS : entree discordante" },
+    { nom: "l entree attendue qui colle", racine: BON, opts: { marqueurs: M, attenduEntree: "index-FIXTURE1.js" }, veut: (r) => r.ok && r.identite_ok === true, attendu: "PASSE : entree concordante" },
+    { nom: "SANS arbre de reference", racine: BON, opts: { reference: join(racineTmp, "pas-un-arbre") }, veut: (r) => !r.ok && r.marqueurs_utilisables === false, attendu: "REFUS : marqueurs non discriminants" },
   ];
+
+  console.log(`### AUTOCONTROLE · ${cas.length} cas, sur des paquets FABRIQUES ICI (il tient sur n importe quelle machine)\n`);
   let fautes = 0, joues = 0;
-  for (const c of cas) {
-    if (!existsSync(join(c.racine, "index.html"))) { console.log(`  ? ${c.nom} : absent du disque, cas non joue (${c.racine})`); continue; }
-    const { s, port } = await servir(c.racine);
-    try {
-      const r = await datierLeServi(`http://127.0.0.1:${port}`, c.opts);
-      const bon = c.veut(r); joues += 1;
-      if (!bon) fautes += 1;
-      console.log(`  ${bon ? "✔" : "✗ FAUTE"} ${c.nom}`);
-      console.log(`      ok=${r.ok} · entree ${r.entree_servie} · vus ${r.vus.length}/${r.marqueurs.length} · utilisables ${r.marqueurs_utilisables} · identite ${r.identite_ok}`);
-      console.log(`      attendu : ${c.attendu}`);
-    } finally { s.close(); }
+  try {
+    for (const c of cas) {
+      const { s, port } = await servir(c.racine);
+      try {
+        const r = await datierLeServi(`http://127.0.0.1:${port}`, c.opts);
+        const bon = c.veut(r); joues += 1;
+        if (!bon) fautes += 1;
+        console.log(`  ${bon ? "✔" : "✗ FAUTE"} ${c.nom}`);
+        console.log(`      ok=${r.ok} · serveur ${r.serveur || "(refus: " + String(r.grund).slice(0, 60) + ")"} · entree ${r.entree_servie || "—"} · vus ${(r.vus || []).length}/${(r.marqueurs || []).length} · utilisables ${r.marqueurs_utilisables} · identite ${r.identite_ok} · zero_fiable ${r.zero_fiable} · morceaux ${r.fouille ? r.fouille.morceaux_lus : "—"}`);
+        console.log(`      attendu : ${c.attendu}`);
+      } finally { s.close(); }
+    }
+  } finally {
+    try { rmSync(racineTmp, { recursive: true, force: true }); } catch { /* le tmp se nettoie seul */ }
   }
-  // LE BILAN SE COMPTE : il annonçait « cinq cas » alors qu'il en joue sept, et
-  // un chiffre écrit en dur périme dès qu'on ajoute un cas.
-  console.log(fautes
-    ? `\n${fautes} FAUTE(S) sur ${joues} cas joues : la garde ne distingue pas ces cas, elle ne garde rien.`
-    : `\nLes ${joues} cas tiennent : la garde VOIT le bon paquet, se TAIT sur l ancien, REFUSE une reference absente, REFUSE une entree qui ne colle pas, et distingue un ZERO NON FIABLE d une absence.`);
-  return fautes ? 1 : 0;
+
+  // ZÉRO CAS JOUÉ EST UNE FAUTE, jamais un succès : c'est la porte que le
+  // compteur ne gardait pas.
+  const manques = cas.length - joues;
+  if (manques) console.log(`\n${manques} cas NON JOUE(S) : l autocontrole ne peut pas conclure.`);
+  console.log(fautes || manques
+    ? `\n${fautes} FAUTE(S) et ${manques} cas non joue(s) sur ${cas.length} : la garde n est pas prouvee.`
+    : `\nLes ${joues} cas tiennent : la garde VOIT les marqueurs, se TAIT sur un paquet qui ne les a pas, ATTEINT un morceau profond, ne PLANTE pas sur un Vite de developpement, distingue un ZERO NON FIABLE d une absence, et REFUSE une entree discordante comme une reference absente.`);
+  return (fautes || joues < cas.length) ? 1 : 0;
 }
 
 if (process.argv[1] && process.argv[1].endsWith("paquet-servi.mjs")) {
