@@ -7321,7 +7321,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Büro-Monat {monat} ist bereits geschlossen.",
-    "quelle": "src/modules/lohn/buero.js:589"
+    "quelle": "src/modules/lohn/buero.js:606"
    },
    "lesen": [
     {
@@ -7342,7 +7342,7 @@
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Büro-Monat {monat} ist bereits geschlossen.",
-     "quelle": "src/modules/lohn/buero.js:589"
+     "quelle": "src/modules/lohn/buero.js:606"
     }
    ],
    "deckt": [
@@ -11420,7 +11420,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Büro-Monat {monat} ist nicht geschlossen.",
-    "quelle": "src/modules/lohn/buero.js:715"
+    "quelle": "src/modules/lohn/buero.js:732"
    },
    "lesen": [
     {
@@ -11441,7 +11441,7 @@
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Büro-Monat {monat} ist nicht geschlossen.",
-     "quelle": "src/modules/lohn/buero.js:715"
+     "quelle": "src/modules/lohn/buero.js:732"
     }
    ],
    "deckt": [
