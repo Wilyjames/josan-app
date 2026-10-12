@@ -430,7 +430,12 @@ td.r,th.r{white-space:nowrap}
 .tbl{width:100%;border-collapse:collapse;font-size:var(--fs-md)}
 .tbl th{text-align:left;font-size:var(--fs-xxs);color:var(--tx-muted);text-transform:uppercase;letter-spacing:.5px;padding:7px 8px;border-bottom:2px solid ${C.prim};white-space:nowrap}
 .tbl td{padding:8px;border-bottom:1px solid ${C.lineSoft};vertical-align:middle}.tbl .r{text-align:right}
-.b{font-weight:800}.pet{color:${C.prim};font-weight:900}.fns{color:var(--tx-muted)}.mono{font-variant-numeric:tabular-nums}
+/* 12.10.2026 · phase D (M3 : .pet 22 fois, 2,87 et 2,75 en CLAIR sur les
+   beiges #F7F1E3 et #F1ECE2). ENCORE L ACCENT EMPLOYE COMME ENCRE : C.prim
+   est l or des fonds, pas celui des textes. --akzent-tx est le meme or en
+   encre et rend 5,95 et 5,69. Troisieme fois aujourd hui, apres .linkbtn et
+   la mobbar : un jeton d accent ne porte pas du texte. */
+.b{font-weight:800}.pet{color:var(--akzent-tx);font-weight:900}.fns{color:var(--tx-muted)}.mono{font-variant-numeric:tabular-nums}
 .tagfn{background:${C.shell};color:${C.primSoft};font-size:var(--fs-xxs);font-weight:900;padding:3px 8px;border-radius:7px;white-space:nowrap}
 .km{width:76px;border:1.5px solid ${C.line};border-radius:7px;padding:6px;text-align:right}
 .dayblk{margin-bottom:14px}
@@ -9802,7 +9807,11 @@ input[type=month].inp{width:calc(15ch + 44px)}
 .ef-paar dt{color:${C.slate};font-size:var(--fs-xs);font-weight:700;letter-spacing:.02em}
 .ef-paar dd{margin:0;font-size:var(--fs-md);overflow-wrap:break-word}
 .ef-w{color:${C.ink}}
-.ef-offen{color:${C.amber};font-style:italic}
+/* 12.10.2026 · phase D (M3 : .ef-offen 8 fois, 2,46 en SOMBRE sur le bleu
+   nuit #13233A). C.amber est la teinte CLAIRE de l avertissement, posee sans
+   reprise : --st-warn porte les deux (#8A5119 en clair, 5,64 ; #D9A05B en
+   sombre, 6,87). */
+.ef-offen{color:var(--st-warn);font-style:italic}
 .ef-mono{font-family:${FONT_MONO};font-size:var(--fs-sm)}
 .ef-schicht{font-weight:700;color:${C.primDeep}}
 
