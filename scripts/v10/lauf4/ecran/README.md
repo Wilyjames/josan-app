@@ -187,9 +187,9 @@ Le compte du juge ne dépend pas du texte du refus : « ce geste ne se joue qu'�
 
 ### Le nom que le Drehbuch écrit, et l'écran que l'app connaît
 
-Mesure du 12.10, après la pose des neuf faits de K4 : sur les **13 942 noms d'écran** du Drehbuch, 3 554 ne se résolvaient pas, et ce n'était pas la faute des lots de gestes. Ils écrivent l'écran comme le menu de l'app l'écrit (« Leistungsnachweise », « Unterkunft », « Lohn »), c'est-à-dire par son **titre allemand**, pendant que l'exécuteur ne connaissait que l'**id** (`ln`, `unterkunft`, `lohn`). Demander 3 554 réécritures pour une table que l'app porte elle-même serait du travail pour rien : `schirmnamen.mjs` lit cette table dans `docs/AUTOPILOT/VT2609/LAUF-4/APP-STRUKTUR-LAUF-4.json`.
+Mesure du 12.10, après la pose des neuf faits de K4 : sur les **13 942 noms d'écran** du Drehbuch, 4 365 ne se résolvaient pas, et ce n'était pas la faute des lots de gestes. Ils écrivent l'écran comme le menu de l'app l'écrit (« Leistungsnachweise », « Unterkunft », « Lohn »), c'est-à-dire par son **titre allemand**, pendant que l'exécuteur ne connaissait que l'**id** (`ln`, `unterkunft`, `lohn`). Demander 4 365 réécritures pour une table que l'app porte elle-même serait du travail pour rien : `schirmnamen.mjs` lit cette table dans `docs/AUTOPILOT/VT2609/LAUF-4/APP-STRUKTUR-LAUF-4.json`.
 
-L'échelle est **exacte à chaque barreau**, et l'id passe toujours en premier, donc rien de ce qui se résolvait hier ne change :
+L'échelle **enrichit, elle ne refuse pas** : l'autorité de ce qui est adressable reste `adresseBauen` (`src/lib/navigation/adresse.js`), qui connaît des vues que l'inventaire ne liste pas (`statistik`, `radar`) et rend « / » pour ce qu'elle ne connaît pas. Un refus de l'échelle est un AVIS, porté au juge pour qu'il nomme ce qu'il faut écrire, jamais une raison d'empêcher le joueur d'arriver. Chaque barreau est **exact**, et l'id passe toujours en premier, donc rien de ce qui se résolvait hier ne change :
 
 | Le nom écrit | Ce que l'exécuteur en fait |
 |---|---|
@@ -210,7 +210,7 @@ L'échelle est **exacte à chaque barreau**, et l'id passe toujours en premier, 
 | `heute` sous un profil qui n'est pas `mitarbeiter` | La forme adressable à écrire : `ma/heute` |
 | `QR-Verfolgung` | Que l'app n'en connaît ni l'id, ni le titre, ni l'onglet, ni l'écran P5 |
 
-Mesuré après la pose : **13 218 noms sur 13 942 se résolvent (94,8 %)**, et les 724 qui restent tiennent sur **cinq raisons nommées et une vingtaine de noms distincts** : 192 où le geste dit lui-même qu'il n'y a pas d'écran (ils doivent porter `ecran.spielbar: false`), 316 sur 18 noms que l'app ne connaît pas, 118 sections de menu, 43 débuts de titre, 34 titres ambigus, 21 onglets nommés sous un autre profil.
+Mesuré avant et après la pose, dans la même mesure : **9 577 noms résolus sur 13 942 (68,7 %) avant, 13 218 après (94,8 %)**, soit 3 641 noms gagnés et **aucun perdu** (l'id passe en premier, donc rien de ce qui se résolvait ne s'est cassé). Les 724 qui restent tiennent sur **cinq refus nommés** : 192 occurrences où le geste dit lui-même qu'il n'y a pas d'écran (24 formulations), et 532 sur **25 noms distincts**. Le premier refus couvre ces deux cas, d'où six lignes pour cinq raisons : 192 où le geste dit lui-même qu'il n'y a pas d'écran (ils doivent porter `ecran.spielbar: false`), 316 sur 18 noms que l'app ne connaît pas, 118 sections de menu, 43 débuts de titre, 34 titres ambigus, 21 onglets nommés sous un autre profil.
 
 ### Un écran P5 n'a pas d'adresse, il a une porte
 

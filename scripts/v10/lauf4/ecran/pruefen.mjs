@@ -106,6 +106,13 @@ export function pruefeGesteAmSchirm(g, { bancAnker = null, inventar = null, kata
         nenne(`${wo} : ${t.fehlt}`);
         return;
       }
+      // L'ÉCHELLE DES NOMS SAIT SOUVENT POURQUOI (schirmnamen.mjs) : une
+      // section du menu, un début de titre, un titre que deux vues portent, un
+      // onglet nommé par un autre profil. Quand elle le sait, c'est elle qui
+      // parle, parce qu'elle dit QUOI ÉCRIRE. Quand elle ne sait rien de plus
+      // que « inconnu », la phrase d'ici vaut mieux : elle nomme les voisines.
+      const f = typeof schirm === "string" ? schirmForm(schirm, { profil }) : {};
+      if (f.fehlt && f.grund && f.grund !== "unbekannt") { nenne(`${wo} : ${f.fehlt}`); return; }
       const art = schirmArt(a, inv);
       const nah = nachbarn(a, inv.ansichten, 4, inv.tabs);
       nenne(`${wo} : « ${a} » n'est pas un id de vue de l'app (l'inventaire en porte ${inv.ansichten.size})`
