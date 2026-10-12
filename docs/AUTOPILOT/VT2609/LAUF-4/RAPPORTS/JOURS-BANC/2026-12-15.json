@@ -12,19 +12,19 @@
   },
   "gespielt": 102,
   "summe": {
-    "MONDE": 48,
-    "FAIL": 31,
+    "MONDE": 51,
+    "FAIL": 28,
     "NICHT_SPIELBAR": 4,
     "PASS": 19
   },
   "dauer": {
-    "aufbau_ms": 150,
-    "gesten_ms": 28266,
-    "gesamt_ms": 28417
+    "aufbau_ms": 157,
+    "gesten_ms": 24534,
+    "gesamt_ms": 24691
   },
   "klassen": {
-    "MONDE": 48,
-    "FAIL": 31,
+    "MONDE": 51,
+    "FAIL": 28,
     "NICHT_SPIELBAR": 4
   },
   "ecarts": [
@@ -33,21 +33,21 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "11 ligne(s) au profil de Sarah Collins, aucune ne porte « DU FÄHRST 05:00 » (états vus : fahrzeug, fuehrerschein, fahrgemeinschaft, stamm) ; 0 ligne(s) au tableau des Fahrgemeinschaften, aucune ne porte « Fahrer Sarah Collins » ; 1 ligne(s) au registre des affectations, aucune ne porte « KA-VT 2603 · Sarah Collins · ab 14.12 · B08 » (états vus : aktiv)"
+      "zitat": "11 ligne(s) au profil de Sarah Collins, aucune ne porte « DU FÄHRST 05:00 » (états vus : fahrzeug, fuehrerschein, fahrgemeinschaft, stamm) ; 1 ligne(s) au tableau des Fahrgemeinschaften, aucune ne porte « Fahrer Sarah Collins » (états vus : offen) ; 1 ligne(s) au registre des affectations, aucune ne porte « KA-VT 2603 · Sarah Collins · ab 14.12 · B08 » (états vus : aktiv)"
     },
     {
       "id": "2026-12-15|mitarbeiter|fg-lesen|B08-M08#woche3",
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "9 ligne(s) au profil de Léa Martin, aucune ne porte « Mitfahrerin · Fahrerin Sarah Collins » (états vus : fahrgemeinschaft, stamm) ; 9 ligne(s) au profil de Léa Martin, aucune ne porte « Mitfahrerin · Fahrerin Sarah Collins » (états vus : fahrgemeinschaft, stamm) ; 0 ligne(s) au tableau des Fahrgemeinschaften, aucune ne porte « Léa Martin »"
+      "zitat": "14 ligne(s) au profil de Léa Martin, aucune ne porte « Mitfahrerin · Fahrerin Sarah Collins » (états vus : fahrgemeinschaft, stamm) ; 14 ligne(s) au profil de Léa Martin, aucune ne porte « Mitfahrerin · Fahrerin Sarah Collins » (états vus : fahrgemeinschaft, stamm)"
     },
     {
       "id": "2026-12-15|fahrgemeinschaft|fahrten-lesen|B08#woche3",
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "0 ligne(s) au tableau des Fahrgemeinschaften, aucune ne porte « 1 Fahrt nach B08 » ; aucun Mitarbeiter désigné par le geste ; aucun Mitarbeiter désigné par le geste ; 0 ligne(s) au registre des protocoles, aucune ne porte « KA-VT 2603 → B08 » ; la semaine 14.12-20.12.26 n'existe pas au plan"
+      "zitat": "1 ligne(s) au tableau des Fahrgemeinschaften, aucune ne porte « 1 Fahrt nach B08 » (états vus : offen) ; aucun Mitarbeiter désigné par le geste ; aucun Mitarbeiter désigné par le geste ; 0 ligne(s) au registre des protocoles, aucune ne porte « KA-VT 2603 → B08 » ; la semaine 14.12-20.12.26 n'existe pas au plan"
     },
     {
       "id": "2026-12-15|mitarbeiter|krankmeldung|1512-M10#stoerung",
@@ -61,14 +61,14 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "31 ligne(s) au écran des Anträge, aucune ne porte « Krankmeldung Tobias Reim » (états vus : beantragt)"
+      "zitat": "31 ligne(s) au écran des Anträge, aucune ne porte « Krankmeldung Tobias Reim » (états vus : beantragt, genehmigt)"
     },
     {
       "id": "2026-12-15|einsatzleiter|krankmeldung-entscheiden|M10-1512#stoerung",
       "tor": "abwesenheitTor.entscheiden",
-      "verdict": "FAIL",
+      "verdict": "MONDE",
       "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : ok: false"
+      "zitat": "aucune demande « Krank » de Tobias Reim au registre des absences (25 en tout)"
     },
     {
       "id": "2026-12-15|einsatzleiter|einsatz-freigabe|M10-B08-1512#stoerung",
@@ -173,7 +173,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "500 ligne(s) au journal, aucune ne porte « Einträge vorhanden » (états vus : checkin_gebucht, zugriff_verweigert, schulung_angelegt, anfrage_eingereicht, backup_erstellt, plan_kasten_uebernommen) ; 500 ligne(s) au journal, aucune ne porte « gleiche Einträge » (états vus : checkin_gebucht, zugriff_verweigert, schulung_angelegt, anfrage_eingereicht, backup_erstellt, plan_kasten_uebernommen) ; 120 ligne(s) au données de base, aucune ne porte « Austritt 14.12 von der Verwaltung » (états vus : vollzeit_168, stamm, teilzeit_100)"
+      "zitat": "500 ligne(s) au journal, aucune ne porte « Einträge vorhanden » (états vus : checkin_gebucht, zugriff_verweigert, anfrage_eingereicht, backup_erstellt, eingestiegen, fahrt_angelegt) ; 500 ligne(s) au journal, aucune ne porte « gleiche Einträge » (états vus : checkin_gebucht, zugriff_verweigert, anfrage_eingereicht, backup_erstellt, eingestiegen, fahrt_angelegt) ; 120 ligne(s) au données de base, aucune ne porte « Austritt 14.12 von der Verwaltung » (états vus : vollzeit_168, stamm, teilzeit_100)"
     },
     {
       "id": "2026-12-15|fuhrpark|fahrten-lesen|KA-VT2603#woche3",
@@ -222,7 +222,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "26 ligne(s) au écran des absences, aucune ne porte « AU fehlt · Tobias Reim » (états vus : beantragt)"
+      "zitat": "26 ligne(s) au écran des absences, aucune ne porte « AU fehlt · Tobias Reim » (états vus : beantragt, genehmigt)"
     },
     {
       "id": "2026-12-15|mitarbeiter|urlaub-antrag|M07#woche3",
@@ -278,7 +278,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "0 ligne(s) au centre des documents, aucune ne porte « archiviert, nicht gelöscht » ; 1 ligne(s) au données de base, aucune ne porte « U310 Person B · 14.12.2026 » (états vus : stamm) ; aucun Mitarbeiter « u310-b » dans le monde ; 0 ligne(s) au registre des Abzüge, aucune ne porte « ausgeschieden 14.12.2026 » ; 500 ligne(s) au journal, aucune ne porte « dokument_archiviert » (états vus : checkin_gebucht, zugriff_verweigert, schulung_angelegt, anfrage_eingereicht, backup_erstellt, plan_kasten_uebernommen)"
+      "zitat": "0 ligne(s) au centre des documents, aucune ne porte « archiviert, nicht gelöscht » ; 1 ligne(s) au données de base, aucune ne porte « U310 Person B · 14.12.2026 » (états vus : stamm) ; aucun Mitarbeiter « u310-b » dans le monde ; 0 ligne(s) au registre des Abzüge, aucune ne porte « ausgeschieden 14.12.2026 » ; 500 ligne(s) au journal, aucune ne porte « dokument_archiviert » (états vus : checkin_gebucht, zugriff_verweigert, anfrage_eingereicht, backup_erstellt, eingestiegen, fahrt_angelegt)"
     },
     {
       "id": "2026-12-15|fuhrpark|postfach-rechnung|KA-VT2603#woche3",
@@ -299,7 +299,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "0 ligne(s) au tableau des Fahrgemeinschaften, aucune ne porte « nichts zu optimieren » ; 0 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « kein Konflikt »"
+      "zitat": "1 ligne(s) au tableau des Fahrgemeinschaften, aucune ne porte « nichts zu optimieren » (états vus : offen) ; 0 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « kein Konflikt »"
     },
     {
       "id": "2026-12-15|lohn|klaerung-anlegen|M11-2026-12-14#woche3",
@@ -481,14 +481,14 @@
       "tor": "abwesenheitTor.entscheiden",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : ok: false"
+      "zitat": "relecture en échec : urlaubverw (0 ligne(s) au comptes de congés, aucune ne porte « gebucht ») ; plan (la semaine 14.12-20.12.26 n'existe pas au plan) ; lohnauto (0 ligne(s) au registre des Abzüge, aucune ne porte « Urlaub Dezember »)"
     },
     {
       "id": "2026-12-15|gf|urlaub-entscheiden|M07#woche3",
       "tor": "abwesenheitTor.entscheiden",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : ok: false"
+      "zitat": "relecture en échec : urlaubverw (0 ligne(s) au comptes de congés, aucune ne porte « gebucht ») ; plan (la semaine 14.12-20.12.26 n'existe pas au plan) ; lohnauto (0 ligne(s) au registre des Abzüge, aucune ne porte « Urlaub Dezember »)"
     },
     {
       "id": "2026-12-15|unterkunft|nachricht|U01-M16#woche3",
@@ -563,16 +563,16 @@
     {
       "id": "2026-12-15|einsatzleiter|ist-setzen|B08-M16#woche3",
       "tor": "zeitbefundRepository.istSetzen",
-      "verdict": "FAIL",
+      "verdict": "MONDE",
       "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Ist-Zeiten gehören zu einer Schicht — ohne Schicht gibt es keine Stunden"
+      "zitat": "aucun Mitarbeiter « Nadia Schäfer » dans le monde"
     },
     {
       "id": "2026-12-15|einsatzleiter|ist-setzen|B08-M08-M11#woche3",
       "tor": "zeitbefundRepository.istSetzen",
-      "verdict": "FAIL",
+      "verdict": "MONDE",
       "klasse": null,
-      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Ohne Person und ohne Schicht oder Tag gibt es keinen Zeitbefund"
+      "zitat": "aucun Mitarbeiter « undefined » dans le monde"
     },
     {
       "id": "2026-12-15|lnb|durchfuehrung-refus|B08-M16#woche3",
@@ -644,11 +644,11 @@
   },
   "vergleich": {
     "PASS": 0,
-    "A": 31,
+    "A": 28,
     "B": 0,
     "C": 0,
     "I": 0,
-    "M": 48,
+    "M": 51,
     "OFFEN": 50
   }
 }

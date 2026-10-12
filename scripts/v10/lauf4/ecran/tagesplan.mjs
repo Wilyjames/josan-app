@@ -19,7 +19,7 @@
 //  Un `nach` qui renvoie à un geste d'un autre jour est déjà joué (ou ne l'est
 //  pas : le joueur le saura par le BEWEIS de ce jour-là) ; il n'ordonne rien ici.
 // ============================================================
-import { liesDrehbuch, QUELLEN, DREHBUCH_DIR, FENSTER } from "../geste-schema.mjs";
+import { liesDrehbuch, QUELLEN, DREHBUCH_DIR, FENSTER, WINTERTAGE } from "../geste-schema.mjs";
 
 const RANG_QUELLE = new Map(QUELLEN.map((q, i) => [q, i]));
 
@@ -75,13 +75,59 @@ export function ordneTag(gesten, tag) {
   return { plan, fehler };
 }
 
-/** Les jours de la fenêtre, du 26.11 au 16.12.2026. */
+/**
+ * Les 21 jours de la fenêtre, du 26.11 au 16.12.2026.
+ *
+ * ELLE NE CHANGE PAS, et ce n'est pas un oubli : `joubar.mjs:40` compose ses
+ * jours de mesure en `[...fensterTage(), ...WINTERTAGE]`, et y ajouter les
+ * jours d'hiver ici les lui compterait DEUX FOIS (mesuré : 35 entrées pour 28
+ * jours). Les jours du test entiers s'appellent `testTage()`.
+ */
 export function fensterTage() {
   const tage = [];
   const d = new Date(`${FENSTER.von}T12:00:00Z`);
   const bis = new Date(`${FENSTER.bis}T12:00:00Z`);
   while (d <= bis) { tage.push(d.toISOString().slice(0, 10)); d.setUTCDate(d.getUTCDate() + 1); }
   return tage;
+}
+
+/**
+ * LES JOURS DU TEST : les 21 de la fenêtre, PUIS les sept jours d'hiver
+ * ciblés. C'est ce que `imFenster` compte déjà (geste-schema.mjs), et ce que
+ * les outils de l'écran balaient quand aucun `--tag` n'est donné. Sans elle,
+ * `pruefen.mjs` jugeait 21 jours sur 28 et les sept derniers ne pouvaient pas
+ * être « déclarés fermés comme les autres » (plan F1 §4 point 5, décision de
+ * Wilfrid du 11.10 au soir après la clause 546).
+ *
+ * Le J0 (`FENSTER.j0`, la veille) n'en fait pas partie : il précède la
+ * fenêtre et se joue par son propre dossier (`--tag 2026-11-25 --drehbuch
+ * <dossier J0>`), le filtre `ohneJ0Fensterfehler` levant la seule faute que
+ * le schéma lui fasse.
+ */
+export function testTage() {
+  return [...fensterTage(), ...WINTERTAGE];
+}
+
+/**
+ * LE JOUR ZÉRO EST UN JOUR DU TEST, et la seule faute que le schéma lui fasse
+ * n'en est pas une.
+ *
+ * `FENSTER.j0` (2026-11-25) est la VEILLE du jour 1 : il précède la fenêtre
+ * par construction, donc `imFenster` le refuse et `pruefeGeste` rend « tag
+ * hors de la fenêtre » pour chacun de ses gestes. M5 l'avait vu et l'a écrit
+ * dans son plan (`J0-PLAN.json`, champ `avertissement_fenetre`) : « la SEULE
+ * faute attendue, nommée et non corrigée ». Les outils de l'écran la retirent
+ * donc, et UNIQUEMENT elle, UNIQUEMENT pour cette date : tout le reste du
+ * schéma est jugé comme pour n'importe quel jour.
+ *
+ * Ce n'est pas la bonne place pour toujours. La vraie correction tient en un
+ * mot dans `imFenster` (geste-schema.mjs, qui n'est pas un fichier de ce lot),
+ * et elle vaudrait pour tous les lots qui lisent le Drehbuch ; tant qu'elle
+ * n'est pas posée, ce filtre évite au J0 d'être injouable pour une faute que
+ * son auteur a nommée d'avance.
+ */
+export function ohneJ0Fensterfehler(fehler, j0 = FENSTER.j0) {
+  return (fehler || []).filter((m) => !(String(m).includes("tag hors de la fenêtre") && String(m).trimEnd().endsWith(j0)));
 }
 
 /**
@@ -92,7 +138,7 @@ export function fensterTage() {
 export function tagesplan(tag, dir = DREHBUCH_DIR) {
   const { gesten, fehler: schemaFehler } = liesDrehbuch(dir);
   const { plan, fehler } = ordneTag(gesten, tag);
-  return { plan, fehler: [...schemaFehler, ...fehler], alle: gesten };
+  return { plan, fehler: [...ohneJ0Fensterfehler(schemaFehler), ...fehler], alle: gesten };
 }
 
 /**

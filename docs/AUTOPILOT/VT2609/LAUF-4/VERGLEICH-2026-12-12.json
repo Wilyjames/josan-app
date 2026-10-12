@@ -17,14 +17,14 @@
   },
   "summe": {
     "PASS": 0,
-    "A": 21,
+    "A": 18,
     "B": 0,
     "C": 0,
     "I": 0,
     "M": 18,
-    "OFFEN": 39
+    "OFFEN": 42
   },
-  "offen": 39,
+  "offen": 36,
   "ohneGeste": [],
   "gesten": [
     {
@@ -376,13 +376,12 @@
     },
     {
       "id": "2026-12-12|unterkunft|zahlung|U01-2026-12#woche3",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "l'oracle attend « ok », le banc obtient « refus » (Cannot destructure property 'betrag' of 'undefined' as it is undefined.)",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc ne sait pas jouer ce geste : Zahlung : le geste ne nomme pas le logement",
       "banc": {
-        "verdict": "FAIL",
-        "ergebnis": "refus",
-        "motif": "l'oracle attend « ok », le banc obtient « refus » : Cannot destructure property 'betrag' of 'undefined' as it is undefined."
+        "verdict": "NICHT_SPIELBAR",
+        "motif": "Zahlung : le geste ne nomme pas le logement"
       },
       "ecran": null,
       "orakel": {
@@ -407,17 +406,17 @@
             "soll": "unterkunft · zahlung_erfasst · vorher 0 · nachher 800"
           }
         ]
-      }
+      },
+      "fehlt": "banc"
     },
     {
       "id": "2026-12-12|unterkunft|zahlung|U02-2026-12#woche3",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "l'oracle attend « ok », le banc obtient « refus » (Cannot destructure property 'betrag' of 'undefined' as it is undefined.)",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc ne sait pas jouer ce geste : Zahlung : le geste ne nomme pas le logement",
       "banc": {
-        "verdict": "FAIL",
-        "ergebnis": "refus",
-        "motif": "l'oracle attend « ok », le banc obtient « refus » : Cannot destructure property 'betrag' of 'undefined' as it is undefined."
+        "verdict": "NICHT_SPIELBAR",
+        "motif": "Zahlung : le geste ne nomme pas le logement"
       },
       "ecran": null,
       "orakel": {
@@ -442,7 +441,8 @@
             "soll": "unterkunft · zahlung_erfasst · vorher 0 · nachher 750"
           }
         ]
-      }
+      },
+      "fehlt": "banc"
     },
     {
       "id": "2026-12-12|k10-lohn-plan#deckung",
@@ -463,13 +463,12 @@
     },
     {
       "id": "2026-12-12|unterkunft|zahlung|U04-2026-12#woche3",
-      "klasse": "A",
-      "stand": "A",
-      "motif": "l'oracle attend « ok », le banc obtient « refus » (Cannot destructure property 'betrag' of 'undefined' as it is undefined.)",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc ne sait pas jouer ce geste : Zahlung : le geste ne nomme pas le logement",
       "banc": {
-        "verdict": "FAIL",
-        "ergebnis": "refus",
-        "motif": "l'oracle attend « ok », le banc obtient « refus » : Cannot destructure property 'betrag' of 'undefined' as it is undefined."
+        "verdict": "NICHT_SPIELBAR",
+        "motif": "Zahlung : le geste ne nomme pas le logement"
       },
       "ecran": null,
       "orakel": {
@@ -494,7 +493,8 @@
             "soll": "unterkunft · zahlung_erfasst · vorher 0 · nachher 1000"
           }
         ]
-      }
+      },
+      "fehlt": "banc"
     },
     {
       "id": "2026-12-12|kraftstoff|leitstand|belege-wochenende#woche3",
@@ -582,11 +582,11 @@
       "id": "2026-12-12|fahrgemeinschaft|fg-anlegen|B08#woche3",
       "klasse": "A",
       "stand": "A",
-      "motif": "l'oracle attend « ok », le banc obtient « refus » (Fahrer ist Pflicht)",
+      "motif": "« Fahrt » : oracle \"2026-12-14 · VT2609-B08 Heidelberg · 05:00 · Fahrer Sarah Collins · KA-VT 2603 · 2 Plätze frei\", banc null",
       "banc": {
         "verdict": "FAIL",
-        "ergebnis": "refus",
-        "motif": "l'oracle attend « ok », le banc obtient « refus » : Fahrer ist Pflicht"
+        "ergebnis": "ok",
+        "motif": "relecture en échec : fahrgemeinschaft (1 ligne(s) au tableau des Fahrgemeinschaften, aucune ne porte « 2026-12-14 · VT2609-B08 Heidelberg · 05:00 · Sarah Collins · KA-VT 2603 » (états vus : offen)) ; fahrgemeinschaft (1 ligne(s) au tableau des Fahrgemeinschaften, aucune ne porte « 2026-12-14 · KA-VT 2603 · Fahrer Sarah Collins » (états vus : offen)) ; plan (la semaine 14.12-20.12.26 n'existe pas au plan) ; ma:profil (aucun Mitarbeiter désigné par le geste) ; ma:profil (aucun Mitarbeiter désigné par le geste) ; fahrgemeinschaft (1 ligne(s) au tableau des Fahrgemeinschaften, aucune ne porte « départ du Sammelplatz Karlsruhe, aucune Unterkunft active pour M08 et M11 » (états vus : offen))"
       },
       "ecran": null,
       "orakel": {
@@ -623,11 +623,11 @@
       "id": "2026-12-12|fahrgemeinschaft|einsteigen|B08-2026-12-14-M08#woche3",
       "klasse": "A",
       "stand": "A",
-      "motif": "l'oracle attend « ok », le banc obtient « refus » (Fahrt nicht gefunden.)",
+      "motif": "« Mitfahrer » : oracle \"Léa Martin\", banc null",
       "banc": {
         "verdict": "FAIL",
-        "ergebnis": "refus",
-        "motif": "l'oracle attend « ok », le banc obtient « refus » : Fahrt nicht gefunden."
+        "ergebnis": "ok",
+        "motif": "relecture en échec : fahrgemeinschaft (0 ligne(s) au tableau des Fahrgemeinschaften, aucune ne porte « 2026-12-14 · Sarah Collins + Léa Martin · 1 Platz frei ») ; fahrgemeinschaft (0 ligne(s) au tableau des Fahrgemeinschaften, aucune ne porte « Léa Martin à bord de KA-VT 2603 ») ; ma:profil (aucun Mitarbeiter désigné par le geste) ; ma:profil (aucun Mitarbeiter désigné par le geste)"
       },
       "ecran": null,
       "orakel": {
@@ -664,11 +664,11 @@
       "id": "2026-12-12|fahrgemeinschaft|fahrt-anlegen|B08-2026-12-15#woche3",
       "klasse": "A",
       "stand": "A",
-      "motif": "l'oracle attend « ok », le banc obtient « refus » (Fahrer ist Pflicht)",
+      "motif": "« Fahrt » : oracle \"2026-12-15 · VT2609-B08 Heidelberg · 05:00 · Fahrer Sarah Collins · KA-VT 2603 · 2 Plätze frei\", banc null",
       "banc": {
         "verdict": "FAIL",
-        "ergebnis": "refus",
-        "motif": "l'oracle attend « ok », le banc obtient « refus » : Fahrer ist Pflicht"
+        "ergebnis": "ok",
+        "motif": "relecture en échec : fahrgemeinschaft (1 ligne(s) au tableau des Fahrgemeinschaften, aucune ne porte « 2026-12-15 · VT2609-B08 Heidelberg · 05:00 · Sarah Collins · KA-VT 2603 » (états vus : offen)) ; fahrgemeinschaft (1 ligne(s) au tableau des Fahrgemeinschaften, aucune ne porte « 2026-12-15 · KA-VT 2603 · Fahrer Sarah Collins » (états vus : offen))"
       },
       "ecran": null,
       "orakel": {
@@ -705,11 +705,11 @@
       "id": "2026-12-12|fahrgemeinschaft|einsteigen|B08-2026-12-15-M08#woche3",
       "klasse": "A",
       "stand": "A",
-      "motif": "l'oracle attend « ok », le banc obtient « refus » (Fahrt nicht gefunden.)",
+      "motif": "« Mitfahrer » : oracle \"Léa Martin\", banc null",
       "banc": {
         "verdict": "FAIL",
-        "ergebnis": "refus",
-        "motif": "l'oracle attend « ok », le banc obtient « refus » : Fahrt nicht gefunden."
+        "ergebnis": "ok",
+        "motif": "relecture en échec : fahrgemeinschaft (0 ligne(s) au tableau des Fahrgemeinschaften, aucune ne porte « 2026-12-15 · Sarah Collins + Léa Martin · 1 Platz frei ») ; fahrgemeinschaft (0 ligne(s) au tableau des Fahrgemeinschaften, aucune ne porte « Léa Martin à bord de KA-VT 2603 »)"
       },
       "ecran": null,
       "orakel": {
@@ -746,11 +746,11 @@
       "id": "2026-12-12|fahrgemeinschaft|fahrt-anlegen|B08-2026-12-16#woche3",
       "klasse": "A",
       "stand": "A",
-      "motif": "l'oracle attend « ok », le banc obtient « refus » (Fahrer ist Pflicht)",
+      "motif": "« Fahrt » : oracle \"2026-12-16 · VT2609-B08 Heidelberg · 05:00 · Fahrer Sarah Collins · KA-VT 2603 · 2 Plätze frei\", banc null",
       "banc": {
         "verdict": "FAIL",
-        "ergebnis": "refus",
-        "motif": "l'oracle attend « ok », le banc obtient « refus » : Fahrer ist Pflicht"
+        "ergebnis": "ok",
+        "motif": "relecture en échec : fahrgemeinschaft (1 ligne(s) au tableau des Fahrgemeinschaften, aucune ne porte « 2026-12-16 · VT2609-B08 Heidelberg · 05:00 · Sarah Collins · KA-VT 2603 » (états vus : offen)) ; fahrgemeinschaft (1 ligne(s) au tableau des Fahrgemeinschaften, aucune ne porte « 2026-12-16 · KA-VT 2603 · Fahrer Sarah Collins » (états vus : offen))"
       },
       "ecran": null,
       "orakel": {
@@ -787,11 +787,11 @@
       "id": "2026-12-12|fahrgemeinschaft|einsteigen|B08-2026-12-16-M08#woche3",
       "klasse": "A",
       "stand": "A",
-      "motif": "l'oracle attend « ok », le banc obtient « refus » (Fahrt nicht gefunden.)",
+      "motif": "« Mitfahrer » : oracle \"Léa Martin\", banc null",
       "banc": {
         "verdict": "FAIL",
-        "ergebnis": "refus",
-        "motif": "l'oracle attend « ok », le banc obtient « refus » : Fahrt nicht gefunden."
+        "ergebnis": "ok",
+        "motif": "relecture en échec : fahrgemeinschaft (0 ligne(s) au tableau des Fahrgemeinschaften, aucune ne porte « 2026-12-16 · Sarah Collins + Léa Martin · 1 Platz frei ») ; fahrgemeinschaft (0 ligne(s) au tableau des Fahrgemeinschaften, aucune ne porte « Léa Martin à bord de KA-VT 2603 »)"
       },
       "ecran": null,
       "orakel": {
@@ -828,11 +828,11 @@
       "id": "2026-12-12|fahrgemeinschaft|fahrt-anlegen|B08-2026-12-17#woche3",
       "klasse": "A",
       "stand": "A",
-      "motif": "l'oracle attend « ok », le banc obtient « refus » (Fahrer ist Pflicht)",
+      "motif": "« Fahrt » : oracle \"2026-12-17 · VT2609-B08 Heidelberg · 05:00 · Fahrer Sarah Collins · KA-VT 2603 · 2 Plätze frei\", banc null",
       "banc": {
         "verdict": "FAIL",
-        "ergebnis": "refus",
-        "motif": "l'oracle attend « ok », le banc obtient « refus » : Fahrer ist Pflicht"
+        "ergebnis": "ok",
+        "motif": "relecture en échec : fahrgemeinschaft (1 ligne(s) au tableau des Fahrgemeinschaften, aucune ne porte « 2026-12-17 · VT2609-B08 Heidelberg · 05:00 · Sarah Collins · KA-VT 2603 » (états vus : offen)) ; fahrgemeinschaft (1 ligne(s) au tableau des Fahrgemeinschaften, aucune ne porte « 2026-12-17 · KA-VT 2603 · Fahrer Sarah Collins » (états vus : offen))"
       },
       "ecran": null,
       "orakel": {
@@ -869,11 +869,11 @@
       "id": "2026-12-12|fahrgemeinschaft|einsteigen|B08-2026-12-17-M08#woche3",
       "klasse": "A",
       "stand": "A",
-      "motif": "l'oracle attend « ok », le banc obtient « refus » (Fahrt nicht gefunden.)",
+      "motif": "« Mitfahrer » : oracle \"Léa Martin\", banc null",
       "banc": {
         "verdict": "FAIL",
-        "ergebnis": "refus",
-        "motif": "l'oracle attend « ok », le banc obtient « refus » : Fahrt nicht gefunden."
+        "ergebnis": "ok",
+        "motif": "relecture en échec : fahrgemeinschaft (0 ligne(s) au tableau des Fahrgemeinschaften, aucune ne porte « 2026-12-17 · Sarah Collins + Léa Martin · 1 Platz frei ») ; fahrgemeinschaft (0 ligne(s) au tableau des Fahrgemeinschaften, aucune ne porte « Léa Martin à bord de KA-VT 2603 »)"
       },
       "ecran": null,
       "orakel": {
@@ -910,11 +910,11 @@
       "id": "2026-12-12|fahrgemeinschaft|fahrt-anlegen|B08-2026-12-18#woche3",
       "klasse": "A",
       "stand": "A",
-      "motif": "l'oracle attend « ok », le banc obtient « refus » (Fahrer ist Pflicht)",
+      "motif": "« Fahrt » : oracle \"2026-12-18 · VT2609-B08 Heidelberg · 05:00 · Fahrer Sarah Collins · KA-VT 2603 · 2 Plätze frei\", banc null",
       "banc": {
         "verdict": "FAIL",
-        "ergebnis": "refus",
-        "motif": "l'oracle attend « ok », le banc obtient « refus » : Fahrer ist Pflicht"
+        "ergebnis": "ok",
+        "motif": "relecture en échec : fahrgemeinschaft (1 ligne(s) au tableau des Fahrgemeinschaften, aucune ne porte « 2026-12-18 · VT2609-B08 Heidelberg · 05:00 · Sarah Collins · KA-VT 2603 » (états vus : offen)) ; fahrgemeinschaft (1 ligne(s) au tableau des Fahrgemeinschaften, aucune ne porte « 2026-12-18 · KA-VT 2603 · Fahrer Sarah Collins » (états vus : offen))"
       },
       "ecran": null,
       "orakel": {
@@ -951,11 +951,11 @@
       "id": "2026-12-12|fahrgemeinschaft|einsteigen|B08-2026-12-18-M08#woche3",
       "klasse": "A",
       "stand": "A",
-      "motif": "l'oracle attend « ok », le banc obtient « refus » (Fahrt nicht gefunden.)",
+      "motif": "« Mitfahrer » : oracle \"Léa Martin\", banc null",
       "banc": {
         "verdict": "FAIL",
-        "ergebnis": "refus",
-        "motif": "l'oracle attend « ok », le banc obtient « refus » : Fahrt nicht gefunden."
+        "ergebnis": "ok",
+        "motif": "relecture en échec : fahrgemeinschaft (0 ligne(s) au tableau des Fahrgemeinschaften, aucune ne porte « 2026-12-18 · Sarah Collins + Léa Martin · 1 Platz frei ») ; fahrgemeinschaft (0 ligne(s) au tableau des Fahrgemeinschaften, aucune ne porte « Léa Martin à bord de KA-VT 2603 »)"
       },
       "ecran": null,
       "orakel": {
@@ -1439,11 +1439,11 @@
       "id": "2026-12-12|mitarbeiter|woche-lesen|M08-KW51#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : aucune Schicht de Léa Martin le 2026-12-12 au plan ; aucune Schicht de Léa Martin le 2026-12-12 au plan ; 0 ligne(s) au fils de chat, aucune ne porte « message de Sarah Collins 11:40 » ; 0 ligne(s) au fils de chat, aucune ne porte « message de Sarah Collins 11:40 » ; 9 ligne(s) au profil de Léa Martin, aucune ne porte « Mitfahrerin de la Fahrt de M11 du 14.12 » (états vus : fahrgemeinschaft, stamm) ; 9 ligne(s) au profil de Léa Martin, aucune ne porte « Mitfahrerin de la Fahrt de M11 du 14.12 » (états vus : fahrgemeinschaft, stamm)",
+      "motif": "le monde ne porte pas l'objet du geste : aucune Schicht de Léa Martin le 2026-12-12 au plan ; aucune Schicht de Léa Martin le 2026-12-12 au plan ; 0 ligne(s) au fils de chat, aucune ne porte « message de Sarah Collins 11:40 » ; 0 ligne(s) au fils de chat, aucune ne porte « message de Sarah Collins 11:40 » ; 14 ligne(s) au profil de Léa Martin, aucune ne porte « Mitfahrerin de la Fahrt de M11 du 14.12 » (états vus : fahrgemeinschaft, stamm) ; 14 ligne(s) au profil de Léa Martin, aucune ne porte « Mitfahrerin de la Fahrt de M11 du 14.12 » (états vus : fahrgemeinschaft, stamm)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "aucune Schicht de Léa Martin le 2026-12-12 au plan ; aucune Schicht de Léa Martin le 2026-12-12 au plan ; 0 ligne(s) au fils de chat, aucune ne porte « message de Sarah Collins 11:40 » ; 0 ligne(s) au fils de chat, aucune ne porte « message de Sarah Collins 11:40 » ; 9 ligne(s) au profil de Léa Martin, aucune ne porte « Mitfahrerin de la Fahrt de M11 du 14.12 » (états vus : fahrgemeinschaft, stamm) ; 9 ligne(s) au profil de Léa Martin, aucune ne porte « Mitfahrerin de la Fahrt de M11 du 14.12 » (états vus : fahrgemeinschaft, stamm)"
+        "motif": "aucune Schicht de Léa Martin le 2026-12-12 au plan ; aucune Schicht de Léa Martin le 2026-12-12 au plan ; 0 ligne(s) au fils de chat, aucune ne porte « message de Sarah Collins 11:40 » ; 0 ligne(s) au fils de chat, aucune ne porte « message de Sarah Collins 11:40 » ; 14 ligne(s) au profil de Léa Martin, aucune ne porte « Mitfahrerin de la Fahrt de M11 du 14.12 » (états vus : fahrgemeinschaft, stamm) ; 14 ligne(s) au profil de Léa Martin, aucune ne porte « Mitfahrerin de la Fahrt de M11 du 14.12 » (états vus : fahrgemeinschaft, stamm)"
       },
       "ecran": null,
       "orakel": {
@@ -1972,11 +1972,11 @@
       "id": "2026-12-12|master|verlauf|2026-12-12#woche3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : 500 ligne(s) au journal, aucune ne porte « 12.12.2026 » (états vus : anfrage_eingereicht, plan_kasten_uebernommen, backup_erstellt, bericht_erstellt, zugriff_verweigert, ausgangsdokument_erzeugt) ; 500 ligne(s) au journal, aucune ne porte « lignes du jour avec acteur et motif » (états vus : anfrage_eingereicht, plan_kasten_uebernommen, backup_erstellt, bericht_erstellt, zugriff_verweigert, ausgangsdokument_erzeugt) ; 500 ligne(s) au journal, aucune ne porte « même journal » (états vus : anfrage_eingereicht, plan_kasten_uebernommen, backup_erstellt, bericht_erstellt, zugriff_verweigert, ausgangsdokument_erzeugt)",
+      "motif": "le monde ne porte pas l'objet du geste : 500 ligne(s) au journal, aucune ne porte « 12.12.2026 » (états vus : anfrage_eingereicht, eingestiegen, fahrt_angelegt, plan_kasten_uebernommen, backup_erstellt, bericht_erstellt) ; 500 ligne(s) au journal, aucune ne porte « lignes du jour avec acteur et motif » (états vus : anfrage_eingereicht, eingestiegen, fahrt_angelegt, plan_kasten_uebernommen, backup_erstellt, bericht_erstellt) ; 500 ligne(s) au journal, aucune ne porte « même journal » (états vus : anfrage_eingereicht, eingestiegen, fahrt_angelegt, plan_kasten_uebernommen, backup_erstellt, bericht_erstellt)",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "500 ligne(s) au journal, aucune ne porte « 12.12.2026 » (états vus : anfrage_eingereicht, plan_kasten_uebernommen, backup_erstellt, bericht_erstellt, zugriff_verweigert, ausgangsdokument_erzeugt) ; 500 ligne(s) au journal, aucune ne porte « lignes du jour avec acteur et motif » (états vus : anfrage_eingereicht, plan_kasten_uebernommen, backup_erstellt, bericht_erstellt, zugriff_verweigert, ausgangsdokument_erzeugt) ; 500 ligne(s) au journal, aucune ne porte « même journal » (états vus : anfrage_eingereicht, plan_kasten_uebernommen, backup_erstellt, bericht_erstellt, zugriff_verweigert, ausgangsdokument_erzeugt)"
+        "motif": "500 ligne(s) au journal, aucune ne porte « 12.12.2026 » (états vus : anfrage_eingereicht, eingestiegen, fahrt_angelegt, plan_kasten_uebernommen, backup_erstellt, bericht_erstellt) ; 500 ligne(s) au journal, aucune ne porte « lignes du jour avec acteur et motif » (états vus : anfrage_eingereicht, eingestiegen, fahrt_angelegt, plan_kasten_uebernommen, backup_erstellt, bericht_erstellt) ; 500 ligne(s) au journal, aucune ne porte « même journal » (états vus : anfrage_eingereicht, eingestiegen, fahrt_angelegt, plan_kasten_uebernommen, backup_erstellt, bericht_erstellt)"
       },
       "ecran": null,
       "orakel": {

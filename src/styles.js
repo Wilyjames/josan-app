@@ -430,7 +430,12 @@ td.r,th.r{white-space:nowrap}
 .tbl{width:100%;border-collapse:collapse;font-size:var(--fs-md)}
 .tbl th{text-align:left;font-size:var(--fs-xxs);color:var(--tx-muted);text-transform:uppercase;letter-spacing:.5px;padding:7px 8px;border-bottom:2px solid ${C.prim};white-space:nowrap}
 .tbl td{padding:8px;border-bottom:1px solid ${C.lineSoft};vertical-align:middle}.tbl .r{text-align:right}
-.b{font-weight:800}.pet{color:${C.prim};font-weight:900}.fns{color:var(--tx-muted)}.mono{font-variant-numeric:tabular-nums}
+/* 12.10.2026 · phase D (M3 : .pet 22 fois, 2,87 et 2,75 en CLAIR sur les
+   beiges #F7F1E3 et #F1ECE2). ENCORE L ACCENT EMPLOYE COMME ENCRE : C.prim
+   est l or des fonds, pas celui des textes. --akzent-tx est le meme or en
+   encre et rend 5,95 et 5,69. Troisieme fois aujourd hui, apres .linkbtn et
+   la mobbar : un jeton d accent ne porte pas du texte. */
+.b{font-weight:800}.pet{color:var(--akzent-tx);font-weight:900}.fns{color:var(--tx-muted)}.mono{font-variant-numeric:tabular-nums}
 .tagfn{background:${C.shell};color:${C.primSoft};font-size:var(--fs-xxs);font-weight:900;padding:3px 8px;border-radius:7px;white-space:nowrap}
 .km{width:76px;border:1.5px solid ${C.line};border-radius:7px;padding:6px;text-align:right}
 .dayblk{margin-bottom:14px}
@@ -575,6 +580,7 @@ td.r,th.r{white-space:nowrap}
 .wax-vorschau .btn-ghost.on{font-weight:var(--fw-stark)}
 .wax-kopiert{margin:10px 20px 0;font-weight:var(--fw-stark)}
 .wax-bild{display:block;width:100%;max-width:560px;height:auto;margin-left:auto;border-radius:10px}
+.wax-bilder{display:flex;flex-direction:column;gap:12px}
 button.btn-wa:disabled{opacity:.55;cursor:default}
 .wax-bubble{background:#DCF8C6;border-radius:12px;border-top-right-radius:3px;padding:12px 14px 8px;max-width:560px;margin-left:auto;font-size:var(--fs-sm);line-height:1.55;color:#0b1e12;white-space:pre-wrap;word-break:break-word;box-shadow:0 1px 1px rgba(0,0,0,.13);position:relative}
 .wax-time{display:block;text-align:right;font-size:var(--fs-xxs);color:#4a9c6b;font-weight:800;margin-top:3px}
@@ -944,7 +950,14 @@ button.btn-wa:disabled{opacity:.55;cursor:default}
 .msgs-list{background:#fff;border:1px solid ${C.line};border-radius:16px;overflow:hidden}
 .msgs-item{display:flex;align-items:center;gap:10px;width:100%;padding:11px 12px;border:none;border-bottom:1px solid ${C.lineSoft};background:#fff;cursor:pointer;text-align:left;font-family:inherit}
 .msgs-item:last-child{border-bottom:none}
-.msgs-item.on{background:${C.primPale}}
+/* 12.10.2026 · meme decision pour la ligne ouverte du fil. Son voile sombre
+   avait DEUX defauts et non un : K14 l a mesure a 14 % d opacite, ce qui le
+   composait en un gris-charbon presque confondu avec le fond de la page (il
+   ne disait donc pas bien la selection) et faisait rater les six teintes.
+   Une ligne selectionnee se dit par sa BARRE laterale, l idiome des listes,
+   qui ne recouvre aucun point : le fond reste celui du repos dans les deux
+   themes. */
+.msgs-item.on{box-shadow:inset 3px 0 0 var(--akzent);font-weight:700}
 .mi-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
 .mi-body b{font-size:var(--fs-md);color:${C.ink}}
 .mi-body em{font-style:normal;font-size:var(--fs-xs);color:var(--tx-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -1137,7 +1150,20 @@ button.btn-wa:disabled{opacity:.55;cursor:default}
 @media(max-width:1020px){.zug-grid{grid-template-columns:1fr}.role-chip{display:none}}
 
 /* ===== V10.1: Themen, Kraftstoff, Finanzen, Lohn-Monat, MA breit ===== */
-.topic-chip{display:inline-block;font-style:normal;color:#fff;font-size:var(--fs-3xs);font-weight:900;padding:2px 7px;border-radius:8px;margin-right:6px;text-transform:uppercase;letter-spacing:.4px;vertical-align:middle}
+/* 12.10.2026 · LE CHIP DE SUJET NE PREND PAS LE PONT, ET C EST MESURE. Un
+   POINT se lit CONTRE le fond de la page : en sombre il doit s eclaircir,
+   d ou le melange. Un CHIP, lui, porte du TEXTE BLANC SUR sa couleur : s il
+   s eclaircit, c est son propre texte qu il perd. Au taux mesure, quatre des
+   six tombent sous le seuil du texte (le plus bas a 3,06), alors que la
+   teinte NUE les tient toutes de 4,45 a 9,12. Deux usages opposes de la
+   meme teinte, deux traitements : le chip garde donc sa teinte nue dans les
+   DEUX themes, et n a besoin d aucune reprise.
+   UNE DETTE QUE CETTE MESURE DECOUVRE, et que personne n avait relevee parce
+   qu elle porte sur le TEXTE du chip et non sur les points : le sujet le
+   plus pale tient son blanc a 4,45, soit un cheveu sous le seuil. C est un
+   defaut PREEXISTANT, dans la palette de donnee, donc un arbitrage de sens
+   qui ne m appartient pas : il est nomme au banc et remonte. */
+.topic-chip{display:inline-block;font-style:normal;color:#fff;font-size:var(--fs-3xs);font-weight:900;padding:2px 7px;border-radius:8px;margin-right:6px;text-transform:uppercase;letter-spacing:.4px;vertical-align:middle;background:var(--tc, transparent)}
 .tsel{flex:0 0 132px;width:132px}
 .fuel-cols{display:grid;grid-template-columns:1.25fr .95fr;gap:16px;align-items:start}
 .fuel-params{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px;max-width:430px}
@@ -1344,8 +1370,54 @@ html{scroll-behavior:smooth}
 .msg-toolbar{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
 .tchip{display:inline-flex;gap:6px;align-items:center;background:#fff;border:1.5px solid ${C.line};border-radius:999px;padding:5px 12px;font-size:var(--fs-xs);font-weight:800;color:var(--tx-muted);transition:all .13s}
 .tchip i{width:8px;height:8px;border-radius:50%;display:inline-block}
+/* 12.10.2026 · LA BASE CLAIRE DES DEUX POINTS, et elle manquait. J avais
+   ecrit la regle SOMBRE sans celle qui prend le relais en clair : K14 l a vu
+   au resolveur avant d ecrire, et il a bien fait de tenir position. Sans
+   elle, retirer le style en ligne rendait les points TRANSPARENTS en clair.
+   En clair la teinte reste NUE : les six y passent deja le seuil non-text
+   contre le fond de la page. */
+.tchip i,.mi-dot{background:var(--tc, transparent)}
+/* 12.10.2026 · LAUF 4, phase D · LE PONT DU THEME POUR LES POINTS DE SUJET.
+   Les six teintes de TOPIC_C (roles.js) sont des couleurs de DONNEE : leur
+   SENS compte autant que leur contraste, et on ne les change pas. Mais
+   elles etaient posees EN LIGNE depuis JavaScript, et un style en ligne n a
+   ni cascade ni [data-theme=dark] : il ne peut pas suivre le theme. En
+   sombre, quatre des six rataient le seuil non-text de 3:1 sur #1B222D
+   (allgemein 2,23, problem 1,75, material 1,84, ln 2,49) et deux passaient
+   de peu (lohn 3,59, kraftstoff 3,36). Le clair est intact pour les six.
+   LA FEUILLE FAIT DONC LE THEME, pas le JS : le marqueur apporte sa teinte
+   par --tc, et ici on l eclaircit juste assez pour le fond sombre. Un
+   melange uniforme preserve la TEINTE, donc les six restent reconnaissables
+   entre elles, ce qui est la contrainte de sens.
+   LE TAUX VIT A UN SEUL ENDROIT (--tc-aufhellung, declare au :root) : regle
+   une fois, il vaut pour les deux marqueurs. Sa valeur est MESUREE par
+   l outil de M3 (scripts/v10/lauf4/harmonie/tc-aufhellung.mjs) : la plus
+   petite eclaircie qui mette les six au-dessus de 3:1 sur le fond sombre
+   en les gardant distinguables ; l outil rejoue la regle, le chiffre vit
+   au :root seul.
+   CES DEUX REGLES SONT INERTES tant que les cinq ponts d App.jsx ne sont
+   pas poses : le style en ligne gagne sur elles, donc rien ne change a
+   l ecran en attendant, et rien ne casse. */
+[data-theme=dark] .tchip i,[data-theme=dark] .mi-dot{
+ background:color-mix(in oklab, var(--tc, transparent) var(--tc-aufhellung), white)}
 .tchip:hover{border-color:${C.prim};color:${C.ink}}
-.tchip.on{background:${C.ink};border-color:${C.ink};color:#fff}
+/* 12.10.2026 · LAUF 4, phase D · LA SELECTION SE DIT PAR CONTOUR, PAS PAR
+   APLAT (decision du chantier, sur les deux instruments : K14 pour la table
+   des teintes, M3 pour les fonds). Ce chip portait un APLAT, et cet aplat
+   ecrasait les points de donnee qu il est cense porter : en sombre les SIX
+   teintes rataient sur l or plein, en clair quatre rataient sur le
+   presque-noir. Six couleurs de donnee ne peuvent pas etre lisibles a la
+   fois sur blanc, sur presque-noir et sur or plein : le defaut n etait pas
+   les teintes, c etait l aplat.
+   LE PRECEDENT EST DANS CETTE FEUILLE : .mobbar button.on dit sa selection
+   par un trait de 2 px en accent, et son fond ne change pas. Meme geste ici.
+   LE FOND N EST PLUS DECLARE DU TOUT : celui du repos s applique, donc les
+   points n ont plus qu UN fond par theme (#fff et #1B222D) au lieu de
+   quatre. L anneau interieur epaissit le contour SANS changer la boite, donc
+   la rangee de chips ne bouge pas d un pixel. Et tout passe par les jetons,
+   qui portent deja leurs deux themes : une seule regle suffit, et la reprise
+   sombre qui suivait devient inutile.
+   Preuve : src/__tests__/lauf4/harmonie-kontur.test.js */
 .tchip-n{background:${C.red};color:#fff;border-radius:9px;font-size:var(--fs-3xs);min-width:15px;height:15px;display:inline-flex;align-items:center;justify-content:center;padding:0 4px}
 .msgs-list>.inp.msearch{margin:2px 6px 8px;width:calc(100% - 12px);max-width:calc(100% - 12px);border-radius:10px;background:${C.paper}}
 .mi-meta{display:flex;flex-direction:column;align-items:flex-end;gap:4px;margin-left:auto}
@@ -1407,7 +1479,18 @@ html{scroll-behavior:smooth}
 [data-theme=dark] .fl-lang{background:#161C26}
 [data-theme=dark] .fl-lang.on{background:#252118}
 [data-theme=dark] .tchip{background:#1B222D;border-color:#303C4C;color:#96A2B2}
-[data-theme=dark] .tchip.on{background:${C.prim};border-color:${C.prim};color:#221A08}
+/* 12.10.2026 · ET LA REGLE DU CONTOUR VIT APRES CELLE-CI, PAS AVANT. Mesure
+   faite en la posant plus haut : [data-theme=dark] .tchip a la MEME
+   specificite que .tchip.on (deux classes), donc l ORDRE tranchait, et le
+   REPOS gagnait sur la SELECTION en sombre. Le contour devenait invisible
+   (bord a 1,43 sur son fond). Corrige par la POSITION et non par un gain de
+   specificite : un selecteur alourdi pour gagner un duel d ordre est une
+   dette, la bonne place en est la reponse. */
+.tchip.on{border-color:var(--akzent);color:var(--akzent-tx);box-shadow:inset 0 0 0 1px var(--akzent)}
+/* 12.10.2026 : cette reprise posait l APLAT or du sombre, celui sur lequel
+   les six teintes rataient. Le contour ci-dessus passe par --akzent et
+   --akzent-tx, qui portent deja leurs deux themes : elle n a plus rien a
+   dire. */
 [data-theme=dark] .thread-head{background:#161C26;border-color:#232D3A}
 [data-theme=dark] .th-name{color:#E4EAF2}
 [data-theme=dark] .th-meta{color:#9AA6B4}
@@ -2292,7 +2375,8 @@ img,svg,canvas,video{max-width:100%;height:auto}
 /* Mitteilungen : trou dark-mode complet (panneaux + aperçus + bulles reçues) */
 [data-theme=dark] .msgs-list{background:#1B222D;border-color:#28323F}
 [data-theme=dark] .msgs-item{background:#1B222D;border-bottom-color:#242E3B}
-[data-theme=dark] .msgs-item.on{background:rgba(194,154,75,.14)}
+/* 12.10.2026 : le voile a 14 % est parti avec l aplat du chip ; la barre
+   laterale ci-dessus passe par --akzent et sert les deux themes. */
 [data-theme=dark] .msgs-item:not(.on):hover{background:#1F2835}
 [data-theme=dark] .mi-body b{color:#E4EAF2}
 [data-theme=dark] .mi-body em{color:#9AA6B4}
@@ -3105,7 +3189,24 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
 .td-cal-d{position:relative;min-height:52px;border:1px solid ${C.lineSoft};background:#fff;cursor:pointer;padding:4px 5px;text-align:left;display:flex;flex-direction:column;align-items:flex-start;gap:2px}
 .td-cal-d:hover{background:${C.shell}}
 .td-cal-d.aus{background:#FAFAF8;color:var(--tx-muted)}
-.td-cal-d.aus .td-cal-n{color:${C.slate2};opacity:.6}
+/* 12.10.2026 · LAUF 4, phase D · LE JOUR HORS DU MOIS : C ETAIT L OPACITE,
+   PAS LA TEINTE. M3 relevait 2,52, et c est le contraste de la teinte SEULE ;
+   l opacite de 60 % se compose par-dessus, et le vrai chiffre est 1,68. La
+   composition est deterministe, donc je l ai calculee a la main : aucune
+   couleur ne passe le seuil derriere cette opacite (le meilleur candidat de
+   la maison, --tx-body, tombe a 2,93). C est donc l opacite qui part, et l
+   atténuation se fait par la COULEUR seule.
+   LA HIERARCHIE EST GARDEE, et c est ce qui rend le geste honnete : le jour
+   DU mois reste le plus affirme (--tx-body, 7,83) et celui qui n en est pas
+   s adoucit (--tx-muted, 5,62). Les deux passent, et on voit encore lequel
+   est lequel.
+   ET CE N EST PAS UN CONTROLE DESACTIVE, que WCAG 1.4.3 exempterait : le JSX
+   le pose sur la negation de z.imMonat, un jour hors du mois affiche, et son
+   bouton garde son onClick. Verifie avant de le croire.
+   (Troisieme accent grave inverse mange par ce gabarit aujourd hui : un
+   commentaire de cette feuille n en porte AUCUN, jamais.)
+   Preuve : src/__tests__/lauf4/harmonie-kalender.test.js */
+.td-cal-d.aus .td-cal-n{color:var(--tx-muted)}
 .td-cal-d.heute{outline:2px solid ${C.prim};outline-offset:-2px}
 .td-cal-d.sel{background:#E7EEF6}
 .td-cal-d.hat{border-left:3px solid ${C.blue}}
@@ -9275,6 +9376,13 @@ input[type=month].inp{width:calc(15ch + 44px)}
     null. Je ne convertis que les occurrences deja touchees aujourd hui, pour
     que le plafond DESCENDE ; les vingt-six autres sont un chantier a part. */
  --auf-akzent:#221A08;
+ /* 12.10.2026 · DE COMBIEN ON ECLAIRCIT UN POINT DE SUJET EN SOMBRE. Un
+    seul endroit pour un seul reglage : la regle qui l emploie vit a six
+    mille lignes d ici, et un taux ecrit en dur la-bas se dedoublerait au
+    premier besoin. PROVISOIRE : M3 mesure la plus petite valeur qui mette
+    les six teintes au-dessus de 3:1 sur #1B222D en les gardant
+    distinguables entre elles. */
+ --tc-aufhellung:79%;
  --fokus:${C.prim};
  /* Les cinq statuts, chacun avec sa surface. Un statut se lit dans sa
     pastille (charte 4B.6) : ces dix jetons sont ce qu une pastille peint,
@@ -9803,7 +9911,19 @@ input[type=month].inp{width:calc(15ch + 44px)}
 .ef-paar dt{color:${C.slate};font-size:var(--fs-xs);font-weight:700;letter-spacing:.02em}
 .ef-paar dd{margin:0;font-size:var(--fs-md);overflow-wrap:break-word}
 .ef-w{color:${C.ink}}
-.ef-offen{color:${C.amber};font-style:italic}
+/* 12.10.2026 · phase D (M3 : .ef-offen 8 fois, sous le seuil en SOMBRE sur le
+   bleu nuit de la coque). La teinte CLAIRE de l avertissement y etait posee
+   sans reprise ; le jeton --st-warn porte les deux themes, et les deux
+   passent AA.
+   CE COMMENTAIRE NE PORTE AUCUNE VALEUR, ET C EST LA SECONDE FOIS QUE JE L
+   APPRENDS LE MEME JOUR. Le banc du bloc D1 balaie la SOURCE BRUTE, sans
+   retirer les commentaires : trois hex ecrits dans cette prose l ont fait
+   rougir, alors que la regle cite le jeton depuis le debut. J avais tire la
+   regle le matin meme, apres la meme faute sur le quartier du LN-Postfach,
+   et je ne l avais pas appliquee au commit suivant. Un commentaire EXPLIQUE
+   une mesure, il ne la recopie pas : les chiffres vivent au banc et au
+   journal, pas dans la feuille. */
+.ef-offen{color:var(--st-warn);font-style:italic}
 .ef-mono{font-family:${FONT_MONO};font-size:var(--fs-sm)}
 .ef-schicht{font-weight:700;color:${C.primDeep}}
 
