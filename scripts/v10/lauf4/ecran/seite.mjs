@@ -30,6 +30,7 @@ import { join } from "node:path";
 import { selektorVon, treffer } from "../../schirm/proben/_hauswahl.mjs";
 import { adresseBauen, maAdresseBauen, MA_ADRESS_TABS } from "../../../../src/lib/navigation/adresse.js";
 import { RACINE } from "../geste-schema.mjs";
+import { istP5, p5Tuer } from "./p5.mjs";
 
 // ------------------------------------------------------------
 //  L'ANCRE ET SA RÉSOLUTION
@@ -121,6 +122,18 @@ export function schirmAdresse(schirm, tag, { profil = null } = {}) {
   if (ma) {
     if (!MA_ADRESS_TABS.includes(ma[1])) throw new Error(`onglet du Mitarbeiter sans adresse : ${ma[1]} (les sept adressables : ${MA_ADRESS_TABS.join(", ")})`);
     return { pfad: maAdresseBauen(ma[1]), view: `ma/${ma[1]}`, volet };
+  }
+  // UN ÉCRAN P5 N'A PAS D'ADRESSE, IL A UNE PORTE (p5.mjs) : on arrive par sa
+  // vue hôte, et le volet s'ouvre par les ancres que l'app lui donne.
+  if (istP5(kopf)) {
+    const t = p5Tuer(kopf);
+    if (t.fehlt) throw new Error(t.fehlt);
+    const tiefer = t.schirm ? schirmAdresse(t.schirm, tag, { profil }) : { pfad: null, view: null };
+    return {
+      pfad: tiefer.pfad, view: tiefer.view, p5: kopf, tuerenZahl: t.tuerenZahl,
+      volet: [volet, t.volet].filter(Boolean).join(" › ") || null,
+      voletAnker: t.voletAnker,
+    };
   }
   const pfad = adresseBauen({ view: kopf, montag: montagVon(tag) });
   if (pfad === "/") throw new Error(`écran illisible : « ${roh} »`);
@@ -287,17 +300,20 @@ export async function wiederholtPruefen(pruefung, { timeoutMs = 15000, taktMs = 
  * Rend { ok, grund } ; un volet qui ne s'ouvre pas le DIT, au lieu de laisser
  * dire « ancre absente ».
  */
-export async function voletOeffnen(page, leser, { timeoutMs = 8000 } = {}) {
-  const anker = leser && leser.voletAnker;
-  if (!anker) return { ok: true, grund: "aucun volet nommé" };
+export async function voletOeffnen(page, leser, { timeoutMs = 8000, voletAnker = null } = {}) {
+  const kandidaten = [...new Set([].concat((leser && leser.voletAnker) || [], voletAnker || []).filter(Boolean))];
+  if (!kandidaten.length) return { ok: true, grund: "aucun volet nommé" };
   const schon = await lesenPruefen(page, { anker: leser.anker }, { timeoutMs: 1200 });
   if (schon.ok) return { ok: true, grund: "le volet est déjà ouvert" };
-  const k = await klicken(page, anker, { timeoutMs });
-  if (!k.ok) return { ok: false, grund: `le volet ne s'est pas ouvert : ${anker} ${k.grund}` };
-  const danach = await lesenPruefen(page, { anker: leser.anker }, { timeoutMs });
-  return danach.ok
-    ? { ok: true, grund: `volet ouvert par ${anker}` }
-    : { ok: false, grund: `le volet ne s'est pas ouvert : ${anker} cliqué, ${leser.anker} reste absent` };
+  const versucht = [];
+  for (const anker of kandidaten) {
+    const k = await klicken(page, anker, { timeoutMs: Math.min(timeoutMs, 4000) });
+    versucht.push(`${anker} ${k.ok ? "cliqué" : k.grund}`);
+    if (!k.ok) continue;
+    const danach = await lesenPruefen(page, { anker: leser.anker }, { timeoutMs });
+    if (danach.ok) return { ok: true, grund: `volet ouvert par ${anker}` };
+  }
+  return { ok: false, grund: `le volet ne s'est pas ouvert : ${versucht.join(" ; ")}, ${leser.anker} reste absent` };
 }
 
 export async function lesenPruefen(page, leser, opts = {}) {

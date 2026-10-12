@@ -117,8 +117,8 @@ describe("LAUF 4 · K9 · le juge des gestes, sans navigateur", () => {
     expect(fautes({ rezept: { schirm: "wochenplan", schritte: [{ klick: "a" }] } })).toMatch(/écran de départ : « wochenplan »/);
     expect(fautes({ rezept: { schirm: "ma/plan", schritte: [{ geh: "wochenplan" }, { klick: "a" }] } })).toMatch(/pas « geh » : « wochenplan »/);
     // un écran qui n'est pas une vue s'entend dire CE QU'IL EST
-    expect(fautes({ lesen: [{ profil: "lnb", schirm: "ln-unterwegs", anker: "x" }] }))
-      .toMatch(/écran illisible : « ln-unterwegs » ; c'est un écran P5/);
+    // un écran P5 n'est plus une faute : le joueur arrive par sa vue hôte (ecran-p5.test.js)
+    expect(fautes({ lesen: [{ profil: "lnb", schirm: "ln-unterwegs", anker: "x" }] })).toBe("");
     expect(fautes({ lesen: [{ profil: "mitarbeiter", konto: "p-vt2609-m03", schirm: "ma-tab:plan", anker: "x" }] })).toBe("");
     expect(fautes({ rezept: { schirm: "durchfuehrung › Zeiterfassung", schritte: [{ klick: "a" }] } })).toBe("");
     // sans inventaire, rien n'est déclaré faux : ce qu'on ne sait pas ne se juge pas

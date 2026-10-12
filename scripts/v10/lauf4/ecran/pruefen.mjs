@@ -37,27 +37,12 @@ import { ordneTag, fensterTage } from "./tagesplan.mjs";
 import { schirmAdresse, schirmForm } from "./seite.mjs";
 import { schritteVon, schritteFuer, pruefeSchritte, aktionsAnker, trockenAnker, trockenSchritte, ankerGegenBanc } from "./schritte.mjs";
 import { katalogLesen, rezeptFuerGeste } from "./rezepte.mjs";
+import { inventarLesen as invLesen, istP5, p5Tuer } from "./p5.mjs";
 import { kameraFolien } from "./kamera.mjs";
 import { pruefeBasis, basisNoetig } from "./verbot.mjs";
 import { kontoPruefen, kontoFuerLeser } from "./konten.mjs";
 
-/**
- * L'inventaire de l'app (`APP-STRUKTUR-LAUF-3.json`) : les 68 ids de vue, et
- * aussi les onglets du Mitarbeiter et les écrans P5, pour qu'un écran mal
- * nommé s'entende dire CE QU'IL EST au lieu d'un simple « inconnu ».
- */
-let INVENTAR = null;
-export function inventarLesen(datei = join(RACINE, "docs", "AUTOPILOT", "VT2609", "APP-STRUKTUR-LAUF-3.json")) {
-  if (INVENTAR) return INVENTAR;
-  const leer = { ansichten: new Set(), tabs: new Set(), p5: new Set(), funktionen: new Set() };
-  try {
-    if (!existsSync(datei)) return (INVENTAR = leer);
-    const e = JSON.parse(readFileSync(datei, "utf8")).elemente || [];
-    const ids = (art) => new Set(e.filter((x) => x && x.art === art).map((x) => x.id));
-    INVENTAR = { ansichten: ids("ansicht"), tabs: ids("ma-tab"), p5: ids("schirm-p5"), funktionen: ids("funktion") };
-  } catch { INVENTAR = leer; }
-  return INVENTAR;
-}
+export { inventarLesen } from "./p5.mjs";
 
 /** La vue qu'un écran nomme, ou null (un chemin littéral, un onglet du Mitarbeiter). */
 export function ansichtVon(schirm, profil = null) {
@@ -83,7 +68,10 @@ export function nachbarn(id, ansichten, n = 4, tabs = new Set()) {
 export function schirmArt(id, inventar) {
   if (!id) return null;
   if (inventar.tabs.has(id)) return `c'est un onglet du Mitarbeiter : « ma/${id} »`;
-  if (inventar.p5.has(id)) return "c'est un écran P5, qui n'a pas d'adresse propre : nommer la vue qui le porte, et ouvrir le volet par un pas";
+  if (inventar.p5.has(id)) {
+    const t = p5Tuer(id, { inventar });
+    return t.fehlt ? `c'est un écran P5, et ${t.fehlt}` : `c'est un écran P5 : le joueur y arrive par sa vue hôte « ${t.schirm || "l'écran courant"} » et ouvre son volet (${(t.voletAnker || []).join(", ") || "aucune ancre connue"})`;
+  }
   if (inventar.funktionen && inventar.funktionen.has(id)) return "c'est une ancre de fonction, pas un écran : nommer la vue, et viser l'ancre dans un pas ou dans lesen";
   return null;
 }
@@ -99,7 +87,7 @@ export function pruefeGesteAmSchirm(g, { bancAnker = null, inventar = null, kata
 
   try { kontoPruefen(g.akteur && g.akteur.konto); } catch (e) { nenne(`acteur : ${e.message}`); }
 
-  const inv = inventar || inventarLesen();
+  const inv = inventar || invLesen();
   const pruefeSchirm = (schirm, wo, profil = (g.akteur && g.akteur.profil) || null) => {
     try { schirmAdresse(schirm, g.tag, { profil }); } catch (e) {
       // Un écran que l'adresse ne sait pas lire est souvent autre chose qu'une
@@ -110,6 +98,14 @@ export function pruefeGesteAmSchirm(g, { bancAnker = null, inventar = null, kata
     }
     const a = ansichtVon(schirm, profil);
     if (a && inv.ansichten.size && !inv.ansichten.has(a)) {
+      // Un écran P5 n'est pas une faute : le joueur y arrive par sa vue hôte
+      // et ouvre son volet (p5.mjs). Seule une porte qui ne mène à rien l'est.
+      if (istP5(a, inv)) {
+        const t = p5Tuer(a, { inventar: inv });
+        if (!t.fehlt) return;
+        nenne(`${wo} : ${t.fehlt}`);
+        return;
+      }
       const art = schirmArt(a, inv);
       const nah = nachbarn(a, inv.ansichten, 4, inv.tabs);
       nenne(`${wo} : « ${a} » n'est pas un id de vue de l'app (l'inventaire en porte ${inv.ansichten.size})`

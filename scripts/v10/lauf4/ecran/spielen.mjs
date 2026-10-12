@@ -143,6 +143,9 @@ export class Spieler {
     if (this.trocken && ziel.view && !(await e.page.evaluate(menueHatInDerSeite, ziel.view))) {
       return { ok: false, ursache: "schirm", grund: `l'écran ${ziel.view} n'est pas au menu de ce profil : à blanc on n'y va pas (une adresse refusée s'écrit au Verlauf)` };
     }
+    // Un écran P5 présent PARTOUT (le menu, la barre, la loupe) n'a pas de
+    // chemin d'arrivée : l'écran courant suffit, et son volet s'ouvre ensuite.
+    if (!ziel.pfad) return { ok: true, grund: `${ziel.p5 || "cet écran"} est présent sur chaque écran : aucune arrivée` };
     await schreibungenAbwarten(e.page, { timeoutMs: 90000 });
     return navigieren(e.page, ziel.pfad, { haltenMs: this.haltenMs });
   }
@@ -313,19 +316,20 @@ export class Spieler {
       // Le volet du lecteur s'ouvre AVANT qu'on juge son ancre : un lecteur
       // n'a pas de pas, et une ancre cachée dans un volet fermé n'est pas une
       // ancre absente (mesure du lot M3 : huit absences sur onze).
-      const v = await voletOeffnen(e.page, leser, { timeoutMs: this.timeoutMs });
+      const adr = (() => { try { return schirmAdresse(leser.schirm, g.tag, { profil: leser.profil }); } catch { return {}; } })();
+      const v = await voletOeffnen(e.page, leser, { timeoutMs: this.timeoutMs, voletAnker: adr.voletAnker });
       if (!v.ok) { const x = { ...leser, konto, ok: false, ursache: "schicht", grund: v.grund }; gelesen.push(x); erste = erste || x; continue; }
-      const volet = (() => { try { return schirmAdresse(leser.schirm, g.tag, { profil: leser.profil }).volet; } catch { return null; } })();
+      const volet = adr.volet || null;
       const w = this.trocken
         ? await lesenPruefen(e.page, { anker: leser.anker }, { timeoutMs: this.timeoutMs })
         : await lesenPruefen(e.page, leser, { timeoutMs: this.timeoutMs });
-      const x = { profil: leser.profil, konto, schirm: leser.schirm, anker: leser.anker, sel: w.sel, erwartet: { wert: leser.wert, zustand: leser.zustand }, ok: w.ok, gelesen: w.gelesen || null, versuche: w.versuche, ...(volet ? { volet, voletAnker: leser.voletAnker || null } : {}) };
+      const x = { profil: leser.profil, konto, schirm: leser.schirm, anker: leser.anker, sel: w.sel, erwartet: { wert: leser.wert, zustand: leser.zustand }, ok: w.ok, gelesen: w.gelesen || null, versuche: w.versuche, ...(volet ? { volet, voletAnker: leser.voletAnker || adr.voletAnker || null } : {}), ...(adr.p5 ? { p5: adr.p5 } : {}) };
       if (!w.ok) {
         const u = await this.ursache(e.page, { anker: leser.anker });
         x.ursache = this.trocken && u.ursache === "wert" ? "objekt" : u.ursache;
         x.grund = u.ursache === "wert"
           ? `${leser.anker} : lu « ${(w.gelesen && (w.gelesen.anzeige || w.gelesen.text)) || ""} », attendu ${JSON.stringify({ wert: leser.wert, zustand: leser.zustand })}`
-          : `${u.grund}${volet && !leser.voletAnker ? ` ; le volet « ${volet} » n'a pas d'ancre pour s'ouvrir (lesen[].voletAnker)` : ""}`;
+          : `${u.grund}${volet && !leser.voletAnker && !(adr.voletAnker || []).length ? ` ; le volet « ${volet} » n'a pas d'ancre pour s'ouvrir (lesen[].voletAnker)` : ""}`;
         erste = erste || x;
       }
       gelesen.push(x);

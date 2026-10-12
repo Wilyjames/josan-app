@@ -24,6 +24,7 @@ Rien ici ne se lance au cloud de construction : le jeu d'écran se fait sur le P
 | `pruefen.mjs` | « L'écran saura-t-il jouer ce geste ? », sans navigateur ni base : pour les lots qui écrivent des gestes |
 | `chromium-resoudre.mjs` | Le Chromium déjà installé, trouvé sans réseau (`PLAYWRIGHT_BROWSERS_PATH`) |
 | `rezepte.mjs`, `rezepte/` | Les gabarits de pas, un par famille de recette : un geste sans pas propres prend ceux de sa famille |
+| `p5.mjs` | Les écrans P5 n'ont pas d'adresse : leur vue hôte et les ancres de leur porte, lues dans l'app |
 | `netz.mjs` | La garde réseau du jeu à blanc : ce que l'app écrit d'elle-même est arrêté, et compté |
 | `kamera.mjs` | La fausse caméra du Material (vidéo de QR, BarcodeDetector par jsQR) |
 | `doublure.mjs` | La doublure de navigateur des bancs purs (aucun Chrome) |
@@ -153,6 +154,21 @@ Les pas :
 | `{ "lies": "<ancre>", "wert": …, "zustand": … }` | Une relecture en cours de geste | présence seule |
 
 Une valeur `"$eingabe.<chemin>"` se lit dans `eingabe` du geste, **dans l'ancre comme dans la valeur** : un gabarit de famille peut donc dire `{ "klick": "$eingabe.antwortAnker" }` sans connaître les trois réponses possibles d'une Schicht.
+
+### Un écran P5 n'a pas d'adresse, il a une porte
+
+Réponse au constat du lot M3 (phase H, 12.10) : 42 des 52 écrans P5 n'ont aucune adresse, et 540 lecteurs en nomment un. **La règle est « un lecteur nomme l'écran, et le joueur ouvre » ; les lots de gestes n'ont rien à réécrire.** Donner une adresse à un P5 voudrait dire changer l'app : la clause 407 en donne une aux vues, aux sept onglets du Mitarbeiter et à trois sortes de choses ouvertes, pas aux volets d'un écran. Mais l'app dit elle-même où est la porte de chacun (`src/diagnose/schirme-nach-abbildung.json` : `tueren[].sicht`, la vue hôte, et `tueren[].anker`, les ancres du volet), et `p5.mjs` lit cette table :
+
+| L'écran nommé | Ce que le joueur fait |
+|---|---|
+| Un P5 dont la porte nomme une vue (39 sur 52, par exemple `zeiterfassung`) | Il arrive sur la vue hôte (`durchfuehrung`) et ouvre le volet par ses ancres (`df-volet-zeit`…) |
+| Un P5 dont la porte est l'app du Mitarbeiter (`ln-unterwegs`, `ma-dokument`…) | Il arrive sur l'onglet (`ma/heute`) et ouvre le volet |
+| Un P5 présent partout (`menue`, `nav-lupe`, `mobbar`…) | Aucune arrivée : l'écran courant suffit, et le volet s'ouvre par son ancre |
+| `cloche` | Aucune arrivée non plus : la cloche est rendue dans la coque (`NotificationBell`, `src/legacy/App.jsx:5536`), et son panneau s'ouvre par `schale-glocke-knopf` |
+| Un id qui est à la fois une vue et un P5 (`lage`, `bilanz`) | La vue gagne : elle a son adresse |
+| Un P5 dont la porte ne mène à rien de connu (mesuré : `buero-kalender` seul) | Faute nommée : le lecteur doit écrire sa vue hôte, `<vue> › buero-kalender` |
+
+Un lecteur qui nomme lui-même sa vue (`durchfuehrung › Zeiterfassung`) passe avant toute table : c'est la forme à préférer quand un P5 a plusieurs portes (quatre en ont) et que la bonne importe.
 
 ### Un geste sans pas propres prend ceux de sa famille
 
