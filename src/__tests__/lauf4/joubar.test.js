@@ -1,0 +1,96 @@
+// ============================================================
+//  LAUF 4 · F2 · LE TABLEAU DES JOUABLES : SA FORME, PAS SES CHIFFRES.
+//
+//  L'instrument (scripts/v10/lauf4/joubar.mjs) passe le juge de K9 sur les
+//  28 jours du Drehbuch et écrit
+//  docs/AUTOPILOT/VT2609/LAUF-4/JOUBAR-TABELLE.json. Sept lots corrigent
+//  leurs jours en parallèle : les CHIFFRES du tableau bougent à chaque
+//  avancée, et ce banc ne les fige donc jamais. Il garde quatre choses :
+//    ① la mesure est déterministe : deux courses, le même résultat, et
+//       exactement les 28 jours (les 21 de la fenêtre puis les 7 d'hiver,
+//       jamais J0) ;
+//    ② chaque jour compte juste : les sources s'additionnent au jour, les
+//       verdicts (jouable, écarté, fautif) s'additionnent au total, et chaque
+//       geste fautif porte au moins une cause nommée ;
+//    ③ la synthèse est la somme des jours, et sa ligne dit jouables/total ;
+//    ④ le fichier écrit est le relevé du jour (comme liens.test ⑦ et ⑨ pour
+//       son registre) : un tableau en retard sur le Drehbuch ou sur le code
+//       se voit ici, pas dans la main de la coordination.
+// ============================================================
+import { describe, it, expect, beforeAll } from "vitest";
+import { readFileSync, existsSync } from "node:fs";
+import { join, dirname } from "node:path";
+import { fileURLToPath } from "node:url";
+import { joubarBerechnen, ursacheVon, MESSTAGE, ZIEL_REL } from "../../../scripts/v10/lauf4/joubar.mjs";
+import { QUELLEN, WINTERTAGE, FENSTER } from "../../../scripts/v10/lauf4/geste-schema.mjs";
+import { fensterTage } from "../../../scripts/v10/lauf4/ecran/tagesplan.mjs";
+
+const RACINE = join(dirname(fileURLToPath(import.meta.url)), "..", "..", "..");
+const ZIEL = join(RACINE, ZIEL_REL);
+const VERDIKTE = ["spielbar", "ausgeschlossen", "fehlerhaft"];
+
+let erste, zweite, tabelle;
+beforeAll(() => {
+  erste = joubarBerechnen();
+  zweite = joubarBerechnen();
+  tabelle = existsSync(ZIEL) ? JSON.parse(readFileSync(ZIEL, "utf8")) : null;
+}, 120000);
+
+describe("LAUF 4 · F2 · le tableau des jouables", () => {
+  it("① la mesure est déterministe, sur exactement les 28 jours (J0 exclu)", () => {
+    expect(JSON.stringify(zweite)).toBe(JSON.stringify(erste));
+    expect(MESSTAGE).toEqual([...fensterTage(), ...WINTERTAGE]);
+    expect(MESSTAGE.length).toBe(28);
+    expect(MESSTAGE).not.toContain(FENSTER.j0);
+    expect(erste.tage.map((t) => t.tag)).toEqual([...MESSTAGE]);
+  });
+
+  it("② chaque jour compte juste : sources, verdicts et causes s'additionnent", () => {
+    const fehler = [];
+    for (const t of erste.tage) {
+      const summe = (k) => Object.values(t.quellen).reduce((n, e) => n + e[k], 0);
+      for (const k of ["gesamt", ...VERDIKTE, "nurTrocken", "schema"]) if (t[k] !== summe(k)) fehler.push(`${t.tag} : ${k} ${t[k]} au jour, ${summe(k)} par les sources`);
+      for (const [q, e] of Object.entries(t.quellen)) {
+        if (!QUELLEN.includes(q) && q !== "?") fehler.push(`${t.tag} : source inconnue ${q}`);
+        if (e.spielbar + e.ausgeschlossen + e.fehlerhaft !== e.gesamt) fehler.push(`${t.tag} ${q} : ${e.spielbar}+${e.ausgeschlossen}+${e.fehlerhaft} n'est pas ${e.gesamt}`);
+        if (e.nurTrocken > e.fehlerhaft) fehler.push(`${t.tag} ${q} : ${e.nurTrocken} à blanc pour ${e.fehlerhaft} fautifs`);
+        const ursachen = Object.values(e.ursachen).reduce((n, x) => n + x, 0);
+        if (e.fehlerhaft && ursachen < e.fehlerhaft) fehler.push(`${t.tag} ${q} : ${e.fehlerhaft} fautifs, ${ursachen} causes comptées`);
+        if (!e.fehlerhaft && ursachen) fehler.push(`${t.tag} ${q} : des causes sans geste fautif`);
+      }
+    }
+    expect(fehler.slice(0, 20)).toEqual([]);
+  });
+
+  it("③ la synthèse est la somme des jours, et sa ligne dit jouables/total", () => {
+    const s = erste.synthese;
+    const summe = (k) => erste.tage.reduce((n, t) => n + t[k], 0);
+    expect(s.gesamt).toBe(summe("gesamt"));
+    expect(s.spielbar).toBe(summe("spielbar"));
+    expect(s.nurTrocken).toBe(summe("nurTrocken"));
+    expect(s.ausgeschlossen).toBe(summe("ausgeschlossen"));
+    expect(s.fehlerhaft).toBe(summe("fehlerhaft"));
+    expect(s.schema).toBe(summe("schema") + erste.schemaSonstige.length);
+    expect(s.tageGesamt).toBe(28);
+    expect(s.text).toContain(`jouables ${s.spielbar}/${s.gesamt}`);
+    expect(s.tageFertig + erste.tage.filter((t) => !t.gesamt || t.fehlerhaft || t.schema || t.ordnung).length).toBe(28);
+  });
+
+  it("④ le fichier écrit est le relevé du jour (le tableau se régénère, il ne se fige pas)", () => {
+    expect(tabelle, `${ZIEL_REL} absent : lancer node scripts/v10/lauf4/joubar.mjs`).not.toBeNull();
+    const fest = (x) => JSON.stringify({ tage: x.tage, synthese: x.synthese, rezepte: x.rezepte, schemaSonstige: x.schemaSonstige });
+    expect(fest(tabelle) === fest(erste), "tableau en retard sur le Drehbuch ou sur le code : relancer node scripts/v10/lauf4/joubar.mjs").toBe(true);
+    expect(tabelle.gemessenAm).toBeTruthy();
+    expect(tabelle.befehl).toBe("node scripts/v10/lauf4/joubar.mjs");
+  });
+
+  it("⑤ une phrase du juge tombe dans une cause nommée, jamais dans le vide", () => {
+    expect(ursacheVon("aucune recette : une porte sans un seul pas ne se joue pas (rezept.schritte ou rezept.anker)")).toBe("aucune recette");
+    expect(ursacheVon("écran de départ : « wochenplan » n'est pas un id de vue de l'app (l'inventaire en porte 68)")).toBe("schirm hors inventaire");
+    expect(ursacheVon("lecteur 4 (mitarbeiter) : « cloche » n'est pas un id de vue de l'app (l'inventaire en porte 68)")).toBe("schirm hors inventaire");
+    expect(ursacheVon("lecteur 2 : lecteur mitarbeiter sans konto : le geste doit nommer le compte de l'homme qui lit")).toBe("lecteur sans konto");
+    expect(ursacheVon("recette à écrire : la porte bestaetigungRepository.antwort n'a pas de pas ; ses ancres (bestaetigung.zeile) suffisent au jeu à blanc, pas au jeu réel")).toBe("recette à écrire");
+    expect(ursacheVon("aucune recette : une porte sans un seul pas ne se joue pas, et aucune ancre n'est nommée (rezept.schritte ou rezept.anker)")).toBe("aucune recette");
+    expect(ursacheVon("une phrase que le juge n'a jamais dite")).toBe("autre");
+  });
+});
