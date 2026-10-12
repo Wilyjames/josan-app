@@ -3847,6 +3847,57 @@
       "erwartet": "refusé, et le motif nomme le mois : c'est le verrou du mois sur la Freigabe (`lohn/repository.js` monatZu)."
     }
   },
+  "lohnZeilen": {
+    "_": "Le nombre de LIGNES que `berechneLohnMonat` rend par mois, contre la taille de Stammdaten. Une ligne naît d'un Einsatz, pas d'une fiche : c'est ce que l'écran Lohn doit montrer.",
+    "stammdaten": 120,
+    "genannteMitarbeiter": 15,
+    "monate": {
+      "2026-11": {
+        "zeilen": 15,
+        "ohneSatz": 0,
+        "aufNull": 0,
+        "maIds": [
+          "m01",
+          "m02",
+          "m03",
+          "m04",
+          "m05",
+          "m06",
+          "m07",
+          "m08",
+          "m09",
+          "m10",
+          "m11",
+          "m12",
+          "m13",
+          "m14",
+          "m15"
+        ]
+      },
+      "2026-12": {
+        "zeilen": 15,
+        "ohneSatz": 0,
+        "aufNull": 0,
+        "maIds": [
+          "m01",
+          "m02",
+          "m03",
+          "m04",
+          "m05",
+          "m06",
+          "m07",
+          "m08",
+          "m09",
+          "m10",
+          "m11",
+          "m12",
+          "m13",
+          "m14",
+          "m15"
+        ]
+      }
+    }
+  },
   "k7Konflikt": {
     "_": "Les gestes d'argent de K7 lus dans ses fichiers par la règle du sol. `gesten` sont ceux qui contredisent le sol, `ausserhalb` ceux qui le jouent (un plan dont la semaine est hors fenêtre). Aucun monde n'est bâti : c'est une lecture.",
     "entschieden": "mon sol fait foi, K7 déplace",

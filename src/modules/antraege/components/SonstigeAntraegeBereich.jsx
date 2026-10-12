@@ -161,7 +161,7 @@ export function AntragKarte({ a, sa, drole, toast, mitarbeiter, tauschAnwenden }
     setDatei(f);
   };
   return (
-    <div className={"kf-item " + st.farbe}>
+    <div className={"kf-item " + st.farbe} data-anker={"antrag." + a.id}>
       <div className="kf-item-h">
         <b className="kf-item-t">{ti.ic} {tt(ti.label)} — {maName(mitarbeiter, a.mitarbeiterId, a.name)}</b>
         <span className="grow" />

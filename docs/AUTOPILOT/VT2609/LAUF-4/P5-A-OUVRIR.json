@@ -14,15 +14,53 @@
    "hote_devine": "cockpit",
    "quelle": "deduit du titre, A CONFIRMER",
    "ouverture": {
-    "hote": "cockpit",
-    "anker": "buero-kalender-karte",
-    "anker_dans": "src/modules/lohn/components/BueroTab.jsx",
-    "autres_ancres": [],
-    "force_de_la_correspondance": "forte",
+    "hote": "kalender",
+    "anker": "buero-erfassungsart",
+    "anker_alle": [
+     "buero-erfassungsart",
+     "buero-erfassung-tag",
+     "buero-erfassung-kalender",
+     "buero-kalender-karte"
+    ],
+    "chemin": "LOHN > Buero > volet « Monatskalender »",
+    "wirt": "src/modules/lohn/components/BueroTab.jsx",
+    "komponente": "src/modules/lohn/components/BueroKalender.jsx",
+    "ancres_du_panneau": [
+     "bk",
+     "bk-aktionen",
+     "bk-fehler",
+     "bk-gitter",
+     "bk-halb",
+     "bk-hinweis"
+    ],
+    "portes": [
+     {
+      "sicht": "kalender",
+      "weg": "LOHN > Buero > volet « Monatskalender »",
+      "anker": [
+       "buero-erfassungsart",
+       "buero-erfassung-tag",
+       "buero-erfassung-kalender",
+       "buero-kalender-karte"
+      ]
+     }
+    ],
+    "tuerenZahl": 1,
+    "quelle": "src/diagnose/schirme-nach-abbildung.json · tueren[].sicht et tueren[].anker, la table que l app tient elle-meme et que K9 lit dans ecran/p5.mjs",
     "mesuree_a_l_ecran": false,
-    "trace": "ancre trouvee dans le code (src/modules/lohn/components/BueroTab.jsx), elle porte l id du panneau ; hote deduit du titre de l inventaire",
-    "a_confirmer": "l'ancre est celle qui PORTE le nom du panneau ; que ce soit bien elle qui l'OUVRE se verifie a l'ecran, et la phase F le dira au premier essai",
-    "vu": "l'ancre « buero-kalender-karte » n'est pas sur l'hote « cockpit »"
+    "a_confirmer": "une porte LUE dans un registre reste une porte DECLAREE : p5-verifier-ouverture.mjs va a l ecran, sur une semaine PEUPLEE, et c est lui qui ecrit mesuree_a_l_ecran",
+    "profil_conseille": "master",
+    "profils_du_registre": [
+     "lohn",
+     "chefin",
+     "master"
+    ]
+   },
+   "mon_hypothese_12_10": {
+    "hote": "loehne",
+    "anker": "buero-kalender-karte",
+    "methode": "hote devine du titre de l inventaire, ancre portant l id du panneau",
+    "verdict": "HOTE FAUX : je disais « loehne », le registre dit « kalender »"
    }
   },
   {
@@ -38,19 +76,51 @@
    "hote_devine": "dokumente",
    "quelle": "deduit du titre, A CONFIRMER",
    "ouverture": {
+    "hote": "datencenter",
+    "anker": "phasec.voile",
+    "anker_alle": [
+     "phasec.voile",
+     "phasec.panel"
+    ],
+    "chemin": "Akte > un document, ou DATEN > Datencenter > un document",
+    "wirt": "src/modules/phasec/PhaseCSchirme.jsx",
+    "komponente": "src/modules/dateien/components/DokumentAnsicht.jsx",
+    "ancres_du_panneau": [
+     "dokument.schirm",
+     "dokument.kopf",
+     "dokument.aktionen",
+     "dokument.refus",
+     "dokument.empfaenger",
+     "dokument.offen"
+    ],
+    "portes": [
+     {
+      "sicht": "datencenter",
+      "weg": "Akte > un document, ou DATEN > Datencenter > un document",
+      "anker": [
+       "phasec.voile",
+       "phasec.panel"
+      ]
+     }
+    ],
+    "tuerenZahl": 1,
+    "quelle": "src/diagnose/schirme-nach-abbildung.json · tueren[].sicht et tueren[].anker, la table que l app tient elle-meme et que K9 lit dans ecran/p5.mjs",
+    "mesuree_a_l_ecran": false,
+    "a_confirmer": "une porte LUE dans un registre reste une porte DECLAREE : p5-verifier-ouverture.mjs va a l ecran, sur une semaine PEUPLEE, et c est lui qui ecrit mesuree_a_l_ecran",
+    "profil_conseille": "einsatzleiter",
+    "profils_du_registre": [
+     "einsatzleiter",
+     "lnb",
+     "verwaltung",
+     "chefin",
+     "master"
+    ]
+   },
+   "mon_hypothese_12_10": {
     "hote": "dokumente",
     "anker": "dokument.pdf-ansicht.unterschreiben",
-    "anker_dans": "src/modules/dateien/components/DokumentAnsicht.jsx",
-    "autres_ancres": [
-     "dokument.pdf-ansicht.bauueberwacher",
-     "dokument.pdf-ansicht.unterschreiben-grund",
-     "dokument.pdf-ansicht.bauueberwacher-grund"
-    ],
-    "force_de_la_correspondance": "moyenne",
-    "mesuree_a_l_ecran": false,
-    "trace": "ancre trouvee dans le code (src/modules/dateien/components/DokumentAnsicht.jsx), elle porte l id du panneau ; hote deduit du titre de l inventaire",
-    "a_confirmer": "l'ancre est celle qui PORTE le nom du panneau ; que ce soit bien elle qui l'OUVRE se verifie a l'ecran, et la phase F le dira au premier essai",
-    "vu": "l'ancre « dokument.pdf-ansicht.unterschreiben » n'est pas sur l'hote « dokumente »"
+    "methode": "hote devine du titre de l inventaire, ancre portant l id du panneau",
+    "verdict": "HOTE FAUX : je disais « dokumente », le registre dit « datencenter »"
    }
   },
   {
@@ -66,19 +136,51 @@
    "hote_devine": "durchfuehrung",
    "quelle": "deduit du titre, A CONFIRMER",
    "ouverture": {
+    "hote": "plan",
+    "anker": "phasec.anr-wahl",
+    "anker_alle": [
+     "phasec.anr-wahl",
+     "phasec.anr-waehlen"
+    ],
+    "chemin": "Akte > « Checkliste », ou Schicht-Detail > « Baustellen-Checkliste »",
+    "wirt": "src/modules/phasec/PhaseCSchirme.jsx",
+    "komponente": "src/modules/projekte/components/Checkliste.jsx",
+    "ancres_du_panneau": [
+     "checkliste.schirm",
+     "checkliste.kopf",
+     "checkliste.fehler",
+     "checkliste.abgleich",
+     "checkliste.auftrag",
+     "checkliste.listenkopf"
+    ],
+    "portes": [
+     {
+      "sicht": "plan",
+      "weg": "Akte > « Checkliste », ou Schicht-Detail > « Baustellen-Checkliste »",
+      "anker": [
+       "phasec.anr-wahl",
+       "phasec.anr-waehlen"
+      ]
+     }
+    ],
+    "tuerenZahl": 1,
+    "quelle": "src/diagnose/schirme-nach-abbildung.json · tueren[].sicht et tueren[].anker, la table que l app tient elle-meme et que K9 lit dans ecran/p5.mjs",
+    "mesuree_a_l_ecran": false,
+    "a_confirmer": "une porte LUE dans un registre reste une porte DECLAREE : p5-verifier-ouverture.mjs va a l ecran, sur une semaine PEUPLEE, et c est lui qui ecrit mesuree_a_l_ecran",
+    "profil_conseille": "einsatzleiter",
+    "profils_du_registre": [
+     "einsatzleiter",
+     "teamleiter",
+     "lnb",
+     "chefin",
+     "master"
+    ]
+   },
+   "mon_hypothese_12_10": {
     "hote": "durchfuehrung",
     "anker": "sakra-mappe-checkliste-leer",
-    "anker_dans": "src/components/SakraMappe.jsx",
-    "autres_ancres": [
-     "sakra-mappe-checkliste-punkt",
-     "sakra-mappe-checkliste-vollstaendig",
-     "sakra-mappe-checkliste-oeffnen"
-    ],
-    "force_de_la_correspondance": "moyenne",
-    "mesuree_a_l_ecran": false,
-    "trace": "ancre trouvee dans le code (src/components/SakraMappe.jsx), elle porte l id du panneau ; hote deduit du titre de l inventaire",
-    "a_confirmer": "l'ancre est celle qui PORTE le nom du panneau ; que ce soit bien elle qui l'OUVRE se verifie a l'ecran, et la phase F le dira au premier essai",
-    "vu": "l'ancre « sakra-mappe-checkliste-leer » n'est pas sur l'hote « durchfuehrung »"
+    "methode": "hote devine du titre de l inventaire, ancre portant l id du panneau",
+    "verdict": "HOTE FAUX : je disais « durchfuehrung », le registre dit « plan »"
    }
   },
   {
@@ -104,15 +206,61 @@
    "hote_devine": "durchfuehrung",
    "quelle": "deduit du titre, A CONFIRMER",
    "ouverture": {
-    "hote": "durchfuehrung",
-    "anker": "akte.kontrolle-vorbereiten",
-    "anker_dans": "src/modules/projekte/components/AkteAnsicht.jsx",
-    "autres_ancres": [],
-    "force_de_la_correspondance": "forte",
+    "hote": "plan",
+    "anker": "phasec.leer",
+    "anker_alle": [
+     "phasec.leer",
+     "phasec.leer-schliessen"
+    ],
+    "chemin": "Akte > « Kontrolle vorbereiten », ou Schicht-Detail > « Baustellenkontrolle »",
+    "wirt": "src/modules/phasec/PhaseCSchirme.jsx",
+    "komponente": "src/modules/projekte/components/KontrolleVorbereiten.jsx",
+    "ancres_du_panneau": [
+     "kontrolle.schirm",
+     "kontrolle.kopf",
+     "kontrolle.refus",
+     "kontrolle.konflikt",
+     "kontrolle.umfang",
+     "kontrolle.tage"
+    ],
+    "portes": [
+     {
+      "sicht": "plan",
+      "weg": "Akte > « Kontrolle vorbereiten », ou Schicht-Detail > « Baustellenkontrolle »",
+      "anker": [
+       "phasec.leer",
+       "phasec.leer-schliessen"
+      ]
+     }
+    ],
+    "tuerenZahl": 1,
+    "quelle": "src/diagnose/schirme-nach-abbildung.json · tueren[].sicht et tueren[].anker, la table que l app tient elle-meme et que K9 lit dans ecran/p5.mjs",
     "mesuree_a_l_ecran": false,
-    "trace": "ancre trouvee dans le code (src/modules/projekte/components/AkteAnsicht.jsx), elle porte l id du panneau ; hote deduit du titre de l inventaire",
-    "a_confirmer": "l'ancre est celle qui PORTE le nom du panneau ; que ce soit bien elle qui l'OUVRE se verifie a l'ecran, et la phase F le dira au premier essai",
-    "vu": "l'ancre « akte.kontrolle-vorbereiten » n'est pas sur l'hote « durchfuehrung »"
+    "a_confirmer": "une porte LUE dans un registre reste une porte DECLAREE : p5-verifier-ouverture.mjs va a l ecran, sur une semaine PEUPLEE, et c est lui qui ecrit mesuree_a_l_ecran",
+    "profil_conseille": "einsatzleiter",
+    "profils_du_registre": [
+     "mitarbeiter",
+     "einsatzleiter",
+     "teamleiter",
+     "lnb",
+     "verwaltung",
+     "lohn",
+     "material",
+     "fuhrpark",
+     "kraftstoff",
+     "unterkunft",
+     "fahrgemeinschaft",
+     "statistiker",
+     "projektmanager",
+     "chefin",
+     "master"
+    ]
+   },
+   "mon_hypothese_12_10": {
+    "hote": "projekte",
+    "anker": "akte.kontrolle-vorbereiten",
+    "methode": "hote devine du titre de l inventaire, ancre portant l id du panneau",
+    "verdict": "HOTE FAUX : je disais « projekte », le registre dit « plan »"
    }
   },
   {
@@ -129,13 +277,46 @@
    "ouverture": {
     "hote": "ln",
     "anker": "ln.lnw-vorbereitung",
-    "trace": "src/modules/ln/components/LnManagementView.jsx:1176 — <Sec n=\"LNW\" t=\"LEISTUNGSNACHWEIS VORBEREITEN\" anker=\"ln.lnw-vorbereitung\">. L ancre est posee par la SECTION elle-meme, dans la vue ln.",
-    "force_de_la_correspondance": "forte",
+    "anker_alle": [
+     "ln.lnw-vorbereitung"
+    ],
+    "chemin": "PLANUNG > Leistungsnachweise > onglet « LNW-Vorbereitung »",
+    "wirt": "src/modules/ln/components/LnManagementView.jsx",
+    "komponente": "src/modules/ln/components/LnwTab.jsx",
+    "ancres_du_panneau": [
+     "lnw.schirm",
+     "lnw.wahl",
+     "lnw.leer",
+     "lnw.leitfaden",
+     "lnw.baustelle-waehlen"
+    ],
+    "portes": [
+     {
+      "sicht": "ln",
+      "weg": "PLANUNG > Leistungsnachweise > onglet « LNW-Vorbereitung »",
+      "anker": [
+       "ln.lnw-vorbereitung"
+      ]
+     }
+    ],
+    "tuerenZahl": 1,
+    "quelle": "src/diagnose/schirme-nach-abbildung.json · tueren[].sicht et tueren[].anker, la table que l app tient elle-meme et que K9 lit dans ecran/p5.mjs",
     "mesuree_a_l_ecran": false,
-    "source": "producteur cherche DANS LE COMPOSANT, pas par le nom de l ancre (methode proposee par M6)",
-    "vu": "l'ancre « ln.lnw-vorbereitung » n'est pas sur l'hote « ln »"
+    "a_confirmer": "une porte LUE dans un registre reste une porte DECLAREE : p5-verifier-ouverture.mjs va a l ecran, sur une semaine PEUPLEE, et c est lui qui ecrit mesuree_a_l_ecran",
+    "profil_conseille": "master",
+    "profils_du_registre": [
+     "lnb",
+     "verwaltung",
+     "chefin",
+     "master"
+    ]
    },
-   "candidat_faible": null
+   "mon_hypothese_12_10": {
+    "hote": "ln",
+    "anker": "ln.lnw-vorbereitung",
+    "methode": "hote devine du titre de l inventaire, ancre portant l id du panneau",
+    "verdict": "ACCORD complet avec le registre"
+   }
   },
   {
    "id": "import-vorschau",
@@ -149,19 +330,48 @@
    "hote_devine": "datencenter",
    "quelle": "deduit du titre, A CONFIRMER",
    "ouverture": {
-    "hote": "datencenter",
+    "hote": "plan",
     "anker": "plan.import-vorschau",
-    "anker_dans": "src/legacy/App.jsx",
-    "autres_ancres": [
+    "anker_alle": [
+     "plan.import-vorschau"
+    ],
+    "chemin": "PLANUNG > Wochenplan > « Excel laden » > un classeur à la grammaire de la Dispo",
+    "wirt": "src/legacy/App.jsx",
+    "komponente": "src/modules/einsatzsteuerung/components/ImportVorschau.jsx",
+    "ancres_du_panneau": [
      "import-vorschau",
      "import-vorschau.kopf",
-     "import-vorschau.fehler"
+     "import-vorschau.summe",
+     "import-vorschau.unbekannt",
+     "import-vorschau.doppelt",
+     "import-vorschau.fuss"
     ],
-    "force_de_la_correspondance": "forte",
+    "portes": [
+     {
+      "sicht": "plan",
+      "weg": "PLANUNG > Wochenplan > « Excel laden » > un classeur à la grammaire de la Dispo",
+      "anker": [
+       "plan.import-vorschau"
+      ]
+     }
+    ],
+    "tuerenZahl": 1,
+    "quelle": "src/diagnose/schirme-nach-abbildung.json · tueren[].sicht et tueren[].anker, la table que l app tient elle-meme et que K9 lit dans ecran/p5.mjs",
     "mesuree_a_l_ecran": false,
-    "trace": "ancre trouvee dans le code (src/legacy/App.jsx), elle porte l id du panneau ; hote deduit du titre de l inventaire",
-    "a_confirmer": "l'ancre est celle qui PORTE le nom du panneau ; que ce soit bien elle qui l'OUVRE se verifie a l'ecran, et la phase F le dira au premier essai",
-    "vu": "l'ancre « plan.import-vorschau » n'est pas sur l'hote « datencenter »"
+    "a_confirmer": "une porte LUE dans un registre reste une porte DECLAREE : p5-verifier-ouverture.mjs va a l ecran, sur une semaine PEUPLEE, et c est lui qui ecrit mesuree_a_l_ecran",
+    "profil_conseille": "einsatzleiter",
+    "profils_du_registre": [
+     "einsatzleiter",
+     "teamleiter",
+     "chefin",
+     "master"
+    ]
+   },
+   "mon_hypothese_12_10": {
+    "hote": "datencenter",
+    "anker": "plan.import-vorschau",
+    "methode": "hote devine du titre de l inventaire, ancre portant l id du panneau",
+    "verdict": "HOTE FAUX : je disais « datencenter », le registre dit « plan »"
    }
   },
   {
@@ -179,17 +389,49 @@
    "ouverture": {
     "hote": "plan",
     "anker": "plan.schicht-detail",
-    "anker_dans": "src/legacy/App.jsx",
-    "autres_ancres": [
+    "anker_alle": [
+     "plan.schicht-detail",
+     "wochenplan.zelle.zusatz.detail"
+    ],
+    "chemin": "PLANUNG > Wochenplan > cellule d'un jour > « Schicht-Details »",
+    "wirt": "src/legacy/App.jsx",
+    "komponente": "src/modules/einsatzsteuerung/components/SchichtDetail.jsx",
+    "ancres_du_panneau": [
      "schicht-detail",
      "schicht-detail.kopf",
-     "schicht-detail.phasec"
+     "schicht-detail.phasec",
+     "schicht-detail.badges",
+     "schicht-detail.kontakte",
+     "schicht-detail.hinweise"
     ],
-    "force_de_la_correspondance": "forte",
+    "portes": [
+     {
+      "sicht": "plan",
+      "weg": "PLANUNG > Wochenplan > cellule d'un jour > « Schicht-Details »",
+      "anker": [
+       "plan.schicht-detail",
+       "wochenplan.zelle.zusatz.detail"
+      ]
+     }
+    ],
+    "tuerenZahl": 1,
+    "quelle": "src/diagnose/schirme-nach-abbildung.json · tueren[].sicht et tueren[].anker, la table que l app tient elle-meme et que K9 lit dans ecran/p5.mjs",
     "mesuree_a_l_ecran": false,
-    "trace": "ancre trouvee dans le code (src/legacy/App.jsx), elle porte l id du panneau ; hote deduit du titre de l inventaire",
-    "a_confirmer": "l'ancre est celle qui PORTE le nom du panneau ; que ce soit bien elle qui l'OUVRE se verifie a l'ecran, et la phase F le dira au premier essai",
-    "vu": "l'ancre « plan.schicht-detail » n'est pas sur l'hote « plan »"
+    "a_confirmer": "une porte LUE dans un registre reste une porte DECLAREE : p5-verifier-ouverture.mjs va a l ecran, sur une semaine PEUPLEE, et c est lui qui ecrit mesuree_a_l_ecran",
+    "profil_conseille": "einsatzleiter",
+    "profils_du_registre": [
+     "einsatzleiter",
+     "teamleiter",
+     "lnb",
+     "chefin",
+     "master"
+    ]
+   },
+   "mon_hypothese_12_10": {
+    "hote": "plan",
+    "anker": "plan.schicht-detail",
+    "methode": "hote devine du titre de l inventaire, ancre portant l id du panneau",
+    "verdict": "ACCORD complet avec le registre"
    }
   },
   {
@@ -205,19 +447,49 @@
    "hote_devine": "lohnauto",
    "quelle": "deduit du titre, A CONFIRMER",
    "ouverture": {
+    "hote": "plan",
+    "anker": "sd-nachweis",
+    "anker_alle": [
+     "sd-nachweis"
+    ],
+    "chemin": "Schicht-Detail > section « Nachweis dieser Schicht »",
+    "wirt": "src/modules/einsatzsteuerung/components/SchichtDetail.jsx",
+    "komponente": "src/modules/einsatzsteuerung/components/NachweisPanel.jsx",
+    "ancres_du_panneau": [
+     "nw",
+     "nw-kasten",
+     "nw-material",
+     "nw-material-tbl",
+     "nw-team",
+     "nw-team-tbl"
+    ],
+    "portes": [
+     {
+      "sicht": "plan",
+      "weg": "Schicht-Detail > section « Nachweis dieser Schicht »",
+      "anker": [
+       "sd-nachweis"
+      ]
+     }
+    ],
+    "tuerenZahl": 1,
+    "quelle": "src/diagnose/schirme-nach-abbildung.json · tueren[].sicht et tueren[].anker, la table que l app tient elle-meme et que K9 lit dans ecran/p5.mjs",
+    "mesuree_a_l_ecran": false,
+    "a_confirmer": "une porte LUE dans un registre reste une porte DECLAREE : p5-verifier-ouverture.mjs va a l ecran, sur une semaine PEUPLEE, et c est lui qui ecrit mesuree_a_l_ecran",
+    "profil_conseille": "einsatzleiter",
+    "profils_du_registre": [
+     "einsatzleiter",
+     "teamleiter",
+     "lnb",
+     "chefin",
+     "master"
+    ]
+   },
+   "mon_hypothese_12_10": {
     "hote": "lohnauto",
     "anker": "ma.abweichung.panel",
-    "anker_dans": "src/modules/audit/components/MaAbweichungMelden.jsx",
-    "autres_ancres": [
-     "nk.panel.abbrechen",
-     "nk.panel.senden",
-     "planung.panel"
-    ],
-    "force_de_la_correspondance": "faible",
-    "mesuree_a_l_ecran": false,
-    "trace": "ancre trouvee dans le code (src/modules/audit/components/MaAbweichungMelden.jsx), elle porte l id du panneau ; hote deduit du titre de l inventaire",
-    "a_confirmer": "l'ancre est celle qui PORTE le nom du panneau ; que ce soit bien elle qui l'OUVRE se verifie a l'ecran, et la phase F le dira au premier essai",
-    "vu": "l'ancre « ma.abweichung.panel » n'est pas sur l'hote « lohnauto »"
+    "methode": "hote devine du titre de l inventaire, ancre portant l id du panneau",
+    "verdict": "HOTE FAUX : je disais « lohnauto », le registre dit « plan »"
    }
   },
   {
@@ -235,17 +507,42 @@
    "ouverture": {
     "hote": "plan",
     "anker": "wochenplan.zelle.zusatz",
-    "anker_dans": "src/legacy/App.jsx",
-    "autres_ancres": [
-     "wochenplan.zelle.zusatz.leer",
-     "wochenplan.zelle.zusatz.detail",
-     "ze-zusatz-fehlt"
+    "anker_alle": [
+     "wochenplan.zelle.zusatz"
     ],
-    "force_de_la_correspondance": "moyenne",
+    "chemin": "PLANUNG > Wochenplan > une cellule de jour",
+    "wirt": "src/legacy/App.jsx",
+    "komponente": "src/legacy/App.jsx",
+    "ancres_du_panneau": [
+     "wochenplan.zelle.zusatz.leer"
+    ],
+    "portes": [
+     {
+      "sicht": "plan",
+      "weg": "PLANUNG > Wochenplan > une cellule de jour",
+      "anker": [
+       "wochenplan.zelle.zusatz"
+      ]
+     }
+    ],
+    "tuerenZahl": 1,
+    "quelle": "src/diagnose/schirme-nach-abbildung.json · tueren[].sicht et tueren[].anker, la table que l app tient elle-meme et que K9 lit dans ecran/p5.mjs",
     "mesuree_a_l_ecran": false,
-    "trace": "ancre trouvee dans le code (src/legacy/App.jsx), elle porte l id du panneau ; hote deduit du titre de l inventaire",
-    "a_confirmer": "l'ancre est celle qui PORTE le nom du panneau ; que ce soit bien elle qui l'OUVRE se verifie a l'ecran, et la phase F le dira au premier essai",
-    "vu": "l'ancre « wochenplan.zelle.zusatz » n'est pas sur l'hote « plan »"
+    "a_confirmer": "une porte LUE dans un registre reste une porte DECLAREE : p5-verifier-ouverture.mjs va a l ecran, sur une semaine PEUPLEE, et c est lui qui ecrit mesuree_a_l_ecran",
+    "profil_conseille": "einsatzleiter",
+    "profils_du_registre": [
+     "einsatzleiter",
+     "teamleiter",
+     "lnb",
+     "chefin",
+     "master"
+    ]
+   },
+   "mon_hypothese_12_10": {
+    "hote": "plan",
+    "anker": "wochenplan.zelle.zusatz",
+    "methode": "hote devine du titre de l inventaire, ancre portant l id du panneau",
+    "verdict": "ACCORD complet avec le registre"
    }
   },
   {
@@ -262,18 +559,48 @@
    "quelle": "deduit du titre, A CONFIRMER",
    "ouverture": {
     "hote": "plan",
-    "anker": "sakra-mappe-material-erwartet",
-    "anker_dans": "src/components/SakraMappe.jsx",
-    "autres_ancres": [
-     "sakra-mappe-material-posten",
-     "sakra-mappe-material-nicht-erhalten",
-     "sakra-mappe-material-eigentum"
+    "anker": "wochenplan.material",
+    "anker_alle": [
+     "wochenplan.material"
     ],
-    "force_de_la_correspondance": "moyenne",
+    "chemin": "PLANUNG > Wochenplan > une cellule de jour > section « Material »",
+    "wirt": "src/legacy/App.jsx",
+    "komponente": "src/legacy/App.jsx",
+    "ancres_du_panneau": [
+     "wochenplan.material.zeile",
+     "wochenplan.material.name",
+     "wochenplan.material.menge",
+     "wochenplan.material.einheit",
+     "wochenplan.material.box",
+     "wochenplan.material.status"
+    ],
+    "portes": [
+     {
+      "sicht": "plan",
+      "weg": "PLANUNG > Wochenplan > une cellule de jour > section « Material »",
+      "anker": [
+       "wochenplan.material"
+      ]
+     }
+    ],
+    "tuerenZahl": 1,
+    "quelle": "src/diagnose/schirme-nach-abbildung.json · tueren[].sicht et tueren[].anker, la table que l app tient elle-meme et que K9 lit dans ecran/p5.mjs",
     "mesuree_a_l_ecran": false,
-    "trace": "ancre trouvee dans le code (src/components/SakraMappe.jsx), elle porte l id du panneau ; hote deduit du titre de l inventaire",
-    "a_confirmer": "l'ancre est celle qui PORTE le nom du panneau ; que ce soit bien elle qui l'OUVRE se verifie a l'ecran, et la phase F le dira au premier essai",
-    "vu": "l'ancre « sakra-mappe-material-erwartet » n'est pas sur l'hote « plan »"
+    "a_confirmer": "une porte LUE dans un registre reste une porte DECLAREE : p5-verifier-ouverture.mjs va a l ecran, sur une semaine PEUPLEE, et c est lui qui ecrit mesuree_a_l_ecran",
+    "profil_conseille": "einsatzleiter",
+    "profils_du_registre": [
+     "einsatzleiter",
+     "teamleiter",
+     "material",
+     "chefin",
+     "master"
+    ]
+   },
+   "mon_hypothese_12_10": {
+    "hote": "plan",
+    "anker": "sakra-mappe-material-erwartet",
+    "methode": "hote devine du titre de l inventaire, ancre portant l id du panneau",
+    "verdict": "hote juste, mais mon ancre « sakra-mappe-material-erwartet » n est pas celle du registre"
    }
   },
   {
@@ -289,17 +616,45 @@
    "ouverture": {
     "hote": "stamm",
     "anker": "stammdaten.kombinationen",
-    "anker_dans": "src/legacy/App.jsx",
-    "autres_ancres": [
+    "anker_alle": [
+     "stammdaten.kombinationen"
+    ],
+    "chemin": "VERWALTUNG > Stammdaten > section « KOMBINATIONEN — EIGENER CODE FÜR EIN PAAR »",
+    "wirt": "src/legacy/App.jsx",
+    "komponente": "src/legacy/App.jsx",
+    "ancres_du_panneau": [
      "stammdaten.kombinationen.zeile",
      "stammdaten.kombinationen.code",
-     "stammdaten.kombinationen.kuerzel"
+     "stammdaten.kombinationen.kuerzel",
+     "stammdaten.kombinationen.erste",
+     "stammdaten.kombinationen.zweite",
+     "stammdaten.kombinationen.aktiv"
     ],
-    "force_de_la_correspondance": "moyenne",
+    "portes": [
+     {
+      "sicht": "stamm",
+      "weg": "VERWALTUNG > Stammdaten > section « KOMBINATIONEN — EIGENER CODE FÜR EIN PAAR »",
+      "anker": [
+       "stammdaten.kombinationen"
+      ]
+     }
+    ],
+    "tuerenZahl": 1,
+    "quelle": "src/diagnose/schirme-nach-abbildung.json · tueren[].sicht et tueren[].anker, la table que l app tient elle-meme et que K9 lit dans ecran/p5.mjs",
     "mesuree_a_l_ecran": false,
-    "trace": "ancre trouvee dans le code (src/legacy/App.jsx), elle porte l id du panneau ; hote deduit du titre de l inventaire",
-    "a_confirmer": "l'ancre est celle qui PORTE le nom du panneau ; que ce soit bien elle qui l'OUVRE se verifie a l'ecran, et la phase F le dira au premier essai",
-    "vu": "quelque chose s est ouvert (19453 → 19485 elements) mais AUCUNE ancre portant le nom du panneau n est apparue : ce n est pas lui"
+    "a_confirmer": "une porte LUE dans un registre reste une porte DECLAREE : p5-verifier-ouverture.mjs va a l ecran, sur une semaine PEUPLEE, et c est lui qui ecrit mesuree_a_l_ecran",
+    "profil_conseille": "master",
+    "profils_du_registre": [
+     "verwaltung",
+     "chefin",
+     "master"
+    ]
+   },
+   "mon_hypothese_12_10": {
+    "hote": "stamm",
+    "anker": "stammdaten.kombinationen",
+    "methode": "hote devine du titre de l inventaire, ancre portant l id du panneau",
+    "verdict": "ACCORD complet avec le registre"
    }
   },
   {
@@ -314,14 +669,46 @@
    "quelle": "deduit du titre, A CONFIRMER",
    "ouverture": {
     "hote": "fuel",
-    "anker": "kraftstoff.verbrauch-woche-wahl",
-    "anker_dans": "src/modules/kraftstoff/components/VerbrauchWoche.jsx",
-    "autres_ancres": [],
-    "force_de_la_correspondance": "moyenne",
+    "anker": "kraftstoff.reiter-verbrauch",
+    "anker_alle": [
+     "kraftstoff.reiter-verbrauch"
+    ],
+    "chemin": "KRAFTSTOFF > Leitstand > 📈 Verbrauch",
+    "wirt": "src/modules/kraftstoff/components/KraftstoffLeitstand.jsx",
+    "komponente": "src/modules/kraftstoff/components/VerbrauchWoche.jsx",
+    "ancres_du_panneau": [
+     "kraftstoff.verbrauch",
+     "kraftstoff.verbrauch-woche-wahl",
+     "kraftstoff.verbrauch-tabelle",
+     "kraftstoff.verbrauch-zeile",
+     "kraftstoff.verbrauch-quelle",
+     "kraftstoff.verbrauch-ueber"
+    ],
+    "portes": [
+     {
+      "sicht": "fuel",
+      "weg": "KRAFTSTOFF > Leitstand > 📈 Verbrauch",
+      "anker": [
+       "kraftstoff.reiter-verbrauch"
+      ]
+     }
+    ],
+    "tuerenZahl": 1,
+    "quelle": "src/diagnose/schirme-nach-abbildung.json · tueren[].sicht et tueren[].anker, la table que l app tient elle-meme et que K9 lit dans ecran/p5.mjs",
     "mesuree_a_l_ecran": false,
-    "trace": "ancre trouvee dans le code (src/modules/kraftstoff/components/VerbrauchWoche.jsx), elle porte l id du panneau ; hote deduit du titre de l inventaire",
-    "a_confirmer": "l'ancre est celle qui PORTE le nom du panneau ; que ce soit bien elle qui l'OUVRE se verifie a l'ecran, et la phase F le dira au premier essai",
-    "vu": "l'ancre « kraftstoff.verbrauch-woche-wahl » n'est pas sur l'hote « fuel »"
+    "a_confirmer": "une porte LUE dans un registre reste une porte DECLAREE : p5-verifier-ouverture.mjs va a l ecran, sur une semaine PEUPLEE, et c est lui qui ecrit mesuree_a_l_ecran",
+    "profil_conseille": "master",
+    "profils_du_registre": [
+     "kraftstoff",
+     "chefin",
+     "master"
+    ]
+   },
+   "mon_hypothese_12_10": {
+    "hote": "fuel",
+    "anker": "kraftstoff.verbrauch-woche-wahl",
+    "methode": "hote devine du titre de l inventaire, ancre portant l id du panneau",
+    "verdict": "hote juste, mais mon ancre « kraftstoff.verbrauch-woche-wahl » n est pas celle du registre"
    }
   },
   {
@@ -333,15 +720,40 @@
    "hote_devine": "fuel",
    "quelle": "deduit du titre, A CONFIRMER",
    "ouverture": {
+    "hote": "ma",
+    "anker": "kraftstoff.meine-anfragen",
+    "anker_alle": [
+     "kraftstoff.meine-anfragen"
+    ],
+    "chemin": "Mitarbeiter > Anträge > Kraftstoff > Meine Anfragen",
+    "wirt": "src/modules/kraftstoff/components/KraftstoffBereich.jsx",
+    "komponente": "src/modules/kraftstoff/components/VerbrauchMeineWoche.jsx",
+    "ancres_du_panneau": [
+     "kraftstoff.meine-woche"
+    ],
+    "portes": [
+     {
+      "sicht": "ma",
+      "weg": "Mitarbeiter > Anträge > Kraftstoff > Meine Anfragen",
+      "anker": [
+       "kraftstoff.meine-anfragen"
+      ]
+     }
+    ],
+    "tuerenZahl": 1,
+    "quelle": "src/diagnose/schirme-nach-abbildung.json · tueren[].sicht et tueren[].anker, la table que l app tient elle-meme et que K9 lit dans ecran/p5.mjs",
+    "mesuree_a_l_ecran": false,
+    "a_confirmer": "une porte LUE dans un registre reste une porte DECLAREE : p5-verifier-ouverture.mjs va a l ecran, sur une semaine PEUPLEE, et c est lui qui ecrit mesuree_a_l_ecran",
+    "profil_conseille": "p-vt2609-m01",
+    "profils_du_registre": [
+     "mitarbeiter"
+    ]
+   },
+   "mon_hypothese_12_10": {
     "hote": "fuel",
     "anker": "kraftstoff.meine-woche",
-    "anker_dans": "src/modules/kraftstoff/components/VerbrauchMeineWoche.jsx",
-    "autres_ancres": [],
-    "force_de_la_correspondance": "moyenne",
-    "mesuree_a_l_ecran": false,
-    "trace": "ancre trouvee dans le code (src/modules/kraftstoff/components/VerbrauchMeineWoche.jsx), elle porte l id du panneau ; hote deduit du titre de l inventaire",
-    "a_confirmer": "l'ancre est celle qui PORTE le nom du panneau ; que ce soit bien elle qui l'OUVRE se verifie a l'ecran, et la phase F le dira au premier essai",
-    "vu": "l'ancre « kraftstoff.meine-woche » n'est pas sur l'hote « fuel »"
+    "methode": "hote devine du titre de l inventaire, ancre portant l id du panneau",
+    "verdict": "HOTE FAUX : je disais « fuel », le registre dit « ma »"
    }
   },
   {
@@ -353,18 +765,42 @@
    "hote_devine": "fuel",
    "quelle": "deduit du titre, A CONFIRMER",
    "ouverture": {
+    "hote": "ma",
+    "anker": "kraftstoff.neue-anfrage",
+    "anker_alle": [
+     "kraftstoff.neue-anfrage"
+    ],
+    "chemin": "Mitarbeiter > Anträge > Kraftstoff > + Neue Anfrage",
+    "wirt": "src/modules/kraftstoff/components/KraftstoffBereich.jsx",
+    "komponente": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx",
+    "ancres_du_panneau": [
+     "kraftstoff.schicht-heute",
+     "kraftstoff.schicht-heute-uebernehmen",
+     "kraftstoff.motiv-schicht"
+    ],
+    "portes": [
+     {
+      "sicht": "ma",
+      "weg": "Mitarbeiter > Anträge > Kraftstoff > + Neue Anfrage",
+      "anker": [
+       "kraftstoff.neue-anfrage"
+      ]
+     }
+    ],
+    "tuerenZahl": 1,
+    "quelle": "src/diagnose/schirme-nach-abbildung.json · tueren[].sicht et tueren[].anker, la table que l app tient elle-meme et que K9 lit dans ecran/p5.mjs",
+    "mesuree_a_l_ecran": false,
+    "a_confirmer": "une porte LUE dans un registre reste une porte DECLAREE : p5-verifier-ouverture.mjs va a l ecran, sur une semaine PEUPLEE, et c est lui qui ecrit mesuree_a_l_ecran",
+    "profil_conseille": "p-vt2609-m01",
+    "profils_du_registre": [
+     "mitarbeiter"
+    ]
+   },
+   "mon_hypothese_12_10": {
     "hote": "fuel",
     "anker": "kraftstoff.motiv-schicht",
-    "anker_dans": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx",
-    "autres_ancres": [
-     "kraftstoff.motiv-",
-     "unterkunft-entscheidung.fall.motiv"
-    ],
-    "force_de_la_correspondance": "faible",
-    "mesuree_a_l_ecran": false,
-    "trace": "ancre trouvee dans le code (src/modules/kraftstoff/components/KraftstoffAnfrage.jsx), elle porte l id du panneau ; hote deduit du titre de l inventaire",
-    "a_confirmer": "l'ancre est celle qui PORTE le nom du panneau ; que ce soit bien elle qui l'OUVRE se verifie a l'ecran, et la phase F le dira au premier essai",
-    "vu": "l'ancre « kraftstoff.motiv-schicht » n'est pas sur l'hote « fuel »"
+    "methode": "hote devine du titre de l inventaire, ancre portant l id du panneau",
+    "verdict": "HOTE FAUX : je disais « fuel », le registre dit « ma »"
    }
   },
   {
@@ -389,15 +825,54 @@
    "hote_devine": null,
    "quelle": "inconnu",
    "ouverture": {
+    "hote": "*",
+    "anker": "schale-suche-oeffnen",
+    "anker_alle": [
+     "schale-suche-oeffnen"
+    ],
+    "chemin": "N'importe quel écran > 🔎 de la barre du haut, ou Ctrl+K",
+    "wirt": "src/legacy/App.jsx",
+    "komponente": "src/components/GlobalSearch.jsx",
+    "ancres_du_panneau": [
+     "schale-suche-josan"
+    ],
+    "portes": [
+     {
+      "sicht": "*",
+      "weg": "N'importe quel écran > 🔎 de la barre du haut, ou Ctrl+K",
+      "anker": [
+       "schale-suche-oeffnen"
+      ]
+     }
+    ],
+    "tuerenZahl": 1,
+    "quelle": "src/diagnose/schirme-nach-abbildung.json · tueren[].sicht et tueren[].anker, la table que l app tient elle-meme et que K9 lit dans ecran/p5.mjs",
+    "mesuree_a_l_ecran": false,
+    "a_confirmer": "une porte LUE dans un registre reste une porte DECLAREE : p5-verifier-ouverture.mjs va a l ecran, sur une semaine PEUPLEE, et c est lui qui ecrit mesuree_a_l_ecran",
+    "profil_conseille": "einsatzleiter",
+    "profils_du_registre": [
+     "einsatzleiter",
+     "teamleiter",
+     "lnb",
+     "verwaltung",
+     "lohn",
+     "material",
+     "fuhrpark",
+     "kraftstoff",
+     "unterkunft",
+     "fahrgemeinschaft",
+     "statistiker",
+     "projektmanager",
+     "chefin",
+     "master"
+    ]
+   },
+   "mon_hypothese_12_10": {
     "hote": "plan",
     "anker": "schale-suche-oeffnen",
-    "trace": "src/legacy/App.jsx:5546 — le bouton loupe de la barre de la COQUE, qui ouvre GlobalSearch (data-anker=\"schale-suche\", GlobalSearch.jsx:95). Comme il vit dans la coque, l hote peut etre N IMPORTE QUELLE vue : plan est pris comme le plus sur.",
-    "force_de_la_correspondance": "forte",
-    "mesuree_a_l_ecran": false,
-    "source": "producteur cherche DANS LE COMPOSANT, pas par le nom de l ancre (methode proposee par M6)",
-    "vu": "quelque chose s est ouvert (1331 → 1370 elements) mais AUCUNE ancre portant le nom du panneau n est apparue : ce n est pas lui"
-   },
-   "candidat_faible": null
+    "methode": "hote devine du titre de l inventaire, ancre portant l id du panneau",
+    "verdict": "HOTE FAUX : je disais « plan », le registre dit « * »"
+   }
   },
   {
    "id": "nav-favoriten",
@@ -421,17 +896,53 @@
    "hote_devine": null,
    "quelle": "inconnu",
    "ouverture": {
+    "hote": "*",
+    "anker": "menue-oeffnen",
+    "anker_alle": [
+     "menue-oeffnen"
+    ],
+    "chemin": "N'importe quel écran > le bouton ☰ (le groupe naît de l'étoile du fil, nav.favorit)",
+    "wirt": "src/legacy/App.jsx",
+    "komponente": "src/legacy/App.jsx",
+    "ancres_du_panneau": [
+     "menue-favoriten"
+    ],
+    "portes": [
+     {
+      "sicht": "*",
+      "weg": "N'importe quel écran > le bouton ☰ (le groupe naît de l'étoile du fil, nav.favorit)",
+      "anker": [
+       "menue-oeffnen"
+      ]
+     }
+    ],
+    "tuerenZahl": 1,
+    "quelle": "src/diagnose/schirme-nach-abbildung.json · tueren[].sicht et tueren[].anker, la table que l app tient elle-meme et que K9 lit dans ecran/p5.mjs",
+    "mesuree_a_l_ecran": false,
+    "a_confirmer": "une porte LUE dans un registre reste une porte DECLAREE : p5-verifier-ouverture.mjs va a l ecran, sur une semaine PEUPLEE, et c est lui qui ecrit mesuree_a_l_ecran",
+    "profil_conseille": "einsatzleiter",
+    "profils_du_registre": [
+     "einsatzleiter",
+     "teamleiter",
+     "lnb",
+     "verwaltung",
+     "lohn",
+     "material",
+     "fuhrpark",
+     "kraftstoff",
+     "unterkunft",
+     "fahrgemeinschaft",
+     "statistiker",
+     "projektmanager",
+     "chefin",
+     "master"
+    ]
+   },
+   "mon_hypothese_12_10": {
     "hote": "plan",
     "anker": "menue-favoriten",
-    "anker_dans": "src/legacy/App.jsx",
-    "autres_ancres": [
-     "assistent.favoriten"
-    ],
-    "force_de_la_correspondance": "faible",
-    "mesuree_a_l_ecran": false,
-    "trace": "ancre trouvee dans le code (src/legacy/App.jsx), elle porte l id du panneau ; hote deduit du titre",
-    "a_confirmer": "l'ancre est celle qui PORTE le nom du panneau ; que ce soit bien elle qui l'OUVRE se verifie a l'ecran, et la phase F le dira au premier essai",
-    "vu": "l'ancre « menue-favoriten » n'est pas sur l'hote « plan »"
+    "methode": "hote devine du titre de l inventaire, ancre portant l id du panneau",
+    "verdict": "HOTE FAUX : je disais « plan », le registre dit « * »"
    }
   },
   {
@@ -456,17 +967,54 @@
    "hote_devine": null,
    "quelle": "inconnu",
    "ouverture": {
-    "hote": "plan",
-    "anker": "nav.tasten",
-    "anker_dans": "src/modules/navigation/Tastenblatt.jsx",
-    "autres_ancres": [
+    "hote": "*",
+    "anker": "schale-schirm-titel",
+    "anker_alle": [
+     "schale-schirm-titel"
+    ],
+    "chemin": "N'importe quel écran > la touche « ? » hors d'un champ de saisie",
+    "wirt": "src/legacy/App.jsx",
+    "komponente": "src/modules/navigation/Tastenblatt.jsx",
+    "ancres_du_panneau": [
+     "nav.tasten",
      "nav.tasten-schliessen"
     ],
-    "force_de_la_correspondance": "faible",
+    "portes": [
+     {
+      "sicht": "*",
+      "weg": "N'importe quel écran > la touche « ? » hors d'un champ de saisie",
+      "anker": [
+       "schale-schirm-titel"
+      ]
+     }
+    ],
+    "tuerenZahl": 1,
+    "quelle": "src/diagnose/schirme-nach-abbildung.json · tueren[].sicht et tueren[].anker, la table que l app tient elle-meme et que K9 lit dans ecran/p5.mjs",
     "mesuree_a_l_ecran": false,
-    "trace": "ancre trouvee dans le code (src/modules/navigation/Tastenblatt.jsx), elle porte l id du panneau ; hote deduit du titre",
-    "a_confirmer": "l'ancre est celle qui PORTE le nom du panneau ; que ce soit bien elle qui l'OUVRE se verifie a l'ecran, et la phase F le dira au premier essai",
-    "vu": "l'ancre « nav.tasten » n'est pas sur l'hote « plan »"
+    "a_confirmer": "une porte LUE dans un registre reste une porte DECLAREE : p5-verifier-ouverture.mjs va a l ecran, sur une semaine PEUPLEE, et c est lui qui ecrit mesuree_a_l_ecran",
+    "profil_conseille": "einsatzleiter",
+    "profils_du_registre": [
+     "einsatzleiter",
+     "teamleiter",
+     "lnb",
+     "verwaltung",
+     "lohn",
+     "material",
+     "fuhrpark",
+     "kraftstoff",
+     "unterkunft",
+     "fahrgemeinschaft",
+     "statistiker",
+     "projektmanager",
+     "chefin",
+     "master"
+    ]
+   },
+   "mon_hypothese_12_10": {
+    "hote": "plan",
+    "anker": "nav.tasten",
+    "methode": "hote devine du titre de l inventaire, ancre portant l id du panneau",
+    "verdict": "HOTE FAUX : je disais « plan », le registre dit « * »"
    }
   },
   {
@@ -478,19 +1026,45 @@
    "hote_devine": "auditmappe",
    "quelle": "deduit du titre, A CONFIRMER",
    "ouverture": {
+    "hote": "ma",
+    "anker": "ma-tabbar",
+    "anker_alle": [
+     "ma-tabbar"
+    ],
+    "chemin": "Vue Mitarbeiter > onglet « Heute »",
+    "wirt": "src/legacy/App.jsx",
+    "komponente": "src/components/SakraMappe.jsx",
+    "ancres_du_panneau": [
+     "sakra-mappe",
+     "sakra-mappe-kopf",
+     "sakra-mappe-datum",
+     "sakra-mappe-frei",
+     "sakra-mappe-schicht",
+     "sakra-mappe-schicht-kopf"
+    ],
+    "portes": [
+     {
+      "sicht": "ma",
+      "weg": "Vue Mitarbeiter > onglet « Heute »",
+      "anker": [
+       "ma-tabbar"
+      ]
+     }
+    ],
+    "tuerenZahl": 1,
+    "quelle": "src/diagnose/schirme-nach-abbildung.json · tueren[].sicht et tueren[].anker, la table que l app tient elle-meme et que K9 lit dans ecran/p5.mjs",
+    "mesuree_a_l_ecran": false,
+    "a_confirmer": "une porte LUE dans un registre reste une porte DECLAREE : p5-verifier-ouverture.mjs va a l ecran, sur une semaine PEUPLEE, et c est lui qui ecrit mesuree_a_l_ecran",
+    "profil_conseille": "p-vt2609-m01",
+    "profils_du_registre": [
+     "mitarbeiter"
+    ]
+   },
+   "mon_hypothese_12_10": {
     "hote": "auditmappe",
     "anker": "sakra-mappe-kopfpunkte-leer",
-    "anker_dans": "src/components/SakraMappe.jsx",
-    "autres_ancres": [
-     "sakra-mappe-kopfpunkte",
-     "sakra-mappe-kopfpunkte-anzahl",
-     "sakra-mappe-kopfpunkt"
-    ],
-    "force_de_la_correspondance": "forte",
-    "mesuree_a_l_ecran": false,
-    "trace": "ancre trouvee dans le code (src/components/SakraMappe.jsx), elle porte l id du panneau ; hote deduit du titre de l inventaire",
-    "a_confirmer": "l'ancre est celle qui PORTE le nom du panneau ; que ce soit bien elle qui l'OUVRE se verifie a l'ecran, et la phase F le dira au premier essai",
-    "vu": "l'ancre « sakra-mappe-kopfpunkte-leer » n'est pas sur l'hote « auditmappe »"
+    "methode": "hote devine du titre de l inventaire, ancre portant l id du panneau",
+    "verdict": "HOTE FAUX : je disais « auditmappe », le registre dit « ma »"
    }
   },
   {
@@ -505,18 +1079,46 @@
    "quelle": "deduit du titre, A CONFIRMER",
    "ouverture": {
     "hote": "berichte",
-    "anker": "bericht-leser",
-    "anker_dans": "src/modules/koordination/components/BerichtLeser.jsx",
-    "autres_ancres": [
-     "bericht-leser-leer",
-     "bericht-leser-kopf",
-     "bericht-leser-gelesen"
+    "anker": "gf-bericht-leser",
+    "anker_alle": [
+     "gf-bericht-leser"
     ],
-    "force_de_la_correspondance": "forte",
+    "chemin": "GESCHÄFTSFÜHRUNG > Berichte (ou Zahlen-Cockpit) > un rapport de la liste",
+    "wirt": "src/modules/koordination/components/GfCockpit.jsx",
+    "komponente": "src/modules/koordination/components/BerichtLeser.jsx",
+    "ancres_du_panneau": [
+     "bericht-leser",
+     "bericht-leser-kopf",
+     "bericht-leser-status",
+     "bericht-leser-fakten",
+     "bericht-leser-schicht",
+     "bericht-leser-baustelle"
+    ],
+    "portes": [
+     {
+      "sicht": "berichte",
+      "weg": "GESCHÄFTSFÜHRUNG > Berichte (ou Zahlen-Cockpit) > un rapport de la liste",
+      "anker": [
+       "gf-bericht-leser"
+      ]
+     }
+    ],
+    "tuerenZahl": 1,
+    "quelle": "src/diagnose/schirme-nach-abbildung.json · tueren[].sicht et tueren[].anker, la table que l app tient elle-meme et que K9 lit dans ecran/p5.mjs",
     "mesuree_a_l_ecran": false,
-    "trace": "ancre trouvee dans le code (src/modules/koordination/components/BerichtLeser.jsx), elle porte l id du panneau ; hote deduit du titre de l inventaire",
-    "a_confirmer": "l'ancre est celle qui PORTE le nom du panneau ; que ce soit bien elle qui l'OUVRE se verifie a l'ecran, et la phase F le dira au premier essai",
-    "vu": "l'ancre « bericht-leser » n'est pas sur l'hote « berichte »"
+    "a_confirmer": "une porte LUE dans un registre reste une porte DECLAREE : p5-verifier-ouverture.mjs va a l ecran, sur une semaine PEUPLEE, et c est lui qui ecrit mesuree_a_l_ecran",
+    "profil_conseille": "master",
+    "profils_du_registre": [
+     "teamleiter",
+     "chefin",
+     "master"
+    ]
+   },
+   "mon_hypothese_12_10": {
+    "hote": "berichte",
+    "anker": "bericht-leser",
+    "methode": "hote devine du titre de l inventaire, ancre portant l id du panneau",
+    "verdict": "hote juste, mais mon ancre « bericht-leser » n est pas celle du registre"
    }
   },
   {
@@ -535,18 +1137,50 @@
    "quelle": "deduit du titre, A CONFIRMER",
    "ouverture": {
     "hote": "unterkunft",
-    "anker": "unterkunft-entscheidung",
-    "anker_dans": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx",
-    "autres_ancres": [
-     "unterkunft-entscheidung.pruefung-lauf",
-     "unterkunft-entscheidung.pruefung-lauf.uebergangen",
-     "unterkunft-entscheidung.parameter"
+    "anker": "unterkunft.seg-entscheidung",
+    "anker_alle": [
+     "unterkunft.seg-entscheidung"
     ],
-    "force_de_la_correspondance": "forte",
+    "chemin": "UNTERKUNFT > premier onglet « Entscheidung » (l'écran d'arrivée reste l'Übersicht tant que Wilfrid n'a pas tranché)",
+    "wirt": "src/modules/unterkunft/components/UnterkunftBereich.jsx",
+    "komponente": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx",
+    "ancres_du_panneau": [
+     "unterkunft-entscheidung",
+     "unterkunft-entscheidung.bilanz",
+     "unterkunft-entscheidung.fall",
+     "unterkunft-entscheidung.fall.aktion",
+     "unterkunft-entscheidung.fall.angebot.fix",
+     "unterkunft-entscheidung.fall.angebot.geprueft"
+    ],
+    "portes": [
+     {
+      "sicht": "unterkunft",
+      "weg": "UNTERKUNFT > premier onglet « Entscheidung » (l'écran d'arrivée reste l'Übersicht tant que Wilfrid n'a pas tranché)",
+      "anker": [
+       "unterkunft.seg-entscheidung"
+      ]
+     }
+    ],
+    "tuerenZahl": 1,
+    "quelle": "src/diagnose/schirme-nach-abbildung.json · tueren[].sicht et tueren[].anker, la table que l app tient elle-meme et que K9 lit dans ecran/p5.mjs",
     "mesuree_a_l_ecran": false,
-    "trace": "ancre trouvee dans le code (src/modules/unterkunft/components/UnterkunftEntscheidung.jsx), elle porte l id du panneau ; hote deduit du titre de l inventaire",
-    "a_confirmer": "l'ancre est celle qui PORTE le nom du panneau ; que ce soit bien elle qui l'OUVRE se verifie a l'ecran, et la phase F le dira au premier essai",
-    "vu": "l'ancre existe mais le clic n'a pas pris"
+    "a_confirmer": "une porte LUE dans un registre reste une porte DECLAREE : p5-verifier-ouverture.mjs va a l ecran, sur une semaine PEUPLEE, et c est lui qui ecrit mesuree_a_l_ecran",
+    "profil_conseille": "einsatzleiter",
+    "profils_du_registre": [
+     "unterkunft",
+     "einsatzleiter",
+     "teamleiter",
+     "fahrgemeinschaft",
+     "verwaltung",
+     "chefin",
+     "master"
+    ]
+   },
+   "mon_hypothese_12_10": {
+    "hote": "unterkunft",
+    "anker": "unterkunft-entscheidung",
+    "methode": "hote devine du titre de l inventaire, ancre portant l id du panneau",
+    "verdict": "hote juste, mais mon ancre « unterkunft-entscheidung » n est pas celle du registre"
    }
   },
   {
@@ -564,18 +1198,49 @@
    "quelle": "deduit du titre, A CONFIRMER",
    "ouverture": {
     "hote": "unterkunft",
-    "anker": "abw-volet-uebersicht",
-    "anker_dans": "src/legacy/App.jsx",
-    "autres_ancres": [
-     "unterkunft.seg-uebersicht",
-     "unterkunft.uebersicht.kennzahlen",
-     "unterkunft.uebersicht.kennzahl.kapazitaet"
+    "anker": "unterkunft.seg-uebersicht",
+    "anker_alle": [
+     "unterkunft.seg-uebersicht"
     ],
-    "force_de_la_correspondance": "faible",
+    "chemin": "UNTERKUNFT > onglet « Übersicht »",
+    "wirt": "src/modules/unterkunft/components/UnterkunftBereich.jsx",
+    "komponente": "src/modules/unterkunft/components/UnterkunftUebersicht.jsx",
+    "ancres_du_panneau": [
+     "unterkunft.uebersicht.alarm",
+     "unterkunft.uebersicht.nachfassen.geste",
+     "unterkunft.uebersicht.kennzahl.fristen",
+     "unterkunft.uebersicht.kennzahl.kapazitaet",
+     "unterkunft.uebersicht.kennzahl.leerstand",
+     "unterkunft.uebersicht.kennzahl.miete"
+    ],
+    "portes": [
+     {
+      "sicht": "unterkunft",
+      "weg": "UNTERKUNFT > onglet « Übersicht »",
+      "anker": [
+       "unterkunft.seg-uebersicht"
+      ]
+     }
+    ],
+    "tuerenZahl": 1,
+    "quelle": "src/diagnose/schirme-nach-abbildung.json · tueren[].sicht et tueren[].anker, la table que l app tient elle-meme et que K9 lit dans ecran/p5.mjs",
     "mesuree_a_l_ecran": false,
-    "trace": "ancre trouvee dans le code (src/legacy/App.jsx), elle porte l id du panneau ; hote deduit du titre de l inventaire",
-    "a_confirmer": "l'ancre est celle qui PORTE le nom du panneau ; que ce soit bien elle qui l'OUVRE se verifie a l'ecran, et la phase F le dira au premier essai",
-    "vu": "l'ancre « abw-volet-uebersicht » n'est pas sur l'hote « unterkunft »"
+    "a_confirmer": "une porte LUE dans un registre reste une porte DECLAREE : p5-verifier-ouverture.mjs va a l ecran, sur une semaine PEUPLEE, et c est lui qui ecrit mesuree_a_l_ecran",
+    "profil_conseille": "einsatzleiter",
+    "profils_du_registre": [
+     "unterkunft",
+     "einsatzleiter",
+     "teamleiter",
+     "verwaltung",
+     "chefin",
+     "master"
+    ]
+   },
+   "mon_hypothese_12_10": {
+    "hote": "unterkunft",
+    "anker": "abw-volet-uebersicht",
+    "methode": "hote devine du titre de l inventaire, ancre portant l id du panneau",
+    "verdict": "hote juste, mais mon ancre « abw-volet-uebersicht » n est pas celle du registre"
    }
   },
   {
@@ -592,17 +1257,46 @@
    "ouverture": {
     "hote": "unterkunft",
     "anker": "unterkunft.seg-haeuser",
-    "anker_dans": "src/modules/unterkunft/components/UnterkunftBereich.jsx",
-    "autres_ancres": [
+    "anker_alle": [
+     "unterkunft.seg-haeuser"
+    ],
+    "chemin": "UNTERKUNFT > onglet « Unterkünfte »",
+    "wirt": "src/modules/unterkunft/components/UnterkunftBereich.jsx",
+    "komponente": "src/modules/unterkunft/components/UnterkunftHaeuser.jsx",
+    "ancres_du_panneau": [
      "unterkunft.haeuser",
      "unterkunft.haeuser.fokus",
-     "unterkunft.haeuser.karte"
+     "unterkunft.haeuser.karte",
+     "unterkunft.haeuser.leer",
+     "unterkunft.haeuser.neu",
+     "unterkunft.haeuser.neu.anlegen"
     ],
-    "force_de_la_correspondance": "moyenne",
+    "portes": [
+     {
+      "sicht": "unterkunft",
+      "weg": "UNTERKUNFT > onglet « Unterkünfte »",
+      "anker": [
+       "unterkunft.seg-haeuser"
+      ]
+     }
+    ],
+    "tuerenZahl": 1,
+    "quelle": "src/diagnose/schirme-nach-abbildung.json · tueren[].sicht et tueren[].anker, la table que l app tient elle-meme et que K9 lit dans ecran/p5.mjs",
     "mesuree_a_l_ecran": false,
-    "trace": "ancre trouvee dans le code (src/modules/unterkunft/components/UnterkunftBereich.jsx), elle porte l id du panneau ; hote deduit du titre de l inventaire",
-    "a_confirmer": "l'ancre est celle qui PORTE le nom du panneau ; que ce soit bien elle qui l'OUVRE se verifie a l'ecran, et la phase F le dira au premier essai",
-    "vu": "l'ancre existe mais le clic n'a pas pris"
+    "a_confirmer": "une porte LUE dans un registre reste une porte DECLAREE : p5-verifier-ouverture.mjs va a l ecran, sur une semaine PEUPLEE, et c est lui qui ecrit mesuree_a_l_ecran",
+    "profil_conseille": "master",
+    "profils_du_registre": [
+     "unterkunft",
+     "verwaltung",
+     "chefin",
+     "master"
+    ]
+   },
+   "mon_hypothese_12_10": {
+    "hote": "unterkunft",
+    "anker": "unterkunft.seg-haeuser",
+    "methode": "hote devine du titre de l inventaire, ancre portant l id du panneau",
+    "verdict": "ACCORD complet avec le registre"
    }
   },
   {
@@ -617,19 +1311,48 @@
    "hote_devine": "lohnauto",
    "quelle": "deduit du titre, A CONFIRMER",
    "ouverture": {
+    "hote": "datencenter",
+    "anker": "dokument.bearbeiten",
+    "anker_alle": [
+     "dokument.bearbeiten"
+    ],
+    "chemin": "Akte > un Leistungsnachweis, ou DATEN > Datencenter > un Leistungsnachweis > « Bearbeiten »",
+    "wirt": "src/modules/dateien/components/DokumentAnsicht.jsx",
+    "komponente": "src/modules/ln/components/LnwBearbeiten.jsx",
+    "ancres_du_panneau": [
+     "lnw-bearbeiten",
+     "lnw-bearbeiten.gesperrt",
+     "lnw-bearbeiten.refus",
+     "lnw-bearbeiten.feld",
+     "lnw-bearbeiten.feld-zuruecksetzen",
+     "lnw-bearbeiten.tabelle-oeffnen"
+    ],
+    "portes": [
+     {
+      "sicht": "datencenter",
+      "weg": "Akte > un Leistungsnachweis, ou DATEN > Datencenter > un Leistungsnachweis > « Bearbeiten »",
+      "anker": [
+       "dokument.bearbeiten"
+      ]
+     }
+    ],
+    "tuerenZahl": 1,
+    "quelle": "src/diagnose/schirme-nach-abbildung.json · tueren[].sicht et tueren[].anker, la table que l app tient elle-meme et que K9 lit dans ecran/p5.mjs",
+    "mesuree_a_l_ecran": false,
+    "a_confirmer": "une porte LUE dans un registre reste une porte DECLAREE : p5-verifier-ouverture.mjs va a l ecran, sur une semaine PEUPLEE, et c est lui qui ecrit mesuree_a_l_ecran",
+    "profil_conseille": "master",
+    "profils_du_registre": [
+     "lnb",
+     "verwaltung",
+     "chefin",
+     "master"
+    ]
+   },
+   "mon_hypothese_12_10": {
     "hote": "lohnauto",
     "anker": "lnw-bearbeiten.gesperrt",
-    "anker_dans": "src/modules/ln/components/LnwBearbeiten.jsx",
-    "autres_ancres": [
-     "lnw-bearbeiten.schliessen",
-     "lnw-bearbeiten",
-     "lnw-bearbeiten.refus"
-    ],
-    "force_de_la_correspondance": "forte",
-    "mesuree_a_l_ecran": false,
-    "trace": "ancre trouvee dans le code (src/modules/ln/components/LnwBearbeiten.jsx), elle porte l id du panneau ; hote deduit du titre de l inventaire",
-    "a_confirmer": "l'ancre est celle qui PORTE le nom du panneau ; que ce soit bien elle qui l'OUVRE se verifie a l'ecran, et la phase F le dira au premier essai",
-    "vu": "l'ancre « lnw-bearbeiten.gesperrt » n'est pas sur l'hote « lohnauto »"
+    "methode": "hote devine du titre de l inventaire, ancre portant l id du panneau",
+    "verdict": "HOTE FAUX : je disais « lohnauto », le registre dit « datencenter »"
    }
   },
   {
@@ -646,19 +1369,57 @@
    "hote_devine": "lohnauto",
    "quelle": "deduit du titre, A CONFIRMER",
    "ouverture": {
+    "hote": "ln",
+    "anker": "ln-volet-postfach",
+    "anker_alle": [
+     "ln-volet-postfach"
+    ],
+    "chemin": "PLANUNG > Leistungsnachweise > onglet « Postfach »",
+    "wirt": "src/modules/ln/components/LnManagementView.jsx",
+    "komponente": "src/modules/ln/components/LnPostfach.jsx",
+    "ancres_du_panneau": [
+     "ln-postfach",
+     "ln-postfach.sichten",
+     "ln-postfach.sicht-zutun",
+     "ln-postfach.sicht-zeitraum",
+     "ln-postfach.sicht-deckung",
+     "ln-postfach.quellen"
+    ],
+    "portes": [
+     {
+      "sicht": "ln",
+      "weg": "PLANUNG > Leistungsnachweise > onglet « Postfach »",
+      "anker": [
+       "ln-volet-postfach"
+      ]
+     },
+     {
+      "sicht": "dateien",
+      "weg": "DATEN > Baustellen-Postfach > un chantier > section « LEISTUNGSNACHWEIS-POSTFACH »",
+      "anker": [
+       "bau-postfach-ln"
+      ]
+     }
+    ],
+    "tuerenZahl": 2,
+    "quelle": "src/diagnose/schirme-nach-abbildung.json · tueren[].sicht et tueren[].anker, la table que l app tient elle-meme et que K9 lit dans ecran/p5.mjs",
+    "mesuree_a_l_ecran": false,
+    "a_confirmer": "une porte LUE dans un registre reste une porte DECLAREE : p5-verifier-ouverture.mjs va a l ecran, sur une semaine PEUPLEE, et c est lui qui ecrit mesuree_a_l_ecran",
+    "profil_conseille": "einsatzleiter",
+    "profils_du_registre": [
+     "lnb",
+     "einsatzleiter",
+     "teamleiter",
+     "verwaltung",
+     "chefin",
+     "master"
+    ]
+   },
+   "mon_hypothese_12_10": {
     "hote": "lohnauto",
     "anker": "ln-postfach.zahlen",
-    "anker_dans": "src/modules/ln/components/LnPostfach.jsx",
-    "autres_ancres": [
-     "ln-postfach.zeile",
-     "ln-postfach.waehlen",
-     "ln-postfach.lage"
-    ],
-    "force_de_la_correspondance": "forte",
-    "mesuree_a_l_ecran": false,
-    "trace": "ancre trouvee dans le code (src/modules/ln/components/LnPostfach.jsx), elle porte l id du panneau ; hote deduit du titre de l inventaire",
-    "a_confirmer": "l'ancre est celle qui PORTE le nom du panneau ; que ce soit bien elle qui l'OUVRE se verifie a l'ecran, et la phase F le dira au premier essai",
-    "vu": "l'ancre « ln-postfach.zahlen » n'est pas sur l'hote « lohnauto »"
+    "methode": "hote devine du titre de l inventaire, ancre portant l id du panneau",
+    "verdict": "HOTE FAUX : je disais « lohnauto », le registre dit « ln / dateien »"
    }
   },
   {
@@ -675,18 +1436,48 @@
    "quelle": "deduit du titre, A CONFIRMER",
    "ouverture": {
     "hote": "datencenter",
-    "anker": "datencenter.nachweis-paket",
-    "anker_dans": "src/modules/datencenter/components/DatencenterNachweisPaket.jsx",
-    "autres_ancres": [
+    "anker": "datencenter.nachweis-paket-tor",
+    "anker_alle": [
+     "datencenter.nachweis-paket-tor"
+    ],
+    "chemin": "DATEN > Datencenter > « Nachweis-Paket »",
+    "wirt": "src/modules/datencenter/components/DatencenterView.jsx",
+    "komponente": "src/modules/datencenter/components/DatencenterNachweisPaket.jsx",
+    "ancres_du_panneau": [
+     "datencenter.nachweis-paket",
      "datencenter.nachweis-paket.kasten",
      "datencenter.nachweis-paket.von",
-     "datencenter.nachweis-paket.bis"
+     "datencenter.nachweis-paket.bis",
+     "datencenter.nachweis-paket.vorbereiten",
+     "datencenter.nachweis-paket.stand"
     ],
-    "force_de_la_correspondance": "moyenne",
+    "portes": [
+     {
+      "sicht": "datencenter",
+      "weg": "DATEN > Datencenter > « Nachweis-Paket »",
+      "anker": [
+       "datencenter.nachweis-paket-tor"
+      ]
+     }
+    ],
+    "tuerenZahl": 1,
+    "quelle": "src/diagnose/schirme-nach-abbildung.json · tueren[].sicht et tueren[].anker, la table que l app tient elle-meme et que K9 lit dans ecran/p5.mjs",
     "mesuree_a_l_ecran": false,
-    "trace": "ancre trouvee dans le code (src/modules/datencenter/components/DatencenterNachweisPaket.jsx), elle porte l id du panneau ; hote deduit du titre de l inventaire",
-    "a_confirmer": "l'ancre est celle qui PORTE le nom du panneau ; que ce soit bien elle qui l'OUVRE se verifie a l'ecran, et la phase F le dira au premier essai",
-    "vu": "l'ancre existe mais le clic n'a pas pris"
+    "a_confirmer": "une porte LUE dans un registre reste une porte DECLAREE : p5-verifier-ouverture.mjs va a l ecran, sur une semaine PEUPLEE, et c est lui qui ecrit mesuree_a_l_ecran",
+    "profil_conseille": "master",
+    "profils_du_registre": [
+     "master",
+     "chefin",
+     "teamleiter",
+     "lnb",
+     "verwaltung"
+    ]
+   },
+   "mon_hypothese_12_10": {
+    "hote": "datencenter",
+    "anker": "datencenter.nachweis-paket",
+    "methode": "hote devine du titre de l inventaire, ancre portant l id du panneau",
+    "verdict": "hote juste, mais mon ancre « datencenter.nachweis-paket » n est pas celle du registre"
    }
   },
   {
@@ -703,18 +1494,54 @@
    "quelle": "deduit du titre, A CONFIRMER",
    "ouverture": {
     "hote": "datencenter",
-    "anker": "schale-suche",
-    "anker_dans": "src/components/GlobalSearch.jsx",
-    "autres_ancres": [
-     "schale-suche-schliessen",
-     "schale-suche-feld",
-     "schale-suche-leer"
+    "anker": "datencenter.blick.dokumente",
+    "anker_alle": [
+     "datencenter.blick.dokumente"
     ],
-    "force_de_la_correspondance": "faible",
+    "chemin": "DATEN > Datencenter > « Dokumente »",
+    "wirt": "src/modules/datencenter/components/DatencenterView.jsx",
+    "komponente": "src/modules/datencenter/components/DatencenterView.jsx",
+    "ancres_du_panneau": [
+     "datencenter.blicke",
+     "datencenter.suche.volltext",
+     "datencenter.suche.stand",
+     "datencenter.suche.text-lesen",
+     "datencenter.suche.gruende"
+    ],
+    "portes": [
+     {
+      "sicht": "datencenter",
+      "weg": "DATEN > Datencenter > « Dokumente »",
+      "anker": [
+       "datencenter.blick.dokumente"
+      ]
+     }
+    ],
+    "tuerenZahl": 1,
+    "quelle": "src/diagnose/schirme-nach-abbildung.json · tueren[].sicht et tueren[].anker, la table que l app tient elle-meme et que K9 lit dans ecran/p5.mjs",
     "mesuree_a_l_ecran": false,
-    "trace": "ancre trouvee dans le code (src/components/GlobalSearch.jsx), elle porte l id du panneau ; hote deduit du titre de l inventaire",
-    "a_confirmer": "l'ancre est celle qui PORTE le nom du panneau ; que ce soit bien elle qui l'OUVRE se verifie a l'ecran, et la phase F le dira au premier essai",
-    "vu": "le clic a NAVIGUE (/datencenter → /unterkunft) : il change d'ecran au lieu d'ouvrir un volet"
+    "a_confirmer": "une porte LUE dans un registre reste une porte DECLAREE : p5-verifier-ouverture.mjs va a l ecran, sur une semaine PEUPLEE, et c est lui qui ecrit mesuree_a_l_ecran",
+    "candidate_navigation": {
+     "trajet_du_12_10": "/datencenter → /unterkunft",
+     "ancre_essayee_le_12_10": "schale-suche",
+     "sous_le_nouveau_critere": "l arrivee etait un AUTRE ecran (/unterkunft) : la condition « l arrivee porte l ancre du panneau » est fausse ici, et l ancre essayee (schale-suche) etait generique. A refaire avec l ancre du registre.",
+     "promue": false,
+     "pourquoi_pas_promue": "une forme d ouverture elargie elargit ce qui COMPTE comme preuve, pas ce qui est PROUVE : la mesure reste a faire, avec l ancre du registre et non celle que je devinais."
+    },
+    "profil_conseille": "master",
+    "profils_du_registre": [
+     "master",
+     "chefin",
+     "teamleiter",
+     "lnb",
+     "verwaltung"
+    ]
+   },
+   "mon_hypothese_12_10": {
+    "hote": "datencenter",
+    "anker": "schale-suche",
+    "methode": "hote devine du titre de l inventaire, ancre portant l id du panneau",
+    "verdict": "hote juste, mais mon ancre « schale-suche » n est pas celle du registre"
    }
   },
   {
@@ -732,13 +1559,55 @@
    "ouverture": {
     "hote": "datencenter",
     "anker": "datencenter.blick.situationen",
-    "trace": "src/modules/datencenter/components/DatencenterView.jsx:407 — <BlickTab b=\"situationen\" anker=\"datencenter.blick.situationen\">. « Zu klaeren » est le BLICK situationen du Datencenter (App.jsx:4943 le confirme : blick===\"situationen\" rend « Zu klaeren »).",
-    "force_de_la_correspondance": "forte",
+    "anker_alle": [
+     "datencenter.blick.situationen"
+    ],
+    "chemin": "DATEN > Datencenter > « Zu klären »",
+    "wirt": "src/modules/datencenter/components/DatencenterView.jsx",
+    "komponente": "src/modules/datencenter/components/DatencenterSituationen.jsx",
+    "ancres_du_panneau": [
+     "datencenter.situationen",
+     "datencenter.situationen.quellen",
+     "datencenter.situationen.deckung",
+     "datencenter.situationen.ohne-zeiger",
+     "datencenter.vorschlag",
+     "datencenter.vorschlag.bestaetigen"
+    ],
+    "portes": [
+     {
+      "sicht": "datencenter",
+      "weg": "DATEN > Datencenter > « Zu klären »",
+      "anker": [
+       "datencenter.blick.situationen"
+      ]
+     }
+    ],
+    "tuerenZahl": 1,
+    "quelle": "src/diagnose/schirme-nach-abbildung.json · tueren[].sicht et tueren[].anker, la table que l app tient elle-meme et que K9 lit dans ecran/p5.mjs",
     "mesuree_a_l_ecran": false,
-    "source": "producteur cherche DANS LE COMPOSANT, pas par le nom de l ancre (methode proposee par M6)",
-    "vu": "le clic a NAVIGUE (/datencenter → /datencenter/dc-situationen) : il change d'ecran au lieu d'ouvrir un volet"
+    "a_confirmer": "une porte LUE dans un registre reste une porte DECLAREE : p5-verifier-ouverture.mjs va a l ecran, sur une semaine PEUPLEE, et c est lui qui ecrit mesuree_a_l_ecran",
+    "candidate_navigation": {
+     "trajet_du_12_10": "/datencenter → /datencenter/dc-situationen",
+     "ancre_essayee_le_12_10": "datencenter.blick.situationen",
+     "sous_le_nouveau_critere": "candidate : le trajet mene a une adresse qui porte le nom de l objet, mais ma passe du 12.10 ne mesurait PAS les ancres propres du panneau a l arrivee. La condition de la decision n a donc jamais ete verifiee. A mesurer.",
+     "promue": false,
+     "pourquoi_pas_promue": "une forme d ouverture elargie elargit ce qui COMPTE comme preuve, pas ce qui est PROUVE : la mesure reste a faire, avec l ancre du registre et non celle que je devinais."
+    },
+    "profil_conseille": "master",
+    "profils_du_registre": [
+     "master",
+     "chefin",
+     "teamleiter",
+     "lnb",
+     "verwaltung"
+    ]
    },
-   "candidat_faible": null
+   "mon_hypothese_12_10": {
+    "hote": "datencenter",
+    "anker": "datencenter.blick.situationen",
+    "methode": "hote devine du titre de l inventaire, ancre portant l id du panneau",
+    "verdict": "ACCORD complet avec le registre"
+   }
   },
   {
    "id": "datencenter-dossiers",
@@ -754,18 +1623,47 @@
    "quelle": "deduit du titre, A CONFIRMER",
    "ouverture": {
     "hote": "datencenter",
-    "anker": "dossiers.tor",
-    "anker_dans": "src/legacy/App.jsx",
-    "autres_ancres": [
-     "dossiers.schliessen",
-     "datencenter.dossiers",
-     "datencenter.dossiers.gruppe"
+    "anker": "datencenter.blick.dossiers",
+    "anker_alle": [
+     "datencenter.blick.dossiers"
     ],
-    "force_de_la_correspondance": "faible",
+    "chemin": "DATEN > Datencenter > « Dossiers »",
+    "wirt": "src/modules/datencenter/components/DatencenterView.jsx",
+    "komponente": "src/modules/datencenter/components/DatencenterDossiers.jsx",
+    "ancres_du_panneau": [
+     "datencenter.dossiers",
+     "datencenter.dossiers.gruppe",
+     "datencenter.dossiers.deckung",
+     "datencenter.dossiers.ohne-zeiger",
+     "datencenter.dossiers.system"
+    ],
+    "portes": [
+     {
+      "sicht": "datencenter",
+      "weg": "DATEN > Datencenter > « Dossiers »",
+      "anker": [
+       "datencenter.blick.dossiers"
+      ]
+     }
+    ],
+    "tuerenZahl": 1,
+    "quelle": "src/diagnose/schirme-nach-abbildung.json · tueren[].sicht et tueren[].anker, la table que l app tient elle-meme et que K9 lit dans ecran/p5.mjs",
     "mesuree_a_l_ecran": false,
-    "trace": "ancre trouvee dans le code (src/legacy/App.jsx), elle porte l id du panneau ; hote deduit du titre de l inventaire",
-    "a_confirmer": "l'ancre est celle qui PORTE le nom du panneau ; que ce soit bien elle qui l'OUVRE se verifie a l'ecran, et la phase F le dira au premier essai",
-    "vu": "l'ancre « dossiers.tor » n'est pas sur l'hote « datencenter »"
+    "a_confirmer": "une porte LUE dans un registre reste une porte DECLAREE : p5-verifier-ouverture.mjs va a l ecran, sur une semaine PEUPLEE, et c est lui qui ecrit mesuree_a_l_ecran",
+    "profil_conseille": "master",
+    "profils_du_registre": [
+     "master",
+     "chefin",
+     "teamleiter",
+     "lnb",
+     "verwaltung"
+    ]
+   },
+   "mon_hypothese_12_10": {
+    "hote": "datencenter",
+    "anker": "dossiers.tor",
+    "methode": "hote devine du titre de l inventaire, ancre portant l id du panneau",
+    "verdict": "hote juste, mais mon ancre « dossiers.tor » n est pas celle du registre"
    }
   },
   {
@@ -783,17 +1681,54 @@
    "ouverture": {
     "hote": "datencenter",
     "anker": "datencenter.fiche.oeffnen",
-    "anker_dans": "src/modules/datencenter/components/DatencenterView.jsx",
-    "autres_ancres": [
+    "anker_alle": [
+     "datencenter.fiche.oeffnen"
+    ],
+    "chemin": "DATEN > Datencenter > une ligne > « Details »",
+    "wirt": "src/modules/datencenter/components/DatencenterView.jsx",
+    "komponente": "src/modules/datencenter/components/DokumentFiche.jsx",
+    "ancres_du_panneau": [
      "datencenter.fiche",
      "datencenter.fiche.herkunft",
-     "datencenter.fiche.versionen"
+     "datencenter.fiche.versionen",
+     "datencenter.fiche.zeiger",
+     "datencenter.fiche.geschlossen",
+     "datencenter.fiche.anforderungen"
     ],
-    "force_de_la_correspondance": "moyenne",
+    "portes": [
+     {
+      "sicht": "datencenter",
+      "weg": "DATEN > Datencenter > une ligne > « Details »",
+      "anker": [
+       "datencenter.fiche.oeffnen"
+      ]
+     }
+    ],
+    "tuerenZahl": 1,
+    "quelle": "src/diagnose/schirme-nach-abbildung.json · tueren[].sicht et tueren[].anker, la table que l app tient elle-meme et que K9 lit dans ecran/p5.mjs",
     "mesuree_a_l_ecran": false,
-    "trace": "ancre trouvee dans le code (src/modules/datencenter/components/DatencenterView.jsx), elle porte l id du panneau ; hote deduit du titre de l inventaire",
-    "a_confirmer": "l'ancre est celle qui PORTE le nom du panneau ; que ce soit bien elle qui l'OUVRE se verifie a l'ecran, et la phase F le dira au premier essai",
-    "vu": "le clic a NAVIGUE (/datencenter → /datencenter/dc-dok-1rnzs68) : il change d'ecran au lieu d'ouvrir un volet"
+    "a_confirmer": "une porte LUE dans un registre reste une porte DECLAREE : p5-verifier-ouverture.mjs va a l ecran, sur une semaine PEUPLEE, et c est lui qui ecrit mesuree_a_l_ecran",
+    "candidate_navigation": {
+     "trajet_du_12_10": "/datencenter → /datencenter/dc-dok-1rnzs68",
+     "ancre_essayee_le_12_10": "datencenter.fiche.oeffnen",
+     "sous_le_nouveau_critere": "candidate : le trajet mene a une adresse qui porte le nom de l objet, mais ma passe du 12.10 ne mesurait PAS les ancres propres du panneau a l arrivee. La condition de la decision n a donc jamais ete verifiee. A mesurer.",
+     "promue": false,
+     "pourquoi_pas_promue": "une forme d ouverture elargie elargit ce qui COMPTE comme preuve, pas ce qui est PROUVE : la mesure reste a faire, avec l ancre du registre et non celle que je devinais."
+    },
+    "profil_conseille": "master",
+    "profils_du_registre": [
+     "master",
+     "chefin",
+     "teamleiter",
+     "lnb",
+     "verwaltung"
+    ]
+   },
+   "mon_hypothese_12_10": {
+    "hote": "datencenter",
+    "anker": "datencenter.fiche.oeffnen",
+    "methode": "hote devine du titre de l inventaire, ancre portant l id du panneau",
+    "verdict": "ACCORD complet avec le registre"
    }
   },
   {
@@ -821,13 +1756,58 @@
    "ouverture": {
     "hote": "abweichungen",
     "anker": "abweichungen.tor",
-    "trace": "« Abweichungen & Massnahmen » est une VUE du menu QUALITAET (App.jsx:3476), pas un panneau interne : elle a donc une adresse propre. L ancre abweichungen.tor est la porte relevee dans mes mesures.",
-    "force_de_la_correspondance": "forte",
+    "anker_alle": [
+     "abweichungen.tor"
+    ],
+    "chemin": "QUALITÄT > Abweichungen & Maßnahmen",
+    "wirt": "src/legacy/App.jsx",
+    "komponente": "src/modules/audit/components/NkRegister.jsx",
+    "ancres_du_panneau": [
+     "nk.schirm",
+     "nk.kopf",
+     "nk.filter",
+     "nk.refus",
+     "nk.ungelesen",
+     "nk.leer"
+    ],
+    "portes": [
+     {
+      "sicht": "abweichungen",
+      "weg": "QUALITÄT > Abweichungen & Maßnahmen",
+      "anker": [
+       "abweichungen.tor"
+      ]
+     }
+    ],
+    "tuerenZahl": 1,
+    "quelle": "src/diagnose/schirme-nach-abbildung.json · tueren[].sicht et tueren[].anker, la table que l app tient elle-meme et que K9 lit dans ecran/p5.mjs",
     "mesuree_a_l_ecran": false,
-    "source": "producteur cherche DANS LE COMPOSANT, pas par le nom de l ancre (methode proposee par M6)",
-    "vu": "le clic n'a rien change (1156 elements avant et apres) : cette ancre n'ouvre pas ce panneau"
+    "a_confirmer": "une porte LUE dans un registre reste une porte DECLAREE : p5-verifier-ouverture.mjs va a l ecran, sur une semaine PEUPLEE, et c est lui qui ecrit mesuree_a_l_ecran",
+    "profil_conseille": "einsatzleiter",
+    "profils_du_registre": [
+     "master",
+     "chefin",
+     "teamleiter",
+     "einsatzleiter",
+     "unterkunft",
+     "fahrgemeinschaft",
+     "statistiker",
+     "projektmanager",
+     "lohn",
+     "kraftstoff",
+     "fuhrpark",
+     "verwaltung",
+     "material",
+     "lnb",
+     "qm"
+    ]
    },
-   "candidat_faible": null
+   "mon_hypothese_12_10": {
+    "hote": "abweichungen",
+    "anker": "abweichungen.tor",
+    "methode": "hote devine du titre de l inventaire, ancre portant l id du panneau",
+    "verdict": "ACCORD complet avec le registre"
+   }
   },
   {
    "id": "ln-unterwegs",
@@ -838,19 +1818,51 @@
    "hote_devine": "auditmappe",
    "quelle": "deduit du titre, A CONFIRMER",
    "ouverture": {
+    "hote": "ma",
+    "anker": "sakra-mappe-unterwegs-tor",
+    "anker_alle": [
+     "sakra-mappe-unterwegs-tor"
+    ],
+    "chemin": "Vue Mitarbeiter > onglet « Heute » > en tête de la Sakra-Mappe",
+    "wirt": "src/components/SakraMappe.jsx",
+    "komponente": "src/components/UnterwegsLeiste.jsx",
+    "ancres_du_panneau": [
+     "ln-unterwegs",
+     "ln-unterwegs-lesestand",
+     "ln-unterwegs-gelesen-am",
+     "ln-unterwegs-nicht-gelesen",
+     "ln-unterwegs-laedt",
+     "ln-unterwegs-kopie"
+    ],
+    "portes": [
+     {
+      "sicht": "ma",
+      "weg": "Vue Mitarbeiter > onglet « Heute » > en tête de la Sakra-Mappe",
+      "anker": [
+       "sakra-mappe-unterwegs-tor"
+      ]
+     }
+    ],
+    "tuerenZahl": 1,
+    "quelle": "src/diagnose/schirme-nach-abbildung.json · tueren[].sicht et tueren[].anker, la table que l app tient elle-meme et que K9 lit dans ecran/p5.mjs",
+    "mesuree_a_l_ecran": false,
+    "a_confirmer": "une porte LUE dans un registre reste une porte DECLAREE : p5-verifier-ouverture.mjs va a l ecran, sur une semaine PEUPLEE, et c est lui qui ecrit mesuree_a_l_ecran",
+    "profil_exige": {
+     "quoi": "une session de SALARIE (p-vt2609-m01 … m15), jamais un role du bureau",
+     "pourquoi": "l hote de ces trois P5 (« ma », « heute ») est le portail du Mitarbeiter : il n est pas au menu de la coque du bureau, et sous master l essai du 12.10 rendait « l hote ma/plan n est pas au menu de master ».",
+     "comment": "node … --profil p-vt2609-m01 ; le commutateur ?dev=ma&mid=<id> est approuve en repli, mais une vraie session vaut mieux : le portail est celui d un salarie qui existe, avec ses donnees.",
+     "decide_par": "coordination, decision de protocole du 13.10"
+    },
+    "profil_conseille": "p-vt2609-m01",
+    "profils_du_registre": [
+     "mitarbeiter"
+    ]
+   },
+   "mon_hypothese_12_10": {
     "hote": "auditmappe",
     "anker": "ln-unterwegs-schicht",
-    "anker_dans": "src/components/UnterwegsLeiste.jsx",
-    "autres_ancres": [
-     "ln-unterwegs-kontakt",
-     "ln-unterwegs-dokumente-ungelesen",
-     "ln-unterwegs-dokumente-leer"
-    ],
-    "force_de_la_correspondance": "forte",
-    "mesuree_a_l_ecran": false,
-    "trace": "ancre trouvee dans le code (src/components/UnterwegsLeiste.jsx), elle porte l id du panneau ; hote deduit du titre de l inventaire",
-    "a_confirmer": "l'ancre est celle qui PORTE le nom du panneau ; que ce soit bien elle qui l'OUVRE se verifie a l'ecran, et la phase F le dira au premier essai",
-    "vu": "l'ancre « ln-unterwegs-schicht » n'est pas sur l'hote « auditmappe »"
+    "methode": "hote devine du titre de l inventaire, ancre portant l id du panneau",
+    "verdict": "HOTE FAUX : je disais « auditmappe », le registre dit « ma »"
    }
   },
   {
@@ -862,19 +1874,51 @@
    "hote_devine": "dokumente",
    "quelle": "deduit du titre, A CONFIRMER",
    "ouverture": {
+    "hote": "ma",
+    "anker": "ma-dokument-tor",
+    "anker_alle": [
+     "ma-dokument-tor"
+    ],
+    "chemin": "Vue Mitarbeiter > onglet « Heute » > section « Dokumente » > « Öffnen und unterschreiben » (sakra-mappe-dokument-oeffnen)",
+    "wirt": "src/legacy/App.jsx",
+    "komponente": "src/components/MaDokument.jsx",
+    "ancres_du_panneau": [
+     "ma-dokument",
+     "ma-dokument-zurueck",
+     "ma-dokument-ungelesen",
+     "ma-dokument-weg",
+     "ma-dokument-ohne-vorlage",
+     "ma-dokument-ohne-netz"
+    ],
+    "portes": [
+     {
+      "sicht": "ma",
+      "weg": "Vue Mitarbeiter > onglet « Heute » > section « Dokumente » > « Öffnen und unterschreiben » (sakra-mappe-dokument-oeffnen)",
+      "anker": [
+       "ma-dokument-tor"
+      ]
+     }
+    ],
+    "tuerenZahl": 1,
+    "quelle": "src/diagnose/schirme-nach-abbildung.json · tueren[].sicht et tueren[].anker, la table que l app tient elle-meme et que K9 lit dans ecran/p5.mjs",
+    "mesuree_a_l_ecran": false,
+    "a_confirmer": "une porte LUE dans un registre reste une porte DECLAREE : p5-verifier-ouverture.mjs va a l ecran, sur une semaine PEUPLEE, et c est lui qui ecrit mesuree_a_l_ecran",
+    "profil_exige": {
+     "quoi": "une session de SALARIE (p-vt2609-m01 … m15), jamais un role du bureau",
+     "pourquoi": "l hote de ces trois P5 (« ma », « heute ») est le portail du Mitarbeiter : il n est pas au menu de la coque du bureau, et sous master l essai du 12.10 rendait « l hote ma/plan n est pas au menu de master ».",
+     "comment": "node … --profil p-vt2609-m01 ; le commutateur ?dev=ma&mid=<id> est approuve en repli, mais une vraie session vaut mieux : le portail est celui d un salarie qui existe, avec ses donnees.",
+     "decide_par": "coordination, decision de protocole du 13.10"
+    },
+    "profil_conseille": "p-vt2609-m01",
+    "profils_du_registre": [
+     "mitarbeiter"
+    ]
+   },
+   "mon_hypothese_12_10": {
     "hote": "dokumente",
     "anker": "ma-dokument",
-    "anker_dans": "src/components/MaDokument.jsx",
-    "autres_ancres": [
-     "ma-dokument-zurueck",
-     "ma-dokument-ohne-netz",
-     "ma-dokument-unterwegs"
-    ],
-    "force_de_la_correspondance": "forte",
-    "mesuree_a_l_ecran": false,
-    "trace": "ancre trouvee dans le code (src/components/MaDokument.jsx), elle porte l id du panneau ; hote deduit du titre de l inventaire",
-    "a_confirmer": "l'ancre est celle qui PORTE le nom du panneau ; que ce soit bien elle qui l'OUVRE se verifie a l'ecran, et la phase F le dira au premier essai",
-    "vu": "l'ancre « ma-dokument » n'est pas sur l'hote « dokumente »"
+    "methode": "hote devine du titre de l inventaire, ancre portant l id du panneau",
+    "verdict": "HOTE FAUX : je disais « dokumente », le registre dit « ma »"
    }
   },
   {
@@ -890,16 +1934,45 @@
    "ouverture": {
     "hote": "dokumente",
     "anker": "pflichten.wirt",
-    "trace": "src/modules/verwaltung/components/VerwaltungBereich.jsx:1182 — <div data-anker=\"pflichten.wirt\"> qui enveloppe PflichtenDeckung. L hote est l une des sept vues que VerwaltungBereich sert (App.jsx:6027 : dokumente, schulungen, urlaubverw, bestaetigungen, kosten, psakleidung, medizinisch) ; dokumente est prise comme la premiere. Le commentaire de la ligne 1178 dit que cette ancre est VOULUE comme ancre de PORTE, pas de lecture.",
-    "force_de_la_correspondance": "forte",
+    "anker_alle": [
+     "pflichten.wirt"
+    ],
+    "chemin": "VERWALTUNG > Mitarbeiter-Dokumente > une personne > sous « Funktions-Lage »",
+    "wirt": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
+    "komponente": "src/modules/pflichten/components/PflichtenDeckung.jsx",
+    "ancres_du_panneau": [
+     "pflichten.deckung",
+     "pflichten.kopf",
+     "pflichten.liste",
+     "pflichten.grenzen",
+     "pflichten.offen",
+     "pflichten.nicht-gemessen"
+    ],
+    "portes": [
+     {
+      "sicht": "dokumente",
+      "weg": "VERWALTUNG > Mitarbeiter-Dokumente > une personne > sous « Funktions-Lage »",
+      "anker": [
+       "pflichten.wirt"
+      ]
+     }
+    ],
+    "tuerenZahl": 1,
+    "quelle": "src/diagnose/schirme-nach-abbildung.json · tueren[].sicht et tueren[].anker, la table que l app tient elle-meme et que K9 lit dans ecran/p5.mjs",
     "mesuree_a_l_ecran": false,
-    "source": "producteur cherche DANS LE COMPOSANT, pas par le nom de l ancre (methode proposee par M6)",
-    "vu": "l'ancre « pflichten.wirt » n'est pas sur l'hote « dokumente »"
+    "a_confirmer": "une porte LUE dans un registre reste une porte DECLAREE : p5-verifier-ouverture.mjs va a l ecran, sur une semaine PEUPLEE, et c est lui qui ecrit mesuree_a_l_ecran",
+    "profil_conseille": "master",
+    "profils_du_registre": [
+     "verwaltung",
+     "chefin",
+     "master"
+    ]
    },
-   "candidat_faible": {
-    "anker": "datencenter.dossiers.deckung",
-    "datei": "src/modules/datencenter/components/DatencenterDossiers.jsx",
-    "force": "faible"
+   "mon_hypothese_12_10": {
+    "hote": "dokumente",
+    "anker": "pflichten.wirt",
+    "methode": "hote devine du titre de l inventaire, ancre portant l id du panneau",
+    "verdict": "ACCORD complet avec le registre"
    }
   },
   {
@@ -918,19 +1991,75 @@
    "hote_devine": null,
    "quelle": "inconnu",
    "ouverture": {
+    "hote": "ln",
+    "anker": "erfahrung.wirt",
+    "anker_alle": [
+     "erfahrung.wirt"
+    ],
+    "chemin": "PLANUNG > Leistungsnachweise > onglet « LNW-Vorbereitung » > une Baustelle avec AKTE > sous la préparation",
+    "wirt": "src/modules/ln/components/LnwTab.jsx",
+    "komponente": "src/modules/erfahrung/components/ErfahrungAbschnitt.jsx",
+    "ancres_du_panneau": [
+     "erfahrung.karte",
+     "erfahrung.ungelesen",
+     "erfahrung.statistik",
+     "erfahrung.statistik-aussage",
+     "erfahrung.statistik-keine-aussage",
+     "erfahrung.statistik-definition"
+    ],
+    "portes": [
+     {
+      "sicht": "ln",
+      "weg": "PLANUNG > Leistungsnachweise > onglet « LNW-Vorbereitung » > une Baustelle avec AKTE > sous la préparation",
+      "anker": [
+       "erfahrung.wirt"
+      ]
+     }
+    ],
+    "tuerenZahl": 1,
+    "quelle": "src/diagnose/schirme-nach-abbildung.json · tueren[].sicht et tueren[].anker, la table que l app tient elle-meme et que K9 lit dans ecran/p5.mjs",
+    "mesuree_a_l_ecran": false,
+    "a_confirmer": "une porte LUE dans un registre reste une porte DECLAREE : p5-verifier-ouverture.mjs va a l ecran, sur une semaine PEUPLEE, et c est lui qui ecrit mesuree_a_l_ecran",
+    "tranche": {
+     "quoi": "LN SEUL",
+     "pourquoi": "son titre le dit — « la lecon et la statistique avec son perimetre, A LA PREPARATION » : la preparation est l onglet LNW-Vorbereitung de Leistungsnachweise.",
+     "autres_montages": [
+      {
+       "sicht": "unterkunft",
+       "anker": [
+        "erfahrung.wirt"
+       ],
+       "weg": "UNTERKUNFT > « Unterkunft-Bedarf prüfen » > un dossier encore sans décision > sous les logements connus",
+       "note": "le MEME composant monte ailleurs avec la MEME ancre (erfahrung.wirt) : ce n est pas une autre porte du panneau, c est le meme panneau sur un autre hote. Note, pas prouve ici."
+      },
+      {
+       "sicht": "matverfolgung",
+       "anker": [
+        "erfahrung.wirt"
+       ],
+       "weg": "MATERIAL > Material-Verfolgung > « Vorschläge des Radars » > une proposition de sortie (ausgeben_geplant)",
+       "note": "le MEME composant monte ailleurs avec la MEME ancre (erfahrung.wirt) : ce n est pas une autre porte du panneau, c est le meme panneau sur un autre hote. Note, pas prouve ici."
+      }
+     ],
+     "decide_par": "coordination, decision de protocole du 13.10"
+    },
+    "profil_conseille": "einsatzleiter",
+    "profils_du_registre": [
+     "lnb",
+     "unterkunft",
+     "material",
+     "einsatzleiter",
+     "verwaltung",
+     "teamleiter",
+     "chefin",
+     "master"
+    ]
+   },
+   "mon_hypothese_12_10": {
     "hote": "stamm",
     "anker": "wochenplan.karte",
-    "anker_dans": "src/legacy/App.jsx",
-    "autres_ancres": [
-     "erfahrung.karte",
-     "buero-kalender-karte",
-     "tutorial.karte"
-    ],
-    "force_de_la_correspondance": "faible",
-    "mesuree_a_l_ecran": false,
-    "trace": "ancre trouvee dans le code (src/legacy/App.jsx), elle porte l id du panneau ; hote deduit du titre",
-    "a_confirmer": "l'ancre est celle qui PORTE le nom du panneau ; que ce soit bien elle qui l'OUVRE se verifie a l'ecran, et la phase F le dira au premier essai",
-    "vu": "l'ancre « wochenplan.karte » n'est pas sur l'hote « stamm »"
+    "methode": "hote devine du titre de l inventaire, ancre portant l id du panneau",
+    "verdict": "HOTE FAUX : je disais « stamm », le registre dit « ln / unterkunft / matverfolgung »"
    }
   },
   {
@@ -945,18 +2074,46 @@
    "quelle": "inconnu",
    "ouverture": {
     "hote": "qmcockpit",
-    "anker": "abw-volet-uebersicht",
-    "anker_dans": "src/legacy/App.jsx",
-    "autres_ancres": [
-     "unterkunft.seg-uebersicht",
-     "unterkunft.uebersicht.kennzahlen",
-     "unterkunft.uebersicht.kennzahl.kapazitaet"
+    "anker": "qmcockpit.tor",
+    "anker_alle": [
+     "qmcockpit.tor"
     ],
-    "force_de_la_correspondance": "faible",
+    "chemin": "QUALITÄT > QM-Übersicht",
+    "wirt": "src/legacy/App.jsx",
+    "komponente": "src/modules/audit/components/QmUebersicht.jsx",
+    "ancres_du_panneau": [
+     "qm.schirm",
+     "qm.kopf",
+     "qm.summe",
+     "qm.summe.offen",
+     "qm.summe.stumm",
+     "qm.ungelesen"
+    ],
+    "portes": [
+     {
+      "sicht": "qmcockpit",
+      "weg": "QUALITÄT > QM-Übersicht",
+      "anker": [
+       "qmcockpit.tor"
+      ]
+     }
+    ],
+    "tuerenZahl": 1,
+    "quelle": "src/diagnose/schirme-nach-abbildung.json · tueren[].sicht et tueren[].anker, la table que l app tient elle-meme et que K9 lit dans ecran/p5.mjs",
     "mesuree_a_l_ecran": false,
-    "trace": "ancre trouvee dans le code (src/legacy/App.jsx), elle porte l id du panneau ; hote deduit du titre",
-    "a_confirmer": "l'ancre est celle qui PORTE le nom du panneau ; que ce soit bien elle qui l'OUVRE se verifie a l'ecran, et la phase F le dira au premier essai",
-    "vu": "l'ancre « abw-volet-uebersicht » n'est pas sur l'hote « qmcockpit »"
+    "a_confirmer": "une porte LUE dans un registre reste une porte DECLAREE : p5-verifier-ouverture.mjs va a l ecran, sur une semaine PEUPLEE, et c est lui qui ecrit mesuree_a_l_ecran",
+    "profil_conseille": "master",
+    "profils_du_registre": [
+     "qm",
+     "chefin",
+     "master"
+    ]
+   },
+   "mon_hypothese_12_10": {
+    "hote": "qmcockpit",
+    "anker": "abw-volet-uebersicht",
+    "methode": "hote devine du titre de l inventaire, ancre portant l id du panneau",
+    "verdict": "hote juste, mais mon ancre « abw-volet-uebersicht » n est pas celle du registre"
    }
   },
   {
@@ -971,18 +2128,46 @@
    "quelle": "deduit du titre, A CONFIRMER",
    "ouverture": {
     "hote": "auditmappe",
-    "anker": "sakra-mappe-kopfpunkte-leer",
-    "anker_dans": "src/components/SakraMappe.jsx",
-    "autres_ancres": [
-     "sakra-mappe-kopfpunkte",
-     "sakra-mappe-kopfpunkte-anzahl",
-     "sakra-mappe-kopfpunkt"
+    "anker": "auditmappe.tor",
+    "anker_alle": [
+     "auditmappe.tor"
     ],
-    "force_de_la_correspondance": "moyenne",
+    "chemin": "QUALITÄT > Audit-Mappe",
+    "wirt": "src/legacy/App.jsx",
+    "komponente": "src/modules/audit/components/AuditMappe.jsx",
+    "ancres_du_panneau": [
+     "auditmappe.schirm",
+     "auditmappe.ungelesen",
+     "auditmappe.laedt",
+     "auditmappe.kopf",
+     "auditmappe.wahl",
+     "auditmappe.version"
+    ],
+    "portes": [
+     {
+      "sicht": "auditmappe",
+      "weg": "QUALITÄT > Audit-Mappe",
+      "anker": [
+       "auditmappe.tor"
+      ]
+     }
+    ],
+    "tuerenZahl": 1,
+    "quelle": "src/diagnose/schirme-nach-abbildung.json · tueren[].sicht et tueren[].anker, la table que l app tient elle-meme et que K9 lit dans ecran/p5.mjs",
     "mesuree_a_l_ecran": false,
-    "trace": "ancre trouvee dans le code (src/components/SakraMappe.jsx), elle porte l id du panneau ; hote deduit du titre de l inventaire",
-    "a_confirmer": "l'ancre est celle qui PORTE le nom du panneau ; que ce soit bien elle qui l'OUVRE se verifie a l'ecran, et la phase F le dira au premier essai",
-    "vu": "l'ancre « sakra-mappe-kopfpunkte-leer » n'est pas sur l'hote « auditmappe »"
+    "a_confirmer": "une porte LUE dans un registre reste une porte DECLAREE : p5-verifier-ouverture.mjs va a l ecran, sur une semaine PEUPLEE, et c est lui qui ecrit mesuree_a_l_ecran",
+    "profil_conseille": "master",
+    "profils_du_registre": [
+     "qm",
+     "chefin",
+     "master"
+    ]
+   },
+   "mon_hypothese_12_10": {
+    "hote": "auditmappe",
+    "anker": "sakra-mappe-kopfpunkte-leer",
+    "methode": "hote devine du titre de l inventaire, ancre portant l id du panneau",
+    "verdict": "hote juste, mais mon ancre « sakra-mappe-kopfpunkte-leer » n est pas celle du registre"
    }
   },
   {
@@ -994,19 +2179,51 @@
    "hote_devine": null,
    "quelle": "inconnu",
    "ouverture": {
+    "hote": "heute",
+    "anker": "heute.abweichung.tor",
+    "anker_alle": [
+     "heute.abweichung.tor"
+    ],
+    "chemin": "Mitarbeiter > Heute",
+    "wirt": "src/legacy/App.jsx",
+    "komponente": "src/modules/audit/components/MaAbweichungMelden.jsx",
+    "ancres_du_panneau": [
+     "ma.abweichung",
+     "ma.abweichung.zahl",
+     "ma.abweichung.oeffnen",
+     "ma.abweichung.panel",
+     "ma.abweichung.was",
+     "ma.abweichung.wo"
+    ],
+    "portes": [
+     {
+      "sicht": "heute",
+      "weg": "Mitarbeiter > Heute",
+      "anker": [
+       "heute.abweichung.tor"
+      ]
+     }
+    ],
+    "tuerenZahl": 1,
+    "quelle": "src/diagnose/schirme-nach-abbildung.json · tueren[].sicht et tueren[].anker, la table que l app tient elle-meme et que K9 lit dans ecran/p5.mjs",
+    "mesuree_a_l_ecran": false,
+    "a_confirmer": "une porte LUE dans un registre reste une porte DECLAREE : p5-verifier-ouverture.mjs va a l ecran, sur une semaine PEUPLEE, et c est lui qui ecrit mesuree_a_l_ecran",
+    "profil_exige": {
+     "quoi": "une session de SALARIE (p-vt2609-m01 … m15), jamais un role du bureau",
+     "pourquoi": "l hote de ces trois P5 (« ma », « heute ») est le portail du Mitarbeiter : il n est pas au menu de la coque du bureau, et sous master l essai du 12.10 rendait « l hote ma/plan n est pas au menu de master ».",
+     "comment": "node … --profil p-vt2609-m01 ; le commutateur ?dev=ma&mid=<id> est approuve en repli, mais une vraie session vaut mieux : le portail est celui d un salarie qui existe, avec ses donnees.",
+     "decide_par": "coordination, decision de protocole du 13.10"
+    },
+    "profil_conseille": "p-vt2609-m01",
+    "profils_du_registre": [
+     "mitarbeiter"
+    ]
+   },
+   "mon_hypothese_12_10": {
     "hote": "ma/plan",
     "anker": "abweichungen.tor",
-    "anker_dans": "src/legacy/App.jsx",
-    "autres_ancres": [
-     "heute.abweichung.tor",
-     "ma.abweichung",
-     "ma.abweichung.zahl"
-    ],
-    "force_de_la_correspondance": "moyenne",
-    "mesuree_a_l_ecran": false,
-    "trace": "ancre trouvee dans le code (src/legacy/App.jsx), elle porte l id du panneau ; hote deduit du titre",
-    "a_confirmer": "l'ancre est celle qui PORTE le nom du panneau ; que ce soit bien elle qui l'OUVRE se verifie a l'ecran, et la phase F le dira au premier essai",
-    "vu": "l'hote « ma/plan » n'est pas au menu de master"
+    "methode": "hote devine du titre de l inventaire, ancre portant l id du panneau",
+    "verdict": "HOTE FAUX : je disais « ma/plan », le registre dit « heute »"
    }
   },
   {
@@ -1021,15 +2238,57 @@
    "hote_devine": null,
    "quelle": "inconnu",
    "ouverture": {
+    "hote": "lage",
+    "anker": "lage.bilanz-tor",
+    "anker_alle": [
+     "lage.bilanz-tor"
+    ],
+    "chemin": "SMART > Lage > Was hat Josan verhindert ?",
+    "wirt": "src/modules/smart/components/BilanzWoche.jsx",
+    "komponente": "src/modules/smart/components/BilanzSchirm.jsx",
+    "ancres_du_panneau": [
+     "bilanz",
+     "bilanz-ungelesen",
+     "bilanz-liste",
+     "bilanz-zahl",
+     "bilanz-eintrag",
+     "bilanz-stumm"
+    ],
+    "portes": [
+     {
+      "sicht": "lage",
+      "weg": "SMART > Lage > Was hat Josan verhindert ?",
+      "anker": [
+       "bilanz.tor"
+      ]
+     }
+    ],
+    "tuerenZahl": 1,
+    "quelle": "src/diagnose/schirme-nach-abbildung.json · tueren[].sicht et tueren[].anker, la table que l app tient elle-meme et que K9 lit dans ecran/p5.mjs",
+    "mesuree_a_l_ecran": false,
+    "a_confirmer": "une porte LUE dans un registre reste une porte DECLAREE : p5-verifier-ouverture.mjs va a l ecran, sur une semaine PEUPLEE, et c est lui qui ecrit mesuree_a_l_ecran",
+    "tranche": {
+     "quoi": "un EMPLACEMENT de la Lage derriere lage.bilanz-tor, pas une vue autonome",
+     "ou_je_l_ai_verifie": "src/legacy/App.jsx:5653 — bilanz={bilanzSichtbar ? <div data-anker=\"lage.bilanz-tor\"><BilanzWoche …",
+     "deux_ancres_a_ne_pas_confondre": "« lage.bilanz-tor » est l EMPLACEMENT dans la Lage (App.jsx:5653) ; « bilanz.tor » est la section du panneau lui-meme (src/modules/smart/components/BilanzWoche.jsx:38). Le registre donnait la seconde comme ancre de porte : elle est DANS ce qui apparait, donc elle ne peut pas etre le geste qui ouvre.",
+     "forme_attendue": "OUVERTE_A_L_ARRIVEE : bilanzSichtbar = aufLage && BILANZ_PROFILE.includes(drole) (App.jsx:4552) — aucun pas a jouer, le panneau est monte des l arrivee sur la Lage.",
+     "profil_exige": "BILANZ_PROFILE = master, chefin, teamleiter, qm (src/modules/smart/bilanzRepository.js:29). Sous einsatzleiter il ne se montera PAS, et l echec serait du au profil, pas a l ancre.",
+     "a_verifier_a_l_ecran": "le registre nomme BilanzSchirm.jsx et ses ancres (bilanz, bilanz-liste, bilanz-zahl …) alors que la Lage monte BilanzWoche : si aucune de ces ancres n apparait, c est ce desaccord du registre qu il faudra dire, pas une porte cassee.",
+     "decide_par": "coordination, decision de protocole du 13.10"
+    },
+    "profil_conseille": "master",
+    "profils_du_registre": [
+     "master",
+     "chefin",
+     "teamleiter",
+     "qm"
+    ]
+   },
+   "mon_hypothese_12_10": {
     "hote": "bilanz",
     "anker": "checkliste.listenkopf",
-    "anker_dans": "src/modules/projekte/components/Checkliste.jsx",
-    "autres_ancres": [],
-    "force_de_la_correspondance": "moyenne",
-    "mesuree_a_l_ecran": false,
-    "trace": "ancre trouvee dans le code (src/modules/projekte/components/Checkliste.jsx), elle porte l id du panneau ; hote deduit du titre",
-    "a_confirmer": "l'ancre est celle qui PORTE le nom du panneau ; que ce soit bien elle qui l'OUVRE se verifie a l'ecran, et la phase F le dira au premier essai",
-    "vu": "l'ancre « checkliste.listenkopf » n'est pas sur l'hote « bilanz »"
+    "methode": "hote devine du titre de l inventaire, ancre portant l id du panneau",
+    "verdict": "HOTE FAUX : je disais « bilanz », le registre dit « lage »"
    }
   },
   {
@@ -1057,17 +2316,57 @@
    "ouverture": {
     "hote": "plan",
     "anker": "josan-tiroir.tor",
-    "anker_dans": "src/legacy/App.jsx",
-    "autres_ancres": [
+    "anker_alle": [
+     "josan-tiroir.tor"
+    ],
+    "chemin": "Tout écran > bouton Josan",
+    "wirt": "src/legacy/App.jsx",
+    "komponente": "src/modules/smart/components/JosanTiroir.jsx",
+    "ancres_du_panneau": [
      "josan-tiroir",
      "josan-tiroir-zu",
-     "josan-tiroir-kontext"
+     "josan-tiroir-kontext",
+     "josan-tiroir-saetze",
+     "josan-tiroir-ungelesen",
+     "josan-tiroir-still"
     ],
-    "force_de_la_correspondance": "forte",
-    "mesuree_a_l_ecran": true,
-    "trace": "ancre trouvee dans le code (src/legacy/App.jsx), elle porte l id du panneau ; hote deduit du titre",
-    "a_confirmer": "l'ancre est celle qui PORTE le nom du panneau ; que ce soit bien elle qui l'OUVRE se verifie a l'ecran, et la phase F le dira au premier essai",
-    "vu": "OUVERT : ses ancres passent de 9 a 17 (et le DOM de 1336 a 1372 elements)"
+    "portes": [
+     {
+      "sicht": "plan",
+      "weg": "Tout écran > bouton Josan",
+      "anker": [
+       "josan-tiroir.tor"
+      ]
+     }
+    ],
+    "tuerenZahl": 1,
+    "quelle": "src/diagnose/schirme-nach-abbildung.json · tueren[].sicht et tueren[].anker, la table que l app tient elle-meme et que K9 lit dans ecran/p5.mjs",
+    "mesuree_a_l_ecran": false,
+    "a_confirmer": "une porte LUE dans un registre reste une porte DECLAREE : p5-verifier-ouverture.mjs va a l ecran, sur une semaine PEUPLEE, et c est lui qui ecrit mesuree_a_l_ecran",
+    "profil_conseille": "einsatzleiter",
+    "profils_du_registre": [
+     "master",
+     "chefin",
+     "teamleiter",
+     "einsatzleiter",
+     "unterkunft",
+     "fahrgemeinschaft",
+     "statistiker",
+     "projektmanager",
+     "lohn",
+     "kraftstoff",
+     "fuhrpark",
+     "verwaltung",
+     "material",
+     "lnb",
+     "qm"
+    ]
+   },
+   "mon_hypothese_12_10": {
+    "hote": "plan",
+    "anker": "josan-tiroir.tor",
+    "methode": "hote devine du titre de l inventaire, ancre portant l id du panneau",
+    "verdict": "ACCORD complet avec le registre"
    }
   },
   {
@@ -1094,18 +2393,58 @@
    "quelle": "inconnu",
    "ouverture": {
     "hote": "assistent",
-    "anker": "heute.abweichung.tor",
-    "anker_dans": "src/legacy/App.jsx",
-    "autres_ancres": [
+    "anker": "assistent.reiter",
+    "anker_alle": [
+     "assistent.reiter"
+    ],
+    "chemin": "SMART > Josan-Assistent > Heute",
+    "wirt": "src/modules/assistent/components/AssistentFrage.jsx",
+    "komponente": "src/modules/assistent/components/HeuteReiter.jsx",
+    "ancres_du_panneau": [
      "assistent.heute",
      "assistent.heute.morgen",
-     "assistent.heute.abend"
+     "assistent.heute.abend",
+     "assistent.heute.dauer",
+     "assistent.dauer",
+     "assistent.dauer.leer"
     ],
-    "force_de_la_correspondance": "moyenne",
+    "portes": [
+     {
+      "sicht": "assistent",
+      "weg": "SMART > Josan-Assistent > Heute",
+      "anker": [
+       "assistent.reiter"
+      ]
+     }
+    ],
+    "tuerenZahl": 1,
+    "quelle": "src/diagnose/schirme-nach-abbildung.json · tueren[].sicht et tueren[].anker, la table que l app tient elle-meme et que K9 lit dans ecran/p5.mjs",
     "mesuree_a_l_ecran": false,
-    "trace": "ancre trouvee dans le code (src/legacy/App.jsx), elle porte l id du panneau ; hote deduit du titre",
-    "a_confirmer": "l'ancre est celle qui PORTE le nom du panneau ; que ce soit bien elle qui l'OUVRE se verifie a l'ecran, et la phase F le dira au premier essai",
-    "vu": "l'ancre « heute.abweichung.tor » n'est pas sur l'hote « assistent »"
+    "a_confirmer": "une porte LUE dans un registre reste une porte DECLAREE : p5-verifier-ouverture.mjs va a l ecran, sur une semaine PEUPLEE, et c est lui qui ecrit mesuree_a_l_ecran",
+    "profil_conseille": "einsatzleiter",
+    "profils_du_registre": [
+     "master",
+     "chefin",
+     "teamleiter",
+     "einsatzleiter",
+     "unterkunft",
+     "fahrgemeinschaft",
+     "statistiker",
+     "projektmanager",
+     "lohn",
+     "kraftstoff",
+     "fuhrpark",
+     "verwaltung",
+     "material",
+     "lnb",
+     "qm"
+    ]
+   },
+   "mon_hypothese_12_10": {
+    "hote": "assistent",
+    "anker": "heute.abweichung.tor",
+    "methode": "hote devine du titre de l inventaire, ancre portant l id du panneau",
+    "verdict": "hote juste, mais mon ancre « heute.abweichung.tor » n est pas celle du registre"
    }
   },
   {
@@ -1132,18 +2471,58 @@
    "quelle": "inconnu",
    "ouverture": {
     "hote": "assistent",
-    "anker": "assistent.befehl",
-    "anker_dans": "src/modules/assistent/components/AuftragKarte.jsx",
-    "autres_ancres": [
+    "anker": "assistent.faden",
+    "anker_alle": [
+     "assistent.faden"
+    ],
+    "chemin": "SMART > Josan-Assistent > Unterhaltung",
+    "wirt": "src/modules/assistent/components/AssistentFrage.jsx",
+    "komponente": "src/modules/assistent/components/AuftragKarte.jsx",
+    "ancres_du_panneau": [
+     "assistent.befehl",
      "assistent.befehl.fehlt",
      "assistent.befehl.vorschau",
-     "assistent.befehl.ja"
+     "assistent.befehl.ja",
+     "assistent.befehl.nein",
+     "assistent.befehl.verworfen"
     ],
-    "force_de_la_correspondance": "faible",
+    "portes": [
+     {
+      "sicht": "assistent",
+      "weg": "SMART > Josan-Assistent > Unterhaltung",
+      "anker": [
+       "assistent.faden"
+      ]
+     }
+    ],
+    "tuerenZahl": 1,
+    "quelle": "src/diagnose/schirme-nach-abbildung.json · tueren[].sicht et tueren[].anker, la table que l app tient elle-meme et que K9 lit dans ecran/p5.mjs",
     "mesuree_a_l_ecran": false,
-    "trace": "ancre trouvee dans le code (src/modules/assistent/components/AuftragKarte.jsx), elle porte l id du panneau ; hote deduit du titre",
-    "a_confirmer": "l'ancre est celle qui PORTE le nom du panneau ; que ce soit bien elle qui l'OUVRE se verifie a l'ecran, et la phase F le dira au premier essai",
-    "vu": "l'ancre « assistent.befehl » n'est pas sur l'hote « assistent »"
+    "a_confirmer": "une porte LUE dans un registre reste une porte DECLAREE : p5-verifier-ouverture.mjs va a l ecran, sur une semaine PEUPLEE, et c est lui qui ecrit mesuree_a_l_ecran",
+    "profil_conseille": "einsatzleiter",
+    "profils_du_registre": [
+     "master",
+     "chefin",
+     "teamleiter",
+     "einsatzleiter",
+     "unterkunft",
+     "fahrgemeinschaft",
+     "statistiker",
+     "projektmanager",
+     "lohn",
+     "kraftstoff",
+     "fuhrpark",
+     "verwaltung",
+     "material",
+     "lnb",
+     "qm"
+    ]
+   },
+   "mon_hypothese_12_10": {
+    "hote": "assistent",
+    "anker": "assistent.befehl",
+    "methode": "hote devine du titre de l inventaire, ancre portant l id du panneau",
+    "verdict": "hote juste, mais mon ancre « assistent.befehl » n est pas celle du registre"
    }
   },
   {
@@ -1169,14 +2548,81 @@
    ],
    "hote_devine": "plan",
    "quelle": "deduit du titre, A CONFIRMER",
-   "ouverture": null,
-   "candidat_faible": null,
-   "ouverture_pourquoi_nulle": "aucune ancre du code ne porte « telefon-hochformat-474 » ni « hochformat-474 » ni « hochformat-474 » : le panneau s'ouvre par un geste qui ne se nomme pas par son id. Fichiers qui le mentionnent : aucun",
+   "ouverture": {
+    "hote": "plan",
+    "anker": "wochenplan.raster",
+    "anker_alle": [
+     "wochenplan.raster"
+    ],
+    "chemin": "PLANUNG > Wochenplan, au téléphone en portrait",
+    "wirt": "src/legacy/App.jsx",
+    "komponente": "src/modules/einsatzsteuerung/components/DispoFalten.jsx",
+    "ancres_du_panneau": [
+     "dispo.falten",
+     "dispo.falte",
+     "dispo.falte.kopf",
+     "dispo.falte.zahl",
+     "dispo.falte.koerper"
+    ],
+    "portes": [
+     {
+      "sicht": "plan",
+      "weg": "PLANUNG > Wochenplan, au téléphone en portrait",
+      "anker": [
+       "wochenplan.raster"
+      ]
+     },
+     {
+      "sicht": "lage",
+      "weg": "Chaque entrée du menu, au téléphone en portrait",
+      "anker": [
+       "schale-schirm-titel"
+      ]
+     },
+     {
+      "sicht": "ma",
+      "weg": "?dev=ma, la barre des onglets du Mitarbeiter, au téléphone en portrait",
+      "anker": [
+       "ma-tabbar"
+      ]
+     }
+    ],
+    "tuerenZahl": 3,
+    "quelle": "src/diagnose/schirme-nach-abbildung.json · tueren[].sicht et tueren[].anker, la table que l app tient elle-meme et que K9 lit dans ecran/p5.mjs",
+    "mesuree_a_l_ecran": false,
+    "a_confirmer": "une porte LUE dans un registre reste une porte DECLAREE : p5-verifier-ouverture.mjs va a l ecran, sur une semaine PEUPLEE, et c est lui qui ecrit mesuree_a_l_ecran",
+    "profil_conseille": "einsatzleiter",
+    "profils_du_registre": [
+     "mitarbeiter",
+     "master",
+     "chefin",
+     "teamleiter",
+     "einsatzleiter",
+     "unterkunft",
+     "fahrgemeinschaft",
+     "statistiker",
+     "projektmanager",
+     "lohn",
+     "kraftstoff",
+     "fuhrpark",
+     "verwaltung",
+     "material",
+     "lnb",
+     "qm"
+    ],
+    "note_portail": "une de ses portes est au portail du salarie : si la premiere echoue sous einsatzleiter, refaire cette porte-la sous p-vt2609-m01."
+   },
    "INATTEIGNABLE": {
     "motif": "CE N EST PAS UN ECRAN. « telefon-hochformat-474 » est une CONTRAINTE DE LARGEUR (le telephone en portrait, 474 px) : l inventaire la range en schirm-p5 mais elle ne designe aucun panneau, donc aucun geste ne l ouvre. Ses 70 lecteurs du Drehbuch attendent une vue ordinaire mesuree a cette largeur.",
     "preuve": "son titre le dit en clair (« Le telephone en portrait : chaque ecran tient dans sa largeur »), aucune ancre du code ne porte son nom, et aucun composant ne le monte. Ma mesure d harmonie couvre deja cette contrainte autrement : les quatre largeurs, dont 375 px.",
     "pour": "porte 6, exclusion motivee",
     "signee": "M3, 12.10"
+   },
+   "mon_hypothese_12_10": {
+    "hote": null,
+    "anker": null,
+    "methode": "aucune ouverture trouvee par la devinette",
+    "verdict": "mon ouverture etait NULLE, le registre en a une"
    }
   }
  ],
@@ -1188,30 +2634,81 @@
   "bilanz"
  ],
  "porte_3": {
-  "demande": "chaque ligne avec son ouverture non nulle : l ecran hote et l ancre du pas qui l ouvre",
+  "demande": "chaque ligne avec son ouverture non nulle : l'ecran hote et l'ancre du pas qui l'ouvre",
+  "remplis": 42,
+  "nuls": 0,
   "total": 42,
-  "ouverture_MESUREE_a_l_ecran": 1,
-  "ouverture_PROPOSEE_non_prouvee": 40,
-  "ouverture_NULLE": 0,
-  "mesurees": [
-   {
-    "id": "josan-tiroir",
-    "hote": "plan",
-    "anker": "josan-tiroir.tor",
-    "vu": "OUVERT : ses ancres passent de 9 a 17 (et le DOM de 1336 a 1372 elements)"
+  "methode": "lue dans src/diagnose/schirme-nach-abbildung.json : l app tient elle-meme, pour ses 52 ecrans P5, la vue hote (tueren[].sicht), les ancres du volet (tueren[].anker) et le chemin en clair (tueren[].weg). Les P5 a plusieurs portes gardent les trois.",
+  "pourquoi_pas_la_devinette": "ma passe du 12.10 devinait l hote dans le titre de l inventaire : confrontee a ce registre, elle donne 10 accords complets, 12 bons hotes avec une autre ancre et 20 hotes faux sur 42. Chaque ligne garde mon hypothese et son verdict sous mon_hypothese_12_10.",
+  "limite": "une porte declaree n est pas une porte prouvee. mesuree_a_l_ecran reste faux jusqu a ce que le verificateur ouvre le volet pour de vrai.",
+  "protocole_de_preuve": {
+   "decide_par": "coordination, decision du 13.10 sur delegation (constats de la fenetre Plugin)",
+   "trois_formes_valent_preuve": [
+    "OUVERT_PAR_LE_PAS — le clic deplie le volet et une ancre propre du panneau apparait",
+    "OUVERT_PAR_NAVIGATION — l adresse change ET l arrivee porte une ancre propre du panneau : une ancre <vue>.tor NAIT avec la vue, donc la navigation EST l ouverture",
+    "OUVERTE_A_L_ARRIVEE — le panneau est monte sans condition, aucun pas a jouer"
+   ],
+   "ce_que_cela_n_elargit_pas": "ce qui est PROUVE. Une forme elargie dit ce qui COMPTE comme preuve ; la mesure reste a faire, et « a navigue » sans ancre du panneau a l arrivee reste un echec nomme (A_NAVIGUE_SANS_LUI).",
+   "profils": "les trois P5 du portail Mitarbeiter (ln-unterwegs, ma-dokument, ma-abweichung) demandent une session de salarie ; bilanz-listen demande un profil de BILANZ_PROFILE."
+  },
+  "passes_a_faire": {
+   "master": {
+    "nombre": 16,
+    "ecrans": [
+     "buero-kalender",
+     "lnw-vorbereitung",
+     "stammdaten-kombinationen",
+     "kraftstoff-verbrauch-woche",
+     "bericht-leser",
+     "unterkunft-haeuser",
+     "lnw-bearbeiten",
+     "datencenter-nachweis-paket",
+     "datencenter-blicke-suche",
+     "datencenter-zu-klaeren",
+     "datencenter-dossiers",
+     "datencenter-fiche",
+     "pflichten-deckung",
+     "qm-uebersicht",
+     "audit-mappe",
+     "bilanz-listen"
+    ]
+   },
+   "einsatzleiter": {
+    "nombre": 20,
+    "ecrans": [
+     "dokument-ansicht",
+     "baustellen-checkliste",
+     "kontrolle-vorbereiten",
+     "import-vorschau",
+     "schicht-detail",
+     "nachweis-panel",
+     "wochenplan-zelle-zusatz",
+     "wochenplan-material",
+     "nav-lupe",
+     "nav-favoriten",
+     "nav-tasten",
+     "unterkunft-entscheidung",
+     "unterkunft-uebersicht",
+     "ln-postfach",
+     "nk-register",
+     "erfahrung-karte",
+     "josan-tiroir",
+     "assistent-heute",
+     "assistent-befehl",
+     "telefon-hochformat-474"
+    ]
+   },
+   "p-vt2609-m01": {
+    "nombre": 6,
+    "ecrans": [
+     "kraftstoff-meine-woche",
+     "kraftstoff-anfrage-motiv",
+     "sakra-mappe",
+     "ln-unterwegs",
+     "ma-dokument",
+     "ma-abweichung"
+    ]
    }
-  ],
-  "methode": "l ancre vient du CODE (data-anker / ankerName portant un morceau de l id du P5), l hote du titre de l inventaire. Puis chaque couple est ESSAYE A L ECRAN sur un build frais : on clique l ancre sur l hote et on regarde si le DOM gagne des elements et des ancres. Un clic qui ne change rien n ouvre rien ; un clic qui change l adresse a navigue au lieu d ouvrir.",
-  "verifie_sous": "einsatzleiter puis master (master voit le plus d ecrans)",
-  "ce_qui_a_echoue": "30 ancres ABSENTES de l hote suppose, 3 clics refuses, 3 qui NAVIGUENT au lieu d ouvrir, 3 qui n ouvrent rien de leur nom, 1 hote hors menu. Chaque ligne porte son motif dans ouverture.vu.",
-  "avertissement": "LA PORTE 3 N EST PAS VERTE : UNE ouverture sur 42 est prouvee (josan-tiroir : hote plan, ancre josan-tiroir.tor, ses ancres passent de 9 a 17). Les 40 proposees portent leur force et leur motif d echec : des HYPOTHESES utilisables, pas des mesures. Une exclusion motivee et signee (telefon-hochformat-474, qui n est pas un ecran mais une contrainte de largeur) part pour la porte 6.",
-  "ce_qu_il_faudrait": "pour les 29 ancres absentes, le producteur se cherche DANS LE COMPOSANT (qui monte ce panneau et sur quel etat), pas par le nom de l ancre. C est le travail que M6 a propose pour referenz-waehlen, et il vaut pour celles-la : un nom d ancre ne dit pas quel geste l ouvre.",
-  "mesurees_a_l_ecran": 1,
-  "verifie_le": "2026-10-12",
-  "verifie_sur": "http://lauf4.staging.localhost:4609",
-  "profil_du_verificateur": "master",
-  "INATTEIGNABLE_exclusion_motivee": 1,
-  "critere_resserre": "« le DOM a grandi » ne prouvait pas que le BON panneau s ouvre : deux ancres differentes de la coque donnaient le MEME delta (175 -> 188 ancres), donc je mesurais la meme chose deux fois. Le critere est maintenant qu une ancre PORTANT LE NOM DU PANNEAU apparaisse. Il fait tomber le compte de 3 a 1, et c est la verite : les deux autres ouvraient quelque chose, pas forcement leur panneau.",
-  "les_cinq_nulles_resolues": "les six nulles ne sont plus nulles : cinq ont recu leur ouverture en cherchant le producteur DANS LE COMPOSANT (methode de M6) — lnw-vorbereitung (ln + ln.lnw-vorbereitung, LnManagementView.jsx:1176), nav-lupe (plan + schale-suche-oeffnen, App.jsx:5546), datencenter-zu-klaeren (datencenter + datencenter.blick.situationen, DatencenterView.jsx:407), nk-register (abweichungen, qui est une VUE du menu QUALITAET et non un panneau), pflichten-deckung (dokumente + pflichten.wirt, VerwaltungBereich.jsx:1182) — et la sixieme est l exclusion."
+  }
  }
 }
