@@ -613,12 +613,23 @@ function classerPorte(porte, fichierDefinition, ligneDefinition, nomAppel, repoV
  *  l'appelle jamais `backup.adminProtokolleLoeschen(…)`. Les traiter comme repoVar.methode (la
  *  lecture par défaut du registre) aurait cherché un appel qui ne peut pas exister. Le `beleg`
  *  du contrôle GOOD ACTOR de gate-sweep.json porte la déclaration exacte : s'il dit une
- *  fonction exportée nue, on bascule sur la même recherche que pour FONCTIONS_NUES. */
-function estFonctionNueA(datei, zeile, methode) {
+ *  fonction exportée nue, on bascule sur la même recherche que pour FONCTIONS_NUES.
+ *
+ *  DEUXIÈME FORME, mesurée par l'arbitrage K14 du 13.10 (panne 8, unterkunft.problemMelden) :
+ *  le nom nu n'est pas toujours `methode` seul, il peut être le repoVar et methode CONCATÉNÉS
+ *  (`unterkunft.problemMelden` étiquette `export async function unterkunftProblemMelden(…)`,
+ *  src/modules/unterkunft/repository.js:2040 — un seul mot, jamais écrit `unterkunft.
+ *  problemMelden`). Rend le nom nu RÉEL trouvé (`methode` ou le concaténé), pour que l'appelant
+ *  sache lequel chercher — jamais juste un booléen, qui aurait caché LEQUEL des deux cherché. */
+function estFonctionNueA(datei, zeile, repoVar, methode) {
   const texte = CODE.get(datei);
-  if (!texte) return false;
+  if (!texte) return null;
   const ligneTexte = (texte.split("\n")[zeile - 1] || "");
-  return new RegExp(`^export\\s+(?:async\\s+)?function\\s+${regEch(methode)}\\s*\\(|^export\\s+const\\s+${regEch(methode)}\\s*=`).test(ligneTexte);
+  const concatene = repoVar + methode[0].toUpperCase() + methode.slice(1);
+  for (const nom of [methode, concatene]) {
+    if (new RegExp(`^export\\s+(?:async\\s+)?function\\s+${regEch(nom)}\\s*\\(|^export\\s+const\\s+${regEch(nom)}\\s*=`).test(ligneTexte)) return nom;
+  }
+  return null;
 }
 
 // ---- 4. l'exécution ---------------------------------------------------------
@@ -630,9 +641,9 @@ let _i = 0;
 for (const t of (GATE_SWEEP.tore || []).filter((x) => x.schreibend)) {
   if (++_i % 25 === 0) console.error(`… ${_i}`);
   const [repoVar, methode] = t.porte.split(".");
-  const nue = estFonctionNueA(t.datei, t.zeile, methode);
-  const res = nue
-    ? classerPorte(t.porte, t.datei, t.zeile, methode, null, null)
+  const nomNu = estFonctionNueA(t.datei, t.zeile, repoVar, methode);
+  const res = nomNu
+    ? classerPorte(t.porte, t.datei, t.zeile, nomNu, null, null)
     : classerPorte(t.porte, t.datei, t.zeile, t.porte, repoVar, methode);
   compte[res.classe]++;
   lignesJsonl.push({ porte: t.porte, modul: t.modul, definition: `${t.datei}:${t.zeile}`, source: "gate-sweep.json", ...res });
