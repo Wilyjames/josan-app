@@ -88,6 +88,31 @@ Trois des quatre fonds sélectionnés sont en échec large : tchip.on sombre et 
 
 Les voisines par teinte restent celles de la première table (une propriété de la palette elle-même, indépendante du fond : lohn/kraftstoff à 17°, problem dans leur quart chaud, allgemein/material à 56° de clarté quasi égale, ln isolée à 89°). Toute valeur neuve que M6 pose pour un des quatre fonds sombres (où presque rien ne passe) doit donc satisfaire les QUATRE fonds à la fois pour chaque teinte, ou sinon donner à chaque teinte une déclaration PAR fond (ce que la feuille sait déjà faire, le `--tc` custom property du tchip s'y prêterait), et respecter ces mêmes voisinages dans les deux cas. Zéro code ; roles.js et styles.js non touchés.
 
+## Addendum TOPIC_C, deuxième reprise : les cinq emplacements, et le verdict fond ou pont
+
+Deux demandes de M6, relayées par la coordination. Les deux tables précédentes n'en couvraient que deux (`.tchip i`, `.mi-dot`) sur cinq : `src/legacy/App.jsx:13279, 13280, 13334, 13361, 20882`.
+
+Les trois manquants. 13279 pose déjà `style={{"--tc":TOPIC_C[t]}}` sur le bouton `.tchip` lui-même, à côté du point qui, lui, est couvert depuis la première table. Vérifié : `--tc` n'apparaît NULLE PART dans styles.js (zéro occurrence), une variable morte, un pont commencé et jamais fini côté feuille. 13361 (MsgsView, le fil Dispo) et 20882 (MaPlan, le fil Mitarbeiter) sont le MÊME motif, `<i className="topic-chip" style={{background:TOPIC_C[msgTopic(m)]}}>{TOPICS[...]}</i>` : ici TOPIC_C n'est pas un point, c'est le FOND d'une étiquette qui porte son propre texte. `.topic-chip` (styles.js:1134) pose `color:#fff`, une seule déclaration, aucune reprise sombre, et le fond EST TOPIC_C[t] lui-même (pas de cascade à remonter, le chip peint sa propre couleur). Le seuil applicable est donc le TEXTE (4,5:1, pas 3:1, ces trois lettres ne sont pas un point) :
+
+| teinte | hex | texte blanc sur son propre fond, les deux thèmes (aucune dépendance au thème ici) |
+|---|---|---|
+| allgemein | #31598A | 7,18:1 |
+| problem | #8B1E1E | 9,12:1 |
+| lohn | #8F7434 | 4,45:1 |
+| kraftstoff | #B45A1B | 4,75:1 |
+| material | #5B3E7A | 8,70:1 |
+| ln | #2F6B33 | 6,42:1 |
+
+Les six passent, dans les deux thèmes, sans exception : .topic-chip porte sa propre couleur et n'a jamais besoin du fond d'un ancêtre ni d'une reprise sombre. Rien à instruire ici, les cinq emplacements sont désormais couverts.
+
+Le verdict demandé, fond menteur ou pont validé. Les deux diagnostics coexistent, chacun à son endroit, et la preuve est dans la FORME de l'échec, pas son ampleur :
+
+`.tchip.on` (le chip sélectionné) rate les QUATRE MÊMES teintes (allgemein, problem, material, ln) dans LES DEUX THÈMES : 2,10 et 2,22 ; 1,65 et 2,82 ; 1,74 et 2,69 ; 2,35 et 1,98. Un défaut qui rate pareil en clair ET en sombre n'est pas un défaut de THÈME, c'est un défaut de FOND : C.ink et C.prim sont de mauvais fonds pour un point d'accent, dans n'importe quel thème. C'est le motif « fond menteur » exactement comme dit : la correction porte sur le fond de l'état sélectionné du chip, pas sur les six teintes.
+
+`.tchip i` et `.mi-dot` au repos, et `.msgs-item.on` sélectionné, montrent la forme INVERSE : le clair passe (au repos, les six, largement ; `.msgs-item.on`, les six aussi, 3,75 à 7,69) et SEUL le sombre rate (quatre teintes au repos, les six sur `.msgs-item.on`). Un défaut qui ne rate QUE d'un côté est un défaut de THÈME : la valeur manque sa variante sombre, elle ne ment pas sur le fond. C'est le motif du PONT, et il est à moitié posé : `--tc` existe déjà sur `.tchip` (13279), prêt à porter une dérivation `color-mix()` côté feuille pour ce point et pour `.mi-dot` s'il reçoit la même variable. `.msgs-item.on` sombre reste un cas à part à armer pareillement (son fond composé, #323331, est translucide et spécifique à cet endroit : la variable qui porterait sa teinte devrait être posée au même geste que `--tc`, sur le même élément qui choisit la couleur).
+
+Donc, net : PAS un seul monde pour les cinq emplacements. Le chip sélectionné (`.tchip.on`) demande une correction de FOND, chez M6, sans toucher aux six teintes. Les points au repos et le fil ouvert sélectionné demandent le PONT (`--tc` ou son équivalent, posé en JS sans logique de thème, dérivé en sombre par `color-mix()` côté feuille), M3 mesurant le pourcentage une fois la formule choisie. `.topic-chip` ne demande rien. Zéro code posé par moi dans ce dossier ; roles.js et styles.js non touchés.
+
 ⑤ idx189 (bandeau STAGING, src/main.jsx, 628 occ) : attribué à M4, non touché.
 
 ⑥ idx0 (MaViewSwitch, side-nav/mvs-grp, 656 occ) : entrée périmée du relevé, déjà fermée ailleurs (styles.js:3284), reste non touchée.
