@@ -24,7 +24,10 @@
 //     la clôture dit « rien ne manque » : deux lecteurs du même champ se
 //     contredisent.
 //   · ET IL EXISTE BIEN UNE PASTILLE QUI DIT VERT : le jeton du Cockpit
-//     « HEUTE IM EINSATZ » (src/legacy/App.jsx:6287-6292) rend
+//     « HEUTE IM EINSATZ » (src/legacy/App.jsx:6308-6314 aujourd'hui, 6287
+//     à l'écriture de ce banc — App.jsx bouge souvent, et clause 546 : la
+//     ligne citée est celle du jour ; le banc, lui, cherche le TEXTE du bloc
+//     et non son numéro, précisément pour ne pas rougir à chaque fusion) rend
 //     `<span className="wchip green">` SANS CONDITION, et nomme « 🏁
 //     Feierabend » tout ce qui n'est ni `vorort` ni `unterwegs` — donc un
 //     `abwesend` constaté s'affiche en VERT sous le mot « Feierabend ».
@@ -196,7 +199,7 @@ describe("④ « unterwegs » fait passer la journée pour renseignée", () => {
 // ------------------------------------------------------------
 //  ⑤ LA PASTILLE QUI, ELLE, DIT VERT — LUE À LA SOURCE
 // ------------------------------------------------------------
-describe("⑤ Le jeton du Cockpit « HEUTE IM EINSATZ » (App.jsx:6287) est vert pour tout", () => {
+describe("⑤ Le jeton du Cockpit « HEUTE IM EINSATZ » (App.jsx:6308) est vert pour tout", () => {
   // App.jsx ne monte pas dans un banc : le câblage est lu à la source, comme
   // le fait le banc de la ronde 7. C'est une LECTURE, et elle est annoncée.
   const bloc = (() => {
