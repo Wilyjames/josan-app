@@ -2905,7 +2905,35 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "La Verwaltung rapporte faite sa tâche d'arrivée de M16, avec la preuve de l'Akte complète"
+   "text": "La Verwaltung rapporte faite sa tâche d'arrivée de M16, avec la preuve de l'Akte complète",
+   "rezept": {
+    "familie": "aufgabe-erledigt",
+    "schirm": "todos",
+    "schritte": [
+     {
+      "geh": "todos"
+     },
+     {
+      "klick": "aufgabe-panel-zeile",
+      "nav": true
+     },
+     {
+      "warte": "aufgabe-panel-befehle"
+     },
+     {
+      "klick": "aufgabe-panel-erledigen",
+      "nav": true
+     },
+     {
+      "fuelle": "aufg-eingabe-erledigen",
+      "wert": "$eingabe.nachweis"
+     },
+     {
+      "klick": "aufgabe-panel-bestaetigen"
+     }
+    ],
+    "quelle": "src/modules/todo/aufgabe.js:390 et AufgabePanel.jsx:241-320"
+   }
   },
   {
    "id": "2026-12-16|master|monat-schliessen|2026-10-befund#woche3",
@@ -4681,9 +4709,23 @@
    "text": "Le Teamleiter prüft la tâche d'arrivée que la Verwaltung a rapportée faite : il l'a donnée, il la ferme",
    "rezept": {
     "familie": "aufgabe-pruefen",
-    "anker": [
-     "teamleiter-ueberwachung-zugewiesen"
-    ]
+    "schirm": "todosall",
+    "schritte": [
+     {
+      "geh": "todosall"
+     },
+     {
+      "klick": "aufgabe-panel-zeile",
+      "nav": true
+     },
+     {
+      "warte": "aufgabe-panel-befehle"
+     },
+     {
+      "klick": "aufgabe-panel-pruefen"
+     }
+    ],
+    "quelle": "src/modules/todo/aufgabe.js:390 et AufgabePanel.jsx:241-320"
    }
   },
   {
