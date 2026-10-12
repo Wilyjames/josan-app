@@ -484,9 +484,17 @@
       "text": "Le LN-Management pose le Leistungsnachweis de B03 pour 01.12 au 10.12 par la porte idempotente : un seul Nachweis par Baustelle, une version neuve quand le plan a bougé",
       "rezept": {
         "familie": "lnw-nachfuehren",
-        "anker": [
-          "ln-postfach.zeile"
-        ]
+        "schirm": "datencenter › lnw-bearbeiten",
+        "schritte": [
+          {
+            "klick": "lnw-bearbeiten.zelle",
+            "nav": true
+          },
+          {
+            "klick": "lnw-bearbeiten.speichern"
+          }
+        ],
+        "quelle": "LnwBearbeiten.jsx : « lnw-bearbeiten.zelle » puis « lnw-bearbeiten.speichern »"
       }
     },
     {
@@ -575,9 +583,20 @@
       "text": "Le Leistungsnachweis de B03 part dans l'app chez M11, Sakra de B03 et responsable de collecte ; la cloche porte le PDF, la fiche passe à « gesendet »",
       "rezept": {
         "familie": "lnw-versenden",
-        "anker": [
-          "ln-postfach.unterschrift"
-        ]
+        "schirm": "datencenter › dokument-ansicht",
+        "schritte": [
+          {
+            "klick": "dokument.empfaenger-waehlen",
+            "nav": true
+          },
+          {
+            "klick": "dokument.versenden"
+          },
+          {
+            "bestaetige": true
+          }
+        ],
+        "quelle": "Dokument-Ansicht : « dokument.empfaenger-waehlen » puis « dokument.versenden »"
       }
     },
     {
@@ -2470,15 +2489,10 @@
         "spielbar": true
       },
       "ecran": {
-        "spielbar": true
+        "spielbar": false,
+        "motif": "src/modules/unterkunft/components/UnterkunftWaechter.jsx ne porte aucun data-anker ; l inventaire n a pour cet ecran que des regles (ue-r1, ue-r2), qui ne se cliquent pas"
       },
-      "text": "Nadia Schäfer n'est pas encore au plan (elle y entre le 14.12) : l'Unterkunft l'inscrit à la main comme candidate pour B08, avec la raison",
-      "rezept": {
-        "familie": "kandidat",
-        "anker": [
-          "unterkunft-entscheidung.fall"
-        ]
-      }
+      "text": "Nadia Schäfer n'est pas encore au plan (elle y entre le 14.12) : l'Unterkunft l'inscrit à la main comme candidate pour B08, avec la raison"
     },
     {
       "id": "2026-12-11|lnb|ln-akzeptieren|B03-dezember#woche3",
@@ -2671,15 +2685,10 @@
         "spielbar": true
       },
       "ecran": {
-        "spielbar": true
+        "spielbar": false,
+        "motif": "meme raison : UnterkunftWaechter.jsx sans ancre, et l inventaire n y donne que des regles (ue-r2)"
       },
-      "text": "L'Unterkunft-Entscheidung retient pour Nadia Schäfer (Kaiserslautern vers Heidelberg) un lit sur place à VT2609-U01 Mannheim, maison de la maison : formule, source, économie face à la route et urgence se lisent, et la décision prépare la Zuordnung",
-      "rezept": {
-        "familie": "unterkunft-entscheidung",
-        "anker": [
-          "unterkunft-entscheidung.fall.festgehalten"
-        ]
-      }
+      "text": "L'Unterkunft-Entscheidung retient pour Nadia Schäfer (Kaiserslautern vers Heidelberg) un lit sur place à VT2609-U01 Mannheim, maison de la maison : formule, source, économie face à la route et urgence se lisent, et la décision prépare la Zuordnung"
     },
     {
       "id": "2026-12-11|lnb|box-akzeptieren|B03-KW50#woche3",
@@ -3112,7 +3121,17 @@
       "ecran": {
         "spielbar": true
       },
-      "text": "La Geschäftsführung accorde l'Urlaub de fin d'année de M05 ; le compte de congés bouge de neuf jours ouvrés et le plan le tient absent"
+      "text": "La Geschäftsführung accorde l'Urlaub de fin d'année de M05 ; le compte de congés bouge de neuf jours ouvrés et le plan le tient absent",
+      "rezept": {
+        "familie": "urlaub-entscheiden",
+        "schirm": "antr",
+        "schritte": [
+          {
+            "klick": "teamleiter-antrag-urlaub"
+          }
+        ],
+        "quelle": "fiche BE|teamleiter|teamleiter-antrag-urlaub « Anträge › décider un Urlaub / Vorschuss / Tausch / Sonstiges » ; le registre ne porte aucune fiche de decision sous le profil gf, et la GF voit la meme vue antr"
+      }
     },
     {
       "id": "2026-12-11|gf|urlaub-entscheiden|M13#woche3",
@@ -3185,7 +3204,17 @@
       "ecran": {
         "spielbar": true
       },
-      "text": "La Geschäftsführung accorde l'Urlaub de M13 du 21.12 au 31.12 ; la Verwaltung et le Lohn lisent la même période"
+      "text": "La Geschäftsführung accorde l'Urlaub de M13 du 21.12 au 31.12 ; la Verwaltung et le Lohn lisent la même période",
+      "rezept": {
+        "familie": "urlaub-entscheiden",
+        "schirm": "antr",
+        "schritte": [
+          {
+            "klick": "teamleiter-antrag-urlaub"
+          }
+        ],
+        "quelle": "fiche BE|teamleiter|teamleiter-antrag-urlaub « Anträge › décider un Urlaub / Vorschuss / Tausch / Sonstiges » ; le registre ne porte aucune fiche de decision sous le profil gf, et la GF voit la meme vue antr"
+      }
     },
     {
       "id": "2026-12-11|mitarbeiter|urlaub-lesen|M05-2026-12-21#woche3",
@@ -4441,10 +4470,13 @@
       "text": "Pour l'Abnahme, l'Einsatzleitung prépare la dernière Baustellenkontrolle de B03 sur la Schicht du 10.12 ; l'app n'a pas d'objet Abnahme, la réception sera ce Kontrollbogen signé par le QM",
       "rezept": {
         "familie": "kontrollbogen-vorbereiten",
-        "anker": [
-          "kontrolle.dokument",
-          "kontrolle.manko"
-        ]
+        "schirm": "plan › kontrolle-vorbereiten",
+        "schritte": [
+          {
+            "klick": "kontrolle.vorbereiten"
+          }
+        ],
+        "quelle": "KontrolleVorbereiten.jsx:451"
       }
     },
     {
@@ -4520,7 +4552,24 @@
       "ecran": {
         "spielbar": true
       },
-      "text": "L'Einsatzleitung envoie le Kontrollbogen de B03 dans l'app au Qualitätsmanagement, le seul geste ouvert à tous les profils qui le lui fasse parvenir"
+      "text": "L'Einsatzleitung envoie le Kontrollbogen de B03 dans l'app au Qualitätsmanagement, le seul geste ouvert à tous les profils qui le lui fasse parvenir",
+      "rezept": {
+        "familie": "kontrollbogen-senden",
+        "schirm": "datencenter › dokument-ansicht",
+        "schritte": [
+          {
+            "klick": "dokument.empfaenger-waehlen",
+            "nav": true
+          },
+          {
+            "klick": "dokument.versenden"
+          },
+          {
+            "bestaetige": true
+          }
+        ],
+        "quelle": "Dokument-Ansicht : « dokument.empfaenger-waehlen » puis « dokument.versenden »"
+      }
     },
     {
       "id": "2026-12-11|qm|abnahme-kontrolle|B03#woche3",
@@ -4613,9 +4662,17 @@
       "text": "La réception de fin de chantier de B03 est jouée comme la dernière Baustellenkontrolle : le QM signe la zone Kontrolleur, datée du 11.12 ; l'app n'a pas d'objet « Abnahme » propre et la zone SA reste au papier",
       "rezept": {
         "familie": "abnahme-kontrolle",
-        "anker": [
-          "dokument.unterschriften"
-        ]
+        "schirm": "datencenter › dokument-ansicht",
+        "schritte": [
+          {
+            "klick": "dokument.unterschrift-oeffnen",
+            "nav": true
+          },
+          {
+            "klick": "dokument.unterschrift-speichern"
+          }
+        ],
+        "quelle": "Dokument-Ansicht : « dokument.unterschrift-oeffnen » puis « dokument.unterschrift-speichern »"
       }
     },
     {
@@ -5197,9 +5254,17 @@
       "text": "Le Qualitätsmanager donne la QM-Freigabe pour clore la réception de B03 : la porte libère une version de modèle et non une Kontrolle ; la version 2.0 étant déjà libérée, elle rend « unveraendert » sans écrire, et le chantier est reçu sur le Kontrollbogen signé",
       "rezept": {
         "familie": "qm-freigabe",
-        "anker": [
-          "qm.raum"
-        ]
+        "schirm": "plan › kontrolle-vorbereiten",
+        "schritte": [
+          {
+            "klick": "kontrolle.freigabe",
+            "nav": true
+          },
+          {
+            "klick": "kontrolle.freigeben"
+          }
+        ],
+        "quelle": "KontrolleVorbereiten.jsx : zone « kontrolle.freigabe » (:316), bouton « kontrolle.freigeben » (:326)"
       }
     },
     {
