@@ -67,13 +67,17 @@ try {
     }
     return out;
   });
-  const cible = lignes.find((l) => l.lundiLibre && l.jours_tenus >= 2);
+  // ≥ 1 jour tenu suffit : notre lundi posé n'est alors jamais la DERNIÈRE
+  // Schicht du Kasten (l'autre jour reste), et la vraie garde demeure le
+  // TITRE du « × », relu avant tout clic (coordination, 12.10, KW42 n'ayant
+  // aucune ligne à deux jours).
+  const cible = lignes.find((l) => l.lundiLibre && l.jours_tenus >= 1);
   console.log("lignes_lues=" + lignes.length + " | lundi libre & >=2 jours tenus : " + (cible ? "ligne " + cible.i + " (" + cible.jours_tenus + " jours)" : "AUCUNE"));
   for (const l of lignes.slice(0, 6)) console.log("   ligne " + l.i + " lundiLibre=" + l.lundiLibre + " jours_tenus=" + l.jours_tenus + " | " + l.apercu);
   if (!cible) { console.log("ARRET : aucune ligne ne permet un retrait sans risque pour la Baustelle."); process.exitCode = 2; }
   else if (!POSER) console.log("(lecture seule : --poser pour agir sur la ligne " + cible.i + ")");
   else {
-    const plus = page.locator("[data-tag='0'].wm-fach button[title*='planen']").nth(0);
+    const plus = page.locator("[data-tag='0'].wm-fach").nth(cible.i).locator("button[title*='planen']");
     console.log("bouton de pose trouve : " + (await plus.count()));
     await plus.click({ timeout: 8000 });
     await page.waitForTimeout(2500);

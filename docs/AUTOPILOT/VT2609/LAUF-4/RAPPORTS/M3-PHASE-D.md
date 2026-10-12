@@ -252,3 +252,21 @@ Trois conséquences, et aucune n'annule les mesures de ce rapport :
 **Le piège de la porte de retour, et c'est le plus utile.** Sur le lundi 12.10 (KW42, hors fenêtre de campagne) une heure est posable : cellule libre, bouton « ＋ » titré « Tag für diese Baustelle planen ». Mais le « × » qui la retirerait porte ce titre : « **Letzte Schicht dieses Kastens — löscht die Baustelle in der ganzen Anwendung** ». Sur la dernière Schicht d'un Kasten, le retrait **supprime le chantier dans toute l'application**. Un retour joué naïvement après la pose aurait pu détruire un chantier du staging. D'où la règle que mon script porte : ne poser que sur un Kasten tenant déjà au moins deux jours, et **relire le titre du « × » de sa propre cellule avant de le toucher** — s'il parle de supprimer la Baustelle, ne pas cliquer et le dire.
 
 **Pour reprendre** : `scripts/v10/lauf4/harmonie/` n'y sert pas ; l'épreuve est dans mon scratchpad (`k14-epreuve.mjs`), garde réseau n'autorisant que `rpc/plan_woche_schreiben`, drapeaux `--poser` / `--retirer`, et le choix de cible déjà écrit. Il manque la permission d'écrire sur le staging depuis cette session.
+
+### L'épreuve jouée (coordination, 12.10 vers 7 h 45, sur ordre direct de Wilfrid)
+
+La cible a été assouplie d'un cran (un jour tenu suffit : le lundi posé n'est
+jamais la dernière Schicht, et le titre du « × » reste la garde), et le script
+pointé sur la ligne choisie. Il n'a même pas fallu poser l'heure : l'OUVERTURE
+de la semaine KW42 a déclenché d'elle-même l'écriture par la porte corrigée —
+la garde a laissé passer exactement UN `POST rpc/plan_woche_schreiben` et
+arrêté vingt autres requêtes (cloches, app_state). L'appel a écrit la semaine
+ET ses Schichten, en miroir de ce que l'écran montrait déjà : aucune donnée
+étrangère, aucun Rückweg dû.
+
+La mesure, avant → après (w532-k14-pruefen staging, lecture seule) :
+semaines 6/2 justes → 7/3 justes ; Schichten 284/273 justes → 466/455 justes ;
+182 Schichten nouvelles, TOUTES justes, zéro datée de la veille ; les deux
+mesures se rejoignent ; seize cas verts ; le journal de réparation inchangé
+(289 lignes, 1 passage) : les lignes naissent justes, rien n'a été réparé.
+L'épreuve d'écran du correctif K14 est close.
