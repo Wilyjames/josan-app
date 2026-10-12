@@ -53,7 +53,8 @@
      "profil": "mitarbeiter",
      "schirm": "plan",
      "anker": "mitarbeiter-schicht-bestaetigen",
-     "zustand": "offen"
+     "zustand": "offen",
+     "konto": "p-vt2609-m01"
     },
     {
      "profil": "fahrgemeinschaft",
@@ -76,6 +77,16 @@
    "rezept": {
     "anker": [
      "wochenplan.zeile"
+    ],
+    "schritte": [
+     {
+      "klick": "einsatzleiter-plan-equipe-affecter"
+     }
+    ],
+    "schirm": "plan",
+    "quelle": "la fonction que le geste declare dans deckt : BE|einsatzleiter|einsatzleiter-plan-equipe-affecter ; ecran : la vue que le titre nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)",
+    "ankerVorschlag": [
+     "einsatzleiter-plan-equipe-affecter"
     ]
    }
   },
@@ -130,7 +141,8 @@
      "profil": "mitarbeiter",
      "schirm": "plan",
      "anker": "mitarbeiter-schicht-bestaetigen",
-     "zustand": "offen"
+     "zustand": "offen",
+     "konto": "p-vt2609-m02"
     },
     {
      "profil": "fahrgemeinschaft",
@@ -153,6 +165,16 @@
    "rezept": {
     "anker": [
      "wochenplan.zeile"
+    ],
+    "schritte": [
+     {
+      "klick": "einsatzleiter-plan-equipe-affecter"
+     }
+    ],
+    "schirm": "plan",
+    "quelle": "la fonction que le geste declare dans deckt : BE|einsatzleiter|einsatzleiter-plan-equipe-affecter ; ecran : la vue que le titre nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)",
+    "ankerVorschlag": [
+     "einsatzleiter-plan-equipe-affecter"
     ]
    }
   },
@@ -207,7 +229,8 @@
      "profil": "mitarbeiter",
      "schirm": "plan",
      "anker": "mitarbeiter-schicht-bestaetigen",
-     "zustand": "offen"
+     "zustand": "offen",
+     "konto": "p-vt2609-m03"
     },
     {
      "profil": "fahrgemeinschaft",
@@ -230,6 +253,16 @@
    "rezept": {
     "anker": [
      "wochenplan.zeile"
+    ],
+    "schritte": [
+     {
+      "klick": "einsatzleiter-plan-equipe-affecter"
+     }
+    ],
+    "schirm": "plan",
+    "quelle": "la fonction que le geste declare dans deckt : BE|einsatzleiter|einsatzleiter-plan-equipe-affecter ; ecran : la vue que le titre nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)",
+    "ankerVorschlag": [
+     "einsatzleiter-plan-equipe-affecter"
     ]
    }
   },
@@ -284,7 +317,8 @@
      "profil": "mitarbeiter",
      "schirm": "plan",
      "anker": "mitarbeiter-schicht-bestaetigen",
-     "zustand": "offen"
+     "zustand": "offen",
+     "konto": "p-vt2609-m04"
     },
     {
      "profil": "fahrgemeinschaft",
@@ -307,6 +341,16 @@
    "rezept": {
     "anker": [
      "wochenplan.zeile"
+    ],
+    "schritte": [
+     {
+      "klick": "einsatzleiter-plan-equipe-affecter"
+     }
+    ],
+    "schirm": "plan",
+    "quelle": "la fonction que le geste declare dans deckt : BE|einsatzleiter|einsatzleiter-plan-equipe-affecter ; ecran : la vue que le titre nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)",
+    "ankerVorschlag": [
+     "einsatzleiter-plan-equipe-affecter"
     ]
    }
   },
@@ -361,7 +405,8 @@
      "profil": "mitarbeiter",
      "schirm": "plan",
      "anker": "mitarbeiter-schicht-bestaetigen",
-     "zustand": "offen"
+     "zustand": "offen",
+     "konto": "p-vt2609-m05"
     },
     {
      "profil": "fahrgemeinschaft",
@@ -384,6 +429,16 @@
    "rezept": {
     "anker": [
      "wochenplan.zeile"
+    ],
+    "schritte": [
+     {
+      "klick": "einsatzleiter-plan-equipe-affecter"
+     }
+    ],
+    "schirm": "plan",
+    "quelle": "la fonction que le geste declare dans deckt : BE|einsatzleiter|einsatzleiter-plan-equipe-affecter ; ecran : la vue que le titre nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)",
+    "ankerVorschlag": [
+     "einsatzleiter-plan-equipe-affecter"
     ]
    }
   },
@@ -438,7 +493,8 @@
      "profil": "mitarbeiter",
      "schirm": "plan",
      "anker": "mitarbeiter-schicht-bestaetigen",
-     "zustand": "offen"
+     "zustand": "offen",
+     "konto": "p-vt2609-m07"
     },
     {
      "profil": "fahrgemeinschaft",
@@ -461,6 +517,16 @@
    "rezept": {
     "anker": [
      "wochenplan.zeile"
+    ],
+    "schritte": [
+     {
+      "klick": "einsatzleiter-plan-equipe-affecter"
+     }
+    ],
+    "schirm": "plan",
+    "quelle": "la fonction que le geste declare dans deckt : BE|einsatzleiter|einsatzleiter-plan-equipe-affecter ; ecran : la vue que le titre nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)",
+    "ankerVorschlag": [
+     "einsatzleiter-plan-equipe-affecter"
     ]
    }
   },
@@ -515,7 +581,8 @@
      "profil": "mitarbeiter",
      "schirm": "plan",
      "anker": "mitarbeiter-schicht-bestaetigen",
-     "zustand": "offen"
+     "zustand": "offen",
+     "konto": "p-vt2609-m08"
     },
     {
      "profil": "fahrgemeinschaft",
@@ -538,6 +605,16 @@
    "rezept": {
     "anker": [
      "wochenplan.zeile"
+    ],
+    "schritte": [
+     {
+      "klick": "einsatzleiter-plan-equipe-affecter"
+     }
+    ],
+    "schirm": "plan",
+    "quelle": "la fonction que le geste declare dans deckt : BE|einsatzleiter|einsatzleiter-plan-equipe-affecter ; ecran : la vue que le titre nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)",
+    "ankerVorschlag": [
+     "einsatzleiter-plan-equipe-affecter"
     ]
    }
   },
@@ -592,7 +669,8 @@
      "profil": "mitarbeiter",
      "schirm": "plan",
      "anker": "mitarbeiter-schicht-bestaetigen",
-     "zustand": "offen"
+     "zustand": "offen",
+     "konto": "p-vt2609-m09"
     },
     {
      "profil": "fahrgemeinschaft",
@@ -615,6 +693,16 @@
    "rezept": {
     "anker": [
      "wochenplan.zeile"
+    ],
+    "schritte": [
+     {
+      "klick": "einsatzleiter-plan-equipe-affecter"
+     }
+    ],
+    "schirm": "plan",
+    "quelle": "la fonction que le geste declare dans deckt : BE|einsatzleiter|einsatzleiter-plan-equipe-affecter ; ecran : la vue que le titre nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)",
+    "ankerVorschlag": [
+     "einsatzleiter-plan-equipe-affecter"
     ]
    }
   },
@@ -669,7 +757,8 @@
      "profil": "mitarbeiter",
      "schirm": "plan",
      "anker": "mitarbeiter-schicht-bestaetigen",
-     "zustand": "offen"
+     "zustand": "offen",
+     "konto": "p-vt2609-m10"
     },
     {
      "profil": "fahrgemeinschaft",
@@ -692,6 +781,16 @@
    "rezept": {
     "anker": [
      "wochenplan.zeile"
+    ],
+    "schritte": [
+     {
+      "klick": "einsatzleiter-plan-equipe-affecter"
+     }
+    ],
+    "schirm": "plan",
+    "quelle": "la fonction que le geste declare dans deckt : BE|einsatzleiter|einsatzleiter-plan-equipe-affecter ; ecran : la vue que le titre nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)",
+    "ankerVorschlag": [
+     "einsatzleiter-plan-equipe-affecter"
     ]
    }
   },
@@ -746,7 +845,8 @@
      "profil": "mitarbeiter",
      "schirm": "plan",
      "anker": "mitarbeiter-schicht-bestaetigen",
-     "zustand": "offen"
+     "zustand": "offen",
+     "konto": "p-vt2609-m11"
     },
     {
      "profil": "fahrgemeinschaft",
@@ -769,6 +869,16 @@
    "rezept": {
     "anker": [
      "wochenplan.zeile"
+    ],
+    "schritte": [
+     {
+      "klick": "einsatzleiter-plan-equipe-affecter"
+     }
+    ],
+    "schirm": "plan",
+    "quelle": "la fonction que le geste declare dans deckt : BE|einsatzleiter|einsatzleiter-plan-equipe-affecter ; ecran : la vue que le titre nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)",
+    "ankerVorschlag": [
+     "einsatzleiter-plan-equipe-affecter"
     ]
    }
   },
@@ -823,7 +933,8 @@
      "profil": "mitarbeiter",
      "schirm": "plan",
      "anker": "mitarbeiter-schicht-bestaetigen",
-     "zustand": "offen"
+     "zustand": "offen",
+     "konto": "p-vt2609-m12"
     },
     {
      "profil": "fahrgemeinschaft",
@@ -846,6 +957,16 @@
    "rezept": {
     "anker": [
      "wochenplan.zeile"
+    ],
+    "schritte": [
+     {
+      "klick": "einsatzleiter-plan-equipe-affecter"
+     }
+    ],
+    "schirm": "plan",
+    "quelle": "la fonction que le geste declare dans deckt : BE|einsatzleiter|einsatzleiter-plan-equipe-affecter ; ecran : la vue que le titre nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)",
+    "ankerVorschlag": [
+     "einsatzleiter-plan-equipe-affecter"
     ]
    }
   },
@@ -900,7 +1021,8 @@
      "profil": "mitarbeiter",
      "schirm": "plan",
      "anker": "mitarbeiter-schicht-bestaetigen",
-     "zustand": "offen"
+     "zustand": "offen",
+     "konto": "p-vt2609-m13"
     },
     {
      "profil": "fahrgemeinschaft",
@@ -923,6 +1045,16 @@
    "rezept": {
     "anker": [
      "wochenplan.zeile"
+    ],
+    "schritte": [
+     {
+      "klick": "einsatzleiter-plan-equipe-affecter"
+     }
+    ],
+    "schirm": "plan",
+    "quelle": "la fonction que le geste declare dans deckt : BE|einsatzleiter|einsatzleiter-plan-equipe-affecter ; ecran : la vue que le titre nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)",
+    "ankerVorschlag": [
+     "einsatzleiter-plan-equipe-affecter"
     ]
    }
   },
@@ -977,7 +1109,8 @@
      "profil": "mitarbeiter",
      "schirm": "plan",
      "anker": "mitarbeiter-schicht-bestaetigen",
-     "zustand": "offen"
+     "zustand": "offen",
+     "konto": "p-vt2609-m14"
     },
     {
      "profil": "fahrgemeinschaft",
@@ -1000,6 +1133,16 @@
    "rezept": {
     "anker": [
      "wochenplan.zeile"
+    ],
+    "schritte": [
+     {
+      "klick": "einsatzleiter-plan-equipe-affecter"
+     }
+    ],
+    "schirm": "plan",
+    "quelle": "la fonction que le geste declare dans deckt : BE|einsatzleiter|einsatzleiter-plan-equipe-affecter ; ecran : la vue que le titre nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)",
+    "ankerVorschlag": [
+     "einsatzleiter-plan-equipe-affecter"
     ]
    }
   },
@@ -1051,8 +1194,9 @@
     },
     {
      "profil": "mitarbeiter",
-     "schirm": "heute",
-     "anker": "mitarbeiter-fahrgemeinschaft"
+     "schirm": "ma:heute",
+     "anker": "mitarbeiter-fahrgemeinschaft",
+     "konto": "p-vt2609-m03"
     },
     {
      "profil": "einsatzleiter",
@@ -1077,7 +1221,14 @@
    "rezept": {
     "anker": [
      "fg.vorschlag"
-    ]
+    ],
+    "schritte": [
+     {
+      "klick": "fg.vorschlag"
+     }
+    ],
+    "schirm": "fahrgemeinschaft",
+    "quelle": "l ancre que le geste portait deja dans rezept.anker ; ecran : la vue que deckt nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)"
    }
   },
   {
@@ -1128,8 +1279,9 @@
     },
     {
      "profil": "mitarbeiter",
-     "schirm": "heute",
-     "anker": "mitarbeiter-fahrgemeinschaft"
+     "schirm": "ma:heute",
+     "anker": "mitarbeiter-fahrgemeinschaft",
+     "konto": "p-vt2609-m11"
     },
     {
      "profil": "einsatzleiter",
@@ -1154,7 +1306,14 @@
    "rezept": {
     "anker": [
      "fg.vorschlag"
-    ]
+    ],
+    "schritte": [
+     {
+      "klick": "fg.vorschlag"
+     }
+    ],
+    "schirm": "fahrgemeinschaft",
+    "quelle": "l ancre que le geste portait deja dans rezept.anker ; ecran : la vue que deckt nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)"
    }
   },
   {
@@ -1205,8 +1364,9 @@
     },
     {
      "profil": "mitarbeiter",
-     "schirm": "heute",
-     "anker": "mitarbeiter-fahrgemeinschaft"
+     "schirm": "ma:heute",
+     "anker": "mitarbeiter-fahrgemeinschaft",
+     "konto": "p-vt2609-m13"
     },
     {
      "profil": "einsatzleiter",
@@ -1231,7 +1391,14 @@
    "rezept": {
     "anker": [
      "fg.vorschlag"
-    ]
+    ],
+    "schritte": [
+     {
+      "klick": "fg.vorschlag"
+     }
+    ],
+    "schirm": "fahrgemeinschaft",
+    "quelle": "l ancre que le geste portait deja dans rezept.anker ; ecran : la vue que deckt nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)"
    }
   },
   {
@@ -1315,6 +1482,16 @@
    "rezept": {
     "familie": "be/mitarbeiter-1.mjs",
     "anker": [
+     "mitarbeiter-schicht-bestaetigen"
+    ],
+    "schritte": [
+     {
+      "klick": "mitarbeiter-schicht-bestaetigen"
+     }
+    ],
+    "schirm": "ma:plan",
+    "quelle": "la fonction que le geste declare dans deckt : BE|mitarbeiter|mitarbeiter-schicht-bestaetigen ; ecran : l onglet du Mitarbeiter que le titre nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)",
+    "ankerVorschlag": [
      "mitarbeiter-schicht-bestaetigen"
     ]
    }
@@ -1401,6 +1578,16 @@
     "familie": "be/mitarbeiter-1.mjs",
     "anker": [
      "mitarbeiter-schicht-bestaetigen"
+    ],
+    "schritte": [
+     {
+      "klick": "mitarbeiter-schicht-bestaetigen"
+     }
+    ],
+    "schirm": "ma:plan",
+    "quelle": "la fonction que le geste declare dans deckt : BE|mitarbeiter|mitarbeiter-schicht-bestaetigen ; ecran : l onglet du Mitarbeiter que le titre nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)",
+    "ankerVorschlag": [
+     "mitarbeiter-schicht-bestaetigen"
     ]
    }
   },
@@ -1485,6 +1672,16 @@
    "rezept": {
     "familie": "be/mitarbeiter-1.mjs",
     "anker": [
+     "mitarbeiter-schicht-bestaetigen"
+    ],
+    "schritte": [
+     {
+      "klick": "mitarbeiter-schicht-bestaetigen"
+     }
+    ],
+    "schirm": "ma:plan",
+    "quelle": "la fonction que le geste declare dans deckt : BE|mitarbeiter|mitarbeiter-schicht-bestaetigen ; ecran : l onglet du Mitarbeiter que le titre nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)",
+    "ankerVorschlag": [
      "mitarbeiter-schicht-bestaetigen"
     ]
    }
@@ -1571,6 +1768,16 @@
     "familie": "be/mitarbeiter-1.mjs",
     "anker": [
      "mitarbeiter-schicht-bestaetigen"
+    ],
+    "schritte": [
+     {
+      "klick": "mitarbeiter-schicht-bestaetigen"
+     }
+    ],
+    "schirm": "ma:plan",
+    "quelle": "la fonction que le geste declare dans deckt : BE|mitarbeiter|mitarbeiter-schicht-bestaetigen ; ecran : l onglet du Mitarbeiter que le titre nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)",
+    "ankerVorschlag": [
+     "mitarbeiter-schicht-bestaetigen"
     ]
    }
   },
@@ -1655,6 +1862,16 @@
    "rezept": {
     "familie": "be/mitarbeiter-1.mjs",
     "anker": [
+     "mitarbeiter-schicht-bestaetigen"
+    ],
+    "schritte": [
+     {
+      "klick": "mitarbeiter-schicht-bestaetigen"
+     }
+    ],
+    "schirm": "ma:plan",
+    "quelle": "la fonction que le geste declare dans deckt : BE|mitarbeiter|mitarbeiter-schicht-bestaetigen ; ecran : l onglet du Mitarbeiter que le titre nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)",
+    "ankerVorschlag": [
      "mitarbeiter-schicht-bestaetigen"
     ]
    }
@@ -1741,6 +1958,16 @@
     "familie": "be/mitarbeiter-1.mjs",
     "anker": [
      "mitarbeiter-schicht-bestaetigen"
+    ],
+    "schritte": [
+     {
+      "klick": "mitarbeiter-schicht-bestaetigen"
+     }
+    ],
+    "schirm": "ma:plan",
+    "quelle": "la fonction que le geste declare dans deckt : BE|mitarbeiter|mitarbeiter-schicht-bestaetigen ; ecran : l onglet du Mitarbeiter que le titre nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)",
+    "ankerVorschlag": [
+     "mitarbeiter-schicht-bestaetigen"
     ]
    }
   },
@@ -1784,7 +2011,19 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "M12 signale un problème sur sa Fahrgemeinschaft"
+   "text": "M12 signale un problème sur sa Fahrgemeinschaft",
+   "rezept": {
+    "schritte": [
+     {
+      "klick": "mitarbeiter-problem-melden"
+     }
+    ],
+    "schirm": "ma:plan",
+    "quelle": "fiche BE|mitarbeiter|mitarbeiter-problem-melden de src/diagnose/seiten-abdeckung.json ; ecran : l onglet du Mitarbeiter que le titre nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)",
+    "ankerVorschlag": [
+     "mitarbeiter-problem-melden"
+    ]
+   }
   },
   {
    "quelle": "v3",
@@ -1867,6 +2106,16 @@
    "rezept": {
     "familie": "be/mitarbeiter-1.mjs",
     "anker": [
+     "mitarbeiter-schicht-bestaetigen"
+    ],
+    "schritte": [
+     {
+      "klick": "mitarbeiter-schicht-bestaetigen"
+     }
+    ],
+    "schirm": "ma:plan",
+    "quelle": "la fonction que le geste declare dans deckt : BE|mitarbeiter|mitarbeiter-schicht-bestaetigen ; ecran : l onglet du Mitarbeiter que le titre nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)",
+    "ankerVorschlag": [
      "mitarbeiter-schicht-bestaetigen"
     ]
    }
@@ -1953,6 +2202,16 @@
     "familie": "be/mitarbeiter-1.mjs",
     "anker": [
      "mitarbeiter-schicht-bestaetigen"
+    ],
+    "schritte": [
+     {
+      "klick": "mitarbeiter-schicht-bestaetigen"
+     }
+    ],
+    "schirm": "ma:plan",
+    "quelle": "la fonction que le geste declare dans deckt : BE|mitarbeiter|mitarbeiter-schicht-bestaetigen ; ecran : l onglet du Mitarbeiter que le titre nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)",
+    "ankerVorschlag": [
+     "mitarbeiter-schicht-bestaetigen"
     ]
    }
   },
@@ -2037,6 +2296,16 @@
    "rezept": {
     "familie": "be/mitarbeiter-1.mjs",
     "anker": [
+     "mitarbeiter-schicht-bestaetigen"
+    ],
+    "schritte": [
+     {
+      "klick": "mitarbeiter-schicht-bestaetigen"
+     }
+    ],
+    "schirm": "ma:plan",
+    "quelle": "la fonction que le geste declare dans deckt : BE|mitarbeiter|mitarbeiter-schicht-bestaetigen ; ecran : l onglet du Mitarbeiter que le titre nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)",
+    "ankerVorschlag": [
      "mitarbeiter-schicht-bestaetigen"
     ]
    }
@@ -2123,6 +2392,16 @@
     "familie": "be/mitarbeiter-1.mjs",
     "anker": [
      "mitarbeiter-schicht-bestaetigen"
+    ],
+    "schritte": [
+     {
+      "klick": "mitarbeiter-schicht-bestaetigen"
+     }
+    ],
+    "schirm": "ma:plan",
+    "quelle": "la fonction que le geste declare dans deckt : BE|mitarbeiter|mitarbeiter-schicht-bestaetigen ; ecran : l onglet du Mitarbeiter que le titre nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)",
+    "ankerVorschlag": [
+     "mitarbeiter-schicht-bestaetigen"
     ]
    }
   },
@@ -2207,6 +2486,16 @@
    "rezept": {
     "familie": "be/mitarbeiter-1.mjs",
     "anker": [
+     "mitarbeiter-schicht-bestaetigen"
+    ],
+    "schritte": [
+     {
+      "klick": "mitarbeiter-schicht-bestaetigen"
+     }
+    ],
+    "schirm": "ma:plan",
+    "quelle": "la fonction que le geste declare dans deckt : BE|mitarbeiter|mitarbeiter-schicht-bestaetigen ; ecran : l onglet du Mitarbeiter que le titre nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)",
+    "ankerVorschlag": [
      "mitarbeiter-schicht-bestaetigen"
     ]
    }
@@ -2293,6 +2582,16 @@
     "familie": "be/mitarbeiter-1.mjs",
     "anker": [
      "mitarbeiter-schicht-bestaetigen"
+    ],
+    "schritte": [
+     {
+      "klick": "mitarbeiter-schicht-bestaetigen"
+     }
+    ],
+    "schirm": "ma:plan",
+    "quelle": "la fonction que le geste declare dans deckt : BE|mitarbeiter|mitarbeiter-schicht-bestaetigen ; ecran : l onglet du Mitarbeiter que le titre nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)",
+    "ankerVorschlag": [
+     "mitarbeiter-schicht-bestaetigen"
     ]
    }
   },
@@ -2378,6 +2677,16 @@
     "familie": "be/mitarbeiter-1.mjs",
     "anker": [
      "mitarbeiter-schicht-bestaetigen"
+    ],
+    "schritte": [
+     {
+      "klick": "mitarbeiter-schicht-bestaetigen"
+     }
+    ],
+    "schirm": "ma:plan",
+    "quelle": "la fonction que le geste declare dans deckt : BE|mitarbeiter|mitarbeiter-schicht-bestaetigen ; ecran : l onglet du Mitarbeiter que le titre nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)",
+    "ankerVorschlag": [
+     "mitarbeiter-schicht-bestaetigen"
     ]
    }
   },
@@ -2417,7 +2726,7 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "heute",
+     "schirm": "ma:heute",
      "anker": "mitarbeiter-anwesenheit",
      "zustand": "unterwegs"
     },
@@ -2438,7 +2747,16 @@
    ],
    "kette": "T1",
    "glied": 3,
-   "text": "M01 meldet « unterwegs » (B01 06:00-18:00)"
+   "text": "M01 meldet « unterwegs » (B01 06:00-18:00)",
+   "rezept": {
+    "schritte": [
+     {
+      "klick": "mitarbeiter-anwesenheit"
+     }
+    ],
+    "schirm": "ma:plan",
+    "quelle": "la fonction que le geste declare dans deckt : BE|mitarbeiter|mitarbeiter-anwesenheit ; ecran : l onglet du Mitarbeiter que le titre nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)"
+   }
   },
   {
    "quelle": "v3",
@@ -2476,7 +2794,7 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "heute",
+     "schirm": "ma:heute",
      "anker": "mitarbeiter-anwesenheit",
      "zustand": "unterwegs"
     },
@@ -2497,7 +2815,16 @@
    ],
    "kette": "T1",
    "glied": 3,
-   "text": "M02 meldet « unterwegs » (B05 06:00-16:00)"
+   "text": "M02 meldet « unterwegs » (B05 06:00-16:00)",
+   "rezept": {
+    "schritte": [
+     {
+      "klick": "mitarbeiter-anwesenheit"
+     }
+    ],
+    "schirm": "ma:plan",
+    "quelle": "la fonction que le geste declare dans deckt : BE|mitarbeiter|mitarbeiter-anwesenheit ; ecran : l onglet du Mitarbeiter que le titre nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)"
+   }
   },
   {
    "quelle": "v3",
@@ -2535,7 +2862,7 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "heute",
+     "schirm": "ma:heute",
      "anker": "mitarbeiter-anwesenheit",
      "zustand": "unterwegs"
     },
@@ -2556,7 +2883,16 @@
    ],
    "kette": "T1",
    "glied": 3,
-   "text": "M03 meldet « unterwegs » (B01 06:00-18:00)"
+   "text": "M03 meldet « unterwegs » (B01 06:00-18:00)",
+   "rezept": {
+    "schritte": [
+     {
+      "klick": "mitarbeiter-anwesenheit"
+     }
+    ],
+    "schirm": "ma:plan",
+    "quelle": "la fonction que le geste declare dans deckt : BE|mitarbeiter|mitarbeiter-anwesenheit ; ecran : l onglet du Mitarbeiter que le titre nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)"
+   }
   },
   {
    "quelle": "v3",
@@ -2594,7 +2930,7 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "heute",
+     "schirm": "ma:heute",
      "anker": "mitarbeiter-anwesenheit",
      "zustand": "unterwegs"
     },
@@ -2615,7 +2951,16 @@
    ],
    "kette": "T1",
    "glied": 3,
-   "text": "M04 meldet « unterwegs » (B07 06:00-18:44)"
+   "text": "M04 meldet « unterwegs » (B07 06:00-18:44)",
+   "rezept": {
+    "schritte": [
+     {
+      "klick": "mitarbeiter-anwesenheit"
+     }
+    ],
+    "schirm": "ma:plan",
+    "quelle": "la fonction que le geste declare dans deckt : BE|mitarbeiter|mitarbeiter-anwesenheit ; ecran : l onglet du Mitarbeiter que le titre nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)"
+   }
   },
   {
    "quelle": "v3",
@@ -2653,7 +2998,7 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "heute",
+     "schirm": "ma:heute",
      "anker": "mitarbeiter-anwesenheit",
      "zustand": "unterwegs"
     },
@@ -2674,7 +3019,16 @@
    ],
    "kette": "T1",
    "glied": 3,
-   "text": "M05 meldet « unterwegs » (B01 06:00-18:00)"
+   "text": "M05 meldet « unterwegs » (B01 06:00-18:00)",
+   "rezept": {
+    "schritte": [
+     {
+      "klick": "mitarbeiter-anwesenheit"
+     }
+    ],
+    "schirm": "ma:plan",
+    "quelle": "la fonction que le geste declare dans deckt : BE|mitarbeiter|mitarbeiter-anwesenheit ; ecran : l onglet du Mitarbeiter que le titre nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)"
+   }
   },
   {
    "quelle": "v3",
@@ -2737,7 +3091,14 @@
     "familie": "be/mitarbeiter-2.mjs",
     "anker": [
      "mitarbeiter-krank"
-    ]
+    ],
+    "schritte": [
+     {
+      "klick": "mitarbeiter-krank"
+     }
+    ],
+    "schirm": "ma:antr",
+    "quelle": "la fonction que le geste declare dans deckt : BE|mitarbeiter|mitarbeiter-krank ; ecran : l onglet du Mitarbeiter que le titre nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)"
    }
   },
   {
@@ -2776,7 +3137,7 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "heute",
+     "schirm": "ma:heute",
      "anker": "mitarbeiter-anwesenheit",
      "zustand": "unterwegs"
     },
@@ -2797,7 +3158,16 @@
    ],
    "kette": "T1",
    "glied": 3,
-   "text": "M07 meldet « unterwegs » (B07 06:00-17:44)"
+   "text": "M07 meldet « unterwegs » (B07 06:00-17:44)",
+   "rezept": {
+    "schritte": [
+     {
+      "klick": "mitarbeiter-anwesenheit"
+     }
+    ],
+    "schirm": "ma:plan",
+    "quelle": "la fonction que le geste declare dans deckt : BE|mitarbeiter|mitarbeiter-anwesenheit ; ecran : l onglet du Mitarbeiter que le titre nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)"
+   }
   },
   {
    "quelle": "v3",
@@ -2835,7 +3205,7 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "heute",
+     "schirm": "ma:heute",
      "anker": "mitarbeiter-anwesenheit",
      "zustand": "unterwegs"
     },
@@ -2856,7 +3226,16 @@
    ],
    "kette": "T1",
    "glied": 3,
-   "text": "M08 meldet « unterwegs » (B03 06:00-16:00)"
+   "text": "M08 meldet « unterwegs » (B03 06:00-16:00)",
+   "rezept": {
+    "schritte": [
+     {
+      "klick": "mitarbeiter-anwesenheit"
+     }
+    ],
+    "schirm": "ma:plan",
+    "quelle": "la fonction que le geste declare dans deckt : BE|mitarbeiter|mitarbeiter-anwesenheit ; ecran : l onglet du Mitarbeiter que le titre nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)"
+   }
   },
   {
    "quelle": "v3",
@@ -2894,7 +3273,7 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "heute",
+     "schirm": "ma:heute",
      "anker": "mitarbeiter-anwesenheit",
      "zustand": "unterwegs"
     },
@@ -2915,7 +3294,16 @@
    ],
    "kette": "T1",
    "glied": 3,
-   "text": "M09 meldet « unterwegs » (B04 06:00-17:48)"
+   "text": "M09 meldet « unterwegs » (B04 06:00-17:48)",
+   "rezept": {
+    "schritte": [
+     {
+      "klick": "mitarbeiter-anwesenheit"
+     }
+    ],
+    "schirm": "ma:plan",
+    "quelle": "la fonction que le geste declare dans deckt : BE|mitarbeiter|mitarbeiter-anwesenheit ; ecran : l onglet du Mitarbeiter que le titre nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)"
+   }
   },
   {
    "quelle": "v3",
@@ -2953,7 +3341,7 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "heute",
+     "schirm": "ma:heute",
      "anker": "mitarbeiter-anwesenheit",
      "zustand": "unterwegs"
     },
@@ -2974,7 +3362,16 @@
    ],
    "kette": "T1",
    "glied": 3,
-   "text": "M10 meldet « unterwegs » (B02 06:00-18:20)"
+   "text": "M10 meldet « unterwegs » (B02 06:00-18:20)",
+   "rezept": {
+    "schritte": [
+     {
+      "klick": "mitarbeiter-anwesenheit"
+     }
+    ],
+    "schirm": "ma:plan",
+    "quelle": "la fonction que le geste declare dans deckt : BE|mitarbeiter|mitarbeiter-anwesenheit ; ecran : l onglet du Mitarbeiter que le titre nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)"
+   }
   },
   {
    "quelle": "v3",
@@ -3012,7 +3409,7 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "heute",
+     "schirm": "ma:heute",
      "anker": "mitarbeiter-anwesenheit",
      "zustand": "unterwegs"
     },
@@ -3033,7 +3430,16 @@
    ],
    "kette": "T1",
    "glied": 3,
-   "text": "M11 meldet « unterwegs » (B03 06:00-18:00)"
+   "text": "M11 meldet « unterwegs » (B03 06:00-18:00)",
+   "rezept": {
+    "schritte": [
+     {
+      "klick": "mitarbeiter-anwesenheit"
+     }
+    ],
+    "schirm": "ma:plan",
+    "quelle": "la fonction que le geste declare dans deckt : BE|mitarbeiter|mitarbeiter-anwesenheit ; ecran : l onglet du Mitarbeiter que le titre nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)"
+   }
   },
   {
    "quelle": "v3",
@@ -3071,7 +3477,7 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "heute",
+     "schirm": "ma:heute",
      "anker": "mitarbeiter-anwesenheit",
      "zustand": "unterwegs"
     },
@@ -3092,7 +3498,16 @@
    ],
    "kette": "T1",
    "glied": 3,
-   "text": "M12 meldet « unterwegs » (B04 06:00-17:55)"
+   "text": "M12 meldet « unterwegs » (B04 06:00-17:55)",
+   "rezept": {
+    "schritte": [
+     {
+      "klick": "mitarbeiter-anwesenheit"
+     }
+    ],
+    "schirm": "ma:plan",
+    "quelle": "la fonction que le geste declare dans deckt : BE|mitarbeiter|mitarbeiter-anwesenheit ; ecran : l onglet du Mitarbeiter que le titre nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)"
+   }
   },
   {
    "quelle": "v3",
@@ -3130,7 +3545,7 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "heute",
+     "schirm": "ma:heute",
      "anker": "mitarbeiter-anwesenheit",
      "zustand": "unterwegs"
     },
@@ -3151,7 +3566,16 @@
    ],
    "kette": "T1",
    "glied": 3,
-   "text": "M13 meldet « unterwegs » (B04 06:00-18:00)"
+   "text": "M13 meldet « unterwegs » (B04 06:00-18:00)",
+   "rezept": {
+    "schritte": [
+     {
+      "klick": "mitarbeiter-anwesenheit"
+     }
+    ],
+    "schirm": "ma:plan",
+    "quelle": "la fonction que le geste declare dans deckt : BE|mitarbeiter|mitarbeiter-anwesenheit ; ecran : l onglet du Mitarbeiter que le titre nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)"
+   }
   },
   {
    "quelle": "v3",
@@ -3189,7 +3613,7 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "heute",
+     "schirm": "ma:heute",
      "anker": "mitarbeiter-anwesenheit",
      "zustand": "unterwegs"
     },
@@ -3210,7 +3634,16 @@
    ],
    "kette": "T1",
    "glied": 3,
-   "text": "M14 meldet « unterwegs » (B06 06:00-19:00)"
+   "text": "M14 meldet « unterwegs » (B06 06:00-19:00)",
+   "rezept": {
+    "schritte": [
+     {
+      "klick": "mitarbeiter-anwesenheit"
+     }
+    ],
+    "schirm": "ma:plan",
+    "quelle": "la fonction que le geste declare dans deckt : BE|mitarbeiter|mitarbeiter-anwesenheit ; ecran : l onglet du Mitarbeiter que le titre nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)"
+   }
   },
   {
    "quelle": "v3",
@@ -3272,7 +3705,14 @@
     "familie": "be/mitarbeiter-2.mjs",
     "anker": [
      "mitarbeiter-urlaub"
-    ]
+    ],
+    "schritte": [
+     {
+      "klick": "mitarbeiter-urlaub"
+     }
+    ],
+    "schirm": "ma:antr",
+    "quelle": "la fonction que le geste declare dans deckt : BE|mitarbeiter|mitarbeiter-urlaub ; ecran : l onglet du Mitarbeiter que le titre nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)"
    }
   },
   {
@@ -3311,7 +3751,7 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "heute",
+     "schirm": "ma:heute",
      "anker": "mitarbeiter-anwesenheit",
      "zustand": "vor Ort"
     },
@@ -3332,7 +3772,16 @@
    ],
    "kette": "T1",
    "glied": 3,
-   "text": "M01 meldet « vor Ort » (B01 06:00-18:00)"
+   "text": "M01 meldet « vor Ort » (B01 06:00-18:00)",
+   "rezept": {
+    "schritte": [
+     {
+      "klick": "mitarbeiter-anwesenheit"
+     }
+    ],
+    "schirm": "ma:plan",
+    "quelle": "la fonction que le geste declare dans deckt : BE|mitarbeiter|mitarbeiter-anwesenheit ; ecran : l onglet du Mitarbeiter que le titre nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)"
+   }
   },
   {
    "quelle": "v3",
@@ -3370,7 +3819,7 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "heute",
+     "schirm": "ma:heute",
      "anker": "mitarbeiter-anwesenheit",
      "zustand": "vor Ort"
     },
@@ -3391,7 +3840,16 @@
    ],
    "kette": "T1",
    "glied": 3,
-   "text": "M02 meldet « vor Ort » (B05 06:00-16:00)"
+   "text": "M02 meldet « vor Ort » (B05 06:00-16:00)",
+   "rezept": {
+    "schritte": [
+     {
+      "klick": "mitarbeiter-anwesenheit"
+     }
+    ],
+    "schirm": "ma:plan",
+    "quelle": "la fonction que le geste declare dans deckt : BE|mitarbeiter|mitarbeiter-anwesenheit ; ecran : l onglet du Mitarbeiter que le titre nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)"
+   }
   },
   {
    "quelle": "v3",
@@ -3429,7 +3887,7 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "heute",
+     "schirm": "ma:heute",
      "anker": "mitarbeiter-anwesenheit",
      "zustand": "vor Ort"
     },
@@ -3450,7 +3908,16 @@
    ],
    "kette": "T1",
    "glied": 3,
-   "text": "M03 meldet « vor Ort » (B01 06:00-18:00)"
+   "text": "M03 meldet « vor Ort » (B01 06:00-18:00)",
+   "rezept": {
+    "schritte": [
+     {
+      "klick": "mitarbeiter-anwesenheit"
+     }
+    ],
+    "schirm": "ma:plan",
+    "quelle": "la fonction que le geste declare dans deckt : BE|mitarbeiter|mitarbeiter-anwesenheit ; ecran : l onglet du Mitarbeiter que le titre nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)"
+   }
   },
   {
    "quelle": "v3",
@@ -3488,7 +3955,7 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "heute",
+     "schirm": "ma:heute",
      "anker": "mitarbeiter-anwesenheit",
      "zustand": "vor Ort"
     },
@@ -3509,7 +3976,16 @@
    ],
    "kette": "T1",
    "glied": 3,
-   "text": "M04 meldet « vor Ort » (B07 06:00-18:44)"
+   "text": "M04 meldet « vor Ort » (B07 06:00-18:44)",
+   "rezept": {
+    "schritte": [
+     {
+      "klick": "mitarbeiter-anwesenheit"
+     }
+    ],
+    "schirm": "ma:plan",
+    "quelle": "la fonction que le geste declare dans deckt : BE|mitarbeiter|mitarbeiter-anwesenheit ; ecran : l onglet du Mitarbeiter que le titre nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)"
+   }
   },
   {
    "quelle": "v3",
@@ -3547,7 +4023,7 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "heute",
+     "schirm": "ma:heute",
      "anker": "mitarbeiter-anwesenheit",
      "zustand": "vor Ort"
     },
@@ -3568,7 +4044,16 @@
    ],
    "kette": "T1",
    "glied": 3,
-   "text": "M05 meldet « vor Ort » (B01 06:00-18:00)"
+   "text": "M05 meldet « vor Ort » (B01 06:00-18:00)",
+   "rezept": {
+    "schritte": [
+     {
+      "klick": "mitarbeiter-anwesenheit"
+     }
+    ],
+    "schirm": "ma:plan",
+    "quelle": "la fonction que le geste declare dans deckt : BE|mitarbeiter|mitarbeiter-anwesenheit ; ecran : l onglet du Mitarbeiter que le titre nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)"
+   }
   },
   {
    "quelle": "v3",
@@ -3606,7 +4091,7 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "heute",
+     "schirm": "ma:heute",
      "anker": "mitarbeiter-anwesenheit",
      "zustand": "vor Ort"
     },
@@ -3627,7 +4112,16 @@
    ],
    "kette": "T1",
    "glied": 3,
-   "text": "M07 meldet « vor Ort » (B07 06:00-17:44)"
+   "text": "M07 meldet « vor Ort » (B07 06:00-17:44)",
+   "rezept": {
+    "schritte": [
+     {
+      "klick": "mitarbeiter-anwesenheit"
+     }
+    ],
+    "schirm": "ma:plan",
+    "quelle": "la fonction que le geste declare dans deckt : BE|mitarbeiter|mitarbeiter-anwesenheit ; ecran : l onglet du Mitarbeiter que le titre nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)"
+   }
   },
   {
    "quelle": "v3",
@@ -3665,7 +4159,7 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "heute",
+     "schirm": "ma:heute",
      "anker": "mitarbeiter-anwesenheit",
      "zustand": "vor Ort"
     },
@@ -3686,7 +4180,16 @@
    ],
    "kette": "T1",
    "glied": 3,
-   "text": "M08 meldet « vor Ort » (B03 06:00-16:00)"
+   "text": "M08 meldet « vor Ort » (B03 06:00-16:00)",
+   "rezept": {
+    "schritte": [
+     {
+      "klick": "mitarbeiter-anwesenheit"
+     }
+    ],
+    "schirm": "ma:plan",
+    "quelle": "la fonction que le geste declare dans deckt : BE|mitarbeiter|mitarbeiter-anwesenheit ; ecran : l onglet du Mitarbeiter que le titre nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)"
+   }
   },
   {
    "quelle": "v3",
@@ -3724,7 +4227,7 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "heute",
+     "schirm": "ma:heute",
      "anker": "mitarbeiter-anwesenheit",
      "zustand": "vor Ort"
     },
@@ -3745,7 +4248,16 @@
    ],
    "kette": "T1",
    "glied": 3,
-   "text": "M09 meldet « vor Ort » (B04 06:00-17:48)"
+   "text": "M09 meldet « vor Ort » (B04 06:00-17:48)",
+   "rezept": {
+    "schritte": [
+     {
+      "klick": "mitarbeiter-anwesenheit"
+     }
+    ],
+    "schirm": "ma:plan",
+    "quelle": "la fonction que le geste declare dans deckt : BE|mitarbeiter|mitarbeiter-anwesenheit ; ecran : l onglet du Mitarbeiter que le titre nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)"
+   }
   },
   {
    "quelle": "v3",
@@ -3783,7 +4295,7 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "heute",
+     "schirm": "ma:heute",
      "anker": "mitarbeiter-anwesenheit",
      "zustand": "vor Ort"
     },
@@ -3804,7 +4316,16 @@
    ],
    "kette": "T1",
    "glied": 3,
-   "text": "M10 meldet « vor Ort » (B02 06:00-18:20)"
+   "text": "M10 meldet « vor Ort » (B02 06:00-18:20)",
+   "rezept": {
+    "schritte": [
+     {
+      "klick": "mitarbeiter-anwesenheit"
+     }
+    ],
+    "schirm": "ma:plan",
+    "quelle": "la fonction que le geste declare dans deckt : BE|mitarbeiter|mitarbeiter-anwesenheit ; ecran : l onglet du Mitarbeiter que le titre nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)"
+   }
   },
   {
    "quelle": "v3",
@@ -3842,7 +4363,7 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "heute",
+     "schirm": "ma:heute",
      "anker": "mitarbeiter-anwesenheit",
      "zustand": "vor Ort"
     },
@@ -3863,7 +4384,16 @@
    ],
    "kette": "T1",
    "glied": 3,
-   "text": "M11 meldet « vor Ort » (B03 06:00-18:00)"
+   "text": "M11 meldet « vor Ort » (B03 06:00-18:00)",
+   "rezept": {
+    "schritte": [
+     {
+      "klick": "mitarbeiter-anwesenheit"
+     }
+    ],
+    "schirm": "ma:plan",
+    "quelle": "la fonction que le geste declare dans deckt : BE|mitarbeiter|mitarbeiter-anwesenheit ; ecran : l onglet du Mitarbeiter que le titre nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)"
+   }
   },
   {
    "quelle": "v3",
@@ -3901,7 +4431,7 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "heute",
+     "schirm": "ma:heute",
      "anker": "mitarbeiter-anwesenheit",
      "zustand": "vor Ort"
     },
@@ -3922,7 +4452,16 @@
    ],
    "kette": "T1",
    "glied": 3,
-   "text": "M12 meldet « vor Ort » (B04 06:00-17:55)"
+   "text": "M12 meldet « vor Ort » (B04 06:00-17:55)",
+   "rezept": {
+    "schritte": [
+     {
+      "klick": "mitarbeiter-anwesenheit"
+     }
+    ],
+    "schirm": "ma:plan",
+    "quelle": "la fonction que le geste declare dans deckt : BE|mitarbeiter|mitarbeiter-anwesenheit ; ecran : l onglet du Mitarbeiter que le titre nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)"
+   }
   },
   {
    "quelle": "v3",
@@ -3960,7 +4499,7 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "heute",
+     "schirm": "ma:heute",
      "anker": "mitarbeiter-anwesenheit",
      "zustand": "vor Ort"
     },
@@ -3981,7 +4520,16 @@
    ],
    "kette": "T1",
    "glied": 3,
-   "text": "M13 meldet « vor Ort » (B04 06:00-18:00)"
+   "text": "M13 meldet « vor Ort » (B04 06:00-18:00)",
+   "rezept": {
+    "schritte": [
+     {
+      "klick": "mitarbeiter-anwesenheit"
+     }
+    ],
+    "schirm": "ma:plan",
+    "quelle": "la fonction que le geste declare dans deckt : BE|mitarbeiter|mitarbeiter-anwesenheit ; ecran : l onglet du Mitarbeiter que le titre nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)"
+   }
   },
   {
    "quelle": "v3",
@@ -4019,7 +4567,7 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "heute",
+     "schirm": "ma:heute",
      "anker": "mitarbeiter-anwesenheit",
      "zustand": "vor Ort"
     },
@@ -4040,7 +4588,16 @@
    ],
    "kette": "T1",
    "glied": 3,
-   "text": "M14 meldet « vor Ort » (B06 06:00-19:00)"
+   "text": "M14 meldet « vor Ort » (B06 06:00-19:00)",
+   "rezept": {
+    "schritte": [
+     {
+      "klick": "mitarbeiter-anwesenheit"
+     }
+    ],
+    "schirm": "ma:plan",
+    "quelle": "la fonction que le geste declare dans deckt : BE|mitarbeiter|mitarbeiter-anwesenheit ; ecran : l onglet du Mitarbeiter que le titre nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)"
+   }
   },
   {
    "quelle": "v3",
@@ -4089,7 +4646,7 @@
     },
     {
      "profil": "mitarbeiter",
-     "schirm": "heute",
+     "schirm": "ma:heute",
      "anker": "mitarbeiter-kraftstoff-anfrage"
     }
    ],
@@ -4111,6 +4668,16 @@
    "rezept": {
     "familie": "be/mitarbeiter-2.mjs",
     "anker": [
+     "mitarbeiter-kraftstoff-anfrage"
+    ],
+    "schritte": [
+     {
+      "klick": "mitarbeiter-kraftstoff-anfrage"
+     }
+    ],
+    "schirm": "ma:antr",
+    "quelle": "la fonction que le geste declare dans deckt : BE|mitarbeiter|mitarbeiter-kraftstoff-anfrage ; ecran : l onglet du Mitarbeiter que le titre nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)",
+    "ankerVorschlag": [
      "mitarbeiter-kraftstoff-anfrage"
     ]
    }
@@ -4162,7 +4729,7 @@
     },
     {
      "profil": "mitarbeiter",
-     "schirm": "heute",
+     "schirm": "ma:heute",
      "anker": "mitarbeiter-kraftstoff-anfrage"
     }
    ],
@@ -4184,6 +4751,16 @@
    "rezept": {
     "familie": "be/mitarbeiter-2.mjs",
     "anker": [
+     "mitarbeiter-kraftstoff-anfrage"
+    ],
+    "schritte": [
+     {
+      "klick": "mitarbeiter-kraftstoff-anfrage"
+     }
+    ],
+    "schirm": "ma:antr",
+    "quelle": "la fonction que le geste declare dans deckt : BE|mitarbeiter|mitarbeiter-kraftstoff-anfrage ; ecran : l onglet du Mitarbeiter que le titre nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)",
+    "ankerVorschlag": [
      "mitarbeiter-kraftstoff-anfrage"
     ]
    }
@@ -4235,7 +4812,7 @@
     },
     {
      "profil": "mitarbeiter",
-     "schirm": "heute",
+     "schirm": "ma:heute",
      "anker": "mitarbeiter-kraftstoff-anfrage"
     }
    ],
@@ -4257,6 +4834,16 @@
    "rezept": {
     "familie": "be/mitarbeiter-2.mjs",
     "anker": [
+     "mitarbeiter-kraftstoff-anfrage"
+    ],
+    "schritte": [
+     {
+      "klick": "mitarbeiter-kraftstoff-anfrage"
+     }
+    ],
+    "schirm": "ma:antr",
+    "quelle": "la fonction que le geste declare dans deckt : BE|mitarbeiter|mitarbeiter-kraftstoff-anfrage ; ecran : l onglet du Mitarbeiter que le titre nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)",
+    "ankerVorschlag": [
      "mitarbeiter-kraftstoff-anfrage"
     ]
    }
@@ -4326,7 +4913,14 @@
     "familie": "be/mitarbeiter-3.mjs",
     "anker": [
      "mitarbeiter-vorschuss"
-    ]
+    ],
+    "schritte": [
+     {
+      "klick": "mitarbeiter-vorschuss"
+     }
+    ],
+    "schirm": "ma:antr",
+    "quelle": "la fonction que le geste declare dans deckt : BE|mitarbeiter|mitarbeiter-vorschuss ; ecran : l onglet du Mitarbeiter que le titre nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)"
    }
   },
   {
@@ -4376,7 +4970,8 @@
     {
      "profil": "mitarbeiter",
      "schirm": "material",
-     "anker": "mitarbeiter-material-uebergabe"
+     "anker": "mitarbeiter-material-uebergabe",
+     "konto": "p-vt2609-m08"
     },
     {
      "profil": "einsatzleiter",
@@ -4401,6 +4996,16 @@
    "rezept": {
     "familie": "be/material-1.mjs",
     "anker": [
+     "material-rueckgabe-radar"
+    ],
+    "schritte": [
+     {
+      "klick": "material-rueckgabe-radar"
+     }
+    ],
+    "schirm": "matverfolgung",
+    "quelle": "l ancre que le geste portait deja dans rezept.anker ; ecran : la vue que deckt nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)",
+    "ankerVorschlag": [
      "material-rueckgabe-radar"
     ]
    }
@@ -4434,7 +5039,7 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "chat",
+     "schirm": "ma:chat",
      "anker": "mitarbeiter-chat-schicht"
     }
    ],
@@ -4453,6 +5058,16 @@
    "rezept": {
     "familie": "be/mitarbeiter-2.mjs",
     "anker": [
+     "mitarbeiter-chat-schicht"
+    ],
+    "schritte": [
+     {
+      "klick": "mitarbeiter-chat-schicht"
+     }
+    ],
+    "schirm": "ma:chat",
+    "quelle": "l ancre que le geste portait deja dans rezept.anker ; ecran : l ecran que l acteur lit dans ce geste (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)",
+    "ankerVorschlag": [
      "mitarbeiter-chat-schicht"
     ]
    }
@@ -4513,7 +5128,14 @@
     "familie": "be/mitarbeiter-3.mjs",
     "anker": [
      "mitarbeiter-tausch"
-    ]
+    ],
+    "schritte": [
+     {
+      "klick": "mitarbeiter-tausch"
+     }
+    ],
+    "schirm": "ma:antr",
+    "quelle": "l ancre que le geste portait deja dans rezept.anker ; ecran : l ecran que l acteur lit dans ce geste (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)"
    }
   },
   {
@@ -4563,7 +5185,8 @@
     {
      "profil": "mitarbeiter",
      "schirm": "material",
-     "anker": "mitarbeiter-material-uebergabe"
+     "anker": "mitarbeiter-material-uebergabe",
+     "konto": "p-vt2609-m12"
     },
     {
      "profil": "einsatzleiter",
@@ -4588,6 +5211,16 @@
    "rezept": {
     "familie": "be/material-1.mjs",
     "anker": [
+     "material-rueckgabe-radar"
+    ],
+    "schritte": [
+     {
+      "klick": "material-rueckgabe-radar"
+     }
+    ],
+    "schirm": "matverfolgung",
+    "quelle": "l ancre que le geste portait deja dans rezept.anker ; ecran : la vue que deckt nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)",
+    "ankerVorschlag": [
      "material-rueckgabe-radar"
     ]
    }
@@ -4639,7 +5272,8 @@
     {
      "profil": "mitarbeiter",
      "schirm": "material",
-     "anker": "mitarbeiter-material-uebergabe"
+     "anker": "mitarbeiter-material-uebergabe",
+     "konto": "p-vt2609-m04"
     },
     {
      "profil": "einsatzleiter",
@@ -4664,6 +5298,16 @@
    "rezept": {
     "familie": "be/material-1.mjs",
     "anker": [
+     "material-rueckgabe-radar"
+    ],
+    "schritte": [
+     {
+      "klick": "material-rueckgabe-radar"
+     }
+    ],
+    "schirm": "matverfolgung",
+    "quelle": "l ancre que le geste portait deja dans rezept.anker ; ecran : la vue que deckt nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)",
+    "ankerVorschlag": [
      "material-rueckgabe-radar"
     ]
    }
@@ -4697,7 +5341,7 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "chat",
+     "schirm": "ma:chat",
      "anker": "mitarbeiter-chat-schicht"
     }
    ],
@@ -4718,6 +5362,16 @@
    "rezept": {
     "familie": "be/mitarbeiter-2.mjs",
     "anker": [
+     "mitarbeiter-chat-schicht"
+    ],
+    "schritte": [
+     {
+      "klick": "mitarbeiter-chat-schicht"
+     }
+    ],
+    "schirm": "ma:chat",
+    "quelle": "l ancre que le geste portait deja dans rezept.anker ; ecran : l ecran que l acteur lit dans ce geste (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)",
+    "ankerVorschlag": [
      "mitarbeiter-chat-schicht"
     ]
    }
@@ -4752,7 +5406,7 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "chat",
+     "schirm": "ma:chat",
      "anker": "mitarbeiter-chat-schicht"
     }
    ],
@@ -4773,6 +5427,16 @@
    "rezept": {
     "familie": "be/mitarbeiter-2.mjs",
     "anker": [
+     "mitarbeiter-chat-schicht"
+    ],
+    "schritte": [
+     {
+      "klick": "mitarbeiter-chat-schicht"
+     }
+    ],
+    "schirm": "ma:chat",
+    "quelle": "l ancre que le geste portait deja dans rezept.anker ; ecran : l ecran que l acteur lit dans ce geste (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)",
+    "ankerVorschlag": [
      "mitarbeiter-chat-schicht"
     ]
    }
@@ -4812,7 +5476,7 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "chat",
+     "schirm": "ma:chat",
      "anker": "mitarbeiter-chat-schicht"
     }
    ],
@@ -4833,6 +5497,16 @@
    "rezept": {
     "familie": "be/mitarbeiter-2.mjs",
     "anker": [
+     "mitarbeiter-chat-schicht"
+    ],
+    "schritte": [
+     {
+      "klick": "mitarbeiter-chat-schicht"
+     }
+    ],
+    "schirm": "ma:chat",
+    "quelle": "l ancre que le geste portait deja dans rezept.anker ; ecran : l ecran que l acteur lit dans ce geste (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)",
+    "ankerVorschlag": [
      "mitarbeiter-chat-schicht"
     ]
    }
@@ -4871,7 +5545,7 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "chat",
+     "schirm": "ma:chat",
      "anker": "mitarbeiter-chat-schicht"
     }
    ],
@@ -4892,6 +5566,16 @@
    "rezept": {
     "familie": "be/mitarbeiter-2.mjs",
     "anker": [
+     "mitarbeiter-chat-schicht"
+    ],
+    "schritte": [
+     {
+      "klick": "mitarbeiter-chat-schicht"
+     }
+    ],
+    "schirm": "ma:chat",
+    "quelle": "l ancre que le geste portait deja dans rezept.anker ; ecran : l ecran que l acteur lit dans ce geste (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)",
+    "ankerVorschlag": [
      "mitarbeiter-chat-schicht"
     ]
    }
@@ -4939,9 +5623,10 @@
     },
     {
      "profil": "mitarbeiter",
-     "schirm": "heute",
+     "schirm": "ma:heute",
      "anker": "mitarbeiter-kraftstoff-anfrage",
-     "zustand": "freigegeben"
+     "zustand": "freigegeben",
+     "konto": "p-vt2609-m05"
     }
    ],
    "kontrollen": [
@@ -4965,7 +5650,14 @@
     "familie": "be/kraftstoff-1.mjs",
     "anker": [
      "kraftstoff-annehmen"
-    ]
+    ],
+    "schritte": [
+     {
+      "klick": "kraftstoff-annehmen"
+     }
+    ],
+    "schirm": "fuel",
+    "quelle": "la fonction que le geste declare dans deckt : BE|kraftstoff|kraftstoff-annehmen ; ecran : l ecran que l acteur lit dans ce geste (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)"
    }
   },
   {
@@ -5011,9 +5703,10 @@
     },
     {
      "profil": "mitarbeiter",
-     "schirm": "heute",
+     "schirm": "ma:heute",
      "anker": "mitarbeiter-kraftstoff-anfrage",
-     "zustand": "freigegeben"
+     "zustand": "freigegeben",
+     "konto": "p-vt2609-m02"
     }
    ],
    "kontrollen": [
@@ -5037,7 +5730,14 @@
     "familie": "be/kraftstoff-1.mjs",
     "anker": [
      "kraftstoff-annehmen"
-    ]
+    ],
+    "schritte": [
+     {
+      "klick": "kraftstoff-annehmen"
+     }
+    ],
+    "schirm": "fuel",
+    "quelle": "la fonction que le geste declare dans deckt : BE|kraftstoff|kraftstoff-annehmen ; ecran : l ecran que l acteur lit dans ce geste (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)"
    }
   },
   {
@@ -5083,9 +5783,10 @@
     },
     {
      "profil": "mitarbeiter",
-     "schirm": "heute",
+     "schirm": "ma:heute",
      "anker": "mitarbeiter-kraftstoff-anfrage",
-     "zustand": "freigegeben"
+     "zustand": "freigegeben",
+     "konto": "p-vt2609-m07"
     }
    ],
    "kontrollen": [
@@ -5109,7 +5810,14 @@
     "familie": "be/kraftstoff-1.mjs",
     "anker": [
      "kraftstoff-annehmen"
-    ]
+    ],
+    "schritte": [
+     {
+      "klick": "kraftstoff-annehmen"
+     }
+    ],
+    "schirm": "fuel",
+    "quelle": "la fonction que le geste declare dans deckt : BE|kraftstoff|kraftstoff-annehmen ; ecran : l ecran que l acteur lit dans ce geste (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)"
    }
   },
   {
@@ -5142,7 +5850,7 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "chat",
+     "schirm": "ma:chat",
      "anker": "mitarbeiter-chat-schicht"
     }
    ],
@@ -5228,6 +5936,16 @@
     "familie": "be/fuhrpark-4.mjs",
     "anker": [
      "fuhrpark-kfzkosten-erfassen"
+    ],
+    "schritte": [
+     {
+      "klick": "fuhrpark-kfzkosten-erfassen"
+     }
+    ],
+    "schirm": "fzkosten",
+    "quelle": "la fonction que le geste declare dans deckt : BE|fuhrpark|fuhrpark-kfzkosten-erfassen ; ecran : la vue que le titre nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)",
+    "ankerVorschlag": [
+     "fuhrpark-kfzkosten-erfassen"
     ]
    }
   },
@@ -5307,7 +6025,14 @@
    "rezept": {
     "ankerVorschlag": [
      "mitarbeiter-au-upload"
-    ]
+    ],
+    "schritte": [
+     {
+      "klick": "mitarbeiter-krank"
+     }
+    ],
+    "schirm": "ma:antr",
+    "quelle": "inventaire BE|mitarbeiter|mitarbeiter-krank « Anträge › 🤒 Krankmeldung (+ AU-Bescheinigung) » (recette posee par K7)"
    },
    "nach": [
     "2026-11-27|mitarbeiter|abwesenheit-krank|M10#v3"
@@ -5387,6 +6112,16 @@
     "familie": "be/fuhrpark-4.mjs",
     "anker": [
      "fuhrpark-kfzkosten-erfassen"
+    ],
+    "schritte": [
+     {
+      "klick": "fuhrpark-kfzkosten-erfassen"
+     }
+    ],
+    "schirm": "fzkosten",
+    "quelle": "la fonction que le geste declare dans deckt : BE|fuhrpark|fuhrpark-kfzkosten-erfassen ; ecran : la vue que le titre nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)",
+    "ankerVorschlag": [
+     "fuhrpark-kfzkosten-erfassen"
     ]
    }
   },
@@ -5455,6 +6190,16 @@
    "rezept": {
     "familie": "be/fuhrpark-4.mjs",
     "anker": [
+     "fuhrpark-kfzkosten-erfassen"
+    ],
+    "schritte": [
+     {
+      "klick": "fuhrpark-kfzkosten-erfassen"
+     }
+    ],
+    "schirm": "fzkosten",
+    "quelle": "la fonction que le geste declare dans deckt : BE|fuhrpark|fuhrpark-kfzkosten-erfassen ; ecran : la vue que le titre nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)",
+    "ankerVorschlag": [
      "fuhrpark-kfzkosten-erfassen"
     ]
    }
@@ -5525,6 +6270,16 @@
     "familie": "be/fuhrpark-4.mjs",
     "anker": [
      "fuhrpark-kfzkosten-erfassen"
+    ],
+    "schritte": [
+     {
+      "klick": "fuhrpark-kfzkosten-erfassen"
+     }
+    ],
+    "schirm": "fzkosten",
+    "quelle": "la fonction que le geste declare dans deckt : BE|fuhrpark|fuhrpark-kfzkosten-erfassen ; ecran : la vue que le titre nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)",
+    "ankerVorschlag": [
+     "fuhrpark-kfzkosten-erfassen"
     ]
    }
   },
@@ -5594,6 +6349,16 @@
     "familie": "be/fuhrpark-4.mjs",
     "anker": [
      "fuhrpark-kfzkosten-erfassen"
+    ],
+    "schritte": [
+     {
+      "klick": "fuhrpark-kfzkosten-erfassen"
+     }
+    ],
+    "schirm": "fzkosten",
+    "quelle": "la fonction que le geste declare dans deckt : BE|fuhrpark|fuhrpark-kfzkosten-erfassen ; ecran : la vue que le titre nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)",
+    "ankerVorschlag": [
+     "fuhrpark-kfzkosten-erfassen"
     ]
    }
   },
@@ -5662,6 +6427,16 @@
    "rezept": {
     "familie": "be/fuhrpark-4.mjs",
     "anker": [
+     "fuhrpark-kfzkosten-erfassen"
+    ],
+    "schritte": [
+     {
+      "klick": "fuhrpark-kfzkosten-erfassen"
+     }
+    ],
+    "schirm": "fzkosten",
+    "quelle": "la fonction que le geste declare dans deckt : BE|fuhrpark|fuhrpark-kfzkosten-erfassen ; ecran : la vue que le titre nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)",
+    "ankerVorschlag": [
      "fuhrpark-kfzkosten-erfassen"
     ]
    }
@@ -5766,6 +6541,16 @@
     "familie": "be/fuhrpark-4.mjs",
     "anker": [
      "fuhrpark-kfzkosten-erfassen"
+    ],
+    "schritte": [
+     {
+      "klick": "fuhrpark-kfzkosten-erfassen"
+     }
+    ],
+    "schirm": "fzkosten",
+    "quelle": "la fonction que le geste declare dans deckt : BE|fuhrpark|fuhrpark-kfzkosten-erfassen ; ecran : la vue que le titre nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)",
+    "ankerVorschlag": [
+     "fuhrpark-kfzkosten-erfassen"
     ]
    }
   },
@@ -5834,6 +6619,16 @@
    "rezept": {
     "familie": "be/fuhrpark-4.mjs",
     "anker": [
+     "fuhrpark-kfzkosten-erfassen"
+    ],
+    "schritte": [
+     {
+      "klick": "fuhrpark-kfzkosten-erfassen"
+     }
+    ],
+    "schirm": "fzkosten",
+    "quelle": "la fonction que le geste declare dans deckt : BE|fuhrpark|fuhrpark-kfzkosten-erfassen ; ecran : la vue que le titre nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)",
+    "ankerVorschlag": [
      "fuhrpark-kfzkosten-erfassen"
     ]
    }
@@ -5912,8 +6707,9 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "chat",
-     "anker": "mitarbeiter-schwarzes-brett"
+     "schirm": "ma:chat",
+     "anker": "mitarbeiter-schwarzes-brett",
+     "konto": "p-vt2609-m01"
     },
     {
      "profil": "teamleiter",
@@ -5941,6 +6737,16 @@
     "familie": "be/mitarbeiter-2.mjs",
     "anker": [
      "mitarbeiter-schwarzes-brett"
+    ],
+    "schritte": [
+     {
+      "klick": "einsatzleiter-brett-publier"
+     }
+    ],
+    "schirm": "msgs",
+    "quelle": "inventaire BE|einsatzleiter|einsatzleiter-brett-publier « Mitteilungen › Schwarzes Brett ; publier un Anschlag » ; l inventaire nomme cette commande pour l Einsatzleitung, le Material et l Unterkunft, pas pour la GF, qui voit la meme vue msgs (recette posee par K7)",
+    "ankerVorschlag": [
+     "einsatzleiter-brett-publier"
     ]
    }
   },
@@ -5981,12 +6787,14 @@
      "profil": "mitarbeiter",
      "schirm": "antr",
      "anker": "mitarbeiter-krank",
-     "zustand": "genehmigt"
+     "zustand": "genehmigt",
+     "konto": "p-vt2609-m06"
     },
     {
      "profil": "mitarbeiter",
-     "schirm": "stunden",
-     "anker": "mitarbeiter-stunden"
+     "schirm": "ma:stunden",
+     "anker": "mitarbeiter-stunden",
+     "konto": "p-vt2609-m06"
     },
     {
      "profil": "einsatzleiter",
@@ -6014,6 +6822,16 @@
     "familie": "be/mitarbeiter-2.mjs",
     "anker": [
      "mitarbeiter-krank"
+    ],
+    "schritte": [
+     {
+      "klick": "teamleiter-antrag-urlaub"
+     }
+    ],
+    "schirm": "antr",
+    "quelle": "inventaire BE|teamleiter|teamleiter-antrag-urlaub « Anträge › décider un Urlaub / Vorschuss / Tausch / Sonstiges » ; le registre ne porte aucune fiche de decision sous le profil gf, et la GF voit la meme vue antr (recette posee par K7)",
+    "ankerVorschlag": [
+     "teamleiter-antrag-urlaub"
     ]
    }
   },
@@ -6054,12 +6872,14 @@
      "profil": "mitarbeiter",
      "schirm": "antr",
      "anker": "mitarbeiter-urlaub",
-     "zustand": "genehmigt"
+     "zustand": "genehmigt",
+     "konto": "p-vt2609-m15"
     },
     {
      "profil": "mitarbeiter",
-     "schirm": "stunden",
-     "anker": "mitarbeiter-stunden"
+     "schirm": "ma:stunden",
+     "anker": "mitarbeiter-stunden",
+     "konto": "p-vt2609-m15"
     },
     {
      "profil": "einsatzleiter",
@@ -6087,6 +6907,16 @@
     "familie": "be/mitarbeiter-2.mjs",
     "anker": [
      "mitarbeiter-urlaub"
+    ],
+    "schritte": [
+     {
+      "klick": "teamleiter-antrag-urlaub"
+     }
+    ],
+    "schirm": "antr",
+    "quelle": "inventaire BE|teamleiter|teamleiter-antrag-urlaub « Anträge › décider un Urlaub / Vorschuss / Tausch / Sonstiges » ; le registre ne porte aucune fiche de decision sous le profil gf, et la GF voit la meme vue antr (recette posee par K7)",
+    "ankerVorschlag": [
+     "teamleiter-antrag-urlaub"
     ]
    }
   },
@@ -6153,6 +6983,16 @@
     "familie": "be/kraftstoff-1.mjs",
     "anker": [
      "kraftstoff-tankbeleg-pruefen"
+    ],
+    "schritte": [
+     {
+      "klick": "kraftstoff-tankbeleg-pruefen"
+     }
+    ],
+    "schirm": "fuel",
+    "quelle": "la fonction que le geste declare dans deckt : BE|kraftstoff|kraftstoff-tankbeleg-pruefen · H2|kraftstoff|kraftstoff-tankbeleg-pruefen ; ecran : l ecran que l acteur lit dans ce geste (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)",
+    "ankerVorschlag": [
+     "kraftstoff-tankbeleg-pruefen"
     ]
    }
   },
@@ -6180,7 +7020,14 @@
     {
      "profil": "mitarbeiter",
      "schirm": "antr",
-     "anker": "mitarbeiter-tausch"
+     "anker": "mitarbeiter-tausch",
+     "konto": "p-vt2609-m07"
+    },
+    {
+     "profil": "mitarbeiter",
+     "schirm": "antr",
+     "anker": "mitarbeiter-tausch",
+     "konto": "p-vt2609-m14"
     }
    ],
    "kontrollen": [
@@ -6279,6 +7126,16 @@
     "familie": "be/kraftstoff-1.mjs",
     "anker": [
      "kraftstoff-tankbeleg-pruefen"
+    ],
+    "schritte": [
+     {
+      "klick": "kraftstoff-tankbeleg-pruefen"
+     }
+    ],
+    "schirm": "fuel",
+    "quelle": "la fonction que le geste declare dans deckt : BE|kraftstoff|kraftstoff-tankbeleg-pruefen · H2|kraftstoff|kraftstoff-tankbeleg-pruefen ; ecran : l ecran que l acteur lit dans ce geste (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)",
+    "ankerVorschlag": [
+     "kraftstoff-tankbeleg-pruefen"
     ]
    }
   },
@@ -6344,6 +7201,16 @@
    "rezept": {
     "familie": "be/kraftstoff-1.mjs",
     "anker": [
+     "kraftstoff-tankbeleg-pruefen"
+    ],
+    "schritte": [
+     {
+      "klick": "kraftstoff-tankbeleg-pruefen"
+     }
+    ],
+    "schirm": "fuel",
+    "quelle": "la fonction que le geste declare dans deckt : BE|kraftstoff|kraftstoff-tankbeleg-pruefen · H2|kraftstoff|kraftstoff-tankbeleg-pruefen ; ecran : l ecran que l acteur lit dans ce geste (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)",
+    "ankerVorschlag": [
      "kraftstoff-tankbeleg-pruefen"
     ]
    }
@@ -6449,7 +7316,8 @@
      "profil": "mitarbeiter",
      "schirm": "antr",
      "anker": "mitarbeiter-vorschuss",
-     "zustand": "genehmigt"
+     "zustand": "genehmigt",
+     "konto": "p-vt2609-m12"
     },
     {
      "profil": "lohn",
@@ -6479,6 +7347,16 @@
     "familie": "be/mitarbeiter-3.mjs",
     "anker": [
      "mitarbeiter-vorschuss"
+    ],
+    "schritte": [
+     {
+      "klick": "chefin-vorschuss"
+     }
+    ],
+    "schirm": "antr",
+    "quelle": "la fonction que le geste declare dans deckt : BE|gf|chefin-vorschuss ; ecran : la vue que le titre nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)",
+    "ankerVorschlag": [
+     "chefin-vorschuss"
     ]
    }
   },
@@ -6505,7 +7383,8 @@
     {
      "profil": "mitarbeiter",
      "schirm": "antr",
-     "anker": "mitarbeiter-kraftstoff-beleg"
+     "anker": "mitarbeiter-kraftstoff-beleg",
+     "konto": "p-vt2609-m01"
     },
     {
      "profil": "kraftstoff",
@@ -6534,7 +7413,14 @@
     "familie": "be/kraftstoff-1.mjs",
     "anker": [
      "kraftstoff-erinnern"
-    ]
+    ],
+    "schritte": [
+     {
+      "klick": "kraftstoff-erinnern"
+     }
+    ],
+    "schirm": "fuel",
+    "quelle": "l ancre que le geste portait deja dans rezept.anker ; ecran : l ecran que l acteur lit dans ce geste (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)"
    }
   },
   {
@@ -6544,7 +7430,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "le bouton qui propose la retenue ne porte aucune ancre : src/modules/kraftstoff/components/LeitstandBelege.jsx:527 appelle la porte depuis une balise sans data-anker (le fichier n a d ancre que sur ses zones)"
    },
    "id": "2026-11-30|kraftstoff|lohnabzug-vorschlagen|M09#v3",
    "uhr": "2026-11-30T10:00",
@@ -6606,7 +7493,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "le bouton qui propose la retenue ne porte aucune ancre : src/modules/kraftstoff/components/LeitstandBelege.jsx:527 appelle la porte depuis une balise sans data-anker (le fichier n a d ancre que sur ses zones)"
    },
    "id": "2026-11-30|kraftstoff|lohnabzug-vorschlagen|M13#v3",
    "uhr": "2026-11-30T10:02",
@@ -6668,7 +7556,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "le bouton qui propose la retenue ne porte aucune ancre : src/modules/kraftstoff/components/LeitstandBelege.jsx:527 appelle la porte depuis une balise sans data-anker (le fichier n a d ancre que sur ses zones)"
    },
    "id": "2026-11-30|kraftstoff|lohnabzug-vorschlagen|M05#v3",
    "uhr": "2026-11-30T10:04",
@@ -6790,7 +7679,14 @@
     "familie": "be/lohn-1.mjs",
     "anker": [
      "lohn-monat-ouvrir"
-    ]
+    ],
+    "schritte": [
+     {
+      "klick": "lohn-monat-ouvrir"
+     }
+    ],
+    "schirm": "lohnauto",
+    "quelle": "l ancre que le geste portait deja dans rezept.anker ; ecran : l ecran que l acteur lit dans ce geste (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)"
    }
   },
   {
@@ -6860,7 +7756,14 @@
     "familie": "be/lohn-1.mjs",
     "anker": [
      "lohn-monat-ouvrir"
-    ]
+    ],
+    "schritte": [
+     {
+      "klick": "lohn-monat-ouvrir"
+     }
+    ],
+    "schirm": "lohnauto",
+    "quelle": "l ancre que le geste portait deja dans rezept.anker ; ecran : l ecran que l acteur lit dans ce geste (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)"
    }
   },
   {
@@ -6930,7 +7833,14 @@
     "familie": "be/lohn-1.mjs",
     "anker": [
      "lohn-monat-ouvrir"
-    ]
+    ],
+    "schritte": [
+     {
+      "klick": "lohn-monat-ouvrir"
+     }
+    ],
+    "schirm": "lohnauto",
+    "quelle": "l ancre que le geste portait deja dans rezept.anker ; ecran : l ecran que l acteur lit dans ce geste (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)"
    }
   },
   {
@@ -6998,6 +7908,16 @@
    "rezept": {
     "familie": "be/statistiker-1.mjs",
     "anker": [
+     "statistiker-vorschlag-entscheiden"
+    ],
+    "schritte": [
+     {
+      "klick": "statistiker-vorschlag-entscheiden"
+     }
+    ],
+    "schirm": "statzuord",
+    "quelle": "la fonction que le geste declare dans deckt : BE|statistiker|statistiker-vorschlag-entscheiden ; ecran : la vue que le titre nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)",
+    "ankerVorschlag": [
      "statistiker-vorschlag-entscheiden"
     ]
    }
@@ -7068,6 +7988,16 @@
     "familie": "be/statistiker-1.mjs",
     "anker": [
      "statistiker-vorschlag-entscheiden"
+    ],
+    "schritte": [
+     {
+      "klick": "statistiker-vorschlag-entscheiden"
+     }
+    ],
+    "schirm": "statzuord",
+    "quelle": "la fonction que le geste declare dans deckt : BE|statistiker|statistiker-vorschlag-entscheiden ; ecran : la vue que le titre nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)",
+    "ankerVorschlag": [
+     "statistiker-vorschlag-entscheiden"
     ]
    }
   },
@@ -7136,6 +8066,16 @@
    "rezept": {
     "familie": "be/statistiker-1.mjs",
     "anker": [
+     "statistiker-vorschlag-entscheiden"
+    ],
+    "schritte": [
+     {
+      "klick": "statistiker-vorschlag-entscheiden"
+     }
+    ],
+    "schirm": "statzuord",
+    "quelle": "la fonction que le geste declare dans deckt : BE|statistiker|statistiker-vorschlag-entscheiden ; ecran : la vue que le titre nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)",
+    "ankerVorschlag": [
      "statistiker-vorschlag-entscheiden"
     ]
    }
@@ -7206,6 +8146,16 @@
     "familie": "be/statistiker-1.mjs",
     "anker": [
      "statistiker-vorschlag-entscheiden"
+    ],
+    "schritte": [
+     {
+      "klick": "statistiker-vorschlag-entscheiden"
+     }
+    ],
+    "schirm": "statzuord",
+    "quelle": "la fonction que le geste declare dans deckt : BE|statistiker|statistiker-vorschlag-entscheiden ; ecran : la vue que le titre nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)",
+    "ankerVorschlag": [
+     "statistiker-vorschlag-entscheiden"
     ]
    }
   },
@@ -7274,6 +8224,16 @@
    "rezept": {
     "familie": "be/statistiker-1.mjs",
     "anker": [
+     "statistiker-vorschlag-entscheiden"
+    ],
+    "schritte": [
+     {
+      "klick": "statistiker-vorschlag-entscheiden"
+     }
+    ],
+    "schirm": "statzuord",
+    "quelle": "la fonction que le geste declare dans deckt : BE|statistiker|statistiker-vorschlag-entscheiden ; ecran : la vue que le titre nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)",
+    "ankerVorschlag": [
      "statistiker-vorschlag-entscheiden"
     ]
    }
@@ -7344,6 +8304,16 @@
     "familie": "be/statistiker-1.mjs",
     "anker": [
      "statistiker-vorschlag-entscheiden"
+    ],
+    "schritte": [
+     {
+      "klick": "statistiker-vorschlag-entscheiden"
+     }
+    ],
+    "schirm": "statzuord",
+    "quelle": "la fonction que le geste declare dans deckt : BE|statistiker|statistiker-vorschlag-entscheiden ; ecran : la vue que le titre nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)",
+    "ankerVorschlag": [
+     "statistiker-vorschlag-entscheiden"
     ]
    }
   },
@@ -7413,6 +8383,16 @@
     "familie": "be/statistiker-1.mjs",
     "anker": [
      "statistiker-vorschlag-entscheiden"
+    ],
+    "schritte": [
+     {
+      "klick": "statistiker-vorschlag-entscheiden"
+     }
+    ],
+    "schirm": "statzuord",
+    "quelle": "la fonction que le geste declare dans deckt : BE|statistiker|statistiker-vorschlag-entscheiden ; ecran : la vue que le titre nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)",
+    "ankerVorschlag": [
+     "statistiker-vorschlag-entscheiden"
     ]
    }
   },
@@ -7481,6 +8461,16 @@
    "rezept": {
     "familie": "be/statistiker-1.mjs",
     "anker": [
+     "statistiker-vorschlag-entscheiden"
+    ],
+    "schritte": [
+     {
+      "klick": "statistiker-vorschlag-entscheiden"
+     }
+    ],
+    "schirm": "statzuord",
+    "quelle": "la fonction que le geste declare dans deckt : BE|statistiker|statistiker-vorschlag-entscheiden ; ecran : la vue que le titre nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)",
+    "ankerVorschlag": [
      "statistiker-vorschlag-entscheiden"
     ]
    }
@@ -7585,7 +8575,14 @@
    "rezept": {
     "anker": [
      "bilanz-r1"
-    ]
+    ],
+    "schritte": [
+     {
+      "klick": "bilanz-r1"
+     }
+    ],
+    "schirm": "bilanz",
+    "quelle": "l ancre que le geste portait deja dans rezept.anker ; ecran : l ecran que l acteur lit dans ce geste (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)"
    },
    "text": "Was hat Josan verhindert ? — la semaine choisie et sa photo de la file › La première ouverture de la semaine pose la photo, une seule"
   },
@@ -7630,7 +8627,8 @@
     {
      "profil": "mitarbeiter",
      "schirm": "antr",
-     "anker": "mitarbeiter-vorschuss"
+     "anker": "mitarbeiter-vorschuss",
+     "konto": "p-vt2609-m10"
     }
    ],
    "kontrollen": [
@@ -7725,7 +8723,7 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "zeiterfassung",
+     "schirm": "durchfuehrung › zeiterfassung",
      "anker": "U-ZE-01"
     },
     {
@@ -7792,7 +8790,8 @@
     {
      "profil": "mitarbeiter",
      "schirm": "antr",
-     "anker": "mitarbeiter-vorschuss"
+     "anker": "mitarbeiter-vorschuss",
+     "konto": "p-vt2609-m10"
     },
     {
      "profil": "gf",
@@ -7984,7 +8983,8 @@
     {
      "profil": "mitarbeiter",
      "schirm": "antr",
-     "anker": "mitarbeiter-kraftstoff-anfrage"
+     "anker": "mitarbeiter-kraftstoff-anfrage",
+     "konto": "p-vt2609-m01"
     }
    ],
    "kontrollen": [
@@ -8000,6 +9000,16 @@
    "rezept": {
     "familie": "be/fuhrpark-1.mjs",
     "anker": [
+     "fuhrpark-fahrzeug-anlegen"
+    ],
+    "schritte": [
+     {
+      "klick": "fuhrpark-fahrzeug-anlegen"
+     }
+    ],
+    "schirm": "fzliste",
+    "quelle": "la fonction que le geste declare dans deckt : BE|fuhrpark|fuhrpark-fahrzeug-anlegen ; ecran : la vue que le titre nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)",
+    "ankerVorschlag": [
      "fuhrpark-fahrzeug-anlegen"
     ]
    },
@@ -8062,6 +9072,16 @@
     "familie": "be/kraftstoff-3.mjs",
     "anker": [
      "kraftstoff-postfach-hochladen"
+    ],
+    "schritte": [
+     {
+      "klick": "kraftstoff-postfach-hochladen"
+     }
+    ],
+    "schirm": "postfach",
+    "quelle": "la fonction que le geste declare dans deckt : BE|kraftstoff|kraftstoff-postfach-hochladen ; ecran : la vue que le titre nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)",
+    "ankerVorschlag": [
+     "kraftstoff-postfach-hochladen"
     ]
    },
    "text": "Baustellen-Postfach › 📎 Tankbeleg hochladen (dépôt direct)"
@@ -8092,7 +9112,7 @@
    "lesen": [
     {
      "profil": "unterkunft",
-     "schirm": "unterkunft-entscheidung",
+     "schirm": "unterkunft › unterkunft-entscheidung",
      "anker": "ue-r1"
     },
     {
@@ -8505,8 +9525,9 @@
     },
     {
      "profil": "mitarbeiter",
-     "schirm": "chat",
-     "anker": "mitarbeiter-chat-schicht"
+     "schirm": "ma:chat",
+     "anker": "mitarbeiter-chat-schicht",
+     "konto": "p-vt2609-m10"
     }
    ],
    "kontrollen": [
@@ -8584,7 +9605,14 @@
     "familie": "u-zeiterfassung.schirm.mjs",
     "anker": [
      "U-ZE-02"
-    ]
+    ],
+    "schritte": [
+     {
+      "klick": "U-ZE-02"
+     }
+    ],
+    "schirm": "durchfuehrung",
+    "quelle": "l ancre que le geste portait deja dans rezept.anker ; ecran : l ecran que l acteur lit dans ce geste (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)"
    },
    "text": "Zeiterfassung — la saisie des heures, centralisee › La pastille, jamais le bouton"
   },
@@ -8629,7 +9657,8 @@
     {
      "profil": "mitarbeiter",
      "schirm": "antr",
-     "anker": "mitarbeiter-vorschuss"
+     "anker": "mitarbeiter-vorschuss",
+     "konto": "p-vt2609-m10"
     }
    ],
    "kontrollen": [
@@ -8923,7 +9952,7 @@
    "lesen": [
     {
      "profil": "unterkunft",
-     "schirm": "unterkunft-entscheidung",
+     "schirm": "unterkunft › unterkunft-entscheidung",
      "anker": "ue-r2"
     },
     {
@@ -9005,7 +10034,14 @@
     "familie": "be/fahrgemeinschaft-1.mjs",
     "anker": [
      "fg-analyse"
-    ]
+    ],
+    "schritte": [
+     {
+      "klick": "fg-analyse"
+     }
+    ],
+    "schirm": "fahrgemeinschaft",
+    "quelle": "la fonction que le geste declare dans deckt : BE|fahrgemeinschaft|fg-analyse ; ecran : l ecran que l acteur lit dans ce geste (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)"
    },
    "text": "Vorschläge › Analyse aktualisieren (calcul des propositions)"
   },
@@ -9205,7 +10241,7 @@
    "lesen": [
     {
      "profil": "master",
-     "schirm": "bilanz-listen",
+     "schirm": "lage › bilanz-listen",
      "anker": "bilanz-listen-r1"
     },
     {
@@ -9265,7 +10301,8 @@
     {
      "profil": "mitarbeiter",
      "schirm": "antr",
-     "anker": "mitarbeiter-kraftstoff-beleg"
+     "anker": "mitarbeiter-kraftstoff-beleg",
+     "konto": "p-vt2609-m10"
     }
    ],
    "kontrollen": [
@@ -9328,7 +10365,8 @@
     {
      "profil": "mitarbeiter",
      "schirm": "plan",
-     "anker": "mitarbeiter-ln"
+     "anker": "mitarbeiter-ln",
+     "konto": "p-vt2609-m10"
     }
    ],
    "kontrollen": [
@@ -9408,7 +10446,14 @@
     "familie": "u-zeiterfassung.schirm.mjs",
     "anker": [
      "U-ZE-03"
-    ]
+    ],
+    "schritte": [
+     {
+      "klick": "U-ZE-03"
+     }
+    ],
+    "schirm": "durchfuehrung",
+    "quelle": "l ancre que le geste portait deja dans rezept.anker ; ecran : l ecran que l acteur lit dans ce geste (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)"
    },
    "text": "Zeiterfassung — la saisie des heures, centralisee › Tous presents — ce qui est saute est nomme"
   },
@@ -9500,7 +10545,7 @@
    "lesen": [
     {
      "profil": "verwaltung",
-     "schirm": "pflichten-deckung",
+     "schirm": "dokumente › pflichten-deckung",
      "anker": "pfl-r1"
     },
     {
@@ -9560,8 +10605,9 @@
     },
     {
      "profil": "mitarbeiter",
-     "schirm": "chat",
-     "anker": "mitarbeiter-chat-dispo"
+     "schirm": "ma:chat",
+     "anker": "mitarbeiter-chat-dispo",
+     "konto": "p-vt2609-m10"
     }
    ],
    "kontrollen": [],
@@ -9571,6 +10617,16 @@
    "rezept": {
     "familie": "be/material-1.mjs",
     "anker": [
+     "material-message-equipe-jour"
+    ],
+    "schritte": [
+     {
+      "klick": "material-message-equipe-jour"
+     }
+    ],
+    "schirm": "material",
+    "quelle": "la fonction que le geste declare dans deckt : BE|material|material-message-equipe-jour ; ecran : la vue que le titre nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)",
+    "ankerVorschlag": [
      "material-message-equipe-jour"
     ]
    },
@@ -9610,13 +10666,14 @@
    "lesen": [
     {
      "profil": "kraftstoff",
-     "schirm": "kraftstoff-verbrauch-woche",
+     "schirm": "fuel › kraftstoff-verbrauch-woche",
      "anker": "kfv-r1"
     },
     {
      "profil": "mitarbeiter",
      "schirm": "antr",
-     "anker": "mitarbeiter-kraftstoff-anfrage"
+     "anker": "mitarbeiter-kraftstoff-anfrage",
+     "konto": "p-vt2609-m10"
     }
    ],
    "kontrollen": [
@@ -9663,13 +10720,14 @@
    "lesen": [
     {
      "profil": "kraftstoff",
-     "schirm": "kraftstoff-verbrauch-woche",
+     "schirm": "fuel › kraftstoff-verbrauch-woche",
      "anker": "kfv-r1"
     },
     {
      "profil": "mitarbeiter",
-     "schirm": "kraftstoff-meine-woche",
-     "anker": "kfv-mein-zahlen"
+     "schirm": "ma:antr › kraftstoff-meine-woche",
+     "anker": "kfv-mein-zahlen",
+     "konto": "p-vt2609-m01"
     },
     {
      "profil": "fuhrpark",
@@ -9722,7 +10780,7 @@
    "lesen": [
     {
      "profil": "unterkunft",
-     "schirm": "unterkunft-uebersicht",
+     "schirm": "unterkunft › unterkunft-uebersicht",
      "anker": "unterkunft.uebersicht.verluste"
     },
     {
@@ -9794,8 +10852,9 @@
     },
     {
      "profil": "mitarbeiter",
-     "schirm": "profil",
-     "anker": "mitarbeiter-fahrgemeinschaft"
+     "schirm": "ma:profil",
+     "anker": "mitarbeiter-fahrgemeinschaft",
+     "konto": "p-vt2609-m10"
     },
     {
      "profil": "einsatzleiter",
@@ -9965,7 +11024,8 @@
     {
      "profil": "mitarbeiter",
      "schirm": "antr",
-     "anker": "mitarbeiter-kraftstoff-anfrage"
+     "anker": "mitarbeiter-kraftstoff-anfrage",
+     "konto": "p-vt2609-m10"
     }
    ],
    "kontrollen": [
@@ -10089,7 +11149,14 @@
     "familie": "u-zeiterfassung.schirm.mjs",
     "anker": [
      "U-ZE-04"
-    ]
+    ],
+    "schritte": [
+     {
+      "klick": "U-ZE-04"
+     }
+    ],
+    "schirm": "durchfuehrung",
+    "quelle": "l ancre que le geste portait deja dans rezept.anker ; ecran : l ecran que l acteur lit dans ce geste (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)"
    },
    "text": "Zeiterfassung — la saisie des heures, centralisee › Heures du plan — une DECISION, pas un defaut"
   },
@@ -10180,7 +11247,7 @@
    "lesen": [
     {
      "profil": "verwaltung",
-     "schirm": "pflichten-deckung",
+     "schirm": "dokumente › pflichten-deckung",
      "anker": "pfl-r2"
     },
     {
@@ -10331,13 +11398,14 @@
    "lesen": [
     {
      "profil": "kraftstoff",
-     "schirm": "kraftstoff-verbrauch-woche",
+     "schirm": "fuel › kraftstoff-verbrauch-woche",
      "anker": "kfv-r2"
     },
     {
      "profil": "mitarbeiter",
-     "schirm": "kraftstoff-meine-woche",
-     "anker": "kfv-mein-z"
+     "schirm": "ma:antr › kraftstoff-meine-woche",
+     "anker": "kfv-mein-z",
+     "konto": "p-vt2609-m01"
     },
     {
      "profil": "kraftstoff",
@@ -10391,7 +11459,7 @@
    "lesen": [
     {
      "profil": "unterkunft",
-     "schirm": "unterkunft-uebersicht",
+     "schirm": "unterkunft › unterkunft-uebersicht",
      "anker": "uu-r1"
     },
     {
@@ -10577,12 +11645,12 @@
    "lesen": [
     {
      "profil": "lnb",
-     "schirm": "lnw-bearbeiten",
+     "schirm": "datencenter › lnw-bearbeiten",
      "anker": "lnwb-r1"
     },
     {
      "profil": "lnb",
-     "schirm": "dokument-ansicht",
+     "schirm": "datencenter › dokument-ansicht",
      "anker": "dokument.bearbeiten"
     }
    ],
@@ -10716,6 +11784,16 @@
     "familie": "be/teamleiter-3.mjs",
     "anker": [
      "teamleiter-verlauf-richtigstellen"
+    ],
+    "schritte": [
+     {
+      "klick": "teamleiter-verlauf-richtigstellen"
+     }
+    ],
+    "schirm": "verlauf",
+    "quelle": "la fonction que le geste declare dans deckt : BE|teamleiter|teamleiter-verlauf-richtigstellen ; ecran : l ecran que l acteur lit dans ce geste (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)",
+    "ankerVorschlag": [
+     "teamleiter-verlauf-richtigstellen"
     ]
    },
    "text": "Verlauf › Richtigstellung d'une ligne"
@@ -10777,7 +11855,14 @@
     "familie": "u-zeiterfassung.schirm.mjs",
     "anker": [
      "U-ZE-05"
-    ]
+    ],
+    "schritte": [
+     {
+      "klick": "U-ZE-05"
+     }
+    ],
+    "schirm": "durchfuehrung",
+    "quelle": "l ancre que le geste portait deja dans rezept.anker ; ecran : l ecran que l acteur lit dans ce geste (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)"
    },
    "text": "Zeiterfassung — la saisie des heures, centralisee › Annulation dans la session"
   },
@@ -10819,8 +11904,9 @@
     },
     {
      "profil": "mitarbeiter",
-     "schirm": "profil",
-     "anker": "mitarbeiter-lohnabrechnung"
+     "schirm": "ma:profil",
+     "anker": "mitarbeiter-lohnabrechnung",
+     "konto": "p-vt2609-m10"
     },
     {
      "profil": "statistiker",
@@ -10836,7 +11922,14 @@
     "familie": "be/lohn-2.mjs",
     "anker": [
      "lohn-stundenloehne"
-    ]
+    ],
+    "schritte": [
+     {
+      "klick": "lohn-stundenloehne"
+     }
+    ],
+    "schirm": "lohnauto",
+    "quelle": "la fonction que le geste declare dans deckt : BE|lohn|lohn-stundenloehne ; ecran : l ecran que l acteur lit dans ce geste (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)"
    },
    "text": "Konditionen › Stundenlöhne — Grundlohn & Funktionszusatz"
   },
@@ -10866,7 +11959,7 @@
    "lesen": [
     {
      "profil": "verwaltung",
-     "schirm": "pflichten-deckung",
+     "schirm": "dokumente › pflichten-deckung",
      "anker": "pfl-r3"
     }
    ],
@@ -10938,6 +12031,16 @@
    "rezept": {
     "familie": "be/material-1.mjs",
     "anker": [
+     "material-artikel-anlegen"
+    ],
+    "schritte": [
+     {
+      "klick": "material-artikel-anlegen"
+     }
+    ],
+    "schirm": "material",
+    "quelle": "la fonction que le geste declare dans deckt : BE|material|material-artikel-anlegen ; ecran : la vue que le titre nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)",
+    "ankerVorschlag": [
      "material-artikel-anlegen"
     ]
    },
@@ -11024,7 +12127,7 @@
    "lesen": [
     {
      "profil": "kraftstoff",
-     "schirm": "kraftstoff-verbrauch-woche",
+     "schirm": "fuel › kraftstoff-verbrauch-woche",
      "anker": "kfv-r3"
     },
     {
@@ -11034,8 +12137,9 @@
     },
     {
      "profil": "mitarbeiter",
-     "schirm": "kraftstoff-meine-woche",
-     "anker": "kfv-mein-zahlen"
+     "schirm": "ma:antr › kraftstoff-meine-woche",
+     "anker": "kfv-mein-zahlen",
+     "konto": "p-vt2609-m01"
     }
    ],
    "kontrollen": [
@@ -11050,7 +12154,18 @@
    "rezept": {
     "anker": [
      "kfv-r3"
-    ]
+    ],
+    "schritte": [
+     {
+      "klick": "kraftstoff.reiter-verbrauch",
+      "nav": true
+     },
+     {
+      "klick": "kfv-r3"
+     }
+    ],
+    "schirm": "fuel › kraftstoff-verbrauch-woche",
+    "quelle": "l ancre que le geste portait deja dans rezept.anker ; ecran : l ecran que l acteur lit dans ce geste (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)"
    },
    "text": "Kraftstoff — la semaine estimée, ce qui s'en défalque, le hors planning et le seuil › Au-delà du seuil, l'alerte se lit, rien n'est bloqué"
   },
@@ -11088,7 +12203,7 @@
    "lesen": [
     {
      "profil": "unterkunft",
-     "schirm": "unterkunft-uebersicht",
+     "schirm": "unterkunft › unterkunft-uebersicht",
      "anker": "uu-r1"
     },
     {
@@ -11151,8 +12266,9 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "profil",
-     "anker": "mitarbeiter-fahrgemeinschaft"
+     "schirm": "ma:profil",
+     "anker": "mitarbeiter-fahrgemeinschaft",
+     "konto": "p-vt2609-m10"
     },
     {
      "profil": "einsatzleiter",
@@ -11260,7 +12376,7 @@
    "lesen": [
     {
      "profil": "lnb",
-     "schirm": "lnw-bearbeiten",
+     "schirm": "datencenter › lnw-bearbeiten",
      "anker": "lnwb-r2"
     }
    ],
@@ -11364,7 +12480,7 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "zeiterfassung",
+     "schirm": "durchfuehrung › zeiterfassung",
      "anker": "U-ZE-06"
     },
     {
@@ -11439,6 +12555,16 @@
    "rezept": {
     "familie": "be/lohn-2.mjs",
     "anker": [
+     "lohn-zuschlag-saetze"
+    ],
+    "schritte": [
+     {
+      "klick": "lohn-zuschlag-saetze"
+     }
+    ],
+    "schirm": "lohnauto",
+    "quelle": "la fonction que le geste declare dans deckt : BE|lohn|lohn-zuschlag-saetze ; ecran : l ecran que l acteur lit dans ce geste (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)",
+    "ankerVorschlag": [
      "lohn-zuschlag-saetze"
     ]
    },
@@ -11563,6 +12689,16 @@
     "familie": "be/material-1.mjs",
     "anker": [
      "material-artikel-modifier"
+    ],
+    "schritte": [
+     {
+      "klick": "material-artikel-modifier"
+     }
+    ],
+    "schirm": "material",
+    "quelle": "la fonction que le geste declare dans deckt : BE|material|material-artikel-modifier ; ecran : la vue que le titre nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)",
+    "ankerVorschlag": [
+     "material-artikel-modifier"
     ]
    },
    "text": "Material › Bestand & Radar — modifier un article (formulaire ✎ / édition rapide)"
@@ -11612,8 +12748,9 @@
     },
     {
      "profil": "mitarbeiter",
-     "schirm": "profil",
-     "anker": "fuhrpark-qr-selfservice-ma"
+     "schirm": "ma:profil",
+     "anker": "fuhrpark-qr-selfservice-ma",
+     "konto": "p-vt2609-m10"
     }
    ],
    "kontrollen": [
@@ -11670,7 +12807,7 @@
    "lesen": [
     {
      "profil": "unterkunft",
-     "schirm": "unterkunft-uebersicht",
+     "schirm": "unterkunft › unterkunft-uebersicht",
      "anker": "uu-r1"
     },
     {
@@ -11786,7 +12923,7 @@
    "lesen": [
     {
      "profil": "statistiker",
-     "schirm": "wirtschaft",
+     "schirm": "defizit › wirtschaft",
      "anker": "wi-r1"
     },
     {
@@ -11846,12 +12983,12 @@
    "lesen": [
     {
      "profil": "lnb",
-     "schirm": "lnw-bearbeiten",
+     "schirm": "datencenter › lnw-bearbeiten",
      "anker": "lnwb-r3"
     },
     {
      "profil": "lnb",
-     "schirm": "dokument-ansicht",
+     "schirm": "datencenter › dokument-ansicht",
      "anker": "dokument.unterschrift-speichern"
     }
    ],
@@ -11905,12 +13042,12 @@
    "lesen": [
     {
      "profil": "teamleiter",
-     "schirm": "kontrolle-vorbereiten",
+     "schirm": "plan › kontrolle-vorbereiten",
      "anker": "kontrolle-vorbereiten-r8"
     },
     {
      "profil": "einsatzleiter",
-     "schirm": "kontrolle-vorbereiten",
+     "schirm": "plan › kontrolle-vorbereiten",
      "anker": "kontrolle-vorbereiten-r5"
     }
    ],
@@ -11929,7 +13066,18 @@
     "familie": "u-kontrolle-vorbereiten.schirm.mjs",
     "anker": [
      "kontrolle-vorbereiten-r8"
-    ]
+    ],
+    "schritte": [
+     {
+      "klick": "phasec.leer",
+      "nav": true
+     },
+     {
+      "klick": "kontrolle-vorbereiten-r8"
+     }
+    ],
+    "schirm": "plan › kontrolle-vorbereiten",
+    "quelle": "l ancre que le geste portait deja dans rezept.anker ; ecran : l ecran que l acteur lit dans ce geste (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)"
    },
    "text": "Kontrolle vorbereiten › Profil Teamleiter, Geschäftsführung ou Administrator, modèle non libéré"
   },
@@ -11988,6 +13136,16 @@
     "familie": "be/gf-3.mjs",
     "anker": [
      "chefin-monat-oeffnen"
+    ],
+    "schritte": [
+     {
+      "klick": "chefin-monat-oeffnen"
+     }
+    ],
+    "schirm": "monat",
+    "quelle": "la fonction que le geste declare dans deckt : BE|gf|chefin-monat-oeffnen ; ecran : la vue que le titre nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)",
+    "ankerVorschlag": [
+     "chefin-monat-oeffnen"
     ]
    },
    "text": "Monat & Statistik › Monat wieder öffnen"
@@ -12018,7 +13176,7 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "zeiterfassung",
+     "schirm": "durchfuehrung › zeiterfassung",
      "anker": "U-ZE-07"
     }
    ],
@@ -12084,7 +13242,14 @@
     "familie": "be/lohn-2.mjs",
     "anker": [
      "lohn-pausenregeln"
-    ]
+    ],
+    "schritte": [
+     {
+      "klick": "lohn-pausenregeln"
+     }
+    ],
+    "schirm": "lohnauto",
+    "quelle": "la fonction que le geste declare dans deckt : BE|lohn|lohn-pausenregeln ; ecran : l ecran que l acteur lit dans ce geste (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)"
    },
    "text": "Konditionen › Pausenregeln"
   },
@@ -12194,8 +13359,9 @@
     },
     {
      "profil": "mitarbeiter",
-     "schirm": "profil",
-     "anker": "fuhrpark-qr-selfservice-ma"
+     "schirm": "ma:profil",
+     "anker": "fuhrpark-qr-selfservice-ma",
+     "konto": "p-vt2609-m10"
     }
    ],
    "kontrollen": [
@@ -12250,7 +13416,7 @@
    "lesen": [
     {
      "profil": "unterkunft",
-     "schirm": "unterkunft-uebersicht",
+     "schirm": "unterkunft › unterkunft-uebersicht",
      "anker": "unterkunft.uebersicht.verluste"
     },
     {
@@ -12317,8 +13483,9 @@
     },
     {
      "profil": "mitarbeiter",
-     "schirm": "profil",
-     "anker": "mitarbeiter-fahrgemeinschaft"
+     "schirm": "ma:profil",
+     "anker": "mitarbeiter-fahrgemeinschaft",
+     "konto": "p-vt2609-m10"
     }
    ],
    "kontrollen": [],
@@ -12369,7 +13536,7 @@
    "lesen": [
     {
      "profil": "statistiker",
-     "schirm": "wirtschaft",
+     "schirm": "defizit › wirtschaft",
      "anker": "wi-r2"
     },
     {
@@ -12482,8 +13649,9 @@
     },
     {
      "profil": "mitarbeiter",
-     "schirm": "profil",
-     "anker": "mitarbeiter-lohnabrechnung"
+     "schirm": "ma:profil",
+     "anker": "mitarbeiter-lohnabrechnung",
+     "konto": "p-vt2609-m10"
     }
    ],
    "kontrollen": [],
@@ -12493,6 +13661,16 @@
    "rezept": {
     "familie": "be/lohn-2.mjs",
     "anker": [
+     "lohn-absenzen-lohn"
+    ],
+    "schritte": [
+     {
+      "klick": "lohn-absenzen-lohn"
+     }
+    ],
+    "schirm": "lohnauto",
+    "quelle": "la fonction que le geste declare dans deckt : BE|lohn|lohn-absenzen-lohn ; ecran : l ecran que l acteur lit dans ce geste (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)",
+    "ankerVorschlag": [
      "lohn-absenzen-lohn"
     ]
    },
@@ -12631,12 +13809,12 @@
    "lesen": [
     {
      "profil": "unterkunft",
-     "schirm": "unterkunft-uebersicht",
+     "schirm": "unterkunft › unterkunft-uebersicht",
      "anker": "uu-r1"
     },
     {
      "profil": "einsatzleiter",
-     "schirm": "schicht-detail",
+     "schirm": "plan › schicht-detail",
      "anker": "plan.schicht-detail"
     }
    ],
@@ -12692,8 +13870,9 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "profil",
-     "anker": "mitarbeiter-fahrgemeinschaft"
+     "schirm": "ma:profil",
+     "anker": "mitarbeiter-fahrgemeinschaft",
+     "konto": "p-vt2609-m10"
     },
     {
      "profil": "einsatzleiter",
@@ -12745,7 +13924,7 @@
    "lesen": [
     {
      "profil": "statistiker",
-     "schirm": "wirtschaft",
+     "schirm": "defizit › wirtschaft",
      "anker": "wi-r3"
     },
     {
@@ -12795,7 +13974,7 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "kontrolle-vorbereiten",
+     "schirm": "plan › kontrolle-vorbereiten",
      "anker": "kontrolle-vorbereiten-r4"
     },
     {
@@ -12805,7 +13984,7 @@
     },
     {
      "profil": "einsatzleiter",
-     "schirm": "dokument-ansicht",
+     "schirm": "datencenter › dokument-ansicht",
      "anker": "dokument-ansicht-r1"
     }
    ],
@@ -12822,7 +14001,18 @@
     "familie": "u-kontrolle-vorbereiten.schirm.mjs",
     "anker": [
      "kontrolle-vorbereiten-r4"
-    ]
+    ],
+    "schritte": [
+     {
+      "klick": "phasec.leer",
+      "nav": true
+     },
+     {
+      "klick": "kontrolle-vorbereiten-r4"
+     }
+    ],
+    "schirm": "plan › kontrolle-vorbereiten",
+    "quelle": "l ancre que le geste portait deja dans rezept.anker ; ecran : l ecran que l acteur lit dans ce geste (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)"
    },
    "text": "Kontrolle vorbereiten › Choisir un jour par kontrolle.tag-waehlen, puis kontrolle.vorbereiten"
   },
@@ -12880,6 +14070,16 @@
     "familie": "be/gf-2.mjs",
     "anker": [
      "chefin-einsatzfreigabe-zurueck"
+    ],
+    "schritte": [
+     {
+      "klick": "chefin-einsatzfreigabe-zurueck"
+     }
+    ],
+    "schirm": "urlaubverw",
+    "quelle": "la fonction que le geste declare dans deckt : BE|gf|chefin-einsatzfreigabe-zurueck ; ecran : la vue que le titre nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)",
+    "ankerVorschlag": [
+     "chefin-einsatzfreigabe-zurueck"
     ]
    },
    "text": "Urlaub › Einsatz-Freigabe zurücknehmen"
@@ -12924,7 +14124,8 @@
     {
      "profil": "mitarbeiter",
      "schirm": "plan",
-     "anker": "mitarbeiter-schicht-bestaetigen"
+     "anker": "mitarbeiter-schicht-bestaetigen",
+     "konto": "p-vt2609-m10"
     }
    ],
    "kontrollen": [
@@ -13053,12 +14254,14 @@
     {
      "profil": "mitarbeiter",
      "schirm": "antr",
-     "anker": "mitarbeiter-kraftstoff-anfrage"
+     "anker": "mitarbeiter-kraftstoff-anfrage",
+     "konto": "p-vt2609-m10"
     },
     {
      "profil": "mitarbeiter",
-     "schirm": "profil",
-     "anker": "mitarbeiter-fahrzeug"
+     "schirm": "ma:profil",
+     "anker": "mitarbeiter-fahrzeug",
+     "konto": "p-vt2609-m10"
     }
    ],
    "kontrollen": [
@@ -13197,6 +14400,16 @@
     "familie": "be/lohn-2.mjs",
     "anker": [
      "lohn-nachweis-saetze"
+    ],
+    "schritte": [
+     {
+      "klick": "lohn-nachweis-saetze"
+     }
+    ],
+    "schirm": "lohnauto",
+    "quelle": "la fonction que le geste declare dans deckt : BE|lohn|lohn-nachweis-saetze ; ecran : l ecran que l acteur lit dans ce geste (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)",
+    "ankerVorschlag": [
+     "lohn-nachweis-saetze"
     ]
    },
    "text": "Konditionen › Nachweis-Sätze (ÜZ/NZ/SZ/FZ imprimés)"
@@ -13303,7 +14516,7 @@
     },
     {
      "profil": "kraftstoff",
-     "schirm": "kraftstoff-verbrauch-woche",
+     "schirm": "fuel › kraftstoff-verbrauch-woche",
      "anker": "kfv-r1"
     },
     {
@@ -13361,8 +14574,9 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "profil",
-     "anker": "mitarbeiter-lohnabrechnung"
+     "schirm": "ma:profil",
+     "anker": "mitarbeiter-lohnabrechnung",
+     "konto": "p-vt2609-m10"
     },
     {
      "profil": "teamleiter",
@@ -13384,7 +14598,14 @@
     "familie": "be/lohn-3.mjs",
     "anker": [
      "lohn-nachweis-pdf"
-    ]
+    ],
+    "schritte": [
+     {
+      "klick": "lohn-nachweis-pdf"
+     }
+    ],
+    "schirm": "lohnmonat",
+    "quelle": "inventaire BE|lohn|lohn-nachweis-pdf « Nachweis › generer le Stundenzettel » (recette posee par K7)"
    },
    "text": "Nachweis › générer le Stundenzettel (PDF Vorlage)"
   },
@@ -13424,7 +14645,8 @@
     {
      "profil": "mitarbeiter",
      "schirm": "material",
-     "anker": "material-ma-uebergabe-bestaetigen"
+     "anker": "material-ma-uebergabe-bestaetigen",
+     "konto": "p-vt2609-m10"
     },
     {
      "profil": "material",
@@ -13495,7 +14717,7 @@
     },
     {
      "profil": "kraftstoff",
-     "schirm": "kraftstoff-verbrauch-woche",
+     "schirm": "fuel › kraftstoff-verbrauch-woche",
      "anker": "kfv-r1"
     }
    ],
@@ -13567,6 +14789,16 @@
    "rezept": {
     "familie": "be/lohn-3.mjs",
     "anker": [
+     "lohn-nachweis-azk"
+    ],
+    "schritte": [
+     {
+      "klick": "lohn-nachweis-azk"
+     }
+    ],
+    "schirm": "lohnauto",
+    "quelle": "la fonction que le geste declare dans deckt : BE|lohn|lohn-nachweis-azk ; ecran : l ecran que l acteur lit dans ce geste (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)",
+    "ankerVorschlag": [
      "lohn-nachweis-azk"
     ]
    },
@@ -13674,7 +14906,7 @@
     },
     {
      "profil": "kraftstoff",
-     "schirm": "kraftstoff-verbrauch-woche",
+     "schirm": "fuel › kraftstoff-verbrauch-woche",
      "anker": "kfv-r1"
     }
    ],
@@ -13794,7 +15026,8 @@
     {
      "profil": "mitarbeiter",
      "schirm": "material",
-     "anker": "material-ma-mein-verlauf"
+     "anker": "material-ma-mein-verlauf",
+     "konto": "p-vt2609-m10"
     }
    ],
    "kontrollen": [
@@ -13857,7 +15090,8 @@
     {
      "profil": "mitarbeiter",
      "schirm": "material",
-     "anker": "material-ma-rueckgabe-einreichen"
+     "anker": "material-ma-rueckgabe-einreichen",
+     "konto": "p-vt2609-m10"
     }
    ],
    "kontrollen": [
@@ -13920,7 +15154,8 @@
     {
      "profil": "mitarbeiter",
      "schirm": "material",
-     "anker": "material-ma-mein-verlauf"
+     "anker": "material-ma-mein-verlauf",
+     "konto": "p-vt2609-m10"
     },
     {
      "profil": "material",
@@ -14071,13 +15306,15 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "kontrolle-vorbereiten",
-     "anker": "kontrolle-vorbereiten-r1"
+     "schirm": "plan › kontrolle-vorbereiten",
+     "anker": "kontrolle-vorbereiten-r1",
+     "konto": "p-vt2609-m01"
     },
     {
      "profil": "mitarbeiter",
-     "schirm": "kontrolle-vorbereiten",
-     "anker": "kontrolle-vorbereiten-r2"
+     "schirm": "plan › kontrolle-vorbereiten",
+     "anker": "kontrolle-vorbereiten-r2",
+     "konto": "p-vt2609-m01"
     }
    ],
    "kontrollen": [
@@ -14095,7 +15332,18 @@
    "rezept": {
     "anker": [
      "kontrolle-vorbereiten"
-    ]
+    ],
+    "schritte": [
+     {
+      "klick": "phasec.leer",
+      "nav": true
+     },
+     {
+      "klick": "kontrolle-vorbereiten"
+     }
+    ],
+    "schirm": "plan › kontrolle-vorbereiten",
+    "quelle": "l ancre que le geste portait deja dans rezept.anker ; ecran : la vue qui porte l ecran P5 de deckt (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)"
    },
    "banc": {
     "spielbar": true
@@ -14142,7 +15390,7 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "heute",
+     "schirm": "ma:heute",
      "anker": "mitarbeiter-anwesenheit",
      "zustand": "Feierabend"
     },
@@ -14163,7 +15411,16 @@
    ],
    "kette": "T1",
    "glied": 3,
-   "text": "M02 meldet « Feierabend » (B05 06:00-16:00)"
+   "text": "M02 meldet « Feierabend » (B05 06:00-16:00)",
+   "rezept": {
+    "schritte": [
+     {
+      "klick": "mitarbeiter-anwesenheit"
+     }
+    ],
+    "schirm": "ma:plan",
+    "quelle": "la fonction que le geste declare dans deckt : BE|mitarbeiter|mitarbeiter-anwesenheit ; ecran : l onglet du Mitarbeiter que le titre nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)"
+   }
   },
   {
    "quelle": "v3",
@@ -14201,7 +15458,7 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "heute",
+     "schirm": "ma:heute",
      "anker": "mitarbeiter-anwesenheit",
      "zustand": "Feierabend"
     },
@@ -14222,7 +15479,16 @@
    ],
    "kette": "T1",
    "glied": 3,
-   "text": "M08 meldet « Feierabend » (B03 06:00-16:00)"
+   "text": "M08 meldet « Feierabend » (B03 06:00-16:00)",
+   "rezept": {
+    "schritte": [
+     {
+      "klick": "mitarbeiter-anwesenheit"
+     }
+    ],
+    "schirm": "ma:plan",
+    "quelle": "la fonction que le geste declare dans deckt : BE|mitarbeiter|mitarbeiter-anwesenheit ; ecran : l onglet du Mitarbeiter que le titre nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)"
+   }
   },
   {
    "id": "2026-11-30|gf|bilanz-lesen|smart#v3",
@@ -14303,12 +15569,12 @@
    "lesen": [
     {
      "profil": "lnb",
-     "schirm": "ln-postfach",
+     "schirm": "ln › ln-postfach",
      "anker": "lnp-r2"
     },
     {
      "profil": "lnb",
-     "schirm": "ln-postfach",
+     "schirm": "ln › ln-postfach",
      "anker": "lnp-r7"
     }
    ],
@@ -14430,7 +15696,14 @@
    "rezept": {
     "anker": [
      "df.durchgefuehrt"
-    ]
+    ],
+    "schritte": [
+     {
+      "klick": "df.durchgefuehrt"
+     }
+    ],
+    "schirm": "durchfuehrung",
+    "quelle": "l ancre que le geste portait deja dans rezept.anker ; ecran : la vue que deckt nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)"
    }
   },
   {
@@ -14504,7 +15777,14 @@
    "rezept": {
     "anker": [
      "df.durchgefuehrt"
-    ]
+    ],
+    "schritte": [
+     {
+      "klick": "df.durchgefuehrt"
+     }
+    ],
+    "schirm": "durchfuehrung",
+    "quelle": "l ancre que le geste portait deja dans rezept.anker ; ecran : la vue que deckt nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)"
    }
   },
   {
@@ -14558,7 +15838,14 @@
     "familie": "be/einsatzleiter-3.mjs",
     "anker": [
      "einsatzleiter-durch-klaerung-ln"
-    ]
+    ],
+    "schritte": [
+     {
+      "klick": "lnb-klaerung-fragen"
+     }
+    ],
+    "schirm": "ln",
+    "quelle": "inventaire BE|lnb|lnb-klaerung-fragen « Klärung › Poser une question a l Einsatzleitung » (recette posee par K7)"
    }
   },
   {
@@ -14623,7 +15910,7 @@
    "lesen": [
     {
      "profil": "master",
-     "schirm": "datencenter-nachweis-paket",
+     "schirm": "datencenter › datencenter-nachweis-paket",
      "anker": "datencenter.nachweis-paket"
     }
    ],
@@ -14686,7 +15973,7 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "heute",
+     "schirm": "ma:heute",
      "anker": "mitarbeiter-anwesenheit",
      "zustand": "Feierabend"
     },
@@ -14707,7 +15994,16 @@
    ],
    "kette": "T1",
    "glied": 3,
-   "text": "M07 meldet « Feierabend » (B07 06:00-17:44)"
+   "text": "M07 meldet « Feierabend » (B07 06:00-17:44)",
+   "rezept": {
+    "schritte": [
+     {
+      "klick": "mitarbeiter-anwesenheit"
+     }
+    ],
+    "schirm": "ma:plan",
+    "quelle": "la fonction que le geste declare dans deckt : BE|mitarbeiter|mitarbeiter-anwesenheit ; ecran : l onglet du Mitarbeiter que le titre nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)"
+   }
   },
   {
    "quelle": "v3",
@@ -14745,7 +16041,7 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "heute",
+     "schirm": "ma:heute",
      "anker": "mitarbeiter-anwesenheit",
      "zustand": "Feierabend"
     },
@@ -14766,7 +16062,16 @@
    ],
    "kette": "T1",
    "glied": 3,
-   "text": "M09 meldet « Feierabend » (B04 06:00-17:48)"
+   "text": "M09 meldet « Feierabend » (B04 06:00-17:48)",
+   "rezept": {
+    "schritte": [
+     {
+      "klick": "mitarbeiter-anwesenheit"
+     }
+    ],
+    "schirm": "ma:plan",
+    "quelle": "la fonction que le geste declare dans deckt : BE|mitarbeiter|mitarbeiter-anwesenheit ; ecran : l onglet du Mitarbeiter que le titre nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)"
+   }
   },
   {
    "quelle": "v3",
@@ -14804,7 +16109,7 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "heute",
+     "schirm": "ma:heute",
      "anker": "mitarbeiter-anwesenheit",
      "zustand": "Feierabend"
     },
@@ -14825,7 +16130,16 @@
    ],
    "kette": "T1",
    "glied": 3,
-   "text": "M12 meldet « Feierabend » (B04 06:00-17:55)"
+   "text": "M12 meldet « Feierabend » (B04 06:00-17:55)",
+   "rezept": {
+    "schritte": [
+     {
+      "klick": "mitarbeiter-anwesenheit"
+     }
+    ],
+    "schirm": "ma:plan",
+    "quelle": "la fonction que le geste declare dans deckt : BE|mitarbeiter|mitarbeiter-anwesenheit ; ecran : l onglet du Mitarbeiter que le titre nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)"
+   }
   },
   {
    "quelle": "v3",
@@ -14898,7 +16212,14 @@
    "rezept": {
     "anker": [
      "df.durchgefuehrt"
-    ]
+    ],
+    "schritte": [
+     {
+      "klick": "df.durchgefuehrt"
+     }
+    ],
+    "schirm": "durchfuehrung",
+    "quelle": "l ancre que le geste portait deja dans rezept.anker ; ecran : la vue que deckt nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)"
    }
   },
   {
@@ -14937,7 +16258,7 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "heute",
+     "schirm": "ma:heute",
      "anker": "mitarbeiter-anwesenheit",
      "zustand": "Feierabend"
     },
@@ -14958,7 +16279,16 @@
    ],
    "kette": "T1",
    "glied": 3,
-   "text": "M01 meldet « Feierabend » (B01 06:00-18:00)"
+   "text": "M01 meldet « Feierabend » (B01 06:00-18:00)",
+   "rezept": {
+    "schritte": [
+     {
+      "klick": "mitarbeiter-anwesenheit"
+     }
+    ],
+    "schirm": "ma:plan",
+    "quelle": "la fonction que le geste declare dans deckt : BE|mitarbeiter|mitarbeiter-anwesenheit ; ecran : l onglet du Mitarbeiter que le titre nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)"
+   }
   },
   {
    "quelle": "v3",
@@ -14996,7 +16326,7 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "heute",
+     "schirm": "ma:heute",
      "anker": "mitarbeiter-anwesenheit",
      "zustand": "Feierabend"
     },
@@ -15017,7 +16347,16 @@
    ],
    "kette": "T1",
    "glied": 3,
-   "text": "M03 meldet « Feierabend » (B01 06:00-18:00)"
+   "text": "M03 meldet « Feierabend » (B01 06:00-18:00)",
+   "rezept": {
+    "schritte": [
+     {
+      "klick": "mitarbeiter-anwesenheit"
+     }
+    ],
+    "schirm": "ma:plan",
+    "quelle": "la fonction que le geste declare dans deckt : BE|mitarbeiter|mitarbeiter-anwesenheit ; ecran : l onglet du Mitarbeiter que le titre nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)"
+   }
   },
   {
    "quelle": "v3",
@@ -15055,7 +16394,7 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "heute",
+     "schirm": "ma:heute",
      "anker": "mitarbeiter-anwesenheit",
      "zustand": "Feierabend"
     },
@@ -15076,7 +16415,16 @@
    ],
    "kette": "T1",
    "glied": 3,
-   "text": "M05 meldet « Feierabend » (B01 06:00-18:00)"
+   "text": "M05 meldet « Feierabend » (B01 06:00-18:00)",
+   "rezept": {
+    "schritte": [
+     {
+      "klick": "mitarbeiter-anwesenheit"
+     }
+    ],
+    "schirm": "ma:plan",
+    "quelle": "la fonction que le geste declare dans deckt : BE|mitarbeiter|mitarbeiter-anwesenheit ; ecran : l onglet du Mitarbeiter que le titre nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)"
+   }
   },
   {
    "quelle": "v3",
@@ -15114,7 +16462,7 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "heute",
+     "schirm": "ma:heute",
      "anker": "mitarbeiter-anwesenheit",
      "zustand": "Feierabend"
     },
@@ -15135,7 +16483,16 @@
    ],
    "kette": "T1",
    "glied": 3,
-   "text": "M11 meldet « Feierabend » (B03 06:00-18:00)"
+   "text": "M11 meldet « Feierabend » (B03 06:00-18:00)",
+   "rezept": {
+    "schritte": [
+     {
+      "klick": "mitarbeiter-anwesenheit"
+     }
+    ],
+    "schirm": "ma:plan",
+    "quelle": "la fonction que le geste declare dans deckt : BE|mitarbeiter|mitarbeiter-anwesenheit ; ecran : l onglet du Mitarbeiter que le titre nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)"
+   }
   },
   {
    "quelle": "v3",
@@ -15173,7 +16530,7 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "heute",
+     "schirm": "ma:heute",
      "anker": "mitarbeiter-anwesenheit",
      "zustand": "Feierabend"
     },
@@ -15194,7 +16551,16 @@
    ],
    "kette": "T1",
    "glied": 3,
-   "text": "M13 meldet « Feierabend » (B04 06:00-18:00)"
+   "text": "M13 meldet « Feierabend » (B04 06:00-18:00)",
+   "rezept": {
+    "schritte": [
+     {
+      "klick": "mitarbeiter-anwesenheit"
+     }
+    ],
+    "schirm": "ma:plan",
+    "quelle": "la fonction que le geste declare dans deckt : BE|mitarbeiter|mitarbeiter-anwesenheit ; ecran : l onglet du Mitarbeiter que le titre nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)"
+   }
   },
   {
    "quelle": "v3",
@@ -15267,7 +16633,14 @@
    "rezept": {
     "anker": [
      "df.durchgefuehrt"
-    ]
+    ],
+    "schritte": [
+     {
+      "klick": "df.durchgefuehrt"
+     }
+    ],
+    "schirm": "durchfuehrung",
+    "quelle": "l ancre que le geste portait deja dans rezept.anker ; ecran : la vue que deckt nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)"
    }
   },
   {
@@ -15341,7 +16714,14 @@
    "rezept": {
     "anker": [
      "df.durchgefuehrt"
-    ]
+    ],
+    "schritte": [
+     {
+      "klick": "df.durchgefuehrt"
+     }
+    ],
+    "schirm": "durchfuehrung",
+    "quelle": "l ancre que le geste portait deja dans rezept.anker ; ecran : la vue que deckt nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)"
    }
   },
   {
@@ -15415,7 +16795,14 @@
    "rezept": {
     "anker": [
      "df.durchgefuehrt"
-    ]
+    ],
+    "schritte": [
+     {
+      "klick": "df.durchgefuehrt"
+     }
+    ],
+    "schirm": "durchfuehrung",
+    "quelle": "l ancre que le geste portait deja dans rezept.anker ; ecran : la vue que deckt nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)"
    }
   },
   {
@@ -15489,7 +16876,14 @@
    "rezept": {
     "anker": [
      "df.durchgefuehrt"
-    ]
+    ],
+    "schritte": [
+     {
+      "klick": "df.durchgefuehrt"
+     }
+    ],
+    "schirm": "durchfuehrung",
+    "quelle": "l ancre que le geste portait deja dans rezept.anker ; ecran : la vue que deckt nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)"
    }
   },
   {
@@ -15563,7 +16957,14 @@
    "rezept": {
     "anker": [
      "df.durchgefuehrt"
-    ]
+    ],
+    "schritte": [
+     {
+      "klick": "df.durchgefuehrt"
+     }
+    ],
+    "schirm": "durchfuehrung",
+    "quelle": "l ancre que le geste portait deja dans rezept.anker ; ecran : la vue que deckt nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)"
    }
   },
   {
@@ -15637,7 +17038,14 @@
    "rezept": {
     "anker": [
      "df.durchgefuehrt"
-    ]
+    ],
+    "schritte": [
+     {
+      "klick": "df.durchgefuehrt"
+     }
+    ],
+    "schirm": "durchfuehrung",
+    "quelle": "l ancre que le geste portait deja dans rezept.anker ; ecran : la vue que deckt nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)"
    }
   },
   {
@@ -15711,7 +17119,14 @@
    "rezept": {
     "anker": [
      "df.durchgefuehrt"
-    ]
+    ],
+    "schritte": [
+     {
+      "klick": "df.durchgefuehrt"
+     }
+    ],
+    "schirm": "durchfuehrung",
+    "quelle": "l ancre que le geste portait deja dans rezept.anker ; ecran : la vue que deckt nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)"
    }
   },
   {
@@ -15750,7 +17165,7 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "heute",
+     "schirm": "ma:heute",
      "anker": "mitarbeiter-anwesenheit",
      "zustand": "Feierabend"
     },
@@ -15771,7 +17186,16 @@
    ],
    "kette": "T1",
    "glied": 3,
-   "text": "M10 meldet « Feierabend » (B02 06:00-18:20)"
+   "text": "M10 meldet « Feierabend » (B02 06:00-18:20)",
+   "rezept": {
+    "schritte": [
+     {
+      "klick": "mitarbeiter-anwesenheit"
+     }
+    ],
+    "schirm": "ma:plan",
+    "quelle": "la fonction que le geste declare dans deckt : BE|mitarbeiter|mitarbeiter-anwesenheit ; ecran : l onglet du Mitarbeiter que le titre nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)"
+   }
   },
   {
    "quelle": "v3",
@@ -15844,7 +17268,14 @@
    "rezept": {
     "anker": [
      "df.durchgefuehrt"
-    ]
+    ],
+    "schritte": [
+     {
+      "klick": "df.durchgefuehrt"
+     }
+    ],
+    "schirm": "durchfuehrung",
+    "quelle": "l ancre que le geste portait deja dans rezept.anker ; ecran : la vue que deckt nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)"
    }
   },
   {
@@ -15883,7 +17314,7 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "heute",
+     "schirm": "ma:heute",
      "anker": "mitarbeiter-anwesenheit",
      "zustand": "Feierabend"
     },
@@ -15904,7 +17335,16 @@
    ],
    "kette": "T1",
    "glied": 3,
-   "text": "M04 meldet « Feierabend » (B07 06:00-18:44)"
+   "text": "M04 meldet « Feierabend » (B07 06:00-18:44)",
+   "rezept": {
+    "schritte": [
+     {
+      "klick": "mitarbeiter-anwesenheit"
+     }
+    ],
+    "schirm": "ma:plan",
+    "quelle": "la fonction que le geste declare dans deckt : BE|mitarbeiter|mitarbeiter-anwesenheit ; ecran : l onglet du Mitarbeiter que le titre nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)"
+   }
   },
   {
    "quelle": "v3",
@@ -15977,7 +17417,14 @@
    "rezept": {
     "anker": [
      "df.durchgefuehrt"
-    ]
+    ],
+    "schritte": [
+     {
+      "klick": "df.durchgefuehrt"
+     }
+    ],
+    "schirm": "durchfuehrung",
+    "quelle": "l ancre que le geste portait deja dans rezept.anker ; ecran : la vue que deckt nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)"
    }
   },
   {
@@ -16016,7 +17463,7 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "heute",
+     "schirm": "ma:heute",
      "anker": "mitarbeiter-anwesenheit",
      "zustand": "Feierabend"
     },
@@ -16037,7 +17484,16 @@
    ],
    "kette": "T1",
    "glied": 3,
-   "text": "M14 meldet « Feierabend » (B06 06:00-19:00)"
+   "text": "M14 meldet « Feierabend » (B06 06:00-19:00)",
+   "rezept": {
+    "schritte": [
+     {
+      "klick": "mitarbeiter-anwesenheit"
+     }
+    ],
+    "schirm": "ma:plan",
+    "quelle": "la fonction que le geste declare dans deckt : BE|mitarbeiter|mitarbeiter-anwesenheit ; ecran : l onglet du Mitarbeiter que le titre nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)"
+   }
   },
   {
    "quelle": "v3",
@@ -16110,7 +17566,14 @@
    "rezept": {
     "anker": [
      "df.durchgefuehrt"
-    ]
+    ],
+    "schritte": [
+     {
+      "klick": "df.durchgefuehrt"
+     }
+    ],
+    "schirm": "durchfuehrung",
+    "quelle": "l ancre que le geste portait deja dans rezept.anker ; ecran : la vue que deckt nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)"
    }
   },
   {
@@ -16139,7 +17602,7 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "zeiterfassung",
+     "schirm": "durchfuehrung › zeiterfassung",
      "anker": "U-ZE-08"
     },
     {
@@ -16199,7 +17662,7 @@
     },
     {
      "profil": "mitarbeiter",
-     "schirm": "profil",
+     "schirm": "ma:profil",
      "anker": "mitarbeiter-fahrzeug"
     }
    ],
@@ -16258,7 +17721,7 @@
     },
     {
      "profil": "mitarbeiter",
-     "schirm": "profil",
+     "schirm": "ma:profil",
      "anker": "mitarbeiter-fahrzeug"
     }
    ],
@@ -16276,6 +17739,16 @@
    "rezept": {
     "familie": "be/fuhrpark-4.mjs",
     "anker": [
+     "fuhrpark-anfrage-ma"
+    ],
+    "schritte": [
+     {
+      "klick": "fuhrpark-anfrage-ma"
+     }
+    ],
+    "schirm": "ma:profil",
+    "quelle": "l ancre que le geste portait deja dans rezept.anker ; ecran : l ecran que l acteur lit dans ce geste (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)",
+    "ankerVorschlag": [
      "fuhrpark-anfrage-ma"
     ]
    },
@@ -16437,7 +17910,7 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "kontrolle-vorbereiten",
+     "schirm": "plan › kontrolle-vorbereiten",
      "anker": "kontrolle-vorbereiten-r1"
     }
    ],
@@ -16478,7 +17951,7 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "kontrolle-vorbereiten",
+     "schirm": "plan › kontrolle-vorbereiten",
      "anker": "kontrolle-vorbereiten-r2"
     }
    ],
@@ -16519,7 +17992,7 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "kontrolle-vorbereiten",
+     "schirm": "plan › kontrolle-vorbereiten",
      "anker": "kontrolle-vorbereiten-r3"
     }
    ],
@@ -16561,7 +18034,7 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "kontrolle-vorbereiten",
+     "schirm": "plan › kontrolle-vorbereiten",
      "anker": "kontrolle-vorbereiten-r5"
     }
    ],
@@ -16602,7 +18075,7 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "kontrolle-vorbereiten",
+     "schirm": "plan › kontrolle-vorbereiten",
      "anker": "kontrolle-vorbereiten-r6"
     }
    ],
@@ -16642,7 +18115,7 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "kontrolle-vorbereiten",
+     "schirm": "plan › kontrolle-vorbereiten",
      "anker": "kontrolle-vorbereiten-r7"
     }
    ],
@@ -16893,7 +18366,14 @@
     "familie": "be/mitarbeiter-1.mjs",
     "anker": [
      "mitarbeiter-psa"
-    ]
+    ],
+    "schritte": [
+     {
+      "klick": "mitarbeiter-psa"
+     }
+    ],
+    "schirm": "ma:plan",
+    "quelle": "la fonction que le geste declare dans deckt : BE|mitarbeiter|mitarbeiter-psa ; ecran : l onglet du Mitarbeiter que le titre nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)"
    },
    "text": "Plan › PSA & Kleidung — case « vollständig »"
   },
@@ -16948,7 +18428,14 @@
     "familie": "be/mitarbeiter-1.mjs",
     "anker": [
      "mitarbeiter-notfall"
-    ]
+    ],
+    "schritte": [
+     {
+      "klick": "mitarbeiter-notfall"
+     }
+    ],
+    "schirm": "ma:plan",
+    "quelle": "la fonction que le geste declare dans deckt : BE|mitarbeiter|mitarbeiter-notfall ; ecran : l onglet du Mitarbeiter que le titre nomme (recette posee par K7, methode du §7 quater de RAPPORTS/K7.md)"
    },
    "text": "Plan › Notfall (112, GF anrufen, Standort senden)"
   },
@@ -17017,7 +18504,7 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "telefon-hochformat-474",
+     "schirm": "lage › telefon-hochformat-474",
      "anker": "hoch474-wochenplan-reihe"
     },
     {
@@ -17062,7 +18549,7 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "telefon-hochformat-474",
+     "schirm": "lage › telefon-hochformat-474",
      "anker": "hoch474-wochenplan-woche"
     },
     {
@@ -17106,7 +18593,7 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "telefon-hochformat-474",
+     "schirm": "lage › telefon-hochformat-474",
      "anker": "hoch474-lage"
     }
    ],
@@ -17145,7 +18632,7 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "telefon-hochformat-474",
+     "schirm": "lage › telefon-hochformat-474",
      "anker": "hoch474-assistent"
     }
    ],
@@ -17184,7 +18671,7 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "telefon-hochformat-474",
+     "schirm": "lage › telefon-hochformat-474",
      "anker": "hoch474-entscheidungen"
     }
    ],
@@ -17223,7 +18710,7 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "telefon-hochformat-474",
+     "schirm": "lage › telefon-hochformat-474",
      "anker": "hoch474-gfcockpit"
     }
    ],
@@ -17262,7 +18749,7 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "telefon-hochformat-474",
+     "schirm": "lage › telefon-hochformat-474",
      "anker": "hoch474-berichte"
     }
    ],
@@ -17301,7 +18788,7 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "telefon-hochformat-474",
+     "schirm": "lage › telefon-hochformat-474",
      "anker": "hoch474-koord"
     }
    ],
@@ -17340,7 +18827,7 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "telefon-hochformat-474",
+     "schirm": "lage › telefon-hochformat-474",
      "anker": "hoch474-fzpostfach"
     }
    ],
@@ -17379,7 +18866,7 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "telefon-hochformat-474",
+     "schirm": "lage › telefon-hochformat-474",
      "anker": "hoch474-fzfuehrerschein"
     }
    ],
@@ -17418,7 +18905,7 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "telefon-hochformat-474",
+     "schirm": "lage › telefon-hochformat-474",
      "anker": "hoch474-fzadac"
     }
    ],
@@ -17457,7 +18944,7 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "telefon-hochformat-474",
+     "schirm": "lage › telefon-hochformat-474",
      "anker": "hoch474-fzwartung"
     }
    ],
@@ -17496,7 +18983,7 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "telefon-hochformat-474",
+     "schirm": "lage › telefon-hochformat-474",
      "anker": "hoch474-fzereignis"
     }
    ],
@@ -17535,7 +19022,7 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "telefon-hochformat-474",
+     "schirm": "lage › telefon-hochformat-474",
      "anker": "hoch474-fzfahrten"
     }
    ],
@@ -17574,7 +19061,7 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "telefon-hochformat-474",
+     "schirm": "lage › telefon-hochformat-474",
      "anker": "hoch474-fzversicherung"
     }
    ],
@@ -17613,7 +19100,7 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "telefon-hochformat-474",
+     "schirm": "lage › telefon-hochformat-474",
      "anker": "hoch474-fzkosten"
     }
    ],
