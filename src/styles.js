@@ -11557,10 +11557,10 @@ input[type=month].inp{width:calc(15ch + 44px)}
    (presque-noir en clair, presque-blanc en sombre) ; c est le fond qui restait
    blanc des deux cotes. Trois declarations peignaient avec des CONSTANTES DE
    BUILD (C.card, C.line, C.ink), figees a la compilation, et aucune regle
-   [data-theme=dark] ne reprenait les .lnp-* (zero occurrence, mesure).
+   [data-theme=dark] ne reprenait ces classes lnp (zero occurrence, mesure).
    LA CORRECTION EST LE JETON, PAS UNE REPRISE SOMBRE : --card, --linie et
    --tx-body valent exactement ces constantes en clair et portent deja leur
-   valeur sombre (#1B222D, #28323F, #A4AFBE). Poser une reprise par-dessus la
+   valeur sombre (celle des jetons de styles.js:15). Poser une reprise par-dessus la
    constante aurait laisse DEUX peintures a tenir pour un seul fond. Une
    constante de build n est pas un theme : c est tout ce que le jeton apporte.
    .lnp-v-kopf n etait pas dans la mesure de M3 ; elle est dans la MEME

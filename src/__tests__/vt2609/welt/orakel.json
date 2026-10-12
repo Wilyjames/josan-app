@@ -3859,130 +3859,17 @@
       "2026-12-15.woche3.json",
       "2026-12-16.woche3.json"
     ],
-    "anzahl": 15,
+    "anzahl": 1,
     "jeBaustelle": {
-      "B03": 6,
-      "B08": 9
+      "B08": 1
     },
     "gesten": [
       {
-        "id": "2026-12-10|mitarbeiter|schicht-bestaetigen|B03-abbau-M08#woche3",
-        "datei": "2026-12-10.woche3.json",
-        "tag": "2026-12-10",
-        "baustelle": "B03",
-        "tor": "bestaetigungRepository.antwort",
-        "grund": "un chantier du cahier travaille après baustellenEnde"
-      },
-      {
-        "id": "2026-12-10|mitarbeiter|schicht-bestaetigen|B03-abbau-M11#woche3",
-        "datei": "2026-12-10.woche3.json",
-        "tag": "2026-12-10",
-        "baustelle": "B03",
-        "tor": "bestaetigungRepository.antwort",
-        "grund": "un chantier du cahier travaille après baustellenEnde"
-      },
-      {
-        "id": "2026-12-10|einsatzleiter|durchfuehrung-feststellen|B03-abbau#woche3",
-        "datei": "2026-12-10.woche3.json",
-        "tag": "2026-12-10",
-        "baustelle": "B03",
-        "tor": "durchfuehrungRepository.setzen",
-        "grund": "un chantier du cahier travaille après baustellenEnde"
-      },
-      {
-        "id": "2026-12-10|einsatzleiter|zeiterfassung-abbau|B03-M08#woche3",
-        "datei": "2026-12-10.woche3.json",
-        "tag": "2026-12-10",
-        "baustelle": "B03",
-        "tor": "zeitbefundRepository.istSetzen",
-        "grund": "un chantier du cahier travaille après baustellenEnde"
-      },
-      {
-        "id": "2026-12-10|einsatzleiter|zeiterfassung-abbau|B03-M11#woche3",
-        "datei": "2026-12-10.woche3.json",
-        "tag": "2026-12-10",
-        "baustelle": "B03",
-        "tor": "zeitbefundRepository.istSetzen",
-        "grund": "un chantier du cahier travaille après baustellenEnde"
-      },
-      {
-        "id": "2026-12-14|einsatzleiter|erste-schicht-setzen|B08-M16#woche3",
+        "id": "2026-12-14|einsatzleiter|plan-endgueltig|B08-KW01-2027#woche3",
         "datei": "2026-12-14.woche3.json",
         "tag": "2026-12-14",
         "baustelle": "B08",
         "tor": "planungRepository.writeWeek",
-        "grund": "le nouvel Auftrag travaille dans la fenêtre"
-      },
-      {
-        "id": "2026-12-14|lnb|schlussrechnung-zuordnen|B03-RE-VT2609-9003-S#woche3",
-        "datei": "2026-12-14.woche3.json",
-        "tag": "2026-12-14",
-        "baustelle": "B03",
-        "tor": "rechnungRepository.zeitraumZuordnen",
-        "grund": "un chantier du cahier travaille après baustellenEnde"
-      },
-      {
-        "id": "2026-12-15|mitarbeiter|schicht-bestaetigen|B08-M16#woche3",
-        "datei": "2026-12-15.woche3.json",
-        "tag": "2026-12-15",
-        "baustelle": "B08",
-        "tor": "bestaetigungRepository.antwort",
-        "grund": "le nouvel Auftrag travaille dans la fenêtre"
-      },
-      {
-        "id": "2026-12-15|material|position-status|B08-2026-12-15#woche3",
-        "datei": "2026-12-15.woche3.json",
-        "tag": "2026-12-15",
-        "baustelle": "B08",
-        "tor": "planungRepository.writeWeek",
-        "grund": "le nouvel Auftrag travaille dans la fenêtre"
-      },
-      {
-        "id": "2026-12-15|einsatzleiter|kasten-nach-plan|B08-2026-12-14#woche3",
-        "datei": "2026-12-15.woche3.json",
-        "tag": "2026-12-14",
-        "baustelle": "B08",
-        "tor": "zeitbefundRepository.kastenNachPlan",
-        "grund": "le nouvel Auftrag travaille dans la fenêtre"
-      },
-      {
-        "id": "2026-12-15|einsatzleiter|durchfuehrung-feststellen|B08-M16#woche3",
-        "datei": "2026-12-15.woche3.json",
-        "tag": "2026-12-15",
-        "baustelle": "B08",
-        "tor": "durchfuehrungRepository.setzen",
-        "grund": "le nouvel Auftrag travaille dans la fenêtre"
-      },
-      {
-        "id": "2026-12-15|einsatzleiter|durchfuehrung-feststellen|B08-M08-M11#woche3",
-        "datei": "2026-12-15.woche3.json",
-        "tag": "2026-12-15",
-        "baustelle": "B08",
-        "tor": "durchfuehrungRepository.setzen",
-        "grund": "le nouvel Auftrag travaille dans la fenêtre"
-      },
-      {
-        "id": "2026-12-15|einsatzleiter|ist-setzen|B08-M16#woche3",
-        "datei": "2026-12-15.woche3.json",
-        "tag": "2026-12-15",
-        "baustelle": "B08",
-        "tor": "zeitbefundRepository.istSetzen",
-        "grund": "le nouvel Auftrag travaille dans la fenêtre"
-      },
-      {
-        "id": "2026-12-15|einsatzleiter|ist-setzen|B08-M08-M11#woche3",
-        "datei": "2026-12-15.woche3.json",
-        "tag": "2026-12-15",
-        "baustelle": "B08",
-        "tor": "zeitbefundRepository.istSetzen",
-        "grund": "le nouvel Auftrag travaille dans la fenêtre"
-      },
-      {
-        "id": "2026-12-16|mitarbeiter|schicht-bestaetigen|B08-16-12-M16#woche3",
-        "datei": "2026-12-16.woche3.json",
-        "tag": "2026-12-16",
-        "baustelle": "B08",
-        "tor": "bestaetigungRepository.antwort",
         "grund": "le nouvel Auftrag travaille dans la fenêtre"
       }
     ]
@@ -4208,7 +4095,7 @@
       "schichten": 13,
       "bestaetigt": 13,
       "rechnung": "RE-VT2609-9003-S",
-      "kfz": "c7028c27-2d2e-4d0c-bf18-6575cf8e4f14"
+      "kfz": "a27acdb9-e56e-426b-a576-d6e0b70cad1e"
     },
     "lohnBaustelle": {
       "B05": 10200,
