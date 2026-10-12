@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-10-12T00:12:16.594Z",
+ "erzeugtAm": "2026-10-12T04:50:11.507Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "drehbuch": {
@@ -31209,7 +31209,7 @@
     "kv:state:antraege"
    ],
    "orte": [
-    "src/legacy/App.jsx:1912"
+    "src/legacy/App.jsx:1920"
    ],
    "liensDuMemeFait": [
     "verwaltungRepository.mitarbeiterEntfernt>kv:state:antraege",
@@ -31223,7 +31223,14 @@
     "2026-12-14|mitarbeiter|verfuegbarkeit|M07#woche3"
    ],
    "gestesCompte": 1,
-   "motif": "le nom cité n'existe ni comme porte d'écriture ni comme porte de lecture, et aucune écriture hors porte ne porte ce nom : à reprendre par le lot qui a converti ce geste"
+   "definiEn": [
+    "src/legacy/App.jsx:20997"
+   ],
+   "parCeQuElleAppelle": [
+    "setVerf",
+    "spiegelSchreiben"
+   ],
+   "motif": "le nom cité est résolu dans le code, mais ce qu'il touche n'ouvre aucun lien entre modules"
   },
   "App.mutiereAnwesen": {
    "gestes": [
@@ -31241,8 +31248,8 @@
     "kv:state:anwesen"
    ],
    "orte": [
-    "src/legacy/App.jsx:2105",
-    "src/legacy/App.jsx:2132"
+    "src/legacy/App.jsx:2113",
+    "src/legacy/App.jsx:2140"
    ],
    "liensDuMemeFait": [
     "zeitbefundRepository.istSetzen>kv:state:anwesen",
@@ -31264,7 +31271,7 @@
     "kv:app:stammdaten"
    ],
    "orte": [
-    "src/legacy/App.jsx:2404"
+    "src/legacy/App.jsx:2412"
    ],
    "liensDuMemeFait": [
     "funktionenRepository.funktionenBestaetigen>kv:app:stammdaten",
@@ -31277,7 +31284,10 @@
     "2026-11-26|mitarbeiter|funktion|mitarbeiter-passwort#v3"
    ],
    "gestesCompte": 1,
-   "motif": "le nom cité n'existe ni comme porte d'écriture ni comme porte de lecture, et aucune écriture hors porte ne porte ce nom : à reprendre par le lot qui a converti ce geste"
+   "definiEn": [
+    "src/legacy/App.jsx:21070"
+   ],
+   "motif": "le nom cité est résolu dans le code, mais ce qu'il touche n'ouvre aucun lien entre modules"
   },
   "App.setFuelwk": {
    "gestes": [
@@ -31288,7 +31298,7 @@
     "kv:state:fuelwk"
    ],
    "orte": [
-    "src/legacy/App.jsx:1937"
+    "src/legacy/App.jsx:1945"
    ],
    "motif": "le nom cité n'est pas une porte du Gate Sweep : il écrit hors de toute porte, et aucune porte n'écrit ce fait, donc aucun lien n'existe et aucun des onze contrôles ne couvre ce geste"
   },
@@ -31301,7 +31311,7 @@
     "kv:state:ln"
    ],
    "orte": [
-    "src/legacy/App.jsx:1951"
+    "src/legacy/App.jsx:1959"
    ],
    "liensDuMemeFait": [
     "lnDossierRepository.phaseSetzen>kv:state:ln",
@@ -31341,7 +31351,7 @@
     "kv:state:msgs"
    ],
    "orte": [
-    "src/legacy/App.jsx:1928"
+    "src/legacy/App.jsx:1936"
    ],
    "motif": "le nom cité n'est pas une porte du Gate Sweep : il écrit hors de toute porte, et aucune porte n'écrit ce fait, donc aucun lien n'existe et aucun des onze contrôles ne couvre ce geste"
   },
@@ -31355,7 +31365,7 @@
     "kv:state:psaq"
    ],
    "orte": [
-    "src/legacy/App.jsx:2045"
+    "src/legacy/App.jsx:2053"
    ],
    "motif": "le nom cité n'est pas une porte du Gate Sweep : il écrit hors de toute porte, et aucune porte n'écrit ce fait, donc aucun lien n'existe et aucun des onze contrôles ne couvre ce geste"
   },
@@ -31368,7 +31378,7 @@
     "kv:state:qualis"
    ],
    "orte": [
-    "src/legacy/App.jsx:1947"
+    "src/legacy/App.jsx:1955"
    ],
    "liensDuMemeFait": [
     "verwaltungRepository.mitarbeiterEntfernt>kv:state:qualis"
@@ -31387,7 +31397,26 @@
     "2026-11-29|kraftstoff|funktion|kraftstoff-parametres#v3"
    ],
    "gestesCompte": 12,
-   "motif": "le nom cité n'existe ni comme porte d'écriture ni comme porte de lecture, et aucune écriture hors porte ne porte ce nom : à reprendre par le lot qui a converti ce geste"
+   "definiEn": [
+    "src/legacy/App.jsx:2404"
+   ],
+   "parCeQuElleAppelle": [
+    "MITARBEITER_COLLATOR.compare",
+    "letzteSchreibfolge",
+    "mitarbeiterAlphabetisch",
+    "normSd",
+    "ohneNamen",
+    "schreibFehlerText",
+    "stammdatenFolge.plane",
+    "stammdatenLesen",
+    "stammdatenSchreiben"
+   ],
+   "liensParCeQuElleAppelle": [
+    "funktionenRepository.funktionenBestaetigen>kv:app:stammdaten",
+    "funktionenRepository.funktionenZuruecknehmen>kv:app:stammdaten",
+    "lohnRepository.vmaRegelSetzen>kv:state:lohnsaetze"
+   ],
+   "motif": "le nom cité n'est pas une porte mais une fonction, un setter d'écran ou une fonction serveur, résolue dans le code : les liens nommés sont ceux des portes et des faits qu'elle touche"
   },
   "App.setVerf": {
    "gestes": [
@@ -31398,7 +31427,7 @@
     "kv:state:verf"
    ],
    "orte": [
-    "src/legacy/App.jsx:2024"
+    "src/legacy/App.jsx:2032"
    ],
    "motif": "le nom cité n'est pas une porte du Gate Sweep : il écrit hors de toute porte, et aucune porte n'écrit ce fait, donc aucun lien n'existe et aucun des onze contrôles ne couvre ce geste"
   },
@@ -31412,10 +31441,10 @@
     "kv:foto:d:*"
    ],
    "orte": [
-    "src/legacy/App.jsx:17261",
-    "src/legacy/App.jsx:17262",
-    "src/legacy/App.jsx:21024",
-    "src/legacy/App.jsx:21027"
+    "src/legacy/App.jsx:17292",
+    "src/legacy/App.jsx:17293",
+    "src/legacy/App.jsx:21061",
+    "src/legacy/App.jsx:21064"
    ],
    "motif": "le nom cité n'est pas une porte du Gate Sweep : il écrit hors de toute porte, et aucune porte n'écrit ce fait, donc aucun lien n'existe et aucun des onze contrôles ne couvre ce geste"
   },
@@ -31424,49 +31453,109 @@
     "2026-11-28|verwaltung|funktion|kunden-r6#v3"
    ],
    "gestesCompte": 1,
-   "motif": "le nom cité n'existe ni comme porte d'écriture ni comme porte de lecture, et aucune écriture hors porte ne porte ce nom : à reprendre par le lot qui a converti ce geste"
+   "definiEn": [
+    "src/modules/verwaltung/components/KundenStammdaten.jsx:115"
+   ],
+   "parCeQuElleAppelle": [
+    "AUSFALL_REGELN.includes",
+    "LNW_TYPEN.includes",
+    "PERIODIZITAETEN.includes",
+    "kundeSetzen",
+    "melde",
+    "normKundenStamm",
+    "refusKunde",
+    "txt"
+   ],
+   "motif": "le nom cité est résolu dans le code, mais ce qu'il touche n'ouvre aucun lien entre modules"
   },
   "LohnBereich.pauseSchreiben": {
    "gestes": [
     "2026-11-30|lohn|funktion|lohn-pausenregeln#v3"
    ],
    "gestesCompte": 1,
-   "motif": "le nom cité n'existe ni comme porte d'écriture ni comme porte de lecture, et aucune écriture hors porte ne porte ce nom : à reprendre par le lot qui a converti ce geste"
+   "definiEn": [
+    "src/modules/lohn/components/LohnBereich.jsx:1697"
+   ],
+   "parCeQuElleAppelle": [
+    "normPausen",
+    "setPausenregel"
+   ],
+   "motif": "le nom cité est résolu dans le code, mais ce qu'il touche n'ouvre aucun lien entre modules"
   },
   "LohnBereich.setAbsenzRegel": {
    "gestes": [
     "2026-11-30|lohn|funktion|lohn-absenzen-lohn#v3"
    ],
    "gestesCompte": 1,
-   "motif": "le nom cité n'existe ni comme porte d'écriture ni comme porte de lecture, et aucune écriture hors porte ne porte ce nom : à reprendre par le lot qui a converti ce geste"
+   "definiEn": [
+    "src/modules/lohn/components/LohnBereich.jsx:1737"
+   ],
+   "motif": "le nom cité est résolu dans le code, mais ce qu'il touche n'ouvre aucun lien entre modules"
   },
   "LohnBereich.setLohnSatz": {
    "gestes": [
     "2026-11-30|lohn|funktion|lohn-stundenloehne#v3"
    ],
    "gestesCompte": 1,
-   "motif": "le nom cité n'existe ni comme porte d'écriture ni comme porte de lecture, et aucune écriture hors porte ne porte ce nom : à reprendre par le lot qui a converti ce geste"
+   "definiEn": [
+    "src/modules/lohn/components/LohnBereich.jsx:1673"
+   ],
+   "motif": "le nom cité est résolu dans le code, mais ce qu'il touche n'ouvre aucun lien entre modules"
   },
   "LohnBereich.setNachweisSatz": {
    "gestes": [
     "2026-11-30|lohn|funktion|lohn-nachweis-saetze#v3"
    ],
    "gestesCompte": 1,
-   "motif": "le nom cité n'existe ni comme porte d'écriture ni comme porte de lecture, et aucune écriture hors porte ne porte ce nom : à reprendre par le lot qui a converti ce geste"
+   "definiEn": [
+    "src/modules/lohn/components/LohnBereich.jsx:1758"
+   ],
+   "parCeQuElleAppelle": [
+    "regelFuer"
+   ],
+   "motif": "le nom cité est résolu dans le code, mais ce qu'il touche n'ouvre aucun lien entre modules"
   },
   "LohnBereich.setRegel": {
    "gestes": [
     "2026-11-30|lohn|funktion|lohn-zuschlag-saetze#v3"
    ],
    "gestesCompte": 1,
-   "motif": "le nom cité n'existe ni comme porte d'écriture ni comme porte de lecture, et aucune écriture hors porte ne porte ce nom : à reprendre par le lot qui a converti ce geste"
+   "definiEn": [
+    "src/modules/lohn/components/LohnBereich.jsx:1682"
+   ],
+   "parCeQuElleAppelle": [
+    "lohnartFuerRegel",
+    "mitFestenLohnarten"
+   ],
+   "motif": "le nom cité est résolu dans le code, mais ce qu'il touche n'ouvre aucun lien entre modules"
   },
   "MsgsView.send": {
    "gestes": [
     "2026-11-29|unterkunft|funktion|unterkunft-msgs#v3"
    ],
    "gestesCompte": 1,
-   "motif": "le nom cité n'existe ni comme porte d'écriture ni comme porte de lecture, et aucune écriture hors porte ne porte ce nom : à reprendre par le lot qui a converti ce geste"
+   "definiEn": [
+    "src/legacy/App.jsx:13223"
+   ],
+   "appellePortes": [
+    "notificationsRepository.sendeAlle"
+   ],
+   "parCeQuElleAppelle": [
+    "ROLLEN_WORTE.has",
+    "akteurPerson",
+    "chatVorschau",
+    "laeute",
+    "mitteilungNotif",
+    "notificationsRepository.sendeAlle",
+    "setMsgs",
+    "spiegelSchreiben",
+    "verlaufAkteur"
+   ],
+   "liensParCeQuElleAppelle": [
+    "notificationsRepository.sendeAlle>kv:state:notifv2",
+    "notificationsRepository.sendeAlle>tabelle:notifications"
+   ],
+   "motif": "le nom cité n'est pas une porte mais une fonction, un setter d'écran ou une fonction serveur, résolue dans le code : les liens nommés sont ceux des portes et des faits qu'elle touche"
   },
   "NachweisTab.setVormonat": {
    "gestes": [
@@ -31487,7 +31576,16 @@
     "2026-11-29|verwaltung|funktion|ko-r1#v3"
    ],
    "gestesCompte": 1,
-   "motif": "le nom cité n'existe ni comme porte d'écriture ni comme porte de lecture, et aucune écriture hors porte ne porte ce nom : à reprendre par le lot qui a converti ce geste"
+   "definiEn": [
+    "src/legacy/App.jsx:18575",
+    "src/legacy/App.jsx:18622"
+   ],
+   "parCeQuElleAppelle": [
+    "mitarbeiterAlphabetisch",
+    "setStammdaten",
+    "stammdatenFolge.plane"
+   ],
+   "motif": "le nom cité est résolu dans le code, mais ce qu'il touche n'ouvre aucun lien entre modules"
   },
   "admin-accounts.invite": {
    "gestes": [
@@ -31495,28 +31593,57 @@
     "2026-12-11|verwaltung|konto-einladen|M16#woche3"
    ],
    "gestesCompte": 2,
-   "motif": "le nom cité n'existe ni comme porte d'écriture ni comme porte de lecture, et aucune écriture hors porte ne porte ce nom : à reprendre par le lot qui a converti ce geste"
+   "fonctionServeur": "supabase/functions/admin-accounts",
+   "motif": "le nom cité est une fonction serveur Deno (supabase/functions/admin-accounts) : elle agit hors du navigateur, aucun lien du registre ne la porte"
   },
   "aufschub.spaeter": {
    "gestes": [
     "2026-11-29|master|funktion|lage-r3#v3"
    ],
    "gestesCompte": 1,
-   "motif": "le nom cité n'existe ni comme porte d'écriture ni comme porte de lecture, et aucune écriture hors porte ne porte ce nom : à reprendre par le lot qui a converti ce geste"
+   "definiEn": [
+    "src/lib/smart/aufschub.js:88"
+   ],
+   "parCeQuElleAppelle": [
+    "aufschubMerken",
+    "aufschubNeu",
+    "faktAbdruck",
+    "listeLesen",
+    "listeSchreiben",
+    "morgenFrueh",
+    "txt"
+   ],
+   "motif": "le nom cité est résolu dans le code, mais ce qu'il touche n'ouvre aucun lien entre modules"
   },
   "backendFlag.setzeReadFrom": {
    "gestes": [
     "2026-11-26|master|funktion|master-lese-umschalter#v3"
    ],
    "gestesCompte": 1,
-   "motif": "le nom cité n'existe ni comme porte d'écriture ni comme porte de lecture, et aucune écriture hors porte ne porte ce nom : à reprendre par le lot qui a converti ce geste"
+   "definiEn": [
+    "src/data/backendFlag.js:195"
+   ],
+   "parCeQuElleAppelle": [
+    "edgeFehler",
+    "r.json",
+    "sb"
+   ],
+   "motif": "le nom cité est résolu dans le code, mais ce qu'il touche n'ouvre aucun lien entre modules"
   },
   "backendFlag.setzeRollenV2": {
    "gestes": [
     "2026-11-26|master|funktion|master-v2-rollen#v3"
    ],
    "gestesCompte": 1,
-   "motif": "le nom cité n'existe ni comme porte d'écriture ni comme porte de lecture, et aucune écriture hors porte ne porte ce nom : à reprendre par le lot qui a converti ce geste"
+   "definiEn": [
+    "src/data/backendFlag.js:182"
+   ],
+   "parCeQuElleAppelle": [
+    "edgeFehler",
+    "r.json",
+    "sb"
+   ],
+   "motif": "le nom cité est résolu dans le code, mais ce qu'il touche n'ouvre aucun lien entre modules"
   },
   "backup.adminProtokolleLoeschen": {
    "gestes": [
@@ -32894,7 +33021,329 @@
     "2026-12-13|master|backup-woche|KW50#woche3"
    ],
    "gestesCompte": 2,
-   "motif": "le nom cité n'existe ni comme porte d'écriture ni comme porte de lecture, et aucune écriture hors porte ne porte ce nom : à reprendre par le lot qui a converti ce geste"
+   "definiEn": [
+    "src/lib/backup.js:838"
+   ],
+   "appellePortes": [
+    "notificationsRepository.sende"
+   ],
+   "parCeQuElleAppelle": [
+    "aktuelleWelt",
+    "archivScheiben",
+    "backupDateiname",
+    "backupSpur",
+    "dpAvatarId",
+    "sGet",
+    "sammleBackup"
+   ],
+   "liensParCeQuElleAppelle": [
+    "anschlaegeRepository.aendern>kv:state:anschlaege",
+    "anschlaegeRepository.alsGelesen>kv:state:anschlag_lesungen",
+    "anschlaegeRepository.erstellen>kv:state:anschlaege",
+    "anschlaegeRepository.erstellen>kv:state:anschlag_lesungen",
+    "anschlaegeRepository.lesungZuruecknehmen>kv:state:anschlag_lesungen",
+    "anschlaegeRepository.loeschen>kv:state:anschlaege",
+    "anschlaegeRepository.loeschen>kv:state:dateien_status",
+    "anschlaegeRepository.migriereVomLegacy>kv:state:anschlaege",
+    "anschlaegeRepository.migriereVomLegacy>kv:state:anschlag_lesungen",
+    "auditMappeRepository.anlegen>kv:state:auditmappen",
+    "auditMappeRepository.befundSetzen>kv:state:auditmappen",
+    "auditMappeRepository.gleisSetzen>kv:state:auditmappen",
+    "auditMappeRepository.umfangSetzen>kv:state:auditmappen",
+    "auditMappeRepository.wiederherstellen>kv:state:auditmappen",
+    "auditMappeRepository.zurueckziehen>kv:state:auditmappen",
+    "befundRepository.aufgabeVerknuepfen>kv:state:koordination",
+    "befundRepository.befundAnlegen>kv:state:koordination",
+    "bestaetigungRepository.antwort>kv:state:conf2",
+    "bestaetigungRepository.bloeckeVerschieben>kv:state:conf2",
+    "bestaetigungRepository.wocheBestaetigen>kv:state:conf2",
+    "bestaetigungRepository.zeileEntfernt>kv:state:conf2",
+    "bestaetigungRepository.zuruecknehmen>kv:state:conf2",
+    "chatRepository.abteilungPosteingang>kv:state:chatindex",
+    "chatRepository.bloeckeVerschieben>kv:state:chatindex",
+    "dateienRepository.baustelleArchivieren>kv:state:dateien_archiv",
+    "dateienRepository.baustelleArchivieren>kv:state:dateien_status",
+    "dateienRepository.fotoHinzufuegen>kv:state:baustellenfotos",
+    "dateienRepository.fotoLoeschen>kv:state:baustellenfotos",
+    "dateienRepository.fotoVerschieben>kv:state:baustellenfotos",
+    "dateienRepository.fotoWiederherstellen>kv:state:baustellenfotos",
+    "dateienRepository.statusEntfernen>kv:state:dateien_status",
+    "dateienRepository.statusSetzen>kv:state:dateien_status",
+    "dokumentAblage.anManagerZurueck>kv:state:fileindex",
+    "dokumentAblage.exportieren>kv:state:fileindex",
+    "dokumentAblage.freigeben>kv:state:fileindex",
+    "dokumentAblage.papierLnAnlegen>kv:state:fileindex",
+    "dokumentAblage.rueckgabe>kv:state:fileindex",
+    "dokumentAblage.unterschreiben>kv:state:fileindex",
+    "dokumentAblage.versenden>kv:state:fileindex",
+    "dossierRepository.abgleichen>kv:state:dossiers",
+    "dossierRepository.anlegen>kv:state:dossiers",
+    "dossierRepository.aufschieben>kv:state:dossiers",
+    "dossierRepository.aufschieben>kv:state:koordination",
+    "dossierRepository.entscheiden>kv:state:dossiers",
+    "dossierRepository.entscheiden>kv:state:koordination",
+    "dossierRepository.ketteVermerken>kv:state:dossiers",
+    "dossierRepository.loesungBestaetigen>kv:state:dossiers",
+    "dossierRepository.weitergeben>kv:state:dossiers",
+    "dossierRepository.wiederOeffnen>kv:state:dossiers",
+    "dossierRepository.wiederOeffnen>kv:state:koordination",
+    "durchfuehrungRepository.alleDurchgefuehrt>kv:state:notation",
+    "durchfuehrungRepository.setzen>kv:state:notation",
+    "fuhrparkRepository.einstellungenSpeichern>kv:state:fuhrpark",
+    "fuhrparkRepository.ereignisLoeschen>kv:state:fuhrpark",
+    "fuhrparkRepository.ereignisSpeichern>kv:state:fuhrpark",
+    "fuhrparkRepository.fahrzeugAnfrageErledigen>kv:state:fuhrpark",
+    "fuhrparkRepository.fahrzeugAnfrageStellen>kv:state:fuhrpark",
+    "fuhrparkRepository.fahrzeugDokumentAnlegen>kv:state:fuhrpark",
+    "fuhrparkRepository.fahrzeugDokumentLoeschen>kv:state:fuhrpark",
+    "fuhrparkRepository.fuehrerscheinSetzen>kv:state:fuhrpark",
+    "fuhrparkRepository.kfzKostenLoeschen>kv:state:fuhrpark",
+    "fuhrparkRepository.kfzKostenSpeichern>kv:state:fuhrpark",
+    "fuhrparkRepository.loeschen>kv:state:fuhrpark",
+    "fuhrparkRepository.mitarbeiterEntfernt>kv:state:fuhrpark",
+    "fuhrparkRepository.panneMelden>kv:state:fuhrpark",
+    "fuhrparkRepository.panneStatusSetzen>kv:state:fuhrpark",
+    "fuhrparkRepository.protokollAnlegen>kv:state:fuhrpark",
+    "fuhrparkRepository.protokollWiderrufen>kv:state:fuhrpark",
+    "fuhrparkRepository.speichern>kv:state:fuhrpark",
+    "fuhrparkRepository.versicherungLoeschen>kv:state:fuhrpark",
+    "fuhrparkRepository.versicherungSpeichern>kv:state:fuhrpark",
+    "fuhrparkRepository.zuordnen>kv:state:fuhrpark",
+    "fuhrparkRepository.zuordnungPeriodeBearbeiten>kv:state:fuhrpark",
+    "fuhrparkRepository.zuordnungPeriodeLoeschen>kv:state:fuhrpark",
+    "fuhrparkRepository.zuordnungPeriodeSpeichern>kv:state:fuhrpark",
+    "funktionenRepository.funktionenBestaetigen>kv:app:stammdaten",
+    "funktionenRepository.funktionenBestaetigen>kv:state:verwaltung",
+    "funktionenRepository.funktionenZuruecknehmen>kv:app:stammdaten",
+    "funktionenRepository.funktionenZuruecknehmen>kv:state:verwaltung",
+    "kanalRepository.alsGelesen>kv:state:sakrakanal",
+    "kanalRepository.pinnen>kv:state:sakrakanal",
+    "kanalRepository.senden>kv:state:sakrakanal",
+    "kettenRepository.abbrechen>kv:state:ketten",
+    "kettenRepository.freigeben>kv:state:ketten",
+    "kettenRepository.schrittAusfuehren>kv:state:ketten",
+    "kettenRepository.schrittWiederholen>kv:state:ketten",
+    "kettenRepository.schrittZurueckziehen>kv:state:ketten",
+    "kettenRepository.starten>kv:state:ketten",
+    "kettenRepository.vorbereiten>kv:state:ketten",
+    "koordinationRepository.berichtAlsGelesen>kv:state:koordination",
+    "koordinationRepository.berichtAnlageEntfernen>kv:state:koordination",
+    "koordinationRepository.berichtAnlageNachreichen>kv:state:koordination",
+    "koordinationRepository.berichtArchivieren>kv:state:koordination",
+    "koordinationRepository.berichtGelesen>kv:state:koordination",
+    "koordinationRepository.berichtLoeschen>kv:state:koordination",
+    "koordinationRepository.berichtSpeichern>kv:state:koordination",
+    "koordinationRepository.berichtStatusSetzen>kv:state:koordination",
+    "koordinationRepository.berichtWiederherstellen>kv:state:koordination",
+    "koordinationRepository.entscheidungAblehnen>kv:state:koordination",
+    "koordinationRepository.entscheidungAufschubZuruecknehmen>kv:state:koordination",
+    "koordinationRepository.entscheidungSchliessen>kv:state:koordination",
+    "koordinationRepository.entscheidungVertagen>kv:state:koordination",
+    "koordinationRepository.entscheidungZuruecknehmen>kv:state:koordination",
+    "koordinationRepository.todoLoeschen>kv:state:koordination",
+    "koordinationRepository.todoNachricht>kv:state:koordination",
+    "koordinationRepository.todoOrganisation>kv:state:koordination",
+    "koordinationRepository.todoOrganisationAkzeptieren>kv:state:koordination",
+    "koordinationRepository.todoOrganisationZurueckziehen>kv:state:koordination",
+    "koordinationRepository.todoPruefungAufheben>kv:state:koordination",
+    "koordinationRepository.todoSpeichern>kv:state:koordination",
+    "koordinationRepository.todoStatus>kv:state:koordination",
+    "koordinationRepository.zielLoeschen>kv:state:koordination",
+    "koordinationRepository.zielRueckmelden>kv:state:koordination",
+    "koordinationRepository.zielSpeichern>kv:state:koordination",
+    "koordinationRepository.zielStatus>kv:state:koordination",
+    "kraftstoffRepository.ablehnen>kv:state:fuelreq",
+    "kraftstoffRepository.anfrageWiederOeffnen>kv:state:fuelreq",
+    "kraftstoffRepository.annehmen>kv:state:fuelreq",
+    "kraftstoffRepository.aufrechnungFreischalten>kv:state:fuelreq",
+    "kraftstoffRepository.belegEinreichen>kv:state:fuelreq",
+    "kraftstoffRepository.belegEinreichen>kv:state:tankbelegzuordnung",
+    "kraftstoffRepository.belegErgaenzen>kv:state:fuelreq",
+    "kraftstoffRepository.belegPruefen>kv:state:fuelreq",
+    "kraftstoffRepository.belegPruefen>kv:state:tankbelegzuordnung",
+    "kraftstoffRepository.belegverlustErfassen>kv:state:fuelreq",
+    "kraftstoffRepository.belegverlustZuruecknehmen>kv:state:fuelreq",
+    "kraftstoffRepository.bewegungStornieren>kv:state:fuelreq",
+    "kraftstoffRepository.chatSenden>kv:state:fuelreq",
+    "kraftstoffRepository.einreichen>kv:state:fuelreq",
+    "kraftstoffRepository.erinnern>kv:state:fuelreq",
+    "kraftstoffRepository.freigabeKorrigieren>kv:state:fuelreq",
+    "kraftstoffRepository.lohnabzugAblehnen>kv:state:fuelreq",
+    "kraftstoffRepository.lohnabzugBestaetigen>kv:state:fuelreq",
+    "kraftstoffRepository.lohnabzugStornieren>kv:state:fuelreq",
+    "kraftstoffRepository.lohnabzugVorschlagen>kv:state:fuelreq",
+    "kraftstoffRepository.pruefungWiederOeffnen>kv:state:fuelreq",
+    "kraftstoffRepository.pruefungWiederOeffnen>kv:state:tankbelegzuordnung",
+    "kraftstoffRepository.rueckzahlungAnfordern>kv:state:fuelreq",
+    "kraftstoffRepository.rueckzahlungErledigen>kv:state:fuelreq",
+    "kraftstoffRepository.rueckzahlungWiederOeffnen>kv:state:fuelreq",
+    "kraftstoffRepository.tankbelegDirektAnlegen>kv:state:fuelreq",
+    "kraftstoffRepository.tankbelegDirektLoeschen>kv:state:fuelreq",
+    "kraftstoffRepository.tankbelegWiederherstellen>kv:state:fuelreq",
+    "kraftstoffRepository.tankbelegWiederherstellen>kv:state:tankbelegzuordnung",
+    "kraftstoffRepository.verbrauchRegelnSpeichern>kv:state:fuelreq",
+    "kraftstoffRepository.vorschussFehlend>kv:state:fuelreq",
+    "lehrenRepository.lehreSchliessen>kv:state:lehren",
+    "lehrenRepository.lehreSchreiben>kv:state:lehren",
+    "lehrenRepository.lehreWiederoeffnen>kv:state:lehren",
+    "lnDossierRepository.phaseSetzen>kv:state:ln",
+    "lnDossierRepository.phaseZuruecknehmen>kv:state:ln",
+    "lnManagementRepository.ablehnen>kv:state:koordination",
+    "lnManagementRepository.ablehnen>kv:state:ln",
+    "lnManagementRepository.akzeptanzZuruecknehmen>kv:state:ln",
+    "lnManagementRepository.akzeptieren>kv:state:ln",
+    "lnManagementRepository.alsErhalten>kv:state:ln",
+    "lnManagementRepository.boxAkzeptieren>kv:state:ln",
+    "lnManagementRepository.boxManuellZuordnen>kv:state:ln",
+    "lnManagementRepository.boxNeuZuordnen>kv:state:ln",
+    "lnManagementRepository.boxZuordnungAufheben>kv:state:ln",
+    "lnManagementRepository.dateiLoeschen>kv:state:ln",
+    "lnManagementRepository.dateiWiederherstellen>kv:state:ln",
+    "lnManagementRepository.entkoppeln>kv:state:ln",
+    "lnManagementRepository.lnHochladen>kv:state:ln",
+    "lnManagementRepository.neuZuordnen>kv:state:ln",
+    "lnManagementRepository.tankbelegAufheben>kv:state:tankbelegzuordnung",
+    "lnManagementRepository.tankbelegDateiLoeschen>kv:state:fuelreq",
+    "lnManagementRepository.tankbelegMehrfachZuordnen>kv:state:tankbelegzuordnung",
+    "lnManagementRepository.tankbelegZuordnen>kv:state:tankbelegzuordnung",
+    "lnManagementRepository.tankbelegZuordnungFreigeben>kv:state:tankbelegzuordnung",
+    "lnManagementRepository.tankbelegZuordnungVerwerfen>kv:state:tankbelegzuordnung",
+    "lnManagementRepository.zeitraumAlleZuordnen>kv:state:ln",
+    "lnPostfachRepository.ausnahmeSetzen>kv:state:ln_postfach",
+    "lnPostfachRepository.ausnahmeZuruecknehmen>kv:state:ln_postfach",
+    "lnPostfachRepository.erwartungBestaetigen>kv:state:ln_postfach",
+    "lnPostfachRepository.erwartungZuruecknehmen>kv:state:ln_postfach",
+    "lnPostfachRepository.kwOeffnen>kv:state:ln_postfach",
+    "lnPostfachRepository.kwSchliessen>kv:state:ln_postfach",
+    "lnPostfachRepository.prioritaetSetzen>kv:state:ln_postfach",
+    "lnRepository.einreichen>kv:state:ln",
+    "lnRepository.entfernen>kv:state:ln",
+    "lohnRepository.konfigSetzen>kv:state:lohnkonfig",
+    "notationRepository.bewertungEinmalig>kv:state:notation",
+    "notationRepository.bewertungHinzufuegen>kv:state:notation",
+    "notationRepository.bewertungLoeschen>kv:state:notation",
+    "notationRepository.bewertungZuruecknehmen>kv:state:notation",
+    "notationRepository.ereignisEntscheiden>kv:state:notation",
+    "notationRepository.puenktlichkeitBuchen>kv:state:notation",
+    "notationRepository.puenktlichkeitStornieren>kv:state:notation",
+    "notationRepository.regelnSpeichern>kv:state:notation",
+    "notationRepository.regelnZuruecksetzen>kv:state:notation",
+    "notationRepository.schuldEntscheiden>kv:state:notation",
+    "notationRepository.stellungnahmeAntworten>kv:state:notation",
+    "notationRepository.stellungnahmeLoeschen>kv:state:notation",
+    "notationRepository.stellungnahmeSpeichern>kv:state:notation",
+    "notationRepository.stellungnahmeStatus>kv:state:notation",
+    "notificationsRepository.sende>kv:state:notifv2",
+    "notificationsRepository.sende>tabelle:notifications",
+    "planungRepository.writeIndex>kv:plan:index",
+    "rechnungRepository.ablehnen>kv:state:rechnungzuordnung",
+    "rechnungRepository.aufheben>kv:state:rechnungzuordnung",
+    "rechnungRepository.bestaetigen>kv:state:rechnungzuordnung",
+    "rechnungRepository.vorschlagWiederherstellen>kv:state:rechnungzuordnung",
+    "rechnungRepository.zeitraumZuordnen>kv:state:rechnungzuordnung",
+    "rueckRepository.abwesenheitAbgleichen>kv:state:conf2",
+    "rueckRepository.abwesenheitAbgleichen>kv:state:planungsfaelle",
+    "rueckRepository.erfassen>kv:state:warueck",
+    "rueckRepository.erinnern>kv:state:erinner",
+    "rueckRepository.fallErledigt>kv:state:planungsfaelle",
+    "rueckRepository.validieren>kv:state:conf2",
+    "rueckRepository.validieren>kv:state:warueck",
+    "rueckRepository.verwerfen>kv:state:warueck",
+    "sonstigeAntraegeRepository.abzugStornieren>kv:state:sonstige_antraege",
+    "sonstigeAntraegeRepository.antragBearbeiten>kv:state:sonstige_antraege",
+    "sonstigeAntraegeRepository.antragLoeschen>kv:state:sonstige_antraege",
+    "sonstigeAntraegeRepository.antragStellen>kv:state:sonstige_antraege",
+    "sonstigeAntraegeRepository.antragWiederherstellen>kv:state:sonstige_antraege",
+    "sonstigeAntraegeRepository.checkinBuchen>kv:state:notation",
+    "sonstigeAntraegeRepository.checkinBuchen>kv:state:sonstige_antraege",
+    "sonstigeAntraegeRepository.checkinKorrigieren>kv:state:notation",
+    "sonstigeAntraegeRepository.checkinKorrigieren>kv:state:sonstige_antraege",
+    "sonstigeAntraegeRepository.genehmigungZuruecknehmen>kv:state:sonstige_antraege",
+    "sonstigeAntraegeRepository.tauschKollegeAntwort>kv:state:sonstige_antraege",
+    "sonstigeAntraegeRepository.tauschKollegeAntwortZuruecknehmen>kv:state:sonstige_antraege",
+    "sonstigeAntraegeRepository.tauschUmsetzen>kv:state:sonstige_antraege",
+    "sonstigeAntraegeRepository.tauschZurueckziehen>kv:state:sonstige_antraege",
+    "sonstigeAntraegeRepository.vorschussAbziehen>kv:state:sonstige_antraege",
+    "statistikRepository.eigeneKostenLoeschen>kv:state:statistik",
+    "statistikRepository.eigeneKostenSpeichern>kv:state:statistik",
+    "statistikRepository.eigeneKostenWiederherstellen>kv:state:statistik",
+    "statistikRepository.kostenmodellSetzen>kv:state:statistik",
+    "statistikRepository.kostenmodellZuruecksetzen>kv:state:statistik",
+    "statistikRepository.zuordnungSetzen>kv:state:statistik",
+    "statistikRepository.zuordnungenEntscheiden>kv:state:statistik",
+    "statistikRepository.zuordnungenZuruecksetzen>kv:state:statistik",
+    "verwaltungRepository.dokumentEndgueltigLoeschen>kv:state:fileindex",
+    "verwaltungRepository.dokumentEndgueltigLoeschen>kv:state:personalakte",
+    "verwaltungRepository.dokumentEndgueltigLoeschen>kv:state:verwaltung",
+    "verwaltungRepository.dokumentLoeschen>kv:state:verwaltung",
+    "verwaltungRepository.dokumentPruefen>kv:state:personalakte",
+    "verwaltungRepository.dokumentPruefen>kv:state:verwaltung",
+    "verwaltungRepository.dokumentSpeichern>kv:state:personalakte",
+    "verwaltungRepository.dokumentSpeichern>kv:state:verwaltung",
+    "verwaltungRepository.dokumentTypEndgueltigLoeschen>kv:state:verwaltung",
+    "verwaltungRepository.dokumentTypLoeschen>kv:state:verwaltung",
+    "verwaltungRepository.dokumentTypPflichtUmschalten>kv:state:verwaltung",
+    "verwaltungRepository.dokumentTypSpeichern>kv:state:verwaltung",
+    "verwaltungRepository.dokumentTypWiederherstellen>kv:state:verwaltung",
+    "verwaltungRepository.dokumentTypenDublettenZusammenfuehren>kv:state:verwaltung",
+    "verwaltungRepository.dokumentWiederherstellen>kv:state:verwaltung",
+    "verwaltungRepository.einsatzFreigabeAnfordern>kv:state:verwaltung",
+    "verwaltungRepository.einsatzFreigabeEntscheiden>kv:state:verwaltung",
+    "verwaltungRepository.einsatzFreigabeZurueckziehen>kv:state:verwaltung",
+    "verwaltungRepository.funktionenSetzen>kv:state:verwaltung",
+    "verwaltungRepository.kostenLoeschen>kv:state:statistik",
+    "verwaltungRepository.kostenLoeschen>kv:state:verwaltung",
+    "verwaltungRepository.kostenSpeichern>kv:state:verwaltung",
+    "verwaltungRepository.kostenWiederherstellen>kv:state:statistik",
+    "verwaltungRepository.kostenWiederherstellen>kv:state:verwaltung",
+    "verwaltungRepository.medizinischOeffnen>kv:state:personalakte",
+    "verwaltungRepository.mitarbeiterEntfernt>kv:state:antraege",
+    "verwaltungRepository.mitarbeiterEntfernt>kv:state:fuhrpark",
+    "verwaltungRepository.mitarbeiterEntfernt>kv:state:qualis",
+    "verwaltungRepository.mitarbeiterEntfernt>kv:state:verwaltung",
+    "verwaltungRepository.personalakteTrennen>kv:state:personalakte",
+    "verwaltungRepository.personalakteTrennen>kv:state:verwaltung",
+    "verwaltungRepository.psaArtikelLoeschen>kv:state:verwaltung",
+    "verwaltungRepository.psaArtikelSpeichern>kv:state:verwaltung",
+    "verwaltungRepository.psaArtikelWiederherstellen>kv:state:verwaltung",
+    "verwaltungRepository.psaBestellungLiefern>kv:state:verwaltung",
+    "verwaltungRepository.psaBestellungLoeschen>kv:state:verwaltung",
+    "verwaltungRepository.psaBestellungSpeichern>kv:state:verwaltung",
+    "verwaltungRepository.psaBestellungWiederherstellen>kv:state:verwaltung",
+    "verwaltungRepository.psaLieferungStornieren>kv:state:verwaltung",
+    "verwaltungRepository.schulungLoeschen>kv:state:verwaltung",
+    "verwaltungRepository.schulungSpeichern>kv:state:verwaltung",
+    "verwaltungRepository.schulungWiederherstellen>kv:state:verwaltung",
+    "verwaltungRepository.standardTypenSicherstellen>kv:state:verwaltung",
+    "verwaltungRepository.uebertragVerfallAufheben>kv:state:verwaltung",
+    "verwaltungRepository.uebertragVerfallBuchen>kv:state:verwaltung",
+    "verwaltungRepository.urlaubJahrUebernehmen>kv:state:verwaltung",
+    "verwaltungRepository.urlaubSpeichern>kv:state:verwaltung",
+    "verwaltungRepository.urlaubStornieren>kv:state:verwaltung",
+    "verwaltungRepository.urlaubVerbuchen>kv:state:verwaltung",
+    "verwaltungRepository.urlaubVorlageEntfernen>kv:state:fileindex",
+    "verwaltungRepository.urlaubVorlageEntfernen>kv:state:verwaltung",
+    "verwaltungRepository.urlaubVorlageSetzen>kv:state:verwaltung",
+    "woerterbuchRepository.ablehnen>kv:state:woerterbuch",
+    "woerterbuchRepository.annehmen>kv:state:woerterbuch",
+    "woerterbuchRepository.vorschlagen>kv:state:woerterbuch",
+    "zeitbefundRepository.abwesenheitEintragen>kv:state:antraege",
+    "zeitbefundRepository.abwesenheitZuruecknehmen>kv:state:antraege",
+    "zeitbefundRepository.durchfuehrungSetzen>kv:state:notation",
+    "zeitbefundRepository.istSetzen>kv:state:anwesen",
+    "zeitbefundRepository.istSetzen>kv:state:ist",
+    "zeitbefundRepository.kastenNachPlan>kv:state:anwesen",
+    "zeitbefundRepository.kastenNachPlan>kv:state:ist",
+    "zeitbefundRepository.kastenNachPlanZuruecknehmen>kv:state:anwesen",
+    "zeitbefundRepository.kastenNachPlanZuruecknehmen>kv:state:ist",
+    "zeitbefundRepository.melden>kv:state:anwesen",
+    "zeitbefundRepository.melden>kv:state:ist",
+    "zeitbefundRepository.qualifizieren>kv:state:anwesen",
+    "zeitbefundRepository.qualifizieren>kv:state:ist",
+    "zeitbefundRepository.qualifizierungZuruecknehmen>kv:state:anwesen",
+    "zeitbefundRepository.qualifizierungZuruecknehmen>kv:state:ist"
+   ],
+   "motif": "le nom cité n'est pas une porte mais une fonction, un setter d'écran ou une fonction serveur, résolue dans le code : les liens nommés sont ceux des portes et des faits qu'elle touche"
   },
   "baustelleCascade.verwaisteBaustellendatenBereinigen": {
    "gestes": [
@@ -32915,21 +33364,52 @@
     "2026-12-15|einsatzleiter|nicht-planbar|U310-B#woche3"
    ],
    "gestesCompte": 1,
-   "motif": "le nom cité n'existe ni comme porte d'écriture ni comme porte de lecture, et aucune écriture hors porte ne porte ce nom : à reprendre par le lot qui a converti ce geste"
+   "definiEn": [
+    "src/modules/einsatzsteuerung/logic.js:417"
+   ],
+   "parCeQuElleAppelle": [
+    "abwesenheitAm",
+    "betroffeneFunktionen",
+    "dokumentPruefung",
+    "dokumentRegel",
+    "funktionenVon",
+    "imZeitraum",
+    "isoVon",
+    "istVoraussetzung",
+    "maPlanbar",
+    "maSuchen"
+   ],
+   "motif": "le nom cité est résolu dans le code, mais ce qu'il touche n'ouvre aucun lien entre modules"
   },
   "dauerauftraege.dauerauftragMerken": {
    "gestes": [
     "2026-11-29|master|funktion|heute-r1#v3"
    ],
    "gestesCompte": 1,
-   "motif": "le nom cité n'existe ni comme porte d'écriture ni comme porte de lecture, et aucune écriture hors porte ne porte ce nom : à reprendre par le lot qui a converti ce geste"
+   "definiEn": [
+    "src/lib/assistent/dauerauftraege.js:163"
+   ],
+   "parCeQuElleAppelle": [
+    "beschneiden",
+    "dauerauftraegeLesen",
+    "listeLesen",
+    "listeSchreiben",
+    "txt"
+   ],
+   "motif": "le nom cité est résolu dans le code, mais ce qu'il touche n'ouvre aucun lien entre modules"
   },
   "errorLog.clearFehler": {
    "gestes": [
     "2026-11-26|master|funktion|master-journal-leeren#v3"
    ],
    "gestesCompte": 1,
-   "motif": "le nom cité n'existe ni comme porte d'écriture ni comme porte de lecture, et aucune écriture hors porte ne porte ce nom : à reprendre par le lot qui a converti ce geste"
+   "definiEn": [
+    "src/modules/diagnose/errorLog.js:78"
+   ],
+   "parCeQuElleAppelle": [
+    "ls"
+   ],
+   "motif": "le nom cité est résolu dans le code, mais ce qu'il touche n'ouvre aucun lien entre modules"
   },
   "global.globalDemoAktivieren": {
    "gestes": [
@@ -32949,7 +33429,22 @@
     "2026-11-26|master|funktion|master-demo-globale-off#v3"
    ],
    "gestesCompte": 1,
-   "motif": "le nom cité n'existe ni comme porte d'écriture ni comme porte de lecture, et aucune écriture hors porte ne porte ce nom : à reprendre par le lot qui a converti ce geste"
+   "definiEn": [
+    "src/modules/demo/global.js:213"
+   ],
+   "parCeQuElleAppelle": [
+    "DEMO_GESCHRIEBEN.add",
+    "ausstandMerken",
+    "echteKey",
+    "globalDemoStatus",
+    "istTeamModus",
+    "logEreignis",
+    "meldeSchreiben",
+    "nachKollision.has",
+    "nurMaster",
+    "queryClient.invalidateQueries"
+   ],
+   "motif": "le nom cité est résolu dans le code, mais ce qu'il touche n'ouvre aucun lien entre modules"
   },
   "lohnsaetze.stammdatenSchreiben": {
    "gestes": [
@@ -32977,7 +33472,14 @@
     "2026-11-28|einsatzleiter|funktion|fav-r1#v3"
    ],
    "gestesCompte": 1,
-   "motif": "le nom cité n'existe ni comme porte d'écriture ni comme porte de lecture, et aucune écriture hors porte ne porte ce nom : à reprendre par le lot qui a converti ce geste"
+   "definiEn": [
+    "src/lib/navigation/merkliste.js:87"
+   ],
+   "parCeQuElleAppelle": [
+    "eintrag",
+    "merkNormal"
+   ],
+   "motif": "le nom cité est résolu dans le code, mais ce qu'il touche n'ouvre aucun lien entre modules"
   },
   "mutiereAnwesen": {
    "gestes": [
@@ -32990,8 +33492,8 @@
     "kv:state:anwesen"
    ],
    "orte": [
-    "src/legacy/App.jsx:2105",
-    "src/legacy/App.jsx:2132"
+    "src/legacy/App.jsx:2113",
+    "src/legacy/App.jsx:2140"
    ],
    "liensDuMemeFait": [
     "zeitbefundRepository.istSetzen>kv:state:anwesen",
@@ -33008,21 +33510,48 @@
     "2026-12-16|lnb|rechnung-zeitraum-tabellen|B05-RE-9005-klasse-c#woche3"
    ],
    "gestesCompte": 1,
-   "motif": "le nom cité n'existe ni comme porte d'écriture ni comme porte de lecture, et aucune écriture hors porte ne porte ce nom : à reprendre par le lot qui a converti ce geste"
+   "appelleRpc": [
+    "rechnung_zeitraum_zuordnen"
+   ],
+   "fonctionSql": "supabase/migrations/20260717360000_ln_rechnung_zeitraum.sql:416",
+   "motif": "le nom cité est une fonction SQL, définie en migration mais qu'aucun appel de src/ ne porte : le geste doit citer la porte qui en est le miroir, ou l'app ne joue pas ce chemin"
   },
   "stammdaten.mitarbeiterEntfernen": {
    "gestes": [
     "2026-12-14|verwaltung|austritt|U310-B#woche3"
    ],
    "gestesCompte": 1,
-   "motif": "le nom cité n'existe ni comme porte d'écriture ni comme porte de lecture, et aucune écriture hors porte ne porte ce nom : à reprendre par le lot qui a converti ce geste"
+   "definiEn": [
+    "src/lib/stammdaten.js:225"
+   ],
+   "parCeQuElleAppelle": [
+    "austritte",
+    "isoDay",
+    "revDate"
+   ],
+   "motif": "le nom cité est résolu dans le code, mais ce qu'il touche n'ouvre aucun lien entre modules"
   },
   "stammdaten.neuerMitarbeiterMitSpur": {
    "gestes": [
     "2026-12-10|verwaltung|mitarbeiter-anlegen|M16#woche3"
    ],
    "gestesCompte": 1,
-   "motif": "le nom cité n'existe ni comme porte d'écriture ni comme porte de lecture, et aucune écriture hors porte ne porte ce nom : à reprendre par le lot qui a converti ce geste"
+   "definiEn": [
+    "src/legacy/App.jsx:18088"
+   ],
+   "parCeQuElleAppelle": [
+    "akteurPerson",
+    "archivStandLesen",
+    "archivTagKey",
+    "frischGelesen",
+    "logEreignis",
+    "queryClient.invalidateQueries",
+    "rid",
+    "sGet",
+    "sSeriell",
+    "sSet"
+   ],
+   "motif": "le nom cité est résolu dans le code, mais ce qu'il touche n'ouvre aucun lien entre modules"
   },
   "stammdaten.rechtUmschalten": {
    "gestes": [
@@ -33030,7 +33559,24 @@
     "2026-12-16|master|schreibrecht-entziehen|kosten#stoerung"
    ],
    "gestesCompte": 2,
-   "motif": "le nom cité n'existe ni comme porte d'écriture ni comme porte de lecture, et aucune écriture hors porte ne porte ce nom : à reprendre par le lot qui a converti ce geste"
+   "definiEn": [
+    "src/legacy/App.jsx:18004"
+   ],
+   "appellePortes": [
+    "notificationsRepository.sende"
+   ],
+   "parCeQuElleAppelle": [
+    "rechteSetzen",
+    "rechteSpur",
+    "schreibRechteFehler",
+    "schreibRollen",
+    "setStammdaten"
+   ],
+   "liensParCeQuElleAppelle": [
+    "notificationsRepository.sende>kv:state:notifv2",
+    "notificationsRepository.sende>tabelle:notifications"
+   ],
+   "motif": "le nom cité n'est pas une porte mais une fonction, un setter d'écran ou une fonction serveur, résolue dans le code : les liens nommés sont ceux des portes et des faits qu'elle touche"
   },
   "stammdaten.rechteStandard": {
    "gestes": [
@@ -33038,14 +33584,49 @@
     "2026-12-16|master|schreibrecht-standard|kosten#stoerung"
    ],
    "gestesCompte": 2,
-   "motif": "le nom cité n'existe ni comme porte d'écriture ni comme porte de lecture, et aucune écriture hors porte ne porte ce nom : à reprendre par le lot qui a converti ce geste"
+   "definiEn": [
+    "src/legacy/App.jsx:18007"
+   ],
+   "appellePortes": [
+    "notificationsRepository.sende"
+   ],
+   "parCeQuElleAppelle": [
+    "logEreignis",
+    "mitarbeiterAlphabetisch",
+    "notificationsRepository.sende",
+    "rechteSpur",
+    "schreibRollen",
+    "setStammdaten",
+    "stammdatenFolge.plane",
+    "verlaufAkteur"
+   ],
+   "liensParCeQuElleAppelle": [
+    "notificationsRepository.sende>kv:state:notifv2",
+    "notificationsRepository.sende>tabelle:notifications"
+   ],
+   "motif": "le nom cité n'est pas une porte mais une fonction, un setter d'écran ou une fonction serveur, résolue dans le code : les liens nommés sont ceux des portes et des faits qu'elle touche"
   },
   "storage.sSet": {
    "gestes": [
     "2026-11-29|mitarbeiter|funktion|mitarbeiter-hors-ligne#v3"
    ],
    "gestesCompte": 1,
-   "motif": "le nom cité n'existe ni comme porte d'écriture ni comme porte de lecture, et aucune écriture hors porte ne porte ce nom : à reprendre par le lot qui a converti ce geste"
+   "definiEn": [
+    "src/lib/storage.js:666"
+   ],
+   "parCeQuElleAppelle": [
+    "DEMO_GESCHRIEBEN.add",
+    "ausstandErledigt",
+    "ausstandMerken",
+    "echteKey",
+    "istKollision",
+    "istTeamModus",
+    "meldeSchreiben",
+    "memZurueck",
+    "nachKollision.has",
+    "schreibBeobachter"
+   ],
+   "motif": "le nom cité est résolu dans le code, mais ce qu'il touche n'ouvre aucun lien entre modules"
   },
   "unterkunft/repository.unterkunftProblemMelden": {
    "gestes": [
@@ -33053,28 +33634,168 @@
     "2026-12-01|mitarbeiter|unterkunft-problem|M09#v3"
    ],
    "gestesCompte": 2,
-   "motif": "le nom cité n'existe ni comme porte d'écriture ni comme porte de lecture, et aucune écriture hors porte ne porte ce nom : à reprendre par le lot qui a converti ce geste"
+   "definiEn": [
+    "src/modules/unterkunft/repository.js:2040"
+   ],
+   "appellePortes": [
+    "notificationsRepository.sende",
+    "notificationsRepository.zurueckziehen"
+   ],
+   "parCeQuElleAppelle": [
+    "_roh.liste",
+    "_vertraege.liste",
+    "_zahlungenNeu.liste",
+    "_zuordnungen.liste",
+    "hausKonflikte",
+    "invalidiere",
+    "kapazitaetsBilanz",
+    "logEreignis",
+    "melde",
+    "sGet"
+   ],
+   "liensParCeQuElleAppelle": [
+    "notificationsRepository.sende>kv:state:notifv2",
+    "notificationsRepository.sende>tabelle:notifications",
+    "notificationsRepository.zurueckziehen>kv:state:notifv2",
+    "notificationsRepository.zurueckziehen>tabelle:notifications",
+    "unterkunftRepository.aendern>kv:state:unterkunft",
+    "unterkunftRepository.anlegen>kv:state:unterkunft",
+    "unterkunftRepository.belegen>kv:state:unterkunft",
+    "unterkunftRepository.belegungAendern>kv:state:unterkunft",
+    "unterkunftRepository.belegungWiederOeffnen>kv:state:unterkunft",
+    "unterkunftRepository.freigeben>kv:state:unterkunft",
+    "unterkunftRepository.loeschen>kv:state:unterkunft",
+    "unterkunftRepository.loeschen>kv:state:unterkunft_zuordnungen",
+    "unterkunftRepository.mitarbeiterEntfernt>kv:state:unterkunft",
+    "unterkunftRepository.nachfassBestaetigen>kv:state:unterkunft",
+    "unterkunftRepository.tagSetzen>kv:state:unterkunft",
+    "unterkunftRepository.zahlungErfassen>kv:state:unterkunft",
+    "unterkunftRepository.zahlungLoeschen>kv:state:unterkunft",
+    "unterkunftVertragRepository.aendern>kv:state:unterkunft_vertraege",
+    "unterkunftVertragRepository.anlegen>kv:state:unterkunft_vertraege",
+    "unterkunftVertragRepository.beenden>kv:state:unterkunft_vertraege",
+    "unterkunftVertragRepository.wiederOeffnen>kv:state:unterkunft_vertraege",
+    "unterkunftZahlungRepository.erfassen>kv:state:unterkunft_zahlungen",
+    "unterkunftZahlungRepository.klaerung>kv:state:unterkunft_zahlungen",
+    "unterkunftZahlungRepository.korrigieren>kv:state:unterkunft_zahlungen",
+    "unterkunftZahlungRepository.loeschen>kv:state:unterkunft_zahlungen",
+    "unterkunftZahlungRepository.planErzeugen>kv:state:unterkunft_zahlungen",
+    "unterkunftZahlungRepository.planen>kv:state:unterkunft_zahlungen",
+    "unterkunftZuordnungRepository.aendern>kv:state:unterkunft_zuordnungen",
+    "unterkunftZuordnungRepository.anlegen>kv:state:unterkunft_zuordnungen",
+    "unterkunftZuordnungRepository.beenden>kv:state:unterkunft_zuordnungen",
+    "unterkunftZuordnungRepository.wiederOeffnen>kv:state:unterkunft_zuordnungen",
+    "verwaltungRepository.mitarbeiterEntfernt>kv:state:unterkunft"
+   ],
+   "motif": "le nom cité n'est pas une porte mais une fonction, un setter d'écran ou une fonction serveur, résolue dans le code : les liens nommés sont ceux des portes et des faits qu'elle touche"
   },
   "useLnManagement.sakraAnschreiben": {
    "gestes": [
     "2026-11-29|lnb|funktion|lnb-sakra-anschreiben#v3"
    ],
    "gestesCompte": 1,
-   "motif": "le nom cité n'existe ni comme porte d'écriture ni comme porte de lecture, et aucune écriture hors porte ne porte ce nom : à reprendre par le lot qui a converti ce geste"
+   "definiEn": [
+    "src/modules/ln/hooks.js:769"
+   ],
+   "appellePortes": [
+    "lnManagementRepository.verlaufListe"
+   ],
+   "parCeQuElleAppelle": [
+    "baueMitteilungen",
+    "lnManagementRepository.verlaufListe",
+    "logEreignis",
+    "sakraZiele",
+    "sendMitteilung",
+    "traegtLn",
+    "verlaufQ.refetch"
+   ],
+   "liensParCeQuElleAppelle": [
+    "lnDossierRepository.phaseSetzen>kv:state:ln",
+    "lnDossierRepository.phaseZuruecknehmen>kv:state:ln",
+    "lnManagementRepository.ablehnen>kv:state:ln",
+    "lnManagementRepository.akzeptanzZuruecknehmen>kv:state:ln",
+    "lnManagementRepository.akzeptieren>kv:state:ln",
+    "lnManagementRepository.alsErhalten>kv:state:ln",
+    "lnManagementRepository.boxAkzeptieren>kv:state:ln",
+    "lnManagementRepository.boxManuellZuordnen>kv:state:ln",
+    "lnManagementRepository.boxNeuZuordnen>kv:state:ln",
+    "lnManagementRepository.boxZuordnungAufheben>kv:state:ln",
+    "lnManagementRepository.dateiLoeschen>kv:state:ln",
+    "lnManagementRepository.dateiWiederherstellen>kv:state:ln",
+    "lnManagementRepository.entkoppeln>kv:state:ln",
+    "lnManagementRepository.lnHochladen>kv:state:ln",
+    "lnManagementRepository.neuZuordnen>kv:state:ln",
+    "lnManagementRepository.zeitraumAlleZuordnen>kv:state:ln",
+    "lnRepository.einreichen>kv:state:ln",
+    "lnRepository.entfernen>kv:state:ln"
+   ],
+   "motif": "le nom cité n'est pas une porte mais une fonction, un setter d'écran ou une fonction serveur, résolue dans le code : les liens nommés sont ceux des portes et des faits qu'elle touche"
   },
   "verwaltung.dokumentRegelSetzen": {
    "gestes": [
     "2026-11-27|master|funktion|master-sperrregel#v3"
    ],
    "gestesCompte": 1,
-   "motif": "le nom cité n'existe ni comme porte d'écriture ni comme porte de lecture, et aucune écriture hors porte ne porte ce nom : à reprendre par le lot qui a converti ce geste"
+   "definiEn": [
+    "src/modules/verwaltung/repository.js:3304"
+   ],
+   "appellePortes": [
+    "notificationsRepository.meldungenVomTyp",
+    "notificationsRepository.sende",
+    "notificationsRepository.zurueckziehenAlle"
+   ],
+   "parCeQuElleAppelle": [
+    "DOKUMENTREGEL_ROLLEN.includes",
+    "DOKUMENT_REGELN.includes",
+    "darfDokumentRegel",
+    "dokumentRegel",
+    "dokumentRegelLabel",
+    "funktionenVon",
+    "gesperrtJetzt.has",
+    "maPlanbar",
+    "mitWache",
+    "nichtPlanbar"
+   ],
+   "liensParCeQuElleAppelle": [
+    "notificationsRepository.sende>kv:state:notifv2",
+    "notificationsRepository.sende>tabelle:notifications",
+    "notificationsRepository.zurueckziehenAlle>kv:state:notifv2",
+    "notificationsRepository.zurueckziehenAlle>tabelle:notifications"
+   ],
+   "motif": "le nom cité n'est pas une porte mais une fonction, un setter d'écran ou une fonction serveur, résolue dans le code : les liens nommés sont ceux des portes et des faits qu'elle touche"
   },
   "verwaltung/repository.dokumentRegelSetzen": {
    "gestes": [
     "2026-11-28|verwaltung|funktion|verwaltung-sperrregel#v3"
    ],
    "gestesCompte": 1,
-   "motif": "le nom cité n'existe ni comme porte d'écriture ni comme porte de lecture, et aucune écriture hors porte ne porte ce nom : à reprendre par le lot qui a converti ce geste"
+   "definiEn": [
+    "src/modules/verwaltung/repository.js:3304"
+   ],
+   "appellePortes": [
+    "notificationsRepository.meldungenVomTyp",
+    "notificationsRepository.sende",
+    "notificationsRepository.zurueckziehenAlle"
+   ],
+   "parCeQuElleAppelle": [
+    "DOKUMENTREGEL_ROLLEN.includes",
+    "DOKUMENT_REGELN.includes",
+    "darfDokumentRegel",
+    "dokumentRegel",
+    "dokumentRegelLabel",
+    "funktionenVon",
+    "gesperrtJetzt.has",
+    "maPlanbar",
+    "mitWache",
+    "nichtPlanbar"
+   ],
+   "liensParCeQuElleAppelle": [
+    "notificationsRepository.sende>kv:state:notifv2",
+    "notificationsRepository.sende>tabelle:notifications",
+    "notificationsRepository.zurueckziehenAlle>kv:state:notifv2",
+    "notificationsRepository.zurueckziehenAlle>tabelle:notifications"
+   ],
+   "motif": "le nom cité n'est pas une porte mais une fonction, un setter d'écran ou une fonction serveur, résolue dans le code : les liens nommés sont ceux des portes et des faits qu'elle touche"
   }
  },
  "ancresIntrouvables": {
