@@ -2105,10 +2105,13 @@
       "text": "La veille de son Einsatzzeitraum, l'Einsatzleitung prépare la Baustellenkontrolle de B08 sur bouton : une visite du 14.12 au 18.12, datée de la période du chantier, avec les trois personnes confirmées",
       "rezept": {
         "familie": "kontrolle-vorbereiten",
-        "anker": [
-          "kontrolle.dokument",
-          "kontrolle.manko"
-        ]
+        "schirm": "plan › kontrolle-vorbereiten",
+        "schritte": [
+          {
+            "klick": "kontrolle.vorbereiten"
+          }
+        ],
+        "quelle": "KontrolleVorbereiten.jsx:451"
       }
     },
     {
@@ -2193,9 +2196,13 @@
       "text": "Un second appui sur le même bouton ne fabrique pas une seconde Kontrolle : la porte dit qu'il n'y a rien de neuf",
       "rezept": {
         "familie": "kontrolle-nochmal",
-        "anker": [
-          "kontrolle.schon-da"
-        ]
+        "schirm": "plan › kontrolle-vorbereiten",
+        "schritte": [
+          {
+            "klick": "kontrolle.vorbereiten"
+          }
+        ],
+        "quelle": "KontrolleVorbereiten.jsx:451"
       }
     },
     {
