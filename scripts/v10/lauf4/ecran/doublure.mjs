@@ -133,7 +133,22 @@ function dokumentBauen(szene, page) {
   if (szene.formular) body.anfuegen(new Elt("form", { kinder: [new Elt("input", { attrs: { type: "email" } }), new Elt("input", { attrs: { type: "password" } })] }));
   if (szene.laedt) body.anfuegen(new Elt("div", { attrs: { id: "boot0" } }));
   if (szene.warteschlange) body.anfuegen(new Elt("div", { klassen: ["off-leiste"] }));
-  if (szene.modal) body.anfuegen(new Elt("div", { klassen: ["modal-bg"], kinder: [new Elt("div", { klassen: ["modal-h"], text: szene.modal })] }));
+  // Une fenêtre par-dessus l'écran. `szene.modal` est son titre ; sous la
+  // forme { titel, frage, mitX } elle porte aussi sa boîte de question et son
+  // « × » de fermeture, pour que la fermeture se joue comme dans l'app
+  // (`.frage-box` ne se ferme pas, son « × » annulerait la demande).
+  if (szene.modal) {
+    const m = typeof szene.modal === "string" ? { titel: szene.modal, frage: false, mitX: false } : szene.modal;
+    const kopf = new Elt("div", { klassen: ["modal-h"], kinder: [new Elt("b", { text: m.titel || "" })], text: "" });
+    if (m.mitX) {
+      kopf.anfuegen(new Elt("button", {
+        klassen: ["m-x"], text: "×",
+        onClick: (sz) => { if (m.schliesst !== false) sz.modal = null; },
+      }));
+    }
+    const innen = new Elt("div", { klassen: m.frage ? ["modal", "frage-box"] : ["modal"], kinder: [kopf] });
+    body.anfuegen(new Elt("div", { klassen: ["modal-bg"], kinder: [innen] }));
+  }
   for (const [name, els] of Object.entries(szene.anker || {})) {
     for (const d of els) {
       const el = new Elt(d.tag || "button", {

@@ -1,0 +1,63 @@
+{
+  "notificationsRepository.markAlleGelesen": {
+    "etat": "ecrit"
+  },
+  "notificationsRepository.sendeAlle": {
+    "etat": "non",
+    "cause": "v",
+    "note": "Appelée seulement par des effets/sentinelles internes (Waechter, repositories chat/material/unterkunft/fuhrpark/kraftstoff/abwesenheit/koordination/anschlaege, ketten) — aucun profil ne la déclenche par un clic ; grep -rn \"notificationsRepository.sendeAlle(\" src confirme aucun handler UI. Le dossier K4 le dit déjà (schirmHints: \"aucun écran\").",
+    "recette": "aucune : pas de chemin UI à écrire tant que ces sentinelles ne sont pas, elles-mêmes, déclenchées par un geste utilisateur dans le Drehbuch."
+  },
+  "notificationsRepository.zurueckziehenAlle": {
+    "etat": "non",
+    "cause": "v",
+    "note": "Même constat que sendeAlle : appelée par des modules émetteurs (material/verwaltung/chat/diagnose repositories) en réaction à leurs propres écritures, jamais par un clic direct. grep -rn \"notificationsRepository.zurueckziehenAlle(\" src confirme ; schirmHints K4 : \"aucun écran\"."
+  },
+  "planungRepository.planKonfliktWahlSetzen": {
+    "etat": "non",
+    "cause": "i",
+    "note": "src/modules/einsatzsteuerung/components/PlanKonflikte.jsx:161-176 : DEUX boutons distincts, data-anker=\"plan-konflikt-${i}-nimm-meins\" et \"...-nimm-server\", et le `grund` passé à la porte est un texte FIXE codé dans le composant (\"meine Eingabe behalten\" / l'équivalent côté serveur, ligne 164+174) — jamais lu de eingabe. Le choix du bouton dépend de eingabe.wahl (\"meins\" ou \"server\"), mais aucune ancre ne peut s'écrire comme \"plan-konflikt-${i}-nimm-$eingabe.wahl\" (règle 4 : $eingabe ne se substitue que si la chaîne entière vaut $eingabe.x) : un seul gabarit fixe cliquerait le MAUVAIS bouton pour la moitié des variantes.",
+    "recette": "si l'interpolation existait : { \"klick\": \"plan-konflikt-0-nimm-${eingabe.wahl === 'meins' ? 'meins' : 'server'}\" } sur l'écran plan, panneau data-anker=\"plan-konflikte-tuer\" (App.jsx:11825), le cas \"0\" supposant un seul conflit ouvert à la fois."
+  },
+  "planungRepository.praesenzSetzen": {
+    "etat": "ecrit",
+    "note": "braucht volontairement vide : ouvrir le Kasten visé par $eingabe.kasten aurait régressé la variante ohne-r2 (kasten==='' , ok) en « exige des valeurs » — voir anmerkung du gabarit."
+  },
+  "planungRepository.writeIndex": {
+    "etat": "ecrit",
+    "note": "La variante import-kw49 (datei/woche/zeilen/quelle) n'est pas rejouée fidèlement par ce gabarit (pas de pas d'upload dans schritte.mjs) ; le juge statique ne le détecte pas (sans navigateur ni base, pruefen.mjs:9). Risque métier non structurel : « Zielwoche existiert bereits » (App.jsx:2646) selon la fenêtre déjà chargée — non vérifiable statiquement."
+  },
+  "planungRepository.praesenzVerlassen": {
+    "etat": "ecrit",
+    "note": "L'écran plan se quitte vers 'datencenter' : le démontage de l'effet (App.jsx:7006) appelle praesenzVerlassen — contrairement à vormerkenWeek, ce porte N'EST PAS limité à pagehide."
+  },
+  "planungRepository.vormerkenWeek": {
+    "etat": "non",
+    "cause": "v",
+    "note": "App.jsx:2356-2379 : vormerkenWeek n'est appelée QUE par 'pagehide' et 'visibilitychange'(hidden) — au démontage (navigation interne), c'est l'écriture ordinaire (writeWeekZusammengefuehrt) qui part, explicitement PAS vormerken (commentaire ligne 2367 : \"Au démontage, la page vit encore : l'écriture ordinaire suffit\"). Aucun pas du vocabulaire (geh/klick/…) ne simule la fermeture ou le rechargement réel de la page."
+  },
+  "dossierRepository.wiederOeffnen": {
+    "etat": "non",
+    "cause": "iii+iv",
+    "note": "Chemin UI réel : src/modules/smart/components/DossierSchirm.jsx:208 (bouton [data-anker=\"dossier.geste\"][data-geste=\"wieder\"]) puis textarea Grund (.ds-bestaetigung textarea) puis [data-anker=\"dossier.ja\"] — MAIS pour atteindre CE dossier précis, les deux chemins possibles (DossierListe, src/modules/smart/components/DossierListe.jsx, liste simple sans filtre par id ; ou le bouton \"Dossier öffnen\" data-anker=\"josan-dossier\" de chaque phrase de la bande Josan, src/modules/smart/components/JosanBand.jsx:94-96) n'offrent ni champ de filtre ni waehle pour viser eingabe.id (règle 4 : $eingabe.id dans un sélecteur composé ne se résout jamais) ; le premier élément visible n'est garanti correct que si une seule Akte est ouverte ce jour-là, ce que je ne peux pas garantir pour les 9 gestes (plusieurs dont des variantes RÜCKWEG : p.ex. l'id nomme dossierRepository.aufschieben/entscheiden/loesungBestaetigen alors que tor=wiederOeffnen).",
+    "recette": "une fois sur le dossier (par n'importe quel chemin) : { \"klick\": \"[data-anker=\\\"dossier.geste\\\"][data-geste=\\\"wieder\\\"]\" }, { \"fuelle\": \".ds-bestaetigung textarea\", \"wert\": \"$eingabe.grund\" }, { \"klick\": \"dossier.ja\" }."
+  },
+  "dossierRepository.weitergeben": {
+    "etat": "non",
+    "cause": "iv",
+    "note": "Même obstacle d'accès au dossier précis que wiederOeffnen (voir sa note) — ici sans piège RÜCKWEG (les 7 variantes du dossier nomment toutes dossierRepository.weitergeben dans leur id). Le geste lui-même, une fois sur le dossier, est clair : DossierSchirm.jsx:208 ([data-anker=\"dossier.geste\"][data-geste=\"weitergeben\"]), puis JosanWahl SANS data-anker (ligne 225, props anker absente) donc sélecteur .ds-bestaetigung .jw-knopf (une seule JosanWahl visible dans ce panneau) avec waehle wert=$eingabe.an, puis [data-anker=\"dossier.ja\"].",
+    "recette": "{ \"klick\": \"[data-anker=\\\"dossier.geste\\\"][data-geste=\\\"weitergeben\\\"]\" }, { \"waehle\": \".ds-bestaetigung .jw-knopf\", \"wert\": \"$eingabe.an\" }, { \"klick\": \"dossier.ja\" }."
+  },
+  "planungRepository.writeWeek": {
+    "etat": "non",
+    "cause": "iii",
+    "note": "Appelants UI : copyWeek (bouton « Woche kopieren → +7 Tage », App.jsx:10873, via persistAll) et addWeek (nécessite une date neuve saisie — ne peut être rempli sans la figer en dur, règle 4) ; laufendeWocheAnlegen (src/lib/laufendeWoche.js:84-104) se déclenche AU CHARGEMENT de page, sans clic. PIÈGE RÜCKWEG décisif (règle 5bis) : la variante ok 2026-11-26|einsatzleiter|ohne-s3|planungRepository.vormerkenWeek#kontrolle porte tor=writeWeek mais son vrai chemin est une frappe + debounce 400ms + pagehide → le notaire vormerkenWeek (App.jsx:2356), jamais « Woche kopieren ». Un gabarit fixe cliquerait donc au mauvais endroit pour cette variante ok.",
+    "recette": "pour les variantes aller directes seulement (passage, ohne-r2, ohne-m2) : {\"geh\":\"plan\"},{\"klick\":\"button.btn-ghost:has-text(\\\"Woche kopieren → +7 Tage\\\")\"} (App.jsx:10873, 2641-2690, 2259-2266)."
+  },
+  "planungRepository.writeWeekZusammengefuehrt": {
+    "etat": "non",
+    "cause": "iii+iv",
+    "note": "C'est la vraie porte d'auto-save (mut→updateWeek→saveWeekDebounced→schreiben, App.jsx:2340-2341,2363,2384-2386), appelée par ≥8 familles de gestes UI incompatibles entre elles (schicht-setzen [85/107, rezeptAnker wochenplan.zeile + k2-gemeldet-feld], kasten-material-aendern [wochenplan.material], tag-dupliquer [kasten.tag-duplizieren], assistent-delegation/befehl-r1 [écran assistant], zeile-loeschen/wiederherstellen, cas-sitzung). Même la famille dominante exige de calculer l'écart jour-de-semaine depuis $eingabe.datum pour choisir la bonne cellule — $eingabe ne fait aucune arithmétique (règle 4). RÜCKWEG supplémentaire : 2026-11-26|einsatzleiter|ohne-s3|planungRepository.planKonfliktWahlSetzen#kontrolle (tor=writeWeekZusammengefuehrt, vrai chemin = écran PlanKonflikte, App.jsx:11825).",
+    "recette": "pour la seule famille dominante, SI l'interpolation de date existait : {\"geh\":\"plan\"},{\"fuelle\":\".fsearch-bar input\",\"wert\":\"$eingabe.baustelle\"},{\"klick\":\"wochenplan.zeile\",\"nav\":true},{\"fuelle\":\"[data-tag=${jourDepuis(eingabe.datum)}] [data-anker=\\\"k2-gemeldet-feld\\\"]\",\"wert\":\"$eingabe.maId\"} — ${jourDepuis(...)} est l'obstacle exact, non interpolable."
+  }
+}

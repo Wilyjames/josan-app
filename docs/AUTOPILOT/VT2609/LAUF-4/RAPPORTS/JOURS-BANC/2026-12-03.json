@@ -1,38 +1,38 @@
 {
   "tag": "2026-12-03",
-  "kopf": "2fc36a669",
+  "kopf": "72fb3858a",
   "gemessenAm": "2026-12-03T22:59:00.000Z",
   "herkunft": "SCHNAPPSCHUSS-BANC-2026-12-02.json",
   "banc": {
-    "gesamt": 443,
-    "spielbar": 443,
+    "gesamt": 444,
+    "spielbar": 444,
     "ausgeschlossen": 0,
     "ordnung": 0
   },
   "schirm": {
-    "spielbar": 199,
+    "spielbar": 214,
     "ausgeschlossen": 0,
-    "fehlerhaft": 244,
+    "fehlerhaft": 230,
     "ursachen": {
-      "essai interdit sans ancre": 218,
-      "basis fautif": 22,
-      "WRONG ACTOR sans basis": 22,
       "aucune recette": 26,
+      "essai interdit sans ancre": 204,
+      "basis fautif": 8,
+      "WRONG ACTOR sans basis": 8,
       "autre": 25
     }
   },
-  "gespielt": 443,
+  "gespielt": 444,
   "summe": {
-    "PASS": 134,
+    "PASS": 135,
     "FEHLER": 19,
     "FAIL": 223,
     "MONDE": 48,
     "NICHT_SPIELBAR": 19
   },
   "dauer": {
-    "aufbau_ms": 46,
-    "gesten_ms": 230997,
-    "gesamt_ms": 231042
+    "aufbau_ms": 49,
+    "gesten_ms": 243182,
+    "gesamt_ms": 243231
   },
   "klassen": {
     "FEHLER": 19,
@@ -200,7 +200,7 @@
       "tor": "kraftstoffRepository.einreichen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : fuel › Anfragen (3 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « 250 € » (états vus : eingereicht, beleg_erhalten))"
+      "zitat": "relecture en échec : fuel › Anfragen (3 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « 250 € » (montants vus : 300,00 €))"
     },
     {
       "id": "2026-12-03|mitarbeiter|schicht-bestaetigen|M11#v3",
@@ -221,7 +221,7 @@
       "tor": "kraftstoffRepository.einreichen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : fuel › Anfragen (4 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « 250 € » (états vus : eingereicht, beleg_erhalten))"
+      "zitat": "relecture en échec : fuel › Anfragen (4 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « 250 € » (montants vus : 300,00 €))"
     },
     {
       "id": "2026-12-03|mitarbeiter|schicht-bestaetigen|M13#v3",
@@ -746,7 +746,7 @@
       "tor": "abschlussRepository.schliessen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : file:doku-2h5lmws : {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK → absent ; file:doku-2tbcqqs : {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK → absent ; file:doku-3hkfoi9 : {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK → absent)"
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : file:doku-0nz3wli : absent → {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK ; file:doku-14z18i7 : {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK → absent ; file:doku-1vb9f7k : absent → {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK)"
     },
     {
       "id": "2026-12-03|einsatzleiter|schicht-planen|M14#v3",
@@ -1012,7 +1012,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "22 ligne(s) au registre des coûts du parc, aucune ne porte « SB-VT 2604 · 150,00 € » (états vus : leasing, kfz_steuer, reparatur, versicherung, sonstiges)"
+      "zitat": "22 ligne(s) au registre des coûts du parc, aucune ne porte « SB-VT 2604 · 150,00 € » (montants vus : 300,00 €, 80,00 €, 40,00 €, 50,00 €, 210,00 €, 120,00 €)"
     },
     {
       "id": "2026-12-03|kraftstoff|recht-entzogen|kraftstoffRepository.lohnabzugVorschlagen#kontrolle",
@@ -1138,7 +1138,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "22 ligne(s) au registre des coûts du parc, aucune ne porte « Kfz-Steuer · 50,00 € » (états vus : leasing, kfz_steuer, reparatur, versicherung, sonstiges)"
+      "zitat": "22 ligne(s) au registre des coûts du parc, aucune ne porte « Kfz-Steuer · 50,00 € » (montants vus : 300,00 €, 80,00 €, 40,00 €, 50,00 €, 210,00 €, 120,00 €)"
     },
     {
       "id": "2026-12-03|lohn|recht-entzogen|lohnKlaerungRepository.freigeben#kontrolle",
@@ -2216,6 +2216,6 @@
     "C": 0,
     "I": 19,
     "M": 48,
-    "OFFEN": 153
+    "OFFEN": 154
   }
 }
