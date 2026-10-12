@@ -19758,6 +19758,32 @@ function MaFahrgemeinschaftPanel({me,name,toast,nurLesen=false}){
       ?<div className="skel-karte" aria-hidden="true">
         <div className="skel skel-z lang"/><div className="skel skel-z mittel"/><div className="skel skel-z kurz"/></div>
       :meine.length?meine.map(f=>{const binFahrer=ich(f.fahrer);
+      // ============================================================
+      //  12.10.2026 · n°481 (constat VT2609 n°23) — UN ÉQUIPAGE « PROBLEM »
+      //  ROULE ENCORE : IL A SEULEMENT PERDU QUELQU'UN.
+      //
+      //  « ✓ Ich komme » et « ↩ Doch nicht mitfahren » ne se montaient que
+      //  pour `f.status === "Bestätigt"`. Dès qu'UN passager se décommandait,
+      //  la pièce passait en « Problem » — et le conducteur et l'AUTRE
+      //  passager perdaient du même coup le droit de dire qu'ils viennent, ou
+      //  de reprendre leur engagement. Le refus d'un homme retirait la parole
+      //  aux deux autres, alors que ce sont justement eux que la Planung doit
+      //  entendre pour savoir si la voiture part.
+      //
+      //  Les deux portes, elles, n'ont JAMAIS regardé le statut (elles ne
+      //  gardent que le mois clos et l'existence de la pièce) : le bouton ne
+      //  promet donc aucune écriture qui serait refusée. C'était l'écran, et
+      //  lui seul, qui fermait la porte.
+      //
+      //  Et la carte nomme enfin CELUI QUI S'EST DÉCOMMANDÉ, avec son motif :
+      //  la pastille rouge « Problem » disait qu'il se passait quelque chose
+      //  sans dire quoi, et c'est la moitié du constat qui restait ouverte.
+      // ============================================================
+      const lebt=f.status==="Bestätigt"||f.status==="Problem";
+      const abgesprungen=[
+        ...Object.values(f.absagen||{}).map(x=>({...x,art:"absage"})),
+        ...Object.values(f.empfangZurueckgezogen||{}).map(x=>({...x,art:"zurueck"})),
+      ].filter(x=>x&&(x.name||x.grund));
       return(<div key={f.id} className="kf-item blau">
         <div className="kf-item-h"><b className="kf-item-t">🚗 {f.baustelle} · {f.datum}</b>
           <span className="grow"/>
@@ -19774,9 +19800,16 @@ function MaFahrgemeinschaftPanel({me,name,toast,nurLesen=false}){
             ?<span>🧑‍🤝‍🧑 {tt("Mitfahrer")}: {(f.mitfahrer||[]).map(m=>m.name).join(", ")||"—"}</span>
             :<span>👤 {tt("Fahrer")}: {(f.fahrer||{}).name||"—"}</span>}
         </div>
+        {/* n°481 : la pastille rouge disait qu'il se passe quelque chose sans
+            dire quoi. Le nom et le motif viennent des portes qui les ont
+            écrits (`absagen`, `empfangZurueckgezogen`) — rien n'est deviné. */}
+        {!!abgesprungen.length&&
+          <div className="warnrow" data-anker="ma-fg-abgesprungen">
+            ↩ {tt("Abgesagt")}: {abgesprungen.map(x=>`${x.name||"—"}${x.grund?` (${x.grund})`:""}`).join(" · ")}
+            {" — "}{tt("Die Einsatzleitung organisiert neu; deine Zusage gilt weiter.")}</div>}
         <div className="kf-lt-akt" style={{marginTop:8,flexWrap:"wrap",gap:6}}>
           {/* §22 : confirmer la réception — « je sais, je viens ». */}
-          {!(f.empfangen||{})[me?.id||clean(name)]&&f.status==="Bestätigt"&&
+          {!(f.empfangen||{})[me?.id||clean(name)]&&lebt&&
             <button className="btn-ghost sm" {...gesperrt} onClick={async()=>{
               if(nurLesen)return toast&&toast(tt(MA_ANSICHT_SPERRWORT),"warn");
               try{await fahrgemeinschaftenRepository.empfangBestaetigen(f.id,{maId:me?.id,name},name);
@@ -19798,7 +19831,7 @@ function MaFahrgemeinschaftPanel({me,name,toast,nurLesen=false}){
               bouton ne se monte pas (le `typeof` ci-dessous) — un bouton qui
               promet une écriture qui n'aura pas lieu est pire que pas de
               bouton. ============================================================ */}
-          {!!(f.empfangen||{})[me?.id||clean(name)]&&f.status==="Bestätigt"&&
+          {!!(f.empfangen||{})[me?.id||clean(name)]&&lebt&&
             typeof fahrgemeinschaftenRepository.empfangZurueckziehen==="function"&&
             <button className="btn-ghost sm" {...gesperrt} onClick={async()=>{
               if(nurLesen)return toast&&toast(tt(MA_ANSICHT_SPERRWORT),"warn");
