@@ -1369,9 +1369,11 @@ html{scroll-behavior:smooth}
    melange uniforme preserve la TEINTE, donc les six restent reconnaissables
    entre elles, ce qui est la contrainte de sens.
    LE TAUX VIT A UN SEUL ENDROIT (--tc-aufhellung, declare au :root) : regle
-   une fois, il vaut pour les deux marqueurs. Sa valeur est PROVISOIRE et
-   attend la mesure de M3 sur les fonds finaux : la plus petite qui mette
-   les six au-dessus de 3:1 en les gardant distinguables.
+   une fois, il vaut pour les deux marqueurs. Sa valeur est MESUREE par
+   l outil de M3 (scripts/v10/lauf4/harmonie/tc-aufhellung.mjs) : la plus
+   petite eclaircie qui mette les six au-dessus de 3:1 sur le fond sombre
+   en les gardant distinguables ; l outil rejoue la regle, le chiffre vit
+   au :root seul.
    CES DEUX REGLES SONT INERTES tant que les cinq ponts d App.jsx ne sont
    pas poses : le style en ligne gagne sur elles, donc rien ne change a
    l ecran en attendant, et rien ne casse. */
@@ -9359,7 +9361,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
     premier besoin. PROVISOIRE : M3 mesure la plus petite valeur qui mette
     les six teintes au-dessus de 3:1 sur #1B222D en les gardant
     distinguables entre elles. */
- --tc-aufhellung:55%;
+ --tc-aufhellung:79%;
  --fokus:${C.prim};
  /* Les cinq statuts, chacun avec sa surface. Un statut se lit dans sa
     pastille (charte 4B.6) : ces dix jetons sont ce qu une pastille peint,
