@@ -3142,7 +3142,7 @@
     ],
     "tuerenZahl": 1,
     "quelle": "src/diagnose/schirme-nach-abbildung.json · tueren[].sicht et tueren[].anker, la table que l app tient elle-meme et que K9 lit dans ecran/p5.mjs",
-    "mesuree_a_l_ecran": false,
+    "mesuree_a_l_ecran": true,
     "a_confirmer": "une porte LUE dans un registre reste une porte DECLAREE : p5-verifier-ouverture.mjs va a l ecran, sur une semaine PEUPLEE, et c est lui qui ecrit mesuree_a_l_ecran",
     "profil_conseille": "master",
     "profils_du_registre": [
@@ -3232,6 +3232,17 @@
      ],
      "critere_de_preuve_tient": true,
      "note": "6 des 6 ancres propres vivent au code : le critere de preuve peut etre satisfait."
+    },
+    "beweis": {
+     "quand": "2026-10-13",
+     "fenetre": "p3-lectures-cloud (session cloud « Josan LAUF 4 Écran »)",
+     "arbre_joue": "f1b4dc6e2 (lauf4-p5-arriere ; src/ identique au socle pour les fichiers en cause, verifie ancre par ancre avant mesure)",
+     "socle_reference": "33caaf404",
+     "rapport": "docs/AUTOPILOT/VT2609/LAUF-4/RAPPORTS/P3-LECTURES-25-27-29-30-41.md",
+     "monde": "rien n'a ete ecrit : aucun envoi, aucune suppression, aucune confirmation ; assistent.befehl.ja compte, jamais clique",
+     "forme": "OUVERTE_A_L_ARRIVEE",
+     "ancre_trouvee": "datencenter.nachweis-paket",
+     "pas": "menu → menue-eintrag-datencenter, aucun autre pas"
     }
    },
    "mon_hypothese_12_10": {
@@ -3415,7 +3426,7 @@
     ],
     "tuerenZahl": 1,
     "quelle": "src/diagnose/schirme-nach-abbildung.json · tueren[].sicht et tueren[].anker, la table que l app tient elle-meme et que K9 lit dans ecran/p5.mjs",
-    "mesuree_a_l_ecran": false,
+    "mesuree_a_l_ecran": true,
     "a_confirmer": "une porte LUE dans un registre reste une porte DECLAREE : p5-verifier-ouverture.mjs va a l ecran, sur une semaine PEUPLEE, et c est lui qui ecrit mesuree_a_l_ecran",
     "candidate_navigation": {
      "trajet_du_12_10": "/datencenter → /datencenter/dc-situationen",
@@ -3510,6 +3521,17 @@
      ],
      "critere_de_preuve_tient": true,
      "note": "6 des 6 ancres propres vivent au code : le critere de preuve peut etre satisfait."
+    },
+    "beweis": {
+     "quand": "2026-10-13",
+     "fenetre": "p3-lectures-cloud (session cloud « Josan LAUF 4 Écran »)",
+     "arbre_joue": "f1b4dc6e2 (lauf4-p5-arriere ; src/ identique au socle pour les fichiers en cause, verifie ancre par ancre avant mesure)",
+     "socle_reference": "33caaf404",
+     "rapport": "docs/AUTOPILOT/VT2609/LAUF-4/RAPPORTS/P3-LECTURES-25-27-29-30-41.md",
+     "monde": "rien n'a ete ecrit : aucun envoi, aucune suppression, aucune confirmation ; assistent.befehl.ja compte, jamais clique",
+     "forme": "OUVERT_PAR_NAVIGATION",
+     "ancre_trouvee": "datencenter.situationen",
+     "pas": "onglet datencenter.blick.situationen → /datencenter/dc-situationen"
     }
    },
    "mon_hypothese_12_10": {
@@ -3686,7 +3708,7 @@
     ],
     "tuerenZahl": 1,
     "quelle": "src/diagnose/schirme-nach-abbildung.json · tueren[].sicht et tueren[].anker, la table que l app tient elle-meme et que K9 lit dans ecran/p5.mjs",
-    "mesuree_a_l_ecran": false,
+    "mesuree_a_l_ecran": true,
     "a_confirmer": "une porte LUE dans un registre reste une porte DECLAREE : p5-verifier-ouverture.mjs va a l ecran, sur une semaine PEUPLEE, et c est lui qui ecrit mesuree_a_l_ecran",
     "candidate_navigation": {
      "trajet_du_12_10": "/datencenter → /datencenter/dc-dok-1rnzs68",
@@ -3782,6 +3804,17 @@
      ],
      "critere_de_preuve_tient": true,
      "note": "6 des 6 ancres propres vivent au code : le critere de preuve peut etre satisfait."
+    },
+    "beweis": {
+     "quand": "2026-10-13",
+     "fenetre": "p3-lectures-cloud (session cloud « Josan LAUF 4 Écran »)",
+     "arbre_joue": "f1b4dc6e2 (lauf4-p5-arriere ; src/ identique au socle pour les fichiers en cause, verifie ancre par ancre avant mesure)",
+     "socle_reference": "33caaf404",
+     "rapport": "docs/AUTOPILOT/VT2609/LAUF-4/RAPPORTS/P3-LECTURES-25-27-29-30-41.md",
+     "monde": "rien n'a ete ecrit : aucun envoi, aucune suppression, aucune confirmation ; assistent.befehl.ja compte, jamais clique",
+     "forme": "OUVERT_PAR_LE_PAS",
+     "ancre_trouvee": "datencenter.fiche",
+     "pas": "bouton datencenter.fiche.oeffnen (0 avant le clic, 1 apres ; se referme par son « × », modal-bg intercepte tout clic tant qu'elle est ouverte)"
     }
    },
    "mon_hypothese_12_10": {
@@ -3841,7 +3874,7 @@
     ],
     "tuerenZahl": 1,
     "quelle": "src/diagnose/schirme-nach-abbildung.json · tueren[].sicht et tueren[].anker, la table que l app tient elle-meme et que K9 lit dans ecran/p5.mjs",
-    "mesuree_a_l_ecran": false,
+    "mesuree_a_l_ecran": true,
     "a_confirmer": "une porte LUE dans un registre reste une porte DECLAREE : p5-verifier-ouverture.mjs va a l ecran, sur une semaine PEUPLEE, et c est lui qui ecrit mesuree_a_l_ecran",
     "profil_conseille": "einsatzleiter",
     "profils_du_registre": [
@@ -3935,6 +3968,17 @@
      ],
      "critere_de_preuve_tient": true,
      "note": "6 des 6 ancres propres vivent au code : le critere de preuve peut etre satisfait."
+    },
+    "beweis": {
+     "quand": "2026-10-13",
+     "fenetre": "p3-lectures-cloud (session cloud « Josan LAUF 4 Écran »)",
+     "arbre_joue": "f1b4dc6e2 (lauf4-p5-arriere ; src/ identique au socle pour les fichiers en cause, verifie ancre par ancre avant mesure)",
+     "socle_reference": "33caaf404",
+     "rapport": "docs/AUTOPILOT/VT2609/LAUF-4/RAPPORTS/P3-LECTURES-25-27-29-30-41.md",
+     "monde": "rien n'a ete ecrit : aucun envoi, aucune suppression, aucune confirmation ; assistent.befehl.ja compte, jamais clique",
+     "forme": "OUVERT_PAR_NAVIGATION",
+     "ancre_trouvee": "nk.schirm",
+     "pas": "menu → registre des ecarts ; nk.kopf et nk.filter trouvees aussi, la preuve ne repose pas sur le wrapper abweichungen.tor"
     }
    },
    "mon_hypothese_12_10": {
@@ -5387,7 +5431,7 @@
     ],
     "tuerenZahl": 1,
     "quelle": "src/diagnose/schirme-nach-abbildung.json · tueren[].sicht et tueren[].anker, la table que l app tient elle-meme et que K9 lit dans ecran/p5.mjs",
-    "mesuree_a_l_ecran": false,
+    "mesuree_a_l_ecran": true,
     "a_confirmer": "une porte LUE dans un registre reste une porte DECLAREE : p5-verifier-ouverture.mjs va a l ecran, sur une semaine PEUPLEE, et c est lui qui ecrit mesuree_a_l_ecran",
     "profil_conseille": "einsatzleiter",
     "profils_du_registre": [
@@ -5484,6 +5528,17 @@
      ],
      "critere_de_preuve_tient": true,
      "note": "6 des 6 ancres propres vivent au code : le critere de preuve peut etre satisfait."
+    },
+    "beweis": {
+     "quand": "2026-10-13",
+     "fenetre": "p3-lectures-cloud (session cloud « Josan LAUF 4 Écran »)",
+     "arbre_joue": "f1b4dc6e2 (lauf4-p5-arriere ; src/ identique au socle pour les fichiers en cause, verifie ancre par ancre avant mesure)",
+     "socle_reference": "33caaf404",
+     "rapport": "docs/AUTOPILOT/VT2609/LAUF-4/RAPPORTS/P3-LECTURES-25-27-29-30-41.md",
+     "monde": "rien n'a ete ecrit : aucun envoi, aucune suppression, aucune confirmation ; assistent.befehl.ja compte, jamais clique",
+     "forme": "OUVERT_PAR_LE_PAS",
+     "ancre_trouvee": "assistent.befehl",
+     "pas": "une phrase tapee (« Prüfe den Monat ») puis assistent.fragen ; 0 avant, 1 apres ; l'ordre sort COMPLET et assistent.befehl.ja nait actif — ne JAMAIS le cliquer, la voie sure pour rejouer est un ordre volontairement incomplet (verfuegbarkeit-fragen, auftragKatalog.js:141-143)"
     }
    },
    "mon_hypothese_12_10": {
