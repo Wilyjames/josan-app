@@ -7038,7 +7038,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "essai WRONG ACTOR par la base : eingabe.basis (table/rpc de dokumentationRepository.regelnSpeichern) non nommée, hors du périmètre des ancres d'écran"
    },
    "text": "Famille Dokumentation (11.09) : le Teamleiter pousse le réglage des Schwellen ; la porte refuse et nomme son motif"
   },
@@ -7095,7 +7096,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "essai WRONG ACTOR par la base : eingabe.basis (table/rpc de datencenterRepository.unterlageAnfordern) non nommée, hors du périmètre des ancres d'écran"
    },
    "text": "Famille Datencenter (30.09) : le Statistiker réclame une pièce au Datencenter ; la garde « Dateien & Postfach » refuse et le toast nomme le motif"
   },
