@@ -1,0 +1,55 @@
+{
+  "tag": "2027-01-04",
+  "kopf": "77c7f4acf",
+  "gemessenAm": "2027-01-04T22:59:00.000Z",
+  "herkunft": "SCHNAPPSCHUSS-BANC-2026-12-31.json (veille nommée : le calendrier n'en a pas)",
+  "joubar": {
+    "gesamt": 2,
+    "spielbar": 2,
+    "ausgeschlossen": 0,
+    "fehlerhaft": 0,
+    "ordnung": 0
+  },
+  "gespielt": 2,
+  "summe": {
+    "FEHLER": 2
+  },
+  "dauer": {
+    "aufbau_ms": 33,
+    "gesten_ms": 554,
+    "gesamt_ms": 587
+  },
+  "klassen": {
+    "FEHLER": 2
+  },
+  "ecarts": [
+    {
+      "id": "2027-01-04|verwaltung|urlaub-jahreswechsel|M01#regression",
+      "tor": "verwaltungRepository.urlaubJahrUebernehmen",
+      "verdict": "FEHLER",
+      "klasse": null,
+      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « urlaubverw » ; aucun lecteur au banc pour l'écran « ma/stunden »"
+    },
+    {
+      "id": "2027-01-04|lohn|azk-vormonat|jahreswechsel#regression",
+      "tor": null,
+      "verdict": "FEHLER",
+      "klasse": null,
+      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « lohnauto › Nachweis » ; aucun lecteur au banc pour l'écran « ma/stunden »"
+    }
+  ],
+  "injouables": {
+    "ausgeschlossen": 0,
+    "fehlerhaft": {},
+    "beispiele": []
+  },
+  "vergleich": {
+    "PASS": 0,
+    "A": 0,
+    "B": 0,
+    "C": 0,
+    "I": 2,
+    "M": 0,
+    "OFFEN": 0
+  }
+}

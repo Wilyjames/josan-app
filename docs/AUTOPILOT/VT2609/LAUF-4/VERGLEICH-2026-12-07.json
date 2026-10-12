@@ -1,0 +1,4039 @@
+{
+  "tag": "2026-12-07",
+  "erzeugt": "2026-12-07T22:59:00.000Z",
+  "quellen": {
+    "drehbuch": "docs/AUTOPILOT/VT2609/LAUF-4/drehbuch",
+    "banc": "docs/AUTOPILOT/VT2609/LAUF-4/BEWEIS-BANC-2026-12-07.jsonl",
+    "ecran": "docs/AUTOPILOT/VT2609/LAUF-4/RAPPORTS/JOURS-BANC/_sans-ecran.jsonl",
+    "orakel": "src/__tests__/vt2609/welt/orakel.json"
+  },
+  "klassen": {
+    "PASS": "Oracle, banc et écran égaux",
+    "A": "La logique : le banc diffère de l'oracle (moteur de l'app, ou monde qui ne porte pas ce que l'oracle croit)",
+    "B": "L'affichage ou le chemin des tables : le banc égale l'oracle, l'écran lit autre chose",
+    "C": "Le serveur : refusé au banc et accepté par la base, ou accepté au banc et refusé par la base",
+    "I": "L'outil : la recette n'a pas pu lire, cause nommée",
+    "M": "Le monde : il ne porte pas l'objet du geste"
+  },
+  "summe": {
+    "PASS": 0,
+    "A": 14,
+    "B": 0,
+    "C": 0,
+    "I": 3,
+    "M": 2,
+    "OFFEN": 214
+  },
+  "offen": 19,
+  "ohneGeste": [],
+  "gesten": [
+    {
+      "id": "2026-12-07|mitarbeiter|antrag-krank|M04#v3",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "Krankmeldung M04",
+            "wert": "eingereicht",
+            "orakel": null,
+            "soll": "eingereicht"
+          }
+        ]
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|einsatzleiter|schicht-planen|M05#v3",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "Schicht M05 B07",
+            "wert": "08:00-18:29",
+            "orakel": null,
+            "soll": "08:00-18:29"
+          }
+        ]
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|mitarbeiter|antrag-urlaub|M01#v3",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "Urlaubsantrag M01",
+            "wert": "eingereicht",
+            "orakel": null,
+            "soll": "eingereicht"
+          }
+        ]
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|mitarbeiter|antrag-urlaub|M02#v3",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "Urlaubsantrag M02",
+            "wert": "eingereicht",
+            "orakel": null,
+            "soll": "eingereicht"
+          }
+        ]
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|mitarbeiter|antrag-urlaub|M06#v3",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "Urlaubsantrag M06",
+            "wert": "eingereicht",
+            "orakel": null,
+            "soll": "eingereicht"
+          }
+        ]
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|mitarbeiter|antrag-urlaub|M07#v3",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "Urlaubsantrag M07",
+            "wert": "eingereicht",
+            "orakel": null,
+            "soll": "eingereicht"
+          }
+        ]
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|mitarbeiter|schicht-bestaetigen|M05#v3",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "Schicht M05",
+            "wert": "bestätigt",
+            "orakel": null,
+            "soll": "bestätigt"
+          }
+        ]
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|mitarbeiter|antrag-urlaub|M08#v3",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "Urlaubsantrag M08",
+            "wert": "eingereicht",
+            "orakel": null,
+            "soll": "eingereicht"
+          }
+        ]
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|einsatzleiter|schicht-planen|M03#v3",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "Schicht M03 B01",
+            "wert": "13:00-19:00",
+            "orakel": null,
+            "soll": "13:00-19:00"
+          }
+        ]
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|mitarbeiter|antrag-urlaub|M09#v3",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "Urlaubsantrag M09",
+            "wert": "eingereicht",
+            "orakel": null,
+            "soll": "eingereicht"
+          }
+        ]
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|mitarbeiter|antrag-urlaub|M10#v3",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "Urlaubsantrag M10",
+            "wert": "eingereicht",
+            "orakel": null,
+            "soll": "eingereicht"
+          }
+        ]
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|mitarbeiter|antrag-urlaub|M11#v3",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "Urlaubsantrag M11",
+            "wert": "eingereicht",
+            "orakel": null,
+            "soll": "eingereicht"
+          }
+        ]
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|mitarbeiter|antrag-urlaub|M12#v3",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "Urlaubsantrag M12",
+            "wert": "eingereicht",
+            "orakel": null,
+            "soll": "eingereicht"
+          }
+        ]
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|mitarbeiter|antrag-urlaub|M13#v3",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "Urlaubsantrag M13",
+            "wert": "eingereicht",
+            "orakel": null,
+            "soll": "eingereicht"
+          }
+        ]
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|mitarbeiter|antrag-urlaub|M14#v3",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "Urlaubsantrag M14",
+            "wert": "eingereicht",
+            "orakel": null,
+            "soll": "eingereicht"
+          }
+        ]
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|mitarbeiter|schicht-bestaetigen|M03#v3",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "Schicht M03",
+            "wert": "bestätigt",
+            "orakel": null,
+            "soll": "bestätigt"
+          }
+        ]
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|fuhrpark|uebergabe|KL-VT2607#v3",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "Protokoll Übergabe",
+            "wert": "signiert",
+            "orakel": null,
+            "soll": "signiert"
+          }
+        ]
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|k10-verwaltung-antr#deckung",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "banc": {
+        "verdict": "PASS",
+        "ergebnis": null,
+        "motif": "vert"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": []
+      },
+      "fehlt": "ecran"
+    },
+    {
+      "id": "2026-12-07|k10-projektmanager-refus-bestaetigung#deckung",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "refus",
+        "werte": []
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|mitarbeiter|check-in|M05#v3",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "Check-in M05",
+            "wert": "08:00",
+            "orakel": null,
+            "soll": "08:00"
+          }
+        ]
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|gf|antrag-entscheiden|M01-urlaub#v3",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "M01 Urlaub 2026-12-07",
+            "wert": "genehmigt",
+            "orakel": null,
+            "soll": "genehmigt"
+          }
+        ]
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|gf|antrag-entscheiden|M02-urlaub#v3",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "M02 Urlaub 2026-12-07",
+            "wert": "genehmigt",
+            "orakel": null,
+            "soll": "genehmigt"
+          }
+        ]
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|kraftstoff|beleg-pruefen|nr24#v3",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "Beleg nr 24",
+            "wert": "500 €",
+            "orakel": null,
+            "soll": "500 €"
+          },
+          {
+            "was": "Kosten par la source kraftstoff",
+            "wert": "8 400 € à la fin",
+            "orakel": "orakel.json#kosten.kraftstoff",
+            "orakelGefunden": false,
+            "orakelWert": null,
+            "soll": "8 400 € à la fin"
+          }
+        ]
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|gf|antrag-entscheiden|M04-krank#v3",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "M04 krank 2026-12-07",
+            "wert": "genehmigt",
+            "orakel": null,
+            "soll": "genehmigt"
+          }
+        ]
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|gf|antrag-entscheiden|M06-urlaub#v3",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "M06 Urlaub 2026-12-07",
+            "wert": "genehmigt",
+            "orakel": null,
+            "soll": "genehmigt"
+          }
+        ]
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|k10-kraftstoff-konto#deckung",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "banc": {
+        "verdict": "PASS",
+        "ergebnis": null,
+        "motif": "vert"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": []
+      },
+      "fehlt": "ecran"
+    },
+    {
+      "id": "2026-12-07|gf|antrag-entscheiden|M07-urlaub#v3",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "M07 Urlaub 2026-12-07",
+            "wert": "genehmigt",
+            "orakel": null,
+            "soll": "genehmigt"
+          }
+        ]
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|gf|antrag-entscheiden|M08-urlaub#v3",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "M08 Urlaub 2026-12-07",
+            "wert": "genehmigt",
+            "orakel": null,
+            "soll": "genehmigt"
+          }
+        ]
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|gf|antrag-entscheiden|M09-urlaub#v3",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "M09 Urlaub 2026-12-07",
+            "wert": "genehmigt",
+            "orakel": null,
+            "soll": "genehmigt"
+          }
+        ]
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|mitarbeiter|tankbeleg-hochladen|nr12#v3",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "Beleg nr 12",
+            "wert": "500 €",
+            "orakel": null,
+            "soll": "500 €"
+          }
+        ]
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|fuhrpark|ereignis|KL-VT2607#v3",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "Ereignis KL-VT 2607",
+            "wert": "tuev",
+            "orakel": null,
+            "soll": "tuev"
+          }
+        ]
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|gf|antrag-entscheiden|M10-urlaub#v3",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "M10 Urlaub 2026-12-07",
+            "wert": "genehmigt",
+            "orakel": null,
+            "soll": "genehmigt"
+          }
+        ]
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|k10-gf-speicher#deckung",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "banc": {
+        "verdict": "PASS",
+        "ergebnis": null,
+        "motif": "vert"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": []
+      },
+      "fehlt": "ecran"
+    },
+    {
+      "id": "2026-12-07|k10-fahrgemeinschaft-refus-material#deckung",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "refus",
+        "werte": []
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|gf|antrag-entscheiden|M11-urlaub#v3",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "M11 Urlaub 2026-12-07",
+            "wert": "genehmigt",
+            "orakel": null,
+            "soll": "genehmigt"
+          }
+        ]
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|gf|antrag-entscheiden|M12-urlaub#v3",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "M12 Urlaub 2026-12-07",
+            "wert": "genehmigt",
+            "orakel": null,
+            "soll": "genehmigt"
+          }
+        ]
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|gf|antrag-entscheiden|M13-urlaub#v3",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "M13 Urlaub 2026-12-07",
+            "wert": "genehmigt",
+            "orakel": null,
+            "soll": "genehmigt"
+          }
+        ]
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|fuhrpark|t10-7-nachuntersuchung|KL-VT2607#v3",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "KL-VT 2607",
+            "wert": "TÜV gültig, einsatzbereit",
+            "orakel": null,
+            "soll": "TÜV gültig, einsatzbereit"
+          }
+        ]
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|gf|antrag-entscheiden|M14-urlaub#v3",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "M14 Urlaub 2026-12-07",
+            "wert": "genehmigt",
+            "orakel": null,
+            "soll": "genehmigt"
+          }
+        ]
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|statistiker|kostenzuordnung-lesen|reifenwechsel#stoerung",
+      "klasse": "M",
+      "stand": "M",
+      "motif": "le monde ne porte pas l'objet du geste : 0 ligne(s) au registre des Zuordnungen, aucune ne porte « Reifenwechsel · 150,00 € · B05 » ; 0 ligne(s) au registre des Zuordnungen, aucune ne porte « Reifenwechsel »",
+      "banc": {
+        "verdict": "MONDE",
+        "ergebnis": null,
+        "motif": "0 ligne(s) au registre des Zuordnungen, aucune ne porte « Reifenwechsel · 150,00 € · B05 » ; 0 ligne(s) au registre des Zuordnungen, aucune ne porte « Reifenwechsel »"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "Kosten-Zuordnung",
+            "wert": "Reifenwechsel 150,00 € → VT2609-B05 Darmstadt, manuell",
+            "orakel": null,
+            "soll": "Reifenwechsel 150,00 € → VT2609-B05 Darmstadt, manuell"
+          }
+        ]
+      }
+    },
+    {
+      "id": "2026-12-07|fuhrpark|kfz-kosten|KL-VT2607#v3",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "Kfz-Kosten KL-VT 2607",
+            "wert": "250 €",
+            "orakel": null,
+            "soll": "250 €"
+          }
+        ]
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|verwaltung|austritt-vorschau|M15#v3",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "« cascades annoncées » : oracle \"Fuhrpark, Unterkunft (VT2609-U04 Nürnberg), Material, Fahrgemeinschaft\", banc null",
+      "banc": {
+        "verdict": "PASS",
+        "ergebnis": null,
+        "motif": "vert"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "cascades annoncées",
+            "wert": "Fuhrpark, Unterkunft (VT2609-U04 Nürnberg), Material, Fahrgemeinschaft",
+            "orakel": null,
+            "soll": "Fuhrpark, Unterkunft (VT2609-U04 Nürnberg), Material, Fahrgemeinschaft"
+          }
+        ]
+      }
+    },
+    {
+      "id": "2026-12-07|fuhrpark|kfzkosten-bezeichnung|reifenwechsel#stoerung",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "l'oracle attend « ok », le banc obtient « refus » (Betrag ist Pflicht)",
+      "banc": {
+        "verdict": "FAIL",
+        "ergebnis": "refus",
+        "motif": "l'oracle attend « ok », le banc obtient « refus » : Betrag ist Pflicht"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "Kfz-Kosten DA-VT 2605",
+            "wert": "Reifenwechsel Winterreifen · 150,00 € (même id)",
+            "orakel": null,
+            "soll": "Reifenwechsel Winterreifen · 150,00 € (même id)"
+          },
+          {
+            "was": "Verlauf",
+            "wert": "kfz_kosten_geaendert sonstiges · 150,00 € → sonstiges · 150,00 €",
+            "orakel": null,
+            "soll": "kfz_kosten_geaendert sonstiges · 150,00 € → sonstiges · 150,00 €"
+          }
+        ]
+      }
+    },
+    {
+      "id": "2026-12-07|verwaltung|kfzkosten-falscher-akteur|reifenwechsel#stoerung",
+      "klasse": "I",
+      "stand": "I",
+      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : aucun lecteur au banc pour l'écran « fzkosten »",
+      "banc": {
+        "verdict": "FEHLER",
+        "ergebnis": "refus",
+        "motif": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « fzkosten »"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "refus",
+        "werte": [
+          {
+            "was": "Montant",
+            "wert": "150,00 € (inchangé)",
+            "orakel": null,
+            "soll": "150,00 € (inchangé)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "2026-12-07|statistiker|kostenzuordnung-lesen|reifenwechsel-neu#stoerung",
+      "klasse": "I",
+      "stand": "I",
+      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : aucun lecteur au banc pour l'écran « rentab »",
+      "banc": {
+        "verdict": "FEHLER",
+        "ergebnis": null,
+        "motif": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « rentab »"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "Kosten-Zuordnung",
+            "wert": "une seule position, Reifenwechsel Winterreifen 150,00 € → B05, rattachement gardé",
+            "orakel": null,
+            "soll": "une seule position, Reifenwechsel Winterreifen 150,00 € → B05, rattachement gardé"
+          }
+        ]
+      }
+    },
+    {
+      "id": "2026-12-07|verwaltung|austritt-kaskade|M15#v3",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "Austritt",
+            "wert": "joué en troisième semaine sur une personne U310 (T17)",
+            "orakel": null,
+            "soll": "joué en troisième semaine sur une personne U310 (T17)"
+          }
+        ]
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|k10-master-matverfolgung#deckung",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "banc": {
+        "verdict": "PASS",
+        "ergebnis": null,
+        "motif": "vert"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": []
+      },
+      "fehlt": "ecran"
+    },
+    {
+      "id": "2026-12-07|k10-verwaltung-refus-kraftstoff#deckung",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "refus",
+        "werte": []
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|fuhrpark|kfzkosten-doppelklick|reifenwechsel#stoerung",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "l'oracle attend « ok », le banc obtient « refus » (Betrag ist Pflicht)",
+      "banc": {
+        "verdict": "FAIL",
+        "ergebnis": "refus",
+        "motif": "l'oracle attend « ok », le banc obtient « refus » : Betrag ist Pflicht"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "Kfz-Kosten",
+            "wert": "inchangées",
+            "orakel": null,
+            "soll": "inchangées"
+          },
+          {
+            "was": "Verlauf",
+            "wert": "aucune ligne nouvelle",
+            "orakel": null,
+            "soll": "aucune ligne nouvelle"
+          }
+        ]
+      }
+    },
+    {
+      "id": "2026-12-07|verwaltung|personalakte-medizinisch|M15#v3",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "médical M15",
+            "wert": "geöffnet, accès tracé",
+            "orakel": null,
+            "soll": "geöffnet, accès tracé"
+          }
+        ]
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|k10-qm-postfach#deckung",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "banc": {
+        "verdict": "PASS",
+        "ergebnis": null,
+        "motif": "vert"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": []
+      },
+      "fehlt": "ecran"
+    },
+    {
+      "id": "2026-12-07|statistiker|kosten-zuordnen|bremsen-hinten#v3",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "Bremsen hinten → B07",
+            "wert": "250 €",
+            "orakel": null,
+            "soll": "250 €"
+          },
+          {
+            "was": "Kosten fuhrpark (fin)",
+            "wert": "4 910 €",
+            "orakel": "orakel.json#kosten.fuhrpark",
+            "orakelGefunden": false,
+            "orakelWert": null,
+            "soll": "4 910 €"
+          }
+        ]
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|verwaltung|akte-archiv-restore-purge|M15#v3",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "Akte M15",
+            "wert": "intacte",
+            "orakel": null,
+            "soll": "intacte"
+          }
+        ]
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|lnb|rechnung-9007s-posee|RE-VT2609-9007-S#v3",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "RE-VT2609-9007-S",
+            "wert": "posée",
+            "orakel": null,
+            "soll": "posée"
+          }
+        ]
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|k10-mitarbeiter-refus-material-materialrepository-rueckgabeeinreichen#deckung",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "refus",
+        "werte": []
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|lnb|rechnung-9007s-storno|RE-VT2609-9007-S#v3",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "RE-VT2609-9007-S",
+            "wert": "storniert",
+            "orakel": null,
+            "soll": "storniert"
+          }
+        ]
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|master|diagnose-dead-refs|austritt#v3",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "« références mortes » : oracle \"0\", banc null",
+      "banc": {
+        "verdict": "PASS",
+        "ergebnis": null,
+        "motif": "vert"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "références mortes",
+            "wert": "0",
+            "orakel": null,
+            "soll": "0"
+          }
+        ]
+      }
+    },
+    {
+      "id": "2026-12-07|lnb|rechnung-9007s-refus|RE-VT2609-9007-S#v3",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "l'oracle attend « refus », le banc obtient « ok »",
+      "banc": {
+        "verdict": "FAIL",
+        "ergebnis": "ok",
+        "motif": "l'oracle attend « refus », le banc obtient « ok »"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "refus",
+        "werte": []
+      }
+    },
+    {
+      "id": "2026-12-07|k10-unterkunft-datencenter#deckung",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "banc": {
+        "verdict": "PASS",
+        "ergebnis": null,
+        "motif": "vert"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": []
+      },
+      "fehlt": "ecran"
+    },
+    {
+      "id": "2026-12-07|k10-projektmanager-refus-buero#deckung",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "refus",
+        "werte": []
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|statistiker|b05-vollstaendig|B05#v3",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "l'oracle ne porte pas le chemin « orakel.json#wirtschaft.B05 » cité par « B05 »",
+      "banc": {
+        "verdict": "PASS",
+        "ergebnis": null,
+        "motif": "vert"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "B05",
+            "wert": "vollständig",
+            "orakel": "orakel.json#wirtschaft.B05",
+            "orakelGefunden": false,
+            "orakelWert": null,
+            "soll": "vollständig"
+          }
+        ]
+      }
+    },
+    {
+      "id": "2026-12-07|unterkunft|t9-8-auszug|M14#v3",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "Belegung M14",
+            "wert": "ausgezogen",
+            "orakel": null,
+            "soll": "ausgezogen"
+          },
+          {
+            "was": "économie",
+            "wert": "réelle comparée à prévue, jamais −0",
+            "orakel": null,
+            "soll": "réelle comparée à prévue, jamais −0"
+          }
+        ]
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|k10-teamleiter-postfach#deckung",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "banc": {
+        "verdict": "PASS",
+        "ergebnis": null,
+        "motif": "vert"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": []
+      },
+      "fehlt": "ecran"
+    },
+    {
+      "id": "2026-12-07|k10-statistiker-refus-fahrgemeinschaft#deckung",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "refus",
+        "werte": []
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|unterkunft|t9-8-auszug-zuruecknehmen|M14#v3",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "Belegung M14",
+            "wert": "aktiv",
+            "orakel": null,
+            "soll": "aktiv"
+          }
+        ]
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|k10-lohn-showroom#deckung",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "banc": {
+        "verdict": "PASS",
+        "ergebnis": null,
+        "motif": "vert"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": []
+      },
+      "fehlt": "ecran"
+    },
+    {
+      "id": "2026-12-07|fuhrpark|t10-8-fahrzeugpostfach|KL-VT2607#v3",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "Fahrzeugpostfach",
+            "wert": "pièce ADAC",
+            "orakel": null,
+            "soll": "pièce ADAC"
+          }
+        ]
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|k10-master-fzkosten#deckung",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "banc": {
+        "verdict": "PASS",
+        "ergebnis": null,
+        "motif": "vert"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": []
+      },
+      "fehlt": "ecran"
+    },
+    {
+      "id": "2026-12-07|k10-verwaltung-refus-einsatz-freigabe#deckung",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "refus",
+        "werte": []
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|k10-qm-showroom#deckung",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "banc": {
+        "verdict": "PASS",
+        "ergebnis": null,
+        "motif": "vert"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": []
+      },
+      "fehlt": "ecran"
+    },
+    {
+      "id": "2026-12-07|lohn|buero-erfassen|M03#v3",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "Bürotag M03",
+            "wert": "4,00 h erfasst",
+            "orakel": null,
+            "soll": "4,00 h erfasst"
+          }
+        ]
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|k10-fahrgemeinschaft-fzliste#deckung",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "banc": {
+        "verdict": "PASS",
+        "ergebnis": null,
+        "motif": "vert"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": []
+      },
+      "fehlt": "ecran"
+    },
+    {
+      "id": "2026-12-07|k10-qm-refus-durchfuehrung#deckung",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "refus",
+        "werte": []
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|k10-material-refus-postfach-dokumentablage-zuordnen#deckung",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "refus",
+        "werte": []
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|lohn|buero-pruefen|M03#v3",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "Bürotag M03",
+            "wert": "geprüft",
+            "orakel": null,
+            "soll": "geprüft"
+          }
+        ]
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|k10-teamleiter-showroom#deckung",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "banc": {
+        "verdict": "PASS",
+        "ergebnis": null,
+        "motif": "vert"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": []
+      },
+      "fehlt": "ecran"
+    },
+    {
+      "id": "2026-12-07|k10-statistiker-refus-unterkunft#deckung",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "refus",
+        "werte": []
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|mitarbeiter|check-in|M03#v3",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "Check-in M03",
+            "wert": "13:00",
+            "orakel": null,
+            "soll": "13:00"
+          }
+        ]
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|statistiker|defizit-b04|B04#v3",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "l'oracle ne porte pas le chemin « orakel.json#statistik.B04 » cité par « B04 »",
+      "banc": {
+        "verdict": "PASS",
+        "ergebnis": null,
+        "motif": "vert"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "B04",
+            "wert": "selon l'oracle",
+            "orakel": "orakel.json#statistik.B04",
+            "orakelGefunden": false,
+            "orakelWert": null,
+            "soll": "selon l'oracle"
+          }
+        ]
+      }
+    },
+    {
+      "id": "2026-12-07|k10-material-tache-material-tag-glocke-zu-erledigen#deckung",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "banc": {
+        "verdict": "PASS",
+        "ergebnis": null,
+        "motif": "vert"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": []
+      },
+      "fehlt": "ecran"
+    },
+    {
+      "id": "2026-12-07|statistiker|simulation|B04#v3",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "« données réelles » : oracle \"inchangées\", banc null",
+      "banc": {
+        "verdict": "PASS",
+        "ergebnis": null,
+        "motif": "vert"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "données réelles",
+            "wert": "inchangées",
+            "orakel": null,
+            "soll": "inchangées"
+          }
+        ]
+      }
+    },
+    {
+      "id": "2026-12-07|k10-gf-rentab#deckung",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "banc": {
+        "verdict": "PASS",
+        "ergebnis": null,
+        "motif": "vert"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": []
+      },
+      "fehlt": "ecran"
+    },
+    {
+      "id": "2026-12-07|k10-unterkunft-refus-sakra#deckung",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "refus",
+        "werte": []
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|statistiker|entscheidung-vorschlagen|B04#v3",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "Entscheidung B04",
+            "wert": "vorgeschlagen",
+            "orakel": null,
+            "soll": "vorgeschlagen"
+          }
+        ]
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|statistiker|wirtschaftsregel|2-prozent#v3",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "règle",
+            "wert": "2 % vom Erlös = 3 786 €",
+            "orakel": null,
+            "soll": "2 % vom Erlös = 3 786 €"
+          }
+        ]
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|statistiker|wirtschaftsregel-standard|haus#v3",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "règles",
+            "wert": "Haus-Standard",
+            "orakel": null,
+            "soll": "Haus-Standard"
+          }
+        ]
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|k10-teamleiter-refus-ln#deckung",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "refus",
+        "werte": []
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|statistiker|kostenmodell-aendern|modell#v3",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "Kostenmodell",
+            "wert": "geändert",
+            "orakel": null,
+            "soll": "geändert"
+          }
+        ]
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|statistiker|kostenmodell-standard|modell#v3",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "Kostenmodell",
+            "wert": "Standard",
+            "orakel": null,
+            "soll": "Standard"
+          }
+        ]
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|k10-statistiker-dokumentation#deckung",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "banc": {
+        "verdict": "PASS",
+        "ergebnis": null,
+        "motif": "vert"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": []
+      },
+      "fehlt": "ecran"
+    },
+    {
+      "id": "2026-12-07|k10-qm-refus-unterkunft#deckung",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "refus",
+        "werte": []
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|statistiker|rentab-export|fenster#v3",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "« exports » : oracle \"mêmes totaux que l'écran\", banc null",
+      "banc": {
+        "verdict": "PASS",
+        "ergebnis": null,
+        "motif": "vert"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "exports",
+            "wert": "mêmes totaux que l'écran",
+            "orakel": null,
+            "soll": "mêmes totaux que l'écran"
+          }
+        ]
+      }
+    },
+    {
+      "id": "2026-12-07|k10-kraftstoff-refus-quartal-planungrepository-writeweek#deckung",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "refus",
+        "werte": []
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|k10-einsatzleiter-fzprotokoll#deckung",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "banc": {
+        "verdict": "PASS",
+        "ergebnis": null,
+        "motif": "vert"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": []
+      },
+      "fehlt": "ecran"
+    },
+    {
+      "id": "2026-12-07|k10-lnb-refus-kette#deckung",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "refus",
+        "werte": []
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|qm|t7-9-lohn-lesen|2026-11#v3",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "« accès » : oracle \"lecture seule\", banc null",
+      "banc": {
+        "verdict": "PASS",
+        "ergebnis": null,
+        "motif": "vert"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "accès",
+            "wert": "lecture seule",
+            "orakel": null,
+            "soll": "lecture seule"
+          }
+        ]
+      }
+    },
+    {
+      "id": "2026-12-07|qm|t7-9-lohn-freigeben-versuch|2026-12#v3",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "le banc juge le geste FAIL : refus attendu pour « Nur Administrator, Geschäftsführung, Lohnbuchhaltung dürfen den Lohn freigeben », obtenu « Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Lohn-Freigabe“ nicht schreiben »",
+      "banc": {
+        "verdict": "FAIL",
+        "ergebnis": "refus",
+        "motif": "refus attendu pour « Nur Administrator, Geschäftsführung, Lohnbuchhaltung dürfen den Lohn freigeben », obtenu « Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Lohn-Freigabe“ nicht schreiben »"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "refus",
+        "werte": []
+      }
+    },
+    {
+      "id": "2026-12-07|k10-fuhrpark-konto#deckung",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "banc": {
+        "verdict": "PASS",
+        "ergebnis": null,
+        "motif": "vert"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": []
+      },
+      "fehlt": "ecran"
+    },
+    {
+      "id": "2026-12-07|k10-gf-fzzuord#deckung",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "banc": {
+        "verdict": "PASS",
+        "ergebnis": null,
+        "motif": "vert"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": []
+      },
+      "fehlt": "ecran"
+    },
+    {
+      "id": "2026-12-07|k10-fahrgemeinschaft-refus-audit-mappe#deckung",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "refus",
+        "werte": []
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|fuhrpark|kfzkosten-bezeichnung-zurueck|reifenwechsel#stoerung",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "l'oracle attend « ok », le banc obtient « refus » (Betrag ist Pflicht)",
+      "banc": {
+        "verdict": "FAIL",
+        "ergebnis": "refus",
+        "motif": "l'oracle attend « ok », le banc obtient « refus » : Betrag ist Pflicht"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "Kfz-Kosten DA-VT 2605",
+            "wert": "Reifenwechsel · 150,00 €, comme au matin",
+            "orakel": null,
+            "soll": "Reifenwechsel · 150,00 €, comme au matin"
+          }
+        ]
+      }
+    },
+    {
+      "id": "2026-12-07|gf|erfahrung-375|gf#v3",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc ne sait pas jouer ce geste : mise en page (375 px, mode sombre, cran 140 %) : le banc n'est pas un navigateur, il rend le balisage sans le mesurer",
+      "banc": {
+        "verdict": "NICHT_SPIELBAR",
+        "motif": "mise en page (375 px, mode sombre, cran 140 %) : le banc n'est pas un navigateur, il rend le balisage sans le mesurer"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "défilement horizontal de la page",
+            "wert": "0 px",
+            "orakel": null,
+            "soll": "0 px"
+          },
+          {
+            "was": "textes coupés ou chevauchants",
+            "wert": "0",
+            "orakel": null,
+            "soll": "0"
+          }
+        ]
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|verwaltung|erfahrung-375|verwaltung#v3",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc ne sait pas jouer ce geste : mise en page (375 px, mode sombre, cran 140 %) : le banc n'est pas un navigateur, il rend le balisage sans le mesurer",
+      "banc": {
+        "verdict": "NICHT_SPIELBAR",
+        "motif": "mise en page (375 px, mode sombre, cran 140 %) : le banc n'est pas un navigateur, il rend le balisage sans le mesurer"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "défilement horizontal de la page",
+            "wert": "0 px",
+            "orakel": null,
+            "soll": "0 px"
+          },
+          {
+            "was": "textes coupés ou chevauchants",
+            "wert": "0",
+            "orakel": null,
+            "soll": "0"
+          }
+        ]
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|unterkunft|erfahrung-375|unterkunft#v3",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc ne sait pas jouer ce geste : mise en page (375 px, mode sombre, cran 140 %) : le banc n'est pas un navigateur, il rend le balisage sans le mesurer",
+      "banc": {
+        "verdict": "NICHT_SPIELBAR",
+        "motif": "mise en page (375 px, mode sombre, cran 140 %) : le banc n'est pas un navigateur, il rend le balisage sans le mesurer"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "défilement horizontal de la page",
+            "wert": "0 px",
+            "orakel": null,
+            "soll": "0 px"
+          },
+          {
+            "was": "textes coupés ou chevauchants",
+            "wert": "0",
+            "orakel": null,
+            "soll": "0"
+          }
+        ]
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|projektmanager|erfahrung-375|projektmanager#v3",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc ne sait pas jouer ce geste : mise en page (375 px, mode sombre, cran 140 %) : le banc n'est pas un navigateur, il rend le balisage sans le mesurer",
+      "banc": {
+        "verdict": "NICHT_SPIELBAR",
+        "motif": "mise en page (375 px, mode sombre, cran 140 %) : le banc n'est pas un navigateur, il rend le balisage sans le mesurer"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "défilement horizontal de la page",
+            "wert": "0 px",
+            "orakel": null,
+            "soll": "0 px"
+          },
+          {
+            "was": "textes coupés ou chevauchants",
+            "wert": "0",
+            "orakel": null,
+            "soll": "0"
+          }
+        ]
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|teamleiter|verlauf-lesen|reifenwechsel#stoerung",
+      "klasse": "M",
+      "stand": "M",
+      "motif": "le monde ne porte pas l'objet du geste : 500 ligne(s) au journal, aucune ne porte « kfz_kosten_geaendert » (états vus : zugriff_verweigert, rechnung_manuell_zugeordnet, anfrage_eingereicht, durchfuehrung_durchgefuehrt, checkin_gebucht, buero_geprueft)",
+      "banc": {
+        "verdict": "MONDE",
+        "ergebnis": null,
+        "motif": "500 ligne(s) au journal, aucune ne porte « kfz_kosten_geaendert » (états vus : zugriff_verweigert, rechnung_manuell_zugeordnet, anfrage_eingereicht, durchfuehrung_durchgefuehrt, checkin_gebucht, buero_geprueft)"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "Verlauf domaine fuhrpark",
+            "wert": "deux lignes kfz_kosten_geaendert (aller et retour du libellé), aucune pour la Verwaltung ni pour le double clic",
+            "orakel": null,
+            "soll": "deux lignes kfz_kosten_geaendert (aller et retour du libellé), aucune pour la Verwaltung ni pour le double clic"
+          }
+        ]
+      }
+    },
+    {
+      "id": "2026-12-07|k10-einsatzleiter-refus-ln-anforderung#deckung",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "refus",
+        "werte": []
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|statistiker|fuhrpark-quelle-lesen|B05#stoerung",
+      "klasse": "I",
+      "stand": "I",
+      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : aucun lecteur au banc pour l'écran « rentab »",
+      "banc": {
+        "verdict": "FEHLER",
+        "ergebnis": null,
+        "motif": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « rentab »"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "Statistik source fuhrpark B05",
+            "wert": "Leasing 300 € + Reifenwechsel 150 € + Steuern et assurances inchangés",
+            "orakel": null,
+            "soll": "Leasing 300 € + Reifenwechsel 150 € + Steuern et assurances inchangés"
+          }
+        ]
+      }
+    },
+    {
+      "id": "2026-12-07|gf|erfahrung-dunkel|gf#v3",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc ne sait pas jouer ce geste : mise en page (375 px, mode sombre, cran 140 %) : le banc n'est pas un navigateur, il rend le balisage sans le mesurer",
+      "banc": {
+        "verdict": "NICHT_SPIELBAR",
+        "motif": "mise en page (375 px, mode sombre, cran 140 %) : le banc n'est pas un navigateur, il rend le balisage sans le mesurer"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "défilement horizontal de la page",
+            "wert": "0 px",
+            "orakel": null,
+            "soll": "0 px"
+          },
+          {
+            "was": "textes coupés ou chevauchants",
+            "wert": "0",
+            "orakel": null,
+            "soll": "0"
+          }
+        ]
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|verwaltung|erfahrung-dunkel|verwaltung#v3",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc ne sait pas jouer ce geste : mise en page (375 px, mode sombre, cran 140 %) : le banc n'est pas un navigateur, il rend le balisage sans le mesurer",
+      "banc": {
+        "verdict": "NICHT_SPIELBAR",
+        "motif": "mise en page (375 px, mode sombre, cran 140 %) : le banc n'est pas un navigateur, il rend le balisage sans le mesurer"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "défilement horizontal de la page",
+            "wert": "0 px",
+            "orakel": null,
+            "soll": "0 px"
+          },
+          {
+            "was": "textes coupés ou chevauchants",
+            "wert": "0",
+            "orakel": null,
+            "soll": "0"
+          }
+        ]
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|unterkunft|erfahrung-dunkel|unterkunft#v3",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc ne sait pas jouer ce geste : mise en page (375 px, mode sombre, cran 140 %) : le banc n'est pas un navigateur, il rend le balisage sans le mesurer",
+      "banc": {
+        "verdict": "NICHT_SPIELBAR",
+        "motif": "mise en page (375 px, mode sombre, cran 140 %) : le banc n'est pas un navigateur, il rend le balisage sans le mesurer"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "défilement horizontal de la page",
+            "wert": "0 px",
+            "orakel": null,
+            "soll": "0 px"
+          },
+          {
+            "was": "textes coupés ou chevauchants",
+            "wert": "0",
+            "orakel": null,
+            "soll": "0"
+          }
+        ]
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|projektmanager|erfahrung-dunkel|projektmanager#v3",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc ne sait pas jouer ce geste : mise en page (375 px, mode sombre, cran 140 %) : le banc n'est pas un navigateur, il rend le balisage sans le mesurer",
+      "banc": {
+        "verdict": "NICHT_SPIELBAR",
+        "motif": "mise en page (375 px, mode sombre, cran 140 %) : le banc n'est pas un navigateur, il rend le balisage sans le mesurer"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "défilement horizontal de la page",
+            "wert": "0 px",
+            "orakel": null,
+            "soll": "0 px"
+          },
+          {
+            "was": "textes coupés ou chevauchants",
+            "wert": "0",
+            "orakel": null,
+            "soll": "0"
+          }
+        ]
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|gf|erfahrung-140|gf#v3",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc ne sait pas jouer ce geste : mise en page (375 px, mode sombre, cran 140 %) : le banc n'est pas un navigateur, il rend le balisage sans le mesurer",
+      "banc": {
+        "verdict": "NICHT_SPIELBAR",
+        "motif": "mise en page (375 px, mode sombre, cran 140 %) : le banc n'est pas un navigateur, il rend le balisage sans le mesurer"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "défilement horizontal de la page",
+            "wert": "0 px",
+            "orakel": null,
+            "soll": "0 px"
+          },
+          {
+            "was": "textes coupés ou chevauchants",
+            "wert": "0",
+            "orakel": null,
+            "soll": "0"
+          }
+        ]
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|verwaltung|erfahrung-140|verwaltung#v3",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc ne sait pas jouer ce geste : mise en page (375 px, mode sombre, cran 140 %) : le banc n'est pas un navigateur, il rend le balisage sans le mesurer",
+      "banc": {
+        "verdict": "NICHT_SPIELBAR",
+        "motif": "mise en page (375 px, mode sombre, cran 140 %) : le banc n'est pas un navigateur, il rend le balisage sans le mesurer"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "défilement horizontal de la page",
+            "wert": "0 px",
+            "orakel": null,
+            "soll": "0 px"
+          },
+          {
+            "was": "textes coupés ou chevauchants",
+            "wert": "0",
+            "orakel": null,
+            "soll": "0"
+          }
+        ]
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|unterkunft|erfahrung-140|unterkunft#v3",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc ne sait pas jouer ce geste : mise en page (375 px, mode sombre, cran 140 %) : le banc n'est pas un navigateur, il rend le balisage sans le mesurer",
+      "banc": {
+        "verdict": "NICHT_SPIELBAR",
+        "motif": "mise en page (375 px, mode sombre, cran 140 %) : le banc n'est pas un navigateur, il rend le balisage sans le mesurer"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "défilement horizontal de la page",
+            "wert": "0 px",
+            "orakel": null,
+            "soll": "0 px"
+          },
+          {
+            "was": "textes coupés ou chevauchants",
+            "wert": "0",
+            "orakel": null,
+            "soll": "0"
+          }
+        ]
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|projektmanager|erfahrung-140|projektmanager#v3",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc ne sait pas jouer ce geste : mise en page (375 px, mode sombre, cran 140 %) : le banc n'est pas un navigateur, il rend le balisage sans le mesurer",
+      "banc": {
+        "verdict": "NICHT_SPIELBAR",
+        "motif": "mise en page (375 px, mode sombre, cran 140 %) : le banc n'est pas un navigateur, il rend le balisage sans le mesurer"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "défilement horizontal de la page",
+            "wert": "0 px",
+            "orakel": null,
+            "soll": "0 px"
+          },
+          {
+            "was": "textes coupés ou chevauchants",
+            "wert": "0",
+            "orakel": null,
+            "soll": "0"
+          }
+        ]
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|k10-projektmanager-rentab#deckung",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "banc": {
+        "verdict": "PASS",
+        "ergebnis": null,
+        "motif": "vert"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": []
+      },
+      "fehlt": "ecran"
+    },
+    {
+      "id": "2026-12-07|mitarbeiter|material-rueckgabe|M03-funkgeraet#v3",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "Rückgabe VT2609 Funkgerät",
+            "wert": "Prüfung",
+            "orakel": null,
+            "soll": "Prüfung"
+          }
+        ]
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|k10-kraftstoff-refus-fzkosten-fuhrparkrepository-kfzkostenloeschen#deckung",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "refus",
+        "werte": []
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|material|rueckgabe-annehmen|M03-funkgeraet#v3",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "VT2609 Funkgerät au Lager",
+            "wert": "+2",
+            "orakel": null,
+            "soll": "+2"
+          }
+        ]
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|unterkunft|ohne-g0|unterkunftEntscheidungRepository.rueckblickSetzen#kontrolle",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "refus",
+        "werte": []
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|unterkunft|passage|unterkunftEntscheidungRepository.rueckblickSetzen#kontrolle",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "écritures après deux appels en vol",
+            "wert": 1,
+            "orakel": null,
+            "soll": 1
+          },
+          {
+            "was": "écritures après la répétition du geste",
+            "wert": 1,
+            "orakel": null,
+            "soll": 1
+          }
+        ]
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|qm|falscher-akteur|unterkunftEntscheidungRepository.rueckblickSetzen#kontrolle",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "refus",
+        "werte": []
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|gf|veraltet|unterkunftEntscheidungRepository.rueckblickSetzen#kontrolle",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "collision du magasin",
+            "wert": "Kollision: {key}",
+            "orakel": null,
+            "soll": "Kollision: {key}"
+          },
+          {
+            "was": "état final",
+            "wert": "dernier écrit gagne : la seconde relit la décision fraîche et remplace le rueckblick par le sien (nicht wieder, 560 €) ; les deux lignes restent au Verlauf avec leur vorher chaîné",
+            "orakel": null,
+            "soll": "dernier écrit gagne : la seconde relit la décision fraîche et remplace le rueckblick par le sien (nicht wieder, 560 €) ; les deux lignes restent au Verlauf avec leur vorher chaîné"
+          }
+        ]
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|verwaltung|ohne-grund|verwaltungRepository.mitarbeiterEntfernt#kontrolle",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "refus",
+        "werte": []
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|verwaltung|passage|verwaltungRepository.mitarbeiterEntfernt#kontrolle",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "écritures après deux appels en vol",
+            "wert": 1,
+            "orakel": null,
+            "soll": 1
+          }
+        ]
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|teamleiter|falscher-akteur|verwaltungRepository.mitarbeiterEntfernt#kontrolle",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "refus",
+        "werte": []
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|gf|veraltet|verwaltungRepository.mitarbeiterEntfernt#kontrolle",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "collision du magasin",
+            "wert": "Kollision: {key}",
+            "orakel": null,
+            "soll": "Kollision: {key}"
+          },
+          {
+            "was": "état final",
+            "wert": "les documents de m15 sont archivés une seule fois ; la seconde, rejouée sur l'état frais, ne trouve plus de pièce vivante (archiviert 0), aucune seconde ligne dokument_archiviert",
+            "orakel": null,
+            "soll": "les documents de m15 sont archivés une seule fois ; la seconde, rejouée sur l'état frais, ne trouve plus de pièce vivante (archiviert 0), aucune seconde ligne dokument_archiviert"
+          }
+        ]
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|master|rechte-entzug|nichtkonformitaet_abschluss|gf#kontrolle",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": []
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|gf|recht-entzogen|nichtkonformitaetenRepository.schliessen#kontrolle",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "refus",
+        "werte": []
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|gf|recht-entzogen|nichtkonformitaetenRepository.wiedereroeffnen#kontrolle",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "refus",
+        "werte": []
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|master|rechte-rueckgabe|nichtkonformitaet_abschluss|gf#kontrolle",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": []
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|master|rechte-entzug|unterkunft|unterkunft#kontrolle",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": []
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftEntscheidungRegelnRepository.parameterSetzen#kontrolle",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "refus",
+        "werte": []
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftEntscheidungRepository.entscheidungFesthalten#kontrolle",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "refus",
+        "werte": []
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftEntscheidungRepository.entscheidungZuruecknehmen#kontrolle",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "refus",
+        "werte": []
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftEntscheidungRepository.kandidatEntfernen#kontrolle",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "refus",
+        "werte": []
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftEntscheidungRepository.kandidatHinzufuegen#kontrolle",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "refus",
+        "werte": []
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftEntscheidungRepository.rueckblickSetzen#kontrolle",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "refus",
+        "werte": []
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftEntscheidungRepository.schrittSetzen#kontrolle",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "refus",
+        "werte": []
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftRegelnRepository.setzen#kontrolle",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "refus",
+        "werte": []
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftRepository.aendern#kontrolle",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "refus",
+        "werte": []
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftRepository.anlegen#kontrolle",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "refus",
+        "werte": []
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftRepository.belegen#kontrolle",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "refus",
+        "werte": []
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftRepository.belegungAendern#kontrolle",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "refus",
+        "werte": []
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftRepository.belegungWiederOeffnen#kontrolle",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "refus",
+        "werte": []
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftRepository.freigeben#kontrolle",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "refus",
+        "werte": []
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftRepository.loeschen#kontrolle",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "refus",
+        "werte": []
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftRepository.nachfassBestaetigen#kontrolle",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "refus",
+        "werte": []
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftRepository.tagSetzen#kontrolle",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "refus",
+        "werte": []
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|mitarbeiter|feierabend|M05#v3",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "« présence M05 » : oracle \"feierabend\", banc null",
+      "banc": {
+        "verdict": "PASS",
+        "ergebnis": null,
+        "motif": "vert"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "présence M05",
+            "wert": "feierabend",
+            "orakel": null,
+            "soll": "feierabend"
+          }
+        ]
+      }
+    },
+    {
+      "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftRepository.zahlungErfassen#kontrolle",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "refus",
+        "werte": []
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftRepository.zahlungLoeschen#kontrolle",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "refus",
+        "werte": []
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftVertragRepository.aendern#kontrolle",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "refus",
+        "werte": []
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftVertragRepository.anlegen#kontrolle",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "refus",
+        "werte": []
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftVertragRepository.beenden#kontrolle",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "refus",
+        "werte": []
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftVertragRepository.wiederOeffnen#kontrolle",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "refus",
+        "werte": []
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftZahlungRepository.erfassen#kontrolle",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "refus",
+        "werte": []
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftZahlungRepository.klaerung#kontrolle",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "refus",
+        "werte": []
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftZahlungRepository.korrigieren#kontrolle",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "refus",
+        "werte": []
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftZahlungRepository.loeschen#kontrolle",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "refus",
+        "werte": []
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftZahlungRepository.planen#kontrolle",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "refus",
+        "werte": []
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftZahlungRepository.planErzeugen#kontrolle",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "refus",
+        "werte": []
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftZuordnungRepository.aendern#kontrolle",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "refus",
+        "werte": []
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftZuordnungRepository.anlegen#kontrolle",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "refus",
+        "werte": []
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftZuordnungRepository.beenden#kontrolle",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "refus",
+        "werte": []
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|einsatzleiter|durchfuehrung|M05#v3",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "Durchführung M05",
+            "wert": "durchgeführt",
+            "orakel": null,
+            "soll": "durchgeführt"
+          }
+        ]
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftZuordnungRepository.wiederOeffnen#kontrolle",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "refus",
+        "werte": []
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|fuhrpark|ruecknahme|KL-VT2607#v3",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "Protokoll Rücknahme",
+            "wert": "signiert",
+            "orakel": null,
+            "soll": "signiert"
+          }
+        ]
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|master|rechte-rueckgabe|unterkunft|unterkunft#kontrolle",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": []
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|master|rechte-entzug|verwaltung|verwaltung#kontrolle",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": []
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|verwaltung|recht-entzogen|funktionenRepository.funktionenBestaetigen#kontrolle",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "refus",
+        "werte": []
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|verwaltung|recht-entzogen|funktionenRepository.funktionenZuruecknehmen#kontrolle",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "refus",
+        "werte": []
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|verwaltung|recht-entzogen|verwaltung.dokumentRegelSetzen#kontrolle",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "refus",
+        "werte": []
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.dokumentEndgueltigLoeschen#kontrolle",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "refus",
+        "werte": []
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.dokumentLoeschen#kontrolle",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "refus",
+        "werte": []
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.dokumentPruefen#kontrolle",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "refus",
+        "werte": []
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.dokumentSpeichern#kontrolle",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "refus",
+        "werte": []
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.dokumentTypEndgueltigLoeschen#kontrolle",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "refus",
+        "werte": []
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.dokumentTypLoeschen#kontrolle",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "refus",
+        "werte": []
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.dokumentTypPflichtUmschalten#kontrolle",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "refus",
+        "werte": []
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.dokumentTypSpeichern#kontrolle",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "refus",
+        "werte": []
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.dokumentTypWiederherstellen#kontrolle",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "refus",
+        "werte": []
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.dokumentWiederherstellen#kontrolle",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "refus",
+        "werte": []
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|mitarbeiter|feierabend|M03#v3",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "« présence M03 » : oracle \"feierabend\", banc null",
+      "banc": {
+        "verdict": "PASS",
+        "ergebnis": null,
+        "motif": "vert"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "présence M03",
+            "wert": "feierabend",
+            "orakel": null,
+            "soll": "feierabend"
+          }
+        ]
+      }
+    },
+    {
+      "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.funktionenSetzen#kontrolle",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "refus",
+        "werte": []
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.kostenLoeschen#kontrolle",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "refus",
+        "werte": []
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.kostenSpeichern#kontrolle",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "refus",
+        "werte": []
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.kostenWiederherstellen#kontrolle",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "refus",
+        "werte": []
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.medizinischOeffnen#kontrolle",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "refus",
+        "werte": []
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.mitarbeiterEntfernt#kontrolle",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "refus",
+        "werte": []
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.psaArtikelLoeschen#kontrolle",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "refus",
+        "werte": []
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.psaArtikelSpeichern#kontrolle",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "refus",
+        "werte": []
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.psaArtikelWiederherstellen#kontrolle",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "refus",
+        "werte": []
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.psaBestellungLiefern#kontrolle",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "refus",
+        "werte": []
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.psaBestellungLoeschen#kontrolle",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "refus",
+        "werte": []
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.psaBestellungSpeichern#kontrolle",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "refus",
+        "werte": []
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.psaBestellungWiederherstellen#kontrolle",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "refus",
+        "werte": []
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.psaLieferungStornieren#kontrolle",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "refus",
+        "werte": []
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.schulungLoeschen#kontrolle",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "refus",
+        "werte": []
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.schulungSpeichern#kontrolle",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "refus",
+        "werte": []
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|einsatzleiter|durchfuehrung|M03#v3",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "Durchführung M03",
+            "wert": "durchgeführt",
+            "orakel": null,
+            "soll": "durchgeführt"
+          }
+        ]
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.schulungWiederherstellen#kontrolle",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "refus",
+        "werte": []
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.uebertragVerfallAufheben#kontrolle",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "refus",
+        "werte": []
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.uebertragVerfallBuchen#kontrolle",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "refus",
+        "werte": []
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.urlaubJahrUebernehmen#kontrolle",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "refus",
+        "werte": []
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.urlaubSpeichern#kontrolle",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "refus",
+        "werte": []
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.urlaubStornieren#kontrolle",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "refus",
+        "werte": []
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.urlaubVerbuchen#kontrolle",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "refus",
+        "werte": []
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.urlaubVorlageEntfernen#kontrolle",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "refus",
+        "werte": []
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.urlaubVorlageSetzen#kontrolle",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "refus",
+        "werte": []
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|master|rechte-rueckgabe|verwaltung|verwaltung#kontrolle",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": []
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|fuhrpark|ohne-v1|fuhrparkRepository.mitarbeiterEntfernt#kontrolle",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": []
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|verwaltung|ohne-v1|materialRepository.mitarbeiterEntfernt#kontrolle",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "refus",
+        "werte": []
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|verwaltung|ohne-v1|unterkunftRepository.mitarbeiterEntfernt#kontrolle",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "refus",
+        "werte": []
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|unterkunft|monat-zu|unterkunftEntscheidungRepository.rueckblickSetzen#kontrolle",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "refus",
+        "werte": []
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|verwaltung|ohne-m2|verwaltungRepository.mitarbeiterEntfernt#kontrolle",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": []
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|verwaltung|ohne-m3|fuhrparkRepository.mitarbeiterEntfernt#kontrolle",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": []
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|teamleiter|ohne-m2|nichtkonformitaetenRepository.wiedereroeffnen#kontrolle",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": []
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|verwaltung|ohne-m3|materialRepository.mitarbeiterEntfernt#kontrolle",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": []
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|verwaltung|monat-zu|unterkunftRepository.mitarbeiterEntfernt#kontrolle",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "refus",
+        "werte": []
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|verwaltung|ohne-g3|fuhrparkRepository.mitarbeiterEntfernt#kontrolle",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": []
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|gf|veraltet|fuhrparkRepository.mitarbeiterEntfernt#kontrolle",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "collision du magasin",
+            "wert": "Kollision: {key}",
+            "orakel": null,
+            "soll": "Kollision: {key}"
+          },
+          {
+            "was": "état final",
+            "wert": "les périodes de m15 sont closes une seule fois, ses véhicules sont libres ; la seconde écriture, rejouée sur l'état frais, ne trouve plus rien et rend { perioden: 0, fahrzeuge: 0 }",
+            "orakel": null,
+            "soll": "les périodes de m15 sont closes une seule fois, ses véhicules sont libres ; la seconde écriture, rejouée sur l'état frais, ne trouve plus rien et rend { perioden: 0, fahrzeuge: 0 }"
+          }
+        ]
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|fuhrpark|ohne-w0|fuhrparkRepository.mitarbeiterEntfernt#kontrolle",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "refus",
+        "werte": []
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|teamleiter|ohne-g0|nichtkonformitaetenRepository.wiedereroeffnen#kontrolle",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "refus",
+        "werte": []
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|statistiker|falscher-akteur|nichtkonformitaetenRepository.wiedereroeffnen#kontrolle",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "refus",
+        "werte": []
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|gf|veraltet|nichtkonformitaetenRepository.wiedereroeffnen#kontrolle",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "refus",
+        "werte": [
+          {
+            "was": "collision du magasin",
+            "wert": "Kollision: {key}",
+            "orakel": null,
+            "soll": "Kollision: {key}"
+          },
+          {
+            "was": "état final",
+            "wert": "le dossier n'est rouvert qu'une fois (par le premier onglet) ; le rejeu du second après la collision trouve abschluss déjà null et refuse",
+            "orakel": null,
+            "soll": "le dossier n'est rouvert qu'une fois (par le premier onglet) ; le rejeu du second après la collision trouve abschluss déjà null et refuse"
+          }
+        ]
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|verwaltung|ohne-g3|materialRepository.mitarbeiterEntfernt#kontrolle",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": []
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|gf|veraltet|materialRepository.mitarbeiterEntfernt#kontrolle",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "collision du magasin",
+            "wert": "Kollision: {key}",
+            "orakel": null,
+            "soll": "Kollision: {key}"
+          },
+          {
+            "was": "état final",
+            "wert": "les positions des deux hommes sont marquées austrittOffen, une cloche par homme (ids mat-austritt:m15 et mat-austritt:m05) ; la seconde écriture, rejouée sur l'état frais, marque les positions du second sans toucher à celles du premier",
+            "orakel": null,
+            "soll": "les positions des deux hommes sont marquées austrittOffen, une cloche par homme (ids mat-austritt:m15 et mat-austritt:m05) ; la seconde écriture, rejouée sur l'état frais, marque les positions du second sans toucher à celles du premier"
+          }
+        ]
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|einsatzleiter|ohne-w0|materialRepository.mitarbeiterEntfernt#kontrolle",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "refus",
+        "werte": []
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|gf|veraltet|unterkunftRepository.mitarbeiterEntfernt#kontrolle",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "collision du magasin",
+            "wert": "Kollision: {key}",
+            "orakel": null,
+            "soll": "Kollision: {key}"
+          },
+          {
+            "was": "état final",
+            "wert": "les Belegungen de m15 sont closes une seule fois au 2026-12-07 ; la seconde, rejouée sur l'état frais, ne trouve plus rien d'ouvert et n'écrit rien",
+            "orakel": null,
+            "soll": "les Belegungen de m15 sont closes une seule fois au 2026-12-07 ; la seconde, rejouée sur l'état frais, ne trouve plus rien d'ouvert et n'écrit rien"
+          }
+        ]
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|einsatzleiter|ohne-w0|unterkunftRepository.mitarbeiterEntfernt#kontrolle",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "refus",
+        "werte": []
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-07|unterkunft|ohne-r2|unterkunftEntscheidungRepository.rueckblickSetzen#kontrolle",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": []
+      },
+      "fehlt": "banc"
+    }
+  ]
+}

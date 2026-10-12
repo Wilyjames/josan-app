@@ -90,8 +90,8 @@
       "eingabe": {
         "maId": "m03",
         "baustelle": "B01",
-        "von": "13:00",
-        "bis": "19:00",
+        "von": "20:00",
+        "bis": "23:00",
         "funktion": "150 SA"
       },
       "erwartet": {
@@ -116,7 +116,7 @@
       "deckt": [
         "tor:planungRepository.writeWeekZusammengefuehrt"
       ],
-      "text": "L'Einsatzleitung pose la Schicht de M03 à B01 Frankfurt, 13:00-19:00, 150 SA"
+      "text": "Schicht NEUVE de M03 à B01 (20:00-23:00) : une pose que le plan du J0 ne porte pas, donc un acte réel à tracer"
     },
     {
       "tag": "2026-11-26",

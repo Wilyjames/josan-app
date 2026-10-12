@@ -602,7 +602,7 @@ const _rueckRepositoryRoh = {
    *  Plus de blocage ni de planungs_fall décisionnel : une décision app
    *  strictement plus récente reste simplement gagnante (uebersprungen). */
   /** @rueckweg verwerfen — valider et écarter sont les deux faces du même cas. */
-  async validieren({ id, week, entschiedenVon }) {
+  async validieren({ id, week, entschiedenVon, maId = null }) {
     const all = await sGet(RUECK_KEY, []);
     const rueck = (all || []).find((r) => r.id === id && r.st === "offen");
     if (!rueck || !week) return null;
@@ -643,6 +643,18 @@ const _rueckRepositoryRoh = {
       ref: { tag: rueck.tag, name: rueck.name, rueckId: id },
       details: { antwort: rueck.antwort, angewendet: angewendet.length,
         uebersprungen: uebersprungen.length } });
+    // 12.10.2026 — Wortlaut 477, « la cloche tombe quand la réponse est
+    // donnée, quel que soit le chemin » : la carte du plan, la cloche et
+    // « Ganze Woche » la soldaient, la réponse inscrite ici par l'Einsatzleitung
+    // non. Vérifié en production : Antoine Kamdem confirmé par l'Einsatzleitung
+    // gardait « Bitte bestätigen » et ses boutons dans son app. Toute Schicht
+    // couverte est répondue (appliquée, ou sautée parce qu'une réponse plus
+    // récente existe déjà). Best-effort, comme ailleurs (doctrine B).
+    if (maId && anwendungen.length)
+      await schichtenGlockenErledigen(anwendungen.map((a) => {
+        const m = String(a.schichtKey || "").match(/^b(\d+):t(\d+)/);
+        return m ? { maId, ziel: { weekTag: rueck.tag, block: Number(m[1]), tag: Number(m[2]) } } : null;
+      }).filter(Boolean));
     return { rueck: { ...rueck, st: "validiert", entschieden_am: ts }, angewendet, uebersprungen };
   },
 

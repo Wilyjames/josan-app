@@ -283,8 +283,10 @@ export const rueckmeldungValidieren = befehlDefinieren("rueckmeldungValidieren",
   rechte: ({ drole, schreibRechte = null }, rechte) => rechte.fehler("bestaetigung", drole, schreibRechte),
   pruefen: ({ week, id }) => (!week || !id ? tt("Woche oder Rückmeldung fehlt") : null),
 
-  schreiben: ({ week, id, entschiedenVon }) =>
-    rueckRepository.validieren({ id, week, entschiedenVon }),
+  // 12.10.2026 — `maId` : la cloche « Bitte bestätigen » du Mitarbeiter tombe
+  // avec la décision (Wortlaut 477). L'écran le connaît (Stammdaten), pas le magasin.
+  schreiben: ({ week, id, entschiedenVon, maId = null }) =>
+    rueckRepository.validieren({ id, week, entschiedenVon, maId }),
 
   // ④ ce que la validation a VRAIMENT fait : ce qui a été appliqué, ce qui
   // a été sauté parce qu'une décision plus récente existait déjà, et l'état

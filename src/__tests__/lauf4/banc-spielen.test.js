@@ -30,6 +30,7 @@ import { join } from "node:path";
 import { tmpdir } from "node:os";
 import process from "node:process";
 import { fileURLToPath } from "node:url";
+import { istKomponentenTor } from "../../../scripts/v10/lauf4/banc/tore.mjs";
 import { tagSpielen, gestenLaden, beweisDatei, schnappschussDatei, schnappschussLesen, schnappschussBauen } from "../../../scripts/v10/lauf4/banc/spieler.mjs";
 import { zustandSetzen, zustandNehmen, fussabdruck, unterschiede } from "../../../scripts/v10/lauf4/banc/sandkasten.mjs";
 import { liesDrehbuch, DREHBUCH_DIR, KONTROLLEN, FENSTER } from "../../../scripts/v10/lauf4/geste-schema.mjs";
@@ -46,7 +47,17 @@ const BEFUNDE = {
   // La pose d'une Schicht n'écrit aucune ligne d'acte : la trace « schicht_zugewiesen »
   // est écrite par l'écran (src/legacy/App.jsx:9518), pas par la porte ; le Gate Sweep
   // dit AUDIT vert sur la foi de la trace de fusion (src/data/repositories/planung.js:845).
-  "2026-11-26|einsatzleiter|schicht-setzen|M01-B05": ["AUDIT"],
+  //
+  // 12.10.2026 — CE CONSTAT NE SE MESURAIT PLUS SUR LE BON GESTE. Depuis que
+  // l'essai AUDIT se déclare injouable quand la porte n'a RIEN écrit
+  // (pruefer.mjs, « un geste sans effet n'a rien à tracer »), les deux poses
+  // de 13:00-19:00 sont sorties du constat : le plan du J0 porte DÉJÀ ces deux
+  // Schichten à cette heure-là (le sol planifie jusqu'au 26.11), si bien que
+  // la fusion réécrivait une semaine identique — rien n'était posé, donc rien
+  // n'était à tracer, et le vert de `M01-B05` dit exactement cela.
+  // Le constat lui-même n'a pas bougé d'un mot : il se mesure désormais sur
+  // une pose RÉELLE (`M03-B01` à 20:00-23:00, une Schicht que le J0 ne porte
+  // pas), et c'est elle qui montre le journal muet.
   "2026-11-26|einsatzleiter|schicht-setzen|M03-B01": ["AUDIT"],
   // Deux saisies du même Bürotag, en vol ou rejouées, font deux lignes payables :
   // la porte n'a aucune garde de doublon (src/modules/lohn/buero.js:226-229).
@@ -94,7 +105,7 @@ describe("LAUF 4 · banc · le 26.11 des gestes d'essai", () => {
         expect(fehlKontrollen(z), z.id).toEqual([...bekannt].sort());
       } else expect(z.verdict, `${z.id} : ${z.motif}`).toBe("PASS");
     }
-    expect(TAG1.summe).toEqual({ PASS: 9, FAIL: 5 });
+    expect(TAG1.summe).toEqual({ PASS: 10, FAIL: 4 });
   });
 
   it("③ l'Einsatzleitung pose, le Mitarbeiter confirme, la Lohn relit : le même fait se lit chez les trois", () => {
@@ -253,16 +264,37 @@ describe("LAUF 4 · banc · le Drehbuch RÉEL du 26.11, joué depuis le J0", () 
     }
   });
 
-  it("② le joueur RESPECTE ce que le Drehbuch déclare injouable au banc, et ne le joue pas", () => {
+  it("② le joueur RESPECTE ce que le Drehbuch déclare injouable, et nomme à part les gestes d'ÉCRAN", () => {
     const deklariert = eigene.filter((g) => g.banc && g.banc.spielbar === false).map((g) => g.id).sort();
     expect(deklariert.length).toBeGreaterThan(0);
-    const ns = (parVerdict.NICHT_SPIELBAR || []).map((z) => z.id).sort();
-    expect(ns).toEqual(deklariert);
-    // Chacun porte le motif que le Drehbuch lui a donné, jamais un motif inventé.
-    for (const z of parVerdict.NICHT_SPIELBAR || []) {
-      const g = eigene.find((x) => x.id === z.id);
-      expect(z.motif, z.id).toBe(g.banc.motif);
+    const ns = parVerdict.NICHT_SPIELBAR || [];
+    // ① Chaque geste déclaré injouable l'est resté, avec LE motif du Drehbuch.
+    const parId = new Map(ns.map((z) => [z.id, z]));
+    for (const id of deklariert) {
+      const z = parId.get(id);
+      expect(z, `${id} déclaré injouable et pourtant joué`).toBeTruthy();
+      expect(z.motif, id).toBe(eigene.find((x) => x.id === id).banc.motif);
     }
+    // ② Les AUTRES ne sont JAMAIS un rouge d'outil : chacun porte l'une des
+    // TROIS causes que le joueur sait nommer, et aucune autre (12.10.2026) —
+    //   · le `tor` est une fonction de COMPOSANT (PascalCase, crochet
+    //     `useXxx`) : elle n'est pas appelable hors de l'app ;
+    //   · la porte lit le NAVIGATEUR (`window`, `localStorage`) : elle ne vit
+    //     pas dans le monde MEM ;
+    //   · l'EINGABE ne dit pas ce que la porte exige (« km: nach Tacho » n'est
+    //     pas un relevé) : le geste retourne au lot qui l'a écrit.
+    const CAUSES = [
+      { re: /fonction d'un composant de l'app.*se joue à l'écran/, tor: true },
+      { re: /ne vit que dans le navigateur/, tor: false },
+      { re: /ne nomme pas|ne nomme ni|n'invente pas|ne dit pas/, tor: false },
+    ];
+    const schirm = ns.filter((z) => !deklariert.includes(z.id));
+    for (const z of schirm) {
+      const c = CAUSES.find((x) => x.re.test(String(z.motif || "")));
+      expect(c, `${z.id} · ${z.tor} · ${z.motif}`).toBeTruthy();
+      if (c.tor) expect(istKomponentenTor(z.tor), `${z.id} · ${z.tor}`).toBe(true);
+    }
+    expect(schirm.length).toBeGreaterThan(0);
   });
 
   it("③ ce que le joueur ne sait pas encore jouer est NOMMÉ, geste par geste et par cause", () => {
@@ -278,7 +310,9 @@ describe("LAUF 4 · banc · le Drehbuch RÉEL du 26.11, joué depuis le J0", () 
     const parCause = {};
     for (const z of fehler) parCause[cause(z.motif)] = (parCause[cause(z.motif)] || 0) + 1;
     expect(parCause.autre || 0).toBe(0);
+    const schirmTore = (parVerdict.NICHT_SPIELBAR || []).filter((z) => /se joue à l'écran/.test(z.motif)).length;
     console.log(`[LAUF 4 · banc · Drehbuch réel 26.11] ${R.zeilen.length} gestes en ${R.dauer.gesten_ms} ms · `
+      + `gestes d'écran ${schirmTore} · `
       + Object.entries(parVerdict).map(([v, l]) => `${v} ${l.length}`).sort().join(" · ")
       + ` | causes des FEHLER : ${Object.entries(parCause).map(([c, n]) => `${c} ${n}`).join(" ; ")}`);
   });
