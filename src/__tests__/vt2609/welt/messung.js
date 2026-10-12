@@ -114,6 +114,26 @@ export async function lohnMonat(W, monat) {
   return mitAbzuegen(res, abzuegeJeMitarbeiter({ antraege: W.sonstige, kraftstoff, monat }));
 }
 
+/** 13.10.2026 · LAUF 4 — COMBIEN DE LIGNES LA PAIE REND-ELLE, et pourquoi la question est réelle.
+ *  Le monde porte 120 fiches en Stammdaten (les quinze, trois fiches d'essai et 105 fiches FIT
+ *  anonymes relevées au staging), et l'oracle n'avait jamais dit combien de LIGNES de paie le
+ *  moteur en tire : il demandait les quinze qu'il connaît, donc il n'aurait pas vu l'écran en
+ *  afficher cent cinq de plus à zéro euro. Mesuré par le moteur de la maison : une ligne naît d'un
+ *  EINSATZ, pas d'une fiche, donc la taille de Stammdaten ne change rien. `ohneSatz` est compté
+ *  aussi : c'est le piège de l'embauche sans Stundenlohn, qui donnerait une ligne à 0,00 €. */
+export function lohnZeilenMessen(W) {
+  const out = { _: "Le nombre de LIGNES que `berechneLohnMonat` rend par mois, contre la taille de Stammdaten. Une ligne naît d'un Einsatz, pas d'une fiche : c'est ce que l'écran Lohn doit montrer.",
+    stammdaten: W.sd.mitarbeiter.length, genannteMitarbeiter: DATENSATZ.mitarbeiter.length, monate: {} };
+  for (const m of MONATE) {
+    const rows = (W.monat[m] || {}).rows || [];
+    out.monate[m] = { zeilen: rows.length,
+      ohneSatz: rows.filter((r) => r.ohneSatz).length,
+      aufNull: rows.filter((r) => !(Number(r.brutto || 0) > 0)).length,
+      maIds: rows.map((r) => r.maId).sort() };
+  }
+  return out;
+}
+
 export async function mondeMitLohn(bis = DATENSATZ.periode.bis, optionen = {}) {
   const W = await mondeJusqua(bis, optionen);
   W.monat = {};
