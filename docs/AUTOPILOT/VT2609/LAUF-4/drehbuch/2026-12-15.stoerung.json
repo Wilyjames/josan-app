@@ -88,7 +88,20 @@
           "notifications"
         ]
       },
-      "text": "M10 se déclare malade à 05:10, sans certificat"
+      "text": "M10 se déclare malade à 05:10, sans certificat",
+      "rezept": {
+        "familie": "krankmeldung",
+        "schirm": "ma:antr",
+        "schritte": [
+          {
+            "klick": "mitarbeiter-krank"
+          }
+        ],
+        "quelle": "fiche BE|mitarbeiter|mitarbeiter-krank de src/diagnose/seiten-abdeckung.json ; ecran : l onglet du Mitarbeiter que la fiche nomme ; 4 fiches pour cette porte, choisie sur le titre « Anträge › 🤒 Krankmeldung (+ AU-Bescheinigung) »",
+        "ankerVorschlag": [
+          "mitarbeiter-krank"
+        ]
+      }
     },
     {
       "id": "2026-12-15|einsatzleiter|glocke-lesen|krank-M10#stoerung",
@@ -224,7 +237,23 @@
           "notifications"
         ]
       },
-      "text": "L'Einsatzleitung décide la Krankmeldung, la seule exception d'Anträge qu'elle tranche"
+      "text": "L'Einsatzleitung décide la Krankmeldung, la seule exception d'Anträge qu'elle tranche",
+      "rezept": {
+        "familie": "krankmeldung-entscheiden",
+        "schirm": "antr",
+        "schritte": [
+          {
+            "klick": "einsatzleiter-antr-krank-decider"
+          },
+          {
+            "bestaetige": true
+          }
+        ],
+        "quelle": "fiche BE|einsatzleiter|einsatzleiter-antr-krank-decider de src/diagnose/seiten-abdeckung.json ; ecran : la vue que le titre de la fiche nomme",
+        "ankerVorschlag": [
+          "einsatzleiter-antr-krank-decider"
+        ]
+      }
     },
     {
       "id": "2026-12-15|einsatzleiter|einsatz-freigabe|M10-B08-1512#stoerung",
@@ -309,7 +338,14 @@
       "text": "L'Einsatzleitung libère M10 de sa Schicht du jour",
       "rezept": {
         "familie": "einsatz-freigabe",
-        "anker": [
+        "schirm": "abwesenheiten",
+        "schritte": [
+          {
+            "klick": "einsatzleiter-freigabe-decider"
+          }
+        ],
+        "quelle": "fiche BE|einsatzleiter|einsatzleiter-freigabe-decider de src/diagnose/seiten-abdeckung.json ; ecran : la vue que le titre de la fiche nomme",
+        "ankerVorschlag": [
           "einsatzleiter-freigabe-decider"
         ]
       }
