@@ -336,3 +336,22 @@ Le ⑪ de `n298` tient à l'environnement du clone, pas au socle ; le R17 est un
 l'horloge de trop près et passe seul. Aucun des deux ne doit retenir la suite du test. Le
 « 1 défaut » annoncé par le message de la phase H n'apparaît pas dans la suite : si c'en est
 un, il est hors de ce que vitest couvre.
+
+## 13. Le « 1 défaut » de la phase H : question close
+
+La §12 laissait ouvert le « 1 défaut » annoncé par le message de commit de `c595e71c0` et
+introuvable dans la suite. La coordination l'explique : c'est un défaut **d'affichage**, mesuré
+par l'auditeur Playwright de M3 (un `span` du menu latéral qui tronque à 375 et 768 px), donc
+hors de ce que vitest couvre par construction ; il est routé à M6, qui le corrigera avec sa
+propre preuve avant/après.
+
+Je n'ai pas mesuré ce défaut moi-même — c'est un rapport de la coordination, pas une de mes
+mesures — mais le dépôt le corrobore : sur la tête du socle,
+`docs/AUTOPILOT/VT2609/LAUF-4/BEFUNDE-M3-HARMONIE.jsonl` porte bien un relevé
+`"art":"texte_tronque"` mentionnant ces largeurs. Le nom exact du fichier est
+`BEFUNDE-M3-HARMONIE.jsonl`, et non `…-GROUPES.jsonl`, pour qui le chercherait.
+
+**Rien ne manque donc à la suite vitest** : l'écart entre « 1 défaut » annoncé et 0 défaut de
+code mesuré tient à deux instruments différents, pas à un trou dans la mesure. Les deux rouges
+de la §12 sont par ailleurs routés : R17 et le ⑪ de `n298` vont à K0, l'horloge factice devant
+avancer d'un tick entre les deux actes du R17.
