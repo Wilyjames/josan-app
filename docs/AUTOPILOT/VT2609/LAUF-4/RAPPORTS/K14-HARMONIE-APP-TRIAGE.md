@@ -54,18 +54,22 @@ Le relevé de M3 ne cite qu'une ligne (idx201, bst-card/bst-h/wchip, FinanzenVie
 
 ③ App.jsx:10933 (#8894A2) : reste en l'état. Tranché en deux temps par la coordination, d'abord accordé sur ma première lecture, puis refusé une fois ma propre règle du témoin contraire (une couleur proche mais pas égale à un jeton nommé reste en dur, ce n'est pas un oubli) rapprochée du cas : #8894A2 ne duplique AUCUN C.xxx nommé. Non touché.
 
-④ idx209, 214 (TOPIC_C, src/lib/roles.js:1008) : couleur de DONNÉE par construction, une palette à six teintes par sujet de message, zéro code chez moi. Instruit, pas corrigé : les deux emplacements (le point du filtre `.tchip i`, App.jsx:13280, et `.mi-dot` de la liste des fils, App.jsx:13334) reposent tous les deux sur le MÊME fond par défaut dans chaque thème, `.tchip`/`.msgs-item` non sélectionnés (styles.js:1339 et :939, repris en sombre :1403 et :2286) : #FFFFFF en clair, #1B222D en sombre. Le ratio WCAG 1.4.11 (non-text, seuil 3:1, pas 4,5:1 : ce sont des points de couleur, pas du texte) donne, luminance relative calculée directement sur les deux hex :
+④ idx209, 214 (TOPIC_C, src/lib/roles.js:1008) : couleur de DONNÉE par construction, une palette à six teintes par sujet de message, zéro code chez moi. Instruit, pas corrigé.
 
-| teinte | hex | clair sur #fff | sombre sur #1B222D |
-|---|---|---|---|
-| allgemein | #31598A | 7,18:1 | 2,23:1 (sous le seuil) |
-| problem | #8B1E1E | 9,12:1 | 1,75:1 (sous le seuil) |
-| lohn | #8F7434 | 4,45:1 | 3,59:1 |
-| kraftstoff | #B45A1B | 4,75:1 | 3,36:1 |
-| material | #5B3E7A | 8,70:1 | 1,84:1 (sous le seuil) |
-| ln | #2F6B33 | 6,42:1 | 2,49:1 (sous le seuil) |
+Le fond n'est pas celui que la règle déclare en premier, c'est celui que la cascade rend vraiment : résolu avec l'instrument de la maison (`src/__tests__/_kaskade.js`, le même moteur postcss que M6, jamais une lecture au grep), en remontant la pile d'ancêtres de `.tchip i` (App.jsx:13280, html > main.content > div > div.msg-toolbar.no-print > button.tchip > i) et de `.mi-dot` (App.jsx:13334, ... > button.msgs-item > span.mi-meta > i.mi-dot) jusqu'au premier fond opaque. Les deux rendent le même résultat, au même niveau (le bouton lui-même, rien en dessous n'est transparent) : `.tchip`/`.msgs-item` non sélectionnés gagnent avec #fff en clair, et `[data-theme=dark] .tchip`/`[data-theme=dark] .msgs-item` avec #1B222D en sombre. Le ratio WCAG 1.4.11 (non-text, seuil 3:1, pas 4,5:1 : ce sont des points de couleur, pas du texte), luminance relative calculée sur ces deux fonds résolus :
 
-Quatre des six (allgemein, problem, material, ln) ratent le seuil non-text en sombre sur leur fond par défaut ; lohn et kraftstoff passent de peu. Le clair est intact partout. Les fonds SÉLECTIONNÉS (`.tchip.on`, `.msgs-item.on`) changent encore la donne (C.ink ou C.prim en clair/sombre pour le chip, une teinte or translucide aplatie sur #1B222D pour l'item) et ratent largement des deux côtés pour plusieurs teintes : point distinct, hors du périmètre non-text de cette table, à reprendre si la coordination le demande. La correction des valeurs (teintes neuves qui passent 3:1 des deux côtés en restant distinguables entre elles) revient à M6 sur cette table ; je n'ai touché ni roles.js ni styles.js.
+| teinte | hex | clair sur #fff (résolu) | sombre sur #1B222D (résolu) | voisine la plus proche (écart de teinte) |
+|---|---|---|---|---|
+| allgemein | #31598A | 7,18:1 | 2,23:1 (sous le seuil) | material, 56° |
+| problem | #8B1E1E | 9,12:1 | 1,75:1 (sous le seuil) | kraftstoff, 25° ; puis lohn, 42° |
+| lohn | #8F7434 | 4,45:1 | 3,59:1 | kraftstoff, 17° |
+| kraftstoff | #B45A1B | 4,75:1 | 3,36:1 | lohn, 17° |
+| material | #5B3E7A | 8,70:1 | 1,84:1 (sous le seuil) | allgemein, 56° |
+| ln | #2F6B33 | 6,42:1 | 2,49:1 (sous le seuil) | allgemein, 89° (la moins exposée des six) |
+
+Quatre des six (allgemein, problem, material, ln) ratent le seuil non-text en sombre sur leur fond résolu ; lohn et kraftstoff passent de peu. Le clair est intact partout. La colonne des voisines vient de la teinte HSL de chaque hex (écart d'angle, le canal qui sépare des catégories mieux que la clarté) : lohn et kraftstoff sont le couple le plus proche de toute la palette (17°, à peine 3 points de clarté d'écart), et problem tombe dans le même quart chaud (0° à 42°) que les deux. Si M6 éclaircit allgemein ou material pour passer le seuil en sombre, l'une ne doit pas glisser vers l'autre (56° d'écart aujourd'hui, leur clarté est déjà quasi égale) ; si problem est éclairci, il ne doit glisser ni vers kraftstoff ni vers lohn. ln est la teinte la plus isolée (89° de sa plus proche voisine) : le moins de contrainte de voisinage pour sa correction. L'arbitrage de SENS (ces six catégories doivent rester mutuellement reconnaissables à l'écran, pas seulement chacune lisible sur son fond) revient à Wilfrid, sur cette table.
+
+Les fonds SÉLECTIONNÉS (`.tchip.on`, `.msgs-item.on`) changent encore la donne (C.ink ou C.prim en clair/sombre pour le chip, une teinte or translucide aplatie sur #1B222D pour l'item) et ratent largement des deux côtés pour plusieurs teintes : point distinct, hors du périmètre non-text de cette table, à reprendre si la coordination le demande. Je n'ai touché ni roles.js ni styles.js.
 
 ⑤ idx189 (bandeau STAGING, src/main.jsx, 628 occ) : attribué à M4, non touché.
 
