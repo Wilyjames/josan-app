@@ -2020,7 +2020,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "kraftstoffRepository.einreichen : le Stepper du Mitarbeiter (src/modules/kraftstoff/components/KraftstoffAnfrage.jsx) ne porte AUCUNE ancre sur le bouton d'une Schicht de la liste (l.499-511, <button className=\"kfs-schicht\" ...> sans data-anker ni data-testid) : rien ne permet de viser CELLE qui correspond à eingabe.schicht (baustelle+datum) plutôt qu'une autre. Le bouton d'envoi final (l.793, « ⛽ Anfrage senden ») n'a lui non plus aucune ancre. Sans ancre par ligne ni sur l'envoi, aucun pas « klick »/« waehle » stable ne peut être écrit sans en inventer une."
    },
    "id": "2026-12-02|mitarbeiter|kraftstoff-anfrage|nr28#v3",
    "uhr": "2026-12-02T06:30",
@@ -2449,7 +2450,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "kraftstoffRepository.ablehnen : même bouton partagé que `annehmen` — data-anker=\"kraftstoff.anfrage.ablehnen\" (src/modules/kraftstoff/components/LeitstandAnfragen.jsx:424), IDENTIQUE sur chaque carte de la liste, et la même simulation montre plusieurs Anfragen « eingereicht » ouvertes en même temps (ex. nr28 : eingabe ne porte que {anfrage:\"nr 28\", mitarbeiter:\"M05\"}, rien que le DOM puisse lire pour distinguer cette carte des autres anfragen encore ouvertes)."
    },
    "id": "2026-12-02|kraftstoff|anfrage-ablehnen|nr28#v3",
    "uhr": "2026-12-02T07:30",
@@ -3643,7 +3645,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "kraftstoffRepository.belegPruefen : le bouton « ✓ Eingabe behalten » (src/modules/kraftstoff/components/LeitstandBelege.jsx:161, data-anker=\"kraftstoff.beleg-uebernehmen\") est IDENTIQUE sur chaque carte BelegPruefung rendue — une par transaction en phase « beleg_erhalten ». La simulation de toute la fenêtre montre plusieurs Belege dans cette phase en même temps (jusqu'à 8) : cliquer la première ancre visible viserait presque toujours le mauvais Beleg. Aucun attribut DOM ne porte l'anfrageId/belegId pour distinguer les cartes."
    },
    "id": "2026-12-02|kraftstoff|beleg-pruefen|nr3#v3",
    "uhr": "2026-12-02T09:00",
@@ -3767,7 +3770,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "kraftstoffRepository.belegPruefen : le bouton « ✓ Eingabe behalten » (src/modules/kraftstoff/components/LeitstandBelege.jsx:161, data-anker=\"kraftstoff.beleg-uebernehmen\") est IDENTIQUE sur chaque carte BelegPruefung rendue — une par transaction en phase « beleg_erhalten ». La simulation de toute la fenêtre montre plusieurs Belege dans cette phase en même temps (jusqu'à 8) : cliquer la première ancre visible viserait presque toujours le mauvais Beleg. Aucun attribut DOM ne porte l'anfrageId/belegId pour distinguer les cartes."
    },
    "id": "2026-12-02|kraftstoff|beleg-pruefen|nr18#v3",
    "uhr": "2026-12-02T09:01",
@@ -3837,7 +3841,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "kraftstoffRepository.belegPruefen : le bouton « ✓ Eingabe behalten » (src/modules/kraftstoff/components/LeitstandBelege.jsx:161, data-anker=\"kraftstoff.beleg-uebernehmen\") est IDENTIQUE sur chaque carte BelegPruefung rendue — une par transaction en phase « beleg_erhalten ». La simulation de toute la fenêtre montre plusieurs Belege dans cette phase en même temps (jusqu'à 8) : cliquer la première ancre visible viserait presque toujours le mauvais Beleg. Aucun attribut DOM ne porte l'anfrageId/belegId pour distinguer les cartes."
    },
    "id": "2026-12-02|kraftstoff|beleg-pruefen|nr27#v3",
    "uhr": "2026-12-02T09:02",
@@ -4507,7 +4512,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "kraftstoffRepository.freigabeKorrigieren : cette porte de révision passe par le composant partagé RevisionKnopf (src/modules/kraftstoff/components/RevisionKnopf.jsx) dont AUCUN bouton — ni celui qui ouvre le formulaire (l.43) ni celui qui confirme (l.55-58) — ne porte de data-anker ou data-testid. C'est le même composant qui sert sept portes de retour du module (anfrageWiederOeffnen, freigabeKorrigieren, pruefungWiederOeffnen, bewegungStornieren, belegverlustZuruecknehmen, rueckzahlungWiederOeffnen, tankbelegWiederherstellen) : aucune n'a d'ancre."
    },
    "notiz": "Un champ neutre : le geste ne change aucun nombre de l'oracle.",
    "text": "Session A écrit (fuel)",
@@ -6378,7 +6384,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "kraftstoffRepository.belegEinreichen : l'écran du Mitarbeiter (src/modules/kraftstoff/components/MeineAnfragen.jsx, bouton « Beleg senden » l.156, composant BelegUpload l.36-182) ne porte AUCUNE ancre — ni data-anker ni data-testid — nulle part dans tout le fichier : ni sur la carte d'une Anfrage, ni sur son champ Betrag, ni sur son bouton d'envoi. Même avec la bonne Anfrage repérée (eingabe.anfrage=\"nr 1\" ne se résout de toute façon en aucun sélecteur DOM), aucun pas « fuelle »/« klick » ne peut être écrit."
    },
    "id": "2026-12-02|mitarbeiter|tankbeleg-einreichen|nr7#v3",
    "uhr": "2026-12-02T19:30",
@@ -6441,7 +6448,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "kraftstoffRepository.belegEinreichen : l'écran du Mitarbeiter (src/modules/kraftstoff/components/MeineAnfragen.jsx, bouton « Beleg senden » l.156, composant BelegUpload l.36-182) ne porte AUCUNE ancre — ni data-anker ni data-testid — nulle part dans tout le fichier : ni sur la carte d'une Anfrage, ni sur son champ Betrag, ni sur son bouton d'envoi. Même avec la bonne Anfrage repérée (eingabe.anfrage=\"nr 1\" ne se résout de toute façon en aucun sélecteur DOM), aucun pas « fuelle »/« klick » ne peut être écrit."
    },
    "id": "2026-12-02|mitarbeiter|tankbeleg-einreichen|nr11#v3",
    "uhr": "2026-12-02T19:31",
@@ -6504,7 +6512,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "kraftstoffRepository.belegEinreichen : l'écran du Mitarbeiter (src/modules/kraftstoff/components/MeineAnfragen.jsx, bouton « Beleg senden » l.156, composant BelegUpload l.36-182) ne porte AUCUNE ancre — ni data-anker ni data-testid — nulle part dans tout le fichier : ni sur la carte d'une Anfrage, ni sur son champ Betrag, ni sur son bouton d'envoi. Même avec la bonne Anfrage repérée (eingabe.anfrage=\"nr 1\" ne se résout de toute façon en aucun sélecteur DOM), aucun pas « fuelle »/« klick » ne peut être écrit."
    },
    "id": "2026-12-02|mitarbeiter|tankbeleg-einreichen|nr26#v3",
    "uhr": "2026-12-02T19:32",
