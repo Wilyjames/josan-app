@@ -203,7 +203,7 @@ import { warten, schreibungenAbwarten, DATENSATZ } from "../_vt2609-kampagne.mjs
 import { naviZu, evaluateGeduldig } from "../_a9-navi.mjs";
 // CLAUSE 459 — le selecteur de la maison : il lit la FORME de la liste de
 // choix et joue le geste de cette forme, en le NOMMANT dans son verdict.
-import { wocheLesen as hwWocheLesen, wocheSetzen } from "../_hauswahl.mjs";
+import { wocheLesen as hwWocheLesen, wocheSetzen, waehlen, wahlOptionenLesen } from "../_hauswahl.mjs";
 // 24.09.2026 — LES BOXES DE LA FAMILLE lnb (tour 6c : 1/15 PASS, dix BLOCKED
 // « aucune box ou deposer un temoin »). Chaque ancre qui CONSOMME une box a
 // desormais la sienne, « BE-EL2 LNB-<role> <jour> », posee neuve a chaque tour
@@ -600,8 +600,10 @@ const KARTEN_LESER = function () {
     const panel = [...el.querySelectorAll(".ln-panel")].map((p, pi) => ({
       pi,
       titel: n((p.querySelector(".ln-panel-t") || {}).innerText),
-      knoepfe: [...p.querySelectorAll("button")].map((b) => ({ text: n(b.innerText), klasse: b.className, zu: !!b.disabled })),
-      selects: p.querySelectorAll("select").length,
+      // Audit lot 1 : le bouton d une liste de la maison n est pas un bouton
+      // d action du panneau, et la liste se compte sous ses deux formes.
+      knoepfe: [...p.querySelectorAll("button:not(.jw-knopf)")].map((b) => ({ text: n(b.innerText), klasse: b.className, zu: !!b.disabled })),
+      selects: p.querySelectorAll("select, .jw-knopf").length,
       wchips: [...p.querySelectorAll(".wchip")].map((c) => n(c.innerText)),
       text: n(p.innerText).slice(0, 300),
     }));
@@ -793,7 +795,70 @@ const panelSchreiben = (page, { i, pi, wert, feldRang = 0 }) => ev(page, ({ i, p
  *  `optionRang` compte a partir de la fin quand il est NEGATIF (-1 = la
  *  derniere option offerte) : c est ainsi qu on pose « bis = le dernier jour
  *  de la box » sans jamais avoir a deviner combien elle en porte. */
-const panelSelect = (page, { i, pi, rang = 0, wert = null, optionRang = null, text = null }) => ev(page, ({ i, pi, rang, wert, optionRang, text }) => {
+//
+//  AUDIT DU 08.10.2026 (lot 1) · LES LISTES DES PANNEAUX SONT DES JOSANWAHL
+//  (LnManagementView.jsx l.654 Ablehnungsgrund, l.670 cible ↔, l.898
+//  A-Nummer, l.909-914 et l.946-951 Von/Bis). `p.querySelectorAll("select")`
+//  ne trouvait plus rien. Sur la forme de la maison, le panneau recoit un
+//  repere, les options se lisent feuille ouverte, et la VALEUR, absente du
+//  DOM, se remplace ainsi :
+//   · `wert` « #<rang> » : le rang lui-meme (c est ce que `panelListe` rend
+//     pour une liste de la maison) ;
+//   · `wert` d un motif de refus : son rang dans ABLEHNUNG_GRUENDE
+//     (ln/management.js l.50, recopie ci-dessous) ;
+//   · `optionRang` et `text` : sur les options UTILES, c est-a-dire hors de
+//     la ligne d invite « — … — » (la valeur vide d avant).
+const LN_ABLEHNUNG_IDS = ["unleserlich", "unvollstaendig", "unterschrift_fehlt", "falsches_datum", "falsche_baustelle", "falsches_formular", "sonstiges"];
+const lnbPanelMarkieren = (page, i, pi) => ev(page, ({ i, pi }) => {
+  const el = [...document.querySelectorAll(".ln-mgmt .ln-card")][i];
+  const p = el ? [...el.querySelectorAll(".ln-panel")][pi] : null;
+  document.querySelectorAll("[data-be-ziel=\"lnb-panel\"]").forEach((x) => x.removeAttribute("data-be-ziel"));
+  if (!p) return { da: false };
+  p.setAttribute("data-be-ziel", "lnb-panel");
+  return { da: true, nativ: p.querySelectorAll("select").length, hauswahl: p.querySelectorAll(".jw-knopf").length };
+}, { i, pi });
+const LNB_PANEL = "[data-be-ziel=\"lnb-panel\"]";
+
+/** Les options d une liste de panneau, sous la forme de la maison :
+ *  `{ wert: "#<rang>", text, rang, invite }`. */
+async function lnbPanelOptionen(page, rang) {
+  const o = await wahlOptionenLesen(page, { innerhalb: LNB_PANEL, index: rang });
+  if (!o.ok) return { ok: false, grund: o.grund };
+  return { ok: true, optionen: o.optionen.map((x, j) => ({ wert: /^—/.test(x.text) ? "" : `#${j}`, text: x.text, rang: j, gesperrt: x.gesperrt })) };
+}
+
+async function panelSelect(page, args) {
+  const { i, pi, rang = 0, wert = null, optionRang = null, text = null } = args;
+  const m = await lnbPanelMarkieren(page, i, pi);
+  if (!m.da) return { ok: false, grund: `aucun panneau au rang ${pi} de la carte ${i}` };
+  if (m.nativ || !m.hauswahl) return panelSelectRoh(page, args);
+  const l = await lnbPanelOptionen(page, rang);
+  if (!l.ok) return { ok: false, grund: `le panneau ne porte pas de liste lisible au rang ${rang} : ${l.grund}` };
+  const optionen = l.optionen;
+  const frei = optionen.filter((x) => x.wert !== "");
+  const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+  let opt = null;
+  if (wert != null) {
+    const w = String(wert);
+    if (w.startsWith("#")) opt = optionen[Number(w.slice(1))] || null;
+    else if (LN_ABLEHNUNG_IDS.includes(w)) opt = optionen[LN_ABLEHNUNG_IDS.indexOf(w)] || null;
+  } else if (text != null) opt = frei.find((x) => n(x.text).includes(n(text))) || null;
+  else {
+    const r = optionRang == null ? 0 : (optionRang < 0 ? frei.length + optionRang : optionRang);
+    opt = frei[r] || null;
+  }
+  if (!opt) {
+    return { ok: false, optionen,
+      grund: wert != null ? `la valeur « ${wert} » n est pas offerte (ou ne se retrouve pas sur la liste de la maison, dont la valeur n est pas dans le DOM)`
+        : text != null ? `aucune option ne porte « ${text} » (${frei.map((x) => n(x.text)).join(" | ") || "liste vide"})`
+          : `la liste n offre pas d option au rang ${optionRang} (${frei.length} option(s) utile(s))` };
+  }
+  const r = await waehlen(page, null, { innerhalb: LNB_PANEL, index: rang }, opt.rang, { marke: `lnb-panel-${rang}` });
+  if (!r.ok) return { ok: false, optionen, grund: r.grund };
+  return { ok: true, gewaehlt: { wert: wert != null ? String(wert) : opt.wert, text: r.text }, optionen, art: r.art };
+}
+
+const panelSelectRoh = (page, { i, pi, rang = 0, wert = null, optionRang = null, text = null }) => ev(page, ({ i, pi, rang, wert, optionRang, text }) => {
   const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
   const el = [...document.querySelectorAll(".ln-mgmt .ln-card")][i];
   const p = el ? [...el.querySelectorAll(".ln-panel")][pi] : null;
@@ -2352,8 +2417,16 @@ export const GESTE = {
         titel: n((p.querySelector(".ln-panel-t") || {}).innerText),
         text: n(p.innerText).slice(0, 300),
         optionen: sel ? [...sel.options].map((x) => ({ wert: x.value, text: n(x.text) })) : null,
+        hauswahl: !sel && !!p.querySelector(".jw-knopf"),
       };
     }, { i, pi });
+    // Audit lot 1 : la liste des cibles est une JosanWahl (LnManagementView.jsx
+    // l.670) ; ses options se lisent feuille ouverte, `wert` = « #<rang> ».
+    if (cibles && cibles.hauswahl) {
+      const m = await lnbPanelMarkieren(page, i, pi);
+      const l = m.da ? await lnbPanelOptionen(page, 0) : { ok: false };
+      cibles.optionen = l.ok ? l.optionen : null;
+    }
     lu.panel = cibles;
     const echte = cibles && cibles.optionen ? cibles.optionen.filter((x) => x.wert) : [];
     lu.zieleAngeboten = echte.map((x) => x.text).slice(0, 10);
@@ -2828,7 +2901,10 @@ export const GESTE = {
         const b = [...p.querySelectorAll("button.btn-mini")].find((x) => /green/.test(x.className));
         return {
           titel: n((p.querySelector(".ln-panel-t") || {}).innerText),
-          fenster: [...p.querySelectorAll("select")].map((s) => {
+          // Audit lot 1 : les listes du panneau sont des JosanWahl ; leur
+          // choix se lit sur le bouton.
+          fenster: [...p.querySelectorAll("select, .jw-knopf")].map((s) => {
+            if (s.tagName !== "SELECT") return n((s.querySelector(".jw-wert") || {}).innerText);
             const o2 = s.options[s.selectedIndex];
             return o2 ? n(o2.text) : "";
           }),

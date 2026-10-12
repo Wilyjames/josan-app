@@ -155,6 +155,7 @@ import {
   warten, maName, schreibungenAbwarten,
 } from "../_vt2609-kampagne.mjs";
 import { naviZu } from "../_a9-navi.mjs";
+import { waehlen } from "../_hauswahl.mjs";
 
 // Le tampon de CE lancement : les cas fabriques ici s en servent pour porter
 // un motif unique, relisible, et jamais confondu avec ceux d hier.
@@ -573,7 +574,47 @@ async function fallAnlegen(page, o, marke) {
   const grundText = `${marke} ${LAUF} · Bloc BE · Pruefung der Klaerungs-Strecke`;
   // La guette AVANT le clic : un refus de `anlegen` vit 9 s a l ecran.
   const rang = await toastWache(page);
-  const pose = await page.evaluate(({ nom, grundText }) => {
+  // AUDIT DU 08.10.2026 (lot 1) : le Mitarbeiter est une JosanWahl
+  // (KlaerungTab.jsx, `value={m.name}`) : `select.inp` ne la trouvait plus et
+  // aucun cas ne s ouvrait. Sur cette forme, le geste se joue en TROIS appels
+  // separes par une pause : le nom (en egalite, relu sur le bouton), le motif,
+  // puis le clic. Dans un seul appel, le clic partait avant que React ait
+  // rendu la saisie, et `anlegen` lisait l etat d avant.
+  const hauswahl = await page.evaluate(() => {
+    const k = document.querySelector(".kf-lt.lohn-klr .klr-neu");
+    return !!(k && !k.querySelector("select.inp") && k.querySelector(".jw-knopf"));
+  });
+  const pose = hauswahl ? await (async () => {
+    const r = await waehlen(page, null, { innerhalb: ".kf-lt.lohn-klr .klr-neu", index: 0 }, MA_NOM, { genau: true, marke: "klr-mitarbeiter" });
+    if (!r.ok) return { ok: false, grund: `« ${MA_NOM} » est absent du selecteur de Mitarbeiter : ${r.grund}`, optionen: (r.optionen || []).slice(0, 8) };
+    await warten(300);
+    const t = await page.evaluate((grundText) => {
+      const karte = document.querySelector(".kf-lt.lohn-klr .klr-neu");
+      const ta = karte && karte.querySelector("textarea");
+      if (!ta) return { ok: false, grund: "le champ « Grund » (.klr-neu textarea) est absent" };
+      ta.focus();
+      Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, "value").set.call(ta, grundText);
+      ta.dispatchEvent(new Event("input", { bubbles: true }));
+      ta.dispatchEvent(new Event("change", { bubbles: true }));
+      return { ok: true };
+    }, grundText);
+    if (!t.ok) return t;
+    await warten(400);
+    const k = await page.evaluate(() => {
+      const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+      const karte = document.querySelector(".kf-lt.lohn-klr .klr-neu");
+      const b = karte && karte.querySelector(".fakt button");
+      if (!b) return { ok: false, grund: "le bouton « Fall anlegen » (.klr-neu .fakt button) est absent" };
+      if (b.disabled) return { ok: false, grund: "le bouton « Fall anlegen » est desactive" };
+      b.scrollIntoView({ block: "center", behavior: "instant" });
+      const q = b.getBoundingClientRect();
+      const sicht = q.width > 0 && q.height > 0 && q.bottom > 0 && q.top < (window.innerHeight || 0);
+      if (!sicht) return { ok: false, grund: `le bouton « Fall anlegen » n est pas a l ecran (rect ${Math.round(q.x)},${Math.round(q.y)} ${Math.round(q.width)}x${Math.round(q.height)})` };
+      b.click();
+      return { ok: true, knopf: n(b.innerText), rechteck: { x: Math.round(q.x), y: Math.round(q.y), b: Math.round(q.width), h: Math.round(q.height) } };
+    });
+    return k.ok ? { ...k, gewaehlt: r.text } : k;
+  })() : await page.evaluate(({ nom, grundText }) => {
     const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
     const karte = document.querySelector(".kf-lt.lohn-klr .klr-neu");
     if (!karte) return { ok: false, grund: "la carte « Fall anlegen » (.klr-neu) est absente de l onglet Klärung" };
@@ -2486,8 +2527,11 @@ export const GESTE = {
           an: !!(l.querySelector("input[type=\"checkbox\"]") || {}).checked,
           text: n(l.innerText),
         })),
-        rundung: String((sek.querySelector("select.inp") || {}).value || ""),
-        rundungOptionen: [...((sek.querySelector("select.inp") || {}).options || [])].map((x) => x.value),
+        // Audit lot 1 : la Rundung peut etre une JosanWahl ; son libelle se
+        // lit alors sur le bouton, et la liste reste inconnue (null).
+        rundung: sek.querySelector("select.inp") ? String(sek.querySelector("select.inp").value || "")
+          : n((sek.querySelector(".jw-knopf .jw-wert") || {}).innerText),
+        rundungOptionen: sek.querySelector("select.inp") ? [...sek.querySelector("select.inp").options].map((x) => x.value) : null,
         zielStundenWoche: zahl ? String(zahl.value) : null,
         hinweis: n((sek.querySelector(".hint") || {}).innerText),
       };
