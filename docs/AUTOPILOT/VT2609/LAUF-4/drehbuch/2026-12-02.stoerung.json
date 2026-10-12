@@ -83,7 +83,23 @@
           "smart"
         ]
       },
-      "text": "M04 ne trouve pas les deux Signalmittel attendus sur B07 et le signale depuis sa Mappe"
+      "text": "M04 ne trouve pas les deux Signalmittel attendus sur B07 et le signale depuis sa Mappe",
+      "rezept": {
+        "familie": "material-nicht-erhalten",
+        "schirm": "ma:heute",
+        "schritte": [
+          {
+            "klick": "material-nicht-angekommen"
+          },
+          {
+            "bestaetige": true
+          }
+        ],
+        "quelle": "fiche BE|material|material-nicht-angekommen de src/diagnose/seiten-abdeckung.json ; ecran : l ecran que l acteur lit dans ce geste ; aucune fiche sous le profil mitarbeiter, celle du profil material est prise",
+        "ankerVorschlag": [
+          "material-nicht-angekommen"
+        ]
+      }
     },
     {
       "id": "2026-12-02|material|glocke-lesen|nicht-erhalten-B07#stoerung",
