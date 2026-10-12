@@ -6,47 +6,27 @@
   "modul": "verwaltung"
  },
  "verwaltungRepository.dokumentTypEndgueltigLoeschen": {
-  "etat": "CHAINE_NON_RESOLUE",
-  "anker": null,
-  "appel": "src/modules/verwaltung/hooks.js:66",
-  "autresAppels": [
-   "src/modules/verwaltung/components/VerwaltungBereich.jsx:857",
-   "src/modules/verwaltung/hooks.js:66",
-   "src/modules/verwaltung/hooks.js:66"
-  ],
+  "etat": "RESOLU",
+  "anker": "data-testid=\"dokumenttyp-endgueltig-\"+id (paramétrée)",
+  "preuve": "src/modules/verwaltung/components/VerwaltungBereich.jsx:849 (RueckwegKnopf)",
   "modul": "verwaltung"
  },
  "verwaltungRepository.dokumentTypWiederherstellen": {
-  "etat": "CHAINE_NON_RESOLUE",
-  "anker": null,
-  "appel": "src/modules/verwaltung/hooks.js:65",
-  "autresAppels": [
-   "src/modules/verwaltung/components/VerwaltungBereich.jsx:848",
-   "src/modules/verwaltung/hooks.js:65",
-   "src/modules/verwaltung/hooks.js:65"
-  ],
+  "etat": "RESOLU",
+  "anker": "data-testid=\"dokumenttyp-zurueck-\"+id (paramétrée)",
+  "preuve": "src/modules/verwaltung/components/VerwaltungBereich.jsx:840 (RueckwegKnopf)",
   "modul": "verwaltung"
  },
  "verwaltungRepository.dokumentWiederherstellen": {
-  "etat": "CHAINE_NON_RESOLUE",
-  "anker": null,
-  "appel": "src/modules/verwaltung/hooks.js:94",
-  "autresAppels": [
-   "src/modules/verwaltung/components/VerwaltungBereich.jsx:1324",
-   "src/modules/verwaltung/hooks.js:94",
-   "src/modules/verwaltung/hooks.js:94"
-  ],
+  "etat": "RESOLU",
+  "anker": "data-testid=\"dok-zurueck-\"+id (paramétrée)",
+  "preuve": "src/modules/verwaltung/components/VerwaltungBereich.jsx:1316 (RueckwegKnopf)",
   "modul": "verwaltung"
  },
  "verwaltungRepository.kostenWiederherstellen": {
-  "etat": "CHAINE_NON_RESOLUE",
-  "anker": null,
-  "appel": "src/modules/verwaltung/hooks.js:130",
-  "autresAppels": [
-   "src/modules/verwaltung/components/VerwaltungBereich.jsx:2265",
-   "src/modules/verwaltung/hooks.js:130",
-   "src/modules/verwaltung/hooks.js:130"
-  ],
+  "etat": "RESOLU",
+  "anker": "data-testid=\"kosten-zurueck-\"+id (paramétrée)",
+  "preuve": "src/modules/verwaltung/components/VerwaltungBereich.jsx:2257 (RueckwegKnopf)",
   "modul": "verwaltung"
  },
  "verwaltungRepository.psaArtikelLoeschen": {
@@ -58,39 +38,25 @@
    "src/modules/verwaltung/hooks.js:133",
    "src/modules/verwaltung/hooks.js:133"
   ],
-  "modul": "verwaltung"
+  "modul": "verwaltung",
+  "constat": "bouton réel (🗑), VerwaltungBereich.jsx:2617 — aucune ancre posée"
  },
  "verwaltungRepository.psaArtikelWiederherstellen": {
-  "etat": "CHAINE_NON_RESOLUE",
-  "anker": null,
-  "appel": "src/modules/verwaltung/hooks.js:134",
-  "autresAppels": [
-   "src/modules/verwaltung/components/VerwaltungBereich.jsx:2745",
-   "src/modules/verwaltung/hooks.js:134",
-   "src/modules/verwaltung/hooks.js:134"
-  ],
+  "etat": "RESOLU",
+  "anker": "data-testid=\"psa-artikel-zurueck-\"+id (paramétrée)",
+  "preuve": "src/modules/verwaltung/components/VerwaltungBereich.jsx:2737 (RueckwegKnopf)",
   "modul": "verwaltung"
  },
  "verwaltungRepository.psaBestellungWiederherstellen": {
-  "etat": "CHAINE_NON_RESOLUE",
-  "anker": null,
-  "appel": "src/modules/verwaltung/hooks.js:138",
-  "autresAppels": [
-   "src/modules/verwaltung/components/VerwaltungBereich.jsx:2769",
-   "src/modules/verwaltung/hooks.js:138",
-   "src/modules/verwaltung/hooks.js:138"
-  ],
+  "etat": "RESOLU",
+  "anker": "data-testid=\"psa-bestellung-zurueck-\"+id (paramétrée)",
+  "preuve": "src/modules/verwaltung/components/VerwaltungBereich.jsx:2761 (RueckwegKnopf)",
   "modul": "verwaltung"
  },
  "verwaltungRepository.schulungWiederherstellen": {
-  "etat": "CHAINE_NON_RESOLUE",
-  "anker": null,
-  "appel": "src/modules/verwaltung/hooks.js:116",
-  "autresAppels": [
-   "src/modules/verwaltung/components/VerwaltungBereich.jsx:1556",
-   "src/modules/verwaltung/hooks.js:116",
-   "src/modules/verwaltung/hooks.js:116"
-  ],
+  "etat": "RESOLU",
+  "anker": "data-testid=\"schulung-zurueck-\"+id (paramétrée)",
+  "preuve": "src/modules/verwaltung/components/VerwaltungBereich.jsx:1548 (RueckwegKnopf)",
   "modul": "verwaltung"
  },
  "verwaltungRepository.uebertragVerfallBuchen": {
@@ -102,24 +68,21 @@
    "src/modules/verwaltung/hooks.js:103",
    "src/modules/verwaltung/hooks.js:103"
   ],
-  "modul": "verwaltung"
+  "modul": "verwaltung",
+  "constat": "effet automatique (useEffect sur l'ouverture de l'année), pas un clic"
  },
  "verwaltungRepository.urlaubStornieren": {
   "etat": "CHAINE_NON_RESOLUE",
   "anker": null,
   "appel": "src/legacy/App.jsx:13102",
   "autresAppels": [],
-  "modul": "verwaltung"
+  "modul": "verwaltung",
+  "constat": "effet secondaire automatique (cascade au changement de statut d'une demande de congé déjà approuvée)"
  },
  "verwaltungRepository.urlaubVorlageEntfernen": {
-  "etat": "CHAINE_NON_RESOLUE",
-  "anker": null,
-  "appel": "src/modules/verwaltung/hooks.js:102",
-  "autresAppels": [
-   "src/modules/verwaltung/components/VerwaltungBereich.jsx:1769",
-   "src/modules/verwaltung/hooks.js:102",
-   "src/modules/verwaltung/hooks.js:102"
-  ],
+  "etat": "RESOLU",
+  "anker": "data-testid=\"urlaubvorlage-entfernen\"",
+  "preuve": "src/modules/verwaltung/components/VerwaltungBereich.jsx:1761 (RueckwegKnopf)",
   "modul": "verwaltung"
  },
  "zeitbefundRepository.abrechnungSetzen": {
@@ -283,7 +246,8 @@
   "autresAppels": [
    "src/modules/notation/hooks.js:47"
   ],
-  "modul": "notation"
+  "modul": "notation",
+  "constat": "bouton réel (\"Speichern\"), StellungnahmeBereich.jsx:234 — aucune ancre posée"
  },
  "notationRepository.regelnZuruecksetzen": {
   "etat": "CHAINE_NON_RESOLUE",
@@ -305,7 +269,8 @@
    "src/modules/notation/hooks.js:69",
    "src/modules/notation/hooks.js:69"
   ],
-  "modul": "notation"
+  "modul": "notation",
+  "constat": "bouton réel (🗑), StellungnahmeBereich.jsx:769 — aucune ancre posée"
  },
  "notationRepository.stellungnahmeStatus": {
   "etat": "CHAINE_NON_RESOLUE",
@@ -316,7 +281,8 @@
    "src/modules/notation/hooks.js:64",
    "src/modules/notation/hooks.js:64"
   ],
-  "modul": "notation"
+  "modul": "notation",
+  "constat": "bouton réel (✓ Erledigt), StellungnahmeBereich.jsx:661 — aucune ancre posée"
  },
  "notificationsRepository.ablehnungGrundKorrigieren": {
   "etat": "CHAINE_NON_RESOLUE",
@@ -357,7 +323,8 @@
    "src/modules/notifications/hooks.js:90",
    "src/modules/notifications/hooks.js:90"
   ],
-  "modul": "notifications"
+  "modul": "notifications",
+  "constat": "bouton réel (\"Alle als gelesen markieren\"), NotificationCenter.jsx:356 — aucune ancre posée"
  },
  "notificationsRepository.zurueckziehen": {
   "etat": "CHAINE_NON_RESOLUE",
@@ -490,7 +457,8 @@
    "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:412",
    "src/modules/unterkunft/components/UnterkunftWaechter.jsx:168"
   ],
-  "modul": "unterkunft"
+  "modul": "unterkunft",
+  "constat": "bouton réel (\"Kandidat entfernen\"), UnterkunftEntscheidung.jsx:1274 — aucune ancre posée"
  },
  "unterkunftEntscheidungRepository.rueckblickSetzen": {
   "etat": "CHAINE_NON_RESOLUE",
@@ -1283,7 +1251,8 @@
   "autresAppels": [
    "src/modules/ln/hooks.js:995"
   ],
-  "modul": "ln"
+  "modul": "ln",
+  "constat": "bouton réel (✕ Vorschlag ablehnen), RechnungAbgleich.jsx:344 — aucune ancre posée"
  },
  "rechnungRepository.vorschlagWiederherstellen": {
   "etat": "CHAINE_NON_RESOLUE",
@@ -1293,7 +1262,8 @@
    "src/modules/ln/hooks.js:1004",
    "src/modules/ln/hooks.js:1004"
   ],
-  "modul": "ln"
+  "modul": "ln",
+  "constat": "bouton réel (↩ Wieder als Vorschlag), RechnungAbgleich.jsx:396 — aucune ancre posée"
  },
  "woerterbuchRepository.ablehnen": {
   "etat": "CHAINE_NON_RESOLUE",
@@ -1359,7 +1329,8 @@
   "anker": null,
   "appel": "src/legacy/App.jsx:7556",
   "autresAppels": [],
-  "modul": "bestaetigung"
+  "modul": "bestaetigung",
+  "constat": "effet automatique (useEffect sur le plan/la présence de la semaine), pas un clic"
  },
  "rueckRepository.zuruecknehmen": {
   "etat": "CHAINE_NON_RESOLUE",
@@ -1389,13 +1360,9 @@
   "modul": "fahrgemeinschaft"
  },
  "projekteRepository.varianteVerwerfen": {
-  "etat": "CHAINE_NON_RESOLUE",
-  "anker": null,
-  "appel": "src/modules/projekte/components/MachbarkeitPanel.jsx:402",
-  "autresAppels": [
-   "src/modules/projekte/components/MachbarkeitPanel.jsx:402",
-   "src/modules/projekte/components/MachbarkeitPanel.jsx:402"
-  ],
+  "etat": "RESOLU",
+  "anker": "machbarkeit.verwerfen-\"+i (paramétrée par index)",
+  "preuve": "src/modules/projekte/components/MachbarkeitPanel.jsx:429",
   "modul": "projekte"
  },
  "planungRepository.vormerkenWeek": {
