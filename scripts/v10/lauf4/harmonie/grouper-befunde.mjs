@@ -1,0 +1,103 @@
+// ============================================================
+//  REGROUPER LES DÉFAUTS D'HARMONIE AVANT DE LES DONNER À CORRIGER.
+//
+//  Le paquet 3 a produit 120 « défauts » sur les 15 vues de master. Regardés
+//  de près, c'était UN SEUL élément : quatre noms de salariés tronqués dans le
+//  menu latéral (#side-nav > div.side-grp.mvs-grp > … > span), que chaque vue
+//  réaffiche. Donner cette liste telle quelle enverrait M6 trente fois sur le
+//  même <span>.
+//
+//  On regroupe donc par ce qui identifie l'élément fautif — l'art du défaut,
+//  son sélecteur, son chemin, et le texte vu — en gardant la liste des vues et
+//  des largeurs où il paraît. Un défaut qui revient sur TOUTES les vues d'un
+//  profil vit dans la coque, pas dans l'écran : la ligne le dit.
+//
+//   node scripts/v10/lauf4/harmonie/grouper-befunde.mjs
+import { readFileSync, writeFileSync, existsSync } from "node:fs";
+import { resolve, join } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const W = resolve(fileURLToPath(import.meta.url), "../../../../..");
+const DOSSIER = join(W, "docs/AUTOPILOT/VT2609/LAUF-4");
+const SOURCE = join(DOSSIER, "BEFUNDE-M3-HARMONIE.jsonl");
+const CIBLE = join(DOSSIER, "BEFUNDE-M3-HARMONIE-GROUPES.jsonl");
+
+if (!existsSync(SOURCE)) { console.log("BEFUNDE-M3-HARMONIE.jsonl : absent"); process.exit(0); }
+
+const brut = readFileSync(SOURCE, "utf8").split("\n").filter((s) => s.trim()).map((s) => { try { return JSON.parse(s); } catch { return null; } }).filter(Boolean);
+
+// Combien de vues chaque profil compte : « sur toutes les vues » se prouve
+// contre les vues AUDITÉES (SCHIRM-HARMONIE.jsonl), jamais contre celles qui
+// portent un défaut. Compté sur les défauts, un défaut isolé paraissait tenir
+// « toutes les vues » de son profil — une vue sur une — et partait en coque.
+const vuesParProfil = {};
+const MESURES = join(DOSSIER, "SCHIRM-HARMONIE.jsonl");
+if (existsSync(MESURES)) {
+  for (const s of readFileSync(MESURES, "utf8").split("\n")) {
+    if (!s.trim()) continue;
+    try {
+      const m = JSON.parse(s);
+      if (m.profil && m.vue) (vuesParProfil[m.profil] = vuesParProfil[m.profil] || new Set()).add(m.vue);
+    } catch { /* une ligne illisible ne fausse pas le compte */ }
+  }
+}
+
+const DANS_LA_COQUE = /^(#side-nav|#topbar|header|nav|footer|aside|\[role="?(banner|navigation)"?\])/i;
+
+const groupes = new Map();
+const horsHarmonie = [];
+for (const d of brut) {
+  // Les constats d'un autre ordre (les écrans sans adresse, classe I) ne se
+  // regroupent pas par élément : ils passent tels quels.
+  if (!d.art || !d.detail) { horsHarmonie.push(d); continue; }
+  const det = d.detail || {};
+  // La clé NE PORTE PAS le texte vu : quatre noms de salariés coupés par le même
+  // <span> du menu sont UN élément à corriger, pas quatre. Les textes sont
+  // gardés à côté, en échantillon — ils montrent ce que la coupure mange.
+  // Pour un mot suspect (undefined, NaN…) le motif compte, lui : deux motifs
+  // différents sur le même élément sont deux trous différents.
+  const cle = [d.art, det.sel || "", det.chemin || "", d.art === "mot_suspect" ? det.motif || "" : ""].join("§");
+  if (!groupes.has(cle)) {
+    groupes.set(cle, {
+      klasse: d.klasse || "B", lot: d.lot || "M3-HARMONIE", art: d.art,
+      sel: det.sel || null, classes: det.classes || null, chemin: det.chemin || null,
+      textes_vus: new Set(),
+      detail_exemple: det, occurrences: 0,
+      profils: new Set(), vues: new Set(), largeurs: new Set(), captures: [],
+    });
+  }
+  const g = groupes.get(cle);
+  g.occurrences += 1;
+  const t = det.vu || det.texte || det.motif;
+  if (t && g.textes_vus.size < 6) g.textes_vus.add(String(t).slice(0, 60));
+  if (d.profil) g.profils.add(d.profil);
+  if (d.vue) g.vues.add(d.vue);
+  if (d.largeur) g.largeurs.add(d.largeur);
+  if (d.capture && g.captures.length < 3) g.captures.push(d.capture);
+}
+
+const sortie = [...groupes.values()].map((g) => {
+  const profils = [...g.profils];
+  // Dans la coque si le chemin y part, ou s'il paraît sur TOUTES les vues d'un
+  // profil : alors ce n'est pas l'écran qu'il faut corriger.
+  const parLeChemin = DANS_LA_COQUE.test(String(g.chemin || ""));
+  const partout = profils.length > 0 && profils.every((p) => vuesParProfil[p] && g.vues.size >= vuesParProfil[p].size);
+  const portee = parLeChemin || partout ? "coque" : "vue";
+  return {
+    klasse: g.klasse, lot: g.lot, art: g.art, portee,
+    sel: g.sel, classes: g.classes, chemin: g.chemin, textes_vus: [...g.textes_vus],
+    occurrences: g.occurrences,
+    profils, vues: [...g.vues].sort(), largeurs: [...g.largeurs].sort((a, b) => a - b),
+    captures: g.captures,
+    detail_exemple: g.detail_exemple,
+    note: portee === "coque"
+      ? `un seul element, reaffiche par chaque ecran (${g.vues.size} vues) : a corriger UNE fois dans la coque, pas par vue`
+      : "propre a cet ecran",
+  };
+}).sort((a, b) => b.occurrences - a.occurrences);
+
+writeFileSync(CIBLE, [...sortie, ...horsHarmonie].map((l) => JSON.stringify(l)).join("\n") + "\n", "utf8");
+console.log(`${brut.length} lignes brutes → ${sortie.length} defaut(s) distinct(s) + ${horsHarmonie.length} constat(s) d'un autre ordre`);
+for (const g of sortie.slice(0, 8)) {
+  console.log(`  ${String(g.occurrences).padStart(4)}x ${g.portee.padEnd(5)} ${g.art} | ${g.sel || "?"} | ${[...g.textes_vus][0] ? String([...g.textes_vus][0]).slice(0,36) : "?"} | ${g.largeurs.join(",")}px | ${g.vues.length} vue(s)`);
+}
