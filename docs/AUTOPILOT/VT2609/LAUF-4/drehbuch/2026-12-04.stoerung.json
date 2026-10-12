@@ -143,7 +143,20 @@
           "assistent"
         ]
       },
-      "text": "Le Kraftstoff relance M07 pour le Beleg de l'Anfrage nr 22"
+      "text": "Le Kraftstoff relance M07 pour le Beleg de l'Anfrage nr 22",
+      "rezept": {
+        "familie": "beleg-erinnern",
+        "schirm": "fuel",
+        "schritte": [
+          {
+            "klick": "kraftstoff-erinnern"
+          }
+        ],
+        "quelle": "fiche BE|kraftstoff|kraftstoff-erinnern de src/diagnose/seiten-abdeckung.json ; ecran : l ecran que l acteur lit dans ce geste",
+        "ankerVorschlag": [
+          "kraftstoff-erinnern"
+        ]
+      }
     },
     {
       "id": "2026-12-04|kraftstoff|beleg-erinnern-refus|nr7-M06#stoerung",

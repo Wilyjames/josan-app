@@ -121,7 +121,8 @@
         "spielbar": true
       },
       "ecran": {
-        "spielbar": true
+        "spielbar": false,
+        "motif": "la matrice des droits d ecriture en Stammdaten ne porte aucune ancre (aucun data-anker ne contient « recht ») ; le nom de la porte est d ailleurs un nom SIGNE le 12.10, dont la porte reste a creer"
       },
       "stoerung": {
         "id": "S21",
@@ -136,12 +137,6 @@
       },
       "text": "Le Master retire au Statistiker le droit d'écrire la Kosten-Zuordnung, session ouverte",
       "torImSweep": false,
-      "rezept": {
-        "familie": "schreibrecht-entziehen",
-        "anker": [
-          "stammdaten.schreibrechte"
-        ]
-      },
       "torSchreiber": "App.setStammdaten"
     },
     {
@@ -387,7 +382,8 @@
         "spielbar": true
       },
       "ecran": {
-        "spielbar": true
+        "spielbar": false,
+        "motif": "meme raison : aucune ancre sur la matrice des droits, et le nom est un nom signe dont la porte reste a creer"
       },
       "stoerung": {
         "id": "S21",
@@ -402,12 +398,6 @@
       },
       "text": "Rückweg : le Master rend le droit (Standard)",
       "torImSweep": false,
-      "rezept": {
-        "familie": "schreibrecht-standard",
-        "anker": [
-          "stammdaten.schreibrechte"
-        ]
-      },
       "torSchreiber": "App.setStammdaten"
     },
     {
@@ -537,7 +527,14 @@
       "text": "Le même geste passe, et ne change rien",
       "rezept": {
         "familie": "zuordnung-wiederholt",
-        "anker": [
+        "schirm": "statzuord",
+        "schritte": [
+          {
+            "klick": "statistiker-vorschlag-entscheiden"
+          }
+        ],
+        "quelle": "fiche BE|statistiker|statistiker-vorschlag-entscheiden de src/diagnose/seiten-abdeckung.json ; ecran : la vue que le titre de la fiche nomme ; 2 fiches pour cette porte, choisie sur le titre « Kosten-Zuordnung › un Vorschlag : annehmen / manuell zuordnen / ablehnen »",
+        "ankerVorschlag": [
           "statistiker-vorschlag-entscheiden"
         ]
       }

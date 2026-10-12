@@ -139,7 +139,20 @@
           "verlauf"
         ]
       },
-      "text": "Le Master décoche le Kraftstoff dans le domaine « Kraftstoff » pendant que sa session est ouverte"
+      "text": "Le Master décoche le Kraftstoff dans le domaine « Kraftstoff » pendant que sa session est ouverte",
+      "rezept": {
+        "familie": "schreibrecht-entziehen",
+        "schirm": "stamm",
+        "schritte": [
+          {
+            "klick": "master-schreibrecht-case"
+          }
+        ],
+        "quelle": "fiche BE|master|master-schreibrecht-case · H2|master|master-schreibrecht-case de src/diagnose/seiten-abdeckung.json ; ecran : la vue que le titre de la fiche nomme",
+        "ankerVorschlag": [
+          "master-schreibrecht-case"
+        ]
+      }
     },
     {
       "id": "2026-12-05|kraftstoff|glocke-entzogen|kraftstoff#stoerung",
@@ -397,7 +410,20 @@
           "verlauf"
         ]
       },
-      "text": "Rückweg : le Master remet le domaine au standard"
+      "text": "Rückweg : le Master remet le domaine au standard",
+      "rezept": {
+        "familie": "schreibrecht-standard",
+        "schirm": "stamm",
+        "schritte": [
+          {
+            "klick": "master-schreibrecht-standard"
+          }
+        ],
+        "quelle": "fiche BE|master|master-schreibrecht-standard · H2|master|master-schreibrecht-standard de src/diagnose/seiten-abdeckung.json ; ecran : la vue que le titre de la fiche nomme",
+        "ankerVorschlag": [
+          "master-schreibrecht-standard"
+        ]
+      }
     },
     {
       "id": "2026-12-05|kraftstoff|glocke-erhalten|kraftstoff#stoerung",
@@ -515,7 +541,8 @@
         "spielbar": true
       },
       "ecran": {
-        "spielbar": true
+        "spielbar": false,
+        "motif": "aucune ancre dans src/modules/kraftstoff/components/TransaktionsChat.jsx, et l inventaire ne nomme aucune commande de chat sous le profil kraftstoff"
       },
       "stoerung": {
         "id": "S10",

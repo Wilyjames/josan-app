@@ -89,7 +89,20 @@
           "notifications"
         ]
       },
-      "text": "Le LN-Management double-clique sur le rattachement du Nachtrag de B03"
+      "text": "Le LN-Management double-clique sur le rattachement du Nachtrag de B03",
+      "rezept": {
+        "familie": "rechnung-doppelklick",
+        "schirm": "postfach",
+        "schritte": [
+          {
+            "klick": "lnb-rechnung-manuel-zeitraum-anr"
+          }
+        ],
+        "quelle": "fiche BE|lnb|lnb-rechnung-manuel-zeitraum-anr de src/diagnose/seiten-abdeckung.json ; ecran : l ecran que l acteur lit dans ce geste",
+        "ankerVorschlag": [
+          "lnb-rechnung-manuel-zeitraum-anr"
+        ]
+      }
     },
     {
       "id": "2026-12-08|lnb|rechnung-abgleich-lesen|B03#stoerung",
@@ -407,7 +420,20 @@
           "notifications"
         ]
       },
-      "text": "Un re-clic sur la facture de base de B03 (Leistungszeitraum dès le 26.11) rend le lot déjà posé sans rien réécrire : depuis le correctif n°465, la répétition est jugée avant le verrou du mois, et novembre clos ne refuse plus une lecture"
+      "text": "Un re-clic sur la facture de base de B03 (Leistungszeitraum dès le 26.11) rend le lot déjà posé sans rien réécrire : depuis le correctif n°465, la répétition est jugée avant le verrou du mois, et novembre clos ne refuse plus une lecture",
+      "rezept": {
+        "familie": "rechnung-november-reklick",
+        "schirm": "ln",
+        "schritte": [
+          {
+            "klick": "lnb-rechnung-manuel-zeitraum-anr"
+          }
+        ],
+        "quelle": "fiche BE|lnb|lnb-rechnung-manuel-zeitraum-anr de src/diagnose/seiten-abdeckung.json ; ecran : l ecran que l acteur lit dans ce geste",
+        "ankerVorschlag": [
+          "lnb-rechnung-manuel-zeitraum-anr"
+        ]
+      }
     },
     {
       "id": "2026-12-08|gf|erloes-lesen|B03#stoerung",

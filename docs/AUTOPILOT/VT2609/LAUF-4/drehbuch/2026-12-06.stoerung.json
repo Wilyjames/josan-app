@@ -137,7 +137,20 @@
           "planung"
         ]
       },
-      "text": "M02 se désiste avec son motif ; la Fahrgemeinschaft passe « Problem »"
+      "text": "M02 se désiste avec son motif ; la Fahrgemeinschaft passe « Problem »",
+      "rezept": {
+        "familie": "mitfahrt-absagen",
+        "schirm": "ma:profil",
+        "schritte": [
+          {
+            "klick": "mitarbeiter-fahrgemeinschaft"
+          }
+        ],
+        "quelle": "fiche BE|mitarbeiter|mitarbeiter-fahrgemeinschaft de src/diagnose/seiten-abdeckung.json ; ecran : l onglet du Mitarbeiter que la fiche nomme",
+        "ankerVorschlag": [
+          "mitarbeiter-fahrgemeinschaft"
+        ]
+      }
     },
     {
       "id": "2026-12-06|mitarbeiter|glocke-lesen|absage-M02-M01#stoerung",
@@ -437,7 +450,8 @@
         "spielbar": true
       },
       "ecran": {
-        "spielbar": true
+        "spielbar": false,
+        "motif": "meme raison : FahrgemeinschaftBereich.jsx n a d ancre que sur ses onglets ; le statut d une Fahrt se change sans ancre"
       },
       "stoerung": {
         "id": "S11",

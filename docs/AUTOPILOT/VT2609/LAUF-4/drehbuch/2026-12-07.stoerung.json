@@ -132,7 +132,20 @@
           "verlauf"
         ]
       },
-      "text": "Le Fuhrpark précise le libellé de la ligne"
+      "text": "Le Fuhrpark précise le libellé de la ligne",
+      "rezept": {
+        "familie": "kfzkosten-bezeichnung",
+        "schirm": "fzkosten",
+        "schritte": [
+          {
+            "klick": "fuhrpark-kfzkosten-erfassen"
+          }
+        ],
+        "quelle": "fiche BE|fuhrpark|fuhrpark-kfzkosten-erfassen de src/diagnose/seiten-abdeckung.json ; ecran : la vue que le titre de la fiche nomme",
+        "ankerVorschlag": [
+          "fuhrpark-kfzkosten-erfassen"
+        ]
+      }
     },
     {
       "id": "2026-12-07|verwaltung|kfzkosten-falscher-akteur|reifenwechsel#stoerung",
@@ -348,7 +361,20 @@
           "verlauf"
         ]
       },
-      "text": "Un second enregistrement à l'identique n'écrit rien"
+      "text": "Un second enregistrement à l'identique n'écrit rien",
+      "rezept": {
+        "familie": "kfzkosten-doppelklick",
+        "schirm": "fzkosten",
+        "schritte": [
+          {
+            "klick": "fuhrpark-kfzkosten-erfassen"
+          }
+        ],
+        "quelle": "fiche BE|fuhrpark|fuhrpark-kfzkosten-erfassen de src/diagnose/seiten-abdeckung.json ; ecran : la vue que le titre de la fiche nomme",
+        "ankerVorschlag": [
+          "fuhrpark-kfzkosten-erfassen"
+        ]
+      }
     },
     {
       "id": "2026-12-07|fuhrpark|kfzkosten-bezeichnung-zurueck|reifenwechsel#stoerung",
@@ -418,7 +444,20 @@
           "verlauf"
         ]
       },
-      "text": "Rückweg : le libellé de la facture revient, la même poignée remet la valeur d'avant"
+      "text": "Rückweg : le libellé de la facture revient, la même poignée remet la valeur d'avant",
+      "rezept": {
+        "familie": "kfzkosten-bezeichnung-zurueck",
+        "schirm": "fzkosten",
+        "schritte": [
+          {
+            "klick": "fuhrpark-kfzkosten-erfassen"
+          }
+        ],
+        "quelle": "fiche BE|fuhrpark|fuhrpark-kfzkosten-erfassen de src/diagnose/seiten-abdeckung.json ; ecran : la vue que le titre de la fiche nomme",
+        "ankerVorschlag": [
+          "fuhrpark-kfzkosten-erfassen"
+        ]
+      }
     },
     {
       "id": "2026-12-07|teamleiter|verlauf-lesen|reifenwechsel#stoerung",

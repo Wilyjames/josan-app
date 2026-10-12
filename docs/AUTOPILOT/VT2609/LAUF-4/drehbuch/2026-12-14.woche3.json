@@ -372,7 +372,20 @@
    },
    "text": "T10 continue : l'Übergabe-Protokoll de KA-VT 2603 à M11 pour B08 est signé au téléphone (kilomètres, réservoir, état) ; le véhicule passe dans sa main, le Kraftstoff et la Fahrgemeinschaft le lisent",
    "kette": "T10",
-   "glied": 9
+   "glied": 9,
+   "rezept": {
+    "familie": "uebergabe-protokoll",
+    "schirm": "fzprotokoll",
+    "schritte": [
+     {
+      "klick": "fuhrpark-protokoll-unterschreiben"
+     }
+    ],
+    "quelle": "fiche BE|fuhrpark|fuhrpark-protokoll-unterschreiben de src/diagnose/seiten-abdeckung.json ; ecran : la vue que deckt nomme ; 2 fiches pour cette porte, choisie sur le titre « Zuordnung / Übergabe-Protokolle › 📝 Übergabe / Rückgabe-Protokoll unterschreiben »",
+    "ankerVorschlag": [
+     "fuhrpark-protokoll-unterschreiben"
+    ]
+   }
   },
   {
    "id": "2026-12-14|mitarbeiter|checkin|B08-M11#woche3",
@@ -455,7 +468,20 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Sarah Collins (M11) arrive à Heidelberg et pointe « Ich bin vor Ort » sur sa Schicht confirmée de B08 ; le pointage est horodaté par la porte, ponctuel"
+   "text": "Sarah Collins (M11) arrive à Heidelberg et pointe « Ich bin vor Ort » sur sa Schicht confirmée de B08 ; le pointage est horodaté par la porte, ponctuel",
+   "rezept": {
+    "familie": "checkin",
+    "schirm": "ma:antr",
+    "schritte": [
+     {
+      "klick": "mitarbeiter-checkin"
+     }
+    ],
+    "quelle": "fiche BE|mitarbeiter|mitarbeiter-checkin de src/diagnose/seiten-abdeckung.json ; ecran : l onglet du Mitarbeiter que la fiche nomme",
+    "ankerVorschlag": [
+     "mitarbeiter-checkin"
+    ]
+   }
   },
   {
    "id": "2026-12-14|mitarbeiter|checkin|B08-M08#woche3",
@@ -538,7 +564,20 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Léa Martin (M08) arrive à Heidelberg et pointe « Ich bin vor Ort » sur sa Schicht confirmée de B08 ; le pointage est horodaté par la porte, ponctuel"
+   "text": "Léa Martin (M08) arrive à Heidelberg et pointe « Ich bin vor Ort » sur sa Schicht confirmée de B08 ; le pointage est horodaté par la porte, ponctuel",
+   "rezept": {
+    "familie": "checkin",
+    "schirm": "ma:antr",
+    "schritte": [
+     {
+      "klick": "mitarbeiter-checkin"
+     }
+    ],
+    "quelle": "fiche BE|mitarbeiter|mitarbeiter-checkin de src/diagnose/seiten-abdeckung.json ; ecran : l onglet du Mitarbeiter que la fiche nomme",
+    "ankerVorschlag": [
+     "mitarbeiter-checkin"
+    ]
+   }
   },
   {
    "id": "2026-12-14|mitarbeiter|checkin|B08-M10#woche3",
@@ -621,7 +660,20 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Tobias Reim (M10) arrive à Heidelberg et pointe « Ich bin vor Ort » sur sa Schicht confirmée de B08 ; le pointage est horodaté par la porte, ponctuel"
+   "text": "Tobias Reim (M10) arrive à Heidelberg et pointe « Ich bin vor Ort » sur sa Schicht confirmée de B08 ; le pointage est horodaté par la porte, ponctuel",
+   "rezept": {
+    "familie": "checkin",
+    "schirm": "ma:antr",
+    "schritte": [
+     {
+      "klick": "mitarbeiter-checkin"
+     }
+    ],
+    "quelle": "fiche BE|mitarbeiter|mitarbeiter-checkin de src/diagnose/seiten-abdeckung.json ; ecran : l onglet du Mitarbeiter que la fiche nomme",
+    "ankerVorschlag": [
+     "mitarbeiter-checkin"
+    ]
+   }
   },
   {
    "id": "2026-12-14|master|lage|morgen#woche3",
@@ -783,7 +835,17 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Léa Martin, première Sakra du Kasten B08 (150 SA), déclare depuis son Plan son équipe présente : Sarah Collins et Tobias Reim anwesend ; l'Einsatzleitung reçoit la Meldung à qualifier"
+   "text": "Léa Martin, première Sakra du Kasten B08 (150 SA), déclare depuis son Plan son équipe présente : Sarah Collins et Tobias Reim anwesend ; l'Einsatzleitung reçoit la Meldung à qualifier",
+   "rezept": {
+    "familie": "sakra-team-melden",
+    "schirm": "ma:plan",
+    "schritte": [
+     {
+      "klick": "mitarbeiter-sakra-team"
+     }
+    ],
+    "quelle": "fiche BE|mitarbeiter|mitarbeiter-sakra-team de src/diagnose/seiten-abdeckung.json ; ecran : l onglet du Mitarbeiter que la fiche nomme"
+   }
   },
   {
    "id": "2026-12-14|mitarbeiter|kraftstoff-anfrage|B08-M10#woche3",
@@ -879,8 +941,15 @@
    "glied": 12,
    "rezept": {
     "familie": "kraftstoff-anfrage",
-    "anker": [
-     "kraftstoff.meine-anfragen"
+    "schirm": "ma:antr",
+    "schritte": [
+     {
+      "klick": "mitarbeiter-kraftstoff-anfrage"
+     }
+    ],
+    "quelle": "fiche BE|mitarbeiter|mitarbeiter-kraftstoff-anfrage de src/diagnose/seiten-abdeckung.json ; ecran : l onglet du Mitarbeiter que la fiche nomme",
+    "ankerVorschlag": [
+     "mitarbeiter-kraftstoff-anfrage"
     ]
    }
   },
@@ -964,7 +1033,20 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "L'Einsatzleitung qualifie la présence de B08 dans la Präsenz-Kontrolle : Léa Martin, Sarah Collins et Tobias Reim anwesend, sans motif à saisir"
+   "text": "L'Einsatzleitung qualifie la présence de B08 dans la Präsenz-Kontrolle : Léa Martin, Sarah Collins et Tobias Reim anwesend, sans motif à saisir",
+   "rezept": {
+    "familie": "praesenz-kontrolle",
+    "schirm": "durchfuehrung",
+    "schritte": [
+     {
+      "klick": "einsatzleiter-praesenz-kontrolle"
+     }
+    ],
+    "quelle": "fiche BE|einsatzleiter|einsatzleiter-praesenz-kontrolle de src/diagnose/seiten-abdeckung.json ; ecran : la vue que le titre de la fiche nomme",
+    "ankerVorschlag": [
+     "einsatzleiter-praesenz-kontrolle"
+    ]
+   }
   },
   {
    "id": "2026-12-14|material|woche-lesen|B08#woche3",
@@ -1159,7 +1241,20 @@
    "text": "Sarah Collins (M11) prend par QR le Material réservé pour B08, une bewegung par article ; le stock baisse une seule fois et la Checkliste de B08 lit chaque sortie",
    "kette": "T16",
    "glied": 12,
-   "maillon": "material-ausgabe"
+   "maillon": "material-ausgabe",
+   "rezept": {
+    "familie": "material-ausgabe",
+    "schirm": "ma:material",
+    "schritte": [
+     {
+      "klick": "mitarbeiter-material-qr"
+     }
+    ],
+    "quelle": "fiche BE|mitarbeiter|mitarbeiter-material-qr de src/diagnose/seiten-abdeckung.json ; ecran : l onglet du Mitarbeiter que la fiche nomme",
+    "ankerVorschlag": [
+     "mitarbeiter-material-qr"
+    ]
+   }
   },
   {
    "id": "2026-12-14|material|materiallage|B08#woche3",
@@ -1347,8 +1442,19 @@
    "glied": 13,
    "rezept": {
     "familie": "anfrage-freigeben",
-    "anker": [
-     "kraftstoff.verbrauch-zeile"
+    "schirm": "fuel › kraftstoff-verbrauch-woche",
+    "schritte": [
+     {
+      "klick": "kraftstoff.reiter-verbrauch",
+      "nav": true
+     },
+     {
+      "klick": "kraftstoff-annehmen"
+     }
+    ],
+    "quelle": "fiche BE|kraftstoff|kraftstoff-annehmen de src/diagnose/seiten-abdeckung.json ; ecran : l ecran que l acteur lit dans ce geste",
+    "ankerVorschlag": [
+     "kraftstoff-annehmen"
     ]
    }
   },
@@ -1605,8 +1711,15 @@
    "maillon": "unterweisung",
    "rezept": {
     "familie": "unterweisung",
-    "anker": [
-     "pflichten.liste"
+    "schirm": "schulungen",
+    "schritte": [
+     {
+      "klick": "verwaltung-schulung-anlegen"
+     }
+    ],
+    "quelle": "fiche BE|verwaltung|verwaltung-schulung-anlegen de src/diagnose/seiten-abdeckung.json ; ecran : la vue que le titre de la fiche nomme ; 2 fiches pour cette porte, choisie sur le titre « Schulungen › « ＋ Schulung » »",
+    "ankerVorschlag": [
+     "verwaltung-schulung-anlegen"
     ]
    }
   },
@@ -1688,7 +1801,35 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "La Verwaltung déclare erledigt l'Aufgabe d'arrivée que le Teamleiter lui a donnée le 10.12, avec la Schulung du matin pour Nachweis ; le Teamleiter est appelé à la prüfen"
+   "text": "La Verwaltung déclare erledigt l'Aufgabe d'arrivée que le Teamleiter lui a donnée le 10.12, avec la Schulung du matin pour Nachweis ; le Teamleiter est appelé à la prüfen",
+   "rezept": {
+    "familie": "aufgabe-erledigt",
+    "schirm": "todos",
+    "schritte": [
+     {
+      "geh": "todos"
+     },
+     {
+      "klick": "aufgabe-panel-zeile",
+      "nav": true
+     },
+     {
+      "warte": "aufgabe-panel-befehle"
+     },
+     {
+      "klick": "aufgabe-panel-erledigen",
+      "nav": true
+     },
+     {
+      "fuelle": "aufg-eingabe-erledigen",
+      "wert": "$eingabe.nachweis"
+     },
+     {
+      "klick": "aufgabe-panel-bestaetigen"
+     }
+    ],
+    "quelle": "src/modules/todo/aufgabe.js:390 et AufgabePanel.jsx:241-320"
+   }
   },
   {
    "id": "2026-12-14|mitarbeiter|chat-einsatzleitung|M02#woche3",
@@ -1767,8 +1908,15 @@
    "text": "Emre Kaya (M02), sans chantier depuis le 09.12, écrit au fil de l'Einsatzleitung pour savoir quand il sera replanifié ; seule l'Abteilung concernée sonne",
    "rezept": {
     "familie": "chat-einsatzleitung",
-    "anker": [
-     "mitarbeiter-chat-dispo"
+    "schirm": "ma:chat",
+    "schritte": [
+     {
+      "klick": "mitarbeiter-chat-schicht"
+     }
+    ],
+    "quelle": "fiche BE|mitarbeiter|mitarbeiter-chat-schicht de src/diagnose/seiten-abdeckung.json ; ecran : l onglet du Mitarbeiter que la fiche nomme ; 2 fiches pour cette porte, choisie sur le titre « Chat › Team-Chat par Schicht (groupe et privé) »",
+    "ankerVorschlag": [
+     "mitarbeiter-chat-schicht"
     ]
    }
   },
@@ -2235,7 +2383,27 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Le Teamleiter, qui a donné la tâche, la prüft et la clôt « geprüft » sur le Nachweis de la Schulung ; la Verwaltung l'apprend"
+   "text": "Le Teamleiter, qui a donné la tâche, la prüft et la clôt « geprüft » sur le Nachweis de la Schulung ; la Verwaltung l'apprend",
+   "rezept": {
+    "familie": "aufgabe-pruefen",
+    "schirm": "todosall",
+    "schritte": [
+     {
+      "geh": "todosall"
+     },
+     {
+      "klick": "aufgabe-panel-zeile",
+      "nav": true
+     },
+     {
+      "warte": "aufgabe-panel-befehle"
+     },
+     {
+      "klick": "aufgabe-panel-pruefen"
+     }
+    ],
+    "quelle": "src/modules/todo/aufgabe.js:390 et AufgabePanel.jsx:241-320"
+   }
   },
   {
    "id": "2026-12-14|mitarbeiter|unterweisung-lesen|M16#woche3",
@@ -2470,9 +2638,13 @@
    "text": "M16 active les notifications Push de son téléphone : les cloches de la semaine (nouvelles Schichten, relances) lui arriveront hors de l'app",
    "rezept": {
     "familie": "push-aktivieren",
-    "anker": [
-     "push.aktiv"
-    ]
+    "schirm": "ma:profil",
+    "schritte": [
+     {
+      "klick": "mitarbeiter-push"
+     }
+    ],
+    "quelle": "fiche BE|mitarbeiter|mitarbeiter-push de src/diagnose/seiten-abdeckung.json ; ecran : l onglet du Mitarbeiter que la fiche nomme"
    }
   },
   {
@@ -2545,7 +2717,20 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "L'Einsatzleitung répond à Emre Kaya dans son fil : cette semaine seul B08 tourne, avec une équipe complète ; il sera prévenu au prochain Auftrag"
+   "text": "L'Einsatzleitung répond à Emre Kaya dans son fil : cette semaine seul B08 tourne, avec une équipe complète ; il sera prévenu au prochain Auftrag",
+   "rezept": {
+    "familie": "chat-antwort",
+    "schirm": "msgs",
+    "schritte": [
+     {
+      "klick": "einsatzleiter-msgs-envoyer"
+     }
+    ],
+    "quelle": "fiche BE|einsatzleiter|einsatzleiter-msgs-envoyer de src/diagnose/seiten-abdeckung.json ; ecran : la vue que le titre de la fiche nomme",
+    "ankerVorschlag": [
+     "einsatzleiter-msgs-envoyer"
+    ]
+   }
   },
   {
    "id": "2026-12-14|einsatzleiter|erste-schicht-setzen|B08-M16#woche3",
@@ -2655,8 +2840,15 @@
    "maillon": "erste-schicht",
    "rezept": {
     "familie": "erste-schicht-setzen",
-    "anker": [
-     "einsatzleiter-unbest-board-lecture"
+    "schirm": "plan",
+    "schritte": [
+     {
+      "klick": "einsatzleiter-plan-schicht-supprimer"
+     }
+    ],
+    "quelle": "fiche BE|einsatzleiter|einsatzleiter-plan-schicht-supprimer de src/diagnose/seiten-abdeckung.json ; ecran : la vue que le titre de la fiche nomme ; 4 fiches pour cette porte, choisie sur le titre « Wochenplan › Kasten ; supprimer un jour de Schicht (miniature ×) »",
+    "ankerVorschlag": [
+     "einsatzleiter-plan-schicht-supprimer"
     ]
    }
   },
@@ -3147,7 +3339,17 @@
    "text": "La Schlussrechnung RE-VT2609-9003-S (1 400 €) est rattachée à B03 sur le Leistungszeitraum du 10.12 au 10.12 : B03 est le seul chantier qui a un jour dans ce Zeitraum ; la GF, le Projektmanager et la Statistik l'apprennent",
    "kette": "T15",
    "glied": 16,
-   "maillon": "schlussrechnung"
+   "maillon": "schlussrechnung",
+   "rezept": {
+    "familie": "schlussrechnung-zuordnen",
+    "schirm": "ln",
+    "schritte": [
+     {
+      "klick": "lnb-rechnung-manuel-zeitraum-anr"
+     }
+    ],
+    "quelle": "inventaire BE|lnb|lnb-rechnung-manuel-zeitraum-anr ; ni le champ ni le bouton ne sont balises dans l app"
+   }
   },
   {
    "id": "2026-12-14|statistiker|finanzen-schlussrechnung|B03#woche3",
@@ -3336,8 +3538,18 @@
    "maillon": "austritt",
    "rezept": {
     "familie": "austritt",
-    "anker": [
-     "verwaltung-radare-dokumente"
+    "schirm": "stamm",
+    "schritte": [
+     {
+      "klick": "verwaltung-stamm-mitarbeiter-entfernen"
+     },
+     {
+      "bestaetige": true
+     }
+    ],
+    "quelle": "fiche BE|verwaltung|verwaltung-stamm-mitarbeiter-entfernen de src/diagnose/seiten-abdeckung.json ; ecran : la vue que le titre de la fiche nomme",
+    "ankerVorschlag": [
+     "verwaltung-stamm-mitarbeiter-entfernen"
     ]
    },
    "torImSweep": false,
@@ -3876,8 +4088,15 @@
    "text": "La Fahrgemeinschaft calcule les propositions du 15.12 pour B08 : depuis Mannheim, M10 au volant et M16 depuis VT2609-U01 ; la proposition reste une simulation tant que M16 n'a pas confirmé",
    "rezept": {
     "familie": "analyse",
-    "anker": [
-     "fg.vorschlag"
+    "schirm": "fahrgemeinschaft",
+    "schritte": [
+     {
+      "klick": "fg-analyse"
+     }
+    ],
+    "quelle": "fiche BE|fahrgemeinschaft|fg-analyse de src/diagnose/seiten-abdeckung.json ; ecran : l ecran que l acteur lit dans ce geste",
+    "ankerVorschlag": [
+     "fg-analyse"
     ]
    }
   },
@@ -3974,7 +4193,17 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Le LN-Management écrit aux Sakras de B08 dans le Sakra-Kanal : LN par ISO-Woche selon la Vorlage FSG 1.0, à faire signer le 18.12 après la Schicht"
+   "text": "Le LN-Management écrit aux Sakras de B08 dans le Sakra-Kanal : LN par ISO-Woche selon la Vorlage FSG 1.0, à faire signer le 18.12 après la Schicht",
+   "rezept": {
+    "familie": "sakra-kanal",
+    "schirm": "ln",
+    "schritte": [
+     {
+      "klick": "lnb-sakra-kanal"
+     }
+    ],
+    "quelle": "inventaire BE|lnb|lnb-sakra-kanal « Sakra-Kanal › Message de groupe / annonce épinglée »"
+   }
   },
   {
    "id": "2026-12-14|unterkunft|zahlung-november-refus|U01#woche3",
@@ -4641,7 +4870,20 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Kamil Nowak (M07), sans chantier, marque dans son Profil qu'il aimerait travailler du 15.12 au 18.12 ; l'Einsatzleitung et l'Assistant le voient, aucune Schicht ne bouge"
+   "text": "Kamil Nowak (M07), sans chantier, marque dans son Profil qu'il aimerait travailler du 15.12 au 18.12 ; l'Einsatzleitung et l'Assistant le voient, aucune Schicht ne bouge",
+   "rezept": {
+    "familie": "verfuegbarkeit",
+    "schirm": "ma:profil",
+    "schritte": [
+     {
+      "klick": "mitarbeiter-verfuegbarkeit"
+     }
+    ],
+    "quelle": "fiche BE|mitarbeiter|mitarbeiter-verfuegbarkeit de src/diagnose/seiten-abdeckung.json ; ecran : l onglet du Mitarbeiter que la fiche nomme",
+    "ankerVorschlag": [
+     "mitarbeiter-verfuegbarkeit"
+    ]
+   }
   },
   {
    "id": "2026-12-14|verwaltung|radar-nicht-planbar|M16-U310-B#woche3",
@@ -4828,7 +5070,20 @@
    },
    "text": "T11 continue : la Geschäftsführung publie au Schwarzes Brett l'Aushang de fin d'année (Urlaub du 21.12 au 31.12 à demander avant le 16.12) ; « gelesen & verstanden » est demandé et se compte",
    "kette": "T11",
-   "glied": 11
+   "glied": 11,
+   "rezept": {
+    "familie": "aushang",
+    "schirm": "msgs",
+    "schritte": [
+     {
+      "klick": "teamleiter-schwarzes-brett"
+     }
+    ],
+    "quelle": "fiche BE|teamleiter|teamleiter-schwarzes-brett de src/diagnose/seiten-abdeckung.json ; ecran : la vue que deckt nomme ; 6 fiches pour cette porte, choisie sur le titre « Schwarzes Brett (msgs) ; publier un Aushang » ; aucune fiche sous le profil gf, celle du profil teamleiter est prise",
+    "ankerVorschlag": [
+     "teamleiter-schwarzes-brett"
+    ]
+   }
   },
   {
    "id": "2026-12-14|mitarbeiter|urlaub-antrag|M06#woche3",
@@ -4923,7 +5178,20 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Andrei Popescu (M06) lit l'Aushang et demande son Urlaub du 21.12 au 31.12 ; la demande part chez la Verwaltung, le Lohn, le Teamleiter et la Geschäftsführung"
+   "text": "Andrei Popescu (M06) lit l'Aushang et demande son Urlaub du 21.12 au 31.12 ; la demande part chez la Verwaltung, le Lohn, le Teamleiter et la Geschäftsführung",
+   "rezept": {
+    "familie": "urlaub-antrag",
+    "schirm": "ma:antr",
+    "schritte": [
+     {
+      "klick": "mitarbeiter-urlaub"
+     }
+    ],
+    "quelle": "fiche BE|mitarbeiter|mitarbeiter-urlaub de src/diagnose/seiten-abdeckung.json ; ecran : l onglet du Mitarbeiter que la fiche nomme ; 4 fiches pour cette porte, choisie sur le titre « Anträge › 🏖 Urlaub beantragen »",
+    "ankerVorschlag": [
+     "mitarbeiter-urlaub"
+    ]
+   }
   },
   {
    "id": "2026-12-14|mitarbeiter|aushang-gelesen|M01#woche3",
@@ -4992,7 +5260,23 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Jonas Weber (M01) lit l'Aushang de fin d'année et signe « gelesen & verstanden » ; le compteur de la Geschäftsführung monte"
+   "text": "Jonas Weber (M01) lit l'Aushang de fin d'année et signe « gelesen & verstanden » ; le compteur de la Geschäftsführung monte",
+   "rezept": {
+    "familie": "aushang-gelesen",
+    "schirm": "ma:chat",
+    "schritte": [
+     {
+      "klick": "mitarbeiter-schwarzes-brett"
+     },
+     {
+      "bestaetige": true
+     }
+    ],
+    "quelle": "fiche BE|mitarbeiter|mitarbeiter-schwarzes-brett de src/diagnose/seiten-abdeckung.json ; ecran : l onglet du Mitarbeiter que la fiche nomme",
+    "ankerVorschlag": [
+     "mitarbeiter-schwarzes-brett"
+    ]
+   }
   },
   {
    "id": "2026-12-14|mitarbeiter|aushang-gelesen|M03#woche3",
@@ -5061,7 +5345,23 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Camille Perrin (M03) lit l'Aushang de fin d'année et signe « gelesen & verstanden » ; le compteur de la Geschäftsführung monte"
+   "text": "Camille Perrin (M03) lit l'Aushang de fin d'année et signe « gelesen & verstanden » ; le compteur de la Geschäftsführung monte",
+   "rezept": {
+    "familie": "aushang-gelesen",
+    "schirm": "ma:chat",
+    "schritte": [
+     {
+      "klick": "mitarbeiter-schwarzes-brett"
+     },
+     {
+      "bestaetige": true
+     }
+    ],
+    "quelle": "fiche BE|mitarbeiter|mitarbeiter-schwarzes-brett de src/diagnose/seiten-abdeckung.json ; ecran : l onglet du Mitarbeiter que la fiche nomme",
+    "ankerVorschlag": [
+     "mitarbeiter-schwarzes-brett"
+    ]
+   }
   },
   {
    "id": "2026-12-14|mitarbeiter|vorschuss-abzug-lesen|M04#woche3",
@@ -5192,7 +5492,20 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Léa Martin (M08) déclare « Feierabend » sur sa Schicht du jour de B08 ; l'Einsatzleitung le lit avant de constater la Durchführung"
+   "text": "Léa Martin (M08) déclare « Feierabend » sur sa Schicht du jour de B08 ; l'Einsatzleitung le lit avant de constater la Durchführung",
+   "rezept": {
+    "familie": "feierabend",
+    "schirm": "ma:plan",
+    "schritte": [
+     {
+      "klick": "mitarbeiter-anwesenheit"
+     }
+    ],
+    "quelle": "fiche BE|mitarbeiter|mitarbeiter-anwesenheit de src/diagnose/seiten-abdeckung.json ; ecran : l onglet du Mitarbeiter que la fiche nomme",
+    "ankerVorschlag": [
+     "mitarbeiter-anwesenheit"
+    ]
+   }
   },
   {
    "id": "2026-12-14|mitarbeiter|feierabend|B08-M10#woche3",
@@ -5255,7 +5568,20 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Tobias Reim (M10) déclare « Feierabend » sur sa Schicht du jour de B08 ; l'Einsatzleitung le lit avant de constater la Durchführung"
+   "text": "Tobias Reim (M10) déclare « Feierabend » sur sa Schicht du jour de B08 ; l'Einsatzleitung le lit avant de constater la Durchführung",
+   "rezept": {
+    "familie": "feierabend",
+    "schirm": "ma:plan",
+    "schritte": [
+     {
+      "klick": "mitarbeiter-anwesenheit"
+     }
+    ],
+    "quelle": "fiche BE|mitarbeiter|mitarbeiter-anwesenheit de src/diagnose/seiten-abdeckung.json ; ecran : l onglet du Mitarbeiter que la fiche nomme",
+    "ankerVorschlag": [
+     "mitarbeiter-anwesenheit"
+    ]
+   }
   },
   {
    "id": "2026-12-14|mitarbeiter|feierabend|B08-M11#woche3",
@@ -5318,7 +5644,20 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Sarah Collins (M11) déclare « Feierabend » sur sa Schicht du jour de B08 ; l'Einsatzleitung le lit avant de constater la Durchführung"
+   "text": "Sarah Collins (M11) déclare « Feierabend » sur sa Schicht du jour de B08 ; l'Einsatzleitung le lit avant de constater la Durchführung",
+   "rezept": {
+    "familie": "feierabend",
+    "schirm": "ma:plan",
+    "schritte": [
+     {
+      "klick": "mitarbeiter-anwesenheit"
+     }
+    ],
+    "quelle": "fiche BE|mitarbeiter|mitarbeiter-anwesenheit de src/diagnose/seiten-abdeckung.json ; ecran : l onglet du Mitarbeiter que la fiche nomme",
+    "ankerVorschlag": [
+     "mitarbeiter-anwesenheit"
+    ]
+   }
   },
   {
    "id": "2026-12-14|einsatzleiter|durchfuehrung-alle|B08#woche3",
@@ -5413,7 +5752,23 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "L'Einsatzleitung constate la Durchführung des trois Schichten de B08 du 14.12 par « Alle offenen als durchgeführt bestätigen (3) » ; décembre est ouvert, aucune n'est sautée"
+   "text": "L'Einsatzleitung constate la Durchführung des trois Schichten de B08 du 14.12 par « Alle offenen als durchgeführt bestätigen (3) » ; décembre est ouvert, aucune n'est sautée",
+   "rezept": {
+    "familie": "durchfuehrung-alle",
+    "schirm": "durchfuehrung",
+    "schritte": [
+     {
+      "klick": "einsatzleiter-durch-alle-bestaetigen"
+     },
+     {
+      "bestaetige": true
+     }
+    ],
+    "quelle": "fiche BE|einsatzleiter|einsatzleiter-durch-alle-bestaetigen de src/diagnose/seiten-abdeckung.json ; ecran : la vue que le titre de la fiche nomme",
+    "ankerVorschlag": [
+     "einsatzleiter-durch-alle-bestaetigen"
+    ]
+   }
   },
   {
    "id": "2026-12-14|einsatzleiter|zeiterfassung|B08#woche3",
@@ -5506,7 +5861,23 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "L'Einsatzleitung saisit les heures réelles de B08 dans la Zeiterfassung : 06:00-16:00 avec une heure de pause pour chacun, Soll et Ist égaux à 9 h, écart nul"
+   "text": "L'Einsatzleitung saisit les heures réelles de B08 dans la Zeiterfassung : 06:00-16:00 avec une heure de pause pour chacun, Soll et Ist égaux à 9 h, écart nul",
+   "rezept": {
+    "familie": "zeiterfassung",
+    "schirm": "cockpit",
+    "schritte": [
+     {
+      "klick": "einsatzleiter-cockpit-ist-zeiten"
+     },
+     {
+      "bestaetige": true
+     }
+    ],
+    "quelle": "fiche BE|einsatzleiter|einsatzleiter-cockpit-ist-zeiten · H2|einsatzleiter|einsatzleiter-cockpit-ist-zeiten de src/diagnose/seiten-abdeckung.json ; ecran : la vue que le titre de la fiche nomme ; 2 fiches pour cette porte, choisie sur le titre « Cockpit ; bestätigen/ablehnen des Ist-Zeiten hors tolérance »",
+    "ankerVorschlag": [
+     "einsatzleiter-cockpit-ist-zeiten"
+    ]
+   }
   },
   {
    "id": "2026-12-14|fahrgemeinschaft|fahrt-erfolgt|B08#woche3",
@@ -5674,7 +6045,17 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "La Geschäftsführung accorde l'Urlaub de M06 du 21.12 au 31.12 ; le compte de congés est débité, aucune Schicht n'est touchée, M06 reçoit la décision"
+   "text": "La Geschäftsführung accorde l'Urlaub de M06 du 21.12 au 31.12 ; le compte de congés est débité, aucune Schicht n'est touchée, M06 reçoit la décision",
+   "rezept": {
+    "familie": "urlaub-entscheiden",
+    "schirm": "antr",
+    "schritte": [
+     {
+      "klick": "teamleiter-antrag-urlaub"
+     }
+    ],
+    "quelle": "fiche BE|teamleiter|teamleiter-antrag-urlaub « Anträge › décider un Urlaub / Vorschuss / Tausch / Sonstiges » ; le registre ne porte aucune fiche de decision sous le profil gf, et la GF voit la meme vue antr"
+   }
   },
   {
    "id": "2026-12-14|statistiker|b08-ueberall|B08#woche3",
@@ -5886,7 +6267,23 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "L'Einsatzleitung relance M16 pour ses deux Schichten de B08 encore offen : « Alle erinnern (1) » ; la relance compte un cran et arrive sur le téléphone de M16"
+   "text": "L'Einsatzleitung relance M16 pour ses deux Schichten de B08 encore offen : « Alle erinnern (1) » ; la relance compte un cran et arrive sur le téléphone de M16",
+   "rezept": {
+    "familie": "erinnern",
+    "schirm": "bestaetigungen",
+    "schritte": [
+     {
+      "klick": "einsatzleiter-unbest-erinnern"
+     },
+     {
+      "bestaetige": true
+     }
+    ],
+    "quelle": "fiche BE|einsatzleiter|einsatzleiter-unbest-erinnern de src/diagnose/seiten-abdeckung.json ; ecran : la vue que le titre de la fiche nomme ; 2 fiches pour cette porte, choisie sur le titre « Bestätigungen ; relancer tous les non-confirmés (⏰ Alle erinnern) »",
+    "ankerVorschlag": [
+     "einsatzleiter-unbest-erinnern"
+    ]
+   }
   },
   {
    "id": "2026-12-14|lohn|lohnmonat-dezember|B08#woche3",

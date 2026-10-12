@@ -76,7 +76,20 @@
           "smart"
         ]
       },
-      "text": "Le Fuhrpark contrôle le permis de M13 et saisit une fin de validité au 01.12.2026"
+      "text": "Le Fuhrpark contrôle le permis de M13 et saisit une fin de validité au 01.12.2026",
+      "rezept": {
+        "familie": "fuehrerschein-kontrolle",
+        "schirm": "fzfuehrerschein",
+        "schritte": [
+          {
+            "klick": "fuhrpark-fuehrerschein-datenbank"
+          }
+        ],
+        "quelle": "fiche BE|fuhrpark|fuhrpark-fuehrerschein-datenbank de src/diagnose/seiten-abdeckung.json ; ecran : l ecran que l acteur lit dans ce geste",
+        "ankerVorschlag": [
+          "fuhrpark-fuehrerschein-datenbank"
+        ]
+      }
     },
     {
       "id": "2026-11-30|fuhrpark|vorschau-lesen|M13-fuehrerschein#stoerung",
@@ -337,7 +350,20 @@
           "smart"
         ]
       },
-      "text": "Rückweg : la carte relue, le Fuhrpark rend la date réelle ; M13 redevient conducteur sans réserve"
+      "text": "Rückweg : la carte relue, le Fuhrpark rend la date réelle ; M13 redevient conducteur sans réserve",
+      "rezept": {
+        "familie": "fuehrerschein-korrigieren",
+        "schirm": "fzfuehrerschein",
+        "schritte": [
+          {
+            "klick": "fuhrpark-fuehrerschein-datenbank"
+          }
+        ],
+        "quelle": "fiche BE|fuhrpark|fuhrpark-fuehrerschein-datenbank de src/diagnose/seiten-abdeckung.json ; ecran : l ecran que l acteur lit dans ce geste",
+        "ankerVorschlag": [
+          "fuhrpark-fuehrerschein-datenbank"
+        ]
+      }
     },
     {
       "id": "2026-11-30|fuhrpark|vorschau-zurueck-lesen|M13-fuehrerschein#stoerung",

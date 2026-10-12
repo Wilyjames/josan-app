@@ -81,7 +81,20 @@
           "notifications"
         ]
       },
-      "text": "M10, sur le chantier depuis 05:52, se souvient à 07:40 de pointer « Ich bin vor Ort »"
+      "text": "M10, sur le chantier depuis 05:52, se souvient à 07:40 de pointer « Ich bin vor Ort »",
+      "rezept": {
+        "familie": "checkin-spaet",
+        "schirm": "ma:antr",
+        "schritte": [
+          {
+            "klick": "mitarbeiter-checkin"
+          }
+        ],
+        "quelle": "fiche BE|mitarbeiter|mitarbeiter-checkin de src/diagnose/seiten-abdeckung.json ; ecran : l onglet du Mitarbeiter que la fiche nomme",
+        "ankerVorschlag": [
+          "mitarbeiter-checkin"
+        ]
+      }
     },
     {
       "id": "2026-11-29|einsatzleiter|praesenz-lesen|B03-M10#stoerung",
@@ -407,7 +420,8 @@
         "spielbar": true
       },
       "ecran": {
-        "spielbar": true
+        "spielbar": false,
+        "motif": "src/modules/antraege/components/SonstigeAntraegeBereich.jsx ne porte aucun data-anker : la correction d un pointage n a pas d ancre"
       },
       "stoerung": {
         "id": "S04",
