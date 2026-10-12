@@ -34237,7 +34237,7 @@
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.lohnabzugStornieren (src/modules/kraftstoff/repository.js:2577)",
-   "tor": "kraftstoffRepository.lohnabzugBestaetigen",
+   "tor": "kraftstoffRepository.lohnabzugStornieren",
    "eingabe": {
     "id": "{lohnabzugId}",
     "grund": "LAUF 4, essai : retenue posée sur la mauvaise ligne",
@@ -34303,7 +34303,7 @@
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.anManagerZurueck (src/lib/dokument/ablage.js:1120)",
-   "tor": "dokumentAblage.versenden",
+   "tor": "dokumentAblage.anManagerZurueck",
    "eingabe": {
     "id": "dok-vt2609-ln-b01-kw48",
     "gabarit": "<gabarit du modèle LNW-INFRAGO, tel que gabaritFuerDokument le rend pour ce document>",
@@ -34363,7 +34363,7 @@
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.korrigieren (src/lib/dokument/ablage.js:635)",
-   "tor": "dokumentAblage.freigeben",
+   "tor": "dokumentAblage.korrigieren",
    "eingabe": {
     "id": "dok-vt2609-ln-b01-kw48",
     "gabarit": "<gabarit du modèle LNW-INFRAGO, tel que gabaritFuerDokument le rend pour ce document>",
@@ -34447,7 +34447,7 @@
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#lnManagementRepository.boxZuordnungAufheben (src/modules/ln/managementRepository.js:661)",
-   "tor": "lnManagementRepository.boxManuellZuordnen",
+   "tor": "lnManagementRepository.boxZuordnungAufheben",
    "eingabe": {
     "tag": "23.11-29.11.26",
     "bi": 1,
@@ -34519,7 +34519,7 @@
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#lnManagementRepository.dateiLoeschen (src/modules/ln/managementRepository.js:816)",
-   "tor": "lnManagementRepository.lnHochladen",
+   "tor": "lnManagementRepository.dateiLoeschen",
    "eingabe": {
     "key": "23.11-29.11.26|4|3",
     "rec": {
@@ -34592,7 +34592,7 @@
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#lnManagementRepository.tankbelegAufheben (src/modules/ln/managementRepository.js:1077)",
-   "tor": "lnManagementRepository.tankbelegZuordnen",
+   "tor": "lnManagementRepository.tankbelegAufheben",
    "eingabe": {
     "belegId": "tankbeleg-anfrage-nr-1",
     "akteur": "Carla Ihde",
@@ -34661,7 +34661,7 @@
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#lnRepository.entfernen (src/modules/ln/repository.js:288)",
-   "tor": "lnRepository.einreichen",
+   "tor": "lnRepository.entfernen",
    "eingabe": {
     "key": "23.11-29.11.26|0|4",
     "grund": "LAUF 4, essai : mauvais fichier déposé"
@@ -34719,7 +34719,7 @@
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#lnManagementRepository.dateiWiederherstellen (src/modules/ln/managementRepository.js:848)",
-   "tor": "lnManagementRepository.dateiLoeschen",
+   "tor": "lnManagementRepository.dateiWiederherstellen",
    "eingabe": {
     "key": "23.11-29.11.26|4|3",
     "rec": {

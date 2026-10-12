@@ -4255,7 +4255,7 @@
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#lehrenRepository.lehreWiederoeffnen (src/lib/erfahrung/repository.js:193)",
-   "tor": "lehrenRepository.lehreSchliessen",
+   "tor": "lehrenRepository.lehreWiederoeffnen",
    "eingabe": {
     "id": "<id lehre:ln:… rendu par lehreSchreiben (lehreId, déterministe pour l'écran, la portée et le texte)>",
     "grund": "LAUF 4, essai : die Lehre gilt wieder",

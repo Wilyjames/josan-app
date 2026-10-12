@@ -465,7 +465,11 @@ export function erzeugeKontrollen({ sweep = JSON.parse(readFileSync(SWEEP_PFAD, 
       }
       const p2 = o.akteur && (o.akteur !== "mitarbeiter" || o.konto) ? o.akteur : a;
       const k2 = p2 === "mitarbeiter" ? (o.konto || ak) : undefined;
-      const tor2 = o.tor || t.porte;
+      // R0 (mesure CET, 12.10 soir) : `ohne.RÜCKWEG.tor` répète hin.tor (ce que
+      // CETTE porte défait) dans 38 faits sur 38 — jamais une autre porte à
+      // jouer. Le geste JOUE t.porte lui-même (le retour) ; o.tor n'a de sens
+      // comme porte-à-jouer que pour R2/R3 (une vraie sœur, différente de t.porte).
+      const tor2 = (k === "RÜCKWEG" && code === "R0") ? t.porte : (o.tor || t.porte);
       const erw = o.ergebnis === "refus" ? refus(o, `${t.porte}#${k}`) : { ergebnis: "ok" };
       return ablage(ftag, fph, geste({
         tag: ftag, profil: p2, k: k2, familie: `ohne-${code.toLowerCase()}`, t, tor: tor2,

@@ -39113,7 +39113,7 @@
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.entscheidungAblehnen (src/modules/koordination/repository.js:1784)",
-   "tor": "koordinationRepository.entscheidungAufschubZuruecknehmen",
+   "tor": "koordinationRepository.entscheidungAblehnen",
    "eingabe": {
     "lfd": "material_nicht_bereit:VT2609-B04|abgelehnt|<zeit rendue par le refus>",
     "grund": "LAUF 4, essai : Ablehnung auf dem falschen Dossier, zurückgenommen",
@@ -39169,7 +39169,7 @@
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.bewegungStornieren (src/modules/kraftstoff/repository.js:2581)",
-   "tor": "kraftstoffRepository.vorschussFehlend",
+   "tor": "kraftstoffRepository.bewegungStornieren",
    "eingabe": {
     "bewegungId": "{bewegungId}",
     "grund": "LAUF 4, essai : argent manquant posé par erreur",
@@ -39238,7 +39238,7 @@
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.lohnabzugAblehnen (src/modules/kraftstoff/repository.js:2570)",
-   "tor": "kraftstoffRepository.lohnabzugVorschlagen",
+   "tor": "kraftstoffRepository.lohnabzugAblehnen",
    "eingabe": {
     "id": "{lohnabzugId}",
     "grund": "LAUF 4, essai : l'écart est déjà expliqué, pas de retenue",
@@ -39302,7 +39302,7 @@
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.pruefungWiederOeffnen (src/modules/kraftstoff/repository.js:2580)",
-   "tor": "kraftstoffRepository.belegPruefen",
+   "tor": "kraftstoffRepository.pruefungWiederOeffnen",
    "eingabe": {
     "belegId": "{belegId}",
     "grund": "LAUF 4, essai : montant mal lu sur le ticket",
@@ -39363,7 +39363,7 @@
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.rueckzahlungWiederOeffnen (src/modules/kraftstoff/repository.js:2583)",
-   "tor": "kraftstoffRepository.rueckzahlungErledigen",
+   "tor": "kraftstoffRepository.rueckzahlungWiederOeffnen",
    "eingabe": {
     "id": "{rueckzahlungId}",
     "grund": "LAUF 4, essai : virement jamais arrivé",
@@ -39429,7 +39429,7 @@
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#lnManagementRepository.ablehnen (src/modules/ln/managementRepository.js:412)",
-   "tor": "lnManagementRepository.akzeptieren",
+   "tor": "lnManagementRepository.ablehnen",
    "eingabe": {
     "key": "23.11-29.11.26|3|3",
     "rec": {
@@ -39501,7 +39501,7 @@
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#lnManagementRepository.akzeptanzZuruecknehmen (src/modules/ln/managementRepository.js:297)",
-   "tor": "lnManagementRepository.akzeptieren",
+   "tor": "lnManagementRepository.akzeptanzZuruecknehmen",
    "eingabe": {
     "key": "23.11-29.11.26|4|4",
     "rec": {
@@ -39584,7 +39584,7 @@
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#lnManagementRepository.entkoppeln (src/modules/ln/managementRepository.js:370)",
-   "tor": "lnManagementRepository.akzeptieren",
+   "tor": "lnManagementRepository.entkoppeln",
    "eingabe": {
     "key": "23.11-29.11.26|5|4",
     "rec": {
@@ -39667,7 +39667,7 @@
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#lnManagementRepository.tankbelegZuordnungVerwerfen (src/modules/ln/managementRepository.js:983)",
-   "tor": "kraftstoffRepository.belegPruefen",
+   "tor": "lnManagementRepository.tankbelegZuordnungVerwerfen",
    "eingabe": {
     "belegId": "tankbeleg-anfrage-nr-9",
     "akteur": "Carla Ihde",

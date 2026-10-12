@@ -31535,7 +31535,7 @@
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.tankbelegDirektLoeschen (src/modules/kraftstoff/repository.js:2417)",
-   "tor": "kraftstoffRepository.tankbelegDirektAnlegen",
+   "tor": "kraftstoffRepository.tankbelegDirektLoeschen",
    "eingabe": {
     "belegId": "{belegId}",
     "akteur": "Hakan Öz",
@@ -31602,7 +31602,7 @@
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.urlaubStornieren (src/modules/verwaltung/repository.js:3205)",
-   "tor": "verwaltungRepository.urlaubVerbuchen",
+   "tor": "verwaltungRepository.urlaubStornieren",
    "eingabe": {
     "maId": "m15",
     "antragId": "vt2609-urlaub-m15-2026-11-30",
@@ -31670,7 +31670,7 @@
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.tankbelegWiederherstellen (src/modules/kraftstoff/repository.js:2422)",
-   "tor": "kraftstoffRepository.tankbelegDirektLoeschen",
+   "tor": "kraftstoffRepository.tankbelegWiederherstellen",
    "eingabe": {
     "belegId": "{belegId}",
     "grund": "LAUF 4, essai : le ticket n'était pas un doublon",

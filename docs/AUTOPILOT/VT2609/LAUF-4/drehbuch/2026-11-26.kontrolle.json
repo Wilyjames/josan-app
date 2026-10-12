@@ -56545,7 +56545,7 @@
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.ablehnen (src/modules/kraftstoff/repository.js:2521)",
-   "tor": "kraftstoffRepository.einreichen",
+   "tor": "kraftstoffRepository.ablehnen",
    "eingabe": {
     "anfrageId": "{anfrageId}",
     "grund": "LAUF 4, essai : la demande n'est pas fondée sur une Schicht",
@@ -56607,7 +56607,7 @@
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.belegverlustZuruecknehmen (src/modules/kraftstoff/repository.js:2582)",
-   "tor": "kraftstoffRepository.belegverlustErfassen",
+   "tor": "kraftstoffRepository.belegverlustZuruecknehmen",
    "eingabe": {
     "verlustId": "{verlustId}",
     "grund": "LAUF 4, essai : perte reconnue sur la mauvaise transaction",
@@ -56673,7 +56673,7 @@
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.freigabeKorrigieren (src/modules/kraftstoff/repository.js:2576)",
-   "tor": "kraftstoffRepository.annehmen",
+   "tor": "kraftstoffRepository.freigabeKorrigieren",
    "eingabe": {
     "anfrageId": "{anfrageId}",
     "betragNeu": 250,
@@ -56743,7 +56743,7 @@
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.tuevAbweisen (src/modules/kraftstoff/repository.js:2389)",
-   "tor": "kraftstoffRepository.einreichen",
+   "tor": "kraftstoffRepository.tuevAbweisen",
    "eingabe": {
     "fahrzeugId": "vt2609-fz-04",
     "name": "Piotr Zieliński",
@@ -56800,7 +56800,7 @@
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#lnDossierRepository.phaseZuruecknehmen (src/modules/ln/dossierRepository.js:164)",
-   "tor": "lnDossierRepository.phaseSetzen",
+   "tor": "lnDossierRepository.phaseZuruecknehmen",
    "eingabe": {
     "key": "23.11-29.11.26|1|3",
     "akteur": "Carla Ihde",
@@ -56865,7 +56865,7 @@
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.personalakteTrennen (src/modules/verwaltung/repository.js:3161)",
-   "tor": "verwaltungRepository.dokumentSpeichern",
+   "tor": "verwaltungRepository.personalakteTrennen",
    "eingabe": {},
    "erwartet": {
     "ergebnis": "ok"
@@ -56917,7 +56917,7 @@
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.psaArtikelLoeschen (src/modules/verwaltung/repository.js:3240)",
-   "tor": "verwaltungRepository.psaArtikelSpeichern",
+   "tor": "verwaltungRepository.psaArtikelLoeschen",
    "eingabe": {
     "id": "vt2609-psa-art-weste",
     "grund": "LAUF 4, essai : Artikel doppelt angelegt",
@@ -56984,7 +56984,7 @@
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.psaBestellungLoeschen (src/modules/verwaltung/repository.js:3254)",
-   "tor": "verwaltungRepository.psaBestellungSpeichern",
+   "tor": "verwaltungRepository.psaBestellungLoeschen",
    "eingabe": {
     "id": "vt2609-psa-best-01",
     "grund": "LAUF 4, essai : Bestellung irrtümlich erfasst",
@@ -57051,7 +57051,7 @@
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.psaLieferungStornieren (src/modules/verwaltung/repository.js:3257)",
-   "tor": "verwaltungRepository.psaBestellungLiefern",
+   "tor": "verwaltungRepository.psaLieferungStornieren",
    "eingabe": {
     "id": "vt2609-psa-best-01",
     "grund": "LAUF 4, essai : Lieferung nicht eingetroffen",
@@ -57119,7 +57119,7 @@
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.uebertragVerfallAufheben (src/modules/verwaltung/repository.js:3220)",
-   "tor": "verwaltungRepository.uebertragVerfallBuchen",
+   "tor": "verwaltungRepository.uebertragVerfallAufheben",
    "eingabe": {
     "jahr": 2026,
     "grund": "LAUF 4, essai : Verfall auf das falsche Jahr gebucht",
@@ -57184,7 +57184,7 @@
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.anfrageWiederOeffnen (src/modules/kraftstoff/repository.js:2575)",
-   "tor": "kraftstoffRepository.ablehnen",
+   "tor": "kraftstoffRepository.anfrageWiederOeffnen",
    "eingabe": {
     "anfrageId": "{anfrageId}",
     "grund": "LAUF 4, essai : la demande est fondée après relecture",
@@ -57253,7 +57253,7 @@
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.psaArtikelWiederherstellen (src/modules/verwaltung/repository.js:3241)",
-   "tor": "verwaltungRepository.psaArtikelLoeschen",
+   "tor": "verwaltungRepository.psaArtikelWiederherstellen",
    "eingabe": {
     "id": "vt2609-psa-art-weste",
     "grund": "LAUF 4, essai : Artikel wird gebraucht",
@@ -57321,7 +57321,7 @@
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.psaBestellungWiederherstellen (src/modules/verwaltung/repository.js:3255)",
-   "tor": "verwaltungRepository.psaBestellungLoeschen",
+   "tor": "verwaltungRepository.psaBestellungWiederherstellen",
    "eingabe": {
     "id": "vt2609-psa-best-01",
     "grund": "LAUF 4, essai : Bestellung wird doch gebraucht",

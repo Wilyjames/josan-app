@@ -20260,7 +20260,7 @@
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#lnManagementRepository.tankbelegDateiLoeschen (src/modules/ln/managementRepository.js:910)",
-   "tor": "kraftstoffRepository.belegEinreichen",
+   "tor": "lnManagementRepository.tankbelegDateiLoeschen",
    "eingabe": {
     "belegId": "tankbeleg-anfrage-nr-6",
     "dateiId": "datei-tankbeleg-anfrage-nr-6",
@@ -20325,7 +20325,7 @@
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#funktionenRepository.funktionenZuruecknehmen (src/modules/verwaltung/funktionenRepository.js:164)",
-   "tor": "funktionenRepository.funktionenBestaetigen",
+   "tor": "funktionenRepository.funktionenZuruecknehmen",
    "eingabe": {
     "maId": "m03",
     "codes": [
@@ -20384,7 +20384,7 @@
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.schulungLoeschen (src/modules/verwaltung/repository.js:3195)",
-   "tor": "verwaltungRepository.schulungSpeichern",
+   "tor": "verwaltungRepository.schulungLoeschen",
    "eingabe": {
     "id": "vt2609-up-m02-2026-12-01",
     "grund": "LAUF 4, essai : Schulung doppelt angelegt",
@@ -20451,7 +20451,7 @@
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.urlaubVorlageEntfernen (src/modules/verwaltung/repository.js:3217)",
-   "tor": "verwaltungRepository.urlaubVorlageSetzen",
+   "tor": "verwaltungRepository.urlaubVorlageEntfernen",
    "eingabe": {
     "grund": "LAUF 4, essai : falsche Vorlage hochgeladen",
     "akteur": "Petra Sommer",
@@ -20510,7 +20510,7 @@
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.schulungWiederherstellen (src/modules/verwaltung/repository.js:3197)",
-   "tor": "verwaltungRepository.schulungLoeschen",
+   "tor": "verwaltungRepository.schulungWiederherstellen",
    "eingabe": {
     "id": "vt2609-up-m02-2026-12-01",
     "grund": "LAUF 4, essai : Schulung wird doch gebraucht",
