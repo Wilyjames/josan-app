@@ -109,8 +109,8 @@ describe("LAUF 4 · K9 · les noms d'écran du Drehbuch", () => {
     // MESURÉ le 12.10 (soir, tête 04c24e2f4+, 513e porte fondue avec ses essais
     // du registre, 135 citations recalibrées) : 14 550 noms. ok et refus
     // suivent la même mesure, le garde-fou reste ok + refus = tout.
-    expect(namen.length).toBe(14550);
-    expect(ok).toBe(13829);
+    expect(namen.length).toBe(14581);
+    expect(ok).toBe(13860);
     expect(refus).toBe(721);
     expect(ok + refus).toBe(namen.length);
     // Et les 724 se répartissent sur CINQ raisons seulement, toutes nommées :
@@ -141,6 +141,7 @@ describe("LAUF 4 · K9 · les noms d'écran du Drehbuch", () => {
     // recalibrées) : 715 causes d'écran, toutes nommées (728 l'après-midi,
     // 4 334 avant l'échelle des noms).
     const r = pruefeFenster();
+    expect(r.tage).toHaveLength(28);                 // les 21 jours ET les sept jours d'hiver
     const nomme = /SECTION du menu|DÉBUT du titre|titre de \d+ vues|onglet du Mitarbeiter, et le lecteur|ni un id de vue, ni un titre de vue|n'est pas un id de vue de l'app \(l'inventaire|qui n'est ni une vue ni un onglet/;
     const vague = /écran illisible|écran non nommé|onglet du Mitarbeiter sans adresse/;
     let gezaehlt = 0;
@@ -151,7 +152,7 @@ describe("LAUF 4 · K9 · les noms d'écran du Drehbuch", () => {
     expect(gezaehlt).toBe(715);
     // et les comptes de gestes n'ont pas bougé d'un pouce : l'échelle enrichit
     // le diagnostic, elle n'a jamais empêché le joueur d'arriver quelque part.
-    expect(r.spielbar).toBe(2246); // 12.10 soir : la 513e porte et les recalibrages rendent 524 gestes de plus au joueur
-    expect(r.nurTrocken).toBe(101); // 12.10 soir : les 101 à blanc de joubar, le même compte
+    expect(r.spielbar).toBe(2684); // 13.10 : le train K10+K13+F2+K12+K4 (ancres de la 2e passe)
+    expect(r.nurTrocken).toBe(7); // 12.10 tard : les a-blanc tombent de 101 a 6, meme compte que joubar
   });
 });
