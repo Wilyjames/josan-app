@@ -2694,7 +2694,7 @@
    "herkunft": "K7 woche3",
    "modul": "kraftstoff",
    "tor": "kraftstoffRepository.einreichen",
-   "torOrt": "src/modules/kraftstoff/repository.js:2325",
+   "torOrt": "src/modules/kraftstoff/repository.js:2349",
    "eingabe": {
     "schicht": "Mo 14.12 · VT2609-B08 Heidelberg · 06:00-16:00 · 150 SA",
     "start": "Schwetzinger Str. 8, 68161 Mannheim",

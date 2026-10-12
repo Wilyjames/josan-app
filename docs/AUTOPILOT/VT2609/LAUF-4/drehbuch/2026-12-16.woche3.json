@@ -129,7 +129,7 @@
    "herkunft": "K7 woche3",
    "modul": "kraftstoff",
    "tor": "kraftstoffRepository.belegEinreichen",
-   "torOrt": "src/modules/kraftstoff/repository.js:2371",
+   "torOrt": "src/modules/kraftstoff/repository.js:2395",
    "eingabe": {
     "mitarbeiter": "Tobias Reim (M10)",
     "anfrage": "Kraftstoff-Anfrage du 14.12 pour B08, libérée le 14.12 à 07:00",
@@ -3128,7 +3128,7 @@
    "herkunft": "K7 woche3",
    "modul": "kraftstoff",
    "tor": "kraftstoffRepository.belegPruefen",
-   "torOrt": "src/modules/kraftstoff/repository.js:2510",
+   "torOrt": "src/modules/kraftstoff/repository.js:2534",
    "eingabe": {
     "beleg": "Tankbeleg M10, demande du 14.12 (B08)",
     "wahl": "Eingabe behalten",
