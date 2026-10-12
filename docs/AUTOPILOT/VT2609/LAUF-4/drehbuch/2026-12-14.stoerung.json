@@ -77,7 +77,14 @@
       "text": "Le Fuhrpark clôt la panne avant le départ de 05:00",
       "rezept": {
         "familie": "panne-erledigt",
-        "anker": [
+        "schirm": "fzereignis",
+        "schritte": [
+          {
+            "klick": "fuhrpark-panne-erledigt"
+          }
+        ],
+        "quelle": "fiche BE|fuhrpark|fuhrpark-panne-erledigt de src/diagnose/seiten-abdeckung.json ; ecran : la vue que le titre de la fiche nomme ; 3 fiches pour cette porte, choisie sur le titre « Ereignisse › ✓ Erledigt (Panne réparée) »",
+        "ankerVorschlag": [
           "fuhrpark-panne-erledigt"
         ]
       }
@@ -156,7 +163,14 @@
       "text": "La réparation devient une ligne de coût de 180 €",
       "rezept": {
         "familie": "kfzkosten-reparatur",
-        "anker": [
+        "schirm": "fzkosten",
+        "schritte": [
+          {
+            "klick": "fuhrpark-kfzkosten-erfassen"
+          }
+        ],
+        "quelle": "fiche BE|fuhrpark|fuhrpark-kfzkosten-erfassen de src/diagnose/seiten-abdeckung.json ; ecran : la vue que le titre de la fiche nomme",
+        "ankerVorschlag": [
           "fuhrpark-kfzkosten-erfassen"
         ]
       }
@@ -677,7 +691,14 @@
       "text": "Le Statistiker affecte la réparation à B08, le chantier qui a retenu le véhicule",
       "rezept": {
         "familie": "kosten-zuordnen",
-        "anker": [
+        "schirm": "statzuord",
+        "schritte": [
+          {
+            "klick": "statistiker-vorschlag-entscheiden"
+          }
+        ],
+        "quelle": "fiche BE|statistiker|statistiker-vorschlag-entscheiden de src/diagnose/seiten-abdeckung.json ; ecran : la vue que le titre de la fiche nomme ; 2 fiches pour cette porte, choisie sur le titre « Kosten-Zuordnung › un Vorschlag : annehmen / manuell zuordnen / ablehnen »",
+        "ankerVorschlag": [
           "statistiker-vorschlag-entscheiden"
         ]
       }
