@@ -3848,37 +3848,79 @@
     }
   },
   "monatsverriegelung": {
-    "_": "Ce que l'app FAIT aujourd'hui du verrou du mois sur le rattachement d'une facture (BEFUNDE du 12.10, classes A et C ; décision de Wilfrid : rien n'est resserré avant le test). Mesuré par les portes, sur un monde jetable.",
+    "_": "Ce que l'app FAIT aujourd'hui du verrou du mois (BEFUNDE du 12.10, classes A et C ; décision de Wilfrid : rien n'est resserré avant le test). Les six gestes du Drehbuch du 16.12, par leurs portes, sur un monde jetable, plus le témoin contraire.",
     "datum": "2026-12-16",
-    "dezemberSchliessen": {
+    "quelle": "docs/AUTOPILOT/VT2609/LAUF-4/drehbuch/2026-12-16.woche3.json",
+    "vorher": {
+      "2026-10": false,
+      "2026-11": true,
+      "2026-12": false
+    },
+    "bueroImGeschlossenenMonat": {
+      "maId": "m12",
+      "datum": "2026-11-30",
+      "ergebnis": "refusé",
+      "motif": "Büro-Monat 2026-11 ist geschlossen."
+    },
+    "oktoberOeffnenWieImDrehbuch": {
+      "monat": "2026-10",
+      "drehbuchErwartet": "accepté",
+      "ergebnis": "refusé",
+      "motif": "Monat ist nicht geschlossen"
+    },
+    "fehlenderSchritt": {
+      "porte": "abschlussRepository.schliessen",
+      "monat": "2026-10",
+      "regel": "à ajouter AVANT le geste 2 du 16.12 : on ne rouvre pas un mois qui n'est pas clos (src/modules/abschluss/repository.js:307). Octobre n'est clos par aucun geste du Drehbuch ni par le monde de l'oracle.",
       "ergebnis": "accepté",
       "motif": null
     },
-    "novemberOeffnen": {
+    "oktoberOeffnen": {
+      "monat": "2026-10",
       "ergebnis": "accepté",
       "motif": null
-    },
-    "monate": {
-      "2026-11": false,
-      "2026-12": true
     },
     "endetImGeschlossenenMonat": {
-      "von": "2026-11-26",
-      "bis": "2026-12-09",
+      "kasten": "30.11-06.12.26|1",
+      "zrVon": "2026-10-28",
+      "zrBis": "2026-11-30",
       "ergebnis": "accepté",
       "motif": null
     },
-    "beginntImGeschlossenenMonat": {
-      "von": "2026-12-10",
-      "bis": "2026-12-16",
-      "ergebnis": "refusé",
-      "motif": "Monat 2026-12 ist geschlossen — die Rechnungs-Zuordnung lässt sich nicht mehr ändern. Erst den Monatsabschluss öffnen."
+    "zeitraumImDepot": {
+      "bestaetigt": true,
+      "nr": "RE-VT2609-9005",
+      "betrag": 21000,
+      "von": "2026-10-28",
+      "bis": "2026-11-30"
+    },
+    "zuordnungAufheben": {
+      "ergebnis": "accepté",
+      "motif": null
+    },
+    "oktoberSchliessen": {
+      "monat": "2026-10",
+      "ergebnis": "accepté",
+      "motif": null
+    },
+    "nachher": {
+      "2026-10": true,
+      "2026-11": true,
+      "2026-12": false
     },
     "serverFunktion": {
       "datei": "supabase/migrations/20260717360000_ln_rechnung_zeitraum.sql",
       "zeile": "411",
+      "von": "2026-11-26",
+      "bis": "2026-12-09",
       "monatImText": 0,
       "zeilen": 591
+    },
+    "beginntImGeschlossenenMonat": {
+      "zrVon": "2026-11-02",
+      "zrBis": "2026-11-20",
+      "ergebnis": "refusé",
+      "motif": "Monat 2026-11 ist geschlossen — die Rechnungs-Zuordnung lässt sich nicht mehr ändern. Erst den Monatsabschluss öffnen."
     }
   },
   "dokumentAblauf": {
@@ -4026,7 +4068,7 @@
       "schichten": 13,
       "bestaetigt": 13,
       "rechnung": "RE-VT2609-9003-S",
-      "kfz": "3223cc11-9c49-44ec-9dde-e9beaa7aae7a"
+      "kfz": "f497d3a3-f477-4a8c-b2db-7f5dd3747037"
     },
     "lohnBaustelle": {
       "B05": 10200,

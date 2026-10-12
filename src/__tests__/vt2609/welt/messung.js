@@ -7,7 +7,7 @@
 // ============================================================
 import { sGet } from "../../../lib/storage.js";
 import { allEinsaetze } from "../../../lib/woche.js";
-import { dayDate } from "../../../lib/dates.js";
+import { dayDate, weekTagFor } from "../../../lib/dates.js";
 import { normFin, buildGeld } from "../../../lib/geld.js";
 import { planungRepository } from "../../../data/repositories/planung.js";
 import { berechneLohnMonat, mitAbzuegen, abzuegeJeMitarbeiter } from "../../../modules/lohn/logic.js";
@@ -17,6 +17,7 @@ import { kraftstoffRepository } from "../../../modules/kraftstoff/repository.js"
 import { sonstigeAntraegeRepository } from "../../../modules/antraege/repository.js";
 import { verwaltungRepository } from "../../../modules/verwaltung/repository.js";
 import { statistikRepository } from "../../../modules/statistik/repository.js";
+import { kaestenDerWoche } from "../../../modules/ln/management.js";
 import { baustellenBasis, rentabilitaetJeBaustelle } from "../../../modules/statistik/logic.js";
 import { abgeleiteteKosten } from "../../../modules/statistik/sammler.js";
 import { kostenAusFuhrpark } from "../../../modules/statistik/hooks.js";
@@ -402,33 +403,99 @@ export async function winterTageMessen(W) {
 /** Le verrou du mois sur le rattachement d'une facture, MESURÉ : les trois gestes du 16.12 (sol :
  *  woche3.monatsverriegelung) joués par leurs portes, et la lecture de la fonction serveur. Ce
  *  lecteur ÉCRIT dans MEM (il clôt, rouvre et rattache) : il se joue sur un monde jetable. */
+/** 12.10.2026 · LAUF 4 — LE VERROU DU MOIS, JOUÉ COMME LE DREHBUCH LE JOUE (16.12).
+ *  Les six gestes sont ceux de `drehbuch/2026-12-16.woche3.json`, dans son ordre, et chacun passe
+ *  par la porte que son geste nomme. Le septième est le témoin contraire : la MÊME porte que le
+ *  geste 3, avec un DÉBUT dans le mois clos. Ce monde ÉCRIT (il rouvre, rattache, retire, reclôt) :
+ *  l'appelant lui donne un monde jetable et le rebâtit après. */
 export async function verriegelungMessen() {
   const v = DATENSATZ.woche3.monatsverriegelung;
-  const [dez, nov] = [v.schritte[0].monat, v.schritte[1].monat];
+  const [g1, g2, g3, g4, g5, g6] = v.schritte;
   const essai = async (fn) => { try { await fn(); return { ergebnis: "accepté", motif: null }; }
     catch (e) { return { ergebnis: "refusé", motif: String((e && e.message) || e) }; } };
-  const out = { _: "Ce que l'app FAIT aujourd'hui du verrou du mois sur le rattachement d'une facture (BEFUNDE du 12.10, classes A et C ; décision de Wilfrid : rien n'est resserré avant le test). Mesuré par les portes, sur un monde jetable.", datum: v.datum };
-  out.dezemberSchliessen = await essai(() => alsAkteur(AKTEURE.lohn, () =>
-    abschlussRepository.schliessen({ monat: dez, akteur: AKTEURE.lohn.name, rolle: "lohn" })));
-  out.novemberOeffnen = await essai(() => alsAkteur(AKTEURE.master, () =>
-    abschlussRepository.oeffnen({ monat: nov, grund: "Korrektur nach dem Abschluss (Kette T8)", akteur: AKTEURE.master.name, rolle: "master" })));
-  out.monate = { [nov]: await abschlussRepository.istGeschlossen(nov), [dez]: await abschlussRepository.istGeschlossen(dez) };
-  const r = DATENSATZ.rechnungen[0];
-  const z = v.schritte[2];
-  out.endetImGeschlossenenMonat = { von: z.von, bis: z.bis,
-    ...(await essai(() => alsAkteur(AKTEURE.lnb, () => rechnungRepository.zeitraumZuordnen({
-      keys: ["vt2609-verriegelung-probe"], nr: r.nr, betrag: r.betrag, von: z.von, bis: z.bis,
-      akteur: AKTEURE.lnb.name, baustellen: [baustelleName(r.baustelle)] })))) };
-  // Témoin contraire : la même porte, avec un DÉBUT dans le mois clos, refuse et dit son motif.
-  out.beginntImGeschlossenenMonat = { von: `${dez}-10`, bis: `${dez}-16`,
-    ...(await essai(() => alsAkteur(AKTEURE.lnb, () => rechnungRepository.zeitraumZuordnen({
-      keys: ["vt2609-verriegelung-probe-2"], nr: r.nr, betrag: r.betrag, von: `${dez}-10`, bis: `${dez}-16`,
-      akteur: AKTEURE.lnb.name, baustellen: [baustelleName(r.baustelle)] })))) };
-  // La classe C se LIT dans le fichier de la migration : le mot « monat » n'y paraît pas.
+  const out = { _: "Ce que l'app FAIT aujourd'hui du verrou du mois (BEFUNDE du 12.10, classes A et C ; décision de Wilfrid : rien n'est resserré avant le test). Les six gestes du Drehbuch du 16.12, par leurs portes, sur un monde jetable, plus le témoin contraire.", datum: v.datum, quelle: v.quelle };
+
+  // L'état des verrous AVANT : lu, jamais supposé. Novembre est clos depuis le 03.12.
+  out.vorher = {};
+  for (const m of ["2026-10", ...MONATE]) out.vorher[m] = await abschlussRepository.istGeschlossen(m);
+
+  // ① Le Bürotag rattrapé au 30.11, dans novembre clos : le verrou du Büro refuse, et dit son mois.
+  out.bueroImGeschlossenenMonat = { maId: g1.maId, datum: g1.datum,
+    ...(await essai(() => alsAkteur(AKTEURE.lohn, () => bueroRepository.eintragen({
+      maId: g1.maId, datum: g1.datum, von: g1.von, bis: g1.bis,
+      notiz: "Bürotag nachgetragen", akteur: AKTEURE.lohn.name })))) };
+
+  // ② Le master rouvre octobre, motif écrit. MESURÉ D'ABORD TEL QUE LE DREHBUCH L'ÉCRIT : il
+  //   attend « ok », et l'app REFUSE, parce que rien dans la semaine ne clôt octobre et qu'on ne
+  //   rouvre pas un mois qui n'est pas clos (repository.js:307). C'est un manque du Drehbuch, pas
+  //   un défaut de l'app : l'oracle le dit, et dit le geste qui manque.
+  const oeffnen = () => alsAkteur(AKTEURE.master, () => abschlussRepository.oeffnen({
+    monat: g2.monat, grund: "Korrektur einer Rechnung aus dem Oktober, von der Buchhaltung angefordert",
+    akteur: AKTEURE.master.name, rolle: "master" }));
+  out.oktoberOeffnenWieImDrehbuch = { monat: g2.monat, drehbuchErwartet: g2.erwartet, ...(await essai(oeffnen)) };
+  out.fehlenderSchritt = { porte: "abschlussRepository.schliessen", monat: g2.monat,
+    regel: "à ajouter AVANT le geste 2 du 16.12 : on ne rouvre pas un mois qui n'est pas clos (src/modules/abschluss/repository.js:307). Octobre n'est clos par aucun geste du Drehbuch ni par le monde de l'oracle.",
+    ...(await essai(() => alsAkteur(AKTEURE.master, () => abschlussRepository.schliessen({
+      monat: g2.monat, notiz: "Oktober geschlossen (geste manquant du Drehbuch)",
+      akteur: AKTEURE.master.name, rolle: "master" })))) };
+  // Le geste 2 rejoué sur l'état qu'il présuppose : là, il passe.
+  out.oktoberOeffnen = { monat: g2.monat, ...(await essai(oeffnen)) };
+
+  // ③ LE CONSTAT A : la facture de B05 dont le Leistungszeitraum COMMENCE dans octobre rouvert et
+  //   FINIT dans novembre CLOS. `bestaetigen` ne donne que zrVon au verrou : la période passe.
+  const kasten = await kastenSchluessel(g3);
+  out.endetImGeschlossenenMonat = { kasten, zrVon: g3.zrVon, zrBis: g3.zrBis,
+    ...(await essai(() => alsAkteur(AKTEURE.lnb, () => rechnungRepository.bestaetigen({
+      key: kasten, nr: g3.nr, betrag: g3.betrag, akteur: AKTEURE.lnb.name, manuell: true,
+      baustelle: baustelleName(g3.baustelle), zrVon: g3.zrVon, zrBis: g3.zrBis })))) };
+  out.zeitraumImDepot = await zeitraumGelesen(kasten);
+
+  // ④ Le constat pris, le rattachement est retiré par son Rückweg.
+  out.zuordnungAufheben = { ...(await essai(() => alsAkteur(AKTEURE.lnb, () => rechnungRepository.aufheben({
+    key: kasten, akteur: AKTEURE.lnb.name, baustelle: baustelleName(g4.baustelle),
+    grund: "Befund A aufgenommen, Zuordnung zurueckgenommen : der Leistungszeitraum endete im geschlossenen November" })))) };
+
+  // ⑤ Octobre est reclos.
+  out.oktoberSchliessen = { monat: g5.monat,
+    ...(await essai(() => alsAkteur(AKTEURE.master, () => abschlussRepository.schliessen({
+      monat: g5.monat, notiz: "Korrektur erledigt, Oktober wieder geschlossen",
+      akteur: AKTEURE.master.name, rolle: "master" })))) };
+  out.nachher = {};
+  for (const m of ["2026-10", ...MONATE]) out.nachher[m] = await abschlussRepository.istGeschlossen(m);
+
+  // ⑥ LE CONSTAT C : la même période, par le chemin des TABLES. La fonction serveur se LIT dans le
+  //   fichier de la migration — le mot « monat » n'y paraît pas, donc elle n'a aucun verrou de mois.
   const sql = readFileSync(new URL(`../../../../${v.klasseC.datei}`, import.meta.url), "utf8");
-  out.serverFunktion = { datei: v.klasseC.datei, zeile: v.klasseC.zeile,
+  out.serverFunktion = { datei: v.klasseC.datei, zeile: v.klasseC.zeile, von: g6.von, bis: g6.bis,
     monatImText: (sql.match(/monat/gi) || []).length, zeilen: sql.split("\n").length };
+
+  // ⑦ LE TÉMOIN CONTRAIRE (le mien, pas un geste du Drehbuch) : la même porte, un DÉBUT dans le
+  //   mois clos. Elle refuse et dit son motif : la règle est bien lue sur zrVon seul.
+  out.beginntImGeschlossenenMonat = { zrVon: v.temoin.zrVon, zrBis: v.temoin.zrBis,
+    ...(await essai(() => alsAkteur(AKTEURE.lnb, () => rechnungRepository.bestaetigen({
+      key: `${kasten}|probe`, nr: g3.nr, betrag: g3.betrag, akteur: AKTEURE.lnb.name, manuell: true,
+      baustelle: baustelleName(g3.baustelle), zrVon: v.temoin.zrVon, zrBis: v.temoin.zrBis })))) };
   return out;
+}
+
+/** Le Kasten de la Baustelle nommée, dans la semaine nommée : lu dans la planification par la
+ *  fonction de l'écran (`kaestenDerWoche`), jamais fabriqué à la main. Sa clé est celle que le
+ *  contrôle unique de la facture pose (`${week.tag}|${bi}`). */
+async function kastenSchluessel(g) {
+  const [a, m, j] = g.woche.split("-").map(Number);
+  const w = await planungRepository.readWeek(weekTagFor(new Date(a, m - 1, j)));
+  const name = baustelleName(g.baustelle);
+  const k = kaestenDerWoche(w || {}).find((x) => String(x.title || "").includes(name));
+  if (!k) throw new Error(`verriegelung: aucun Kasten de ${name} dans la semaine ${g.woche}`);
+  return k.key;
+}
+
+/** Ce que le dépôt GARDE du Leistungszeitraum : la preuve que le geste 3 a bien écrit. */
+async function zeitraumGelesen(key) {
+  const z = (await rechnungRepository.list()) || {};
+  const r = z[key] || null;
+  return r ? { bestaetigt: !!r.bestaetigt, nr: r.nr, betrag: r.betrag, von: r.zr_von || null, bis: r.zr_bis || null }
+    : { bestaetigt: false, nr: null, betrag: null, von: null, bis: null };
 }
 
 /** 12.10.2026 · LAUF 4 — LES AVIS « dokument_ablauf » DE LA FENÊTRE, MESURÉS PAR LA PORTE.

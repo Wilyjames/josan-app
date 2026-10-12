@@ -551,15 +551,28 @@ describe.skipIf(MODUS !== "orakel")("dérivation · orakel.json", () => {
     // et `schliessen` d'un mois déjà clos refuse. Sans ce monde neuf, la mesure dirait « refusé ».
     await mondeMitLohn(DATENSATZ.periode.bis);
     o.monatsverriegelung = await verriegelungMessen();
-    expect(o.monatsverriegelung.dezemberSchliessen.ergebnis, "décembre est le mois courant au 16.12").toBe("accepté");
-    expect(o.monatsverriegelung.novemberOeffnen.ergebnis, "le master rouvre novembre avec son motif").toBe("accepté");
-    expect(o.monatsverriegelung.monate, "novembre ouvert, décembre clos").toEqual({ "2026-11": false, "2026-12": true });
-    expect(o.monatsverriegelung.endetImGeschlossenenMonat.ergebnis,
-      "classe A : le verrou ne juge que le DÉBUT de la période (rechnungRepository.js:140)").toBe("accepté");
-    expect(o.monatsverriegelung.beginntImGeschlossenenMonat.ergebnis, "témoin contraire : un début dans le mois clos refuse").toBe("refusé");
-    expect(o.monatsverriegelung.beginntImGeschlossenenMonat.motif).toMatch(/geschlossen/);
-    expect(o.monatsverriegelung.serverFunktion.monatImText,
-      "classe C : la fonction serveur du rattachement n'a aucun verrou de mois").toBe(0);
+    const mv = o.monatsverriegelung;
+    expect(mv.vorher, "au 16.12 novembre est clos depuis le 03.12, décembre est courant, octobre n'a jamais été clos dans ce monde")
+      .toEqual({ "2026-10": false, "2026-11": true, "2026-12": false });
+    expect(mv.bueroImGeschlossenenMonat.ergebnis, "① le verrou du Büro refuse un Bürotag rattrapé dans novembre clos").toBe("refusé");
+    expect(mv.bueroImGeschlossenenMonat.motif, "et il nomme son mois").toMatch(/2026-11/);
+    expect(mv.oktoberOeffnenWieImDrehbuch.ergebnis,
+      "② tel que le Drehbuch l'écrit le geste REFUSE : rien ne clôt octobre, et on ne rouvre pas un mois ouvert").toBe("refusé");
+    expect(mv.oktoberOeffnenWieImDrehbuch.motif).toMatch(/nicht geschlossen/);
+    expect(mv.fehlenderSchritt.ergebnis, "le geste qui manque au Drehbuch : clore octobre d'abord").toBe("accepté");
+    expect(mv.oktoberOeffnen.ergebnis, "② rejoué sur l'état qu'il présuppose, le master rouvre octobre avec son motif").toBe("accepté");
+    expect(mv.endetImGeschlossenenMonat.ergebnis,
+      "③ classe A : le verrou ne juge que le DÉBUT de la période (rechnungRepository.js:104 et 140)").toBe("accepté");
+    expect(mv.zeitraumImDepot, "et le dépôt garde le Leistungszeitraum tel qu'il a été saisi")
+      .toEqual({ bestaetigt: true, nr: "RE-VT2609-9005", betrag: 21000, von: "2026-10-28", bis: "2026-11-30" });
+    expect(mv.zuordnungAufheben.ergebnis, "④ le Rückweg retire le rattachement").toBe("accepté");
+    expect(mv.oktoberSchliessen.ergebnis, "⑤ octobre est reclos").toBe("accepté");
+    expect(mv.nachher, "le jour laisse octobre et novembre clos, décembre ouvert")
+      .toEqual({ "2026-10": true, "2026-11": true, "2026-12": false });
+    expect(mv.serverFunktion.monatImText,
+      "⑥ classe C : la fonction serveur du rattachement n'a aucun verrou de mois").toBe(0);
+    expect(mv.beginntImGeschlossenenMonat.ergebnis, "⑦ témoin contraire : un DÉBUT dans le mois clos refuse").toBe("refusé");
+    expect(mv.beginntImGeschlossenenMonat.motif).toMatch(/geschlossen/);
 
     // 12.10.2026 · LAUF 4 — LES SEPT ÉCHÉANCES DES FICHES ÉTRANGÈRES (J0-WELT.json, mesurées au
     // staging). L'oracle attend leurs sept avis `dokument_ablauf` : sans eux, la phase F les lirait

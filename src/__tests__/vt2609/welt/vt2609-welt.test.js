@@ -550,13 +550,17 @@ describe("LAUF 4 · les sept jours d'hiver de K8 et le verrou du mois", () => {
     for (const t of Object.values(w.tage)) expect(t.feiertagImSol).toBe(false);
   });
 
-  it("le verrou du mois laisse PASSER une période qui finit dans un mois clos, et refuse celle qui y commence : ce que l'app fait aujourd'hui", async () => {
-    // Ce cas CLÔT, ROUVRE et RATTACHE : il joue sur le monde en place, puis le monde est rebâti.
+  it("les six gestes du verrou que le Drehbuch joue le 16.12 rendent ce que l'oracle dit, et le septième le prouve par le contraire", async () => {
+    // Ce cas CLÔT, ROUVRE, RATTACHE et RETIRE : il joue sur le monde en place, puis le monde est rebâti.
     const v = await verriegelungMessen();
     expect(v).toEqual(ORAKEL.monatsverriegelung);
+    // Les trois faits que la phase F doit savoir avant d'écrire le 16.12.
     expect(v.endetImGeschlossenenMonat.ergebnis, "classe A du 12.10, non corrigée avant le test (décision de Wilfrid)").toBe("accepté");
-    expect(v.beginntImGeschlossenenMonat.ergebnis).toBe("refusé");
+    expect(v.beginntImGeschlossenenMonat.ergebnis, "la même porte refuse un DÉBUT dans le mois clos : le verrou ne lit que zrVon").toBe("refusé");
     expect(v.serverFunktion.monatImText, "classe C : aucun verrou de mois dans la fonction serveur").toBe(0);
+    // Et le manque du Drehbuch : son geste 2 attend « ok » là où l'app refuse.
+    expect(v.oktoberOeffnenWieImDrehbuch.drehbuchErwartet).toBe("accepté");
+    expect(v.oktoberOeffnenWieImDrehbuch.ergebnis, "rien dans la semaine ne clôt octobre : la réouverture refuse").toBe("refusé");
     W = await mondeMitLohn(DATENSATZ.periode.bis);
   }, 300000);
 });

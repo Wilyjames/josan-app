@@ -427,15 +427,33 @@ const WOCHE3 = {
   // 12.10.2026 · LAUF 4 — LES DEUX CONSTATS DU VERROU DU MOIS, JOUÉS LE 16.12 (BEFUNDE.jsonl du
   // 12.10, classes A et C ; décision de Wilfrid : on ne resserre pas le verrou avant le test, parce
   // que cela changerait ce que l'app REFUSE sur de l'argent). L'oracle attend donc ce que l'app FAIT
-  // aujourd'hui : la période qui FINIT dans un mois clos PASSE. Le jour se joue en trois gestes qui
-  // existent tous : le Lohn clôt décembre (le mois courant, donc permis), le master rouvre novembre
-  // pour une correction après coup (chaîne T8), et le LNB rattache une facture du 26.11 au 09.12.
+  // aujourd'hui : la période qui FINIT dans un mois clos PASSE.
+  //
+  // Les six gestes ci-dessous ne sont pas inventés : ce sont CEUX QUE LE DREHBUCH JOUE, lus dans
+  // `LAUF-4/drehbuch/2026-12-16.woche3.json` et gardés dans son ordre. La première dérivation en
+  // avait imaginé trois autres (clore décembre, rouvrir novembre, rattacher du 26.11 au 09.12) :
+  // ils mesuraient la même règle, mais sur des gestes que personne ne joue à l'écran, donc l'oracle
+  // ne disait rien du jour que K7 écrit. Le septième ci-dessous (`temoin`) est le mien, et il le dit :
+  // c'est la preuve par le contraire, pas un geste du Drehbuch.
   monatsverriegelung: { spielt: true, datum: "2026-12-16",
+    quelle: "docs/AUTOPILOT/VT2609/LAUF-4/drehbuch/2026-12-16.woche3.json",
     schritte: [
-      { was: "le Lohn clôt décembre", porte: "abschlussRepository.schliessen", monat: "2026-12" },
-      { was: "le master rouvre novembre, motif écrit", porte: "abschlussRepository.oeffnen", monat: "2026-11" },
-      { was: "le LNB rattache une facture dont la période finit dans décembre, clos", porte: "rechnungRepository.zeitraumZuordnen", von: "2026-11-26", bis: "2026-12-09" },
+      { was: "le Bürotag de M12 rattrapé au 30.11, dans novembre clos", porte: "bueroRepository.eintragen",
+        maId: "m12", datum: "2026-11-30", von: "08:00", bis: "12:00", erwartet: "refusé" },
+      { was: "le master rouvre octobre pour une correction de facture demandée par la compta",
+        porte: "abschlussRepository.oeffnen", monat: "2026-10", erwartet: "accepté" },
+      { was: "le LNB confirme la facture de B05 dont le Leistungszeitraum FINIT dans novembre clos",
+        porte: "rechnungRepository.bestaetigen", baustelle: "B05", nr: "RE-VT2609-9005", betrag: 21000,
+        woche: "2026-11-30", zrVon: "2026-10-28", zrBis: "2026-11-30", erwartet: "accepté" },
+      { was: "le constat A pris, le rattachement est retiré", porte: "rechnungRepository.aufheben",
+        baustelle: "B05", erwartet: "accepté" },
+      { was: "octobre est reclos, la correction faite", porte: "abschlussRepository.schliessen",
+        monat: "2026-10", erwartet: "accepté" },
+      { was: "la MÊME période par le chemin des tables : la fonction serveur appelée avec la session du profil lnb, et non la porte du client",
+        porte: "rechnung_zeitraum_zuordnen", von: "2026-11-26", bis: "2026-12-09", erwartet: "accepté (aucun verrou de mois dans la fonction)" },
     ],
+    temoin: { was: "la même porte que le geste 3, avec un DÉBUT dans novembre clos",
+      porte: "rechnungRepository.bestaetigen", zrVon: "2026-11-02", zrBis: "2026-11-20", erwartet: "refusé" },
     erwartet: "accepté : le verrou ne juge que le DÉBUT de la période (rechnungRepository.js:104 et 140, rechnungMonatVerriegelt reçoit zrVon ou von, jamais bis)",
     klasseA: { datei: "src/modules/ln/rechnungRepository.js", zeilen: "104, 140" },
     klasseC: { datei: "supabase/migrations/20260717360000_ln_rechnung_zeitraum.sql", zeile: "411",
