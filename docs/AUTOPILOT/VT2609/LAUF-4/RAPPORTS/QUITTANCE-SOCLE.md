@@ -251,3 +251,28 @@ nommée en §9 (`seiten-abdeckung.json`, commit `a731b5f7b`) — c'est la seule 
 corrigée avant la suite du test. Le ⑪ de `n298` est un défaut d'environnement du clone, pas du
 socle. `w2` ne se reproduit pas hors suite. Les lots `lauf4` et `koordination` sont entièrement
 verts.
+
+## 11. Contrôle ciblé — tête `80bc1bc91` (lot m7)
+
+**Ce n'est pas une quittance complète** : quatre fichiers seulement, joués hors suite, build
+fait. Les trois quittances ci-dessus restent les mesures de référence, chacune sur sa tête.
+
+Tête : `80bc1bc91` (2026-10-12 02:34:08 +0200, « intègre le lot m7 (les invariants du soir) »).
+Lock toujours inchangé. `npm run build` : exit 0.
+
+| Fichier | Résultat | Lecture |
+| --- | --- | --- |
+| `src/__tests__/audit-schirm-rendu.test.js` | **2 rouges** | la régression de §9 **persiste** sur le lot m7, inchangée |
+| `src/__tests__/n298-registre-ausloeser.test.js` | **1 rouge** | environnement, inchangé |
+| `src/data/repositories/__tests__/w2-zwei-planer-eine-woche.test.js` | 16/16 **vert** | confirme §10 : rouge en suite seulement |
+| `src/__tests__/agenten-11-09-rezept-pruefungsschein-funktion.test.js` | **94/94 vert** | mesuré directement, pas déduit |
+
+`PLAN_TAG = "2026-12-21"` (l. 347 de
+`scripts/v10/schirm/proben/rz-vw-pruefungsschein-funktion.schirm.mjs`), et le banc l'importe
+(l. 45) au lieu de le recopier : un seul endroit porte la date. `8cdaa4392` est bien dans la
+tête. La tête est fusionnée dans cette branche pour l'alignement, ce qui ne change aucune
+mesure : les quittances se jouent sur des checkouts directs de `v2-socle`.
+
+**Le seul défaut de code qui reste ouvert est `audit-schirm-rendu`** (source en §9 :
+`seiten-abdeckung.json`, commit `a731b5f7b`). Il a survécu à l'intégration des onze lots, à la
+vague M et au lot m7.
