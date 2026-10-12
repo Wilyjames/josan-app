@@ -82,6 +82,13 @@ describe("R17 · rejeu FONCTIONNEL — le snooze réveille-t-il vraiment ?", () 
     // …et la lecture suivante se repose : `_setStatusErstmals` teste `!neu[k]`,
     // donc le `null` du snooze (falsy) est bien réécrit. Un futur passage à
     // `!(k in neu)` tuerait le snooze en silence : ce témoin l'attrape.
+    // `markGelesen` date par `new Date().toISOString()` (ms) : sous la charge
+    // de la suite complète, les deux appels peuvent tomber dans la même
+    // milliseconde (mesuré, 5/5 vert joué seul). Une pause réelle entre les
+    // deux REND la seconde lecture postérieure à la première par
+    // construction, sans rien recopier — la relecture redate toujours pour
+    // de vrai, seul l'écart de temps change.
+    await new Promise((r) => setTimeout(r, 2));
     await _kvBackend.markGelesen(WHO, "r17n-1");
     const relue = await holen("r17n-1");
     expect(relue.gelesen_am, "la relecture se date de nouveau").toBeTruthy();
