@@ -1603,6 +1603,10 @@ const kv = {
       // `schulungenKosten` ne savait rien imputer et rien innocenter. Vide =
       // coût général (le cas de la Gruppenschulung S23) ; nommé = ce chantier.
       baustelle: clean(s.baustelle) || null,
+      // n°469 (12.10.2026) : la DURÉE d'une journée de formation. Vide = la
+      // journée du contrat (ce que le Nachweis faisait déjà, en silence) ;
+      // saisie = ce que la formation dure, et la paie la suit.
+      stundenProTag: s.stundenProTag == null || String(s.stundenProTag).trim() === "" ? null : +s.stundenProTag,
       kosten: s.kosten == null || String(s.kosten) === "" ? 0 : +s.kosten,
       // n°72 : le statut de paiement se vérifie — offen tant que personne
       // n'a confirmé le règlement.

@@ -1323,7 +1323,7 @@ function SchulungenTab({ vw, mitarbeiter, toast, akteur, baustellen = [], rolle 
           {kommend} {tt("kommend")}</span>}
         <span className="grow" />
         {!form && <button className="btn-ghost sm no-print" style={{ margin: "0 12px" }}
-          onClick={() => setForm({ mitarbeiterId: "", thema: "", von: "", bis: "", kosten: "", baustelle: "", bezahlt: "offen", notiz: "" })}>＋ {tt("Schulung")}</button>}
+          onClick={() => setForm({ mitarbeiterId: "", thema: "", von: "", bis: "", stundenProTag: "", kosten: "", baustelle: "", bezahlt: "offen", notiz: "" })}>＋ {tt("Schulung")}</button>}
       </div>
       <div className="sec-b">
         {/* n°72 : une Schulung est une PÉRIODE von–bis (pas une Bescheinigung
@@ -1353,6 +1353,17 @@ function SchulungenTab({ vw, mitarbeiter, toast, akteur, baustellen = [], rolle 
                 <DatumFeld className="inp" value={form.von || form.datum || ""} onChange={(e) => setForm({ ...form, von: e.target.value })} /></label>
               <label className="lbl">{tt("Bis")}
                 <DatumFeld className="inp" value={form.bis || ""} onChange={(e) => setForm({ ...form, bis: e.target.value })} /></label>
+              {/* 12.10.2026 · n°469 — LES HEURES D'UNE JOURNÉE DE FORMATION.
+                  Une Schulung était une période sans durée : le Nachweis
+                  lisait un `stundenProTag` que rien n'écrivait, et payait
+                  donc huit heures par jour à toute formation, qu'elle dure
+                  une matinée ou la journée. Vide = la durée du contrat,
+                  comme avant ; saisi = ce que la formation dure vraiment. */}
+              <label className="lbl">{tt("Stunden/Tag")}
+                <input className="inp w-menge" type="number" step="0.5" min="0" max="24" inputMode="decimal"
+                  placeholder={tt("aus dem Vertrag")}
+                  value={form.stundenProTag ?? ""}
+                  onChange={(e) => setForm({ ...form, stundenProTag: e.target.value })} /></label>
               <label className="lbl">{tt("Kosten (€)")}
                 <input className="inp" type="number" step="0.01" min="0" inputMode="decimal" value={form.kosten} onChange={(e) => setForm({ ...form, kosten: e.target.value })} /></label>
               {/* S23 — QUI PAIE LA FORMATION. Vide = coût général (le cas de

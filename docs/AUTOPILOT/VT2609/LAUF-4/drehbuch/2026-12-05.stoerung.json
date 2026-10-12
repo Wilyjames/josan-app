@@ -210,7 +210,7 @@
       "herkunft": "K7 stoerung S10",
       "modul": "kraftstoff",
       "tor": "kraftstoffRepository.chatSenden",
-      "torOrt": "src/modules/kraftstoff/repository.js:2538",
+      "torOrt": "src/modules/kraftstoff/repository.js:2562",
       "eingabe": {
         "transaktion": "Anfrage nr 15 (M12, 300 €, freigegeben 04.12)",
         "text": "Bitte den Tankbeleg von gestern hochladen."
@@ -461,7 +461,7 @@
       "herkunft": "K7 stoerung S10",
       "modul": "kraftstoff",
       "tor": "kraftstoffRepository.chatSenden",
-      "torOrt": "src/modules/kraftstoff/repository.js:2538",
+      "torOrt": "src/modules/kraftstoff/repository.js:2562",
       "eingabe": {
         "transaktion": "Anfrage nr 15 (M12, 300 €, freigegeben 04.12)",
         "text": "Bitte den Tankbeleg von gestern hochladen."

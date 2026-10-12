@@ -76,7 +76,7 @@
       "herkunft": "K7 stoerung S09",
       "modul": "kraftstoff",
       "tor": "kraftstoffRepository.erinnern",
-      "torOrt": "src/modules/kraftstoff/repository.js:2537",
+      "torOrt": "src/modules/kraftstoff/repository.js:2561",
       "eingabe": {
         "anfrage": "nr 22",
         "mitarbeiter": "M07 Kamil Nowak",
@@ -156,7 +156,7 @@
       "herkunft": "K7 stoerung S09",
       "modul": "kraftstoff",
       "tor": "kraftstoffRepository.erinnern",
-      "torOrt": "src/modules/kraftstoff/repository.js:2537",
+      "torOrt": "src/modules/kraftstoff/repository.js:2561",
       "eingabe": {
         "anfrage": "nr 7",
         "mitarbeiter": "M06 Andrei Popescu",
