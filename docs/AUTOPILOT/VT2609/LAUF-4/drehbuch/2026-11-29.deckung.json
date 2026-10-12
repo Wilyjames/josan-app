@@ -716,6 +716,37 @@
    "text": "Materialwirtschaft ouvre l'écran « Wochenbilanz » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-11-29|k10-gf-nichtgetragen-cloches#deckung",
+   "tag": "2026-11-29",
+   "uhr": "2026-11-29T12:18",
+   "akteur": {
+    "profil": "gf",
+    "konto": "p-rolle-chefin"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#gf (directive transversale, non une tâche de métier)",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "gf",
+     "schirm": "lage",
+     "anker": "lage"
+    }
+   ],
+   "deckt": [
+    "lien:DREHBUCH-14-TAGE.json#2026-12-09/gf/0",
+    "ansicht:lage",
+    "kette:T10",
+    "kette:T5"
+   ],
+   "kontrollen": [],
+   "text": "Geschäftsführung relit sur sa Lage les faits qu'un maillon de chaîne (T10, T5) lui a adressés : chacun nomme son objet et s'ouvre sur lui."
+  },
+  {
    "id": "2026-11-29|k10-gf-assistent#deckung",
    "tag": "2026-11-29",
    "uhr": "2026-11-29T12:36",
