@@ -29,9 +29,8 @@
    "lesen": [
     {
      "profil": "unterkunft",
-     "schirm": "unterkunft",
-     "anker": "unterkunft-entscheidung.fall.rueckblick.speichern",
-     "ort": "Unterkunft › Entscheidung › Rückblick speichern"
+     "schirm": "Unterkunft › Entscheidung › Rückblick speichern",
+     "anker": "unterkunft-entscheidung.fall.rueckblick.speichern"
     }
    ],
    "kontrollen": [
@@ -60,14 +59,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "MISSING REASON (G0) de unterkunftEntscheidungRepository.rueckblickSetzen : le code G0 du Gate Sweep dit qu'aucun motif n'est dû ; la source exige pourtant un motif quand la réponse est « nicht wieder » : sans remarque, refus",
-   "rezept": {
-    "schirm": "unterkunft",
-    "anker": [
-     "unterkunft-entscheidung.fall.rueckblick.speichern"
-    ],
-    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:1254 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftEntscheidungRepository.rueckblickSetzen : ansicht « unterkunft », chemin « Unterkunft › Entscheidung › Rückblick speichern »"
-   }
+   "text": "MISSING REASON (G0) de unterkunftEntscheidungRepository.rueckblickSetzen : le code G0 du Gate Sweep dit qu'aucun motif n'est dû ; la source exige pourtant un motif quand la réponse est « nicht wieder » : sans remarque, refus"
   },
   {
    "id": "2026-12-07|unterkunft|passage|unterkunftEntscheidungRepository.rueckblickSetzen#kontrolle",
@@ -103,9 +95,8 @@
    "lesen": [
     {
      "profil": "unterkunft",
-     "schirm": "unterkunft",
-     "anker": "unterkunft-entscheidung.fall.rueckblick.speichern",
-     "ort": "Unterkunft › Entscheidung › Rückblick speichern"
+     "schirm": "Unterkunft › Entscheidung › Rückblick speichern",
+     "anker": "unterkunft-entscheidung.fall.rueckblick.speichern"
     },
     {
      "profil": "master",
@@ -191,13 +182,6 @@
     "spielbar": true
    },
    "text": "Rita Falk : le retour de fin de séjour sur une décision de logement (wieder oui ou non, remarque, coût réel) (unterkunftEntscheidungRepository.rueckblickSetzen), passage du geste",
-   "rezept": {
-    "schirm": "unterkunft",
-    "anker": [
-     "unterkunft-entscheidung.fall.rueckblick.speichern"
-    ],
-    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:1254 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftEntscheidungRepository.rueckblickSetzen : ansicht « unterkunft », chemin « Unterkunft › Entscheidung › Rückblick speichern »"
-   },
    "nach": [
     "2026-12-07|unterkunft|ohne-g0|unterkunftEntscheidungRepository.rueckblickSetzen#kontrolle"
    ]
@@ -228,9 +212,8 @@
    "lesen": [
     {
      "profil": "qm",
-     "schirm": "unterkunft",
-     "anker": "unterkunft-entscheidung.fall.rueckblick.speichern",
-     "ort": "Unterkunft › Entscheidung › Rückblick speichern"
+     "schirm": "Unterkunft › Entscheidung › Rückblick speichern",
+     "anker": "unterkunft-entscheidung.fall.rueckblick.speichern"
     }
    ],
    "kontrollen": [
@@ -261,13 +244,6 @@
     "spielbar": true
    },
    "text": "Qualitätsmanagement (sans le droit) tente unterkunftEntscheidungRepository.rueckblickSetzen : refus, l'action est visible et refusée",
-   "rezept": {
-    "schirm": "unterkunft",
-    "anker": [
-     "unterkunft-entscheidung.fall.rueckblick.speichern"
-    ],
-    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:1254 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftEntscheidungRepository.rueckblickSetzen : ansicht « unterkunft », chemin « Unterkunft › Entscheidung › Rückblick speichern »"
-   },
    "nach": [
     "2026-12-07|unterkunft|passage|unterkunftEntscheidungRepository.rueckblickSetzen#kontrolle"
    ]
@@ -310,15 +286,13 @@
    "lesen": [
     {
      "profil": "unterkunft",
-     "schirm": "unterkunft",
-     "anker": "unterkunft-entscheidung.fall.rueckblick.speichern",
-     "ort": "Unterkunft › Entscheidung › Rückblick speichern"
+     "schirm": "Unterkunft › Entscheidung › Rückblick speichern",
+     "anker": "unterkunft-entscheidung.fall.rueckblick.speichern"
     },
     {
      "profil": "gf",
-     "schirm": "unterkunft",
-     "anker": "unterkunft-entscheidung.fall.rueckblick.speichern",
-     "ort": "Unterkunft › Entscheidung › Rückblick speichern"
+     "schirm": "Unterkunft › Entscheidung › Rückblick speichern",
+     "anker": "unterkunft-entscheidung.fall.rueckblick.speichern"
     }
    ],
    "kontrollen": [
@@ -351,13 +325,6 @@
     "spielbar": true
    },
    "text": "Bettina Rau, second onglet ouvert avant le passage, écrit unterkunftEntscheidungRepository.rueckblickSetzen depuis sa lecture périmée : collision, reprise sur l'état frais",
-   "rezept": {
-    "schirm": "unterkunft",
-    "anker": [
-     "unterkunft-entscheidung.fall.rueckblick.speichern"
-    ],
-    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:1254 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftEntscheidungRepository.rueckblickSetzen : ansicht « unterkunft », chemin « Unterkunft › Entscheidung › Rückblick speichern »"
-   },
    "nach": [
     "2026-12-07|unterkunft|passage|unterkunftEntscheidungRepository.rueckblickSetzen#kontrolle"
    ]
@@ -387,9 +354,8 @@
    "lesen": [
     {
      "profil": "verwaltung",
-     "schirm": "stamm",
-     "anker": "verwaltung-stamm-mitarbeiter-entfernen",
-     "ort": "Stammdaten › × (Austritt)"
+     "schirm": "Stammdaten › × (Austritt)",
+     "anker": "verwaltung-stamm-mitarbeiter-entfernen"
     }
    ],
    "kontrollen": [
@@ -418,13 +384,6 @@
     "spielbar": true
    },
    "text": "Petra Sommer tente verwaltungRepository.mitarbeiterEntfernt sans motif : refus (la cascade de départ (Austritt) d'un Mitarbeiter : ses documents archivés, ses Nachweise, Freigaben et Anträge fermés, véhicule, lit et matériel rendus par les portes voisines)",
-   "rezept": {
-    "schirm": "stamm",
-    "ankerVorschlag": [
-     "verwaltung-stamm-mitarbeiter-entfernen"
-    ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.mitarbeiterEntfernt : ansicht « stamm », chemin « Stammdaten › × (Austritt) » ; ancre non trouvée dans le code : « verwaltung-stamm-mitarbeiter-entfernen » n'est pas une ancre du code (2049 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
-   },
    "funktion": [
     "BE|verwaltung|verwaltung-stamm-mitarbeiter-entfernen"
    ]
@@ -458,9 +417,8 @@
    "lesen": [
     {
      "profil": "verwaltung",
-     "schirm": "stamm",
-     "anker": "verwaltung-stamm-mitarbeiter-entfernen",
-     "ort": "Stammdaten › × (Austritt)"
+     "schirm": "Stammdaten › × (Austritt)",
+     "anker": "verwaltung-stamm-mitarbeiter-entfernen"
     },
     {
      "profil": "master",
@@ -556,13 +514,6 @@
     "spielbar": true
    },
    "text": "Petra Sommer : la cascade de départ (Austritt) d'un Mitarbeiter : ses documents archivés, ses Nachweise, Freigaben et Anträge fermés, véhicule, lit et matériel rendus par les portes voisines (verwaltungRepository.mitarbeiterEntfernt), passage du geste",
-   "rezept": {
-    "schirm": "stamm",
-    "ankerVorschlag": [
-     "verwaltung-stamm-mitarbeiter-entfernen"
-    ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.mitarbeiterEntfernt : ansicht « stamm », chemin « Stammdaten › × (Austritt) » ; ancre non trouvée dans le code : « verwaltung-stamm-mitarbeiter-entfernen » n'est pas une ancre du code (2049 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
-   },
    "funktion": [
     "BE|verwaltung|verwaltung-stamm-mitarbeiter-entfernen"
    ],
@@ -585,16 +536,7 @@
     "mitarbeiterId": "m15",
     "akteur": "Marco Lenz",
     "mitarbeiterName": "Burak Şahin",
-    "grund": "Austritt",
-    "basis": {
-     "art": "rest",
-     "tabelle": "app_state",
-     "methode": "PATCH",
-     "filter": {
-      "key": "eq.state:verwaltung"
-     },
-     "quelle": "src/modules/verwaltung/repository.js:1024"
-    }
+    "grund": "Austritt"
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -604,9 +546,8 @@
    "lesen": [
     {
      "profil": "teamleiter",
-     "schirm": "stamm",
-     "anker": "verwaltung-stamm-mitarbeiter-entfernen",
-     "ort": "Stammdaten › × (Austritt)"
+     "schirm": "Stammdaten › × (Austritt)",
+     "anker": "verwaltung-stamm-mitarbeiter-entfernen"
     }
    ],
    "kontrollen": [
@@ -637,13 +578,6 @@
     "spielbar": true
    },
    "text": "Marco Lenz (sans le droit) tente verwaltungRepository.mitarbeiterEntfernt : refus, l'action est visible et refusée",
-   "rezept": {
-    "schirm": "stamm",
-    "ankerVorschlag": [
-     "verwaltung-stamm-mitarbeiter-entfernen"
-    ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.mitarbeiterEntfernt : ansicht « stamm », chemin « Stammdaten › × (Austritt) » ; ancre non trouvée dans le code : « verwaltung-stamm-mitarbeiter-entfernen » n'est pas une ancre du code (2049 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
-   },
    "funktion": [
     "BE|verwaltung|verwaltung-stamm-mitarbeiter-entfernen"
    ],
@@ -688,15 +622,13 @@
    "lesen": [
     {
      "profil": "verwaltung",
-     "schirm": "stamm",
-     "anker": "verwaltung-stamm-mitarbeiter-entfernen",
-     "ort": "Stammdaten › × (Austritt)"
+     "schirm": "Stammdaten › × (Austritt)",
+     "anker": "verwaltung-stamm-mitarbeiter-entfernen"
     },
     {
      "profil": "gf",
-     "schirm": "stamm",
-     "anker": "verwaltung-stamm-mitarbeiter-entfernen",
-     "ort": "Stammdaten › × (Austritt)"
+     "schirm": "Stammdaten › × (Austritt)",
+     "anker": "verwaltung-stamm-mitarbeiter-entfernen"
     }
    ],
    "kontrollen": [
@@ -729,13 +661,6 @@
     "spielbar": true
    },
    "text": "Bettina Rau, second onglet ouvert avant le passage, écrit verwaltungRepository.mitarbeiterEntfernt depuis sa lecture périmée : collision, reprise sur l'état frais",
-   "rezept": {
-    "schirm": "stamm",
-    "ankerVorschlag": [
-     "verwaltung-stamm-mitarbeiter-entfernen"
-    ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.mitarbeiterEntfernt : ansicht « stamm », chemin « Stammdaten › × (Austritt) » ; ancre non trouvée dans le code : « verwaltung-stamm-mitarbeiter-entfernen » n'est pas une ancre du code (2049 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
-   },
    "funktion": [
     "BE|verwaltung|verwaltung-stamm-mitarbeiter-entfernen"
    ],
@@ -782,14 +707,7 @@
     "spielbar": false,
     "motif": "la Rechte-Matrix refuse de retirer ce droit (« Diese Profile behalten ihr Schreibrecht », src/lib/roles.js:1847, Q9)"
    },
-   "text": "Le Master retire le droit « Nichtkonformität abschließen » à Bettina Rau pendant que son écran est ouvert",
-   "rezept": {
-    "schirm": "stamm",
-    "ankerVorschlag": [
-     "master-schreibrecht-case"
-    ],
-    "quelle": "fiche BE|master|master-schreibrecht-case de src/diagnose/seiten-abdeckung.json : écran Stammdaten, case par rôle et domaine ; ancre non trouvée dans le code : « master-schreibrecht-case » n'est pas une ancre du code (2049 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
-   }
+   "text": "Le Master retire le droit « Nichtkonformität abschließen » à Bettina Rau pendant que son écran est ouvert"
   },
   {
    "id": "2026-12-07|gf|recht-entzogen|nichtkonformitaetenRepository.schliessen#kontrolle",
@@ -818,9 +736,8 @@
    "lesen": [
     {
      "profil": "gf",
-     "schirm": "abweichungen",
-     "anker": "nk.geste.schliessen",
-     "ort": "Abweichungen & Maßnahmen"
+     "schirm": "Abweichungen & Maßnahmen",
+     "anker": "nk.geste.schliessen"
     }
    ],
    "kontrollen": [
@@ -852,13 +769,6 @@
     "motif": "la Rechte-Matrix refuse de retirer ce droit (« Diese Profile behalten ihr Schreibrecht », src/lib/roles.js:1847, Q9)"
    },
    "text": "Bettina Rau, droit retiré dans la même session, tente nichtkonformitaetenRepository.schliessen : refus",
-   "rezept": {
-    "schirm": "abweichungen",
-    "ankerVorschlag": [
-     "nk.geste.schliessen"
-    ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.schliessen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen » ; ancre non trouvée dans le code : « nk.geste.schliessen » n'est pas une ancre du code (2049 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
-   },
    "nach": [
     "2026-12-07|master|rechte-entzug|nichtkonformitaet_abschluss|gf#kontrolle"
    ]
@@ -890,9 +800,8 @@
    "lesen": [
     {
      "profil": "gf",
-     "schirm": "abweichungen",
-     "anker": "nk.geste.wiedereroeffnen",
-     "ort": "Abweichungen & Maßnahmen"
+     "schirm": "Abweichungen & Maßnahmen",
+     "anker": "nk.geste.wiedereroeffnen"
     }
    ],
    "kontrollen": [
@@ -924,13 +833,6 @@
     "motif": "la Rechte-Matrix refuse de retirer ce droit (« Diese Profile behalten ihr Schreibrecht », src/lib/roles.js:1847, Q9)"
    },
    "text": "Bettina Rau, droit retiré dans la même session, tente nichtkonformitaetenRepository.wiedereroeffnen : refus",
-   "rezept": {
-    "schirm": "abweichungen",
-    "ankerVorschlag": [
-     "nk.geste.wiedereroeffnen"
-    ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.wiedereroeffnen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen » ; ancre non trouvée dans le code : « nk.geste.wiedereroeffnen » n'est pas une ancre du code (2049 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
-   },
    "nach": [
     "2026-12-07|master|rechte-entzug|nichtkonformitaet_abschluss|gf#kontrolle"
    ]
@@ -975,13 +877,6 @@
     "motif": "la Rechte-Matrix refuse de retirer ce droit (« Diese Profile behalten ihr Schreibrecht », src/lib/roles.js:1847, Q9)"
    },
    "text": "Le Master rend le droit « Nichtkonformität abschließen » à Bettina Rau",
-   "rezept": {
-    "schirm": "stamm",
-    "ankerVorschlag": [
-     "master-schreibrecht-case"
-    ],
-    "quelle": "fiche BE|master|master-schreibrecht-case de src/diagnose/seiten-abdeckung.json : écran Stammdaten, case par rôle et domaine ; ancre non trouvée dans le code : « master-schreibrecht-case » n'est pas une ancre du code (2049 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
-   },
    "nach": [
     "2026-12-07|gf|recht-entzogen|nichtkonformitaetenRepository.schliessen#kontrolle",
     "2026-12-07|gf|recht-entzogen|nichtkonformitaetenRepository.wiedereroeffnen#kontrolle"
@@ -1025,14 +920,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Le Master retire le droit « Unterkunft » à Rita Falk pendant que son écran est ouvert",
-   "rezept": {
-    "schirm": "stamm",
-    "ankerVorschlag": [
-     "master-schreibrecht-case"
-    ],
-    "quelle": "fiche BE|master|master-schreibrecht-case de src/diagnose/seiten-abdeckung.json : écran Stammdaten, case par rôle et domaine ; ancre non trouvée dans le code : « master-schreibrecht-case » n'est pas une ancre du code (2049 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
-   }
+   "text": "Le Master retire le droit « Unterkunft » à Rita Falk pendant que son écran est ouvert"
   },
   {
    "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftEntscheidungRegelnRepository.parameterSetzen#kontrolle",
@@ -1051,16 +939,7 @@
      "bestaetigtVon": "Rita Falk",
      "bestaetigtAm": "2026-11-30"
     },
-    "akteur": "Rita Falk",
-    "basis": {
-     "art": "rest",
-     "tabelle": "app_state",
-     "methode": "PATCH",
-     "filter": {
-      "key": "eq.state:unterkunft_entscheidung_regeln"
-     },
-     "quelle": "src/modules/unterkunft/repository.js:1973"
-    }
+    "akteur": "Rita Falk"
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -1070,9 +949,8 @@
    "lesen": [
     {
      "profil": "unterkunft",
-     "schirm": "unterkunft",
-     "anker": "unterkunft-entscheidung.parameter.bestaetigen",
-     "ort": "Unterkunft › Entscheidung › Parameter bearbeiten et bestätigen"
+     "schirm": "Unterkunft › Entscheidung › Parameter bearbeiten et bestätigen",
+     "anker": "unterkunft-entscheidung.parameter.bestaetigen"
     }
    ],
    "kontrollen": [
@@ -1103,13 +981,6 @@
     "spielbar": true
    },
    "text": "Rita Falk, droit retiré dans la même session, tente unterkunftEntscheidungRegelnRepository.parameterSetzen : refus",
-   "rezept": {
-    "schirm": "unterkunft",
-    "anker": [
-     "unterkunft-entscheidung.parameter.bestaetigen"
-    ],
-    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:567 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftEntscheidungRegelnRepository.parameterSetzen : ansicht « unterkunft », chemin « Unterkunft › Entscheidung › Parameter bearbeiten et bestätigen »"
-   },
    "nach": [
     "2026-12-07|master|rechte-entzug|unterkunft|unterkunft#kontrolle"
    ]
@@ -1152,9 +1023,8 @@
    "lesen": [
     {
      "profil": "unterkunft",
-     "schirm": "unterkunft",
-     "anker": "unterkunft-entscheidung.fall.festhalten",
-     "ort": "Unterkunft › Entscheidung › Entscheidung festhalten"
+     "schirm": "Unterkunft › Entscheidung › Entscheidung festhalten",
+     "anker": "unterkunft-entscheidung.fall.festhalten"
     }
    ],
    "kontrollen": [
@@ -1185,13 +1055,6 @@
     "spielbar": true
    },
    "text": "Rita Falk, droit retiré dans la même session, tente unterkunftEntscheidungRepository.entscheidungFesthalten : refus",
-   "rezept": {
-    "schirm": "unterkunft",
-    "anker": [
-     "unterkunft-entscheidung.fall.festhalten"
-    ],
-    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:1292 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftEntscheidungRepository.entscheidungFesthalten : ansicht « unterkunft », chemin « Unterkunft › Entscheidung › Entscheidung festhalten »"
-   },
    "funktion": [
     "U|unterkunft-entscheidung|ue-r2",
     "U|unterkunft-entscheidung|ue-r1"
@@ -1224,9 +1087,8 @@
    "lesen": [
     {
      "profil": "unterkunft",
-     "schirm": "unterkunft",
-     "anker": "unterkunft-entscheidung.fall.zuruecknehmen",
-     "ort": "Unterkunft › Entscheidung › Entscheidung zurücknehmen"
+     "schirm": "Unterkunft › Entscheidung › Entscheidung zurücknehmen",
+     "anker": "unterkunft-entscheidung.fall.zuruecknehmen"
     }
    ],
    "kontrollen": [
@@ -1257,13 +1119,6 @@
     "spielbar": true
    },
    "text": "Rita Falk, droit retiré dans la même session, tente unterkunftEntscheidungRepository.entscheidungZuruecknehmen : refus",
-   "rezept": {
-    "schirm": "unterkunft",
-    "anker": [
-     "unterkunft-entscheidung.fall.zuruecknehmen"
-    ],
-    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:1319 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftEntscheidungRepository.entscheidungZuruecknehmen : ansicht « unterkunft », chemin « Unterkunft › Entscheidung › Entscheidung zurücknehmen »"
-   },
    "funktion": [
     "U|unterkunft-entscheidung|ue-r2"
    ],
@@ -1295,9 +1150,8 @@
    "lesen": [
     {
      "profil": "unterkunft",
-     "schirm": "unterkunft",
-     "anker": "unterkunft",
-     "ort": "Unterkunft › Entscheidung › Kandidat entfernen"
+     "schirm": "Unterkunft › Entscheidung › Kandidat entfernen",
+     "anker": "unterkunft"
     }
    ],
    "kontrollen": [
@@ -1328,10 +1182,6 @@
     "spielbar": true
    },
    "text": "Rita Falk, droit retiré dans la même session, tente unterkunftEntscheidungRepository.kandidatEntfernen : refus",
-   "rezept": {
-    "schirm": "unterkunft",
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftEntscheidungRepository.kandidatEntfernen : ansicht « unterkunft », chemin « Unterkunft › Entscheidung › Kandidat entfernen »"
-   },
    "nach": [
     "2026-12-07|master|rechte-entzug|unterkunft|unterkunft#kontrolle"
    ]
@@ -1367,9 +1217,8 @@
    "lesen": [
     {
      "profil": "unterkunft",
-     "schirm": "unterkunft",
-     "anker": "unterkunft-entscheidung.kandidat-neu.anlegen",
-     "ort": "Unterkunft › Entscheidung › Kandidat hinzufügen"
+     "schirm": "Unterkunft › Entscheidung › Kandidat hinzufügen",
+     "anker": "unterkunft-entscheidung.kandidat-neu.anlegen"
     }
    ],
    "kontrollen": [
@@ -1400,13 +1249,6 @@
     "spielbar": true
    },
    "text": "Rita Falk, droit retiré dans la même session, tente unterkunftEntscheidungRepository.kandidatHinzufuegen : refus",
-   "rezept": {
-    "schirm": "unterkunft",
-    "anker": [
-     "unterkunft-entscheidung.kandidat-neu.anlegen"
-    ],
-    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:671 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftEntscheidungRepository.kandidatHinzufuegen : ansicht « unterkunft », chemin « Unterkunft › Entscheidung › Kandidat hinzufügen »"
-   },
    "nach": [
     "2026-12-07|master|rechte-entzug|unterkunft|unterkunft#kontrolle"
    ]
@@ -1437,9 +1279,8 @@
    "lesen": [
     {
      "profil": "unterkunft",
-     "schirm": "unterkunft",
-     "anker": "unterkunft-entscheidung.fall.rueckblick.speichern",
-     "ort": "Unterkunft › Entscheidung › Rückblick speichern"
+     "schirm": "Unterkunft › Entscheidung › Rückblick speichern",
+     "anker": "unterkunft-entscheidung.fall.rueckblick.speichern"
     }
    ],
    "kontrollen": [
@@ -1470,13 +1311,6 @@
     "spielbar": true
    },
    "text": "Rita Falk, droit retiré dans la même session, tente unterkunftEntscheidungRepository.rueckblickSetzen : refus",
-   "rezept": {
-    "schirm": "unterkunft",
-    "anker": [
-     "unterkunft-entscheidung.fall.rueckblick.speichern"
-    ],
-    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:1254 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftEntscheidungRepository.rueckblickSetzen : ansicht « unterkunft », chemin « Unterkunft › Entscheidung › Rückblick speichern »"
-   },
    "nach": [
     "2026-12-07|master|rechte-entzug|unterkunft|unterkunft#kontrolle"
    ]
@@ -1506,9 +1340,8 @@
    "lesen": [
     {
      "profil": "unterkunft",
-     "schirm": "unterkunft",
-     "anker": "unterkunft-entscheidung.fall.schritt.weiter",
-     "ort": "Unterkunft › Entscheidung › étape suivante / étape précédente"
+     "schirm": "Unterkunft › Entscheidung › étape suivante / étape précédente",
+     "anker": "unterkunft-entscheidung.fall.schritt.weiter"
     }
    ],
    "kontrollen": [
@@ -1539,13 +1372,6 @@
     "spielbar": true
    },
    "text": "Rita Falk, droit retiré dans la même session, tente unterkunftEntscheidungRepository.schrittSetzen : refus",
-   "rezept": {
-    "schirm": "unterkunft",
-    "anker": [
-     "unterkunft-entscheidung.fall.schritt.weiter"
-    ],
-    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:1297 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftEntscheidungRepository.schrittSetzen : ansicht « unterkunft », chemin « Unterkunft › Entscheidung › étape suivante / étape précédente »"
-   },
    "nach": [
     "2026-12-07|master|rechte-entzug|unterkunft|unterkunft#kontrolle"
    ]
@@ -1565,16 +1391,7 @@
     "patch": {
      "warnAuslastung": 0.75
     },
-    "akteur": "Rita Falk",
-    "basis": {
-     "art": "rest",
-     "tabelle": "app_state",
-     "methode": "PATCH",
-     "filter": {
-      "key": "eq.state:unterkunft_regeln"
-     },
-     "quelle": "src/modules/unterkunft/repository.js:1535"
-    }
+    "akteur": "Rita Falk"
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -1584,9 +1401,8 @@
    "lesen": [
     {
      "profil": "unterkunft",
-     "schirm": "unterkunft",
-     "anker": "unterkunft-regeln",
-     "ort": "Unterkunft › Verträge & Zahlungen › Regeln"
+     "schirm": "Unterkunft › Verträge & Zahlungen › Regeln",
+     "anker": "unterkunft-regeln"
     }
    ],
    "kontrollen": [
@@ -1617,13 +1433,6 @@
     "spielbar": true
    },
    "text": "Rita Falk, droit retiré dans la même session, tente unterkunftRegelnRepository.setzen : refus",
-   "rezept": {
-    "schirm": "unterkunft",
-    "ankerVorschlag": [
-     "unterkunft-regeln"
-    ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftRegelnRepository.setzen : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › Regeln » ; ancre non trouvée dans le code : « unterkunft-regeln » n'est pas une ancre du code (2049 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
-   },
    "funktion": [
     "BE|unterkunft|unterkunft-regeln"
    ],
@@ -1647,26 +1456,7 @@
     "patch": {
      "kostenMonat": 720
     },
-    "akteur": "Rita Falk",
-    "basis": {
-     "art": "rest",
-     "tabelle": "app_state",
-     "methode": "PATCH",
-     "filter": {
-      "key": "eq.state:unterkunft"
-     },
-     "quelle": "src/modules/unterkunft/repository.js:136",
-     "weitere": [
-      {
-       "clef": "state:unterkunft_zuordnungen",
-       "quelle": "src/modules/unterkunft/repository.js:1089"
-      },
-      {
-       "clef": "state:unterkunft_vertraege",
-       "quelle": "src/modules/unterkunft/repository.js:1235"
-      }
-     ]
-    }
+    "akteur": "Rita Falk"
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -1676,9 +1466,8 @@
    "lesen": [
     {
      "profil": "unterkunft",
-     "schirm": "unterkunft",
-     "anker": "unterkunft-aendern",
-     "ort": "Unterkunft › Unterkünfte › ✏️ Ändern"
+     "schirm": "Unterkunft › Unterkünfte › ✏️ Ändern",
+     "anker": "unterkunft-aendern"
     }
    ],
    "kontrollen": [
@@ -1709,13 +1498,6 @@
     "spielbar": true
    },
    "text": "Rita Falk, droit retiré dans la même session, tente unterkunftRepository.aendern : refus",
-   "rezept": {
-    "schirm": "unterkunft",
-    "ankerVorschlag": [
-     "unterkunft-aendern"
-    ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftRepository.aendern : ansicht « unterkunft », chemin « Unterkunft › Unterkünfte › ✏️ Ändern » ; ancre non trouvée dans le code : « unterkunft-aendern » n'est pas une ancre du code (2049 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
-   },
    "funktion": [
     "BE|unterkunft|unterkunft-aendern",
     "U|unterkunft-haeuser|uh-r3",
@@ -1750,26 +1532,7 @@
      "vertragsEnde": "2026-12-09",
      "kontakt": "Pension Fruchthalle"
     },
-    "akteur": "Rita Falk",
-    "basis": {
-     "art": "rest",
-     "tabelle": "app_state",
-     "methode": "PATCH",
-     "filter": {
-      "key": "eq.state:unterkunft"
-     },
-     "quelle": "src/modules/unterkunft/repository.js:122",
-     "weitere": [
-      {
-       "clef": "state:unterkunft_zuordnungen",
-       "quelle": "src/modules/unterkunft/repository.js:1064"
-      },
-      {
-       "clef": "state:unterkunft_vertraege",
-       "quelle": "src/modules/unterkunft/repository.js:1221"
-      }
-     ]
-    }
+    "akteur": "Rita Falk"
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -1779,9 +1542,8 @@
    "lesen": [
     {
      "profil": "unterkunft",
-     "schirm": "unterkunft",
-     "anker": "unterkunft-anlegen",
-     "ort": "Unterkunft › Unterkünfte"
+     "schirm": "Unterkunft › Unterkünfte",
+     "anker": "unterkunft-anlegen"
     }
    ],
    "kontrollen": [
@@ -1812,13 +1574,6 @@
     "spielbar": true
    },
    "text": "Rita Falk, droit retiré dans la même session, tente unterkunftRepository.anlegen : refus",
-   "rezept": {
-    "schirm": "unterkunft",
-    "ankerVorschlag": [
-     "unterkunft-anlegen"
-    ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftRepository.anlegen : ansicht « unterkunft », chemin « Unterkunft › Unterkünfte » ; ancre non trouvée dans le code : « unterkunft-anlegen » n'est pas une ancre du code (2049 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
-   },
    "funktion": [
     "BE|unterkunft|unterkunft-anlegen",
     "BE|verwaltung|verwaltung-unterkunft-vertrag",
@@ -1848,16 +1603,7 @@
      "bis": "2026-12-04",
      "bett": "B7"
     },
-    "akteur": "Rita Falk",
-    "basis": {
-     "art": "rest",
-     "tabelle": "app_state",
-     "methode": "PATCH",
-     "filter": {
-      "key": "eq.state:unterkunft"
-     },
-     "quelle": "src/modules/unterkunft/repository.js:276"
-    }
+    "akteur": "Rita Falk"
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -1867,9 +1613,8 @@
    "lesen": [
     {
      "profil": "unterkunft",
-     "schirm": "unterkunft",
-     "anker": "unterkunft-einquartieren",
-     "ort": "Unterkunft › Unterkünfte › + einquartieren"
+     "schirm": "Unterkunft › Unterkünfte › + einquartieren",
+     "anker": "unterkunft-einquartieren"
     }
    ],
    "kontrollen": [
@@ -1900,13 +1645,6 @@
     "spielbar": true
    },
    "text": "Rita Falk, droit retiré dans la même session, tente unterkunftRepository.belegen : refus",
-   "rezept": {
-    "schirm": "unterkunft",
-    "ankerVorschlag": [
-     "unterkunft-einquartieren"
-    ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftRepository.belegen : ansicht « unterkunft », chemin « Unterkunft › Unterkünfte › + einquartieren » ; ancre non trouvée dans le code : « unterkunft-einquartieren » n'est pas une ancre du code (2049 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
-   },
    "funktion": [
     "BE|unterkunft|unterkunft-einquartieren",
     "BE|einsatzleiter|einsatzleiter-uk-bett-zuweisen",
@@ -1934,16 +1672,7 @@
     "patch": {
      "bett": "M10"
     },
-    "akteur": "Rita Falk",
-    "basis": {
-     "art": "rest",
-     "tabelle": "app_state",
-     "methode": "PATCH",
-     "filter": {
-      "key": "eq.state:unterkunft"
-     },
-     "quelle": "src/modules/unterkunft/repository.js:369"
-    }
+    "akteur": "Rita Falk"
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -1953,9 +1682,8 @@
    "lesen": [
     {
      "profil": "unterkunft",
-     "schirm": "unterkunft",
-     "anker": "unterkunft-belegung-datum",
-     "ort": "Unterkunft › Unterkünfte › tableau des Belegungen, champs von/bis/lit"
+     "schirm": "Unterkunft › Unterkünfte › tableau des Belegungen, champs von/bis/lit",
+     "anker": "unterkunft-belegung-datum"
     }
    ],
    "kontrollen": [
@@ -1986,13 +1714,6 @@
     "spielbar": true
    },
    "text": "Rita Falk, droit retiré dans la même session, tente unterkunftRepository.belegungAendern : refus",
-   "rezept": {
-    "schirm": "unterkunft",
-    "ankerVorschlag": [
-     "unterkunft-belegung-datum"
-    ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftRepository.belegungAendern : ansicht « unterkunft », chemin « Unterkunft › Unterkünfte › tableau des Belegungen, champs von/bis/lit » ; ancre non trouvée dans le code : « unterkunft-belegung-datum » n'est pas une ancre du code (2049 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
-   },
    "funktion": [
     "BE|unterkunft|unterkunft-belegung-datum",
     "BE|verwaltung|verwaltung-unterkunft-vertrag"
@@ -2016,16 +1737,7 @@
     "id": "vt2609-uk-02",
     "belegungId": "<id de la Belegung de m11 close par freigeben>",
     "grund": "LAUF 4, essai : Auszug irrtümlich gesetzt",
-    "akteur": "Rita Falk",
-    "basis": {
-     "art": "rest",
-     "tabelle": "app_state",
-     "methode": "PATCH",
-     "filter": {
-      "key": "eq.state:unterkunft"
-     },
-     "quelle": "src/modules/unterkunft/repository.js:590"
-    }
+    "akteur": "Rita Falk"
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -2035,9 +1747,8 @@
    "lesen": [
     {
      "profil": "unterkunft",
-     "schirm": "unterkunft",
-     "anker": "unterkunft-auszug-zuruecknehmen",
-     "ort": "Unterkunft › Unterkünfte › ligne de la Belegung close, ↺"
+     "schirm": "Unterkunft › Unterkünfte › ligne de la Belegung close, ↺",
+     "anker": "unterkunft-auszug-zuruecknehmen"
     }
    ],
    "kontrollen": [
@@ -2068,13 +1779,6 @@
     "spielbar": true
    },
    "text": "Rita Falk, droit retiré dans la même session, tente unterkunftRepository.belegungWiederOeffnen : refus",
-   "rezept": {
-    "schirm": "unterkunft",
-    "ankerVorschlag": [
-     "unterkunft-auszug-zuruecknehmen"
-    ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftRepository.belegungWiederOeffnen : ansicht « unterkunft », chemin « Unterkunft › Unterkünfte › ligne de la Belegung close, ↺ » ; ancre non trouvée dans le code : « unterkunft-auszug-zuruecknehmen » n'est pas une ancre du code (2049 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
-   },
    "funktion": [
     "BE|unterkunft|unterkunft-auszug-zuruecknehmen"
    ],
@@ -2097,16 +1801,7 @@
     "id": "vt2609-uk-02",
     "belegungId": "<id de la Belegung de m11 dans vt2609-uk-02>",
     "bis": "2026-11-28",
-    "akteur": "Rita Falk",
-    "basis": {
-     "art": "rest",
-     "tabelle": "app_state",
-     "methode": "PATCH",
-     "filter": {
-      "key": "eq.state:unterkunft"
-     },
-     "quelle": "src/modules/unterkunft/repository.js:545"
-    }
+    "akteur": "Rita Falk"
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -2116,9 +1811,8 @@
    "lesen": [
     {
      "profil": "unterkunft",
-     "schirm": "unterkunft",
-     "anker": "unterkunft-auszieht-heute",
-     "ort": "Unterkunft › Unterkünfte › ligne de la Belegung, ↩ auszieht heute"
+     "schirm": "Unterkunft › Unterkünfte › ligne de la Belegung, ↩ auszieht heute",
+     "anker": "unterkunft-auszieht-heute"
     }
    ],
    "kontrollen": [
@@ -2149,13 +1843,6 @@
     "spielbar": true
    },
    "text": "Rita Falk, droit retiré dans la même session, tente unterkunftRepository.freigeben : refus",
-   "rezept": {
-    "schirm": "unterkunft",
-    "ankerVorschlag": [
-     "unterkunft-auszieht-heute"
-    ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftRepository.freigeben : ansicht « unterkunft », chemin « Unterkunft › Unterkünfte › ligne de la Belegung, ↩ auszieht heute » ; ancre non trouvée dans le code : « unterkunft-auszieht-heute » n'est pas une ancre du code (2049 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
-   },
    "funktion": [
     "BE|unterkunft|unterkunft-auszieht-heute"
    ],
@@ -2177,26 +1864,7 @@
    "eingabe": {
     "id": "<id de la fiche VT2609-U05 créée par anlegen>",
     "akteur": "Rita Falk",
-    "grund": "LAUF 4, essai : maison de test retirée",
-    "basis": {
-     "art": "rest",
-     "tabelle": "app_state",
-     "methode": "PATCH",
-     "filter": {
-      "key": "eq.state:unterkunft"
-     },
-     "quelle": "src/modules/unterkunft/repository.js:185",
-     "weitere": [
-      {
-       "clef": "state:unterkunft_zuordnungen",
-       "quelle": "src/modules/unterkunft/repository.js:216"
-      },
-      {
-       "clef": "state:unterkunft_zahlungen",
-       "quelle": "src/modules/unterkunft/repository.js:1492"
-      }
-     ]
-    }
+    "grund": "LAUF 4, essai : maison de test retirée"
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -2206,9 +1874,8 @@
    "lesen": [
     {
      "profil": "unterkunft",
-     "schirm": "unterkunft",
-     "anker": "unterkunft-loeschen",
-     "ort": "Unterkunft › Unterkünfte › 🗑 Löschen"
+     "schirm": "Unterkunft › Unterkünfte › 🗑 Löschen",
+     "anker": "unterkunft-loeschen"
     }
    ],
    "kontrollen": [
@@ -2239,13 +1906,6 @@
     "spielbar": true
    },
    "text": "Rita Falk, droit retiré dans la même session, tente unterkunftRepository.loeschen : refus",
-   "rezept": {
-    "schirm": "unterkunft",
-    "ankerVorschlag": [
-     "unterkunft-loeschen"
-    ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftRepository.loeschen : ansicht « unterkunft », chemin « Unterkunft › Unterkünfte › 🗑 Löschen » ; ancre non trouvée dans le code : « unterkunft-loeschen » n'est pas une ancre du code (2049 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
-   },
    "funktion": [
     "BE|unterkunft|unterkunft-loeschen",
     "U|unterkunft-haeuser|uh-r8"
@@ -2269,16 +1929,7 @@
     "id": "vt2609-uk-01",
     "belegungId": "<id d'une Belegung fällig dans vt2609-uk-01>",
     "akteur": "Rita Falk",
-    "rolle": "unterkunft",
-    "basis": {
-     "art": "rest",
-     "tabelle": "app_state",
-     "methode": "PATCH",
-     "filter": {
-      "key": "eq.state:unterkunft"
-     },
-     "quelle": "src/modules/unterkunft/repository.js:647"
-    }
+    "rolle": "unterkunft"
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -2288,9 +1939,8 @@
    "lesen": [
     {
      "profil": "unterkunft",
-     "schirm": "unterkunft",
-     "anker": "unterkunft.uebersicht.nachfassen.geste",
-     "ort": "Unterkunft › Übersicht › ⏰ Noch aktuell"
+     "schirm": "Unterkunft › Übersicht › ⏰ Noch aktuell",
+     "anker": "unterkunft.uebersicht.nachfassen.geste"
     }
    ],
    "kontrollen": [
@@ -2321,13 +1971,6 @@
     "spielbar": true
    },
    "text": "Rita Falk, droit retiré dans la même session, tente unterkunftRepository.nachfassBestaetigen : refus",
-   "rezept": {
-    "schirm": "unterkunft",
-    "anker": [
-     "unterkunft.uebersicht.nachfassen.geste"
-    ],
-    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftUebersicht.jsx:773 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftRepository.nachfassBestaetigen : ansicht « unterkunft », chemin « Unterkunft › Übersicht › ⏰ Noch aktuell »"
-   },
    "funktion": [
     "U|unterkunft-uebersicht|uu-r4"
    ],
@@ -2351,16 +1994,7 @@
     "name": "Tobias Reim",
     "datum": "2026-11-27",
     "unterkunftId": "vt2609-uk-02",
-    "akteur": "Einsatzleitung",
-    "basis": {
-     "art": "rest",
-     "tabelle": "app_state",
-     "methode": "PATCH",
-     "filter": {
-      "key": "eq.state:unterkunft"
-     },
-     "quelle": "src/modules/unterkunft/repository.js:467"
-    }
+    "akteur": "Einsatzleitung"
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -2370,9 +2004,8 @@
    "lesen": [
     {
      "profil": "unterkunft",
-     "schirm": "plan",
-     "anker": "plan",
-     "ort": "Wochenplan › Einsatztabelle, colonne Unterkunft d'un jour"
+     "schirm": "Wochenplan › Einsatztabelle, colonne Unterkunft d'un jour",
+     "anker": "plan"
     }
    ],
    "kontrollen": [
@@ -2403,10 +2036,6 @@
     "spielbar": true
    },
    "text": "Rita Falk, droit retiré dans la même session, tente unterkunftRepository.tagSetzen : refus",
-   "rezept": {
-    "schirm": "plan",
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftRepository.tagSetzen : ansicht « plan », chemin « Wochenplan › Einsatztabelle, colonne Unterkunft d'un jour »"
-   },
    "nach": [
     "2026-12-07|master|rechte-entzug|unterkunft|unterkunft#kontrolle"
    ]
@@ -2430,16 +2059,7 @@
      "bezahltAm": "2026-11-28",
      "notiz": "Anzahlung November"
     },
-    "akteur": "Rita Falk",
-    "basis": {
-     "art": "rest",
-     "tabelle": "app_state",
-     "methode": "PATCH",
-     "filter": {
-      "key": "eq.state:unterkunft"
-     },
-     "quelle": "src/modules/unterkunft/repository.js:492"
-    }
+    "akteur": "Rita Falk"
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -2449,9 +2069,8 @@
    "lesen": [
     {
      "profil": "unterkunft",
-     "schirm": "unterkunft",
-     "anker": "unterkunft-zahlung-erfassen-legacy",
-     "ort": "Unterkunft › Unterkünfte › 💶 Zahlung erfassen"
+     "schirm": "Unterkunft › Unterkünfte › 💶 Zahlung erfassen",
+     "anker": "unterkunft-zahlung-erfassen-legacy"
     }
    ],
    "kontrollen": [
@@ -2482,13 +2101,6 @@
     "spielbar": true
    },
    "text": "Rita Falk, droit retiré dans la même session, tente unterkunftRepository.zahlungErfassen : refus",
-   "rezept": {
-    "schirm": "unterkunft",
-    "ankerVorschlag": [
-     "unterkunft-zahlung-erfassen-legacy"
-    ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftRepository.zahlungErfassen : ansicht « unterkunft », chemin « Unterkunft › Unterkünfte › 💶 Zahlung erfassen » ; ancre non trouvée dans le code : « unterkunft-zahlung-erfassen-legacy » n'est pas une ancre du code (2049 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
-   },
    "funktion": [
     "BE|unterkunft|unterkunft-zahlung-erfassen-legacy",
     "BE|verwaltung|verwaltung-unterkunft-vertrag",
@@ -2513,16 +2125,7 @@
     "id": "vt2609-uk-03",
     "zahlungId": "<id de la Zahlung de 350 € posée par zahlungErfassen>",
     "akteur": "Rita Falk",
-    "grund": "LAUF 4, essai : Zahlung saisie en double",
-    "basis": {
-     "art": "rest",
-     "tabelle": "app_state",
-     "methode": "PATCH",
-     "filter": {
-      "key": "eq.state:unterkunft"
-     },
-     "quelle": "src/modules/unterkunft/repository.js:515"
-    }
+    "grund": "LAUF 4, essai : Zahlung saisie en double"
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -2532,9 +2135,8 @@
    "lesen": [
     {
      "profil": "unterkunft",
-     "schirm": "unterkunft",
-     "anker": "unterkunft-zahlung-loeschen-legacy",
-     "ort": "Unterkunft › Unterkünfte › badge de paiement, ×"
+     "schirm": "Unterkunft › Unterkünfte › badge de paiement, ×",
+     "anker": "unterkunft-zahlung-loeschen-legacy"
     }
    ],
    "kontrollen": [
@@ -2565,13 +2167,6 @@
     "spielbar": true
    },
    "text": "Rita Falk, droit retiré dans la même session, tente unterkunftRepository.zahlungLoeschen : refus",
-   "rezept": {
-    "schirm": "unterkunft",
-    "ankerVorschlag": [
-     "unterkunft-zahlung-loeschen-legacy"
-    ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftRepository.zahlungLoeschen : ansicht « unterkunft », chemin « Unterkunft › Unterkünfte › badge de paiement, × » ; ancre non trouvée dans le code : « unterkunft-zahlung-loeschen-legacy » n'est pas une ancre du code (2049 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
-   },
    "funktion": [
     "BE|unterkunft|unterkunft-zahlung-loeschen-legacy"
    ],
@@ -2595,26 +2190,7 @@
     "patch": {
      "betrag": 720
     },
-    "akteur": "Rita Falk",
-    "basis": {
-     "art": "rest",
-     "tabelle": "app_state",
-     "methode": "PATCH",
-     "filter": {
-      "key": "eq.state:unterkunft"
-     },
-     "quelle": "src/modules/unterkunft/repository.js:136",
-     "weitere": [
-      {
-       "clef": "state:unterkunft_zuordnungen",
-       "quelle": "src/modules/unterkunft/repository.js:1089"
-      },
-      {
-       "clef": "state:unterkunft_vertraege",
-       "quelle": "src/modules/unterkunft/repository.js:1235"
-      }
-     ]
-    }
+    "akteur": "Rita Falk"
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -2624,9 +2200,8 @@
    "lesen": [
     {
      "profil": "unterkunft",
-     "schirm": "Unterkunft",
-     "anker": "objekt",
-     "ort": "Unterkunft › Verträge & Zahlungen (aucun bouton n'appelle cette porte)"
+     "schirm": "Unterkunft › Verträge & Zahlungen (aucun bouton n'appelle cette porte)",
+     "anker": "objekt"
     }
    ],
    "kontrollen": [
@@ -2657,10 +2232,6 @@
     "spielbar": true
    },
    "text": "Rita Falk, droit retiré dans la même session, tente unterkunftVertragRepository.aendern : refus",
-   "rezept": {
-    "schirm": "Unterkunft",
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftVertragRepository.aendern : ansicht « aucune », chemin « Unterkunft › Verträge & Zahlungen (aucun bouton n'appelle cette porte) »"
-   },
    "nach": [
     "2026-12-07|master|rechte-entzug|unterkunft|unterkunft#kontrolle"
    ]
@@ -2688,26 +2259,7 @@
      "zyklus": "monatlich",
      "kuendigungsfristTage": 14
     },
-    "akteur": "Rita Falk",
-    "basis": {
-     "art": "rest",
-     "tabelle": "app_state",
-     "methode": "PATCH",
-     "filter": {
-      "key": "eq.state:unterkunft"
-     },
-     "quelle": "src/modules/unterkunft/repository.js:122",
-     "weitere": [
-      {
-       "clef": "state:unterkunft_zuordnungen",
-       "quelle": "src/modules/unterkunft/repository.js:1064"
-      },
-      {
-       "clef": "state:unterkunft_vertraege",
-       "quelle": "src/modules/unterkunft/repository.js:1221"
-      }
-     ]
-    }
+    "akteur": "Rita Falk"
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -2717,9 +2269,8 @@
    "lesen": [
     {
      "profil": "unterkunft",
-     "schirm": "unterkunft",
-     "anker": "unterkunft-vertrag-anlegen",
-     "ort": "Unterkunft › Verträge & Zahlungen › + Vertrag anlegen"
+     "schirm": "Unterkunft › Verträge & Zahlungen › + Vertrag anlegen",
+     "anker": "unterkunft-vertrag-anlegen"
     }
    ],
    "kontrollen": [
@@ -2750,13 +2301,6 @@
     "spielbar": true
    },
    "text": "Rita Falk, droit retiré dans la même session, tente unterkunftVertragRepository.anlegen : refus",
-   "rezept": {
-    "schirm": "unterkunft",
-    "ankerVorschlag": [
-     "unterkunft-vertrag-anlegen"
-    ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftVertragRepository.anlegen : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › + Vertrag anlegen » ; ancre non trouvée dans le code : « unterkunft-vertrag-anlegen » n'est pas une ancre du code (2049 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
-   },
    "funktion": [
     "BE|unterkunft|unterkunft-vertrag-anlegen"
    ],
@@ -2779,22 +2323,7 @@
     "id": "<id du contrat de vt2609-uk-03>",
     "bis": "2026-11-30",
     "akteur": "Rita Falk",
-    "grund": "LAUF 4, essai : Vertrag irrtümlich beendet",
-    "basis": {
-     "art": "rest",
-     "tabelle": "app_state",
-     "methode": "PATCH",
-     "filter": {
-      "key": "eq.state:unterkunft_zuordnungen"
-     },
-     "quelle": "src/modules/unterkunft/repository.js:1120",
-     "weitere": [
-      {
-       "clef": "state:unterkunft_vertraege",
-       "quelle": "src/modules/unterkunft/repository.js:1310"
-      }
-     ]
-    }
+    "grund": "LAUF 4, essai : Vertrag irrtümlich beendet"
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -2804,9 +2333,8 @@
    "lesen": [
     {
      "profil": "unterkunft",
-     "schirm": "unterkunft",
-     "anker": "unterkunft-vertrag-beenden",
-     "ort": "Unterkunft › Verträge & Zahlungen › ⏹ Vertrag beenden"
+     "schirm": "Unterkunft › Verträge & Zahlungen › ⏹ Vertrag beenden",
+     "anker": "unterkunft-vertrag-beenden"
     }
    ],
    "kontrollen": [
@@ -2837,13 +2365,6 @@
     "spielbar": true
    },
    "text": "Rita Falk, droit retiré dans la même session, tente unterkunftVertragRepository.beenden : refus",
-   "rezept": {
-    "schirm": "unterkunft",
-    "ankerVorschlag": [
-     "unterkunft-vertrag-beenden"
-    ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftVertragRepository.beenden : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › ⏹ Vertrag beenden » ; ancre non trouvée dans le code : « unterkunft-vertrag-beenden » n'est pas une ancre du code (2049 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
-   },
    "funktion": [
     "BE|unterkunft|unterkunft-vertrag-beenden"
    ],
@@ -2865,22 +2386,7 @@
    "eingabe": {
     "id": "<id du contrat de vt2609-uk-03 clos par beenden>",
     "grund": "LAUF 4, essai : Vertrag irrtümlich beendet",
-    "akteur": "Rita Falk",
-    "basis": {
-     "art": "rest",
-     "tabelle": "app_state",
-     "methode": "PATCH",
-     "filter": {
-      "key": "eq.state:unterkunft_zuordnungen"
-     },
-     "quelle": "src/modules/unterkunft/repository.js:1174",
-     "weitere": [
-      {
-       "clef": "state:unterkunft_vertraege",
-       "quelle": "src/modules/unterkunft/repository.js:1276"
-      }
-     ]
-    }
+    "akteur": "Rita Falk"
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -2890,9 +2396,8 @@
    "lesen": [
     {
      "profil": "unterkunft",
-     "schirm": "unterkunft",
-     "anker": "unterkunft-vertrag-wieder-oeffnen",
-     "ort": "Unterkunft › Verträge & Zahlungen › ↺ Vertrag wieder öffnen"
+     "schirm": "Unterkunft › Verträge & Zahlungen › ↺ Vertrag wieder öffnen",
+     "anker": "unterkunft-vertrag-wieder-oeffnen"
     }
    ],
    "kontrollen": [
@@ -2923,13 +2428,6 @@
     "spielbar": true
    },
    "text": "Rita Falk, droit retiré dans la même session, tente unterkunftVertragRepository.wiederOeffnen : refus",
-   "rezept": {
-    "schirm": "unterkunft",
-    "ankerVorschlag": [
-     "unterkunft-vertrag-wieder-oeffnen"
-    ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftVertragRepository.wiederOeffnen : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › ↺ Vertrag wieder öffnen » ; ancre non trouvée dans le code : « unterkunft-vertrag-wieder-oeffnen » n'est pas une ancre du code (2049 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
-   },
    "funktion": [
     "BE|unterkunft|unterkunft-vertrag-wieder-oeffnen"
    ],
@@ -2955,16 +2453,7 @@
      "bezahltAm": "2026-11-30",
      "notiz": "Anzahlung November"
     },
-    "akteur": "Rita Falk",
-    "basis": {
-     "art": "rest",
-     "tabelle": "app_state",
-     "methode": "PATCH",
-     "filter": {
-      "key": "eq.state:unterkunft_zahlungen"
-     },
-     "quelle": "src/modules/unterkunft/repository.js:1410"
-    }
+    "akteur": "Rita Falk"
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -2974,9 +2463,8 @@
    "lesen": [
     {
      "profil": "unterkunft",
-     "schirm": "unterkunft",
-     "anker": "unterkunft-zahlung-erfassen-legacy",
-     "ort": "Unterkunft › Verträge & Zahlungen › échéancier, Gezahlter Betrag"
+     "schirm": "Unterkunft › Verträge & Zahlungen › échéancier, Gezahlter Betrag",
+     "anker": "unterkunft-zahlung-erfassen-legacy"
     }
    ],
    "kontrollen": [
@@ -3007,13 +2495,6 @@
     "spielbar": true
    },
    "text": "Rita Falk, droit retiré dans la même session, tente unterkunftZahlungRepository.erfassen : refus",
-   "rezept": {
-    "schirm": "unterkunft",
-    "ankerVorschlag": [
-     "unterkunft-zahlung-erfassen-legacy"
-    ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftZahlungRepository.erfassen : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › échéancier, Gezahlter Betrag » ; ancre non trouvée dans le code : « unterkunft-zahlung-erfassen-legacy » n'est pas une ancre du code (2049 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
-   },
    "funktion": [
     "BE|unterkunft|unterkunft-zahlung-erfassen-legacy",
     "BE|einsatzleiter|einsatzleiter-uk-vertraege",
@@ -3038,16 +2519,7 @@
     "id": "uz:<id du contrat de vt2609-uk-03>:2026-12",
     "an": true,
     "akteur": "Rita Falk",
-    "grund": "Rechnung der Hausverwaltung unklar",
-    "basis": {
-     "art": "rest",
-     "tabelle": "app_state",
-     "methode": "PATCH",
-     "filter": {
-      "key": "eq.state:unterkunft_zahlungen"
-     },
-     "quelle": "src/modules/unterkunft/repository.js:1425"
-    }
+    "grund": "Rechnung der Hausverwaltung unklar"
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -3057,9 +2529,8 @@
    "lesen": [
     {
      "profil": "unterkunft",
-     "schirm": "unterkunft",
-     "anker": "unterkunft",
-     "ort": "Unterkunft › Verträge & Zahlungen › échéancier, In Klärung setzen"
+     "schirm": "Unterkunft › Verträge & Zahlungen › échéancier, In Klärung setzen",
+     "anker": "unterkunft"
     }
    ],
    "kontrollen": [
@@ -3090,10 +2561,6 @@
     "spielbar": true
    },
    "text": "Rita Falk, droit retiré dans la même session, tente unterkunftZahlungRepository.klaerung : refus",
-   "rezept": {
-    "schirm": "unterkunft",
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftZahlungRepository.klaerung : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › échéancier, In Klärung setzen »"
-   },
    "funktion": [
     "BE|einsatzleiter|einsatzleiter-uk-vertraege"
    ],
@@ -3118,16 +2585,7 @@
      "betragIst": 300
     },
     "grund": "LAUF 4, essai : Betrag falsch erfasst (350 statt 300)",
-    "akteur": "Rita Falk",
-    "basis": {
-     "art": "rest",
-     "tabelle": "app_state",
-     "methode": "PATCH",
-     "filter": {
-      "key": "eq.state:unterkunft_zahlungen"
-     },
-     "quelle": "src/modules/unterkunft/repository.js:1469"
-    }
+    "akteur": "Rita Falk"
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -3137,9 +2595,8 @@
    "lesen": [
     {
      "profil": "unterkunft",
-     "schirm": "unterkunft",
-     "anker": "unterkunft-zahlung-korrigieren",
-     "ort": "Unterkunft › Verträge & Zahlungen › Gezahlten Betrag korrigieren"
+     "schirm": "Unterkunft › Verträge & Zahlungen › Gezahlten Betrag korrigieren",
+     "anker": "unterkunft-zahlung-korrigieren"
     }
    ],
    "kontrollen": [
@@ -3170,13 +2627,6 @@
     "spielbar": true
    },
    "text": "Rita Falk, droit retiré dans la même session, tente unterkunftZahlungRepository.korrigieren : refus",
-   "rezept": {
-    "schirm": "unterkunft",
-    "ankerVorschlag": [
-     "unterkunft-zahlung-korrigieren"
-    ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftZahlungRepository.korrigieren : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › Gezahlten Betrag korrigieren » ; ancre non trouvée dans le code : « unterkunft-zahlung-korrigieren » n'est pas une ancre du code (2049 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
-   },
    "funktion": [
     "BE|unterkunft|unterkunft-zahlung-korrigieren"
    ],
@@ -3198,26 +2648,7 @@
    "eingabe": {
     "id": "uz:<id du contrat de vt2609-uk-03>:2026-12",
     "akteur": "Rita Falk",
-    "grund": "LAUF 4, essai : Fälligkeit doppelt geplant",
-    "basis": {
-     "art": "rest",
-     "tabelle": "app_state",
-     "methode": "PATCH",
-     "filter": {
-      "key": "eq.state:unterkunft"
-     },
-     "quelle": "src/modules/unterkunft/repository.js:185",
-     "weitere": [
-      {
-       "clef": "state:unterkunft_zuordnungen",
-       "quelle": "src/modules/unterkunft/repository.js:216"
-      },
-      {
-       "clef": "state:unterkunft_zahlungen",
-       "quelle": "src/modules/unterkunft/repository.js:1492"
-      }
-     ]
-    }
+    "grund": "LAUF 4, essai : Fälligkeit doppelt geplant"
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -3227,9 +2658,8 @@
    "lesen": [
     {
      "profil": "unterkunft",
-     "schirm": "unterkunft",
-     "anker": "unterkunft-faelligkeit-loeschen",
-     "ort": "Unterkunft › Verträge & Zahlungen › 🗑 Fälligkeit löschen"
+     "schirm": "Unterkunft › Verträge & Zahlungen › 🗑 Fälligkeit löschen",
+     "anker": "unterkunft-faelligkeit-loeschen"
     }
    ],
    "kontrollen": [
@@ -3260,13 +2690,6 @@
     "spielbar": true
    },
    "text": "Rita Falk, droit retiré dans la même session, tente unterkunftZahlungRepository.loeschen : refus",
-   "rezept": {
-    "schirm": "unterkunft",
-    "ankerVorschlag": [
-     "unterkunft-faelligkeit-loeschen"
-    ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftZahlungRepository.loeschen : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › 🗑 Fälligkeit löschen » ; ancre non trouvée dans le code : « unterkunft-faelligkeit-loeschen » n'est pas une ancre du code (2049 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
-   },
    "funktion": [
     "BE|unterkunft|unterkunft-faelligkeit-loeschen"
    ],
@@ -3293,16 +2716,7 @@
      "faelligAm": "2026-12-01",
      "betragSoll": 700
     },
-    "akteur": "Rita Falk",
-    "basis": {
-     "art": "rest",
-     "tabelle": "app_state",
-     "methode": "PATCH",
-     "filter": {
-      "key": "eq.state:unterkunft_zahlungen"
-     },
-     "quelle": "src/modules/unterkunft/repository.js:1357"
-    }
+    "akteur": "Rita Falk"
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -3312,9 +2726,8 @@
    "lesen": [
     {
      "profil": "unterkunft",
-     "schirm": "Unterkunft",
-     "anker": "objekt",
-     "ort": "Unterkunft › Verträge & Zahlungen › Zahlungsplan erzeugen (porte interne de planErzeugen)"
+     "schirm": "Unterkunft › Verträge & Zahlungen › Zahlungsplan erzeugen (porte interne de planErzeugen)",
+     "anker": "objekt"
     }
    ],
    "kontrollen": [
@@ -3345,10 +2758,6 @@
     "spielbar": true
    },
    "text": "Rita Falk, droit retiré dans la même session, tente unterkunftZahlungRepository.planen : refus",
-   "rezept": {
-    "schirm": "Unterkunft",
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftZahlungRepository.planen : ansicht « aucune », chemin « Unterkunft › Verträge & Zahlungen › Zahlungsplan erzeugen (porte interne de planErzeugen) »"
-   },
    "funktion": [
     "BE|einsatzleiter|einsatzleiter-uk-vertraege"
    ],
@@ -3380,9 +2789,8 @@
    "lesen": [
     {
      "profil": "unterkunft",
-     "schirm": "unterkunft",
-     "anker": "unterkunft",
-     "ort": "Unterkunft › Verträge & Zahlungen › Zahlungsplan erzeugen"
+     "schirm": "Unterkunft › Verträge & Zahlungen › Zahlungsplan erzeugen",
+     "anker": "unterkunft"
     }
    ],
    "kontrollen": [
@@ -3413,10 +2821,6 @@
     "spielbar": true
    },
    "text": "Rita Falk, droit retiré dans la même session, tente unterkunftZahlungRepository.planErzeugen : refus",
-   "rezept": {
-    "schirm": "unterkunft",
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftZahlungRepository.planErzeugen : ansicht « unterkunft », chemin « Unterkunft › Verträge & Zahlungen › Zahlungsplan erzeugen »"
-   },
    "funktion": [
     "BE|einsatzleiter|einsatzleiter-uk-vertraege"
    ],
@@ -3440,26 +2844,7 @@
     "patch": {
      "tatsaechlich": 6
     },
-    "akteur": "Rita Falk",
-    "basis": {
-     "art": "rest",
-     "tabelle": "app_state",
-     "methode": "PATCH",
-     "filter": {
-      "key": "eq.state:unterkunft"
-     },
-     "quelle": "src/modules/unterkunft/repository.js:136",
-     "weitere": [
-      {
-       "clef": "state:unterkunft_zuordnungen",
-       "quelle": "src/modules/unterkunft/repository.js:1089"
-      },
-      {
-       "clef": "state:unterkunft_vertraege",
-       "quelle": "src/modules/unterkunft/repository.js:1235"
-      }
-     ]
-    }
+    "akteur": "Rita Falk"
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -3469,9 +2854,8 @@
    "lesen": [
     {
      "profil": "unterkunft",
-     "schirm": "unterkunft",
-     "anker": "unterkunft",
-     "ort": "Unterkunft › Baustellen › champs geplant / tatsächlich d'une Zuordnung"
+     "schirm": "Unterkunft › Baustellen › champs geplant / tatsächlich d'une Zuordnung",
+     "anker": "unterkunft"
     }
    ],
    "kontrollen": [
@@ -3502,10 +2886,6 @@
     "spielbar": true
    },
    "text": "Rita Falk, droit retiré dans la même session, tente unterkunftZuordnungRepository.aendern : refus",
-   "rezept": {
-    "schirm": "unterkunft",
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftZuordnungRepository.aendern : ansicht « unterkunft », chemin « Unterkunft › Baustellen › champs geplant / tatsächlich d'une Zuordnung »"
-   },
    "nach": [
     "2026-12-07|master|rechte-entzug|unterkunft|unterkunft#kontrolle"
    ]
@@ -3530,26 +2910,7 @@
      "geplant": 1,
      "tatsaechlich": 0
     },
-    "akteur": "Rita Falk",
-    "basis": {
-     "art": "rest",
-     "tabelle": "app_state",
-     "methode": "PATCH",
-     "filter": {
-      "key": "eq.state:unterkunft"
-     },
-     "quelle": "src/modules/unterkunft/repository.js:122",
-     "weitere": [
-      {
-       "clef": "state:unterkunft_zuordnungen",
-       "quelle": "src/modules/unterkunft/repository.js:1064"
-      },
-      {
-       "clef": "state:unterkunft_vertraege",
-       "quelle": "src/modules/unterkunft/repository.js:1221"
-      }
-     ]
-    }
+    "akteur": "Rita Falk"
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -3559,9 +2920,8 @@
    "lesen": [
     {
      "profil": "unterkunft",
-     "schirm": "unterkunft",
-     "anker": "unterkunft-zuordnung-anlegen",
-     "ort": "Unterkunft › Baustellen › + Zuordnung anlegen"
+     "schirm": "Unterkunft › Baustellen › + Zuordnung anlegen",
+     "anker": "unterkunft-zuordnung-anlegen"
     }
    ],
    "kontrollen": [
@@ -3592,13 +2952,6 @@
     "spielbar": true
    },
    "text": "Rita Falk, droit retiré dans la même session, tente unterkunftZuordnungRepository.anlegen : refus",
-   "rezept": {
-    "schirm": "unterkunft",
-    "ankerVorschlag": [
-     "unterkunft-zuordnung-anlegen"
-    ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftZuordnungRepository.anlegen : ansicht « unterkunft », chemin « Unterkunft › Baustellen › + Zuordnung anlegen » ; ancre non trouvée dans le code : « unterkunft-zuordnung-anlegen » n'est pas une ancre du code (2049 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
-   },
    "funktion": [
     "BE|unterkunft|unterkunft-zuordnung-anlegen"
    ],
@@ -3621,22 +2974,7 @@
     "id": "<id de la Zuordnung B07 de vt2609-uk-01>",
     "bis": "2026-11-28",
     "akteur": "Rita Falk",
-    "grund": "LAUF 4, essai : Zuordnung irrtümlich beendet",
-    "basis": {
-     "art": "rest",
-     "tabelle": "app_state",
-     "methode": "PATCH",
-     "filter": {
-      "key": "eq.state:unterkunft_zuordnungen"
-     },
-     "quelle": "src/modules/unterkunft/repository.js:1120",
-     "weitere": [
-      {
-       "clef": "state:unterkunft_vertraege",
-       "quelle": "src/modules/unterkunft/repository.js:1310"
-      }
-     ]
-    }
+    "grund": "LAUF 4, essai : Zuordnung irrtümlich beendet"
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -3646,9 +2984,8 @@
    "lesen": [
     {
      "profil": "unterkunft",
-     "schirm": "unterkunft",
-     "anker": "unterkunft-zuordnung-beenden",
-     "ort": "Unterkunft › Baustellen › ⏹ Zuordnung beenden"
+     "schirm": "Unterkunft › Baustellen › ⏹ Zuordnung beenden",
+     "anker": "unterkunft-zuordnung-beenden"
     }
    ],
    "kontrollen": [
@@ -3679,13 +3016,6 @@
     "spielbar": true
    },
    "text": "Rita Falk, droit retiré dans la même session, tente unterkunftZuordnungRepository.beenden : refus",
-   "rezept": {
-    "schirm": "unterkunft",
-    "ankerVorschlag": [
-     "unterkunft-zuordnung-beenden"
-    ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftZuordnungRepository.beenden : ansicht « unterkunft », chemin « Unterkunft › Baustellen › ⏹ Zuordnung beenden » ; ancre non trouvée dans le code : « unterkunft-zuordnung-beenden » n'est pas une ancre du code (2049 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
-   },
    "funktion": [
     "BE|unterkunft|unterkunft-zuordnung-beenden"
    ],
@@ -3707,22 +3037,7 @@
    "eingabe": {
     "id": "<id de la Zuordnung B07 de vt2609-uk-01 close par beenden>",
     "grund": "LAUF 4, essai : Zuordnung irrtümlich beendet",
-    "akteur": "Rita Falk",
-    "basis": {
-     "art": "rest",
-     "tabelle": "app_state",
-     "methode": "PATCH",
-     "filter": {
-      "key": "eq.state:unterkunft_zuordnungen"
-     },
-     "quelle": "src/modules/unterkunft/repository.js:1174",
-     "weitere": [
-      {
-       "clef": "state:unterkunft_vertraege",
-       "quelle": "src/modules/unterkunft/repository.js:1276"
-      }
-     ]
-    }
+    "akteur": "Rita Falk"
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -3732,9 +3047,8 @@
    "lesen": [
     {
      "profil": "unterkunft",
-     "schirm": "unterkunft",
-     "anker": "unterkunft-zuordnung-wieder-oeffnen",
-     "ort": "Unterkunft › Baustellen › Beendete Zuordnungen › ↺ wieder öffnen"
+     "schirm": "Unterkunft › Baustellen › Beendete Zuordnungen › ↺ wieder öffnen",
+     "anker": "unterkunft-zuordnung-wieder-oeffnen"
     }
    ],
    "kontrollen": [
@@ -3765,13 +3079,6 @@
     "spielbar": true
    },
    "text": "Rita Falk, droit retiré dans la même session, tente unterkunftZuordnungRepository.wiederOeffnen : refus",
-   "rezept": {
-    "schirm": "unterkunft",
-    "ankerVorschlag": [
-     "unterkunft-zuordnung-wieder-oeffnen"
-    ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftZuordnungRepository.wiederOeffnen : ansicht « unterkunft », chemin « Unterkunft › Baustellen › Beendete Zuordnungen › ↺ wieder öffnen » ; ancre non trouvée dans le code : « unterkunft-zuordnung-wieder-oeffnen » n'est pas une ancre du code (2049 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
-   },
    "funktion": [
     "BE|unterkunft|unterkunft-zuordnung-wieder-oeffnen"
    ],
@@ -3818,13 +3125,6 @@
     "spielbar": true
    },
    "text": "Le Master rend le droit « Unterkunft » à Rita Falk",
-   "rezept": {
-    "schirm": "stamm",
-    "ankerVorschlag": [
-     "master-schreibrecht-case"
-    ],
-    "quelle": "fiche BE|master|master-schreibrecht-case de src/diagnose/seiten-abdeckung.json : écran Stammdaten, case par rôle et domaine ; ancre non trouvée dans le code : « master-schreibrecht-case » n'est pas une ancre du code (2049 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
-   },
    "nach": [
     "2026-12-07|unterkunft|recht-entzogen|unterkunftEntscheidungRegelnRepository.parameterSetzen#kontrolle",
     "2026-12-07|unterkunft|recht-entzogen|unterkunftEntscheidungRepository.entscheidungFesthalten#kontrolle",
@@ -3899,14 +3199,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Le Master retire le droit « Personalakte & Verwaltung » à Petra Sommer pendant que son écran est ouvert",
-   "rezept": {
-    "schirm": "stamm",
-    "ankerVorschlag": [
-     "master-schreibrecht-case"
-    ],
-    "quelle": "fiche BE|master|master-schreibrecht-case de src/diagnose/seiten-abdeckung.json : écran Stammdaten, case par rôle et domaine ; ancre non trouvée dans le code : « master-schreibrecht-case » n'est pas une ancre du code (2049 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
-   }
+   "text": "Le Master retire le droit « Personalakte & Verwaltung » à Petra Sommer pendant que son écran est ouvert"
   },
   {
    "id": "2026-12-07|verwaltung|recht-entzogen|funktionenRepository.funktionenBestaetigen#kontrolle",
@@ -3930,16 +3223,7 @@
      "400 ATWS BED"
     ],
     "von": "Petra Sommer",
-    "grund": "Von Hand zugeordnet",
-    "basis": {
-     "art": "rest",
-     "tabelle": "app_state",
-     "methode": "PATCH",
-     "filter": {
-      "key": "eq.app:stammdaten"
-     },
-     "quelle": "src/modules/verwaltung/funktionenRepository.js:129"
-    }
+    "grund": "Von Hand zugeordnet"
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -3949,9 +3233,8 @@
    "lesen": [
     {
      "profil": "verwaltung",
-     "schirm": "stamm",
-     "anker": "stammdaten.funktionen",
-     "ort": "Stammdaten › Mitarbeiter nach Funktion einordnen"
+     "schirm": "Stammdaten › Mitarbeiter nach Funktion einordnen",
+     "anker": "stammdaten.funktionen"
     }
    ],
    "kontrollen": [
@@ -3982,13 +3265,6 @@
     "spielbar": true
    },
    "text": "Petra Sommer, droit retiré dans la même session, tente funktionenRepository.funktionenBestaetigen : refus",
-   "rezept": {
-    "schirm": "stamm",
-    "ankerVorschlag": [
-     "stammdaten.funktionen"
-    ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche funktionenRepository.funktionenBestaetigen : ansicht « stamm », chemin « Stammdaten › Mitarbeiter nach Funktion einordnen » ; ancre non trouvée dans le code : « stammdaten.funktionen » n'est pas une ancre du code (2049 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
-   },
    "nach": [
     "2026-12-07|master|rechte-entzug|verwaltung|verwaltung#kontrolle"
    ]
@@ -4010,16 +3286,7 @@
      "100 SI"
     ],
     "von": "Petra Sommer",
-    "grund": "LAUF 4, essai : 100 SI zu Unrecht bestätigt",
-    "basis": {
-     "art": "rest",
-     "tabelle": "app_state",
-     "methode": "PATCH",
-     "filter": {
-      "key": "eq.app:stammdaten"
-     },
-     "quelle": "src/modules/verwaltung/funktionenRepository.js:186"
-    }
+    "grund": "LAUF 4, essai : 100 SI zu Unrecht bestätigt"
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -4029,9 +3296,8 @@
    "lesen": [
     {
      "profil": "verwaltung",
-     "schirm": "stamm",
-     "anker": "stammdaten.funktionen",
-     "ort": "Stammdaten › Mitarbeiter nach Funktion einordnen › Einordnung zurücknehmen"
+     "schirm": "Stammdaten › Mitarbeiter nach Funktion einordnen › Einordnung zurücknehmen",
+     "anker": "stammdaten.funktionen"
     }
    ],
    "kontrollen": [
@@ -4062,13 +3328,6 @@
     "spielbar": true
    },
    "text": "Petra Sommer, droit retiré dans la même session, tente funktionenRepository.funktionenZuruecknehmen : refus",
-   "rezept": {
-    "schirm": "stamm",
-    "ankerVorschlag": [
-     "stammdaten.funktionen"
-    ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche funktionenRepository.funktionenZuruecknehmen : ansicht « stamm », chemin « Stammdaten › Mitarbeiter nach Funktion einordnen › Einordnung zurücknehmen » ; ancre non trouvée dans le code : « stammdaten.funktionen » n'est pas une ancre du code (2049 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
-   },
    "nach": [
     "2026-12-07|master|rechte-entzug|verwaltung|verwaltung#kontrolle"
    ]
@@ -4100,9 +3359,8 @@
    "lesen": [
     {
      "profil": "verwaltung",
-     "schirm": "Stammdaten",
-     "anker": "master-sperrregel",
-     "ort": "Stammdaten › Nachweise › « Sperrregel für die Planung ändern? »"
+     "schirm": "Stammdaten › Nachweise › « Sperrregel für die Planung ändern? »",
+     "anker": "master-sperrregel"
     }
    ],
    "kontrollen": [
@@ -4133,13 +3391,6 @@
     "spielbar": true
    },
    "text": "Petra Sommer, droit retiré dans la même session, tente verwaltung.dokumentRegelSetzen : refus",
-   "rezept": {
-    "schirm": "Stammdaten",
-    "ankerVorschlag": [
-     "master-sperrregel"
-    ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltung.dokumentRegelSetzen : ansicht « stammdaten », chemin « Stammdaten › Nachweise › « Sperrregel für die Planung ändern? » » ; ancre non trouvée dans le code : « master-sperrregel » n'est pas une ancre du code (2049 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
-   },
    "funktion": [
     "BE|master|master-sperrregel"
    ],
@@ -4173,9 +3424,8 @@
    "lesen": [
     {
      "profil": "verwaltung",
-     "schirm": "Dokumente & Scheine",
-     "anker": "verwaltung.dokument-anfordern",
-     "ort": "Verwaltung › Dokumente & Scheine, à trois endroits : le radar « WER IST NICHT PLANBAR » (un bouton par motif de blocage qui nomme un type), le radar « LÄUFT DEMNÄCHST AB » (un bouton par pièce qui expire), et l'Unterlagenkasten (un bouton par ligne de document, à côté des contrôles geprüft/unklar/ungültig)"
+     "schirm": "Verwaltung › Dokumente & Scheine, à trois endroits : le radar « WER IST NICHT PLANBAR » (un bouton par motif de blocage qui nomme un type), le radar « LÄUFT DEMNÄCHST AB » (un bouton par pièce qui expire), et l'Unterlagenkasten (un bouton par ligne de document, à côté des contrôles geprüft/unklar/ungültig)",
+     "anker": "verwaltung.dokument-anfordern"
     }
    ],
    "kontrollen": [
@@ -4206,13 +3456,6 @@
     "spielbar": true
    },
    "text": "Petra Sommer, droit retiré dans la même session, tente verwaltungRepository.dokumentAnfordern : refus",
-   "rezept": {
-    "schirm": "Dokumente & Scheine",
-    "anker": [
-     "verwaltung.dokument-anfordern"
-    ],
-    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:127 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.dokumentAnfordern : ansicht « verwaltung », chemin « Verwaltung › Dokumente & Scheine, à trois endroits : le radar « WER IST NICHT PLANBAR » (un bouton par motif de blocage qui nomme un type), le radar « LÄUFT DEMNÄCHST AB » (un bouton par pièce qui expire), et l'Unterlagenkasten (un bouton par ligne de document, à côté des contrôles geprüft/unklar/ungültig) »"
-   },
    "nach": [
     "2026-12-07|master|rechte-entzug|verwaltung|verwaltung#kontrolle"
    ]
@@ -4232,22 +3475,7 @@
     "id": "{dokument:m15/Aufenthaltstitel und Arbeitserlaubnis, archivé le 2026-11-26}",
     "grund": "LAUF 4, essai : purge Art. 17 DSGVO sur demande de l'intéressé",
     "akteur": "Petra Sommer",
-    "drole": "verwaltung",
-    "basis": {
-     "art": "rest",
-     "tabelle": "app_state",
-     "methode": "PATCH",
-     "filter": {
-      "key": "eq.state:personalakte"
-     },
-     "quelle": "src/modules/verwaltung/repository.js:907",
-     "weitere": [
-      {
-       "clef": "state:verwaltung",
-       "quelle": "src/modules/verwaltung/repository.js:908"
-      }
-     ]
-    }
+    "drole": "verwaltung"
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -4257,9 +3485,8 @@
    "lesen": [
     {
      "profil": "verwaltung",
-     "schirm": "dokumente",
-     "anker": "verwaltung-dokument-endgueltig",
-     "ort": "Dokumente & Scheine › Archivierte Dokumente › 🗑 Endgültig löschen"
+     "schirm": "Dokumente & Scheine › Archivierte Dokumente › 🗑 Endgültig löschen",
+     "anker": "verwaltung-dokument-endgueltig"
     }
    ],
    "kontrollen": [
@@ -4290,13 +3517,6 @@
     "spielbar": true
    },
    "text": "Petra Sommer, droit retiré dans la même session, tente verwaltungRepository.dokumentEndgueltigLoeschen : refus",
-   "rezept": {
-    "schirm": "dokumente",
-    "ankerVorschlag": [
-     "verwaltung-dokument-endgueltig"
-    ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.dokumentEndgueltigLoeschen : ansicht « dokumente », chemin « Dokumente & Scheine › Archivierte Dokumente › 🗑 Endgültig löschen » ; ancre non trouvée dans le code : « verwaltung-dokument-endgueltig » n'est pas une ancre du code (2049 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
-   },
    "funktion": [
     "BE|verwaltung|verwaltung-dokument-endgueltig"
    ],
@@ -4318,16 +3538,7 @@
    "eingabe": {
     "id": "{dokument:m15/Aufenthaltstitel und Arbeitserlaubnis}",
     "akteur": "Petra Sommer",
-    "grund": "LAUF 4, essai : pièce saisie par erreur",
-    "basis": {
-     "art": "rest",
-     "tabelle": "app_state",
-     "methode": "PATCH",
-     "filter": {
-      "key": "eq.state:verwaltung"
-     },
-     "quelle": "src/modules/verwaltung/repository.js:840"
-    }
+    "grund": "LAUF 4, essai : pièce saisie par erreur"
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -4337,9 +3548,8 @@
    "lesen": [
     {
      "profil": "verwaltung",
-     "schirm": "dokumente",
-     "anker": "verwaltung-dokument-entfernen-retour",
-     "ort": "Dokumente & Scheine › Unterlagenkasten › 🗑 retirer un document"
+     "schirm": "Dokumente & Scheine › Unterlagenkasten › 🗑 retirer un document",
+     "anker": "verwaltung-dokument-entfernen-retour"
     }
    ],
    "kontrollen": [
@@ -4370,13 +3580,6 @@
     "spielbar": true
    },
    "text": "Petra Sommer, droit retiré dans la même session, tente verwaltungRepository.dokumentLoeschen : refus",
-   "rezept": {
-    "schirm": "dokumente",
-    "ankerVorschlag": [
-     "verwaltung-dokument-entfernen-retour"
-    ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.dokumentLoeschen : ansicht « dokumente », chemin « Dokumente & Scheine › Unterlagenkasten › 🗑 retirer un document » ; ancre non trouvée dans le code : « verwaltung-dokument-entfernen-retour » n'est pas une ancre du code (2049 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
-   },
    "funktion": [
     "BE|verwaltung|verwaltung-dokument-entfernen-retour",
     "BE|verwaltung|verwaltung-medizinisch-loeschen"
@@ -4400,22 +3603,7 @@
     "id": "{dokument:m13/Aufenthaltstitel und Arbeitserlaubnis}",
     "status": "unklar",
     "akteur": "Petra Sommer",
-    "notiz": "LAUF 4, essai : scan illisible, pièce à renvoyer",
-    "basis": {
-     "art": "rest",
-     "tabelle": "app_state",
-     "methode": "PATCH",
-     "filter": {
-      "key": "eq.state:personalakte"
-     },
-     "quelle": "src/modules/verwaltung/repository.js:1170",
-     "weitere": [
-      {
-       "clef": "state:verwaltung",
-       "quelle": "src/modules/verwaltung/repository.js:1171"
-      }
-     ]
-    }
+    "notiz": "LAUF 4, essai : scan illisible, pièce à renvoyer"
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -4425,9 +3613,8 @@
    "lesen": [
     {
      "profil": "verwaltung",
-     "schirm": "dokumente",
-     "anker": "verwaltung-dokument-pruefen",
-     "ort": "Dokumente & Scheine › Unterlagenkasten › ✓ geprüft / ? unklar / ✕ ungültig"
+     "schirm": "Dokumente & Scheine › Unterlagenkasten › ✓ geprüft / ? unklar / ✕ ungültig",
+     "anker": "verwaltung-dokument-pruefen"
     }
    ],
    "kontrollen": [
@@ -4458,13 +3645,6 @@
     "spielbar": true
    },
    "text": "Petra Sommer, droit retiré dans la même session, tente verwaltungRepository.dokumentPruefen : refus",
-   "rezept": {
-    "schirm": "dokumente",
-    "ankerVorschlag": [
-     "verwaltung-dokument-pruefen"
-    ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.dokumentPruefen : ansicht « dokumente », chemin « Dokumente & Scheine › Unterlagenkasten › ✓ geprüft / ? unklar / ✕ ungültig » ; ancre non trouvée dans le code : « verwaltung-dokument-pruefen » n'est pas une ancre du code (2049 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
-   },
    "funktion": [
     "BE|verwaltung|verwaltung-dokument-pruefen"
    ],
@@ -4493,21 +3673,6 @@
     "pruefung": {
      "status": "geprueft",
      "wer": "Petra Sommer"
-    },
-    "basis": {
-     "art": "rest",
-     "tabelle": "app_state",
-     "methode": "PATCH",
-     "filter": {
-      "key": "eq.state:personalakte"
-     },
-     "quelle": "src/modules/verwaltung/repository.js:779",
-     "weitere": [
-      {
-       "clef": "state:verwaltung",
-       "quelle": "src/modules/verwaltung/repository.js:781"
-      }
-     ]
     }
    },
    "erwartet": {
@@ -4518,9 +3683,8 @@
    "lesen": [
     {
      "profil": "verwaltung",
-     "schirm": "dokumente",
-     "anker": "verwaltung-dokument-hinzufuegen",
-     "ort": "Dokumente & Scheine › Unterlagenkasten › ＋ Dokument hinzufügen"
+     "schirm": "Dokumente & Scheine › Unterlagenkasten › ＋ Dokument hinzufügen",
+     "anker": "verwaltung-dokument-hinzufuegen"
     }
    ],
    "kontrollen": [
@@ -4551,13 +3715,6 @@
     "spielbar": true
    },
    "text": "Petra Sommer, droit retiré dans la même session, tente verwaltungRepository.dokumentSpeichern : refus",
-   "rezept": {
-    "schirm": "dokumente",
-    "ankerVorschlag": [
-     "verwaltung-dokument-hinzufuegen"
-    ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.dokumentSpeichern : ansicht « dokumente », chemin « Dokumente & Scheine › Unterlagenkasten › ＋ Dokument hinzufügen » ; ancre non trouvée dans le code : « verwaltung-dokument-hinzufuegen » n'est pas une ancre du code (2049 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
-   },
    "funktion": [
     "BE|verwaltung|verwaltung-dokument-hinzufuegen",
     "BE|verwaltung|verwaltung-medizinisch-hochladen"
@@ -4581,16 +3738,7 @@
     "id": "{typ:LAUF 4 Essai-Typ A, au Papierkorb}",
     "grund": "LAUF 4, essai : purge du type de test",
     "akteur": "Petra Sommer",
-    "drole": "verwaltung",
-    "basis": {
-     "art": "rest",
-     "tabelle": "app_state",
-     "methode": "PATCH",
-     "filter": {
-      "key": "eq.state:verwaltung"
-     },
-     "quelle": "src/modules/verwaltung/repository.js:723"
-    }
+    "drole": "verwaltung"
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -4600,9 +3748,8 @@
    "lesen": [
     {
      "profil": "verwaltung",
-     "schirm": "dokumente",
-     "anker": "verwaltung-dokumenttyp-loeschen-retour",
-     "ort": "Dokumente & Scheine › Dokumenttypen-Register › Papierkorb › endgültig löschen"
+     "schirm": "Dokumente & Scheine › Dokumenttypen-Register › Papierkorb › endgültig löschen",
+     "anker": "verwaltung-dokumenttyp-loeschen-retour"
     }
    ],
    "kontrollen": [
@@ -4633,13 +3780,6 @@
     "spielbar": true
    },
    "text": "Petra Sommer, droit retiré dans la même session, tente verwaltungRepository.dokumentTypEndgueltigLoeschen : refus",
-   "rezept": {
-    "schirm": "dokumente",
-    "ankerVorschlag": [
-     "verwaltung-dokumenttyp-loeschen-retour"
-    ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.dokumentTypEndgueltigLoeschen : ansicht « dokumente », chemin « Dokumente & Scheine › Dokumenttypen-Register › Papierkorb › endgültig löschen » ; ancre non trouvée dans le code : « verwaltung-dokumenttyp-loeschen-retour » n'est pas une ancre du code (2049 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
-   },
    "funktion": [
     "BE|verwaltung|verwaltung-dokumenttyp-loeschen-retour"
    ],
@@ -4661,16 +3801,7 @@
    "eingabe": {
     "id": "{typ:LAUF 4 Essai-Typ A}",
     "akteur": "Petra Sommer",
-    "grund": "LAUF 4, essai : type de test retiré",
-    "basis": {
-     "art": "rest",
-     "tabelle": "app_state",
-     "methode": "PATCH",
-     "filter": {
-      "key": "eq.state:verwaltung"
-     },
-     "quelle": "src/modules/verwaltung/repository.js:658"
-    }
+    "grund": "LAUF 4, essai : type de test retiré"
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -4680,9 +3811,8 @@
    "lesen": [
     {
      "profil": "verwaltung",
-     "schirm": "dokumente",
-     "anker": "verwaltung-dokumenttyp-loeschen-retour",
-     "ort": "Dokumente & Scheine › Dokumenttypen-Register › 🗑 supprimer un type"
+     "schirm": "Dokumente & Scheine › Dokumenttypen-Register › 🗑 supprimer un type",
+     "anker": "verwaltung-dokumenttyp-loeschen-retour"
     }
    ],
    "kontrollen": [
@@ -4713,13 +3843,6 @@
     "spielbar": true
    },
    "text": "Petra Sommer, droit retiré dans la même session, tente verwaltungRepository.dokumentTypLoeschen : refus",
-   "rezept": {
-    "schirm": "dokumente",
-    "ankerVorschlag": [
-     "verwaltung-dokumenttyp-loeschen-retour"
-    ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.dokumentTypLoeschen : ansicht « dokumente », chemin « Dokumente & Scheine › Dokumenttypen-Register › 🗑 supprimer un type » ; ancre non trouvée dans le code : « verwaltung-dokumenttyp-loeschen-retour » n'est pas une ancre du code (2049 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
-   },
    "funktion": [
     "BE|verwaltung|verwaltung-dokumenttyp-loeschen-retour"
    ],
@@ -4750,9 +3873,8 @@
    "lesen": [
     {
      "profil": "verwaltung",
-     "schirm": "dokumente",
-     "anker": "verwaltung-dokumenttyp-pflicht",
-     "ort": "Dokumente & Scheine › Dokumenttypen-Register › ⚠ Pflicht"
+     "schirm": "Dokumente & Scheine › Dokumenttypen-Register › ⚠ Pflicht",
+     "anker": "verwaltung-dokumenttyp-pflicht"
     }
    ],
    "kontrollen": [
@@ -4783,13 +3905,6 @@
     "spielbar": true
    },
    "text": "Petra Sommer, droit retiré dans la même session, tente verwaltungRepository.dokumentTypPflichtUmschalten : refus",
-   "rezept": {
-    "schirm": "dokumente",
-    "ankerVorschlag": [
-     "verwaltung-dokumenttyp-pflicht"
-    ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.dokumentTypPflichtUmschalten : ansicht « dokumente », chemin « Dokumente & Scheine › Dokumenttypen-Register › ⚠ Pflicht » ; ancre non trouvée dans le code : « verwaltung-dokumenttyp-pflicht » n'est pas une ancre du code (2049 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
-   },
    "funktion": [
     "BE|verwaltung|verwaltung-dokumenttyp-pflicht"
    ],
@@ -4813,16 +3928,7 @@
     "kategorie": "sonstiges",
     "pflicht": false,
     "voraussetzungFuerFunktionen": [],
-    "warnungTage": "60, 30, 7",
-    "basis": {
-     "art": "rest",
-     "tabelle": "app_state",
-     "methode": "PATCH",
-     "filter": {
-      "key": "eq.state:verwaltung"
-     },
-     "quelle": "src/modules/verwaltung/repository.js:582"
-    }
+    "warnungTage": "60, 30, 7"
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -4832,9 +3938,8 @@
    "lesen": [
     {
      "profil": "verwaltung",
-     "schirm": "dokumente",
-     "anker": "verwaltung-dokumenttyp-warnung",
-     "ort": "Dokumente & Scheine › Dokumenttypen-Register › + Typ / Warnung (Tage vor Ablauf)"
+     "schirm": "Dokumente & Scheine › Dokumenttypen-Register › + Typ / Warnung (Tage vor Ablauf)",
+     "anker": "verwaltung-dokumenttyp-warnung"
     }
    ],
    "kontrollen": [
@@ -4865,13 +3970,6 @@
     "spielbar": true
    },
    "text": "Petra Sommer, droit retiré dans la même session, tente verwaltungRepository.dokumentTypSpeichern : refus",
-   "rezept": {
-    "schirm": "dokumente",
-    "ankerVorschlag": [
-     "verwaltung-dokumenttyp-warnung"
-    ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.dokumentTypSpeichern : ansicht « dokumente », chemin « Dokumente & Scheine › Dokumenttypen-Register › + Typ / Warnung (Tage vor Ablauf) » ; ancre non trouvée dans le code : « verwaltung-dokumenttyp-warnung » n'est pas une ancre du code (2049 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
-   },
    "funktion": [
     "BE|verwaltung|verwaltung-dokumenttyp-warnung",
     "BE|verwaltung|verwaltung-dokumenttyp-anlegen"
@@ -4895,16 +3993,7 @@
     "id": "{typ:LAUF 4 Essai-Typ A, au Papierkorb}",
     "grund": "LAUF 4, essai : type remis au registre",
     "akteur": "Petra Sommer",
-    "drole": "verwaltung",
-    "basis": {
-     "art": "rest",
-     "tabelle": "app_state",
-     "methode": "PATCH",
-     "filter": {
-      "key": "eq.state:verwaltung"
-     },
-     "quelle": "src/modules/verwaltung/repository.js:690"
-    }
+    "drole": "verwaltung"
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -4914,9 +4003,8 @@
    "lesen": [
     {
      "profil": "verwaltung",
-     "schirm": "dokumente",
-     "anker": "verwaltung-dokumenttyp-loeschen-retour",
-     "ort": "Dokumente & Scheine › Dokumenttypen-Register › Papierkorb › ↩ wiederherstellen"
+     "schirm": "Dokumente & Scheine › Dokumenttypen-Register › Papierkorb › ↩ wiederherstellen",
+     "anker": "verwaltung-dokumenttyp-loeschen-retour"
     }
    ],
    "kontrollen": [
@@ -4947,13 +4035,6 @@
     "spielbar": true
    },
    "text": "Petra Sommer, droit retiré dans la même session, tente verwaltungRepository.dokumentTypWiederherstellen : refus",
-   "rezept": {
-    "schirm": "dokumente",
-    "ankerVorschlag": [
-     "verwaltung-dokumenttyp-loeschen-retour"
-    ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.dokumentTypWiederherstellen : ansicht « dokumente », chemin « Dokumente & Scheine › Dokumenttypen-Register › Papierkorb › ↩ wiederherstellen » ; ancre non trouvée dans le code : « verwaltung-dokumenttyp-loeschen-retour » n'est pas une ancre du code (2049 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
-   },
    "funktion": [
     "BE|verwaltung|verwaltung-dokumenttyp-loeschen-retour"
    ],
@@ -4976,16 +4057,7 @@
     "id": "{dokument:m15/Aufenthaltstitel und Arbeitserlaubnis, archivé le 2026-11-26}",
     "grund": "LAUF 4, essai : pièce remise au dossier",
     "akteur": "Petra Sommer",
-    "drole": "verwaltung",
-    "basis": {
-     "art": "rest",
-     "tabelle": "app_state",
-     "methode": "PATCH",
-     "filter": {
-      "key": "eq.state:verwaltung"
-     },
-     "quelle": "src/modules/verwaltung/repository.js:980"
-    }
+    "drole": "verwaltung"
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -4995,9 +4067,8 @@
    "lesen": [
     {
      "profil": "verwaltung",
-     "schirm": "dokumente",
-     "anker": "verwaltung-dokument-entfernen-retour",
-     "ort": "Dokumente & Scheine › Unterlagenkasten › archivierte Dokumente › ↩ wiederherstellen"
+     "schirm": "Dokumente & Scheine › Unterlagenkasten › archivierte Dokumente › ↩ wiederherstellen",
+     "anker": "verwaltung-dokument-entfernen-retour"
     }
    ],
    "kontrollen": [
@@ -5028,13 +4099,6 @@
     "spielbar": true
    },
    "text": "Petra Sommer, droit retiré dans la même session, tente verwaltungRepository.dokumentWiederherstellen : refus",
-   "rezept": {
-    "schirm": "dokumente",
-    "ankerVorschlag": [
-     "verwaltung-dokument-entfernen-retour"
-    ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.dokumentWiederherstellen : ansicht « dokumente », chemin « Dokumente & Scheine › Unterlagenkasten › archivierte Dokumente › ↩ wiederherstellen » ; ancre non trouvée dans le code : « verwaltung-dokument-entfernen-retour » n'est pas une ancre du code (2049 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
-   },
    "funktion": [
     "BE|verwaltung|verwaltung-dokument-entfernen-retour"
    ],
@@ -5062,16 +4126,7 @@
      "325 BÜP",
      "350 HBÜP",
      "400 ATWS BED"
-    ],
-    "basis": {
-     "art": "rest",
-     "tabelle": "app_state",
-     "methode": "PATCH",
-     "filter": {
-      "key": "eq.state:verwaltung"
-     },
-     "quelle": "src/modules/verwaltung/repository.js:2743"
-    }
+    ]
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -5081,9 +4136,8 @@
    "lesen": [
     {
      "profil": "verwaltung",
-     "schirm": "dokumente",
-     "anker": "verwaltung-funktionen",
-     "ort": "Dokumente & Scheine › Unterlagenkasten › Funktionen bearbeiten"
+     "schirm": "Dokumente & Scheine › Unterlagenkasten › Funktionen bearbeiten",
+     "anker": "verwaltung-funktionen"
     }
    ],
    "kontrollen": [
@@ -5114,13 +4168,6 @@
     "spielbar": true
    },
    "text": "Petra Sommer, droit retiré dans la même session, tente verwaltungRepository.funktionenSetzen : refus",
-   "rezept": {
-    "schirm": "dokumente",
-    "ankerVorschlag": [
-     "verwaltung-funktionen"
-    ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.funktionenSetzen : ansicht « dokumente », chemin « Dokumente & Scheine › Unterlagenkasten › Funktionen bearbeiten » ; ancre non trouvée dans le code : « verwaltung-funktionen » n'est pas une ancre du code (2049 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
-   },
    "funktion": [
     "BE|verwaltung|verwaltung-funktionen"
    ],
@@ -5142,22 +4189,7 @@
    "eingabe": {
     "id": "{kosten:Verpflegung VT2609-B01 Frankfurt · LAUF 4 essai}",
     "grund": "LAUF 4, essai : saisie en double",
-    "akteur": "Petra Sommer",
-    "basis": {
-     "art": "rest",
-     "tabelle": "app_state",
-     "methode": "PATCH",
-     "filter": {
-      "key": "eq.state:verwaltung"
-     },
-     "quelle": "src/modules/verwaltung/repository.js:2658",
-     "weitere": [
-      {
-       "clef": "state:statistik",
-       "quelle": "src/modules/verwaltung/repository.js:2672"
-      }
-     ]
-    }
+    "akteur": "Petra Sommer"
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -5167,9 +4199,8 @@
    "lesen": [
     {
      "profil": "verwaltung",
-     "schirm": "kosten",
-     "anker": "verwaltung-kosten-loeschen-retour",
-     "ort": "Kosten › 🗑 Kostenposition entfernen"
+     "schirm": "Kosten › 🗑 Kostenposition entfernen",
+     "anker": "verwaltung-kosten-loeschen-retour"
     }
    ],
    "kontrollen": [
@@ -5200,13 +4231,6 @@
     "spielbar": true
    },
    "text": "Petra Sommer, droit retiré dans la même session, tente verwaltungRepository.kostenLoeschen : refus",
-   "rezept": {
-    "schirm": "kosten",
-    "ankerVorschlag": [
-     "verwaltung-kosten-loeschen-retour"
-    ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.kostenLoeschen : ansicht « kosten », chemin « Kosten › 🗑 Kostenposition entfernen » ; ancre non trouvée dans le code : « verwaltung-kosten-loeschen-retour » n'est pas une ancre du code (2049 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
-   },
    "funktion": [
     "BE|verwaltung|verwaltung-kosten-loeschen-retour"
    ],
@@ -5234,16 +4258,7 @@
     "baustelle": "VT2609-B01 Frankfurt",
     "fahrzeugId": "",
     "mitarbeiterId": "",
-    "verteilungsregel": "direkt",
-    "basis": {
-     "art": "rest",
-     "tabelle": "app_state",
-     "methode": "PATCH",
-     "filter": {
-      "key": "eq.state:verwaltung"
-     },
-     "quelle": "src/modules/verwaltung/repository.js:2617"
-    }
+    "verteilungsregel": "direkt"
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -5253,9 +4268,8 @@
    "lesen": [
     {
      "profil": "verwaltung",
-     "schirm": "kosten",
-     "anker": "verwaltung-kosten-erfassen",
-     "ort": "Kosten › ＋ Kostenposition / Verpflegung je Baustelle"
+     "schirm": "Kosten › ＋ Kostenposition / Verpflegung je Baustelle",
+     "anker": "verwaltung-kosten-erfassen"
     }
    ],
    "kontrollen": [
@@ -5286,13 +4300,6 @@
     "spielbar": true
    },
    "text": "Petra Sommer, droit retiré dans la même session, tente verwaltungRepository.kostenSpeichern : refus",
-   "rezept": {
-    "schirm": "kosten",
-    "ankerVorschlag": [
-     "verwaltung-kosten-erfassen"
-    ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.kostenSpeichern : ansicht « kosten », chemin « Kosten › ＋ Kostenposition / Verpflegung je Baustelle » ; ancre non trouvée dans le code : « verwaltung-kosten-erfassen » n'est pas une ancre du code (2049 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
-   },
    "funktion": [
     "BE|verwaltung|verwaltung-kosten-erfassen",
     "BE|verwaltung|verwaltung-verpflegung-baustelle"
@@ -5316,22 +4323,7 @@
     "id": "{kosten:Verpflegung VT2609-B01 Frankfurt · LAUF 4 essai, au Papierkorb}",
     "grund": "LAUF 4, essai : position remise",
     "akteur": "Petra Sommer",
-    "drole": "verwaltung",
-    "basis": {
-     "art": "rest",
-     "tabelle": "app_state",
-     "methode": "PATCH",
-     "filter": {
-      "key": "eq.state:verwaltung"
-     },
-     "quelle": "src/modules/verwaltung/repository.js:2696",
-     "weitere": [
-      {
-       "clef": "state:statistik",
-       "quelle": "src/modules/verwaltung/repository.js:2702"
-      }
-     ]
-    }
+    "drole": "verwaltung"
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -5341,9 +4333,8 @@
    "lesen": [
     {
      "profil": "verwaltung",
-     "schirm": "kosten",
-     "anker": "verwaltung-kosten-loeschen-retour",
-     "ort": "Kosten › Papierkorb › ↩ wiederherstellen"
+     "schirm": "Kosten › Papierkorb › ↩ wiederherstellen",
+     "anker": "verwaltung-kosten-loeschen-retour"
     }
    ],
    "kontrollen": [
@@ -5374,13 +4365,6 @@
     "spielbar": true
    },
    "text": "Petra Sommer, droit retiré dans la même session, tente verwaltungRepository.kostenWiederherstellen : refus",
-   "rezept": {
-    "schirm": "kosten",
-    "ankerVorschlag": [
-     "verwaltung-kosten-loeschen-retour"
-    ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.kostenWiederherstellen : ansicht « kosten », chemin « Kosten › Papierkorb › ↩ wiederherstellen » ; ancre non trouvée dans le code : « verwaltung-kosten-loeschen-retour » n'est pas une ancre du code (2049 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
-   },
    "funktion": [
     "BE|verwaltung|verwaltung-kosten-loeschen-retour"
    ],
@@ -5401,16 +4385,7 @@
    "tor": "verwaltungRepository.medizinischOeffnen",
    "eingabe": {
     "dokumentId": "{dokument:m12/Bahnarzt-Untersuchung}",
-    "akteur": "Petra Sommer",
-    "basis": {
-     "art": "rest",
-     "tabelle": "app_state",
-     "methode": "PATCH",
-     "filter": {
-      "key": "eq.state:personalakte"
-     },
-     "quelle": "src/modules/verwaltung/repository.js:1643"
-    }
+    "akteur": "Petra Sommer"
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -5420,9 +4395,8 @@
    "lesen": [
     {
      "profil": "verwaltung",
-     "schirm": "medizinisch",
-     "anker": "verwaltung-medizinisch-oeffnen",
-     "ort": "Medizinische Unterlagen › 🔓 Öffnen (protokolliert)"
+     "schirm": "Medizinische Unterlagen › 🔓 Öffnen (protokolliert)",
+     "anker": "verwaltung-medizinisch-oeffnen"
     }
    ],
    "kontrollen": [
@@ -5453,13 +4427,6 @@
     "spielbar": true
    },
    "text": "Petra Sommer, droit retiré dans la même session, tente verwaltungRepository.medizinischOeffnen : refus",
-   "rezept": {
-    "schirm": "medizinisch",
-    "ankerVorschlag": [
-     "verwaltung-medizinisch-oeffnen"
-    ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.medizinischOeffnen : ansicht « medizinisch », chemin « Medizinische Unterlagen › 🔓 Öffnen (protokolliert) » ; ancre non trouvée dans le code : « verwaltung-medizinisch-oeffnen » n'est pas une ancre du code (2049 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
-   },
    "funktion": [
     "BE|verwaltung|verwaltung-medizinisch-oeffnen"
    ],
@@ -5482,16 +4449,7 @@
     "mitarbeiterId": "m15",
     "akteur": "Petra Sommer",
     "mitarbeiterName": "Burak Şahin",
-    "grund": "Austritt",
-    "basis": {
-     "art": "rest",
-     "tabelle": "app_state",
-     "methode": "PATCH",
-     "filter": {
-      "key": "eq.state:verwaltung"
-     },
-     "quelle": "src/modules/verwaltung/repository.js:1024"
-    }
+    "grund": "Austritt"
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -5501,9 +4459,8 @@
    "lesen": [
     {
      "profil": "verwaltung",
-     "schirm": "stamm",
-     "anker": "verwaltung-stamm-mitarbeiter-entfernen",
-     "ort": "Stammdaten › × (Austritt)"
+     "schirm": "Stammdaten › × (Austritt)",
+     "anker": "verwaltung-stamm-mitarbeiter-entfernen"
     }
    ],
    "kontrollen": [
@@ -5534,13 +4491,6 @@
     "spielbar": true
    },
    "text": "Petra Sommer, droit retiré dans la même session, tente verwaltungRepository.mitarbeiterEntfernt : refus",
-   "rezept": {
-    "schirm": "stamm",
-    "ankerVorschlag": [
-     "verwaltung-stamm-mitarbeiter-entfernen"
-    ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.mitarbeiterEntfernt : ansicht « stamm », chemin « Stammdaten › × (Austritt) » ; ancre non trouvée dans le code : « verwaltung-stamm-mitarbeiter-entfernen » n'est pas une ancre du code (2049 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
-   },
    "funktion": [
     "BE|verwaltung|verwaltung-stamm-mitarbeiter-entfernen"
    ],
@@ -5562,16 +4512,7 @@
    "eingabe": {
     "id": "vt2609-psa-art-weste",
     "grund": "LAUF 4, essai : Artikel doppelt angelegt",
-    "akteur": "Petra Sommer",
-    "basis": {
-     "art": "rest",
-     "tabelle": "app_state",
-     "methode": "PATCH",
-     "filter": {
-      "key": "eq.state:verwaltung"
-     },
-     "quelle": "src/modules/verwaltung/repository.js:2808"
-    }
+    "akteur": "Petra Sommer"
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -5581,9 +4522,8 @@
    "lesen": [
     {
      "profil": "verwaltung",
-     "schirm": "psakleidung",
-     "anker": "verwaltung-psa-artikel",
-     "ort": "PSA & Kleidung › PSA-Artikel › 🗑 (Papierkorb)"
+     "schirm": "PSA & Kleidung › PSA-Artikel › 🗑 (Papierkorb)",
+     "anker": "verwaltung-psa-artikel"
     }
    ],
    "kontrollen": [
@@ -5614,13 +4554,6 @@
     "spielbar": true
    },
    "text": "Petra Sommer, droit retiré dans la même session, tente verwaltungRepository.psaArtikelLoeschen : refus",
-   "rezept": {
-    "schirm": "psakleidung",
-    "ankerVorschlag": [
-     "verwaltung-psa-artikel"
-    ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.psaArtikelLoeschen : ansicht « psakleidung », chemin « PSA & Kleidung › PSA-Artikel › 🗑 (Papierkorb) » ; ancre non trouvée dans le code : « verwaltung-psa-artikel » n'est pas une ancre du code (2049 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
-   },
    "funktion": [
     "BE|verwaltung|verwaltung-psa-artikel"
    ],
@@ -5645,16 +4578,7 @@
     "groesse": "L",
     "einheit": "Stück",
     "bestand": 20,
-    "mindest": 5,
-    "basis": {
-     "art": "rest",
-     "tabelle": "app_state",
-     "methode": "PATCH",
-     "filter": {
-      "key": "eq.state:verwaltung"
-     },
-     "quelle": "src/modules/verwaltung/repository.js:2778"
-    }
+    "mindest": 5
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -5664,9 +4588,8 @@
    "lesen": [
     {
      "profil": "verwaltung",
-     "schirm": "psakleidung",
-     "anker": "verwaltung-psa-artikel",
-     "ort": "PSA & Kleidung › ＋ PSA-Artikel"
+     "schirm": "PSA & Kleidung › ＋ PSA-Artikel",
+     "anker": "verwaltung-psa-artikel"
     }
    ],
    "kontrollen": [
@@ -5697,13 +4620,6 @@
     "spielbar": true
    },
    "text": "Petra Sommer, droit retiré dans la même session, tente verwaltungRepository.psaArtikelSpeichern : refus",
-   "rezept": {
-    "schirm": "psakleidung",
-    "ankerVorschlag": [
-     "verwaltung-psa-artikel"
-    ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.psaArtikelSpeichern : ansicht « psakleidung », chemin « PSA & Kleidung › ＋ PSA-Artikel » ; ancre non trouvée dans le code : « verwaltung-psa-artikel » n'est pas une ancre du code (2049 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
-   },
    "funktion": [
     "BE|verwaltung|verwaltung-psa-artikel"
    ],
@@ -5726,16 +4642,7 @@
     "id": "vt2609-psa-art-weste",
     "grund": "LAUF 4, essai : Artikel wird gebraucht",
     "akteur": "Petra Sommer",
-    "drole": "verwaltung",
-    "basis": {
-     "art": "rest",
-     "tabelle": "app_state",
-     "methode": "PATCH",
-     "filter": {
-      "key": "eq.state:verwaltung"
-     },
-     "quelle": "src/modules/verwaltung/repository.js:2835"
-    }
+    "drole": "verwaltung"
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -5745,9 +4652,8 @@
    "lesen": [
     {
      "profil": "verwaltung",
-     "schirm": "psakleidung",
-     "anker": "verwaltung-psa-artikel",
-     "ort": "PSA & Kleidung › Papierkorb › ↩ wiederherstellen"
+     "schirm": "PSA & Kleidung › Papierkorb › ↩ wiederherstellen",
+     "anker": "verwaltung-psa-artikel"
     }
    ],
    "kontrollen": [
@@ -5778,13 +4684,6 @@
     "spielbar": true
    },
    "text": "Petra Sommer, droit retiré dans la même session, tente verwaltungRepository.psaArtikelWiederherstellen : refus",
-   "rezept": {
-    "schirm": "psakleidung",
-    "ankerVorschlag": [
-     "verwaltung-psa-artikel"
-    ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.psaArtikelWiederherstellen : ansicht « psakleidung », chemin « PSA & Kleidung › Papierkorb › ↩ wiederherstellen » ; ancre non trouvée dans le code : « verwaltung-psa-artikel » n'est pas une ancre du code (2049 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
-   },
    "funktion": [
     "BE|verwaltung|verwaltung-psa-artikel"
    ],
@@ -5804,16 +4703,7 @@
    "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.psaBestellungLiefern (src/modules/verwaltung/repository.js:3243)",
    "tor": "verwaltungRepository.psaBestellungLiefern",
    "eingabe": {
-    "id": "vt2609-psa-best-01",
-    "basis": {
-     "art": "rest",
-     "tabelle": "app_state",
-     "methode": "PATCH",
-     "filter": {
-      "key": "eq.state:verwaltung"
-     },
-     "quelle": "src/modules/verwaltung/repository.js:2914"
-    }
+    "id": "vt2609-psa-best-01"
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -5823,9 +4713,8 @@
    "lesen": [
     {
      "profil": "verwaltung",
-     "schirm": "psakleidung",
-     "anker": "verwaltung-psa-livraison",
-     "ort": "PSA & Kleidung › Bestellungen › ✓ Buchen"
+     "schirm": "PSA & Kleidung › Bestellungen › ✓ Buchen",
+     "anker": "verwaltung-psa-livraison"
     }
    ],
    "kontrollen": [
@@ -5856,13 +4745,6 @@
     "spielbar": true
    },
    "text": "Petra Sommer, droit retiré dans la même session, tente verwaltungRepository.psaBestellungLiefern : refus",
-   "rezept": {
-    "schirm": "psakleidung",
-    "ankerVorschlag": [
-     "verwaltung-psa-livraison"
-    ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.psaBestellungLiefern : ansicht « psakleidung », chemin « PSA & Kleidung › Bestellungen › ✓ Buchen » ; ancre non trouvée dans le code : « verwaltung-psa-livraison » n'est pas une ancre du code (2049 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
-   },
    "funktion": [
     "BE|verwaltung|verwaltung-psa-livraison"
    ],
@@ -5884,16 +4766,7 @@
    "eingabe": {
     "id": "vt2609-psa-best-01",
     "grund": "LAUF 4, essai : Bestellung irrtümlich erfasst",
-    "akteur": "Petra Sommer",
-    "basis": {
-     "art": "rest",
-     "tabelle": "app_state",
-     "methode": "PATCH",
-     "filter": {
-      "key": "eq.state:verwaltung"
-     },
-     "quelle": "src/modules/verwaltung/repository.js:3006"
-    }
+    "akteur": "Petra Sommer"
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -5903,9 +4776,8 @@
    "lesen": [
     {
      "profil": "verwaltung",
-     "schirm": "psakleidung",
-     "anker": "verwaltung-psa-bestellung-loeschen-retour",
-     "ort": "PSA & Kleidung › Bestellungen › 🗑 (Papierkorb)"
+     "schirm": "PSA & Kleidung › Bestellungen › 🗑 (Papierkorb)",
+     "anker": "verwaltung-psa-bestellung-loeschen-retour"
     }
    ],
    "kontrollen": [
@@ -5936,13 +4808,6 @@
     "spielbar": true
    },
    "text": "Petra Sommer, droit retiré dans la même session, tente verwaltungRepository.psaBestellungLoeschen : refus",
-   "rezept": {
-    "schirm": "psakleidung",
-    "ankerVorschlag": [
-     "verwaltung-psa-bestellung-loeschen-retour"
-    ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.psaBestellungLoeschen : ansicht « psakleidung », chemin « PSA & Kleidung › Bestellungen › 🗑 (Papierkorb) » ; ancre non trouvée dans le code : « verwaltung-psa-bestellung-loeschen-retour » n'est pas une ancre du code (2049 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
-   },
    "funktion": [
     "BE|verwaltung|verwaltung-psa-bestellung-loeschen-retour"
    ],
@@ -5968,16 +4833,7 @@
     "lieferant": "VT2609 Arbeitsschutz GmbH",
     "betrag": 200,
     "datum": "2026-11-26",
-    "status": "bestellt",
-    "basis": {
-     "art": "rest",
-     "tabelle": "app_state",
-     "methode": "PATCH",
-     "filter": {
-      "key": "eq.state:verwaltung"
-     },
-     "quelle": "src/modules/verwaltung/repository.js:2878"
-    }
+    "status": "bestellt"
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -5987,9 +4843,8 @@
    "lesen": [
     {
      "profil": "verwaltung",
-     "schirm": "psakleidung",
-     "anker": "verwaltung-psa-bestellung-anlegen",
-     "ort": "PSA & Kleidung › ＋ Bestellung"
+     "schirm": "PSA & Kleidung › ＋ Bestellung",
+     "anker": "verwaltung-psa-bestellung-anlegen"
     }
    ],
    "kontrollen": [
@@ -6020,13 +4875,6 @@
     "spielbar": true
    },
    "text": "Petra Sommer, droit retiré dans la même session, tente verwaltungRepository.psaBestellungSpeichern : refus",
-   "rezept": {
-    "schirm": "psakleidung",
-    "ankerVorschlag": [
-     "verwaltung-psa-bestellung-anlegen"
-    ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.psaBestellungSpeichern : ansicht « psakleidung », chemin « PSA & Kleidung › ＋ Bestellung » ; ancre non trouvée dans le code : « verwaltung-psa-bestellung-anlegen » n'est pas une ancre du code (2049 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
-   },
    "funktion": [
     "BE|verwaltung|verwaltung-psa-bestellung-anlegen"
    ],
@@ -6049,16 +4897,7 @@
     "id": "vt2609-psa-best-01",
     "grund": "LAUF 4, essai : Bestellung wird doch gebraucht",
     "akteur": "Petra Sommer",
-    "drole": "verwaltung",
-    "basis": {
-     "art": "rest",
-     "tabelle": "app_state",
-     "methode": "PATCH",
-     "filter": {
-      "key": "eq.state:verwaltung"
-     },
-     "quelle": "src/modules/verwaltung/repository.js:3052"
-    }
+    "drole": "verwaltung"
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -6068,9 +4907,8 @@
    "lesen": [
     {
      "profil": "verwaltung",
-     "schirm": "psakleidung",
-     "anker": "verwaltung-psa-bestellung-loeschen-retour",
-     "ort": "PSA & Kleidung › Papierkorb › ↩ wiederherstellen (Bestellung)"
+     "schirm": "PSA & Kleidung › Papierkorb › ↩ wiederherstellen (Bestellung)",
+     "anker": "verwaltung-psa-bestellung-loeschen-retour"
     }
    ],
    "kontrollen": [
@@ -6101,13 +4939,6 @@
     "spielbar": true
    },
    "text": "Petra Sommer, droit retiré dans la même session, tente verwaltungRepository.psaBestellungWiederherstellen : refus",
-   "rezept": {
-    "schirm": "psakleidung",
-    "ankerVorschlag": [
-     "verwaltung-psa-bestellung-loeschen-retour"
-    ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.psaBestellungWiederherstellen : ansicht « psakleidung », chemin « PSA & Kleidung › Papierkorb › ↩ wiederherstellen (Bestellung) » ; ancre non trouvée dans le code : « verwaltung-psa-bestellung-loeschen-retour » n'est pas une ancre du code (2049 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
-   },
    "funktion": [
     "BE|verwaltung|verwaltung-psa-bestellung-loeschen-retour"
    ],
@@ -6130,16 +4961,7 @@
     "id": "vt2609-psa-best-01",
     "grund": "LAUF 4, essai : Lieferung nicht eingetroffen",
     "akteur": "Petra Sommer",
-    "drole": "verwaltung",
-    "basis": {
-     "art": "rest",
-     "tabelle": "app_state",
-     "methode": "PATCH",
-     "filter": {
-      "key": "eq.state:verwaltung"
-     },
-     "quelle": "src/modules/verwaltung/repository.js:2951"
-    }
+    "drole": "verwaltung"
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -6149,9 +4971,8 @@
    "lesen": [
     {
      "profil": "verwaltung",
-     "schirm": "psakleidung",
-     "anker": "verwaltung-psa-livraison",
-     "ort": "PSA & Kleidung › Bestellungen › ↩ zurücknehmen (Lieferung)"
+     "schirm": "PSA & Kleidung › Bestellungen › ↩ zurücknehmen (Lieferung)",
+     "anker": "verwaltung-psa-livraison"
     }
    ],
    "kontrollen": [
@@ -6182,13 +5003,6 @@
     "spielbar": true
    },
    "text": "Petra Sommer, droit retiré dans la même session, tente verwaltungRepository.psaLieferungStornieren : refus",
-   "rezept": {
-    "schirm": "psakleidung",
-    "ankerVorschlag": [
-     "verwaltung-psa-livraison"
-    ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.psaLieferungStornieren : ansicht « psakleidung », chemin « PSA & Kleidung › Bestellungen › ↩ zurücknehmen (Lieferung) » ; ancre non trouvée dans le code : « verwaltung-psa-livraison » n'est pas une ancre du code (2049 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
-   },
    "funktion": [
     "BE|verwaltung|verwaltung-psa-livraison"
    ],
@@ -6210,16 +5024,7 @@
    "eingabe": {
     "id": "vt2609-up-m02-2026-12-01",
     "grund": "LAUF 4, essai : Schulung doppelt angelegt",
-    "akteur": "Petra Sommer",
-    "basis": {
-     "art": "rest",
-     "tabelle": "app_state",
-     "methode": "PATCH",
-     "filter": {
-      "key": "eq.state:verwaltung"
-     },
-     "quelle": "src/modules/verwaltung/repository.js:1775"
-    }
+    "akteur": "Petra Sommer"
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -6229,9 +5034,8 @@
    "lesen": [
     {
      "profil": "verwaltung",
-     "schirm": "schulungen",
-     "anker": "verwaltung-schulung-loeschen-retour",
-     "ort": "Schulungen › 🗑 (Papierkorb)"
+     "schirm": "Schulungen › 🗑 (Papierkorb)",
+     "anker": "verwaltung-schulung-loeschen-retour"
     }
    ],
    "kontrollen": [
@@ -6262,13 +5066,6 @@
     "spielbar": true
    },
    "text": "Petra Sommer, droit retiré dans la même session, tente verwaltungRepository.schulungLoeschen : refus",
-   "rezept": {
-    "schirm": "schulungen",
-    "ankerVorschlag": [
-     "verwaltung-schulung-loeschen-retour"
-    ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.schulungLoeschen : ansicht « schulungen », chemin « Schulungen › 🗑 (Papierkorb) » ; ancre non trouvée dans le code : « verwaltung-schulung-loeschen-retour » n'est pas une ancre du code (2049 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
-   },
    "funktion": [
     "BE|verwaltung|verwaltung-schulung-loeschen-retour"
    ],
@@ -6293,16 +5090,7 @@
     "thema": "Sicherheitsunterweisung (UP)",
     "von": "2026-12-01",
     "bis": "2026-12-01",
-    "bezahlt": "offen",
-    "basis": {
-     "art": "rest",
-     "tabelle": "app_state",
-     "methode": "PATCH",
-     "filter": {
-      "key": "eq.state:verwaltung"
-     },
-     "quelle": "src/modules/verwaltung/repository.js:1707"
-    }
+    "bezahlt": "offen"
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -6312,9 +5100,8 @@
    "lesen": [
     {
      "profil": "verwaltung",
-     "schirm": "schulungen",
-     "anker": "verwaltung-schulung-anlegen",
-     "ort": "Schulungen › ＋ Schulung"
+     "schirm": "Schulungen › ＋ Schulung",
+     "anker": "verwaltung-schulung-anlegen"
     }
    ],
    "kontrollen": [
@@ -6345,13 +5132,6 @@
     "spielbar": true
    },
    "text": "Petra Sommer, droit retiré dans la même session, tente verwaltungRepository.schulungSpeichern : refus",
-   "rezept": {
-    "schirm": "schulungen",
-    "ankerVorschlag": [
-     "verwaltung-schulung-anlegen"
-    ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.schulungSpeichern : ansicht « schulungen », chemin « Schulungen › ＋ Schulung » ; ancre non trouvée dans le code : « verwaltung-schulung-anlegen » n'est pas une ancre du code (2049 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
-   },
    "funktion": [
     "BE|verwaltung|verwaltung-schulung-anlegen",
     "BE|verwaltung|verwaltung-schulung-bezahlt"
@@ -6375,16 +5155,7 @@
     "id": "vt2609-up-m02-2026-12-01",
     "grund": "LAUF 4, essai : Schulung wird doch gebraucht",
     "akteur": "Petra Sommer",
-    "drole": "verwaltung",
-    "basis": {
-     "art": "rest",
-     "tabelle": "app_state",
-     "methode": "PATCH",
-     "filter": {
-      "key": "eq.state:verwaltung"
-     },
-     "quelle": "src/modules/verwaltung/repository.js:1810"
-    }
+    "drole": "verwaltung"
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -6394,9 +5165,8 @@
    "lesen": [
     {
      "profil": "verwaltung",
-     "schirm": "schulungen",
-     "anker": "verwaltung-schulung-loeschen-retour",
-     "ort": "Schulungen › Papierkorb › ↩ wiederherstellen"
+     "schirm": "Schulungen › Papierkorb › ↩ wiederherstellen",
+     "anker": "verwaltung-schulung-loeschen-retour"
     }
    ],
    "kontrollen": [
@@ -6427,13 +5197,6 @@
     "spielbar": true
    },
    "text": "Petra Sommer, droit retiré dans la même session, tente verwaltungRepository.schulungWiederherstellen : refus",
-   "rezept": {
-    "schirm": "schulungen",
-    "ankerVorschlag": [
-     "verwaltung-schulung-loeschen-retour"
-    ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.schulungWiederherstellen : ansicht « schulungen », chemin « Schulungen › Papierkorb › ↩ wiederherstellen » ; ancre non trouvée dans le code : « verwaltung-schulung-loeschen-retour » n'est pas une ancre du code (2049 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
-   },
    "funktion": [
     "BE|verwaltung|verwaltung-schulung-loeschen-retour"
    ],
@@ -6456,16 +5219,7 @@
     "jahr": 2026,
     "grund": "LAUF 4, essai : Verfall auf das falsche Jahr gebucht",
     "akteur": "Petra Sommer",
-    "drole": "verwaltung",
-    "basis": {
-     "art": "rest",
-     "tabelle": "app_state",
-     "methode": "PATCH",
-     "filter": {
-      "key": "eq.state:verwaltung"
-     },
-     "quelle": "src/modules/verwaltung/repository.js:2301"
-    }
+    "drole": "verwaltung"
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -6475,9 +5229,8 @@
    "lesen": [
     {
      "profil": "verwaltung",
-     "schirm": "urlaubverw",
-     "anker": "verwaltung-verfall-aufheben",
-     "ort": "Urlaub-Verwaltung › ↩ Verfall aufheben"
+     "schirm": "Urlaub-Verwaltung › ↩ Verfall aufheben",
+     "anker": "verwaltung-verfall-aufheben"
     }
    ],
    "kontrollen": [
@@ -6508,13 +5261,6 @@
     "spielbar": true
    },
    "text": "Petra Sommer, droit retiré dans la même session, tente verwaltungRepository.uebertragVerfallAufheben : refus",
-   "rezept": {
-    "schirm": "urlaubverw",
-    "ankerVorschlag": [
-     "verwaltung-verfall-aufheben"
-    ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.uebertragVerfallAufheben : ansicht « urlaubverw », chemin « Urlaub-Verwaltung › ↩ Verfall aufheben » ; ancre non trouvée dans le code : « verwaltung-verfall-aufheben » n'est pas une ancre du code (2049 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
-   },
    "funktion": [
     "BE|verwaltung|verwaltung-verfall-aufheben"
    ],
@@ -6552,16 +5298,7 @@
      "Stefan Huber (1)",
      "Burak Şahin (1)"
     ],
-    "akteur": "Petra Sommer",
-    "basis": {
-     "art": "rest",
-     "tabelle": "app_state",
-     "methode": "PATCH",
-     "filter": {
-      "key": "eq.state:verwaltung"
-     },
-     "quelle": "src/modules/verwaltung/repository.js:2269"
-    }
+    "akteur": "Petra Sommer"
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -6571,9 +5308,8 @@
    "lesen": [
     {
      "profil": "verwaltung",
-     "schirm": "urlaubverw",
-     "anker": "urlaubverw",
-     "ort": "Urlaub-Verwaltung (à l'ouverture de l'écran, sans bouton)"
+     "schirm": "Urlaub-Verwaltung (à l'ouverture de l'écran, sans bouton)",
+     "anker": "urlaubverw"
     }
    ],
    "kontrollen": [
@@ -6604,10 +5340,6 @@
     "spielbar": true
    },
    "text": "Petra Sommer, droit retiré dans la même session, tente verwaltungRepository.uebertragVerfallBuchen : refus",
-   "rezept": {
-    "schirm": "urlaubverw",
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.uebertragVerfallBuchen : ansicht « urlaubverw », chemin « Urlaub-Verwaltung (à l'ouverture de l'écran, sans bouton) »"
-   },
    "nach": [
     "2026-12-07|master|rechte-entzug|verwaltung|verwaltung#kontrolle"
    ]
@@ -6626,16 +5358,7 @@
    "eingabe": {
     "maId": "m03",
     "jahr": 2027,
-    "akteur": "Petra Sommer",
-    "basis": {
-     "art": "rest",
-     "tabelle": "app_state",
-     "methode": "PATCH",
-     "filter": {
-      "key": "eq.state:verwaltung"
-     },
-     "quelle": "src/modules/verwaltung/repository.js:1946"
-    }
+    "akteur": "Petra Sommer"
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -6645,9 +5368,8 @@
    "lesen": [
     {
      "profil": "verwaltung",
-     "schirm": "urlaubverw",
-     "anker": "urlaubverw",
-     "ort": "Urlaub-Verwaltung (à l'ouverture d'un dossier, sans bouton)"
+     "schirm": "Urlaub-Verwaltung (à l'ouverture d'un dossier, sans bouton)",
+     "anker": "urlaubverw"
     }
    ],
    "kontrollen": [
@@ -6678,10 +5400,6 @@
     "spielbar": true
    },
    "text": "Petra Sommer, droit retiré dans la même session, tente verwaltungRepository.urlaubJahrUebernehmen : refus",
-   "rezept": {
-    "schirm": "urlaubverw",
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.urlaubJahrUebernehmen : ansicht « urlaubverw », chemin « Urlaub-Verwaltung (à l'ouverture d'un dossier, sans bouton) »"
-   },
    "nach": [
     "2026-12-07|master|rechte-entzug|verwaltung|verwaltung#kontrolle"
    ]
@@ -6710,16 +5428,7 @@
       "uebertrag": 1
      }
     },
-    "akteur": "Petra Sommer",
-    "basis": {
-     "art": "rest",
-     "tabelle": "app_state",
-     "methode": "PATCH",
-     "filter": {
-      "key": "eq.state:verwaltung"
-     },
-     "quelle": "src/modules/verwaltung/repository.js:1911"
-    }
+    "akteur": "Petra Sommer"
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -6729,9 +5438,8 @@
    "lesen": [
     {
      "profil": "verwaltung",
-     "schirm": "urlaubverw",
-     "anker": "verwaltung-urlaubskonto-bearbeiten",
-     "ort": "Urlaub-Verwaltung › Urlaubs-Dossier › ✎ bearbeiten"
+     "schirm": "Urlaub-Verwaltung › Urlaubs-Dossier › ✎ bearbeiten",
+     "anker": "verwaltung-urlaubskonto-bearbeiten"
     }
    ],
    "kontrollen": [
@@ -6762,13 +5470,6 @@
     "spielbar": true
    },
    "text": "Petra Sommer, droit retiré dans la même session, tente verwaltungRepository.urlaubSpeichern : refus",
-   "rezept": {
-    "schirm": "urlaubverw",
-    "anker": [
-     "verwaltung-urlaubskonto-bearbeiten"
-    ],
-    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:1962 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.urlaubSpeichern : ansicht « urlaubverw », chemin « Urlaub-Verwaltung › Urlaubs-Dossier › ✎ bearbeiten »"
-   },
    "funktion": [
     "BE|verwaltung|verwaltung-urlaubskonto-bearbeiten"
    ],
@@ -6791,16 +5492,7 @@
     "maId": "m15",
     "antragId": "vt2609-urlaub-m15-2026-11-30",
     "akteur": "Petra Sommer",
-    "grund": "Antrag storniert: Urlaub zurückgebucht",
-    "basis": {
-     "art": "rest",
-     "tabelle": "app_state",
-     "methode": "PATCH",
-     "filter": {
-      "key": "eq.state:verwaltung"
-     },
-     "quelle": "src/modules/verwaltung/repository.js:2580"
-    }
+    "grund": "Antrag storniert: Urlaub zurückgebucht"
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -6810,9 +5502,8 @@
    "lesen": [
     {
      "profil": "verwaltung",
-     "schirm": "antr",
-     "anker": "teamleiter-antrag-urlaub",
-     "ort": "Anträge › Urlaub storniert ou abgelehnt après coup"
+     "schirm": "Anträge › Urlaub storniert ou abgelehnt après coup",
+     "anker": "teamleiter-antrag-urlaub"
     }
    ],
    "kontrollen": [
@@ -6843,13 +5534,6 @@
     "spielbar": true
    },
    "text": "Petra Sommer, droit retiré dans la même session, tente verwaltungRepository.urlaubStornieren : refus",
-   "rezept": {
-    "schirm": "antr",
-    "ankerVorschlag": [
-     "teamleiter-antrag-urlaub"
-    ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.urlaubStornieren : ansicht « antr », chemin « Anträge › Urlaub storniert ou abgelehnt après coup » ; ancre non trouvée dans le code : « teamleiter-antrag-urlaub » n'est pas une ancre du code (2049 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
-   },
    "funktion": [
     "BE|teamleiter|teamleiter-antrag-urlaub"
    ],
@@ -6873,16 +5557,7 @@
     "antragId": "vt2609-urlaub-m15-2026-11-30",
     "von": "2026-11-30",
     "bis": "2026-11-30",
-    "akteur": "Petra Sommer",
-    "basis": {
-     "art": "rest",
-     "tabelle": "app_state",
-     "methode": "PATCH",
-     "filter": {
-      "key": "eq.state:verwaltung"
-     },
-     "quelle": "src/modules/verwaltung/repository.js:1997"
-    }
+    "akteur": "Petra Sommer"
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -6892,9 +5567,8 @@
    "lesen": [
     {
      "profil": "verwaltung",
-     "schirm": "antr",
-     "anker": "teamleiter-antrag-urlaub",
-     "ort": "Anträge › Urlaub genehmigen"
+     "schirm": "Anträge › Urlaub genehmigen",
+     "anker": "teamleiter-antrag-urlaub"
     }
    ],
    "kontrollen": [
@@ -6925,13 +5599,6 @@
     "spielbar": true
    },
    "text": "Petra Sommer, droit retiré dans la même session, tente verwaltungRepository.urlaubVerbuchen : refus",
-   "rezept": {
-    "schirm": "antr",
-    "ankerVorschlag": [
-     "teamleiter-antrag-urlaub"
-    ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.urlaubVerbuchen : ansicht « antr », chemin « Anträge › Urlaub genehmigen » ; ancre non trouvée dans le code : « teamleiter-antrag-urlaub » n'est pas une ancre du code (2049 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
-   },
    "funktion": [
     "BE|teamleiter|teamleiter-antrag-urlaub"
    ],
@@ -6953,16 +5620,7 @@
    "eingabe": {
     "grund": "LAUF 4, essai : falsche Vorlage hochgeladen",
     "akteur": "Petra Sommer",
-    "drole": "verwaltung",
-    "basis": {
-     "art": "rest",
-     "tabelle": "app_state",
-     "methode": "PATCH",
-     "filter": {
-      "key": "eq.state:verwaltung"
-     },
-     "quelle": "src/modules/verwaltung/repository.js:2249"
-    }
+    "drole": "verwaltung"
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -6972,9 +5630,8 @@
    "lesen": [
     {
      "profil": "verwaltung",
-     "schirm": "urlaubverw",
-     "anker": "verwaltung-urlaub-vorlage",
-     "ort": "Urlaub-Verwaltung › 🗑 Vorlage entfernen"
+     "schirm": "Urlaub-Verwaltung › 🗑 Vorlage entfernen",
+     "anker": "verwaltung-urlaub-vorlage"
     }
    ],
    "kontrollen": [
@@ -7005,13 +5662,6 @@
     "spielbar": true
    },
    "text": "Petra Sommer, droit retiré dans la même session, tente verwaltungRepository.urlaubVorlageEntfernen : refus",
-   "rezept": {
-    "schirm": "urlaubverw",
-    "ankerVorschlag": [
-     "verwaltung-urlaub-vorlage"
-    ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.urlaubVorlageEntfernen : ansicht « urlaubverw », chemin « Urlaub-Verwaltung › 🗑 Vorlage entfernen » ; ancre non trouvée dans le code : « verwaltung-urlaub-vorlage » n'est pas une ancre du code (2049 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
-   },
    "funktion": [
     "BE|verwaltung|verwaltung-urlaub-vorlage"
    ],
@@ -7033,16 +5683,7 @@
    "eingabe": {
     "fileId": "urlaubvorlage-vt2609-01",
     "fname": "Urlaubsantrag-Vorlage-2026.pdf",
-    "akteur": "Petra Sommer",
-    "basis": {
-     "art": "rest",
-     "tabelle": "app_state",
-     "methode": "PATCH",
-     "filter": {
-      "key": "eq.state:verwaltung"
-     },
-     "quelle": "src/modules/verwaltung/repository.js:2218"
-    }
+    "akteur": "Petra Sommer"
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -7052,9 +5693,8 @@
    "lesen": [
     {
      "profil": "verwaltung",
-     "schirm": "urlaubverw",
-     "anker": "verwaltung-urlaub-vorlage",
-     "ort": "Urlaub-Verwaltung › 📤 Vorlage hochladen"
+     "schirm": "Urlaub-Verwaltung › 📤 Vorlage hochladen",
+     "anker": "verwaltung-urlaub-vorlage"
     }
    ],
    "kontrollen": [
@@ -7085,13 +5725,6 @@
     "spielbar": true
    },
    "text": "Petra Sommer, droit retiré dans la même session, tente verwaltungRepository.urlaubVorlageSetzen : refus",
-   "rezept": {
-    "schirm": "urlaubverw",
-    "ankerVorschlag": [
-     "verwaltung-urlaub-vorlage"
-    ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.urlaubVorlageSetzen : ansicht « urlaubverw », chemin « Urlaub-Verwaltung › 📤 Vorlage hochladen » ; ancre non trouvée dans le code : « verwaltung-urlaub-vorlage » n'est pas une ancre du code (2049 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
-   },
    "funktion": [
     "BE|verwaltung|verwaltung-urlaub-vorlage"
    ],
@@ -7138,13 +5771,6 @@
     "spielbar": true
    },
    "text": "Le Master rend le droit « Personalakte & Verwaltung » à Petra Sommer",
-   "rezept": {
-    "schirm": "stamm",
-    "ankerVorschlag": [
-     "master-schreibrecht-case"
-    ],
-    "quelle": "fiche BE|master|master-schreibrecht-case de src/diagnose/seiten-abdeckung.json : écran Stammdaten, case par rôle et domaine ; ancre non trouvée dans le code : « master-schreibrecht-case » n'est pas une ancre du code (2049 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
-   },
    "nach": [
     "2026-12-07|verwaltung|recht-entzogen|funktionenRepository.funktionenBestaetigen#kontrolle",
     "2026-12-07|verwaltung|recht-entzogen|funktionenRepository.funktionenZuruecknehmen#kontrolle",
@@ -7200,16 +5826,7 @@
    "tor": "fuhrparkRepository.mitarbeiterEntfernt",
    "eingabe": {
     "mitarbeiterId": "m15",
-    "akteur": "Dennis Baum",
-    "basis": {
-     "art": "rest",
-     "tabelle": "app_state",
-     "methode": "PATCH",
-     "filter": {
-      "key": "eq.state:fuhrpark"
-     },
-     "quelle": "src/modules/fuhrpark/repository.js:893"
-    }
+    "akteur": "Dennis Baum"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -7217,9 +5834,8 @@
    "lesen": [
     {
      "profil": "fuhrpark",
-     "schirm": "Stammdaten",
-     "anker": "verwaltung-stamm-mitarbeiter-entfernen",
-     "ort": "Stammdaten › « × », un départ (Austritt), cascade vers le Fuhrpark"
+     "schirm": "Stammdaten › « × » — un départ (Austritt), cascade vers le Fuhrpark",
+     "anker": "verwaltung-stamm-mitarbeiter-entfernen"
     }
    ],
    "kontrollen": [
@@ -7247,13 +5863,6 @@
     "spielbar": true
    },
    "text": "LIVE RIGHT REMOVED (V1) de fuhrparkRepository.mitarbeiterEntfernt : V1 : la porte ne juge pas le droit. Le droit fuhrpark est retiré au profil Fuhrpark en session vivante ; fuhrparkRepository.mitarbeiterEntfernt, appelée telle quelle, ferme encore la période de m15 (ohneWache) ; le refus vit chez l'appelante verwaltungRepository.mitarbeiterEntfernt (domaine verwaltung)",
-   "rezept": {
-    "schirm": "Stammdaten",
-    "ankerVorschlag": [
-     "verwaltung-stamm-mitarbeiter-entfernen"
-    ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.mitarbeiterEntfernt : ansicht « aucune », chemin « Stammdaten › « × », un départ (Austritt), cascade vers le Fuhrpark » ; ancre non trouvée dans le code : « verwaltung-stamm-mitarbeiter-entfernen » n'est pas une ancre du code (2049 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
-   },
    "funktion": [
     "BE|verwaltung|verwaltung-stamm-mitarbeiter-entfernen"
    ]
@@ -7273,16 +5882,7 @@
     "mitarbeiterId": "m15",
     "akteur": "Petra Sommer",
     "mitarbeiterName": "Burak Şahin",
-    "grund": "Austritt",
-    "basis": {
-     "art": "rest",
-     "tabelle": "app_state",
-     "methode": "PATCH",
-     "filter": {
-      "key": "eq.state:material"
-     },
-     "quelle": "src/modules/material/repository.js:2219"
-    }
+    "grund": "Austritt"
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -7321,16 +5921,9 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "Cascade de l'Austritt (Mitarbeiter entfernen) › branche Material"
+    "spielbar": true
    },
    "text": "LIVE RIGHT REMOVED (V1) de materialRepository.mitarbeiterEntfernt : V1 : la porte ne juge pas le droit, retirer le droit `material` ne change rien ici ; le refus vit chez l'appelante verwaltungRepository.mitarbeiterEntfernt : après avoir retiré le droit `verwaltung` au profil Verwaltung, la cascade est refusée avant le Material",
-   "rezept": {
-    "ankerVorschlag": [
-     "material-mitarbeiter-entfernt"
-    ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.mitarbeiterEntfernt : ansicht « aucune », chemin « Cascade de l'Austritt (Mitarbeiter entfernen) › branche Material » ; ancre non trouvée dans le code : « material-mitarbeiter-entfernt » n'est pas une ancre du code (2049 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
-   },
    "funktion": [
     "BE|material|material-mitarbeiter-entfernt · H2|material|material-mitarbeiter-entfernt"
    ]
@@ -7350,16 +5943,7 @@
     "mitarbeiterId": "m15",
     "akteur": "Petra Sommer",
     "mitarbeiterName": "Burak Şahin",
-    "grund": "Austritt",
-    "basis": {
-     "art": "rest",
-     "tabelle": "app_state",
-     "methode": "PATCH",
-     "filter": {
-      "key": "eq.state:unterkunft"
-     },
-     "quelle": "src/modules/unterkunft/repository.js:695"
-    }
+    "grund": "Austritt"
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -7369,9 +5953,8 @@
    "lesen": [
     {
      "profil": "verwaltung",
-     "schirm": "Stammdaten",
-     "anker": "verwaltung-stamm-mitarbeiter-entfernen",
-     "ort": "Stammdaten › × (un départ), cascade sans écran propre"
+     "schirm": "Stammdaten › × (un départ), cascade sans écran propre",
+     "anker": "verwaltung-stamm-mitarbeiter-entfernen"
     }
    ],
    "kontrollen": [
@@ -7402,13 +5985,6 @@
     "spielbar": true
    },
    "text": "LIVE RIGHT REMOVED (V1) de unterkunftRepository.mitarbeiterEntfernt : V1 : la porte ne juge pas le droit ; retirer le droit « Personalakte & Verwaltung » au profil verwaltung ne change rien ici, le refus vit chez l'appelante verwaltungRepository.mitarbeiterEntfernt (Keine Berechtigung ...)",
-   "rezept": {
-    "schirm": "Stammdaten",
-    "ankerVorschlag": [
-     "verwaltung-stamm-mitarbeiter-entfernen"
-    ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftRepository.mitarbeiterEntfernt : ansicht « aucune », chemin « Stammdaten › × (un départ), cascade sans écran propre » ; ancre non trouvée dans le code : « verwaltung-stamm-mitarbeiter-entfernen » n'est pas une ancre du code (2049 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
-   },
    "funktion": [
     "BE|verwaltung|verwaltung-stamm-mitarbeiter-entfernen",
     "BE|verwaltung|verwaltung-unterkunft-vertrag"
@@ -7440,9 +6016,8 @@
    "lesen": [
     {
      "profil": "unterkunft",
-     "schirm": "unterkunft",
-     "anker": "unterkunft-entscheidung.fall.rueckblick.speichern",
-     "ort": "Unterkunft › Entscheidung › Rückblick speichern"
+     "schirm": "Unterkunft › Entscheidung › Rückblick speichern",
+     "anker": "unterkunft-entscheidung.fall.rueckblick.speichern"
     }
    ],
    "kontrollen": [
@@ -7471,13 +6046,6 @@
     "spielbar": true
    },
    "text": "Rita Falk écrit unterkunftEntscheidungRepository.rueckblickSetzen daté de novembre après la clôture : refus",
-   "rezept": {
-    "schirm": "unterkunft",
-    "anker": [
-     "unterkunft-entscheidung.fall.rueckblick.speichern"
-    ],
-    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:1254 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftEntscheidungRepository.rueckblickSetzen : ansicht « unterkunft », chemin « Unterkunft › Entscheidung › Rückblick speichern »"
-   },
    "nach": [
     "2026-12-07|unterkunft|passage|unterkunftEntscheidungRepository.rueckblickSetzen#kontrolle"
    ]
@@ -7505,9 +6073,8 @@
    "lesen": [
     {
      "profil": "verwaltung",
-     "schirm": "stamm",
-     "anker": "verwaltung-stamm-mitarbeiter-entfernen",
-     "ort": "Stammdaten › × (Austritt)"
+     "schirm": "Stammdaten › × (Austritt)",
+     "anker": "verwaltung-stamm-mitarbeiter-entfernen"
     }
    ],
    "kontrollen": [
@@ -7535,13 +6102,6 @@
     "spielbar": true
    },
    "text": "CLOSED MONTH (M2) de verwaltungRepository.mitarbeiterEntfernt : M2 : le 04.12, après la clôture de novembre du 03.12, la cascade du départ passe encore : elle n'écrit que des archives (deletedAt du jour), aucun mois n'est jugé",
-   "rezept": {
-    "schirm": "stamm",
-    "ankerVorschlag": [
-     "verwaltung-stamm-mitarbeiter-entfernen"
-    ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.mitarbeiterEntfernt : ansicht « stamm », chemin « Stammdaten › × (Austritt) » ; ancre non trouvée dans le code : « verwaltung-stamm-mitarbeiter-entfernen » n'est pas une ancre du code (2049 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
-   },
    "funktion": [
     "BE|verwaltung|verwaltung-stamm-mitarbeiter-entfernen"
    ],
@@ -7572,9 +6132,8 @@
    "lesen": [
     {
      "profil": "verwaltung",
-     "schirm": "Stammdaten",
-     "anker": "verwaltung-stamm-mitarbeiter-entfernen",
-     "ort": "Stammdaten › « × », un départ (Austritt), cascade vers le Fuhrpark"
+     "schirm": "Stammdaten › « × » — un départ (Austritt), cascade vers le Fuhrpark",
+     "anker": "verwaltung-stamm-mitarbeiter-entfernen"
     }
    ],
    "kontrollen": [
@@ -7603,13 +6162,6 @@
     "spielbar": true
    },
    "text": "CLOSED MONTH (M3) de fuhrparkRepository.mitarbeiterEntfernt : M3 : l'Austritt daté du 04.12, après la clôture de novembre du 03.12, est tenté par la porte appelante verwaltungRepository.mitarbeiterEntfernt ; elle ne pose aucun verrou du mois, l'Austritt passe et la cascade ferme la période de m15",
-   "rezept": {
-    "schirm": "Stammdaten",
-    "ankerVorschlag": [
-     "verwaltung-stamm-mitarbeiter-entfernen"
-    ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.mitarbeiterEntfernt : ansicht « aucune », chemin « Stammdaten › « × », un départ (Austritt), cascade vers le Fuhrpark » ; ancre non trouvée dans le code : « verwaltung-stamm-mitarbeiter-entfernen » n'est pas une ancre du code (2049 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
-   },
    "funktion": [
     "BE|verwaltung|verwaltung-stamm-mitarbeiter-entfernen"
    ]
@@ -7639,9 +6191,8 @@
    "lesen": [
     {
      "profil": "teamleiter",
-     "schirm": "abweichungen",
-     "anker": "nk.geste.wiedereroeffnen",
-     "ort": "Abweichungen & Maßnahmen"
+     "schirm": "Abweichungen & Maßnahmen",
+     "anker": "nk.geste.wiedereroeffnen"
     }
    ],
    "kontrollen": [
@@ -7668,14 +6219,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "CLOSED MONTH (M2) de nichtkonformitaetenRepository.wiedereroeffnen : M2 : wiedereroeffnen sur un dossier dont le fait date de novembre, rejoué après la clôture du 03.12, écrit encore",
-   "rezept": {
-    "schirm": "abweichungen",
-    "ankerVorschlag": [
-     "nk.geste.wiedereroeffnen"
-    ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.wiedereroeffnen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen » ; ancre non trouvée dans le code : « nk.geste.wiedereroeffnen » n'est pas une ancre du code (2049 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
-   }
+   "text": "CLOSED MONTH (M2) de nichtkonformitaetenRepository.wiedereroeffnen : M2 : wiedereroeffnen sur un dossier dont le fait date de novembre, rejoué après la clôture du 03.12, écrit encore"
   },
   {
    "id": "2026-12-07|verwaltung|ohne-m3|materialRepository.mitarbeiterEntfernt#kontrolle",
@@ -7727,16 +6271,9 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "Cascade de l'Austritt (Mitarbeiter entfernen) › branche Material"
+    "spielbar": true
    },
    "text": "CLOSED MONTH (M3) de materialRepository.mitarbeiterEntfernt : M3 : le monatsschloss appartiendrait à l'appelante, mais verwaltungRepository.mitarbeiterEntfernt ne pose aucun verrou de mois ; un départ tenté après la clôture de novembre passe, et les positions du partant sont marquées",
-   "rezept": {
-    "ankerVorschlag": [
-     "material-mitarbeiter-entfernt"
-    ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.mitarbeiterEntfernt : ansicht « aucune », chemin « Cascade de l'Austritt (Mitarbeiter entfernen) › branche Material » ; ancre non trouvée dans le code : « material-mitarbeiter-entfernt » n'est pas une ancre du code (2049 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
-   },
    "funktion": [
     "BE|material|material-mitarbeiter-entfernt · H2|material|material-mitarbeiter-entfernt"
    ]
@@ -7765,9 +6302,8 @@
    "lesen": [
     {
      "profil": "verwaltung",
-     "schirm": "Stammdaten",
-     "anker": "verwaltung-stamm-mitarbeiter-entfernen",
-     "ort": "Stammdaten › × (un départ), cascade sans écran propre"
+     "schirm": "Stammdaten › × (un départ), cascade sans écran propre",
+     "anker": "verwaltung-stamm-mitarbeiter-entfernen"
     }
    ],
    "kontrollen": [
@@ -7794,13 +6330,6 @@
     "spielbar": true
    },
    "text": "Petra Sommer écrit unterkunftRepository.mitarbeiterEntfernt daté de novembre après la clôture : refus",
-   "rezept": {
-    "schirm": "Stammdaten",
-    "ankerVorschlag": [
-     "verwaltung-stamm-mitarbeiter-entfernen"
-    ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftRepository.mitarbeiterEntfernt : ansicht « aucune », chemin « Stammdaten › × (un départ), cascade sans écran propre » ; ancre non trouvée dans le code : « verwaltung-stamm-mitarbeiter-entfernen » n'est pas une ancre du code (2049 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
-   },
    "funktion": [
     "BE|verwaltung|verwaltung-stamm-mitarbeiter-entfernen",
     "BE|verwaltung|verwaltung-unterkunft-vertrag"
@@ -7829,9 +6358,8 @@
    "lesen": [
     {
      "profil": "verwaltung",
-     "schirm": "Stammdaten",
-     "anker": "verwaltung-stamm-mitarbeiter-entfernen",
-     "ort": "Stammdaten › « × », un départ (Austritt), cascade vers le Fuhrpark"
+     "schirm": "Stammdaten › « × » — un départ (Austritt), cascade vers le Fuhrpark",
+     "anker": "verwaltung-stamm-mitarbeiter-entfernen"
     }
    ],
    "kontrollen": [
@@ -7860,13 +6388,6 @@
     "spielbar": true
    },
    "text": "MISSING REASON (G3) de fuhrparkRepository.mitarbeiterEntfernt : G3 : le motif est porté par l'événement appelant (l'Austritt exige « Grund ist Pflicht », verwaltungRepository.mitarbeiterEntfernt) ; relire le Verlauf : les lignes fahrzeug_freigegeben et fahrzeug_zuordnungen_beendet portent chacune grund « Mitarbeiter entfernt »",
-   "rezept": {
-    "schirm": "Stammdaten",
-    "ankerVorschlag": [
-     "verwaltung-stamm-mitarbeiter-entfernen"
-    ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.mitarbeiterEntfernt : ansicht « aucune », chemin « Stammdaten › « × », un départ (Austritt), cascade vers le Fuhrpark » ; ancre non trouvée dans le code : « verwaltung-stamm-mitarbeiter-entfernen » n'est pas une ancre du code (2049 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
-   },
    "funktion": [
     "BE|verwaltung|verwaltung-stamm-mitarbeiter-entfernen"
    ]
@@ -7906,15 +6427,13 @@
    "lesen": [
     {
      "profil": "verwaltung",
-     "schirm": "Stammdaten",
-     "anker": "verwaltung-stamm-mitarbeiter-entfernen",
-     "ort": "Stammdaten › « × », un départ (Austritt), cascade vers le Fuhrpark"
+     "schirm": "Stammdaten › « × » — un départ (Austritt), cascade vers le Fuhrpark",
+     "anker": "verwaltung-stamm-mitarbeiter-entfernen"
     },
     {
      "profil": "gf",
-     "schirm": "Stammdaten",
-     "anker": "verwaltung-stamm-mitarbeiter-entfernen",
-     "ort": "Stammdaten › « × », un départ (Austritt), cascade vers le Fuhrpark"
+     "schirm": "Stammdaten › « × » — un départ (Austritt), cascade vers le Fuhrpark",
+     "anker": "verwaltung-stamm-mitarbeiter-entfernen"
     }
    ],
    "kontrollen": [
@@ -7947,13 +6466,6 @@
     "spielbar": true
    },
    "text": "Bettina Rau, second onglet ouvert avant le passage, écrit fuhrparkRepository.mitarbeiterEntfernt depuis sa lecture périmée : collision, reprise sur l'état frais",
-   "rezept": {
-    "schirm": "Stammdaten",
-    "ankerVorschlag": [
-     "verwaltung-stamm-mitarbeiter-entfernen"
-    ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.mitarbeiterEntfernt : ansicht « aucune », chemin « Stammdaten › « × », un départ (Austritt), cascade vers le Fuhrpark » ; ancre non trouvée dans le code : « verwaltung-stamm-mitarbeiter-entfernen » n'est pas une ancre du code (2049 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
-   },
    "funktion": [
     "BE|verwaltung|verwaltung-stamm-mitarbeiter-entfernen"
    ],
@@ -7976,16 +6488,7 @@
     "mitarbeiterId": "m15",
     "akteur": "Dennis Baum",
     "mitarbeiterName": "Burak Şahin",
-    "grund": "LAUF 4, essai W0 : Austritt tenté sans le droit verwaltung",
-    "basis": {
-     "art": "rest",
-     "tabelle": "app_state",
-     "methode": "PATCH",
-     "filter": {
-      "key": "eq.state:fuhrpark"
-     },
-     "quelle": "src/modules/fuhrpark/repository.js:893"
-    }
+    "grund": "LAUF 4, essai W0 : Austritt tenté sans le droit verwaltung"
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -7995,9 +6498,8 @@
    "lesen": [
     {
      "profil": "fuhrpark",
-     "schirm": "Stammdaten",
-     "anker": "verwaltung-stamm-mitarbeiter-entfernen",
-     "ort": "Stammdaten › « × », un départ (Austritt), cascade vers le Fuhrpark"
+     "schirm": "Stammdaten › « × » — un départ (Austritt), cascade vers le Fuhrpark",
+     "anker": "verwaltung-stamm-mitarbeiter-entfernen"
     }
    ],
    "kontrollen": [
@@ -8028,13 +6530,6 @@
     "spielbar": true
    },
    "text": "WRONG ACTOR (W0) de fuhrparkRepository.mitarbeiterEntfernt : W0 : la porte appelante verwaltungRepository.mitarbeiterEntfernt refuse un profil réel sans le droit verwaltung (le Fuhrpark) avant toute écriture ; relire : le véhicule de m15 est resté chez lui",
-   "rezept": {
-    "schirm": "Stammdaten",
-    "ankerVorschlag": [
-     "verwaltung-stamm-mitarbeiter-entfernen"
-    ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.mitarbeiterEntfernt : ansicht « aucune », chemin « Stammdaten › « × », un départ (Austritt), cascade vers le Fuhrpark » ; ancre non trouvée dans le code : « verwaltung-stamm-mitarbeiter-entfernen » n'est pas une ancre du code (2049 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
-   },
    "funktion": [
     "BE|verwaltung|verwaltung-stamm-mitarbeiter-entfernen"
    ],
@@ -8068,9 +6563,8 @@
    "lesen": [
     {
      "profil": "teamleiter",
-     "schirm": "abweichungen",
-     "anker": "nk.geste.wiedereroeffnen",
-     "ort": "Abweichungen & Maßnahmen"
+     "schirm": "Abweichungen & Maßnahmen",
+     "anker": "nk.geste.wiedereroeffnen"
     }
    ],
    "kontrollen": [
@@ -8099,14 +6593,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "MISSING REASON (G0) de nichtkonformitaetenRepository.wiedereroeffnen : le code G0 du Gate Sweep dit qu'aucun motif n'est dû ; la source exige pourtant un motif : sans grund, refus",
-   "rezept": {
-    "schirm": "abweichungen",
-    "ankerVorschlag": [
-     "nk.geste.wiedereroeffnen"
-    ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.wiedereroeffnen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen » ; ancre non trouvée dans le code : « nk.geste.wiedereroeffnen » n'est pas une ancre du code (2049 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
-   }
+   "text": "MISSING REASON (G0) de nichtkonformitaetenRepository.wiedereroeffnen : le code G0 du Gate Sweep dit qu'aucun motif n'est dû ; la source exige pourtant un motif : sans grund, refus"
   },
   {
    "id": "2026-12-07|statistiker|falscher-akteur|nichtkonformitaetenRepository.wiedereroeffnen#kontrolle",
@@ -8135,9 +6622,8 @@
    "lesen": [
     {
      "profil": "statistiker",
-     "schirm": "abweichungen",
-     "anker": "nk.geste.wiedereroeffnen",
-     "ort": "Abweichungen & Maßnahmen"
+     "schirm": "Abweichungen & Maßnahmen",
+     "anker": "nk.geste.wiedereroeffnen"
     }
    ],
    "kontrollen": [
@@ -8168,13 +6654,6 @@
     "spielbar": true
    },
    "text": "Jonas Reuter (sans le droit) tente nichtkonformitaetenRepository.wiedereroeffnen : refus, l'action est visible et refusée",
-   "rezept": {
-    "schirm": "abweichungen",
-    "ankerVorschlag": [
-     "nk.geste.wiedereroeffnen"
-    ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.wiedereroeffnen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen » ; ancre non trouvée dans le code : « nk.geste.wiedereroeffnen » n'est pas une ancre du code (2049 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
-   },
    "nach": [
     "2026-12-06|teamleiter|passage|nichtkonformitaetenRepository.wiedereroeffnen#kontrolle"
    ]
@@ -8219,15 +6698,13 @@
    "lesen": [
     {
      "profil": "teamleiter",
-     "schirm": "abweichungen",
-     "anker": "nk.geste.wiedereroeffnen",
-     "ort": "Abweichungen & Maßnahmen"
+     "schirm": "Abweichungen & Maßnahmen",
+     "anker": "nk.geste.wiedereroeffnen"
     },
     {
      "profil": "gf",
-     "schirm": "abweichungen",
-     "anker": "nk.geste.wiedereroeffnen",
-     "ort": "Abweichungen & Maßnahmen"
+     "schirm": "Abweichungen & Maßnahmen",
+     "anker": "nk.geste.wiedereroeffnen"
     }
    ],
    "kontrollen": [
@@ -8262,13 +6739,6 @@
     "spielbar": true
    },
    "text": "Bettina Rau, second onglet ouvert avant le passage, écrit nichtkonformitaetenRepository.wiedereroeffnen depuis sa lecture périmée : collision, reprise sur l'état frais",
-   "rezept": {
-    "schirm": "abweichungen",
-    "ankerVorschlag": [
-     "nk.geste.wiedereroeffnen"
-    ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.wiedereroeffnen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen » ; ancre non trouvée dans le code : « nk.geste.wiedereroeffnen » n'est pas une ancre du code (2049 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
-   },
    "nach": [
     "2026-12-06|teamleiter|passage|nichtkonformitaetenRepository.wiedereroeffnen#kontrolle"
    ]
@@ -8323,16 +6793,9 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "Cascade de l'Austritt (Mitarbeiter entfernen) › branche Material"
+    "spielbar": true
    },
    "text": "MISSING REASON (G3) de materialRepository.mitarbeiterEntfernt : G3 : la cause est le départ lui-même ; elle est exigée par l'appelante (« Grund ist Pflicht », src/modules/verwaltung/repository.js:993) et la ligne de Verlauf de cette porte porte « Mitarbeiter entfernt » dans sa propre ligne",
-   "rezept": {
-    "ankerVorschlag": [
-     "material-mitarbeiter-entfernt"
-    ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.mitarbeiterEntfernt : ansicht « aucune », chemin « Cascade de l'Austritt (Mitarbeiter entfernen) › branche Material » ; ancre non trouvée dans le code : « material-mitarbeiter-entfernt » n'est pas une ancre du code (2049 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
-   },
    "funktion": [
     "BE|material|material-mitarbeiter-entfernt · H2|material|material-mitarbeiter-entfernt"
    ]
@@ -8409,16 +6872,9 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "Cascade de l'Austritt (Mitarbeiter entfernen) › branche Material"
+    "spielbar": true
    },
    "text": "Bettina Rau, second onglet ouvert avant le passage, écrit materialRepository.mitarbeiterEntfernt depuis sa lecture périmée : collision, reprise sur l'état frais",
-   "rezept": {
-    "ankerVorschlag": [
-     "material-mitarbeiter-entfernt"
-    ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.mitarbeiterEntfernt : ansicht « aucune », chemin « Cascade de l'Austritt (Mitarbeiter entfernen) › branche Material » ; ancre non trouvée dans le code : « material-mitarbeiter-entfernt » n'est pas une ancre du code (2049 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
-   },
    "funktion": [
     "BE|material|material-mitarbeiter-entfernt · H2|material|material-mitarbeiter-entfernt"
    ],
@@ -8441,16 +6897,7 @@
     "mitarbeiterId": "m15",
     "akteur": "Marek Wolf",
     "mitarbeiterName": "Burak Şahin",
-    "grund": "Austritt",
-    "basis": {
-     "art": "rest",
-     "tabelle": "app_state",
-     "methode": "PATCH",
-     "filter": {
-      "key": "eq.state:material"
-     },
-     "quelle": "src/modules/material/repository.js:2219"
-    }
+    "grund": "Austritt"
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -8489,16 +6936,9 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "Cascade de l'Austritt (Mitarbeiter entfernen) › branche Material"
+    "spielbar": true
    },
    "text": "WRONG ACTOR (W0) de materialRepository.mitarbeiterEntfernt : W0 : la porte n'est jamais appelée seule ; le départ est décidé par verwaltungRepository.mitarbeiterEntfernt (domaine verwaltung : master, gf, verwaltung), qui refuse l'Einsatzleitung avant d'atteindre le Material et laisse les positions de M15 non marquées",
-   "rezept": {
-    "ankerVorschlag": [
-     "material-mitarbeiter-entfernt"
-    ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche materialRepository.mitarbeiterEntfernt : ansicht « aucune », chemin « Cascade de l'Austritt (Mitarbeiter entfernen) › branche Material » ; ancre non trouvée dans le code : « material-mitarbeiter-entfernt » n'est pas une ancre du code (2049 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
-   },
    "funktion": [
     "BE|material|material-mitarbeiter-entfernt · H2|material|material-mitarbeiter-entfernt"
    ],
@@ -8542,15 +6982,13 @@
    "lesen": [
     {
      "profil": "verwaltung",
-     "schirm": "Stammdaten",
-     "anker": "verwaltung-stamm-mitarbeiter-entfernen",
-     "ort": "Stammdaten › × (un départ), cascade sans écran propre"
+     "schirm": "Stammdaten › × (un départ), cascade sans écran propre",
+     "anker": "verwaltung-stamm-mitarbeiter-entfernen"
     },
     {
      "profil": "gf",
-     "schirm": "Stammdaten",
-     "anker": "verwaltung-stamm-mitarbeiter-entfernen",
-     "ort": "Stammdaten › × (un départ), cascade sans écran propre"
+     "schirm": "Stammdaten › × (un départ), cascade sans écran propre",
+     "anker": "verwaltung-stamm-mitarbeiter-entfernen"
     }
    ],
    "kontrollen": [
@@ -8583,13 +7021,6 @@
     "spielbar": true
    },
    "text": "Bettina Rau, second onglet ouvert avant le passage, écrit unterkunftRepository.mitarbeiterEntfernt depuis sa lecture périmée : collision, reprise sur l'état frais",
-   "rezept": {
-    "schirm": "Stammdaten",
-    "ankerVorschlag": [
-     "verwaltung-stamm-mitarbeiter-entfernen"
-    ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftRepository.mitarbeiterEntfernt : ansicht « aucune », chemin « Stammdaten › × (un départ), cascade sans écran propre » ; ancre non trouvée dans le code : « verwaltung-stamm-mitarbeiter-entfernen » n'est pas une ancre du code (2049 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
-   },
    "funktion": [
     "BE|verwaltung|verwaltung-stamm-mitarbeiter-entfernen",
     "BE|verwaltung|verwaltung-unterkunft-vertrag"
@@ -8613,16 +7044,7 @@
     "mitarbeiterId": "m15",
     "akteur": "Marek Wolf",
     "mitarbeiterName": "Burak Şahin",
-    "grund": "Austritt",
-    "basis": {
-     "art": "rest",
-     "tabelle": "app_state",
-     "methode": "PATCH",
-     "filter": {
-      "key": "eq.state:unterkunft"
-     },
-     "quelle": "src/modules/unterkunft/repository.js:695"
-    }
+    "grund": "Austritt"
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -8632,9 +7054,8 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Stammdaten",
-     "anker": "verwaltung-stamm-mitarbeiter-entfernen",
-     "ort": "Stammdaten › × (un départ), cascade sans écran propre"
+     "schirm": "Stammdaten › × (un départ), cascade sans écran propre",
+     "anker": "verwaltung-stamm-mitarbeiter-entfernen"
     }
    ],
    "kontrollen": [
@@ -8665,13 +7086,6 @@
     "spielbar": true
    },
    "text": "WRONG ACTOR (W0) de unterkunftRepository.mitarbeiterEntfernt : W0 : le mauvais acteur est refusé par la porte appelante : Marek Wolf (einsatzleiter, qui écrit l'Unterkunft mais pas le domaine verwaltung) lance verwaltungRepository.mitarbeiterEntfernt pour m15 et se fait refuser, rien n'est fermé côté Unterkunft",
-   "rezept": {
-    "schirm": "Stammdaten",
-    "ankerVorschlag": [
-     "verwaltung-stamm-mitarbeiter-entfernen"
-    ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftRepository.mitarbeiterEntfernt : ansicht « aucune », chemin « Stammdaten › × (un départ), cascade sans écran propre » ; ancre non trouvée dans le code : « verwaltung-stamm-mitarbeiter-entfernen » n'est pas une ancre du code (2049 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
-   },
    "funktion": [
     "BE|verwaltung|verwaltung-stamm-mitarbeiter-entfernen",
     "BE|verwaltung|verwaltung-unterkunft-vertrag"
@@ -8704,9 +7118,8 @@
    "lesen": [
     {
      "profil": "unterkunft",
-     "schirm": "unterkunft",
-     "anker": "unterkunft-entscheidung.fall.rueckblick.speichern",
-     "ort": "Unterkunft › Entscheidung › Rückblick speichern"
+     "schirm": "Unterkunft › Entscheidung › Rückblick speichern",
+     "anker": "unterkunft-entscheidung.fall.rueckblick.speichern"
     }
    ],
    "kontrollen": [
@@ -8734,13 +7147,6 @@
     "spielbar": true
    },
    "text": "RÜCKWEG (R2) de unterkunftEntscheidungRepository.rueckblickSetzen : R2 : poser le retour « wieder oui », reposer l'ancien retour (nicht wieder, « Zimmer zu laut ») par la même porte, relire ; le nouveau retour remplace le précédent, l'ancien reste au Verlauf",
-   "rezept": {
-    "schirm": "unterkunft",
-    "anker": [
-     "unterkunft-entscheidung.fall.rueckblick.speichern"
-    ],
-    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:1254 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftEntscheidungRepository.rueckblickSetzen : ansicht « unterkunft », chemin « Unterkunft › Entscheidung › Rückblick speichern »"
-   },
    "nach": [
     "2026-12-07|unterkunft|passage|unterkunftEntscheidungRepository.rueckblickSetzen#kontrolle"
    ]

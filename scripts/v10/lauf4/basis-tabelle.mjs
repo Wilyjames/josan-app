@@ -22,13 +22,30 @@
 //  le Gate Sweep nomme, suit une délégation de façade (`return kv.nom(…)`)
 //  et rend la clef avec la LIGNE où elle est écrite.
 //
-//  CE QU'IL NE DEVINE PAS. Une porte qui écrit plusieurs magasins rend le
-//  PREMIER dans l'ordre de la source — celui de son propre objet — et NOMME
-//  les autres, non essayés (`weitere`) : la moitié base prouve alors le refus
-//  sur ce magasin-là, et le geste dit lequel. Une clef calculée
-//  (`CHAT_KONV_KEY(konvId)`), une porte qui n'écrit rien dans la base (un
-//  magasin en mémoire) : aucune requête n'est rendue, et le motif est écrit.
-//  Rien n'est inventé : sans clef, le geste n'a pas de `eingabe.basis`.
+//  CE QU'IL NE DEVINE PAS, ET POURQUOI LA RÈGLE A ÉTÉ DURCIE. Une première
+//  version rendait, pour une porte qui écrit PLUSIEURS magasins, le premier
+//  dans l'ordre de la source : celui de son propre objet, pensait-elle.
+//  Confrontée aux 391 requêtes relevées À LA MAIN par le lot K4 sur la tête
+//  v2-socle 1f287c523, elle tombait d'accord 326 fois et se trompait 12 fois,
+//  toutes sur des modules à plusieurs magasins (unterkunftVertragRepository
+//  écrit `state:unterkunft_vertraege`, pas `state:unterkunft`). « Le premier
+//  sSet du corps » n'est donc pas une mesure de ce que l'essai doit attaquer :
+//  une porte à plusieurs magasins ne rend plus rien, et dit lesquels. Une
+//  clef calculée (`CHAT_KONV_KEY(konvId)`), une porte qui écrit par une rpc du
+//  serveur, une porte qui n'écrit rien dans la base (un magasin en mémoire) :
+//  aucune requête non plus. Sans clef lisible sans ambiguïté, le geste n'a pas
+//  de `eingabe.basis`, et le juge a raison de le dire.
+//
+//  CE QU'IL VAUT, MESURÉ. Confronté aux 391 requêtes relevées à la main par
+//  K4 (v2-socle 1f287c523), il tombe d'accord 319 fois, se taît 70 fois, et se
+//  trompe 2 fois : `lohnRepository.konditionenSetzen` et
+//  `planungRepository.writeWeek` passent par une rpc appelée dans un AUTRE
+//  corps que le leur (stammdatenTabellen.js:760, planung.js:436), que la garde
+//  rpc de ce module ne voit donc pas ; il y nomme le miroir au lieu de l'appel.
+//  Il résout en échange 57 des 121 portes que le relevé à la main n'a pas
+//  encore atteintes. CE RELEVÉ-LÀ RESTE L'AUTORITÉ : ce module ne remplit que
+//  les fiches qui n'ont pas déjà leur `eingabe.basis`.
+
 // ============================================================
 import { readFileSync, existsSync } from "node:fs";
 import { dirname, resolve as pfadAuf } from "node:path";
@@ -85,6 +102,7 @@ function korpusse(datei, name) {
 }
 
 const SCHREIBT = /\b(?:sSet|spiegelSchreiben)\s*\(\s*([A-Za-z0-9_$]+|["'`][^"'`]+["'`])/;
+const RPC = /\.rpc\s*\(\s*["'`]([a-z_][a-z0-9_]*)["'`]/;
 const DELEGIERT = /\b(?:return|await)\s+(?:[A-Za-z0-9_$]+\()?\s*([A-Za-z0-9_$]+)\s*\.\s*([A-Za-z0-9_$]+)\s*\(/;
 
 /**
@@ -93,7 +111,7 @@ const DELEGIERT = /\b(?:return|await)\s+(?:[A-Za-z0-9_$]+\()?\s*([A-Za-z0-9_$]+)
  * dynamisch: Set, delegiert }.
  */
 function clefenSuchen(datei, name, tiefe = 0) {
-  const treffer = new Map(), dynamisch = new Set();
+  const treffer = new Map(), dynamisch = new Set(), rpcs = new Set();
   const K = konstanten(datei);
   let delegiert = null;
   for (const body of korpusse(datei, name)) {
@@ -106,18 +124,20 @@ function clefenSuchen(datei, name, tiefe = 0) {
         else dynamisch.add(a);
         continue;
       }
+      const rp = RPC.exec(l);
+      if (rp) { rpcs.add(rp[1]); continue; }
       const d = !treffer.size && DELEGIERT.exec(l);
       if (d && d[2] === name) delegiert = d[1];
     }
   }
-  if (treffer.size || dynamisch.size || tiefe >= 2 || !delegiert) return { treffer, dynamisch, delegiert };
+  if (treffer.size || dynamisch.size || rpcs.size || tiefe >= 2 || !delegiert) return { treffer, dynamisch, rpcs, delegiert };
   // la façade délègue : on suit l'import de l'objet (`import { kv } from "./x.js"`)
   const t = lies(datei) || "";
   const imp = new RegExp(`import\\s*\\{[^}]*\\b${delegiert}\\b[^}]*\\}\\s*from\\s*["'](\\.[^"']+)["']`).exec(t)
     || new RegExp(`import\\s+${delegiert}\\s+from\\s*["'](\\.[^"']+)["']`).exec(t);
-  if (!imp) return { treffer, dynamisch, delegiert };
+  if (!imp) return { treffer, dynamisch, rpcs, delegiert };
   const ziel = pfadAuf(dirname(datei.startsWith("/") ? datei : pfadAuf(RACINE, datei)), imp[1]);
-  if (!existsSync(ziel)) return { treffer, dynamisch, delegiert };
+  if (!existsSync(ziel)) return { treffer, dynamisch, rpcs, delegiert };
   const kurz = ziel.startsWith(RACINE) ? ziel.slice(RACINE.length + 1) : ziel;
   return clefenSuchen(kurz, name, tiefe + 1);
 }
@@ -131,17 +151,19 @@ export function basisFuer(tor, { datei } = {}) {
   const name = String(tor).split(".").pop();
   const ort = datei || null;
   if (!ort) return { grund: "aucun fichier de source pour cette porte" };
-  const { treffer, dynamisch } = clefenSuchen(ort, name);
+  const { treffer, dynamisch, rpcs } = clefenSuchen(ort, name);
+  // 13.10 : une porte qui passe par une rpc du serveur n'attaque pas la table
+  // par son miroir. Deux desaccords sur 321 avec le relevé à la main du lot K4
+  // venaient de là (lohnsatz_schreiben, plan_woche_schreiben) : la rpc est la
+  // bonne réponse, et son nom se lit, mais ses arguments non. On se taît.
+  if (rpcs && rpcs.size) return { grund: `la porte écrit par une rpc du serveur (${[...rpcs].join(", ")}) : la requête interdite est cet appel, et ses arguments se lisent à la main` };
   if (!treffer.size) {
     if (dynamisch.size) return { grund: `la clef se calcule à l'appel (${[...dynamisch].join(", ")}) : la requête ne se construit pas sans la valeur du geste` };
     return { grund: `aucune écriture de magasin lue dans ${ort} (la porte n'écrit pas dans app_state, ou son corps n'a pas été trouvé)` };
   }
-  const [[clef, quelle], ...andere] = [...treffer];
-  const basis = {
-    art: "rest", tabelle: TABELLE, methode: "PATCH",
-    filter: { [SPALTE]: `eq.${clef}` },
-    quelle,
-  };
-  if (andere.length) basis.weitere = andere.map(([k, q]) => ({ clef: k, quelle: q }));
-  return { basis };
+  if (treffer.size > 1) {
+    return { grund: `la porte écrit ${treffer.size} magasins (${[...treffer.keys()].join(", ")}) : lequel l'essai doit attaquer se lit à la main, pas à l'ordre des lignes` };
+  }
+  const [[clef, quelle]] = [...treffer];
+  return { basis: { art: "rest", tabelle: TABELLE, methode: "PATCH", filter: { [SPALTE]: `eq.${clef}` }, quelle } };
 }

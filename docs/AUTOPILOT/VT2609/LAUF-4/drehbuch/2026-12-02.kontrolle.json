@@ -38,9 +38,8 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "plan",
-     "anker": "kette.schritt-bestaetigung_anfordern",
-     "ort": "Plan › Ersatz vorbereiten (Handlungskette Abwesenheit)"
+     "schirm": "Plan › Ersatz vorbereiten (Handlungskette Abwesenheit)",
+     "anker": "kette.schritt-bestaetigung_anfordern"
     },
     {
      "profil": "master",
@@ -138,14 +137,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marek Wolf : le oui inscrit sur UNE étape nommée (ici bestaetigung_anfordern), avec son auteur, son heure et son rang (kettenRepository.freigeben), passage du geste",
-   "rezept": {
-    "schirm": "plan",
-    "ankerVorschlag": [
-     "kette.schritt-bestaetigung_anfordern"
-    ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kettenRepository.freigeben : ansicht « plan », chemin « Plan › Ersatz vorbereiten (Handlungskette Abwesenheit) » ; ancre non trouvée dans le code : « kette.schritt-bestaetigung_anfordern » n'est pas une ancre du code (2049 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
-   }
+   "text": "Marek Wolf : le oui inscrit sur UNE étape nommée (ici bestaetigung_anfordern), avec son auteur, son heure et son rang (kettenRepository.freigeben), passage du geste"
   },
   {
    "id": "2026-12-02|statistiker|falscher-akteur|kettenRepository.freigeben#kontrolle",
@@ -164,16 +156,7 @@
      "bestaetigung_anfordern"
     ],
     "von": null,
-    "drole": "statistiker",
-    "basis": {
-     "art": "rest",
-     "tabelle": "app_state",
-     "methode": "PATCH",
-     "filter": {
-      "key": "eq.state:ketten"
-     },
-     "quelle": "src/lib/ketten/repository.js:734"
-    }
+    "drole": "statistiker"
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -183,9 +166,8 @@
    "lesen": [
     {
      "profil": "statistiker",
-     "schirm": "plan",
-     "anker": "kette.schritt-bestaetigung_anfordern",
-     "ort": "Plan › Ersatz vorbereiten (Handlungskette Abwesenheit)"
+     "schirm": "Plan › Ersatz vorbereiten (Handlungskette Abwesenheit)",
+     "anker": "kette.schritt-bestaetigung_anfordern"
     }
    ],
    "kontrollen": [
@@ -216,13 +198,6 @@
     "spielbar": true
    },
    "text": "Jonas Reuter (sans le droit) tente kettenRepository.freigeben : refus, l'action est visible et refusée",
-   "rezept": {
-    "schirm": "plan",
-    "ankerVorschlag": [
-     "kette.schritt-bestaetigung_anfordern"
-    ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kettenRepository.freigeben : ansicht « plan », chemin « Plan › Ersatz vorbereiten (Handlungskette Abwesenheit) » ; ancre non trouvée dans le code : « kette.schritt-bestaetigung_anfordern » n'est pas une ancre du code (2049 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
-   },
    "nach": [
     "2026-12-02|einsatzleiter|passage|kettenRepository.freigeben#kontrolle"
    ]
@@ -266,15 +241,13 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "plan",
-     "anker": "kette.schritt-bestaetigung_anfordern",
-     "ort": "Plan › Ersatz vorbereiten (Handlungskette Abwesenheit)"
+     "schirm": "Plan › Ersatz vorbereiten (Handlungskette Abwesenheit)",
+     "anker": "kette.schritt-bestaetigung_anfordern"
     },
     {
      "profil": "gf",
-     "schirm": "plan",
-     "anker": "kette.schritt-bestaetigung_anfordern",
-     "ort": "Plan › Ersatz vorbereiten (Handlungskette Abwesenheit)"
+     "schirm": "Plan › Ersatz vorbereiten (Handlungskette Abwesenheit)",
+     "anker": "kette.schritt-bestaetigung_anfordern"
     }
    ],
    "kontrollen": [
@@ -307,13 +280,6 @@
     "spielbar": true
    },
    "text": "Bettina Rau, second onglet ouvert avant le passage, écrit kettenRepository.freigeben depuis sa lecture périmée : collision, reprise sur l'état frais",
-   "rezept": {
-    "schirm": "plan",
-    "ankerVorschlag": [
-     "kette.schritt-bestaetigung_anfordern"
-    ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kettenRepository.freigeben : ansicht « plan », chemin « Plan › Ersatz vorbereiten (Handlungskette Abwesenheit) » ; ancre non trouvée dans le code : « kette.schritt-bestaetigung_anfordern » n'est pas une ancre du code (2049 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
-   },
    "nach": [
     "2026-12-02|einsatzleiter|passage|kettenRepository.freigeben#kontrolle"
    ]
@@ -357,9 +323,8 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "plan",
-     "anker": "kette.schritt-bestaetigung_anfordern",
-     "ort": "Plan › Ersatz vorbereiten (Handlungskette Abwesenheit)"
+     "schirm": "Plan › Ersatz vorbereiten (Handlungskette Abwesenheit)",
+     "anker": "kette.schritt-bestaetigung_anfordern"
     },
     {
      "profil": "master",
@@ -460,14 +425,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marek Wolf : l'exécution d'une étape déjà approuvée (bestaetigung_anfordern) : la cloche de confirmation part vers le remplaçant et le dossier porte le résultat (kettenRepository.schrittAusfuehren), passage du geste",
-   "rezept": {
-    "schirm": "plan",
-    "ankerVorschlag": [
-     "kette.schritt-bestaetigung_anfordern"
-    ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kettenRepository.schrittAusfuehren : ansicht « plan », chemin « Plan › Ersatz vorbereiten (Handlungskette Abwesenheit) » ; ancre non trouvée dans le code : « kette.schritt-bestaetigung_anfordern » n'est pas une ancre du code (2049 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
-   }
+   "text": "Marek Wolf : l'exécution d'une étape déjà approuvée (bestaetigung_anfordern) : la cloche de confirmation part vers le remplaçant et le dossier porte le résultat (kettenRepository.schrittAusfuehren), passage du geste"
   },
   {
    "id": "2026-12-02|statistiker|falscher-akteur|kettenRepository.schrittAusfuehren#kontrolle",
@@ -490,16 +448,7 @@
     "darfEingeplant": null,
     "kundenregelGeprueft": null,
     "empfaenger": null,
-    "wiederholung": false,
-    "basis": {
-     "art": "rest",
-     "tabelle": "app_state",
-     "methode": "PATCH",
-     "filter": {
-      "key": "eq.state:ketten"
-     },
-     "quelle": "src/lib/ketten/repository.js:856"
-    }
+    "wiederholung": false
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -509,9 +458,8 @@
    "lesen": [
     {
      "profil": "statistiker",
-     "schirm": "plan",
-     "anker": "kette.schritt-bestaetigung_anfordern",
-     "ort": "Plan › Ersatz vorbereiten (Handlungskette Abwesenheit)"
+     "schirm": "Plan › Ersatz vorbereiten (Handlungskette Abwesenheit)",
+     "anker": "kette.schritt-bestaetigung_anfordern"
     }
    ],
    "kontrollen": [
@@ -542,13 +490,6 @@
     "spielbar": true
    },
    "text": "Jonas Reuter (sans le droit) tente kettenRepository.schrittAusfuehren : refus, l'action est visible et refusée",
-   "rezept": {
-    "schirm": "plan",
-    "ankerVorschlag": [
-     "kette.schritt-bestaetigung_anfordern"
-    ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kettenRepository.schrittAusfuehren : ansicht « plan », chemin « Plan › Ersatz vorbereiten (Handlungskette Abwesenheit) » ; ancre non trouvée dans le code : « kette.schritt-bestaetigung_anfordern » n'est pas une ancre du code (2049 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
-   },
    "nach": [
     "2026-12-02|einsatzleiter|passage|kettenRepository.schrittAusfuehren#kontrolle"
    ]
@@ -592,15 +533,13 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "plan",
-     "anker": "kette.schritt-bestaetigung_anfordern",
-     "ort": "Plan › Ersatz vorbereiten (Handlungskette Abwesenheit)"
+     "schirm": "Plan › Ersatz vorbereiten (Handlungskette Abwesenheit)",
+     "anker": "kette.schritt-bestaetigung_anfordern"
     },
     {
      "profil": "gf",
-     "schirm": "plan",
-     "anker": "kette.schritt-bestaetigung_anfordern",
-     "ort": "Plan › Ersatz vorbereiten (Handlungskette Abwesenheit)"
+     "schirm": "Plan › Ersatz vorbereiten (Handlungskette Abwesenheit)",
+     "anker": "kette.schritt-bestaetigung_anfordern"
     }
    ],
    "kontrollen": [
@@ -635,13 +574,6 @@
     "spielbar": true
    },
    "text": "Bettina Rau, second onglet ouvert avant le passage, écrit kettenRepository.schrittAusfuehren depuis sa lecture périmée : collision, reprise sur l'état frais",
-   "rezept": {
-    "schirm": "plan",
-    "ankerVorschlag": [
-     "kette.schritt-bestaetigung_anfordern"
-    ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kettenRepository.schrittAusfuehren : ansicht « plan », chemin « Plan › Ersatz vorbereiten (Handlungskette Abwesenheit) » ; ancre non trouvée dans le code : « kette.schritt-bestaetigung_anfordern » n'est pas une ancre du code (2049 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
-   },
    "nach": [
     "2026-12-02|einsatzleiter|passage|kettenRepository.schrittAusfuehren#kontrolle"
    ]
@@ -680,7 +612,7 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Aucun écran, jamais appelée par l'interface ; le bouton « Wiederholen » de Plan › Ersatz vorbereiten rappelle en réalité onSchrittAusfuehren (kettenRepository.schrittAusfuehren SANS wiederholung:true, ErsatzKetteHost.jsx:109-110)",
+     "schirm": "Aucun écran — jamais appelée par l'interface ; le bouton « Wiederholen » de Plan › Ersatz vorbereiten rappelle en réalité onSchrittAusfuehren (kettenRepository.schrittAusfuehren SANS wiederholung:true, ErsatzKetteHost.jsx:109-110)",
      "anker": "objekt"
     },
     {
@@ -780,8 +712,7 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "Aucun écran, jamais appelée par l'interface ; le bouton « Wiederholen » de Plan › Ersatz vorbereiten rappelle en réalité onSchrittAusfuehren (kettenRepository.schrittAusfuehren SANS wiederholung:true, ErsatzKetteHost.jsx:109-110)"
+    "spielbar": true
    },
    "text": "Marek Wolf : la reprise d'une étape fehlgeschlagen ou blockiert, le même geste que schrittAusfuehren, avec le contrôle schrittWiederholbar posé AVANT toute écriture (kettenRepository.schrittWiederholen), passage du geste"
   },
@@ -811,7 +742,7 @@
    "lesen": [
     {
      "profil": "statistiker",
-     "schirm": "Aucun écran, jamais appelée par l'interface ; le bouton « Wiederholen » de Plan › Ersatz vorbereiten rappelle en réalité onSchrittAusfuehren (kettenRepository.schrittAusfuehren SANS wiederholung:true, ErsatzKetteHost.jsx:109-110)",
+     "schirm": "Aucun écran — jamais appelée par l'interface ; le bouton « Wiederholen » de Plan › Ersatz vorbereiten rappelle en réalité onSchrittAusfuehren (kettenRepository.schrittAusfuehren SANS wiederholung:true, ErsatzKetteHost.jsx:109-110)",
      "anker": "objekt"
     }
    ],
@@ -840,8 +771,7 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "Aucun écran, jamais appelée par l'interface ; le bouton « Wiederholen » de Plan › Ersatz vorbereiten rappelle en réalité onSchrittAusfuehren (kettenRepository.schrittAusfuehren SANS wiederholung:true, ErsatzKetteHost.jsx:109-110)"
+    "spielbar": true
    },
    "text": "Jonas Reuter (sans le droit) tente kettenRepository.schrittWiederholen : refus, l'action est absente de son écran",
    "nach": [
@@ -887,12 +817,12 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Aucun écran, jamais appelée par l'interface ; le bouton « Wiederholen » de Plan › Ersatz vorbereiten rappelle en réalité onSchrittAusfuehren (kettenRepository.schrittAusfuehren SANS wiederholung:true, ErsatzKetteHost.jsx:109-110)",
+     "schirm": "Aucun écran — jamais appelée par l'interface ; le bouton « Wiederholen » de Plan › Ersatz vorbereiten rappelle en réalité onSchrittAusfuehren (kettenRepository.schrittAusfuehren SANS wiederholung:true, ErsatzKetteHost.jsx:109-110)",
      "anker": "objekt"
     },
     {
      "profil": "gf",
-     "schirm": "Aucun écran, jamais appelée par l'interface ; le bouton « Wiederholen » de Plan › Ersatz vorbereiten rappelle en réalité onSchrittAusfuehren (kettenRepository.schrittAusfuehren SANS wiederholung:true, ErsatzKetteHost.jsx:109-110)",
+     "schirm": "Aucun écran — jamais appelée par l'interface ; le bouton « Wiederholen » de Plan › Ersatz vorbereiten rappelle en réalité onSchrittAusfuehren (kettenRepository.schrittAusfuehren SANS wiederholung:true, ErsatzKetteHost.jsx:109-110)",
      "anker": "objekt"
     }
    ],
@@ -925,8 +855,7 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "Aucun écran, jamais appelée par l'interface ; le bouton « Wiederholen » de Plan › Ersatz vorbereiten rappelle en réalité onSchrittAusfuehren (kettenRepository.schrittAusfuehren SANS wiederholung:true, ErsatzKetteHost.jsx:109-110)"
+    "spielbar": true
    },
    "text": "Bettina Rau, second onglet ouvert avant le passage, écrit kettenRepository.schrittWiederholen depuis sa lecture périmée : collision, reprise sur l'état frais",
    "nach": [
@@ -965,9 +894,8 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "plan",
-     "anker": "kette.start",
-     "ort": "Plan › Ersatz vorbereiten (Handlungskette Abwesenheit)"
+     "schirm": "Plan › Ersatz vorbereiten (Handlungskette Abwesenheit)",
+     "anker": "kette.start"
     },
     {
      "profil": "master",
@@ -1065,14 +993,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marek Wolf : le oui inscrit sur l'étape noyau (plan_ersetzen) d'un dossier déjà ouvert, et la bascule des cinq autres en « zu_genehmigen » tant que SAMMEL_JA_ERLAUBT est faux (kettenRepository.starten), passage du geste",
-   "rezept": {
-    "schirm": "plan",
-    "anker": [
-     "kette.start"
-    ],
-    "quelle": "ancre relevée dans le code : src/modules/ketten/components/ErsatzVorbereiten.jsx:303 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kettenRepository.starten : ansicht « plan », chemin « Plan › Ersatz vorbereiten (Handlungskette Abwesenheit) »"
-   }
+   "text": "Marek Wolf : le oui inscrit sur l'étape noyau (plan_ersetzen) d'un dossier déjà ouvert, et la bascule des cinq autres en « zu_genehmigen » tant que SAMMEL_JA_ERLAUBT est faux (kettenRepository.starten), passage du geste"
   },
   {
    "id": "2026-12-02|statistiker|falscher-akteur|kettenRepository.starten#kontrolle",
@@ -1098,9 +1019,8 @@
    "lesen": [
     {
      "profil": "statistiker",
-     "schirm": "plan",
-     "anker": "kette.start",
-     "ort": "Plan › Ersatz vorbereiten (Handlungskette Abwesenheit)"
+     "schirm": "Plan › Ersatz vorbereiten (Handlungskette Abwesenheit)",
+     "anker": "kette.start"
     }
    ],
    "kontrollen": [
@@ -1131,13 +1051,6 @@
     "spielbar": true
    },
    "text": "Jonas Reuter (sans le droit) tente kettenRepository.starten : refus, l'action est visible et refusée",
-   "rezept": {
-    "schirm": "plan",
-    "anker": [
-     "kette.start"
-    ],
-    "quelle": "ancre relevée dans le code : src/modules/ketten/components/ErsatzVorbereiten.jsx:303 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kettenRepository.starten : ansicht « plan », chemin « Plan › Ersatz vorbereiten (Handlungskette Abwesenheit) »"
-   },
    "nach": [
     "2026-12-02|einsatzleiter|passage|kettenRepository.starten#kontrolle"
    ]
@@ -1178,15 +1091,13 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "plan",
-     "anker": "kette.start",
-     "ort": "Plan › Ersatz vorbereiten (Handlungskette Abwesenheit)"
+     "schirm": "Plan › Ersatz vorbereiten (Handlungskette Abwesenheit)",
+     "anker": "kette.start"
     },
     {
      "profil": "gf",
-     "schirm": "plan",
-     "anker": "kette.start",
-     "ort": "Plan › Ersatz vorbereiten (Handlungskette Abwesenheit)"
+     "schirm": "Plan › Ersatz vorbereiten (Handlungskette Abwesenheit)",
+     "anker": "kette.start"
     }
    ],
    "kontrollen": [
@@ -1219,13 +1130,6 @@
     "spielbar": true
    },
    "text": "Bettina Rau, second onglet ouvert avant le passage, écrit kettenRepository.starten depuis sa lecture périmée : collision, reprise sur l'état frais",
-   "rezept": {
-    "schirm": "plan",
-    "anker": [
-     "kette.start"
-    ],
-    "quelle": "ancre relevée dans le code : src/modules/ketten/components/ErsatzVorbereiten.jsx:303 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kettenRepository.starten : ansicht « plan », chemin « Plan › Ersatz vorbereiten (Handlungskette Abwesenheit) »"
-   },
    "nach": [
     "2026-12-02|einsatzleiter|passage|kettenRepository.starten#kontrolle"
    ]
@@ -1273,9 +1177,8 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "plan",
-     "anker": "kette.kandidat-1",
-     "ort": "Plan › Ersatz vorbereiten (Handlungskette Abwesenheit)"
+     "schirm": "Plan › Ersatz vorbereiten (Handlungskette Abwesenheit)",
+     "anker": "kette.kandidat-1"
     },
     {
      "profil": "master",
@@ -1371,14 +1274,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marek Wolf : le dossier d'une Handlungskette Abwesenheit : son contexte (Schicht, absent, remplaçant) et ses six étapes à l'état initial (kettenRepository.vorbereiten), passage du geste",
-   "rezept": {
-    "schirm": "plan",
-    "ankerVorschlag": [
-     "kette.kandidat-1"
-    ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kettenRepository.vorbereiten : ansicht « plan », chemin « Plan › Ersatz vorbereiten (Handlungskette Abwesenheit) » ; ancre non trouvée dans le code : « kette.kandidat-1 » n'est pas une ancre du code (2049 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
-   }
+   "text": "Marek Wolf : le dossier d'une Handlungskette Abwesenheit : son contexte (Schicht, absent, remplaçant) et ses six étapes à l'état initial (kettenRepository.vorbereiten), passage du geste"
   },
   {
    "id": "2026-12-02|statistiker|falscher-akteur|kettenRepository.vorbereiten#kontrolle",
@@ -1405,16 +1301,7 @@
      "ersatz": "Emre Kaya"
     },
     "von": null,
-    "drole": "statistiker",
-    "basis": {
-     "art": "rest",
-     "tabelle": "app_state",
-     "methode": "PATCH",
-     "filter": {
-      "key": "eq.state:ketten"
-     },
-     "quelle": "src/lib/ketten/repository.js:680"
-    }
+    "drole": "statistiker"
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -1424,9 +1311,8 @@
    "lesen": [
     {
      "profil": "statistiker",
-     "schirm": "plan",
-     "anker": "kette.kandidat-1",
-     "ort": "Plan › Ersatz vorbereiten (Handlungskette Abwesenheit)"
+     "schirm": "Plan › Ersatz vorbereiten (Handlungskette Abwesenheit)",
+     "anker": "kette.kandidat-1"
     }
    ],
    "kontrollen": [
@@ -1457,13 +1343,6 @@
     "spielbar": true
    },
    "text": "Jonas Reuter (sans le droit) tente kettenRepository.vorbereiten : refus, l'action est visible et refusée",
-   "rezept": {
-    "schirm": "plan",
-    "ankerVorschlag": [
-     "kette.kandidat-1"
-    ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kettenRepository.vorbereiten : ansicht « plan », chemin « Plan › Ersatz vorbereiten (Handlungskette Abwesenheit) » ; ancre non trouvée dans le code : « kette.kandidat-1 » n'est pas une ancre du code (2049 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
-   },
    "nach": [
     "2026-12-02|einsatzleiter|passage|kettenRepository.vorbereiten#kontrolle"
    ]
@@ -1515,15 +1394,13 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "plan",
-     "anker": "kette.kandidat-1",
-     "ort": "Plan › Ersatz vorbereiten (Handlungskette Abwesenheit)"
+     "schirm": "Plan › Ersatz vorbereiten (Handlungskette Abwesenheit)",
+     "anker": "kette.kandidat-1"
     },
     {
      "profil": "gf",
-     "schirm": "plan",
-     "anker": "kette.kandidat-1",
-     "ort": "Plan › Ersatz vorbereiten (Handlungskette Abwesenheit)"
+     "schirm": "Plan › Ersatz vorbereiten (Handlungskette Abwesenheit)",
+     "anker": "kette.kandidat-1"
     }
    ],
    "kontrollen": [
@@ -1556,13 +1433,6 @@
     "spielbar": true
    },
    "text": "Bettina Rau, second onglet ouvert avant le passage, écrit kettenRepository.vorbereiten depuis sa lecture périmée : collision, reprise sur l'état frais",
-   "rezept": {
-    "schirm": "plan",
-    "ankerVorschlag": [
-     "kette.kandidat-1"
-    ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kettenRepository.vorbereiten : ansicht « plan », chemin « Plan › Ersatz vorbereiten (Handlungskette Abwesenheit) » ; ancre non trouvée dans le code : « kette.kandidat-1 » n'est pas une ancre du code (2049 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
-   },
    "nach": [
     "2026-12-02|einsatzleiter|passage|kettenRepository.vorbereiten#kontrolle"
    ]
@@ -1604,9 +1474,8 @@
    "lesen": [
     {
      "profil": "qm",
-     "schirm": "abweichungen",
-     "anker": "nk.geste.bewerten",
-     "ort": "Abweichungen & Maßnahmen"
+     "schirm": "Abweichungen & Maßnahmen",
+     "anker": "nk.geste.bewerten"
     },
     {
      "profil": "qm",
@@ -1718,14 +1587,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Qualitätsmanagement : l'évaluation d'une non-conformité : gravité (gering/mittel/hoch) et caractère « wesentlich » au sens de l'Auftraggeber (nichtkonformitaetenRepository.bewerten), passage du geste",
-   "rezept": {
-    "schirm": "abweichungen",
-    "ankerVorschlag": [
-     "nk.geste.bewerten"
-    ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.bewerten : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen » ; ancre non trouvée dans le code : « nk.geste.bewerten » n'est pas une ancre du code (2049 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
-   }
+   "text": "Qualitätsmanagement : l'évaluation d'une non-conformité : gravité (gering/mittel/hoch) et caractère « wesentlich » au sens de l'Auftraggeber (nichtkonformitaetenRepository.bewerten), passage du geste"
   },
   {
    "id": "2026-12-02|statistiker|falscher-akteur|nichtkonformitaetenRepository.bewerten#kontrolle",
@@ -1756,9 +1618,8 @@
    "lesen": [
     {
      "profil": "statistiker",
-     "schirm": "abweichungen",
-     "anker": "nk.geste.bewerten",
-     "ort": "Abweichungen & Maßnahmen"
+     "schirm": "Abweichungen & Maßnahmen",
+     "anker": "nk.geste.bewerten"
     }
    ],
    "kontrollen": [
@@ -1789,13 +1650,6 @@
     "spielbar": true
    },
    "text": "Jonas Reuter (sans le droit) tente nichtkonformitaetenRepository.bewerten : refus, l'action est visible et refusée",
-   "rezept": {
-    "schirm": "abweichungen",
-    "ankerVorschlag": [
-     "nk.geste.bewerten"
-    ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.bewerten : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen » ; ancre non trouvée dans le code : « nk.geste.bewerten » n'est pas une ancre du code (2049 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
-   },
    "nach": [
     "2026-12-02|qm|passage|nichtkonformitaetenRepository.bewerten#kontrolle"
    ]
@@ -1839,15 +1693,13 @@
    "lesen": [
     {
      "profil": "qm",
-     "schirm": "abweichungen",
-     "anker": "nk.geste.bewerten",
-     "ort": "Abweichungen & Maßnahmen"
+     "schirm": "Abweichungen & Maßnahmen",
+     "anker": "nk.geste.bewerten"
     },
     {
      "profil": "gf",
-     "schirm": "abweichungen",
-     "anker": "nk.geste.bewerten",
-     "ort": "Abweichungen & Maßnahmen"
+     "schirm": "Abweichungen & Maßnahmen",
+     "anker": "nk.geste.bewerten"
     }
    ],
    "kontrollen": [
@@ -1880,13 +1732,6 @@
     "spielbar": true
    },
    "text": "Bettina Rau, second onglet ouvert avant le passage, écrit nichtkonformitaetenRepository.bewerten depuis sa lecture périmée : collision, reprise sur l'état frais",
-   "rezept": {
-    "schirm": "abweichungen",
-    "ankerVorschlag": [
-     "nk.geste.bewerten"
-    ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.bewerten : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen » ; ancre non trouvée dans le code : « nk.geste.bewerten » n'est pas une ancre du code (2049 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
-   },
    "nach": [
     "2026-12-02|qm|passage|nichtkonformitaetenRepository.bewerten#kontrolle"
    ]
@@ -1933,9 +1778,8 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "abweichungen",
-     "anker": "nk.geste.erfassen",
-     "ort": "Abweichungen & Maßnahmen"
+     "schirm": "Abweichungen & Maßnahmen",
+     "anker": "nk.geste.erfassen"
     },
     {
      "profil": "master",
@@ -2052,14 +1896,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marek Wolf : la saisie d'une non-conformité (NK) dans le registre unique, d'où qu'elle vienne (nichtkonformitaetenRepository.erfassen), passage du geste",
-   "rezept": {
-    "schirm": "abweichungen",
-    "ankerVorschlag": [
-     "nk.geste.erfassen"
-    ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.erfassen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen » ; ancre non trouvée dans le code : « nk.geste.erfassen » n'est pas une ancre du code (2049 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
-   }
+   "text": "Marek Wolf : la saisie d'une non-conformité (NK) dans le registre unique, d'où qu'elle vienne (nichtkonformitaetenRepository.erfassen), passage du geste"
   },
   {
    "id": "2026-12-02|mitarbeiter|falscher-akteur|nichtkonformitaetenRepository.erfassen#kontrolle",
@@ -2085,16 +1922,7 @@
     "von": null,
     "drole": "mitarbeiter",
     "akteur": "Marek Wolf",
-    "jetzt": null,
-    "basis": {
-     "art": "rest",
-     "tabelle": "app_state",
-     "methode": "PATCH",
-     "filter": {
-      "key": "eq.state:nichtkonformitaeten"
-     },
-     "quelle": "src/lib/audit/nichtkonformitaeten.js:480"
-    }
+    "jetzt": null
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -2104,9 +1932,8 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "abweichungen",
-     "anker": "nk.geste.erfassen",
-     "ort": "Abweichungen & Maßnahmen"
+     "schirm": "Abweichungen & Maßnahmen",
+     "anker": "nk.geste.erfassen"
     }
    ],
    "kontrollen": [
@@ -2138,13 +1965,6 @@
     "spielbar": true
    },
    "text": "mitarbeiter (sans le droit) tente nichtkonformitaetenRepository.erfassen : refus, l'action est absente de son écran",
-   "rezept": {
-    "schirm": "abweichungen",
-    "ankerVorschlag": [
-     "nk.geste.erfassen"
-    ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.erfassen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen » ; ancre non trouvée dans le code : « nk.geste.erfassen » n'est pas une ancre du code (2049 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
-   },
    "nach": [
     "2026-12-02|einsatzleiter|passage|nichtkonformitaetenRepository.erfassen#kontrolle"
    ]
@@ -2196,15 +2016,13 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "abweichungen",
-     "anker": "nk.geste.erfassen",
-     "ort": "Abweichungen & Maßnahmen"
+     "schirm": "Abweichungen & Maßnahmen",
+     "anker": "nk.geste.erfassen"
     },
     {
      "profil": "gf",
-     "schirm": "abweichungen",
-     "anker": "nk.geste.erfassen",
-     "ort": "Abweichungen & Maßnahmen"
+     "schirm": "Abweichungen & Maßnahmen",
+     "anker": "nk.geste.erfassen"
     }
    ],
    "kontrollen": [
@@ -2239,13 +2057,6 @@
     "spielbar": true
    },
    "text": "Bettina Rau, second onglet ouvert avant le passage, écrit nichtkonformitaetenRepository.erfassen depuis sa lecture périmée : collision, reprise sur l'état frais",
-   "rezept": {
-    "schirm": "abweichungen",
-    "ankerVorschlag": [
-     "nk.geste.erfassen"
-    ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.erfassen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen » ; ancre non trouvée dans le code : « nk.geste.erfassen » n'est pas une ancre du code (2049 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
-   },
    "nach": [
     "2026-12-02|einsatzleiter|passage|nichtkonformitaetenRepository.erfassen#kontrolle"
    ]
@@ -2285,9 +2096,8 @@
    "lesen": [
     {
      "profil": "qm",
-     "schirm": "abweichungen",
-     "anker": "nk.geste.sofort",
-     "ort": "Abweichungen & Maßnahmen"
+     "schirm": "Abweichungen & Maßnahmen",
+     "anker": "nk.geste.sofort"
     },
     {
      "profil": "qm",
@@ -2399,14 +2209,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Qualitätsmanagement : la mesure immédiate prise pour faire cesser l'état constaté, avant toute analyse (nichtkonformitaetenRepository.sofortmassnahme), passage du geste",
-   "rezept": {
-    "schirm": "abweichungen",
-    "ankerVorschlag": [
-     "nk.geste.sofort"
-    ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.sofortmassnahme : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen » ; ancre non trouvée dans le code : « nk.geste.sofort » n'est pas une ancre du code (2049 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
-   }
+   "text": "Qualitätsmanagement : la mesure immédiate prise pour faire cesser l'état constaté, avant toute analyse (nichtkonformitaetenRepository.sofortmassnahme), passage du geste"
   },
   {
    "id": "2026-12-02|statistiker|falscher-akteur|nichtkonformitaetenRepository.sofortmassnahme#kontrolle",
@@ -2425,16 +2228,7 @@
     "von": null,
     "drole": "statistiker",
     "akteur": "QM",
-    "jetzt": null,
-    "basis": {
-     "art": "rest",
-     "tabelle": "app_state",
-     "methode": "PATCH",
-     "filter": {
-      "key": "eq.state:nichtkonformitaeten"
-     },
-     "quelle": "src/lib/audit/nichtkonformitaeten.js:480"
-    }
+    "jetzt": null
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -2444,9 +2238,8 @@
    "lesen": [
     {
      "profil": "statistiker",
-     "schirm": "abweichungen",
-     "anker": "nk.geste.sofort",
-     "ort": "Abweichungen & Maßnahmen"
+     "schirm": "Abweichungen & Maßnahmen",
+     "anker": "nk.geste.sofort"
     }
    ],
    "kontrollen": [
@@ -2477,13 +2270,6 @@
     "spielbar": true
    },
    "text": "Jonas Reuter (sans le droit) tente nichtkonformitaetenRepository.sofortmassnahme : refus, l'action est visible et refusée",
-   "rezept": {
-    "schirm": "abweichungen",
-    "ankerVorschlag": [
-     "nk.geste.sofort"
-    ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.sofortmassnahme : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen » ; ancre non trouvée dans le code : « nk.geste.sofort » n'est pas une ancre du code (2049 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
-   },
    "nach": [
     "2026-12-02|qm|passage|nichtkonformitaetenRepository.sofortmassnahme#kontrolle"
    ]
@@ -2526,15 +2312,13 @@
    "lesen": [
     {
      "profil": "qm",
-     "schirm": "abweichungen",
-     "anker": "nk.geste.sofort",
-     "ort": "Abweichungen & Maßnahmen"
+     "schirm": "Abweichungen & Maßnahmen",
+     "anker": "nk.geste.sofort"
     },
     {
      "profil": "gf",
-     "schirm": "abweichungen",
-     "anker": "nk.geste.sofort",
-     "ort": "Abweichungen & Maßnahmen"
+     "schirm": "Abweichungen & Maßnahmen",
+     "anker": "nk.geste.sofort"
     }
    ],
    "kontrollen": [
@@ -2567,13 +2351,6 @@
     "spielbar": true
    },
    "text": "Bettina Rau, second onglet ouvert avant le passage, écrit nichtkonformitaetenRepository.sofortmassnahme depuis sa lecture périmée : collision, reprise sur l'état frais",
-   "rezept": {
-    "schirm": "abweichungen",
-    "ankerVorschlag": [
-     "nk.geste.sofort"
-    ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.sofortmassnahme : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen » ; ancre non trouvée dans le code : « nk.geste.sofort » n'est pas une ancre du code (2049 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
-   },
    "nach": [
     "2026-12-02|qm|passage|nichtkonformitaetenRepository.sofortmassnahme#kontrolle"
    ]
@@ -2616,14 +2393,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Le Master retire le droit « Handlungsketten » à Marek Wolf pendant que son écran est ouvert",
-   "rezept": {
-    "schirm": "stamm",
-    "ankerVorschlag": [
-     "master-schreibrecht-case"
-    ],
-    "quelle": "fiche BE|master|master-schreibrecht-case de src/diagnose/seiten-abdeckung.json : écran Stammdaten, case par rôle et domaine ; ancre non trouvée dans le code : « master-schreibrecht-case » n'est pas une ancre du code (2049 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
-   }
+   "text": "Le Master retire le droit « Handlungsketten » à Marek Wolf pendant que son écran est ouvert"
   },
   {
    "id": "2026-12-02|einsatzleiter|recht-entzogen|kettenRepository.abbrechen#kontrolle",
@@ -2640,16 +2410,7 @@
     "ketteId": "abwesenheit:2026-W49_0_2_0:jonas weber",
     "grund": "LAUF 4, essai : abandon du dossier Ersatz",
     "von": null,
-    "drole": "einsatzleiter",
-    "basis": {
-     "art": "rest",
-     "tabelle": "app_state",
-     "methode": "PATCH",
-     "filter": {
-      "key": "eq.state:ketten"
-     },
-     "quelle": "src/lib/ketten/repository.js:972"
-    }
+    "drole": "einsatzleiter"
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -2659,7 +2420,7 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Aucun écran, aucune interface n'appelle kettenRepository.abbrechen (recherche exhaustive dans src/ ; seul src/diagnose/gate-sweep.json, le squelette du balayage, la cite)",
+     "schirm": "Aucun écran — aucune interface n'appelle kettenRepository.abbrechen (recherche exhaustive dans src/ ; seul src/diagnose/gate-sweep.json, le squelette du balayage, la cite)",
      "anker": "objekt"
     }
    ],
@@ -2688,8 +2449,7 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "Aucun écran, aucune interface n'appelle kettenRepository.abbrechen (recherche exhaustive dans src/ ; seul src/diagnose/gate-sweep.json, le squelette du balayage, la cite)"
+    "spielbar": true
    },
    "text": "Marek Wolf, droit retiré dans la même session, tente kettenRepository.abbrechen : refus",
    "nach": [
@@ -2713,16 +2473,7 @@
      "bestaetigung_anfordern"
     ],
     "von": null,
-    "drole": "einsatzleiter",
-    "basis": {
-     "art": "rest",
-     "tabelle": "app_state",
-     "methode": "PATCH",
-     "filter": {
-      "key": "eq.state:ketten"
-     },
-     "quelle": "src/lib/ketten/repository.js:734"
-    }
+    "drole": "einsatzleiter"
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -2732,9 +2483,8 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "plan",
-     "anker": "kette.schritt-bestaetigung_anfordern",
-     "ort": "Plan › Ersatz vorbereiten (Handlungskette Abwesenheit)"
+     "schirm": "Plan › Ersatz vorbereiten (Handlungskette Abwesenheit)",
+     "anker": "kette.schritt-bestaetigung_anfordern"
     }
    ],
    "kontrollen": [
@@ -2765,13 +2515,6 @@
     "spielbar": true
    },
    "text": "Marek Wolf, droit retiré dans la même session, tente kettenRepository.freigeben : refus",
-   "rezept": {
-    "schirm": "plan",
-    "ankerVorschlag": [
-     "kette.schritt-bestaetigung_anfordern"
-    ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kettenRepository.freigeben : ansicht « plan », chemin « Plan › Ersatz vorbereiten (Handlungskette Abwesenheit) » ; ancre non trouvée dans le code : « kette.schritt-bestaetigung_anfordern » n'est pas une ancre du code (2049 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
-   },
    "nach": [
     "2026-12-02|master|rechte-entzug|kette|einsatzleiter#kontrolle"
    ]
@@ -2797,16 +2540,7 @@
     "darfEingeplant": null,
     "kundenregelGeprueft": null,
     "empfaenger": null,
-    "wiederholung": false,
-    "basis": {
-     "art": "rest",
-     "tabelle": "app_state",
-     "methode": "PATCH",
-     "filter": {
-      "key": "eq.state:ketten"
-     },
-     "quelle": "src/lib/ketten/repository.js:856"
-    }
+    "wiederholung": false
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -2816,9 +2550,8 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "plan",
-     "anker": "kette.schritt-bestaetigung_anfordern",
-     "ort": "Plan › Ersatz vorbereiten (Handlungskette Abwesenheit)"
+     "schirm": "Plan › Ersatz vorbereiten (Handlungskette Abwesenheit)",
+     "anker": "kette.schritt-bestaetigung_anfordern"
     }
    ],
    "kontrollen": [
@@ -2849,13 +2582,6 @@
     "spielbar": true
    },
    "text": "Marek Wolf, droit retiré dans la même session, tente kettenRepository.schrittAusfuehren : refus",
-   "rezept": {
-    "schirm": "plan",
-    "ankerVorschlag": [
-     "kette.schritt-bestaetigung_anfordern"
-    ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kettenRepository.schrittAusfuehren : ansicht « plan », chemin « Plan › Ersatz vorbereiten (Handlungskette Abwesenheit) » ; ancre non trouvée dans le code : « kette.schritt-bestaetigung_anfordern » n'est pas une ancre du code (2049 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
-   },
    "nach": [
     "2026-12-02|master|rechte-entzug|kette|einsatzleiter#kontrolle"
    ]
@@ -2886,7 +2612,7 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Aucun écran, jamais appelée par l'interface ; le bouton « Wiederholen » de Plan › Ersatz vorbereiten rappelle en réalité onSchrittAusfuehren (kettenRepository.schrittAusfuehren SANS wiederholung:true, ErsatzKetteHost.jsx:109-110)",
+     "schirm": "Aucun écran — jamais appelée par l'interface ; le bouton « Wiederholen » de Plan › Ersatz vorbereiten rappelle en réalité onSchrittAusfuehren (kettenRepository.schrittAusfuehren SANS wiederholung:true, ErsatzKetteHost.jsx:109-110)",
      "anker": "objekt"
     }
    ],
@@ -2915,8 +2641,7 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "Aucun écran, jamais appelée par l'interface ; le bouton « Wiederholen » de Plan › Ersatz vorbereiten rappelle en réalité onSchrittAusfuehren (kettenRepository.schrittAusfuehren SANS wiederholung:true, ErsatzKetteHost.jsx:109-110)"
+    "spielbar": true
    },
    "text": "Marek Wolf, droit retiré dans la même session, tente kettenRepository.schrittWiederholen : refus",
    "nach": [
@@ -2941,16 +2666,7 @@
     "von": null,
     "drole": "einsatzleiter",
     "jetzt": null,
-    "woche": null,
-    "basis": {
-     "art": "rest",
-     "tabelle": "app_state",
-     "methode": "PATCH",
-     "filter": {
-      "key": "eq.state:ketten"
-     },
-     "quelle": "src/lib/ketten/repository.js:949"
-    }
+    "woche": null
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -2960,9 +2676,8 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "plan",
-     "anker": "kette.schritt-bestaetigung_anfordern",
-     "ort": "Plan › Ersatz vorbereiten (Handlungskette Abwesenheit)"
+     "schirm": "Plan › Ersatz vorbereiten (Handlungskette Abwesenheit)",
+     "anker": "kette.schritt-bestaetigung_anfordern"
     }
    ],
    "kontrollen": [
@@ -2993,13 +2708,6 @@
     "spielbar": true
    },
    "text": "Marek Wolf, droit retiré dans la même session, tente kettenRepository.schrittZurueckziehen : refus",
-   "rezept": {
-    "schirm": "plan",
-    "ankerVorschlag": [
-     "kette.schritt-bestaetigung_anfordern"
-    ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kettenRepository.schrittZurueckziehen : ansicht « plan », chemin « Plan › Ersatz vorbereiten (Handlungskette Abwesenheit) » ; ancre non trouvée dans le code : « kette.schritt-bestaetigung_anfordern » n'est pas une ancre du code (2049 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
-   },
    "nach": [
     "2026-12-02|master|rechte-entzug|kette|einsatzleiter#kontrolle"
    ]
@@ -3028,9 +2736,8 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "plan",
-     "anker": "kette.start",
-     "ort": "Plan › Ersatz vorbereiten (Handlungskette Abwesenheit)"
+     "schirm": "Plan › Ersatz vorbereiten (Handlungskette Abwesenheit)",
+     "anker": "kette.start"
     }
    ],
    "kontrollen": [
@@ -3061,13 +2768,6 @@
     "spielbar": true
    },
    "text": "Marek Wolf, droit retiré dans la même session, tente kettenRepository.starten : refus",
-   "rezept": {
-    "schirm": "plan",
-    "anker": [
-     "kette.start"
-    ],
-    "quelle": "ancre relevée dans le code : src/modules/ketten/components/ErsatzVorbereiten.jsx:303 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kettenRepository.starten : ansicht « plan », chemin « Plan › Ersatz vorbereiten (Handlungskette Abwesenheit) »"
-   },
    "nach": [
     "2026-12-02|master|rechte-entzug|kette|einsatzleiter#kontrolle"
    ]
@@ -3097,16 +2797,7 @@
      "ersatz": "Emre Kaya"
     },
     "von": null,
-    "drole": "einsatzleiter",
-    "basis": {
-     "art": "rest",
-     "tabelle": "app_state",
-     "methode": "PATCH",
-     "filter": {
-      "key": "eq.state:ketten"
-     },
-     "quelle": "src/lib/ketten/repository.js:680"
-    }
+    "drole": "einsatzleiter"
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -3116,9 +2807,8 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "plan",
-     "anker": "kette.kandidat-1",
-     "ort": "Plan › Ersatz vorbereiten (Handlungskette Abwesenheit)"
+     "schirm": "Plan › Ersatz vorbereiten (Handlungskette Abwesenheit)",
+     "anker": "kette.kandidat-1"
     }
    ],
    "kontrollen": [
@@ -3149,13 +2839,6 @@
     "spielbar": true
    },
    "text": "Marek Wolf, droit retiré dans la même session, tente kettenRepository.vorbereiten : refus",
-   "rezept": {
-    "schirm": "plan",
-    "ankerVorschlag": [
-     "kette.kandidat-1"
-    ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kettenRepository.vorbereiten : ansicht « plan », chemin « Plan › Ersatz vorbereiten (Handlungskette Abwesenheit) » ; ancre non trouvée dans le code : « kette.kandidat-1 » n'est pas une ancre du code (2049 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
-   },
    "nach": [
     "2026-12-02|master|rechte-entzug|kette|einsatzleiter#kontrolle"
    ]
@@ -3199,13 +2882,6 @@
     "spielbar": true
    },
    "text": "Le Master rend le droit « Handlungsketten » à Marek Wolf",
-   "rezept": {
-    "schirm": "stamm",
-    "ankerVorschlag": [
-     "master-schreibrecht-case"
-    ],
-    "quelle": "fiche BE|master|master-schreibrecht-case de src/diagnose/seiten-abdeckung.json : écran Stammdaten, case par rôle et domaine ; ancre non trouvée dans le code : « master-schreibrecht-case » n'est pas une ancre du code (2049 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
-   },
    "nach": [
     "2026-12-02|einsatzleiter|recht-entzogen|kettenRepository.abbrechen#kontrolle",
     "2026-12-02|einsatzleiter|recht-entzogen|kettenRepository.freigeben#kontrolle",
@@ -3241,7 +2917,7 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Aucun écran, aucune interface n'appelle kettenRepository.abbrechen (recherche exhaustive dans src/ ; seul src/diagnose/gate-sweep.json, le squelette du balayage, la cite)",
+     "schirm": "Aucun écran — aucune interface n'appelle kettenRepository.abbrechen (recherche exhaustive dans src/ ; seul src/diagnose/gate-sweep.json, le squelette du balayage, la cite)",
      "anker": "objekt"
     }
    ],
@@ -3268,8 +2944,7 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "Aucun écran, aucune interface n'appelle kettenRepository.abbrechen (recherche exhaustive dans src/ ; seul src/diagnose/gate-sweep.json, le squelette du balayage, la cite)"
+    "spielbar": true
    },
    "text": "Marek Wolf tente kettenRepository.abbrechen sans motif : refus (l'abandon motivé du dossier entier : les étapes déjà erledigt restent inchangées, le dossier porte désormais abgebrochen)"
   },
@@ -3306,7 +2981,7 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Aucun écran, aucune interface n'appelle kettenRepository.abbrechen (recherche exhaustive dans src/ ; seul src/diagnose/gate-sweep.json, le squelette du balayage, la cite)",
+     "schirm": "Aucun écran — aucune interface n'appelle kettenRepository.abbrechen (recherche exhaustive dans src/ ; seul src/diagnose/gate-sweep.json, le squelette du balayage, la cite)",
      "anker": "objekt"
     },
     {
@@ -3416,8 +3091,7 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "Aucun écran, aucune interface n'appelle kettenRepository.abbrechen (recherche exhaustive dans src/ ; seul src/diagnose/gate-sweep.json, le squelette du balayage, la cite)"
+    "spielbar": true
    },
    "text": "Marek Wolf : l'abandon motivé du dossier entier : les étapes déjà erledigt restent inchangées, le dossier porte désormais abgebrochen (kettenRepository.abbrechen), passage du geste",
    "nach": [
@@ -3439,16 +3113,7 @@
     "ketteId": "abwesenheit:2026-W49_0_2_0:jonas weber",
     "grund": "LAUF 4, essai : abandon du dossier Ersatz",
     "von": null,
-    "drole": "statistiker",
-    "basis": {
-     "art": "rest",
-     "tabelle": "app_state",
-     "methode": "PATCH",
-     "filter": {
-      "key": "eq.state:ketten"
-     },
-     "quelle": "src/lib/ketten/repository.js:972"
-    }
+    "drole": "statistiker"
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -3458,7 +3123,7 @@
    "lesen": [
     {
      "profil": "statistiker",
-     "schirm": "Aucun écran, aucune interface n'appelle kettenRepository.abbrechen (recherche exhaustive dans src/ ; seul src/diagnose/gate-sweep.json, le squelette du balayage, la cite)",
+     "schirm": "Aucun écran — aucune interface n'appelle kettenRepository.abbrechen (recherche exhaustive dans src/ ; seul src/diagnose/gate-sweep.json, le squelette du balayage, la cite)",
      "anker": "objekt"
     }
    ],
@@ -3487,8 +3152,7 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "Aucun écran, aucune interface n'appelle kettenRepository.abbrechen (recherche exhaustive dans src/ ; seul src/diagnose/gate-sweep.json, le squelette du balayage, la cite)"
+    "spielbar": true
    },
    "text": "Jonas Reuter (sans le droit) tente kettenRepository.abbrechen : refus, l'action est absente de son écran",
    "nach": [
@@ -3534,12 +3198,12 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Aucun écran, aucune interface n'appelle kettenRepository.abbrechen (recherche exhaustive dans src/ ; seul src/diagnose/gate-sweep.json, le squelette du balayage, la cite)",
+     "schirm": "Aucun écran — aucune interface n'appelle kettenRepository.abbrechen (recherche exhaustive dans src/ ; seul src/diagnose/gate-sweep.json, le squelette du balayage, la cite)",
      "anker": "objekt"
     },
     {
      "profil": "gf",
-     "schirm": "Aucun écran, aucune interface n'appelle kettenRepository.abbrechen (recherche exhaustive dans src/ ; seul src/diagnose/gate-sweep.json, le squelette du balayage, la cite)",
+     "schirm": "Aucun écran — aucune interface n'appelle kettenRepository.abbrechen (recherche exhaustive dans src/ ; seul src/diagnose/gate-sweep.json, le squelette du balayage, la cite)",
      "anker": "objekt"
     }
    ],
@@ -3572,8 +3236,7 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "Aucun écran, aucune interface n'appelle kettenRepository.abbrechen (recherche exhaustive dans src/ ; seul src/diagnose/gate-sweep.json, le squelette du balayage, la cite)"
+    "spielbar": true
    },
    "text": "Bettina Rau, second onglet ouvert avant le passage, écrit kettenRepository.abbrechen depuis sa lecture périmée : collision, reprise sur l'état frais",
    "nach": [
@@ -3608,9 +3271,8 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "plan",
-     "anker": "kette.schritt-bestaetigung_anfordern",
-     "ort": "Plan › Ersatz vorbereiten (Handlungskette Abwesenheit)"
+     "schirm": "Plan › Ersatz vorbereiten (Handlungskette Abwesenheit)",
+     "anker": "kette.schritt-bestaetigung_anfordern"
     }
    ],
    "kontrollen": [
@@ -3638,14 +3300,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marek Wolf tente kettenRepository.schrittZurueckziehen sans motif : refus (le retrait d'une étape déjà erledigt (ici bestaetigung_anfordern) : son effet est défait par sa propre porte de retour quand elle existe, l'étape repasse à zu_genehmigen)",
-   "rezept": {
-    "schirm": "plan",
-    "ankerVorschlag": [
-     "kette.schritt-bestaetigung_anfordern"
-    ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kettenRepository.schrittZurueckziehen : ansicht « plan », chemin « Plan › Ersatz vorbereiten (Handlungskette Abwesenheit) » ; ancre non trouvée dans le code : « kette.schritt-bestaetigung_anfordern » n'est pas une ancre du code (2049 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
-   }
+   "text": "Marek Wolf tente kettenRepository.schrittZurueckziehen sans motif : refus (le retrait d'une étape déjà erledigt (ici bestaetigung_anfordern) : son effet est défait par sa propre porte de retour quand elle existe, l'étape repasse à zu_genehmigen)"
   },
   {
    "id": "2026-12-02|einsatzleiter|passage|kettenRepository.schrittZurueckziehen#kontrolle",
@@ -3683,9 +3338,8 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "plan",
-     "anker": "kette.schritt-bestaetigung_anfordern",
-     "ort": "Plan › Ersatz vorbereiten (Handlungskette Abwesenheit)"
+     "schirm": "Plan › Ersatz vorbereiten (Handlungskette Abwesenheit)",
+     "anker": "kette.schritt-bestaetigung_anfordern"
     },
     {
      "profil": "master",
@@ -3797,13 +3451,6 @@
     "spielbar": true
    },
    "text": "Marek Wolf : le retrait d'une étape déjà erledigt (ici bestaetigung_anfordern) : son effet est défait par sa propre porte de retour quand elle existe, l'étape repasse à zu_genehmigen (kettenRepository.schrittZurueckziehen), passage du geste",
-   "rezept": {
-    "schirm": "plan",
-    "ankerVorschlag": [
-     "kette.schritt-bestaetigung_anfordern"
-    ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kettenRepository.schrittZurueckziehen : ansicht « plan », chemin « Plan › Ersatz vorbereiten (Handlungskette Abwesenheit) » ; ancre non trouvée dans le code : « kette.schritt-bestaetigung_anfordern » n'est pas une ancre du code (2049 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
-   },
    "nach": [
     "2026-12-02|einsatzleiter|passage|kettenRepository.freigeben#kontrolle",
     "2026-12-02|einsatzleiter|ohne-grund|kettenRepository.schrittZurueckziehen#kontrolle"
@@ -3827,16 +3474,7 @@
     "von": null,
     "drole": "statistiker",
     "jetzt": null,
-    "woche": null,
-    "basis": {
-     "art": "rest",
-     "tabelle": "app_state",
-     "methode": "PATCH",
-     "filter": {
-      "key": "eq.state:ketten"
-     },
-     "quelle": "src/lib/ketten/repository.js:949"
-    }
+    "woche": null
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -3846,9 +3484,8 @@
    "lesen": [
     {
      "profil": "statistiker",
-     "schirm": "plan",
-     "anker": "kette.schritt-bestaetigung_anfordern",
-     "ort": "Plan › Ersatz vorbereiten (Handlungskette Abwesenheit)"
+     "schirm": "Plan › Ersatz vorbereiten (Handlungskette Abwesenheit)",
+     "anker": "kette.schritt-bestaetigung_anfordern"
     }
    ],
    "kontrollen": [
@@ -3879,13 +3516,6 @@
     "spielbar": true
    },
    "text": "Jonas Reuter (sans le droit) tente kettenRepository.schrittZurueckziehen : refus, l'action est visible et refusée",
-   "rezept": {
-    "schirm": "plan",
-    "ankerVorschlag": [
-     "kette.schritt-bestaetigung_anfordern"
-    ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kettenRepository.schrittZurueckziehen : ansicht « plan », chemin « Plan › Ersatz vorbereiten (Handlungskette Abwesenheit) » ; ancre non trouvée dans le code : « kette.schritt-bestaetigung_anfordern » n'est pas une ancre du code (2049 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
-   },
    "nach": [
     "2026-12-02|einsatzleiter|passage|kettenRepository.schrittZurueckziehen#kontrolle"
    ]
@@ -3930,15 +3560,13 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "plan",
-     "anker": "kette.schritt-bestaetigung_anfordern",
-     "ort": "Plan › Ersatz vorbereiten (Handlungskette Abwesenheit)"
+     "schirm": "Plan › Ersatz vorbereiten (Handlungskette Abwesenheit)",
+     "anker": "kette.schritt-bestaetigung_anfordern"
     },
     {
      "profil": "gf",
-     "schirm": "plan",
-     "anker": "kette.schritt-bestaetigung_anfordern",
-     "ort": "Plan › Ersatz vorbereiten (Handlungskette Abwesenheit)"
+     "schirm": "Plan › Ersatz vorbereiten (Handlungskette Abwesenheit)",
+     "anker": "kette.schritt-bestaetigung_anfordern"
     }
    ],
    "kontrollen": [
@@ -3973,13 +3601,6 @@
     "spielbar": true
    },
    "text": "Bettina Rau, second onglet ouvert avant le passage, écrit kettenRepository.schrittZurueckziehen depuis sa lecture périmée : collision, reprise sur l'état frais",
-   "rezept": {
-    "schirm": "plan",
-    "ankerVorschlag": [
-     "kette.schritt-bestaetigung_anfordern"
-    ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kettenRepository.schrittZurueckziehen : ansicht « plan », chemin « Plan › Ersatz vorbereiten (Handlungskette Abwesenheit) » ; ancre non trouvée dans le code : « kette.schritt-bestaetigung_anfordern » n'est pas une ancre du code (2049 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
-   },
    "nach": [
     "2026-12-02|einsatzleiter|passage|kettenRepository.schrittZurueckziehen#kontrolle"
    ]
@@ -4009,9 +3630,8 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Abwesenheiten",
-     "anker": "ze-ruecknahme",
-     "ort": "Abwesenheiten › Zeiterfassung"
+     "schirm": "Abwesenheiten › Zeiterfassung",
+     "anker": "ze-ruecknahme"
     }
    ],
    "kontrollen": [
@@ -4039,14 +3659,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marek Wolf tente zeitbefundRepository.abwesenheitZuruecknehmen sans motif : refus (la reprise d'un Antrag d'absence posé par abwesenheitEintragen (quelle buero) : il disparaît de state:antraege, les jours couverts perdent leur provenance)",
-   "rezept": {
-    "schirm": "Abwesenheiten",
-    "anker": [
-     "ze-ruecknahme"
-    ],
-    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:930 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.abwesenheitZuruecknehmen : ansicht « abwesenheit », chemin « Abwesenheiten › Zeiterfassung »"
-   }
+   "text": "Marek Wolf tente zeitbefundRepository.abwesenheitZuruecknehmen sans motif : refus (la reprise d'un Antrag d'absence posé par abwesenheitEintragen (quelle buero) : il disparaît de state:antraege, les jours couverts perdent leur provenance)"
   },
   {
    "id": "2026-12-02|statistiker|falscher-akteur|zeitbefundRepository.abwesenheitZuruecknehmen#kontrolle",
@@ -4063,16 +3676,7 @@
     "antragId": "<id de l'Antrag posé par abwesenheitEintragen>",
     "akteur": "Jonas Reuter",
     "rolle": "statistiker",
-    "grund": "Krankmeldung de M02 annulée, erreur de saisie téléphonique",
-    "basis": {
-     "art": "rest",
-     "tabelle": "app_state",
-     "methode": "PATCH",
-     "filter": {
-      "key": "eq.state:antraege"
-     },
-     "quelle": "src/modules/zeitbefund/repository.js:984"
-    }
+    "grund": "Krankmeldung de M02 annulée, erreur de saisie téléphonique"
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -4082,9 +3686,8 @@
    "lesen": [
     {
      "profil": "statistiker",
-     "schirm": "Abwesenheiten",
-     "anker": "ze-ruecknahme",
-     "ort": "Abwesenheiten › Zeiterfassung"
+     "schirm": "Abwesenheiten › Zeiterfassung",
+     "anker": "ze-ruecknahme"
     }
    ],
    "kontrollen": [
@@ -4115,13 +3718,6 @@
     "spielbar": true
    },
    "text": "Jonas Reuter (sans le droit) tente zeitbefundRepository.abwesenheitZuruecknehmen : refus, l'action est absente de son écran",
-   "rezept": {
-    "schirm": "Abwesenheiten",
-    "anker": [
-     "ze-ruecknahme"
-    ],
-    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:930 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.abwesenheitZuruecknehmen : ansicht « abwesenheit », chemin « Abwesenheiten › Zeiterfassung »"
-   },
    "nach": [
     "2026-12-01|einsatzleiter|passage|zeitbefundRepository.abwesenheitZuruecknehmen#kontrolle"
    ]
@@ -4165,15 +3761,13 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Abwesenheiten",
-     "anker": "ze-ruecknahme",
-     "ort": "Abwesenheiten › Zeiterfassung"
+     "schirm": "Abwesenheiten › Zeiterfassung",
+     "anker": "ze-ruecknahme"
     },
     {
      "profil": "gf",
-     "schirm": "Abwesenheiten",
-     "anker": "ze-ruecknahme",
-     "ort": "Abwesenheiten › Zeiterfassung"
+     "schirm": "Abwesenheiten › Zeiterfassung",
+     "anker": "ze-ruecknahme"
     }
    ],
    "kontrollen": [
@@ -4208,13 +3802,6 @@
     "spielbar": true
    },
    "text": "Bettina Rau, second onglet ouvert avant le passage, écrit zeitbefundRepository.abwesenheitZuruecknehmen depuis sa lecture périmée : collision, reprise sur l'état frais",
-   "rezept": {
-    "schirm": "Abwesenheiten",
-    "anker": [
-     "ze-ruecknahme"
-    ],
-    "quelle": "ancre relevée dans le code : src/modules/zeitbefund/components/Zeiterfassung.jsx:930 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche zeitbefundRepository.abwesenheitZuruecknehmen : ansicht « abwesenheit », chemin « Abwesenheiten › Zeiterfassung »"
-   },
    "nach": [
     "2026-12-01|einsatzleiter|passage|zeitbefundRepository.abwesenheitZuruecknehmen#kontrolle"
    ]
@@ -4248,9 +3835,8 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "plan",
-     "anker": "kette.schritt-bestaetigung_anfordern",
-     "ort": "Plan › Ersatz vorbereiten (Handlungskette Abwesenheit)"
+     "schirm": "Plan › Ersatz vorbereiten (Handlungskette Abwesenheit)",
+     "anker": "kette.schritt-bestaetigung_anfordern"
     }
    ],
    "kontrollen": [
@@ -4279,13 +3865,6 @@
     "spielbar": true
    },
    "text": "RÜCKWEG (R2) de kettenRepository.schrittAusfuehren : R2 : après schrittZurueckziehen (qui remet l'étape à zu_genehmigen et retire la cloche de confirmation), rejouer schrittAusfuehren sur la même étape la repose à erledigt avec un nouveau résultat ; la cloche déterministe (ausfuehrungsSchluessel) est réémise à l'identique, donc sans nouvelle écriture côté notificationsRepository",
-   "rezept": {
-    "schirm": "plan",
-    "ankerVorschlag": [
-     "kette.schritt-bestaetigung_anfordern"
-    ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kettenRepository.schrittAusfuehren : ansicht « plan », chemin « Plan › Ersatz vorbereiten (Handlungskette Abwesenheit) » ; ancre non trouvée dans le code : « kette.schritt-bestaetigung_anfordern » n'est pas une ancre du code (2049 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
-   },
    "nach": [
     "2026-12-02|einsatzleiter|passage|kettenRepository.schrittAusfuehren#kontrolle"
    ]
@@ -4314,7 +3893,7 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "Aucun écran, jamais appelée par l'interface ; le bouton « Wiederholen » de Plan › Ersatz vorbereiten rappelle en réalité onSchrittAusfuehren (kettenRepository.schrittAusfuehren SANS wiederholung:true, ErsatzKetteHost.jsx:109-110)",
+     "schirm": "Aucun écran — jamais appelée par l'interface ; le bouton « Wiederholen » de Plan › Ersatz vorbereiten rappelle en réalité onSchrittAusfuehren (kettenRepository.schrittAusfuehren SANS wiederholung:true, ErsatzKetteHost.jsx:109-110)",
      "anker": "objekt"
     }
    ],
@@ -4341,8 +3920,7 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "Aucun écran, jamais appelée par l'interface ; le bouton « Wiederholen » de Plan › Ersatz vorbereiten rappelle en réalité onSchrittAusfuehren (kettenRepository.schrittAusfuehren SANS wiederholung:true, ErsatzKetteHost.jsx:109-110)"
+    "spielbar": true
    },
    "text": "RÜCKWEG (R2) de kettenRepository.schrittWiederholen : R2 : après schrittZurueckziehen, rejouer schrittWiederholen (même porte, wiederholung:true) repose l'étape à erledigt avec un nouveau résultat",
    "nach": [
@@ -4376,9 +3954,8 @@
    "lesen": [
     {
      "profil": "qm",
-     "schirm": "abweichungen",
-     "anker": "nk.geste.bewerten",
-     "ort": "Abweichungen & Maßnahmen"
+     "schirm": "Abweichungen & Maßnahmen",
+     "anker": "nk.geste.bewerten"
     }
    ],
    "kontrollen": [
@@ -4406,13 +3983,6 @@
     "spielbar": true
    },
    "text": "RÜCKWEG (R2) de nichtkonformitaetenRepository.bewerten : R2 : poser schwere/wesentlich, les reposer à leur état d'avant PAR LA MÊME PORTE (un second bewerten), puis relire la bewertung",
-   "rezept": {
-    "schirm": "abweichungen",
-    "ankerVorschlag": [
-     "nk.geste.bewerten"
-    ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.bewerten : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen » ; ancre non trouvée dans le code : « nk.geste.bewerten » n'est pas une ancre du code (2049 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
-   },
    "nach": [
     "2026-12-02|qm|passage|nichtkonformitaetenRepository.bewerten#kontrolle"
    ]
@@ -4442,9 +4012,8 @@
    "lesen": [
     {
      "profil": "qm",
-     "schirm": "abweichungen",
-     "anker": "nk.geste.sofort",
-     "ort": "Abweichungen & Maßnahmen"
+     "schirm": "Abweichungen & Maßnahmen",
+     "anker": "nk.geste.sofort"
     }
    ],
    "kontrollen": [
@@ -4472,13 +4041,6 @@
     "spielbar": true
    },
    "text": "RÜCKWEG (R2) de nichtkonformitaetenRepository.sofortmassnahme : R2 : poser un texte, le reposer à l'ancien PAR LA MÊME PORTE (un second sofortmassnahme), puis relire",
-   "rezept": {
-    "schirm": "abweichungen",
-    "ankerVorschlag": [
-     "nk.geste.sofort"
-    ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.sofortmassnahme : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen » ; ancre non trouvée dans le code : « nk.geste.sofort » n'est pas une ancre du code (2049 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
-   },
    "nach": [
     "2026-12-02|qm|passage|nichtkonformitaetenRepository.sofortmassnahme#kontrolle"
    ]
@@ -4506,9 +4068,8 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "plan",
+     "schirm": "Plan › Ersatz vorbereiten (Handlungskette Abwesenheit)",
      "anker": "kette.start",
-     "ort": "Plan › Ersatz vorbereiten (Handlungskette Abwesenheit)",
      "zustand": "l'état d'avant le passage"
     }
    ],
@@ -4537,13 +4098,6 @@
     "spielbar": true
    },
    "text": "Marek Wolf défait kettenRepository.starten par kettenRepository.abbrechen : l'état d'avant revient",
-   "rezept": {
-    "schirm": "plan",
-    "anker": [
-     "kette.start"
-    ],
-    "quelle": "ancre relevée dans le code : src/modules/ketten/components/ErsatzVorbereiten.jsx:303 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche kettenRepository.starten : ansicht « plan », chemin « Plan › Ersatz vorbereiten (Handlungskette Abwesenheit) »"
-   },
    "nach": [
     "2026-12-02|einsatzleiter|passage|kettenRepository.starten#kontrolle"
    ]
@@ -4572,9 +4126,8 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "abweichungen",
+     "schirm": "Abweichungen & Maßnahmen",
      "anker": "nk.geste.erfassen",
-     "ort": "Abweichungen & Maßnahmen",
      "zustand": "l'état d'avant le passage"
     }
    ],
@@ -4603,13 +4156,6 @@
     "spielbar": true
    },
    "text": "Marek Wolf défait nichtkonformitaetenRepository.erfassen par nichtkonformitaetenRepository.massnahmeZurueckziehen : l'état d'avant revient",
-   "rezept": {
-    "schirm": "abweichungen",
-    "ankerVorschlag": [
-     "nk.geste.erfassen"
-    ],
-    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.erfassen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen » ; ancre non trouvée dans le code : « nk.geste.erfassen » n'est pas une ancre du code (2049 ancres littérales dans src) ni un nom tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json : c'est le vocabulaire des fiches"
-   },
    "nach": [
     "2026-12-02|einsatzleiter|passage|nichtkonformitaetenRepository.erfassen#kontrolle"
    ]

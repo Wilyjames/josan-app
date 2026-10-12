@@ -317,7 +317,10 @@ export function erzeugeKontrollen({ sweep = JSON.parse(readFileSync(SWEEP_PFAD, 
     //  que la porte écrit : elle se lit dans la source (basis-tabelle.mjs) et
     //  arrive ici avec sa ligne. Sans clef lisible, pas de `basis` : le juge
     //  dira que la moitié base manque, et il aura raison.
-    if (t && g.kontrollen.some((k) => k === "WRONG ACTOR" || k === "LIVE RIGHT REMOVED")) {
+    //  LA FICHE D'ABORD : quand la table FAKTEN porte déjà la requête d'une
+    //  porte, elle a été relevée à la main et elle fait foi (une valeur, un
+    //  écrivain). La mesure ne remplit que le silence.
+    if (t && g.kontrollen.some((k) => k === "WRONG ACTOR" || k === "LIVE RIGHT REMOVED") && !(g.eingabe && g.eingabe.basis)) {
       const b = basisFuer(t.porte, { datei: t.datei });
       if (b.basis) g.eingabe = { ...g.eingabe, basis: b.basis };
       else bericht.ohneBasis.push({ porte: t.porte, grund: b.grund });
