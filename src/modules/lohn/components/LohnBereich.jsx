@@ -893,7 +893,7 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
         kraftstoffVerbrauch={kraftstoffVerbrauch} />
       <section className="sec">
         <div className="sec-h"><span className="sec-n">€</span>
-          <span className="sec-t">{tt("LOHN-MONAT — AUTOMATISCH")}</span>
+          <span className="sec-t" data-anker="lohn-monat-ouvrir">{tt("LOHN-MONAT — AUTOMATISCH")}</span>
           <span className="grow" />
           {/* 04.09.2026, ronde RESPONSIVE — LA BARRE DU LOHN-MONAT (choix du
               mois + PDF/Excel/CSV/DATEV) etait un `display:flex` pose a la
@@ -960,7 +960,7 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
               <button className="btn" onClick={pdf} disabled={nurLesen} title={nurLesen ? tt("Noch keine Einsätze in diesem Monat — Vorschau, schreibgeschützt.") : tt("Premium-PDF (Navy/Gold, Kopf & Logo)")}>{tt("PDF")}</button>
               <button className="btn" onClick={excel} disabled={nurLesen} title={nurLesen ? tt("Noch keine Einsätze in diesem Monat — Vorschau, schreibgeschützt.") : tt("Premium-Excel mit Summenformeln")}>{tt("Excel")}</button>
               <button className="btn" onClick={csv} disabled={nurLesen} title={nurLesen ? tt("Noch keine Einsätze in diesem Monat — Vorschau, schreibgeschützt.") : ""}>{tt("CSV")}</button>
-              <button className="btn" onClick={datev} disabled={nurLesen} title={nurLesen ? tt("Noch keine Einsätze in diesem Monat — Vorschau, schreibgeschützt.") : tt("Eine Zeile je Mitarbeiter und Lohnart — für DATEV/Steuerberater")}>{tt("DATEV")}</button>
+              <button className="btn" onClick={datev} disabled={nurLesen} data-anker="lohn-export-datev" title={nurLesen ? tt("Noch keine Einsätze in diesem Monat — Vorschau, schreibgeschützt.") : tt("Eine Zeile je Mitarbeiter und Lohnart — für DATEV/Steuerberater")}>{tt("DATEV")}</button>
               {/* Décision 42 : le troisième fichier, à côté des deux autres,
                   jamais à leur place. */}
               <button className="btn" onClick={gesamt} disabled={nurLesen} data-anker="lohn.export-gesamt" title={nurLesen ? tt("Noch keine Einsätze in diesem Monat — Vorschau, schreibgeschützt.") : tt("Lohn-CSV und die Spalte Abgerechnet in einer Datei, mit Erstellungsdatum im Namen — ersetzt keine der beiden anderen Dateien")}>{tt("Gesamt")}</button>
@@ -1183,10 +1183,10 @@ function FragmentRow({ A, offen, onToggle, kats, sd = null, austritt = null, fre
               🔒 {dokSperre[0].typName || tt("Dokument")}
               {dokSperre.length > 1 ? ` +${dokSperre.length - 1}` : ""}</span>}
           {darfFreigeben && !frei &&
-            <button className="btn-prim sm no-print lohn-zeile-freigeben" onClick={onFreigeben}>
+            <button className="btn-prim sm no-print lohn-zeile-freigeben" data-anker="lohn-freigeben" onClick={onFreigeben}>
               💶 {tt("Lohn freigeben")}</button>}
           {darfFreigeben && frei &&
-            <button className="btn-ghost sm no-print" onClick={onFreigabeZurueck}>
+            <button className="btn-ghost sm no-print" data-anker="lohn-freigabe-zurueck" onClick={onFreigabeZurueck}>
               ↩ {tt("Freigabe zurücknehmen")}</button>}
           {" "}{offen ? "▴" : "▾"}
         </td>

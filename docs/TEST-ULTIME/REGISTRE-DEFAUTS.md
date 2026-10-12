@@ -188,6 +188,8 @@ par la memoire). L ecart est celui que decrit l avertissement plus bas.
 
 | n285 | der pool den niemand begrenzte (RETEST P3 l.106, clos — famille (ii) : 16 CPU pour 7,21 Go, le plafond memoire n etait lu par personne ; `test.maxWorkers: 4`, banc deux etages 7/7, aucun code de production touche) |
 | n341 | sakra krank (RETEST P2 l.8, clos le 26.08 — RENUMEROTE : le numero 108 portait DEUX defauts sans rapport, celui-ci `10c4b992` 13.08 00:46 et « der teilweise abschlag » `a7f9f664` 12.08 22:14. Regle du `155` et du `n340` : le plus recent bouge, date par git et non deduit du texte. Le defaut, son correctif et ses attendus sont INCHANGES — seule l etiquette bouge) |
+| n466 | die jahresuebernahme war eine tuer ohne griff (12.10.2026, lot K8 du LAUF 4 : la reprise d annee des conges ne vivait qu au dedans d un useEffect, donc aucun geste humain ne l appelait et sa panne se taisait en remontrant les chiffres de l annee precedente ; l appel sort dans `uebernehmen(maId, { nochmal })`, la panne est nommee avec l annee affichee et se rejoue par un bouton. Banc `src/__tests__/n466-*.test.js`, 5/5) |
+| n467 | die lohnschirme trugen keine anker (12.10.2026, lot K8 du LAUF 4 : mesure au juge de l ecran, une seule `data-anker` dans tout `LohnBereich.jsx`, aucune au Nachweis, au Monatsabschluss, au compte de conges ni a la periode de la Statistik ; les recettes designaient donc leurs portes par une classe CSS et un libelle traduit. Les neuf portes du lauf portent l id que la Seitenabdeckung leur donne deja. Banc `src/__tests__/n467-*.test.js`, 4/4) |
 
 ## Retractes (I14 — erreurs de MESURE, pas de l app)
 

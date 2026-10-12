@@ -1586,17 +1586,26 @@ function UrlaubTab({ vw, mitarbeiter, toast, akteur, rolle = "", darfRueckweg = 
   // solde qui arrive : on remontre les chiffres tels quels (l'état d'avant),
   // plutôt que trois points qui ne finiraient jamais.
   const [uebernahmeFehler, setUebernahmeFehler] = useState({});
-  useEffect(() => {
+  // 12.10.2026 · LOT K8 — LE PASSAGE D'ANNEE EST UNE PORTE QUE PERSONNE NE
+  //  POUVAIT APPELER. Il ne vivait qu'au dedans de l'effet : une panne ne se
+  //  rejouait donc jamais (l'effet ne depend pas de `uebernahmeFehler`), et
+  //  l'ecran remontrait les chiffres de l'annee d'avant en silence. L'appel
+  //  sort ici : l'effet le fait au premier regard, et le bouton de la panne
+  //  le refait. Un seul chemin, un seul acteur, une seule marque.
+  const uebernehmen = (maId, { nochmal = false } = {}) => {
     const jahr = now.getFullYear();
-    const k = dossierMa ? vw.urlaubKonto[dossierMa] : null;
+    const k = maId ? vw.urlaubKonto[maId] : null;
     if (!k || !(+k.jahr > 0) || +k.jahr >= jahr) return;
-    const marke = `${dossierMa}:${jahr}`;
-    if (uebernahmeGemacht.current.has(marke)) return;
-    uebernahmeGemacht.current.add(marke);
+    const marke = `${maId}:${jahr}`;
+    if (nochmal) uebernahmeGemacht.current.delete(marke);
+    else if (uebernahmeGemacht.current.has(marke)) return;
     if (!vw.urlaubJahrUebernehmen) return;
-    const maId = dossierMa;
+    uebernahmeGemacht.current.add(marke);
     vw.urlaubJahrUebernehmen(maId, jahr, (verlaufAkteur() && verlaufAkteur().name) || "System")
       .catch(() => setUebernahmeFehler((s) => ({ ...s, [maId]: true })));
+  };
+  useEffect(() => {
+    uebernehmen(dossierMa);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [dossierMa, vw.urlaubKonto]);
 
@@ -1671,8 +1680,8 @@ function UrlaubTab({ vw, mitarbeiter, toast, akteur, rolle = "", darfRueckweg = 
               se replient l'un sous l'autre sous 390 px (`.kf-lt-akt`). */}
           <div className="ln-panel-t kf-lt-akt">
             {tt("Urlaubs-Dossier je Mitarbeiter — Antrag, Formular, Entscheidung")}
-            <JosanWahl className="inp w-text no-print" value={dossierMa}
-              onChange={(e) => setDossierMa(e.target.value)}>
+            <JosanWahl className="inp w-text no-print" data-anker="verwaltung-urlaub-dossier-wahl"
+              value={dossierMa} onChange={(e) => setDossierMa(e.target.value)}>
               {mitarbeiter.map((m) => <option key={m.id} value={m.id}>{m.name}</option>)}
             </JosanWahl>
           </div>
@@ -1722,6 +1731,25 @@ function UrlaubTab({ vw, mitarbeiter, toast, akteur, rolle = "", darfRueckweg = 
                   chargement muet : l'écran le nomme le temps qu'il dure. */}
               {wartet && <div className="hint" style={{ marginTop: 4 }}>
                 {tt("Jahreswechsel wird übernommen — der Saldo erscheint gleich.")}</div>}
+              {/* 12.10.2026 · LOT K8 — LA REPRISE D'ANNEE QUI ECHOUE SE TAISAIT.
+                  `uebernahmeFehler` rendait `wartet` faux, et l'ecran remontrait
+                  alors les chiffres de l'ANNEE PRECEDENTE comme s'ils etaient
+                  ceux de l'annee en cours : un solde de conges faux, sans un mot.
+                  Desormais la panne est nommee, l'annee du compte est dite, et
+                  le geste se rejoue par un bouton — la seule porte d'ecriture de
+                  ce passage d'annee qu'un humain puisse appeler. */}
+              {!!uebernahmeFehler[m.id] && +k.jahr > 0 && +k.jahr < now.getFullYear()
+                && <div className="kf-chip rot" data-anker="verwaltung-urlaub-jahreswechsel-fehler"
+                  style={{ marginTop: 4, display: "block" }}>
+                  ⚠ {tt("Jahreswechsel nicht übernommen: die Zahlen unten sind die von")} {k.jahr}
+                  {". "}
+                  <button className="linkbtn" data-anker="verwaltung-urlaub-jahreswechsel-wieder"
+                    onClick={() => {
+                      setUebernahmeFehler((st) => { const n = { ...st }; delete n[m.id]; return n; });
+                      uebernehmen(m.id, { nochmal: true });
+                    }}>
+                    ↻ {tt("erneut übernehmen")}</button>
+                </div>}
               {!meine.length && <div className="hint" style={{ marginTop: 6 }}>{tt("Noch kein Urlaubsantrag dieses Mitarbeiters.")}</div>}
               {meine.map((a) => (
                 <div key={a.id} className="kf-item" style={{ marginTop: 6 }}>
@@ -1832,7 +1860,8 @@ function UrlaubTab({ vw, mitarbeiter, toast, akteur, rolle = "", darfRueckweg = 
                         className={"r b " + (!restA.unbekannt && restA.wert < 0 ? "rot" : "")}>
                         {restA.unbekannt ? "—" : restA.wert}</td>
                       <td className="kos-datum" data-lbl={tt("Übertrag verfällt")}>{uebertragVerfaelltAm(k.jahr || now.getFullYear()).split("-").reverse().join(".")}</td>
-                      <td className="no-print"><button className="linkbtn" onClick={() => start(m)}>✎ {tt("bearbeiten")}</button></td>
+                      <td className="no-print"><button className="linkbtn" data-anker="verwaltung-urlaubskonto-bearbeiten"
+                        onClick={() => start(m)}>✎ {tt("bearbeiten")}</button></td>
                     </>}
                   </tr>
                 );

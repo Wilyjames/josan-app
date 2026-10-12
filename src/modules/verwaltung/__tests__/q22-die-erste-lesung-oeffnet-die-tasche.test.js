@@ -140,12 +140,21 @@ describe("Q22 · la porte de première lecture est reliée à l'écran", () => {
     // L'année visée est l'année COURANTE, et le nom de qui regarde est passé
     // (n°227 : le compte ne bouge jamais sans un humain).
     expect(JSX).toMatch(/vw\.urlaubJahrUebernehmen\(maId, jahr, \(verlaufAkteur\(\) && verlaufAkteur\(\)\.name\) \|\| "System"\)/);
-    expect(JSX).toMatch(/const jahr = now\.getFullYear\(\);[\s\S]{0,200}vw\.urlaubKonto\[dossierMa\]/);
+    // 12.10.2026 · n°466 — l'appel est SORTI de l'effet dans `uebernehmen(maId)`,
+    // pour qu'une panne se rejoue (l'effet ne dépend pas de `uebernahmeFehler`).
+    // Ce qui est gardé ici ne change pas : l'année visée est l'année courante,
+    // et le compte lu est celui de la fiche ouverte. Seul son nom a changé,
+    // `dossierMa` devenant le paramètre `maId` que l'effet lui passe.
+    expect(JSX).toMatch(/const jahr = now\.getFullYear\(\);[\s\S]{0,200}vw\.urlaubKonto\[maId\]/);
+    expect(JSX, "l'effet passe la fiche ouverte").toContain("uebernehmen(dossierMa);");
   });
 
   it("une seule fois par fiche ET par année : la marque porte les deux", () => {
     expect(JSX, "la marque anti-double existe").toContain("uebernahmeGemacht");
-    expect(JSX, "elle est nominative ET annuelle").toMatch(/const marke = `\$\{dossierMa\}:\$\{jahr\}`/);
+    expect(JSX, "elle est nominative ET annuelle").toMatch(/const marke = `\$\{maId\}:\$\{jahr\}`/);
+    // n°466 : la marque se RETIRE quand on redemande le geste, sinon le second
+    // essai ne partirait pas — et la panne tiendrait jusqu'au rechargement.
+    expect(JSX).toMatch(/if \(nochmal\) uebernahmeGemacht\.current\.delete\(marke\);/);
     expect(JSX).toMatch(/if \(uebernahmeGemacht\.current\.has\(marke\)\) return;/);
     expect(JSX).toMatch(/uebernahmeGemacht\.current\.add\(marke\);/);
   });
