@@ -1,35 +1,194 @@
 {
   "tag": "2026-12-07",
-  "kopf": "77c7f4acf",
+  "kopf": "e3ae3658c",
   "gemessenAm": "2026-12-07T22:59:00.000Z",
   "herkunft": "SCHNAPPSCHUSS-BANC-2026-12-06.json",
   "joubar": {
     "gesamt": 233,
-    "spielbar": 50,
+    "spielbar": 105,
     "ausgeschlossen": 6,
-    "fehlerhaft": 177,
+    "fehlerhaft": 122,
     "ordnung": 0
   },
-  "gespielt": 50,
+  "gespielt": 105,
   "summe": {
-    "PASS": 28,
-    "MONDE": 2,
-    "FAIL": 5,
-    "FEHLER": 3,
-    "NICHT_SPIELBAR": 12
+    "PASS": 46,
+    "FAIL": 41,
+    "MONDE": 5,
+    "NICHT_SPIELBAR": 13
   },
   "dauer": {
-    "aufbau_ms": 52,
-    "gesten_ms": 516,
-    "gesamt_ms": 568
+    "aufbau_ms": 190,
+    "gesten_ms": 27560,
+    "gesamt_ms": 27749
   },
   "klassen": {
-    "MONDE": 2,
-    "FAIL": 5,
-    "FEHLER": 3,
-    "NICHT_SPIELBAR": 12
+    "FAIL": 41,
+    "MONDE": 5,
+    "NICHT_SPIELBAR": 13
   },
   "ecarts": [
+    {
+      "id": "2026-12-07|einsatzleiter|schicht-planen|M05#v3",
+      "tor": "planungRepository.writeWeekZusammengefuehrt",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "contrôle(s) en échec : AUDIT (aucune entrée au journal)"
+    },
+    {
+      "id": "2026-12-07|mitarbeiter|schicht-bestaetigen|M05#v3",
+      "tor": "bestaetigungRepository.antwort",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 457 → 458 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 457 → 458 avis)"
+    },
+    {
+      "id": "2026-12-07|einsatzleiter|schicht-planen|M03#v3",
+      "tor": "planungRepository.writeWeekZusammengefuehrt",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "contrôle(s) en échec : AUDIT (aucune entrée au journal)"
+    },
+    {
+      "id": "2026-12-07|mitarbeiter|schicht-bestaetigen|M03#v3",
+      "tor": "bestaetigungRepository.antwort",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 458 → 459 avis) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 458 → 459 avis)"
+    },
+    {
+      "id": "2026-12-07|fuhrpark|uebergabe|KL-VT2607#v3",
+      "tor": "fuhrparkRepository.protokollAnlegen",
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "Fuhrpark : le geste ne nomme pas le véhicule"
+    },
+    {
+      "id": "2026-12-07|mitarbeiter|check-in|M05#v3",
+      "tor": "sonstigeAntraegeRepository.checkinBuchen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 459 → 460 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B03 Karlsruhe\",\"minuten\":0,\"mitarbeiterId\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B03 Karlsruhe\",\"minuten\":0,\"mitarbeiterId\":n) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 459 → 460 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B03 Karlsruhe\",\"minuten\":0,\"mitarbeiterId\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B03 Karlsruhe\",\"minuten\":0,\"mitarbeiterId\":n)"
+    },
+    {
+      "id": "2026-12-07|gf|antrag-entscheiden|M01-urlaub#v3",
+      "tor": "abwesenheitTor.entscheiden",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : ok: false"
+    },
+    {
+      "id": "2026-12-07|gf|antrag-entscheiden|M02-urlaub#v3",
+      "tor": "abwesenheitTor.entscheiden",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : ok: false"
+    },
+    {
+      "id": "2026-12-07|kraftstoff|beleg-pruefen|nr24#v3",
+      "tor": "kraftstoffRepository.belegPruefen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Tankbeleg nicht gefunden"
+    },
+    {
+      "id": "2026-12-07|gf|antrag-entscheiden|M04-krank#v3",
+      "tor": "abwesenheitTor.entscheiden",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : ok: false"
+    },
+    {
+      "id": "2026-12-07|gf|antrag-entscheiden|M06-urlaub#v3",
+      "tor": "abwesenheitTor.entscheiden",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : ok: false"
+    },
+    {
+      "id": "2026-12-07|gf|antrag-entscheiden|M07-urlaub#v3",
+      "tor": "abwesenheitTor.entscheiden",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : ok: false"
+    },
+    {
+      "id": "2026-12-07|gf|antrag-entscheiden|M08-urlaub#v3",
+      "tor": "abwesenheitTor.entscheiden",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : ok: false"
+    },
+    {
+      "id": "2026-12-07|gf|antrag-entscheiden|M09-urlaub#v3",
+      "tor": "abwesenheitTor.entscheiden",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : ok: false"
+    },
+    {
+      "id": "2026-12-07|mitarbeiter|tankbeleg-hochladen|nr12#v3",
+      "tor": "kraftstoffRepository.belegEinreichen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Transaktion nicht gefunden"
+    },
+    {
+      "id": "2026-12-07|fuhrpark|ereignis|KL-VT2607#v3",
+      "tor": "fuhrparkRepository.ereignisSpeichern",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Ereignistyp wählen"
+    },
+    {
+      "id": "2026-12-07|gf|antrag-entscheiden|M10-urlaub#v3",
+      "tor": "abwesenheitTor.entscheiden",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : ok: false"
+    },
+    {
+      "id": "2026-12-07|gf|antrag-entscheiden|M11-urlaub#v3",
+      "tor": "abwesenheitTor.entscheiden",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : ok: false"
+    },
+    {
+      "id": "2026-12-07|gf|antrag-entscheiden|M12-urlaub#v3",
+      "tor": "abwesenheitTor.entscheiden",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : ok: false"
+    },
+    {
+      "id": "2026-12-07|gf|antrag-entscheiden|M13-urlaub#v3",
+      "tor": "abwesenheitTor.entscheiden",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : ok: false"
+    },
+    {
+      "id": "2026-12-07|fuhrpark|t10-7-nachuntersuchung|KL-VT2607#v3",
+      "tor": "fuhrparkRepository.speichern",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Fahrzeugtyp wählen"
+    },
+    {
+      "id": "2026-12-07|gf|antrag-entscheiden|M14-urlaub#v3",
+      "tor": "abwesenheitTor.entscheiden",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : ok: false"
+    },
+    {
+      "id": "2026-12-07|fuhrpark|kfz-kosten|KL-VT2607#v3",
+      "tor": "fuhrparkRepository.kfzKostenSpeichern",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : state:fuhrpark.kfzKosten : [{\"art\":\"reparatur\",\"betrag\":2200,\"bezeichnung\":\"Reparatur nach Panne — Getriebe → [{\"art\":\"reparatur\",\"betrag\":2200,\"bezeichnung\":\"Reparatur nach Panne — Getriebe) ; IDEMPOTENCE (le geste rejoué change le monde : state:fuhrpark.kfzKosten : [{\"art\":\"reparatur\",\"betrag\":2200,\"bezeichnung\":\"Reparatur nach Panne — Getriebe → [{\"art\":\"reparatur\",\"betrag\":2200,\"bezeichnung\":\"Reparatur nach Panne — Getriebe)"
+    },
     {
       "id": "2026-12-07|statistiker|kostenzuordnung-lesen|reifenwechsel#stoerung",
       "tor": null,
@@ -47,16 +206,16 @@
     {
       "id": "2026-12-07|verwaltung|kfzkosten-falscher-akteur|reifenwechsel#stoerung",
       "tor": "fuhrparkRepository.kfzKostenSpeichern",
-      "verdict": "FEHLER",
+      "verdict": "FAIL",
       "klasse": null,
-      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « fzkosten »"
+      "zitat": "relecture en échec : fzkosten (2 ligne(s) au registre des coûts du parc, aucune ne porte « 150,00 € » (états vus : reparatur))"
     },
     {
       "id": "2026-12-07|statistiker|kostenzuordnung-lesen|reifenwechsel-neu#stoerung",
       "tor": null,
-      "verdict": "FEHLER",
+      "verdict": "MONDE",
       "klasse": null,
-      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « rentab »"
+      "zitat": "0 ligne(s) au registre des Zuordnungen, aucune ne porte « Reifenwechsel Winterreifen · B05 » ; 7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « B05 fuhrpark inchangé » (états vus : Gewinn)"
     },
     {
       "id": "2026-12-07|fuhrpark|kfzkosten-doppelklick|reifenwechsel#stoerung",
@@ -66,11 +225,95 @@
       "zitat": "l'oracle attend « ok », le banc obtient « refus » : Betrag ist Pflicht"
     },
     {
-      "id": "2026-12-07|lnb|rechnung-9007s-refus|RE-VT2609-9007-S#v3",
-      "tor": "rechnungRepository.bestaetigen",
+      "id": "2026-12-07|verwaltung|personalakte-medizinisch|M15#v3",
+      "tor": "verwaltungRepository.medizinischOeffnen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "l'oracle attend « refus », le banc obtient « ok »"
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Dokument nicht gefunden"
+    },
+    {
+      "id": "2026-12-07|statistiker|kosten-zuordnen|bremsen-hinten#v3",
+      "tor": "statistikRepository.zuordnungSetzen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Kosten-ID fehlt"
+    },
+    {
+      "id": "2026-12-07|lnb|rechnung-9007s-refus|RE-VT2609-9007-S#v3",
+      "tor": "rechnungRepository.bestaetigen",
+      "verdict": "NICHT_SPIELBAR",
+      "klasse": null,
+      "zitat": "la porte bestaetigen accepte une pièce stornée (mesuré : src/__tests__/lauf4/befunde-02-stornierte-rechnung-zuordnen.test.js, clause ③) : le refus n'existe qu'à l'écran, où la liste de choix l'écarte ; le banc, qui pousse la porte, ne peut pas jouer ce refus"
+    },
+    {
+      "id": "2026-12-07|unterkunft|t9-8-auszug|M14#v3",
+      "tor": "unterkunftRepository.freigeben",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Belegung nicht gefunden."
+    },
+    {
+      "id": "2026-12-07|unterkunft|t9-8-auszug-zuruecknehmen|M14#v3",
+      "tor": "unterkunftRepository.belegungWiederOeffnen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Belegung nicht gefunden."
+    },
+    {
+      "id": "2026-12-07|fuhrpark|t10-8-fahrzeugpostfach|KL-VT2607#v3",
+      "tor": "fuhrparkRepository.fahrzeugDokumentAnlegen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Datei ist Pflicht"
+    },
+    {
+      "id": "2026-12-07|lohn|buero-erfassen|M03#v3",
+      "tor": "bueroRepository.eintragen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : state:buero : [{\"akteur\":\"VT2609 Lohn · Sabine Krug\",\"bis\":\"12:00\",\"datum\":\"2026-12-03\",\"gepru → [{\"akteur\":\"VT2609 Lohn · Sabine Krug\",\"bis\":\"12:00\",\"datum\":\"2026-12-03\",\"gepru) ; IDEMPOTENCE (le geste rejoué change le monde : state:buero : [{\"akteur\":\"VT2609 Lohn · Sabine Krug\",\"bis\":\"12:00\",\"datum\":\"2026-12-03\",\"gepru → [{\"akteur\":\"VT2609 Lohn · Sabine Krug\",\"bis\":\"12:00\",\"datum\":\"2026-12-03\",\"gepru)"
+    },
+    {
+      "id": "2026-12-07|lohn|buero-pruefen|M03#v3",
+      "tor": "bueroRepository.pruefen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "relecture en échec : lohnauto › Büro (0 ligne(s) au registre des Abzüge, aucune ne porte « geprüft »)"
+    },
+    {
+      "id": "2026-12-07|mitarbeiter|check-in|M03#v3",
+      "tor": "sonstigeAntraegeRepository.checkinBuchen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : <meldungen> : 461 → 462 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B03 Karlsruhe\",\"minuten\":0,\"mitarbeiterId\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B03 Karlsruhe\",\"minuten\":0,\"mitarbeiterId\":n) ; IDEMPOTENCE (le geste rejoué change le monde : <meldungen> : 461 → 462 avis ; state:notation.notenVorschlaege : [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": → [{\"am\":\"<zeit>\",\"baustelle\":\"B05\",\"begruendung\":null,\"delta\":1,\"entschiedenVon\": ; state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B03 Karlsruhe\",\"minuten\":0,\"mitarbeiterId\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B03 Karlsruhe\",\"minuten\":0,\"mitarbeiterId\":n)"
+    },
+    {
+      "id": "2026-12-07|statistiker|entscheidung-vorschlagen|B04#v3",
+      "tor": "entscheidungRepository.vorschlagen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Problem ist Pflicht"
+    },
+    {
+      "id": "2026-12-07|statistiker|wirtschaftsregel-standard|haus#v3",
+      "tor": "wirtschaftRegelnRepository.zuruecksetzen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Zurücksetzen der Wirtschafts-Regeln braucht einen Grund — er bleibt im Verlauf."
+    },
+    {
+      "id": "2026-12-07|statistiker|kostenmodell-aendern|modell#v3",
+      "tor": "statistikRepository.kostenmodellSetzen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Kategorie fehlt"
+    },
+    {
+      "id": "2026-12-07|statistiker|kostenmodell-standard|modell#v3",
+      "tor": "statistikRepository.kostenmodellZuruecksetzen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Zurücksetzen braucht einen Grund — er bleibt im Verlauf."
     },
     {
       "id": "2026-12-07|qm|t7-9-lohn-freigeben-versuch|2026-12#v3",
@@ -119,7 +362,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "500 ligne(s) au journal, aucune ne porte « kfz_kosten_geaendert » (états vus : zugriff_verweigert, rechnung_manuell_zugeordnet, anfrage_eingereicht, durchfuehrung_durchgefuehrt, checkin_gebucht, buero_geprueft)"
+      "zitat": "500 ligne(s) au journal, aucune ne porte « kfz_kosten_geaendert » (états vus : zugriff_verweigert, wirtschaftregeln_geaendert, notenvorschlag_erstellt, checkin_gebucht, buero_geprueft, buero_erfasst)"
     },
     {
       "id": "2026-12-07|gf|erfahrung-dunkel|gf#v3",
@@ -150,13 +393,6 @@
       "zitat": "mise en page (375 px, mode sombre, cran 140 %) : le banc n'est pas un navigateur, il rend le balisage sans le mesurer"
     },
     {
-      "id": "2026-12-07|statistiker|fuhrpark-quelle-lesen|B05#stoerung",
-      "tor": null,
-      "verdict": "FEHLER",
-      "klasse": null,
-      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « rentab »"
-    },
-    {
       "id": "2026-12-07|gf|erfahrung-140|gf#v3",
       "tor": null,
       "verdict": "NICHT_SPIELBAR",
@@ -183,47 +419,68 @@
       "verdict": "NICHT_SPIELBAR",
       "klasse": null,
       "zitat": "mise en page (375 px, mode sombre, cran 140 %) : le banc n'est pas un navigateur, il rend le balisage sans le mesurer"
+    },
+    {
+      "id": "2026-12-07|mitarbeiter|material-rueckgabe|M03-funkgeraet#v3",
+      "tor": "materialRepository.rueckgabeEinreichen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Artikel nicht gefunden"
+    },
+    {
+      "id": "2026-12-07|material|rueckgabe-annehmen|M03-funkgeraet#v3",
+      "tor": "materialRepository.rueckgabeEntscheiden",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Ungültige Entscheidung"
+    },
+    {
+      "id": "2026-12-07|fuhrpark|ruecknahme|KL-VT2607#v3",
+      "tor": "fuhrparkRepository.protokollAnlegen",
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "Fuhrpark : le geste ne nomme pas le véhicule"
     }
   ],
   "injouables": {
     "ausgeschlossen": 6,
     "fehlerhaft": {
-      "aucune recette": 74,
       "essai interdit sans ancre": 103,
       "basis fautif": 24,
       "WRONG ACTOR sans basis": 24,
+      "aucune recette": 19,
       "schirm illisible": 12
     },
     "beispiele": [
       {
-        "id": "2026-12-07|mitarbeiter|antrag-krank|M04#v3",
-        "erste": "aucune recette d'écran : rezept.schritte absent ; eingabe.schritte absent ; la famille « rz-ma-antrag » n'est pas au catalogue (0 famille(s) chargée(s)). L'exécuteur générique ne devine pas un geste (ni par son id, ni par les mots de son texte, ni par le nom de sa porte, ni en lisant une recette de la maison au vol). À écrire : écrire le gabarit scripts/v10/lauf4/ecran/rezepte/rz-ma-antrag.json (ses ancres se LISENT dans la recette de la maison de cette famille). Ses 3 ancre(s) nommée(s) (abw-volet-uebersicht, mitarbeiter-krank, wochenplan.besetzung) suffisent au jeu à blanc, pas au jeu réel."
+        "id": "2026-12-07|k10-projektmanager-refus-bestaetigung#deckung",
+        "erste": "essai interdit sans ancre d'action : ni rezept.schritte ni rezept.anker"
       },
       {
-        "id": "2026-12-07|einsatzleiter|schicht-planen|M05#v3",
-        "erste": "aucune recette d'écran : rezept.schritte absent ; eingabe.schritte absent ; la famille « rz-el-schicht » n'est pas au catalogue (0 famille(s) chargée(s)). L'exécuteur générique ne devine pas un geste (ni par son id, ni par les mots de son texte, ni par le nom de sa porte, ni en lisant une recette de la maison au vol). À écrire : écrire le gabarit scripts/v10/lauf4/ecran/rezepte/rz-el-schicht.json (ses ancres se LISENT dans la recette de la maison de cette famille). Ses 1 ancre(s) nommée(s) (wochenplan.besetzung) suffisent au jeu à blanc, pas au jeu réel."
+        "id": "2026-12-07|k10-fahrgemeinschaft-refus-material#deckung",
+        "erste": "essai interdit sans ancre d'action : ni rezept.schritte ni rezept.anker"
       },
       {
-        "id": "2026-12-07|mitarbeiter|antrag-urlaub|M01#v3",
-        "erste": "aucune recette d'écran : rezept.schritte absent ; eingabe.schritte absent ; la famille « rz-ma-antrag » n'est pas au catalogue (0 famille(s) chargée(s)). L'exécuteur générique ne devine pas un geste (ni par son id, ni par les mots de son texte, ni par le nom de sa porte, ni en lisant une recette de la maison au vol). À écrire : écrire le gabarit scripts/v10/lauf4/ecran/rezepte/rz-ma-antrag.json (ses ancres se LISENT dans la recette de la maison de cette famille). Ses 1 ancre(s) nommée(s) (ma-antrag-urlaub) suffisent au jeu à blanc, pas au jeu réel."
+        "id": "2026-12-07|k10-verwaltung-refus-kraftstoff#deckung",
+        "erste": "essai interdit sans ancre d'action : ni rezept.schritte ni rezept.anker"
       },
       {
-        "id": "2026-12-07|mitarbeiter|antrag-urlaub|M02#v3",
-        "erste": "aucune recette d'écran : rezept.schritte absent ; eingabe.schritte absent ; la famille « rz-ma-antrag » n'est pas au catalogue (0 famille(s) chargée(s)). L'exécuteur générique ne devine pas un geste (ni par son id, ni par les mots de son texte, ni par le nom de sa porte, ni en lisant une recette de la maison au vol). À écrire : écrire le gabarit scripts/v10/lauf4/ecran/rezepte/rz-ma-antrag.json (ses ancres se LISENT dans la recette de la maison de cette famille). Ses 1 ancre(s) nommée(s) (ma-antrag-urlaub) suffisent au jeu à blanc, pas au jeu réel."
+        "id": "2026-12-07|k10-mitarbeiter-refus-material-materialrepository-rueckgabeeinreichen#deckung",
+        "erste": "essai interdit sans ancre d'action : ni rezept.schritte ni rezept.anker"
       },
       {
-        "id": "2026-12-07|mitarbeiter|antrag-urlaub|M06#v3",
-        "erste": "aucune recette d'écran : rezept.schritte absent ; eingabe.schritte absent ; la famille « rz-ma-antrag » n'est pas au catalogue (0 famille(s) chargée(s)). L'exécuteur générique ne devine pas un geste (ni par son id, ni par les mots de son texte, ni par le nom de sa porte, ni en lisant une recette de la maison au vol). À écrire : écrire le gabarit scripts/v10/lauf4/ecran/rezepte/rz-ma-antrag.json (ses ancres se LISENT dans la recette de la maison de cette famille). Ses 1 ancre(s) nommée(s) (ma-antrag-urlaub) suffisent au jeu à blanc, pas au jeu réel."
+        "id": "2026-12-07|k10-projektmanager-refus-buero#deckung",
+        "erste": "essai interdit sans ancre d'action : ni rezept.schritte ni rezept.anker"
       }
     ]
   },
   "vergleich": {
     "PASS": 0,
-    "A": 14,
+    "A": 68,
     "B": 0,
     "C": 0,
-    "I": 3,
-    "M": 2,
-    "OFFEN": 214
+    "I": 0,
+    "M": 5,
+    "OFFEN": 160
   }
 }

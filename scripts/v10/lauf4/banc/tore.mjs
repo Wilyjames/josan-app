@@ -106,6 +106,31 @@ function dateienMitExport(methode) {
   });
 }
 
+/** Les `.jsx` où cette fonction est DÉFINIE (une fonction de composant). */
+function dateienMitDefinition(methode) {
+  const re = new RegExp(`(?:^|[^\\w$])(?:const|let|function|async function)\\s+${methode}\\s*[=(]`, "m");
+  const out = [];
+  const lauf = (rel) => {
+    for (const e of readdirSync(join(RACINE, rel), { withFileTypes: true })) {
+      const kind = `${rel}/${e.name}`;
+      // `AUSSEN` écarte `legacy` pour la recherche des MAGASINS, et c'est juste.
+      // Ici, au contraire, c'est dans `src/legacy/App.jsx` que vivent les
+      // fonctions de composant que le Drehbuch nomme (`mutiereAnwesen`,
+      // App.jsx:2116) : l'écarter faisait rendre « porte introuvable » au geste
+      // même dont on cherchait à dire qu'il se joue à l'écran.
+      if (/(^|\/)(__tests__|node_modules)(\/|$)/.test(kind)) continue;
+      if (e.isDirectory()) lauf(kind);
+      else if (e.name.endsWith(".jsx")) {
+        try { if (re.test(readFileSync(join(RACINE, kind), "utf8"))) out.push(kind); } catch { /* illisible */ }
+      }
+    }
+  };
+  for (const wurzel of ["src/modules", "src/legacy", "src/components", "src/lib"]) {
+    if (existsSync(join(RACINE, wurzel))) lauf(wurzel);
+  }
+  return out;
+}
+
 const MODULE = new Map();
 async function modulLaden(datei) {
   const abs = join(RACINE, datei);
@@ -164,6 +189,26 @@ export async function torAufloesen(name, { torDatei = null } = {}) {
     if (typeof fn !== "function") continue;
     return { name, repository, methode, fn: objekt ? (...a) => fn.apply(objekt, a) : fn,
       objekt: objekt || mod, zeile: null, datei: kandidat, ausserhalbRegister: true };
+  }
+  // 12.10.2026 — UNE FONCTION DE COMPOSANT NOMMÉE SANS SON PRÉFIXE. Le
+  // Drehbuch écrit tantôt `App.mutiereAnwesen`, tantôt `mutiereAnwesen` tout
+  // court. Le premier se reconnaît à sa majuscule ; le second ressemble à une
+  // fonction de lib, et le joueur le rendait « porte introuvable », un rouge
+  // d'outil pour un geste d'écran. On cherche donc, en DERNIER, dans les
+  // `.jsx` : si la fonction y est définie, elle vit dans un composant, et le
+  // geste se joue à l'écran. Le fichier trouvé est nommé, pour que le motif
+  // soit vérifiable.
+  // Le nom CHERCHÉ n'est pas le même selon la forme du geste : pour un nom nu
+  // (« mutiereAnwesen ») c'est la fonction ; pour un nom préfixé
+  // (« dispoNachricht.senden ») c'est le PRÉFIXE, car un `.jsx` qui définit un
+  // `senden` quelconque ne prouve rien sur `nirgendsRepository.senden`. Sans
+  // cette distinction, toute porte inconnue dont la méthode porte un verbe
+  // commun aurait été attribuée à un composant au hasard.
+  const imKomponenten = dateienMitDefinition(repository || methode);
+  if (imKomponenten.length) {
+    const e = new Error(`« ${name} » est définie dans un composant de l'app (${imKomponenten[0]}), pas dans le magasin : ce geste se joue à l'écran`);
+    e.imSchirm = true;
+    throw e;
   }
   throw new Error(`porte inconnue du Gate Sweep, et introuvable (cherché : ${versucht.slice(0, 6).join(", ")}${versucht.length > 6 ? ", …" : ""}) : ${name}`);
 }

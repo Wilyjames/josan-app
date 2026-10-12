@@ -1,6 +1,6 @@
 {
   "tag": "2027-01-07",
-  "kopf": "77c7f4acf",
+  "kopf": "e3ae3658c",
   "gemessenAm": "2027-01-07T22:59:00.000Z",
   "herkunft": "SCHNAPPSCHUSS-BANC-2027-01-06.json (veille nommée : le calendrier n'en a pas)",
   "joubar": {
@@ -15,9 +15,9 @@
     "FAIL": 1
   },
   "dauer": {
-    "aufbau_ms": 30,
-    "gesten_ms": 2748,
-    "gesamt_ms": 2778
+    "aufbau_ms": 87,
+    "gesten_ms": 3361,
+    "gesamt_ms": 3447
   },
   "klassen": {
     "FAIL": 1
@@ -28,7 +28,7 @@
       "tor": "lohnRepository.freigabeZuruecknehmen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "refus attendu pour « Der Monat 2026-12 ist geschlossen. Monat wieder öffnen (src/modules/lohn/repository.js:441) », obtenu « Dieser Lohn ist nicht freigegeben »"
+      "zitat": "refus attendu pour « Der Monat 2026-12 ist geschlossen. Monat wieder öffnen (src/modules/lohn/repository.js:441) », obtenu « Der Monat 2026-12 ist geschlossen. Monat wieder öffnen »"
     }
   ],
   "injouables": {

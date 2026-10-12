@@ -63,6 +63,8 @@ import { fuhrparkRepository } from "../../../../src/modules/fuhrpark/repository.
 import { chatRepository } from "../../../../src/modules/chat/repository.js";
 import { schichtKonvId, direktKonvId } from "../../../../src/modules/chat/logic.js";
 import { ABWESENHEIT_KEY } from "../../../../src/modules/abwesenheit/repository.js";
+import { fahrgemeinschaftRepository, fahrgemeinschaftenRepository } from "../../../../src/modules/fahrgemeinschaft/repository.js";
+import { koordinationRepository } from "../../../../src/modules/koordination/repository.js";
 import { sSet, MEM } from "../../../../src/lib/storage.js";
 import { baustelleName, maVon } from "../../../../src/__tests__/vt2609/welt/welt.js";
 import { wochenBauen } from "../../../../src/__tests__/vt2609/welt/kalender.js";
@@ -307,6 +309,32 @@ export function parameterNamen(fn) {
 //  acteur garde le sien.
 // ------------------------------------------------------------
 const SITZUNG_IM_OBJEKT = Object.freeze(["akteur", "drole", "rolle", "schreibRechte"]);
+
+// ------------------------------------------------------------
+//  L'IDENTITÉ, SOUS LES DEUX NOMS QUE LA MAISON EMPLOIE (12.10.2026)
+// ------------------------------------------------------------
+//  Mesure des 28 jours : 76 gestes jouables se font refuser par une porte qui
+//  dit « un champ manque » alors que le geste le NOMME, sous l'autre nom de la
+//  maison. « Mitarbeiter ist Pflicht » quand le geste écrit `mitarbeiter: "M03"`
+//  et que la porte lit `maId` ou `name` ; « Fahrzeug wählen » quand le geste
+//  écrit `fahrzeug: "F-VT 2601"` et que la porte lit `fahrzeugId` ; « Thema ist
+//  Pflicht » quand le geste écrit `titel`.
+//
+//  La règle n'AJOUTE que des synonymes d'IDENTITÉ, et seulement quand le geste
+//  ne porte pas déjà le nom attendu : aucune valeur n'est remplacée, aucun
+//  chiffre n'est inventé, et un geste qui nomme son champ garde le sien. Les
+//  paires sont celles que la mesure a trouvées, pas une liste par précaution :
+//  un synonyme qui n'a pas été VU en manque n'entre pas dans la table.
+// ------------------------------------------------------------
+const IDENTITAET = Object.freeze([
+  // L'homme : « mitarbeiter », « empfaengerId » → son id, son nom.
+  { quellen: ["maId", "mitarbeiter", "empfaengerId", "maName"], ziele: ["maId", "name", "maName", "mitarbeiterId"],
+    wert: (v) => { const m = maVon(v); return m ? { maId: m.id, mitarbeiterId: m.id, name: m.name, maName: m.name } : null; } },
+  // Le sujet d'une formation ou d'une pièce : « titel » ↔ « thema ».
+  { quellen: ["thema", "titel", "betreff"], ziele: ["thema", "titel"],
+    wert: (v) => (v ? { thema: v, titel: v } : null) },
+]);
+
 function mitSitzung(x, ctx) {
   if (!x || typeof x !== "object" || Array.isArray(x)) return x;
   const out = { ...x };
@@ -314,7 +342,27 @@ function mitSitzung(x, ctx) {
     if (Object.prototype.hasOwnProperty.call(out, k)) continue;
     out[k] = k === "akteur" ? ctx.akteur.name : k === "schreibRechte" ? null : ctx.akteur.drole;
   }
+  for (const regel of IDENTITAET) {
+    const quelle = regel.quellen.find((q) => out[q] != null && out[q] !== "");
+    if (!quelle) continue;
+    const werte = regel.wert(out[quelle]);
+    if (!werte) continue;
+    for (const ziel of regel.ziele) {
+      if (out[ziel] == null || out[ziel] === "") out[ziel] = werte[ziel] ?? out[ziel];
+    }
+  }
+  // Le véhicule : « fahrzeug », « kennzeichen » → son id, lu au parc. La
+  // lecture est asynchrone : elle se fait dans l'adaptateur par défaut.
   return out;
+}
+
+/** L'id du véhicule qu'un objet nomme par son Kennzeichen, ajouté s'il manque. */
+async function mitFahrzeug(x) {
+  if (!x || typeof x !== "object" || Array.isArray(x)) return x;
+  const nenner = x.fahrzeug || x.kennzeichen || null;
+  if (!nenner || x.fahrzeugId) return x;
+  const f = await fahrzeugFinden(nenner);
+  return f.monde ? x : { ...x, fahrzeugId: f.f.id };
 }
 
 /** Les arguments positionnels d'une porte, ou null si sa signature ne se
@@ -695,6 +743,57 @@ export const AUFRUFER = {
       objekt: { tag, name: ma.name, anzahl: faellige.length } };
   },
 
+  // ⑬ « ICH KOMME MIT » : la confirmation de réception d'un covoiturage.
+  //    La porte prend TROIS arguments positionnels, dont le second déstructuré
+  //    (`empfangBestaetigen(id, { maId, name }, akteur)`,
+  //    fahrgemeinschaft/repository.js:1141). Et le geste ne donne pas d'id :
+  //    il DÉCRIT la pièce entre accolades (« {id de la Fahrgemeinschaft
+  //    Bestätigt VT2609-B06 Nürnberg du 2026-11-27 (m14 + m07 + m15)} »). Ce
+  //    n'est pas de la prose à deviner : la description porte les deux
+  //    identifiants que le monde connaît, la DATE et le CHANTIER, et c'est par
+  //    eux que l'écran retrouve la pièce. L'adaptateur ne lit QUE ces deux
+  //    repères ; si la description n'en porte aucun, le geste retourne à son lot.
+  "fahrgemeinschaftenRepository.empfangBestaetigen": async (eingabe, ctx) => {
+    const roh = String(eingabe.id || "");
+    const beschrieben = /^\{.*\}$/.test(roh.trim());
+    const datum = (roh.match(/\d{4}-\d{2}-\d{2}/) || [])[0] || eingabe.datum || ctx.tag;
+    const bKurz = (roh.match(/\bB\d{2}\b/) || [])[0] || null;
+    const baustelle = eingabe.baustelle || bKurz;
+    const beide = [...(await fahrgemeinschaftRepository.liste()), ...(await fahrgemeinschaftenRepository.liste())];
+    let fg = null;
+    if (!beschrieben && roh) fg = beide.find((f) => f.id === roh) || null;
+    if (!fg) {
+      if (!baustelle) return { unspielbar: `Fahrgemeinschaft : le geste ne nomme ni id ni chantier (« ${roh.slice(0, 60)} »)` };
+      const bName = baustelleName(baustelle);
+      const kandidaten = beide.filter((f) => f.datum === datum && f.baustelle === bName);
+      if (!kandidaten.length) return { monde: `aucune Fahrgemeinschaft à ${bName} le ${datum} au monde` };
+      fg = kandidaten[kandidaten.length - 1];
+    }
+    const p = eingabe.person || {};
+    const ma = p.maId || p.name ? maVon(p.maId || p.name) : maDes(eingabe, ctx);
+    if (!ma) return { monde: "Fahrgemeinschaft : aucun Mitarbeiter désigné pour la réception" };
+    return { args: [fg.id, { maId: ma.id, name: ma.name }, eingabe.akteur || ctx.akteur.name],
+      objekt: { id: fg.id, maId: ma.id } };
+  },
+
+  // ⑭ LE STATUT D'UNE AUFGABE. Le geste la nomme tantôt par son id, tantôt
+  //    par son TITRE, comme la carte de l'écran l'affiche. La porte veut l'id
+  //    (koordination/repository.js:391, « Aufgabe nicht gefunden »).
+  "koordinationRepository.todoStatus": async (eingabe, ctx) => {
+    const { todos = [] } = await koordinationRepository.uebersicht({ drole: ctx.akteur.drole });
+    const titre = eingabe.aufgabe || eingabe.titel || null;
+    const t = eingabe.id ? todos.find((x) => x.id === eingabe.id)
+      : titre ? todos.find((x) => String(x.titel || "") === titre)
+        || todos.find((x) => String(x.titel || "").includes(String(titre).slice(0, 40)))
+      : null;
+    if (!t) return { monde: eingabe.id ? `aucune Aufgabe « ${eingabe.id} » au monde (${todos.length} au registre)`
+      : titre ? `aucune Aufgabe « ${String(titre).slice(0, 50)} » au monde (${todos.length} au registre)`
+        : "le geste ne nomme ni id ni titre d'Aufgabe" };
+    return { args: [{ id: t.id, status: eingabe.status, wer: ctx.akteur.name, rolle: ctx.akteur.drole,
+      nachbesserung: eingabe.nachbesserung, blockGrund: eingabe.blockGrund, nachweis: eingabe.nachweis }],
+      objekt: { id: t.id, status: eingabe.status } };
+  },
+
   "sonstigeAntraegeRepository.antragStellen": async (eingabe, ctx) => {
     const ma = maDes(eingabe, ctx);
     if (!ma) return { monde: "Antrag : aucun Mitarbeiter désigné" };
@@ -738,5 +837,5 @@ export async function argumenteBauen(torName, eingabe, ctx) {
   const roh = ctx.tor && ctx.tor.objekt ? ctx.tor.objekt[ctx.tor.methode] : null;
   const nachSig = typeof roh === "function" ? argumenteNachSignatur(roh, e, ctx) : null;
   if (nachSig) return { args: nachSig, modus: "signature" };
-  return { args: [mitSitzung(gabaritAufloesen(e, ctx), ctx)], modus: "objet" };
+  return { args: [await mitFahrzeug(mitSitzung(gabaritAufloesen(e, ctx), ctx))], modus: "objet" };
 }

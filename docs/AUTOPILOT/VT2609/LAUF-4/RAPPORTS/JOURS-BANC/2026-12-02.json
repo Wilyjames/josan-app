@@ -1,6 +1,6 @@
 {
   "tag": "2026-12-02",
-  "kopf": "77c7f4acf",
+  "kopf": "e3ae3658c",
   "gemessenAm": "2026-12-02T22:59:00.000Z",
   "herkunft": "SCHNAPPSCHUSS-BANC-2026-12-01.json",
   "joubar": {
@@ -13,21 +13,19 @@
   "gespielt": 56,
   "summe": {
     "PASS": 23,
-    "MONDE": 24,
+    "MONDE": 26,
     "NICHT_SPIELBAR": 2,
-    "FAIL": 5,
-    "FEHLER": 2
+    "FAIL": 5
   },
   "dauer": {
-    "aufbau_ms": 18,
-    "gesten_ms": 470,
-    "gesamt_ms": 488
+    "aufbau_ms": 25,
+    "gesten_ms": 601,
+    "gesamt_ms": 626
   },
   "klassen": {
-    "MONDE": 24,
+    "MONDE": 26,
     "NICHT_SPIELBAR": 2,
-    "FAIL": 5,
-    "FEHLER": 2
+    "FAIL": 5
   },
   "ecarts": [
     {
@@ -131,23 +129,23 @@
     {
       "id": "2026-12-02|material|materiallage-lesen|signalmittel#stoerung",
       "tor": null,
-      "verdict": "FEHLER",
+      "verdict": "MONDE",
       "klasse": null,
-      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « matverfolgung » ; aucun lecteur au banc pour l'écran « material »"
+      "zitat": "0 ligne(s) au journal du suivi QR, aucune ne porte « VT2609 Signalmittel · M04 »"
     },
     {
       "id": "2026-12-02|verwaltung|dokument-abgelaufen-lesen|M06#v3",
       "tor": null,
-      "verdict": "FEHLER",
+      "verdict": "MONDE",
       "klasse": null,
-      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « dokumente »"
+      "zitat": "0 ligne(s) au centre des documents, aucune ne porte « nicht planbar » ; 0 ligne(s) au registre des Abzüge, aucune ne porte « blockiert »"
     },
     {
       "id": "2026-12-02|verwaltung|dokument-regel-lesen|M06#v3",
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "aucun maId dans le geste : le monde ne peut pas etre interroge ; 0 ligne(s) au registre des Abzüge, aucune ne porte « blockiert »"
+      "zitat": "0 ligne(s) au plan de la semaine 30.11-06.12.26, aucune ne porte « nicht planbar » ; 0 ligne(s) au registre des Abzüge, aucune ne porte « blockiert »"
     },
     {
       "id": "2026-12-02|mitarbeiter|chat-bearbeiten-spaet|M03-B01#v3",
@@ -300,8 +298,8 @@
     "A": 6,
     "B": 0,
     "C": 0,
-    "I": 2,
-    "M": 24,
+    "I": 0,
+    "M": 26,
     "OFFEN": 173
   }
 }

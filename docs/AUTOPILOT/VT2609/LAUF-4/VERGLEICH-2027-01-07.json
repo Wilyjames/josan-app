@@ -31,11 +31,11 @@
       "id": "2027-01-07|lohn|freigabe-nach-abschluss|2026-12#regression",
       "klasse": "A",
       "stand": "A",
-      "motif": "le banc juge le geste FAIL : refus attendu pour « Der Monat 2026-12 ist geschlossen. Monat wieder öffnen (src/modules/lohn/repository.js:441) », obtenu « Dieser Lohn ist nicht freigegeben »",
+      "motif": "le banc juge le geste FAIL : refus attendu pour « Der Monat 2026-12 ist geschlossen. Monat wieder öffnen (src/modules/lohn/repository.js:441) », obtenu « Der Monat 2026-12 ist geschlossen. Monat wieder öffnen »",
       "banc": {
         "verdict": "FAIL",
         "ergebnis": "refus",
-        "motif": "refus attendu pour « Der Monat 2026-12 ist geschlossen. Monat wieder öffnen (src/modules/lohn/repository.js:441) », obtenu « Dieser Lohn ist nicht freigegeben »"
+        "motif": "refus attendu pour « Der Monat 2026-12 ist geschlossen. Monat wieder öffnen (src/modules/lohn/repository.js:441) », obtenu « Der Monat 2026-12 ist geschlossen. Monat wieder öffnen »"
       },
       "ecran": null,
       "orakel": {

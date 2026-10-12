@@ -1,6 +1,6 @@
 {
   "tag": "2026-11-26",
-  "kopf": "77c7f4acf",
+  "kopf": "e3ae3658c",
   "gemessenAm": "2026-11-26T22:59:00.000Z",
   "herkunft": "J0 : weltBauen + kalenderSpielen(2026-11-25)",
   "joubar": {
@@ -13,19 +13,19 @@
   "gespielt": 113,
   "summe": {
     "PASS": 83,
-    "FAIL": 20,
+    "FAIL": 21,
     "NICHT_SPIELBAR": 1,
-    "MONDE": 9
+    "MONDE": 8
   },
   "dauer": {
-    "aufbau_ms": 64,
-    "gesten_ms": 3722,
-    "gesamt_ms": 3787
+    "aufbau_ms": 103,
+    "gesten_ms": 4166,
+    "gesamt_ms": 4269
   },
   "klassen": {
-    "FAIL": 20,
+    "FAIL": 21,
     "NICHT_SPIELBAR": 1,
-    "MONDE": 9
+    "MONDE": 8
   },
   "ecarts": [
     {
@@ -166,14 +166,14 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "aucun maId dans le geste : le monde ne peut pas etre interroge ; aucun maId dans le geste : le monde ne peut pas etre interroge"
+      "zitat": "16 ligne(s) au plan de la semaine 23.11-29.11.26, aucune ne porte « M10 ✕ Arzttermin am Nachmittag » (états vus : bestätigt, ✕ abgelehnt) ; 16 ligne(s) au plan de la semaine 23.11-29.11.26, aucune ne porte « M10 ✕ » (états vus : bestätigt, ✕ abgelehnt)"
     },
     {
       "id": "2026-11-26|teamleiter|unbest-lesen|M10-B02#stoerung",
       "tor": null,
-      "verdict": "MONDE",
+      "verdict": "FAIL",
       "klasse": null,
-      "zitat": "aucun maId dans le geste : le monde ne peut pas etre interroge"
+      "zitat": "relecture en échec : unbest (statut lu « ✕ abgelehnt », attendu « abgelehnt »)"
     },
     {
       "id": "2026-11-26|gf|cockpit-lesen|ziele#v3",
@@ -208,7 +208,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "aucun maId dans le geste : le monde ne peut pas etre interroge ; aucun maId dans le geste : le monde ne peut pas etre interroge"
+      "zitat": "16 ligne(s) au plan de la semaine 23.11-29.11.26, aucune ne porte « M10 » (états vus : bestätigt, ✕ abgelehnt)"
     },
     {
       "id": "2026-11-26|teamleiter|verlauf-lesen|M10-B02#stoerung",
@@ -273,11 +273,11 @@
   },
   "vergleich": {
     "PASS": 0,
-    "A": 42,
+    "A": 43,
     "B": 0,
     "C": 0,
     "I": 0,
-    "M": 9,
+    "M": 8,
     "OFFEN": 932
   }
 }

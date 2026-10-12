@@ -22,8 +22,8 @@
 //  jour où messung.js sépare la mesure de la construction, ce bloc disparaît.
 // ============================================================
 import { sGet } from "../../../../src/lib/storage.js";
-import { allEinsaetze } from "../../../../src/lib/woche.js";
-import { dayDate } from "../../../../src/lib/dates.js";
+import { allEinsaetze, weekEinsaetze } from "../../../../src/lib/woche.js";
+import { dayDate, isoDay } from "../../../../src/lib/dates.js";
 import { planungRepository } from "../../../../src/data/repositories/planung.js";
 import { bestaetigungRepository } from "../../../../src/modules/bestaetigung/repository.js";
 import { wochenStatus } from "../../../../src/modules/bestaetigung/logic.js";
@@ -38,7 +38,22 @@ import { koordinationRepository } from "../../../../src/modules/koordination/rep
 import { eintragVon, anwesenVorher } from "../../../../src/modules/durchfuehrung/logic.js";
 import { verwaltungRepository } from "../../../../src/modules/verwaltung/repository.js";
 import { abwesenheitTor } from "../../../../src/modules/abwesenheit/repository.js";
-import { stammdatenLesenNorm, maVon } from "../../../../src/__tests__/vt2609/welt/welt.js";
+import { fuhrparkRepository } from "../../../../src/modules/fuhrpark/repository.js";
+import { materialRepository } from "../../../../src/modules/material/repository.js";
+import { chatRepository } from "../../../../src/modules/chat/repository.js";
+import { lnRepository } from "../../../../src/modules/ln/repository.js";
+import { lnPostfachRepository } from "../../../../src/modules/ln/postfachRepository.js";
+import { unterkunftRepository } from "../../../../src/modules/unterkunft/repository.js";
+import { projekteRepository } from "../../../../src/modules/projekte/repository.js";
+import { zeitbefundRepository } from "../../../../src/modules/zeitbefund/repository.js";
+import { notationRepository } from "../../../../src/modules/notation/repository.js";
+import { nichtkonformitaetenRepository } from "../../../../src/lib/audit/nichtkonformitaeten.js";
+import { dokumentLeser } from "../../../../src/lib/dokument/leser.js";
+import { getFehler } from "../../../../src/modules/diagnose/errorLog.js";
+import { buildGeld } from "../../../../src/lib/geld.js";
+import { rentabilitaetJeBaustelle } from "../../../../src/modules/statistik/logic.js";
+import { MEM } from "../../../../src/lib/storage.js";
+import { stammdatenLesenNorm, maVon, baustelleName } from "../../../../src/__tests__/vt2609/welt/welt.js";
 import { lohnMonat, bueroMonatJeMitarbeiter } from "../../../../src/__tests__/vt2609/welt/messung.js";
 import { DROLE_VON_PROFIL } from "./akteure.mjs";
 import { einsatzFinden, wocheVon } from "./aufrufer.mjs";
@@ -75,6 +90,13 @@ export async function weltLesen() {
     sonstige: (await sonstigeAntraegeRepository.uebersicht()).antraege || [],
     schulungen: u.schulungen || [],
     buero: await bueroRepository.liste(),
+    // 12.10.2026 — L'ARGENT, pour la Rentabilität. Les trois magasins que
+    // l'écran du Statistiker passe à `buildGeld` (`StatistikBereich.jsx:227`) :
+    // les finances, l'estimation hebdomadaire du carburant, et le registre du
+    // Rechnungsausgang. Le banc les lit, il n'en calcule aucun.
+    fin: await sGet("state:finanzen", null),
+    fuelwk: await sGet("state:fuelwk", {}),
+    rechnreg: await sGet("state:rechnreg", { stand: "", rows: [] }),
   };
 }
 
@@ -95,6 +117,41 @@ export function zielVon(l, ctx) {
   if (!e.maId && ctx.akteur && ctx.akteur.maId) e.maId = ctx.akteur.maId;
   if (!e.datum) e.datum = ctx.tag;
   return e;
+}
+
+// ------------------------------------------------------------
+//  UN ÉCRAN DE PLAN SANS HOMME EST UNE LISTE (12.10.2026)
+// ------------------------------------------------------------
+//  Le plan, le tableau des non-confirmées et le Wochenplan montrent TOUTES les
+//  Schichten de la semaine ; le geste n'en nomme un homme que lorsqu'il relit
+//  SA carte. Sans homme, le lecteur refusait (« aucun maId dans le geste »)
+//  alors que l'écran, lui, affiche la liste entière et que le geste y nomme
+//  une ligne (« Tobias Reim · abgelehnt · Arzttermin »). Un écran de plan se
+//  lit donc comme les autres listes quand le geste ne dit pas de qui il parle.
+// ------------------------------------------------------------
+async function planLesen(l, ctx) {
+  const z = zielVon(l, ctx);
+  if (z.maId) return schichtLesen(z);
+  const tag = wocheVon(z.datum);
+  const week = await planungRepository.readWeek(tag);
+  if (!week) return { gefunden: false, motif: `la semaine ${tag} n'existe pas au plan` };
+  const { conf, conf2 } = await bestaetigungRepository.list(tag);
+  const stand = wochenStatus(week, conf, conf2);
+  const bName = z.baustelle ? baustelleName(z.baustelle) : null;
+  const zeilen = weekEinsaetze(week).filter((e) => {
+    const d = dayDate(week.monday, e.tag);
+    return (!z.datum || (d && isoDay(d) === z.datum)) && (!bName || e.baustelle === bName);
+  });
+  return zeileSuchen(zeilen, l.wert ?? l.zustand, (e) => {
+    const st = stand.get(e.id) || null;
+    const code = (st && st.st) || "offen";
+    return {
+      wert: e.uhrzeit,
+      zustand: { code, label: ZUSTAND_LABEL[code] || code },
+      felder: { name: e.name, baustelle: e.baustelle, uhrzeit: e.uhrzeit, funktion: e.funktion,
+        grund: (st && st.grund) || null, erfasstVon: (st && st.erfasst_von) || null },
+    };
+  }, `plan de la semaine ${tag}`);
 }
 
 /** La Schicht d'un homme et son statut de Bestätigung, comme le plan les montre. */
@@ -119,9 +176,9 @@ async function schichtLesen(z) {
 //  Un lecteur par écran ; chacun rend { gefunden, wert, zustand, motif?, roh? }
 // ------------------------------------------------------------
 export const LESER = {
-  async plan(l, ctx) { return schichtLesen(zielVon(l, ctx)); },
-  async bestaetigung(l, ctx) { return schichtLesen(zielVon(l, ctx)); },
-  async wochenplan(l, ctx) { return schichtLesen(zielVon(l, ctx)); },
+  async plan(l, ctx) { return planLesen(l, ctx); },
+  async bestaetigung(l, ctx) { return planLesen(l, ctx); },
+  async wochenplan(l, ctx) { return planLesen(l, ctx); },
   async durchfuehrung(l, ctx) {
     const r = await schichtLesen(zielVon(l, ctx));
     if (!r.gefunden) return r;
@@ -151,8 +208,21 @@ export const LESER = {
     const monat = z.monat || String(z.datum).slice(0, 7);
     const W = await weltLesen();
     const res = await lohnMonat(W, monat);
+    // Sans homme nommé, le Lohn-Monat est une LISTE : le geste y nomme une
+    // ligne, comme l'écran de la Lohn la montre.
+    if (!z.maId) return zeileSuchen(res.rows || [], l.wert ?? l.zustand, (r) => {
+      const ma = maVon(r.maId);
+      return { wert: r[l.feld || "einsatzStd"],
+        zustand: null,
+        felder: { name: (ma && ma.name) || r.maId, maId: r.maId, count: r.count,
+          einsatzStd: r.einsatzStd, grund: r.grund ?? null, brutto: r.brutto ?? null } };
+    }, `Lohn-Monat ${monat}`);
     const A = (res.rows || []).find((r) => r.maId === z.maId);
-    if (!A) return { gefunden: false, motif: `${z.maId} n'a pas de ligne au Lohn-Monat ${monat}` };
+    // Une source absente se NOMME comme absente : « undefined » imprimé tel
+    // quel a empoisonné le registre une première fois (quittance 3).
+    if (!A) return { gefunden: false, motif: z.maId
+      ? `${z.maId} n'a pas de ligne au Lohn-Monat ${monat}`
+      : `le geste ne nomme aucun Mitarbeiter : le Lohn-Monat ${monat} ne peut pas être interrogé` };
     const feld = l.feld || "einsatzStd";
     return { gefunden: true, wert: A[feld], zustand: null,
       roh: { feld, count: A.count, einsatzStd: A.einsatzStd, grund: A.grund, brutto: A.brutto },
@@ -410,8 +480,716 @@ export const SCHIRM_ALIAS = Object.freeze({
   // Schicht, que `wochenStatus` rend (modules/bestaetigung/logic.js:210).
   unbest: "bestaetigung",
   bestaetigungen: "bestaetigung",
+  // Les heures de l'homme : son onglet, sa vue, et le nom nu.
+  stunden: "ma:stunden",
+  // Les protocoles et la boîte du parc : deux vues du même registre.
+  fzprotokoll: "fzfahrten",
+  fzpostfach: "postfach",
+  // Le cockpit de la Dispo et les rapports : les mêmes lignes que la GF lit.
+  cockpit: "gfcockpit",
+  berichte: "gfcockpit",
+  // Le QM lit ses décisions dans le même registre que la coordination.
+  qmcockpit: "gfcockpit",
+  // « wa » : le fil WhatsApp de la Dispo, c'est-à-dire le chat.
+  wa: "chat",
+  // Le centre de données montre les pièces du dossier.
+  datencenter: "dokumente",
+  // La cloche, nommée en allemand par le Drehbuch (798 lectures des huit jours).
+  glocke: "lage",
+  cloches: "lage",
 });
-const leserVon = (schirm) => LESER[schirm] || LESER[SCHIRM_ALIAS[schirm]] || null;
+// ============================================================
+//  LES ÉCRANS DES MODULES, LUS PAR LEUR PROPRE PORTE DE LECTURE
+//  (12.10.2026, « corrige tout »)
+// ============================================================
+//  Sur les 1 894 gestes jouables des 28 jours, 1 240 butaient sur un écran
+//  que le banc ne savait pas relire, et 811 de ces lectures CHIFFRENT (les
+//  1 107 autres ne nomment qu'une ancre et se confrontent à l'écran). Chaque
+//  lecteur ci-dessous lit le magasin par la porte de LECTURE de son module,
+//  celle que l'écran appelle, et rend la ligne comme l'écran la montre. Aucun
+//  calcul n'est refait ici : si un chiffre vient d'une fonction pure de l'app,
+//  c'est elle qui le donne.
+// ============================================================
+
+// ------------------------------------------------------------
+//  LE PARC : SEPT ÉCRANS, UNE SEULE PORTE (`fuhrparkRepository.uebersicht`,
+//  repository.js:209, qui rend les sept registres du module).
+// ------------------------------------------------------------
+const FZ = async () => fuhrparkRepository.uebersicht();
+Object.assign(LESER, {
+  // La liste des véhicules : son Kennzeichen, son état, son homme du moment.
+  async fzliste(l, ctx) {
+    const z = zielVon(l, ctx);
+    const { fahrzeuge = [], zuordnungen = [] } = await FZ();
+    return zeileSuchen(fahrzeuge, l.wert ?? l.zustand, (f) => {
+      const zu = zuordnungen.filter((x) => x.fahrzeugId === f.id);
+      const letzte = zu[zu.length - 1] || null;
+      return {
+        wert: f.kennzeichen,
+        zustand: { code: f.status || "aktiv", label: f.status || "aktiv" },
+        felder: { kennzeichen: f.kennzeichen, marke: f.marke, modell: f.modell, status: f.status,
+          kmStand: f.kmStand ?? null, tuev: f.tuev || null, verbrauch: f.verbrauch ?? null,
+          mitarbeiter: (letzte && (letzte.mitarbeiterName || letzte.mitarbeiterId)) || null },
+      };
+    }, "parc des véhicules");
+  },
+  // Les affectations : qui conduit quoi, depuis quand.
+  async fzzuord(l, ctx) {
+    const z = zielVon(l, ctx);
+    const { zuordnungen = [], fahrzeuge = [] } = await FZ();
+    const kenn = (id) => (fahrzeuge.find((f) => f.id === id) || {}).kennzeichen || id;
+    const seine = zuordnungen.filter((x) => !z.maId || x.mitarbeiterId === z.maId);
+    return zeileSuchen(seine, l.wert ?? l.zustand, (x) => ({
+      wert: kenn(x.fahrzeugId),
+      zustand: { code: x.bis ? "beendet" : "aktiv", label: x.bis ? "beendet" : "aktiv" },
+      felder: { kennzeichen: kenn(x.fahrzeugId), mitarbeiter: x.mitarbeiterName || x.mitarbeiterId,
+        von: x.von || null, bis: x.bis || null, akteur: x.akteur || null, grund: x.grund || null },
+    }), "registre des affectations");
+  },
+  // Les coûts du parc (`kfzKosten`) : la pièce, son montant, son véhicule.
+  async fzkosten(l, ctx) {
+    const { kfzKosten = [], fahrzeuge = [] } = await FZ();
+    const kenn = (id) => (fahrzeuge.find((f) => f.id === id) || {}).kennzeichen || id;
+    return zeileSuchen(kfzKosten, l.wert ?? l.zustand, (k) => ({
+      wert: k.betrag ?? null,
+      zustand: { code: k.art || "kosten", label: k.art || "kosten" },
+      felder: { art: k.art, betrag: k.betrag, datum: k.datum, kennzeichen: kenn(k.fahrzeugId),
+        notiz: k.notiz || null, beleg: k.belegName || null, akteur: k.akteur || null },
+    }), "registre des coûts du parc");
+  },
+  // Les événements du parc (panne, dégât, contrôle) et leur statut.
+  async fzereignis(l, ctx) {
+    const { ereignisse = [], fahrzeuge = [] } = await FZ();
+    const kenn = (id) => (fahrzeuge.find((f) => f.id === id) || {}).kennzeichen || id;
+    return zeileSuchen(ereignisse, l.wert ?? l.zustand, (e) => ({
+      wert: e.titel || e.art || null,
+      zustand: { code: e.status || e.art || "offen", label: e.status || e.art || "offen" },
+      felder: { art: e.art, titel: e.titel || null, status: e.status || null, datum: e.datum || null,
+        kennzeichen: kenn(e.fahrzeugId), mitarbeiter: e.maName || e.maId || null,
+        notiz: e.notiz || null, kosten: e.kosten ?? null },
+    }), "journal des événements du parc");
+  },
+  // Les permis de conduire, tenus par homme (`fuehrerscheine`, un objet).
+  async fzfuehrerschein(l, ctx) {
+    const z = zielVon(l, ctx);
+    const { fuehrerscheine = {} } = await FZ();
+    const liste = Object.entries(fuehrerscheine).map(([maId, f]) => ({ maId, ...(f || {}) }));
+    const seine = liste.filter((x) => !z.maId || x.maId === z.maId);
+    return zeileSuchen(seine, l.wert ?? l.zustand, (f) => {
+      const ma = maVon(f.maId);
+      return {
+        wert: f.nummer || f.klassen || null,
+        zustand: { code: f.status || (f.geprueftAm ? "geprueft" : "offen"),
+          label: f.status || (f.geprueftAm ? "geprüft" : "offen") },
+        felder: { name: (ma && ma.name) || f.maId, maId: f.maId, nummer: f.nummer || null,
+          klassen: f.klassen || null, gueltigBis: f.gueltigBis || null,
+          geprueftAm: f.geprueftAm || null, geprueftVon: f.geprueftVon || null, status: f.status || null },
+      };
+    }, "registre des permis");
+  },
+  // L'entretien : ce que le registre des véhicules porte de dates de contrôle.
+  async fzwartung(l, ctx) {
+    const { fahrzeuge = [], ereignisse = [] } = await FZ();
+    const wartung = ereignisse.filter((e) => /wartung|inspektion|tuev|service/i.test(String(e.art || "")));
+    const liste = wartung.length ? wartung : fahrzeuge;
+    return zeileSuchen(liste, l.wert ?? l.zustand, (x) => ({
+      wert: x.tuev || x.datum || null,
+      zustand: { code: x.status || "geplant", label: x.status || "geplant" },
+      felder: { kennzeichen: x.kennzeichen || null, art: x.art || "fahrzeug", tuev: x.tuev || null,
+        datum: x.datum || null, kmStand: x.kmStand ?? null, notiz: x.notiz || null },
+    }), "registre de l'entretien");
+  },
+  // Les trajets : les protocoles de remise et de retour que la porte garde.
+  async fzfahrten(l, ctx) {
+    const { protokolle = [], fahrzeuge = [] } = await FZ();
+    const kenn = (id) => (fahrzeuge.find((f) => f.id === id) || {}).kennzeichen || id;
+    return zeileSuchen(protokolle, l.wert ?? l.zustand, (p) => ({
+      wert: p.km ?? null,
+      zustand: { code: p.widerrufen ? "widerrufen" : p.art, label: p.widerrufen ? "widerrufen" : p.art },
+      felder: { art: p.art, km: p.km ?? null, kennzeichen: kenn(p.fahrzeugId),
+        name: p.maName || p.maId || null, zustand: p.zustand || null, tank: p.tank || null,
+        datum: p.datum || p.ts || null, widerrufen: p.widerrufen ? "widerrufen" : null },
+    }), "registre des protocoles");
+  },
+});
+
+// ------------------------------------------------------------
+//  LE MATÉRIEL : l'inventaire et son journal de mouvements, par
+//  `materialRepository.uebersicht` (repository.js:212).
+// ------------------------------------------------------------
+Object.assign(LESER, {
+  async material(l, ctx) {
+    const u = await materialRepository.uebersicht();
+    const { inventar = [] } = u;
+    return zeileSuchen(inventar, l.wert ?? l.zustand, (a) => ({
+      wert: a.name,
+      zustand: { code: a.kategorie || "artikel", label: a.kategorie || "artikel" },
+      felder: { name: a.name, kategorie: a.kategorie || null, einheit: a.einheit || null,
+        bestand: a.bestand ?? null, imLager: a.imLager ?? null, draussen: a.draussen ?? null,
+        wert: a.wert ?? null },
+    }), "inventaire du matériel");
+  },
+  // Le suivi QR : le journal des mouvements, tel que la colonne le montre.
+  async matverfolgung(l, ctx) {
+    const { bewegungen = [], inventar = [] } = await materialRepository.uebersicht();
+    const nom = (id) => (inventar.find((a) => a.id === id) || {}).name || id;
+    return zeileSuchen(bewegungen, l.wert ?? l.zustand, (b) => ({
+      wert: b.menge ?? null,
+      zustand: { code: b.fehlschlag ? "fehlschlag" : b.typ, label: b.fehlschlag ? "nicht angekommen" : b.typ },
+      felder: { artikel: nom(b.artikelId), typ: b.typ, menge: b.menge ?? null, baustelle: b.baustelle || null,
+        empfaenger: b.empfaenger || null, wer: b.wer || null, datum: b.datum || b.ts || null,
+        uebergabeArt: b.uebergabeArt || null, zustand: b.zustand || null, notiz: b.notiz || null,
+        annahme: b.annahme || null, fehlschlag: b.fehlschlag ? "nicht angekommen" : null },
+    }), "journal du suivi QR");
+  },
+});
+
+// ------------------------------------------------------------
+//  LE CHAT ET LES BOÎTES : un fil se lit par `chatRepository.nachrichten`,
+//  la boîte d'une Abteilung par `abteilungPosteingang` (repository.js:845).
+// ------------------------------------------------------------
+Object.assign(LESER, {
+  async chat(l, ctx) {
+    const z = zielVon(l, ctx);
+    const faeden = Object.keys(MEM).filter((k) => k.startsWith("chat:konv:"))
+      .map((k) => k.slice("chat:konv:".length));
+    const lignes = [];
+    for (const konvId of faeden) {
+      for (const m of (await chatRepository.nachrichten(konvId)) || []) {
+        if (!m || m.zurueckgenommen) continue;
+        lignes.push({ ...m, konvId });
+      }
+    }
+    lignes.sort((a, b) => String(a.ts || "").localeCompare(String(b.ts || "")));
+    const seine = z.maId ? lignes.filter((m) => {
+      const ma = maVon(z.maId);
+      return !ma || m.vonName === ma.name || String(m.konvId).includes(String(z.maId));
+    }) : lignes;
+    return zeileSuchen(seine.length ? seine : lignes, l.wert ?? l.zustand, (m) => ({
+      wert: m.text || null,
+      zustand: { code: m.gepinnt ? "gepinnt" : "gesendet", label: m.gepinnt ? "gepinnt" : "gesendet" },
+      felder: { text: m.text, von: m.vonName, rolle: m.vonRolle || null, fil: m.konvId,
+        datei: m.dateiName || null, bearbeitet: m.bearbeitetAm ? "bearbeitet" : null, ts: m.ts },
+    }), "fils de chat");
+  },
+  // La boîte d'une Abteilung : ce que le bureau voit arriver du chantier.
+  async postfach(l, ctx) {
+    const drole = DROLE_VON_PROFIL[l.profil] || l.profil;
+    const r = await chatRepository.abteilungPosteingang({ drole });
+    const faeden = (r && (r.faeden || r.eingang || r.liste)) || [];
+    return zeileSuchen(faeden, l.wert ?? l.zustand, (f) => ({
+      wert: f.letzteNachricht || f.titel || null,
+      zustand: { code: f.status || (f.ungelesen ? "ungelesen" : "gelesen"),
+        label: f.status || (f.ungelesen ? "ungelesen" : "gelesen") },
+      felder: { titel: f.titel || null, abteilung: f.abteilung || drole, konvId: f.konvId || f.id || null,
+        ungelesen: f.ungelesen ?? null, letzte: f.letzteNachricht || null, ts: f.ts || null },
+    }), "boîte de l'Abteilung");
+  },
+});
+LESER.msgs = LESER.chat;
+
+// ------------------------------------------------------------
+//  LES ABSENCES ET LES CONGÉS : la porte des absences, et le compte de
+//  congés que la Verwaltung tient (`verwaltungRepository.uebersicht`).
+// ------------------------------------------------------------
+Object.assign(LESER, {
+  async abwesenheiten(l, ctx) {
+    const z = zielVon(l, ctx);
+    const liste = (await abwesenheitTor.liste()).filter((a) => a && (!z.maId || a.mitarbeiterId === z.maId));
+    return zeileSuchen(liste, l.wert ?? l.zustand, (a) => ({
+      wert: [a.von, a.bis].filter(Boolean).join(" → ") || null,
+      zustand: { code: a.status, label: a.status },
+      felder: { typ: a.typ, name: a.name, maId: a.mitarbeiterId, von: a.von || null, bis: a.bis || null,
+        status: a.status, grund: a.grund || null, ohneAu: a.ohneAu === true ? "ohne AU" : null,
+        entschieden: a.entschieden || null },
+    }), "écran des absences");
+  },
+  // Le compte de congés : ce que la Verwaltung a posé par homme.
+  async urlaubverw(l, ctx) {
+    const z = zielVon(l, ctx);
+    const u = await verwaltungRepository.uebersicht();
+    const konten = u.urlaubskonten || u.urlaub || {};
+    const liste = Array.isArray(konten) ? konten
+      : Object.entries(konten).map(([maId, k]) => ({ maId, ...(k || {}) }));
+    const seine = liste.filter((x) => !z.maId || x.maId === z.maId);
+    return zeileSuchen(seine, l.wert ?? l.zustand, (k) => {
+      const ma = maVon(k.maId);
+      return {
+        wert: k.anspruch ?? k.tage ?? null,
+        zustand: { code: k.jahr || "konto", label: String(k.jahr || "konto") },
+        felder: { name: (ma && ma.name) || k.maId, maId: k.maId, jahr: k.jahr || null,
+          anspruch: k.anspruch ?? null, genommen: k.genommen ?? null, rest: k.rest ?? null,
+          uebertrag: k.uebertrag ?? null, akteur: k.akteur || null },
+      };
+    }, "comptes de congés");
+  },
+  // Les formations (Schulungen) que la Verwaltung a posées.
+  async schulungen(l, ctx) {
+    const z = zielVon(l, ctx);
+    const u = await verwaltungRepository.uebersicht();
+    const liste = (u.schulungen || []).filter((x) => !z.maId || x.mitarbeiterId === z.maId);
+    return zeileSuchen(liste, l.wert ?? l.zustand, (x) => {
+      const ma = maVon(x.mitarbeiterId);
+      return {
+        wert: x.thema || null,
+        zustand: { code: x.status || "geplant", label: x.status || "geplant" },
+        felder: { thema: x.thema, name: (ma && ma.name) || x.mitarbeiterId, von: x.von || null,
+          bis: x.bis || null, stundenProTag: x.stundenProTag ?? null, status: x.status || null },
+      };
+    }, "registre des formations");
+  },
+});
+
+// ------------------------------------------------------------
+//  LES LEISTUNGSNACHWEISE : le magasin du module (`lnRepository.list`,
+//  repository.js:60, un objet par clef de LN) et la boîte du LNB
+//  (`lnPostfachRepository.list`, postfachRepository.js:138).
+// ------------------------------------------------------------
+Object.assign(LESER, {
+  async ln(l, ctx) {
+    const z = zielVon(l, ctx);
+    const m = (await lnRepository.list()) || {};
+    const liste = Object.entries(m).filter(([, v]) => v && typeof v === "object")
+      .map(([key, v]) => ({ key, ...v }));
+    const seine = z.baustelle
+      ? liste.filter((x) => String(x.baustelle || x.key || "").includes(baustelleName(z.baustelle)))
+      : liste;
+    return zeileSuchen(seine.length ? seine : liste, l.wert ?? l.zustand, (x) => ({
+      wert: x.betrag ?? x.fname ?? x.key,
+      zustand: { code: x.status || "offen", label: x.status || "offen" },
+      felder: { key: x.key, status: x.status || null, baustelle: x.baustelle || null,
+        zeitraum: x.zeitraum ? JSON.stringify(x.zeitraum) : null, wer: x.wer || null,
+        fname: x.fname || null, quelle: x.quelle || null, grund: x.grund || x.ablehnungsgrund || null,
+        betrag: x.betrag ?? null },
+    }), "registre des Leistungsnachweise");
+  },
+  // La boîte du LNB : les clôtures de semaine qu'elle porte.
+  async "ln-postfach"(l, ctx) {
+    const liste = (await lnPostfachRepository.list()) || [];
+    return zeileSuchen(liste, l.wert ?? l.zustand, (x) => ({
+      wert: x.kw ?? x.slots ?? null,
+      zustand: { code: x.status || (x.geschlossen ? "geschlossen" : "offen"),
+        label: x.status || (x.geschlossen ? "geschlossen" : "offen") },
+      felder: { kw: x.kw ?? null, am: x.am || null, wer: x.wer || x.akteur || null,
+        slots: Array.isArray(x.slots) ? x.slots.join(", ") : (x.slots ?? null),
+        notiz: x.notiz || null, status: x.status || null },
+    }), "boîte du LNB");
+  },
+});
+LESER.lnp = LESER["ln-postfach"];
+
+// ------------------------------------------------------------
+//  LES LOGEMENTS : la liste du module, et ses occupants.
+// ------------------------------------------------------------
+Object.assign(LESER, {
+  async unterkunft(l, ctx) {
+    const z = zielVon(l, ctx);
+    const liste = (await unterkunftRepository.liste()) || [];
+    // Le geste nomme tantôt la maison, tantôt l'homme qu'elle loge : le
+    // lecteur rend donc la MAISON, avec ses occupants dans ses champs.
+    return zeileSuchen(liste, l.wert ?? l.zustand, (u) => {
+      const bel = (u.belegungen || []).filter((b) => b && !b.bis);
+      const noms = bel.map((b) => b.name || b.maName || b.maId).filter(Boolean);
+      return {
+        wert: u.name,
+        zustand: { code: bel.length >= (u.plaetze || 0) ? "voll" : "frei",
+          label: bel.length >= (u.plaetze || 0) ? "voll" : "frei" },
+        felder: { name: u.name, adresse: u.adresse || null, baustelle: u.baustelle || null,
+          plaetze: u.plaetze ?? null, belegt: bel.length, frei: Math.max(0, (u.plaetze || 0) - bel.length),
+          kostenMonat: u.kostenMonat ?? null, entfernungKm: u.entfernungKm ?? null,
+          bewohner: noms.join(", ") || null, mein: z.maId && bel.some((b) => b.maId === z.maId) ? "oui" : null,
+          vertragsBeginn: u.vertragsBeginn || null, vertragsEnde: u.vertragsEnde || null },
+      };
+    }, "registre des logements");
+  },
+});
+
+// ------------------------------------------------------------
+//  LES PROJETS ET LEURS AVENANTS (`projekteRepository.liste`, repository.js:174).
+// ------------------------------------------------------------
+LESER.projekte = async (l, ctx) => {
+  const liste = (await projekteRepository.liste()) || [];
+  return zeileSuchen(liste, l.wert ?? l.zustand, (p) => ({
+    wert: p.name || p.titel || p.nr || null,
+    zustand: { code: p.status || "offen", label: p.status || "offen" },
+    felder: { name: p.name || p.titel || null, nr: p.nr || p.id || null, kunde: p.kunde || null,
+      status: p.status || null, preis: p.preis ?? p.betrag ?? null, einheit: p.einheit || null,
+      von: p.von || null, bis: p.bis || null, baustelle: p.baustelle || null,
+      nachtraege: Array.isArray(p.nachtraege) ? p.nachtraege.length : null,
+      machbarkeit: p.machbarkeit || null, notiz: p.notiz || null },
+  }), "registre des projets");
+};
+
+// ------------------------------------------------------------
+//  LA COORDINATION, SES TROIS AUTRES ÉCRANS. Les tâches et les objectifs ont
+//  déjà leur lecteur ; restent les RAPPORTS (le cockpit de la GF, la boîte du
+//  Teamleiter) et les DÉCISIONS nommées, tous trois dans la même porte
+//  (`koordinationRepository.uebersicht`, repository.js:219).
+// ------------------------------------------------------------
+const KOORD = async (l) => koordinationRepository.uebersicht({ drole: DROLE_VON_PROFIL[l.profil] || l.profil });
+Object.assign(LESER, {
+  async gfcockpit(l, ctx) {
+    const u = await KOORD(l);
+    const lignes = [
+      ...(u.berichte || []).map((b) => ({ art: "bericht", ...b })),
+      ...(u.ziele || []).map((z) => ({ art: "ziel", ...z })),
+      ...(u.entscheidungen || []).map((e) => ({ art: "entscheidung", ...e })),
+    ];
+    return zeileSuchen(lignes, l.wert ?? l.zustand, (x) => ({
+      wert: x.titel || x.text || x.betreff || null,
+      zustand: { code: x.status || x.art, label: x.status || x.art },
+      felder: { art: x.art, titel: x.titel || null, text: x.text || null, status: x.status || null,
+        abteilung: x.abteilung || null, akteur: x.akteur || x.von || null, datum: x.datum || x.am || null,
+        grund: x.grund || null, periode: x.periode || x.monat || null },
+    }), "cockpit de la GF");
+  },
+  async ueberwachung(l, ctx) {
+    const u = await KOORD(l);
+    return zeileSuchen(u.todos || [], l.wert ?? l.zustand, (t) => ({
+      wert: t.titel || null,
+      zustand: { code: t.organisationStatus || t.status || "offen",
+        label: t.organisationStatus || t.status || "offen" },
+      felder: { titel: t.titel, status: t.status || null, art: t.art || null,
+        empfaenger: t.empfaenger || t.rolle || null, von: t.von || null,
+        organisation: t.organisation || null, organisationStatus: t.organisationStatus || null,
+        frist: t.frist || t.deadline || null },
+    }), "tableau de surveillance");
+  },
+});
+LESER.koord = LESER.gfcockpit;
+LESER.entscheidungen = LESER.gfcockpit;
+
+// ------------------------------------------------------------
+//  LES DONNÉES DE BASE ET LES TAUX HORAIRES : les deux magasins que la
+//  maison fusionne à la lecture (`stammdatenLesenNorm`, utilisé par le monde).
+// ------------------------------------------------------------
+Object.assign(LESER, {
+  // 12.10.2026, mesure : `stammdatenLesenNorm()` ne rend PAS une table par
+  // homme ; elle rend le magasin entier des données de base
+  // (`{ mitarbeiter: [...], kunden: [...], loehne: { <maId>: … }, … }`). Mon
+  // premier lecteur itérait ses clefs de TÊTE et fabriquait douze lignes qui
+  // ne voulaient rien dire : « mitarbeiter », « kunden », « loehne »… Un
+  // lecteur qui lit la mauvaise forme est pire qu'un lecteur absent, car il
+  // rougit au nom d'un chiffre qu'il n'a jamais lu. La fiche d'un homme vit
+  // dans `mitarbeiter`, son taux dans `loehne[maId]` (la même lecture que
+  // `rateFor`, src/lib/lohn.js:725).
+  async stamm(l, ctx) {
+    const z = zielVon(l, ctx);
+    const sd = (await stammdatenLesenNorm()) || {};
+    const loehne = sd.loehne || {};
+    const liste = (sd.mitarbeiter || []).filter((x) => x && (!z.maId || x.id === z.maId));
+    const alle = sd.mitarbeiter || [];
+    return zeileSuchen(liste.length ? liste : alle, l.wert ?? l.zustand, (x) => {
+      const lo = loehne[x.id] || {};
+      return {
+        wert: lo.satz ?? lo.stundenlohn ?? x.name,
+        zustand: { code: x.vertrag || "stamm", label: x.vertrag || "stamm" },
+        felder: { name: x.name, maId: x.id, personalnr: x.personalnr || null,
+          vertrag: x.vertrag || null, steuerklasse: x.steuerklasse ?? null,
+          sprache: x.sprache || null, funktionen: (x.funktionen || []).join(", ") || null,
+          satz: lo.satz ?? lo.stundenlohn ?? null, zuschlag: lo.zuschlag ?? null,
+          start: x.start || null },
+      };
+    }, "données de base");
+  },
+});
+LESER.loehne = LESER.stamm;
+LESER.lohn = LESER.stamm;
+
+// ------------------------------------------------------------
+//  LA RENTABILITÉ ET LES COÛTS DU STATISTIKER : le magasin du module
+//  (`statistikRepository.uebersicht`, repository.js:171) porte les positions
+//  de coûts propres, les affectations et la corbeille.
+// ------------------------------------------------------------
+const STAT = async () => statistikRepository.uebersicht();
+Object.assign(LESER, {
+  async statkosten(l, ctx) {
+    const u = await STAT();
+    return zeileSuchen(u.eigeneKosten || [], l.wert ?? l.zustand, (k) => ({
+      wert: k.betrag ?? null,
+      zustand: { code: k.kategorie || "kosten", label: k.kategorie || "kosten" },
+      felder: { kategorie: k.kategorie, betrag: k.betrag ?? null, bezeichnung: k.bezeichnung || null,
+        monat: k.monat || null, baustelle: k.baustelle || null, akteur: k.akteur || null,
+        wirkung: ((u.einstellungen || {}).kostenmodell || {})[k.kategorie] || null },
+    }), "positions de coûts du Statistiker");
+  },
+  // La corbeille du Statistiker, écran à part de la même porte.
+  async papierkorb(l, ctx) {
+    const u = await STAT();
+    return zeileSuchen(u.papierkorb || [], l.wert ?? l.zustand, (k) => ({
+      wert: k.betrag ?? null,
+      zustand: { code: "papierkorb", label: "papierkorb" },
+      felder: { kategorie: k.kategorie, betrag: k.betrag ?? null, grund: k.grund || null,
+        geloeschtVon: k.geloeschtVon || k.akteur || null, am: k.deletedAt || k.am || null },
+    }), "corbeille du Statistiker");
+  },
+});
+
+// ------------------------------------------------------------
+//  LE PROFIL DU MITARBEITER : un écran de SYNTHÈSE. Il ne possède aucun
+//  magasin : il montre, côte à côte, ce que quatre modules savent de lui (son
+//  véhicule, son covoiturage, son logement, ses données de base). Le lecteur
+//  en fait donc une liste de LIGNES, une par fait, et cherche celle que le
+//  geste nomme : c'est exactement ce que l'ancre de l'écran désigne.
+// ------------------------------------------------------------
+LESER["ma:profil"] = async (l, ctx) => {
+  const z = zielVon(l, ctx);
+  const ma = z.maId ? maVon(z.maId) : null;
+  if (!ma) return { gefunden: false, motif: "aucun Mitarbeiter désigné par le geste" };
+  const lignes = [];
+  const { fahrzeuge = [], zuordnungen = [], fuehrerscheine = {} } = await fuhrparkRepository.uebersicht();
+  for (const zu of zuordnungen.filter((x) => x.mitarbeiterId === ma.id && !x.bis)) {
+    const f = fahrzeuge.find((x) => x.id === zu.fahrzeugId) || {};
+    lignes.push({ art: "fahrzeug", wert: f.kennzeichen || zu.fahrzeugId,
+      felder: { kennzeichen: f.kennzeichen || null, marke: f.marke || null, von: zu.von || null } });
+  }
+  const fs = fuehrerscheine[ma.id];
+  if (fs) lignes.push({ art: "fuehrerschein", wert: fs.nummer || fs.klassen || null,
+    felder: { klassen: fs.klassen || null, gueltigBis: fs.gueltigBis || null, status: fs.status || null } });
+  const beide = [...(await fahrgemeinschaftRepository.liste()), ...(await fahrgemeinschaftenRepository.liste())];
+  for (const f of beide) {
+    const dedans = [f.fahrer, ...(f.mitfahrer || [])].some((x) => x
+      && ((x.maId || x) === ma.id || (x.name || x) === ma.name));
+    if (!dedans) continue;
+    lignes.push({ art: "fahrgemeinschaft", wert: f.treffpunkt || f.baustelle || null,
+      felder: { baustelle: f.baustelle || null, datum: f.datum || null, treffpunkt: f.treffpunkt || null,
+        kennzeichen: f.kennzeichen || null, abfahrt: f.abfahrt || f.uhrzeit || null,
+        fahrer: (f.fahrer && (f.fahrer.name || f.fahrer)) || f.fahrerName || null } });
+  }
+  for (const u of (await unterkunftRepository.liste()) || []) {
+    const b = (u.belegungen || []).find((x) => x && !x.bis && (x.maId === ma.id || x.name === ma.name));
+    if (!b) continue;
+    lignes.push({ art: "unterkunft", wert: u.name,
+      felder: { name: u.name, adresse: u.adresse || null, von: b.von || null, baustelle: u.baustelle || null } });
+  }
+  // La fiche de l'homme et son taux, dans les DEUX listes du magasin (voir le
+  // lecteur `stamm` : `stammdatenLesenNorm` ne rend pas une table par homme).
+  const sd = (await stammdatenLesenNorm()) || {};
+  const fiche = (sd.mitarbeiter || []).find((x) => x && x.id === ma.id) || null;
+  const lo = (sd.loehne || {})[ma.id] || null;
+  if (fiche || lo) lignes.push({ art: "stamm", wert: (lo && (lo.satz ?? lo.stundenlohn)) ?? (fiche && fiche.name) ?? null,
+    felder: { satz: (lo && (lo.satz ?? lo.stundenlohn)) ?? null, vertrag: (fiche && fiche.vertrag) || null,
+      steuerklasse: (fiche && fiche.steuerklasse) ?? null, personalnr: (fiche && fiche.personalnr) || null,
+      funktionen: ((fiche && fiche.funktionen) || []).join(", ") || null } });
+  return zeileSuchen(lignes, l.wert ?? l.zustand, (x) => ({
+    wert: x.wert, zustand: { code: x.art, label: x.art }, felder: { art: x.art, name: ma.name, ...x.felder },
+  }), `profil de ${ma.name}`);
+};
+
+// ------------------------------------------------------------
+//  LES HEURES DE L'HOMME : le sidecar du Zeitbefund (`zeitbefundRepository.list`,
+//  repository.js:228), ce que son écran « Stunden » montre de sa semaine.
+// ------------------------------------------------------------
+LESER["ma:stunden"] = async (l, ctx) => {
+  const z = zielVon(l, ctx);
+  const S = (await zeitbefundRepository.list()) || {};
+  const lignes = [];
+  for (const [schluessel, v] of Object.entries(S)) {
+    if (!v || typeof v !== "object") continue;
+    const ma = z.maId ? maVon(z.maId) : null;
+    if (ma && !String(schluessel).includes(ma.id) && v.maId !== ma.id && v.name !== ma.name) continue;
+    lignes.push({ schluessel, ...v });
+  }
+  return zeileSuchen(lignes, l.wert ?? l.zustand, (x) => ({
+    wert: x.stunden ?? x.ist ?? x.soll ?? null,
+    zustand: { code: x.status || x.befund || "erfasst", label: x.status || x.befund || "erfasst" },
+    felder: { schluessel: x.schluessel, name: x.name || null, maId: x.maId || null,
+      soll: x.soll ?? null, ist: x.ist ?? null, stunden: x.stunden ?? null,
+      von: x.von || null, bis: x.bis || null, grund: x.grund || x.sakraGrund || null,
+      status: x.status || null, datum: x.datum || null },
+  }), "heures du Mitarbeiter");
+};
+LESER.zeiterfassung = LESER["ma:stunden"];
+
+// ------------------------------------------------------------
+//  LA NOTATION (`notationRepository.uebersicht`, repository.js:159) : les
+//  notes posées, les propositions, et les prises de position.
+// ------------------------------------------------------------
+LESER.notation = async (l, ctx) => {
+  const z = zielVon(l, ctx);
+  const u = await notationRepository.uebersicht();
+  const lignes = [
+    ...(u.bewertungEreignisse || []).map((x) => ({ art: "note", ...x })),
+    ...(u.notenVorschlaege || []).map((x) => ({ art: "vorschlag", ...x })),
+    ...(u.stellungnahmen || []).map((x) => ({ art: "stellungnahme", ...x })),
+  ];
+  const seine = lignes.filter((x) => !z.maId || x.maId === z.maId || x.mitarbeiterId === z.maId);
+  return zeileSuchen(seine.length ? seine : lignes, l.wert ?? l.zustand, (x) => {
+    const ma = maVon(x.maId || x.mitarbeiterId);
+    return {
+      wert: x.note ?? x.wert ?? x.text ?? null,
+      zustand: { code: x.status || x.art, label: x.status || x.art },
+      felder: { art: x.art, name: (ma && ma.name) || x.name || null, note: x.note ?? null,
+        status: x.status || null, grund: x.grund || x.begruendung || null,
+        akteur: x.akteur || x.von || null, am: x.am || x.ts || null, text: x.text || null },
+    };
+  }, "registre de la notation");
+};
+
+// ------------------------------------------------------------
+//  LES NON-CONFORMITÉS (`nichtkonformitaetenRepository.liste`,
+//  src/lib/audit/nichtkonformitaeten.js:428) : chaque ligne porte son statut
+//  et ses étapes manquantes, calculés par le module.
+// ------------------------------------------------------------
+LESER.abweichungen = async (l, ctx) => {
+  const liste = (await nichtkonformitaetenRepository.liste()) || [];
+  return zeileSuchen(liste, l.wert ?? l.zustand, (n) => ({
+    wert: n.titel || n.bezeichnung || null,
+    zustand: { code: n.status, label: n.status },
+    felder: { titel: n.titel || n.bezeichnung || null, status: n.status, art: n.art || null,
+      baustelle: n.baustelle || null, erfasstAm: n.erfasstAm || null, erfasstVon: n.erfasstVon || null,
+      schwere: n.schwere || null, ursache: n.ursache || null,
+      fehlendeSchritte: Array.isArray(n.fehlendeSchritte) ? n.fehlendeSchritte.join(", ") : null,
+      massnahme: n.massnahme || null, grund: n.grund || null },
+  }), "registre des non-conformités");
+};
+
+// ------------------------------------------------------------
+//  LES DOCUMENTS : le centre les lit par `dokumentLeser.eintraege`
+//  (src/lib/dokument/leser.js:657), qui rassemble les pièces des modules.
+// ------------------------------------------------------------
+LESER.dokumente = async (l, ctx) => {
+  const z = zielVon(l, ctx);
+  let liste = [];
+  try { liste = (await dokumentLeser.eintraege()) || []; }
+  catch { liste = []; }
+  const seine = z.maId ? liste.filter((d) => d && (d.maId === z.maId || d.objektId === z.maId)) : liste;
+  return zeileSuchen(seine.length ? seine : liste, l.wert ?? l.zustand, (d) => ({
+    wert: d.name || d.dateiName || d.titel || null,
+    zustand: { code: d.status || d.stand || "abgelegt", label: d.status || d.stand || "abgelegt" },
+    felder: { name: d.name || d.dateiName || null, art: d.art || d.typ || null,
+      objekt: d.objekt || d.objektArt || null, objektId: d.objektId || null,
+      gueltigBis: d.gueltigBis || null, ausgestelltAm: d.ausgestelltAm || null,
+      status: d.status || d.stand || null, akteur: d.akteur || d.hochgeladenVon || null },
+  }), "centre des documents");
+};
+
+// ------------------------------------------------------------
+//  LA DIAGNOSE : le journal des fautes de l'app (`errorLog`), le seul magasin
+//  que cet écran chiffre ; le reste de la vue est du balisage.
+// ------------------------------------------------------------
+LESER.diagnose = async (l, ctx) => {
+  let liste = [];
+  try { liste = getFehler() || []; } catch { liste = []; }
+  return zeileSuchen(liste, l.wert ?? l.zustand, (f) => ({
+    wert: f.message || f.text || null,
+    zustand: { code: f.typ || "fehler", label: f.typ || "fehler" },
+    felder: { message: f.message || f.text || null, typ: f.typ || null,
+      kategorie: f.kategorie || null, quelle: f.quelle || null, ts: f.ts || f.am || null },
+  }), "journal de la diagnose");
+};
+
+// ------------------------------------------------------------
+//  LA RENTABILITÉ, LE PILOTAGE ET LE DÉFICIT : trois écrans d'un seul calcul.
+//
+//  L'écran du Statistiker ne garde aucun chiffre : il appelle `buildGeld`
+//  (src/lib/geld.js:175) sur le monde, puis `rentabilitaetJeBaustelle`
+//  (statistik/logic.js:1090) avec le magasin du module, exactement comme
+//  `StatistikBereich.jsx:227-248`. Le banc fait le MÊME appel, avec les mêmes
+//  entrées, et rend les lignes par chantier. Aucun euro n'est recalculé ici :
+//  les deux fonctions de la maison sont les seules à compter.
+//
+//  La période : le geste la nomme par son `monat` ou son `periode`, sinon le
+//  jour du geste décide du mois courant, comme l'écran à son ouverture.
+// ------------------------------------------------------------
+async function rentabilitaetLesen(l, ctx) {
+  const z = zielVon(l, ctx);
+  const W = await weltLesen();
+  const st = await statistikRepository.uebersicht();
+  const geld = buildGeld(W.data, W.fin, { fuelwk: W.fuelwk, rechnreg: W.rechnreg, ist: W.ist });
+  const anker = new Date(`${z.datum || ctx.tag}T12:00:00`);
+  const periode = z.periode || (z.monat ? "monat" : "monat");
+  const res = rentabilitaetJeBaustelle({
+    einsaetze: geld.all, lohnBy: geld.lohnBy, fuelBy: geld.fuelBy, erloes: geld.erloes,
+    lohnTeile: geld.lohnTeileBy,
+    kostenPositionen: st.eigeneKosten || [], decisions: st.zuordnungen || {},
+    einstellungen: st.einstellungen || null,
+    periode, ankerIso: anker, sortBy: "gewinn",
+  });
+  return { res, st, geld };
+}
+Object.assign(LESER, {
+  async rentab(l, ctx) {
+    const { res } = await rentabilitaetLesen(l, ctx);
+    const zeilen = res.rows || res.zeilen || (Array.isArray(res) ? res : []);
+    return zeileSuchen(zeilen, l.wert ?? l.zustand, (r) => ({
+      wert: r.gewinn ?? r.marge ?? null,
+      zustand: { code: (r.gewinn ?? 0) < 0 ? "defizit" : "gewinn",
+        label: (r.gewinn ?? 0) < 0 ? "Defizit" : "Gewinn" },
+      felder: { baustelle: r.baustelle || r.key || r.name || null,
+        erloes: r.erloes ?? null, lohn: r.lohn ?? null, kraftstoff: r.kraftstoff ?? r.fuel ?? null,
+        material: r.material ?? null, kosten: r.kosten ?? null, gewinn: r.gewinn ?? null,
+        marge: r.marge ?? null, tage: r.tage ?? null, einsaetze: r.einsaetze ?? null },
+    }), "Rentabilität je Baustelle");
+  },
+  // Le pilotage : les mêmes lignes, lues par leur SOMME (ce que le haut de
+  // l'écran montre), plus ce que le module tient de réglages.
+  async finanzen(l, ctx) {
+    const { res, st } = await rentabilitaetLesen(l, ctx);
+    const zeilen = res.rows || res.zeilen || (Array.isArray(res) ? res : []);
+    const somme = (k) => zeilen.reduce((n, r) => n + (+r[k] || 0), 0);
+    const lignes = [
+      { art: "summe", erloes: somme("erloes"), lohn: somme("lohn"), kosten: somme("kosten"), gewinn: somme("gewinn") },
+      ...Object.entries((st.einstellungen || {}).kostenmodell || {}).map(([kategorie, wirkung]) => ({ art: "kostenmodell", kategorie, wirkung })),
+    ];
+    return zeileSuchen(lignes, l.wert ?? l.zustand, (x) => ({
+      wert: x.art === "summe" ? x.gewinn : x.wirkung,
+      zustand: { code: x.art, label: x.art },
+      felder: { art: x.art, erloes: x.erloes ?? null, lohn: x.lohn ?? null, kosten: x.kosten ?? null,
+        gewinn: x.gewinn ?? null, kategorie: x.kategorie || null, wirkung: x.wirkung || null },
+    }), "pilotage du Statistiker");
+  },
+  // Le déficit : les seules lignes en perte, ce que l'écran isole.
+  async defizit(l, ctx) {
+    const { res } = await rentabilitaetLesen(l, ctx);
+    const zeilen = (res.rows || res.zeilen || (Array.isArray(res) ? res : [])).filter((r) => (r.gewinn ?? 0) < 0);
+    return zeileSuchen(zeilen, l.wert ?? l.zustand, (r) => ({
+      wert: r.gewinn ?? null,
+      zustand: { code: "defizit", label: "Defizit" },
+      felder: { baustelle: r.baustelle || r.key || null, gewinn: r.gewinn ?? null,
+        erloes: r.erloes ?? null, kosten: r.kosten ?? null, marge: r.marge ?? null },
+    }), "chantiers en déficit");
+  },
+});
+LESER.bilanz = LESER.finanzen;
+LESER.quartal = LESER.finanzen;
+LESER.monat = LESER.finanzen;
+
+// ------------------------------------------------------------
+//  COMMENT UN NOM D'ÉCRAN SE RAMÈNE À SON LECTEUR (12.10.2026)
+// ------------------------------------------------------------
+//  Le Drehbuch nomme l'écran comme l'utilisateur le voit, et la même vue
+//  s'écrit de quatre façons :
+//    · « lohnauto › Büro », « plan › baustellen-checkliste » : l'écran, puis
+//      la SOUS-VUE ou le panneau où l'ancre vit. Le lecteur est celui de
+//      l'écran ; la sous-vue est l'affaire de l'ancre, pas du magasin ;
+//    · « ma:plan », « ma-tab:antr », « ma/stunden » : l'ONGLET du Mitarbeiter
+//      sur une vue. Le magasin lu est le même, l'acteur décide de la ligne ;
+//    · « plan (Kasten) » : la vue, avec entre parenthèses ce que l'écran y
+//      montre. Même magasin ;
+//    · « Glocke », « glocke » : le mot allemand d'un écran que le banc nomme
+//      en français (la cloche, lue par le lecteur `lage`).
+//  La réduction se fait DANS CET ORDRE et s'arrête au premier lecteur trouvé ;
+//  jamais au-delà, pour qu'un écran qui a SON lecteur garde le sien (« ma:antr »
+//  lit les deux registres des demandes, pas le Vorschuss de « antr »).
+// ------------------------------------------------------------
+const NAMENS_REGELN = [
+  (n) => n.trim(),
+  (n) => n.replace(/\s*\([^)]*\)\s*$/, "").trim(),   // « plan (Kasten) » → « plan »
+  (n) => n.split("›")[0].trim(),                      // « lohnauto › Büro » → « lohnauto »
+  (n) => n.replace(/^(ma-tab|ma|mitarbeiter)[:/-]\s*/i, ""), // « ma:plan », « ma-heute » → « plan », « heute »
+  (n) => n.toLowerCase(),
+];
+/** Le lecteur d'un écran, par son nom tel que le geste l'écrit. */
+export function leserVon(schirm) {
+  let n = String(schirm || "");
+  for (const regel of NAMENS_REGELN) {
+    const direkt = LESER[n] || LESER[SCHIRM_ALIAS[n]];
+    if (direkt) return direkt;
+    n = regel(n);
+  }
+  return LESER[n] || LESER[SCHIRM_ALIAS[n]] || null;
+}
 
 /**
  * Une valeur de TEXTE attendue contre ce que le lecteur a lu. Le geste écrit
@@ -460,6 +1238,29 @@ async function balisagePruefen(l, gelesen, z) {
   return { gerendert: true, komponente: r.komponente, anker: true, text, ok, motif: ok ? null : `l'ancre « ${l.anker} » dit « ${text} »` };
 }
 
+// ------------------------------------------------------------
+//  LES ÉCRANS QUI N'ONT AUCUN MAGASIN À LIRE (12.10.2026)
+// ------------------------------------------------------------
+//  Après les lecteurs de la journée du 12.10, DEUX écrans chiffrent encore une
+//  valeur que le banc n'a nulle part où lire. Ce ne sont pas des lecteurs
+//  manquants : ces écrans ne reposent sur aucun magasin.
+//    · `assistent` : la valeur attendue est la RÉPONSE que le moteur de
+//      l'assistant calcule à partir de la question posée (« 48,00 € · 44,40 € »,
+//      « 3 Tankbelege »). Elle n'est écrite nulle part avant d'être demandée ;
+//      elle se mesure à l'écran, en posant la question.
+//    · `konto` : le registre des COMPTES d'accès (« vt2609.m16@… »,
+//      « nicht bestätigt ») vit dans l'authentification, hors des clefs du
+//      magasin ; aucune porte de la maison ne le rend en mémoire.
+//  La liste est NOMMÉE et courte à dessein : sans elle, il suffirait de ne pas
+//  écrire un lecteur pour qu'une lecture se déclare « affaire de l'écran », et
+//  les 811 lectures qui chiffraient se seraient évaporées sans qu'un seul
+//  lecteur soit écrit. Tout autre écran sans lecteur reste un rouge de l'outil.
+// ------------------------------------------------------------
+const OHNE_MAGAZIN = Object.freeze({
+  assistent: "la réponse de l'assistant se calcule à la question : aucun magasin ne la porte avant",
+  konto: "le registre des comptes d'accès vit dans l'authentification, hors du magasin",
+});
+
 /** Relit une entrée de `lesen`. Rend la ligne de preuve du lecteur. */
 export async function lesenPruefen(l, ctx) {
   const out = { profil: l.profil, schirm: l.schirm, anker: l.anker, soll: { wert: l.wert ?? null, zustand: l.zustand ?? null } };
@@ -478,7 +1279,12 @@ export async function lesenPruefen(l, ctx) {
     return { ...out, quelle: null, fuerEcran: true, ok: true, balisage: b,
       motif: `rien à chiffrer au banc : l'ancre « ${l.anker} » se confronte à l'écran` };
   }
-  if (!leser) return { ...out, ok: false, fehlt: "leser", motif: `aucun lecteur au banc pour l'écran « ${l.schirm} »` };
+  if (!leser) {
+    const ohne = OHNE_MAGAZIN[String(l.schirm || "").split("›")[0].trim()];
+    if (ohne) return { ...out, quelle: null, fuerEcran: true, ok: true,
+      motif: `rien à lire au banc : ${ohne} ; « ${l.anker} » se confronte à l'écran` };
+    return { ...out, ok: false, fehlt: "leser", motif: `aucun lecteur au banc pour l'écran « ${l.schirm} »` };
+  }
   let g;
   try { g = await leser(l, ctx); }
   catch (e) { return { ...out, ok: false, fehlt: "leser", motif: `le lecteur « ${l.schirm} » a levé : ${e.message}` }; }

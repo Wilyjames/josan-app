@@ -1,6 +1,6 @@
 {
   "tag": "2026-12-13",
-  "kopf": "77c7f4acf",
+  "kopf": "e3ae3658c",
   "gemessenAm": "2026-12-13T22:59:00.000Z",
   "herkunft": "SCHNAPPSCHUSS-BANC-2026-12-12.json",
   "joubar": {
@@ -12,107 +12,105 @@
   },
   "gespielt": 53,
   "summe": {
-    "FEHLER": 15,
+    "MONDE": 24,
+    "FAIL": 9,
     "PASS": 19,
-    "MONDE": 13,
-    "FAIL": 5,
     "NICHT_SPIELBAR": 1
   },
   "dauer": {
-    "aufbau_ms": 67,
-    "gesten_ms": 1716,
-    "gesamt_ms": 1783
+    "aufbau_ms": 150,
+    "gesten_ms": 3329,
+    "gesamt_ms": 3478
   },
   "klassen": {
-    "FEHLER": 15,
-    "MONDE": 13,
-    "FAIL": 5,
+    "MONDE": 24,
+    "FAIL": 9,
     "NICHT_SPIELBAR": 1
   },
   "ecarts": [
     {
       "id": "2026-12-13|master|diagnose-sonntag|KW51#woche3",
       "tor": null,
-      "verdict": "FEHLER",
+      "verdict": "MONDE",
       "klasse": null,
-      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « diagnose » ; aucun lecteur au banc pour l'écran « diagnose » ; aucun lecteur au banc pour l'écran « diagnose »"
+      "zitat": "0 ligne(s) au journal de la diagnose, aucune ne porte « onze contrôles lus, aucun fehler » ; 0 ligne(s) au journal de la diagnose, aucune ne porte « 3 » ; 0 ligne(s) au journal de la diagnose, aucune ne porte « aucun lohn_cent »"
     },
     {
       "id": "2026-12-13|master|backup-woche|KW50#woche3",
       "tor": "backupHerunterladen",
-      "verdict": "FEHLER",
+      "verdict": "FAIL",
       "klasse": null,
-      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « gfcockpit » ; aucun lecteur au banc pour l'écran « gfcockpit »"
+      "zitat": "relecture en échec : gfcockpit (4 ligne(s) au cockpit de la GF, aucune ne porte « Vollbackup erstellt » (états vus : neu, offen)) ; cloche Geschäftsführung (4 ligne(s) au cockpit de la GF, aucune ne porte « Vollbackup erstellt » (états vus : neu, offen))"
     },
     {
       "id": "2026-12-13|gf|lage-kompass|KW51#woche3",
       "tor": null,
-      "verdict": "FEHLER",
+      "verdict": "MONDE",
       "klasse": null,
-      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « lage › lage » ; aucun lecteur au banc pour l'écran « lage › lage » ; aucun lecteur au banc pour l'écran « lage › lage »"
+      "zitat": "12 ligne(s) au cloche, aucune ne porte « Woche : B08 démarre le 14.12 » (états vus : ungelesen, gelesen) ; 12 ligne(s) au cloche, aucune ne porte « sept dimensions nommées » (états vus : ungelesen, gelesen)"
     },
     {
       "id": "2026-12-13|gf|bilanz-woche|KW50#woche3",
       "tor": null,
-      "verdict": "FEHLER",
+      "verdict": "MONDE",
       "klasse": null,
-      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « lage › lage » ; aucun lecteur au banc pour l'écran « lage › lage » ; aucun lecteur au banc pour l'écran « lage › lage »"
+      "zitat": "12 ligne(s) au cloche, aucune ne porte « période KW50 » (états vus : ungelesen, gelesen) ; 12 ligne(s) au cloche, aucune ne porte « une photo pour KW50 » (états vus : ungelesen, gelesen) ; 12 ligne(s) au cloche, aucune ne porte « cinq listes » (états vus : ungelesen, gelesen)"
     },
     {
       "id": "2026-12-13|gf|digest|KW51#woche3",
       "tor": null,
-      "verdict": "FEHLER",
+      "verdict": "MONDE",
       "klasse": null,
-      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « gfcockpit » ; aucun lecteur au banc pour l'écran « gfcockpit » ; aucun lecteur au banc pour l'écran « gfcockpit »"
+      "zitat": "4 ligne(s) au cockpit de la GF, aucune ne porte « Schicht nicht bestätigt · 3 » (états vus : neu, offen) ; 4 ligne(s) au cockpit de la GF, aucune ne porte « identique à la Lage » (états vus : neu, offen) ; 4 ligne(s) au cockpit de la GF, aucune ne porte « Vollbackup erstellt » (états vus : neu, offen)"
     },
     {
       "id": "2026-12-13|gf|assistent-tageslage|2026-12-14#woche3",
       "tor": null,
-      "verdict": "FEHLER",
+      "verdict": "MONDE",
       "klasse": null,
-      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « assistent » ; aucun lecteur au banc pour l'écran « assistent »"
+      "zitat": "0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « les mêmes trois noms au Kasten VT2609-B08 Heidelberg le Mo 14.12 »"
     },
     {
       "id": "2026-12-13|mitarbeiter|plan-lesen|KW51-M11#woche3",
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "la semaine 07.12-13.12.26 n'existe pas au plan ; la semaine 07.12-13.12.26 n'existe pas au plan"
+      "zitat": "aucune Schicht de Sarah Collins le 2026-12-13 au plan ; aucune Schicht de Sarah Collins le 2026-12-13 au plan"
     },
     {
       "id": "2026-12-13|mitarbeiter|woche-bestaetigen|KW51-M11#woche3",
       "tor": "bestaetigungRepository.wocheBestaetigen",
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "la semaine 07.12-13.12.26 n'existe pas au plan"
+      "zitat": "aucune Schicht de Sarah Collins à confirmer dans la semaine 07.12-13.12.26 (1 au plan)"
     },
     {
       "id": "2026-12-13|mitarbeiter|plan-lesen|KW51-M08#woche3",
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "la semaine 07.12-13.12.26 n'existe pas au plan ; la semaine 07.12-13.12.26 n'existe pas au plan"
+      "zitat": "aucune Schicht de Léa Martin le 2026-12-13 au plan ; aucune Schicht de Léa Martin le 2026-12-13 au plan"
     },
     {
       "id": "2026-12-13|mitarbeiter|schicht-bestaetigen|B08-2026-12-14-M08#woche3",
       "tor": "bestaetigungRepository.antwort",
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "la semaine 07.12-13.12.26 n'existe pas au plan"
+      "zitat": "aucune Schicht de Léa Martin le 2026-12-13 (06:00-16:00) au plan"
     },
     {
       "id": "2026-12-13|mitarbeiter|woche-bestaetigen|KW51-M08#woche3",
       "tor": "bestaetigungRepository.wocheBestaetigen",
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "la semaine 07.12-13.12.26 n'existe pas au plan"
+      "zitat": "aucune Schicht de Léa Martin à confirmer dans la semaine 07.12-13.12.26 (1 au plan)"
     },
     {
       "id": "2026-12-13|mitarbeiter|plan-lesen|KW51-M10#woche3",
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "la semaine 07.12-13.12.26 n'existe pas au plan ; la semaine 07.12-13.12.26 n'existe pas au plan"
+      "zitat": "aucune Schicht de Tobias Reim le 2026-12-13 au plan ; aucune Schicht de Tobias Reim le 2026-12-13 au plan"
     },
     {
       "id": "2026-12-13|mitarbeiter|kraftstoff-vor-bestaetigung|B08-M10#woche3",
@@ -138,23 +136,23 @@
     {
       "id": "2026-12-13|einsatzleiter|plan-checkliste-lesen|KW51-B08#woche3",
       "tor": null,
-      "verdict": "FEHLER",
+      "verdict": "MONDE",
       "klasse": null,
-      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « plan › baustellen-checkliste » ; aucun lecteur au banc pour l'écran « plan › baustellen-checkliste »"
+      "zitat": "0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « Kasten B08, trois lignes » ; 0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « cinq positions » ; 0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « information de la Fahrgemeinschaft » ; 0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « deux lignes offen, une geplant · nicht bestätigt » ; 0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « une ligne par article planifié avec son Eigentum »"
     },
     {
       "id": "2026-12-13|einsatzleiter|fuhrpark-lesen|KA-VT2603#woche3",
       "tor": null,
-      "verdict": "FEHLER",
+      "verdict": "MONDE",
       "klasse": null,
-      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « fzereignis »"
+      "zitat": "0 ligne(s) au journal des événements du parc, aucune ne porte « Panne KA-VT 2603 ouverte » ; 0 ligne(s) au tableau des Fahrgemeinschaften, aucune ne porte « Fahrt B08 du 14.12 inchangée »"
     },
     {
       "id": "2026-12-13|einsatzleiter|unbest-erinnern|KW51-M10#woche3",
       "tor": "rueckRepository.erinnern",
-      "verdict": "FEHLER",
+      "verdict": "FAIL",
       "klasse": null,
-      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « ma:chat »"
+      "zitat": "relecture en échec : ma:chat (0 ligne(s) au fils de chat, aucune ne porte « Mitteilung de la Disposition : Wochenplan bestätigen, 5 offen ») ; unbest (aucune Schicht de Tobias Reim le 2026-12-13 au plan) ; unbest (aucune Schicht de Tobias Reim le 2026-12-13 au plan) ; verlauf (500 ligne(s) au journal, aucune ne porte « bestaetigung_erinnert » (états vus : anfrage_eingereicht, backup_erstellt, plan_kasten_uebernommen, bericht_erstellt, zugriff_verweigert, ausgangsdokument_erzeugt))"
     },
     {
       "id": "2026-12-13|einsatzleiter|planen-vor-unterweisung|B08-1512-M16#stoerung",
@@ -166,16 +164,16 @@
     {
       "id": "2026-12-13|verwaltung|pflichten-lesen|M16#stoerung",
       "tor": null,
-      "verdict": "FEHLER",
+      "verdict": "MONDE",
       "klasse": null,
-      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « dokumente » ; aucun lecteur au banc pour l'écran « dokumente »"
+      "zitat": "0 ligne(s) au centre des documents, aucune ne porte « kein_katalog » ; 0 ligne(s) au centre des documents, aucune ne porte « Unterweisung »"
     },
     {
       "id": "2026-12-13|verwaltung|akte-lesen|M16#stoerung",
       "tor": null,
-      "verdict": "FEHLER",
+      "verdict": "MONDE",
       "klasse": null,
-      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « dokumente » ; aucun lecteur au banc pour l'écran « schulungen »"
+      "zitat": "0 ligne(s) au centre des documents, aucune ne porte « Nadia Schäfer · 3 Dokumente » ; 0 ligne(s) au registre des formations, aucune ne porte « keine Unterweisung »"
     },
     {
       "id": "2026-12-13|teamleiter|aufgabe-unterweisung|M16#stoerung",
@@ -189,14 +187,14 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "4 ligne(s) au boîte « zu erledigen », aucune ne porte « Sicherheitsunterweisung M16 » (états vus : offen)"
+      "zitat": "4 ligne(s) au boîte « zu erledigen », aucune ne porte « Sicherheitsunterweisung M16 » (états vus : erledigt, offen)"
     },
     {
       "id": "2026-12-13|einsatzleiter|aufgabe-lesen|M16#stoerung",
       "tor": null,
-      "verdict": "FEHLER",
+      "verdict": "MONDE",
       "klasse": null,
-      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « lage › lage »"
+      "zitat": "199 ligne(s) au cloche, aucune ne porte « Aufgabe » (états vus : ungelesen, gelesen)"
     },
     {
       "id": "2026-12-13|einsatzleiter|zeile-zuruecknehmen|B08-1512-M16#stoerung",
@@ -210,35 +208,35 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "aucun maId dans le geste : le monde ne peut pas etre interroge"
+      "zitat": "0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « B08 · 3 Personen »"
     },
     {
       "id": "2026-12-13|teamleiter|glocke-lesen|plan-B08#stoerung",
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "aucun maId dans le geste : le monde ne peut pas etre interroge"
+      "zitat": "0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « Nadia Schäfer · rien à confirmer »"
     },
     {
       "id": "2026-12-13|mitarbeiter|chat-antwort-lesen|B08-anfahrt-M10#woche3",
       "tor": "chatRepository.alsGelesen",
-      "verdict": "FEHLER",
+      "verdict": "FAIL",
       "klasse": null,
-      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « ma:chat » ; aucun lecteur au banc pour l'écran « ma:chat » ; aucun lecteur au banc pour l'écran « msgs »"
+      "zitat": "relecture en échec : ma:chat (0 ligne(s) au fils de chat, aucune ne porte « 0 non lu ») ; ma:chat (0 ligne(s) au fils de chat, aucune ne porte « cloche du fil soldée ») ; msgs (0 ligne(s) au fils de chat, aucune ne porte « fil Tobias Reim répondu »)"
     },
     {
       "id": "2026-12-13|mitarbeiter|woche-bestaetigen|KW51-M10#woche3",
       "tor": "bestaetigungRepository.wocheBestaetigen",
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "la semaine 07.12-13.12.26 n'existe pas au plan"
+      "zitat": "aucune Schicht de Tobias Reim à confirmer dans la semaine 07.12-13.12.26 (1 au plan)"
     },
     {
       "id": "2026-12-13|einsatzleiter|unbest-lesen|KW51-B08#woche3",
       "tor": null,
-      "verdict": "FEHLER",
+      "verdict": "MONDE",
       "klasse": null,
-      "zitat": "le banc ne sait pas relire : aucun maId dans le geste : le monde ne peut pas etre interroge"
+      "zitat": "0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « 0 » ; 0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « 15 cellules bestätigt » ; 0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « Tobias Reim: bestätigt » ; 0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « Tobias Reim: bestätigt »"
     },
     {
       "id": "2026-12-13|einsatzleiter|kontrolle-vorbereiten|B08#woche3",
@@ -257,9 +255,9 @@
     {
       "id": "2026-12-13|qm|kontrolle-refus|B08#woche3",
       "tor": "dokumentAblage.nachfuehren",
-      "verdict": "FEHLER",
+      "verdict": "FAIL",
       "klasse": null,
-      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « plan › kontrolle-vorbereiten » ; aucun lecteur au banc pour l'écran « plan › kontrolle-vorbereiten »"
+      "zitat": "relecture en échec : plan › kontrolle-vorbereiten (0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « sans droit d'écriture ») ; plan › kontrolle-vorbereiten (0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « Version 1 »)"
     },
     {
       "id": "2026-12-13|master|verlauf-sonntag|2026-12-13#woche3",
@@ -301,11 +299,11 @@
   },
   "vergleich": {
     "PASS": 0,
-    "A": 5,
+    "A": 9,
     "B": 0,
     "C": 0,
-    "I": 15,
-    "M": 13,
+    "I": 0,
+    "M": 24,
     "OFFEN": 37
   }
 }
