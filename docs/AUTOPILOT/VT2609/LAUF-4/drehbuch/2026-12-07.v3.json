@@ -66,6 +66,26 @@
           "abw-volet-uebersicht",
           "mitarbeiter-krank",
           "wochenplan.besetzung"
+        ],
+        "schirm": "ma/antr",
+        "schritte": [
+          {
+            "geh": "ma/antr"
+          },
+          {
+            "klick": "antrag-krank"
+          },
+          {
+            "fuelle": ".modal-bg input[type='date']",
+            "wert": "2026-12-07"
+          },
+          {
+            "fuelle": ".modal-bg .row2 div:nth-child(2) input[type='date']",
+            "wert": "2026-12-07"
+          },
+          {
+            "klick": ".modal-bg .m-actions button.btn-prim"
+          }
         ]
       },
       "banc": {
@@ -122,7 +142,8 @@
           "schirm": "ma-tab:plan",
           "anker": "ma-plan-naechste",
           "ankerArt": "data-anker",
-          "wert": "VT2609-B07 Kaiserslautern 08:00-18:29"
+          "wert": "VT2609-B07 Kaiserslautern 08:00-18:29",
+          "konto": "p-vt2609-m05"
         },
         {
           "profil": "lohn",
@@ -145,6 +166,31 @@
         "familie": "rz-el-schicht",
         "anker": [
           "wochenplan.besetzung"
+        ],
+        "schirm": "plan",
+        "schritte": [
+          {
+            "geh": "plan"
+          },
+          {
+            "klick": "button.btn-addp"
+          },
+          {
+            "waehle": "select.k2-in.cell",
+            "text": "100 SI"
+          },
+          {
+            "fuelle": "k2-gemeldet-feld",
+            "wert": "Lukas Brandt"
+          },
+          {
+            "fuelle": "input.k2-in.s",
+            "wert": "08:00"
+          },
+          {
+            "fuelle": "input.k2-in.t",
+            "wert": "18:29"
+          }
         ]
       },
       "banc": {
@@ -216,6 +262,26 @@
         "familie": "rz-ma-antrag",
         "anker": [
           "ma-antrag-urlaub"
+        ],
+        "schirm": "ma/antr",
+        "schritte": [
+          {
+            "geh": "ma/antr"
+          },
+          {
+            "klick": "ma-antrag-urlaub"
+          },
+          {
+            "fuelle": ".modal-bg input[type='date']",
+            "wert": "2026-12-07"
+          },
+          {
+            "fuelle": ".modal-bg .row2 div:nth-child(2) input[type='date']",
+            "wert": "2026-12-07"
+          },
+          {
+            "klick": ".modal-bg .m-actions button.btn-prim"
+          }
         ]
       },
       "banc": {
@@ -287,6 +353,26 @@
         "familie": "rz-ma-antrag",
         "anker": [
           "ma-antrag-urlaub"
+        ],
+        "schirm": "ma/antr",
+        "schritte": [
+          {
+            "geh": "ma/antr"
+          },
+          {
+            "klick": "ma-antrag-urlaub"
+          },
+          {
+            "fuelle": ".modal-bg input[type='date']",
+            "wert": "2026-12-07"
+          },
+          {
+            "fuelle": ".modal-bg .row2 div:nth-child(2) input[type='date']",
+            "wert": "2026-12-07"
+          },
+          {
+            "klick": ".modal-bg .m-actions button.btn-prim"
+          }
         ]
       },
       "banc": {
@@ -358,6 +444,26 @@
         "familie": "rz-ma-antrag",
         "anker": [
           "ma-antrag-urlaub"
+        ],
+        "schirm": "ma/antr",
+        "schritte": [
+          {
+            "geh": "ma/antr"
+          },
+          {
+            "klick": "ma-antrag-urlaub"
+          },
+          {
+            "fuelle": ".modal-bg input[type='date']",
+            "wert": "2026-12-07"
+          },
+          {
+            "fuelle": ".modal-bg .row2 div:nth-child(2) input[type='date']",
+            "wert": "2026-12-07"
+          },
+          {
+            "klick": ".modal-bg .m-actions button.btn-prim"
+          }
         ]
       },
       "banc": {
@@ -429,6 +535,26 @@
         "familie": "rz-ma-antrag",
         "anker": [
           "ma-antrag-urlaub"
+        ],
+        "schirm": "ma/antr",
+        "schritte": [
+          {
+            "geh": "ma/antr"
+          },
+          {
+            "klick": "ma-antrag-urlaub"
+          },
+          {
+            "fuelle": ".modal-bg input[type='date']",
+            "wert": "2026-12-07"
+          },
+          {
+            "fuelle": ".modal-bg .row2 div:nth-child(2) input[type='date']",
+            "wert": "2026-12-07"
+          },
+          {
+            "klick": ".modal-bg .m-actions button.btn-prim"
+          }
         ]
       },
       "banc": {
@@ -515,6 +641,18 @@
         "familie": "rz-ma-schicht",
         "anker": [
           "bestaetigung.zeile"
+        ],
+        "schirm": "ma/plan",
+        "schritte": [
+          {
+            "geh": "ma/plan"
+          },
+          {
+            "warte": "bestaetigung.zeile"
+          },
+          {
+            "klick": "bestaetigung.ja"
+          }
         ]
       },
       "nach": [
@@ -587,6 +725,26 @@
         "familie": "rz-ma-antrag",
         "anker": [
           "ma-antrag-urlaub"
+        ],
+        "schirm": "ma/antr",
+        "schritte": [
+          {
+            "geh": "ma/antr"
+          },
+          {
+            "klick": "ma-antrag-urlaub"
+          },
+          {
+            "fuelle": ".modal-bg input[type='date']",
+            "wert": "2026-12-07"
+          },
+          {
+            "fuelle": ".modal-bg .row2 div:nth-child(2) input[type='date']",
+            "wert": "2026-12-07"
+          },
+          {
+            "klick": ".modal-bg .m-actions button.btn-prim"
+          }
         ]
       },
       "banc": {
@@ -643,7 +801,8 @@
           "schirm": "ma-tab:plan",
           "anker": "ma-plan-naechste",
           "ankerArt": "data-anker",
-          "wert": "VT2609-B01 Frankfurt 13:00-19:00"
+          "wert": "VT2609-B01 Frankfurt 13:00-19:00",
+          "konto": "p-vt2609-m03"
         },
         {
           "profil": "lohn",
@@ -666,6 +825,31 @@
         "familie": "rz-el-schicht",
         "anker": [
           "wochenplan.besetzung"
+        ],
+        "schirm": "plan",
+        "schritte": [
+          {
+            "geh": "plan"
+          },
+          {
+            "klick": "button.btn-addp"
+          },
+          {
+            "waehle": "select.k2-in.cell",
+            "text": "325 BÜP"
+          },
+          {
+            "fuelle": "k2-gemeldet-feld",
+            "wert": "Camille Perrin"
+          },
+          {
+            "fuelle": "input.k2-in.s",
+            "wert": "13:00"
+          },
+          {
+            "fuelle": "input.k2-in.t",
+            "wert": "19:00"
+          }
         ]
       },
       "banc": {
@@ -737,6 +921,26 @@
         "familie": "rz-ma-antrag",
         "anker": [
           "ma-antrag-urlaub"
+        ],
+        "schirm": "ma/antr",
+        "schritte": [
+          {
+            "geh": "ma/antr"
+          },
+          {
+            "klick": "ma-antrag-urlaub"
+          },
+          {
+            "fuelle": ".modal-bg input[type='date']",
+            "wert": "2026-12-07"
+          },
+          {
+            "fuelle": ".modal-bg .row2 div:nth-child(2) input[type='date']",
+            "wert": "2026-12-07"
+          },
+          {
+            "klick": ".modal-bg .m-actions button.btn-prim"
+          }
         ]
       },
       "banc": {
@@ -808,6 +1012,26 @@
         "familie": "rz-ma-antrag",
         "anker": [
           "ma-antrag-urlaub"
+        ],
+        "schirm": "ma/antr",
+        "schritte": [
+          {
+            "geh": "ma/antr"
+          },
+          {
+            "klick": "ma-antrag-urlaub"
+          },
+          {
+            "fuelle": ".modal-bg input[type='date']",
+            "wert": "2026-12-07"
+          },
+          {
+            "fuelle": ".modal-bg .row2 div:nth-child(2) input[type='date']",
+            "wert": "2026-12-07"
+          },
+          {
+            "klick": ".modal-bg .m-actions button.btn-prim"
+          }
         ]
       },
       "banc": {
@@ -879,6 +1103,26 @@
         "familie": "rz-ma-antrag",
         "anker": [
           "ma-antrag-urlaub"
+        ],
+        "schirm": "ma/antr",
+        "schritte": [
+          {
+            "geh": "ma/antr"
+          },
+          {
+            "klick": "ma-antrag-urlaub"
+          },
+          {
+            "fuelle": ".modal-bg input[type='date']",
+            "wert": "2026-12-07"
+          },
+          {
+            "fuelle": ".modal-bg .row2 div:nth-child(2) input[type='date']",
+            "wert": "2026-12-07"
+          },
+          {
+            "klick": ".modal-bg .m-actions button.btn-prim"
+          }
         ]
       },
       "banc": {
@@ -950,6 +1194,26 @@
         "familie": "rz-ma-antrag",
         "anker": [
           "ma-antrag-urlaub"
+        ],
+        "schirm": "ma/antr",
+        "schritte": [
+          {
+            "geh": "ma/antr"
+          },
+          {
+            "klick": "ma-antrag-urlaub"
+          },
+          {
+            "fuelle": ".modal-bg input[type='date']",
+            "wert": "2026-12-07"
+          },
+          {
+            "fuelle": ".modal-bg .row2 div:nth-child(2) input[type='date']",
+            "wert": "2026-12-07"
+          },
+          {
+            "klick": ".modal-bg .m-actions button.btn-prim"
+          }
         ]
       },
       "banc": {
@@ -1021,6 +1285,26 @@
         "familie": "rz-ma-antrag",
         "anker": [
           "ma-antrag-urlaub"
+        ],
+        "schirm": "ma/antr",
+        "schritte": [
+          {
+            "geh": "ma/antr"
+          },
+          {
+            "klick": "ma-antrag-urlaub"
+          },
+          {
+            "fuelle": ".modal-bg input[type='date']",
+            "wert": "2026-12-07"
+          },
+          {
+            "fuelle": ".modal-bg .row2 div:nth-child(2) input[type='date']",
+            "wert": "2026-12-07"
+          },
+          {
+            "klick": ".modal-bg .m-actions button.btn-prim"
+          }
         ]
       },
       "banc": {
@@ -1092,6 +1376,26 @@
         "familie": "rz-ma-antrag",
         "anker": [
           "ma-antrag-urlaub"
+        ],
+        "schirm": "ma/antr",
+        "schritte": [
+          {
+            "geh": "ma/antr"
+          },
+          {
+            "klick": "ma-antrag-urlaub"
+          },
+          {
+            "fuelle": ".modal-bg input[type='date']",
+            "wert": "2026-12-07"
+          },
+          {
+            "fuelle": ".modal-bg .row2 div:nth-child(2) input[type='date']",
+            "wert": "2026-12-07"
+          },
+          {
+            "klick": ".modal-bg .m-actions button.btn-prim"
+          }
         ]
       },
       "banc": {
@@ -1178,6 +1482,18 @@
         "familie": "rz-ma-schicht",
         "anker": [
           "bestaetigung.zeile"
+        ],
+        "schirm": "ma/plan",
+        "schritte": [
+          {
+            "geh": "ma/plan"
+          },
+          {
+            "warte": "bestaetigung.zeile"
+          },
+          {
+            "klick": "bestaetigung.ja"
+          }
         ]
       },
       "nach": [
@@ -1233,7 +1549,8 @@
           "profil": "mitarbeiter",
           "schirm": "ma-tab:heute",
           "anker": "schale-glocke",
-          "ankerArt": "data-anker"
+          "ankerArt": "data-anker",
+          "konto": "p-vt2609-m05"
         }
       ],
       "kontrollen": [
@@ -1257,6 +1574,18 @@
       "rezept": {
         "anker": [
           "fuhrpark-postfach-oeffnen"
+        ],
+        "schirm": "fzprotokoll",
+        "schritte": [
+          {
+            "geh": "fzprotokoll"
+          },
+          {
+            "warte": "fp.uebergabe"
+          },
+          {
+            "klick": "[data-anker='fp.uebergabe'] button.btn-prim.fp-einst-btn"
+          }
         ]
       }
     },
@@ -1328,6 +1657,19 @@
           "mitarbeiter-checkin",
           "ze-chip-praesenz",
           "einsatzleiter-cockpit-accueil"
+        ],
+        "schirm": "ma/antr",
+        "schritte": [
+          {
+            "geh": "ma/antr"
+          },
+          {
+            "klick": ".antr-btns .antr-checkin",
+            "nav": true
+          },
+          {
+            "klick": ".checkin-btn"
+          }
         ]
       },
       "nach": [
@@ -1400,7 +1742,8 @@
           "profil": "mitarbeiter",
           "schirm": "ma-tab:antr",
           "anker": "mitarbeiter-urlaub",
-          "ankerArt": "be"
+          "ankerArt": "be",
+          "konto": "p-vt2609-m01"
         }
       ],
       "kontrollen": [],
@@ -1417,6 +1760,24 @@
           "abw-volet-uebersicht",
           "lohn-monat-ouvrir",
           "mitarbeiter-urlaub"
+        ],
+        "schirm": "antr",
+        "schritte": [
+          {
+            "geh": "antr"
+          },
+          {
+            "warte": ".antrag-row"
+          },
+          {
+            "lies": ".antrag-row",
+            "wert": {
+              "enthaelt": "genehmigt"
+            }
+          },
+          {
+            "klick": ".antrag-row button.ok"
+          }
         ]
       },
       "nach": [
@@ -1490,7 +1851,8 @@
           "profil": "mitarbeiter",
           "schirm": "ma-tab:antr",
           "anker": "mitarbeiter-urlaub",
-          "ankerArt": "be"
+          "ankerArt": "be",
+          "konto": "p-vt2609-m02"
         }
       ],
       "kontrollen": [],
@@ -1507,6 +1869,24 @@
           "abw-volet-uebersicht",
           "lohn-monat-ouvrir",
           "mitarbeiter-urlaub"
+        ],
+        "schirm": "antr",
+        "schritte": [
+          {
+            "geh": "antr"
+          },
+          {
+            "warte": ".antrag-row"
+          },
+          {
+            "lies": ".antrag-row",
+            "wert": {
+              "enthaelt": "genehmigt"
+            }
+          },
+          {
+            "klick": ".antrag-row button.ok"
+          }
         ]
       },
       "nach": [
@@ -1533,7 +1913,7 @@
       "prosa": "Beleg nr 24 contrôlé : 500 €",
       "text": "Le Kraftstoff contrôle le Tankbeleg de l'Anfrage nr 24 (M15) : 500 €",
       "tor": "kraftstoffRepository.belegPruefen",
-      "torOrt": "src/modules/kraftstoff/repository.js:2534",
+      "torOrt": "src/modules/kraftstoff/repository.js:2510",
       "knopf": "src/modules/kraftstoff/components/LeitstandBelege.jsx:161 « ✓ Eingabe behalten »",
       "eingabe": {
         "nr": 24,
@@ -1572,7 +1952,8 @@
           "schirm": "ma-tab:antr › Kraftstoff",
           "anker": "kraftstoff.meine-anfragen",
           "ankerArt": "data-anker",
-          "zustand": "geprüft"
+          "zustand": "geprüft",
+          "konto": "p-vt2609-m15"
         },
         {
           "profil": "statistiker",
@@ -1597,6 +1978,18 @@
         "familie": "rz-ks-beleg-pruefen",
         "anker": [
           "kraftstoff.reiter-belege"
+        ],
+        "schirm": "fuel",
+        "schritte": [
+          {
+            "geh": "fuel"
+          },
+          {
+            "warte": "kraftstoff.beleg"
+          },
+          {
+            "klick": "kraftstoff.beleg-uebernehmen"
+          }
         ]
       },
       "nach": [
@@ -1669,7 +2062,8 @@
           "profil": "mitarbeiter",
           "schirm": "ma-tab:antr",
           "anker": "mitarbeiter-krank",
-          "ankerArt": "be"
+          "ankerArt": "be",
+          "konto": "p-vt2609-m04"
         }
       ],
       "kontrollen": [],
@@ -1686,6 +2080,24 @@
           "abw-volet-uebersicht",
           "lohn-monat-ouvrir",
           "mitarbeiter-krank"
+        ],
+        "schirm": "antr",
+        "schritte": [
+          {
+            "geh": "antr"
+          },
+          {
+            "warte": ".antrag-row"
+          },
+          {
+            "lies": ".antrag-row",
+            "wert": {
+              "enthaelt": "genehmigt"
+            }
+          },
+          {
+            "klick": ".antrag-row button.ok"
+          }
         ]
       },
       "nach": [
@@ -1759,7 +2171,8 @@
           "profil": "mitarbeiter",
           "schirm": "ma-tab:antr",
           "anker": "mitarbeiter-urlaub",
-          "ankerArt": "be"
+          "ankerArt": "be",
+          "konto": "p-vt2609-m06"
         }
       ],
       "kontrollen": [],
@@ -1776,6 +2189,24 @@
           "abw-volet-uebersicht",
           "lohn-monat-ouvrir",
           "mitarbeiter-urlaub"
+        ],
+        "schirm": "antr",
+        "schritte": [
+          {
+            "geh": "antr"
+          },
+          {
+            "warte": ".antrag-row"
+          },
+          {
+            "lies": ".antrag-row",
+            "wert": {
+              "enthaelt": "genehmigt"
+            }
+          },
+          {
+            "klick": ".antrag-row button.ok"
+          }
         ]
       },
       "nach": [
@@ -1849,7 +2280,8 @@
           "profil": "mitarbeiter",
           "schirm": "ma-tab:antr",
           "anker": "mitarbeiter-urlaub",
-          "ankerArt": "be"
+          "ankerArt": "be",
+          "konto": "p-vt2609-m07"
         }
       ],
       "kontrollen": [],
@@ -1866,6 +2298,24 @@
           "abw-volet-uebersicht",
           "lohn-monat-ouvrir",
           "mitarbeiter-urlaub"
+        ],
+        "schirm": "antr",
+        "schritte": [
+          {
+            "geh": "antr"
+          },
+          {
+            "warte": ".antrag-row"
+          },
+          {
+            "lies": ".antrag-row",
+            "wert": {
+              "enthaelt": "genehmigt"
+            }
+          },
+          {
+            "klick": ".antrag-row button.ok"
+          }
         ]
       },
       "nach": [
@@ -1939,7 +2389,8 @@
           "profil": "mitarbeiter",
           "schirm": "ma-tab:antr",
           "anker": "mitarbeiter-urlaub",
-          "ankerArt": "be"
+          "ankerArt": "be",
+          "konto": "p-vt2609-m08"
         }
       ],
       "kontrollen": [],
@@ -1956,6 +2407,24 @@
           "abw-volet-uebersicht",
           "lohn-monat-ouvrir",
           "mitarbeiter-urlaub"
+        ],
+        "schirm": "antr",
+        "schritte": [
+          {
+            "geh": "antr"
+          },
+          {
+            "warte": ".antrag-row"
+          },
+          {
+            "lies": ".antrag-row",
+            "wert": {
+              "enthaelt": "genehmigt"
+            }
+          },
+          {
+            "klick": ".antrag-row button.ok"
+          }
         ]
       },
       "nach": [
@@ -2029,7 +2498,8 @@
           "profil": "mitarbeiter",
           "schirm": "ma-tab:antr",
           "anker": "mitarbeiter-urlaub",
-          "ankerArt": "be"
+          "ankerArt": "be",
+          "konto": "p-vt2609-m09"
         }
       ],
       "kontrollen": [],
@@ -2046,6 +2516,24 @@
           "abw-volet-uebersicht",
           "lohn-monat-ouvrir",
           "mitarbeiter-urlaub"
+        ],
+        "schirm": "antr",
+        "schritte": [
+          {
+            "geh": "antr"
+          },
+          {
+            "warte": ".antrag-row"
+          },
+          {
+            "lies": ".antrag-row",
+            "wert": {
+              "enthaelt": "genehmigt"
+            }
+          },
+          {
+            "klick": ".antrag-row button.ok"
+          }
         ]
       },
       "nach": [
@@ -2072,7 +2560,7 @@
       "prosa": "M11 dépose le Tankbeleg de l'Anfrage nr 12 : 500 €",
       "text": "M11 dépose le Tankbeleg de l'Anfrage nr 12 : 500 €",
       "tor": "kraftstoffRepository.belegEinreichen",
-      "torOrt": "src/modules/kraftstoff/repository.js:2395",
+      "torOrt": "src/modules/kraftstoff/repository.js:2371",
       "knopf": "src/modules/kraftstoff/components/MeineAnfragen.jsx:156 « Beleg senden »",
       "eingabe": {
         "nr": 12,
@@ -2127,6 +2615,23 @@
         "familie": "rz-ma-tankbeleg",
         "anker": [
           "kraftstoff.meine-anfragen"
+        ],
+        "schirm": "ma/antr",
+        "schritte": [
+          {
+            "geh": "ma/antr"
+          },
+          {
+            "klick": "ma-antrag-kraftstoff",
+            "nav": true
+          },
+          {
+            "fuelle": "input[inputmode='decimal']",
+            "wert": "500"
+          },
+          {
+            "klick": "button.kf-beleg-send"
+          }
         ]
       },
       "nach": [
@@ -2205,6 +2710,19 @@
           "fuhrpark-ereignis-anlegen",
           "fp.fahrzeug",
           "fuhrpark-tuev-radar"
+        ],
+        "schirm": "fzereignis",
+        "schritte": [
+          {
+            "geh": "fzereignis"
+          },
+          {
+            "klick": "button.btn-ghost.sm.no-print",
+            "nav": true
+          },
+          {
+            "klick": "button.btn-prim.fp-einst-btn"
+          }
         ]
       },
       "banc": {
@@ -2275,7 +2793,8 @@
           "profil": "mitarbeiter",
           "schirm": "ma-tab:antr",
           "anker": "mitarbeiter-urlaub",
-          "ankerArt": "be"
+          "ankerArt": "be",
+          "konto": "p-vt2609-m10"
         }
       ],
       "kontrollen": [],
@@ -2292,6 +2811,24 @@
           "abw-volet-uebersicht",
           "lohn-monat-ouvrir",
           "mitarbeiter-urlaub"
+        ],
+        "schirm": "antr",
+        "schritte": [
+          {
+            "geh": "antr"
+          },
+          {
+            "warte": ".antrag-row"
+          },
+          {
+            "lies": ".antrag-row",
+            "wert": {
+              "enthaelt": "genehmigt"
+            }
+          },
+          {
+            "klick": ".antrag-row button.ok"
+          }
         ]
       },
       "nach": [
@@ -2365,7 +2902,8 @@
           "profil": "mitarbeiter",
           "schirm": "ma-tab:antr",
           "anker": "mitarbeiter-urlaub",
-          "ankerArt": "be"
+          "ankerArt": "be",
+          "konto": "p-vt2609-m11"
         }
       ],
       "kontrollen": [],
@@ -2382,6 +2920,24 @@
           "abw-volet-uebersicht",
           "lohn-monat-ouvrir",
           "mitarbeiter-urlaub"
+        ],
+        "schirm": "antr",
+        "schritte": [
+          {
+            "geh": "antr"
+          },
+          {
+            "warte": ".antrag-row"
+          },
+          {
+            "lies": ".antrag-row",
+            "wert": {
+              "enthaelt": "genehmigt"
+            }
+          },
+          {
+            "klick": ".antrag-row button.ok"
+          }
         ]
       },
       "nach": [
@@ -2455,7 +3011,8 @@
           "profil": "mitarbeiter",
           "schirm": "ma-tab:antr",
           "anker": "mitarbeiter-urlaub",
-          "ankerArt": "be"
+          "ankerArt": "be",
+          "konto": "p-vt2609-m12"
         }
       ],
       "kontrollen": [],
@@ -2472,6 +3029,24 @@
           "abw-volet-uebersicht",
           "lohn-monat-ouvrir",
           "mitarbeiter-urlaub"
+        ],
+        "schirm": "antr",
+        "schritte": [
+          {
+            "geh": "antr"
+          },
+          {
+            "warte": ".antrag-row"
+          },
+          {
+            "lies": ".antrag-row",
+            "wert": {
+              "enthaelt": "genehmigt"
+            }
+          },
+          {
+            "klick": ".antrag-row button.ok"
+          }
         ]
       },
       "nach": [
@@ -2545,7 +3120,8 @@
           "profil": "mitarbeiter",
           "schirm": "ma-tab:antr",
           "anker": "mitarbeiter-urlaub",
-          "ankerArt": "be"
+          "ankerArt": "be",
+          "konto": "p-vt2609-m13"
         }
       ],
       "kontrollen": [],
@@ -2562,6 +3138,24 @@
           "abw-volet-uebersicht",
           "lohn-monat-ouvrir",
           "mitarbeiter-urlaub"
+        ],
+        "schirm": "antr",
+        "schritte": [
+          {
+            "geh": "antr"
+          },
+          {
+            "warte": ".antrag-row"
+          },
+          {
+            "lies": ".antrag-row",
+            "wert": {
+              "enthaelt": "genehmigt"
+            }
+          },
+          {
+            "klick": ".antrag-row button.ok"
+          }
         ]
       },
       "nach": [
@@ -2655,6 +3249,18 @@
           "fp.fahrzeug",
           "fuhrpark-tuev-radar",
           "kraftstoff.reiter-anfragen"
+        ],
+        "schirm": "fzwartung",
+        "schritte": [
+          {
+            "geh": "fzwartung"
+          },
+          {
+            "warte": "fp.tuev-faellig"
+          },
+          {
+            "klick": "button.btn-prim.fp-einst-btn"
+          }
         ]
       }
     },
@@ -2718,7 +3324,8 @@
           "profil": "mitarbeiter",
           "schirm": "ma-tab:antr",
           "anker": "mitarbeiter-urlaub",
-          "ankerArt": "be"
+          "ankerArt": "be",
+          "konto": "p-vt2609-m14"
         }
       ],
       "kontrollen": [],
@@ -2735,6 +3342,24 @@
           "abw-volet-uebersicht",
           "lohn-monat-ouvrir",
           "mitarbeiter-urlaub"
+        ],
+        "schirm": "antr",
+        "schritte": [
+          {
+            "geh": "antr"
+          },
+          {
+            "warte": ".antrag-row"
+          },
+          {
+            "lies": ".antrag-row",
+            "wert": {
+              "enthaelt": "genehmigt"
+            }
+          },
+          {
+            "klick": ".antrag-row button.ok"
+          }
         ]
       },
       "nach": [
@@ -2818,6 +3443,19 @@
           "fuhrpark-kfzkosten-erfassen",
           "statistiker-vorschlag-entscheiden",
           "wirtschaft.kosten"
+        ],
+        "schirm": "fzkosten",
+        "schritte": [
+          {
+            "geh": "fzkosten"
+          },
+          {
+            "fuelle": "input.inp[type='number']",
+            "wert": "250"
+          },
+          {
+            "klick": "button.btn-prim.fp-einst-btn"
+          }
         ]
       },
       "banc": {
@@ -2912,7 +3550,7 @@
       "prosa": "Austritt M15 (07.12.) : les cascades (Fuhrpark, Unterkunft, Material, FG) ; Personalakte, medizinisch / DSGVO, Archiv, Restore, Purge",
       "text": "L'Austritt de M15 avec ses cascades n'est pas confirmé ici",
       "tor": "verwaltungRepository.mitarbeiterEntfernt",
-      "torOrt": "src/modules/verwaltung/repository.js:3093",
+      "torOrt": "src/modules/verwaltung/repository.js:3048",
       "eingabe": {
         "maId": "m15",
         "austrittAm": "2026-12-07"
@@ -2965,7 +3603,7 @@
       "prosa": "Austritt M15 (07.12.) : les cascades (Fuhrpark, Unterkunft, Material, FG) ; Personalakte, medizinisch / DSGVO, Archiv, Restore, Purge",
       "text": "La Verwaltung ouvre la partie médicale de la Personalakte de M15, séparée du reste (DSGVO)",
       "tor": "verwaltungRepository.medizinischOeffnen",
-      "torOrt": "src/modules/verwaltung/repository.js:3117",
+      "torOrt": "src/modules/verwaltung/repository.js:3072",
       "eingabe": {
         "maId": "m15",
         "grund": "Prüfung der Unterlagen"
@@ -3012,6 +3650,21 @@
         "anker": [
           "akte.schirm",
           "verlauf.liste"
+        ],
+        "schirm": "dokumente",
+        "schritte": [
+          {
+            "geh": "dokumente"
+          },
+          {
+            "lies": ".akte-zeile, .doktab-zeile",
+            "wert": {
+              "enthaelt": "DSGVO"
+            }
+          },
+          {
+            "klick": ".akte-zeile button, .doktab-zeile button"
+          }
         ]
       }
     },
@@ -3095,6 +3748,19 @@
           "wirtschaft.kosten",
           "chefin-rentab-defizit",
           "pm-rentabilitaet"
+        ],
+        "schirm": "statzuord",
+        "schritte": [
+          {
+            "geh": "statzuord"
+          },
+          {
+            "klick": ".st-actions button.btn",
+            "nav": true
+          },
+          {
+            "klick": ".st-actions button.btn.green, .st-actions button.btn.ok"
+          }
         ]
       },
       "nach": [
@@ -3210,6 +3876,19 @@
       "rezept": {
         "anker": [
           "lnb-rechnung-abgleich"
+        ],
+        "schirm": "ln",
+        "schritte": [
+          {
+            "geh": "ln"
+          },
+          {
+            "klick": ".btn-mini",
+            "nav": true
+          },
+          {
+            "klick": "button.btn-mini.green"
+          }
         ]
       }
     },
@@ -3277,6 +3956,18 @@
         "anker": [
           "lnb-rechnung-abgleich",
           "verlauf.liste"
+        ],
+        "schirm": "ln",
+        "schritte": [
+          {
+            "geh": "ln"
+          },
+          {
+            "klick": ".zuordnung-zeile .linkbtn, .rechnung-zeile .linkbtn"
+          },
+          {
+            "bestaetige": true
+          }
         ]
       }
     },
@@ -3349,8 +4040,8 @@
       },
       "erwartet": {
         "ergebnis": "refus",
-        "motif": "une pièce stornée ne porte pas un Erlös (texte du refus à relever au premier passage du banc)",
-        "motifOrt": "src/modules/ln/rechnungRepository.js:102"
+        "motif": "la pièce stornée n'est pas offerte au rattachement : la liste de choix de l'écran l'écarte (ausgangNummern) ; la porte bestaetigen, poussée directement, accepte — constat M4 n°467, montré, pas réparé (décision de Wilfrid, 12.10.2026)",
+        "motifOrt": "src/modules/ln/rechnung.js:344 (ausgangNummern écarte istStorno) ; rechnungRepository.js sans « storn »"
       },
       "lesen": [
         {
@@ -3369,12 +4060,13 @@
         "2026-12-07|lnb|rechnung-9007s-storno|RE-VT2609-9007-S#v3"
       ],
       "banc": {
-        "spielbar": true
+        "spielbar": false,
+        "motif": "la porte bestaetigen accepte une pièce stornée (mesuré : src/__tests__/lauf4/befunde-02-stornierte-rechnung-zuordnen.test.js, clause ③) : le refus n'existe qu'à l'écran, où la liste de choix l'écarte ; le banc, qui pousse la porte, ne peut pas jouer ce refus"
       },
       "ecran": {
         "spielbar": true
       },
-      "notiz": "À INSTRUIRE : aucune occurrence de « storn » dans src/modules/ln/rechnungRepository.js ; si bestaetigen n'a pas de refus pour une pièce stornée, c'est un défaut de l'app que le banc nommera.",
+      "notiz": "INSTRUIT par le banc M4 (befunde-02, vert) : bestaetigen accepte, la liste de choix refuse. Constat n°467 (BEFUNDE-M4.jsonl), classe C en miroir avec le serveur qui, lui, refuse le storno (migration 20260717360000, l.441). Voisin des constats du verrou du mois (BEFUNDE.jsonl l.89-90), joués par T14 au 16.12 : rien ne se répare en chemin.",
       "rezept": {
         "anker": [
           "statistik.wirtschaft"
@@ -3515,6 +4207,19 @@
           "unterkunft.seg-vertraege",
           "uu-r1",
           "fg.vorschlaege"
+        ],
+        "schirm": "unterkunft",
+        "schritte": [
+          {
+            "geh": "unterkunft"
+          },
+          {
+            "klick": "unterkunft.seg-vertraege",
+            "nav": true
+          },
+          {
+            "klick": ".uk-bett-zeile .linkbtn, td .linkbtn"
+          }
         ]
       }
     },
@@ -3582,6 +4287,22 @@
         "anker": [
           "unterkunft.seg-vertraege",
           "verlauf.liste"
+        ],
+        "schirm": "unterkunft",
+        "schritte": [
+          {
+            "geh": "unterkunft"
+          },
+          {
+            "klick": "unterkunft.seg-vertraege",
+            "nav": true
+          },
+          {
+            "klick": ".uk-bett-zeile .linkbtn, td .linkbtn"
+          },
+          {
+            "bestaetige": true
+          }
         ]
       }
     },
@@ -3656,6 +4377,15 @@
         "anker": [
           "fuhrpark-adac-postfach",
           "hoch474-fzfahrten"
+        ],
+        "schirm": "fzpostfach",
+        "schritte": [
+          {
+            "geh": "fzpostfach"
+          },
+          {
+            "klick": "button.btn-ghost.sm"
+          }
         ]
       }
     },
@@ -3708,7 +4438,8 @@
           "profil": "mitarbeiter",
           "schirm": "ma-tab:stunden",
           "anker": "mitarbeiter-stunden",
-          "ankerArt": "be"
+          "ankerArt": "be",
+          "konto": "p-vt2609-m03"
         }
       ],
       "kontrollen": [
@@ -3728,6 +4459,23 @@
         "familie": "rz-lohn-buero",
         "anker": [
           "buero-erfassung-tag"
+        ],
+        "schirm": "lohnauto",
+        "schritte": [
+          {
+            "geh": "lohnauto"
+          },
+          {
+            "klick": "buero-erfassung-tag",
+            "nav": true
+          },
+          {
+            "fuelle": "input[type='time']",
+            "wert": "08:00"
+          },
+          {
+            "klick": ".uk-karte button.btn-prim, .sec button.btn-prim"
+          }
         ]
       },
       "banc": {
@@ -3798,6 +4546,19 @@
         "familie": "rz-lohn-buero",
         "anker": [
           "buero-erfassung-tag"
+        ],
+        "schirm": "lohnauto",
+        "schritte": [
+          {
+            "geh": "lohnauto"
+          },
+          {
+            "klick": "buero-erfassung-tag",
+            "nav": true
+          },
+          {
+            "klick": ".uk-karte button.btn-ghost, .sec button.btn-ghost"
+          }
         ]
       },
       "nach": [
@@ -3878,6 +4639,19 @@
           "mitarbeiter-checkin",
           "ze-chip-praesenz",
           "einsatzleiter-cockpit-accueil"
+        ],
+        "schirm": "ma/antr",
+        "schritte": [
+          {
+            "geh": "ma/antr"
+          },
+          {
+            "klick": ".antr-btns .antr-checkin",
+            "nav": true
+          },
+          {
+            "klick": ".checkin-btn"
+          }
         ]
       },
       "nach": [
@@ -4061,6 +4835,19 @@
       "rezept": {
         "anker": [
           "chefin-rentab-defizit"
+        ],
+        "schirm": "entscheidungen",
+        "schritte": [
+          {
+            "geh": "entscheidungen"
+          },
+          {
+            "klick": ".sec button.btn-ghost.sm",
+            "nav": true
+          },
+          {
+            "klick": "button.btn-prim.uk-btn"
+          }
         ]
       }
     },
@@ -4128,6 +4915,19 @@
         "anker": [
           "wirtschaft.kosten",
           "chefin-rentab-defizit"
+        ],
+        "schirm": "defizit",
+        "schritte": [
+          {
+            "geh": "defizit"
+          },
+          {
+            "klick": ".sec button.btn-ghost.sm.no-print",
+            "nav": true
+          },
+          {
+            "klick": ".fgrid button.btn-prim, .sec button.btn-prim"
+          }
         ]
       }
     },
@@ -4186,6 +4986,18 @@
       "rezept": {
         "anker": [
           "wirtschaft.kosten"
+        ],
+        "schirm": "defizit",
+        "schritte": [
+          {
+            "geh": "defizit"
+          },
+          {
+            "klick": ".sec button.btn-ghost.sm.no-print"
+          },
+          {
+            "bestaetige": true
+          }
         ]
       }
     },
@@ -4244,6 +5056,15 @@
       "rezept": {
         "anker": [
           "statistiker-kostenmodell-aendern"
+        ],
+        "schirm": "statkosten",
+        "schritte": [
+          {
+            "geh": "statkosten"
+          },
+          {
+            "klick": ".sec button.btn-prim, .sec button.btn"
+          }
         ]
       }
     },
@@ -4309,6 +5130,15 @@
         "anker": [
           "statistiker-kostenmodell-standard",
           "wirtschaft.kosten"
+        ],
+        "schirm": "statkosten",
+        "schritte": [
+          {
+            "geh": "statkosten"
+          },
+          {
+            "klick": ".sec button.btn-ghost.sm"
+          }
         ]
       }
     },
@@ -5365,6 +6195,19 @@
         "familie": "rz-ma-rueckgabe",
         "anker": [
           "material.journal.liste"
+        ],
+        "schirm": "ma/material",
+        "schritte": [
+          {
+            "geh": "ma/material"
+          },
+          {
+            "klick": "ma-material-scan",
+            "nav": true
+          },
+          {
+            "klick": ".ma-mat-karte button.btn-prim, .modal-bg .m-actions button.btn-prim"
+          }
         ]
       },
       "banc": {
@@ -5437,7 +6280,8 @@
           "profil": "mitarbeiter",
           "schirm": "ma-tab:heute",
           "anker": "schale-glocke",
-          "ankerArt": "data-anker"
+          "ankerArt": "data-anker",
+          "konto": "p-vt2609-m03"
         }
       ],
       "kontrollen": [
@@ -5454,6 +6298,18 @@
         "familie": "rz-mat-rueckgabe-annehmen",
         "anker": [
           "mat.inventar"
+        ],
+        "schirm": "material",
+        "schritte": [
+          {
+            "geh": "material"
+          },
+          {
+            "warte": "material.journal.liste"
+          },
+          {
+            "klick": ".mv-journal .bst-ok, .mv-journal button"
+          }
         ]
       },
       "nach": [
@@ -5535,7 +6391,7 @@
       "ecran": {
         "spielbar": true
       },
-      "notiz": "Écriture HORS Gate Sweep : mutiereAnwesen (src/legacy/App.jsx:2113) écrit state:anwesen sans porte (relevé S1) ; zeitbefund/adapter.js:183-186 lit l'état de trajet comme un statut de présence."
+      "notiz": "Écriture HORS Gate Sweep : mutiereAnwesen (src/legacy/App.jsx:2105) écrit state:anwesen sans porte (relevé S1) ; zeitbefund/adapter.js:183-186 lit l'état de trajet comme un statut de présence."
     },
     {
       "id": "2026-12-07|einsatzleiter|durchfuehrung|M05#v3",
@@ -5593,7 +6449,8 @@
           "profil": "mitarbeiter",
           "schirm": "ma-tab:heute",
           "anker": "schale-glocke",
-          "ankerArt": "data-anker"
+          "ankerArt": "data-anker",
+          "konto": "p-vt2609-m05"
         }
       ],
       "kontrollen": [
@@ -5611,6 +6468,18 @@
         "familie": "rz-el-durchfuehrung",
         "anker": [
           "df.zeile"
+        ],
+        "schirm": "durchfuehrung",
+        "schritte": [
+          {
+            "geh": "durchfuehrung"
+          },
+          {
+            "warte": "df.zeile"
+          },
+          {
+            "klick": "df.durchgefuehrt"
+          }
         ]
       },
       "nach": [
@@ -5694,6 +6563,18 @@
         "anker": [
           "fuhrpark-postfach-oeffnen",
           "hoch474-fzfahrten"
+        ],
+        "schirm": "fzprotokoll",
+        "schritte": [
+          {
+            "geh": "fzprotokoll"
+          },
+          {
+            "warte": "fp.uebergabe"
+          },
+          {
+            "klick": "[data-anker='fp.uebergabe'] button.btn-prim.fp-einst-btn"
+          }
         ]
       }
     },
@@ -5766,7 +6647,7 @@
       "ecran": {
         "spielbar": true
       },
-      "notiz": "Écriture HORS Gate Sweep : mutiereAnwesen (src/legacy/App.jsx:2113) écrit state:anwesen sans porte (relevé S1) ; zeitbefund/adapter.js:183-186 lit l'état de trajet comme un statut de présence."
+      "notiz": "Écriture HORS Gate Sweep : mutiereAnwesen (src/legacy/App.jsx:2105) écrit state:anwesen sans porte (relevé S1) ; zeitbefund/adapter.js:183-186 lit l'état de trajet comme un statut de présence."
     },
     {
       "id": "2026-12-07|einsatzleiter|durchfuehrung|M03#v3",
@@ -5824,7 +6705,8 @@
           "profil": "mitarbeiter",
           "schirm": "ma-tab:heute",
           "anker": "schale-glocke",
-          "ankerArt": "data-anker"
+          "ankerArt": "data-anker",
+          "konto": "p-vt2609-m03"
         }
       ],
       "kontrollen": [
@@ -5842,6 +6724,18 @@
         "familie": "rz-el-durchfuehrung",
         "anker": [
           "df.zeile"
+        ],
+        "schirm": "durchfuehrung",
+        "schritte": [
+          {
+            "geh": "durchfuehrung"
+          },
+          {
+            "warte": "df.zeile"
+          },
+          {
+            "klick": "df.durchgefuehrt"
+          }
         ]
       },
       "nach": [
