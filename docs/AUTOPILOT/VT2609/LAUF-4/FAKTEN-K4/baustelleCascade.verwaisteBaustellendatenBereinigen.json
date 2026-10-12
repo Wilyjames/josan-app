@@ -17,11 +17,12 @@
       "akteursAutorises": ["master", "gf"],
       "falsch": "einsatzleiter",
       "motif": "Nur die Administration darf Baustellendaten vollständig löschen.",
-      "quelle": "src/lib/baustelleCascade.js:96-104 (darfKaskade, istAdmin : master ou chefin/gf)"
+      "quelle": "src/lib/baustelleCascade.js:96-104 (darfKaskade, istAdmin : master ou chefin/gf)",
+      "constat": "Ce `recht` décrit ce que darfKaskade PEUT refuser si `drole` lui est transmis. L'appelant réel (DiagnoseView.jsx:902) ne le transmet jamais : voir ohne.WRONG ACTOR, qui nomme l'écart entre ce que la fonction permettrait de tester et ce qui se joue réellement à l'écran."
     },
     "doppel": {
-      "ergebnis": "partiel",
-      "zaehlt": "Aucun verrou dédié comme Q2 de la démo globale. Deux appels vraiment simultanés (avant la fin du premier) liraient le même état réel, calculeraient la MÊME liste de noms orphelins et rejoueraient la MÊME cascade deux fois : redondant (chaque branche écrase plutôt qu'additionne, et les avis portent un id déterministe qui remplace plutôt que double, l.1284-1286), mais pas corrompu. Un second appel APRÈS la fin du premier retrouve typiquement `kandidaten` vide (les noms viennent d'être purgés partout) et rend tôt { namen:[], kaesten:0, bereiche:0, dateien:0 } (l.1825) — une idempotence de FAIT, pas un verrou écrit."
+      "ergebnis": "defaut",
+      "zaehlt": "Aucun verrou dédié comme Q2 de la démo globale : aucune garde ne refuse ni ne fusionne un second appel avant la fin du premier. Deux appels vraiment simultanés liraient le même état réel, calculeraient la MÊME liste de noms orphelins et rejoueraient la MÊME cascade deux fois — redondant (chaque branche écrase plutôt qu'additionne, et les avis portent un id déterministe qui remplace plutôt que double, l.1284-1286), donc PAS corrompu, mais ce n'est pas « une seule écriture » que l'essai DOUBLE CLICK attend ailleurs dans le catalogue : c'est deux cascades jouées pour un seul clic voulu. Un second appel APRÈS la fin du premier retrouve `kandidaten` vide et rend tôt { namen:[], kaesten:0, bereiche:0, dateien:0 } (l.1825) — une idempotence de FAIT dans ce seul cas, pas un verrou écrit ni une protection contre la vraie simultanéité."
     },
     "idempotenz": {
       "verhalten": "Rejouer le geste juste après un premier passage réussi ne trouve plus de candidat (ils ont déjà été retirés de tous les magasins scannés) : la porte rend { namen:[], kaesten:0, bereiche:0, dateien:0 } sans écrire de seconde ligne de journal ni de second backup.",
@@ -38,7 +39,7 @@
     },
     "hin": {
       "tor": null,
-      "begruendung": "AUCUNE porte n'annule cette cascade. Le seul retour possible est la restauration du backup complet pris juste avant (AUTO_RESET_BACKUP_KEY, l.1827-1828) — un mécanisme de secours géré ailleurs (écran Diagnose › DATENSICHERUNG), pas un Rückweg dédié à CE geste. Ceci CONTREDIT seiten-abdeckung.json (entrée master-baustellen-waisen, « rueckweg: erwartet ») : la source ne porte aucune porte symétrique."
+      "begruendung": "AUCUNE porte n'annule cette cascade. Le seul retour possible est la restauration du backup complet pris juste avant (AUTO_RESET_BACKUP_KEY, l.1827-1828) — un mécanisme de secours géré ailleurs (écran Diagnose › DATENSICHERUNG), pas un Rückweg dédié à CE geste. Voir ohne.RÜCKWEG."
     },
     "ohne": {
       "CLOSED MONTH": {
@@ -48,6 +49,16 @@
       "MISSING REASON": {
         "essai": "`verwaisteBaustellendatenBereinigen` ne prend pas de `grund` en argument ; `baustelleSidecarsLoeschen` en reçoit un, mais avec une valeur FIXE posée par l'appelant (\"Verwaiste Baustellendaten manuell bereinigt\", l.1831) : aucun champ de motif saisi par l'humain ne peut donc être vide ici, il n'existe pas.",
         "ergebnis": "ok"
+      },
+      "WRONG ACTOR": {
+        "essai": "darfKaskade(drole) (l.96-104) REFUSE un drole déclaré qui n'est ni master ni chefin/gf (istAdmin, src/lib/roles.js:832-833). Mais l'appelant réel, DiagnoseView.jsx:902, appelle `verwaisteBaustellendatenBereinigen(props.data?.weeks || [], { wer })` SANS jamais passer `drole` : darfKaskade(undefined) rend alors { ok:true, geprueft:false, grund:\"rolle_nicht_erklaert\" } (l.97-98) — AUCUN refus, quel que soit qui appelle. La garde existe dans le code mais est désarmée par l'appelant d'aujourd'hui.",
+        "ergebnis": "defaut",
+        "constat": "Essayé avec einsatzleiter (profil sans droit admin) par le CHEMIN RÉEL de l'écran (sans drole) : AUCUN refus — la fonction rend son résultat normal. Essayé en passant drole explicitement : refus correct (motif KASKADE_SPERRWORT, l.104). Le défaut est donc dans l'intégration (l'appelant ne déclare pas son rôle), pas dans darfKaskade elle-même, qui NOMME ce cas en clair (l.93-98, l.528 : « un role non declare passe comme avant, et l'audit le dit »). Protection de FAIT aujourd'hui : le routage d'écran (ansicht « diagnose » exclusive au master, src/lib/roles.js DISPO_ALLOW) — pas la porte."
+      },
+      "RÜCKWEG": {
+        "essai": "seiten-abdeckung.json (entrée master-baustellen-waisen) porte « rueckweg: erwartet ». La source ne porte aucune porte symétrique à verwaisteBaustellendatenBereinigen ni à baustelleSidecarsLoeschen : le seul retour est la restauration du backup complet (AUTO_RESET_BACKUP_KEY), un mécanisme général de secours, pas un geste inverse dédié qui relirait et rejouerait l'état d'avant pour CE nom de Baustelle seul.",
+        "ergebnis": "defaut",
+        "constat": "Pas de `tor` à essayer : aucune fonction du fichier ne recrée les sidecars d'un nom purgé. Restaurer le backup entier revient en arrière sur TOUT ce que le backup portait (pas seulement ce nom), ce qui n'est pas le même acte qu'un Rückweg d'écran ordinaire de ce catalogue."
       }
     },
     "glocke": [
@@ -59,7 +70,7 @@
         "quelle": "src/lib/baustelleCascade.js:508-518, 1288-1298"
       }
     ],
-    "zweifel": "LE FAIT LE PLUS IMPORTANT DE CETTE PORTE : son appelant réel, DiagnoseView.jsx:902, appelle `verwaisteBaustellendatenBereinigen(props.data?.weeks || [], { wer })` et NE PASSE JAMAIS `drole`. Or `darfKaskade(drole)` (l.96-98) rend `{ok:true, geprueft:false, grund:\"rolle_nicht_erklaert\"}` quand `drole` est null/undefined/vide — LA GARDE DE DROIT EST DONC DÉSARMÉE PAR L'APPELANT RÉEL D'AUJOURD'HUI, pas par la porte elle-même : n'importe quel code qui atteindrait cette fonction sans déclarer son rôle passerait, quel que soit le profil qui clique. Ce n'est PAS un défaut caché : le code le nomme lui-même (« Un role non declare passe comme avant, et l'audit le dit », l.528, et le commentaire l.93-95 de darfKaskade), et `kaskadeVerweigern`/le journal enregistreraient `drole:null` en clair si un refus avait eu lieu. Dans les faits d'AUJOURD'HUI, c'est le ROUTAGE D'ÉCRAN qui protège : la vue « diagnose » est EXCLUSIVE au master dans ROLLEN.DISPO_ALLOW (src/lib/roles.js), donc seul master atteint ce bouton en pratique — mais la porte elle-même, appelée autrement (banc, autre écran, API), ne refuserait NI un `einsatzleiter` NI quiconque, faute de `drole` transmis. Donc : WRONG ACTOR n'est PAS « gruen » pour cette porte au sens où le Gate Sweep l'entend (un refus mesurable à CETTE porte) ; il l'est seulement par la garde d'écran, ailleurs. — Second écart : seiten-abdeckung.json dit « notification: erwartet » et « rueckweg: erwartet » ; la source dit l'avis conditionnel (ci-dessus) et aucun Rückweg (ci-dessus). — Cette porte est absente des 661 tore de src/diagnose/gate-sweep.json.",
+    "zweifel": "Les deux défauts (WRONG ACTOR, RÜCKWEG) sont nommés et sourcés dans `ohne`, pas tranchés ici : ce fichier fournit les faits, la fonte choisit le mot. Rappel du plus important des deux : la garde de droit existe dans le CODE (darfKaskade) mais est désarmée par l'APPELANT réel d'aujourd'hui (DiagnoseView.jsx:902, qui ne transmet jamais `drole`) — ce n'est pas un défaut caché, le code le nomme lui-même (l.93-98, l.528). Protection de fait : le routage d'écran (diagnose = master exclusif), pas la porte. — Troisième écart, mineur : seiten-abdeckung.json dit « notification: erwartet » ; la source dit l'avis CONDITIONNEL (glocke ci-dessus, selon matériel non rentré) — pas un défaut, juste une attente de l'audit plus large que la réalité. — Cette porte est absente des 661 tore de src/diagnose/gate-sweep.json : aucun verdict gruen/ohne n'existe encore côté Gate Sweep pour elle.",
     "wache": "planung"
   }
 }
