@@ -30,8 +30,9 @@ import { tmpdir } from "node:os";
 import { spawnSync } from "node:child_process";
 import process from "node:process";
 import {
-  alsZahl, wertGleich, pfadLesen, liesJsonl, vergleicheGeste, vergleicheTag, vergleichLaufen, KLASSEN, OFFEN,
+  alsZahl, wertGleich, pfadLesen, zitatLesen, liesJsonl, vergleicheGeste, vergleicheTag, vergleichLaufen, KLASSEN, OFFEN,
 } from "../../../scripts/v10/lauf4/vergleich.mjs";
+import { ergebnisLesen, motifPasst } from "../../../scripts/v10/lauf4/banc/ergebnis.mjs";
 import { liesDrehbuch, RACINE } from "../../../scripts/v10/lauf4/geste-schema.mjs";
 
 const TMP = mkdtempSync(join(tmpdir(), "lauf4-vergleich-"));
@@ -202,6 +203,188 @@ describe("LAUF 4 · comparateur · les valeurs (alsZahl, wertGleich)", () => {
 // ------------------------------------------------------------
 //  ② Le chemin d'oracle
 // ------------------------------------------------------------
+// ------------------------------------------------------------
+//  LA CITATION D'ORACLE : SON DOCUMENT, PUIS SON CHEMIN (12.10.2026)
+// ------------------------------------------------------------
+//  Le rouge que ce banc n'avait pas : le comparateur passait la citation
+//  ENTIÈRE (« orakel.json#lohnJeMonat.2026-11 ») à `pfadLesen`, qui découpe
+//  sur [./] et cherchait donc `orakel.orakel`. Trente-deux lignes du Drehbuch
+//  accusaient l'oracle d'un manque dont il n'était pas coupable. K3 l'a vu en
+//  relisant les 28 VERGLEICH ligne à ligne ; la mesure est refaite ici, et le
+//  banc la garde pour que la faute ne revienne pas.
+// ------------------------------------------------------------
+//  LE MOTIF D'UN REFUS : SA RAISON, ET LES TROUS DE SA CITATION
+// ------------------------------------------------------------
+//  Deux fautes du 12.10, trouvées en instruisant les 644 « refus attendu pour
+//  X, obtenu Y » des 28 jours. Elles ne sont pas de l'app : elles sont du
+//  lecteur d'issue, le mien.
+describe("LAUF 4 · le motif d'un refus", () => {
+  it("① un refus porte son libellé ET la raison que la maison y met", () => {
+    // `nichtkonformitaeten.js:896` et `dokument/ablage.js:1986` enveloppent le
+    // refus de la garde : le libellé devient générique, la raison précise
+    // voyage sous `grund`. Mon lecteur ne prenait que le libellé.
+    const r = ergebnisLesen({ refus: { code: "keine_berechtigung",
+      text: "Keine Berechtigung für diesen Schritt.",
+      grund: "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Nichtkonformität abschließen“ nicht schreiben" } }, null);
+    expect(r.ergebnis).toBe("refus");
+    expect(r.motif).toMatch(/Keine Berechtigung für diesen Schritt\./);
+    expect(r.motif).toMatch(/Rolle „Statistiker“ darf im Bereich/);
+    // Un geste qui cite l'UNE ou l'AUTRE formulation se reconnaît.
+    expect(motifPasst("Keine Berechtigung für diesen Schritt.", r.motif)).toBe(true);
+    expect(motifPasst("Rolle „Statistiker“ darf im Bereich „Nichtkonformität abschließen“ nicht schreiben", r.motif)).toBe(true);
+  });
+
+  it("② un refus sans raison garde exactement son libellé, sans séparateur en trop", () => {
+    const r = ergebnisLesen({ refus: { code: "ohne_titel", text: "Ohne Titel" } }, null);
+    expect(r.motif).toBe("Ohne Titel · ohne_titel");
+    expect(ergebnisLesen({ refus: "Nur die Chefin" }, null).motif).toBe("Nur die Chefin");
+  });
+
+  it("③ un gabarit dans la citation est un TROU, et le reste est pris au mot", () => {
+    expect(motifPasst("Büro-Monat {monat} ist bereits geschlossen.",
+      "Büro-Monat 2026-10 ist bereits geschlossen.")).toBe(true);
+    // Le trou ne dispense de rien d'autre : « bereits » manque, donc non.
+    expect(motifPasst("Büro-Monat {monat} ist bereits geschlossen.",
+      "Büro-Monat 2026-10 ist geschlossen.")).toBe(false);
+  });
+
+  it("④ sans gabarit, la règle d'avant ne bouge pas", () => {
+    expect(motifPasst("Grund ist Pflicht", "Ablehnungsgrund ist Pflicht")).toBe(true);
+    expect(motifPasst("Keine Berechtigung: Rolle „X“", "Rolle fehlt")).toBe(false);
+    expect(motifPasst("/Keine Berechtigung/", "Keine Berechtigung für diesen Schritt.")).toBe(true);
+    expect(motifPasst(null, "n'importe quoi")).toBe(true);
+  });
+});
+
+// ------------------------------------------------------------
+//  UNE VALEUR QUE LE BANC N'AVAIT RIEN À CHIFFRER N'EST PAS UN ÉCART
+// ------------------------------------------------------------
+//  Le second rouge que ce banc n'avait pas, et le plus lourd : mes deux
+//  outils se contredisaient. Le joueur écrit `fuerEcran: true` et laisse le
+//  geste PASS ; le comparateur lisait `wert: null` et prononçait une classe A.
+//  1 307 lignes des 28 jours accusaient une divergence là où aucune valeur
+//  n'avait été lue. La classe de ce qui attend un témoin est OFFEN.
+describe("LAUF 4 · comparateur · une valeur à relire à l'écran", () => {
+  const geste = { id: "g1", tag: "2026-11-26", erwartet: { ergebnis: "ok",
+    werte: [{ was: "Schicht M01", wert: "13:00-19:00 · 100 SI" }] } };
+
+  it("① marquée `fuerEcran`, elle laisse le geste OUVERT et nomme ce qui manque", () => {
+    const banc = { verdict: "PASS", ergebnis: { erhalten: "ok" },
+      werte: [{ was: "Schicht M01", wert: null, fuerEcran: true, ok: true }] };
+    const z = vergleicheGeste(geste, banc, undefined, null);
+    expect(z.klasse).toBe(null);
+    expect(z.stand).toBe(OFFEN);
+    expect(z.fehlt).toBe("ecran");
+    expect(z.motif).toMatch(/rien à chiffrer pour « Schicht M01 »/);
+  });
+
+  it("② NON marquée et absente, elle reste une classe A : le banc devait la lire", () => {
+    const banc = { verdict: "PASS", ergebnis: { erhalten: "ok" }, werte: [] };
+    expect(vergleicheGeste(geste, banc, undefined, null).klasse).toBe("A");
+  });
+
+  it("③ lue et DIFFÉRENTE, elle reste une classe A : c'est le vrai écart", () => {
+    const banc = { verdict: "PASS", ergebnis: { erhalten: "ok" },
+      werte: [{ was: "Schicht M01", wert: "06:00-12:00 · 100 SI", ok: false }] };
+    const z = vergleicheGeste(geste, banc, undefined, null);
+    expect(z.klasse).toBe("A");
+    expect(z.motif).toMatch(/oracle .*, banc /);
+  });
+
+  it("④ `fuerEcran` sur un geste que le banc ne juge PAS vert ne masque rien", () => {
+    const banc = { verdict: "FAIL", motif: "contrôle(s) en échec : AUDIT (aucune entrée au journal)",
+      ergebnis: { erhalten: "ok" },
+      werte: [{ was: "Schicht M01", wert: null, fuerEcran: true, ok: true }] };
+    const z = vergleicheGeste(geste, banc, undefined, null);
+    expect(z.klasse).toBe("A");
+    expect(z.motif).toMatch(/le banc juge le geste FAIL/);
+  });
+});
+
+describe("LAUF 4 · comparateur · la citation d'oracle", () => {
+  it("① le document se sépare du chemin, et seul le chemin se lit dans l'oracle", () => {
+    expect(zitatLesen("orakel.json#lohnJeMonat.2026-11"))
+      .toEqual({ dokument: "orakel.json", pfad: "lohnJeMonat.2026-11", imOrakel: true });
+    // Une citation sans document est un chemin nu : elle vise l'oracle.
+    expect(zitatLesen("lohnTotal")).toEqual({ dokument: null, pfad: "lohnTotal", imOrakel: true });
+  });
+
+  it("② une citation vers un AUTRE document ne se cherche pas dans l'oracle", () => {
+    // Sur les 65 citations du Drehbuch, une nomme le Gate Sweep : couper
+    // aveuglément avant le « # » ferait lire « summe.rot » DANS l'oracle, et
+    // l'accuserait d'un manque une seconde fois.
+    const z = zitatLesen("src/diagnose/gate-sweep.json#summe.rot");
+    expect(z.dokument).toBe("src/diagnose/gate-sweep.json");
+    expect(z.pfad).toBe("summe.rot");
+    expect(z.imOrakel).toBe(false);
+  });
+
+  it("③ une citation vide ne vise rien, et ne se lit pas", () => {
+    expect(zitatLesen("")).toEqual({ dokument: null, pfad: null, imOrakel: false });
+    expect(zitatLesen(undefined).imOrakel).toBe(false);
+    expect(zitatLesen("orakel.json#").pfad).toBe(null);
+  });
+
+  it("④ MESURE : le chemin entier ne se lit pas, le chemin seul se lit", () => {
+    const o = { lohnJeMonat: { "2026-11": 43605.48 } };
+    expect(pfadLesen(o, "orakel.json#lohnJeMonat.2026-11").gefunden).toBe(false);
+    expect(pfadLesen(o, zitatLesen("orakel.json#lohnJeMonat.2026-11").pfad))
+      .toEqual({ gefunden: true, wert: 43605.48 });
+  });
+});
+
+// ------------------------------------------------------------
+//  UN ORACLE CITÉ MAIS INTROUVABLE NE SE REPLIE PAS EN SILENCE (13.10.2026)
+// ------------------------------------------------------------
+//  Objection de la coordination, et elle est juste à poser : `orakelWerte`
+//  calcule `e.soll = e.orakelGefunden ? e.orakelWert : e.wert`, donc une
+//  citation d'oracle qui ne trouve pas son chemin retomberait sur la valeur
+//  ÉCRITE À LA MAIN dans le geste. Un repli muet fabrique des PASS qui ne
+//  prouvent rien : le geste serait vert contre sa propre attente, et l'oracle
+//  n'aurait rien dit. Ces témoins mesurent que le repli N'A PAS LIEU, parce
+//  que le jugement refuse d'abord, avec son motif, et qu'il nomme le chemin
+//  comme le document.
+describe("LAUF 4 · comparateur · l'oracle cité et introuvable", () => {
+  const geste = (zitat) => ({ id: "g1", tag: "2026-11-26", erwartet: { ergebnis: "ok",
+    werte: [{ was: "Lohn M01", wert: "1 000,00 €", orakel: zitat }] } });
+  const bancDaccord = { verdict: "PASS", ergebnis: { erhalten: "ok" },
+    werte: [{ was: "Lohn M01", wert: "1 000,00 €", ok: true }] };
+  const orakel = { lohnJeMonat: { "2026-11": 43605.48 } };
+
+  it("① le chemin cité manque : classe A motivée, et JAMAIS un vert", () => {
+    const z = vergleicheGeste(geste("orakel.json#lohnJeMonat.2026-12"), bancDaccord, undefined, orakel);
+    expect(z.klasse).toBe("A");
+    expect(z.stand).not.toBe("PASS");
+    // Le motif nomme le chemin cherché ET la citation entière, pour qu'on
+    // sache si c'est le chemin ou le document qui est en faute.
+    expect(z.motif).toMatch(/l'oracle ne porte pas le chemin « lohnJeMonat\.2026-12 »/);
+    expect(z.motif).toMatch(/orakel\.json#lohnJeMonat\.2026-12/);
+  });
+
+  it("② le chemin cité existe : c'est l'oracle qui fait le soll, pas la valeur écrite", () => {
+    // La valeur écrite à la main (1 000,00 €) est FAUSSE contre l'oracle
+    // (43 605,48) : le geste doit rougir sur le chiffre de l'oracle, ce qui
+    // prouve que le soll vient bien de lui.
+    const z = vergleicheGeste(geste("orakel.json#lohnJeMonat.2026-11"), bancDaccord, undefined, orakel);
+    expect(z.klasse).toBe("A");
+    expect(z.motif).toMatch(/43605\.48/);
+  });
+
+  it("③ une citation vers un AUTRE document laisse la valeur écrite faire le soll", () => {
+    // Et c'est juste : le Gate Sweep n'est pas l'oracle, le comparateur ne
+    // prétend pas l'avoir lu. Le document est écrit dans la preuve pour qu'un
+    // relecteur voie d'où vient le soll.
+    const z = vergleicheGeste(geste("src/diagnose/gate-sweep.json#summe.rot"), bancDaccord, undefined, orakel);
+    expect(z.klasse).toBe(null);
+    const w = z.orakel.werte[0];
+    expect(w.orakelDokument).toBe("src/diagnose/gate-sweep.json");
+    expect(w.orakelGefunden).toBeUndefined();
+    // Le soll reste la valeur écrite, et la preuve dit de quel document elle
+    // vient : le repli est NOMMÉ, il n'est pas muet.
+    expect(w.soll).toBe("1 000,00 €");
+  });
+});
+
 describe("LAUF 4 · comparateur · pfadLesen", () => {
   const o = { vorschuss: { m01: 300, leer: null }, liste: [{ betrag: 12.5 }, { betrag: 7 }] };
 

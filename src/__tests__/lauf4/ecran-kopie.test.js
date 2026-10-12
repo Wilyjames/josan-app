@@ -12,6 +12,7 @@
 //    ⑥ le téléchargement du paquet du staging (cloud) : entrée vérifiée, fichiers suivis de proche en proche.
 // ============================================================
 import { describe, it, expect } from "vitest";
+import { createHash } from "node:crypto";
 import { mkdtempSync, mkdirSync, writeFileSync, rmSync, readFileSync, existsSync } from "node:fs";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
@@ -19,7 +20,7 @@ import http from "node:http";
 import { Buffer } from "node:buffer";
 import {
   eintrittAusIndex, headersParsen, headersFuer, hostErlaubt, pfadAufloesen, manifestBauen, manifestPruefen, servieren, einfrieren,
-  paketHolen, verweiseFinden, MANIFEST,
+  paketHolen, verweiseFinden, MANIFEST, serviertePruefen,
 } from "../../../scripts/v10/lauf4/ecran/kopie.mjs";
 
 const INDEX = '<!doctype html><html><head><script type="module" crossorigin src="/assets/index-B5qs7fIN.js"></script><link rel="stylesheet" href="/assets/index-Ab.css"></head><body><div id="root"></div></body></html>';
@@ -150,5 +151,40 @@ describe("LAUF 4 · K9 · la copie figée", () => {
       expect(new Set(gefragt).size).toBe(gefragt.length);           // chaque fichier une fois
       expect(verweiseFinden('url(../fonts/x.woff2)', "/assets/a.css")).toEqual(["/fonts/x.woff2"]);
     } finally { rmSync(quelle, { recursive: true, force: true }); rmSync(ziel, { recursive: true, force: true }); }
+  });
+
+  it("⑦ ce qui est SERVI est confronté au manifeste, avant toute mesure", async () => {
+    // `manifestPruefen` vérifie la copie SUR LE DISQUE, et ne dit rien de ce
+    // qu'un serveur répond. Un Vite oublié sur le port, une copie d'avant ou
+    // un serveur lancé depuis un autre arbre répondraient tout aussi bien, et
+    // on signerait un vert sur l'app de quelqu'un d'autre. La fenêtre Plugin
+    // l'a payé le 13.10 sur son terrain : 1 477 670 octets servis contre
+    // 1 628 911 attendus, quatre marqueurs à zéro occurrence.
+    const corps = Buffer.from("le vrai morceau d'entree");
+    const sha = createHash("sha256").update(corps).digest("hex");
+    const manifest = { eintritt: "index-abc.js", dateien: { "assets/index-abc.js": sha } };
+    const basis = "http://lauf4.staging.localhost:4609";
+    const gefragt = [];
+    const holen = (body, status = 200) => async (url) => { gefragt.push(url); return { status, headers: {}, body }; };
+
+    const bon = await serviertePruefen({ basis, manifest, holen: holen(corps) });
+    expect(bon.ok).toBe(true);
+    expect(bon.erhalten).toBe(sha);
+    expect(gefragt).toEqual([`${basis}/assets/index-abc.js`]);     // le MORCEAU D'ENTRÉE, pas l'index
+
+    // un autre arbre répond : on refuse, et on dit les deux empreintes
+    const faux = await serviertePruefen({ basis, manifest, holen: holen(Buffer.from("un autre arbre")) });
+    expect(faux.ok).toBe(false);
+    expect(faux.grund).toContain("CE QUI EST SERVI N'EST PAS LA COPIE FIGÉE");
+    expect(faux.grund).toContain(sha.slice(0, 16));
+    expect(faux.erhalten).not.toBe(sha);
+
+    // rien ne répond, ou pas 200 : refus nommé aussi
+    expect((await serviertePruefen({ basis, manifest, holen: holen(Buffer.alloc(0), 404) })).grund).toMatch(/répond 404/);
+    expect((await serviertePruefen({ basis, manifest, holen: async () => { throw new Error("ECONNREFUSED"); } })).grund).toMatch(/ne se charge pas.*ECONNREFUSED/s);
+
+    // un manifeste qui ne nomme pas son entrée, ou sans son sha : on le DIT
+    expect((await serviertePruefen({ basis, manifest: {} })).grund).toMatch(/ne nomme pas son morceau d'entrée/);
+    expect((await serviertePruefen({ basis, manifest: { eintritt: "x.js" } })).grund).toMatch(/ne porte pas le sha256/);
   });
 });

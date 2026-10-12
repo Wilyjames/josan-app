@@ -46,10 +46,21 @@ export const MESSTAGE = Object.freeze([...fensterTage(), ...WINTERTAGE]);
  * teste avant « lecteur », car l'inventaire juge aussi l'écran d'un lecteur.
  */
 export const URSACHEN = Object.freeze([
-  ["n'est pas un id de vue de l'app", "schirm hors inventaire"],
+  // « n'est pas un id de vue de l'app » (texte d'avant le 12.10, gardé en
+  // secours) et « n'est ni un id de vue, ni un titre de vue, ni un onglet du
+  // Mitarbeiter, ni un écran P5 » (schirmnamen.mjs, cas « unbekannt ») disent
+  // la même chose : l'écran ne se résout à rien de connu.
+  [/n'est pas un id de vue de l'app|n'est ni un id de vue, ni un titre de vue/, "schirm hors inventaire"],
   ["onglet du Mitarbeiter sans adresse", "onglet sans adresse"],
   [/écran non nommé|écran illisible/, "schirm illisible"],
   [/aucune porte connue pour l'écran P5|qui n'est ni une vue ni un onglet/, "porte P5 inconnue"],
+  // L'échelle des noms (schirmnamen.mjs, arrivée le 12.10 dans la vague du
+  // soir) : quand elle sait POURQUOI un écran est mal nommé, elle le dit par
+  // sa propre phrase, distincte de « n'est pas un id de vue de l'app ».
+  [/est le titre de \d+ vues/, "titre ambigu entre vues"],
+  [/est un onglet du Mitarbeiter, et le lecteur n'est pas un mitarbeiter/, "onglet du mauvais profil"],
+  [/n'est que le DÉBUT du titre d'une vue/, "titre tronqué"],
+  [/est une SECTION du menu, pas un écran/, "section au lieu d'une vue"],
   ["exige des valeurs que le geste ne porte pas", "gabarit sans valeurs"],
   // Une seule phrase du juge (rezeptFehlt, ecran/rezepte.mjs) couvre ce qui
   // reste jouable à blanc et ce qui ne l'est pas du tout : on ne les sépare
@@ -165,6 +176,18 @@ export function joubarBerechnen(dir = DREHBUCH_DIR) {
   for (const q of Object.keys(quellenGesamt)) quellenGesamt[q].ursachen = geordnet(quellenGesamt[q].ursachen);
   const gesamt = summe("gesamt"), spielbar = summe("spielbar");
   const prozent = gesamt ? Math.round((spielbar / gesamt) * 1000) / 10 : 0;
+
+  // Les trois plus gros obstacles (ordre de Wilfrid relayé le 12.10, via une
+  // session sœur) : pour que la coordination redistribue sans chercher, on
+  // nomme la cause, le nombre de jours qu'elle touche et ses fautifs, triés
+  // par fautifs (le poids réel), à jours égal par nombre de jours.
+  const joursProUrsache = {};
+  for (const t of tage) for (const u of Object.keys(t.ursachen)) joursProUrsache[u] = (joursProUrsache[u] || 0) + 1;
+  const topObstacles = Object.entries(ursachenGesamt)
+    .map(([cause, fautifs]) => ({ cause, jours: joursProUrsache[cause] || 0, fautifs }))
+    .sort((a, b) => b.fautifs - a.fautifs || b.jours - a.jours)
+    .slice(0, 3);
+
   const synthese = {
     text: `jouables ${spielbar}/${gesamt} (${String(prozent).replace(".", ",")} %), à blanc ${summe("nurTrocken")} de plus (recette à écrire), écartés ${summe("ausgeschlossen")}, fautifs ${summe("fehlerhaft")}, fautes de schéma ${summe("schema") + schemaSonstige.length}, fautes d'ordre ${summe("ordnung")}, sur ${tage.length} jours`,
     gesamt, spielbar, prozent,
@@ -175,6 +198,7 @@ export function joubarBerechnen(dir = DREHBUCH_DIR) {
     tageLeer: tage.filter((t) => !t.gesamt).length,
     gestenGelesen: gesten.length,
     ursachen: geordnet(ursachenGesamt),
+    topObstacles,
     quellen: Object.fromEntries([...QUELLEN, "?"].filter((q) => quellenGesamt[q]).map((q) => [q, quellenGesamt[q]])),
   };
   const rezepte = { familien: [...katalog.keys()].sort(), fehler: kat.fehler };
@@ -219,4 +243,5 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1
     console.log(`${x.tag} : ${x.spielbar}/${x.gesamt} jouable(s)${x.nurTrocken ? `, ${x.nurTrocken} à blanc` : ""}${x.ausgeschlossen ? `, ${x.ausgeschlossen} écarté(s)` : ""}${x.schema ? `, ${x.schema} faute(s) de schéma` : ""}${x.ordnung ? `, ${x.ordnung} faute(s) d'ordre` : ""}${q ? ` (${q})` : " (aucun fichier)"}`);
   }
   console.log(`LAUF 4 · joubar : ${t.synthese.text} ; tête ${String(t.sockel || t.kopf || "?").slice(0, 9)} ; écrit ${ZIEL_REL}`);
+  console.log(`  trois plus gros obstacles : ${t.synthese.topObstacles.map((o) => `${o.cause} (${o.jours}j, ${o.fautifs} fautifs)`).join(" ; ")}`);
 }
