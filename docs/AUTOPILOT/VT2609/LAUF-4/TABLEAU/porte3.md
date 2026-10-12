@@ -7,6 +7,59 @@ push sur `lauf4-p3-lectures-cloud`, la plus récente en haut.
 adopté, PLAN_TAG) et `P3-LECTURES.md` (adjointe 2). Tout vit ici ; l'autre nom
 ne porte qu'un renvoi, pour qu'il n'y ait pas deux vérités à entretenir.*
 
+## 13.10.2026 · push 5 — la garde de provenance éprouvée sur les DEUX sols
+
+**État : les deux défauts que j'avais signalés sont LEVÉS chez M3
+(`2bfcb709b`), et j'en mesure DEUX AUTRES qui visent le sol des trois
+passes.** Détail et correctifs proposés dans
+`RAPPORTS/P3-GARDE-DE-PROVENANCE.md`. Je n'ai rien posé dans le fichier de
+M3 : il est dans sa voie, un fichier appartient à qui l'itère.
+
+J'ai construit un `dist` exprès pour l'essai (entrée `index-DOLlF2Re.js`) et
+servi les deux sols en parallèle. **Ce qui marche** : la barre ② est bonne
+(entrée concordante → `identite_ok: true` ; entrée inventée → refus), et la
+barre ③ est bonne sur un dist, fouille transitive, 187 morceaux, 11,2 Mo,
+« allée au bout », `ok: true`.
+
+**① FAUX ZÉRO SUR UN VITE DE DÉVELOPPEMENT.** Même outil, même arbre, même
+minute, mes deux ports :
+
+| sol | morceaux lus | marqueurs | `zero_fiable` | sortie |
+|---|---|---|---|---|
+| mon `dist` | **187** · 11 233 Ko | 4/4 | `true` | 0 |
+| mon **Vite dev** | **0** · 0 Ko | 0 | **`true`** | 1 |
+
+Et le verdict rendu sur le Vite dev : « AUCUN marqueur […] UNE MESURE FAITE
+ICI NE PROUVE RIEN DE CET ARBRE. » C'est **le même arbre frais**. Un
+`index.html` de dev ne nomme aucun `assets/*.js`, le balayage ne lit RIEN, et
+le zéro qui en sort est déclaré fiable, fouille annoncée « allée au bout » d'un
+graphe vide. Une fenêtre qui lance la garde avant `chromium.launch` lirait que
+son propre arbre est périmé. Le faux zéro est réparé pour un dist ; il reste
+entier pour le sol des passes. Correctif : zéro morceau lu ⇒ `zero_fiable:
+false`, motif « serveur de développement, à dater par la source (barre ①) ».
+
+**② LA BARRE HAUTE NE PEUT PAS PASSER SEULE.** `const ok = calc.utilisable &&
+vus.length > 0 && identite.ok !== false;` — dans le cloud il n'y a pas d'arbre
+de référence, donc `calc.utilisable` est faux, donc `ok` est faux **même avec
+`identite_ok: true`**. Mesuré sur mon propre build avec sa vraie entrée :
+`identite: "ENTREE CONCORDANTE"`, `identite_ok: true`, et pourtant `ok: false`,
+sortie 1. La seule preuve qui vaille dans le cloud passe, et la garde refuse
+parce que la barre basse n'était pas applicable. Correctif : `identite.ok ===
+true || (calc.utilisable && vus.length > 0 && identite.ok !== false)`.
+
+**Une note de méthode versée au dossier** : mes lectures comptent la présence
+dans le DOM, pas la visibilité, donc un voile ne peut JAMAIS faire lire
+« absente » une ancre présente — il n'empêche que les clics. Trois verdicts à
+ne pas mélanger : **absente** (défaut), **couverte** (voile), **pas encore
+née** (condition de montage non remplie — et c'est la moitié utile de la
+preuve, elle montre que l'ancre naît du geste).
+
+**Et sur « jamais par le fond »** : adopté comme défaut aveugle, le « × »
+d'abord. Mais les six ancres-panneaux n'ont ni croix ni Échap, donc pour
+elles la règle qui se tient est de **ne pas chercher à les refermer du tout** :
+leur présence vaut constat, et on quitte par le menu. Un « × » qu'on n'a pas
+ne se remplace pas par un fond qu'on a interdit.
+
 ## 13.10.2026 · push 4 — les deux catalogues commandés
 
 **État : les deux relevés sont livrés.** Tous deux en lecture seule, rien
