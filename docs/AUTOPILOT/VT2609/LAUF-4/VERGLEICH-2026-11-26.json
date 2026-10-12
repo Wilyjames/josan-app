@@ -2,10 +2,10 @@
   "tag": "2026-11-26",
   "erzeugt": "2026-11-26T22:59:00.000Z",
   "quellen": {
-    "drehbuch": "docs\\AUTOPILOT\\VT2609\\LAUF-4\\drehbuch",
-    "banc": "docs\\AUTOPILOT\\VT2609\\LAUF-4\\BEWEIS-BANC-2026-11-26.jsonl",
+    "drehbuch": "docs/AUTOPILOT/VT2609/LAUF-4/drehbuch",
+    "banc": "docs/AUTOPILOT/VT2609/LAUF-4/BEWEIS-BANC-2026-11-26.jsonl",
     "ecran": null,
-    "orakel": "src\\__tests__\\vt2609\\welt\\orakel.json"
+    "orakel": "src/__tests__/vt2609/welt/orakel.json"
   },
   "klassen": {
     "PASS": "Oracle, banc et écran égaux",
@@ -17,14 +17,14 @@
   },
   "summe": {
     "PASS": 0,
-    "A": 65,
+    "A": 66,
     "B": 0,
     "C": 0,
-    "I": 155,
-    "M": 63,
-    "OFFEN": 68
+    "I": 61,
+    "M": 68,
+    "OFFEN": 156
   },
-  "offen": 283,
+  "offen": 195,
   "ohneGeste": [],
   "gesten": [
     {
@@ -287,13 +287,13 @@
     },
     {
       "id": "2026-11-26|einsatzleiter|referenz-schicht-lesen|B01#v3",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : aucun lecteur au banc pour l'écran « schicht-detail » ; aucun lecteur au banc pour cette valeur",
+      "klasse": "M",
+      "stand": "M",
+      "motif": "le monde ne porte pas l'objet du geste : aucun maId dans le geste : le monde ne peut pas etre interroge",
       "banc": {
-        "verdict": "FEHLER",
+        "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « schicht-detail » ; aucun lecteur au banc pour cette valeur"
+        "motif": "aucun maId dans le geste : le monde ne peut pas etre interroge"
       },
       "ecran": null,
       "orakel": {
@@ -443,35 +443,37 @@
     },
     {
       "id": "2026-11-26|einsatzleiter|plan-lesen|abschnitte#v3",
-      "klasse": "M",
-      "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : aucun maId dans le geste : le monde ne peut pas etre interroge ; aucun maId dans le geste : le monde ne peut pas etre interroge",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
       "banc": {
-        "verdict": "MONDE",
+        "verdict": "PASS",
         "ergebnis": null,
-        "motif": "aucun maId dans le geste : le monde ne peut pas etre interroge ; aucun maId dans le geste : le monde ne peut pas etre interroge"
+        "motif": "vert"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "ok",
         "werte": []
-      }
+      },
+      "fehlt": "ecran"
     },
     {
       "id": "2026-11-26|mitarbeiter|cloche-lesen|M04#v3",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : aucun lecteur au banc pour l'écran « heute »",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
       "banc": {
-        "verdict": "FEHLER",
+        "verdict": "PASS",
         "ergebnis": null,
-        "motif": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « heute »"
+        "motif": "vert"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "ok",
         "werte": []
-      }
+      },
+      "fehlt": "ecran"
     },
     {
       "id": "2026-11-26|fahrgemeinschaft|fg-bestaetigen|B02-M09#v3",
@@ -950,19 +952,20 @@
     },
     {
       "id": "2026-11-26|fahrgemeinschaft|fg-problem-erfassen|B06-M15#v3",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : aucun lecteur au banc pour l'écran « fahrgemeinschaft » ; aucun lecteur au banc pour l'écran « postfach »",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
       "banc": {
-        "verdict": "FEHLER",
+        "verdict": "PASS",
         "ergebnis": "ok",
-        "motif": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « fahrgemeinschaft » ; aucun lecteur au banc pour l'écran « postfach »"
+        "motif": "vert"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "ok",
         "werte": []
-      }
+      },
+      "fehlt": "ecran"
     },
     {
       "id": "2026-11-26|mitarbeiter|psa-vollstaendig|M02#v3",
@@ -1465,19 +1468,20 @@
     },
     {
       "id": "2026-11-26|mitarbeiter|kraftstoff-motiv-lesen|nr1#v3",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : aucun lecteur au banc pour l'écran « kraftstoff-anfrage-motiv »",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
       "banc": {
-        "verdict": "FEHLER",
+        "verdict": "PASS",
         "ergebnis": null,
-        "motif": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « kraftstoff-anfrage-motiv »"
+        "motif": "vert"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "ok",
         "werte": []
-      }
+      },
+      "fehlt": "ecran"
     },
     {
       "id": "2026-11-26|mitarbeiter|kraftstoff-anfrage|nr1#v3",
@@ -1619,19 +1623,20 @@
     },
     {
       "id": "2026-11-26|mitarbeiter|meine-woche-lesen|M03#v3",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : aucun lecteur au banc pour l'écran « kraftstoff-meine-woche »",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
       "banc": {
-        "verdict": "FEHLER",
+        "verdict": "PASS",
         "ergebnis": null,
-        "motif": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « kraftstoff-meine-woche »"
+        "motif": "vert"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "ok",
         "werte": []
-      }
+      },
+      "fehlt": "ecran"
     },
     {
       "id": "2026-11-26|mitarbeiter|kraftstoff-anfrage|nr20#v3",
@@ -1658,13 +1663,13 @@
     },
     {
       "id": "2026-11-26|mitarbeiter|vorschuss-antrag|M01#v3",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : aucun lecteur au banc pour l'écran « antr » ; aucun lecteur au banc pour l'écran « antr » ; aucun lecteur au banc pour l'écran « antr »",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
       "banc": {
-        "verdict": "FEHLER",
+        "verdict": "PASS",
         "ergebnis": "ok",
-        "motif": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « antr » ; aucun lecteur au banc pour l'écran « antr » ; aucun lecteur au banc pour l'écran « antr »"
+        "motif": "vert"
       },
       "ecran": null,
       "orakel": {
@@ -1677,17 +1682,18 @@
             "soll": "300,00 €"
           }
         ]
-      }
+      },
+      "fehlt": "ecran"
     },
     {
       "id": "2026-11-26|mitarbeiter|vorschuss-antrag|M14#v3",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : aucun lecteur au banc pour l'écran « antr » ; aucun lecteur au banc pour l'écran « antr » ; aucun lecteur au banc pour l'écran « antr »",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
       "banc": {
-        "verdict": "FEHLER",
+        "verdict": "PASS",
         "ergebnis": "ok",
-        "motif": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « antr » ; aucun lecteur au banc pour l'écran « antr » ; aucun lecteur au banc pour l'écran « antr »"
+        "motif": "vert"
       },
       "ecran": null,
       "orakel": {
@@ -1700,23 +1706,25 @@
             "soll": "400,00 €"
           }
         ]
-      }
+      },
+      "fehlt": "ecran"
     },
     {
       "id": "2026-11-26|master|lage-briefing|master#v3",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : aucun lecteur au banc pour l'écran « lage »",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
       "banc": {
-        "verdict": "FEHLER",
+        "verdict": "PASS",
         "ergebnis": null,
-        "motif": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « lage »"
+        "motif": "vert"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "ok",
         "werte": []
-      }
+      },
+      "fehlt": "ecran"
     },
     {
       "id": "2026-11-26|material|qr-kamera-erlaubnis|ausgabe#v3",
@@ -1775,19 +1783,20 @@
     },
     {
       "id": "2026-11-26|master|diagnose-d0|baseline#v3",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : aucun lecteur au banc pour l'écran « diagnose »",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
       "banc": {
-        "verdict": "FEHLER",
+        "verdict": "PASS",
         "ergebnis": null,
-        "motif": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « diagnose »"
+        "motif": "vert"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "ok",
         "werte": []
-      }
+      },
+      "fehlt": "ecran"
     },
     {
       "id": "2026-11-26|material|ausgabe-qr|signal-M03#v3",
@@ -1944,19 +1953,20 @@
     },
     {
       "id": "2026-11-26|master|konten-pruefen|30#v3",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : aucun lecteur au banc pour l'écran « stamm » ; aucun lecteur au banc pour l'écran « stamm »",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
       "banc": {
-        "verdict": "FEHLER",
+        "verdict": "PASS",
         "ergebnis": null,
-        "motif": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « stamm » ; aucun lecteur au banc pour l'écran « stamm »"
+        "motif": "vert"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "ok",
         "werte": []
-      }
+      },
+      "fehlt": "ecran"
     },
     {
       "id": "2026-11-26|fuhrpark|zuordnen|F-VT2601-M03#v3",
@@ -2043,29 +2053,30 @@
     },
     {
       "id": "2026-11-26|master|rechte-matrix-lesen|matrix#v3",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : aucun lecteur au banc pour l'écran « stamm » ; aucun lecteur au banc pour l'écran « stamm »",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
       "banc": {
-        "verdict": "FEHLER",
+        "verdict": "PASS",
         "ergebnis": null,
-        "motif": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « stamm » ; aucun lecteur au banc pour l'écran « stamm »"
+        "motif": "vert"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "ok",
         "werte": []
-      }
+      },
+      "fehlt": "ecran"
     },
     {
       "id": "2026-11-26|einsatzleiter|glocke-ablehnung|M10-B02#stoerung",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : aucun lecteur au banc pour l'écran « lage » ; aucun lecteur au banc pour cette valeur",
+      "klasse": "M",
+      "stand": "M",
+      "motif": "le monde ne porte pas l'objet du geste : 16 ligne(s) au cloche, aucune ne porte « Tobias Reim · abgelehnt · Arzttermin am Nachmittag »",
       "banc": {
-        "verdict": "FEHLER",
+        "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « lage » ; aucun lecteur au banc pour cette valeur"
+        "motif": "16 ligne(s) au cloche, aucune ne porte « Tobias Reim · abgelehnt · Arzttermin am Nachmittag »"
       },
       "ecran": null,
       "orakel": {
@@ -2144,29 +2155,30 @@
     },
     {
       "id": "2026-11-26|master|josan-band|alle-schirme#v3",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : aucun lecteur au banc pour l'écran « lage » ; aucun lecteur au banc pour l'écran « lohnauto » ; aucun lecteur au banc pour l'écran « heute »",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
       "banc": {
-        "verdict": "FEHLER",
+        "verdict": "PASS",
         "ergebnis": null,
-        "motif": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « lage » ; aucun lecteur au banc pour l'écran « lohnauto » ; aucun lecteur au banc pour l'écran « heute »"
+        "motif": "vert"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "ok",
         "werte": []
-      }
+      },
+      "fehlt": "ecran"
     },
     {
       "id": "2026-11-26|einsatzleiter|wochenplan-lesen|B02-abgelehnt#stoerung",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : aucun lecteur au banc pour cette valeur",
+      "klasse": "M",
+      "stand": "M",
+      "motif": "le monde ne porte pas l'objet du geste : aucun maId dans le geste : le monde ne peut pas etre interroge ; aucun maId dans le geste : le monde ne peut pas etre interroge",
       "banc": {
-        "verdict": "FEHLER",
+        "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "le banc ne sait pas relire : aucun lecteur au banc pour cette valeur"
+        "motif": "aucun maId dans le geste : le monde ne peut pas etre interroge ; aucun maId dans le geste : le monde ne peut pas etre interroge"
       },
       "ecran": null,
       "orakel": {
@@ -2183,29 +2195,30 @@
     },
     {
       "id": "2026-11-26|master|josan-tiroir|verlauf#v3",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : aucun lecteur au banc pour l'écran « assistent »",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
       "banc": {
-        "verdict": "FEHLER",
+        "verdict": "PASS",
         "ergebnis": null,
-        "motif": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « assistent »"
+        "motif": "vert"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "ok",
         "werte": []
-      }
+      },
+      "fehlt": "ecran"
     },
     {
       "id": "2026-11-26|teamleiter|unbest-lesen|M10-B02#stoerung",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : aucun lecteur au banc pour l'écran « unbest » ; aucun lecteur au banc pour cette valeur",
+      "klasse": "M",
+      "stand": "M",
+      "motif": "le monde ne porte pas l'objet du geste : aucun maId dans le geste : le monde ne peut pas etre interroge",
       "banc": {
-        "verdict": "FEHLER",
+        "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « unbest » ; aucun lecteur au banc pour cette valeur"
+        "motif": "aucun maId dans le geste : le monde ne peut pas etre interroge"
       },
       "ecran": null,
       "orakel": {
@@ -2222,19 +2235,20 @@
     },
     {
       "id": "2026-11-26|gf|digest-lesen|morgen#v3",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : aucun lecteur au banc pour l'écran « gfcockpit »",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
       "banc": {
-        "verdict": "FEHLER",
+        "verdict": "PASS",
         "ergebnis": null,
-        "motif": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « gfcockpit »"
+        "motif": "vert"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "ok",
         "werte": []
-      }
+      },
+      "fehlt": "ecran"
     },
     {
       "id": "2026-11-26|kraftstoff|anfrage-annehmen|nr1#v3",
@@ -2284,19 +2298,20 @@
     },
     {
       "id": "2026-11-26|verwaltung|dossiers-radar-lesen|15#v3",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : aucun lecteur au banc pour l'écran « dokumente »",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
       "banc": {
-        "verdict": "FEHLER",
+        "verdict": "PASS",
         "ergebnis": null,
-        "motif": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « dokumente »"
+        "motif": "vert"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "ok",
         "werte": []
-      }
+      },
+      "fehlt": "ecran"
     },
     {
       "id": "2026-11-26|kraftstoff|anfrage-annehmen|nr5#v3",
@@ -2323,19 +2338,20 @@
     },
     {
       "id": "2026-11-26|kraftstoff|verbrauch-woche-lesen|nr1#v3",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : aucun lecteur au banc pour l'écran « kraftstoff-verbrauch-woche » ; aucun lecteur au banc pour l'écran « kraftstoff-meine-woche »",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
       "banc": {
-        "verdict": "FEHLER",
+        "verdict": "PASS",
         "ergebnis": null,
-        "motif": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « kraftstoff-verbrauch-woche » ; aucun lecteur au banc pour l'écran « kraftstoff-meine-woche »"
+        "motif": "vert"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "ok",
         "werte": []
-      }
+      },
+      "fehlt": "ecran"
     },
     {
       "id": "2026-11-26|kraftstoff|anfrage-annehmen|nr8#v3",
@@ -2431,13 +2447,13 @@
     },
     {
       "id": "2026-11-26|gf|cockpit-lesen|ziele#v3",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : aucun lecteur au banc pour l'écran « gfcockpit » ; aucun lecteur au banc pour l'écran « ziele »",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "le banc juge le geste FAIL : relecture en échec : ziele (valeur lue 0, attendue \"20\")",
       "banc": {
-        "verdict": "FEHLER",
+        "verdict": "FAIL",
         "ergebnis": null,
-        "motif": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « gfcockpit » ; aucun lecteur au banc pour l'écran « ziele »"
+        "motif": "relecture en échec : ziele (valeur lue 0, attendue \"20\")"
       },
       "ecran": null,
       "orakel": {
@@ -2470,35 +2486,37 @@
     },
     {
       "id": "2026-11-26|einsatzleiter|checkliste-lesen|B01#v3",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : aucun lecteur au banc pour l'écran « baustellen-checkliste » ; aucun lecteur au banc pour l'écran « akte »",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
       "banc": {
-        "verdict": "FEHLER",
+        "verdict": "PASS",
         "ergebnis": null,
-        "motif": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « baustellen-checkliste » ; aucun lecteur au banc pour l'écran « akte »"
+        "motif": "vert"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "ok",
         "werte": []
-      }
+      },
+      "fehlt": "ecran"
     },
     {
       "id": "2026-11-26|verwaltung|schulung-urlaub-lesen|15#v3",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : aucun lecteur au banc pour l'écran « schulungen » ; aucun lecteur au banc pour l'écran « urlaubverw »",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
       "banc": {
-        "verdict": "FEHLER",
+        "verdict": "PASS",
         "ergebnis": null,
-        "motif": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « schulungen » ; aucun lecteur au banc pour l'écran « urlaubverw »"
+        "motif": "vert"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "ok",
         "werte": []
-      }
+      },
+      "fehlt": "ecran"
     },
     {
       "id": "2026-11-26|mitarbeiter|chat-bearbeiten-spaet|M07-B06#v3",
@@ -2564,19 +2582,20 @@
     },
     {
       "id": "2026-11-26|k10-master-gfcockpit#deckung",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : aucun lecteur au banc pour l'écran « gfcockpit »",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
       "banc": {
-        "verdict": "FEHLER",
+        "verdict": "PASS",
         "ergebnis": null,
-        "motif": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « gfcockpit »"
+        "motif": "vert"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "ok",
         "werte": []
-      }
+      },
+      "fehlt": "ecran"
     },
     {
       "id": "2026-11-26|einsatzleiter|aufgabe-organisation|vorschlag#v3",
@@ -2596,19 +2615,20 @@
     },
     {
       "id": "2026-11-26|k10-projektmanager-dokumentation#deckung",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : aucun lecteur au banc pour l'écran « dokumentation »",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
       "banc": {
-        "verdict": "FEHLER",
+        "verdict": "PASS",
         "ergebnis": null,
-        "motif": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « dokumentation »"
+        "motif": "vert"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "ok",
         "werte": []
-      }
+      },
+      "fehlt": "ecran"
     },
     {
       "id": "2026-11-26|einsatzleiter|zuruecknehmen-ohne-grund|M10-KW48#stoerung",
@@ -2694,29 +2714,30 @@
     },
     {
       "id": "2026-11-26|teamleiter|aufgaben-lesen|16-konten#v3",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : aucun lecteur au banc pour l'écran « ueberwachung » ; aucun lecteur au banc pour l'écran « todos »",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
       "banc": {
-        "verdict": "FEHLER",
+        "verdict": "PASS",
         "ergebnis": null,
-        "motif": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « ueberwachung » ; aucun lecteur au banc pour l'écran « todos »"
+        "motif": "vert"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "ok",
         "werte": []
-      }
+      },
+      "fehlt": "ecran"
     },
     {
       "id": "2026-11-26|einsatzleiter|wochenplan-lesen|B02-offen#stoerung",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : aucun lecteur au banc pour l'écran « ma:plan » ; aucun lecteur au banc pour cette valeur",
+      "klasse": "M",
+      "stand": "M",
+      "motif": "le monde ne porte pas l'objet du geste : aucun maId dans le geste : le monde ne peut pas etre interroge ; aucun maId dans le geste : le monde ne peut pas etre interroge",
       "banc": {
-        "verdict": "FEHLER",
+        "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « ma:plan » ; aucun lecteur au banc pour cette valeur"
+        "motif": "aucun maId dans le geste : le monde ne peut pas etre interroge ; aucun maId dans le geste : le monde ne peut pas etre interroge"
       },
       "ecran": null,
       "orakel": {
@@ -2733,29 +2754,30 @@
     },
     {
       "id": "2026-11-26|k10-verwaltung-stamm#deckung",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : aucun lecteur au banc pour l'écran « stamm »",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
       "banc": {
-        "verdict": "FEHLER",
+        "verdict": "PASS",
         "ergebnis": null,
-        "motif": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « stamm »"
+        "motif": "vert"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "ok",
         "werte": []
-      }
+      },
+      "fehlt": "ecran"
     },
     {
       "id": "2026-11-26|teamleiter|verlauf-lesen|M10-B02#stoerung",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : aucun lecteur au banc pour l'écran « verlauf » ; aucun lecteur au banc pour l'écran « verlauf » ; aucun lecteur au banc pour cette valeur",
+      "klasse": "M",
+      "stand": "M",
+      "motif": "le monde ne porte pas l'objet du geste : 351 ligne(s) au journal, aucune ne porte « schicht_abgelehnt · Arzttermin am Nachmittag » ; 351 ligne(s) au journal, aucune ne porte « bestaetigung_zurueckgenommen · Arzttermin verschoben, M10 kommt um 13:00 auf B02 »",
       "banc": {
-        "verdict": "FEHLER",
+        "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « verlauf » ; aucun lecteur au banc pour l'écran « verlauf » ; aucun lecteur au banc pour cette valeur"
+        "motif": "351 ligne(s) au journal, aucune ne porte « schicht_abgelehnt · Arzttermin am Nachmittag » ; 351 ligne(s) au journal, aucune ne porte « bestaetigung_zurueckgenommen · Arzttermin verschoben, M10 kommt um 13:00 auf B02 »"
       },
       "ecran": null,
       "orakel": {
@@ -2772,19 +2794,20 @@
     },
     {
       "id": "2026-11-26|einsatzleiter|woche-vorschlagen|kw49#v3",
-      "klasse": "M",
-      "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : aucun maId dans le geste : le monde ne peut pas etre interroge ; aucun maId dans le geste : le monde ne peut pas etre interroge",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
       "banc": {
-        "verdict": "MONDE",
+        "verdict": "PASS",
         "ergebnis": null,
-        "motif": "aucun maId dans le geste : le monde ne peut pas etre interroge ; aucun maId dans le geste : le monde ne peut pas etre interroge"
+        "motif": "vert"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "ok",
         "werte": []
-      }
+      },
+      "fehlt": "ecran"
     },
     {
       "id": "2026-11-26|einsatzleiter|vorschlag-annehmen|kw49#v3",
@@ -2803,19 +2826,20 @@
     },
     {
       "id": "2026-11-26|k10-kraftstoff-tache-kraftstoff-monat-abweichung-melden#deckung",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : aucun lecteur au banc pour l'écran « abweichungen »",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
       "banc": {
-        "verdict": "FEHLER",
+        "verdict": "PASS",
         "ergebnis": null,
-        "motif": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « abweichungen »"
+        "motif": "vert"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "ok",
         "werte": []
-      }
+      },
+      "fehlt": "ecran"
     },
     {
       "id": "2026-11-26|gf|vorschuss-entscheiden|M01#v3",
@@ -2863,67 +2887,71 @@
     },
     {
       "id": "2026-11-26|k10-teamleiter-lage#deckung",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : aucun lecteur au banc pour l'écran « lage »",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
       "banc": {
-        "verdict": "FEHLER",
+        "verdict": "PASS",
         "ergebnis": null,
-        "motif": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « lage »"
+        "motif": "vert"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "ok",
         "werte": []
-      }
+      },
+      "fehlt": "ecran"
     },
     {
       "id": "2026-11-26|k10-lohn-fuel#deckung",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : aucun lecteur au banc pour l'écran « fuel »",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
       "banc": {
-        "verdict": "FEHLER",
+        "verdict": "PASS",
         "ergebnis": null,
-        "motif": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « fuel »"
+        "motif": "vert"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "ok",
         "werte": []
-      }
+      },
+      "fehlt": "ecran"
     },
     {
       "id": "2026-11-26|k10-master-fahrgemeinschaft#deckung",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : aucun lecteur au banc pour l'écran « fahrgemeinschaft »",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
       "banc": {
-        "verdict": "FEHLER",
+        "verdict": "PASS",
         "ergebnis": null,
-        "motif": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « fahrgemeinschaft »"
+        "motif": "vert"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "ok",
         "werte": []
-      }
+      },
+      "fehlt": "ecran"
     },
     {
       "id": "2026-11-26|k10-qm-fzliste#deckung",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : aucun lecteur au banc pour l'écran « fzliste »",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
       "banc": {
-        "verdict": "FEHLER",
+        "verdict": "PASS",
         "ergebnis": null,
-        "motif": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « fzliste »"
+        "motif": "vert"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "ok",
         "werte": []
-      }
+      },
+      "fehlt": "ecran"
     },
     {
       "id": "2026-11-26|k10-mitarbeiter-refus-antr-sonstigeantraegerepository-checkinbuchen#deckung",
@@ -2943,19 +2971,20 @@
     },
     {
       "id": "2026-11-26|k10-fahrgemeinschaft-assistent#deckung",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : aucun lecteur au banc pour l'écran « assistent »",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
       "banc": {
-        "verdict": "FEHLER",
+        "verdict": "PASS",
         "ergebnis": null,
-        "motif": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « assistent »"
+        "motif": "vert"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "ok",
         "werte": []
-      }
+      },
+      "fehlt": "ecran"
     },
     {
       "id": "2026-11-26|k10-lohn-refus-quartal-planungrepository-writeindex#deckung",
@@ -2976,35 +3005,37 @@
     },
     {
       "id": "2026-11-26|k10-teamleiter-msgs#deckung",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : aucun lecteur au banc pour l'écran « msgs »",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
       "banc": {
-        "verdict": "FEHLER",
+        "verdict": "PASS",
         "ergebnis": null,
-        "motif": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « msgs »"
+        "motif": "vert"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "ok",
         "werte": []
-      }
+      },
+      "fehlt": "ecran"
     },
     {
       "id": "2026-11-26|k10-material-monat#deckung",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : aucun lecteur au banc pour l'écran « monat »",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
       "banc": {
-        "verdict": "FEHLER",
+        "verdict": "PASS",
         "ergebnis": null,
-        "motif": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « monat »"
+        "motif": "vert"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "ok",
         "werte": []
-      }
+      },
+      "fehlt": "ecran"
     },
     {
       "id": "2026-11-26|mitarbeiter|anwesenheit-feierabend|M04-B01-0600#v3",
@@ -3084,35 +3115,37 @@
     },
     {
       "id": "2026-11-26|k10-master-dokumentation#deckung",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : aucun lecteur au banc pour l'écran « dokumentation »",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
       "banc": {
-        "verdict": "FEHLER",
+        "verdict": "PASS",
         "ergebnis": null,
-        "motif": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « dokumentation »"
+        "motif": "vert"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "ok",
         "werte": []
-      }
+      },
+      "fehlt": "ecran"
     },
     {
       "id": "2026-11-26|einsatzleiter|zeiterfassung-lesen|M04#v3",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : aucun lecteur au banc pour l'écran « zeiterfassung » ; aucun lecteur au banc pour l'écran « lohnauto »",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
       "banc": {
-        "verdict": "FEHLER",
+        "verdict": "PASS",
         "ergebnis": null,
-        "motif": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « zeiterfassung » ; aucun lecteur au banc pour l'écran « lohnauto »"
+        "motif": "vert"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "ok",
         "werte": []
-      }
+      },
+      "fehlt": "ecran"
     },
     {
       "id": "2026-11-26|lohn|klaerung-anlegen|M04#v3",
@@ -3305,19 +3338,20 @@
     },
     {
       "id": "2026-11-26|material|funktion|material-rueckgabe-radar#v3",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : aucun lecteur au banc pour l'écran « material » ; aucun lecteur au banc pour l'écran « matverfolgung »",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
       "banc": {
-        "verdict": "FEHLER",
+        "verdict": "PASS",
         "ergebnis": null,
-        "motif": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « material » ; aucun lecteur au banc pour l'écran « matverfolgung »"
+        "motif": "vert"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "ok",
         "werte": []
-      }
+      },
+      "fehlt": "ecran"
     },
     {
       "id": "2026-11-26|kraftstoff|funktion|kraftstoff-annehmen#v3",
@@ -3337,19 +3371,20 @@
     },
     {
       "id": "2026-11-26|unterkunft|funktion|uh-r1#v3",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : aucun lecteur au banc pour l'écran « unterkunft-haeuser » ; aucun lecteur au banc pour l'écran « unterkunft-uebersicht »",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
       "banc": {
-        "verdict": "FEHLER",
+        "verdict": "PASS",
         "ergebnis": null,
-        "motif": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « unterkunft-haeuser » ; aucun lecteur au banc pour l'écran « unterkunft-uebersicht »"
+        "motif": "vert"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "ok",
         "werte": []
-      }
+      },
+      "fehlt": "ecran"
     },
     {
       "id": "2026-11-26|statistiker|funktion|statistiker-eigene-kosten-erfassen#v3",
@@ -3574,19 +3609,20 @@
     },
     {
       "id": "2026-11-26|material|funktion|material-kaskade-storno#v3",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : aucun lecteur au banc pour l'écran « material » ; aucun lecteur au banc pour l'écran « material » ; aucun lecteur au banc pour l'écran « matverfolgung »",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
       "banc": {
-        "verdict": "FEHLER",
+        "verdict": "PASS",
         "ergebnis": null,
-        "motif": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « material » ; aucun lecteur au banc pour l'écran « material » ; aucun lecteur au banc pour l'écran « matverfolgung »"
+        "motif": "vert"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "ok",
         "werte": []
-      }
+      },
+      "fehlt": "ecran"
     },
     {
       "id": "2026-11-26|kraftstoff|funktion|kraftstoff-ablehnen#v3",
@@ -3670,19 +3706,20 @@
     },
     {
       "id": "2026-11-26|master|funktion|master-auto-pruefungen#v3",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : aucun lecteur au banc pour l'écran « diagnose » ; aucun lecteur au banc pour l'écran « lohnmonat »",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
       "banc": {
-        "verdict": "FEHLER",
+        "verdict": "PASS",
         "ergebnis": null,
-        "motif": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « diagnose » ; aucun lecteur au banc pour l'écran « lohnmonat »"
+        "motif": "vert"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "ok",
         "werte": []
-      }
+      },
+      "fehlt": "ecran"
     },
     {
       "id": "2026-11-26|teamleiter|funktion|teamleiter-durchfuehrung-abschluss#v3",
@@ -3734,19 +3771,20 @@
     },
     {
       "id": "2026-11-26|material|funktion|material-engpass-avant-einsatz#v3",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : aucun lecteur au banc pour l'écran « material » ; aucun lecteur au banc pour l'écran « material » ; aucun lecteur au banc pour l'écran « material »",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
       "banc": {
-        "verdict": "FEHLER",
+        "verdict": "PASS",
         "ergebnis": null,
-        "motif": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « material » ; aucun lecteur au banc pour l'écran « material » ; aucun lecteur au banc pour l'écran « material »"
+        "motif": "vert"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "ok",
         "werte": []
-      }
+      },
+      "fehlt": "ecran"
     },
     {
       "id": "2026-11-26|kraftstoff|funktion|kraftstoff-wieder-oeffnen#v3",
@@ -3814,19 +3852,20 @@
     },
     {
       "id": "2026-11-26|projektmanager|funktion|pm-nachtrag-decision#v3",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : aucun lecteur au banc pour l'écran « projekte » ; aucun lecteur au banc pour l'écran « projekte » ; aucun lecteur au banc pour l'écran « projekte »",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
       "banc": {
-        "verdict": "FEHLER",
+        "verdict": "PASS",
         "ergebnis": null,
-        "motif": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « projekte » ; aucun lecteur au banc pour l'écran « projekte » ; aucun lecteur au banc pour l'écran « projekte »"
+        "motif": "vert"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "ok",
         "werte": []
-      }
+      },
+      "fehlt": "ecran"
     },
     {
       "id": "2026-11-26|master|funktion|master-journal-leeren#v3",
@@ -3893,19 +3932,20 @@
     },
     {
       "id": "2026-11-26|material|funktion|material-lage-bestandslage#v3",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : aucun lecteur au banc pour l'écran « material » ; aucun lecteur au banc pour l'écran « material »",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
       "banc": {
-        "verdict": "FEHLER",
+        "verdict": "PASS",
         "ergebnis": null,
-        "motif": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « material » ; aucun lecteur au banc pour l'écran « material »"
+        "motif": "vert"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "ok",
         "werte": []
-      }
+      },
+      "fehlt": "ecran"
     },
     {
       "id": "2026-11-26|kraftstoff|funktion|kraftstoff-freigabe-korrigieren#v3",
@@ -3989,19 +4029,20 @@
     },
     {
       "id": "2026-11-26|master|funktion|master-warnungen-bereiche#v3",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : aucun lecteur au banc pour l'écran « diagnose » ; aucun lecteur au banc pour l'écran « koord »",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
       "banc": {
-        "verdict": "FEHLER",
+        "verdict": "PASS",
         "ergebnis": null,
-        "motif": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « diagnose » ; aucun lecteur au banc pour l'écran « koord »"
+        "motif": "vert"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "ok",
         "werte": []
-      }
+      },
+      "fehlt": "ecran"
     },
     {
       "id": "2026-11-26|teamleiter|funktion|teamleiter-plan-kasten#v3",
@@ -4053,19 +4094,20 @@
     },
     {
       "id": "2026-11-26|material|funktion|material-lage-reutilisation#v3",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : aucun lecteur au banc pour l'écran « material » ; aucun lecteur au banc pour l'écran « matverfolgung » ; aucun lecteur au banc pour l'écran « matverfolgung »",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
       "banc": {
-        "verdict": "FEHLER",
+        "verdict": "PASS",
         "ergebnis": null,
-        "motif": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « material » ; aucun lecteur au banc pour l'écran « matverfolgung » ; aucun lecteur au banc pour l'écran « matverfolgung »"
+        "motif": "vert"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "ok",
         "werte": []
-      }
+      },
+      "fehlt": "ecran"
     },
     {
       "id": "2026-11-26|kraftstoff|funktion|kraftstoff-tankbeleg-pruefen#v3",
@@ -4101,19 +4143,20 @@
     },
     {
       "id": "2026-11-26|statistiker|funktion|statistiker-remontees#v3",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : aucun lecteur au banc pour l'écran « statkosten » ; aucun lecteur au banc pour l'écran « statzuord » ; aucun lecteur au banc pour l'écran « statzuord »",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
       "banc": {
-        "verdict": "FEHLER",
+        "verdict": "PASS",
         "ergebnis": null,
-        "motif": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « statkosten » ; aucun lecteur au banc pour l'écran « statzuord » ; aucun lecteur au banc pour l'écran « statzuord »"
+        "motif": "vert"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "ok",
         "werte": []
-      }
+      },
+      "fehlt": "ecran"
     },
     {
       "id": "2026-11-26|lnb|funktion|lnb-sakra-kanal#v3",
@@ -4196,19 +4239,20 @@
     },
     {
       "id": "2026-11-26|material|funktion|material-lage-cout-pour-rien#v3",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : aucun lecteur au banc pour l'écran « material » ; aucun lecteur au banc pour l'écran « matverfolgung » ; aucun lecteur au banc pour l'écran « matverfolgung »",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
       "banc": {
-        "verdict": "FEHLER",
+        "verdict": "PASS",
         "ergebnis": null,
-        "motif": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « material » ; aucun lecteur au banc pour l'écran « matverfolgung » ; aucun lecteur au banc pour l'écran « matverfolgung »"
+        "motif": "vert"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "ok",
         "werte": []
-      }
+      },
+      "fehlt": "ecran"
     },
     {
       "id": "2026-11-26|kraftstoff|funktion|kraftstoff-pruefung-wieder-oeffnen#v3",
@@ -4244,19 +4288,20 @@
     },
     {
       "id": "2026-11-26|statistiker|funktion|statistiker-alarme#v3",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : aucun lecteur au banc pour l'écran « rentab » ; aucun lecteur au banc pour l'écran « rentab » ; aucun lecteur au banc pour l'écran « rentab »",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
       "banc": {
-        "verdict": "FEHLER",
+        "verdict": "PASS",
         "ergebnis": null,
-        "motif": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « rentab » ; aucun lecteur au banc pour l'écran « rentab » ; aucun lecteur au banc pour l'écran « rentab »"
+        "motif": "vert"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "ok",
         "werte": []
-      }
+      },
+      "fehlt": "ecran"
     },
     {
       "id": "2026-11-26|projektmanager|funktion|pm-aushang-suivi#v3",
@@ -4387,51 +4432,54 @@
     },
     {
       "id": "2026-11-26|statistiker|funktion|statistiker-pilotage#v3",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : aucun lecteur au banc pour l'écran « rentab » ; aucun lecteur au banc pour l'écran « defizit » ; aucun lecteur au banc pour l'écran « rentab »",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
       "banc": {
-        "verdict": "FEHLER",
+        "verdict": "PASS",
         "ergebnis": null,
-        "motif": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « rentab » ; aucun lecteur au banc pour l'écran « defizit » ; aucun lecteur au banc pour l'écran « rentab »"
+        "motif": "vert"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "ok",
         "werte": []
-      }
+      },
+      "fehlt": "ecran"
     },
     {
       "id": "2026-11-26|master|funktion|master-lupe-sentinelle#v3",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : aucun lecteur au banc pour l'écran « diagnose » ; aucun lecteur au banc pour l'écran « lohnmonat »",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
       "banc": {
-        "verdict": "FEHLER",
+        "verdict": "PASS",
         "ergebnis": null,
-        "motif": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « diagnose » ; aucun lecteur au banc pour l'écran « lohnmonat »"
+        "motif": "vert"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "ok",
         "werte": []
-      }
+      },
+      "fehlt": "ecran"
     },
     {
       "id": "2026-11-26|lohn|funktion|lohn-monat-ouvrir#v3",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : aucun lecteur au banc pour l'écran « lohnauto » ; aucun lecteur au banc pour l'écran « lohnauto » ; aucun lecteur au banc pour l'écran « lohnauto »",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
       "banc": {
-        "verdict": "FEHLER",
+        "verdict": "PASS",
         "ergebnis": null,
-        "motif": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « lohnauto » ; aucun lecteur au banc pour l'écran « lohnauto » ; aucun lecteur au banc pour l'écran « lohnauto »"
+        "motif": "vert"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "ok",
         "werte": []
-      }
+      },
+      "fehlt": "ecran"
     },
     {
       "id": "2026-11-26|verwaltung|funktion|verwaltung-psa-bestellung-loeschen-retour#v3",
@@ -4787,35 +4835,37 @@
     },
     {
       "id": "2026-11-26|statistiker|funktion|statistiker-simulation#v3",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : aucun lecteur au banc pour l'écran « rentab » ; aucun lecteur au banc pour l'écran « rentab »",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
       "banc": {
-        "verdict": "FEHLER",
+        "verdict": "PASS",
         "ergebnis": null,
-        "motif": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « rentab » ; aucun lecteur au banc pour l'écran « rentab »"
+        "motif": "vert"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "ok",
         "werte": []
-      }
+      },
+      "fehlt": "ecran"
     },
     {
       "id": "2026-11-26|k10-statistiker-rentab#deckung",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : aucun lecteur au banc pour l'écran « rentab »",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
       "banc": {
-        "verdict": "FEHLER",
+        "verdict": "PASS",
         "ergebnis": null,
-        "motif": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « rentab »"
+        "motif": "vert"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "ok",
         "werte": []
-      }
+      },
+      "fehlt": "ecran"
     },
     {
       "id": "2026-11-26|lohn|funktion|lohn-freigeben#v3",
@@ -4867,35 +4917,37 @@
     },
     {
       "id": "2026-11-26|lohn|funktion|lohn-pruefassistent#v3",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : aucun lecteur au banc pour l'écran « lohnauto » ; aucun lecteur au banc pour l'écran « lohnauto » ; aucun lecteur au banc pour l'écran « monat »",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
       "banc": {
-        "verdict": "FEHLER",
+        "verdict": "PASS",
         "ergebnis": null,
-        "motif": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « lohnauto » ; aucun lecteur au banc pour l'écran « lohnauto » ; aucun lecteur au banc pour l'écran « monat »"
+        "motif": "vert"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "ok",
         "werte": []
-      }
+      },
+      "fehlt": "ecran"
     },
     {
       "id": "2026-11-26|lohn|funktion|lohn-suche-globale#v3",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : aucun lecteur au banc pour l'écran « lohnauto » ; aucun lecteur au banc pour l'écran « lohnauto »",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
       "banc": {
-        "verdict": "FEHLER",
+        "verdict": "PASS",
         "ergebnis": null,
-        "motif": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « lohnauto » ; aucun lecteur au banc pour l'écran « lohnauto »"
+        "motif": "vert"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "ok",
         "werte": []
-      }
+      },
+      "fehlt": "ecran"
     },
     {
       "id": "2026-11-26|k10-material-refus-abweichungen-nichtkonformitaetenrepository-schliessen#deckung",
@@ -4915,19 +4967,20 @@
     },
     {
       "id": "2026-11-26|k10-einsatzleiter-matverfolgung#deckung",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : aucun lecteur au banc pour l'écran « matverfolgung »",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
       "banc": {
-        "verdict": "FEHLER",
+        "verdict": "PASS",
         "ergebnis": null,
-        "motif": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « matverfolgung »"
+        "motif": "vert"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "ok",
         "werte": []
-      }
+      },
+      "fehlt": "ecran"
     },
     {
       "id": "2026-11-26|lohn|buero-eintragen|M01#v3",
@@ -5066,19 +5119,20 @@
     },
     {
       "id": "2026-11-26|k10-fuhrpark-monat#deckung",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : aucun lecteur au banc pour l'écran « monat »",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
       "banc": {
-        "verdict": "FEHLER",
+        "verdict": "PASS",
         "ergebnis": null,
-        "motif": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « monat »"
+        "motif": "vert"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "ok",
         "werte": []
-      }
+      },
+      "fehlt": "ecran"
     },
     {
       "id": "2026-11-26|lohn|buero-eintragen|M10#v3",
@@ -5127,35 +5181,37 @@
     },
     {
       "id": "2026-11-26|k10-gf-matverfolgung#deckung",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : aucun lecteur au banc pour l'écran « matverfolgung »",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
       "banc": {
-        "verdict": "FEHLER",
+        "verdict": "PASS",
         "ergebnis": null,
-        "motif": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « matverfolgung »"
+        "motif": "vert"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "ok",
         "werte": []
-      }
+      },
+      "fehlt": "ecran"
     },
     {
       "id": "2026-11-26|k10-lnb-datencenter#deckung",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : aucun lecteur au banc pour l'écran « datencenter »",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
       "banc": {
-        "verdict": "FEHLER",
+        "verdict": "PASS",
         "ergebnis": null,
-        "motif": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « datencenter »"
+        "motif": "vert"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "ok",
         "werte": []
-      }
+      },
+      "fehlt": "ecran"
     },
     {
       "id": "2026-11-26|k10-kraftstoff-refus-fzzuord-fuhrparkrepository-protokollanlegen#deckung",
@@ -5176,51 +5232,54 @@
     },
     {
       "id": "2026-11-26|k10-einsatzleiter-konto#deckung",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : aucun lecteur au banc pour l'écran « konto »",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
       "banc": {
-        "verdict": "FEHLER",
+        "verdict": "PASS",
         "ergebnis": null,
-        "motif": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « konto »"
+        "motif": "vert"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "ok",
         "werte": []
-      }
+      },
+      "fehlt": "ecran"
     },
     {
       "id": "2026-11-26|k10-kraftstoff-lage#deckung",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : aucun lecteur au banc pour l'écran « lage »",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
       "banc": {
-        "verdict": "FEHLER",
+        "verdict": "PASS",
         "ergebnis": null,
-        "motif": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « lage »"
+        "motif": "vert"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "ok",
         "werte": []
-      }
+      },
+      "fehlt": "ecran"
     },
     {
       "id": "2026-11-26|k10-gf-dokumente#deckung",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : aucun lecteur au banc pour l'écran « dokumente »",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
       "banc": {
-        "verdict": "FEHLER",
+        "verdict": "PASS",
         "ergebnis": null,
-        "motif": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « dokumente »"
+        "motif": "vert"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "ok",
         "werte": []
-      }
+      },
+      "fehlt": "ecran"
     },
     {
       "id": "2026-11-26|einsatzleiter|bericht-senden|tag#v3",
@@ -5454,13 +5513,13 @@
     },
     {
       "id": "2026-11-26|mitarbeiter|anwesenheit-lesen|M02#v3",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : aucun lecteur au banc pour l'écran « heute »",
+      "klasse": "M",
+      "stand": "M",
+      "motif": "le monde ne porte pas l'objet du geste : la semaine 23.11-29.11.26 n'existe pas au plan",
       "banc": {
-        "verdict": "FEHLER",
+        "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « heute »"
+        "motif": "la semaine 23.11-29.11.26 n'existe pas au plan"
       },
       "ecran": null,
       "orakel": {
@@ -6012,195 +6071,207 @@
     },
     {
       "id": "2026-11-26|mitarbeiter|ma-tab-lesen|baustellen#v3",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : aucun lecteur au banc pour l'écran « baustellen »",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
       "banc": {
-        "verdict": "FEHLER",
+        "verdict": "PASS",
         "ergebnis": null,
-        "motif": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « baustellen »"
+        "motif": "vert"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "ok",
         "werte": []
-      }
+      },
+      "fehlt": "ecran"
     },
     {
       "id": "2026-11-26|mitarbeiter|ma-tab-lesen|bericht#v3",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : aucun lecteur au banc pour l'écran « bericht »",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
       "banc": {
-        "verdict": "FEHLER",
+        "verdict": "PASS",
         "ergebnis": null,
-        "motif": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « bericht »"
+        "motif": "vert"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "ok",
         "werte": []
-      }
+      },
+      "fehlt": "ecran"
     },
     {
       "id": "2026-11-26|mitarbeiter|ma-tab-lesen|daten#v3",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : aucun lecteur au banc pour l'écran « daten »",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
       "banc": {
-        "verdict": "FEHLER",
+        "verdict": "PASS",
         "ergebnis": null,
-        "motif": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « daten »"
+        "motif": "vert"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "ok",
         "werte": []
-      }
+      },
+      "fehlt": "ecran"
     },
     {
       "id": "2026-11-26|mitarbeiter|ma-tab-lesen|dispo#v3",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : aucun lecteur au banc pour l'écran « dispo »",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
       "banc": {
-        "verdict": "FEHLER",
+        "verdict": "PASS",
         "ergebnis": null,
-        "motif": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « dispo »"
+        "motif": "vert"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "ok",
         "werte": []
-      }
+      },
+      "fehlt": "ecran"
     },
     {
       "id": "2026-11-26|mitarbeiter|ma-tab-lesen|ma#v3",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : aucun lecteur au banc pour l'écran « ma »",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
       "banc": {
-        "verdict": "FEHLER",
+        "verdict": "PASS",
         "ergebnis": null,
-        "motif": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « ma »"
+        "motif": "vert"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "ok",
         "werte": []
-      }
+      },
+      "fehlt": "ecran"
     },
     {
       "id": "2026-11-26|mitarbeiter|ma-tab-lesen|profil#v3",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : aucun lecteur au banc pour l'écran « profil » ; aucun lecteur au banc pour l'écran « profil »",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
       "banc": {
-        "verdict": "FEHLER",
+        "verdict": "PASS",
         "ergebnis": null,
-        "motif": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « profil » ; aucun lecteur au banc pour l'écran « profil »"
+        "motif": "vert"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "ok",
         "werte": []
-      }
+      },
+      "fehlt": "ecran"
     },
     {
       "id": "2026-11-26|mitarbeiter|ma-tab-lesen|renta#v3",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : aucun lecteur au banc pour l'écran « renta »",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
       "banc": {
-        "verdict": "FEHLER",
+        "verdict": "PASS",
         "ergebnis": null,
-        "motif": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « renta »"
+        "motif": "vert"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "ok",
         "werte": []
-      }
+      },
+      "fehlt": "ecran"
     },
     {
       "id": "2026-11-26|mitarbeiter|ma-tab-lesen|stunden#v3",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : aucun lecteur au banc pour l'écran « stunden » ; aucun lecteur au banc pour l'écran « stunden »",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
       "banc": {
-        "verdict": "FEHLER",
+        "verdict": "PASS",
         "ergebnis": null,
-        "motif": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « stunden » ; aucun lecteur au banc pour l'écran « stunden »"
+        "motif": "vert"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "ok",
         "werte": []
-      }
+      },
+      "fehlt": "ecran"
     },
     {
       "id": "2026-11-26|mitarbeiter|funktion|mitarbeiter-sans-fiche#v3",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : aucun lecteur au banc pour l'écran « ma » ; aucun lecteur au banc pour l'écran « stamm »",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
       "banc": {
-        "verdict": "FEHLER",
+        "verdict": "PASS",
         "ergebnis": null,
-        "motif": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « ma » ; aucun lecteur au banc pour l'écran « stamm »"
+        "motif": "vert"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "ok",
         "werte": []
-      }
+      },
+      "fehlt": "ecran"
     },
     {
       "id": "2026-11-26|mitarbeiter|funktion|menue-r1#v3",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : aucun lecteur au banc pour l'écran « menue »",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
       "banc": {
-        "verdict": "FEHLER",
+        "verdict": "PASS",
         "ergebnis": null,
-        "motif": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « menue »"
+        "motif": "vert"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "ok",
         "werte": []
-      }
+      },
+      "fehlt": "ecran"
     },
     {
       "id": "2026-11-26|mitarbeiter|funktion|menue-r2#v3",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : aucun lecteur au banc pour l'écran « menue »",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
       "banc": {
-        "verdict": "FEHLER",
+        "verdict": "PASS",
         "ergebnis": null,
-        "motif": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « menue »"
+        "motif": "vert"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "ok",
         "werte": []
-      }
+      },
+      "fehlt": "ecran"
     },
     {
       "id": "2026-11-26|mitarbeiter|funktion|menue-r3#v3",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : aucun lecteur au banc pour l'écran « menue »",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
       "banc": {
-        "verdict": "FEHLER",
+        "verdict": "PASS",
         "ergebnis": null,
-        "motif": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « menue »"
+        "motif": "vert"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "ok",
         "werte": []
-      }
+      },
+      "fehlt": "ecran"
     },
     {
       "id": "2026-11-26|mitarbeiter|funktion|mitarbeiter-foto#v3",
@@ -6219,19 +6290,20 @@
     },
     {
       "id": "2026-11-26|mitarbeiter|funktion|mitarbeiter-lohnabrechnung#v3",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : aucun lecteur au banc pour l'écran « profil »",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
       "banc": {
-        "verdict": "FEHLER",
+        "verdict": "PASS",
         "ergebnis": null,
-        "motif": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « profil »"
+        "motif": "vert"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "ok",
         "werte": []
-      }
+      },
+      "fehlt": "ecran"
     },
     {
       "id": "2026-11-26|mitarbeiter|funktion|mitarbeiter-meine-daten#v3",
@@ -6326,259 +6398,275 @@
     },
     {
       "id": "2026-11-26|mitarbeiter|funktion|hoch474-todosall#v3",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : aucun lecteur au banc pour l'écran « telefon-hochformat-474 »",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
       "banc": {
-        "verdict": "FEHLER",
+        "verdict": "PASS",
         "ergebnis": null,
-        "motif": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « telefon-hochformat-474 »"
+        "motif": "vert"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "ok",
         "werte": []
-      }
+      },
+      "fehlt": "ecran"
     },
     {
       "id": "2026-11-26|mitarbeiter|funktion|hoch474-ziele#v3",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : aucun lecteur au banc pour l'écran « telefon-hochformat-474 »",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
       "banc": {
-        "verdict": "FEHLER",
+        "verdict": "PASS",
         "ergebnis": null,
-        "motif": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « telefon-hochformat-474 »"
+        "motif": "vert"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "ok",
         "werte": []
-      }
+      },
+      "fehlt": "ecran"
     },
     {
       "id": "2026-11-26|mitarbeiter|funktion|hoch474-ueberwachung#v3",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : aucun lecteur au banc pour l'écran « telefon-hochformat-474 »",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
       "banc": {
-        "verdict": "FEHLER",
+        "verdict": "PASS",
         "ergebnis": null,
-        "motif": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « telefon-hochformat-474 »"
+        "motif": "vert"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "ok",
         "werte": []
-      }
+      },
+      "fehlt": "ecran"
     },
     {
       "id": "2026-11-26|mitarbeiter|funktion|hoch474-cockpit#v3",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : aucun lecteur au banc pour l'écran « telefon-hochformat-474 »",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
       "banc": {
-        "verdict": "FEHLER",
+        "verdict": "PASS",
         "ergebnis": null,
-        "motif": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « telefon-hochformat-474 »"
+        "motif": "vert"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "ok",
         "werte": []
-      }
+      },
+      "fehlt": "ecran"
     },
     {
       "id": "2026-11-26|mitarbeiter|funktion|hoch474-monat#v3",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : aucun lecteur au banc pour l'écran « telefon-hochformat-474 »",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
       "banc": {
-        "verdict": "FEHLER",
+        "verdict": "PASS",
         "ergebnis": null,
-        "motif": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « telefon-hochformat-474 »"
+        "motif": "vert"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "ok",
         "werte": []
-      }
+      },
+      "fehlt": "ecran"
     },
     {
       "id": "2026-11-26|mitarbeiter|funktion|hoch474-finanzen#v3",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : aucun lecteur au banc pour l'écran « telefon-hochformat-474 »",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
       "banc": {
-        "verdict": "FEHLER",
+        "verdict": "PASS",
         "ergebnis": null,
-        "motif": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « telefon-hochformat-474 »"
+        "motif": "vert"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "ok",
         "werte": []
-      }
+      },
+      "fehlt": "ecran"
     },
     {
       "id": "2026-11-26|mitarbeiter|funktion|hoch474-rentab#v3",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : aucun lecteur au banc pour l'écran « telefon-hochformat-474 »",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
       "banc": {
-        "verdict": "FEHLER",
+        "verdict": "PASS",
         "ergebnis": null,
-        "motif": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « telefon-hochformat-474 »"
+        "motif": "vert"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "ok",
         "werte": []
-      }
+      },
+      "fehlt": "ecran"
     },
     {
       "id": "2026-11-26|mitarbeiter|funktion|hoch474-statzuord#v3",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : aucun lecteur au banc pour l'écran « telefon-hochformat-474 »",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
       "banc": {
-        "verdict": "FEHLER",
+        "verdict": "PASS",
         "ergebnis": null,
-        "motif": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « telefon-hochformat-474 »"
+        "motif": "vert"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "ok",
         "werte": []
-      }
+      },
+      "fehlt": "ecran"
     },
     {
       "id": "2026-11-26|mitarbeiter|funktion|hoch474-dokumente#v3",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : aucun lecteur au banc pour l'écran « telefon-hochformat-474 »",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
       "banc": {
-        "verdict": "FEHLER",
+        "verdict": "PASS",
         "ergebnis": null,
-        "motif": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « telefon-hochformat-474 »"
+        "motif": "vert"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "ok",
         "werte": []
-      }
+      },
+      "fehlt": "ecran"
     },
     {
       "id": "2026-11-26|mitarbeiter|funktion|hoch474-schulungen#v3",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : aucun lecteur au banc pour l'écran « telefon-hochformat-474 »",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
       "banc": {
-        "verdict": "FEHLER",
+        "verdict": "PASS",
         "ergebnis": null,
-        "motif": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « telefon-hochformat-474 »"
+        "motif": "vert"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "ok",
         "werte": []
-      }
+      },
+      "fehlt": "ecran"
     },
     {
       "id": "2026-11-26|mitarbeiter|funktion|hoch474-urlaubverw#v3",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : aucun lecteur au banc pour l'écran « telefon-hochformat-474 »",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
       "banc": {
-        "verdict": "FEHLER",
+        "verdict": "PASS",
         "ergebnis": null,
-        "motif": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « telefon-hochformat-474 »"
+        "motif": "vert"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "ok",
         "werte": []
-      }
+      },
+      "fehlt": "ecran"
     },
     {
       "id": "2026-11-26|mitarbeiter|funktion|hoch474-bestaetigungen#v3",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : aucun lecteur au banc pour l'écran « telefon-hochformat-474 »",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
       "banc": {
-        "verdict": "FEHLER",
+        "verdict": "PASS",
         "ergebnis": null,
-        "motif": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « telefon-hochformat-474 »"
+        "motif": "vert"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "ok",
         "werte": []
-      }
+      },
+      "fehlt": "ecran"
     },
     {
       "id": "2026-11-26|mitarbeiter|funktion|hoch474-kosten#v3",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : aucun lecteur au banc pour l'écran « telefon-hochformat-474 »",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
       "banc": {
-        "verdict": "FEHLER",
+        "verdict": "PASS",
         "ergebnis": null,
-        "motif": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « telefon-hochformat-474 »"
+        "motif": "vert"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "ok",
         "werte": []
-      }
+      },
+      "fehlt": "ecran"
     },
     {
       "id": "2026-11-26|mitarbeiter|funktion|hoch474-psakleidung#v3",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : aucun lecteur au banc pour l'écran « telefon-hochformat-474 »",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
       "banc": {
-        "verdict": "FEHLER",
+        "verdict": "PASS",
         "ergebnis": null,
-        "motif": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « telefon-hochformat-474 »"
+        "motif": "vert"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "ok",
         "werte": []
-      }
+      },
+      "fehlt": "ecran"
     },
     {
       "id": "2026-11-26|mitarbeiter|funktion|hoch474-medizinisch#v3",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : aucun lecteur au banc pour l'écran « telefon-hochformat-474 »",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
       "banc": {
-        "verdict": "FEHLER",
+        "verdict": "PASS",
         "ergebnis": null,
-        "motif": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « telefon-hochformat-474 »"
+        "motif": "vert"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "ok",
         "werte": []
-      }
+      },
+      "fehlt": "ecran"
     },
     {
       "id": "2026-11-26|mitarbeiter|funktion|hoch474-lohnauto#v3",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : aucun lecteur au banc pour l'écran « telefon-hochformat-474 »",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
       "banc": {
-        "verdict": "FEHLER",
+        "verdict": "PASS",
         "ergebnis": null,
-        "motif": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « telefon-hochformat-474 »"
+        "motif": "vert"
       },
       "ecran": null,
       "orakel": {
         "ergebnis": "ok",
         "werte": []
-      }
+      },
+      "fehlt": "ecran"
     }
   ]
 }
