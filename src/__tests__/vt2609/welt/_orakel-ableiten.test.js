@@ -28,7 +28,7 @@ import { sSet } from "../../../lib/storage.js";
 import { lohnRepository } from "../../../modules/lohn/repository.js";
 import { kalenderEntfalten } from "./kalender.js";
 import { mondeJusqua, mondeMitLohn, basis, zeile, transportMatrix, KEYS, MONATE, E2,
-  wirtschaftJeBaustelle, bueroMonatJeMitarbeiter, tankgeldSeuil, lohnkonditionenDatiert, jalonMessen, woche3Messen, winterTageMessen, verriegelungMessen, dokumentAblaufMessen, varianteK7Messen, winterGesteMessen, k7KonfliktLesen, lohnZeilenMessen, verriegelungFamilieMessen, woche2027Messen, tagesZaehlerMessen } from "./messung.js";
+  wirtschaftJeBaustelle, bueroMonatJeMitarbeiter, tankgeldSeuil, lohnkonditionenDatiert, jalonMessen, woche3Messen, winterTageMessen, verriegelungMessen, dokumentAblaufMessen, varianteK7Messen, winterGesteMessen, k7KonfliktLesen, lohnZeilenMessen, verriegelungFamilieMessen, woche2027Messen, tagesZaehlerMessen, tagesJalonMessen } from "./messung.js";
 
 const MODUS = process.env.ORAKEL_ABLEITEN || "";
 const ORAKEL_PFAD = fileURLToPath(new URL("./orakel.json", import.meta.url));
@@ -544,6 +544,36 @@ describe.skipIf(MODUS !== "orakel")("dérivation · orakel.json", () => {
     expect(wg["2027-01-06"].monate[MONATE[MONATE.length - 1]]).toBe(true);
     expect(wg["2027-01-07"].ergebnis, "le verrou du mois refuse la reprise de la Freigabe").toBe("refusé");
     expect(wg["2027-01-07"].motif).toMatch(/geschlossen/);
+
+    // 13.10.2026 · LAUF 4 — LE JALON QUOTIDIEN COMPLET : les dix-neuf compteurs du monde à chacun
+    // des vingt et un jours, un monde neuf par jour. L'oracle ne les mesurait qu'à quatre dates, et
+    // l'étage des Schulungen a prouvé sur deux compteurs qu'un total juste au dernier jour peut
+    // être faux au milieu. Chaque jour du Drehbuch lit un écran : il lui faut son jour, pas la fin.
+    o.tagesJalon = await tagesJalonMessen();
+    const tj = o.tagesJalon;
+    expect(Object.keys(tj.tage).length, "les vingt et un jours").toBe(21);
+    expect(tj.zaehler.length, "les dix-neuf compteurs du bloc welt").toBe(19);
+    // ① Aucun compteur ne décroît : un recul dirait qu'un geste a été défait sans que le monde le
+    //    sache, et ce serait un rouge, pas un détail.
+    expect(tj.ruecklaeufig, "aucun compteur ne décroît d'un jour au suivant").toEqual([]);
+    // ② LA GARDE QUI VAUT TOUT : chacun des quatre jalons déjà dérivés doit se retrouver à
+    //    l'identique dans la table quotidienne. Les deux mesures passent par la même définition
+    //    (`weltZaehlerMessen`) mais sur des mondes construits séparément : si un seul nombre
+    //    diffère, c'est que la construction du monde n'est pas reproductible, et plus rien de cet
+    //    oracle ne vaut. C'est le contrôle le plus sévère que je puisse poser sur mon propre outil.
+    for (const j of JALONS) expect(tj.tage[j], `le jalon du ${j} se retrouve dans la table quotidienne`)
+      .toEqual(o.jalons[j].welt);
+    // ③ Le premier jour où chaque compteur bouge : ce que la phase F cherche quand elle demande à
+    //    partir de quand l'écran doit montrer quelque chose. Trois valent d'être nommés ici.
+    expect(tj.ersterTag["vorschuesse.beantragt"], "les avances ne bougent qu'au 09.12").toBe("2026-12-09");
+    expect(tj.ersterTag["material.verluste"], "les pertes de matériel qu'au 03.12").toBe("2026-12-03");
+    expect(tj.ersterTag["abwesenheiten.urlaub"], "et le premier Urlaub au 30.11").toBe("2026-11-30");
+    expect(Object.values(tj.ersterTag).every(Boolean), "chaque compteur bouge au moins une fois dans la fenêtre").toBe(true);
+    // Et `summe` est bien le dernier jour APLATI : comparé au jalon du dernier jour, aplati pareil.
+    const aplatir = (x, p = "") => Object.entries(x).flatMap(([k, v]) =>
+      (v && typeof v === "object" && !Array.isArray(v)) ? aplatir(v, `${p}${k}.`) : [[`${p}${k}`, v]]);
+    expect(tj.summe, "le résumé de la table est le jalon du dernier jour, aplati")
+      .toEqual(Object.fromEntries(aplatir(o.jalons[DATENSATZ.periode.bis].welt)));
 
     // 13.10.2026 · LAUF 4 — LES COMPTEURS JOUR PAR JOUR (étage 1). L'oracle portait les totaux du
     // dernier jour, 19 Schulungen et 34 Bürotage, et ne disait pas ce que l'écran doit montrer AU
