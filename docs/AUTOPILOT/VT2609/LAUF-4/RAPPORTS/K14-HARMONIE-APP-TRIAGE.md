@@ -69,7 +69,24 @@ Le fond n'est pas celui que la règle déclare en premier, c'est celui que la ca
 
 Quatre des six (allgemein, problem, material, ln) ratent le seuil non-text en sombre sur leur fond résolu ; lohn et kraftstoff passent de peu. Le clair est intact partout. La colonne des voisines vient de la teinte HSL de chaque hex (écart d'angle, le canal qui sépare des catégories mieux que la clarté) : lohn et kraftstoff sont le couple le plus proche de toute la palette (17°, à peine 3 points de clarté d'écart), et problem tombe dans le même quart chaud (0° à 42°) que les deux. Si M6 éclaircit allgemein ou material pour passer le seuil en sombre, l'une ne doit pas glisser vers l'autre (56° d'écart aujourd'hui, leur clarté est déjà quasi égale) ; si problem est éclairci, il ne doit glisser ni vers kraftstoff ni vers lohn. ln est la teinte la plus isolée (89° de sa plus proche voisine) : le moins de contrainte de voisinage pour sa correction. L'arbitrage de SENS (ces six catégories doivent rester mutuellement reconnaissables à l'écran, pas seulement chacune lisible sur son fond) revient à Wilfrid, sur cette table.
 
-Les fonds SÉLECTIONNÉS (`.tchip.on`, `.msgs-item.on`) changent encore la donne (C.ink ou C.prim en clair/sombre pour le chip, une teinte or translucide aplatie sur #1B222D pour l'item) et ratent largement des deux côtés pour plusieurs teintes : point distinct, hors du périmètre non-text de cette table, à reprendre si la coordination le demande. Je n'ai touché ni roles.js ni styles.js.
+## Addendum TOPIC_C : les fonds SÉLECTIONNÉS, même format, pour que M6 pose les valeurs en une fois
+
+Demandé par la coordination : le cas du quotidien est justement l'élément qu'on vient de choisir (`.tchip.on` dans le filtre, `.msgs-item.on` le fil ouvert dans la liste), donc son fond compte autant que le fond par défaut. Même méthode, même instrument (`_kaskade.js`), zéro code.
+
+`.tchip.on` résout à une couleur opaque directement dans les deux thèmes (pas de translucidité) : #1A2738 (C.ink) en clair, #B0893C (C.prim) en sombre. `.msgs-item.on` est opaque en clair (#F4EBD6, C.primPale) mais SA PROPRE règle sombre pose `rgba(194,154,75,.14)`, translucide : le résolveur remonte alors à l'ancêtre qui peint (`.msgs-list`, #1B222D) et compose les deux, ce qui rend #323331, un gris-charbon presque confondu avec le fond de la page (14 % d'opacité seulement).
+
+| teinte | hex | tchip.on clair (#1A2738) | tchip.on sombre (#B0893C) | msgs-item.on clair (#F4EBD6) | msgs-item.on sombre (#323331, composé) |
+|---|---|---|---|---|---|
+| allgemein | #31598A | 2,10:1 (sous le seuil) | 2,22:1 (sous le seuil) | 6,05:1 | 1,77:1 (sous le seuil) |
+| problem | #8B1E1E | 1,65:1 (sous le seuil) | 2,82:1 (sous le seuil) | 7,69:1 | 1,39:1 (sous le seuil) |
+| lohn | #8F7434 | 3,39:1 | 1,38:1 (sous le seuil) | 3,75:1 | 2,85:1 (sous le seuil) |
+| kraftstoff | #B45A1B | 3,18:1 | 1,47:1 (sous le seuil) | 4,01:1 | 2,67:1 (sous le seuil) |
+| material | #5B3E7A | 1,74:1 (sous le seuil) | 2,69:1 (sous le seuil) | 7,33:1 | 1,46:1 (sous le seuil) |
+| ln | #2F6B33 | 2,35:1 (sous le seuil) | 1,98:1 (sous le seuil) | 5,41:1 | 1,98:1 (sous le seuil) |
+
+Trois des quatre fonds sélectionnés sont en échec large : tchip.on sombre et msgs-item.on sombre ratent les SIX teintes (rien ne passe, lohn s'en approche le plus à 2,85:1), tchip.on clair rate les quatre mêmes qu'au repos (allgemein, problem, material, ln) et msgs-item.on clair, lui, passe les six sans exception (le fond pâle C.primPale porte assez de clarté pour tout le monde). Le non-sélectionné n'était donc que la moitié du problème : le sombre sélectionné est pire, pas pareil.
+
+Les voisines par teinte restent celles de la première table (une propriété de la palette elle-même, indépendante du fond : lohn/kraftstoff à 17°, problem dans leur quart chaud, allgemein/material à 56° de clarté quasi égale, ln isolée à 89°). Toute valeur neuve que M6 pose pour un des quatre fonds sombres (où presque rien ne passe) doit donc satisfaire les QUATRE fonds à la fois pour chaque teinte, ou sinon donner à chaque teinte une déclaration PAR fond (ce que la feuille sait déjà faire, le `--tc` custom property du tchip s'y prêterait), et respecter ces mêmes voisinages dans les deux cas. Zéro code ; roles.js et styles.js non touchés.
 
 ⑤ idx189 (bandeau STAGING, src/main.jsx, 628 occ) : attribué à M4, non touché.
 
