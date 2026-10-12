@@ -109,9 +109,9 @@ describe("LAUF 4 · K9 · les noms d'écran du Drehbuch", () => {
     // MESURÉ le 12.10 (soir, tête 04c24e2f4+, 513e porte fondue avec ses essais
     // du registre, 135 citations recalibrées) : 14 550 noms. ok et refus
     // suivent la même mesure, le garde-fou reste ok + refus = tout.
-    expect(namen.length).toBe(14588);
-    expect(ok).toBe(13867);
-    expect(refus).toBe(721);
+    expect(namen.length).toBe(14622);
+    expect(ok).toBe(13898);
+    expect(refus).toBe(724);
     expect(ok + refus).toBe(namen.length);
     // Et les 724 se répartissent sur CINQ raisons seulement, toutes nommées :
     // ce qui reste à reprendre est donc une liste courte, pas un brouillard.
@@ -152,7 +152,18 @@ describe("LAUF 4 · K9 · les noms d'écran du Drehbuch", () => {
     expect(gezaehlt).toBe(715);
     // et les comptes de gestes n'ont pas bougé d'un pouce : l'échelle enrichit
     // le diagnostic, elle n'a jamais empêché le joueur d'arriver quelque part.
-    expect(r.spielbar).toBe(2691);   // train 2 (socle 439002bca), sur les 28 jours
-    expect(r.nurTrocken).toBe(0);     // plus un seul geste qui ne passe qu'à blanc
+    // CONFLIT DU TRAIN 3, RÉSOLU PAR LA MESURE ET NON PAR UN CÔTÉ. Les deux
+    // côtés montaient le même compteur depuis 2 684 : le socle +60 (K16 rouvre
+    // les soixante lecteurs d'écran P5 des 30.11, 01.12 et 02.12, écartés au
+    // motif « P5-A-OUVRIR : ouverture null », périmé depuis que `p5.mjs` ouvre
+    // par la table de l'app), et moi +7 (`data-geste` et la passe DSL).
+    // Prendre un côté aurait effacé l'autre. Mesuré sur l'arbre FUSIONNÉ :
+    // 2 751, soit 2 684 + 60 + 7 — les deux ensembles sont donc disjoints,
+    // et c'est une mesure, pas l'hypothèse qu'on m'avait dit de ne pas faire.
+    expect(r.spielbar).toBe(2751);
+    // le socle n'a pas touché aux « à blanc seulement » : mon 0 tient, donc
+    // aucun des soixante rouverts ne passe qu'à blanc (la seconde vérification
+    // demandée par la coordination).
+    expect(r.nurTrocken).toBe(0);
   });
 });

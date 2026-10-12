@@ -1,0 +1,11 @@
+{
+  "familie": "rz-nk-erklaerung-zurueckziehen",
+  "schirm": "abweichungen",
+  "braucht": [],
+  "toren": ["nichtkonformitaetenRepository.erklaerungZurueckziehen"],
+  "schritte": [
+    { "warte": "nk.geste.erklaerung-zurueck" },
+    { "klick": "nk.geste.erklaerung-zurueck" }
+  ],
+  "anmerkung": "src/modules/audit/components/NkRegister.jsx:385, bouton « Frage zurückziehen », rendu par le composant Geste qui porte data-anker={anker} (ligne 113) ; l'écran est abweichungen (confirmé par l'inventaire des 68 vues)."
+}

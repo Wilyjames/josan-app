@@ -1,0 +1,9 @@
+# K6A — état (2026-10-12)
+
+**RENDU** : les deux fichiers du mandat, `drehbuch/2026-12-03.v3.json` et `2026-12-04.v3.json` (branche `lauf4-k6a-tage`, dernier commit `8093b1bf5`). Juge K9 à 0 à reprendre sur ces deux fichiers (166/166 et 92/92 jouables), `geste-schema` 0 faute. Non encore vu passer de signature côté coordination — je ne la fabrique pas.
+
+**BLOQUÉ** (hors mandat initial, pris en renfort sur la mobilisation du 12.10, resserrée au 03.12 seul) : `2026-12-03.kontrolle.json` (K4) porte 230 gestes à reprendre. Cause unique mesurée : `kontrollen.mjs` connaît déjà `FAKTEN.ansicht`/`.anker` par porte mais ne les transmet jamais au geste. Câbler ça réglerait 153/164 portes « essai interdit sans ancre » et 19/25 « lecteur » d'un coup. Le classeur de permissions de cette fenêtre a refusé toute modification de `kontrollen.mjs` (« Modify Shared Resources »), deux fois, y compris une lecture `node --check` ; le fichier généré lui-même interdit l'édition à la main (« relancer le générateur »). Dans ce cadre (catalogue additif seul, `scripts/v10/lauf4/ecran/rezepte/`, aucun fichier partagé touché), j'ai posé 6 gabarits vérifiés un à un dans le code : « aucune recette » 26 → 15. Deux candidats de plus examinés et écartés (ancre réelle mais ciblage de cellule/ligne hors du vocabulaire des pas — jamais une ancre inventée).
+
+**Je propose** : qu'une fenêtre sans cette restriction (K4 ou K16V) câble `FAKTEN.ansicht`/`.anker` dans `geste()` et corrige `objektLesen` (prose `f.schirm` → vraie vue `f.ansicht`) dans `kontrollen.mjs`, puis relance le générateur sur 03.12 et 04.12 — gain estimé : la quasi-totalité des 220 restants hors `basis`. Détail complet et journal des décisions dans `RAPPORTS/K6A.md`.
+
+Aucune pose sur `v2-socle` faite ni tentée ; sources seulement, sur ma branche.

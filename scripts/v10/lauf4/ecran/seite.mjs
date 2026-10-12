@@ -642,14 +642,60 @@ export function geheInDerSeite(pfad) {
  * l'adresse après 1,5 s (App.jsx:4636-4665). On attend donc 2 s que
  * l'adresse TIENNE avant de dire l'écran ouvert. Rend { ok, grund }.
  */
+/**
+ * CE QUI EST OUVERT PAR-DESSUS L'ÉCRAN MANGE LES CLICS, et il faut le refermer
+ * avant d'enchaîner.
+ *
+ * Mesuré au navigateur par la fenêtre de la porte 3 le 13.10 : la fiche du
+ * Datencenter s'ouvre en MODAL dont le fond `.modal-bg` intercepte TOUS les
+ * clics, le menu devient inatteignable, et c'est ce qui a arrêté sa première
+ * passe. Sans cette fermeture, tous les pas suivants échouent sur un sol muet
+ * et on lit ça comme des ancres absentes.
+ *
+ * On referme par le `×` de la maison (`.m-x`, vingt occurrences dans `src/`),
+ * qui est un pur fermer : pour la fiche du Datencenter il appelle
+ * `setAnsicht(null)` (`DatencenterView.jsx:740`) et n'écrit rien.
+ *
+ * UNE EXCEPTION, ET ELLE COMPTE : une BOÎTE DE QUESTION (`.frage-box`) ne se
+ * referme jamais ainsi, parce que son `×` ANNULE la demande. Une question
+ * ouverte se RÉPOND par le pas `bestaetige`, elle ne se ferme pas. Rend
+ * { geschlossen, grund }.
+ */
+export async function fensterSchliessen(page, { timeoutMs = 4000 } = {}) {
+  const lage = await page.evaluate(() => {
+    const sichtbar = (e) => !!(e && (e.offsetParent || e.getClientRects().length));
+    const modale = Array.from(document.querySelectorAll(".modal-bg")).filter(sichtbar);
+    if (!modale.length) return { offen: false };
+    const m = modale[modale.length - 1];
+    const frage = !!m.querySelector(".frage-box");
+    const x = m.querySelector("button.m-x");
+    const titel = ((m.querySelector(".modal-h b") || {}).textContent || "").trim().slice(0, 60);
+    return { offen: true, frage, hatX: !!x && sichtbar(x), titel, anzahl: modale.length };
+  });
+  if (!lage.offen) return { geschlossen: false, grund: "rien par-dessus l'écran" };
+  if (lage.frage) return { geschlossen: false, grund: `une boîte de question est ouverte (« ${lage.titel} ») : elle se répond par « bestaetige », elle ne se ferme pas` };
+  if (!lage.hatX) return { geschlossen: false, grund: `une fenêtre est ouverte par-dessus l'écran (« ${lage.titel} ») et ne porte pas de « × » : elle ne se referme pas d'elle-même` };
+  // « .m-x » et non « button.m-x » : le second n'est pas reconnu comme un
+  // sélecteur par la maison (`istSelektor`) et serait cherché comme une ancre.
+  const k = await klicken(page, ".m-x", { timeoutMs });
+  if (!k.ok) return { geschlossen: false, grund: `le « × » de « ${lage.titel} » ne s'est pas cliqué : ${k.grund}` };
+  const reste = await page.evaluate(() => Array.from(document.querySelectorAll(".modal-bg")).filter((e) => !!(e.offsetParent || e.getClientRects().length)).length);
+  return { geschlossen: reste < lage.anzahl, grund: reste < lage.anzahl ? `fenêtre « ${lage.titel} » refermée par son « × »` : `le « × » de « ${lage.titel} » a été cliqué, la fenêtre est toujours là` };
+}
+
 export async function navigieren(page, pfad, { haltenMs = 2000, warten = (ms) => new Promise((r) => setTimeout(r, ms)) } = {}) {
+  // Ce qui est ouvert par-dessus l'écran mange les clics : on le referme avant
+  // de demander une adresse, sinon le menu est inatteignable (fensterSchliessen).
+  const zu = await fensterSchliessen(page).catch(() => ({ geschlossen: false, grund: "fermeture non tentée" }));
   const art = await page.evaluate(geheInDerSeite, pfad);
-  if (art === "schon") return { ok: true, grund: `déjà sur ${pfad}` };
+  const vorher = zu.geschlossen ? `${zu.grund} ; ` : "";
+  if (art === "schon") return { ok: true, grund: `${vorher}déjà sur ${pfad}` };
   await warten(haltenMs);
   const jetzt = await page.evaluate(() => location.pathname);
-  if (jetzt === pfad || jetzt.startsWith(pfad + "/")) return { ok: true, grund: `écran ${pfad}` };
+  if (jetzt === pfad || jetzt.startsWith(pfad + "/")) return { ok: true, grund: `${vorher}écran ${pfad}` };
   const refus = await refusGelesen(page);
-  return { ok: false, ursache: "schirm", grund: `l'adresse ${pfad} n'a pas tenu (l'app est sur ${jetzt})${refus ? ` : « ${refus} »` : ""}` };
+  return { ok: false, ursache: "schirm", grund: `${vorher}l'adresse ${pfad} n'a pas tenu (l'app est sur ${jetzt})${refus ? ` : « ${refus} »` : ""}`
+    + (!zu.geschlossen && /par-dessus l'écran/.test(zu.grund) ? ` — ${zu.grund}` : "") };
 }
 
 /** Autonome : ce profil voit-il cette entrée de menu ? (les entrées sont toujours dans le DOM, repliées ou non) */

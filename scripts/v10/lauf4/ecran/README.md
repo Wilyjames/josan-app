@@ -186,11 +186,27 @@ Une valeur `"$eingabe.<chemin>"` se lit dans `eingabe` du geste, **dans l'ancre 
 
 **Un chemin cité qui ne se lit pas ne devient jamais du vide** : une ancre à trou cliquerait la mauvaise ligne, ou rien, et on appellerait ça un vert. Trois gardes : `pruefeSchritte` le dit **avant le premier clic** quand on lui donne `eingabe` ; le joueur transforme le refus en cause `rezept` au lieu de lever au milieu du geste ; et `fehlendeWerte` compte les chemins cités **en plus** de `braucht`, si bien qu'un gabarit qui cite `${eingabe.id}` l'exige sans que son auteur ait à le répéter.
 
+### Ce qui est ouvert par-dessus l'écran mange les clics
+
+Mesuré au navigateur par la fenêtre de la porte 3 le 13.10 : la fiche du Datencenter s'ouvre en **modal** dont le fond `.modal-bg` intercepte **tous** les clics, le menu devient inatteignable, et c'est ce qui a arrêté sa première passe. Sans fermeture, tous les pas suivants échouent sur un sol muet, et on lit ça comme des ancres absentes.
+
+`navigieren` referme donc ce qui est ouvert avant de demander une adresse, par le `×` de la maison (`.m-x`, vingt occurrences dans `src/`), qui est un pur fermer : pour la fiche du Datencenter il appelle `setAnsicht(null)` (`DatencenterView.jsx:740`) et n'écrit rien. Le fait est dit dans le motif du pas, jamais silencieux.
+
+**Une exception, et elle compte : une boîte de question (`.frage-box`) ne se referme jamais ainsi**, parce que son `×` **annulerait** la demande. Une question ouverte se répond par le pas `bestaetige`. Et une fenêtre sans `×` n'est pas forcée : on le dit, au lieu de cliquer au hasard pour sortir.
+
+### Une preuve d'ancre n'écrit jamais dans le monde
+
+Règle de la porte 3, devenue opposable le 13.10 : une livraison qui montre un bouton d'exécution cliqué pour prouver une ancre est refusée. Elle avait trouvé `assistent.befehl.ja` né et actif à l'écran, l'a compté, et ne l'a jamais cliqué.
+
+Chez cet exécuteur la règle est **câblée, pas documentée** : les pas qui lisent (`lies`, `warte`) ne cliquent pas — `schreibt()` dit qu'ils n'agissent pas, et `lesenPruefen`, `befundLesen`, `zahlLesen`, `wertPasst`, `zustandPasst` n'ont aucun clic dans leur corps. À blanc, aucun pas qui agit ne se joue du tout. Les seules fonctions qui cliquent sont `klicken`, `waehlen`, le choix de profil dans `ankommen`, et la fermeture d'une fenêtre — et un banc le tient en relisant le source (`ecran-schritte` ⑱) : si un clic apparaissait ailleurs, il rougirait.
+
 ### Ce qui est servi est confronté au manifeste, avant toute mesure
 
 `manifestPruefen` vérifie la copie **sur le disque**, et ne dit rien de ce qu'un serveur répond. Un Vite oublié sur le port, une copie d'avant, ou un serveur lancé depuis un autre arbre répondent tout aussi bien sur `lauf4.staging.localhost:4609` — et on signerait un vert sur l'app de quelqu'un d'autre. La fenêtre Plugin l'a payé le 13.10 sur son propre terrain : son volet d'aperçu, lancé par NOM, servait l'arbre du checkout principal, **1 477 670 octets contre 1 628 911 attendus**, et quatre marqueurs à zéro occurrence.
 
 Son terrain n'est pas celui de ce lot (un Vite avec `?dev=dispo`, pas la copie figée : `?dev=dispo` y est mort, le build de production fermant `harnischKonto` par `import.meta.env.DEV`), mais la discipline l'est : **on vérifie par marqueur AVANT de mesurer.** Et comme la copie est figée, le marqueur est le meilleur possible — le sha256 du **morceau d'entrée tel qu'il est servi**, confronté à `KOPIE-MANIFEST.json`. Le joueur le fait **avant d'ouvrir un navigateur**, et refuse de démarrer sinon, en nommant les deux empreintes.
+
+Le manifeste porte aussi **le commit de l'arbre d'où sort la copie** (`baum`), et le joueur l'écrit au démarrage à côté du marqueur. Demandé par la coordination le 13.10 : la séance de la porte 3 avait tourné sur un arbre d'un cran en arrière du socle — sans conséquence cette fois, mais l'écart grandit train après train, et une séance qui ne nomme pas l'arbre servi ne se vérifie pas. Un arbre sale au moment du gel est dit comme tel. Hors d'un dépôt, le manifeste porte `null` : « inconnu » est une information, un hash inventé non.
 
 Deux autres précautions tiennent déjà, et il vaut la peine de dire pourquoi : « Profil wählen » n'est pas l'app, donc `ankommen` traverse cette porte quand une seule tuile s'offre et **refuse de deviner** quand il y en a plusieurs (`« Profil wählen » offre N tuiles : le profil à choisir n'est pas nommé`) ; et le premier chargement se paie avant la montre, avec son budget propre (`--erste-ms`, 180 000 par défaut, là où 90 s était un pari — la fenêtre Plugin a mesuré 110 s pour un premier chargement, sur un Vite à froid et non sur la copie servie depuis le disque).
 

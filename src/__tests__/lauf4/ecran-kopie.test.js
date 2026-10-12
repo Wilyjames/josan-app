@@ -20,7 +20,7 @@ import http from "node:http";
 import { Buffer } from "node:buffer";
 import {
   eintrittAusIndex, headersParsen, headersFuer, hostErlaubt, pfadAufloesen, manifestBauen, manifestPruefen, servieren, einfrieren,
-  paketHolen, verweiseFinden, MANIFEST, serviertePruefen,
+  paketHolen, verweiseFinden, MANIFEST, serviertePruefen, baumHash,
 } from "../../../scripts/v10/lauf4/ecran/kopie.mjs";
 
 const INDEX = '<!doctype html><html><head><script type="module" crossorigin src="/assets/index-B5qs7fIN.js"></script><link rel="stylesheet" href="/assets/index-Ab.css"></head><body><div id="root"></div></body></html>';
@@ -186,5 +186,26 @@ describe("LAUF 4 · K9 · la copie figée", () => {
     // un manifeste qui ne nomme pas son entrée, ou sans son sha : on le DIT
     expect((await serviertePruefen({ basis, manifest: {} })).grund).toMatch(/ne nomme pas son morceau d'entrée/);
     expect((await serviertePruefen({ basis, manifest: { eintritt: "x.js" } })).grund).toMatch(/ne porte pas le sha256/);
+  });
+
+  it("⑧ la copie figée dit DE QUEL ARBRE elle sort, et n'invente pas un hash", () => {
+    // Demandé par la coordination le 13.10 : la séance de la porte 3 avait
+    // tourné sur un arbre d'un cran en arrière du socle. Sans conséquence
+    // cette fois, mais l'écart grandit train après train, et une séance qui ne
+    // nomme pas l'arbre servi ne se vérifie pas. Le manifeste portait la
+    // source et l'heure du gel, pas le commit.
+    const h = baumHash(() => "abc123\n");
+    expect(h).toMatchObject({ commit: "abc123" });
+    expect(typeof h.schmutzig).toBe("boolean");
+    // un arbre sale au moment du gel est DIT, parce que la copie ne vaut alors
+    // pas exactement ce commit
+    const sale = baumHash((cmd) => (cmd[0] === "rev-parse" ? "def456\n" : " M src/x.js\n"));
+    expect(sale).toEqual({ commit: "def456", schmutzig: true });
+    // HORS D'UN DÉPÔT, on rend null : « inconnu » est une information, un hash
+    // inventé n'en est pas une
+    expect(baumHash(() => { throw new Error("not a git repository"); })).toBe(null);
+    // et sur l'arbre d'ici, le vrai commit sort
+    const vrai = baumHash();
+    expect(vrai === null || /^[0-9a-f]{40}$/.test(vrai.commit)).toBe(true);
   });
 });

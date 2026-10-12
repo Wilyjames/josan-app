@@ -23,7 +23,8 @@ import {
   SCHRITT_ARTEN, schrittArt, schritteVon, pruefeSchritte, schreibt, wertAufloesen, schritteAufloesen, aktionsAnker, mitDoppelklick, trockenAnker, trockenSchritte, ankerGegenBanc, zitiertePfade,
 } from "../../../scripts/v10/lauf4/ecran/schritte.mjs";
 import { rezeptFuerGeste } from "../../../scripts/v10/lauf4/ecran/rezepte.mjs";
-import { ankerSelektor, schirmAdresse, schirmForm, montagVon, zahlLesen, wertPasst, zustandPasst, wiederholtPruefen, probeDatei } from "../../../scripts/v10/lauf4/ecran/seite.mjs";
+import { FakeBrowser, neueSzene, fakeState } from "../../../scripts/v10/lauf4/ecran/doublure.mjs";
+import { ankerSelektor, schirmAdresse, schirmForm, montagVon, zahlLesen, wertPasst, zustandPasst, wiederholtPruefen, probeDatei, fensterSchliessen } from "../../../scripts/v10/lauf4/ecran/seite.mjs";
 import { kameraArgs, kameraFolien, kameraVorbereiten, barcodeQuelle } from "../../../scripts/v10/lauf4/ecran/kamera.mjs";
 
 const ECRAN = join(dirname(fileURLToPath(import.meta.url)), "..", "..", "..", "scripts", "v10", "lauf4", "ecran");
@@ -373,5 +374,68 @@ describe("LAUF 4 · K9 · les pas d'un geste", () => {
     // et l'interpolation reste la façon de viser UNE ligne précise
     expect(wertAufloesen('[data-anker="dossier.geste"][data-geste="${eingabe.geste}"]', { geste: "wieder" }))
       .toBe('[data-anker="dossier.geste"][data-geste="wieder"]');
+  });
+
+  it("⑰ ce qui est ouvert par-dessus l'écran se referme, SAUF une boîte de question", async () => {
+    // Mesuré au navigateur par la fenêtre de la porte 3 le 13.10 : la fiche du
+    // Datencenter s'ouvre en modal dont le fond `.modal-bg` intercepte TOUS
+    // les clics, et c'est ce qui a arrêté sa première passe. Sans fermeture,
+    // les pas suivants échouent sur un sol muet et on lit ça comme des ancres
+    // absentes.
+    const seite = async (modal) => {
+      const browser = new FakeBrowser({ szenen: { "p-rolle-lohn": neueSzene({ modal }) } });
+      const ctx = await browser.newContext({ storageState: fakeState("p-rolle-lohn") });
+      return { page: await ctx.newPage(), ctx };
+    };
+    // rien d'ouvert : rien à faire
+    const vide = await seite(null);
+    expect(await fensterSchliessen(vide.page)).toMatchObject({ geschlossen: false, grund: "rien par-dessus l'écran" });
+
+    // une fiche ouverte, avec son « × » : refermée, et le fait est dit
+    const fiche = await seite({ titel: "Nachweis 2026-11", mitX: true });
+    const r1 = await fensterSchliessen(fiche.page);
+    expect(r1.geschlossen).toBe(true);
+    expect(r1.grund).toMatch(/« Nachweis 2026-11 » refermée par son « × »/);
+
+    // UNE BOÎTE DE QUESTION NE SE FERME PAS : son « × » annulerait la demande
+    const frage = await seite({ titel: "Wirklich löschen?", frage: true, mitX: true });
+    const r2 = await fensterSchliessen(frage.page);
+    expect(r2.geschlossen).toBe(false);
+    expect(r2.grund).toMatch(/se répond par « bestaetige », elle ne se ferme pas/);
+    expect(frage.page.journal.some((j) => j.tat === "click")).toBe(false);   // RIEN n'a été cliqué
+
+    // une fenêtre sans « × » : on le DIT, au lieu de cliquer au hasard pour sortir
+    const sans = await seite({ titel: "Sans sortie" });
+    expect((await fensterSchliessen(sans.page)).grund).toMatch(/ne porte pas de « × »/);
+
+    // le « × » cliqué mais la fenêtre reste : on ne prétend pas l'avoir fermée
+    const collante = await seite({ titel: "Collante", mitX: true, schliesst: false });
+    const r4 = await fensterSchliessen(collante.page);
+    expect(r4.geschlossen).toBe(false);
+    expect(r4.grund).toMatch(/est toujours là/);
+  });
+
+  it("⑱ une preuve d'ancre n'écrit jamais dans le monde : seuls les pas qui agissent cliquent", () => {
+    // Règle demandée par la porte 3 le 13.10, après avoir trouvé
+    // `assistent.befehl.ja` NÉ ET ACTIF à l'écran : elle l'a compté et ne l'a
+    // jamais cliqué, ce qui était la bonne conduite.
+    const quelle = readFileSync(join(ECRAN, "seite.mjs"), "utf8");
+    // les seules lignes qui cliquent appartiennent à klicken, waehlen, au choix
+    // de profil et à la fermeture d'une fenêtre : jamais à une lecture
+    const zeilen = quelle.split("\n");
+    const klicks = zeilen.map((z, i) => [i + 1, z]).filter(([, z]) => /\.(click|dblclick)\(/.test(z));
+    expect(klicks.length).toBeGreaterThan(0);
+    for (const [nr] of klicks) {
+      const kopf = zeilen.slice(0, nr).reverse().find((x) => /^export (async )?function |^async function |^function /.test(x)) || "";
+      const name = (/function (\w+)/.exec(kopf) || [])[1] || "(inconnue)";
+      expect(["klicken", "waehlen", "ankommen", "fensterSchliessen"], `ligne ${nr} dans ${name}`).toContain(name);
+    }
+    // et la lecture ne clique pas : ni befundLesen, ni lesenPruefen
+    for (const f of ["befundLesen", "lesenPruefen", "zahlLesen", "wertPasst", "zustandPasst"]) {
+      const i = quelle.indexOf(`function ${f}`);
+      expect(i, f).toBeGreaterThan(0);
+      const corps = quelle.slice(i, quelle.indexOf("\nexport ", i + 10));
+      expect(corps, f).not.toMatch(/\.(click|dblclick)\(/);
+    }
   });
 });
