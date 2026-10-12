@@ -5527,9 +5527,31 @@
    "text": "L'Einsatzleitung déclare faite son Aufgabe de l'arrivée de M16, preuve à l'appui : la première Schicht est constatée",
    "rezept": {
     "familie": "aufgabe-erledigt",
-    "anker": [
-     "einsatzleiter-todos-meine-aufgaben"
-    ]
+    "schirm": "todos",
+    "schritte": [
+     {
+      "geh": "todos"
+     },
+     {
+      "klick": "aufgabe-panel-zeile",
+      "nav": true
+     },
+     {
+      "warte": "aufgabe-panel-befehle"
+     },
+     {
+      "klick": "aufgabe-panel-erledigen",
+      "nav": true
+     },
+     {
+      "fuelle": "aufg-eingabe-erledigen",
+      "wert": "$eingabe.nachweis"
+     },
+     {
+      "klick": "aufgabe-panel-bestaetigen"
+     }
+    ],
+    "quelle": "src/modules/todo/aufgabe.js:390 et AufgabePanel.jsx:241-320"
    }
   },
   {
@@ -6099,9 +6121,23 @@
    "text": "Le Teamleiter, qui avait donné l'Aufgabe, la valide : l'arrivée de M16 est close côté Einsatzleitung",
    "rezept": {
     "familie": "aufgabe-pruefen",
-    "anker": [
-     "teamleiter-aufgabe-pruefung"
-    ]
+    "schirm": "todosall",
+    "schritte": [
+     {
+      "geh": "todosall"
+     },
+     {
+      "klick": "aufgabe-panel-zeile",
+      "nav": true
+     },
+     {
+      "warte": "aufgabe-panel-befehle"
+     },
+     {
+      "klick": "aufgabe-panel-pruefen"
+     }
+    ],
+    "quelle": "src/modules/todo/aufgabe.js:390 et AufgabePanel.jsx:241-320"
    }
   },
   {
