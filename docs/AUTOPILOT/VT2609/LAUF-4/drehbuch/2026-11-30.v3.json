@@ -1013,7 +1013,8 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-fahrgemeinschaft"
+     "anker": "mitarbeiter-fahrgemeinschaft",
+     "konto": "p-vt2609-m03"
     },
     {
      "profil": "einsatzleiter",
@@ -1100,7 +1101,8 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-fahrgemeinschaft"
+     "anker": "mitarbeiter-fahrgemeinschaft",
+     "konto": "p-vt2609-m11"
     },
     {
      "profil": "einsatzleiter",
@@ -1187,7 +1189,8 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-fahrgemeinschaft"
+     "anker": "mitarbeiter-fahrgemeinschaft",
+     "konto": "p-vt2609-m13"
     },
     {
      "profil": "einsatzleiter",
@@ -9814,7 +9817,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "lecteur mitarbeiter sans konto nommé : le geste (une passe de couverture générique) ne vise aucun homme précis, aucune source dans eingabe ni dans l'id pour en nommer un sans en inventer"
    },
    "id": "2026-11-30|kraftstoff|funktion|kfv-r1#v3",
    "uhr": "2026-11-30T13:02",
@@ -10483,7 +10487,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "lecteur mitarbeiter sans konto nommé : le geste (une passe de couverture générique) ne vise aucun homme précis, aucune source dans eingabe ni dans l'id pour en nommer un sans en inventer"
    },
    "id": "2026-11-30|kraftstoff|funktion|kfv-r2#v3",
    "uhr": "2026-11-30T13:03",
