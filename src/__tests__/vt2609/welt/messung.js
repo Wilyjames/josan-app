@@ -22,7 +22,10 @@ import { abgeleiteteKosten } from "../../../modules/statistik/sammler.js";
 import { kostenAusFuhrpark } from "../../../modules/statistik/hooks.js";
 import { erloesStufenJeBaustelle, lueckenJeBaustelle, vollstaendigkeit, defizitUrteil } from "../../../modules/statistik/wirtschaft.js";
 import { TANK_PRUEFUNG_STANDARD } from "../../../modules/unterkunft/tankgeld.js";
-import { weltBauen, stammdatenLesenNorm, DATENSATZ, baustelleName } from "./welt.js";
+import { readFileSync } from "node:fs";
+import { abschlussRepository } from "../../../modules/abschluss/repository.js";
+import { rechnungRepository } from "../../../modules/ln/rechnungRepository.js";
+import { weltBauen, stammdatenLesenNorm, DATENSATZ, baustelleName, AKTEURE, alsAkteur } from "./welt.js";
 import { kalenderSpielen } from "./kalender.js";
 
 export const KEYS = DATENSATZ.baustellen.map((b) => b.key);
@@ -353,4 +356,74 @@ export async function woche3Messen(W) {
       unterkunftZuordnungen: ukZu.map((z) => ({ von: z.von, bis: z.bis, geplant: z.geplant })),
     },
   };
+}
+
+// ============================================================
+//  12.10.2026 · LAUF 4 — LES SEPT JOURS D'HIVER (lot K8) ET LE VERROU DU MOIS.
+//
+//  Deux lecteurs, pour que les gestes de régression de K8 et le comparateur
+//  sachent leur attendu AVANT d'être écrits, et que l'oracle le dise de ce que
+//  l'app FAIT aujourd'hui — jamais de ce qu'elle devrait faire.
+// ============================================================
+
+/** Pour chacun des sept jours d'hiver du sol : ce que les moteurs répondent. Le monde ne joue pas
+ *  ces jours ; ils sont hors fenêtre. `W` est le monde au dernier jour. */
+export async function winterTageMessen(W) {
+  const w3 = DATENSATZ.woche3 || {};
+  const feiertage = new Set(DATENSATZ.zuschlaege.feiertage || []);
+  const sonntage = new Set(DATENSATZ.periode.sonntage || []);
+  const samstage = new Set(DATENSATZ.periode.samstage || []);
+  const abschluss = (await sGet("state:monatsabschluss", {})) || {};
+  const WOCHENTAGE = ["Sonntag", "Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag"];
+  const regel = (DATENSATZ.zuschlaege.regeln || []).find((r) => r.typ === "feiertag") || {};
+  const out = { _: "Les sept jours d'hiver des gestes de régression (sol : woche3.winterTage), hors fenêtre du test. `feiertagImSol` est ce que le MOTEUR voit : la liste du monde est vide, donc aucune majoration FZ, ce qui est le fait du calendrier et non du barème (la règle reste active à "
+    + (regel.proz != null ? regel.proz : "?") + " %).", fzRegel: { proz: regel.proz, aktiv: !!regel.aktiv }, tage: {} };
+  for (const t of w3.winterTage || []) {
+    const [a, m, j] = t.datum.split("-").map(Number);
+    const monat = t.datum.slice(0, 7);
+    const dieses = W.einsaetze.filter((e) => isoLokal(e.date) === t.datum);
+    out.tage[t.datum] = {
+      name: t.name, wochentag: WOCHENTAGE[new Date(a, m - 1, j).getDay()],
+      feiertagGesetzlich: !!t.feiertagGesetzlich, laender: t.laender || [],
+      feiertagImSol: feiertage.has(t.datum), sonntagImSol: sonntage.has(t.datum), samstagImSol: samstage.has(t.datum),
+      monat, monatImLauf: MONATE.includes(monat),
+      monatsabschluss: ((abschluss[monat] || {}).status) || null,
+      schichtenImPlan: dieses.length, davonUnbestaetigt: dieses.filter((e) => e.unbestaetigt).length,
+      lohn: E2(dieses.reduce((s, e) => s + (+W.geld.lohnBy[e.id] || 0), 0)),
+      baustellen: [...new Set(dieses.map((e) => e.baustelle))],
+    };
+  }
+  return out;
+}
+
+/** Le verrou du mois sur le rattachement d'une facture, MESURÉ : les trois gestes du 16.12 (sol :
+ *  woche3.monatsverriegelung) joués par leurs portes, et la lecture de la fonction serveur. Ce
+ *  lecteur ÉCRIT dans MEM (il clôt, rouvre et rattache) : il se joue sur un monde jetable. */
+export async function verriegelungMessen() {
+  const v = DATENSATZ.woche3.monatsverriegelung;
+  const [dez, nov] = [v.schritte[0].monat, v.schritte[1].monat];
+  const essai = async (fn) => { try { await fn(); return { ergebnis: "accepté", motif: null }; }
+    catch (e) { return { ergebnis: "refusé", motif: String((e && e.message) || e) }; } };
+  const out = { _: "Ce que l'app FAIT aujourd'hui du verrou du mois sur le rattachement d'une facture (BEFUNDE du 12.10, classes A et C ; décision de Wilfrid : rien n'est resserré avant le test). Mesuré par les portes, sur un monde jetable.", datum: v.datum };
+  out.dezemberSchliessen = await essai(() => alsAkteur(AKTEURE.lohn, () =>
+    abschlussRepository.schliessen({ monat: dez, akteur: AKTEURE.lohn.name, rolle: "lohn" })));
+  out.novemberOeffnen = await essai(() => alsAkteur(AKTEURE.master, () =>
+    abschlussRepository.oeffnen({ monat: nov, grund: "Korrektur nach dem Abschluss (Kette T8)", akteur: AKTEURE.master.name, rolle: "master" })));
+  out.monate = { [nov]: await abschlussRepository.istGeschlossen(nov), [dez]: await abschlussRepository.istGeschlossen(dez) };
+  const r = DATENSATZ.rechnungen[0];
+  const z = v.schritte[2];
+  out.endetImGeschlossenenMonat = { von: z.von, bis: z.bis,
+    ...(await essai(() => alsAkteur(AKTEURE.lnb, () => rechnungRepository.zeitraumZuordnen({
+      keys: ["vt2609-verriegelung-probe"], nr: r.nr, betrag: r.betrag, von: z.von, bis: z.bis,
+      akteur: AKTEURE.lnb.name, baustellen: [baustelleName(r.baustelle)] })))) };
+  // Témoin contraire : la même porte, avec un DÉBUT dans le mois clos, refuse et dit son motif.
+  out.beginntImGeschlossenenMonat = { von: `${dez}-10`, bis: `${dez}-16`,
+    ...(await essai(() => alsAkteur(AKTEURE.lnb, () => rechnungRepository.zeitraumZuordnen({
+      keys: ["vt2609-verriegelung-probe-2"], nr: r.nr, betrag: r.betrag, von: `${dez}-10`, bis: `${dez}-16`,
+      akteur: AKTEURE.lnb.name, baustellen: [baustelleName(r.baustelle)] })))) };
+  // La classe C se LIT dans le fichier de la migration : le mot « monat » n'y paraît pas.
+  const sql = readFileSync(new URL(`../../../../${v.klasseC.datei}`, import.meta.url), "utf8");
+  out.serverFunktion = { datei: v.klasseC.datei, zeile: v.klasseC.zeile,
+    monatImText: (sql.match(/monat/gi) || []).length, zeilen: sql.split("\n").length };
+  return out;
 }
