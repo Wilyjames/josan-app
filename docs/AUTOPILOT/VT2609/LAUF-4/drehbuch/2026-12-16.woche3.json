@@ -3237,7 +3237,7 @@
    "quelle": "woche3",
    "herkunft": "K7 woche3 (constats du verrou du mois, decision de Wilfrid du 12.10)",
    "modul": "ln",
-   "tor": "rechnung_zeitraum_zuordnen",
+   "tor": "rechnungRepository.zeitraumZuordnen",
    "torOrt": "supabase/migrations/20260717360000_ln_rechnung_zeitraum.sql:416",
    "eingabe": {
     "weg": "le chemin des tables : la fonction serveur appelee avec la session du profil lnb, et non la porte du client",

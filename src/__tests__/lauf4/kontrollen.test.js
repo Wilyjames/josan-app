@@ -9,7 +9,7 @@
 //      ne les retouche à la main) ;
 //    ② que chaque geste respecte le schéma, que son id commence par le jour et
 //      finit par « #kontrolle », et que `nach` ne renvoie qu'aux essais du lot ;
-//    ③ que chacun des 5 621 contrôles des 511 portes d'écriture est couvert
+//    ③ que chacun des 5 632 contrôles des 512 portes d'écriture est couvert
 //      EXACTEMENT une fois, directement ou comme membre d'un passage, avec
 //      l'état et le code que gate-sweep.json lui donne, et qu'aucun contrôle
 //      n'est inventé ;
@@ -74,10 +74,10 @@ describe("LAUF 4 · les essais du Gate Sweep (Wortlaut 541)", () => {
   });
 
   it("③ chacun des 5 621 contrôles est couvert exactement une fois, aucun n'est inventé", () => {
-    expect(SCHREIB.length).toBe(511);
+    expect(SCHREIB.length).toBe(512);
     const soll = new Map();
     for (const t of SCHREIB) for (const k of KONTROLLEN) soll.set(`${t.porte}#${k}`, t.kontrollen[k]);
-    expect(soll.size).toBe(5621);
+    expect(soll.size).toBe(5632);
     const ist = new Map();
     for (const p of PRUEF) {
       const key = `${p.porte}#${p.kontrolle}`;
@@ -89,8 +89,8 @@ describe("LAUF 4 · les essais du Gate Sweep (Wortlaut 541)", () => {
       if (s.stand === "ohne") expect(p.grund, key).toBe(s.grund);
     }
     expect([...soll.keys()].filter((k) => !ist.has(k))).toEqual([]);
-    expect(PRUEF.filter((p) => p.stand === "gruen").length).toBe(4072);
-    expect(PRUEF.filter((p) => p.stand === "ohne").length).toBe(1539);
+    expect(PRUEF.filter((p) => p.stand === "gruen").length).toBe(4079);
+    expect(PRUEF.filter((p) => p.stand === "ohne").length).toBe(1542);
   });
 
   it("④ kontrollen et deckt disent les membres du passage, et rien d'autre", () => {
@@ -108,7 +108,7 @@ describe("LAUF 4 · les essais du Gate Sweep (Wortlaut 541)", () => {
 
   it("⑤ le mauvais acteur n'a pas le droit selon la matrice ; le droit retiré l'était à un profil qui l'avait", () => {
     const wa = nachKontrolle("WRONG ACTOR").filter((p) => p.stand === "gruen");
-    expect(wa.length).toBe(489);
+    expect(wa.length).toBe(490);
     for (const p of wa) {
       const g = p.geste;
       expect(g.erwartet.ergebnis, g.id).toBe("refus");
@@ -119,7 +119,7 @@ describe("LAUF 4 · les essais du Gate Sweep (Wortlaut 541)", () => {
       if (g.akteur.profil === "mitarbeiter" && p.bereich) expect(g.banc.spielbar, g.id).toBe(false);
     }
     const lrr = nachKontrolle("LIVE RIGHT REMOVED").filter((p) => p.stand === "gruen");
-    expect(lrr.length).toBe(489);
+    expect(lrr.length).toBe(490);
     const ids = new Map(GESTEN.map((g) => [g.id, g]));
     for (const p of lrr) {
       const g = p.geste;

@@ -14143,13 +14143,13 @@ function LNView({data,week,wi,updateWeek,lnState,setLnState,msgs,setMsgs,toast,d
   // reçu hors app, qui garde sa trace `akzeptanzZurueck`. Mesuré sur le
   // staging (B05 · 06.10) : la ligne s'affichait « HOCHGELADEN » alors que
   // rien n'avait jamais été déposé.
-  const stChip=(rec)=>{if(!rec||!rec.st)return<span className="wchip" style={{background:C.redSoft,color:C.red}}>{tt("fehlt")}</span>;
-    if(rec.st==="geprueft")return<span className="wchip" style={{background:"#E9F3EA",color:C.green}}>{tt("✓ geprüft")}{rec.fileId?"":tt("· digital")}</span>;
-    if(rec.st==="abgelehnt")return<span className="wchip" style={{background:C.redSoft,color:C.red}}>{tt("abgelehnt")}</span>;
-    if(rec.st==="digital")return<span className="wchip" style={{background:"#E7EEF6",color:C.blue}}>{tt("digital erfasst")}</span>;
-    if(rec.st==="whatsapp")return<span className="wchip" style={{background:"#E9F3EA",color:C.green}}>{tt("✓ per WhatsApp erhalten")}</span>;
-    if(rec.st==="excel")return<span className="wchip" style={{background:"#E9F3EA",color:C.green}}>{tt("✓ liegt vor (Excel/WhatsApp)")}</span>;
-    return<span className="wchip" style={{background:C.amberSoft,color:C.amber}}>{tt("hochgeladen")}</span>;};
+  const stChip=(rec)=>{if(!rec||!rec.st)return<span className="wchip red">{tt("fehlt")}</span>;
+    if(rec.st==="geprueft")return<span className="wchip green">{tt("✓ geprüft")}{rec.fileId?"":tt("· digital")}</span>;
+    if(rec.st==="abgelehnt")return<span className="wchip red">{tt("abgelehnt")}</span>;
+    if(rec.st==="digital")return<span className="wchip blue">{tt("digital erfasst")}</span>;
+    if(rec.st==="whatsapp")return<span className="wchip green">{tt("✓ per WhatsApp erhalten")}</span>;
+    if(rec.st==="excel")return<span className="wchip green">{tt("✓ liegt vor (Excel/WhatsApp)")}</span>;
+    return<span className="wchip amber">{tt("hochgeladen")}</span>;};
   // Verlauf über alle Wochen
   const verlauf=[];
   data.weeks.forEach((w,i)=>{w.blocks.forEach((b,bi)=>{const title=b.titles.find(Boolean)||("Baustelle "+(bi+1));
@@ -16953,10 +16953,10 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
               <span className="b" style={{fontSize:"var(--fs-lg)"}}>{r.title}</span>
               <span className="fns">{r.wtag} · {dateLabel(r.von)}–{dateLabel(r.bis)} · {[...r.kunden].join(", ")||"—"} · {anrArr.join(", ")||tt("ohne A-Nr.")} · {(r.net/60).toFixed(1)} h</span>
               <span className="grow"/>
-              <span className={"wchip"} style={r.ein>0?{background:"#E9F3EA",color:C.green}:{background:C.amberSoft,color:C.amber}}>
+              <span className={"wchip "+(r.ein>0?"green":"amber")}>
                 {r.ein>0?`⬇ ${euro(r.ein)}`:tt("noch ohne Erlös")}</span>
               <span className="wchip" style={{background:"#EEF1F5",color:C.ink2}}>⬆ {euro(ausT)}</span>
-              <span className="wchip" style={gwB>=0?{background:"#E9F3EA",color:C.green}:{background:C.redSoft,color:C.red}}>
+              <span className={"wchip "+(gwB>=0?"green":"red")}>
                 {gwB>=0?tt("Gewinn"):tt("Verlust")} {euro(gwB)}</span>
             </div>
             {(kastenStorno||manuStorno.length>0)&&<div className="bst-storno">
@@ -16983,7 +16983,7 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
                   if(setKasten(r,v))toast(v?`Rechnungs-Nr. ${v} am Kasten gespeichert`:"Rechnungs-Nr. entfernt");
                   else e.target.value=kastenNr;}}/>
               {kastenStorno?<span className="wchip red">{tt("⚠ Nr.")} {kastenNr} {tt("STORNIERT (")}{kastenStorno.status}{tt(") — bitte ändern")}</span>
-                :reg?<span className="wchip" style={{background:"#E9F3EA",color:C.green}}>
+                :reg?<span className="wchip green">
                   {tt("✓ im Register:")} {euro(reg.eingNetto)} {tt("eingegangen")}{reg.offen>0.005?` · ${euro(reg.offen)} offen`:""} · {reg.status||"—"}</span>
                 :kastenNr?<span className="wchip red">{tt("Nr.")} {kastenNr} {tt("nicht im Register")}</span>:null}
               {doppeltMit.length>0&&<span className="wchip red">⚠ {tt("Dieselbe Rechnung liegt auch auf:")} {doppeltMit.join(", ")} — {tt("Betrag wird pro-rata geteilt")}</span>}
@@ -17007,7 +17007,7 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
             <BstManuell r={r} anrArr={anrArr} F={F} setFin={setFin} toast={toast} propagateNr={propagateNr} stornoNr={stornoNr}
               reSync={reSync} reQuellen={reQuellen} kastenNr={kastenNr} auditManuell={auditManuell}/>
             {manuelle.length>0&&<div className="bst-r"><span className="fns">{tt("Manuell erfasst:")}</span>
-              {manuelle.map(m=><span key={m.id} className="wchip" style={stornoNr(m.nr)?{background:C.redSoft,color:C.red}:m.bezahlt?{background:"#E9F3EA",color:C.green}:{background:C.amberSoft,color:C.amber}}>
+              {manuelle.map(m=><span key={m.id} className={"wchip "+(stornoNr(m.nr)?"red":m.bezahlt?"green":"amber")}>
                 {tt("Nr.")} {m.nr||"—"} · {euro(m.betrag)} · {stornoNr(m.nr)?tt("⚠ STORNIERT — ändern"):(m.bezahlt?tt("bezahlt"):tt("offen"))}
                 <button className="linkbtn" style={{marginLeft:6,fontSize:"var(--fs-xxs)"}} onClick={()=>setFin({...F,rechnungen:F.rechnungen.map(x=>x.id===m.id?{...x,bezahlt:!x.bezahlt}:x)})}>{m.bezahlt?tt("→ offen"):tt("→ bezahlt")}</button>
                 <button className="edp-del" style={{fontSize:"var(--fs-sm)"}} onClick={()=>{
@@ -17147,7 +17147,7 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
         <div key={a.id} className="drow"><span className="mono">{a.monatlich?tt("monatlich"):a.datum}</span>
           <span className="b w150">{a.typ}</span>
           <span className="fns">{a.funktion||""}{a.funktion&&a.baustelle?" · ":""}{a.baustelle||""}</span>
-          {gedeckt(a)&&<span className="wchip" style={{background:"#E9F3EA",color:C.green}}>{tt("→ Deckungs-Vergleich")}</span>}
+          {gedeckt(a)&&<span className="wchip green">{tt("→ Deckungs-Vergleich")}</span>}
           <span className="grow fns">{a.notiz}</span><span className="b">{euro(a.betrag)}</span>
           <button className="edp-del" onClick={()=>setFin({...F,ausgaben:F.ausgaben.filter(x=>x.id!==a.id)})}>{tt("×")}</button></div>))
         :<Empty>{tt("Noch keine Ausgaben erfasst.")}</Empty>}
@@ -20482,9 +20482,9 @@ function MaPlan({data,name,wi,setWi,week,me,hinweise,conf,setConf,abs,toast,msgs
                 // LN. L'ancre stable, elle, ne dépend d'aucune langue.
                 return(<div className="mc-ln no-print" data-testid="mc-ln-nachweis">
                   <span className="fns" style={{fontWeight:800}}>{tt("📄 LN:")}</span>
-                  {rec?(rec.st==="geprueft"?<span className="wchip" style={{background:"#E9F3EA",color:C.green}}>{tt("✓ geprüft")}</span>
+                  {rec?(rec.st==="geprueft"?<span className="wchip green">{tt("✓ geprüft")}</span>
                     :rec.st==="abgelehnt"?<span className="wchip red">{tt("abgelehnt")}{rec.motiv?": "+rec.motiv:""}</span>
-                    :rec.st==="digital"?<span className="wchip" style={{background:"#E7EEF6",color:C.blue}}>{tt("digital erfasst")}</span>
+                    :rec.st==="digital"?<span className="wchip blue">{tt("digital erfasst")}</span>
                     :<span className="wchip amber">{tt("hochgeladen ✓")}</span>):<span className="fns">{tt("fehlt")}</span>}
                   {/* 04.09.2026, règle (1) — A1-14. Ce justificatif SERT À LA PAIE
                       et partait sans un mot. Mot à saisir + phrase d'irréversibilité. */}

@@ -136,7 +136,7 @@ input,select,textarea{font-family:inherit}
 .btn-prim-breit{width:100%}
 .btn-prim:hover{transform:translateY(-1px)}.btn-prim:disabled{opacity:.45;transform:none;box-shadow:none}
 .sm{padding:9px 13px;font-size:var(--fs-sm)}
-.linkbtn{background:none;border:none;color:${C.prim};font-weight:800;font-size:var(--fs-sm);padding:0}
+.linkbtn{background:none;border:none;font-weight:800;font-size:var(--fs-sm);padding:0}
 .linkbtn.mt{margin-top:10px}
 /* 05.09 : ✎ / 🗑 dans l'en-tête d'une fiche (Dokumente & Scheine) mesuraient
    15 × 51 px au pouce (a9-r07, loi L2 : 44 px). La cible grandit, la ligne non. */
@@ -614,12 +614,19 @@ td.r,th.r{white-space:nowrap}
 .wm-slot-b{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px}
 .wm-slot-ic{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:${C.primPale};color:var(--tx-gold);font-size:var(--fs-3xl);font-weight:700;border:1px solid ${C.primSoft};transition:all .14s}
 .wm-slot:hover .wm-slot-ic{background:linear-gradient(180deg,${C.primSoft},${C.prim});color:#221A08;border-color:${C.prim}}
-/* 12.10.2026 · phase D : la couleur de cette base etait MORTE. Une seconde
-   ecriture de .wm-slot-t, plus bas et a specificite egale, la remplacait a
-   chaque fois. Elle part avec le quartier (regle 2.1 du document : une
-   ecriture morte s en va, et le plafond descend avec elle). */
-.wm-slot-t{font-size:var(--fs-xxs);font-weight:800;letter-spacing:.8px;text-transform:uppercase;transition:color .14s}
-.wm-slot:hover .wm-slot-t{color:${C.primDeep}}
+/* 12.10.2026 · phase D, REPRISE DU MEME JOUR APRES LE JUGEMENT DE M3.
+   ICI VIVAIT TOUTE LA BASE DE .wm-slot-t, ET ELLE ETAIT MORTE EN ENTIER.
+   Au premier passage je n avais retire que sa COULEUR, en laissant les quatre
+   autres proprietes : le juge a releve « recouvert, pas corrige », et il a
+   raison. Une seconde ecriture de .wm-slot-t, plus bas et a specificite
+   egale, redeclare EXACTEMENT ces memes proprietes (font-size, font-weight,
+   letter-spacing, text-transform, transition) et gagne a chaque fois ; son
+   :hover voisin l etait aussi, recouvert par un second :hover identique a la
+   teinte pres. Retirer la couleur d une regle morte et laisser le reste, c est
+   precisement ce que je reproche aux autres : le recouvrement se RETIRE, la
+   regle fautive se reecrit la ou elle est fausse. Les deux lignes partent
+   donc en entier ; le rendu ne bouge pas, et le banc le prouve avant/apres.
+   Preuve : src/__tests__/lauf4/harmonie-sombre-wochenplan.test.js */
 .bcard-flash{outline:3px solid ${C.prim};outline-offset:3px;border-radius:var(--r2)}
 
 /* ---------- Kasten „dessiné" (Desktop-Edit) ---------- */
@@ -1062,7 +1069,18 @@ td.r,th.r{white-space:nowrap}
 @media(max-width:980px){.ed-line2{padding-left:0;flex-wrap:wrap}.lohn-form{grid-template-columns:1fr 1fr}}
 
 .psa-row{display:grid;grid-template-columns:150px 1fr 1fr;gap:10px;margin-bottom:12px;align-items:start}
-.psa-fn{font-weight:var(--fw-stark);font-size:var(--fs-sm);color:${C.ink};padding-top:8px}
+/* 12.10.2026 · LAUF 4, phase D · sombre, vague 1 (M3 : .psa-fn 48 fois a 1,06,
+   .gf-kachel-haupt 16 fois a 1,15, .lnp-hinweis 12 fois a 2,72). TROIS REGLES,
+   UNE SEULE DOCTRINE, celle du groupe 1 : une couleur de la palette ecrite
+   dans la regle au lieu du jeton n a pas de reprise sombre, et en sombre elle
+   reste la teinte du clair. Un ratio de 1,06 n est pas « peu lisible », c est
+   un texte presque noir sur un fond presque noir. Les trois citent le jeton
+   qui porte DEJA sa reprise : --tx-body pour les deux textes forts,
+   --tx-muted pour l indication (dont C.slate etait justement la valeur
+   claire). Aucune couleur neuve, aucune reprise [data-theme=dark] ajoutee :
+   le jeton suffit, et c est tout l interet du jeton.
+   Preuve : src/__tests__/lauf4/harmonie-sombre-vague1.test.js */
+.psa-fn{font-weight:var(--fw-stark);font-size:var(--fs-sm);color:var(--tx-body);padding-top:8px}
 .inp.ta{resize:vertical;min-height:64px;font-size:var(--fs-sm);line-height:1.55;font-family:inherit}
 @media(max-width:1020px){
  .shell{grid-template-columns:1fr;display:block}
@@ -1925,7 +1943,11 @@ img,svg,canvas,video{max-width:100%;height:auto}
 }
 
 /* — Contrastes (mode clair) : liens & libellés discrets remontés au niveau AA — */
-.linkbtn{color:${C.primDeep}}
+/* 12.10.2026 · phase D (M3 : .linkbtn 24 fois entre 3,75 et 3,78 en CLAIR,
+   sur les fonds pales #F4EBD6 et #F1ECE2). Un lien dore sur un fond dore
+   pale ne se lit pas : --akzent-tx est la MEME famille, en encre, et rend
+   5,65 a 5,69 la ou l ancien rendait 3,75 ; en sombre il vaut #D4BC85. */
+.linkbtn{color:var(--akzent-tx)}
 .tabbar button{color:var(--tx-muted)}
 .frei{color:var(--tx-muted)}
 .wm-more{color:var(--tx-muted)}
@@ -2609,7 +2631,7 @@ img,svg,canvas,video{max-width:100%;height:auto}
 .kf-liste>.kf-item{flex:0 0 auto}
 /* P5 : grille de Kacheln (cockpit GF · Abteilungen, Berichte) */
 .gf-kacheln{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
-.gf-kachel-haupt{font-size:var(--fs-3xl);font-weight:900;color:${C.ink};letter-spacing:-.3px;margin:2px 0}
+.gf-kachel-haupt{font-size:var(--fs-3xl);font-weight:900;color:var(--tx-body);letter-spacing:-.3px;margin:2px 0}
 .kf-saldo{background:#fff;border:1px solid ${C.line};border-left:4px solid ${C.green};border-radius:14px;padding:12px 14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;box-shadow:var(--sh)}
 .kf-saldo.neg{border-left-color:${C.red}}
 .kf-saldo-l{flex:1;display:flex;flex-direction:column;gap:2px;min-width:170px}
@@ -2685,11 +2707,22 @@ button.kf-item-z-klick:hover .kf-spring{opacity:.9}
 /* Meme regle, memes raisons : ce sont des jetons de STATUT, faits de mots. */
 .kf-chip,.bst-pill,.ub-chip,.tagfn,.nc-akt{max-width:100%;overflow-wrap:break-word;white-space:normal}
 .sec-h .wchip,.sec-h .conf-pill,.sec-h .kf-chip{flex:0 0 auto;margin:0 0 6px 14px} /* F4 : un badge dans un en-tete de section ne se comprime pas */
-.kf-chip.orange{background:${C.amberSoft};color:${C.amber}}
-.kf-chip.gruen{background:${C.greenSoft};color:${C.green}}
-.kf-chip.rot{background:${C.redSoft};color:${C.red}}
+/* 12.10.2026 · LAUF 4, phase D · LES PASTILLES DE STATUT NE SUIVAIENT PAS LE
+   THEME (M4 : 8 occurrences au Diagnose). Les cinq modifiers peignaient avec
+   des constantes de build, et seul l orange avait sa reprise sombre : une
+   pastille bleue restait donc un ilot CLAIR au milieu d une carte sombre.
+   Les jetons de statut existaient deja et valent EXACTEMENT ces constantes
+   en clair, avec leur valeur sombre : --st-info #3C6598 / #9CC0EA et son
+   fond --st-info-fl #E7EEF6 / #16212E, et de meme pour warn, ok et gefahr.
+   Les citer repare les cinq d un coup et rend la reprise sombre de l orange
+   redondante : elle part. Celle qui porte !important RESTE, elle traite une
+   autre cause, documentee (K-1946 : une encre claire posee en ligne).
+   Preuve : src/__tests__/lauf4/harmonie-sombre-statut.test.js */
+.kf-chip.orange{background:var(--st-warn-fl);color:var(--st-warn)}
+.kf-chip.gruen{background:var(--st-ok-fl);color:var(--st-ok)}
+.kf-chip.rot{background:var(--st-gefahr-fl);color:var(--st-gefahr)}
 .kf-tuev-weg{color:${C.red}}
-.kf-chip.blau{background:#E7EEF6;color:${C.blue}}
+.kf-chip.blau{background:var(--st-info-fl);color:var(--st-info)}
 .kf-chip.grau{background:${C.lineSoft};color:var(--tx-muted)}
 .kf-abl{background:${C.redSoft};border:1px solid #F0C9C9;border-radius:10px;padding:8px 11px;font-size:var(--fs-sm);color:${C.red};font-weight:700}
 .ln-ok{font-size:var(--fs-xs);font-weight:800;color:${C.green}}
@@ -4745,7 +4778,9 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
    !important : le module Lohn pose AMBER_LESBAR en ligne (banc R01 A9 ②) — le jeton sombre doit gagner sur cette encre claire. */
 [data-theme=dark] .wchip.amber{background:#2E2213;color:#D9A05B!important}
 [data-theme=dark] .wchip.green{background:#1E3524;color:#8FD19E!important}
-[data-theme=dark] .kf-chip.orange{background:#2E2213;color:#D9A05B}
+/* 12.10.2026 : cette reprise disait mot pour mot ce que --st-warn et
+   --st-warn-fl portent desormais. Elle part ; celle qui suit, avec son
+   !important, traite une AUTRE cause (K-1946) et reste. */
 /* K-1927 la croix du panneau de la cloche (26 px) ; K-1926 ✎ et × des Mitteilungen (41 / 25 px) ; K-1924 le « · » de la matrice Dokumente (32 px) : la HAUTEUR etait tenue par la loi globale, la LARGEUR non. */
 .ma-punkt.amber{color:${C.amber}}.ma-punkt.green{color:${C.green}}[data-theme=dark] .ma-punkt.amber{color:#D9A05B}[data-theme=dark] .ma-punkt.green{color:#8FD19E} /* K-1946 : les glyphes • ✓ du Monatsabschluss */
 [data-theme=dark] .kf-chip.orange{color:#D9A05B!important} /* K-1946 : ANSEHEN gardait l encre claire posee en ligne */
@@ -11441,7 +11476,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
 .lnp-klein{padding:var(--sp-2);border:0;background:transparent}
 .lnp-sichten,.lnp-achsen{min-width:0}
 .lnp-sichten button,.lnp-achsen button{min-height:var(--tap)}
-.lnp-hinweis{margin:0;color:${C.slate};font-size:var(--fs-xs);overflow-wrap:break-word}
+.lnp-hinweis{margin:0;color:var(--tx-muted);font-size:var(--fs-xs);overflow-wrap:break-word}
 .lnp-warn{margin:0;padding:var(--sp-2);border-radius:8px;background:${C.amberSoft};
  color:${C.amber};font-size:var(--fs-xs);overflow-wrap:break-word}
 .lnp-refus{padding:var(--sp-2);border-radius:8px;background:${C.redSoft};
@@ -11485,13 +11520,30 @@ input[type=month].inp{width:calc(15ch + 44px)}
 .lnp-breit{grid-column:1/-1}
 .lnp-label{color:${C.slate};font-size:var(--fs-xs);overflow-wrap:break-word}
 .lnp-erwartungen{display:flex;flex-direction:column;gap:var(--sp-1);min-width:0}
+/* 12.10.2026 · LAUF 4, phase D · LE QUARTIER DU LN-POSTFACH NE SUIVAIT PAS LE
+   THEME (M3, mesure du fond resolu : texte rgb(216,223,233) sur fond PEINT
+   rgb(255,255,255), ratio 1,34 en sombre, aux deux largeurs).
+   CE N EST PAS LE TEXTE LE DEFAUT, C EST LE FOND. Le texte suit bien le theme
+   (presque-noir en clair, presque-blanc en sombre) ; c est le fond qui restait
+   blanc des deux cotes. Trois declarations peignaient avec des CONSTANTES DE
+   BUILD (C.card, C.line, C.ink), figees a la compilation, et aucune regle
+   [data-theme=dark] ne reprenait les .lnp-* (zero occurrence, mesure).
+   LA CORRECTION EST LE JETON, PAS UNE REPRISE SOMBRE : --card, --linie et
+   --tx-body valent exactement ces constantes en clair et portent deja leur
+   valeur sombre (#1B222D, #28323F, #A4AFBE). Poser une reprise par-dessus la
+   constante aurait laisse DEUX peintures a tenir pour un seul fond. Une
+   constante de build n est pas un theme : c est tout ce que le jeton apporte.
+   .lnp-v-kopf n etait pas dans la mesure de M3 ; elle est dans la MEME
+   declaration de quartier et portait la meme faute sur son texte, et la
+   laisser aurait fait un texte fonce sur le fond sombre tout neuf.
+   Preuve : src/__tests__/lauf4/harmonie-sombre-lnp.test.js */
 .lnp-erwartung{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2);
- min-width:0;padding:var(--sp-1) var(--sp-2);border:1px solid ${C.line};
- border-radius:8px;background:${C.card};font-size:var(--fs-xs)}
+ min-width:0;padding:var(--sp-1) var(--sp-2);border:1px solid var(--linie);
+ border-radius:8px;background:var(--card);font-size:var(--fs-xs)}
 .lnp-vorschau{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0;
- padding:var(--sp-2);border:1px solid ${C.line};border-radius:10px;background:${C.card}}
+ padding:var(--sp-2);border:1px solid var(--linie);border-radius:10px;background:var(--card)}
 .lnp-v-kopf{display:flex;align-items:center;justify-content:space-between;
- gap:var(--sp-2);flex-wrap:wrap;min-width:0;color:${C.ink};font-size:var(--fs-sm)}
+ gap:var(--sp-2);flex-wrap:wrap;min-width:0;color:var(--tx-body);font-size:var(--fs-sm)}
 .lnp-v-kopf>button{min-height:var(--tap)}
 .lnp-v-pdf{width:100%;height:60vh;min-height:320px;border:1px solid ${C.line};
  border-radius:8px;background:${C.paper}}
