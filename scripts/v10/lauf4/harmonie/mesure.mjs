@@ -160,6 +160,72 @@ export function mesurerDansLaPage() {
   const cle = (txt.match(/(^|\s)([a-z][a-z0-9_]*(?:\.[a-z][a-z0-9_]*){1,4})(\s|$)/m) || [])[2] || null;
   if (cle && !/\.(js|json|md|png|jpg|svg|mjs|css|html|de|com|org|net|io)$/.test(cle) && !PAS_UNE_CLE.test(cle)) mots.cleI18n = cle;
 
+  // ------------------------------------------------------------
+  //  LE SOMBRE (ordre du 12.10). Trois mesures, et un INDÉCIDABLE compté à
+  //  part : une absence de verdict n'est pas un verdict vert.
+  // ------------------------------------------------------------
+  const lire = (c) => {
+    const m = String(c || "").match(/rgba?\(([^)]+)\)/);
+    if (!m) return null;
+    const v = m[1].split(/[,\s/]+/).filter(Boolean).map(Number);
+    if (v.length < 3 || v.some((x) => Number.isNaN(x))) return null;
+    return { r: v[0], g: v[1], b: v[2], a: v.length > 3 ? v[3] : 1 };
+  };
+  const lum = (c) => {
+    const f = (x) => { const s = x / 255; return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4; };
+    return 0.2126 * f(c.r) + 0.7152 * f(c.g) + 0.0722 * f(c.b);
+  };
+  const ratio = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
+  /** Le fond EFFECTIF derrière un élément : le premier ancêtre qui en pose un. */
+  const fondDe = (e) => {
+    for (let p = e; p && p !== document.documentElement; p = p.parentElement) {
+      const s = getComputedStyle(p);
+      if (s.backgroundImage && s.backgroundImage !== "none") return { indecidable: "une image de fond : le contraste ne se calcule pas" };
+      const c = lire(s.backgroundColor);
+      if (c && c.a >= 0.95) return { couleur: c };
+      if (c && c.a > 0.05) return { indecidable: "un fond semi-transparent" };
+    }
+    const c = lire(getComputedStyle(document.body).backgroundColor);
+    return c && c.a >= 0.95 ? { couleur: c } : { indecidable: "aucun fond opaque jusqu'au corps" };
+  };
+
+  const contrastes = [];
+  const indecidables = [];
+  const dur = [];
+  for (const e of document.querySelectorAll("body *")) {
+    if (!vu(e)) continue;
+    if (e.children.length > 0) continue;                 // les feuilles portent le texte
+    const t = (e.textContent || "").trim();
+    const s = getComputedStyle(e);
+    // Une couleur posée EN LIGNE par le composant ne suit aucun thème.
+    const inline = (e.getAttribute("style") || "");
+    if (/(^|;)\s*(color|background|background-color|border-color|fill|stroke)\s*:\s*(#|rgb|hsl)/i.test(inline)) {
+      dur.push({ el: nom(e), style: inline.slice(0, 90), ...cascade(e) });
+    }
+    if (t.length < 2) continue;
+    const avant = lire(s.color);
+    const fond = fondDe(e);
+    if (!avant || fond.indecidable) {
+      indecidables.push({ el: nom(e), pourquoi: fond.indecidable || "couleur de texte illisible", vu: t.slice(0, 30) });
+      continue;
+    }
+    const px = parseFloat(s.fontSize) || 16;
+    const gras = Number(s.fontWeight) >= 700 || /bold/.test(s.fontWeight);
+    const seuil = px >= 24 || (px >= 18.66 && gras) ? 3 : 4.5;   // WCAG AA
+    const r = ratio(avant, fond.couleur);
+    if (r < seuil) {
+      contrastes.push({ el: nom(e), ratio: Math.round(r * 100) / 100, seuil, px: Math.round(px), vu: t.slice(0, 34), couleur: s.color, fond: getComputedStyle(e).backgroundColor, ...cascade(e) });
+    }
+  }
+
+  // Le pire d abord, et le compte entier dit a cote : un releve tronque qui ne
+  // dit pas son nombre fait croire que tout est la.
+  const nbContrastes = contrastes.length, nbIndecidables = indecidables.length, nbDur = dur.length;
+  contrastes.sort((x, y) => x.ratio - y.ratio);
+  const contrastesGardes = contrastes.slice(0, 12);
+  const indecidablesGardes = indecidables.slice(0, 10);
+  const durGardes = dur.slice(0, 12);
+
   // Le sol n'est pas vide mais « en cours de chargement » ?
   const laedt = /wird geladen|lädt|loading/i.test(txt.slice(0, 400));
 
@@ -173,6 +239,10 @@ export function mesurerDansLaPage() {
     laedt,
     texte_len: txt.length,
     tutorial_retire: retires.length,
+    theme: document.documentElement.dataset.theme || "(non pose)",
+    contrastes: contrastesGardes, nb_contrastes: nbContrastes,
+    indecidables: indecidablesGardes, nb_indecidables: nbIndecidables,
+    dur: durGardes, nb_dur: nbDur,
     ancres: document.querySelectorAll("[data-anker]").length,
   };
 }
