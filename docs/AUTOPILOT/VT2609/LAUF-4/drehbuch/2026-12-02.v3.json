@@ -421,7 +421,8 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-fahrgemeinschaft"
+     "anker": "mitarbeiter-fahrgemeinschaft",
+     "konto": "p-vt2609-m03"
     },
     {
      "profil": "einsatzleiter",
