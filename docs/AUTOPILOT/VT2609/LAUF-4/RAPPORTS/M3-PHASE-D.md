@@ -219,3 +219,22 @@ Quatre comptes connectés par `anmelden.mjs` (einsatzleiter 30 s, fuhrpark 14 s,
 **Deux lecteurs Mitarbeiter ne nomment pas leur compte** (`azk-lesen` → `mitarbeiter-stunden`, `anfrage-ablehnen` → `kraftstoff.meine-anfragen`) : non jouables par construction, à reprendre chez les lots du Drehbuch.
 
 **Contrôle d'innocuité, par l'app elle-même.** `anmelden.mjs` n'a pas de garde réseau et j'ai dû le lancer tel quel. Relu après coup, le Verlauf montre : jours au journal `26.11.2026` et `10.10.2026`, `HEUTE` = 0, zéro mention du 11 et du 12.10, et **les huit entrées du 26.11 inchangées**. Les quatre connexions n'ont donc rien écrit — parce que l'outil referme son contexte dès la barre latérale (14 à 30 s), avant que la cascade émette. C'est de la marge, pas une garde : sur une machine plus prompte, une connexion écrirait. À verser au correctif a.
+
+## Péremption du point 6 : le 26.11 est écrit, depuis
+
+Mesuré le 12.10 au soir, sur la nouvelle tête du socle (`80bc1bc91`, où mes cinq commits de phase D sont intégrés). Le point 6 ci-dessus disait « le 26.11 n'est pas écrit : 2 gestes, un seul de lecture ». **C'était vrai au socle `c8b34e8bd`, ce ne l'est plus** :
+
+| Fichier du 26.11 | gestes | dont `tor: null` |
+|---|---|---|
+| `2026-11-26.v3.json` | **317** | **72** |
+| `2026-11-26.deckung.json` | 25 | 20 |
+| `2026-11-26.stoerung.json` | 9 | 5 |
+
+Et le Drehbuch porte maintenant les 21 jours (26.11 au 16.12, en `.v3` puis `.woche3`, chacun doublé de `.deckung` et `.stoerung`) plus sept jours de régression du 24.12 au 07.01.
+
+Trois conséquences, et aucune n'annule les mesures de ce rapport :
+1. **Les « dix premiers gestes de lecture du 26.11 » existent désormais** : ils étaient introuvables quand la phase D a tourné, d'où la passe sur le 03.12. Les rejouer sur le vrai J0 est un travail qui reste à faire, et il revient à la coordination de dire quand.
+2. Ce qui est mesuré ici tient : le serveur, les en-têtes, l'horloge, la session, les primitives de K9 et le bilan des ancres ne dépendent pas du jour joué.
+3. Le point 7 (`spielen.mjs --trocken` sur le 26.11, 2 gestes BLOCKED) décrit un fichier qui n'existe plus sous cette forme. La cause nommée par le joueur — `sitzung`, pas d'état pour `p-vt2609-m01` — reste vraie : les comptes Mitarbeiter n'ont toujours pas d'état.
+
+**Au passage, sur PLAN_TAG (lot « Corriger PLAN_TAG », commit `8cdaa4392`) :** le lundi du plan passe du 14.12 au 21.12. Rien ici n'en dépend — vérifié, pas supposé : mes mesures portent sur `kw49-2026` et des écrans sans semaine, et aucun de mes livrables ne nomme le 14.12. L'auditeur d'harmonie calcule la semaine depuis un jour qu'il reçoit (`2026-12-03`) : une autre semaine ne changerait pas ce qu'il mesure, puisqu'il juge la mise en page et non les données.
