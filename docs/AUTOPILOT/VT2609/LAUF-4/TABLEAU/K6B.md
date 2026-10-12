@@ -1,5 +1,48 @@
 # K6B · ligne d'état (branche `lauf4-k6b-tage`)
 
+## 2026-10-13 (suite) — lot 3 (1 défaut), priorité aux portes qui écrivent
+
+**Critère retenu pour « écrit »**, comme demandé : pas un nom de fonction,
+mais l'appel qui écrit réellement — `sSet(...)`, `supabase.from(...).insert/
+update/upsert/delete`, `.rpc(...)` avec effet d'écriture, ou une fonction de
+`repository.js` qui en appelle une. Un `darfSchreiben(...)` qui GARDE une
+écriture compte comme écriture (son échec silencieux a le même coût qu'une
+mauvaise écriture : un droit qui devrait s'ouvrir ne s'ouvre pas).
+
+**Priorité appliquée** : les 18 fichiers `be/*.mjs` encore non lus
+(einsatzleiter 1-5, fahrgemeinschaft-1, fuhrpark-1/4, gf-1/3, lohn-2/4,
+master-1/4, material-3, statistiker-2, teamleiter-1/3,
+`_master-gemeinsam.mjs`) — ce sont les sondes qui couvrent le plus de portes
+d'écriture par profil. 1 défaut trouvé, tous les autres hits sur « defaut »
+dans ce lot étaient soit « par défaut » (le mot français ordinaire, faux
+positif de mon filtre), soit un défaut d'instrument déjà qualifié comme tel.
+
+### 8. `darfSchreiben("entscheidung", drole)` sans la surcharge (be/statistiker-2.mjs)
+- **Nommé par la sonde** : « La maison sait que c'est un defaut et l'a déjà
+  nommé ailleurs »
+- **Sonde** : `scripts/v10/schirm/proben/be/statistiker-2.mjs:210-224` — le
+  Wirtschafts-Cockpit appelait `darfSchreiben("entscheidung", drole)` à DEUX
+  arguments, donc ne lisait jamais la surcharge posée dans Stammdaten ›
+  Schreibrechte (qui se lit au TROISIÈME argument) : cocher Statistiker sur
+  « Entscheidungen umsetzen » n'ouvrait jamais le bouton.
+- **Ancre src/** : `src/modules/statistik/components/WirtschaftCockpit.jsx:522`.
+- **Verdict : CORRIGÉ**, sur `cf4e1f9a9` du 2026-10-13. Preuve : l'appel
+  porte aujourd'hui les TROIS arguments — `darfSchreiben("entscheidung",
+  drole, schreibRechte)` — exactement la forme que la sonde donne comme
+  « réparée » pour ses voisines (`anschlaege`, `durchfuehrung`).
+- **Banc** : pas trouvé de banc qui exerce spécifiquement la surcharge
+  Schreibrechte sur ce bouton (recherché dans
+  `src/modules/statistik/__tests__/`, les candidats testent d'autres
+  aspects du Cockpit) — à vérifier plus avant si la coordination le juge
+  utile ; je ne l'affirme pas couvert faute de preuve positive.
+
+**Bilan cumulé : 8 défauts vérifiés** (material-1, lnb-2, verwaltung-1,
+kraftstoff-2, lohn-3, lnb-3 ×2, statistiker-2). Reste 163 fichiers hors
+`be/` dans le balayage large (150 moins rien de nouveau traité cette
+tranche-ci) pour la suite — priorité toujours aux écritures, donc `s##`/
+`k0##` ensuite (plus denses en défauts d'instrument/lecture d'après les
+tranches précédentes).
+
 ## 2026-10-13 (suite) — le filtre précis (50 fichiers) est épuisé
 
 Les 29 fichiers restants de la liste corrigée (50 sur « defaut d'app »/
