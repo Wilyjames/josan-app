@@ -226,9 +226,17 @@ export function formatTel(t){
 //  (leçon 21 : quand plusieurs appelants font la même faute, la faute n'est
 //  pas chez eux). `normTel` est idempotent : normaliser deux fois ne coûte
 //  rien à ceux qui le faisaient déjà.
+//
+//  12.10.2026 — LE RACCOURCI wa.me CASSAIT LES ÉMOTICÔNES. Wilfrid : « même
+//  le texte quand on l'envoie n'a pas d'émoticône ». Mesuré (Edge, numéro
+//  factice, texte « 🕒 Test ») : wa.me redirige vers api.whatsapp.com/send et,
+//  dans la redirection, tout caractère sur quatre octets (les émoticônes)
+//  devient « � » (U+FFFD) ; « — » et « · » survivent. La page directe
+//  api.whatsapp.com/send garde « 🕒 ». Le lien y va donc sans détour, avec le
+//  même numéro (international, sans « + » ni « 00 ») et le même encodage.
 // ============================================================
-export function waLink(tel,msg){const d=normTel(tel);
-  return d?`https://wa.me/${d}?text=${encodeURIComponent(msg)}`:`https://wa.me/?text=${encodeURIComponent(msg)}`;}
+export function waLink(tel,msg){const d=normTel(tel);const t=encodeURIComponent(msg);
+  return d?`https://api.whatsapp.com/send?phone=${d}&text=${t}`:`https://api.whatsapp.com/send?text=${t}`;}
 export function slug(s){return clean(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");}
 export const uid=()=>Math.random().toString(36).slice(2,9);
 // 02.09.2026, agents — « Le décompte de la prochaine Schicht compte à rebours

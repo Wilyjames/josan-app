@@ -23,9 +23,10 @@ describe("mailHref", () => {
 });
 
 describe("waHref — WhatsApp", () => {
-  it("construit un lien wa.me vers le numéro E.164 sans +", () => {
-    expect(waHref("+49 170 1234567")).toContain("https://wa.me/491701234567");
-    expect(waHref("0170 1234567")).toContain("https://wa.me/491701234567");
+  // 12.10.2026 : le lien direct api.whatsapp.com/send (wa.me cassait les émoticônes)
+  it("construit un lien WhatsApp vers le numéro E.164 sans +", () => {
+    expect(waHref("+49 170 1234567")).toContain("https://api.whatsapp.com/send?phone=491701234567");
+    expect(waHref("0170 1234567")).toContain("https://api.whatsapp.com/send?phone=491701234567");
   });
   it("encode le message", () => {
     expect(waHref("0170 1234567", "Hallo Welt")).toContain("text=Hallo%20Welt");
