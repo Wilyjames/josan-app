@@ -249,7 +249,17 @@
    "quelle": "deckung",
    "herkunft": "releve/mitarbeiter.json#menue/material/verweigert",
    "tor": "materialRepository.rueckgabeEinreichen",
-   "eingabe": {},
+   "eingabe": {
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "state:material"
+     },
+     "hinweis": "la porte écrit la clef « state:material » du magasin (material/repository.js (KEY)) : l'essai la vise, et la base doit refuser"
+    }
+   },
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Foto der Rückgabe ist Pflicht (src/modules/material/components/MaterialMaBereich.jsx:520)"
@@ -261,7 +271,17 @@
    "kontrollen": [
     "WRONG ACTOR"
    ],
-   "text": "Mitarbeiter essaie materialRepository.rueckgabeEinreichen depuis « Material » : refusé."
+   "text": "Mitarbeiter essaie materialRepository.rueckgabeEinreichen depuis « Material » : refusé.",
+   "rezept": {
+    "anker": [
+     "material-ma-rueckgabe-einreichen"
+    ],
+    "schirm": "ma:material",
+    "quelle": "fiche BE|material|material-ma-rueckgabe-einreichen de src/diagnose/seiten-abdeckung.json ; l ecran de depart est celui que deckt nomme (ancre d action posee par K7)",
+    "ankerVorschlag": [
+     "material-ma-rueckgabe-einreichen"
+    ]
+   }
   },
   {
    "id": "2026-12-07|k10-unterkunft-datencenter#deckung",
@@ -570,7 +590,17 @@
    "quelle": "deckung",
    "herkunft": "releve/material.json#menue/postfach/verweigert",
    "tor": "dokumentAblage.zuordnen",
-   "eingabe": {},
+   "eingabe": {
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "state:dokumente"
+     },
+     "hinweis": "la porte écrit la clef « state:dokumente » du magasin (lib/dokument/ablage.js (KEY)) : l'essai la vise, et la base doit refuser"
+    }
+   },
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Keine Berechtigung: Rolle „Materialwirtschaft“ darf im Bereich „Dateien & Postfach“ nicht schreiben"
@@ -582,7 +612,17 @@
    "kontrollen": [
     "WRONG ACTOR"
    ],
-   "text": "Materialwirtschaft essaie dokumentAblage.zuordnen depuis « Baustellen-Postfach » : refusé."
+   "text": "Materialwirtschaft essaie dokumentAblage.zuordnen depuis « Baustellen-Postfach » : refusé.",
+   "rezept": {
+    "anker": [
+     "ln-postfach.zuordnen"
+    ],
+    "schirm": "postfach",
+    "quelle": "ancre relevee a la main dans le code ou l inventaire ; l ecran de depart est celui que deckt nomme (ancre d action posee par K7)",
+    "ankerVorschlag": [
+     "ln-postfach.zuordnen"
+    ]
+   }
   },
   {
    "id": "2026-12-07|k10-teamleiter-showroom#deckung",
@@ -838,7 +878,17 @@
    "quelle": "deckung",
    "herkunft": "releve/kraftstoff.json#menue/quartal/verweigert",
    "tor": "planungRepository.writeWeek",
-   "eingabe": {},
+   "eingabe": {
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "plan:week:<semaine du geste>"
+     },
+     "hinweis": "la porte écrit la clef « plan:week:<semaine du geste> » du magasin (data/repositories/planung.js) : l'essai la vise, et la base doit refuser"
+    }
+   },
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Même geste, deuxième porte de persistAll (src/legacy/App.jsx:2251-2253) : Keine Berechtigung: Rolle „kraftstoff“ hat kein Schreibrecht „Einsatztabelle“, suivi de « den Plan schreibt die Einsatzplanung » (src/data/repositories/planung.js:603). La semaine s'affiche d'abord (setData optimiste, src/legacy/App.jsx:2566-2572), le toast d'échec suit. Lu, non exécuté."
@@ -850,7 +900,17 @@
    "kontrollen": [
     "WRONG ACTOR"
    ],
-   "text": "Kraftstoff essaie planungRepository.writeWeek depuis « Wochen-Übersicht » : refusé."
+   "text": "Kraftstoff essaie planungRepository.writeWeek depuis « Wochen-Übersicht » : refusé.",
+   "rezept": {
+    "anker": [
+     "einsatzleiter-plan-kasten-poser"
+    ],
+    "schirm": "quartal",
+    "quelle": "fiche BE|einsatzleiter|einsatzleiter-plan-kasten-poser de src/diagnose/seiten-abdeckung.json ; l ecran de depart est celui que deckt nomme (ancre d action posee par K7)",
+    "ankerVorschlag": [
+     "einsatzleiter-plan-kasten-poser"
+    ]
+   }
   },
   {
    "id": "2026-12-07|k10-einsatzleiter-fzprotokoll#deckung",
@@ -1071,7 +1131,17 @@
    "quelle": "deckung",
    "herkunft": "releve/kraftstoff.json#menue/fzkosten/verweigert",
    "tor": "fuhrparkRepository.kfzKostenLoeschen",
-   "eingabe": {},
+   "eingabe": {
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "state:fuhrpark"
+     },
+     "hinweis": "la porte écrit la clef « state:fuhrpark » du magasin (fuhrpark/repository.js:158) : l'essai la vise, et la base doit refuser"
+    }
+   },
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Keine Berechtigung: Rolle „Kraftstoff“ darf im Bereich „Fuhrpark“ nicht schreiben"
@@ -1083,7 +1153,17 @@
    "kontrollen": [
     "WRONG ACTOR"
    ],
-   "text": "Kraftstoff essaie fuhrparkRepository.kfzKostenLoeschen depuis « Kfz-Kosten » : refusé."
+   "text": "Kraftstoff essaie fuhrparkRepository.kfzKostenLoeschen depuis « Kfz-Kosten » : refusé.",
+   "rezept": {
+    "anker": [
+     "fuhrpark-kfzkosten-loeschen"
+    ],
+    "schirm": "fzkosten",
+    "quelle": "fiche BE|fuhrpark|fuhrpark-kfzkosten-loeschen de src/diagnose/seiten-abdeckung.json ; l ecran de depart est celui que deckt nomme (ancre d action posee par K7)",
+    "ankerVorschlag": [
+     "fuhrpark-kfzkosten-loeschen"
+    ]
+   }
   }
  ]
 }

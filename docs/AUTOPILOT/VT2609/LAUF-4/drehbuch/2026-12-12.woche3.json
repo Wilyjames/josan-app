@@ -31,7 +31,7 @@
      },
      {
       "was": "Bestätigungen offen",
-      "wert": "les Schichten B08 du 14.12 au 18.12 de M08, M10 et M11, pas encore confirmées"
+      "wert": "les Schichten B08 du 04.01 au 08.01.2027 de M04, M06, M09 et M10, pas encore confirmées"
      },
      {
       "was": "Belege fehlen",
@@ -50,19 +50,19 @@
      "profil": "master",
      "schirm": "diagnose",
      "anker": "master-warnungen-bereiche",
-     "wert": "Bestätigungen offen : B08 KW51 (M08, M10, M11)"
+     "wert": "Bestätigungen offen : B08 KW01 2027 (M04, M06, M09, M10)"
     },
     {
      "profil": "teamleiter",
      "schirm": "koord",
      "anker": "teamleiter-koord-cockpit",
-     "wert": "Bestätigungen offen : B08 KW51 (M08, M10, M11)"
+     "wert": "Bestätigungen offen : B08 KW01 2027 (M04, M06, M09, M10)"
     },
     {
      "profil": "gf",
      "schirm": "gfcockpit",
      "anker": "chefin-digest",
-     "wert": "Bestätigungen offen : B08 KW51 (M08, M10, M11)"
+     "wert": "Bestätigungen offen : B08 KW01 2027 (M04, M06, M09, M10)"
     }
    ],
    "kontrollen": [],
@@ -73,7 +73,7 @@
     "komponente:src/modules/diagnose/components/DiagnoseView.jsx"
    ],
    "nach": [
-    "2026-12-11|einsatzleiter|woche-planen|KW51-B08#woche3"
+    "2026-12-11|einsatzleiter|woche-planen|KW01-2027-B08#woche3"
    ],
    "liens": [
     "diagnose › bestaetigung",
@@ -201,7 +201,7 @@
     "werte": [
      {
       "was": "Bestätigungen offen",
-      "wert": "Schichten B08 du 14.12 au 18.12 (M08, M10, M11)"
+      "wert": "Schichten B08 du 04.01 au 08.01.2027 (M04, M06, M09, M10)"
      },
      {
       "was": "Tankbelege fehlen",
@@ -218,25 +218,25 @@
      "profil": "gf",
      "schirm": "gfcockpit",
      "anker": "chefin-digest",
-     "wert": "Bestätigungen offen : B08 KW51"
+     "wert": "Bestätigungen offen : B08 KW01 2027"
     },
     {
      "profil": "gf",
      "schirm": "gfcockpit",
      "anker": "gf.gesamtlage",
-     "zustand": "aucun chantier en cours ce samedi, B08 commence le 14.12"
+     "zustand": "aucun chantier en cours ce samedi, B08 commence le 04.01.2027"
     },
     {
      "profil": "master",
      "schirm": "diagnose",
      "anker": "master-warnungen-bereiche",
-     "wert": "Bestätigungen offen : B08 KW51"
+     "wert": "Bestätigungen offen : B08 KW01 2027"
     },
     {
      "profil": "teamleiter",
      "schirm": "unbest",
      "anker": "teamleiter-unbest-board",
-     "zustand": "M08, M10 et M11 non confirmés pour KW51"
+     "zustand": "M04, M06, M09 et M10 non confirmés pour la KW01 2027"
     }
    ],
    "kontrollen": [],
@@ -258,10 +258,10 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "La Geschäftsführung lit son Morgen-Digest du samedi : ce qui presse avant la semaine de B08, et la cloche de la sauvegarde"
+   "text": "La Geschäftsführung lit son Morgen-Digest du samedi : ce qui presse avant la semaine de janvier de B08, et la cloche de la sauvegarde"
   },
   {
-   "id": "2026-12-12|einsatzleiter|praesenz|KW51-B08#woche3",
+   "id": "2026-12-12|einsatzleiter|praesenz|KW01-2027-B08#woche3",
    "tag": "2026-12-12",
    "uhr": "2026-12-12T08:30",
    "akteur": {
@@ -274,8 +274,8 @@
    "tor": "planungRepository.praesenzSetzen",
    "torOrt": "src/data/repositories/planung.js:931",
    "eingabe": {
-    "woche": "14.12-20.12.26",
-    "kasten": "VT2609-B08 Heidelberg",
+    "woche": "04.01-10.01.27",
+    "kasten": "VT2609-B08 Ludwigshafen",
     "sitzung": "Einsatzleitung · Marek Wolf"
    },
    "erwartet": {
@@ -287,7 +287,7 @@
      },
      {
       "was": "Verlauf",
-      "wert": "plan · plan_kasten_uebernommen · 14.12-20.12.26 · VT2609-B08 Heidelberg"
+      "wert": "plan · plan_kasten_uebernommen · 04.01-10.01.27 · VT2609-B08 Ludwigshafen"
      },
      {
       "was": "battement 30 s suivant",
@@ -300,13 +300,13 @@
      "profil": "teamleiter",
      "schirm": "plan",
      "anker": "plan-praesenz",
-     "zustand": "pastille « Marek Wolf · VT2609-B08 Heidelberg » tant que la session vit (90 s)"
+     "zustand": "pastille « Marek Wolf · VT2609-B08 Ludwigshafen » tant que la session vit (90 s)"
     },
     {
      "profil": "master",
      "schirm": "verlauf",
      "anker": "verlauf.liste",
-     "wert": "plan_kasten_uebernommen · 14.12-20.12.26"
+     "wert": "plan_kasten_uebernommen · 04.01-10.01.27"
     }
    ],
    "kontrollen": [
@@ -321,7 +321,7 @@
     "kontrolle:planungRepository.praesenzSetzen|IDEMPOTENCE"
    ],
    "nach": [
-    "2026-12-11|einsatzleiter|woche-planen|KW51-B08#woche3"
+    "2026-12-11|einsatzleiter|woche-planen|KW01-2027-B08#woche3"
    ],
    "liens": [
     "planung › verlauf"
@@ -332,7 +332,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "L'Einsatzleitung ouvre le Kasten B08 de la semaine 14.12-20.12.26 pour préparer la semaine : sa présence se pose sur la semaine",
+   "text": "L'Einsatzleitung ouvre le Kasten B08 de la semaine 04.01-10.01.27 pour préparer la semaine : sa présence se pose sur la semaine",
    "rezept": {
     "familie": "praesenz",
     "schirm": "plan",
@@ -349,7 +349,7 @@
    }
   },
   {
-   "id": "2026-12-12|einsatzleiter|wochenplan|KW51-B08#woche3",
+   "id": "2026-12-12|einsatzleiter|wochenplan|KW01-2027-B08#woche3",
    "tag": "2026-12-12",
    "uhr": "2026-12-12T08:35",
    "akteur": {
@@ -361,31 +361,35 @@
    "modul": "planung",
    "tor": null,
    "eingabe": {
-    "woche": "14.12-20.12.26",
-    "kasten": "VT2609-B08 Heidelberg"
+    "woche": "04.01-10.01.27",
+    "kasten": "VT2609-B08 Ludwigshafen"
    },
    "erwartet": {
     "ergebnis": "ok",
     "werte": [
      {
-      "was": "M08",
-      "wert": "150 SA · 14.12 au 18.12 · 06:00-16:00 · 9 h nettes"
+      "was": "M04",
+      "wert": "250 BAE · 04.01 au 08.01.2027 · 06:00-18:00 · 11 h nettes"
      },
      {
-      "was": "M11",
-      "wert": "175 SA W · 14.12 au 18.12 · 06:00-16:00 · 9 h nettes"
+      "was": "M06",
+      "wert": "250 BAE · 04.01 au 08.01.2027 · 06:00-18:00 · 11 h nettes"
+     },
+     {
+      "was": "M09",
+      "wert": "250 BAE · 04.01 au 08.01.2027 · 06:00-18:00 · 11 h nettes"
      },
      {
       "was": "M10",
-      "wert": "150 SA · 14.12 au 18.12 · 06:00-16:00 · 9 h nettes"
+      "wert": "200 ARB · 04.01 au 08.01.2027 · 06:00-18:00 · 11 h nettes"
      },
      {
       "was": "M16",
-      "wert": "aucune ligne : Sicherheitsunterweisung le 14.12"
+      "wert": "aucune ligne : sa première Schicht est prévue en 2027, elle n'est pas encore au plan"
      },
      {
       "was": "Bestätigung",
-      "wert": "aucune des quinze Schichten confirmée"
+      "wert": "aucune des vingt Schichten confirmée"
      }
     ]
    },
@@ -394,33 +398,33 @@
      "profil": "einsatzleiter",
      "schirm": "plan",
      "anker": "plan.schicht-detail",
-     "wert": "M11 · 175 SA W · 06:00-16:00"
+     "wert": "M09 · 250 BAE · 06:00-18:00"
     },
     {
      "profil": "mitarbeiter",
      "schirm": "ma:plan",
      "anker": "ma-plan-naechste",
-     "wert": "VT2609-B08 Heidelberg · 06:00-16:00 · 150 SA (M08)",
-     "konto": "p-vt2609-m16"
+     "wert": "VT2609-B08 Ludwigshafen · 06:00-18:00 · 250 BAE (M04)",
+     "konto": "p-vt2609-m04"
     },
     {
      "profil": "mitarbeiter",
      "schirm": "ma:plan",
      "anker": "ma-plan-naechste",
-     "wert": "VT2609-B08 Heidelberg · 06:00-16:00 · 150 SA (M08)",
-     "konto": "p-vt2609-m08"
+     "wert": "VT2609-B08 Ludwigshafen · 06:00-18:00 · 250 BAE (M04)",
+     "konto": "p-vt2609-m06"
     },
     {
      "profil": "einsatzleiter",
      "schirm": "unbest",
      "anker": "einsatzleiter-unbest-board-lecture",
-     "zustand": "M08, M10, M11 non confirmés"
+     "zustand": "M04, M06, M09, M10 non confirmés"
     },
     {
      "profil": "lohn",
      "schirm": "lohnauto",
      "anker": "einsatzleiter-lohn-suivi-lecture",
-     "zustand": "aucune heure B08 avant le 14.12"
+     "zustand": "aucune heure B08 en 2026"
     }
    ],
    "kontrollen": [],
@@ -433,7 +437,7 @@
     "kette:T16"
    ],
    "nach": [
-    "2026-12-12|einsatzleiter|praesenz|KW51-B08#woche3"
+    "2026-12-12|einsatzleiter|praesenz|KW01-2027-B08#woche3"
    ],
    "liens": [
     "planung › bestaetigung",
@@ -445,7 +449,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "L'Einsatzleitung relit la semaine de B08 posée le 11.12 : trois hommes du lundi au vendredi, M16 pas encore planifiable"
+   "text": "L'Einsatzleitung relit la semaine de janvier de B08 posée le 11.12 : quatre hommes du lundi au vendredi, M16 pas encore au plan"
   },
   {
    "id": "2026-12-12|fuhrpark|tuev-radar|flotte#woche3",
@@ -507,7 +511,7 @@
     "komponente:src/modules/fuhrpark/components/FuhrparkBereich.jsx"
    ],
    "nach": [
-    "2026-12-11|fuhrpark|fahrzeug-zuordnen|KA-VT2603-B08#woche3"
+    "2026-12-11|fuhrpark|fahrzeug-behalten|MA-VT2602-B08#woche3"
    ],
    "liens": [
     "fuhrpark › kraftstoff",
@@ -519,7 +523,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Le Fuhrpark fait son tour du samedi au radar TÜV & Wartung, avant la semaine où KA-VT 2603 repart pour B08"
+   "text": "Le Fuhrpark fait son tour du samedi au radar TÜV & Wartung, le lendemain du jour où KA-VT 2603 est rentrée de B03"
   },
   {
    "id": "2026-12-12|einsatzleiter|checkliste|B08#woche3",
@@ -534,20 +538,20 @@
    "modul": "dokument",
    "tor": null,
    "eingabe": {
-    "kasten": "VT2609-B08 Heidelberg",
+    "kasten": "VT2609-B08 Ludwigshafen",
     "a_nummer": "A9001008",
-    "tuer": "Baustellen-Postfach › VT2609-B08 Heidelberg › Checkliste"
+    "tuer": "Baustellen-Postfach › VT2609-B08 Ludwigshafen › Checkliste"
    },
    "erwartet": {
     "ergebnis": "ok",
     "werte": [
      {
       "was": "Auftrag",
-      "wert": "A9001008 · VT2609 FSG GmbH Südwest · Willy-Brandt-Platz 5, 69115 Heidelberg"
+      "wert": "A9001008 · DB InfraGO · RB Südwest · Berliner Platz 1, 67059 Ludwigshafen am Rhein"
      },
      {
       "was": "Personal",
-      "wert": "M08 150 SA, M11 175 SA W, M10 150 SA · 14.12 au 18.12"
+      "wert": "M04 250 BAE, M06 250 BAE, M09 250 BAE, M10 200 ARB · 04.01 au 08.01.2027"
      },
      {
       "was": "Offen",
@@ -560,13 +564,13 @@
      "profil": "einsatzleiter",
      "schirm": "plan › baustellen-checkliste",
      "anker": "checkliste.personal",
-     "wert": "M08, M11, M10 · 14.12 au 18.12"
+     "wert": "M04, M06, M09, M10 · 04.01 au 08.01.2027"
     },
     {
      "profil": "einsatzleiter",
      "schirm": "plan › baustellen-checkliste",
      "anker": "checkliste.auftrag",
-     "wert": "A9001008 · VT2609 FSG GmbH Südwest"
+     "wert": "A9001008 · DB InfraGO · RB Südwest"
     },
     {
      "profil": "teamleiter",
@@ -938,7 +942,7 @@
      "Belege",
      "Verbrauch"
     ],
-    "woche": "14.12-20.12.26"
+    "woche": "04.01-10.01.27"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -948,12 +952,12 @@
       "wert": "0, aucune relance due"
      },
      {
-      "was": "Verbrauch KW51",
-      "wert": "lignes des Mitarbeiter de B08 qui conduisent au plan ; M11 a pour source KA-VT 2603"
+      "was": "Verbrauch KW01 2027",
+      "wert": "lignes des Mitarbeiter de B08 qui conduisent au plan ; M09 a pour source MA-VT 2602"
      },
      {
       "was": "KA-VT 2603",
-      "wert": "Panne KA-VT 2603 (Bremsen) gemeldet le 12.12 à 09:00, panneStatus gemeldet, statut du véhicule inchangé, erledigt prévu le 14.12 à 05:30 (S17)"
+      "wert": "Panne KA-VT 2603 (Bremsen) gemeldet le 12.12 à 09:00, panneStatus gemeldet, statut du véhicule inchangé, erledigt prévu le 14.12 à 04:45 (S17)"
      }
     ]
    },
@@ -968,7 +972,7 @@
      "profil": "kraftstoff",
      "schirm": "fuel",
      "anker": "kraftstoff.verbrauch-quelle",
-     "wert": "KA-VT 2603 (M11)"
+     "wert": "KA-VT 2603 ohne Fahrer"
     },
     {
      "profil": "kraftstoff",
@@ -993,7 +997,7 @@
     "klausel:416"
    ],
    "nach": [
-    "2026-12-11|einsatzleiter|woche-planen|KW51-B08#woche3"
+    "2026-12-11|einsatzleiter|woche-planen|KW01-2027-B08#woche3"
    ],
    "liens": [
     "fuhrpark › kraftstoff",
@@ -1005,7 +1009,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Le Kraftstoff relit les Belege du week-end et l'estimation de la semaine de B08 ; la panne de KA-VT 2603 se lit côté Fuhrpark sans changer l'estimation"
+   "text": "Le Kraftstoff relit les Belege du week-end et l'estimation de la semaine de janvier de B08 ; la panne de KA-VT 2603, qui ne roule plus pour aucun chantier, se lit côté Fuhrpark sans changer l'estimation"
   },
   {
    "id": "2026-12-12|fahrgemeinschaft|fg-anlegen|B08#woche3",
@@ -1021,25 +1025,25 @@
    "tor": "fahrgemeinschaftRepository.anlegen",
    "torOrt": "src/modules/fahrgemeinschaft/repository.js:116",
    "eingabe": {
-    "datum": "2026-12-14",
-    "baustelle": "VT2609-B08 Heidelberg",
-    "zielOrt": "Willy-Brandt-Platz 5, 69115 Heidelberg",
-    "abfahrtOrt": "Sammelplatz VT2609 Karlsruhe",
+    "datum": "2027-01-04",
+    "baustelle": "VT2609-B08 Ludwigshafen",
+    "zielOrt": "Berliner Platz 1, 67059 Ludwigshafen am Rhein",
+    "abfahrtOrt": "Sammelplatz VT2609 Mannheim",
     "abfahrtZeit": "05:00",
-    "fahrer": "M11 Sarah Collins",
-    "fahrzeug": "KA-VT 2603 (vt2609-fz-03)",
-    "plaetze": 2,
+    "fahrer": "M09 Mehmet Yıldız",
+    "fahrzeug": "MA-VT 2602 (vt2609-fz-02)",
+    "plaetze": 3,
     "mehrfahrzeugGrund": "",
     "rolle": "fahrgemeinschaft",
     "weg": "Fahrten › + Neue Fahrt (les Schichten ne sont pas encore confirmées : un Vorschlag resterait « Simulation »)",
-    "fahrzeugZustand": "Panne KA-VT 2603 (Bremsen) gemeldet le 12.12 à 09:00, panneStatus gemeldet, statut du véhicule inchangé, erledigt prévu le 14.12 à 05:30 (S17)"
+    "fahrzeugZustand": "MA-VT 2602 sans événement ouvert : la panne du 12.12 porte sur MA-VT 2602, qui ne roule pour aucun chantier"
    },
    "erwartet": {
     "ergebnis": "ok",
     "werte": [
      {
       "was": "Fahrt",
-      "wert": "2026-12-14 · VT2609-B08 Heidelberg · 05:00 · Fahrer Sarah Collins · KA-VT 2603 · 2 Plätze frei"
+      "wert": "2027-01-04 · VT2609-B08 Ludwigshafen · 05:00 · Fahrer Mehmet Yıldız · MA-VT 2602 · 3 Plätze frei"
      },
      {
       "was": "Verlauf",
@@ -1047,7 +1051,7 @@
      },
      {
       "was": "Panne",
-      "wert": "ne bloque pas : fahrzeugEinsatzFehler ne lit que le statut werkstatt/stillgelegt et le TÜV (31.01.2027)"
+      "wert": "aucune sur MA-VT 2602 : fahrzeugEinsatzFehler ne lit que le statut werkstatt/stillgelegt et le TÜV (31.03.2027)"
      },
      {
       "was": "Second clic",
@@ -1060,39 +1064,39 @@
      "profil": "einsatzleiter",
      "schirm": "fahrgemeinschaft",
      "anker": "fg.reiter-fahrten",
-     "wert": "2026-12-14 · VT2609-B08 Heidelberg · 05:00 · Sarah Collins · KA-VT 2603"
+     "wert": "2027-01-04 · VT2609-B08 Ludwigshafen · 05:00 · Mehmet Yıldız · MA-VT 2602"
     },
     {
      "profil": "fuhrpark",
      "schirm": "fahrgemeinschaft",
      "anker": "fg-fahrt-anlegen",
-     "wert": "2026-12-14 · KA-VT 2603 · Fahrer Sarah Collins"
+     "wert": "2027-01-04 · MA-VT 2602 · Fahrer Mehmet Yıldız"
     },
     {
      "profil": "einsatzleiter",
      "schirm": "plan",
      "anker": "plan.fg-indikator",
-     "zustand": "M11 marquée Fahrer de la Fahrgemeinschaft le 14.12"
+     "zustand": "M09 marqué Fahrer de la Fahrgemeinschaft le 04.01"
     },
     {
      "profil": "mitarbeiter",
      "schirm": "ma:profil",
      "anker": "mitarbeiter-fahrgemeinschaft",
-     "zustand": "M11 lit sa Fahrt du 14.12 : 05:00, Treffpunkt Sammelplatz VT2609 Karlsruhe, KA-VT 2603",
-     "konto": "p-vt2609-m11"
+     "zustand": "M09 lit sa Fahrt du 04.01 : 05:00, Treffpunkt Sammelplatz VT2609 Mannheim, MA-VT 2602",
+     "konto": "p-vt2609-m09"
     },
     {
      "profil": "mitarbeiter",
      "schirm": "ma:profil",
      "anker": "mitarbeiter-fahrgemeinschaft",
-     "zustand": "M11 lit sa Fahrt du 14.12 : 05:00, Treffpunkt Sammelplatz VT2609 Karlsruhe, KA-VT 2603",
-     "konto": "p-vt2609-m08"
+     "zustand": "M09 lit sa Fahrt du 04.01 : 05:00, Treffpunkt Sammelplatz VT2609 Mannheim, MA-VT 2602",
+     "konto": "p-vt2609-m06"
     },
     {
      "profil": "unterkunft",
      "schirm": "fahrgemeinschaft",
      "anker": "fg.reiter-fahrten",
-     "zustand": "départ du Sammelplatz Karlsruhe, aucune Unterkunft active pour M08 et M11"
+     "zustand": "départ du Sammelplatz Mannheim, aucune Unterkunft active pour M06 et M09"
     }
    ],
    "kontrollen": [
@@ -1106,14 +1110,15 @@
     "ansicht:fahrgemeinschaft",
     "komponente:src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx",
     "kette:T16",
-    "kontrolle:fahrgemeinschaftRepository.anlegen|DOUBLE CLICK"
+    "kontrolle:fahrgemeinschaftRepository.anlegen|DOUBLE CLICK",
+    "kette:T16|10"
    ],
    "nach": [
-    "2026-12-11|fuhrpark|fahrzeug-zuordnen|KA-VT2603-B08#woche3",
-    "2026-12-11|einsatzleiter|woche-planen|KW51-B08#woche3"
+    "2026-12-11|fuhrpark|fahrzeug-behalten|MA-VT2602-B08#woche3",
+    "2026-12-11|einsatzleiter|woche-planen|KW01-2027-B08#woche3"
    ],
    "kette": "T16",
-   "glied": 11,
+   "glied": 10,
    "maillon": "fahrgemeinschaft",
    "liens": [
     "fahrgemeinschaft › fuhrpark",
@@ -1125,7 +1130,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "La Fahrgemeinschaft de B08 est créée : Fahrer M11 (KA-VT 2603), Mitfahrer M08, Treffpunkt Sammelplatz VT2609 Karlsruhe, départ 05:00",
+   "text": "La Fahrgemeinschaft de B08 est créée : Fahrer M09 (MA-VT 2602), Mitfahrer M06, Treffpunkt Sammelplatz VT2609 Mannheim, départ 05:00",
    "rezept": {
     "familie": "fg-anlegen",
     "schirm": "fahrgemeinschaft",
@@ -1141,7 +1146,7 @@
    }
   },
   {
-   "id": "2026-12-12|fahrgemeinschaft|einsteigen|B08-2026-12-14-M08#woche3",
+   "id": "2026-12-12|fahrgemeinschaft|einsteigen|B08-2027-01-04-M06#woche3",
    "tag": "2026-12-12",
    "uhr": "2026-12-12T10:02",
    "akteur": {
@@ -1154,8 +1159,8 @@
    "tor": "fahrgemeinschaftRepository.einsteigen",
    "torOrt": "src/modules/fahrgemeinschaft/repository.js:274",
    "eingabe": {
-    "fahrt": "2026-12-14 · VT2609-B08 Heidelberg · Sarah Collins",
-    "mitfahrer": "M08 Léa Martin",
+    "fahrt": "2027-01-04 · VT2609-B08 Ludwigshafen · Mehmet Yıldız",
+    "mitfahrer": "M06 Andrei Popescu",
     "rolle": "fahrgemeinschaft"
    },
    "erwartet": {
@@ -1163,15 +1168,15 @@
     "werte": [
      {
       "was": "Mitfahrer",
-      "wert": "Léa Martin"
+      "wert": "Andrei Popescu"
      },
      {
       "was": "Plätze frei",
-      "wert": "1"
+      "wert": "2"
      },
      {
       "was": "Verlauf",
-      "wert": "fahrgemeinschaft · eingestiegen · Léa Martin"
+      "wert": "fahrgemeinschaft · eingestiegen · Andrei Popescu"
      },
      {
       "was": "Second clic",
@@ -1184,27 +1189,27 @@
      "profil": "einsatzleiter",
      "schirm": "fahrgemeinschaft",
      "anker": "fg.reiter-fahrten",
-     "wert": "2026-12-14 · Sarah Collins + Léa Martin · 1 Platz frei"
+     "wert": "2027-01-04 · Mehmet Yıldız + Andrei Popescu · 2 Plätze frei"
     },
     {
      "profil": "fuhrpark",
      "schirm": "fahrgemeinschaft",
      "anker": "fg-einsteigen",
-     "wert": "Léa Martin à bord de KA-VT 2603"
+     "wert": "Andrei Popescu à bord de MA-VT 2602"
     },
     {
      "profil": "mitarbeiter",
      "schirm": "ma:profil",
      "anker": "mitarbeiter-fahrgemeinschaft",
-     "zustand": "M08 lit sa place dans la Fahrt de M11 du 14.12, Treffpunkt Sammelplatz VT2609 Karlsruhe, 05:00",
-     "konto": "p-vt2609-m08"
+     "zustand": "M06 lit sa place dans la Fahrt de M09 du 04.01, Treffpunkt Sammelplatz VT2609 Mannheim, 05:00",
+     "konto": "p-vt2609-m06"
     },
     {
      "profil": "mitarbeiter",
      "schirm": "ma:profil",
      "anker": "mitarbeiter-fahrgemeinschaft",
-     "zustand": "M08 lit sa place dans la Fahrt de M11 du 14.12, Treffpunkt Sammelplatz VT2609 Karlsruhe, 05:00",
-     "konto": "p-vt2609-m11"
+     "zustand": "M06 lit sa place dans la Fahrt de M09 du 04.01, Treffpunkt Sammelplatz VT2609 Mannheim, 05:00",
+     "konto": "p-vt2609-m09"
     }
    ],
    "kontrollen": [
@@ -1230,7 +1235,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "M08 monte dans la Fahrt B08 du 14.12 conduite par M11",
+   "text": "M06 monte dans la Fahrt B08 du 04.01 conduite par M09",
    "rezept": {
     "familie": "einsteigen",
     "schirm": "fahrgemeinschaft",
@@ -1246,7 +1251,7 @@
    }
   },
   {
-   "id": "2026-12-12|fahrgemeinschaft|fahrt-anlegen|B08-2026-12-15#woche3",
+   "id": "2026-12-12|fahrgemeinschaft|fahrt-anlegen|B08-2027-01-05#woche3",
    "tag": "2026-12-12",
    "uhr": "2026-12-12T10:05",
    "akteur": {
@@ -1259,25 +1264,25 @@
    "tor": "fahrgemeinschaftRepository.anlegen",
    "torOrt": "src/modules/fahrgemeinschaft/repository.js:116",
    "eingabe": {
-    "datum": "2026-12-15",
-    "baustelle": "VT2609-B08 Heidelberg",
-    "zielOrt": "Willy-Brandt-Platz 5, 69115 Heidelberg",
-    "abfahrtOrt": "Sammelplatz VT2609 Karlsruhe",
+    "datum": "2027-01-05",
+    "baustelle": "VT2609-B08 Ludwigshafen",
+    "zielOrt": "Berliner Platz 1, 67059 Ludwigshafen am Rhein",
+    "abfahrtOrt": "Sammelplatz VT2609 Mannheim",
     "abfahrtZeit": "05:00",
-    "fahrer": "M11 Sarah Collins",
-    "fahrzeug": "KA-VT 2603 (vt2609-fz-03)",
-    "plaetze": 2,
+    "fahrer": "M09 Mehmet Yıldız",
+    "fahrzeug": "MA-VT 2602 (vt2609-fz-02)",
+    "plaetze": 3,
     "mehrfahrzeugGrund": "",
     "rolle": "fahrgemeinschaft",
     "weg": "Fahrten › + Neue Fahrt (les Schichten ne sont pas encore confirmées : un Vorschlag resterait « Simulation »)",
-    "fahrzeugZustand": "Panne KA-VT 2603 (Bremsen) gemeldet le 12.12 à 09:00, panneStatus gemeldet, statut du véhicule inchangé, erledigt prévu le 14.12 à 05:30 (S17)"
+    "fahrzeugZustand": "MA-VT 2602 sans événement ouvert : la panne du 12.12 porte sur MA-VT 2602, qui ne roule pour aucun chantier"
    },
    "erwartet": {
     "ergebnis": "ok",
     "werte": [
      {
       "was": "Fahrt",
-      "wert": "2026-12-15 · VT2609-B08 Heidelberg · 05:00 · Fahrer Sarah Collins · KA-VT 2603 · 2 Plätze frei"
+      "wert": "2027-01-05 · VT2609-B08 Ludwigshafen · 05:00 · Fahrer Mehmet Yıldız · MA-VT 2602 · 3 Plätze frei"
      },
      {
       "was": "Verlauf",
@@ -1285,7 +1290,7 @@
      },
      {
       "was": "Panne",
-      "wert": "ne bloque pas : fahrzeugEinsatzFehler ne lit que le statut werkstatt/stillgelegt et le TÜV (31.01.2027)"
+      "wert": "aucune sur MA-VT 2602 : fahrzeugEinsatzFehler ne lit que le statut werkstatt/stillgelegt et le TÜV (31.03.2027)"
      },
      {
       "was": "Second clic",
@@ -1298,13 +1303,13 @@
      "profil": "einsatzleiter",
      "schirm": "fahrgemeinschaft",
      "anker": "fg.reiter-fahrten",
-     "wert": "2026-12-15 · VT2609-B08 Heidelberg · 05:00 · Sarah Collins · KA-VT 2603"
+     "wert": "2027-01-05 · VT2609-B08 Ludwigshafen · 05:00 · Mehmet Yıldız · MA-VT 2602"
     },
     {
      "profil": "fuhrpark",
      "schirm": "fahrgemeinschaft",
      "anker": "fg-fahrt-anlegen",
-     "wert": "2026-12-15 · KA-VT 2603 · Fahrer Sarah Collins"
+     "wert": "2027-01-05 · MA-VT 2602 · Fahrer Mehmet Yıldız"
     }
    ],
    "kontrollen": [
@@ -1322,7 +1327,7 @@
    ],
    "nach": [
     "2026-12-12|fahrgemeinschaft|fg-anlegen|B08#woche3",
-    "2026-12-12|fahrgemeinschaft|einsteigen|B08-2026-12-14-M08#woche3"
+    "2026-12-12|fahrgemeinschaft|einsteigen|B08-2027-01-04-M06#woche3"
    ],
    "liens": [
     "fahrgemeinschaft › fuhrpark",
@@ -1334,7 +1339,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "La Fahrt B08 du Di 15.12 est posée comme celle du lundi : M11 au volant de KA-VT 2603, départ 05:00 du Sammelplatz VT2609 Karlsruhe",
+   "text": "La Fahrt B08 du Di 05.01 est posée comme celle du lundi : M09 au volant de MA-VT 2602, départ 05:00 du Sammelplatz VT2609 Mannheim",
    "rezept": {
     "familie": "fahrt-anlegen",
     "schirm": "fahrgemeinschaft",
@@ -1350,7 +1355,7 @@
    }
   },
   {
-   "id": "2026-12-12|fahrgemeinschaft|einsteigen|B08-2026-12-15-M08#woche3",
+   "id": "2026-12-12|fahrgemeinschaft|einsteigen|B08-2027-01-05-M06#woche3",
    "tag": "2026-12-12",
    "uhr": "2026-12-12T10:06",
    "akteur": {
@@ -1363,8 +1368,8 @@
    "tor": "fahrgemeinschaftRepository.einsteigen",
    "torOrt": "src/modules/fahrgemeinschaft/repository.js:274",
    "eingabe": {
-    "fahrt": "2026-12-15 · VT2609-B08 Heidelberg · Sarah Collins",
-    "mitfahrer": "M08 Léa Martin",
+    "fahrt": "2027-01-05 · VT2609-B08 Ludwigshafen · Mehmet Yıldız",
+    "mitfahrer": "M06 Andrei Popescu",
     "rolle": "fahrgemeinschaft"
    },
    "erwartet": {
@@ -1372,15 +1377,15 @@
     "werte": [
      {
       "was": "Mitfahrer",
-      "wert": "Léa Martin"
+      "wert": "Andrei Popescu"
      },
      {
       "was": "Plätze frei",
-      "wert": "1"
+      "wert": "2"
      },
      {
       "was": "Verlauf",
-      "wert": "fahrgemeinschaft · eingestiegen · Léa Martin"
+      "wert": "fahrgemeinschaft · eingestiegen · Andrei Popescu"
      },
      {
       "was": "Second clic",
@@ -1393,13 +1398,13 @@
      "profil": "einsatzleiter",
      "schirm": "fahrgemeinschaft",
      "anker": "fg.reiter-fahrten",
-     "wert": "2026-12-15 · Sarah Collins + Léa Martin · 1 Platz frei"
+     "wert": "2027-01-05 · Mehmet Yıldız + Andrei Popescu · 2 Plätze frei"
     },
     {
      "profil": "fuhrpark",
      "schirm": "fahrgemeinschaft",
      "anker": "fg-einsteigen",
-     "wert": "Léa Martin à bord de KA-VT 2603"
+     "wert": "Andrei Popescu à bord de MA-VT 2602"
     }
    ],
    "kontrollen": [
@@ -1414,7 +1419,7 @@
     "kontrolle:fahrgemeinschaftRepository.einsteigen|DOUBLE CLICK"
    ],
    "nach": [
-    "2026-12-12|fahrgemeinschaft|fahrt-anlegen|B08-2026-12-15#woche3"
+    "2026-12-12|fahrgemeinschaft|fahrt-anlegen|B08-2027-01-05#woche3"
    ],
    "liens": [
     "fahrgemeinschaft › planung"
@@ -1425,7 +1430,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "M08 monte dans la Fahrt B08 du 15.12 conduite par M11",
+   "text": "M06 monte dans la Fahrt B08 du 05.01 conduite par M09",
    "rezept": {
     "familie": "einsteigen",
     "schirm": "fahrgemeinschaft",
@@ -1441,7 +1446,7 @@
    }
   },
   {
-   "id": "2026-12-12|fahrgemeinschaft|fahrt-anlegen|B08-2026-12-16#woche3",
+   "id": "2026-12-12|fahrgemeinschaft|fahrt-anlegen|B08-2027-01-06#woche3",
    "tag": "2026-12-12",
    "uhr": "2026-12-12T10:08",
    "akteur": {
@@ -1454,25 +1459,25 @@
    "tor": "fahrgemeinschaftRepository.anlegen",
    "torOrt": "src/modules/fahrgemeinschaft/repository.js:116",
    "eingabe": {
-    "datum": "2026-12-16",
-    "baustelle": "VT2609-B08 Heidelberg",
-    "zielOrt": "Willy-Brandt-Platz 5, 69115 Heidelberg",
-    "abfahrtOrt": "Sammelplatz VT2609 Karlsruhe",
+    "datum": "2027-01-06",
+    "baustelle": "VT2609-B08 Ludwigshafen",
+    "zielOrt": "Berliner Platz 1, 67059 Ludwigshafen am Rhein",
+    "abfahrtOrt": "Sammelplatz VT2609 Mannheim",
     "abfahrtZeit": "05:00",
-    "fahrer": "M11 Sarah Collins",
-    "fahrzeug": "KA-VT 2603 (vt2609-fz-03)",
-    "plaetze": 2,
+    "fahrer": "M09 Mehmet Yıldız",
+    "fahrzeug": "MA-VT 2602 (vt2609-fz-02)",
+    "plaetze": 3,
     "mehrfahrzeugGrund": "",
     "rolle": "fahrgemeinschaft",
     "weg": "Fahrten › + Neue Fahrt (les Schichten ne sont pas encore confirmées : un Vorschlag resterait « Simulation »)",
-    "fahrzeugZustand": "Panne KA-VT 2603 (Bremsen) gemeldet le 12.12 à 09:00, panneStatus gemeldet, statut du véhicule inchangé, erledigt prévu le 14.12 à 05:30 (S17)"
+    "fahrzeugZustand": "MA-VT 2602 sans événement ouvert : la panne du 12.12 porte sur MA-VT 2602, qui ne roule pour aucun chantier"
    },
    "erwartet": {
     "ergebnis": "ok",
     "werte": [
      {
       "was": "Fahrt",
-      "wert": "2026-12-16 · VT2609-B08 Heidelberg · 05:00 · Fahrer Sarah Collins · KA-VT 2603 · 2 Plätze frei"
+      "wert": "2027-01-06 · VT2609-B08 Ludwigshafen · 05:00 · Fahrer Mehmet Yıldız · MA-VT 2602 · 3 Plätze frei"
      },
      {
       "was": "Verlauf",
@@ -1480,7 +1485,7 @@
      },
      {
       "was": "Panne",
-      "wert": "ne bloque pas : fahrzeugEinsatzFehler ne lit que le statut werkstatt/stillgelegt et le TÜV (31.01.2027)"
+      "wert": "aucune sur MA-VT 2602 : fahrzeugEinsatzFehler ne lit que le statut werkstatt/stillgelegt et le TÜV (31.03.2027)"
      },
      {
       "was": "Second clic",
@@ -1493,13 +1498,13 @@
      "profil": "einsatzleiter",
      "schirm": "fahrgemeinschaft",
      "anker": "fg.reiter-fahrten",
-     "wert": "2026-12-16 · VT2609-B08 Heidelberg · 05:00 · Sarah Collins · KA-VT 2603"
+     "wert": "2027-01-06 · VT2609-B08 Ludwigshafen · 05:00 · Mehmet Yıldız · MA-VT 2602"
     },
     {
      "profil": "fuhrpark",
      "schirm": "fahrgemeinschaft",
      "anker": "fg-fahrt-anlegen",
-     "wert": "2026-12-16 · KA-VT 2603 · Fahrer Sarah Collins"
+     "wert": "2027-01-06 · MA-VT 2602 · Fahrer Mehmet Yıldız"
     }
    ],
    "kontrollen": [
@@ -1517,7 +1522,7 @@
    ],
    "nach": [
     "2026-12-12|fahrgemeinschaft|fg-anlegen|B08#woche3",
-    "2026-12-12|fahrgemeinschaft|einsteigen|B08-2026-12-15-M08#woche3"
+    "2026-12-12|fahrgemeinschaft|einsteigen|B08-2027-01-05-M06#woche3"
    ],
    "liens": [
     "fahrgemeinschaft › fuhrpark",
@@ -1529,7 +1534,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "La Fahrt B08 du Mi 16.12 est posée comme celle du lundi : M11 au volant de KA-VT 2603, départ 05:00 du Sammelplatz VT2609 Karlsruhe",
+   "text": "La Fahrt B08 du Mi 06.01 est posée comme celle du lundi : M09 au volant de MA-VT 2602, départ 05:00 du Sammelplatz VT2609 Mannheim",
    "rezept": {
     "familie": "fahrt-anlegen",
     "schirm": "fahrgemeinschaft",
@@ -1545,7 +1550,7 @@
    }
   },
   {
-   "id": "2026-12-12|fahrgemeinschaft|einsteigen|B08-2026-12-16-M08#woche3",
+   "id": "2026-12-12|fahrgemeinschaft|einsteigen|B08-2027-01-06-M06#woche3",
    "tag": "2026-12-12",
    "uhr": "2026-12-12T10:09",
    "akteur": {
@@ -1558,8 +1563,8 @@
    "tor": "fahrgemeinschaftRepository.einsteigen",
    "torOrt": "src/modules/fahrgemeinschaft/repository.js:274",
    "eingabe": {
-    "fahrt": "2026-12-16 · VT2609-B08 Heidelberg · Sarah Collins",
-    "mitfahrer": "M08 Léa Martin",
+    "fahrt": "2027-01-06 · VT2609-B08 Ludwigshafen · Mehmet Yıldız",
+    "mitfahrer": "M06 Andrei Popescu",
     "rolle": "fahrgemeinschaft"
    },
    "erwartet": {
@@ -1567,15 +1572,15 @@
     "werte": [
      {
       "was": "Mitfahrer",
-      "wert": "Léa Martin"
+      "wert": "Andrei Popescu"
      },
      {
       "was": "Plätze frei",
-      "wert": "1"
+      "wert": "2"
      },
      {
       "was": "Verlauf",
-      "wert": "fahrgemeinschaft · eingestiegen · Léa Martin"
+      "wert": "fahrgemeinschaft · eingestiegen · Andrei Popescu"
      },
      {
       "was": "Second clic",
@@ -1588,13 +1593,13 @@
      "profil": "einsatzleiter",
      "schirm": "fahrgemeinschaft",
      "anker": "fg.reiter-fahrten",
-     "wert": "2026-12-16 · Sarah Collins + Léa Martin · 1 Platz frei"
+     "wert": "2027-01-06 · Mehmet Yıldız + Andrei Popescu · 2 Plätze frei"
     },
     {
      "profil": "fuhrpark",
      "schirm": "fahrgemeinschaft",
      "anker": "fg-einsteigen",
-     "wert": "Léa Martin à bord de KA-VT 2603"
+     "wert": "Andrei Popescu à bord de MA-VT 2602"
     }
    ],
    "kontrollen": [
@@ -1609,7 +1614,7 @@
     "kontrolle:fahrgemeinschaftRepository.einsteigen|DOUBLE CLICK"
    ],
    "nach": [
-    "2026-12-12|fahrgemeinschaft|fahrt-anlegen|B08-2026-12-16#woche3"
+    "2026-12-12|fahrgemeinschaft|fahrt-anlegen|B08-2027-01-06#woche3"
    ],
    "liens": [
     "fahrgemeinschaft › planung"
@@ -1620,7 +1625,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "M08 monte dans la Fahrt B08 du 16.12 conduite par M11",
+   "text": "M06 monte dans la Fahrt B08 du 06.01 conduite par M09",
    "rezept": {
     "familie": "einsteigen",
     "schirm": "fahrgemeinschaft",
@@ -1636,7 +1641,7 @@
    }
   },
   {
-   "id": "2026-12-12|fahrgemeinschaft|fahrt-anlegen|B08-2026-12-17#woche3",
+   "id": "2026-12-12|fahrgemeinschaft|fahrt-anlegen|B08-2027-01-07#woche3",
    "tag": "2026-12-12",
    "uhr": "2026-12-12T10:11",
    "akteur": {
@@ -1649,25 +1654,25 @@
    "tor": "fahrgemeinschaftRepository.anlegen",
    "torOrt": "src/modules/fahrgemeinschaft/repository.js:116",
    "eingabe": {
-    "datum": "2026-12-17",
-    "baustelle": "VT2609-B08 Heidelberg",
-    "zielOrt": "Willy-Brandt-Platz 5, 69115 Heidelberg",
-    "abfahrtOrt": "Sammelplatz VT2609 Karlsruhe",
+    "datum": "2027-01-07",
+    "baustelle": "VT2609-B08 Ludwigshafen",
+    "zielOrt": "Berliner Platz 1, 67059 Ludwigshafen am Rhein",
+    "abfahrtOrt": "Sammelplatz VT2609 Mannheim",
     "abfahrtZeit": "05:00",
-    "fahrer": "M11 Sarah Collins",
-    "fahrzeug": "KA-VT 2603 (vt2609-fz-03)",
-    "plaetze": 2,
+    "fahrer": "M09 Mehmet Yıldız",
+    "fahrzeug": "MA-VT 2602 (vt2609-fz-02)",
+    "plaetze": 3,
     "mehrfahrzeugGrund": "",
     "rolle": "fahrgemeinschaft",
     "weg": "Fahrten › + Neue Fahrt (les Schichten ne sont pas encore confirmées : un Vorschlag resterait « Simulation »)",
-    "fahrzeugZustand": "Panne KA-VT 2603 (Bremsen) gemeldet le 12.12 à 09:00, panneStatus gemeldet, statut du véhicule inchangé, erledigt prévu le 14.12 à 05:30 (S17)"
+    "fahrzeugZustand": "MA-VT 2602 sans événement ouvert : la panne du 12.12 porte sur MA-VT 2602, qui ne roule pour aucun chantier"
    },
    "erwartet": {
     "ergebnis": "ok",
     "werte": [
      {
       "was": "Fahrt",
-      "wert": "2026-12-17 · VT2609-B08 Heidelberg · 05:00 · Fahrer Sarah Collins · KA-VT 2603 · 2 Plätze frei"
+      "wert": "2027-01-07 · VT2609-B08 Ludwigshafen · 05:00 · Fahrer Mehmet Yıldız · MA-VT 2602 · 3 Plätze frei"
      },
      {
       "was": "Verlauf",
@@ -1675,7 +1680,7 @@
      },
      {
       "was": "Panne",
-      "wert": "ne bloque pas : fahrzeugEinsatzFehler ne lit que le statut werkstatt/stillgelegt et le TÜV (31.01.2027)"
+      "wert": "aucune sur MA-VT 2602 : fahrzeugEinsatzFehler ne lit que le statut werkstatt/stillgelegt et le TÜV (31.03.2027)"
      },
      {
       "was": "Second clic",
@@ -1688,13 +1693,13 @@
      "profil": "einsatzleiter",
      "schirm": "fahrgemeinschaft",
      "anker": "fg.reiter-fahrten",
-     "wert": "2026-12-17 · VT2609-B08 Heidelberg · 05:00 · Sarah Collins · KA-VT 2603"
+     "wert": "2027-01-07 · VT2609-B08 Ludwigshafen · 05:00 · Mehmet Yıldız · MA-VT 2602"
     },
     {
      "profil": "fuhrpark",
      "schirm": "fahrgemeinschaft",
      "anker": "fg-fahrt-anlegen",
-     "wert": "2026-12-17 · KA-VT 2603 · Fahrer Sarah Collins"
+     "wert": "2027-01-07 · MA-VT 2602 · Fahrer Mehmet Yıldız"
     }
    ],
    "kontrollen": [
@@ -1712,7 +1717,7 @@
    ],
    "nach": [
     "2026-12-12|fahrgemeinschaft|fg-anlegen|B08#woche3",
-    "2026-12-12|fahrgemeinschaft|einsteigen|B08-2026-12-16-M08#woche3"
+    "2026-12-12|fahrgemeinschaft|einsteigen|B08-2027-01-06-M06#woche3"
    ],
    "liens": [
     "fahrgemeinschaft › fuhrpark",
@@ -1724,7 +1729,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "La Fahrt B08 du Do 17.12 est posée comme celle du lundi : M11 au volant de KA-VT 2603, départ 05:00 du Sammelplatz VT2609 Karlsruhe",
+   "text": "La Fahrt B08 du Do 07.01 est posée comme celle du lundi : M09 au volant de MA-VT 2602, départ 05:00 du Sammelplatz VT2609 Mannheim",
    "rezept": {
     "familie": "fahrt-anlegen",
     "schirm": "fahrgemeinschaft",
@@ -1740,7 +1745,7 @@
    }
   },
   {
-   "id": "2026-12-12|fahrgemeinschaft|einsteigen|B08-2026-12-17-M08#woche3",
+   "id": "2026-12-12|fahrgemeinschaft|einsteigen|B08-2027-01-07-M06#woche3",
    "tag": "2026-12-12",
    "uhr": "2026-12-12T10:12",
    "akteur": {
@@ -1753,8 +1758,8 @@
    "tor": "fahrgemeinschaftRepository.einsteigen",
    "torOrt": "src/modules/fahrgemeinschaft/repository.js:274",
    "eingabe": {
-    "fahrt": "2026-12-17 · VT2609-B08 Heidelberg · Sarah Collins",
-    "mitfahrer": "M08 Léa Martin",
+    "fahrt": "2027-01-07 · VT2609-B08 Ludwigshafen · Mehmet Yıldız",
+    "mitfahrer": "M06 Andrei Popescu",
     "rolle": "fahrgemeinschaft"
    },
    "erwartet": {
@@ -1762,15 +1767,15 @@
     "werte": [
      {
       "was": "Mitfahrer",
-      "wert": "Léa Martin"
+      "wert": "Andrei Popescu"
      },
      {
       "was": "Plätze frei",
-      "wert": "1"
+      "wert": "2"
      },
      {
       "was": "Verlauf",
-      "wert": "fahrgemeinschaft · eingestiegen · Léa Martin"
+      "wert": "fahrgemeinschaft · eingestiegen · Andrei Popescu"
      },
      {
       "was": "Second clic",
@@ -1783,13 +1788,13 @@
      "profil": "einsatzleiter",
      "schirm": "fahrgemeinschaft",
      "anker": "fg.reiter-fahrten",
-     "wert": "2026-12-17 · Sarah Collins + Léa Martin · 1 Platz frei"
+     "wert": "2027-01-07 · Mehmet Yıldız + Andrei Popescu · 2 Plätze frei"
     },
     {
      "profil": "fuhrpark",
      "schirm": "fahrgemeinschaft",
      "anker": "fg-einsteigen",
-     "wert": "Léa Martin à bord de KA-VT 2603"
+     "wert": "Andrei Popescu à bord de MA-VT 2602"
     }
    ],
    "kontrollen": [
@@ -1804,7 +1809,7 @@
     "kontrolle:fahrgemeinschaftRepository.einsteigen|DOUBLE CLICK"
    ],
    "nach": [
-    "2026-12-12|fahrgemeinschaft|fahrt-anlegen|B08-2026-12-17#woche3"
+    "2026-12-12|fahrgemeinschaft|fahrt-anlegen|B08-2027-01-07#woche3"
    ],
    "liens": [
     "fahrgemeinschaft › planung"
@@ -1815,7 +1820,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "M08 monte dans la Fahrt B08 du 17.12 conduite par M11",
+   "text": "M06 monte dans la Fahrt B08 du 07.01 conduite par M09",
    "rezept": {
     "familie": "einsteigen",
     "schirm": "fahrgemeinschaft",
@@ -1831,7 +1836,7 @@
    }
   },
   {
-   "id": "2026-12-12|fahrgemeinschaft|fahrt-anlegen|B08-2026-12-18#woche3",
+   "id": "2026-12-12|fahrgemeinschaft|fahrt-anlegen|B08-2027-01-08#woche3",
    "tag": "2026-12-12",
    "uhr": "2026-12-12T10:14",
    "akteur": {
@@ -1844,25 +1849,25 @@
    "tor": "fahrgemeinschaftRepository.anlegen",
    "torOrt": "src/modules/fahrgemeinschaft/repository.js:116",
    "eingabe": {
-    "datum": "2026-12-18",
-    "baustelle": "VT2609-B08 Heidelberg",
-    "zielOrt": "Willy-Brandt-Platz 5, 69115 Heidelberg",
-    "abfahrtOrt": "Sammelplatz VT2609 Karlsruhe",
+    "datum": "2027-01-08",
+    "baustelle": "VT2609-B08 Ludwigshafen",
+    "zielOrt": "Berliner Platz 1, 67059 Ludwigshafen am Rhein",
+    "abfahrtOrt": "Sammelplatz VT2609 Mannheim",
     "abfahrtZeit": "05:00",
-    "fahrer": "M11 Sarah Collins",
-    "fahrzeug": "KA-VT 2603 (vt2609-fz-03)",
-    "plaetze": 2,
+    "fahrer": "M09 Mehmet Yıldız",
+    "fahrzeug": "MA-VT 2602 (vt2609-fz-02)",
+    "plaetze": 3,
     "mehrfahrzeugGrund": "",
     "rolle": "fahrgemeinschaft",
     "weg": "Fahrten › + Neue Fahrt (les Schichten ne sont pas encore confirmées : un Vorschlag resterait « Simulation »)",
-    "fahrzeugZustand": "Panne KA-VT 2603 (Bremsen) gemeldet le 12.12 à 09:00, panneStatus gemeldet, statut du véhicule inchangé, erledigt prévu le 14.12 à 05:30 (S17)"
+    "fahrzeugZustand": "MA-VT 2602 sans événement ouvert : la panne du 12.12 porte sur MA-VT 2602, qui ne roule pour aucun chantier"
    },
    "erwartet": {
     "ergebnis": "ok",
     "werte": [
      {
       "was": "Fahrt",
-      "wert": "2026-12-18 · VT2609-B08 Heidelberg · 05:00 · Fahrer Sarah Collins · KA-VT 2603 · 2 Plätze frei"
+      "wert": "2027-01-08 · VT2609-B08 Ludwigshafen · 05:00 · Fahrer Mehmet Yıldız · MA-VT 2602 · 3 Plätze frei"
      },
      {
       "was": "Verlauf",
@@ -1870,7 +1875,7 @@
      },
      {
       "was": "Panne",
-      "wert": "ne bloque pas : fahrzeugEinsatzFehler ne lit que le statut werkstatt/stillgelegt et le TÜV (31.01.2027)"
+      "wert": "aucune sur MA-VT 2602 : fahrzeugEinsatzFehler ne lit que le statut werkstatt/stillgelegt et le TÜV (31.03.2027)"
      },
      {
       "was": "Second clic",
@@ -1883,13 +1888,13 @@
      "profil": "einsatzleiter",
      "schirm": "fahrgemeinschaft",
      "anker": "fg.reiter-fahrten",
-     "wert": "2026-12-18 · VT2609-B08 Heidelberg · 05:00 · Sarah Collins · KA-VT 2603"
+     "wert": "2027-01-08 · VT2609-B08 Ludwigshafen · 05:00 · Mehmet Yıldız · MA-VT 2602"
     },
     {
      "profil": "fuhrpark",
      "schirm": "fahrgemeinschaft",
      "anker": "fg-fahrt-anlegen",
-     "wert": "2026-12-18 · KA-VT 2603 · Fahrer Sarah Collins"
+     "wert": "2027-01-08 · MA-VT 2602 · Fahrer Mehmet Yıldız"
     }
    ],
    "kontrollen": [
@@ -1907,7 +1912,7 @@
    ],
    "nach": [
     "2026-12-12|fahrgemeinschaft|fg-anlegen|B08#woche3",
-    "2026-12-12|fahrgemeinschaft|einsteigen|B08-2026-12-17-M08#woche3"
+    "2026-12-12|fahrgemeinschaft|einsteigen|B08-2027-01-07-M06#woche3"
    ],
    "liens": [
     "fahrgemeinschaft › fuhrpark",
@@ -1919,7 +1924,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "La Fahrt B08 du Fr 18.12 est posée comme celle du lundi : M11 au volant de KA-VT 2603, départ 05:00 du Sammelplatz VT2609 Karlsruhe",
+   "text": "La Fahrt B08 du Fr 08.01 est posée comme celle du lundi : M09 au volant de MA-VT 2602, départ 05:00 du Sammelplatz VT2609 Mannheim",
    "rezept": {
     "familie": "fahrt-anlegen",
     "schirm": "fahrgemeinschaft",
@@ -1935,7 +1940,7 @@
    }
   },
   {
-   "id": "2026-12-12|fahrgemeinschaft|einsteigen|B08-2026-12-18-M08#woche3",
+   "id": "2026-12-12|fahrgemeinschaft|einsteigen|B08-2027-01-08-M06#woche3",
    "tag": "2026-12-12",
    "uhr": "2026-12-12T10:15",
    "akteur": {
@@ -1948,8 +1953,8 @@
    "tor": "fahrgemeinschaftRepository.einsteigen",
    "torOrt": "src/modules/fahrgemeinschaft/repository.js:274",
    "eingabe": {
-    "fahrt": "2026-12-18 · VT2609-B08 Heidelberg · Sarah Collins",
-    "mitfahrer": "M08 Léa Martin",
+    "fahrt": "2027-01-08 · VT2609-B08 Ludwigshafen · Mehmet Yıldız",
+    "mitfahrer": "M06 Andrei Popescu",
     "rolle": "fahrgemeinschaft"
    },
    "erwartet": {
@@ -1957,15 +1962,15 @@
     "werte": [
      {
       "was": "Mitfahrer",
-      "wert": "Léa Martin"
+      "wert": "Andrei Popescu"
      },
      {
       "was": "Plätze frei",
-      "wert": "1"
+      "wert": "2"
      },
      {
       "was": "Verlauf",
-      "wert": "fahrgemeinschaft · eingestiegen · Léa Martin"
+      "wert": "fahrgemeinschaft · eingestiegen · Andrei Popescu"
      },
      {
       "was": "Second clic",
@@ -1978,13 +1983,13 @@
      "profil": "einsatzleiter",
      "schirm": "fahrgemeinschaft",
      "anker": "fg.reiter-fahrten",
-     "wert": "2026-12-18 · Sarah Collins + Léa Martin · 1 Platz frei"
+     "wert": "2027-01-08 · Mehmet Yıldız + Andrei Popescu · 2 Plätze frei"
     },
     {
      "profil": "fuhrpark",
      "schirm": "fahrgemeinschaft",
      "anker": "fg-einsteigen",
-     "wert": "Léa Martin à bord de KA-VT 2603"
+     "wert": "Andrei Popescu à bord de MA-VT 2602"
     }
    ],
    "kontrollen": [
@@ -1999,7 +2004,7 @@
     "kontrolle:fahrgemeinschaftRepository.einsteigen|DOUBLE CLICK"
    ],
    "nach": [
-    "2026-12-12|fahrgemeinschaft|fahrt-anlegen|B08-2026-12-18#woche3"
+    "2026-12-12|fahrgemeinschaft|fahrt-anlegen|B08-2027-01-08#woche3"
    ],
    "liens": [
     "fahrgemeinschaft › planung"
@@ -2010,7 +2015,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "M08 monte dans la Fahrt B08 du 18.12 conduite par M11",
+   "text": "M06 monte dans la Fahrt B08 du 08.01 conduite par M09",
    "rezept": {
     "familie": "einsteigen",
     "schirm": "fahrgemeinschaft",
@@ -2058,7 +2063,7 @@
      },
      {
       "was": "Réservation à venir",
-      "wert": "lit « M16 » à U01 du 14.12 au 18.12"
+      "wert": "aucune Belegung : seule une Zuordnung de B08 du 04.01 au 08.01.2027"
      }
     ]
    },
@@ -2097,7 +2102,6 @@
    ],
    "nach": [
     "2026-12-10|unterkunft|leerstand|U01-U03-U04#woche3",
-    "2026-12-11|unterkunft|belegen|U01-M16#woche3",
     "2026-12-12|unterkunft|zahlung|U04-2026-12#woche3"
    ],
    "liens": [
@@ -2229,7 +2233,7 @@
    }
   },
   {
-   "id": "2026-12-12|fuhrpark|zuordnung|KA-VT2603-B08#woche3",
+   "id": "2026-12-12|fuhrpark|zuordnung|KA-VT2603-frei#woche3",
    "tag": "2026-12-12",
    "uhr": "2026-12-12T11:00",
    "akteur": {
@@ -2253,15 +2257,15 @@
     "werte": [
      {
       "was": "Zuordnung",
-      "wert": "KA-VT 2603 · Sarah Collins · 14.12 au 18.12 (B08), inchangée par la panne"
+      "wert": "KA-VT 2603 ohne Fahrer depuis le 10.12, inchangée par la panne"
      },
      {
       "was": "Ereignis",
-      "wert": "Panne KA-VT 2603 (Bremsen) gemeldet le 12.12 à 09:00, panneStatus gemeldet, statut du véhicule inchangé, erledigt prévu le 14.12 à 05:30 (S17)"
+      "wert": "Panne KA-VT 2603 (Bremsen) gemeldet le 12.12 à 09:00, panneStatus gemeldet, statut du véhicule inchangé, erledigt prévu le 14.12 à 04:45 (S17)"
      },
      {
       "was": "Fahrten",
-      "wert": "5 Fahrten B08 du 14.12 au 18.12 · Fahrer Sarah Collins · Mitfahrer Léa Martin"
+      "wert": "5 Fahrten B08 du 04.01 au 08.01.2027 · Fahrer Mehmet Yıldız · Mitfahrer Andrei Popescu"
      }
     ]
    },
@@ -2270,7 +2274,7 @@
      "profil": "fuhrpark",
      "schirm": "fzzuord",
      "anker": "fuhrpark-zuordnen-periode",
-     "wert": "KA-VT 2603 · M11 · 14.12 au 18.12"
+     "wert": "KA-VT 2603 ohne Fahrer"
     },
     {
      "profil": "fuhrpark",
@@ -2282,13 +2286,13 @@
      "profil": "fuhrpark",
      "schirm": "fahrgemeinschaft",
      "anker": "fg.reiter-fahrten",
-     "wert": "5 Fahrten B08 avec KA-VT 2603"
+     "wert": "5 Fahrten B08 avec MA-VT 2602"
     },
     {
      "profil": "einsatzleiter",
      "schirm": "fzzuord",
      "anker": "einsatzleiter-plan-fuhrpark-lecture",
-     "wert": "KA-VT 2603 · M11 · 14.12 au 18.12"
+     "wert": "KA-VT 2603 ohne Fahrer"
     }
    ],
    "kontrollen": [],
@@ -2300,8 +2304,8 @@
     "funktion:BE|einsatzleiter|einsatzleiter-plan-fuhrpark-lecture"
    ],
    "nach": [
-    "2026-12-11|fuhrpark|fahrzeug-zuordnen|KA-VT2603-B08#woche3",
-    "2026-12-12|fahrgemeinschaft|einsteigen|B08-2026-12-18-M08#woche3"
+    "2026-12-11|fuhrpark|fahrzeug-behalten|MA-VT2602-B08#woche3",
+    "2026-12-12|fahrgemeinschaft|einsteigen|B08-2027-01-08-M06#woche3"
    ],
    "liens": [
     "fahrgemeinschaft › fuhrpark",
@@ -2313,15 +2317,15 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Le Fuhrpark relit la Zuordnung de KA-VT 2603 et les Fahrten B08 de la semaine, avec la panne déclarée ce matin"
+   "text": "Le Fuhrpark relit KA-VT 2603, rendue le 10.12 et en panne depuis ce matin, et les Fahrten B08 de janvier, qui roulent sur MA-VT 2602"
   },
   {
-   "id": "2026-12-12|mitarbeiter|woche-lesen|M11-KW51#woche3",
+   "id": "2026-12-12|mitarbeiter|woche-lesen|M09-KW01-2027#woche3",
    "tag": "2026-12-12",
    "uhr": "2026-12-12T11:30",
    "akteur": {
     "profil": "mitarbeiter",
-    "konto": "p-vt2609-m11"
+    "konto": "p-vt2609-m09"
    },
    "quelle": "woche3",
    "herkunft": "K7 woche3",
@@ -2338,15 +2342,15 @@
     "werte": [
      {
       "was": "Nächste Schicht",
-      "wert": "VT2609-B08 Heidelberg · 06:00-16:00 · 175 SA W (lundi 14.12)"
+      "wert": "VT2609-B08 Ludwigshafen · 06:00-18:00 · 250 BAE (lundi 04.01.2027)"
      },
      {
-      "was": "Schichten 14.12 au 18.12",
+      "was": "Schichten 04.01 au 08.01.2027",
       "wert": "non confirmées"
      },
      {
       "was": "Meine Fahrgemeinschaft",
-      "wert": "Fahrer · 14.12 · 05:00 · Treffpunkt Sammelplatz VT2609 Karlsruhe"
+      "wert": "Fahrer · 04.01 · 05:00 · Treffpunkt Sammelplatz VT2609 Mannheim"
      }
     ]
    },
@@ -2355,21 +2359,21 @@
      "profil": "mitarbeiter",
      "schirm": "ma:plan",
      "anker": "ma-plan-naechste",
-     "wert": "VT2609-B08 Heidelberg · 06:00-16:00 · 175 SA W",
-     "konto": "p-vt2609-m11"
+     "wert": "VT2609-B08 Ludwigshafen · 06:00-18:00 · 250 BAE",
+     "konto": "p-vt2609-m09"
     },
     {
      "profil": "mitarbeiter",
      "schirm": "ma:profil",
      "anker": "mitarbeiter-fahrgemeinschaft",
-     "zustand": "Fahrer de la Fahrt du 14.12",
-     "konto": "p-vt2609-m11"
+     "zustand": "Fahrer de la Fahrt du 04.01",
+     "konto": "p-vt2609-m09"
     },
     {
      "profil": "einsatzleiter",
      "schirm": "unbest",
      "anker": "einsatzleiter-unbest-board-lecture",
-     "zustand": "M11 non confirmée pour KW51"
+     "zustand": "M09 non confirmé pour la KW01 2027"
     }
    ],
    "kontrollen": [],
@@ -2381,7 +2385,7 @@
    ],
    "nach": [
     "2026-12-12|fahrgemeinschaft|fg-anlegen|B08#woche3",
-    "2026-12-12|einsatzleiter|wochenplan|KW51-B08#woche3"
+    "2026-12-12|einsatzleiter|wochenplan|KW01-2027-B08#woche3"
    ],
    "liens": [
     "planung › ma",
@@ -2393,15 +2397,15 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "M11 lit sa semaine à venir à B08 et cherche sa Fahrgemeinschaft dans son profil ; elle confirmera dimanche"
+   "text": "M09 lit sa semaine de janvier à B08 et cherche sa Fahrgemeinschaft dans son profil ; il confirmera dimanche"
   },
   {
-   "id": "2026-12-12|mitarbeiter|chat|B08-M11#woche3",
+   "id": "2026-12-12|mitarbeiter|chat|B08-M09#woche3",
    "tag": "2026-12-12",
    "uhr": "2026-12-12T11:40",
    "akteur": {
     "profil": "mitarbeiter",
-    "konto": "p-vt2609-m11"
+    "konto": "p-vt2609-m09"
    },
    "quelle": "woche3",
    "herkunft": "K7 woche3",
@@ -2409,15 +2413,15 @@
    "tor": "chatRepository.senden",
    "torOrt": "src/modules/chat/repository.js:592",
    "eingabe": {
-    "fil": "VT2609-B08 Heidelberg (14.12 au 18.12)",
-    "text": "Montag 14.12.: Abfahrt 05:00 am Sammelplatz VT2609 Karlsruhe, Léa fährt mit mir. Tobias, du kommst direkt aus Mannheim, Beginn 06:00."
+    "fil": "VT2609-B08 Ludwigshafen (04.01 au 08.01.2027)",
+    "text": "Montag 04.01.: Abfahrt 05:00 am Sammelplatz VT2609 Mannheim, Andrei fährt mit mir. Tobias, du kommst direkt, Beginn 06:00."
    },
    "erwartet": {
     "ergebnis": "ok",
     "werte": [
      {
       "was": "Message",
-      "wert": "dans le fil de B08, auteur Sarah Collins, 11:40"
+      "wert": "dans le fil de B08, auteur Mehmet Yıldız, 11:40"
      },
      {
       "was": "Cloches",
@@ -2434,35 +2438,35 @@
      "profil": "mitarbeiter",
      "schirm": "ma:chat",
      "anker": "mitarbeiter-chat-schicht",
-     "wert": "message de Sarah Collins (M08)",
-     "konto": "p-vt2609-m11"
+     "wert": "message de Mehmet Yıldız (M06)",
+     "konto": "p-vt2609-m09"
     },
     {
      "profil": "mitarbeiter",
      "schirm": "ma:chat",
      "anker": "mitarbeiter-chat-schicht",
-     "wert": "message de Sarah Collins (M08)",
-     "konto": "p-vt2609-m08"
+     "wert": "message de Mehmet Yıldız (M06)",
+     "konto": "p-vt2609-m06"
     },
     {
      "profil": "mitarbeiter",
      "schirm": "ma:chat",
      "anker": "mitarbeiter-chat-schicht",
-     "wert": "message de Sarah Collins (M10)",
-     "konto": "p-vt2609-m11"
+     "wert": "message de Mehmet Yıldız (M10)",
+     "konto": "p-vt2609-m09"
     },
     {
      "profil": "mitarbeiter",
      "schirm": "ma:chat",
      "anker": "mitarbeiter-chat-schicht",
-     "wert": "message de Sarah Collins (M10)",
+     "wert": "message de Mehmet Yıldız (M10)",
      "konto": "p-vt2609-m10"
     },
     {
      "profil": "einsatzleiter",
      "schirm": "msgs",
      "anker": "einsatzleiter-msgs-envoyer",
-     "zustand": "fil B08, cloche du message de M11"
+     "zustand": "fil B08, cloche du message de M09"
     }
    ],
    "kontrollen": [
@@ -2477,7 +2481,7 @@
     "komponente:src/modules/chat/components/MaChatSchichten.jsx"
    ],
    "nach": [
-    "2026-12-12|mitarbeiter|woche-lesen|M11-KW51#woche3",
+    "2026-12-12|mitarbeiter|woche-lesen|M09-KW01-2027#woche3",
     "2026-12-12|fahrgemeinschaft|fg-anlegen|B08#woche3"
    ],
    "liens": [
@@ -2490,7 +2494,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "M11 écrit au fil de B08 le rendez-vous de lundi pour Léa et pour Tobias",
+   "text": "M09 écrit au fil de B08 le rendez-vous du lundi 04.01 pour Andrei et pour Tobias",
    "rezept": {
     "familie": "chat",
     "schirm": "ma:chat",
@@ -2506,12 +2510,12 @@
    }
   },
   {
-   "id": "2026-12-12|mitarbeiter|woche-lesen|M08-KW51#woche3",
+   "id": "2026-12-12|mitarbeiter|woche-lesen|M06-KW01-2027#woche3",
    "tag": "2026-12-12",
    "uhr": "2026-12-12T12:00",
    "akteur": {
     "profil": "mitarbeiter",
-    "konto": "p-vt2609-m08"
+    "konto": "p-vt2609-m06"
    },
    "quelle": "woche3",
    "herkunft": "K7 woche3",
@@ -2528,11 +2532,11 @@
     "werte": [
      {
       "was": "Nächste Schicht",
-      "wert": "VT2609-B08 Heidelberg · 06:00-16:00 · 150 SA (lundi 14.12)"
+      "wert": "VT2609-B08 Ludwigshafen · 06:00-18:00 · 250 BAE (lundi 04.01.2027)"
      },
      {
       "was": "Chat",
-      "wert": "Abfahrt 05:00 am Sammelplatz VT2609 Karlsruhe"
+      "wert": "Abfahrt 05:00 am Sammelplatz VT2609 Mannheim"
      }
     ]
    },
@@ -2541,43 +2545,43 @@
      "profil": "mitarbeiter",
      "schirm": "ma:plan",
      "anker": "ma-plan-naechste",
-     "wert": "VT2609-B08 Heidelberg · 06:00-16:00 · 150 SA",
-     "konto": "p-vt2609-m08"
+     "wert": "VT2609-B08 Ludwigshafen · 06:00-18:00 · 250 BAE",
+     "konto": "p-vt2609-m06"
     },
     {
      "profil": "mitarbeiter",
      "schirm": "ma:plan",
      "anker": "ma-plan-naechste",
-     "wert": "VT2609-B08 Heidelberg · 06:00-16:00 · 150 SA",
-     "konto": "p-vt2609-m11"
+     "wert": "VT2609-B08 Ludwigshafen · 06:00-18:00 · 250 BAE",
+     "konto": "p-vt2609-m09"
     },
     {
      "profil": "mitarbeiter",
      "schirm": "ma:chat",
      "anker": "mitarbeiter-chat-schicht",
-     "wert": "message de Sarah Collins 11:40",
-     "konto": "p-vt2609-m08"
+     "wert": "message de Mehmet Yıldız 11:40",
+     "konto": "p-vt2609-m06"
     },
     {
      "profil": "mitarbeiter",
      "schirm": "ma:chat",
      "anker": "mitarbeiter-chat-schicht",
-     "wert": "message de Sarah Collins 11:40",
-     "konto": "p-vt2609-m11"
+     "wert": "message de Mehmet Yıldız 11:40",
+     "konto": "p-vt2609-m09"
     },
     {
      "profil": "mitarbeiter",
      "schirm": "ma:profil",
      "anker": "mitarbeiter-fahrgemeinschaft",
-     "zustand": "Mitfahrerin de la Fahrt de M11 du 14.12",
-     "konto": "p-vt2609-m08"
+     "zustand": "Mitfahrer de la Fahrt de M09 du 04.01",
+     "konto": "p-vt2609-m06"
     },
     {
      "profil": "mitarbeiter",
      "schirm": "ma:profil",
      "anker": "mitarbeiter-fahrgemeinschaft",
-     "zustand": "Mitfahrerin de la Fahrt de M11 du 14.12",
-     "konto": "p-vt2609-m11"
+     "zustand": "Mitfahrer de la Fahrt de M09 du 04.01",
+     "konto": "p-vt2609-m09"
     }
    ],
    "kontrollen": [],
@@ -2587,7 +2591,7 @@
     "tor:chatRepository.nachrichten"
    ],
    "nach": [
-    "2026-12-12|mitarbeiter|chat|B08-M11#woche3"
+    "2026-12-12|mitarbeiter|chat|B08-M09#woche3"
    ],
    "liens": [
     "chat › ma",
@@ -2599,10 +2603,10 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "M08 lit sa semaine à B08 et le message de M11 sur le départ de lundi"
+   "text": "M06 lit sa semaine de janvier à B08 et le message de M09 sur le départ du lundi 04.01"
   },
   {
-   "id": "2026-12-12|mitarbeiter|woche-lesen|M10-KW51#woche3",
+   "id": "2026-12-12|mitarbeiter|woche-lesen|M10-KW01-2027#woche3",
    "tag": "2026-12-12",
    "uhr": "2026-12-12T12:20",
    "akteur": {
@@ -2624,7 +2628,7 @@
     "werte": [
      {
       "was": "Nächste Schicht",
-      "wert": "VT2609-B08 Heidelberg · 06:00-16:00 · 150 SA (lundi 14.12)"
+      "wert": "VT2609-B08 Ludwigshafen · 06:00-18:00 · 200 ARB (lundi 04.01.2027)"
      },
      {
       "was": "Fahrgemeinschaft",
@@ -2637,29 +2641,29 @@
      "profil": "mitarbeiter",
      "schirm": "ma:plan",
      "anker": "ma-plan-naechste",
-     "wert": "VT2609-B08 Heidelberg · 06:00-16:00 · 150 SA",
+     "wert": "VT2609-B08 Ludwigshafen · 06:00-18:00 · 200 ARB",
      "konto": "p-vt2609-m10"
     },
     {
      "profil": "mitarbeiter",
      "schirm": "ma:plan",
      "anker": "ma-plan-naechste",
-     "wert": "VT2609-B08 Heidelberg · 06:00-16:00 · 150 SA",
-     "konto": "p-vt2609-m11"
+     "wert": "VT2609-B08 Ludwigshafen · 06:00-18:00 · 200 ARB",
+     "konto": "p-vt2609-m09"
     },
     {
      "profil": "mitarbeiter",
      "schirm": "ma:chat",
      "anker": "mitarbeiter-chat-schicht",
-     "wert": "message de Sarah Collins 11:40",
+     "wert": "message de Mehmet Yıldız 11:40",
      "konto": "p-vt2609-m10"
     },
     {
      "profil": "mitarbeiter",
      "schirm": "ma:chat",
      "anker": "mitarbeiter-chat-schicht",
-     "wert": "message de Sarah Collins 11:40",
-     "konto": "p-vt2609-m11"
+     "wert": "message de Mehmet Yıldız 11:40",
+     "konto": "p-vt2609-m09"
     }
    ],
    "kontrollen": [],
@@ -2669,7 +2673,7 @@
     "tor:planungRepository.readWeek"
    ],
    "nach": [
-    "2026-12-12|mitarbeiter|chat|B08-M11#woche3"
+    "2026-12-12|mitarbeiter|chat|B08-M09#woche3"
    ],
    "liens": [
     "planung › ma"
@@ -2680,7 +2684,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "M10 lit sa semaine à B08 : il viendra seul de Mannheim, et lit le message de M11"
+   "text": "M10 lit sa semaine de janvier à B08 : il viendra seul de Mannheim, et lit le message de M09"
   },
   {
    "id": "2026-12-12|mitarbeiter|kraftstoff-anfrage|M10-B08-vorab#woche3",
@@ -2696,7 +2700,7 @@
    "tor": "kraftstoffRepository.einreichen",
    "torOrt": "src/modules/kraftstoff/repository.js:2349",
    "eingabe": {
-    "schicht": "Mo 14.12 · VT2609-B08 Heidelberg · 06:00-16:00 · 150 SA",
+    "schicht": "Mo 04.01 · VT2609-B08 Ludwigshafen · 06:00-18:00 · 200 ARB",
     "start": "Schwetzinger Str. 8, 68161 Mannheim",
     "fahrzeug": "privat"
    },
@@ -2741,8 +2745,8 @@
     "komponente:src/modules/kraftstoff/components/KraftstoffAnfrage.jsx"
    ],
    "nach": [
-    "2026-12-12|mitarbeiter|woche-lesen|M10-KW51#woche3",
-    "2026-12-11|einsatzleiter|woche-planen|KW51-B08#woche3"
+    "2026-12-12|mitarbeiter|woche-lesen|M10-KW01-2027#woche3",
+    "2026-12-11|einsatzleiter|woche-planen|KW01-2027-B08#woche3"
    ],
    "liens": [
     "bestaetigung › kraftstoff"
@@ -2753,7 +2757,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "M10 veut demander dès samedi son carburant pour lundi : la Schicht n'est pas confirmée, la demande est refusée",
+   "text": "M10 veut demander dès samedi son carburant pour le lundi 04.01 : la Schicht n'est pas confirmée, la demande est refusée",
    "rezept": {
     "familie": "kraftstoff-anfrage",
     "anker": [
@@ -3080,11 +3084,11 @@
    ],
    "nach": [
     "2026-12-12|master|datensicherung|vollbackup#woche3",
-    "2026-12-12|einsatzleiter|praesenz|KW51-B08#woche3",
+    "2026-12-12|einsatzleiter|praesenz|KW01-2027-B08#woche3",
     "2026-12-12|unterkunft|vertrag-beenden|U03#woche3",
-    "2026-12-12|mitarbeiter|chat|B08-M11#woche3",
+    "2026-12-12|mitarbeiter|chat|B08-M09#woche3",
     "2026-12-12|mitarbeiter|urlaub-antrag|M04#woche3",
-    "2026-12-12|fahrgemeinschaft|einsteigen|B08-2026-12-18-M08#woche3"
+    "2026-12-12|fahrgemeinschaft|einsteigen|B08-2027-01-08-M06#woche3"
    ],
    "liens": [
     "verlauf › diagnose"
