@@ -1,5 +1,77 @@
 # K6B · ligne d'état (branche `lauf4-k6b-tage`)
 
+## 2026-10-13 (suite) — EN MAIN · lot 2 (2 défauts) + correction de méthode
+
+**Correction de méthode, à signaler moi-même avant qu'on me la signale** :
+mon premier balayage (`grep -rln "DEFAUT\|..."`) était SENSIBLE À LA CASSE et
+ratait toute occurrence en minuscules. Refait sans casse : **231 fichiers**
+portent le mot (pas 70), et **50** la phrase précise « defaut d'app » /
+« defaut de l'app » (pas 20). Mes lectures détaillées par fichier utilisaient
+déjà `-i`, donc aucun des 5 verdicts du lot 1 n'est remis en cause — c'est
+la LISTE de départ qui était courte. Lot 2 couvre les 29 nouveaux de la
+liste corrigée (be/kraftstoff-3, lnb-1, lnb-3, lohn-1, material-2,
+mitarbeiter-1, mitarbeiter-2, projektmanager-1, teamleiter-2, unterkunft-2,
+et les non-`be/` du filtre élargi) ; **reste l'essentiel du gisement** (les
+181 fichiers hors du filtre précis + les archives) pour la suite.
+
+Base épinglée : **`4c83a3bef`**, 2026-10-13.
+
+### 6. La fiche d'audit Rechnung, indélébile faute de motif (be/lnb-3.mjs)
+- **Nommé par la sonde** : « C'est un defaut de l'app a porter au pupitre »
+- **Sonde** : `scripts/v10/schirm/proben/be/lnb-3.mjs:349-360` —
+  `rechnungRepository.aufheben` exige `grund` (sinon « Grund ist Pflicht »),
+  et « AUCUN de ses quatre appelants ne lui passe de grund » : la fiche ne
+  peut donc jamais être défaite depuis l'écran.
+- **Ancre src/** : `src/modules/ln/rechnungRepository.js:249` (`async
+  aufheben`). Écrivains : `src/modules/ln/hooks.js:1027-1040`
+  (`rechnungAufheben`), `src/modules/dateien/components/BaustellenPostfach.jsx:948`,
+  `src/legacy/App.jsx:16729` et `:16780`.
+- **Verdict : CORRIGÉ**, sur `4c83a3bef` du 2026-10-13. Preuve : les quatre
+  appelants passent désormais tous un `grund` — `hooks.js:1040` le prend
+  d'une boîte de question à champ `pflicht: true` (« Grund », lue
+  `ja.text`) ; `BaustellenPostfach.jsx:948` de même ; les deux sites de
+  `App.jsx` passent un motif fixe (« In der Statistik manuell entfernt »).
+  Le commentaire même de `rechnungRepository.js:252-254` date le geste du
+  17.09 (Gate Sweep ⑤).
+- **Banc** : NON spécifique au chemin écran (aucun test ne rend
+  `RechnungAbgleich`/`BaustellenPostfach` pour vérifier le motif collecté),
+  mais la porte elle-même refuse bien un `grund` vide — à vérifier côté
+  porte dans les bancs de `rechnungRepository`.
+
+### 7. La propagation RE aux chantiers frères, inerte (be/lnb-3.mjs)
+- **Nommé par la sonde** : « C'est d'ailleurs un defaut de l'app a porter au
+  pupitre — le Wortlaut 24.07 veut cette propagation et elle n'a jamais
+  lieu »
+- **Sonde** : `scripts/v10/schirm/proben/be/lnb-3.mjs:3548-3568` —
+  `reAufGleicheBaustellen` lit `e.anr` (qui n'existe pas : le champ réel est
+  `e.anrs`, pluriel) puis `t.anr` sur les éléments de `e.tage` (qui sont des
+  INDICES numériques, pas des objets) : `anr` vaut toujours `""`, la garde
+  `if (!anr...)` sort donc TOUJOURS.
+- **Ancre src/** : `src/modules/ln/hooks.js:960-965` (`const
+  reAufGleicheBaustellen`), appelée par `rechnungBestaetigen` (:976) et un
+  second site (:1016). Forme réelle de l'entrée : `src/modules/ln/rechnung.js:71-91`
+  (`export function baustellenDerWoche`) — `anrs: [...anrs]` (tableau,
+  jamais `anr`), `tage.push(d)` (des nombres 0-6, jamais des objets).
+- **Verdict : NON CORRIGÉ**, vérifié sur `4c83a3bef` du 2026-10-13. Preuve :
+  le code cité par la sonde est encore là mot pour mot ; `e.anr` reste
+  `undefined`, `(e.tage||[]).find(t=>t&&t.anr)` reste `undefined` sur un
+  tableau de nombres, `clean(undefined)` rend `""`.
+- **Banc** : NON. `grep -rln "reAufGleicheBaustellen" src/ --include="*.test.*"`
+  rend zéro résultat — aucun banc, même en apparence, ne couvre cette
+  fonction.
+
+### Mise à jour du défaut n°5 (corbeille du Büro), avec date et hash
+Vérifié que rien n'a changé entre `439002bca` et `4c83a3bef` :
+`git log --oneline 439002bca..4c83a3bef -- src/modules/lohn/buero.js` rend
+**zéro commit**. **Verdict inchangé, NON CORRIGÉ, confirmé sur `4c83a3bef`
+du 2026-10-13** (les quatre sites — `eintragen`, `pruefen`, `monatPruefen`,
+`pruefungAufheben` — lisent toujours `_roh.liste()` puis écrasent
+`BUERO_KEY` en entier). Le correctif de M7 (`6469dbf6f`) est né après mon
+hash de mesure et n'est pas encore sur le socle à cette heure — je ne
+tranche pas pour lui, je date ce que je mesure.
+
+**Rien corrigé par moi.** Aucun fichier de `src/` touché.
+
 ## 2026-10-13 — EN MAIN · nouveau lot (relevé des sondes), premier lot de 5
 
 Base épinglée : `439002bca`. Aucun changement de ma part dans `src/` depuis
