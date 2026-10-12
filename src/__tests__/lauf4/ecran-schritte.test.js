@@ -46,6 +46,19 @@ describe("LAUF 4 · K9 · les pas d'un geste", () => {
     expect(schritteVon({})).toBe(null);
   });
 
+  it("① bis un champ du métier nommé « schritte » dans la saisie de la porte n'est pas une recette", () => {
+    // 12.10.2026, K7 — mesuré sur kettenRepository.freigeben : la porte prend
+    // `schritte: ["bestaetigung_anfordern"]`, les étapes d'une chaîne. Le juge
+    // y lisait des pas d'écran et reprochait « pas 0 : sorte inconnue (0,1,2…) ».
+    expect(schritteVon({ eingabe: { schritte: ["bestaetigung_anfordern"] } })).toBe(null);
+    expect(schritteVon({ eingabe: { schritte: [1, 2, 3] } })).toBe(null);
+    expect(schritteVon({ eingabe: { schritte: [{ klick: "a" }, "mélange"] } })).toBe(null);
+    // la saisie reste intacte, et les vrais pas d'une saisie passent toujours
+    expect(schritteVon({ eingabe: { schritte: [{ klick: "a" }, { geh: "plan" }] } })).toHaveLength(2);
+    // rezept.schritte l'emporte même quand la saisie porte le même mot
+    expect(schritteVon({ rezept: { schritte: [{ klick: "b" }] }, eingabe: { schritte: ["etape"] } })).toEqual([{ klick: "b" }]);
+  });
+
   it("② ce qui agit sur l'app : un clic de navigation n'agit pas, un clic d'action oui", () => {
     expect(schreibt({ klick: "a" })).toBe(true);
     expect(schreibt({ klick: "a", nav: true })).toBe(false);
