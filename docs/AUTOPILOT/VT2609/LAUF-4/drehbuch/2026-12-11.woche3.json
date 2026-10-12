@@ -672,8 +672,15 @@
       "text": "L'Einsatzleitung ouvre le Baustellenkasten de B08 dans la semaine 14.12-20.12.26 avec le nom, l'adresse, l'A-Nummer A9001008 et le Kunde VT2609 FSG GmbH Südwest ; l'écriture passe par la porte fusionnante du Wochenplan",
       "rezept": {
         "familie": "baustelle-anlegen",
-        "anker": [
-          "wochenplan.karte"
+        "schirm": "plan",
+        "schritte": [
+          {
+            "klick": "einsatzleiter-plan-kasten-nommer"
+          }
+        ],
+        "quelle": "fiche BE|einsatzleiter|einsatzleiter-plan-kasten-nommer de src/diagnose/seiten-abdeckung.json ; ecran : la vue que le titre de la fiche nomme ; 8 fiches pour cette porte, choisie sur le titre « Wochenplan › Kasten ; nommer le chantier et son adresse »",
+        "ankerVorschlag": [
+          "einsatzleiter-plan-kasten-nommer"
         ]
       }
     },
@@ -762,8 +769,15 @@
       "text": "Le Projektmanager rattache au Projekt VT2609-B08 le Kasten que le plan porte désormais : le Ist du projet comptera les Einsätze de B08 dès le 14.12",
       "rezept": {
         "familie": "baustelle-uebernehmen",
-        "anker": [
-          "projekte.baustellen"
+        "schirm": "projekte",
+        "schritte": [
+          {
+            "klick": "pm-baustellen-uebernehmen"
+          }
+        ],
+        "quelle": "fiche BE|projektmanager|pm-baustellen-uebernehmen de src/diagnose/seiten-abdeckung.json ; ecran : l ecran que l acteur lit dans ce geste ; 2 fiches pour cette porte, choisie sur le titre « Projekte › Baustellen übernehmen (rattacher les numéros du plan) »",
+        "ankerVorschlag": [
+          "pm-baustellen-uebernehmen"
         ]
       }
     },
@@ -934,7 +948,20 @@
       "ecran": {
         "spielbar": true
       },
-      "text": "La Geschäftsführung accorde le Vorschuss de 250 € de M09 avec son motif ; l'échéance de la coupe est le 15.12, la cloche part chez M09 et chez le Lohn"
+      "text": "La Geschäftsführung accorde le Vorschuss de 250 € de M09 avec son motif ; l'échéance de la coupe est le 15.12, la cloche part chez M09 et chez le Lohn",
+      "rezept": {
+        "familie": "vorschuss-entscheiden",
+        "schirm": "antr",
+        "schritte": [
+          {
+            "klick": "chefin-vorschuss"
+          }
+        ],
+        "quelle": "fiche BE|gf|chefin-vorschuss de src/diagnose/seiten-abdeckung.json ; ecran : la vue que le titre de la fiche nomme",
+        "ankerVorschlag": [
+          "chefin-vorschuss"
+        ]
+      }
     },
     {
       "id": "2026-12-11|verwaltung|dokumente-erfassen|M16#woche3",
@@ -1057,10 +1084,16 @@
       "text": "La Verwaltung saisit et contrôle d'un geste les cinq pièces de Nadia Schäfer : les Prüfungsscheine 150 SA et 200 ARB, les deux examens médicaux et la pièce d'identité qui tient lieu d'Aufenthaltstitel ; la matrice des fonctions les lit",
       "rezept": {
         "familie": "dokumente-erfassen",
-        "anker": [
-          "verwaltung.dokument",
-          "funktionsliste.zeile"
-        ]
+        "schirm": "dokumente",
+        "schritte": [
+          {
+            "klick": "verwaltung-dokument-pruefen"
+          },
+          {
+            "bestaetige": true
+          }
+        ],
+        "quelle": "fiche BE|verwaltung|verwaltung-dokument-pruefen de src/diagnose/seiten-abdeckung.json ; ecran : l ecran que l acteur lit dans ce geste ; 3 fiches pour cette porte, choisie sur le titre « Unterlagenkasten › « ✓ geprüft / ? unklar / ✕ ungültig » ; le contrôle »"
       }
     },
     {
@@ -1399,8 +1432,15 @@
       "text": "Le brouillon est accepté : M08 (150 SA), M11 (175 SA W) et M10 (150 SA) sont planifiés sur B08 du 14.12 au 18.12, 06:00-16:00 ; les trois cartes arrivent non confirmées dans leur Plan",
       "rezept": {
         "familie": "woche-planen",
-        "anker": [
-          "einsatzleiter-unbest-board-lecture"
+        "schirm": "plan",
+        "schritte": [
+          {
+            "klick": "einsatzleiter-plan-kasten-poser"
+          }
+        ],
+        "quelle": "fiche BE|einsatzleiter|einsatzleiter-plan-kasten-poser de src/diagnose/seiten-abdeckung.json ; ecran : la vue que le titre de la fiche nomme ; 8 fiches pour cette porte, choisie sur le titre « Wochenplan › Kasten ; poser une nouvelle case de chantier »",
+        "ankerVorschlag": [
+          "einsatzleiter-plan-kasten-poser"
         ]
       }
     },
@@ -1632,7 +1672,20 @@
       "ecran": {
         "spielbar": true
       },
-      "text": "M11, Sakra de B03, ouvre le Leistungsnachweis en pleine taille depuis sa Mappe et le signe dans l'app ; la dernière zone signée renvoie seule le PDF au LN-Manager"
+      "text": "M11, Sakra de B03, ouvre le Leistungsnachweis en pleine taille depuis sa Mappe et le signe dans l'app ; la dernière zone signée renvoie seule le PDF au LN-Manager",
+      "rezept": {
+        "familie": "ln-unterschreiben",
+        "schirm": "ma:plan",
+        "schritte": [
+          {
+            "klick": "mitarbeiter-ln"
+          }
+        ],
+        "quelle": "fiche BE|mitarbeiter|mitarbeiter-ln de src/diagnose/seiten-abdeckung.json ; ecran : l onglet du Mitarbeiter que la fiche nomme",
+        "ankerVorschlag": [
+          "mitarbeiter-ln"
+        ]
+      }
     },
     {
       "id": "2026-12-11|mitarbeiter|urlaub-antrag|M05-2026-12-21#woche3",
@@ -1709,8 +1762,15 @@
       "text": "M05, sans chantier depuis le 09.12, demande son Urlaub de fin d'année du 21.12 au 31.12 depuis son onglet Anträge",
       "rezept": {
         "familie": "urlaub-antrag",
-        "anker": [
-          "ma-antrag-urlaub"
+        "schirm": "ma:antr",
+        "schritte": [
+          {
+            "klick": "mitarbeiter-urlaub"
+          }
+        ],
+        "quelle": "fiche BE|mitarbeiter|mitarbeiter-urlaub de src/diagnose/seiten-abdeckung.json ; ecran : l onglet du Mitarbeiter que la fiche nomme ; 4 fiches pour cette porte, choisie sur le titre « Anträge › 🏖 Urlaub beantragen »",
+        "ankerVorschlag": [
+          "mitarbeiter-urlaub"
         ]
       }
     },
@@ -1788,8 +1848,15 @@
       "text": "M13 demande à son tour son Urlaub du 21.12 au 31.12 ; la demande se voit chez la Geschäftsführung, l'Einsatzleitung, la Verwaltung et le Lohn",
       "rezept": {
         "familie": "urlaub-antrag",
-        "anker": [
-          "ma-antrag-urlaub"
+        "schirm": "ma:antr",
+        "schritte": [
+          {
+            "klick": "mitarbeiter-urlaub"
+          }
+        ],
+        "quelle": "fiche BE|mitarbeiter|mitarbeiter-urlaub de src/diagnose/seiten-abdeckung.json ; ecran : l onglet du Mitarbeiter que la fiche nomme ; 4 fiches pour cette porte, choisie sur le titre « Anträge › 🏖 Urlaub beantragen »",
+        "ankerVorschlag": [
+          "mitarbeiter-urlaub"
         ]
       }
     },
@@ -1867,7 +1934,20 @@
       "ecran": {
         "spielbar": true
       },
-      "text": "Avant d'accepter le LN signé, le LN-Management pose sa question à l'Einsatzleitung sur la Schicht du 10.12 : la pause et les heures nettes du Restabbau"
+      "text": "Avant d'accepter le LN signé, le LN-Management pose sa question à l'Einsatzleitung sur la Schicht du 10.12 : la pause et les heures nettes du Restabbau",
+      "rezept": {
+        "familie": "klaerung-fragen",
+        "schirm": "durchfuehrung",
+        "schritte": [
+          {
+            "klick": "lnb-klaerung-fragen"
+          }
+        ],
+        "quelle": "fiche BE|lnb|lnb-klaerung-fragen de src/diagnose/seiten-abdeckung.json ; ecran : la vue que deckt nomme",
+        "ankerVorschlag": [
+          "lnb-klaerung-fragen"
+        ]
+      }
     },
     {
       "id": "2026-12-11|verwaltung|konto-einladen|M16#woche3",
@@ -1960,8 +2040,15 @@
       "text": "La Verwaltung invite Nadia Schäfer à son compte par la porte étroite de admin-accounts : un Mitarbeiter lié à sa fiche, et rien d'autre ; la colonne Konto passe à « Eingeladen »",
       "rezept": {
         "familie": "konto-einladen",
-        "anker": [
-          "stammdaten.mitarbeiter-suche"
+        "schirm": "stamm",
+        "schritte": [
+          {
+            "klick": "master-ma-konto-einladen"
+          }
+        ],
+        "quelle": "fiche BE|master|master-ma-konto-einladen de src/diagnose/seiten-abdeckung.json ; ecran : la vue que le titre de la fiche nomme ; 2 fiches pour cette porte, choisie sur le titre « Stammdaten › Mitarbeiter › Konto › Einladen (compte du Mitarbeiter) » ; aucune fiche sous le profil verwaltung, celle du profil master est prise",
+        "ankerVorschlag": [
+          "master-ma-konto-einladen"
         ]
       }
     },
@@ -2113,7 +2200,20 @@
       "ecran": {
         "spielbar": true
       },
-      "text": "L'Einsatzleitung répond depuis la Durchführung : 5,5 h nettes chacun pour M08 et M11, personne d'autre sur place"
+      "text": "L'Einsatzleitung répond depuis la Durchführung : 5,5 h nettes chacun pour M08 et M11, personne d'autre sur place",
+      "rezept": {
+        "familie": "klaerung-antworten",
+        "schirm": "durchfuehrung",
+        "schritte": [
+          {
+            "klick": "einsatzleiter-durch-klaerung-ln"
+          }
+        ],
+        "quelle": "fiche BE|einsatzleiter|einsatzleiter-durch-klaerung-ln de src/diagnose/seiten-abdeckung.json ; ecran : la vue que le titre de la fiche nomme",
+        "ankerVorschlag": [
+          "einsatzleiter-durch-klaerung-ln"
+        ]
+      }
     },
     {
       "id": "2026-12-11|verwaltung|aufgabe-erledigt|onboarding-M16#woche3",
@@ -2286,7 +2386,20 @@
       "ecran": {
         "spielbar": true
       },
-      "text": "Le LN-Management clôt le fil par sa décision : le LN garde 5,5 h par personne pour le 10.12 ; la décision revient à l'Einsatzleitung"
+      "text": "Le LN-Management clôt le fil par sa décision : le LN garde 5,5 h par personne pour le 10.12 ; la décision revient à l'Einsatzleitung",
+      "rezept": {
+        "familie": "klaerung-abschliessen",
+        "schirm": "ln",
+        "schritte": [
+          {
+            "klick": "lnb-klaerung-reponse-cloture"
+          }
+        ],
+        "quelle": "fiche BE|lnb|lnb-klaerung-reponse-cloture de src/diagnose/seiten-abdeckung.json ; ecran : la vue que deckt nomme",
+        "ankerVorschlag": [
+          "lnb-klaerung-reponse-cloture"
+        ]
+      }
     },
     {
       "id": "2026-12-11|unterkunft|kandidat|M16-B08#woche3",
@@ -2453,8 +2566,18 @@
       "text": "Le dernier LN de B03 est au Postfach ; le LN-Management l'ouvre, puis l'accepte : le haken tombe sur B03",
       "rezept": {
         "familie": "ln-akzeptieren",
-        "anker": [
-          "ln-postfach.annehmen"
+        "schirm": "ln",
+        "schritte": [
+          {
+            "klick": "lnb-akzeptieren"
+          },
+          {
+            "bestaetige": true
+          }
+        ],
+        "quelle": "fiche BE|lnb|lnb-akzeptieren de src/diagnose/seiten-abdeckung.json ; ecran : la vue que le titre de la fiche nomme ; 2 fiches pour cette porte, choisie sur le titre « Leistungsnachweise › ✓ Akzeptieren »",
+        "ankerVorschlag": [
+          "lnb-akzeptieren"
         ]
       }
     },
@@ -2638,8 +2761,15 @@
       "text": "Le LN-Management accepte le Vorschlag de Leistungszeitraum de la Baustellenbox de B03 : le LN couvre B03 jusqu'au 10.12, le rattachement est confirmé",
       "rezept": {
         "familie": "box-akzeptieren",
-        "anker": [
-          "ln-postfach.zeitraum"
+        "schirm": "ln",
+        "schritte": [
+          {
+            "klick": "lnb-box-akzeptieren"
+          }
+        ],
+        "quelle": "fiche BE|lnb|lnb-box-akzeptieren de src/diagnose/seiten-abdeckung.json ; ecran : la vue que le titre de la fiche nomme",
+        "ankerVorschlag": [
+          "lnb-box-akzeptieren"
         ]
       }
     },
@@ -2732,8 +2862,19 @@
       "text": "Le lit « M16 » de VT2609-U01 Mannheim est réservé du 14.12 au 18.12 pour Nadia Schäfer ; aucun conflit de lit, la cloche porte l'adresse",
       "rezept": {
         "familie": "belegen",
-        "anker": [
-          "unterkunft.haeuser.karte"
+        "schirm": "unterkunft › unterkunft-haeuser",
+        "schritte": [
+          {
+            "klick": "unterkunft.seg-haeuser",
+            "nav": true
+          },
+          {
+            "klick": "unterkunft-einquartieren"
+          }
+        ],
+        "quelle": "fiche BE|unterkunft|unterkunft-einquartieren de src/diagnose/seiten-abdeckung.json ; ecran : la vue qui porte l ecran P5 que la fiche nomme",
+        "ankerVorschlag": [
+          "unterkunft-einquartieren"
         ]
       }
     },
@@ -2823,8 +2964,19 @@
       "text": "VT2609-U01 est rattaché à B08 pour la même période, par le bouton qui reprend la décision sans ressaisie : le loyer de U01 trouvera B08 dans la Statistik de décembre",
       "rezept": {
         "familie": "zuordnung-anlegen",
-        "anker": [
-          "unterkunft.uebersicht.kennzahl.kapazitaet"
+        "schirm": "unterkunft › unterkunft-uebersicht",
+        "schritte": [
+          {
+            "klick": "unterkunft.seg-uebersicht",
+            "nav": true
+          },
+          {
+            "klick": "unterkunft-zuordnung-anlegen"
+          }
+        ],
+        "quelle": "fiche BE|unterkunft|unterkunft-zuordnung-anlegen de src/diagnose/seiten-abdeckung.json ; ecran : l ecran que l acteur lit dans ce geste",
+        "ankerVorschlag": [
+          "unterkunft-zuordnung-anlegen"
         ]
       }
     },
@@ -3280,7 +3432,20 @@
       "ecran": {
         "spielbar": true
       },
-      "text": "Le Fuhrpark réserve KA-VT 2603, libérée de B03 le 10.12, pour la période de B08 (14.12 au 18.12), conductrice M11 ; la cloche part chez M11"
+      "text": "Le Fuhrpark réserve KA-VT 2603, libérée de B03 le 10.12, pour la période de B08 (14.12 au 18.12), conductrice M11 ; la cloche part chez M11",
+      "rezept": {
+        "familie": "fahrzeug-zuordnen",
+        "schirm": "fzzuord",
+        "schritte": [
+          {
+            "klick": "fuhrpark-zuordnen-periode"
+          }
+        ],
+        "quelle": "fiche BE|fuhrpark|fuhrpark-zuordnen-periode de src/diagnose/seiten-abdeckung.json ; ecran : la vue que deckt nomme",
+        "ankerVorschlag": [
+          "fuhrpark-zuordnen-periode"
+        ]
+      }
     },
     {
       "id": "2026-12-11|mitarbeiter|fahrzeug-lesen|KA-VT2603-M11#woche3",
@@ -3566,7 +3731,14 @@
       "text": "Le Fuhrpark saisit la facture de nettoyage de la Pritsche avant B08 (80 €) ; le ledger monte au Statistiker et à la Verwaltung",
       "rezept": {
         "familie": "kfz-kosten",
-        "anker": [
+        "schirm": "fzkosten",
+        "schritte": [
+          {
+            "klick": "fuhrpark-kfzkosten-erfassen"
+          }
+        ],
+        "quelle": "fiche BE|fuhrpark|fuhrpark-kfzkosten-erfassen de src/diagnose/seiten-abdeckung.json ; ecran : la vue que le titre de la fiche nomme",
+        "ankerVorschlag": [
           "fuhrpark-kfzkosten-erfassen"
         ]
       }
@@ -3739,8 +3911,15 @@
       "text": "Le Material de B08 est posé au Kasten du 14.12 : cinq articles, huit unités, Eigentum Josan ; le Material voit la réservation contre son stock",
       "rezept": {
         "familie": "material-planen",
-        "anker": [
-          "wochenplan.material.zeile"
+        "schirm": "plan",
+        "schritte": [
+          {
+            "klick": "einsatzleiter-plan-material-auto"
+          }
+        ],
+        "quelle": "fiche BE|einsatzleiter|einsatzleiter-plan-material-auto de src/diagnose/seiten-abdeckung.json ; ecran : la vue que le titre de la fiche nomme ; 8 fiches pour cette porte, choisie sur le titre « Wochenplan › Kasten ; Material posé et colonne « mit Auto » »",
+        "ankerVorschlag": [
+          "einsatzleiter-plan-material-auto"
         ]
       }
     },
@@ -3949,7 +4128,20 @@
       "ecran": {
         "spielbar": true
       },
-      "text": "Le Material écrit à l'équipe planifiée le lundi sur B08 : la sortie par QR à 06:30 au nom de M11 ; chaque personne reçoit sa cloche"
+      "text": "Le Material écrit à l'équipe planifiée le lundi sur B08 : la sortie par QR à 06:30 au nom de M11 ; chaque personne reçoit sa cloche",
+      "rezept": {
+        "familie": "team-mitteilung",
+        "schirm": "material",
+        "schritte": [
+          {
+            "klick": "material-message-equipe-jour"
+          }
+        ],
+        "quelle": "fiche BE|material|material-message-equipe-jour de src/diagnose/seiten-abdeckung.json ; ecran : la vue que le titre de la fiche nomme",
+        "ankerVorschlag": [
+          "material-message-equipe-jour"
+        ]
+      }
     },
     {
       "id": "2026-12-11|material|rueckgabe-radar|B03#woche3",
@@ -4093,8 +4285,15 @@
       "text": "L'Einsatzleitung clôt la Präsenz-Kontrolle de la dernière Schicht de B03 : le plan et la réalité du 10.12 sont validés",
       "rezept": {
         "familie": "praesenz-abschluss",
-        "anker": [
-          "df.abschluss"
+        "schirm": "durchfuehrung",
+        "schritte": [
+          {
+            "klick": "einsatzleiter-praesenz-kontrolle"
+          }
+        ],
+        "quelle": "fiche BE|einsatzleiter|einsatzleiter-praesenz-kontrolle de src/diagnose/seiten-abdeckung.json ; ecran : la vue que le titre de la fiche nomme",
+        "ankerVorschlag": [
+          "einsatzleiter-praesenz-kontrolle"
         ]
       }
     },
@@ -4593,8 +4792,15 @@
       "text": "La Fahrgemeinschaft calcule les propositions du lundi pour B08 : M11 conduit KA-VT 2603 et prend M08 à Karlsruhe, M10 vient seul de Mannheim ; rien n'est confirmé aujourd'hui",
       "rezept": {
         "familie": "analyse",
-        "anker": [
-          "fg.vorschlag"
+        "schirm": "fahrgemeinschaft",
+        "schritte": [
+          {
+            "klick": "fg-analyse"
+          }
+        ],
+        "quelle": "fiche BE|fahrgemeinschaft|fg-analyse de src/diagnose/seiten-abdeckung.json ; ecran : l ecran que l acteur lit dans ce geste",
+        "ankerVorschlag": [
+          "fg-analyse"
         ]
       }
     },
@@ -4751,7 +4957,14 @@
       "text": "Le Statistiker affecte à la main la Kfz-Kosten du jour à B08 : premier coût de décembre du nouveau chantier, lu au Wirtschaft contre son budget",
       "rezept": {
         "familie": "kostenzuordnung",
-        "anker": [
+        "schirm": "statzuord",
+        "schritte": [
+          {
+            "klick": "statistiker-vorschlag-entscheiden"
+          }
+        ],
+        "quelle": "fiche BE|statistiker|statistiker-vorschlag-entscheiden de src/diagnose/seiten-abdeckung.json ; ecran : la vue que le titre de la fiche nomme ; 2 fiches pour cette porte, choisie sur le titre « Kosten-Zuordnung › un Vorschlag : annehmen / manuell zuordnen / ablehnen »",
+        "ankerVorschlag": [
           "statistiker-vorschlag-entscheiden"
         ]
       }
@@ -5216,7 +5429,20 @@
       "ecran": {
         "spielbar": true
       },
-      "text": "L'Einsatzleitung écrit le Bericht de fin de chantier de B03 : tout ce qui est rendu, libéré, signé, et ce qui reste (la Schlussrechnung du 14.12)"
+      "text": "L'Einsatzleitung écrit le Bericht de fin de chantier de B03 : tout ce qui est rendu, libéré, signé, et ce qui reste (la Schlussrechnung du 14.12)",
+      "rezept": {
+        "familie": "bericht",
+        "schirm": "todos",
+        "schritte": [
+          {
+            "klick": "einsatzleiter-todos-ziele-bericht"
+          }
+        ],
+        "quelle": "fiche BE|einsatzleiter|einsatzleiter-todos-ziele-bericht de src/diagnose/seiten-abdeckung.json ; ecran : la vue que le titre de la fiche nomme",
+        "ankerVorschlag": [
+          "einsatzleiter-todos-ziele-bericht"
+        ]
+      }
     },
     {
       "id": "2026-12-11|unterkunft|zahlung|U03-2026-12#woche3",
@@ -5299,8 +5525,19 @@
       "text": "L'Unterkunft encaisse le loyer de décembre de VT2609-U03 Saarbrücken, logement vide depuis la fin de B04 : 700 € payés le 11.12",
       "rezept": {
         "familie": "zahlung",
-        "anker": [
-          "unterkunft.haeuser.karte.zahlung"
+        "schirm": "unterkunft › unterkunft-haeuser",
+        "schritte": [
+          {
+            "klick": "unterkunft.seg-haeuser",
+            "nav": true
+          },
+          {
+            "klick": "unterkunft-zahlung-erfassen-legacy"
+          }
+        ],
+        "quelle": "fiche BE|unterkunft|unterkunft-zahlung-erfassen-legacy de src/diagnose/seiten-abdeckung.json ; ecran : la vue qui porte l ecran P5 que la fiche nomme",
+        "ankerVorschlag": [
+          "unterkunft-zahlung-erfassen-legacy"
         ]
       }
     },
@@ -5384,9 +5621,13 @@
       "text": "Le Teamleiter ouvre le Bericht de fin de B03 au Bericht-Leser : le rapport passe à « gelesen » et l'Einsatzleitung reçoit l'accusé",
       "rezept": {
         "familie": "bericht-lesen",
-        "anker": [
-          "bericht-leser-status"
-        ]
+        "schirm": "koord",
+        "schritte": [
+          {
+            "klick": "teamleiter-berichte-lesen"
+          }
+        ],
+        "quelle": "fiche BE|teamleiter|teamleiter-berichte-lesen de src/diagnose/seiten-abdeckung.json ; ecran : la vue que le titre de la fiche nomme"
       }
     },
     {
@@ -5549,7 +5790,17 @@
       "ecran": {
         "spielbar": true
       },
-      "text": "Le Teamleiter mesure la Wirkung de la mesure de B04 avec le chiffre du Statistiker : 0 € obtenu, la mesure est « Ohne Wirkung », et le chiffre ne se maquille pas"
+      "text": "Le Teamleiter mesure la Wirkung de la mesure de B04 avec le chiffre du Statistiker : 0 € obtenu, la mesure est « Ohne Wirkung », et le chiffre ne se maquille pas",
+      "rezept": {
+        "familie": "wirkung-erfassen",
+        "schirm": "rentab",
+        "schritte": [
+          {
+            "klick": "teamleiter-entscheidung-umsetzen"
+          }
+        ],
+        "quelle": "fiche BE|teamleiter|teamleiter-entscheidung-umsetzen de src/diagnose/seiten-abdeckung.json ; ecran : la vue que deckt nomme"
+      }
     },
     {
       "id": "2026-12-11|unterkunft|uebersicht|abend#woche3",

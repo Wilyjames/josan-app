@@ -91,8 +91,19 @@
       "text": "L'Unterkunft réserve par erreur le lit de la nouvelle personne pour M10",
       "rezept": {
         "familie": "bett-doppelt",
-        "anker": [
-          "unterkunft.haeuser.karte"
+        "schirm": "unterkunft › unterkunft-haeuser",
+        "schritte": [
+          {
+            "klick": "unterkunft.seg-haeuser",
+            "nav": true
+          },
+          {
+            "klick": "unterkunft-einquartieren"
+          }
+        ],
+        "quelle": "fiche BE|unterkunft|unterkunft-einquartieren de src/diagnose/seiten-abdeckung.json ; ecran : la vue qui porte l ecran P5 que la fiche nomme",
+        "ankerVorschlag": [
+          "unterkunft-einquartieren"
         ]
       }
     },
@@ -365,8 +376,19 @@
       "text": "Faute de porte d'annulation, l'Unterkunft pose l'Auszug au jour d'arrivée",
       "rezept": {
         "familie": "auszug-anreisetag",
-        "anker": [
-          "unterkunft.haeuser.karte.status"
+        "schirm": "unterkunft › unterkunft-haeuser",
+        "schritte": [
+          {
+            "klick": "unterkunft.seg-haeuser",
+            "nav": true
+          },
+          {
+            "klick": "unterkunft-belegung-datum"
+          }
+        ],
+        "quelle": "fiche BE|unterkunft|unterkunft-belegung-datum de src/diagnose/seiten-abdeckung.json ; ecran : la vue qui porte l ecran P5 que la fiche nomme ; 2 fiches pour cette porte, choisie sur le titre « Unterkünfte › champs von/bis d'une Belegung (déplacer un séjour) »",
+        "ankerVorschlag": [
+          "unterkunft-belegung-datum"
         ]
       }
     },
