@@ -9510,7 +9510,19 @@ input[type=month].inp{width:calc(15ch + 44px)}
  background:none;border:none;color:var(--tx-muted);
  font-size:var(--t-mikro);font-weight:var(--fw-stark);line-height:var(--lh-eng);
  padding:6px 2px;transition:color var(--tr-fix)}
-.mobbar button.on{color:var(--akzent)}
+/* 12.10.2026 · LAUF 4, phase D (K14 : --akzent rend 3,24 sur le fond de la
+   mobbar). LE DEFAUT N EST NI LA REFERENCE NI LA VALEUR DU JETON : C EST LE
+   CHOIX DU JETON. --akzent est le jeton d ACCENT, celui des fonds, des
+   bordures et du focus (--fokus le reprend). Lui demander de porter du TEXTE
+   est ce qui rate : #B0893C sur le blanc de --flaeche rend 3,24.
+   CHANGER SA VALEUR AURAIT PORTE PARTOUT, et abime tous ses usages de fond
+   pour un contraste de texte : un dore plus fonce n est plus le dore de la
+   maison. La maison a deja le jeton de l ENCRE doree, --akzent-tx (#6F5926 en
+   clair, 6,70 sur blanc), celui que .linkbtn cite depuis ce matin. En sombre
+   les deux jetons valent la meme chose (#D4BC85) : le sombre ne bouge pas, et
+   il rendait deja 8,63 ici. Le defaut etait donc celui du mode CLAIR seul.
+   Preuve : src/__tests__/lauf4/harmonie-mobbar.test.js */
+.mobbar button.on{color:var(--akzent-tx)}
 .mobbar button .mobbar-n{min-width:16px;padding:0 4px;border-radius:var(--r-voll);
  background:var(--st-gefahr);color:var(--st-voll-tx);font-size:var(--t-mikro);font-weight:var(--fw-zahl)}
 /* 30.09.2026 · Wortlaut 270 ③ — LE LIBELLE ENTIER, PLUS DE POINTS DE
