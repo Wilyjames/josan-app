@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-10-12T22:01:52.434Z",
+ "erzeugtAm": "2026-10-12T22:47:23.824Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "drehbuch": {
@@ -33,7 +33,7 @@
   "chaines": 17,
   "portesCiteesInconnues": 40,
   "lectures": 13547,
-  "ancresIntrouvables": 780
+  "ancresIntrouvables": 779
  },
  "parJour": {
   "2026-11-26": {
@@ -66389,14 +66389,6 @@
   ],
   "amp-r2": [
    "2026-12-09|qm|audit-mappe|amp-r2#v3"
-  ],
-  "antr": [
-   "2026-11-26|einsatzleiter|ohne-g0|sonstigeAntraegeRepository.checkinKorrigieren#kontrolle",
-   "2026-11-26|einsatzleiter|passage|sonstigeAntraegeRepository.checkinKorrigieren#kontrolle",
-   "2026-11-26|gf|ohne-grund|sonstigeAntraegeRepository.genehmigungZuruecknehmen#kontrolle",
-   "2026-11-26|gf|veraltet|sonstigeAntraegeRepository.checkinKorrigieren#kontrolle",
-   "2026-11-26|gf|veraltet|sonstigeAntraegeRepository.checkinKorrigieren#kontrolle",
-   "2026-11-26|statistiker|falscher-akteur|sonstigeAntraegeRepository.checkinKorrigieren#kontrolle"
   ],
   "assistent-eingabe": [
    "2026-11-29|einsatzleiter|funktion|lupe-r3#v3"
