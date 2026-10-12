@@ -41,7 +41,17 @@
    "quelle": "deckung",
    "herkunft": "releve/mitarbeiter.json#menue/plan/verweigert",
    "tor": "bestaetigungRepository.antwort",
-   "eingabe": {},
+   "eingabe": {
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "state:conf2"
+     },
+     "hinweis": "la porte écrit la clef « state:conf2 » du magasin (bestaetigung/repository.js:58 (CONF2_KEY)) : l'essai la vise, et la base doit refuser"
+    }
+   },
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Nur die eigene Schicht: <Name> kann nicht für <Name2> antworten, stellvertretend antwortet die Einsatzplanung (src/modules/bestaetigung/repository.js:81, appelée à :305) : répondre pour un autre homme est refusé"
@@ -53,7 +63,17 @@
    "kontrollen": [
     "WRONG ACTOR"
    ],
-   "text": "Mitarbeiter essaie bestaetigungRepository.antwort depuis « Plan » : refusé."
+   "text": "Mitarbeiter essaie bestaetigungRepository.antwort depuis « Plan » : refusé.",
+   "rezept": {
+    "anker": [
+     "mitarbeiter-schicht-bestaetigen"
+    ],
+    "schirm": "ma:plan",
+    "quelle": "fiche BE|mitarbeiter|mitarbeiter-schicht-bestaetigen de src/diagnose/seiten-abdeckung.json ; l ecran de depart est celui que deckt nomme (ancre d action posee par K7)",
+    "ankerVorschlag": [
+     "mitarbeiter-schicht-bestaetigen"
+    ]
+   }
   },
   {
    "id": "2026-12-15|k10-verwaltung-bestaetigungen#deckung",
@@ -237,7 +257,17 @@
    "quelle": "deckung",
    "herkunft": "releve/mitarbeiter.json#menue/antr/verweigert",
    "tor": "abwesenheitTor.erfassen",
-   "eingabe": {},
+   "eingabe": {
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "state:antraege"
+     },
+     "hinweis": "la porte écrit la clef « state:antraege » du magasin (abwesenheit/repository.js (KEY)) : l'essai la vise, et la base doit refuser"
+    }
+   },
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Nur-Ansicht, im Namen des Mitarbeiters wird hier nichts gespeichert. (MA_ANSICHT_SPERRWORT, src/lib/roles.js:786, drapeau nurLesen posé à src/legacy/App.jsx:19075) ; garde : `if(nurLesen)return sperrHinweis()` dans submit src/legacy/App.jsx:19166 et boutons Urlaub / Krank / Gespräch / Sonstiger `gesperrt` :20903-20910"
@@ -249,7 +279,17 @@
    "kontrollen": [
     "WRONG ACTOR"
    ],
-   "text": "Mitarbeiter essaie abwesenheitTor.erfassen depuis « Anträge » : refusé."
+   "text": "Mitarbeiter essaie abwesenheitTor.erfassen depuis « Anträge » : refusé.",
+   "rezept": {
+    "anker": [
+     "verwaltung-abwesenheit-telefonisch"
+    ],
+    "schirm": "ma:antr",
+    "quelle": "fiche BE|verwaltung|verwaltung-abwesenheit-telefonisch de src/diagnose/seiten-abdeckung.json ; l ecran de depart est celui que deckt nomme (ancre d action posee par K7)",
+    "ankerVorschlag": [
+     "verwaltung-abwesenheit-telefonisch"
+    ]
+   }
   },
   {
    "id": "2026-12-15|k10-unterkunft-showroom#deckung",
@@ -290,7 +330,17 @@
    "quelle": "deckung",
    "herkunft": "releve/lohn.json#menue/plan/verweigert",
    "tor": "planungRepository.praesenzSetzen",
-   "eingabe": {},
+   "eingabe": {
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "plan:praesenz:<jour>"
+     },
+     "hinweis": "la porte écrit la clef « plan:praesenz:<jour> » du magasin (data/repositories/planung.js:652) : l'essai la vise, et la base doit refuser"
+    }
+   },
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Keine Berechtigung: Rolle „Lohnbuchhaltung“ darf im Bereich „Einsatztabelle“ nicht schreiben"
@@ -302,7 +352,17 @@
    "kontrollen": [
     "WRONG ACTOR"
    ],
-   "text": "Lohnbuchhaltung essaie planungRepository.praesenzSetzen depuis « Wochenplan » : refusé."
+   "text": "Lohnbuchhaltung essaie planungRepository.praesenzSetzen depuis « Wochenplan » : refusé.",
+   "rezept": {
+    "anker": [
+     "plan-praesenz-tuer"
+    ],
+    "schirm": "plan",
+    "quelle": "ancre relevee a la main dans le code ou l inventaire ; l ecran de depart est celui que deckt nomme (ancre d action posee par K7)",
+    "ankerVorschlag": [
+     "plan-praesenz-tuer"
+    ]
+   }
   },
   {
    "id": "2026-12-15|k10-teamleiter-unbest#deckung",
@@ -427,7 +487,17 @@
    "quelle": "deckung",
    "herkunft": "releve/material.json#menue/datencenter/verweigert",
    "tor": "dokumentregisterZeigerRepository.vorschlagBestaetigen",
-   "eingabe": {},
+   "eingabe": {
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "state:dokumentregister_zeiger"
+     },
+     "hinweis": "la porte écrit la clef « state:dokumentregister_zeiger » du magasin (datencenter/registerRepository.js (KEY)) : l'essai la vise, et la base doit refuser"
+    }
+   },
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Keine Berechtigung: Rolle „Materialwirtschaft“ darf im Bereich „Dateien & Postfach“ nicht schreiben"
@@ -439,7 +509,17 @@
    "kontrollen": [
     "WRONG ACTOR"
    ],
-   "text": "Materialwirtschaft essaie dokumentregisterZeigerRepository.vorschlagBestaetigen depuis « Datencenter » : refusé."
+   "text": "Materialwirtschaft essaie dokumentregisterZeigerRepository.vorschlagBestaetigen depuis « Datencenter » : refusé.",
+   "rezept": {
+    "anker": [
+     "datencenter.vorschlag.bestaetigen"
+    ],
+    "schirm": "datencenter",
+    "quelle": "ancre relevee a la main dans le code ou l inventaire ; l ecran de depart est celui que deckt nomme (ancre d action posee par K7)",
+    "ankerVorschlag": [
+     "datencenter.vorschlag.bestaetigen"
+    ]
+   }
   },
   {
    "id": "2026-12-15|k10-einsatzleiter-datencenter#deckung",
@@ -564,7 +644,17 @@
    "quelle": "deckung",
    "herkunft": "releve/kraftstoff.json#menue/fzzuord/verweigert",
    "tor": "fuhrparkRepository.zuordnungPeriodeLoeschen",
-   "eingabe": {},
+   "eingabe": {
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "state:fuhrpark"
+     },
+     "hinweis": "la porte écrit la clef « state:fuhrpark » du magasin (fuhrpark/repository.js:158) : l'essai la vise, et la base doit refuser"
+    }
+   },
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Keine Berechtigung: Rolle „Kraftstoff“ darf im Bereich „Fuhrpark“ nicht schreiben"
@@ -576,7 +666,17 @@
    "kontrollen": [
     "WRONG ACTOR"
    ],
-   "text": "Kraftstoff essaie fuhrparkRepository.zuordnungPeriodeLoeschen depuis « Auto ↔ Mitarbeiter » : refusé."
+   "text": "Kraftstoff essaie fuhrparkRepository.zuordnungPeriodeLoeschen depuis « Auto ↔ Mitarbeiter » : refusé.",
+   "rezept": {
+    "anker": [
+     "fuhrpark-periode-loeschen"
+    ],
+    "schirm": "fzzuord",
+    "quelle": "fiche BE|fuhrpark|fuhrpark-periode-loeschen de src/diagnose/seiten-abdeckung.json ; l ecran de depart est celui que deckt nomme (ancre d action posee par K7)",
+    "ankerVorschlag": [
+     "fuhrpark-periode-loeschen"
+    ]
+   }
   },
   {
    "id": "2026-12-15|k10-einsatzleiter-abweichungen#deckung",
