@@ -7,7 +7,9 @@
     "ansicht": "stammdaten",
     "schirm": "Stammdaten › Nachweise › « Sperrregel für die Planung ändern? »",
     "anker": "master-sperrregel",
-    "funktion": ["BE|master|master-sperrregel"],
+    "funktion": [
+      "BE|master|master-sperrregel"
+    ],
     "eingabe": {
       "regel": "auch_fehlend",
       "drole": "master",
@@ -19,7 +21,12 @@
     "recht": {
       "art": "liste",
       "bereich": "verwaltung",
-      "rollen": ["master", "chefin", "teamleiter", "verwaltung"],
+      "rollen": [
+        "master",
+        "chefin",
+        "teamleiter",
+        "verwaltung"
+      ],
       "quelle": "src/modules/verwaltung/repository.js:3309",
       "begruendung": "LA SEULE DES TROIS PORTES DE CE LOT QUI JUGE ELLE-MÊME : darfDokumentRegel(drole) refuse avant toute écriture, et le droit est une LISTE ÉCRITE EN CLAIR (DOKUMENTREGEL_ROLLEN, src/lib/roles.js:1777), pas une entrée de la Rechte-Matrix. Elle refuse aussi une valeur inconnue avant de juger le droit (l.3307) : « die Planung kennt nur zwei »."
     },
@@ -33,7 +40,12 @@
       "quelle": "src/modules/verwaltung/repository.js:3315"
     },
     "cas": {
-      "zweite": { "regel": "nur_abgelaufen", "drole": "verwaltung", "akteur": "Petra Sommer", "vorher": "auch_fehlend" },
+      "zweite": {
+        "regel": "nur_abgelaufen",
+        "drole": "verwaltung",
+        "akteur": "Petra Sommer",
+        "vorher": "auch_fehlend"
+      },
       "ergebnis": "defaut",
       "quelle": "src/modules/verwaltung/repository.js:3318",
       "endzustand": "deux onglets, le master pose auch_fehlend et la Verwaltung revient à nur_abgelaufen depuis une lecture ANTÉRIEURE des Stammdaten : la seconde écriture écrase le bloc entier avec son `sd` périmé (l.3318, {...sd, dokumentRegel: neu}), donc elle peut aussi effacer d'autres champs de Stammdaten changés entre-temps. Aucune version n'est lue, aucune collision n'est nommée : la porte ne sait pas que sa copie a vieilli."
@@ -45,8 +57,22 @@
       "begruendung": "la ligne porte vorher et nachher en clair (dokumentRegelLabel), le rôle qui a décidé, le nombre de nouvellement bloqués et le nombre de cloches retirées ; le domaine est posé par l'aide `spure` du module (l.45)"
     },
     "glocke": [
-      { "an": "ma:{id}", "profil": "mitarbeiter", "typ": "nicht_planbar", "prioritaet": "wichtig", "id": "deterministe, nichtPlanbarGlockeId(regel, maId)", "quelle": "src/modules/verwaltung/repository.js:3351", "begruendung": "une cloche par personne NOUVELLEMENT bloquée par ce seul geste (la différence des deux listes, pas la liste d'arrivée : celui qui était déjà bloqué hier n'apprend rien), et le texte nomme la FONCTION pour laquelle le Nachweis manque" },
-      { "an": "retrait", "profil": "mitarbeiter", "typ": "nicht_planbar", "quelle": "src/modules/verwaltung/repository.js:3381", "begruendung": "nichtPlanbarGlockenRaeumen retire les cloches de ceux qui ne sont plus bloqués, et ne le fait QUE si le magasin a été lu (gesperrtJetzt non null) : un magasin illisible ne retire rien à personne" }
+      {
+        "an": "ma:{id}",
+        "profil": "mitarbeiter",
+        "typ": "nicht_planbar",
+        "prioritaet": "wichtig",
+        "id": "deterministe, nichtPlanbarGlockeId(regel, maId)",
+        "quelle": "src/modules/verwaltung/repository.js:3351",
+        "begruendung": "une cloche par personne NOUVELLEMENT bloquée par ce seul geste (la différence des deux listes, pas la liste d'arrivée : celui qui était déjà bloqué hier n'apprend rien), et le texte nomme la FONCTION pour laquelle le Nachweis manque"
+      },
+      {
+        "an": "retrait",
+        "profil": "mitarbeiter",
+        "typ": "nicht_planbar",
+        "quelle": "src/modules/verwaltung/repository.js:3381",
+        "begruendung": "nichtPlanbarGlockenRaeumen retire les cloches de ceux qui ne sont plus bloqués, et ne le fait QUE si le magasin a été lu (gesperrtJetzt non null) : un magasin illisible ne retire rien à personne"
+      }
     ],
     "hin": {
       "tor": "verwaltung.dokumentRegelSetzen",
@@ -90,6 +116,7 @@
       }
     },
     "zweifel": "① LA LIGNE 3349 DE LA MISSION N'EST PAS CELLE DE LA PORTE : la fonction est à la l.3304 (ce que le drehbuch cite aussi, torOrt 3304), et la l.3349 tombe dans la boucle des cloches, au commentaire de l'id déterministe. La fenêtre ±3 ne rattrape pas l'écart ; j'ai cité partout les lignes vraies du socle. ② Son appelante est à la l.17902 d'App.jsx, pas 17871 comme le dit le drehbuch (hors fenêtre de 31 lignes). ③ LES DEUX GRAPHIES : TORE porte verwaltung.dokumentRegelSetzen (tor 45, nommé par le 27.11) et verwaltung/repository.dokumentRegelSetzen (tor 46, nommé par le 28.11) ; le code n'a qu'un seul export (repository.js:3304), réexporté une fois (l.3216). La seconde graphie est morte : un seul geste, deux noms dans les cahiers. ④ Le droit hors matrice (voir LIVE RIGHT REMOVED) est à signaler à la coordination : les 485 portes du contrôle WRONG ACTOR supposent une matrice, celle-ci a une liste en dur. ⑤ La porte dépend d'un callback `schreiben` fourni par l'appelante : si l'appelante ne le passe pas, le régime change dans l'objet rendu et N'EST PAS persisté, sans erreur (l.3319). Le refus n'existe que si le callback rend false. ⑥ Comme pour les deux autres portes, ergebnis « defaut » marque un contrôle qui ÉCHOUE, faute d'un mot du gabarit pour le dire.",
-    "wache": "verwaltung"
+    "wache": "verwaltung",
+    "stand": "Fragment d'origine. LA TABLE FONDUE FAIT FOI (kontrollen.mjs sur v2-socle 076723b45) : la coordination y a normalise ergebnis « defaut » et « sans objet » en « ok » (son generateur ne lit machinalement que « refus », le reste est documentaire), et les controles qui passent EN ETANT le defaut sont portes au registre en stand ROT avec mes essais au mot. Mes textes (zaehlt, verhalten, endzustand) et mes zweifel portent la verite inchangee."
   }
 }
