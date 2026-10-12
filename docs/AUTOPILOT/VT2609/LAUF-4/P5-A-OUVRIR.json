@@ -54,7 +54,108 @@
      "lohn",
      "chefin",
      "master"
-    ]
+    ],
+    "ancres_relues": {
+     "quand": "2026-10-12",
+     "a_la_tete": "relu dans la source de CET arbre, pas dans le registre du 30.09",
+     "portes": [
+      {
+       "porte": 1,
+       "sicht": "kalender",
+       "ancres": [
+        {
+         "anker": "buero-erfassungsart",
+         "etat": "VIVANTE",
+         "ou": [
+          "src/modules/lohn/components/BueroTab.jsx"
+         ],
+         "combien": 1
+        },
+        {
+         "anker": "buero-erfassung-tag",
+         "etat": "VIVANTE",
+         "ou": [
+          "src/modules/lohn/components/BueroTab.jsx"
+         ],
+         "combien": 1
+        },
+        {
+         "anker": "buero-erfassung-kalender",
+         "etat": "VIVANTE",
+         "ou": [
+          "src/modules/lohn/components/BueroTab.jsx"
+         ],
+         "combien": 1
+        },
+        {
+         "anker": "buero-kalender-karte",
+         "etat": "VIVANTE",
+         "ou": [
+          "src/modules/lohn/components/BueroTab.jsx"
+         ],
+         "combien": 1
+        }
+       ]
+      }
+     ],
+     "ancres_du_panneau": [
+      {
+       "anker": "bk",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/AuthGate.jsx",
+        "src/components/OfflineLeiste.jsx",
+        "src/i18n.auto.js"
+       ],
+       "combien": 28
+      },
+      {
+       "anker": "bk-aktionen",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/modules/lohn/components/BueroKalender.jsx",
+        "src/styles.js"
+       ],
+       "combien": 2
+      },
+      {
+       "anker": "bk-fehler",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/modules/lohn/components/BueroKalender.jsx"
+       ],
+       "combien": 1
+      },
+      {
+       "anker": "bk-gitter",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/modules/lohn/components/BueroKalender.jsx",
+        "src/styles.js"
+       ],
+       "combien": 2
+      },
+      {
+       "anker": "bk-halb",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/modules/lohn/components/BueroKalender.jsx"
+       ],
+       "combien": 1
+      },
+      {
+       "anker": "bk-hinweis",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/modules/lohn/components/BueroKalender.jsx",
+        "src/styles.js"
+       ],
+       "combien": 2
+      }
+     ],
+     "critere_de_preuve_tient": true,
+     "note": "6 des 6 ancres propres vivent au code : le critere de preuve peut etre satisfait."
+    }
    },
    "mon_hypothese_12_10": {
     "hote": "loehne",
@@ -114,7 +215,96 @@
      "verwaltung",
      "chefin",
      "master"
-    ]
+    ],
+    "ancres_relues": {
+     "quand": "2026-10-12",
+     "a_la_tete": "relu dans la source de CET arbre, pas dans le registre du 30.09",
+     "portes": [
+      {
+       "porte": 1,
+       "sicht": "datencenter",
+       "ancres": [
+        {
+         "anker": "phasec.voile",
+         "etat": "VIVANTE",
+         "ou": [
+          "src/modules/phasec/anker.js",
+          "src/modules/phasec/PhaseCSchirme.jsx"
+         ],
+         "combien": 2
+        },
+        {
+         "anker": "phasec.panel",
+         "etat": "VIVANTE",
+         "ou": [
+          "src/modules/phasec/anker.js",
+          "src/modules/phasec/PhaseCSchirme.jsx"
+         ],
+         "combien": 2
+        }
+       ]
+      }
+     ],
+     "ancres_du_panneau": [
+      {
+       "anker": "dokument.schirm",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/modules/dateien/components/DokumentAnsicht.jsx",
+        "src/modules/phasec/anker.js"
+       ],
+       "combien": 2
+      },
+      {
+       "anker": "dokument.kopf",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/modules/dateien/components/DokumentAnsicht.jsx",
+        "src/modules/phasec/anker.js"
+       ],
+       "combien": 2
+      },
+      {
+       "anker": "dokument.aktionen",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/modules/dateien/components/DokumentAnsicht.jsx",
+        "src/modules/phasec/anker.js"
+       ],
+       "combien": 2
+      },
+      {
+       "anker": "dokument.refus",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/modules/dateien/components/DokumentAnsicht.jsx",
+        "src/modules/phasec/anker.js"
+       ],
+       "combien": 2
+      },
+      {
+       "anker": "dokument.empfaenger",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/modules/dateien/components/DokumentAnsicht.jsx",
+        "src/modules/phasec/anker.js"
+       ],
+       "combien": 2
+      },
+      {
+       "anker": "dokument.offen",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/modules/dateien/components/DokumentAnsicht.jsx",
+        "src/modules/ln/components/LnManagementView.jsx",
+        "src/modules/phasec/anker.js"
+       ],
+       "combien": 3
+      }
+     ],
+     "critere_de_preuve_tient": true,
+     "note": "6 des 6 ancres propres vivent au code : le critere de preuve peut etre satisfait."
+    }
    },
    "mon_hypothese_12_10": {
     "hote": "dokumente",
@@ -174,7 +364,99 @@
      "lnb",
      "chefin",
      "master"
-    ]
+    ],
+    "ancres_relues": {
+     "quand": "2026-10-12",
+     "a_la_tete": "relu dans la source de CET arbre, pas dans le registre du 30.09",
+     "portes": [
+      {
+       "porte": 1,
+       "sicht": "plan",
+       "ancres": [
+        {
+         "anker": "phasec.anr-wahl",
+         "etat": "VIVANTE",
+         "ou": [
+          "src/modules/phasec/anker.js",
+          "src/modules/phasec/PhaseCSchirme.jsx"
+         ],
+         "combien": 2
+        },
+        {
+         "anker": "phasec.anr-waehlen",
+         "etat": "VIVANTE",
+         "ou": [
+          "src/modules/phasec/anker.js",
+          "src/modules/phasec/PhaseCSchirme.jsx"
+         ],
+         "combien": 2
+        }
+       ]
+      }
+     ],
+     "ancres_du_panneau": [
+      {
+       "anker": "checkliste.schirm",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/lib/tutorial/kapitel/einsatzleiter.js",
+        "src/modules/phasec/anker.js",
+        "src/modules/projekte/components/Checkliste.jsx"
+       ],
+       "combien": 3
+      },
+      {
+       "anker": "checkliste.kopf",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/lib/tutorial/kapitel/einsatzleiter.js",
+        "src/modules/phasec/anker.js",
+        "src/modules/projekte/components/Checkliste.jsx"
+       ],
+       "combien": 3
+      },
+      {
+       "anker": "checkliste.fehler",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/modules/phasec/anker.js",
+        "src/modules/projekte/components/Checkliste.jsx"
+       ],
+       "combien": 2
+      },
+      {
+       "anker": "checkliste.abgleich",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/modules/phasec/anker.js",
+        "src/modules/projekte/components/Checkliste.jsx",
+        "src/styles.js"
+       ],
+       "combien": 3
+      },
+      {
+       "anker": "checkliste.auftrag",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/modules/phasec/anker.js",
+        "src/modules/projekte/components/Checkliste.jsx",
+        "src/styles.js"
+       ],
+       "combien": 3
+      },
+      {
+       "anker": "checkliste.listenkopf",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/modules/phasec/anker.js",
+        "src/modules/projekte/components/Checkliste.jsx"
+       ],
+       "combien": 2
+      }
+     ],
+     "critere_de_preuve_tient": true,
+     "note": "6 des 6 ancres propres vivent au code : le critere de preuve peut etre satisfait."
+    }
    },
    "mon_hypothese_12_10": {
     "hote": "durchfuehrung",
@@ -254,7 +536,100 @@
      "projektmanager",
      "chefin",
      "master"
-    ]
+    ],
+    "ancres_relues": {
+     "quand": "2026-10-12",
+     "a_la_tete": "relu dans la source de CET arbre, pas dans le registre du 30.09",
+     "portes": [
+      {
+       "porte": 1,
+       "sicht": "plan",
+       "ancres": [
+        {
+         "anker": "phasec.leer",
+         "etat": "VIVANTE",
+         "ou": [
+          "src/modules/phasec/anker.js",
+          "src/modules/phasec/PhaseCSchirme.jsx"
+         ],
+         "combien": 2
+        },
+        {
+         "anker": "phasec.leer-schliessen",
+         "etat": "VIVANTE",
+         "ou": [
+          "src/modules/phasec/anker.js",
+          "src/modules/phasec/PhaseCSchirme.jsx"
+         ],
+         "combien": 2
+        }
+       ]
+      }
+     ],
+     "ancres_du_panneau": [
+      {
+       "anker": "kontrolle.schirm",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/lib/tutorial/kapitel/qm.js",
+        "src/modules/phasec/anker.js",
+        "src/modules/projekte/components/KontrolleVorbereiten.jsx"
+       ],
+       "combien": 3
+      },
+      {
+       "anker": "kontrolle.kopf",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/lib/tutorial/kapitel/qm.js",
+        "src/modules/phasec/anker.js",
+        "src/modules/projekte/components/KontrolleVorbereiten.jsx"
+       ],
+       "combien": 3
+      },
+      {
+       "anker": "kontrolle.refus",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/modules/phasec/anker.js",
+        "src/modules/projekte/components/KontrolleVorbereiten.jsx"
+       ],
+       "combien": 2
+      },
+      {
+       "anker": "kontrolle.konflikt",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/modules/phasec/anker.js",
+        "src/modules/projekte/components/KontrolleVorbereiten.jsx",
+        "src/styles.js"
+       ],
+       "combien": 3
+      },
+      {
+       "anker": "kontrolle.umfang",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/modules/phasec/anker.js",
+        "src/modules/projekte/components/KontrolleVorbereiten.jsx",
+        "src/styles.js"
+       ],
+       "combien": 3
+      },
+      {
+       "anker": "kontrolle.tage",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/modules/phasec/anker.js",
+        "src/modules/projekte/components/KontrolleVorbereiten.jsx",
+        "src/styles.js"
+       ],
+       "combien": 3
+      }
+     ],
+     "critere_de_preuve_tient": true,
+     "note": "6 des 6 ancres propres vivent au code : le critere de preuve peut etre satisfait."
+    }
    },
    "mon_hypothese_12_10": {
     "hote": "projekte",
@@ -309,7 +684,79 @@
      "verwaltung",
      "chefin",
      "master"
-    ]
+    ],
+    "ancres_relues": {
+     "quand": "2026-10-12",
+     "a_la_tete": "relu dans la source de CET arbre, pas dans le registre du 30.09",
+     "portes": [
+      {
+       "porte": 1,
+       "sicht": "ln",
+       "ancres": [
+        {
+         "anker": "ln.lnw-vorbereitung",
+         "etat": "VIVANTE",
+         "ou": [
+          "src/lib/tutorial/kapitel/teamleiter.js",
+          "src/modules/ln/components/LnManagementView.jsx"
+         ],
+         "combien": 2
+        }
+       ]
+      }
+     ],
+     "ancres_du_panneau": [
+      {
+       "anker": "lnw.schirm",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/modules/ln/components/LnwTab.jsx",
+        "src/modules/phasec/anker.js"
+       ],
+       "combien": 2
+      },
+      {
+       "anker": "lnw.wahl",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/lib/tutorial/kapitel/teamleiter.js",
+        "src/modules/ln/components/LnwTab.jsx",
+        "src/modules/phasec/anker.js"
+       ],
+       "combien": 3
+      },
+      {
+       "anker": "lnw.leer",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/modules/ln/components/LnwTab.jsx",
+        "src/modules/phasec/anker.js"
+       ],
+       "combien": 2
+      },
+      {
+       "anker": "lnw.leitfaden",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/modules/ln/components/LnwTab.jsx",
+        "src/modules/phasec/anker.js"
+       ],
+       "combien": 2
+      },
+      {
+       "anker": "lnw.baustelle-waehlen",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/lib/tutorial/kapitel/teamleiter.js",
+        "src/modules/ln/components/LnwTab.jsx",
+        "src/modules/phasec/anker.js"
+       ],
+       "combien": 3
+      }
+     ],
+     "critere_de_preuve_tient": true,
+     "note": "5 des 5 ancres propres vivent au code : le critere de preuve peut etre satisfait."
+    }
    },
    "mon_hypothese_12_10": {
     "hote": "ln",
@@ -365,7 +812,82 @@
      "teamleiter",
      "chefin",
      "master"
-    ]
+    ],
+    "ancres_relues": {
+     "quand": "2026-10-12",
+     "a_la_tete": "relu dans la source de CET arbre, pas dans le registre du 30.09",
+     "portes": [
+      {
+       "porte": 1,
+       "sicht": "plan",
+       "ancres": [
+        {
+         "anker": "plan.import-vorschau",
+         "etat": "VIVANTE",
+         "ou": [
+          "src/legacy/App.jsx"
+         ],
+         "combien": 1
+        }
+       ]
+      }
+     ],
+     "ancres_du_panneau": [
+      {
+       "anker": "import-vorschau",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/legacy/App.jsx",
+        "src/modules/einsatzsteuerung/components/ImportVorschau.jsx",
+        "src/styles.js"
+       ],
+       "combien": 3
+      },
+      {
+       "anker": "import-vorschau.kopf",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/modules/einsatzsteuerung/components/ImportVorschau.jsx"
+       ],
+       "combien": 1
+      },
+      {
+       "anker": "import-vorschau.summe",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/modules/einsatzsteuerung/components/ImportVorschau.jsx",
+        "src/styles.js"
+       ],
+       "combien": 2
+      },
+      {
+       "anker": "import-vorschau.unbekannt",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/modules/einsatzsteuerung/components/ImportVorschau.jsx"
+       ],
+       "combien": 1
+      },
+      {
+       "anker": "import-vorschau.doppelt",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/modules/einsatzsteuerung/components/ImportVorschau.jsx"
+       ],
+       "combien": 1
+      },
+      {
+       "anker": "import-vorschau.fuss",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/modules/einsatzsteuerung/components/ImportVorschau.jsx"
+       ],
+       "combien": 1
+      }
+     ],
+     "critere_de_preuve_tient": true,
+     "note": "6 des 6 ancres propres vivent au code : le critere de preuve peut etre satisfait."
+    }
    },
    "mon_hypothese_12_10": {
     "hote": "datencenter",
@@ -425,7 +947,91 @@
      "lnb",
      "chefin",
      "master"
-    ]
+    ],
+    "ancres_relues": {
+     "quand": "2026-10-12",
+     "a_la_tete": "relu dans la source de CET arbre, pas dans le registre du 30.09",
+     "portes": [
+      {
+       "porte": 1,
+       "sicht": "plan",
+       "ancres": [
+        {
+         "anker": "plan.schicht-detail",
+         "etat": "VIVANTE",
+         "ou": [
+          "src/legacy/App.jsx"
+         ],
+         "combien": 1
+        },
+        {
+         "anker": "wochenplan.zelle.zusatz.detail",
+         "etat": "VIVANTE",
+         "ou": [
+          "src/legacy/App.jsx",
+          "src/lib/tutorial/kapitel/einsatzleiter.js"
+         ],
+         "combien": 2
+        }
+       ]
+      }
+     ],
+     "ancres_du_panneau": [
+      {
+       "anker": "schicht-detail",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/legacy/App.jsx",
+        "src/lib/tutorial/kapitel/einsatzleiter.js",
+        "src/lib/woche.js"
+       ],
+       "combien": 5
+      },
+      {
+       "anker": "schicht-detail.kopf",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/modules/einsatzsteuerung/components/SchichtDetail.jsx"
+       ],
+       "combien": 1
+      },
+      {
+       "anker": "schicht-detail.phasec",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/lib/tutorial/kapitel/einsatzleiter.js",
+        "src/modules/einsatzsteuerung/components/SchichtDetail.jsx"
+       ],
+       "combien": 2
+      },
+      {
+       "anker": "schicht-detail.badges",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/modules/einsatzsteuerung/components/SchichtDetail.jsx"
+       ],
+       "combien": 1
+      },
+      {
+       "anker": "schicht-detail.kontakte",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/modules/einsatzsteuerung/components/SchichtDetail.jsx"
+       ],
+       "combien": 1
+      },
+      {
+       "anker": "schicht-detail.hinweise",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/modules/einsatzsteuerung/components/SchichtDetail.jsx"
+       ],
+       "combien": 1
+      }
+     ],
+     "critere_de_preuve_tient": true,
+     "note": "6 des 6 ancres propres vivent au code : le critere de preuve peut etre satisfait."
+    }
    },
    "mon_hypothese_12_10": {
     "hote": "plan",
@@ -483,7 +1089,89 @@
      "lnb",
      "chefin",
      "master"
-    ]
+    ],
+    "ancres_relues": {
+     "quand": "2026-10-12",
+     "a_la_tete": "relu dans la source de CET arbre, pas dans le registre du 30.09",
+     "portes": [
+      {
+       "porte": 1,
+       "sicht": "plan",
+       "ancres": [
+        {
+         "anker": "sd-nachweis",
+         "etat": "VIVANTE",
+         "ou": [
+          "src/modules/einsatzsteuerung/components/SchichtDetail.jsx",
+          "src/styles.js"
+         ],
+         "combien": 2
+        }
+       ]
+      }
+     ],
+     "ancres_du_panneau": [
+      {
+       "anker": "nw",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/AuthGate.jsx",
+        "src/components/DateiVorschau.jsx",
+        "src/components/DatumFeld.jsx"
+       ],
+       "combien": 286
+      },
+      {
+       "anker": "nw-kasten",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/modules/einsatzsteuerung/components/NachweisPanel.jsx",
+        "src/modules/einsatzsteuerung/nachweisAnker.js"
+       ],
+       "combien": 2
+      },
+      {
+       "anker": "nw-material",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/modules/einsatzsteuerung/components/NachweisPanel.jsx",
+        "src/modules/einsatzsteuerung/nachweisAnker.js"
+       ],
+       "combien": 2
+      },
+      {
+       "anker": "nw-material-tbl",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/modules/einsatzsteuerung/components/NachweisPanel.jsx",
+        "src/modules/einsatzsteuerung/nachweisAnker.js"
+       ],
+       "combien": 2
+      },
+      {
+       "anker": "nw-team",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/modules/einsatzsteuerung/components/NachweisPanel.jsx",
+        "src/modules/einsatzsteuerung/nachweisAnker.js",
+        "src/styles.js"
+       ],
+       "combien": 3
+      },
+      {
+       "anker": "nw-team-tbl",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/modules/einsatzsteuerung/components/NachweisPanel.jsx",
+        "src/modules/einsatzsteuerung/nachweisAnker.js",
+        "src/styles.js"
+       ],
+       "combien": 3
+      }
+     ],
+     "critere_de_preuve_tient": true,
+     "note": "6 des 6 ancres propres vivent au code : le critere de preuve peut etre satisfait."
+    }
    },
    "mon_hypothese_12_10": {
     "hote": "lohnauto",
@@ -536,7 +1224,40 @@
      "lnb",
      "chefin",
      "master"
-    ]
+    ],
+    "ancres_relues": {
+     "quand": "2026-10-12",
+     "a_la_tete": "relu dans la source de CET arbre, pas dans le registre du 30.09",
+     "portes": [
+      {
+       "porte": 1,
+       "sicht": "plan",
+       "ancres": [
+        {
+         "anker": "wochenplan.zelle.zusatz",
+         "etat": "VIVANTE",
+         "ou": [
+          "src/legacy/App.jsx",
+          "src/lib/tutorial/kapitel/einsatzleiter.js"
+         ],
+         "combien": 2
+        }
+       ]
+      }
+     ],
+     "ancres_du_panneau": [
+      {
+       "anker": "wochenplan.zelle.zusatz.leer",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/legacy/App.jsx"
+       ],
+       "combien": 1
+      }
+     ],
+     "critere_de_preuve_tient": true,
+     "note": "1 des 1 ancres propres vivent au code : le critere de preuve peut etre satisfait."
+    }
    },
    "mon_hypothese_12_10": {
     "hote": "plan",
@@ -594,7 +1315,79 @@
      "material",
      "chefin",
      "master"
-    ]
+    ],
+    "ancres_relues": {
+     "quand": "2026-10-12",
+     "a_la_tete": "relu dans la source de CET arbre, pas dans le registre du 30.09",
+     "portes": [
+      {
+       "porte": 1,
+       "sicht": "plan",
+       "ancres": [
+        {
+         "anker": "wochenplan.material",
+         "etat": "VIVANTE",
+         "ou": [
+          "src/legacy/App.jsx"
+         ],
+         "combien": 1
+        }
+       ]
+      }
+     ],
+     "ancres_du_panneau": [
+      {
+       "anker": "wochenplan.material.zeile",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/legacy/App.jsx"
+       ],
+       "combien": 1
+      },
+      {
+       "anker": "wochenplan.material.name",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/legacy/App.jsx"
+       ],
+       "combien": 1
+      },
+      {
+       "anker": "wochenplan.material.menge",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/legacy/App.jsx"
+       ],
+       "combien": 1
+      },
+      {
+       "anker": "wochenplan.material.einheit",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/legacy/App.jsx"
+       ],
+       "combien": 1
+      },
+      {
+       "anker": "wochenplan.material.box",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/legacy/App.jsx"
+       ],
+       "combien": 1
+      },
+      {
+       "anker": "wochenplan.material.status",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/legacy/App.jsx"
+       ],
+       "combien": 1
+      }
+     ],
+     "critere_de_preuve_tient": true,
+     "note": "6 des 6 ancres propres vivent au code : le critere de preuve peut etre satisfait."
+    }
    },
    "mon_hypothese_12_10": {
     "hote": "plan",
@@ -648,7 +1441,81 @@
      "verwaltung",
      "chefin",
      "master"
-    ]
+    ],
+    "ancres_relues": {
+     "quand": "2026-10-12",
+     "a_la_tete": "relu dans la source de CET arbre, pas dans le registre du 30.09",
+     "portes": [
+      {
+       "porte": 1,
+       "sicht": "stamm",
+       "ancres": [
+        {
+         "anker": "stammdaten.kombinationen",
+         "etat": "VIVANTE",
+         "ou": [
+          "src/legacy/App.jsx",
+          "src/styles.js"
+         ],
+         "combien": 2
+        }
+       ]
+      }
+     ],
+     "ancres_du_panneau": [
+      {
+       "anker": "stammdaten.kombinationen.zeile",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/legacy/App.jsx"
+       ],
+       "combien": 1
+      },
+      {
+       "anker": "stammdaten.kombinationen.code",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/legacy/App.jsx"
+       ],
+       "combien": 1
+      },
+      {
+       "anker": "stammdaten.kombinationen.kuerzel",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/legacy/App.jsx"
+       ],
+       "combien": 1
+      },
+      {
+       "anker": "stammdaten.kombinationen.erste",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/legacy/App.jsx"
+       ],
+       "combien": 1
+      },
+      {
+       "anker": "stammdaten.kombinationen.zweite",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/legacy/App.jsx"
+       ],
+       "combien": 1
+      },
+      {
+       "anker": "stammdaten.kombinationen.aktiv",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/legacy/App.jsx",
+        "src/styles.js"
+       ],
+       "combien": 2
+      }
+     ],
+     "critere_de_preuve_tient": true,
+     "note": "6 des 6 ancres propres vivent au code : le critere de preuve peut etre satisfait."
+    }
    },
    "mon_hypothese_12_10": {
     "hote": "stamm",
@@ -702,7 +1569,80 @@
      "kraftstoff",
      "chefin",
      "master"
-    ]
+    ],
+    "ancres_relues": {
+     "quand": "2026-10-12",
+     "a_la_tete": "relu dans la source de CET arbre, pas dans le registre du 30.09",
+     "portes": [
+      {
+       "porte": 1,
+       "sicht": "fuel",
+       "ancres": [
+        {
+         "anker": "kraftstoff.reiter-verbrauch",
+         "etat": "VIVANTE",
+         "ou": [
+          "src/modules/kraftstoff/components/KraftstoffLeitstand.jsx"
+         ],
+         "combien": 1
+        }
+       ]
+      }
+     ],
+     "ancres_du_panneau": [
+      {
+       "anker": "kraftstoff.verbrauch",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/modules/kraftstoff/components/VerbrauchWoche.jsx",
+        "src/modules/unterkunft/entscheidung.js"
+       ],
+       "combien": 2
+      },
+      {
+       "anker": "kraftstoff.verbrauch-woche-wahl",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/modules/kraftstoff/components/VerbrauchWoche.jsx"
+       ],
+       "combien": 1
+      },
+      {
+       "anker": "kraftstoff.verbrauch-tabelle",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/modules/kraftstoff/components/VerbrauchWoche.jsx"
+       ],
+       "combien": 1
+      },
+      {
+       "anker": "kraftstoff.verbrauch-zeile",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/modules/kraftstoff/components/VerbrauchWoche.jsx"
+       ],
+       "combien": 1
+      },
+      {
+       "anker": "kraftstoff.verbrauch-quelle",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/modules/kraftstoff/components/VerbrauchWoche.jsx"
+       ],
+       "combien": 1
+      },
+      {
+       "anker": "kraftstoff.verbrauch-ueber",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/modules/kraftstoff/components/VerbrauchWoche.jsx"
+       ],
+       "combien": 1
+      }
+     ],
+     "critere_de_preuve_tient": true,
+     "note": "6 des 6 ancres propres vivent au code : le critere de preuve peut etre satisfait."
+    }
    },
    "mon_hypothese_12_10": {
     "hote": "fuel",
@@ -747,7 +1687,39 @@
     "profil_conseille": "p-vt2609-m01",
     "profils_du_registre": [
      "mitarbeiter"
-    ]
+    ],
+    "ancres_relues": {
+     "quand": "2026-10-12",
+     "a_la_tete": "relu dans la source de CET arbre, pas dans le registre du 30.09",
+     "portes": [
+      {
+       "porte": 1,
+       "sicht": "ma",
+       "ancres": [
+        {
+         "anker": "kraftstoff.meine-anfragen",
+         "etat": "VIVANTE",
+         "ou": [
+          "src/modules/kraftstoff/components/KraftstoffBereich.jsx"
+         ],
+         "combien": 1
+        }
+       ]
+      }
+     ],
+     "ancres_du_panneau": [
+      {
+       "anker": "kraftstoff.meine-woche",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/modules/kraftstoff/components/VerbrauchMeineWoche.jsx"
+       ],
+       "combien": 1
+      }
+     ],
+     "critere_de_preuve_tient": true,
+     "note": "1 des 1 ancres propres vivent au code : le critere de preuve peut etre satisfait."
+    }
    },
    "mon_hypothese_12_10": {
     "hote": "fuel",
@@ -794,7 +1766,55 @@
     "profil_conseille": "p-vt2609-m01",
     "profils_du_registre": [
      "mitarbeiter"
-    ]
+    ],
+    "ancres_relues": {
+     "quand": "2026-10-12",
+     "a_la_tete": "relu dans la source de CET arbre, pas dans le registre du 30.09",
+     "portes": [
+      {
+       "porte": 1,
+       "sicht": "ma",
+       "ancres": [
+        {
+         "anker": "kraftstoff.neue-anfrage",
+         "etat": "VIVANTE",
+         "ou": [
+          "src/modules/kraftstoff/components/KraftstoffBereich.jsx"
+         ],
+         "combien": 1
+        }
+       ]
+      }
+     ],
+     "ancres_du_panneau": [
+      {
+       "anker": "kraftstoff.schicht-heute",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx"
+       ],
+       "combien": 1
+      },
+      {
+       "anker": "kraftstoff.schicht-heute-uebernehmen",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx"
+       ],
+       "combien": 1
+      },
+      {
+       "anker": "kraftstoff.motiv-schicht",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx"
+       ],
+       "combien": 1
+      }
+     ],
+     "critere_de_preuve_tient": true,
+     "note": "3 des 3 ancres propres vivent au code : le critere de preuve peut etre satisfait."
+    }
    },
    "mon_hypothese_12_10": {
     "hote": "fuel",
@@ -865,7 +1885,39 @@
      "projektmanager",
      "chefin",
      "master"
-    ]
+    ],
+    "ancres_relues": {
+     "quand": "2026-10-12",
+     "a_la_tete": "relu dans la source de CET arbre, pas dans le registre du 30.09",
+     "portes": [
+      {
+       "porte": 1,
+       "sicht": "*",
+       "ancres": [
+        {
+         "anker": "schale-suche-oeffnen",
+         "etat": "VIVANTE",
+         "ou": [
+          "src/legacy/App.jsx"
+         ],
+         "combien": 1
+        }
+       ]
+      }
+     ],
+     "ancres_du_panneau": [
+      {
+       "anker": "schale-suche-josan",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/components/GlobalSearch.jsx"
+       ],
+       "combien": 1
+      }
+     ],
+     "critere_de_preuve_tient": true,
+     "note": "1 des 1 ancres propres vivent au code : le critere de preuve peut etre satisfait."
+    }
    },
    "mon_hypothese_12_10": {
     "hote": "plan",
@@ -936,7 +1988,39 @@
      "projektmanager",
      "chefin",
      "master"
-    ]
+    ],
+    "ancres_relues": {
+     "quand": "2026-10-12",
+     "a_la_tete": "relu dans la source de CET arbre, pas dans le registre du 30.09",
+     "portes": [
+      {
+       "porte": 1,
+       "sicht": "*",
+       "ancres": [
+        {
+         "anker": "menue-oeffnen",
+         "etat": "VIVANTE",
+         "ou": [
+          "src/legacy/App.jsx"
+         ],
+         "combien": 1
+        }
+       ]
+      }
+     ],
+     "ancres_du_panneau": [
+      {
+       "anker": "menue-favoriten",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/legacy/App.jsx"
+       ],
+       "combien": 1
+      }
+     ],
+     "critere_de_preuve_tient": true,
+     "note": "1 des 1 ancres propres vivent au code : le critere de preuve peut etre satisfait."
+    }
    },
    "mon_hypothese_12_10": {
     "hote": "plan",
@@ -1008,7 +2092,47 @@
      "projektmanager",
      "chefin",
      "master"
-    ]
+    ],
+    "ancres_relues": {
+     "quand": "2026-10-12",
+     "a_la_tete": "relu dans la source de CET arbre, pas dans le registre du 30.09",
+     "portes": [
+      {
+       "porte": 1,
+       "sicht": "*",
+       "ancres": [
+        {
+         "anker": "schale-schirm-titel",
+         "etat": "VIVANTE",
+         "ou": [
+          "src/legacy/App.jsx"
+         ],
+         "combien": 1
+        }
+       ]
+      }
+     ],
+     "ancres_du_panneau": [
+      {
+       "anker": "nav.tasten",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/modules/navigation/Tastenblatt.jsx"
+       ],
+       "combien": 1
+      },
+      {
+       "anker": "nav.tasten-schliessen",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/modules/navigation/Tastenblatt.jsx"
+       ],
+       "combien": 1
+      }
+     ],
+     "critere_de_preuve_tient": true,
+     "note": "2 des 2 ancres propres vivent au code : le critere de preuve peut etre satisfait."
+    }
    },
    "mon_hypothese_12_10": {
     "hote": "plan",
@@ -1058,7 +2182,82 @@
     "profil_conseille": "p-vt2609-m01",
     "profils_du_registre": [
      "mitarbeiter"
-    ]
+    ],
+    "ancres_relues": {
+     "quand": "2026-10-12",
+     "a_la_tete": "relu dans la source de CET arbre, pas dans le registre du 30.09",
+     "portes": [
+      {
+       "porte": 1,
+       "sicht": "ma",
+       "ancres": [
+        {
+         "anker": "ma-tabbar",
+         "etat": "VIVANTE",
+         "ou": [
+          "src/legacy/App.jsx"
+         ],
+         "combien": 1
+        }
+       ]
+      }
+     ],
+     "ancres_du_panneau": [
+      {
+       "anker": "sakra-mappe",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/components/MaDokument.jsx",
+        "src/components/SakraMappe.jsx",
+        "src/legacy/App.jsx"
+       ],
+       "combien": 8
+      },
+      {
+       "anker": "sakra-mappe-kopf",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/components/SakraMappe.jsx",
+        "src/lib/tutorial/kapitel/mitarbeiter.js"
+       ],
+       "combien": 2
+      },
+      {
+       "anker": "sakra-mappe-datum",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/components/SakraMappe.jsx"
+       ],
+       "combien": 1
+      },
+      {
+       "anker": "sakra-mappe-frei",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/components/SakraMappe.jsx"
+       ],
+       "combien": 1
+      },
+      {
+       "anker": "sakra-mappe-schicht",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/components/SakraMappe.jsx"
+       ],
+       "combien": 1
+      },
+      {
+       "anker": "sakra-mappe-schicht-kopf",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/components/SakraMappe.jsx"
+       ],
+       "combien": 1
+      }
+     ],
+     "critere_de_preuve_tient": true,
+     "note": "6 des 6 ancres propres vivent au code : le critere de preuve peut etre satisfait."
+    }
    },
    "mon_hypothese_12_10": {
     "hote": "auditmappe",
@@ -1112,7 +2311,83 @@
      "teamleiter",
      "chefin",
      "master"
-    ]
+    ],
+    "ancres_relues": {
+     "quand": "2026-10-12",
+     "a_la_tete": "relu dans la source de CET arbre, pas dans le registre du 30.09",
+     "portes": [
+      {
+       "porte": 1,
+       "sicht": "berichte",
+       "ancres": [
+        {
+         "anker": "gf-bericht-leser",
+         "etat": "VIVANTE",
+         "ou": [
+          "src/modules/koordination/components/GfCockpit.jsx"
+         ],
+         "combien": 1
+        }
+       ]
+      }
+     ],
+     "ancres_du_panneau": [
+      {
+       "anker": "bericht-leser",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/lib/tutorial/kapitel/chefin.js",
+        "src/modules/koordination/components/BerichtLeser.jsx",
+        "src/modules/koordination/components/GfCockpit.jsx"
+       ],
+       "combien": 3
+      },
+      {
+       "anker": "bericht-leser-kopf",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/lib/tutorial/kapitel/chefin.js",
+        "src/modules/koordination/components/BerichtLeser.jsx"
+       ],
+       "combien": 2
+      },
+      {
+       "anker": "bericht-leser-status",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/modules/koordination/components/BerichtLeser.jsx"
+       ],
+       "combien": 1
+      },
+      {
+       "anker": "bericht-leser-fakten",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/lib/tutorial/kapitel/chefin.js",
+        "src/modules/koordination/components/BerichtLeser.jsx"
+       ],
+       "combien": 2
+      },
+      {
+       "anker": "bericht-leser-schicht",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/modules/koordination/components/BerichtLeser.jsx"
+       ],
+       "combien": 1
+      },
+      {
+       "anker": "bericht-leser-baustelle",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/modules/koordination/components/BerichtLeser.jsx"
+       ],
+       "combien": 1
+      }
+     ],
+     "critere_de_preuve_tient": true,
+     "note": "6 des 6 ancres propres vivent au code : le critere de preuve peut etre satisfait."
+    }
    },
    "mon_hypothese_12_10": {
     "hote": "berichte",
@@ -1174,7 +2449,89 @@
      "verwaltung",
      "chefin",
      "master"
-    ]
+    ],
+    "ancres_relues": {
+     "quand": "2026-10-12",
+     "a_la_tete": "relu dans la source de CET arbre, pas dans le registre du 30.09",
+     "portes": [
+      {
+       "porte": 1,
+       "sicht": "unterkunft",
+       "ancres": [
+        {
+         "anker": "unterkunft.seg-entscheidung",
+         "etat": "VIVANTE",
+         "ou": [
+          "src/lib/tutorial/kapitel/unterkunft.js",
+          "src/modules/unterkunft/anker.js",
+          "src/modules/unterkunft/components/UnterkunftBereich.jsx"
+         ],
+         "combien": 3
+        }
+       ]
+      }
+     ],
+     "ancres_du_panneau": [
+      {
+       "anker": "unterkunft-entscheidung",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/legacy/App.jsx",
+        "src/lib/tutorial/kapitel/unterkunft.js",
+        "src/modules/unterkunft/anker.js"
+       ],
+       "combien": 5
+      },
+      {
+       "anker": "unterkunft-entscheidung.bilanz",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/modules/unterkunft/anker.js",
+        "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx"
+       ],
+       "combien": 2
+      },
+      {
+       "anker": "unterkunft-entscheidung.fall",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/lib/tutorial/kapitel/unterkunft.js",
+        "src/modules/unterkunft/anker.js",
+        "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx"
+       ],
+       "combien": 4
+      },
+      {
+       "anker": "unterkunft-entscheidung.fall.aktion",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/modules/unterkunft/anker.js",
+        "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx"
+       ],
+       "combien": 2
+      },
+      {
+       "anker": "unterkunft-entscheidung.fall.angebot.fix",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/modules/unterkunft/anker.js",
+        "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx"
+       ],
+       "combien": 2
+      },
+      {
+       "anker": "unterkunft-entscheidung.fall.angebot.geprueft",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/modules/unterkunft/anker.js",
+        "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx"
+       ],
+       "combien": 2
+      }
+     ],
+     "critere_de_preuve_tient": true,
+     "note": "6 des 6 ancres propres vivent au code : le critere de preuve peut etre satisfait."
+    }
    },
    "mon_hypothese_12_10": {
     "hote": "unterkunft",
@@ -1234,7 +2591,86 @@
      "verwaltung",
      "chefin",
      "master"
-    ]
+    ],
+    "ancres_relues": {
+     "quand": "2026-10-12",
+     "a_la_tete": "relu dans la source de CET arbre, pas dans le registre du 30.09",
+     "portes": [
+      {
+       "porte": 1,
+       "sicht": "unterkunft",
+       "ancres": [
+        {
+         "anker": "unterkunft.seg-uebersicht",
+         "etat": "VIVANTE",
+         "ou": [
+          "src/modules/unterkunft/anker.js",
+          "src/modules/unterkunft/components/UnterkunftBereich.jsx"
+         ],
+         "combien": 2
+        }
+       ]
+      }
+     ],
+     "ancres_du_panneau": [
+      {
+       "anker": "unterkunft.uebersicht.alarm",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/modules/unterkunft/anker.js",
+        "src/modules/unterkunft/components/UnterkunftUebersicht.jsx"
+       ],
+       "combien": 2
+      },
+      {
+       "anker": "unterkunft.uebersicht.nachfassen.geste",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/modules/unterkunft/anker.js",
+        "src/modules/unterkunft/components/UnterkunftUebersicht.jsx"
+       ],
+       "combien": 2
+      },
+      {
+       "anker": "unterkunft.uebersicht.kennzahl.fristen",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/modules/unterkunft/anker.js",
+        "src/modules/unterkunft/components/UnterkunftUebersicht.jsx"
+       ],
+       "combien": 2
+      },
+      {
+       "anker": "unterkunft.uebersicht.kennzahl.kapazitaet",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/modules/unterkunft/anker.js",
+        "src/modules/unterkunft/components/UnterkunftUebersicht.jsx"
+       ],
+       "combien": 2
+      },
+      {
+       "anker": "unterkunft.uebersicht.kennzahl.leerstand",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/modules/unterkunft/anker.js",
+        "src/modules/unterkunft/components/UnterkunftUebersicht.jsx"
+       ],
+       "combien": 2
+      },
+      {
+       "anker": "unterkunft.uebersicht.kennzahl.miete",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/modules/unterkunft/anker.js",
+        "src/modules/unterkunft/components/UnterkunftUebersicht.jsx"
+       ],
+       "combien": 2
+      }
+     ],
+     "critere_de_preuve_tient": true,
+     "note": "6 des 6 ancres propres vivent au code : le critere de preuve peut etre satisfait."
+    }
    },
    "mon_hypothese_12_10": {
     "hote": "unterkunft",
@@ -1290,7 +2726,87 @@
      "verwaltung",
      "chefin",
      "master"
-    ]
+    ],
+    "ancres_relues": {
+     "quand": "2026-10-12",
+     "a_la_tete": "relu dans la source de CET arbre, pas dans le registre du 30.09",
+     "portes": [
+      {
+       "porte": 1,
+       "sicht": "unterkunft",
+       "ancres": [
+        {
+         "anker": "unterkunft.seg-haeuser",
+         "etat": "VIVANTE",
+         "ou": [
+          "src/modules/unterkunft/anker.js",
+          "src/modules/unterkunft/components/UnterkunftBereich.jsx"
+         ],
+         "combien": 2
+        }
+       ]
+      }
+     ],
+     "ancres_du_panneau": [
+      {
+       "anker": "unterkunft.haeuser",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/lib/smart/verbunden.js",
+        "src/modules/unterkunft/anker.js",
+        "src/modules/unterkunft/components/UnterkunftHaeuser.jsx"
+       ],
+       "combien": 3
+      },
+      {
+       "anker": "unterkunft.haeuser.fokus",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/modules/unterkunft/anker.js",
+        "src/modules/unterkunft/components/UnterkunftHaeuser.jsx"
+       ],
+       "combien": 2
+      },
+      {
+       "anker": "unterkunft.haeuser.karte",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/modules/unterkunft/anker.js",
+        "src/modules/unterkunft/components/UnterkunftHaeuser.jsx"
+       ],
+       "combien": 2
+      },
+      {
+       "anker": "unterkunft.haeuser.leer",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/modules/unterkunft/anker.js",
+        "src/modules/unterkunft/components/UnterkunftHaeuser.jsx"
+       ],
+       "combien": 2
+      },
+      {
+       "anker": "unterkunft.haeuser.neu",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/modules/unterkunft/anker.js",
+        "src/modules/unterkunft/components/UnterkunftHaeuser.jsx"
+       ],
+       "combien": 2
+      },
+      {
+       "anker": "unterkunft.haeuser.neu.anlegen",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/modules/unterkunft/anker.js",
+        "src/modules/unterkunft/components/UnterkunftHaeuser.jsx"
+       ],
+       "combien": 2
+      }
+     ],
+     "critere_de_preuve_tient": true,
+     "note": "6 des 6 ancres propres vivent au code : le critere de preuve peut etre satisfait."
+    }
    },
    "mon_hypothese_12_10": {
     "hote": "unterkunft",
@@ -1346,7 +2862,80 @@
      "verwaltung",
      "chefin",
      "master"
-    ]
+    ],
+    "ancres_relues": {
+     "quand": "2026-10-12",
+     "a_la_tete": "relu dans la source de CET arbre, pas dans le registre du 30.09",
+     "portes": [
+      {
+       "porte": 1,
+       "sicht": "datencenter",
+       "ancres": [
+        {
+         "anker": "dokument.bearbeiten",
+         "etat": "VIVANTE",
+         "ou": [
+          "src/modules/dateien/components/DokumentAnsicht.jsx",
+          "src/modules/phasec/anker.js"
+         ],
+         "combien": 2
+        }
+       ]
+      }
+     ],
+     "ancres_du_panneau": [
+      {
+       "anker": "lnw-bearbeiten",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/modules/ln/components/LnwBearbeiten.jsx"
+       ],
+       "combien": 1
+      },
+      {
+       "anker": "lnw-bearbeiten.gesperrt",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/modules/ln/components/LnwBearbeiten.jsx"
+       ],
+       "combien": 1
+      },
+      {
+       "anker": "lnw-bearbeiten.refus",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/modules/ln/components/LnwBearbeiten.jsx"
+       ],
+       "combien": 1
+      },
+      {
+       "anker": "lnw-bearbeiten.feld",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/modules/ln/components/LnwBearbeiten.jsx"
+       ],
+       "combien": 1
+      },
+      {
+       "anker": "lnw-bearbeiten.feld-zuruecksetzen",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/modules/ln/components/LnwBearbeiten.jsx"
+       ],
+       "combien": 1
+      },
+      {
+       "anker": "lnw-bearbeiten.tabelle-oeffnen",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/modules/ln/components/LnwBearbeiten.jsx"
+       ],
+       "combien": 1
+      }
+     ],
+     "critere_de_preuve_tient": true,
+     "note": "6 des 6 ancres propres vivent au code : le critere de preuve peut etre satisfait."
+    }
    },
    "mon_hypothese_12_10": {
     "hote": "lohnauto",
@@ -1413,7 +3002,98 @@
      "verwaltung",
      "chefin",
      "master"
-    ]
+    ],
+    "ancres_relues": {
+     "quand": "2026-10-12",
+     "a_la_tete": "relu dans la source de CET arbre, pas dans le registre du 30.09",
+     "portes": [
+      {
+       "porte": 1,
+       "sicht": "ln",
+       "ancres": [
+        {
+         "anker": "ln-volet-postfach",
+         "etat": "VIVANTE",
+         "ou": [
+          "src/lib/tutorial/kapitel/lnb.js",
+          "src/modules/ln/components/LnManagementView.jsx"
+         ],
+         "combien": 2
+        }
+       ]
+      },
+      {
+       "porte": 2,
+       "sicht": "dateien",
+       "ancres": [
+        {
+         "anker": "bau-postfach-ln",
+         "etat": "VIVANTE",
+         "ou": [
+          "src/modules/dateien/components/BaustellenPostfach.jsx"
+         ],
+         "combien": 1
+        }
+       ]
+      }
+     ],
+     "ancres_du_panneau": [
+      {
+       "anker": "ln-postfach",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/lib/tutorial/kapitel/lnb.js",
+        "src/modules/ln/components/LnPostfach.jsx",
+        "src/modules/ln/postfachRepository.js"
+       ],
+       "combien": 4
+      },
+      {
+       "anker": "ln-postfach.sichten",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/lib/tutorial/kapitel/lnb.js",
+        "src/modules/ln/components/LnPostfach.jsx"
+       ],
+       "combien": 2
+      },
+      {
+       "anker": "ln-postfach.sicht-zutun",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/lib/tutorial/kapitel/lnb.js",
+        "src/modules/ln/components/LnPostfach.jsx"
+       ],
+       "combien": 2
+      },
+      {
+       "anker": "ln-postfach.sicht-zeitraum",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/modules/ln/components/LnPostfach.jsx"
+       ],
+       "combien": 1
+      },
+      {
+       "anker": "ln-postfach.sicht-deckung",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/modules/ln/components/LnPostfach.jsx"
+       ],
+       "combien": 1
+      },
+      {
+       "anker": "ln-postfach.quellen",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/modules/ln/components/LnPostfach.jsx"
+       ],
+       "combien": 1
+      }
+     ],
+     "critere_de_preuve_tient": true,
+     "note": "6 des 6 ancres propres vivent au code : le critere de preuve peut etre satisfait."
+    }
    },
    "mon_hypothese_12_10": {
     "hote": "lohnauto",
@@ -1471,7 +3151,88 @@
      "teamleiter",
      "lnb",
      "verwaltung"
-    ]
+    ],
+    "ancres_relues": {
+     "quand": "2026-10-12",
+     "a_la_tete": "relu dans la source de CET arbre, pas dans le registre du 30.09",
+     "portes": [
+      {
+       "porte": 1,
+       "sicht": "datencenter",
+       "ancres": [
+        {
+         "anker": "datencenter.nachweis-paket-tor",
+         "etat": "VIVANTE",
+         "ou": [
+          "src/modules/datencenter/anker.js",
+          "src/styles.js"
+         ],
+         "combien": 2
+        }
+       ]
+      }
+     ],
+     "ancres_du_panneau": [
+      {
+       "anker": "datencenter.nachweis-paket",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/modules/datencenter/anker.js",
+        "src/modules/datencenter/components/DatencenterNachweisPaket.jsx",
+        "src/modules/datencenter/nachweisPaketVorbereiten.js"
+       ],
+       "combien": 4
+      },
+      {
+       "anker": "datencenter.nachweis-paket.kasten",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/modules/datencenter/anker.js",
+        "src/modules/datencenter/components/DatencenterNachweisPaket.jsx"
+       ],
+       "combien": 2
+      },
+      {
+       "anker": "datencenter.nachweis-paket.von",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/modules/datencenter/anker.js",
+        "src/modules/datencenter/components/DatencenterNachweisPaket.jsx"
+       ],
+       "combien": 2
+      },
+      {
+       "anker": "datencenter.nachweis-paket.bis",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/modules/datencenter/anker.js",
+        "src/modules/datencenter/components/DatencenterNachweisPaket.jsx"
+       ],
+       "combien": 2
+      },
+      {
+       "anker": "datencenter.nachweis-paket.vorbereiten",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/modules/datencenter/anker.js",
+        "src/modules/datencenter/components/DatencenterNachweisPaket.jsx",
+        "src/modules/datencenter/nachweisPaketVorbereiten.js"
+       ],
+       "combien": 3
+      },
+      {
+       "anker": "datencenter.nachweis-paket.stand",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/modules/datencenter/anker.js",
+        "src/modules/datencenter/components/DatencenterNachweisPaket.jsx"
+       ],
+       "combien": 2
+      }
+     ],
+     "critere_de_preuve_tient": true,
+     "note": "6 des 6 ancres propres vivent au code : le critere de preuve peut etre satisfait."
+    }
    },
    "mon_hypothese_12_10": {
     "hote": "datencenter",
@@ -1535,7 +3296,77 @@
      "teamleiter",
      "lnb",
      "verwaltung"
-    ]
+    ],
+    "ancres_relues": {
+     "quand": "2026-10-12",
+     "a_la_tete": "relu dans la source de CET arbre, pas dans le registre du 30.09",
+     "portes": [
+      {
+       "porte": 1,
+       "sicht": "datencenter",
+       "ancres": [
+        {
+         "anker": "datencenter.blick.dokumente",
+         "etat": "VIVANTE",
+         "ou": [
+          "src/modules/datencenter/anker.js",
+          "src/modules/datencenter/components/DatencenterView.jsx"
+         ],
+         "combien": 2
+        }
+       ]
+      }
+     ],
+     "ancres_du_panneau": [
+      {
+       "anker": "datencenter.blicke",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/modules/datencenter/anker.js",
+        "src/modules/datencenter/components/DatencenterView.jsx"
+       ],
+       "combien": 2
+      },
+      {
+       "anker": "datencenter.suche.volltext",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/modules/datencenter/anker.js",
+        "src/modules/datencenter/components/DatencenterView.jsx"
+       ],
+       "combien": 2
+      },
+      {
+       "anker": "datencenter.suche.stand",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/modules/datencenter/anker.js",
+        "src/modules/datencenter/components/DatencenterView.jsx"
+       ],
+       "combien": 2
+      },
+      {
+       "anker": "datencenter.suche.text-lesen",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/modules/datencenter/anker.js",
+        "src/modules/datencenter/components/DatencenterView.jsx"
+       ],
+       "combien": 2
+      },
+      {
+       "anker": "datencenter.suche.gruende",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/modules/datencenter/anker.js",
+        "src/modules/datencenter/components/DatencenterView.jsx"
+       ],
+       "combien": 2
+      }
+     ],
+     "critere_de_preuve_tient": true,
+     "note": "5 des 5 ancres propres vivent au code : le critere de preuve peut etre satisfait."
+    }
    },
    "mon_hypothese_12_10": {
     "hote": "datencenter",
@@ -1600,7 +3431,86 @@
      "teamleiter",
      "lnb",
      "verwaltung"
-    ]
+    ],
+    "ancres_relues": {
+     "quand": "2026-10-12",
+     "a_la_tete": "relu dans la source de CET arbre, pas dans le registre du 30.09",
+     "portes": [
+      {
+       "porte": 1,
+       "sicht": "datencenter",
+       "ancres": [
+        {
+         "anker": "datencenter.blick.situationen",
+         "etat": "VIVANTE",
+         "ou": [
+          "src/modules/datencenter/anker.js",
+          "src/modules/datencenter/components/DatencenterView.jsx"
+         ],
+         "combien": 2
+        }
+       ]
+      }
+     ],
+     "ancres_du_panneau": [
+      {
+       "anker": "datencenter.situationen",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/modules/datencenter/anker.js",
+        "src/modules/datencenter/components/DatencenterSituationen.jsx"
+       ],
+       "combien": 2
+      },
+      {
+       "anker": "datencenter.situationen.quellen",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/modules/datencenter/anker.js",
+        "src/modules/datencenter/components/DatencenterSituationen.jsx"
+       ],
+       "combien": 2
+      },
+      {
+       "anker": "datencenter.situationen.deckung",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/modules/datencenter/anker.js",
+        "src/modules/datencenter/components/DatencenterSituationen.jsx"
+       ],
+       "combien": 2
+      },
+      {
+       "anker": "datencenter.situationen.ohne-zeiger",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/modules/datencenter/anker.js",
+        "src/modules/datencenter/components/DatencenterSituationen.jsx"
+       ],
+       "combien": 2
+      },
+      {
+       "anker": "datencenter.vorschlag",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/modules/datencenter/anker.js",
+        "src/modules/datencenter/components/DatencenterSituationen.jsx"
+       ],
+       "combien": 2
+      },
+      {
+       "anker": "datencenter.vorschlag.bestaetigen",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/modules/datencenter/anker.js",
+        "src/modules/datencenter/components/DatencenterSituationen.jsx"
+       ],
+       "combien": 2
+      }
+     ],
+     "critere_de_preuve_tient": true,
+     "note": "6 des 6 ancres propres vivent au code : le critere de preuve peut etre satisfait."
+    }
    },
    "mon_hypothese_12_10": {
     "hote": "datencenter",
@@ -1657,7 +3567,77 @@
      "teamleiter",
      "lnb",
      "verwaltung"
-    ]
+    ],
+    "ancres_relues": {
+     "quand": "2026-10-12",
+     "a_la_tete": "relu dans la source de CET arbre, pas dans le registre du 30.09",
+     "portes": [
+      {
+       "porte": 1,
+       "sicht": "datencenter",
+       "ancres": [
+        {
+         "anker": "datencenter.blick.dossiers",
+         "etat": "VIVANTE",
+         "ou": [
+          "src/modules/datencenter/anker.js",
+          "src/modules/datencenter/components/DatencenterView.jsx"
+         ],
+         "combien": 2
+        }
+       ]
+      }
+     ],
+     "ancres_du_panneau": [
+      {
+       "anker": "datencenter.dossiers",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/modules/datencenter/anker.js",
+        "src/modules/datencenter/components/DatencenterDossiers.jsx"
+       ],
+       "combien": 2
+      },
+      {
+       "anker": "datencenter.dossiers.gruppe",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/modules/datencenter/anker.js",
+        "src/modules/datencenter/components/DatencenterDossiers.jsx"
+       ],
+       "combien": 2
+      },
+      {
+       "anker": "datencenter.dossiers.deckung",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/modules/datencenter/anker.js",
+        "src/modules/datencenter/components/DatencenterDossiers.jsx"
+       ],
+       "combien": 2
+      },
+      {
+       "anker": "datencenter.dossiers.ohne-zeiger",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/modules/datencenter/anker.js",
+        "src/modules/datencenter/components/DatencenterDossiers.jsx"
+       ],
+       "combien": 2
+      },
+      {
+       "anker": "datencenter.dossiers.system",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/modules/datencenter/anker.js",
+        "src/modules/datencenter/components/DatencenterDossiers.jsx"
+       ],
+       "combien": 2
+      }
+     ],
+     "critere_de_preuve_tient": true,
+     "note": "5 des 5 ancres propres vivent au code : le critere de preuve peut etre satisfait."
+    }
    },
    "mon_hypothese_12_10": {
     "hote": "datencenter",
@@ -1722,7 +3702,87 @@
      "teamleiter",
      "lnb",
      "verwaltung"
-    ]
+    ],
+    "ancres_relues": {
+     "quand": "2026-10-12",
+     "a_la_tete": "relu dans la source de CET arbre, pas dans le registre du 30.09",
+     "portes": [
+      {
+       "porte": 1,
+       "sicht": "datencenter",
+       "ancres": [
+        {
+         "anker": "datencenter.fiche.oeffnen",
+         "etat": "VIVANTE",
+         "ou": [
+          "src/modules/datencenter/anker.js",
+          "src/modules/datencenter/components/DatencenterView.jsx"
+         ],
+         "combien": 2
+        }
+       ]
+      }
+     ],
+     "ancres_du_panneau": [
+      {
+       "anker": "datencenter.fiche",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/modules/datencenter/anker.js",
+        "src/modules/datencenter/components/DatencenterView.jsx",
+        "src/modules/datencenter/components/DokumentFiche.jsx"
+       ],
+       "combien": 3
+      },
+      {
+       "anker": "datencenter.fiche.herkunft",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/modules/datencenter/anker.js",
+        "src/modules/datencenter/components/DokumentFiche.jsx"
+       ],
+       "combien": 2
+      },
+      {
+       "anker": "datencenter.fiche.versionen",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/modules/datencenter/anker.js",
+        "src/modules/datencenter/components/DokumentFiche.jsx"
+       ],
+       "combien": 2
+      },
+      {
+       "anker": "datencenter.fiche.zeiger",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/modules/datencenter/anker.js",
+        "src/modules/datencenter/components/DokumentFiche.jsx"
+       ],
+       "combien": 2
+      },
+      {
+       "anker": "datencenter.fiche.geschlossen",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/modules/datencenter/anker.js",
+        "src/modules/datencenter/components/DokumentFiche.jsx"
+       ],
+       "combien": 2
+      },
+      {
+       "anker": "datencenter.fiche.anforderungen",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/modules/datencenter/anker.js",
+        "src/modules/datencenter/components/DokumentFiche.jsx"
+       ],
+       "combien": 2
+      }
+     ],
+     "critere_de_preuve_tient": true,
+     "note": "6 des 6 ancres propres vivent au code : le critere de preuve peut etre satisfait."
+    }
    },
    "mon_hypothese_12_10": {
     "hote": "datencenter",
@@ -1800,7 +3860,82 @@
      "material",
      "lnb",
      "qm"
-    ]
+    ],
+    "ancres_relues": {
+     "quand": "2026-10-12",
+     "a_la_tete": "relu dans la source de CET arbre, pas dans le registre du 30.09",
+     "portes": [
+      {
+       "porte": 1,
+       "sicht": "abweichungen",
+       "ancres": [
+        {
+         "anker": "abweichungen.tor",
+         "etat": "VIVANTE",
+         "ou": [
+          "src/legacy/App.jsx"
+         ],
+         "combien": 1
+        }
+       ]
+      }
+     ],
+     "ancres_du_panneau": [
+      {
+       "anker": "nk.schirm",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/lib/tutorial/kapitel/qm.js",
+        "src/modules/audit/components/NkRegister.jsx"
+       ],
+       "combien": 2
+      },
+      {
+       "anker": "nk.kopf",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/lib/tutorial/kapitel/qm.js",
+        "src/modules/audit/components/NkRegister.jsx"
+       ],
+       "combien": 2
+      },
+      {
+       "anker": "nk.filter",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/lib/tutorial/kapitel/qm.js",
+        "src/modules/audit/components/NkRegister.jsx"
+       ],
+       "combien": 2
+      },
+      {
+       "anker": "nk.refus",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/modules/audit/components/NkRegister.jsx"
+       ],
+       "combien": 1
+      },
+      {
+       "anker": "nk.ungelesen",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/modules/audit/components/NkRegister.jsx"
+       ],
+       "combien": 1
+      },
+      {
+       "anker": "nk.leer",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/modules/audit/components/NkRegister.jsx"
+       ],
+       "combien": 1
+      }
+     ],
+     "critere_de_preuve_tient": true,
+     "note": "6 des 6 ancres propres vivent au code : le critere de preuve peut etre satisfait."
+    }
    },
    "mon_hypothese_12_10": {
     "hote": "abweichungen",
@@ -1856,7 +3991,80 @@
     "profil_conseille": "p-vt2609-m01",
     "profils_du_registre": [
      "mitarbeiter"
-    ]
+    ],
+    "ancres_relues": {
+     "quand": "2026-10-12",
+     "a_la_tete": "relu dans la source de CET arbre, pas dans le registre du 30.09",
+     "portes": [
+      {
+       "porte": 1,
+       "sicht": "ma",
+       "ancres": [
+        {
+         "anker": "sakra-mappe-unterwegs-tor",
+         "etat": "VIVANTE",
+         "ou": [
+          "src/components/SakraMappe.jsx"
+         ],
+         "combien": 1
+        }
+       ]
+      }
+     ],
+     "ancres_du_panneau": [
+      {
+       "anker": "ln-unterwegs",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/components/UnterwegsLeiste.jsx",
+        "src/lib/dokument/unterwegs-sync.js"
+       ],
+       "combien": 2
+      },
+      {
+       "anker": "ln-unterwegs-lesestand",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/components/UnterwegsLeiste.jsx"
+       ],
+       "combien": 1
+      },
+      {
+       "anker": "ln-unterwegs-gelesen-am",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/components/UnterwegsLeiste.jsx"
+       ],
+       "combien": 1
+      },
+      {
+       "anker": "ln-unterwegs-nicht-gelesen",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/components/UnterwegsLeiste.jsx"
+       ],
+       "combien": 1
+      },
+      {
+       "anker": "ln-unterwegs-laedt",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/components/UnterwegsLeiste.jsx"
+       ],
+       "combien": 1
+      },
+      {
+       "anker": "ln-unterwegs-kopie",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/components/UnterwegsLeiste.jsx"
+       ],
+       "combien": 1
+      }
+     ],
+     "critere_de_preuve_tient": true,
+     "note": "6 des 6 ancres propres vivent au code : le critere de preuve peut etre satisfait."
+    }
    },
    "mon_hypothese_12_10": {
     "hote": "auditmappe",
@@ -1912,7 +4120,80 @@
     "profil_conseille": "p-vt2609-m01",
     "profils_du_registre": [
      "mitarbeiter"
-    ]
+    ],
+    "ancres_relues": {
+     "quand": "2026-10-12",
+     "a_la_tete": "relu dans la source de CET arbre, pas dans le registre du 30.09",
+     "portes": [
+      {
+       "porte": 1,
+       "sicht": "ma",
+       "ancres": [
+        {
+         "anker": "ma-dokument-tor",
+         "etat": "VIVANTE",
+         "ou": [
+          "src/legacy/App.jsx"
+         ],
+         "combien": 1
+        }
+       ]
+      }
+     ],
+     "ancres_du_panneau": [
+      {
+       "anker": "ma-dokument",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/components/MaDokument.jsx",
+        "src/legacy/App.jsx"
+       ],
+       "combien": 2
+      },
+      {
+       "anker": "ma-dokument-zurueck",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/components/MaDokument.jsx"
+       ],
+       "combien": 1
+      },
+      {
+       "anker": "ma-dokument-ungelesen",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/components/MaDokument.jsx"
+       ],
+       "combien": 1
+      },
+      {
+       "anker": "ma-dokument-weg",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/components/MaDokument.jsx"
+       ],
+       "combien": 1
+      },
+      {
+       "anker": "ma-dokument-ohne-vorlage",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/components/MaDokument.jsx"
+       ],
+       "combien": 1
+      },
+      {
+       "anker": "ma-dokument-ohne-netz",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/components/MaDokument.jsx"
+       ],
+       "combien": 1
+      }
+     ],
+     "critere_de_preuve_tient": true,
+     "note": "6 des 6 ancres propres vivent au code : le critere de preuve peut etre satisfait."
+    }
    },
    "mon_hypothese_12_10": {
     "hote": "dokumente",
@@ -1966,7 +4247,86 @@
      "verwaltung",
      "chefin",
      "master"
-    ]
+    ],
+    "ancres_relues": {
+     "quand": "2026-10-12",
+     "a_la_tete": "relu dans la source de CET arbre, pas dans le registre du 30.09",
+     "portes": [
+      {
+       "porte": 1,
+       "sicht": "dokumente",
+       "ancres": [
+        {
+         "anker": "pflichten.wirt",
+         "etat": "VIVANTE",
+         "ou": [
+          "src/modules/pflichten/anker.js",
+          "src/modules/verwaltung/components/VerwaltungBereich.jsx"
+         ],
+         "combien": 2
+        }
+       ]
+      }
+     ],
+     "ancres_du_panneau": [
+      {
+       "anker": "pflichten.deckung",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/modules/pflichten/anker.js",
+        "src/modules/pflichten/components/PflichtenDeckung.jsx"
+       ],
+       "combien": 2
+      },
+      {
+       "anker": "pflichten.kopf",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/modules/pflichten/anker.js",
+        "src/modules/pflichten/components/PflichtenDeckung.jsx"
+       ],
+       "combien": 2
+      },
+      {
+       "anker": "pflichten.liste",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/modules/pflichten/anker.js",
+        "src/modules/pflichten/components/PflichtenDeckung.jsx"
+       ],
+       "combien": 2
+      },
+      {
+       "anker": "pflichten.grenzen",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/modules/pflichten/anker.js",
+        "src/modules/pflichten/components/PflichtenDeckung.jsx"
+       ],
+       "combien": 2
+      },
+      {
+       "anker": "pflichten.offen",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/modules/pflichten/anker.js",
+        "src/modules/pflichten/components/PflichtenDeckung.jsx"
+       ],
+       "combien": 2
+      },
+      {
+       "anker": "pflichten.nicht-gemessen",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/modules/pflichten/anker.js",
+        "src/modules/pflichten/components/PflichtenDeckung.jsx"
+       ],
+       "combien": 2
+      }
+     ],
+     "critere_de_preuve_tient": true,
+     "note": "6 des 6 ancres propres vivent au code : le critere de preuve peut etre satisfait."
+    }
    },
    "mon_hypothese_12_10": {
     "hote": "dokumente",
@@ -2053,7 +4413,87 @@
      "teamleiter",
      "chefin",
      "master"
-    ]
+    ],
+    "ancres_relues": {
+     "quand": "2026-10-12",
+     "a_la_tete": "relu dans la source de CET arbre, pas dans le registre du 30.09",
+     "portes": [
+      {
+       "porte": 1,
+       "sicht": "ln",
+       "ancres": [
+        {
+         "anker": "erfahrung.wirt",
+         "etat": "VIVANTE",
+         "ou": [
+          "src/modules/erfahrung/anker.js",
+          "src/modules/ln/components/LnwTab.jsx",
+          "src/modules/material/components/MaterialVorschlaege.jsx"
+         ],
+         "combien": 5
+        }
+       ]
+      }
+     ],
+     "ancres_du_panneau": [
+      {
+       "anker": "erfahrung.karte",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/modules/erfahrung/anker.js",
+        "src/modules/erfahrung/components/ErfahrungAbschnitt.jsx"
+       ],
+       "combien": 2
+      },
+      {
+       "anker": "erfahrung.ungelesen",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/modules/erfahrung/anker.js",
+        "src/modules/erfahrung/components/ErfahrungAbschnitt.jsx"
+       ],
+       "combien": 2
+      },
+      {
+       "anker": "erfahrung.statistik",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/modules/erfahrung/anker.js",
+        "src/modules/erfahrung/components/ErfahrungAbschnitt.jsx"
+       ],
+       "combien": 2
+      },
+      {
+       "anker": "erfahrung.statistik-aussage",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/modules/erfahrung/anker.js",
+        "src/modules/erfahrung/components/ErfahrungAbschnitt.jsx"
+       ],
+       "combien": 2
+      },
+      {
+       "anker": "erfahrung.statistik-keine-aussage",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/modules/erfahrung/anker.js",
+        "src/modules/erfahrung/components/ErfahrungAbschnitt.jsx"
+       ],
+       "combien": 2
+      },
+      {
+       "anker": "erfahrung.statistik-definition",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/modules/erfahrung/anker.js",
+        "src/modules/erfahrung/components/ErfahrungAbschnitt.jsx"
+       ],
+       "combien": 2
+      }
+     ],
+     "critere_de_preuve_tient": true,
+     "note": "6 des 6 ancres propres vivent au code : le critere de preuve peut etre satisfait."
+    }
    },
    "mon_hypothese_12_10": {
     "hote": "stamm",
@@ -2107,7 +4547,79 @@
      "qm",
      "chefin",
      "master"
-    ]
+    ],
+    "ancres_relues": {
+     "quand": "2026-10-12",
+     "a_la_tete": "relu dans la source de CET arbre, pas dans le registre du 30.09",
+     "portes": [
+      {
+       "porte": 1,
+       "sicht": "qmcockpit",
+       "ancres": [
+        {
+         "anker": "qmcockpit.tor",
+         "etat": "VIVANTE",
+         "ou": [
+          "src/legacy/App.jsx"
+         ],
+         "combien": 1
+        }
+       ]
+      }
+     ],
+     "ancres_du_panneau": [
+      {
+       "anker": "qm.schirm",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/modules/audit/components/QmUebersicht.jsx"
+       ],
+       "combien": 1
+      },
+      {
+       "anker": "qm.kopf",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/modules/audit/components/QmUebersicht.jsx"
+       ],
+       "combien": 1
+      },
+      {
+       "anker": "qm.summe",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/modules/audit/components/QmUebersicht.jsx"
+       ],
+       "combien": 1
+      },
+      {
+       "anker": "qm.summe.offen",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/modules/audit/components/QmUebersicht.jsx"
+       ],
+       "combien": 1
+      },
+      {
+       "anker": "qm.summe.stumm",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/modules/audit/components/QmUebersicht.jsx"
+       ],
+       "combien": 1
+      },
+      {
+       "anker": "qm.ungelesen",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/modules/audit/components/QmUebersicht.jsx"
+       ],
+       "combien": 1
+      }
+     ],
+     "critere_de_preuve_tient": true,
+     "note": "6 des 6 ancres propres vivent au code : le critere de preuve peut etre satisfait."
+    }
    },
    "mon_hypothese_12_10": {
     "hote": "qmcockpit",
@@ -2161,7 +4673,79 @@
      "qm",
      "chefin",
      "master"
-    ]
+    ],
+    "ancres_relues": {
+     "quand": "2026-10-12",
+     "a_la_tete": "relu dans la source de CET arbre, pas dans le registre du 30.09",
+     "portes": [
+      {
+       "porte": 1,
+       "sicht": "auditmappe",
+       "ancres": [
+        {
+         "anker": "auditmappe.tor",
+         "etat": "VIVANTE",
+         "ou": [
+          "src/legacy/App.jsx"
+         ],
+         "combien": 1
+        }
+       ]
+      }
+     ],
+     "ancres_du_panneau": [
+      {
+       "anker": "auditmappe.schirm",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/modules/audit/components/AuditMappe.jsx"
+       ],
+       "combien": 1
+      },
+      {
+       "anker": "auditmappe.ungelesen",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/modules/audit/components/AuditMappe.jsx"
+       ],
+       "combien": 1
+      },
+      {
+       "anker": "auditmappe.laedt",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/modules/audit/components/AuditMappe.jsx"
+       ],
+       "combien": 1
+      },
+      {
+       "anker": "auditmappe.kopf",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/modules/audit/components/AuditMappe.jsx"
+       ],
+       "combien": 1
+      },
+      {
+       "anker": "auditmappe.wahl",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/modules/audit/components/AuditMappe.jsx"
+       ],
+       "combien": 1
+      },
+      {
+       "anker": "auditmappe.version",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/modules/audit/components/AuditMappe.jsx"
+       ],
+       "combien": 1
+      }
+     ],
+     "critere_de_preuve_tient": true,
+     "note": "6 des 6 ancres propres vivent au code : le critere de preuve peut etre satisfait."
+    }
    },
    "mon_hypothese_12_10": {
     "hote": "auditmappe",
@@ -2217,7 +4801,79 @@
     "profil_conseille": "p-vt2609-m01",
     "profils_du_registre": [
      "mitarbeiter"
-    ]
+    ],
+    "ancres_relues": {
+     "quand": "2026-10-12",
+     "a_la_tete": "relu dans la source de CET arbre, pas dans le registre du 30.09",
+     "portes": [
+      {
+       "porte": 1,
+       "sicht": "heute",
+       "ancres": [
+        {
+         "anker": "heute.abweichung.tor",
+         "etat": "VIVANTE",
+         "ou": [
+          "src/legacy/App.jsx"
+         ],
+         "combien": 1
+        }
+       ]
+      }
+     ],
+     "ancres_du_panneau": [
+      {
+       "anker": "ma.abweichung",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/modules/audit/components/MaAbweichungMelden.jsx"
+       ],
+       "combien": 1
+      },
+      {
+       "anker": "ma.abweichung.zahl",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/modules/audit/components/MaAbweichungMelden.jsx"
+       ],
+       "combien": 1
+      },
+      {
+       "anker": "ma.abweichung.oeffnen",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/modules/audit/components/MaAbweichungMelden.jsx"
+       ],
+       "combien": 1
+      },
+      {
+       "anker": "ma.abweichung.panel",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/modules/audit/components/MaAbweichungMelden.jsx"
+       ],
+       "combien": 1
+      },
+      {
+       "anker": "ma.abweichung.was",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/modules/audit/components/MaAbweichungMelden.jsx"
+       ],
+       "combien": 1
+      },
+      {
+       "anker": "ma.abweichung.wo",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/modules/audit/components/MaAbweichungMelden.jsx"
+       ],
+       "combien": 1
+      }
+     ],
+     "critere_de_preuve_tient": true,
+     "note": "6 des 6 ancres propres vivent au code : le critere de preuve peut etre satisfait."
+    }
    },
    "mon_hypothese_12_10": {
     "hote": "ma/plan",
@@ -2282,7 +4938,83 @@
      "chefin",
      "teamleiter",
      "qm"
-    ]
+    ],
+    "ancres_relues": {
+     "quand": "2026-10-12",
+     "a_la_tete": "relu dans la source de CET arbre, pas dans le registre du 30.09",
+     "portes": [
+      {
+       "porte": 1,
+       "sicht": "lage",
+       "ancres": [
+        {
+         "anker": "bilanz.tor",
+         "etat": "VIVANTE",
+         "ou": [
+          "src/lib/smart/katalog.js",
+          "src/modules/smart/anker.js",
+          "src/modules/smart/components/BilanzWoche.jsx"
+         ],
+         "combien": 3
+        }
+       ]
+      }
+     ],
+     "ancres_du_panneau": [
+      {
+       "anker": "bilanz",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/i18n.auto.js",
+        "src/i18n.js",
+        "src/legacy/App.jsx"
+       ],
+       "combien": 62
+      },
+      {
+       "anker": "bilanz-ungelesen",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/modules/smart/components/BilanzSchirm.jsx"
+       ],
+       "combien": 1
+      },
+      {
+       "anker": "bilanz-liste",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/modules/smart/components/BilanzSchirm.jsx"
+       ],
+       "combien": 1
+      },
+      {
+       "anker": "bilanz-zahl",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/modules/smart/components/BilanzSchirm.jsx"
+       ],
+       "combien": 1
+      },
+      {
+       "anker": "bilanz-eintrag",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/modules/smart/components/BilanzSchirm.jsx"
+       ],
+       "combien": 1
+      },
+      {
+       "anker": "bilanz-stumm",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/modules/smart/components/BilanzSchirm.jsx"
+       ],
+       "combien": 1
+      }
+     ],
+     "critere_de_preuve_tient": true,
+     "note": "6 des 6 ancres propres vivent au code : le critere de preuve peut etre satisfait."
+    }
    },
    "mon_hypothese_12_10": {
     "hote": "bilanz",
@@ -2360,7 +5092,87 @@
      "material",
      "lnb",
      "qm"
-    ]
+    ],
+    "ancres_relues": {
+     "quand": "2026-10-12",
+     "a_la_tete": "relu dans la source de CET arbre, pas dans le registre du 30.09",
+     "portes": [
+      {
+       "porte": 1,
+       "sicht": "plan",
+       "ancres": [
+        {
+         "anker": "josan-tiroir.tor",
+         "etat": "VIVANTE",
+         "ou": [
+          "src/legacy/App.jsx",
+          "src/modules/smart/anker.js"
+         ],
+         "combien": 2
+        }
+       ]
+      }
+     ],
+     "ancres_du_panneau": [
+      {
+       "anker": "josan-tiroir",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/legacy/App.jsx",
+        "src/modules/smart/anker.js",
+        "src/modules/smart/components/JosanTiroir.jsx"
+       ],
+       "combien": 3
+      },
+      {
+       "anker": "josan-tiroir-zu",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/modules/smart/anker.js",
+        "src/modules/smart/components/JosanTiroir.jsx"
+       ],
+       "combien": 2
+      },
+      {
+       "anker": "josan-tiroir-kontext",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/modules/smart/anker.js",
+        "src/modules/smart/components/JosanTiroir.jsx"
+       ],
+       "combien": 2
+      },
+      {
+       "anker": "josan-tiroir-saetze",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/modules/smart/anker.js",
+        "src/modules/smart/components/JosanTiroir.jsx"
+       ],
+       "combien": 2
+      },
+      {
+       "anker": "josan-tiroir-ungelesen",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/modules/smart/anker.js",
+        "src/modules/smart/components/JosanTiroir.jsx"
+       ],
+       "combien": 2
+      },
+      {
+       "anker": "josan-tiroir-still",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/modules/smart/anker.js",
+        "src/modules/smart/components/JosanTiroir.jsx"
+       ],
+       "combien": 2
+      }
+     ],
+     "critere_de_preuve_tient": true,
+     "note": "6 des 6 ancres propres vivent au code : le critere de preuve peut etre satisfait."
+    }
    },
    "mon_hypothese_12_10": {
     "hote": "plan",
@@ -2438,7 +5250,85 @@
      "material",
      "lnb",
      "qm"
-    ]
+    ],
+    "ancres_relues": {
+     "quand": "2026-10-12",
+     "a_la_tete": "relu dans la source de CET arbre, pas dans le registre du 30.09",
+     "portes": [
+      {
+       "porte": 1,
+       "sicht": "assistent",
+       "ancres": [
+        {
+         "anker": "assistent.reiter",
+         "etat": "VIVANTE",
+         "ou": [
+          "src/modules/assistent/components/AssistentFrage.jsx"
+         ],
+         "combien": 1
+        }
+       ]
+      }
+     ],
+     "ancres_du_panneau": [
+      {
+       "anker": "assistent.heute",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/modules/assistent/anker.js",
+        "src/modules/assistent/components/HeuteReiter.jsx"
+       ],
+       "combien": 2
+      },
+      {
+       "anker": "assistent.heute.morgen",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/modules/assistent/anker.js",
+        "src/modules/assistent/components/HeuteReiter.jsx"
+       ],
+       "combien": 2
+      },
+      {
+       "anker": "assistent.heute.abend",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/modules/assistent/anker.js",
+        "src/modules/assistent/components/HeuteReiter.jsx"
+       ],
+       "combien": 2
+      },
+      {
+       "anker": "assistent.heute.dauer",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/modules/assistent/anker.js",
+        "src/modules/assistent/components/HeuteReiter.jsx"
+       ],
+       "combien": 2
+      },
+      {
+       "anker": "assistent.dauer",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/modules/assistent/anker.js",
+        "src/modules/assistent/components/HeuteReiter.jsx"
+       ],
+       "combien": 2
+      },
+      {
+       "anker": "assistent.dauer.leer",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/modules/assistent/anker.js",
+        "src/modules/assistent/components/HeuteReiter.jsx"
+       ],
+       "combien": 2
+      }
+     ],
+     "critere_de_preuve_tient": true,
+     "note": "6 des 6 ancres propres vivent au code : le critere de preuve peut etre satisfait."
+    }
    },
    "mon_hypothese_12_10": {
     "hote": "assistent",
@@ -2516,7 +5406,85 @@
      "material",
      "lnb",
      "qm"
-    ]
+    ],
+    "ancres_relues": {
+     "quand": "2026-10-12",
+     "a_la_tete": "relu dans la source de CET arbre, pas dans le registre du 30.09",
+     "portes": [
+      {
+       "porte": 1,
+       "sicht": "assistent",
+       "ancres": [
+        {
+         "anker": "assistent.faden",
+         "etat": "VIVANTE",
+         "ou": [
+          "src/modules/assistent/components/AssistentFrage.jsx"
+         ],
+         "combien": 1
+        }
+       ]
+      }
+     ],
+     "ancres_du_panneau": [
+      {
+       "anker": "assistent.befehl",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/modules/assistent/anker.js",
+        "src/modules/assistent/components/AuftragKarte.jsx"
+       ],
+       "combien": 2
+      },
+      {
+       "anker": "assistent.befehl.fehlt",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/modules/assistent/anker.js",
+        "src/modules/assistent/components/AuftragKarte.jsx"
+       ],
+       "combien": 2
+      },
+      {
+       "anker": "assistent.befehl.vorschau",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/modules/assistent/anker.js",
+        "src/modules/assistent/components/AuftragKarte.jsx"
+       ],
+       "combien": 2
+      },
+      {
+       "anker": "assistent.befehl.ja",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/modules/assistent/anker.js",
+        "src/modules/assistent/components/AuftragKarte.jsx"
+       ],
+       "combien": 2
+      },
+      {
+       "anker": "assistent.befehl.nein",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/modules/assistent/anker.js",
+        "src/modules/assistent/components/AuftragKarte.jsx"
+       ],
+       "combien": 2
+      },
+      {
+       "anker": "assistent.befehl.verworfen",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/modules/assistent/anker.js",
+        "src/modules/assistent/components/AuftragKarte.jsx"
+       ],
+       "combien": 2
+      }
+     ],
+     "critere_de_preuve_tient": true,
+     "note": "6 des 6 ancres propres vivent au code : le critere de preuve peut etre satisfait."
+    }
    },
    "mon_hypothese_12_10": {
     "hote": "assistent",
@@ -2610,7 +5578,100 @@
      "lnb",
      "qm"
     ],
-    "note_portail": "une de ses portes est au portail du salarie : si la premiere echoue sous einsatzleiter, refaire cette porte-la sous p-vt2609-m01."
+    "note_portail": "une de ses portes est au portail du salarie : si la premiere echoue sous einsatzleiter, refaire cette porte-la sous p-vt2609-m01.",
+    "ancres_relues": {
+     "quand": "2026-10-12",
+     "a_la_tete": "relu dans la source de CET arbre, pas dans le registre du 30.09",
+     "portes": [
+      {
+       "porte": 1,
+       "sicht": "plan",
+       "ancres": [
+        {
+         "anker": "wochenplan.raster",
+         "etat": "VIVANTE",
+         "ou": [
+          "src/legacy/App.jsx",
+          "src/lib/tutorial/kapitel/einsatzleiter.js"
+         ],
+         "combien": 2
+        }
+       ]
+      },
+      {
+       "porte": 2,
+       "sicht": "lage",
+       "ancres": [
+        {
+         "anker": "schale-schirm-titel",
+         "etat": "VIVANTE",
+         "ou": [
+          "src/legacy/App.jsx"
+         ],
+         "combien": 1
+        }
+       ]
+      },
+      {
+       "porte": 3,
+       "sicht": "ma",
+       "ancres": [
+        {
+         "anker": "ma-tabbar",
+         "etat": "VIVANTE",
+         "ou": [
+          "src/legacy/App.jsx"
+         ],
+         "combien": 1
+        }
+       ]
+      }
+     ],
+     "ancres_du_panneau": [
+      {
+       "anker": "dispo.falten",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/modules/einsatzsteuerung/components/DispoFalten.jsx"
+       ],
+       "combien": 1
+      },
+      {
+       "anker": "dispo.falte",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/modules/einsatzsteuerung/components/DispoFalten.jsx"
+       ],
+       "combien": 1
+      },
+      {
+       "anker": "dispo.falte.kopf",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/modules/einsatzsteuerung/components/DispoFalten.jsx"
+       ],
+       "combien": 1
+      },
+      {
+       "anker": "dispo.falte.zahl",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/modules/einsatzsteuerung/components/DispoFalten.jsx"
+       ],
+       "combien": 1
+      },
+      {
+       "anker": "dispo.falte.koerper",
+       "etat": "VIVANTE",
+       "ou": [
+        "src/modules/einsatzsteuerung/components/DispoFalten.jsx"
+       ],
+       "combien": 1
+      }
+     ],
+     "critere_de_preuve_tient": true,
+     "note": "5 des 5 ancres propres vivent au code : le critere de preuve peut etre satisfait."
+    }
    },
    "INATTEIGNABLE": {
     "motif": "CE N EST PAS UN ECRAN. « telefon-hochformat-474 » est une CONTRAINTE DE LARGEUR (le telephone en portrait, 474 px) : l inventaire la range en schirm-p5 mais elle ne designe aucun panneau, donc aucun geste ne l ouvre. Ses 70 lecteurs du Drehbuch attendent une vue ordinaire mesuree a cette largeur.",
