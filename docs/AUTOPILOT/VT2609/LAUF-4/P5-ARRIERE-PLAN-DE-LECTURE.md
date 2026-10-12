@@ -196,16 +196,34 @@ Pour un paquet sur le DISQUE : `datier-le-paquet.mjs --paquet <dist>
 [--reference <arbre>]`, qui importe `marqueursCalcules` du premier pour qu'il
 n'y ait pas deux implémentations du même calcul.
 
-DEUX TROUS CONNUS DE CET OUTIL AU 13.10, routés chez son propriétaire et non
-corrigés ici. Il PLANTE sur un Vite de développement : un `index.html` de dev
-ne nomme aucun `assets/*.js`, donc `entree` vaut null et `lire(null)` lève un
-TypeError, ligne 131, `chemin.startsWith("http")` sans garde ; c'est une sortie
-1 par plantage et non par refus. Et son `--selbsttest` rend un VERT À VIDE hors
-de la machine de Wilfrid : ses deux cas pointent des chemins absolus, lignes 40
-et 253, la boucle saute un cas absent par `continue` sans incrémenter les
-fautes, ligne 275, et le bilan imprime « Les 0 cas tiennent » avec sortie 0,
-ligne 288. Tant que ces deux là ne sont pas réparés, une fenêtre cloud qui
-s'appuie sur cette garde a un faux vert.
+CE QUI MARCHE, éprouvé sur les deux sols avec un dist construit exprès, rapport
+`RAPPORTS/P3-GARDE-DE-PROVENANCE.md` : la barre ② tient, une entrée concordante
+donne `identite_ok: true` et une entrée inventée donne « ENTREE DISCORDANTE, ce
+n'est pas le paquet annoncé » avec sortie 1 ; et la barre ③ tient sur un dist,
+la fouille transitive couvrant le piège du littéral hors de l'entrée, 187
+morceaux lus et graphe parcouru jusqu'au bout.
+
+DEUX TROUS OUVERTS AU 13.10, routés chez le propriétaire de l'outil et non
+corrigés ici. Deux premiers défauts, le plantage sur un Vite de développement et
+le vert à vide de l'autocontrôle, ont été levés ; ceux qui restent sont pires
+parce qu'ils rendent un verdict au lieu de se taire. ① UN FAUX ZÉRO sur un Vite
+de développement : zéro morceau lu, 0 Ko, 0 marqueur, et pourtant
+`zero_fiable: true` avec la fouille annoncée allée au bout, donc le verdict
+affirme qu'une mesure faite là ne prouve rien de cet arbre, alors que c'est le
+même arbre frais dont le dist passe à 4 marqueurs sur 4. Un sol qui n'est pas
+celui du test et un arbre périmé ne doivent pas rendre le même verdict. ② UN
+FAUX ROUGE sur la barre HAUTE, celle que nous avons désignée comme la seule à
+prouver quelque chose dans le cloud :
+`const ok = calc.utilisable && vus.length > 0 && identite.ok !== false;`. Sans
+arbre de référence, `calc.utilisable` est faux, donc la garde refuse MÊME quand
+`identite_ok` vaut `true`, preuve d'identité à l'appui. Employée telle quelle
+dans un script, elle bloque toute mesure cloud sur un paquet correctement
+identifié. Tant que ces deux là ne sont pas réparés, ne pas prendre la sortie de
+l'outil pour un verdict sur un Vite de développement, et lire `identite_ok`
+plutôt que `ok` quand on n'a pas d'arbre de référence.
+
+Ces quatre défauts ont tous été trouvés par une fenêtre qui a ÉPROUVÉ l'outil
+au lieu de l'appliquer, et aucun ne se voyait à la lecture.
 
 ## C. Ce qu'on ne clique pas, et pourquoi la liste de verbes ne suffit pas
 
@@ -243,14 +261,19 @@ motif, toutes dans la coquille et au même code à la virgule :
 donc les cliquer referme le panneau qu'on voulait ouvrir et on conclut « rien
 ne s'est ouvert ».
 
-EXCEPTION À LA RÈGLE DE FERMETURE. Pour la fiche du Datencenter, le fond
-`modal-bg` intercepte tous les clics et le menu devient inatteignable : on
+LA RÈGLE DE FERMETURE, ET SA FORME APPLICABLE. Pour la fiche du Datencenter, le
+fond `modal-bg` intercepte tous les clics et le menu devient inatteignable : on
 referme par son « × », `setAnsicht(null)`, `DatencenterView.jsx:740`, un pur
-fermer qui n'écrit rien, et jamais par le fond, parce que sur certains modals
-le fond ferme et sur d'autres non. Mais AUCUNE des six ci dessus ne porte de
-croix `.m-x` ni d'Échap : pour elles le clic sur le fond est la SEULE porte
-neutre, et l'ancre à constater est aussi la poignée de sortie. Vérifier que le
-voile est parti, ne pas le supposer.
+fermer qui n'écrit rien, et jamais par le fond, parce que sur certains modals le
+fond ferme et sur d'autres non. Vérifier que le voile est parti, ne pas le
+supposer.
+
+Pour les SIX ci dessus, cette règle est inapplicable et il ne faut pas lui en
+substituer une autre : elles n'ont ni croix `.m-x` ni Échap, et un « × » qu'on
+n'a pas ne se remplace pas par un fond qu'on a interdit. Donc on ne cherche pas
+à les refermer DU TOUT. Leur présence vaut constat, et on quitte l'écran par le
+menu. « Jamais par le fond, toujours par le × » reste le défaut aveugle pour
+tous les autres panneaux.
 
 ## E. Ouvrir un écran n'est pas un geste neutre
 
@@ -264,6 +287,17 @@ famille est en cours ; jusqu'à son retour, tenir pour acquis qu'ouvrir un écra
 peut écrire.
 
 ## F. Hygiène de mesure
+
+**LES TROIS VERDICTS D'UNE ANCRE, et le troisième est celui qu'on oublie.**
+ABSENTE : hors du DOM alors que la source la veut, et c'est un défaut.
+COUVERTE : dans le DOM, mais les clics interceptés par un voile. PAS ENCORE
+NÉE : la condition de montage n'est pas remplie, et ce n'est PAS un défaut,
+c'est la moitié utile de la preuve, parce qu'elle montre que l'ancre naît du
+GESTE au lieu de dormir dans la page. Le mécanisme qui permet de ne pas
+confondre voile et absence mérite d'être dit : une lecture compte la PRÉSENCE
+dans le DOM et non la visibilité, donc un voile ne fait jamais lire « absente »
+une ancre présente, il n'empêche que les clics. Une séance meurt sur un clic
+bloqué, pas sur un compte nul.
 
 Toute séance d'écran repart d'un ARBRE À JOUR, et sa note nomme le hash de
 l'arbre JOUÉ en plus du socle de référence. Le marqueur dit « arbre à jour »,
