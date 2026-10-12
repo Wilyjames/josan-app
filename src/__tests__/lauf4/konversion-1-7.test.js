@@ -99,7 +99,11 @@ describe("LAUF 4 · K5 · conversion des jours 1 à 7 (Wortlaut 540)", () => {
     const anker = [];
     for (const g of GESTEN) {
       const k = g.akteur.konto;
-      const ok = g.akteur.profil === "mitarbeiter" ? /^p-vt2609-m(0[1-9]|1[0-5])$/.test(k) : k === `p-rolle-${g.akteur.profil}`;
+      // 12.10 au soir : le registre des comptes ne connait pas de role gf, la
+      // Geschaeftsfuehrung s y nomme chefin (rollen-konten.mjs) — le profil gf
+      // joue donc sous p-rolle-chefin (requisition de coordination, 68 occurrences).
+      const soll = g.akteur.profil === "gf" ? "p-rolle-chefin" : `p-rolle-${g.akteur.profil}`;
+      const ok = g.akteur.profil === "mitarbeiter" ? /^p-vt2609-m(0[1-9]|1[0-5])$/.test(k) : k === soll;
       if (!ok) konto.push(`${g.id} : ${k}`);
       for (const l of g.lesen || []) {
         if (!PROFILE.includes(l.profil)) konto.push(`${g.id} : lecteur ${l.profil}`);
