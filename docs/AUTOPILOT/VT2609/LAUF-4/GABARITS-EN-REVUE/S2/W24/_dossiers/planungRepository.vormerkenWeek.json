@@ -1,0 +1,79 @@
+{
+ "tor": "planungRepository.vormerkenWeek",
+ "herkunft": "src/diagnose/gate-sweep.json#planungRepository.vormerkenWeek (src/data/repositories/planung.js:1008)",
+ "gestenSansRecette": 5,
+ "eingabeKeysFrequence": {
+  "tag": 5,
+  "week": 5
+ },
+ "schirmHints": [
+  "einsatzleiter: Wochenplan › fermeture ou rechargement de la page (dernier souffle de la sauvegarde)",
+  "master: verlauf",
+  "einsatzleiter: glocke",
+  "statistiker: Wochenplan › fermeture ou rechargement de la page (dernier souffle de la sauvegarde)"
+ ],
+ "exemplePassage": {
+  "id": "2026-11-26|einsatzleiter|passage|planungRepository.vormerkenWeek#kontrolle",
+  "akteur": {
+   "profil": "einsatzleiter",
+   "konto": "p-rolle-einsatzleiter"
+  },
+  "eingabe": {
+   "tag": "23.11-29.11.26",
+   "week": "la semaine 23.11-29.11.26 telle que l'écran la tient, avec la saisie tapée dans la dernière seconde"
+  },
+  "erwartet": {
+   "ergebnis": "ok"
+  },
+  "text": "Marek Wolf : le dépôt du dernier souffle : la semaine tapée dans la dernière seconde est déposée en synchrone dans la file hors ligne (clé plan:week:<tag>, forme pliée) avant que la page ne parte ; `week` est la semaine dépliée que l'écran tient, non reproduite ici (planungRepository.vormerkenWeek), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-26|einsatzleiter|passage|planungRepository.vormerkenWeek#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "tag",
+    "week"
+   ]
+  },
+  {
+   "id": "2026-11-26|statistiker|falscher-akteur|planungRepository.vormerkenWeek#kontrolle",
+   "profil": "statistiker",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "tag",
+    "week"
+   ]
+  },
+  {
+   "id": "2026-11-26|einsatzleiter|ohne-r2|planungRepository.vormerkenWeek#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "tag",
+    "week"
+   ]
+  },
+  {
+   "id": "2026-11-28|einsatzleiter|recht-entzogen|planungRepository.vormerkenWeek#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "tag",
+    "week"
+   ]
+  },
+  {
+   "id": "2026-12-04|einsatzleiter|ohne-m2|planungRepository.vormerkenWeek#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "tag",
+    "week"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [],
+ "registre": []
+}
