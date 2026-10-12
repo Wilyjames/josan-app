@@ -72,20 +72,8 @@ describe("① la copie de la KW 42 : chaque grappe donne un Leistungsnachweis, r
       expect(ab.uebersprungen.filter((u) => /^(kunde_nicht_geregelt|keine_sakra|checkliste_anr_0)$/.test(u))).toEqual([]);
       expect(ab.ln.length).toBeGreaterThan(0);
       expect(ab.checklisten.length).toBeGreaterThan(0);
-      // chaque LN porte les sids de ses Schichten, SAUF quand aucune ne peut
-      // encore y entrer : une grappe d'une seule Ausfallschicht dont le Kunde
-      // n'a pas de règle contractuelle (demoData, InfraGo) reste à bon droit
-      // sans sids, et le document le DIT (zuErgaenzen, Pflicht) au lieu de
-      // feindre une ligne qui n'existe pas (LAUF 4, K0, suite du 12.10.2026 :
-      // diagnostic sur planAbleiten seul, hors suite, confirme que la cause
-      // est la règle manquante, pas une fuite de sid dans planFolger.js).
-      for (const v of ab.ln) {
-        const aSids = Array.isArray(v.entwurf.sids) && v.entwurf.sids.length > 0;
-        if (!aSids) {
-          const z = v.entwurf.zuErgaenzen || [];
-          expect(z.some((x) => x && x.pflicht), "sids vide sans aucune Pflichtangabe qui l'explique").toBe(true);
-        }
-      }
+      // chaque LN porte les sids de ses Schichten : c'est par eux que l'écran le retrouve
+      for (const v of ab.ln) expect(Array.isArray(v.entwurf.sids) && v.entwurf.sids.length > 0).toBe(true);
     }
   });
   it("une précondition manquante s'écrit DANS le document (Pflichtangabe ouverte), elle ne le refuse pas", () => {
