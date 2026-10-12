@@ -185,7 +185,7 @@ describe("LAUF 4 · K9 · les pas d'un geste", () => {
     expect(barcodeQuelle()).toContain("jsQR");
   });
 
-  it("⑩ l'adresse d'un écran vient de l'app elle-même ; l'ancre se cherche sous ses trois écritures", () => {
+  it("⑩ l'adresse d'un écran vient de l'app elle-même ; l'ancre se cherche sous ses quatre écritures", () => {
     // le lundi de la semaine d'un jour (la fenêtre commence un jeudi)
     expect(montagVon("2026-11-26").toDateString()).toBe(new Date(2026, 10, 23).toDateString());
     expect(montagVon("2026-11-23").toDateString()).toBe(new Date(2026, 10, 23).toDateString());
@@ -220,8 +220,9 @@ describe("LAUF 4 · K9 · les pas d'un geste", () => {
     // ce que l'app ne sait pas adresser jette, et le message dit pourquoi
     expect(() => schirmAdresse("Plan Entier", "2026-11-26")).toThrow(/n'est ni un id de vue, ni un titre de vue/);
     expect(() => schirmAdresse("", "2026-11-26")).toThrow(/non nommé/);
-    // l'ancre : data-anker, data-testid, id ; et la résolution du LAUF 3 quand elle en a une
-    expect(ankerSelektor("bestaetigung.ja", {})).toBe('[data-anker="bestaetigung.ja"],[data-testid="bestaetigung.ja"],#bestaetigung\\.ja');
+    // l'ancre : data-anker, data-testid, id, data-geste (épreuve ⑯) ; et la résolution du LAUF 3 quand elle en a une
+    expect(ankerSelektor("bestaetigung.ja", {}))
+      .toBe('[data-anker="bestaetigung.ja"],[data-testid="bestaetigung.ja"],#bestaetigung\\.ja,[data-geste="bestaetigung.ja"]');
     expect(ankerSelektor("nav-lupe", { "nav-lupe": ["schale-suche", "nav.favorit"] })).toMatch(/schale-suche.*nav\.favorit/);
     expect(ankerSelektor(".wp .jw-knopf", {})).toBe(".wp .jw-knopf");
     expect(() => ankerSelektor("", {})).toThrow(/ancre vide/);
@@ -348,5 +349,29 @@ describe("LAUF 4 · K9 · les pas d'un geste", () => {
     expect(probeDatei("notiz.txt").mimeType).toBe("text/plain");
     expect(probeDatei("x", "image/png").mimeType).toBe("image/png");           // le type nommé gagne
     for (const n of ["a.pdf", "b.png", "c.txt"]) expect(probeDatei(n).buffer.length).toBeGreaterThan(0);
+  });
+
+  it("⑯ `data-geste` est la QUATRIÈME écriture d'une ancre : l'app la pose, l'exécuteur la lit", () => {
+    // Découverte du lot K16V, décision de la coordination du 13.10 : des
+    // boutons réels portent `data-geste` (le bouton générique `dossier.geste`
+    // de DossierSchirm.jsx s'y désambigue, FgVorschlaege.jsx en pose aussi).
+    // Ne reconnaître que `data-anker`, `data-testid` et `id` fabriquait des
+    // « sans ancre » FAUX sur des ancres que l'APP pose elle-même.
+    const s = ankerSelektor("dossier.geste", {});
+    expect(s).toContain('[data-anker="dossier.geste"]');
+    expect(s).toContain('[data-testid="dossier.geste"]');
+    expect(s).toContain('[data-geste="dossier.geste"]');
+    expect(s).toContain("#dossier\\.geste");
+    expect(ankerSelektor("wieder-aktivieren", {})).toContain('[data-geste="wieder-aktivieren"]');
+    // un sélecteur DÉJÀ ÉCRIT n'est pas une ancre : on ne lui colle rien
+    expect(ankerSelektor(".btn-prim", {})).toBe(".btn-prim");
+    expect(ankerSelektor('[data-geste="x"]', {})).toBe('[data-geste="x"]');
+    // la résolution du LAUF 3 donne plusieurs ancres : chacune a ses quatre écritures
+    const r = ankerSelektor("nav-lupe", { "nav-lupe": ["schale-suche", "nav.favorit"] });
+    expect(r).toContain('[data-geste="schale-suche"]');
+    expect(r).toContain('[data-geste="nav.favorit"]');
+    // et l'interpolation reste la façon de viser UNE ligne précise
+    expect(wertAufloesen('[data-anker="dossier.geste"][data-geste="${eingabe.geste}"]', { geste: "wieder" }))
+      .toBe('[data-anker="dossier.geste"][data-geste="wieder"]');
   });
 });
