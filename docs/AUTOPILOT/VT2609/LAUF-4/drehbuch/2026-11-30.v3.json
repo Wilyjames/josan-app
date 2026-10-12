@@ -4161,7 +4161,7 @@
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-30/einsatzleiter/13",
    "tor": "kraftstoffRepository.einreichen",
-   "torOrt": "src/modules/kraftstoff/repository.js:2325",
+   "torOrt": "src/modules/kraftstoff/repository.js:2349",
    "aufruf": "src/modules/kraftstoff/hooks.js:58",
    "eingabe": {
     "maId": "m05",
@@ -4235,7 +4235,7 @@
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-30/einsatzleiter/14",
    "tor": "kraftstoffRepository.einreichen",
-   "torOrt": "src/modules/kraftstoff/repository.js:2325",
+   "torOrt": "src/modules/kraftstoff/repository.js:2349",
    "aufruf": "src/modules/kraftstoff/hooks.js:58",
    "eingabe": {
     "maId": "m02",
@@ -4309,7 +4309,7 @@
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-30/einsatzleiter/15",
    "tor": "kraftstoffRepository.einreichen",
-   "torOrt": "src/modules/kraftstoff/repository.js:2325",
+   "torOrt": "src/modules/kraftstoff/repository.js:2349",
    "aufruf": "src/modules/kraftstoff/hooks.js:58",
    "eingabe": {
     "maId": "m07",
@@ -5045,7 +5045,7 @@
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-30/kraftstoff/1",
    "tor": "kraftstoffRepository.annehmen",
-   "torOrt": "src/modules/kraftstoff/repository.js:2480",
+   "torOrt": "src/modules/kraftstoff/repository.js:2504",
    "aufruf": "src/modules/kraftstoff/hooks.js:195",
    "eingabe": {
     "anfrage": "nr 3",
@@ -5118,7 +5118,7 @@
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-30/kraftstoff/5",
    "tor": "kraftstoffRepository.annehmen",
-   "torOrt": "src/modules/kraftstoff/repository.js:2480",
+   "torOrt": "src/modules/kraftstoff/repository.js:2504",
    "aufruf": "src/modules/kraftstoff/hooks.js:195",
    "eingabe": {
     "anfrage": "nr 18",
@@ -5191,7 +5191,7 @@
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-30/kraftstoff/8",
    "tor": "kraftstoffRepository.annehmen",
-   "torOrt": "src/modules/kraftstoff/repository.js:2480",
+   "torOrt": "src/modules/kraftstoff/repository.js:2504",
    "aufruf": "src/modules/kraftstoff/hooks.js:195",
    "eingabe": {
     "anfrage": "nr 27",
@@ -6254,7 +6254,7 @@
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-30/kraftstoff/0",
    "tor": "kraftstoffRepository.belegPruefen",
-   "torOrt": "src/modules/kraftstoff/repository.js:2510",
+   "torOrt": "src/modules/kraftstoff/repository.js:2534",
    "aufruf": "src/modules/kraftstoff/hooks.js:203",
    "eingabe": {
     "beleg": "nr 2",
@@ -6377,7 +6377,7 @@
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-30/kraftstoff/3",
    "tor": "kraftstoffRepository.belegPruefen",
-   "torOrt": "src/modules/kraftstoff/repository.js:2510",
+   "torOrt": "src/modules/kraftstoff/repository.js:2534",
    "aufruf": "src/modules/kraftstoff/hooks.js:203",
    "eingabe": {
     "beleg": "nr 10",
@@ -6448,7 +6448,7 @@
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-30/kraftstoff/6",
    "tor": "kraftstoffRepository.belegPruefen",
-   "torOrt": "src/modules/kraftstoff/repository.js:2510",
+   "torOrt": "src/modules/kraftstoff/repository.js:2534",
    "aufruf": "src/modules/kraftstoff/hooks.js:203",
    "eingabe": {
     "beleg": "nr 21",
@@ -6707,7 +6707,7 @@
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-30/kraftstoff/2",
    "tor": "kraftstoffRepository.lohnabzugVorschlagen",
-   "torOrt": "src/modules/kraftstoff/repository.js:2541",
+   "torOrt": "src/modules/kraftstoff/repository.js:2565",
    "aufruf": "src/modules/kraftstoff/hooks.js:231",
    "eingabe": {
     "mitarbeiter": "M09",
@@ -6770,7 +6770,7 @@
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-30/kraftstoff/4",
    "tor": "kraftstoffRepository.lohnabzugVorschlagen",
-   "torOrt": "src/modules/kraftstoff/repository.js:2541",
+   "torOrt": "src/modules/kraftstoff/repository.js:2565",
    "aufruf": "src/modules/kraftstoff/hooks.js:231",
    "eingabe": {
     "mitarbeiter": "M13",
@@ -6833,7 +6833,7 @@
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-30/kraftstoff/7",
    "tor": "kraftstoffRepository.lohnabzugVorschlagen",
-   "torOrt": "src/modules/kraftstoff/repository.js:2541",
+   "torOrt": "src/modules/kraftstoff/repository.js:2565",
    "aufruf": "src/modules/kraftstoff/hooks.js:231",
    "eingabe": {
     "mitarbeiter": "M05",
@@ -6896,7 +6896,7 @@
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-30/kraftstoff/2",
    "tor": "kraftstoffRepository.lohnabzugBestaetigen",
-   "torOrt": "src/modules/kraftstoff/repository.js:2542",
+   "torOrt": "src/modules/kraftstoff/repository.js:2566",
    "aufruf": "src/modules/kraftstoff/hooks.js:365",
    "eingabe": {
     "mitarbeiter": "M09",
@@ -6967,7 +6967,7 @@
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-30/kraftstoff/4",
    "tor": "kraftstoffRepository.lohnabzugBestaetigen",
-   "torOrt": "src/modules/kraftstoff/repository.js:2542",
+   "torOrt": "src/modules/kraftstoff/repository.js:2566",
    "aufruf": "src/modules/kraftstoff/hooks.js:365",
    "eingabe": {
     "mitarbeiter": "M13",
@@ -7038,7 +7038,7 @@
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-30/kraftstoff/7",
    "tor": "kraftstoffRepository.lohnabzugBestaetigen",
-   "torOrt": "src/modules/kraftstoff/repository.js:2542",
+   "torOrt": "src/modules/kraftstoff/repository.js:2566",
    "aufruf": "src/modules/kraftstoff/hooks.js:365",
    "eingabe": {
     "mitarbeiter": "M05",
@@ -8192,7 +8192,7 @@
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-30/kraftstoff/10",
    "tor": "kraftstoffRepository.tankbelegDirektAnlegen",
-   "torOrt": "src/modules/kraftstoff/repository.js:2392",
+   "torOrt": "src/modules/kraftstoff/repository.js:2416",
    "aufruf": "src/modules/dateien/components/BaustellenPostfach.jsx:345",
    "eingabe": {
     "dateiId": "VT2609-dokument.pdf",
@@ -9404,11 +9404,11 @@
    "tag": "2026-11-30",
    "banc": {
     "spielbar": false,
-    "motif": "porte kraftstoffRepository.annehmen (src/modules/kraftstoff/repository.js:2480) : reference a un objet existant (anfrageId) non disponible depuis le contexte seul (champ anfrageId)"
+    "motif": "porte kraftstoffRepository.annehmen (src/modules/kraftstoff/repository.js:2504) : reference a un objet existant (anfrageId) non disponible depuis le contexte seul (champ anfrageId)"
    },
    "ecran": {
     "spielbar": false,
-    "motif": "porte kraftstoffRepository.annehmen (src/modules/kraftstoff/repository.js:2480) : reference a un objet existant (anfrageId) non disponible depuis le contexte seul (champ anfrageId)"
+    "motif": "porte kraftstoffRepository.annehmen (src/modules/kraftstoff/repository.js:2504) : reference a un objet existant (anfrageId) non disponible depuis le contexte seul (champ anfrageId)"
    },
    "id": "2026-11-30|gf|funktion|chefin-fuel-annehmen#v3",
    "uhr": "2026-11-30T13:02",
@@ -9418,7 +9418,7 @@
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-30/gf/6",
    "tor": "kraftstoffRepository.annehmen",
-   "torOrt": "src/modules/kraftstoff/repository.js:2480",
+   "torOrt": "src/modules/kraftstoff/repository.js:2504",
    "aufruf": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx:140",
    "eingabe": {
     "datum": "2026-11-30",
@@ -9592,11 +9592,11 @@
    "tag": "2026-11-30",
    "banc": {
     "spielbar": false,
-    "motif": "porte kraftstoffRepository.lohnabzugBestaetigen (src/modules/kraftstoff/repository.js:2542) : reference a un objet existant (id) non disponible depuis le contexte seul ; lohnabzugBestaetigen agit sur un objet deja cree (champ id)"
+    "motif": "porte kraftstoffRepository.lohnabzugBestaetigen (src/modules/kraftstoff/repository.js:2566) : reference a un objet existant (id) non disponible depuis le contexte seul ; lohnabzugBestaetigen agit sur un objet deja cree (champ id)"
    },
    "ecran": {
     "spielbar": false,
-    "motif": "porte kraftstoffRepository.lohnabzugBestaetigen (src/modules/kraftstoff/repository.js:2542) : reference a un objet existant (id) non disponible depuis le contexte seul ; lohnabzugBestaetigen agit sur un objet deja cree (champ id)"
+    "motif": "porte kraftstoffRepository.lohnabzugBestaetigen (src/modules/kraftstoff/repository.js:2566) : reference a un objet existant (id) non disponible depuis le contexte seul ; lohnabzugBestaetigen agit sur un objet deja cree (champ id)"
    },
    "id": "2026-11-30|lohn|funktion|lohn-abzuege-kraftstoff-decide#v3",
    "uhr": "2026-11-30T13:02",
@@ -9606,7 +9606,7 @@
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-30/lohn/0",
    "tor": "kraftstoffRepository.lohnabzugBestaetigen",
-   "torOrt": "src/modules/kraftstoff/repository.js:2542",
+   "torOrt": "src/modules/kraftstoff/repository.js:2566",
    "aufruf": "src/modules/kraftstoff/hooks.js:365",
    "eingabe": {
     "datum": "2026-11-30",
@@ -10790,11 +10790,11 @@
    "tag": "2026-11-30",
    "banc": {
     "spielbar": false,
-    "motif": "porte kraftstoffRepository.lohnabzugBestaetigen (src/modules/kraftstoff/repository.js:2542) : reference a un objet existant (id) non disponible depuis le contexte seul ; lohnabzugBestaetigen agit sur un objet deja cree (champ id)"
+    "motif": "porte kraftstoffRepository.lohnabzugBestaetigen (src/modules/kraftstoff/repository.js:2566) : reference a un objet existant (id) non disponible depuis le contexte seul ; lohnabzugBestaetigen agit sur un objet deja cree (champ id)"
    },
    "ecran": {
     "spielbar": false,
-    "motif": "porte kraftstoffRepository.lohnabzugBestaetigen (src/modules/kraftstoff/repository.js:2542) : reference a un objet existant (id) non disponible depuis le contexte seul ; lohnabzugBestaetigen agit sur un objet deja cree (champ id)"
+    "motif": "porte kraftstoffRepository.lohnabzugBestaetigen (src/modules/kraftstoff/repository.js:2566) : reference a un objet existant (id) non disponible depuis le contexte seul ; lohnabzugBestaetigen agit sur un objet deja cree (champ id)"
    },
    "id": "2026-11-30|gf|funktion|chefin-lohn-abzuege#v3",
    "uhr": "2026-11-30T13:04",
@@ -10804,7 +10804,7 @@
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-30/gf/7",
    "tor": "kraftstoffRepository.lohnabzugBestaetigen",
-   "torOrt": "src/modules/kraftstoff/repository.js:2542",
+   "torOrt": "src/modules/kraftstoff/repository.js:2566",
    "aufruf": "src/modules/lohn/components/LohnabzuegeTab.jsx:92",
    "eingabe": {
     "datum": "2026-11-30",
@@ -11114,8 +11114,7 @@
     "GOOD ACTOR",
     "DOUBLE CLICK",
     "IDEMPOTENCE",
-    "AUDIT",
-    "NOTIFICATION"
+    "AUDIT"
    ],
    "deckt": [
     "funktion:BE|material|material-artikel-anlegen",
@@ -11743,8 +11742,7 @@
     "GOOD ACTOR",
     "DOUBLE CLICK",
     "IDEMPOTENCE",
-    "AUDIT",
-    "NOTIFICATION"
+    "AUDIT"
    ],
    "deckt": [
     "funktion:BE|material|material-artikel-modifier",
@@ -13198,8 +13196,7 @@
     "GOOD ACTOR",
     "DOUBLE CLICK",
     "IDEMPOTENCE",
-    "AUDIT",
-    "NOTIFICATION"
+    "AUDIT"
    ],
    "deckt": [
     "funktion:BE|material|material-storno-position",

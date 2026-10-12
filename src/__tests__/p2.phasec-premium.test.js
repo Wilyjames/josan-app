@@ -886,7 +886,22 @@ describe("UNIT · ce que le bloc P2 n écrit pas, et les trois plafonds", () => 
     // document et le banc, et abaisser l un sans l autre ne laisse pas un
     // document en retard — ca laisse un banc rouge que son auteur ne voit
     // pas, parce qu il a mesure la feuille et pas relance le banc.
-    expect((corps.match(/#[0-9a-fA-F]{3,8}\b/g) || []).length, "couleurs en dur").toBe(1760);
+    // 12.10.2026 · DE 1760 A 1752, phase D du LAUF 4, et LA MEME LECON QUE LE
+    // 08.10, dans l autre sens. Huit couleurs en dur sont parties avec trois
+    // lots de correction du sombre : la copie claire du jeton --tx-muted sur
+    // .sec-sub (84 occurrences a 2,72), le quartier du Wochenplan (trois
+    // regles qui citent desormais --tx-body et --tx-muted, trois reprises
+    // [data-theme=dark] qui repetaient mal ces memes teintes, dont un doublon
+    // divergent et une reprise SOUS le seuil que la mesure d ecran n avait pas
+    // vue, plus la couleur MORTE d une base de .wm-slot-t), et les illisibles
+    // (C.ink, C.ink2, C.red devenus jetons).
+    // J ai mis le DOCUMENT a jour a chaque lot et pas ce banc-ci : je ne
+    // savais pas qu il portait le chiffre, parce que je relancais
+    // p0.design-premium, qui LIT le document, et jamais celui qui l ECRIT en
+    // dur. Le plafond vit a DEUX endroits, exactement comme le commentaire du
+    // 08.10 juste au-dessus le dit, et c est moi qui viens de le repayer.
+    // Mesure du jour sur la tete c043c2f85, formule de ce banc meme : 1752.
+    expect((corps.match(/#[0-9a-fA-F]{3,8}\b/g) || []).length, "couleurs en dur").toBe(1752);
     // 30.09.2026 · P5 — LE PLAFOND DES `!important` DESCEND DE 105 À 103 (P5), PUIS À 102 (311, 01.10), et
     // c'est la mesure qui le dit. P3 a mesuré 103 le 29.09 en écrivant la
     // loupe ; P2 écrivait encore 105, le compte d'avant. Un plafond qui

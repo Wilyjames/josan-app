@@ -105,11 +105,11 @@ describe("LAUF 4 · K9 · les noms d'écran du Drehbuch", () => {
               : "inconnu de l'app";
       warum.set(k, (warum.get(k) || 0) + 1);
     }
-    // MESURÉ le 12.10 sur le Drehbuch du socle, et non arrondi : 13 942 noms,
-    // 13 218 résolus (94,8 %), 724 refusés, chacun avec sa raison nommée.
-    expect(namen.length).toBe(13942);
-    expect(ok).toBe(13218);
-    expect(refus).toBe(724);
+    // MESURÉ le 12.10 (après-midi, tête 048ddd50e, jours K5/K6A/K3 fondus) : 14 328 noms,
+    // 13 619 résolus (95,1 %), 709 refusés, chacun avec sa raison nommée.
+    expect(namen.length).toBe(14328);
+    expect(ok).toBe(13619);
+    expect(refus).toBe(709);
     expect(ok + refus).toBe(namen.length);
     // Et les 724 se répartissent sur CINQ raisons seulement, toutes nommées :
     // ce qui reste à reprendre est donc une liste courte, pas un brouillard.

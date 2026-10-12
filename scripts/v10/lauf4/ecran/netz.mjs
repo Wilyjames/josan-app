@@ -174,8 +174,11 @@ export async function gardeSetzen(context, melde = () => {}, { basis = null, les
 /** Le dossier de la preuve : celui du BEWEIS. */
 export const ABGEWIESEN_DIR = join(RACINE, "docs", "AUTOPILOT", "VT2609", "LAUF-4");
 
-/** La preuve d'un jour de jeu à blanc, à côté de son TROCKEN-<jour>.jsonl. */
-export const abgewiesenDatei = (tag, { dir = ABGEWIESEN_DIR } = {}) => join(dir, `ABGEWIESEN-${tag}.json`);
+/** La preuve d'un jour de jeu à blanc, à côté de son TROCKEN-<jour>.jsonl.
+ *  Le chemin RENDU est toujours en « / » : la preuve se cite dans des rapports
+ *  lus sur les deux systèmes, et le banc l'exige tel quel (un join de Windows
+ *  rendait \tmp\d\… — réquisition coordination 12.10, K9 reprend à contenu égal). */
+export const abgewiesenDatei = (tag, { dir = ABGEWIESEN_DIR } = {}) => join(dir, `ABGEWIESEN-${tag}.json`).replace(/\\/g, "/");
 
 /**
  * Écrit la preuve. Elle ne part JAMAIS avec un secret : si la trace d'un
