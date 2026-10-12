@@ -1,4 +1,29 @@
 // ============================================================
+//  ⚠ NE PAS LANCER SANS UN ORDRE EXPLICITE DE WILFRID. Ce script ÉCRIT sur le
+//  STAGING RÉEL. Ce qu'il écrirait, exactement :
+//    · --etape poser : crée une Baustelle nommée « M3-ESSAI-K14 » (adresse
+//      « Teststrasse 1, 60311 Frankfurt am Main ») dans la semaine KW52
+//      (21.12-27.12.2026), ce qui pose une Schicht sur la cellule du LUNDI
+//      21.12 de sa ligne, puis écrit « 08:00-16:00 » dans le champ
+//      `kasten-uhrzeit` de ce jour. Aucun autre jour, aucune autre semaine.
+//    · --etape retirer : clique `kasten.baustelle-loeschen` sur cette ligne,
+//      après avoir relu son titre (« Baustelle überall löschen: alle Wochen ») —
+//      il supprime la Baustelle dans toute l'application, ce qui est le retour
+//      voulu pour une Baustelle qui n'existe que pour l'essai.
+//    · LA GARDE RÉSEAU laisse passer UNE seule écriture, `rpc/plan_woche_
+//      schreiben` (celle du plan ; il n'y a pas de bouton « Speichern »), plus
+//      les lectures et `auth/v1`. Tout le reste est ABANDONNÉ avant de partir :
+//      `app_state` en POST et en PATCH, `rpc/glocke_senden`,
+//      `rpc/glocke_zurueckziehen`, `functions/v1/admin-accounts`.
+//  Sans `--etape poser` ni `--etape retirer`, rien ne part : la garde abandonne
+//  tout et le script ne fait que lire.
+//
+//  ÉTAT DU 12.10 : les quatre chemins essayés ne rendent pas le champ de
+//  l'heure pour un Kasten NEUF (une ligne sans contenu ne survit pas au
+//  rechargement, et le panneau qui porte l'heure ne se rend que pour un Kasten
+//  déjà en données). Le rapport M3-PHASE-D.md le détaille. La voie qui
+//  marcherait est un Kasten qui EXISTE déjà, donc le lundi 12.10 (KW42).
+// ============================================================
 //  K14 · L'HEURE NOMINALE SUR LE LUNDI 21.12 (demande de Wilfrid, 12.10).
 //
 //  La passe precedente avait cree la Schicht mais elle etait nee « ohne
