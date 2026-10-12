@@ -109,8 +109,8 @@ describe("LAUF 4 · K9 · les noms d'écran du Drehbuch", () => {
     // MESURÉ le 12.10 (soir, tête 04c24e2f4+, 513e porte fondue avec ses essais
     // du registre, 135 citations recalibrées) : 14 550 noms. ok et refus
     // suivent la même mesure, le garde-fou reste ok + refus = tout.
-    expect(namen.length).toBe(14581);
-    expect(ok).toBe(13860);
+    expect(namen.length).toBe(14588);
+    expect(ok).toBe(13867);
     expect(refus).toBe(721);
     expect(ok + refus).toBe(namen.length);
     // Et les 724 se répartissent sur CINQ raisons seulement, toutes nommées :
@@ -152,7 +152,7 @@ describe("LAUF 4 · K9 · les noms d'écran du Drehbuch", () => {
     expect(gezaehlt).toBe(715);
     // et les comptes de gestes n'ont pas bougé d'un pouce : l'échelle enrichit
     // le diagnostic, elle n'a jamais empêché le joueur d'arriver quelque part.
-    expect(r.spielbar).toBe(2684); // 13.10 : le train K10+K13+F2+K12+K4 (ancres de la 2e passe)
-    expect(r.nurTrocken).toBe(7); // 12.10 tard : les a-blanc tombent de 101 a 6, meme compte que joubar
+    expect(r.spielbar).toBe(2691);   // train 2 (socle 439002bca), sur les 28 jours
+    expect(r.nurTrocken).toBe(0);     // plus un seul geste qui ne passe qu'à blanc
   });
 });
