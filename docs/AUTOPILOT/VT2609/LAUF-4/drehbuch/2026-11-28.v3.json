@@ -23,15 +23,11 @@
    "aufruf": "src/legacy/App.jsx:2329",
    "eingabe": {
     "datum": "2026-11-28",
-    "baustelle": "VT2609-B05 Darmstadt",
-    "anr": "A9001005",
-    "kunde": "HEAG mobilo",
-    "mitarbeiter": "M01",
-    "name": "Jonas Weber",
-    "funktion": "250 BAE",
+    "maId": "m01",
+    "baustelle": "B05",
     "von": "06:00",
     "bis": "17:38",
-    "abgerechnetAls": ""
+    "funktion": "250 BAE"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -100,15 +96,11 @@
    "aufruf": "src/legacy/App.jsx:2329",
    "eingabe": {
     "datum": "2026-11-28",
-    "baustelle": "VT2609-B05 Darmstadt",
-    "anr": "A9001005",
-    "kunde": "HEAG mobilo",
-    "mitarbeiter": "M02",
-    "name": "Emre Kaya",
-    "funktion": "250 BAE",
+    "maId": "m02",
+    "baustelle": "B05",
     "von": "06:00",
     "bis": "17:46",
-    "abgerechnetAls": ""
+    "funktion": "250 BAE"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -177,15 +169,11 @@
    "aufruf": "src/legacy/App.jsx:2329",
    "eingabe": {
     "datum": "2026-11-28",
-    "baustelle": "VT2609-B01 Frankfurt",
-    "anr": "A9001001",
-    "kunde": "DB InfraGO · RB Mitte",
-    "mitarbeiter": "M03",
-    "name": "Camille Perrin",
-    "funktion": "275 MO LF",
+    "maId": "m03",
+    "baustelle": "B01",
     "von": "06:00",
     "bis": "18:00",
-    "abgerechnetAls": ""
+    "funktion": "275 MO LF"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -254,15 +242,11 @@
    "aufruf": "src/legacy/App.jsx:2329",
    "eingabe": {
     "datum": "2026-11-28",
-    "baustelle": "VT2609-B01 Frankfurt",
-    "anr": "A9001001",
-    "kunde": "DB InfraGO · RB Mitte",
-    "mitarbeiter": "M04",
-    "name": "Oliver Grant",
-    "funktion": "300 SAS",
+    "maId": "m04",
+    "baustelle": "B01",
     "von": "06:00",
     "bis": "17:48",
-    "abgerechnetAls": ""
+    "funktion": "300 SAS"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -331,15 +315,11 @@
    "aufruf": "src/legacy/App.jsx:2329",
    "eingabe": {
     "datum": "2026-11-28",
-    "baustelle": "VT2609-B01 Frankfurt",
-    "anr": "A9001001",
-    "kunde": "DB InfraGO · RB Mitte",
-    "mitarbeiter": "M05",
-    "name": "Lukas Brandt",
-    "funktion": "275 MO LF",
+    "maId": "m05",
+    "baustelle": "B01",
     "von": "06:00",
     "bis": "18:08",
-    "abgerechnetAls": ""
+    "funktion": "275 MO LF"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -408,15 +388,11 @@
    "aufruf": "src/legacy/App.jsx:2329",
    "eingabe": {
     "datum": "2026-11-28",
-    "baustelle": "VT2609-B02 Mannheim",
-    "anr": "A9001002",
-    "kunde": "DB InfraGO · RB Südwest",
-    "mitarbeiter": "M06",
-    "name": "Andrei Popescu",
-    "funktion": "250 BAE",
+    "maId": "m06",
+    "baustelle": "B02",
     "von": "06:00",
     "bis": "18:14",
-    "abgerechnetAls": ""
+    "funktion": "250 BAE"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -485,15 +461,11 @@
    "aufruf": "src/legacy/App.jsx:2329",
    "eingabe": {
     "datum": "2026-11-28",
-    "baustelle": "VT2609-B06 Nürnberg",
-    "anr": "A9001006",
-    "kunde": "DB InfraGO · RB Süd",
-    "mitarbeiter": "M07",
-    "name": "Kamil Nowak",
-    "funktion": "300 SAS",
+    "maId": "m07",
+    "baustelle": "B06",
     "von": "06:00",
     "bis": "17:52",
-    "abgerechnetAls": ""
+    "funktion": "300 SAS"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -562,15 +534,11 @@
    "aufruf": "src/legacy/App.jsx:2329",
    "eingabe": {
     "datum": "2026-11-28",
-    "baustelle": "VT2609-B03 Karlsruhe",
-    "anr": "A9001003",
-    "kunde": "AVG Karlsruhe",
-    "mitarbeiter": "M08",
-    "name": "Léa Martin",
-    "funktion": "275 MO LF",
+    "maId": "m08",
+    "baustelle": "B03",
     "von": "06:00",
     "bis": "17:40",
-    "abgerechnetAls": ""
+    "funktion": "275 MO LF"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -639,15 +607,11 @@
    "aufruf": "src/legacy/App.jsx:2329",
    "eingabe": {
     "datum": "2026-11-28",
-    "baustelle": "VT2609-B02 Mannheim",
-    "anr": "A9001002",
-    "kunde": "DB InfraGO · RB Südwest",
-    "mitarbeiter": "M09",
-    "name": "Mehmet Yıldız",
-    "funktion": "250 BAE",
+    "maId": "m09",
+    "baustelle": "B02",
     "von": "06:00",
     "bis": "18:00",
-    "abgerechnetAls": ""
+    "funktion": "250 BAE"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -716,15 +680,11 @@
    "aufruf": "src/legacy/App.jsx:2329",
    "eingabe": {
     "datum": "2026-11-28",
-    "baustelle": "VT2609-B03 Karlsruhe",
-    "anr": "A9001003",
-    "kunde": "AVG Karlsruhe",
-    "mitarbeiter": "M11",
-    "name": "Sarah Collins",
-    "funktion": "275 MO LF",
+    "maId": "m11",
+    "baustelle": "B03",
     "von": "06:00",
     "bis": "17:57",
-    "abgerechnetAls": ""
+    "funktion": "275 MO LF"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -793,15 +753,11 @@
    "aufruf": "src/legacy/App.jsx:2329",
    "eingabe": {
     "datum": "2026-11-28",
-    "baustelle": "VT2609-B04 Saarbrücken",
-    "anr": "A9001004",
-    "kunde": "Saarbahn GmbH",
-    "mitarbeiter": "M12",
-    "name": "Ioana Dumitru",
-    "funktion": "225 ARB W",
+    "maId": "m12",
+    "baustelle": "B04",
     "von": "06:00",
     "bis": "18:00",
-    "abgerechnetAls": ""
+    "funktion": "225 ARB W"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -870,15 +826,11 @@
    "aufruf": "src/legacy/App.jsx:2329",
    "eingabe": {
     "datum": "2026-11-28",
-    "baustelle": "VT2609-B04 Saarbrücken",
-    "anr": "A9001004",
-    "kunde": "Saarbahn GmbH",
-    "mitarbeiter": "M13",
-    "name": "Piotr Zieliński",
-    "funktion": "250 BAE",
+    "maId": "m13",
+    "baustelle": "B04",
     "von": "06:00",
     "bis": "18:00",
-    "abgerechnetAls": ""
+    "funktion": "250 BAE"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -947,15 +899,11 @@
    "aufruf": "src/legacy/App.jsx:2329",
    "eingabe": {
     "datum": "2026-11-28",
-    "baustelle": "VT2609-B06 Nürnberg",
-    "anr": "A9001006",
-    "kunde": "DB InfraGO · RB Süd",
-    "mitarbeiter": "M14",
-    "name": "Stefan Huber",
-    "funktion": "275 MO LF",
+    "maId": "m14",
+    "baustelle": "B06",
     "von": "06:00",
     "bis": "17:38",
-    "abgerechnetAls": ""
+    "funktion": "275 MO LF"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -1024,15 +972,11 @@
    "aufruf": "src/legacy/App.jsx:2329",
    "eingabe": {
     "datum": "2026-11-28",
-    "baustelle": "VT2609-B06 Nürnberg",
-    "anr": "A9001006",
-    "kunde": "DB InfraGO · RB Süd",
-    "mitarbeiter": "M15",
-    "name": "Burak Şahin",
-    "funktion": "250 BAE",
+    "maId": "m15",
+    "baustelle": "B06",
     "von": "06:00",
     "bis": "18:00",
-    "abgerechnetAls": ""
+    "funktion": "250 BAE"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -1565,10 +1509,10 @@
    "aufruf": "src/legacy/App.jsx:12529",
    "eingabe": {
     "datum": "2026-11-28",
-    "baustelle": "VT2609-B05 Darmstadt",
+    "maId": "m01",
+    "baustelle": "B05",
     "schicht": "06:00-17:38",
-    "antwort": "bestaetigt",
-    "name": "Jonas Weber"
+    "antwort": "bestaetigt"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -1650,10 +1594,10 @@
    "aufruf": "src/legacy/App.jsx:12529",
    "eingabe": {
     "datum": "2026-11-28",
-    "baustelle": "VT2609-B05 Darmstadt",
+    "maId": "m02",
+    "baustelle": "B05",
     "schicht": "06:00-17:46",
-    "antwort": "bestaetigt",
-    "name": "Emre Kaya"
+    "antwort": "bestaetigt"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -1735,10 +1679,10 @@
    "aufruf": "src/legacy/App.jsx:12529",
    "eingabe": {
     "datum": "2026-11-28",
-    "baustelle": "VT2609-B01 Frankfurt",
+    "maId": "m03",
+    "baustelle": "B01",
     "schicht": "06:00-18:00",
-    "antwort": "bestaetigt",
-    "name": "Camille Perrin"
+    "antwort": "bestaetigt"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -1820,10 +1764,10 @@
    "aufruf": "src/legacy/App.jsx:12529",
    "eingabe": {
     "datum": "2026-11-28",
-    "baustelle": "VT2609-B01 Frankfurt",
+    "maId": "m04",
+    "baustelle": "B01",
     "schicht": "06:00-17:48",
-    "antwort": "bestaetigt",
-    "name": "Oliver Grant"
+    "antwort": "bestaetigt"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -1905,10 +1849,10 @@
    "aufruf": "src/legacy/App.jsx:12529",
    "eingabe": {
     "datum": "2026-11-28",
-    "baustelle": "VT2609-B01 Frankfurt",
+    "maId": "m05",
+    "baustelle": "B01",
     "schicht": "06:00-18:08",
-    "antwort": "bestaetigt",
-    "name": "Lukas Brandt"
+    "antwort": "bestaetigt"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -1990,10 +1934,10 @@
    "aufruf": "src/legacy/App.jsx:12529",
    "eingabe": {
     "datum": "2026-11-28",
-    "baustelle": "VT2609-B02 Mannheim",
+    "maId": "m06",
+    "baustelle": "B02",
     "schicht": "06:00-18:14",
-    "antwort": "bestaetigt",
-    "name": "Andrei Popescu"
+    "antwort": "bestaetigt"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -2117,10 +2061,10 @@
    "aufruf": "src/legacy/App.jsx:12529",
    "eingabe": {
     "datum": "2026-11-28",
-    "baustelle": "VT2609-B06 Nürnberg",
+    "maId": "m07",
+    "baustelle": "B06",
     "schicht": "06:00-17:52",
-    "antwort": "bestaetigt",
-    "name": "Kamil Nowak"
+    "antwort": "bestaetigt"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -2202,10 +2146,10 @@
    "aufruf": "src/legacy/App.jsx:12529",
    "eingabe": {
     "datum": "2026-11-28",
-    "baustelle": "VT2609-B03 Karlsruhe",
+    "maId": "m08",
+    "baustelle": "B03",
     "schicht": "06:00-17:40",
-    "antwort": "bestaetigt",
-    "name": "Léa Martin"
+    "antwort": "bestaetigt"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -2287,10 +2231,10 @@
    "aufruf": "src/legacy/App.jsx:12529",
    "eingabe": {
     "datum": "2026-11-28",
-    "baustelle": "VT2609-B02 Mannheim",
+    "maId": "m09",
+    "baustelle": "B02",
     "schicht": "06:00-18:00",
-    "antwort": "bestaetigt",
-    "name": "Mehmet Yıldız"
+    "antwort": "bestaetigt"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -2372,10 +2316,10 @@
    "aufruf": "src/legacy/App.jsx:12529",
    "eingabe": {
     "datum": "2026-11-28",
-    "baustelle": "VT2609-B03 Karlsruhe",
+    "maId": "m11",
+    "baustelle": "B03",
     "schicht": "06:00-17:57",
-    "antwort": "bestaetigt",
-    "name": "Sarah Collins"
+    "antwort": "bestaetigt"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -2457,10 +2401,10 @@
    "aufruf": "src/legacy/App.jsx:12529",
    "eingabe": {
     "datum": "2026-11-28",
-    "baustelle": "VT2609-B04 Saarbrücken",
+    "maId": "m12",
+    "baustelle": "B04",
     "schicht": "06:00-18:00",
-    "antwort": "bestaetigt",
-    "name": "Ioana Dumitru"
+    "antwort": "bestaetigt"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -2542,10 +2486,10 @@
    "aufruf": "src/legacy/App.jsx:12529",
    "eingabe": {
     "datum": "2026-11-28",
-    "baustelle": "VT2609-B04 Saarbrücken",
+    "maId": "m13",
+    "baustelle": "B04",
     "schicht": "06:00-18:00",
-    "antwort": "bestaetigt",
-    "name": "Piotr Zieliński"
+    "antwort": "bestaetigt"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -2627,10 +2571,10 @@
    "aufruf": "src/legacy/App.jsx:12529",
    "eingabe": {
     "datum": "2026-11-28",
-    "baustelle": "VT2609-B06 Nürnberg",
+    "maId": "m14",
+    "baustelle": "B06",
     "schicht": "06:00-17:38",
-    "antwort": "bestaetigt",
-    "name": "Stefan Huber"
+    "antwort": "bestaetigt"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -2712,10 +2656,10 @@
    "aufruf": "src/legacy/App.jsx:12529",
    "eingabe": {
     "datum": "2026-11-28",
-    "baustelle": "VT2609-B06 Nürnberg",
+    "maId": "m15",
+    "baustelle": "B06",
     "schicht": "06:00-18:00",
-    "antwort": "bestaetigt",
-    "name": "Burak Şahin"
+    "antwort": "bestaetigt"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -9267,8 +9211,7 @@
    "eingabe": {
     "maId": "m05",
     "datum": "2026-11-28",
-    "notiz": "VT2609 · Buero-Kalender — la saisie des heures de bureau par exception › La reprise du mois, et sa seconde passe",
-    "akteur": "p-rolle-lohn"
+    "notiz": "VT2609 · Buero-Kalender — la saisie des heures de bureau par exception › La reprise du mois, et sa seconde passe"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -14884,10 +14827,11 @@
    "torOrt": "src/modules/durchfuehrung/repository.js:232",
    "aufruf": "src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx:212",
    "eingabe": {
-    "schicht": "2026-11-28 B05 06:00-17:38",
-    "name": "Jonas Weber",
-    "status": "durchgefuehrt",
-    "schichtDatum": "2026-11-28"
+    "datum": "2026-11-28",
+    "maId": "m01",
+    "baustelle": "B05",
+    "schicht": "06:00-17:38",
+    "status": "durchgefuehrt"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -14958,10 +14902,11 @@
    "torOrt": "src/modules/durchfuehrung/repository.js:232",
    "aufruf": "src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx:212",
    "eingabe": {
-    "schicht": "2026-11-28 B06 06:00-17:38",
-    "name": "Stefan Huber",
-    "status": "durchgefuehrt",
-    "schichtDatum": "2026-11-28"
+    "datum": "2026-11-28",
+    "maId": "m14",
+    "baustelle": "B06",
+    "schicht": "06:00-17:38",
+    "status": "durchgefuehrt"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -15032,10 +14977,11 @@
    "torOrt": "src/modules/durchfuehrung/repository.js:232",
    "aufruf": "src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx:212",
    "eingabe": {
-    "schicht": "2026-11-28 B03 06:00-17:40",
-    "name": "Léa Martin",
-    "status": "durchgefuehrt",
-    "schichtDatum": "2026-11-28"
+    "datum": "2026-11-28",
+    "maId": "m08",
+    "baustelle": "B03",
+    "schicht": "06:00-17:40",
+    "status": "durchgefuehrt"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -15460,10 +15406,11 @@
    "torOrt": "src/modules/durchfuehrung/repository.js:232",
    "aufruf": "src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx:212",
    "eingabe": {
-    "schicht": "2026-11-28 B05 06:00-17:46",
-    "name": "Emre Kaya",
-    "status": "durchgefuehrt",
-    "schichtDatum": "2026-11-28"
+    "datum": "2026-11-28",
+    "maId": "m02",
+    "baustelle": "B05",
+    "schicht": "06:00-17:46",
+    "status": "durchgefuehrt"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -15534,10 +15481,11 @@
    "torOrt": "src/modules/durchfuehrung/repository.js:232",
    "aufruf": "src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx:212",
    "eingabe": {
-    "schicht": "2026-11-28 B01 06:00-17:48",
-    "name": "Oliver Grant",
-    "status": "durchgefuehrt",
-    "schichtDatum": "2026-11-28"
+    "datum": "2026-11-28",
+    "maId": "m04",
+    "baustelle": "B01",
+    "schicht": "06:00-17:48",
+    "status": "durchgefuehrt"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -15608,10 +15556,11 @@
    "torOrt": "src/modules/durchfuehrung/repository.js:232",
    "aufruf": "src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx:212",
    "eingabe": {
-    "schicht": "2026-11-28 B06 06:00-17:52",
-    "name": "Kamil Nowak",
-    "status": "durchgefuehrt",
-    "schichtDatum": "2026-11-28"
+    "datum": "2026-11-28",
+    "maId": "m07",
+    "baustelle": "B06",
+    "schicht": "06:00-17:52",
+    "status": "durchgefuehrt"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -15741,10 +15690,11 @@
    "torOrt": "src/modules/durchfuehrung/repository.js:232",
    "aufruf": "src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx:212",
    "eingabe": {
-    "schicht": "2026-11-28 B03 06:00-17:57",
-    "name": "Sarah Collins",
-    "status": "durchgefuehrt",
-    "schichtDatum": "2026-11-28"
+    "datum": "2026-11-28",
+    "maId": "m11",
+    "baustelle": "B03",
+    "schicht": "06:00-17:57",
+    "status": "durchgefuehrt"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -15874,10 +15824,11 @@
    "torOrt": "src/modules/durchfuehrung/repository.js:232",
    "aufruf": "src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx:212",
    "eingabe": {
-    "schicht": "2026-11-28 B01 06:00-18:00",
-    "name": "Camille Perrin",
-    "status": "durchgefuehrt",
-    "schichtDatum": "2026-11-28"
+    "datum": "2026-11-28",
+    "maId": "m03",
+    "baustelle": "B01",
+    "schicht": "06:00-18:00",
+    "status": "durchgefuehrt"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -15948,10 +15899,11 @@
    "torOrt": "src/modules/durchfuehrung/repository.js:232",
    "aufruf": "src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx:212",
    "eingabe": {
-    "schicht": "2026-11-28 B02 06:00-18:00",
-    "name": "Mehmet Yıldız",
-    "status": "durchgefuehrt",
-    "schichtDatum": "2026-11-28"
+    "datum": "2026-11-28",
+    "maId": "m09",
+    "baustelle": "B02",
+    "schicht": "06:00-18:00",
+    "status": "durchgefuehrt"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -16022,10 +15974,11 @@
    "torOrt": "src/modules/durchfuehrung/repository.js:232",
    "aufruf": "src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx:212",
    "eingabe": {
-    "schicht": "2026-11-28 B04 06:00-18:00",
-    "name": "Ioana Dumitru",
-    "status": "durchgefuehrt",
-    "schichtDatum": "2026-11-28"
+    "datum": "2026-11-28",
+    "maId": "m12",
+    "baustelle": "B04",
+    "schicht": "06:00-18:00",
+    "status": "durchgefuehrt"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -16096,10 +16049,11 @@
    "torOrt": "src/modules/durchfuehrung/repository.js:232",
    "aufruf": "src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx:212",
    "eingabe": {
-    "schicht": "2026-11-28 B04 06:00-18:00",
-    "name": "Piotr Zieliński",
-    "status": "durchgefuehrt",
-    "schichtDatum": "2026-11-28"
+    "datum": "2026-11-28",
+    "maId": "m13",
+    "baustelle": "B04",
+    "schicht": "06:00-18:00",
+    "status": "durchgefuehrt"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -16170,10 +16124,11 @@
    "torOrt": "src/modules/durchfuehrung/repository.js:232",
    "aufruf": "src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx:212",
    "eingabe": {
-    "schicht": "2026-11-28 B06 06:00-18:00",
-    "name": "Burak Şahin",
-    "status": "durchgefuehrt",
-    "schichtDatum": "2026-11-28"
+    "datum": "2026-11-28",
+    "maId": "m15",
+    "baustelle": "B06",
+    "schicht": "06:00-18:00",
+    "status": "durchgefuehrt"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -16244,10 +16199,11 @@
    "torOrt": "src/modules/durchfuehrung/repository.js:232",
    "aufruf": "src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx:212",
    "eingabe": {
-    "schicht": "2026-11-28 B01 06:00-18:08",
-    "name": "Lukas Brandt",
-    "status": "durchgefuehrt",
-    "schichtDatum": "2026-11-28"
+    "datum": "2026-11-28",
+    "maId": "m05",
+    "baustelle": "B01",
+    "schicht": "06:00-18:08",
+    "status": "durchgefuehrt"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -16318,10 +16274,11 @@
    "torOrt": "src/modules/durchfuehrung/repository.js:232",
    "aufruf": "src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx:212",
    "eingabe": {
-    "schicht": "2026-11-28 B02 06:00-18:14",
-    "name": "Andrei Popescu",
-    "status": "durchgefuehrt",
-    "schichtDatum": "2026-11-28"
+    "datum": "2026-11-28",
+    "maId": "m06",
+    "baustelle": "B02",
+    "schicht": "06:00-18:14",
+    "status": "durchgefuehrt"
    },
    "erwartet": {
     "ergebnis": "ok",
