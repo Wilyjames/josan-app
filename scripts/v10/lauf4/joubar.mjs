@@ -46,10 +46,21 @@ export const MESSTAGE = Object.freeze([...fensterTage(), ...WINTERTAGE]);
  * teste avant « lecteur », car l'inventaire juge aussi l'écran d'un lecteur.
  */
 export const URSACHEN = Object.freeze([
-  ["n'est pas un id de vue de l'app", "schirm hors inventaire"],
+  // « n'est pas un id de vue de l'app » (texte d'avant le 12.10, gardé en
+  // secours) et « n'est ni un id de vue, ni un titre de vue, ni un onglet du
+  // Mitarbeiter, ni un écran P5 » (schirmnamen.mjs, cas « unbekannt ») disent
+  // la même chose : l'écran ne se résout à rien de connu.
+  [/n'est pas un id de vue de l'app|n'est ni un id de vue, ni un titre de vue/, "schirm hors inventaire"],
   ["onglet du Mitarbeiter sans adresse", "onglet sans adresse"],
   [/écran non nommé|écran illisible/, "schirm illisible"],
   [/aucune porte connue pour l'écran P5|qui n'est ni une vue ni un onglet/, "porte P5 inconnue"],
+  // L'échelle des noms (schirmnamen.mjs, arrivée le 12.10 dans la vague du
+  // soir) : quand elle sait POURQUOI un écran est mal nommé, elle le dit par
+  // sa propre phrase, distincte de « n'est pas un id de vue de l'app ».
+  [/est le titre de \d+ vues/, "titre ambigu entre vues"],
+  [/est un onglet du Mitarbeiter, et le lecteur n'est pas un mitarbeiter/, "onglet du mauvais profil"],
+  [/n'est que le DÉBUT du titre d'une vue/, "titre tronqué"],
+  [/est une SECTION du menu, pas un écran/, "section au lieu d'une vue"],
   ["exige des valeurs que le geste ne porte pas", "gabarit sans valeurs"],
   // Une seule phrase du juge (rezeptFehlt, ecran/rezepte.mjs) couvre ce qui
   // reste jouable à blanc et ce qui ne l'est pas du tout : on ne les sépare

@@ -87,6 +87,9 @@ describe("LAUF 4 · F2 · le tableau des jouables", () => {
   it("⑤ une phrase du juge tombe dans une cause nommée, jamais dans le vide", () => {
     expect(ursacheVon("écran de départ : « wochenplan » n'est pas un id de vue de l'app (l'inventaire en porte 68)")).toBe("schirm hors inventaire");
     expect(ursacheVon("lecteur 4 (mitarbeiter) : « cloche » n'est pas un id de vue de l'app (l'inventaire en porte 68)")).toBe("schirm hors inventaire");
+    expect(ursacheVon("lecteur 2 (material) : « Plan » n'est ni un id de vue, ni un titre de vue, ni un onglet du Mitarbeiter, ni un écran P5 (l'inventaire porte 68 vues et 4 écrans P5)")).toBe("schirm hors inventaire");
+    expect(ursacheVon("écran de départ : « wochenplan » est le titre de 2 vues (plan, wochenplan-alt) : nommer l'id de la vue voulue")).toBe("titre ambigu entre vues");
+    expect(ursacheVon("écran de départ : « antr » est une SECTION du menu, pas un écran (3 vue(s) dedans : antraege, urlaub)")).toBe("section au lieu d'une vue");
     expect(ursacheVon("lecteur 2 : lecteur mitarbeiter sans konto : le geste doit nommer le compte de l'homme qui lit")).toBe("lecteur sans konto");
     expect(ursacheVon("aucune recette d'écran : rezept.schritte absent ; eingabe.schritte absent ; rezept.familie non nommée. L'exécuteur générique ne devine pas un geste. À écrire : poser rezept.familie sur le geste, ou ses pas dans rezept.schritte. Et il ne nomme pas une seule ancre : même à blanc, il ne se traverse pas.")).toBe("aucune recette");
     expect(ursacheVon("une phrase que le juge n'a jamais dite")).toBe("autre");
