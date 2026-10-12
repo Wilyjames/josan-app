@@ -176,9 +176,13 @@ describe("S94 · la coupure se DÉPOSE — cellule « Backup (coupure) » du tab
     for (const k of Object.keys(MEM)) delete MEM[k];
   });
 
-  // LAUF 4, K0 (11.10.2026) : ce cas met ~21,5 s sur cette machine (sammleBackup
-  // relit beaucoup de cles) ; le delai par defaut de vitest (20000ms) le coupe
-  // avant la fin, pas une faute du banc ni de l app. Delai propre au cas.
+  // Mesuré à ~21 s sur deux conteneurs cloud, pas une marge trop courte :
+  // backendFlag.js importe supabase.js pour lire son drapeau read_from, et
+  // cet import pose window.storage={...} par effet de bord, par-dessus celui
+  // que ce banc avait posé ; les lectures qui suivent partent alors vers le
+  // vrai Supabase (aucun réseau base ici), 3 x 7 s de retry avant de retomber
+  // sur MEM (BEFUNDE.jsonl, LAUF 4 K0, 12.10.2026 — défaut réel, hors de ce
+  // que ce banc peut corriger). Délai propre au cas, pas un réglage global.
   it("10:01 la platte est pleine — la coupure survit au toast : elle NOMME l'étape, ce qui est écrit et ce qui reste", async () => {
     const photo = await sammleBackup();
     LAGER = new Map();

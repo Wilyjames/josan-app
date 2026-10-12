@@ -335,12 +335,16 @@ export const PFLICHT_TYP = "Bahnarzt-Untersuchung";
 export const SCHEIN_OK = { ausgestellt: "2026-09-01", ablauf: "2027-12-31" };
 /** Le Schein périmé : il meurt le 30.09.2026, donc avant l'horloge de test (fenêtre du 26.11). */
 export const SCHEIN_TOT = { ausgestellt: "2025-09-30", ablauf: "2026-09-30" };
-/** La semaine d'essai du plan : lundi 14.12.2026, le premier lundi APRÈS la fenêtre de campagne
- *  du LAUF 3 (26.11 au 09.12). 08.10.2026 : c'était le lundi 12.10, qui suivait la fenêtre de
- *  septembre et PRÉCÈDE celle-ci. Deux raisons de la poser après et non avant : le Kasten d'essai
+/** La semaine d'essai du plan : lundi 21.12.2026, le premier lundi APRÈS la fenêtre de campagne
+ *  du LAUF 4 (26.11 au 16.12, trois semaines). 08.10.2026 : c'était le lundi 12.10, qui suivait la
+ *  fenêtre de septembre et PRÉCÈDE celle-ci. 12.10.2026 : c'était le lundi 14.12, premier lundi
+ *  après les quatorze jours du LAUF 3 ; la fenêtre en porte vingt et un depuis le lot K3, et ce
+ *  lundi tombe DEDANS, dans la troisième semaine qui porte des gestes du test (congés et
+ *  Unterweisungen du 14 au 16.12). Deux raisons de la poser après et non avant : le Kasten d'essai
  *  reste au-delà de tout jour que la campagne chiffre, et il ne tombe pas dans les semaines du
- *  12.10 et du 19.10, que le staging porte déjà et que le J0 lit sans y toucher (concept §2). */
-export const PLAN_TAG = "2026-12-14";
+ *  12.10 et du 19.10, que le staging porte déjà et que le J0 lit sans y toucher (concept §2).
+ *  Le 21.12 est avant les fêtes, mais hors du test, qui s'arrête au 16.12 : c'est voulu. */
+export const PLAN_TAG = "2026-12-21";
 export const KASTEN_TITEL = "VT10-PSF Prüfschein-Probe";
 export const KASTEN_ZEIT = "07:00-15:00";
 /** Le motif obligatoire des deux gestes qui en réclament un. */
