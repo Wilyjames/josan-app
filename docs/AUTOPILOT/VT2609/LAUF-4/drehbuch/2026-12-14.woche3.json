@@ -3230,7 +3230,7 @@
    "herkunft": "K7 woche3",
    "modul": "stammdaten",
    "tor": "stammdaten.mitarbeiterEntfernen",
-   "torOrt": "src/legacy/App.jsx:2404",
+   "torOrt": "src/legacy/App.jsx:2412",
    "eingabe": {
     "maId": "u310-b",
     "name": "U310 Person B",

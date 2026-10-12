@@ -230,7 +230,9 @@ describe("③ Le Gate Sweep affiche CLOSED MONTH vert sur une preuve qui n'est p
 
   it("L'EMPREINTE : deux portes sur quarante-deux sont vertes sur la DÉFINITION", () => {
     const uk = SWEEP.tore.filter((t) => t.datei === "src/modules/unterkunft/repository.js");
-    expect(uk).toHaveLength(42);
+    // 43 depuis le 12.10 : la decouverte etendue de K4 a fait entrer
+    // unterkunft.problemMelden (porte reelle, nom signe) au registre.
+    expect(uk).toHaveLength(43);
     const surDieDefinition = uk.filter((t) => {
       const c = t.kontrollen["CLOSED MONTH"];
       return c && c.stand === "gruen" && c.zeile === 56;
