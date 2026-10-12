@@ -64,7 +64,17 @@ function dateienUnter(racine, rel, aus = []) {
 /** La source entière : Map<rel, { rel, text, zeilen, nz }>. `nz` est le texte
  *  nu du Gate Sweep (chaînes vidées, commentaires ôtés) : un appel n'existe
  *  que s'il paraît dans `nz`, sa valeur se lit dans `zeilen` (le brut). */
+const QUELLE_CACHE = new Map();
+
+/** La source, lue une fois par racine (le relevé la demande des dizaines de fois). */
 export function quelleLesen(racine = RACINE) {
+  if (QUELLE_CACHE.has(racine)) return QUELLE_CACHE.get(racine);
+  const q = quelleLesenFrisch(racine);
+  QUELLE_CACHE.set(racine, q);
+  return q;
+}
+
+export function quelleLesenFrisch(racine = RACINE) {
   const q = new Map();
   for (const rel of dateienUnter(racine, "src")) {
     const text = readFileSync(join(racine, rel), "utf8");
@@ -1056,6 +1066,17 @@ const profilSort = (l) => [...new Set(l.map(PROFIL_NAME))].sort((a, b) => PROFIL
 const cmp = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
 
 /** Le relevé entier. `deps` : { karte, server, funktionsOrte, karten, roles } (voir plus bas). */
+/** Les ancres d'écran portées par une unité : ce que la recette lira. */
+export function ankerIn(q, datei, e) {
+  const d = q.get(datei);
+  if (!d || !e) return [];
+  const raus = new Set();
+  const von = e.methodeVon || e.von, bis = e.methodeBis || e.bis;
+  for (let z = von - 1; z < bis && z < d.zeilen.length; z++)
+    for (const m of String(d.zeilen[z]).matchAll(/data-anker=\{?["`]([^"`{}]+)["`]/g)) raus.add(m[1]);
+  return [...raus].sort();
+}
+
 export function erheben(racine, deps) {
   const q = quelleLesen(racine);
   const sch = new Schluessel(q);
@@ -1082,7 +1103,32 @@ export function erheben(racine, deps) {
       const schnitt = schirmProfile.filter((p) => rechte.includes(p) || p === "mitarbeiter");
       if (schnitt.length) profile = schnitt;
     }
-    const eintrag = { modul: t.modul, datei: t.datei, zeile: t.zeile, profile, fakten: [], liens: [], offen: [] };
+    // PAR OÙ ON POUSSE CETTE PORTE : les écrans qui l'appellent, leurs vues et leurs
+    // ancres. Sans cela, un lot qui doit écrire le geste manquant ne sait pas où cliquer.
+    const ecrans = [];
+    let direkt = rufer.filter((x) => /\.jsx$/.test(x.datei));
+    // l'appel passe souvent par un hook ou une commande : un niveau de remontée
+    if (!direkt.length) {
+      const indirekt = [];
+      for (const ref of rufer.filter((x) => /\.js$/.test(x.datei)).slice(0, 6)) {
+        const e = deps.karte.einheitAn(ref.datei, ref.zeile);
+        const name = e && (e.objekt && e.methode ? e.methode : e.name);
+        if (!name || name === "<module>") continue;
+        for (const r2 of deps.karte.referenzenAuf(ref.datei, name).filter((x) => /\.jsx$/.test(x.datei)).slice(0, 4))
+          indirekt.push({ ...r2, durch: ref.datei + "#" + name });
+      }
+      direkt = indirekt;
+    }
+    for (const ref of direkt.slice(0, 6)) {
+      const e = deps.karte.einheitAn(ref.datei, ref.zeile);
+      ecrans.push({
+        datei: ref.datei, zeile: ref.zeile, ecran: (e && e.name) || "<module>",
+        ansichten: deps.karte.ansichtenVon(ref.datei, ref.zeile).slice(0, 6),
+        ancres: ankerIn(q, ref.datei, e).slice(0, 6),
+        ...(ref.durch ? { durch: ref.durch } : {}),
+      });
+    }
+    const eintrag = { modul: t.modul, datei: t.datei, zeile: t.zeile, profile, ...(ecrans.length ? { ecrans } : {}), fakten: [], liens: [], offen: [] };
     const empfaenger = R.empfaengerVon(t);
     for (const f of fakten) {
       if (f.fakt.endsWith(":?")) { eintrag.offen.push({ ausdruck: f.offen, datei: f.stelle.datei, zeile: f.stelle.zeile }); continue; }
@@ -5959,6 +6005,8 @@ export async function liensBerechnen(racine = RACINE) {
       gateSweep: { datei: "src/diagnose/gate-sweep.json", portesEcriture: Object.keys(erg.portes).length, decoupage: "balayen et korpusVon de scripts/v10/gardes/gate-sweep.mjs" },
       seitenAbdeckung: { datei: "src/diagnose/seiten-abdeckung.json", fonctions: fl.length, usage: "colonnes upstream et downstream confrontées aux modules des liens (indice, jamais source)" },
       documents: { ...dok.zaehler, cartes: ["docs/TEST-ULTIME/DATA-LINEAGE.md", "docs/TEST-ULTIME/IMPACT-GRAPH.md", "docs/TEST-ULTIME/EVENT-EFFECT.md"] },
+      rpcTabellen: Object.fromEntries([...new Set((sk.aufrufe || []).filter((a) => a.art === "rpc").map((a) => a.name))].sort()
+        .map((fn) => [fn, (({ schreibt, liest }) => ({ schreibt, liest }))(server.tabellenVonRpc(fn))])),
       serveur: { migrations: "supabase/migrations/*.sql", fonctions: sk.funktionen.length, triggers: sk.trigger.length, note: "les tables écrites par un rpc sont une borne haute statique : les branches et les clauses when des triggers ne sont pas évaluées ; ueberTrigger marque la table atteinte seulement par un trigger" },
       regles: [
         "fait : kv:<clef> (sSet, schreibungVormerken), tabelle:<table> (from().insert|update|upsert|delete, ou tables écrites par un rpc selon les migrations), rpc:<fonction> (rpc sans définition), lokal:<clef> (localStorage)",
@@ -6222,11 +6270,153 @@ export function drehbuchLesen(racine = RACINE) {
   return raus;
 }
 
+const DEF_CACHE = new Map();
+const SCH_CACHE = new Map();
+
+/** Le résolveur de clefs, une fois par racine. */
+export function schluesselVon(racine = RACINE) {
+  if (!SCH_CACHE.has(racine)) SCH_CACHE.set(racine, new Schluessel(quelleLesen(racine)));
+  return SCH_CACHE.get(racine);
+}
+
+/** L'index des définitions de tout src/ : Map<nom, [{ datei, von, bis }]>.
+ *  Construit une fois : `citeeAufloesen` interroge des dizaines de noms. */
+export function definitionsIndex(racine = RACINE) {
+  if (DEF_CACHE.has(racine)) return DEF_CACHE.get(racine);
+  const q = quelleLesen(racine);
+  const raus = new Map();
+  const DEF = [
+    /^\s*(?:export\s+)?(?:default\s+)?(?:async\s+)?function\s+([A-Za-z_$][\w$]*)\s*\(/,
+    /^\s*(?:export\s+)?(?:const|let|var)\s+([A-Za-z_$][\w$]*)\s*=/,
+    /^\s*(?:async\s+)?([A-Za-z_$][\w$]*)\s*\([^)]*\)\s*\{/,
+    /^\s*([A-Za-z_$][\w$]*)\s*:\s*(?:async\s*)?(?:function\b|\()/,
+  ];
+  for (const [rel, d] of q) for (let i = 0; i < d.nz.length; i++) {
+    const z = d.nz[i] || "";
+    let name = null;
+    for (const re of DEF) { const m = re.exec(z); if (m) { name = m[1]; break; } }
+    if (!name || /^(if|for|while|switch|catch|return|function)$/.test(name)) continue;
+    let tiefe = 0, begonnen = false, bis = i;
+    for (let j = i; j < Math.min(d.nz.length, i + 200); j++) {
+      const auf = (d.nz[j].match(/\{/g) || []).length, zu = (d.nz[j].match(/\}/g) || []).length;
+      tiefe += auf - zu;
+      if (auf) begonnen = true;
+      bis = j;
+      if (begonnen && tiefe <= 0) break;
+      if (!begonnen && /;\s*$/.test(d.nz[j]) && j > i) break;
+    }
+    if (!raus.has(name)) raus.set(name, []);
+    raus.get(name).push({ datei: rel, von: i + 1, bis: bis + 1 });
+  }
+  DEF_CACHE.set(racine, raus);
+  return raus;
+}
+
+/** UN NOM DE PORTE CITÉ PAR UN GESTE, RÉSOLU DANS LE CODE. Les lots de
+ *  conversion nomment souvent, à la place d'une porte, ce que l'écran appelle
+ *  vraiment : `unterkunft/repository.unterkunftProblemMelden` (une fonction
+ *  exportée), `stammdaten.mitarbeiterEntfernen` (un module de lib),
+ *  `LohnBereich.setLohnSatz` (un setter d'écran), `admin-accounts.invite` (une
+ *  fonction serveur Deno). Aucun n'est une porte du Gate Sweep, et le geste ne
+ *  pouvait donc porter aucun lien.
+ *  On résout ici le nom, puis on suit DEUX niveaux d'appels (la file locale,
+ *  puis la fonction importée qui écrit vraiment : `setStammdaten` pose l'état
+ *  React, confie la suite à `stammdatenFolge`, qui appelle `stammdatenSchreiben`,
+ *  qui nomme `app:stammdaten`), et on relève les portes, les clefs et les
+ *  fonctions serveur. Tout est vérifiable par fichier et ligne. */
+export function citeeAufloesen(racine, nom) {
+  const q = quelleLesen(racine);
+  const idx = definitionsIndex(racine);
+  const sch = schluesselVon(racine);
+  const teile = String(nom).split(".");
+  const name = teile.pop();
+  const praefix = teile.join(".");
+  const kandidaten = idx.get(name) || [];
+  // le préfixe départage : un chemin de fichier, un nom de fichier, ou l'unité hôte
+  let bereiche = kandidaten;
+  if (praefix && kandidaten.length > 1) {
+    const pfad = praefix.replace(/\./g, "/").replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const nachPfad = kandidaten.filter((b) => new RegExp("(?:^|/)" + pfad + "\\.(?:js|jsx)$").test(b.datei));
+    if (nachPfad.length) bereiche = nachPfad;
+    else {
+      const nachDatei = kandidaten.filter((b) => b.datei.split("/").pop().replace(/\.(js|jsx)$/, "").toLowerCase() === praefix.toLowerCase());
+      if (nachDatei.length) bereiche = nachDatei;
+      else {
+        const hoete = idx.get(praefix) || [];
+        const drin = kandidaten.filter((b) => hoete.some((h) => h.datei === b.datei && b.von >= h.von && b.bis <= h.bis));
+        if (drin.length) bereiche = drin;
+      }
+    }
+  }
+  if (bereiche.length > 3) bereiche = [];        // un nom trop répandu ne désigne rien de précis
+  if (!bereiche.length && praefix) {
+    const dir = join(racine, "supabase", "functions", praefix);
+    if (existsSync(dir)) return { bereiche: [], porten: [], schluessel: [], rpc: [], serverFunktion: "supabase/functions/" + praefix };
+  }
+  // un nom de fonction SQL : elle vit dans une migration, et l'app l'appelle ou non
+  if (!bereiche.length && !praefix && /^[a-z][a-z0-9_]+$/.test(name)) {
+    const dir = join(racine, "supabase", "migrations");
+    const re = new RegExp("create\\s+(?:or\\s+replace\\s+)?function\\s+(?:public\\.)?" + name + "\\s*\\(", "i");
+    if (existsSync(dir)) for (const f of readdirSync(dir).filter((x) => x.endsWith(".sql")).sort()) {
+      const text = readFileSync(join(dir, f), "utf8");
+      if (!re.test(text)) continue;
+      const zeile = text.split("\n").findIndex((z) => re.test(z)) + 1;
+      return { bereiche: [], porten: [], schluessel: [], rpc: [name], sqlFunktion: "supabase/migrations/" + f + ":" + zeile };
+    }
+  }
+  // deux vagues d'appels : dans le fichier, ou vers une fonction qu'il importe
+  const alle = [...bereiche];
+  const durch = new Set();
+  let rand = bereiche;
+  for (let welle = 0; welle < 2 && rand.length; welle++) {
+    const naechste = [];
+    for (const b of rand) {
+      const d = q.get(b.datei);
+      if (!d) continue;
+      for (let z = b.von - 1; z < b.bis && z < d.nz.length; z++)
+        for (const m of String(d.nz[z]).matchAll(/\b([A-Za-z_$][\w$]*)\s*(?:\.\s*([A-Za-z_$][\w$]*)\s*)?\(/g)) {
+          const eigen = (z2) => (idx.get(z2) || []).filter((x) => x.datei === b.datei
+            || [...(sch.importe.get(b.datei) || new Map()).values()].some((i) => aufloesen(q, b.datei, i.quelle) === x.datei));
+          const verboten = /^(if|for|while|switch|catch|return|function|await|async|typeof|new|String|Number|Object|Array|JSON|Promise|Math|Date|console|tt|clean|map|filter|find|push|slice|split|join|toast|warn)$/;
+          let ziel = m[2] || m[1];
+          if (verboten.test(ziel)) continue;
+          let treffer = eigen(ziel);
+          // `stammdatenFolge.plane(…)` : la méthode n'est définie nulle part, mais l'objet l'est
+          if (treffer.length !== 1 && m[2] && !verboten.test(m[1])) { ziel = m[1]; treffer = eigen(ziel); }
+          if (treffer.length !== 1) continue;
+          const t = treffer[0];
+          if (alle.some((x) => x.datei === t.datei && x.von === t.von)) continue;
+          if (t.datei === b.datei && t.von >= b.von && t.bis <= b.bis) continue;
+          if (alle.length + naechste.length > 24) continue;
+          naechste.push(t); durch.add(m[2] ? m[1] + "." + m[2] : m[1]);
+        }
+    }
+    alle.push(...naechste);
+    rand = naechste;
+  }
+  const porten = new Set(), rpc = new Set();
+  for (const b of alle) {
+    const d = q.get(b.datei);
+    if (!d) continue;
+    for (let z = b.von - 1; z < b.bis && z < d.nz.length; z++) {
+      for (const m of String(d.nz[z]).matchAll(/\b([A-Za-z_$][\w$]*(?:Repository|Tor|Ablage))\s*\.\s*([A-Za-z_$][\w$]*)\s*\(/g)) porten.add(m[1] + "." + m[2]);
+      for (const m of String(d.zeilen[z]).matchAll(/\.\s*rpc\s*\(\s*["`']([a-z_0-9]+)["`']/g)) rpc.add(m[1]);
+    }
+  }
+  // un gabarit trop large (`state:*`) ne désigne pas un fait ; le journal et la cloche
+  // sont atteints par presque toute délégation et noieraient le rattachement
+  const schluessel = genannteSchluessel(racine, alle)
+    .filter((x) => !/^[a-z0-9]+:\*?$/.test(x) && !x.includes(":*") && !/\s/.test(x)
+      && !/^state:(eventlog|notifv2|notifstatus|hinweise)/.test(x));
+  return { bereiche, porten: [...porten].sort(), schluessel, rpc: [...rpc].sort(),
+    ...(durch.size ? { durch: [...durch].sort().slice(0, 10) } : {}) };
+}
+
 /** Les clefs qu'une plage de code NOMME, en clair ou par une constante connue. */
 export function genannteSchluessel(racine, bereiche) {
   if (!bereiche.length) return [];
   const q = quelleLesen(racine);
-  const sch = new Schluessel(q);
+  const sch = schluesselVon(racine);
   const raus = new Set();
   for (const b of bereiche) {
     const d = q.get(b.datei);
@@ -6358,7 +6548,12 @@ export function planBerechnen(racine = RACINE, registre = null, anker = null) {
     const offen = ids.filter((x) => !geoeffnet.has(x)).sort(cmp);
     if (!offen.length) continue;
     const p = r.portes[porte];
-    sansGeste.push({ porte, modul: p.modul, datei: p.datei, zeile: p.zeile, profile: p.profile, liens: offen });
+    sansGeste.push({
+      porte, modul: p.modul, datei: p.datei, zeile: p.zeile, profile: p.profile,
+      // par où on pousse la porte, et avec quelle ancre : ce qu'il faut pour écrire le geste
+      ...(p.ecrans ? { ecrans: p.ecrans } : { motif: "aucun écran ne l'appelle, d'après la carte des références : du code mort, ou un appel par un nom calculé que la carte ne voit pas" }),
+      liens: offen,
+    });
   }
   const jours = Object.keys(parJour).sort();
   return {
@@ -6370,7 +6565,7 @@ export function planBerechnen(racine = RACINE, registre = null, anker = null) {
         "un geste OUVRE un lien (`deckt: \"lien:<id>\"`) quand sa porte est l'écrivain du lien dans le registre",
         "une porte qui ne écrit pas elle-même mais délègue l'écriture à un `schreibe` fourni par l'appelant (champ schreibtDurchAufrufer du registre) ouvre quand même les liens des faits qu'elle touche ; le geste porte alors `voie`",
         "un geste FERME un lien (`relit`) quand sa porte est une porte de lecture dont les faits comptent ce lien : c'est la preuve d'aval que le §3 bis demande",
-        "un lien qu'aucun geste n'ouvre est rendu dans sansGeste, groupé par porte avec les profils qui peuvent la pousser",
+        "un lien qu'aucun geste n'ouvre est rendu dans sansGeste, groupé par porte avec les profils qui peuvent la pousser, les écrans qui l'appellent (vue et ancres, pour écrire le geste et sa recette), ou le motif quand aucun écran ne l'appelle",
         "la table ne nomme que des liens du registre et des gestes qui existent dans les fichiers de jour lus : rien n'y est inventé",
         "la fermeture par l'ANCRE d'une lecture a été mesurée puis écartée : l'ancre tombe le plus souvent dans une grande unité d'écran qui relit beaucoup, et rattachait 137 liens par lecture en moyenne (196 504 rattachements pour 1 435 lectures), ce qui ne prouve rien d'un lien en particulier ; la preuve d'aval se mesure en jouant, par la valeur que l'écran affiche",
         "les ancres qu'un geste relit et que le code d'aujourd'hui ne porte plus sont nommées dans ancresIntrouvables, avec les gestes qui les citent : une recette d'écran ne les trouvera pas (clause 546)",
@@ -6408,16 +6603,42 @@ export function planBerechnen(racine = RACINE, registre = null, anker = null) {
       const genannt = genannteSchluessel(racine, innen).map((x) => "kv:" + x)
         .filter((f) => (r.ecrituresHorsPortes || []).some((e) => e.fait === f) || parFait.has(f));
       const fakten = [...new Set([...horsPorte.map((e) => e.fait), ...genannt])].sort(cmp);
+      // le nom désigne peut-être une fonction, un setter d'écran ou une fonction serveur :
+      // on résout alors ce qu'il appelle, ce qui donne les liens que le geste ouvre
+      const auf = fakten.length ? null : citeeAufloesen(racine, k);
+      const durchPorte = auf ? [...new Set(auf.porten.flatMap((x) => parPorte.get(x) || []))].sort(cmp) : [];
+      const rpcTab = (r.quellen && r.quellen.rpcTabellen) || {};
+      const durchRpc = auf ? [...new Set([k, ...auf.rpc].flatMap((fn) => [
+        ...r.liens.filter((l) => l.ecrivain.ecriture.rpc === fn).map((l) => l.id),
+        ...((rpcTab[fn] && rpcTab[fn].schreibt) || []).flatMap((tb) => parFait.get("tabelle:" + tb) || []),
+      ]))].sort(cmp) : [];
+      const durchKey = auf ? [...new Set(auf.schluessel.map((x) => "kv:" + x).flatMap((f) => parFait.get(f) || []))].sort(cmp) : [];
+      const indirekt = [...new Set([...durchPorte, ...durchRpc, ...durchKey])].sort(cmp);
       const liens = [...new Set(fakten.flatMap((f) => parFait.get(f) || []))].sort(cmp);
       return [k, {
         gestes: v.sort().slice(0, 8), gestesCompte: v.length,
         ...(fakten.length ? { ecritHorsPorte: fakten, orte: [...new Set([...horsPorte.flatMap((e) => e.orte.filter(passt).map((o) => o.datei + ":" + o.zeile)), ...innen.map((b) => b.datei + ":" + b.von)])].sort().slice(0, 4) } : {}),
         ...(liens.length ? { liensDuMemeFait: liens } : {}),
+        ...(auf && auf.bereiche.length ? { definiEn: auf.bereiche.map((b) => b.datei + ":" + b.von) } : {}),
+        ...(auf && auf.porten.length ? { appellePortes: auf.porten } : {}),
+        ...(auf && auf.rpc.length ? { appelleRpc: auf.rpc } : {}),
+        ...(auf && auf.serverFunktion ? { fonctionServeur: auf.serverFunktion } : {}),
+        ...(auf && auf.sqlFunktion ? { fonctionSql: auf.sqlFunktion } : {}),
+        ...(auf && auf.durch ? { parCeQuElleAppelle: auf.durch } : {}),
+        ...(indirekt.length ? { liensParCeQuElleAppelle: indirekt } : {}),
         motif: fakten.length
           ? (liens.length
             ? "le nom cité n'est pas une porte du Gate Sweep : il écrit hors de toute porte, mais une vraie porte écrit le même fait ailleurs, d'où les liens nommés"
             : "le nom cité n'est pas une porte du Gate Sweep : il écrit hors de toute porte, et aucune porte n'écrit ce fait, donc aucun lien n'existe et aucun des onze contrôles ne couvre ce geste")
-          : "le nom cité n'existe ni comme porte d'écriture ni comme porte de lecture, et aucune écriture hors porte ne porte ce nom : à reprendre par le lot qui a converti ce geste",
+          : indirekt.length
+            ? "le nom cité n'est pas une porte mais une fonction, un setter d'écran ou une fonction serveur, résolue dans le code : les liens nommés sont ceux des portes et des faits qu'elle touche"
+            : auf && auf.bereiche.length
+              ? "le nom cité est résolu dans le code, mais ce qu'il touche n'ouvre aucun lien entre modules"
+              : auf && auf.sqlFunktion
+                ? "le nom cité est une fonction SQL, définie en migration mais qu'aucun appel de src/ ne porte : le geste doit citer la porte qui en est le miroir, ou l'app ne joue pas ce chemin"
+                : auf && auf.serverFunktion
+                ? "le nom cité est une fonction serveur Deno (" + auf.serverFunktion + ") : elle agit hors du navigateur, aucun lien du registre ne la porte"
+                : "le nom cité n'existe ni comme porte d'écriture ni comme porte de lecture, et le code ne porte aucune définition unique de ce nom : à reprendre par le lot qui a converti ce geste",
       }];
     })),
     ancresIntrouvables: Object.fromEntries([...unbekannteAnker].sort((a, b) => cmp(a[0], b[0])).map(([k, v]) => [k, v.sort()])),

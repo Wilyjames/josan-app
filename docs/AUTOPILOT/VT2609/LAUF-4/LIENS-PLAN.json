@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-10-12T00:12:16.594Z",
+ "erzeugtAm": "2026-10-12T05:09:42.627Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "drehbuch": {
@@ -12,7 +12,7 @@
    "un geste OUVRE un lien (`deckt: \"lien:<id>\"`) quand sa porte est l'écrivain du lien dans le registre",
    "une porte qui ne écrit pas elle-même mais délègue l'écriture à un `schreibe` fourni par l'appelant (champ schreibtDurchAufrufer du registre) ouvre quand même les liens des faits qu'elle touche ; le geste porte alors `voie`",
    "un geste FERME un lien (`relit`) quand sa porte est une porte de lecture dont les faits comptent ce lien : c'est la preuve d'aval que le §3 bis demande",
-   "un lien qu'aucun geste n'ouvre est rendu dans sansGeste, groupé par porte avec les profils qui peuvent la pousser",
+   "un lien qu'aucun geste n'ouvre est rendu dans sansGeste, groupé par porte avec les profils qui peuvent la pousser, les écrans qui l'appellent (vue et ancres, pour écrire le geste et sa recette), ou le motif quand aucun écran ne l'appelle",
    "la table ne nomme que des liens du registre et des gestes qui existent dans les fichiers de jour lus : rien n'y est inventé",
    "la fermeture par l'ANCRE d'une lecture a été mesurée puis écartée : l'ancre tombe le plus souvent dans une grande unité d'écran qui relit beaucoup, et rattachait 137 liens par lecture en moyenne (196 504 rattachements pour 1 435 lectures), ce qui ne prouve rien d'un lien en particulier ; la preuve d'aval se mesure en jouant, par la valeur que l'écran affiche",
    "les ancres qu'un geste relit et que le code d'aujourd'hui ne porte plus sont nommées dans ancresIntrouvables, avec les gestes qui les citent : une recette d'écran ne les trouvera pas (clause 546)",
@@ -27515,6 +27515,7 @@
    "datei": "src/modules/projekte/repository.js",
    "zeile": 116,
    "profile": [],
+   "motif": "aucun écran ne l'appelle, d'après la carte des références : du code mort, ou un appel par un nom calculé que la carte ne voit pas",
    "liens": [
     "aktenRepository.setzen>kv:state:akten",
     "aktenRepository.setzen>kv:state:dokumentationen",
@@ -27544,6 +27545,28 @@
     "qm",
     "mitarbeiter"
    ],
+   "ecrans": [
+    {
+     "datei": "src/modules/anschlaege/components/MaAnschlaege.jsx",
+     "zeile": 30,
+     "ecran": "MaAnschlaege",
+     "ansichten": [
+      "ma:chat"
+     ],
+     "ancres": [],
+     "durch": "src/modules/anschlaege/hooks.js#useAnschlaege"
+    },
+    {
+     "datei": "src/modules/anschlaege/components/SchwarzesBrett.jsx",
+     "zeile": 34,
+     "ecran": "SchwarzesBrett",
+     "ansichten": [
+      "msgs"
+     ],
+     "ancres": [],
+     "durch": "src/modules/anschlaege/hooks.js#useAnschlaege"
+    }
+   ],
    "liens": [
     "anschlaegeRepository.lesungZuruecknehmen>kv:state:anschlag_lesungen",
     "anschlaegeRepository.lesungZuruecknehmen>kv:state:eventlog"
@@ -27564,6 +27587,28 @@
     "unterkunft",
     "projektmanager",
     "mitarbeiter"
+   ],
+   "ecrans": [
+    {
+     "datei": "src/modules/anschlaege/components/MaAnschlaege.jsx",
+     "zeile": 30,
+     "ecran": "MaAnschlaege",
+     "ansichten": [
+      "ma:chat"
+     ],
+     "ancres": [],
+     "durch": "src/modules/anschlaege/hooks.js#useAnschlaege"
+    },
+    {
+     "datei": "src/modules/anschlaege/components/SchwarzesBrett.jsx",
+     "zeile": 34,
+     "ecran": "SchwarzesBrett",
+     "ansichten": [
+      "msgs"
+     ],
+     "ancres": [],
+     "durch": "src/modules/anschlaege/hooks.js#useAnschlaege"
+    }
    ],
    "liens": [
     "anschlaegeRepository.loeschen>kv:state:anschlaege",
@@ -27594,6 +27639,20 @@
     "qm",
     "mitarbeiter"
    ],
+   "ecrans": [
+    {
+     "datei": "src/legacy/App.jsx",
+     "zeile": 1581,
+     "ecran": "App",
+     "ansichten": [
+      "*dispo",
+      "*ma"
+     ],
+     "ancres": [
+      "plan.import-vorschau"
+     ]
+    }
+   ],
    "liens": [
     "anschlaegeRepository.migriereVomLegacy>kv:state:anschlaege",
     "anschlaegeRepository.migriereVomLegacy>kv:state:anschlag_lesungen",
@@ -27610,6 +27669,24 @@
     "gf",
     "qm"
    ],
+   "ecrans": [
+    {
+     "datei": "src/modules/audit/components/AuditMappe.jsx",
+     "zeile": 251,
+     "ecran": "AuditMappe",
+     "ansichten": [
+      "auditmappe"
+     ],
+     "ancres": [
+      "auditmappe.anlegen",
+      "auditmappe.baustelle",
+      "auditmappe.baustelle.oeffnen",
+      "auditmappe.glied",
+      "auditmappe.glied.setzen",
+      "auditmappe.graine.neu"
+     ]
+    }
+   ],
    "liens": [
     "auditMappeRepository.anlegen>kv:state:auditmappen",
     "auditMappeRepository.anlegen>kv:state:eventlog"
@@ -27624,6 +27701,24 @@
     "master",
     "gf",
     "qm"
+   ],
+   "ecrans": [
+    {
+     "datei": "src/modules/audit/components/AuditMappe.jsx",
+     "zeile": 423,
+     "ecran": "AuditMappe",
+     "ansichten": [
+      "auditmappe"
+     ],
+     "ancres": [
+      "auditmappe.anlegen",
+      "auditmappe.baustelle",
+      "auditmappe.baustelle.oeffnen",
+      "auditmappe.glied",
+      "auditmappe.glied.setzen",
+      "auditmappe.graine.neu"
+     ]
+    }
    ],
    "liens": [
     "auditMappeRepository.befundSetzen>kv:state:auditmappen",
@@ -27640,6 +27735,24 @@
     "gf",
     "qm"
    ],
+   "ecrans": [
+    {
+     "datei": "src/modules/audit/components/AuditMappe.jsx",
+     "zeile": 434,
+     "ecran": "AuditMappe",
+     "ansichten": [
+      "auditmappe"
+     ],
+     "ancres": [
+      "auditmappe.anlegen",
+      "auditmappe.baustelle",
+      "auditmappe.baustelle.oeffnen",
+      "auditmappe.glied",
+      "auditmappe.glied.setzen",
+      "auditmappe.graine.neu"
+     ]
+    }
+   ],
    "liens": [
     "auditMappeRepository.gleisSetzen>kv:state:auditmappen",
     "auditMappeRepository.gleisSetzen>kv:state:eventlog"
@@ -27654,6 +27767,24 @@
     "master",
     "gf",
     "qm"
+   ],
+   "ecrans": [
+    {
+     "datei": "src/modules/audit/components/AuditMappe.jsx",
+     "zeile": 254,
+     "ecran": "AuditMappe",
+     "ansichten": [
+      "auditmappe"
+     ],
+     "ancres": [
+      "auditmappe.anlegen",
+      "auditmappe.baustelle",
+      "auditmappe.baustelle.oeffnen",
+      "auditmappe.glied",
+      "auditmappe.glied.setzen",
+      "auditmappe.graine.neu"
+     ]
+    }
    ],
    "liens": [
     "auditMappeRepository.umfangSetzen>kv:state:auditmappen",
@@ -27670,6 +27801,24 @@
     "gf",
     "qm"
    ],
+   "ecrans": [
+    {
+     "datei": "src/modules/audit/components/AuditMappe.jsx",
+     "zeile": 320,
+     "ecran": "AuditMappe",
+     "ansichten": [
+      "auditmappe"
+     ],
+     "ancres": [
+      "auditmappe.anlegen",
+      "auditmappe.baustelle",
+      "auditmappe.baustelle.oeffnen",
+      "auditmappe.glied",
+      "auditmappe.glied.setzen",
+      "auditmappe.graine.neu"
+     ]
+    }
+   ],
    "liens": [
     "auditMappeRepository.wiederherstellen>kv:state:auditmappen",
     "auditMappeRepository.wiederherstellen>kv:state:eventlog"
@@ -27684,6 +27833,24 @@
     "master",
     "gf",
     "qm"
+   ],
+   "ecrans": [
+    {
+     "datei": "src/modules/audit/components/AuditMappe.jsx",
+     "zeile": 334,
+     "ecran": "AuditMappe",
+     "ansichten": [
+      "auditmappe"
+     ],
+     "ancres": [
+      "auditmappe.anlegen",
+      "auditmappe.baustelle",
+      "auditmappe.baustelle.oeffnen",
+      "auditmappe.glied",
+      "auditmappe.glied.setzen",
+      "auditmappe.graine.neu"
+     ]
+    }
    ],
    "liens": [
     "auditMappeRepository.zurueckziehen>kv:state:auditmappen",
@@ -27701,6 +27868,40 @@
     "teamleiter",
     "einsatzleiter"
    ],
+   "ecrans": [
+    {
+     "datei": "src/legacy/App.jsx",
+     "zeile": 7606,
+     "ecran": "PlanEdit",
+     "ansichten": [
+      "plan"
+     ],
+     "ancres": [
+      "barem.feinjustierung",
+      "barem.satz",
+      "k2-eigentum",
+      "kasten.baustelle-loeschen",
+      "kasten.luecken",
+      "kasten.nur-tag"
+     ]
+    },
+    {
+     "datei": "src/legacy/App.jsx",
+     "zeile": 11106,
+     "ecran": "PlanEdit",
+     "ansichten": [
+      "plan"
+     ],
+     "ancres": [
+      "barem.feinjustierung",
+      "barem.satz",
+      "k2-eigentum",
+      "kasten.baustelle-loeschen",
+      "kasten.luecken",
+      "kasten.nur-tag"
+     ]
+    }
+   ],
    "liens": [
     "baremRepository.wechseln>kv:state:bareme",
     "baremRepository.wechseln>kv:state:eventlog"
@@ -27712,6 +27913,7 @@
    "datei": "src/modules/statistik/befunde.js",
    "zeile": 292,
    "profile": [],
+   "motif": "aucun écran ne l'appelle, d'après la carte des références : du code mort, ou un appel par un nom calculé que la carte ne voit pas",
    "liens": [
     "befundRepository.aufgabeTrennen>kv:state:eventlog",
     "befundRepository.aufgabeTrennen>kv:state:notifv2",
@@ -27727,6 +27929,27 @@
     "master",
     "gf",
     "statistiker"
+   ],
+   "ecrans": [
+    {
+     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
+     "zeile": 603,
+     "ecran": "WirtschaftInhalt",
+     "ansichten": [
+      "defizit",
+      "rentab",
+      "statkosten",
+      "statzuord"
+     ],
+     "ancres": [
+      "wirtschaft.aktionen",
+      "wirtschaft.baustelle-wahl",
+      "wirtschaft.befund",
+      "wirtschaft.befund.abschliessen",
+      "wirtschaft.befund.anlegen",
+      "wirtschaft.befund.aufgabe"
+     ]
+    }
    ],
    "liens": [
     "befundRepository.aufgabeVerknuepfen>kv:state:eventlog",
@@ -27745,6 +27968,27 @@
     "gf",
     "statistiker"
    ],
+   "ecrans": [
+    {
+     "datei": "src/modules/statistik/components/Wirtschaft.jsx",
+     "zeile": 621,
+     "ecran": "WirtschaftInhalt",
+     "ansichten": [
+      "defizit",
+      "rentab",
+      "statkosten",
+      "statzuord"
+     ],
+     "ancres": [
+      "wirtschaft.aktionen",
+      "wirtschaft.baustelle-wahl",
+      "wirtschaft.befund",
+      "wirtschaft.befund.abschliessen",
+      "wirtschaft.befund.anlegen",
+      "wirtschaft.befund.aufgabe"
+     ]
+    }
+   ],
    "liens": [
     "befundRepository.befundAbschliessen>kv:state:eventlog",
     "befundRepository.befundAbschliessen>kv:state:notifv2",
@@ -27757,6 +28001,7 @@
    "datei": "src/modules/statistik/befunde.js",
    "zeile": 234,
    "profile": [],
+   "motif": "aucun écran ne l'appelle, d'après la carte des références : du code mort, ou un appel par un nom calculé que la carte ne voit pas",
    "liens": [
     "befundRepository.befundWiedereroeffnen>kv:state:eventlog",
     "befundRepository.befundWiedereroeffnen>kv:state:notifv2",
@@ -27769,6 +28014,7 @@
    "datei": "src/modules/statistik/befunde.js",
    "zeile": 168,
    "profile": [],
+   "motif": "aucun écran ne l'appelle, d'après la carte des références : du code mort, ou un appel par un nom calculé que la carte ne voit pas",
    "liens": [
     "befundRepository.befundZuruecknehmen>kv:state:eventlog",
     "befundRepository.befundZuruecknehmen>kv:state:notifv2",
@@ -27785,6 +28031,24 @@
     "gf",
     "einsatzleiter"
    ],
+   "ecrans": [
+    {
+     "datei": "src/legacy/App.jsx",
+     "zeile": 8392,
+     "ecran": "PlanEdit",
+     "ansichten": [
+      "plan"
+     ],
+     "ancres": [
+      "barem.feinjustierung",
+      "barem.satz",
+      "k2-eigentum",
+      "kasten.baustelle-loeschen",
+      "kasten.luecken",
+      "kasten.nur-tag"
+     ]
+    }
+   ],
    "liens": [
     "bestaetigungRepository.bloeckeVerschieben>kv:state:conf2",
     "bestaetigungRepository.bloeckeVerschieben>kv:state:eventlog"
@@ -27800,6 +28064,22 @@
     "gf",
     "lohn"
    ],
+   "ecrans": [
+    {
+     "datei": "src/modules/lohn/components/BueroTab.jsx",
+     "zeile": 418,
+     "ecran": "BueroTab",
+     "ansichten": [
+      "lohnauto"
+     ],
+     "ancres": [
+      "buero-erfassung-kalender",
+      "buero-erfassung-tag",
+      "buero-erfassungsart",
+      "buero-kalender-karte"
+     ]
+    }
+   ],
    "liens": [
     "bueroRepository.konditionEntfernen>kv:state:eventlog"
    ]
@@ -27813,6 +28093,22 @@
     "master",
     "gf",
     "lohn"
+   ],
+   "ecrans": [
+    {
+     "datei": "src/modules/lohn/components/BueroTab.jsx",
+     "zeile": 760,
+     "ecran": "BueroTab",
+     "ansichten": [
+      "lohnauto"
+     ],
+     "ancres": [
+      "buero-erfassung-kalender",
+      "buero-erfassung-tag",
+      "buero-erfassungsart",
+      "buero-kalender-karte"
+     ]
+    }
    ],
    "liens": [
     "bueroRepository.wiederherstellen>kv:state:buero",
@@ -27841,6 +28137,18 @@
     "projektmanager",
     "qm"
    ],
+   "ecrans": [
+    {
+     "datei": "src/modules/chat/components/DispoPosteingang.jsx",
+     "zeile": 43,
+     "ecran": "DispoPosteingang",
+     "ansichten": [
+      "msgs"
+     ],
+     "ancres": [],
+     "durch": "src/modules/chat/hooks.js#useAbteilungPosteingang"
+    }
+   ],
    "liens": [
     "chatRepository.abteilungPosteingang>kv:state:chatindex",
     "chatRepository.abteilungPosteingang>kv:state:eventlog"
@@ -27868,6 +28176,17 @@
     "projektmanager",
     "qm"
    ],
+   "ecrans": [
+    {
+     "datei": "src/modules/chat/components/DispoPosteingang.jsx",
+     "zeile": 82,
+     "ecran": "DispoPosteingang",
+     "ansichten": [
+      "msgs"
+     ],
+     "ancres": []
+    }
+   ],
    "liens": [
     "chatRepository.archivieren>kv:chat:konv:*",
     "chatRepository.archivieren>kv:state:eventlog"
@@ -27894,6 +28213,24 @@
     "lnb",
     "projektmanager",
     "qm"
+   ],
+   "ecrans": [
+    {
+     "datei": "src/legacy/App.jsx",
+     "zeile": 8380,
+     "ecran": "PlanEdit",
+     "ansichten": [
+      "plan"
+     ],
+     "ancres": [
+      "barem.feinjustierung",
+      "barem.satz",
+      "k2-eigentum",
+      "kasten.baustelle-loeschen",
+      "kasten.luecken",
+      "kasten.nur-tag"
+     ]
+    }
    ],
    "liens": [
     "chatRepository.bloeckeVerschieben>kv:chat:konv:*",
@@ -27924,6 +28261,28 @@
     "qm",
     "mitarbeiter"
    ],
+   "ecrans": [
+    {
+     "datei": "src/modules/chat/components/DispoChatFaeden.jsx",
+     "zeile": 202,
+     "ecran": "DispoFaden",
+     "ansichten": [
+      "msgs"
+     ],
+     "ancres": [],
+     "durch": "src/modules/chat/hooks.js#useKonversation"
+    },
+    {
+     "datei": "src/modules/chat/components/MaChatSchichten.jsx",
+     "zeile": 262,
+     "ecran": "ChatFil",
+     "ansichten": [
+      "ma:chat"
+     ],
+     "ancres": [],
+     "durch": "src/modules/chat/hooks.js#useKonversation"
+    }
+   ],
    "liens": [
     "chatRepository.lesungZuruecknehmen>kv:chat:konv:*",
     "chatRepository.lesungZuruecknehmen>kv:state:eventlog"
@@ -27950,6 +28309,17 @@
     "lnb",
     "projektmanager",
     "qm"
+   ],
+   "ecrans": [
+    {
+     "datei": "src/modules/chat/components/DispoPosteingang.jsx",
+     "zeile": 89,
+     "ecran": "DispoPosteingang",
+     "ansichten": [
+      "msgs"
+     ],
+     "ancres": []
+    }
    ],
    "liens": [
     "chatRepository.reaktivieren>kv:chat:konv:*",
@@ -27979,6 +28349,48 @@
     "qm",
     "mitarbeiter"
    ],
+   "ecrans": [
+    {
+     "datei": "src/legacy/App.jsx",
+     "zeile": 2933,
+     "ecran": "App",
+     "ansichten": [
+      "*dispo",
+      "*ma"
+     ],
+     "ancres": [
+      "plan.import-vorschau"
+     ],
+     "durch": "src/lib/baustelleCascade.js#baustelleSidecarsLoeschen"
+    },
+    {
+     "datei": "src/legacy/App.jsx",
+     "zeile": 8523,
+     "ecran": "PlanEdit",
+     "ansichten": [
+      "plan"
+     ],
+     "ancres": [
+      "barem.feinjustierung",
+      "barem.satz",
+      "k2-eigentum",
+      "kasten.baustelle-loeschen",
+      "kasten.luecken",
+      "kasten.nur-tag"
+     ],
+     "durch": "src/lib/baustelleCascade.js#baustelleSidecarsLoeschen"
+    },
+    {
+     "datei": "src/modules/einsatzsteuerung/components/SaatPanel.jsx",
+     "zeile": 256,
+     "ecran": "SaatPanel",
+     "ansichten": [
+      "plan"
+     ],
+     "ancres": [],
+     "durch": "src/lib/baustelleCascade.js#baustelleSidecarsLoeschen"
+    }
+   ],
    "liens": [
     "dateienRepository.baustelleArchivieren>kv:state:dateien_archiv",
     "dateienRepository.baustelleArchivieren>kv:state:dateien_status",
@@ -28001,6 +28413,23 @@
     "kraftstoff",
     "lnb"
    ],
+   "ecrans": [
+    {
+     "datei": "src/modules/dateien/components/BaustellenPostfach.jsx",
+     "zeile": 811,
+     "ecran": "BaustellenPostfach",
+     "ansichten": [
+      "plan",
+      "postfach"
+     ],
+     "ancres": [
+      "bau-postfach-ln",
+      "bau-postfach.akte",
+      "bau-postfach.checkliste",
+      "bau-postfach.kontrolle"
+     ]
+    }
+   ],
    "liens": [
     "dateienRepository.fotoLoeschen>kv:state:baustellenfotos",
     "dateienRepository.fotoLoeschen>kv:state:eventlog"
@@ -28021,6 +28450,23 @@
     "fuhrpark",
     "kraftstoff",
     "lnb"
+   ],
+   "ecrans": [
+    {
+     "datei": "src/modules/dateien/components/BaustellenPostfach.jsx",
+     "zeile": 886,
+     "ecran": "BaustellenPostfach",
+     "ansichten": [
+      "plan",
+      "postfach"
+     ],
+     "ancres": [
+      "bau-postfach-ln",
+      "bau-postfach.akte",
+      "bau-postfach.checkliste",
+      "bau-postfach.kontrolle"
+     ]
+    }
    ],
    "liens": [
     "dateienRepository.fotoVerschieben>kv:state:baustellenfotos",
@@ -28044,6 +28490,23 @@
     "fuhrpark",
     "kraftstoff",
     "lnb"
+   ],
+   "ecrans": [
+    {
+     "datei": "src/modules/dateien/components/BaustellenPostfach.jsx",
+     "zeile": 846,
+     "ecran": "BaustellenPostfach",
+     "ansichten": [
+      "plan",
+      "postfach"
+     ],
+     "ancres": [
+      "bau-postfach-ln",
+      "bau-postfach.akte",
+      "bau-postfach.checkliste",
+      "bau-postfach.kontrolle"
+     ]
+    }
    ],
    "liens": [
     "dateienRepository.fotoWiederherstellen>kv:state:baustellenfotos",
@@ -28075,6 +28538,7 @@
     "qm",
     "mitarbeiter"
    ],
+   "motif": "aucun écran ne l'appelle, d'après la carte des références : du code mort, ou un appel par un nom calculé que la carte ne voit pas",
    "liens": [
     "dateienRepository.statusSetzen>kv:state:dateien_status",
     "dateienRepository.statusSetzen>kv:state:eventlog"
@@ -28096,6 +28560,66 @@
     "kraftstoff",
     "lnb"
    ],
+   "ecrans": [
+    {
+     "datei": "src/modules/datencenter/components/DatencenterView.jsx",
+     "zeile": 76,
+     "ecran": "DatencenterView",
+     "ansichten": [
+      "datencenter"
+     ],
+     "ancres": [
+      "datencenter.blicke",
+      "datencenter.fiche.oeffnen",
+      "datencenter.suche.gruende",
+      "datencenter.suche.stand",
+      "datencenter.suche.text-lesen",
+      "datencenter.suche.volltext"
+     ],
+     "durch": "src/modules/datencenter/hooks.js#useDatencenter"
+    },
+    {
+     "datei": "src/modules/datencenter/components/DokumentWaehler.jsx",
+     "zeile": 27,
+     "ecran": "DokumentWaehler",
+     "ansichten": [
+      "ln",
+      "plan",
+      "postfach"
+     ],
+     "ancres": [],
+     "durch": "src/modules/datencenter/hooks.js#useDatencenter"
+    },
+    {
+     "datei": "src/modules/datencenter/components/DatencenterView.jsx",
+     "zeile": 76,
+     "ecran": "DatencenterView",
+     "ansichten": [
+      "datencenter"
+     ],
+     "ancres": [
+      "datencenter.blicke",
+      "datencenter.fiche.oeffnen",
+      "datencenter.suche.gruende",
+      "datencenter.suche.stand",
+      "datencenter.suche.text-lesen",
+      "datencenter.suche.volltext"
+     ],
+     "durch": "src/modules/datencenter/hooks.js#useDatencenter"
+    },
+    {
+     "datei": "src/modules/datencenter/components/DokumentWaehler.jsx",
+     "zeile": 27,
+     "ecran": "DokumentWaehler",
+     "ansichten": [
+      "ln",
+      "plan",
+      "postfach"
+     ],
+     "ancres": [],
+     "durch": "src/modules/datencenter/hooks.js#useDatencenter"
+    }
+   ],
    "liens": [
     "datencenterRepository.einstellungenSpeichern>kv:state:datencenter",
     "datencenterRepository.einstellungenSpeichern>kv:state:eventlog"
@@ -28111,6 +28635,40 @@
     "gf",
     "teamleiter",
     "einsatzleiter"
+   ],
+   "ecrans": [
+    {
+     "datei": "src/legacy/App.jsx",
+     "zeile": 8603,
+     "ecran": "PlanEdit",
+     "ansichten": [
+      "plan"
+     ],
+     "ancres": [
+      "barem.feinjustierung",
+      "barem.satz",
+      "k2-eigentum",
+      "kasten.baustelle-loeschen",
+      "kasten.luecken",
+      "kasten.nur-tag"
+     ]
+    },
+    {
+     "datei": "src/legacy/App.jsx",
+     "zeile": 18055,
+     "ecran": "Stammdaten",
+     "ansichten": [
+      "stamm"
+     ],
+     "ancres": [
+      "stammdaten.kombinationen",
+      "stammdaten.kombinationen.aktiv",
+      "stammdaten.kombinationen.code",
+      "stammdaten.kombinationen.entfernen",
+      "stammdaten.kombinationen.erste",
+      "stammdaten.kombinationen.gueltigab"
+     ]
+    }
    ],
    "liens": [
     "distanzRepository.adresseGeaendert>kv:state:distanzmatrix",
@@ -28128,6 +28686,18 @@
     "teamleiter",
     "einsatzleiter"
    ],
+   "ecrans": [
+    {
+     "datei": "src/modules/einsatzsteuerung/components/SaatPanel.jsx",
+     "zeile": 301,
+     "ecran": "SaatPanel",
+     "ansichten": [
+      "plan"
+     ],
+     "ancres": [],
+     "durch": "src/modules/einsatzsteuerung/saat.js#distanzenPurgieren"
+    }
+   ],
    "liens": [
     "distanzRepository.entfernenWo>kv:state:distanzmatrix",
     "distanzRepository.entfernenWo>kv:state:eventlog"
@@ -28144,6 +28714,17 @@
     "teamleiter",
     "einsatzleiter"
    ],
+   "ecrans": [
+    {
+     "datei": "src/modules/einsatzsteuerung/components/GeoLauf.jsx",
+     "zeile": 191,
+     "ecran": "GeoLauf",
+     "ansichten": [
+      "plan"
+     ],
+     "ancres": []
+    }
+   ],
    "liens": [
     "distanzRepository.setzenViele>kv:state:distanzmatrix",
     "distanzRepository.setzenViele>kv:state:eventlog"
@@ -28155,6 +28736,7 @@
    "datei": "src/lib/dokument/ablage.js",
    "zeile": 462,
    "profile": [],
+   "motif": "aucun écran ne l'appelle, d'après la carte des références : du code mort, ou un appel par un nom calculé que la carte ne voit pas",
    "liens": [
     "dokumentAblage.entwurfAnlegen>kv:state:dokumente",
     "dokumentAblage.entwurfAnlegen>kv:state:eventlog"
@@ -28176,6 +28758,40 @@
     "kraftstoff",
     "lnb"
    ],
+   "ecrans": [
+    {
+     "datei": "src/modules/phasec/PhaseCSchirme.jsx",
+     "zeile": 674,
+     "ecran": "PhaseCSchirme",
+     "ansichten": [
+      "*dispo"
+     ],
+     "ancres": [
+      "phasec.anr-waehlen",
+      "phasec.anr-wahl",
+      "phasec.leer",
+      "phasec.leer-schliessen",
+      "phasec.panel",
+      "phasec.schliessen"
+     ]
+    },
+    {
+     "datei": "src/modules/phasec/PhaseCSchirme.jsx",
+     "zeile": 802,
+     "ecran": "PhaseCSchirme",
+     "ansichten": [
+      "*dispo"
+     ],
+     "ancres": [
+      "phasec.anr-waehlen",
+      "phasec.anr-wahl",
+      "phasec.leer",
+      "phasec.leer-schliessen",
+      "phasec.panel",
+      "phasec.schliessen"
+     ]
+    }
+   ],
    "liens": [
     "dokumentAblage.exportieren>kv:file:*",
     "dokumentAblage.exportieren>kv:state:dokumente",
@@ -28190,6 +28806,22 @@
    "zeile": 1020,
    "profile": [
     "mitarbeiter"
+   ],
+   "ecrans": [
+    {
+     "datei": "src/components/MaDokument.jsx",
+     "zeile": 169,
+     "ecran": "MaDokument",
+     "ansichten": [
+      "ma:heute"
+     ],
+     "ancres": [
+      "ma-dokument",
+      "ma-dokument-ohne-netz",
+      "ma-dokument-unterwegs",
+      "ma-dokument-unterwegs-geste"
+     ]
+    }
    ],
    "liens": [
     "dokumentAblage.geoeffnet>kv:state:dokumente",
@@ -28218,6 +28850,24 @@
     "projektmanager",
     "qm"
    ],
+   "ecrans": [
+    {
+     "datei": "src/modules/phasec/PhaseCSchirme.jsx",
+     "zeile": 595,
+     "ecran": "PhaseCSchirme",
+     "ansichten": [
+      "*dispo"
+     ],
+     "ancres": [
+      "phasec.anr-waehlen",
+      "phasec.anr-wahl",
+      "phasec.leer",
+      "phasec.leer-schliessen",
+      "phasec.panel",
+      "phasec.schliessen"
+     ]
+    }
+   ],
    "liens": [
     "dokumentAblage.geteilt>kv:state:dokumente",
     "dokumentAblage.geteilt>kv:state:eventlog"
@@ -28229,6 +28879,7 @@
    "datei": "src/lib/dokument/ablage.js",
    "zeile": 1071,
    "profile": [],
+   "motif": "aucun écran ne l'appelle, d'après la carte des références : du code mort, ou un appel par un nom calculé que la carte ne voit pas",
    "liens": [
     "dokumentAblage.heruntergeladen>kv:state:dokumente",
     "dokumentAblage.heruntergeladen>kv:state:eventlog"
@@ -28250,6 +28901,40 @@
     "kraftstoff",
     "lnb"
    ],
+   "ecrans": [
+    {
+     "datei": "src/modules/phasec/PhaseCSchirme.jsx",
+     "zeile": 830,
+     "ecran": "PhaseCSchirme",
+     "ansichten": [
+      "*dispo"
+     ],
+     "ancres": [
+      "phasec.anr-waehlen",
+      "phasec.anr-wahl",
+      "phasec.leer",
+      "phasec.leer-schliessen",
+      "phasec.panel",
+      "phasec.schliessen"
+     ]
+    },
+    {
+     "datei": "src/modules/phasec/PhaseCSchirme.jsx",
+     "zeile": 972,
+     "ecran": "PhaseCSchirme",
+     "ansichten": [
+      "*dispo"
+     ],
+     "ancres": [
+      "phasec.anr-waehlen",
+      "phasec.anr-wahl",
+      "phasec.leer",
+      "phasec.leer-schliessen",
+      "phasec.panel",
+      "phasec.schliessen"
+     ]
+    }
+   ],
    "liens": [
     "dokumentAblage.rueckgabe>kv:file:*",
     "dokumentAblage.rueckgabe>kv:state:dokumente",
@@ -28263,6 +28948,7 @@
    "datei": "src/lib/dokument/ablage.js",
    "zeile": 563,
    "profile": [],
+   "motif": "aucun écran ne l'appelle, d'après la carte des références : du code mort, ou un appel par un nom calculé que la carte ne voit pas",
    "liens": [
     "dokumentAblage.speichern>kv:state:dokumente",
     "dokumentAblage.speichern>kv:state:eventlog"
@@ -28284,6 +28970,40 @@
     "kraftstoff",
     "lnb"
    ],
+   "ecrans": [
+    {
+     "datei": "src/modules/phasec/PhaseCSchirme.jsx",
+     "zeile": 831,
+     "ecran": "PhaseCSchirme",
+     "ansichten": [
+      "*dispo"
+     ],
+     "ancres": [
+      "phasec.anr-waehlen",
+      "phasec.anr-wahl",
+      "phasec.leer",
+      "phasec.leer-schliessen",
+      "phasec.panel",
+      "phasec.schliessen"
+     ]
+    },
+    {
+     "datei": "src/modules/phasec/PhaseCSchirme.jsx",
+     "zeile": 973,
+     "ecran": "PhaseCSchirme",
+     "ansichten": [
+      "*dispo"
+     ],
+     "ancres": [
+      "phasec.anr-waehlen",
+      "phasec.anr-wahl",
+      "phasec.leer",
+      "phasec.leer-schliessen",
+      "phasec.panel",
+      "phasec.schliessen"
+     ]
+    }
+   ],
    "liens": [
     "dokumentAblage.versionAnlegen>kv:state:dokumente",
     "dokumentAblage.versionAnlegen>kv:state:eventlog"
@@ -28304,6 +29024,58 @@
     "fuhrpark",
     "kraftstoff",
     "lnb"
+   ],
+   "ecrans": [
+    {
+     "datei": "src/modules/ln/components/LnPostfach.jsx",
+     "zeile": 439,
+     "ecran": "LnPostfach",
+     "ansichten": [
+      "ln",
+      "plan",
+      "postfach"
+     ],
+     "ancres": [
+      "ln-postfach",
+      "ln-postfach.achse-",
+      "ln-postfach.achsen",
+      "ln-postfach.anfrage",
+      "ln-postfach.anfrage-kopieren",
+      "ln-postfach.anfrage-text"
+     ]
+    },
+    {
+     "datei": "src/modules/phasec/PhaseCSchirme.jsx",
+     "zeile": 829,
+     "ecran": "PhaseCSchirme",
+     "ansichten": [
+      "*dispo"
+     ],
+     "ancres": [
+      "phasec.anr-waehlen",
+      "phasec.anr-wahl",
+      "phasec.leer",
+      "phasec.leer-schliessen",
+      "phasec.panel",
+      "phasec.schliessen"
+     ]
+    },
+    {
+     "datei": "src/modules/phasec/PhaseCSchirme.jsx",
+     "zeile": 971,
+     "ecran": "PhaseCSchirme",
+     "ansichten": [
+      "*dispo"
+     ],
+     "ancres": [
+      "phasec.anr-waehlen",
+      "phasec.anr-wahl",
+      "phasec.leer",
+      "phasec.leer-schliessen",
+      "phasec.panel",
+      "phasec.schliessen"
+     ]
+    }
    ],
    "liens": [
     "dokumentAblage.zustand>kv:state:dokumente",
@@ -28332,6 +29104,24 @@
     "projektmanager",
     "qm"
    ],
+   "ecrans": [
+    {
+     "datei": "src/modules/dokumentation/components/DokumentationBereich.jsx",
+     "zeile": 146,
+     "ecran": "DokumentationBereich",
+     "ansichten": [
+      "dokumentation"
+     ],
+     "ancres": [
+      "dokumentation.aktion",
+      "dokumentation.anzeigen",
+      "dokumentation.archiv",
+      "dokumentation.meta",
+      "dokumentation.ohne-abteilung",
+      "dokumentation.schritte"
+     ]
+    }
+   ],
    "liens": [
     "dokumentationRepository.archivMitBelegen>kv:state:eventlog"
    ]
@@ -28342,6 +29132,7 @@
    "datei": "src/modules/dokumentation/repository.js",
    "zeile": 1031,
    "profile": [],
+   "motif": "aucun écran ne l'appelle, d'après la carte des références : du code mort, ou un appel par un nom calculé que la carte ne voit pas",
    "liens": [
     "dokumentationRepository.archivieren>kv:state:dokumentationen",
     "dokumentationRepository.archivieren>kv:state:eventlog"
@@ -28369,6 +29160,7 @@
     "projektmanager",
     "qm"
    ],
+   "motif": "aucun écran ne l'appelle, d'après la carte des références : du code mort, ou un appel par un nom calculé que la carte ne voit pas",
    "liens": [
     "dokumentationRepository.monatArchivieren>kv:state:eventlog"
    ]
@@ -28394,6 +29186,22 @@
     "lnb",
     "projektmanager",
     "qm"
+   ],
+   "ecrans": [
+    {
+     "datei": "src/modules/dokumentation/components/DokumentationBereich.jsx",
+     "zeile": 453,
+     "ecran": "PostfachDownload",
+     "ansichten": [
+      "fzadac",
+      "fzereignis",
+      "fzfahrten",
+      "fzfuehrerschein",
+      "fzkosten",
+      "fzliste"
+     ],
+     "ancres": []
+    }
    ],
    "liens": [
     "dokumentationRepository.postfachArchiv>kv:state:eventlog"
@@ -28421,6 +29229,24 @@
     "projektmanager",
     "qm"
    ],
+   "ecrans": [
+    {
+     "datei": "src/modules/dokumentation/components/DokumentationBereich.jsx",
+     "zeile": 188,
+     "ecran": "DokumentationBereich",
+     "ansichten": [
+      "dokumentation"
+     ],
+     "ancres": [
+      "dokumentation.aktion",
+      "dokumentation.anzeigen",
+      "dokumentation.archiv",
+      "dokumentation.meta",
+      "dokumentation.ohne-abteilung",
+      "dokumentation.schritte"
+     ]
+    }
+   ],
    "liens": [
     "dokumentationRepository.senden>kv:state:eventlog",
     "dokumentationRepository.senden>kv:state:notifv2",
@@ -28443,6 +29269,42 @@
     "kraftstoff",
     "lnb"
    ],
+   "ecrans": [
+    {
+     "datei": "src/modules/datencenter/components/DatencenterNachweisPaket.jsx",
+     "zeile": 47,
+     "ecran": "DatencenterNachweisPaket",
+     "ansichten": [
+      "datencenter"
+     ],
+     "ancres": [
+      "datencenter.nachweis-paket",
+      "datencenter.nachweis-paket.aussage",
+      "datencenter.nachweis-paket.bis",
+      "datencenter.nachweis-paket.deckung",
+      "datencenter.nachweis-paket.kasten",
+      "datencenter.nachweis-paket.offen"
+     ],
+     "durch": "src/modules/datencenter/nachweisPaketVorbereiten.js#nachweisPaketVorbereiten"
+    },
+    {
+     "datei": "src/modules/projekte/components/AkteAnsicht.jsx",
+     "zeile": 445,
+     "ecran": "AkteAnsicht",
+     "ansichten": [
+      "*dispo"
+     ],
+     "ancres": [
+      "akte.abschluss-oeffnen",
+      "akte.abschluss-schirm",
+      "akte.aktionen",
+      "akte.audit-aktionen",
+      "akte.audit-bilanz",
+      "akte.audit-kette"
+     ],
+     "durch": "src/modules/datencenter/nachweisPaketVorbereiten.js#nachweisPaketVorbereiten"
+    }
+   ],
    "liens": [
     "dokumentkatalogRepository.katalogBeobachten>kv:state:eventlog"
    ]
@@ -28453,6 +29315,7 @@
    "datei": "src/modules/datencenter/registerRepository.js",
    "zeile": 221,
    "profile": [],
+   "motif": "aucun écran ne l'appelle, d'après la carte des références : du code mort, ou un appel par un nom calculé que la carte ne voit pas",
    "liens": [
     "dokumentregisterRepository.ablegen>kv:state:eventlog"
    ]
@@ -28463,6 +29326,7 @@
    "datei": "src/modules/datencenter/registerRepository.js",
    "zeile": 297,
    "profile": [],
+   "motif": "aucun écran ne l'appelle, d'après la carte des références : du code mort, ou un appel par un nom calculé que la carte ne voit pas",
    "liens": [
     "dokumentregisterRepository.ablegenViele>kv:state:eventlog"
    ]
@@ -28473,6 +29337,7 @@
    "datei": "src/modules/datencenter/registerRepository.js",
    "zeile": 268,
    "profile": [],
+   "motif": "aucun écran ne l'appelle, d'après la carte des références : du code mort, ou un appel par un nom calculé que la carte ne voit pas",
    "liens": [
     "dokumentregisterRepository.ficheZuruecknehmen>kv:state:eventlog"
    ]
@@ -28483,6 +29348,7 @@
    "datei": "src/modules/datencenter/registerRepository.js",
    "zeile": 474,
    "profile": [],
+   "motif": "aucun écran ne l'appelle, d'après la carte des références : du code mort, ou un appel par un nom calculé que la carte ne voit pas",
    "liens": [
     "dokumentregisterZeigerRepository.vorschlagVerwerfen>kv:state:eventlog",
     "dokumentregisterZeigerRepository.vorschlagVerwerfen>kv:state:notifv2",
@@ -28495,6 +29361,7 @@
    "datei": "src/modules/datencenter/registerRepository.js",
    "zeile": 392,
    "profile": [],
+   "motif": "aucun écran ne l'appelle, d'après la carte des références : du code mort, ou un appel par un nom calculé que la carte ne voit pas",
    "liens": [
     "dokumentregisterZeigerRepository.zeigerSchliessen>kv:state:eventlog",
     "dokumentregisterZeigerRepository.zeigerSchliessen>kv:state:notifv2",
@@ -28507,6 +29374,7 @@
    "datei": "src/modules/datencenter/registerRepository.js",
    "zeile": 348,
    "profile": [],
+   "motif": "aucun écran ne l'appelle, d'après la carte des références : du code mort, ou un appel par un nom calculé que la carte ne voit pas",
    "liens": [
     "dokumentregisterZeigerRepository.zeigerSetzen>kv:state:eventlog",
     "dokumentregisterZeigerRepository.zeigerSetzen>kv:state:notifv2",
@@ -28519,6 +29387,7 @@
    "datei": "src/modules/datencenter/registerRepository.js",
    "zeile": 484,
    "profile": [],
+   "motif": "aucun écran ne l'appelle, d'après la carte des références : du code mort, ou un appel par un nom calculé que la carte ne voit pas",
    "liens": [
     "dokumentregisterZeigerRepository.zeigerSetzenViele>kv:state:eventlog"
    ]
@@ -28529,6 +29398,7 @@
    "datei": "src/modules/datencenter/registerRepository.js",
    "zeile": 425,
    "profile": [],
+   "motif": "aucun écran ne l'appelle, d'après la carte des références : du code mort, ou un appel par un nom calculé que la carte ne voit pas",
    "liens": [
     "dokumentregisterZeigerRepository.zeigerWiederOeffnen>kv:state:eventlog",
     "dokumentregisterZeigerRepository.zeigerWiederOeffnen>kv:state:notifv2",
@@ -28557,6 +29427,25 @@
     "projektmanager",
     "qm"
    ],
+   "ecrans": [
+    {
+     "datei": "src/legacy/App.jsx",
+     "zeile": 4418,
+     "ecran": "Dispo",
+     "ansichten": [
+      "*dispo"
+     ],
+     "ancres": [
+      "abw-volet",
+      "abw-volet-uebersicht",
+      "abw-volet-zeit",
+      "abweichungen.tor",
+      "assistent.tor",
+      "auditmappe.tor"
+     ],
+     "durch": "src/modules/smart/hooks.js#useDossiers"
+    }
+   ],
    "liens": [
     "dossierRepository.abgleichen>kv:state:dossiers",
     "dossierRepository.abgleichen>kv:state:eventlog"
@@ -28584,6 +29473,25 @@
     "projektmanager",
     "qm"
    ],
+   "ecrans": [
+    {
+     "datei": "src/legacy/App.jsx",
+     "zeile": 4418,
+     "ecran": "Dispo",
+     "ansichten": [
+      "*dispo"
+     ],
+     "ancres": [
+      "abw-volet",
+      "abw-volet-uebersicht",
+      "abw-volet-zeit",
+      "abweichungen.tor",
+      "assistent.tor",
+      "auditmappe.tor"
+     ],
+     "durch": "src/modules/smart/hooks.js#useDossiers"
+    }
+   ],
    "liens": [
     "dossierRepository.anlegen>kv:state:dossiers",
     "dossierRepository.anlegen>kv:state:eventlog"
@@ -28610,6 +29518,25 @@
     "lnb",
     "projektmanager",
     "qm"
+   ],
+   "ecrans": [
+    {
+     "datei": "src/legacy/App.jsx",
+     "zeile": 4418,
+     "ecran": "Dispo",
+     "ansichten": [
+      "*dispo"
+     ],
+     "ancres": [
+      "abw-volet",
+      "abw-volet-uebersicht",
+      "abw-volet-zeit",
+      "abweichungen.tor",
+      "assistent.tor",
+      "auditmappe.tor"
+     ],
+     "durch": "src/modules/smart/hooks.js#useDossiers"
+    }
    ],
    "liens": [
     "dossierRepository.aufschieben>kv:state:dossiers",
@@ -28641,6 +29568,25 @@
     "projektmanager",
     "qm"
    ],
+   "ecrans": [
+    {
+     "datei": "src/legacy/App.jsx",
+     "zeile": 4418,
+     "ecran": "Dispo",
+     "ansichten": [
+      "*dispo"
+     ],
+     "ancres": [
+      "abw-volet",
+      "abw-volet-uebersicht",
+      "abw-volet-zeit",
+      "abweichungen.tor",
+      "assistent.tor",
+      "auditmappe.tor"
+     ],
+     "durch": "src/modules/smart/hooks.js#useDossiers"
+    }
+   ],
    "liens": [
     "dossierRepository.entscheiden>kv:state:dossiers",
     "dossierRepository.entscheiden>kv:state:eventlog",
@@ -28671,6 +29617,25 @@
     "projektmanager",
     "qm"
    ],
+   "ecrans": [
+    {
+     "datei": "src/legacy/App.jsx",
+     "zeile": 4418,
+     "ecran": "Dispo",
+     "ansichten": [
+      "*dispo"
+     ],
+     "ancres": [
+      "abw-volet",
+      "abw-volet-uebersicht",
+      "abw-volet-zeit",
+      "abweichungen.tor",
+      "assistent.tor",
+      "auditmappe.tor"
+     ],
+     "durch": "src/modules/smart/hooks.js#useDossiers"
+    }
+   ],
    "liens": [
     "dossierRepository.ketteVermerken>kv:state:dossiers",
     "dossierRepository.ketteVermerken>kv:state:eventlog"
@@ -28697,6 +29662,25 @@
     "lnb",
     "projektmanager",
     "qm"
+   ],
+   "ecrans": [
+    {
+     "datei": "src/legacy/App.jsx",
+     "zeile": 4418,
+     "ecran": "Dispo",
+     "ansichten": [
+      "*dispo"
+     ],
+     "ancres": [
+      "abw-volet",
+      "abw-volet-uebersicht",
+      "abw-volet-zeit",
+      "abweichungen.tor",
+      "assistent.tor",
+      "auditmappe.tor"
+     ],
+     "durch": "src/modules/smart/hooks.js#useDossiers"
+    }
    ],
    "liens": [
     "dossierRepository.loesungBestaetigen>kv:state:dossiers",
@@ -28727,6 +29711,25 @@
     "projektmanager",
     "qm"
    ],
+   "ecrans": [
+    {
+     "datei": "src/legacy/App.jsx",
+     "zeile": 4418,
+     "ecran": "Dispo",
+     "ansichten": [
+      "*dispo"
+     ],
+     "ancres": [
+      "abw-volet",
+      "abw-volet-uebersicht",
+      "abw-volet-zeit",
+      "abweichungen.tor",
+      "assistent.tor",
+      "auditmappe.tor"
+     ],
+     "durch": "src/modules/smart/hooks.js#useDossiers"
+    }
+   ],
    "liens": [
     "dossierRepository.weitergeben>kv:state:dossiers",
     "dossierRepository.weitergeben>kv:state:eventlog",
@@ -28756,6 +29759,25 @@
     "projektmanager",
     "qm"
    ],
+   "ecrans": [
+    {
+     "datei": "src/legacy/App.jsx",
+     "zeile": 4418,
+     "ecran": "Dispo",
+     "ansichten": [
+      "*dispo"
+     ],
+     "ancres": [
+      "abw-volet",
+      "abw-volet-uebersicht",
+      "abw-volet-zeit",
+      "abweichungen.tor",
+      "assistent.tor",
+      "auditmappe.tor"
+     ],
+     "durch": "src/modules/smart/hooks.js#useDossiers"
+    }
+   ],
    "liens": [
     "dossierRepository.wiederOeffnen>kv:state:dossiers",
     "dossierRepository.wiederOeffnen>kv:state:eventlog",
@@ -28772,6 +29794,21 @@
    "profile": [
     "mitarbeiter"
    ],
+   "ecrans": [
+    {
+     "datei": "src/legacy/App.jsx",
+     "zeile": 20438,
+     "ecran": "MaPlan",
+     "ansichten": [
+      "ma:plan"
+     ],
+     "ancres": [
+      "ma-plan-naechste",
+      "ma-plan.push",
+      "ma-sakra-zeit"
+     ]
+    }
+   ],
    "liens": [
     "durchfuehrungRepository.sakraMeldung>kv:state:eventlog"
    ]
@@ -28786,6 +29823,24 @@
     "gf",
     "teamleiter",
     "einsatzleiter"
+   ],
+   "ecrans": [
+    {
+     "datei": "src/legacy/App.jsx",
+     "zeile": 11415,
+     "ecran": "PlanEdit",
+     "ansichten": [
+      "plan"
+     ],
+     "ancres": [
+      "barem.feinjustierung",
+      "barem.satz",
+      "k2-eigentum",
+      "kasten.baustelle-loeschen",
+      "kasten.luecken",
+      "kasten.nur-tag"
+     ]
+    }
    ],
    "liens": [
     "faelleRepository.antworten>kv:state:eventlog",
@@ -28802,6 +29857,17 @@
     "gf",
     "teamleiter",
     "einsatzleiter"
+   ],
+   "ecrans": [
+    {
+     "datei": "src/modules/einsatzsteuerung/components/SaatPanel.jsx",
+     "zeile": 296,
+     "ecran": "SaatPanel",
+     "ansichten": [
+      "plan"
+     ],
+     "ancres": []
+    }
    ],
    "liens": [
     "faelleRepository.entfernenWo>kv:state:eventlog",
@@ -28820,6 +29886,23 @@
     "fuhrpark",
     "fahrgemeinschaft"
    ],
+   "ecrans": [
+    {
+     "datei": "src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx",
+     "zeile": 186,
+     "ecran": "FahrgemeinschaftBereich",
+     "ansichten": [
+      "fahrgemeinschaft"
+     ],
+     "ancres": [
+      "fg.reiter-fahrten",
+      "fg.reiter-nichtoptimiert",
+      "fg.reiter-probleme",
+      "fg.reiter-statistik",
+      "fg.reiter-vorschlaege"
+     ]
+    }
+   ],
    "liens": [
     "fahrgemeinschaftRepository.aendern>kv:state:eventlog",
     "fahrgemeinschaftRepository.aendern>kv:state:fahrgemeinschaft"
@@ -28831,6 +29914,7 @@
    "datei": "src/modules/fahrgemeinschaft/repository.js",
    "zeile": 478,
    "profile": [],
+   "motif": "aucun écran ne l'appelle, d'après la carte des références : du code mort, ou un appel par un nom calculé que la carte ne voit pas",
    "liens": [
     "fahrgemeinschaftRepository.fahrerZurueck>kv:state:eventlog",
     "fahrgemeinschaftRepository.fahrerZurueck>kv:state:fahrgemeinschaft",
@@ -28862,6 +29946,7 @@
     "qm",
     "mitarbeiter"
    ],
+   "motif": "aucun écran ne l'appelle, d'après la carte des références : du code mort, ou un appel par un nom calculé que la carte ne voit pas",
    "liens": [
     "fahrgemeinschaftRepository.mitarbeiterEntfernt>kv:state:eventlog",
     "fahrgemeinschaftRepository.mitarbeiterEntfernt>kv:state:fahrgemeinschaft"
@@ -28879,6 +29964,24 @@
     "fuhrpark",
     "fahrgemeinschaft"
    ],
+   "ecrans": [
+    {
+     "datei": "src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx",
+     "zeile": 62,
+     "ecran": "FgVorschlaege",
+     "ansichten": [
+      "fahrgemeinschaft"
+     ],
+     "ancres": [
+      "fg.analyse",
+      "fg.baustelle-wahl",
+      "fg.bestaetigen",
+      "fg.entschieden",
+      "fg.treffpunkt-aendern",
+      "fg.vorschlaege"
+     ]
+    }
+   ],
    "liens": [
     "fahrgemeinschaftenRepository.aktualitaetPruefen>kv:state:eventlog",
     "fahrgemeinschaftenRepository.aktualitaetPruefen>kv:state:fahrgemeinschaft_probleme",
@@ -28893,6 +29996,7 @@
    "datei": "src/modules/fahrgemeinschaft/repository.js",
    "zeile": 1037,
    "profile": [],
+   "motif": "aucun écran ne l'appelle, d'après la carte des références : du code mort, ou un appel par un nom calculé que la carte ne voit pas",
    "liens": [
     "fahrgemeinschaftenRepository.fahrerAusgefallen>kv:state:eventlog",
     "fahrgemeinschaftenRepository.fahrerAusgefallen>kv:state:fahrgemeinschaft",
@@ -28907,6 +30011,7 @@
    "datei": "src/modules/fahrgemeinschaft/repository.js",
    "zeile": 1074,
    "profile": [],
+   "motif": "aucun écran ne l'appelle, d'après la carte des références : du code mort, ou un appel par un nom calculé que la carte ne voit pas",
    "liens": [
     "fahrgemeinschaftenRepository.fahrerZurueck>kv:state:eventlog",
     "fahrgemeinschaftenRepository.fahrerZurueck>kv:state:fahrgemeinschaft",
@@ -28938,6 +30043,7 @@
     "qm",
     "mitarbeiter"
    ],
+   "motif": "aucun écran ne l'appelle, d'après la carte des références : du code mort, ou un appel par un nom calculé que la carte ne voit pas",
    "liens": [
     "fahrgemeinschaftenRepository.mitarbeiterEntfernt>kv:state:eventlog",
     "fahrgemeinschaftenRepository.mitarbeiterEntfernt>kv:state:fahrgemeinschaften",
@@ -28967,6 +30073,24 @@
     "projektmanager",
     "qm"
    ],
+   "ecrans": [
+    {
+     "datei": "src/legacy/App.jsx",
+     "zeile": 8802,
+     "ecran": "PlanEdit",
+     "ansichten": [
+      "plan"
+     ],
+     "ancres": [
+      "barem.feinjustierung",
+      "barem.satz",
+      "k2-eigentum",
+      "kasten.baustelle-loeschen",
+      "kasten.luecken",
+      "kasten.nur-tag"
+     ]
+    }
+   ],
    "liens": [
     "fahrgemeinschaftenRepository.stornoKaskade>kv:state:eventlog",
     "fahrgemeinschaftenRepository.stornoKaskade>kv:state:fahrgemeinschaft_probleme",
@@ -28981,6 +30105,7 @@
    "datei": "src/modules/fahrgemeinschaft/repository.js",
    "zeile": 688,
    "profile": [],
+   "motif": "aucun écran ne l'appelle, d'après la carte des références : du code mort, ou un appel par un nom calculé que la carte ne voit pas",
    "liens": [
     "fgVorschlagRepository.entfernen>kv:state:eventlog",
     "fgVorschlagRepository.entfernen>kv:state:fahrgemeinschaft_vorschlaege"
@@ -29009,6 +30134,7 @@
     "qm",
     "mitarbeiter"
    ],
+   "motif": "aucun écran ne l'appelle, d'après la carte des références : du code mort, ou un appel par un nom calculé que la carte ne voit pas",
    "liens": [
     "fuhrparkRepository.mitarbeiterEntfernt>kv:state:fuhrpark"
    ]
@@ -29023,6 +30149,19 @@
     "gf",
     "teamleiter",
     "mitarbeiter"
+   ],
+   "ecrans": [
+    {
+     "datei": "src/modules/ln/components/SakraKanal.jsx",
+     "zeile": 24,
+     "ecran": "SakraKanal",
+     "ansichten": [
+      "ln",
+      "ma:antr"
+     ],
+     "ancres": [],
+     "durch": "src/modules/ln/hooks.js#useSakraKanal"
+    }
    ],
    "liens": [
     "kanalRepository.alsGelesen>kv:state:sakrakanal"
@@ -29039,6 +30178,19 @@
     "teamleiter",
     "mitarbeiter"
    ],
+   "ecrans": [
+    {
+     "datei": "src/modules/ln/components/SakraKanal.jsx",
+     "zeile": 24,
+     "ecran": "SakraKanal",
+     "ansichten": [
+      "ln",
+      "ma:antr"
+     ],
+     "ancres": [],
+     "durch": "src/modules/ln/hooks.js#useSakraKanal"
+    }
+   ],
    "liens": [
     "kanalRepository.pinnen>kv:state:eventlog",
     "kanalRepository.pinnen>kv:state:sakrakanal"
@@ -29050,6 +30202,7 @@
    "datei": "src/lib/ketten/repository.js",
    "zeile": 961,
    "profile": [],
+   "motif": "aucun écran ne l'appelle, d'après la carte des références : du code mort, ou un appel par un nom calculé que la carte ne voit pas",
    "liens": [
     "kettenRepository.abbrechen>kv:state:eventlog",
     "kettenRepository.abbrechen>kv:state:ketten"
@@ -29065,6 +30218,27 @@
     "gf",
     "teamleiter",
     "einsatzleiter"
+   ],
+   "ecrans": [
+    {
+     "datei": "src/modules/ketten/components/ErsatzKetteHost.jsx",
+     "zeile": 108,
+     "ecran": "ErsatzKetteHost",
+     "ansichten": [
+      "*dispo",
+      "bestaetigungen",
+      "dokumente",
+      "kosten",
+      "medizinisch",
+      "plan"
+     ],
+     "ancres": [
+      "kette.dossier-oeffnen",
+      "kette.host",
+      "kette.host-refus",
+      "kette.host-schliessen"
+     ]
+    }
    ],
    "liens": [
     "kettenRepository.freigeben>kv:state:eventlog",
@@ -29084,6 +30258,27 @@
     "teamleiter",
     "einsatzleiter"
    ],
+   "ecrans": [
+    {
+     "datei": "src/modules/ketten/components/ErsatzKetteHost.jsx",
+     "zeile": 109,
+     "ecran": "ErsatzKetteHost",
+     "ansichten": [
+      "*dispo",
+      "bestaetigungen",
+      "dokumente",
+      "kosten",
+      "medizinisch",
+      "plan"
+     ],
+     "ancres": [
+      "kette.dossier-oeffnen",
+      "kette.host",
+      "kette.host-refus",
+      "kette.host-schliessen"
+     ]
+    }
+   ],
    "liens": [
     "kettenRepository.schrittAusfuehren>kv:state:eventlog",
     "kettenRepository.schrittAusfuehren>kv:state:ketten"
@@ -29095,6 +30290,7 @@
    "datei": "src/lib/ketten/repository.js",
    "zeile": 879,
    "profile": [],
+   "motif": "aucun écran ne l'appelle, d'après la carte des références : du code mort, ou un appel par un nom calculé que la carte ne voit pas",
    "liens": [
     "kettenRepository.schrittWiederholen>kv:state:eventlog",
     "kettenRepository.schrittWiederholen>kv:state:ketten"
@@ -29110,6 +30306,27 @@
     "gf",
     "teamleiter",
     "einsatzleiter"
+   ],
+   "ecrans": [
+    {
+     "datei": "src/modules/ketten/components/ErsatzKetteHost.jsx",
+     "zeile": 111,
+     "ecran": "ErsatzKetteHost",
+     "ansichten": [
+      "*dispo",
+      "bestaetigungen",
+      "dokumente",
+      "kosten",
+      "medizinisch",
+      "plan"
+     ],
+     "ancres": [
+      "kette.dossier-oeffnen",
+      "kette.host",
+      "kette.host-refus",
+      "kette.host-schliessen"
+     ]
+    }
    ],
    "liens": [
     "kettenRepository.schrittZurueckziehen>kv:state:eventlog",
@@ -29129,6 +30346,27 @@
     "teamleiter",
     "einsatzleiter"
    ],
+   "ecrans": [
+    {
+     "datei": "src/modules/ketten/components/ErsatzKetteHost.jsx",
+     "zeile": 107,
+     "ecran": "ErsatzKetteHost",
+     "ansichten": [
+      "*dispo",
+      "bestaetigungen",
+      "dokumente",
+      "kosten",
+      "medizinisch",
+      "plan"
+     ],
+     "ancres": [
+      "kette.dossier-oeffnen",
+      "kette.host",
+      "kette.host-refus",
+      "kette.host-schliessen"
+     ]
+    }
+   ],
    "liens": [
     "kettenRepository.starten>kv:state:eventlog",
     "kettenRepository.starten>kv:state:ketten",
@@ -29146,6 +30384,46 @@
     "gf",
     "teamleiter",
     "einsatzleiter"
+   ],
+   "ecrans": [
+    {
+     "datei": "src/modules/ketten/components/ErsatzKetteHost.jsx",
+     "zeile": 99,
+     "ecran": "ErsatzKetteHost",
+     "ansichten": [
+      "*dispo",
+      "bestaetigungen",
+      "dokumente",
+      "kosten",
+      "medizinisch",
+      "plan"
+     ],
+     "ancres": [
+      "kette.dossier-oeffnen",
+      "kette.host",
+      "kette.host-refus",
+      "kette.host-schliessen"
+     ]
+    },
+    {
+     "datei": "src/modules/ketten/components/ErsatzKetteHost.jsx",
+     "zeile": 105,
+     "ecran": "ErsatzKetteHost",
+     "ansichten": [
+      "*dispo",
+      "bestaetigungen",
+      "dokumente",
+      "kosten",
+      "medizinisch",
+      "plan"
+     ],
+     "ancres": [
+      "kette.dossier-oeffnen",
+      "kette.host",
+      "kette.host-refus",
+      "kette.host-schliessen"
+     ]
+    }
    ],
    "liens": [
     "kettenRepository.vorbereiten>kv:state:eventlog",
@@ -29174,6 +30452,57 @@
     "projektmanager",
     "qm"
    ],
+   "ecrans": [
+    {
+     "datei": "src/legacy/App.jsx",
+     "zeile": 4422,
+     "ecran": "Dispo",
+     "ansichten": [
+      "*dispo"
+     ],
+     "ancres": [
+      "abw-volet",
+      "abw-volet-uebersicht",
+      "abw-volet-zeit",
+      "abweichungen.tor",
+      "assistent.tor",
+      "auditmappe.tor"
+     ],
+     "durch": "src/modules/koordination/hooks.js#useKoordination"
+    },
+    {
+     "datei": "src/modules/koordination/components/GfCockpit.jsx",
+     "zeile": 1064,
+     "ecran": "GfCockpit",
+     "ansichten": [
+      "berichte",
+      "entscheidungen",
+      "gfcockpit"
+     ],
+     "ancres": [],
+     "durch": "src/modules/koordination/hooks.js#useKoordination"
+    },
+    {
+     "datei": "src/modules/koordination/components/KoordinationWaechter.jsx",
+     "zeile": 44,
+     "ecran": "KoordinationWaechter",
+     "ansichten": [
+      "*dispo"
+     ],
+     "ancres": [],
+     "durch": "src/modules/koordination/hooks.js#useKoordination"
+    },
+    {
+     "datei": "src/modules/koordination/components/MeineZiele.jsx",
+     "zeile": 241,
+     "ecran": "MeineZiele",
+     "ansichten": [
+      "todos"
+     ],
+     "ancres": [],
+     "durch": "src/modules/koordination/hooks.js#useKoordination"
+    }
+   ],
    "liens": [
     "koordinationRepository.berichtAnlageEntfernen>kv:state:eventlog",
     "koordinationRepository.berichtAnlageEntfernen>kv:state:koordination"
@@ -29200,6 +30529,57 @@
     "lnb",
     "projektmanager",
     "qm"
+   ],
+   "ecrans": [
+    {
+     "datei": "src/legacy/App.jsx",
+     "zeile": 4422,
+     "ecran": "Dispo",
+     "ansichten": [
+      "*dispo"
+     ],
+     "ancres": [
+      "abw-volet",
+      "abw-volet-uebersicht",
+      "abw-volet-zeit",
+      "abweichungen.tor",
+      "assistent.tor",
+      "auditmappe.tor"
+     ],
+     "durch": "src/modules/koordination/hooks.js#useKoordination"
+    },
+    {
+     "datei": "src/modules/koordination/components/GfCockpit.jsx",
+     "zeile": 1064,
+     "ecran": "GfCockpit",
+     "ansichten": [
+      "berichte",
+      "entscheidungen",
+      "gfcockpit"
+     ],
+     "ancres": [],
+     "durch": "src/modules/koordination/hooks.js#useKoordination"
+    },
+    {
+     "datei": "src/modules/koordination/components/KoordinationWaechter.jsx",
+     "zeile": 44,
+     "ecran": "KoordinationWaechter",
+     "ansichten": [
+      "*dispo"
+     ],
+     "ancres": [],
+     "durch": "src/modules/koordination/hooks.js#useKoordination"
+    },
+    {
+     "datei": "src/modules/koordination/components/MeineZiele.jsx",
+     "zeile": 241,
+     "ecran": "MeineZiele",
+     "ansichten": [
+      "todos"
+     ],
+     "ancres": [],
+     "durch": "src/modules/koordination/hooks.js#useKoordination"
+    }
    ],
    "liens": [
     "koordinationRepository.berichtGelesen>kv:state:eventlog",
@@ -29230,6 +30610,57 @@
     "projektmanager",
     "qm"
    ],
+   "ecrans": [
+    {
+     "datei": "src/legacy/App.jsx",
+     "zeile": 4422,
+     "ecran": "Dispo",
+     "ansichten": [
+      "*dispo"
+     ],
+     "ancres": [
+      "abw-volet",
+      "abw-volet-uebersicht",
+      "abw-volet-zeit",
+      "abweichungen.tor",
+      "assistent.tor",
+      "auditmappe.tor"
+     ],
+     "durch": "src/modules/koordination/hooks.js#useKoordination"
+    },
+    {
+     "datei": "src/modules/koordination/components/GfCockpit.jsx",
+     "zeile": 1064,
+     "ecran": "GfCockpit",
+     "ansichten": [
+      "berichte",
+      "entscheidungen",
+      "gfcockpit"
+     ],
+     "ancres": [],
+     "durch": "src/modules/koordination/hooks.js#useKoordination"
+    },
+    {
+     "datei": "src/modules/koordination/components/KoordinationWaechter.jsx",
+     "zeile": 44,
+     "ecran": "KoordinationWaechter",
+     "ansichten": [
+      "*dispo"
+     ],
+     "ancres": [],
+     "durch": "src/modules/koordination/hooks.js#useKoordination"
+    },
+    {
+     "datei": "src/modules/koordination/components/MeineZiele.jsx",
+     "zeile": 241,
+     "ecran": "MeineZiele",
+     "ansichten": [
+      "todos"
+     ],
+     "ancres": [],
+     "durch": "src/modules/koordination/hooks.js#useKoordination"
+    }
+   ],
    "liens": [
     "koordinationRepository.berichtStatusSetzen>kv:state:eventlog",
     "koordinationRepository.berichtStatusSetzen>kv:state:koordination",
@@ -29259,6 +30690,57 @@
     "projektmanager",
     "qm"
    ],
+   "ecrans": [
+    {
+     "datei": "src/legacy/App.jsx",
+     "zeile": 4422,
+     "ecran": "Dispo",
+     "ansichten": [
+      "*dispo"
+     ],
+     "ancres": [
+      "abw-volet",
+      "abw-volet-uebersicht",
+      "abw-volet-zeit",
+      "abweichungen.tor",
+      "assistent.tor",
+      "auditmappe.tor"
+     ],
+     "durch": "src/modules/koordination/hooks.js#useKoordination"
+    },
+    {
+     "datei": "src/modules/koordination/components/GfCockpit.jsx",
+     "zeile": 1064,
+     "ecran": "GfCockpit",
+     "ansichten": [
+      "berichte",
+      "entscheidungen",
+      "gfcockpit"
+     ],
+     "ancres": [],
+     "durch": "src/modules/koordination/hooks.js#useKoordination"
+    },
+    {
+     "datei": "src/modules/koordination/components/KoordinationWaechter.jsx",
+     "zeile": 44,
+     "ecran": "KoordinationWaechter",
+     "ansichten": [
+      "*dispo"
+     ],
+     "ancres": [],
+     "durch": "src/modules/koordination/hooks.js#useKoordination"
+    },
+    {
+     "datei": "src/modules/koordination/components/MeineZiele.jsx",
+     "zeile": 241,
+     "ecran": "MeineZiele",
+     "ansichten": [
+      "todos"
+     ],
+     "ancres": [],
+     "durch": "src/modules/koordination/hooks.js#useKoordination"
+    }
+   ],
    "liens": [
     "koordinationRepository.entscheidungAblehnen>kv:state:eventlog",
     "koordinationRepository.entscheidungAblehnen>kv:state:koordination",
@@ -29287,6 +30769,57 @@
     "lnb",
     "projektmanager",
     "qm"
+   ],
+   "ecrans": [
+    {
+     "datei": "src/legacy/App.jsx",
+     "zeile": 4422,
+     "ecran": "Dispo",
+     "ansichten": [
+      "*dispo"
+     ],
+     "ancres": [
+      "abw-volet",
+      "abw-volet-uebersicht",
+      "abw-volet-zeit",
+      "abweichungen.tor",
+      "assistent.tor",
+      "auditmappe.tor"
+     ],
+     "durch": "src/modules/koordination/hooks.js#useKoordination"
+    },
+    {
+     "datei": "src/modules/koordination/components/GfCockpit.jsx",
+     "zeile": 1064,
+     "ecran": "GfCockpit",
+     "ansichten": [
+      "berichte",
+      "entscheidungen",
+      "gfcockpit"
+     ],
+     "ancres": [],
+     "durch": "src/modules/koordination/hooks.js#useKoordination"
+    },
+    {
+     "datei": "src/modules/koordination/components/KoordinationWaechter.jsx",
+     "zeile": 44,
+     "ecran": "KoordinationWaechter",
+     "ansichten": [
+      "*dispo"
+     ],
+     "ancres": [],
+     "durch": "src/modules/koordination/hooks.js#useKoordination"
+    },
+    {
+     "datei": "src/modules/koordination/components/MeineZiele.jsx",
+     "zeile": 241,
+     "ecran": "MeineZiele",
+     "ansichten": [
+      "todos"
+     ],
+     "ancres": [],
+     "durch": "src/modules/koordination/hooks.js#useKoordination"
+    }
    ],
    "liens": [
     "koordinationRepository.entscheidungAufschubZuruecknehmen>kv:state:eventlog",
@@ -29318,6 +30851,57 @@
     "qm",
     "mitarbeiter"
    ],
+   "ecrans": [
+    {
+     "datei": "src/legacy/App.jsx",
+     "zeile": 4422,
+     "ecran": "Dispo",
+     "ansichten": [
+      "*dispo"
+     ],
+     "ancres": [
+      "abw-volet",
+      "abw-volet-uebersicht",
+      "abw-volet-zeit",
+      "abweichungen.tor",
+      "assistent.tor",
+      "auditmappe.tor"
+     ],
+     "durch": "src/modules/koordination/hooks.js#useKoordination"
+    },
+    {
+     "datei": "src/modules/koordination/components/GfCockpit.jsx",
+     "zeile": 1064,
+     "ecran": "GfCockpit",
+     "ansichten": [
+      "berichte",
+      "entscheidungen",
+      "gfcockpit"
+     ],
+     "ancres": [],
+     "durch": "src/modules/koordination/hooks.js#useKoordination"
+    },
+    {
+     "datei": "src/modules/koordination/components/KoordinationWaechter.jsx",
+     "zeile": 44,
+     "ecran": "KoordinationWaechter",
+     "ansichten": [
+      "*dispo"
+     ],
+     "ancres": [],
+     "durch": "src/modules/koordination/hooks.js#useKoordination"
+    },
+    {
+     "datei": "src/modules/koordination/components/MeineZiele.jsx",
+     "zeile": 241,
+     "ecran": "MeineZiele",
+     "ansichten": [
+      "todos"
+     ],
+     "ancres": [],
+     "durch": "src/modules/koordination/hooks.js#useKoordination"
+    }
+   ],
    "liens": [
     "koordinationRepository.entscheidungSchliessen>kv:state:eventlog",
     "koordinationRepository.entscheidungSchliessen>kv:state:koordination",
@@ -29348,6 +30932,57 @@
     "qm",
     "mitarbeiter"
    ],
+   "ecrans": [
+    {
+     "datei": "src/legacy/App.jsx",
+     "zeile": 4422,
+     "ecran": "Dispo",
+     "ansichten": [
+      "*dispo"
+     ],
+     "ancres": [
+      "abw-volet",
+      "abw-volet-uebersicht",
+      "abw-volet-zeit",
+      "abweichungen.tor",
+      "assistent.tor",
+      "auditmappe.tor"
+     ],
+     "durch": "src/modules/koordination/hooks.js#useKoordination"
+    },
+    {
+     "datei": "src/modules/koordination/components/GfCockpit.jsx",
+     "zeile": 1064,
+     "ecran": "GfCockpit",
+     "ansichten": [
+      "berichte",
+      "entscheidungen",
+      "gfcockpit"
+     ],
+     "ancres": [],
+     "durch": "src/modules/koordination/hooks.js#useKoordination"
+    },
+    {
+     "datei": "src/modules/koordination/components/KoordinationWaechter.jsx",
+     "zeile": 44,
+     "ecran": "KoordinationWaechter",
+     "ansichten": [
+      "*dispo"
+     ],
+     "ancres": [],
+     "durch": "src/modules/koordination/hooks.js#useKoordination"
+    },
+    {
+     "datei": "src/modules/koordination/components/MeineZiele.jsx",
+     "zeile": 241,
+     "ecran": "MeineZiele",
+     "ansichten": [
+      "todos"
+     ],
+     "ancres": [],
+     "durch": "src/modules/koordination/hooks.js#useKoordination"
+    }
+   ],
    "liens": [
     "koordinationRepository.entscheidungVertagen>kv:state:eventlog",
     "koordinationRepository.entscheidungVertagen>kv:state:koordination",
@@ -29377,6 +31012,57 @@
     "projektmanager",
     "qm"
    ],
+   "ecrans": [
+    {
+     "datei": "src/legacy/App.jsx",
+     "zeile": 4422,
+     "ecran": "Dispo",
+     "ansichten": [
+      "*dispo"
+     ],
+     "ancres": [
+      "abw-volet",
+      "abw-volet-uebersicht",
+      "abw-volet-zeit",
+      "abweichungen.tor",
+      "assistent.tor",
+      "auditmappe.tor"
+     ],
+     "durch": "src/modules/koordination/hooks.js#useKoordination"
+    },
+    {
+     "datei": "src/modules/koordination/components/GfCockpit.jsx",
+     "zeile": 1064,
+     "ecran": "GfCockpit",
+     "ansichten": [
+      "berichte",
+      "entscheidungen",
+      "gfcockpit"
+     ],
+     "ancres": [],
+     "durch": "src/modules/koordination/hooks.js#useKoordination"
+    },
+    {
+     "datei": "src/modules/koordination/components/KoordinationWaechter.jsx",
+     "zeile": 44,
+     "ecran": "KoordinationWaechter",
+     "ansichten": [
+      "*dispo"
+     ],
+     "ancres": [],
+     "durch": "src/modules/koordination/hooks.js#useKoordination"
+    },
+    {
+     "datei": "src/modules/koordination/components/MeineZiele.jsx",
+     "zeile": 241,
+     "ecran": "MeineZiele",
+     "ansichten": [
+      "todos"
+     ],
+     "ancres": [],
+     "durch": "src/modules/koordination/hooks.js#useKoordination"
+    }
+   ],
    "liens": [
     "koordinationRepository.entscheidungZuruecknehmen>kv:state:eventlog",
     "koordinationRepository.entscheidungZuruecknehmen>kv:state:koordination",
@@ -29394,6 +31080,57 @@
     "gf",
     "lohn"
    ],
+   "ecrans": [
+    {
+     "datei": "src/legacy/App.jsx",
+     "zeile": 18356,
+     "ecran": "Stammdaten",
+     "ansichten": [
+      "stamm"
+     ],
+     "ancres": [
+      "stammdaten.kombinationen",
+      "stammdaten.kombinationen.aktiv",
+      "stammdaten.kombinationen.code",
+      "stammdaten.kombinationen.entfernen",
+      "stammdaten.kombinationen.erste",
+      "stammdaten.kombinationen.gueltigab"
+     ],
+     "durch": "src/modules/kraftstoff/hooks.js#useLohnabzuege"
+    },
+    {
+     "datei": "src/modules/lohn/components/LohnBereich.jsx",
+     "zeile": 410,
+     "ecran": "MonatTab",
+     "ansichten": [
+      "lohnauto"
+     ],
+     "ancres": [
+      "lohn.export-gesamt"
+     ],
+     "durch": "src/modules/kraftstoff/hooks.js#useLohnabzuege"
+    },
+    {
+     "datei": "src/modules/lohn/components/LohnBereich.jsx",
+     "zeile": 1276,
+     "ecran": "VerlaufTab",
+     "ansichten": [
+      "lohnauto"
+     ],
+     "ancres": [],
+     "durch": "src/modules/kraftstoff/hooks.js#useLohnabzuege"
+    },
+    {
+     "datei": "src/modules/lohn/components/LohnabzuegeTab.jsx",
+     "zeile": 216,
+     "ecran": "LohnabzuegeTab",
+     "ansichten": [
+      "lohnauto"
+     ],
+     "ancres": [],
+     "durch": "src/modules/kraftstoff/hooks.js#useLohnabzuege"
+    }
+   ],
    "liens": [
     "kraftstoffRepository.lohnabzugAblehnen>kv:state:eventlog",
     "kraftstoffRepository.lohnabzugAblehnen>kv:state:fuelreq",
@@ -29408,6 +31145,45 @@
    "zeile": 2365,
    "profile": [
     "mitarbeiter"
+   ],
+   "ecrans": [
+    {
+     "datei": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx",
+     "zeile": 148,
+     "ecran": "KraftstoffAnfrage",
+     "ansichten": [
+      "ma:antr"
+     ],
+     "ancres": [
+      "kraftstoff.motiv-",
+      "kraftstoff.motiv-schicht",
+      "kraftstoff.schicht-heute",
+      "kraftstoff.schicht-heute-uebernehmen"
+     ],
+     "durch": "src/modules/kraftstoff/hooks.js#useKraftstoff"
+    },
+    {
+     "datei": "src/modules/kraftstoff/components/MeineAnfragen.jsx",
+     "zeile": 309,
+     "ecran": "MeineAnfragen",
+     "ansichten": [
+      "ma:antr"
+     ],
+     "ancres": [],
+     "durch": "src/modules/kraftstoff/hooks.js#useKraftstoff"
+    },
+    {
+     "datei": "src/modules/kraftstoff/components/VerbrauchMeineWoche.jsx",
+     "zeile": 32,
+     "ecran": "VerbrauchMeineWoche",
+     "ansichten": [
+      "ma:antr"
+     ],
+     "ancres": [
+      "kraftstoff.meine-woche"
+     ],
+     "durch": "src/modules/kraftstoff/hooks.js#useKraftstoff"
+    }
    ],
    "liens": [
     "kraftstoffRepository.tuevAbweisen>kv:state:eventlog",
@@ -29424,6 +31200,20 @@
     "master",
     "gf",
     "teamleiter"
+   ],
+   "ecrans": [
+    {
+     "datei": "src/modules/erfahrung/components/ErfahrungAbschnitt.jsx",
+     "zeile": 417,
+     "ecran": "ErfahrungAbschnitt",
+     "ansichten": [
+      "ln",
+      "material",
+      "matverfolgung",
+      "unterkunft"
+     ],
+     "ancres": []
+    }
    ],
    "liens": [
     "lehrenRepository.lehreSchliessen>kv:state:eventlog",
@@ -29442,6 +31232,20 @@
     "gf",
     "teamleiter"
    ],
+   "ecrans": [
+    {
+     "datei": "src/modules/erfahrung/components/ErfahrungAbschnitt.jsx",
+     "zeile": 411,
+     "ecran": "ErfahrungAbschnitt",
+     "ansichten": [
+      "ln",
+      "material",
+      "matverfolgung",
+      "unterkunft"
+     ],
+     "ancres": []
+    }
+   ],
    "liens": [
     "lehrenRepository.lehreSchreiben>kv:state:eventlog",
     "lehrenRepository.lehreSchreiben>kv:state:lehren"
@@ -29456,6 +31260,20 @@
     "master",
     "gf",
     "teamleiter"
+   ],
+   "ecrans": [
+    {
+     "datei": "src/modules/erfahrung/components/ErfahrungAbschnitt.jsx",
+     "zeile": 423,
+     "ecran": "ErfahrungAbschnitt",
+     "ansichten": [
+      "ln",
+      "material",
+      "matverfolgung",
+      "unterkunft"
+     ],
+     "ancres": []
+    }
    ],
    "liens": [
     "lehrenRepository.lehreWiederoeffnen>kv:state:eventlog",
@@ -29476,6 +31294,42 @@
     "lnb",
     "qm"
    ],
+   "ecrans": [
+    {
+     "datei": "src/modules/ln/components/LnManagementView.jsx",
+     "zeile": 163,
+     "ecran": "LnManagementView",
+     "ansichten": [
+      "ln"
+     ],
+     "ancres": [
+      "ln-praesenz-zeit",
+      "ln-volet-dossier",
+      "ln-volet-postfach",
+      "ln-volet-praesenz",
+      "ln.dateien.abgeleitet",
+      "ln.kasten.abgeleitet"
+     ],
+     "durch": "src/modules/ln/hooks.js#useLnManagement"
+    },
+    {
+     "datei": "src/modules/ln/components/LnManagementView.jsx",
+     "zeile": 163,
+     "ecran": "LnManagementView",
+     "ansichten": [
+      "ln"
+     ],
+     "ancres": [
+      "ln-praesenz-zeit",
+      "ln-volet-dossier",
+      "ln-volet-postfach",
+      "ln-volet-praesenz",
+      "ln.dateien.abgeleitet",
+      "ln.kasten.abgeleitet"
+     ],
+     "durch": "src/modules/ln/hooks.js#useLnManagement"
+    }
+   ],
    "liens": [
     "lnAnfrageRepository.erledigen>kv:state:lnanfragen"
    ]
@@ -29489,6 +31343,17 @@
     "master",
     "gf",
     "lnb"
+   ],
+   "ecrans": [
+    {
+     "datei": "src/legacy/App.jsx",
+     "zeile": 14357,
+     "ecran": "LnDossierMontage",
+     "ansichten": [
+      "ln"
+     ],
+     "ancres": []
+    }
    ],
    "liens": [
     "lnDossierRepository.phaseSetzen>kv:state:eventlog",
@@ -29507,6 +31372,17 @@
     "gf",
     "lnb"
    ],
+   "ecrans": [
+    {
+     "datei": "src/legacy/App.jsx",
+     "zeile": 14358,
+     "ecran": "LnDossierMontage",
+     "ansichten": [
+      "ln"
+     ],
+     "ancres": []
+    }
+   ],
    "liens": [
     "lnDossierRepository.phaseZuruecknehmen>kv:state:eventlog",
     "lnDossierRepository.phaseZuruecknehmen>kv:state:ln",
@@ -29523,6 +31399,25 @@
     "master",
     "gf",
     "lnb"
+   ],
+   "ecrans": [
+    {
+     "datei": "src/modules/ln/components/LnManagementView.jsx",
+     "zeile": 163,
+     "ecran": "LnManagementView",
+     "ansichten": [
+      "ln"
+     ],
+     "ancres": [
+      "ln-praesenz-zeit",
+      "ln-volet-dossier",
+      "ln-volet-postfach",
+      "ln-volet-praesenz",
+      "ln.dateien.abgeleitet",
+      "ln.kasten.abgeleitet"
+     ],
+     "durch": "src/modules/ln/hooks.js#useLnManagement"
+    }
    ],
    "liens": [
     "lnManagementRepository.dateiWiederherstellen>kv:state:eventlog",
@@ -29545,6 +31440,23 @@
     "kraftstoff",
     "lnb"
    ],
+   "ecrans": [
+    {
+     "datei": "src/modules/dateien/components/BaustellenPostfach.jsx",
+     "zeile": 1018,
+     "ecran": "BaustellenPostfach",
+     "ansichten": [
+      "plan",
+      "postfach"
+     ],
+     "ancres": [
+      "bau-postfach-ln",
+      "bau-postfach.akte",
+      "bau-postfach.checkliste",
+      "bau-postfach.kontrolle"
+     ]
+    }
+   ],
    "liens": [
     "lnManagementRepository.tankbelegDateiLoeschen>kv:state:eventlog",
     "lnManagementRepository.tankbelegDateiLoeschen>kv:state:fuelreq"
@@ -29566,6 +31478,18 @@
     "kraftstoff",
     "lnb"
    ],
+   "ecrans": [
+    {
+     "datei": "src/modules/dateien/components/BaustellenPostfach.jsx",
+     "zeile": 349,
+     "ecran": "AktionenPanel",
+     "ansichten": [
+      "plan",
+      "postfach"
+     ],
+     "ancres": []
+    }
+   ],
    "liens": [
     "lnManagementRepository.tankbelegMehrfachZuordnen>kv:state:eventlog",
     "lnManagementRepository.tankbelegMehrfachZuordnen>kv:state:tankbelegzuordnung"
@@ -29580,6 +31504,25 @@
     "master",
     "gf",
     "lnb"
+   ],
+   "ecrans": [
+    {
+     "datei": "src/modules/ln/components/LnManagementView.jsx",
+     "zeile": 163,
+     "ecran": "LnManagementView",
+     "ansichten": [
+      "ln"
+     ],
+     "ancres": [
+      "ln-praesenz-zeit",
+      "ln-volet-dossier",
+      "ln-volet-postfach",
+      "ln-volet-praesenz",
+      "ln.dateien.abgeleitet",
+      "ln.kasten.abgeleitet"
+     ],
+     "durch": "src/modules/ln/hooks.js#useLnManagement"
+    }
    ],
    "liens": [
     "lnManagementRepository.tankbelegZuordnungFreigeben>kv:state:eventlog",
@@ -29597,6 +31540,25 @@
     "master",
     "gf",
     "lnb"
+   ],
+   "ecrans": [
+    {
+     "datei": "src/modules/ln/components/LnManagementView.jsx",
+     "zeile": 163,
+     "ecran": "LnManagementView",
+     "ansichten": [
+      "ln"
+     ],
+     "ancres": [
+      "ln-praesenz-zeit",
+      "ln-volet-dossier",
+      "ln-volet-postfach",
+      "ln-volet-praesenz",
+      "ln.dateien.abgeleitet",
+      "ln.kasten.abgeleitet"
+     ],
+     "durch": "src/modules/ln/hooks.js#useLnManagement"
+    }
    ],
    "liens": [
     "lnManagementRepository.tankbelegZuordnungVerwerfen>kv:state:eventlog",
@@ -29619,6 +31581,26 @@
     "kraftstoff",
     "lnb"
    ],
+   "ecrans": [
+    {
+     "datei": "src/modules/ln/components/LnPostfach.jsx",
+     "zeile": 424,
+     "ecran": "LnPostfach",
+     "ansichten": [
+      "ln",
+      "plan",
+      "postfach"
+     ],
+     "ancres": [
+      "ln-postfach",
+      "ln-postfach.achse-",
+      "ln-postfach.achsen",
+      "ln-postfach.anfrage",
+      "ln-postfach.anfrage-kopieren",
+      "ln-postfach.anfrage-text"
+     ]
+    }
+   ],
    "liens": [
     "lnPostfachRepository.ausnahmeSetzen>kv:state:ln_postfach"
    ]
@@ -29638,6 +31620,26 @@
     "fuhrpark",
     "kraftstoff",
     "lnb"
+   ],
+   "ecrans": [
+    {
+     "datei": "src/modules/ln/components/LnPostfach.jsx",
+     "zeile": 427,
+     "ecran": "LnPostfach",
+     "ansichten": [
+      "ln",
+      "plan",
+      "postfach"
+     ],
+     "ancres": [
+      "ln-postfach",
+      "ln-postfach.achse-",
+      "ln-postfach.achsen",
+      "ln-postfach.anfrage",
+      "ln-postfach.anfrage-kopieren",
+      "ln-postfach.anfrage-text"
+     ]
+    }
    ],
    "liens": [
     "lnPostfachRepository.ausnahmeZuruecknehmen>kv:state:ln_postfach"
@@ -29659,6 +31661,26 @@
     "kraftstoff",
     "lnb"
    ],
+   "ecrans": [
+    {
+     "datei": "src/modules/ln/components/LnPostfach.jsx",
+     "zeile": 421,
+     "ecran": "LnPostfach",
+     "ansichten": [
+      "ln",
+      "plan",
+      "postfach"
+     ],
+     "ancres": [
+      "ln-postfach",
+      "ln-postfach.achse-",
+      "ln-postfach.achsen",
+      "ln-postfach.anfrage",
+      "ln-postfach.anfrage-kopieren",
+      "ln-postfach.anfrage-text"
+     ]
+    }
+   ],
    "liens": [
     "lnPostfachRepository.erwartungZuruecknehmen>kv:state:ln_postfach",
     "lnPostfachRepository.erwartungZuruecknehmen>kv:state:notifv2",
@@ -29675,6 +31697,17 @@
     "gf",
     "lohn"
    ],
+   "ecrans": [
+    {
+     "datei": "src/modules/lohn/components/KlaerungTab.jsx",
+     "zeile": 493,
+     "ecran": "KlaerungTab",
+     "ansichten": [
+      "lohnauto"
+     ],
+     "ancres": []
+    }
+   ],
    "liens": [
     "lohnKlaerungRepository.verwerfenZuruecknehmen>kv:state:eventlog",
     "lohnKlaerungRepository.verwerfenZuruecknehmen>kv:state:lohnklaerung"
@@ -29689,6 +31722,24 @@
     "master",
     "gf",
     "lohn"
+   ],
+   "ecrans": [
+    {
+     "datei": "src/modules/lohn/components/KonditionenGueltigAb.jsx",
+     "zeile": 124,
+     "ecran": "KonditionenGueltigAb",
+     "ansichten": [
+      "loehne"
+     ],
+     "ancres": [
+      "kondition.abbrechen",
+      "kondition.aktionen",
+      "kondition.art",
+      "kondition.betrag",
+      "kondition.funktion",
+      "kondition.grund"
+     ]
+    }
    ],
    "liens": [
     "lohnRepository.konditionenZuruecknehmen>kv:state:eventlog",
@@ -29706,6 +31757,17 @@
     "master",
     "gf",
     "lohn"
+   ],
+   "ecrans": [
+    {
+     "datei": "src/modules/lohn/components/LohnBereich.jsx",
+     "zeile": 1837,
+     "ecran": "KonditionenTab",
+     "ansichten": [
+      "lohnauto"
+     ],
+     "ancres": []
+    }
    ],
    "liens": [
     "lohnRepository.vmaRegelSetzen>kv:state:eventlog",
@@ -29726,6 +31788,62 @@
     "einsatzleiter",
     "material",
     "mitarbeiter"
+   ],
+   "ecrans": [
+    {
+     "datei": "src/components/GlobalSearch.jsx",
+     "zeile": 34,
+     "ecran": "GlobalSearch",
+     "ansichten": [
+      "*dispo"
+     ],
+     "ancres": [
+      "schale-suche",
+      "schale-suche-",
+      "schale-suche-feld",
+      "schale-suche-hinweis",
+      "schale-suche-josan",
+      "schale-suche-leer"
+     ],
+     "durch": "src/modules/material/hooks.js#useMaterial"
+    },
+    {
+     "datei": "src/components/MaSearch.jsx",
+     "zeile": 20,
+     "ecran": "MaSearch",
+     "ansichten": [
+      "*ma"
+     ],
+     "ancres": [],
+     "durch": "src/modules/material/hooks.js#useMaterial"
+    },
+    {
+     "datei": "src/legacy/App.jsx",
+     "zeile": 7056,
+     "ecran": "PlanEdit",
+     "ansichten": [
+      "plan"
+     ],
+     "ancres": [
+      "barem.feinjustierung",
+      "barem.satz",
+      "k2-eigentum",
+      "kasten.baustelle-loeschen",
+      "kasten.luecken",
+      "kasten.nur-tag"
+     ],
+     "durch": "src/modules/material/hooks.js#useMaterial"
+    },
+    {
+     "datei": "src/legacy/App.jsx",
+     "zeile": 14921,
+     "ecran": "MatVerfolgungStandalone",
+     "ansichten": [
+      "matverfolgung"
+     ],
+     "ancres": [],
+     "durch": "src/modules/material/hooks.js#useMaterial"
+    }
    ],
    "liens": [
     "materialRepository.bewegungenLeeren>kv:state:eventlog",
@@ -29755,6 +31873,7 @@
     "qm",
     "mitarbeiter"
    ],
+   "motif": "aucun écran ne l'appelle, d'après la carte des références : du code mort, ou un appel par un nom calculé que la carte ne voit pas",
    "liens": [
     "materialRepository.mitarbeiterEntfernt>kv:state:eventlog",
     "materialRepository.mitarbeiterEntfernt>kv:state:material",
@@ -29774,6 +31893,62 @@
     "einsatzleiter",
     "material",
     "mitarbeiter"
+   ],
+   "ecrans": [
+    {
+     "datei": "src/components/GlobalSearch.jsx",
+     "zeile": 34,
+     "ecran": "GlobalSearch",
+     "ansichten": [
+      "*dispo"
+     ],
+     "ancres": [
+      "schale-suche",
+      "schale-suche-",
+      "schale-suche-feld",
+      "schale-suche-hinweis",
+      "schale-suche-josan",
+      "schale-suche-leer"
+     ],
+     "durch": "src/modules/material/hooks.js#useMaterial"
+    },
+    {
+     "datei": "src/components/MaSearch.jsx",
+     "zeile": 20,
+     "ecran": "MaSearch",
+     "ansichten": [
+      "*ma"
+     ],
+     "ancres": [],
+     "durch": "src/modules/material/hooks.js#useMaterial"
+    },
+    {
+     "datei": "src/legacy/App.jsx",
+     "zeile": 7056,
+     "ecran": "PlanEdit",
+     "ansichten": [
+      "plan"
+     ],
+     "ancres": [
+      "barem.feinjustierung",
+      "barem.satz",
+      "k2-eigentum",
+      "kasten.baustelle-loeschen",
+      "kasten.luecken",
+      "kasten.nur-tag"
+     ],
+     "durch": "src/modules/material/hooks.js#useMaterial"
+    },
+    {
+     "datei": "src/legacy/App.jsx",
+     "zeile": 14921,
+     "ecran": "MatVerfolgungStandalone",
+     "ansichten": [
+      "matverfolgung"
+     ],
+     "ancres": [],
+     "durch": "src/modules/material/hooks.js#useMaterial"
+    }
    ],
    "liens": [
     "materialRepository.verbrauchBuchen>kv:state:eventlog",
@@ -29795,6 +31970,62 @@
     "material",
     "mitarbeiter"
    ],
+   "ecrans": [
+    {
+     "datei": "src/components/GlobalSearch.jsx",
+     "zeile": 34,
+     "ecran": "GlobalSearch",
+     "ansichten": [
+      "*dispo"
+     ],
+     "ancres": [
+      "schale-suche",
+      "schale-suche-",
+      "schale-suche-feld",
+      "schale-suche-hinweis",
+      "schale-suche-josan",
+      "schale-suche-leer"
+     ],
+     "durch": "src/modules/material/hooks.js#useMaterial"
+    },
+    {
+     "datei": "src/components/MaSearch.jsx",
+     "zeile": 20,
+     "ecran": "MaSearch",
+     "ansichten": [
+      "*ma"
+     ],
+     "ancres": [],
+     "durch": "src/modules/material/hooks.js#useMaterial"
+    },
+    {
+     "datei": "src/legacy/App.jsx",
+     "zeile": 7056,
+     "ecran": "PlanEdit",
+     "ansichten": [
+      "plan"
+     ],
+     "ancres": [
+      "barem.feinjustierung",
+      "barem.satz",
+      "k2-eigentum",
+      "kasten.baustelle-loeschen",
+      "kasten.luecken",
+      "kasten.nur-tag"
+     ],
+     "durch": "src/modules/material/hooks.js#useMaterial"
+    },
+    {
+     "datei": "src/legacy/App.jsx",
+     "zeile": 14921,
+     "ecran": "MatVerfolgungStandalone",
+     "ansichten": [
+      "matverfolgung"
+     ],
+     "ancres": [],
+     "durch": "src/modules/material/hooks.js#useMaterial"
+    }
+   ],
    "liens": [
     "materialRepository.verbrauchZuruecknehmen>kv:state:eventlog",
     "materialRepository.verbrauchZuruecknehmen>kv:state:material",
@@ -29815,6 +32046,62 @@
     "material",
     "mitarbeiter"
    ],
+   "ecrans": [
+    {
+     "datei": "src/components/GlobalSearch.jsx",
+     "zeile": 34,
+     "ecran": "GlobalSearch",
+     "ansichten": [
+      "*dispo"
+     ],
+     "ancres": [
+      "schale-suche",
+      "schale-suche-",
+      "schale-suche-feld",
+      "schale-suche-hinweis",
+      "schale-suche-josan",
+      "schale-suche-leer"
+     ],
+     "durch": "src/modules/material/hooks.js#useMaterial"
+    },
+    {
+     "datei": "src/components/MaSearch.jsx",
+     "zeile": 20,
+     "ecran": "MaSearch",
+     "ansichten": [
+      "*ma"
+     ],
+     "ancres": [],
+     "durch": "src/modules/material/hooks.js#useMaterial"
+    },
+    {
+     "datei": "src/legacy/App.jsx",
+     "zeile": 7056,
+     "ecran": "PlanEdit",
+     "ansichten": [
+      "plan"
+     ],
+     "ancres": [
+      "barem.feinjustierung",
+      "barem.satz",
+      "k2-eigentum",
+      "kasten.baustelle-loeschen",
+      "kasten.luecken",
+      "kasten.nur-tag"
+     ],
+     "durch": "src/modules/material/hooks.js#useMaterial"
+    },
+    {
+     "datei": "src/legacy/App.jsx",
+     "zeile": 14921,
+     "ecran": "MatVerfolgungStandalone",
+     "ansichten": [
+      "matverfolgung"
+     ],
+     "ancres": [],
+     "durch": "src/modules/material/hooks.js#useMaterial"
+    }
+   ],
    "liens": [
     "materialRepository.verbrauchsartSetzen>kv:state:eventlog",
     "materialRepository.verbrauchsartSetzen>kv:state:material"
@@ -29826,6 +32113,7 @@
    "datei": "src/lib/audit/nichtkonformitaeten.js",
    "zeile": 716,
    "profile": [],
+   "motif": "aucun écran ne l'appelle, d'après la carte des références : du code mort, ou un appel par un nom calculé que la carte ne voit pas",
    "liens": [
     "nichtkonformitaetenRepository.erklaerungAnfordern>kv:state:eventlog",
     "nichtkonformitaetenRepository.erklaerungAnfordern>kv:state:nichtkonformitaeten",
@@ -29839,6 +32127,7 @@
    "datei": "src/lib/audit/nichtkonformitaeten.js",
    "zeile": 755,
    "profile": [],
+   "motif": "aucun écran ne l'appelle, d'après la carte des références : du code mort, ou un appel par un nom calculé que la carte ne voit pas",
    "liens": [
     "nichtkonformitaetenRepository.erklaerungZurueckziehen>kv:state:eventlog",
     "nichtkonformitaetenRepository.erklaerungZurueckziehen>kv:state:nichtkonformitaeten",
@@ -29852,6 +32141,7 @@
    "datei": "src/lib/audit/nichtkonformitaeten.js",
    "zeile": 625,
    "profile": [],
+   "motif": "aucun écran ne l'appelle, d'après la carte des références : du code mort, ou un appel par un nom calculé que la carte ne voit pas",
    "liens": [
     "nichtkonformitaetenRepository.korrekturMelden>kv:state:eventlog",
     "nichtkonformitaetenRepository.korrekturMelden>kv:state:nichtkonformitaeten",
@@ -29865,6 +32155,7 @@
    "datei": "src/lib/audit/nichtkonformitaeten.js",
    "zeile": 596,
    "profile": [],
+   "motif": "aucun écran ne l'appelle, d'après la carte des références : du code mort, ou un appel par un nom calculé que la carte ne voit pas",
    "liens": [
     "nichtkonformitaetenRepository.massnahmeZurueckziehen>kv:state:eventlog",
     "nichtkonformitaetenRepository.massnahmeZurueckziehen>kv:state:nichtkonformitaeten",
@@ -29878,6 +32169,7 @@
    "datei": "src/lib/audit/nichtkonformitaeten.js",
    "zeile": 822,
    "profile": [],
+   "motif": "aucun écran ne l'appelle, d'après la carte des références : du code mort, ou un appel par un nom calculé que la carte ne voit pas",
    "liens": [
     "nichtkonformitaetenRepository.wiedereroeffnen>kv:state:eventlog",
     "nichtkonformitaetenRepository.wiedereroeffnen>kv:state:nichtkonformitaeten",
@@ -29908,6 +32200,45 @@
     "qm",
     "mitarbeiter"
    ],
+   "ecrans": [
+    {
+     "datei": "src/legacy/App.jsx",
+     "zeile": 6999,
+     "ecran": "PlanEdit",
+     "ansichten": [
+      "plan"
+     ],
+     "ancres": [
+      "barem.feinjustierung",
+      "barem.satz",
+      "k2-eigentum",
+      "kasten.baustelle-loeschen",
+      "kasten.luecken",
+      "kasten.nur-tag"
+     ],
+     "durch": "src/modules/notation/hooks.js#useNotation"
+    },
+    {
+     "datei": "src/modules/notation/components/StellungnahmeBanner.jsx",
+     "zeile": 11,
+     "ecran": "StellungnahmeBanner",
+     "ansichten": [
+      "plan"
+     ],
+     "ancres": [],
+     "durch": "src/modules/notation/hooks.js#useNotation"
+    },
+    {
+     "datei": "src/modules/notation/components/StellungnahmeBereich.jsx",
+     "zeile": 598,
+     "ecran": "StellungnahmeBereich",
+     "ansichten": [
+      "notation"
+     ],
+     "ancres": [],
+     "durch": "src/modules/notation/hooks.js#useNotation"
+    }
+   ],
    "liens": [
     "notationRepository.bewertungEinmalig>kv:state:eventlog",
     "notationRepository.bewertungEinmalig>kv:state:notation"
@@ -29936,6 +32267,7 @@
     "qm",
     "mitarbeiter"
    ],
+   "motif": "aucun écran ne l'appelle, d'après la carte des références : du code mort, ou un appel par un nom calculé que la carte ne voit pas",
    "liens": [
     "notationRepository.bewertungZuruecknehmen>kv:state:eventlog",
     "notationRepository.bewertungZuruecknehmen>kv:state:notation"
@@ -29951,6 +32283,45 @@
     "gf",
     "teamleiter",
     "einsatzleiter"
+   ],
+   "ecrans": [
+    {
+     "datei": "src/legacy/App.jsx",
+     "zeile": 6999,
+     "ecran": "PlanEdit",
+     "ansichten": [
+      "plan"
+     ],
+     "ancres": [
+      "barem.feinjustierung",
+      "barem.satz",
+      "k2-eigentum",
+      "kasten.baustelle-loeschen",
+      "kasten.luecken",
+      "kasten.nur-tag"
+     ],
+     "durch": "src/modules/notation/hooks.js#useNotation"
+    },
+    {
+     "datei": "src/modules/notation/components/StellungnahmeBanner.jsx",
+     "zeile": 11,
+     "ecran": "StellungnahmeBanner",
+     "ansichten": [
+      "plan"
+     ],
+     "ancres": [],
+     "durch": "src/modules/notation/hooks.js#useNotation"
+    },
+    {
+     "datei": "src/modules/notation/components/StellungnahmeBereich.jsx",
+     "zeile": 598,
+     "ecran": "StellungnahmeBereich",
+     "ansichten": [
+      "notation"
+     ],
+     "ancres": [],
+     "durch": "src/modules/notation/hooks.js#useNotation"
+    }
    ],
    "liens": [
     "notationRepository.ereignisEntscheiden>kv:state:eventlog",
@@ -29982,6 +32353,45 @@
     "qm",
     "mitarbeiter"
    ],
+   "ecrans": [
+    {
+     "datei": "src/legacy/App.jsx",
+     "zeile": 6999,
+     "ecran": "PlanEdit",
+     "ansichten": [
+      "plan"
+     ],
+     "ancres": [
+      "barem.feinjustierung",
+      "barem.satz",
+      "k2-eigentum",
+      "kasten.baustelle-loeschen",
+      "kasten.luecken",
+      "kasten.nur-tag"
+     ],
+     "durch": "src/modules/notation/hooks.js#useNotation"
+    },
+    {
+     "datei": "src/modules/notation/components/StellungnahmeBanner.jsx",
+     "zeile": 11,
+     "ecran": "StellungnahmeBanner",
+     "ansichten": [
+      "plan"
+     ],
+     "ancres": [],
+     "durch": "src/modules/notation/hooks.js#useNotation"
+    },
+    {
+     "datei": "src/modules/notation/components/StellungnahmeBereich.jsx",
+     "zeile": 598,
+     "ecran": "StellungnahmeBereich",
+     "ansichten": [
+      "notation"
+     ],
+     "ancres": [],
+     "durch": "src/modules/notation/hooks.js#useNotation"
+    }
+   ],
    "liens": [
     "notationRepository.puenktlichkeitBuchen>kv:state:eventlog",
     "notationRepository.puenktlichkeitBuchen>kv:state:notation",
@@ -30012,6 +32422,45 @@
     "qm",
     "mitarbeiter"
    ],
+   "ecrans": [
+    {
+     "datei": "src/legacy/App.jsx",
+     "zeile": 6999,
+     "ecran": "PlanEdit",
+     "ansichten": [
+      "plan"
+     ],
+     "ancres": [
+      "barem.feinjustierung",
+      "barem.satz",
+      "k2-eigentum",
+      "kasten.baustelle-loeschen",
+      "kasten.luecken",
+      "kasten.nur-tag"
+     ],
+     "durch": "src/modules/notation/hooks.js#useNotation"
+    },
+    {
+     "datei": "src/modules/notation/components/StellungnahmeBanner.jsx",
+     "zeile": 11,
+     "ecran": "StellungnahmeBanner",
+     "ansichten": [
+      "plan"
+     ],
+     "ancres": [],
+     "durch": "src/modules/notation/hooks.js#useNotation"
+    },
+    {
+     "datei": "src/modules/notation/components/StellungnahmeBereich.jsx",
+     "zeile": 598,
+     "ecran": "StellungnahmeBereich",
+     "ansichten": [
+      "notation"
+     ],
+     "ancres": [],
+     "durch": "src/modules/notation/hooks.js#useNotation"
+    }
+   ],
    "liens": [
     "notationRepository.puenktlichkeitStornieren>kv:state:eventlog",
     "notationRepository.puenktlichkeitStornieren>kv:state:notation",
@@ -30030,6 +32479,45 @@
     "teamleiter",
     "einsatzleiter"
    ],
+   "ecrans": [
+    {
+     "datei": "src/legacy/App.jsx",
+     "zeile": 6999,
+     "ecran": "PlanEdit",
+     "ansichten": [
+      "plan"
+     ],
+     "ancres": [
+      "barem.feinjustierung",
+      "barem.satz",
+      "k2-eigentum",
+      "kasten.baustelle-loeschen",
+      "kasten.luecken",
+      "kasten.nur-tag"
+     ],
+     "durch": "src/modules/notation/hooks.js#useNotation"
+    },
+    {
+     "datei": "src/modules/notation/components/StellungnahmeBanner.jsx",
+     "zeile": 11,
+     "ecran": "StellungnahmeBanner",
+     "ansichten": [
+      "plan"
+     ],
+     "ancres": [],
+     "durch": "src/modules/notation/hooks.js#useNotation"
+    },
+    {
+     "datei": "src/modules/notation/components/StellungnahmeBereich.jsx",
+     "zeile": 598,
+     "ecran": "StellungnahmeBereich",
+     "ansichten": [
+      "notation"
+     ],
+     "ancres": [],
+     "durch": "src/modules/notation/hooks.js#useNotation"
+    }
+   ],
    "liens": [
     "notationRepository.regelnSpeichern>kv:state:eventlog",
     "notationRepository.regelnSpeichern>kv:state:notation"
@@ -30046,6 +32534,45 @@
     "teamleiter",
     "einsatzleiter"
    ],
+   "ecrans": [
+    {
+     "datei": "src/legacy/App.jsx",
+     "zeile": 6999,
+     "ecran": "PlanEdit",
+     "ansichten": [
+      "plan"
+     ],
+     "ancres": [
+      "barem.feinjustierung",
+      "barem.satz",
+      "k2-eigentum",
+      "kasten.baustelle-loeschen",
+      "kasten.luecken",
+      "kasten.nur-tag"
+     ],
+     "durch": "src/modules/notation/hooks.js#useNotation"
+    },
+    {
+     "datei": "src/modules/notation/components/StellungnahmeBanner.jsx",
+     "zeile": 11,
+     "ecran": "StellungnahmeBanner",
+     "ansichten": [
+      "plan"
+     ],
+     "ancres": [],
+     "durch": "src/modules/notation/hooks.js#useNotation"
+    },
+    {
+     "datei": "src/modules/notation/components/StellungnahmeBereich.jsx",
+     "zeile": 598,
+     "ecran": "StellungnahmeBereich",
+     "ansichten": [
+      "notation"
+     ],
+     "ancres": [],
+     "durch": "src/modules/notation/hooks.js#useNotation"
+    }
+   ],
    "liens": [
     "notationRepository.regelnZuruecksetzen>kv:state:eventlog",
     "notationRepository.regelnZuruecksetzen>kv:state:notation"
@@ -30061,6 +32588,45 @@
     "gf",
     "teamleiter",
     "einsatzleiter"
+   ],
+   "ecrans": [
+    {
+     "datei": "src/legacy/App.jsx",
+     "zeile": 6999,
+     "ecran": "PlanEdit",
+     "ansichten": [
+      "plan"
+     ],
+     "ancres": [
+      "barem.feinjustierung",
+      "barem.satz",
+      "k2-eigentum",
+      "kasten.baustelle-loeschen",
+      "kasten.luecken",
+      "kasten.nur-tag"
+     ],
+     "durch": "src/modules/notation/hooks.js#useNotation"
+    },
+    {
+     "datei": "src/modules/notation/components/StellungnahmeBanner.jsx",
+     "zeile": 11,
+     "ecran": "StellungnahmeBanner",
+     "ansichten": [
+      "plan"
+     ],
+     "ancres": [],
+     "durch": "src/modules/notation/hooks.js#useNotation"
+    },
+    {
+     "datei": "src/modules/notation/components/StellungnahmeBereich.jsx",
+     "zeile": 598,
+     "ecran": "StellungnahmeBereich",
+     "ansichten": [
+      "notation"
+     ],
+     "ancres": [],
+     "durch": "src/modules/notation/hooks.js#useNotation"
+    }
    ],
    "liens": [
     "notationRepository.stellungnahmeLoeschen>kv:state:eventlog",
@@ -30079,6 +32645,45 @@
     "gf",
     "teamleiter",
     "einsatzleiter"
+   ],
+   "ecrans": [
+    {
+     "datei": "src/legacy/App.jsx",
+     "zeile": 6999,
+     "ecran": "PlanEdit",
+     "ansichten": [
+      "plan"
+     ],
+     "ancres": [
+      "barem.feinjustierung",
+      "barem.satz",
+      "k2-eigentum",
+      "kasten.baustelle-loeschen",
+      "kasten.luecken",
+      "kasten.nur-tag"
+     ],
+     "durch": "src/modules/notation/hooks.js#useNotation"
+    },
+    {
+     "datei": "src/modules/notation/components/StellungnahmeBanner.jsx",
+     "zeile": 11,
+     "ecran": "StellungnahmeBanner",
+     "ansichten": [
+      "plan"
+     ],
+     "ancres": [],
+     "durch": "src/modules/notation/hooks.js#useNotation"
+    },
+    {
+     "datei": "src/modules/notation/components/StellungnahmeBereich.jsx",
+     "zeile": 598,
+     "ecran": "StellungnahmeBereich",
+     "ansichten": [
+      "notation"
+     ],
+     "ancres": [],
+     "durch": "src/modules/notation/hooks.js#useNotation"
+    }
    ],
    "liens": [
     "notationRepository.stellungnahmeStatus>kv:state:eventlog",
@@ -30108,6 +32713,41 @@
     "qm",
     "mitarbeiter"
    ],
+   "ecrans": [
+    {
+     "datei": "src/legacy/App.jsx",
+     "zeile": 4433,
+     "ecran": "Dispo",
+     "ansichten": [
+      "*dispo"
+     ],
+     "ancres": [
+      "abw-volet",
+      "abw-volet-uebersicht",
+      "abw-volet-zeit",
+      "abweichungen.tor",
+      "assistent.tor",
+      "auditmappe.tor"
+     ],
+     "durch": "src/modules/notifications/hooks.js#useNotifications"
+    },
+    {
+     "datei": "src/modules/notifications/components/NotificationBell.jsx",
+     "zeile": 49,
+     "ecran": "NotificationBell",
+     "ansichten": [
+      "*dispo",
+      "*ma"
+     ],
+     "ancres": [
+      "schale-glocke",
+      "schale-glocke-knopf",
+      "schale-glocke-panel",
+      "schale-glocke-ruf"
+     ],
+     "durch": "src/modules/notifications/hooks.js#useNotifications"
+    }
+   ],
    "liens": [
     "notificationsRepository.ablehnungGrundKorrigieren>tabelle:notifications"
    ]
@@ -30134,6 +32774,41 @@
     "projektmanager",
     "qm",
     "mitarbeiter"
+   ],
+   "ecrans": [
+    {
+     "datei": "src/legacy/App.jsx",
+     "zeile": 4433,
+     "ecran": "Dispo",
+     "ansichten": [
+      "*dispo"
+     ],
+     "ancres": [
+      "abw-volet",
+      "abw-volet-uebersicht",
+      "abw-volet-zeit",
+      "abweichungen.tor",
+      "assistent.tor",
+      "auditmappe.tor"
+     ],
+     "durch": "src/modules/notifications/hooks.js#useNotifications"
+    },
+    {
+     "datei": "src/modules/notifications/components/NotificationBell.jsx",
+     "zeile": 49,
+     "ecran": "NotificationBell",
+     "ansichten": [
+      "*dispo",
+      "*ma"
+     ],
+     "ancres": [
+      "schale-glocke",
+      "schale-glocke-knopf",
+      "schale-glocke-panel",
+      "schale-glocke-ruf"
+     ],
+     "durch": "src/modules/notifications/hooks.js#useNotifications"
+    }
    ],
    "liens": [
     "notificationsRepository.erinnern>kv:state:notifstatus",
@@ -30163,6 +32838,41 @@
     "qm",
     "mitarbeiter"
    ],
+   "ecrans": [
+    {
+     "datei": "src/legacy/App.jsx",
+     "zeile": 4433,
+     "ecran": "Dispo",
+     "ansichten": [
+      "*dispo"
+     ],
+     "ancres": [
+      "abw-volet",
+      "abw-volet-uebersicht",
+      "abw-volet-zeit",
+      "abweichungen.tor",
+      "assistent.tor",
+      "auditmappe.tor"
+     ],
+     "durch": "src/modules/notifications/hooks.js#useNotifications"
+    },
+    {
+     "datei": "src/modules/notifications/components/NotificationBell.jsx",
+     "zeile": 49,
+     "ecran": "NotificationBell",
+     "ansichten": [
+      "*dispo",
+      "*ma"
+     ],
+     "ancres": [
+      "schale-glocke",
+      "schale-glocke-knopf",
+      "schale-glocke-panel",
+      "schale-glocke-ruf"
+     ],
+     "durch": "src/modules/notifications/hooks.js#useNotifications"
+    }
+   ],
    "liens": [
     "notificationsRepository.letzteLesemarkierungZuruecknehmen>kv:state:notifstatus",
     "notificationsRepository.letzteLesemarkierungZuruecknehmen>tabelle:notifications"
@@ -30191,6 +32901,41 @@
     "qm",
     "mitarbeiter"
    ],
+   "ecrans": [
+    {
+     "datei": "src/legacy/App.jsx",
+     "zeile": 4433,
+     "ecran": "Dispo",
+     "ansichten": [
+      "*dispo"
+     ],
+     "ancres": [
+      "abw-volet",
+      "abw-volet-uebersicht",
+      "abw-volet-zeit",
+      "abweichungen.tor",
+      "assistent.tor",
+      "auditmappe.tor"
+     ],
+     "durch": "src/modules/notifications/hooks.js#useNotifications"
+    },
+    {
+     "datei": "src/modules/notifications/components/NotificationBell.jsx",
+     "zeile": 49,
+     "ecran": "NotificationBell",
+     "ansichten": [
+      "*dispo",
+      "*ma"
+     ],
+     "ancres": [
+      "schale-glocke",
+      "schale-glocke-knopf",
+      "schale-glocke-panel",
+      "schale-glocke-ruf"
+     ],
+     "durch": "src/modules/notifications/hooks.js#useNotifications"
+    }
+   ],
    "liens": [
     "notificationsRepository.markAlleGelesen>kv:state:notifstatus"
    ]
@@ -30217,6 +32962,55 @@
     "projektmanager",
     "qm",
     "mitarbeiter"
+   ],
+   "ecrans": [
+    {
+     "datei": "src/legacy/App.jsx",
+     "zeile": 8775,
+     "ecran": "PlanEdit",
+     "ansichten": [
+      "plan"
+     ],
+     "ancres": [
+      "barem.feinjustierung",
+      "barem.satz",
+      "k2-eigentum",
+      "kasten.baustelle-loeschen",
+      "kasten.luecken",
+      "kasten.nur-tag"
+     ]
+    },
+    {
+     "datei": "src/legacy/App.jsx",
+     "zeile": 8824,
+     "ecran": "PlanEdit",
+     "ansichten": [
+      "plan"
+     ],
+     "ancres": [
+      "barem.feinjustierung",
+      "barem.satz",
+      "k2-eigentum",
+      "kasten.baustelle-loeschen",
+      "kasten.luecken",
+      "kasten.nur-tag"
+     ]
+    },
+    {
+     "datei": "src/modules/notifications/components/NotificationBell.jsx",
+     "zeile": 189,
+     "ecran": "NotificationBell",
+     "ansichten": [
+      "*dispo",
+      "*ma"
+     ],
+     "ancres": [
+      "schale-glocke",
+      "schale-glocke-knopf",
+      "schale-glocke-panel",
+      "schale-glocke-ruf"
+     ]
+    }
    ],
    "liens": [
     "notificationsRepository.zurueckziehen>kv:state:notifv2",
@@ -30246,6 +33040,35 @@
     "qm",
     "mitarbeiter"
    ],
+   "ecrans": [
+    {
+     "datei": "src/modules/diagnose/components/DiagnoseView.jsx",
+     "zeile": 190,
+     "ecran": "REPARATUREN",
+     "ansichten": [
+      "diagnose"
+     ],
+     "ancres": []
+    },
+    {
+     "datei": "src/modules/material/components/MaterialWaechter.jsx",
+     "zeile": 144,
+     "ecran": "MaterialWaechter",
+     "ansichten": [
+      "*dispo"
+     ],
+     "ancres": []
+    },
+    {
+     "datei": "src/modules/material/components/MaterialWaechter.jsx",
+     "zeile": 158,
+     "ecran": "MaterialWaechter",
+     "ansichten": [
+      "*dispo"
+     ],
+     "ancres": []
+    }
+   ],
    "liens": [
     "notificationsRepository.zurueckziehenAlle>kv:state:notifv2",
     "notificationsRepository.zurueckziehenAlle>tabelle:notifications"
@@ -30261,6 +33084,24 @@
     "gf",
     "teamleiter",
     "einsatzleiter"
+   ],
+   "ecrans": [
+    {
+     "datei": "src/legacy/App.jsx",
+     "zeile": 11809,
+     "ecran": "PlanEdit",
+     "ansichten": [
+      "plan"
+     ],
+     "ancres": [
+      "barem.feinjustierung",
+      "barem.satz",
+      "k2-eigentum",
+      "kasten.baustelle-loeschen",
+      "kasten.luecken",
+      "kasten.nur-tag"
+     ]
+    }
    ],
    "liens": [
     "planungRepository.planKonfliktWahlSetzen>kv:state:eventlog"
@@ -30278,6 +33119,20 @@
     "einsatzleiter",
     "mitarbeiter"
    ],
+   "ecrans": [
+    {
+     "datei": "src/legacy/App.jsx",
+     "zeile": 2352,
+     "ecran": "App",
+     "ansichten": [
+      "*dispo",
+      "*ma"
+     ],
+     "ancres": [
+      "plan.import-vorschau"
+     ]
+    }
+   ],
    "liens": [
     "planungRepository.vormerkenWeek>kv:plan:week:*"
    ]
@@ -30293,6 +33148,19 @@
     "teamleiter",
     "statistiker",
     "projektmanager"
+   ],
+   "ecrans": [
+    {
+     "datei": "src/modules/projekte/components/MachbarkeitPanel.jsx",
+     "zeile": 402,
+     "ecran": "VariantenListe",
+     "ansichten": [
+      "projekte"
+     ],
+     "ancres": [
+      "machbarkeit.varianten"
+     ]
+    }
    ],
    "liens": [
     "projekteRepository.varianteVerwerfen>kv:state:eventlog",
@@ -30311,6 +33179,25 @@
     "gf",
     "lnb"
    ],
+   "ecrans": [
+    {
+     "datei": "src/modules/ln/components/LnManagementView.jsx",
+     "zeile": 163,
+     "ecran": "LnManagementView",
+     "ansichten": [
+      "ln"
+     ],
+     "ancres": [
+      "ln-praesenz-zeit",
+      "ln-volet-dossier",
+      "ln-volet-postfach",
+      "ln-volet-praesenz",
+      "ln.dateien.abgeleitet",
+      "ln.kasten.abgeleitet"
+     ],
+     "durch": "src/modules/ln/hooks.js#useLnManagement"
+    }
+   ],
    "liens": [
     "rechnungRepository.ablehnen>kv:state:eventlog",
     "rechnungRepository.ablehnen>kv:state:rechnungzuordnung"
@@ -30326,6 +33213,25 @@
     "gf",
     "lnb"
    ],
+   "ecrans": [
+    {
+     "datei": "src/modules/ln/components/LnManagementView.jsx",
+     "zeile": 163,
+     "ecran": "LnManagementView",
+     "ansichten": [
+      "ln"
+     ],
+     "ancres": [
+      "ln-praesenz-zeit",
+      "ln-volet-dossier",
+      "ln-volet-postfach",
+      "ln-volet-praesenz",
+      "ln.dateien.abgeleitet",
+      "ln.kasten.abgeleitet"
+     ],
+     "durch": "src/modules/ln/hooks.js#useLnManagement"
+    }
+   ],
    "liens": [
     "rechnungRepository.vorschlagWiederherstellen>kv:state:eventlog",
     "rechnungRepository.vorschlagWiederherstellen>kv:state:rechnungzuordnung"
@@ -30340,6 +33246,24 @@
     "master",
     "gf",
     "einsatzleiter"
+   ],
+   "ecrans": [
+    {
+     "datei": "src/legacy/App.jsx",
+     "zeile": 7538,
+     "ecran": "PlanEdit",
+     "ansichten": [
+      "plan"
+     ],
+     "ancres": [
+      "barem.feinjustierung",
+      "barem.satz",
+      "k2-eigentum",
+      "kasten.baustelle-loeschen",
+      "kasten.luecken",
+      "kasten.nur-tag"
+     ]
+    }
    ],
    "liens": [
     "rueckRepository.abwesenheitAbgleichen>kv:state:conf2",
@@ -30363,6 +33287,28 @@
     "verwaltung",
     "mitarbeiter"
    ],
+   "ecrans": [
+    {
+     "datei": "src/modules/antraege/components/MaSonstigeAntraege.jsx",
+     "zeile": 282,
+     "ecran": "MaSonstigeAntraege",
+     "ansichten": [
+      "ma:antr"
+     ],
+     "ancres": [],
+     "durch": "src/modules/antraege/hooks.js#useSonstigeAntraege"
+    },
+    {
+     "datei": "src/modules/antraege/components/SonstigeAntraegeBereich.jsx",
+     "zeile": 415,
+     "ecran": "SonstigeAntraegeBereich",
+     "ansichten": [
+      "antr"
+     ],
+     "ancres": [],
+     "durch": "src/modules/antraege/hooks.js#useSonstigeAntraege"
+    }
+   ],
    "liens": [
     "sonstigeAntraegeRepository.antragLoeschen>kv:state:eventlog",
     "sonstigeAntraegeRepository.antragLoeschen>kv:state:notifv2",
@@ -30383,6 +33329,28 @@
     "lohn",
     "verwaltung",
     "mitarbeiter"
+   ],
+   "ecrans": [
+    {
+     "datei": "src/modules/antraege/components/MaSonstigeAntraege.jsx",
+     "zeile": 282,
+     "ecran": "MaSonstigeAntraege",
+     "ansichten": [
+      "ma:antr"
+     ],
+     "ancres": [],
+     "durch": "src/modules/antraege/hooks.js#useSonstigeAntraege"
+    },
+    {
+     "datei": "src/modules/antraege/components/SonstigeAntraegeBereich.jsx",
+     "zeile": 415,
+     "ecran": "SonstigeAntraegeBereich",
+     "ansichten": [
+      "antr"
+     ],
+     "ancres": [],
+     "durch": "src/modules/antraege/hooks.js#useSonstigeAntraege"
+    }
    ],
    "liens": [
     "sonstigeAntraegeRepository.antragWiederherstellen>kv:state:eventlog",
@@ -30405,6 +33373,28 @@
     "verwaltung",
     "mitarbeiter"
    ],
+   "ecrans": [
+    {
+     "datei": "src/modules/antraege/components/MaSonstigeAntraege.jsx",
+     "zeile": 282,
+     "ecran": "MaSonstigeAntraege",
+     "ansichten": [
+      "ma:antr"
+     ],
+     "ancres": [],
+     "durch": "src/modules/antraege/hooks.js#useSonstigeAntraege"
+    },
+    {
+     "datei": "src/modules/antraege/components/SonstigeAntraegeBereich.jsx",
+     "zeile": 415,
+     "ecran": "SonstigeAntraegeBereich",
+     "ansichten": [
+      "antr"
+     ],
+     "ancres": [],
+     "durch": "src/modules/antraege/hooks.js#useSonstigeAntraege"
+    }
+   ],
    "liens": [
     "sonstigeAntraegeRepository.genehmigungZuruecknehmen>kv:state:eventlog",
     "sonstigeAntraegeRepository.genehmigungZuruecknehmen>kv:state:notifv2",
@@ -30426,6 +33416,28 @@
     "verwaltung",
     "mitarbeiter"
    ],
+   "ecrans": [
+    {
+     "datei": "src/modules/antraege/components/MaSonstigeAntraege.jsx",
+     "zeile": 282,
+     "ecran": "MaSonstigeAntraege",
+     "ansichten": [
+      "ma:antr"
+     ],
+     "ancres": [],
+     "durch": "src/modules/antraege/hooks.js#useSonstigeAntraege"
+    },
+    {
+     "datei": "src/modules/antraege/components/SonstigeAntraegeBereich.jsx",
+     "zeile": 415,
+     "ecran": "SonstigeAntraegeBereich",
+     "ansichten": [
+      "antr"
+     ],
+     "ancres": [],
+     "durch": "src/modules/antraege/hooks.js#useSonstigeAntraege"
+    }
+   ],
    "liens": [
     "sonstigeAntraegeRepository.tauschKollegeAntwortZuruecknehmen>kv:state:eventlog",
     "sonstigeAntraegeRepository.tauschKollegeAntwortZuruecknehmen>kv:state:notifv2",
@@ -30439,6 +33451,7 @@
    "datei": "src/modules/todo/repository.js",
    "zeile": 97,
    "profile": [],
+   "motif": "aucun écran ne l'appelle, d'après la carte des références : du code mort, ou un appel par un nom calculé que la carte ne voit pas",
    "liens": [
     "todoRepository.aufgabeErinnerungenSenden>kv:state:eventlog",
     "todoRepository.aufgabeErinnerungenSenden>kv:state:notifv2",
@@ -30451,6 +33464,7 @@
    "datei": "src/modules/todo/repository.js",
    "zeile": 131,
    "profile": [],
+   "motif": "aucun écran ne l'appelle, d'après la carte des références : du code mort, ou un appel par un nom calculé que la carte ne voit pas",
    "liens": [
     "todoRepository.aufgabeErinnerungenZuruecknehmen>kv:state:eventlog",
     "todoRepository.aufgabeErinnerungenZuruecknehmen>kv:state:notifv2",
@@ -30469,6 +33483,40 @@
     "verwaltung",
     "unterkunft"
    ],
+   "ecrans": [
+    {
+     "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx",
+     "zeile": 261,
+     "ecran": "UnterkunftEntscheidung",
+     "ansichten": [
+      "unterkunft"
+     ],
+     "ancres": [
+      "erfahrung.wirt",
+      "unterkunft-entscheidung",
+      "unterkunft-entscheidung.bilanz",
+      "unterkunft-entscheidung.fall",
+      "unterkunft-entscheidung.fall.aktion",
+      "unterkunft-entscheidung.fall.angebot.fix"
+     ]
+    },
+    {
+     "datei": "src/modules/unterkunft/components/UnterkunftParameterEditor.jsx",
+     "zeile": 59,
+     "ecran": "UnterkunftParameterEditor",
+     "ansichten": [
+      "unterkunft"
+     ],
+     "ancres": [
+      "unterkunft-parameter-editor",
+      "unterkunft-parameter-editor.fehler",
+      "unterkunft-parameter-editor.feld.",
+      "unterkunft-parameter-editor.grund.",
+      "unterkunft-parameter-editor.gruppe.",
+      "unterkunft-parameter-editor.nie.entfernen"
+     ]
+    }
+   ],
    "liens": [
     "unterkunftEntscheidungRegelnRepository.parameterSetzen>kv:state:eventlog",
     "unterkunftEntscheidungRegelnRepository.parameterSetzen>kv:state:unterkunft_entscheidung_regeln"
@@ -30485,6 +33533,24 @@
     "einsatzleiter",
     "verwaltung",
     "unterkunft"
+   ],
+   "ecrans": [
+    {
+     "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx",
+     "zeile": 446,
+     "ecran": "UnterkunftEntscheidung",
+     "ansichten": [
+      "unterkunft"
+     ],
+     "ancres": [
+      "erfahrung.wirt",
+      "unterkunft-entscheidung",
+      "unterkunft-entscheidung.bilanz",
+      "unterkunft-entscheidung.fall",
+      "unterkunft-entscheidung.fall.aktion",
+      "unterkunft-entscheidung.fall.angebot.fix"
+     ]
+    }
    ],
    "liens": [
     "unterkunftEntscheidungRepository.entscheidungZuruecknehmen>kv:state:eventlog",
@@ -30505,6 +33571,33 @@
     "verwaltung",
     "unterkunft"
    ],
+   "ecrans": [
+    {
+     "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx",
+     "zeile": 412,
+     "ecran": "UnterkunftEntscheidung",
+     "ansichten": [
+      "unterkunft"
+     ],
+     "ancres": [
+      "erfahrung.wirt",
+      "unterkunft-entscheidung",
+      "unterkunft-entscheidung.bilanz",
+      "unterkunft-entscheidung.fall",
+      "unterkunft-entscheidung.fall.aktion",
+      "unterkunft-entscheidung.fall.angebot.fix"
+     ]
+    },
+    {
+     "datei": "src/modules/unterkunft/components/UnterkunftWaechter.jsx",
+     "zeile": 168,
+     "ecran": "UnterkunftWaechter",
+     "ansichten": [
+      "*dispo"
+     ],
+     "ancres": []
+    }
+   ],
    "liens": [
     "unterkunftEntscheidungRepository.kandidatEntfernen>kv:state:eventlog",
     "unterkunftEntscheidungRepository.kandidatEntfernen>kv:state:unterkunft_entscheidungen"
@@ -30522,6 +33615,24 @@
     "verwaltung",
     "unterkunft"
    ],
+   "ecrans": [
+    {
+     "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx",
+     "zeile": 434,
+     "ecran": "UnterkunftEntscheidung",
+     "ansichten": [
+      "unterkunft"
+     ],
+     "ancres": [
+      "erfahrung.wirt",
+      "unterkunft-entscheidung",
+      "unterkunft-entscheidung.bilanz",
+      "unterkunft-entscheidung.fall",
+      "unterkunft-entscheidung.fall.aktion",
+      "unterkunft-entscheidung.fall.angebot.fix"
+     ]
+    }
+   ],
    "liens": [
     "unterkunftEntscheidungRepository.rueckblickSetzen>kv:state:eventlog",
     "unterkunftEntscheidungRepository.rueckblickSetzen>kv:state:unterkunft_entscheidungen"
@@ -30538,6 +33649,24 @@
     "einsatzleiter",
     "verwaltung",
     "unterkunft"
+   ],
+   "ecrans": [
+    {
+     "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx",
+     "zeile": 422,
+     "ecran": "UnterkunftEntscheidung",
+     "ansichten": [
+      "unterkunft"
+     ],
+     "ancres": [
+      "erfahrung.wirt",
+      "unterkunft-entscheidung",
+      "unterkunft-entscheidung.bilanz",
+      "unterkunft-entscheidung.fall",
+      "unterkunft-entscheidung.fall.aktion",
+      "unterkunft-entscheidung.fall.angebot.fix"
+     ]
+    }
    ],
    "liens": [
     "unterkunftEntscheidungRepository.schrittSetzen>kv:state:eventlog",
@@ -30567,6 +33696,7 @@
     "qm",
     "mitarbeiter"
    ],
+   "motif": "aucun écran ne l'appelle, d'après la carte des références : du code mort, ou un appel par un nom calculé que la carte ne voit pas",
    "liens": [
     "unterkunftRepository.mitarbeiterEntfernt>kv:state:eventlog",
     "unterkunftRepository.mitarbeiterEntfernt>kv:state:notifv2",
@@ -30586,6 +33716,24 @@
     "verwaltung",
     "unterkunft"
    ],
+   "ecrans": [
+    {
+     "datei": "src/legacy/App.jsx",
+     "zeile": 10620,
+     "ecran": "PlanEdit",
+     "ansichten": [
+      "plan"
+     ],
+     "ancres": [
+      "barem.feinjustierung",
+      "barem.satz",
+      "k2-eigentum",
+      "kasten.baustelle-loeschen",
+      "kasten.luecken",
+      "kasten.nur-tag"
+     ]
+    }
+   ],
    "liens": [
     "unterkunftRepository.tagSetzen>kv:state:eventlog",
     "unterkunftRepository.tagSetzen>kv:state:notifv2",
@@ -30599,6 +33747,7 @@
    "datei": "src/modules/unterkunft/repository.js",
    "zeile": 1228,
    "profile": [],
+   "motif": "aucun écran ne l'appelle, d'après la carte des références : du code mort, ou un appel par un nom calculé que la carte ne voit pas",
    "liens": [
     "unterkunftVertragRepository.aendern>kv:state:eventlog",
     "unterkunftVertragRepository.aendern>kv:state:unterkunft_vertraege"
@@ -30615,6 +33764,17 @@
     "einsatzleiter",
     "verwaltung",
     "unterkunft"
+   ],
+   "ecrans": [
+    {
+     "datei": "src/modules/unterkunft/components/UnterkunftVertraege.jsx",
+     "zeile": 123,
+     "ecran": "UnterkunftVertraege",
+     "ansichten": [
+      "unterkunft"
+     ],
+     "ancres": []
+    }
    ],
    "liens": [
     "unterkunftZahlungRepository.klaerung>kv:state:eventlog",
@@ -30633,6 +33793,17 @@
     "verwaltung",
     "unterkunft"
    ],
+   "ecrans": [
+    {
+     "datei": "src/modules/unterkunft/components/UnterkunftVertraege.jsx",
+     "zeile": 70,
+     "ecran": "UnterkunftVertraege",
+     "ansichten": [
+      "unterkunft"
+     ],
+     "ancres": []
+    }
+   ],
    "liens": [
     "unterkunftZahlungRepository.planErzeugen>kv:state:eventlog",
     "unterkunftZahlungRepository.planErzeugen>kv:state:unterkunft_zahlungen"
@@ -30644,6 +33815,7 @@
    "datei": "src/modules/unterkunft/repository.js",
    "zeile": 1342,
    "profile": [],
+   "motif": "aucun écran ne l'appelle, d'après la carte des références : du code mort, ou un appel par un nom calculé que la carte ne voit pas",
    "liens": [
     "unterkunftZahlungRepository.planen>kv:state:eventlog",
     "unterkunftZahlungRepository.planen>kv:state:unterkunft_zahlungen"
@@ -30660,6 +33832,17 @@
     "einsatzleiter",
     "verwaltung",
     "unterkunft"
+   ],
+   "ecrans": [
+    {
+     "datei": "src/modules/unterkunft/components/UnterkunftZuordnungen.jsx",
+     "zeile": 61,
+     "ecran": "UnterkunftZuordnungen",
+     "ansichten": [
+      "unterkunft"
+     ],
+     "ancres": []
+    }
    ],
    "liens": [
     "unterkunftZuordnungRepository.aendern>kv:state:eventlog",
@@ -30679,6 +33862,71 @@
     "verwaltung",
     "mitarbeiter"
    ],
+   "ecrans": [
+    {
+     "datei": "src/legacy/App.jsx",
+     "zeile": 3953,
+     "ecran": "Dispo",
+     "ansichten": [
+      "*dispo"
+     ],
+     "ancres": [
+      "abw-volet",
+      "abw-volet-uebersicht",
+      "abw-volet-zeit",
+      "abweichungen.tor",
+      "assistent.tor",
+      "auditmappe.tor"
+     ],
+     "durch": "src/modules/verwaltung/hooks.js#useVerwaltung"
+    },
+    {
+     "datei": "src/legacy/App.jsx",
+     "zeile": 4452,
+     "ecran": "Dispo",
+     "ansichten": [
+      "*dispo"
+     ],
+     "ancres": [
+      "abw-volet",
+      "abw-volet-uebersicht",
+      "abw-volet-zeit",
+      "abweichungen.tor",
+      "assistent.tor",
+      "auditmappe.tor"
+     ],
+     "durch": "src/modules/verwaltung/hooks.js#useVerwaltung"
+    },
+    {
+     "datei": "src/legacy/App.jsx",
+     "zeile": 7057,
+     "ecran": "PlanEdit",
+     "ansichten": [
+      "plan"
+     ],
+     "ancres": [
+      "barem.feinjustierung",
+      "barem.satz",
+      "k2-eigentum",
+      "kasten.baustelle-loeschen",
+      "kasten.luecken",
+      "kasten.nur-tag"
+     ],
+     "durch": "src/modules/verwaltung/hooks.js#useVerwaltung"
+    },
+    {
+     "datei": "src/legacy/App.jsx",
+     "zeile": 15760,
+     "ecran": "LohnMonatView",
+     "ansichten": [
+      "lohnmonat"
+     ],
+     "ancres": [
+      "lm-volet-zeit"
+     ],
+     "durch": "src/modules/verwaltung/hooks.js#useVerwaltung"
+    }
+   ],
    "liens": [
     "verwaltungRepository.dokumentTypEndgueltigLoeschen>kv:state:eventlog",
     "verwaltungRepository.dokumentTypEndgueltigLoeschen>kv:state:verwaltung"
@@ -30694,6 +33942,71 @@
     "gf",
     "verwaltung",
     "mitarbeiter"
+   ],
+   "ecrans": [
+    {
+     "datei": "src/legacy/App.jsx",
+     "zeile": 3953,
+     "ecran": "Dispo",
+     "ansichten": [
+      "*dispo"
+     ],
+     "ancres": [
+      "abw-volet",
+      "abw-volet-uebersicht",
+      "abw-volet-zeit",
+      "abweichungen.tor",
+      "assistent.tor",
+      "auditmappe.tor"
+     ],
+     "durch": "src/modules/verwaltung/hooks.js#useVerwaltung"
+    },
+    {
+     "datei": "src/legacy/App.jsx",
+     "zeile": 4452,
+     "ecran": "Dispo",
+     "ansichten": [
+      "*dispo"
+     ],
+     "ancres": [
+      "abw-volet",
+      "abw-volet-uebersicht",
+      "abw-volet-zeit",
+      "abweichungen.tor",
+      "assistent.tor",
+      "auditmappe.tor"
+     ],
+     "durch": "src/modules/verwaltung/hooks.js#useVerwaltung"
+    },
+    {
+     "datei": "src/legacy/App.jsx",
+     "zeile": 7057,
+     "ecran": "PlanEdit",
+     "ansichten": [
+      "plan"
+     ],
+     "ancres": [
+      "barem.feinjustierung",
+      "barem.satz",
+      "k2-eigentum",
+      "kasten.baustelle-loeschen",
+      "kasten.luecken",
+      "kasten.nur-tag"
+     ],
+     "durch": "src/modules/verwaltung/hooks.js#useVerwaltung"
+    },
+    {
+     "datei": "src/legacy/App.jsx",
+     "zeile": 15760,
+     "ecran": "LohnMonatView",
+     "ansichten": [
+      "lohnmonat"
+     ],
+     "ancres": [
+      "lm-volet-zeit"
+     ],
+     "durch": "src/modules/verwaltung/hooks.js#useVerwaltung"
+    }
    ],
    "liens": [
     "verwaltungRepository.dokumentTypWiederherstellen>kv:state:eventlog",
@@ -30725,6 +34038,71 @@
     "qm",
     "mitarbeiter"
    ],
+   "ecrans": [
+    {
+     "datei": "src/legacy/App.jsx",
+     "zeile": 3953,
+     "ecran": "Dispo",
+     "ansichten": [
+      "*dispo"
+     ],
+     "ancres": [
+      "abw-volet",
+      "abw-volet-uebersicht",
+      "abw-volet-zeit",
+      "abweichungen.tor",
+      "assistent.tor",
+      "auditmappe.tor"
+     ],
+     "durch": "src/modules/verwaltung/hooks.js#useVerwaltung"
+    },
+    {
+     "datei": "src/legacy/App.jsx",
+     "zeile": 4452,
+     "ecran": "Dispo",
+     "ansichten": [
+      "*dispo"
+     ],
+     "ancres": [
+      "abw-volet",
+      "abw-volet-uebersicht",
+      "abw-volet-zeit",
+      "abweichungen.tor",
+      "assistent.tor",
+      "auditmappe.tor"
+     ],
+     "durch": "src/modules/verwaltung/hooks.js#useVerwaltung"
+    },
+    {
+     "datei": "src/legacy/App.jsx",
+     "zeile": 7057,
+     "ecran": "PlanEdit",
+     "ansichten": [
+      "plan"
+     ],
+     "ancres": [
+      "barem.feinjustierung",
+      "barem.satz",
+      "k2-eigentum",
+      "kasten.baustelle-loeschen",
+      "kasten.luecken",
+      "kasten.nur-tag"
+     ],
+     "durch": "src/modules/verwaltung/hooks.js#useVerwaltung"
+    },
+    {
+     "datei": "src/legacy/App.jsx",
+     "zeile": 15760,
+     "ecran": "LohnMonatView",
+     "ansichten": [
+      "lohnmonat"
+     ],
+     "ancres": [
+      "lm-volet-zeit"
+     ],
+     "durch": "src/modules/verwaltung/hooks.js#useVerwaltung"
+    }
+   ],
    "liens": [
     "verwaltungRepository.dokumentTypenDublettenZusammenfuehren>kv:state:eventlog",
     "verwaltungRepository.dokumentTypenDublettenZusammenfuehren>kv:state:verwaltung"
@@ -30740,6 +34118,71 @@
     "gf",
     "verwaltung",
     "mitarbeiter"
+   ],
+   "ecrans": [
+    {
+     "datei": "src/legacy/App.jsx",
+     "zeile": 3953,
+     "ecran": "Dispo",
+     "ansichten": [
+      "*dispo"
+     ],
+     "ancres": [
+      "abw-volet",
+      "abw-volet-uebersicht",
+      "abw-volet-zeit",
+      "abweichungen.tor",
+      "assistent.tor",
+      "auditmappe.tor"
+     ],
+     "durch": "src/modules/verwaltung/hooks.js#useVerwaltung"
+    },
+    {
+     "datei": "src/legacy/App.jsx",
+     "zeile": 4452,
+     "ecran": "Dispo",
+     "ansichten": [
+      "*dispo"
+     ],
+     "ancres": [
+      "abw-volet",
+      "abw-volet-uebersicht",
+      "abw-volet-zeit",
+      "abweichungen.tor",
+      "assistent.tor",
+      "auditmappe.tor"
+     ],
+     "durch": "src/modules/verwaltung/hooks.js#useVerwaltung"
+    },
+    {
+     "datei": "src/legacy/App.jsx",
+     "zeile": 7057,
+     "ecran": "PlanEdit",
+     "ansichten": [
+      "plan"
+     ],
+     "ancres": [
+      "barem.feinjustierung",
+      "barem.satz",
+      "k2-eigentum",
+      "kasten.baustelle-loeschen",
+      "kasten.luecken",
+      "kasten.nur-tag"
+     ],
+     "durch": "src/modules/verwaltung/hooks.js#useVerwaltung"
+    },
+    {
+     "datei": "src/legacy/App.jsx",
+     "zeile": 15760,
+     "ecran": "LohnMonatView",
+     "ansichten": [
+      "lohnmonat"
+     ],
+     "ancres": [
+      "lm-volet-zeit"
+     ],
+     "durch": "src/modules/verwaltung/hooks.js#useVerwaltung"
+    }
    ],
    "liens": [
     "verwaltungRepository.dokumentWiederherstellen>kv:state:eventlog",
@@ -30761,6 +34204,17 @@
     "lohn",
     "verwaltung"
    ],
+   "ecrans": [
+    {
+     "datei": "src/legacy/App.jsx",
+     "zeile": 12731,
+     "ecran": "Antraege",
+     "ansichten": [
+      "antr"
+     ],
+     "ancres": []
+    }
+   ],
    "liens": [
     "verwaltungRepository.einsatzFreigabeAnfordern>kv:state:eventlog",
     "verwaltungRepository.einsatzFreigabeAnfordern>kv:state:notifv2",
@@ -30778,6 +34232,71 @@
     "gf",
     "verwaltung",
     "mitarbeiter"
+   ],
+   "ecrans": [
+    {
+     "datei": "src/legacy/App.jsx",
+     "zeile": 3953,
+     "ecran": "Dispo",
+     "ansichten": [
+      "*dispo"
+     ],
+     "ancres": [
+      "abw-volet",
+      "abw-volet-uebersicht",
+      "abw-volet-zeit",
+      "abweichungen.tor",
+      "assistent.tor",
+      "auditmappe.tor"
+     ],
+     "durch": "src/modules/verwaltung/hooks.js#useVerwaltung"
+    },
+    {
+     "datei": "src/legacy/App.jsx",
+     "zeile": 4452,
+     "ecran": "Dispo",
+     "ansichten": [
+      "*dispo"
+     ],
+     "ancres": [
+      "abw-volet",
+      "abw-volet-uebersicht",
+      "abw-volet-zeit",
+      "abweichungen.tor",
+      "assistent.tor",
+      "auditmappe.tor"
+     ],
+     "durch": "src/modules/verwaltung/hooks.js#useVerwaltung"
+    },
+    {
+     "datei": "src/legacy/App.jsx",
+     "zeile": 7057,
+     "ecran": "PlanEdit",
+     "ansichten": [
+      "plan"
+     ],
+     "ancres": [
+      "barem.feinjustierung",
+      "barem.satz",
+      "k2-eigentum",
+      "kasten.baustelle-loeschen",
+      "kasten.luecken",
+      "kasten.nur-tag"
+     ],
+     "durch": "src/modules/verwaltung/hooks.js#useVerwaltung"
+    },
+    {
+     "datei": "src/legacy/App.jsx",
+     "zeile": 15760,
+     "ecran": "LohnMonatView",
+     "ansichten": [
+      "lohnmonat"
+     ],
+     "ancres": [
+      "lm-volet-zeit"
+     ],
+     "durch": "src/modules/verwaltung/hooks.js#useVerwaltung"
+    }
    ],
    "liens": [
     "verwaltungRepository.kostenWiederherstellen>kv:state:eventlog",
@@ -30798,6 +34317,71 @@
     "verwaltung",
     "mitarbeiter"
    ],
+   "ecrans": [
+    {
+     "datei": "src/legacy/App.jsx",
+     "zeile": 3953,
+     "ecran": "Dispo",
+     "ansichten": [
+      "*dispo"
+     ],
+     "ancres": [
+      "abw-volet",
+      "abw-volet-uebersicht",
+      "abw-volet-zeit",
+      "abweichungen.tor",
+      "assistent.tor",
+      "auditmappe.tor"
+     ],
+     "durch": "src/modules/verwaltung/hooks.js#useVerwaltung"
+    },
+    {
+     "datei": "src/legacy/App.jsx",
+     "zeile": 4452,
+     "ecran": "Dispo",
+     "ansichten": [
+      "*dispo"
+     ],
+     "ancres": [
+      "abw-volet",
+      "abw-volet-uebersicht",
+      "abw-volet-zeit",
+      "abweichungen.tor",
+      "assistent.tor",
+      "auditmappe.tor"
+     ],
+     "durch": "src/modules/verwaltung/hooks.js#useVerwaltung"
+    },
+    {
+     "datei": "src/legacy/App.jsx",
+     "zeile": 7057,
+     "ecran": "PlanEdit",
+     "ansichten": [
+      "plan"
+     ],
+     "ancres": [
+      "barem.feinjustierung",
+      "barem.satz",
+      "k2-eigentum",
+      "kasten.baustelle-loeschen",
+      "kasten.luecken",
+      "kasten.nur-tag"
+     ],
+     "durch": "src/modules/verwaltung/hooks.js#useVerwaltung"
+    },
+    {
+     "datei": "src/legacy/App.jsx",
+     "zeile": 15760,
+     "ecran": "LohnMonatView",
+     "ansichten": [
+      "lohnmonat"
+     ],
+     "ancres": [
+      "lm-volet-zeit"
+     ],
+     "durch": "src/modules/verwaltung/hooks.js#useVerwaltung"
+    }
+   ],
    "liens": [
     "verwaltungRepository.psaArtikelLoeschen>kv:state:eventlog",
     "verwaltungRepository.psaArtikelLoeschen>kv:state:verwaltung"
@@ -30813,6 +34397,71 @@
     "gf",
     "verwaltung",
     "mitarbeiter"
+   ],
+   "ecrans": [
+    {
+     "datei": "src/legacy/App.jsx",
+     "zeile": 3953,
+     "ecran": "Dispo",
+     "ansichten": [
+      "*dispo"
+     ],
+     "ancres": [
+      "abw-volet",
+      "abw-volet-uebersicht",
+      "abw-volet-zeit",
+      "abweichungen.tor",
+      "assistent.tor",
+      "auditmappe.tor"
+     ],
+     "durch": "src/modules/verwaltung/hooks.js#useVerwaltung"
+    },
+    {
+     "datei": "src/legacy/App.jsx",
+     "zeile": 4452,
+     "ecran": "Dispo",
+     "ansichten": [
+      "*dispo"
+     ],
+     "ancres": [
+      "abw-volet",
+      "abw-volet-uebersicht",
+      "abw-volet-zeit",
+      "abweichungen.tor",
+      "assistent.tor",
+      "auditmappe.tor"
+     ],
+     "durch": "src/modules/verwaltung/hooks.js#useVerwaltung"
+    },
+    {
+     "datei": "src/legacy/App.jsx",
+     "zeile": 7057,
+     "ecran": "PlanEdit",
+     "ansichten": [
+      "plan"
+     ],
+     "ancres": [
+      "barem.feinjustierung",
+      "barem.satz",
+      "k2-eigentum",
+      "kasten.baustelle-loeschen",
+      "kasten.luecken",
+      "kasten.nur-tag"
+     ],
+     "durch": "src/modules/verwaltung/hooks.js#useVerwaltung"
+    },
+    {
+     "datei": "src/legacy/App.jsx",
+     "zeile": 15760,
+     "ecran": "LohnMonatView",
+     "ansichten": [
+      "lohnmonat"
+     ],
+     "ancres": [
+      "lm-volet-zeit"
+     ],
+     "durch": "src/modules/verwaltung/hooks.js#useVerwaltung"
+    }
    ],
    "liens": [
     "verwaltungRepository.psaArtikelWiederherstellen>kv:state:eventlog",
@@ -30832,6 +34481,71 @@
     "verwaltung",
     "mitarbeiter"
    ],
+   "ecrans": [
+    {
+     "datei": "src/legacy/App.jsx",
+     "zeile": 3953,
+     "ecran": "Dispo",
+     "ansichten": [
+      "*dispo"
+     ],
+     "ancres": [
+      "abw-volet",
+      "abw-volet-uebersicht",
+      "abw-volet-zeit",
+      "abweichungen.tor",
+      "assistent.tor",
+      "auditmappe.tor"
+     ],
+     "durch": "src/modules/verwaltung/hooks.js#useVerwaltung"
+    },
+    {
+     "datei": "src/legacy/App.jsx",
+     "zeile": 4452,
+     "ecran": "Dispo",
+     "ansichten": [
+      "*dispo"
+     ],
+     "ancres": [
+      "abw-volet",
+      "abw-volet-uebersicht",
+      "abw-volet-zeit",
+      "abweichungen.tor",
+      "assistent.tor",
+      "auditmappe.tor"
+     ],
+     "durch": "src/modules/verwaltung/hooks.js#useVerwaltung"
+    },
+    {
+     "datei": "src/legacy/App.jsx",
+     "zeile": 7057,
+     "ecran": "PlanEdit",
+     "ansichten": [
+      "plan"
+     ],
+     "ancres": [
+      "barem.feinjustierung",
+      "barem.satz",
+      "k2-eigentum",
+      "kasten.baustelle-loeschen",
+      "kasten.luecken",
+      "kasten.nur-tag"
+     ],
+     "durch": "src/modules/verwaltung/hooks.js#useVerwaltung"
+    },
+    {
+     "datei": "src/legacy/App.jsx",
+     "zeile": 15760,
+     "ecran": "LohnMonatView",
+     "ansichten": [
+      "lohnmonat"
+     ],
+     "ancres": [
+      "lm-volet-zeit"
+     ],
+     "durch": "src/modules/verwaltung/hooks.js#useVerwaltung"
+    }
+   ],
    "liens": [
     "verwaltungRepository.psaBestellungWiederherstellen>kv:state:eventlog",
     "verwaltungRepository.psaBestellungWiederherstellen>kv:state:notifv2",
@@ -30849,6 +34563,71 @@
     "gf",
     "verwaltung",
     "mitarbeiter"
+   ],
+   "ecrans": [
+    {
+     "datei": "src/legacy/App.jsx",
+     "zeile": 3953,
+     "ecran": "Dispo",
+     "ansichten": [
+      "*dispo"
+     ],
+     "ancres": [
+      "abw-volet",
+      "abw-volet-uebersicht",
+      "abw-volet-zeit",
+      "abweichungen.tor",
+      "assistent.tor",
+      "auditmappe.tor"
+     ],
+     "durch": "src/modules/verwaltung/hooks.js#useVerwaltung"
+    },
+    {
+     "datei": "src/legacy/App.jsx",
+     "zeile": 4452,
+     "ecran": "Dispo",
+     "ansichten": [
+      "*dispo"
+     ],
+     "ancres": [
+      "abw-volet",
+      "abw-volet-uebersicht",
+      "abw-volet-zeit",
+      "abweichungen.tor",
+      "assistent.tor",
+      "auditmappe.tor"
+     ],
+     "durch": "src/modules/verwaltung/hooks.js#useVerwaltung"
+    },
+    {
+     "datei": "src/legacy/App.jsx",
+     "zeile": 7057,
+     "ecran": "PlanEdit",
+     "ansichten": [
+      "plan"
+     ],
+     "ancres": [
+      "barem.feinjustierung",
+      "barem.satz",
+      "k2-eigentum",
+      "kasten.baustelle-loeschen",
+      "kasten.luecken",
+      "kasten.nur-tag"
+     ],
+     "durch": "src/modules/verwaltung/hooks.js#useVerwaltung"
+    },
+    {
+     "datei": "src/legacy/App.jsx",
+     "zeile": 15760,
+     "ecran": "LohnMonatView",
+     "ansichten": [
+      "lohnmonat"
+     ],
+     "ancres": [
+      "lm-volet-zeit"
+     ],
+     "durch": "src/modules/verwaltung/hooks.js#useVerwaltung"
+    }
    ],
    "liens": [
     "verwaltungRepository.schulungWiederherstellen>kv:state:eventlog",
@@ -30880,6 +34659,71 @@
     "qm",
     "mitarbeiter"
    ],
+   "ecrans": [
+    {
+     "datei": "src/legacy/App.jsx",
+     "zeile": 3953,
+     "ecran": "Dispo",
+     "ansichten": [
+      "*dispo"
+     ],
+     "ancres": [
+      "abw-volet",
+      "abw-volet-uebersicht",
+      "abw-volet-zeit",
+      "abweichungen.tor",
+      "assistent.tor",
+      "auditmappe.tor"
+     ],
+     "durch": "src/modules/verwaltung/hooks.js#useVerwaltung"
+    },
+    {
+     "datei": "src/legacy/App.jsx",
+     "zeile": 4452,
+     "ecran": "Dispo",
+     "ansichten": [
+      "*dispo"
+     ],
+     "ancres": [
+      "abw-volet",
+      "abw-volet-uebersicht",
+      "abw-volet-zeit",
+      "abweichungen.tor",
+      "assistent.tor",
+      "auditmappe.tor"
+     ],
+     "durch": "src/modules/verwaltung/hooks.js#useVerwaltung"
+    },
+    {
+     "datei": "src/legacy/App.jsx",
+     "zeile": 7057,
+     "ecran": "PlanEdit",
+     "ansichten": [
+      "plan"
+     ],
+     "ancres": [
+      "barem.feinjustierung",
+      "barem.satz",
+      "k2-eigentum",
+      "kasten.baustelle-loeschen",
+      "kasten.luecken",
+      "kasten.nur-tag"
+     ],
+     "durch": "src/modules/verwaltung/hooks.js#useVerwaltung"
+    },
+    {
+     "datei": "src/legacy/App.jsx",
+     "zeile": 15760,
+     "ecran": "LohnMonatView",
+     "ansichten": [
+      "lohnmonat"
+     ],
+     "ancres": [
+      "lm-volet-zeit"
+     ],
+     "durch": "src/modules/verwaltung/hooks.js#useVerwaltung"
+    }
+   ],
    "liens": [
     "verwaltungRepository.standardTypenSicherstellen>kv:state:eventlog",
     "verwaltungRepository.standardTypenSicherstellen>kv:state:verwaltung"
@@ -30896,6 +34740,71 @@
     "verwaltung",
     "mitarbeiter"
    ],
+   "ecrans": [
+    {
+     "datei": "src/legacy/App.jsx",
+     "zeile": 3953,
+     "ecran": "Dispo",
+     "ansichten": [
+      "*dispo"
+     ],
+     "ancres": [
+      "abw-volet",
+      "abw-volet-uebersicht",
+      "abw-volet-zeit",
+      "abweichungen.tor",
+      "assistent.tor",
+      "auditmappe.tor"
+     ],
+     "durch": "src/modules/verwaltung/hooks.js#useVerwaltung"
+    },
+    {
+     "datei": "src/legacy/App.jsx",
+     "zeile": 4452,
+     "ecran": "Dispo",
+     "ansichten": [
+      "*dispo"
+     ],
+     "ancres": [
+      "abw-volet",
+      "abw-volet-uebersicht",
+      "abw-volet-zeit",
+      "abweichungen.tor",
+      "assistent.tor",
+      "auditmappe.tor"
+     ],
+     "durch": "src/modules/verwaltung/hooks.js#useVerwaltung"
+    },
+    {
+     "datei": "src/legacy/App.jsx",
+     "zeile": 7057,
+     "ecran": "PlanEdit",
+     "ansichten": [
+      "plan"
+     ],
+     "ancres": [
+      "barem.feinjustierung",
+      "barem.satz",
+      "k2-eigentum",
+      "kasten.baustelle-loeschen",
+      "kasten.luecken",
+      "kasten.nur-tag"
+     ],
+     "durch": "src/modules/verwaltung/hooks.js#useVerwaltung"
+    },
+    {
+     "datei": "src/legacy/App.jsx",
+     "zeile": 15760,
+     "ecran": "LohnMonatView",
+     "ansichten": [
+      "lohnmonat"
+     ],
+     "ancres": [
+      "lm-volet-zeit"
+     ],
+     "durch": "src/modules/verwaltung/hooks.js#useVerwaltung"
+    }
+   ],
    "liens": [
     "verwaltungRepository.uebertragVerfallBuchen>kv:state:eventlog",
     "verwaltungRepository.uebertragVerfallBuchen>kv:state:verwaltung"
@@ -30910,6 +34819,17 @@
     "master",
     "gf",
     "verwaltung"
+   ],
+   "ecrans": [
+    {
+     "datei": "src/legacy/App.jsx",
+     "zeile": 12964,
+     "ecran": "Antraege",
+     "ansichten": [
+      "antr"
+     ],
+     "ancres": []
+    }
    ],
    "liens": [
     "verwaltungRepository.urlaubStornieren>kv:state:eventlog",
@@ -30928,6 +34848,17 @@
     "gf",
     "verwaltung"
    ],
+   "ecrans": [
+    {
+     "datei": "src/legacy/App.jsx",
+     "zeile": 12742,
+     "ecran": "Antraege",
+     "ansichten": [
+      "antr"
+     ],
+     "ancres": []
+    }
+   ],
    "liens": [
     "verwaltungRepository.urlaubVerbuchen>kv:state:eventlog",
     "verwaltungRepository.urlaubVerbuchen>kv:state:verwaltung"
@@ -30943,6 +34874,71 @@
     "gf",
     "verwaltung",
     "mitarbeiter"
+   ],
+   "ecrans": [
+    {
+     "datei": "src/legacy/App.jsx",
+     "zeile": 3953,
+     "ecran": "Dispo",
+     "ansichten": [
+      "*dispo"
+     ],
+     "ancres": [
+      "abw-volet",
+      "abw-volet-uebersicht",
+      "abw-volet-zeit",
+      "abweichungen.tor",
+      "assistent.tor",
+      "auditmappe.tor"
+     ],
+     "durch": "src/modules/verwaltung/hooks.js#useVerwaltung"
+    },
+    {
+     "datei": "src/legacy/App.jsx",
+     "zeile": 4452,
+     "ecran": "Dispo",
+     "ansichten": [
+      "*dispo"
+     ],
+     "ancres": [
+      "abw-volet",
+      "abw-volet-uebersicht",
+      "abw-volet-zeit",
+      "abweichungen.tor",
+      "assistent.tor",
+      "auditmappe.tor"
+     ],
+     "durch": "src/modules/verwaltung/hooks.js#useVerwaltung"
+    },
+    {
+     "datei": "src/legacy/App.jsx",
+     "zeile": 7057,
+     "ecran": "PlanEdit",
+     "ansichten": [
+      "plan"
+     ],
+     "ancres": [
+      "barem.feinjustierung",
+      "barem.satz",
+      "k2-eigentum",
+      "kasten.baustelle-loeschen",
+      "kasten.luecken",
+      "kasten.nur-tag"
+     ],
+     "durch": "src/modules/verwaltung/hooks.js#useVerwaltung"
+    },
+    {
+     "datei": "src/legacy/App.jsx",
+     "zeile": 15760,
+     "ecran": "LohnMonatView",
+     "ansichten": [
+      "lohnmonat"
+     ],
+     "ancres": [
+      "lm-volet-zeit"
+     ],
+     "durch": "src/modules/verwaltung/hooks.js#useVerwaltung"
+    }
    ],
    "liens": [
     "verwaltungRepository.urlaubVorlageEntfernen>kv:file:*",
@@ -30973,6 +34969,25 @@
     "projektmanager",
     "qm"
    ],
+   "ecrans": [
+    {
+     "datei": "src/legacy/App.jsx",
+     "zeile": 4435,
+     "ecran": "Dispo",
+     "ansichten": [
+      "*dispo"
+     ],
+     "ancres": [
+      "abw-volet",
+      "abw-volet-uebersicht",
+      "abw-volet-zeit",
+      "abweichungen.tor",
+      "assistent.tor",
+      "auditmappe.tor"
+     ],
+     "durch": "src/modules/smart/hooks.js#useWoerterbuch"
+    }
+   ],
    "liens": [
     "woerterbuchRepository.ablehnen>kv:state:eventlog",
     "woerterbuchRepository.ablehnen>kv:state:notifv2",
@@ -31001,6 +35016,25 @@
     "lnb",
     "projektmanager",
     "qm"
+   ],
+   "ecrans": [
+    {
+     "datei": "src/legacy/App.jsx",
+     "zeile": 4435,
+     "ecran": "Dispo",
+     "ansichten": [
+      "*dispo"
+     ],
+     "ancres": [
+      "abw-volet",
+      "abw-volet-uebersicht",
+      "abw-volet-zeit",
+      "abweichungen.tor",
+      "assistent.tor",
+      "auditmappe.tor"
+     ],
+     "durch": "src/modules/smart/hooks.js#useWoerterbuch"
+    }
    ],
    "liens": [
     "woerterbuchRepository.annehmen>kv:state:eventlog",
@@ -31031,6 +35065,25 @@
     "projektmanager",
     "qm"
    ],
+   "ecrans": [
+    {
+     "datei": "src/legacy/App.jsx",
+     "zeile": 4435,
+     "ecran": "Dispo",
+     "ansichten": [
+      "*dispo"
+     ],
+     "ancres": [
+      "abw-volet",
+      "abw-volet-uebersicht",
+      "abw-volet-zeit",
+      "abweichungen.tor",
+      "assistent.tor",
+      "auditmappe.tor"
+     ],
+     "durch": "src/modules/smart/hooks.js#useWoerterbuch"
+    }
+   ],
    "liens": [
     "woerterbuchRepository.vorschlagen>kv:state:eventlog",
     "woerterbuchRepository.vorschlagen>kv:state:woerterbuch"
@@ -31049,6 +35102,28 @@
     "lohn",
     "lnb",
     "mitarbeiter"
+   ],
+   "ecrans": [
+    {
+     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+     "zeile": 396,
+     "ecran": "Zeiterfassung",
+     "ansichten": [
+      "abwesenheiten",
+      "durchfuehrung",
+      "ln",
+      "lohnmonat",
+      "ma:plan"
+     ],
+     "ancres": [
+      "ze-abschluss",
+      "ze-abschluss-ungesehen",
+      "ze-abschluss-ungesehen-frei",
+      "ze-abschluss-ungesehen-keine",
+      "ze-abschluss-ungesehen-offen",
+      "ze-abschluss-ungesehen-ungemessen"
+     ]
+    }
    ],
    "liens": [
     "zeitbefundRepository.abrechnungSetzen>kv:state:eventlog",
@@ -31071,6 +35146,28 @@
     "lnb",
     "mitarbeiter"
    ],
+   "ecrans": [
+    {
+     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+     "zeile": 415,
+     "ecran": "Zeiterfassung",
+     "ansichten": [
+      "abwesenheiten",
+      "durchfuehrung",
+      "ln",
+      "lohnmonat",
+      "ma:plan"
+     ],
+     "ancres": [
+      "ze-abschluss",
+      "ze-abschluss-ungesehen",
+      "ze-abschluss-ungesehen-frei",
+      "ze-abschluss-ungesehen-keine",
+      "ze-abschluss-ungesehen-offen",
+      "ze-abschluss-ungesehen-ungemessen"
+     ]
+    }
+   ],
    "liens": [
     "zeitbefundRepository.abrechnungZuruecknehmen>kv:state:eventlog",
     "zeitbefundRepository.abrechnungZuruecknehmen>kv:state:zeitbefunde"
@@ -31089,6 +35186,28 @@
     "lohn",
     "lnb",
     "mitarbeiter"
+   ],
+   "ecrans": [
+    {
+     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+     "zeile": 533,
+     "ecran": "Zeiterfassung",
+     "ansichten": [
+      "abwesenheiten",
+      "durchfuehrung",
+      "ln",
+      "lohnmonat",
+      "ma:plan"
+     ],
+     "ancres": [
+      "ze-abschluss",
+      "ze-abschluss-ungesehen",
+      "ze-abschluss-ungesehen-frei",
+      "ze-abschluss-ungesehen-keine",
+      "ze-abschluss-ungesehen-offen",
+      "ze-abschluss-ungesehen-ungemessen"
+     ]
+    }
    ],
    "liens": [
     "zeitbefundRepository.abwesenheitEintragen>kv:state:eventlog",
@@ -31109,6 +35228,28 @@
     "lnb",
     "mitarbeiter"
    ],
+   "ecrans": [
+    {
+     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+     "zeile": 576,
+     "ecran": "Zeiterfassung",
+     "ansichten": [
+      "abwesenheiten",
+      "durchfuehrung",
+      "ln",
+      "lohnmonat",
+      "ma:plan"
+     ],
+     "ancres": [
+      "ze-abschluss",
+      "ze-abschluss-ungesehen",
+      "ze-abschluss-ungesehen-frei",
+      "ze-abschluss-ungesehen-keine",
+      "ze-abschluss-ungesehen-offen",
+      "ze-abschluss-ungesehen-ungemessen"
+     ]
+    }
+   ],
    "liens": [
     "zeitbefundRepository.abwesenheitZuruecknehmen>kv:state:eventlog",
     "zeitbefundRepository.abwesenheitZuruecknehmen>kv:state:zeitbefunde"
@@ -31127,6 +35268,48 @@
     "lohn",
     "lnb",
     "mitarbeiter"
+   ],
+   "ecrans": [
+    {
+     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+     "zeile": 334,
+     "ecran": "Zeiterfassung",
+     "ansichten": [
+      "abwesenheiten",
+      "durchfuehrung",
+      "ln",
+      "lohnmonat",
+      "ma:plan"
+     ],
+     "ancres": [
+      "ze-abschluss",
+      "ze-abschluss-ungesehen",
+      "ze-abschluss-ungesehen-frei",
+      "ze-abschluss-ungesehen-keine",
+      "ze-abschluss-ungesehen-offen",
+      "ze-abschluss-ungesehen-ungemessen"
+     ]
+    },
+    {
+     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+     "zeile": 515,
+     "ecran": "Zeiterfassung",
+     "ansichten": [
+      "abwesenheiten",
+      "durchfuehrung",
+      "ln",
+      "lohnmonat",
+      "ma:plan"
+     ],
+     "ancres": [
+      "ze-abschluss",
+      "ze-abschluss-ungesehen",
+      "ze-abschluss-ungesehen-frei",
+      "ze-abschluss-ungesehen-keine",
+      "ze-abschluss-ungesehen-offen",
+      "ze-abschluss-ungesehen-ungemessen"
+     ]
+    }
    ],
    "liens": [
     "zeitbefundRepository.durchfuehrungSetzen>kv:state:durchfuehrung",
@@ -31153,6 +35336,28 @@
     "lnb",
     "mitarbeiter"
    ],
+   "ecrans": [
+    {
+     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+     "zeile": 432,
+     "ecran": "Zeiterfassung",
+     "ansichten": [
+      "abwesenheiten",
+      "durchfuehrung",
+      "ln",
+      "lohnmonat",
+      "ma:plan"
+     ],
+     "ancres": [
+      "ze-abschluss",
+      "ze-abschluss-ungesehen",
+      "ze-abschluss-ungesehen-frei",
+      "ze-abschluss-ungesehen-keine",
+      "ze-abschluss-ungesehen-offen",
+      "ze-abschluss-ungesehen-ungemessen"
+     ]
+    }
+   ],
    "liens": [
     "zeitbefundRepository.korrekturAlsGelesen>kv:state:eventlog",
     "zeitbefundRepository.korrekturAlsGelesen>kv:state:zeitbefunde"
@@ -31171,6 +35376,28 @@
     "lohn",
     "lnb",
     "mitarbeiter"
+   ],
+   "ecrans": [
+    {
+     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+     "zeile": 365,
+     "ecran": "Zeiterfassung",
+     "ansichten": [
+      "abwesenheiten",
+      "durchfuehrung",
+      "ln",
+      "lohnmonat",
+      "ma:plan"
+     ],
+     "ancres": [
+      "ze-abschluss",
+      "ze-abschluss-ungesehen",
+      "ze-abschluss-ungesehen-frei",
+      "ze-abschluss-ungesehen-keine",
+      "ze-abschluss-ungesehen-offen",
+      "ze-abschluss-ungesehen-ungemessen"
+     ]
+    }
    ],
    "liens": [
     "zeitbefundRepository.korrigieren>kv:state:eventlog",
@@ -31191,6 +35418,28 @@
     "lnb",
     "mitarbeiter"
    ],
+   "ecrans": [
+    {
+     "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
+     "zeile": 572,
+     "ecran": "Zeiterfassung",
+     "ansichten": [
+      "abwesenheiten",
+      "durchfuehrung",
+      "ln",
+      "lohnmonat",
+      "ma:plan"
+     ],
+     "ancres": [
+      "ze-abschluss",
+      "ze-abschluss-ungesehen",
+      "ze-abschluss-ungesehen-frei",
+      "ze-abschluss-ungesehen-keine",
+      "ze-abschluss-ungesehen-offen",
+      "ze-abschluss-ungesehen-ungemessen"
+     ]
+    }
+   ],
    "liens": [
     "zeitbefundRepository.qualifizierungZuruecknehmen>kv:state:anwesen",
     "zeitbefundRepository.qualifizierungZuruecknehmen>kv:state:eventlog",
@@ -31209,7 +35458,7 @@
     "kv:state:antraege"
    ],
    "orte": [
-    "src/legacy/App.jsx:1912"
+    "src/legacy/App.jsx:1920"
    ],
    "liensDuMemeFait": [
     "verwaltungRepository.mitarbeiterEntfernt>kv:state:antraege",
@@ -31223,7 +35472,14 @@
     "2026-12-14|mitarbeiter|verfuegbarkeit|M07#woche3"
    ],
    "gestesCompte": 1,
-   "motif": "le nom cité n'existe ni comme porte d'écriture ni comme porte de lecture, et aucune écriture hors porte ne porte ce nom : à reprendre par le lot qui a converti ce geste"
+   "definiEn": [
+    "src/legacy/App.jsx:20997"
+   ],
+   "parCeQuElleAppelle": [
+    "setVerf",
+    "spiegelSchreiben"
+   ],
+   "motif": "le nom cité est résolu dans le code, mais ce qu'il touche n'ouvre aucun lien entre modules"
   },
   "App.mutiereAnwesen": {
    "gestes": [
@@ -31241,8 +35497,8 @@
     "kv:state:anwesen"
    ],
    "orte": [
-    "src/legacy/App.jsx:2105",
-    "src/legacy/App.jsx:2132"
+    "src/legacy/App.jsx:2113",
+    "src/legacy/App.jsx:2140"
    ],
    "liensDuMemeFait": [
     "zeitbefundRepository.istSetzen>kv:state:anwesen",
@@ -31264,7 +35520,7 @@
     "kv:app:stammdaten"
    ],
    "orte": [
-    "src/legacy/App.jsx:2404"
+    "src/legacy/App.jsx:2412"
    ],
    "liensDuMemeFait": [
     "funktionenRepository.funktionenBestaetigen>kv:app:stammdaten",
@@ -31277,7 +35533,10 @@
     "2026-11-26|mitarbeiter|funktion|mitarbeiter-passwort#v3"
    ],
    "gestesCompte": 1,
-   "motif": "le nom cité n'existe ni comme porte d'écriture ni comme porte de lecture, et aucune écriture hors porte ne porte ce nom : à reprendre par le lot qui a converti ce geste"
+   "definiEn": [
+    "src/legacy/App.jsx:21070"
+   ],
+   "motif": "le nom cité est résolu dans le code, mais ce qu'il touche n'ouvre aucun lien entre modules"
   },
   "App.setFuelwk": {
    "gestes": [
@@ -31288,7 +35547,7 @@
     "kv:state:fuelwk"
    ],
    "orte": [
-    "src/legacy/App.jsx:1937"
+    "src/legacy/App.jsx:1945"
    ],
    "motif": "le nom cité n'est pas une porte du Gate Sweep : il écrit hors de toute porte, et aucune porte n'écrit ce fait, donc aucun lien n'existe et aucun des onze contrôles ne couvre ce geste"
   },
@@ -31301,7 +35560,7 @@
     "kv:state:ln"
    ],
    "orte": [
-    "src/legacy/App.jsx:1951"
+    "src/legacy/App.jsx:1959"
    ],
    "liensDuMemeFait": [
     "lnDossierRepository.phaseSetzen>kv:state:ln",
@@ -31341,7 +35600,7 @@
     "kv:state:msgs"
    ],
    "orte": [
-    "src/legacy/App.jsx:1928"
+    "src/legacy/App.jsx:1936"
    ],
    "motif": "le nom cité n'est pas une porte du Gate Sweep : il écrit hors de toute porte, et aucune porte n'écrit ce fait, donc aucun lien n'existe et aucun des onze contrôles ne couvre ce geste"
   },
@@ -31355,7 +35614,7 @@
     "kv:state:psaq"
    ],
    "orte": [
-    "src/legacy/App.jsx:2045"
+    "src/legacy/App.jsx:2053"
    ],
    "motif": "le nom cité n'est pas une porte du Gate Sweep : il écrit hors de toute porte, et aucune porte n'écrit ce fait, donc aucun lien n'existe et aucun des onze contrôles ne couvre ce geste"
   },
@@ -31368,7 +35627,7 @@
     "kv:state:qualis"
    ],
    "orte": [
-    "src/legacy/App.jsx:1947"
+    "src/legacy/App.jsx:1955"
    ],
    "liensDuMemeFait": [
     "verwaltungRepository.mitarbeiterEntfernt>kv:state:qualis"
@@ -31387,7 +35646,26 @@
     "2026-11-29|kraftstoff|funktion|kraftstoff-parametres#v3"
    ],
    "gestesCompte": 12,
-   "motif": "le nom cité n'existe ni comme porte d'écriture ni comme porte de lecture, et aucune écriture hors porte ne porte ce nom : à reprendre par le lot qui a converti ce geste"
+   "definiEn": [
+    "src/legacy/App.jsx:2404"
+   ],
+   "parCeQuElleAppelle": [
+    "MITARBEITER_COLLATOR.compare",
+    "letzteSchreibfolge",
+    "mitarbeiterAlphabetisch",
+    "normSd",
+    "ohneNamen",
+    "schreibFehlerText",
+    "stammdatenFolge.plane",
+    "stammdatenLesen",
+    "stammdatenSchreiben"
+   ],
+   "liensParCeQuElleAppelle": [
+    "funktionenRepository.funktionenBestaetigen>kv:app:stammdaten",
+    "funktionenRepository.funktionenZuruecknehmen>kv:app:stammdaten",
+    "lohnRepository.vmaRegelSetzen>kv:state:lohnsaetze"
+   ],
+   "motif": "le nom cité n'est pas une porte mais une fonction, un setter d'écran ou une fonction serveur, résolue dans le code : les liens nommés sont ceux des portes et des faits qu'elle touche"
   },
   "App.setVerf": {
    "gestes": [
@@ -31398,7 +35676,7 @@
     "kv:state:verf"
    ],
    "orte": [
-    "src/legacy/App.jsx:2024"
+    "src/legacy/App.jsx:2032"
    ],
    "motif": "le nom cité n'est pas une porte du Gate Sweep : il écrit hors de toute porte, et aucune porte n'écrit ce fait, donc aucun lien n'existe et aucun des onze contrôles ne couvre ce geste"
   },
@@ -31412,10 +35690,10 @@
     "kv:foto:d:*"
    ],
    "orte": [
-    "src/legacy/App.jsx:17261",
-    "src/legacy/App.jsx:17262",
-    "src/legacy/App.jsx:21024",
-    "src/legacy/App.jsx:21027"
+    "src/legacy/App.jsx:17292",
+    "src/legacy/App.jsx:17293",
+    "src/legacy/App.jsx:21061",
+    "src/legacy/App.jsx:21064"
    ],
    "motif": "le nom cité n'est pas une porte du Gate Sweep : il écrit hors de toute porte, et aucune porte n'écrit ce fait, donc aucun lien n'existe et aucun des onze contrôles ne couvre ce geste"
   },
@@ -31424,49 +35702,109 @@
     "2026-11-28|verwaltung|funktion|kunden-r6#v3"
    ],
    "gestesCompte": 1,
-   "motif": "le nom cité n'existe ni comme porte d'écriture ni comme porte de lecture, et aucune écriture hors porte ne porte ce nom : à reprendre par le lot qui a converti ce geste"
+   "definiEn": [
+    "src/modules/verwaltung/components/KundenStammdaten.jsx:115"
+   ],
+   "parCeQuElleAppelle": [
+    "AUSFALL_REGELN.includes",
+    "LNW_TYPEN.includes",
+    "PERIODIZITAETEN.includes",
+    "kundeSetzen",
+    "melde",
+    "normKundenStamm",
+    "refusKunde",
+    "txt"
+   ],
+   "motif": "le nom cité est résolu dans le code, mais ce qu'il touche n'ouvre aucun lien entre modules"
   },
   "LohnBereich.pauseSchreiben": {
    "gestes": [
     "2026-11-30|lohn|funktion|lohn-pausenregeln#v3"
    ],
    "gestesCompte": 1,
-   "motif": "le nom cité n'existe ni comme porte d'écriture ni comme porte de lecture, et aucune écriture hors porte ne porte ce nom : à reprendre par le lot qui a converti ce geste"
+   "definiEn": [
+    "src/modules/lohn/components/LohnBereich.jsx:1697"
+   ],
+   "parCeQuElleAppelle": [
+    "normPausen",
+    "setPausenregel"
+   ],
+   "motif": "le nom cité est résolu dans le code, mais ce qu'il touche n'ouvre aucun lien entre modules"
   },
   "LohnBereich.setAbsenzRegel": {
    "gestes": [
     "2026-11-30|lohn|funktion|lohn-absenzen-lohn#v3"
    ],
    "gestesCompte": 1,
-   "motif": "le nom cité n'existe ni comme porte d'écriture ni comme porte de lecture, et aucune écriture hors porte ne porte ce nom : à reprendre par le lot qui a converti ce geste"
+   "definiEn": [
+    "src/modules/lohn/components/LohnBereich.jsx:1737"
+   ],
+   "motif": "le nom cité est résolu dans le code, mais ce qu'il touche n'ouvre aucun lien entre modules"
   },
   "LohnBereich.setLohnSatz": {
    "gestes": [
     "2026-11-30|lohn|funktion|lohn-stundenloehne#v3"
    ],
    "gestesCompte": 1,
-   "motif": "le nom cité n'existe ni comme porte d'écriture ni comme porte de lecture, et aucune écriture hors porte ne porte ce nom : à reprendre par le lot qui a converti ce geste"
+   "definiEn": [
+    "src/modules/lohn/components/LohnBereich.jsx:1673"
+   ],
+   "motif": "le nom cité est résolu dans le code, mais ce qu'il touche n'ouvre aucun lien entre modules"
   },
   "LohnBereich.setNachweisSatz": {
    "gestes": [
     "2026-11-30|lohn|funktion|lohn-nachweis-saetze#v3"
    ],
    "gestesCompte": 1,
-   "motif": "le nom cité n'existe ni comme porte d'écriture ni comme porte de lecture, et aucune écriture hors porte ne porte ce nom : à reprendre par le lot qui a converti ce geste"
+   "definiEn": [
+    "src/modules/lohn/components/LohnBereich.jsx:1758"
+   ],
+   "parCeQuElleAppelle": [
+    "regelFuer"
+   ],
+   "motif": "le nom cité est résolu dans le code, mais ce qu'il touche n'ouvre aucun lien entre modules"
   },
   "LohnBereich.setRegel": {
    "gestes": [
     "2026-11-30|lohn|funktion|lohn-zuschlag-saetze#v3"
    ],
    "gestesCompte": 1,
-   "motif": "le nom cité n'existe ni comme porte d'écriture ni comme porte de lecture, et aucune écriture hors porte ne porte ce nom : à reprendre par le lot qui a converti ce geste"
+   "definiEn": [
+    "src/modules/lohn/components/LohnBereich.jsx:1682"
+   ],
+   "parCeQuElleAppelle": [
+    "lohnartFuerRegel",
+    "mitFestenLohnarten"
+   ],
+   "motif": "le nom cité est résolu dans le code, mais ce qu'il touche n'ouvre aucun lien entre modules"
   },
   "MsgsView.send": {
    "gestes": [
     "2026-11-29|unterkunft|funktion|unterkunft-msgs#v3"
    ],
    "gestesCompte": 1,
-   "motif": "le nom cité n'existe ni comme porte d'écriture ni comme porte de lecture, et aucune écriture hors porte ne porte ce nom : à reprendre par le lot qui a converti ce geste"
+   "definiEn": [
+    "src/legacy/App.jsx:13223"
+   ],
+   "appellePortes": [
+    "notificationsRepository.sendeAlle"
+   ],
+   "parCeQuElleAppelle": [
+    "ROLLEN_WORTE.has",
+    "akteurPerson",
+    "chatVorschau",
+    "laeute",
+    "mitteilungNotif",
+    "notificationsRepository.sendeAlle",
+    "setMsgs",
+    "spiegelSchreiben",
+    "verlaufAkteur"
+   ],
+   "liensParCeQuElleAppelle": [
+    "notificationsRepository.sendeAlle>kv:state:notifv2",
+    "notificationsRepository.sendeAlle>tabelle:notifications"
+   ],
+   "motif": "le nom cité n'est pas une porte mais une fonction, un setter d'écran ou une fonction serveur, résolue dans le code : les liens nommés sont ceux des portes et des faits qu'elle touche"
   },
   "NachweisTab.setVormonat": {
    "gestes": [
@@ -31487,7 +35825,16 @@
     "2026-11-29|verwaltung|funktion|ko-r1#v3"
    ],
    "gestesCompte": 1,
-   "motif": "le nom cité n'existe ni comme porte d'écriture ni comme porte de lecture, et aucune écriture hors porte ne porte ce nom : à reprendre par le lot qui a converti ce geste"
+   "definiEn": [
+    "src/legacy/App.jsx:18575",
+    "src/legacy/App.jsx:18622"
+   ],
+   "parCeQuElleAppelle": [
+    "mitarbeiterAlphabetisch",
+    "setStammdaten",
+    "stammdatenFolge.plane"
+   ],
+   "motif": "le nom cité est résolu dans le code, mais ce qu'il touche n'ouvre aucun lien entre modules"
   },
   "admin-accounts.invite": {
    "gestes": [
@@ -31495,28 +35842,57 @@
     "2026-12-11|verwaltung|konto-einladen|M16#woche3"
    ],
    "gestesCompte": 2,
-   "motif": "le nom cité n'existe ni comme porte d'écriture ni comme porte de lecture, et aucune écriture hors porte ne porte ce nom : à reprendre par le lot qui a converti ce geste"
+   "fonctionServeur": "supabase/functions/admin-accounts",
+   "motif": "le nom cité est une fonction serveur Deno (supabase/functions/admin-accounts) : elle agit hors du navigateur, aucun lien du registre ne la porte"
   },
   "aufschub.spaeter": {
    "gestes": [
     "2026-11-29|master|funktion|lage-r3#v3"
    ],
    "gestesCompte": 1,
-   "motif": "le nom cité n'existe ni comme porte d'écriture ni comme porte de lecture, et aucune écriture hors porte ne porte ce nom : à reprendre par le lot qui a converti ce geste"
+   "definiEn": [
+    "src/lib/smart/aufschub.js:88"
+   ],
+   "parCeQuElleAppelle": [
+    "aufschubMerken",
+    "aufschubNeu",
+    "faktAbdruck",
+    "listeLesen",
+    "listeSchreiben",
+    "morgenFrueh",
+    "txt"
+   ],
+   "motif": "le nom cité est résolu dans le code, mais ce qu'il touche n'ouvre aucun lien entre modules"
   },
   "backendFlag.setzeReadFrom": {
    "gestes": [
     "2026-11-26|master|funktion|master-lese-umschalter#v3"
    ],
    "gestesCompte": 1,
-   "motif": "le nom cité n'existe ni comme porte d'écriture ni comme porte de lecture, et aucune écriture hors porte ne porte ce nom : à reprendre par le lot qui a converti ce geste"
+   "definiEn": [
+    "src/data/backendFlag.js:195"
+   ],
+   "parCeQuElleAppelle": [
+    "edgeFehler",
+    "r.json",
+    "sb"
+   ],
+   "motif": "le nom cité est résolu dans le code, mais ce qu'il touche n'ouvre aucun lien entre modules"
   },
   "backendFlag.setzeRollenV2": {
    "gestes": [
     "2026-11-26|master|funktion|master-v2-rollen#v3"
    ],
    "gestesCompte": 1,
-   "motif": "le nom cité n'existe ni comme porte d'écriture ni comme porte de lecture, et aucune écriture hors porte ne porte ce nom : à reprendre par le lot qui a converti ce geste"
+   "definiEn": [
+    "src/data/backendFlag.js:182"
+   ],
+   "parCeQuElleAppelle": [
+    "edgeFehler",
+    "r.json",
+    "sb"
+   ],
+   "motif": "le nom cité est résolu dans le code, mais ce qu'il touche n'ouvre aucun lien entre modules"
   },
   "backup.adminProtokolleLoeschen": {
    "gestes": [
@@ -32894,7 +37270,329 @@
     "2026-12-13|master|backup-woche|KW50#woche3"
    ],
    "gestesCompte": 2,
-   "motif": "le nom cité n'existe ni comme porte d'écriture ni comme porte de lecture, et aucune écriture hors porte ne porte ce nom : à reprendre par le lot qui a converti ce geste"
+   "definiEn": [
+    "src/lib/backup.js:838"
+   ],
+   "appellePortes": [
+    "notificationsRepository.sende"
+   ],
+   "parCeQuElleAppelle": [
+    "aktuelleWelt",
+    "archivScheiben",
+    "backupDateiname",
+    "backupSpur",
+    "dpAvatarId",
+    "sGet",
+    "sammleBackup"
+   ],
+   "liensParCeQuElleAppelle": [
+    "anschlaegeRepository.aendern>kv:state:anschlaege",
+    "anschlaegeRepository.alsGelesen>kv:state:anschlag_lesungen",
+    "anschlaegeRepository.erstellen>kv:state:anschlaege",
+    "anschlaegeRepository.erstellen>kv:state:anschlag_lesungen",
+    "anschlaegeRepository.lesungZuruecknehmen>kv:state:anschlag_lesungen",
+    "anschlaegeRepository.loeschen>kv:state:anschlaege",
+    "anschlaegeRepository.loeschen>kv:state:dateien_status",
+    "anschlaegeRepository.migriereVomLegacy>kv:state:anschlaege",
+    "anschlaegeRepository.migriereVomLegacy>kv:state:anschlag_lesungen",
+    "auditMappeRepository.anlegen>kv:state:auditmappen",
+    "auditMappeRepository.befundSetzen>kv:state:auditmappen",
+    "auditMappeRepository.gleisSetzen>kv:state:auditmappen",
+    "auditMappeRepository.umfangSetzen>kv:state:auditmappen",
+    "auditMappeRepository.wiederherstellen>kv:state:auditmappen",
+    "auditMappeRepository.zurueckziehen>kv:state:auditmappen",
+    "befundRepository.aufgabeVerknuepfen>kv:state:koordination",
+    "befundRepository.befundAnlegen>kv:state:koordination",
+    "bestaetigungRepository.antwort>kv:state:conf2",
+    "bestaetigungRepository.bloeckeVerschieben>kv:state:conf2",
+    "bestaetigungRepository.wocheBestaetigen>kv:state:conf2",
+    "bestaetigungRepository.zeileEntfernt>kv:state:conf2",
+    "bestaetigungRepository.zuruecknehmen>kv:state:conf2",
+    "chatRepository.abteilungPosteingang>kv:state:chatindex",
+    "chatRepository.bloeckeVerschieben>kv:state:chatindex",
+    "dateienRepository.baustelleArchivieren>kv:state:dateien_archiv",
+    "dateienRepository.baustelleArchivieren>kv:state:dateien_status",
+    "dateienRepository.fotoHinzufuegen>kv:state:baustellenfotos",
+    "dateienRepository.fotoLoeschen>kv:state:baustellenfotos",
+    "dateienRepository.fotoVerschieben>kv:state:baustellenfotos",
+    "dateienRepository.fotoWiederherstellen>kv:state:baustellenfotos",
+    "dateienRepository.statusEntfernen>kv:state:dateien_status",
+    "dateienRepository.statusSetzen>kv:state:dateien_status",
+    "dokumentAblage.anManagerZurueck>kv:state:fileindex",
+    "dokumentAblage.exportieren>kv:state:fileindex",
+    "dokumentAblage.freigeben>kv:state:fileindex",
+    "dokumentAblage.papierLnAnlegen>kv:state:fileindex",
+    "dokumentAblage.rueckgabe>kv:state:fileindex",
+    "dokumentAblage.unterschreiben>kv:state:fileindex",
+    "dokumentAblage.versenden>kv:state:fileindex",
+    "dossierRepository.abgleichen>kv:state:dossiers",
+    "dossierRepository.anlegen>kv:state:dossiers",
+    "dossierRepository.aufschieben>kv:state:dossiers",
+    "dossierRepository.aufschieben>kv:state:koordination",
+    "dossierRepository.entscheiden>kv:state:dossiers",
+    "dossierRepository.entscheiden>kv:state:koordination",
+    "dossierRepository.ketteVermerken>kv:state:dossiers",
+    "dossierRepository.loesungBestaetigen>kv:state:dossiers",
+    "dossierRepository.weitergeben>kv:state:dossiers",
+    "dossierRepository.wiederOeffnen>kv:state:dossiers",
+    "dossierRepository.wiederOeffnen>kv:state:koordination",
+    "durchfuehrungRepository.alleDurchgefuehrt>kv:state:notation",
+    "durchfuehrungRepository.setzen>kv:state:notation",
+    "fuhrparkRepository.einstellungenSpeichern>kv:state:fuhrpark",
+    "fuhrparkRepository.ereignisLoeschen>kv:state:fuhrpark",
+    "fuhrparkRepository.ereignisSpeichern>kv:state:fuhrpark",
+    "fuhrparkRepository.fahrzeugAnfrageErledigen>kv:state:fuhrpark",
+    "fuhrparkRepository.fahrzeugAnfrageStellen>kv:state:fuhrpark",
+    "fuhrparkRepository.fahrzeugDokumentAnlegen>kv:state:fuhrpark",
+    "fuhrparkRepository.fahrzeugDokumentLoeschen>kv:state:fuhrpark",
+    "fuhrparkRepository.fuehrerscheinSetzen>kv:state:fuhrpark",
+    "fuhrparkRepository.kfzKostenLoeschen>kv:state:fuhrpark",
+    "fuhrparkRepository.kfzKostenSpeichern>kv:state:fuhrpark",
+    "fuhrparkRepository.loeschen>kv:state:fuhrpark",
+    "fuhrparkRepository.mitarbeiterEntfernt>kv:state:fuhrpark",
+    "fuhrparkRepository.panneMelden>kv:state:fuhrpark",
+    "fuhrparkRepository.panneStatusSetzen>kv:state:fuhrpark",
+    "fuhrparkRepository.protokollAnlegen>kv:state:fuhrpark",
+    "fuhrparkRepository.protokollWiderrufen>kv:state:fuhrpark",
+    "fuhrparkRepository.speichern>kv:state:fuhrpark",
+    "fuhrparkRepository.versicherungLoeschen>kv:state:fuhrpark",
+    "fuhrparkRepository.versicherungSpeichern>kv:state:fuhrpark",
+    "fuhrparkRepository.zuordnen>kv:state:fuhrpark",
+    "fuhrparkRepository.zuordnungPeriodeBearbeiten>kv:state:fuhrpark",
+    "fuhrparkRepository.zuordnungPeriodeLoeschen>kv:state:fuhrpark",
+    "fuhrparkRepository.zuordnungPeriodeSpeichern>kv:state:fuhrpark",
+    "funktionenRepository.funktionenBestaetigen>kv:app:stammdaten",
+    "funktionenRepository.funktionenBestaetigen>kv:state:verwaltung",
+    "funktionenRepository.funktionenZuruecknehmen>kv:app:stammdaten",
+    "funktionenRepository.funktionenZuruecknehmen>kv:state:verwaltung",
+    "kanalRepository.alsGelesen>kv:state:sakrakanal",
+    "kanalRepository.pinnen>kv:state:sakrakanal",
+    "kanalRepository.senden>kv:state:sakrakanal",
+    "kettenRepository.abbrechen>kv:state:ketten",
+    "kettenRepository.freigeben>kv:state:ketten",
+    "kettenRepository.schrittAusfuehren>kv:state:ketten",
+    "kettenRepository.schrittWiederholen>kv:state:ketten",
+    "kettenRepository.schrittZurueckziehen>kv:state:ketten",
+    "kettenRepository.starten>kv:state:ketten",
+    "kettenRepository.vorbereiten>kv:state:ketten",
+    "koordinationRepository.berichtAlsGelesen>kv:state:koordination",
+    "koordinationRepository.berichtAnlageEntfernen>kv:state:koordination",
+    "koordinationRepository.berichtAnlageNachreichen>kv:state:koordination",
+    "koordinationRepository.berichtArchivieren>kv:state:koordination",
+    "koordinationRepository.berichtGelesen>kv:state:koordination",
+    "koordinationRepository.berichtLoeschen>kv:state:koordination",
+    "koordinationRepository.berichtSpeichern>kv:state:koordination",
+    "koordinationRepository.berichtStatusSetzen>kv:state:koordination",
+    "koordinationRepository.berichtWiederherstellen>kv:state:koordination",
+    "koordinationRepository.entscheidungAblehnen>kv:state:koordination",
+    "koordinationRepository.entscheidungAufschubZuruecknehmen>kv:state:koordination",
+    "koordinationRepository.entscheidungSchliessen>kv:state:koordination",
+    "koordinationRepository.entscheidungVertagen>kv:state:koordination",
+    "koordinationRepository.entscheidungZuruecknehmen>kv:state:koordination",
+    "koordinationRepository.todoLoeschen>kv:state:koordination",
+    "koordinationRepository.todoNachricht>kv:state:koordination",
+    "koordinationRepository.todoOrganisation>kv:state:koordination",
+    "koordinationRepository.todoOrganisationAkzeptieren>kv:state:koordination",
+    "koordinationRepository.todoOrganisationZurueckziehen>kv:state:koordination",
+    "koordinationRepository.todoPruefungAufheben>kv:state:koordination",
+    "koordinationRepository.todoSpeichern>kv:state:koordination",
+    "koordinationRepository.todoStatus>kv:state:koordination",
+    "koordinationRepository.zielLoeschen>kv:state:koordination",
+    "koordinationRepository.zielRueckmelden>kv:state:koordination",
+    "koordinationRepository.zielSpeichern>kv:state:koordination",
+    "koordinationRepository.zielStatus>kv:state:koordination",
+    "kraftstoffRepository.ablehnen>kv:state:fuelreq",
+    "kraftstoffRepository.anfrageWiederOeffnen>kv:state:fuelreq",
+    "kraftstoffRepository.annehmen>kv:state:fuelreq",
+    "kraftstoffRepository.aufrechnungFreischalten>kv:state:fuelreq",
+    "kraftstoffRepository.belegEinreichen>kv:state:fuelreq",
+    "kraftstoffRepository.belegEinreichen>kv:state:tankbelegzuordnung",
+    "kraftstoffRepository.belegErgaenzen>kv:state:fuelreq",
+    "kraftstoffRepository.belegPruefen>kv:state:fuelreq",
+    "kraftstoffRepository.belegPruefen>kv:state:tankbelegzuordnung",
+    "kraftstoffRepository.belegverlustErfassen>kv:state:fuelreq",
+    "kraftstoffRepository.belegverlustZuruecknehmen>kv:state:fuelreq",
+    "kraftstoffRepository.bewegungStornieren>kv:state:fuelreq",
+    "kraftstoffRepository.chatSenden>kv:state:fuelreq",
+    "kraftstoffRepository.einreichen>kv:state:fuelreq",
+    "kraftstoffRepository.erinnern>kv:state:fuelreq",
+    "kraftstoffRepository.freigabeKorrigieren>kv:state:fuelreq",
+    "kraftstoffRepository.lohnabzugAblehnen>kv:state:fuelreq",
+    "kraftstoffRepository.lohnabzugBestaetigen>kv:state:fuelreq",
+    "kraftstoffRepository.lohnabzugStornieren>kv:state:fuelreq",
+    "kraftstoffRepository.lohnabzugVorschlagen>kv:state:fuelreq",
+    "kraftstoffRepository.pruefungWiederOeffnen>kv:state:fuelreq",
+    "kraftstoffRepository.pruefungWiederOeffnen>kv:state:tankbelegzuordnung",
+    "kraftstoffRepository.rueckzahlungAnfordern>kv:state:fuelreq",
+    "kraftstoffRepository.rueckzahlungErledigen>kv:state:fuelreq",
+    "kraftstoffRepository.rueckzahlungWiederOeffnen>kv:state:fuelreq",
+    "kraftstoffRepository.tankbelegDirektAnlegen>kv:state:fuelreq",
+    "kraftstoffRepository.tankbelegDirektLoeschen>kv:state:fuelreq",
+    "kraftstoffRepository.tankbelegWiederherstellen>kv:state:fuelreq",
+    "kraftstoffRepository.tankbelegWiederherstellen>kv:state:tankbelegzuordnung",
+    "kraftstoffRepository.verbrauchRegelnSpeichern>kv:state:fuelreq",
+    "kraftstoffRepository.vorschussFehlend>kv:state:fuelreq",
+    "lehrenRepository.lehreSchliessen>kv:state:lehren",
+    "lehrenRepository.lehreSchreiben>kv:state:lehren",
+    "lehrenRepository.lehreWiederoeffnen>kv:state:lehren",
+    "lnDossierRepository.phaseSetzen>kv:state:ln",
+    "lnDossierRepository.phaseZuruecknehmen>kv:state:ln",
+    "lnManagementRepository.ablehnen>kv:state:koordination",
+    "lnManagementRepository.ablehnen>kv:state:ln",
+    "lnManagementRepository.akzeptanzZuruecknehmen>kv:state:ln",
+    "lnManagementRepository.akzeptieren>kv:state:ln",
+    "lnManagementRepository.alsErhalten>kv:state:ln",
+    "lnManagementRepository.boxAkzeptieren>kv:state:ln",
+    "lnManagementRepository.boxManuellZuordnen>kv:state:ln",
+    "lnManagementRepository.boxNeuZuordnen>kv:state:ln",
+    "lnManagementRepository.boxZuordnungAufheben>kv:state:ln",
+    "lnManagementRepository.dateiLoeschen>kv:state:ln",
+    "lnManagementRepository.dateiWiederherstellen>kv:state:ln",
+    "lnManagementRepository.entkoppeln>kv:state:ln",
+    "lnManagementRepository.lnHochladen>kv:state:ln",
+    "lnManagementRepository.neuZuordnen>kv:state:ln",
+    "lnManagementRepository.tankbelegAufheben>kv:state:tankbelegzuordnung",
+    "lnManagementRepository.tankbelegDateiLoeschen>kv:state:fuelreq",
+    "lnManagementRepository.tankbelegMehrfachZuordnen>kv:state:tankbelegzuordnung",
+    "lnManagementRepository.tankbelegZuordnen>kv:state:tankbelegzuordnung",
+    "lnManagementRepository.tankbelegZuordnungFreigeben>kv:state:tankbelegzuordnung",
+    "lnManagementRepository.tankbelegZuordnungVerwerfen>kv:state:tankbelegzuordnung",
+    "lnManagementRepository.zeitraumAlleZuordnen>kv:state:ln",
+    "lnPostfachRepository.ausnahmeSetzen>kv:state:ln_postfach",
+    "lnPostfachRepository.ausnahmeZuruecknehmen>kv:state:ln_postfach",
+    "lnPostfachRepository.erwartungBestaetigen>kv:state:ln_postfach",
+    "lnPostfachRepository.erwartungZuruecknehmen>kv:state:ln_postfach",
+    "lnPostfachRepository.kwOeffnen>kv:state:ln_postfach",
+    "lnPostfachRepository.kwSchliessen>kv:state:ln_postfach",
+    "lnPostfachRepository.prioritaetSetzen>kv:state:ln_postfach",
+    "lnRepository.einreichen>kv:state:ln",
+    "lnRepository.entfernen>kv:state:ln",
+    "lohnRepository.konfigSetzen>kv:state:lohnkonfig",
+    "notationRepository.bewertungEinmalig>kv:state:notation",
+    "notationRepository.bewertungHinzufuegen>kv:state:notation",
+    "notationRepository.bewertungLoeschen>kv:state:notation",
+    "notationRepository.bewertungZuruecknehmen>kv:state:notation",
+    "notationRepository.ereignisEntscheiden>kv:state:notation",
+    "notationRepository.puenktlichkeitBuchen>kv:state:notation",
+    "notationRepository.puenktlichkeitStornieren>kv:state:notation",
+    "notationRepository.regelnSpeichern>kv:state:notation",
+    "notationRepository.regelnZuruecksetzen>kv:state:notation",
+    "notationRepository.schuldEntscheiden>kv:state:notation",
+    "notationRepository.stellungnahmeAntworten>kv:state:notation",
+    "notationRepository.stellungnahmeLoeschen>kv:state:notation",
+    "notationRepository.stellungnahmeSpeichern>kv:state:notation",
+    "notationRepository.stellungnahmeStatus>kv:state:notation",
+    "notificationsRepository.sende>kv:state:notifv2",
+    "notificationsRepository.sende>tabelle:notifications",
+    "planungRepository.writeIndex>kv:plan:index",
+    "rechnungRepository.ablehnen>kv:state:rechnungzuordnung",
+    "rechnungRepository.aufheben>kv:state:rechnungzuordnung",
+    "rechnungRepository.bestaetigen>kv:state:rechnungzuordnung",
+    "rechnungRepository.vorschlagWiederherstellen>kv:state:rechnungzuordnung",
+    "rechnungRepository.zeitraumZuordnen>kv:state:rechnungzuordnung",
+    "rueckRepository.abwesenheitAbgleichen>kv:state:conf2",
+    "rueckRepository.abwesenheitAbgleichen>kv:state:planungsfaelle",
+    "rueckRepository.erfassen>kv:state:warueck",
+    "rueckRepository.erinnern>kv:state:erinner",
+    "rueckRepository.fallErledigt>kv:state:planungsfaelle",
+    "rueckRepository.validieren>kv:state:conf2",
+    "rueckRepository.validieren>kv:state:warueck",
+    "rueckRepository.verwerfen>kv:state:warueck",
+    "sonstigeAntraegeRepository.abzugStornieren>kv:state:sonstige_antraege",
+    "sonstigeAntraegeRepository.antragBearbeiten>kv:state:sonstige_antraege",
+    "sonstigeAntraegeRepository.antragLoeschen>kv:state:sonstige_antraege",
+    "sonstigeAntraegeRepository.antragStellen>kv:state:sonstige_antraege",
+    "sonstigeAntraegeRepository.antragWiederherstellen>kv:state:sonstige_antraege",
+    "sonstigeAntraegeRepository.checkinBuchen>kv:state:notation",
+    "sonstigeAntraegeRepository.checkinBuchen>kv:state:sonstige_antraege",
+    "sonstigeAntraegeRepository.checkinKorrigieren>kv:state:notation",
+    "sonstigeAntraegeRepository.checkinKorrigieren>kv:state:sonstige_antraege",
+    "sonstigeAntraegeRepository.genehmigungZuruecknehmen>kv:state:sonstige_antraege",
+    "sonstigeAntraegeRepository.tauschKollegeAntwort>kv:state:sonstige_antraege",
+    "sonstigeAntraegeRepository.tauschKollegeAntwortZuruecknehmen>kv:state:sonstige_antraege",
+    "sonstigeAntraegeRepository.tauschUmsetzen>kv:state:sonstige_antraege",
+    "sonstigeAntraegeRepository.tauschZurueckziehen>kv:state:sonstige_antraege",
+    "sonstigeAntraegeRepository.vorschussAbziehen>kv:state:sonstige_antraege",
+    "statistikRepository.eigeneKostenLoeschen>kv:state:statistik",
+    "statistikRepository.eigeneKostenSpeichern>kv:state:statistik",
+    "statistikRepository.eigeneKostenWiederherstellen>kv:state:statistik",
+    "statistikRepository.kostenmodellSetzen>kv:state:statistik",
+    "statistikRepository.kostenmodellZuruecksetzen>kv:state:statistik",
+    "statistikRepository.zuordnungSetzen>kv:state:statistik",
+    "statistikRepository.zuordnungenEntscheiden>kv:state:statistik",
+    "statistikRepository.zuordnungenZuruecksetzen>kv:state:statistik",
+    "verwaltungRepository.dokumentEndgueltigLoeschen>kv:state:fileindex",
+    "verwaltungRepository.dokumentEndgueltigLoeschen>kv:state:personalakte",
+    "verwaltungRepository.dokumentEndgueltigLoeschen>kv:state:verwaltung",
+    "verwaltungRepository.dokumentLoeschen>kv:state:verwaltung",
+    "verwaltungRepository.dokumentPruefen>kv:state:personalakte",
+    "verwaltungRepository.dokumentPruefen>kv:state:verwaltung",
+    "verwaltungRepository.dokumentSpeichern>kv:state:personalakte",
+    "verwaltungRepository.dokumentSpeichern>kv:state:verwaltung",
+    "verwaltungRepository.dokumentTypEndgueltigLoeschen>kv:state:verwaltung",
+    "verwaltungRepository.dokumentTypLoeschen>kv:state:verwaltung",
+    "verwaltungRepository.dokumentTypPflichtUmschalten>kv:state:verwaltung",
+    "verwaltungRepository.dokumentTypSpeichern>kv:state:verwaltung",
+    "verwaltungRepository.dokumentTypWiederherstellen>kv:state:verwaltung",
+    "verwaltungRepository.dokumentTypenDublettenZusammenfuehren>kv:state:verwaltung",
+    "verwaltungRepository.dokumentWiederherstellen>kv:state:verwaltung",
+    "verwaltungRepository.einsatzFreigabeAnfordern>kv:state:verwaltung",
+    "verwaltungRepository.einsatzFreigabeEntscheiden>kv:state:verwaltung",
+    "verwaltungRepository.einsatzFreigabeZurueckziehen>kv:state:verwaltung",
+    "verwaltungRepository.funktionenSetzen>kv:state:verwaltung",
+    "verwaltungRepository.kostenLoeschen>kv:state:statistik",
+    "verwaltungRepository.kostenLoeschen>kv:state:verwaltung",
+    "verwaltungRepository.kostenSpeichern>kv:state:verwaltung",
+    "verwaltungRepository.kostenWiederherstellen>kv:state:statistik",
+    "verwaltungRepository.kostenWiederherstellen>kv:state:verwaltung",
+    "verwaltungRepository.medizinischOeffnen>kv:state:personalakte",
+    "verwaltungRepository.mitarbeiterEntfernt>kv:state:antraege",
+    "verwaltungRepository.mitarbeiterEntfernt>kv:state:fuhrpark",
+    "verwaltungRepository.mitarbeiterEntfernt>kv:state:qualis",
+    "verwaltungRepository.mitarbeiterEntfernt>kv:state:verwaltung",
+    "verwaltungRepository.personalakteTrennen>kv:state:personalakte",
+    "verwaltungRepository.personalakteTrennen>kv:state:verwaltung",
+    "verwaltungRepository.psaArtikelLoeschen>kv:state:verwaltung",
+    "verwaltungRepository.psaArtikelSpeichern>kv:state:verwaltung",
+    "verwaltungRepository.psaArtikelWiederherstellen>kv:state:verwaltung",
+    "verwaltungRepository.psaBestellungLiefern>kv:state:verwaltung",
+    "verwaltungRepository.psaBestellungLoeschen>kv:state:verwaltung",
+    "verwaltungRepository.psaBestellungSpeichern>kv:state:verwaltung",
+    "verwaltungRepository.psaBestellungWiederherstellen>kv:state:verwaltung",
+    "verwaltungRepository.psaLieferungStornieren>kv:state:verwaltung",
+    "verwaltungRepository.schulungLoeschen>kv:state:verwaltung",
+    "verwaltungRepository.schulungSpeichern>kv:state:verwaltung",
+    "verwaltungRepository.schulungWiederherstellen>kv:state:verwaltung",
+    "verwaltungRepository.standardTypenSicherstellen>kv:state:verwaltung",
+    "verwaltungRepository.uebertragVerfallAufheben>kv:state:verwaltung",
+    "verwaltungRepository.uebertragVerfallBuchen>kv:state:verwaltung",
+    "verwaltungRepository.urlaubJahrUebernehmen>kv:state:verwaltung",
+    "verwaltungRepository.urlaubSpeichern>kv:state:verwaltung",
+    "verwaltungRepository.urlaubStornieren>kv:state:verwaltung",
+    "verwaltungRepository.urlaubVerbuchen>kv:state:verwaltung",
+    "verwaltungRepository.urlaubVorlageEntfernen>kv:state:fileindex",
+    "verwaltungRepository.urlaubVorlageEntfernen>kv:state:verwaltung",
+    "verwaltungRepository.urlaubVorlageSetzen>kv:state:verwaltung",
+    "woerterbuchRepository.ablehnen>kv:state:woerterbuch",
+    "woerterbuchRepository.annehmen>kv:state:woerterbuch",
+    "woerterbuchRepository.vorschlagen>kv:state:woerterbuch",
+    "zeitbefundRepository.abwesenheitEintragen>kv:state:antraege",
+    "zeitbefundRepository.abwesenheitZuruecknehmen>kv:state:antraege",
+    "zeitbefundRepository.durchfuehrungSetzen>kv:state:notation",
+    "zeitbefundRepository.istSetzen>kv:state:anwesen",
+    "zeitbefundRepository.istSetzen>kv:state:ist",
+    "zeitbefundRepository.kastenNachPlan>kv:state:anwesen",
+    "zeitbefundRepository.kastenNachPlan>kv:state:ist",
+    "zeitbefundRepository.kastenNachPlanZuruecknehmen>kv:state:anwesen",
+    "zeitbefundRepository.kastenNachPlanZuruecknehmen>kv:state:ist",
+    "zeitbefundRepository.melden>kv:state:anwesen",
+    "zeitbefundRepository.melden>kv:state:ist",
+    "zeitbefundRepository.qualifizieren>kv:state:anwesen",
+    "zeitbefundRepository.qualifizieren>kv:state:ist",
+    "zeitbefundRepository.qualifizierungZuruecknehmen>kv:state:anwesen",
+    "zeitbefundRepository.qualifizierungZuruecknehmen>kv:state:ist"
+   ],
+   "motif": "le nom cité n'est pas une porte mais une fonction, un setter d'écran ou une fonction serveur, résolue dans le code : les liens nommés sont ceux des portes et des faits qu'elle touche"
   },
   "baustelleCascade.verwaisteBaustellendatenBereinigen": {
    "gestes": [
@@ -32915,21 +37613,52 @@
     "2026-12-15|einsatzleiter|nicht-planbar|U310-B#woche3"
    ],
    "gestesCompte": 1,
-   "motif": "le nom cité n'existe ni comme porte d'écriture ni comme porte de lecture, et aucune écriture hors porte ne porte ce nom : à reprendre par le lot qui a converti ce geste"
+   "definiEn": [
+    "src/modules/einsatzsteuerung/logic.js:417"
+   ],
+   "parCeQuElleAppelle": [
+    "abwesenheitAm",
+    "betroffeneFunktionen",
+    "dokumentPruefung",
+    "dokumentRegel",
+    "funktionenVon",
+    "imZeitraum",
+    "isoVon",
+    "istVoraussetzung",
+    "maPlanbar",
+    "maSuchen"
+   ],
+   "motif": "le nom cité est résolu dans le code, mais ce qu'il touche n'ouvre aucun lien entre modules"
   },
   "dauerauftraege.dauerauftragMerken": {
    "gestes": [
     "2026-11-29|master|funktion|heute-r1#v3"
    ],
    "gestesCompte": 1,
-   "motif": "le nom cité n'existe ni comme porte d'écriture ni comme porte de lecture, et aucune écriture hors porte ne porte ce nom : à reprendre par le lot qui a converti ce geste"
+   "definiEn": [
+    "src/lib/assistent/dauerauftraege.js:163"
+   ],
+   "parCeQuElleAppelle": [
+    "beschneiden",
+    "dauerauftraegeLesen",
+    "listeLesen",
+    "listeSchreiben",
+    "txt"
+   ],
+   "motif": "le nom cité est résolu dans le code, mais ce qu'il touche n'ouvre aucun lien entre modules"
   },
   "errorLog.clearFehler": {
    "gestes": [
     "2026-11-26|master|funktion|master-journal-leeren#v3"
    ],
    "gestesCompte": 1,
-   "motif": "le nom cité n'existe ni comme porte d'écriture ni comme porte de lecture, et aucune écriture hors porte ne porte ce nom : à reprendre par le lot qui a converti ce geste"
+   "definiEn": [
+    "src/modules/diagnose/errorLog.js:78"
+   ],
+   "parCeQuElleAppelle": [
+    "ls"
+   ],
+   "motif": "le nom cité est résolu dans le code, mais ce qu'il touche n'ouvre aucun lien entre modules"
   },
   "global.globalDemoAktivieren": {
    "gestes": [
@@ -32949,7 +37678,22 @@
     "2026-11-26|master|funktion|master-demo-globale-off#v3"
    ],
    "gestesCompte": 1,
-   "motif": "le nom cité n'existe ni comme porte d'écriture ni comme porte de lecture, et aucune écriture hors porte ne porte ce nom : à reprendre par le lot qui a converti ce geste"
+   "definiEn": [
+    "src/modules/demo/global.js:213"
+   ],
+   "parCeQuElleAppelle": [
+    "DEMO_GESCHRIEBEN.add",
+    "ausstandMerken",
+    "echteKey",
+    "globalDemoStatus",
+    "istTeamModus",
+    "logEreignis",
+    "meldeSchreiben",
+    "nachKollision.has",
+    "nurMaster",
+    "queryClient.invalidateQueries"
+   ],
+   "motif": "le nom cité est résolu dans le code, mais ce qu'il touche n'ouvre aucun lien entre modules"
   },
   "lohnsaetze.stammdatenSchreiben": {
    "gestes": [
@@ -32977,7 +37721,14 @@
     "2026-11-28|einsatzleiter|funktion|fav-r1#v3"
    ],
    "gestesCompte": 1,
-   "motif": "le nom cité n'existe ni comme porte d'écriture ni comme porte de lecture, et aucune écriture hors porte ne porte ce nom : à reprendre par le lot qui a converti ce geste"
+   "definiEn": [
+    "src/lib/navigation/merkliste.js:87"
+   ],
+   "parCeQuElleAppelle": [
+    "eintrag",
+    "merkNormal"
+   ],
+   "motif": "le nom cité est résolu dans le code, mais ce qu'il touche n'ouvre aucun lien entre modules"
   },
   "mutiereAnwesen": {
    "gestes": [
@@ -32990,8 +37741,8 @@
     "kv:state:anwesen"
    ],
    "orte": [
-    "src/legacy/App.jsx:2105",
-    "src/legacy/App.jsx:2132"
+    "src/legacy/App.jsx:2113",
+    "src/legacy/App.jsx:2140"
    ],
    "liensDuMemeFait": [
     "zeitbefundRepository.istSetzen>kv:state:anwesen",
@@ -33008,21 +37759,48 @@
     "2026-12-16|lnb|rechnung-zeitraum-tabellen|B05-RE-9005-klasse-c#woche3"
    ],
    "gestesCompte": 1,
-   "motif": "le nom cité n'existe ni comme porte d'écriture ni comme porte de lecture, et aucune écriture hors porte ne porte ce nom : à reprendre par le lot qui a converti ce geste"
+   "appelleRpc": [
+    "rechnung_zeitraum_zuordnen"
+   ],
+   "fonctionSql": "supabase/migrations/20260717360000_ln_rechnung_zeitraum.sql:416",
+   "motif": "le nom cité est une fonction SQL, définie en migration mais qu'aucun appel de src/ ne porte : le geste doit citer la porte qui en est le miroir, ou l'app ne joue pas ce chemin"
   },
   "stammdaten.mitarbeiterEntfernen": {
    "gestes": [
     "2026-12-14|verwaltung|austritt|U310-B#woche3"
    ],
    "gestesCompte": 1,
-   "motif": "le nom cité n'existe ni comme porte d'écriture ni comme porte de lecture, et aucune écriture hors porte ne porte ce nom : à reprendre par le lot qui a converti ce geste"
+   "definiEn": [
+    "src/lib/stammdaten.js:225"
+   ],
+   "parCeQuElleAppelle": [
+    "austritte",
+    "isoDay",
+    "revDate"
+   ],
+   "motif": "le nom cité est résolu dans le code, mais ce qu'il touche n'ouvre aucun lien entre modules"
   },
   "stammdaten.neuerMitarbeiterMitSpur": {
    "gestes": [
     "2026-12-10|verwaltung|mitarbeiter-anlegen|M16#woche3"
    ],
    "gestesCompte": 1,
-   "motif": "le nom cité n'existe ni comme porte d'écriture ni comme porte de lecture, et aucune écriture hors porte ne porte ce nom : à reprendre par le lot qui a converti ce geste"
+   "definiEn": [
+    "src/legacy/App.jsx:18088"
+   ],
+   "parCeQuElleAppelle": [
+    "akteurPerson",
+    "archivStandLesen",
+    "archivTagKey",
+    "frischGelesen",
+    "logEreignis",
+    "queryClient.invalidateQueries",
+    "rid",
+    "sGet",
+    "sSeriell",
+    "sSet"
+   ],
+   "motif": "le nom cité est résolu dans le code, mais ce qu'il touche n'ouvre aucun lien entre modules"
   },
   "stammdaten.rechtUmschalten": {
    "gestes": [
@@ -33030,7 +37808,24 @@
     "2026-12-16|master|schreibrecht-entziehen|kosten#stoerung"
    ],
    "gestesCompte": 2,
-   "motif": "le nom cité n'existe ni comme porte d'écriture ni comme porte de lecture, et aucune écriture hors porte ne porte ce nom : à reprendre par le lot qui a converti ce geste"
+   "definiEn": [
+    "src/legacy/App.jsx:18004"
+   ],
+   "appellePortes": [
+    "notificationsRepository.sende"
+   ],
+   "parCeQuElleAppelle": [
+    "rechteSetzen",
+    "rechteSpur",
+    "schreibRechteFehler",
+    "schreibRollen",
+    "setStammdaten"
+   ],
+   "liensParCeQuElleAppelle": [
+    "notificationsRepository.sende>kv:state:notifv2",
+    "notificationsRepository.sende>tabelle:notifications"
+   ],
+   "motif": "le nom cité n'est pas une porte mais une fonction, un setter d'écran ou une fonction serveur, résolue dans le code : les liens nommés sont ceux des portes et des faits qu'elle touche"
   },
   "stammdaten.rechteStandard": {
    "gestes": [
@@ -33038,14 +37833,49 @@
     "2026-12-16|master|schreibrecht-standard|kosten#stoerung"
    ],
    "gestesCompte": 2,
-   "motif": "le nom cité n'existe ni comme porte d'écriture ni comme porte de lecture, et aucune écriture hors porte ne porte ce nom : à reprendre par le lot qui a converti ce geste"
+   "definiEn": [
+    "src/legacy/App.jsx:18007"
+   ],
+   "appellePortes": [
+    "notificationsRepository.sende"
+   ],
+   "parCeQuElleAppelle": [
+    "logEreignis",
+    "mitarbeiterAlphabetisch",
+    "notificationsRepository.sende",
+    "rechteSpur",
+    "schreibRollen",
+    "setStammdaten",
+    "stammdatenFolge.plane",
+    "verlaufAkteur"
+   ],
+   "liensParCeQuElleAppelle": [
+    "notificationsRepository.sende>kv:state:notifv2",
+    "notificationsRepository.sende>tabelle:notifications"
+   ],
+   "motif": "le nom cité n'est pas une porte mais une fonction, un setter d'écran ou une fonction serveur, résolue dans le code : les liens nommés sont ceux des portes et des faits qu'elle touche"
   },
   "storage.sSet": {
    "gestes": [
     "2026-11-29|mitarbeiter|funktion|mitarbeiter-hors-ligne#v3"
    ],
    "gestesCompte": 1,
-   "motif": "le nom cité n'existe ni comme porte d'écriture ni comme porte de lecture, et aucune écriture hors porte ne porte ce nom : à reprendre par le lot qui a converti ce geste"
+   "definiEn": [
+    "src/lib/storage.js:666"
+   ],
+   "parCeQuElleAppelle": [
+    "DEMO_GESCHRIEBEN.add",
+    "ausstandErledigt",
+    "ausstandMerken",
+    "echteKey",
+    "istKollision",
+    "istTeamModus",
+    "meldeSchreiben",
+    "memZurueck",
+    "nachKollision.has",
+    "schreibBeobachter"
+   ],
+   "motif": "le nom cité est résolu dans le code, mais ce qu'il touche n'ouvre aucun lien entre modules"
   },
   "unterkunft/repository.unterkunftProblemMelden": {
    "gestes": [
@@ -33053,28 +37883,168 @@
     "2026-12-01|mitarbeiter|unterkunft-problem|M09#v3"
    ],
    "gestesCompte": 2,
-   "motif": "le nom cité n'existe ni comme porte d'écriture ni comme porte de lecture, et aucune écriture hors porte ne porte ce nom : à reprendre par le lot qui a converti ce geste"
+   "definiEn": [
+    "src/modules/unterkunft/repository.js:2040"
+   ],
+   "appellePortes": [
+    "notificationsRepository.sende",
+    "notificationsRepository.zurueckziehen"
+   ],
+   "parCeQuElleAppelle": [
+    "_roh.liste",
+    "_vertraege.liste",
+    "_zahlungenNeu.liste",
+    "_zuordnungen.liste",
+    "hausKonflikte",
+    "invalidiere",
+    "kapazitaetsBilanz",
+    "logEreignis",
+    "melde",
+    "sGet"
+   ],
+   "liensParCeQuElleAppelle": [
+    "notificationsRepository.sende>kv:state:notifv2",
+    "notificationsRepository.sende>tabelle:notifications",
+    "notificationsRepository.zurueckziehen>kv:state:notifv2",
+    "notificationsRepository.zurueckziehen>tabelle:notifications",
+    "unterkunftRepository.aendern>kv:state:unterkunft",
+    "unterkunftRepository.anlegen>kv:state:unterkunft",
+    "unterkunftRepository.belegen>kv:state:unterkunft",
+    "unterkunftRepository.belegungAendern>kv:state:unterkunft",
+    "unterkunftRepository.belegungWiederOeffnen>kv:state:unterkunft",
+    "unterkunftRepository.freigeben>kv:state:unterkunft",
+    "unterkunftRepository.loeschen>kv:state:unterkunft",
+    "unterkunftRepository.loeschen>kv:state:unterkunft_zuordnungen",
+    "unterkunftRepository.mitarbeiterEntfernt>kv:state:unterkunft",
+    "unterkunftRepository.nachfassBestaetigen>kv:state:unterkunft",
+    "unterkunftRepository.tagSetzen>kv:state:unterkunft",
+    "unterkunftRepository.zahlungErfassen>kv:state:unterkunft",
+    "unterkunftRepository.zahlungLoeschen>kv:state:unterkunft",
+    "unterkunftVertragRepository.aendern>kv:state:unterkunft_vertraege",
+    "unterkunftVertragRepository.anlegen>kv:state:unterkunft_vertraege",
+    "unterkunftVertragRepository.beenden>kv:state:unterkunft_vertraege",
+    "unterkunftVertragRepository.wiederOeffnen>kv:state:unterkunft_vertraege",
+    "unterkunftZahlungRepository.erfassen>kv:state:unterkunft_zahlungen",
+    "unterkunftZahlungRepository.klaerung>kv:state:unterkunft_zahlungen",
+    "unterkunftZahlungRepository.korrigieren>kv:state:unterkunft_zahlungen",
+    "unterkunftZahlungRepository.loeschen>kv:state:unterkunft_zahlungen",
+    "unterkunftZahlungRepository.planErzeugen>kv:state:unterkunft_zahlungen",
+    "unterkunftZahlungRepository.planen>kv:state:unterkunft_zahlungen",
+    "unterkunftZuordnungRepository.aendern>kv:state:unterkunft_zuordnungen",
+    "unterkunftZuordnungRepository.anlegen>kv:state:unterkunft_zuordnungen",
+    "unterkunftZuordnungRepository.beenden>kv:state:unterkunft_zuordnungen",
+    "unterkunftZuordnungRepository.wiederOeffnen>kv:state:unterkunft_zuordnungen",
+    "verwaltungRepository.mitarbeiterEntfernt>kv:state:unterkunft"
+   ],
+   "motif": "le nom cité n'est pas une porte mais une fonction, un setter d'écran ou une fonction serveur, résolue dans le code : les liens nommés sont ceux des portes et des faits qu'elle touche"
   },
   "useLnManagement.sakraAnschreiben": {
    "gestes": [
     "2026-11-29|lnb|funktion|lnb-sakra-anschreiben#v3"
    ],
    "gestesCompte": 1,
-   "motif": "le nom cité n'existe ni comme porte d'écriture ni comme porte de lecture, et aucune écriture hors porte ne porte ce nom : à reprendre par le lot qui a converti ce geste"
+   "definiEn": [
+    "src/modules/ln/hooks.js:769"
+   ],
+   "appellePortes": [
+    "lnManagementRepository.verlaufListe"
+   ],
+   "parCeQuElleAppelle": [
+    "baueMitteilungen",
+    "lnManagementRepository.verlaufListe",
+    "logEreignis",
+    "sakraZiele",
+    "sendMitteilung",
+    "traegtLn",
+    "verlaufQ.refetch"
+   ],
+   "liensParCeQuElleAppelle": [
+    "lnDossierRepository.phaseSetzen>kv:state:ln",
+    "lnDossierRepository.phaseZuruecknehmen>kv:state:ln",
+    "lnManagementRepository.ablehnen>kv:state:ln",
+    "lnManagementRepository.akzeptanzZuruecknehmen>kv:state:ln",
+    "lnManagementRepository.akzeptieren>kv:state:ln",
+    "lnManagementRepository.alsErhalten>kv:state:ln",
+    "lnManagementRepository.boxAkzeptieren>kv:state:ln",
+    "lnManagementRepository.boxManuellZuordnen>kv:state:ln",
+    "lnManagementRepository.boxNeuZuordnen>kv:state:ln",
+    "lnManagementRepository.boxZuordnungAufheben>kv:state:ln",
+    "lnManagementRepository.dateiLoeschen>kv:state:ln",
+    "lnManagementRepository.dateiWiederherstellen>kv:state:ln",
+    "lnManagementRepository.entkoppeln>kv:state:ln",
+    "lnManagementRepository.lnHochladen>kv:state:ln",
+    "lnManagementRepository.neuZuordnen>kv:state:ln",
+    "lnManagementRepository.zeitraumAlleZuordnen>kv:state:ln",
+    "lnRepository.einreichen>kv:state:ln",
+    "lnRepository.entfernen>kv:state:ln"
+   ],
+   "motif": "le nom cité n'est pas une porte mais une fonction, un setter d'écran ou une fonction serveur, résolue dans le code : les liens nommés sont ceux des portes et des faits qu'elle touche"
   },
   "verwaltung.dokumentRegelSetzen": {
    "gestes": [
     "2026-11-27|master|funktion|master-sperrregel#v3"
    ],
    "gestesCompte": 1,
-   "motif": "le nom cité n'existe ni comme porte d'écriture ni comme porte de lecture, et aucune écriture hors porte ne porte ce nom : à reprendre par le lot qui a converti ce geste"
+   "definiEn": [
+    "src/modules/verwaltung/repository.js:3304"
+   ],
+   "appellePortes": [
+    "notificationsRepository.meldungenVomTyp",
+    "notificationsRepository.sende",
+    "notificationsRepository.zurueckziehenAlle"
+   ],
+   "parCeQuElleAppelle": [
+    "DOKUMENTREGEL_ROLLEN.includes",
+    "DOKUMENT_REGELN.includes",
+    "darfDokumentRegel",
+    "dokumentRegel",
+    "dokumentRegelLabel",
+    "funktionenVon",
+    "gesperrtJetzt.has",
+    "maPlanbar",
+    "mitWache",
+    "nichtPlanbar"
+   ],
+   "liensParCeQuElleAppelle": [
+    "notificationsRepository.sende>kv:state:notifv2",
+    "notificationsRepository.sende>tabelle:notifications",
+    "notificationsRepository.zurueckziehenAlle>kv:state:notifv2",
+    "notificationsRepository.zurueckziehenAlle>tabelle:notifications"
+   ],
+   "motif": "le nom cité n'est pas une porte mais une fonction, un setter d'écran ou une fonction serveur, résolue dans le code : les liens nommés sont ceux des portes et des faits qu'elle touche"
   },
   "verwaltung/repository.dokumentRegelSetzen": {
    "gestes": [
     "2026-11-28|verwaltung|funktion|verwaltung-sperrregel#v3"
    ],
    "gestesCompte": 1,
-   "motif": "le nom cité n'existe ni comme porte d'écriture ni comme porte de lecture, et aucune écriture hors porte ne porte ce nom : à reprendre par le lot qui a converti ce geste"
+   "definiEn": [
+    "src/modules/verwaltung/repository.js:3304"
+   ],
+   "appellePortes": [
+    "notificationsRepository.meldungenVomTyp",
+    "notificationsRepository.sende",
+    "notificationsRepository.zurueckziehenAlle"
+   ],
+   "parCeQuElleAppelle": [
+    "DOKUMENTREGEL_ROLLEN.includes",
+    "DOKUMENT_REGELN.includes",
+    "darfDokumentRegel",
+    "dokumentRegel",
+    "dokumentRegelLabel",
+    "funktionenVon",
+    "gesperrtJetzt.has",
+    "maPlanbar",
+    "mitWache",
+    "nichtPlanbar"
+   ],
+   "liensParCeQuElleAppelle": [
+    "notificationsRepository.sende>kv:state:notifv2",
+    "notificationsRepository.sende>tabelle:notifications",
+    "notificationsRepository.zurueckziehenAlle>kv:state:notifv2",
+    "notificationsRepository.zurueckziehenAlle>tabelle:notifications"
+   ],
+   "motif": "le nom cité n'est pas une porte mais une fonction, un setter d'écran ou une fonction serveur, résolue dans le code : les liens nommés sont ceux des portes et des faits qu'elle touche"
   }
  },
  "ancresIntrouvables": {
