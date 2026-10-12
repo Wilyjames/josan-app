@@ -2289,8 +2289,10 @@
    "rezept": {
     "familie": "closed-month",
     "anker": [
-     "bk-fehler"
-    ]
+     "bk-uebernehmen"
+    ],
+    "ankerQuelle": "BueroKalender.jsx:406",
+    "schirm": "lohn"
    }
   },
   {
@@ -3283,7 +3285,16 @@
     "fahrzeug": "KA-VT 2603",
     "art": "rechnung",
     "titel": "Tankquittung KA-VT 2603",
-    "rolle": "kraftstoff"
+    "rolle": "kraftstoff",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "state:fuhrpark"
+     },
+     "hinweis": "la porte écrit la clef « state:fuhrpark » du magasin : l'essai la vise, et la base doit refuser"
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -3338,8 +3349,10 @@
    "rezept": {
     "familie": "fahrzeugpostfach-refus",
     "anker": [
-     "kraftstoff-fuhrpark-lecture"
-    ]
+     "fuhrpark-postfach-hochladen"
+    ],
+    "ankerQuelle": "inventaire BE|fuhrpark|fuhrpark-postfach-hochladen",
+    "schirm": "fzpostfach"
    }
   },
   {
@@ -3518,9 +3531,10 @@
    "rezept": {
     "familie": "nk-schliessen-refus",
     "anker": [
-     "nk.refus",
-     "nk.status"
-    ]
+     "nk.geste.schliessen"
+    ],
+    "ankerQuelle": "src/modules/audit/components/NkRegister.jsx : data-anker « nk.geste.schliessen »",
+    "schirm": "abweichungen › nk-register"
    }
   },
   {
@@ -4266,7 +4280,16 @@
    "eingabe": {
     "unterkunft": "VT2609-U01 Mannheim",
     "belegung": "lit « M16 », 14.12 au 18.12",
-    "rolle": "teamleiter"
+    "rolle": "teamleiter",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "state:unterkunft"
+     },
+     "hinweis": "la porte écrit la clef « state:unterkunft » du magasin : l'essai la vise, et la base doit refuser"
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -5258,7 +5281,16 @@
    "torOrt": "src/modules/antraege/repository.js:1627",
    "eingabe": {
     "vorschuss": "M09, 250,00 €",
-    "rolle": "verwaltung"
+    "rolle": "verwaltung",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "state:sonstige_antraege"
+     },
+     "hinweis": "la porte écrit la clef « state:sonstige_antraege » du magasin : l'essai la vise, et la base doit refuser"
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -5310,7 +5342,15 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "La Verwaltung, qui voit les Anträge, essaie de couper le Vorschuss de M09 : refus qui nomme le droit Lohnabzüge"
+   "text": "La Verwaltung, qui voit les Anträge, essaie de couper le Vorschuss de M09 : refus qui nomme le droit Lohnabzüge",
+   "rezept": {
+    "familie": "vorschuss-abziehen-refus",
+    "schirm": "lohn",
+    "anker": [
+     "lohn-abzuege-vorschuss"
+    ],
+    "ankerQuelle": "inventaire BE|lohn|lohn-abzuege-vorschuss"
+   }
   },
   {
    "id": "2026-12-16|statistiker|fuhrpark-dezember|B03-B08#woche3",
