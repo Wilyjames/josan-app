@@ -6,7 +6,7 @@
   {
    "id": "2027-01-07|master|passage-ecran-final|backup.dashboardsZuruecksetzen#kontrolle",
    "tag": "2027-01-07",
-   "uhr": "2027-01-07T23:56",
+   "uhr": "2027-01-07T23:55",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -73,7 +73,7 @@
   {
    "id": "2027-01-07|master|passage-ecran-final|backup.adminProtokolleLoeschen#kontrolle",
    "tag": "2027-01-07",
-   "uhr": "2027-01-07T23:57",
+   "uhr": "2027-01-07T23:56",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -140,7 +140,7 @@
   {
    "id": "2027-01-07|master|passage-ecran-final|baustelleCascade.verwaisteBaustellendatenBereinigen#kontrolle",
    "tag": "2027-01-07",
-   "uhr": "2027-01-07T23:58",
+   "uhr": "2027-01-07T23:57",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -202,6 +202,73 @@
    ],
    "nach": [
     "2026-11-27|master|passage|baustelleCascade.verwaisteBaustellendatenBereinigen#kontrolle"
+   ]
+  },
+  {
+   "id": "2027-01-07|gf|passage-ecran-final|notationRepository.regelnZuruecksetzen#kontrolle",
+   "tag": "2027-01-07",
+   "uhr": "2027-01-07T23:58",
+   "akteur": {
+    "profil": "gf",
+    "konto": "p-rolle-chefin"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#notationRepository.regelnZuruecksetzen (src/modules/notation/repository.js:986)",
+   "tor": "notationRepository.regelnZuruecksetzen",
+   "eingabe": {
+    "grund": "LAUF 4, essai : retour au barème standard après l'essai du 28.11",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:notation"
+     }
+    }
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "écritures après deux appels en vol",
+      "wert": 1
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "gf",
+     "schirm": "Notation & Stellungnahme › ⚙ Bewertungsregeln › Auf Standard zurücksetzen",
+     "anker": "notation"
+    },
+    {
+     "profil": "gf",
+     "schirm": "verlauf",
+     "anker": "verlauf-zeile",
+     "wert": "bewertungsregeln_zurueckgesetzt"
+    },
+    {
+     "profil": "gf",
+     "schirm": "glocke",
+     "anker": "glocke",
+     "zustand": "aucun avis de ce geste"
+    }
+   ],
+   "kontrollen": [],
+   "pruefungen": [],
+   "deckt": [
+    "tor:notationRepository.regelnZuruecksetzen"
+   ],
+   "banc": {
+    "spielbar": false,
+    "motif": "déjà joué au banc le 2026-11-28 (monde jetable) ; voir 2026-11-28|gf|passage|notationRepository.regelnZuruecksetzen#kontrolle"
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Bettina Rau : le barème de notation, remis au standard (regeln repasse à null) (notationRepository.regelnZuruecksetzen), essai d'écran de la porte destructrice, rejoué en séance finale (le banc l'a déjà joué le 2026-11-28, monde jetable)",
+   "nach": [
+    "2026-11-28|gf|passage|notationRepository.regelnZuruecksetzen#kontrolle"
    ]
   },
   {
