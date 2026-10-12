@@ -44,8 +44,8 @@
   },
   "dossierRepository.weitergeben": {
     "etat": "non",
-    "cause": "iii+iv",
-    "note": "Même obstacle d'accès au dossier précis que wiederOeffnen (voir sa note). Le geste lui-même, une fois sur le dossier, est clair : DossierSchirm.jsx:208 ([data-anker=\"dossier.geste\"][data-geste=\"weitergeben\"]), puis JosanWahl SANS data-anker (ligne 225, props anker absente) donc sélecteur .ds-bestaetigung .jw-knopf (une seule JosanWahl visible dans ce panneau) avec waehle wert=$eingabe.an, puis [data-anker=\"dossier.ja\"].",
+    "cause": "iv",
+    "note": "Même obstacle d'accès au dossier précis que wiederOeffnen (voir sa note) — ici sans piège RÜCKWEG (les 7 variantes du dossier nomment toutes dossierRepository.weitergeben dans leur id). Le geste lui-même, une fois sur le dossier, est clair : DossierSchirm.jsx:208 ([data-anker=\"dossier.geste\"][data-geste=\"weitergeben\"]), puis JosanWahl SANS data-anker (ligne 225, props anker absente) donc sélecteur .ds-bestaetigung .jw-knopf (une seule JosanWahl visible dans ce panneau) avec waehle wert=$eingabe.an, puis [data-anker=\"dossier.ja\"].",
     "recette": "{ \"klick\": \"[data-anker=\\\"dossier.geste\\\"][data-geste=\\\"weitergeben\\\"]\" }, { \"waehle\": \".ds-bestaetigung .jw-knopf\", \"wert\": \"$eingabe.an\" }, { \"klick\": \"dossier.ja\" }."
   },
   "planungRepository.writeWeek": {
