@@ -97,7 +97,17 @@
    "quelle": "deckung",
    "herkunft": "releve/mitarbeiter.json#menue/chat/verweigert",
    "tor": "anschlaegeRepository.alsGelesen",
-   "eingabe": {},
+   "eingabe": {
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "state:anschlaege"
+     },
+     "hinweis": "la porte écrit la clef « state:anschlaege » du magasin (anschlaege/repository.js:21) : l'essai la vise, et la base doit refuser"
+    }
+   },
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Vue empruntée : `quittiert` est faux (src/lib/roles.js:742-745), ni « gelesen & verstanden » ni le retrait ne sont rendus (src/modules/anschlaege/components/MaAnschlaege.jsx:134 et :140)"
@@ -109,7 +119,17 @@
    "kontrollen": [
     "WRONG ACTOR"
    ],
-   "text": "Mitarbeiter essaie anschlaegeRepository.alsGelesen depuis « Chat » : refusé."
+   "text": "Mitarbeiter essaie anschlaegeRepository.alsGelesen depuis « Chat » : refusé.",
+   "rezept": {
+    "anker": [
+     "mitarbeiter-schwarzes-brett"
+    ],
+    "schirm": "ma:chat",
+    "quelle": "fiche BE|mitarbeiter|mitarbeiter-schwarzes-brett de src/diagnose/seiten-abdeckung.json ; l ecran de depart est celui que deckt nomme (ancre d action posee par K7)",
+    "ankerVorschlag": [
+     "mitarbeiter-schwarzes-brett"
+    ]
+   }
   },
   {
    "id": "2026-12-03|k10-unterkunft-plan#deckung",
@@ -262,7 +282,17 @@
    "quelle": "deckung",
    "herkunft": "releve/mitarbeiter.json#menue/profil/verweigert",
    "tor": "fuhrparkRepository.protokollAnlegen",
-   "eingabe": {},
+   "eingabe": {
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "state:fuhrpark"
+     },
+     "hinweis": "la porte écrit la clef « state:fuhrpark » du magasin (fuhrpark/repository.js:158) : l'essai la vise, et la base doit refuser"
+    }
+   },
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Nur-Ansicht, im Namen des Mitarbeiters wird hier nichts gespeichert. (MA_ANSICHT_SPERRWORT, src/lib/roles.js:786, drapeau nurLesen posé à src/legacy/App.jsx:19075) ; garde : bouton « Rückgabe / Protokoll » `gesperrt` src/legacy/App.jsx:19849, pas de deep-link ?fz sous nurLesen :19783"
@@ -274,7 +304,17 @@
    "kontrollen": [
     "WRONG ACTOR"
    ],
-   "text": "Mitarbeiter essaie fuhrparkRepository.protokollAnlegen depuis « Profil » : refusé."
+   "text": "Mitarbeiter essaie fuhrparkRepository.protokollAnlegen depuis « Profil » : refusé.",
+   "rezept": {
+    "anker": [
+     "mitarbeiter-fahrzeug"
+    ],
+    "schirm": "ma:profil",
+    "quelle": "fiche BE|mitarbeiter|mitarbeiter-fahrzeug de src/diagnose/seiten-abdeckung.json ; l ecran de depart est celui que deckt nomme (ancre d action posee par K7)",
+    "ankerVorschlag": [
+     "mitarbeiter-fahrzeug"
+    ]
+   }
   },
   {
    "id": "2026-12-03|k10-fahrgemeinschaft-msgs#deckung",
@@ -315,7 +355,17 @@
    "quelle": "deckung",
    "herkunft": "releve/material.json#menue/quartal/verweigert",
    "tor": "planungRepository.writeIndex",
-   "eingabe": {},
+   "eingabe": {
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "plan:index"
+     },
+     "hinweis": "la porte écrit la clef « plan:index » du magasin (data/repositories/planung.js) : l'essai la vise, et la base doit refuser"
+    }
+   },
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Keine Berechtigung: Rolle „Materialwirtschaft“ darf im Bereich „Einsatztabelle“ nicht schreiben"
@@ -327,7 +377,17 @@
    "kontrollen": [
     "WRONG ACTOR"
    ],
-   "text": "Materialwirtschaft essaie planungRepository.writeIndex depuis « Wochen-Übersicht » : refusé."
+   "text": "Materialwirtschaft essaie planungRepository.writeIndex depuis « Wochen-Übersicht » : refusé.",
+   "rezept": {
+    "anker": [
+     "einsatzleiter-plan-semaine-copier"
+    ],
+    "schirm": "quartal",
+    "quelle": "fiche BE|einsatzleiter|einsatzleiter-plan-semaine-copier de src/diagnose/seiten-abdeckung.json ; l ecran de depart est celui que deckt nomme (ancre d action posee par K7)",
+    "ankerVorschlag": [
+     "einsatzleiter-plan-semaine-copier"
+    ]
+   }
   },
   {
    "id": "2026-12-03|k10-teamleiter-abweichungen#deckung",
@@ -452,7 +512,17 @@
    "quelle": "deckung",
    "herkunft": "releve/fuhrpark.json#menue/abweichungen/verweigert",
    "tor": "nichtkonformitaetenRepository.schliessen",
-   "eingabe": {},
+   "eingabe": {
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "state:nichtkonformitaeten"
+     },
+     "hinweis": "la porte écrit la clef « state:nichtkonformitaeten » du magasin (lib/audit/nichtkonformitaeten.js (KEY)) : l'essai la vise, et la base doit refuser"
+    }
+   },
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Keine Berechtigung: Rolle „Fuhrpark“ darf im Bereich „Nichtkonformität abschließen“ nicht schreiben"
@@ -464,7 +534,17 @@
    "kontrollen": [
     "WRONG ACTOR"
    ],
-   "text": "Fuhrpark essaie nichtkonformitaetenRepository.schliessen depuis « Abweichungen & Maßnahmen » : refusé."
+   "text": "Fuhrpark essaie nichtkonformitaetenRepository.schliessen depuis « Abweichungen & Maßnahmen » : refusé.",
+   "rezept": {
+    "anker": [
+     "nk.geste.schliessen"
+    ],
+    "schirm": "abweichungen",
+    "quelle": "ancre relevee a la main dans le code ou l inventaire ; l ecran de depart est celui que deckt nomme (ancre d action posee par K7)",
+    "ankerVorschlag": [
+     "nk.geste.schliessen"
+    ]
+   }
   },
   {
    "id": "2026-12-03|k10-einsatzleiter-unterkunft#deckung",
@@ -589,7 +669,17 @@
    "quelle": "deckung",
    "herkunft": "releve/kraftstoff.json#menue/fzereignis/verweigert",
    "tor": "fuhrparkRepository.panneStatusSetzen",
-   "eingabe": {},
+   "eingabe": {
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "state:fuhrpark"
+     },
+     "hinweis": "la porte écrit la clef « state:fuhrpark » du magasin (fuhrpark/repository.js:158) : l'essai la vise, et la base doit refuser"
+    }
+   },
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Keine Berechtigung: Rolle „Kraftstoff“ darf im Bereich „Fuhrpark“ nicht schreiben"
@@ -601,7 +691,17 @@
    "kontrollen": [
     "WRONG ACTOR"
    ],
-   "text": "Kraftstoff essaie fuhrparkRepository.panneStatusSetzen depuis « Ereignisse » : refusé."
+   "text": "Kraftstoff essaie fuhrparkRepository.panneStatusSetzen depuis « Ereignisse » : refusé.",
+   "rezept": {
+    "anker": [
+     "fuhrpark-panne-schaetzen"
+    ],
+    "schirm": "fzereignis",
+    "quelle": "fiche BE|fuhrpark|fuhrpark-panne-schaetzen de src/diagnose/seiten-abdeckung.json ; l ecran de depart est celui que deckt nomme (ancre d action posee par K7)",
+    "ankerVorschlag": [
+     "fuhrpark-panne-schaetzen"
+    ]
+   }
   },
   {
    "id": "2026-12-03|k10-verwaltung-bilanz#deckung",
