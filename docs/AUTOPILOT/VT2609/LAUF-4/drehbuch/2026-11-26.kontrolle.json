@@ -14941,7 +14941,7 @@
      "porte": "rechnungRepository.bestaetigen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/ln/rechnungRepository.js:256",
+     "zeile": "src/modules/ln/rechnungRepository.js:275",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -14949,7 +14949,7 @@
      "porte": "rechnungRepository.bestaetigen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/ln/rechnungRepository.js:105",
+     "zeile": "src/modules/ln/rechnungRepository.js:120",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -14959,7 +14959,7 @@
      "porte": "rechnungRepository.bestaetigen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/ln/rechnungRepository.js:109",
+     "zeile": "src/modules/ln/rechnungRepository.js:119",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "la même facture sur le même Kasten pour le même montant ne se réécrit pas : la porte rend la Zuordnung existante, sans seconde ligne de Verlauf ni seconde cloche ; un autre numéro ou montant remplace l'entrée de la clé",
@@ -14969,7 +14969,7 @@
      "porte": "rechnungRepository.bestaetigen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/ln/rechnungRepository.js:120",
+     "zeile": "src/modules/ln/rechnungRepository.js:132",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "rechnung_zugeordnet",
@@ -15059,7 +15059,7 @@
      "porte": "rechnungRepository.bestaetigen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/ln/rechnungRepository.js:256",
+     "zeile": "src/modules/ln/rechnungRepository.js:275",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Leistungsnachweise“ nicht schreiben",
@@ -15145,7 +15145,7 @@
      "porte": "rechnungRepository.bestaetigen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/ln/rechnungRepository.js:119",
+     "zeile": "src/modules/ln/rechnungRepository.js:131",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
@@ -15184,7 +15184,7 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#rechnungRepository.zeitraumZuordnen (src/modules/ln/rechnungRepository.js:137)",
+   "herkunft": "src/diagnose/gate-sweep.json#rechnungRepository.zeitraumZuordnen (src/modules/ln/rechnungRepository.js:149)",
    "tor": "rechnungRepository.zeitraumZuordnen",
    "eingabe": {
     "keys": [
@@ -15253,7 +15253,7 @@
      "porte": "rechnungRepository.zeitraumZuordnen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/ln/rechnungRepository.js:256",
+     "zeile": "src/modules/ln/rechnungRepository.js:275",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -15261,7 +15261,7 @@
      "porte": "rechnungRepository.zeitraumZuordnen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/ln/rechnungRepository.js:141",
+     "zeile": "src/modules/ln/rechnungRepository.js:162",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -15271,7 +15271,7 @@
      "porte": "rechnungRepository.zeitraumZuordnen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/ln/rechnungRepository.js:145",
+     "zeile": "src/modules/ln/rechnungRepository.js:159",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "le lot déjà posé à l'identique (toutes les clés bestaetigt avec le même numéro) ne se réécrit pas : aucune seconde ligne de Verlauf ni seconde cloche",
@@ -15281,7 +15281,7 @@
      "porte": "rechnungRepository.zeitraumZuordnen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/ln/rechnungRepository.js:158",
+     "zeile": "src/modules/ln/rechnungRepository.js:174",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "rechnung_zeitraum_zugeordnet",
@@ -15338,7 +15338,7 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#rechnungRepository.zeitraumZuordnen (src/modules/ln/rechnungRepository.js:137)",
+   "herkunft": "src/diagnose/gate-sweep.json#rechnungRepository.zeitraumZuordnen (src/modules/ln/rechnungRepository.js:149)",
    "tor": "rechnungRepository.zeitraumZuordnen",
    "eingabe": {
     "keys": [
@@ -15376,7 +15376,7 @@
      "porte": "rechnungRepository.zeitraumZuordnen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/ln/rechnungRepository.js:256",
+     "zeile": "src/modules/ln/rechnungRepository.js:275",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
@@ -15412,7 +15412,7 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#rechnungRepository.zeitraumZuordnen (src/modules/ln/rechnungRepository.js:137)",
+   "herkunft": "src/diagnose/gate-sweep.json#rechnungRepository.zeitraumZuordnen (src/modules/ln/rechnungRepository.js:149)",
    "tor": "rechnungRepository.zeitraumZuordnen",
    "eingabe": {
     "keys": [
@@ -15467,7 +15467,7 @@
      "porte": "rechnungRepository.zeitraumZuordnen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/ln/rechnungRepository.js:157",
+     "zeile": "src/modules/ln/rechnungRepository.js:173",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
@@ -37393,7 +37393,7 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#rechnungRepository.ablehnen (src/modules/ln/rechnungRepository.js:176)",
+   "herkunft": "src/diagnose/gate-sweep.json#rechnungRepository.ablehnen (src/modules/ln/rechnungRepository.js:192)",
    "tor": "rechnungRepository.ablehnen",
    "eingabe": {
     "key": "23.11-29.11.26|2",
@@ -37406,7 +37406,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund ist Pflicht",
-    "quelle": "src/modules/ln/rechnungRepository.js:181"
+    "quelle": "src/modules/ln/rechnungRepository.js:197"
    },
    "lesen": [
     {
@@ -37423,11 +37423,11 @@
      "porte": "rechnungRepository.ablehnen",
      "kontrolle": "MISSING REASON",
      "stand": "gruen",
-     "zeile": "src/modules/ln/rechnungRepository.js:181",
+     "zeile": "src/modules/ln/rechnungRepository.js:197",
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund ist Pflicht",
-     "quelle": "src/modules/ln/rechnungRepository.js:181"
+     "quelle": "src/modules/ln/rechnungRepository.js:197"
     }
    ],
    "deckt": [
@@ -37454,7 +37454,7 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#rechnungRepository.ablehnen (src/modules/ln/rechnungRepository.js:176)",
+   "herkunft": "src/diagnose/gate-sweep.json#rechnungRepository.ablehnen (src/modules/ln/rechnungRepository.js:192)",
    "tor": "rechnungRepository.ablehnen",
    "eingabe": {
     "key": "23.11-29.11.26|2",
@@ -37509,7 +37509,7 @@
      "porte": "rechnungRepository.ablehnen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/ln/rechnungRepository.js:256",
+     "zeile": "src/modules/ln/rechnungRepository.js:275",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -37517,7 +37517,7 @@
      "porte": "rechnungRepository.ablehnen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/ln/rechnungRepository.js:192",
+     "zeile": "src/modules/ln/rechnungRepository.js:208",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -37527,7 +37527,7 @@
      "porte": "rechnungRepository.ablehnen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/ln/rechnungRepository.js:191",
+     "zeile": "src/modules/ln/rechnungRepository.js:207",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "un Vorschlag déjà refusé ne se refuse pas deux fois : la porte rend la trace existante (abgelehnt_am d'origine), sans seconde ligne de Verlauf",
@@ -37537,7 +37537,7 @@
      "porte": "rechnungRepository.ablehnen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/ln/rechnungRepository.js:202",
+     "zeile": "src/modules/ln/rechnungRepository.js:221",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "rechnung_vorschlag_abgelehnt",
@@ -37594,7 +37594,7 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#rechnungRepository.ablehnen (src/modules/ln/rechnungRepository.js:176)",
+   "herkunft": "src/diagnose/gate-sweep.json#rechnungRepository.ablehnen (src/modules/ln/rechnungRepository.js:192)",
    "tor": "rechnungRepository.ablehnen",
    "eingabe": {
     "key": "23.11-29.11.26|2",
@@ -37624,7 +37624,7 @@
      "porte": "rechnungRepository.ablehnen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/ln/rechnungRepository.js:256",
+     "zeile": "src/modules/ln/rechnungRepository.js:275",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Leistungsnachweise“ nicht schreiben",
@@ -37660,7 +37660,7 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#rechnungRepository.ablehnen (src/modules/ln/rechnungRepository.js:176)",
+   "herkunft": "src/diagnose/gate-sweep.json#rechnungRepository.ablehnen (src/modules/ln/rechnungRepository.js:192)",
    "tor": "rechnungRepository.ablehnen",
    "eingabe": {
     "key": "23.11-29.11.26|3",
@@ -37707,7 +37707,7 @@
      "porte": "rechnungRepository.ablehnen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/ln/rechnungRepository.js:201",
+     "zeile": "src/modules/ln/rechnungRepository.js:220",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
@@ -37745,7 +37745,7 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#rechnungRepository.aufheben (src/modules/ln/rechnungRepository.js:230)",
+   "herkunft": "src/diagnose/gate-sweep.json#rechnungRepository.aufheben (src/modules/ln/rechnungRepository.js:249)",
    "tor": "rechnungRepository.aufheben",
    "eingabe": {
     "key": "23.11-29.11.26|0",
@@ -37756,7 +37756,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund ist Pflicht",
-    "quelle": "src/modules/ln/rechnungRepository.js:236"
+    "quelle": "src/modules/ln/rechnungRepository.js:255"
    },
    "lesen": [
     {
@@ -37773,11 +37773,11 @@
      "porte": "rechnungRepository.aufheben",
      "kontrolle": "MISSING REASON",
      "stand": "gruen",
-     "zeile": "src/modules/ln/rechnungRepository.js:236",
+     "zeile": "src/modules/ln/rechnungRepository.js:255",
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund ist Pflicht",
-     "quelle": "src/modules/ln/rechnungRepository.js:236"
+     "quelle": "src/modules/ln/rechnungRepository.js:255"
     }
    ],
    "deckt": [
@@ -37804,7 +37804,7 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#rechnungRepository.aufheben (src/modules/ln/rechnungRepository.js:230)",
+   "herkunft": "src/diagnose/gate-sweep.json#rechnungRepository.aufheben (src/modules/ln/rechnungRepository.js:249)",
    "tor": "rechnungRepository.aufheben",
    "eingabe": {
     "key": "23.11-29.11.26|0",
@@ -37857,7 +37857,7 @@
      "porte": "rechnungRepository.aufheben",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/ln/rechnungRepository.js:256",
+     "zeile": "src/modules/ln/rechnungRepository.js:275",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -37865,7 +37865,7 @@
      "porte": "rechnungRepository.aufheben",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/ln/rechnungRepository.js:239",
+     "zeile": "src/modules/ln/rechnungRepository.js:258",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -37875,7 +37875,7 @@
      "porte": "rechnungRepository.aufheben",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/ln/rechnungRepository.js:239",
+     "zeile": "src/modules/ln/rechnungRepository.js:258",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rien à détacher deux fois : la clé déjà retirée rend l'état tel quel, sans seconde ligne de Verlauf",
@@ -37885,7 +37885,7 @@
      "porte": "rechnungRepository.aufheben",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/ln/rechnungRepository.js:243",
+     "zeile": "src/modules/ln/rechnungRepository.js:262",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "rechnung_zuordnung_aufgehoben",
@@ -37942,7 +37942,7 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#rechnungRepository.aufheben (src/modules/ln/rechnungRepository.js:230)",
+   "herkunft": "src/diagnose/gate-sweep.json#rechnungRepository.aufheben (src/modules/ln/rechnungRepository.js:249)",
    "tor": "rechnungRepository.aufheben",
    "eingabe": {
     "key": "23.11-29.11.26|0",
@@ -37970,7 +37970,7 @@
      "porte": "rechnungRepository.aufheben",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/ln/rechnungRepository.js:256",
+     "zeile": "src/modules/ln/rechnungRepository.js:275",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
@@ -38006,7 +38006,7 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#rechnungRepository.aufheben (src/modules/ln/rechnungRepository.js:230)",
+   "herkunft": "src/diagnose/gate-sweep.json#rechnungRepository.aufheben (src/modules/ln/rechnungRepository.js:249)",
    "tor": "rechnungRepository.aufheben",
    "eingabe": {
     "key": "23.11-29.11.26|2",
@@ -38051,7 +38051,7 @@
      "porte": "rechnungRepository.aufheben",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/ln/rechnungRepository.js:242",
+     "zeile": "src/modules/ln/rechnungRepository.js:261",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
@@ -47627,7 +47627,7 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#rechnungRepository.vorschlagWiederherstellen (src/modules/ln/rechnungRepository.js:216)",
+   "herkunft": "src/diagnose/gate-sweep.json#rechnungRepository.vorschlagWiederherstellen (src/modules/ln/rechnungRepository.js:235)",
    "tor": "rechnungRepository.vorschlagWiederherstellen",
    "eingabe": {
     "key": "23.11-29.11.26|2",
@@ -47680,7 +47680,7 @@
      "porte": "rechnungRepository.vorschlagWiederherstellen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/ln/rechnungRepository.js:256",
+     "zeile": "src/modules/ln/rechnungRepository.js:275",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -47688,7 +47688,7 @@
      "porte": "rechnungRepository.vorschlagWiederherstellen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/ln/rechnungRepository.js:219",
+     "zeile": "src/modules/ln/rechnungRepository.js:238",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -47698,7 +47698,7 @@
      "porte": "rechnungRepository.vorschlagWiederherstellen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/ln/rechnungRepository.js:219",
+     "zeile": "src/modules/ln/rechnungRepository.js:238",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rien à rétablir deux fois : la clé déjà retirée rend l'état tel quel, sans seconde ligne de Verlauf",
@@ -47708,7 +47708,7 @@
      "porte": "rechnungRepository.vorschlagWiederherstellen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/ln/rechnungRepository.js:223",
+     "zeile": "src/modules/ln/rechnungRepository.js:242",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "rechnung_vorschlag_wiederhergestellt",
@@ -47775,7 +47775,7 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#rechnungRepository.vorschlagWiederherstellen (src/modules/ln/rechnungRepository.js:216)",
+   "herkunft": "src/diagnose/gate-sweep.json#rechnungRepository.vorschlagWiederherstellen (src/modules/ln/rechnungRepository.js:235)",
    "tor": "rechnungRepository.vorschlagWiederherstellen",
    "eingabe": {
     "key": "23.11-29.11.26|2",
@@ -47802,7 +47802,7 @@
      "porte": "rechnungRepository.vorschlagWiederherstellen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/ln/rechnungRepository.js:256",
+     "zeile": "src/modules/ln/rechnungRepository.js:275",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Leistungsnachweise“ nicht schreiben",
@@ -47838,7 +47838,7 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#rechnungRepository.vorschlagWiederherstellen (src/modules/ln/rechnungRepository.js:216)",
+   "herkunft": "src/diagnose/gate-sweep.json#rechnungRepository.vorschlagWiederherstellen (src/modules/ln/rechnungRepository.js:235)",
    "tor": "rechnungRepository.vorschlagWiederherstellen",
    "eingabe": {
     "key": "23.11-29.11.26|3",
@@ -47882,7 +47882,7 @@
      "porte": "rechnungRepository.vorschlagWiederherstellen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/ln/rechnungRepository.js:222",
+     "zeile": "src/modules/ln/rechnungRepository.js:241",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
@@ -52364,7 +52364,7 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#rechnungRepository.zeitraumZuordnen (src/modules/ln/rechnungRepository.js:137)",
+   "herkunft": "src/diagnose/gate-sweep.json#rechnungRepository.zeitraumZuordnen (src/modules/ln/rechnungRepository.js:149)",
    "tor": "rechnungRepository.aufheben",
    "eingabe": {
     "key": "23.11-29.11.26|0",
