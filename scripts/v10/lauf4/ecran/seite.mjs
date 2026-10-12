@@ -354,6 +354,10 @@ export async function voletOeffnen(page, leser, { timeoutMs = 8000, voletAnker =
   if (schon.ok) return { ok: true, grund: "le volet est déjà ouvert" };
   const versucht = [];
   for (const anker of kandidaten) {
+    // UN VERBE QUI AGIT NE S'OUVRE PAS : le registre de l'app donne les ancres
+    // du volet, et l'une d'elles peut être un bouton d'exécution. On ne paie
+    // pas une ouverture avec un acte dans les données (garde de M3).
+    if (istAktAnker(anker)) { versucht.push(`${anker} non cliqué : verbe qui agit`); continue; }
     const k = await klicken(page, anker, { timeoutMs: Math.min(timeoutMs, 4000) });
     versucht.push(`${anker} ${k.ok ? "cliqué" : k.grund}`);
     if (!k.ok) continue;
@@ -398,11 +402,64 @@ export async function aktionLesen(page, anker, { timeoutMs = 8000 } = {}) {
   return { da: true, sichtbar: true, ...z };
 }
 
+/**
+ * LES VERBES QUI AGISSENT, que M3 refuse au clic. Une ancre dont le dernier
+ * segment est l'un d'eux déclenche un acte dans les données : on ne la clique
+ * pas pour OUVRIR quelque chose ni pour prouver qu'elle existe. Liste
+ * déclarée, jamais devinée (transmise par la coordination le 13.10).
+ */
+export const AKT_VERBEN = Object.freeze([
+  "ja", "nein", "ausfuehren", "senden", "speichern", "anlegen", "loeschen", "bestaetigen", "abrechnen",
+  "melden", "freigeben", "buchen", "absenden", "starten", "uebertragen", "zuordnen", "erfassen", "abschliessen",
+]);
+
+/** Le dernier segment d'une ancre est-il un verbe qui agit ? */
+export function istAktAnker(anker) {
+  const letzte = String(anker || "").split(/[.\-_/]/).pop().toLowerCase();
+  return AKT_VERBEN.includes(letzte);
+}
+
+/**
+ * CE QU'EST UNE ANCRE, AVANT DE LA CLIQUER.
+ *
+ * Mesuré par M3 le 13.10 : `plan.import-vorschau` EST le `div.modal-bg`
+ * (`App.jsx:3185`), et son `onClick` FERME quand on touche le fond. Cliquer
+ * cette ancre referme le panneau qu'on voulait ouvrir, et l'exécuteur conclut
+ * « rien ne s'est ouvert ». Pire pour ce lot : cette ancre est listée comme
+ * ancre de volet dans le registre de l'app (`schirme-nach-abbildung.json`),
+ * c'est-à-dire dans la table que `voletOeffnen` clique.
+ *
+ * La règle qui en sort : une ancre qui EST le panneau n'est pas le geste. Sa
+ * seule présence vaut constat, et on ne la clique pas.
+ */
+export function panneauInDerSeite(sel) {
+  const el = document.querySelector(sel);
+  if (!el) return { da: false };
+  const tag = el.tagName.toLowerCase();
+  const interaktiv = ["button", "a", "input", "select", "textarea", "summary", "label", "option"].includes(tag)
+    || el.getAttribute("role") === "button" || el.getAttribute("role") === "option" || el.hasAttribute("tabindex");
+  return {
+    da: true, tag, interaktiv,
+    hintergrund: el.classList.contains("modal-bg") || el.classList.contains("jw-blatt"),
+    titel: ((el.querySelector(".modal-h b") || {}).textContent || "").trim().slice(0, 60),
+  };
+}
+
 export async function klicken(page, anker, { doppelt = false, timeoutMs = 8000 } = {}) {
   const el = await sichtbaresElement(page, anker, timeoutMs);
   if (!el) return { ok: false, art: "absent", grund: `ancre ${anker} absente ou invisible` };
-  const z = await el.evaluate((e) => ({ aus: !!e.disabled || e.getAttribute("aria-disabled") === "true", titel: e.getAttribute("title") || "" }));
+  const z = await el.evaluate((e) => ({
+    aus: !!e.disabled || e.getAttribute("aria-disabled") === "true", titel: e.getAttribute("title") || "",
+    hintergrund: e.classList.contains("modal-bg"),
+    tag: e.tagName.toLowerCase(),
+  }));
   if (z.aus) return { ok: false, art: "deaktiviert", grund: z.titel || "action désactivée" };
+  // UNE ANCRE QUI EST LE PANNEAU N'EST PAS LE GESTE : le fond d'un modal
+  // referme en se faisant cliquer (`plan.import-vorschau` EST le
+  // `div.modal-bg`, App.jsx:3185). Sa présence vaut constat.
+  if (z.hintergrund) {
+    return { ok: false, art: "panneau", grund: `l'ancre ${anker} EST le panneau (${z.tag}.modal-bg, qui se referme en se faisant cliquer) : sa présence vaut constat, on ne la clique pas` };
+  }
   if (doppelt) await el.dblclick({ timeout: timeoutMs }); else await el.click({ timeout: timeoutMs });
   return { ok: true, art: doppelt ? "doppelklick" : "klick" };
 }

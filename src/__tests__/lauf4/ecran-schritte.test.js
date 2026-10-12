@@ -24,7 +24,7 @@ import {
 } from "../../../scripts/v10/lauf4/ecran/schritte.mjs";
 import { rezeptFuerGeste } from "../../../scripts/v10/lauf4/ecran/rezepte.mjs";
 import { FakeBrowser, neueSzene, fakeState } from "../../../scripts/v10/lauf4/ecran/doublure.mjs";
-import { ankerSelektor, schirmAdresse, schirmForm, montagVon, zahlLesen, wertPasst, zustandPasst, wiederholtPruefen, probeDatei, fensterSchliessen } from "../../../scripts/v10/lauf4/ecran/seite.mjs";
+import { ankerSelektor, schirmAdresse, schirmForm, montagVon, zahlLesen, wertPasst, zustandPasst, wiederholtPruefen, probeDatei, fensterSchliessen, klicken, voletOeffnen, istAktAnker, AKT_VERBEN } from "../../../scripts/v10/lauf4/ecran/seite.mjs";
 import { kameraArgs, kameraFolien, kameraVorbereiten, barcodeQuelle } from "../../../scripts/v10/lauf4/ecran/kamera.mjs";
 
 const ECRAN = join(dirname(fileURLToPath(import.meta.url)), "..", "..", "..", "scripts", "v10", "lauf4", "ecran");
@@ -437,5 +437,44 @@ describe("LAUF 4 · K9 · les pas d'un geste", () => {
       const corps = quelle.slice(i, quelle.indexOf("\nexport ", i + 10));
       expect(corps, f).not.toMatch(/\.(click|dblclick)\(/);
     }
+  });
+
+  it("⑲ une ancre qui EST le panneau ne se clique pas, et un verbe qui agit n'ouvre rien", async () => {
+    // Mesuré par M3 le 13.10 : `plan.import-vorschau` EST le `div.modal-bg`
+    // (App.jsx:3185), et son onClick FERME quand on touche le fond. Cliquer
+    // cette ancre referme le panneau qu'on voulait ouvrir. Pire pour ce lot :
+    // cette ancre est LISTÉE comme ancre de volet dans le registre de l'app
+    // (schirme-nach-abbildung.json:1441), donc dans la table que
+    // `voletOeffnen` clique.
+    const seite = async (anker) => {
+      const browser = new FakeBrowser({ szenen: { "p-rolle-lohn": neueSzene({ anker }) } });
+      const ctx = await browser.newContext({ storageState: fakeState("p-rolle-lohn") });
+      return await ctx.newPage();
+    };
+    const fond = await seite({ "plan.import-vorschau": [{ tag: "div", klassen: ["modal-bg"] }] });
+    const k = await klicken(fond, "plan.import-vorschau", { timeoutMs: 300 });
+    expect(k.ok).toBe(false);
+    expect(k.art).toBe("panneau");
+    expect(k.grund).toMatch(/EST le panneau.*se referme en se faisant cliquer.*sa présence vaut constat/s);
+    expect(fond.journal.some((j) => j.tat === "click")).toBe(false);          // RIEN n'a été cliqué
+    // un vrai bouton se clique, lui
+    const knopf = await seite({ "df-volet-zeit": [{ tag: "button" }] });
+    expect((await klicken(knopf, "df-volet-zeit", { timeoutMs: 300 })).ok).toBe(true);
+
+    // LES VERBES QUI AGISSENT, liste déclarée et jamais devinée
+    expect(AKT_VERBEN).toContain("ausfuehren");
+    expect(AKT_VERBEN).toHaveLength(18);
+    expect(istAktAnker("bestaetigung.ja")).toBe(true);
+    expect(istAktAnker("lohn.speichern")).toBe(true);
+    expect(istAktAnker("mat-ausfuehren")).toBe(true);
+    expect(istAktAnker("df-volet-zeit")).toBe(false);
+    expect(istAktAnker("ze-abschluss")).toBe(false);                          // « abschluss » n'est pas « abschliessen »
+
+    // et `voletOeffnen` ne paie pas une OUVERTURE avec un acte
+    const volet = await seite({ "ze-abschluss": [{ tag: "button" }] });
+    const r = await voletOeffnen(volet, { anker: "jamais-la", voletAnker: "lohn.speichern" }, { timeoutMs: 300 });
+    expect(r.ok).toBe(false);
+    expect(r.grund).toMatch(/lohn\.speichern non cliqué : verbe qui agit/);
+    expect(volet.journal.some((j) => j.tat === "click")).toBe(false);
   });
 });
