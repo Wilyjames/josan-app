@@ -6940,7 +6940,7 @@
       },
       "herkunft": "DREHBUCH-14-TAGE.json#2026-11-27/verwaltung/3",
       "tor": "verwaltungRepository.dokumentEndgueltigLoeschen",
-      "torOrt": "src/modules/verwaltung/repository.js:3110",
+      "torOrt": "src/modules/verwaltung/repository.js:3174",
       "aufruf": "src/modules/verwaltung/components/VerwaltungBereich.jsx:1255",
       "eingabe": {
         "grund": "VT2609 · Archivierte Dokumente › « 🗑 Endgültig löschen » — la purge Art. 17 DSGVO",
@@ -7912,7 +7912,7 @@
       },
       "herkunft": "DREHBUCH-14-TAGE.json#2026-11-27/verwaltung/4",
       "tor": "verwaltungRepository.kostenSpeichern",
-      "torOrt": "src/modules/verwaltung/repository.js:3154",
+      "torOrt": "src/modules/verwaltung/repository.js:3222",
       "aufruf": "src/modules/verwaltung/components/VerwaltungBereich.jsx:1917",
       "eingabe": {
         "datum": "2026-11-27",
@@ -8321,7 +8321,7 @@
       },
       "herkunft": "DREHBUCH-14-TAGE.json#2026-11-27/verwaltung/4",
       "tor": "verwaltungRepository.kostenSpeichern",
-      "torOrt": "src/modules/verwaltung/repository.js:3154",
+      "torOrt": "src/modules/verwaltung/repository.js:3222",
       "aufruf": "src/modules/verwaltung/components/VerwaltungBereich.jsx:1902",
       "eingabe": {
         "datum": "2026-11-27",
@@ -8722,7 +8722,7 @@
       },
       "herkunft": "DREHBUCH-14-TAGE.json#2026-11-27/verwaltung/4",
       "tor": "verwaltungRepository.kostenLoeschen",
-      "torOrt": "src/modules/verwaltung/repository.js:3164",
+      "torOrt": "src/modules/verwaltung/repository.js:3232",
       "aufruf": "src/modules/verwaltung/components/VerwaltungBereich.jsx:1935",
       "eingabe": {
         "datum": "2026-11-27",
@@ -9142,7 +9142,7 @@
       },
       "herkunft": "DREHBUCH-14-TAGE.json#2026-11-27/verwaltung/5",
       "tor": "verwaltungRepository.schulungSpeichern",
-      "torOrt": "src/modules/verwaltung/repository.js:3119",
+      "torOrt": "src/modules/verwaltung/repository.js:3187",
       "aufruf": "src/modules/verwaltung/components/VerwaltungBereich.jsx:1294",
       "eingabe": {
         "datum": "2026-11-27",
@@ -9383,7 +9383,7 @@
       },
       "herkunft": "DREHBUCH-14-TAGE.json#2026-11-27/verwaltung/5",
       "tor": "verwaltungRepository.schulungSpeichern",
-      "torOrt": "src/modules/verwaltung/repository.js:3119",
+      "torOrt": "src/modules/verwaltung/repository.js:3187",
       "aufruf": "src/modules/verwaltung/components/VerwaltungBereich.jsx:1419",
       "eingabe": {
         "datum": "2026-11-27",
@@ -9499,7 +9499,7 @@
       },
       "herkunft": "DREHBUCH-14-TAGE.json#2026-11-27/verwaltung/5",
       "tor": "verwaltungRepository.schulungLoeschen",
-      "torOrt": "src/modules/verwaltung/repository.js:3127",
+      "torOrt": "src/modules/verwaltung/repository.js:3195",
       "aufruf": "src/modules/verwaltung/components/VerwaltungBereich.jsx:1313",
       "eingabe": {
         "datum": "2026-11-27",
@@ -9619,7 +9619,7 @@
       },
       "herkunft": "DREHBUCH-14-TAGE.json#2026-11-27/verwaltung/6",
       "tor": "verwaltungRepository.urlaubVorlageSetzen",
-      "torOrt": "src/modules/verwaltung/repository.js:3147",
+      "torOrt": "src/modules/verwaltung/repository.js:3215",
       "aufruf": "src/modules/verwaltung/components/VerwaltungBereich.jsx:1524",
       "eingabe": {
         "datum": "2026-11-27",
@@ -9734,7 +9734,7 @@
       },
       "herkunft": "DREHBUCH-14-TAGE.json#2026-11-27/verwaltung/6",
       "tor": "verwaltungRepository.urlaubSpeichern",
-      "torOrt": "src/modules/verwaltung/repository.js:3131",
+      "torOrt": "src/modules/verwaltung/repository.js:3199",
       "aufruf": "src/modules/verwaltung/components/VerwaltungBereich.jsx:1625",
       "eingabe": {
         "datum": "2026-11-27",
@@ -9793,7 +9793,7 @@
       "herkunft": "DREHBUCH-14-TAGE.json#2026-11-27/master/3",
       "tor": "verwaltung.dokumentRegelSetzen",
       "torImSweep": false,
-      "torOrt": "src/modules/verwaltung/repository.js:3349",
+      "torOrt": "src/modules/verwaltung/repository.js:3417",
       "aufruf": "src/legacy/App.jsx:17871",
       "eingabe": {
         "datum": "2026-11-27",
@@ -9850,7 +9850,7 @@
       },
       "herkunft": "DREHBUCH-14-TAGE.json#2026-11-27/verwaltung/6",
       "tor": "verwaltungRepository.uebertragVerfallAufheben",
-      "torOrt": "src/modules/verwaltung/repository.js:3152",
+      "torOrt": "src/modules/verwaltung/repository.js:3220",
       "aufruf": "src/modules/verwaltung/components/VerwaltungBereich.jsx:1874",
       "eingabe": {
         "grund": "VT2609 · Urlaub-Verwaltung › « ↩ Verfall aufheben » — démentir une péremption",

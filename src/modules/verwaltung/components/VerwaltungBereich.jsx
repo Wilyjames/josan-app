@@ -105,6 +105,55 @@ function StatusChip({ status, tage }) {
 }
 
 // ============================================================
+//  12.10.2026 · n°483 (constat VT2609 n°12) — RÉCLAMER LA PIÈCE, DEPUIS LÀ OÙ
+//  ON VOIT QU'ELLE MANQUE.
+//
+//  Le geste existait au Datencenter et nulle part ailleurs. La Verwaltung
+//  lisait « Bahnarzt (fehlt) » sur son radar et devait changer d'écran — et
+//  n'y arrivait pas du tout quand la pièce n'existe pas encore, parce que la
+//  porte du centre exige un DOCUMENT.
+//
+//  LE BOUTON EST ÉCRIT ICI UNE FOIS, et les TROIS endroits l'emploient : le
+//  radar des hommes bloqués, celui des échéances, et l'Unterlagenkasten. Un
+//  geste copié trois fois, c'est trois gestes qui divergeront.
+// ============================================================
+function AnfordernKnopf({ vw, toast, maId, typId, typName, dokumentId = null, akteur = null,
+  klein = false, gesperrt = null }) {
+  const [laeuft, setLaeuft] = useState(false);
+  if (!maId || !typId) return null;
+  const zu = !!(gesperrt && gesperrt.disabled);
+  return (
+    <button className={"linkbtn no-print" + (klein ? " sm" : "")}
+      data-anker="verwaltung.dokument-anfordern"
+      disabled={laeuft || zu}
+      title={laeuft ? tt("Anforderung senden") : (zu ? (gesperrt && gesperrt.title) || "" : tt("Dokument beim Mitarbeiter anfordern?"))}
+      onClick={async (e) => {
+        // Les deux radars sont des conteneurs cliquables (ils ouvrent
+        // l'Unterlagenkasten) : le clic du bouton ne doit pas les ouvrir.
+        e.stopPropagation();
+        const a = await frage({
+          titel: tt("Dokument beim Mitarbeiter anfordern?"),
+          text: clean(typName) || undefined,
+          details: tt("Der Mitarbeiter erhält eine wichtige Meldung in SEINER Sprache mit dem Hinweis, das neue Dokument in seiner Personalakte hochzuladen. Die vorhandene Datei wird nicht verändert. Der Vorgang steht mit deinem Namen im Verlauf."),
+          eingabe: { label: tt("Grund / Hinweis (optional)"), mehrzeilig: true },
+          gefahr: false, okLabel: tt("Anforderung senden"),
+        });
+        if (!a || !a.ok) return;
+        setLaeuft(true);
+        try {
+          const r = await vw.dokumentAnfordern({ mitarbeiterId: maId, typId, dokumentId,
+            akteur: akteur || null, notiz: (a.text || "").trim() });
+          // Une demande identique déjà posée ne s'annonce pas comme neuve :
+          // l'homme n'a rien reçu de plus, et le dire serait faux.
+          toast && toast("✓ " + tt(r && r.unveraendert
+            ? "Diese Anforderung liegt bereits vor — unverändert."
+            : "Anforderung gesendet — im Verlauf dokumentiert."));
+        } catch (err) { toast && toast(tt((err && err.message) || "Fehler"), "err"); }
+        finally { setLaeuft(false); }
+      }}>📨 {tt("Dokument anfordern")}</button>);
+}
+
+// ============================================================
 //  1) DOKUMENTE / SCHEINE — registre + blocage planbar
 // ============================================================
 function DokumenteTab({ vw, mitarbeiter, toast, einstellungen, akteur, rolle = "", darfRueckweg = false,
@@ -238,6 +287,16 @@ function DokumenteTab({ vw, mitarbeiter, toast, einstellungen, akteur, rolle = "
                       bandeau du Lohn-Monat.
                       ============================================================ */}
                   <div className="kf-item-g">🔒 {sperrGruendeText(m.gruende)}</div>
+                  {/* n°483 : la pièce se réclame ICI, sur la ligne qui dit
+                      qu'elle manque. Un bouton par motif qui nomme un type —
+                      un homme bloqué par trois papiers en réclame trois, et
+                      chacun porte le nom du sien. */}
+                  <div className="kf-item-z no-print" style={{ flexWrap: "wrap", gap: 6 }}>
+                    {(m.gruende || []).filter((g) => g && g.typId).map((g) => (
+                      <AnfordernKnopf key={g.typId} vw={vw} toast={toast} maId={m.id}
+                        typId={g.typId} typName={g.typName} dokumentId={g.dokumentId || null}
+                        akteur={akteur} klein gesperrt={null} />))}
+                  </div>
                 </div>
               ))}
             </div>
@@ -264,6 +323,15 @@ function DokumenteTab({ vw, mitarbeiter, toast, einstellungen, akteur, rolle = "
                     <StatusChip status={d.status} tage={d.tage} />
                   </div>
                   <div className="kf-item-z"><span>👤 {d.maName}{d.maFehlt ? " · " + tt("nicht mehr vorhanden") : ""}</span><span>📅 {tt("bis")} {tag(d.ablaufAm)}</span></div>
+                  {/* n°483 : le renouvellement se demande à l'homme depuis la
+                      ligne de l'échéance. Un Mitarbeiter qui n'existe plus ne
+                      reçoit rien : le bouton ne se monte pas (`maFehlt`). */}
+                  {!d.maFehlt &&
+                    <div className="kf-item-z no-print">
+                      <AnfordernKnopf vw={vw} toast={toast} maId={d.mitarbeiterId}
+                        typId={d.typId} typName={d.typName} dokumentId={d.id}
+                        akteur={akteur} klein />
+                    </div>}
                 </div>
               ))}
             </div>
@@ -1211,6 +1279,11 @@ function MaDokumente({ vw, maId, mitarbeiter, toast, akteur, unterzeichner = "",
                   {pr !== "geprueft" && <button className="linkbtn" data-anker="verwaltung.dokument-geprueft" onClick={() => pruefen(d, "geprueft")}>✓ {tt("geprüft")}</button>}
                   {pr !== "unklar" && <button className="linkbtn" data-anker="verwaltung.dokument-unklar" onClick={() => pruefen(d, "unklar")}>? {tt("unklar")}</button>}
                   {pr !== "ungueltig" && <button className="linkbtn warn" onClick={() => pruefen(d, "ungueltig")}>✕ {tt("ungültig")}</button>}
+                  {/* n°483 : et la pièce se réclame là où on la contrôle. Le
+                      geste n'écrit NI le document ni le type : il sonne chez
+                      son porteur et il trace. */}
+                  <AnfordernKnopf vw={vw} toast={toast} maId={maId} typId={d.typId}
+                    typName={d.typName} dokumentId={d.id} akteur={akteur} />
                 </span>
               </div>); })()}
             {d.pruefung && d.pruefung.notiz && <div className="kf-item-g">🔎 {d.pruefung.notiz}</div>}

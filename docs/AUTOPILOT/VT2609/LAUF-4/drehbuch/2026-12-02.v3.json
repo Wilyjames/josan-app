@@ -2351,7 +2351,7 @@
       },
       "herkunft": "DREHBUCH-14-TAGE.json#2026-12-02/verwaltung/0",
       "tor": "verwaltungRepository.schulungSpeichern",
-      "torOrt": "src/modules/verwaltung/repository.js:3119",
+      "torOrt": "src/modules/verwaltung/repository.js:3187",
       "aufruf": "src/modules/verwaltung/components/VerwaltungBereich.jsx:1294",
       "eingabe": {
         "mitarbeiterId": "m01",
@@ -2532,7 +2532,7 @@
       },
       "herkunft": "DREHBUCH-14-TAGE.json#2026-12-02/verwaltung/1",
       "tor": "verwaltungRepository.schulungSpeichern",
-      "torOrt": "src/modules/verwaltung/repository.js:3119",
+      "torOrt": "src/modules/verwaltung/repository.js:3187",
       "aufruf": "src/modules/verwaltung/components/VerwaltungBereich.jsx:1294",
       "eingabe": {
         "mitarbeiterId": "m06",
@@ -2608,7 +2608,7 @@
       },
       "herkunft": "DREHBUCH-14-TAGE.json#2026-12-02/verwaltung/2",
       "tor": "verwaltungRepository.schulungSpeichern",
-      "torOrt": "src/modules/verwaltung/repository.js:3119",
+      "torOrt": "src/modules/verwaltung/repository.js:3187",
       "aufruf": "src/modules/verwaltung/components/VerwaltungBereich.jsx:1294",
       "eingabe": {
         "mitarbeiterId": "m11",
@@ -2684,7 +2684,7 @@
       },
       "herkunft": "DREHBUCH-14-TAGE.json#2026-12-02/verwaltung/3",
       "tor": "verwaltungRepository.schulungSpeichern",
-      "torOrt": "src/modules/verwaltung/repository.js:3119",
+      "torOrt": "src/modules/verwaltung/repository.js:3187",
       "aufruf": "src/modules/verwaltung/components/VerwaltungBereich.jsx:1294",
       "eingabe": {
         "mitarbeiterId": "m13",
@@ -2760,7 +2760,7 @@
       },
       "herkunft": "DREHBUCH-14-TAGE.json#2026-12-02/verwaltung/4",
       "tor": "verwaltungRepository.schulungSpeichern",
-      "torOrt": "src/modules/verwaltung/repository.js:3119",
+      "torOrt": "src/modules/verwaltung/repository.js:3187",
       "aufruf": "src/modules/verwaltung/components/VerwaltungBereich.jsx:1294",
       "eingabe": {
         "mitarbeiterId": "m14",
@@ -2836,7 +2836,7 @@
       },
       "herkunft": "DREHBUCH-14-TAGE.json#2026-12-02/verwaltung/5",
       "tor": "verwaltungRepository.schulungSpeichern",
-      "torOrt": "src/modules/verwaltung/repository.js:3119",
+      "torOrt": "src/modules/verwaltung/repository.js:3187",
       "aufruf": "src/modules/verwaltung/components/VerwaltungBereich.jsx:1294",
       "eingabe": {
         "mitarbeiterId": "m15",
@@ -2957,7 +2957,7 @@
       "quelle": "v3",
       "herkunft": "DREHBUCH-14-TAGE.json#2026-12-02/verwaltung/6",
       "tor": "verwaltungRepository.kostenSpeichern",
-      "torOrt": "src/modules/verwaltung/repository.js:3154",
+      "torOrt": "src/modules/verwaltung/repository.js:3222",
       "eingabe": {
         "art": "PSA & Kleidung",
         "betrag": 200
@@ -4552,7 +4552,7 @@
       "quelle": "v3",
       "herkunft": "DREHBUCH-14-TAGE.json#2026-12-02/master/0",
       "tor": "verwaltungRepository.kostenSpeichern",
-      "torOrt": "src/modules/verwaltung/repository.js:3154",
+      "torOrt": "src/modules/verwaltung/repository.js:3222",
       "eingabe": {
         "sitzung": "A",
         "position": "une Kostenposition Verwaltung du monde",
@@ -4604,7 +4604,7 @@
       "quelle": "v3",
       "herkunft": "DREHBUCH-14-TAGE.json#2026-12-02/master/0",
       "tor": "verwaltungRepository.kostenSpeichern",
-      "torOrt": "src/modules/verwaltung/repository.js:3154",
+      "torOrt": "src/modules/verwaltung/repository.js:3222",
       "eingabe": {
         "sitzung": "B, lue avant l'écriture de A",
         "position": "une Kostenposition Verwaltung du monde",

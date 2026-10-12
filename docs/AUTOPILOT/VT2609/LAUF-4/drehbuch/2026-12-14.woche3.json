@@ -1464,7 +1464,7 @@
       "herkunft": "K7 woche3",
       "modul": "verwaltung",
       "tor": "verwaltungRepository.schulungSpeichern",
-      "torOrt": "src/modules/verwaltung/repository.js:3119",
+      "torOrt": "src/modules/verwaltung/repository.js:3187",
       "eingabe": {
         "mitarbeiter": "Nadia Schäfer (M16, P-VT2609-M16)",
         "thema": "Sicherheitsunterweisung",

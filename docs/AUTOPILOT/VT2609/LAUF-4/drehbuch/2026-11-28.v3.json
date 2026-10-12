@@ -9042,7 +9042,7 @@
       },
       "herkunft": "DREHBUCH-14-TAGE.json#2026-11-28/master/3",
       "tor": "verwaltungRepository.personalakteTrennen",
-      "torOrt": "src/modules/verwaltung/repository.js:3097",
+      "torOrt": "src/modules/verwaltung/repository.js:3161",
       "aufruf": "src/modules/verwaltung/components/VerwaltungBereich.jsx:148",
       "eingabe": {},
       "erwartet": {
@@ -11894,7 +11894,7 @@
       },
       "herkunft": "DREHBUCH-14-TAGE.json#2026-11-28/verwaltung/2",
       "tor": "verwaltungRepository.mitarbeiterEntfernt",
-      "torOrt": "src/modules/verwaltung/repository.js:3093",
+      "torOrt": "src/modules/verwaltung/repository.js:3157",
       "aufruf": "src/legacy/App.jsx:18204",
       "eingabe": {
         "mitarbeiterId": "m05",
@@ -12260,7 +12260,7 @@
       "herkunft": "DREHBUCH-14-TAGE.json#2026-11-28/verwaltung/2",
       "tor": "verwaltung/repository.dokumentRegelSetzen",
       "torImSweep": false,
-      "torOrt": "src/modules/verwaltung/repository.js:3349",
+      "torOrt": "src/modules/verwaltung/repository.js:3417",
       "aufruf": "src/legacy/App.jsx:17871",
       "eingabe": {
         "datum": "2026-11-28",

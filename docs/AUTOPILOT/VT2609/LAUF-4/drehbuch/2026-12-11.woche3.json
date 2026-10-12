@@ -904,7 +904,7 @@
       "herkunft": "K7 woche3",
       "modul": "verwaltung",
       "tor": "verwaltungRepository.dokumentSpeichern",
-      "torOrt": "src/modules/verwaltung/repository.js:3098",
+      "torOrt": "src/modules/verwaltung/repository.js:3162",
       "kontrollen": [
         "GOOD ACTOR",
         "DOUBLE CLICK",

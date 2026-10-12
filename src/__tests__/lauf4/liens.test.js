@@ -111,7 +111,13 @@ describe("LAUF 4 · liens entre modules (Wortlaut 543)", () => {
   it("④ aucune porte d'écriture du Gate Sweep n'est oubliée", () => {
     const gs = lies("src/diagnose/gate-sweep.json");
     const schreibend = gs.tore.filter((t) => t.schreibend).map((t) => t.porte).sort();
-    expect(schreibend.length).toBe(502);
+    // 12.10.2026 · n°483 — 503 depuis que la Verwaltung peut RÉCLAMER une
+    // pièce (`verwaltungRepository.dokumentAnfordern`, constat VT2609 n°12).
+    // Ce que ce cas garde n'a pas changé d'un pouce : le compte est écrit pour
+    // qu'une porte neuve soit DÉCLARÉE et non glissée, et la ligne suivante
+    // exige toujours que le registre des liens porte EXACTEMENT les mêmes
+    // portes que le Sweep — c'est elle qui fait le travail.
+    expect(schreibend.length).toBe(503);
     expect(Object.keys(erste.portes).sort()).toEqual(schreibend);
     const fehler = [];
     for (const p of schreibend) {
@@ -143,7 +149,7 @@ describe("LAUF 4 · liens entre modules (Wortlaut 543)", () => {
 
   it("⑦ le registre écrit est complet, et ses lignes valent encore dans le code d'aujourd'hui", () => {
     expect(registre, `${ZIEL_REL} absent : lancer node scripts/v10/lauf4/liens.mjs`).not.toBeNull();
-    expect(Object.keys(registre.portes).length).toBe(502);
+    expect(Object.keys(registre.portes).length).toBe(503);   // n°483 : la demande d'une pièce
     expect(Object.keys(registre.fonctions).length).toBe(765);
     expect(pruefeLiens(registre).slice(0, 20), "registre en retard sur le code : relancer node scripts/v10/lauf4/liens.mjs").toEqual([]);
   });

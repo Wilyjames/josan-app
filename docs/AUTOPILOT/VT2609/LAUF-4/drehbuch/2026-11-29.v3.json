@@ -7868,7 +7868,7 @@
       "quelle": "v3",
       "herkunft": "DREHBUCH-14-TAGE.json#2026-11-29/verwaltung/0",
       "tor": "verwaltungRepository.funktionenSetzen",
-      "torOrt": "src/modules/verwaltung/repository.js:3168",
+      "torOrt": "src/modules/verwaltung/repository.js:3236",
       "aufruf": "src/modules/verwaltung/components/VerwaltungBereich.jsx:940",
       "eingabe": {
         "mitarbeiter": "M10",
@@ -8428,7 +8428,7 @@
       },
       "herkunft": "DREHBUCH-14-TAGE.json#2026-11-29/einsatzleiter/17",
       "tor": "verwaltungRepository.einsatzFreigabeEntscheiden",
-      "torOrt": "src/modules/verwaltung/repository.js:3140",
+      "torOrt": "src/modules/verwaltung/repository.js:3208",
       "aufruf": "src/modules/abwesenheit/components/AbwesenheitenView.jsx:140",
       "eingabe": {
         "datum": "2026-11-29",
@@ -9258,7 +9258,7 @@
       },
       "herkunft": "DREHBUCH-14-TAGE.json#2026-11-29/einsatzleiter/17",
       "tor": "verwaltungRepository.einsatzFreigabeZurueckziehen",
-      "torOrt": "src/modules/verwaltung/repository.js:3142",
+      "torOrt": "src/modules/verwaltung/repository.js:3210",
       "aufruf": "src/modules/abwesenheit/components/AbwesenheitenView.jsx:169",
       "eingabe": {
         "grund": "VT2609 · Abwesenheiten › Einsatz-Freigabe — reprendre une décision déjà tranchée",
@@ -10065,7 +10065,7 @@
       },
       "herkunft": "DREHBUCH-14-TAGE.json#2026-11-29/verwaltung/2",
       "tor": "verwaltungRepository.dokumentSpeichern",
-      "torOrt": "src/modules/verwaltung/repository.js:3098",
+      "torOrt": "src/modules/verwaltung/repository.js:3162",
       "aufruf": "src/modules/verwaltung/components/VerwaltungBereich.jsx:2229",
       "eingabe": {
         "datum": "2026-11-29",
@@ -10764,7 +10764,7 @@
       },
       "herkunft": "DREHBUCH-14-TAGE.json#2026-11-29/verwaltung/2",
       "tor": "verwaltungRepository.medizinischOeffnen",
-      "torOrt": "src/modules/verwaltung/repository.js:3117",
+      "torOrt": "src/modules/verwaltung/repository.js:3185",
       "aufruf": "src/modules/verwaltung/components/VerwaltungBereich.jsx:2174",
       "eingabe": {
         "datum": "2026-11-29",
@@ -11349,7 +11349,7 @@
       },
       "herkunft": "DREHBUCH-14-TAGE.json#2026-11-29/verwaltung/2",
       "tor": "verwaltungRepository.dokumentLoeschen",
-      "torOrt": "src/modules/verwaltung/repository.js:3108",
+      "torOrt": "src/modules/verwaltung/repository.js:3172",
       "aufruf": "src/modules/verwaltung/components/VerwaltungBereich.jsx:2316",
       "eingabe": {
         "datum": "2026-11-29",
@@ -12501,7 +12501,7 @@
       },
       "herkunft": "DREHBUCH-14-TAGE.json#2026-11-29/material/2",
       "tor": "verwaltungRepository.mitarbeiterEntfernt",
-      "torOrt": "src/modules/verwaltung/repository.js:3093",
+      "torOrt": "src/modules/verwaltung/repository.js:3157",
       "aufruf": "src/legacy/App.jsx:18204",
       "eingabe": {
         "mitarbeiterId": "m07",
