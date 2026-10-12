@@ -49,8 +49,9 @@ j'attends le signal — c'est à la coordination d'arbitrer, pas à moi de me se
   chiffre sans hash ni périmètre ne veut rien dire. Je dirai le mien, pas celui qu'on attend.
 - **Le thermomètre (2 857 / 7 278 = 39,3 %)** : **vitest ne le produit pas.** Les 7 278 sont les
   gestes du plan (ligne K11 du 13.10) et l'instrument est `scripts/v10/lauf4/deckung-plan.mjs`,
-  pas la suite de tests. Je peux le jouer en lecture après la suite si la coordination le veut,
-  mais je ne présenterai jamais un chiffre de couverture comme un résultat de ma suite.
+  pas la suite de tests. Demande retirée par l'adjointe 2 le 13.10 : **aucun chiffre de couverture
+  dans ma quittance**. Si la coordination veut le plan joué en lecture, ce sera une seconde
+  mesure, nommée comme telle.
 - **Les compteurs figés des bancs partagés de `src/__tests__/lauf4`** : si mon recompte diffère
   d'un compteur figé, je **dis les deux et je ne touche pas au fichier**. Accordé sans réserve :
   je n'écris de toute façon dans aucun fichier de code ni de banc.
