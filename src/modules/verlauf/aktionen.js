@@ -833,6 +833,7 @@ export const AKTION_LABEL = {
   whatsapp_rueckmeldung_erfasst: "WhatsApp-Rückmeldung erfasst",
   whatsapp_rueckmeldung_validiert: "WhatsApp-Rückmeldung bestätigt",
   whatsapp_rueckmeldung_verworfen: "WhatsApp-Rückmeldung verworfen",
+  whatsapp_rueckmeldung_zurueckgenommen: "WhatsApp-Rückmeldung zurückgenommen",
   wirtschaftregeln_geaendert: "Wirtschaftsregeln geändert",
   // 05.09.2026 — code neuf de la décision n°25 de Wilfrid (« semaine courante
   // absente du plan : la CRÉER et y sauter », App.jsx l.828). Il est émis
