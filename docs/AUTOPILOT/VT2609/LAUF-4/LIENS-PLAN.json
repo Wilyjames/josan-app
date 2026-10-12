@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-10-12T22:47:23.824Z",
+ "erzeugtAm": "2026-10-12T23:01:18.952Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "drehbuch": {
@@ -31,7 +31,7 @@
   "portesSansGeste": 0,
   "portesEcriture": 513,
   "chaines": 17,
-  "portesCiteesInconnues": 40,
+  "portesCiteesInconnues": 39,
   "lectures": 13547,
   "ancresIntrouvables": 779
  },
@@ -65436,23 +65436,6 @@
  },
  "sansGeste": [],
  "portesCiteesInconnues": {
-  "App.cycVerf": {
-   "gestes": [
-    "2026-12-14|mitarbeiter|verfuegbarkeit|M07#woche3"
-   ],
-   "gestesCompte": 1,
-   "definiEn": [
-    "src/legacy/App.jsx:21213"
-   ],
-   "parCeQuElleAppelle": [
-    "setVerf",
-    "spiegelSchreiben"
-   ],
-   "liensParCeQuElleAppelle": [
-    "backup.dashboardsZuruecksetzen>kv:state:verf"
-   ],
-   "motif": "le nom cité n'est pas une porte mais une fonction, un setter d'écran ou une fonction serveur, résolue dans le code : les liens nommés sont ceux des portes et des faits qu'elle touche"
-  },
   "admin-accounts.invite": {
    "gestes": [
     "2026-12-11|verwaltung|einladen-refus|dispo-rolle#woche3",
