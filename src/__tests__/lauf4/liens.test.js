@@ -115,10 +115,10 @@ describe("LAUF 4 · liens entre modules (Wortlaut 543)", () => {
   it("④ aucune porte d'écriture du Gate Sweep n'est oubliée", () => {
     const gs = lies("src/diagnose/gate-sweep.json");
     const schreibend = gs.tore.filter((t) => t.schreibend).map((t) => t.porte).sort();
-    // 12.10 : 511 depuis que les 9 portes de domaine du constat K5 sont entrees
+    // 12.10 après-midi : 512 — la 512e est rueckRepository.zuruecknehmen (lot Bestätigungen)
     // au registre (661 a 670 portes). Le compte est un garde-fou : la ligne
     // suivante est la vraie regle, la carte couvre EXACTEMENT les portes.
-    expect(schreibend.length).toBe(511);
+    expect(schreibend.length).toBe(512);
     expect(Object.keys(erste.portes).sort()).toEqual(schreibend);
     const fehler = [];
     for (const p of schreibend) {
@@ -182,7 +182,7 @@ describe("LAUF 4 · liens entre modules (Wortlaut 543)", () => {
 
   it("⑦ le registre écrit est complet, et ses lignes valent encore dans le code d'aujourd'hui", () => {
     expect(registre, `${ZIEL_REL} absent : lancer node scripts/v10/lauf4/liens.mjs`).not.toBeNull();
-    expect(Object.keys(registre.portes).length).toBe(511);   // 12.10 : les 9 portes du constat K5
+    expect(Object.keys(registre.portes).length).toBe(512);   // 12.10 après-midi : 512, avec la porte du lot Bestätigungen
     expect(Object.keys(registre.fonctions).length).toBe(765);
     expect(pruefeLiens(registre).slice(0, 20), "registre en retard sur le code : relancer node scripts/v10/lauf4/liens.mjs").toEqual([]);
   });
