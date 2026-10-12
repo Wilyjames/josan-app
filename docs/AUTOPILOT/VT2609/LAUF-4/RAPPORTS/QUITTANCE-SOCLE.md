@@ -481,3 +481,125 @@ par la correction de `seiten-abdeckung.json`, le ⑪ de `n298` par la réécritu
 clone, lui, n'a toujours pas de `core.hooksPath`), `schnappschuss` ⑤ par la règle de lettre de
 lecteur dans la garde. Un seul passage a été joué, comme demandé : il ne peut donc pas écarter
 un rouge intermittent qui ne serait pas sorti cette fois. Sur cette tête, rien ne le suggère.
+
+## 16. Mesure 7 — 12.10.2026 : **le socle n'est plus vert**, le registre est en retard
+
+Mesure faite sans signal de la coordination, sur demande de Wilfrid, parce que le vert de la
+§15 ne couvrait plus la tête : trois commits étaient tombés depuis `77c7f4acf`.
+
+### Suite complète sur `060aeea00` (tête au hotfix `bestaetigung`)
+
+| Mesure | Valeur |
+| --- | --- |
+| EXIT | **1** |
+| Fichiers | 2 rouges, 2214 verts, 2 sautés (2218) |
+| Essais | 6 rouges, 31 292 verts, 9 sautés (31 307) |
+| Durée | 1048,29 s |
+
+Rouges : `src/__tests__/lauf4/kontrollen.test.js` (3) et `src/__tests__/lauf4/liens.test.js` (3).
+
+### La cause : une porte ajoutée sans régénérer le registre
+
+`da9b21f70` (« Bestaetigungen : ce que l'Einsatzleitung décide quitte la liste… ») a ajouté du
+code au module `bestaetigung` — dont des portes `rueckRepository.*` (`zuruecknehmen`,
+`erfassen`, `erinnern`, `fallErledigt`, `validieren`) — **sans toucher un seul fichier de
+`src/diagnose/`**. La table passe donc à **512 portes là où le registre en déclare 511**, et le
+banc nomme lui-même le remède : « registre en retard sur le code : relancer
+`node scripts/v10/lauf4/liens.mjs` ». Aucun des 35 commits suivants n'a régénéré le registre.
+
+### Ce que l'arbre propre change — et corrige dans mon propre chiffre
+
+Un `gate-sweep.json` réécrit par un run antérieur traînait dans mon arbre. Remesuré sur un
+arbre **identique à la tête** (`git checkout -- .` vérifié par `git status`) :
+
+| État de l'arbre | `liens` | `kontrollen` |
+| --- | --- | --- |
+| Propre, hors suite | **3 rouges** (④, ⑦, ⑨) | **vert** |
+| `gate-sweep.json` réécrit, hors suite | 3 rouges | 3 rouges |
+| En suite complète (§16 ci-dessus) | 3 rouges | 3 rouges |
+
+**Le rouge certain est donc `liens.test.js` ×3**, pas six. Les trois de `kontrollen` n'apparaissent
+que lorsque `gate-sweep.json` a été réécrit — par un run antérieur, ou par la suite elle-même,
+qui régénère ce fichier en tournant. Je ne certifie pas son comportement en suite depuis un
+arbre propre : il faudrait un passage dédié, et il n'en vaut pas la peine avant la
+régénération, qui remettra tout en jeu.
+
+### Lecture pour la coordination
+
+Le socle n'est pas vert sur la tête vivante, et ce n'est pas un défaut d'app : c'est une
+régénération manquante, dont l'outil est nommé dans le message d'erreur. Le vert de la §15
+tenait sur `77c7f4acf` et ne dit rien des têtes d'après : à `2688b6737` (14:59), les trois
+rouges de `liens` sont toujours là, vérifiés sur arbre propre.
+
+## 17. Contrôle du remède — tête `dda07d6b4`, arbre propre
+
+**Pas une quittance** : deux bancs ciblés, hors suite, sur un arbre vérifié identique à la tête
+(`git status` vide avant le run, selon la leçon de la §16).
+
+Tête : `dda07d6b4` (15:28:51, « Le banc des liens suit le registre : 512 portes, la raison datée
+au commentaire »), qui contient la régénération `3cca2c4f5`.
+
+| Banc | Avant la régénération (§16) | Sur `dda07d6b4` |
+| --- | --- | --- |
+| `liens.test.js` | 3 rouges | **vert** |
+| `kontrollen.test.js` | vert | **3 rouges** (①, ③, ⑦) |
+
+Le remède a donc fait son office sur les liens, et le rouge restant est exactement le dernier
+rouge annoncé par la coordination : le message porte encore `expected 512 to be 511` et nomme
+`zuruecknehmen`. Le registre des liens déclare désormais 512 portes tandis que le Gate Sweep en
+attend 511 — **les deux tables doivent avancer ensemble**, et c'est le fait FAKTEN de la 512e
+porte qui manque, déjà commissionné à la fenêtre qui l'a écrite.
+
+Les rôles se sont donc inversés entre les deux bancs d'une tête à l'autre, ce qui n'a rien
+d'un défaut d'app : chaque banc mesure l'accord entre le code et *sa* table, et les deux tables
+ne sont pas encore au même point.
+
+## 18. Contrôle avant signal — tête `6238f9caf` : **deux rouges, pas un**
+
+**Pas une quittance** : sept bancs ciblés puis chacun des rouges rejoué SEUL, sur un arbre
+vérifié propre (`git status` à 0 avant chaque run). La coordination annonçait « kontrollen 7/7
+vert, liens 9/9 vert, exactement un rouge au balayage ». Deux de ces trois affirmations tiennent.
+
+| Banc | Annoncé | Mesuré (seul, arbre propre) |
+| --- | --- | --- |
+| `liens.test.js` | 9/9 vert | **vert** ✓ |
+| `gate-sweep.test.js` | le seul rouge | **1 rouge** sur 18 ✓ — `BEWEIS-BANC-2026-12-16.jsonl:47`, la preuve de K2 |
+| `kontrollen.test.js` | **7/7 vert** | **1 rouge** sur 7 (①) ✗ |
+
+Ce n'est pas l'interférence d'arbre de la §16 : `kontrollen` est rouge joué seul, arbre propre.
+
+### Le second rouge, et pourquoi le rejeu de K2 ne l'éteindra pas
+
+`kontrollen` ① (« les fichiers de jour sont exactement ce que le générateur rend ») échoue sur
+le jour **2026-11-26**, et l'écart est d'un numéro de ligne :
+
+- le fichier de jour porte `…gate-sweep.json#rueckRepository.abwesenheitAbgleichen
+  (src/modules/bestaetigung/repository.js:724)` ;
+- le générateur rend aujourd'hui la même porte à **`repository.js:736`**.
+
+`da9b21f70` a ajouté 37 lignes à `src/modules/bestaetigung/repository.js` : tout ce qui suit a
+glissé de douze lignes, et le jour 26.11 n'a pas été régénéré depuis. Le remède n'est donc pas
+le rejeu du 16.12 par K2 — celui-ci rafraîchira la preuve de `gate-sweep`, pas ce jour-ci. Il
+faut régénérer le jour 2026-11-26.
+
+Les deux rouges sont de la même famille — un artefact écrit qui a pris du retard sur le code —
+mais ils vivent dans deux fichiers différents et demandent deux gestes différents. Un signal
+envoyé en ne comptant que celui de K2 donnerait une tête encore rouge à juger.
+
+## 19. La §18 est close — tête `71e897202`, un seul rouge
+
+Contrôle indépendant du correctif, chaque banc joué **seul** sur arbre vérifié propre
+(`git status` à 0). Tête : `71e897202` (16:00:42, « Le registre du balayage suit les 37 lignes
+du lot Bestaetigungen (724 → 736) »).
+
+| Banc | Mesuré |
+| --- | --- |
+| `kontrollen.test.js` | **7/7 vert** — le second rouge de la §18 est éteint |
+| `liens.test.js` | **9/9 vert** |
+| `seiten-abdeckung.test.js` | **28/28 vert** |
+| `gate-sweep.test.js` | **1 rouge** sur 18 — la preuve de K2, seul rouge restant |
+
+Le compte annoncé par la coordination est donc exact à nouveau : **un seul rouge**, celui de
+`BEWEIS-BANC-2026-12-16.jsonl`, dont le rejeu est commandé. La règle adoptée après la troisième
+occurrence du motif — toute fonte qui touche `src/` régénère registre, jours et liens dans le
+même geste, avant le push — est écrite dans le commit du socle.
