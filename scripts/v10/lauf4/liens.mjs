@@ -1066,6 +1066,17 @@ const profilSort = (l) => [...new Set(l.map(PROFIL_NAME))].sort((a, b) => PROFIL
 const cmp = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
 
 /** Le relevé entier. `deps` : { karte, server, funktionsOrte, karten, roles } (voir plus bas). */
+/** Les ancres d'écran portées par une unité : ce que la recette lira. */
+export function ankerIn(q, datei, e) {
+  const d = q.get(datei);
+  if (!d || !e) return [];
+  const raus = new Set();
+  const von = e.methodeVon || e.von, bis = e.methodeBis || e.bis;
+  for (let z = von - 1; z < bis && z < d.zeilen.length; z++)
+    for (const m of String(d.zeilen[z]).matchAll(/data-anker=\{?["`]([^"`{}]+)["`]/g)) raus.add(m[1]);
+  return [...raus].sort();
+}
+
 export function erheben(racine, deps) {
   const q = quelleLesen(racine);
   const sch = new Schluessel(q);
@@ -1092,7 +1103,32 @@ export function erheben(racine, deps) {
       const schnitt = schirmProfile.filter((p) => rechte.includes(p) || p === "mitarbeiter");
       if (schnitt.length) profile = schnitt;
     }
-    const eintrag = { modul: t.modul, datei: t.datei, zeile: t.zeile, profile, fakten: [], liens: [], offen: [] };
+    // PAR OÙ ON POUSSE CETTE PORTE : les écrans qui l'appellent, leurs vues et leurs
+    // ancres. Sans cela, un lot qui doit écrire le geste manquant ne sait pas où cliquer.
+    const ecrans = [];
+    let direkt = rufer.filter((x) => /\.jsx$/.test(x.datei));
+    // l'appel passe souvent par un hook ou une commande : un niveau de remontée
+    if (!direkt.length) {
+      const indirekt = [];
+      for (const ref of rufer.filter((x) => /\.js$/.test(x.datei)).slice(0, 6)) {
+        const e = deps.karte.einheitAn(ref.datei, ref.zeile);
+        const name = e && (e.objekt && e.methode ? e.methode : e.name);
+        if (!name || name === "<module>") continue;
+        for (const r2 of deps.karte.referenzenAuf(ref.datei, name).filter((x) => /\.jsx$/.test(x.datei)).slice(0, 4))
+          indirekt.push({ ...r2, durch: ref.datei + "#" + name });
+      }
+      direkt = indirekt;
+    }
+    for (const ref of direkt.slice(0, 6)) {
+      const e = deps.karte.einheitAn(ref.datei, ref.zeile);
+      ecrans.push({
+        datei: ref.datei, zeile: ref.zeile, ecran: (e && e.name) || "<module>",
+        ansichten: deps.karte.ansichtenVon(ref.datei, ref.zeile).slice(0, 6),
+        ancres: ankerIn(q, ref.datei, e).slice(0, 6),
+        ...(ref.durch ? { durch: ref.durch } : {}),
+      });
+    }
+    const eintrag = { modul: t.modul, datei: t.datei, zeile: t.zeile, profile, ...(ecrans.length ? { ecrans } : {}), fakten: [], liens: [], offen: [] };
     const empfaenger = R.empfaengerVon(t);
     for (const f of fakten) {
       if (f.fakt.endsWith(":?")) { eintrag.offen.push({ ausdruck: f.offen, datei: f.stelle.datei, zeile: f.stelle.zeile }); continue; }
@@ -6512,7 +6548,12 @@ export function planBerechnen(racine = RACINE, registre = null, anker = null) {
     const offen = ids.filter((x) => !geoeffnet.has(x)).sort(cmp);
     if (!offen.length) continue;
     const p = r.portes[porte];
-    sansGeste.push({ porte, modul: p.modul, datei: p.datei, zeile: p.zeile, profile: p.profile, liens: offen });
+    sansGeste.push({
+      porte, modul: p.modul, datei: p.datei, zeile: p.zeile, profile: p.profile,
+      // par où on pousse la porte, et avec quelle ancre : ce qu'il faut pour écrire le geste
+      ...(p.ecrans ? { ecrans: p.ecrans } : { motif: "aucun écran ne l'appelle, d'après la carte des références : du code mort, ou un appel par un nom calculé que la carte ne voit pas" }),
+      liens: offen,
+    });
   }
   const jours = Object.keys(parJour).sort();
   return {
@@ -6524,7 +6565,7 @@ export function planBerechnen(racine = RACINE, registre = null, anker = null) {
         "un geste OUVRE un lien (`deckt: \"lien:<id>\"`) quand sa porte est l'écrivain du lien dans le registre",
         "une porte qui ne écrit pas elle-même mais délègue l'écriture à un `schreibe` fourni par l'appelant (champ schreibtDurchAufrufer du registre) ouvre quand même les liens des faits qu'elle touche ; le geste porte alors `voie`",
         "un geste FERME un lien (`relit`) quand sa porte est une porte de lecture dont les faits comptent ce lien : c'est la preuve d'aval que le §3 bis demande",
-        "un lien qu'aucun geste n'ouvre est rendu dans sansGeste, groupé par porte avec les profils qui peuvent la pousser",
+        "un lien qu'aucun geste n'ouvre est rendu dans sansGeste, groupé par porte avec les profils qui peuvent la pousser, les écrans qui l'appellent (vue et ancres, pour écrire le geste et sa recette), ou le motif quand aucun écran ne l'appelle",
         "la table ne nomme que des liens du registre et des gestes qui existent dans les fichiers de jour lus : rien n'y est inventé",
         "la fermeture par l'ANCRE d'une lecture a été mesurée puis écartée : l'ancre tombe le plus souvent dans une grande unité d'écran qui relit beaucoup, et rattachait 137 liens par lecture en moyenne (196 504 rattachements pour 1 435 lectures), ce qui ne prouve rien d'un lien en particulier ; la preuve d'aval se mesure en jouant, par la valeur que l'écran affiche",
         "les ancres qu'un geste relit et que le code d'aujourd'hui ne porte plus sont nommées dans ancresIntrouvables, avec les gestes qui les citent : une recette d'écran ne les trouvera pas (clause 546)",
