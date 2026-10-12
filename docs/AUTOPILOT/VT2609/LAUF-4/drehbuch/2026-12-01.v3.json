@@ -2671,7 +2671,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte materialRepository.bewegungBuchen : le seul appel réel vient de src/modules/material/components/MaterialAktionSheet.jsx:176 (confirmé par le champ `aufruf` du geste lui-même). Le formulaire « Ausgabe » qui y mène (MaterialAktionSheet.jsx:275-340 : Baustelle, Menge, Übergabeart, Empfänger, Zustand) et le bouton « ✓ Ausgabe verbindlich buchen » (ligne 339) ne portent AUCUN data-anker, data-testid ni id — rien à viser par klick/fuelle/waehle. De plus eingabe.uebergabeArt vaut « qr », une valeur qu'aucune option du JosanWahl « Übergabeart » (lignes 285-288 : seulement « direkt » et « depot », et src/modules/material/repository.js:778 ne connaît pas d'autre valeur par défaut) ne porte : même avec une ancre, ce choix ne pourrait pas être rejoué tel quel."
    },
    "id": "2026-12-01|material|ausgabe-qr|signal-M04#v3",
    "uhr": "2026-12-01T07:00",
@@ -3549,7 +3550,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte fuhrparkRepository.ereignisSpeichern : son formulaire, EreignisseTab (src/modules/fuhrpark/components/FuhrparkBereich.jsx:1656-1678 : Fahrzeug/Ereignistyp en JosanWahl, Datum/Kosten/Beschreibung, bouton « Speichern » ligne 1676, et le bouton d'ouverture « ＋ Ereignis » ligne 1641-1642), ne porte data-anker, data-testid ni id sur aucun de ces contrôles."
    },
    "id": "2026-12-01|fuhrpark|ereignis|N-VT2606-panne#v3",
    "uhr": "2026-12-01T08:00",
@@ -3724,7 +3726,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte fuhrparkRepository.kfzKostenSpeichern : son unique formulaire, KfzKostenTab (src/modules/fuhrpark/components/FuhrparkBereich.jsx:1905-1984 : Kostenart et Fahrzeug en JosanWahl, Bezeichnung/Betrag/Datum en champs natifs, bouton « Speichern » ligne 1981), ne porte data-anker, data-testid ni id sur aucun de ces contrôles — y compris le bouton « ＋ Kfz-Kosten » (ligne 1948-1949) qui ouvre le formulaire."
    },
    "id": "2026-12-01|fuhrpark|kfz-kosten|KA-VT2603-leasing#v3",
    "uhr": "2026-12-01T08:01",
@@ -3793,7 +3796,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte fuhrparkRepository.kfzKostenSpeichern : son unique formulaire, KfzKostenTab (src/modules/fuhrpark/components/FuhrparkBereich.jsx:1905-1984 : Kostenart et Fahrzeug en JosanWahl, Bezeichnung/Betrag/Datum en champs natifs, bouton « Speichern » ligne 1981), ne porte data-anker, data-testid ni id sur aucun de ces contrôles — y compris le bouton « ＋ Kfz-Kosten » (ligne 1948-1949) qui ouvre le formulaire."
    },
    "id": "2026-12-01|fuhrpark|kfz-kosten|KA-VT2603-versicherung#v3",
    "uhr": "2026-12-01T08:02",
@@ -3862,7 +3866,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte fuhrparkRepository.kfzKostenSpeichern : son unique formulaire, KfzKostenTab (src/modules/fuhrpark/components/FuhrparkBereich.jsx:1905-1984 : Kostenart et Fahrzeug en JosanWahl, Bezeichnung/Betrag/Datum en champs natifs, bouton « Speichern » ligne 1981), ne porte data-anker, data-testid ni id sur aucun de ces contrôles — y compris le bouton « ＋ Kfz-Kosten » (ligne 1948-1949) qui ouvre le formulaire."
    },
    "id": "2026-12-01|fuhrpark|kfz-kosten|DA-VT2605-leasing#v3",
    "uhr": "2026-12-01T08:03",
@@ -3931,7 +3936,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte fuhrparkRepository.kfzKostenSpeichern : son unique formulaire, KfzKostenTab (src/modules/fuhrpark/components/FuhrparkBereich.jsx:1905-1984 : Kostenart et Fahrzeug en JosanWahl, Bezeichnung/Betrag/Datum en champs natifs, bouton « Speichern » ligne 1981), ne porte data-anker, data-testid ni id sur aucun de ces contrôles — y compris le bouton « ＋ Kfz-Kosten » (ligne 1948-1949) qui ouvre le formulaire."
    },
    "id": "2026-12-01|fuhrpark|kfz-kosten|DA-VT2605-sonstiges#v3",
    "uhr": "2026-12-01T08:04",
@@ -4000,7 +4006,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte fuhrparkRepository.kfzKostenSpeichern : son unique formulaire, KfzKostenTab (src/modules/fuhrpark/components/FuhrparkBereich.jsx:1905-1984 : Kostenart et Fahrzeug en JosanWahl, Bezeichnung/Betrag/Datum en champs natifs, bouton « Speichern » ligne 1981), ne porte data-anker, data-testid ni id sur aucun de ces contrôles — y compris le bouton « ＋ Kfz-Kosten » (ligne 1948-1949) qui ouvre le formulaire."
    },
    "id": "2026-12-01|fuhrpark|kfz-kosten|F-VT2601-leasing#v3",
    "uhr": "2026-12-01T08:05",
@@ -4069,7 +4076,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte fuhrparkRepository.kfzKostenSpeichern : son unique formulaire, KfzKostenTab (src/modules/fuhrpark/components/FuhrparkBereich.jsx:1905-1984 : Kostenart et Fahrzeug en JosanWahl, Bezeichnung/Betrag/Datum en champs natifs, bouton « Speichern » ligne 1981), ne porte data-anker, data-testid ni id sur aucun de ces contrôles — y compris le bouton « ＋ Kfz-Kosten » (ligne 1948-1949) qui ouvre le formulaire."
    },
    "id": "2026-12-01|fuhrpark|kfz-kosten|MA-VT2602-versicherung#v3",
    "uhr": "2026-12-01T08:06",
@@ -4138,7 +4146,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte fuhrparkRepository.kfzKostenSpeichern : son unique formulaire, KfzKostenTab (src/modules/fuhrpark/components/FuhrparkBereich.jsx:1905-1984 : Kostenart et Fahrzeug en JosanWahl, Bezeichnung/Betrag/Datum en champs natifs, bouton « Speichern » ligne 1981), ne porte data-anker, data-testid ni id sur aucun de ces contrôles — y compris le bouton « ＋ Kfz-Kosten » (ligne 1948-1949) qui ouvre le formulaire."
    },
    "id": "2026-12-01|fuhrpark|kfz-kosten|KL-VT2607-versicherung#v3",
    "uhr": "2026-12-01T08:07",
@@ -4207,7 +4216,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte fuhrparkRepository.kfzKostenSpeichern : son unique formulaire, KfzKostenTab (src/modules/fuhrpark/components/FuhrparkBereich.jsx:1905-1984 : Kostenart et Fahrzeug en JosanWahl, Bezeichnung/Betrag/Datum en champs natifs, bouton « Speichern » ligne 1981), ne porte data-anker, data-testid ni id sur aucun de ces contrôles — y compris le bouton « ＋ Kfz-Kosten » (ligne 1948-1949) qui ouvre le formulaire."
    },
    "id": "2026-12-01|fuhrpark|kfz-kosten|AB-VT2608-versicherung#v3",
    "uhr": "2026-12-01T08:08",
@@ -4276,7 +4286,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte fuhrparkRepository.kfzKostenSpeichern : son unique formulaire, KfzKostenTab (src/modules/fuhrpark/components/FuhrparkBereich.jsx:1905-1984 : Kostenart et Fahrzeug en JosanWahl, Bezeichnung/Betrag/Datum en champs natifs, bouton « Speichern » ligne 1981), ne porte data-anker, data-testid ni id sur aucun de ces contrôles — y compris le bouton « ＋ Kfz-Kosten » (ligne 1948-1949) qui ouvre le formulaire."
    },
    "id": "2026-12-01|fuhrpark|kfz-kosten|F-VT2601-versicherung#v3",
    "uhr": "2026-12-01T08:09",
@@ -4345,7 +4356,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte fuhrparkRepository.kfzKostenSpeichern : son unique formulaire, KfzKostenTab (src/modules/fuhrpark/components/FuhrparkBereich.jsx:1905-1984 : Kostenart et Fahrzeug en JosanWahl, Bezeichnung/Betrag/Datum en champs natifs, bouton « Speichern » ligne 1981), ne porte data-anker, data-testid ni id sur aucun de ces contrôles — y compris le bouton « ＋ Kfz-Kosten » (ligne 1948-1949) qui ouvre le formulaire."
    },
    "id": "2026-12-01|fuhrpark|kfz-kosten|DA-VT2605-versicherung#v3",
    "uhr": "2026-12-01T08:10",
@@ -4505,7 +4517,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte fuhrparkRepository.kfzKostenSpeichern : son unique formulaire, KfzKostenTab (src/modules/fuhrpark/components/FuhrparkBereich.jsx:1905-1984 : Kostenart et Fahrzeug en JosanWahl, Bezeichnung/Betrag/Datum en champs natifs, bouton « Speichern » ligne 1981), ne porte data-anker, data-testid ni id sur aucun de ces contrôles — y compris le bouton « ＋ Kfz-Kosten » (ligne 1948-1949) qui ouvre le formulaire."
    },
    "id": "2026-12-01|fuhrpark|kfz-kosten|SB-VT2604-versicherung#v3",
    "uhr": "2026-12-01T08:11",
@@ -4574,7 +4587,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte fuhrparkRepository.kfzKostenSpeichern : son unique formulaire, KfzKostenTab (src/modules/fuhrpark/components/FuhrparkBereich.jsx:1905-1984 : Kostenart et Fahrzeug en JosanWahl, Bezeichnung/Betrag/Datum en champs natifs, bouton « Speichern » ligne 1981), ne porte data-anker, data-testid ni id sur aucun de ces contrôles — y compris le bouton « ＋ Kfz-Kosten » (ligne 1948-1949) qui ouvre le formulaire."
    },
    "id": "2026-12-01|fuhrpark|kfz-kosten|N-VT2606-versicherung#v3",
    "uhr": "2026-12-01T08:12",
@@ -4914,7 +4928,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte fuhrparkRepository.panneStatusSetzen : ses trois déclencheurs — « 💶 Kosten schätzen » (src/modules/fuhrpark/components/FuhrparkBereich.jsx:1716-1720), « ➡ Rechnung an die Leitung senden » (lignes 1725-1726) et « ✓ Erledigt » (ligne 1730) — ne portent aucun data-anker, data-testid ni id."
    },
    "text": "Panne B06 (Sprinter Nürnberg) : Ereignis, Kosten schätzen, Werkstatt, Rechnung à la Leitung",
    "rezept": {
@@ -5237,7 +5252,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte fuhrparkRepository.panneStatusSetzen : ses trois déclencheurs — « 💶 Kosten schätzen » (src/modules/fuhrpark/components/FuhrparkBereich.jsx:1716-1720), « ➡ Rechnung an die Leitung senden » (lignes 1725-1726) et « ✓ Erledigt » (ligne 1730) — ne portent aucun data-anker, data-testid ni id."
    },
    "text": "La Rechnung de la panne part à la Leitung",
    "rezept": {
@@ -5689,7 +5705,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte statistikRepository.zuordnungSetzen : son unique chemin est ZuordnungItem (src/modules/statistik/components/StatistikBereich.jsx:596-669 : boutons « Vorschlag annehmen », « Manuell zuordnen », « Ablehnen → pauschal », « Zurücksetzen », le JosanWahl Baustelle et le bouton « Zuordnen » lignes 643-665), relayé sans ancre supplémentaire par src/lib/befehle.metier.js:305-306. Aucun de ces boutons ni le sélecteur Baustelle ne porte data-anker, data-testid ni id."
    },
    "id": "2026-12-01|statistiker|kosten-zuordnen|B03-1#v3",
    "uhr": "2026-12-01T11:00",
@@ -5758,7 +5775,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte statistikRepository.zuordnungSetzen : son unique chemin est ZuordnungItem (src/modules/statistik/components/StatistikBereich.jsx:596-669 : boutons « Vorschlag annehmen », « Manuell zuordnen », « Ablehnen → pauschal », « Zurücksetzen », le JosanWahl Baustelle et le bouton « Zuordnen » lignes 643-665), relayé sans ancre supplémentaire par src/lib/befehle.metier.js:305-306. Aucun de ces boutons ni le sélecteur Baustelle ne porte data-anker, data-testid ni id."
    },
    "id": "2026-12-01|statistiker|kosten-zuordnen|B03-2#v3",
    "uhr": "2026-12-01T11:01",
@@ -5827,7 +5845,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte statistikRepository.zuordnungSetzen : son unique chemin est ZuordnungItem (src/modules/statistik/components/StatistikBereich.jsx:596-669 : boutons « Vorschlag annehmen », « Manuell zuordnen », « Ablehnen → pauschal », « Zurücksetzen », le JosanWahl Baustelle et le bouton « Zuordnen » lignes 643-665), relayé sans ancre supplémentaire par src/lib/befehle.metier.js:305-306. Aucun de ces boutons ni le sélecteur Baustelle ne porte data-anker, data-testid ni id."
    },
    "id": "2026-12-01|statistiker|kosten-zuordnen|B05-3#v3",
    "uhr": "2026-12-01T11:02",
@@ -5896,7 +5915,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte statistikRepository.zuordnungSetzen : son unique chemin est ZuordnungItem (src/modules/statistik/components/StatistikBereich.jsx:596-669 : boutons « Vorschlag annehmen », « Manuell zuordnen », « Ablehnen → pauschal », « Zurücksetzen », le JosanWahl Baustelle et le bouton « Zuordnen » lignes 643-665), relayé sans ancre supplémentaire par src/lib/befehle.metier.js:305-306. Aucun de ces boutons ni le sélecteur Baustelle ne porte data-anker, data-testid ni id."
    },
    "id": "2026-12-01|statistiker|kosten-zuordnen|B05-4#v3",
    "uhr": "2026-12-01T11:03",
@@ -5965,7 +5985,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte statistikRepository.zuordnungSetzen : son unique chemin est ZuordnungItem (src/modules/statistik/components/StatistikBereich.jsx:596-669 : boutons « Vorschlag annehmen », « Manuell zuordnen », « Ablehnen → pauschal », « Zurücksetzen », le JosanWahl Baustelle et le bouton « Zuordnen » lignes 643-665), relayé sans ancre supplémentaire par src/lib/befehle.metier.js:305-306. Aucun de ces boutons ni le sélecteur Baustelle ne porte data-anker, data-testid ni id."
    },
    "id": "2026-12-01|statistiker|kosten-zuordnen|B02-5#v3",
    "uhr": "2026-12-01T11:04",
@@ -6034,7 +6055,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte statistikRepository.zuordnungSetzen : son unique chemin est ZuordnungItem (src/modules/statistik/components/StatistikBereich.jsx:596-669 : boutons « Vorschlag annehmen », « Manuell zuordnen », « Ablehnen → pauschal », « Zurücksetzen », le JosanWahl Baustelle et le bouton « Zuordnen » lignes 643-665), relayé sans ancre supplémentaire par src/lib/befehle.metier.js:305-306. Aucun de ces boutons ni le sélecteur Baustelle ne porte data-anker, data-testid ni id."
    },
    "id": "2026-12-01|statistiker|kosten-zuordnen|B02-6#v3",
    "uhr": "2026-12-01T11:05",
@@ -6103,7 +6125,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte statistikRepository.zuordnungSetzen : son unique chemin est ZuordnungItem (src/modules/statistik/components/StatistikBereich.jsx:596-669 : boutons « Vorschlag annehmen », « Manuell zuordnen », « Ablehnen → pauschal », « Zurücksetzen », le JosanWahl Baustelle et le bouton « Zuordnen » lignes 643-665), relayé sans ancre supplémentaire par src/lib/befehle.metier.js:305-306. Aucun de ces boutons ni le sélecteur Baustelle ne porte data-anker, data-testid ni id."
    },
    "id": "2026-12-01|statistiker|kosten-zuordnen|B07-7#v3",
    "uhr": "2026-12-01T11:06",
@@ -6172,7 +6195,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte statistikRepository.zuordnungSetzen : son unique chemin est ZuordnungItem (src/modules/statistik/components/StatistikBereich.jsx:596-669 : boutons « Vorschlag annehmen », « Manuell zuordnen », « Ablehnen → pauschal », « Zurücksetzen », le JosanWahl Baustelle et le bouton « Zuordnen » lignes 643-665), relayé sans ancre supplémentaire par src/lib/befehle.metier.js:305-306. Aucun de ces boutons ni le sélecteur Baustelle ne porte data-anker, data-testid ni id."
    },
    "id": "2026-12-01|statistiker|kosten-zuordnen|B07-8#v3",
    "uhr": "2026-12-01T11:07",
@@ -6241,7 +6265,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte statistikRepository.zuordnungSetzen : son unique chemin est ZuordnungItem (src/modules/statistik/components/StatistikBereich.jsx:596-669 : boutons « Vorschlag annehmen », « Manuell zuordnen », « Ablehnen → pauschal », « Zurücksetzen », le JosanWahl Baustelle et le bouton « Zuordnen » lignes 643-665), relayé sans ancre supplémentaire par src/lib/befehle.metier.js:305-306. Aucun de ces boutons ni le sélecteur Baustelle ne porte data-anker, data-testid ni id."
    },
    "id": "2026-12-01|statistiker|kosten-zuordnen|B01-9#v3",
    "uhr": "2026-12-01T11:08",
@@ -6310,7 +6335,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte statistikRepository.zuordnungSetzen : son unique chemin est ZuordnungItem (src/modules/statistik/components/StatistikBereich.jsx:596-669 : boutons « Vorschlag annehmen », « Manuell zuordnen », « Ablehnen → pauschal », « Zurücksetzen », le JosanWahl Baustelle et le bouton « Zuordnen » lignes 643-665), relayé sans ancre supplémentaire par src/lib/befehle.metier.js:305-306. Aucun de ces boutons ni le sélecteur Baustelle ne porte data-anker, data-testid ni id."
    },
    "id": "2026-12-01|statistiker|kosten-zuordnen|B01-10#v3",
    "uhr": "2026-12-01T11:09",
@@ -6379,7 +6405,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte statistikRepository.zuordnungSetzen : son unique chemin est ZuordnungItem (src/modules/statistik/components/StatistikBereich.jsx:596-669 : boutons « Vorschlag annehmen », « Manuell zuordnen », « Ablehnen → pauschal », « Zurücksetzen », le JosanWahl Baustelle et le bouton « Zuordnen » lignes 643-665), relayé sans ancre supplémentaire par src/lib/befehle.metier.js:305-306. Aucun de ces boutons ni le sélecteur Baustelle ne porte data-anker, data-testid ni id."
    },
    "id": "2026-12-01|statistiker|kosten-zuordnen|B04-11#v3",
    "uhr": "2026-12-01T11:10",
@@ -6448,7 +6475,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte statistikRepository.zuordnungSetzen : son unique chemin est ZuordnungItem (src/modules/statistik/components/StatistikBereich.jsx:596-669 : boutons « Vorschlag annehmen », « Manuell zuordnen », « Ablehnen → pauschal », « Zurücksetzen », le JosanWahl Baustelle et le bouton « Zuordnen » lignes 643-665), relayé sans ancre supplémentaire par src/lib/befehle.metier.js:305-306. Aucun de ces boutons ni le sélecteur Baustelle ne porte data-anker, data-testid ni id."
    },
    "id": "2026-12-01|statistiker|kosten-zuordnen|B04-12#v3",
    "uhr": "2026-12-01T11:11",
