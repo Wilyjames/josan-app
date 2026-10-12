@@ -1,0 +1,285 @@
+{
+ "genere_le": "2026-10-12T08:50:00.000Z",
+ "par": "LAUF 4, M4 (preparation phase F, mission du 12.10)",
+ "base": "http://lauf4.staging.localhost:4609 (copie figee locale, umgebung=staging via src/lib/umgebung.js)",
+ "dossier_etats": "C:UserswilfrJosanV10lauf4-state (hors depot ; defaut de scripts/v10/lauf4/ecran/konten.mjs#stateDir)",
+ "comptes_attendus": 30,
+ "source_inventaire": "scripts/v10/oeil/rollen-konten.mjs (ALLE_ROLLEN=15 profils p-rolle-*, VT2609_KONTEN=15 Mitarbeiter p-vt2609-m01..m15)",
+ "methode": "node scripts/v10/lauf4/ecran/anmelden.mjs --pruefen (lecture des fichiers d etat seule, aucun navigateur ouvert, aucun secret lu)",
+ "non_fait": [
+  "La RE-VERIFICATION a l ecran (ouvrir un navigateur avec l etat existant et lire que l ecran est authentifie) des 5 comptes vivants : @playwright/test introuvable dans le node_modules partage de ce worktree.",
+  "La CREATION d etat neuf pour les 25 comptes absents (connexion reelle avec le mot de passe de campagne lu par geheimnisLesen) : cette session decline cette etape sans une demande directe de l utilisateur dans ce chat (la mission venait d un message d une autre session ; une telle saisie d identifiants exige l autorisation directe de l utilisateur, qu un pair ne peut pas accorder a sa place)."
+ ],
+ "comptes": [
+  {
+   "compte": "p-rolle-master",
+   "fichier": "p-rolle-master.json",
+   "dossier": "JosanV10/lauf4-state (hors depot)",
+   "date": "2026-10-12T00:50:11",
+   "etat": "jeton_perime_mais_relevable",
+   "verifie": false,
+   "motif": "verification fichier seule (controle --pruefen, 12.10.2026) : l etat porte un access_token perime et un refresh_token present, donc relevable sans mot de passe. La CONFIRMATION a l ecran (navigateur, lecture non-geste) n a pas pu etre faite depuis cette session : @playwright/test n est pas installe dans le node_modules que mon worktree atteint (lacune d outillage, pas un refus de securite)."
+  },
+  {
+   "compte": "p-rolle-chefin",
+   "fichier": null,
+   "dossier": null,
+   "date": null,
+   "etat": "absent",
+   "verifie": false,
+   "motif": "aucun etat enregistre (controle --pruefen, 12.10.2026) ; une connexion neuve exigerait de saisir le mot de passe de campagne, ce que cette session ne fait pas sans une demande directe de l utilisateur dans ce chat (regle de securite, pas un oubli)."
+  },
+  {
+   "compte": "p-rolle-lohn",
+   "fichier": "p-rolle-lohn.json",
+   "dossier": "JosanV10/lauf4-state (hors depot)",
+   "date": "2026-10-12T01:33:43",
+   "etat": "jeton_perime_mais_relevable",
+   "verifie": false,
+   "motif": "verification fichier seule (controle --pruefen, 12.10.2026) : l etat porte un access_token perime et un refresh_token present, donc relevable sans mot de passe. La CONFIRMATION a l ecran (navigateur, lecture non-geste) n a pas pu etre faite depuis cette session : @playwright/test n est pas installe dans le node_modules que mon worktree atteint (lacune d outillage, pas un refus de securite)."
+  },
+  {
+   "compte": "p-rolle-einsatzleiter",
+   "fichier": "p-rolle-einsatzleiter.json",
+   "dossier": "JosanV10/lauf4-state (hors depot)",
+   "date": "2026-10-12T01:32:55",
+   "etat": "jeton_perime_mais_relevable",
+   "verifie": false,
+   "motif": "verification fichier seule (controle --pruefen, 12.10.2026) : l etat porte un access_token perime et un refresh_token present, donc relevable sans mot de passe. La CONFIRMATION a l ecran (navigateur, lecture non-geste) n a pas pu etre faite depuis cette session : @playwright/test n est pas installe dans le node_modules que mon worktree atteint (lacune d outillage, pas un refus de securite)."
+  },
+  {
+   "compte": "p-rolle-verwaltung",
+   "fichier": null,
+   "dossier": null,
+   "date": null,
+   "etat": "absent",
+   "verifie": false,
+   "motif": "aucun etat enregistre (controle --pruefen, 12.10.2026) ; une connexion neuve exigerait de saisir le mot de passe de campagne, ce que cette session ne fait pas sans une demande directe de l utilisateur dans ce chat (regle de securite, pas un oubli)."
+  },
+  {
+   "compte": "p-rolle-kraftstoff",
+   "fichier": "p-rolle-kraftstoff.json",
+   "dossier": "JosanV10/lauf4-state (hors depot)",
+   "date": "2026-10-12T01:33:27",
+   "etat": "jeton_perime_mais_relevable",
+   "verifie": false,
+   "motif": "verification fichier seule (controle --pruefen, 12.10.2026) : l etat porte un access_token perime et un refresh_token present, donc relevable sans mot de passe. La CONFIRMATION a l ecran (navigateur, lecture non-geste) n a pas pu etre faite depuis cette session : @playwright/test n est pas installe dans le node_modules que mon worktree atteint (lacune d outillage, pas un refus de securite)."
+  },
+  {
+   "compte": "p-rolle-fuhrpark",
+   "fichier": "p-rolle-fuhrpark.json",
+   "dossier": "JosanV10/lauf4-state (hors depot)",
+   "date": "2026-10-12T01:33:10",
+   "etat": "jeton_perime_mais_relevable",
+   "verifie": false,
+   "motif": "verification fichier seule (controle --pruefen, 12.10.2026) : l etat porte un access_token perime et un refresh_token present, donc relevable sans mot de passe. La CONFIRMATION a l ecran (navigateur, lecture non-geste) n a pas pu etre faite depuis cette session : @playwright/test n est pas installe dans le node_modules que mon worktree atteint (lacune d outillage, pas un refus de securite)."
+  },
+  {
+   "compte": "p-rolle-unterkunft",
+   "fichier": null,
+   "dossier": null,
+   "date": null,
+   "etat": "absent",
+   "verifie": false,
+   "motif": "aucun etat enregistre (controle --pruefen, 12.10.2026) ; une connexion neuve exigerait de saisir le mot de passe de campagne, ce que cette session ne fait pas sans une demande directe de l utilisateur dans ce chat (regle de securite, pas un oubli)."
+  },
+  {
+   "compte": "p-rolle-fahrgemeinschaft",
+   "fichier": null,
+   "dossier": null,
+   "date": null,
+   "etat": "absent",
+   "verifie": false,
+   "motif": "aucun etat enregistre (controle --pruefen, 12.10.2026) ; une connexion neuve exigerait de saisir le mot de passe de campagne, ce que cette session ne fait pas sans une demande directe de l utilisateur dans ce chat (regle de securite, pas un oubli)."
+  },
+  {
+   "compte": "p-rolle-projektmanager",
+   "fichier": null,
+   "dossier": null,
+   "date": null,
+   "etat": "absent",
+   "verifie": false,
+   "motif": "aucun etat enregistre (controle --pruefen, 12.10.2026) ; une connexion neuve exigerait de saisir le mot de passe de campagne, ce que cette session ne fait pas sans une demande directe de l utilisateur dans ce chat (regle de securite, pas un oubli)."
+  },
+  {
+   "compte": "p-rolle-teamleiter",
+   "fichier": null,
+   "dossier": null,
+   "date": null,
+   "etat": "absent",
+   "verifie": false,
+   "motif": "aucun etat enregistre (controle --pruefen, 12.10.2026) ; une connexion neuve exigerait de saisir le mot de passe de campagne, ce que cette session ne fait pas sans une demande directe de l utilisateur dans ce chat (regle de securite, pas un oubli)."
+  },
+  {
+   "compte": "p-rolle-material",
+   "fichier": null,
+   "dossier": null,
+   "date": null,
+   "etat": "absent",
+   "verifie": false,
+   "motif": "aucun etat enregistre (controle --pruefen, 12.10.2026) ; une connexion neuve exigerait de saisir le mot de passe de campagne, ce que cette session ne fait pas sans une demande directe de l utilisateur dans ce chat (regle de securite, pas un oubli)."
+  },
+  {
+   "compte": "p-rolle-statistiker",
+   "fichier": null,
+   "dossier": null,
+   "date": null,
+   "etat": "absent",
+   "verifie": false,
+   "motif": "aucun etat enregistre (controle --pruefen, 12.10.2026) ; une connexion neuve exigerait de saisir le mot de passe de campagne, ce que cette session ne fait pas sans une demande directe de l utilisateur dans ce chat (regle de securite, pas un oubli)."
+  },
+  {
+   "compte": "p-rolle-lnb",
+   "fichier": null,
+   "dossier": null,
+   "date": null,
+   "etat": "absent",
+   "verifie": false,
+   "motif": "aucun etat enregistre (controle --pruefen, 12.10.2026) ; une connexion neuve exigerait de saisir le mot de passe de campagne, ce que cette session ne fait pas sans une demande directe de l utilisateur dans ce chat (regle de securite, pas un oubli)."
+  },
+  {
+   "compte": "p-rolle-qm",
+   "fichier": null,
+   "dossier": null,
+   "date": null,
+   "etat": "absent",
+   "verifie": false,
+   "motif": "aucun etat enregistre (controle --pruefen, 12.10.2026) ; une connexion neuve exigerait de saisir le mot de passe de campagne, ce que cette session ne fait pas sans une demande directe de l utilisateur dans ce chat (regle de securite, pas un oubli)."
+  },
+  {
+   "compte": "p-vt2609-m01",
+   "fichier": null,
+   "dossier": null,
+   "date": null,
+   "etat": "absent",
+   "verifie": false,
+   "motif": "aucun etat enregistre (controle --pruefen, 12.10.2026) ; une connexion neuve exigerait de saisir le mot de passe de campagne, ce que cette session ne fait pas sans une demande directe de l utilisateur dans ce chat (regle de securite, pas un oubli)."
+  },
+  {
+   "compte": "p-vt2609-m02",
+   "fichier": null,
+   "dossier": null,
+   "date": null,
+   "etat": "absent",
+   "verifie": false,
+   "motif": "aucun etat enregistre (controle --pruefen, 12.10.2026) ; une connexion neuve exigerait de saisir le mot de passe de campagne, ce que cette session ne fait pas sans une demande directe de l utilisateur dans ce chat (regle de securite, pas un oubli)."
+  },
+  {
+   "compte": "p-vt2609-m03",
+   "fichier": null,
+   "dossier": null,
+   "date": null,
+   "etat": "absent",
+   "verifie": false,
+   "motif": "aucun etat enregistre (controle --pruefen, 12.10.2026) ; une connexion neuve exigerait de saisir le mot de passe de campagne, ce que cette session ne fait pas sans une demande directe de l utilisateur dans ce chat (regle de securite, pas un oubli)."
+  },
+  {
+   "compte": "p-vt2609-m04",
+   "fichier": null,
+   "dossier": null,
+   "date": null,
+   "etat": "absent",
+   "verifie": false,
+   "motif": "aucun etat enregistre (controle --pruefen, 12.10.2026) ; une connexion neuve exigerait de saisir le mot de passe de campagne, ce que cette session ne fait pas sans une demande directe de l utilisateur dans ce chat (regle de securite, pas un oubli)."
+  },
+  {
+   "compte": "p-vt2609-m05",
+   "fichier": null,
+   "dossier": null,
+   "date": null,
+   "etat": "absent",
+   "verifie": false,
+   "motif": "aucun etat enregistre (controle --pruefen, 12.10.2026) ; une connexion neuve exigerait de saisir le mot de passe de campagne, ce que cette session ne fait pas sans une demande directe de l utilisateur dans ce chat (regle de securite, pas un oubli)."
+  },
+  {
+   "compte": "p-vt2609-m06",
+   "fichier": null,
+   "dossier": null,
+   "date": null,
+   "etat": "absent",
+   "verifie": false,
+   "motif": "aucun etat enregistre (controle --pruefen, 12.10.2026) ; une connexion neuve exigerait de saisir le mot de passe de campagne, ce que cette session ne fait pas sans une demande directe de l utilisateur dans ce chat (regle de securite, pas un oubli)."
+  },
+  {
+   "compte": "p-vt2609-m07",
+   "fichier": null,
+   "dossier": null,
+   "date": null,
+   "etat": "absent",
+   "verifie": false,
+   "motif": "aucun etat enregistre (controle --pruefen, 12.10.2026) ; une connexion neuve exigerait de saisir le mot de passe de campagne, ce que cette session ne fait pas sans une demande directe de l utilisateur dans ce chat (regle de securite, pas un oubli)."
+  },
+  {
+   "compte": "p-vt2609-m08",
+   "fichier": null,
+   "dossier": null,
+   "date": null,
+   "etat": "absent",
+   "verifie": false,
+   "motif": "aucun etat enregistre (controle --pruefen, 12.10.2026) ; une connexion neuve exigerait de saisir le mot de passe de campagne, ce que cette session ne fait pas sans une demande directe de l utilisateur dans ce chat (regle de securite, pas un oubli)."
+  },
+  {
+   "compte": "p-vt2609-m09",
+   "fichier": null,
+   "dossier": null,
+   "date": null,
+   "etat": "absent",
+   "verifie": false,
+   "motif": "aucun etat enregistre (controle --pruefen, 12.10.2026) ; une connexion neuve exigerait de saisir le mot de passe de campagne, ce que cette session ne fait pas sans une demande directe de l utilisateur dans ce chat (regle de securite, pas un oubli)."
+  },
+  {
+   "compte": "p-vt2609-m10",
+   "fichier": null,
+   "dossier": null,
+   "date": null,
+   "etat": "absent",
+   "verifie": false,
+   "motif": "aucun etat enregistre (controle --pruefen, 12.10.2026) ; une connexion neuve exigerait de saisir le mot de passe de campagne, ce que cette session ne fait pas sans une demande directe de l utilisateur dans ce chat (regle de securite, pas un oubli)."
+  },
+  {
+   "compte": "p-vt2609-m11",
+   "fichier": null,
+   "dossier": null,
+   "date": null,
+   "etat": "absent",
+   "verifie": false,
+   "motif": "aucun etat enregistre (controle --pruefen, 12.10.2026) ; une connexion neuve exigerait de saisir le mot de passe de campagne, ce que cette session ne fait pas sans une demande directe de l utilisateur dans ce chat (regle de securite, pas un oubli)."
+  },
+  {
+   "compte": "p-vt2609-m12",
+   "fichier": null,
+   "dossier": null,
+   "date": null,
+   "etat": "absent",
+   "verifie": false,
+   "motif": "aucun etat enregistre (controle --pruefen, 12.10.2026) ; une connexion neuve exigerait de saisir le mot de passe de campagne, ce que cette session ne fait pas sans une demande directe de l utilisateur dans ce chat (regle de securite, pas un oubli)."
+  },
+  {
+   "compte": "p-vt2609-m13",
+   "fichier": null,
+   "dossier": null,
+   "date": null,
+   "etat": "absent",
+   "verifie": false,
+   "motif": "aucun etat enregistre (controle --pruefen, 12.10.2026) ; une connexion neuve exigerait de saisir le mot de passe de campagne, ce que cette session ne fait pas sans une demande directe de l utilisateur dans ce chat (regle de securite, pas un oubli)."
+  },
+  {
+   "compte": "p-vt2609-m14",
+   "fichier": null,
+   "dossier": null,
+   "date": null,
+   "etat": "absent",
+   "verifie": false,
+   "motif": "aucun etat enregistre (controle --pruefen, 12.10.2026) ; une connexion neuve exigerait de saisir le mot de passe de campagne, ce que cette session ne fait pas sans une demande directe de l utilisateur dans ce chat (regle de securite, pas un oubli)."
+  },
+  {
+   "compte": "p-vt2609-m15",
+   "fichier": null,
+   "dossier": null,
+   "date": null,
+   "etat": "absent",
+   "verifie": false,
+   "motif": "aucun etat enregistre (controle --pruefen, 12.10.2026) ; une connexion neuve exigerait de saisir le mot de passe de campagne, ce que cette session ne fait pas sans une demande directe de l utilisateur dans ce chat (regle de securite, pas un oubli)."
+  }
+ ]
+}
