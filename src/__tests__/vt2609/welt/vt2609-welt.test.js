@@ -555,9 +555,11 @@ describe("LAUF 4 · les sept jours d'hiver de K8 et le verrou du mois", () => {
     const f = await verriegelungFamilieMessen(W);
     expect(f).toEqual(ORAKEL.verriegelungFamilie);
     // Les deux faits que la phase F doit savoir, et que Wilfrid tranchera sur la famille entière.
-    expect(f.klassen.ohneVerriegelung.pforten, "confirmer une Schicht et réécrire une semaine du mois clos passent")
+    expect(f.klassen.ohneVerriegelung.pforten, "confirmer une Schicht et réécrire une semaine du mois clos passent, écriture prouvée")
       .toEqual(["bestaetigung", "planung"]);
-    expect(f.pforten.durchfuehrungMitGrund.ergebnis, "la Durchführung a une porte de service, motivée").toBe("accepté");
+    expect(f.summe.nichtBeweisbar, "aucune ligne « accepté sans rien écrire »").toBe(0);
+    expect(f.summe.beidseitigAbgelehnt, "aucun refus qui vaudrait aussi dans le mois ouvert").toBe(0);
+    expect(f.pforten.durchfuehrungMitGrund.imGeschlossenen.ergebnis, "la Durchführung a une porte de service, motivée").toBe("accepté");
     W = await mondeMitLohn(DATENSATZ.periode.bis);
   }, 300000);
 

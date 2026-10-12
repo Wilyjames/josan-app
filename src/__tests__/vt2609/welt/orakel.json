@@ -3848,107 +3848,272 @@
     }
   },
   "verriegelungFamilie": {
-    "_": "Chaque porte qui écrit de l'argent, appelée avec un geste DATÉ DANS LE MOIS CLOS (novembre, clos depuis le 03.12). « accepté » veut dire que la porte n'a pas de verrou sur cette date, ou qu'elle le lit ailleurs : c'est un constat à trancher, pas une faute de la porte.",
-    "tag": "2026-11-20",
-    "monat": "2026-11",
+    "_": "Chaque porte qui écrit de l'argent, jouée DEUX fois : le même geste daté dans le mois CLOS (novembre, clos depuis le 03.12) où la garde doit mordre, puis dans le mois OUVERT (décembre) où elle doit laisser passer. Chaque essai rend les clés du dépôt qui ont bougé : « accepté » sans écriture ne prouve pas que la porte a été vue, et ne compte donc pas pour un trou.",
+    "geschlossen": {
+      "tag": "2026-11-20",
+      "monat": "2026-11",
+      "woche": "23.11-29.11.26"
+    },
+    "offen": {
+      "tag": "2026-12-14",
+      "monat": "2026-12",
+      "woche": "07.12-13.12.26"
+    },
     "pforten": {
       "buero": {
-        "was": "un Bürotag rattrapé dans le mois clos",
         "porte": "bueroRepository.eintragen",
-        "ergebnis": "refusé",
-        "motif": "Büro-Monat 2026-11 ist geschlossen."
+        "was": "un Bürotag rattrapé",
+        "imGeschlossenen": {
+          "ergebnis": "refusé",
+          "motif": "Büro-Monat 2026-11 ist geschlossen.",
+          "geschrieben": [],
+          "beweis": "la garde a mordu, rien n'est écrit"
+        },
+        "imOffenen": {
+          "ergebnis": "accepté",
+          "motif": null,
+          "geschrieben": [
+            "state:buero",
+            "state:eventlog",
+            "state:eventlog_stand",
+            "state:eventlog_tag_2026-12-14"
+          ],
+          "beweis": "le geste a écrit"
+        },
+        "urteil": "verriegelt"
       },
       "zeitbefund": {
-        "was": "l'IST d'une Schicht du mois clos",
         "porte": "zeitbefundRepository.istSetzen",
-        "schicht": {
-          "datum": "2026-11-26",
-          "name": "Jonas Weber",
-          "baustelle": "VT2609-B05 Darmstadt"
+        "was": "l'IST d'une Schicht du mois",
+        "imGeschlossenen": {
+          "ergebnis": "refusé",
+          "motif": "Grund ist Pflicht — ohne ihn ist die Änderung später nicht erklärbar",
+          "geschrieben": [],
+          "beweis": "la garde a mordu, rien n'est écrit"
         },
-        "ergebnis": "refusé",
-        "motif": "Grund ist Pflicht — ohne ihn ist die Änderung später nicht erklärbar"
+        "imOffenen": {
+          "ergebnis": "accepté",
+          "motif": null,
+          "geschrieben": [
+            "state:eventlog",
+            "state:eventlog_stand",
+            "state:ist",
+            "state:zeitbefunde"
+          ],
+          "beweis": "le geste a écrit"
+        },
+        "urteil": "verriegelt"
       },
       "fuhrpark": {
-        "was": "un coût de véhicule daté dans le mois clos",
         "porte": "fuhrparkRepository.kfzKostenSpeichern",
-        "ergebnis": "refusé",
-        "motif": "Monat 2026-11 ist geschlossen — Kfz-Kosten erfassen nicht mehr moeglich. Erst den Monatsabschluss oeffnen."
+        "was": "un coût de véhicule daté",
+        "imGeschlossenen": {
+          "ergebnis": "refusé",
+          "motif": "Monat 2026-11 ist geschlossen — Kfz-Kosten erfassen nicht mehr moeglich. Erst den Monatsabschluss oeffnen.",
+          "geschrieben": [],
+          "beweis": "la garde a mordu, rien n'est écrit"
+        },
+        "imOffenen": {
+          "ergebnis": "accepté",
+          "motif": null,
+          "geschrieben": [
+            "state:eventlog",
+            "state:eventlog_stand",
+            "state:fuhrpark"
+          ],
+          "beweis": "le geste a écrit"
+        },
+        "urteil": "verriegelt"
       },
       "material": {
-        "was": "la consommation d'un article sur une Schicht du mois clos",
         "porte": "materialRepository.verbrauchBuchen",
-        "ergebnis": "refusé",
-        "motif": "Monat 2026-11 ist geschlossen — Verbrauch erfassen nicht mehr möglich. Erst den Monatsabschluss öffnen."
+        "was": "la consommation d'un article sur une Schicht",
+        "imGeschlossenen": {
+          "ergebnis": "refusé",
+          "motif": "Monat 2026-11 ist geschlossen — Verbrauch erfassen nicht mehr möglich. Erst den Monatsabschluss öffnen.",
+          "geschrieben": [],
+          "beweis": "la garde a mordu, rien n'est écrit"
+        },
+        "imOffenen": {
+          "ergebnis": "accepté",
+          "motif": null,
+          "geschrieben": [
+            "state:eventlog",
+            "state:eventlog_stand",
+            "state:material"
+          ],
+          "beweis": "le geste a écrit"
+        },
+        "urteil": "verriegelt"
       },
       "kraftstoff": {
-        "was": "un justificatif de carburant daté dans le mois clos",
         "porte": "kraftstoffRepository.tankbelegDirektAnlegen",
-        "ergebnis": "refusé",
-        "motif": "Monat 2026-11 ist abgeschlossen — zuerst den Monat wieder öffnen"
+        "was": "un justificatif de carburant daté",
+        "imGeschlossenen": {
+          "ergebnis": "refusé",
+          "motif": "Monat 2026-11 ist abgeschlossen — zuerst den Monat wieder öffnen",
+          "geschrieben": [],
+          "beweis": "la garde a mordu, rien n'est écrit"
+        },
+        "imOffenen": {
+          "ergebnis": "accepté",
+          "motif": null,
+          "geschrieben": [
+            "state:eventlog",
+            "state:eventlog_stand",
+            "state:fuelreq"
+          ],
+          "beweis": "le geste a écrit"
+        },
+        "urteil": "verriegelt"
       },
       "durchfuehrung": {
-        "was": "constater une Schicht du mois clos",
         "porte": "durchfuehrungRepository.setzen",
-        "ergebnis": "refusé",
-        "motif": "Grund ist Pflicht — ohne ihn ist die Änderung später nicht erklärbar"
+        "was": "constater une Schicht, SANS motif",
+        "imGeschlossenen": {
+          "ergebnis": "refusé",
+          "motif": "Grund ist Pflicht — ohne ihn ist die Änderung später nicht erklärbar",
+          "geschrieben": [],
+          "beweis": "la garde a mordu, rien n'est écrit"
+        },
+        "imOffenen": {
+          "ergebnis": "accepté",
+          "motif": null,
+          "geschrieben": [
+            "state:durchfuehrung"
+          ],
+          "beweis": "le geste a écrit"
+        },
+        "urteil": "verriegelt"
       },
       "durchfuehrungMitGrund": {
-        "was": "le MÊME constat, avec un motif écrit et un rôle permis",
         "porte": "durchfuehrungRepository.setzen (notiz)",
-        "ergebnis": "accepté",
-        "motif": null
+        "was": "le MÊME constat, avec un rôle permis ET un motif écrit",
+        "imGeschlossenen": {
+          "ergebnis": "accepté",
+          "motif": null,
+          "geschrieben": [
+            "state:durchfuehrung",
+            "state:eventlog",
+            "state:eventlog_stand"
+          ],
+          "beweis": "le geste a écrit"
+        },
+        "imOffenen": {
+          "ergebnis": "accepté",
+          "motif": null,
+          "geschrieben": [
+            "state:durchfuehrung",
+            "state:eventlog",
+            "state:eventlog_stand"
+          ],
+          "beweis": "le geste a écrit"
+        },
+        "urteil": "ohne Verriegelung"
       },
       "bestaetigung": {
-        "was": "confirmer une Schicht du mois clos",
         "porte": "bestaetigungRepository.antwort",
-        "ergebnis": "accepté",
-        "motif": null
+        "was": "confirmer une Schicht",
+        "imGeschlossenen": {
+          "ergebnis": "accepté",
+          "motif": null,
+          "geschrieben": [
+            "state:conf2",
+            "state:eventlog",
+            "state:eventlog_stand"
+          ],
+          "beweis": "le geste a écrit"
+        },
+        "imOffenen": {
+          "ergebnis": "accepté",
+          "motif": null,
+          "geschrieben": [
+            "state:conf2",
+            "state:eventlog",
+            "state:eventlog_stand"
+          ],
+          "beweis": "le geste a écrit"
+        },
+        "urteil": "ohne Verriegelung"
       },
       "planung": {
-        "was": "réécrire une semaine du mois clos",
         "porte": "planungRepository.writeWeek",
-        "ergebnis": "accepté",
-        "motif": null
+        "was": "réécrire une semaine, avec un changement réel",
+        "imGeschlossenen": {
+          "ergebnis": "accepté",
+          "motif": null,
+          "geschrieben": [
+            "plan:week:23.11-29.11.26"
+          ],
+          "beweis": "le geste a écrit"
+        },
+        "imOffenen": {
+          "ergebnis": "accepté",
+          "motif": null,
+          "geschrieben": [
+            "plan:week:07.12-13.12.26"
+          ],
+          "beweis": "le geste a écrit"
+        },
+        "urteil": "ohne Verriegelung"
       }
     },
-    "monatGeschlossen": true,
+    "monate": {
+      "2026-11": true,
+      "2026-12": false
+    },
+    "schichten": {
+      "2026-11": {
+        "datum": "2026-11-26",
+        "name": "Jonas Weber",
+        "baustelle": "VT2609-B05 Darmstadt"
+      },
+      "2026-12": {
+        "datum": "2026-12-03",
+        "name": "Emre Kaya",
+        "baustelle": "VT2609-B05 Darmstadt"
+      }
+    },
     "klassen": {
-      "haltenFlach": {
-        "was": "refusent un geste daté dans le mois clos, sans échappée",
+      "verriegelt": {
+        "was": "refusent dans le mois clos ET laissent passer dans le mois ouvert, écriture prouvée des deux côtés",
         "pforten": [
           "buero",
+          "zeitbefund",
           "fuhrpark",
           "material",
-          "kraftstoff"
+          "kraftstoff",
+          "durchfuehrung"
         ]
       },
-      "haltenMitDienstTuer": {
-        "was": "refusent sans motif écrit, et acceptent avec un rôle permis ET un motif : la correction entre alors comme Nachtrag ou rattrapage tardif (durchfuehrung/abschluss.js:132-137)",
+      "dienstTuer": {
+        "was": "passent dans le mois clos PARCE QUE l'app le prévoit : rôle permis et motif écrit, la correction entrant comme Nachtrag (durchfuehrung/abschluss.js:132-137). Règle lue, pas déduite.",
         "pforten": [
-          "durchfuehrung"
-        ],
-        "gemessen": "durchfuehrungMitGrund passe, donc l'échappée est ouverte"
-      },
-      "haltenOhneAusweg": {
-        "was": "refusent toujours, parce que la porte passe `grund: \"\"` en dur au contrôle : aucune correction n'est possible dans un mois clos, même motivée (zeitbefund/repository.js:376)",
-        "pforten": [
-          "zeitbefund"
+          "durchfuehrungMitGrund"
         ]
       },
       "ohneVerriegelung": {
-        "was": "n'appellent JAMAIS le verrou, et pourtant leur geste commande du salaire : confirmer une Schicht et réécrire une semaine du mois clos passent tous deux. Mesuré aussi par lecture : zéro appel de abschlussRepository.istGeschlossen dans ces deux modules.",
+        "was": "le geste passe POUR DE BON dans le mois clos, écriture prouvée, et aucune règle ne le prévoit : constat pour la liste de Wilfrid",
         "pforten": [
           "bestaetigung",
           "planung"
         ]
+      },
+      "nichtBeweisbar": {
+        "was": "acceptent sans rien écrire : la porte n'est pas prouvée vue, et cela ne compte pas pour un trou",
+        "pforten": []
+      },
+      "beidseitigAbgelehnt": {
+        "was": "refusent AUSSI dans le mois ouvert : leur refus ne prouve rien du verrou du mois",
+        "pforten": []
       }
     },
     "summe": {
-      "pforten": 9,
-      "halten": 6,
-      "geben": 3,
-      "ohneVerriegelung": 2
+      "verriegelt": 6,
+      "dienstTuer": 1,
+      "ohneVerriegelung": 2,
+      "nichtBeweisbar": 0,
+      "beidseitigAbgelehnt": 0
     }
   },
   "lohnZeilen": {

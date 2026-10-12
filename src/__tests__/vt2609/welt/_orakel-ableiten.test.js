@@ -552,22 +552,28 @@ describe.skipIf(MODUS !== "orakel")("dérivation · orakel.json", () => {
     const WF = await mondeMitLohn(DATENSATZ.periode.bis);
     o.verriegelungFamilie = await verriegelungFamilieMessen(WF);
     const fam = o.verriegelungFamilie;
-    expect(fam.monatGeschlossen, "novembre est bien clos quand la famille est mesurée").toBe(true);
-    expect(fam.pforten.zeitbefund.schicht, "la Schicht de la sonde est prise dans le monde, jamais fabriquée").toBeTruthy();
-    for (const p of fam.klassen.haltenFlach.pforten) {
-      expect(fam.pforten[p].ergebnis, `${p} tient`).toBe("refusé");
-      expect(fam.pforten[p].motif, `${p} nomme le mois dans son refus`).toMatch(/2026-11/);
+    expect(fam.monate, "novembre clos depuis le 03.12, décembre ouvert : la contre épreuve exige les deux")
+      .toEqual({ "2026-11": true, "2026-12": false });
+    for (const m of ["2026-11", "2026-12"])
+      expect(fam.schichten[m], `${m} : la Schicht de la sonde est prise dans le monde, jamais fabriquée`).toBeTruthy();
+    // Chaque ligne doit être CONCLUANTE : ni « accepté sans rien écrire », ni « refusé des deux côtés ».
+    expect(fam.summe.nichtBeweisbar, "aucune porte acceptée sans écriture prouvée").toBe(0);
+    expect(fam.summe.beidseitigAbgelehnt, "aucun refus qui vaudrait aussi dans le mois ouvert").toBe(0);
+    for (const p of fam.klassen.verriegelt.pforten) {
+      expect(fam.pforten[p].imGeschlossenen.ergebnis, `${p} : refuse dans le mois clos`).toBe("refusé");
+      expect(fam.pforten[p].imGeschlossenen.geschrieben, `${p} : et n'écrit rien en refusant`).toEqual([]);
+      expect(fam.pforten[p].imOffenen.ergebnis, `${p} : laisse passer dans le mois ouvert`).toBe("accepté");
+      expect(fam.pforten[p].imOffenen.geschrieben.length, `${p} : et le geste du mois ouvert ÉCRIT`).toBeGreaterThan(0);
     }
-    expect(fam.pforten.zeitbefund.ergebnis, "le Zeitbefund refuse, et sans échappée").toBe("refusé");
-    expect(fam.pforten.durchfuehrung.ergebnis, "la Durchführung refuse sans motif écrit").toBe("refusé");
-    expect(fam.pforten.durchfuehrungMitGrund.ergebnis,
-      "et accepte avec un rôle permis ET un motif : c'est une porte de service, pas un trou").toBe("accepté");
     for (const p of fam.klassen.ohneVerriegelung.pforten) {
-      expect(fam.pforten[p].ergebnis, `${p} n'a aucun verrou du mois`).toBe("accepté");
-      expect(fam.pforten[p].motif, `${p} ne refuse donc rien`).toBe(null);
+      expect(fam.pforten[p].imGeschlossenen.ergebnis, `${p} : le geste du mois clos passe`).toBe("accepté");
+      expect(fam.pforten[p].imGeschlossenen.geschrieben.length, `${p} : et il écrit pour de bon`).toBeGreaterThan(0);
     }
-    expect(fam.summe, "quatre portes tiennent à plat, deux tiennent avec leur règle de correction, deux n'ont pas de verrou")
-      .toEqual({ pforten: 9, halten: 6, geben: 3, ohneVerriegelung: 2 });
+    expect(fam.klassen.verriegelt.pforten, "six portes tiennent, prouvées des deux côtés")
+      .toEqual(["buero", "zeitbefund", "fuhrpark", "material", "kraftstoff", "durchfuehrung"]);
+    expect(fam.klassen.dienstTuer.pforten, "une porte de service, déclarée par l'app").toEqual(["durchfuehrungMitGrund"]);
+    expect(fam.klassen.ohneVerriegelung.pforten, "deux constats : confirmer une Schicht et réécrire une semaine du mois clos")
+      .toEqual(["bestaetigung", "planung"]);
 
     // 13.10.2026 · LAUF 4 — LES LIGNES DE LA PAIE, contre la taille de Stammdaten. L'oracle
     // demandait les quinze qu'il connaît et ne disait donc rien du nombre de lignes que le moteur

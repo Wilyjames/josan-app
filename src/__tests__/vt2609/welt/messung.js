@@ -5,7 +5,7 @@
 //  ce que le cahier complet ajoute : les Kfz-Kosten du ledger (hooks.js) et
 //  les répartitions d'Unterkunft par Baustelle.
 // ============================================================
-import { sGet } from "../../../lib/storage.js";
+import { sGet, MEM } from "../../../lib/storage.js";
 import { allEinsaetze } from "../../../lib/woche.js";
 import { dayDate, weekTagFor } from "../../../lib/dates.js";
 import { normFin, buildGeld } from "../../../lib/geld.js";
@@ -498,117 +498,155 @@ function wochenBeginn(woche) {
  *
  *  Le monde ÉCRIT : l'appelant lui donne un monde jetable et le rebâtit après. */
 export async function verriegelungFamilieMessen(W) {
-  const TAG = "2026-11-20"; // un jeudi de novembre, dans le mois clos, hors de tout jour férié
-  const MONAT = "2026-11";
+  // Les semaines sont celles QUE LE MONDE PORTE (`planungRepository.listWeeks` en rend quatre) :
+  // une semaine inventée ferait refuser la sonde avant la porte, et ce refus ne prouverait rien.
+  const ZU = { tag: "2026-11-20", monat: "2026-11", woche: "23.11-29.11.26" };   // mois CLOS
+  const OFFEN = { tag: "2026-12-14", monat: "2026-12", woche: "07.12-13.12.26" }; // mois OUVERT
   const { kraftstoffRepository: kr } = await import("../../../modules/kraftstoff/repository.js");
   const { materialRepository } = await import("../../../modules/material/repository.js");
   const { zeitbefundRepository } = await import("../../../modules/zeitbefund/repository.js");
   const { fuhrparkRepository } = await import("../../../modules/fuhrpark/repository.js");
   const { durchfuehrungRepository } = await import("../../../modules/durchfuehrung/repository.js");
   const { bestaetigungRepository } = await import("../../../modules/bestaetigung/repository.js");
-  const essai = async (fn) => { try { await fn(); return { ergebnis: "accepté", motif: null }; }
-    catch (e) { return { ergebnis: "refusé", motif: String((e && e.message) || e) }; } };
-  const out = { _: "Chaque porte qui écrit de l'argent, appelée avec un geste DATÉ DANS LE MOIS CLOS (novembre, clos depuis le 03.12). « accepté » veut dire que la porte n'a pas de verrou sur cette date, ou qu'elle le lit ailleurs : c'est un constat à trancher, pas une faute de la porte.",
-    tag: TAG, monat: MONAT, pforten: {} };
-  out.monatGeschlossen = await abschlussRepository.istGeschlossen(MONAT);
+
+  // ---- LA PREUVE DU GESTE, PAS DU NOM ----------------------------------------------------------
+  // 13.10.2026 · LAUF 4, sur la remarque de la coordination : « une garde se surveille par son
+  // GESTE, pas par son nom ». Un relevé qui lit « accepté » ne prouve RIEN : une porte peut
+  // accepter et n'avoir rien écrit (geste rejoué à l'identique, façade, alias), et compter cela
+  // pour un trou dans le verrou serait un faux constat. On photographie donc le DÉPÔT lui-même
+  // avant et après chaque geste, et on rend la liste des clés qui ont bougé. Trois réponses
+  // deviennent distinctes : refusé et rien d'écrit (la garde a mordu), accepté et des clés
+  // changées (le geste est passé pour de bon), accepté et RIEN de changé (on ne peut pas prouver
+  // que la porte a été vue : ce n'est pas un trou, c'est une mesure sans valeur, et elle se dit).
+  const photo = () => Object.fromEntries(Object.entries(MEM).map(([k, v]) => [k, JSON.stringify(v)]));
+  const bewegt = (vor, nach) => [...new Set([...Object.keys(vor), ...Object.keys(nach)])]
+    .filter((k) => vor[k] !== nach[k]).sort();
+  const essai = async (meta, fn) => {
+    const vor = photo();
+    let r;
+    try { await fn(); r = { ergebnis: "accepté", motif: null }; }
+    catch (e) { r = { ergebnis: "refusé", motif: String((e && e.message) || e) }; }
+    const schluessel = bewegt(vor, photo());
+    return { ...meta, ...r, geschrieben: schluessel,
+      beweis: r.ergebnis === "accepté"
+        ? (schluessel.length ? "le geste a écrit" : "ACCEPTÉ SANS ÉCRIRE : la porte n'a pas été prouvée vue")
+        : (schluessel.length ? "REFUSÉ MAIS A ÉCRIT : à instruire" : "la garde a mordu, rien n'est écrit") };
+  };
+
   const ma = DATENSATZ.mitarbeiter[0];
   const maName = (W.sd.mitarbeiter.find((x) => x.id === ma.id) || {}).name;
   const bst = baustelleName(DATENSATZ.baustellen[0].key);
-
-  // ① Le Büro : le témoin qui TIENT (déjà mesuré le 12.10, repris ici pour que le tableau soit entier).
-  out.pforten.buero = { was: "un Bürotag rattrapé dans le mois clos", porte: "bueroRepository.eintragen",
-    ...(await essai(() => alsAkteur(AKTEURE.lohn, () => bueroRepository.eintragen({
-      maId: ma.id, datum: TAG, von: "08:00", bis: "12:00", notiz: "Bürotag nachgetragen",
-      akteur: AKTEURE.lohn.name })))) };
-
-  // ② Le Zeitbefund : l'IST d'une VRAIE Schicht du mois clos, l'heure qui fait le salaire. La
-  //    Schicht est prise dans le monde, jamais fabriquée : sans elle la porte refuse AVANT le
-  //    verrou (« Ist-Zeiten gehören zu einer Schicht ») et le refus ne prouverait rien.
-  const eNov = (W.einsaetze || []).find((e) => String(isoLokal(e.date) || "").slice(0, 7) === MONAT);
-  out.pforten.zeitbefund = { was: "l'IST d'une Schicht du mois clos", porte: "zeitbefundRepository.istSetzen",
-    schicht: eNov ? { datum: isoLokal(eNov.date), name: eNov.name, baustelle: eNov.baustelle } : null,
-    ...(await essai(() => alsAkteur(AKTEURE.einsatzleiter, () => zeitbefundRepository.istSetzen({
-      // `tag` est une DATE ISO, pas un jeton de semaine : c'est ce que l'écran passe
-      // (`Zeiterfassung.jsx:310` avec `z.tag`, construit par `adapter.js` sur les jours de la
-      // semaine) et c'est cette date que le verrou lit. La première sonde passait le jeton
-      // « 23.11-29.11.26 », que `abschlussKontext` tronquait à dix caractères : le mois devenait
-      // illisible, le verrou se taisait, et la porte paraissait céder. Elle ne cédait pas.
-      sid: eNov.id, tag: isoLokal(eNov.date), person: { name: eNov.name },
-      ort: { weekTag: eNov.weekTag, bi: eNov.block, d: eNov.tag, pi: eNov.pi },
-      von: "06:00", bis: "16:00", akteur: AKTEURE.einsatzleiter.name, rolle: "einsatzleiter" })))) };
-
-  // ③ Le Fuhrpark : un coût de véhicule daté dans le mois clos.
+  const einsatzIm = (monat) => (W.einsaetze || [])
+    .find((e) => String(isoLokal(e.date) || "").slice(0, 7) === monat);
   const fz = (await fuhrparkRepository.liste())[0];
-  out.pforten.fuhrpark = { was: "un coût de véhicule daté dans le mois clos", porte: "fuhrparkRepository.kfzKostenSpeichern",
-    ...(await essai(() => alsAkteur(AKTEURE.fuhrpark, () => fuhrparkRepository.kfzKostenSpeichern({
-      art: "sonstiges", fahrzeugId: fz.id, bezeichnung: "VT2609 Sonde Verriegelung",
-      betrag: 100, datum: TAG, rolle: "fuhrpark" })))) };
+  const artikel = ((await materialRepository.uebersicht()).inventar || [])[0];
 
-  // ④ Le Material : la consommation d'un article sur une Schicht du mois clos.
-  const art = ((await materialRepository.uebersicht()).inventar || [])[0];
-  out.pforten.material = { was: "la consommation d'un article sur une Schicht du mois clos", porte: "materialRepository.verbrauchBuchen",
-    ...(await essai(() => alsAkteur(AKTEURE.material, () => materialRepository.verbrauchBuchen({
-      artikelId: art && art.id, name: art && art.name, menge: 1,
-      schicht: { tag: TAG, baustelle: bst, person: maName }, akteur: AKTEURE.material.name,
-      rolle: "material" })))) };
+  // ---- LES NEUF PORTES, CHACUNE JOUÉE DEUX FOIS -----------------------------------------------
+  // Chaque porte est décrite UNE fois et jouée deux fois : le même geste daté dans le mois CLOS,
+  // où la garde doit mordre, puis dans le mois OUVERT, où elle doit laisser passer. C'est le second
+  // essai qui donne sa valeur au premier : un verrou qui refuse tout est aussi faux qu'un verrou
+  // qui n'arrête rien, et seul le refus dans le mois ouvert le révèle.
+  const PFORTEN = [
+    { id: "buero", porte: "bueroRepository.eintragen", was: "un Bürotag rattrapé",
+      spielen: (F) => alsAkteur(AKTEURE.lohn, () => bueroRepository.eintragen({
+        maId: ma.id, datum: F.tag, von: "08:00", bis: "12:00",
+        notiz: `VT2609 Sonde ${F.monat}`, akteur: AKTEURE.lohn.name })) },
+    { id: "zeitbefund", porte: "zeitbefundRepository.istSetzen", was: "l'IST d'une Schicht du mois",
+      // `tag` est une DATE, pas un jeton de semaine : c'est ce que l'écran passe
+      // (`Zeiterfassung.jsx:310`) et c'est cette date que le verrou lit. Passer le jeton le
+      // ferait tronquer à dix caractères, le mois deviendrait illisible et la garde se tairait.
+      spielen: (F, e) => alsAkteur(AKTEURE.einsatzleiter, () => zeitbefundRepository.istSetzen({
+        sid: e.id, tag: isoLokal(e.date), person: { name: e.name },
+        ort: { weekTag: e.weekTag, bi: e.block, d: e.tag, pi: e.pi },
+        von: "06:00", bis: "15:00", akteur: AKTEURE.einsatzleiter.name, rolle: "einsatzleiter" })) },
+    { id: "fuhrpark", porte: "fuhrparkRepository.kfzKostenSpeichern", was: "un coût de véhicule daté",
+      spielen: (F) => alsAkteur(AKTEURE.fuhrpark, () => fuhrparkRepository.kfzKostenSpeichern({
+        art: "sonstiges", fahrzeugId: fz.id, bezeichnung: `VT2609 Sonde ${F.monat}`,
+        betrag: 100, datum: F.tag, rolle: "fuhrpark" })) },
+    { id: "material", porte: "materialRepository.verbrauchBuchen", was: "la consommation d'un article sur une Schicht",
+      spielen: (F) => alsAkteur(AKTEURE.material, () => materialRepository.verbrauchBuchen({
+        artikelId: artikel && artikel.id, name: artikel && artikel.name, menge: 1,
+        schicht: { tag: F.tag, baustelle: bst, person: maName },
+        akteur: AKTEURE.material.name, rolle: "material" })) },
+    { id: "kraftstoff", porte: "kraftstoffRepository.tankbelegDirektAnlegen", was: "un justificatif de carburant daté",
+      spielen: (F) => alsAkteur(AKTEURE.lohn, () => kr.tankbelegDirektAnlegen({
+        dateiId: `vt2609-sonde-${F.monat}`, belegBetrag: 90, note: `VT2609 Sonde ${F.monat}`,
+        akteur: AKTEURE.lohn.name, von: F.tag, bis: F.tag, tankstelle: "Shell A5" })) },
+    { id: "durchfuehrung", porte: "durchfuehrungRepository.setzen", was: "constater une Schicht, SANS motif",
+      spielen: (F, e) => alsAkteur(AKTEURE.einsatzleiter, () => durchfuehrungRepository.setzen({
+        tag: e.weekTag, name: e.name, maId: e.maId, schichtKey: `b${e.block}:t${e.tag}:p${e.pi}`,
+        status: "durchgefuehrt", akteur: AKTEURE.einsatzleiter.name, rolle: "einsatzleiter",
+        schichtDatum: isoLokal(e.date) })) },
+    { id: "durchfuehrungMitGrund", porte: "durchfuehrungRepository.setzen (notiz)",
+      was: "le MÊME constat, avec un rôle permis ET un motif écrit",
+      spielen: (F, e) => alsAkteur(AKTEURE.einsatzleiter, () => durchfuehrungRepository.setzen({
+        tag: e.weekTag, name: e.name, maId: e.maId, schichtKey: `b${e.block}:t${e.tag}:p${e.pi}`,
+        status: "durchgefuehrt", akteur: AKTEURE.einsatzleiter.name, rolle: "einsatzleiter",
+        schichtDatum: isoLokal(e.date),
+        notiz: "VT2609 Sonde : constat tardif, Nachweis reçu après la clôture" })) },
+    { id: "bestaetigung", porte: "bestaetigungRepository.antwort", was: "confirmer une Schicht",
+      // Le monde a déjà confirmé ses Schichten : on répond l'INVERSE, sinon le geste serait rejoué
+      // à l'identique et n'écrirait rien, et la mesure ne prouverait pas que la porte a été vue.
+      spielen: (F, e) => bestaetigungRepository.antwort({ tag: e.weekTag, name: e.name,
+        schichtKey: `b${e.block}:t${e.tag}:p${e.pi}`, status: "abgelehnt", quelle: "app",
+        grund: "VT2609 Sonde du verrou", alleSchichten: [`b${e.block}:t${e.tag}:p${e.pi}`] }) },
+    { id: "planung", porte: "planungRepository.writeWeek", was: "réécrire une semaine, avec un changement réel",
+      // La semaine est LUE puis modifiée d'un titre : réécrite à l'identique, la porte n'écrirait
+      // rien et « accepté » ne prouverait pas qu'elle a été vue.
+      spielen: async (F) => {
+        const w = await planungRepository.readWeek(F.woche);
+        if (!w || !(w.blocks || []).length) throw new Error(`sonde : aucune semaine ${F.woche} à relire`);
+        const kopie = JSON.parse(JSON.stringify(w));
+        kopie.blocks[0].titles = [`VT2609 Sonde ${F.monat}`, ...(kopie.blocks[0].titles || []).slice(1)];
+        return planungRepository.writeWeek(F.woche, kopie);
+      } },
+  ];
 
-  // ⑤ Le Kraftstoff : un Beleg direct, daté dans le mois clos. Il porte un MONTANT que le
-  //    Baustellenkasten compte dans ses Kosten et que le Statistiker relit.
-  out.pforten.kraftstoff = { was: "un justificatif de carburant daté dans le mois clos", porte: "kraftstoffRepository.tankbelegDirektAnlegen",
-    ...(await essai(() => alsAkteur(AKTEURE.lohn, () => kr.tankbelegDirektAnlegen({
-      dateiId: "vt2609-sonde-verriegelung", belegBetrag: 90, note: "VT2609 Sonde Verriegelung",
-      akteur: AKTEURE.lohn.name, von: TAG, bis: TAG, tankstelle: "Shell A5" })))) };
+  const out = { _: "Chaque porte qui écrit de l'argent, jouée DEUX fois : le même geste daté dans le mois CLOS (novembre, clos depuis le 03.12) où la garde doit mordre, puis dans le mois OUVERT (décembre) où elle doit laisser passer. Chaque essai rend les clés du dépôt qui ont bougé : « accepté » sans écriture ne prouve pas que la porte a été vue, et ne compte donc pas pour un trou.",
+    geschlossen: ZU, offen: OFFEN, pforten: {} };
+  out.monate = { [ZU.monat]: await abschlussRepository.istGeschlossen(ZU.monat),
+    [OFFEN.monat]: await abschlussRepository.istGeschlossen(OFFEN.monat) };
+  const eZu = einsatzIm(ZU.monat), eOffen = einsatzIm(OFFEN.monat);
+  out.schichten = {
+    [ZU.monat]: eZu ? { datum: isoLokal(eZu.date), name: eZu.name, baustelle: eZu.baustelle } : null,
+    [OFFEN.monat]: eOffen ? { datum: isoLokal(eOffen.date), name: eOffen.name, baustelle: eOffen.baustelle } : null };
+  if (!eZu || !eOffen) throw new Error("sonde : il faut une Schicht réelle dans chaque mois");
 
-  // ⑥ La Durchführung : constater une Schicht du mois clos, ce qui ouvre son salaire.
-  out.pforten.durchfuehrung = { was: "constater une Schicht du mois clos", porte: "durchfuehrungRepository.setzen",
-    ...(await essai(() => alsAkteur(AKTEURE.einsatzleiter, () => durchfuehrungRepository.setzen({
-      tag: "16.11-22.11.26", name: maName, maId: ma.id, schichtKey: "b0:t3:p0",
-      status: "durchgefuehrt", akteur: AKTEURE.einsatzleiter.name, rolle: "einsatzleiter",
-      schichtDatum: TAG, grund: "VT2609 Sonde Verriegelung : constat tardif" })))) };
+  for (const P of PFORTEN) {
+    out.pforten[P.id] = { porte: P.porte, was: P.was,
+      imGeschlossenen: await essai({}, () => P.spielen(ZU, eZu)),
+      imOffenen: await essai({}, () => P.spielen(OFFEN, eOffen)) };
+  }
 
-  // ⑥ bis — L'ÉCHAPPÉE : deux de ces portes ne refusent pas à plat, elles EXIGENT un rôle permis
-  //    et un MOTIF ÉCRIT, et la correction passe alors comme Nachtrag ou comme rattrapage tardif
-  //    (`durchfuehrung/abschluss.js:132-137`). Ce n'est pas un défaut, c'est une porte de service,
-  //    et l'oracle doit dire laquelle l'a : sans ce second essai, le tableau dirait « tient » là où
-  //    la maison a prévu un passage.
-  out.pforten.durchfuehrungMitGrund = { was: "le MÊME constat, avec un motif écrit et un rôle permis",
-    porte: "durchfuehrungRepository.setzen (notiz)",
-    ...(await essai(() => alsAkteur(AKTEURE.einsatzleiter, () => durchfuehrungRepository.setzen({
-      tag: eNov ? eNov.weekTag : "16.11-22.11.26", name: eNov ? eNov.name : maName, maId: ma.id,
-      schichtKey: eNov ? `b${eNov.block}:t${eNov.tag}:p${eNov.pi}` : "b0:t3:p0",
-      status: "durchgefuehrt", akteur: AKTEURE.einsatzleiter.name, rolle: "einsatzleiter",
-      schichtDatum: eNov ? eNov.date : TAG,
-      notiz: "VT2609 Sonde : constat tardif, Nachweis du client reçu après la clôture" })))) };
-
-  // ⑦ La Bestätigung : aucun appel du verrou dans ce module (mesuré par lecture : 0).
-  out.pforten.bestaetigung = { was: "confirmer une Schicht du mois clos", porte: "bestaetigungRepository.antwort",
-    ...(await essai(() => bestaetigungRepository.antwort({ tag: "16.11-22.11.26", name: maName,
-      schichtKey: "b0:t3:p0", status: "bestaetigt", quelle: "app", alleSchichten: ["b0:t3:p0"] }))) };
-
-  // ⑧ La Planung : écrire une semaine du mois clos, c'est écrire des Schichten, donc du salaire.
-  const wocheNov = await planungRepository.readWeek("16.11-22.11.26");
-  out.pforten.planung = { was: "réécrire une semaine du mois clos", porte: "planungRepository.writeWeek",
-    ...(await essai(() => planungRepository.writeWeek("16.11-22.11.26",
-      wocheNov || { tag: "16.11-22.11.26", monday: `${TAG}T00:00:00.000Z`, blocks: [] }))) };
-
-  // Les classes, pour que la liste se lise d'un coup d'œil et que Wilfrid tranche sur la famille
-  // entière. Elles ne sont pas déduites du résultat seul : chacune dit CE QUI la distingue.
+  // ---- LE JUGEMENT, PORTE PAR PORTE -----------------------------------------------------------
+  // Il ne se déduit pas du seul mois clos : une porte ne « tient » que si elle refuse dans le mois
+  // clos ET laisse passer dans le mois ouvert, écriture prouvée des deux côtés.
+  for (const [, p] of Object.entries(out.pforten)) {
+    const z = p.imGeschlossenen, o2 = p.imOffenen;
+    p.urteil = z.ergebnis === "refusé" && o2.ergebnis === "accepté" && o2.geschrieben.length
+      ? "verriegelt" // la garde mord dans le mois clos et laisse passer dans le mois ouvert
+      : z.ergebnis === "accepté" && z.geschrieben.length
+        ? "ohne Verriegelung" // le geste est passé POUR DE BON dans le mois clos : constat
+        : z.ergebnis === "accepté"
+          ? "nicht beweisbar" // accepté sans rien écrire : la porte n'est pas prouvée vue
+          : "beidseitig abgelehnt"; // refusé des deux côtés : le refus ne dit rien du mois
+  }
+  const par = (u) => Object.entries(out.pforten).filter(([, p]) => p.urteil === u).map(([k]) => k);
+  // La porte de service n'est PAS déduite du résultat : elle est lue dans la règle de l'app
+  // (`durchfuehrung/abschluss.js:132-137`, un rôle permis plus un motif écrit font entrer la
+  // correction comme Nachtrag). La compter parmi les constats serait accuser l'app d'un trou là
+  // où elle a écrit une règle. Les constats sont donc ce qui passe SANS règle qui le prévoie.
+  const DIENST_TUER = ["durchfuehrungMitGrund"];
   out.klassen = {
-    haltenFlach: { was: "refusent un geste daté dans le mois clos, sans échappée",
-      pforten: ["buero", "fuhrpark", "material", "kraftstoff"] },
-    haltenMitDienstTuer: { was: "refusent sans motif écrit, et acceptent avec un rôle permis ET un motif : la correction entre alors comme Nachtrag ou rattrapage tardif (durchfuehrung/abschluss.js:132-137)",
-      pforten: ["durchfuehrung"],
-      gemessen: "durchfuehrungMitGrund passe, donc l'échappée est ouverte" },
-    haltenOhneAusweg: { was: "refusent toujours, parce que la porte passe `grund: \"\"` en dur au contrôle : aucune correction n'est possible dans un mois clos, même motivée (zeitbefund/repository.js:376)",
-      pforten: ["zeitbefund"] },
-    ohneVerriegelung: { was: "n'appellent JAMAIS le verrou, et pourtant leur geste commande du salaire : confirmer une Schicht et réécrire une semaine du mois clos passent tous deux. Mesuré aussi par lecture : zéro appel de abschlussRepository.istGeschlossen dans ces deux modules.",
-      pforten: ["bestaetigung", "planung"] },
+    verriegelt: { was: "refusent dans le mois clos ET laissent passer dans le mois ouvert, écriture prouvée des deux côtés", pforten: par("verriegelt") },
+    dienstTuer: { was: "passent dans le mois clos PARCE QUE l'app le prévoit : rôle permis et motif écrit, la correction entrant comme Nachtrag (durchfuehrung/abschluss.js:132-137). Règle lue, pas déduite.",
+      pforten: DIENST_TUER.filter((k) => par("ohne Verriegelung").includes(k)) },
+    ohneVerriegelung: { was: "le geste passe POUR DE BON dans le mois clos, écriture prouvée, et aucune règle ne le prévoit : constat pour la liste de Wilfrid",
+      pforten: par("ohne Verriegelung").filter((k) => !DIENST_TUER.includes(k)) },
+    nichtBeweisbar: { was: "acceptent sans rien écrire : la porte n'est pas prouvée vue, et cela ne compte pas pour un trou", pforten: par("nicht beweisbar") },
+    beidseitigAbgelehnt: { was: "refusent AUSSI dans le mois ouvert : leur refus ne prouve rien du verrou du mois", pforten: par("beidseitig abgelehnt") },
   };
-  const valeurs = Object.values(out.pforten);
-  out.summe = { pforten: valeurs.length,
-    halten: valeurs.filter((x) => x.ergebnis === "refusé").length,
-    geben: valeurs.filter((x) => x.ergebnis === "accepté").length,
-    ohneVerriegelung: out.klassen.ohneVerriegelung.pforten.length };
+  out.summe = Object.fromEntries(Object.entries(out.klassen).map(([k, v]) => [k, v.pforten.length]));
   return out;
 }
 
