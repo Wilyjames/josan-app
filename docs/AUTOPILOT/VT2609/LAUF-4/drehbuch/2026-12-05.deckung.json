@@ -836,6 +836,35 @@
    "text": "Materialwirtschaft ouvre l'écran « Mein Konto » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-05|k10-unterkunft-nichtgetragen-experience#deckung",
+   "tag": "2026-12-05",
+   "uhr": "2026-12-05T12:54",
+   "akteur": {
+    "profil": "unterkunft",
+    "konto": "p-rolle-unterkunft"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#unterkunft (directive transversale, non une tâche de métier)",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "unterkunft",
+     "schirm": "lage",
+     "anker": "lage"
+    }
+   ],
+   "deckt": [
+    "lien:DREHBUCH-14-TAGE.json#2026-12-07/unterkunft/1",
+    "ansicht:lage"
+   ],
+   "kontrollen": [],
+   "text": "Lage de Unterkunft consultée sous les trois réglages (téléphone 375 px, mode sombre, cran 140 %) : aucun défilement horizontal, aucun texte coupé. Échantillon sur l'écran d'arrivée ; la directive vaut pour tous les écrans, non reprise ici écran par écran."
+  },
+  {
    "id": "2026-12-05|k10-gf-monat#deckung",
    "tag": "2026-12-05",
    "uhr": "2026-12-05T13:12",

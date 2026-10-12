@@ -943,6 +943,39 @@
    "text": "Materialwirtschaft fait : Documentation mensuelle de l'Abteilung Materialwirtschaft produire (PDF, ZIP avec pièces), l'envoyer à la Geschäftsführung ou au Teamleiter et l'archiver (relevé K10, économie)."
   },
   {
+   "id": "2026-12-13|k10-qm-nichtgetragen-qmfreigaberepository-freigabeerteilen#deckung",
+   "tag": "2026-12-13",
+   "uhr": "2026-12-13T13:42",
+   "akteur": {
+    "profil": "qm",
+    "konto": "p-rolle-qm"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#qm/aufgaben/qm:tag:qmfreigaberepository-freigabeerteilen",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "qm",
+     "schirm": "qmcockpit",
+     "anker": "qmcockpit"
+    }
+   ],
+   "deckt": [
+    "ansicht:qmcockpit",
+    "tor:qmFreigabeRepository.freigabeErteilen",
+    "lien:DREHBUCH-14-TAGE.json#2026-12-06/qm/1"
+   ],
+   "kontrollen": [],
+   "aufgabe": [
+    "qm:tag:qmfreigaberepository-freigabeerteilen"
+   ],
+   "text": "Qualitätsmanagement fait : T7 ⑦ La Kontrolle jouée reçoit la QM-FREIGABE ; sans elle, rien ne se clôt"
+  },
+  {
    "id": "2026-12-13|k10-gf-postfach#deckung",
    "tag": "2026-12-13",
    "uhr": "2026-12-13T14:00",

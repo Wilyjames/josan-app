@@ -987,6 +987,36 @@
    "text": "Fuhrpark ouvre l'écran « Lage » et en consulte le contenu (relevé K10, économie)."
   },
   {
+   "id": "2026-12-15|k10-qm-nichtgetragen-cloches#deckung",
+   "tag": "2026-12-15",
+   "uhr": "2026-12-15T13:54",
+   "akteur": {
+    "profil": "qm",
+    "konto": "p-rolle-qm"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#qm (directive transversale, non une tâche de métier)",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "qm",
+     "schirm": "lage",
+     "anker": "lage"
+    }
+   ],
+   "deckt": [
+    "lien:DREHBUCH-14-TAGE.json#2026-12-09/qm/1",
+    "ansicht:lage",
+    "kette:T7"
+   ],
+   "kontrollen": [],
+   "text": "Qualitätsmanagement relit sur sa Lage les faits qu'un maillon de chaîne (T7) lui a adressés : chacun nomme son objet et s'ouvre sur lui."
+  },
+  {
    "id": "2026-12-15|k10-gf-fuel#deckung",
    "tag": "2026-12-15",
    "uhr": "2026-12-15T14:12",

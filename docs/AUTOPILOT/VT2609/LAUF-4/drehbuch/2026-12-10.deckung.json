@@ -920,6 +920,36 @@
    "text": "Materialwirtschaft fait : Meine Aufgaben ouvrir chaque matin : tâches assignées par la direction (dont les Ziele du jour), tâches système et tâches perso, statut in Arbeit ou erledigt, r (relevé K10, économie)."
   },
   {
+   "id": "2026-12-10|k10-lnb-nichtgetragen-cloches#deckung",
+   "tag": "2026-12-10",
+   "uhr": "2026-12-10T13:24",
+   "akteur": {
+    "profil": "lnb",
+    "konto": "p-rolle-lnb"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#lnb (directive transversale, non une tâche de métier)",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "lnb",
+     "schirm": "lage",
+     "anker": "lage"
+    }
+   ],
+   "deckt": [
+    "lien:DREHBUCH-14-TAGE.json#2026-12-09/lnb/1",
+    "ansicht:lage",
+    "kette:T1"
+   ],
+   "kontrollen": [],
+   "text": "LN-Management relit sur sa Lage les faits qu'un maillon de chaîne (T1) lui a adressés : chacun nomme son objet et s'ouvre sur lui."
+  },
+  {
    "id": "2026-12-10|k10-gf-defizit#deckung",
    "tag": "2026-12-10",
    "uhr": "2026-12-10T13:42",

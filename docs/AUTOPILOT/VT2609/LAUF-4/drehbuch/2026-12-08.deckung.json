@@ -844,6 +844,35 @@
    "text": "Materialwirtschaft fait : Verbrauch par Schicht confirmer (Material-Lage mit Verbrauch) : demande du plan contre consommation, Verbrauch zurücknehmen si faux (relevé K10, économie)."
   },
   {
+   "id": "2026-12-08|k10-statistiker-nichtgetragen-experience#deckung",
+   "tag": "2026-12-08",
+   "uhr": "2026-12-08T13:12",
+   "akteur": {
+    "profil": "statistiker",
+    "konto": "p-rolle-statistiker"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#statistiker (directive transversale, non une tâche de métier)",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "statistiker",
+     "schirm": "lage",
+     "anker": "lage"
+    }
+   ],
+   "deckt": [
+    "lien:DREHBUCH-14-TAGE.json#2026-12-09/statistiker/1",
+    "ansicht:lage"
+   ],
+   "kontrollen": [],
+   "text": "Lage de Statistiker consultée sous les trois réglages (téléphone 375 px, mode sombre, cran 140 %) : aucun défilement horizontal, aucun texte coupé. Échantillon sur l'écran d'arrivée ; la directive vaut pour tous les écrans, non reprise ici écran par écran."
+  },
+  {
    "id": "2026-12-08|k10-gf-statzuord#deckung",
    "tag": "2026-12-08",
    "uhr": "2026-12-08T13:30",

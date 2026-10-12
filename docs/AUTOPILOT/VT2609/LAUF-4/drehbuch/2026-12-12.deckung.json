@@ -922,6 +922,39 @@
    "text": "Materialwirtschaft fait : Wochenbericht de l'Abteilung Materialwirtschaft envoyer à la direction (KW, date ancrée sur le lundi) (relevé K10, économie)."
   },
   {
+   "id": "2026-12-12|k10-qm-nichtgetragen-nichtkonformitaetenrepository-massnahmehinzu#deckung",
+   "tag": "2026-12-12",
+   "uhr": "2026-12-12T13:36",
+   "akteur": {
+    "profil": "qm",
+    "konto": "p-rolle-qm"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#qm/aufgaben/qm:tag:nichtkonformitaetenrepository-massnahmehinzu",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "qm",
+     "schirm": "qmcockpit",
+     "anker": "qmcockpit"
+    }
+   ],
+   "deckt": [
+    "ansicht:qmcockpit",
+    "tor:nichtkonformitaetenRepository.massnahmeHinzufuegen",
+    "lien:DREHBUCH-14-TAGE.json#2026-12-02/qm/0"
+   ],
+   "kontrollen": [],
+   "aufgabe": [
+    "qm:tag:nichtkonformitaetenrepository-massnahmehinzu"
+   ],
+   "text": "Qualitätsmanagement fait : T7 ④ Le registre passe ses SIX étapes dans l'ordre ; une clôture tentée avant la sixième est REFUSÉE avec son motif"
+  },
+  {
    "id": "2026-12-12|k10-gf-quartal#deckung",
    "tag": "2026-12-12",
    "uhr": "2026-12-12T13:54",
