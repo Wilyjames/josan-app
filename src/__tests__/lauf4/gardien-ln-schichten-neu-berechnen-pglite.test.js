@@ -1,0 +1,161 @@
+// ============================================================
+//  LAUF 4 · GARDIEN ⑧ (LESER-DES-PLANS.jsonl) — « la période d'un LN »
+//  (ln_schichten_neu_berechnen) N'A AUCUN GARDIEN : CE BANC EN EST UN,
+//  SELON LE MODÈLE DE K14 (src/__tests__/lauf4/befunde-07-morgenfenster-
+//  der-woche.test.js).
+//
+//  LA MÉCANIQUE (supabase/migrations/20260717350000_p4korr_ln_zeitraum.sql,
+//  fonction ln_schichten_neu_berechnen) : elle REFAIT la liste des Schichten
+//  couvertes par un Leistungsnachweis de période —
+//    delete from ln_schichten where ln_id = p_ln_id;
+//    insert … select … from schichten s where s.baustelle_id = p_baustelle_id
+//      and s.datum between p_von and p_bis and s.status is distinct from 'storniert';
+//  `p_von`/`p_bis` sont saisis par la Verwaltung (jamais décalés) ; seule
+//  `s.datum` peut l'être (défaut mesuré en production du 10 au 12.10.2026,
+//  lot K14).
+//
+//  LE DÉFAUT, DÉRIVÉ DE LA SOURCE — ET IL REJOINT CETTE FOIS LA PROSE DE LA
+//  CARTE MOT POUR MOT. Si `s.datum` stocke la veille, la fenêtre filtre en
+//  jours réels [von+1, bis+1] au lieu de [von, bis] (même calcul que le
+//  gardien ⑤, presence_genehmigt_pruefen) : la Schicht du PREMIER jour réel
+//  de la période EN SORT (elle n'est plus couverte, une prestation
+//  facturable manque au LN), et une Schicht du jour qui suit RÉELLEMENT la
+//  période Y ENTRE à tort (le LN couvre une prestation qu'il ne devrait
+//  pas).
+//
+//  CE QUE CE BANC NE JUGE PAS À L'AVEUGLE. Il lit la forme VRAIE de la
+//  requête dans la source ; si elle change, la première clause fait tomber
+//  le banc plutôt que de mesurer en silence un code qu'il ne reconnaît
+//  plus.
+//
+//  PGlite en mémoire, toutes les migrations, même décor que K14. Joué seul.
+// ============================================================
+import { describe, it, expect, beforeAll, afterAll } from "vitest";
+import fs from "node:fs";
+import path from "node:path";
+import process from "node:process";
+import { PGlite } from "@electric-sql/pglite";
+import { pgcrypto } from "@electric-sql/pglite/contrib/pgcrypto";
+
+const ROOT = process.cwd();
+const MIG = path.join(ROOT, "supabase", "migrations");
+const SEED = path.join(ROOT, "supabase", "seed.sql");
+const RPC_MIGRATION = "20260717350000_p4korr_ln_zeitraum.sql";
+
+const DECOR = `
+  create schema if not exists extensions;
+  create extension if not exists pgcrypto schema extensions;
+  create schema if not exists vault;
+  create table vault.secrets (id uuid primary key default gen_random_uuid(), name text unique,
+    description text, secret text not null, created_at timestamptz default now());
+  create view vault.decrypted_secrets as select id, name, description, secret as decrypted_secret from vault.secrets;
+  create function vault.create_secret(new_secret text, new_name text default null,
+    new_description text default '', new_key_id uuid default null) returns uuid language sql as $$
+    insert into vault.secrets (name, description, secret) values (new_name, new_description, new_secret) returning id $$;
+  create schema if not exists cron;
+  create table cron.job (jobid bigserial primary key, jobname text unique, schedule text, command text, active boolean default true);
+  create table cron.job_run_details (runid bigserial primary key, end_time timestamptz);
+  create function cron.schedule(job_name text, schedule text, command text) returns bigint language sql as $$
+    insert into cron.job (jobname, schedule, command) values (job_name, schedule, command)
+    on conflict (jobname) do update set schedule = excluded.schedule, command = excluded.command
+    returning jobid $$;
+  create schema if not exists net;
+  create table net.aufrufe (id bigserial primary key, url text, body jsonb, headers jsonb, timeout int);
+  create table net._http_response (id bigint primary key, status_code int, timed_out boolean, error_msg text);
+  create function net.http_post(url text, body jsonb default '{}', params jsonb default '{}',
+    headers jsonb default '{}', timeout_milliseconds int default 5000) returns bigint language sql as $$
+    insert into net.aufrufe (url, body, headers, timeout) values (url, body, headers, timeout_milliseconds) returning id $$;
+  create schema if not exists supabase_migrations;
+  create table supabase_migrations.schema_migrations (version text primary key, statements text[], name text);
+`;
+const ohneSupabaseExtension = (sql) =>
+  sql.replace(/^create extension if not exists pg_(cron|net)\b[^;]*;$/gim, "-- (banc) extension retiree");
+const VORHER = { "20260912160000_ln_und_rechnungen_prozesstabellen.sql": "20260912180000_kv_kraftstoff_fuhrpark_je_vorgang_eine_zeile.sql" };
+
+let db;
+const q = async (sql, p) => (await db.query(sql, p)).rows;
+const eins = async (sql, p) => (await q(sql, p))[0];
+
+beforeAll(async () => {
+  db = new PGlite({ extensions: { pgcrypto } });
+  await db.exec(DECOR);
+  const dateien = fs.readdirSync(MIG).filter((f) => f.endsWith(".sql")).sort()
+    .filter((f) => !Object.values(VORHER).includes(f))
+    .flatMap((f) => (VORHER[f] ? [VORHER[f], f] : [f]));
+  for (const f of dateien) {
+    try { await db.exec(ohneSupabaseExtension(fs.readFileSync(path.join(MIG, f), "utf8"))); }
+    catch (e) { throw new Error(`${f} : ${String(e.message || e).split("\n")[0]}`, { cause: e }); }
+  }
+  await db.exec(fs.readFileSync(SEED, "utf8"));
+  await db.exec("set timezone to 'UTC'");
+}, 300000);
+afterAll(async () => { if (db) await db.close(); });
+
+const MIGRATION_SRC = fs.readFileSync(path.join(MIG, RPC_MIGRATION), "utf8");
+const DEFINITION = (() => {
+  const i = MIGRATION_SRC.indexOf("create or replace function public.ln_schichten_neu_berechnen(");
+  const j = MIGRATION_SRC.indexOf("grant execute on function public.ln_schichten_neu_berechnen", i);
+  return MIGRATION_SRC.slice(i, j > i ? j : undefined);
+})();
+const GESTALT = /s\.datum\s+between\s+p_von\s+and\s+p_bis/.test(DEFINITION) ? "between_colonne" : "inconnu";
+
+let compteur = 0;
+/** Pose une Baustelle, un LN « ancre » (satisfait la FK unique
+ *  leistungsnachweise.schicht_id, hors du calcul mesuré), et deux Schichten
+ *  aux dates données. Rend { baustelleId, lnId, schichtAId, schichtBId }. */
+async function poseLnEtDeuxSchichten(datumA, datumB) {
+  compteur += 1;
+  const baustelleId = (await eins(
+    "insert into public.baustellen (name) values ($1) returning id", [`Gardien8 Baustelle ${compteur}`])).id;
+  const ancreId = (await eins(
+    "insert into public.schichten (baustelle_id, datum) values ($1, '2099-01-01') returning id", [baustelleId])).id;
+  const lnId = (await eins(
+    "insert into public.leistungsnachweise (baustelle_id, schicht_id) values ($1, $2) returning id",
+    [baustelleId, ancreId])).id;
+  const schichtAId = (await eins(
+    "insert into public.schichten (baustelle_id, datum) values ($1, $2) returning id", [baustelleId, datumA])).id;
+  const schichtBId = (await eins(
+    "insert into public.schichten (baustelle_id, datum) values ($1, $2) returning id", [baustelleId, datumB])).id;
+  return { baustelleId, lnId, schichtAId, schichtBId };
+}
+const estCouverte = async (lnId, schichtId) =>
+  !!(await eins("select 1 as x from public.ln_schichten where ln_id = $1 and schicht_id = $2", [lnId, schichtId]));
+
+describe("LAUF 4 · gardien ⑧ · la période d'un LN (ln_schichten_neu_berechnen, colonne pas tag+wochentag)", () => {
+  it("forme connue : la fenêtre compare s.datum à between p_von and p_bis", () => {
+    expect(GESTALT, `forme non reconnue :\n${DEFINITION.slice(0, 500)}`).toBe("between_colonne");
+  });
+
+  it("colonne JUSTE : la période [23.11,23.11] couvre la Schicht du 23.11, pas celle du 24.11", async () => {
+    const { baustelleId, lnId, schichtAId, schichtBId } = await poseLnEtDeuxSchichten("2026-11-23", "2026-11-24");
+    await q("select public.ln_schichten_neu_berechnen($1, $2, '2026-11-23', '2026-11-23')", [lnId, baustelleId]);
+    expect(await estCouverte(lnId, schichtAId)).toBe(true);
+    expect(await estCouverte(lnId, schichtBId)).toBe(false);
+  });
+
+  it("colonne DÉCALÉE : la Schicht du PREMIER jour réel de la période EN SORT (prestation manquante au LN)", async () => {
+    // Le vrai jour de la Schicht A est le 23.11 (premier jour de la
+    // période demandée) ; sa colonne (défaut mesuré) stocke la veille.
+    const { baustelleId, lnId, schichtAId } = await poseLnEtDeuxSchichten("2026-11-22", "2099-02-02");
+    await q("select public.ln_schichten_neu_berechnen($1, $2, '2026-11-23', '2026-11-23')", [lnId, baustelleId]);
+    expect(await estCouverte(lnId, schichtAId),
+      "le défaut nommé par la carte : une Schicht du premier jour sort du LN, une prestation facturable manque").toBe(false);
+  });
+
+  it("colonne DÉCALÉE : une Schicht du jour qui suit RÉELLEMENT la période Y ENTRE à tort", async () => {
+    // Le vrai jour de la Schicht B est le 24.11 (lendemain de la période
+    // [23.11,23.11], ne devrait pas être couvert) ; sa colonne stocke la
+    // veille, 23.11 — DANS la fenêtre demandée.
+    const { baustelleId, lnId, schichtBId } = await poseLnEtDeuxSchichten("2099-03-03", "2026-11-23");
+    await q("select public.ln_schichten_neu_berechnen($1, $2, '2026-11-23', '2026-11-23')", [lnId, baustelleId]);
+    expect(await estCouverte(lnId, schichtBId),
+      "le défaut nommé par la carte : le LN couvre une prestation qu'il ne devrait pas").toBe(true);
+  });
+
+  it("une Schicht stornierte n'entre jamais, juste comme décalée", async () => {
+    const { baustelleId, lnId, schichtAId } = await poseLnEtDeuxSchichten("2026-11-23", "2099-04-04");
+    await q("update public.schichten set status = 'storniert' where id = $1", [schichtAId]);
+    await q("select public.ln_schichten_neu_berechnen($1, $2, '2026-11-23', '2026-11-23')", [lnId, baustelleId]);
+    expect(await estCouverte(lnId, schichtAId)).toBe(false);
+  });
+});

@@ -106,7 +106,7 @@
       "datei": "docs/AUTOPILOT/VT2609/BEFUNDE.jsonl",
       "art": "defaut",
       "jsonl": true,
-      "elemente": 104
+      "elemente": 112
     },
     {
       "id": "docs/AUTOPILOT/VT-LNS/BEFUNDE.jsonl",
@@ -167,7 +167,7 @@
   ],
   "summe": {
     "defaut|histoire": 270,
-    "defaut|element": 135,
+    "defaut|element": 143,
     "szenario|histoire": 496,
     "szenario|element": 106,
     "szenario|geste": 6,
@@ -27777,6 +27777,230 @@
         "explication": "Le coeur (la semaine du jour non reconnue) est corrige par 8a812b0ef ; la mesure de K14 requalifie le reste en paires LATENTES (aucun ecrivain de l app ne pose un lundi en date seule aujourd hui), Cockpit 6173 en tete. L annexe des treize paires est la carte du correctif d apres-test.",
         "gravite": "moyenne : latent aujourd hui (aucun ecrivain de l app ne pose un lundi en date seule), mord des qu un outil, un import a la main ou un magasin ecrit hors chemin pose un jour sans heure — et c est deja arrive aux instruments.",
         "lire_a_l_ecran": "Cockpit HEUTE IM EINSATZ : sur un lundi en date seule, la colonne designee est celle de la VEILLE toute la semaine (App.jsx:6173) ; au portail Mitarbeiter, la semaine chargee peut etre la precedente, sans un mot."
+      }
+    },
+    {
+      "id": "DEF:VT2609#105",
+      "art": "defaut",
+      "quelle": "docs/AUTOPILOT/VT2609/BEFUNDE.jsonl",
+      "ort": "ligne 105",
+      "titel": "LA CARTE VOISINE SONNE, CELLE-CI RESTE MUETTE.",
+      "entscheidung": "element",
+      "rattache": "funktion:BE|master|master-protokolle-leeren",
+      "tag": "2026-11-27",
+      "profil": "master",
+      "pruefen": "À l écran : Apres « Protokolle leeren » (DiagnoseView.jsx, ADMINISTRATOR-WERKZEUGE), la chefin ne recoit AUCUNE cloche : elle ne le sait que si elle ouvre le Verlauf par hasard, ou jamais, puisque l ecran Diagnose qui porte le second audit (state:admin_reset_audit) lui est ferme (roles.js, « diagnose » exclusif au master). Correctif proposé : Ajouter, symetriquement a dashboardsZuruecksetzen (backup.js:1126), un appel a notificationsRepository.sende vers dispo:chefin apres l ecriture de la ligne protokolle_geloescht (apres backup.js:1312), portant le motif et le nombre d entrees effacees.",
+      "code": [
+        "src/lib/backup.js:1240"
+      ],
+      "symbole": [
+        {
+          "datei": "src/lib/backup.js",
+          "symbol": "adminProtokolleLoeschen"
+        }
+      ],
+      "kontrolle": {
+        "am": "2026-10-12",
+        "verdict": "defaut-a-jouer",
+        "gravite": "silence",
+        "lire_a_l_ecran": "Apres « Protokolle leeren » (DiagnoseView.jsx, ADMINISTRATOR-WERKZEUGE), la chefin ne recoit AUCUNE cloche : elle ne le sait que si elle ouvre le Verlauf par hasard, ou jamais, puisque l ecran Diagnose qui porte le second audit (state:admin_reset_audit) lui est ferme (roles.js, « diagnose » exclusif au master).",
+        "explication": "Constat de la pose des neuf faits K4 (12.10, registre ROT/zweifel), mis en forme et vérifié par M4 sur v2-socle 2a137d028, chaque ligne citée relue. Classe A. Traité avec les correctifs d après test ; le LAUF 4 joue le défaut tel que la source le fait."
+      }
+    },
+    {
+      "id": "DEF:VT2609#106",
+      "art": "defaut",
+      "quelle": "docs/AUTOPILOT/VT2609/BEFUNDE.jsonl",
+      "ort": "ligne 106",
+      "titel": "LA RESTAURATION ROUVRE UN MOIS CLOS SANS PASSER PAR LA PORTE QUI SAIT LE FAIRE.",
+      "entscheidung": "element",
+      "rattache": "funktion:BE|master|master-backup-mois-reouvert",
+      "tag": "2026-11-27",
+      "profil": "master",
+      "pruefen": "À l écran : Apres restauration d une photo prise avant la cloture, l ecran Lohn-Monat affiche de nouveau « offen » pour le mois ; aucune ligne de Verlauf « monat_wiedereroeffnet » ne l accompagne (seule la ligne generique backup_wiederhergestellt existe, backup.js:1761), et aucun motif n a ete demande. Correctif proposé : Soit exclure state:monatsabschluss du remplacement generique de backupWiederherstellen et le faire passer par abschlussRepository.oeffnen quand la photo le rouvrirait, soit exiger explicitement un motif de reouverture quand la restauration detecte qu un mois clos redeviendrait ouvert (comparaison des deux etats de state:monatsabschluss avant/apres le plan).",
+      "code": [
+        "src/lib/backup.js:199"
+      ],
+      "symbole": [
+        {
+          "datei": "src/lib/backup.js",
+          "symbol": "backupWiederherstellen"
+        }
+      ],
+      "kontrolle": {
+        "am": "2026-10-12",
+        "verdict": "defaut-a-jouer",
+        "gravite": "argent",
+        "lire_a_l_ecran": "Apres restauration d une photo prise avant la cloture, l ecran Lohn-Monat affiche de nouveau « offen » pour le mois ; aucune ligne de Verlauf « monat_wiedereroeffnet » ne l accompagne (seule la ligne generique backup_wiederhergestellt existe, backup.js:1761), et aucun motif n a ete demande.",
+        "explication": "Constat de la pose des neuf faits K4 (12.10, registre ROT/zweifel), mis en forme et vérifié par M4 sur v2-socle 2a137d028, chaque ligne citée relue. Classe A. Traité avec les correctifs d après test ; le LAUF 4 joue le défaut tel que la source le fait."
+      }
+    },
+    {
+      "id": "DEF:VT2609#107",
+      "art": "defaut",
+      "quelle": "docs/AUTOPILOT/VT2609/BEFUNDE.jsonl",
+      "ort": "ligne 107",
+      "titel": "LE RETOUR EST MIEUX GARDE QUE L ALLER, UNE TROISIEME FOIS.",
+      "entscheidung": "element",
+      "rattache": "funktion:BE|master|master-backup-mois-reouvert",
+      "tag": "2026-11-27",
+      "profil": "master",
+      "pruefen": "À l écran : Le dialogue « WIEDERHERSTELLEN » (DiagnoseView.jsx:818-827) demande une confirmation et le mot WIEDERHERSTELLEN, mais ne porte AUCUN champ de motif, contrairement aux deux autres cartes de la meme vue (Alle Dashboards zuruecksetzen, Nur Protokolle leeren), qui exigent toutes deux un Grund (Pflicht). Correctif proposé : Ajouter un grund obligatoire a backupWiederherstellen (comme aux deux autres cartes de DiagnoseView, meme composant Bestaetigen.jsx), trace dans la ligne backup_wiederhergestellt (backup.js:1761) au lieu d y laisser un champ vide.",
+      "code": [
+        "src/lib/backup.js:1531"
+      ],
+      "symbole": [
+        {
+          "datei": "src/lib/backup.js",
+          "symbol": "backupWiederherstellen"
+        }
+      ],
+      "kontrolle": {
+        "am": "2026-10-12",
+        "verdict": "defaut-a-jouer",
+        "gravite": "motif",
+        "lire_a_l_ecran": "Le dialogue « WIEDERHERSTELLEN » (DiagnoseView.jsx:818-827) demande une confirmation et le mot WIEDERHERSTELLEN, mais ne porte AUCUN champ de motif, contrairement aux deux autres cartes de la meme vue (Alle Dashboards zuruecksetzen, Nur Protokolle leeren), qui exigent toutes deux un Grund (Pflicht).",
+        "explication": "Constat de la pose des neuf faits K4 (12.10, registre ROT/zweifel), mis en forme et vérifié par M4 sur v2-socle 2a137d028, chaque ligne citée relue. Classe A. Traité avec les correctifs d après test ; le LAUF 4 joue le défaut tel que la source le fait."
+      }
+    },
+    {
+      "id": "DEF:VT2609#108",
+      "art": "defaut",
+      "quelle": "docs/AUTOPILOT/VT2609/BEFUNDE.jsonl",
+      "ort": "ligne 108",
+      "titel": "CETTE PORTE VIT DANS UN HOOK D ECRAN (useLnManagement), PAS DANS UN REPOSITORY, ET LE CODE EN PORTE TROIS CONSEQUENCES MESUREES.",
+      "entscheidung": "element",
+      "rattache": "funktion:BE|lnb|lnb-sakra-anschreiben",
+      "tag": "2026-11-29",
+      "profil": "lnb",
+      "pruefen": "À l écran : Deux onglets LN-Management ouverts sur deux Kaesten differents, un clic sur « Sakra anschreiben » dans chacun a quelques secondes d intervalle : seul le DERNIER message ecrit survit dans state:msgs, l autre disparait sans erreur ni avertissement — le compte-rendu affiche pourtant les deux envois comme reussis (toast de confirmation dans les deux onglets). Correctif proposé : Deplacer le geste dans un repository du module ln avec sa propre porte gardee (torWache(\"ln\", ...)), une cle deterministe par Mitteilung (par exemple sakra:<key>:<maId>, remplacee plutot qu ajoutee a chaque rejeu), et completer logEreignis avec domaene: \"ln\".",
+      "code": [
+        "src/modules/ln/hooks.js:246"
+      ],
+      "symbole": [
+        {
+          "datei": "src/modules/ln/hooks.js",
+          "symbol": "sakraAnschreiben"
+        }
+      ],
+      "kontrolle": {
+        "am": "2026-10-12",
+        "verdict": "defaut-a-jouer",
+        "gravite": "integrite",
+        "lire_a_l_ecran": "Deux onglets LN-Management ouverts sur deux Kaesten differents, un clic sur « Sakra anschreiben » dans chacun a quelques secondes d intervalle : seul le DERNIER message ecrit survit dans state:msgs, l autre disparait sans erreur ni avertissement — le compte-rendu affiche pourtant les deux envois comme reussis (toast de confirmation dans les deux onglets).",
+        "explication": "Constat de la pose des neuf faits K4 (12.10, registre ROT/zweifel), mis en forme et vérifié par M4 sur v2-socle 2a137d028, chaque ligne citée relue. Classe A. Traité avec les correctifs d après test ; le LAUF 4 joue le défaut tel que la source le fait."
+      }
+    },
+    {
+      "id": "DEF:VT2609#109",
+      "art": "defaut",
+      "quelle": "docs/AUTOPILOT/VT2609/BEFUNDE.jsonl",
+      "ort": "ligne 109",
+      "titel": "DEUX DEFAUTS DU MEME ORDRE : AUCUNE IDENTITE DE GESTE.",
+      "entscheidung": "element",
+      "rattache": "funktion:BE|mitarbeiter|mitarbeiter-unterkunft",
+      "tag": "2026-11-27",
+      "profil": "mitarbeiter",
+      "pruefen": "À l écran : Un Mitarbeiter sans logement attribue peut utiliser « Problem melden » (App.jsx:19626-19645, uh peut rester null) ; les trois cloches des profils unterkunft/verwaltung/einsatzleiter affichent alors « Unterkunft-Problem » SANS nommer de maison. Une pression repetee du meme bouton remplit les trois cloches d autant de lignes identiques. Correctif proposé : Exiger unterkunftId comme le texte (meme refus nomme que « Beschreibung ist Pflicht ») ; poser une cle deterministe sur l avis (par exemple unterkunft-problem:<unterkunftId>:<jour>) pour qu un rejeu la remplace plutot que la double.",
+      "code": [
+        "src/modules/unterkunft/repository.js:2040"
+      ],
+      "symbole": [
+        {
+          "datei": "src/modules/unterkunft/repository.js",
+          "symbol": "unterkunftProblemMelden"
+        }
+      ],
+      "kontrolle": {
+        "am": "2026-10-12",
+        "verdict": "defaut-a-jouer",
+        "gravite": "donnees",
+        "lire_a_l_ecran": "Un Mitarbeiter sans logement attribue peut utiliser « Problem melden » (App.jsx:19626-19645, uh peut rester null) ; les trois cloches des profils unterkunft/verwaltung/einsatzleiter affichent alors « Unterkunft-Problem » SANS nommer de maison. Une pression repetee du meme bouton remplit les trois cloches d autant de lignes identiques.",
+        "explication": "Constat de la pose des neuf faits K4 (12.10, registre ROT/zweifel), mis en forme et vérifié par M4 sur v2-socle 2a137d028, chaque ligne citée relue. Classe A. Traité avec les correctifs d après test ; le LAUF 4 joue le défaut tel que la source le fait."
+      }
+    },
+    {
+      "id": "DEF:VT2609#110",
+      "art": "defaut",
+      "quelle": "docs/AUTOPILOT/VT2609/BEFUNDE.jsonl",
+      "ort": "ligne 110",
+      "titel": "LE VERROU Q2 NE PROTEGE QUE LE DRAPEAU, PAS LA PHOTOGRAPHIE.",
+      "entscheidung": "element",
+      "rattache": "funktion:BE|master|master-demo-globale-on",
+      "tag": "2026-11-26",
+      "profil": "master",
+      "pruefen": "À l écran : Rien d explicite a l ecran : un double clic rapide sur « Demo einschalten » lance deux photographies completes ; DiagnoseView n a qu un « busy » local (comme le commentaire du fichier le dit lui-meme, l.63-66), pas un verrou partage. Une demo issue de ce double appel peut manquer une semaine ou une piece jointe sans aucun message d erreur. Correctif proposé : Poser un verrou AVANT la boucle (par exemple ecrire durable.aktiv=true, ou un troisieme etat « en cours », des l entree de demoWeltFotografieren, relu par le second appel) plutot que de ne consulter le drapeau qu une seule fois en tete de fonction.",
+      "code": [
+        "src/modules/demo/global.js:89"
+      ],
+      "symbole": [
+        {
+          "datei": "src/modules/demo/global.js",
+          "symbol": "globalDemoAktivieren"
+        }
+      ],
+      "kontrolle": {
+        "am": "2026-10-12",
+        "verdict": "defaut-a-jouer",
+        "gravite": "integrite",
+        "lire_a_l_ecran": "Rien d explicite a l ecran : un double clic rapide sur « Demo einschalten » lance deux photographies completes ; DiagnoseView n a qu un « busy » local (comme le commentaire du fichier le dit lui-meme, l.63-66), pas un verrou partage. Une demo issue de ce double appel peut manquer une semaine ou une piece jointe sans aucun message d erreur.",
+        "explication": "Constat de la pose des neuf faits K4 (12.10, registre ROT/zweifel), mis en forme et vérifié par M4 sur v2-socle 2a137d028, chaque ligne citée relue. Classe A. Traité avec les correctifs d après test ; le LAUF 4 joue le défaut tel que la source le fait."
+      }
+    },
+    {
+      "id": "DEF:VT2609#111",
+      "art": "defaut",
+      "quelle": "docs/AUTOPILOT/VT2609/BEFUNDE.jsonl",
+      "ort": "ligne 111",
+      "titel": "DEBRANCHER NE VIDE RIEN : LA COPIE SURVIT AU GESTE QUI DEVRAIT L ETEINDRE.",
+      "entscheidung": "element",
+      "rattache": "funktion:BE|master|master-demo-globale-off",
+      "tag": "2026-11-26",
+      "profil": "master",
+      "pruefen": "À l écran : Rien de visible a l ecran apres « Demo AUSSCHALTEN » : aucune indication, nulle part, que la copie profonde du monde reel prise a l allumage (salaires via state:lohn, documents personnels, messages de chat, photos de Mitarbeiter) reste lisible sous les cles demo: tant que personne ne rallume ou ne lance un Werksreset. Correctif proposé : Appeler demoRaumLeeren() (ou au moins purger les magasins sensibles : state:lohn, state:verwaltung.maDokumente, state:msgs, state:chatindex/file) depuis globalDemoDeaktivieren lui-meme, ou documenter explicitement cette remanence a l ecran (DiagnoseView) si elle est acceptee comme telle.",
+      "code": [
+        "src/modules/demo/global.js:213"
+      ],
+      "symbole": [
+        {
+          "datei": "src/modules/demo/global.js",
+          "symbol": "globalDemoDeaktivieren"
+        }
+      ],
+      "kontrolle": {
+        "am": "2026-10-12",
+        "verdict": "defaut-a-jouer",
+        "gravite": "donnees",
+        "lire_a_l_ecran": "Rien de visible a l ecran apres « Demo AUSSCHALTEN » : aucune indication, nulle part, que la copie profonde du monde reel prise a l allumage (salaires via state:lohn, documents personnels, messages de chat, photos de Mitarbeiter) reste lisible sous les cles demo: tant que personne ne rallume ou ne lance un Werksreset.",
+        "explication": "Constat de la pose des neuf faits K4 (12.10, registre ROT/zweifel), mis en forme et vérifié par M4 sur v2-socle 2a137d028, chaque ligne citée relue. Classe A. Traité avec les correctifs d après test ; le LAUF 4 joue le défaut tel que la source le fait."
+      }
+    },
+    {
+      "id": "DEF:VT2609#112",
+      "art": "defaut",
+      "quelle": "docs/AUTOPILOT/VT2609/BEFUNDE.jsonl",
+      "ort": "ligne 112",
+      "titel": "LA GARDE EXISTE DANS LE CODE, ELLE EST DESARMEE PAR SON SEUL APPELANT.",
+      "entscheidung": "element",
+      "rattache": "funktion:BE|master|master-baustellen-waisen",
+      "tag": "2026-11-27",
+      "profil": "master",
+      "pruefen": "À l écran : Rien ne distingue cette porte des autres a l ecran, et c est le defaut : le bouton « Verwaiste Baustellendaten loeschen » fonctionne identiquement quel que soit le profil qui l ouvrirait, puisque le seul frein reel est le ROUTAGE (la vue « diagnose », exclusive au master) et non la porte elle-meme. Correctif proposé : Passer drole depuis DiagnoseView.jsx:902 (le role de session y est deja connu ailleurs dans le meme fichier), et faire dependre le vert du Gate Sweep sur WRONG ACTOR/LIVE RIGHT REMOVED de la presence de l argument transmis par l appelant, pas seulement de la ligne qui invoque la garde.",
+      "code": [
+        "src/lib/baustelleCascade.js:96"
+      ],
+      "symbole": [
+        {
+          "datei": "src/lib/baustelleCascade.js",
+          "symbol": "verwaisteBaustellendatenBereinigen"
+        }
+      ],
+      "kontrolle": {
+        "am": "2026-10-12",
+        "verdict": "defaut-a-jouer",
+        "gravite": "droits",
+        "lire_a_l_ecran": "Rien ne distingue cette porte des autres a l ecran, et c est le defaut : le bouton « Verwaiste Baustellendaten loeschen » fonctionne identiquement quel que soit le profil qui l ouvrirait, puisque le seul frein reel est le ROUTAGE (la vue « diagnose », exclusive au master) et non la porte elle-meme.",
+        "explication": "Constat de la pose des neuf faits K4 (12.10, registre ROT/zweifel), mis en forme et vérifié par M4 sur v2-socle 2a137d028, chaque ligne citée relue. Classe A. Traité avec les correctifs d après test ; le LAUF 4 joue le défaut tel que la source le fait."
       }
     }
   ],

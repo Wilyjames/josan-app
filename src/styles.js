@@ -614,7 +614,11 @@ td.r,th.r{white-space:nowrap}
 .wm-slot-b{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px}
 .wm-slot-ic{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:${C.primPale};color:var(--tx-gold);font-size:var(--fs-3xl);font-weight:700;border:1px solid ${C.primSoft};transition:all .14s}
 .wm-slot:hover .wm-slot-ic{background:linear-gradient(180deg,${C.primSoft},${C.prim});color:#221A08;border-color:${C.prim}}
-.wm-slot-t{font-size:var(--fs-xxs);font-weight:800;letter-spacing:.8px;text-transform:uppercase;color:${C.slate2};transition:color .14s}
+/* 12.10.2026 · phase D : la couleur de cette base etait MORTE. Une seconde
+   ecriture de .wm-slot-t, plus bas et a specificite egale, la remplacait a
+   chaque fois. Elle part avec le quartier (regle 2.1 du document : une
+   ecriture morte s en va, et le plafond descend avec elle). */
+.wm-slot-t{font-size:var(--fs-xxs);font-weight:800;letter-spacing:.8px;text-transform:uppercase;transition:color .14s}
 .wm-slot:hover .wm-slot-t{color:${C.primDeep}}
 .bcard-flash{outline:3px solid ${C.prim};outline-offset:3px;border-radius:var(--r2)}
 
@@ -733,7 +737,7 @@ td.r,th.r{white-space:nowrap}
 /* .antrag-ic portait sa couleur EN LIGNE dans le JSX ; le bleu de la maison
    devient une classe, comme ses soeurs. Blanc sur le bleu de la maison : 6,1:1. */
 .antrag-ic.blau{background:${C.blue}}
-.antrag-body{flex:1}.antrag-t{font-size:var(--fs-lg)}.antrag-d{font-size:var(--fs-md);color:${C.ink2};margin-top:3px}
+.antrag-body{flex:1}.antrag-t{font-size:var(--fs-lg)}.antrag-d{font-size:var(--fs-md);color:var(--tx-body);margin-top:3px}
 .antrag-m{font-size:var(--fs-xs);color:var(--tx-muted);margin-top:4px}
 .antrag-btns{display:flex;gap:8px}
 .antrag-btns .ok{background:${C.green};color:#fff;border:none;padding:9px 14px;border-radius:10px;font-weight:800;font-size:var(--fs-sm)}
@@ -916,7 +920,7 @@ td.r,th.r{white-space:nowrap}
 .mp.center{display:flex;justify-content:center;margin-bottom:14px}
 .mp button{width:34px;height:34px;border-radius:10px;border:1.5px solid ${C.line};background:#fff;font-size:var(--fs-xl);cursor:pointer;color:${C.ink};font-weight:800}
 .mp button:disabled{opacity:.3;cursor:default}
-.mp-l{font-weight:var(--fw-stark);font-size:var(--fs-lg);color:${C.ink};min-width:160px;text-align:center}
+.mp-l{font-weight:var(--fw-stark);font-size:var(--fs-lg);color:var(--tx-body);min-width:160px;text-align:center}
 .sakra-chip{display:inline-flex;align-items:center;background:#FFF3CF;color:var(--tx-gold);font-weight:var(--fw-text);font-size:var(--fs-xxs);padding:3px 8px;border-radius:9px;letter-spacing:.3px}
 .ed-line2{display:flex;gap:8px;margin:-2px 0 10px;padding-left:88px}
 .ed-line2 .grow{flex:1;min-width:120px}
@@ -966,7 +970,7 @@ td.r,th.r{white-space:nowrap}
    Abteilung, et un écran de réception côté Disposition). */
 .chat-abt{margin-bottom:14px;padding:12px 14px;border:1px solid ${C.line};border-radius:16px;background:${C.card}}
 .chat-abt-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px;margin-bottom:10px}
-.chat-abt-h b{font-size:var(--fs-lg);color:${C.ink}}
+.chat-abt-h b{font-size:var(--fs-lg);color:var(--tx-body)}
 .chat-abt-gitter{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px}
 .chat-abt-karte{display:flex;align-items:center;gap:9px;text-align:left;width:100%;background:#fff;
   border:1px solid ${C.line};border-radius:12px;padding:9px 11px;cursor:pointer;position:relative}
@@ -1965,7 +1969,6 @@ img,svg,canvas,video{max-width:100%;height:auto}
 [data-theme=dark] .wm-col{background:#161C26;border-color:#28323F}
 [data-theme=dark] .wm-col.we{background:#12171F;border-color:#242E3B}
 [data-theme=dark] .wm-dh{border-bottom-color:#28323F}
-[data-theme=dark] .wm-dh .wm-d{color:#E4EAF2}
 [data-theme=dark] .wm-card,[data-theme=dark] .wm-slot{background:#1B222D;border-color:#28323F}
 [data-theme=dark] .wm-nm{color:#C4CEDA}
 [data-theme=dark] .wm-meta{color:#9AA6B4}
@@ -2082,9 +2085,22 @@ img,svg,canvas,video{max-width:100%;height:auto}
 /* En-tête du jour : grand numéro serif + jour, filet or « heute » */
 .wm-dh{border-bottom:1px solid #EBE4D7;padding:2px 4px 11px;align-items:baseline;gap:9px;position:relative}
 .wm-dh .wm-n{font-size:var(--fs-3xl);font-weight:600;color:#1A2738;letter-spacing:0}
-.wm-dh .wm-d{font-size:var(--fs-xs);font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#9AA0A8}
+/* 12.10.2026 · LAUF 4, phase D · le quartier du Wochenplan (M3 : wm-d 50x+20x,
+   wm-n 20x, wm-slot-t 20x+10x). CE QUE LA MESURE A RENVERSE : ces defauts ne
+   sont PAS du sombre, ils sont du CLAIR. Le sombre a deja ses reprises et il
+   passe AA (4,63 et 6,83) ; c est l ivoire de la maison qui portait des textes
+   a 2,36 et 2,48. Et le fond que M3 a lu vaut rgba(0,0,0,0) sur chacun de ces
+   defauts : sa recette ne remonte pas jusqu au fond PEINT, donc ses ratios
+   disent le bon chiffre par hasard ici, et ne le diraient pas ailleurs.
+   AUCUNE COULEUR NEUVE : les deux teintes viennent de jetons qui existent, et
+   le plafond ne monte pas. La hierarchie reste celle d avant, en lisible :
+   la semaine affirmee (--tx-body, 7,72 sur l ivoire), le week-end adouci
+   (--tx-muted, 5,53) ; le week-end n a pas de fond propre, la distinction ne
+   tient donc qu a la couleur et elle devait rester VISIBLE des deux cotes.
+   Preuve : src/__tests__/lauf4/harmonie-sombre-wochenplan.test.js */
+.wm-dh .wm-d{font-size:var(--fs-xs);font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--tx-body)}
 .wm-today{margin-left:auto;font-size:var(--fs-3xs);font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#8F6E2C}
-.wm-col.we .wm-dh .wm-n,.wm-col.we .wm-dh .wm-d{color:#A9A399}
+.wm-col.we .wm-dh .wm-n,.wm-col.we .wm-dh .wm-d{color:var(--tx-muted)}
 .wm-col.today .wm-dh{border-bottom-color:transparent}
 .wm-col.today .wm-dh:after{content:"";position:absolute;left:4px;right:4px;bottom:-1px;height:2px;border-radius:2px;background:linear-gradient(90deg,#B0893C,#E4D3A6)}
 .wm-col.today .wm-dh .wm-n{color:#8F6E2C}
@@ -2153,7 +2169,7 @@ img,svg,canvas,video{max-width:100%;height:auto}
 .wm-slot:hover{border-color:#E4D3A6;background:rgba(176,137,60,.05);box-shadow:none;transform:none}
 .wm-slot-ic{width:28px;height:28px;border-radius:50%;border:1px solid #D8CBAF;background:transparent;color:#9C8442;font-size:var(--fs-lg);font-weight:400;display:flex;align-items:center;justify-content:center;transition:all .15s}
 .wm-slot:hover .wm-slot-ic{border-color:#B0893C;color:#8F6E2C;background:rgba(176,137,60,.08)}
-.wm-slot-t{font-size:var(--fs-3xs);font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#9AA0A8;transition:color .15s}
+.wm-slot-t{font-size:var(--fs-3xs);font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--tx-muted);transition:color .15s}
 .wm-slot:hover .wm-slot-t{color:#8F6E2C}
 .wm-add{border:1px dashed #E0D6C4;color:#9AA0A8;background:transparent;border-radius:10px;font-size:var(--fs-xs);font-weight:700;padding:9px}
 .wm-add:hover{border-color:#E4D3A6;color:#8F6E2C}
@@ -2166,8 +2182,15 @@ img,svg,canvas,video{max-width:100%;height:auto}
 [data-theme=dark] .wm-range{color:#8B96A4}
 [data-theme=dark] .wm-dh{border-bottom-color:#26313F}
 [data-theme=dark] .wm-dh .wm-n{color:#EAF0F6}
-[data-theme=dark] .wm-dh .wm-d{color:#7B8695}
-[data-theme=dark] .wm-col.we .wm-dh .wm-n,[data-theme=dark] .wm-col.we .wm-dh .wm-d{color:#6C7784}
+/* 12.10.2026 · phase D, suite du quartier : LES REPRISES SOMBRES D ICI NE
+   FAISAIENT QUE REPETER, MAL, CE QUE LES JETONS DISENT. Trois sont parties.
+   · [data-theme=dark] .wm-dh .wm-d etait ecrite DEUX fois, a #E4EAF2 puis a
+     #7B8695 : un doublon qui divergeait, dont la seconde gagnait (4,63).
+   · [data-theme=dark] .wm-col.we ... rendait 3,75, SOUS le seuil AA, et M3 ne
+     l avait pas vu (son chemin n a pas .wm-col ; je l ai trouve en mesurant la
+     correction du clair). Un defaut de plus, ferme au passage.
+   Les jetons rendent maintenant 7,70 pour la semaine et 6,78 pour le week-end,
+   avec la meme hierarchie qu en clair. */
 [data-theme=dark] .wm-today,[data-theme=dark] .wm-col.today .wm-dh .wm-n{color:#E4C98D}
 [data-theme=dark] .wm-col.today .wm-dh:after{background:linear-gradient(90deg,#D8B978,#4A3D22)}
 [data-theme=dark] .wm-card{background:#161F2C;border-color:#28323F;box-shadow:0 1px 2px rgba(0,0,0,.3),0 8px 20px rgba(0,0,0,.32)}
@@ -2189,7 +2212,6 @@ img,svg,canvas,video{max-width:100%;height:auto}
 [data-theme=dark] .wm-slot{border-color:#38414E}
 [data-theme=dark] .wm-slot:hover{border-color:#4A3D22;background:rgba(216,185,120,.06)}
 [data-theme=dark] .wm-slot-ic{border-color:#4A3D22;color:#C9A75F}
-[data-theme=dark] .wm-slot-t{color:#7B8695}
 
 /* ===== V25 · Atelier — éditeur Kasten dessiné + bandeau stats calmés ===== */
 /* En-tête de l'éditeur : fini le navy → clair, nom serif encre, accents or */
@@ -2556,7 +2578,7 @@ img,svg,canvas,video{max-width:100%;height:auto}
 .kfs-umweg{border:1.5px dashed ${C.line};border-radius:13px;padding:10px;display:flex;flex-direction:column;gap:7px}
 .kfs-umweg.miss{border-color:${C.amber};background:${C.amberSoft}}
 .kfs-un{font-size:var(--fs-xxs);font-weight:900;color:var(--tx-muted);letter-spacing:.5px;text-transform:uppercase}
-.kfs-umweg .linkbtn.del,.linkbtn.del{color:${C.red}}
+.kfs-umweg .linkbtn.del,.linkbtn.del{color:var(--st-gefahr)}
 .kfs-hr{display:flex;flex-direction:column;gap:7px;border-top:1px dashed ${C.line};padding-top:10px;margin-top:4px}
 .kfs-nav{display:flex;gap:10px;align-items:center}
 .kfs-nav .grow{flex:1}
@@ -3022,7 +3044,18 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
 /* ---- P5 : coin todo (calendrier, segments, organisation, messages) ---- */
 .td-seg{display:inline-flex;border:1px solid ${C.line};border-radius:10px;overflow:hidden}
 .td-seg button{background:#fff;border:none;padding:6px 12px;font-size:var(--fs-sm);font-weight:700;color:var(--tx-muted);cursor:pointer}
-.td-seg button.on{background:${C.prim};color:#221A08}
+/* 12.10.2026 · LAUF 4, phase D · sombre (M3 : ratio 1,00, le texte EXACTEMENT
+   de la couleur de son fond). LE BOUTON ACTIF AVAIT PERDU SON FOND, PAS SA
+   COULEUR. En clair il est dore (#B0893C) avec un texte presque noir, et c est
+   juste : 5,32. En sombre, [data-theme=dark] .td-seg button repeint TOUS les
+   boutons du segment en #151B24 (meme specificite que la regle du bouton
+   actif, et posee plus bas, donc elle gagne le fond), tandis qu une seconde
+   reprise reaffirmait le texte noir sur ce fond sombre. Resultat : invisible.
+   Le fond dore revient donc au bouton actif en sombre, par le JETON --akzent
+   (#D4BC85 la-bas) : le texte noir y rend 9,29, et la distinction actif /
+   inactif tient de nouveau au fond, pas a la couleur du texte. Le clair cite
+   le meme jeton au lieu de la couleur en dur : une de moins au plafond. */
+.td-seg button.on{background:var(--akzent);color:#221A08}
 .td-cal{border:1px solid ${C.line};border-radius:14px;overflow:hidden;background:#fff}
 .td-cal-h{display:flex;align-items:center;justify-content:center;gap:14px;padding:8px;background:${C.shell};border-bottom:1px solid ${C.line}}
 .td-cal-h b{font-size:var(--fs-lg);min-width:150px;text-align:center;color:var(--tx-body)}
@@ -3069,7 +3102,7 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
 [data-theme=dark] .td-cal-d:hover{background:#1B222D}
 [data-theme=dark] .td-cal-d.sel{background:#26221A}
 [data-theme=dark] .td-org{background:#1B222D}
-[data-theme=dark] .td-seg button.on{color:#221A08}
+[data-theme=dark] .td-seg button.on{background:var(--akzent);color:#221A08}
 
 /* ---- P5 : Notation & Stellungnahme ---- */
 .k2-strip.st-banner{background:${C.redSoft};border-top:1px solid #F0C9C9;border-bottom:1px solid #F0C9C9}
@@ -14542,7 +14575,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
 .wm-ecke,.wm-kopf{position:sticky;top:0;z-index:3;background:${C.paper}}
 .wm-ecke{left:0;z-index:4;display:flex;align-items:flex-end;padding:2px 10px 11px;border-bottom:1px solid ${C.wmLinie}}
 .wm-ecke-t{font-size:var(--fs-xs);font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:${C.slate}}
-.wm-kopf.we .wm-n,.wm-kopf.we .wm-d{color:${C.wmWe}}
+.wm-kopf.we .wm-n,.wm-kopf.we .wm-d{color:var(--tx-muted)}
 .wm-kopf.today{border-bottom:2px solid ${C.prim}}
 .wm-kopf.today .wm-n{color:${C.wmHeute}}
 .wm-zl{position:sticky;left:0;z-index:2;background:${C.paper};border:1px solid ${C.line};border-radius:13px;padding:11px 12px;display:flex;flex-direction:column;gap:5px;cursor:pointer;min-width:0;box-shadow:4px 0 10px -8px rgba(26,39,56,.25)}
@@ -16733,7 +16766,13 @@ textarea.mam-inp{min-height:calc(var(--tap) * 2);resize:vertical}
 /* L onglet Tutorial, en haut du menu du bureau et dans la tete du Mitarbeiter. */
 .tut-tor{display:flex;align-items:center;justify-content:center;gap:var(--sp-2);min-height:var(--tap);padding:0 var(--sp-3);border:1px solid var(--akzent);border-radius:var(--r-s);background:var(--akzent-weich);color:var(--tinte);font:inherit;font-size:var(--fs-lg);font-weight:800;cursor:pointer}
 .mahead-r>.tut-tor{padding:0 var(--sp-2);font-size:var(--fs-md)}
-@media print{.tut-schleier,.tut-halo,.tut-finger,.tut-karte,.tut-blatt,.tut-leiste,.tut-tor,.tut-vitre{display:none}}
+/* 12.10.2026 · K16, phase 1 : l amorce du tutoriel integre, posee sur l ecran
+   lui-meme. Drapeau ferme, le composant rend null : ces regles ne peignent
+   rien tant que la bascule ne s ouvre pas. */
+.tut-anstoss{display:inline-flex;align-items:center;gap:var(--sp-1);min-height:var(--tap);padding:0 var(--sp-2);border:1px solid var(--akzent);border-radius:var(--r-s);background:var(--akzent-weich);color:var(--tinte);font:inherit;font-size:var(--fs-md);font-weight:800;cursor:pointer}
+.tut-anstoss:focus-visible{outline:none;box-shadow:var(--ring)}
+.tut-anstoss-stand{font-size:var(--fs-sm);font-weight:700;opacity:.85}
+@media print{.tut-schleier,.tut-halo,.tut-finger,.tut-karte,.tut-blatt,.tut-leiste,.tut-tor,.tut-anstoss,.tut-vitre{display:none}}
 /* 02.10.2026 · Wortlaut 360 ; Wortlaut 361 : LA FEUILLE DU TUTORIAL, PREMIUM. Une tete
    bleu nuit au filet d or, comme le menu de la maison ; le nom du profil en
    grand ; une barre d or pour le chemin parcouru ; puis des cartes blanches,

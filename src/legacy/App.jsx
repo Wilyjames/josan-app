@@ -609,6 +609,9 @@ import { setGlobalDemo, kuerzlichGeschrieben, antwortAnwenden } from "../lib/sto
 import TutorialHost, { TutorialLeiste } from "../modules/tutorial/TutorialHost.jsx";
 import { tutorialAuftrag, tutorialBeenden } from "../modules/tutorial/sitzung.js";
 import { demoRolle as tutorialRolle } from "../lib/tutorial/welt.js";
+// 12.10.2026 · K16, phase 1 : l'amorce du tutoriel intégré, sous drapeau
+// FERMÉ (josan:tutorial:integriert). Fermé, elle rend null partout.
+import TutorialAnstoss from "../modules/tutorial-integriert/TutorialAnstoss.jsx";
 // n°370 — les trois champs de PAIE ne vivent plus dans `app:stammdaten` :
 // les cinq lectures les re-fusionnent, les trois écritures les en séparent.
 import { LOHNSAETZE_KEY, stammdatenLesen, stammdatenSchreiben, lohnsaetzeMerken, gemerkteLohnsaetze, verschmelzen } from "../lib/lohnsaetze.js";
@@ -5504,6 +5507,10 @@ function Dispo(props){
             un chantier dont on n'a pas reçu d'avis. */}
         {["plan","bilanz","wa","unbest","fuel","material","ln","durchfuehrung","msgs"].includes(view)&&week&&<WeekPicker data={data} wi={wi} setWi={setWi}/>}
         <div className="mainbar-tools no-print">
+          {/* 12.10.2026 · K16, phase 1 : l'amorce du tutoriel intégré de CETTE
+              vue (concept KONZEPT-TUTORIAL-INTEGRIERT-2026-10-12.md, section 8).
+              Drapeau fermé par défaut : elle rend null, le rendu ne bouge pas. */}
+          <TutorialAnstoss profil={drole} sicht={view} onOeffnen={props.onTutorial}/>
           {/* Sentinelle matériel : émet « Rückgabe fällig » (dernier détenteur +
               Materialwirtschaft) dès qu'un Einsatz fini a du matériel dehors —
               ids déterministes, remplace au lieu d'empiler. Rend null. */}
@@ -19334,6 +19341,10 @@ function MA({data,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise,conf,se
       <div className="mahead-r">
         {/* 02.10.2026 · Wortlaut 346 : l onglet « Tutorial », en haut, pour le Mitarbeiter aussi. */}
         {/* Wortlaut 364 : dans la tête du Mitarbeiter, le point a la forme de ses voisins (recherche, cloche) : un bouton d icône, son nom en infobulle et pour le lecteur d écran. */}<button type="button" className="iconbtn no-print" data-anker="ma-tutorial" title={tt("Tutorial")} aria-label={tt("Tutorial")} onClick={()=>onTutorial&&onTutorial(tab)}>🎓</button>
+        {/* 12.10.2026 · K16, phase 1 : l'amorce du tutoriel intégré de CET
+            onglet, sous drapeau fermé (rend null tant que la bascule ne
+            s'ouvre pas, concept KONZEPT-TUTORIAL-INTEGRIERT-2026-10-12.md). */}
+        <TutorialAnstoss profil="mitarbeiter" sicht={tab} onOeffnen={onTutorial}/>
         <JosanWahl className="lang-sel ma-lang" disabled={nurLesen}
           title={nurLesen?tt(MA_ANSICHT_SPERRWORT):tt("Sprache / Language")} value={me?.sprache||"de"}
           onChange={e=>{if(nurLesen)return sperrHinweis();const v=e.target.value;
