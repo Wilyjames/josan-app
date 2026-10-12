@@ -5330,7 +5330,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "bueroRepository.eintragen : BueroTab.jsx (champs et bouton Erfassen) n'a aucun data-anker, vérifié par un autre lot sur la même porte"
    },
    "text": "Octobre est déjà clos : une saisie d'octobre est refusée avec son motif"
   },
