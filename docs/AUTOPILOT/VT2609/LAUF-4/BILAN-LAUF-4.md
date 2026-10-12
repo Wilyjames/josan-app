@@ -1,30 +1,30 @@
 # LAUF 4 : bilan des trois semaines, du 26.11 au 16.12.2026, et 7 jours d'hiver (24.12.2026, 25.12.2026, 26.12.2026, 31.12.2026, 04.01.2027, 06.01.2027, 07.01.2027)
 
-Rendu par `scripts/v10/lauf4/bilan.mjs` le 2026-10-12 21:51 (UTC). Forme : `BILAN-VORLAGE.md`. Chaque jour a son bilan, `BILAN-<jour>.md`, qui porte la journée entière de chaque profil. Un geste sans preuve n'est jamais vert ; un inconnu se dit inconnu.
+Rendu par `scripts/v10/lauf4/bilan.mjs` le 2026-10-12 22:25 (UTC). Forme : `BILAN-VORLAGE.md`. Chaque jour a son bilan, `BILAN-<jour>.md`, qui porte la journée entière de chaque profil. Un geste sans preuve n'est jamais vert ; un inconnu se dit inconnu.
 
 ## 1. Ce que Wilfrid doit savoir
 
-1. Joué : 7236 gestes au Drehbuch sur 28 jours, 1941 joués au banc et 0 à l'écran.
-2. Au banc : 1941 joués sur 7236, 927 verts (12,8 %), 503 rouges, 0 bloqué, 2 en échec de l'outil, 509 sans l'objet du monde, 0 sans verdict, 0 vert sans preuve ; 4769 non joués, 0 sauté et 526 non jouables ; contrôles du Gate Sweep : 2414 essayés, 1523 verts, 683 rouges, 208 non jouables.
-3. À l'écran : 0 joué sur 7236, 0 vert (0 %), 0 rouge, 0 bloqué, 0 en échec de l'outil, 0 sans l'objet du monde, 0 sans verdict, 0 vert sans preuve ; 5781 non joués, 0 sauté et 1455 non jouables ; contrôles du Gate Sweep : inconnu.
-4. Juste (oracle, banc et écran égaux, deux preuves vertes) : 0 sur 7236 gestes comparés (0 %).
+1. Joué : 7267 gestes au Drehbuch sur 28 jours, 1941 joués au banc et 0 à l'écran.
+2. Au banc : 1941 joués sur 7267, 927 verts (12,8 %), 503 rouges, 0 bloqué, 2 en échec de l'outil, 509 sans l'objet du monde, 0 sans verdict, 0 vert sans preuve ; 4800 non joués, 0 sauté et 526 non jouables ; contrôles du Gate Sweep : 2414 essayés, 1523 verts, 683 rouges, 208 non jouables.
+3. À l'écran : 0 joué sur 7267, 0 vert (0 %), 0 rouge, 0 bloqué, 0 en échec de l'outil, 0 sans l'objet du monde, 0 sans verdict, 0 vert sans preuve ; 5812 non joués, 0 sauté et 1455 non jouables ; contrôles du Gate Sweep : inconnu.
+4. Juste (oracle, banc et écran égaux, deux preuves vertes) : 0 sur 7267 gestes comparés (0 %).
 5. Le comparateur par classe : PASS 0, A 955, B 0, C 0, I 2, M 599, OFFEN 5724.
 6. Défauts de l'app trouvés (classes A, B et C) : 955 ; A sur `fahrgemeinschaft|fg-bestaetigen|B01-M03#v3` (« Fahrgemeinschaft B01 2026-11-26 » : oracle "Fahrer M03 · M05", banc null) ; A sur `fahrgemeinschaft|fg-bestaetigen|B02-M09#v3` (« Fahrgemeinschaft B02 2026-11-26 » : oracle "Fahrer M09 · M06", banc null) ; et 953 autres au §6.
 7. Profils : 31 profils ont joué (chaque Mitarbeiter sous son compte), dont 0 entièrement vert au banc et à l'écran.
 8. Chaînes : 0 verte sur 17 (17 portent au moins un geste) ; liens : 0 joué des deux côtés, 1881 ouverts sur 1670 au registre.
 9. Oracle au banc : fermé 0 soir sur 28, ouvert 7, sans jugement 21, inconnu 0 ; à l'écran aux jalons : 30.11 rien à juger, aucune valeur ne cite l'oracle, 05.12 pas encore jugé, 4 gestes citent l'oracle, 09.12 pas encore jugé, 10 gestes citent l'oracle, 16.12 rien à juger, aucune valeur ne cite l'oracle ; volume écrit dans la base : inconnu (non mesuré).
-10. Ce qui bloque : 6309 gestes ne sont pas verts au banc : l'écran ne se joue pas avant (§8) ; preuves d'écran absentes ou illisibles pour 28 jours ; 1610 gestes se déclarent non jouables, avec leur motif ; 601 écarts ouverts de l'outil ou du monde (classes I et M) ; et 1 autre point au §10.
+10. Ce qui bloque : 6340 gestes ne sont pas verts au banc : l'écran ne se joue pas avant (§8) ; preuves d'écran absentes ou illisibles pour 28 jours ; 1610 gestes se déclarent non jouables, avec leur motif ; 601 écarts ouverts de l'outil ou du monde (classes I et M) ; et 1 autre point au §10.
 
 ## 2. Les trois semaines de chaque profil
 
 ### master
 
-447 gestes sur 21 jours, 0 vert au banc et à l'écran.
+448 gestes sur 21 jours, 0 vert au banc et à l'écran.
 
 | Jour | Gestes | De | À | Banc vert | Écran vert | Justes | Ce qui reste ouvert |
 |---|---|---|---|---|---|---|---|
 | jeudi 26.11.2026, jour 1 | 49 | 06:55 | 23:01 | 11 | 0 | 0 | 06:55 T12 ① La LAGE est l'écran d'arrivée : l'Assistant… (banc vert, écran non joué, OFFEN) ; 07:00 Diagnose D0 relue après le J0 (les onze auto-cont… (banc vert, écran non joué, OFFEN) ; 07:05 Les 30 comptes de test sont contrôlés (banc vert, écran non joué, OFFEN) ; et 46 autres |
-| vendredi 27.11.2026, jour 2 | 52 | 07:20 | 21:39 | 7 | 0 | 0 | 07:20 Dix questions dont la réponse est un nombre ; cha… (banc vert, écran non joué, OFFEN) ; 07:40 T12 ⑤ La réponse se LIT bien (synthèse en tête, f… (banc non jouable, écran non joué, OFFEN) ; 08:12 Administrator ouvre l'écran « Berichte » et en co… (banc vert, écran non joué, OFFEN) ; et 49 autr… |
+| vendredi 27.11.2026, jour 2 | 53 | 07:20 | 21:39 | 7 | 0 | 0 | 07:20 Dix questions dont la réponse est un nombre ; cha… (banc vert, écran non joué, OFFEN) ; 07:40 T12 ⑤ La réponse se LIT bien (synthèse en tête, f… (banc non jouable, écran non joué, OFFEN) ; 08:12 Administrator ouvre l'écran « Berichte » et en co… (banc vert, écran non joué, OFFEN) ; et 50 autr… |
 | samedi 28.11.2026, jour 3 | 79 | 08:00 | 21:43 | 12 | 0 | 0 | 08:00 « Verbunden » : l'Assistant lie deux faits de mod… (banc vert, écran non joué, OFFEN) ; 08:18 Administrator ouvre l'écran « Koordination » et e… (banc vert, écran non joué, OFFEN) ; 10:24 Administrator ouvre l'écran « Auto ↔ Mitarbeiter… (banc vert, écran non joué, OFFEN) ; et 76 autres |
 | dimanche 29.11.2026, jour 4 | 41 | 07:30 | 19:55 | 14 | 0 | 0 | 07:30 Le master ouvre 🎓 Tutorial : ses cinq chapitres… (banc non jouable, écran non jouable, OFFEN) ; 07:32 Le profil master joue son chapitre « adm-konten-r… (banc non jouable, écran non joué, OFFEN) ; 07:50 Le master quitte le Übungsmodus : rien de ce que… (banc non joué, écran non jouable, OFFE… |
 | lundi 30.11.2026, jour 5 | 27 | 08:30 | 20:16 | 5 | 0 | 0 | 08:30 Administrator ouvre l'écran « Ziele » et en consu… (banc vert, écran non joué, OFFEN) ; 10:36 Administrator ouvre l'écran « Fahrzeugpostfach »… (banc vert, écran non joué, OFFEN) ; 13:00 Was hat Josan verhindert ?, la semaine choisie et… (banc non joué, écran non jouable, OFFEN) ; et 24 autres |
@@ -47,14 +47,14 @@ Rendu par `scripts/v10/lauf4/bilan.mjs` le 2026-10-12 21:51 (UTC). Forme : `BILA
 
 ### gf
 
-695 gestes sur 21 jours, 0 vert au banc et à l'écran.
+697 gestes sur 21 jours, 0 vert au banc et à l'écran.
 
 | Jour | Gestes | De | À | Banc vert | Écran vert | Justes | Ce qui reste ouvert |
 |---|---|---|---|---|---|---|---|
 | jeudi 26.11.2026, jour 1 | 134 | 07:20 | 22:52 | 3 | 0 | 0 | 07:20 La GF lit le Morgen-Digest (banc vert, écran non joué, OFFEN) ; 07:30 La GF pose les vingt Ziele (banc non joué, écran non jouable, OFFEN) ; 07:35 T11 ① Le Digest du matin et les vingt Ziele sont… (banc rouge, écran non joué, A) ; et 131 autres |
 | vendredi 27.11.2026, jour 2 | 47 | 08:00 | 21:22 | 2 | 0 | 0 | 08:00 Le Schwarzes Brett publie un Aushang (cible, pièc… (banc non joué, écran non jouable, OFFEN) ; 08:30 Krankmeldung (AU) de M10 : décision genehmigt (banc non joué, écran non jouable, OFFEN) ; 09:30 Vorschuss de M04 (200 €) genehmigt (banc non joué, écran non jouable, OFFEN) ; et 44 autres |
-| samedi 28.11.2026, jour 3 | 128 | 06:30 | 21:48 | 6 | 0 | 0 | 06:30 La Geschäftsführung voit la pénalité de fiabilité… (banc monde sans l'objet, écran non joué, M) ; 07:05 La note de M01 ne garde rien de l'erreur (banc monde sans l'objet, écran non joué, M) ; 12:30 Geschäftsführung ouvre l'écran « Lage » et en con… (banc vert, écran non joué, OFFEN) ; et 125… |
-| dimanche 29.11.2026, jour 4 | 89 | 07:33 | 20:56 | 4 | 0 | 0 | 07:33 Le profil gf joue son chapitre « gf-stand-des-hau… (banc non jouable, écran non joué, OFFEN) ; 12:36 Geschäftsführung ouvre l'écran « Josan-Assistent… (banc vert, écran non joué, OFFEN) ; 13:00 Alle Aufgaben › Aufgabe prüfen (abschließen ou re… (banc non jouable, écran non jouable, OFFEN) ; e… |
+| samedi 28.11.2026, jour 3 | 129 | 06:30 | 21:48 | 6 | 0 | 0 | 06:30 La Geschäftsführung voit la pénalité de fiabilité… (banc monde sans l'objet, écran non joué, M) ; 07:05 La note de M01 ne garde rien de l'erreur (banc monde sans l'objet, écran non joué, M) ; 12:12 Lage de Geschäftsführung consultée sous les trois… (banc non joué, écran non joué) ; et 126 aut… |
+| dimanche 29.11.2026, jour 4 | 90 | 07:33 | 20:56 | 4 | 0 | 0 | 07:33 Le profil gf joue son chapitre « gf-stand-des-hau… (banc non jouable, écran non joué, OFFEN) ; 12:18 Geschäftsführung relit sur sa Lage les faits qu'u… (banc non joué, écran non joué) ; 12:36 Geschäftsführung ouvre l'écran « Josan-Assistent… (banc vert, écran non joué, OFFEN) ; et 87 autres |
 | lundi 30.11.2026, jour 5 | 79 | 08:30 | 21:13 | 5 | 0 | 0 | 08:30 Krankmeldung (AU) de M06 : décision genehmigt (banc non joué, écran non jouable, OFFEN) ; 08:31 Urlaubsantrag de M15 : décision genehmigt (banc non joué, écran non jouable, OFFEN) ; 09:30 Vorschuss de M12 (150 €) genehmigt (banc non joué, écran non jouable, OFFEN) ; et 76 autres |
 | mardi 01.12.2026, jour 6 | 14 | 07:10 | 18:17 | 3 | 0 | 0 | 07:10 La GF retire le droit d'écriture kraftstoff penda… (banc non joué, écran non jouable, OFFEN) ; 07:20 Le droit est rendu (banc non joué, écran non jouable, OFFEN) ; 08:00 Geschäftsführung ouvre l'écran « PSA & Kleidung »… (banc vert, écran non joué, OFFEN) ; et 11 autres |
 | mercredi 02.12.2026, jour 7 | 18 | 08:06 | 18:43 | 3 | 0 | 0 | 08:06 Geschäftsführung ouvre l'écran « Medizin. Unterla… (banc vert, écran non joué, OFFEN) ; 08:30 Krankmeldung (AU) de M02 : décision genehmigt (banc non joué, écran non jouable, OFFEN) ; 08:31 Krankmeldung (AU) de M08 : décision genehmigt (banc non joué, écran non jouable, OFFEN) ; et 15 autres |
@@ -103,7 +103,7 @@ Rendu par `scripts/v10/lauf4/bilan.mjs` le 2026-10-12 21:51 (UTC). Forme : `BILA
 
 ### einsatzleiter
 
-1027 gestes sur 23 jours, 0 vert au banc et à l'écran.
+1034 gestes sur 23 jours, 0 vert au banc et à l'écran.
 
 | Jour | Gestes | De | À | Banc vert | Écran vert | Justes | Ce qui reste ouvert |
 |---|---|---|---|---|---|---|---|
@@ -111,16 +111,16 @@ Rendu par `scripts/v10/lauf4/bilan.mjs` le 2026-10-12 21:51 (UTC). Forme : `BILA
 | vendredi 27.11.2026, jour 2 | 54 | 04:30 | 21:28 | 2 | 0 | 0 | 04:30 Schicht M01 · VT2609-B01 Frankfurt · 150 SA · 06:… (banc non joué, écran non jouable, OFFEN) ; 04:31 Schicht M02 · VT2609-B05 Darmstadt · 175 SA W · 1… (banc non joué, écran non jouable, OFFEN) ; 04:32 Schicht M03 · VT2609-B01 Frankfurt · 200 ARB · 06… (banc non joué, écran non jouable, OFFEN… |
 | samedi 28.11.2026, jour 3 | 106 | 04:30 | 21:47 | 2 | 0 | 0 | 04:30 Schicht M01 · VT2609-B05 Darmstadt · 250 BAE · 06… (banc non joué, écran non jouable, OFFEN) ; 04:31 Schicht M02 · VT2609-B05 Darmstadt · 250 BAE · 06… (banc non joué, écran non jouable, OFFEN) ; 04:32 Schicht M03 · VT2609-B01 Frankfurt · 275 MO LF ·… (banc non joué, écran non jouable, OFFEN)… |
 | dimanche 29.11.2026, jour 4 | 220 | 04:30 | 21:18 | 9 | 0 | 0 | 04:30 Schicht M01 · VT2609-B01 Frankfurt · 300 SAS · 06… (banc non joué, écran non jouable, OFFEN) ; 04:31 Schicht M02 · VT2609-B05 Darmstadt · 350 HBÜP · 0… (banc non joué, écran non jouable, OFFEN) ; 04:32 Schicht M03 · VT2609-B01 Frankfurt · 325 BÜP · 06… (banc non joué, écran non jouable, OFFEN… |
-| lundi 30.11.2026, jour 5 | 62 | 04:30 | 21:01 | 1 | 0 | 0 | 04:30 Schicht M01 · VT2609-B01 Frankfurt · 325 BÜP · 06… (banc non joué, écran non jouable, OFFEN) ; 04:31 Schicht M02 · VT2609-B05 Darmstadt · 375 HIB · 06… (banc non joué, écran non jouable, OFFEN) ; 04:32 Schicht M03 · VT2609-B01 Frankfurt · 400 ATWS BED… (banc non joué, écran non jouable, OFFEN… |
-| mardi 01.12.2026, jour 6 | 24 | 04:30 | 19:15 | 1 | 0 | 0 | 04:30 Schicht M01 · VT2609-B05 Darmstadt · 100 SI · 06:… (banc non joué, écran non jouable, OFFEN) ; 04:31 Schicht M04 · VT2609-B07 Kaiserslautern · 225 ARB… (banc non joué, écran non jouable, OFFEN) ; 04:32 Schicht M06 · VT2609-B02 Mannheim · 375 HIB · 06:… (banc non joué, écran non jouable, OFFEN… |
+| lundi 30.11.2026, jour 5 | 63 | 04:30 | 21:01 | 1 | 0 | 0 | 04:30 Schicht M01 · VT2609-B01 Frankfurt · 325 BÜP · 06… (banc non joué, écran non jouable, OFFEN) ; 04:31 Schicht M02 · VT2609-B05 Darmstadt · 375 HIB · 06… (banc non joué, écran non jouable, OFFEN) ; 04:32 Schicht M03 · VT2609-B01 Frankfurt · 400 ATWS BED… (banc non joué, écran non jouable, OFFEN… |
+| mardi 01.12.2026, jour 6 | 25 | 04:30 | 19:15 | 1 | 0 | 0 | 04:30 Schicht M01 · VT2609-B05 Darmstadt · 100 SI · 06:… (banc non joué, écran non jouable, OFFEN) ; 04:31 Schicht M04 · VT2609-B07 Kaiserslautern · 225 ARB… (banc non joué, écran non jouable, OFFEN) ; 04:32 Schicht M06 · VT2609-B02 Mannheim · 375 HIB · 06:… (banc non joué, écran non jouable, OFFEN… |
 | mercredi 02.12.2026, jour 7 | 42 | 04:30 | 18:49 | 1 | 0 | 0 | 04:30 Schicht M03 · VT2609-B01 Frankfurt · 150 SA · 06:… (banc non joué, écran non jouable, OFFEN) ; 04:31 Schicht M04 · VT2609-B07 Kaiserslautern · 250 BAE… (banc non joué, écran non jouable, OFFEN) ; 04:32 Schicht M05 · VT2609-B01 Frankfurt · 100 SI · 06:… (banc non joué, écran non jouable, OFFEN… |
 | jeudi 03.12.2026, jour 8 | 47 | 06:10 | 21:22 | 14 | 0 | 0 | 06:10 L'Einsatzleitung ouvre le Planungsassistent dans… (banc vert, écran non joué, A) ; 07:00 L'Einsatzleitung planifie M01 (Jonas Weber) sur V… (banc rouge, écran non joué, A) ; 07:02 L'Einsatzleitung planifie M02 (Emre Kaya) sur VT2… (banc rouge, écran non joué, A) ; et 44 autres |
 | vendredi 04.12.2026, jour 9 | 98 | 05:00 | 21:24 | 10 | 0 | 0 | 05:00 L'Einsatzleitung planifie M02 (Emre Kaya) sur VT2… (banc rouge, écran non joué, A) ; 05:02 L'Einsatzleitung planifie M06 (Andrei Popescu) su… (banc rouge, écran non joué, A) ; 05:04 L'Einsatzleitung planifie M12 (Ioana Dumitru) sur… (banc rouge, écran non joué, A) ; et 95 autres |
-| samedi 05.12.2026, jour 10 | 34 | 05:00 | 18:40 | 16 | 0 | 0 | 05:00 L'Einsatzleitung planifie M01 (Jonas Weber) sur V… (banc rouge, écran non joué, A) ; 05:02 L'Einsatzleitung planifie M02 (Emre Kaya) sur VT2… (banc rouge, écran non joué, A) ; 05:04 L'Einsatzleitung planifie M03 (Camille Perrin) su… (banc rouge, écran non joué, A) ; et 31 autres |
-| dimanche 06.12.2026, jour 11 | 49 | 05:00 | 19:11 | 17 | 0 | 0 | 05:00 L'Einsatzleitung planifie M01 (Jonas Weber) sur V… (banc rouge, écran non joué, A) ; 05:02 L'Einsatzleitung planifie M02 (Emre Kaya) sur VT2… (banc rouge, écran non joué, A) ; 05:04 L'Einsatzleitung planifie M03 (Camille Perrin) su… (banc rouge, écran non joué, A) ; et 46 autres |
-| lundi 07.12.2026, jour 12 | 8 | 06:30 | 19:47 | 3 | 0 | 0 | 06:30 L'Einsatzleitung planifie M05 (Lukas Brandt) sur… (banc rouge, écran non joué, A) ; 07:00 L'Einsatzleitung planifie M03 (Camille Perrin) su… (banc rouge, écran non joué, A) ; 14:54 Einsatzleitung ouvre l'écran « Übergabe-Protokoll… (banc vert, écran non joué, OFFEN) ; et 5 autres |
-| mardi 08.12.2026, jour 13 | 49 | 05:00 | 19:25 | 13 | 0 | 0 | 05:00 L'Einsatzleitung planifie M02 (Emre Kaya) sur VT2… (banc rouge, écran non joué, A) ; 05:02 L'Einsatzleitung planifie M06 (Andrei Popescu) su… (banc rouge, écran non joué, A) ; 05:04 L'Einsatzleitung planifie M08 (Léa Martin) sur VT… (banc rouge, écran non joué, A) ; et 46 autres |
-| mercredi 09.12.2026, jour 14 | 39 | 06:30 | 17:15 | 4 | 0 | 0 | 06:30 L'Einsatzleitung planifie M01 (Jonas Weber) sur V… (banc non joué, écran non joué, OFFEN) ; 06:32 L'Einsatzleitung planifie M02 (Emre Kaya) sur VT2… (banc non joué, écran non joué, OFFEN) ; 06:34 L'Einsatzleitung planifie M03 (Camille Perrin) su… (banc non joué, écran non joué, OFFEN) ; et 36… |
+| samedi 05.12.2026, jour 10 | 35 | 05:00 | 18:40 | 16 | 0 | 0 | 05:00 L'Einsatzleitung planifie M01 (Jonas Weber) sur V… (banc rouge, écran non joué, A) ; 05:02 L'Einsatzleitung planifie M02 (Emre Kaya) sur VT2… (banc rouge, écran non joué, A) ; 05:04 L'Einsatzleitung planifie M03 (Camille Perrin) su… (banc rouge, écran non joué, A) ; et 32 autres |
+| dimanche 06.12.2026, jour 11 | 50 | 05:00 | 19:11 | 17 | 0 | 0 | 05:00 L'Einsatzleitung planifie M01 (Jonas Weber) sur V… (banc rouge, écran non joué, A) ; 05:02 L'Einsatzleitung planifie M02 (Emre Kaya) sur VT2… (banc rouge, écran non joué, A) ; 05:04 L'Einsatzleitung planifie M03 (Camille Perrin) su… (banc rouge, écran non joué, A) ; et 47 autres |
+| lundi 07.12.2026, jour 12 | 9 | 06:30 | 19:47 | 3 | 0 | 0 | 06:30 L'Einsatzleitung planifie M05 (Lukas Brandt) sur… (banc rouge, écran non joué, A) ; 07:00 L'Einsatzleitung planifie M03 (Camille Perrin) su… (banc rouge, écran non joué, A) ; 11:18 Einsatzleitung fait : T2 ⑪ Une LIGNE de personne… (banc non joué, écran non joué) ; et 6 autres |
+| mardi 08.12.2026, jour 13 | 50 | 05:00 | 19:25 | 13 | 0 | 0 | 05:00 L'Einsatzleitung planifie M02 (Emre Kaya) sur VT2… (banc rouge, écran non joué, A) ; 05:02 L'Einsatzleitung planifie M06 (Andrei Popescu) su… (banc rouge, écran non joué, A) ; 05:04 L'Einsatzleitung planifie M08 (Léa Martin) sur VT… (banc rouge, écran non joué, A) ; et 47 autres |
+| mercredi 09.12.2026, jour 14 | 40 | 06:30 | 17:15 | 4 | 0 | 0 | 06:30 L'Einsatzleitung planifie M01 (Jonas Weber) sur V… (banc non joué, écran non joué, OFFEN) ; 06:32 L'Einsatzleitung planifie M02 (Emre Kaya) sur VT2… (banc non joué, écran non joué, OFFEN) ; 06:34 L'Einsatzleitung planifie M03 (Camille Perrin) su… (banc non joué, écran non joué, OFFEN) ; et 37… |
 | jeudi 10.12.2026, jour 15 | 10 | 05:32 | 16:24 | 4 | 0 | 0 | 05:32 L'Einsatzleitung ajoute M10 sur B03 pour le 10.12… (banc non joué, écran non joué) ; 05:52 L'Einsatzleitung lit le refus en priorité (banc vert, écran non joué, A) ; 05:54 Retirer la ligne sans motif efface une réponse de… (banc non joué, écran non joué) ; et 7 autres |
 | vendredi 11.12.2026, jour 16 | 16 | 06:45 | 16:30 | 3 | 0 | 0 | 06:45 Le matin, l'Einsatzleitung ouvre le Cockpit : auc… (banc monde sans l'objet, écran non joué, M) ; 08:30 L'Einsatzleitung ouvre le Baustellenkasten de B08… (banc monde sans l'objet, écran non joué, M) ; 09:15 Le Planungsassistent propose pour la semaine du 0… (banc non joué, écran non joué) ;… |
 | samedi 12.12.2026, jour 17 | 6 | 08:30 | 16:36 | 2 | 0 | 0 | 08:30 L'Einsatzleitung ouvre le Kasten B08 de la semain… (banc non joué, écran non joué) ; 08:35 L'Einsatzleitung relit la semaine de janvier de B… (banc non joué, écran non joué) ; 08:50 L'Einsatzleitung lit la Baustellen-Checkliste de… (banc monde sans l'objet, écran non joué, M) ; et 3 autres |
@@ -165,7 +165,7 @@ Rendu par `scripts/v10/lauf4/bilan.mjs` le 2026-10-12 21:51 (UTC). Forme : `BILA
 
 ### verwaltung
 
-391 gestes sur 22 jours, 0 vert au banc et à l'écran.
+393 gestes sur 22 jours, 0 vert au banc et à l'écran.
 
 | Jour | Gestes | De | À | Banc vert | Écran vert | Justes | Ce qui reste ouvert |
 |---|---|---|---|---|---|---|---|
@@ -175,8 +175,8 @@ Rendu par `scripts/v10/lauf4/bilan.mjs` le 2026-10-12 21:51 (UTC). Forme : `BILA
 | dimanche 29.11.2026, jour 4 | 28 | 07:37 | 20:59 | 3 | 0 | 0 | 07:37 Le profil verwaltung joue son chapitre « vw-wer-i… (banc non jouable, écran non joué, OFFEN) ; 07:58 La Verwaltung, qui voit les Anträge, tente de cor… (banc rouge, écran non joué, A) ; 08:24 Verwaltung essaie auditMappeRepository.anlegen (d… (banc non joué, écran non joué, OFFEN) ; et 25 aut… |
 | lundi 30.11.2026, jour 5 | 11 | 08:30 | 20:54 | 2 | 0 | 0 | 08:30 Verwaltung essaie planungRepository.planKonfliktW… (banc non joué, écran non joué, OFFEN) ; 10:36 Verwaltung essaie notationRepository.bewertungHin… (banc non joué, écran non joué, OFFEN) ; 13:00 Dokumente & Scheine › « + Typ », créer un Dokumen… (banc non jouable, écran non jouable, OFFEN) ;… |
 | mardi 01.12.2026, jour 6 | 11 | 07:30 | 18:20 | 1 | 0 | 0 | 07:30 Schulung de M02 enregistrée (8 h) (banc non joué, écran non jouable, OFFEN) ; 07:31 Schulung de M03 enregistrée (8 h) (banc non joué, écran non jouable, OFFEN) ; 07:32 Schulung de M12 enregistrée (8 h) (banc non joué, écran non jouable, OFFEN) ; et 8 autres |
-| mercredi 02.12.2026, jour 7 | 12 | 07:30 | 16:30 | 1 | 0 | 0 | 07:30 Schulung de M01 enregistrée (8 h) (banc non joué, écran non jouable, OFFEN) ; 07:30 Dokument M06 EXPIRÉ (02.12.) : nicht planbar, Loh… (banc monde sans l'objet, écran non joué, M) ; 07:31 Schulung de M06 enregistrée (8 h) (banc non joué, écran non jouable, OFFEN) ; et 9 autres |
-| jeudi 03.12.2026, jour 8 | 20 | 08:30 | 21:35 | 2 | 0 | 0 | 08:30 La Verwaltung enregistre la Schulung de M09 (Mehm… (banc vert, écran non joué, A) ; 08:48 Verwaltung essaie fahrgemeinschaftenRepository.ab… (banc non joué, écran non joué, OFFEN) ; 10:54 Verwaltung essaie befundRepository.aufgabeTrennen… (banc non joué, écran non joué, OFFEN) ; et 17 autres |
+| mercredi 02.12.2026, jour 7 | 13 | 07:30 | 16:30 | 1 | 0 | 0 | 07:30 Schulung de M01 enregistrée (8 h) (banc non joué, écran non jouable, OFFEN) ; 07:30 Dokument M06 EXPIRÉ (02.12.) : nicht planbar, Loh… (banc monde sans l'objet, écran non joué, M) ; 07:31 Schulung de M06 enregistrée (8 h) (banc non joué, écran non jouable, OFFEN) ; et 10 autres |
+| jeudi 03.12.2026, jour 8 | 21 | 08:30 | 21:35 | 2 | 0 | 0 | 08:30 La Verwaltung enregistre la Schulung de M09 (Mehm… (banc vert, écran non joué, A) ; 08:48 Verwaltung essaie fahrgemeinschaftenRepository.ab… (banc non joué, écran non joué, OFFEN) ; 10:54 Verwaltung essaie befundRepository.aufgabeTrennen… (banc non joué, écran non joué, OFFEN) ; et 18 autres |
 | vendredi 04.12.2026, jour 9 | 37 | 08:00 | 21:27 | 8 | 0 | 0 | 08:00 La Verwaltung renouvelle le Pflichtdokument de M0… (banc rouge, écran non joué, A) ; 08:20 L'Akte de M06 porte la pièce neuve (banc vert, écran non joué, A) ; 08:25 « Personalakte trennen » sépare le médical du res… (banc vert, écran non joué, A) ; et 34 autres |
 | samedi 05.12.2026, jour 10 | 5 | 08:30 | 16:48 | 2 | 0 | 0 | 08:30 La Verwaltung lit la relance automatique de l'AU… (banc vert, écran non joué, A) ; 09:00 Verwaltung essaie koordinationRepository.berichtA… (banc non joué, écran non joué, OFFEN) ; 11:00 L'AU de M02 arrive : la Verwaltung la dépose, la… (banc monde sans l'objet, écran non joué, M) ; et 2 autr… |
 | dimanche 06.12.2026, jour 11 | 3 | 09:06 | 16:54 | 1 | 0 | 0 | 09:06 Verwaltung essaie koordinationRepository.zielLoes… (banc non joué, écran non joué, OFFEN) ; 11:12 Verwaltung essaie verlaufRepository.richtigstelle… (banc non joué, écran non joué, OFFEN) ; 16:54 Verwaltung ouvre l'écran « Mitteilungen » et en c… (banc vert, écran non joué, OFFEN) |
@@ -278,7 +278,7 @@ Rendu par `scripts/v10/lauf4/bilan.mjs` le 2026-10-12 21:51 (UTC). Forme : `BILA
 
 ### unterkunft
 
-269 gestes sur 21 jours, 0 vert au banc et à l'écran.
+273 gestes sur 21 jours, 0 vert au banc et à l'écran.
 
 | Jour | Gestes | De | À | Banc vert | Écran vert | Justes | Ce qui reste ouvert |
 |---|---|---|---|---|---|---|---|
@@ -291,22 +291,22 @@ Rendu par `scripts/v10/lauf4/bilan.mjs` le 2026-10-12 21:51 (UTC). Forme : `BILA
 | mercredi 02.12.2026, jour 7 | 6 | 09:36 | 15:00 | 2 | 0 | 0 | 09:36 Unterkunft ouvre l'écran « Monat & Statistik » et… (banc vert, écran non joué, OFFEN) ; 09:40 Konflikt de Belegung, Auszug, Auszug zurücknehmen… (banc non joué, écran non jouable, OFFEN) ; 09:45 Auszug zurücknehmen : le lit redevient occupé, le… (banc non joué, écran non jouable, OFFEN) ; et… |
 | jeudi 03.12.2026, jour 8 | 17 | 09:42 | 21:11 | 1 | 0 | 0 | 09:42 Unterkunft ouvre l'écran « Wochenplan » et en con… (banc vert, écran non joué, OFFEN) ; 13:00 Unterkunft essaie kettenRepository.abbrechen (dom… (banc non joué, écran non joué, OFFEN) ; 15:00 La Monatssperre de l'Unterkunft suit la clôture :… (banc monde sans l'objet, écran non joué, M) ; et… |
 | vendredi 04.12.2026, jour 9 | 19 | 09:48 | 21:19 | 1 | 0 | 0 | 09:48 Unterkunft ouvre l'écran « Wochen-Übersicht » et… (banc vert, écran non joué, OFFEN) ; 13:06 Unterkunft essaie lehrenRepository.lehreSchliesse… (banc non joué, écran non joué, OFFEN) ; 20:27 CLOSED MONTH (M2) de unterkunftEntscheidungRegeln… (banc non joué, écran non joué, OFFEN) ; et 16 autr… |
-| samedi 05.12.2026, jour 10 | 2 | 09:54 | 13:12 | 1 | 0 | 0 | 09:54 Unterkunft ouvre l'écran « Wochenbilanz » et en c… (banc vert, écran non joué, OFFEN) ; 13:12 Unterkunft essaie nichtkonformitaetenRepository.b… (banc non joué, écran non joué, OFFEN) |
-| dimanche 06.12.2026, jour 11 | 4 | 08:25 | 18:19 | 1 | 0 | 0 | 08:25 L'Unterkunft tente de corriger une Zahlung de nov… (banc rouge, écran non joué, A) ; 10:00 Unterkunft ouvre l'écran « Baustellen-Postfach »… (banc vert, écran non joué, OFFEN) ; 13:18 Unterkunft essaie nichtkonformitaetenRepository.s… (banc non joué, écran non joué, OFFEN) ; et 1 autre |
+| samedi 05.12.2026, jour 10 | 3 | 09:54 | 13:12 | 1 | 0 | 0 | 09:54 Unterkunft ouvre l'écran « Wochenbilanz » et en c… (banc vert, écran non joué, OFFEN) ; 12:54 Lage de Unterkunft consultée sous les trois régla… (banc non joué, écran non joué) ; 13:12 Unterkunft essaie nichtkonformitaetenRepository.b… (banc non joué, écran non joué, OFFEN) |
+| dimanche 06.12.2026, jour 11 | 5 | 08:25 | 18:19 | 1 | 0 | 0 | 08:25 L'Unterkunft tente de corriger une Zahlung de nov… (banc rouge, écran non joué, A) ; 10:00 Unterkunft ouvre l'écran « Baustellen-Postfach »… (banc vert, écran non joué, OFFEN) ; 13:00 Unterkunft relit sur sa Lage les faits qu'un mail… (banc non joué, écran non joué) ; et 2 autres |
 | lundi 07.12.2026, jour 12 | 44 | 10:06 | 19:48 | 1 | 0 | 0 | 10:06 Unterkunft ouvre l'écran « Datencenter » et en co… (banc vert, écran non joué, OFFEN) ; 10:30 L'Unterkunft pose l'Auszug de M14 de VT2609-U04 N… (banc rouge, écran non joué, A) ; 10:45 L'Unterkunft reprend l'Auszug de M14 (Auszug zurü… (banc rouge, écran non joué, A) ; et 41 autres |
 | mardi 08.12.2026, jour 13 | 10 | 10:12 | 13:40 | 3 | 0 | 0 | 10:12 Unterkunft ouvre l'écran « Mitteilungen » et en c… (banc vert, écran non joué, OFFEN) ; 12:00 Teilzahlung de décembre pour VT2609-U02 Karlsruhe… (banc monde sans l'objet, écran non joué, M) ; 12:10 Le Restbetrag est saisi, d'abord avec une faute (… (banc monde sans l'objet, écran non joué, M)… |
 | mercredi 09.12.2026, jour 14 | 4 | 10:18 | 17:00 | 1 | 0 | 0 | 10:18 Unterkunft ouvre l'écran « Abwesenheiten » et en… (banc vert, écran non joué, OFFEN) ; 11:30 Unterkunft essaie abschlussRepository.oeffnen (do… (banc non joué, écran non joué, OFFEN) ; 13:36 Unterkunft essaie lnAnfrageRepository.anfordern (… (banc non joué, écran non joué, OFFEN) ; et 1 autre |
 | jeudi 10.12.2026, jour 15 | 6 | 10:24 | 15:50 | 2 | 0 | 0 | 10:24 Unterkunft ouvre l'écran « Meine Aufgaben » et en… (banc vert, écran non joué, OFFEN) ; 11:36 Unterkunft essaie sonstigeAntraegeRepository.abzu… (banc non joué, écran non joué, OFFEN) ; 13:42 Unterkunft essaie lnManagementRepository.tankbele… (banc non joué, écran non joué, OFFEN) ; et 3 autr… |
 | vendredi 11.12.2026, jour 16 | 13 | 10:30 | 16:30 | 2 | 0 | 0 | 10:30 Unterkunft ouvre l'écran « Fahrgemeinschaft » et… (banc vert, écran non joué, OFFEN) ; 10:55 M04 Oliver Grant vient de Francfort, le plus loin… (banc non joué, écran non jouable) ; 11:00 L'Unterkunft-Entscheidung retient pour l'équipe d… (banc non joué, écran non jouable) ; et 10 autres |
 | samedi 12.12.2026, jour 17 | 8 | 09:15 | 13:54 | 1 | 0 | 0 | 09:15 L'Unterkunft encaisse au relevé du samedi le loye… (banc non jouable, écran non joué, OFFEN) ; 09:20 L'Unterkunft encaisse au relevé du samedi le loye… (banc non jouable, écran non joué, OFFEN) ; 09:30 L'Unterkunft encaisse au relevé du samedi le loye… (banc non jouable, écran non joué, OFFEN… |
-| dimanche 13.12.2026, jour 18 | 3 | 10:42 | 14:00 | 1 | 0 | 0 | 10:42 Unterkunft ouvre l'écran « Dokumentation » et en… (banc vert, écran non joué, OFFEN) ; 11:54 Unterkunft essaie planungRepository.planKonfliktW… (banc non joué, écran non joué, OFFEN) ; 14:00 Unterkunft essaie materialRepository.ausgabeStorn… (banc non joué, écran non joué, OFFEN) |
-| lundi 14.12.2026, jour 19 | 5 | 09:20 | 14:06 | 1 | 0 | 0 | 09:20 L'Unterkunft lit son Übersicht du lundi : aucun l… (banc monde sans l'objet, écran non joué, M) ; 10:48 Unterkunft ouvre l'écran « Mein Konto » et en con… (banc vert, écran non joué, OFFEN) ; 11:30 L'Unterkunft veut encaisser en retard un reste de… (banc non jouable, écran non joué, OFFEN) ;… |
+| dimanche 13.12.2026, jour 18 | 4 | 10:42 | 14:00 | 1 | 0 | 0 | 10:42 Unterkunft ouvre l'écran « Dokumentation » et en… (banc vert, écran non joué, OFFEN) ; 11:54 Unterkunft essaie planungRepository.planKonfliktW… (banc non joué, écran non joué, OFFEN) ; 11:54 Unterkunft fait : T9 ④ La décision prise, un VERT… (banc non joué, écran non joué) ; et 1 autre |
+| lundi 14.12.2026, jour 19 | 6 | 09:20 | 14:06 | 1 | 0 | 0 | 09:20 L'Unterkunft lit son Übersicht du lundi : aucun l… (banc monde sans l'objet, écran non joué, M) ; 10:48 Unterkunft ouvre l'écran « Mein Konto » et en con… (banc vert, écran non joué, OFFEN) ; 11:30 L'Unterkunft veut encaisser en retard un reste de… (banc non jouable, écran non joué, OFFEN) ;… |
 | mardi 15.12.2026, jour 20 | 5 | 07:00 | 15:10 | 1 | 0 | 0 | 07:00 L'Unterkunft lit sa vue du matin : VT2609-U01 est… (banc monde sans l'objet, écran non joué, M) ; 10:54 Unterkunft ouvre l'écran « Showroom » et en consu… (banc vert, écran non joué, OFFEN) ; 12:06 Unterkunft essaie lohnExportRepository.hinterlege… (banc non joué, écran non joué, OFFEN) ; et… |
 | mercredi 16.12.2026, jour 21 | 5 | 08:00 | 17:35 | 0 | 0 | 0 | 08:00 L'Unterkunft relit son Übersicht : aucun lit occu… (banc monde sans l'objet, écran non joué, M) ; 11:20 L'Unterkunft confirme que la Belegung de M16 à U0… (banc rouge, écran non joué, A) ; 12:12 Unterkunft essaie durchfuehrungRepository.alleDur… (banc non joué, écran non joué, OFFEN) ; et 2 a… |
 
 ### fahrgemeinschaft
 
-243 gestes sur 21 jours, 0 vert au banc et à l'écran.
+244 gestes sur 21 jours, 0 vert au banc et à l'écran.
 
 | Jour | Gestes | De | À | Banc vert | Écran vert | Justes | Ce qui reste ouvert |
 |---|---|---|---|---|---|---|---|
@@ -321,7 +321,7 @@ Rendu par `scripts/v10/lauf4/bilan.mjs` le 2026-10-12 21:51 (UTC). Forme : `BILA
 | vendredi 04.12.2026, jour 9 | 9 | 05:45 | 20:55 | 2 | 0 | 0 | 05:45 La Fahrgemeinschaft voit son Fahrer M05 absent :… (banc vert, écran non joué, A) ; 08:18 Fahrgemeinschaft essaie lnManagementRepository.ta… (banc non joué, écran non joué, OFFEN) ; 11:54 Fahrgemeinschaft ouvre l'écran « Abwesenheiten »… (banc vert, écran non joué, OFFEN) ; et 6 autres |
 | samedi 05.12.2026, jour 10 | 8 | 05:35 | 15:18 | 6 | 0 | 0 | 05:35 La Fahrgemeinschaft confirme l'équipage de VT2609… (banc vert, écran non joué, A) ; 05:39 La Fahrgemeinschaft confirme l'équipage de VT2609… (banc vert, écran non joué, A) ; 05:43 La Fahrgemeinschaft confirme l'équipage de VT2609… (banc vert, écran non joué, A) ; et 5 autres |
 | dimanche 06.12.2026, jour 11 | 9 | 05:27 | 15:24 | 5 | 0 | 0 | 05:27 Le profil Fahrgemeinschaft lit le problème et son… (banc monde sans l'objet, écran non joué, M) ; 05:32 La Fahrgemeinschaft remet le trajet « Bestätigt »… (banc non joué, écran non jouable, OFFEN) ; 05:35 La Fahrgemeinschaft confirme l'équipage de VT2609… (banc vert, écran non joué, A) ; et 6… |
-| lundi 07.12.2026, jour 12 | 3 | 08:36 | 15:30 | 1 | 0 | 0 | 08:36 Fahrgemeinschaft essaie materialRepository.ausgab… (banc non joué, écran non joué, OFFEN) ; 12:12 Fahrgemeinschaft ouvre l'écran « Fahrzeugliste »… (banc vert, écran non joué, OFFEN) ; 15:30 Fahrgemeinschaft essaie auditMappeRepository.anle… (banc non joué, écran non joué, OFFEN) |
+| lundi 07.12.2026, jour 12 | 4 | 08:36 | 15:30 | 1 | 0 | 0 | 08:36 Fahrgemeinschaft essaie materialRepository.ausgab… (banc non joué, écran non joué, OFFEN) ; 12:12 Fahrgemeinschaft ouvre l'écran « Fahrzeugliste »… (banc vert, écran non joué, OFFEN) ; 13:06 Lage de Fahrgemeinschaft consultée sous les trois… (banc non joué, écran non joué) ; et 1 autre |
 | mardi 08.12.2026, jour 13 | 6 | 08:42 | 16:20 | 1 | 0 | 0 | 08:42 Fahrgemeinschaft essaie notationRepository.bewert… (banc non joué, écran non joué, OFFEN) ; 12:18 Fahrgemeinschaft ouvre l'écran « Auto ↔ Mitarbeit… (banc vert, écran non joué, OFFEN) ; 15:36 Fahrgemeinschaft essaie planungRepository.planKon… (banc non joué, écran non joué, OFFEN) ; et 3 autr… |
 | mercredi 09.12.2026, jour 14 | 8 | 07:35 | 15:42 | 1 | 0 | 0 | 07:35 La Fahrgemeinschaft confirme l'équipage de VT2609… (banc non joué, écran non joué, OFFEN) ; 07:39 La Fahrgemeinschaft confirme l'équipage de VT2609… (banc non joué, écran non joué, OFFEN) ; 07:43 La Fahrgemeinschaft confirme l'équipage de VT2609… (banc non joué, écran non joué, OFFEN) ; et 5… |
 | jeudi 10.12.2026, jour 15 | 4 | 08:54 | 17:00 | 1 | 0 | 0 | 08:54 Fahrgemeinschaft essaie qmFreigabeRepository.frei… (banc non joué, écran non joué, OFFEN) ; 12:30 Fahrgemeinschaft ouvre l'écran « Dokumentation »… (banc vert, écran non joué, OFFEN) ; 15:48 Fahrgemeinschaft essaie lohnExportRepository.hint… (banc non joué, écran non joué, OFFEN) ; et 1 autre |
@@ -334,7 +334,7 @@ Rendu par `scripts/v10/lauf4/bilan.mjs` le 2026-10-12 21:51 (UTC). Forme : `BILA
 
 ### statistiker
 
-432 gestes sur 21 jours, 0 vert au banc et à l'écran.
+433 gestes sur 21 jours, 0 vert au banc et à l'écran.
 
 | Jour | Gestes | De | À | Banc vert | Écran vert | Justes | Ce qui reste ouvert |
 |---|---|---|---|---|---|---|---|
@@ -350,7 +350,7 @@ Rendu par `scripts/v10/lauf4/bilan.mjs` le 2026-10-12 21:51 (UTC). Forme : `BILA
 | samedi 05.12.2026, jour 10 | 7 | 10:30 | 18:30 | 2 | 0 | 0 | 10:30 Statistiker essaie lohnExportRepository.hinterleg… (banc non joué, écran non joué, OFFEN) ; 12:36 Statistiker essaie qmFreigabeRepository.freigabeE… (banc non joué, écran non joué, OFFEN) ; 14:06 Statistiker ouvre l'écran « Projekte & Nachträge… (banc vert, écran non joué, OFFEN) ; et 4 autres |
 | dimanche 06.12.2026, jour 11 | 9 | 08:15 | 19:08 | 2 | 0 | 0 | 08:15 Le Statistiker tente une Kostenposition de paie d… (banc vert, écran non joué, A) ; 08:20 Le Statistiker tente de changer le Leistungszeitr… (banc rouge, écran non joué, A) ; 10:36 Statistiker essaie durchfuehrungRepository.alleDu… (banc non joué, écran non joué, OFFEN) ; et 6 autres |
 | lundi 07.12.2026, jour 12 | 17 | 09:00 | 19:41 | 7 | 0 | 0 | 09:00 Le Statistiker lit la ligne et son rattachement à… (banc monde sans l'objet, écran non joué, M) ; 09:10 La Statistik lit le nouveau libellé sur la même p… (banc monde sans l'objet, écran non joué, M) ; 09:30 Le Statistiker affecte à la main la position « Br… (banc monde sans l'objet, écran no… |
-| mardi 08.12.2026, jour 13 | 6 | 09:30 | 16:40 | 2 | 0 | 0 | 09:30 Le Statistiker affecte à la main la position « In… (banc monde sans l'objet, écran non joué, M) ; 10:30 La bonne Rechnung de B07 rattachée, B07 devient r… (banc vert, écran non joué, A) ; 10:48 Statistiker essaie fuhrparkRepository.einstellung… (banc non joué, écran non joué, OFFEN) ; et 3 au… |
+| mardi 08.12.2026, jour 13 | 7 | 09:30 | 16:40 | 2 | 0 | 0 | 09:30 Le Statistiker affecte à la main la position « In… (banc monde sans l'objet, écran non joué, M) ; 10:30 La bonne Rechnung de B07 rattachée, B07 devient r… (banc vert, écran non joué, A) ; 10:48 Statistiker essaie fuhrparkRepository.einstellung… (banc non joué, écran non joué, OFFEN) ; et 4 au… |
 | mercredi 09.12.2026, jour 14 | 14 | 10:15 | 18:32 | 2 | 0 | 0 | 10:15 La Statistik ne voit aucun mouvement entre B07 et… (banc monde sans l'objet, écran non joué, M) ; 10:54 Statistiker essaie koordinationRepository.bericht… (banc non joué, écran non joué, OFFEN) ; 13:00 Statistiker essaie funktionenRepository.funktione… (banc non joué, écran non joué, OFFEN) ;… |
 | jeudi 10.12.2026, jour 15 | 5 | 09:45 | 16:10 | 0 | 0 | 0 | 09:45 Le Statistiker lit le nouveau Projekt B08 en lect… (banc monde sans l'objet, écran non joué, M) ; 11:00 Statistiker essaie koordinationRepository.zielLoe… (banc non joué, écran non joué, OFFEN) ; 11:30 Le Statistiker essaie de réaffecter une Lohnkoste… (banc monde sans l'objet, écran non joué… |
 | vendredi 11.12.2026, jour 16 | 7 | 11:06 | 16:50 | 0 | 0 | 0 | 11:06 Statistiker essaie kraftstoffRepository.ablehnen… (banc non joué, écran non joué, OFFEN) ; 11:40 La Statistik ne compte que la nouvelle personne s… (banc monde sans l'objet, écran non joué, M) ; 13:12 Statistiker essaie verwaltungRepository.einsatzFr… (banc non joué, écran non joué, OFFEN) ;… |
@@ -362,7 +362,7 @@ Rendu par `scripts/v10/lauf4/bilan.mjs` le 2026-10-12 21:51 (UTC). Forme : `BILA
 
 ### lnb
 
-390 gestes sur 21 jours, 0 vert au banc et à l'écran.
+393 gestes sur 21 jours, 0 vert au banc et à l'écran.
 
 | Jour | Gestes | De | À | Banc vert | Écran vert | Justes | Ce qui reste ouvert |
 |---|---|---|---|---|---|---|---|
@@ -379,18 +379,18 @@ Rendu par `scripts/v10/lauf4/bilan.mjs` le 2026-10-12 21:51 (UTC). Forme : `BILA
 | dimanche 06.12.2026, jour 11 | 6 | 09:52 | 16:20 | 2 | 0 | 0 | 09:52 La LNB rattache la Rechnung RE-VT2609-9005 (21000… (banc vert, écran non joué, A) ; 09:57 La LNB rattache la Rechnung RE-VT2609-9007 (18700… (banc vert, écran non joué, A) ; 14:48 LN-Management essaie dokumentAblage.archivieren (… (banc non joué, écran non joué, OFFEN) ; et 3 autres |
 | lundi 07.12.2026, jour 12 | 4 | 09:40 | 14:54 | 2 | 0 | 0 | 09:40 La LNB pose la Rechnung RE-VT2609-9007-S sur VT26… (banc vert, écran non joué, A) ; 09:50 La LNB storne RE-VT2609-9007-S avec son motif (banc vert, écran non joué, A) ; 10:00 Le rattachement de la pièce stornée à B07 est ess… (banc non jouable, écran non joué, OFFEN) ; et 1 autre |
 | mardi 08.12.2026, jour 13 | 11 | 09:00 | 16:45 | 7 | 0 | 0 | 09:00 La LNB rattache la Rechnung RE-VT2609-9003-N1 (26… (banc vert, écran non joué, A) ; 10:45 La Rechnung de la Baustelle de référence porte le… (banc vert, écran non joué, A) ; 15:00 Six dossiers passés du même client, quatre retour… (banc vert, écran non joué, A) ; et 8 autres |
-| mercredi 09.12.2026, jour 14 | 6 | 10:00 | 17:30 | 0 | 0 | 0 | 10:00 Le LN-Management relit le LN de novembre de B07 (banc monde sans l'objet, écran non joué, M) ; 10:05 Réaffecter un LN de novembre à B01 est refusé : n… (banc rouge, écran non joué, A) ; 10:07 Le détacher est refusé de la même façon (banc rouge, écran non joué, A) ; et 3 autres |
-| jeudi 10.12.2026, jour 15 | 4 | 08:10 | 15:12 | 1 | 0 | 0 | 08:10 Le LN-Management lit au Postfach la couverture de… (banc monde sans l'objet, écran non joué, M) ; 14:36 LN-Management ouvre l'écran « Lage » et en consul… (banc vert, écran non joué, OFFEN) ; 15:02 Le LN-Management réclame à M11 (Sakra) le dernier… (banc rouge, écran non joué, A) ; et 1 autre |
+| mercredi 09.12.2026, jour 14 | 7 | 10:00 | 17:30 | 0 | 0 | 0 | 10:00 Le LN-Management relit le LN de novembre de B07 (banc monde sans l'objet, écran non joué, M) ; 10:05 Réaffecter un LN de novembre à B01 est refusé : n… (banc rouge, écran non joué, A) ; 10:07 Le détacher est refusé de la même façon (banc rouge, écran non joué, A) ; et 4 autres |
+| jeudi 10.12.2026, jour 15 | 5 | 08:10 | 15:12 | 1 | 0 | 0 | 08:10 Le LN-Management lit au Postfach la couverture de… (banc monde sans l'objet, écran non joué, M) ; 13:24 LN-Management relit sur sa Lage les faits qu'un m… (banc non joué, écran non joué) ; 14:36 LN-Management ouvre l'écran « Lage » et en consul… (banc vert, écran non joué, OFFEN) ; et 2 autres |
 | vendredi 11.12.2026, jour 16 | 10 | 07:30 | 15:18 | 1 | 0 | 0 | 07:30 Le LN-Management ouvre son Postfach : B03 (AVG Ka… (banc monde sans l'objet, écran non joué, M) ; 08:00 Le LN-Management prépare le dernier Leistungsnach… (banc monde sans l'objet, écran non joué, M) ; 08:10 Le LN-Management pose le Leistungsnachweis de B03… (banc rouge, écran non joué, A) ;… |
 | samedi 12.12.2026, jour 17 | 2 | 14:48 | 15:24 | 1 | 0 | 0 | 14:48 LN-Management ouvre l'écran « Monat & Statistik »… (banc vert, écran non joué, OFFEN) ; 15:24 LN-Management essaie bueroRepository.bearbeiten (… (banc non joué, écran non joué, OFFEN) |
 | dimanche 13.12.2026, jour 18 | 3 | 13:24 | 15:30 | 1 | 0 | 0 | 13:24 LN-Management essaie abschlussRepository.oeffnen… (banc non joué, écran non joué, OFFEN) ; 14:54 LN-Management ouvre l'écran « Wochenplan » et en… (banc vert, écran non joué, OFFEN) ; 15:30 LN-Management essaie lohnKlaerungRepository.anleg… (banc non joué, écran non joué, OFFEN) |
 | lundi 14.12.2026, jour 19 | 8 | 08:15 | 15:36 | 1 | 0 | 0 | 08:15 Le LN-Management ouvre la LNW-Vorbereitung de B08… (banc non joué, écran non joué) ; 09:00 Le LN-Management repose le Leistungszeitraum de l… (banc non joué, écran non joué) ; 09:02 Le double clic rend deux fois le même refus (banc non joué, écran non joué) ; et 5 autres |
-| mardi 15.12.2026, jour 20 | 5 | 08:30 | 15:42 | 1 | 0 | 0 | 08:30 Le LN-Management prépare le LNW de B08 sur la Vor… (banc non joué, écran non joué) ; 13:00 Le LN-Management écrit à M09, Sakra de B08, dans… (banc rouge, écran non joué, A) ; 13:36 LN-Management essaie sonstigeAntraegeRepository.a… (banc non joué, écran non joué, OFFEN) ; et 2 autres |
+| mardi 15.12.2026, jour 20 | 6 | 08:30 | 15:42 | 1 | 0 | 0 | 08:30 Le LN-Management prépare le LNW de B08 sur la Vor… (banc non joué, écran non joué) ; 12:06 LN-Management fait : LNW-VORBEREITUNG, « BAUSTELL… (banc non joué, écran non joué) ; 13:00 Le LN-Management écrit à M09, Sakra de B08, dans… (banc rouge, écran non joué, A) ; et 3 autres |
 | mercredi 16.12.2026, jour 21 | 9 | 08:10 | 17:50 | 1 | 0 | 0 | 08:10 Le LN-Management ouvre le Postfach : B03 est couv… (banc monde sans l'objet, écran non joué, M) ; 09:20 Le LN-Management rattache RE-VT2609-9005 avec un… (banc rouge, écran non joué, A) ; 09:30 Le chemin de retour est joue aussitot : la Zuordn… (banc rouge, écran non joué, A) ; et 6 autres |
 
 ### projektmanager
 
-160 gestes sur 21 jours, 0 vert au banc et à l'écran.
+161 gestes sur 21 jours, 0 vert au banc et à l'écran.
 
 | Jour | Gestes | De | À | Banc vert | Écran vert | Justes | Ce qui reste ouvert |
 |---|---|---|---|---|---|---|---|
@@ -409,7 +409,7 @@ Rendu par `scripts/v10/lauf4/bilan.mjs` le 2026-10-12 21:51 (UTC). Forme : `BILA
 | mardi 08.12.2026, jour 13 | 4 | 08:06 | 16:36 | 1 | 0 | 0 | 08:06 Projektmanager essaie auditMappeRepository.anlege… (banc non joué, écran non joué, OFFEN) ; 10:12 Projektmanager essaie lohnKlaerungRepository.anle… (banc non joué, écran non joué, OFFEN) ; 16:30 Projektmanager ouvre l'écran « Wochenplan » et en… (banc vert, écran non joué, OFFEN) ; et 1 autre |
 | mercredi 09.12.2026, jour 14 | 3 | 08:12 | 16:36 | 1 | 0 | 0 | 08:12 Projektmanager essaie planungRepository.planKonfl… (banc non joué, écran non joué, OFFEN) ; 10:18 Projektmanager essaie materialRepository.ausgabeS… (banc non joué, écran non joué, OFFEN) ; 16:36 Projektmanager ouvre l'écran « Wochen-Übersicht »… (banc vert, écran non joué, OFFEN) |
 | jeudi 10.12.2026, jour 15 | 10 | 08:18 | 16:42 | 1 | 0 | 0 | 08:18 Projektmanager essaie dateienRepository.baustelle… (banc non joué, écran non joué, OFFEN) ; 08:45 Le Projektmanager ouvre le Kunde déjà semé « DB I… (banc non joué, écran non joué) ; 08:50 Le Projektmanager pose au Preiskatalog de DB Infr… (banc non joué, écran non joué) ; et 7 autres |
-| vendredi 11.12.2026, jour 16 | 6 | 08:24 | 17:10 | 1 | 0 | 0 | 08:24 Projektmanager essaie lohnExportRepository.hinter… (banc non joué, écran non joué, OFFEN) ; 08:45 Le Projektmanager rattache au Projekt VT2609-B08… (banc rouge, écran non joué, A) ; 10:30 Projektmanager essaie qmFreigabeRepository.freiga… (banc non joué, écran non joué, OFFEN) ; et 3 autres |
+| vendredi 11.12.2026, jour 16 | 7 | 08:24 | 17:10 | 1 | 0 | 0 | 08:24 Projektmanager essaie lohnExportRepository.hinter… (banc non joué, écran non joué, OFFEN) ; 08:45 Le Projektmanager rattache au Projekt VT2609-B08… (banc rouge, écran non joué, A) ; 10:30 Projektmanager essaie qmFreigabeRepository.freiga… (banc non joué, écran non joué, OFFEN) ; et 4 autres |
 | samedi 12.12.2026, jour 17 | 3 | 08:30 | 16:54 | 1 | 0 | 0 | 08:30 Projektmanager essaie durchfuehrungRepository.all… (banc non joué, écran non joué, OFFEN) ; 10:36 Projektmanager essaie befundRepository.aufgabeTre… (banc non joué, écran non joué, OFFEN) ; 16:54 Projektmanager ouvre l'écran « Datencenter » et e… (banc vert, écran non joué, OFFEN) |
 | dimanche 13.12.2026, jour 18 | 3 | 08:00 | 10:42 | 1 | 0 | 0 | 08:00 Projektmanager ouvre l'écran « Mitteilungen » et… (banc vert, écran non joué, OFFEN) ; 08:36 Projektmanager essaie fahrgemeinschaftenRepositor… (banc non joué, écran non joué, OFFEN) ; 10:42 Projektmanager essaie entscheidungRepository.korr… (banc non joué, écran non joué, OFFEN) |
 | lundi 14.12.2026, jour 19 | 6 | 08:06 | 10:48 | 1 | 0 | 0 | 08:06 Projektmanager ouvre l'écran « Meine Aufgaben » e… (banc vert, écran non joué, OFFEN) ; 08:42 Projektmanager essaie fuhrparkRepository.einstell… (banc non joué, écran non joué, OFFEN) ; 09:20 Le Projektmanager rouvre la Machbarkeit de B08 :… (banc monde sans l'objet, écran non joué, M) ; et 3… |
@@ -418,7 +418,7 @@ Rendu par `scripts/v10/lauf4/bilan.mjs` le 2026-10-12 21:51 (UTC). Forme : `BILA
 
 ### qm
 
-395 gestes sur 21 jours, 0 vert au banc et à l'écran.
+400 gestes sur 21 jours, 0 vert au banc et à l'écran.
 
 | Jour | Gestes | De | À | Banc vert | Écran vert | Justes | Ce qui reste ouvert |
 |---|---|---|---|---|---|---|---|
@@ -438,15 +438,15 @@ Rendu par `scripts/v10/lauf4/bilan.mjs` le 2026-10-12 21:51 (UTC). Forme : `BILA
 | mercredi 09.12.2026, jour 14 | 30 | 09:42 | 18:36 | 4 | 0 | 0 | 09:42 Qualitätsmanagement ouvre l'écran « Kraftstoff »… (banc vert, écran non joué, OFFEN) ; 12:24 Qualitätsmanagement essaie fuhrparkRepository.ein… (banc non joué, écran non joué, OFFEN) ; 14:00 L'Audit-Mappe rend la dette nommée : ce qui est p… (banc vert, écran non joué, A) ; et 27 autres |
 | jeudi 10.12.2026, jour 15 | 6 | 08:20 | 15:15 | 3 | 0 | 0 | 08:20 Le Qualitätsmanagement lit sa QM-Übersicht : la f… (banc vert, écran non joué, A) ; 09:48 Qualitätsmanagement ouvre l'écran « Material » et… (banc vert, écran non joué, OFFEN) ; 12:00 Le Qualitätsmanagement relit le registre des écar… (banc vert, écran non joué, A) ; et 3 autres |
 | vendredi 11.12.2026, jour 16 | 8 | 09:54 | 15:30 | 1 | 0 | 0 | 09:54 Qualitätsmanagement ouvre l'écran « Leistungsnach… (banc vert, écran non joué, OFFEN) ; 12:36 Qualitätsmanagement essaie kraftstoffRepository.a… (banc non joué, écran non joué, OFFEN) ; 13:15 Le QM voit la Durchführung mais ne clôt pas la Pr… (banc rouge, écran non joué, A) ; et 5 autres |
-| samedi 12.12.2026, jour 17 | 3 | 10:00 | 14:48 | 1 | 0 | 0 | 10:00 Qualitätsmanagement ouvre l'écran « Durchführung… (banc vert, écran non joué, OFFEN) ; 12:42 Qualitätsmanagement essaie kraftstoffRepository.l… (banc non joué, écran non joué, OFFEN) ; 14:48 Qualitätsmanagement essaie zeitbefundRepository.a… (banc non joué, écran non joué, OFFEN) |
-| dimanche 13.12.2026, jour 18 | 3 | 10:06 | 20:30 | 1 | 0 | 0 | 10:06 Qualitätsmanagement ouvre l'écran « Mitteilungen… (banc vert, écran non joué, OFFEN) ; 12:48 Qualitätsmanagement essaie dokumentAblage.archivi… (banc non joué, écran non joué, OFFEN) ; 20:30 Le Qualitätsmanagement relit la Kontrolle de B08… (banc rouge, écran non joué, A) |
-| lundi 14.12.2026, jour 19 | 5 | 10:12 | 13:15 | 2 | 0 | 0 | 10:12 Qualitätsmanagement ouvre l'écran « Meine Aufgabe… (banc vert, écran non joué, OFFEN) ; 10:40 Le Qualitätsmanager lit la QM-Übersicht : B03 reç… (banc vert, écran non joué, A) ; 12:54 Qualitätsmanagement essaie kettenRepository.abbre… (banc non joué, écran non joué, OFFEN) ; et 2 autres |
-| mardi 15.12.2026, jour 20 | 5 | 10:18 | 14:20 | 1 | 0 | 0 | 10:18 Qualitätsmanagement ouvre l'écran « Unterkunft »… (banc vert, écran non joué, OFFEN) ; 13:00 Qualitätsmanagement essaie lehrenRepository.lehre… (banc non joué, écran non joué, OFFEN) ; 14:00 T7 continue : le Qualitätsmanager reçoit l'écart… (banc non joué, écran non joué) ; et 2 autres |
-| mercredi 16.12.2026, jour 21 | 7 | 08:30 | 17:55 | 1 | 0 | 0 | 08:30 Le Qualitätsmanager relit au registre l'écart sig… (banc non joué, écran non joué) ; 10:00 T7 continue : une Maßnahme est posée sur l'écart… (banc non joué, écran non joué) ; 10:05 Le QM essaie de clore le dossier de B03 aussitôt… (banc non joué, écran non joué) ; et 4 autres |
+| samedi 12.12.2026, jour 17 | 4 | 10:00 | 14:48 | 1 | 0 | 0 | 10:00 Qualitätsmanagement ouvre l'écran « Durchführung… (banc vert, écran non joué, OFFEN) ; 12:42 Qualitätsmanagement essaie kraftstoffRepository.l… (banc non joué, écran non joué, OFFEN) ; 13:36 Qualitätsmanagement fait : T7 ④ Le registre passe… (banc non joué, écran non joué) ; et 1 autre |
+| dimanche 13.12.2026, jour 18 | 4 | 10:06 | 20:30 | 1 | 0 | 0 | 10:06 Qualitätsmanagement ouvre l'écran « Mitteilungen… (banc vert, écran non joué, OFFEN) ; 12:48 Qualitätsmanagement essaie dokumentAblage.archivi… (banc non joué, écran non joué, OFFEN) ; 13:42 Qualitätsmanagement fait : T7 ⑦ La Kontrolle joué… (banc non joué, écran non joué) ; et 1 autre |
+| lundi 14.12.2026, jour 19 | 6 | 10:12 | 13:48 | 2 | 0 | 0 | 10:12 Qualitätsmanagement ouvre l'écran « Meine Aufgabe… (banc vert, écran non joué, OFFEN) ; 10:40 Le Qualitätsmanager lit la QM-Übersicht : B03 reç… (banc vert, écran non joué, A) ; 12:54 Qualitätsmanagement essaie kettenRepository.abbre… (banc non joué, écran non joué, OFFEN) ; et 3 autres |
+| mardi 15.12.2026, jour 20 | 6 | 10:18 | 14:20 | 1 | 0 | 0 | 10:18 Qualitätsmanagement ouvre l'écran « Unterkunft »… (banc vert, écran non joué, OFFEN) ; 13:00 Qualitätsmanagement essaie lehrenRepository.lehre… (banc non joué, écran non joué, OFFEN) ; 13:54 Qualitätsmanagement relit sur sa Lage les faits q… (banc non joué, écran non joué) ; et 3 autres |
+| mercredi 16.12.2026, jour 21 | 8 | 08:30 | 17:55 | 1 | 0 | 0 | 08:30 Le Qualitätsmanager relit au registre l'écart sig… (banc non joué, écran non joué) ; 10:00 T7 continue : une Maßnahme est posée sur l'écart… (banc non joué, écran non joué) ; 10:05 Le QM essaie de clore le dossier de B03 aussitôt… (banc non joué, écran non joué) ; et 5 autres |
 
 ### mitarbeiter M01
 
-225 gestes sur 22 jours, 0 vert au banc et à l'écran.
+229 gestes sur 22 jours, 0 vert au banc et à l'écran.
 
 | Jour | Gestes | De | À | Banc vert | Écran vert | Justes | Ce qui reste ouvert |
 |---|---|---|---|---|---|---|---|
@@ -458,15 +458,15 @@ Rendu par `scripts/v10/lauf4/bilan.mjs` le 2026-10-12 21:51 (UTC). Forme : `BILA
 | mardi 01.12.2026, jour 6 | 6 | 05:15 | 18:00 | 0 | 0 | 0 | 05:15 M01 confirme sa Schicht (B05 06:00-18:00) (banc monde sans l'objet, écran non joué, M) ; 05:45 M01 meldet « unterwegs » (B05 06:00-18:00) (banc non joué, écran non jouable, OFFEN) ; 06:00 M01 meldet « vor Ort » (B05 06:00-18:00) (banc non joué, écran non jouable, OFFEN) ; et 3 autres |
 | mercredi 02.12.2026, jour 7 | 4 | 09:18 | 18:19 | 0 | 0 | 0 | 09:18 Mitarbeiter essaie chatRepository.alsGelesen depu… (banc non joué, écran non joué, OFFEN) ; 11:24 Mitarbeiter essaie fuhrparkRepository.fahrzeugAnf… (banc non joué, écran non joué, OFFEN) ; 12:00 M01 : Sicherheitsunterweisung (UP) du 02.12. (banc monde sans l'objet, écran non joué, M) ; et 1… |
 | jeudi 03.12.2026, jour 8 | 9 | 07:25 | 20:15 | 1 | 0 | 0 | 07:25 M01 confirme sa Schicht sur VT2609-B05 Darmstadt,… (banc rouge, écran non joué, A) ; 07:30 M01 demande 200 € de Kraftstoff (Anfrage nr 19) p… (banc rouge, écran non joué, A) ; 09:24 Mitarbeiter essaie anschlaegeRepository.alsGelese… (banc non joué, écran non joué, OFFEN) ; et 6 autres |
-| vendredi 04.12.2026, jour 9 | 12 | 05:30 | 21:09 | 1 | 0 | 0 | 05:30 M01 envoie sa Krankmeldung du 04.12. avec AU (banc vert, écran non joué, A) ; 08:30 M01 dépose le Tankbeleg de l'Anfrage nr 19 : 200 € (banc monde sans l'objet, écran non joué, M) ; 09:30 Mitarbeiter essaie planungRepository.writeWeekZus… (banc non joué, écran non joué, OFFEN) ; et 9 autres |
+| vendredi 04.12.2026, jour 9 | 13 | 05:30 | 21:09 | 1 | 0 | 0 | 05:30 M01 envoie sa Krankmeldung du 04.12. avec AU (banc vert, écran non joué, A) ; 08:30 M01 dépose le Tankbeleg de l'Anfrage nr 19 : 200 € (banc monde sans l'objet, écran non joué, M) ; 09:30 Mitarbeiter essaie planungRepository.writeWeekZus… (banc non joué, écran non joué, OFFEN) ; et 10 autres |
 | samedi 05.12.2026, jour 10 | 14 | 05:25 | 18:27 | 7 | 0 | 0 | 05:25 M01 confirme sa Schicht sur VT2609-B05 Darmstadt,… (banc rouge, écran non joué, A) ; 05:53 M01 confirme qu'il vient à la Fahrgemeinschaft de… (banc rouge, écran non joué, A) ; 06:00 M01 fait son Check-in sur VT2609-B05 Darmstadt à… (banc rouge, écran non joué, A) ; et 11 autres |
 | dimanche 06.12.2026, jour 11 | 11 | 05:23 | 18:13 | 1 | 0 | 0 | 05:23 Le conducteur apprend à 05:23 qu'il n'attend plus… (banc rouge, écran non joué, A) ; 05:25 M01 confirme sa Schicht sur VT2609-B05 Darmstadt,… (banc rouge, écran non joué, A) ; 05:49 M01 confirme qu'il vient à la Fahrgemeinschaft de… (banc rouge, écran non joué, A) ; et 8 autres |
 | lundi 07.12.2026, jour 12 | 2 | 06:40 | 09:48 | 1 | 0 | 0 | 06:40 M01 dépose son Urlaubsantrag du 07.12. (banc vert, écran non joué, A) ; 09:48 Mitarbeiter essaie materialRepository.rueckgabeEi… (banc non joué, écran non joué, OFFEN) |
 | mardi 08.12.2026, jour 13 | 6 | 06:55 | 18:52 | 1 | 0 | 0 | 06:55 M01 confirme sa Schicht sur VT2609-B01 Frankfurt,… (banc rouge, écran non joué, A) ; 08:00 M01 fait son Check-in sur VT2609-B01 Frankfurt à… (banc rouge, écran non joué, A) ; 09:54 Mitarbeiter essaie materialRepository.uebergabeBe… (banc non joué, écran non joué, OFFEN) ; et 3 autres |
 | mercredi 09.12.2026, jour 14 | 10 | 06:55 | 17:03 | 1 | 0 | 0 | 06:55 M01 confirme sa Schicht sur VT2609-B05 Darmstadt,… (banc non joué, écran non joué, OFFEN) ; 07:53 M01 confirme qu'il vient à la Fahrgemeinschaft de… (banc non joué, écran non joué, OFFEN) ; 08:00 M01 fait son Check-in sur VT2609-B05 Darmstadt à… (banc non joué, écran non joué, OFFEN) ; et 7 a… |
-| jeudi 10.12.2026, jour 15 | 1 | 10:06 | 10:06 | 0 | 0 | 0 | 10:06 Mitarbeiter essaie sonstigeAntraegeRepository.tau… (banc non joué, écran non joué, OFFEN) |
-| vendredi 11.12.2026, jour 16 | 2 | 08:06 | 10:12 | 0 | 0 | 0 | 08:06 Mitarbeiter essaie dokumentAblage.unterschreiben… (banc non joué, écran non joué, OFFEN) ; 10:12 Mitarbeiter essaie notationRepository.stellungnah… (banc non joué, écran non jouable, OFFEN) |
-| samedi 12.12.2026, jour 17 | 2 | 08:12 | 10:18 | 0 | 0 | 0 | 08:12 Mitarbeiter essaie dokumentAblage.korrigieren dep… (banc non joué, écran non joué, OFFEN) ; 10:18 Mitarbeiter essaie nichtkonformitaetenRepository.… (banc non joué, écran non joué, OFFEN) |
+| jeudi 10.12.2026, jour 15 | 2 | 10:06 | 11:36 | 0 | 0 | 0 | 10:06 Mitarbeiter essaie sonstigeAntraegeRepository.tau… (banc non joué, écran non joué, OFFEN) ; 11:36 Mitarbeiter fait : Le Mitarbeiter dépose lui-même… (banc non joué, écran non joué) |
+| vendredi 11.12.2026, jour 16 | 3 | 08:06 | 11:42 | 0 | 0 | 0 | 08:06 Mitarbeiter essaie dokumentAblage.unterschreiben… (banc non joué, écran non joué, OFFEN) ; 10:12 Mitarbeiter essaie notationRepository.stellungnah… (banc non joué, écran non jouable, OFFEN) ; 11:42 Mitarbeiter fait : Browser-Erinnerung (rappel loc… (banc non joué, écran non joué) |
+| samedi 12.12.2026, jour 17 | 3 | 08:12 | 11:48 | 0 | 0 | 0 | 08:12 Mitarbeiter essaie dokumentAblage.korrigieren dep… (banc non joué, écran non joué, OFFEN) ; 10:18 Mitarbeiter essaie nichtkonformitaetenRepository.… (banc non joué, écran non joué, OFFEN) ; 11:48 Mitarbeiter fait : Le menu en tiroir (☰) avec gro… (banc non joué, écran non joué) |
 | dimanche 13.12.2026, jour 18 | 2 | 08:18 | 10:24 | 0 | 0 | 0 | 08:18 Mitarbeiter essaie nichtkonformitaetenRepository.… (banc non joué, écran non joué, OFFEN) ; 10:24 Mitarbeiter essaie kraftstoffRepository.einreiche… (banc non joué, écran non joué, OFFEN) |
 | lundi 14.12.2026, jour 19 | 3 | 08:24 | 15:25 | 0 | 0 | 0 | 08:24 Mitarbeiter essaie materialRepository.nichtErhalt… (banc non joué, écran non joué, OFFEN) ; 10:30 Mitarbeiter essaie lnRepository.entfernen depuis… (banc non joué, écran non joué, OFFEN) ; 15:25 Jonas Weber (M01) lit l'Aushang de fin d'année et… (banc rouge, écran non joué, A) |
 | mardi 15.12.2026, jour 20 | 3 | 08:20 | 10:36 | 0 | 0 | 0 | 08:20 M01, entre deux chantiers, télécharge sa Lohnabre… (banc monde sans l'objet, écran non joué, M) ; 08:30 Mitarbeiter essaie bestaetigungRepository.antwort… (banc non joué, écran non joué, OFFEN) ; 10:36 Mitarbeiter essaie abwesenheitTor.erfassen depuis… (banc non joué, écran non joué, OFFEN) |
@@ -1068,19 +1068,19 @@ Une tâche de métier (au jour, à la semaine, au mois) est jouée quand un gest
 | master | 19 | 0 | 2 | 5 | 12 | 0 | master:tag:t12-la-bande-josan-denkt-mit-est-presente-su (tag) non joué ; master:tag:t12-le-tiroir-josan-s-ouvre-depuis-n-importe (tag) banc seul ; master:tag:couverture-diagnose-1-2-8-fonction-s-de-l-ap (tag) en cours ; master:monat:couverture-lohn-monat-1-fonction-s-de-l-app- (monat) non joué ; et… |
 | gf | 23 | 0 | 2 | 1 | 20 | 0 | gf:tag:couverture-berichte-4-fonction-s-de-l-app-jo (tag) non joué ; gf:tag:couverture-koordination-2-fonction-s-de-l-ap (tag) non joué ; gf:tag:couverture-lohn-2-fonction-s-de-l-app-jouees (tag) non joué ; gf:tag:couverture-material-qr-1-fonction-s-de-l-app (tag) non joué ; et 19 autres |
 | teamleiter | 20 | 0 | 4 | 0 | 15 | 1 | teamleiter:tag:t11-le-premier-bericht-arrive-et-le-bericht- (tag) non joué ; teamleiter:tag:couverture-antrage-1-fonction-s-de-l-app-jou (tag) non joué ; teamleiter:tag:couverture-durchfuhrung-2-fonction-s-de-l-ap (tag) non joué ; teamleiter:tag:couverture-projekte-1-fonction-s-de-l-app-jo (tag) no… |
-| einsatzleiter | 35 | 0 | 3 | 0 | 32 | 0 | einsatzleiter:tag:t2-import-vorschau-du-classeur-dispo-lauf3-r (tag) non joué ; einsatzleiter:tag:couverture-mitteilungen-2-fonction-s-de-l-ap (tag) non joué ; einsatzleiter:tag:couverture-nav-favoriten-2-fonction-s-de-l-a (tag) non joué ; einsatzleiter:woche:couverture-nav-tasten-2-fonction-s-de-l… |
+| einsatzleiter | 41 | 0 | 3 | 1 | 37 | 0 | einsatzleiter:tag:t2-import-vorschau-du-classeur-dispo-lauf3-r (tag) non joué ; einsatzleiter:tag:couverture-mitteilungen-2-fonction-s-de-l-ap (tag) non joué ; einsatzleiter:tag:couverture-nav-favoriten-2-fonction-s-de-l-a (tag) non joué ; einsatzleiter:woche:couverture-nav-tasten-2-fonction-s-de-l… |
 | lohn | 22 | 0 | 7 | 10 | 5 | 0 | lohn:tag:glocke-zu-erledigen (tag) non joué ; lohn:tag:lage-ist-abweichung (tag) banc seul ; lohn:tag:buero-stunden (tag) rouge ; lohn:tag:ist-abgleich (tag) banc seul ; et 18 autres |
 | verwaltung | 18 | 0 | 1 | 1 | 16 | 0 | verwaltung:tag:couverture-antrage-1-fonction-s-de-l-app-jou (tag) non joué ; verwaltung:tag:couverture-dokumenttypen-register-3-fonction (tag) non joué ; verwaltung:tag:couverture-psa-kleidung-4-fonction-s-de-l-ap (tag) non joué ; verwaltung:tag:couverture-unterlagenkasten-4-fonction-s-de- (tag) no… |
 | material | 26 | 0 | 11 | 2 | 12 | 1 | material:tag:glocke-zu-erledigen (tag) banc seul ; material:tag:ausgabe-qr (tag) rouge ; material:tag:rueckgabe-tresen (tag) en cours ; material:tag:rueckgabe-pruefen (tag) en cours ; et 22 autres |
 | fuhrpark | 22 | 0 | 8 | 10 | 4 | 0 | fuhrpark:tag:glocke-zu-erledigen (tag) banc seul ; fuhrpark:tag:fahrzeug-anfragen (tag) rouge ; fuhrpark:tag:zuordnung (tag) en cours ; fuhrpark:tag:uebergabe-protokoll (tag) rouge ; et 18 autres |
 | kraftstoff | 25 | 0 | 9 | 6 | 10 | 0 | kraftstoff:tag:glocke-zu-erledigen (tag) banc seul ; kraftstoff:tag:anfragen-entscheiden (tag) rouge ; kraftstoff:tag:belege-pruefen (tag) rouge ; kraftstoff:tag:belege-anmahnen (tag) rouge ; et 21 autres |
-| unterkunft | 9 | 0 | 0 | 0 | 9 | 0 | unterkunft:monat:couverture-unterkunft-haeuser-8-fonction-s-d (monat) non joué ; unterkunft:tag:couverture-unterkunft-uebersicht-4-fonction- (tag) non joué ; unterkunft:tag:couverture-baustellen-3-fonction-s-de-l-app- (tag) non joué ; unterkunft:tag:couverture-unterkunfte-1-2-8-fonction-s-de-l (tag… |
+| unterkunft | 11 | 0 | 0 | 0 | 11 | 0 | unterkunft:monat:couverture-unterkunft-haeuser-8-fonction-s-d (monat) non joué ; unterkunft:tag:couverture-unterkunft-uebersicht-4-fonction- (tag) non joué ; unterkunft:tag:couverture-baustellen-3-fonction-s-de-l-app- (tag) non joué ; unterkunft:tag:couverture-unterkunfte-1-2-8-fonction-s-de-l (tag… |
 | fahrgemeinschaft | 6 | 0 | 0 | 0 | 6 | 0 | fahrgemeinschaft:tag:couverture-probleme-2-fonction-s-de-l-app-jo (tag) non joué ; fahrgemeinschaft:tag:couverture-vorschlage-2-2-1-fonction-s-de-l- (tag) non joué ; fahrgemeinschaft:tag:couverture-fahrten-5-fonction-s-de-l-app-jou (tag) non joué ; fahrgemeinschaft:tag:couverture-statistik-1-foncti… |
 | statistiker | 13 | 0 | 6 | 0 | 7 | 0 | statistiker:tag:couverture-kostenmodell-5-fonction-s-de-l-ap (tag) en cours ; statistiker:tag:couverture-wirtschafts-cockpit-7-fonction-s- (tag) en cours ; statistiker:tag:couverture-defizit-analyse-1-fonction-s-de-l (tag) banc seul ; statistiker:tag:couverture-mitteilungen-1-fonction-s-de-l-ap (ta… |
-| lnb | 16 | 0 | 0 | 1 | 15 | 0 | lnb:tag:couverture-klarung-2-fonction-s-de-l-app-jou (tag) non joué ; lnb:tag:couverture-rechnung-2-fonction-s-de-l-app-jo (tag) non joué ; lnb:tag:couverture-sakra-kanal-1-fonction-s-de-l-app (tag) non joué ; lnb:tag:t1-le-lnw-se-corrige-a-la-main-avant-l-envoi (tag) non joué ; et 12 autres |
+| lnb | 17 | 0 | 0 | 1 | 16 | 0 | lnb:tag:couverture-klarung-2-fonction-s-de-l-app-jou (tag) non joué ; lnb:tag:couverture-rechnung-2-fonction-s-de-l-app-jo (tag) non joué ; lnb:tag:couverture-sakra-kanal-1-fonction-s-de-l-app (tag) non joué ; lnb:tag:t1-le-lnw-se-corrige-a-la-main-avant-l-envoi (tag) non joué ; et 13 autres |
 | projektmanager | 7 | 0 | 3 | 0 | 4 | 0 | projektmanager:tag:couverture-nachtrage-4-fonction-s-de-l-app-j (tag) en cours ; projektmanager:tag:couverture-schwarzes-brett-2-fonction-s-de-l (tag) non joué ; projektmanager:tag:couverture-projekte-5-fonction-s-de-l-app-jo (tag) non joué ; projektmanager:tag:couverture-machbarkeit-3-fonction-s-d… |
-| qm | 2 | 0 | 0 | 1 | 1 | 0 | qm:tag:couverture-qm-uebersicht-6-fonction-s-de-l-a (tag) non joué ; qm:tag:couverture-audit-mappe-2-fonction-s-de-l-app (tag) rouge |
-| mitarbeiter | 43 | 0 | 5 | 14 | 24 | 0 | mitarbeiter:tag:mappe-lesen (tag) en cours ; mitarbeiter:tag:schicht-bestaetigen (tag) rouge ; mitarbeiter:tag:anwesenheit-melden (tag) rouge ; mitarbeiter:tag:psa-bestaetigen (tag) rouge ; et 39 autres |
+| qm | 5 | 0 | 0 | 2 | 3 | 0 | qm:tag:couverture-qm-uebersicht-6-fonction-s-de-l-a (tag) non joué ; qm:tag:couverture-audit-mappe-2-fonction-s-de-l-app (tag) rouge ; qm:tag:qm-ue-r4 (tag) non joué ; qm:tag:nichtkonformitaetenrepository-massnahmehinzu (tag) non joué ; et 1 autre |
+| mitarbeiter | 47 | 0 | 5 | 14 | 28 | 0 | mitarbeiter:tag:mappe-lesen (tag) en cours ; mitarbeiter:tag:schicht-bestaetigen (tag) rouge ; mitarbeiter:tag:anwesenheit-melden (tag) rouge ; mitarbeiter:tag:psa-bestaetigen (tag) rouge ; et 43 autres |
 
 ## 4. Les chaînes T1 à T17, maillon par maillon
 
@@ -3384,7 +3384,7 @@ Classe M, 599 écarts (le monde ne porte pas l'objet) :
 | 04.01 | 10:00 | lohn | Le 04.01, la Lohn ouvre le Nachweis de janvier 2027 : le Vormonat de l'AZK est… (`lohn\|azk-vormonat\|jahreswechsel#regression`) | le monde ne porte pas l'objet du geste : 0 ligne(s) au registre des Abzüge, aucune ne porte « janvier : Vormonat = NEU de décembre » ; 0 ligne(s) au heures du Mitarbeiter, aucune ne porte « le même s… | ouvert |
 | 06.01 | 09:30 | lohn | Après la clôture, la Lohn exporte le DATEV de décembre ; la GF relit le même ex… (`lohn\|datev-dezember\|export#regression`) | le monde ne porte pas l'objet du geste : 0 ligne(s) au registre des Abzüge, aucune ne porte « DATEV de décembre égal au Lohn-Monat » ; 0 ligne(s) au Lohn-Monat 2027-01, aucune ne porte « le même fich… | ouvert |
 
-126 gestes sans entrée au comparateur, un jour où il a écrit : ils ne sont pas justes.
+157 gestes sans entrée au comparateur, un jour où il a écrit : ils ne sont pas justes.
 
 ## 7. Les jalons de l'oracle
 
@@ -3493,7 +3493,7 @@ Tenus à part, sans geste par nature (procédure, clauses remplacées) : 92.
 
 ## 10. Ce qui bloque
 
-1. 6309 gestes ne sont pas verts au banc : l'écran ne se joue pas avant (§8).
+1. 6340 gestes ne sont pas verts au banc : l'écran ne se joue pas avant (§8).
 2. Preuves d'écran absentes ou illisibles pour 28 jours.
 3. 1610 gestes se déclarent non jouables, avec leur motif.
 4. 601 écarts ouverts de l'outil ou du monde (classes I et M).
@@ -3504,26 +3504,26 @@ Tenus à part, sans geste par nature (procédure, clauses remplacées) : 92.
 | Jour | Gestes au Drehbuch | Banc | Écran | Comparateur | Volume |
 |---|---|---|---|---|---|
 | 26.11 | 983 | présent, 113 lignes | absent | présent | absent |
-| 27.11 | 540 | présent, 82 lignes | absent | présent | absent |
-| 28.11 | 815 | présent, 97 lignes | absent | présent | absent |
-| 29.11 | 817 | présent, 120 lignes | absent | présent | absent |
-| 30.11 | 727 | présent, 82 lignes | absent | présent | absent |
-| 01.12 | 216 | présent, 54 lignes | absent | présent | absent |
-| 02.12 | 205 | présent, 56 lignes | absent | présent | absent |
-| 03.12 | 443 | présent, 194 lignes | absent | présent | absent |
-| 04.12 | 574 | présent, 120 lignes | absent | présent | absent |
-| 05.12 | 208 | présent, 153 lignes | absent | présent | absent |
-| 06.12 | 264 | présent, 166 lignes | absent | présent | absent |
-| 07.12 | 234 | présent, 105 lignes | absent | présent | absent |
-| 08.12 | 219 | présent, 144 lignes | absent | présent | absent |
-| 09.12 | 233 | présent, 75 lignes | absent | présent | absent |
-| 10.12 | 115 | présent, 105 lignes | absent | présent | absent |
-| 11.12 | 127 | présent, 106 lignes | absent | présent | absent |
-| 12.12 | 78 | présent, 59 lignes | absent | présent | absent |
-| 13.12 | 72 | présent, 53 lignes | absent | présent | absent |
-| 14.12 | 109 | présent, 109 lignes | absent | présent | absent |
-| 15.12 | 115 | présent, 102 lignes | absent | présent | absent |
-| 16.12 | 132 | présent, 121 lignes | absent | présent | absent |
+| 27.11 | 541 | présent, 82 lignes | absent | présent | absent |
+| 28.11 | 816 | présent, 97 lignes | absent | présent | absent |
+| 29.11 | 818 | présent, 120 lignes | absent | présent | absent |
+| 30.11 | 728 | présent, 82 lignes | absent | présent | absent |
+| 01.12 | 217 | présent, 54 lignes | absent | présent | absent |
+| 02.12 | 206 | présent, 56 lignes | absent | présent | absent |
+| 03.12 | 444 | présent, 194 lignes | absent | présent | absent |
+| 04.12 | 575 | présent, 120 lignes | absent | présent | absent |
+| 05.12 | 210 | présent, 153 lignes | absent | présent | absent |
+| 06.12 | 266 | présent, 166 lignes | absent | présent | absent |
+| 07.12 | 236 | présent, 105 lignes | absent | présent | absent |
+| 08.12 | 221 | présent, 144 lignes | absent | présent | absent |
+| 09.12 | 235 | présent, 75 lignes | absent | présent | absent |
+| 10.12 | 117 | présent, 105 lignes | absent | présent | absent |
+| 11.12 | 129 | présent, 106 lignes | absent | présent | absent |
+| 12.12 | 80 | présent, 59 lignes | absent | présent | absent |
+| 13.12 | 74 | présent, 53 lignes | absent | présent | absent |
+| 14.12 | 111 | présent, 109 lignes | absent | présent | absent |
+| 15.12 | 117 | présent, 102 lignes | absent | présent | absent |
+| 16.12 | 133 | présent, 121 lignes | absent | présent | absent |
 | 24.12 | 1 | présent, 1 lignes | absent | présent | absent |
 | 25.12 | 1 | présent, 1 lignes | absent | présent | absent |
 | 26.12 | 1 | présent, 1 lignes | absent | présent | absent |
