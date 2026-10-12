@@ -76,3 +76,35 @@ describe("K16 · l'ancre du statut de trajet du Mitarbeiter", () => {
     }
   });
 });
+
+// ============================================================
+//  LA MÊME RÈGLE, SUR LA GRILLE DU WOCHENPLAN (paquet 2).
+//  Le choix de fonction d'une cellule ne portait AUCUNE prise, et ses deux
+//  colonnes de noms voisines réutilisent la même ancre sur chaque ligne de la
+//  semaine : trente gestes du Drehbuch étaient écartés pour cela.
+// ============================================================
+describe("K16 · la prise du choix de fonction dans la grille du Wochenplan", () => {
+  it("témoin : la grille est bien celle-là (ses deux colonnes de noms sont encore là)", () => {
+    expect(APP.includes('anker="k2-gemeldet"')).toBe(true);
+    expect(APP.includes('anker="k2-abgerechnet"')).toBe(true);
+  });
+
+  it("l'ancre du choix de fonction est posée, stable, sans indice ni mot traduit", () => {
+    expect(APP.includes('data-anker="k2-funktion"'),
+      "le choix de fonction n'a plus de prise : aucun pas ne peut s'y poser").toBe(true);
+    expect(/data-anker=\{"k2-funktion-"\+/.test(APP),
+      "un indice a été concaténé dans l'ancre : elle ne serait plus stable").toBe(false);
+    expect(APP.includes('tt("k2-funktion")'), "l'ancre passe par le dictionnaire").toBe(false);
+  });
+
+  it("et ce qui DISTINGUE la cellule vit à côté, en attributs de donnée", () => {
+    // Sans eux, l'ancre serait la même sur chaque ligne, chaque jour et chaque
+    // Kasten : le premier élément visible viserait une autre cellule.
+    const i = APP.indexOf('data-anker="k2-funktion"');
+    expect(i).toBeGreaterThan(0);
+    const balise = APP.slice(i, i + 260);
+    for (const attr of ["data-tag={dd}", "data-ma={", "data-baustelle={"]) {
+      expect(balise.includes(attr), `${attr} manque à côté de l'ancre du choix de fonction`).toBe(true);
+    }
+  });
+});

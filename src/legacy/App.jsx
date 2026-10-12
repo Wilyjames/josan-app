@@ -10522,7 +10522,18 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
               const bstAufAb=!!clean(pd.abgerechnet);
               const bstTitel=bstFarbe==="gruen"?tt("bestätigt"):bstFarbe==="orange"?tt("unsicher / neu zu bestätigen"):bstFarbe==="rot"?tt("nicht bestätigt"):"";
               return(<tr key={pi}>
-                <td><select className="k2-in cell" value={funktionAnzeige(pd.funktion,pd.zweitfunktion)} onChange={e=>setP(bi,pi,d,"funktion",e.target.value)}>
+                <td>{/* 13.10.2026 · K16 (renfort conversion) — LA PRISE DU CHOIX DE FONCTION.
+                      Mesuré : les gestes du Drehbuch qui posent une Schicht étaient écartés
+                      de l'écran parce que ce choix ne portait AUCUNE prise (ni data-anker, ni
+                      data-testid, ni id), et que les deux colonnes de noms voisines réutilisent
+                      la même ancre sur chaque ligne, chaque jour et chaque Kasten de la semaine.
+                      Même règle qu'au statut de trajet : l'ancre est STABLE (un nom de colonne,
+                      jamais un indice ni un mot traduit), et ce qui DISTINGUE la cellule vit à
+                      côté, en attributs de donnée : le jour, l'homme de la ligne et le chantier
+                      du jour. Le joueur vise les quatre ensemble dans un seul sélecteur. */}
+                  <select className="k2-in cell" data-anker="k2-funktion" data-tag={dd}
+                  data-ma={effektiveZelle(pd).maId||""} data-baustelle={clean(b.titles&&b.titles[d])||""}
+                  value={funktionAnzeige(pd.funktion,pd.zweitfunktion)} onChange={e=>setP(bi,pi,d,"funktion",e.target.value)}>
                   <option value="">{tt("— Funktion —")}</option>{[...new Set([pd.funktion,...FUNKTIONEN])].filter(Boolean).map(f=><option key={f}>{f}</option>)}
                   {/* 17.09.2026 — DOPPELFUNKTIONEN (Wilfrid : « choisir la seconde en bas
                       ne me plaît pas, ça sort SA/BE ») : les paires réglées dans les
