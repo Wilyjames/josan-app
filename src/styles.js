@@ -737,7 +737,7 @@ td.r,th.r{white-space:nowrap}
 /* .antrag-ic portait sa couleur EN LIGNE dans le JSX ; le bleu de la maison
    devient une classe, comme ses soeurs. Blanc sur le bleu de la maison : 6,1:1. */
 .antrag-ic.blau{background:${C.blue}}
-.antrag-body{flex:1}.antrag-t{font-size:var(--fs-lg)}.antrag-d{font-size:var(--fs-md);color:${C.ink2};margin-top:3px}
+.antrag-body{flex:1}.antrag-t{font-size:var(--fs-lg)}.antrag-d{font-size:var(--fs-md);color:var(--tx-body);margin-top:3px}
 .antrag-m{font-size:var(--fs-xs);color:var(--tx-muted);margin-top:4px}
 .antrag-btns{display:flex;gap:8px}
 .antrag-btns .ok{background:${C.green};color:#fff;border:none;padding:9px 14px;border-radius:10px;font-weight:800;font-size:var(--fs-sm)}
@@ -920,7 +920,7 @@ td.r,th.r{white-space:nowrap}
 .mp.center{display:flex;justify-content:center;margin-bottom:14px}
 .mp button{width:34px;height:34px;border-radius:10px;border:1.5px solid ${C.line};background:#fff;font-size:var(--fs-xl);cursor:pointer;color:${C.ink};font-weight:800}
 .mp button:disabled{opacity:.3;cursor:default}
-.mp-l{font-weight:var(--fw-stark);font-size:var(--fs-lg);color:${C.ink};min-width:160px;text-align:center}
+.mp-l{font-weight:var(--fw-stark);font-size:var(--fs-lg);color:var(--tx-body);min-width:160px;text-align:center}
 .sakra-chip{display:inline-flex;align-items:center;background:#FFF3CF;color:var(--tx-gold);font-weight:var(--fw-text);font-size:var(--fs-xxs);padding:3px 8px;border-radius:9px;letter-spacing:.3px}
 .ed-line2{display:flex;gap:8px;margin:-2px 0 10px;padding-left:88px}
 .ed-line2 .grow{flex:1;min-width:120px}
@@ -970,7 +970,7 @@ td.r,th.r{white-space:nowrap}
    Abteilung, et un écran de réception côté Disposition). */
 .chat-abt{margin-bottom:14px;padding:12px 14px;border:1px solid ${C.line};border-radius:16px;background:${C.card}}
 .chat-abt-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px;margin-bottom:10px}
-.chat-abt-h b{font-size:var(--fs-lg);color:${C.ink}}
+.chat-abt-h b{font-size:var(--fs-lg);color:var(--tx-body)}
 .chat-abt-gitter{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px}
 .chat-abt-karte{display:flex;align-items:center;gap:9px;text-align:left;width:100%;background:#fff;
   border:1px solid ${C.line};border-radius:12px;padding:9px 11px;cursor:pointer;position:relative}
@@ -2578,7 +2578,7 @@ img,svg,canvas,video{max-width:100%;height:auto}
 .kfs-umweg{border:1.5px dashed ${C.line};border-radius:13px;padding:10px;display:flex;flex-direction:column;gap:7px}
 .kfs-umweg.miss{border-color:${C.amber};background:${C.amberSoft}}
 .kfs-un{font-size:var(--fs-xxs);font-weight:900;color:var(--tx-muted);letter-spacing:.5px;text-transform:uppercase}
-.kfs-umweg .linkbtn.del,.linkbtn.del{color:${C.red}}
+.kfs-umweg .linkbtn.del,.linkbtn.del{color:var(--st-gefahr)}
 .kfs-hr{display:flex;flex-direction:column;gap:7px;border-top:1px dashed ${C.line};padding-top:10px;margin-top:4px}
 .kfs-nav{display:flex;gap:10px;align-items:center}
 .kfs-nav .grow{flex:1}
@@ -3044,7 +3044,18 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
 /* ---- P5 : coin todo (calendrier, segments, organisation, messages) ---- */
 .td-seg{display:inline-flex;border:1px solid ${C.line};border-radius:10px;overflow:hidden}
 .td-seg button{background:#fff;border:none;padding:6px 12px;font-size:var(--fs-sm);font-weight:700;color:var(--tx-muted);cursor:pointer}
-.td-seg button.on{background:${C.prim};color:#221A08}
+/* 12.10.2026 · LAUF 4, phase D · sombre (M3 : ratio 1,00, le texte EXACTEMENT
+   de la couleur de son fond). LE BOUTON ACTIF AVAIT PERDU SON FOND, PAS SA
+   COULEUR. En clair il est dore (#B0893C) avec un texte presque noir, et c est
+   juste : 5,32. En sombre, [data-theme=dark] .td-seg button repeint TOUS les
+   boutons du segment en #151B24 (meme specificite que la regle du bouton
+   actif, et posee plus bas, donc elle gagne le fond), tandis qu une seconde
+   reprise reaffirmait le texte noir sur ce fond sombre. Resultat : invisible.
+   Le fond dore revient donc au bouton actif en sombre, par le JETON --akzent
+   (#D4BC85 la-bas) : le texte noir y rend 9,29, et la distinction actif /
+   inactif tient de nouveau au fond, pas a la couleur du texte. Le clair cite
+   le meme jeton au lieu de la couleur en dur : une de moins au plafond. */
+.td-seg button.on{background:var(--akzent);color:#221A08}
 .td-cal{border:1px solid ${C.line};border-radius:14px;overflow:hidden;background:#fff}
 .td-cal-h{display:flex;align-items:center;justify-content:center;gap:14px;padding:8px;background:${C.shell};border-bottom:1px solid ${C.line}}
 .td-cal-h b{font-size:var(--fs-lg);min-width:150px;text-align:center;color:var(--tx-body)}
@@ -3091,7 +3102,7 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
 [data-theme=dark] .td-cal-d:hover{background:#1B222D}
 [data-theme=dark] .td-cal-d.sel{background:#26221A}
 [data-theme=dark] .td-org{background:#1B222D}
-[data-theme=dark] .td-seg button.on{color:#221A08}
+[data-theme=dark] .td-seg button.on{background:var(--akzent);color:#221A08}
 
 /* ---- P5 : Notation & Stellungnahme ---- */
 .k2-strip.st-banner{background:${C.redSoft};border-top:1px solid #F0C9C9;border-bottom:1px solid #F0C9C9}
