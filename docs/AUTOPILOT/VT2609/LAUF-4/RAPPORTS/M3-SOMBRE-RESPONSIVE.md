@@ -4,20 +4,27 @@ Ordre de Wilfrid du 12.10 : « tt ce qui se fait doit etre responsive et adapter
 
 **Échantillon mesuré** : 8 vues (einsatzleiter), **4 largeurs × 2 thèmes**, volets ouverts — 108 mesures, aucune écriture. Le thème se pose sans rien écrire : l'app lit son réglage dans `localStorage` (`josan:anzeige`, `src/lib/geraete-schluessel.js:27`), jamais en base. Chaque ligne porte le thème **demandé** et le thème **posé** ; l'auditeur crie si les deux diffèrent, et il ne l'a jamais fait.
 
-## L'ampleur sur l'échantillon
+## LE BALAYAGE EST CLOS — les chiffres définitifs
 
-**1 020 défauts bruts → 53 éléments distincts.** Le brut compte le même élément à chaque largeur et chaque thème ; c'est le regroupé qui se corrige.
+**875 mesures** sur **76 écrans** (les 68 vues de l'inventaire plus les P5 atteignables), aux quatre largeurs : **338 en clair, 338 en sombre**, et 199 lignes « sans thème » qui sont les mesures de mise en page d'avant ce chantier (elles ne sont comptées ni en clair ni en sombre). 466 mesures avec défaut, 377 OK, 32 hors menu. Aucune écriture.
 
-| | groupes |
+**3 541 lignes brutes → 188 défauts distincts** + 37 constats INFO + 51 d'un autre ordre.
+
+| | nombre |
 |---|---|
-| contraste sous le seuil WCAG AA | **33** — 19 francs (< 3), 9 nets, 5 limites |
-| couleur en dur posée en ligne | 16 |
+| contraste sous WCAG AA | **184** |
 | texte tronqué | 3 |
-| **dont propres au SOMBRE** | **12** |
-| dont propres au clair | 19 |
-| dont dans les deux thèmes | 19 |
+| console | 1 |
+| **propres au SOMBRE** | **52** |
+| propres au clair | 127 |
+| dans les deux thèmes | 8 |
+| par gravité | 78 francs (< 3) · 74 nets · 32 limites |
+| **illisibles (ratio < 1,6)** | **18, dont 17 au sombre seul** |
+| portant leur entrée dans `styles.js` | **105** |
 
-Sur 8 vues des 68. À ce rythme l'app en porte quelques centaines — mais **le nombre de règles fautives est bien plus petit**, et c'est lui qui compte : les six groupes `.fns` / `.sec-sub` du sombre viennent d'une seule déclaration chacun.
+**Dix-huit éléments sont illisibles, pas « peu lisibles ».** Un ratio de 1 veut dire que le texte a *exactement* la couleur de son fond. Dix-sept des dix-huit ne le sont **qu'en sombre**. Les pires : `button.on` (« 📅 Kalender ») à **1,00** avec huit déclarations concurrentes, `span.mp-l` (« November 2026 ») à 1,17 avec une seule, `div.antrag-d` (« Krank 2026-09-26 ») à 1,34 sur 36 occurrences.
+
+**Un fait que je n'attendais pas, et qui mérite votre arbitrage : le thème CLAIR porte plus de défauts que le sombre** — 127 contre 52. L'ordre du 12.10 mettait le poids sur le sombre, et c'est justifié pour la gravité (17 des 18 illisibles y sont), mais pas pour le nombre. Mon explication, à vérifier par M6 : le sombre a été travaillé, donc il a des règles `[data-theme=dark]` qui rattrapent des tons que le clair laisse tels quels. Les 32 « limites » (à moins de 5 % du seuil) sont presque toutes en clair.
 
 ## Les trois causes du sombre, nommées — et elles ne se corrigent pas pareil
 
