@@ -42,7 +42,7 @@ const S = await import("../../lib/storage.js");
 S.setDemo(true);
 const { verlaufListe, setVerlaufAkteur } = await import("../../lib/verlauf.js");
 const { abschlussRepository, ABSCHLUSS_KEY } = await import("../../modules/abschluss/repository.js");
-const { unterkunftRepository, UNTERKUNFT_KEY } = await import("../../modules/unterkunft/repository.js");
+const { unterkunftRepository } = await import("../../modules/unterkunft/repository.js");
 
 const REPO_SRC = readFileSync(new URL("../../modules/unterkunft/repository.js", import.meta.url), "utf8");
 const SWEEP = JSON.parse(readFileSync(new URL("../../diagnose/gate-sweep.json", import.meta.url), "utf8"));

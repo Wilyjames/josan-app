@@ -11,6 +11,7 @@
 //  plan DÉTECTÉ (migration 20261010100000, lot K14).
 // ============================================================
 import { describe, it, expect } from "vitest";
+import { join } from "node:path";
 import {
   weltPruefen, pruefeSelect, stabil, abdruck, alsText, imDepot,
   tagZuMontag, montagZuTag, montagVon, plusTage, tageZwischen, berlinTag,
@@ -144,6 +145,16 @@ describe("LAUF 4 · K15 · la garde SELECT (lecture seule)", () => {
     // dehors dans les deux mondes.
     expect(imDepot(`${RACINE}/../ailleurs.json`)).toBe(false);
     expect(imDepot(`${RACINE}-voisin/ailleurs.json`)).toBe(false);
+    // 12.10.2026 · K2 y ajoute deux mesures, en jouant la garde au banc. Le
+    // témoin positif, qu'aucune ligne ne portait : un chemin DANS le dépôt est
+    // bien vu dedans, sinon la garde pourrait tout laisser passer et le banc
+    // resterait vert. Et l'adresse Windows elle-même, qui est la règle que K0 a
+    // posée dans la garde (schnappschuss.mjs:670) : une lettre de lecteur n'est
+    // jamais dans un dépôt qui n'en a pas, et cela se mesure sur les DEUX
+    // plateformes, au lieu de se raconter en commentaire.
+    expect(imDepot(join(RACINE, "docs", "AUTOPILOT", "ailleurs.json"))).toBe(true);
+    expect(imDepot("C:/Users/wilfr/AppData/Local/Temp/ailleurs.json")).toBe(false);
+    expect(imDepot("D:\\Temp\\ailleurs.json")).toBe(false);
   });
 });
 
