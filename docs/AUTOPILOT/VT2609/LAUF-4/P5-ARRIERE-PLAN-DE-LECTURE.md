@@ -203,24 +203,50 @@ n'est pas le paquet annoncé » avec sortie 1 ; et la barre ③ tient sur un dis
 la fouille transitive couvrant le piège du littéral hors de l'entrée, 187
 morceaux lus et graphe parcouru jusqu'au bout.
 
-DEUX TROUS OUVERTS AU 13.10, routés chez le propriétaire de l'outil et non
-corrigés ici. Deux premiers défauts, le plantage sur un Vite de développement et
-le vert à vide de l'autocontrôle, ont été levés ; ceux qui restent sont pires
-parce qu'ils rendent un verdict au lieu de se taire. ① UN FAUX ZÉRO sur un Vite
-de développement : zéro morceau lu, 0 Ko, 0 marqueur, et pourtant
-`zero_fiable: true` avec la fouille annoncée allée au bout, donc le verdict
-affirme qu'une mesure faite là ne prouve rien de cet arbre, alors que c'est le
-même arbre frais dont le dist passe à 4 marqueurs sur 4. Un sol qui n'est pas
-celui du test et un arbre périmé ne doivent pas rendre le même verdict. ② UN
-FAUX ROUGE sur la barre HAUTE, celle que nous avons désignée comme la seule à
-prouver quelque chose dans le cloud :
+QUATRE TROUS OUVERTS AU SOCLE cfb3b3788, tous les quatre MESURÉS À CETTE TÊTE,
+routés chez le propriétaire de l'outil et non corrigés ici. Les deux premiers
+ont été annoncés comme levés par une fenêtre ; ils ne le sont PAS au socle, et
+c'est la mesure qui tranche, pas l'annonce.
+
+① IL PLANTE SUR UN VITE DE DÉVELOPPEMENT, qui est le sol NOMINAL de la barre ①.
+Ligne 133, `chemin.startsWith("http")` sans garde, et aucun `if (!chemin)` dans
+le fichier. L'index d'un dev server ne porte pas de balise vers `/assets/*.js`
+mais vers la source, donc aucun nom n'est relevé, `entree` vaut null par le
+`|| null` de sa recherche, et le premier `lire(null)` jette un TypeError. Une
+sortie 1 par plantage et non par refus. Un outil de la barre ③ qui meurt sur le
+sol de la barre ① est à réparer en premier.
+
+② SON AUTOCONTRÔLE NE TIENT QU'AUX CHEMINS ABSOLUS D'UNE SEULE MACHINE, et il
+sort VERT en ne jouant AUCUN cas dès qu'ils manquent. Lignes 40 et 253,
+`C:/Users/wilfr/josan-app` et `C:/Users/wilfr/JosanV10/lauf4-dist-B5qs7fIN` ;
+ligne 275, un cas absent est sauté par `continue` sans incrémenter les fautes ;
+ligne 291, `return fautes ? 1 : 0`, sans aucun compte des cas joués, et le bilan
+imprime « Les 0 cas tiennent » avec l'aplomb d'un succès. Dire « vert à vide »
+serait contestable : les deux chemins existent sur la machine de Wilfrid
+aujourd'hui, donc son vert y est réel. Le danger est ailleurs et il est certain,
+sur toute autre machine, dans tout worktree neuf, et sur celle là même dès que
+ce dist jetable sera effacé.
+
+③ UN FAUX ZÉRO sur un Vite de développement : zéro morceau lu, 0 Ko, 0
+marqueur, et pourtant `zero_fiable: true` avec la fouille annoncée allée au
+bout, donc le verdict affirme qu'une mesure faite là ne prouve rien de cet
+arbre, alors que c'est le même arbre frais dont le dist passe à 4 marqueurs sur
+4. Un sol qui n'est pas celui du test et un arbre périmé ne doivent pas rendre
+le même verdict.
+
+④ UN FAUX ROUGE sur la barre HAUTE, celle que nous avons désignée comme la
+seule à prouver quelque chose dans le cloud :
 `const ok = calc.utilisable && vus.length > 0 && identite.ok !== false;`. Sans
 arbre de référence, `calc.utilisable` est faux, donc la garde refuse MÊME quand
 `identite_ok` vaut `true`, preuve d'identité à l'appui. Employée telle quelle
 dans un script, elle bloque toute mesure cloud sur un paquet correctement
-identifié. Tant que ces deux là ne sont pas réparés, ne pas prendre la sortie de
-l'outil pour un verdict sur un Vite de développement, et lire `identite_ok`
-plutôt que `ok` quand on n'a pas d'arbre de référence.
+identifié.
+
+TANT QUE CES QUATRE LÀ NE SONT PAS RÉPARÉS : ne pas prendre la sortie de
+l'outil pour un verdict sur un Vite de développement, lire `identite_ok` plutôt
+que `ok` quand on n'a pas d'arbre de référence, et ne jamais citer
+`--selbsttest` comme preuve que la garde regarde sans dire combien de cas il a
+joués.
 
 Ces quatre défauts ont tous été trouvés par une fenêtre qui a ÉPROUVÉ l'outil
 au lieu de l'appliquer, et aucun ne se voyait à la lecture.
