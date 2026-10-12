@@ -1352,7 +1352,8 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-fahrgemeinschaft"
+     "anker": "mitarbeiter-fahrgemeinschaft",
+     "konto": "p-vt2609-m03"
     },
     {
      "profil": "einsatzleiter",
@@ -1531,7 +1532,8 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-fahrgemeinschaft"
+     "anker": "mitarbeiter-fahrgemeinschaft",
+     "konto": "p-vt2609-m09"
     },
     {
      "profil": "einsatzleiter",
@@ -1618,7 +1620,8 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-fahrgemeinschaft"
+     "anker": "mitarbeiter-fahrgemeinschaft",
+     "konto": "p-vt2609-m11"
     },
     {
      "profil": "einsatzleiter",
@@ -1705,7 +1708,8 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-fahrgemeinschaft"
+     "anker": "mitarbeiter-fahrgemeinschaft",
+     "konto": "p-vt2609-m13"
     },
     {
      "profil": "einsatzleiter",
@@ -1793,7 +1797,8 @@
     {
      "profil": "mitarbeiter",
      "schirm": "ma-tab:heute",
-     "anker": "mitarbeiter-fahrgemeinschaft"
+     "anker": "mitarbeiter-fahrgemeinschaft",
+     "konto": "p-vt2609-m14"
     },
     {
      "profil": "einsatzleiter",
@@ -6794,7 +6799,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "lecteur mitarbeiter sans konto nommé : le geste (une passe de couverture générique) ne vise aucun homme précis, aucune source dans eingabe ni dans l'id pour en nommer un sans en inventer"
    },
    "text": "T12 ② La bande « Josan denkt mit » est présente sur tous les écrans, avec ses trois sources, « Warum? », « Erledigen » et « Später »"
   },
@@ -7179,7 +7185,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "lecteur mitarbeiter sans konto nommé : le geste (une passe de couverture générique) ne vise aucun homme précis, aucune source dans eingabe ni dans l'id pour en nommer un sans en inventer"
    },
    "text": "T3 ③ Le Leitstand libère la demande ; l'estimation de la semaine se DÉFALQUE du décaissement en temps réel, et un motif hors planning compte à part"
   },
