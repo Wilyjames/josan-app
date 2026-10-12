@@ -13948,7 +13948,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte abwesenheitTor.entscheiden (src/modules/abwesenheit/repository.js) : l'écran réel de décision (src/legacy/App.jsx, liste des Anträge par statut, l.13028+) rend ses boutons de décision — « Genehmigen »/« Ablehnen » (classes .ok/.no, l.13120-13121) pour une demande ouverte, « → genehmigen »/« → ablehnen »/« → stornieren »/« → offen » (l.13132-13162) pour une déjà tranchée — sans data-anker ni data-testid, et chaque ligne de la liste rend les MÊMES classes identiques sans distinction stable par antrag.id. Vrai même pour les gestes dont l'eingabe porte déjà un statut et une description concrets (ex. {antrag:\"Krankmeldung M14 01.12\",status:\"genehmigt\"}) : le défaut est l'ancre, pas la précision de l'eingabe. Aucune ancre réelle ne couvre ce pas : excusé plutôt qu'inventé."
    },
    "id": "2026-11-29|einsatzleiter|funktion|einsatzleiter-antr-krank-decider#v3",
    "uhr": "2026-11-29T13:13",
