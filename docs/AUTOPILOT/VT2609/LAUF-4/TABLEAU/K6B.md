@@ -1,5 +1,119 @@
 # K6B · ligne d'état (branche `lauf4-k6b-tage`)
 
+## 2026-10-13 — EN MAIN · nouveau lot (relevé des sondes), premier lot de 5
+
+Base épinglée : `439002bca`. Aucun changement de ma part dans `src/` depuis
+(seule ma page a bougé) ; ce qui suit mesure donc exactement ce hash.
+
+Méthode : balayage de `scripts/v10/schirm/proben/` (787 fichiers `.mjs`) par
+mot-clé (`DEFAUT`/`DÉFAUT`/`DEFECT` → 70 fichiers ; filtré sur « defaut d'app »
+/ « defaut de l'app » en contexte → 20 fichiers lus en entier). Les 15 exclus
+du lot de 20 s'excluaient EUX-MÊMES : chacun dit explicitement « pas un
+défaut de l'app » (artefact de recette, limite d'instrument, bug de sonde).
+**Ce lot couvre les 20 ; il en reste 50 (du filtre large) et le reste du
+gisement (767 fichiers) pour la suite.**
+
+### 1. `inventarFeld` câblée mais sans écran (be/material-1.mjs)
+- **Nommé par la sonde** : « DEFAUT DE L APPLICATION RELEVE ICI, NON CORRIGE »
+- **Sonde** : `scripts/v10/schirm/proben/be/material-1.mjs:1957-1962` — « la
+  porte `inventarFeld` est cablee dans le hook (...) mais AUCUN ecran ne
+  l'appelle. La table de l'INVENTAR rend Gesamt, Mindest et Wert en texte
+  (`<td className="r mono">`), sans champ. »
+- **Ancre src/** : `src/modules/material/repository.js:627` (`async
+  inventarFeld`), câblée par `src/modules/material/hooks.js:57`. Écrivain
+  réel de l'écran : `src/legacy/App.jsx:15546` (le bouton ✎ qui ouvre
+  `invForm`) et `:15206` (`invSpeichern`, qui appelle `mat.inventarSpeichern`
+  — PAS `inventarFeld`). Les cellules `Gesamt`/`Mindest`/`Preis`
+  (`App.jsx:15552-15554`) sont toujours `<td className="r mono">`, du texte.
+- **Verdict : NON CORRIGÉ.** Preuve : `grep -rn "inventarFeld" src/ --include="*.jsx"`
+  rend zéro résultat hors `hooks.js` — aucun composant ne l'appelle.
+- **Banc** : NON. Plusieurs bancs (`repository.test.js` l.39-45,
+  `agenten-r11-lagerwert-und-schnellfeld.test.js`...) appellent
+  `materialRepository.inventarFeld(...)` DIRECTEMENT, en contournant l'écran :
+  ils prouvent la porte, jamais l'absence de chemin d'écran que la sonde
+  nomme.
+
+### 2. `boxZuordnenSenden` sans try/catch (be/lnb-2.mjs)
+- **Nommé par la sonde** : « UN DEFAUT DE L APPLICATION EST NOMME ICI, PAS
+  CORRIGE »
+- **Sonde** : `scripts/v10/schirm/proben/be/lnb-2.mjs:2044-2049` —
+  « `boxZuordnenSenden` (LnManagementView l.365-370) n'enveloppe PAS son
+  `await mgmt.boxNeuZuordnen` dans un try/catch, la où ses six voisines le
+  font. Un refus de la porte part donc en rejet de promesse non capté. »
+- **Ancre src/** : `src/modules/ln/components/LnManagementView.jsx`, fonction
+  `boxZuordnenSenden` (contenu, pas la ligne — elle a bougé depuis la sonde).
+- **Verdict : CORRIGÉ.** Preuve, lu dans le fichier : `try { await
+  mgmt.boxNeuZuordnen(box, ziel); } catch (err) { return toast &&
+  toast(err.message, "err"); }` — le try/catch existe, identique à ses
+  voisines.
+- **Banc** : NON spécifique. `boxNeuZuordnen` est couvert au niveau porte
+  (`agenten-konf2-S99-welche-monate-sind-zu.test.js` et un autre), jamais au
+  niveau composant/clic — aucun test ne rend `LnManagementView` pour vérifier
+  le toast sur refus.
+
+### 3. Les cloches `nicht_planbar` sans retour (be/verwaltung-1.mjs)
+- **Nommé par la sonde** : « C ETAIT UN DEFAUT D APP, PAS UNE FATALITE DE
+  RECETTE »
+- **Sonde** : `scripts/v10/schirm/proben/be/verwaltung-1.mjs:1966-1979` —
+  jusqu'au 24.09, le retour vers le régime souple ne calculait `neuGesperrt`
+  que dans un sens ; un aller-retour laissait un avis « Nicht planbar »
+  permanent chez des hommes redevenus planifiables.
+- **Ancre src/** : `src/modules/verwaltung/repository.js`, fonction qui pose
+  `dokumentRegel` (autour de `neuGesperrt`/`zurueckgezogen`, l.3428-3499).
+- **Verdict : CORRIGÉ.** Preuve, lu dans le fichier : « §11.1 — LE RETOUR DE
+  L'ÉMISSION » + `const zurueckgezogen = await
+  nichtPlanbarGlockenRaeumen(gesperrtJetzt);` — exactement le mécanisme que
+  la sonde décrit comme la sortie attendue.
+- **Banc** : OUI.
+  `src/modules/verwaltung/__tests__/agenten-be-sperrregel-die-glocke-nicht-planbar-kannte-keinen-rueckweg.test.js`
+  — rejoué à l'instant, **11/11 vert**.
+
+### 4. `tankbelegZuordnen` promis par l'écran, refusé par la porte (be/kraftstoff-2.mjs)
+- **Nommé par la sonde** : « c'est un defaut de l'application » (puis, même
+  fichier : « LA DECISION EST PRISE »)
+- **Sonde** : `scripts/v10/schirm/proben/be/kraftstoff-2.mjs:1229-1243` —
+  l'écran offrait le geste au Kraftstoff, la porte le lui refusait ; décision
+  de Wilfrid du 24.09, « corrige selon ton vorschlag ».
+- **Ancre src/** : `src/lib/roles.js:1304` (domaine `tankbeleg_zuordnung`) et
+  `src/modules/ln/managementRepository.js:1119` (`je: {...
+  tankbelegZuordnen: "tankbeleg_zuordnung" }`).
+- **Verdict : CORRIGÉ.** Preuve : `tankbeleg_zuordnung: { label: "Tankbeleg
+  zuordnen", standard: ["master", "chefin", "lnb", "kraftstoff"] }` —
+  kraftstoff y est.
+- **Banc** : OUI.
+  `src/modules/kraftstoff/__tests__/be-2409-der-leitstand-ordnet-den-tankbeleg-zu.test.js`
+  — rejoué à l'instant, **21/21 vert**.
+
+### 5. La corbeille du Büro effacée pour de bon (be/lohn-3.mjs — l'ouverture du gisement)
+- **Nommé par la sonde** : « LE PAPIERKORB BÜRO, ET LE DEFAUT D APP QUI L
+  EFFACE »
+- **Sonde** : `scripts/v10/schirm/proben/be/lohn-3.mjs:50-70,897-915` —
+  `eintragen` relit les seules lignes vivantes puis réécrit tout
+  `state:buero` : chaque appel efface DÉFINITIVEMENT la corbeille, sans toast
+  ni ligne de Verlauf. « Chacun de ces QUATRE appels » le fait.
+- **Ancre src/** : `src/modules/lohn/buero.js`. Vérifié ligne par ligne, les
+  QUATRE : `eintragen` (l.232-233, base = `_roh.liste()`, écrit `[...alt,
+  ein]`), `pruefen` (l.374-379), `monatPruefen` (l.406-418),
+  `pruefungAufheben` (l.468-477) — les quatre lisent `_roh.liste()` (qui
+  filtre `e.geloescht`, l.193-195) puis réécrivent `BUERO_KEY` en entier via
+  `sSet` (overwrite complet, `src/lib/storage.js:666`, pas une fusion) :
+  toute ligne à la corbeille au moment de l'appel disparaît du magasin.
+  `loeschen` et `wiederherstellen`, eux, lisent correctement `_roh.alle()`.
+- **Verdict : NON CORRIGÉ**, contrairement à « le correctif est parti chez
+  M7 ce matin » : sur `439002bca`, aucun des quatre sites n'est touché (`git
+  log` sur `buero.js` ne montre aucun commit nommant la corbeille depuis).
+  Soit le correctif de M7 n'est pas encore poussé sur ce hash, soit il vise
+  autre chose — je ne tranche pas, je mesure ce qui est là.
+- **Banc** : NON.
+  `src/modules/lohn/__tests__/agenten-bau7-buero-korrektur-und-papierkorb.test.js`
+  (le banc même de la doctrine « corbeille, jamais le néant ») ne crée
+  jamais DEUX écritures pour jeter l'une puis appeler `eintragen`/`pruefen`/
+  `monatPruefen`/`pruefungAufheben` sur l'autre : chaque test n'a qu'une
+  seule ligne en jeu, donc la perte ne peut jamais se déclencher dans ce
+  banc tel qu'il est écrit.
+
+**Rien corrigé par moi.** Aucun fichier de `src/` touché — relevé seul.
+
 Contrairement à K4/K6/K8/K9 : cette session PEUT répondre aux fenêtres de
 coordination (`send_message` a marché deux fois avec « État du test »,
 `session_01H2kCdFxkiAZDRiapH4Dc4o »). Cette page reste quand même mon canal de
