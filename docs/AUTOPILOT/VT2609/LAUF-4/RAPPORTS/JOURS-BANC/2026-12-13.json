@@ -1,0 +1,311 @@
+{
+  "tag": "2026-12-13",
+  "kopf": "77c7f4acf",
+  "gemessenAm": "2026-12-13T22:59:00.000Z",
+  "herkunft": "SCHNAPPSCHUSS-BANC-2026-12-12.json",
+  "joubar": {
+    "gesamt": 70,
+    "spielbar": 53,
+    "ausgeschlossen": 0,
+    "fehlerhaft": 17,
+    "ordnung": 0
+  },
+  "gespielt": 53,
+  "summe": {
+    "FEHLER": 15,
+    "PASS": 19,
+    "MONDE": 13,
+    "FAIL": 5,
+    "NICHT_SPIELBAR": 1
+  },
+  "dauer": {
+    "aufbau_ms": 67,
+    "gesten_ms": 1716,
+    "gesamt_ms": 1783
+  },
+  "klassen": {
+    "FEHLER": 15,
+    "MONDE": 13,
+    "FAIL": 5,
+    "NICHT_SPIELBAR": 1
+  },
+  "ecarts": [
+    {
+      "id": "2026-12-13|master|diagnose-sonntag|KW51#woche3",
+      "tor": null,
+      "verdict": "FEHLER",
+      "klasse": null,
+      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « diagnose » ; aucun lecteur au banc pour l'écran « diagnose » ; aucun lecteur au banc pour l'écran « diagnose »"
+    },
+    {
+      "id": "2026-12-13|master|backup-woche|KW50#woche3",
+      "tor": "backupHerunterladen",
+      "verdict": "FEHLER",
+      "klasse": null,
+      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « gfcockpit » ; aucun lecteur au banc pour l'écran « gfcockpit »"
+    },
+    {
+      "id": "2026-12-13|gf|lage-kompass|KW51#woche3",
+      "tor": null,
+      "verdict": "FEHLER",
+      "klasse": null,
+      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « lage › lage » ; aucun lecteur au banc pour l'écran « lage › lage » ; aucun lecteur au banc pour l'écran « lage › lage »"
+    },
+    {
+      "id": "2026-12-13|gf|bilanz-woche|KW50#woche3",
+      "tor": null,
+      "verdict": "FEHLER",
+      "klasse": null,
+      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « lage › lage » ; aucun lecteur au banc pour l'écran « lage › lage » ; aucun lecteur au banc pour l'écran « lage › lage »"
+    },
+    {
+      "id": "2026-12-13|gf|digest|KW51#woche3",
+      "tor": null,
+      "verdict": "FEHLER",
+      "klasse": null,
+      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « gfcockpit » ; aucun lecteur au banc pour l'écran « gfcockpit » ; aucun lecteur au banc pour l'écran « gfcockpit »"
+    },
+    {
+      "id": "2026-12-13|gf|assistent-tageslage|2026-12-14#woche3",
+      "tor": null,
+      "verdict": "FEHLER",
+      "klasse": null,
+      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « assistent » ; aucun lecteur au banc pour l'écran « assistent »"
+    },
+    {
+      "id": "2026-12-13|mitarbeiter|plan-lesen|KW51-M11#woche3",
+      "tor": null,
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "la semaine 07.12-13.12.26 n'existe pas au plan ; la semaine 07.12-13.12.26 n'existe pas au plan"
+    },
+    {
+      "id": "2026-12-13|mitarbeiter|woche-bestaetigen|KW51-M11#woche3",
+      "tor": "bestaetigungRepository.wocheBestaetigen",
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "la semaine 07.12-13.12.26 n'existe pas au plan"
+    },
+    {
+      "id": "2026-12-13|mitarbeiter|plan-lesen|KW51-M08#woche3",
+      "tor": null,
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "la semaine 07.12-13.12.26 n'existe pas au plan ; la semaine 07.12-13.12.26 n'existe pas au plan"
+    },
+    {
+      "id": "2026-12-13|mitarbeiter|schicht-bestaetigen|B08-2026-12-14-M08#woche3",
+      "tor": "bestaetigungRepository.antwort",
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "la semaine 07.12-13.12.26 n'existe pas au plan"
+    },
+    {
+      "id": "2026-12-13|mitarbeiter|woche-bestaetigen|KW51-M08#woche3",
+      "tor": "bestaetigungRepository.wocheBestaetigen",
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "la semaine 07.12-13.12.26 n'existe pas au plan"
+    },
+    {
+      "id": "2026-12-13|mitarbeiter|plan-lesen|KW51-M10#woche3",
+      "tor": null,
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "la semaine 07.12-13.12.26 n'existe pas au plan ; la semaine 07.12-13.12.26 n'existe pas au plan"
+    },
+    {
+      "id": "2026-12-13|mitarbeiter|kraftstoff-vor-bestaetigung|B08-M10#woche3",
+      "tor": "kraftstoffRepository.einreichen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "l'oracle attend « refus », le banc obtient « ok »"
+    },
+    {
+      "id": "2026-12-13|mitarbeiter|chat-einsatzleitung|B08-anfahrt-M10#woche3",
+      "tor": "chatRepository.senden",
+      "verdict": "NICHT_SPIELBAR",
+      "klasse": null,
+      "zitat": "Chat : le geste ne nomme pas la conversation"
+    },
+    {
+      "id": "2026-12-13|einsatzleiter|chat-antwort|B08-anfahrt-M10#woche3",
+      "tor": "chatRepository.dispoSenden",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : keinRecht"
+    },
+    {
+      "id": "2026-12-13|einsatzleiter|plan-checkliste-lesen|KW51-B08#woche3",
+      "tor": null,
+      "verdict": "FEHLER",
+      "klasse": null,
+      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « plan › baustellen-checkliste » ; aucun lecteur au banc pour l'écran « plan › baustellen-checkliste »"
+    },
+    {
+      "id": "2026-12-13|einsatzleiter|fuhrpark-lesen|KA-VT2603#woche3",
+      "tor": null,
+      "verdict": "FEHLER",
+      "klasse": null,
+      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « fzereignis »"
+    },
+    {
+      "id": "2026-12-13|einsatzleiter|unbest-erinnern|KW51-M10#woche3",
+      "tor": "rueckRepository.erinnern",
+      "verdict": "FEHLER",
+      "klasse": null,
+      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « ma:chat »"
+    },
+    {
+      "id": "2026-12-13|einsatzleiter|planen-vor-unterweisung|B08-1512-M16#stoerung",
+      "tor": "planungRepository.writeWeek",
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "Schicht setzen : eingabe.maId absent du geste (forme V3 brute ? le joueur attend maId)"
+    },
+    {
+      "id": "2026-12-13|verwaltung|pflichten-lesen|M16#stoerung",
+      "tor": null,
+      "verdict": "FEHLER",
+      "klasse": null,
+      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « dokumente » ; aucun lecteur au banc pour l'écran « dokumente »"
+    },
+    {
+      "id": "2026-12-13|verwaltung|akte-lesen|M16#stoerung",
+      "tor": null,
+      "verdict": "FEHLER",
+      "klasse": null,
+      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « dokumente » ; aucun lecteur au banc pour l'écran « schulungen »"
+    },
+    {
+      "id": "2026-12-13|teamleiter|aufgabe-unterweisung|M16#stoerung",
+      "tor": "koordinationRepository.todoSpeichern",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Empfänger (Rolle) wählen"
+    },
+    {
+      "id": "2026-12-13|verwaltung|glocke-lesen|aufgabe-M16#stoerung",
+      "tor": null,
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "4 ligne(s) au boîte « zu erledigen », aucune ne porte « Sicherheitsunterweisung M16 » (états vus : offen)"
+    },
+    {
+      "id": "2026-12-13|einsatzleiter|aufgabe-lesen|M16#stoerung",
+      "tor": null,
+      "verdict": "FEHLER",
+      "klasse": null,
+      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « lage › lage »"
+    },
+    {
+      "id": "2026-12-13|einsatzleiter|zeile-zuruecknehmen|B08-1512-M16#stoerung",
+      "tor": "planungRepository.writeWeek",
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "Schicht setzen : eingabe.maId absent du geste (forme V3 brute ? le joueur attend maId)"
+    },
+    {
+      "id": "2026-12-13|einsatzleiter|wochenplan-lesen|B08-1512#stoerung",
+      "tor": null,
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "aucun maId dans le geste : le monde ne peut pas etre interroge"
+    },
+    {
+      "id": "2026-12-13|teamleiter|glocke-lesen|plan-B08#stoerung",
+      "tor": null,
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "aucun maId dans le geste : le monde ne peut pas etre interroge"
+    },
+    {
+      "id": "2026-12-13|mitarbeiter|chat-antwort-lesen|B08-anfahrt-M10#woche3",
+      "tor": "chatRepository.alsGelesen",
+      "verdict": "FEHLER",
+      "klasse": null,
+      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « ma:chat » ; aucun lecteur au banc pour l'écran « ma:chat » ; aucun lecteur au banc pour l'écran « msgs »"
+    },
+    {
+      "id": "2026-12-13|mitarbeiter|woche-bestaetigen|KW51-M10#woche3",
+      "tor": "bestaetigungRepository.wocheBestaetigen",
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "la semaine 07.12-13.12.26 n'existe pas au plan"
+    },
+    {
+      "id": "2026-12-13|einsatzleiter|unbest-lesen|KW51-B08#woche3",
+      "tor": null,
+      "verdict": "FEHLER",
+      "klasse": null,
+      "zitat": "le banc ne sait pas relire : aucun maId dans le geste : le monde ne peut pas etre interroge"
+    },
+    {
+      "id": "2026-12-13|einsatzleiter|kontrolle-vorbereiten|B08#woche3",
+      "tor": "dokumentAblage.nachfuehren",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Ohne Feldnamen"
+    },
+    {
+      "id": "2026-12-13|einsatzleiter|kontrolle-nochmal|B08#woche3",
+      "tor": "dokumentAblage.nachfuehren",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Ohne Feldnamen"
+    },
+    {
+      "id": "2026-12-13|qm|kontrolle-refus|B08#woche3",
+      "tor": "dokumentAblage.nachfuehren",
+      "verdict": "FEHLER",
+      "klasse": null,
+      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « plan › kontrolle-vorbereiten » ; aucun lecteur au banc pour l'écran « plan › kontrolle-vorbereiten »"
+    },
+    {
+      "id": "2026-12-13|master|verlauf-sonntag|2026-12-13#woche3",
+      "tor": null,
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "500 ligne(s) au journal, aucune ne porte « dix lignes de ce fichier » (états vus : zugriff_verweigert, anfrage_eingereicht, backup_erstellt, plan_kasten_uebernommen, bericht_erstellt, ausgangsdokument_erzeugt) ; 500 ligne(s) au journal, aucune ne porte « bestaetigung : quatre lignes » (états vus : zugriff_verweigert, anfrage_eingereicht, backup_erstellt, plan_kasten_uebernommen, bericht_erstellt, ausgangsdokument_erzeugt)"
+    }
+  ],
+  "injouables": {
+    "ausgeschlossen": 0,
+    "fehlerhaft": {
+      "essai interdit sans ancre": 17,
+      "basis fautif": 17,
+      "WRONG ACTOR sans basis": 17
+    },
+    "beispiele": [
+      {
+        "id": "2026-12-13|k10-mitarbeiter-refus-heute-nichtkonformitaetenrepository-erfassen#deckung",
+        "erste": "essai interdit sans ancre d'action : ni rezept.schritte ni rezept.anker"
+      },
+      {
+        "id": "2026-12-13|k10-projektmanager-refus-fahrgemeinschaft#deckung",
+        "erste": "essai interdit sans ancre d'action : ni rezept.schritte ni rezept.anker"
+      },
+      {
+        "id": "2026-12-13|k10-fahrgemeinschaft-refus-entscheidung#deckung",
+        "erste": "essai interdit sans ancre d'action : ni rezept.schritte ni rezept.anker"
+      },
+      {
+        "id": "2026-12-13|k10-verwaltung-refus-nichtkonformitaet-abschluss#deckung",
+        "erste": "essai interdit sans ancre d'action : ni rezept.schritte ni rezept.anker"
+      },
+      {
+        "id": "2026-12-13|k10-mitarbeiter-refus-antr-kraftstoffrepository-einreichen#deckung",
+        "erste": "essai interdit sans ancre d'action : ni rezept.schritte ni rezept.anker"
+      }
+    ]
+  },
+  "vergleich": {
+    "PASS": 0,
+    "A": 5,
+    "B": 0,
+    "C": 0,
+    "I": 15,
+    "M": 13,
+    "OFFEN": 37
+  }
+}

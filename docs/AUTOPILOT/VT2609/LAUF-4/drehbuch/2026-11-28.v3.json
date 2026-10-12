@@ -12102,7 +12102,7 @@
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-28/verwaltung/2",
    "tor": "verwaltungRepository.mitarbeiterEntfernt",
-   "torOrt": "src/modules/verwaltung/repository.js:3048",
+   "torOrt": "src/modules/verwaltung/repository.js:3093",
    "aufruf": "src/legacy/App.jsx:18204",
    "eingabe": {
     "mitarbeiterId": "m05",

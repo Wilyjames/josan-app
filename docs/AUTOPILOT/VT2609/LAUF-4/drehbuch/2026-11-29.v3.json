@@ -10914,11 +10914,11 @@
    "tag": "2026-11-29",
    "banc": {
     "spielbar": false,
-    "motif": "porte verwaltungRepository.medizinischOeffnen (src/modules/verwaltung/repository.js:3072) : reference a un objet existant (dokumentId) non disponible depuis le contexte seul (champ dokumentId)"
+    "motif": "porte verwaltungRepository.medizinischOeffnen (src/modules/verwaltung/repository.js:3117) : reference a un objet existant (dokumentId) non disponible depuis le contexte seul (champ dokumentId)"
    },
    "ecran": {
     "spielbar": false,
-    "motif": "porte verwaltungRepository.medizinischOeffnen (src/modules/verwaltung/repository.js:3072) : reference a un objet existant (dokumentId) non disponible depuis le contexte seul (champ dokumentId)"
+    "motif": "porte verwaltungRepository.medizinischOeffnen (src/modules/verwaltung/repository.js:3117) : reference a un objet existant (dokumentId) non disponible depuis le contexte seul (champ dokumentId)"
    },
    "id": "2026-11-29|verwaltung|funktion|verwaltung-medizinisch-oeffnen#v3",
    "uhr": "2026-11-29T13:03",
@@ -10928,7 +10928,7 @@
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-29/verwaltung/2",
    "tor": "verwaltungRepository.medizinischOeffnen",
-   "torOrt": "src/modules/verwaltung/repository.js:3072",
+   "torOrt": "src/modules/verwaltung/repository.js:3117",
    "aufruf": "src/modules/verwaltung/components/VerwaltungBereich.jsx:2174",
    "eingabe": {
     "datum": "2026-11-29",
@@ -12673,7 +12673,7 @@
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-29/material/2",
    "tor": "verwaltungRepository.mitarbeiterEntfernt",
-   "torOrt": "src/modules/verwaltung/repository.js:3048",
+   "torOrt": "src/modules/verwaltung/repository.js:3093",
    "aufruf": "src/legacy/App.jsx:18204",
    "eingabe": {
     "mitarbeiterId": "m07",
