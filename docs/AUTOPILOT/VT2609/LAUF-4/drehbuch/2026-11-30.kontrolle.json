@@ -17,7 +17,15 @@
    "eingabe": {
     "id": "vt2609-av-m09-tausch",
     "umgesetztVon": "einsatzleiter",
-    "anwenden": null
+    "anwenden": null,
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:sonstige_antraege"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -164,7 +172,15 @@
    "eingabe": {
     "id": "vt2609-av-m09-tausch",
     "umgesetztVon": "einsatzleiter",
-    "anwenden": null
+    "anwenden": null,
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:sonstige_antraege"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -311,7 +327,15 @@
     "aenderungsGrund": "",
     "rolle": "lohn",
     "schreibRechte": null,
-    "verfuegbar": null
+    "verfuegbar": null,
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:sonstige_antraege"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -457,7 +481,15 @@
     "aenderungsGrund": "",
     "rolle": "qm",
     "schreibRechte": null,
-    "verfuegbar": null
+    "verfuegbar": null,
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:sonstige_antraege"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -614,7 +646,15 @@
      "fehlendeQuellen": []
     },
     "von": "Wilfrid Nya",
-    "jetzt": "2026-11-30T10:00:00.000Z"
+    "jetzt": "2026-11-30T10:00:00.000Z",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:dokumentkatalog"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -758,7 +798,15 @@
      "fehlendeQuellen": []
     },
     "von": "Jonas Reuter",
-    "jetzt": "2026-11-30T10:00:00.000Z"
+    "jetzt": "2026-11-30T10:00:00.000Z",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:dokumentkatalog"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -910,7 +958,15 @@
      "treffpunkt": "Sammelplatz VT2609 Frankfurt, Tor 2",
      "abfahrtZeit": "05:45"
     },
-    "akteur": "Nils Broder"
+    "akteur": "Nils Broder",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:fahrgemeinschaften"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -1079,7 +1135,15 @@
      "treffpunkt": "Sammelplatz VT2609 Frankfurt, Tor 2",
      "abfahrtZeit": "05:45"
     },
-    "akteur": "Qualitätsmanagement"
+    "akteur": "Qualitätsmanagement",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:fahrgemeinschaften"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -1283,7 +1347,15 @@
     "id": "{id de la Fahrgemeinschaft Bestätigt VT2609-B04 Saarbrücken du 2026-11-30 (m13 + m12)}",
     "status": "Problem",
     "akteur": "Nils Broder",
-    "grund": "Ioana Dumitru : le Treffpunkt est introuvable"
+    "grund": "Ioana Dumitru : le Treffpunkt est introuvable",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:fahrgemeinschaften"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -1410,7 +1482,15 @@
     "id": "{id de la Fahrgemeinschaft Bestätigt VT2609-B04 Saarbrücken du 2026-11-30 (m13 + m12)}",
     "status": "Problem",
     "akteur": "Qualitätsmanagement",
-    "grund": "Ioana Dumitru : le Treffpunkt est introuvable"
+    "grund": "Ioana Dumitru : le Treffpunkt est introuvable",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:fahrgemeinschaften"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -1831,7 +1911,15 @@
    "tor": "fuhrparkRepository.zuordnungPeriodeBearbeiten",
    "eingabe": {
     "id": "<id de la période de m08 sur vt2609-fz-03 rendue par la lecture de l'Historie après zuordnungPeriodeSpeichern>",
-    "bis": "2026-12-02"
+    "bis": "2026-12-02",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:fuhrpark"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -1964,7 +2052,15 @@
    "tor": "fuhrparkRepository.zuordnungPeriodeBearbeiten",
    "eingabe": {
     "id": "<id de la période de m08 sur vt2609-fz-03 rendue par la lecture de l'Historie après zuordnungPeriodeSpeichern>",
-    "bis": "2026-12-02"
+    "bis": "2026-12-02",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:fuhrpark"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -2111,7 +2207,15 @@
     "mitarbeiterName": "Léa Martin",
     "von": "2026-11-30",
     "bis": null,
-    "akteur": "Dennis Baum"
+    "akteur": "Dennis Baum",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:fuhrpark"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -2248,7 +2352,15 @@
     "mitarbeiterName": "Léa Martin",
     "von": "2026-11-30",
     "bis": null,
-    "akteur": "Nils Broder"
+    "akteur": "Nils Broder",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:fuhrpark"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -2399,7 +2511,15 @@
     "note": "LAUF 4, essai : plein d'appoint VT2609-B01 Frankfurt",
     "akteur": "Hakan Öz",
     "von": "2026-11-30",
-    "bis": "2026-11-30"
+    "bis": "2026-11-30",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:fuelreq"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -2536,7 +2656,15 @@
     "note": "LAUF 4, essai : plein d'appoint VT2609-B01 Frankfurt",
     "akteur": "Jonas Reuter",
     "von": "2026-11-30",
-    "bis": "2026-11-30"
+    "bis": "2026-11-30",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:fuelreq"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -2685,7 +2813,15 @@
     "schwelleProzent": 10,
     "akteur": "Hakan Öz",
     "rolle": "kraftstoff",
-    "schreibRechte": null
+    "schreibRechte": null,
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:fuelreq"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -2815,7 +2951,15 @@
     "schwelleProzent": 10,
     "akteur": "Qualitätsmanagement",
     "rolle": "qm",
-    "schreibRechte": null
+    "schreibRechte": null,
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:fuelreq"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -3514,7 +3658,15 @@
      "gueltigAb": "2026-12-01"
     },
     "akteur": "Sabine Krug",
-    "drole": "lohn"
+    "drole": "lohn",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:lohnsaetze"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -3659,7 +3811,15 @@
      "gueltigAb": "2026-12-01"
     },
     "akteur": "Qualitätsmanagement",
-    "drole": "qm"
+    "drole": "qm",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:lohnsaetze"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -3800,7 +3960,15 @@
    "eingabe": {
     "id": "vt2609-art-atws",
     "feld": "mindest",
-    "wert": 5
+    "wert": 5,
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:material"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -3934,7 +4102,15 @@
    "eingabe": {
     "id": "vt2609-art-atws",
     "feld": "mindest",
-    "wert": 5
+    "wert": 5,
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:material"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -4084,7 +4260,15 @@
     "mindest": 5,
     "preis": 25,
     "standort": "Lager Regal D1",
-    "lager": "baustelle"
+    "lager": "baustelle",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:material"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -4224,7 +4408,15 @@
     "mindest": 5,
     "preis": 25,
     "standort": "Lager Regal D1",
-    "lager": "baustelle"
+    "lager": "baustelle",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:material"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -4377,7 +4569,15 @@
     "id": "{id de la Rückgabe en Prüfung de M03 (3 × VT2609 Absperrmaterial, B01)}",
     "status": "akzeptiert",
     "wer": "Tim Reuter",
-    "notiz": "Foto geprüft, vollständig"
+    "notiz": "Foto geprüft, vollständig",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:material"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -4516,7 +4716,15 @@
     "id": "{id de la Rückgabe en Prüfung de M03 (3 × VT2609 Absperrmaterial, B01)}",
     "status": "akzeptiert",
     "wer": "Jonas Reuter",
-    "notiz": "Foto geprüft, vollständig"
+    "notiz": "Foto geprüft, vollständig",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:material"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -4725,7 +4933,15 @@
     "id": "{id de la Rückgabe décidée akzeptiert}",
     "status": "abgelehnt",
     "wer": "Tim Reuter",
-    "grund": "LAUF 4, essai : la Freigabe était une erreur, le matériel n'est pas rentré"
+    "grund": "LAUF 4, essai : la Freigabe était une erreur, le matériel n'est pas rentré",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:material"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -4855,7 +5071,15 @@
     "id": "{id de la Rückgabe décidée akzeptiert}",
     "status": "abgelehnt",
     "wer": "Jonas Reuter",
-    "grund": "LAUF 4, essai : la Freigabe était une erreur, le matériel n'est pas rentré"
+    "grund": "LAUF 4, essai : la Freigabe était une erreur, le matériel n'est pas rentré",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:material"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -5074,7 +5298,15 @@
     "empfaenger": "Emre Kaya",
     "empfaengerId": "m02",
     "empfaengerGeplant": true,
-    "zustand": "einsatzbereit"
+    "zustand": "einsatzbereit",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:material"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -5215,7 +5447,15 @@
     "empfaenger": "Emre Kaya",
     "empfaengerId": "m02",
     "empfaengerGeplant": true,
-    "zustand": "einsatzbereit"
+    "zustand": "einsatzbereit",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:material"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -5375,7 +5615,15 @@
     },
     "status": "akzeptiert",
     "wer": "Tim Reuter",
-    "notiz": "Nachbestellung ausgelöst"
+    "notiz": "Nachbestellung ausgelöst",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:material"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -5514,7 +5762,15 @@
     },
     "status": "akzeptiert",
     "wer": "Jonas Reuter",
-    "notiz": "Nachbestellung ausgelöst"
+    "notiz": "Nachbestellung ausgelöst",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:material"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -6339,7 +6595,15 @@
     "id": "{id du Befund posé par befundAnlegen}",
     "nachherWert": "-800",
     "grund": "Korrektur nachgewiesen: Rechnung RE-VT2609-9004 gegen die Fremdleistung abgeglichen",
-    "akteur": "Jonas Reuter"
+    "akteur": "Jonas Reuter",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:statistik_befunde"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -6472,7 +6736,15 @@
     "id": "{id du Befund posé par befundAnlegen}",
     "nachherWert": "-800",
     "grund": "Korrektur nachgewiesen: Rechnung RE-VT2609-9004 gegen die Fremdleistung abgeglichen",
-    "akteur": "Qualitätsmanagement"
+    "akteur": "Qualitätsmanagement",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:statistik_befunde"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -7609,7 +7881,15 @@
      "bestaetigtVon": "Rita Falk",
      "bestaetigtAm": "2026-11-30"
     },
-    "akteur": "Rita Falk"
+    "akteur": "Rita Falk",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:unterkunft_entscheidung_regeln"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -7743,7 +8023,15 @@
      "bestaetigtVon": "Rita Falk",
      "bestaetigtAm": "2026-11-30"
     },
-    "akteur": "Qualitätsmanagement"
+    "akteur": "Qualitätsmanagement",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:unterkunft_entscheidung_regeln"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -7899,7 +8187,15 @@
      "entschiedenVon": "Rita Falk",
      "notiz": ""
     },
-    "akteur": "Rita Falk"
+    "akteur": "Rita Falk",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:unterkunft_entscheidungen"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -8069,7 +8365,15 @@
      "entschiedenVon": "Rita Falk",
      "notiz": ""
     },
-    "akteur": "Qualitätsmanagement"
+    "akteur": "Qualitätsmanagement",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:unterkunft_entscheidungen"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -8231,7 +8535,15 @@
     "patch": {
      "warnAuslastung": 0.75
     },
-    "akteur": "Rita Falk"
+    "akteur": "Rita Falk",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:unterkunft_regeln"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -8361,7 +8673,15 @@
     "patch": {
      "warnAuslastung": 0.75
     },
-    "akteur": "Qualitätsmanagement"
+    "akteur": "Qualitätsmanagement",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:unterkunft_regeln"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -8509,7 +8829,15 @@
     "patch": {
      "betrag": 720
     },
-    "akteur": "Rita Falk"
+    "akteur": "Rita Falk",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:unterkunft_vertraege"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -8642,7 +8970,15 @@
     "patch": {
      "betrag": 720
     },
-    "akteur": "Jonas Reuter"
+    "akteur": "Jonas Reuter",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:unterkunft_vertraege"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -8792,7 +9128,15 @@
      "zyklus": "monatlich",
      "kuendigungsfristTage": 14
     },
-    "akteur": "Rita Falk"
+    "akteur": "Rita Falk",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:unterkunft_vertraege"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -8935,7 +9279,15 @@
      "zyklus": "monatlich",
      "kuendigungsfristTage": 14
     },
-    "akteur": "Qualitätsmanagement"
+    "akteur": "Qualitätsmanagement",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:unterkunft_vertraege"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -9146,7 +9498,15 @@
     "id": "<id du contrat de vt2609-uk-03>",
     "bis": "2026-11-30",
     "akteur": "Rita Falk",
-    "grund": "LAUF 4, essai : Vertrag irrtümlich beendet"
+    "grund": "LAUF 4, essai : Vertrag irrtümlich beendet",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:unterkunft_vertraege"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -9282,7 +9642,15 @@
     "id": "<id du contrat de vt2609-uk-03>",
     "bis": "2026-11-30",
     "akteur": "Qualitätsmanagement",
-    "grund": "LAUF 4, essai : Vertrag irrtümlich beendet"
+    "grund": "LAUF 4, essai : Vertrag irrtümlich beendet",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:unterkunft_vertraege"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -9432,7 +9800,15 @@
      "bezahltAm": "2026-11-30",
      "notiz": "Anzahlung November"
     },
-    "akteur": "Rita Falk"
+    "akteur": "Rita Falk",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:unterkunft_zahlungen"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -9572,7 +9948,15 @@
      "bezahltAm": "2026-11-30",
      "notiz": "Anzahlung November"
     },
-    "akteur": "Qualitätsmanagement"
+    "akteur": "Qualitätsmanagement",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:unterkunft_zahlungen"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -9782,7 +10166,15 @@
     "id": "uz:<id du contrat de vt2609-uk-03>:2026-12",
     "an": true,
     "akteur": "Rita Falk",
-    "grund": "Rechnung der Hausverwaltung unklar"
+    "grund": "Rechnung der Hausverwaltung unklar",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:unterkunft_zahlungen"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -9909,7 +10301,15 @@
     "id": "uz:<id du contrat de vt2609-uk-03>:2026-12",
     "an": true,
     "akteur": "Qualitätsmanagement",
-    "grund": "Rechnung der Hausverwaltung unklar"
+    "grund": "Rechnung der Hausverwaltung unklar",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:unterkunft_zahlungen"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -10060,7 +10460,15 @@
      "faelligAm": "2026-12-01",
      "betragSoll": 700
     },
-    "akteur": "Rita Falk"
+    "akteur": "Rita Falk",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:unterkunft_zahlungen"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -10199,7 +10607,15 @@
      "faelligAm": "2026-12-01",
      "betragSoll": 700
     },
-    "akteur": "Jonas Reuter"
+    "akteur": "Jonas Reuter",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:unterkunft_zahlungen"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -10349,7 +10765,15 @@
    "eingabe": {
     "vertragId": "<id du contrat de vt2609-uk-03>",
     "bisMonat": "2026-12",
-    "akteur": "Rita Falk"
+    "akteur": "Rita Falk",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:unterkunft_zahlungen"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -10483,7 +10907,15 @@
    "eingabe": {
     "vertragId": "<id du contrat de vt2609-uk-03>",
     "bisMonat": "2026-12",
-    "akteur": "Qualitätsmanagement"
+    "akteur": "Qualitätsmanagement",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:unterkunft_zahlungen"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -10630,7 +11062,15 @@
     "antragId": "vt2609-urlaub-m15-2026-11-30",
     "von": "2026-11-30",
     "bis": "2026-11-30",
-    "akteur": "Bettina Rau"
+    "akteur": "Bettina Rau",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:verwaltung"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -10766,7 +11206,15 @@
     "antragId": "vt2609-urlaub-m15-2026-11-30",
     "von": "2026-11-30",
     "bis": "2026-11-30",
-    "akteur": "Sabine Krug"
+    "akteur": "Sabine Krug",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:verwaltung"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -10956,7 +11404,15 @@
     "grund": "LAUF 4, essai : la coupe de 300 € est reprise, le Vorschuss redevient dû",
     "akteur": "Marek Wolf",
     "rolle": "einsatzleiter",
-    "schreibRechte": null
+    "schreibRechte": null,
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:sonstige_antraege"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -11020,7 +11476,15 @@
     "id": "vt2609-av-m01-vorschuss",
     "status": "genehmigt",
     "notiz": "LAUF 4, essai : 300 € accordés, coupe au salaire du 15.12.",
-    "bearbeitetVon": "chefin"
+    "bearbeitetVon": "chefin",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:sonstige_antraege"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -11083,7 +11547,15 @@
    "tor": "sonstigeAntraegeRepository.antragLoeschen",
    "eingabe": {
     "id": "vt2609-av-m01-vorschuss",
-    "grund": "LAUF 4, essai : le dépôt de 300 € est retiré, l'Antrag va à la corbeille"
+    "grund": "LAUF 4, essai : le dépôt de 300 € est retiré, l'Antrag va à la corbeille",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:sonstige_antraege"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -11150,7 +11622,15 @@
     "fname": null,
     "mitarbeiterId": "m01",
     "name": "Jonas Weber",
-    "schichtRef": null
+    "schichtRef": null,
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:sonstige_antraege"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -11215,7 +11695,15 @@
     "id": "vt2609-av-m01-vorschuss",
     "grund": "LAUF 4, essai : l'Antrag supprimé revient de la corbeille",
     "akteur": "chefin",
-    "rolle": "einsatzleiter"
+    "rolle": "einsatzleiter",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:sonstige_antraege"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -11403,7 +11891,15 @@
     "id": "vt2609-av-m01-vorschuss",
     "grund": "LAUF 4, essai : l'accord de 300 € est repris, l'Antrag repasse en Prüfung",
     "akteur": "chefin",
-    "rolle": "einsatzleiter"
+    "rolle": "einsatzleiter",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:sonstige_antraege"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -11464,7 +11960,15 @@
     "id": "vt2609-av-m09-tausch",
     "mitarbeiterId": "m10",
     "antwort": "ja",
-    "grund": null
+    "grund": null,
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:sonstige_antraege"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -11528,7 +12032,15 @@
     "id": "vt2609-av-m09-tausch",
     "grund": "LAUF 4, essai : le collègue reprend sa réponse",
     "akteur": "einsatzleiter",
-    "rolle": "einsatzleiter"
+    "rolle": "einsatzleiter",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:sonstige_antraege"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -11588,7 +12100,15 @@
    "eingabe": {
     "id": "vt2609-av-m09-tausch",
     "umgesetztVon": "einsatzleiter",
-    "anwenden": null
+    "anwenden": null,
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:sonstige_antraege"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -11649,7 +12169,15 @@
     "id": "vt2609-av-m09-tausch",
     "akteur": "einsatzleiter",
     "grund": "LAUF 4, essai : le Tausch est retiré avant toute décision",
-    "rolle": "einsatzleiter"
+    "rolle": "einsatzleiter",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:sonstige_antraege"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -11713,7 +12241,15 @@
     "aenderungsGrund": "",
     "rolle": "einsatzleiter",
     "schreibRechte": null,
-    "verfuegbar": null
+    "verfuegbar": null,
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:sonstige_antraege"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -11959,7 +12495,15 @@
    "eingabe": {
     "id": "{id de la Fahrgemeinschaft Abgelehnt VT2609-B03 Karlsruhe du 2026-11-30 (m11 + m08)}",
     "grund": "LAUF 4, essai : le refus était une erreur, les deux personnes sont d'accord",
-    "akteur": "Nils Broder"
+    "akteur": "Nils Broder",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:fahrgemeinschaften"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -12025,7 +12569,15 @@
      "treffpunkt": "Sammelplatz VT2609 Frankfurt, Tor 2",
      "abfahrtZeit": "05:45"
     },
-    "akteur": "Nils Broder"
+    "akteur": "Nils Broder",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:fahrgemeinschaften"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -12252,7 +12804,15 @@
    "eingabe": {
     "id": "{id de la Fahrgemeinschaft Bestätigt VT2609-B01 Frankfurt du 2026-11-30 (m03 + m05)}",
     "grund": "LAUF 4, essai : confirmation posée sur le mauvais jour",
-    "akteur": "Nils Broder"
+    "akteur": "Nils Broder",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:fahrgemeinschaften"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -12316,7 +12876,15 @@
     "id": "{id de la Fahrgemeinschaft Bestätigt VT2609-B01 Frankfurt du 2026-11-28 (m03 + m04 + m05)}",
     "ja": true,
     "akteur": "Nils Broder",
-    "schichtStatus": null
+    "schichtStatus": null,
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:fahrgemeinschaften"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -12382,7 +12950,15 @@
      "maId": "m07",
      "name": "Kamil Nowak"
     },
-    "akteur": "Kamil Nowak"
+    "akteur": "Kamil Nowak",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:fahrgemeinschaften"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -12449,7 +13025,15 @@
      "name": "Kamil Nowak"
     },
     "grund": "LAUF 4, essai : mon enfant est malade, je ne peux plus venir",
-    "akteur": "Kamil Nowak"
+    "akteur": "Kamil Nowak",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:fahrgemeinschaften"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -12643,7 +13227,15 @@
      "name": "Burak Şahin"
     },
     "grund": "LAUF 4, essai : je ne peux pas mitfahren, rendez-vous médical",
-    "akteur": "Burak Şahin"
+    "akteur": "Burak Şahin",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:fahrgemeinschaften"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -12707,7 +13299,15 @@
     "id": "{id de la Fahrgemeinschaft Bestätigt VT2609-B04 Saarbrücken du 2026-11-30 (m13 + m12)}",
     "status": "Problem",
     "akteur": "Nils Broder",
-    "grund": "Ioana Dumitru : le Treffpunkt est introuvable"
+    "grund": "Ioana Dumitru : le Treffpunkt est introuvable",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:fahrgemeinschaften"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -12774,7 +13374,15 @@
      "abfahrtOrt": "Sammelplatz VT2609 Darmstadt",
      "rolle": "fahrgemeinschaft"
     },
-    "akteur": "Nils Broder"
+    "akteur": "Nils Broder",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:fahrgemeinschaft"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -12846,7 +13454,15 @@
     "fahrzeuge": "{liste du Fuhrpark VT2609}",
     "fuehrerscheine": "{table des permis du Fuhrpark}",
     "rolle": "fahrgemeinschaft",
-    "akteur": "Nils Broder"
+    "akteur": "Nils Broder",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:fahrgemeinschaft"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -12910,7 +13526,15 @@
     "id": "{id de la Fahrt manuelle VT2609-B05 Darmstadt du 2026-11-29, m02 à bord}",
     "maIdOderName": "m02",
     "akteur": "Nils Broder",
-    "rolle": "fahrgemeinschaft"
+    "rolle": "fahrgemeinschaft",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:fahrgemeinschaft"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -12977,7 +13601,15 @@
      "name": "Emre Kaya"
     },
     "rolle": "fahrgemeinschaft",
-    "akteur": "Nils Broder"
+    "akteur": "Nils Broder",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:fahrgemeinschaft"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -13295,7 +13927,15 @@
    "eingabe": {
     "id": "{id du cas « sonstiges » ouvert, signalé par m15 sur la Fahrgemeinschaft VT2609-B06 Nürnberg du 2026-11-26}",
     "akteur": "Nils Broder",
-    "grund": "Treffpunkt corrigé, Burak Şahin a été prévenu"
+    "grund": "Treffpunkt corrigé, Burak Şahin a été prévenu",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:fahrgemeinschaft_probleme"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -13359,7 +13999,15 @@
     "fgId": "{id de la Fahrgemeinschaft Bestätigt VT2609-B06 Nürnberg du 2026-11-26 (m14 + m07 + m15)}",
     "typ": "sonstiges",
     "text": "Burak Şahin (VT2609-B06 Nürnberg 2026-11-26): Treffpunkt introuvable, je serai en retard",
-    "akteur": "Burak Şahin"
+    "akteur": "Burak Şahin",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:fahrgemeinschaft_probleme"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -13423,7 +14071,15 @@
    "eingabe": {
     "id": "{id du cas geklaert sur la Fahrgemeinschaft VT2609-B06 Nürnberg du 2026-11-26}",
     "grund": "Le problème est revenu : Burak Şahin attend toujours au Treffpunkt",
-    "akteur": "Nils Broder"
+    "akteur": "Nils Broder",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:fahrgemeinschaft_probleme"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -13495,7 +14151,15 @@
      "privatAutosErlaubt": true,
      "minMitfahrer": 1
     },
-    "akteur": "Nils Broder"
+    "akteur": "Nils Broder",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:fahrgemeinschaft_regeln"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -13558,7 +14222,15 @@
    "eingabe": {
     "id": "fgv:2026-11-26:vt2609-b02-mannheim:m09",
     "akteur": "Nils Broder",
-    "grund": "bestätigt"
+    "grund": "bestätigt",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:fahrgemeinschaft_vorschlaege"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -13650,7 +14322,15 @@
       "simulation": false
      }
     ],
-    "akteur": "Nils Broder"
+    "akteur": "Nils Broder",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:fahrgemeinschaft_vorschlaege"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -13883,7 +14563,15 @@
    "tor": "fuhrparkRepository.ereignisLoeschen",
    "eingabe": {
     "id": "vt2609-erg-lauf4-w",
-    "grund": "LAUF 4, essai : Ereignis saisi par erreur"
+    "grund": "LAUF 4, essai : Ereignis saisi par erreur",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:fuhrpark"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -13949,7 +14637,15 @@
     "typ": "wartung",
     "datum": "2026-11-28",
     "beschreibung": "LAUF 4, essai : Ölwechsel und Inspektion Kombi Mannheim",
-    "kosten": 180
+    "kosten": 180,
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:fuhrpark"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -14011,7 +14707,15 @@
    "tor": "fuhrparkRepository.fahrzeugAnfrageErledigen",
    "eingabe": {
     "id": "<id de l'Anfrage de m10 rendue par fahrzeugAnfrageStellen>",
-    "antwort": "Ersatzfahrzeug vt2609-fz-02 ab Montag"
+    "antwort": "Ersatzfahrzeug vt2609-fz-02 ab Montag",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:fuhrpark"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -14075,7 +14779,15 @@
     "maId": "m10",
     "maName": "Tobias Reim",
     "grund": "LAUF 4, essai : Ersatzfahrzeug für Montag, Baustelle B02 Mannheim",
-    "fahrzeugId": null
+    "fahrzeugId": null,
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:fuhrpark"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -14142,7 +14854,15 @@
     "titel": "Fahrzeugschein AB-VT 2608",
     "dateiId": "file-lauf4-fz08-schein",
     "dateiName": "fahrzeugschein-AB-VT-2608.pdf",
-    "wer": "Fuhrpark-Manager"
+    "wer": "Fuhrpark-Manager",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:fuhrpark"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -14206,7 +14926,15 @@
    "tor": "fuhrparkRepository.fahrzeugDokumentLoeschen",
    "eingabe": {
     "id": "<id de la pièce rendue par fahrzeugDokumentAnlegen>",
-    "grund": "LAUF 4, essai : mauvais document déposé"
+    "grund": "LAUF 4, essai : mauvais document déposé",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:fuhrpark"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -14272,7 +15000,15 @@
     "klasse": "B",
     "gueltigBis": "2031-03-31",
     "geprueftVon": "Dennis Baum",
-    "privatAuto": false
+    "privatAuto": false,
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:fuhrpark"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -14334,7 +15070,15 @@
    "tor": "fuhrparkRepository.kfzKostenLoeschen",
    "eingabe": {
     "id": "vt2609-kk-lauf4-1",
-    "grund": "LAUF 4, essai : Position saisie par erreur"
+    "grund": "LAUF 4, essai : Position saisie par erreur",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:fuhrpark"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -14400,7 +15144,15 @@
     "fahrzeugId": "vt2609-fz-03",
     "bezeichnung": "LAUF 4, essai : Bremsbeläge vorne",
     "betrag": 210,
-    "datum": "2026-11-29"
+    "datum": "2026-11-29",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:fuhrpark"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -14463,7 +15215,15 @@
    "eingabe": {
     "id": "vt2609-fz-09",
     "akteur": "Dennis Baum",
-    "grund": "LAUF 4, essai : véhicule d'essai retiré du parc"
+    "grund": "LAUF 4, essai : véhicule d'essai retiré du parc",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:fuhrpark"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -14528,7 +15288,15 @@
     "maId": "m01",
     "maName": "Jonas Weber",
     "beschreibung": "LAUF 4, essai : Reifendruck-Warnung leuchtet, Fahrzeug steht am Parkplatz B05",
-    "fotoId": null
+    "fotoId": null,
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:fuhrpark"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -14592,7 +15360,15 @@
    "eingabe": {
     "id": "<id de l'Ereignis rendu par panneMelden>",
     "panneStatus": "an_leitung",
-    "kosten": 850
+    "kosten": 850,
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:fuhrpark"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -14669,7 +15445,15 @@
     "selbstAbholung": false,
     "unterschriftId": "sig-lauf4-fz01-uebernahme",
     "wer": "Dennis Baum",
-    "rolle": "fuhrpark"
+    "rolle": "fuhrpark",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:fuhrpark"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -14734,7 +15518,15 @@
     "id": "<id du PV rendu par protokollAnlegen>",
     "grund": "LAUF 4, essai : PV sur le mauvais véhicule",
     "wer": "Dennis Baum",
-    "rolle": "fuhrpark"
+    "rolle": "fuhrpark",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:fuhrpark"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -14865,7 +15657,15 @@
    "tor": "fuhrparkRepository.versicherungLoeschen",
    "eingabe": {
     "id": "vt2609-vs-lauf4-1",
-    "grund": "LAUF 4, essai : Police saisie par erreur"
+    "grund": "LAUF 4, essai : Police saisie par erreur",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:fuhrpark"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -14934,7 +15734,15 @@
     "bis": "2027-11-28",
     "beitrag": 120,
     "status": "aktiv",
-    "quelle": "App"
+    "quelle": "App",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:fuhrpark"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -14999,7 +15807,15 @@
     "mitarbeiterId": "m10",
     "mitarbeiterName": "Tobias Reim",
     "akteur": "Dennis Baum",
-    "erwartetMaId": "m09"
+    "erwartetMaId": "m09",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:fuhrpark"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -15061,7 +15877,15 @@
    "tor": "fuhrparkRepository.zuordnungPeriodeBearbeiten",
    "eingabe": {
     "id": "<id de la période de m08 sur vt2609-fz-03 rendue par la lecture de l'Historie après zuordnungPeriodeSpeichern>",
-    "bis": "2026-12-02"
+    "bis": "2026-12-02",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:fuhrpark"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -15123,7 +15947,15 @@
    "tor": "fuhrparkRepository.zuordnungPeriodeLoeschen",
    "eingabe": {
     "id": "<id de la période de m08 sur vt2609-fz-03 rendue par la lecture de l'Historie après zuordnungPeriodeSpeichern>",
-    "grund": "LAUF 4, essai : période saisie par erreur"
+    "grund": "LAUF 4, essai : période saisie par erreur",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:fuhrpark"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -15189,7 +16021,15 @@
     "mitarbeiterName": "Léa Martin",
     "von": "2026-11-30",
     "bis": null,
-    "akteur": "Dennis Baum"
+    "akteur": "Dennis Baum",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:fuhrpark"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -15356,7 +16196,15 @@
    "eingabe": {
     "id": "{id du Befund posé par befundAnlegen}",
     "grund": "LAUF 4, essai : Aufgabe mal liée",
-    "akteur": "Jonas Reuter"
+    "akteur": "Jonas Reuter",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:statistik_befunde"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -15476,7 +16324,15 @@
     "id": "{id du Befund posé par befundAnlegen}",
     "nachherWert": "-800",
     "grund": "Korrektur nachgewiesen: Rechnung RE-VT2609-9004 gegen die Fremdleistung abgeglichen",
-    "akteur": "Jonas Reuter"
+    "akteur": "Jonas Reuter",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:statistik_befunde"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -15614,7 +16470,15 @@
    "eingabe": {
     "id": "{id du Befund posé par befundAnlegen}",
     "grund": "LAUF 4, essai : mesure d'après contestée",
-    "akteur": "Jonas Reuter"
+    "akteur": "Jonas Reuter",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:statistik_befunde"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -15674,7 +16538,15 @@
    "eingabe": {
     "id": "{id du Befund posé par befundAnlegen}",
     "grund": "LAUF 4, essai : Befund posé à tort",
-    "akteur": "Jonas Reuter"
+    "akteur": "Jonas Reuter",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:statistik_befunde"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -15736,6 +16608,14 @@
     "agregat": {
      "VT2609-B01 Frankfurt": 1480000,
      "VT2609-B02 Mannheim": 1360000
+    },
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:lohnkosten"
+     }
     }
    },
    "erwartet": {
@@ -15797,7 +16677,15 @@
     "id": "st-eigen-fremdleistung-2611-01",
     "akteur": "Jonas Reuter",
     "drole": "statistiker",
-    "grund": "LAUF 4, essai : doublon détecté sur une Fremdleistung déjà saisie"
+    "grund": "LAUF 4, essai : doublon détecté sur une Fremdleistung déjà saisie",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:statistik"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -15867,7 +16755,15 @@
     "rhythmus": "einmalig",
     "satzModus": "betrag",
     "akteur": "Jonas Reuter",
-    "drole": "statistiker"
+    "drole": "statistiker",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:statistik"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -15932,7 +16828,15 @@
     "id": "st-eigen-fremdleistung-2611-01",
     "akteur": "Jonas Reuter",
     "drole": "statistiker",
-    "grund": "LAUF 4, essai : la position a été supprimée par erreur, le doublon n'est pas confirmé"
+    "grund": "LAUF 4, essai : la position a été supprimée par erreur, le doublon n'est pas confirmé",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:statistik"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -15997,7 +16901,15 @@
     "wirkung": "aufteilen",
     "monat": "2026-11",
     "akteur": "Jonas Reuter",
-    "drole": "statistiker"
+    "drole": "statistiker",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:statistik"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -16062,7 +16974,15 @@
     "grund": "LAUF 4, essai : retour au standard de répartition du leasing",
     "monat": "2026-11",
     "akteur": "Jonas Reuter",
-    "drole": "statistiker"
+    "drole": "statistiker",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:statistik"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -16479,7 +17399,15 @@
      "margeGruen": 15,
      "margeOrange": 6
     },
-    "akteur": "Jonas Reuter"
+    "akteur": "Jonas Reuter",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:statistik_wirtschaftregeln"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -16541,7 +17469,15 @@
    "tor": "wirtschaftRegelnRepository.zuruecksetzen",
    "eingabe": {
     "akteur": "Jonas Reuter",
-    "grund": "LAUF 4, essai : retour aux seuils du Haus-Standard"
+    "grund": "LAUF 4, essai : retour aux seuils du Haus-Standard",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:statistik_wirtschaftregeln"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -16705,7 +17641,15 @@
    "eingabe": {
     "id": "{id de la Klärung posée par klaerungRepository.fragen}",
     "entscheidung": "Akzeptiert : der vierte Mann war ein Springer, der Nachweis bleibt gültig.",
-    "akteur": "Carla Ihde"
+    "akteur": "Carla Ihde",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:lnklaerung"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -16774,7 +17718,15 @@
     "baustelle": "VT2609-B01 Frankfurt",
     "frage": "Der LN vom Donnerstag nennt vier Mann, geplant waren drei. Wer war zusätzlich da?",
     "dateien": [],
-    "akteur": "Carla Ihde"
+    "akteur": "Carla Ihde",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:lnklaerung"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -16839,7 +17791,15 @@
     "phase": "entwurf",
     "akteur": "Carla Ihde",
     "rolle": "lnb",
-    "grund": "LAUF 4, essai : brouillon du dossier de B02 avant l'envoi"
+    "grund": "LAUF 4, essai : brouillon du dossier de B02 avant l'envoi",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:ln"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -16900,7 +17860,15 @@
     "key": "23.11-29.11.26|1|3",
     "akteur": "Carla Ihde",
     "rolle": "lnb",
-    "grund": "LAUF 4, essai : brouillon retiré, l'envoi n'a pas lieu"
+    "grund": "LAUF 4, essai : brouillon retiré, l'envoi n'a pas lieu",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:ln"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -17052,7 +18020,15 @@
     "baustelle": "VT2609-B05 Darmstadt",
     "wer": "Emre Kaya",
     "maId": "m02",
-    "sprache": "tr"
+    "sprache": "tr",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:ln"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -17188,7 +18164,15 @@
     "rec": null,
     "akteur": "Carla Ihde",
     "baustelle": "VT2609-B04 Saarbrücken",
-    "wer": "Piotr Zieliński"
+    "wer": "Piotr Zieliński",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:ln"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -17346,7 +18330,15 @@
     "vonBaustelle": "VT2609-B03 Karlsruhe",
     "zielBaustelle": "VT2609-B04 Saarbrücken",
     "monat": "2026-11",
-    "zielMonat": "2026-11"
+    "zielMonat": "2026-11",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:ln"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -17414,7 +18406,15 @@
     "rolle": "lnb",
     "schreibRechte": null,
     "monat": "2026-11",
-    "baustelle": "VT2609-B02 Mannheim"
+    "baustelle": "VT2609-B02 Mannheim",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:ln"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -17493,7 +18493,15 @@
     },
     "akteur": "Carla Ihde",
     "baustelle": "VT2609-B05 Darmstadt",
-    "art": "ln"
+    "art": "ln",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:ln"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -17572,7 +18580,15 @@
     "baustelle": "VT2609-B06 Nürnberg",
     "wer": "Kamil Nowak",
     "maId": "m07",
-    "sprache": "pl"
+    "sprache": "pl",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:ln"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -17647,7 +18663,15 @@
     "vonBaustelle": "VT2609-B07 Kaiserslautern",
     "zielBaustelle": "VT2609-B07 Kaiserslautern",
     "monat": "2026-11",
-    "zielMonat": "2026-11"
+    "zielMonat": "2026-11",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:ln"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -17709,7 +18733,15 @@
    "tor": "lnManagementRepository.tankbelegZuordnungFreigeben",
    "eingabe": {
     "belegId": "tankbeleg-anfrage-nr-5",
-    "akteur": "Carla Ihde"
+    "akteur": "Carla Ihde",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:tankbelegzuordnung"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -17772,7 +18804,15 @@
    "eingabe": {
     "belegId": "tankbeleg-anfrage-nr-9",
     "akteur": "Carla Ihde",
-    "grund": "LAUF 4, essai : la proposition vise B03, le trajet concernait B04"
+    "grund": "LAUF 4, essai : la proposition vise B03, le trajet concernait B04",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:tankbelegzuordnung"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -17885,7 +18925,15 @@
     ],
     "anzahlTage": 7,
     "akteur": "Carla Ihde",
-    "anr": null
+    "anr": null,
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:ln"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -18090,7 +19138,15 @@
     "betrag": 27500,
     "akteur": "Carla Ihde",
     "baustelle": "VT2609-B02 Mannheim",
-    "grund": "Vorschlag passt nicht zum Leistungszeitraum des Kastens"
+    "grund": "Vorschlag passt nicht zum Leistungszeitraum des Kastens",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:rechnungzuordnung"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -18158,7 +19214,15 @@
     "baustelle": "VT2609-B01 Frankfurt",
     "manuell": false,
     "zrVon": "2026-11-26",
-    "zrBis": "2026-12-09"
+    "zrBis": "2026-12-09",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:rechnungzuordnung"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -18222,7 +19286,15 @@
    "eingabe": {
     "key": "23.11-29.11.26|2",
     "akteur": "Carla Ihde",
-    "baustelle": "VT2609-B02 Mannheim"
+    "baustelle": "VT2609-B02 Mannheim",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:rechnungzuordnung"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -18389,7 +19461,15 @@
    "eingabe": {
     "id": "{lohnabzugId}",
     "grund": "LAUF 4, essai : l'écart est déjà expliqué, pas de retenue",
-    "bearbeiter": "Lohnbuchhaltung"
+    "bearbeiter": "Lohnbuchhaltung",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:fuelreq"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -18451,7 +19531,15 @@
    "tor": "kraftstoffRepository.lohnabzugBestaetigen",
    "eingabe": {
     "id": "{lohnabzugId}",
-    "bearbeiter": "Lohnbuchhaltung"
+    "bearbeiter": "Lohnbuchhaltung",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:fuelreq"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -18516,7 +19604,15 @@
     "grund": "LAUF 4, essai : retenue posée sur la mauvaise ligne",
     "bearbeiter": "Lohnbuchhaltung",
     "rolle": "lohn",
-    "schreibRechte": null
+    "schreibRechte": null,
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:fuelreq"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -18664,7 +19760,15 @@
    "eingabe": {
     "id": "{id de l'Ausgabe a08 : 3 × VT2609 Absperrmaterial → VT2609-B03 Karlsruhe, M08, 27.11}",
     "wer": "Tim Reuter",
-    "grund": "LAUF 4, essai : Ausgabe saisie en double, stornée"
+    "grund": "LAUF 4, essai : Ausgabe saisie en double, stornée",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:material"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -18735,7 +19839,15 @@
     "empfaengerId": "m03",
     "empfaengerGeplant": true,
     "uebergabeArt": "direkt",
-    "zustand": "einsatzbereit"
+    "zustand": "einsatzbereit",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:material"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -18801,7 +19913,15 @@
    "tor": "materialRepository.bewegungenLeeren",
    "eingabe": {
     "wer": "Tim Reuter",
-    "grund": "LAUF 4, essai : remise à zéro du tableau de bord Material"
+    "grund": "LAUF 4, essai : remise à zéro du tableau de bord Material",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:material"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -18865,7 +19985,15 @@
    "eingabe": {
     "id": "{id d'une Ausgabe saisie à tort le 26.11}",
     "wer": "Tim Reuter",
-    "grund": "LAUF 4, essai : ligne saisie à tort"
+    "grund": "LAUF 4, essai : ligne saisie à tort",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:material"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -18932,7 +20060,15 @@
     "grund": "LAUF 4, essai : quatre colis comptés au lieu de trois",
     "wer": "Tim Reuter",
     "rolle": "material",
-    "schreibRechte": null
+    "schreibRechte": null,
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:material"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -18995,7 +20131,15 @@
    "eingabe": {
     "id": "{id de l'Ausgabe a12 marquée fehlgeschlagen : 4 × VT2609 Warnmittel → VT2609-B05 Darmstadt, M02}",
     "wer": "Tim Reuter",
-    "grund": "LAUF 4, essai : la remise était arrivée, le Fehlschlag était faux"
+    "grund": "LAUF 4, essai : la remise était arrivée, le Fehlschlag était faux",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:material"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -19058,7 +20202,15 @@
    "eingabe": {
     "id": "{id de l'Ausgabe a12 : 4 × VT2609 Warnmittel → VT2609-B05 Darmstadt, M02, 26.11}",
     "wer": "Tim Reuter",
-    "grund": "LAUF 4, essai : la remise n'est jamais arrivée sur le chantier"
+    "grund": "LAUF 4, essai : la remise n'est jamais arrivée sur le chantier",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:material"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -19121,7 +20273,15 @@
    "eingabe": {
     "id": "vt2609-art-atws",
     "feld": "mindest",
-    "wert": 5
+    "wert": 5,
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:material"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -19184,7 +20344,15 @@
    "eingabe": {
     "id": "{id de l'article de test créé par inventarSpeichern (jamais un article semé vt2609-art-*)}",
     "grund": "LAUF 4, essai : article de test supprimé",
-    "wer": "Tim Reuter"
+    "wer": "Tim Reuter",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:material"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -19252,7 +20420,15 @@
     "mindest": 5,
     "preis": 25,
     "standort": "Lager Regal D1",
-    "lager": "baustelle"
+    "lager": "baustelle",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:material"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -19324,7 +20500,15 @@
     "person": "Camille Perrin",
     "eigentum": "josan",
     "firma": null,
-    "wer": "Camille Perrin"
+    "wer": "Camille Perrin",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:material"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -19385,7 +20569,15 @@
     "id": "{id du signalement posé par nichtErhaltenMelden}",
     "grund": "LAUF 4, essai : méprise, l'équipement était là",
     "wer": "Tim Reuter",
-    "rolle": "material"
+    "rolle": "material",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:material"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -19445,7 +20637,15 @@
    "eingabe": {
     "kategorie": "werkzeug",
     "aktiv": true,
-    "wer": "Tim Reuter"
+    "wer": "Tim Reuter",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:material"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -19514,7 +20714,15 @@
     "fotoId": "{fileId de la photo du retour}",
     "fotoName": "Material-Rückgabe.jpg",
     "notiz": "Alles zurück",
-    "zustand": "einsatzbereit"
+    "zustand": "einsatzbereit",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:material"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -19579,7 +20787,15 @@
     "id": "{id de la Rückgabe en Prüfung de M03 (3 × VT2609 Absperrmaterial, B01)}",
     "status": "akzeptiert",
     "wer": "Tim Reuter",
-    "notiz": "Foto geprüft, vollständig"
+    "notiz": "Foto geprüft, vollständig",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:material"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -19644,7 +20860,15 @@
     "id": "{id de la Rückgabe décidée akzeptiert}",
     "status": "abgelehnt",
     "wer": "Tim Reuter",
-    "grund": "LAUF 4, essai : la Freigabe était une erreur, le matériel n'est pas rentré"
+    "grund": "LAUF 4, essai : la Freigabe était une erreur, le matériel n'est pas rentré",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:material"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -19709,7 +20933,15 @@
     "grund": "LAUF 4, essai : mauvaise ligne stornée, la marchandise est bien sur le chantier",
     "wer": "Tim Reuter",
     "rolle": "material",
-    "schreibRechte": null
+    "schreibRechte": null,
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:material"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -19779,7 +21011,15 @@
     "empfaenger": "Emre Kaya",
     "empfaengerId": "m02",
     "empfaengerGeplant": true,
-    "zustand": "einsatzbereit"
+    "zustand": "einsatzbereit",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:material"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -19843,7 +21083,15 @@
     "id": "{id de l'Ausgabe en dépôt a19 : 2 × VT2609 Funkgerät → VT2609-B01 Frankfurt, M03, 28.11}",
     "maName": "Camille Perrin",
     "annahme": "voll",
-    "zustand": "einsatzbereit"
+    "zustand": "einsatzbereit",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:material"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -19918,7 +21166,15 @@
     "akteur": "Tim Reuter",
     "quelle": "hand",
     "rolle": "material",
-    "schreibRechte": null
+    "schreibRechte": null,
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:material"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -19981,7 +21237,15 @@
     "wer": "Tim Reuter",
     "grund": "LAUF 4, essai : les cartons de Verbrauchsmaterial sont consommés sur la voie",
     "rolle": "material",
-    "schreibRechte": null
+    "schreibRechte": null,
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:material"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -20043,7 +21307,15 @@
     "grund": "LAUF 4, essai : Verbrauch confirmé par erreur",
     "wer": "Tim Reuter",
     "rolle": "material",
-    "schreibRechte": null
+    "schreibRechte": null,
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:material"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -20110,7 +21382,15 @@
     "empfaenger": "Piotr Zieliński",
     "empfaengerId": "m13",
     "rolle": "material",
-    "schreibRechte": null
+    "schreibRechte": null,
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:material"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -20182,7 +21462,15 @@
     },
     "status": "akzeptiert",
     "wer": "Tim Reuter",
-    "notiz": "Nachbestellung ausgelöst"
+    "notiz": "Nachbestellung ausgelöst",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:material"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -20418,7 +21706,15 @@
      "drole": "einsatzleiter"
     },
     "id": "chat:b_23-11-29-11-26_b7:c-lauf4-k4-m07-01:dispo:einsatzleiter",
-    "stunden": 3
+    "stunden": 3,
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:notifstatus"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -20480,7 +21776,15 @@
      "art": "dispo",
      "drole": "einsatzleiter"
     },
-    "grund": "LAUF 4, essai : cloche vidée par erreur"
+    "grund": "LAUF 4, essai : cloche vidée par erreur",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:notifstatus"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -20541,6 +21845,14 @@
     "who": {
      "art": "dispo",
      "drole": "einsatzleiter"
+    },
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:notifstatus"
+     }
     }
    },
    "erwartet": {
@@ -21168,7 +22480,15 @@
     "grund": "",
     "akteur": "Sabine Krug",
     "rolle": "lohn",
-    "schreibRechte": null
+    "schreibRechte": null,
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:sonstige_antraege"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -21229,7 +22549,15 @@
     "grund": "LAUF 4, essai : la coupe de 300 € est reprise, le Vorschuss redevient dû",
     "akteur": "Sabine Krug",
     "rolle": "lohn",
-    "schreibRechte": null
+    "schreibRechte": null,
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:sonstige_antraege"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -21394,7 +22722,15 @@
     "grund": "LAUF 4, essai : la coupe de 300 € est reprise, le Vorschuss redevient dû",
     "akteur": "Qualitätsmanagement",
     "rolle": "qm",
-    "schreibRechte": null
+    "schreibRechte": null,
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:sonstige_antraege"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -21824,7 +23160,15 @@
    "eingabe": {
     "id": "{id de la Fahrgemeinschaft Bestätigt VT2609-B01 Frankfurt du 2026-11-30 (m03 + m05)}",
     "grund": "",
-    "akteur": "Nils Broder"
+    "akteur": "Nils Broder",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:fahrgemeinschaften"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -21882,7 +23226,15 @@
    "eingabe": {
     "id": "{id de la Fahrgemeinschaft Bestätigt VT2609-B01 Frankfurt du 2026-11-30 (m03 + m05)}",
     "grund": "LAUF 4, essai : confirmation posée sur le mauvais jour",
-    "akteur": "Qualitätsmanagement"
+    "akteur": "Qualitätsmanagement",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:fahrgemeinschaften"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -22031,7 +23383,15 @@
    "eingabe": {
     "id": "vt2609-fz-09",
     "akteur": "Dennis Baum",
-    "grund": ""
+    "grund": "",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:fuhrpark"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -22089,7 +23449,15 @@
    "eingabe": {
     "id": "vt2609-fz-09",
     "akteur": "Qualitätsmanagement",
-    "grund": "LAUF 4, essai : véhicule d'essai retiré du parc"
+    "grund": "LAUF 4, essai : véhicule d'essai retiré du parc",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:fuhrpark"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -22233,7 +23601,15 @@
    "tor": "fuhrparkRepository.zuordnungPeriodeLoeschen",
    "eingabe": {
     "id": "<id de la période de m08 sur vt2609-fz-03 rendue par la lecture de l'Historie après zuordnungPeriodeSpeichern>",
-    "grund": ""
+    "grund": "",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:fuhrpark"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -22290,7 +23666,15 @@
    "tor": "fuhrparkRepository.zuordnungPeriodeLoeschen",
    "eingabe": {
     "id": "<id de la période de m08 sur vt2609-fz-03 rendue par la lecture de l'Historie après zuordnungPeriodeSpeichern>",
-    "grund": "LAUF 4, essai : période saisie par erreur"
+    "grund": "LAUF 4, essai : période saisie par erreur",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:fuhrpark"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -22426,7 +23810,15 @@
    "tor": "fuhrparkRepository.zuordnungPeriodeLoeschen",
    "eingabe": {
     "id": "<id de la période de m08 sur vt2609-fz-03 rendue par la lecture de l'Historie après zuordnungPeriodeSpeichern>",
-    "grund": "LAUF 4, essai : période saisie par erreur"
+    "grund": "LAUF 4, essai : période saisie par erreur",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:fuhrpark"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -22625,7 +24017,15 @@
    "eingabe": {
     "id": "{lohnabzugId}",
     "grund": "LAUF 4, essai : l'écart est déjà expliqué, pas de retenue",
-    "bearbeiter": "Lohnbuchhaltung"
+    "bearbeiter": "Lohnbuchhaltung",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:fuelreq"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -22776,7 +24176,15 @@
     "grund": "",
     "bearbeiter": "Lohnbuchhaltung",
     "rolle": "lohn",
-    "schreibRechte": null
+    "schreibRechte": null,
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:fuelreq"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -22836,7 +24244,15 @@
     "grund": "LAUF 4, essai : retenue posée sur la mauvaise ligne",
     "bearbeiter": "Lohnbuchhaltung",
     "rolle": "qm",
-    "schreibRechte": null
+    "schreibRechte": null,
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:fuelreq"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -22987,7 +24403,15 @@
    "eingabe": {
     "belegId": "{belegId}",
     "akteur": "Hakan Öz",
-    "grund": ""
+    "grund": "",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:fuelreq"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -23045,7 +24469,15 @@
    "eingabe": {
     "belegId": "{belegId}",
     "akteur": "Hakan Öz",
-    "grund": "LAUF 4, essai : déposé sur le mauvais chantier"
+    "grund": "LAUF 4, essai : déposé sur le mauvais chantier",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:fuelreq"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -23183,7 +24615,15 @@
    "eingabe": {
     "belegId": "{belegId}",
     "akteur": "Jonas Reuter",
-    "grund": "LAUF 4, essai : déposé sur le mauvais chantier"
+    "grund": "LAUF 4, essai : déposé sur le mauvais chantier",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:fuelreq"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -23337,7 +24777,15 @@
     "akteur": "Carla Ihde",
     "baustelle": "VT2609-B05 Darmstadt",
     "art": "ln",
-    "grund": ""
+    "grund": "",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:ln"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -23404,7 +24852,15 @@
     "akteur": "Qualitätsmanagement",
     "baustelle": "VT2609-B05 Darmstadt",
     "art": "ln",
-    "grund": "LAUF 4, essai : fichier déposé en double"
+    "grund": "LAUF 4, essai : fichier déposé en double",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:ln"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -23558,7 +25014,15 @@
    "eingabe": {
     "id": "{id de l'Ausgabe a08 : 3 × VT2609 Absperrmaterial → VT2609-B03 Karlsruhe, M08, 27.11}",
     "wer": "Tim Reuter",
-    "grund": ""
+    "grund": "",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:material"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -23617,7 +25081,15 @@
    "eingabe": {
     "id": "{id de l'Ausgabe a08 : 3 × VT2609 Absperrmaterial → VT2609-B03 Karlsruhe, M08, 27.11}",
     "wer": "Jonas Reuter",
-    "grund": "LAUF 4, essai : Ausgabe saisie en double, stornée"
+    "grund": "LAUF 4, essai : Ausgabe saisie en double, stornée",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:material"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -23764,7 +25236,15 @@
    "eingabe": {
     "id": "{id de l'article de test créé par inventarSpeichern (jamais un article semé vt2609-art-*)}",
     "grund": "",
-    "wer": "Tim Reuter"
+    "wer": "Tim Reuter",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:material"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -23822,7 +25302,15 @@
    "eingabe": {
     "id": "{id de l'article de test créé par inventarSpeichern (jamais un article semé vt2609-art-*)}",
     "grund": "LAUF 4, essai : article de test supprimé",
-    "wer": "Tim Reuter"
+    "wer": "Tim Reuter",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:material"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -23969,7 +25457,15 @@
    "eingabe": {
     "id": "{id de l'article de test créé par inventarSpeichern (jamais un article semé vt2609-art-*)}",
     "grund": "LAUF 4, essai : article de test supprimé",
-    "wer": "Qualitätsmanagement"
+    "wer": "Qualitätsmanagement",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:material"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -24114,7 +25610,15 @@
    "eingabe": {
     "id": "{id du Befund posé par befundAnlegen}",
     "grund": "",
-    "akteur": "Jonas Reuter"
+    "akteur": "Jonas Reuter",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:statistik_befunde"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -24169,7 +25673,15 @@
    "eingabe": {
     "id": "{id du Befund posé par befundAnlegen}",
     "grund": "LAUF 4, essai : Aufgabe mal liée",
-    "akteur": "Jonas Reuter"
+    "akteur": "Jonas Reuter",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:statistik_befunde"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -24305,7 +25817,15 @@
    "eingabe": {
     "id": "{id du Befund posé par befundAnlegen}",
     "grund": "LAUF 4, essai : Aufgabe mal liée",
-    "akteur": "Qualitätsmanagement"
+    "akteur": "Qualitätsmanagement",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:statistik_befunde"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -24500,7 +26020,15 @@
    "eingabe": {
     "id": "{id du Befund posé par befundAnlegen}",
     "grund": "LAUF 4, essai : mesure d'après contestée",
-    "akteur": "Jonas Reuter"
+    "akteur": "Jonas Reuter",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:statistik_befunde"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -24637,7 +26165,15 @@
    "eingabe": {
     "id": "{id du Befund posé par befundAnlegen}",
     "grund": "LAUF 4, essai : mesure d'après contestée",
-    "akteur": "Qualitätsmanagement"
+    "akteur": "Qualitätsmanagement",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:statistik_befunde"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -24776,7 +26312,15 @@
    "eingabe": {
     "id": "{id du Befund posé par befundAnlegen}",
     "grund": "",
-    "akteur": "Jonas Reuter"
+    "akteur": "Jonas Reuter",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:statistik_befunde"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -24831,7 +26375,15 @@
    "eingabe": {
     "id": "{id du Befund posé par befundAnlegen}",
     "grund": "LAUF 4, essai : Befund posé à tort",
-    "akteur": "Jonas Reuter"
+    "akteur": "Jonas Reuter",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:statistik_befunde"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -24978,7 +26530,15 @@
    "eingabe": {
     "id": "{id du Befund posé par befundAnlegen}",
     "grund": "LAUF 4, essai : Befund posé à tort",
-    "akteur": "Qualitätsmanagement"
+    "akteur": "Qualitätsmanagement",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:statistik_befunde"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -25509,7 +27069,15 @@
    "eingabe": {
     "id": "<id de la décision tenue par entscheidungFesthalten>",
     "grund": "",
-    "akteur": "Rita Falk"
+    "akteur": "Rita Falk",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:unterkunft_entscheidungen"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -25567,7 +27135,15 @@
    "eingabe": {
     "id": "<id de la décision tenue par entscheidungFesthalten>",
     "grund": "LAUF 4, essai : Entscheidung zurückgenommen",
-    "akteur": "Rita Falk"
+    "akteur": "Rita Falk",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:unterkunft_entscheidungen"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -25736,7 +27312,15 @@
    "eingabe": {
     "id": "<id de la décision tenue par entscheidungFesthalten>",
     "grund": "LAUF 4, essai : Entscheidung zurückgenommen",
-    "akteur": "Qualitätsmanagement"
+    "akteur": "Qualitätsmanagement",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:unterkunft_entscheidungen"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -25944,7 +27528,15 @@
    "eingabe": {
     "id": "<id du contrat de vt2609-uk-03 clos par beenden>",
     "grund": "LAUF 4, essai : Vertrag irrtümlich beendet",
-    "akteur": "Rita Falk"
+    "akteur": "Rita Falk",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:unterkunft_vertraege"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -26091,7 +27683,15 @@
    "eingabe": {
     "id": "<id du contrat de vt2609-uk-03 clos par beenden>",
     "grund": "LAUF 4, essai : Vertrag irrtümlich beendet",
-    "akteur": "Qualitätsmanagement"
+    "akteur": "Qualitätsmanagement",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:unterkunft_vertraege"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -26301,7 +27901,15 @@
      "betragIst": 300
     },
     "grund": "LAUF 4, essai : Betrag falsch erfasst (350 statt 300)",
-    "akteur": "Rita Falk"
+    "akteur": "Rita Falk",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:unterkunft_zahlungen"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -26442,7 +28050,15 @@
      "betragIst": 300
     },
     "grund": "LAUF 4, essai : Betrag falsch erfasst (350 statt 300)",
-    "akteur": "Qualitätsmanagement"
+    "akteur": "Qualitätsmanagement",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:unterkunft_zahlungen"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -26590,7 +28206,15 @@
    "eingabe": {
     "id": "uz:<id du contrat de vt2609-uk-03>:2026-12",
     "akteur": "Rita Falk",
-    "grund": ""
+    "grund": "",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:unterkunft_zahlungen"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -26648,7 +28272,15 @@
    "eingabe": {
     "id": "uz:<id du contrat de vt2609-uk-03>:2026-12",
     "akteur": "Rita Falk",
-    "grund": "LAUF 4, essai : Fälligkeit doppelt geplant"
+    "grund": "LAUF 4, essai : Fälligkeit doppelt geplant",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:unterkunft_zahlungen"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -26795,7 +28427,15 @@
    "eingabe": {
     "id": "uz:<id du contrat de vt2609-uk-03>:2026-12",
     "akteur": "Qualitätsmanagement",
-    "grund": "LAUF 4, essai : Fälligkeit doppelt geplant"
+    "grund": "LAUF 4, essai : Fälligkeit doppelt geplant",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:unterkunft_zahlungen"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -27152,7 +28792,15 @@
     "maId": "m15",
     "antragId": "vt2609-urlaub-m15-2026-11-30",
     "akteur": "Bettina Rau",
-    "grund": ""
+    "grund": "",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:verwaltung"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -27211,7 +28859,15 @@
     "maId": "m15",
     "antragId": "vt2609-urlaub-m15-2026-11-30",
     "akteur": "Bettina Rau",
-    "grund": "Antrag storniert: Urlaub zurückgebucht"
+    "grund": "Antrag storniert: Urlaub zurückgebucht",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:verwaltung"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -27342,7 +28998,15 @@
     "maId": "m15",
     "antragId": "vt2609-urlaub-m15-2026-11-30",
     "akteur": "Sabine Krug",
-    "grund": "Antrag storniert: Urlaub zurückgebucht"
+    "grund": "Antrag storniert: Urlaub zurückgebucht",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:verwaltung"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -27488,7 +29152,15 @@
    "eingabe": {
     "id": "{id de la Fahrgemeinschaft Abgelehnt VT2609-B03 Karlsruhe du 2026-11-30 (m11 + m08)}",
     "grund": "",
-    "akteur": "Nils Broder"
+    "akteur": "Nils Broder",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:fahrgemeinschaften"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -27546,7 +29218,15 @@
    "eingabe": {
     "id": "{id de la Fahrgemeinschaft Abgelehnt VT2609-B03 Karlsruhe du 2026-11-30 (m11 + m08)}",
     "grund": "LAUF 4, essai : le refus était une erreur, les deux personnes sont d'accord",
-    "akteur": "Qualitätsmanagement"
+    "akteur": "Qualitätsmanagement",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:fahrgemeinschaften"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -28061,7 +29741,15 @@
     },
     "akteur": "Qualitätsmanagement",
     "baustelle": "VT2609-B05 Darmstadt",
-    "art": "ln"
+    "art": "ln",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:ln"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -28224,7 +29912,15 @@
     "grund": "",
     "wer": "Tim Reuter",
     "rolle": "material",
-    "schreibRechte": null
+    "schreibRechte": null,
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:material"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -28284,7 +29980,15 @@
     "grund": "LAUF 4, essai : mauvaise ligne stornée, la marchandise est bien sur le chantier",
     "wer": "Jonas Reuter",
     "rolle": "statistiker",
-    "schreibRechte": null
+    "schreibRechte": null,
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:material"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -29799,7 +31503,15 @@
    "eingabe": {
     "belegId": "{belegId}",
     "akteur": "Hakan Öz",
-    "grund": "LAUF 4, essai : déposé sur le mauvais chantier"
+    "grund": "LAUF 4, essai : déposé sur le mauvais chantier",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:fuelreq"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -29859,7 +31571,15 @@
     "maId": "m15",
     "antragId": "vt2609-urlaub-m15-2026-11-30",
     "akteur": "Bettina Rau",
-    "grund": "Antrag storniert: Urlaub zurückgebucht"
+    "grund": "Antrag storniert: Urlaub zurückgebucht",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:verwaltung"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "ok"

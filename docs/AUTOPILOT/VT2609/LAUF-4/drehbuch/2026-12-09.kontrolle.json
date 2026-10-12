@@ -15,7 +15,15 @@
    "herkunft": "src/diagnose/gate-sweep.json#auditMappeRepository.anlegen (src/data/repositories/auditMappe.js:167)",
    "tor": "auditMappeRepository.anlegen",
    "eingabe": {
-    "titel": "Audit DB InfraGO · Novembre 2026"
+    "titel": "Audit DB InfraGO · Novembre 2026",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:auditmappen"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -152,7 +160,15 @@
    "herkunft": "src/diagnose/gate-sweep.json#auditMappeRepository.anlegen (src/data/repositories/auditMappe.js:167)",
    "tor": "auditMappeRepository.anlegen",
    "eingabe": {
-    "titel": "Audit DB InfraGO · Novembre 2026"
+    "titel": "Audit DB InfraGO · Novembre 2026",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:auditmappen"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -1342,7 +1358,15 @@
    "herkunft": "src/diagnose/gate-sweep.json#auditMappeRepository.anlegen (src/data/repositories/auditMappe.js:167)",
    "tor": "auditMappeRepository.anlegen",
    "eingabe": {
-    "titel": "Audit DB InfraGO · Novembre 2026"
+    "titel": "Audit DB InfraGO · Novembre 2026",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:auditmappen"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",

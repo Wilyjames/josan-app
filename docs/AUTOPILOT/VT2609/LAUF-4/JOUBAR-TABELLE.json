@@ -7,9 +7,9 @@
   "wintertage": 7
  },
  "hinweis": "sans --banc-anker, les ancres ne sont pas confrontées : elles se mesurent à l'écran",
- "gemessenAm": "2026-10-12T20:57:56.921Z",
- "kopf": "9beeb96c38581010f256d42c878f6df9cd8a9450",
- "sockel": "105c65a0af05006ffc136bc5582039d15be5cdd8",
+ "gemessenAm": "2026-10-12T22:00:16.590Z",
+ "kopf": "5962af0020a76a3d52d303cb30050cbe9e53baad",
+ "sockel": "3b96d032be77f29e8b3090bea1e1c91e711e372a",
  "synthese": {
   "text": "jouables 2657/7236 (36,7 %), à blanc 6 de plus (recette à écrire), écartés 1455, fautifs 3124, fautes de schéma 0, fautes d'ordre 0, sur 28 jours",
   "gesamt": 7236,
@@ -28,8 +28,8 @@
    "aucune recette": 1660,
    "essai interdit sans ancre": 1461,
    "autre": 715,
-   "basis fautif": 513,
-   "WRONG ACTOR sans basis": 497,
+   "basis fautif": 127,
+   "WRONG ACTOR sans basis": 111,
    "pas de sorte inconnue": 5,
    "lecteur sans konto": 2
   },
@@ -74,8 +74,8 @@
      "aucune recette": 1654,
      "essai interdit sans ancre": 1461,
      "autre": 715,
-     "basis fautif": 513,
-     "WRONG ACTOR sans basis": 497,
+     "basis fautif": 127,
+     "WRONG ACTOR sans basis": 111,
      "pas de sorte inconnue": 5,
      "lecteur sans konto": 2
     }
@@ -120,8 +120,8 @@
     "aucune recette": 370,
     "essai interdit sans ancre": 246,
     "autre": 187,
-    "WRONG ACTOR sans basis": 138,
-    "basis fautif": 138
+    "WRONG ACTOR sans basis": 28,
+    "basis fautif": 28
    },
    "quellen": {
     "v3": {
@@ -153,8 +153,8 @@
       "aucune recette": 370,
       "essai interdit sans ancre": 246,
       "autre": 187,
-      "WRONG ACTOR sans basis": 138,
-      "basis fautif": 138
+      "WRONG ACTOR sans basis": 28,
+      "basis fautif": 28
      }
     },
     "deckung": {
@@ -181,8 +181,8 @@
     "aucune recette": 137,
     "essai interdit sans ancre": 84,
     "autre": 67,
-    "WRONG ACTOR sans basis": 50,
-    "basis fautif": 50,
+    "WRONG ACTOR sans basis": 13,
+    "basis fautif": 13,
     "lecteur sans konto": 2
    },
    "quellen": {
@@ -215,8 +215,8 @@
       "aucune recette": 137,
       "essai interdit sans ancre": 84,
       "autre": 67,
-      "WRONG ACTOR sans basis": 50,
-      "basis fautif": 50,
+      "WRONG ACTOR sans basis": 13,
+      "basis fautif": 13,
       "lecteur sans konto": 2
      }
     },
@@ -243,9 +243,9 @@
    "ursachen": {
     "aucune recette": 247,
     "essai interdit sans ancre": 204,
-    "WRONG ACTOR sans basis": 97,
-    "basis fautif": 97,
-    "autre": 46
+    "autre": 46,
+    "WRONG ACTOR sans basis": 16,
+    "basis fautif": 16
    },
    "quellen": {
     "v3": {
@@ -276,9 +276,9 @@
      "ursachen": {
       "aucune recette": 247,
       "essai interdit sans ancre": 204,
-      "WRONG ACTOR sans basis": 97,
-      "basis fautif": 97,
-      "autre": 46
+      "autre": 46,
+      "WRONG ACTOR sans basis": 16,
+      "basis fautif": 16
      }
     },
     "deckung": {
@@ -305,8 +305,8 @@
     "aucune recette": 233,
     "essai interdit sans ancre": 163,
     "autre": 94,
-    "WRONG ACTOR sans basis": 86,
-    "basis fautif": 86
+    "WRONG ACTOR sans basis": 26,
+    "basis fautif": 26
    },
    "quellen": {
     "v3": {
@@ -338,8 +338,8 @@
       "aucune recette": 233,
       "essai interdit sans ancre": 163,
       "autre": 94,
-      "WRONG ACTOR sans basis": 86,
-      "basis fautif": 86
+      "WRONG ACTOR sans basis": 26,
+      "basis fautif": 26
      }
     },
     "deckung": {
@@ -366,8 +366,8 @@
     "essai interdit sans ancre": 238,
     "aucune recette": 151,
     "autre": 129,
-    "WRONG ACTOR sans basis": 61,
-    "basis fautif": 61
+    "WRONG ACTOR sans basis": 12,
+    "basis fautif": 12
    },
    "quellen": {
     "v3": {
@@ -399,8 +399,8 @@
       "essai interdit sans ancre": 238,
       "aucune recette": 151,
       "autre": 129,
-      "WRONG ACTOR sans basis": 61,
-      "basis fautif": 61
+      "WRONG ACTOR sans basis": 12,
+      "basis fautif": 12
      }
     },
     "deckung": {
@@ -426,9 +426,9 @@
    "ursachen": {
     "aucune recette": 13,
     "essai interdit sans ancre": 8,
-    "WRONG ACTOR sans basis": 5,
-    "basis fautif": 5,
-    "autre": 4
+    "autre": 4,
+    "WRONG ACTOR sans basis": 2,
+    "basis fautif": 2
    },
    "quellen": {
     "v3": {
@@ -459,9 +459,9 @@
      "ursachen": {
       "aucune recette": 13,
       "essai interdit sans ancre": 8,
-      "WRONG ACTOR sans basis": 5,
-      "basis fautif": 5,
-      "autre": 4
+      "autre": 4,
+      "WRONG ACTOR sans basis": 2,
+      "basis fautif": 2
      }
     },
     "deckung": {
@@ -488,9 +488,9 @@
     "essai interdit sans ancre": 27,
     "aucune recette": 21,
     "autre": 12,
-    "WRONG ACTOR sans basis": 11,
-    "basis fautif": 11,
-    "pas de sorte inconnue": 4
+    "pas de sorte inconnue": 4,
+    "WRONG ACTOR sans basis": 1,
+    "basis fautif": 1
    },
    "quellen": {
     "v3": {
@@ -522,9 +522,9 @@
       "essai interdit sans ancre": 27,
       "aucune recette": 21,
       "autre": 12,
-      "WRONG ACTOR sans basis": 11,
-      "basis fautif": 11,
-      "pas de sorte inconnue": 4
+      "pas de sorte inconnue": 4,
+      "WRONG ACTOR sans basis": 1,
+      "basis fautif": 1
      }
     },
     "deckung": {
@@ -551,8 +551,8 @@
     "essai interdit sans ancre": 204,
     "aucune recette": 26,
     "autre": 25,
-    "WRONG ACTOR sans basis": 8,
-    "basis fautif": 8
+    "WRONG ACTOR sans basis": 2,
+    "basis fautif": 2
    },
    "quellen": {
     "v3": {
@@ -584,8 +584,8 @@
       "essai interdit sans ancre": 204,
       "aucune recette": 26,
       "autre": 25,
-      "WRONG ACTOR sans basis": 8,
-      "basis fautif": 8
+      "WRONG ACTOR sans basis": 2,
+      "basis fautif": 2
      }
     },
     "deckung": {
@@ -612,8 +612,6 @@
     "aucune recette": 342,
     "essai interdit sans ancre": 92,
     "autre": 80,
-    "WRONG ACTOR sans basis": 11,
-    "basis fautif": 11,
     "pas de sorte inconnue": 1
    },
    "quellen": {
@@ -646,8 +644,6 @@
       "aucune recette": 342,
       "essai interdit sans ancre": 92,
       "autre": 80,
-      "WRONG ACTOR sans basis": 11,
-      "basis fautif": 11,
       "pas de sorte inconnue": 1
      }
     },
@@ -674,9 +670,7 @@
    "ursachen": {
     "essai interdit sans ancre": 18,
     "aucune recette": 16,
-    "WRONG ACTOR sans basis": 5,
-    "autre": 5,
-    "basis fautif": 5
+    "autre": 5
    },
    "quellen": {
     "v3": {
@@ -707,9 +701,7 @@
      "ursachen": {
       "essai interdit sans ancre": 18,
       "aucune recette": 16,
-      "WRONG ACTOR sans basis": 5,
-      "autre": 5,
-      "basis fautif": 5
+      "autre": 5
      }
     },
     "deckung": {
@@ -735,8 +727,8 @@
    "ursachen": {
     "aucune recette": 40,
     "essai interdit sans ancre": 33,
-    "WRONG ACTOR sans basis": 11,
-    "basis fautif": 11
+    "WRONG ACTOR sans basis": 5,
+    "basis fautif": 5
    },
    "quellen": {
     "v3": {
@@ -767,8 +759,8 @@
      "ursachen": {
       "aucune recette": 40,
       "essai interdit sans ancre": 33,
-      "WRONG ACTOR sans basis": 11,
-      "basis fautif": 11
+      "WRONG ACTOR sans basis": 5,
+      "basis fautif": 5
      }
     },
     "deckung": {
@@ -795,8 +787,8 @@
     "essai interdit sans ancre": 86,
     "aucune recette": 19,
     "autre": 14,
-    "WRONG ACTOR sans basis": 6,
-    "basis fautif": 6
+    "WRONG ACTOR sans basis": 4,
+    "basis fautif": 4
    },
    "quellen": {
     "v3": {
@@ -828,8 +820,8 @@
       "essai interdit sans ancre": 86,
       "aucune recette": 19,
       "autre": 14,
-      "WRONG ACTOR sans basis": 6,
-      "basis fautif": 6
+      "WRONG ACTOR sans basis": 4,
+      "basis fautif": 4
      }
     },
     "deckung": {
@@ -855,8 +847,6 @@
    "ursachen": {
     "essai interdit sans ancre": 36,
     "aucune recette": 16,
-    "WRONG ACTOR sans basis": 5,
-    "basis fautif": 5,
     "autre": 1
    },
    "quellen": {
@@ -888,8 +878,6 @@
      "ursachen": {
       "essai interdit sans ancre": 36,
       "aucune recette": 16,
-      "WRONG ACTOR sans basis": 5,
-      "basis fautif": 5,
       "autre": 1
      }
     },
@@ -917,8 +905,7 @@
     "autre": 41,
     "aucune recette": 25,
     "essai interdit sans ancre": 18,
-    "basis fautif": 17,
-    "WRONG ACTOR sans basis": 1
+    "basis fautif": 16
    },
    "quellen": {
     "v3": {
@@ -952,8 +939,7 @@
       "autre": 41,
       "aucune recette": 19,
       "essai interdit sans ancre": 18,
-      "basis fautif": 17,
-      "WRONG ACTOR sans basis": 1
+      "basis fautif": 16
      }
     },
     "deckung": {

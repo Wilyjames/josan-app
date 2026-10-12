@@ -20,7 +20,15 @@
      "bestaetigung_anfordern"
     ],
     "von": null,
-    "drole": "einsatzleiter"
+    "drole": "einsatzleiter",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:ketten"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -156,7 +164,15 @@
      "bestaetigung_anfordern"
     ],
     "von": null,
-    "drole": "statistiker"
+    "drole": "statistiker",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:ketten"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -305,7 +321,15 @@
     "darfEingeplant": null,
     "kundenregelGeprueft": null,
     "empfaenger": null,
-    "wiederholung": false
+    "wiederholung": false,
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:ketten"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -448,7 +472,15 @@
     "darfEingeplant": null,
     "kundenregelGeprueft": null,
     "empfaenger": null,
-    "wiederholung": false
+    "wiederholung": false,
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:ketten"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -594,7 +626,15 @@
     "schritt": "bestaetigung_anfordern",
     "von": null,
     "drole": "einsatzleiter",
-    "woche": null
+    "woche": null,
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:ketten"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -732,7 +772,15 @@
     "schritt": "bestaetigung_anfordern",
     "von": null,
     "drole": "statistiker",
-    "woche": null
+    "woche": null,
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:ketten"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -876,7 +924,15 @@
    "eingabe": {
     "ketteId": "abwesenheit:2026-W49_0_2_0:jonas weber",
     "von": null,
-    "drole": "einsatzleiter"
+    "drole": "einsatzleiter",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:ketten"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -1009,7 +1065,15 @@
    "eingabe": {
     "ketteId": "abwesenheit:2026-W49_0_2_0:jonas weber",
     "von": null,
-    "drole": "statistiker"
+    "drole": "statistiker",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:ketten"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -1159,7 +1223,15 @@
      "ersatz": "Emre Kaya"
     },
     "von": null,
-    "drole": "einsatzleiter"
+    "drole": "einsatzleiter",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:ketten"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -1301,7 +1373,15 @@
      "ersatz": "Emre Kaya"
     },
     "von": null,
-    "drole": "statistiker"
+    "drole": "statistiker",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:ketten"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -1456,7 +1536,15 @@
     "von": null,
     "drole": "qm",
     "akteur": "QM",
-    "jetzt": null
+    "jetzt": null,
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:nichtkonformitaeten"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -1608,7 +1696,15 @@
     "von": null,
     "drole": "statistiker",
     "akteur": "QM",
-    "jetzt": null
+    "jetzt": null,
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:nichtkonformitaeten"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -1760,7 +1856,15 @@
     "von": null,
     "drole": "einsatzleiter",
     "akteur": "Marek Wolf",
-    "jetzt": null
+    "jetzt": null,
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:nichtkonformitaeten"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -1922,7 +2026,15 @@
     "von": null,
     "drole": "mitarbeiter",
     "akteur": "Marek Wolf",
-    "jetzt": null
+    "jetzt": null,
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:nichtkonformitaeten"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -2078,7 +2190,15 @@
     "von": null,
     "drole": "qm",
     "akteur": "QM",
-    "jetzt": null
+    "jetzt": null,
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:nichtkonformitaeten"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -2228,7 +2348,15 @@
     "von": null,
     "drole": "statistiker",
     "akteur": "QM",
-    "jetzt": null
+    "jetzt": null,
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:nichtkonformitaeten"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -2410,7 +2538,15 @@
     "ketteId": "abwesenheit:2026-W49_0_2_0:jonas weber",
     "grund": "LAUF 4, essai : abandon du dossier Ersatz",
     "von": null,
-    "drole": "einsatzleiter"
+    "drole": "einsatzleiter",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:ketten"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -2473,7 +2609,15 @@
      "bestaetigung_anfordern"
     ],
     "von": null,
-    "drole": "einsatzleiter"
+    "drole": "einsatzleiter",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:ketten"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -2540,7 +2684,15 @@
     "darfEingeplant": null,
     "kundenregelGeprueft": null,
     "empfaenger": null,
-    "wiederholung": false
+    "wiederholung": false,
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:ketten"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -2602,7 +2754,15 @@
     "schritt": "bestaetigung_anfordern",
     "von": null,
     "drole": "einsatzleiter",
-    "woche": null
+    "woche": null,
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:ketten"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -2666,7 +2826,15 @@
     "von": null,
     "drole": "einsatzleiter",
     "jetzt": null,
-    "woche": null
+    "woche": null,
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:ketten"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -2726,7 +2894,15 @@
    "eingabe": {
     "ketteId": "abwesenheit:2026-W49_0_2_0:jonas weber",
     "von": null,
-    "drole": "einsatzleiter"
+    "drole": "einsatzleiter",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:ketten"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -2797,7 +2973,15 @@
      "ersatz": "Emre Kaya"
     },
     "von": null,
-    "drole": "einsatzleiter"
+    "drole": "einsatzleiter",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:ketten"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -2907,7 +3091,15 @@
     "ketteId": "abwesenheit:2026-W49_0_2_0:jonas weber",
     "grund": "",
     "von": null,
-    "drole": "einsatzleiter"
+    "drole": "einsatzleiter",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:ketten"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -2963,7 +3155,15 @@
     "ketteId": "abwesenheit:2026-W49_0_2_0:jonas weber",
     "grund": "LAUF 4, essai : abandon du dossier Ersatz",
     "von": null,
-    "drole": "einsatzleiter"
+    "drole": "einsatzleiter",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:ketten"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -3113,7 +3313,15 @@
     "ketteId": "abwesenheit:2026-W49_0_2_0:jonas weber",
     "grund": "LAUF 4, essai : abandon du dossier Ersatz",
     "von": null,
-    "drole": "statistiker"
+    "drole": "statistiker",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:ketten"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -3261,7 +3469,15 @@
     "von": null,
     "drole": "einsatzleiter",
     "jetzt": null,
-    "woche": null
+    "woche": null,
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:ketten"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -3320,7 +3536,15 @@
     "von": null,
     "drole": "einsatzleiter",
     "jetzt": null,
-    "woche": null
+    "woche": null,
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:ketten"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -3474,7 +3698,15 @@
     "von": null,
     "drole": "statistiker",
     "jetzt": null,
-    "woche": null
+    "woche": null,
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:ketten"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -3827,7 +4059,15 @@
     "darfEingeplant": null,
     "kundenregelGeprueft": null,
     "empfaenger": null,
-    "wiederholung": false
+    "wiederholung": false,
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:ketten"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -3885,7 +4125,15 @@
     "schritt": "bestaetigung_anfordern",
     "von": null,
     "drole": "einsatzleiter",
-    "woche": null
+    "woche": null,
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:ketten"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -3946,7 +4194,15 @@
     "von": null,
     "drole": "qm",
     "akteur": "QM",
-    "jetzt": null
+    "jetzt": null,
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:nichtkonformitaeten"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -4004,7 +4260,15 @@
     "von": null,
     "drole": "qm",
     "akteur": "QM",
-    "jetzt": null
+    "jetzt": null,
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:nichtkonformitaeten"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "ok"

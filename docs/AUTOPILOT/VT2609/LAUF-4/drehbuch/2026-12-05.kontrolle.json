@@ -16,7 +16,15 @@
    "tor": "chatRepository.abteilungPosteingang",
    "eingabe": {
     "drole": "lohn",
-    "michId": "d:vt2609.lohn@josan.de"
+    "michId": "d:vt2609.lohn@josan.de",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:chatindex"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -157,7 +165,15 @@
    "tor": "chatRepository.abteilungPosteingang",
    "eingabe": {
     "drole": "statistiker",
-    "michId": "d:vt2609.lohn@josan.de"
+    "michId": "d:vt2609.lohn@josan.de",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:chatindex"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -348,7 +364,15 @@
     "konvId": "a_lohn_jonas-weber",
     "akteur": "Sabine Krug",
     "drole": "lohn",
-    "grund": "LAUF 4, essai : question de paie répondue, affaire classée"
+    "grund": "LAUF 4, essai : question de paie répondue, affaire classée",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.chat:konv:*"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -467,7 +491,15 @@
     "konvId": "a_lohn_jonas-weber",
     "akteur": "Sabine Krug",
     "drole": "mitarbeiter",
-    "grund": "LAUF 4, essai : question de paie répondue, affaire classée"
+    "grund": "LAUF 4, essai : question de paie répondue, affaire classée",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.chat:konv:*"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -612,7 +644,15 @@
     "von": null,
     "drole": "qm",
     "akteur": "QM",
-    "jetzt": null
+    "jetzt": null,
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:nichtkonformitaeten"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -768,7 +808,15 @@
     "von": null,
     "drole": "statistiker",
     "akteur": "QM",
-    "jetzt": null
+    "jetzt": null,
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:nichtkonformitaeten"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -953,7 +1001,15 @@
    "tor": "chatRepository.abteilungPosteingang",
    "eingabe": {
     "drole": "lohn",
-    "michId": "d:vt2609.lohn@josan.de"
+    "michId": "d:vt2609.lohn@josan.de",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:chatindex"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -1012,7 +1068,15 @@
    "tor": "chatRepository.alsGelesen",
    "eingabe": {
     "konvId": "b_23-11-29-11-26_b7",
-    "michId": "m07"
+    "michId": "m07",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.chat:konv:*"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -1076,7 +1140,15 @@
     "konvId": "a_lohn_jonas-weber",
     "akteur": "Sabine Krug",
     "drole": "lohn",
-    "grund": "LAUF 4, essai : question de paie répondue, affaire classée"
+    "grund": "LAUF 4, essai : question de paie répondue, affaire classée",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.chat:konv:*"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -1197,7 +1269,15 @@
    "tor": "chatRepository.lesungZuruecknehmen",
    "eingabe": {
     "konvId": "b_23-11-29-11-26_b7",
-    "michId": "m07"
+    "michId": "m07",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.chat:konv:*"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -1261,7 +1341,15 @@
     "konvId": "b_23-11-29-11-26_b7",
     "nachrichtId": "c-lauf4-k4-m07-01",
     "text": "Treffpunkt Nürnberg 05:30 am Haupteingang",
-    "michId": "m07"
+    "michId": "m07",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.chat:konv:*"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -1325,7 +1413,15 @@
     "konvId": "b_23-11-29-11-26_b7",
     "nachrichtId": "c-lauf4-k4-m07-02",
     "michId": "m07",
-    "grund": "LAUF 4, essai : message posté dans le mauvais fil"
+    "grund": "LAUF 4, essai : message posté dans le mauvais fil",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.chat:konv:*"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -1388,7 +1484,15 @@
    "eingabe": {
     "konvId": "a_lohn_jonas-weber",
     "akteur": "Sabine Krug",
-    "drole": "lohn"
+    "drole": "lohn",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.chat:konv:*"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -1456,6 +1560,14 @@
     },
     "optionen": {
      "nurLesen": false
+    },
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.chat:konv:*"
+     }
     }
    },
    "erwartet": {
@@ -1569,7 +1681,15 @@
    "tor": "chatRepository.abteilungPosteingang",
    "eingabe": {
     "drole": "lohn",
-    "michId": "d:vt2609.lohn@josan.de"
+    "michId": "d:vt2609.lohn@josan.de",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:chatindex"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -1625,7 +1745,15 @@
     "konvId": "a_lohn_jonas-weber",
     "akteur": "Sabine Krug",
     "drole": "lohn",
-    "grund": "LAUF 4, essai : question de paie répondue, affaire classée"
+    "grund": "LAUF 4, essai : question de paie répondue, affaire classée",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.chat:konv:*"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -1684,7 +1812,15 @@
     "von": null,
     "drole": "qm",
     "akteur": "QM",
-    "jetzt": null
+    "jetzt": null,
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:nichtkonformitaeten"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -1739,7 +1875,15 @@
    "eingabe": {
     "konvId": "a_lohn_jonas-weber",
     "akteur": "Sabine Krug",
-    "drole": "lohn"
+    "drole": "lohn",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.chat:konv:*"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -1795,7 +1939,15 @@
     "von": null,
     "drole": "qm",
     "akteur": "QM",
-    "jetzt": null
+    "jetzt": null,
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:nichtkonformitaeten"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -1847,7 +1999,15 @@
    "eingabe": {
     "konvId": "a_lohn_jonas-weber",
     "akteur": "Sabine Krug",
-    "drole": "lohn"
+    "drole": "lohn",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.chat:konv:*"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -1987,7 +2147,15 @@
    "eingabe": {
     "konvId": "a_lohn_jonas-weber",
     "akteur": "Sabine Krug",
-    "drole": "mitarbeiter"
+    "drole": "mitarbeiter",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.chat:konv:*"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -2131,7 +2299,15 @@
     "von": null,
     "drole": "qm",
     "akteur": "QM",
-    "jetzt": null
+    "jetzt": null,
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:nichtkonformitaeten"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -2190,7 +2366,15 @@
     "von": null,
     "drole": "statistiker",
     "akteur": "QM",
-    "jetzt": null
+    "jetzt": null,
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:nichtkonformitaeten"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -2396,7 +2580,15 @@
     "von": null,
     "drole": "qm",
     "akteur": "QM",
-    "jetzt": null
+    "jetzt": null,
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:nichtkonformitaeten"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",

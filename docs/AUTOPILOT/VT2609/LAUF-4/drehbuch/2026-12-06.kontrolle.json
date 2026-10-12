@@ -30,7 +30,15 @@
     "variante": "kunde",
     "akteur": "Marek Wolf",
     "drole": "einsatzleiter",
-    "stand": "vorlaeufig"
+    "stand": "vorlaeufig",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:dokumentationen"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -174,7 +182,15 @@
     "variante": "kunde",
     "akteur": "Marek Wolf",
     "drole": "mitarbeiter",
-    "stand": "vorlaeufig"
+    "stand": "vorlaeufig",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:dokumentationen"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -1405,7 +1421,15 @@
      "lnTage": 10
     },
     "drole": "chefin",
-    "akteur": "Bettina Rau"
+    "akteur": "Bettina Rau",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:dokumentation_regeln"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -1538,7 +1562,15 @@
      "lnTage": 10
     },
     "drole": "teamleiter",
-    "akteur": "Marco Lenz"
+    "akteur": "Marco Lenz",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:dokumentation_regeln"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -1977,7 +2009,15 @@
     "von": null,
     "drole": "teamleiter",
     "akteur": "Marco Lenz",
-    "jetzt": null
+    "jetzt": null,
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:nichtkonformitaeten"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -2132,7 +2172,15 @@
     "von": null,
     "drole": "statistiker",
     "akteur": "Jonas Reuter",
-    "jetzt": null
+    "jetzt": null,
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:nichtkonformitaeten"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -2282,7 +2330,15 @@
     "von": null,
     "drole": "qm",
     "akteur": "QM",
-    "jetzt": null
+    "jetzt": null,
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:nichtkonformitaeten"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -2434,7 +2490,15 @@
     "von": null,
     "drole": "statistiker",
     "akteur": "QM",
-    "jetzt": null
+    "jetzt": null,
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:nichtkonformitaeten"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -2578,7 +2642,15 @@
     "vorlage": "JOS-QM-FB-IBK-001",
     "version": "2.0",
     "von": "Qualitätsmanagement VT2609",
-    "drole": "qm"
+    "drole": "qm",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:qm_freigaben"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -2719,7 +2791,15 @@
     "vorlage": "JOS-QM-FB-IBK-001",
     "version": "2.0",
     "von": "Qualitätsmanagement VT2609",
-    "drole": "statistiker"
+    "drole": "statistiker",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:qm_freigaben"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -2912,7 +2992,15 @@
     "variante": "kunde",
     "akteur": "Marek Wolf",
     "drole": "einsatzleiter",
-    "stand": "vorlaeufig"
+    "stand": "vorlaeufig",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:dokumentationen"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -3242,7 +3330,15 @@
      "lnTage": 10
     },
     "drole": "einsatzleiter",
-    "akteur": "Marek Wolf"
+    "akteur": "Marek Wolf",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:dokumentation_regeln"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -3470,7 +3566,15 @@
     "von": null,
     "drole": "qm",
     "akteur": "QM",
-    "jetzt": null
+    "jetzt": null,
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:nichtkonformitaeten"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -3535,7 +3639,15 @@
     "von": null,
     "drole": "qm",
     "akteur": "QM",
-    "jetzt": null
+    "jetzt": null,
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:nichtkonformitaeten"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -3599,7 +3711,15 @@
     "von": null,
     "drole": "qm",
     "akteur": "QM",
-    "jetzt": null
+    "jetzt": null,
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:nichtkonformitaeten"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -3663,7 +3783,15 @@
     "von": null,
     "drole": "qm",
     "akteur": "QM",
-    "jetzt": null
+    "jetzt": null,
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:nichtkonformitaeten"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -3730,7 +3858,15 @@
     "von": null,
     "drole": "qm",
     "akteur": "QM",
-    "jetzt": null
+    "jetzt": null,
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:nichtkonformitaeten"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -3794,7 +3930,15 @@
     "von": null,
     "drole": "qm",
     "akteur": "QM",
-    "jetzt": null
+    "jetzt": null,
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:nichtkonformitaeten"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -3857,7 +4001,15 @@
     "von": null,
     "drole": "qm",
     "akteur": "QM",
-    "jetzt": null
+    "jetzt": null,
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:nichtkonformitaeten"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -3927,7 +4079,15 @@
     "von": null,
     "drole": "qm",
     "akteur": "QM",
-    "jetzt": null
+    "jetzt": null,
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:nichtkonformitaeten"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -3992,7 +4152,15 @@
     "von": null,
     "drole": "qm",
     "akteur": "QM",
-    "jetzt": null
+    "jetzt": null,
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:nichtkonformitaeten"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -4144,7 +4312,15 @@
     "vorlage": "JOS-QM-FB-IBK-001",
     "version": "2.0",
     "von": "Qualitätsmanagement VT2609",
-    "drole": "qm"
+    "drole": "qm",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:qm_freigaben"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -4205,7 +4381,15 @@
     "vorlage": "JOS-QM-FB-IBK-001",
     "grund": "LAUF 4, essai : neue Fassung des Bogens in Vorbereitung",
     "von": "Qualitätsmanagement VT2609",
-    "drole": "qm"
+    "drole": "qm",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:qm_freigaben"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -4322,7 +4506,15 @@
     "variante": "kunde",
     "akteur": "Marek Wolf",
     "drole": "einsatzleiter",
-    "stand": "vorlaeufig"
+    "stand": "vorlaeufig",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:dokumentationen"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -4626,7 +4818,15 @@
      "lnTage": 10
     },
     "drole": "chefin",
-    "akteur": "Bettina Rau"
+    "akteur": "Bettina Rau",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:dokumentation_regeln"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -4753,7 +4953,15 @@
     "von": null,
     "drole": "teamleiter",
     "akteur": "Marco Lenz",
-    "jetzt": null
+    "jetzt": null,
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:nichtkonformitaeten"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -4813,7 +5021,15 @@
     "von": null,
     "drole": "qm",
     "akteur": "QM",
-    "jetzt": null
+    "jetzt": null,
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:nichtkonformitaeten"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -4869,7 +5085,15 @@
     "vorlage": "JOS-QM-FB-IBK-001",
     "version": "2.0",
     "von": "Qualitätsmanagement VT2609",
-    "drole": "qm"
+    "drole": "qm",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:qm_freigaben"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -4925,7 +5149,15 @@
     "vorlage": "JOS-QM-FB-IBK-001",
     "grund": "LAUF 4, essai : neue Fassung des Bogens in Vorbereitung",
     "von": "Qualitätsmanagement VT2609",
-    "drole": "qm"
+    "drole": "qm",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:qm_freigaben"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -4980,7 +5212,15 @@
     "von": null,
     "drole": "teamleiter",
     "akteur": "Marco Lenz",
-    "jetzt": null
+    "jetzt": null,
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:nichtkonformitaeten"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -5136,7 +5376,15 @@
     "vorlage": "JOS-QM-FB-IBK-001",
     "grund": "",
     "von": "Qualitätsmanagement VT2609",
-    "drole": "qm"
+    "drole": "qm",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:qm_freigaben"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -5192,7 +5440,15 @@
     "vorlage": "JOS-QM-FB-IBK-001",
     "grund": "LAUF 4, essai : neue Fassung des Bogens in Vorbereitung",
     "von": "Qualitätsmanagement VT2609",
-    "drole": "qm"
+    "drole": "qm",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:qm_freigaben"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -5347,7 +5603,15 @@
     "vorlage": "JOS-QM-FB-IBK-001",
     "grund": "LAUF 4, essai : neue Fassung des Bogens in Vorbereitung",
     "von": "Qualitätsmanagement VT2609",
-    "drole": "statistiker"
+    "drole": "statistiker",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:qm_freigaben"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -5500,7 +5764,15 @@
     "variante": "kunde",
     "akteur": "Marek Wolf",
     "drole": "einsatzleiter",
-    "stand": "vorlaeufig"
+    "stand": "vorlaeufig",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:dokumentationen"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -5615,7 +5887,15 @@
      "lnTage": 10
     },
     "drole": "chefin",
-    "akteur": "Bettina Rau"
+    "akteur": "Bettina Rau",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:dokumentation_regeln"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -5742,7 +6022,15 @@
     "von": null,
     "drole": "teamleiter",
     "akteur": "Marco Lenz",
-    "jetzt": null
+    "jetzt": null,
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:nichtkonformitaeten"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -5806,7 +6094,15 @@
     "von": null,
     "drole": "qm",
     "akteur": "QM",
-    "jetzt": null
+    "jetzt": null,
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:nichtkonformitaeten"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "ok"
