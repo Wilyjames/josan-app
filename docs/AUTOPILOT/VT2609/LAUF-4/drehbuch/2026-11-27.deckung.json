@@ -193,8 +193,8 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "heute",
-     "anker": "heute"
+     "schirm": "ma/heute",
+     "anker": "ma/heute"
     }
    ],
    "deckt": [

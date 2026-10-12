@@ -193,8 +193,8 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "antr",
-     "anker": "antr"
+     "schirm": "ma/antr",
+     "anker": "ma/antr"
     }
    ],
    "deckt": [
