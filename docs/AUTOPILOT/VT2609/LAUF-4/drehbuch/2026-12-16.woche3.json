@@ -2151,9 +2151,13 @@
    "text": "Après 08:30, le droit rendu par le Master, le Statistiker pose un Befund sur B08 : deux personnes viennent chaque jour de Mannheim, l'une avec Tankgeld, l'autre logée à U01 ; l'Einsatzleitung le porte jusqu'au 18.12",
    "rezept": {
     "familie": "befund",
-    "anker": [
-     "wirtschaft.befunde.liste"
-    ]
+    "schirm": "defizit › wirtschaft",
+    "schritte": [
+     {
+      "klick": "wirtschaft.befund.anlegen"
+     }
+    ],
+    "quelle": "Wirtschaft.jsx:569 : bouton « wirtschaft.befund.anlegen » ; la vue defizit porte l ecran Wirtschaft"
    }
   },
   {
@@ -2619,15 +2623,10 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "aucune ancre sur l envoi du Dispo-Chat : src/modules/chat/components/DispoChatFaeden.jsx ne porte aucun data-anker"
    },
-   "text": "La Lohn répond à M01 sur le fil de son Abteilung : ses 300 € sont retenus sur le Lohn de décembre",
-   "rezept": {
-    "familie": "chat-antwort",
-    "anker": [
-     "lohn-abzuege-vorschuss"
-    ]
-   }
+   "text": "La Lohn répond à M01 sur le fil de son Abteilung : ses 300 € sont retenus sur le Lohn de décembre"
   },
   {
    "id": "2026-12-16|lnb|rechnung-zeitraum-ueber-abschluss|B05-RE-9005#woche3",
@@ -3617,10 +3616,29 @@
    "text": "T7 continue : une Maßnahme est posée sur l'écart de B08, avec son responsable et sa Frist ; le QM propose",
    "rezept": {
     "familie": "massnahme",
-    "anker": [
-     "nk.massnahmen",
-     "qm.raum.offen"
-    ]
+    "schirm": "abweichungen › nk-register",
+    "schritte": [
+     {
+      "klick": "nk.dossier",
+      "nav": true
+     },
+     {
+      "klick": "nk.geste.massnahme",
+      "nav": true
+     },
+     {
+      "fuelle": "nk.panel.massnahme-text",
+      "wert": "$eingabe.text"
+     },
+     {
+      "fuelle": "nk.panel.verantwortlich",
+      "wert": "$eingabe.verantwortlich"
+     },
+     {
+      "klick": "nk.panel.senden"
+     }
+    ],
+    "quelle": "NkRegister.jsx : « nk.geste.massnahme », panneau « nk.panel.massnahme » (:575), champs « nk.panel.massnahme-text » et « nk.panel.verantwortlich », envoi « nk.panel.senden »"
    }
   },
   {
@@ -4019,9 +4037,17 @@
    "text": "Le LN-Management confirme, motif écrit, qu'un Leistungsnachweis est attendu pour la Schicht de M16 du 15.12 sur B08",
    "rezept": {
     "familie": "ln-erwartung",
-    "anker": [
-     "ln-postfach.erw-bestaetigen"
-    ]
+    "schirm": "ln › ln-postfach",
+    "schritte": [
+     {
+      "klick": "ln-postfach.erwartung",
+      "nav": true
+     },
+     {
+      "klick": "ln-postfach.erw-bestaetigen"
+     }
+    ],
+    "quelle": "LnPostfach.jsx:1031 : « ln-postfach.erw-bestaetigen » ; la zone « ln-postfach.erwartung » la porte"
    }
   },
   {
@@ -4720,9 +4746,17 @@
    "text": "L'Unterkunft confirme que la Belegung de M16 à U01 reste d'actualité ; ni les nuits ni le loyer ne bougent",
    "rezept": {
     "familie": "nachfass",
-    "anker": [
-     "unterkunft.uebersicht.nachfassen.geste"
-    ]
+    "schirm": "unterkunft › unterkunft-uebersicht",
+    "schritte": [
+     {
+      "klick": "unterkunft.uebersicht.nachfassen",
+      "nav": true
+     },
+     {
+      "klick": "unterkunft.uebersicht.nachfassen.geste"
+     }
+    ],
+    "quelle": "les deux ancres « unterkunft.uebersicht.nachfassen » et « .geste » de l ecran Unterkunft-Uebersicht, que la vue unterkunft porte"
    }
   },
   {
@@ -5731,7 +5765,17 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "La Geschäftsführung accorde l'Urlaub de fin d'année de Stefan Huber (M14) ; le compte de congés se décompte d'un coup"
+   "text": "La Geschäftsführung accorde l'Urlaub de fin d'année de Stefan Huber (M14) ; le compte de congés se décompte d'un coup",
+   "rezept": {
+    "familie": "urlaub-entscheiden",
+    "schirm": "antr",
+    "schritte": [
+     {
+      "klick": "teamleiter-antrag-urlaub"
+     }
+    ],
+    "quelle": "fiche BE|teamleiter|teamleiter-antrag-urlaub « Anträge › décider un Urlaub / Vorschuss / Tausch / Sonstiges » ; le registre ne porte aucune fiche de decision sous le profil gf, et la GF voit la meme vue antr"
+   }
   },
   {
    "id": "2026-12-16|gf|urlaub-entscheiden|M04#woche3",
@@ -5817,7 +5861,17 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "La Geschäftsführung accorde l'Urlaub de fin d'année demandé le 12.12 par Oliver Grant (M04) ; le compte de congés se décompte d'un coup"
+   "text": "La Geschäftsführung accorde l'Urlaub de fin d'année demandé le 12.12 par Oliver Grant (M04) ; le compte de congés se décompte d'un coup",
+   "rezept": {
+    "familie": "urlaub-entscheiden",
+    "schirm": "antr",
+    "schritte": [
+     {
+      "klick": "teamleiter-antrag-urlaub"
+     }
+    ],
+    "quelle": "fiche BE|teamleiter|teamleiter-antrag-urlaub « Anträge › décider un Urlaub / Vorschuss / Tausch / Sonstiges » ; le registre ne porte aucune fiche de decision sous le profil gf, et la GF voit la meme vue antr"
+   }
   },
   {
    "id": "2026-12-16|lnb|sakra-kanal|B08-M11#woche3",
@@ -6630,15 +6684,10 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "src/modules/dokumentation/components/DokumentationBereich.jsx balise la zone et la pre-lecture (dokumentation.vorschau, dokumentation.anzeigen) mais aucun des trois boutons qui appellent dokumentationRepository.erstellen (:142, :166, :179)"
    },
-   "text": "T11 continue : le Bautagebuch de l'Einsatzleitung porte B08 du 14.12 au 16.12 et la fin de B03",
-   "rezept": {
-    "familie": "bautagebuch",
-    "anker": [
-     "dokumentation.blatt"
-    ]
-   }
+   "text": "T11 continue : le Bautagebuch de l'Einsatzleitung porte B08 du 14.12 au 16.12 et la fin de B03"
   },
   {
    "id": "2026-12-16|einsatzleiter|zeiterfassung|B08-16-12#woche3",
