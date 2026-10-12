@@ -275,7 +275,7 @@
    "torOrt": "src/data/repositories/planung.js:931",
    "eingabe": {
     "woche": "14.12-20.12.26",
-    "kasten": "VT2609-B08 Heidelberg",
+    "kasten": "VT2609-B08 Ludwigshafen",
     "sitzung": "Einsatzleitung · Marek Wolf"
    },
    "erwartet": {
@@ -287,7 +287,7 @@
      },
      {
       "was": "Verlauf",
-      "wert": "plan · plan_kasten_uebernommen · 14.12-20.12.26 · VT2609-B08 Heidelberg"
+      "wert": "plan · plan_kasten_uebernommen · 14.12-20.12.26 · VT2609-B08 Ludwigshafen"
      },
      {
       "was": "battement 30 s suivant",
@@ -300,7 +300,7 @@
      "profil": "teamleiter",
      "schirm": "plan",
      "anker": "plan-praesenz",
-     "zustand": "pastille « Marek Wolf · VT2609-B08 Heidelberg » tant que la session vit (90 s)"
+     "zustand": "pastille « Marek Wolf · VT2609-B08 Ludwigshafen » tant que la session vit (90 s)"
     },
     {
      "profil": "master",
@@ -362,7 +362,7 @@
    "tor": null,
    "eingabe": {
     "woche": "14.12-20.12.26",
-    "kasten": "VT2609-B08 Heidelberg"
+    "kasten": "VT2609-B08 Ludwigshafen"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -400,14 +400,14 @@
      "profil": "mitarbeiter",
      "schirm": "ma:plan",
      "anker": "ma-plan-naechste",
-     "wert": "VT2609-B08 Heidelberg · 06:00-16:00 · 150 SA (M08)",
+     "wert": "VT2609-B08 Ludwigshafen · 06:00-16:00 · 150 SA (M08)",
      "konto": "p-vt2609-m16"
     },
     {
      "profil": "mitarbeiter",
      "schirm": "ma:plan",
      "anker": "ma-plan-naechste",
-     "wert": "VT2609-B08 Heidelberg · 06:00-16:00 · 150 SA (M08)",
+     "wert": "VT2609-B08 Ludwigshafen · 06:00-16:00 · 150 SA (M08)",
      "konto": "p-vt2609-m08"
     },
     {
@@ -534,16 +534,16 @@
    "modul": "dokument",
    "tor": null,
    "eingabe": {
-    "kasten": "VT2609-B08 Heidelberg",
+    "kasten": "VT2609-B08 Ludwigshafen",
     "a_nummer": "A9001008",
-    "tuer": "Baustellen-Postfach › VT2609-B08 Heidelberg › Checkliste"
+    "tuer": "Baustellen-Postfach › VT2609-B08 Ludwigshafen › Checkliste"
    },
    "erwartet": {
     "ergebnis": "ok",
     "werte": [
      {
       "was": "Auftrag",
-      "wert": "A9001008 · VT2609 FSG GmbH Südwest · Willy-Brandt-Platz 5, 69115 Heidelberg"
+      "wert": "A9001008 · DB InfraGO · RB Südwest · Berliner Platz 1, 67059 Ludwigshafen am Rhein"
      },
      {
       "was": "Personal",
@@ -566,7 +566,7 @@
      "profil": "einsatzleiter",
      "schirm": "plan › baustellen-checkliste",
      "anker": "checkliste.auftrag",
-     "wert": "A9001008 · VT2609 FSG GmbH Südwest"
+     "wert": "A9001008 · DB InfraGO · RB Südwest"
     },
     {
      "profil": "teamleiter",
@@ -1022,8 +1022,8 @@
    "torOrt": "src/modules/fahrgemeinschaft/repository.js:116",
    "eingabe": {
     "datum": "2026-12-14",
-    "baustelle": "VT2609-B08 Heidelberg",
-    "zielOrt": "Willy-Brandt-Platz 5, 69115 Heidelberg",
+    "baustelle": "VT2609-B08 Ludwigshafen",
+    "zielOrt": "Berliner Platz 1, 67059 Ludwigshafen am Rhein",
     "abfahrtOrt": "Sammelplatz VT2609 Karlsruhe",
     "abfahrtZeit": "05:00",
     "fahrer": "M11 Sarah Collins",
@@ -1039,7 +1039,7 @@
     "werte": [
      {
       "was": "Fahrt",
-      "wert": "2026-12-14 · VT2609-B08 Heidelberg · 05:00 · Fahrer Sarah Collins · KA-VT 2603 · 2 Plätze frei"
+      "wert": "2026-12-14 · VT2609-B08 Ludwigshafen · 05:00 · Fahrer Sarah Collins · KA-VT 2603 · 2 Plätze frei"
      },
      {
       "was": "Verlauf",
@@ -1060,7 +1060,7 @@
      "profil": "einsatzleiter",
      "schirm": "fahrgemeinschaft",
      "anker": "fg.reiter-fahrten",
-     "wert": "2026-12-14 · VT2609-B08 Heidelberg · 05:00 · Sarah Collins · KA-VT 2603"
+     "wert": "2026-12-14 · VT2609-B08 Ludwigshafen · 05:00 · Sarah Collins · KA-VT 2603"
     },
     {
      "profil": "fuhrpark",
@@ -1154,7 +1154,7 @@
    "tor": "fahrgemeinschaftRepository.einsteigen",
    "torOrt": "src/modules/fahrgemeinschaft/repository.js:274",
    "eingabe": {
-    "fahrt": "2026-12-14 · VT2609-B08 Heidelberg · Sarah Collins",
+    "fahrt": "2026-12-14 · VT2609-B08 Ludwigshafen · Sarah Collins",
     "mitfahrer": "M08 Léa Martin",
     "rolle": "fahrgemeinschaft"
    },
@@ -1260,8 +1260,8 @@
    "torOrt": "src/modules/fahrgemeinschaft/repository.js:116",
    "eingabe": {
     "datum": "2026-12-15",
-    "baustelle": "VT2609-B08 Heidelberg",
-    "zielOrt": "Willy-Brandt-Platz 5, 69115 Heidelberg",
+    "baustelle": "VT2609-B08 Ludwigshafen",
+    "zielOrt": "Berliner Platz 1, 67059 Ludwigshafen am Rhein",
     "abfahrtOrt": "Sammelplatz VT2609 Karlsruhe",
     "abfahrtZeit": "05:00",
     "fahrer": "M11 Sarah Collins",
@@ -1277,7 +1277,7 @@
     "werte": [
      {
       "was": "Fahrt",
-      "wert": "2026-12-15 · VT2609-B08 Heidelberg · 05:00 · Fahrer Sarah Collins · KA-VT 2603 · 2 Plätze frei"
+      "wert": "2026-12-15 · VT2609-B08 Ludwigshafen · 05:00 · Fahrer Sarah Collins · KA-VT 2603 · 2 Plätze frei"
      },
      {
       "was": "Verlauf",
@@ -1298,7 +1298,7 @@
      "profil": "einsatzleiter",
      "schirm": "fahrgemeinschaft",
      "anker": "fg.reiter-fahrten",
-     "wert": "2026-12-15 · VT2609-B08 Heidelberg · 05:00 · Sarah Collins · KA-VT 2603"
+     "wert": "2026-12-15 · VT2609-B08 Ludwigshafen · 05:00 · Sarah Collins · KA-VT 2603"
     },
     {
      "profil": "fuhrpark",
@@ -1363,7 +1363,7 @@
    "tor": "fahrgemeinschaftRepository.einsteigen",
    "torOrt": "src/modules/fahrgemeinschaft/repository.js:274",
    "eingabe": {
-    "fahrt": "2026-12-15 · VT2609-B08 Heidelberg · Sarah Collins",
+    "fahrt": "2026-12-15 · VT2609-B08 Ludwigshafen · Sarah Collins",
     "mitfahrer": "M08 Léa Martin",
     "rolle": "fahrgemeinschaft"
    },
@@ -1455,8 +1455,8 @@
    "torOrt": "src/modules/fahrgemeinschaft/repository.js:116",
    "eingabe": {
     "datum": "2026-12-16",
-    "baustelle": "VT2609-B08 Heidelberg",
-    "zielOrt": "Willy-Brandt-Platz 5, 69115 Heidelberg",
+    "baustelle": "VT2609-B08 Ludwigshafen",
+    "zielOrt": "Berliner Platz 1, 67059 Ludwigshafen am Rhein",
     "abfahrtOrt": "Sammelplatz VT2609 Karlsruhe",
     "abfahrtZeit": "05:00",
     "fahrer": "M11 Sarah Collins",
@@ -1472,7 +1472,7 @@
     "werte": [
      {
       "was": "Fahrt",
-      "wert": "2026-12-16 · VT2609-B08 Heidelberg · 05:00 · Fahrer Sarah Collins · KA-VT 2603 · 2 Plätze frei"
+      "wert": "2026-12-16 · VT2609-B08 Ludwigshafen · 05:00 · Fahrer Sarah Collins · KA-VT 2603 · 2 Plätze frei"
      },
      {
       "was": "Verlauf",
@@ -1493,7 +1493,7 @@
      "profil": "einsatzleiter",
      "schirm": "fahrgemeinschaft",
      "anker": "fg.reiter-fahrten",
-     "wert": "2026-12-16 · VT2609-B08 Heidelberg · 05:00 · Sarah Collins · KA-VT 2603"
+     "wert": "2026-12-16 · VT2609-B08 Ludwigshafen · 05:00 · Sarah Collins · KA-VT 2603"
     },
     {
      "profil": "fuhrpark",
@@ -1558,7 +1558,7 @@
    "tor": "fahrgemeinschaftRepository.einsteigen",
    "torOrt": "src/modules/fahrgemeinschaft/repository.js:274",
    "eingabe": {
-    "fahrt": "2026-12-16 · VT2609-B08 Heidelberg · Sarah Collins",
+    "fahrt": "2026-12-16 · VT2609-B08 Ludwigshafen · Sarah Collins",
     "mitfahrer": "M08 Léa Martin",
     "rolle": "fahrgemeinschaft"
    },
@@ -1650,8 +1650,8 @@
    "torOrt": "src/modules/fahrgemeinschaft/repository.js:116",
    "eingabe": {
     "datum": "2026-12-17",
-    "baustelle": "VT2609-B08 Heidelberg",
-    "zielOrt": "Willy-Brandt-Platz 5, 69115 Heidelberg",
+    "baustelle": "VT2609-B08 Ludwigshafen",
+    "zielOrt": "Berliner Platz 1, 67059 Ludwigshafen am Rhein",
     "abfahrtOrt": "Sammelplatz VT2609 Karlsruhe",
     "abfahrtZeit": "05:00",
     "fahrer": "M11 Sarah Collins",
@@ -1667,7 +1667,7 @@
     "werte": [
      {
       "was": "Fahrt",
-      "wert": "2026-12-17 · VT2609-B08 Heidelberg · 05:00 · Fahrer Sarah Collins · KA-VT 2603 · 2 Plätze frei"
+      "wert": "2026-12-17 · VT2609-B08 Ludwigshafen · 05:00 · Fahrer Sarah Collins · KA-VT 2603 · 2 Plätze frei"
      },
      {
       "was": "Verlauf",
@@ -1688,7 +1688,7 @@
      "profil": "einsatzleiter",
      "schirm": "fahrgemeinschaft",
      "anker": "fg.reiter-fahrten",
-     "wert": "2026-12-17 · VT2609-B08 Heidelberg · 05:00 · Sarah Collins · KA-VT 2603"
+     "wert": "2026-12-17 · VT2609-B08 Ludwigshafen · 05:00 · Sarah Collins · KA-VT 2603"
     },
     {
      "profil": "fuhrpark",
@@ -1753,7 +1753,7 @@
    "tor": "fahrgemeinschaftRepository.einsteigen",
    "torOrt": "src/modules/fahrgemeinschaft/repository.js:274",
    "eingabe": {
-    "fahrt": "2026-12-17 · VT2609-B08 Heidelberg · Sarah Collins",
+    "fahrt": "2026-12-17 · VT2609-B08 Ludwigshafen · Sarah Collins",
     "mitfahrer": "M08 Léa Martin",
     "rolle": "fahrgemeinschaft"
    },
@@ -1845,8 +1845,8 @@
    "torOrt": "src/modules/fahrgemeinschaft/repository.js:116",
    "eingabe": {
     "datum": "2026-12-18",
-    "baustelle": "VT2609-B08 Heidelberg",
-    "zielOrt": "Willy-Brandt-Platz 5, 69115 Heidelberg",
+    "baustelle": "VT2609-B08 Ludwigshafen",
+    "zielOrt": "Berliner Platz 1, 67059 Ludwigshafen am Rhein",
     "abfahrtOrt": "Sammelplatz VT2609 Karlsruhe",
     "abfahrtZeit": "05:00",
     "fahrer": "M11 Sarah Collins",
@@ -1862,7 +1862,7 @@
     "werte": [
      {
       "was": "Fahrt",
-      "wert": "2026-12-18 · VT2609-B08 Heidelberg · 05:00 · Fahrer Sarah Collins · KA-VT 2603 · 2 Plätze frei"
+      "wert": "2026-12-18 · VT2609-B08 Ludwigshafen · 05:00 · Fahrer Sarah Collins · KA-VT 2603 · 2 Plätze frei"
      },
      {
       "was": "Verlauf",
@@ -1883,7 +1883,7 @@
      "profil": "einsatzleiter",
      "schirm": "fahrgemeinschaft",
      "anker": "fg.reiter-fahrten",
-     "wert": "2026-12-18 · VT2609-B08 Heidelberg · 05:00 · Sarah Collins · KA-VT 2603"
+     "wert": "2026-12-18 · VT2609-B08 Ludwigshafen · 05:00 · Sarah Collins · KA-VT 2603"
     },
     {
      "profil": "fuhrpark",
@@ -1948,7 +1948,7 @@
    "tor": "fahrgemeinschaftRepository.einsteigen",
    "torOrt": "src/modules/fahrgemeinschaft/repository.js:274",
    "eingabe": {
-    "fahrt": "2026-12-18 · VT2609-B08 Heidelberg · Sarah Collins",
+    "fahrt": "2026-12-18 · VT2609-B08 Ludwigshafen · Sarah Collins",
     "mitfahrer": "M08 Léa Martin",
     "rolle": "fahrgemeinschaft"
    },
@@ -2338,7 +2338,7 @@
     "werte": [
      {
       "was": "Nächste Schicht",
-      "wert": "VT2609-B08 Heidelberg · 06:00-16:00 · 175 SA W (lundi 14.12)"
+      "wert": "VT2609-B08 Ludwigshafen · 06:00-16:00 · 175 SA W (lundi 14.12)"
      },
      {
       "was": "Schichten 14.12 au 18.12",
@@ -2355,7 +2355,7 @@
      "profil": "mitarbeiter",
      "schirm": "ma:plan",
      "anker": "ma-plan-naechste",
-     "wert": "VT2609-B08 Heidelberg · 06:00-16:00 · 175 SA W",
+     "wert": "VT2609-B08 Ludwigshafen · 06:00-16:00 · 175 SA W",
      "konto": "p-vt2609-m11"
     },
     {
@@ -2409,7 +2409,7 @@
    "tor": "chatRepository.senden",
    "torOrt": "src/modules/chat/repository.js:592",
    "eingabe": {
-    "fil": "VT2609-B08 Heidelberg (14.12 au 18.12)",
+    "fil": "VT2609-B08 Ludwigshafen (14.12 au 18.12)",
     "text": "Montag 14.12.: Abfahrt 05:00 am Sammelplatz VT2609 Karlsruhe, Léa fährt mit mir. Tobias, du kommst direkt aus Mannheim, Beginn 06:00."
    },
    "erwartet": {
@@ -2528,7 +2528,7 @@
     "werte": [
      {
       "was": "Nächste Schicht",
-      "wert": "VT2609-B08 Heidelberg · 06:00-16:00 · 150 SA (lundi 14.12)"
+      "wert": "VT2609-B08 Ludwigshafen · 06:00-16:00 · 150 SA (lundi 14.12)"
      },
      {
       "was": "Chat",
@@ -2541,14 +2541,14 @@
      "profil": "mitarbeiter",
      "schirm": "ma:plan",
      "anker": "ma-plan-naechste",
-     "wert": "VT2609-B08 Heidelberg · 06:00-16:00 · 150 SA",
+     "wert": "VT2609-B08 Ludwigshafen · 06:00-16:00 · 150 SA",
      "konto": "p-vt2609-m08"
     },
     {
      "profil": "mitarbeiter",
      "schirm": "ma:plan",
      "anker": "ma-plan-naechste",
-     "wert": "VT2609-B08 Heidelberg · 06:00-16:00 · 150 SA",
+     "wert": "VT2609-B08 Ludwigshafen · 06:00-16:00 · 150 SA",
      "konto": "p-vt2609-m11"
     },
     {
@@ -2624,7 +2624,7 @@
     "werte": [
      {
       "was": "Nächste Schicht",
-      "wert": "VT2609-B08 Heidelberg · 06:00-16:00 · 150 SA (lundi 14.12)"
+      "wert": "VT2609-B08 Ludwigshafen · 06:00-16:00 · 150 SA (lundi 14.12)"
      },
      {
       "was": "Fahrgemeinschaft",
@@ -2637,14 +2637,14 @@
      "profil": "mitarbeiter",
      "schirm": "ma:plan",
      "anker": "ma-plan-naechste",
-     "wert": "VT2609-B08 Heidelberg · 06:00-16:00 · 150 SA",
+     "wert": "VT2609-B08 Ludwigshafen · 06:00-16:00 · 150 SA",
      "konto": "p-vt2609-m10"
     },
     {
      "profil": "mitarbeiter",
      "schirm": "ma:plan",
      "anker": "ma-plan-naechste",
-     "wert": "VT2609-B08 Heidelberg · 06:00-16:00 · 150 SA",
+     "wert": "VT2609-B08 Ludwigshafen · 06:00-16:00 · 150 SA",
      "konto": "p-vt2609-m11"
     },
     {
@@ -2696,7 +2696,7 @@
    "tor": "kraftstoffRepository.einreichen",
    "torOrt": "src/modules/kraftstoff/repository.js:2325",
    "eingabe": {
-    "schicht": "Mo 14.12 · VT2609-B08 Heidelberg · 06:00-16:00 · 150 SA",
+    "schicht": "Mo 14.12 · VT2609-B08 Ludwigshafen · 06:00-16:00 · 150 SA",
     "start": "Schwetzinger Str. 8, 68161 Mannheim",
     "fahrzeug": "privat"
    },

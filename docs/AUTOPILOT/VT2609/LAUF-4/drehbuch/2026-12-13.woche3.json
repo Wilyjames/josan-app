@@ -196,7 +196,7 @@
           },
           {
             "was": "horizon Woche",
-            "wert": "nomme le démarrage de VT2609-B08 Heidelberg le 14.12 et les Schichten B08 non confirmées (règle schicht_unbestaetigt, Besitzer Einsatzleitung)"
+            "wert": "nomme le démarrage de VT2609-B08 Ludwigshafen le 14.12 et les Schichten B08 non confirmées (règle schicht_unbestaetigt, Besitzer Einsatzleitung)"
           },
           {
             "was": "sept dimensions",
@@ -341,7 +341,7 @@
         "werte": [
           {
             "was": "MORGEN-DIGEST",
-            "wert": "fait « Schicht nicht bestätigt » (règle schicht_unbestaetigt, Besitzer Einsatzleitung) pour 3 Mitarbeiter de VT2609-B08 Heidelberg"
+            "wert": "fait « Schicht nicht bestätigt » (règle schicht_unbestaetigt, Besitzer Einsatzleitung) pour 3 Mitarbeiter de VT2609-B08 Ludwigshafen"
           },
           {
             "was": "cloche",
@@ -416,7 +416,7 @@
           },
           {
             "was": "geplant",
-            "wert": "Léa Martin (150 SA), Sarah Collins (175 SA W), Tobias Reim (150 SA) sur VT2609-B08 Heidelberg, 06:00-16:00"
+            "wert": "Léa Martin (150 SA), Sarah Collins (175 SA W), Tobias Reim (150 SA) sur VT2609-B08 Ludwigshafen, 06:00-16:00"
           },
           {
             "was": "Nadia Schäfer",
@@ -445,7 +445,7 @@
           "profil": "einsatzleiter",
           "schirm": "plan",
           "anker": "wochenplan.karte",
-          "zustand": "les mêmes trois noms au Kasten VT2609-B08 Heidelberg le Mo 14.12"
+          "zustand": "les mêmes trois noms au Kasten VT2609-B08 Ludwigshafen le Mo 14.12"
         }
       ],
       "deckt": [
@@ -488,7 +488,7 @@
         "werte": [
           {
             "was": "MORGEN · NÄCHSTE SCHICHT",
-            "wert": "VT2609-B08 Heidelberg, 06:00-16:00 · 175 SA W"
+            "wert": "VT2609-B08 Ludwigshafen, 06:00-16:00 · 175 SA W"
           },
           {
             "was": "cartes",
@@ -509,7 +509,7 @@
           "profil": "mitarbeiter",
           "schirm": "ma:plan",
           "anker": "ma-plan-naechste",
-          "wert": "VT2609-B08 Heidelberg",
+          "wert": "VT2609-B08 Ludwigshafen",
           "konto": "p-vt2609-m11"
         },
         {
@@ -524,7 +524,7 @@
         "ma-tab:plan",
         "komponente:src/modules/bestaetigung/components/GanzeWocheLeiste.jsx"
       ],
-      "text": "Sarah Collins lit sa semaine du 14.12 au 18.12 sur VT2609-B08 Heidelberg la veille du démarrage"
+      "text": "Sarah Collins lit sa semaine du 14.12 au 18.12 sur VT2609-B08 Ludwigshafen la veille du démarrage"
     },
     {
       "tag": "2026-12-13",
@@ -561,11 +561,11 @@
         "name": "Sarah Collins",
         "knopf": "✓✓ Ganze Woche bestätigen",
         "faellige": [
-          "Mo 14.12 06:00-16:00 · VT2609-B08 Heidelberg",
-          "Di 15.12 06:00-16:00 · VT2609-B08 Heidelberg",
-          "Mi 16.12 06:00-16:00 · VT2609-B08 Heidelberg",
-          "Do 17.12 06:00-16:00 · VT2609-B08 Heidelberg",
-          "Fr 18.12 06:00-16:00 · VT2609-B08 Heidelberg"
+          "Mo 14.12 06:00-16:00 · VT2609-B08 Ludwigshafen",
+          "Di 15.12 06:00-16:00 · VT2609-B08 Ludwigshafen",
+          "Mi 16.12 06:00-16:00 · VT2609-B08 Ludwigshafen",
+          "Do 17.12 06:00-16:00 · VT2609-B08 Ludwigshafen",
+          "Fr 18.12 06:00-16:00 · VT2609-B08 Ludwigshafen"
         ],
         "anzahl": 5
       },
@@ -617,7 +617,7 @@
           "profil": "einsatzleiter",
           "schirm": "plan",
           "anker": "wochenplan.zeile",
-          "zustand": "les cinq cellules de Sarah Collins sur VT2609-B08 Heidelberg bestätigt"
+          "zustand": "les cinq cellules de Sarah Collins sur VT2609-B08 Ludwigshafen bestätigt"
         },
         {
           "profil": "einsatzleiter",
@@ -670,7 +670,7 @@
         "bestaetigung › fahrgemeinschaft",
         "bestaetigung › kraftstoff"
       ],
-      "text": "Sarah Collins confirme sa semaine du 14.12 au 18.12 sur VT2609-B08 Heidelberg d'un seul geste ; l'Einsatzleitung, la Checkliste, la Verwaltung et le covoiturage le lisent",
+      "text": "Sarah Collins confirme sa semaine du 14.12 au 18.12 sur VT2609-B08 Ludwigshafen d'un seul geste ; l'Einsatzleitung, la Checkliste, la Verwaltung et le covoiturage le lisent",
       "rezept": {
         "familie": "woche-bestaetigen",
         "schirm": "ma:plan",
@@ -716,7 +716,7 @@
         "werte": [
           {
             "was": "MORGEN · NÄCHSTE SCHICHT",
-            "wert": "VT2609-B08 Heidelberg, 06:00-16:00 · 150 SA"
+            "wert": "VT2609-B08 Ludwigshafen, 06:00-16:00 · 150 SA"
           },
           {
             "was": "cartes",
@@ -737,7 +737,7 @@
           "profil": "mitarbeiter",
           "schirm": "ma:plan",
           "anker": "ma-plan-naechste",
-          "wert": "VT2609-B08 Heidelberg",
+          "wert": "VT2609-B08 Ludwigshafen",
           "konto": "p-vt2609-m08"
         },
         {
@@ -752,7 +752,7 @@
         "ma-tab:plan",
         "komponente:src/modules/bestaetigung/components/GanzeWocheLeiste.jsx"
       ],
-      "text": "Léa Martin lit sa semaine du 14.12 au 18.12 sur VT2609-B08 Heidelberg la veille du démarrage"
+      "text": "Léa Martin lit sa semaine du 14.12 au 18.12 sur VT2609-B08 Ludwigshafen la veille du démarrage"
     },
     {
       "tag": "2026-12-13",
@@ -782,7 +782,7 @@
       "tor": "bestaetigungRepository.antwort",
       "torOrt": "src/modules/bestaetigung/repository.js:303",
       "eingabe": {
-        "schicht": "Mo 14.12 06:00-16:00 · VT2609-B08 Heidelberg · 150 SA",
+        "schicht": "Mo 14.12 06:00-16:00 · VT2609-B08 Ludwigshafen · 150 SA",
         "antwort": "bestaetigt",
         "knopf": "✓"
       },
@@ -902,10 +902,10 @@
         "name": "Léa Martin",
         "knopf": "✓✓ Ganze Woche bestätigen",
         "faellige": [
-          "Di 15.12 06:00-16:00 · VT2609-B08 Heidelberg",
-          "Mi 16.12 06:00-16:00 · VT2609-B08 Heidelberg",
-          "Do 17.12 06:00-16:00 · VT2609-B08 Heidelberg",
-          "Fr 18.12 06:00-16:00 · VT2609-B08 Heidelberg"
+          "Di 15.12 06:00-16:00 · VT2609-B08 Ludwigshafen",
+          "Mi 16.12 06:00-16:00 · VT2609-B08 Ludwigshafen",
+          "Do 17.12 06:00-16:00 · VT2609-B08 Ludwigshafen",
+          "Fr 18.12 06:00-16:00 · VT2609-B08 Ludwigshafen"
         ],
         "anzahl": 4
       },
@@ -953,7 +953,7 @@
           "profil": "einsatzleiter",
           "schirm": "plan",
           "anker": "wochenplan.zeile",
-          "zustand": "les cinq cellules de Léa Martin sur VT2609-B08 Heidelberg bestätigt"
+          "zustand": "les cinq cellules de Léa Martin sur VT2609-B08 Ludwigshafen bestätigt"
         },
         {
           "profil": "einsatzleiter",
@@ -999,7 +999,7 @@
         "bestaetigung › fahrgemeinschaft",
         "bestaetigung › kraftstoff"
       ],
-      "text": "Léa Martin confirme sa semaine du 14.12 au 18.12 sur VT2609-B08 Heidelberg d'un seul geste ; l'Einsatzleitung, la Checkliste, la Verwaltung et le covoiturage le lisent",
+      "text": "Léa Martin confirme sa semaine du 14.12 au 18.12 sur VT2609-B08 Ludwigshafen d'un seul geste ; l'Einsatzleitung, la Checkliste, la Verwaltung et le covoiturage le lisent",
       "rezept": {
         "familie": "woche-bestaetigen",
         "schirm": "ma:plan",
@@ -1045,7 +1045,7 @@
         "werte": [
           {
             "was": "MORGEN · NÄCHSTE SCHICHT",
-            "wert": "VT2609-B08 Heidelberg, 06:00-16:00 · 150 SA"
+            "wert": "VT2609-B08 Ludwigshafen, 06:00-16:00 · 150 SA"
           },
           {
             "was": "cartes",
@@ -1066,7 +1066,7 @@
           "profil": "mitarbeiter",
           "schirm": "ma:plan",
           "anker": "ma-plan-naechste",
-          "wert": "VT2609-B08 Heidelberg",
+          "wert": "VT2609-B08 Ludwigshafen",
           "konto": "p-vt2609-m10"
         },
         {
@@ -1081,7 +1081,7 @@
         "ma-tab:plan",
         "komponente:src/modules/bestaetigung/components/GanzeWocheLeiste.jsx"
       ],
-      "text": "Tobias Reim lit sa semaine du 14.12 au 18.12 sur VT2609-B08 Heidelberg la veille du démarrage"
+      "text": "Tobias Reim lit sa semaine du 14.12 au 18.12 sur VT2609-B08 Ludwigshafen la veille du démarrage"
     },
     {
       "tag": "2026-12-13",
@@ -1108,7 +1108,7 @@
       "torOrt": "src/modules/kraftstoff/repository.js:2325",
       "eingabe": {
         "onglet": "Anträge › ⛽ Kraftstoff › Neue Anfrage",
-        "schicht": "Mo 14.12 06:00-16:00 · VT2609-B08 Heidelberg",
+        "schicht": "Mo 14.12 06:00-16:00 · VT2609-B08 Ludwigshafen",
         "start": "Mannheim, eigenes Auto"
       },
       "erwartet": {
@@ -1192,7 +1192,7 @@
       "eingabe": {
         "onglet": "Chat › Schichten › An eine Abteilung schreiben",
         "abteilung": "Einsatzleitung",
-        "text": "Hallo, ab Montag Heidelberg: ich fahre mit meinem eigenen Auto ab Mannheim. Bekomme ich dafür Kraftstoff? Die Anfrage geht noch nicht."
+        "text": "Hallo, ab Montag Ludwigshafen: ich fahre mit meinem eigenen Auto ab Mannheim. Bekomme ich dafür Kraftstoff? Die Anfrage geht noch nicht."
       },
       "erwartet": {
         "ergebnis": "ok",
@@ -1286,7 +1286,7 @@
       "eingabe": {
         "ansicht": "Mitteilungen › Posteingang",
         "faden": "Tobias Reim · Einsatzleitung",
-        "text": "Ja, du fährst selbst ab Mannheim zur Baustelle VT2609-B08 Heidelberg, Beginn 06:00. Bestätige bitte zuerst deine Woche, dann stellst du am Montag die Kraftstoff-Anfrage aus deiner Schicht."
+        "text": "Ja, du fährst selbst ab Mannheim zur Baustelle VT2609-B08 Ludwigshafen, Beginn 06:00. Bestätige bitte zuerst deine Woche, dann stellst du am Montag die Kraftstoff-Anfrage aus deiner Schicht."
       },
       "erwartet": {
         "ergebnis": "ok",
@@ -1384,7 +1384,7 @@
       "tor": null,
       "eingabe": {
         "woche": "14.12-20.12.26",
-        "kasten": "VT2609-B08 Heidelberg",
+        "kasten": "VT2609-B08 Ludwigshafen",
         "checkliste": "A9001008"
       },
       "erwartet": {
@@ -1771,11 +1771,11 @@
         "name": "Tobias Reim",
         "knopf": "✓✓ Ganze Woche bestätigen",
         "faellige": [
-          "Mo 14.12 06:00-16:00 · VT2609-B08 Heidelberg",
-          "Di 15.12 06:00-16:00 · VT2609-B08 Heidelberg",
-          "Mi 16.12 06:00-16:00 · VT2609-B08 Heidelberg",
-          "Do 17.12 06:00-16:00 · VT2609-B08 Heidelberg",
-          "Fr 18.12 06:00-16:00 · VT2609-B08 Heidelberg"
+          "Mo 14.12 06:00-16:00 · VT2609-B08 Ludwigshafen",
+          "Di 15.12 06:00-16:00 · VT2609-B08 Ludwigshafen",
+          "Mi 16.12 06:00-16:00 · VT2609-B08 Ludwigshafen",
+          "Do 17.12 06:00-16:00 · VT2609-B08 Ludwigshafen",
+          "Fr 18.12 06:00-16:00 · VT2609-B08 Ludwigshafen"
         ],
         "anzahl": 5
       },
@@ -1823,7 +1823,7 @@
           "profil": "einsatzleiter",
           "schirm": "plan",
           "anker": "wochenplan.zeile",
-          "zustand": "les cinq cellules de Tobias Reim sur VT2609-B08 Heidelberg bestätigt"
+          "zustand": "les cinq cellules de Tobias Reim sur VT2609-B08 Ludwigshafen bestätigt"
         },
         {
           "profil": "einsatzleiter",
@@ -1876,7 +1876,7 @@
         "bestaetigung › fahrgemeinschaft",
         "bestaetigung › kraftstoff"
       ],
-      "text": "Tobias Reim confirme sa semaine du 14.12 au 18.12 sur VT2609-B08 Heidelberg d'un seul geste ; l'Einsatzleitung, la Checkliste, la Verwaltung et le covoiturage le lisent",
+      "text": "Tobias Reim confirme sa semaine du 14.12 au 18.12 sur VT2609-B08 Ludwigshafen d'un seul geste ; l'Einsatzleitung, la Checkliste, la Verwaltung et le covoiturage le lisent",
       "rezept": {
         "familie": "woche-bestaetigen",
         "schirm": "ma:plan",
@@ -1991,7 +1991,7 @@
       "tor": "dokumentAblage.nachfuehren",
       "torOrt": "src/lib/dokument/ablage.js:516",
       "eingabe": {
-        "weg": "Akte du Kasten VT2609-B08 Heidelberg › Kontrolle vorbereiten",
+        "weg": "Akte du Kasten VT2609-B08 Ludwigshafen › Kontrolle vorbereiten",
         "umfang": "Besuch über mehrere Schichten",
         "tage": [
           "Mo 14.12",
@@ -2140,7 +2140,7 @@
       "tor": "dokumentAblage.nachfuehren",
       "torOrt": "src/lib/dokument/ablage.js:516",
       "eingabe": {
-        "weg": "Akte du Kasten VT2609-B08 Heidelberg › Kontrolle vorbereiten",
+        "weg": "Akte du Kasten VT2609-B08 Ludwigshafen › Kontrolle vorbereiten",
         "umfang": "Besuch über mehrere Schichten",
         "tage": [
           "Mo 14.12",
@@ -2231,7 +2231,7 @@
       "tor": "dokumentAblage.nachfuehren",
       "torOrt": "src/lib/dokument/ablage.js:516",
       "eingabe": {
-        "weg": "Wochenplan 14.12-20.12.26 › Kasten VT2609-B08 Heidelberg › Akte › Kontrolle vorbereiten",
+        "weg": "Wochenplan 14.12-20.12.26 › Kasten VT2609-B08 Ludwigshafen › Akte › Kontrolle vorbereiten",
         "essai": "le même brouillon envoyé à la porte sous la session du Qualitätsmanagement",
         "basis": {
           "art": "rest",

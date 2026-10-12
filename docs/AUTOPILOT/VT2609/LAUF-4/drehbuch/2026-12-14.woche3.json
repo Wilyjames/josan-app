@@ -19,7 +19,7 @@
     "ansicht": "fahrgemeinschaft",
     "reiter": "Fahrten",
     "datum": "2026-12-14",
-    "baustelle": "VT2609-B08 Heidelberg"
+    "baustelle": "VT2609-B08 Ludwigshafen"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -108,7 +108,7 @@
    "eingabe": {
     "ansicht": "unbest",
     "woche": "14.12-20.12.26",
-    "baustelle": "VT2609-B08 Heidelberg",
+    "baustelle": "VT2609-B08 Ludwigshafen",
     "tag": "2026-12-14"
    },
    "erwartet": {
@@ -212,7 +212,7 @@
      },
      {
       "was": "Reparatur",
-      "wert": "180,00 € sur VT2609-B08 Heidelberg"
+      "wert": "180,00 € sur VT2609-B08 Ludwigshafen"
      },
      {
       "was": "Nutzungssperre",
@@ -292,7 +292,7 @@
     "bedingungenOk": true,
     "schaedenUebernahme": true,
     "unterschrift": "signature de M11 au téléphone",
-    "baustelle": "VT2609-B08 Heidelberg"
+    "baustelle": "VT2609-B08 Ludwigshafen"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -401,8 +401,8 @@
    "tor": "sonstigeAntraegeRepository.checkinBuchen",
    "torOrt": "src/modules/antraege/repository.js:1616",
    "eingabe": {
-    "baustelle": "VT2609-B08 Heidelberg",
-    "schicht": "VT2609-B08 Heidelberg, 14.12.2026, 06:00-16:00",
+    "baustelle": "VT2609-B08 Ludwigshafen",
+    "schicht": "VT2609-B08 Ludwigshafen, 14.12.2026, 06:00-16:00",
     "startIso": "2026-12-14T06:00",
     "knopf": "📍 Ich bin vor Ort"
    },
@@ -468,7 +468,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Sarah Collins (M11) arrive à Heidelberg et pointe « Ich bin vor Ort » sur sa Schicht confirmée de B08 ; le pointage est horodaté par la porte, ponctuel",
+   "text": "Sarah Collins (M11) arrive à Ludwigshafen et pointe « Ich bin vor Ort » sur sa Schicht confirmée de B08 ; le pointage est horodaté par la porte, ponctuel",
    "rezept": {
     "familie": "checkin",
     "schirm": "ma:antr",
@@ -497,8 +497,8 @@
    "tor": "sonstigeAntraegeRepository.checkinBuchen",
    "torOrt": "src/modules/antraege/repository.js:1616",
    "eingabe": {
-    "baustelle": "VT2609-B08 Heidelberg",
-    "schicht": "VT2609-B08 Heidelberg, 14.12.2026, 06:00-16:00",
+    "baustelle": "VT2609-B08 Ludwigshafen",
+    "schicht": "VT2609-B08 Ludwigshafen, 14.12.2026, 06:00-16:00",
     "startIso": "2026-12-14T06:00",
     "knopf": "📍 Ich bin vor Ort"
    },
@@ -564,7 +564,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Léa Martin (M08) arrive à Heidelberg et pointe « Ich bin vor Ort » sur sa Schicht confirmée de B08 ; le pointage est horodaté par la porte, ponctuel",
+   "text": "Léa Martin (M08) arrive à Ludwigshafen et pointe « Ich bin vor Ort » sur sa Schicht confirmée de B08 ; le pointage est horodaté par la porte, ponctuel",
    "rezept": {
     "familie": "checkin",
     "schirm": "ma:antr",
@@ -593,8 +593,8 @@
    "tor": "sonstigeAntraegeRepository.checkinBuchen",
    "torOrt": "src/modules/antraege/repository.js:1616",
    "eingabe": {
-    "baustelle": "VT2609-B08 Heidelberg",
-    "schicht": "VT2609-B08 Heidelberg, 14.12.2026, 06:00-16:00",
+    "baustelle": "VT2609-B08 Ludwigshafen",
+    "schicht": "VT2609-B08 Ludwigshafen, 14.12.2026, 06:00-16:00",
     "startIso": "2026-12-14T06:00",
     "knopf": "📍 Ich bin vor Ort"
    },
@@ -660,7 +660,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Tobias Reim (M10) arrive à Heidelberg et pointe « Ich bin vor Ort » sur sa Schicht confirmée de B08 ; le pointage est horodaté par la porte, ponctuel",
+   "text": "Tobias Reim (M10) arrive à Ludwigshafen et pointe « Ich bin vor Ort » sur sa Schicht confirmée de B08 ; le pointage est horodaté par la porte, ponctuel",
    "rezept": {
     "familie": "checkin",
     "schirm": "ma:antr",
@@ -696,7 +696,7 @@
     "werte": [
      {
       "was": "chantiers qui tournent",
-      "wert": "1 (VT2609-B08 Heidelberg)"
+      "wert": "1 (VT2609-B08 Ludwigshafen)"
      },
      {
       "was": "horizons du jour",
@@ -764,7 +764,7 @@
    "eingabe": {
     "sakra": "Léa Martin (M08)",
     "tag": "2026-12-14",
-    "baustelle": "VT2609-B08 Heidelberg",
+    "baustelle": "VT2609-B08 Ludwigshafen",
     "team": [
      {
       "name": "Sarah Collins",
@@ -862,10 +862,10 @@
    "torOrt": "src/modules/kraftstoff/repository.js:2325",
    "eingabe": {
     "maName": "Tobias Reim (M10)",
-    "schicht": "VT2609-B08 Heidelberg, 14.12.2026, 06:00-16:00 (bestätigt)",
+    "schicht": "VT2609-B08 Ludwigshafen, 14.12.2026, 06:00-16:00 (bestätigt)",
     "motiv": "Schicht aus dem Plan",
     "start": "Mannheim 68161",
-    "ziel": "Willy-Brandt-Platz 5, 69115 Heidelberg",
+    "ziel": "Berliner Platz 1, 67059 Ludwigshafen am Rhein",
     "fahrzeug": "privat",
     "betragVorschlag": 150
    },
@@ -936,7 +936,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "T3 continue : Tobias Reim (M10) demande son carburant depuis sa Schicht confirmée de B08 du 14.12 (Mannheim vers Heidelberg, voiture privée) ; le Leitstand reçoit la demande",
+   "text": "T3 continue : Tobias Reim (M10) demande son carburant depuis sa Schicht confirmée de B08 du 14.12 (Mannheim vers Ludwigshafen, voiture privée) ; le Leitstand reçoit la demande",
    "kette": "T3",
    "glied": 12,
    "rezept": {
@@ -968,7 +968,7 @@
    "torOrt": "src/modules/zeitbefund/repository.js:317",
    "eingabe": {
     "tag": "2026-12-14",
-    "baustelle": "VT2609-B08 Heidelberg",
+    "baustelle": "VT2609-B08 Ludwigshafen",
     "personen": [
      "Léa Martin",
      "Sarah Collins",
@@ -1063,7 +1063,7 @@
    "eingabe": {
     "ansicht": "material",
     "reiter": "Woche",
-    "baustelle": "VT2609-B08 Heidelberg",
+    "baustelle": "VT2609-B08 Ludwigshafen",
     "tag": "2026-12-14"
    },
    "erwartet": {
@@ -1139,7 +1139,7 @@
    "torOrt": "src/modules/material/repository.js:2266",
    "eingabe": {
     "typ": "ausgabe",
-    "baustelle": "VT2609-B08 Heidelberg",
+    "baustelle": "VT2609-B08 Ludwigshafen",
     "empfaenger": "Sarah Collins (M11)",
     "uebergabeArt": "direkt (QR)",
     "positionen": [
@@ -1271,7 +1271,7 @@
    "eingabe": {
     "ansicht": "material",
     "reiter": "Lage & Analyse",
-    "baustelle": "VT2609-B08 Heidelberg"
+    "baustelle": "VT2609-B08 Ludwigshafen"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -1353,9 +1353,9 @@
    "tor": "kraftstoffRepository.annehmen",
    "torOrt": "src/modules/kraftstoff/repository.js:2480",
    "eingabe": {
-    "anfrage": "M10, VT2609-B08 Heidelberg, 14.12",
+    "anfrage": "M10, VT2609-B08 Ludwigshafen, 14.12",
     "betragFreigegeben": 150,
-    "notiz": "Schicht B08 14.12 bestätigt, Mannheim nach Heidelberg, Tankgeld freigegeben"
+    "notiz": "Schicht B08 14.12 bestätigt, Mannheim nach Ludwigshafen, Tankgeld freigegeben"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -2100,7 +2100,7 @@
     "werte": [
      {
       "was": "Baustellen KW51",
-      "wert": "1 (VT2609-B08 Heidelberg)"
+      "wert": "1 (VT2609-B08 Ludwigshafen)"
      },
      {
       "was": "planifiés le 15.12 à 08:05",
@@ -2179,9 +2179,9 @@
    "modul": "ln",
    "tor": null,
    "eingabe": {
-    "baustelle": "VT2609-B08 Heidelberg",
-    "kunde": "VT2609 FSG GmbH Südwest",
-    "vorlage": "FSG 1.0",
+    "baustelle": "VT2609-B08 Ludwigshafen",
+    "kunde": "DB InfraGO · RB Südwest",
+    "vorlage": "InfraGO 2.1",
     "periode": "iso_woche KW51 (14.12-20.12.26)"
    },
    "erwartet": {
@@ -2189,7 +2189,7 @@
     "werte": [
      {
       "was": "Vorlage",
-      "wert": "FSG 1.0, aucune alerte lnw.vorlage-fehlt"
+      "wert": "InfraGO 2.1, aucune alerte lnw.vorlage-fehlt"
      },
      {
       "was": "planzeiten",
@@ -2206,7 +2206,7 @@
      "profil": "lnb",
      "schirm": "ln › lnw-vorbereitung",
      "anker": "lnwv.vorlage",
-     "zustand": "FSG 1.0"
+     "zustand": "InfraGO 2.1"
     },
     {
      "profil": "lnb",
@@ -2247,7 +2247,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Le LN-Management ouvre la LNW-Vorbereitung de B08 : la Vorlage FSG 1.0 du Kunde est trouvée, le LN se fera par ISO-Woche, les heures du plan de la KW51 sont là et leur source datée"
+   "text": "Le LN-Management ouvre la LNW-Vorbereitung de B08 : la Vorlage InfraGO 2.1 du Kunde est trouvée, le LN se fera par ISO-Woche, les heures du plan de la KW51 sont là et leur source datée"
   },
   {
    "id": "2026-12-14|teamleiter|ueberwachung|M16-aufgaben#woche3",
@@ -2662,7 +2662,7 @@
    "torOrt": "src/modules/chat/repository.js:592",
    "eingabe": {
     "faden": "Einsatzleitung · Emre Kaya",
-    "text": "Guten Morgen Emre, diese Woche läuft nur B08 Heidelberg mit vollem Team. Wir melden uns, sobald ein neuer Auftrag eingeplant ist."
+    "text": "Guten Morgen Emre, diese Woche läuft nur B08 Ludwigshafen mit vollem Team. Wir melden uns, sobald ein neuer Auftrag eingeplant ist."
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -2747,7 +2747,7 @@
    "torOrt": "src/data/repositories/planung.js:787",
    "eingabe": {
     "woche": "14.12-20.12.26",
-    "baustelle": "VT2609-B08 Heidelberg",
+    "baustelle": "VT2609-B08 Ludwigshafen",
     "person": "Nadia Schäfer (M16)",
     "funktion": "200 ARB",
     "tage": [
@@ -3019,7 +3019,7 @@
      },
      {
       "was": "budget",
-      "wert": "24 000 €"
+      "wert": "14 500 €"
      }
     ]
    },
@@ -4008,7 +4008,7 @@
    "torOrt": "src/modules/fahrgemeinschaft/repository.js:645",
    "eingabe": {
     "datum": "2026-12-15",
-    "baustelle": "VT2609-B08 Heidelberg",
+    "baustelle": "VT2609-B08 Ludwigshafen",
     "geste": "Analyse aktualisieren"
    },
    "erwartet": {
@@ -4028,7 +4028,7 @@
      },
      {
       "was": "cloche",
-      "wert": "Fahrgemeinschaft möglich: VT2609-B08 Heidelberg, au Fahrgemeinschaft et à l'Einsatzleitung"
+      "wert": "Fahrgemeinschaft möglich: VT2609-B08 Ludwigshafen, au Fahrgemeinschaft et à l'Einsatzleitung"
      }
     ]
    },
@@ -4114,13 +4114,13 @@
    "tor": "kanalRepository.senden",
    "torOrt": "src/modules/ln/kanalRepository.js:34",
    "eingabe": {
-    "text": "B08 Heidelberg (FSG Südwest): Leistungsnachweis je ISO-Woche nach Vorlage FSG 1.0. Bitte den LN KW51 am 18.12. nach Schichtende unterschreiben lassen.",
+    "text": "B08 Ludwigshafen (InfraGO Südwest): Leistungsnachweis je ISO-Woche nach Vorlage InfraGO 2.1. Bitte den LN KW51 am 18.12. nach Schichtende unterschreiben lassen.",
     "an": [
      "Léa Martin",
      "Sarah Collins",
      "Tobias Reim"
     ],
-    "baustelleRef": "VT2609-B08 Heidelberg"
+    "baustelleRef": "VT2609-B08 Ludwigshafen"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -4193,7 +4193,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Le LN-Management écrit aux Sakras de B08 dans le Sakra-Kanal : LN par ISO-Woche selon la Vorlage FSG 1.0, à faire signer le 18.12 après la Schicht",
+   "text": "Le LN-Management écrit aux Sakras de B08 dans le Sakra-Kanal : LN par ISO-Woche selon la Vorlage InfraGO 2.1, à faire signer le 18.12 après la Schicht",
    "rezept": {
     "familie": "sakra-kanal",
     "schirm": "ln",
@@ -5445,7 +5445,7 @@
    "tor": "App.mutiereAnwesen",
    "torOrt": "src/legacy/App.jsx:2113",
    "eingabe": {
-    "schicht": "VT2609-B08 Heidelberg, 14.12.2026, 06:00-16:00",
+    "schicht": "VT2609-B08 Ludwigshafen, 14.12.2026, 06:00-16:00",
     "knopf": "🏁 Feierabend"
    },
    "erwartet": {
@@ -5521,7 +5521,7 @@
    "tor": "App.mutiereAnwesen",
    "torOrt": "src/legacy/App.jsx:2113",
    "eingabe": {
-    "schicht": "VT2609-B08 Heidelberg, 14.12.2026, 06:00-16:00",
+    "schicht": "VT2609-B08 Ludwigshafen, 14.12.2026, 06:00-16:00",
     "knopf": "🏁 Feierabend"
    },
    "erwartet": {
@@ -5597,7 +5597,7 @@
    "tor": "App.mutiereAnwesen",
    "torOrt": "src/legacy/App.jsx:2113",
    "eingabe": {
-    "schicht": "VT2609-B08 Heidelberg, 14.12.2026, 06:00-16:00",
+    "schicht": "VT2609-B08 Ludwigshafen, 14.12.2026, 06:00-16:00",
     "knopf": "🏁 Feierabend"
    },
    "erwartet": {
@@ -5895,7 +5895,7 @@
     "ansicht": "fahrgemeinschaft",
     "reiter": "Fahrten",
     "datum": "2026-12-14",
-    "baustelle": "VT2609-B08 Heidelberg"
+    "baustelle": "VT2609-B08 Ludwigshafen"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -6070,7 +6070,7 @@
    "modul": "statistik",
    "tor": null,
    "eingabe": {
-    "baustelle": "VT2609-B08 Heidelberg",
+    "baustelle": "VT2609-B08 Ludwigshafen",
     "schirme": [
      "wirtschaft",
      "rentab",
@@ -6086,7 +6086,7 @@
     "werte": [
      {
       "was": "budget",
-      "wert": "24 000 €"
+      "wert": "14 500 €"
      },
      {
       "was": "Erlös",
@@ -6110,7 +6110,7 @@
      },
      {
       "was": "nom",
-      "wert": "VT2609-B08 Heidelberg partout"
+      "wert": "VT2609-B08 Ludwigshafen partout"
      }
     ]
    },
@@ -6119,7 +6119,7 @@
      "profil": "statistiker",
      "schirm": "defizit › wirtschaft",
      "anker": "wirtschaft.budget",
-     "wert": "24 000 €"
+     "wert": "14 500 €"
     },
     {
      "profil": "statistiker",
@@ -6177,7 +6177,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Le nouveau chantier existe partout où un chantier existe : Statistik, Rentabilität et Wirtschaft avec son budget de 24 000 €, Datencenter, Kraftstoff, Fahrgemeinschaft, Unterkunft et Assistant le nomment « VT2609-B08 Heidelberg »",
+   "text": "Le nouveau chantier existe partout où un chantier existe : Statistik, Rentabilität et Wirtschaft avec son budget de 14 500 €, Datencenter, Kraftstoff, Fahrgemeinschaft, Unterkunft et Assistant le nomment « VT2609-B08 Ludwigshafen »",
    "kette": "T16",
    "glied": 13,
    "maillon": "ueberall"
@@ -6441,7 +6441,7 @@
    "tor": null,
    "eingabe": {
     "schirm": "ln-postfach",
-    "baustelle": "VT2609-B08 Heidelberg"
+    "baustelle": "VT2609-B08 Ludwigshafen"
    },
    "erwartet": {
     "ergebnis": "ok",
@@ -6557,7 +6557,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Le Fuhrpark lit les Fahrten de KA-VT 2603 du jour : un aller-retour Karlsruhe et Heidelberg pour B08, M11 au volant, M08 à bord, après la Übernahme de 05:45"
+   "text": "Le Fuhrpark lit les Fahrten de KA-VT 2603 du jour : un aller-retour Karlsruhe et Ludwigshafen pour B08, M11 au volant, M08 à bord, après la Übernahme de 05:45"
   },
   {
    "id": "2026-12-14|mitarbeiter|au-erinnerung-lesen|M06#woche3",

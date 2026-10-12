@@ -633,7 +633,7 @@
       "torOrt": "src/modules/statistik/repository.js:794",
       "eingabe": {
         "position": "Reparatur Bremsen · KA-VT 2603 · 180,00 € · 14.12.2026",
-        "baustelle": "VT2609-B08 Heidelberg",
+        "baustelle": "VT2609-B08 Ludwigshafen",
         "art": "manuell"
       },
       "erwartet": {
@@ -641,7 +641,7 @@
         "werte": [
           {
             "was": "Kosten-Zuordnung",
-            "wert": "Reparatur Bremsen 180,00 € → VT2609-B08 Heidelberg"
+            "wert": "Reparatur Bremsen 180,00 € → VT2609-B08 Ludwigshafen"
           }
         ]
       },

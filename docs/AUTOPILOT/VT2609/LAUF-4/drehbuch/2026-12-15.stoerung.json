@@ -22,7 +22,7 @@
         "von": "2026-12-15",
         "bis": "2026-12-15",
         "au": "keine",
-        "schicht": "VT2609-B08 Heidelberg 15.12 06:00-16:00 (150 SA)",
+        "schicht": "VT2609-B08 Ludwigshafen 15.12 06:00-16:00 (150 SA)",
         "geste": "Anträge › 🤒 Krankmeldung"
       },
       "erwartet": {
@@ -181,7 +181,7 @@
         "von": "2026-12-15",
         "bis": "2026-12-15",
         "au": "keine",
-        "schicht": "VT2609-B08 Heidelberg 15.12 06:00-16:00 (150 SA)",
+        "schicht": "VT2609-B08 Ludwigshafen 15.12 06:00-16:00 (150 SA)",
         "status": "genehmigt"
       },
       "erwartet": {
@@ -274,7 +274,7 @@
         "von": "2026-12-15",
         "bis": "2026-12-15",
         "au": "keine",
-        "schicht": "VT2609-B08 Heidelberg 15.12 06:00-16:00 (150 SA)",
+        "schicht": "VT2609-B08 Ludwigshafen 15.12 06:00-16:00 (150 SA)",
         "entscheidung": "freigeben : M10 sort de sa Schicht B08 du 15.12"
       },
       "erwartet": {

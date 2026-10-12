@@ -30,7 +30,7 @@
           },
           {
             "was": "Baustelle à préparer",
-            "wert": "VT2609-B08 Heidelberg, Beginn 14.12.2026"
+            "wert": "VT2609-B08 Ludwigshafen, Beginn 14.12.2026"
           }
         ]
       },
@@ -619,12 +619,12 @@
       ],
       "eingabe": {
         "woche": "14.12-20.12.26",
-        "kasten": "VT2609-B08 Heidelberg",
-        "adresse": "Willy-Brandt-Platz 5, 69115 Heidelberg",
+        "kasten": "VT2609-B08 Ludwigshafen",
+        "adresse": "Berliner Platz 1, 67059 Ludwigshafen am Rhein",
         "aNummer": "A9001008",
         "projektNr": "VT2609-B08",
-        "kunde": "VT2609 FSG GmbH Südwest",
-        "vorlage": "FSG 1.0 (iso_woche)",
+        "kunde": "DB InfraGO · RB Südwest",
+        "vorlage": "InfraGO 2.1 (iso_woche)",
         "wocheAnlegen": "si la semaine KW51 manque, « Woche anlegen » la pose d'abord (persistAll › planungRepository.writeWeek)"
       },
       "erwartet": {
@@ -632,7 +632,7 @@
         "werte": [
           {
             "was": "Kasten",
-            "wert": "VT2609-B08 Heidelberg · A9001008 · VT2609 FSG GmbH Südwest"
+            "wert": "VT2609-B08 Ludwigshafen · A9001008 · DB InfraGO · RB Südwest"
           }
         ]
       },
@@ -641,7 +641,7 @@
           "profil": "einsatzleiter",
           "schirm": "plan",
           "anker": "wochenplan.karte",
-          "wert": "VT2609-B08 Heidelberg"
+          "wert": "VT2609-B08 Ludwigshafen"
         },
         {
           "profil": "projektmanager",
@@ -653,13 +653,13 @@
           "profil": "lnb",
           "schirm": "ln › lnw-vorbereitung",
           "anker": "lnw.baustelle-waehlen",
-          "wert": "VT2609-B08 Heidelberg"
+          "wert": "VT2609-B08 Ludwigshafen"
         },
         {
           "profil": "statistiker",
           "schirm": "plan",
           "anker": "wochenplan.karte",
-          "wert": "VT2609-B08 Heidelberg"
+          "wert": "VT2609-B08 Ludwigshafen"
         }
       ],
       "deckt": [
@@ -688,7 +688,7 @@
       "ecran": {
         "spielbar": true
       },
-      "text": "L'Einsatzleitung ouvre le Baustellenkasten de B08 dans la semaine 14.12-20.12.26 avec le nom, l'adresse, l'A-Nummer A9001008 et le Kunde VT2609 FSG GmbH Südwest ; l'écriture passe par la porte fusionnante du Wochenplan",
+      "text": "L'Einsatzleitung ouvre le Baustellenkasten de B08 dans la semaine 14.12-20.12.26 avec le nom, l'adresse, l'A-Nummer A9001008 et le Kunde DB InfraGO · RB Südwest ; l'écriture passe par la porte fusionnante du Wochenplan",
       "rezept": {
         "familie": "baustelle-anlegen",
         "schirm": "plan",
@@ -724,13 +724,13 @@
         "NOTIFICATION"
       ],
       "eingabe": {
-        "projekt": "VT2609-B08 Heidelberg",
+        "projekt": "VT2609-B08 Ludwigshafen",
         "geste": "Baustellen übernehmen",
         "anrs": [
           "A9001008"
         ],
         "baustellen": [
-          "VT2609-B08 Heidelberg"
+          "VT2609-B08 Ludwigshafen"
         ]
       },
       "erwartet": {
@@ -738,7 +738,7 @@
         "werte": [
           {
             "was": "projekt.baustellen",
-            "wert": "VT2609-B08 Heidelberg"
+            "wert": "VT2609-B08 Ludwigshafen"
           },
           {
             "was": "Verlauf",
@@ -751,19 +751,19 @@
           "profil": "projektmanager",
           "schirm": "projekte",
           "anker": "projekte.baustellen",
-          "wert": "VT2609-B08 Heidelberg"
+          "wert": "VT2609-B08 Ludwigshafen"
         },
         {
           "profil": "statistiker",
           "schirm": "projekte",
           "anker": "projekte.soll",
-          "wert": "Budget 24 000 €"
+          "wert": "Budget 14 500 €"
         },
         {
           "profil": "gf",
           "schirm": "projekte",
           "anker": "projekte.projekt",
-          "wert": "VT2609-B08 Heidelberg"
+          "wert": "VT2609-B08 Ludwigshafen"
         }
       ],
       "deckt": [
@@ -1198,7 +1198,7 @@
         "ansicht": "Wochenplan › Planungsassistent",
         "geste": "Woche vorschlagen",
         "woche": "14.12-20.12.26",
-        "kasten": "VT2609-B08 Heidelberg"
+        "kasten": "VT2609-B08 Ludwigshafen"
       },
       "erwartet": {
         "ergebnis": "ok",
@@ -1343,7 +1343,7 @@
       "eingabe": {
         "geste": "Alle übernehmen",
         "woche": "14.12-20.12.26",
-        "kasten": "VT2609-B08 Heidelberg",
+        "kasten": "VT2609-B08 Ludwigshafen",
         "zeilen": [
           {
             "name": "M08 Léa Martin",
@@ -2441,7 +2441,7 @@
       ],
       "eingabe": {
         "mitarbeiterName": "Nadia Schäfer",
-        "baustelle": "VT2609-B08 Heidelberg",
+        "baustelle": "VT2609-B08 Ludwigshafen",
         "von": "2026-12-14",
         "bis": "2026-12-18",
         "grund": "Eintritt 14.12, noch nicht im Plan; Startpunkt Pirmasenser Str. 12, 67655 Kaiserslautern"
@@ -2616,7 +2616,7 @@
         "NOTIFICATION"
       ],
       "eingabe": {
-        "fall": "Nadia Schäfer · VT2609-B08 Heidelberg · 14.12 bis 18.12",
+        "fall": "Nadia Schäfer · VT2609-B08 Ludwigshafen · 14.12 bis 18.12",
         "wahl": "unterkunft",
         "eigeneUnterkunft": "VT2609-U01 Mannheim",
         "angebotName": "VT2609-U01 Mannheim",
@@ -2637,7 +2637,7 @@
           },
           {
             "was": "cloche",
-            "wert": "Unterkunft-Entscheidung: VT2609-B08 Heidelberg (Unterkunft, Verwaltung, Einsatzleitung)"
+            "wert": "Unterkunft-Entscheidung: VT2609-B08 Ludwigshafen (Unterkunft, Verwaltung, Einsatzleitung)"
           }
         ]
       },
@@ -2658,7 +2658,7 @@
           "profil": "verwaltung",
           "schirm": "unterkunft",
           "anker": "schale-glocke-panel",
-          "wert": "Unterkunft-Entscheidung: VT2609-B08 Heidelberg"
+          "wert": "Unterkunft-Entscheidung: VT2609-B08 Ludwigshafen"
         }
       ],
       "deckt": [
@@ -2688,7 +2688,7 @@
         "spielbar": false,
         "motif": "meme raison : UnterkunftWaechter.jsx sans ancre, et l inventaire n y donne que des regles (ue-r2)"
       },
-      "text": "L'Unterkunft-Entscheidung retient pour Nadia Schäfer (Kaiserslautern vers Heidelberg) un lit sur place à VT2609-U01 Mannheim, maison de la maison : formule, source, économie face à la route et urgence se lisent, et la décision prépare la Zuordnung"
+      "text": "L'Unterkunft-Entscheidung retient pour Nadia Schäfer (Kaiserslautern vers Ludwigshafen) un lit sur place à VT2609-U01 Mannheim, maison de la maison : formule, source, économie face à la route et urgence se lisent, et la décision prépare la Zuordnung"
     },
     {
       "id": "2026-12-11|lnb|box-akzeptieren|B03-KW50#woche3",
@@ -2910,7 +2910,7 @@
       "eingabe": {
         "geste": "Zuordnung aus der Entscheidung",
         "unterkunft": "VT2609-U01 Mannheim",
-        "baustelle": "VT2609-B08 Heidelberg",
+        "baustelle": "VT2609-B08 Ludwigshafen",
         "von": "2026-12-14",
         "bis": "2026-12-18",
         "geplant": 1,
@@ -2926,7 +2926,7 @@
           },
           {
             "was": "cloche",
-            "wert": "Unterkunft zugeordnet: VT2609-B08 Heidelberg, 1 Mitarbeiter geplant, 2026-12-14 → 2026-12-18"
+            "wert": "Unterkunft zugeordnet: VT2609-B08 Ludwigshafen, 1 Mitarbeiter geplant, 2026-12-14 → 2026-12-18"
           }
         ]
       },
@@ -2935,7 +2935,7 @@
           "profil": "einsatzleiter",
           "schirm": "unterkunft",
           "anker": "schale-glocke-panel",
-          "wert": "Unterkunft zugeordnet: VT2609-B08 Heidelberg"
+          "wert": "Unterkunft zugeordnet: VT2609-B08 Ludwigshafen"
         },
         {
           "profil": "statistiker",
@@ -3392,7 +3392,7 @@
         "mitarbeiter": "M11 Sarah Collins",
         "von": "2026-12-14",
         "bis": "2026-12-18",
-        "grund": "B08 Heidelberg (VT2609 FSG GmbH Südwest)"
+        "grund": "B08 Ludwigshafen (DB InfraGO · RB Südwest)"
       },
       "erwartet": {
         "ergebnis": "ok",
@@ -3857,7 +3857,7 @@
         "AUDIT"
       ],
       "eingabe": {
-        "kasten": "VT2609-B08 Heidelberg",
+        "kasten": "VT2609-B08 Ludwigshafen",
         "tag": "Mo 14.12",
         "material": [
           {
@@ -4128,7 +4128,7 @@
           "profil": "mitarbeiter",
           "schirm": "ma:chat",
           "anker": "mitarbeiter-chat-dispo",
-          "wert": "MATERIAL · VT2609-B08 Heidelberg · Mo",
+          "wert": "MATERIAL · VT2609-B08 Ludwigshafen · Mo",
           "konto": "p-vt2609-m11"
         },
         {
@@ -4349,7 +4349,7 @@
         "werte": [
           {
             "was": "Nachricht",
-            "wert": "MATERIAL · VT2609-B08 Heidelberg · Mo 14.12 : Ausgabe ab 06:30"
+            "wert": "MATERIAL · VT2609-B08 Ludwigshafen · Mo 14.12 : Ausgabe ab 06:30"
           }
         ]
       },
@@ -4715,7 +4715,7 @@
           "profil": "einsatzleiter",
           "schirm": "plan › baustellen-checkliste",
           "anker": "checkliste.auftrag",
-          "wert": "A9001008 · VT2609 FSG GmbH Südwest"
+          "wert": "A9001008 · DB InfraGO · RB Südwest"
         },
         {
           "profil": "einsatzleiter",
@@ -4787,7 +4787,7 @@
       "eingabe": {
         "ansicht": "Fahrgemeinschaft › Vorschläge",
         "datum": "2026-12-14",
-        "baustelle": "VT2609-B08 Heidelberg",
+        "baustelle": "VT2609-B08 Ludwigshafen",
         "geste": "Analyse aktualisieren"
       },
       "erwartet": {
@@ -4961,14 +4961,14 @@
         "ansicht": "Kosten-Zuordnung",
         "position": "Kfz-Kosten KA-VT 2603 Innenreinigung vor B08, 80,00 €, 11.12.2026",
         "status": "manuell",
-        "baustelle": "VT2609-B08 Heidelberg"
+        "baustelle": "VT2609-B08 Ludwigshafen"
       },
       "erwartet": {
         "ergebnis": "ok",
         "werte": [
           {
             "was": "Zuordnung",
-            "wert": "80,00 € → VT2609-B08 Heidelberg (source fuhrpark, décembre)"
+            "wert": "80,00 € → VT2609-B08 Ludwigshafen (source fuhrpark, décembre)"
           }
         ]
       },
@@ -4990,7 +4990,7 @@
           "profil": "projektmanager",
           "schirm": "rentab",
           "anker": "wirtschaft.budget",
-          "wert": "B08 Budget 24 000 €, Ist 80,00 €"
+          "wert": "B08 Budget 14 500 €, Ist 80,00 €"
         }
       ],
       "deckt": [
@@ -6149,14 +6149,14 @@
       "torOrt": null,
       "kontrollen": [],
       "eingabe": {
-        "ansicht": "Projekte › VT2609-B08 Heidelberg"
+        "ansicht": "Projekte › VT2609-B08 Ludwigshafen"
       },
       "erwartet": {
         "ergebnis": "ok",
         "werte": [
           {
             "was": "Budget",
-            "wert": "24 000,00 €"
+            "wert": "14 500,00 €"
           },
           {
             "was": "Soll",
@@ -6173,13 +6173,13 @@
           "profil": "projektmanager",
           "schirm": "projekte",
           "anker": "projekte.soll",
-          "wert": "Budget 24 000 €"
+          "wert": "Budget 14 500 €"
         },
         {
           "profil": "projektmanager",
           "schirm": "projekte",
           "anker": "projekte.baustellen",
-          "wert": "VT2609-B08 Heidelberg"
+          "wert": "VT2609-B08 Ludwigshafen"
         },
         {
           "profil": "statistiker",
@@ -6205,7 +6205,7 @@
       "ecran": {
         "spielbar": true
       },
-      "text": "Le Projektmanager relit son Projekt B08 : le Kasten est rattaché, le plan est posé, le premier coût est là, contre un budget de 24 000 €"
+      "text": "Le Projektmanager relit son Projekt B08 : le Kasten est rattaché, le plan est posé, le premier coût est là, contre un budget de 14 500 €"
     },
     {
       "id": "2026-12-11|projektmanager|plan-refus|B08-M16#woche3",
@@ -6224,7 +6224,7 @@
         "WRONG ACTOR"
       ],
       "eingabe": {
-        "kasten": "VT2609-B08 Heidelberg",
+        "kasten": "VT2609-B08 Ludwigshafen",
         "zeile": "Nadia Schäfer 200 ARB, 15.12 et 16.12",
         "weg": "écriture sous la session Projektmanager",
         "basis": {

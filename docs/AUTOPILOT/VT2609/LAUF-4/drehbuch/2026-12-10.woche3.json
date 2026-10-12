@@ -960,7 +960,7 @@
     "werte": [
      {
       "was": "Heute zuerst",
-      "wert": "Restabbau de B03, offre FSG Heidelberg à décider, embauche à faire"
+      "wert": "Restabbau de B03, offre InfraGO Ludwigshafen à décider, embauche à faire"
      },
      {
       "was": "sept chantiers",
@@ -1098,7 +1098,7 @@
    "eingabe": {
     "periode": "woche",
     "datum": "2026-12-10",
-    "titel": "Dezember: VT2609-B08 Heidelberg startet am 14.12 mit Budget 24 000 €",
+    "titel": "Dezember: VT2609-B08 Ludwigshafen startet am 14.12 mit Budget 14 500 €",
     "rolle": "projektmanager"
    },
    "erwartet": {
@@ -1119,7 +1119,7 @@
      "profil": "teamleiter",
      "schirm": "ziele",
      "anker": "teamleiter-ziel-pruefung",
-     "wert": "Dezember: VT2609-B08 Heidelberg startet am 14.12 mit Budget 24 000 €"
+     "wert": "Dezember: VT2609-B08 Ludwigshafen startet am 14.12 mit Budget 14 500 €"
     },
     {
      "profil": "projektmanager",
@@ -1902,7 +1902,7 @@
    }
   },
   {
-   "id": "2026-12-10|projektmanager|kunde-lesen|FSG-Suedwest#woche3",
+   "id": "2026-12-10|projektmanager|kunde-lesen|InfraGO-Suedwest#woche3",
    "tag": "2026-12-10",
    "uhr": "2026-12-10T08:45",
    "akteur": {
@@ -1914,7 +1914,7 @@
    "modul": "projekte",
    "tor": null,
    "eingabe": {
-    "kunde": "VT2609 FSG GmbH Südwest",
+    "kunde": "DB InfraGO · RB Südwest",
     "ansicht": "Projekte › Neues Projekt › Kunde"
    },
    "erwartet": {
@@ -1922,7 +1922,7 @@
     "werte": [
      {
       "was": "Kunde",
-      "wert": "VT2609 FSG GmbH Südwest, LNW-Typ FSG, Vorlage 1.0, iso_woche, aucun projet ni chantier"
+      "wert": "DB InfraGO · RB Südwest, LNW-Typ InfraGO, Vorlage 1.0, iso_woche, aucun projet ni chantier"
      },
      {
       "was": "liste Kunde du formulaire",
@@ -1935,7 +1935,7 @@
      "profil": "verwaltung",
      "schirm": "stamm › kunden",
      "anker": "kunden.fiche",
-     "wert": "VT2609 FSG GmbH Südwest · FSG 1.0 · iso_woche"
+     "wert": "DB InfraGO · RB Südwest · InfraGO 2.1 · iso_woche"
     },
     {
      "profil": "gf",
@@ -1972,10 +1972,10 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Le Projektmanager ouvre le Kunde déjà semé « VT2609 FSG GmbH Südwest » (Vorlage FSG, iso_woche) : il n'a encore aucun chantier"
+   "text": "Le Projektmanager ouvre le Kunde déjà semé « DB InfraGO · RB Südwest » (Vorlage InfraGO, iso_woche) : il n'a encore aucun chantier"
   },
   {
-   "id": "2026-12-10|projektmanager|katalog-preis|FSG-150#woche3",
+   "id": "2026-12-10|projektmanager|katalog-preis|IGO-150#woche3",
    "tag": "2026-12-10",
    "uhr": "2026-12-10T08:50",
    "akteur": {
@@ -1988,7 +1988,7 @@
    "tor": "projekteRepository.katalogSetzen",
    "torOrt": "src/modules/projekte/repository.js:422",
    "eingabe": {
-    "kunde": "VT2609 FSG GmbH Südwest",
+    "kunde": "DB InfraGO · RB Südwest",
     "code": "150",
     "funktion": "150 SA",
     "preis": 58
@@ -1997,7 +1997,7 @@
     "ergebnis": "ok",
     "werte": [
      {
-      "was": "Preiskatalog FSG",
+      "was": "Preiskatalog InfraGO",
       "wert": "150 SA = 58,00 €/h"
      },
      {
@@ -2032,7 +2032,7 @@
     "tor:projekteRepository.katalogSetzen"
    ],
    "nach": [
-    "2026-12-10|projektmanager|kunde-lesen|FSG-Suedwest#woche3"
+    "2026-12-10|projektmanager|kunde-lesen|InfraGO-Suedwest#woche3"
    ],
    "liens": [
     "projekte › statistik"
@@ -2043,7 +2043,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Le Projektmanager pose au Preiskatalog de VT2609 FSG GmbH Südwest le prix de vente 150 SA à 58 €/h",
+   "text": "Le Projektmanager pose au Preiskatalog de DB InfraGO · RB Südwest le prix de vente 150 SA à 58 €/h",
    "rezept": {
     "familie": "katalog-preis",
     "schirm": "projekte",
@@ -2059,7 +2059,7 @@
    }
   },
   {
-   "id": "2026-12-10|projektmanager|katalog-preis|FSG-175#woche3",
+   "id": "2026-12-10|projektmanager|katalog-preis|IGO-175#woche3",
    "tag": "2026-12-10",
    "uhr": "2026-12-10T08:51",
    "akteur": {
@@ -2072,7 +2072,7 @@
    "tor": "projekteRepository.katalogSetzen",
    "torOrt": "src/modules/projekte/repository.js:422",
    "eingabe": {
-    "kunde": "VT2609 FSG GmbH Südwest",
+    "kunde": "DB InfraGO · RB Südwest",
     "code": "175",
     "funktion": "175 SA W",
     "preis": 60
@@ -2081,7 +2081,7 @@
     "ergebnis": "ok",
     "werte": [
      {
-      "was": "Preiskatalog FSG",
+      "was": "Preiskatalog InfraGO",
       "wert": "175 SA W = 60,00 €/h"
      },
      {
@@ -2116,7 +2116,7 @@
     "tor:projekteRepository.katalogSetzen"
    ],
    "nach": [
-    "2026-12-10|projektmanager|kunde-lesen|FSG-Suedwest#woche3"
+    "2026-12-10|projektmanager|kunde-lesen|InfraGO-Suedwest#woche3"
    ],
    "liens": [
     "projekte › statistik"
@@ -2127,7 +2127,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Le Projektmanager pose au Preiskatalog de VT2609 FSG GmbH Südwest le prix de vente 175 SA W à 60 €/h",
+   "text": "Le Projektmanager pose au Preiskatalog de DB InfraGO · RB Südwest le prix de vente 175 SA W à 60 €/h",
    "rezept": {
     "familie": "katalog-preis",
     "schirm": "projekte",
@@ -2143,7 +2143,7 @@
    }
   },
   {
-   "id": "2026-12-10|projektmanager|katalog-preis|FSG-200#woche3",
+   "id": "2026-12-10|projektmanager|katalog-preis|IGO-200#woche3",
    "tag": "2026-12-10",
    "uhr": "2026-12-10T08:52",
    "akteur": {
@@ -2156,7 +2156,7 @@
    "tor": "projekteRepository.katalogSetzen",
    "torOrt": "src/modules/projekte/repository.js:422",
    "eingabe": {
-    "kunde": "VT2609 FSG GmbH Südwest",
+    "kunde": "DB InfraGO · RB Südwest",
     "code": "200",
     "funktion": "200 ARB",
     "preis": 52
@@ -2165,7 +2165,7 @@
     "ergebnis": "ok",
     "werte": [
      {
-      "was": "Preiskatalog FSG",
+      "was": "Preiskatalog InfraGO",
       "wert": "200 ARB = 52,00 €/h"
      },
      {
@@ -2200,7 +2200,7 @@
     "tor:projekteRepository.katalogSetzen"
    ],
    "nach": [
-    "2026-12-10|projektmanager|kunde-lesen|FSG-Suedwest#woche3"
+    "2026-12-10|projektmanager|kunde-lesen|InfraGO-Suedwest#woche3"
    ],
    "liens": [
     "projekte › statistik"
@@ -2211,7 +2211,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Le Projektmanager pose au Preiskatalog de VT2609 FSG GmbH Südwest le prix de vente 200 ARB à 52 €/h",
+   "text": "Le Projektmanager pose au Preiskatalog de DB InfraGO · RB Südwest le prix de vente 200 ARB à 52 €/h",
    "rezept": {
     "familie": "katalog-preis",
     "schirm": "projekte",
@@ -2240,26 +2240,26 @@
    "tor": "projekteRepository.anlegen",
    "torOrt": "src/modules/projekte/repository.js:176",
    "eingabe": {
-    "titel": "VT2609-B08 Heidelberg",
-    "kunde": "VT2609 FSG GmbH Südwest",
+    "titel": "VT2609-B08 Ludwigshafen",
+    "kunde": "DB InfraGO · RB Südwest",
     "pnr": "VT2609-B08",
     "anrs": [
      "A9001008"
     ],
     "von": "2026-12-14",
     "bis": "2026-12-18",
-    "budget": 24000
+    "budget": 14500
    },
    "erwartet": {
     "ergebnis": "ok",
     "werte": [
      {
       "was": "Projekt",
-      "wert": "VT2609-B08 Heidelberg angelegt"
+      "wert": "VT2609-B08 Ludwigshafen angelegt"
      },
      {
       "was": "Budget",
-      "wert": "24 000,00 €"
+      "wert": "14 500,00 €"
      },
      {
       "was": "Zeitraum",
@@ -2267,10 +2267,10 @@
      },
      {
       "was": "Preise",
-      "wert": "défaut du catalogue FSG : 150 SA 58, 175 SA W 60, 200 ARB 52 €/h"
+      "wert": "défaut du catalogue InfraGO : 150 SA 58, 175 SA W 60, 200 ARB 52 €/h"
      },
      {
-      "was": "adresse Willy-Brandt-Platz 5, 69115 Heidelberg",
+      "was": "adresse Berliner Platz 1, 67059 Ludwigshafen am Rhein",
       "wert": "entre au Kasten le 11.12"
      }
     ]
@@ -2280,13 +2280,13 @@
      "profil": "statistiker",
      "schirm": "projekte",
      "anker": "projekte.projekt",
-     "wert": "VT2609-B08 Heidelberg · 24 000,00 €"
+     "wert": "VT2609-B08 Ludwigshafen · 14 500,00 €"
     },
     {
      "profil": "gf",
      "schirm": "projekte",
      "anker": "projekte.titel",
-     "wert": "VT2609-B08 Heidelberg"
+     "wert": "VT2609-B08 Ludwigshafen"
     },
     {
      "profil": "teamleiter",
@@ -2315,10 +2315,10 @@
     "kette:T16|3"
    ],
    "nach": [
-    "2026-12-10|projektmanager|kunde-lesen|FSG-Suedwest#woche3",
-    "2026-12-10|projektmanager|katalog-preis|FSG-150#woche3",
-    "2026-12-10|projektmanager|katalog-preis|FSG-175#woche3",
-    "2026-12-10|projektmanager|katalog-preis|FSG-200#woche3"
+    "2026-12-10|projektmanager|kunde-lesen|InfraGO-Suedwest#woche3",
+    "2026-12-10|projektmanager|katalog-preis|IGO-150#woche3",
+    "2026-12-10|projektmanager|katalog-preis|IGO-175#woche3",
+    "2026-12-10|projektmanager|katalog-preis|IGO-200#woche3"
    ],
    "kette": "T16",
    "glied": 2,
@@ -2333,7 +2333,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Le Projektmanager crée le Projekt « VT2609-B08 Heidelberg » chez VT2609 FSG GmbH Südwest : Projekt-Nr VT2609-B08, A-Nummer A9001008, Zeitraum 14.12 au 18.12.2026, budget 24 000 €",
+   "text": "Le Projektmanager crée le Projekt « VT2609-B08 Ludwigshafen » chez DB InfraGO · RB Südwest : Projekt-Nr VT2609-B08, A-Nummer A9001008, Zeitraum 14.12 au 18.12.2026, budget 14 500 €",
    "rezept": {
     "familie": "projekt-anlegen",
     "schirm": "projekte",
@@ -2456,7 +2456,7 @@
    "tor": "projekteRepository.varianteSpeichern",
    "torOrt": "src/modules/projekte/repository.js:315",
    "eingabe": {
-    "projekt": "VT2609-B08 Heidelberg",
+    "projekt": "VT2609-B08 Ludwigshafen",
     "machbarkeit": {
      "zeitraum": "14.12-18.12.2026",
      "funktionen": [
@@ -2558,14 +2558,14 @@
    "tor": null,
    "eingabe": {
     "ansicht": "Projekte & Nachträge",
-    "projekt": "VT2609-B08 Heidelberg"
+    "projekt": "VT2609-B08 Ludwigshafen"
    },
    "erwartet": {
     "ergebnis": "ok",
     "werte": [
      {
-      "was": "VT2609-B08 Heidelberg",
-      "wert": "budget 24 000,00 €, Kunde VT2609 FSG GmbH Südwest, aucun Ist"
+      "was": "VT2609-B08 Ludwigshafen",
+      "wert": "budget 14 500,00 €, Kunde DB InfraGO · RB Südwest, aucun Ist"
      }
     ]
    },
@@ -2574,7 +2574,7 @@
      "profil": "statistiker",
      "schirm": "projekte",
      "anker": "statistiker-projekte-lecture",
-     "wert": "24 000,00 €"
+     "wert": "14 500,00 €"
     },
     {
      "profil": "statistiker",
@@ -2905,7 +2905,7 @@
    "tor": "projekteRepository.varianteAnnehmen",
    "torOrt": "src/modules/projekte/repository.js:349",
    "eingabe": {
-    "projekt": "VT2609-B08 Heidelberg",
+    "projekt": "VT2609-B08 Ludwigshafen",
     "variante": "Variante ohne Option (09:30)",
     "bedingungen": [
      "Einstellung einer Person 200 ARB zum 14.12"
@@ -2996,13 +2996,13 @@
    "tor": "projekteRepository.varianteAnnehmen",
    "torOrt": "src/modules/projekte/repository.js:349",
    "eingabe": {
-    "projekt": "VT2609-B08 Heidelberg",
+    "projekt": "VT2609-B08 Ludwigshafen",
     "variante": "Variante ohne Option (09:30)",
     "bedingungen": [
      "Einstellung einer Person (200 ARB) zum 14.12.2026",
      "KA-VT 2603 nach dem Restabbau von B03 frei für B08"
     ],
-    "grund": "Auftrag VT2609 FSG GmbH Südwest, Heidelberg 14.12 bis 18.12, Budget 24 000 €",
+    "grund": "Auftrag DB InfraGO · RB Südwest, Ludwigshafen 14.12 bis 18.12, Budget 14 500 €",
     "drole": "chefin"
    },
    "erwartet": {
@@ -3266,7 +3266,7 @@
     "werte": [
      {
       "was": "cloche",
-      "wert": "Auftrag unter Bedingungen angenommen · VT2609-B08 Heidelberg · deux conditions"
+      "wert": "Auftrag unter Bedingungen angenommen · VT2609-B08 Ludwigshafen · deux conditions"
      },
      {
       "was": "Wochenplan",

@@ -18,7 +18,7 @@
       "torOrt": "src/data/repositories/planung.js:787",
       "eingabe": {
         "mitarbeiter": "M16 Nadia Schäfer",
-        "baustelle": "VT2609-B08 Heidelberg",
+        "baustelle": "VT2609-B08 Ludwigshafen",
         "schicht": "15.12.2026 06:00-16:00",
         "funktion": "200 ARB",
         "woche": "14.12-20.12.26",
@@ -33,7 +33,7 @@
           },
           {
             "was": "Cloche de M16",
-            "wert": "neue Schicht · VT2609-B08 Heidelberg · 15.12 06:00-16:00"
+            "wert": "neue Schicht · VT2609-B08 Ludwigshafen · 15.12 06:00-16:00"
           }
         ]
       },
@@ -247,7 +247,7 @@
           "Einsatzleitung"
         ],
         "frist": "2026-12-14T07:30",
-        "bezug": "VT2609-B08 Heidelberg, Schicht 15.12"
+        "bezug": "VT2609-B08 Ludwigshafen, Schicht 15.12"
       },
       "erwartet": {
         "ergebnis": "ok",
@@ -453,7 +453,7 @@
       "torOrt": "src/data/repositories/planung.js:787",
       "eingabe": {
         "mitarbeiter": "M16 Nadia Schäfer",
-        "baustelle": "VT2609-B08 Heidelberg",
+        "baustelle": "VT2609-B08 Ludwigshafen",
         "schicht": "15.12.2026 06:00-16:00",
         "funktion": "200 ARB",
         "woche": "14.12-20.12.26",
