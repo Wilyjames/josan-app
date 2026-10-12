@@ -450,7 +450,8 @@
         "spielbar": true
       },
       "ecran": {
-        "spielbar": true
+        "spielbar": false,
+        "motif": "meme raison : FahrgemeinschaftBereich.jsx n a d ancre que sur ses onglets ; le statut d une Fahrt se change sans ancre"
       },
       "stoerung": {
         "id": "S11",
