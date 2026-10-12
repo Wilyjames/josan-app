@@ -935,3 +935,67 @@ mettait en avant, et dans un artefact (les jours) ou un fichier transverse (`sty
 périmètre ciblé ne couvrait pas. **Un ciblé mesure l'intention du poseur ; une suite complète
 mesure l'arbre.** Pour un train de 262 commits, l'écart entre les deux est exactement ce qu'on
 cherche : onze minutes contre un rouge qui passe au rapport final.
+
+## 27. Quittance 11 — tête `1f287c523` (train 5), 13.10.2026 01:36
+
+Tête vérifiée et non supposée avant le lancement : `git rev-parse origin/v2-socle` →
+`1f287c523`, `git rev-list --count 1f287c523..origin/v2-socle` → **0**. Tête du train 5,
+« l'oracle de K3 (trois étages, contre-preuve du verrou) », 01:30:30 +0200. `npm ci` exit 0,
+lock inchangé, build fait, `git status` à **0 modif** au départ. Un seul passage, départ 01:36:13.
+
+| Mesure | Valeur |
+| --- | --- |
+| EXIT | **1** |
+| Fichiers | **1 rouge, 2245 verts, 3 sautés** (2249) |
+| Essais | **1 rouge, 31 537 verts, 9 sautés** (31 547) |
+| Durée | 774,61 s |
+
+**Cette mesure vaut pour ce hash et à cette heure.** Si un train est passé pendant la course, je
+ne relance pas et je ne rattrape pas : c'est à la coordination de croiser avec la tête du moment.
+
+### Mon recompte, avec son périmètre et son hash
+
+`src/__tests__/lauf4` sur `1f287c523` : **80 fichiers, 853 essais** — 852 verts, **0 rouge**,
+1 sauté.
+
+C'est mon compte, pas 822, et il ne contredit pas le recompte de PLAN_TAG sur `439002bca` :
+deux comptes datés sur deux têtes différentes ne se contredisent pas. Mes relevés antérieurs sur
+le même périmètre, pour la pente : 634 essais (`c595e71c0`), 728 (`77c7f4acf`), 853 ici. **Aucun
+compteur figé n'a été touché** — je n'écris dans aucun banc.
+
+Le rouge n'est **pas** dans ce périmètre : il est dans `src/__tests__/gate-sweep.test.js`, à la
+racine de `src/__tests__`, pas sous `lauf4/`.
+
+### Le rouge, avec son motif, sa reproduction et son introducteur mesuré
+
+**Motif** — `gate-sweep` « aucune preuve du LAUF 4 ne nomme une porte ou un contrôle inconnus :
+rien ne se perd en silence » trouve trois preuves qui nomment **deux portes absentes du
+registre** :
+
+```
+BEWEIS-BANC-2026-11-29.jsonl:315  porte inconnue « logEreignis (src/lib/verlauf.js) »
+BEWEIS-BANC-2026-11-30.jsonl:605  porte inconnue « logEreignis (src/lib/verlauf.js) »
+BEWEIS-BANC-2026-11-30.jsonl:78   porte inconnue « antrag.auNachreichen »
+```
+
+**Reproduction** — rouge **joué seul sur arbre propre** (`git status` à 0 avant le run) : 1 sur
+18. Ce n'est donc pas l'interférence d'arbre de la §16, à laquelle ce banc est pourtant sensible.
+
+**Introducteur mesuré commit par commit**, banc joué seul, arbre restauré avant chaque run :
+
+| Tête | `gate-sweep` |
+| --- | --- |
+| `cddcb027d` (quittance 10) | **18/18 vert** (rapport JSON) |
+| `ae853e66d` — K2, onze adaptateurs de plus | **18/18 vert** |
+| `efc3954e4^` (= `6920b5320`) | **18/18 vert** |
+| `efc3954e4` — K2, « deux outils qui se contredisaient, et la citation d'oracle lue à son chemin » | **1 rouge** |
+
+L'introducteur est `efc3954e4`, et `git log -S 'antrag.auNachreichen'` le désigne aussi pour
+l'entrée de cette porte dans les preuves. Le commit K2 précédent, `ae853e66d`, est vert : il a
+touché les mêmes fichiers de preuve sans casser le banc.
+
+**Lecture** : les preuves rejouées par `efc3954e4` nomment deux portes que le registre ne connaît
+pas — `logEreignis` de `src/lib/verlauf.js` et `antrag.auNachreichen`. Même famille que les rouges
+d'artefact du 12.10 : une preuve et un registre qui ne sont pas au même point. À K2, qui tient les
+preuves, et à qui tient le registre si ces portes doivent y entrer. Ce n'est pas une régression
+d'app : 31 537 essais verts, tout le reste du socle est sain.
