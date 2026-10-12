@@ -9,7 +9,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte planungRepository.writeWeek(Zusammengefuehrt) : l'écran qui pose/modifie une Schicht (src/legacy/App.jsx, grille du Kasten dans le Wochenplan, ~l.9650-10560, écriture tracée via updateWeek/saveWeekDebounced l.2337,2380-2382) n'a pas d'ancre stable et spécifique au maId/baustelle/date du geste : le <select> Funktion (App.jsx:10507) n'a AUCUN data-anker ; Gemeldet/Abgerechnet (NamensWahl anker=\"k2-gemeldet\"/\"k2-abgerechnet\", App.jsx:10543,10553 ; src/modules/einsatzsteuerung/components/NamensWahl.jsx:69,194,199) et Uhrzeit (GeduldigesFeld ankerName=\"kasten-uhrzeit\", App.jsx:9972-9978) réutilisent la MÊME ancre sur chaque ligne/jour/Kasten de toute la semaine. Le panneau src/modules/einsatzsteuerung/components/SchichtDetail.jsx (ouvert par plan.schicht-detail/wochenplan.zeile), lui, n'écrit que l'objet « zusatz » (kontakte, hinweise, einweisung, eigentum, arbeit, bemerkungen) : ni baustelle, ni von, ni bis, ni funktion n'y vivent. De plus Uhrzeit est un champ UNIQUE \"von-bis\" et schritte.mjs `wertAufloesen` ne résout qu'un seul \"$eingabe.<chemin>\" sans concaténation : rien ne peut y poser eingabe.von + eingabe.bis en un seul pas. Grille sans ancre stable par champ : pas d'ancre inventée, écarté honnêtement."
    },
    "id": "2026-11-28|einsatzleiter|schicht-setzen|M01-B05-0600#v3",
    "uhr": "2026-11-28T04:30",
@@ -41,13 +42,13 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "plan",
+     "schirm": "ma-tab:plan",
      "anker": "wochenplan.zeile",
      "wert": "06:00-17:38"
     },
     {
      "profil": "mitarbeiter",
-     "schirm": "plan",
+     "schirm": "ma-tab:plan",
      "anker": "mitarbeiter-schicht-bestaetigen",
      "zustand": "offen"
     },
@@ -82,7 +83,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte planungRepository.writeWeek(Zusammengefuehrt) : l'écran qui pose/modifie une Schicht (src/legacy/App.jsx, grille du Kasten dans le Wochenplan, ~l.9650-10560, écriture tracée via updateWeek/saveWeekDebounced l.2337,2380-2382) n'a pas d'ancre stable et spécifique au maId/baustelle/date du geste : le <select> Funktion (App.jsx:10507) n'a AUCUN data-anker ; Gemeldet/Abgerechnet (NamensWahl anker=\"k2-gemeldet\"/\"k2-abgerechnet\", App.jsx:10543,10553 ; src/modules/einsatzsteuerung/components/NamensWahl.jsx:69,194,199) et Uhrzeit (GeduldigesFeld ankerName=\"kasten-uhrzeit\", App.jsx:9972-9978) réutilisent la MÊME ancre sur chaque ligne/jour/Kasten de toute la semaine. Le panneau src/modules/einsatzsteuerung/components/SchichtDetail.jsx (ouvert par plan.schicht-detail/wochenplan.zeile), lui, n'écrit que l'objet « zusatz » (kontakte, hinweise, einweisung, eigentum, arbeit, bemerkungen) : ni baustelle, ni von, ni bis, ni funktion n'y vivent. De plus Uhrzeit est un champ UNIQUE \"von-bis\" et schritte.mjs `wertAufloesen` ne résout qu'un seul \"$eingabe.<chemin>\" sans concaténation : rien ne peut y poser eingabe.von + eingabe.bis en un seul pas. Grille sans ancre stable par champ : pas d'ancre inventée, écarté honnêtement."
    },
    "id": "2026-11-28|einsatzleiter|schicht-setzen|M02-B05-0600#v3",
    "uhr": "2026-11-28T04:31",
@@ -114,13 +116,13 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "plan",
+     "schirm": "ma-tab:plan",
      "anker": "wochenplan.zeile",
      "wert": "06:00-17:46"
     },
     {
      "profil": "mitarbeiter",
-     "schirm": "plan",
+     "schirm": "ma-tab:plan",
      "anker": "mitarbeiter-schicht-bestaetigen",
      "zustand": "offen"
     },
@@ -155,7 +157,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte planungRepository.writeWeek(Zusammengefuehrt) : l'écran qui pose/modifie une Schicht (src/legacy/App.jsx, grille du Kasten dans le Wochenplan, ~l.9650-10560, écriture tracée via updateWeek/saveWeekDebounced l.2337,2380-2382) n'a pas d'ancre stable et spécifique au maId/baustelle/date du geste : le <select> Funktion (App.jsx:10507) n'a AUCUN data-anker ; Gemeldet/Abgerechnet (NamensWahl anker=\"k2-gemeldet\"/\"k2-abgerechnet\", App.jsx:10543,10553 ; src/modules/einsatzsteuerung/components/NamensWahl.jsx:69,194,199) et Uhrzeit (GeduldigesFeld ankerName=\"kasten-uhrzeit\", App.jsx:9972-9978) réutilisent la MÊME ancre sur chaque ligne/jour/Kasten de toute la semaine. Le panneau src/modules/einsatzsteuerung/components/SchichtDetail.jsx (ouvert par plan.schicht-detail/wochenplan.zeile), lui, n'écrit que l'objet « zusatz » (kontakte, hinweise, einweisung, eigentum, arbeit, bemerkungen) : ni baustelle, ni von, ni bis, ni funktion n'y vivent. De plus Uhrzeit est un champ UNIQUE \"von-bis\" et schritte.mjs `wertAufloesen` ne résout qu'un seul \"$eingabe.<chemin>\" sans concaténation : rien ne peut y poser eingabe.von + eingabe.bis en un seul pas. Grille sans ancre stable par champ : pas d'ancre inventée, écarté honnêtement."
    },
    "id": "2026-11-28|einsatzleiter|schicht-setzen|M03-B01-0600#v3",
    "uhr": "2026-11-28T04:32",
@@ -187,13 +190,13 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "plan",
+     "schirm": "ma-tab:plan",
      "anker": "wochenplan.zeile",
      "wert": "06:00-18:00"
     },
     {
      "profil": "mitarbeiter",
-     "schirm": "plan",
+     "schirm": "ma-tab:plan",
      "anker": "mitarbeiter-schicht-bestaetigen",
      "zustand": "offen"
     },
@@ -228,7 +231,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte planungRepository.writeWeek(Zusammengefuehrt) : l'écran qui pose/modifie une Schicht (src/legacy/App.jsx, grille du Kasten dans le Wochenplan, ~l.9650-10560, écriture tracée via updateWeek/saveWeekDebounced l.2337,2380-2382) n'a pas d'ancre stable et spécifique au maId/baustelle/date du geste : le <select> Funktion (App.jsx:10507) n'a AUCUN data-anker ; Gemeldet/Abgerechnet (NamensWahl anker=\"k2-gemeldet\"/\"k2-abgerechnet\", App.jsx:10543,10553 ; src/modules/einsatzsteuerung/components/NamensWahl.jsx:69,194,199) et Uhrzeit (GeduldigesFeld ankerName=\"kasten-uhrzeit\", App.jsx:9972-9978) réutilisent la MÊME ancre sur chaque ligne/jour/Kasten de toute la semaine. Le panneau src/modules/einsatzsteuerung/components/SchichtDetail.jsx (ouvert par plan.schicht-detail/wochenplan.zeile), lui, n'écrit que l'objet « zusatz » (kontakte, hinweise, einweisung, eigentum, arbeit, bemerkungen) : ni baustelle, ni von, ni bis, ni funktion n'y vivent. De plus Uhrzeit est un champ UNIQUE \"von-bis\" et schritte.mjs `wertAufloesen` ne résout qu'un seul \"$eingabe.<chemin>\" sans concaténation : rien ne peut y poser eingabe.von + eingabe.bis en un seul pas. Grille sans ancre stable par champ : pas d'ancre inventée, écarté honnêtement."
    },
    "id": "2026-11-28|einsatzleiter|schicht-setzen|M04-B01-0600#v3",
    "uhr": "2026-11-28T04:33",
@@ -260,13 +264,13 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "plan",
+     "schirm": "ma-tab:plan",
      "anker": "wochenplan.zeile",
      "wert": "06:00-17:48"
     },
     {
      "profil": "mitarbeiter",
-     "schirm": "plan",
+     "schirm": "ma-tab:plan",
      "anker": "mitarbeiter-schicht-bestaetigen",
      "zustand": "offen"
     },
@@ -301,7 +305,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte planungRepository.writeWeek(Zusammengefuehrt) : l'écran qui pose/modifie une Schicht (src/legacy/App.jsx, grille du Kasten dans le Wochenplan, ~l.9650-10560, écriture tracée via updateWeek/saveWeekDebounced l.2337,2380-2382) n'a pas d'ancre stable et spécifique au maId/baustelle/date du geste : le <select> Funktion (App.jsx:10507) n'a AUCUN data-anker ; Gemeldet/Abgerechnet (NamensWahl anker=\"k2-gemeldet\"/\"k2-abgerechnet\", App.jsx:10543,10553 ; src/modules/einsatzsteuerung/components/NamensWahl.jsx:69,194,199) et Uhrzeit (GeduldigesFeld ankerName=\"kasten-uhrzeit\", App.jsx:9972-9978) réutilisent la MÊME ancre sur chaque ligne/jour/Kasten de toute la semaine. Le panneau src/modules/einsatzsteuerung/components/SchichtDetail.jsx (ouvert par plan.schicht-detail/wochenplan.zeile), lui, n'écrit que l'objet « zusatz » (kontakte, hinweise, einweisung, eigentum, arbeit, bemerkungen) : ni baustelle, ni von, ni bis, ni funktion n'y vivent. De plus Uhrzeit est un champ UNIQUE \"von-bis\" et schritte.mjs `wertAufloesen` ne résout qu'un seul \"$eingabe.<chemin>\" sans concaténation : rien ne peut y poser eingabe.von + eingabe.bis en un seul pas. Grille sans ancre stable par champ : pas d'ancre inventée, écarté honnêtement."
    },
    "id": "2026-11-28|einsatzleiter|schicht-setzen|M05-B01-0600#v3",
    "uhr": "2026-11-28T04:34",
@@ -333,13 +338,13 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "plan",
+     "schirm": "ma-tab:plan",
      "anker": "wochenplan.zeile",
      "wert": "06:00-18:08"
     },
     {
      "profil": "mitarbeiter",
-     "schirm": "plan",
+     "schirm": "ma-tab:plan",
      "anker": "mitarbeiter-schicht-bestaetigen",
      "zustand": "offen"
     },
@@ -374,7 +379,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte planungRepository.writeWeek(Zusammengefuehrt) : l'écran qui pose/modifie une Schicht (src/legacy/App.jsx, grille du Kasten dans le Wochenplan, ~l.9650-10560, écriture tracée via updateWeek/saveWeekDebounced l.2337,2380-2382) n'a pas d'ancre stable et spécifique au maId/baustelle/date du geste : le <select> Funktion (App.jsx:10507) n'a AUCUN data-anker ; Gemeldet/Abgerechnet (NamensWahl anker=\"k2-gemeldet\"/\"k2-abgerechnet\", App.jsx:10543,10553 ; src/modules/einsatzsteuerung/components/NamensWahl.jsx:69,194,199) et Uhrzeit (GeduldigesFeld ankerName=\"kasten-uhrzeit\", App.jsx:9972-9978) réutilisent la MÊME ancre sur chaque ligne/jour/Kasten de toute la semaine. Le panneau src/modules/einsatzsteuerung/components/SchichtDetail.jsx (ouvert par plan.schicht-detail/wochenplan.zeile), lui, n'écrit que l'objet « zusatz » (kontakte, hinweise, einweisung, eigentum, arbeit, bemerkungen) : ni baustelle, ni von, ni bis, ni funktion n'y vivent. De plus Uhrzeit est un champ UNIQUE \"von-bis\" et schritte.mjs `wertAufloesen` ne résout qu'un seul \"$eingabe.<chemin>\" sans concaténation : rien ne peut y poser eingabe.von + eingabe.bis en un seul pas. Grille sans ancre stable par champ : pas d'ancre inventée, écarté honnêtement."
    },
    "id": "2026-11-28|einsatzleiter|schicht-setzen|M06-B02-0600#v3",
    "uhr": "2026-11-28T04:35",
@@ -406,13 +412,13 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "plan",
+     "schirm": "ma-tab:plan",
      "anker": "wochenplan.zeile",
      "wert": "06:00-18:14"
     },
     {
      "profil": "mitarbeiter",
-     "schirm": "plan",
+     "schirm": "ma-tab:plan",
      "anker": "mitarbeiter-schicht-bestaetigen",
      "zustand": "offen"
     },
@@ -447,7 +453,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte planungRepository.writeWeek(Zusammengefuehrt) : l'écran qui pose/modifie une Schicht (src/legacy/App.jsx, grille du Kasten dans le Wochenplan, ~l.9650-10560, écriture tracée via updateWeek/saveWeekDebounced l.2337,2380-2382) n'a pas d'ancre stable et spécifique au maId/baustelle/date du geste : le <select> Funktion (App.jsx:10507) n'a AUCUN data-anker ; Gemeldet/Abgerechnet (NamensWahl anker=\"k2-gemeldet\"/\"k2-abgerechnet\", App.jsx:10543,10553 ; src/modules/einsatzsteuerung/components/NamensWahl.jsx:69,194,199) et Uhrzeit (GeduldigesFeld ankerName=\"kasten-uhrzeit\", App.jsx:9972-9978) réutilisent la MÊME ancre sur chaque ligne/jour/Kasten de toute la semaine. Le panneau src/modules/einsatzsteuerung/components/SchichtDetail.jsx (ouvert par plan.schicht-detail/wochenplan.zeile), lui, n'écrit que l'objet « zusatz » (kontakte, hinweise, einweisung, eigentum, arbeit, bemerkungen) : ni baustelle, ni von, ni bis, ni funktion n'y vivent. De plus Uhrzeit est un champ UNIQUE \"von-bis\" et schritte.mjs `wertAufloesen` ne résout qu'un seul \"$eingabe.<chemin>\" sans concaténation : rien ne peut y poser eingabe.von + eingabe.bis en un seul pas. Grille sans ancre stable par champ : pas d'ancre inventée, écarté honnêtement."
    },
    "id": "2026-11-28|einsatzleiter|schicht-setzen|M07-B06-0600#v3",
    "uhr": "2026-11-28T04:36",
@@ -479,13 +486,13 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "plan",
+     "schirm": "ma-tab:plan",
      "anker": "wochenplan.zeile",
      "wert": "06:00-17:52"
     },
     {
      "profil": "mitarbeiter",
-     "schirm": "plan",
+     "schirm": "ma-tab:plan",
      "anker": "mitarbeiter-schicht-bestaetigen",
      "zustand": "offen"
     },
@@ -520,7 +527,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte planungRepository.writeWeek(Zusammengefuehrt) : l'écran qui pose/modifie une Schicht (src/legacy/App.jsx, grille du Kasten dans le Wochenplan, ~l.9650-10560, écriture tracée via updateWeek/saveWeekDebounced l.2337,2380-2382) n'a pas d'ancre stable et spécifique au maId/baustelle/date du geste : le <select> Funktion (App.jsx:10507) n'a AUCUN data-anker ; Gemeldet/Abgerechnet (NamensWahl anker=\"k2-gemeldet\"/\"k2-abgerechnet\", App.jsx:10543,10553 ; src/modules/einsatzsteuerung/components/NamensWahl.jsx:69,194,199) et Uhrzeit (GeduldigesFeld ankerName=\"kasten-uhrzeit\", App.jsx:9972-9978) réutilisent la MÊME ancre sur chaque ligne/jour/Kasten de toute la semaine. Le panneau src/modules/einsatzsteuerung/components/SchichtDetail.jsx (ouvert par plan.schicht-detail/wochenplan.zeile), lui, n'écrit que l'objet « zusatz » (kontakte, hinweise, einweisung, eigentum, arbeit, bemerkungen) : ni baustelle, ni von, ni bis, ni funktion n'y vivent. De plus Uhrzeit est un champ UNIQUE \"von-bis\" et schritte.mjs `wertAufloesen` ne résout qu'un seul \"$eingabe.<chemin>\" sans concaténation : rien ne peut y poser eingabe.von + eingabe.bis en un seul pas. Grille sans ancre stable par champ : pas d'ancre inventée, écarté honnêtement."
    },
    "id": "2026-11-28|einsatzleiter|schicht-setzen|M08-B03-0600#v3",
    "uhr": "2026-11-28T04:37",
@@ -552,13 +560,13 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "plan",
+     "schirm": "ma-tab:plan",
      "anker": "wochenplan.zeile",
      "wert": "06:00-17:40"
     },
     {
      "profil": "mitarbeiter",
-     "schirm": "plan",
+     "schirm": "ma-tab:plan",
      "anker": "mitarbeiter-schicht-bestaetigen",
      "zustand": "offen"
     },
@@ -593,7 +601,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte planungRepository.writeWeek(Zusammengefuehrt) : l'écran qui pose/modifie une Schicht (src/legacy/App.jsx, grille du Kasten dans le Wochenplan, ~l.9650-10560, écriture tracée via updateWeek/saveWeekDebounced l.2337,2380-2382) n'a pas d'ancre stable et spécifique au maId/baustelle/date du geste : le <select> Funktion (App.jsx:10507) n'a AUCUN data-anker ; Gemeldet/Abgerechnet (NamensWahl anker=\"k2-gemeldet\"/\"k2-abgerechnet\", App.jsx:10543,10553 ; src/modules/einsatzsteuerung/components/NamensWahl.jsx:69,194,199) et Uhrzeit (GeduldigesFeld ankerName=\"kasten-uhrzeit\", App.jsx:9972-9978) réutilisent la MÊME ancre sur chaque ligne/jour/Kasten de toute la semaine. Le panneau src/modules/einsatzsteuerung/components/SchichtDetail.jsx (ouvert par plan.schicht-detail/wochenplan.zeile), lui, n'écrit que l'objet « zusatz » (kontakte, hinweise, einweisung, eigentum, arbeit, bemerkungen) : ni baustelle, ni von, ni bis, ni funktion n'y vivent. De plus Uhrzeit est un champ UNIQUE \"von-bis\" et schritte.mjs `wertAufloesen` ne résout qu'un seul \"$eingabe.<chemin>\" sans concaténation : rien ne peut y poser eingabe.von + eingabe.bis en un seul pas. Grille sans ancre stable par champ : pas d'ancre inventée, écarté honnêtement."
    },
    "id": "2026-11-28|einsatzleiter|schicht-setzen|M09-B02-0600#v3",
    "uhr": "2026-11-28T04:38",
@@ -625,13 +634,13 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "plan",
+     "schirm": "ma-tab:plan",
      "anker": "wochenplan.zeile",
      "wert": "06:00-18:00"
     },
     {
      "profil": "mitarbeiter",
-     "schirm": "plan",
+     "schirm": "ma-tab:plan",
      "anker": "mitarbeiter-schicht-bestaetigen",
      "zustand": "offen"
     },
@@ -666,7 +675,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte planungRepository.writeWeek(Zusammengefuehrt) : l'écran qui pose/modifie une Schicht (src/legacy/App.jsx, grille du Kasten dans le Wochenplan, ~l.9650-10560, écriture tracée via updateWeek/saveWeekDebounced l.2337,2380-2382) n'a pas d'ancre stable et spécifique au maId/baustelle/date du geste : le <select> Funktion (App.jsx:10507) n'a AUCUN data-anker ; Gemeldet/Abgerechnet (NamensWahl anker=\"k2-gemeldet\"/\"k2-abgerechnet\", App.jsx:10543,10553 ; src/modules/einsatzsteuerung/components/NamensWahl.jsx:69,194,199) et Uhrzeit (GeduldigesFeld ankerName=\"kasten-uhrzeit\", App.jsx:9972-9978) réutilisent la MÊME ancre sur chaque ligne/jour/Kasten de toute la semaine. Le panneau src/modules/einsatzsteuerung/components/SchichtDetail.jsx (ouvert par plan.schicht-detail/wochenplan.zeile), lui, n'écrit que l'objet « zusatz » (kontakte, hinweise, einweisung, eigentum, arbeit, bemerkungen) : ni baustelle, ni von, ni bis, ni funktion n'y vivent. De plus Uhrzeit est un champ UNIQUE \"von-bis\" et schritte.mjs `wertAufloesen` ne résout qu'un seul \"$eingabe.<chemin>\" sans concaténation : rien ne peut y poser eingabe.von + eingabe.bis en un seul pas. Grille sans ancre stable par champ : pas d'ancre inventée, écarté honnêtement."
    },
    "id": "2026-11-28|einsatzleiter|schicht-setzen|M11-B03-0600#v3",
    "uhr": "2026-11-28T04:39",
@@ -698,13 +708,13 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "plan",
+     "schirm": "ma-tab:plan",
      "anker": "wochenplan.zeile",
      "wert": "06:00-17:57"
     },
     {
      "profil": "mitarbeiter",
-     "schirm": "plan",
+     "schirm": "ma-tab:plan",
      "anker": "mitarbeiter-schicht-bestaetigen",
      "zustand": "offen"
     },
@@ -739,7 +749,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte planungRepository.writeWeek(Zusammengefuehrt) : l'écran qui pose/modifie une Schicht (src/legacy/App.jsx, grille du Kasten dans le Wochenplan, ~l.9650-10560, écriture tracée via updateWeek/saveWeekDebounced l.2337,2380-2382) n'a pas d'ancre stable et spécifique au maId/baustelle/date du geste : le <select> Funktion (App.jsx:10507) n'a AUCUN data-anker ; Gemeldet/Abgerechnet (NamensWahl anker=\"k2-gemeldet\"/\"k2-abgerechnet\", App.jsx:10543,10553 ; src/modules/einsatzsteuerung/components/NamensWahl.jsx:69,194,199) et Uhrzeit (GeduldigesFeld ankerName=\"kasten-uhrzeit\", App.jsx:9972-9978) réutilisent la MÊME ancre sur chaque ligne/jour/Kasten de toute la semaine. Le panneau src/modules/einsatzsteuerung/components/SchichtDetail.jsx (ouvert par plan.schicht-detail/wochenplan.zeile), lui, n'écrit que l'objet « zusatz » (kontakte, hinweise, einweisung, eigentum, arbeit, bemerkungen) : ni baustelle, ni von, ni bis, ni funktion n'y vivent. De plus Uhrzeit est un champ UNIQUE \"von-bis\" et schritte.mjs `wertAufloesen` ne résout qu'un seul \"$eingabe.<chemin>\" sans concaténation : rien ne peut y poser eingabe.von + eingabe.bis en un seul pas. Grille sans ancre stable par champ : pas d'ancre inventée, écarté honnêtement."
    },
    "id": "2026-11-28|einsatzleiter|schicht-setzen|M12-B04-0600#v3",
    "uhr": "2026-11-28T04:40",
@@ -771,13 +782,13 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "plan",
+     "schirm": "ma-tab:plan",
      "anker": "wochenplan.zeile",
      "wert": "06:00-18:00"
     },
     {
      "profil": "mitarbeiter",
-     "schirm": "plan",
+     "schirm": "ma-tab:plan",
      "anker": "mitarbeiter-schicht-bestaetigen",
      "zustand": "offen"
     },
@@ -812,7 +823,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte planungRepository.writeWeek(Zusammengefuehrt) : l'écran qui pose/modifie une Schicht (src/legacy/App.jsx, grille du Kasten dans le Wochenplan, ~l.9650-10560, écriture tracée via updateWeek/saveWeekDebounced l.2337,2380-2382) n'a pas d'ancre stable et spécifique au maId/baustelle/date du geste : le <select> Funktion (App.jsx:10507) n'a AUCUN data-anker ; Gemeldet/Abgerechnet (NamensWahl anker=\"k2-gemeldet\"/\"k2-abgerechnet\", App.jsx:10543,10553 ; src/modules/einsatzsteuerung/components/NamensWahl.jsx:69,194,199) et Uhrzeit (GeduldigesFeld ankerName=\"kasten-uhrzeit\", App.jsx:9972-9978) réutilisent la MÊME ancre sur chaque ligne/jour/Kasten de toute la semaine. Le panneau src/modules/einsatzsteuerung/components/SchichtDetail.jsx (ouvert par plan.schicht-detail/wochenplan.zeile), lui, n'écrit que l'objet « zusatz » (kontakte, hinweise, einweisung, eigentum, arbeit, bemerkungen) : ni baustelle, ni von, ni bis, ni funktion n'y vivent. De plus Uhrzeit est un champ UNIQUE \"von-bis\" et schritte.mjs `wertAufloesen` ne résout qu'un seul \"$eingabe.<chemin>\" sans concaténation : rien ne peut y poser eingabe.von + eingabe.bis en un seul pas. Grille sans ancre stable par champ : pas d'ancre inventée, écarté honnêtement."
    },
    "id": "2026-11-28|einsatzleiter|schicht-setzen|M13-B04-0600#v3",
    "uhr": "2026-11-28T04:41",
@@ -844,13 +856,13 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "plan",
+     "schirm": "ma-tab:plan",
      "anker": "wochenplan.zeile",
      "wert": "06:00-18:00"
     },
     {
      "profil": "mitarbeiter",
-     "schirm": "plan",
+     "schirm": "ma-tab:plan",
      "anker": "mitarbeiter-schicht-bestaetigen",
      "zustand": "offen"
     },
@@ -885,7 +897,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte planungRepository.writeWeek(Zusammengefuehrt) : l'écran qui pose/modifie une Schicht (src/legacy/App.jsx, grille du Kasten dans le Wochenplan, ~l.9650-10560, écriture tracée via updateWeek/saveWeekDebounced l.2337,2380-2382) n'a pas d'ancre stable et spécifique au maId/baustelle/date du geste : le <select> Funktion (App.jsx:10507) n'a AUCUN data-anker ; Gemeldet/Abgerechnet (NamensWahl anker=\"k2-gemeldet\"/\"k2-abgerechnet\", App.jsx:10543,10553 ; src/modules/einsatzsteuerung/components/NamensWahl.jsx:69,194,199) et Uhrzeit (GeduldigesFeld ankerName=\"kasten-uhrzeit\", App.jsx:9972-9978) réutilisent la MÊME ancre sur chaque ligne/jour/Kasten de toute la semaine. Le panneau src/modules/einsatzsteuerung/components/SchichtDetail.jsx (ouvert par plan.schicht-detail/wochenplan.zeile), lui, n'écrit que l'objet « zusatz » (kontakte, hinweise, einweisung, eigentum, arbeit, bemerkungen) : ni baustelle, ni von, ni bis, ni funktion n'y vivent. De plus Uhrzeit est un champ UNIQUE \"von-bis\" et schritte.mjs `wertAufloesen` ne résout qu'un seul \"$eingabe.<chemin>\" sans concaténation : rien ne peut y poser eingabe.von + eingabe.bis en un seul pas. Grille sans ancre stable par champ : pas d'ancre inventée, écarté honnêtement."
    },
    "id": "2026-11-28|einsatzleiter|schicht-setzen|M14-B06-0600#v3",
    "uhr": "2026-11-28T04:42",
@@ -917,13 +930,13 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "plan",
+     "schirm": "ma-tab:plan",
      "anker": "wochenplan.zeile",
      "wert": "06:00-17:38"
     },
     {
      "profil": "mitarbeiter",
-     "schirm": "plan",
+     "schirm": "ma-tab:plan",
      "anker": "mitarbeiter-schicht-bestaetigen",
      "zustand": "offen"
     },
@@ -958,7 +971,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte planungRepository.writeWeek(Zusammengefuehrt) : l'écran qui pose/modifie une Schicht (src/legacy/App.jsx, grille du Kasten dans le Wochenplan, ~l.9650-10560, écriture tracée via updateWeek/saveWeekDebounced l.2337,2380-2382) n'a pas d'ancre stable et spécifique au maId/baustelle/date du geste : le <select> Funktion (App.jsx:10507) n'a AUCUN data-anker ; Gemeldet/Abgerechnet (NamensWahl anker=\"k2-gemeldet\"/\"k2-abgerechnet\", App.jsx:10543,10553 ; src/modules/einsatzsteuerung/components/NamensWahl.jsx:69,194,199) et Uhrzeit (GeduldigesFeld ankerName=\"kasten-uhrzeit\", App.jsx:9972-9978) réutilisent la MÊME ancre sur chaque ligne/jour/Kasten de toute la semaine. Le panneau src/modules/einsatzsteuerung/components/SchichtDetail.jsx (ouvert par plan.schicht-detail/wochenplan.zeile), lui, n'écrit que l'objet « zusatz » (kontakte, hinweise, einweisung, eigentum, arbeit, bemerkungen) : ni baustelle, ni von, ni bis, ni funktion n'y vivent. De plus Uhrzeit est un champ UNIQUE \"von-bis\" et schritte.mjs `wertAufloesen` ne résout qu'un seul \"$eingabe.<chemin>\" sans concaténation : rien ne peut y poser eingabe.von + eingabe.bis en un seul pas. Grille sans ancre stable par champ : pas d'ancre inventée, écarté honnêtement."
    },
    "id": "2026-11-28|einsatzleiter|schicht-setzen|M15-B06-0600#v3",
    "uhr": "2026-11-28T04:43",
@@ -990,13 +1004,13 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "plan",
+     "schirm": "ma-tab:plan",
      "anker": "wochenplan.zeile",
      "wert": "06:00-18:00"
     },
     {
      "profil": "mitarbeiter",
-     "schirm": "plan",
+     "schirm": "ma-tab:plan",
      "anker": "mitarbeiter-schicht-bestaetigen",
      "zustand": "offen"
     },
@@ -1073,8 +1087,9 @@
     },
     {
      "profil": "mitarbeiter",
-     "schirm": "heute",
-     "anker": "mitarbeiter-fahrgemeinschaft"
+     "schirm": "ma-tab:heute",
+     "anker": "mitarbeiter-fahrgemeinschaft",
+     "konto": "p-vt2609-m03"
     },
     {
      "profil": "einsatzleiter",
@@ -1099,6 +1114,16 @@
    "rezept": {
     "anker": [
      "fg.vorschlag"
+    ],
+    "schirm": "fahrgemeinschaft",
+    "schritte": [
+     {
+      "klick": "fg.vorschlag-bestaetigen",
+      "nav": true
+     },
+     {
+      "klick": "fg.bestaetigen"
+     }
     ]
    }
   },
@@ -1150,8 +1175,9 @@
     },
     {
      "profil": "mitarbeiter",
-     "schirm": "heute",
-     "anker": "mitarbeiter-fahrgemeinschaft"
+     "schirm": "ma-tab:heute",
+     "anker": "mitarbeiter-fahrgemeinschaft",
+     "konto": "p-vt2609-m09"
     },
     {
      "profil": "einsatzleiter",
@@ -1176,6 +1202,16 @@
    "rezept": {
     "anker": [
      "fg.vorschlag"
+    ],
+    "schirm": "fahrgemeinschaft",
+    "schritte": [
+     {
+      "klick": "fg.vorschlag-bestaetigen",
+      "nav": true
+     },
+     {
+      "klick": "fg.bestaetigen"
+     }
     ]
    }
   },
@@ -1227,8 +1263,9 @@
     },
     {
      "profil": "mitarbeiter",
-     "schirm": "heute",
-     "anker": "mitarbeiter-fahrgemeinschaft"
+     "schirm": "ma-tab:heute",
+     "anker": "mitarbeiter-fahrgemeinschaft",
+     "konto": "p-vt2609-m11"
     },
     {
      "profil": "einsatzleiter",
@@ -1253,6 +1290,16 @@
    "rezept": {
     "anker": [
      "fg.vorschlag"
+    ],
+    "schirm": "fahrgemeinschaft",
+    "schritte": [
+     {
+      "klick": "fg.vorschlag-bestaetigen",
+      "nav": true
+     },
+     {
+      "klick": "fg.bestaetigen"
+     }
     ]
    }
   },
@@ -1304,8 +1351,9 @@
     },
     {
      "profil": "mitarbeiter",
-     "schirm": "heute",
-     "anker": "mitarbeiter-fahrgemeinschaft"
+     "schirm": "ma-tab:heute",
+     "anker": "mitarbeiter-fahrgemeinschaft",
+     "konto": "p-vt2609-m13"
     },
     {
      "profil": "einsatzleiter",
@@ -1330,6 +1378,16 @@
    "rezept": {
     "anker": [
      "fg.vorschlag"
+    ],
+    "schirm": "fahrgemeinschaft",
+    "schritte": [
+     {
+      "klick": "fg.vorschlag-bestaetigen",
+      "nav": true
+     },
+     {
+      "klick": "fg.bestaetigen"
+     }
     ]
    }
   },
@@ -1381,8 +1439,9 @@
     },
     {
      "profil": "mitarbeiter",
-     "schirm": "heute",
-     "anker": "mitarbeiter-fahrgemeinschaft"
+     "schirm": "ma-tab:heute",
+     "anker": "mitarbeiter-fahrgemeinschaft",
+     "konto": "p-vt2609-m01"
     },
     {
      "profil": "einsatzleiter",
@@ -1407,6 +1466,16 @@
    "rezept": {
     "anker": [
      "fg.vorschlag"
+    ],
+    "schirm": "fahrgemeinschaft",
+    "schritte": [
+     {
+      "klick": "fg.vorschlag-bestaetigen",
+      "nav": true
+     },
+     {
+      "klick": "fg.bestaetigen"
+     }
     ]
    }
   },
@@ -1459,8 +1528,9 @@
     },
     {
      "profil": "mitarbeiter",
-     "schirm": "heute",
-     "anker": "mitarbeiter-fahrgemeinschaft"
+     "schirm": "ma-tab:heute",
+     "anker": "mitarbeiter-fahrgemeinschaft",
+     "konto": "p-vt2609-m14"
     },
     {
      "profil": "einsatzleiter",
@@ -1485,6 +1555,16 @@
    "rezept": {
     "anker": [
      "fg.vorschlag"
+    ],
+    "schirm": "fahrgemeinschaft",
+    "schritte": [
+     {
+      "klick": "fg.vorschlag-bestaetigen",
+      "nav": true
+     },
+     {
+      "klick": "fg.bestaetigen"
+     }
     ]
    }
   },
@@ -1526,13 +1606,13 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "plan",
+     "schirm": "ma-tab:plan",
      "anker": "mitarbeiter-schicht-bestaetigen",
      "zustand": "bestätigt"
     },
     {
      "profil": "einsatzleiter",
-     "schirm": "plan",
+     "schirm": "ma-tab:plan",
      "anker": "wochenplan.zeile",
      "zustand": "bestätigt"
     },
@@ -1570,6 +1650,12 @@
     "familie": "be/mitarbeiter-1.mjs",
     "anker": [
      "mitarbeiter-schicht-bestaetigen"
+    ],
+    "schirm": "ma-tab:plan",
+    "schritte": [
+     {
+      "klick": "bestaetigung.ja"
+     }
     ]
    }
   },
@@ -1611,13 +1697,13 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "plan",
+     "schirm": "ma-tab:plan",
      "anker": "mitarbeiter-schicht-bestaetigen",
      "zustand": "bestätigt"
     },
     {
      "profil": "einsatzleiter",
-     "schirm": "plan",
+     "schirm": "ma-tab:plan",
      "anker": "wochenplan.zeile",
      "zustand": "bestätigt"
     },
@@ -1655,6 +1741,12 @@
     "familie": "be/mitarbeiter-1.mjs",
     "anker": [
      "mitarbeiter-schicht-bestaetigen"
+    ],
+    "schirm": "ma-tab:plan",
+    "schritte": [
+     {
+      "klick": "bestaetigung.ja"
+     }
     ]
    }
   },
@@ -1696,13 +1788,13 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "plan",
+     "schirm": "ma-tab:plan",
      "anker": "mitarbeiter-schicht-bestaetigen",
      "zustand": "bestätigt"
     },
     {
      "profil": "einsatzleiter",
-     "schirm": "plan",
+     "schirm": "ma-tab:plan",
      "anker": "wochenplan.zeile",
      "zustand": "bestätigt"
     },
@@ -1740,6 +1832,12 @@
     "familie": "be/mitarbeiter-1.mjs",
     "anker": [
      "mitarbeiter-schicht-bestaetigen"
+    ],
+    "schirm": "ma-tab:plan",
+    "schritte": [
+     {
+      "klick": "bestaetigung.ja"
+     }
     ]
    }
   },
@@ -1781,13 +1879,13 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "plan",
+     "schirm": "ma-tab:plan",
      "anker": "mitarbeiter-schicht-bestaetigen",
      "zustand": "bestätigt"
     },
     {
      "profil": "einsatzleiter",
-     "schirm": "plan",
+     "schirm": "ma-tab:plan",
      "anker": "wochenplan.zeile",
      "zustand": "bestätigt"
     },
@@ -1825,6 +1923,12 @@
     "familie": "be/mitarbeiter-1.mjs",
     "anker": [
      "mitarbeiter-schicht-bestaetigen"
+    ],
+    "schirm": "ma-tab:plan",
+    "schritte": [
+     {
+      "klick": "bestaetigung.ja"
+     }
     ]
    }
   },
@@ -1866,13 +1970,13 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "plan",
+     "schirm": "ma-tab:plan",
      "anker": "mitarbeiter-schicht-bestaetigen",
      "zustand": "bestätigt"
     },
     {
      "profil": "einsatzleiter",
-     "schirm": "plan",
+     "schirm": "ma-tab:plan",
      "anker": "wochenplan.zeile",
      "zustand": "bestätigt"
     },
@@ -1910,6 +2014,12 @@
     "familie": "be/mitarbeiter-1.mjs",
     "anker": [
      "mitarbeiter-schicht-bestaetigen"
+    ],
+    "schirm": "ma-tab:plan",
+    "schritte": [
+     {
+      "klick": "bestaetigung.ja"
+     }
     ]
    }
   },
@@ -1951,13 +2061,13 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "plan",
+     "schirm": "ma-tab:plan",
      "anker": "mitarbeiter-schicht-bestaetigen",
      "zustand": "bestätigt"
     },
     {
      "profil": "einsatzleiter",
-     "schirm": "plan",
+     "schirm": "ma-tab:plan",
      "anker": "wochenplan.zeile",
      "zustand": "bestätigt"
     },
@@ -1995,6 +2105,12 @@
     "familie": "be/mitarbeiter-1.mjs",
     "anker": [
      "mitarbeiter-schicht-bestaetigen"
+    ],
+    "schirm": "ma-tab:plan",
+    "schritte": [
+     {
+      "klick": "bestaetigung.ja"
+     }
     ]
    }
   },
@@ -2036,7 +2152,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte hors Sweep dispoNachricht.senden (src/legacy/App.jsx:1928) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans en inventer un"
    },
    "text": "M15 signale un problème sur sa Fahrgemeinschaft"
   },
@@ -2078,13 +2195,13 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "plan",
+     "schirm": "ma-tab:plan",
      "anker": "mitarbeiter-schicht-bestaetigen",
      "zustand": "bestätigt"
     },
     {
      "profil": "einsatzleiter",
-     "schirm": "plan",
+     "schirm": "ma-tab:plan",
      "anker": "wochenplan.zeile",
      "zustand": "bestätigt"
     },
@@ -2122,6 +2239,12 @@
     "familie": "be/mitarbeiter-1.mjs",
     "anker": [
      "mitarbeiter-schicht-bestaetigen"
+    ],
+    "schirm": "ma-tab:plan",
+    "schritte": [
+     {
+      "klick": "bestaetigung.ja"
+     }
     ]
    }
   },
@@ -2163,13 +2286,13 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "plan",
+     "schirm": "ma-tab:plan",
      "anker": "mitarbeiter-schicht-bestaetigen",
      "zustand": "bestätigt"
     },
     {
      "profil": "einsatzleiter",
-     "schirm": "plan",
+     "schirm": "ma-tab:plan",
      "anker": "wochenplan.zeile",
      "zustand": "bestätigt"
     },
@@ -2207,6 +2330,12 @@
     "familie": "be/mitarbeiter-1.mjs",
     "anker": [
      "mitarbeiter-schicht-bestaetigen"
+    ],
+    "schirm": "ma-tab:plan",
+    "schritte": [
+     {
+      "klick": "bestaetigung.ja"
+     }
     ]
    }
   },
@@ -2248,13 +2377,13 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "plan",
+     "schirm": "ma-tab:plan",
      "anker": "mitarbeiter-schicht-bestaetigen",
      "zustand": "bestätigt"
     },
     {
      "profil": "einsatzleiter",
-     "schirm": "plan",
+     "schirm": "ma-tab:plan",
      "anker": "wochenplan.zeile",
      "zustand": "bestätigt"
     },
@@ -2292,6 +2421,12 @@
     "familie": "be/mitarbeiter-1.mjs",
     "anker": [
      "mitarbeiter-schicht-bestaetigen"
+    ],
+    "schirm": "ma-tab:plan",
+    "schritte": [
+     {
+      "klick": "bestaetigung.ja"
+     }
     ]
    }
   },
@@ -2333,13 +2468,13 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "plan",
+     "schirm": "ma-tab:plan",
      "anker": "mitarbeiter-schicht-bestaetigen",
      "zustand": "bestätigt"
     },
     {
      "profil": "einsatzleiter",
-     "schirm": "plan",
+     "schirm": "ma-tab:plan",
      "anker": "wochenplan.zeile",
      "zustand": "bestätigt"
     },
@@ -2377,6 +2512,12 @@
     "familie": "be/mitarbeiter-1.mjs",
     "anker": [
      "mitarbeiter-schicht-bestaetigen"
+    ],
+    "schirm": "ma-tab:plan",
+    "schritte": [
+     {
+      "klick": "bestaetigung.ja"
+     }
     ]
    }
   },
@@ -2418,13 +2559,13 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "plan",
+     "schirm": "ma-tab:plan",
      "anker": "mitarbeiter-schicht-bestaetigen",
      "zustand": "bestätigt"
     },
     {
      "profil": "einsatzleiter",
-     "schirm": "plan",
+     "schirm": "ma-tab:plan",
      "anker": "wochenplan.zeile",
      "zustand": "bestätigt"
     },
@@ -2462,6 +2603,12 @@
     "familie": "be/mitarbeiter-1.mjs",
     "anker": [
      "mitarbeiter-schicht-bestaetigen"
+    ],
+    "schirm": "ma-tab:plan",
+    "schritte": [
+     {
+      "klick": "bestaetigung.ja"
+     }
     ]
    }
   },
@@ -2503,13 +2650,13 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "plan",
+     "schirm": "ma-tab:plan",
      "anker": "mitarbeiter-schicht-bestaetigen",
      "zustand": "bestätigt"
     },
     {
      "profil": "einsatzleiter",
-     "schirm": "plan",
+     "schirm": "ma-tab:plan",
      "anker": "wochenplan.zeile",
      "zustand": "bestätigt"
     },
@@ -2547,6 +2694,12 @@
     "familie": "be/mitarbeiter-1.mjs",
     "anker": [
      "mitarbeiter-schicht-bestaetigen"
+    ],
+    "schirm": "ma-tab:plan",
+    "schritte": [
+     {
+      "klick": "bestaetigung.ja"
+     }
     ]
    }
   },
@@ -2588,13 +2741,13 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "plan",
+     "schirm": "ma-tab:plan",
      "anker": "mitarbeiter-schicht-bestaetigen",
      "zustand": "bestätigt"
     },
     {
      "profil": "einsatzleiter",
-     "schirm": "plan",
+     "schirm": "ma-tab:plan",
      "anker": "wochenplan.zeile",
      "zustand": "bestätigt"
     },
@@ -2632,6 +2785,12 @@
     "familie": "be/mitarbeiter-1.mjs",
     "anker": [
      "mitarbeiter-schicht-bestaetigen"
+    ],
+    "schirm": "ma-tab:plan",
+    "schritte": [
+     {
+      "klick": "bestaetigung.ja"
+     }
     ]
    }
   },
@@ -2673,13 +2832,13 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "plan",
+     "schirm": "ma-tab:plan",
      "anker": "mitarbeiter-schicht-bestaetigen",
      "zustand": "bestätigt"
     },
     {
      "profil": "einsatzleiter",
-     "schirm": "plan",
+     "schirm": "ma-tab:plan",
      "anker": "wochenplan.zeile",
      "zustand": "bestätigt"
     },
@@ -2717,6 +2876,12 @@
     "familie": "be/mitarbeiter-1.mjs",
     "anker": [
      "mitarbeiter-schicht-bestaetigen"
+    ],
+    "schirm": "ma-tab:plan",
+    "schritte": [
+     {
+      "klick": "bestaetigung.ja"
+     }
     ]
    }
   },
@@ -2727,7 +2892,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte hors Sweep anwesenheit.fahrtStatusMelden (src/legacy/App.jsx:2113) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans en inventer un"
    },
    "id": "2026-11-28|mitarbeiter|anwesenheit-unterwegs|M01-B05-0600#v3",
    "uhr": "2026-11-28T05:45",
@@ -2756,7 +2922,7 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "heute",
+     "schirm": "ma-tab:heute",
      "anker": "mitarbeiter-anwesenheit",
      "zustand": "unterwegs"
     },
@@ -2786,7 +2952,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte hors Sweep anwesenheit.fahrtStatusMelden (src/legacy/App.jsx:2113) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans en inventer un"
    },
    "id": "2026-11-28|mitarbeiter|anwesenheit-unterwegs|M02-B05-0600#v3",
    "uhr": "2026-11-28T05:45",
@@ -2815,7 +2982,7 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "heute",
+     "schirm": "ma-tab:heute",
      "anker": "mitarbeiter-anwesenheit",
      "zustand": "unterwegs"
     },
@@ -2845,7 +3012,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte hors Sweep anwesenheit.fahrtStatusMelden (src/legacy/App.jsx:2113) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans en inventer un"
    },
    "id": "2026-11-28|mitarbeiter|anwesenheit-unterwegs|M03-B01-0600#v3",
    "uhr": "2026-11-28T05:45",
@@ -2874,7 +3042,7 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "heute",
+     "schirm": "ma-tab:heute",
      "anker": "mitarbeiter-anwesenheit",
      "zustand": "unterwegs"
     },
@@ -2904,7 +3072,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte hors Sweep anwesenheit.fahrtStatusMelden (src/legacy/App.jsx:2113) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans en inventer un"
    },
    "id": "2026-11-28|mitarbeiter|anwesenheit-unterwegs|M04-B01-0600#v3",
    "uhr": "2026-11-28T05:45",
@@ -2933,7 +3102,7 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "heute",
+     "schirm": "ma-tab:heute",
      "anker": "mitarbeiter-anwesenheit",
      "zustand": "unterwegs"
     },
@@ -2963,7 +3132,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte hors Sweep anwesenheit.fahrtStatusMelden (src/legacy/App.jsx:2113) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans en inventer un"
    },
    "id": "2026-11-28|mitarbeiter|anwesenheit-unterwegs|M05-B01-0600#v3",
    "uhr": "2026-11-28T05:45",
@@ -2992,7 +3162,7 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "heute",
+     "schirm": "ma-tab:heute",
      "anker": "mitarbeiter-anwesenheit",
      "zustand": "unterwegs"
     },
@@ -3022,7 +3192,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte hors Sweep anwesenheit.fahrtStatusMelden (src/legacy/App.jsx:2113) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans en inventer un"
    },
    "id": "2026-11-28|mitarbeiter|anwesenheit-unterwegs|M06-B02-0600#v3",
    "uhr": "2026-11-28T05:45",
@@ -3051,7 +3222,7 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "heute",
+     "schirm": "ma-tab:heute",
      "anker": "mitarbeiter-anwesenheit",
      "zustand": "unterwegs"
     },
@@ -3081,7 +3252,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte hors Sweep anwesenheit.fahrtStatusMelden (src/legacy/App.jsx:2113) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans en inventer un"
    },
    "id": "2026-11-28|mitarbeiter|anwesenheit-unterwegs|M07-B06-0600#v3",
    "uhr": "2026-11-28T05:45",
@@ -3110,7 +3282,7 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "heute",
+     "schirm": "ma-tab:heute",
      "anker": "mitarbeiter-anwesenheit",
      "zustand": "unterwegs"
     },
@@ -3140,7 +3312,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte hors Sweep anwesenheit.fahrtStatusMelden (src/legacy/App.jsx:2113) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans en inventer un"
    },
    "id": "2026-11-28|mitarbeiter|anwesenheit-unterwegs|M08-B03-0600#v3",
    "uhr": "2026-11-28T05:45",
@@ -3169,7 +3342,7 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "heute",
+     "schirm": "ma-tab:heute",
      "anker": "mitarbeiter-anwesenheit",
      "zustand": "unterwegs"
     },
@@ -3199,7 +3372,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte hors Sweep anwesenheit.fahrtStatusMelden (src/legacy/App.jsx:2113) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans en inventer un"
    },
    "id": "2026-11-28|mitarbeiter|anwesenheit-unterwegs|M09-B02-0600#v3",
    "uhr": "2026-11-28T05:45",
@@ -3228,7 +3402,7 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "heute",
+     "schirm": "ma-tab:heute",
      "anker": "mitarbeiter-anwesenheit",
      "zustand": "unterwegs"
     },
@@ -3258,7 +3432,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte hors Sweep anwesenheit.fahrtStatusMelden (src/legacy/App.jsx:2113) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans en inventer un"
    },
    "id": "2026-11-28|mitarbeiter|anwesenheit-unterwegs|M11-B03-0600#v3",
    "uhr": "2026-11-28T05:45",
@@ -3287,7 +3462,7 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "heute",
+     "schirm": "ma-tab:heute",
      "anker": "mitarbeiter-anwesenheit",
      "zustand": "unterwegs"
     },
@@ -3317,7 +3492,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte hors Sweep anwesenheit.fahrtStatusMelden (src/legacy/App.jsx:2113) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans en inventer un"
    },
    "id": "2026-11-28|mitarbeiter|anwesenheit-unterwegs|M12-B04-0600#v3",
    "uhr": "2026-11-28T05:45",
@@ -3346,7 +3522,7 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "heute",
+     "schirm": "ma-tab:heute",
      "anker": "mitarbeiter-anwesenheit",
      "zustand": "unterwegs"
     },
@@ -3376,7 +3552,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte hors Sweep anwesenheit.fahrtStatusMelden (src/legacy/App.jsx:2113) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans en inventer un"
    },
    "id": "2026-11-28|mitarbeiter|anwesenheit-unterwegs|M13-B04-0600#v3",
    "uhr": "2026-11-28T05:45",
@@ -3405,7 +3582,7 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "heute",
+     "schirm": "ma-tab:heute",
      "anker": "mitarbeiter-anwesenheit",
      "zustand": "unterwegs"
     },
@@ -3435,7 +3612,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte hors Sweep anwesenheit.fahrtStatusMelden (src/legacy/App.jsx:2113) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans en inventer un"
    },
    "id": "2026-11-28|mitarbeiter|anwesenheit-unterwegs|M14-B06-0600#v3",
    "uhr": "2026-11-28T05:45",
@@ -3464,7 +3642,7 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "heute",
+     "schirm": "ma-tab:heute",
      "anker": "mitarbeiter-anwesenheit",
      "zustand": "unterwegs"
     },
@@ -3494,7 +3672,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte hors Sweep anwesenheit.fahrtStatusMelden (src/legacy/App.jsx:2113) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans en inventer un"
    },
    "id": "2026-11-28|mitarbeiter|anwesenheit-unterwegs|M15-B06-0600#v3",
    "uhr": "2026-11-28T05:45",
@@ -3523,7 +3702,7 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "heute",
+     "schirm": "ma-tab:heute",
      "anker": "mitarbeiter-anwesenheit",
      "zustand": "unterwegs"
     },
@@ -3569,7 +3748,7 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "antr",
+     "schirm": "ma-tab:antr",
      "anker": "einsatzleiter-antr-au-fehlt"
     }
    ],
@@ -3600,7 +3779,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte hors Sweep anwesenheit.fahrtStatusMelden (src/legacy/App.jsx:2113) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans en inventer un"
    },
    "id": "2026-11-28|mitarbeiter|anwesenheit-vorort|M01-B05-0600#v3",
    "uhr": "2026-11-28T06:00",
@@ -3629,7 +3809,7 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "heute",
+     "schirm": "ma-tab:heute",
      "anker": "mitarbeiter-anwesenheit",
      "zustand": "vor Ort"
     },
@@ -3659,7 +3839,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte hors Sweep anwesenheit.fahrtStatusMelden (src/legacy/App.jsx:2113) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans en inventer un"
    },
    "id": "2026-11-28|mitarbeiter|anwesenheit-vorort|M02-B05-0600#v3",
    "uhr": "2026-11-28T06:00",
@@ -3688,7 +3869,7 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "heute",
+     "schirm": "ma-tab:heute",
      "anker": "mitarbeiter-anwesenheit",
      "zustand": "vor Ort"
     },
@@ -3718,7 +3899,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte hors Sweep anwesenheit.fahrtStatusMelden (src/legacy/App.jsx:2113) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans en inventer un"
    },
    "id": "2026-11-28|mitarbeiter|anwesenheit-vorort|M03-B01-0600#v3",
    "uhr": "2026-11-28T06:00",
@@ -3747,7 +3929,7 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "heute",
+     "schirm": "ma-tab:heute",
      "anker": "mitarbeiter-anwesenheit",
      "zustand": "vor Ort"
     },
@@ -3777,7 +3959,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte hors Sweep anwesenheit.fahrtStatusMelden (src/legacy/App.jsx:2113) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans en inventer un"
    },
    "id": "2026-11-28|mitarbeiter|anwesenheit-vorort|M04-B01-0600#v3",
    "uhr": "2026-11-28T06:00",
@@ -3806,7 +3989,7 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "heute",
+     "schirm": "ma-tab:heute",
      "anker": "mitarbeiter-anwesenheit",
      "zustand": "vor Ort"
     },
@@ -3836,7 +4019,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte hors Sweep anwesenheit.fahrtStatusMelden (src/legacy/App.jsx:2113) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans en inventer un"
    },
    "id": "2026-11-28|mitarbeiter|anwesenheit-vorort|M05-B01-0600#v3",
    "uhr": "2026-11-28T06:00",
@@ -3865,7 +4049,7 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "heute",
+     "schirm": "ma-tab:heute",
      "anker": "mitarbeiter-anwesenheit",
      "zustand": "vor Ort"
     },
@@ -3895,7 +4079,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte hors Sweep anwesenheit.fahrtStatusMelden (src/legacy/App.jsx:2113) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans en inventer un"
    },
    "id": "2026-11-28|mitarbeiter|anwesenheit-vorort|M06-B02-0600#v3",
    "uhr": "2026-11-28T06:00",
@@ -3924,7 +4109,7 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "heute",
+     "schirm": "ma-tab:heute",
      "anker": "mitarbeiter-anwesenheit",
      "zustand": "vor Ort"
     },
@@ -3954,7 +4139,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte hors Sweep anwesenheit.fahrtStatusMelden (src/legacy/App.jsx:2113) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans en inventer un"
    },
    "id": "2026-11-28|mitarbeiter|anwesenheit-vorort|M07-B06-0600#v3",
    "uhr": "2026-11-28T06:00",
@@ -3983,7 +4169,7 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "heute",
+     "schirm": "ma-tab:heute",
      "anker": "mitarbeiter-anwesenheit",
      "zustand": "vor Ort"
     },
@@ -4013,7 +4199,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte hors Sweep anwesenheit.fahrtStatusMelden (src/legacy/App.jsx:2113) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans en inventer un"
    },
    "id": "2026-11-28|mitarbeiter|anwesenheit-vorort|M08-B03-0600#v3",
    "uhr": "2026-11-28T06:00",
@@ -4042,7 +4229,7 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "heute",
+     "schirm": "ma-tab:heute",
      "anker": "mitarbeiter-anwesenheit",
      "zustand": "vor Ort"
     },
@@ -4072,7 +4259,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte hors Sweep anwesenheit.fahrtStatusMelden (src/legacy/App.jsx:2113) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans en inventer un"
    },
    "id": "2026-11-28|mitarbeiter|anwesenheit-vorort|M09-B02-0600#v3",
    "uhr": "2026-11-28T06:00",
@@ -4101,7 +4289,7 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "heute",
+     "schirm": "ma-tab:heute",
      "anker": "mitarbeiter-anwesenheit",
      "zustand": "vor Ort"
     },
@@ -4131,7 +4319,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte hors Sweep anwesenheit.fahrtStatusMelden (src/legacy/App.jsx:2113) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans en inventer un"
    },
    "id": "2026-11-28|mitarbeiter|anwesenheit-vorort|M11-B03-0600#v3",
    "uhr": "2026-11-28T06:00",
@@ -4160,7 +4349,7 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "heute",
+     "schirm": "ma-tab:heute",
      "anker": "mitarbeiter-anwesenheit",
      "zustand": "vor Ort"
     },
@@ -4190,7 +4379,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte hors Sweep anwesenheit.fahrtStatusMelden (src/legacy/App.jsx:2113) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans en inventer un"
    },
    "id": "2026-11-28|mitarbeiter|anwesenheit-vorort|M12-B04-0600#v3",
    "uhr": "2026-11-28T06:00",
@@ -4219,7 +4409,7 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "heute",
+     "schirm": "ma-tab:heute",
      "anker": "mitarbeiter-anwesenheit",
      "zustand": "vor Ort"
     },
@@ -4249,7 +4439,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte hors Sweep anwesenheit.fahrtStatusMelden (src/legacy/App.jsx:2113) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans en inventer un"
    },
    "id": "2026-11-28|mitarbeiter|anwesenheit-vorort|M13-B04-0600#v3",
    "uhr": "2026-11-28T06:00",
@@ -4278,7 +4469,7 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "heute",
+     "schirm": "ma-tab:heute",
      "anker": "mitarbeiter-anwesenheit",
      "zustand": "vor Ort"
     },
@@ -4308,7 +4499,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte hors Sweep anwesenheit.fahrtStatusMelden (src/legacy/App.jsx:2113) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans en inventer un"
    },
    "id": "2026-11-28|mitarbeiter|anwesenheit-vorort|M14-B06-0600#v3",
    "uhr": "2026-11-28T06:00",
@@ -4337,7 +4529,7 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "heute",
+     "schirm": "ma-tab:heute",
      "anker": "mitarbeiter-anwesenheit",
      "zustand": "vor Ort"
     },
@@ -4367,7 +4559,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte hors Sweep anwesenheit.fahrtStatusMelden (src/legacy/App.jsx:2113) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans en inventer un"
    },
    "id": "2026-11-28|mitarbeiter|anwesenheit-vorort|M15-B06-0600#v3",
    "uhr": "2026-11-28T06:00",
@@ -4396,7 +4589,7 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "heute",
+     "schirm": "ma-tab:heute",
      "anker": "mitarbeiter-anwesenheit",
      "zustand": "vor Ort"
     },
@@ -4426,7 +4619,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "kraftstoffRepository.einreichen : le Stepper du Mitarbeiter (src/modules/kraftstoff/components/KraftstoffAnfrage.jsx) ne porte AUCUNE ancre sur le bouton d'une Schicht de la liste (l.499-511, <button className=\"kfs-schicht\" ...> sans data-anker ni data-testid) : rien ne permet de viser CELLE qui correspond à eingabe.schicht (baustelle+datum) plutôt qu'une autre. Le bouton d'envoi final (l.793, « ⛽ Anfrage senden ») n'a lui non plus aucune ancre. Sans ancre par ligne ni sur l'envoi, aucun pas « klick »/« waehle » stable ne peut être écrit sans en inventer une."
    },
    "id": "2026-11-28|mitarbeiter|kraftstoff-anfrage|nr2#v3",
    "uhr": "2026-11-28T06:30",
@@ -4466,7 +4660,7 @@
     },
     {
      "profil": "mitarbeiter",
-     "schirm": "heute",
+     "schirm": "ma-tab:heute",
      "anker": "mitarbeiter-kraftstoff-anfrage"
     }
    ],
@@ -4499,7 +4693,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "kraftstoffRepository.einreichen : le Stepper du Mitarbeiter (src/modules/kraftstoff/components/KraftstoffAnfrage.jsx) ne porte AUCUNE ancre sur le bouton d'une Schicht de la liste (l.499-511, <button className=\"kfs-schicht\" ...> sans data-anker ni data-testid) : rien ne permet de viser CELLE qui correspond à eingabe.schicht (baustelle+datum) plutôt qu'une autre. Le bouton d'envoi final (l.793, « ⛽ Anfrage senden ») n'a lui non plus aucune ancre. Sans ancre par ligne ni sur l'envoi, aucun pas « klick »/« waehle » stable ne peut être écrit sans en inventer une."
    },
    "id": "2026-11-28|mitarbeiter|kraftstoff-anfrage|nr10#v3",
    "uhr": "2026-11-28T06:31",
@@ -4539,7 +4734,7 @@
     },
     {
      "profil": "mitarbeiter",
-     "schirm": "heute",
+     "schirm": "ma-tab:heute",
      "anker": "mitarbeiter-kraftstoff-anfrage"
     }
    ],
@@ -4572,7 +4767,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "kraftstoffRepository.einreichen : le Stepper du Mitarbeiter (src/modules/kraftstoff/components/KraftstoffAnfrage.jsx) ne porte AUCUNE ancre sur le bouton d'une Schicht de la liste (l.499-511, <button className=\"kfs-schicht\" ...> sans data-anker ni data-testid) : rien ne permet de viser CELLE qui correspond à eingabe.schicht (baustelle+datum) plutôt qu'une autre. Le bouton d'envoi final (l.793, « ⛽ Anfrage senden ») n'a lui non plus aucune ancre. Sans ancre par ligne ni sur l'envoi, aucun pas « klick »/« waehle » stable ne peut être écrit sans en inventer une."
    },
    "id": "2026-11-28|mitarbeiter|kraftstoff-anfrage|nr21#v3",
    "uhr": "2026-11-28T06:32",
@@ -4612,7 +4808,7 @@
     },
     {
      "profil": "mitarbeiter",
-     "schirm": "heute",
+     "schirm": "ma-tab:heute",
      "anker": "mitarbeiter-kraftstoff-anfrage"
     }
    ],
@@ -4645,7 +4841,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte materialRepository.bewegungBuchen : le seul appel réel vient de src/modules/material/components/MaterialAktionSheet.jsx:176 (confirmé par le champ `aufruf` du geste lui-même). Le formulaire « Ausgabe » qui y mène (MaterialAktionSheet.jsx:275-340 : Baustelle, Menge, Übergabeart, Empfänger, Zustand) et le bouton « ✓ Ausgabe verbindlich buchen » (ligne 339) ne portent AUCUN data-anker, data-testid ni id — rien à viser par klick/fuelle/waehle. De plus eingabe.uebergabeArt vaut « qr », une valeur qu'aucune option du JosanWahl « Übergabeart » (lignes 285-288 : seulement « direkt » et « depot », et src/modules/material/repository.js:778 ne connaît pas d'autre valeur par défaut) ne porte : même avec une ancre, ce choix ne pourrait pas être rejoué tel quel."
    },
    "id": "2026-11-28|material|ausgabe-qr|warn-M05#v3",
    "uhr": "2026-11-28T07:00",
@@ -4684,12 +4881,12 @@
     },
     {
      "profil": "mitarbeiter",
-     "schirm": "material",
+     "schirm": "ma-tab:material",
      "anker": "mitarbeiter-material-uebergabe"
     },
     {
      "profil": "einsatzleiter",
-     "schirm": "plan",
+     "schirm": "ma-tab:plan",
      "anker": "einsatzleiter-plan-material-auto"
     }
    ],
@@ -4721,7 +4918,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte chatRepository.senden (src/modules/chat/repository.js, appelée depuis src/modules/chat/hooks.js:46) : le composeur réel du Mitarbeiter, src/modules/chat/components/MaChatSchichten.jsx — textarea l.538 (className=\"inp chat-ta\") et bouton d'envoi l.554 (className=\"btn-prim sendbtn\", onClick={senden}) — ne porte ni data-anker ni data-testid ; \"sendbtn\" n'est en outre pas une classe propre à cet écran (src/legacy/App.jsx porte la même classe sur un autre bouton d'envoi, l.20882). Vérifié aussi côté service (DispoChatFaeden.jsx, DispoPosteingang.jsx) pour le profil « lohn » : même constat, aucune ancre. Excusé plutôt qu'inventé."
    },
    "id": "2026-11-28|mitarbeiter|chat-gruppe|M03-B01#v3",
    "uhr": "2026-11-28T07:00",
@@ -4743,7 +4941,7 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "chat",
+     "schirm": "ma-tab:chat",
      "anker": "mitarbeiter-chat-schicht"
     }
    ],
@@ -4773,7 +4971,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte materialRepository.bewegungBuchen : le seul appel réel vient de src/modules/material/components/MaterialAktionSheet.jsx:176 (confirmé par le champ `aufruf` du geste lui-même). Le formulaire « Ausgabe » qui y mène (MaterialAktionSheet.jsx:275-340 : Baustelle, Menge, Übergabeart, Empfänger, Zustand) et le bouton « ✓ Ausgabe verbindlich buchen » (ligne 339) ne portent AUCUN data-anker, data-testid ni id — rien à viser par klick/fuelle/waehle. De plus eingabe.uebergabeArt vaut « qr », une valeur qu'aucune option du JosanWahl « Übergabeart » (lignes 285-288 : seulement « direkt » et « depot », et src/modules/material/repository.js:778 ne connaît pas d'autre valeur par défaut) ne porte : même avec une ancre, ce choix ne pourrait pas être rejoué tel quel."
    },
    "id": "2026-11-28|material|ausgabe-qr|signal-M01#v3",
    "uhr": "2026-11-28T07:01",
@@ -4812,12 +5011,12 @@
     },
     {
      "profil": "mitarbeiter",
-     "schirm": "material",
+     "schirm": "ma-tab:material",
      "anker": "mitarbeiter-material-uebergabe"
     },
     {
      "profil": "einsatzleiter",
-     "schirm": "plan",
+     "schirm": "ma-tab:plan",
      "anker": "einsatzleiter-plan-material-auto"
     }
    ],
@@ -4849,7 +5048,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte materialRepository.bewegungBuchen : le seul appel réel vient de src/modules/material/components/MaterialAktionSheet.jsx:176 (confirmé par le champ `aufruf` du geste lui-même). Le formulaire « Ausgabe » qui y mène (MaterialAktionSheet.jsx:275-340 : Baustelle, Menge, Übergabeart, Empfänger, Zustand) et le bouton « ✓ Ausgabe verbindlich buchen » (ligne 339) ne portent AUCUN data-anker, data-testid ni id — rien à viser par klick/fuelle/waehle. De plus eingabe.uebergabeArt vaut « qr », une valeur qu'aucune option du JosanWahl « Übergabeart » (lignes 285-288 : seulement « direkt » et « depot », et src/modules/material/repository.js:778 ne connaît pas d'autre valeur par défaut) ne porte : même avec une ancre, ce choix ne pourrait pas être rejoué tel quel."
    },
    "id": "2026-11-28|material|ausgabe-qr|funk-M03#v3",
    "uhr": "2026-11-28T07:02",
@@ -4888,12 +5088,12 @@
     },
     {
      "profil": "mitarbeiter",
-     "schirm": "material",
+     "schirm": "ma-tab:material",
      "anker": "mitarbeiter-material-uebergabe"
     },
     {
      "profil": "einsatzleiter",
-     "schirm": "plan",
+     "schirm": "ma-tab:plan",
      "anker": "einsatzleiter-plan-material-auto"
     }
    ],
@@ -4925,7 +5125,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte materialRepository.bewegungBuchen : le seul appel réel vient de src/modules/material/components/MaterialAktionSheet.jsx:176 (confirmé par le champ `aufruf` du geste lui-même). Le formulaire « Ausgabe » qui y mène (MaterialAktionSheet.jsx:275-340 : Baustelle, Menge, Übergabeart, Empfänger, Zustand) et le bouton « ✓ Ausgabe verbindlich buchen » (ligne 339) ne portent AUCUN data-anker, data-testid ni id — rien à viser par klick/fuelle/waehle. De plus eingabe.uebergabeArt vaut « qr », une valeur qu'aucune option du JosanWahl « Übergabeart » (lignes 285-288 : seulement « direkt » et « depot », et src/modules/material/repository.js:778 ne connaît pas d'autre valeur par défaut) ne porte : même avec une ancre, ce choix ne pourrait pas être rejoué tel quel."
    },
    "id": "2026-11-28|material|ausgabe-qr|funk-M09#v3",
    "uhr": "2026-11-28T07:03",
@@ -4964,12 +5165,12 @@
     },
     {
      "profil": "mitarbeiter",
-     "schirm": "material",
+     "schirm": "ma-tab:material",
      "anker": "mitarbeiter-material-uebergabe"
     },
     {
      "profil": "einsatzleiter",
-     "schirm": "plan",
+     "schirm": "ma-tab:plan",
      "anker": "einsatzleiter-plan-material-auto"
     }
    ],
@@ -5001,7 +5202,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte chatRepository.senden (src/modules/chat/repository.js, appelée depuis src/modules/chat/hooks.js:46) : le composeur réel du Mitarbeiter, src/modules/chat/components/MaChatSchichten.jsx — textarea l.538 (className=\"inp chat-ta\") et bouton d'envoi l.554 (className=\"btn-prim sendbtn\", onClick={senden}) — ne porte ni data-anker ni data-testid ; \"sendbtn\" n'est en outre pas une classe propre à cet écran (src/legacy/App.jsx porte la même classe sur un autre bouton d'envoi, l.20882). Vérifié aussi côté service (DispoChatFaeden.jsx, DispoPosteingang.jsx) pour le profil « lohn » : même constat, aucune ancre. Excusé plutôt qu'inventé."
    },
    "id": "2026-11-28|mitarbeiter|chat-antwort|M03-B01#v3",
    "uhr": "2026-11-28T07:03",
@@ -5023,7 +5225,7 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "chat",
+     "schirm": "ma-tab:chat",
      "anker": "mitarbeiter-chat-schicht"
     }
    ],
@@ -5055,7 +5257,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte materialRepository.bewegungBuchen : le seul appel réel vient de src/modules/material/components/MaterialAktionSheet.jsx:176 (confirmé par le champ `aufruf` du geste lui-même). Le formulaire « Ausgabe » qui y mène (MaterialAktionSheet.jsx:275-340 : Baustelle, Menge, Übergabeart, Empfänger, Zustand) et le bouton « ✓ Ausgabe verbindlich buchen » (ligne 339) ne portent AUCUN data-anker, data-testid ni id — rien à viser par klick/fuelle/waehle. De plus eingabe.uebergabeArt vaut « qr », une valeur qu'aucune option du JosanWahl « Übergabeart » (lignes 285-288 : seulement « direkt » et « depot », et src/modules/material/repository.js:778 ne connaît pas d'autre valeur par défaut) ne porte : même avec une ancre, ce choix ne pourrait pas être rejoué tel quel."
    },
    "id": "2026-11-28|material|ausgabe-qr|koffer-M11#v3",
    "uhr": "2026-11-28T07:04",
@@ -5094,12 +5297,12 @@
     },
     {
      "profil": "mitarbeiter",
-     "schirm": "material",
+     "schirm": "ma-tab:material",
      "anker": "mitarbeiter-material-uebergabe"
     },
     {
      "profil": "einsatzleiter",
-     "schirm": "plan",
+     "schirm": "ma-tab:plan",
      "anker": "einsatzleiter-plan-material-auto"
     }
    ],
@@ -5131,7 +5334,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte chatRepository.senden (src/modules/chat/repository.js, appelée depuis src/modules/chat/hooks.js:46) : le composeur réel du Mitarbeiter, src/modules/chat/components/MaChatSchichten.jsx — textarea l.538 (className=\"inp chat-ta\") et bouton d'envoi l.554 (className=\"btn-prim sendbtn\", onClick={senden}) — ne porte ni data-anker ni data-testid ; \"sendbtn\" n'est en outre pas une classe propre à cet écran (src/legacy/App.jsx porte la même classe sur un autre bouton d'envoi, l.20882). Vérifié aussi côté service (DispoChatFaeden.jsx, DispoPosteingang.jsx) pour le profil « lohn » : même constat, aucune ancre. Excusé plutôt qu'inventé."
    },
    "id": "2026-11-28|mitarbeiter|chat-privat|M03-B01#v3",
    "uhr": "2026-11-28T07:06",
@@ -5154,7 +5358,7 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "chat",
+     "schirm": "ma-tab:chat",
      "anker": "mitarbeiter-chat-schicht"
     }
    ],
@@ -5186,7 +5390,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte chatRepository.nachrichtBearbeiten (src/modules/chat/repository.js, appelée depuis src/modules/chat/hooks.js:56) : dans src/modules/chat/components/MaChatSchichten.jsx, le bouton ✎ qui ouvre l'édition (l.487-488), la textarea de correction (l.503, className=\"inp cell chat-ta-ed\") et le bouton « Speichern » (l.507, onClick={speichereKorrektur}) n'ont ni data-anker ni data-testid. Aucune ancre réelle ne couvre ce pas : excusé plutôt qu'inventé."
    },
    "id": "2026-11-28|mitarbeiter|chat-bearbeiten|M03-B01#v3",
    "uhr": "2026-11-28T07:10",
@@ -5214,7 +5419,7 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "chat",
+     "schirm": "ma-tab:chat",
      "anker": "mitarbeiter-chat-schicht"
     }
    ],
@@ -5246,7 +5451,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte chatRepository.nachrichtZuruecknehmen (src/modules/chat/repository.js, appelée depuis src/modules/chat/hooks.js:62) : dans src/modules/chat/components/MaChatSchichten.jsx, le bouton 🗑 (l.489-490, onClick={() => zieheZurueck(m)}) n'a ni data-anker ni data-testid ; il ouvre ensuite la boîte de question générique de la maison (zieheZurueck, l.311-327) qui ne porte pas non plus d'ancre propre à ce message. Aucune ancre réelle ne couvre ce pas : excusé plutôt qu'inventé."
    },
    "id": "2026-11-28|mitarbeiter|chat-loeschen|M03-B01#v3",
    "uhr": "2026-11-28T07:12",
@@ -5273,7 +5479,7 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "chat",
+     "schirm": "ma-tab:chat",
      "anker": "mitarbeiter-chat-schicht"
     }
    ],
@@ -5316,7 +5522,7 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "chat",
+     "schirm": "ma-tab:chat",
      "anker": "mitarbeiter-chat-schicht"
     }
    ],
@@ -5342,7 +5548,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "kraftstoffRepository.annehmen : le bouton « ✓ Annehmen » de src/modules/kraftstoff/components/LeitstandAnfragen.jsx:421 porte bien une ancre réelle (data-anker=\"kraftstoff.anfrage.annehmen\"), mais c'est LA MÊME chaîne sur CHAQUE carte AnfrageKarte de la liste — rien dans le DOM ne porte l'anfrageId ou le nom du Mitarbeiter pour distinguer « nr 1 » d'une autre. Une simulation de toute la fenêtre 2026-11-26→2026-12-02 (tous les gestes, dans l'ordre de `uhr`) montre qu'au moment de chaque `annehmen` de cette fenêtre il y a entre 2 et 7 Anfragen « eingereicht » ouvertes à la fois : cliquer la première ancre visible agirait presque toujours sur la MAUVAISE Anfrage. C'est exactement le cas « objet dont l'id ne se résout pas depuis eingabe seul » — décliné plutôt que fabriqué."
    },
    "id": "2026-11-28|kraftstoff|anfrage-annehmen|nr2#v3",
    "uhr": "2026-11-28T07:30",
@@ -5378,7 +5585,7 @@
     },
     {
      "profil": "mitarbeiter",
-     "schirm": "heute",
+     "schirm": "ma-tab:heute",
      "anker": "mitarbeiter-kraftstoff-anfrage",
      "zustand": "freigegeben"
     }
@@ -5414,7 +5621,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "kraftstoffRepository.annehmen : le bouton « ✓ Annehmen » de src/modules/kraftstoff/components/LeitstandAnfragen.jsx:421 porte bien une ancre réelle (data-anker=\"kraftstoff.anfrage.annehmen\"), mais c'est LA MÊME chaîne sur CHAQUE carte AnfrageKarte de la liste — rien dans le DOM ne porte l'anfrageId ou le nom du Mitarbeiter pour distinguer « nr 1 » d'une autre. Une simulation de toute la fenêtre 2026-11-26→2026-12-02 (tous les gestes, dans l'ordre de `uhr`) montre qu'au moment de chaque `annehmen` de cette fenêtre il y a entre 2 et 7 Anfragen « eingereicht » ouvertes à la fois : cliquer la première ancre visible agirait presque toujours sur la MAUVAISE Anfrage. C'est exactement le cas « objet dont l'id ne se résout pas depuis eingabe seul » — décliné plutôt que fabriqué."
    },
    "id": "2026-11-28|kraftstoff|anfrage-annehmen|nr10#v3",
    "uhr": "2026-11-28T07:31",
@@ -5450,7 +5658,7 @@
     },
     {
      "profil": "mitarbeiter",
-     "schirm": "heute",
+     "schirm": "ma-tab:heute",
      "anker": "mitarbeiter-kraftstoff-anfrage",
      "zustand": "freigegeben"
     }
@@ -5486,7 +5694,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "kraftstoffRepository.annehmen : le bouton « ✓ Annehmen » de src/modules/kraftstoff/components/LeitstandAnfragen.jsx:421 porte bien une ancre réelle (data-anker=\"kraftstoff.anfrage.annehmen\"), mais c'est LA MÊME chaîne sur CHAQUE carte AnfrageKarte de la liste — rien dans le DOM ne porte l'anfrageId ou le nom du Mitarbeiter pour distinguer « nr 1 » d'une autre. Une simulation de toute la fenêtre 2026-11-26→2026-12-02 (tous les gestes, dans l'ordre de `uhr`) montre qu'au moment de chaque `annehmen` de cette fenêtre il y a entre 2 et 7 Anfragen « eingereicht » ouvertes à la fois : cliquer la première ancre visible agirait presque toujours sur la MAUVAISE Anfrage. C'est exactement le cas « objet dont l'id ne se résout pas depuis eingabe seul » — décliné plutôt que fabriqué."
    },
    "id": "2026-11-28|kraftstoff|anfrage-annehmen|nr21#v3",
    "uhr": "2026-11-28T07:32",
@@ -5522,7 +5731,7 @@
     },
     {
      "profil": "mitarbeiter",
-     "schirm": "heute",
+     "schirm": "ma-tab:heute",
      "anker": "mitarbeiter-kraftstoff-anfrage",
      "zustand": "freigegeben"
     }
@@ -5581,7 +5790,7 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "chat",
+     "schirm": "ma-tab:chat",
      "anker": "mitarbeiter-chat-schicht"
     }
    ],
@@ -5667,7 +5876,7 @@
    "lesen": [
     {
      "profil": "material",
-     "schirm": "material",
+     "schirm": "ma-tab:material",
      "anker": "material-rueckgabe-radar"
     }
    ],
@@ -5746,7 +5955,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "dokumentAblage.zuordnen (src/lib/dokument/ablage.js:1203) : porte de la longue traîne (Part B) non relue individuellement dans cette passe — l'effort a porté sur les ~13 portes d'Anträge/Schulung/Verwaltung (Part A) et sur verwaltungRepository.uebertragVerfallAufheben/personalakteTrennen/dokumentAblaufMelden et nichtkonformitaetenRepository.erfassen (Mitarbeiter), qui ont pu être vérifiés avec confiance. Plutôt que de deviner une ancre pour cette porte-ci, le geste est écarté avec ce motif nommé, honnête, et repris tel quel pour chaque geste de la même porte dans cette fenêtre."
    },
    "text": "T1 ⑩ Le LN signé arrive au Leistungsnachweis-Postfach, s'y trie (jour, semaine, mois, année) et reçoit sa Zuordnung à sa Baustelle"
   },
@@ -5804,7 +6014,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "dokumentAblage.versenden (src/lib/dokument/ablage.js:1608) : porte de la longue traîne (Part B) non relue individuellement dans cette passe — l'effort a porté sur les ~13 portes d'Anträge/Schulung/Verwaltung (Part A) et sur verwaltungRepository.uebertragVerfallAufheben/personalakteTrennen/dokumentAblaufMelden et nichtkonformitaetenRepository.erfassen (Mitarbeiter), qui ont pu être vérifiés avec confiance. Plutôt que de deviner une ancre pour cette porte-ci, le geste est écarté avec ce motif nommé, honnête, et repris tel quel pour chaque geste de la même porte dans cette fenêtre."
    },
    "text": "Un LN dont des lignes portent « geplant » s'envoie avec un avertissement qui dit quoi faire"
   },
@@ -5815,7 +6026,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "kraftstoffRepository.belegPruefen : le bouton « ✓ Eingabe behalten » (src/modules/kraftstoff/components/LeitstandBelege.jsx:161, data-anker=\"kraftstoff.beleg-uebernehmen\") est IDENTIQUE sur chaque carte BelegPruefung rendue — une par transaction en phase « beleg_erhalten ». La simulation de toute la fenêtre montre plusieurs Belege dans cette phase en même temps (jusqu'à 8) : cliquer la première ancre visible viserait presque toujours le mauvais Beleg. Aucun attribut DOM ne porte l'anfrageId/belegId pour distinguer les cartes."
    },
    "id": "2026-11-28|kraftstoff|beleg-pruefen|nr1#v3",
    "uhr": "2026-11-28T09:00",
@@ -5907,7 +6119,7 @@
     },
     {
      "profil": "einsatzleiter",
-     "schirm": "plan",
+     "schirm": "ma-tab:plan",
      "anker": "wochenplan.zeile"
     }
    ],
@@ -5932,7 +6144,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte planungRepository.writeWeek(Zusammengefuehrt) : l'écran qui pose/modifie une Schicht (src/legacy/App.jsx, grille du Kasten dans le Wochenplan, ~l.9650-10560, écriture tracée via updateWeek/saveWeekDebounced l.2337,2380-2382) n'a pas d'ancre stable et spécifique au maId/baustelle/date du geste : le <select> Funktion (App.jsx:10507) n'a AUCUN data-anker ; Gemeldet/Abgerechnet (NamensWahl anker=\"k2-gemeldet\"/\"k2-abgerechnet\", App.jsx:10543,10553 ; src/modules/einsatzsteuerung/components/NamensWahl.jsx:69,194,199) et Uhrzeit (GeduldigesFeld ankerName=\"kasten-uhrzeit\", App.jsx:9972-9978) réutilisent la MÊME ancre sur chaque ligne/jour/Kasten de toute la semaine. Le panneau src/modules/einsatzsteuerung/components/SchichtDetail.jsx (ouvert par plan.schicht-detail/wochenplan.zeile), lui, n'écrit que l'objet « zusatz » (kontakte, hinweise, einweisung, eigentum, arbeit, bemerkungen) : ni baustelle, ni von, ni bis, ni funktion n'y vivent. De plus Uhrzeit est un champ UNIQUE \"von-bis\" et schritte.mjs `wertAufloesen` ne résout qu'un seul \"$eingabe.<chemin>\" sans concaténation : rien ne peut y poser eingabe.von + eingabe.bis en un seul pas. Grille sans ancre stable par champ : pas d'ancre inventée, écarté honnêtement."
    },
    "notiz": "Une proposition hors du monde écrirait une Schicht que l'oracle ignore : seules celles qui égalent le plan du monde reçoivent le oui.",
    "text": "Une délégation à l'Assistant : il exécute après un oui, le Kasten existe ensuite"
@@ -5981,7 +6194,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "lecteur sur un écran P5 sans chemin d'ouverture confirmé (P5-A-OUVRIR.json : hôte deviné du titre, « A CONFIRMER », ouverture:null pour les 42 écrans) : deviner l'ancre inventerait ce que personne n'a encore vérifié"
    },
    "text": "T2 ⑧ « Machbarkeit prüfen » sur un Auftrag à planifier avant l'acte 2 : l'écran dit ce qui manque, jamais un verdict sans motif"
   },
@@ -5992,7 +6206,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "kraftstoffRepository.belegPruefen : le bouton « ✓ Eingabe behalten » (src/modules/kraftstoff/components/LeitstandBelege.jsx:161, data-anker=\"kraftstoff.beleg-uebernehmen\") est IDENTIQUE sur chaque carte BelegPruefung rendue — une par transaction en phase « beleg_erhalten ». La simulation de toute la fenêtre montre plusieurs Belege dans cette phase en même temps (jusqu'à 8) : cliquer la première ancre visible viserait presque toujours le mauvais Beleg. Aucun attribut DOM ne porte l'anfrageId/belegId pour distinguer les cartes."
    },
    "id": "2026-11-28|kraftstoff|beleg-pruefen|nr5#v3",
    "uhr": "2026-11-28T09:01",
@@ -6058,7 +6273,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "kraftstoffRepository.belegPruefen : le bouton « ✓ Eingabe behalten » (src/modules/kraftstoff/components/LeitstandBelege.jsx:161, data-anker=\"kraftstoff.beleg-uebernehmen\") est IDENTIQUE sur chaque carte BelegPruefung rendue — une par transaction en phase « beleg_erhalten ». La simulation de toute la fenêtre montre plusieurs Belege dans cette phase en même temps (jusqu'à 8) : cliquer la première ancre visible viserait presque toujours le mauvais Beleg. Aucun attribut DOM ne porte l'anfrageId/belegId pour distinguer les cartes."
    },
    "id": "2026-11-28|kraftstoff|beleg-pruefen|nr8#v3",
    "uhr": "2026-11-28T09:02",
@@ -6124,7 +6340,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "kraftstoffRepository.belegPruefen : le bouton « ✓ Eingabe behalten » (src/modules/kraftstoff/components/LeitstandBelege.jsx:161, data-anker=\"kraftstoff.beleg-uebernehmen\") est IDENTIQUE sur chaque carte BelegPruefung rendue — une par transaction en phase « beleg_erhalten ». La simulation de toute la fenêtre montre plusieurs Belege dans cette phase en même temps (jusqu'à 8) : cliquer la première ancre visible viserait presque toujours le mauvais Beleg. Aucun attribut DOM ne porte l'anfrageId/belegId pour distinguer les cartes."
    },
    "id": "2026-11-28|kraftstoff|beleg-pruefen|nr9#v3",
    "uhr": "2026-11-28T09:03",
@@ -6190,7 +6407,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "kraftstoffRepository.belegPruefen : le bouton « ✓ Eingabe behalten » (src/modules/kraftstoff/components/LeitstandBelege.jsx:161, data-anker=\"kraftstoff.beleg-uebernehmen\") est IDENTIQUE sur chaque carte BelegPruefung rendue — une par transaction en phase « beleg_erhalten ». La simulation de toute la fenêtre montre plusieurs Belege dans cette phase en même temps (jusqu'à 8) : cliquer la première ancre visible viserait presque toujours le mauvais Beleg. Aucun attribut DOM ne porte l'anfrageId/belegId pour distinguer les cartes."
    },
    "id": "2026-11-28|kraftstoff|beleg-pruefen|nr13#v3",
    "uhr": "2026-11-28T09:04",
@@ -6256,7 +6474,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "kraftstoffRepository.belegPruefen : le bouton « ✓ Eingabe behalten » (src/modules/kraftstoff/components/LeitstandBelege.jsx:161, data-anker=\"kraftstoff.beleg-uebernehmen\") est IDENTIQUE sur chaque carte BelegPruefung rendue — une par transaction en phase « beleg_erhalten ». La simulation de toute la fenêtre montre plusieurs Belege dans cette phase en même temps (jusqu'à 8) : cliquer la première ancre visible viserait presque toujours le mauvais Beleg. Aucun attribut DOM ne porte l'anfrageId/belegId pour distinguer les cartes."
    },
    "id": "2026-11-28|kraftstoff|beleg-pruefen|nr17#v3",
    "uhr": "2026-11-28T09:05",
@@ -6322,7 +6541,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "kraftstoffRepository.belegPruefen : le bouton « ✓ Eingabe behalten » (src/modules/kraftstoff/components/LeitstandBelege.jsx:161, data-anker=\"kraftstoff.beleg-uebernehmen\") est IDENTIQUE sur chaque carte BelegPruefung rendue — une par transaction en phase « beleg_erhalten ». La simulation de toute la fenêtre montre plusieurs Belege dans cette phase en même temps (jusqu'à 8) : cliquer la première ancre visible viserait presque toujours le mauvais Beleg. Aucun attribut DOM ne porte l'anfrageId/belegId pour distinguer les cartes."
    },
    "id": "2026-11-28|kraftstoff|beleg-pruefen|nr20#v3",
    "uhr": "2026-11-28T09:06",
@@ -6426,7 +6646,8 @@
     "motif": "le rechargement de la page et l'adresse sont des gestes du navigateur"
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "lecteur sur un écran P5 sans chemin d'ouverture confirmé (P5-A-OUVRIR.json : hôte deviné du titre, « A CONFIRMER », ouverture:null pour les 42 écrans) : deviner l'ancre inventerait ce que personne n'a encore vérifié"
    },
    "text": "T13 ① L'ADRESSE est dans le chemin : un Kasten rouvert au rechargement de la page retrouve le même Kasten, et le fil d'Ariane dit où l'on est"
   },
@@ -6468,7 +6689,8 @@
     "motif": "le presse-papiers est un geste du navigateur"
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "lecteur sur un écran P5 sans chemin d'ouverture confirmé (P5-A-OUVRIR.json : hôte deviné du titre, « A CONFIRMER », ouverture:null pour les 42 écrans) : deviner l'ancre inventerait ce que personne n'a encore vérifié"
    },
    "text": "T13 ② « Link kopieren » donne un lien profond ; ouvert sous un AUTRE profil qui n'a pas le droit, il est refusé PROPREMENT et nomme son motif"
   },
@@ -6552,7 +6774,8 @@
     "motif": "l'ouverture d'un lien dans un autre profil est un geste du navigateur ; le banc juge le droit seulement"
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "ouverture d'un lien externe depuis un écran P5 (« navigation ») sans adresse propre ni ancre d'action vérifiée"
    },
    "text": "Le lien ouvert sous un profil sans droit est refusé avec son motif"
   },
@@ -6664,7 +6887,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "lecteur sur un écran P5 sans chemin d'ouverture confirmé (P5-A-OUVRIR.json : hôte deviné du titre, « A CONFIRMER », ouverture:null pour les 42 écrans) : deviner l'ancre inventerait ce que personne n'a encore vérifié"
    },
    "text": "Import-Vorschau du classeur des règles 463 à 466, en lecture seule"
   },
@@ -6749,7 +6973,7 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "plan",
+     "schirm": "ma-tab:plan",
      "anker": "wochenplan.zeile"
     },
     {
@@ -6788,7 +7012,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "planungRepository.writeIndex (src/data/repositories/planung.js:1033) : porte de la longue traîne (Part B) non relue individuellement dans cette passe — l'effort a porté sur les ~13 portes d'Anträge/Schulung/Verwaltung (Part A) et sur verwaltungRepository.uebertragVerfallAufheben/personalakteTrennen/dokumentAblaufMelden et nichtkonformitaetenRepository.erfassen (Mitarbeiter), qui ont pu être vérifiés avec confiance. Plutôt que de deviner une ancre pour cette porte-ci, le geste est écarté avec ce motif nommé, honnête, et repris tel quel pour chaque geste de la même porte dans cette fenêtre."
    },
    "notiz": "dispoSchreiben (App.jsx:2816) pose d'abord une sauvegarde par sSet sans porte, puis persistAll : writeIndex, puis writeWeek semaine par semaine.",
    "text": "T2 ⑩ Import RÉEL du classeur DISPO-LAUF3-KW49.xlsx dans le Wochenplan : la semaine du 30.11 au 06.12 entre par l'import, et ses 73 lignes de plan se retrouvent dans la grille, puis dans le Lohn et dans le Leistungsnachweis. Un réimport du même classeur ne duplique rien et n'écrase aucune correction humaine (règle 31 du Wortlaut 223)"
@@ -6828,12 +7053,12 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "plan",
+     "schirm": "ma-tab:plan",
      "anker": "einsatzleiter-plan-equipe-affecter"
     },
     {
      "profil": "mitarbeiter",
-     "schirm": "plan",
+     "schirm": "ma-tab:plan",
      "anker": "mitarbeiter-schicht-bestaetigen"
     },
     {
@@ -6865,7 +7090,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "koordinationRepository.berichtAlsGelesen (src/modules/koordination/repository.js:1768) : porte de la longue traîne (Part B) non relue individuellement dans cette passe — l'effort a porté sur les ~13 portes d'Anträge/Schulung/Verwaltung (Part A) et sur verwaltungRepository.uebertragVerfallAufheben/personalakteTrennen/dokumentAblaufMelden et nichtkonformitaetenRepository.erfassen (Mitarbeiter), qui ont pu être vérifiés avec confiance. Plutôt que de deviner une ancre pour cette porte-ci, le geste est écarté avec ce motif nommé, honnête, et repris tel quel pour chaque geste de la même porte dans cette fenêtre."
    },
    "id": "2026-11-28|gf|funktion|chefin-bericht-lesen#v3",
    "uhr": "2026-11-28T13:00",
@@ -6969,7 +7195,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte hors Sweep dispoNachricht.senden (src/legacy/App.jsx:1928) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans en inventer un"
    },
    "id": "2026-11-28|einsatzleiter|funktion|einsatzleiter-msgs-envoyer#v3",
    "uhr": "2026-11-28T13:00",
@@ -6996,7 +7223,7 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "chat",
+     "schirm": "ma-tab:chat",
      "anker": "mitarbeiter-chat-dispo"
     },
     {
@@ -7024,7 +7251,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "lecteur sur un écran P5 sans chemin d'ouverture confirmé (P5-A-OUVRIR.json : hôte deviné du titre, « A CONFIRMER », ouverture:null pour les 42 écrans) : deviner l'ancre inventerait ce que personne n'a encore vérifié"
    },
    "id": "2026-11-28|lohn|funktion|U-BK-01#v3",
    "uhr": "2026-11-28T13:00",
@@ -7188,7 +7416,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "lecteur mitarbeiter sans konto nommé : le geste (une passe de couverture générique) ne vise aucun homme précis, aucune source dans eingabe ni dans l'id pour en nommer un sans en inventer"
    },
    "id": "2026-11-28|kraftstoff|funktion|kraftstoff-fuhrpark-lecture#v3",
    "uhr": "2026-11-28T13:00",
@@ -7212,7 +7441,7 @@
     },
     {
      "profil": "mitarbeiter",
-     "schirm": "antr",
+     "schirm": "ma-tab:antr",
      "anker": "mitarbeiter-kraftstoff-anfrage"
     },
     {
@@ -7482,7 +7711,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "lecteur sur un écran P5 sans chemin d'ouverture confirmé (P5-A-OUVRIR.json : hôte deviné du titre, « A CONFIRMER », ouverture:null pour les 42 écrans) : deviner l'ancre inventerait ce que personne n'a encore vérifié"
    },
    "id": "2026-11-28|projektmanager|funktion|mb-r1#v3",
    "uhr": "2026-11-28T13:00",
@@ -7529,7 +7759,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "lecteur sur un écran P5 sans chemin d'ouverture confirmé (P5-A-OUVRIR.json : hôte deviné du titre, « A CONFIRMER », ouverture:null pour les 42 écrans) : deviner l'ancre inventerait ce que personne n'a encore vérifié"
    },
    "id": "2026-11-28|master|funktion|tiroir-r1#v3",
    "uhr": "2026-11-28T13:01",
@@ -7552,7 +7783,7 @@
     },
     {
      "profil": "einsatzleiter",
-     "schirm": "plan",
+     "schirm": "ma-tab:plan",
      "anker": "einsatzleiter-plan-semaine-naviguer"
     }
    ],
@@ -7574,7 +7805,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "koordinationRepository.berichtArchivieren (src/modules/koordination/repository.js:1759) : porte de la longue traîne (Part B) non relue individuellement dans cette passe — l'effort a porté sur les ~13 portes d'Anträge/Schulung/Verwaltung (Part A) et sur verwaltungRepository.uebertragVerfallAufheben/personalakteTrennen/dokumentAblaufMelden et nichtkonformitaetenRepository.erfassen (Mitarbeiter), qui ont pu être vérifiés avec confiance. Plutôt que de deviner une ancre pour cette porte-ci, le geste est écarté avec ce motif nommé, honnête, et repris tel quel pour chaque geste de la même porte dans cette fenêtre."
    },
    "id": "2026-11-28|gf|funktion|chefin-bericht-archivieren#v3",
    "uhr": "2026-11-28T13:01",
@@ -7630,7 +7862,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "koordinationRepository.berichtAlsGelesen (src/modules/koordination/repository.js:1768) : porte de la longue traîne (Part B) non relue individuellement dans cette passe — l'effort a porté sur les ~13 portes d'Anträge/Schulung/Verwaltung (Part A) et sur verwaltungRepository.uebertragVerfallAufheben/personalakteTrennen/dokumentAblaufMelden et nichtkonformitaetenRepository.erfassen (Mitarbeiter), qui ont pu être vérifiés avec confiance. Plutôt que de deviner une ancre pour cette porte-ci, le geste est écarté avec ce motif nommé, honnête, et repris tel quel pour chaque geste de la même porte dans cette fenêtre."
    },
    "id": "2026-11-28|teamleiter|funktion|teamleiter-berichte-lesen#v3",
    "uhr": "2026-11-28T13:01",
@@ -7715,7 +7948,7 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "chat",
+     "schirm": "ma-tab:chat",
      "anker": "mitarbeiter-schwarzes-brett"
     },
     {
@@ -7749,7 +7982,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "lecteur sur un écran P5 sans chemin d'ouverture confirmé (P5-A-OUVRIR.json : hôte deviné du titre, « A CONFIRMER », ouverture:null pour les 42 écrans) : deviner l'ancre inventerait ce que personne n'a encore vérifié"
    },
    "id": "2026-11-28|lohn|funktion|U-BK-02#v3",
    "uhr": "2026-11-28T13:01",
@@ -7796,7 +8030,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "lecteur sur un écran P5 sans chemin d'ouverture confirmé (P5-A-OUVRIR.json : hôte deviné du titre, « A CONFIRMER », ouverture:null pour les 42 écrans) : deviner l'ancre inventerait ce que personne n'a encore vérifié"
    },
    "id": "2026-11-28|verwaltung|funktion|kunden-r1#v3",
    "uhr": "2026-11-28T13:01",
@@ -7936,7 +8171,7 @@
     },
     {
      "profil": "mitarbeiter",
-     "schirm": "antr",
+     "schirm": "ma-tab:antr",
      "anker": "mitarbeiter-kraftstoff-beleg"
     },
     {
@@ -8199,7 +8434,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "lecteur sur un écran P5 sans chemin d'ouverture confirmé (P5-A-OUVRIR.json : hôte deviné du titre, « A CONFIRMER », ouverture:null pour les 42 écrans) : deviner l'ancre inventerait ce que personne n'a encore vérifié"
    },
    "id": "2026-11-28|projektmanager|funktion|mb-r2#v3",
    "uhr": "2026-11-28T13:01",
@@ -8246,7 +8482,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "lecteur sur un écran P5 sans chemin d'ouverture confirmé (P5-A-OUVRIR.json : hôte deviné du titre, « A CONFIRMER », ouverture:null pour les 42 écrans) : deviner l'ancre inventerait ce que personne n'a encore vérifié"
    },
    "id": "2026-11-28|master|funktion|tiroir-r2#v3",
    "uhr": "2026-11-28T13:02",
@@ -8269,7 +8506,7 @@
     },
     {
      "profil": "einsatzleiter",
-     "schirm": "plan",
+     "schirm": "ma-tab:plan",
      "anker": "einsatzleiter-plan-semaine-naviguer"
     }
    ],
@@ -8291,7 +8528,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "koordinationRepository.berichtWiederherstellen (src/modules/koordination/repository.js:1760) : porte de la longue traîne (Part B) non relue individuellement dans cette passe — l'effort a porté sur les ~13 portes d'Anträge/Schulung/Verwaltung (Part A) et sur verwaltungRepository.uebertragVerfallAufheben/personalakteTrennen/dokumentAblaufMelden et nichtkonformitaetenRepository.erfassen (Mitarbeiter), qui ont pu être vérifiés avec confiance. Plutôt que de deviner une ancre pour cette porte-ci, le geste est écarté avec ce motif nommé, honnête, et repris tel quel pour chaque geste de la même porte dans cette fenêtre."
    },
    "id": "2026-11-28|gf|funktion|chefin-bericht-wiederherstellen#v3",
    "uhr": "2026-11-28T13:02",
@@ -8348,7 +8586,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "koordinationRepository.berichtArchivieren (src/modules/koordination/repository.js:1759) : porte de la longue traîne (Part B) non relue individuellement dans cette passe — l'effort a porté sur les ~13 portes d'Anträge/Schulung/Verwaltung (Part A) et sur verwaltungRepository.uebertragVerfallAufheben/personalakteTrennen/dokumentAblaufMelden et nichtkonformitaetenRepository.erfassen (Mitarbeiter), qui ont pu être vérifiés avec confiance. Plutôt que de deviner une ancre pour cette porte-ci, le geste est écarté avec ce motif nommé, honnête, et repris tel quel pour chaque geste de la même porte dans cette fenêtre."
    },
    "id": "2026-11-28|teamleiter|funktion|teamleiter-berichte-archiv#v3",
    "uhr": "2026-11-28T13:02",
@@ -8404,7 +8643,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte hors Sweep merkliste.merkSchreiben (src/lib/navigation/merkliste.js:87) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans en inventer un"
    },
    "id": "2026-11-28|einsatzleiter|funktion|fav-r1#v3",
    "uhr": "2026-11-28T13:02",
@@ -8458,7 +8698,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "lecteur sur un écran P5 sans chemin d'ouverture confirmé (P5-A-OUVRIR.json : hôte deviné du titre, « A CONFIRMER », ouverture:null pour les 42 écrans) : deviner l'ancre inventerait ce que personne n'a encore vérifié"
    },
    "id": "2026-11-28|lohn|funktion|U-BK-03#v3",
    "uhr": "2026-11-28T13:02",
@@ -8505,7 +8746,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "lecteur sur un écran P5 sans chemin d'ouverture confirmé (P5-A-OUVRIR.json : hôte deviné du titre, « A CONFIRMER », ouverture:null pour les 42 écrans) : deviner l'ancre inventerait ce que personne n'a encore vérifié"
    },
    "id": "2026-11-28|verwaltung|funktion|kunden-r2#v3",
    "uhr": "2026-11-28T13:02",
@@ -8578,7 +8820,7 @@
     },
     {
      "profil": "mitarbeiter",
-     "schirm": "profil",
+     "schirm": "ma-tab:profil",
      "anker": "mitarbeiter-fahrzeug"
     }
    ],
@@ -8640,7 +8882,7 @@
     },
     {
      "profil": "mitarbeiter",
-     "schirm": "antr",
+     "schirm": "ma-tab:antr",
      "anker": "mitarbeiter-kraftstoff-beleg"
     }
    ],
@@ -8770,7 +9012,7 @@
     },
     {
      "profil": "einsatzleiter",
-     "schirm": "plan",
+     "schirm": "ma-tab:plan",
      "anker": "plan.fg-indikator"
     }
    ],
@@ -8818,7 +9060,7 @@
    "lesen": [
     {
      "profil": "statistiker",
-     "schirm": "plan",
+     "schirm": "ma-tab:plan",
      "anker": "statistiker-socle-lecture"
     },
     {
@@ -9018,6 +9260,12 @@
     "familie": "be/master-4.mjs",
     "anker": [
      "master-personalakte-trennen"
+    ],
+    "schirm": "dokumente",
+    "schritte": [
+     {
+      "geh": "dokumente"
+     }
     ]
    },
    "text": "Verwaltung › Personalakte trennen (migration automatique, PAS un bouton du Master)"
@@ -9091,7 +9339,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte hors Sweep rechte.schreibrechtSetzen (src/legacy/App.jsx:2396) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans en inventer un"
    },
    "id": "2026-11-28|teamleiter|funktion|teamleiter-schreibrechte#v3",
    "uhr": "2026-11-28T13:03",
@@ -9151,7 +9400,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "lecteur sur un écran P5 sans chemin d'ouverture confirmé (P5-A-OUVRIR.json : hôte deviné du titre, « A CONFIRMER », ouverture:null pour les 42 écrans) : deviner l'ancre inventerait ce que personne n'a encore vérifié"
    },
    "id": "2026-11-28|einsatzleiter|funktion|fav-r2#v3",
    "uhr": "2026-11-28T13:03",
@@ -9196,7 +9446,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte bueroRepository.eintragen (src/modules/lohn/buero.js:208) : le seul écran qui pose maId+datum+von+bis+notiz comme le porte l'eingabe — la carte « Büro-Tag erfassen » de src/modules/lohn/components/BueroTab.jsx (affichée par défaut, erfassungsArt===\"tag\", l.561-589) — ne porte ni data-anker ni data-testid sur le select Mitarbeiter (l.566-570), le DatumFeld (l.572), les champs von/bis/Std./Notiz (l.574-584) ni sur le bouton « Erfassen » (l.586, onClick={speichern}). Le seul autre chemin réel qui écrit par cette porte, BueroKalender.jsx (ancres réelles bk-mitarbeiter l.268, bk-art-* l.282, bk-tag-<datum> l.352, bk-uebernehmen l.406), pose un AUTRE geste : il soumet tout le mois avec des von/bis/notiz dérivés du contrat, jamais les von/bis/notiz libres de cette eingabe — le rejouer ignorerait l'eingabe. Aucune ancre réelle ne couvre le pas d'écriture : excusé plutôt qu'inventé."
    },
    "id": "2026-11-28|lohn|funktion|U-BK-04#v3",
    "uhr": "2026-11-28T13:03",
@@ -9258,7 +9509,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "lecteur sur un écran P5 sans chemin d'ouverture confirmé (P5-A-OUVRIR.json : hôte deviné du titre, « A CONFIRMER », ouverture:null pour les 42 écrans) : deviner l'ancre inventerait ce que personne n'a encore vérifié"
    },
    "id": "2026-11-28|verwaltung|funktion|kunden-r3#v3",
    "uhr": "2026-11-28T13:03",
@@ -9336,7 +9588,7 @@
     },
     {
      "profil": "mitarbeiter",
-     "schirm": "profil",
+     "schirm": "ma-tab:profil",
      "anker": "mitarbeiter-fahrzeug"
     }
    ],
@@ -9398,7 +9650,7 @@
     },
     {
      "profil": "mitarbeiter",
-     "schirm": "antr",
+     "schirm": "ma-tab:antr",
      "anker": "mitarbeiter-kraftstoff-anfrage"
     }
    ],
@@ -9527,7 +9779,7 @@
     },
     {
      "profil": "mitarbeiter",
-     "schirm": "plan",
+     "schirm": "ma-tab:plan",
      "anker": "mitarbeiter-ln"
     }
    ],
@@ -9620,7 +9872,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "lecteur sur un écran P5 sans chemin d'ouverture confirmé (P5-A-OUVRIR.json : hôte deviné du titre, « A CONFIRMER », ouverture:null pour les 42 écrans) : deviner l'ancre inventerait ce que personne n'a encore vérifié"
    },
    "id": "2026-11-28|einsatzleiter|funktion|tasten-r1#v3",
    "uhr": "2026-11-28T13:04",
@@ -9660,7 +9913,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "lecteur sur un écran P5 sans chemin d'ouverture confirmé (P5-A-OUVRIR.json : hôte deviné du titre, « A CONFIRMER », ouverture:null pour les 42 écrans) : deviner l'ancre inventerait ce que personne n'a encore vérifié"
    },
    "id": "2026-11-28|lohn|funktion|U-BK-05#v3",
    "uhr": "2026-11-28T13:04",
@@ -9708,7 +9962,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "lecteur sur un écran P5 sans chemin d'ouverture confirmé (P5-A-OUVRIR.json : hôte deviné du titre, « A CONFIRMER », ouverture:null pour les 42 écrans) : deviner l'ancre inventerait ce que personne n'a encore vérifié"
    },
    "id": "2026-11-28|verwaltung|funktion|kunden-r4#v3",
    "uhr": "2026-11-28T13:04",
@@ -9781,7 +10036,7 @@
     },
     {
      "profil": "mitarbeiter",
-     "schirm": "profil",
+     "schirm": "ma-tab:profil",
      "anker": "mitarbeiter-fahrzeug"
     },
     {
@@ -9848,7 +10103,7 @@
     },
     {
      "profil": "mitarbeiter",
-     "schirm": "antr",
+     "schirm": "ma-tab:antr",
      "anker": "mitarbeiter-kraftstoff-beleg"
     }
    ],
@@ -10070,7 +10325,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "lecteur sur un écran P5 sans chemin d'ouverture confirmé (P5-A-OUVRIR.json : hôte deviné du titre, « A CONFIRMER », ouverture:null pour les 42 écrans) : deviner l'ancre inventerait ce que personne n'a encore vérifié"
    },
    "id": "2026-11-28|einsatzleiter|funktion|tasten-r2#v3",
    "uhr": "2026-11-28T13:05",
@@ -10093,7 +10349,7 @@
     },
     {
      "profil": "einsatzleiter",
-     "schirm": "plan",
+     "schirm": "ma-tab:plan",
      "anker": "einsatzleiter-plan-semaine-naviguer"
     }
    ],
@@ -10180,7 +10436,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "lecteur sur un écran P5 sans chemin d'ouverture confirmé (P5-A-OUVRIR.json : hôte deviné du titre, « A CONFIRMER », ouverture:null pour les 42 écrans) : deviner l'ancre inventerait ce que personne n'a encore vérifié"
    },
    "id": "2026-11-28|verwaltung|funktion|kunden-r5#v3",
    "uhr": "2026-11-28T13:05",
@@ -10355,7 +10612,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "unterkunftRepository.loeschen (src/modules/unterkunft/repository.js:174) : porte de la longue traîne (Part B) non relue individuellement dans cette passe — l'effort a porté sur les ~13 portes d'Anträge/Schulung/Verwaltung (Part A) et sur verwaltungRepository.uebertragVerfallAufheben/personalakteTrennen/dokumentAblaufMelden et nichtkonformitaetenRepository.erfassen (Mitarbeiter), qui ont pu être vérifiés avec confiance. Plutôt que de deviner une ancre pour cette porte-ci, le geste est écarté avec ce motif nommé, honnête, et repris tel quel pour chaque geste de la même porte dans cette fenêtre."
    },
    "id": "2026-11-28|unterkunft|funktion|unterkunft-loeschen#v3",
    "uhr": "2026-11-28T13:05",
@@ -10480,7 +10738,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "lohnRepository.freigeben (src/modules/lohn/repository.js:542) : porte de la longue traîne (Part B) non relue individuellement dans cette passe — l'effort a porté sur les ~13 portes d'Anträge/Schulung/Verwaltung (Part A) et sur verwaltungRepository.uebertragVerfallAufheben/personalakteTrennen/dokumentAblaufMelden et nichtkonformitaetenRepository.erfassen (Mitarbeiter), qui ont pu être vérifiés avec confiance. Plutôt que de deviner une ancre pour cette porte-ci, le geste est écarté avec ce motif nommé, honnête, et repris tel quel pour chaque geste de la même porte dans cette fenêtre."
    },
    "id": "2026-11-28|gf|funktion|chefin-lohn-freigeben#v3",
    "uhr": "2026-11-28T13:06",
@@ -10545,7 +10804,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "lecteur sur un écran P5 sans chemin d'ouverture confirmé (P5-A-OUVRIR.json : hôte deviné du titre, « A CONFIRMER », ouverture:null pour les 42 écrans) : deviner l'ancre inventerait ce que personne n'a encore vérifié"
    },
    "id": "2026-11-28|einsatzleiter|funktion|sd-r1#v3",
    "uhr": "2026-11-28T13:06",
@@ -10592,7 +10852,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte hors Sweep kunde.stammdatenSpeichern (src/modules/verwaltung/components/KundenStammdaten.jsx:118) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans en inventer un"
    },
    "id": "2026-11-28|verwaltung|funktion|kunden-r6#v3",
    "uhr": "2026-11-28T13:06",
@@ -10731,7 +10992,7 @@
     },
     {
      "profil": "mitarbeiter",
-     "schirm": "antr",
+     "schirm": "ma-tab:antr",
      "anker": "mitarbeiter-kraftstoff-anfrage"
     }
    ],
@@ -10788,7 +11049,7 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "profil",
+     "schirm": "ma-tab:profil",
      "anker": "mitarbeiter-unterkunft"
     },
     {
@@ -10890,7 +11151,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "lohnRepository.freigabeZuruecknehmen (src/modules/lohn/repository.js:599) : porte de la longue traîne (Part B) non relue individuellement dans cette passe — l'effort a porté sur les ~13 portes d'Anträge/Schulung/Verwaltung (Part A) et sur verwaltungRepository.uebertragVerfallAufheben/personalakteTrennen/dokumentAblaufMelden et nichtkonformitaetenRepository.erfassen (Mitarbeiter), qui ont pu être vérifiés avec confiance. Plutôt que de deviner une ancre pour cette porte-ci, le geste est écarté avec ce motif nommé, honnête, et repris tel quel pour chaque geste de la même porte dans cette fenêtre."
    },
    "id": "2026-11-28|gf|funktion|chefin-lohn-freigabe-zurueck#v3",
    "uhr": "2026-11-28T13:07",
@@ -11011,7 +11273,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "lecteur sur un écran P5 sans chemin d'ouverture confirmé (P5-A-OUVRIR.json : hôte deviné du titre, « A CONFIRMER », ouverture:null pour les 42 écrans) : deviner l'ancre inventerait ce que personne n'a encore vérifié"
    },
    "id": "2026-11-28|verwaltung|funktion|kunden-r7#v3",
    "uhr": "2026-11-28T13:07",
@@ -11145,7 +11408,7 @@
     },
     {
      "profil": "mitarbeiter",
-     "schirm": "antr",
+     "schirm": "ma-tab:antr",
      "anker": "mitarbeiter-kraftstoff-beleg"
     }
    ],
@@ -11212,7 +11475,7 @@
     },
     {
      "profil": "mitarbeiter",
-     "schirm": "profil",
+     "schirm": "ma-tab:profil",
      "anker": "mitarbeiter-unterkunft"
     }
    ],
@@ -11367,7 +11630,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "lecteur sur un écran P5 sans chemin d'ouverture confirmé (P5-A-OUVRIR.json : hôte deviné du titre, « A CONFIRMER », ouverture:null pour les 42 écrans) : deviner l'ancre inventerait ce que personne n'a encore vérifié"
    },
    "id": "2026-11-28|einsatzleiter|funktion|sd-r3#v3",
    "uhr": "2026-11-28T13:08",
@@ -11408,7 +11672,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte hors Sweep stammdaten.neuerMitarbeiterMitSpur (src/legacy/App.jsx:2414) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans en inventer un"
    },
    "id": "2026-11-28|verwaltung|funktion|verwaltung-stamm-nouveau-mitarbeiter#v3",
    "uhr": "2026-11-28T13:08",
@@ -11435,7 +11700,7 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "plan",
+     "schirm": "ma-tab:plan",
      "anker": "einsatzleiter-plan-equipe-affecter"
     },
     {
@@ -11495,7 +11760,7 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "profil",
+     "schirm": "ma-tab:profil",
      "anker": "mitarbeiter-fahrzeug"
     },
     {
@@ -11562,7 +11827,7 @@
     },
     {
      "profil": "mitarbeiter",
-     "schirm": "antr",
+     "schirm": "ma-tab:antr",
      "anker": "mitarbeiter-kraftstoff-beleg"
     }
    ],
@@ -11618,7 +11883,7 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "profil",
+     "schirm": "ma-tab:profil",
      "anker": "mitarbeiter-unterkunft"
     },
     {
@@ -11781,7 +12046,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "lecteur sur un écran P5 sans chemin d'ouverture confirmé (P5-A-OUVRIR.json : hôte deviné du titre, « A CONFIRMER », ouverture:null pour les 42 écrans) : deviner l'ancre inventerait ce que personne n'a encore vérifié"
    },
    "id": "2026-11-28|einsatzleiter|funktion|sd-r4#v3",
    "uhr": "2026-11-28T13:09",
@@ -11827,7 +12093,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "verwaltungRepository.mitarbeiterEntfernt : le bouton \"×\" de la ligne Stammdaten (src/legacy/App.jsx:18905, className=\"edp-del\") n'a aucune ancre et cette MÊME classe \"edp-del\" sert aussi deux autres tableaux du fichier (l.13457, l.15579) — rien ne la rend unique ni par écran ni par ligne (pas de data-maid). Distinguer la ligne de eingabe.mitarbeiterId exigerait de faire correspondre le NOM affiché à un id qu'aucun attribut DOM ne porte. La boîte de confirmation, elle, EST jouable (frage() avec wort=\"LÖSCHEN\", l.18160 — un pas bestaetige:true la jouerait), mais elle ne s'ouvre qu'après ce premier clic sans ancre. Décliné plutôt qu'inventé."
    },
    "id": "2026-11-28|verwaltung|funktion|verwaltung-stamm-mitarbeiter-entfernen#v3",
    "uhr": "2026-11-28T13:09",
@@ -11851,12 +12118,12 @@
    "lesen": [
     {
      "profil": "material",
-     "schirm": "material",
+     "schirm": "ma-tab:material",
      "anker": "material-mitarbeiter-entfernt"
     },
     {
      "profil": "einsatzleiter",
-     "schirm": "plan",
+     "schirm": "ma-tab:plan",
      "anker": "einsatzleiter-plan-schicht-supprimer"
     },
     {
@@ -11926,7 +12193,7 @@
     },
     {
      "profil": "mitarbeiter",
-     "schirm": "profil",
+     "schirm": "ma-tab:profil",
      "anker": "mitarbeiter-fahrzeug"
     }
    ],
@@ -11993,7 +12260,7 @@
     },
     {
      "profil": "mitarbeiter",
-     "schirm": "profil",
+     "schirm": "ma-tab:profil",
      "anker": "mitarbeiter-unterkunft"
     }
    ],
@@ -12023,7 +12290,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "lecteur sur un écran P5 sans chemin d'ouverture confirmé (P5-A-OUVRIR.json : hôte deviné du titre, « A CONFIRMER », ouverture:null pour les 42 écrans) : deviner l'ancre inventerait ce que personne n'a encore vérifié"
    },
    "id": "2026-11-28|lnb|funktion|lnp-r2#v3",
    "uhr": "2026-11-28T13:09",
@@ -12132,7 +12400,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte hors Sweep dispoNachricht.senden (src/legacy/App.jsx:1928) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans en inventer un"
    },
    "id": "2026-11-28|einsatzleiter|funktion|einsatzleiter-wa-rueckmeldung#v3",
    "uhr": "2026-11-28T13:10",
@@ -12169,7 +12438,7 @@
     },
     {
      "profil": "mitarbeiter",
-     "schirm": "chat",
+     "schirm": "ma-tab:chat",
      "anker": "mitarbeiter-chat-dispo"
     }
    ],
@@ -12192,7 +12461,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte hors Sweep verwaltung.dokumentRegelSetzen (src/modules/verwaltung/repository.js:3304) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans en inventer un"
    },
    "id": "2026-11-28|verwaltung|funktion|verwaltung-sperrregel#v3",
    "uhr": "2026-11-28T13:10",
@@ -12217,7 +12487,7 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "plan",
+     "schirm": "ma-tab:plan",
      "anker": "einsatzleiter-plan-equipe-affecter"
     },
     {
@@ -12282,7 +12552,7 @@
     },
     {
      "profil": "mitarbeiter",
-     "schirm": "profil",
+     "schirm": "ma-tab:profil",
      "anker": "mitarbeiter-fahrzeug"
     }
    ],
@@ -12373,7 +12643,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "dokumentAblage.papierLnAnlegen (src/lib/dokument/ablage.js:1287) : porte de la longue traîne (Part B) non relue individuellement dans cette passe — l'effort a porté sur les ~13 portes d'Anträge/Schulung/Verwaltung (Part A) et sur verwaltungRepository.uebertragVerfallAufheben/personalakteTrennen/dokumentAblaufMelden et nichtkonformitaetenRepository.erfassen (Mitarbeiter), qui ont pu être vérifiés avec confiance. Plutôt que de deviner une ancre pour cette porte-ci, le geste est écarté avec ce motif nommé, honnête, et repris tel quel pour chaque geste de la même porte dans cette fenêtre."
    },
    "id": "2026-11-28|lnb|funktion|lnp-r3#v3",
    "uhr": "2026-11-28T13:10",
@@ -12428,7 +12699,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte hors Sweep rechte.schreibrechtSetzen (src/legacy/App.jsx:2396) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans en inventer un"
    },
    "id": "2026-11-28|gf|funktion|chefin-schreibrechte#v3",
    "uhr": "2026-11-28T13:11",
@@ -12507,7 +12779,7 @@
    "lesen": [
     {
      "profil": "einsatzleiter",
-     "schirm": "plan",
+     "schirm": "ma-tab:plan",
      "anker": "einsatzleiter-plan-semaine-naviguer"
     },
     {
@@ -12782,12 +13054,12 @@
    "lesen": [
     {
      "profil": "teamleiter",
-     "schirm": "plan",
+     "schirm": "ma-tab:plan",
      "anker": "teamleiter-plan-kasten"
     },
     {
      "profil": "einsatzleiter",
-     "schirm": "plan",
+     "schirm": "ma-tab:plan",
      "anker": "einsatzleiter-plan-equipe-affecter"
     }
    ],
@@ -12815,7 +13087,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "lecteur mitarbeiter sans konto nommé : le geste (une passe de couverture générique) ne vise aucun homme précis, aucune source dans eingabe ni dans l'id pour en nommer un sans en inventer"
    },
    "id": "2026-11-28|fuhrpark|funktion|fuhrpark-qr-drucken#v3",
    "uhr": "2026-11-28T13:12",
@@ -12839,7 +13112,7 @@
     },
     {
      "profil": "mitarbeiter",
-     "schirm": "profil",
+     "schirm": "ma-tab:profil",
      "anker": "fuhrpark-qr-selfservice-ma"
     }
    ],
@@ -12862,7 +13135,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "lecteur sur un écran P5 sans chemin d'ouverture confirmé (P5-A-OUVRIR.json : hôte deviné du titre, « A CONFIRMER », ouverture:null pour les 42 écrans) : deviner l'ancre inventerait ce que personne n'a encore vérifié"
    },
    "id": "2026-11-28|lnb|funktion|lnp-r5#v3",
    "uhr": "2026-11-28T13:12",
@@ -12932,7 +13206,7 @@
     },
     {
      "profil": "material",
-     "schirm": "material",
+     "schirm": "ma-tab:material",
      "anker": "material-lage-bestandslage"
     },
     {
@@ -13026,7 +13300,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "lecteur sur un écran P5 sans chemin d'ouverture confirmé (P5-A-OUVRIR.json : hôte deviné du titre, « A CONFIRMER », ouverture:null pour les 42 écrans) : deviner l'ancre inventerait ce que personne n'a encore vérifié"
    },
    "id": "2026-11-28|lnb|funktion|lnp-r6#v3",
    "uhr": "2026-11-28T13:13",
@@ -13147,7 +13422,7 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "plan",
+     "schirm": "ma-tab:plan",
      "anker": "mitarbeiter-schicht-bestaetigen"
     },
     {
@@ -13185,7 +13460,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "lnPostfachRepository.erwartungBestaetigen (src/modules/ln/postfachRepository.js:284) : porte de la longue traîne (Part B) non relue individuellement dans cette passe — l'effort a porté sur les ~13 portes d'Anträge/Schulung/Verwaltung (Part A) et sur verwaltungRepository.uebertragVerfallAufheben/personalakteTrennen/dokumentAblaufMelden et nichtkonformitaetenRepository.erfassen (Mitarbeiter), qui ont pu être vérifiés avec confiance. Plutôt que de deviner une ancre pour cette porte-ci, le geste est écarté avec ce motif nommé, honnête, et repris tel quel pour chaque geste de la même porte dans cette fenêtre."
    },
    "id": "2026-11-28|lnb|funktion|lnp-r7#v3",
    "uhr": "2026-11-28T13:14",
@@ -13339,7 +13615,7 @@
     },
     {
      "profil": "mitarbeiter",
-     "schirm": "plan",
+     "schirm": "ma-tab:plan",
      "anker": "mitarbeiter-schicht-bestaetigen"
     }
    ],
@@ -13367,7 +13643,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "lnPostfachRepository.prioritaetSetzen (src/modules/ln/postfachRepository.js:431) : porte de la longue traîne (Part B) non relue individuellement dans cette passe — l'effort a porté sur les ~13 portes d'Anträge/Schulung/Verwaltung (Part A) et sur verwaltungRepository.uebertragVerfallAufheben/personalakteTrennen/dokumentAblaufMelden et nichtkonformitaetenRepository.erfassen (Mitarbeiter), qui ont pu être vérifiés avec confiance. Plutôt que de deviner une ancre pour cette porte-ci, le geste est écarté avec ce motif nommé, honnête, et repris tel quel pour chaque geste de la même porte dans cette fenêtre."
    },
    "id": "2026-11-28|lnb|funktion|lnp-r8#v3",
    "uhr": "2026-11-28T13:15",
@@ -13451,7 +13728,7 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "plan",
+     "schirm": "ma-tab:plan",
      "anker": "mitarbeiter-schicht-bestaetigen"
     },
     {
@@ -13484,7 +13761,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "lecteur sur un écran P5 sans chemin d'ouverture confirmé (P5-A-OUVRIR.json : hôte deviné du titre, « A CONFIRMER », ouverture:null pour les 42 écrans) : deviner l'ancre inventerait ce que personne n'a encore vérifié"
    },
    "id": "2026-11-28|lnb|funktion|lnw-vorbereitung-r1#v3",
    "uhr": "2026-11-28T13:16",
@@ -13586,7 +13864,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "lecteur sur un écran P5 sans chemin d'ouverture confirmé (P5-A-OUVRIR.json : hôte deviné du titre, « A CONFIRMER », ouverture:null pour les 42 écrans) : deviner l'ancre inventerait ce que personne n'a encore vérifié"
    },
    "id": "2026-11-28|lnb|funktion|lnw-vorbereitung-r2#v3",
    "uhr": "2026-11-28T13:17",
@@ -13655,7 +13934,7 @@
    "lesen": [
     {
      "profil": "material",
-     "schirm": "material",
+     "schirm": "ma-tab:material",
      "anker": "material-rueckgabe-radar"
     },
     {
@@ -13694,7 +13973,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "lecteur sur un écran P5 sans chemin d'ouverture confirmé (P5-A-OUVRIR.json : hôte deviné du titre, « A CONFIRMER », ouverture:null pour les 42 écrans) : deviner l'ancre inventerait ce que personne n'a encore vérifié"
    },
    "id": "2026-11-28|lnb|funktion|lnw-vorbereitung-r3#v3",
    "uhr": "2026-11-28T13:18",
@@ -13735,7 +14015,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "lecteur sur un écran P5 sans chemin d'ouverture confirmé (P5-A-OUVRIR.json : hôte deviné du titre, « A CONFIRMER », ouverture:null pour les 42 écrans) : deviner l'ancre inventerait ce que personne n'a encore vérifié"
    },
    "id": "2026-11-28|einsatzleiter|funktion|ma-r1#v3",
    "uhr": "2026-11-28T13:19",
@@ -13777,7 +14058,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "lecteur sur un écran P5 sans chemin d'ouverture confirmé (P5-A-OUVRIR.json : hôte deviné du titre, « A CONFIRMER », ouverture:null pour les 42 écrans) : deviner l'ancre inventerait ce que personne n'a encore vérifié"
    },
    "id": "2026-11-28|lnb|funktion|lnw-vorbereitung-r4#v3",
    "uhr": "2026-11-28T13:19",
@@ -13824,7 +14106,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "lecteur sur un écran P5 sans chemin d'ouverture confirmé (P5-A-OUVRIR.json : hôte deviné du titre, « A CONFIRMER », ouverture:null pour les 42 écrans) : deviner l'ancre inventerait ce que personne n'a encore vérifié"
    },
    "id": "2026-11-28|einsatzleiter|funktion|U-ZE-09#v3",
    "uhr": "2026-11-28T13:20",
@@ -13876,7 +14159,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "lecteur sur un écran P5 sans chemin d'ouverture confirmé (P5-A-OUVRIR.json : hôte deviné du titre, « A CONFIRMER », ouverture:null pour les 42 écrans) : deviner l'ancre inventerait ce que personne n'a encore vérifié"
    },
    "id": "2026-11-28|lnb|funktion|lnw-vorbereitung-r5#v3",
    "uhr": "2026-11-28T13:20",
@@ -13917,7 +14201,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "lecteur sur un écran P5 sans chemin d'ouverture confirmé (P5-A-OUVRIR.json : hôte deviné du titre, « A CONFIRMER », ouverture:null pour les 42 écrans) : deviner l'ancre inventerait ce que personne n'a encore vérifié"
    },
    "id": "2026-11-28|einsatzleiter|funktion|U-ZE-10#v3",
    "uhr": "2026-11-28T13:21",
@@ -13964,7 +14249,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "lecteur sur un écran P5 sans chemin d'ouverture confirmé (P5-A-OUVRIR.json : hôte deviné du titre, « A CONFIRMER », ouverture:null pour les 42 écrans) : deviner l'ancre inventerait ce que personne n'a encore vérifié"
    },
    "id": "2026-11-28|einsatzleiter|funktion|U-ZE-11#v3",
    "uhr": "2026-11-28T13:22",
@@ -14011,7 +14297,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "lecteur sur un écran P5 sans chemin d'ouverture confirmé (P5-A-OUVRIR.json : hôte deviné du titre, « A CONFIRMER », ouverture:null pour les 42 écrans) : deviner l'ancre inventerait ce que personne n'a encore vérifié"
    },
    "id": "2026-11-28|einsatzleiter|funktion|U-ZE-12#v3",
    "uhr": "2026-11-28T13:23",
@@ -14058,7 +14345,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "zeitbefundRepository.istSetzen (src/modules/zeitbefund/repository.js:368) : porte de la longue traîne (Part B) non relue individuellement dans cette passe — l'effort a porté sur les ~13 portes d'Anträge/Schulung/Verwaltung (Part A) et sur verwaltungRepository.uebertragVerfallAufheben/personalakteTrennen/dokumentAblaufMelden et nichtkonformitaetenRepository.erfassen (Mitarbeiter), qui ont pu être vérifiés avec confiance. Plutôt que de deviner une ancre pour cette porte-ci, le geste est écarté avec ce motif nommé, honnête, et repris tel quel pour chaque geste de la même porte dans cette fenêtre."
    },
    "id": "2026-11-28|einsatzleiter|funktion|U-ZE-13#v3",
    "uhr": "2026-11-28T13:24",
@@ -14092,7 +14380,7 @@
     },
     {
      "profil": "mitarbeiter",
-     "schirm": "plan",
+     "schirm": "ma-tab:plan",
      "anker": "ma-sakra-zeit"
     }
    ],
@@ -14397,7 +14685,7 @@
    "lesen": [
     {
      "profil": "master",
-     "schirm": "plan",
+     "schirm": "ma-tab:plan",
      "anker": "wochenplan.zeile"
     }
    ],
@@ -14460,7 +14748,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte hors Sweep anwesenheit.fahrtStatusMelden (src/legacy/App.jsx:2113) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans en inventer un"
    },
    "id": "2026-11-28|mitarbeiter|anwesenheit-feierabend|M01-B05-0600#v3",
    "uhr": "2026-11-28T17:38",
@@ -14489,7 +14778,7 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "heute",
+     "schirm": "ma-tab:heute",
      "anker": "mitarbeiter-anwesenheit",
      "zustand": "Feierabend"
     },
@@ -14519,7 +14808,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte hors Sweep anwesenheit.fahrtStatusMelden (src/legacy/App.jsx:2113) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans en inventer un"
    },
    "id": "2026-11-28|mitarbeiter|anwesenheit-feierabend|M14-B06-0600#v3",
    "uhr": "2026-11-28T17:38",
@@ -14548,7 +14838,7 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "heute",
+     "schirm": "ma-tab:heute",
      "anker": "mitarbeiter-anwesenheit",
      "zustand": "Feierabend"
     },
@@ -14578,7 +14868,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte hors Sweep anwesenheit.fahrtStatusMelden (src/legacy/App.jsx:2113) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans en inventer un"
    },
    "id": "2026-11-28|mitarbeiter|anwesenheit-feierabend|M08-B03-0600#v3",
    "uhr": "2026-11-28T17:40",
@@ -14607,7 +14898,7 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "heute",
+     "schirm": "ma-tab:heute",
      "anker": "mitarbeiter-anwesenheit",
      "zustand": "Feierabend"
     },
@@ -14637,7 +14928,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte hors Sweep anwesenheit.fahrtStatusMelden (src/legacy/App.jsx:2113) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans en inventer un"
    },
    "id": "2026-11-28|mitarbeiter|anwesenheit-feierabend|M02-B05-0600#v3",
    "uhr": "2026-11-28T17:46",
@@ -14666,7 +14958,7 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "heute",
+     "schirm": "ma-tab:heute",
      "anker": "mitarbeiter-anwesenheit",
      "zustand": "Feierabend"
     },
@@ -14696,7 +14988,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte hors Sweep anwesenheit.fahrtStatusMelden (src/legacy/App.jsx:2113) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans en inventer un"
    },
    "id": "2026-11-28|mitarbeiter|anwesenheit-feierabend|M04-B01-0600#v3",
    "uhr": "2026-11-28T17:48",
@@ -14725,7 +15018,7 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "heute",
+     "schirm": "ma-tab:heute",
      "anker": "mitarbeiter-anwesenheit",
      "zustand": "Feierabend"
     },
@@ -14755,7 +15048,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte hors Sweep anwesenheit.fahrtStatusMelden (src/legacy/App.jsx:2113) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans en inventer un"
    },
    "id": "2026-11-28|mitarbeiter|anwesenheit-feierabend|M07-B06-0600#v3",
    "uhr": "2026-11-28T17:52",
@@ -14784,7 +15078,7 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "heute",
+     "schirm": "ma-tab:heute",
      "anker": "mitarbeiter-anwesenheit",
      "zustand": "Feierabend"
     },
@@ -14879,6 +15173,12 @@
    "rezept": {
     "anker": [
      "df.durchgefuehrt"
+    ],
+    "schirm": "durchfuehrung",
+    "schritte": [
+     {
+      "klick": "df.durchgefuehrt"
+     }
     ]
    }
   },
@@ -14954,6 +15254,12 @@
    "rezept": {
     "anker": [
      "df.durchgefuehrt"
+    ],
+    "schirm": "durchfuehrung",
+    "schritte": [
+     {
+      "klick": "df.durchgefuehrt"
+     }
     ]
    }
   },
@@ -15029,6 +15335,12 @@
    "rezept": {
     "anker": [
      "df.durchgefuehrt"
+    ],
+    "schirm": "durchfuehrung",
+    "schritte": [
+     {
+      "klick": "df.durchgefuehrt"
+     }
     ]
    }
   },
@@ -15039,7 +15351,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte hors Sweep anwesenheit.fahrtStatusMelden (src/legacy/App.jsx:2113) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans en inventer un"
    },
    "id": "2026-11-28|mitarbeiter|anwesenheit-feierabend|M11-B03-0600#v3",
    "uhr": "2026-11-28T17:57",
@@ -15068,7 +15381,7 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "heute",
+     "schirm": "ma-tab:heute",
      "anker": "mitarbeiter-anwesenheit",
      "zustand": "Feierabend"
     },
@@ -15098,7 +15411,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte hors Sweep anwesenheit.fahrtStatusMelden (src/legacy/App.jsx:2113) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans en inventer un"
    },
    "id": "2026-11-28|mitarbeiter|anwesenheit-feierabend|M03-B01-0600#v3",
    "uhr": "2026-11-28T18:00",
@@ -15127,7 +15441,7 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "heute",
+     "schirm": "ma-tab:heute",
      "anker": "mitarbeiter-anwesenheit",
      "zustand": "Feierabend"
     },
@@ -15157,7 +15471,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte hors Sweep anwesenheit.fahrtStatusMelden (src/legacy/App.jsx:2113) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans en inventer un"
    },
    "id": "2026-11-28|mitarbeiter|anwesenheit-feierabend|M09-B02-0600#v3",
    "uhr": "2026-11-28T18:00",
@@ -15186,7 +15501,7 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "heute",
+     "schirm": "ma-tab:heute",
      "anker": "mitarbeiter-anwesenheit",
      "zustand": "Feierabend"
     },
@@ -15216,7 +15531,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte hors Sweep anwesenheit.fahrtStatusMelden (src/legacy/App.jsx:2113) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans en inventer un"
    },
    "id": "2026-11-28|mitarbeiter|anwesenheit-feierabend|M12-B04-0600#v3",
    "uhr": "2026-11-28T18:00",
@@ -15245,7 +15561,7 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "heute",
+     "schirm": "ma-tab:heute",
      "anker": "mitarbeiter-anwesenheit",
      "zustand": "Feierabend"
     },
@@ -15275,7 +15591,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte hors Sweep anwesenheit.fahrtStatusMelden (src/legacy/App.jsx:2113) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans en inventer un"
    },
    "id": "2026-11-28|mitarbeiter|anwesenheit-feierabend|M13-B04-0600#v3",
    "uhr": "2026-11-28T18:00",
@@ -15304,7 +15621,7 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "heute",
+     "schirm": "ma-tab:heute",
      "anker": "mitarbeiter-anwesenheit",
      "zustand": "Feierabend"
     },
@@ -15334,7 +15651,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte hors Sweep anwesenheit.fahrtStatusMelden (src/legacy/App.jsx:2113) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans en inventer un"
    },
    "id": "2026-11-28|mitarbeiter|anwesenheit-feierabend|M15-B06-0600#v3",
    "uhr": "2026-11-28T18:00",
@@ -15363,7 +15681,7 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "heute",
+     "schirm": "ma-tab:heute",
      "anker": "mitarbeiter-anwesenheit",
      "zustand": "Feierabend"
     },
@@ -15458,6 +15776,12 @@
    "rezept": {
     "anker": [
      "df.durchgefuehrt"
+    ],
+    "schirm": "durchfuehrung",
+    "schritte": [
+     {
+      "klick": "df.durchgefuehrt"
+     }
     ]
    }
   },
@@ -15533,6 +15857,12 @@
    "rezept": {
     "anker": [
      "df.durchgefuehrt"
+    ],
+    "schirm": "durchfuehrung",
+    "schritte": [
+     {
+      "klick": "df.durchgefuehrt"
+     }
     ]
    }
   },
@@ -15608,6 +15938,12 @@
    "rezept": {
     "anker": [
      "df.durchgefuehrt"
+    ],
+    "schirm": "durchfuehrung",
+    "schritte": [
+     {
+      "klick": "df.durchgefuehrt"
+     }
     ]
    }
   },
@@ -15618,7 +15954,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte hors Sweep anwesenheit.fahrtStatusMelden (src/legacy/App.jsx:2113) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans en inventer un"
    },
    "id": "2026-11-28|mitarbeiter|anwesenheit-feierabend|M05-B01-0600#v3",
    "uhr": "2026-11-28T18:08",
@@ -15647,7 +15984,7 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "heute",
+     "schirm": "ma-tab:heute",
      "anker": "mitarbeiter-anwesenheit",
      "zustand": "Feierabend"
     },
@@ -15742,6 +16079,12 @@
    "rezept": {
     "anker": [
      "df.durchgefuehrt"
+    ],
+    "schirm": "durchfuehrung",
+    "schritte": [
+     {
+      "klick": "df.durchgefuehrt"
+     }
     ]
    }
   },
@@ -15752,7 +16095,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte hors Sweep anwesenheit.fahrtStatusMelden (src/legacy/App.jsx:2113) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans en inventer un"
    },
    "id": "2026-11-28|mitarbeiter|anwesenheit-feierabend|M06-B02-0600#v3",
    "uhr": "2026-11-28T18:14",
@@ -15781,7 +16125,7 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "heute",
+     "schirm": "ma-tab:heute",
      "anker": "mitarbeiter-anwesenheit",
      "zustand": "Feierabend"
     },
@@ -15876,6 +16220,12 @@
    "rezept": {
     "anker": [
      "df.durchgefuehrt"
+    ],
+    "schirm": "durchfuehrung",
+    "schritte": [
+     {
+      "klick": "df.durchgefuehrt"
+     }
     ]
    }
   },
@@ -15951,6 +16301,12 @@
    "rezept": {
     "anker": [
      "df.durchgefuehrt"
+    ],
+    "schirm": "durchfuehrung",
+    "schritte": [
+     {
+      "klick": "df.durchgefuehrt"
+     }
     ]
    }
   },
@@ -16026,6 +16382,12 @@
    "rezept": {
     "anker": [
      "df.durchgefuehrt"
+    ],
+    "schirm": "durchfuehrung",
+    "schritte": [
+     {
+      "klick": "df.durchgefuehrt"
+     }
     ]
    }
   },
@@ -16101,6 +16463,12 @@
    "rezept": {
     "anker": [
      "df.durchgefuehrt"
+    ],
+    "schirm": "durchfuehrung",
+    "schritte": [
+     {
+      "klick": "df.durchgefuehrt"
+     }
     ]
    }
   },
@@ -16176,6 +16544,12 @@
    "rezept": {
     "anker": [
      "df.durchgefuehrt"
+    ],
+    "schirm": "durchfuehrung",
+    "schritte": [
+     {
+      "klick": "df.durchgefuehrt"
+     }
     ]
    }
   },
@@ -16251,6 +16625,12 @@
    "rezept": {
     "anker": [
      "df.durchgefuehrt"
+    ],
+    "schirm": "durchfuehrung",
+    "schritte": [
+     {
+      "klick": "df.durchgefuehrt"
+     }
     ]
    }
   },
@@ -16326,6 +16706,12 @@
    "rezept": {
     "anker": [
      "df.durchgefuehrt"
+    ],
+    "schirm": "durchfuehrung",
+    "schritte": [
+     {
+      "klick": "df.durchgefuehrt"
+     }
     ]
    }
   },
@@ -16514,7 +16900,7 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "material",
+     "schirm": "ma-tab:material",
      "anker": "material-ma-rueckgabe-einreichen"
     }
    ],
@@ -16553,7 +16939,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "kraftstoffRepository.belegEinreichen : l'écran du Mitarbeiter (src/modules/kraftstoff/components/MeineAnfragen.jsx, bouton « Beleg senden » l.156, composant BelegUpload l.36-182) ne porte AUCUNE ancre — ni data-anker ni data-testid — nulle part dans tout le fichier : ni sur la carte d'une Anfrage, ni sur son champ Betrag, ni sur son bouton d'envoi. Même avec la bonne Anfrage repérée (eingabe.anfrage=\"nr 1\" ne se résout de toute façon en aucun sélecteur DOM), aucun pas « fuelle »/« klick » ne peut être écrit."
    },
    "id": "2026-11-28|mitarbeiter|tankbeleg-einreichen|nr4#v3",
    "uhr": "2026-11-28T19:30",
@@ -16616,7 +17003,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "kraftstoffRepository.belegEinreichen : l'écran du Mitarbeiter (src/modules/kraftstoff/components/MeineAnfragen.jsx, bouton « Beleg senden » l.156, composant BelegUpload l.36-182) ne porte AUCUNE ancre — ni data-anker ni data-testid — nulle part dans tout le fichier : ni sur la carte d'une Anfrage, ni sur son champ Betrag, ni sur son bouton d'envoi. Même avec la bonne Anfrage repérée (eingabe.anfrage=\"nr 1\" ne se résout de toute façon en aucun sélecteur DOM), aucun pas « fuelle »/« klick » ne peut être écrit."
    },
    "id": "2026-11-28|mitarbeiter|tankbeleg-einreichen|nr6#v3",
    "uhr": "2026-11-28T19:31",
@@ -16679,7 +17067,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "kraftstoffRepository.belegEinreichen : l'écran du Mitarbeiter (src/modules/kraftstoff/components/MeineAnfragen.jsx, bouton « Beleg senden » l.156, composant BelegUpload l.36-182) ne porte AUCUNE ancre — ni data-anker ni data-testid — nulle part dans tout le fichier : ni sur la carte d'une Anfrage, ni sur son champ Betrag, ni sur son bouton d'envoi. Même avec la bonne Anfrage repérée (eingabe.anfrage=\"nr 1\" ne se résout de toute façon en aucun sélecteur DOM), aucun pas « fuelle »/« klick » ne peut être écrit."
    },
    "id": "2026-11-28|mitarbeiter|tankbeleg-einreichen|nr14#v3",
    "uhr": "2026-11-28T19:32",
@@ -16742,7 +17131,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "kraftstoffRepository.belegEinreichen : l'écran du Mitarbeiter (src/modules/kraftstoff/components/MeineAnfragen.jsx, bouton « Beleg senden » l.156, composant BelegUpload l.36-182) ne porte AUCUNE ancre — ni data-anker ni data-testid — nulle part dans tout le fichier : ni sur la carte d'une Anfrage, ni sur son champ Betrag, ni sur son bouton d'envoi. Même avec la bonne Anfrage repérée (eingabe.anfrage=\"nr 1\" ne se résout de toute façon en aucun sélecteur DOM), aucun pas « fuelle »/« klick » ne peut être écrit."
    },
    "id": "2026-11-28|mitarbeiter|tankbeleg-einreichen|nr25#v3",
    "uhr": "2026-11-28T19:33",
@@ -16833,17 +17223,17 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "material",
+     "schirm": "ma-tab:material",
      "anker": "material-ma-rueckgabe-einreichen"
     },
     {
      "profil": "material",
-     "schirm": "material",
+     "schirm": "ma-tab:material",
      "anker": "material-rueckgabe-radar"
     },
     {
      "profil": "einsatzleiter",
-     "schirm": "plan",
+     "schirm": "ma-tab:plan",
      "anker": "einsatzleiter-plan-material-auto"
     }
    ],
@@ -16911,7 +17301,7 @@
     },
     {
      "profil": "material",
-     "schirm": "material",
+     "schirm": "ma-tab:material",
      "anker": "material-rueckgabe-radar"
     }
    ],
@@ -16974,7 +17364,7 @@
     },
     {
      "profil": "material",
-     "schirm": "material",
+     "schirm": "ma-tab:material",
      "anker": "material-rueckgabe-radar"
     },
     {
@@ -17028,12 +17418,12 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "material",
+     "schirm": "ma-tab:material",
      "anker": "material-ma-mein-verlauf"
     },
     {
      "profil": "material",
-     "schirm": "material",
+     "schirm": "ma-tab:material",
      "anker": "material-verlauf-filtrable"
     }
    ],
@@ -17084,7 +17474,7 @@
    "lesen": [
     {
      "profil": "gf",
-     "schirm": "antr",
+     "schirm": "ma-tab:antr",
      "anker": "chefin-vorschuss"
     },
     {
@@ -17181,7 +17571,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte hors Sweep stammdaten.erstloginAbschliessen (src/legacy/App.jsx:2399) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans en inventer un"
    },
    "id": "2026-11-28|mitarbeiter|funktion|mitarbeiter-erstlogin#v3",
    "uhr": "2026-11-28T20:36",
@@ -17213,7 +17604,7 @@
     },
     {
      "profil": "mitarbeiter",
-     "schirm": "ma",
+     "schirm": "ma/heute › ma",
      "anker": "mitarbeiter-erstlogin"
     }
    ],
@@ -17236,7 +17627,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "lecteur sur un écran P5 sans chemin d'ouverture confirmé (P5-A-OUVRIR.json : hôte deviné du titre, « A CONFIRMER », ouverture:null pour les 42 écrans) : deviner l'ancre inventerait ce que personne n'a encore vérifié"
    },
    "id": "2026-11-28|mitarbeiter|funktion|kfm-r1#v3",
    "uhr": "2026-11-28T20:37",
@@ -17300,7 +17692,7 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "ma",
+     "schirm": "ma/heute › ma",
      "anker": "mitarbeiter-neue-version"
     }
    ],
@@ -17323,7 +17715,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "lecteur sur un écran P5 sans chemin d'ouverture confirmé (P5-A-OUVRIR.json : hôte deviné du titre, « A CONFIRMER », ouverture:null pour les 42 écrans) : deviner l'ancre inventerait ce que personne n'a encore vérifié"
    },
    "id": "2026-11-28|mitarbeiter|funktion|sm-r1#v3",
    "uhr": "2026-11-28T20:39",
@@ -17347,7 +17740,7 @@
     },
     {
      "profil": "einsatzleiter",
-     "schirm": "plan",
+     "schirm": "ma-tab:plan",
      "anker": "einsatzleiter-plan-equipe-affecter"
     }
    ],
@@ -17370,7 +17763,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "lecteur sur un écran P5 sans chemin d'ouverture confirmé (P5-A-OUVRIR.json : hôte deviné du titre, « A CONFIRMER », ouverture:null pour les 42 écrans) : deviner l'ancre inventerait ce que personne n'a encore vérifié"
    },
    "id": "2026-11-28|mitarbeiter|funktion|sm-r2#v3",
    "uhr": "2026-11-28T20:40",
@@ -17394,7 +17788,7 @@
     },
     {
      "profil": "einsatzleiter",
-     "schirm": "plan",
+     "schirm": "ma-tab:plan",
      "anker": "einsatzleiter-plan-equipe-affecter"
     }
    ],
@@ -17417,7 +17811,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "lecteur sur un écran P5 sans chemin d'ouverture confirmé (P5-A-OUVRIR.json : hôte deviné du titre, « A CONFIRMER », ouverture:null pour les 42 écrans) : deviner l'ancre inventerait ce que personne n'a encore vérifié"
    },
    "id": "2026-11-28|mitarbeiter|funktion|sm-r3#v3",
    "uhr": "2026-11-28T20:41",
@@ -17441,7 +17836,7 @@
     },
     {
      "profil": "einsatzleiter",
-     "schirm": "plan",
+     "schirm": "ma-tab:plan",
      "anker": "einsatzleiter-plan-equipe-affecter"
     }
    ],
@@ -17464,7 +17859,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "lecteur sur un écran P5 sans chemin d'ouverture confirmé (P5-A-OUVRIR.json : hôte deviné du titre, « A CONFIRMER », ouverture:null pour les 42 écrans) : deviner l'ancre inventerait ce que personne n'a encore vérifié"
    },
    "id": "2026-11-28|mitarbeiter|funktion|sm-r4#v3",
    "uhr": "2026-11-28T20:42",
@@ -17511,7 +17907,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "lecteur sur un écran P5 sans chemin d'ouverture confirmé (P5-A-OUVRIR.json : hôte deviné du titre, « A CONFIRMER », ouverture:null pour les 42 écrans) : deviner l'ancre inventerait ce que personne n'a encore vérifié"
    },
    "id": "2026-11-28|mitarbeiter|funktion|hoch474-material#v3",
    "uhr": "2026-11-28T20:43",
@@ -17550,7 +17947,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "lecteur sur un écran P5 sans chemin d'ouverture confirmé (P5-A-OUVRIR.json : hôte deviné du titre, « A CONFIRMER », ouverture:null pour les 42 écrans) : deviner l'ancre inventerait ce que personne n'a encore vérifié"
    },
    "id": "2026-11-28|mitarbeiter|funktion|hoch474-matverfolgung#v3",
    "uhr": "2026-11-28T20:44",
@@ -17589,7 +17987,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "lecteur sur un écran P5 sans chemin d'ouverture confirmé (P5-A-OUVRIR.json : hôte deviné du titre, « A CONFIRMER », ouverture:null pour les 42 écrans) : deviner l'ancre inventerait ce que personne n'a encore vérifié"
    },
    "id": "2026-11-28|mitarbeiter|funktion|hoch474-ln#v3",
    "uhr": "2026-11-28T20:45",
@@ -17628,7 +18027,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "lecteur sur un écran P5 sans chemin d'ouverture confirmé (P5-A-OUVRIR.json : hôte deviné du titre, « A CONFIRMER », ouverture:null pour les 42 écrans) : deviner l'ancre inventerait ce que personne n'a encore vérifié"
    },
    "id": "2026-11-28|mitarbeiter|funktion|hoch474-notation#v3",
    "uhr": "2026-11-28T20:46",
@@ -17667,7 +18067,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "lecteur sur un écran P5 sans chemin d'ouverture confirmé (P5-A-OUVRIR.json : hôte deviné du titre, « A CONFIRMER », ouverture:null pour les 42 écrans) : deviner l'ancre inventerait ce que personne n'a encore vérifié"
    },
    "id": "2026-11-28|mitarbeiter|funktion|hoch474-wa#v3",
    "uhr": "2026-11-28T20:47",
@@ -17706,7 +18107,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "lecteur sur un écran P5 sans chemin d'ouverture confirmé (P5-A-OUVRIR.json : hôte deviné du titre, « A CONFIRMER », ouverture:null pour les 42 écrans) : deviner l'ancre inventerait ce que personne n'a encore vérifié"
    },
    "id": "2026-11-28|mitarbeiter|funktion|hoch474-unbest#v3",
    "uhr": "2026-11-28T20:48",
@@ -17745,7 +18147,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "lecteur sur un écran P5 sans chemin d'ouverture confirmé (P5-A-OUVRIR.json : hôte deviné du titre, « A CONFIRMER », ouverture:null pour les 42 écrans) : deviner l'ancre inventerait ce que personne n'a encore vérifié"
    },
    "id": "2026-11-28|mitarbeiter|funktion|hoch474-durchfuehrung#v3",
    "uhr": "2026-11-28T20:49",
@@ -17784,7 +18187,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "lecteur sur un écran P5 sans chemin d'ouverture confirmé (P5-A-OUVRIR.json : hôte deviné du titre, « A CONFIRMER », ouverture:null pour les 42 écrans) : deviner l'ancre inventerait ce que personne n'a encore vérifié"
    },
    "id": "2026-11-28|mitarbeiter|funktion|hoch474-msgs#v3",
    "uhr": "2026-11-28T20:50",
@@ -17823,7 +18227,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "lecteur sur un écran P5 sans chemin d'ouverture confirmé (P5-A-OUVRIR.json : hôte deviné du titre, « A CONFIRMER », ouverture:null pour les 42 écrans) : deviner l'ancre inventerait ce que personne n'a encore vérifié"
    },
    "id": "2026-11-28|mitarbeiter|funktion|hoch474-auditmappe#v3",
    "uhr": "2026-11-28T20:51",
@@ -17862,7 +18267,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "lecteur sur un écran P5 sans chemin d'ouverture confirmé (P5-A-OUVRIR.json : hôte deviné du titre, « A CONFIRMER », ouverture:null pour les 42 écrans) : deviner l'ancre inventerait ce que personne n'a encore vérifié"
    },
    "id": "2026-11-28|mitarbeiter|funktion|hoch474-dokumentation#v3",
    "uhr": "2026-11-28T20:52",
@@ -17901,7 +18307,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "lecteur sur un écran P5 sans chemin d'ouverture confirmé (P5-A-OUVRIR.json : hôte deviné du titre, « A CONFIRMER », ouverture:null pour les 42 écrans) : deviner l'ancre inventerait ce que personne n'a encore vérifié"
    },
    "id": "2026-11-28|mitarbeiter|funktion|hoch474-verlauf#v3",
    "uhr": "2026-11-28T20:53",
@@ -17940,7 +18347,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "lecteur sur un écran P5 sans chemin d'ouverture confirmé (P5-A-OUVRIR.json : hôte deviné du titre, « A CONFIRMER », ouverture:null pour les 42 écrans) : deviner l'ancre inventerait ce que personne n'a encore vérifié"
    },
    "id": "2026-11-28|mitarbeiter|funktion|hoch474-diagnose#v3",
    "uhr": "2026-11-28T20:54",
@@ -17979,7 +18387,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "lecteur sur un écran P5 sans chemin d'ouverture confirmé (P5-A-OUVRIR.json : hôte deviné du titre, « A CONFIRMER », ouverture:null pour les 42 écrans) : deviner l'ancre inventerait ce que personne n'a encore vérifié"
    },
    "id": "2026-11-28|mitarbeiter|funktion|hoch474-konto#v3",
    "uhr": "2026-11-28T20:55",
@@ -18018,7 +18427,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "lecteur sur un écran P5 sans chemin d'ouverture confirmé (P5-A-OUVRIR.json : hôte deviné du titre, « A CONFIRMER », ouverture:null pour les 42 écrans) : deviner l'ancre inventerait ce que personne n'a encore vérifié"
    },
    "id": "2026-11-28|mitarbeiter|funktion|hoch474-showroom#v3",
    "uhr": "2026-11-28T20:56",
@@ -18074,7 +18484,7 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "heute",
+     "schirm": "ma-tab:heute",
      "anker": "hoch474-ma-heute"
     }
    ],
@@ -18113,7 +18523,7 @@
    "lesen": [
     {
      "profil": "mitarbeiter",
-     "schirm": "plan",
+     "schirm": "ma-tab:plan",
      "anker": "hoch474-ma-plan"
     }
    ],
