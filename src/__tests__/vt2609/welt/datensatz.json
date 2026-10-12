@@ -1436,6 +1436,10 @@
       "entschieden": "mon sol fait foi, K7 déplace",
       "datum": "2026-12-16",
       "quelle": "docs/AUTOPILOT/VT2609/LAUF-4/drehbuch",
+      "planPforten": [
+        "planungRepository.writeWeek",
+        "zeitbefundRepository.kastenNachPlan"
+      ],
       "geldPforten": [
         "planungRepository.writeWeek",
         "zeitbefundRepository.kastenNachPlan",

@@ -562,6 +562,17 @@ describe.skipIf(MODUS !== "orakel")("dérivation · orakel.json", () => {
     // SOUS-ENSEMBLE des chantiers que la décision nomme — zéro restera juste aussi.
     for (const b of Object.keys(kk.jeBaustelle))
       expect(DATENSATZ.woche3.k7Entscheidung.zuBewegen.baustellen, `${b} : un chantier que la décision ne nomme pas`).toContain(b);
+    // 12.10.2026 au soir — ET CE QUI JOUE LE SOL AU LIEU DE LE CONTREDIRE : les gestes de plan dont
+    // la semaine tombe hors de la fenêtre. Wilfrid a confirmé celui du 14.12 (porte 5, §1) : il
+    // reste CONNU, mais rangé pour ce qu'il est, avec la semaine mesurée dans son propre champ.
+    for (const g of kk.ausserhalb) {
+      expect(g.wirktAb > DATENSATZ.periode.bis, `${g.id} : sa semaine devrait être hors fenêtre`).toBe(true);
+      expect(g.geplanteWoche, `${g.id} : la semaine planifiée est lue, pas supposée`).toBeTruthy();
+    }
+    expect(kk.ausserhalb.map((g) => g.wirktAb), "les deux gestes de plan de B08 visent la première semaine de 2027")
+      .toEqual(["2027-01-04", "2027-01-04"]);
+    expect(kk.bekannt.length, "l'oracle connaît chaque geste des deux listes, pour que le banc sache reconnaître un geste nouveau")
+      .toBe(kk.gesten.length + kk.ausserhalb.length);
 
     // 12.10.2026 · LAUF 4 — LE VERROU DU MOIS, SUR UN MONDE JETABLE (il clôt, rouvre et rattache).
     // L'oracle attend ce que l'app FAIT : la période qui FINIT dans un mois clos PASSE.

@@ -439,6 +439,10 @@ const WOCHE3 = {
     quelle: "docs/AUTOPILOT/VT2609/LAUF-4/drehbuch",
     // Les portes par lesquelles l'argent de 2026 bouge : poser un Kasten, confirmer, constater,
     // saisir l'IST, poser un coût de véhicule, rattacher une facture. Lire n'en fait pas partie.
+    // 12.10.2026 au soir — un geste de PLAN se juge par la semaine qu'il planifie, pas par le jour
+    // où il est joué : la chaîne T16 demande justement de planifier la semaine SUIVANTE dans la
+    // fenêtre. Ces deux portes sont donc lues sur leur champ `woche`.
+    planPforten: ["planungRepository.writeWeek", "zeitbefundRepository.kastenNachPlan"],
     geldPforten: ["planungRepository.writeWeek", "zeitbefundRepository.kastenNachPlan",
       "bestaetigungRepository.antwort", "durchfuehrungRepository.setzen",
       "zeitbefundRepository.istSetzen", "fuhrparkRepository.kfzKostenSpeichern",
