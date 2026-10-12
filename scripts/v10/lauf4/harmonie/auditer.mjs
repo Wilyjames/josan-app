@@ -45,7 +45,7 @@ const BEFUNDE = `${W}/docs/AUTOPILOT/VT2609/LAUF-4/BEFUNDE-M3-HARMONIE.jsonl`;
 const LECTURES_EN_POST = [/\/rpc\/[a-z_]*lesen$/, /\/rpc\/[a-z_]*_holen$/, /\/auth\/v1\//];
 
 const inv = JSON.parse(readFileSync(`${W}/docs/AUTOPILOT/VT2609/APP-STRUKTUR-LAUF-3.json`, "utf8")).elemente || [];
-const MIENS = ["einsatzleiter", "lohn", "fuhrpark", "kraftstoff", "master"];
+const MIENS = ["mitarbeiter", "einsatzleiter", "lohn", "fuhrpark", "kraftstoff", "master"];
 // --art : « ansicht » (les 68 vues, par défaut) ou « schirm-p5 ». Dix des 52
 // écrans P5 ont une adresse et s'auditent comme une vue ; les 42 autres sont
 // des panneaux internes, nommés dans P5-A-OUVRIR.json, et l'auditeur les écarte

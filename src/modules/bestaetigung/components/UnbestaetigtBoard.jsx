@@ -461,7 +461,11 @@ export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, d
           demander — et pour qu'un droit accordé se VOIE sans recharger. */}
       {!darf && <div className="hint">⛔ {tt(REFUS_BEST)}
         {inhaber ? ` · ${tt("Bestätigungen (stellvertretend)")}: ${inhaber}` : ""}</div>}
-      {ub.zeilen.length ? ub.zeilen.map((z) => {
+      {/* 12.10.2026 — Wilfrid : « quand c'est déjà long dans certains
+          contextes il faut pouvoir scroller ». Les trois listes du board
+          défilent dans `.feed-scroll` (la boîte que le fil et la boîte de
+          réception emploient déjà) au lieu d'allonger la page sans fin. */}
+      {ub.zeilen.length ? <div className="feed-scroll">{ub.zeilen.map((z) => {
         const offenPanel = erfassenFuer === z.name;
         const tel = telOf(z.name);
         return (<div key={z.name} className={"ub-row" + (z.ueberfaellig ? " late" : "")}>
@@ -626,7 +630,7 @@ export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, d
             </div>);
           })()}
         </div>);
-      }) : <div className="hint">✓ {tt("Alle eingeplanten Mitarbeiter haben ihre Woche bestätigt.")}</div>}
+      })}</div> : <div className="hint">✓ {tt("Alle eingeplanten Mitarbeiter haben ihre Woche bestätigt.")}</div>}
       </div>
     </section>
 
@@ -645,7 +649,7 @@ export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, d
           {stand.bestaetigt.length > 0 && ` ${stand.bestaetigt.join(", ")}`}</div>
         <div className="ub-meta"><span className="bst-pill rot">✕ {tt("Abgelehnt")}: {stand.abgelehnt.length}</span>
           {stand.abgelehnt.length > 0 && ` ${stand.abgelehnt.join(", ")}`}</div>
-        {entschiedene.length ? <div className="ub-hist">
+        {entschiedene.length ? <div className="ub-hist feed-scroll">
           {entschiedene.map((r) => {
             const ja = r.antwort === "bestaetigt";
             const einsatz = r.umfang === "schicht"
@@ -679,7 +683,7 @@ export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, d
       <div className="sec-h"><span className="sec-n">✓</span>
         <span className="sec-t">{tt("WHATSAPP-RÜCKMELDUNGEN — VALIDIERUNG EINSATZLEITUNG")} ({ub.offeneRueck.length})</span></div>
       <div className="sec-b">
-      {ub.offeneRueck.length ? ub.offeneRueck.map((r) => {
+      {ub.offeneRueck.length ? <div className="feed-scroll">{ub.offeneRueck.map((r) => {
         const einsatz = r.umfang === "schicht"
           ? weekEinsaetze(week).find((e) => gleicherName(e.name, r.name) && sKey(e) === r.schichtKey)
           : null;
@@ -698,7 +702,7 @@ export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, d
             <button className="bst-nein" disabled={busy} onClick={() => verwerfe(r)}>✕ {tt("Verwerfen")}</button>
           </div>}
         </div>);
-      }) : <div className="hint">{tt("Keine offenen Rückmeldungen.")}</div>}
+      })}</div> : <div className="hint">{tt("Keine offenen Rückmeldungen.")}</div>}
       </div>
     </section>
 
