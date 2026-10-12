@@ -1,5 +1,5 @@
 {
-  "erzeugtAm": "2026-10-11T23:42:26.122Z",
+  "erzeugtAm": "2026-10-12T00:10:15.769Z",
   "quellen": {
    "konzept": "docs/KONZEPT-VOLLUNTERNEHMENSTEST-LAUF-4-2026-10-11.md §3 bis, point 1 ; Wortlaut 539 à 546",
    "relevé": "scripts/v10/lauf4/liens.mjs",
@@ -1228,20 +1228,20 @@
     {"id":"qmFreigabeRepository.freigabeZurueckziehen>kv:state:notifv2","fait":"kv:state:notifv2","art":"cloche","ecrivain":{"porte":"qmFreigabeRepository.freigabeZurueckziehen","modul":"projekte","datei":"src/modules/projekte/qmFreigabe.js","zeile":174,"profile":["master","gf","teamleiter","qm"],"rechte":["master","gf","teamleiter","qm"],"ecriture":{"datei":"src/modules/notifications/repository.js","zeile":824},"via":["notificationsRepository.sende@src/modules/projekte/qmFreigabe.js:129"]},"lecteurs":[{"modul":"legacy","ecran":"Dispo","datei":"src/legacy/App.jsx","zeile":4419,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"aufruf","via":["notificationsRepository.list","src/modules/notifications/hooks.js#useNotifications"],"als":"useSmartMeldungen"},{"modul":"legacy","ecran":"PlanEdit","datei":"src/legacy/App.jsx","zeile":8752,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"aufruf","via":["notificationsRepository.list"]},{"modul":"legacy","ecran":"Stammdaten","datei":"src/legacy/App.jsx","zeile":17871,"profile":["master","gf","teamleiter","verwaltung"],"weg":"aufruf","via":["notificationsRepository.meldungenVomTyp","src/modules/verwaltung/repository.js#nichtPlanbarGlockenRaeumen","src/modules/verwaltung/repository.js#dokumentRegelSetzen"]},{"modul":"abwesenheit","ecran":"AbwesenheitWaechter","datei":"src/modules/abwesenheit/components/AbwesenheitWaechter.jsx","zeile":60,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"aufruf","via":["notificationsRepository.meldungenVomTyp","notificationsRepository.raeumeAuf"]},{"modul":"fuhrpark","ecran":"FuhrparkWaechter","datei":"src/modules/fuhrpark/components/FuhrparkWaechter.jsx","zeile":60,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"aufruf","via":["notificationsRepository.meldungenVomTyp","notificationsRepository.raeumeAuf"]},{"modul":"koordination","ecran":"KoordinationWaechter","datei":"src/modules/koordination/components/KoordinationWaechter.jsx","zeile":65,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"aufruf","via":["notificationsRepository.meldungenVomTyp","notificationsRepository.raeumeAuf"]},{"modul":"kraftstoff","ecran":"KraftstoffWaechter","datei":"src/modules/kraftstoff/components/KraftstoffWaechter.jsx","zeile":59,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"aufruf","via":["notificationsRepository.meldungenVomTyp","notificationsRepository.raeumeAuf"]},{"modul":"kraftstoff","ecran":"VerbrauchAlarm","datei":"src/modules/kraftstoff/components/VerbrauchWoche.jsx","zeile":219,"profile":["master","gf","teamleiter","lohn","kraftstoff","qm"],"weg":"aufruf","via":["notificationsRepository.meldungenVomTyp","notificationsRepository.raeumeAuf"]},{"modul":"material","ecran":"MaterialWaechter","datei":"src/modules/material/components/MaterialWaechter.jsx","zeile":131,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"aufruf","via":["notificationsRepository.meldungenVomTyp","notificationsRepository.raeumeAuf"]},{"modul":"notifications","ecran":"NotificationBell","datei":"src/modules/notifications/components/NotificationBell.jsx","zeile":49,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm","mitarbeiter"],"weg":"aufruf","via":["notificationsRepository.list","src/modules/notifications/hooks.js#useNotifications"]},{"modul":"unterkunft","ecran":"UnterkunftUebersicht","datei":"src/modules/unterkunft/components/UnterkunftUebersicht.jsx","zeile":511,"profile":["master","gf","teamleiter","einsatzleiter","verwaltung","unterkunft","fahrgemeinschaft","qm"],"weg":"aufruf","via":["notificationsRepository.meldungenVomTyp","notificationsRepository.raeumeAuf"]},{"modul":"unterkunft","ecran":"UnterkunftWaechter","datei":"src/modules/unterkunft/components/UnterkunftWaechter.jsx","zeile":193,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"aufruf","via":["notificationsRepository.meldungenVomTyp","notificationsRepository.raeumeAuf"]}],"provenance":"code seul (ajouté)"},
     {"id":"qmFreigabeRepository.freigabeZurueckziehen>kv:state:qm_freigaben","fait":"kv:state:qm_freigaben","art":"metier","ecrivain":{"porte":"qmFreigabeRepository.freigabeZurueckziehen","modul":"projekte","datei":"src/modules/projekte/qmFreigabe.js","zeile":174,"profile":["master","gf","teamleiter","qm"],"rechte":["master","gf","teamleiter","qm"],"ecriture":{"datei":"src/modules/projekte/qmFreigabe.js","zeile":184}},"lecteurs":[{"modul":"dokumentation","fonction":"SAMMLER.qualitaet","datei":"src/modules/dokumentation/repository.js","zeile":425,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"direkt"},{"modul":"dokumentation","fonction":"LESER.qualitaet","datei":"src/modules/dokumentation/repository.js","zeile":634,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"direkt"},{"modul":"phasec","ecran":"PhaseCSchirme","datei":"src/modules/phasec/PhaseCSchirme.jsx","zeile":146,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"aufruf","via":["qmFreigabeRepository.liste"]}],"provenance":"code seul (ajouté)"},
     {"id":"qmFreigabeRepository.freigabeZurueckziehen>tabelle:notifications","fait":"tabelle:notifications","art":"cloche","ecrivain":{"porte":"qmFreigabeRepository.freigabeZurueckziehen","modul":"projekte","datei":"src/modules/projekte/qmFreigabe.js","zeile":174,"profile":["master","gf","teamleiter","qm"],"rechte":["master","gf","teamleiter","qm"],"ecriture":{"datei":"src/modules/notifications/repository.js","zeile":1244,"rpc":"glocke_senden"},"via":["notificationsRepository.sende@src/modules/projekte/qmFreigabe.js:129"]},"lecteurs":[{"modul":"legacy","ecran":"Dispo","datei":"src/legacy/App.jsx","zeile":4419,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"aufruf","via":["src/modules/notifications/hooks.js#useNotifications"],"als":"useSmartMeldungen"},{"modul":"legacy","ecran":"PlanEdit","datei":"src/legacy/App.jsx","zeile":8752,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"aufruf","via":["notificationsRepository.list"]},{"modul":"notifications","ecran":"NotificationBell","datei":"src/modules/notifications/components/NotificationBell.jsx","zeile":49,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm","mitarbeiter"],"weg":"aufruf","via":["src/modules/notifications/hooks.js#useNotifications"]}],"provenance":"code seul (ajouté)"},
-    {"id":"rechnungRepository.ablehnen>kv:state:eventlog","fait":"kv:state:eventlog","art":"journal","ecrivain":{"porte":"rechnungRepository.ablehnen","modul":"ln","datei":"src/modules/ln/rechnungRepository.js","zeile":176,"profile":["master","gf","lnb"],"rechte":["master","gf","lnb"],"ecriture":{"datei":"src/lib/verlauf.js","zeile":277},"via":["src/modules/ln/managementRepository.js#logEreignis@src/modules/ln/rechnungRepository.js:202","src/lib/verlauf.js#logEreignis@src/modules/ln/managementRepository.js:67"]},"lecteurs":[{"modul":"components","ecran":"logHolen","datei":"src/components/RichtigstellungMarke.jsx","zeile":48,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm","mitarbeiter"],"weg":"aufruf","via":["src/lib/verlauf.js#verlaufListe"]},{"modul":"components","ecran":"markenHolen","datei":"src/components/RichtigstellungMarke.jsx","zeile":112,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm","mitarbeiter"],"weg":"aufruf","via":["src/lib/verlauf.js#verlaufListe","src/lib/verlauf.js#richtigstellungenMitArchiv"]},{"modul":"legacy","ecran":"Dispo","datei":"src/legacy/App.jsx","zeile":4165,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"aufruf","via":["src/lib/verlauf.js#verlaufListe"]},{"modul":"legacy","ecran":"PlanEdit","datei":"src/legacy/App.jsx","zeile":6922,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"aufruf","via":["src/lib/verlauf.js#verlaufListe"]},{"modul":"dokumentation","ecran":"DokumentationBereich","datei":"src/modules/dokumentation/components/DokumentationBereich.jsx","zeile":108,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"aufruf","via":["src/lib/verlauf.js#verlaufListe","dokumentationRepository.zusammenstellen"]},{"modul":"erfahrung","ecran":"ErfahrungAbschnitt","datei":"src/modules/erfahrung/components/ErfahrungAbschnitt.jsx","zeile":388,"profile":["master","gf","teamleiter","einsatzleiter","verwaltung","material","unterkunft","fahrgemeinschaft","lnb","qm"],"weg":"aufruf","via":["src/lib/verlauf.js#verlaufListe","src/lib/erfahrung/lesen.js#erfahrungsQuellenLesen","src/modules/erfahrung/hooks.js#useErfahrungsQuellen"]},{"modul":"notation","ecran":"StellungnahmeBereich","datei":"src/modules/notation/components/StellungnahmeBereich.jsx","zeile":614,"profile":["master","gf","teamleiter","einsatzleiter"],"weg":"aufruf","via":["src/lib/verlauf.js#verlaufListe","notationRepository.regelnVerlauf"]},{"modul":"projekte","ecran":"AkteAnsicht","datei":"src/modules/projekte/components/AkteAnsicht.jsx","zeile":229,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"direkt"},{"modul":"verlauf","ecran":"VerlaufView","datei":"src/modules/verlauf/components/VerlaufView.jsx","zeile":266,"profile":["master","gf","teamleiter","verwaltung","qm"],"weg":"aufruf","via":["src/lib/verlauf.js#verlaufListe"]},{"modul":"zeitbefund","ecran":"Zeiterfassung","datei":"src/modules/zeitbefund/components/Zeiterfassung.jsx","zeile":270,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","unterkunft","fahrgemeinschaft","lnb","qm","mitarbeiter"],"weg":"aufruf","via":["src/lib/verlauf.js#verlaufListe"]}],"provenance":"code seul (ajouté)"},
-    {"id":"rechnungRepository.ablehnen>kv:state:rechnungzuordnung","fait":"kv:state:rechnungzuordnung","art":"metier","ecrivain":{"porte":"rechnungRepository.ablehnen","modul":"ln","datei":"src/modules/ln/rechnungRepository.js","zeile":176,"profile":["master","gf","lnb"],"rechte":["master","gf","lnb"],"ecriture":{"datei":"src/modules/ln/rechnungRepository.js","zeile":201}},"lecteurs":[{"modul":"legacy","ecran":"LnDossierMontage","datei":"src/legacy/App.jsx","zeile":14289,"profile":["master","gf","teamleiter","lnb","qm"],"weg":"aufruf","via":["rechnungRepository.list"]},{"modul":"legacy","ecran":"FinanzenView","datei":"src/legacy/App.jsx","zeile":16605,"profile":["master","gf","teamleiter","statistiker"],"weg":"aufruf","via":["rechnungRepository.list"]},{"modul":"src","ecran":"<module>","datei":"src/main.jsx","zeile":173,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm","mitarbeiter"],"weg":"aufruf","via":["datencenterRepository.quellen","src/modules/datencenter/registerSaat.js#registerSaen","src/modules/datencenter/registerNachfuehrung.js#registerNachfuehrerStarten"]},{"modul":"dateien","ecran":"BaustellenPostfach","datei":"src/modules/dateien/components/BaustellenPostfach.jsx","zeile":660,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"aufruf","via":["rechnungRepository.list"]},{"modul":"datencenter","fonction":"lnFehlenFragen","datei":"src/modules/datencenter/antworten.js","zeile":66,"profile":[],"weg":"aufruf","via":["datencenterRepository.quellen","src/modules/datencenter/nachweisPaketVorbereiten.js#kastenDeckungLesen"]},{"modul":"datencenter","ecran":"DatencenterNachweisPaket","datei":"src/modules/datencenter/components/DatencenterNachweisPaket.jsx","zeile":47,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"aufruf","via":["datencenterRepository.quellen","src/modules/datencenter/nachweisPaketVorbereiten.js#kastenDeckungLesen","src/modules/datencenter/nachweisPaketVorbereiten.js#nachweisPaketVorbereiten"]},{"modul":"datencenter","ecran":"DatencenterSituationen","datei":"src/modules/datencenter/components/DatencenterSituationen.jsx","zeile":74,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"aufruf","via":["datencenterRepository.quellen","src/modules/datencenter/vorschlagLauf.js#vorschlaegeErzeugen"]},{"modul":"datencenter","ecran":"DatencenterView","datei":"src/modules/datencenter/components/DatencenterView.jsx","zeile":76,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"aufruf","via":["datencenterRepository.quellen","src/modules/datencenter/hooks.js#useDatencenter"]},{"modul":"datencenter","ecran":"DokumentWaehler","datei":"src/modules/datencenter/components/DokumentWaehler.jsx","zeile":27,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"aufruf","via":["datencenterRepository.quellen","src/modules/datencenter/hooks.js#useDatencenter"]},{"modul":"datencenter","fonction":"useDatencenter","datei":"src/modules/datencenter/hooks.js","zeile":83,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"aufruf","via":["datencenterRepository.quellen"]},{"modul":"datencenter","fonction":"kastenDeckungLesen","datei":"src/modules/datencenter/nachweisPaketVorbereiten.js","zeile":69,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"aufruf","via":["datencenterRepository.quellen"]},{"modul":"datencenter","fonction":"nachweisPaketVorbereiten","datei":"src/modules/datencenter/nachweisPaketVorbereiten.js","zeile":113,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"aufruf","via":["datencenterRepository.quellen","src/modules/datencenter/nachweisPaketVorbereiten.js#kastenDeckungLesen"]},{"modul":"datencenter","fonction":"planAusfuehren","datei":"src/modules/datencenter/planAusfuehrung.js","zeile":67,"profile":[],"weg":"aufruf","via":["datencenterRepository.quellen"]},{"modul":"datencenter","fonction":"registerNachfuehrerStarten","datei":"src/modules/datencenter/registerNachfuehrung.js","zeile":63,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm","mitarbeiter"],"weg":"aufruf","via":["datencenterRepository.quellen","src/modules/datencenter/registerSaat.js#registerSaen"]},{"modul":"datencenter","fonction":"registerSaen","datei":"src/modules/datencenter/registerSaat.js","zeile":133,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm","mitarbeiter"],"weg":"aufruf","via":["datencenterRepository.quellen"]},{"modul":"datencenter","fonction":"_datencenterRepositoryRoh.quellen","datei":"src/modules/datencenter/repository.js","zeile":181,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm","mitarbeiter"],"weg":"direkt"},{"modul":"datencenter","fonction":"useDokumentAuffaelligkeiten","datei":"src/modules/datencenter/veilleQuelle.js","zeile":46,"profile":["master","gf","qm"],"weg":"aufruf","via":["datencenterRepository.quellen"]},{"modul":"datencenter","fonction":"vorschlaegeErzeugen","datei":"src/modules/datencenter/vorschlagLauf.js","zeile":58,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm","mitarbeiter"],"weg":"aufruf","via":["datencenterRepository.quellen"]},{"modul":"dokumentation","fonction":"<module>","datei":"src/modules/dokumentation/repository.js","zeile":734,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm","mitarbeiter"],"weg":"direkt"},{"modul":"koordination","ecran":"useGfZahlen","datei":"src/modules/koordination/components/GfCockpit.jsx","zeile":176,"profile":["master","gf","qm"],"weg":"aufruf","via":["datencenterRepository.quellen","src/modules/datencenter/veilleQuelle.js#useDokumentAuffaelligkeiten"]},{"modul":"projekte","ecran":"AkteAnsicht","datei":"src/modules/projekte/components/AkteAnsicht.jsx","zeile":445,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"aufruf","via":["datencenterRepository.quellen","src/modules/datencenter/nachweisPaketVorbereiten.js#kastenDeckungLesen","src/modules/datencenter/nachweisPaketVorbereiten.js#nachweisPaketVorbereiten"]}],"provenance":"code et document","seitenAbdeckung":["BE|lnb|lnb-rechnung-abgleich · H2|lnb|lnb-rechnung-abgleich","U|datencenter-nachweis-paket|dcnp-r1","U|datencenter-nachweis-paket|dcnp-r2"]},
-    {"id":"rechnungRepository.aufheben>kv:state:eventlog","fait":"kv:state:eventlog","art":"journal","ecrivain":{"porte":"rechnungRepository.aufheben","modul":"ln","datei":"src/modules/ln/rechnungRepository.js","zeile":230,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","fuhrpark","kraftstoff","lnb"],"rechte":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","fuhrpark","kraftstoff","lnb"],"ecriture":{"datei":"src/lib/verlauf.js","zeile":277},"via":["src/modules/ln/managementRepository.js#logEreignis@src/modules/ln/rechnungRepository.js:243","src/lib/verlauf.js#logEreignis@src/modules/ln/managementRepository.js:67"]},"lecteurs":[{"modul":"components","ecran":"logHolen","datei":"src/components/RichtigstellungMarke.jsx","zeile":48,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm","mitarbeiter"],"weg":"aufruf","via":["src/lib/verlauf.js#verlaufListe"]},{"modul":"components","ecran":"markenHolen","datei":"src/components/RichtigstellungMarke.jsx","zeile":112,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm","mitarbeiter"],"weg":"aufruf","via":["src/lib/verlauf.js#verlaufListe","src/lib/verlauf.js#richtigstellungenMitArchiv"]},{"modul":"legacy","ecran":"Dispo","datei":"src/legacy/App.jsx","zeile":4165,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"aufruf","via":["src/lib/verlauf.js#verlaufListe"]},{"modul":"legacy","ecran":"PlanEdit","datei":"src/legacy/App.jsx","zeile":6922,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"aufruf","via":["src/lib/verlauf.js#verlaufListe"]},{"modul":"dokumentation","ecran":"DokumentationBereich","datei":"src/modules/dokumentation/components/DokumentationBereich.jsx","zeile":108,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"aufruf","via":["src/lib/verlauf.js#verlaufListe","dokumentationRepository.zusammenstellen"]},{"modul":"erfahrung","ecran":"ErfahrungAbschnitt","datei":"src/modules/erfahrung/components/ErfahrungAbschnitt.jsx","zeile":388,"profile":["master","gf","teamleiter","einsatzleiter","verwaltung","material","unterkunft","fahrgemeinschaft","lnb","qm"],"weg":"aufruf","via":["src/lib/verlauf.js#verlaufListe","src/lib/erfahrung/lesen.js#erfahrungsQuellenLesen","src/modules/erfahrung/hooks.js#useErfahrungsQuellen"]},{"modul":"notation","ecran":"StellungnahmeBereich","datei":"src/modules/notation/components/StellungnahmeBereich.jsx","zeile":614,"profile":["master","gf","teamleiter","einsatzleiter"],"weg":"aufruf","via":["src/lib/verlauf.js#verlaufListe","notationRepository.regelnVerlauf"]},{"modul":"projekte","ecran":"AkteAnsicht","datei":"src/modules/projekte/components/AkteAnsicht.jsx","zeile":229,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"direkt"},{"modul":"verlauf","ecran":"VerlaufView","datei":"src/modules/verlauf/components/VerlaufView.jsx","zeile":266,"profile":["master","gf","teamleiter","verwaltung","qm"],"weg":"aufruf","via":["src/lib/verlauf.js#verlaufListe"]},{"modul":"zeitbefund","ecran":"Zeiterfassung","datei":"src/modules/zeitbefund/components/Zeiterfassung.jsx","zeile":270,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","unterkunft","fahrgemeinschaft","lnb","qm","mitarbeiter"],"weg":"aufruf","via":["src/lib/verlauf.js#verlaufListe"]}],"provenance":"code seul (ajouté)"},
-    {"id":"rechnungRepository.aufheben>kv:state:rechnungzuordnung","fait":"kv:state:rechnungzuordnung","art":"metier","ecrivain":{"porte":"rechnungRepository.aufheben","modul":"ln","datei":"src/modules/ln/rechnungRepository.js","zeile":230,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","fuhrpark","kraftstoff","lnb"],"rechte":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","fuhrpark","kraftstoff","lnb"],"ecriture":{"datei":"src/modules/ln/rechnungRepository.js","zeile":242}},"lecteurs":[{"modul":"legacy","ecran":"LnDossierMontage","datei":"src/legacy/App.jsx","zeile":14289,"profile":["master","gf","teamleiter","lnb","qm"],"weg":"aufruf","via":["rechnungRepository.list"]},{"modul":"legacy","ecran":"FinanzenView","datei":"src/legacy/App.jsx","zeile":16605,"profile":["master","gf","teamleiter","statistiker"],"weg":"aufruf","via":["rechnungRepository.list"]},{"modul":"src","ecran":"<module>","datei":"src/main.jsx","zeile":173,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm","mitarbeiter"],"weg":"aufruf","via":["datencenterRepository.quellen","src/modules/datencenter/registerSaat.js#registerSaen","src/modules/datencenter/registerNachfuehrung.js#registerNachfuehrerStarten"]},{"modul":"dateien","ecran":"BaustellenPostfach","datei":"src/modules/dateien/components/BaustellenPostfach.jsx","zeile":660,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"aufruf","via":["rechnungRepository.list"]},{"modul":"datencenter","fonction":"lnFehlenFragen","datei":"src/modules/datencenter/antworten.js","zeile":66,"profile":[],"weg":"aufruf","via":["datencenterRepository.quellen","src/modules/datencenter/nachweisPaketVorbereiten.js#kastenDeckungLesen"]},{"modul":"datencenter","ecran":"DatencenterNachweisPaket","datei":"src/modules/datencenter/components/DatencenterNachweisPaket.jsx","zeile":47,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"aufruf","via":["datencenterRepository.quellen","src/modules/datencenter/nachweisPaketVorbereiten.js#kastenDeckungLesen","src/modules/datencenter/nachweisPaketVorbereiten.js#nachweisPaketVorbereiten"]},{"modul":"datencenter","ecran":"DatencenterSituationen","datei":"src/modules/datencenter/components/DatencenterSituationen.jsx","zeile":74,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"aufruf","via":["datencenterRepository.quellen","src/modules/datencenter/vorschlagLauf.js#vorschlaegeErzeugen"]},{"modul":"datencenter","ecran":"DatencenterView","datei":"src/modules/datencenter/components/DatencenterView.jsx","zeile":76,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"aufruf","via":["datencenterRepository.quellen","src/modules/datencenter/hooks.js#useDatencenter"]},{"modul":"datencenter","ecran":"DokumentWaehler","datei":"src/modules/datencenter/components/DokumentWaehler.jsx","zeile":27,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"aufruf","via":["datencenterRepository.quellen","src/modules/datencenter/hooks.js#useDatencenter"]},{"modul":"datencenter","fonction":"useDatencenter","datei":"src/modules/datencenter/hooks.js","zeile":83,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"aufruf","via":["datencenterRepository.quellen"]},{"modul":"datencenter","fonction":"kastenDeckungLesen","datei":"src/modules/datencenter/nachweisPaketVorbereiten.js","zeile":69,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"aufruf","via":["datencenterRepository.quellen"]},{"modul":"datencenter","fonction":"nachweisPaketVorbereiten","datei":"src/modules/datencenter/nachweisPaketVorbereiten.js","zeile":113,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"aufruf","via":["datencenterRepository.quellen","src/modules/datencenter/nachweisPaketVorbereiten.js#kastenDeckungLesen"]},{"modul":"datencenter","fonction":"planAusfuehren","datei":"src/modules/datencenter/planAusfuehrung.js","zeile":67,"profile":[],"weg":"aufruf","via":["datencenterRepository.quellen"]},{"modul":"datencenter","fonction":"registerNachfuehrerStarten","datei":"src/modules/datencenter/registerNachfuehrung.js","zeile":63,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm","mitarbeiter"],"weg":"aufruf","via":["datencenterRepository.quellen","src/modules/datencenter/registerSaat.js#registerSaen"]},{"modul":"datencenter","fonction":"registerSaen","datei":"src/modules/datencenter/registerSaat.js","zeile":133,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm","mitarbeiter"],"weg":"aufruf","via":["datencenterRepository.quellen"]},{"modul":"datencenter","fonction":"_datencenterRepositoryRoh.quellen","datei":"src/modules/datencenter/repository.js","zeile":181,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm","mitarbeiter"],"weg":"direkt"},{"modul":"datencenter","fonction":"useDokumentAuffaelligkeiten","datei":"src/modules/datencenter/veilleQuelle.js","zeile":46,"profile":["master","gf","qm"],"weg":"aufruf","via":["datencenterRepository.quellen"]},{"modul":"datencenter","fonction":"vorschlaegeErzeugen","datei":"src/modules/datencenter/vorschlagLauf.js","zeile":58,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm","mitarbeiter"],"weg":"aufruf","via":["datencenterRepository.quellen"]},{"modul":"dokumentation","fonction":"<module>","datei":"src/modules/dokumentation/repository.js","zeile":734,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm","mitarbeiter"],"weg":"direkt"},{"modul":"koordination","ecran":"useGfZahlen","datei":"src/modules/koordination/components/GfCockpit.jsx","zeile":176,"profile":["master","gf","qm"],"weg":"aufruf","via":["datencenterRepository.quellen","src/modules/datencenter/veilleQuelle.js#useDokumentAuffaelligkeiten"]},{"modul":"projekte","ecran":"AkteAnsicht","datei":"src/modules/projekte/components/AkteAnsicht.jsx","zeile":445,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"aufruf","via":["datencenterRepository.quellen","src/modules/datencenter/nachweisPaketVorbereiten.js#kastenDeckungLesen","src/modules/datencenter/nachweisPaketVorbereiten.js#nachweisPaketVorbereiten"]}],"provenance":"code et document","seitenAbdeckung":["U|datencenter-nachweis-paket|dcnp-r1","U|datencenter-nachweis-paket|dcnp-r2"]},
-    {"id":"rechnungRepository.bestaetigen>kv:state:eventlog","fait":"kv:state:eventlog","art":"journal","ecrivain":{"porte":"rechnungRepository.bestaetigen","modul":"ln","datei":"src/modules/ln/rechnungRepository.js","zeile":102,"profile":["master","gf","lnb"],"rechte":["master","gf","lnb"],"ecriture":{"datei":"src/lib/verlauf.js","zeile":277},"via":["src/modules/ln/managementRepository.js#logEreignis@src/modules/ln/rechnungRepository.js:120","src/lib/verlauf.js#logEreignis@src/modules/ln/managementRepository.js:67"]},"lecteurs":[{"modul":"components","ecran":"logHolen","datei":"src/components/RichtigstellungMarke.jsx","zeile":48,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm","mitarbeiter"],"weg":"aufruf","via":["src/lib/verlauf.js#verlaufListe"]},{"modul":"components","ecran":"markenHolen","datei":"src/components/RichtigstellungMarke.jsx","zeile":112,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm","mitarbeiter"],"weg":"aufruf","via":["src/lib/verlauf.js#verlaufListe","src/lib/verlauf.js#richtigstellungenMitArchiv"]},{"modul":"legacy","ecran":"Dispo","datei":"src/legacy/App.jsx","zeile":4165,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"aufruf","via":["src/lib/verlauf.js#verlaufListe"]},{"modul":"legacy","ecran":"PlanEdit","datei":"src/legacy/App.jsx","zeile":6922,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"aufruf","via":["src/lib/verlauf.js#verlaufListe"]},{"modul":"dokumentation","ecran":"DokumentationBereich","datei":"src/modules/dokumentation/components/DokumentationBereich.jsx","zeile":108,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"aufruf","via":["src/lib/verlauf.js#verlaufListe","dokumentationRepository.zusammenstellen"]},{"modul":"erfahrung","ecran":"ErfahrungAbschnitt","datei":"src/modules/erfahrung/components/ErfahrungAbschnitt.jsx","zeile":388,"profile":["master","gf","teamleiter","einsatzleiter","verwaltung","material","unterkunft","fahrgemeinschaft","lnb","qm"],"weg":"aufruf","via":["src/lib/verlauf.js#verlaufListe","src/lib/erfahrung/lesen.js#erfahrungsQuellenLesen","src/modules/erfahrung/hooks.js#useErfahrungsQuellen"]},{"modul":"notation","ecran":"StellungnahmeBereich","datei":"src/modules/notation/components/StellungnahmeBereich.jsx","zeile":614,"profile":["master","gf","teamleiter","einsatzleiter"],"weg":"aufruf","via":["src/lib/verlauf.js#verlaufListe","notationRepository.regelnVerlauf"]},{"modul":"projekte","ecran":"AkteAnsicht","datei":"src/modules/projekte/components/AkteAnsicht.jsx","zeile":229,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"direkt"},{"modul":"verlauf","ecran":"VerlaufView","datei":"src/modules/verlauf/components/VerlaufView.jsx","zeile":266,"profile":["master","gf","teamleiter","verwaltung","qm"],"weg":"aufruf","via":["src/lib/verlauf.js#verlaufListe"]},{"modul":"zeitbefund","ecran":"Zeiterfassung","datei":"src/modules/zeitbefund/components/Zeiterfassung.jsx","zeile":270,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","unterkunft","fahrgemeinschaft","lnb","qm","mitarbeiter"],"weg":"aufruf","via":["src/lib/verlauf.js#verlaufListe"]}],"provenance":"code seul (ajouté)"},
+    {"id":"rechnungRepository.ablehnen>kv:state:eventlog","fait":"kv:state:eventlog","art":"journal","ecrivain":{"porte":"rechnungRepository.ablehnen","modul":"ln","datei":"src/modules/ln/rechnungRepository.js","zeile":192,"profile":["master","gf","lnb"],"rechte":["master","gf","lnb"],"ecriture":{"datei":"src/lib/verlauf.js","zeile":277},"via":["src/modules/ln/managementRepository.js#logEreignis@src/modules/ln/rechnungRepository.js:221","src/lib/verlauf.js#logEreignis@src/modules/ln/managementRepository.js:67"]},"lecteurs":[{"modul":"components","ecran":"logHolen","datei":"src/components/RichtigstellungMarke.jsx","zeile":48,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm","mitarbeiter"],"weg":"aufruf","via":["src/lib/verlauf.js#verlaufListe"]},{"modul":"components","ecran":"markenHolen","datei":"src/components/RichtigstellungMarke.jsx","zeile":112,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm","mitarbeiter"],"weg":"aufruf","via":["src/lib/verlauf.js#verlaufListe","src/lib/verlauf.js#richtigstellungenMitArchiv"]},{"modul":"legacy","ecran":"Dispo","datei":"src/legacy/App.jsx","zeile":4165,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"aufruf","via":["src/lib/verlauf.js#verlaufListe"]},{"modul":"legacy","ecran":"PlanEdit","datei":"src/legacy/App.jsx","zeile":6922,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"aufruf","via":["src/lib/verlauf.js#verlaufListe"]},{"modul":"dokumentation","ecran":"DokumentationBereich","datei":"src/modules/dokumentation/components/DokumentationBereich.jsx","zeile":108,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"aufruf","via":["src/lib/verlauf.js#verlaufListe","dokumentationRepository.zusammenstellen"]},{"modul":"erfahrung","ecran":"ErfahrungAbschnitt","datei":"src/modules/erfahrung/components/ErfahrungAbschnitt.jsx","zeile":388,"profile":["master","gf","teamleiter","einsatzleiter","verwaltung","material","unterkunft","fahrgemeinschaft","lnb","qm"],"weg":"aufruf","via":["src/lib/verlauf.js#verlaufListe","src/lib/erfahrung/lesen.js#erfahrungsQuellenLesen","src/modules/erfahrung/hooks.js#useErfahrungsQuellen"]},{"modul":"notation","ecran":"StellungnahmeBereich","datei":"src/modules/notation/components/StellungnahmeBereich.jsx","zeile":614,"profile":["master","gf","teamleiter","einsatzleiter"],"weg":"aufruf","via":["src/lib/verlauf.js#verlaufListe","notationRepository.regelnVerlauf"]},{"modul":"projekte","ecran":"AkteAnsicht","datei":"src/modules/projekte/components/AkteAnsicht.jsx","zeile":229,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"direkt"},{"modul":"verlauf","ecran":"VerlaufView","datei":"src/modules/verlauf/components/VerlaufView.jsx","zeile":266,"profile":["master","gf","teamleiter","verwaltung","qm"],"weg":"aufruf","via":["src/lib/verlauf.js#verlaufListe"]},{"modul":"zeitbefund","ecran":"Zeiterfassung","datei":"src/modules/zeitbefund/components/Zeiterfassung.jsx","zeile":270,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","unterkunft","fahrgemeinschaft","lnb","qm","mitarbeiter"],"weg":"aufruf","via":["src/lib/verlauf.js#verlaufListe"]}],"provenance":"code seul (ajouté)"},
+    {"id":"rechnungRepository.ablehnen>kv:state:rechnungzuordnung","fait":"kv:state:rechnungzuordnung","art":"metier","ecrivain":{"porte":"rechnungRepository.ablehnen","modul":"ln","datei":"src/modules/ln/rechnungRepository.js","zeile":192,"profile":["master","gf","lnb"],"rechte":["master","gf","lnb"],"ecriture":{"datei":"src/modules/ln/rechnungRepository.js","zeile":220}},"lecteurs":[{"modul":"legacy","ecran":"LnDossierMontage","datei":"src/legacy/App.jsx","zeile":14289,"profile":["master","gf","teamleiter","lnb","qm"],"weg":"aufruf","via":["rechnungRepository.list"]},{"modul":"legacy","ecran":"FinanzenView","datei":"src/legacy/App.jsx","zeile":16605,"profile":["master","gf","teamleiter","statistiker"],"weg":"aufruf","via":["rechnungRepository.list"]},{"modul":"src","ecran":"<module>","datei":"src/main.jsx","zeile":173,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm","mitarbeiter"],"weg":"aufruf","via":["datencenterRepository.quellen","src/modules/datencenter/registerSaat.js#registerSaen","src/modules/datencenter/registerNachfuehrung.js#registerNachfuehrerStarten"]},{"modul":"dateien","ecran":"BaustellenPostfach","datei":"src/modules/dateien/components/BaustellenPostfach.jsx","zeile":660,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"aufruf","via":["rechnungRepository.list"]},{"modul":"datencenter","fonction":"lnFehlenFragen","datei":"src/modules/datencenter/antworten.js","zeile":66,"profile":[],"weg":"aufruf","via":["datencenterRepository.quellen","src/modules/datencenter/nachweisPaketVorbereiten.js#kastenDeckungLesen"]},{"modul":"datencenter","ecran":"DatencenterNachweisPaket","datei":"src/modules/datencenter/components/DatencenterNachweisPaket.jsx","zeile":47,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"aufruf","via":["datencenterRepository.quellen","src/modules/datencenter/nachweisPaketVorbereiten.js#kastenDeckungLesen","src/modules/datencenter/nachweisPaketVorbereiten.js#nachweisPaketVorbereiten"]},{"modul":"datencenter","ecran":"DatencenterSituationen","datei":"src/modules/datencenter/components/DatencenterSituationen.jsx","zeile":74,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"aufruf","via":["datencenterRepository.quellen","src/modules/datencenter/vorschlagLauf.js#vorschlaegeErzeugen"]},{"modul":"datencenter","ecran":"DatencenterView","datei":"src/modules/datencenter/components/DatencenterView.jsx","zeile":76,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"aufruf","via":["datencenterRepository.quellen","src/modules/datencenter/hooks.js#useDatencenter"]},{"modul":"datencenter","ecran":"DokumentWaehler","datei":"src/modules/datencenter/components/DokumentWaehler.jsx","zeile":27,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"aufruf","via":["datencenterRepository.quellen","src/modules/datencenter/hooks.js#useDatencenter"]},{"modul":"datencenter","fonction":"useDatencenter","datei":"src/modules/datencenter/hooks.js","zeile":83,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"aufruf","via":["datencenterRepository.quellen"]},{"modul":"datencenter","fonction":"kastenDeckungLesen","datei":"src/modules/datencenter/nachweisPaketVorbereiten.js","zeile":69,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"aufruf","via":["datencenterRepository.quellen"]},{"modul":"datencenter","fonction":"nachweisPaketVorbereiten","datei":"src/modules/datencenter/nachweisPaketVorbereiten.js","zeile":113,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"aufruf","via":["datencenterRepository.quellen","src/modules/datencenter/nachweisPaketVorbereiten.js#kastenDeckungLesen"]},{"modul":"datencenter","fonction":"planAusfuehren","datei":"src/modules/datencenter/planAusfuehrung.js","zeile":67,"profile":[],"weg":"aufruf","via":["datencenterRepository.quellen"]},{"modul":"datencenter","fonction":"registerNachfuehrerStarten","datei":"src/modules/datencenter/registerNachfuehrung.js","zeile":63,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm","mitarbeiter"],"weg":"aufruf","via":["datencenterRepository.quellen","src/modules/datencenter/registerSaat.js#registerSaen"]},{"modul":"datencenter","fonction":"registerSaen","datei":"src/modules/datencenter/registerSaat.js","zeile":133,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm","mitarbeiter"],"weg":"aufruf","via":["datencenterRepository.quellen"]},{"modul":"datencenter","fonction":"_datencenterRepositoryRoh.quellen","datei":"src/modules/datencenter/repository.js","zeile":181,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm","mitarbeiter"],"weg":"direkt"},{"modul":"datencenter","fonction":"useDokumentAuffaelligkeiten","datei":"src/modules/datencenter/veilleQuelle.js","zeile":46,"profile":["master","gf","qm"],"weg":"aufruf","via":["datencenterRepository.quellen"]},{"modul":"datencenter","fonction":"vorschlaegeErzeugen","datei":"src/modules/datencenter/vorschlagLauf.js","zeile":58,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm","mitarbeiter"],"weg":"aufruf","via":["datencenterRepository.quellen"]},{"modul":"dokumentation","fonction":"<module>","datei":"src/modules/dokumentation/repository.js","zeile":734,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm","mitarbeiter"],"weg":"direkt"},{"modul":"koordination","ecran":"useGfZahlen","datei":"src/modules/koordination/components/GfCockpit.jsx","zeile":176,"profile":["master","gf","qm"],"weg":"aufruf","via":["datencenterRepository.quellen","src/modules/datencenter/veilleQuelle.js#useDokumentAuffaelligkeiten"]},{"modul":"projekte","ecran":"AkteAnsicht","datei":"src/modules/projekte/components/AkteAnsicht.jsx","zeile":445,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"aufruf","via":["datencenterRepository.quellen","src/modules/datencenter/nachweisPaketVorbereiten.js#kastenDeckungLesen","src/modules/datencenter/nachweisPaketVorbereiten.js#nachweisPaketVorbereiten"]}],"provenance":"code et document","seitenAbdeckung":["BE|lnb|lnb-rechnung-abgleich · H2|lnb|lnb-rechnung-abgleich","U|datencenter-nachweis-paket|dcnp-r1","U|datencenter-nachweis-paket|dcnp-r2"]},
+    {"id":"rechnungRepository.aufheben>kv:state:eventlog","fait":"kv:state:eventlog","art":"journal","ecrivain":{"porte":"rechnungRepository.aufheben","modul":"ln","datei":"src/modules/ln/rechnungRepository.js","zeile":249,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","fuhrpark","kraftstoff","lnb"],"rechte":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","fuhrpark","kraftstoff","lnb"],"ecriture":{"datei":"src/lib/verlauf.js","zeile":277},"via":["src/modules/ln/managementRepository.js#logEreignis@src/modules/ln/rechnungRepository.js:262","src/lib/verlauf.js#logEreignis@src/modules/ln/managementRepository.js:67"]},"lecteurs":[{"modul":"components","ecran":"logHolen","datei":"src/components/RichtigstellungMarke.jsx","zeile":48,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm","mitarbeiter"],"weg":"aufruf","via":["src/lib/verlauf.js#verlaufListe"]},{"modul":"components","ecran":"markenHolen","datei":"src/components/RichtigstellungMarke.jsx","zeile":112,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm","mitarbeiter"],"weg":"aufruf","via":["src/lib/verlauf.js#verlaufListe","src/lib/verlauf.js#richtigstellungenMitArchiv"]},{"modul":"legacy","ecran":"Dispo","datei":"src/legacy/App.jsx","zeile":4165,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"aufruf","via":["src/lib/verlauf.js#verlaufListe"]},{"modul":"legacy","ecran":"PlanEdit","datei":"src/legacy/App.jsx","zeile":6922,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"aufruf","via":["src/lib/verlauf.js#verlaufListe"]},{"modul":"dokumentation","ecran":"DokumentationBereich","datei":"src/modules/dokumentation/components/DokumentationBereich.jsx","zeile":108,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"aufruf","via":["src/lib/verlauf.js#verlaufListe","dokumentationRepository.zusammenstellen"]},{"modul":"erfahrung","ecran":"ErfahrungAbschnitt","datei":"src/modules/erfahrung/components/ErfahrungAbschnitt.jsx","zeile":388,"profile":["master","gf","teamleiter","einsatzleiter","verwaltung","material","unterkunft","fahrgemeinschaft","lnb","qm"],"weg":"aufruf","via":["src/lib/verlauf.js#verlaufListe","src/lib/erfahrung/lesen.js#erfahrungsQuellenLesen","src/modules/erfahrung/hooks.js#useErfahrungsQuellen"]},{"modul":"notation","ecran":"StellungnahmeBereich","datei":"src/modules/notation/components/StellungnahmeBereich.jsx","zeile":614,"profile":["master","gf","teamleiter","einsatzleiter"],"weg":"aufruf","via":["src/lib/verlauf.js#verlaufListe","notationRepository.regelnVerlauf"]},{"modul":"projekte","ecran":"AkteAnsicht","datei":"src/modules/projekte/components/AkteAnsicht.jsx","zeile":229,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"direkt"},{"modul":"verlauf","ecran":"VerlaufView","datei":"src/modules/verlauf/components/VerlaufView.jsx","zeile":266,"profile":["master","gf","teamleiter","verwaltung","qm"],"weg":"aufruf","via":["src/lib/verlauf.js#verlaufListe"]},{"modul":"zeitbefund","ecran":"Zeiterfassung","datei":"src/modules/zeitbefund/components/Zeiterfassung.jsx","zeile":270,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","unterkunft","fahrgemeinschaft","lnb","qm","mitarbeiter"],"weg":"aufruf","via":["src/lib/verlauf.js#verlaufListe"]}],"provenance":"code seul (ajouté)"},
+    {"id":"rechnungRepository.aufheben>kv:state:rechnungzuordnung","fait":"kv:state:rechnungzuordnung","art":"metier","ecrivain":{"porte":"rechnungRepository.aufheben","modul":"ln","datei":"src/modules/ln/rechnungRepository.js","zeile":249,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","fuhrpark","kraftstoff","lnb"],"rechte":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","fuhrpark","kraftstoff","lnb"],"ecriture":{"datei":"src/modules/ln/rechnungRepository.js","zeile":261}},"lecteurs":[{"modul":"legacy","ecran":"LnDossierMontage","datei":"src/legacy/App.jsx","zeile":14289,"profile":["master","gf","teamleiter","lnb","qm"],"weg":"aufruf","via":["rechnungRepository.list"]},{"modul":"legacy","ecran":"FinanzenView","datei":"src/legacy/App.jsx","zeile":16605,"profile":["master","gf","teamleiter","statistiker"],"weg":"aufruf","via":["rechnungRepository.list"]},{"modul":"src","ecran":"<module>","datei":"src/main.jsx","zeile":173,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm","mitarbeiter"],"weg":"aufruf","via":["datencenterRepository.quellen","src/modules/datencenter/registerSaat.js#registerSaen","src/modules/datencenter/registerNachfuehrung.js#registerNachfuehrerStarten"]},{"modul":"dateien","ecran":"BaustellenPostfach","datei":"src/modules/dateien/components/BaustellenPostfach.jsx","zeile":660,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"aufruf","via":["rechnungRepository.list"]},{"modul":"datencenter","fonction":"lnFehlenFragen","datei":"src/modules/datencenter/antworten.js","zeile":66,"profile":[],"weg":"aufruf","via":["datencenterRepository.quellen","src/modules/datencenter/nachweisPaketVorbereiten.js#kastenDeckungLesen"]},{"modul":"datencenter","ecran":"DatencenterNachweisPaket","datei":"src/modules/datencenter/components/DatencenterNachweisPaket.jsx","zeile":47,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"aufruf","via":["datencenterRepository.quellen","src/modules/datencenter/nachweisPaketVorbereiten.js#kastenDeckungLesen","src/modules/datencenter/nachweisPaketVorbereiten.js#nachweisPaketVorbereiten"]},{"modul":"datencenter","ecran":"DatencenterSituationen","datei":"src/modules/datencenter/components/DatencenterSituationen.jsx","zeile":74,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"aufruf","via":["datencenterRepository.quellen","src/modules/datencenter/vorschlagLauf.js#vorschlaegeErzeugen"]},{"modul":"datencenter","ecran":"DatencenterView","datei":"src/modules/datencenter/components/DatencenterView.jsx","zeile":76,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"aufruf","via":["datencenterRepository.quellen","src/modules/datencenter/hooks.js#useDatencenter"]},{"modul":"datencenter","ecran":"DokumentWaehler","datei":"src/modules/datencenter/components/DokumentWaehler.jsx","zeile":27,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"aufruf","via":["datencenterRepository.quellen","src/modules/datencenter/hooks.js#useDatencenter"]},{"modul":"datencenter","fonction":"useDatencenter","datei":"src/modules/datencenter/hooks.js","zeile":83,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"aufruf","via":["datencenterRepository.quellen"]},{"modul":"datencenter","fonction":"kastenDeckungLesen","datei":"src/modules/datencenter/nachweisPaketVorbereiten.js","zeile":69,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"aufruf","via":["datencenterRepository.quellen"]},{"modul":"datencenter","fonction":"nachweisPaketVorbereiten","datei":"src/modules/datencenter/nachweisPaketVorbereiten.js","zeile":113,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"aufruf","via":["datencenterRepository.quellen","src/modules/datencenter/nachweisPaketVorbereiten.js#kastenDeckungLesen"]},{"modul":"datencenter","fonction":"planAusfuehren","datei":"src/modules/datencenter/planAusfuehrung.js","zeile":67,"profile":[],"weg":"aufruf","via":["datencenterRepository.quellen"]},{"modul":"datencenter","fonction":"registerNachfuehrerStarten","datei":"src/modules/datencenter/registerNachfuehrung.js","zeile":63,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm","mitarbeiter"],"weg":"aufruf","via":["datencenterRepository.quellen","src/modules/datencenter/registerSaat.js#registerSaen"]},{"modul":"datencenter","fonction":"registerSaen","datei":"src/modules/datencenter/registerSaat.js","zeile":133,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm","mitarbeiter"],"weg":"aufruf","via":["datencenterRepository.quellen"]},{"modul":"datencenter","fonction":"_datencenterRepositoryRoh.quellen","datei":"src/modules/datencenter/repository.js","zeile":181,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm","mitarbeiter"],"weg":"direkt"},{"modul":"datencenter","fonction":"useDokumentAuffaelligkeiten","datei":"src/modules/datencenter/veilleQuelle.js","zeile":46,"profile":["master","gf","qm"],"weg":"aufruf","via":["datencenterRepository.quellen"]},{"modul":"datencenter","fonction":"vorschlaegeErzeugen","datei":"src/modules/datencenter/vorschlagLauf.js","zeile":58,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm","mitarbeiter"],"weg":"aufruf","via":["datencenterRepository.quellen"]},{"modul":"dokumentation","fonction":"<module>","datei":"src/modules/dokumentation/repository.js","zeile":734,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm","mitarbeiter"],"weg":"direkt"},{"modul":"koordination","ecran":"useGfZahlen","datei":"src/modules/koordination/components/GfCockpit.jsx","zeile":176,"profile":["master","gf","qm"],"weg":"aufruf","via":["datencenterRepository.quellen","src/modules/datencenter/veilleQuelle.js#useDokumentAuffaelligkeiten"]},{"modul":"projekte","ecran":"AkteAnsicht","datei":"src/modules/projekte/components/AkteAnsicht.jsx","zeile":445,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"aufruf","via":["datencenterRepository.quellen","src/modules/datencenter/nachweisPaketVorbereiten.js#kastenDeckungLesen","src/modules/datencenter/nachweisPaketVorbereiten.js#nachweisPaketVorbereiten"]}],"provenance":"code et document","seitenAbdeckung":["U|datencenter-nachweis-paket|dcnp-r1","U|datencenter-nachweis-paket|dcnp-r2"]},
+    {"id":"rechnungRepository.bestaetigen>kv:state:eventlog","fait":"kv:state:eventlog","art":"journal","ecrivain":{"porte":"rechnungRepository.bestaetigen","modul":"ln","datei":"src/modules/ln/rechnungRepository.js","zeile":102,"profile":["master","gf","lnb"],"rechte":["master","gf","lnb"],"ecriture":{"datei":"src/lib/verlauf.js","zeile":277},"via":["src/modules/ln/managementRepository.js#logEreignis@src/modules/ln/rechnungRepository.js:132","src/lib/verlauf.js#logEreignis@src/modules/ln/managementRepository.js:67"]},"lecteurs":[{"modul":"components","ecran":"logHolen","datei":"src/components/RichtigstellungMarke.jsx","zeile":48,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm","mitarbeiter"],"weg":"aufruf","via":["src/lib/verlauf.js#verlaufListe"]},{"modul":"components","ecran":"markenHolen","datei":"src/components/RichtigstellungMarke.jsx","zeile":112,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm","mitarbeiter"],"weg":"aufruf","via":["src/lib/verlauf.js#verlaufListe","src/lib/verlauf.js#richtigstellungenMitArchiv"]},{"modul":"legacy","ecran":"Dispo","datei":"src/legacy/App.jsx","zeile":4165,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"aufruf","via":["src/lib/verlauf.js#verlaufListe"]},{"modul":"legacy","ecran":"PlanEdit","datei":"src/legacy/App.jsx","zeile":6922,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"aufruf","via":["src/lib/verlauf.js#verlaufListe"]},{"modul":"dokumentation","ecran":"DokumentationBereich","datei":"src/modules/dokumentation/components/DokumentationBereich.jsx","zeile":108,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"aufruf","via":["src/lib/verlauf.js#verlaufListe","dokumentationRepository.zusammenstellen"]},{"modul":"erfahrung","ecran":"ErfahrungAbschnitt","datei":"src/modules/erfahrung/components/ErfahrungAbschnitt.jsx","zeile":388,"profile":["master","gf","teamleiter","einsatzleiter","verwaltung","material","unterkunft","fahrgemeinschaft","lnb","qm"],"weg":"aufruf","via":["src/lib/verlauf.js#verlaufListe","src/lib/erfahrung/lesen.js#erfahrungsQuellenLesen","src/modules/erfahrung/hooks.js#useErfahrungsQuellen"]},{"modul":"notation","ecran":"StellungnahmeBereich","datei":"src/modules/notation/components/StellungnahmeBereich.jsx","zeile":614,"profile":["master","gf","teamleiter","einsatzleiter"],"weg":"aufruf","via":["src/lib/verlauf.js#verlaufListe","notationRepository.regelnVerlauf"]},{"modul":"projekte","ecran":"AkteAnsicht","datei":"src/modules/projekte/components/AkteAnsicht.jsx","zeile":229,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"direkt"},{"modul":"verlauf","ecran":"VerlaufView","datei":"src/modules/verlauf/components/VerlaufView.jsx","zeile":266,"profile":["master","gf","teamleiter","verwaltung","qm"],"weg":"aufruf","via":["src/lib/verlauf.js#verlaufListe"]},{"modul":"zeitbefund","ecran":"Zeiterfassung","datei":"src/modules/zeitbefund/components/Zeiterfassung.jsx","zeile":270,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","unterkunft","fahrgemeinschaft","lnb","qm","mitarbeiter"],"weg":"aufruf","via":["src/lib/verlauf.js#verlaufListe"]}],"provenance":"code seul (ajouté)"},
     {"id":"rechnungRepository.bestaetigen>kv:state:notifv2","fait":"kv:state:notifv2","art":"cloche","ecrivain":{"porte":"rechnungRepository.bestaetigen","modul":"ln","datei":"src/modules/ln/rechnungRepository.js","zeile":102,"profile":["master","gf","lnb"],"rechte":["master","gf","lnb"],"ecriture":{"datei":"src/modules/notifications/repository.js","zeile":824},"via":["notificationsRepository.sende@src/modules/ln/rechnungRepository.js:62"]},"lecteurs":[{"modul":"legacy","ecran":"Dispo","datei":"src/legacy/App.jsx","zeile":4419,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"aufruf","via":["notificationsRepository.list","src/modules/notifications/hooks.js#useNotifications"],"als":"useSmartMeldungen"},{"modul":"legacy","ecran":"PlanEdit","datei":"src/legacy/App.jsx","zeile":8752,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"aufruf","via":["notificationsRepository.list"]},{"modul":"legacy","ecran":"Stammdaten","datei":"src/legacy/App.jsx","zeile":17871,"profile":["master","gf","teamleiter","verwaltung"],"weg":"aufruf","via":["notificationsRepository.meldungenVomTyp","src/modules/verwaltung/repository.js#nichtPlanbarGlockenRaeumen","src/modules/verwaltung/repository.js#dokumentRegelSetzen"]},{"modul":"abwesenheit","ecran":"AbwesenheitWaechter","datei":"src/modules/abwesenheit/components/AbwesenheitWaechter.jsx","zeile":60,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"aufruf","via":["notificationsRepository.meldungenVomTyp","notificationsRepository.raeumeAuf"]},{"modul":"fuhrpark","ecran":"FuhrparkWaechter","datei":"src/modules/fuhrpark/components/FuhrparkWaechter.jsx","zeile":60,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"aufruf","via":["notificationsRepository.meldungenVomTyp","notificationsRepository.raeumeAuf"]},{"modul":"koordination","ecran":"KoordinationWaechter","datei":"src/modules/koordination/components/KoordinationWaechter.jsx","zeile":65,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"aufruf","via":["notificationsRepository.meldungenVomTyp","notificationsRepository.raeumeAuf"]},{"modul":"kraftstoff","ecran":"KraftstoffWaechter","datei":"src/modules/kraftstoff/components/KraftstoffWaechter.jsx","zeile":59,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"aufruf","via":["notificationsRepository.meldungenVomTyp","notificationsRepository.raeumeAuf"]},{"modul":"kraftstoff","ecran":"VerbrauchAlarm","datei":"src/modules/kraftstoff/components/VerbrauchWoche.jsx","zeile":219,"profile":["master","gf","teamleiter","lohn","kraftstoff","qm"],"weg":"aufruf","via":["notificationsRepository.meldungenVomTyp","notificationsRepository.raeumeAuf"]},{"modul":"material","ecran":"MaterialWaechter","datei":"src/modules/material/components/MaterialWaechter.jsx","zeile":131,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"aufruf","via":["notificationsRepository.meldungenVomTyp","notificationsRepository.raeumeAuf"]},{"modul":"notifications","ecran":"NotificationBell","datei":"src/modules/notifications/components/NotificationBell.jsx","zeile":49,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm","mitarbeiter"],"weg":"aufruf","via":["notificationsRepository.list","src/modules/notifications/hooks.js#useNotifications"]},{"modul":"unterkunft","ecran":"UnterkunftUebersicht","datei":"src/modules/unterkunft/components/UnterkunftUebersicht.jsx","zeile":511,"profile":["master","gf","teamleiter","einsatzleiter","verwaltung","unterkunft","fahrgemeinschaft","qm"],"weg":"aufruf","via":["notificationsRepository.meldungenVomTyp","notificationsRepository.raeumeAuf"]},{"modul":"unterkunft","ecran":"UnterkunftWaechter","datei":"src/modules/unterkunft/components/UnterkunftWaechter.jsx","zeile":193,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"aufruf","via":["notificationsRepository.meldungenVomTyp","notificationsRepository.raeumeAuf"]}],"provenance":"code seul (ajouté)"},
-    {"id":"rechnungRepository.bestaetigen>kv:state:rechnungzuordnung","fait":"kv:state:rechnungzuordnung","art":"metier","ecrivain":{"porte":"rechnungRepository.bestaetigen","modul":"ln","datei":"src/modules/ln/rechnungRepository.js","zeile":102,"profile":["master","gf","lnb"],"rechte":["master","gf","lnb"],"ecriture":{"datei":"src/modules/ln/rechnungRepository.js","zeile":119}},"lecteurs":[{"modul":"legacy","ecran":"LnDossierMontage","datei":"src/legacy/App.jsx","zeile":14289,"profile":["master","gf","teamleiter","lnb","qm"],"weg":"aufruf","via":["rechnungRepository.list"]},{"modul":"legacy","ecran":"FinanzenView","datei":"src/legacy/App.jsx","zeile":16605,"profile":["master","gf","teamleiter","statistiker"],"weg":"aufruf","via":["rechnungRepository.list"]},{"modul":"src","ecran":"<module>","datei":"src/main.jsx","zeile":173,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm","mitarbeiter"],"weg":"aufruf","via":["datencenterRepository.quellen","src/modules/datencenter/registerSaat.js#registerSaen","src/modules/datencenter/registerNachfuehrung.js#registerNachfuehrerStarten"]},{"modul":"dateien","ecran":"BaustellenPostfach","datei":"src/modules/dateien/components/BaustellenPostfach.jsx","zeile":660,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"aufruf","via":["rechnungRepository.list"]},{"modul":"datencenter","fonction":"lnFehlenFragen","datei":"src/modules/datencenter/antworten.js","zeile":66,"profile":[],"weg":"aufruf","via":["datencenterRepository.quellen","src/modules/datencenter/nachweisPaketVorbereiten.js#kastenDeckungLesen"]},{"modul":"datencenter","ecran":"DatencenterNachweisPaket","datei":"src/modules/datencenter/components/DatencenterNachweisPaket.jsx","zeile":47,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"aufruf","via":["datencenterRepository.quellen","src/modules/datencenter/nachweisPaketVorbereiten.js#kastenDeckungLesen","src/modules/datencenter/nachweisPaketVorbereiten.js#nachweisPaketVorbereiten"]},{"modul":"datencenter","ecran":"DatencenterSituationen","datei":"src/modules/datencenter/components/DatencenterSituationen.jsx","zeile":74,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"aufruf","via":["datencenterRepository.quellen","src/modules/datencenter/vorschlagLauf.js#vorschlaegeErzeugen"]},{"modul":"datencenter","ecran":"DatencenterView","datei":"src/modules/datencenter/components/DatencenterView.jsx","zeile":76,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"aufruf","via":["datencenterRepository.quellen","src/modules/datencenter/hooks.js#useDatencenter"]},{"modul":"datencenter","ecran":"DokumentWaehler","datei":"src/modules/datencenter/components/DokumentWaehler.jsx","zeile":27,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"aufruf","via":["datencenterRepository.quellen","src/modules/datencenter/hooks.js#useDatencenter"]},{"modul":"datencenter","fonction":"useDatencenter","datei":"src/modules/datencenter/hooks.js","zeile":83,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"aufruf","via":["datencenterRepository.quellen"]},{"modul":"datencenter","fonction":"kastenDeckungLesen","datei":"src/modules/datencenter/nachweisPaketVorbereiten.js","zeile":69,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"aufruf","via":["datencenterRepository.quellen"]},{"modul":"datencenter","fonction":"nachweisPaketVorbereiten","datei":"src/modules/datencenter/nachweisPaketVorbereiten.js","zeile":113,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"aufruf","via":["datencenterRepository.quellen","src/modules/datencenter/nachweisPaketVorbereiten.js#kastenDeckungLesen"]},{"modul":"datencenter","fonction":"planAusfuehren","datei":"src/modules/datencenter/planAusfuehrung.js","zeile":67,"profile":[],"weg":"aufruf","via":["datencenterRepository.quellen"]},{"modul":"datencenter","fonction":"registerNachfuehrerStarten","datei":"src/modules/datencenter/registerNachfuehrung.js","zeile":63,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm","mitarbeiter"],"weg":"aufruf","via":["datencenterRepository.quellen","src/modules/datencenter/registerSaat.js#registerSaen"]},{"modul":"datencenter","fonction":"registerSaen","datei":"src/modules/datencenter/registerSaat.js","zeile":133,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm","mitarbeiter"],"weg":"aufruf","via":["datencenterRepository.quellen"]},{"modul":"datencenter","fonction":"_datencenterRepositoryRoh.quellen","datei":"src/modules/datencenter/repository.js","zeile":181,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm","mitarbeiter"],"weg":"direkt"},{"modul":"datencenter","fonction":"useDokumentAuffaelligkeiten","datei":"src/modules/datencenter/veilleQuelle.js","zeile":46,"profile":["master","gf","qm"],"weg":"aufruf","via":["datencenterRepository.quellen"]},{"modul":"datencenter","fonction":"vorschlaegeErzeugen","datei":"src/modules/datencenter/vorschlagLauf.js","zeile":58,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm","mitarbeiter"],"weg":"aufruf","via":["datencenterRepository.quellen"]},{"modul":"dokumentation","fonction":"<module>","datei":"src/modules/dokumentation/repository.js","zeile":734,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm","mitarbeiter"],"weg":"direkt"},{"modul":"koordination","ecran":"useGfZahlen","datei":"src/modules/koordination/components/GfCockpit.jsx","zeile":176,"profile":["master","gf","qm"],"weg":"aufruf","via":["datencenterRepository.quellen","src/modules/datencenter/veilleQuelle.js#useDokumentAuffaelligkeiten"]},{"modul":"projekte","ecran":"AkteAnsicht","datei":"src/modules/projekte/components/AkteAnsicht.jsx","zeile":445,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"aufruf","via":["datencenterRepository.quellen","src/modules/datencenter/nachweisPaketVorbereiten.js#kastenDeckungLesen","src/modules/datencenter/nachweisPaketVorbereiten.js#nachweisPaketVorbereiten"]}],"provenance":"code et document","seitenAbdeckung":["BE|lnb|lnb-rechnung-abgleich · H2|lnb|lnb-rechnung-abgleich","U|datencenter-nachweis-paket|dcnp-r1","U|datencenter-nachweis-paket|dcnp-r2"]},
+    {"id":"rechnungRepository.bestaetigen>kv:state:rechnungzuordnung","fait":"kv:state:rechnungzuordnung","art":"metier","ecrivain":{"porte":"rechnungRepository.bestaetigen","modul":"ln","datei":"src/modules/ln/rechnungRepository.js","zeile":102,"profile":["master","gf","lnb"],"rechte":["master","gf","lnb"],"ecriture":{"datei":"src/modules/ln/rechnungRepository.js","zeile":131}},"lecteurs":[{"modul":"legacy","ecran":"LnDossierMontage","datei":"src/legacy/App.jsx","zeile":14289,"profile":["master","gf","teamleiter","lnb","qm"],"weg":"aufruf","via":["rechnungRepository.list"]},{"modul":"legacy","ecran":"FinanzenView","datei":"src/legacy/App.jsx","zeile":16605,"profile":["master","gf","teamleiter","statistiker"],"weg":"aufruf","via":["rechnungRepository.list"]},{"modul":"src","ecran":"<module>","datei":"src/main.jsx","zeile":173,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm","mitarbeiter"],"weg":"aufruf","via":["datencenterRepository.quellen","src/modules/datencenter/registerSaat.js#registerSaen","src/modules/datencenter/registerNachfuehrung.js#registerNachfuehrerStarten"]},{"modul":"dateien","ecran":"BaustellenPostfach","datei":"src/modules/dateien/components/BaustellenPostfach.jsx","zeile":660,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"aufruf","via":["rechnungRepository.list"]},{"modul":"datencenter","fonction":"lnFehlenFragen","datei":"src/modules/datencenter/antworten.js","zeile":66,"profile":[],"weg":"aufruf","via":["datencenterRepository.quellen","src/modules/datencenter/nachweisPaketVorbereiten.js#kastenDeckungLesen"]},{"modul":"datencenter","ecran":"DatencenterNachweisPaket","datei":"src/modules/datencenter/components/DatencenterNachweisPaket.jsx","zeile":47,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"aufruf","via":["datencenterRepository.quellen","src/modules/datencenter/nachweisPaketVorbereiten.js#kastenDeckungLesen","src/modules/datencenter/nachweisPaketVorbereiten.js#nachweisPaketVorbereiten"]},{"modul":"datencenter","ecran":"DatencenterSituationen","datei":"src/modules/datencenter/components/DatencenterSituationen.jsx","zeile":74,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"aufruf","via":["datencenterRepository.quellen","src/modules/datencenter/vorschlagLauf.js#vorschlaegeErzeugen"]},{"modul":"datencenter","ecran":"DatencenterView","datei":"src/modules/datencenter/components/DatencenterView.jsx","zeile":76,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"aufruf","via":["datencenterRepository.quellen","src/modules/datencenter/hooks.js#useDatencenter"]},{"modul":"datencenter","ecran":"DokumentWaehler","datei":"src/modules/datencenter/components/DokumentWaehler.jsx","zeile":27,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"aufruf","via":["datencenterRepository.quellen","src/modules/datencenter/hooks.js#useDatencenter"]},{"modul":"datencenter","fonction":"useDatencenter","datei":"src/modules/datencenter/hooks.js","zeile":83,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"aufruf","via":["datencenterRepository.quellen"]},{"modul":"datencenter","fonction":"kastenDeckungLesen","datei":"src/modules/datencenter/nachweisPaketVorbereiten.js","zeile":69,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"aufruf","via":["datencenterRepository.quellen"]},{"modul":"datencenter","fonction":"nachweisPaketVorbereiten","datei":"src/modules/datencenter/nachweisPaketVorbereiten.js","zeile":113,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"aufruf","via":["datencenterRepository.quellen","src/modules/datencenter/nachweisPaketVorbereiten.js#kastenDeckungLesen"]},{"modul":"datencenter","fonction":"planAusfuehren","datei":"src/modules/datencenter/planAusfuehrung.js","zeile":67,"profile":[],"weg":"aufruf","via":["datencenterRepository.quellen"]},{"modul":"datencenter","fonction":"registerNachfuehrerStarten","datei":"src/modules/datencenter/registerNachfuehrung.js","zeile":63,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm","mitarbeiter"],"weg":"aufruf","via":["datencenterRepository.quellen","src/modules/datencenter/registerSaat.js#registerSaen"]},{"modul":"datencenter","fonction":"registerSaen","datei":"src/modules/datencenter/registerSaat.js","zeile":133,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm","mitarbeiter"],"weg":"aufruf","via":["datencenterRepository.quellen"]},{"modul":"datencenter","fonction":"_datencenterRepositoryRoh.quellen","datei":"src/modules/datencenter/repository.js","zeile":181,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm","mitarbeiter"],"weg":"direkt"},{"modul":"datencenter","fonction":"useDokumentAuffaelligkeiten","datei":"src/modules/datencenter/veilleQuelle.js","zeile":46,"profile":["master","gf","qm"],"weg":"aufruf","via":["datencenterRepository.quellen"]},{"modul":"datencenter","fonction":"vorschlaegeErzeugen","datei":"src/modules/datencenter/vorschlagLauf.js","zeile":58,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm","mitarbeiter"],"weg":"aufruf","via":["datencenterRepository.quellen"]},{"modul":"dokumentation","fonction":"<module>","datei":"src/modules/dokumentation/repository.js","zeile":734,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm","mitarbeiter"],"weg":"direkt"},{"modul":"koordination","ecran":"useGfZahlen","datei":"src/modules/koordination/components/GfCockpit.jsx","zeile":176,"profile":["master","gf","qm"],"weg":"aufruf","via":["datencenterRepository.quellen","src/modules/datencenter/veilleQuelle.js#useDokumentAuffaelligkeiten"]},{"modul":"projekte","ecran":"AkteAnsicht","datei":"src/modules/projekte/components/AkteAnsicht.jsx","zeile":445,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"aufruf","via":["datencenterRepository.quellen","src/modules/datencenter/nachweisPaketVorbereiten.js#kastenDeckungLesen","src/modules/datencenter/nachweisPaketVorbereiten.js#nachweisPaketVorbereiten"]}],"provenance":"code et document","seitenAbdeckung":["BE|lnb|lnb-rechnung-abgleich · H2|lnb|lnb-rechnung-abgleich","U|datencenter-nachweis-paket|dcnp-r1","U|datencenter-nachweis-paket|dcnp-r2"]},
     {"id":"rechnungRepository.bestaetigen>tabelle:notifications","fait":"tabelle:notifications","art":"cloche","ecrivain":{"porte":"rechnungRepository.bestaetigen","modul":"ln","datei":"src/modules/ln/rechnungRepository.js","zeile":102,"profile":["master","gf","lnb"],"rechte":["master","gf","lnb"],"ecriture":{"datei":"src/modules/notifications/repository.js","zeile":1244,"rpc":"glocke_senden"},"via":["notificationsRepository.sende@src/modules/ln/rechnungRepository.js:62"]},"lecteurs":[{"modul":"legacy","ecran":"Dispo","datei":"src/legacy/App.jsx","zeile":4419,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"aufruf","via":["src/modules/notifications/hooks.js#useNotifications"],"als":"useSmartMeldungen"},{"modul":"legacy","ecran":"PlanEdit","datei":"src/legacy/App.jsx","zeile":8752,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"aufruf","via":["notificationsRepository.list"]},{"modul":"notifications","ecran":"NotificationBell","datei":"src/modules/notifications/components/NotificationBell.jsx","zeile":49,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm","mitarbeiter"],"weg":"aufruf","via":["src/modules/notifications/hooks.js#useNotifications"]}],"provenance":"code seul (ajouté)"},
-    {"id":"rechnungRepository.vorschlagWiederherstellen>kv:state:eventlog","fait":"kv:state:eventlog","art":"journal","ecrivain":{"porte":"rechnungRepository.vorschlagWiederherstellen","modul":"ln","datei":"src/modules/ln/rechnungRepository.js","zeile":216,"profile":["master","gf","lnb"],"rechte":["master","gf","lnb"],"ecriture":{"datei":"src/lib/verlauf.js","zeile":277},"via":["src/modules/ln/managementRepository.js#logEreignis@src/modules/ln/rechnungRepository.js:223","src/lib/verlauf.js#logEreignis@src/modules/ln/managementRepository.js:67"]},"lecteurs":[{"modul":"components","ecran":"logHolen","datei":"src/components/RichtigstellungMarke.jsx","zeile":48,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm","mitarbeiter"],"weg":"aufruf","via":["src/lib/verlauf.js#verlaufListe"]},{"modul":"components","ecran":"markenHolen","datei":"src/components/RichtigstellungMarke.jsx","zeile":112,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm","mitarbeiter"],"weg":"aufruf","via":["src/lib/verlauf.js#verlaufListe","src/lib/verlauf.js#richtigstellungenMitArchiv"]},{"modul":"legacy","ecran":"Dispo","datei":"src/legacy/App.jsx","zeile":4165,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"aufruf","via":["src/lib/verlauf.js#verlaufListe"]},{"modul":"legacy","ecran":"PlanEdit","datei":"src/legacy/App.jsx","zeile":6922,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"aufruf","via":["src/lib/verlauf.js#verlaufListe"]},{"modul":"dokumentation","ecran":"DokumentationBereich","datei":"src/modules/dokumentation/components/DokumentationBereich.jsx","zeile":108,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"aufruf","via":["src/lib/verlauf.js#verlaufListe","dokumentationRepository.zusammenstellen"]},{"modul":"erfahrung","ecran":"ErfahrungAbschnitt","datei":"src/modules/erfahrung/components/ErfahrungAbschnitt.jsx","zeile":388,"profile":["master","gf","teamleiter","einsatzleiter","verwaltung","material","unterkunft","fahrgemeinschaft","lnb","qm"],"weg":"aufruf","via":["src/lib/verlauf.js#verlaufListe","src/lib/erfahrung/lesen.js#erfahrungsQuellenLesen","src/modules/erfahrung/hooks.js#useErfahrungsQuellen"]},{"modul":"notation","ecran":"StellungnahmeBereich","datei":"src/modules/notation/components/StellungnahmeBereich.jsx","zeile":614,"profile":["master","gf","teamleiter","einsatzleiter"],"weg":"aufruf","via":["src/lib/verlauf.js#verlaufListe","notationRepository.regelnVerlauf"]},{"modul":"projekte","ecran":"AkteAnsicht","datei":"src/modules/projekte/components/AkteAnsicht.jsx","zeile":229,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"direkt"},{"modul":"verlauf","ecran":"VerlaufView","datei":"src/modules/verlauf/components/VerlaufView.jsx","zeile":266,"profile":["master","gf","teamleiter","verwaltung","qm"],"weg":"aufruf","via":["src/lib/verlauf.js#verlaufListe"]},{"modul":"zeitbefund","ecran":"Zeiterfassung","datei":"src/modules/zeitbefund/components/Zeiterfassung.jsx","zeile":270,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","unterkunft","fahrgemeinschaft","lnb","qm","mitarbeiter"],"weg":"aufruf","via":["src/lib/verlauf.js#verlaufListe"]}],"provenance":"code seul (ajouté)"},
-    {"id":"rechnungRepository.vorschlagWiederherstellen>kv:state:rechnungzuordnung","fait":"kv:state:rechnungzuordnung","art":"metier","ecrivain":{"porte":"rechnungRepository.vorschlagWiederherstellen","modul":"ln","datei":"src/modules/ln/rechnungRepository.js","zeile":216,"profile":["master","gf","lnb"],"rechte":["master","gf","lnb"],"ecriture":{"datei":"src/modules/ln/rechnungRepository.js","zeile":222}},"lecteurs":[{"modul":"legacy","ecran":"LnDossierMontage","datei":"src/legacy/App.jsx","zeile":14289,"profile":["master","gf","teamleiter","lnb","qm"],"weg":"aufruf","via":["rechnungRepository.list"]},{"modul":"legacy","ecran":"FinanzenView","datei":"src/legacy/App.jsx","zeile":16605,"profile":["master","gf","teamleiter","statistiker"],"weg":"aufruf","via":["rechnungRepository.list"]},{"modul":"src","ecran":"<module>","datei":"src/main.jsx","zeile":173,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm","mitarbeiter"],"weg":"aufruf","via":["datencenterRepository.quellen","src/modules/datencenter/registerSaat.js#registerSaen","src/modules/datencenter/registerNachfuehrung.js#registerNachfuehrerStarten"]},{"modul":"dateien","ecran":"BaustellenPostfach","datei":"src/modules/dateien/components/BaustellenPostfach.jsx","zeile":660,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"aufruf","via":["rechnungRepository.list"]},{"modul":"datencenter","fonction":"lnFehlenFragen","datei":"src/modules/datencenter/antworten.js","zeile":66,"profile":[],"weg":"aufruf","via":["datencenterRepository.quellen","src/modules/datencenter/nachweisPaketVorbereiten.js#kastenDeckungLesen"]},{"modul":"datencenter","ecran":"DatencenterNachweisPaket","datei":"src/modules/datencenter/components/DatencenterNachweisPaket.jsx","zeile":47,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"aufruf","via":["datencenterRepository.quellen","src/modules/datencenter/nachweisPaketVorbereiten.js#kastenDeckungLesen","src/modules/datencenter/nachweisPaketVorbereiten.js#nachweisPaketVorbereiten"]},{"modul":"datencenter","ecran":"DatencenterSituationen","datei":"src/modules/datencenter/components/DatencenterSituationen.jsx","zeile":74,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"aufruf","via":["datencenterRepository.quellen","src/modules/datencenter/vorschlagLauf.js#vorschlaegeErzeugen"]},{"modul":"datencenter","ecran":"DatencenterView","datei":"src/modules/datencenter/components/DatencenterView.jsx","zeile":76,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"aufruf","via":["datencenterRepository.quellen","src/modules/datencenter/hooks.js#useDatencenter"]},{"modul":"datencenter","ecran":"DokumentWaehler","datei":"src/modules/datencenter/components/DokumentWaehler.jsx","zeile":27,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"aufruf","via":["datencenterRepository.quellen","src/modules/datencenter/hooks.js#useDatencenter"]},{"modul":"datencenter","fonction":"useDatencenter","datei":"src/modules/datencenter/hooks.js","zeile":83,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"aufruf","via":["datencenterRepository.quellen"]},{"modul":"datencenter","fonction":"kastenDeckungLesen","datei":"src/modules/datencenter/nachweisPaketVorbereiten.js","zeile":69,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"aufruf","via":["datencenterRepository.quellen"]},{"modul":"datencenter","fonction":"nachweisPaketVorbereiten","datei":"src/modules/datencenter/nachweisPaketVorbereiten.js","zeile":113,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"aufruf","via":["datencenterRepository.quellen","src/modules/datencenter/nachweisPaketVorbereiten.js#kastenDeckungLesen"]},{"modul":"datencenter","fonction":"planAusfuehren","datei":"src/modules/datencenter/planAusfuehrung.js","zeile":67,"profile":[],"weg":"aufruf","via":["datencenterRepository.quellen"]},{"modul":"datencenter","fonction":"registerNachfuehrerStarten","datei":"src/modules/datencenter/registerNachfuehrung.js","zeile":63,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm","mitarbeiter"],"weg":"aufruf","via":["datencenterRepository.quellen","src/modules/datencenter/registerSaat.js#registerSaen"]},{"modul":"datencenter","fonction":"registerSaen","datei":"src/modules/datencenter/registerSaat.js","zeile":133,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm","mitarbeiter"],"weg":"aufruf","via":["datencenterRepository.quellen"]},{"modul":"datencenter","fonction":"_datencenterRepositoryRoh.quellen","datei":"src/modules/datencenter/repository.js","zeile":181,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm","mitarbeiter"],"weg":"direkt"},{"modul":"datencenter","fonction":"useDokumentAuffaelligkeiten","datei":"src/modules/datencenter/veilleQuelle.js","zeile":46,"profile":["master","gf","qm"],"weg":"aufruf","via":["datencenterRepository.quellen"]},{"modul":"datencenter","fonction":"vorschlaegeErzeugen","datei":"src/modules/datencenter/vorschlagLauf.js","zeile":58,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm","mitarbeiter"],"weg":"aufruf","via":["datencenterRepository.quellen"]},{"modul":"dokumentation","fonction":"<module>","datei":"src/modules/dokumentation/repository.js","zeile":734,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm","mitarbeiter"],"weg":"direkt"},{"modul":"koordination","ecran":"useGfZahlen","datei":"src/modules/koordination/components/GfCockpit.jsx","zeile":176,"profile":["master","gf","qm"],"weg":"aufruf","via":["datencenterRepository.quellen","src/modules/datencenter/veilleQuelle.js#useDokumentAuffaelligkeiten"]},{"modul":"projekte","ecran":"AkteAnsicht","datei":"src/modules/projekte/components/AkteAnsicht.jsx","zeile":445,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"aufruf","via":["datencenterRepository.quellen","src/modules/datencenter/nachweisPaketVorbereiten.js#kastenDeckungLesen","src/modules/datencenter/nachweisPaketVorbereiten.js#nachweisPaketVorbereiten"]}],"provenance":"code et document","seitenAbdeckung":["BE|lnb|lnb-rechnung-abgleich · H2|lnb|lnb-rechnung-abgleich","U|datencenter-nachweis-paket|dcnp-r1","U|datencenter-nachweis-paket|dcnp-r2"]},
-    {"id":"rechnungRepository.zeitraumZuordnen>kv:state:eventlog","fait":"kv:state:eventlog","art":"journal","ecrivain":{"porte":"rechnungRepository.zeitraumZuordnen","modul":"ln","datei":"src/modules/ln/rechnungRepository.js","zeile":137,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","fuhrpark","kraftstoff","lnb"],"rechte":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","fuhrpark","kraftstoff","lnb"],"ecriture":{"datei":"src/lib/verlauf.js","zeile":277},"via":["src/modules/ln/managementRepository.js#logEreignis@src/modules/ln/rechnungRepository.js:158","src/lib/verlauf.js#logEreignis@src/modules/ln/managementRepository.js:67"]},"lecteurs":[{"modul":"components","ecran":"logHolen","datei":"src/components/RichtigstellungMarke.jsx","zeile":48,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm","mitarbeiter"],"weg":"aufruf","via":["src/lib/verlauf.js#verlaufListe"]},{"modul":"components","ecran":"markenHolen","datei":"src/components/RichtigstellungMarke.jsx","zeile":112,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm","mitarbeiter"],"weg":"aufruf","via":["src/lib/verlauf.js#verlaufListe","src/lib/verlauf.js#richtigstellungenMitArchiv"]},{"modul":"legacy","ecran":"Dispo","datei":"src/legacy/App.jsx","zeile":4165,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"aufruf","via":["src/lib/verlauf.js#verlaufListe"]},{"modul":"legacy","ecran":"PlanEdit","datei":"src/legacy/App.jsx","zeile":6922,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"aufruf","via":["src/lib/verlauf.js#verlaufListe"]},{"modul":"dokumentation","ecran":"DokumentationBereich","datei":"src/modules/dokumentation/components/DokumentationBereich.jsx","zeile":108,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"aufruf","via":["src/lib/verlauf.js#verlaufListe","dokumentationRepository.zusammenstellen"]},{"modul":"erfahrung","ecran":"ErfahrungAbschnitt","datei":"src/modules/erfahrung/components/ErfahrungAbschnitt.jsx","zeile":388,"profile":["master","gf","teamleiter","einsatzleiter","verwaltung","material","unterkunft","fahrgemeinschaft","lnb","qm"],"weg":"aufruf","via":["src/lib/verlauf.js#verlaufListe","src/lib/erfahrung/lesen.js#erfahrungsQuellenLesen","src/modules/erfahrung/hooks.js#useErfahrungsQuellen"]},{"modul":"notation","ecran":"StellungnahmeBereich","datei":"src/modules/notation/components/StellungnahmeBereich.jsx","zeile":614,"profile":["master","gf","teamleiter","einsatzleiter"],"weg":"aufruf","via":["src/lib/verlauf.js#verlaufListe","notationRepository.regelnVerlauf"]},{"modul":"projekte","ecran":"AkteAnsicht","datei":"src/modules/projekte/components/AkteAnsicht.jsx","zeile":229,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"direkt"},{"modul":"verlauf","ecran":"VerlaufView","datei":"src/modules/verlauf/components/VerlaufView.jsx","zeile":266,"profile":["master","gf","teamleiter","verwaltung","qm"],"weg":"aufruf","via":["src/lib/verlauf.js#verlaufListe"]},{"modul":"zeitbefund","ecran":"Zeiterfassung","datei":"src/modules/zeitbefund/components/Zeiterfassung.jsx","zeile":270,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","unterkunft","fahrgemeinschaft","lnb","qm","mitarbeiter"],"weg":"aufruf","via":["src/lib/verlauf.js#verlaufListe"]}],"provenance":"code seul (ajouté)"},
-    {"id":"rechnungRepository.zeitraumZuordnen>kv:state:notifv2","fait":"kv:state:notifv2","art":"cloche","ecrivain":{"porte":"rechnungRepository.zeitraumZuordnen","modul":"ln","datei":"src/modules/ln/rechnungRepository.js","zeile":137,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","fuhrpark","kraftstoff","lnb"],"rechte":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","fuhrpark","kraftstoff","lnb"],"ecriture":{"datei":"src/modules/notifications/repository.js","zeile":824},"via":["notificationsRepository.sende@src/modules/ln/rechnungRepository.js:62"]},"lecteurs":[{"modul":"legacy","ecran":"Dispo","datei":"src/legacy/App.jsx","zeile":4419,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"aufruf","via":["notificationsRepository.list","src/modules/notifications/hooks.js#useNotifications"],"als":"useSmartMeldungen"},{"modul":"legacy","ecran":"PlanEdit","datei":"src/legacy/App.jsx","zeile":8752,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"aufruf","via":["notificationsRepository.list"]},{"modul":"legacy","ecran":"Stammdaten","datei":"src/legacy/App.jsx","zeile":17871,"profile":["master","gf","teamleiter","verwaltung"],"weg":"aufruf","via":["notificationsRepository.meldungenVomTyp","src/modules/verwaltung/repository.js#nichtPlanbarGlockenRaeumen","src/modules/verwaltung/repository.js#dokumentRegelSetzen"]},{"modul":"abwesenheit","ecran":"AbwesenheitWaechter","datei":"src/modules/abwesenheit/components/AbwesenheitWaechter.jsx","zeile":60,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"aufruf","via":["notificationsRepository.meldungenVomTyp","notificationsRepository.raeumeAuf"]},{"modul":"fuhrpark","ecran":"FuhrparkWaechter","datei":"src/modules/fuhrpark/components/FuhrparkWaechter.jsx","zeile":60,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"aufruf","via":["notificationsRepository.meldungenVomTyp","notificationsRepository.raeumeAuf"]},{"modul":"koordination","ecran":"KoordinationWaechter","datei":"src/modules/koordination/components/KoordinationWaechter.jsx","zeile":65,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"aufruf","via":["notificationsRepository.meldungenVomTyp","notificationsRepository.raeumeAuf"]},{"modul":"kraftstoff","ecran":"KraftstoffWaechter","datei":"src/modules/kraftstoff/components/KraftstoffWaechter.jsx","zeile":59,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"aufruf","via":["notificationsRepository.meldungenVomTyp","notificationsRepository.raeumeAuf"]},{"modul":"kraftstoff","ecran":"VerbrauchAlarm","datei":"src/modules/kraftstoff/components/VerbrauchWoche.jsx","zeile":219,"profile":["master","gf","teamleiter","lohn","kraftstoff","qm"],"weg":"aufruf","via":["notificationsRepository.meldungenVomTyp","notificationsRepository.raeumeAuf"]},{"modul":"material","ecran":"MaterialWaechter","datei":"src/modules/material/components/MaterialWaechter.jsx","zeile":131,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"aufruf","via":["notificationsRepository.meldungenVomTyp","notificationsRepository.raeumeAuf"]},{"modul":"notifications","ecran":"NotificationBell","datei":"src/modules/notifications/components/NotificationBell.jsx","zeile":49,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm","mitarbeiter"],"weg":"aufruf","via":["notificationsRepository.list","src/modules/notifications/hooks.js#useNotifications"]},{"modul":"unterkunft","ecran":"UnterkunftUebersicht","datei":"src/modules/unterkunft/components/UnterkunftUebersicht.jsx","zeile":511,"profile":["master","gf","teamleiter","einsatzleiter","verwaltung","unterkunft","fahrgemeinschaft","qm"],"weg":"aufruf","via":["notificationsRepository.meldungenVomTyp","notificationsRepository.raeumeAuf"]},{"modul":"unterkunft","ecran":"UnterkunftWaechter","datei":"src/modules/unterkunft/components/UnterkunftWaechter.jsx","zeile":193,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"aufruf","via":["notificationsRepository.meldungenVomTyp","notificationsRepository.raeumeAuf"]}],"provenance":"code seul (ajouté)"},
-    {"id":"rechnungRepository.zeitraumZuordnen>kv:state:rechnungzuordnung","fait":"kv:state:rechnungzuordnung","art":"metier","ecrivain":{"porte":"rechnungRepository.zeitraumZuordnen","modul":"ln","datei":"src/modules/ln/rechnungRepository.js","zeile":137,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","fuhrpark","kraftstoff","lnb"],"rechte":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","fuhrpark","kraftstoff","lnb"],"ecriture":{"datei":"src/modules/ln/rechnungRepository.js","zeile":157}},"lecteurs":[{"modul":"legacy","ecran":"LnDossierMontage","datei":"src/legacy/App.jsx","zeile":14289,"profile":["master","gf","teamleiter","lnb","qm"],"weg":"aufruf","via":["rechnungRepository.list"]},{"modul":"legacy","ecran":"FinanzenView","datei":"src/legacy/App.jsx","zeile":16605,"profile":["master","gf","teamleiter","statistiker"],"weg":"aufruf","via":["rechnungRepository.list"]},{"modul":"src","ecran":"<module>","datei":"src/main.jsx","zeile":173,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm","mitarbeiter"],"weg":"aufruf","via":["datencenterRepository.quellen","src/modules/datencenter/registerSaat.js#registerSaen","src/modules/datencenter/registerNachfuehrung.js#registerNachfuehrerStarten"]},{"modul":"dateien","ecran":"BaustellenPostfach","datei":"src/modules/dateien/components/BaustellenPostfach.jsx","zeile":660,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"aufruf","via":["rechnungRepository.list"]},{"modul":"datencenter","fonction":"lnFehlenFragen","datei":"src/modules/datencenter/antworten.js","zeile":66,"profile":[],"weg":"aufruf","via":["datencenterRepository.quellen","src/modules/datencenter/nachweisPaketVorbereiten.js#kastenDeckungLesen"]},{"modul":"datencenter","ecran":"DatencenterNachweisPaket","datei":"src/modules/datencenter/components/DatencenterNachweisPaket.jsx","zeile":47,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"aufruf","via":["datencenterRepository.quellen","src/modules/datencenter/nachweisPaketVorbereiten.js#kastenDeckungLesen","src/modules/datencenter/nachweisPaketVorbereiten.js#nachweisPaketVorbereiten"]},{"modul":"datencenter","ecran":"DatencenterSituationen","datei":"src/modules/datencenter/components/DatencenterSituationen.jsx","zeile":74,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"aufruf","via":["datencenterRepository.quellen","src/modules/datencenter/vorschlagLauf.js#vorschlaegeErzeugen"]},{"modul":"datencenter","ecran":"DatencenterView","datei":"src/modules/datencenter/components/DatencenterView.jsx","zeile":76,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"aufruf","via":["datencenterRepository.quellen","src/modules/datencenter/hooks.js#useDatencenter"]},{"modul":"datencenter","ecran":"DokumentWaehler","datei":"src/modules/datencenter/components/DokumentWaehler.jsx","zeile":27,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"aufruf","via":["datencenterRepository.quellen","src/modules/datencenter/hooks.js#useDatencenter"]},{"modul":"datencenter","fonction":"useDatencenter","datei":"src/modules/datencenter/hooks.js","zeile":83,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"aufruf","via":["datencenterRepository.quellen"]},{"modul":"datencenter","fonction":"kastenDeckungLesen","datei":"src/modules/datencenter/nachweisPaketVorbereiten.js","zeile":69,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"aufruf","via":["datencenterRepository.quellen"]},{"modul":"datencenter","fonction":"nachweisPaketVorbereiten","datei":"src/modules/datencenter/nachweisPaketVorbereiten.js","zeile":113,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"aufruf","via":["datencenterRepository.quellen","src/modules/datencenter/nachweisPaketVorbereiten.js#kastenDeckungLesen"]},{"modul":"datencenter","fonction":"planAusfuehren","datei":"src/modules/datencenter/planAusfuehrung.js","zeile":67,"profile":[],"weg":"aufruf","via":["datencenterRepository.quellen"]},{"modul":"datencenter","fonction":"registerNachfuehrerStarten","datei":"src/modules/datencenter/registerNachfuehrung.js","zeile":63,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm","mitarbeiter"],"weg":"aufruf","via":["datencenterRepository.quellen","src/modules/datencenter/registerSaat.js#registerSaen"]},{"modul":"datencenter","fonction":"registerSaen","datei":"src/modules/datencenter/registerSaat.js","zeile":133,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm","mitarbeiter"],"weg":"aufruf","via":["datencenterRepository.quellen"]},{"modul":"datencenter","fonction":"_datencenterRepositoryRoh.quellen","datei":"src/modules/datencenter/repository.js","zeile":181,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm","mitarbeiter"],"weg":"direkt"},{"modul":"datencenter","fonction":"useDokumentAuffaelligkeiten","datei":"src/modules/datencenter/veilleQuelle.js","zeile":46,"profile":["master","gf","qm"],"weg":"aufruf","via":["datencenterRepository.quellen"]},{"modul":"datencenter","fonction":"vorschlaegeErzeugen","datei":"src/modules/datencenter/vorschlagLauf.js","zeile":58,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm","mitarbeiter"],"weg":"aufruf","via":["datencenterRepository.quellen"]},{"modul":"dokumentation","fonction":"<module>","datei":"src/modules/dokumentation/repository.js","zeile":734,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm","mitarbeiter"],"weg":"direkt"},{"modul":"koordination","ecran":"useGfZahlen","datei":"src/modules/koordination/components/GfCockpit.jsx","zeile":176,"profile":["master","gf","qm"],"weg":"aufruf","via":["datencenterRepository.quellen","src/modules/datencenter/veilleQuelle.js#useDokumentAuffaelligkeiten"]},{"modul":"projekte","ecran":"AkteAnsicht","datei":"src/modules/projekte/components/AkteAnsicht.jsx","zeile":445,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"aufruf","via":["datencenterRepository.quellen","src/modules/datencenter/nachweisPaketVorbereiten.js#kastenDeckungLesen","src/modules/datencenter/nachweisPaketVorbereiten.js#nachweisPaketVorbereiten"]}],"provenance":"code et document","seitenAbdeckung":["U|datencenter-nachweis-paket|dcnp-r1","U|datencenter-nachweis-paket|dcnp-r2"]},
-    {"id":"rechnungRepository.zeitraumZuordnen>tabelle:notifications","fait":"tabelle:notifications","art":"cloche","ecrivain":{"porte":"rechnungRepository.zeitraumZuordnen","modul":"ln","datei":"src/modules/ln/rechnungRepository.js","zeile":137,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","fuhrpark","kraftstoff","lnb"],"rechte":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","fuhrpark","kraftstoff","lnb"],"ecriture":{"datei":"src/modules/notifications/repository.js","zeile":1244,"rpc":"glocke_senden"},"via":["notificationsRepository.sende@src/modules/ln/rechnungRepository.js:62"]},"lecteurs":[{"modul":"legacy","ecran":"Dispo","datei":"src/legacy/App.jsx","zeile":4419,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"aufruf","via":["src/modules/notifications/hooks.js#useNotifications"],"als":"useSmartMeldungen"},{"modul":"legacy","ecran":"PlanEdit","datei":"src/legacy/App.jsx","zeile":8752,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"aufruf","via":["notificationsRepository.list"]},{"modul":"notifications","ecran":"NotificationBell","datei":"src/modules/notifications/components/NotificationBell.jsx","zeile":49,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm","mitarbeiter"],"weg":"aufruf","via":["src/modules/notifications/hooks.js#useNotifications"]}],"provenance":"code seul (ajouté)"},
+    {"id":"rechnungRepository.vorschlagWiederherstellen>kv:state:eventlog","fait":"kv:state:eventlog","art":"journal","ecrivain":{"porte":"rechnungRepository.vorschlagWiederherstellen","modul":"ln","datei":"src/modules/ln/rechnungRepository.js","zeile":235,"profile":["master","gf","lnb"],"rechte":["master","gf","lnb"],"ecriture":{"datei":"src/lib/verlauf.js","zeile":277},"via":["src/modules/ln/managementRepository.js#logEreignis@src/modules/ln/rechnungRepository.js:242","src/lib/verlauf.js#logEreignis@src/modules/ln/managementRepository.js:67"]},"lecteurs":[{"modul":"components","ecran":"logHolen","datei":"src/components/RichtigstellungMarke.jsx","zeile":48,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm","mitarbeiter"],"weg":"aufruf","via":["src/lib/verlauf.js#verlaufListe"]},{"modul":"components","ecran":"markenHolen","datei":"src/components/RichtigstellungMarke.jsx","zeile":112,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm","mitarbeiter"],"weg":"aufruf","via":["src/lib/verlauf.js#verlaufListe","src/lib/verlauf.js#richtigstellungenMitArchiv"]},{"modul":"legacy","ecran":"Dispo","datei":"src/legacy/App.jsx","zeile":4165,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"aufruf","via":["src/lib/verlauf.js#verlaufListe"]},{"modul":"legacy","ecran":"PlanEdit","datei":"src/legacy/App.jsx","zeile":6922,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"aufruf","via":["src/lib/verlauf.js#verlaufListe"]},{"modul":"dokumentation","ecran":"DokumentationBereich","datei":"src/modules/dokumentation/components/DokumentationBereich.jsx","zeile":108,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"aufruf","via":["src/lib/verlauf.js#verlaufListe","dokumentationRepository.zusammenstellen"]},{"modul":"erfahrung","ecran":"ErfahrungAbschnitt","datei":"src/modules/erfahrung/components/ErfahrungAbschnitt.jsx","zeile":388,"profile":["master","gf","teamleiter","einsatzleiter","verwaltung","material","unterkunft","fahrgemeinschaft","lnb","qm"],"weg":"aufruf","via":["src/lib/verlauf.js#verlaufListe","src/lib/erfahrung/lesen.js#erfahrungsQuellenLesen","src/modules/erfahrung/hooks.js#useErfahrungsQuellen"]},{"modul":"notation","ecran":"StellungnahmeBereich","datei":"src/modules/notation/components/StellungnahmeBereich.jsx","zeile":614,"profile":["master","gf","teamleiter","einsatzleiter"],"weg":"aufruf","via":["src/lib/verlauf.js#verlaufListe","notationRepository.regelnVerlauf"]},{"modul":"projekte","ecran":"AkteAnsicht","datei":"src/modules/projekte/components/AkteAnsicht.jsx","zeile":229,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"direkt"},{"modul":"verlauf","ecran":"VerlaufView","datei":"src/modules/verlauf/components/VerlaufView.jsx","zeile":266,"profile":["master","gf","teamleiter","verwaltung","qm"],"weg":"aufruf","via":["src/lib/verlauf.js#verlaufListe"]},{"modul":"zeitbefund","ecran":"Zeiterfassung","datei":"src/modules/zeitbefund/components/Zeiterfassung.jsx","zeile":270,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","unterkunft","fahrgemeinschaft","lnb","qm","mitarbeiter"],"weg":"aufruf","via":["src/lib/verlauf.js#verlaufListe"]}],"provenance":"code seul (ajouté)"},
+    {"id":"rechnungRepository.vorschlagWiederherstellen>kv:state:rechnungzuordnung","fait":"kv:state:rechnungzuordnung","art":"metier","ecrivain":{"porte":"rechnungRepository.vorschlagWiederherstellen","modul":"ln","datei":"src/modules/ln/rechnungRepository.js","zeile":235,"profile":["master","gf","lnb"],"rechte":["master","gf","lnb"],"ecriture":{"datei":"src/modules/ln/rechnungRepository.js","zeile":241}},"lecteurs":[{"modul":"legacy","ecran":"LnDossierMontage","datei":"src/legacy/App.jsx","zeile":14289,"profile":["master","gf","teamleiter","lnb","qm"],"weg":"aufruf","via":["rechnungRepository.list"]},{"modul":"legacy","ecran":"FinanzenView","datei":"src/legacy/App.jsx","zeile":16605,"profile":["master","gf","teamleiter","statistiker"],"weg":"aufruf","via":["rechnungRepository.list"]},{"modul":"src","ecran":"<module>","datei":"src/main.jsx","zeile":173,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm","mitarbeiter"],"weg":"aufruf","via":["datencenterRepository.quellen","src/modules/datencenter/registerSaat.js#registerSaen","src/modules/datencenter/registerNachfuehrung.js#registerNachfuehrerStarten"]},{"modul":"dateien","ecran":"BaustellenPostfach","datei":"src/modules/dateien/components/BaustellenPostfach.jsx","zeile":660,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"aufruf","via":["rechnungRepository.list"]},{"modul":"datencenter","fonction":"lnFehlenFragen","datei":"src/modules/datencenter/antworten.js","zeile":66,"profile":[],"weg":"aufruf","via":["datencenterRepository.quellen","src/modules/datencenter/nachweisPaketVorbereiten.js#kastenDeckungLesen"]},{"modul":"datencenter","ecran":"DatencenterNachweisPaket","datei":"src/modules/datencenter/components/DatencenterNachweisPaket.jsx","zeile":47,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"aufruf","via":["datencenterRepository.quellen","src/modules/datencenter/nachweisPaketVorbereiten.js#kastenDeckungLesen","src/modules/datencenter/nachweisPaketVorbereiten.js#nachweisPaketVorbereiten"]},{"modul":"datencenter","ecran":"DatencenterSituationen","datei":"src/modules/datencenter/components/DatencenterSituationen.jsx","zeile":74,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"aufruf","via":["datencenterRepository.quellen","src/modules/datencenter/vorschlagLauf.js#vorschlaegeErzeugen"]},{"modul":"datencenter","ecran":"DatencenterView","datei":"src/modules/datencenter/components/DatencenterView.jsx","zeile":76,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"aufruf","via":["datencenterRepository.quellen","src/modules/datencenter/hooks.js#useDatencenter"]},{"modul":"datencenter","ecran":"DokumentWaehler","datei":"src/modules/datencenter/components/DokumentWaehler.jsx","zeile":27,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"aufruf","via":["datencenterRepository.quellen","src/modules/datencenter/hooks.js#useDatencenter"]},{"modul":"datencenter","fonction":"useDatencenter","datei":"src/modules/datencenter/hooks.js","zeile":83,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"aufruf","via":["datencenterRepository.quellen"]},{"modul":"datencenter","fonction":"kastenDeckungLesen","datei":"src/modules/datencenter/nachweisPaketVorbereiten.js","zeile":69,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"aufruf","via":["datencenterRepository.quellen"]},{"modul":"datencenter","fonction":"nachweisPaketVorbereiten","datei":"src/modules/datencenter/nachweisPaketVorbereiten.js","zeile":113,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"aufruf","via":["datencenterRepository.quellen","src/modules/datencenter/nachweisPaketVorbereiten.js#kastenDeckungLesen"]},{"modul":"datencenter","fonction":"planAusfuehren","datei":"src/modules/datencenter/planAusfuehrung.js","zeile":67,"profile":[],"weg":"aufruf","via":["datencenterRepository.quellen"]},{"modul":"datencenter","fonction":"registerNachfuehrerStarten","datei":"src/modules/datencenter/registerNachfuehrung.js","zeile":63,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm","mitarbeiter"],"weg":"aufruf","via":["datencenterRepository.quellen","src/modules/datencenter/registerSaat.js#registerSaen"]},{"modul":"datencenter","fonction":"registerSaen","datei":"src/modules/datencenter/registerSaat.js","zeile":133,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm","mitarbeiter"],"weg":"aufruf","via":["datencenterRepository.quellen"]},{"modul":"datencenter","fonction":"_datencenterRepositoryRoh.quellen","datei":"src/modules/datencenter/repository.js","zeile":181,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm","mitarbeiter"],"weg":"direkt"},{"modul":"datencenter","fonction":"useDokumentAuffaelligkeiten","datei":"src/modules/datencenter/veilleQuelle.js","zeile":46,"profile":["master","gf","qm"],"weg":"aufruf","via":["datencenterRepository.quellen"]},{"modul":"datencenter","fonction":"vorschlaegeErzeugen","datei":"src/modules/datencenter/vorschlagLauf.js","zeile":58,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm","mitarbeiter"],"weg":"aufruf","via":["datencenterRepository.quellen"]},{"modul":"dokumentation","fonction":"<module>","datei":"src/modules/dokumentation/repository.js","zeile":734,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm","mitarbeiter"],"weg":"direkt"},{"modul":"koordination","ecran":"useGfZahlen","datei":"src/modules/koordination/components/GfCockpit.jsx","zeile":176,"profile":["master","gf","qm"],"weg":"aufruf","via":["datencenterRepository.quellen","src/modules/datencenter/veilleQuelle.js#useDokumentAuffaelligkeiten"]},{"modul":"projekte","ecran":"AkteAnsicht","datei":"src/modules/projekte/components/AkteAnsicht.jsx","zeile":445,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"aufruf","via":["datencenterRepository.quellen","src/modules/datencenter/nachweisPaketVorbereiten.js#kastenDeckungLesen","src/modules/datencenter/nachweisPaketVorbereiten.js#nachweisPaketVorbereiten"]}],"provenance":"code et document","seitenAbdeckung":["BE|lnb|lnb-rechnung-abgleich · H2|lnb|lnb-rechnung-abgleich","U|datencenter-nachweis-paket|dcnp-r1","U|datencenter-nachweis-paket|dcnp-r2"]},
+    {"id":"rechnungRepository.zeitraumZuordnen>kv:state:eventlog","fait":"kv:state:eventlog","art":"journal","ecrivain":{"porte":"rechnungRepository.zeitraumZuordnen","modul":"ln","datei":"src/modules/ln/rechnungRepository.js","zeile":149,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","fuhrpark","kraftstoff","lnb"],"rechte":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","fuhrpark","kraftstoff","lnb"],"ecriture":{"datei":"src/lib/verlauf.js","zeile":277},"via":["src/modules/ln/managementRepository.js#logEreignis@src/modules/ln/rechnungRepository.js:174","src/lib/verlauf.js#logEreignis@src/modules/ln/managementRepository.js:67"]},"lecteurs":[{"modul":"components","ecran":"logHolen","datei":"src/components/RichtigstellungMarke.jsx","zeile":48,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm","mitarbeiter"],"weg":"aufruf","via":["src/lib/verlauf.js#verlaufListe"]},{"modul":"components","ecran":"markenHolen","datei":"src/components/RichtigstellungMarke.jsx","zeile":112,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm","mitarbeiter"],"weg":"aufruf","via":["src/lib/verlauf.js#verlaufListe","src/lib/verlauf.js#richtigstellungenMitArchiv"]},{"modul":"legacy","ecran":"Dispo","datei":"src/legacy/App.jsx","zeile":4165,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"aufruf","via":["src/lib/verlauf.js#verlaufListe"]},{"modul":"legacy","ecran":"PlanEdit","datei":"src/legacy/App.jsx","zeile":6922,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"aufruf","via":["src/lib/verlauf.js#verlaufListe"]},{"modul":"dokumentation","ecran":"DokumentationBereich","datei":"src/modules/dokumentation/components/DokumentationBereich.jsx","zeile":108,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"aufruf","via":["src/lib/verlauf.js#verlaufListe","dokumentationRepository.zusammenstellen"]},{"modul":"erfahrung","ecran":"ErfahrungAbschnitt","datei":"src/modules/erfahrung/components/ErfahrungAbschnitt.jsx","zeile":388,"profile":["master","gf","teamleiter","einsatzleiter","verwaltung","material","unterkunft","fahrgemeinschaft","lnb","qm"],"weg":"aufruf","via":["src/lib/verlauf.js#verlaufListe","src/lib/erfahrung/lesen.js#erfahrungsQuellenLesen","src/modules/erfahrung/hooks.js#useErfahrungsQuellen"]},{"modul":"notation","ecran":"StellungnahmeBereich","datei":"src/modules/notation/components/StellungnahmeBereich.jsx","zeile":614,"profile":["master","gf","teamleiter","einsatzleiter"],"weg":"aufruf","via":["src/lib/verlauf.js#verlaufListe","notationRepository.regelnVerlauf"]},{"modul":"projekte","ecran":"AkteAnsicht","datei":"src/modules/projekte/components/AkteAnsicht.jsx","zeile":229,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"direkt"},{"modul":"verlauf","ecran":"VerlaufView","datei":"src/modules/verlauf/components/VerlaufView.jsx","zeile":266,"profile":["master","gf","teamleiter","verwaltung","qm"],"weg":"aufruf","via":["src/lib/verlauf.js#verlaufListe"]},{"modul":"zeitbefund","ecran":"Zeiterfassung","datei":"src/modules/zeitbefund/components/Zeiterfassung.jsx","zeile":270,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","unterkunft","fahrgemeinschaft","lnb","qm","mitarbeiter"],"weg":"aufruf","via":["src/lib/verlauf.js#verlaufListe"]}],"provenance":"code seul (ajouté)"},
+    {"id":"rechnungRepository.zeitraumZuordnen>kv:state:notifv2","fait":"kv:state:notifv2","art":"cloche","ecrivain":{"porte":"rechnungRepository.zeitraumZuordnen","modul":"ln","datei":"src/modules/ln/rechnungRepository.js","zeile":149,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","fuhrpark","kraftstoff","lnb"],"rechte":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","fuhrpark","kraftstoff","lnb"],"ecriture":{"datei":"src/modules/notifications/repository.js","zeile":824},"via":["notificationsRepository.sende@src/modules/ln/rechnungRepository.js:62"]},"lecteurs":[{"modul":"legacy","ecran":"Dispo","datei":"src/legacy/App.jsx","zeile":4419,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"aufruf","via":["notificationsRepository.list","src/modules/notifications/hooks.js#useNotifications"],"als":"useSmartMeldungen"},{"modul":"legacy","ecran":"PlanEdit","datei":"src/legacy/App.jsx","zeile":8752,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"aufruf","via":["notificationsRepository.list"]},{"modul":"legacy","ecran":"Stammdaten","datei":"src/legacy/App.jsx","zeile":17871,"profile":["master","gf","teamleiter","verwaltung"],"weg":"aufruf","via":["notificationsRepository.meldungenVomTyp","src/modules/verwaltung/repository.js#nichtPlanbarGlockenRaeumen","src/modules/verwaltung/repository.js#dokumentRegelSetzen"]},{"modul":"abwesenheit","ecran":"AbwesenheitWaechter","datei":"src/modules/abwesenheit/components/AbwesenheitWaechter.jsx","zeile":60,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"aufruf","via":["notificationsRepository.meldungenVomTyp","notificationsRepository.raeumeAuf"]},{"modul":"fuhrpark","ecran":"FuhrparkWaechter","datei":"src/modules/fuhrpark/components/FuhrparkWaechter.jsx","zeile":60,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"aufruf","via":["notificationsRepository.meldungenVomTyp","notificationsRepository.raeumeAuf"]},{"modul":"koordination","ecran":"KoordinationWaechter","datei":"src/modules/koordination/components/KoordinationWaechter.jsx","zeile":65,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"aufruf","via":["notificationsRepository.meldungenVomTyp","notificationsRepository.raeumeAuf"]},{"modul":"kraftstoff","ecran":"KraftstoffWaechter","datei":"src/modules/kraftstoff/components/KraftstoffWaechter.jsx","zeile":59,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"aufruf","via":["notificationsRepository.meldungenVomTyp","notificationsRepository.raeumeAuf"]},{"modul":"kraftstoff","ecran":"VerbrauchAlarm","datei":"src/modules/kraftstoff/components/VerbrauchWoche.jsx","zeile":219,"profile":["master","gf","teamleiter","lohn","kraftstoff","qm"],"weg":"aufruf","via":["notificationsRepository.meldungenVomTyp","notificationsRepository.raeumeAuf"]},{"modul":"material","ecran":"MaterialWaechter","datei":"src/modules/material/components/MaterialWaechter.jsx","zeile":131,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"aufruf","via":["notificationsRepository.meldungenVomTyp","notificationsRepository.raeumeAuf"]},{"modul":"notifications","ecran":"NotificationBell","datei":"src/modules/notifications/components/NotificationBell.jsx","zeile":49,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm","mitarbeiter"],"weg":"aufruf","via":["notificationsRepository.list","src/modules/notifications/hooks.js#useNotifications"]},{"modul":"unterkunft","ecran":"UnterkunftUebersicht","datei":"src/modules/unterkunft/components/UnterkunftUebersicht.jsx","zeile":511,"profile":["master","gf","teamleiter","einsatzleiter","verwaltung","unterkunft","fahrgemeinschaft","qm"],"weg":"aufruf","via":["notificationsRepository.meldungenVomTyp","notificationsRepository.raeumeAuf"]},{"modul":"unterkunft","ecran":"UnterkunftWaechter","datei":"src/modules/unterkunft/components/UnterkunftWaechter.jsx","zeile":193,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"aufruf","via":["notificationsRepository.meldungenVomTyp","notificationsRepository.raeumeAuf"]}],"provenance":"code seul (ajouté)"},
+    {"id":"rechnungRepository.zeitraumZuordnen>kv:state:rechnungzuordnung","fait":"kv:state:rechnungzuordnung","art":"metier","ecrivain":{"porte":"rechnungRepository.zeitraumZuordnen","modul":"ln","datei":"src/modules/ln/rechnungRepository.js","zeile":149,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","fuhrpark","kraftstoff","lnb"],"rechte":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","fuhrpark","kraftstoff","lnb"],"ecriture":{"datei":"src/modules/ln/rechnungRepository.js","zeile":173}},"lecteurs":[{"modul":"legacy","ecran":"LnDossierMontage","datei":"src/legacy/App.jsx","zeile":14289,"profile":["master","gf","teamleiter","lnb","qm"],"weg":"aufruf","via":["rechnungRepository.list"]},{"modul":"legacy","ecran":"FinanzenView","datei":"src/legacy/App.jsx","zeile":16605,"profile":["master","gf","teamleiter","statistiker"],"weg":"aufruf","via":["rechnungRepository.list"]},{"modul":"src","ecran":"<module>","datei":"src/main.jsx","zeile":173,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm","mitarbeiter"],"weg":"aufruf","via":["datencenterRepository.quellen","src/modules/datencenter/registerSaat.js#registerSaen","src/modules/datencenter/registerNachfuehrung.js#registerNachfuehrerStarten"]},{"modul":"dateien","ecran":"BaustellenPostfach","datei":"src/modules/dateien/components/BaustellenPostfach.jsx","zeile":660,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"aufruf","via":["rechnungRepository.list"]},{"modul":"datencenter","fonction":"lnFehlenFragen","datei":"src/modules/datencenter/antworten.js","zeile":66,"profile":[],"weg":"aufruf","via":["datencenterRepository.quellen","src/modules/datencenter/nachweisPaketVorbereiten.js#kastenDeckungLesen"]},{"modul":"datencenter","ecran":"DatencenterNachweisPaket","datei":"src/modules/datencenter/components/DatencenterNachweisPaket.jsx","zeile":47,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"aufruf","via":["datencenterRepository.quellen","src/modules/datencenter/nachweisPaketVorbereiten.js#kastenDeckungLesen","src/modules/datencenter/nachweisPaketVorbereiten.js#nachweisPaketVorbereiten"]},{"modul":"datencenter","ecran":"DatencenterSituationen","datei":"src/modules/datencenter/components/DatencenterSituationen.jsx","zeile":74,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"aufruf","via":["datencenterRepository.quellen","src/modules/datencenter/vorschlagLauf.js#vorschlaegeErzeugen"]},{"modul":"datencenter","ecran":"DatencenterView","datei":"src/modules/datencenter/components/DatencenterView.jsx","zeile":76,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"aufruf","via":["datencenterRepository.quellen","src/modules/datencenter/hooks.js#useDatencenter"]},{"modul":"datencenter","ecran":"DokumentWaehler","datei":"src/modules/datencenter/components/DokumentWaehler.jsx","zeile":27,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"aufruf","via":["datencenterRepository.quellen","src/modules/datencenter/hooks.js#useDatencenter"]},{"modul":"datencenter","fonction":"useDatencenter","datei":"src/modules/datencenter/hooks.js","zeile":83,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"aufruf","via":["datencenterRepository.quellen"]},{"modul":"datencenter","fonction":"kastenDeckungLesen","datei":"src/modules/datencenter/nachweisPaketVorbereiten.js","zeile":69,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"aufruf","via":["datencenterRepository.quellen"]},{"modul":"datencenter","fonction":"nachweisPaketVorbereiten","datei":"src/modules/datencenter/nachweisPaketVorbereiten.js","zeile":113,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"aufruf","via":["datencenterRepository.quellen","src/modules/datencenter/nachweisPaketVorbereiten.js#kastenDeckungLesen"]},{"modul":"datencenter","fonction":"planAusfuehren","datei":"src/modules/datencenter/planAusfuehrung.js","zeile":67,"profile":[],"weg":"aufruf","via":["datencenterRepository.quellen"]},{"modul":"datencenter","fonction":"registerNachfuehrerStarten","datei":"src/modules/datencenter/registerNachfuehrung.js","zeile":63,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm","mitarbeiter"],"weg":"aufruf","via":["datencenterRepository.quellen","src/modules/datencenter/registerSaat.js#registerSaen"]},{"modul":"datencenter","fonction":"registerSaen","datei":"src/modules/datencenter/registerSaat.js","zeile":133,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm","mitarbeiter"],"weg":"aufruf","via":["datencenterRepository.quellen"]},{"modul":"datencenter","fonction":"_datencenterRepositoryRoh.quellen","datei":"src/modules/datencenter/repository.js","zeile":181,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm","mitarbeiter"],"weg":"direkt"},{"modul":"datencenter","fonction":"useDokumentAuffaelligkeiten","datei":"src/modules/datencenter/veilleQuelle.js","zeile":46,"profile":["master","gf","qm"],"weg":"aufruf","via":["datencenterRepository.quellen"]},{"modul":"datencenter","fonction":"vorschlaegeErzeugen","datei":"src/modules/datencenter/vorschlagLauf.js","zeile":58,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm","mitarbeiter"],"weg":"aufruf","via":["datencenterRepository.quellen"]},{"modul":"dokumentation","fonction":"<module>","datei":"src/modules/dokumentation/repository.js","zeile":734,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm","mitarbeiter"],"weg":"direkt"},{"modul":"koordination","ecran":"useGfZahlen","datei":"src/modules/koordination/components/GfCockpit.jsx","zeile":176,"profile":["master","gf","qm"],"weg":"aufruf","via":["datencenterRepository.quellen","src/modules/datencenter/veilleQuelle.js#useDokumentAuffaelligkeiten"]},{"modul":"projekte","ecran":"AkteAnsicht","datei":"src/modules/projekte/components/AkteAnsicht.jsx","zeile":445,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"aufruf","via":["datencenterRepository.quellen","src/modules/datencenter/nachweisPaketVorbereiten.js#kastenDeckungLesen","src/modules/datencenter/nachweisPaketVorbereiten.js#nachweisPaketVorbereiten"]}],"provenance":"code et document","seitenAbdeckung":["U|datencenter-nachweis-paket|dcnp-r1","U|datencenter-nachweis-paket|dcnp-r2"]},
+    {"id":"rechnungRepository.zeitraumZuordnen>tabelle:notifications","fait":"tabelle:notifications","art":"cloche","ecrivain":{"porte":"rechnungRepository.zeitraumZuordnen","modul":"ln","datei":"src/modules/ln/rechnungRepository.js","zeile":149,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","fuhrpark","kraftstoff","lnb"],"rechte":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","fuhrpark","kraftstoff","lnb"],"ecriture":{"datei":"src/modules/notifications/repository.js","zeile":1244,"rpc":"glocke_senden"},"via":["notificationsRepository.sende@src/modules/ln/rechnungRepository.js:62"]},"lecteurs":[{"modul":"legacy","ecran":"Dispo","datei":"src/legacy/App.jsx","zeile":4419,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"aufruf","via":["src/modules/notifications/hooks.js#useNotifications"],"als":"useSmartMeldungen"},{"modul":"legacy","ecran":"PlanEdit","datei":"src/legacy/App.jsx","zeile":8752,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"aufruf","via":["notificationsRepository.list"]},{"modul":"notifications","ecran":"NotificationBell","datei":"src/modules/notifications/components/NotificationBell.jsx","zeile":49,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm","mitarbeiter"],"weg":"aufruf","via":["src/modules/notifications/hooks.js#useNotifications"]}],"provenance":"code seul (ajouté)"},
     {"id":"rueckRepository.abwesenheitAbgleichen>kv:state:conf2","fait":"kv:state:conf2","art":"metier","ecrivain":{"porte":"rueckRepository.abwesenheitAbgleichen","modul":"bestaetigung","datei":"src/modules/bestaetigung/repository.js","zeile":691,"profile":["master","gf","einsatzleiter"],"rechte":["master","gf","einsatzleiter"],"ecriture":{"datei":"src/modules/bestaetigung/repository.js","zeile":724}},"lecteurs":[{"modul":"legacy","ecran":"Dispo","datei":"src/legacy/App.jsx","zeile":4870,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"aufruf","via":["bestaetigungRepository.list","kettenRepository.dossierStand"]},{"modul":"lib","fonction":"_kettenRoh.dossierStand","datei":"src/lib/ketten/repository.js","zeile":1008,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"aufruf","via":["bestaetigungRepository.list"]},{"modul":"dokumentation","fonction":"SAMMLER.bestaetigung","datei":"src/modules/dokumentation/repository.js","zeile":151,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"direkt"},{"modul":"dokumentation","fonction":"LESER.einsatzleitung","datei":"src/modules/dokumentation/repository.js","zeile":646,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm","mitarbeiter"],"weg":"direkt"},{"modul":"dokumentation","fonction":"<module>","datei":"src/modules/dokumentation/repository.js","zeile":784,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm","mitarbeiter"],"weg":"aufruf","via":["src/modules/dokumentation/repository.js#LESER.einsatzleitung"]},{"modul":"ketten","ecran":"ErsatzKetteHost","datei":"src/modules/ketten/components/ErsatzKetteHost.jsx","zeile":57,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"aufruf","via":["bestaetigungRepository.list","kettenRepository.dossierStand"]},{"modul":"kraftstoff","ecran":"KraftstoffAnfrage","datei":"src/modules/kraftstoff/components/KraftstoffAnfrage.jsx","zeile":143,"profile":["mitarbeiter"],"weg":"aufruf","via":["src/modules/kraftstoff/hooks.js#useMeineSchichten"]},{"modul":"kraftstoff","fonction":"useMeineSchichten","datei":"src/modules/kraftstoff/hooks.js","zeile":292,"profile":["mitarbeiter"],"weg":"direkt"},{"modul":"kraftstoff","fonction":"torPruefen","datei":"src/modules/kraftstoff/repository.js","zeile":404,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm","mitarbeiter"],"weg":"direkt"},{"modul":"kraftstoff","fonction":"kv.einreichen","datei":"src/modules/kraftstoff/repository.js","zeile":552,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm","mitarbeiter"],"weg":"aufruf","via":["src/modules/kraftstoff/repository.js#torPruefen"]},{"modul":"lohn","ecran":"LohnBereich","datei":"src/modules/lohn/components/LohnBereich.jsx","zeile":2236,"profile":["master","gf","einsatzleiter","lohn","qm"],"weg":"direkt"},{"modul":"verwaltung","ecran":"BestaetigungenTab","datei":"src/modules/verwaltung/components/BestaetigungenTab.jsx","zeile":58,"profile":["master","gf","verwaltung","qm"],"weg":"direkt"}],"provenance":"code et document","documents":["docs/TEST-ULTIME/IMPACT-GRAPH.md:36"],"seitenAbdeckung":["BE|einsatzleiter|einsatzleiter-plan-equipe-affecter"]},
     {"id":"rueckRepository.abwesenheitAbgleichen>kv:state:eventlog","fait":"kv:state:eventlog","art":"journal","ecrivain":{"porte":"rueckRepository.abwesenheitAbgleichen","modul":"bestaetigung","datei":"src/modules/bestaetigung/repository.js","zeile":691,"profile":["master","gf","einsatzleiter"],"rechte":["master","gf","einsatzleiter"],"ecriture":{"datei":"src/lib/verlauf.js","zeile":277},"via":["src/lib/verlauf.js#logEreignis@src/modules/bestaetigung/repository.js:46"]},"domaene":"bestaetigung","lecteurs":[{"modul":"components","ecran":"logHolen","datei":"src/components/RichtigstellungMarke.jsx","zeile":48,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm","mitarbeiter"],"weg":"aufruf","via":["src/lib/verlauf.js#verlaufListe"]},{"modul":"components","ecran":"markenHolen","datei":"src/components/RichtigstellungMarke.jsx","zeile":112,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm","mitarbeiter"],"weg":"aufruf","via":["src/lib/verlauf.js#verlaufListe","src/lib/verlauf.js#richtigstellungenMitArchiv"]},{"modul":"legacy","ecran":"Dispo","datei":"src/legacy/App.jsx","zeile":4165,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"aufruf","via":["src/lib/verlauf.js#verlaufListe"]},{"modul":"dokumentation","ecran":"DokumentationBereich","datei":"src/modules/dokumentation/components/DokumentationBereich.jsx","zeile":108,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"aufruf","via":["src/lib/verlauf.js#verlaufListe","dokumentationRepository.zusammenstellen"]},{"modul":"erfahrung","ecran":"ErfahrungAbschnitt","datei":"src/modules/erfahrung/components/ErfahrungAbschnitt.jsx","zeile":388,"profile":["master","gf","teamleiter","einsatzleiter","verwaltung","material","unterkunft","fahrgemeinschaft","lnb","qm"],"weg":"aufruf","via":["src/lib/verlauf.js#verlaufListe","src/lib/erfahrung/lesen.js#erfahrungsQuellenLesen","src/modules/erfahrung/hooks.js#useErfahrungsQuellen"]},{"modul":"projekte","ecran":"AkteAnsicht","datei":"src/modules/projekte/components/AkteAnsicht.jsx","zeile":229,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"direkt"},{"modul":"verlauf","ecran":"VerlaufView","datei":"src/modules/verlauf/components/VerlaufView.jsx","zeile":266,"profile":["master","gf","teamleiter","verwaltung","qm"],"weg":"aufruf","via":["src/lib/verlauf.js#verlaufListe"]}],"provenance":"code seul (ajouté)"},
     {"id":"rueckRepository.abwesenheitAbgleichen>kv:state:notifv2","fait":"kv:state:notifv2","art":"cloche","ecrivain":{"porte":"rueckRepository.abwesenheitAbgleichen","modul":"bestaetigung","datei":"src/modules/bestaetigung/repository.js","zeile":691,"profile":["master","gf","einsatzleiter"],"rechte":["master","gf","einsatzleiter"],"ecriture":{"datei":"src/modules/notifications/repository.js","zeile":824},"via":["notificationsRepository.sende@src/modules/bestaetigung/repository.js:53"]},"empfaenger":["einsatzleiter"],"lecteurs":[{"modul":"legacy","ecran":"Dispo","datei":"src/legacy/App.jsx","zeile":4419,"profile":["einsatzleiter"],"weg":"aufruf","via":["notificationsRepository.list","src/modules/notifications/hooks.js#useNotifications"],"als":"useSmartMeldungen"},{"modul":"legacy","ecran":"PlanEdit","datei":"src/legacy/App.jsx","zeile":8752,"profile":["einsatzleiter"],"weg":"aufruf","via":["notificationsRepository.list"]},{"modul":"abwesenheit","ecran":"AbwesenheitWaechter","datei":"src/modules/abwesenheit/components/AbwesenheitWaechter.jsx","zeile":60,"profile":["einsatzleiter"],"weg":"aufruf","via":["notificationsRepository.meldungenVomTyp","notificationsRepository.raeumeAuf"]},{"modul":"fuhrpark","ecran":"FuhrparkWaechter","datei":"src/modules/fuhrpark/components/FuhrparkWaechter.jsx","zeile":60,"profile":["einsatzleiter"],"weg":"aufruf","via":["notificationsRepository.meldungenVomTyp","notificationsRepository.raeumeAuf"]},{"modul":"koordination","ecran":"KoordinationWaechter","datei":"src/modules/koordination/components/KoordinationWaechter.jsx","zeile":65,"profile":["einsatzleiter"],"weg":"aufruf","via":["notificationsRepository.meldungenVomTyp","notificationsRepository.raeumeAuf"]},{"modul":"kraftstoff","ecran":"KraftstoffWaechter","datei":"src/modules/kraftstoff/components/KraftstoffWaechter.jsx","zeile":59,"profile":["einsatzleiter"],"weg":"aufruf","via":["notificationsRepository.meldungenVomTyp","notificationsRepository.raeumeAuf"]},{"modul":"material","ecran":"MaterialWaechter","datei":"src/modules/material/components/MaterialWaechter.jsx","zeile":131,"profile":["einsatzleiter"],"weg":"aufruf","via":["notificationsRepository.meldungenVomTyp","notificationsRepository.raeumeAuf"]},{"modul":"notifications","ecran":"NotificationBell","datei":"src/modules/notifications/components/NotificationBell.jsx","zeile":49,"profile":["einsatzleiter"],"weg":"aufruf","via":["notificationsRepository.list","src/modules/notifications/hooks.js#useNotifications"]},{"modul":"unterkunft","ecran":"UnterkunftUebersicht","datei":"src/modules/unterkunft/components/UnterkunftUebersicht.jsx","zeile":511,"profile":["einsatzleiter"],"weg":"aufruf","via":["notificationsRepository.meldungenVomTyp","notificationsRepository.raeumeAuf"]},{"modul":"unterkunft","ecran":"UnterkunftWaechter","datei":"src/modules/unterkunft/components/UnterkunftWaechter.jsx","zeile":193,"profile":["einsatzleiter"],"weg":"aufruf","via":["notificationsRepository.meldungenVomTyp","notificationsRepository.raeumeAuf"]}],"provenance":"code seul (ajouté)"},
@@ -2965,11 +2965,11 @@
     "projekteRepository.varianteVerwerfen": {"modul":"projekte","datei":"src/modules/projekte/repository.js","zeile":386,"profile":["master","gf","teamleiter","statistiker","projektmanager"],"fakten":["kv:state:eventlog","kv:state:notifv2","kv:state:projekte","tabelle:notifications"],"liens":["projekteRepository.varianteVerwerfen>kv:state:eventlog","projekteRepository.varianteVerwerfen>kv:state:notifv2","projekteRepository.varianteVerwerfen>kv:state:projekte","projekteRepository.varianteVerwerfen>tabelle:notifications"],"offen":[{"ausdruck":"k","datei":"src/lib/verlauf.js","zeile":333}]},
     "qmFreigabeRepository.freigabeErteilen": {"modul":"projekte","datei":"src/modules/projekte/qmFreigabe.js","zeile":143,"profile":["master","gf","teamleiter","qm"],"fakten":["kv:state:eventlog","kv:state:notifv2","kv:state:qm_freigaben","tabelle:notifications"],"liens":["qmFreigabeRepository.freigabeErteilen>kv:state:eventlog","qmFreigabeRepository.freigabeErteilen>kv:state:notifv2","qmFreigabeRepository.freigabeErteilen>kv:state:qm_freigaben","qmFreigabeRepository.freigabeErteilen>tabelle:notifications"],"offen":[{"ausdruck":"k","datei":"src/lib/verlauf.js","zeile":333}]},
     "qmFreigabeRepository.freigabeZurueckziehen": {"modul":"projekte","datei":"src/modules/projekte/qmFreigabe.js","zeile":174,"profile":["master","gf","teamleiter","qm"],"fakten":["kv:state:eventlog","kv:state:notifv2","kv:state:qm_freigaben","tabelle:notifications"],"liens":["qmFreigabeRepository.freigabeZurueckziehen>kv:state:eventlog","qmFreigabeRepository.freigabeZurueckziehen>kv:state:notifv2","qmFreigabeRepository.freigabeZurueckziehen>kv:state:qm_freigaben","qmFreigabeRepository.freigabeZurueckziehen>tabelle:notifications"],"offen":[{"ausdruck":"k","datei":"src/lib/verlauf.js","zeile":333}]},
-    "rechnungRepository.ablehnen": {"modul":"ln","datei":"src/modules/ln/rechnungRepository.js","zeile":176,"profile":["master","gf","lnb"],"fakten":["kv:state:eventlog","kv:state:rechnungzuordnung"],"liens":["rechnungRepository.ablehnen>kv:state:eventlog","rechnungRepository.ablehnen>kv:state:rechnungzuordnung"],"offen":[{"ausdruck":"k","datei":"src/lib/verlauf.js","zeile":333}]},
-    "rechnungRepository.aufheben": {"modul":"ln","datei":"src/modules/ln/rechnungRepository.js","zeile":230,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","fuhrpark","kraftstoff","lnb"],"fakten":["kv:state:eventlog","kv:state:rechnungzuordnung"],"liens":["rechnungRepository.aufheben>kv:state:eventlog","rechnungRepository.aufheben>kv:state:rechnungzuordnung"],"offen":[{"ausdruck":"k","datei":"src/lib/verlauf.js","zeile":333}]},
+    "rechnungRepository.ablehnen": {"modul":"ln","datei":"src/modules/ln/rechnungRepository.js","zeile":192,"profile":["master","gf","lnb"],"fakten":["kv:state:eventlog","kv:state:rechnungzuordnung"],"liens":["rechnungRepository.ablehnen>kv:state:eventlog","rechnungRepository.ablehnen>kv:state:rechnungzuordnung"],"offen":[{"ausdruck":"k","datei":"src/lib/verlauf.js","zeile":333}]},
+    "rechnungRepository.aufheben": {"modul":"ln","datei":"src/modules/ln/rechnungRepository.js","zeile":249,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","fuhrpark","kraftstoff","lnb"],"fakten":["kv:state:eventlog","kv:state:rechnungzuordnung"],"liens":["rechnungRepository.aufheben>kv:state:eventlog","rechnungRepository.aufheben>kv:state:rechnungzuordnung"],"offen":[{"ausdruck":"k","datei":"src/lib/verlauf.js","zeile":333}]},
     "rechnungRepository.bestaetigen": {"modul":"ln","datei":"src/modules/ln/rechnungRepository.js","zeile":102,"profile":["master","gf","lnb"],"fakten":["kv:state:eventlog","kv:state:notifv2","kv:state:rechnungzuordnung","tabelle:notifications"],"liens":["rechnungRepository.bestaetigen>kv:state:eventlog","rechnungRepository.bestaetigen>kv:state:notifv2","rechnungRepository.bestaetigen>kv:state:rechnungzuordnung","rechnungRepository.bestaetigen>tabelle:notifications"],"offen":[{"ausdruck":"k","datei":"src/lib/verlauf.js","zeile":333}]},
-    "rechnungRepository.vorschlagWiederherstellen": {"modul":"ln","datei":"src/modules/ln/rechnungRepository.js","zeile":216,"profile":["master","gf","lnb"],"fakten":["kv:state:eventlog","kv:state:rechnungzuordnung"],"liens":["rechnungRepository.vorschlagWiederherstellen>kv:state:eventlog","rechnungRepository.vorschlagWiederherstellen>kv:state:rechnungzuordnung"],"offen":[{"ausdruck":"k","datei":"src/lib/verlauf.js","zeile":333}]},
-    "rechnungRepository.zeitraumZuordnen": {"modul":"ln","datei":"src/modules/ln/rechnungRepository.js","zeile":137,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","fuhrpark","kraftstoff","lnb"],"fakten":["kv:state:eventlog","kv:state:notifv2","kv:state:rechnungzuordnung","tabelle:notifications"],"liens":["rechnungRepository.zeitraumZuordnen>kv:state:eventlog","rechnungRepository.zeitraumZuordnen>kv:state:notifv2","rechnungRepository.zeitraumZuordnen>kv:state:rechnungzuordnung","rechnungRepository.zeitraumZuordnen>tabelle:notifications"],"offen":[{"ausdruck":"k","datei":"src/lib/verlauf.js","zeile":333}]},
+    "rechnungRepository.vorschlagWiederherstellen": {"modul":"ln","datei":"src/modules/ln/rechnungRepository.js","zeile":235,"profile":["master","gf","lnb"],"fakten":["kv:state:eventlog","kv:state:rechnungzuordnung"],"liens":["rechnungRepository.vorschlagWiederherstellen>kv:state:eventlog","rechnungRepository.vorschlagWiederherstellen>kv:state:rechnungzuordnung"],"offen":[{"ausdruck":"k","datei":"src/lib/verlauf.js","zeile":333}]},
+    "rechnungRepository.zeitraumZuordnen": {"modul":"ln","datei":"src/modules/ln/rechnungRepository.js","zeile":149,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","fuhrpark","kraftstoff","lnb"],"fakten":["kv:state:eventlog","kv:state:notifv2","kv:state:rechnungzuordnung","tabelle:notifications"],"liens":["rechnungRepository.zeitraumZuordnen>kv:state:eventlog","rechnungRepository.zeitraumZuordnen>kv:state:notifv2","rechnungRepository.zeitraumZuordnen>kv:state:rechnungzuordnung","rechnungRepository.zeitraumZuordnen>tabelle:notifications"],"offen":[{"ausdruck":"k","datei":"src/lib/verlauf.js","zeile":333}]},
     "rueckRepository.abwesenheitAbgleichen": {"modul":"bestaetigung","datei":"src/modules/bestaetigung/repository.js","zeile":691,"profile":["master","gf","einsatzleiter"],"fakten":["kv:state:conf2","kv:state:eventlog","kv:state:notifv2","kv:state:planungsfaelle","tabelle:notifications","tabelle:planungs_faelle"],"liens":["rueckRepository.abwesenheitAbgleichen>kv:state:conf2","rueckRepository.abwesenheitAbgleichen>kv:state:eventlog","rueckRepository.abwesenheitAbgleichen>kv:state:notifv2","rueckRepository.abwesenheitAbgleichen>kv:state:planungsfaelle","rueckRepository.abwesenheitAbgleichen>tabelle:notifications"],"offen":[{"ausdruck":"k","datei":"src/lib/verlauf.js","zeile":333}]},
     "rueckRepository.erfassen": {"modul":"bestaetigung","datei":"src/modules/bestaetigung/repository.js","zeile":487,"profile":["master","gf","einsatzleiter"],"fakten":["kv:state:eventlog","kv:state:warueck"],"liens":["rueckRepository.erfassen>kv:state:eventlog","rueckRepository.erfassen>kv:state:warueck"],"offen":[{"ausdruck":"k","datei":"src/lib/verlauf.js","zeile":333}]},
     "rueckRepository.erinnern": {"modul":"bestaetigung","datei":"src/modules/bestaetigung/repository.js","zeile":546,"profile":["master","gf","einsatzleiter"],"fakten":["kv:state:erinner","kv:state:eventlog"],"liens":["rueckRepository.erinnern>kv:state:erinner","rueckRepository.erinnern>kv:state:eventlog"],"offen":[{"ausdruck":"k","datei":"src/lib/verlauf.js","zeile":333}]},
@@ -8254,553 +8254,1121 @@
    {
     "fait": "kv:?",
     "orte": [
-     "src/legacy/App.jsx:8407",
-     "src/lib/baustelleCascade.js:461",
-     "src/lib/baustelleCascade.js:466",
-     "src/lib/geo.js:13"
+     {
+      "datei": "src/legacy/App.jsx",
+      "zeile": 8407,
+      "einheit": "PlanEdit"
+     },
+     {
+      "datei": "src/lib/baustelleCascade.js",
+      "zeile": 461,
+      "einheit": "lotSchreiben"
+     },
+     {
+      "datei": "src/lib/baustelleCascade.js",
+      "zeile": 466,
+      "einheit": "lotSchreiben"
+     },
+     {
+      "datei": "src/lib/geo.js",
+      "zeile": 13,
+      "einheit": "cacheSchreiben"
+     }
     ]
    },
    {
     "fait": "kv:app:ui",
     "orte": [
-     "src/legacy/App.jsx:1864",
-     "src/legacy/App.jsx:1878"
+     {
+      "datei": "src/legacy/App.jsx",
+      "zeile": 1864,
+      "einheit": "App"
+     },
+     {
+      "datei": "src/legacy/App.jsx",
+      "zeile": 1878,
+      "einheit": "App"
+     }
     ]
    },
    {
     "fait": "kv:backup:admin_reset:latest",
     "orte": [
-     "src/lib/baustelleCascade.js:1828"
+     {
+      "datei": "src/lib/baustelleCascade.js",
+      "zeile": 1828,
+      "einheit": "verwaisteBaustellendatenBereinigen"
+     }
     ]
    },
    {
     "fait": "kv:backup:excel-import:latest",
     "orte": [
-     "src/legacy/App.jsx:2763",
-     "src/legacy/App.jsx:2869"
+     {
+      "datei": "src/legacy/App.jsx",
+      "zeile": 2763,
+      "einheit": "App"
+     },
+     {
+      "datei": "src/legacy/App.jsx",
+      "zeile": 2869,
+      "einheit": "App"
+     }
     ]
    },
    {
     "fait": "kv:chat:konv:*",
     "orte": [
-     "src/lib/baustelleCascade.js:954",
-     "src/lib/baustelleCascade.js:955",
-     "src/modules/chat/repository.js:151"
+     {
+      "datei": "src/lib/baustelleCascade.js",
+      "zeile": 954,
+      "einheit": "baustelleSidecarsLoeschen"
+     },
+     {
+      "datei": "src/lib/baustelleCascade.js",
+      "zeile": 955,
+      "einheit": "baustelleSidecarsLoeschen"
+     },
+     {
+      "datei": "src/modules/chat/repository.js",
+      "zeile": 151,
+      "einheit": "kv.senden"
+     }
     ]
    },
    {
     "fait": "kv:file:*",
     "orte": [
-     "src/legacy/App.jsx:13382",
-     "src/legacy/App.jsx:14394",
-     "src/legacy/App.jsx:14400",
-     "src/legacy/App.jsx:14406",
-     "src/legacy/App.jsx:14417",
-     "src/legacy/App.jsx:14418",
-     "src/legacy/App.jsx:14419",
-     "src/legacy/App.jsx:20463",
-     "src/lib/baustelleCascade.js:1189"
+     {
+      "datei": "src/legacy/App.jsx",
+      "zeile": 13382,
+      "einheit": "LohnView"
+     },
+     {
+      "datei": "src/legacy/App.jsx",
+      "zeile": 14394,
+      "einheit": "SpeicherView"
+     },
+     {
+      "datei": "src/legacy/App.jsx",
+      "zeile": 14400,
+      "einheit": "SpeicherView"
+     },
+     {
+      "datei": "src/legacy/App.jsx",
+      "zeile": 14406,
+      "einheit": "SpeicherView"
+     },
+     {
+      "datei": "src/legacy/App.jsx",
+      "zeile": 14417,
+      "einheit": "SpeicherView"
+     },
+     {
+      "datei": "src/legacy/App.jsx",
+      "zeile": 14418,
+      "einheit": "SpeicherView"
+     },
+     {
+      "datei": "src/legacy/App.jsx",
+      "zeile": 14419,
+      "einheit": "SpeicherView"
+     },
+     {
+      "datei": "src/legacy/App.jsx",
+      "zeile": 20463,
+      "einheit": "MaPlan"
+     },
+     {
+      "datei": "src/lib/baustelleCascade.js",
+      "zeile": 1189,
+      "einheit": "baustelleSidecarsLoeschen"
+     }
     ]
    },
    {
     "fait": "kv:foto:*",
     "orte": [
-     "src/legacy/App.jsx:21027",
-     "src/legacy/App.jsx:21049"
+     {
+      "datei": "src/legacy/App.jsx",
+      "zeile": 21027,
+      "einheit": "MaProfil"
+     },
+     {
+      "datei": "src/legacy/App.jsx",
+      "zeile": 21049,
+      "einheit": "MaProfil"
+     }
     ]
    },
    {
     "fait": "kv:foto:d:*",
     "orte": [
-     "src/legacy/App.jsx:17262",
-     "src/legacy/App.jsx:17270"
+     {
+      "datei": "src/legacy/App.jsx",
+      "zeile": 17262,
+      "einheit": "KontoView"
+     },
+     {
+      "datei": "src/legacy/App.jsx",
+      "zeile": 17270,
+      "einheit": "KontoView"
+     }
     ]
    },
    {
     "fait": "kv:state:abschluss",
     "orte": [
-     "src/legacy/App.jsx:1864",
-     "src/legacy/App.jsx:1878"
+     {
+      "datei": "src/legacy/App.jsx",
+      "zeile": 1864,
+      "einheit": "App"
+     },
+     {
+      "datei": "src/legacy/App.jsx",
+      "zeile": 1878,
+      "einheit": "App"
+     }
     ]
    },
    {
     "fait": "kv:state:antraege",
     "orte": [
-     "src/legacy/App.jsx:1864",
-     "src/legacy/App.jsx:1878"
+     {
+      "datei": "src/legacy/App.jsx",
+      "zeile": 1864,
+      "einheit": "App"
+     },
+     {
+      "datei": "src/legacy/App.jsx",
+      "zeile": 1878,
+      "einheit": "App"
+     }
     ]
    },
    {
     "fait": "kv:state:anwesen",
     "orte": [
-     "src/legacy/App.jsx:1864",
-     "src/legacy/App.jsx:1878",
-     "src/legacy/App.jsx:2132"
+     {
+      "datei": "src/legacy/App.jsx",
+      "zeile": 1864,
+      "einheit": "App"
+     },
+     {
+      "datei": "src/legacy/App.jsx",
+      "zeile": 1878,
+      "einheit": "App"
+     },
+     {
+      "datei": "src/legacy/App.jsx",
+      "zeile": 2132,
+      "einheit": "App"
+     }
     ]
    },
    {
     "fait": "kv:state:baustelle_delete_audit",
     "orte": [
-     "src/lib/baustelleCascade.js:1532"
+     {
+      "datei": "src/lib/baustelleCascade.js",
+      "zeile": 1532,
+      "einheit": "baustelleSidecarsLoeschen"
+     }
     ]
    },
    {
     "fait": "kv:state:brett",
     "orte": [
-     "src/legacy/App.jsx:2950"
+     {
+      "datei": "src/legacy/App.jsx",
+      "zeile": 2950,
+      "einheit": "App"
+     }
     ]
    },
    {
     "fait": "kv:state:brettack",
     "orte": [
-     "src/legacy/App.jsx:2950"
+     {
+      "datei": "src/legacy/App.jsx",
+      "zeile": 2950,
+      "einheit": "App"
+     }
     ]
    },
    {
     "fait": "kv:state:conf",
     "orte": [
-     "src/legacy/App.jsx:1135",
-     "src/legacy/App.jsx:1864",
-     "src/legacy/App.jsx:1878"
+     {
+      "datei": "src/legacy/App.jsx",
+      "zeile": 1135,
+      "einheit": "App"
+     },
+     {
+      "datei": "src/legacy/App.jsx",
+      "zeile": 1864,
+      "einheit": "App"
+     },
+     {
+      "datei": "src/legacy/App.jsx",
+      "zeile": 1878,
+      "einheit": "App"
+     }
     ]
    },
    {
     "fait": "kv:state:conf2",
     "orte": [
-     "src/legacy/App.jsx:1137"
+     {
+      "datei": "src/legacy/App.jsx",
+      "zeile": 1137,
+      "einheit": "App"
+     }
     ]
    },
    {
     "fait": "kv:state:dispomsgs",
     "orte": [
-     "src/legacy/App.jsx:1864",
-     "src/legacy/App.jsx:1878"
+     {
+      "datei": "src/legacy/App.jsx",
+      "zeile": 1864,
+      "einheit": "App"
+     },
+     {
+      "datei": "src/legacy/App.jsx",
+      "zeile": 1878,
+      "einheit": "App"
+     }
     ]
    },
    {
     "fait": "kv:state:dispoprofiles",
     "orte": [
-     "src/legacy/App.jsx:1864",
-     "src/legacy/App.jsx:1878"
+     {
+      "datei": "src/legacy/App.jsx",
+      "zeile": 1864,
+      "einheit": "App"
+     },
+     {
+      "datei": "src/legacy/App.jsx",
+      "zeile": 1878,
+      "einheit": "App"
+     }
     ]
    },
    {
     "fait": "kv:state:durchfuehrung",
     "orte": [
-     "src/legacy/App.jsx:1138",
-     "src/legacy/App.jsx:9233"
+     {
+      "datei": "src/legacy/App.jsx",
+      "zeile": 1138,
+      "einheit": "App"
+     },
+     {
+      "datei": "src/legacy/App.jsx",
+      "zeile": 9233,
+      "einheit": "PlanEdit"
+     }
     ]
    },
    {
     "fait": "kv:state:eventlog",
     "orte": [
-     "src/lib/verlauf.js:342"
+     {
+      "datei": "src/lib/verlauf.js",
+      "zeile": 342,
+      "einheit": "logEreignis"
+     }
     ]
    },
    {
     "fait": "kv:state:fahrgemeinschaften",
     "orte": [
-     "src/modules/fahrgemeinschaft/repository.js:929"
+     {
+      "datei": "src/modules/fahrgemeinschaft/repository.js",
+      "zeile": 929,
+      "einheit": "_fahrgemeinschaften.fahrerWechseln"
+     }
     ]
    },
    {
     "fait": "kv:state:fileindex",
     "orte": [
-     "src/lib/baustelleCascade.js:448"
+     {
+      "datei": "src/lib/baustelleCascade.js",
+      "zeile": 448,
+      "einheit": "fileindexZeilenEntfernen"
+     }
     ]
    },
    {
     "fait": "kv:state:finanzen",
     "orte": [
-     "src/legacy/App.jsx:1864",
-     "src/legacy/App.jsx:1878"
+     {
+      "datei": "src/legacy/App.jsx",
+      "zeile": 1864,
+      "einheit": "App"
+     },
+     {
+      "datei": "src/legacy/App.jsx",
+      "zeile": 1878,
+      "einheit": "App"
+     }
     ]
    },
    {
     "fait": "kv:state:fuelwk",
     "orte": [
-     "src/legacy/App.jsx:1864",
-     "src/legacy/App.jsx:1878"
+     {
+      "datei": "src/legacy/App.jsx",
+      "zeile": 1864,
+      "einheit": "App"
+     },
+     {
+      "datei": "src/legacy/App.jsx",
+      "zeile": 1878,
+      "einheit": "App"
+     }
     ]
    },
    {
     "fait": "kv:state:hinweise",
     "orte": [
-     "src/legacy/App.jsx:1474",
-     "src/legacy/App.jsx:1864",
-     "src/legacy/App.jsx:1878"
+     {
+      "datei": "src/legacy/App.jsx",
+      "zeile": 1474,
+      "einheit": "App"
+     },
+     {
+      "datei": "src/legacy/App.jsx",
+      "zeile": 1864,
+      "einheit": "App"
+     },
+     {
+      "datei": "src/legacy/App.jsx",
+      "zeile": 1878,
+      "einheit": "App"
+     }
     ]
    },
    {
     "fait": "kv:state:ist",
     "orte": [
-     "src/legacy/App.jsx:1864",
-     "src/legacy/App.jsx:1878"
+     {
+      "datei": "src/legacy/App.jsx",
+      "zeile": 1864,
+      "einheit": "App"
+     },
+     {
+      "datei": "src/legacy/App.jsx",
+      "zeile": 1878,
+      "einheit": "App"
+     }
     ]
    },
    {
     "fait": "kv:state:kaskade_journal",
     "orte": [
-     "src/lib/kaskade-journal.js:150"
+     {
+      "datei": "src/lib/kaskade-journal.js",
+      "zeile": 150,
+      "einheit": "journalSchreiben"
+     }
     ]
    },
    {
     "fait": "kv:state:ln",
     "orte": [
-     "src/legacy/App.jsx:1864",
-     "src/legacy/App.jsx:1878"
+     {
+      "datei": "src/legacy/App.jsx",
+      "zeile": 1864,
+      "einheit": "App"
+     },
+     {
+      "datei": "src/legacy/App.jsx",
+      "zeile": 1878,
+      "einheit": "App"
+     }
     ]
    },
    {
     "fait": "kv:state:lohn",
     "orte": [
-     "src/legacy/App.jsx:1864",
-     "src/legacy/App.jsx:1878"
+     {
+      "datei": "src/legacy/App.jsx",
+      "zeile": 1864,
+      "einheit": "App"
+     },
+     {
+      "datei": "src/legacy/App.jsx",
+      "zeile": 1878,
+      "einheit": "App"
+     }
     ]
    },
    {
     "fait": "kv:state:lohnabschluss",
     "orte": [
-     "src/legacy/App.jsx:1864",
-     "src/legacy/App.jsx:1878"
+     {
+      "datei": "src/legacy/App.jsx",
+      "zeile": 1864,
+      "einheit": "App"
+     },
+     {
+      "datei": "src/legacy/App.jsx",
+      "zeile": 1878,
+      "einheit": "App"
+     }
     ]
    },
    {
     "fait": "kv:state:material",
     "orte": [
-     "src/modules/material/repository.js:1895"
+     {
+      "datei": "src/modules/material/repository.js",
+      "zeile": 1895,
+      "einheit": "kv.annahmeKorrigieren"
+     }
     ]
    },
    {
     "fait": "kv:state:msgs",
     "orte": [
-     "src/legacy/App.jsx:1864",
-     "src/legacy/App.jsx:1878"
+     {
+      "datei": "src/legacy/App.jsx",
+      "zeile": 1864,
+      "einheit": "App"
+     },
+     {
+      "datei": "src/legacy/App.jsx",
+      "zeile": 1878,
+      "einheit": "App"
+     }
     ]
    },
    {
     "fait": "kv:state:nachweis",
     "orte": [
-     "src/modules/lohn/components/NachweisTab.jsx:169"
+     {
+      "datei": "src/modules/lohn/components/NachweisTab.jsx",
+      "zeile": 169,
+      "einheit": "NachweisTab"
+     }
     ]
    },
    {
     "fait": "kv:state:notifstatus",
     "orte": [
-     "src/modules/notifications/repository.js:438",
-     "src/modules/notifications/repository.js:620"
+     {
+      "datei": "src/modules/notifications/repository.js",
+      "zeile": 438,
+      "einheit": "kv._setStatus"
+     },
+     {
+      "datei": "src/modules/notifications/repository.js",
+      "zeile": 620,
+      "einheit": "kv._setStatusErstmals"
+     }
     ]
    },
    {
     "fait": "kv:state:psaq",
     "orte": [
-     "src/legacy/App.jsx:1864",
-     "src/legacy/App.jsx:1878"
+     {
+      "datei": "src/legacy/App.jsx",
+      "zeile": 1864,
+      "einheit": "App"
+     },
+     {
+      "datei": "src/legacy/App.jsx",
+      "zeile": 1878,
+      "einheit": "App"
+     }
     ]
    },
    {
     "fait": "kv:state:qualis",
     "orte": [
-     "src/legacy/App.jsx:1864",
-     "src/legacy/App.jsx:1878"
+     {
+      "datei": "src/legacy/App.jsx",
+      "zeile": 1864,
+      "einheit": "App"
+     },
+     {
+      "datei": "src/legacy/App.jsx",
+      "zeile": 1878,
+      "einheit": "App"
+     }
     ]
    },
    {
     "fait": "kv:state:rechnreg",
     "orte": [
-     "src/legacy/App.jsx:1864",
-     "src/legacy/App.jsx:1878"
+     {
+      "datei": "src/legacy/App.jsx",
+      "zeile": 1864,
+      "einheit": "App"
+     },
+     {
+      "datei": "src/legacy/App.jsx",
+      "zeile": 1878,
+      "einheit": "App"
+     }
     ]
    },
    {
     "fait": "kv:state:sentinelle",
     "orte": [
-     "src/lib/sentinelle.js:59"
+     {
+      "datei": "src/lib/sentinelle.js",
+      "zeile": 59,
+      "einheit": "konstatiere"
+     }
     ]
    },
    {
     "fait": "kv:state:showroom",
     "orte": [
-     "src/legacy/App.jsx:1864",
-     "src/legacy/App.jsx:1878"
+     {
+      "datei": "src/legacy/App.jsx",
+      "zeile": 1864,
+      "einheit": "App"
+     },
+     {
+      "datei": "src/legacy/App.jsx",
+      "zeile": 1878,
+      "einheit": "App"
+     }
     ]
    },
    {
     "fait": "kv:state:verf",
     "orte": [
-     "src/legacy/App.jsx:1864",
-     "src/legacy/App.jsx:1878"
+     {
+      "datei": "src/legacy/App.jsx",
+      "zeile": 1864,
+      "einheit": "App"
+     },
+     {
+      "datei": "src/legacy/App.jsx",
+      "zeile": 1878,
+      "einheit": "App"
+     }
     ]
    },
    {
     "fait": "kv:state:verwaltung",
     "orte": [
-     "src/modules/verwaltung/repository.js:108"
+     {
+      "datei": "src/modules/verwaltung/repository.js",
+      "zeile": 108,
+      "einheit": "freigabenEntfallen"
+     }
     ]
    },
    {
     "fait": "kv:state:wa",
     "orte": [
-     "src/legacy/App.jsx:1136",
-     "src/legacy/App.jsx:1864",
-     "src/legacy/App.jsx:1878"
+     {
+      "datei": "src/legacy/App.jsx",
+      "zeile": 1136,
+      "einheit": "App"
+     },
+     {
+      "datei": "src/legacy/App.jsx",
+      "zeile": 1864,
+      "einheit": "App"
+     },
+     {
+      "datei": "src/legacy/App.jsx",
+      "zeile": 1878,
+      "einheit": "App"
+     }
     ]
    },
    {
     "fait": "lokal:?",
     "orte": [
-     "src/AuthGate.jsx:686",
-     "src/legacy/App.jsx:14431"
+     {
+      "datei": "src/AuthGate.jsx",
+      "zeile": 686,
+      "einheit": "AuthGate"
+     },
+     {
+      "datei": "src/legacy/App.jsx",
+      "zeile": 14431,
+      "einheit": "SpeicherView"
+     }
     ]
    },
    {
     "fait": "lokal:app:aufgabenfilter",
     "orte": [
-     "src/modules/todo/aufgabe.js:440"
+     {
+      "datei": "src/modules/todo/aufgabe.js",
+      "zeile": 440,
+      "einheit": "filterSchreiben"
+     }
     ]
    },
    {
     "fait": "lokal:app:berichtleser",
     "orte": [
-     "src/modules/koordination/logic.js:1234"
+     {
+      "datei": "src/modules/koordination/logic.js",
+      "zeile": 1234,
+      "einheit": "leserBreiteSchreiben"
+     }
     ]
    },
    {
     "fait": "lokal:diag:neuladen",
     "orte": [
-     "src/components/FaulerBildschirm.jsx:34"
+     {
+      "datei": "src/components/FaulerBildschirm.jsx",
+      "zeile": 34,
+      "einheit": "merkeNeuladen"
+     }
     ]
    },
    {
     "fait": "lokal:diag:neuladen-nachgeholt",
     "orte": [
-     "src/components/FaulerBildschirm.jsx:83"
+     {
+      "datei": "src/components/FaulerBildschirm.jsx",
+      "zeile": 83,
+      "einheit": "planeNachholen"
+     }
     ]
    },
    {
     "fait": "lokal:josan:anzeige",
     "orte": [
-     "src/lib/ui-schrift.js:244",
-     "src/lib/ui-schrift.js:290",
-     "src/lib/ui-schrift.js:346",
-     "src/modules/schale/gruppen.js:82"
+     {
+      "datei": "src/lib/ui-schrift.js",
+      "zeile": 244,
+      "einheit": "lokaleAnzeigeSchreiben"
+     },
+     {
+      "datei": "src/lib/ui-schrift.js",
+      "zeile": 290,
+      "einheit": "lokalesMenueSchreiben"
+     },
+     {
+      "datei": "src/lib/ui-schrift.js",
+      "zeile": 346,
+      "einheit": "lokaleAnzeigeLoeschen"
+     },
+     {
+      "datei": "src/modules/schale/gruppen.js",
+      "zeile": 82,
+      "einheit": "gruppenSchreiben"
+     }
     ]
    },
    {
     "fait": "lokal:josan:kundenmodus",
     "orte": [
-     "src/lib/kundenmodus-sperre.js:32",
-     "src/lib/kundenmodus-sperre.js:51"
+     {
+      "datei": "src/lib/kundenmodus-sperre.js",
+      "zeile": 32,
+      "einheit": "kundenModusMerken"
+     },
+     {
+      "datei": "src/lib/kundenmodus-sperre.js",
+      "zeile": 51,
+      "einheit": "kundenModusVergessen"
+     }
     ]
    },
    {
     "fait": "lokal:josan:push:inhaber",
     "orte": [
-     "src/modules/notifications/push.js:128",
-     "src/modules/notifications/push.js:129"
+     {
+      "datei": "src/modules/notifications/push.js",
+      "zeile": 128,
+      "einheit": "inhaberSetzen"
+     },
+     {
+      "datei": "src/modules/notifications/push.js",
+      "zeile": 129,
+      "einheit": "inhaberVergessen"
+     }
     ]
    },
    {
     "fait": "lokal:josan:wochenplan:dichte",
     "orte": [
-     "src/legacy/App.jsx:6415"
+     {
+      "datei": "src/legacy/App.jsx",
+      "zeile": 6415,
+      "einheit": "WochenboardGrid"
+     }
     ]
    },
    {
     "fait": "lokal:josan_demo",
     "orte": [
-     "src/legacy/App.jsx:1068",
-     "src/legacy/App.jsx:1068"
+     {
+      "datei": "src/legacy/App.jsx",
+      "zeile": 1068,
+      "einheit": "App"
+     },
+     {
+      "datei": "src/legacy/App.jsx",
+      "zeile": 1068,
+      "einheit": "App"
+     }
     ]
    },
    {
     "fait": "lokal:josan_drole",
     "orte": [
-     "src/legacy/App.jsx:1215",
-     "src/legacy/App.jsx:1218",
-     "src/legacy/App.jsx:1299"
+     {
+      "datei": "src/legacy/App.jsx",
+      "zeile": 1215,
+      "einheit": "App"
+     },
+     {
+      "datei": "src/legacy/App.jsx",
+      "zeile": 1218,
+      "einheit": "App"
+     },
+     {
+      "datei": "src/legacy/App.jsx",
+      "zeile": 1299,
+      "einheit": "App"
+     }
     ]
    },
    {
     "fait": "lokal:josan_drole:*",
     "orte": [
-     "src/legacy/App.jsx:1215",
-     "src/legacy/App.jsx:1218",
-     "src/legacy/App.jsx:1299"
+     {
+      "datei": "src/legacy/App.jsx",
+      "zeile": 1215,
+      "einheit": "App"
+     },
+     {
+      "datei": "src/legacy/App.jsx",
+      "zeile": 1218,
+      "einheit": "App"
+     },
+     {
+      "datei": "src/legacy/App.jsx",
+      "zeile": 1299,
+      "einheit": "App"
+     }
     ]
    },
    {
     "fait": "lokal:josan_login_lang",
     "orte": [
-     "src/AuthGate.jsx:894"
+     {
+      "datei": "src/AuthGate.jsx",
+      "zeile": 894,
+      "einheit": "AuthGate"
+     }
     ]
    },
    {
     "fait": "lokal:josan_profil_offline",
     "orte": [
-     "src/AuthGate.jsx:105",
-     "src/AuthGate.jsx:97"
+     {
+      "datei": "src/AuthGate.jsx",
+      "zeile": 97,
+      "einheit": "profilMerken"
+     },
+     {
+      "datei": "src/AuthGate.jsx",
+      "zeile": 105,
+      "einheit": "profilVergessen"
+     }
     ]
    },
    {
     "fait": "lokal:statistik:defizit:baustelle",
     "orte": [
-     "src/modules/statistik/components/StatistikBereich.jsx:1073"
+     {
+      "datei": "src/modules/statistik/components/StatistikBereich.jsx",
+      "zeile": 1073,
+      "einheit": "RentabilitaetTab"
+     }
     ]
    },
    {
     "fait": "lokal:unterwegs:gesten",
     "orte": [
-     "src/lib/unterwegs-mappe.js:151"
+     {
+      "datei": "src/lib/unterwegs-mappe.js",
+      "zeile": 151,
+      "einheit": "platteSchreiben"
+     }
     ]
    },
    {
     "fait": "lokal:unterwegs:mappe",
     "orte": [
-     "src/lib/unterwegs-mappe.js:151",
-     "src/lib/unterwegs-mappe.js:154"
+     {
+      "datei": "src/lib/unterwegs-mappe.js",
+      "zeile": 151,
+      "einheit": "platteSchreiben"
+     },
+     {
+      "datei": "src/lib/unterwegs-mappe.js",
+      "zeile": 154,
+      "einheit": "platteLoeschen"
+     }
     ]
    },
    {
     "fait": "lokal:unterwegs:papierkorb",
     "orte": [
-     "src/lib/unterwegs-mappe.js:151"
+     {
+      "datei": "src/lib/unterwegs-mappe.js",
+      "zeile": 151,
+      "einheit": "platteSchreiben"
+     }
     ]
    },
    {
     "fait": "lokal:v2:kraftstoff:entwurf:?",
     "orte": [
-     "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:152",
-     "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:405"
+     {
+      "datei": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx",
+      "zeile": 152,
+      "einheit": "KraftstoffAnfrage"
+     },
+     {
+      "datei": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx",
+      "zeile": 405,
+      "einheit": "KraftstoffAnfrage"
+     }
     ]
    },
    {
     "fait": "lokal:v2:read_from",
     "orte": [
-     "src/data/backendFlag.js:89"
+     {
+      "datei": "src/data/backendFlag.js",
+      "zeile": 89,
+      "einheit": "purgeRezeptFlag"
+     }
     ]
    },
    {
     "fait": "rpc:app_speicher_statistik",
     "orte": [
-     "src/modules/diagnose/components/DiagnoseView.jsx:346"
+     {
+      "datei": "src/modules/diagnose/components/DiagnoseView.jsx",
+      "zeile": 346,
+      "einheit": "DiagnoseView"
+     }
     ]
    },
    {
     "fait": "rpc:baustelle_tabellen_loeschen",
     "orte": [
-     "src/lib/baustelleCascade.js:1364"
+     {
+      "datei": "src/lib/baustelleCascade.js",
+      "zeile": 1364,
+      "einheit": "baustelleSidecarsLoeschen"
+     }
     ]
    },
    {
     "fait": "rpc:baustellen_loeschlauf_oeffnen",
     "orte": [
-     "src/lib/baustelleCascade.js:1358"
+     {
+      "datei": "src/lib/baustelleCascade.js",
+      "zeile": 1358,
+      "einheit": "baustelleSidecarsLoeschen"
+     }
     ]
    },
    {
     "fait": "rpc:baustellen_loeschlauf_schliessen",
     "orte": [
-     "src/lib/baustelleCascade.js:1391"
+     {
+      "datei": "src/lib/baustelleCascade.js",
+      "zeile": 1391,
+      "einheit": "baustelleSidecarsLoeschen"
+     }
     ]
    },
    {
     "fait": "rpc:direkt_konversation_oeffnen",
     "orte": [
-     "src/modules/chat/repository.js:501"
+     {
+      "datei": "src/modules/chat/repository.js",
+      "zeile": 501,
+      "einheit": "tables.direktOeffnen"
+     }
     ]
    },
    {
     "fait": "rpc:divergenz_setzen",
     "orte": [
-     "src/lib/baustelleCascade.js:1406"
+     {
+      "datei": "src/lib/baustelleCascade.js",
+      "zeile": 1406,
+      "einheit": "baustelleSidecarsLoeschen"
+     }
     ]
    },
    {
     "fait": "rpc:lohnsatz_schreiben",
     "orte": [
-     "src/data/repositories/stammdatenTabellen.js:760"
+     {
+      "datei": "src/data/repositories/stammdatenTabellen.js",
+      "zeile": 760,
+      "einheit": "lohnSchreiben"
+     }
     ]
    },
    {
     "fait": "rpc:meine_lohnabrechnungen",
     "orte": [
-     "src/modules/lohn/meineAbrechnungen.js:50"
+     {
+      "datei": "src/modules/lohn/meineAbrechnungen.js",
+      "zeile": 50,
+      "einheit": "meineLohnabrechnungen"
+     }
     ]
    },
    {
     "fait": "rpc:push_geraet_austragen",
     "orte": [
-     "src/modules/notifications/repository.js:1291"
+     {
+      "datei": "src/modules/notifications/repository.js",
+      "zeile": 1291,
+      "einheit": "tables.deletePushSubscription"
+     }
     ]
    },
    {
     "fait": "rpc:push_geraet_eintragen",
     "orte": [
-     "src/modules/notifications/repository.js:1274"
+     {
+      "datei": "src/modules/notifications/repository.js",
+      "zeile": 1274,
+      "einheit": "tables.pushGeraetAbgleichen"
+     }
     ]
    },
    {
     "fait": "rpc:push_kette_bereit",
     "orte": [
-     "src/modules/notifications/repository.js:1310"
+     {
+      "datei": "src/modules/notifications/repository.js",
+      "zeile": 1310,
+      "einheit": "tables.istPushKetteBereit"
+     }
     ]
    },
    {
     "fait": "rpc:push_probe_anfordern",
     "orte": [
-     "src/modules/notifications/repository.js:1319"
+     {
+      "datei": "src/modules/notifications/repository.js",
+      "zeile": 1319,
+      "einheit": "tables.pushProbeAnfordern"
+     }
     ]
    },
    {
     "fait": "rpc:stammdaten_fiche_schreiben",
     "orte": [
-     "src/data/repositories/stammdatenTabellen.js:719"
+     {
+      "datei": "src/data/repositories/stammdatenTabellen.js",
+      "zeile": 719,
+      "einheit": "fichenSchreiben"
+     }
     ]
    },
    {
     "fait": "rpc:stammdaten_fichen_lesen",
     "orte": [
-     "src/data/repositories/stammdatenTabellen.js:703"
+     {
+      "datei": "src/data/repositories/stammdatenTabellen.js",
+      "zeile": 703,
+      "einheit": "fichenZeilenLesen"
+     }
     ]
    },
    {
     "fait": "tabelle:ansprechpartner",
     "orte": [
-     "src/data/repositories/stammdatenTabellen.js:574",
-     "src/data/repositories/stammdatenTabellen.js:578"
+     {
+      "datei": "src/data/repositories/stammdatenTabellen.js",
+      "zeile": 574,
+      "einheit": "ansprechpartnerZeileSchreiben"
+     },
+     {
+      "datei": "src/data/repositories/stammdatenTabellen.js",
+      "zeile": 578,
+      "einheit": "ansprechpartnerZeileSchreiben"
+     }
     ]
    },
    {
     "fait": "tabelle:app_state",
     "orte": [
-     "src/supabase.js:300",
-     "src/supabase.js:313",
-     "src/supabase.js:323"
+     {
+      "datei": "src/supabase.js",
+      "zeile": 300,
+      "einheit": "<module>"
+     },
+     {
+      "datei": "src/supabase.js",
+      "zeile": 313,
+      "einheit": "<module>"
+     },
+     {
+      "datei": "src/supabase.js",
+      "zeile": 323,
+      "einheit": "<module>"
+     }
     ]
    },
    {
     "fait": "tabelle:konversation_teilnehmer",
     "orte": [
-     "src/modules/chat/repository.js:462"
+     {
+      "datei": "src/modules/chat/repository.js",
+      "zeile": 462,
+      "einheit": "tables.alsGelesen"
+     }
     ]
    },
    {
     "fait": "tabelle:ma_funktionen",
     "orte": [
-     "src/data/repositories/stammdatenTabellen.js:514"
+     {
+      "datei": "src/data/repositories/stammdatenTabellen.js",
+      "zeile": 514,
+      "einheit": "maFunktionenSchreiben"
+     }
     ]
    },
    {
     "fait": "tabelle:nachrichten",
     "orte": [
-     "src/modules/chat/repository.js:442"
+     {
+      "datei": "src/modules/chat/repository.js",
+      "zeile": 442,
+      "einheit": "tables.senden"
+     }
     ]
    },
    {
     "fait": "tabelle:notifications",
     "orte": [
-     "src/modules/notifications/repository.js:1131"
+     {
+      "datei": "src/modules/notifications/repository.js",
+      "zeile": 1131,
+      "einheit": "tables.markAlleGelesen"
+     }
     ]
    }
   ],

@@ -5918,13 +5918,15 @@ export async function liensBerechnen(racine = RACINE) {
     const e = karte.einheitAn(s.datei, s.zeile);
     const name = e ? (e.objekt && e.methode ? e.objekt + "." + e.methode : e.name) : "";
     if (SYSTEM_EINHEIT.test(name) || /\bsaat\.js$/.test(s.datei)) continue;
+    const einheit = name || "<module>";
     for (const w of s.werte.length ? s.werte : ["?"]) {
       const k = s.art + ":" + w;
       if (!hors.has(k)) hors.set(k, []);
-      hors.get(k).push(s.datei + ":" + s.zeile);
+      hors.get(k).push({ datei: s.datei, zeile: s.zeile, einheit });
     }
   }
-  const ecrituresHorsPortes = [...hors.entries()].sort((a, b) => cmp(a[0], b[0])).map(([fait, orte]) => ({ fait, orte: orte.sort() }));
+  const ecrituresHorsPortes = [...hors.entries()].sort((a, b) => cmp(a[0], b[0]))
+    .map(([fait, orte]) => ({ fait, orte: orte.sort((x, y) => cmp(x.datei, y.datei) || x.zeile - y.zeile) }));
 
   const matrice = matriceVon(erg.liens);
   const matriceMetier = matriceVon(erg.liens.filter((l) => l.art === "metier"));
@@ -6220,6 +6222,48 @@ export function drehbuchLesen(racine = RACINE) {
   return raus;
 }
 
+/** Les clefs qu'une plage de code NOMME, en clair ou par une constante connue. */
+export function genannteSchluessel(racine, bereiche) {
+  if (!bereiche.length) return [];
+  const q = quelleLesen(racine);
+  const sch = new Schluessel(q);
+  const raus = new Set();
+  for (const b of bereiche) {
+    const d = q.get(b.datei);
+    if (!d) continue;
+    for (let z = b.von - 1; z < b.bis && z < d.zeilen.length; z++) {
+      for (const m of String(d.zeilen[z]).matchAll(/["`]((?:state|app|plan|file|foto|demo|backup|chat|v2):[^"`]*)["`]/g)) raus.add(m[1]);
+      for (const m of String(d.nz[z] || "").matchAll(/\b([A-Z][A-Z0-9_]*_KEY)\b/g)) for (const w of sch.werte(b.datei, m[1], z + 1)) raus.add(w);
+    }
+  }
+  return [...raus].sort();
+}
+
+/** La plage d'une fonction interne portant ce nom (`const mutiereAnwesen =
+ *  useCallback((…) => { … })`, `function setAntraege(…)`), dans tout src/.
+ *  Trois définitions au plus : au delà, le nom ne désigne plus rien de précis. */
+export function setzerBereich(racine, name) {
+  const q = quelleLesen(racine);
+  const n = name.replace(/\$/g, "\\$");
+  const re = new RegExp("(?:const|let|var|function)\\s+" + n + "\\s*[=(]");
+  const raus = [];
+  for (const [rel, d] of q) for (let i = 0; i < d.nz.length; i++) {
+    if (!re.test(d.nz[i] || "")) continue;
+    let tiefe = 0, begonnen = false, bis = i;
+    for (let j = i; j < Math.min(d.nz.length, i + 200); j++) {
+      const auf = (d.nz[j].match(/\{/g) || []).length, zu = (d.nz[j].match(/\}/g) || []).length;
+      tiefe += auf - zu;
+      if (auf) begonnen = true;
+      bis = j;
+      if (begonnen && tiefe <= 0) break;
+      if (!begonnen && /;\s*$/.test(d.nz[j]) && j > i) break;
+    }
+    raus.push({ datei: rel, von: i + 1, bis: bis + 1 });
+    if (raus.length > 3) return [];
+  }
+  return raus;
+}
+
 /** Les ancres que le code porte aujourd'hui : Set des valeurs de `data-anker`. */
 export function ankerImCode(racine = RACINE) {
   const raus = new Set();
@@ -6330,6 +6374,7 @@ export function planBerechnen(racine = RACINE, registre = null, anker = null) {
         "la table ne nomme que des liens du registre et des gestes qui existent dans les fichiers de jour lus : rien n'y est inventé",
         "la fermeture par l'ANCRE d'une lecture a été mesurée puis écartée : l'ancre tombe le plus souvent dans une grande unité d'écran qui relit beaucoup, et rattachait 137 liens par lecture en moyenne (196 504 rattachements pour 1 435 lectures), ce qui ne prouve rien d'un lien en particulier ; la preuve d'aval se mesure en jouant, par la valeur que l'écran affiche",
         "les ancres qu'un geste relit et que le code d'aujourd'hui ne porte plus sont nommées dans ancresIntrouvables, avec les gestes qui les citent : une recette d'écran ne les trouvera pas (clause 546)",
+        "un nom de porte cité par un geste qui n'est ni une porte d'écriture ni une porte de lecture est rendu dans portesCiteesInconnues, avec ce qu'il écrit hors de toute porte quand c'est un setter de l'écran legacy",
       ],
     },
     summe: {
@@ -6346,7 +6391,35 @@ export function planBerechnen(racine = RACINE, registre = null, anker = null) {
     parJour: Object.fromEntries(jours.map((k) => [k, parJour[k]])),
     parChaine: Object.fromEntries(Object.keys(parChaine).sort().map((k) => [k, parChaine[k]])),
     sansGeste,
-    portesCiteesInconnues: Object.fromEntries([...unbekanntePorten].sort((a, b) => cmp(a[0], b[0])).map(([k, v]) => [k, v.sort()])),
+    portesCiteesInconnues: Object.fromEntries([...unbekanntePorten].sort((a, b) => cmp(a[0], b[0])).map(([k, v]) => {
+      // le nom cité est souvent un setter de l'écran legacy (`App.mutiereAnwesen`), qui
+      // n'est pas une porte : on dit alors ce qu'il écrit HORS de toute porte, et si un
+      // lien existe quand même sur ce fait, écrit ailleurs par une vraie porte
+      const name = String(k).split(".").pop();
+      // le setter d'un écran legacy est une fonction INTERNE au composant : l'unité relevée
+      // est le composant (`App`), pas le setter. On borne donc sa définition et on prend
+      // les écritures qui tombent dedans.
+      const innen = setzerBereich(racine, name);
+      const passt = (o) => o.einheit === name || o.einheit === k
+        || innen.some((b) => b.datei === o.datei && o.zeile >= b.von && o.zeile <= b.bis);
+      const horsPorte = (r.ecrituresHorsPortes || []).filter((e) => e.orte.some(passt));
+      // …et les clefs que le setter NOMME, l'écriture vivant souvent un étage plus bas
+      // (`setAntraege` appelle `spiegelSchreiben("state:antraege", v)`)
+      const genannt = genannteSchluessel(racine, innen).map((x) => "kv:" + x)
+        .filter((f) => (r.ecrituresHorsPortes || []).some((e) => e.fait === f) || parFait.has(f));
+      const fakten = [...new Set([...horsPorte.map((e) => e.fait), ...genannt])].sort(cmp);
+      const liens = [...new Set(fakten.flatMap((f) => parFait.get(f) || []))].sort(cmp);
+      return [k, {
+        gestes: v.sort().slice(0, 8), gestesCompte: v.length,
+        ...(fakten.length ? { ecritHorsPorte: fakten, orte: [...new Set([...horsPorte.flatMap((e) => e.orte.filter(passt).map((o) => o.datei + ":" + o.zeile)), ...innen.map((b) => b.datei + ":" + b.von)])].sort().slice(0, 4) } : {}),
+        ...(liens.length ? { liensDuMemeFait: liens } : {}),
+        motif: fakten.length
+          ? (liens.length
+            ? "le nom cité n'est pas une porte du Gate Sweep : il écrit hors de toute porte, mais une vraie porte écrit le même fait ailleurs, d'où les liens nommés"
+            : "le nom cité n'est pas une porte du Gate Sweep : il écrit hors de toute porte, et aucune porte n'écrit ce fait, donc aucun lien n'existe et aucun des onze contrôles ne couvre ce geste")
+          : "le nom cité n'existe ni comme porte d'écriture ni comme porte de lecture, et aucune écriture hors porte ne porte ce nom : à reprendre par le lot qui a converti ce geste",
+      }];
+    })),
     ancresIntrouvables: Object.fromEntries([...unbekannteAnker].sort((a, b) => cmp(a[0], b[0])).map(([k, v]) => [k, v.sort()])),
   };
 }
