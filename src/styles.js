@@ -16766,7 +16766,13 @@ textarea.mam-inp{min-height:calc(var(--tap) * 2);resize:vertical}
 /* L onglet Tutorial, en haut du menu du bureau et dans la tete du Mitarbeiter. */
 .tut-tor{display:flex;align-items:center;justify-content:center;gap:var(--sp-2);min-height:var(--tap);padding:0 var(--sp-3);border:1px solid var(--akzent);border-radius:var(--r-s);background:var(--akzent-weich);color:var(--tinte);font:inherit;font-size:var(--fs-lg);font-weight:800;cursor:pointer}
 .mahead-r>.tut-tor{padding:0 var(--sp-2);font-size:var(--fs-md)}
-@media print{.tut-schleier,.tut-halo,.tut-finger,.tut-karte,.tut-blatt,.tut-leiste,.tut-tor,.tut-vitre{display:none}}
+/* 12.10.2026 · K16, phase 1 : l amorce du tutoriel integre, posee sur l ecran
+   lui-meme. Drapeau ferme, le composant rend null : ces regles ne peignent
+   rien tant que la bascule ne s ouvre pas. */
+.tut-anstoss{display:inline-flex;align-items:center;gap:var(--sp-1);min-height:var(--tap);padding:0 var(--sp-2);border:1px solid var(--akzent);border-radius:var(--r-s);background:var(--akzent-weich);color:var(--tinte);font:inherit;font-size:var(--fs-md);font-weight:800;cursor:pointer}
+.tut-anstoss:focus-visible{outline:none;box-shadow:var(--ring)}
+.tut-anstoss-stand{font-size:var(--fs-sm);font-weight:700;opacity:.85}
+@media print{.tut-schleier,.tut-halo,.tut-finger,.tut-karte,.tut-blatt,.tut-leiste,.tut-tor,.tut-anstoss,.tut-vitre{display:none}}
 /* 02.10.2026 · Wortlaut 360 ; Wortlaut 361 : LA FEUILLE DU TUTORIAL, PREMIUM. Une tete
    bleu nuit au filet d or, comme le menu de la maison ; le nom du profil en
    grand ; une barre d or pour le chemin parcouru ; puis des cartes blanches,
