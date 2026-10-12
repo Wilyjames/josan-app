@@ -2,6 +2,46 @@
 
 Ordre de Wilfrid, 12.10 : « corrige les tous, que rien ne reste ». M6 corrige `styles.js`, M4 `src/modules/**`, K14 `src/legacy/App.jsx`. Je juge, et ce fichier est le thermomètre. La vague la plus récente en haut.
 
+
+## Vague 5 · BUILD FRAIS de `227736c00` · les 85 muets jugés sur le rendu
+
+**Les 85 muets ne cachaient que 5 défauts.** Mesurés sur un build frais servi en local, styles calculés, deux thèmes, serveur vérifié par une requête réelle avant de mesurer.
+
+| verdict | n | |
+|---|---|---|
+| **NON_REIDENTIFIABLE** | **66** | mon sélecteur est `span` ou `b` : il ne retrouve pas l'élément mesuré au J0. Limite nommée ci-dessous |
+| **CORRIGE_MESURE** | 5 | `josan-knopf-zahl` 3,24 → 8,63 · `datencenter.fiche.oeffnen` et `fp.protokoll-unterschrift` 4,45 → 10,37 · `barem.satz` 2,72 → 5,87 en clair |
+| **TOUJOURS_PRESENT** | 5 | les vrais restants |
+| **ABSENT** | 4 | `span.mono` et `ln-postfach.referenz-waehlen`, sous un repli que le juge n'atteint pas |
+
+### Les 5 qui restent, avec leur fond résolu
+
+| thème | vue | ancre | ratio | couleur sur fond |
+|---|---|---|---|---|
+| sombre | `plan` | `barem.satz` | **2,72** | `rgb(95,101,111)` sur `rgb(27,34,45)` |
+| clair | `lage` | `josan-knopf-zahl` | 3,24 | blanc sur or `rgb(176,137,60)` |
+| clair | `matverfolgung` | `josan-knopf-zahl` | 3,24 | idem |
+| clair | `datencenter` | `datencenter.fiche.oeffnen` | 4,45 | `rgb(143,116,52)` sur blanc |
+| clair | `fzprotokoll` | `fp.protokoll-unterschrift` | 4,45 | idem |
+
+**`barem.satz` est corrigé en clair (5,87) mais pas en sombre (2,72)** : la reprise sombre manque.
+
+### Une limite de mon audit, nommée : 66 sélecteurs ne réidentifient rien
+
+Mon audit mesurait chaque élément en parcourant la page, donc il voyait un `span` **précis**. Mon juge part du sélecteur et prend le premier `span` visible : ce n'est pas le même. Ces 66 groupes ne sont donc **ni corrigés ni fautifs**, ils sont **hors de portée de mon instrument**, et ils ne repartent pas aux écrivains. Pour les juger, il faudrait que mon audit garde un chemin réidentifiant (l'ancre d'un ancêtre plus le rang), ce qu'il ne fait pas encore.
+
+### Trois fautes de mon juge, trouvées et corrigées avant de livrer
+
+1. **Un élément sans texte comptait comme un contraste** : deux « régressions » (`lage`, 3,24 → 1,85) étaient un `span` vide. Un contraste sans texte n'a pas de sens.
+2. **Un élément replié comptait comme absent** : le juge n'ouvrait pas les onglets.
+3. **Un sélecteur générique passait pour un verdict** : la limite ci-dessus.
+
+Sans ces trois corrections, j'annonçais **69 corrigés et 2 régressions**. Le vrai compte est **5 et 5**.
+
+### Le build, et ce qu'il a coûté
+
+Trois essais, trois causes différentes : pas de `.env` dans le worktree, donc `src/supabase.js:55` jette et l'app ne démarre pas ; une fausse piste sur l'origine des sessions (le port change l'origine, mais ce n'était pas la cause) ; puis les guillemets du `.env` passés dans la valeur, d'où `Invalid supabaseUrl`, vu en demandant à la page au lieu de supposer. Les variables passent par l'environnement du processus : aucun fichier écrit dans le dépôt, aucune valeur affichée.
+
 ---
 
 ## Vague 4 · tête `0c2074274` · jugée avec l'outil de M6
