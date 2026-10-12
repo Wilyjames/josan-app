@@ -1062,7 +1062,18 @@ td.r,th.r{white-space:nowrap}
 @media(max-width:980px){.ed-line2{padding-left:0;flex-wrap:wrap}.lohn-form{grid-template-columns:1fr 1fr}}
 
 .psa-row{display:grid;grid-template-columns:150px 1fr 1fr;gap:10px;margin-bottom:12px;align-items:start}
-.psa-fn{font-weight:var(--fw-stark);font-size:var(--fs-sm);color:${C.ink};padding-top:8px}
+/* 12.10.2026 · LAUF 4, phase D · sombre, vague 1 (M3 : .psa-fn 48 fois a 1,06,
+   .gf-kachel-haupt 16 fois a 1,15, .lnp-hinweis 12 fois a 2,72). TROIS REGLES,
+   UNE SEULE DOCTRINE, celle du groupe 1 : une couleur de la palette ecrite
+   dans la regle au lieu du jeton n a pas de reprise sombre, et en sombre elle
+   reste la teinte du clair. Un ratio de 1,06 n est pas « peu lisible », c est
+   un texte presque noir sur un fond presque noir. Les trois citent le jeton
+   qui porte DEJA sa reprise : --tx-body pour les deux textes forts,
+   --tx-muted pour l indication (dont C.slate etait justement la valeur
+   claire). Aucune couleur neuve, aucune reprise [data-theme=dark] ajoutee :
+   le jeton suffit, et c est tout l interet du jeton.
+   Preuve : src/__tests__/lauf4/harmonie-sombre-vague1.test.js */
+.psa-fn{font-weight:var(--fw-stark);font-size:var(--fs-sm);color:var(--tx-body);padding-top:8px}
 .inp.ta{resize:vertical;min-height:64px;font-size:var(--fs-sm);line-height:1.55;font-family:inherit}
 @media(max-width:1020px){
  .shell{grid-template-columns:1fr;display:block}
@@ -2609,7 +2620,7 @@ img,svg,canvas,video{max-width:100%;height:auto}
 .kf-liste>.kf-item{flex:0 0 auto}
 /* P5 : grille de Kacheln (cockpit GF · Abteilungen, Berichte) */
 .gf-kacheln{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
-.gf-kachel-haupt{font-size:var(--fs-3xl);font-weight:900;color:${C.ink};letter-spacing:-.3px;margin:2px 0}
+.gf-kachel-haupt{font-size:var(--fs-3xl);font-weight:900;color:var(--tx-body);letter-spacing:-.3px;margin:2px 0}
 .kf-saldo{background:#fff;border:1px solid ${C.line};border-left:4px solid ${C.green};border-radius:14px;padding:12px 14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;box-shadow:var(--sh)}
 .kf-saldo.neg{border-left-color:${C.red}}
 .kf-saldo-l{flex:1;display:flex;flex-direction:column;gap:2px;min-width:170px}
@@ -11441,7 +11452,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
 .lnp-klein{padding:var(--sp-2);border:0;background:transparent}
 .lnp-sichten,.lnp-achsen{min-width:0}
 .lnp-sichten button,.lnp-achsen button{min-height:var(--tap)}
-.lnp-hinweis{margin:0;color:${C.slate};font-size:var(--fs-xs);overflow-wrap:break-word}
+.lnp-hinweis{margin:0;color:var(--tx-muted);font-size:var(--fs-xs);overflow-wrap:break-word}
 .lnp-warn{margin:0;padding:var(--sp-2);border-radius:8px;background:${C.amberSoft};
  color:${C.amber};font-size:var(--fs-xs);overflow-wrap:break-word}
 .lnp-refus{padding:var(--sp-2);border-radius:8px;background:${C.redSoft};
