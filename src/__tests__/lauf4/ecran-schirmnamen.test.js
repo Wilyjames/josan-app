@@ -141,6 +141,7 @@ describe("LAUF 4 · K9 · les noms d'écran du Drehbuch", () => {
     // recalibrées) : 715 causes d'écran, toutes nommées (728 l'après-midi,
     // 4 334 avant l'échelle des noms).
     const r = pruefeFenster();
+    expect(r.tage).toHaveLength(28);                 // les 21 jours ET les sept jours d'hiver
     const nomme = /SECTION du menu|DÉBUT du titre|titre de \d+ vues|onglet du Mitarbeiter, et le lecteur|ni un id de vue, ni un titre de vue|n'est pas un id de vue de l'app \(l'inventaire|qui n'est ni une vue ni un onglet/;
     const vague = /écran illisible|écran non nommé|onglet du Mitarbeiter sans adresse/;
     let gezaehlt = 0;
@@ -151,7 +152,7 @@ describe("LAUF 4 · K9 · les noms d'écran du Drehbuch", () => {
     expect(gezaehlt).toBe(715);
     // et les comptes de gestes n'ont pas bougé d'un pouce : l'échelle enrichit
     // le diagnostic, elle n'a jamais empêché le joueur d'arriver quelque part.
-    expect(r.spielbar).toBe(2246); // 12.10 soir : la 513e porte et les recalibrages rendent 524 gestes de plus au joueur
-    expect(r.nurTrocken).toBe(101); // 12.10 soir : les 101 à blanc de joubar, le même compte
+    expect(r.spielbar).toBe(2256);   // 12.10 au soir, sur les 28 jours (les sept jours d'hiver compris depuis ce soir)
+    expect(r.nurTrocken).toBe(101);
   });
 });
