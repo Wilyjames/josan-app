@@ -42682,7 +42682,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte destructrice : l'essai d'écran est retardé en séance finale (2027-01-07), pour ne pas détruire le monde partagé en mi-parcours ; voir 2027-01-07|gf|passage-ecran-final|materialRepository.bewegungenLeeren#kontrolle"
    },
    "text": "Bettina Rau : tout le tableau de bord Material remis à zéro : toutes les Bewegungen, toutes les Rückgaben et les décisions de Vorschläge (l'inventaire reste) (materialRepository.bewegungenLeeren), passage du geste",
    "funktion": [
