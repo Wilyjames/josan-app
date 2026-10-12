@@ -2166,15 +2166,10 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "meme raison que le geste du 10.12 : aucune ancre sur l envoi d un message (chat/components, trois fichiers sans data-anker) et aucune commande nommee pour le profil lohn"
    },
-   "text": "La Lohnbuchhaltung répond à M03 : 48,00 € à partir du 01.12, novembre reste à 45,60 € et clos",
-   "rezept": {
-    "familie": "antwort",
-    "anker": [
-     "lohn-stundenloehne"
-    ]
-   }
+   "text": "La Lohnbuchhaltung répond à M03 : 48,00 € à partir du 01.12, novembre reste à 45,60 € et clos"
   },
   {
    "id": "2026-12-15|lnb|lnw-vorbereitung|B08-KW51#woche3",
@@ -2845,9 +2840,17 @@
    "text": "L'Einsatzleitung reprend le plan comme Ist pour le Kasten B08 du 14.12 (M08, M11 et M10, 06:00-16:00, 9 h nettes chacun), confirmation explicite ; une ligne déjà saisie serait sautée et nommée",
    "rezept": {
     "familie": "kasten-nach-plan",
-    "anker": [
-     "ze-nach-plan"
-    ]
+    "schirm": "durchfuehrung › zeiterfassung",
+    "schritte": [
+     {
+      "klick": "df-volet-zeit",
+      "nav": true
+     },
+     {
+      "klick": "ze-nach-plan"
+     }
+    ],
+    "quelle": "Zeiterfassung : ancre « ze-nach-plan » ; le volet « df-volet-zeit » l ouvre (schirme-nach-abbildung.json)"
    }
   },
   {
@@ -3852,9 +3855,13 @@
    "text": "T7 continue : M16 signale un écart sur B08 (une Absperrung incomplète au poste nord) depuis son onglet Heute ; elle ne voit que le sien",
    "rezept": {
     "familie": "abweichung-melden",
-    "anker": [
-     "ma.abweichung.meine"
-    ]
+    "schirm": "ma:heute",
+    "schritte": [
+     {
+      "klick": "ma.abweichung.senden"
+     }
+    ],
+    "quelle": "MaAbweichungMelden : bouton « ma.abweichung.senden » ; l onglet heute du Mitarbeiter le porte"
    }
   },
   {
@@ -3938,9 +3945,25 @@
    "text": "L'Einsatzleitung, qui reçoit l'écart, pose la Sofortmaßnahme : l'Absperrung du poste nord est refermée à 12:20 avec le matériel déjà sur place. Attendu ok selon la règle Q4 du 07.10 ; le code refuse aujourd'hui (défaut rapporté)",
    "rezept": {
     "familie": "sofortmassnahme",
-    "anker": [
-     "nk.geste.sofort"
-    ]
+    "schirm": "abweichungen › nk-register",
+    "schritte": [
+     {
+      "klick": "nk.dossier",
+      "nav": true
+     },
+     {
+      "klick": "nk.geste.sofort",
+      "nav": true
+     },
+     {
+      "fuelle": "nk.panel.sofort-text",
+      "wert": "$eingabe.text"
+     },
+     {
+      "klick": "nk.panel.senden"
+     }
+    ],
+    "quelle": "NkRegister.jsx : Geste anker « nk.geste.sofort » (:403), panneau « nk.panel.sofort » (:539), champ « nk.panel.sofort-text », envoi « nk.panel.senden » (:484)"
    }
   },
   {
@@ -4341,9 +4364,29 @@
    "text": "Le Qualitätsmanager évalue l'écart : gravité moyenne, « wesentlich » au sens de l'Auftraggeber, avec sa raison",
    "rezept": {
     "familie": "nk-bewerten",
-    "anker": [
-     "nk.wesentlich"
-    ]
+    "schirm": "abweichungen › nk-register",
+    "schritte": [
+     {
+      "klick": "nk.dossier",
+      "nav": true
+     },
+     {
+      "klick": "nk.geste.bewerten",
+      "nav": true
+     },
+     {
+      "waehle": "nk.panel.schwere",
+      "wert": "$eingabe.schwere"
+     },
+     {
+      "fuelle": "nk.panel.begruendung",
+      "wert": "$eingabe.begruendung"
+     },
+     {
+      "klick": "nk.panel.senden"
+     }
+    ],
+    "quelle": "NkRegister.jsx : « nk.geste.bewerten » (:397), panneau « nk.panel.bewerten », champs « nk.panel.schwere » et « nk.panel.begruendung », envoi « nk.panel.senden »"
    }
   },
   {
@@ -4823,7 +4866,17 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "La Geschäftsführung accorde l'Urlaub de fin d'année de M12 (21.12 au 31.12) ; le plan, le compte de congés et la paie le lisent"
+   "text": "La Geschäftsführung accorde l'Urlaub de fin d'année de M12 (21.12 au 31.12) ; le plan, le compte de congés et la paie le lisent",
+   "rezept": {
+    "familie": "urlaub-entscheiden",
+    "schirm": "antr",
+    "schritte": [
+     {
+      "klick": "teamleiter-antrag-urlaub"
+     }
+    ],
+    "quelle": "fiche BE|teamleiter|teamleiter-antrag-urlaub « Anträge › décider un Urlaub / Vorschuss / Tausch / Sonstiges » ; le registre ne porte aucune fiche de decision sous le profil gf, et la GF voit la meme vue antr"
+   }
   },
   {
    "id": "2026-12-15|gf|urlaub-entscheiden|M07#woche3",
@@ -4907,7 +4960,17 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "La Geschäftsführung accorde l'Urlaub de fin d'année de M07 (21.12 au 31.12) ; le plan, le compte de congés et la paie le lisent"
+   "text": "La Geschäftsführung accorde l'Urlaub de fin d'année de M07 (21.12 au 31.12) ; le plan, le compte de congés et la paie le lisent",
+   "rezept": {
+    "familie": "urlaub-entscheiden",
+    "schirm": "antr",
+    "schritte": [
+     {
+      "klick": "teamleiter-antrag-urlaub"
+     }
+    ],
+    "quelle": "fiche BE|teamleiter|teamleiter-antrag-urlaub « Anträge › décider un Urlaub / Vorschuss / Tausch / Sonstiges » ; le registre ne porte aucune fiche de decision sous le profil gf, et la GF voit la meme vue antr"
+   }
   },
   {
    "id": "2026-12-15|unterkunft|nachricht|U01-M16#woche3",
