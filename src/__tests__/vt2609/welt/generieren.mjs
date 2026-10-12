@@ -424,6 +424,29 @@ const WOCHE3 = {
   austritt: { spielt: false, person: "u310-b", name: "U310 Person B", personalnr: "P-U310-B", datum: "2026-12-15", grund: "Austritt",
     porte: "verwaltungRepository.mitarbeiterEntfernt (la cascade) et lib/stammdaten.js mitarbeiterEntfernen (le registre des sorties)",
     regel: "hors du monde de l'oracle (concept §12 décision 4) : M15 reste entier, aucun des quinze n'est touché" },
+  // 12.10.2026 · LAUF 4 — LA DÉCISION SUIVIE SUR LA TROISIÈME SEMAINE : MON SOL FAIT FOI, ET K7
+  // DÉPLACE SES GESTES D'ARGENT HORS DE LA FENÊTRE (ordre de Wilfrid du 12.10, sur ma
+  // recommandation). Motif : les cibles du cahier sont la cible du test (189 300, 130 830,
+  // 58 470 € et SEPT chantiers, ce que `buecher.test.js` affirme pour 2026), le concept fait de la
+  // troisième semaine « la fin des chantiers » (§12 décision 1) et sa chaîne T16 demande la
+  // PLANIFICATION de la semaine suivante, pas son exécution.
+  //
+  // Ce qui suit n'est pas la liste de ses gestes : c'est la RÈGLE qui les désigne. Le banc lit ses
+  // sept fichiers et rend ceux qui tombent dedans ; l'oracle porte la mesure. Tant que K7 n'a pas
+  // bougé, la mesure en trouve ; quand il aura bougé, elle en trouvera zéro, et les deux états sont
+  // verts. Rouge seulement si un geste d'argent NOUVEAU paraît : le banc le nomme alors par son id.
+  k7Entscheidung: { entschieden: "mon sol fait foi, K7 déplace", datum: "2026-12-16",
+    quelle: "docs/AUTOPILOT/VT2609/LAUF-4/drehbuch",
+    // Les portes par lesquelles l'argent de 2026 bouge : poser un Kasten, confirmer, constater,
+    // saisir l'IST, poser un coût de véhicule, rattacher une facture. Lire n'en fait pas partie.
+    geldPforten: ["planungRepository.writeWeek", "zeitbefundRepository.kastenNachPlan",
+      "bestaetigungRepository.antwort", "durchfuehrungRepository.setzen",
+      "zeitbefundRepository.istSetzen", "fuhrparkRepository.kfzKostenSpeichern",
+      "rechnungRepository.zeitraumZuordnen", "rechnungRepository.bestaetigen"],
+    regel: "un geste d'argent contredit le sol s'il porte sur B01 à B07 APRÈS baustellenEnde, ou sur B08 DANS la fenêtre. Les gestes que le Drehbuch attend refusés ne comptent pas : ils ne bougent rien.",
+    zuBewegen: { baustellen: ["B03", "B08"],
+      wohin: "B03 : son Restabbau du 10.12 n'a pas lieu, le chantier finit le 09.12. B08 : sa semaine se PLANIFIE dans la fenêtre et se TRAVAILLE à partir du 04.01.2027, comme le sol le pose (Ludwigshafen, A9001008)." },
+    kosten: "s'il ne bouge pas : Lohn 96 772,80 € (+5 272,80), Kosten 136 182,80 € (+5 352,80), Erlös 190 700 € (+1 400), Gewinn 54 517,20 € (−3 952,80), marge 28,59 % au lieu de 30,89 %, une huitième ligne de Rentabilität et neuf factures. Mesuré, oracle `varianteWoche3K7`." },
   // 12.10.2026 · LAUF 4 — LES DEUX CONSTATS DU VERROU DU MOIS, JOUÉS LE 16.12 (BEFUNDE.jsonl du
   // 12.10, classes A et C ; décision de Wilfrid : on ne resserre pas le verrou avant le test, parce
   // que cela changerait ce que l'app REFUSE sur de l'argent). L'oracle attend donc ce que l'app FAIT

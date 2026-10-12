@@ -1432,6 +1432,30 @@
       "porte": "verwaltungRepository.mitarbeiterEntfernt (la cascade) et lib/stammdaten.js mitarbeiterEntfernen (le registre des sorties)",
       "regel": "hors du monde de l'oracle (concept §12 décision 4) : M15 reste entier, aucun des quinze n'est touché"
     },
+    "k7Entscheidung": {
+      "entschieden": "mon sol fait foi, K7 déplace",
+      "datum": "2026-12-16",
+      "quelle": "docs/AUTOPILOT/VT2609/LAUF-4/drehbuch",
+      "geldPforten": [
+        "planungRepository.writeWeek",
+        "zeitbefundRepository.kastenNachPlan",
+        "bestaetigungRepository.antwort",
+        "durchfuehrungRepository.setzen",
+        "zeitbefundRepository.istSetzen",
+        "fuhrparkRepository.kfzKostenSpeichern",
+        "rechnungRepository.zeitraumZuordnen",
+        "rechnungRepository.bestaetigen"
+      ],
+      "regel": "un geste d'argent contredit le sol s'il porte sur B01 à B07 APRÈS baustellenEnde, ou sur B08 DANS la fenêtre. Les gestes que le Drehbuch attend refusés ne comptent pas : ils ne bougent rien.",
+      "zuBewegen": {
+        "baustellen": [
+          "B03",
+          "B08"
+        ],
+        "wohin": "B03 : son Restabbau du 10.12 n'a pas lieu, le chantier finit le 09.12. B08 : sa semaine se PLANIFIE dans la fenêtre et se TRAVAILLE à partir du 04.01.2027, comme le sol le pose (Ludwigshafen, A9001008)."
+      },
+      "kosten": "s'il ne bouge pas : Lohn 96 772,80 € (+5 272,80), Kosten 136 182,80 € (+5 352,80), Erlös 190 700 € (+1 400), Gewinn 54 517,20 € (−3 952,80), marge 28,59 % au lieu de 30,89 %, une huitième ligne de Rentabilität et neuf factures. Mesuré, oracle `varianteWoche3K7`."
+    },
     "monatsverriegelung": {
       "spielt": true,
       "datum": "2026-12-16",

@@ -34,7 +34,7 @@ import { ct } from "../../../modules/statistik/logic.js";
 import { weltBauen, DATENSATZ, KALENDER, PHASEN, ABSCHNITTE, phaseBis, AKTEURE, baustelleName, maVon } from "./welt.js";
 import { kalenderEntfalten } from "./kalender.js";
 import { mondeJusqua, mondeMitLohn, basis, zeile, transportMatrix, KEYS, MONATE, E2, jalonMessen, woche3Messen,
-  winterTageMessen, verriegelungMessen, dokumentAblaufMessen, winterGesteMessen } from "./messung.js";
+  winterTageMessen, verriegelungMessen, dokumentAblaufMessen, winterGesteMessen, k7KonfliktLesen } from "./messung.js";
 
 const ORAKEL = JSON.parse(readFileSync(new URL("./orakel.json", import.meta.url), "utf8"));
 const Z = ORAKEL.ziel;
@@ -548,6 +548,25 @@ describe("LAUF 4 · les sept jours d'hiver de K8 et le verrou du mois", () => {
     expect(w.tage["2027-01-06"].laender).toEqual(["BW", "BY", "ST"]);
     expect(w.tage["2026-12-24"].feiertagGesetzlich).toBe(false);
     for (const t of Object.values(w.tage)) expect(t.feiertagImSol).toBe(false);
+  });
+
+  it("la décision du 12.10 est tenue : aucun geste d'argent NOUVEAU de K7 ne contredit le sol", () => {
+    // 12.10.2026 · LAUF 4 — Wilfrid a tranché : mon sol fait foi, K7 déplace ses gestes d'argent
+    // hors de la fenêtre. Ce cas LIT ses sept fichiers (il ne joue rien) et compare à ce que
+    // l'oracle a mesuré le jour de la décision. DEUX états sont justes, et les deux sont verts :
+    // les gestes connus sont encore là (K7 n'a pas bougé), ou il n'y en a plus (il a bougé). Rouge
+    // seulement si un geste d'argent NOUVEAU paraît : le banc le nomme alors par son id et son
+    // fichier, et c'est le seul signal qui doit réveiller quelqu'un.
+    const k = k7KonfliktLesen();
+    const bekannt = new Set(ORAKEL.k7Konflikt.gesten.map((g) => g.id));
+    for (const g of k.gesten) {
+      expect(bekannt.has(g.id),
+        `geste d'argent nouveau dans ${g.datei} : ${g.id} (${g.baustelle} le ${g.tag}, ${g.tor}) · ${g.grund}`).toBe(true);
+    }
+    // Et le sol, lui, ne bouge pas : rien sur B01 à B07 après le 09.12, B08 travaillé en 2027.
+    expect(DATENSATZ.woche3.k7Entscheidung.entschieden).toBe("mon sol fait foi, K7 déplace");
+    expect(k.anzahl <= ORAKEL.k7Konflikt.anzahl,
+      `K7 a ${k.anzahl} gestes d'argent dans la fenêtre, l'oracle en connaissait ${ORAKEL.k7Konflikt.anzahl}`).toBe(true);
   });
 
   it("les six gestes du verrou que le Drehbuch joue le 16.12 rendent ce que l'oracle dit, et le septième le prouve par le contraire", async () => {

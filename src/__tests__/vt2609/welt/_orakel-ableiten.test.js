@@ -28,7 +28,7 @@ import { sSet } from "../../../lib/storage.js";
 import { lohnRepository } from "../../../modules/lohn/repository.js";
 import { kalenderEntfalten } from "./kalender.js";
 import { mondeJusqua, mondeMitLohn, basis, zeile, transportMatrix, KEYS, MONATE, E2,
-  wirtschaftJeBaustelle, bueroMonatJeMitarbeiter, tankgeldSeuil, lohnkonditionenDatiert, jalonMessen, woche3Messen, winterTageMessen, verriegelungMessen, dokumentAblaufMessen, varianteK7Messen, winterGesteMessen } from "./messung.js";
+  wirtschaftJeBaustelle, bueroMonatJeMitarbeiter, tankgeldSeuil, lohnkonditionenDatiert, jalonMessen, woche3Messen, winterTageMessen, verriegelungMessen, dokumentAblaufMessen, varianteK7Messen, winterGesteMessen, k7KonfliktLesen } from "./messung.js";
 
 const MODUS = process.env.ORAKEL_ABLEITEN || "";
 const ORAKEL_PFAD = fileURLToPath(new URL("./orakel.json", import.meta.url));
@@ -544,6 +544,20 @@ describe.skipIf(MODUS !== "orakel")("dérivation · orakel.json", () => {
     expect(wg["2027-01-06"].monate[MONATE[MONATE.length - 1]]).toBe(true);
     expect(wg["2027-01-07"].ergebnis, "le verrou du mois refuse la reprise de la Freigabe").toBe("refusé");
     expect(wg["2027-01-07"].motif).toMatch(/geschlossen/);
+
+    // 12.10.2026 · LAUF 4 — LA DÉCISION SUIVIE : mon sol fait foi, K7 déplace ses gestes d'argent.
+    // L'oracle garde la LISTE mesurée aujourd'hui, pour que le banc sache reconnaître un geste
+    // NOUVEAU. Il ne fige pas le NOMBRE : zéro sera juste aussi, le jour où K7 aura bougé.
+    o.k7Konflikt = k7KonfliktLesen();
+    const kk = o.k7Konflikt;
+    expect(kk.dateien.length, "les sept jours de la troisième semaine de K7 sont lus").toBe(7);
+    for (const g of kk.gesten) {
+      expect(["B03", "B08"], `${g.id} : un chantier que la décision ne nomme pas`)
+        .toContain(g.baustelle);
+      expect(g.grund, `${g.id} : chaque geste trouvé dit pourquoi il contredit`).toBeTruthy();
+    }
+    expect(Object.keys(kk.jeBaustelle).sort(), "les deux chantiers que la décision nomme, et eux seuls")
+      .toEqual(DATENSATZ.woche3.k7Entscheidung.zuBewegen.baustellen);
 
     // 12.10.2026 · LAUF 4 — LE VERROU DU MOIS, SUR UN MONDE JETABLE (il clôt, rouvre et rattache).
     // L'oracle attend ce que l'app FAIT : la période qui FINIT dans un mois clos PASSE.

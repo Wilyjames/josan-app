@@ -23,7 +23,7 @@ import { abgeleiteteKosten } from "../../../modules/statistik/sammler.js";
 import { kostenAusFuhrpark } from "../../../modules/statistik/hooks.js";
 import { erloesStufenJeBaustelle, lueckenJeBaustelle, vollstaendigkeit, defizitUrteil } from "../../../modules/statistik/wirtschaft.js";
 import { TANK_PRUEFUNG_STANDARD } from "../../../modules/unterkunft/tankgeld.js";
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import { abschlussRepository } from "../../../modules/abschluss/repository.js";
 import { rechnungRepository } from "../../../modules/ln/rechnungRepository.js";
 import { weltBauen, stammdatenLesenNorm, DATENSATZ, baustelleName, AKTEURE, alsAkteur } from "./welt.js";
@@ -403,6 +403,40 @@ export async function winterTageMessen(W) {
 /** Le verrou du mois sur le rattachement d'une facture, MESURÉ : les trois gestes du 16.12 (sol :
  *  woche3.monatsverriegelung) joués par leurs portes, et la lecture de la fonction serveur. Ce
  *  lecteur ÉCRIT dans MEM (il clôt, rouvre et rattache) : il se joue sur un monde jetable. */
+/** 12.10.2026 · LAUF 4 — LA DÉCISION SUIVIE SUR LA TROISIÈME SEMAINE, MESURÉE DANS LES FICHIERS
+ *  DE K7. Ce lecteur ne joue RIEN et n'écrit rien : il lit les sept `*.woche3.json` et rend les
+ *  gestes qui feraient bouger l'argent de 2026 contre mon sol, par la règle que le sol porte
+ *  (`woche3.k7Entscheidung`). Lire un chiffre n'est pas un geste d'argent ; un geste que le
+ *  Drehbuch attend refusé non plus, il ne bouge rien. Deux états sont justes : des gestes trouvés
+ *  (K7 n'a pas encore bougé) ou aucun (il a bougé). Un geste NOUVEAU est une alerte, nommée. */
+export function k7KonfliktLesen() {
+  const e = DATENSATZ.woche3.k7Entscheidung;
+  const pforten = new Set(e.geldPforten);
+  const dir = new URL(`../../../../${e.quelle}/`, import.meta.url);
+  const dateien = readdirSync(dir).filter((f) => f.endsWith(".woche3.json")).sort();
+  const gesten = [];
+  for (const f of dateien) {
+    const j = JSON.parse(readFileSync(new URL(f, dir), "utf8"));
+    for (const g of j.gesten || []) {
+      if (!pforten.has(g.tor || "")) continue;
+      if (((g.erwartet || {}).ergebnis) === "refus") continue;
+      const eing = g.eingabe || {};
+      const m = String(eing.baustelle || eing.baustellen || "").match(/VT2609-B(\d\d)/);
+      if (!m) continue;
+      const nr = Number(m[1]);
+      const tag = String(eing.datum || eing.tag || g.tag || "");
+      const alt = nr <= 7 && tag > DATENSATZ.baustellenEnde && tag <= DATENSATZ.periode.bis;
+      const neu = nr === 8 && tag >= DATENSATZ.periode.von && tag <= DATENSATZ.periode.bis;
+      if (alt || neu) gesten.push({ id: g.id, datei: f, tag, baustelle: `B0${nr}`, tor: g.tor,
+        grund: alt ? "un chantier du cahier travaille après baustellenEnde" : "le nouvel Auftrag travaille dans la fenêtre" });
+    }
+  }
+  const jeBaustelle = {};
+  for (const g of gesten) jeBaustelle[g.baustelle] = (jeBaustelle[g.baustelle] || 0) + 1;
+  return { _: "Les gestes d'argent de K7 qui contredisent le sol, lus dans ses fichiers par la règle du sol. Aucun monde n'est bâti : c'est une lecture.",
+    entschieden: e.entschieden, dateien, anzahl: gesten.length, jeBaustelle, gesten };
+}
+
 /** 12.10.2026 · LAUF 4 — LE VERROU DU MOIS, JOUÉ COMME LE DREHBUCH LE JOUE (16.12).
  *  Les six gestes sont ceux de `drehbuch/2026-12-16.woche3.json`, dans son ordre, et chacun passe
  *  par la porte que son geste nomme. Le septième est le témoin contraire : la MÊME porte que le
