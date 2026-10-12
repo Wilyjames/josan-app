@@ -8,9 +8,9 @@
     {
       "id": "fiches-120-vs-18",
       "classe": "M",
-      "fait": "Le bloc app:stammdaten (et la table mitarbeiter, qui lui est synchronisee) porte 120 fiches actives au lieu des 18 du monde VT2609 ; 102 viennent de l'import FIT ELBA du 09.10.2026 (journal: 102 'mitarbeiter_angelegt' le 2026-10-09 par Wilfrid), nettoyees (20 retraits) seulement en PRODUCTION le soir du 09.10.",
-      "mesure": { "fiches_avant_import": 18, "fiches_aujourdhui": 120, "fiches_etrangeres": 102 },
-      "source": "SCHNAPPSCHUSS-STAGING-2026-10-12.json#tabellen.fiches (bloc:120, gilt:kv) ; D0-LAUF-4.json#monde_bouge_depuis_le_j0 (18 -> 120, journal 102 mitarbeiter_angelegt 2026-10-09)",
+      "fait": "Le bloc app:stammdaten (et la table mitarbeiter, qui lui est synchronisee) porte 120 fiches actives au lieu des 18 du monde VT2609 ; l'import FIT ELBA a ete joue le 09.10.2026 (journal : 102 'mitarbeiter_angelegt' le 2026-10-09 par Wilfrid ; photos backup:fit-elba-import 12:21 UTC et backup:fit-elba-nachtrag 13:19 UTC), mais la coordination mesure 104 lignes de mitarbeiter dont le created_at SQL vaut 2026-10-10 (requete rejouee le 12.10, cf. echeances_fiches_etrangeres.methode_de_mesure) ; nettoyees (20 retraits) seulement en PRODUCTION le soir du 09.10, jamais sur le staging.",
+      "mesure": { "fiches_avant_import": 18, "fiches_aujourdhui": 120, "fiches_creees_par_import_created_at_10_10": 104, "ecart_non_instrui_par_ce_lot": "18+104=122 ne reconcilie pas exactement avec les 120 actives mesurees par K15 ; ecart de 2, cause non instruite" },
+      "source": "SCHNAPPSCHUSS-STAGING-2026-10-12.json#tabellen.fiches (bloc:120, gilt:kv) ; D0-LAUF-4.json#monde_bouge_depuis_le_j0 (18 -> 120, journal 102 mitarbeiter_angelegt 2026-10-09) ; correction du 12.10 par la coordination (requete SELECT sur mitarbeiter.created_at, staging, lecture seule) : 104 lignes, pas 102, created_at du 10.10 pas du 09.10",
       "ecran_a_le_droit_de": "afficher les 120 fiches dans toute liste ou selecteur de personnel qui lit le bloc/la table sans filtrer par affectation reelle au monde VT2609 ; ce n'est PAS un defaut de l'app si ces 102 personnes apparaissent dans un selecteur de candidats."
     },
     {
@@ -37,22 +37,38 @@
   ],
   "echeances_fiches_etrangeres": {
     "classe": "M",
-    "quoi": "Parmi les 102 fiches etrangeres au monde VT2609, celles dont au moins une piece (Mitarbeiterdokument, state:verwaltung) a son ablaufAm dans la fenetre 2026-11-26 a 2026-12-16 : chacune produira une alerte/avis de cloche 'dokument_ablauf' que l'oracle du LAUF 4 doit attendre, sans quoi elle sera lue comme un defaut de l'app.",
+    "quoi": "Parmi les 104 fiches etrangeres au monde VT2609 (mitarbeiter.created_at du 2026-10-10), celles dont au moins une piece (state:verwaltung.maDokumente) a son ablaufAm dans la fenetre 2026-11-26 a 2026-12-16 : chacune produira une alerte/avis de cloche 'dokument_ablauf' que l'oracle du LAUF 4 doit attendre, sans quoi elle sera lue comme un defaut de l'app.",
     "mesure_precedente_M2": "M2-PHASE-E.md (11.10.2026) donnait une borne non itemisee : '7 pieces de ces nouvelles personnes expirent dans la fenetre'.",
-    "statut": "BLOQUE — non remesure par ce lot, voir blocage ci-dessous. La liste reste a 0 entree tant que la lecture n'est pas faite ; NE PAS lire ce statut comme 'aucune echeance'.",
-    "compte_exact": null,
-    "liste": [],
-    "forme_attendue_d_une_entree": { "fiche": "fiche-f01 (identifiant ANONYME, jamais le mitarbeiterId reel ni un nom)", "type_piece": "le typId du catalogue des documents (ex: dt-sipo, dt-buep), jamais une valeur personnelle", "echeance": "AAAA-MM-JJ (ablaufAm)" },
-    "blocage": {
-      "raison": "Ce lot (M5) n'a pas de .env dans son worktree (git worktree add ne le copie pas) ; la copie depuis C:\\Users\\wilfr\\josan-app\\.env a ete REFUSEE par le classifieur d'auto mode (motif : Sensitive-Source Provenance). Sans .env ni SUPABASE_ACCESS_TOKEN/VITE_SUPABASE_URL_STAGING dans l'environnement, scripts/v10/balayage/sql-mondes.mjs ne peut pas resoudre l'adresse du staging : aucune lecture n'a ete tentee.",
-      "qui_peut_la_jouer": "une session qui a deja .env (ex: le worktree principal C:\\Users\\wilfr\\josan-app, ou un worktree ou .env a ete pose legitimement comme celui du lot K15) ; en LECTURE SEULE sur staging uniquement.",
-      "requete_prete_lecture_seule": [
-        "-- 1) les fiches etrangeres au monde VT2609 (creees par l'import FIT ELBA du 09.10) :",
-        "select id from public.mitarbeiter where created_at >= '2026-10-09' and created_at < '2026-10-10';",
-        "-- 2) le bloc des pieces (state:verwaltung), a filtrer en Node sur les ids de (1), deletedAt null, et ablaufAm entre 2026-11-26 et 2026-12-16 :",
+    "statut": "MESURE — debloque le 12.10.2026 par la session de coordination (local_40eb6e90), sur ordre explicite de Wilfrid (« joue les deux SELECT toi meme »). Lecture seule depuis le checkout principal (C:\\Users\\wilfr\\josan-app, .env deja present), staging uniquement, rien ecrit. La borne de M2 (« au moins 7 ») est confirmee EXACTE par cette mesure.",
+    "compte_exact": 7,
+    "fiches_distinctes": 7,
+    "toutes_etrangeres_au_monde_vt2609": true,
+    "autres_pieces_dans_la_fenetre": 0,
+    "liste": [
+      { "fiche": "fiche-f01", "type_piece": "Prüfungsschein 100 SI Sicherungsposten", "echeance": "2026-12-12" },
+      { "fiche": "fiche-f02", "type_piece": "Prüfungsschein 150 SA Sakra", "echeance": "2026-12-11" },
+      { "fiche": "fiche-f03", "type_piece": "Prüfungsschein 100 SI Sicherungsposten", "echeance": "2026-12-12" },
+      { "fiche": "fiche-f04", "type_piece": "Prüfungsschein 150 SA Sakra", "echeance": "2026-11-29" },
+      { "fiche": "fiche-f05", "type_piece": "Prüfungsschein 250 BAE Bahnerder", "echeance": "2026-12-12" },
+      { "fiche": "fiche-f06", "type_piece": "Bahnarzt-Untersuchung", "echeance": "2026-12-04" },
+      { "fiche": "fiche-f07", "type_piece": "Bahnarzt-Untersuchung", "echeance": "2026-12-03" }
+    ],
+    "forme_de_l_anonymisation": { "fiche": "fiche-f01..f07 (identifiant sequentiel ANONYME, jamais le mitarbeiterId/source_key reel ni un nom)", "type_piece": "le nom lu au catalogue dokumentTypen (jamais une valeur personnelle)", "echeance": "AAAA-MM-JJ (ablaufAm)" },
+    "methode_de_mesure": {
+      "qui_et_quand": "session de coordination (local_40eb6e90), 12.10.2026, sur ordre de Wilfrid",
+      "ou": "checkout principal C:\\Users\\wilfr\\josan-app (deja .env) ; staging uniquement ; deux SELECT en lecture seule + un filtre Node, rien ecrit sur aucune base",
+      "requete_jouee": [
+        "-- 1) les fiches etrangeres au monde VT2609, par la bonne fenetre de created_at :",
+        "select source_key from public.mitarbeiter where created_at >= '2026-10-10' and created_at < '2026-10-11';",
+        "-- 2) le bloc des pieces, filtre en Node sur maDokumente[].mitarbeiterId == source_key de (1), deletedAt null, ablaufAm entre 2026-11-26 et 2026-12-16 ; le nom de type vient de dokumentTypen du meme bloc :",
         "select value from public.app_state where key = 'state:verwaltung';"
       ],
-      "anonymisation_obligatoire": "avant d'ecrire le resultat dans ce depot : remplacer chaque mitarbeiterId distinct par un identifiant sequentiel opaque (fiche-f01, fiche-f02, ...) ; ne JAMAIS committer un mitarbeiterId, un nom ou une adresse reels (meme regle que M2 et K15 pour toutes les mesures du LAUF 4)."
+      "corrections_par_rapport_a_la_requete_preparee_par_m5": [
+        "① created_at de l'import FIT ELBA vaut 2026-10-10 sur le staging, pas 09.10 (104 fiches, pas 102) : la requete de M5 filtrait le mauvais jour et ne rendait rien.",
+        "② la cle de jointure est mitarbeiter.source_key (l'id interne du KV, ex. forme courte type 'adxa5kc'), PAS mitarbeiter.id (un UUID) : M5 proposait id, qui ne correspond a rien dans le bloc.",
+        "③ les pieces vivent dans state:verwaltung.maDokumente (champs mitarbeiterId, typId, ablaufAm, deletedAt), et le nom de type se lit au catalogue dokumentTypen du meme bloc, pas dans une table separee."
+      ],
+      "anonymisation_appliquee": "chaque mitarbeiterId/source_key distinct remplace par fiche-f01 a fiche-f07 (ordre non significatif) avant d'ecrire ce fichier ; aucun identifiant reel ni nom n'a ete committe."
     }
   }
 }
