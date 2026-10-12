@@ -12,9 +12,10 @@
 //  (`planModell`, planNachricht.js) : pour chaque Schicht le chantier,
 //  l'horaire, la fonction, le client et l'A-Nr., l'adresse, le Treffpunkt,
 //  l'Ansprechpartner, le Sakra, l'équipe avec ses numéros, le véhicule, le
-//  matériel, le Hinweis, l'alerte « kritisch » et l'état de la réponse ; et
-//  les jours sans travail, « frei ». Les libellés sont ceux du texte
-//  (allemands, et traduits là où le texte les traduit).
+//  matériel, le Hinweis, l'alerte « kritisch » et l'état de la réponse. Les
+//  jours sans Schicht n'y figurent pas (Wilfrid : « l'agenda ne doit pas
+//  montrer les jours vides »). Les libellés sont ceux du texte (allemands, et
+//  traduits là où le texte les traduit).
 //
 //  CE QU'ELLE NE PORTE PAS : un lien. Une image ne se clique pas ; les routes
 //  partent dans le texte qui l'accompagne (`planBildBegleittext`).
@@ -37,9 +38,9 @@ const F = (px, gewicht = 400) => `${gewicht} ${px}px ${FONT}`;
 
 export const FARBEN = {
   grund: "#FFFFFF", kopf: "#1A2738", kopfText: "#FFFFFF", kopfLeise: "#B8C4D4",
-  linie: "#DDE3EA", text: "#1A2738", leise: "#5B6B80", frei: "#9AA6B5",
+  linie: "#DDE3EA", text: "#1A2738", leise: "#5B6B80",
   gruen: "#3E7A4C", gruenGrund: "#E3F1E6", offen: "#B7472A", offenGrund: "#FBE7E3",
-  ausfall: "#7C8796", ausfallGrund: "#ECEFF3", freiGrund: "#F4F6F9",
+  ausfall: "#7C8796", ausfallGrund: "#ECEFF3", neutralGrund: "#F4F6F9",
   hinweisGrund: "#FFF4D6", hinweisText: "#6B4A00",
   kritischGrund: "#FDE3E1", kritischText: "#A2332F",
 };
@@ -111,7 +112,6 @@ const STIL = {
   ausfall: { px: 25, w: 700, farbe: "ausfall", luft: 6 },
   hinweis: { px: 23, w: 600, farbe: "hinweisText", luft: 6, grund: "hinweisGrund" },
   kritisch: { px: 23, w: 700, farbe: "kritischText", luft: 6, grund: "kritischGrund" },
-  frei: { px: 26, w: 600, farbe: "frei", luft: 0 },
 };
 const zeilenHoehe = (px) => Math.round(px * 1.3);
 
@@ -130,7 +130,6 @@ const WARTET = new Set(["offen", "pendeln", "geaendert"]);
  *  devant tout (c'est ce que l'homme doit faire), puis le refus, puis le vert,
  *  puis l'annulé ; un état inconnu reste neutre. */
 const tagZustand = (einsaetze) => {
-  if (!einsaetze.length) return "frei";
   const st = einsaetze.map(antwortVon);
   if (st.some((s) => WARTET.has(s))) return "offen";
   if (st.some((s) => s === "abgelehnt")) return "abgelehnt";
@@ -152,7 +151,7 @@ const markeVon = (e, T) => {
 
 /** Calcule l'image entière sans la peindre. `messe(text, font)` rend une
  *  largeur en pixels. Rend { breite, hoehe, bloecke } ; un bloc « tag » par
- *  jour de la semaine, du lundi au dimanche. */
+ *  jour TRAVAILLÉ (ou annulé), dans l'ordre de la semaine. */
 export function planBildLayout(P, T, messe, breite = BILD_BREITE) {
   const innen = breite - 2 * RAND;
   const bloecke = [];
@@ -174,16 +173,11 @@ export function planBildLayout(P, T, messe, breite = BILD_BREITE) {
   let y = kh;
   const textX = RAND + DATUM_BREITE + ABSTAND;
   const textBreite = breite - textX - RAND;
-  const tage = P.wochentage || P.tage.map((t) => ({ tag: t.tag, datum: t.datum }));
-  for (const wt of tage) {
-    const einsaetze = ((P.tage.find((t) => t.tag === wt.tag) || {}).einsaetze) || [];
+  for (const wt of P.tage) {
+    const einsaetze = wt.einsaetze;
     const zustand = tagZustand(einsaetze);
     const teile = [];
     let h = ZEILE_PAD;
-    if (!einsaetze.length) {
-      teile.push({ text: T("frei"), px: STIL.frei.px, w: STIL.frei.w, farbe: STIL.frei.farbe, y: h, zeilen: [T("frei")], hoehe: zeilenHoehe(STIL.frei.px) });
-      h += zeilenHoehe(STIL.frei.px);
-    }
     einsaetze.forEach((e, i) => {
       if (i > 0) { teile.push({ trenner: true, y: h + 6 }); h += 18; }
       if (e.nr) {
@@ -225,8 +219,8 @@ const rundRechteck = (ctx, x, y, w, h, r) => {
 
 const PASTILLE = {
   offen: { grund: "offenGrund", text: "offen" }, abgelehnt: { grund: "offenGrund", text: "offen" },
-  gruen: { grund: "gruenGrund", text: "gruen" }, neutral: { grund: "freiGrund", text: "text" },
-  ausfall: { grund: "ausfallGrund", text: "ausfall" }, frei: { grund: "freiGrund", text: "frei" },
+  gruen: { grund: "gruenGrund", text: "gruen" }, neutral: { grund: "neutralGrund", text: "text" },
+  ausfall: { grund: "ausfallGrund", text: "ausfall" },
 };
 
 /** Peint le plan sur un canvas neuf et le rend. */
@@ -259,7 +253,7 @@ export function zeichnePlanBild(P, T, doc = globalThis.document) {
       ctx.fillStyle = FARBEN[p.grund]; rundRechteck(ctx, px, py, pw, ph, 16); ctx.fill();
       const [tag, monat] = String(b.datum || "").split(".");
       zentriert(T(DAYS_S[b.tag]).toUpperCase(), px + pw / 2, py + 10, 22, 700, p.text);
-      zentriert(tag || "", px + pw / 2, py + 36, 40, 700, b.zustand === "frei" ? "frei" : "text");
+      zentriert(tag || "", px + pw / 2, py + 36, 40, 700, "text");
       zentriert(monat ? `.${monat}.` : "", px + pw / 2, py + 76, 15, 600, "leise");
       for (const t of b.teile) {
         if (t.trenner) { ctx.fillStyle = FARBEN.linie; ctx.fillRect(L.textX, b.y + t.y, textBreite, 2); continue; }

@@ -160,9 +160,7 @@ export function planModell(name, week, eins, wi, hinweise, sd, opts = {}) {
   }
   return { name, kw: String(kw).padStart(2, "0"), woche: week.tag,
     anzahl: echte.length, stunden: fmtH(echte.reduce((s, e) => s + e.net, 0)),
-    ausfaelle: ausfaelle.length, tage,
-    // les sept jours, travaillés ou non : l'agenda en image montre aussi « frei »
-    wochentage: [0, 1, 2, 3, 4, 5, 6].map((d) => ({ tag: d, datum: tagDatum(week.monday, d) })) };
+    ausfaelle: ausfaelle.length, tage };
 }
 
 const mitTel = (p) => (p.tel ? `${p.name} (+${p.tel})` : p.name);
