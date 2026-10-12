@@ -1,6 +1,6 @@
 # K7 · La question de la troisième semaine, pour la fenêtre de coordination
 
-Écrit par le lot K7 le 12.10.2026, sur décision de Wilfrid : « la fenêtre de coordination doit trancher ». Rien n'a été déplacé dans les fichiers de K7 en attendant. Branche `lauf4-k7-woche3`.
+Écrit par le lot K7 le 12.10.2026, sur décision de Wilfrid : « la fenêtre de coordination doit trancher ». Les §1 à §5 sont le dossier tel qu'il a été posé, avant toute décision. Le §6 porte la décision prise le même jour, la voie 3, et ce qu'elle a changé ; le §7 ce qui reste à la fenêtre. Branche `lauf4-k7-woche3`.
 
 ## 1. La question, en une phrase
 
@@ -38,6 +38,16 @@ La décision n'est donc pas « déplacer quinze gestes » : **les trois chaînes
 
 Les deux constats du verrou du mois, joués le 16.12 de 09:15 à 09:40, portent sur B05 et la facture RE-VT2609-9005 : ils ne touchent ni B03 ni B08, et aucune des trois voies ne les change. La correction mesurée par K3 sur la réouverture d'octobre est déjà faite et poussée (§7 septies du compte rendu K7).
 
-## 6. Ce que K7 fera, sur un mot
+## 6. La décision, et ce qu'elle a changé
 
-Le lot est prêt à exécuter la voie choisie, et seule la fenêtre tranche. K7 ne déplacera rien de lui même : les trois voies changent la substance de la troisième semaine, que le §5 du compte rendu soumet justement à l'intégration. L'envoi de session à session est refusé depuis ce conteneur, donc ce fichier est le canal : il est sur la branche `lauf4-k7-woche3`, poussé.
+Wilfrid a tranché le 12.10, le jour même : **la voie 3**. Elle est exécutée, sur la branche `lauf4-k7-woche3`, en deux pas.
+
+**Le premier pas, B08.** La planification reste dans la fenêtre, là où le sol la met, et l'exécution part au 04.01.2027. B08 prend l'identité, la semaine, l'équipe et le véhicule du sol : VT2609-B08 Ludwigshafen, DB InfraGO · RB Südwest, A9001008, 14 500 €, du 04 au 08.01.2027, M04, M06 et M09 en 250 BAE et M10 en 200 ARB de 06:00 à 18:00, MA-VT 2602 qui reste à M09, U01 avec quatre places prévues, le Material réservé au Kasten et non sorti, l'Unterweisung de M16 lue à 0,00 €, le plan définitif écrit le 14.12 avec M09 au bureau, et la Baustelleneinweisung des quatre inscrite le 15.12 comme absence UP.
+
+**Le second pas, B03.** Le Restabbau du 10.12 s'en va avec ses onze gestes, la neuvième Rechnung RE-VT2609-9003-S aussi, et l'Erlös de B03 revient à 30 600 €. À leur place viennent les sept Endabnahmen que le sol pose en Aufgaben, quatre pour le 10.12 et trois pour le 11.12, et le Leistungszeitraum du Nachtrag relu et accepté, qui ne déplace pas un euro.
+
+**Ce que cela pèse, mesuré après coup.** Cinquante gestes en moins (650 à 600) et six gestes neufs, qui jouent ce que le sol joue et que le lot ne jouait pas. Les cibles du cahier et `vt2609-welt.test.js` ne sont pas touchées : 58 tests au vert. Le détail, source par source et ligne par ligne, est au §7 octies du compte rendu `K7.md`, avec les cinq écarts avec le sol qui restent pour la fenêtre et pour le lot K3.
+
+## 7. Ce qui reste à la fenêtre
+
+Cinq écarts mesurés entre le sol et ce que l'app permet, relevés en exécutant la voie 3 et laissés tels quels : la Machbarkeit que le sol date d'un jour avant le Projekt alors que sa porte exige un Projekt ; le catalogue du Kunde sans prix pour 250 BAE, la fonction de trois des quatre hommes de B08 ; la Zuordnung de l'Unterkunft, posée le 11.12 et non le 14.12 ; l'Austritt joué le 14.12 avec le Stichtag du sol au 15.12 ; et l'Abnahme de B01, que la liste du sol date du 10.12 et que son commentaire range au 11.12. Aucun ne porte un euro.
