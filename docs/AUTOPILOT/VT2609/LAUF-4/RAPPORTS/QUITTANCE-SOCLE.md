@@ -530,3 +530,26 @@ Le socle n'est pas vert sur la tête vivante, et ce n'est pas un défaut d'app :
 régénération manquante, dont l'outil est nommé dans le message d'erreur. Le vert de la §15
 tenait sur `77c7f4acf` et ne dit rien des têtes d'après : à `2688b6737` (14:59), les trois
 rouges de `liens` sont toujours là, vérifiés sur arbre propre.
+
+## 17. Contrôle du remède — tête `dda07d6b4`, arbre propre
+
+**Pas une quittance** : deux bancs ciblés, hors suite, sur un arbre vérifié identique à la tête
+(`git status` vide avant le run, selon la leçon de la §16).
+
+Tête : `dda07d6b4` (15:28:51, « Le banc des liens suit le registre : 512 portes, la raison datée
+au commentaire »), qui contient la régénération `3cca2c4f5`.
+
+| Banc | Avant la régénération (§16) | Sur `dda07d6b4` |
+| --- | --- | --- |
+| `liens.test.js` | 3 rouges | **vert** |
+| `kontrollen.test.js` | vert | **3 rouges** (①, ③, ⑦) |
+
+Le remède a donc fait son office sur les liens, et le rouge restant est exactement le dernier
+rouge annoncé par la coordination : le message porte encore `expected 512 to be 511` et nomme
+`zuruecknehmen`. Le registre des liens déclare désormais 512 portes tandis que le Gate Sweep en
+attend 511 — **les deux tables doivent avancer ensemble**, et c'est le fait FAKTEN de la 512e
+porte qui manque, déjà commissionné à la fenêtre qui l'a écrite.
+
+Les rôles se sont donc inversés entre les deux bancs d'une tête à l'autre, ce qui n'a rien
+d'un défaut d'app : chaque banc mesure l'accord entre le code et *sa* table, et les deux tables
+ne sont pas encore au même point.
