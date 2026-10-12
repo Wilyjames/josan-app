@@ -16,7 +16,7 @@ import { describe, it, expect } from "vitest";
 import { join, resolve } from "node:path";
 import process from "node:process";
 import {
-  PROFIL_KONTO, MITARBEITER_KONTEN, kontoFuerLeser, stateDir, kontenFilter, stateBefund, stateSchreiben, KontextPool, kontoPruefen,
+  PROFIL_KONTO, MITARBEITER_KONTEN, kontoFuerLeser, maAusGeste, stateDir, kontenFilter, stateBefund, stateSchreiben, KontextPool, kontoPruefen,
 } from "../../../scripts/v10/lauf4/ecran/konten.mjs";
 import { PROFILE } from "../../../scripts/v10/lauf4/geste-schema.mjs";
 import { FakeBrowser, fakeState, fakeStateFs } from "../../../scripts/v10/lauf4/ecran/doublure.mjs";
@@ -40,6 +40,27 @@ describe("LAUF 4 · K9 · les comptes et leurs contextes", () => {
     expect(kontoFuerLeser({ profil: "mitarbeiter" }, geste)).toBe("p-vt2609-m03");
     expect(kontoFuerLeser({ profil: "mitarbeiter", konto: "p-vt2609-m07" }, geste)).toBe("p-vt2609-m07");
     expect(() => kontoFuerLeser({ profil: "mitarbeiter" }, { akteur: { profil: "lohn", konto: "p-rolle-lohn" } })).toThrow(/sans konto/);
+  });
+
+  it("② bis l'homme que le GESTE nomme, jamais un homme au hasard", () => {
+    const lohn = { profil: "lohn", konto: "p-rolle-lohn" };
+    const ma = { profil: "mitarbeiter", schirm: "ma/plan", anker: "bestaetigung.zeile" };
+    // 1. eingabe.maId, mitarbeiterId, ou maIds à UN seul élément
+    expect(maAusGeste({ eingabe: { maId: "m03" } })).toBe("p-vt2609-m03");
+    expect(maAusGeste({ eingabe: { mitarbeiterId: "M07" } })).toBe("p-vt2609-m07");
+    expect(maAusGeste({ eingabe: { maIds: ["m02"] } })).toBe("p-vt2609-m02");
+    expect(maAusGeste({ eingabe: { maIds: ["m02", "m03"] } })).toBe(null);      // deux hommes : on ne choisit pas
+    // 2. à défaut, le suffixe de l'id du geste (la convention du Drehbuch)
+    expect(maAusGeste({ id: "2026-12-03|einsatzleiter|schicht-planen|M01#v3" })).toBe("p-vt2609-m01");
+    expect(maAusGeste({ id: "2026-12-03|lohn|x|M07" })).toBe("p-vt2609-m07");
+    expect(maAusGeste({ id: "2026-12-03|lohn|x|M99" })).toBe(null);             // hors des quinze hommes du monde
+    expect(maAusGeste({ id: "2026-12-03|lohn|x" })).toBe(null);
+    expect(maAusGeste({})).toBe(null);
+    // le lecteur en hérite, et le refus garde son motif quand le geste ne dit rien
+    expect(kontoFuerLeser(ma, { id: "x|M05", akteur: lohn, eingabe: {} })).toBe("p-vt2609-m05");
+    expect(kontoFuerLeser(ma, { id: "x|M05", akteur: lohn, eingabe: { maId: "m09" } })).toBe("p-vt2609-m09");
+    expect(kontoFuerLeser({ ...ma, konto: "p-vt2609-m12" }, { id: "x|M05", akteur: lohn })).toBe("p-vt2609-m12");
+    expect(() => kontoFuerLeser(ma, { id: "x", akteur: lohn, eingabe: {} })).toThrow(/eingabe\.maId, ou l'id du geste/);
   });
 
   it("③ le dossier des états vit hors du dépôt, par défaut sous %USERPROFILE%\\JosanV10\\lauf4-state", () => {
