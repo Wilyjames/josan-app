@@ -1,0 +1,3415 @@
+[
+  {
+    "deckt": "funktion:BE|lohn|lohn-buero-eintragen",
+    "herkunft": "2026-11-26/lohn/4",
+    "art": "schreiben",
+    "tor": "bueroRepository.eintragen",
+    "torImSweep": true,
+    "torOrt": "src/modules/lohn/buero.js:208",
+    "aufruf": "src/modules/lohn/components/BueroTab.jsx:370",
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "lohn",
+    "lesen": [
+      {
+        "profil": "einsatzleiter",
+        "schirm": "lohnauto",
+        "anker": "einsatzleiter-lohn-suivi-lecture"
+      },
+      {
+        "profil": "lohn",
+        "schirm": "lohnauto",
+        "anker": "lohn-buero-pruefen"
+      },
+      {
+        "profil": "lohn",
+        "schirm": "lohnauto",
+        "anker": "lohn-nachweis-buero-baustelle"
+      }
+    ],
+    "sicher": true,
+    "notiz": "speichern l.368 → bueroRepository.eintragen({...form, akteur:wer}) à l.370 ; la ligne naît non validée et la paie ne la lit qu'après pruefen."
+  },
+  {
+    "deckt": "funktion:BE|lohn|lohn-buero-bearbeiten",
+    "herkunft": "2026-11-26/lohn/4",
+    "art": "schreiben",
+    "tor": "bueroRepository.bearbeiten",
+    "torImSweep": true,
+    "torOrt": "src/modules/lohn/buero.js:311",
+    "aufruf": "src/modules/lohn/components/BueroTab.jsx:721",
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "lohn",
+    "lesen": [
+      {
+        "profil": "lohn",
+        "schirm": "lohnauto",
+        "anker": "lohn-buero-pruefen"
+      },
+      {
+        "profil": "einsatzleiter",
+        "schirm": "lohnauto",
+        "anker": "einsatzleiter-lohn-suivi-lecture"
+      }
+    ],
+    "sicher": true,
+    "notiz": "formulaire de correction du BueroTab, await bueroRepository.bearbeiten({id, ...korrForm, ...}) à l.721 ; la ligne corrigée doit être revalidée."
+  },
+  {
+    "deckt": "funktion:BE|lohn|lohn-buero-pruefen",
+    "herkunft": "2026-11-26/lohn/4",
+    "art": "schreiben",
+    "tor": "bueroRepository.pruefen",
+    "torImSweep": true,
+    "torOrt": "src/modules/lohn/buero.js:373",
+    "aufruf": "src/modules/lohn/components/BueroTab.jsx:650",
+    "weitereTore": [
+      "bueroRepository.monatPruefen"
+    ],
+    "lesePorte": null,
+    "akteur": "lohn",
+    "lesen": [
+      {
+        "profil": "lohn",
+        "schirm": "lohnauto",
+        "anker": "lohn-buero-abschluss"
+      },
+      {
+        "profil": "einsatzleiter",
+        "schirm": "lohnauto",
+        "anker": "einsatzleiter-lohn-suivi-lecture"
+      },
+      {
+        "profil": "lohn",
+        "schirm": "lohnauto",
+        "anker": "lohn-nachweis-buero-baustelle"
+      }
+    ],
+    "sicher": true,
+    "notiz": "bouton ligne l.650 → pruefen(e.id, wer) ; le bouton « valider le mois » appelle monatPruefen à l.830 (deux gestes, même onglet)."
+  },
+  {
+    "deckt": "funktion:BE|lohn|lohn-buero-pruefung-aufheben",
+    "herkunft": "2026-11-26/lohn/4",
+    "art": "schreiben",
+    "tor": "bueroRepository.pruefungAufheben",
+    "torImSweep": true,
+    "torOrt": "src/modules/lohn/buero.js:463",
+    "aufruf": "src/modules/lohn/components/BueroTab.jsx:640",
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "lohn",
+    "lesen": [
+      {
+        "profil": "lohn",
+        "schirm": "lohnauto",
+        "anker": "lohn-buero-abschluss"
+      },
+      {
+        "profil": "einsatzleiter",
+        "schirm": "lohnauto",
+        "anker": "einsatzleiter-lohn-suivi-lecture"
+      }
+    ],
+    "sicher": true,
+    "notiz": "reprise de validation avec motif obligatoire, await bueroRepository.pruefungAufheben(e.id, aufhebenGrund, wer, drole, schreibRechte) à l.640."
+  },
+  {
+    "deckt": "funktion:BE|lohn|lohn-buero-corbeille",
+    "herkunft": "2026-11-26/lohn/4",
+    "art": "schreiben",
+    "tor": "bueroRepository.loeschen",
+    "torImSweep": true,
+    "torOrt": "src/modules/lohn/buero.js:244",
+    "aufruf": "src/modules/lohn/components/BueroTab.jsx:678",
+    "weitereTore": [
+      "bueroRepository.wiederherstellen"
+    ],
+    "lesePorte": null,
+    "akteur": "lohn",
+    "lesen": [
+      {
+        "profil": "lohn",
+        "schirm": "lohnauto",
+        "anker": "lohn-nachweis-buero-baustelle"
+      },
+      {
+        "profil": "einsatzleiter",
+        "schirm": "lohnauto",
+        "anker": "einsatzleiter-lohn-suivi-lecture"
+      }
+    ],
+    "sicher": true,
+    "notiz": "« × » → frage() puis bueroRepository.loeschen l.678 ; la restauration depuis la corbeille appelle wiederherstellen l.760."
+  },
+  {
+    "deckt": "funktion:BE|lohn|lohn-buero-konditionen",
+    "herkunft": "2026-11-26/lohn/4",
+    "art": "schreiben",
+    "tor": "bueroRepository.konditionSetzen",
+    "torImSweep": true,
+    "torOrt": "src/modules/lohn/buero.js:522",
+    "aufruf": "src/modules/lohn/components/BueroTab.jsx:379",
+    "weitereTore": [
+      "bueroRepository.konditionEntfernen"
+    ],
+    "lesePorte": null,
+    "akteur": "lohn",
+    "lesen": [
+      {
+        "profil": "lohn",
+        "schirm": "buero-kalender",
+        "anker": "U-BK-01"
+      },
+      {
+        "profil": "lohn",
+        "schirm": "lohnauto",
+        "anker": "lohn-buero-abschluss"
+      },
+      {
+        "profil": "einsatzleiter",
+        "schirm": "lohnauto",
+        "anker": "einsatzleiter-lohn-suivi-lecture"
+      }
+    ],
+    "sicher": true,
+    "notiz": "konditionSpeichern l.376 → bueroRepository.konditionSetzen(maId, patch, akteur, monat) à l.379 ; la suppression de la condition passe par konditionEntfernen l.418."
+  },
+  {
+    "deckt": "funktion:BE|lohn|lohn-buero-abschluss",
+    "herkunft": "2026-11-26/lohn/4",
+    "art": "schreiben",
+    "tor": "bueroRepository.monatSchliessen",
+    "torImSweep": true,
+    "torOrt": "src/modules/lohn/buero.js:582",
+    "aufruf": "src/modules/lohn/components/BueroTab.jsx:856",
+    "weitereTore": [
+      "bueroRepository.monatOeffnen"
+    ],
+    "lesePorte": null,
+    "akteur": "lohn",
+    "lesen": [
+      {
+        "profil": "lohn",
+        "schirm": "buero-kalender",
+        "anker": "U-BK-05"
+      },
+      {
+        "profil": "lohn",
+        "schirm": "lohnauto",
+        "anker": "lohn-buero-eintragen"
+      },
+      {
+        "profil": "einsatzleiter",
+        "schirm": "lohnauto",
+        "anker": "einsatzleiter-lohn-suivi-lecture"
+      }
+    ],
+    "sicher": true,
+    "notiz": "bouton « Monat schließen » l.856 → monatSchliessen(monat, wer, drole, schreibRechte) ; la réouverture avec motif appelle monatOeffnen l.812."
+  },
+  {
+    "deckt": "funktion:BE|lohn|lohn-monat-ouvrir",
+    "herkunft": "2026-11-26/lohn/5",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": "src/modules/lohn/components/LohnBereich.jsx:2306",
+    "weitereTore": [],
+    "lesePorte": "lohnRepository.freigaben",
+    "akteur": "lohn",
+    "lesen": [
+      {
+        "profil": "lohn",
+        "schirm": "lohnauto",
+        "anker": "lohn-monat-ouvrir"
+      },
+      {
+        "profil": "einsatzleiter",
+        "schirm": "lohnauto",
+        "anker": "einsatzleiter-lohn-suivi-lecture"
+      },
+      {
+        "profil": "gf",
+        "schirm": "lohnauto",
+        "anker": "chefin-lohn-freigeben"
+      }
+    ],
+    "sicher": true,
+    "notiz": "MonatTab monté par seg monat l.2306 dans la vue lohnauto (pas la vue legacy lohnmonat) ; lit les Freigaben (l.621), l'état Klärung et l'Abschluss, n'écrit rien."
+  },
+  {
+    "deckt": "funktion:BE|lohn|lohn-export-pdf",
+    "herkunft": "2026-11-26/lohn/5",
+    "art": "schreiben",
+    "tor": "lohnExportRepository.hinterlegen",
+    "torImSweep": true,
+    "torOrt": "src/modules/dateien/lohnexport.js:344",
+    "aufruf": "src/modules/lohn/components/LohnBereich.jsx:853",
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "lohn",
+    "lesen": [
+      {
+        "profil": "master",
+        "schirm": "datencenter",
+        "anker": "dcd-r2"
+      },
+      {
+        "profil": "gf",
+        "schirm": "lohnauto",
+        "anker": "chefin-lohn-export"
+      },
+      {
+        "profil": "lohn",
+        "schirm": "lohnauto",
+        "anker": "lohn-abschluss-schliessen"
+      }
+    ],
+    "sicher": true,
+    "notiz": "pdf() l.812 → exportSpur pdf l.853 → lohnExportAblegen → lohnExportRepository.hinterlegen : le fichier part en local mais une pièce est aussi déposée dans state:lohnexporte (le registre disait qu'on n'écrit rien)."
+  },
+  {
+    "deckt": "funktion:BE|lohn|lohn-export-excel",
+    "herkunft": "2026-11-26/lohn/5",
+    "art": "schreiben",
+    "tor": "lohnExportRepository.hinterlegen",
+    "torImSweep": true,
+    "torOrt": "src/modules/dateien/lohnexport.js:344",
+    "aufruf": "src/modules/lohn/components/LohnBereich.jsx:880",
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "lohn",
+    "lesen": [
+      {
+        "profil": "master",
+        "schirm": "datencenter",
+        "anker": "dcd-r2"
+      },
+      {
+        "profil": "gf",
+        "schirm": "lohnauto",
+        "anker": "chefin-lohn-export"
+      },
+      {
+        "profil": "lohn",
+        "schirm": "lohnauto",
+        "anker": "lohn-abschluss-schliessen"
+      }
+    ],
+    "sicher": true,
+    "notiz": "excel() l.858 → exportSpur excel l.880 → lohnExportAblegen → lohnExportRepository.hinterlegen ; même dépôt de pièce que le PDF."
+  },
+  {
+    "deckt": "funktion:BE|lohn|lohn-export-csv",
+    "herkunft": "2026-11-26/lohn/5",
+    "art": "schreiben",
+    "tor": "lohnExportRepository.hinterlegen",
+    "torImSweep": true,
+    "torOrt": "src/modules/dateien/lohnexport.js:344",
+    "aufruf": "src/modules/lohn/components/LohnBereich.jsx:722",
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "lohn",
+    "lesen": [
+      {
+        "profil": "master",
+        "schirm": "datencenter",
+        "anker": "dcd-r2"
+      },
+      {
+        "profil": "gf",
+        "schirm": "lohnauto",
+        "anker": "chefin-lohn-export"
+      },
+      {
+        "profil": "lohn",
+        "schirm": "lohnauto",
+        "anker": "lohn-abschluss-schliessen"
+      }
+    ],
+    "sicher": true,
+    "notiz": "csv() l.713 → exportSpur csv l.722 avec le texte du fichier comme empreinte → lohnExportRepository.hinterlegen ; contrairement au registre, une pièce est déposée."
+  },
+  {
+    "deckt": "funktion:BE|lohn|lohn-export-datev",
+    "herkunft": "2026-11-26/lohn/5",
+    "art": "schreiben",
+    "tor": "lohnExportRepository.hinterlegen",
+    "torImSweep": true,
+    "torOrt": "src/modules/dateien/lohnexport.js:344",
+    "aufruf": "src/modules/lohn/components/LohnBereich.jsx:770",
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "lohn",
+    "lesen": [
+      {
+        "profil": "master",
+        "schirm": "datencenter",
+        "anker": "dcd-r2"
+      },
+      {
+        "profil": "gf",
+        "schirm": "lohnauto",
+        "anker": "chefin-lohn-export"
+      },
+      {
+        "profil": "lohn",
+        "schirm": "lohnauto",
+        "anker": "lohn-abschluss-schliessen"
+      }
+    ],
+    "sicher": true,
+    "notiz": "datev() l.736 pose d'abord la question des hommes sans Freigabe puis exportSpur datev l.770 → lohnExportRepository.hinterlegen ; la pièce reste dans le Datencenter."
+  },
+  {
+    "deckt": "funktion:BE|lohn|lohn-freigeben",
+    "herkunft": "2026-11-26/lohn/5",
+    "art": "schreiben",
+    "tor": "lohnRepository.freigeben",
+    "torImSweep": true,
+    "torOrt": "src/modules/lohn/repository.js:542",
+    "aufruf": "src/modules/lohn/components/LohnBereich.jsx:683",
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "lohn",
+    "lesen": [
+      {
+        "profil": "lohn",
+        "schirm": "lohnauto",
+        "anker": "lohn-buero-eintragen"
+      },
+      {
+        "profil": "mitarbeiter",
+        "schirm": "profil",
+        "anker": "mitarbeiter-lohnabrechnung"
+      },
+      {
+        "profil": "lohn",
+        "schirm": "lohnauto",
+        "anker": "lohn-export-datev"
+      }
+    ],
+    "sicher": true,
+    "notiz": "bouton 💶 → freigeben(name) : sperrGruende, frage(), puis lohnRepository.freigeben({monat, mitarbeiterId, lohnRes: res, ...}) à l.683."
+  },
+  {
+    "deckt": "funktion:BE|lohn|lohn-freigabe-zurueck",
+    "herkunft": "2026-11-26/lohn/5",
+    "art": "schreiben",
+    "tor": "lohnRepository.freigabeZuruecknehmen",
+    "torImSweep": true,
+    "torOrt": "src/modules/lohn/repository.js:599",
+    "aufruf": "src/modules/lohn/components/LohnBereich.jsx:695",
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "lohn",
+    "lesen": [
+      {
+        "profil": "lohn",
+        "schirm": "lohnauto",
+        "anker": "lohn-buero-bearbeiten"
+      },
+      {
+        "profil": "lohn",
+        "schirm": "lohnauto",
+        "anker": "lohn-freigeben"
+      },
+      {
+        "profil": "mitarbeiter",
+        "schirm": "profil",
+        "anker": "mitarbeiter-lohnabrechnung"
+      }
+    ],
+    "sicher": true,
+    "notiz": "freigabeZurueck(name) : frage() avec motif obligatoire puis lohnRepository.freigabeZuruecknehmen({monat, mitarbeiterId, grund, ...}) à l.695."
+  },
+  {
+    "deckt": "funktion:BE|lohn|lohn-pruefassistent",
+    "herkunft": "2026-11-26/lohn/5",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": "src/modules/lohn/components/LohnBereich.jsx:890",
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "lohn",
+    "lesen": [
+      {
+        "profil": "lohn",
+        "schirm": "lohnauto",
+        "anker": "lohn-pruefassistent"
+      },
+      {
+        "profil": "lohn",
+        "schirm": "lohnauto",
+        "anker": "lohn-abschluss-schliessen"
+      },
+      {
+        "profil": "gf",
+        "schirm": "monat",
+        "anker": "chefin-monat-schliessen"
+      }
+    ],
+    "sicher": true,
+    "notiz": "PruefassistentPanel monté l.890 sur le res déjà calculé par MonatTab ; calcul pur, aucune porte de lecture ni d'écriture."
+  },
+  {
+    "deckt": "funktion:BE|lohn|lohn-suche-globale",
+    "herkunft": "2026-11-26/lohn/6",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": "src/modules/lohn/components/LohnBereich.jsx:2303",
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "lohn",
+    "lesen": [
+      {
+        "profil": "lohn",
+        "schirm": "lohnauto",
+        "anker": "lohn-suche-globale"
+      },
+      {
+        "profil": "lohn",
+        "schirm": "lohnauto",
+        "anker": "lohn-monat-ouvrir"
+      }
+    ],
+    "sicher": true,
+    "notiz": "un seul état suche (useState l.2175) filtre les sept onglets via onChange l.2303 ; filtre local, rien n'est écrit."
+  },
+  {
+    "deckt": "funktion:BE|verwaltung|verwaltung-abwesenheit-telefonisch",
+    "herkunft": "2026-11-26/verwaltung/1",
+    "art": "schreiben",
+    "tor": "abwesenheitTor.erfassen",
+    "torImSweep": true,
+    "torOrt": "src/modules/abwesenheit/repository.js:97",
+    "aufruf": "src/legacy/App.jsx:12820",
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "verwaltung",
+    "lesen": [
+      {
+        "profil": "teamleiter",
+        "schirm": "antr",
+        "anker": "teamleiter-antrag-urlaub"
+      },
+      {
+        "profil": "einsatzleiter",
+        "schirm": "abwesenheiten",
+        "anker": "einsatzleiter-freigabe-decider"
+      },
+      {
+        "profil": "mitarbeiter",
+        "schirm": "stunden",
+        "anker": "mitarbeiter-stunden"
+      }
+    ],
+    "sicher": true,
+    "notiz": "« Erfassen » appelle abwesenheitTor.erfassen({neu, schreibe:setAntraege}) à l.12820 ; le registre le classe R mais la porte relit l'état frais puis écrit la liste par l'écrivain injecté, et l'écran journalise et sonne ensuite."
+  },
+  {
+    "deckt": "funktion:BE|verwaltung|verwaltung-dokumenttyp-pflicht",
+    "herkunft": "2026-11-26/verwaltung/2",
+    "art": "schreiben",
+    "tor": "verwaltungRepository.dokumentTypPflichtUmschalten",
+    "torImSweep": true,
+    "torOrt": "src/modules/verwaltung/repository.js:3032",
+    "aufruf": "src/modules/verwaltung/components/VerwaltungBereich.jsx:563",
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "verwaltung",
+    "lesen": [
+      {
+        "profil": "einsatzleiter",
+        "schirm": "plan",
+        "anker": "einsatzleiter-plan-equipe-affecter"
+      },
+      {
+        "profil": "verwaltung",
+        "schirm": "dokumente",
+        "anker": "verwaltung-radare-dokumente"
+      }
+    ],
+    "sicher": true,
+    "notiz": "pflichtUmschalten(t) → vw.dokumentTypPflichtUmschalten(t.id, verlaufAkteur()) à l.563 ; le drapeau Pflicht pilote istVoraussetzung donc la garde de planification."
+  },
+  {
+    "deckt": "funktion:BE|verwaltung|verwaltung-dokumenttyp-warnung",
+    "herkunft": "2026-11-26/verwaltung/2",
+    "art": "schreiben",
+    "tor": "verwaltungRepository.dokumentTypSpeichern",
+    "torImSweep": true,
+    "torOrt": "src/modules/verwaltung/repository.js:3000",
+    "aufruf": "src/modules/verwaltung/components/VerwaltungBereich.jsx:542",
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "verwaltung",
+    "lesen": [
+      {
+        "profil": "verwaltung",
+        "schirm": "dokumente",
+        "anker": "verwaltung-radare-dokumente"
+      },
+      {
+        "profil": "einsatzleiter",
+        "schirm": "plan",
+        "anker": "einsatzleiter-plan-equipe-affecter"
+      }
+    ],
+    "sicher": true,
+    "notiz": "le champ warnungTage du formulaire du type part avec speichern() → vw.dokumentTypSpeichern(form) à l.542 ; dokumentAblaufMelden (l.2718) relit ces paliers."
+  },
+  {
+    "deckt": "funktion:BE|verwaltung|verwaltung-dokumenttyp-loeschen-retour",
+    "herkunft": "2026-11-26/verwaltung/2",
+    "art": "schreiben",
+    "tor": "verwaltungRepository.dokumentTypLoeschen",
+    "torImSweep": true,
+    "torOrt": "src/modules/verwaltung/repository.js:3016",
+    "aufruf": "src/modules/verwaltung/components/VerwaltungBereich.jsx:593",
+    "weitereTore": [
+      "verwaltungRepository.dokumentTypWiederherstellen"
+    ],
+    "lesePorte": null,
+    "akteur": "verwaltung",
+    "lesen": [
+      {
+        "profil": "verwaltung",
+        "schirm": "dokumente",
+        "anker": "verwaltung-dokument-hinzufuegen"
+      },
+      {
+        "profil": "einsatzleiter",
+        "schirm": "plan",
+        "anker": "einsatzleiter-plan-equipe-affecter"
+      }
+    ],
+    "sicher": true,
+    "notiz": "🗑 → frage() avec motif puis vw.dokumentTypLoeschen(t.id, akteur, motif) l.593 ; le retour de corbeille appelle dokumentTypWiederherstellen l.775."
+  },
+  {
+    "deckt": "funktion:BE|verwaltung|verwaltung-psa-artikel",
+    "herkunft": "2026-11-26/verwaltung/3",
+    "art": "schreiben",
+    "tor": "verwaltungRepository.psaArtikelSpeichern",
+    "torImSweep": true,
+    "torOrt": "src/modules/verwaltung/repository.js:3126",
+    "aufruf": "src/modules/verwaltung/components/VerwaltungBereich.jsx:2371",
+    "weitereTore": [
+      "verwaltungRepository.psaArtikelLoeschen",
+      "verwaltungRepository.psaArtikelWiederherstellen"
+    ],
+    "lesePorte": null,
+    "akteur": "verwaltung",
+    "lesen": [
+      {
+        "profil": "verwaltung",
+        "schirm": "psakleidung",
+        "anker": "verwaltung-psa-bestellung-anlegen"
+      },
+      {
+        "profil": "mitarbeiter",
+        "schirm": "plan",
+        "anker": "mitarbeiter-psa"
+      }
+    ],
+    "sicher": true,
+    "notiz": "formulaire article → vw.psaArtikelSpeichern(artForm) l.2371 ; la corbeille appelle psaArtikelLoeschen l.2387 et psaArtikelWiederherstellen l.2617."
+  },
+  {
+    "deckt": "funktion:BE|verwaltung|verwaltung-psa-bestellung-anlegen",
+    "herkunft": "2026-11-26/verwaltung/3",
+    "art": "schreiben",
+    "tor": "verwaltungRepository.psaBestellungSpeichern",
+    "torImSweep": true,
+    "torOrt": "src/modules/verwaltung/repository.js:3129",
+    "aufruf": "src/modules/verwaltung/components/VerwaltungBereich.jsx:2392",
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "verwaltung",
+    "lesen": [
+      {
+        "profil": "verwaltung",
+        "schirm": "psakleidung",
+        "anker": "verwaltung-psa-livraison"
+      },
+      {
+        "profil": "verwaltung",
+        "schirm": "psakleidung",
+        "anker": "verwaltung-psa-bestellung-loeschen-retour"
+      }
+    ],
+    "sicher": true,
+    "notiz": "Speichern → vw.psaBestellungSpeichern({...bestForm, betrag}) l.2392 ; la commande reste offen et ne coûte rien avant la livraison."
+  },
+  {
+    "deckt": "funktion:BE|verwaltung|verwaltung-psa-livraison",
+    "herkunft": "2026-11-26/verwaltung/3",
+    "art": "schreiben",
+    "tor": "verwaltungRepository.psaBestellungLiefern",
+    "torImSweep": true,
+    "torOrt": "src/modules/verwaltung/repository.js:3130",
+    "aufruf": "src/modules/verwaltung/components/VerwaltungBereich.jsx:2399",
+    "weitereTore": [
+      "verwaltungRepository.psaLieferungStornieren"
+    ],
+    "lesePorte": null,
+    "akteur": "verwaltung",
+    "lesen": [
+      {
+        "profil": "statistiker",
+        "schirm": "statkosten",
+        "anker": "statistiker-remontees"
+      },
+      {
+        "profil": "verwaltung",
+        "schirm": "psakleidung",
+        "anker": "verwaltung-psa-artikel"
+      },
+      {
+        "profil": "mitarbeiter",
+        "schirm": "plan",
+        "anker": "mitarbeiter-psa"
+      }
+    ],
+    "sicher": true,
+    "notiz": "✓ Buchen → vw.psaBestellungLiefern(b.id) l.2399 (stock et coût) ; le retour passe par psaLieferungStornieren l.2589 avec motif."
+  },
+  {
+    "deckt": "funktion:BE|verwaltung|verwaltung-psa-bestellung-loeschen-retour",
+    "herkunft": "2026-11-26/verwaltung/3",
+    "art": "schreiben",
+    "tor": "verwaltungRepository.psaBestellungLoeschen",
+    "torImSweep": true,
+    "torOrt": "src/modules/verwaltung/repository.js:3141",
+    "aufruf": "src/modules/verwaltung/components/VerwaltungBereich.jsx:2416",
+    "weitereTore": [
+      "verwaltungRepository.psaBestellungWiederherstellen"
+    ],
+    "lesePorte": null,
+    "akteur": "verwaltung",
+    "lesen": [
+      {
+        "profil": "verwaltung",
+        "schirm": "psakleidung",
+        "anker": "verwaltung-psa-livraison"
+      },
+      {
+        "profil": "statistiker",
+        "schirm": "statkosten",
+        "anker": "statistiker-remontees"
+      }
+    ],
+    "sicher": true,
+    "notiz": "🗑 → frage() puis vw.psaBestellungLoeschen(id, {grund, akteur}) l.2416 ; ↩ appelle psaBestellungWiederherstellen l.2641."
+  },
+  {
+    "deckt": "funktion:BE|verwaltung|verwaltung-funktionen",
+    "herkunft": "2026-11-26/verwaltung/4",
+    "art": "schreiben",
+    "tor": "verwaltungRepository.funktionenSetzen",
+    "torImSweep": true,
+    "torOrt": "src/modules/verwaltung/repository.js:3123",
+    "aufruf": "src/modules/verwaltung/components/VerwaltungBereich.jsx:940",
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "verwaltung",
+    "lesen": [
+      {
+        "profil": "einsatzleiter",
+        "schirm": "plan",
+        "anker": "einsatzleiter-plan-equipe-affecter"
+      },
+      {
+        "profil": "verwaltung",
+        "schirm": "dokumente",
+        "anker": "verwaltung-radare-dokumente"
+      }
+    ],
+    "sicher": true,
+    "notiz": "speichernFn() filtre par normCodes puis vw.funktionenSetzen(maId, gueltig) l.940 ; le texte hors catalogue est refusé avant la porte."
+  },
+  {
+    "deckt": "funktion:BE|verwaltung|verwaltung-dokument-hinzufuegen",
+    "herkunft": "2026-11-26/verwaltung/4",
+    "art": "schreiben",
+    "tor": "verwaltungRepository.dokumentSpeichern",
+    "torImSweep": true,
+    "torOrt": "src/modules/verwaltung/repository.js:3053",
+    "aufruf": "src/modules/verwaltung/components/VerwaltungBereich.jsx:968",
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "verwaltung",
+    "lesen": [
+      {
+        "profil": "verwaltung",
+        "schirm": "dokumente",
+        "anker": "verwaltung-radare-dokumente"
+      },
+      {
+        "profil": "einsatzleiter",
+        "schirm": "plan",
+        "anker": "einsatzleiter-plan-equipe-affecter"
+      }
+    ],
+    "sicher": true,
+    "notiz": "Speichern du formulaire Unterlagenkasten → vw.dokumentSpeichern({...form, mitarbeiterId}) l.968 ; le même verbe sert au dépôt médical (l.2229)."
+  },
+  {
+    "deckt": "funktion:BE|verwaltung|verwaltung-dokument-pruefen",
+    "herkunft": "2026-11-26/verwaltung/4",
+    "art": "schreiben",
+    "tor": "verwaltungRepository.dokumentPruefen",
+    "torImSweep": true,
+    "torOrt": "src/modules/verwaltung/repository.js:3069",
+    "aufruf": "src/modules/verwaltung/components/VerwaltungBereich.jsx:1023",
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "verwaltung",
+    "lesen": [
+      {
+        "profil": "lohn",
+        "schirm": "lohnauto",
+        "anker": "lohn-freigeben"
+      },
+      {
+        "profil": "einsatzleiter",
+        "schirm": "plan",
+        "anker": "einsatzleiter-plan-equipe-affecter"
+      },
+      {
+        "profil": "verwaltung",
+        "schirm": "dokumente",
+        "anker": "verwaltung-radare-dokumente"
+      }
+    ],
+    "sicher": true,
+    "notiz": "trois boutons geprüft/unklar/ungültig → vw.dokumentPruefen({id, status, akteur, notiz}) l.1023, avec frage() de motif hors geprüft."
+  },
+  {
+    "deckt": "funktion:BE|verwaltung|verwaltung-dokument-entfernen-retour",
+    "herkunft": "2026-11-26/verwaltung/4",
+    "art": "schreiben",
+    "tor": "verwaltungRepository.dokumentLoeschen",
+    "torImSweep": true,
+    "torOrt": "src/modules/verwaltung/repository.js:3063",
+    "aufruf": "src/modules/verwaltung/components/VerwaltungBereich.jsx:992",
+    "weitereTore": [
+      "verwaltungRepository.dokumentWiederherstellen"
+    ],
+    "lesePorte": null,
+    "akteur": "verwaltung",
+    "lesen": [
+      {
+        "profil": "verwaltung",
+        "schirm": "dokumente",
+        "anker": "verwaltung-radare-dokumente"
+      },
+      {
+        "profil": "einsatzleiter",
+        "schirm": "plan",
+        "anker": "einsatzleiter-plan-equipe-affecter"
+      }
+    ],
+    "sicher": true,
+    "notiz": "🗑 → frage() puis vw.dokumentLoeschen(id, {akteur, grund}) l.992 ; ↩ appelle dokumentWiederherstellen l.1236."
+  },
+  {
+    "deckt": "funktion:BE|statistiker|statistiker-eigene-kosten-erfassen",
+    "herkunft": "2026-11-26/statistiker/0",
+    "art": "schreiben",
+    "tor": "statistikRepository.eigeneKostenSpeichern",
+    "torImSweep": true,
+    "torOrt": "src/modules/statistik/repository.js:849",
+    "aufruf": "src/modules/statistik/components/StatistikBereich.jsx:1308",
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "statistiker",
+    "lesen": [
+      {
+        "profil": "statistiker",
+        "schirm": "statzuord",
+        "anker": "statistiker-vorschlag-entscheiden"
+      },
+      {
+        "profil": "statistiker",
+        "schirm": "statkosten",
+        "anker": "statistiker-kostenmodell-aendern"
+      },
+      {
+        "profil": "gf",
+        "schirm": "rentab",
+        "anker": "chefin-rentab-defizit"
+      }
+    ],
+    "sicher": true,
+    "notiz": "speichern() → st.eigeneKostenSpeichern({...form, betrag, akteur, drole, grund}) l.1308 (hooks.js:185 → statistikRepository.eigeneKostenSpeichern) ; la position naît en Vorschlag ouvert."
+  },
+  {
+    "deckt": "funktion:BE|statistiker|statistiker-eigene-kosten-korrigieren",
+    "herkunft": "2026-11-26/statistiker/0",
+    "art": "schreiben",
+    "tor": "statistikRepository.eigeneKostenSpeichern",
+    "torImSweep": true,
+    "torOrt": "src/modules/statistik/repository.js:849",
+    "aufruf": "src/modules/statistik/components/StatistikBereich.jsx:1308",
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "statistiker",
+    "lesen": [
+      {
+        "profil": "statistiker",
+        "schirm": "rentab",
+        "anker": "statistiker-rentab-analysieren"
+      },
+      {
+        "profil": "gf",
+        "schirm": "rentab",
+        "anker": "chefin-rentab-defizit"
+      }
+    ],
+    "sicher": true,
+    "notiz": "✏ bearbeiten(k) l.1318 remplit le formulaire, puis le même speichern() avec form.id et un motif obligatoire (frage) → même porte eigeneKostenSpeichern l.1308."
+  },
+  {
+    "deckt": "funktion:BE|statistiker|statistiker-eigene-kosten-loeschen",
+    "herkunft": "2026-11-26/statistiker/0",
+    "art": "schreiben",
+    "tor": "statistikRepository.eigeneKostenLoeschen",
+    "torImSweep": true,
+    "torOrt": "src/modules/statistik/repository.js:897",
+    "aufruf": "src/modules/statistik/components/StatistikBereich.jsx:1342",
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "statistiker",
+    "lesen": [
+      {
+        "profil": "statistiker",
+        "schirm": "statkosten",
+        "anker": "statistiker-eigene-kosten-wiederherstellen"
+      },
+      {
+        "profil": "gf",
+        "schirm": "rentab",
+        "anker": "chefin-rentab-defizit"
+      }
+    ],
+    "sicher": true,
+    "notiz": "« Löschen » → frage() gefahr puis st.eigeneKostenLoeschen(k.id, akteur, {drole, grund}) l.1342 (hooks.js:192) ; la position passe au Papierkorb du même écran."
+  },
+  {
+    "deckt": "funktion:BE|statistiker|statistiker-eigene-kosten-wiederherstellen",
+    "herkunft": "2026-11-26/statistiker/0",
+    "art": "schreiben",
+    "tor": "statistikRepository.eigeneKostenWiederherstellen",
+    "torImSweep": true,
+    "torOrt": "src/modules/statistik/repository.js:898",
+    "aufruf": "src/modules/statistik/components/StatistikBereich.jsx:1355",
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "statistiker",
+    "lesen": [
+      {
+        "profil": "statistiker",
+        "schirm": "rentab",
+        "anker": "statistiker-rentab-analysieren"
+      },
+      {
+        "profil": "gf",
+        "schirm": "rentab",
+        "anker": "chefin-rentab-defizit"
+      }
+    ],
+    "sicher": true,
+    "notiz": "PAPIERKORB ↩ → frage() puis st.eigeneKostenWiederherstellen({id, akteur, drole, grund}) l.1355 (hooks.js:193)."
+  },
+  {
+    "deckt": "funktion:BE|statistiker|statistiker-remontees",
+    "herkunft": "2026-11-26/statistiker/0",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": "src/modules/statistik/hooks.js:110",
+    "weitereTore": [],
+    "lesePorte": "statistikRepository.uebersicht",
+    "akteur": "statistiker",
+    "lesen": [
+      {
+        "profil": "statistiker",
+        "schirm": "statkosten",
+        "anker": "statistiker-remontees"
+      },
+      {
+        "profil": "statistiker",
+        "schirm": "statzuord",
+        "anker": "statistiker-vorschlag-entscheiden"
+      },
+      {
+        "profil": "gf",
+        "schirm": "statzuord",
+        "anker": "chefin-kosten-zuordnung"
+      }
+    ],
+    "sicher": true,
+    "notiz": "st.verwaltungKosten et st.fuhrparkKosten viennent de statistikRepository.uebersicht (hooks.js:110) qui agrège les écritures d'autres modules ; l'écran n'écrit rien."
+  },
+  {
+    "deckt": "funktion:BE|statistiker|statistiker-alarme",
+    "herkunft": "2026-11-26/statistiker/1",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": "src/modules/statistik/components/WirtschaftCockpit.jsx:73",
+    "weitereTore": [],
+    "lesePorte": "entscheidungRepository.liste",
+    "akteur": "statistiker",
+    "lesen": [
+      {
+        "profil": "statistiker",
+        "schirm": "rentab",
+        "anker": "statistiker-alarme"
+      },
+      {
+        "profil": "statistiker",
+        "schirm": "rentab",
+        "anker": "statistiker-entscheidung-vorschlagen"
+      },
+      {
+        "profil": "gf",
+        "schirm": "rentab",
+        "anker": "chefin-rentab-defizit"
+      }
+    ],
+    "sicher": true,
+    "notiz": "les alarmes sont calculées (wirtschaftsAlarme) à partir de la liste des Entscheidungen lue l.73 et des Regeln l.74 ; le clic ne fait qu'ouvrir la ligne."
+  },
+  {
+    "deckt": "funktion:BE|statistiker|statistiker-pilotage",
+    "herkunft": "2026-11-26/statistiker/1",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": "src/modules/statistik/components/WirtschaftCockpit.jsx:74",
+    "weitereTore": [],
+    "lesePorte": "wirtschaftRegelnRepository.lesen",
+    "akteur": "statistiker",
+    "lesen": [
+      {
+        "profil": "statistiker",
+        "schirm": "rentab",
+        "anker": "statistiker-pilotage"
+      },
+      {
+        "profil": "statistiker",
+        "schirm": "defizit",
+        "anker": "statistiker-defizit"
+      },
+      {
+        "profil": "gf",
+        "schirm": "rentab",
+        "anker": "chefin-rentab-defizit"
+      }
+    ],
+    "sicher": true,
+    "notiz": "table du Baustellen-Pilotage triée par pilotUebersicht avec les seuils lus par wirtschaftRegelnRepository.lesen l.74 ; l'ouverture d'une ligne est un état local."
+  },
+  {
+    "deckt": "funktion:BE|statistiker|statistiker-entscheidung-vorschlagen",
+    "herkunft": "2026-11-26/statistiker/1",
+    "art": "schreiben",
+    "tor": "entscheidungRepository.vorschlagen",
+    "torImSweep": true,
+    "torOrt": "src/modules/statistik/entscheidungen.js:60",
+    "aufruf": "src/modules/statistik/components/WirtschaftCockpit.jsx:528",
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "statistiker",
+    "lesen": [
+      {
+        "profil": "gf",
+        "schirm": "rentab",
+        "anker": "chefin-rentab-defizit"
+      },
+      {
+        "profil": "statistiker",
+        "schirm": "rentab",
+        "anker": "statistiker-entscheidung-korrigieren"
+      }
+    ],
+    "sicher": true,
+    "notiz": "« Vorschlagen » l.836 → entscheidungRepository.vorschlagen({...neuForm, baustelle}, akteur) l.528 ; la porte sonne dispo:<drole du responsable> avec ziel rentab."
+  },
+  {
+    "deckt": "funktion:BE|statistiker|statistiker-entscheidung-korrigieren",
+    "herkunft": "2026-11-26/statistiker/1",
+    "art": "schreiben",
+    "tor": "entscheidungRepository.korrigieren",
+    "torImSweep": true,
+    "torOrt": "src/modules/statistik/entscheidungen.js:150",
+    "aufruf": "src/modules/statistik/components/WirtschaftCockpit.jsx:597",
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "statistiker",
+    "lesen": [
+      {
+        "profil": "statistiker",
+        "schirm": "rentab",
+        "anker": "statistiker-entscheidung-vorschlagen"
+      },
+      {
+        "profil": "gf",
+        "schirm": "rentab",
+        "anker": "chefin-rentab-defizit"
+      }
+    ],
+    "sicher": true,
+    "notiz": "formulaire prérempli puis frage() de motif et entscheidungRepository.korrigieren({id, ...}) l.597 ; seul un Vorschlag non encore tranché se corrige."
+  },
+  {
+    "deckt": "funktion:BE|statistiker|statistiker-wirtschaftsregeln-aendern",
+    "herkunft": "2026-11-26/statistiker/1",
+    "art": "schreiben",
+    "tor": "wirtschaftRegelnRepository.setzen",
+    "torImSweep": true,
+    "torOrt": "src/modules/statistik/entscheidungen.js:248",
+    "aufruf": "src/modules/statistik/components/WirtschaftCockpit.jsx:254",
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "statistiker",
+    "lesen": [
+      {
+        "profil": "statistiker",
+        "schirm": "rentab",
+        "anker": "statistiker-pilotage"
+      },
+      {
+        "profil": "statistiker",
+        "schirm": "defizit",
+        "anker": "statistiker-defizit"
+      },
+      {
+        "profil": "gf",
+        "schirm": "rentab",
+        "anker": "chefin-rentab-defizit"
+      }
+    ],
+    "sicher": true,
+    "notiz": "« Regeln ändern » → wirtschaftRegelnRepository.setzen(regelForm, akteur) l.254 ; les seuils Grün/Orange recolorent baustellenStatus partout."
+  },
+  {
+    "deckt": "funktion:BE|statistiker|statistiker-wirtschaftsregeln-reset",
+    "herkunft": "2026-11-26/statistiker/1",
+    "art": "schreiben",
+    "tor": "wirtschaftRegelnRepository.zuruecksetzen",
+    "torImSweep": true,
+    "torOrt": "src/modules/statistik/entscheidungen.js:285",
+    "aufruf": "src/modules/statistik/components/WirtschaftCockpit.jsx:284",
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "statistiker",
+    "lesen": [
+      {
+        "profil": "statistiker",
+        "schirm": "rentab",
+        "anker": "statistiker-pilotage"
+      },
+      {
+        "profil": "statistiker",
+        "schirm": "defizit",
+        "anker": "statistiker-defizit"
+      },
+      {
+        "profil": "gf",
+        "schirm": "rentab",
+        "anker": "chefin-rentab-defizit"
+      }
+    ],
+    "sicher": true,
+    "notiz": "« Auf Standard zurücksetzen » → frage() gefahr avec motif puis wirtschaftRegelnRepository.zuruecksetzen({akteur, grund}) l.284."
+  },
+  {
+    "deckt": "funktion:BE|statistiker|statistiker-simulation",
+    "herkunft": "2026-11-26/statistiker/1",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": "src/modules/statistik/components/WirtschaftCockpit.jsx:516",
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "statistiker",
+    "lesen": [
+      {
+        "profil": "statistiker",
+        "schirm": "rentab",
+        "anker": "statistiker-simulation"
+      },
+      {
+        "profil": "statistiker",
+        "schirm": "rentab",
+        "anker": "statistiker-entscheidung-vorschlagen"
+      }
+    ],
+    "sicher": true,
+    "notiz": "simulation({erloes, kosten, massnahmen}) l.516 est une fonction pure du BaustellenDetail, les Maßnahmen restent en état React ; aucune porte."
+  },
+  {
+    "deckt": "funktion:BE|verwaltung|verwaltung-dokument-endgueltig",
+    "herkunft": "2026-11-27/verwaltung/3",
+    "art": "schreiben",
+    "tor": "verwaltungRepository.dokumentEndgueltigLoeschen",
+    "torImSweep": true,
+    "torOrt": "src/modules/verwaltung/repository.js:3065",
+    "aufruf": "src/modules/verwaltung/components/VerwaltungBereich.jsx:1255",
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "verwaltung",
+    "lesen": [
+      {
+        "profil": "verwaltung",
+        "schirm": "dokumente",
+        "anker": "verwaltung-dokument-entfernen-retour"
+      },
+      {
+        "profil": "master",
+        "schirm": "datencenter",
+        "anker": "dcf-r1"
+      }
+    ],
+    "sicher": true,
+    "notiz": "« Endgültig löschen » de la liste archivée → onGrund → vw.dokumentEndgueltigLoeschen({id, grund, akteur, drole}) l.1255 ; la purge Art. 17 ne se rattrape plus."
+  },
+  {
+    "deckt": "funktion:BE|verwaltung|verwaltung-kosten-erfassen",
+    "herkunft": "2026-11-27/verwaltung/4",
+    "art": "schreiben",
+    "tor": "verwaltungRepository.kostenSpeichern",
+    "torImSweep": true,
+    "torOrt": "src/modules/verwaltung/repository.js:3109",
+    "aufruf": "src/modules/verwaltung/components/VerwaltungBereich.jsx:1917",
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "verwaltung",
+    "lesen": [
+      {
+        "profil": "statistiker",
+        "schirm": "statkosten",
+        "anker": "statistiker-remontees"
+      },
+      {
+        "profil": "statistiker",
+        "schirm": "statzuord",
+        "anker": "statistiker-vorschlag-entscheiden"
+      }
+    ],
+    "sicher": true,
+    "notiz": "« ＋ Kostenposition » → vw.kostenSpeichern({...form, betrag}) l.1917 (hooks.js:125) ; la position remonte chez le Statistiker comme Vorschlag ouvert."
+  },
+  {
+    "deckt": "funktion:BE|verwaltung|verwaltung-verpflegung-baustelle",
+    "herkunft": "2026-11-27/verwaltung/4",
+    "art": "schreiben",
+    "tor": "verwaltungRepository.kostenSpeichern",
+    "torImSweep": true,
+    "torOrt": "src/modules/verwaltung/repository.js:3109",
+    "aufruf": "src/modules/verwaltung/components/VerwaltungBereich.jsx:1902",
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "verwaltung",
+    "lesen": [
+      {
+        "profil": "statistiker",
+        "schirm": "statkosten",
+        "anker": "statistiker-remontees"
+      },
+      {
+        "profil": "statistiker",
+        "schirm": "statzuord",
+        "anker": "statistiker-vorschlag-entscheiden"
+      }
+    ],
+    "sicher": true,
+    "notiz": "le « ＋ » de la ligne chantier appelle vw.kostenSpeichern avec kategorie verpflegung et la Baustelle nommée l.1902 ; même porte que la Kostenposition libre."
+  },
+  {
+    "deckt": "funktion:BE|verwaltung|verwaltung-kosten-loeschen-retour",
+    "herkunft": "2026-11-27/verwaltung/4",
+    "art": "schreiben",
+    "tor": "verwaltungRepository.kostenLoeschen",
+    "torImSweep": true,
+    "torOrt": "src/modules/verwaltung/repository.js:3119",
+    "aufruf": "src/modules/verwaltung/components/VerwaltungBereich.jsx:1935",
+    "weitereTore": [
+      "verwaltungRepository.kostenWiederherstellen"
+    ],
+    "lesePorte": null,
+    "akteur": "verwaltung",
+    "lesen": [
+      {
+        "profil": "statistiker",
+        "schirm": "statkosten",
+        "anker": "statistiker-remontees"
+      },
+      {
+        "profil": "statistiker",
+        "schirm": "statzuord",
+        "anker": "statistiker-vorschlag-entscheiden"
+      }
+    ],
+    "sicher": true,
+    "notiz": "🗑 → frage() puis vw.kostenLoeschen(id, {grund, akteur}) l.1935 ; ↩ appelle kostenWiederherstellen l.2137."
+  },
+  {
+    "deckt": "funktion:BE|verwaltung|verwaltung-schulung-anlegen",
+    "herkunft": "2026-11-27/verwaltung/5",
+    "art": "schreiben",
+    "tor": "verwaltungRepository.schulungSpeichern",
+    "torImSweep": true,
+    "torOrt": "src/modules/verwaltung/repository.js:3074",
+    "aufruf": "src/modules/verwaltung/components/VerwaltungBereich.jsx:1294",
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "verwaltung",
+    "lesen": [
+      {
+        "profil": "einsatzleiter",
+        "schirm": "plan",
+        "anker": "einsatzleiter-plan-equipe-affecter"
+      },
+      {
+        "profil": "statistiker",
+        "schirm": "statkosten",
+        "anker": "statistiker-remontees"
+      }
+    ],
+    "sicher": true,
+    "notiz": "« ＋ Schulung » → vw.schulungSpeichern({...form, kosten}) l.1294 ; la même porte sert la chaîne unterweisungen_zuweisen (lib/ketten/aufnahme.js:55)."
+  },
+  {
+    "deckt": "funktion:BE|verwaltung|verwaltung-schulung-bezahlt",
+    "herkunft": "2026-11-27/verwaltung/5",
+    "art": "schreiben",
+    "tor": "verwaltungRepository.schulungSpeichern",
+    "torImSweep": true,
+    "torOrt": "src/modules/verwaltung/repository.js:3074",
+    "aufruf": "src/modules/verwaltung/components/VerwaltungBereich.jsx:1419",
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "verwaltung",
+    "lesen": [
+      {
+        "profil": "statistiker",
+        "schirm": "statkosten",
+        "anker": "statistiker-remontees"
+      },
+      {
+        "profil": "statistiker",
+        "schirm": "statzuord",
+        "anker": "statistiker-vorschlag-entscheiden"
+      }
+    ],
+    "sicher": true,
+    "notiz": "« ⏳ offen, bezahlt? » → onClick l.1419 : vw.schulungSpeichern({...s, bezahlt: «bezahlt»}), donc la même porte de sauvegarde que la création."
+  },
+  {
+    "deckt": "funktion:BE|verwaltung|verwaltung-schulung-loeschen-retour",
+    "herkunft": "2026-11-27/verwaltung/5",
+    "art": "schreiben",
+    "tor": "verwaltungRepository.schulungLoeschen",
+    "torImSweep": true,
+    "torOrt": "src/modules/verwaltung/repository.js:3082",
+    "aufruf": "src/modules/verwaltung/components/VerwaltungBereich.jsx:1313",
+    "weitereTore": [
+      "verwaltungRepository.schulungWiederherstellen"
+    ],
+    "lesePorte": null,
+    "akteur": "verwaltung",
+    "lesen": [
+      {
+        "profil": "einsatzleiter",
+        "schirm": "plan",
+        "anker": "einsatzleiter-plan-equipe-affecter"
+      },
+      {
+        "profil": "statistiker",
+        "schirm": "statkosten",
+        "anker": "statistiker-remontees"
+      }
+    ],
+    "sicher": true,
+    "notiz": "🗑 → vw.schulungLoeschen(id, {grund, akteur}) l.1313 ; ↩ appelle schulungWiederherstellen l.1457."
+  },
+  {
+    "deckt": "funktion:BE|verwaltung|verwaltung-urlaub-vorlage",
+    "herkunft": "2026-11-27/verwaltung/6",
+    "art": "schreiben",
+    "tor": "verwaltungRepository.urlaubVorlageSetzen",
+    "torImSweep": true,
+    "torOrt": "src/modules/verwaltung/repository.js:3102",
+    "aufruf": "src/modules/verwaltung/components/VerwaltungBereich.jsx:1524",
+    "weitereTore": [
+      "verwaltungRepository.urlaubVorlageEntfernen"
+    ],
+    "lesePorte": null,
+    "akteur": "verwaltung",
+    "lesen": [
+      {
+        "profil": "mitarbeiter",
+        "schirm": "antr",
+        "anker": "mitarbeiter-urlaub"
+      },
+      {
+        "profil": "verwaltung",
+        "schirm": "urlaubverw",
+        "anker": "verwaltung-urlaubskonto-bearbeiten"
+      }
+    ],
+    "sicher": true,
+    "notiz": "saveFile du binaire puis vw.urlaubVorlageSetzen({fileId, fname, akteur}) l.1524 ; App.jsx:21307 relit state:verwaltung.urlaubVorlage pour l'Urlaubsantrag du Mitarbeiter ; le retrait passe par urlaubVorlageEntfernen l.1661."
+  },
+  {
+    "deckt": "funktion:BE|verwaltung|verwaltung-urlaubskonto-bearbeiten",
+    "herkunft": "2026-11-27/verwaltung/6",
+    "art": "schreiben",
+    "tor": "verwaltungRepository.urlaubSpeichern",
+    "torImSweep": true,
+    "torOrt": "src/modules/verwaltung/repository.js:3086",
+    "aufruf": "src/modules/verwaltung/components/VerwaltungBereich.jsx:1625",
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "verwaltung",
+    "lesen": [
+      {
+        "profil": "mitarbeiter",
+        "schirm": "stunden",
+        "anker": "mitarbeiter-stunden"
+      },
+      {
+        "profil": "teamleiter",
+        "schirm": "antr",
+        "anker": "teamleiter-antrag-urlaub"
+      }
+    ],
+    "sicher": true,
+    "notiz": "« ✎ bearbeiten » → speichern(maId) l.1622 → vw.urlaubSpeichern(maId, {anspruch, genommen, uebertrag, jahr, basis}) l.1625 avec l'auteur nommé."
+  },
+  {
+    "deckt": "funktion:BE|verwaltung|verwaltung-verfall-aufheben",
+    "herkunft": "2026-11-27/verwaltung/6",
+    "art": "schreiben",
+    "tor": "verwaltungRepository.uebertragVerfallAufheben",
+    "torImSweep": true,
+    "torOrt": "src/modules/verwaltung/repository.js:3107",
+    "aufruf": "src/modules/verwaltung/components/VerwaltungBereich.jsx:1874",
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "verwaltung",
+    "lesen": [
+      {
+        "profil": "mitarbeiter",
+        "schirm": "stunden",
+        "anker": "mitarbeiter-stunden"
+      },
+      {
+        "profil": "teamleiter",
+        "schirm": "antr",
+        "anker": "teamleiter-antrag-urlaub"
+      }
+    ],
+    "sicher": true,
+    "notiz": "« ↩ Verfall aufheben » → onGrund l.1866 : marque verfallAufgehoben puis vw.uebertragVerfallAufheben({jahr, grund, akteur, drole}) l.1874."
+  },
+  {
+    "deckt": "funktion:BE|statistiker|statistiker-defizit",
+    "herkunft": "2026-11-27/statistiker/0",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": "src/modules/statistik/components/StatistikBereich.jsx:1653",
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "statistiker",
+    "lesen": [
+      {
+        "profil": "statistiker",
+        "schirm": "defizit",
+        "anker": "statistiker-defizit"
+      },
+      {
+        "profil": "statistiker",
+        "schirm": "rentab",
+        "anker": "statistiker-entscheidung-vorschlagen"
+      }
+    ],
+    "sicher": true,
+    "notiz": "DefizitTab l.1653 relit la Baustelle choisie dans sessionStorage et calcule les Maßnahmen ; lecture pure."
+  },
+  {
+    "deckt": "funktion:BE|statistiker|statistiker-mitteilungen",
+    "herkunft": "2026-11-27/statistiker/1",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": "src/legacy/App.jsx:5748",
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "statistiker",
+    "lesen": [
+      {
+        "profil": "statistiker",
+        "schirm": "msgs",
+        "anker": "statistiker-mitteilungen"
+      }
+    ],
+    "sicher": true,
+    "notiz": "vue msgs montée l.5748 (DispoChatFaeden) ; le filtre ROLE_TOPICS.statistiker est vide, l'écran ne propose aucun fil, aucune écriture."
+  },
+  {
+    "deckt": "funktion:BE|statistiker|statistiker-bilanz",
+    "herkunft": "2026-11-27/statistiker/2",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": "src/legacy/App.jsx:5676",
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "statistiker",
+    "lesen": [
+      {
+        "profil": "statistiker",
+        "schirm": "bilanz",
+        "anker": "statistiker-bilanz"
+      },
+      {
+        "profil": "einsatzleiter",
+        "schirm": "quartal",
+        "anker": "einsatzleiter-quartal-bilanz-lecture"
+      },
+      {
+        "profil": "statistiker",
+        "schirm": "rentab",
+        "anker": "statistiker-periode"
+      }
+    ],
+    "sicher": true,
+    "notiz": "vue bilanz l.5676 → composant Bilanz({week, sd, drole}) qui filtre ses blocs par bilanzAbschnitte(drole) ; calcul sur la semaine déjà chargée, rien d'écrit."
+  },
+  {
+    "deckt": "funktion:U|buero-kalender|U-BK-01",
+    "herkunft": "2026-11-28/lohn/0",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": "src/modules/lohn/components/BueroTab.jsx:555",
+    "weitereTore": [],
+    "lesePorte": "bueroRepository.liste",
+    "akteur": "lohn",
+    "lesen": [
+      {
+        "profil": "lohn",
+        "schirm": "buero-kalender",
+        "anker": "U-BK-01"
+      },
+      {
+        "profil": "lohn",
+        "schirm": "lohnauto",
+        "anker": "lohn-buero-eintragen"
+      }
+    ],
+    "sicher": true,
+    "notiz": "BueroKalender monté l.555 avec les lignes de bueroRepository.liste (BueroTab:294) et state:antraege lu par sGet ; la grille est calculée par kalenderVorschlag, rien n'est écrit."
+  },
+  {
+    "deckt": "funktion:U|buero-kalender|U-BK-02",
+    "herkunft": "2026-11-28/lohn/0",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": "src/modules/lohn/components/BueroKalender.jsx:126",
+    "weitereTore": [],
+    "lesePorte": "bueroRepository.liste",
+    "akteur": "lohn",
+    "lesen": [
+      {
+        "profil": "lohn",
+        "schirm": "buero-kalender",
+        "anker": "U-BK-02"
+      },
+      {
+        "profil": "lohn",
+        "schirm": "lohnauto",
+        "anker": "lohn-nachweis-buero-baustelle"
+      }
+    ],
+    "sicher": true,
+    "notiz": "les cases Feiertag et Urlaub approuvé viennent de kalenderVorschlag l.126 (feiertage du sd, antraege lus par sGet l.97) ; proposition calculée, aucun clic ni écriture."
+  },
+  {
+    "deckt": "funktion:U|buero-kalender|U-BK-03",
+    "herkunft": "2026-11-28/lohn/0",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": "src/modules/lohn/components/BueroKalender.jsx:357",
+    "weitereTore": [],
+    "lesePorte": "bueroRepository.liste",
+    "akteur": "lohn",
+    "lesen": [
+      {
+        "profil": "lohn",
+        "schirm": "buero-kalender",
+        "anker": "U-BK-03"
+      },
+      {
+        "profil": "lohn",
+        "schirm": "buero-kalender",
+        "anker": "U-BK-04"
+      }
+    ],
+    "sicher": true,
+    "notiz": "le clic sur une case l.357 → klick(t) pose seulement setKlicks (état local, motif demandé par frage) ; rien n'est écrit tant que bk-uebernehmen n'est pas pressé."
+  },
+  {
+    "deckt": "funktion:U|buero-kalender|U-BK-04",
+    "herkunft": "2026-11-28/lohn/0",
+    "art": "schreiben",
+    "tor": "bueroRepository.eintragen",
+    "torImSweep": true,
+    "torOrt": "src/modules/lohn/buero.js:208",
+    "aufruf": "src/modules/lohn/components/BueroKalender.jsx:232",
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "lohn",
+    "lesen": [
+      {
+        "profil": "lohn",
+        "schirm": "lohnauto",
+        "anker": "lohn-buero-eintragen"
+      },
+      {
+        "profil": "lohn",
+        "schirm": "lohnauto",
+        "anker": "lohn-buero-pruefen"
+      },
+      {
+        "profil": "einsatzleiter",
+        "schirm": "lohnauto",
+        "anker": "einsatzleiter-lohn-suivi-lecture"
+      }
+    ],
+    "sicher": true,
+    "notiz": "bk-uebernehmen l.408 → uebernehmen() : frage() puis une boucle bueroRepository.eintragen par jour neuf l.232 ; bk-zuruecknehmen ne vide que les klicks locaux."
+  },
+  {
+    "deckt": "funktion:U|buero-kalender|U-BK-05",
+    "herkunft": "2026-11-28/lohn/0",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": "src/modules/lohn/components/BueroKalender.jsx:408",
+    "weitereTore": [],
+    "lesePorte": "bueroRepository.liste",
+    "akteur": "lohn",
+    "lesen": [
+      {
+        "profil": "lohn",
+        "schirm": "buero-kalender",
+        "anker": "U-BK-05"
+      },
+      {
+        "profil": "lohn",
+        "schirm": "lohnauto",
+        "anker": "lohn-buero-abschluss"
+      }
+    ],
+    "sicher": false,
+    "notiz": "sperrgrund l.148 (mois geschlossen ou sans droit) désactive bk-uebernehmen et rend les cases non cliquables ; lecture, mais la recette prépare l'état par monatSchliessen/monatOeffnen et une saisie eintragen du Büro-Tab, d'où un doute sur le classement."
+  },
+  {
+    "deckt": "funktion:BE|lohn|lohn-verlauf-exports",
+    "herkunft": "2026-11-28/lohn/1",
+    "art": "schreiben",
+    "tor": "lohnExportRepository.hinterlegen",
+    "torImSweep": true,
+    "torOrt": "src/modules/dateien/lohnexport.js:344",
+    "aufruf": "src/modules/lohn/components/LohnBereich.jsx:1479",
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "lohn",
+    "lesen": [
+      {
+        "profil": "master",
+        "schirm": "datencenter",
+        "anker": "dcd-r2"
+      },
+      {
+        "profil": "lohn",
+        "schirm": "lohnauto",
+        "anker": "lohn-nachweis-pdf"
+      },
+      {
+        "profil": "lohn",
+        "schirm": "lohnauto",
+        "anker": "lohn-abschluss-schliessen"
+      }
+    ],
+    "sicher": true,
+    "notiz": "PDF Vorlage l.1479, Übersicht l.1498 et CSV l.1401 passent tous par exportSpur → lohnExportRepository.hinterlegen ; le fichier part en local et une pièce est déposée en plus."
+  },
+  {
+    "deckt": "funktion:BE|verwaltung|verwaltung-bestaetigungen",
+    "herkunft": "2026-11-28/verwaltung/0",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": "src/modules/verwaltung/components/BestaetigungenTab.jsx:58",
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "verwaltung",
+    "lesen": [
+      {
+        "profil": "verwaltung",
+        "schirm": "bestaetigungen",
+        "anker": "verwaltung-bestaetigungen"
+      },
+      {
+        "profil": "einsatzleiter",
+        "schirm": "unbest",
+        "anker": "einsatzleiter-unbest-board-lecture"
+      },
+      {
+        "profil": "gf",
+        "schirm": "bestaetigungen",
+        "anker": "chefin-bestaetigung-stellvertretend"
+      }
+    ],
+    "sicher": true,
+    "notiz": "BestaetigungenTab lit state:conf2 et state:warueck par sGet direct (l.58), sans passer par bestaetigungRepository.list ; lecture pure."
+  },
+  {
+    "deckt": "funktion:U|kunden|kunden-r1",
+    "herkunft": "2026-11-28/verwaltung/1",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": "src/modules/verwaltung/components/KundenStammdaten.jsx:213",
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "verwaltung",
+    "lesen": [
+      {
+        "profil": "verwaltung",
+        "schirm": "kunden",
+        "anker": "kunden-r1"
+      },
+      {
+        "profil": "lnb",
+        "schirm": "lnw-vorbereitung",
+        "anker": "lnw-vorbereitung-r2"
+      }
+    ],
+    "sicher": true,
+    "notiz": "kunden.ungeregelt-oeffnen l.211-213 fait setOffenerName(n) ; état local qui ouvre la fiche, aucune écriture."
+  },
+  {
+    "deckt": "funktion:U|kunden|kunden-r2",
+    "herkunft": "2026-11-28/verwaltung/1",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": "src/modules/verwaltung/components/KundenStammdaten.jsx:227",
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "verwaltung",
+    "lesen": [
+      {
+        "profil": "verwaltung",
+        "schirm": "kunden",
+        "anker": "kunden-r2"
+      }
+    ],
+    "sicher": true,
+    "notiz": "kunden.waehlen l.223-227 bascule offenerName (état local) ; la fiche montre le client choisi."
+  },
+  {
+    "deckt": "funktion:U|kunden|kunden-r3",
+    "herkunft": "2026-11-28/verwaltung/1",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": "src/modules/verwaltung/components/KundenStammdaten.jsx:263",
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "verwaltung",
+    "lesen": [
+      {
+        "profil": "verwaltung",
+        "schirm": "kunden",
+        "anker": "kunden-r3"
+      }
+    ],
+    "sicher": true,
+    "notiz": "sans darfSchreiben (prop de App.jsx:18692) les champs de kunden.fiche sont désactivés avec leur motif en title ; lecture seule."
+  },
+  {
+    "deckt": "funktion:U|kunden|kunden-r4",
+    "herkunft": "2026-11-28/verwaltung/1",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": "src/modules/verwaltung/components/KundenStammdaten.jsx:263",
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "verwaltung",
+    "lesen": [
+      {
+        "profil": "verwaltung",
+        "schirm": "kunden",
+        "anker": "kunden-r4"
+      }
+    ],
+    "sicher": true,
+    "notiz": "kunden.fiche l.263 affiche « zu ergänzen » pour un champ vide ; rendu seul."
+  },
+  {
+    "deckt": "funktion:U|kunden|kunden-r5",
+    "herkunft": "2026-11-28/verwaltung/1",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": "src/modules/verwaltung/components/KundenStammdaten.jsx:337",
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "verwaltung",
+    "lesen": [
+      {
+        "profil": "verwaltung",
+        "schirm": "kunden",
+        "anker": "kunden-r5"
+      },
+      {
+        "profil": "einsatzleiter",
+        "schirm": "nachweis-panel",
+        "anker": "nw-r1"
+      }
+    ],
+    "sicher": true,
+    "notiz": "kunden.codes l.337 lit les codes de rôles du gabarit (verboten ou provenance) ; rendu seul."
+  },
+  {
+    "deckt": "funktion:U|kunden|kunden-r6",
+    "herkunft": "2026-11-28/verwaltung/1",
+    "art": "schreiben",
+    "tor": "KundenStammdaten.speichern",
+    "torImSweep": false,
+    "torOrt": "src/modules/verwaltung/components/KundenStammdaten.jsx:118",
+    "aufruf": "src/modules/verwaltung/components/KundenStammdaten.jsx:257",
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "verwaltung",
+    "lesen": [
+      {
+        "profil": "verwaltung",
+        "schirm": "kunden",
+        "anker": "kunden-r6"
+      },
+      {
+        "profil": "lnb",
+        "schirm": "lnw-vorbereitung",
+        "anker": "lnw-vorbereitung-r2"
+      },
+      {
+        "profil": "verwaltung",
+        "schirm": "kunden",
+        "anker": "kunden-r1"
+      }
+    ],
+    "sicher": true,
+    "notiz": "« Anlegen » l.257 → anlegen() l.122 → speichern({name}) → setStammdaten({...stammdaten, kundenStammdaten}) l.118 ; écriture de state:stammdaten sans porte de repository."
+  },
+  {
+    "deckt": "funktion:U|kunden|kunden-r7",
+    "herkunft": "2026-11-28/verwaltung/1",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": "src/modules/verwaltung/components/KundenStammdaten.jsx:183",
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "verwaltung",
+    "lesen": [
+      {
+        "profil": "verwaltung",
+        "schirm": "kunden",
+        "anker": "kunden-r7"
+      }
+    ],
+    "sicher": true,
+    "notiz": "mise en page à 375 px de kunden.schirm (l.183) et kunden.neu (l.240) ; CSS seul."
+  },
+  {
+    "deckt": "funktion:BE|verwaltung|verwaltung-stamm-nouveau-mitarbeiter",
+    "herkunft": "2026-11-28/verwaltung/2",
+    "art": "schreiben",
+    "tor": "App.mutiereStammdaten",
+    "torImSweep": false,
+    "torOrt": "src/legacy/App.jsx:2414",
+    "aufruf": "src/legacy/App.jsx:18051",
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "verwaltung",
+    "lesen": [
+      {
+        "profil": "einsatzleiter",
+        "schirm": "plan",
+        "anker": "einsatzleiter-plan-equipe-affecter"
+      },
+      {
+        "profil": "verwaltung",
+        "schirm": "dokumente",
+        "anker": "verwaltung-dokument-hinzufuegen"
+      },
+      {
+        "profil": "lohn",
+        "schirm": "lohnauto",
+        "anker": "lohn-monat-ouvrir"
+      }
+    ],
+    "sicher": true,
+    "notiz": "add() l.18051 : neuerMitarbeiterMitSpur (logEreignis) puis mitarbeiterSchreiben → App.mutiereStammdaten (l.2404, écriture stammdatenSchreiben l.2414) ; aucune porte de repository."
+  },
+  {
+    "deckt": "funktion:BE|verwaltung|verwaltung-stamm-mitarbeiter-entfernen",
+    "herkunft": "2026-11-28/verwaltung/2",
+    "art": "schreiben",
+    "tor": "verwaltungRepository.mitarbeiterEntfernt",
+    "torImSweep": true,
+    "torOrt": "src/modules/verwaltung/repository.js:3048",
+    "aufruf": "src/legacy/App.jsx:18204",
+    "weitereTore": [
+      "sonstigeAntraegeRepository.mitarbeiterEntfernt",
+      "fuhrparkRepository.mitarbeiterEntfernt",
+      "fahrgemeinschaftRepository.mitarbeiterEntfernt",
+      "fahrgemeinschaftenRepository.mitarbeiterEntfernt",
+      "unterkunftRepository.mitarbeiterEntfernt",
+      "materialRepository.mitarbeiterEntfernt"
+    ],
+    "lesePorte": null,
+    "akteur": "verwaltung",
+    "lesen": [
+      {
+        "profil": "material",
+        "schirm": "material",
+        "anker": "material-mitarbeiter-entfernt"
+      },
+      {
+        "profil": "einsatzleiter",
+        "schirm": "plan",
+        "anker": "einsatzleiter-plan-schicht-supprimer"
+      },
+      {
+        "profil": "unterkunft",
+        "schirm": "unterkunft",
+        "anker": "unterkunft-auszieht-heute"
+      }
+    ],
+    "sicher": true,
+    "notiz": "del(i) : après frage() LÖSCHEN, mitarbeiterSchreiben(mitarbeiterEntfernen) écrit state:stammdaten sans porte (App.mutiereStammdaten), puis verwaltungRepository.mitarbeiterEntfernt l.18204 enchaîne la cascade des six domaines (repository.js:1046-1122)."
+  },
+  {
+    "deckt": "funktion:BE|verwaltung|verwaltung-sperrregel · H2|verwaltung|verwaltung-sperrregel",
+    "herkunft": "2026-11-28/verwaltung/2",
+    "art": "schreiben",
+    "tor": "verwaltung/repository.dokumentRegelSetzen",
+    "torImSweep": false,
+    "torOrt": "src/modules/verwaltung/repository.js:3304",
+    "aufruf": "src/legacy/App.jsx:17871",
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "verwaltung",
+    "lesen": [
+      {
+        "profil": "einsatzleiter",
+        "schirm": "plan",
+        "anker": "einsatzleiter-plan-equipe-affecter"
+      },
+      {
+        "profil": "verwaltung",
+        "schirm": "dokumente",
+        "anker": "verwaltung-radare-dokumente"
+      }
+    ],
+    "sicher": true,
+    "notiz": "dokRegelWechseln(r) : vorschau + frage() puis dokumentRegelSetzen(r, {drole, stammdaten, schreiben}) l.17871, fonction exportée hors verwaltungRepository ; elle écrit via setStammdaten et sonne les hommes neuGesperrt."
+  },
+  {
+    "deckt": "funktion:BE|verwaltung|verwaltung-eigener-verlauf",
+    "herkunft": "2026-11-28/verwaltung/2",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": "src/legacy/App.jsx:5960",
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "verwaltung",
+    "lesen": [
+      {
+        "profil": "verwaltung",
+        "schirm": "stamm",
+        "anker": "verwaltung-eigener-verlauf"
+      },
+      {
+        "profil": "teamleiter",
+        "schirm": "verlauf",
+        "anker": "teamleiter-verlauf-lire"
+      }
+    ],
+    "sicher": true,
+    "notiz": "VerlaufView nurDomaenen=EIGENE_VERLAUF_DOMAENEN[drole] monté l.5960 sur la vue stamm quand le profil n'a pas la vue verlauf ; journal en lecture."
+  },
+  {
+    "deckt": "funktion:BE|statistiker|statistiker-finanzen-rechnung",
+    "herkunft": "2026-11-28/statistiker/0",
+    "art": "schreiben",
+    "tor": "rechnungRepository.bestaetigen",
+    "torImSweep": true,
+    "torOrt": "src/modules/ln/rechnungRepository.js:102",
+    "aufruf": "src/legacy/App.jsx:16554",
+    "weitereTore": [
+      "rechnungRepository.aufheben",
+      "planungRepository.writeWeekZusammengefuehrt"
+    ],
+    "lesePorte": null,
+    "akteur": "statistiker",
+    "lesen": [
+      {
+        "profil": "statistiker",
+        "schirm": "rentab",
+        "anker": "statistiker-leistungszeitraum"
+      },
+      {
+        "profil": "lnb",
+        "schirm": "ln",
+        "anker": "lnb-rechnung-abgleich"
+      },
+      {
+        "profil": "gf",
+        "schirm": "rentab",
+        "anker": "chefin-rentab-defizit"
+      }
+    ],
+    "sicher": true,
+    "notiz": "setKasten l.16833 : updateWeek pose blocks[bi].rechnr (écriture planning différée, saveWeekDebounced → writeWeekZusammengefuehrt l.2329) puis auditZuordnung → rechnungRepository.bestaetigen l.16554 (aufheben si le numéro est retiré)."
+  },
+  {
+    "deckt": "funktion:BE|statistiker|statistiker-projekte-lecture",
+    "herkunft": "2026-11-28/statistiker/1",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": "src/modules/projekte/components/ProjekteBereich.jsx:160",
+    "weitereTore": [],
+    "lesePorte": "projekteRepository.liste",
+    "akteur": "statistiker",
+    "lesen": [
+      {
+        "profil": "statistiker",
+        "schirm": "projekte",
+        "anker": "statistiker-projekte-lecture"
+      },
+      {
+        "profil": "gf",
+        "schirm": "projekte",
+        "anker": "chefin-nachtrag"
+      },
+      {
+        "profil": "projektmanager",
+        "schirm": "projekte",
+        "anker": "pm-nachtrag-decision"
+      }
+    ],
+    "sicher": true,
+    "notiz": "ProjekteBereich lit projekteRepository.liste, nachtraege et kataloge l.160-162 ; les champs et boutons d'écriture sont verrouillés pour lui."
+  },
+  {
+    "deckt": "funktion:BE|statistiker|statistiker-socle-lecture",
+    "herkunft": "2026-11-28/statistiker/2",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": "src/legacy/App.jsx:5667",
+    "weitereTore": [],
+    "lesePorte": "planungRepository.readWeek",
+    "akteur": "statistiker",
+    "lesen": [
+      {
+        "profil": "statistiker",
+        "schirm": "plan",
+        "anker": "statistiker-socle-lecture"
+      },
+      {
+        "profil": "teamleiter",
+        "schirm": "postfach",
+        "anker": "teamleiter-postfach"
+      }
+    ],
+    "sicher": true,
+    "notiz": "PlanEdit monté l.5667 sur les semaines chargées par planungRepository.readWeek (App.jsx:1490) ; le profil n'a pas les droits d'édition, Postfach et Datencenter en lecture."
+  },
+  {
+    "deckt": "funktion:BE|lohn|lohn-klaerung-anlegen",
+    "herkunft": "2026-11-29/lohn/0",
+    "art": "schreiben",
+    "tor": "lohnKlaerungRepository.anlegen",
+    "torImSweep": true,
+    "torOrt": "src/modules/lohn/klaerung.js:478",
+    "aufruf": "src/modules/lohn/components/KlaerungTab.jsx:142",
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "lohn",
+    "lesen": [
+      {
+        "profil": "lohn",
+        "schirm": "lohnauto",
+        "anker": "lohn-abschluss-schliessen"
+      },
+      {
+        "profil": "einsatzleiter",
+        "schirm": "durchfuehrung",
+        "anker": "einsatzleiter-durch-klaerung-lohn"
+      },
+      {
+        "profil": "gf",
+        "schirm": "monat",
+        "anker": "chefin-monat-schliessen"
+      }
+    ],
+    "sicher": true,
+    "notiz": "anlegen({name, schicht, grund, frist}) l.140 ← formulaire ou clic sur un candidat → lohnKlaerungRepository.anlegen({name, monat, ...}, akteur) l.142."
+  },
+  {
+    "deckt": "funktion:BE|lohn|lohn-klaerung-fragen",
+    "herkunft": "2026-11-29/lohn/0",
+    "art": "schreiben",
+    "tor": "lohnKlaerungRepository.fragen",
+    "torImSweep": true,
+    "torOrt": "src/modules/lohn/klaerung.js:517",
+    "aufruf": "src/modules/lohn/components/KlaerungTab.jsx:369",
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "lohn",
+    "lesen": [
+      {
+        "profil": "einsatzleiter",
+        "schirm": "durchfuehrung",
+        "anker": "einsatzleiter-durch-klaerung-lohn"
+      },
+      {
+        "profil": "lohn",
+        "schirm": "lohnauto",
+        "anker": "lohn-klaerung-geklaert"
+      }
+    ],
+    "sicher": true,
+    "notiz": "champ question puis lohnKlaerungRepository.fragen(f.id, frageTxt, akteur) l.369 ; le statut passe à « Frage gesendet » et l'Einsatzleitung répond par antworten."
+  },
+  {
+    "deckt": "funktion:BE|lohn|lohn-klaerung-geklaert",
+    "herkunft": "2026-11-29/lohn/0",
+    "art": "schreiben",
+    "tor": "lohnKlaerungRepository.geklaert",
+    "torImSweep": true,
+    "torOrt": "src/modules/lohn/klaerung.js:561",
+    "aufruf": "src/modules/lohn/components/KlaerungTab.jsx:399",
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "lohn",
+    "lesen": [
+      {
+        "profil": "lohn",
+        "schirm": "lohnauto",
+        "anker": "lohn-klaerung-freigeben"
+      },
+      {
+        "profil": "lohn",
+        "schirm": "lohnauto",
+        "anker": "lohn-abschluss-schliessen"
+      }
+    ],
+    "sicher": true,
+    "notiz": "champ Entscheidung puis lohnKlaerungRepository.geklaert(f.id, entschTxt, akteur) l.399 ; le cas devient libérable pour la paie."
+  },
+  {
+    "deckt": "funktion:BE|lohn|lohn-klaerung-freigeben",
+    "herkunft": "2026-11-29/lohn/0",
+    "art": "schreiben",
+    "tor": "lohnKlaerungRepository.freigeben",
+    "torImSweep": true,
+    "torOrt": "src/modules/lohn/klaerung.js:577",
+    "aufruf": "src/modules/lohn/components/KlaerungTab.jsx:431",
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "lohn",
+    "lesen": [
+      {
+        "profil": "lohn",
+        "schirm": "lohnauto",
+        "anker": "lohn-abschluss-schliessen"
+      },
+      {
+        "profil": "gf",
+        "schirm": "monat",
+        "anker": "chefin-monat-schliessen"
+      }
+    ],
+    "sicher": true,
+    "notiz": "bouton « für Lohn freigeben » → lohnKlaerungRepository.freigeben(f.id, akteur) l.431 ; le point Lohn-Klärungen du Monatsabschluss relit la liste."
+  },
+  {
+    "deckt": "funktion:BE|lohn|lohn-klaerung-freigabe-zurueck",
+    "herkunft": "2026-11-29/lohn/0",
+    "art": "schreiben",
+    "tor": "lohnKlaerungRepository.freigabeZuruecknehmen",
+    "torImSweep": true,
+    "torOrt": "src/modules/lohn/klaerung.js:597",
+    "aufruf": "src/modules/lohn/components/KlaerungTab.jsx:523",
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "lohn",
+    "lesen": [
+      {
+        "profil": "lohn",
+        "schirm": "lohnauto",
+        "anker": "lohn-abschluss-schliessen"
+      },
+      {
+        "profil": "gf",
+        "schirm": "monat",
+        "anker": "chefin-monat-schliessen"
+      }
+    ],
+    "sicher": true,
+    "notiz": "motif obligatoire puis lohnKlaerungRepository.freigabeZuruecknehmen(f.id, zurueckTxt, akteur, drole, schreibRechte) l.523 ; le cas retient de nouveau la clôture."
+  },
+  {
+    "deckt": "funktion:BE|lohn|lohn-klaerung-verwerfen",
+    "herkunft": "2026-11-29/lohn/0",
+    "art": "schreiben",
+    "tor": "lohnKlaerungRepository.fallVerwerfen",
+    "torImSweep": true,
+    "torOrt": "src/modules/lohn/klaerung.js:655",
+    "aufruf": "src/modules/lohn/components/KlaerungTab.jsx:457",
+    "weitereTore": [
+      "lohnKlaerungRepository.verwerfenZuruecknehmen"
+    ],
+    "lesePorte": null,
+    "akteur": "lohn",
+    "lesen": [
+      {
+        "profil": "lohn",
+        "schirm": "lohnauto",
+        "anker": "lohn-abschluss-schliessen"
+      },
+      {
+        "profil": "gf",
+        "schirm": "monat",
+        "anker": "chefin-monat-schliessen"
+      }
+    ],
+    "sicher": true,
+    "notiz": "« Fall verwerfen » avec motif → lohnKlaerungRepository.fallVerwerfen(f.id, verwerfTxt, akteur, ...) l.457 ; la reprise depuis la corbeille appelle verwerfenZuruecknehmen l.493."
+  },
+  {
+    "deckt": "funktion:BE|lohn|lohn-abschluss-schliessen · H2|lohn|lohn-abschluss-schliessen",
+    "herkunft": "2026-11-29/lohn/1",
+    "art": "schreiben",
+    "tor": "abschlussRepository.schliessen",
+    "torImSweep": true,
+    "torOrt": "src/modules/abschluss/repository.js:197",
+    "aufruf": "src/modules/abschluss/components/MonatsAbschluss.jsx:190",
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "lohn",
+    "lesen": [
+      {
+        "profil": "mitarbeiter",
+        "schirm": "plan",
+        "anker": "mitarbeiter-ist-zeit"
+      },
+      {
+        "profil": "statistiker",
+        "schirm": "statzuord",
+        "anker": "statistiker-vorschlag-entscheiden"
+      },
+      {
+        "profil": "gf",
+        "schirm": "monat",
+        "anker": "chefin-monat-oeffnen"
+      }
+    ],
+    "sicher": true,
+    "notiz": "panneau monté dans MonatTab (LohnBereich.jsx:1113) : bouton l.313 → schliessen(false) → frage() avec mot SCHLIESSEN puis abschlussRepository.schliessen({monat, schnappschuss, ...}) l.190 ; domaine abschluss, lohn l'a par défaut."
+  },
+  {
+    "deckt": "funktion:BE|lohn|lohn-abschluss-erzwungen",
+    "herkunft": "2026-11-29/lohn/1",
+    "art": "schreiben",
+    "tor": "abschlussRepository.schliessen",
+    "torImSweep": true,
+    "torOrt": "src/modules/abschluss/repository.js:197",
+    "aufruf": "src/modules/abschluss/components/MonatsAbschluss.jsx:190",
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "lohn",
+    "lesen": [
+      {
+        "profil": "gf",
+        "schirm": "monat",
+        "anker": "chefin-monat-schliessen"
+      },
+      {
+        "profil": "mitarbeiter",
+        "schirm": "plan",
+        "anker": "mitarbeiter-ist-zeit"
+      }
+    ],
+    "sicher": true,
+    "notiz": "« Trotzdem schließen » l.315 → schliessen(true) → même porte abschlussRepository.schliessen avec erzwungen:true l.190, et le compte de points ouverts dans le détail de la question."
+  },
+  {
+    "deckt": "funktion:BE|lohn|lohn-abschluss-oeffnen",
+    "herkunft": "2026-11-29/lohn/1",
+    "art": "schreiben",
+    "tor": "abschlussRepository.oeffnen",
+    "torImSweep": true,
+    "torOrt": "src/modules/abschluss/repository.js:302",
+    "aufruf": "src/modules/abschluss/components/MonatsAbschluss.jsx:229",
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "lohn",
+    "lesen": [
+      {
+        "profil": "gf",
+        "schirm": "monat",
+        "anker": "chefin-monat-oeffnen"
+      },
+      {
+        "profil": "mitarbeiter",
+        "schirm": "plan",
+        "anker": "mitarbeiter-ist-zeit"
+      }
+    ],
+    "sicher": true,
+    "notiz": "lien l.420 puis champ motif et bouton l.432 → oeffnen() : frage() puis abschlussRepository.oeffnen({monat, grund, rolle, schreibRechte, akteur}) l.229 ; darfSchliessen (domaine abschluss) suffit au profil lohn."
+  },
+  {
+    "deckt": "funktion:BE|verwaltung|verwaltung-datencenter-pruefen",
+    "herkunft": "2026-11-29/verwaltung/1",
+    "art": "schreiben",
+    "tor": "datencenterRepository.bearbStatusSetzen",
+    "torImSweep": true,
+    "torOrt": "src/modules/datencenter/repository.js:284",
+    "aufruf": "src/modules/datencenter/hooks.js:162",
+    "weitereTore": [
+      "dateienRepository.statusSetzen"
+    ],
+    "lesePorte": null,
+    "akteur": "verwaltung",
+    "lesen": [
+      {
+        "profil": "verwaltung",
+        "schirm": "datencenter",
+        "anker": "datencenter.fiche"
+      },
+      {
+        "profil": "master",
+        "schirm": "datencenter",
+        "anker": "dcf-r1"
+      }
+    ],
+    "sicher": true,
+    "notiz": "DokumentPruefDialog l.57 onStand → dz.bearbStatusSetzen (DatencenterView:698) → datencenterRepository.bearbStatusSetzen (hooks.js:162, classée R au registre) qui délègue à dateienRepository.statusSetzen ; elle écrit le sidecar state:dateien_status."
+  },
+  {
+    "deckt": "funktion:BE|verwaltung|verwaltung-datencenter-anfordern",
+    "herkunft": "2026-11-29/verwaltung/1",
+    "art": "schreiben",
+    "tor": "datencenterRepository.unterlageAnfordern",
+    "torImSweep": true,
+    "torOrt": "src/modules/datencenter/repository.js:315",
+    "aufruf": "src/modules/datencenter/hooks.js:166",
+    "weitereTore": [
+      "notificationsRepository.sende"
+    ],
+    "lesePorte": null,
+    "akteur": "verwaltung",
+    "lesen": [
+      {
+        "profil": "mitarbeiter",
+        "schirm": "profil",
+        "anker": "mitarbeiter-nachweise"
+      },
+      {
+        "profil": "verwaltung",
+        "schirm": "dokumente",
+        "anker": "verwaltung-dokument-hinzufuegen"
+      }
+    ],
+    "sicher": true,
+    "notiz": "DokumentPruefDialog l.83 onAnfordern → dz.unterlageAnfordern (hooks.js:166) → datencenterRepository.unterlageAnfordern qui sonne via notificationsRepository.sende et trace unterlage_angefordert."
+  },
+  {
+    "deckt": "funktion:BE|verwaltung|verwaltung-medizinisch-hochladen",
+    "herkunft": "2026-11-29/verwaltung/2",
+    "art": "schreiben",
+    "tor": "verwaltungRepository.dokumentSpeichern",
+    "torImSweep": true,
+    "torOrt": "src/modules/verwaltung/repository.js:3053",
+    "aufruf": "src/modules/verwaltung/components/VerwaltungBereich.jsx:2229",
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "verwaltung",
+    "lesen": [
+      {
+        "profil": "verwaltung",
+        "schirm": "dokumente",
+        "anker": "verwaltung-dokument-pruefen"
+      },
+      {
+        "profil": "verwaltung",
+        "schirm": "medizinisch",
+        "anker": "verwaltung-medizinisch-oeffnen"
+      }
+    ],
+    "sicher": true,
+    "notiz": "« ＋ Hochladen » du MedizinischTab → vw.dokumentSpeichern({...form}) l.2229 ; même porte que l'Unterlagenkasten (l.968), le document apparaît cadenassé des deux côtés."
+  },
+  {
+    "deckt": "funktion:BE|verwaltung|verwaltung-medizinisch-oeffnen",
+    "herkunft": "2026-11-29/verwaltung/2",
+    "art": "schreiben",
+    "tor": "verwaltungRepository.medizinischOeffnen",
+    "torImSweep": true,
+    "torOrt": "src/modules/verwaltung/repository.js:3072",
+    "aufruf": "src/modules/verwaltung/components/VerwaltungBereich.jsx:2174",
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "verwaltung",
+    "lesen": [
+      {
+        "profil": "teamleiter",
+        "schirm": "verlauf",
+        "anker": "teamleiter-verlauf-lire"
+      },
+      {
+        "profil": "verwaltung",
+        "schirm": "stamm",
+        "anker": "verwaltung-eigener-verlauf"
+      }
+    ],
+    "sicher": true,
+    "notiz": "« 🔓 Öffnen (protokolliert) » → vw.medizinischOeffnen({dokumentId, akteur}) l.2174 : lit le fichier mais écrit la trace d'accès, d'où une porte W."
+  },
+  {
+    "deckt": "funktion:BE|verwaltung|verwaltung-medizinisch-loeschen",
+    "herkunft": "2026-11-29/verwaltung/2",
+    "art": "schreiben",
+    "tor": "verwaltungRepository.dokumentLoeschen",
+    "torImSweep": true,
+    "torOrt": "src/modules/verwaltung/repository.js:3063",
+    "aufruf": "src/modules/verwaltung/components/VerwaltungBereich.jsx:2316",
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "verwaltung",
+    "lesen": [
+      {
+        "profil": "verwaltung",
+        "schirm": "dokumente",
+        "anker": "verwaltung-dokument-entfernen-retour"
+      },
+      {
+        "profil": "verwaltung",
+        "schirm": "medizinisch",
+        "anker": "verwaltung-medizinisch-hochladen"
+      }
+    ],
+    "sicher": true,
+    "notiz": "🗑 → frage() mot LÖSCHEN puis vw.dokumentLoeschen(d.id, {akteur, grund}) l.2316 ; la pièce rejoint la corbeille des documents archivés."
+  },
+  {
+    "deckt": "funktion:U|stammdaten-kombinationen|ko-r1",
+    "herkunft": "2026-11-29/verwaltung/3",
+    "art": "schreiben",
+    "tor": "Stammdaten.schreibListe",
+    "torImSweep": false,
+    "torOrt": "src/legacy/App.jsx:18591",
+    "aufruf": "src/legacy/App.jsx:18626",
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "verwaltung",
+    "lesen": [
+      {
+        "profil": "verwaltung",
+        "schirm": "stammdaten-kombinationen",
+        "anker": "ko-r1"
+      },
+      {
+        "profil": "einsatzleiter",
+        "schirm": "plan",
+        "anker": "einsatzleiter-plan-equipe-affecter"
+      },
+      {
+        "profil": "lohn",
+        "schirm": "lohnauto",
+        "anker": "lohn-monat-ouvrir"
+      }
+    ],
+    "sicher": true,
+    "notiz": "saisie du code l.18626 → schreib(nk) l.18609 → schreibListe l.18591 → setStammdaten({...sd, kombinationen}) ; écriture de state:stammdaten sans porte, le verdict rouge est calculé par kombinationGrund."
+  },
+  {
+    "deckt": "funktion:BE|statistiker|statistiker-kostenmodell-aendern",
+    "herkunft": "2026-11-29/statistiker/0",
+    "art": "schreiben",
+    "tor": "statistikRepository.kostenmodellSetzen",
+    "torImSweep": true,
+    "torOrt": "src/modules/statistik/repository.js:900",
+    "aufruf": "src/modules/statistik/hooks.js:194",
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "statistiker",
+    "lesen": [
+      {
+        "profil": "statistiker",
+        "schirm": "rentab",
+        "anker": "statistiker-rentab-analysieren"
+      },
+      {
+        "profil": "statistiker",
+        "schirm": "defizit",
+        "anker": "statistiker-defizit"
+      },
+      {
+        "profil": "projektmanager",
+        "schirm": "rentab",
+        "anker": "pm-rentabilitaet"
+      }
+    ],
+    "sicher": true,
+    "notiz": "KostenInventar.jsx:89 await setzen({kategorie, wirkung, akteur, drole, monat}) = st.kostenmodellSetzen (StatistikBereich→KostenInventar l.288), qui appelle statistikRepository.kostenmodellSetzen à hooks.js:194."
+  },
+  {
+    "deckt": "funktion:BE|statistiker|statistiker-kostenmodell-standard",
+    "herkunft": "2026-11-29/statistiker/0",
+    "art": "schreiben",
+    "tor": "statistikRepository.kostenmodellZuruecksetzen",
+    "torImSweep": true,
+    "torOrt": "src/modules/statistik/repository.js:901",
+    "aufruf": "src/modules/statistik/hooks.js:195",
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "statistiker",
+    "lesen": [
+      {
+        "profil": "statistiker",
+        "schirm": "rentab",
+        "anker": "statistiker-rentab-analysieren"
+      },
+      {
+        "profil": "statistiker",
+        "schirm": "defizit",
+        "anker": "statistiker-defizit"
+      },
+      {
+        "profil": "projektmanager",
+        "schirm": "rentab",
+        "anker": "pm-rentabilitaet"
+      }
+    ],
+    "sicher": true,
+    "notiz": "« ↺ Standard » KostenInventar.jsx:131 → frage() avec motif puis zuruecksetzen = st.kostenmodellZuruecksetzen → statistikRepository.kostenmodellZuruecksetzen hooks.js:195."
+  },
+  {
+    "deckt": "funktion:BE|statistiker|statistiker-leistungszeitraum",
+    "herkunft": "2026-11-29/statistiker/1",
+    "art": "schreiben",
+    "tor": "statistikRepository.rechnungZeitraumSetzen",
+    "torImSweep": true,
+    "torOrt": "src/modules/statistik/repository.js:894",
+    "aufruf": "src/modules/statistik/components/StatistikBereich.jsx:733",
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "statistiker",
+    "lesen": [
+      {
+        "profil": "statistiker",
+        "schirm": "rentab",
+        "anker": "statistiker-rentab-analysieren"
+      },
+      {
+        "profil": "projektmanager",
+        "schirm": "rentab",
+        "anker": "pm-rentabilitaet"
+      },
+      {
+        "profil": "gf",
+        "schirm": "rentab",
+        "anker": "chefin-rentab-defizit"
+      }
+    ],
+    "sicher": true,
+    "notiz": "uebernehmen(r) l.728 → statistikRepository.rechnungZeitraumSetzen l.733 ; aenderungUebernehmen l.755 appelle la même porte avec motif quand la période était déjà acceptée."
+  },
+  {
+    "deckt": "funktion:BE|statistiker|statistiker-leistungszeitraum-reset",
+    "herkunft": "2026-11-29/statistiker/1",
+    "art": "schreiben",
+    "tor": "statistikRepository.rechnungZeitraumZuruecksetzen",
+    "torImSweep": true,
+    "torOrt": "src/modules/statistik/repository.js:895",
+    "aufruf": "src/modules/statistik/components/StatistikBereich.jsx:777",
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "statistiker",
+    "lesen": [
+      {
+        "profil": "statistiker",
+        "schirm": "rentab",
+        "anker": "statistiker-rentab-analysieren"
+      },
+      {
+        "profil": "projektmanager",
+        "schirm": "rentab",
+        "anker": "pm-rentabilitaet"
+      },
+      {
+        "profil": "gf",
+        "schirm": "rentab",
+        "anker": "chefin-rentab-defizit"
+      }
+    ],
+    "sicher": true,
+    "notiz": "« ↩ zurücksetzen » → frage() gefahr puis statistikRepository.rechnungZeitraumZuruecksetzen l.777."
+  },
+  {
+    "deckt": "funktion:BE|statistiker|statistiker-rentab-export",
+    "herkunft": "2026-11-29/statistiker/1",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": "src/modules/statistik/components/StatistikBereich.jsx:1098",
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "statistiker",
+    "lesen": [
+      {
+        "profil": "statistiker",
+        "schirm": "rentab",
+        "anker": "statistiker-rentab-export"
+      }
+    ],
+    "sicher": true,
+    "notiz": "les boutons csv()/pdf()/excel()/datevLohn()/datevBuchungen() (l.918-1104) fabriquent le fichier en local ; contrairement au Lohn-Monat, aucun exportSpur ni dépôt n'est appelé dans ce fichier."
+  },
+  {
+    "deckt": "funktion:BE|statistiker|statistiker-rentab-analysieren",
+    "herkunft": "2026-11-29/statistiker/1",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": "src/modules/statistik/components/StatistikBereich.jsx:1072",
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "statistiker",
+    "lesen": [
+      {
+        "profil": "statistiker",
+        "schirm": "rentab",
+        "anker": "statistiker-rentab-analysieren"
+      },
+      {
+        "profil": "statistiker",
+        "schirm": "defizit",
+        "anker": "statistiker-defizit"
+      }
+    ],
+    "sicher": true,
+    "notiz": "analyse(r) l.1072 écrit seulement la Baustelle dans sessionStorage (DEFIZIT_SEL) et bascule ; DefizitTab la relit l.1658."
+  },
+  {
+    "deckt": "funktion:BE|lohn|lohn-abzuege-vorschuss",
+    "herkunft": "2026-11-30/lohn/0",
+    "art": "schreiben",
+    "tor": "sonstigeAntraegeRepository.vorschussAbziehen",
+    "torImSweep": true,
+    "torOrt": "src/modules/antraege/repository.js:1627",
+    "aufruf": "src/modules/lohn/components/LohnabzuegeTab.jsx:359",
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "lohn",
+    "lesen": [
+      {
+        "profil": "lohn",
+        "schirm": "lohnauto",
+        "anker": "lohn-monat-ouvrir"
+      },
+      {
+        "profil": "mitarbeiter",
+        "schirm": "antr",
+        "anker": "mitarbeiter-vorschuss"
+      },
+      {
+        "profil": "gf",
+        "schirm": "antr",
+        "anker": "chefin-vorschuss"
+      }
+    ],
+    "sicher": true,
+    "notiz": "bouton d'abzug du Vorschuss genehmigt → sonstigeAntraegeRepository.vorschussAbziehen({id, abgezogenVon: bearbeiter, ...}) l.359."
+  },
+  {
+    "deckt": "funktion:BE|lohn|lohn-abzuege-vorschuss-storno",
+    "herkunft": "2026-11-30/lohn/0",
+    "art": "schreiben",
+    "tor": "sonstigeAntraegeRepository.abzugStornieren",
+    "torImSweep": true,
+    "torOrt": "src/modules/antraege/repository.js:1615",
+    "aufruf": "src/modules/lohn/components/LohnabzuegeTab.jsx:418",
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "lohn",
+    "lesen": [
+      {
+        "profil": "lohn",
+        "schirm": "lohnauto",
+        "anker": "lohn-abzuege-vorschuss"
+      },
+      {
+        "profil": "mitarbeiter",
+        "schirm": "antr",
+        "anker": "mitarbeiter-vorschuss"
+      }
+    ],
+    "sicher": true,
+    "notiz": "stornieren(a, i) l.415 : motif puis sonstigeAntraegeRepository.abzugStornieren({id, abzugIndex, grund, akteur, rolle}) l.418."
+  },
+  {
+    "deckt": "funktion:BE|lohn|lohn-abzuege-kraftstoff-decide · H2|lohn|lohn-abzuege-kraftstoff-decide",
+    "herkunft": "2026-11-30/lohn/0",
+    "art": "schreiben",
+    "tor": "kraftstoffRepository.lohnabzugBestaetigen",
+    "torImSweep": true,
+    "torOrt": "src/modules/kraftstoff/repository.js:2542",
+    "aufruf": "src/modules/kraftstoff/hooks.js:365",
+    "weitereTore": [
+      "kraftstoffRepository.lohnabzugAblehnen"
+    ],
+    "lesePorte": null,
+    "akteur": "lohn",
+    "lesen": [
+      {
+        "profil": "lohn",
+        "schirm": "lohnauto",
+        "anker": "lohn-monat-ouvrir"
+      },
+      {
+        "profil": "kraftstoff",
+        "schirm": "fuel",
+        "anker": "kraftstoff-lohnabzug-vorschlagen"
+      }
+    ],
+    "sicher": true,
+    "notiz": "AbzugZeile l.92 → bestaetigen (az.bestaetigen) → kraftstoffRepository.lohnabzugBestaetigen hooks.js:365 ; ablehnen l.100 passe par lohnabzugAblehnen hooks.js:370 ; le Kraftstoff-Profil propose, le Lohn décide."
+  },
+  {
+    "deckt": "funktion:BE|lohn|lohn-abzuege-kraftstoff-storno",
+    "herkunft": "2026-11-30/lohn/0",
+    "art": "schreiben",
+    "tor": "kraftstoffRepository.lohnabzugStornieren",
+    "torImSweep": true,
+    "torOrt": "src/modules/kraftstoff/repository.js:2553",
+    "aufruf": "src/modules/kraftstoff/hooks.js:380",
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "lohn",
+    "lesen": [
+      {
+        "profil": "lohn",
+        "schirm": "lohnauto",
+        "anker": "lohn-monat-ouvrir"
+      },
+      {
+        "profil": "kraftstoff",
+        "schirm": "fuel",
+        "anker": "kraftstoff-lohnabzug-vorschlagen"
+      }
+    ],
+    "sicher": true,
+    "notiz": "AbzugZeile l.119 → stornieren({id, grund}) (LohnabzuegeTab:618 injecte schreibRechte) → kraftstoffRepository.lohnabzugStornieren hooks.js:380."
+  },
+  {
+    "deckt": "funktion:BE|lohn|lohn-stundenloehne",
+    "herkunft": "2026-11-30/lohn/1",
+    "art": "schreiben",
+    "tor": "LohnBereich.setLohnSatz",
+    "torImSweep": false,
+    "torOrt": "src/modules/lohn/components/LohnBereich.jsx:1676",
+    "aufruf": "src/modules/lohn/components/LohnBereich.jsx:1986",
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "lohn",
+    "lesen": [
+      {
+        "profil": "lohn",
+        "schirm": "lohnauto",
+        "anker": "lohn-monat-ouvrir"
+      },
+      {
+        "profil": "mitarbeiter",
+        "schirm": "profil",
+        "anker": "mitarbeiter-lohnabrechnung"
+      },
+      {
+        "profil": "statistiker",
+        "schirm": "rentab",
+        "anker": "statistiker-rentab-analysieren"
+      }
+    ],
+    "sicher": true,
+    "notiz": "onChange l.1986 → setLohnSatz(id, std|fonction, v) l.1673 → setStammdaten({...sd, loehne}) l.1676 (App.setStammdaten, state:stammdaten) ; aucune porte de repository."
+  },
+  {
+    "deckt": "funktion:BE|lohn|lohn-zuschlag-saetze",
+    "herkunft": "2026-11-30/lohn/1",
+    "art": "schreiben",
+    "tor": "LohnBereich.setRegel",
+    "torImSweep": false,
+    "torOrt": "src/modules/lohn/components/LohnBereich.jsx:1684",
+    "aufruf": "src/modules/lohn/components/LohnBereich.jsx:2012",
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "lohn",
+    "lesen": [
+      {
+        "profil": "lohn",
+        "schirm": "lohnauto",
+        "anker": "lohn-monat-ouvrir"
+      },
+      {
+        "profil": "lohn",
+        "schirm": "lohnauto",
+        "anker": "lohn-export-datev"
+      },
+      {
+        "profil": "lohn",
+        "schirm": "lohnauto",
+        "anker": "lohn-nachweis-saetze"
+      }
+    ],
+    "sicher": true,
+    "notiz": "cases du tableau (aktiv l.2012, Bezeichnung, Prozent, von/bis, Lohnart l.2057) → setRegel(i, patch) l.1682 → setStammdaten({...sd, zuschlaege}) l.1684 ; écriture de state:stammdaten sans porte."
+  },
+  {
+    "deckt": "funktion:BE|lohn|lohn-pausenregeln",
+    "herkunft": "2026-11-30/lohn/1",
+    "art": "schreiben",
+    "tor": "LohnBereich.pauseSchreiben",
+    "torImSweep": false,
+    "torOrt": "src/modules/lohn/components/LohnBereich.jsx:1697",
+    "aufruf": "src/modules/lohn/components/LohnBereich.jsx:2123",
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "lohn",
+    "lesen": [
+      {
+        "profil": "lohn",
+        "schirm": "lohnauto",
+        "anker": "lohn-monat-ouvrir"
+      },
+      {
+        "profil": "lohn",
+        "schirm": "lohnauto",
+        "anker": "lohn-nachweis-pdf"
+      }
+    ],
+    "sicher": true,
+    "notiz": "setPause l.2123 / addPause / delPause → pauseSchreiben(arr) l.1697 : setStammdaten({...sd, pausenregel}) puis setPausenregel(arr) pour la globale PAUSENREGEL ; aucune porte."
+  },
+  {
+    "deckt": "funktion:BE|lohn|lohn-absenzen-lohn",
+    "herkunft": "2026-11-30/lohn/1",
+    "art": "schreiben",
+    "tor": "LohnBereich.setAbsenzRegel",
+    "torImSweep": false,
+    "torOrt": "src/modules/lohn/components/LohnBereich.jsx:1740",
+    "aufruf": "src/modules/lohn/components/LohnBereich.jsx:1893",
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "lohn",
+    "lesen": [
+      {
+        "profil": "lohn",
+        "schirm": "lohnauto",
+        "anker": "lohn-monat-ouvrir"
+      },
+      {
+        "profil": "mitarbeiter",
+        "schirm": "profil",
+        "anker": "mitarbeiter-lohnabrechnung"
+      }
+    ],
+    "sicher": true,
+    "notiz": "case payé/non payé l.1893 → setAbsenzRegel(vertragId, katId, bezahlt) → setStammdaten({...sd, absenzRegeln}) l.1740 ; « Standard » passe par absenzStandard l.1745."
+  },
+  {
+    "deckt": "funktion:BE|lohn|lohn-konfig-auto",
+    "herkunft": "2026-11-30/lohn/1",
+    "art": "schreiben",
+    "tor": "lohnRepository.konfigSetzen",
+    "torImSweep": true,
+    "torOrt": "src/modules/lohn/repository.js:627",
+    "aufruf": "src/modules/lohn/hooks.js:29",
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "lohn",
+    "lesen": [
+      {
+        "profil": "lohn",
+        "schirm": "lohnauto",
+        "anker": "lohn-monat-ouvrir"
+      },
+      {
+        "profil": "mitarbeiter",
+        "schirm": "plan",
+        "anker": "mitarbeiter-schicht-bestaetigen"
+      }
+    ],
+    "sicher": true,
+    "notiz": "cases ausfallBezahltZuschlaege/nurBestaetigt/rundung l.1915-1921 et zielStundenWoche l.1946 → setKonfig(patch) → kf.konfigSetzen → lohnRepository.konfigSetzen(patch) hooks.js:29, puis le témoin lohn_regel_geaendert."
+  },
+  {
+    "deckt": "funktion:BE|lohn|lohn-nachweis-saetze",
+    "herkunft": "2026-11-30/lohn/1",
+    "art": "schreiben",
+    "tor": "LohnBereich.setNachweisSatz",
+    "torImSweep": false,
+    "torOrt": "src/modules/lohn/components/LohnBereich.jsx:1770",
+    "aufruf": "src/modules/lohn/components/LohnBereich.jsx:1860",
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "lohn",
+    "lesen": [
+      {
+        "profil": "lohn",
+        "schirm": "lohnauto",
+        "anker": "lohn-nachweis-pdf"
+      },
+      {
+        "profil": "lohn",
+        "schirm": "lohnauto",
+        "anker": "lohn-zuschlag-saetze"
+      },
+      {
+        "profil": "lohn",
+        "schirm": "lohnauto",
+        "anker": "lohn-monat-ouvrir"
+      }
+    ],
+    "sicher": true,
+    "notiz": "champs ÜZ/NZ/SZ/FZ l.1860 → setNachweisSatz(k, v) : NZ/SZ/FZ réécrivent la règle de Zuschlag (setStammdaten l.1770), ÜZ écrit nachweisSaetze (l.1762) ; aucune porte."
+  },
+  {
+    "deckt": "funktion:BE|lohn|lohn-nachweis-pdf",
+    "herkunft": "2026-11-30/lohn/2",
+    "art": "schreiben",
+    "tor": "lohnRepository.nachweisErzeugt",
+    "torImSweep": true,
+    "torOrt": "src/modules/lohn/repository.js:915",
+    "aufruf": "src/modules/lohn/components/NachweisTab.jsx:273",
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "lohn",
+    "lesen": [
+      {
+        "profil": "mitarbeiter",
+        "schirm": "profil",
+        "anker": "mitarbeiter-lohnabrechnung"
+      },
+      {
+        "profil": "teamleiter",
+        "schirm": "verlauf",
+        "anker": "teamleiter-verlauf-lire"
+      }
+    ],
+    "sicher": true,
+    "notiz": "« PDF (Vorlage) » l.258-278 : nachweisPdfErzeugen puis, best-effort, lohnRepository.nachweisErzeugt({monat, mitarbeiterId, name, bereich, datei}) l.273 (trace et cloche) ; le PDF lui-même n'est pas classé dans la Personalakte."
+  },
+  {
+    "deckt": "funktion:BE|lohn|lohn-nachweis-azk",
+    "herkunft": "2026-11-30/lohn/2",
+    "art": "schreiben",
+    "tor": "NachweisTab.setVormonat",
+    "torImSweep": false,
+    "torOrt": "src/modules/lohn/components/NachweisTab.jsx:169",
+    "aufruf": "src/modules/lohn/components/NachweisTab.jsx:198",
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "lohn",
+    "lesen": [
+      {
+        "profil": "lohn",
+        "schirm": "lohnauto",
+        "anker": "lohn-nachweis-pdf"
+      },
+      {
+        "profil": "lohn",
+        "schirm": "lohnauto",
+        "anker": "lohn-nachweis-buero-baustelle"
+      }
+    ],
+    "sicher": true,
+    "notiz": "champ AZK Vormonat (commit au blur l.198) → setVormonat(v) l.139 : azkMerkSchreiben puis sSet(state:nachweis) l.169 et logEreignis azk_korrektur ; écriture directe sans porte."
+  },
+  {
+    "deckt": "funktion:BE|lohn|lohn-nachweis-buero-baustelle",
+    "herkunft": "2026-11-30/lohn/2",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": "src/modules/lohn/components/NachweisTab.jsx:54",
+    "weitereTore": [],
+    "lesePorte": "bueroRepository.liste",
+    "akteur": "lohn",
+    "lesen": [
+      {
+        "profil": "lohn",
+        "schirm": "lohnauto",
+        "anker": "lohn-nachweis-buero-baustelle"
+      },
+      {
+        "profil": "lohn",
+        "schirm": "lohnauto",
+        "anker": "lohn-nachweis-pdf"
+      },
+      {
+        "profil": "lohn",
+        "schirm": "lohnauto",
+        "anker": "lohn-buero-abschluss"
+      }
+    ],
+    "sicher": true,
+    "notiz": "NachweisTab lit bueroRepository.liste et konfigListe (l.54-56) puis nachweisAufteilung sépare Baustelle et Büro ; la bascule est un état local, rien d'écrit."
+  },
+  {
+    "deckt": "funktion:BE|verwaltung|verwaltung-dokumenttyp-anlegen",
+    "herkunft": "2026-11-30/verwaltung/0",
+    "art": "schreiben",
+    "tor": "verwaltungRepository.dokumentTypSpeichern",
+    "torImSweep": true,
+    "torOrt": "src/modules/verwaltung/repository.js:3000",
+    "aufruf": "src/modules/verwaltung/components/VerwaltungBereich.jsx:542",
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "verwaltung",
+    "lesen": [
+      {
+        "profil": "verwaltung",
+        "schirm": "dokumente",
+        "anker": "verwaltung-dokument-hinzufuegen"
+      },
+      {
+        "profil": "verwaltung",
+        "schirm": "medizinisch",
+        "anker": "verwaltung-medizinisch-hochladen"
+      }
+    ],
+    "sicher": true,
+    "notiz": "« ＋ Typ » l.606 ouvre le formulaire puis speichern() → vw.dokumentTypSpeichern(form) l.542 ; le nouveau type devient choisissable au dépôt."
+  },
+  {
+    "deckt": "funktion:BE|verwaltung|verwaltung-radare-dokumente",
+    "herkunft": "2026-11-30/verwaltung/0",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": "src/modules/verwaltung/components/VerwaltungBereich.jsx:180",
+    "weitereTore": [],
+    "lesePorte": "verwaltungRepository.uebersicht",
+    "akteur": "verwaltung",
+    "lesen": [
+      {
+        "profil": "verwaltung",
+        "schirm": "dokumente",
+        "anker": "verwaltung-radare-dokumente"
+      },
+      {
+        "profil": "verwaltung",
+        "schirm": "dokumente",
+        "anker": "verwaltung-dokument-hinzufuegen"
+      },
+      {
+        "profil": "verwaltung",
+        "schirm": "dokumente",
+        "anker": "verwaltung-dokument-pruefen"
+      }
+    ],
+    "sicher": true,
+    "notiz": "nichtPlanbar l.180 et laeuftAbListe l.181 calculés sur vw (verwaltungRepository.uebersicht, hooks.js:25) ; le clic sur une ligne ouvre l'Unterlagenkasten, état local."
+  },
+  {
+    "deckt": "funktion:U|pflichten-deckung|pfl-r1",
+    "herkunft": "2026-11-30/verwaltung/1",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": "src/modules/verwaltung/components/VerwaltungBereich.jsx:1105",
+    "weitereTore": [],
+    "lesePorte": "verwaltungRepository.uebersicht",
+    "akteur": "verwaltung",
+    "lesen": [
+      {
+        "profil": "verwaltung",
+        "schirm": "pflichten-deckung",
+        "anker": "pfl-r1"
+      },
+      {
+        "profil": "verwaltung",
+        "schirm": "dokumente",
+        "anker": "verwaltung-dokument-pruefen"
+      }
+    ],
+    "sicher": true,
+    "notiz": "PflichtenDeckung monté l.1105 avec objekt, quellen et nachweiseFuer tirés de vw ; pur affichage, l'échéance se lit sans aucun appel d'écriture."
+  },
+  {
+    "deckt": "funktion:U|pflichten-deckung|pfl-r2",
+    "herkunft": "2026-11-30/verwaltung/1",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": "src/modules/verwaltung/components/VerwaltungBereich.jsx:1110",
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "verwaltung",
+    "lesen": [
+      {
+        "profil": "verwaltung",
+        "schirm": "pflichten-deckung",
+        "anker": "pfl-r2"
+      },
+      {
+        "profil": "verwaltung",
+        "schirm": "dokumente",
+        "anker": "verwaltung-dokument-hinzufuegen"
+      }
+    ],
+    "sicher": true,
+    "notiz": "pflichten.geste-N → onNachweisAnlegen(p) l.1110 = setForm({typId, ...}) qui ouvre seulement le formulaire de dépôt ; l'écriture a lieu plus tard via dokumentSpeichern."
+  },
+  {
+    "deckt": "funktion:U|pflichten-deckung|pfl-r3",
+    "herkunft": "2026-11-30/verwaltung/1",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": "src/modules/verwaltung/components/VerwaltungBereich.jsx:1105",
+    "weitereTore": [],
+    "lesePorte": "verwaltungRepository.uebersicht",
+    "akteur": "verwaltung",
+    "lesen": [
+      {
+        "profil": "verwaltung",
+        "schirm": "pflichten-deckung",
+        "anker": "pfl-r3"
+      }
+    ],
+    "sicher": true,
+    "notiz": "pflichten.nicht-gemessen et pflichten.grenzen (PflichtenDeckung) disent la source muette au lieu d'un faux zéro ; rendu seul."
+  },
+  {
+    "deckt": "funktion:BE|verwaltung|verwaltung-unterkunft-vertrag",
+    "herkunft": "2026-11-30/verwaltung/2",
+    "art": "schreiben",
+    "tor": "unterkunftVertragRepository.anlegen",
+    "torImSweep": true,
+    "torOrt": "src/modules/unterkunft/repository.js:1207",
+    "aufruf": "src/modules/unterkunft/components/UnterkunftVertraege.jsx:48",
+    "weitereTore": [
+      "unterkunftVertragRepository.beenden",
+      "unterkunftZahlungRepository.erfassen"
+    ],
+    "lesePorte": null,
+    "akteur": "verwaltung",
+    "lesen": [
+      {
+        "profil": "einsatzleiter",
+        "schirm": "unterkunft",
+        "anker": "einsatzleiter-uk-vertraege"
+      },
+      {
+        "profil": "unterkunft",
+        "schirm": "unterkunft",
+        "anker": "unterkunft-vertrag-anlegen"
+      }
+    ],
+    "sicher": false,
+    "notiz": "écran Unterkunft onglet 📄 : le registre cite plusieurs portes du module, j'ai retenu unterkunftVertragRepository.anlegen (UnterkunftVertraege.jsx:48) que la recette joue puis termine par beenden l.64, les paiements passant par unterkunftZahlungRepository.erfassen l.110 ; choix de la porte principale non tranché."
+  },
+  {
+    "deckt": "funktion:BE|statistiker|statistiker-vorschlag-entscheiden",
+    "herkunft": "2026-11-30/statistiker/9",
+    "art": "schreiben",
+    "tor": "statistikRepository.zuordnungSetzen",
+    "torImSweep": true,
+    "torOrt": "src/modules/statistik/repository.js:794",
+    "aufruf": "src/lib/befehle.metier.js:306",
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "statistiker",
+    "lesen": [
+      {
+        "profil": "statistiker",
+        "schirm": "rentab",
+        "anker": "statistiker-rentab-analysieren"
+      },
+      {
+        "profil": "gf",
+        "schirm": "rentab",
+        "anker": "chefin-rentab-defizit"
+      },
+      {
+        "profil": "statistiker",
+        "schirm": "rentab",
+        "anker": "statistiker-alarme"
+      }
+    ],
+    "sicher": true,
+    "notiz": "entscheide(kp, status, baustelle) l.385 → commande kostenZuordnen (StatistikBereich.jsx:404) dont schreiben appelle statistikRepository.zuordnungSetzen à befehle.metier.js:306."
+  },
+  {
+    "deckt": "funktion:BE|statistiker|statistiker-alle-annehmen",
+    "herkunft": "2026-11-30/statistiker/9",
+    "art": "schreiben",
+    "tor": "statistikRepository.zuordnungSetzen",
+    "torImSweep": true,
+    "torOrt": "src/modules/statistik/repository.js:794",
+    "aufruf": "src/lib/befehle.metier.js:306",
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "statistiker",
+    "lesen": [
+      {
+        "profil": "statistiker",
+        "schirm": "rentab",
+        "anker": "statistiker-rentab-analysieren"
+      },
+      {
+        "profil": "gf",
+        "schirm": "rentab",
+        "anker": "chefin-rentab-defizit"
+      }
+    ],
+    "sicher": true,
+    "notiz": "alleAnnehmen() l.418 boucle sur les offenen avec monatsWache puis kostenZuordnen (l.434) donc zuordnungSetzen à befehle.metier.js:306, une fois par position."
+  },
+  {
+    "deckt": "funktion:BE|statistiker|statistiker-masse-ablehnen",
+    "herkunft": "2026-11-30/statistiker/9",
+    "art": "schreiben",
+    "tor": "statistikRepository.zuordnungenEntscheiden",
+    "torImSweep": true,
+    "torOrt": "src/modules/statistik/repository.js:880",
+    "aufruf": "src/modules/statistik/components/StatistikBereich.jsx:513",
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "statistiker",
+    "lesen": [
+      {
+        "profil": "statistiker",
+        "schirm": "rentab",
+        "anker": "statistiker-rentab-analysieren"
+      },
+      {
+        "profil": "gf",
+        "schirm": "rentab",
+        "anker": "chefin-rentab-defizit"
+      }
+    ],
+    "sicher": true,
+    "notiz": "massenEntscheid(lot, abgelehnt) l.495 avec motif obligatoire → statistikRepository.zuordnungenEntscheiden({kostenIds, status, grund, ...}) l.513."
+  },
+  {
+    "deckt": "funktion:BE|statistiker|statistiker-alle-zuruecksetzen · H2|statistiker|statistiker-alle-zuruecksetzen",
+    "herkunft": "2026-11-30/statistiker/9",
+    "art": "schreiben",
+    "tor": "statistikRepository.zuordnungenZuruecksetzen",
+    "torImSweep": true,
+    "torOrt": "src/modules/statistik/repository.js:863",
+    "aufruf": "src/modules/statistik/components/StatistikBereich.jsx:477",
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "statistiker",
+    "lesen": [
+      {
+        "profil": "statistiker",
+        "schirm": "statzuord",
+        "anker": "statistiker-vorschlag-entscheiden"
+      },
+      {
+        "profil": "statistiker",
+        "schirm": "rentab",
+        "anker": "statistiker-rentab-analysieren"
+      }
+    ],
+    "sicher": true,
+    "notiz": "alleZuruecksetzen() l.454 → frage() gefahr avec motif puis statistikRepository.zuordnungenZuruecksetzen l.477 ; les positions bloquées par un mois clos sont sautées et nommées."
+  },
+  {
+    "deckt": "funktion:BE|statistiker|statistiker-periode",
+    "herkunft": "2026-11-30/statistiker/10",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": "src/modules/statistik/components/StatistikBereich.jsx:204",
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "statistiker",
+    "lesen": [
+      {
+        "profil": "statistiker",
+        "schirm": "rentab",
+        "anker": "statistiker-periode"
+      },
+      {
+        "profil": "statistiker",
+        "schirm": "defizit",
+        "anker": "statistiker-defizit"
+      },
+      {
+        "profil": "statistiker",
+        "schirm": "statkosten",
+        "anker": "statistiker-kostenmodell-aendern"
+      }
+    ],
+    "sicher": true,
+    "notiz": "PeriodSwitch l.204 et son état partagé (sessionStorage via tabSpeicher l.95) ; changement de période et tri sont purement locaux."
+  },
+  {
+    "deckt": "funktion:U|wirtschaft|wi-r1",
+    "herkunft": "2026-11-30/statistiker/11",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": "src/modules/statistik/components/Wirtschaft.jsx:244",
+    "weitereTore": [],
+    "lesePorte": "befundRepository.liste",
+    "akteur": "statistiker",
+    "lesen": [
+      {
+        "profil": "statistiker",
+        "schirm": "wirtschaft",
+        "anker": "wi-r1"
+      },
+      {
+        "profil": "statistiker",
+        "schirm": "defizit",
+        "anker": "statistiker-defizit"
+      },
+      {
+        "profil": "gf",
+        "schirm": "rentab",
+        "anker": "chefin-rentab-defizit"
+      }
+    ],
+    "sicher": true,
+    "notiz": "Wirtschaft.jsx lit befundRepository.liste (l.244) et calcule la complétude avant le verdict (wirtschaft.vollstaendigkeit avant wirtschaft.urteil) ; rien n'est écrit."
+  },
+  {
+    "deckt": "funktion:U|wirtschaft|wi-r2",
+    "herkunft": "2026-11-30/statistiker/11",
+    "art": "schreiben",
+    "tor": "befundRepository.befundAnlegen",
+    "torImSweep": true,
+    "torOrt": "src/modules/statistik/befunde.js:105",
+    "aufruf": "src/modules/statistik/components/Wirtschaft.jsx:266",
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "statistiker",
+    "lesen": [
+      {
+        "profil": "statistiker",
+        "schirm": "wirtschaft",
+        "anker": "wi-r2"
+      },
+      {
+        "profil": "gf",
+        "schirm": "rentab",
+        "anker": "chefin-rentab-defizit"
+      }
+    ],
+    "sicher": true,
+    "notiz": "wirtschaft.befund.anlegen → anlegen() l.264 → befundRepository.befundAnlegen({...form, baustelle, vorherWert, monat}, akteur) l.266 ; le bouton reste désactivé tant que les cinq obligations manquent, et la cloche va au seul propriétaire."
+  },
+  {
+    "deckt": "funktion:U|wirtschaft|wi-r3",
+    "herkunft": "2026-11-30/statistiker/11",
+    "art": "lesen",
+    "tor": null,
+    "torImSweep": false,
+    "torOrt": null,
+    "aufruf": "src/modules/statistik/components/Wirtschaft.jsx:231",
+    "weitereTore": [],
+    "lesePorte": null,
+    "akteur": "statistiker",
+    "lesen": [
+      {
+        "profil": "statistiker",
+        "schirm": "wirtschaft",
+        "anker": "wi-r3"
+      },
+      {
+        "profil": "statistiker",
+        "schirm": "rentab",
+        "anker": "statistiker-simulation"
+      }
+    ],
+    "sicher": true,
+    "notiz": "rechnen() l.231 calcule le scénario hôtel/trajets à l'écran, sans aucune porte ni écriture ; une entrée manquante est refusée par wirtschaft.simulator.abgelehnt."
+  }
+]

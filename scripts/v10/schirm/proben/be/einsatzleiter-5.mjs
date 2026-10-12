@@ -73,6 +73,36 @@ import {
   warten, baustelleName, schreibungenAbwarten, DATENSATZ,
 } from "../_vt2609-kampagne.mjs";
 import { naviZu, evaluateGeduldig } from "../_a9-navi.mjs";
+import { waehlen, wahlOptionenLesen } from "../_hauswahl.mjs";
+
+// ------------------------------------------------------------
+//  AUDIT DU 08.10.2026 (lot 1) · TROIS LISTES DE CE LOT SONT DES JOSANWAHL
+//  (clause 459), et leurs gestes cherchaient la balise `select` :
+//   · la Baustelle du Baustellen-Postfach (BaustellenPostfach.jsx l.1056,
+//     dans le `label` « 🗂 Baustelle » de `.plan-toolbar`) ;
+//   · le « Stand » d une ligne du Datencenter (DatencenterView.jsx l.600) :
+//     ses options suivent BEARB_STATUS (datencenter/logic.js l.141, neu,
+//     in_bearbeitung, bearbeitet, archiviert), libelle « <ic> <label> »
+//     traduit ; « bearbeitet » est donc le RANG 2, et seul « ✓ » le dit
+//     sans dependre de la langue (BEARB_META l.145) ;
+//   · la Prioritaet du formulaire de Ziel (voir plus bas).
+//  Les options n existent que feuille ouverte, leur valeur jamais : le rang
+//  et le libelle relu sur le bouton remplacent la valeur.
+// ------------------------------------------------------------
+const POSTFACH_BST = { sel: ".ln-mgmt .plan-toolbar label", hat: "select, .jw-knopf", text: "🗂", genau: false, selbst: true };
+const DC_STAND_RANG = { neu: 0, in_bearbeitung: 1, bearbeitet: 2, archiviert: 3 };
+const DC_STAND_ICON = { neu: "●", in_bearbeitung: "◐", bearbeitet: "✓", archiviert: "📦" };
+
+/** Pose un repere sur LA ligne du Datencenter qui porte `datei`, pour que la
+ *  liste « Stand » se vise dans cette ligne et nulle part ailleurs. */
+const dcZeileMarkieren = (page, datei) => evaluateGeduldig(page, (d) => {
+  const n2 = (s) => String(s || "").replace(/\s+/g, " ").trim();
+  document.querySelectorAll("[data-be-ziel=\"dc-zeile\"]").forEach((x) => x.removeAttribute("data-be-ziel"));
+  const tr = [...document.querySelectorAll("table.tbl tbody tr")].find((r) => n2(r.innerText).includes(d));
+  if (!tr) return false;
+  tr.setAttribute("data-be-ziel", "dc-zeile");
+  return true;
+}, datei);
 
 // ------------------------------------------------------------
 //  LES OUTILS DE CE LOT — ecrits ici, parce qu ils appartiennent a ces quatre
@@ -526,25 +556,26 @@ export const GESTE = {
     const n = await naviZu(page, o, "PLANUNG", "Baustellen-Postfach");
     if (!n.ok) return { statut: "BLOCKED", lu: { navi: n, sektionen: await sektionen(page) }, grund: `l'écran « Baustellen-Postfach » n'est pas atteint : ${n.grund || "motif non rendu"}` };
 
+    // Audit lot 1 : la liste « 🗂 Baustelle » est une JosanWahl (voir en tête).
     const pret = await bisWahr(() => evaluateGeduldig(page, () =>
-      (document.querySelector(".ln-mgmt .plan-toolbar select.inp") ? true : null)), 30, 600);
-    if (!pret) return { statut: "BLOCKED", lu: { sektionen: await sektionen(page) }, grund: "le sélecteur de Baustelle « .ln-mgmt .plan-toolbar select.inp » ne se rend pas en 30 s" };
+      (document.querySelector(".ln-mgmt .plan-toolbar select.inp, .ln-mgmt .plan-toolbar .jw-knopf") ? true : null)), 30, 600);
+    if (!pret) return { statut: "BLOCKED", lu: { sektionen: await sektionen(page) }, grund: "le sélecteur de Baustelle de « .ln-mgmt .plan-toolbar » ne se rend pas en 30 s" };
 
     // Le dossier vise : une Baustelle du monde de la campagne, jamais un nom
     // ecrit en dur (`baustelleName` lit datensatz.json).
     const gewollt = (DATENSATZ.baustellen || []).map((b) => baustelleName(b.key));
-    const wahl = await evaluateGeduldig(page, (namen) => {
-      const s = document.querySelector(".ln-mgmt .plan-toolbar select.inp");
-      if (!s) return null;
-      const opts = [...s.options].map((o2) => ({ v: o2.value, t: (o2.text || "").replace(/\s+/g, " ").trim() }));
-      const ziel = namen.map((nm) => opts.find((x) => nm && x.t.includes(nm))).find(Boolean) || opts[0];
-      if (!ziel || !ziel.v) return { ok: false, opts: opts.slice(0, 10).map((x) => x.t) };
-      const setter = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "value").set;
-      setter.call(s, ziel.v);
-      s.dispatchEvent(new Event("change", { bubbles: true }));
-      return { ok: true, gewaehlt: ziel.t, key: ziel.v, anzahl: opts.length };
-    }, gewollt);
-    if (!wahl || !wahl.ok) return { statut: "BLOCKED", lu: { wahl }, grund: "aucune Baustelle sélectionnable dans le Postfach (le sélecteur n'offre aucune option valide)" };
+    const wahl = await (async () => {
+      const alle = await wahlOptionenLesen(page, { innerhalb: POSTFACH_BST, index: 0 });
+      if (!alle.ok) return { ok: false, grund: alle.grund };
+      const opts = alle.optionen.map((x, i) => ({ i, t: x.text, gesperrt: x.gesperrt }));
+      const ziel = gewollt.map((nm) => opts.find((x) => nm && x.t.includes(nm))).find(Boolean) || opts[0];
+      // « Keine Treffer » est la seule ligne d une liste vide : ce n est pas une Baustelle.
+      if (!ziel || (opts.length === 1 && /Keine Treffer/i.test(ziel.t))) return { ok: false, opts: opts.slice(0, 10).map((x) => x.t) };
+      const r = await waehlen(page, null, { innerhalb: POSTFACH_BST, index: 0 }, ziel.i, { marke: "postfach-baustelle" });
+      return r.ok ? { ok: true, gewaehlt: r.text, rang: ziel.i, anzahl: opts.length, art: r.art }
+        : { ok: false, grund: r.grund, opts: opts.slice(0, 10).map((x) => x.t) };
+    })();
+    if (!wahl || !wahl.ok) return { statut: "BLOCKED", lu: { wahl }, grund: `aucune Baustelle sélectionnable dans le Postfach (le sélecteur n'offre aucune option valide)${wahl && wahl.grund ? " : " + wahl.grund : ""}` };
     await warten(1500);
 
     // ① Le panneau « ➕ DOKUMENT HINZUFÜGEN » et ce qu il offre a CE profil.
@@ -648,6 +679,7 @@ export const GESTE = {
         .find((r) => n2(r.innerText).includes(datei));
       if (!tr) return null;
       const sel = tr.querySelector("select.inp.sm");
+      const jw = tr.querySelector(".jw-knopf .jw-wert");
       // L identite de la piece, lue dans un `data-testid` que l app pose
       // elle-meme : « 🔍 Prüfen » est rendu sur toute ligne hors corbeille.
       const pruef = tr.querySelector('[data-testid^="pruefen-"]');
@@ -655,7 +687,8 @@ export const GESTE = {
       return {
         id,
         zellen: [...tr.querySelectorAll("td")].map((td) => n2(td.innerText).slice(0, 60)),
-        stand: sel ? sel.value : null,
+        stand: sel ? sel.value : (jw ? n2(jw.innerText) : null),
+        stand_art: sel ? "nativ" : (jw ? "hauswahl" : null),
         stand_optionen: sel ? [...sel.options].map((o2) => o2.value) : null,
         // TEMOIN DU MAGASIN, releve AVANT l ecriture : « ✕ Stand entfernen »
         // n est rendu que si `d.bearbStatus && d.bearbStatus !== "neu"`
@@ -667,22 +700,43 @@ export const GESTE = {
       return { statut: "BLOCKED", lu: { baustelle: wahl.gewaehlt, foto: relu, notiz, datei: dateiName },
         grund: `la photo est déposée et relue au Postfach, mais aucune ligne « ${dateiName} » ne paraît au Datencenter : le suivi de statut de la catégorie « Baustellen-Fotos » n'a pas d'objet sur lequel se poser` };
     }
+    // Audit lot 1 : sur la JosanWahl, les options se lisent feuille ouverte
+    // dans LA ligne reperee ; « bearbeitet » est celle du rang 2, et son
+    // libelle commence par « ✓ ».
+    if (zeile.stand_art === "hauswahl") {
+      const markiert = await dcZeileMarkieren(page, dateiName);
+      const opts = markiert ? await wahlOptionenLesen(page, { innerhalb: "[data-be-ziel=\"dc-zeile\"]", index: 0 }) : { ok: false };
+      zeile.stand_optionen_texte = opts.ok ? opts.optionen.map((x) => x.text) : null;
+      const r2 = opts.ok ? opts.optionen[DC_STAND_RANG.bearbeitet] : null;
+      zeile.stand_optionen = r2 && r2.text.startsWith(DC_STAND_ICON.bearbeitet) ? [...Object.keys(DC_STAND_RANG)] : null;
+    }
     if (!zeile.stand_optionen || !zeile.stand_optionen.includes("bearbeitet")) {
       return { statut: "BLOCKED", lu: { baustelle: wahl.gewaehlt, foto: relu, datencenter: zeile },
-        grund: `la ligne du Datencenter n'offre pas de sélecteur « Stand » portant « bearbeitet » (lu : ${JSON.stringify(zeile.stand_optionen)})` };
+        grund: `la ligne du Datencenter n'offre pas de sélecteur « Stand » portant « bearbeitet » (lu : ${JSON.stringify(zeile.stand_optionen_texte || zeile.stand_optionen)})` };
     }
 
-    const gesetzt = await evaluateGeduldig(page, ({ datei, wert }) => {
-      const n2 = (s) => String(s || "").replace(/\s+/g, " ").trim();
-      const tr = [...document.querySelectorAll("table.tbl tbody tr")].find((r) => n2(r.innerText).includes(datei));
-      const sel = tr && tr.querySelector("select.inp.sm");
-      if (!sel) return false;
-      sel.scrollIntoView({ block: "center", behavior: "instant" });
-      const setter = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "value").set;
-      setter.call(sel, wert);
-      sel.dispatchEvent(new Event("change", { bubbles: true }));
-      return true;
-    }, { datei: dateiName, wert: "bearbeitet" });
+    let gesetzt;
+    if (zeile.stand_art === "hauswahl") {
+      const markiert = await dcZeileMarkieren(page, dateiName);
+      // `standSetzen` ecrit au magasin et le bouton ne change qu a son retour :
+      // 15 s de relecture ; un clic parti sur la bonne ligne que le bouton ne
+      // montre pas encore se juge plus bas, apres l aller-retour.
+      const r = markiert ? await waehlen(page, null, { innerhalb: "[data-be-ziel=\"dc-zeile\"]", index: 0 }, DC_STAND_RANG.bearbeitet, { marke: "dc-stand", ms: 15000 }) : { ok: false };
+      gesetzt = !!((r.ok && String(r.text || "").startsWith(DC_STAND_ICON.bearbeitet))
+        || (r.gewollt && String(r.gewollt).startsWith(DC_STAND_ICON.bearbeitet)));
+    } else {
+      gesetzt = await evaluateGeduldig(page, ({ datei, wert }) => {
+        const n2 = (s) => String(s || "").replace(/\s+/g, " ").trim();
+        const tr = [...document.querySelectorAll("table.tbl tbody tr")].find((r) => n2(r.innerText).includes(datei));
+        const sel = tr && tr.querySelector("select.inp.sm");
+        if (!sel) return false;
+        sel.scrollIntoView({ block: "center", behavior: "instant" });
+        const setter = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "value").set;
+        setter.call(sel, wert);
+        sel.dispatchEvent(new Event("change", { bubbles: true }));
+        return true;
+      }, { datei: dateiName, wert: "bearbeitet" });
+    }
     if (!gesetzt) return { statut: "FAIL", lu: { foto: relu, datencenter: zeile }, grund: "le sélecteur « Stand » de la ligne n'a pas pu recevoir « bearbeitet »" };
 
     await schreibungenAbwarten(page);
@@ -708,26 +762,32 @@ export const GESTE = {
     await wertSetzen(page, "input.inp.search", dateiName);
     await warten(1500);
 
-    const nachher = await bisWahr(() => evaluateGeduldig(page, ({ datei, wert, id }) => {
+    // Audit lot 1 : sur la JosanWahl la valeur n est pas lisible ; le Stand se
+    // relit par le pictogramme de son libelle (« ✓ » = bearbeitet, BEARB_META).
+    const nachher = await bisWahr(() => evaluateGeduldig(page, ({ datei, wert, id, ic }) => {
       const n2 = (s) => String(s || "").replace(/\s+/g, " ").trim();
       const tr = [...document.querySelectorAll("table.tbl tbody tr")].find((r) => n2(r.innerText).includes(datei));
       if (!tr) return null;
       const sel = tr.querySelector("select.inp.sm");
+      const jw = tr.querySelector(".jw-knopf .jw-wert");
       const weg = id ? !!tr.querySelector(`[data-testid="stand-weg-${id}"]`) : null;
-      if (!sel || sel.value !== wert) return null;
+      const stand = sel ? sel.value : (jw ? n2(jw.innerText) : null);
+      const gut = sel ? sel.value === wert : !!(stand && stand.startsWith(ic));
+      if (!gut) return null;
       // Le second temoin n est exige que si l app nous a donne l identifiant de
       // la piece : sans lui, on ne saurait pas quel bouton chercher, et exiger
       // un `false` ferait un ROUGE D INSTRUMENT sur une ecriture reussie.
       if (id && weg !== true) return null;
-      return { stand: sel.value, stand_weg: weg, zeile: n2(tr.innerText).slice(0, 160) };
-    }, { datei: dateiName, wert: "bearbeitet", id: zeile.id }), 40, 1200);
+      return { stand, stand_weg: weg, zeile: n2(tr.innerText).slice(0, 160) };
+    }, { datei: dateiName, wert: "bearbeitet", id: zeile.id, ic: DC_STAND_ICON.bearbeitet }), 40, 1200);
     if (!nachher) {
       const jetzt = await evaluateGeduldig(page, ({ datei, id }) => {
         const n2 = (s) => String(s || "").replace(/\s+/g, " ").trim();
         const tr = [...document.querySelectorAll("table.tbl tbody tr")].find((r) => n2(r.innerText).includes(datei));
         if (!tr) return { zeile_da: false };
         const sel = tr.querySelector("select.inp.sm");
-        return { zeile_da: true, stand: sel ? sel.value : null,
+        const jw = tr.querySelector(".jw-knopf .jw-wert");
+        return { zeile_da: true, stand: sel ? sel.value : (jw ? n2(jw.innerText) : null),
           stand_weg: id ? !!tr.querySelector(`[data-testid="stand-weg-${id}"]`) : null };
       }, { datei: dateiName, id: zeile.id });
       return { statut: "FAIL", lu: { foto: relu, datencenter_vorher: zeile, datencenter_jetzt: jetzt },
@@ -908,7 +968,9 @@ export const GESTE = {
         if (datum) pose(datum, fr, HTMLInputElement.prototype);
         if (text) pose(text, "Vom Bloc BE gesetzt: Kontrollgang, Frist beachten.", HTMLTextAreaElement.prototype);
         return { titel: titelFeld.value, frist: datum ? datum.value : null,
-          prio: prio ? prio.value : null, text: text ? text.value.slice(0, 60) : null };
+          // Audit lot 1 : la Prioritaet est une JosanWahl, son libelle se lit sur le bouton.
+          prio: prio ? prio.value : (n2((f.querySelector(".jw-knopf .jw-wert") || {}).innerText) || null),
+          text: text ? text.value.slice(0, 60) : null };
       }, { titel: TITEL, frist });
       if (!gefuellt) return { statut: "BLOCKED", lu: { vorher }, grund: "le champ « Titel » du formulaire « Eigene Aufgabe » est introuvable" };
       await warten(400);
