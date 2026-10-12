@@ -1,0 +1,2001 @@
+{
+  "tag": "2026-12-12",
+  "erzeugt": "2026-12-12T22:59:00.000Z",
+  "quellen": {
+    "drehbuch": "docs/AUTOPILOT/VT2609/LAUF-4/drehbuch",
+    "banc": "docs/AUTOPILOT/VT2609/LAUF-4/BEWEIS-BANC-2026-12-12.jsonl",
+    "ecran": "docs/AUTOPILOT/VT2609/LAUF-4/RAPPORTS/JOURS-BANC/_sans-ecran.jsonl",
+    "orakel": "src/__tests__/vt2609/welt/orakel.json"
+  },
+  "klassen": {
+    "PASS": "Oracle, banc et écran égaux",
+    "A": "La logique : le banc diffère de l'oracle (moteur de l'app, ou monde qui ne porte pas ce que l'oracle croit)",
+    "B": "L'affichage ou le chemin des tables : le banc égale l'oracle, l'écran lit autre chose",
+    "C": "Le serveur : refusé au banc et accepté par la base, ou accepté au banc et refusé par la base",
+    "I": "L'outil : la recette n'a pas pu lire, cause nommée",
+    "M": "Le monde : il ne porte pas l'objet du geste"
+  },
+  "summe": {
+    "PASS": 0,
+    "A": 19,
+    "B": 0,
+    "C": 0,
+    "I": 17,
+    "M": 3,
+    "OFFEN": 39
+  },
+  "offen": 39,
+  "ohneGeste": [],
+  "gesten": [
+    {
+      "id": "2026-12-12|master|diagnose|tagespruefung#woche3",
+      "klasse": "I",
+      "stand": "I",
+      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : aucun lecteur au banc pour l'écran « diagnose » ; aucun lecteur au banc pour l'écran « diagnose » ; aucun lecteur au banc pour l'écran « koord » ; aucun lecteur au banc pour l'écran « gfcockpit »",
+      "banc": {
+        "verdict": "FEHLER",
+        "ergebnis": null,
+        "motif": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « diagnose » ; aucun lecteur au banc pour l'écran « diagnose » ; aucun lecteur au banc pour l'écran « koord » ; aucun lecteur au banc pour l'écran « gfcockpit »"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "Auto-contrôles",
+            "wert": "aucun fehler nouveau depuis le 11.12",
+            "orakel": null,
+            "soll": "aucun fehler nouveau depuis le 11.12"
+          },
+          {
+            "was": "Bestätigungen offen",
+            "wert": "les Schichten B08 du 14.12 au 18.12 de M08, M10 et M11, pas encore confirmées",
+            "orakel": null,
+            "soll": "les Schichten B08 du 14.12 au 18.12 de M08, M10 et M11, pas encore confirmées"
+          },
+          {
+            "was": "Belege fehlen",
+            "wert": "0",
+            "orakel": null,
+            "soll": "0"
+          }
+        ]
+      }
+    },
+    {
+      "id": "2026-12-12|master|datensicherung|vollbackup#woche3",
+      "klasse": "I",
+      "stand": "I",
+      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : aucun lecteur au banc pour l'écran « diagnose » ; aucun lecteur au banc pour l'écran « diagnose »",
+      "banc": {
+        "verdict": "FEHLER",
+        "ergebnis": "ok",
+        "motif": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « diagnose » ; aucun lecteur au banc pour l'écran « diagnose »"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "Verlauf",
+            "wert": "system · backup_erstellt · Master",
+            "orakel": null,
+            "soll": "system · backup_erstellt · Master"
+          },
+          {
+            "was": "Cloche",
+            "wert": "« Vollbackup erstellt » chez dispo:chefin, ziel verlauf",
+            "orakel": null,
+            "soll": "« Vollbackup erstellt » chez dispo:chefin, ziel verlauf"
+          },
+          {
+            "was": "Dernière photo volontaire (Diagnose)",
+            "wert": "12.12.2026 07:45",
+            "orakel": null,
+            "soll": "12.12.2026 07:45"
+          }
+        ]
+      }
+    },
+    {
+      "id": "2026-12-12|gf|digest|morgen#woche3",
+      "klasse": "I",
+      "stand": "I",
+      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : aucun lecteur au banc pour l'écran « gfcockpit » ; aucun lecteur au banc pour l'écran « gfcockpit » ; aucun lecteur au banc pour l'écran « diagnose »",
+      "banc": {
+        "verdict": "FEHLER",
+        "ergebnis": null,
+        "motif": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « gfcockpit » ; aucun lecteur au banc pour l'écran « gfcockpit » ; aucun lecteur au banc pour l'écran « diagnose »"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "Bestätigungen offen",
+            "wert": "Schichten B08 du 14.12 au 18.12 (M08, M10, M11)",
+            "orakel": null,
+            "soll": "Schichten B08 du 14.12 au 18.12 (M08, M10, M11)"
+          },
+          {
+            "was": "Tankbelege fehlen",
+            "wert": "0",
+            "orakel": null,
+            "soll": "0"
+          },
+          {
+            "was": "Cloche",
+            "wert": "Vollbackup erstellt (07:45)",
+            "orakel": null,
+            "soll": "Vollbackup erstellt (07:45)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "2026-12-12|k10-mitarbeiter-refus-heute-dokumentablage-korrigieren#deckung",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "refus",
+        "werte": []
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-12|k10-verwaltung-fzkosten#deckung",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "banc": {
+        "verdict": "PASS",
+        "ergebnis": null,
+        "motif": "vert"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": []
+      },
+      "fehlt": "ecran"
+    },
+    {
+      "id": "2026-12-12|k10-projektmanager-refus-durchfuehrung#deckung",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "refus",
+        "werte": []
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-12|einsatzleiter|praesenz|KW51-B08#woche3",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "« gesetzt » : oracle \"true\", banc null",
+      "banc": {
+        "verdict": "FAIL",
+        "ergebnis": "ok",
+        "motif": "relecture en échec : plan (aucun maId dans le geste : le monde ne peut pas etre interroge) ; verlauf (500 ligne(s) au journal, aucune ne porte « plan_kasten_uebernommen · 14.12-20.12.26 » (états vus : plan_kasten_uebernommen, backup_erstellt, bericht_erstellt, zugriff_verweigert, ausgangsdokument_erzeugt, kfz_kosten_erfasst))"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "gesetzt",
+            "wert": "true",
+            "orakel": null,
+            "soll": "true"
+          },
+          {
+            "was": "Verlauf",
+            "wert": "plan · plan_kasten_uebernommen · 14.12-20.12.26 · VT2609-B08 Heidelberg",
+            "orakel": null,
+            "soll": "plan · plan_kasten_uebernommen · 14.12-20.12.26 · VT2609-B08 Heidelberg"
+          },
+          {
+            "was": "battement 30 s suivant",
+            "wert": "unveraendert, aucune écriture",
+            "orakel": null,
+            "soll": "unveraendert, aucune écriture"
+          }
+        ]
+      }
+    },
+    {
+      "id": "2026-12-12|einsatzleiter|wochenplan|KW51-B08#woche3",
+      "klasse": "M",
+      "stand": "M",
+      "motif": "le monde ne porte pas l'objet du geste : aucun maId dans le geste : le monde ne peut pas etre interroge ; aucun maId dans le geste : le monde ne peut pas etre interroge ; aucun maId dans le geste : le monde ne peut pas etre interroge ; aucun maId dans le geste : le monde ne peut pas etre interroge ; 0 ligne(s) au registre des Abzüge, aucune ne porte « aucune heure B08 avant le 14.12 »",
+      "banc": {
+        "verdict": "MONDE",
+        "ergebnis": null,
+        "motif": "aucun maId dans le geste : le monde ne peut pas etre interroge ; aucun maId dans le geste : le monde ne peut pas etre interroge ; aucun maId dans le geste : le monde ne peut pas etre interroge ; aucun maId dans le geste : le monde ne peut pas etre interroge ; 0 ligne(s) au registre des Abzüge, aucune ne porte « aucune heure B08 avant le 14.12 »"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "M08",
+            "wert": "150 SA · 14.12 au 18.12 · 06:00-16:00 · 9 h nettes",
+            "orakel": null,
+            "soll": "150 SA · 14.12 au 18.12 · 06:00-16:00 · 9 h nettes"
+          },
+          {
+            "was": "M11",
+            "wert": "175 SA W · 14.12 au 18.12 · 06:00-16:00 · 9 h nettes",
+            "orakel": null,
+            "soll": "175 SA W · 14.12 au 18.12 · 06:00-16:00 · 9 h nettes"
+          },
+          {
+            "was": "M10",
+            "wert": "150 SA · 14.12 au 18.12 · 06:00-16:00 · 9 h nettes",
+            "orakel": null,
+            "soll": "150 SA · 14.12 au 18.12 · 06:00-16:00 · 9 h nettes"
+          },
+          {
+            "was": "M16",
+            "wert": "aucune ligne : Sicherheitsunterweisung le 14.12",
+            "orakel": null,
+            "soll": "aucune ligne : Sicherheitsunterweisung le 14.12"
+          },
+          {
+            "was": "Bestätigung",
+            "wert": "aucune des quinze Schichten confirmée",
+            "orakel": null,
+            "soll": "aucune des quinze Schichten confirmée"
+          }
+        ]
+      }
+    },
+    {
+      "id": "2026-12-12|fuhrpark|tuev-radar|flotte#woche3",
+      "klasse": "I",
+      "stand": "I",
+      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : aucun lecteur au banc pour l'écran « fzwartung » ; aucun lecteur au banc pour l'écran « fzwartung » ; aucun lecteur au banc pour l'écran « fzwartung »",
+      "banc": {
+        "verdict": "FEHLER",
+        "ergebnis": null,
+        "motif": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « fzwartung » ; aucun lecteur au banc pour l'écran « fzwartung » ; aucun lecteur au banc pour l'écran « fzwartung »"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "KA-VT 2603",
+            "wert": "TÜV 31.01.2027 · « bald » (50 Tage, seuil 60)",
+            "orakel": null,
+            "soll": "TÜV 31.01.2027 · « bald » (50 Tage, seuil 60)"
+          },
+          {
+            "was": "SB-VT 2604",
+            "wert": "TÜV abgelaufen seit 03.12.2026 (rouge, non utilisable)",
+            "orakel": null,
+            "soll": "TÜV abgelaufen seit 03.12.2026 (rouge, non utilisable)"
+          },
+          {
+            "was": "Ereignisse",
+            "wert": "aucune panne ouverte à 08:40",
+            "orakel": null,
+            "soll": "aucune panne ouverte à 08:40"
+          }
+        ]
+      }
+    },
+    {
+      "id": "2026-12-12|k10-kraftstoff-tache-kraftstoff-monat-abschluss-vorbereiten#deckung",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "banc": {
+        "verdict": "PASS",
+        "ergebnis": null,
+        "motif": "vert"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": []
+      },
+      "fehlt": "ecran"
+    },
+    {
+      "id": "2026-12-12|einsatzleiter|checkliste|B08#woche3",
+      "klasse": "I",
+      "stand": "I",
+      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : aucun lecteur au banc pour l'écran « plan › baustellen-checkliste » ; aucun lecteur au banc pour l'écran « plan › baustellen-checkliste » ; aucun lecteur au banc pour l'écran « plan › baustellen-checkliste » ; aucun lecteur au banc pour l'écran « plan › baustellen-checkliste »",
+      "banc": {
+        "verdict": "FEHLER",
+        "ergebnis": null,
+        "motif": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « plan › baustellen-checkliste » ; aucun lecteur au banc pour l'écran « plan › baustellen-checkliste » ; aucun lecteur au banc pour l'écran « plan › baustellen-checkliste » ; aucun lecteur au banc pour l'écran « plan › baustellen-checkliste »"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "Auftrag",
+            "wert": "A9001008 · VT2609 FSG GmbH Südwest · Willy-Brandt-Platz 5, 69115 Heidelberg",
+            "orakel": null,
+            "soll": "A9001008 · VT2609 FSG GmbH Südwest · Willy-Brandt-Platz 5, 69115 Heidelberg"
+          },
+          {
+            "was": "Personal",
+            "wert": "M08 150 SA, M11 175 SA W, M10 150 SA · 14.12 au 18.12",
+            "orakel": null,
+            "soll": "M08 150 SA, M11 175 SA W, M10 150 SA · 14.12 au 18.12"
+          },
+          {
+            "was": "Offen",
+            "wert": "les manques obligatoires d'abord",
+            "orakel": null,
+            "soll": "les manques obligatoires d'abord"
+          }
+        ]
+      }
+    },
+    {
+      "id": "2026-12-12|k10-gf-auditmappe#deckung",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "banc": {
+        "verdict": "PASS",
+        "ergebnis": null,
+        "motif": "vert"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": []
+      },
+      "fehlt": "ecran"
+    },
+    {
+      "id": "2026-12-12|k10-fahrgemeinschaft-refus-entscheidung-vorschlag#deckung",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "refus",
+        "werte": []
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-12|unterkunft|zahlung|U01-2026-12#woche3",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "l'oracle attend « ok », le banc obtient « refus » (Cannot destructure property 'betrag' of 'undefined' as it is undefined.)",
+      "banc": {
+        "verdict": "FAIL",
+        "ergebnis": "refus",
+        "motif": "l'oracle attend « ok », le banc obtient « refus » : Cannot destructure property 'betrag' of 'undefined' as it is undefined."
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "betragIst décembre",
+            "wert": "800,00 €",
+            "orakel": null,
+            "soll": "800,00 €"
+          },
+          {
+            "was": "Status",
+            "wert": "Bezahlt",
+            "orakel": null,
+            "soll": "Bezahlt"
+          },
+          {
+            "was": "Verlauf",
+            "wert": "unterkunft · zahlung_erfasst · vorher 0 · nachher 800",
+            "orakel": null,
+            "soll": "unterkunft · zahlung_erfasst · vorher 0 · nachher 800"
+          }
+        ]
+      }
+    },
+    {
+      "id": "2026-12-12|unterkunft|zahlung|U02-2026-12#woche3",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "l'oracle attend « ok », le banc obtient « refus » (Cannot destructure property 'betrag' of 'undefined' as it is undefined.)",
+      "banc": {
+        "verdict": "FAIL",
+        "ergebnis": "refus",
+        "motif": "l'oracle attend « ok », le banc obtient « refus » : Cannot destructure property 'betrag' of 'undefined' as it is undefined."
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "betragIst décembre",
+            "wert": "750,00 €",
+            "orakel": null,
+            "soll": "750,00 €"
+          },
+          {
+            "was": "Status",
+            "wert": "Bezahlt",
+            "orakel": null,
+            "soll": "Bezahlt"
+          },
+          {
+            "was": "Verlauf",
+            "wert": "unterkunft · zahlung_erfasst · vorher 0 · nachher 750",
+            "orakel": null,
+            "soll": "unterkunft · zahlung_erfasst · vorher 0 · nachher 750"
+          }
+        ]
+      }
+    },
+    {
+      "id": "2026-12-12|k10-lohn-plan#deckung",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "banc": {
+        "verdict": "PASS",
+        "ergebnis": null,
+        "motif": "vert"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": []
+      },
+      "fehlt": "ecran"
+    },
+    {
+      "id": "2026-12-12|unterkunft|zahlung|U04-2026-12#woche3",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "l'oracle attend « ok », le banc obtient « refus » (Cannot destructure property 'betrag' of 'undefined' as it is undefined.)",
+      "banc": {
+        "verdict": "FAIL",
+        "ergebnis": "refus",
+        "motif": "l'oracle attend « ok », le banc obtient « refus » : Cannot destructure property 'betrag' of 'undefined' as it is undefined."
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "betragIst décembre",
+            "wert": "1 000,00 €",
+            "orakel": null,
+            "soll": "1 000,00 €"
+          },
+          {
+            "was": "Status",
+            "wert": "Bezahlt",
+            "orakel": null,
+            "soll": "Bezahlt"
+          },
+          {
+            "was": "Verlauf",
+            "wert": "unterkunft · zahlung_erfasst · vorher 0 · nachher 1000",
+            "orakel": null,
+            "soll": "unterkunft · zahlung_erfasst · vorher 0 · nachher 1000"
+          }
+        ]
+      }
+    },
+    {
+      "id": "2026-12-12|kraftstoff|leitstand|belege-wochenende#woche3",
+      "klasse": "I",
+      "stand": "I",
+      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : aucun lecteur au banc pour l'écran « fzereignis » ; aucun lecteur au banc pour l'écran « gfcockpit »",
+      "banc": {
+        "verdict": "FEHLER",
+        "ergebnis": null,
+        "motif": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « fzereignis » ; aucun lecteur au banc pour l'écran « gfcockpit »"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "Belege en fehlt",
+            "wert": "0, aucune relance due",
+            "orakel": null,
+            "soll": "0, aucune relance due"
+          },
+          {
+            "was": "Verbrauch KW51",
+            "wert": "lignes des Mitarbeiter de B08 qui conduisent au plan ; M11 a pour source KA-VT 2603",
+            "orakel": null,
+            "soll": "lignes des Mitarbeiter de B08 qui conduisent au plan ; M11 a pour source KA-VT 2603"
+          },
+          {
+            "was": "KA-VT 2603",
+            "wert": "Panne KA-VT 2603 (Bremsen) gemeldet le 12.12 à 09:00, panneStatus gemeldet, statut du véhicule inchangé, erledigt prévu le 14.12 à 05:30 (S17)",
+            "orakel": null,
+            "soll": "Panne KA-VT 2603 (Bremsen) gemeldet le 12.12 à 09:00, panneStatus gemeldet, statut du véhicule inchangé, erledigt prévu le 14.12 à 05:30 (S17)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "2026-12-12|k10-master-msgs#deckung",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "banc": {
+        "verdict": "PASS",
+        "ergebnis": null,
+        "motif": "vert"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": []
+      },
+      "fehlt": "ecran"
+    },
+    {
+      "id": "2026-12-12|k10-verwaltung-refus-nichtkonformitaet#deckung",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "refus",
+        "werte": []
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-12|k10-qm-durchfuehrung#deckung",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "banc": {
+        "verdict": "PASS",
+        "ergebnis": null,
+        "motif": "vert"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": []
+      },
+      "fehlt": "ecran"
+    },
+    {
+      "id": "2026-12-12|fahrgemeinschaft|fg-anlegen|B08#woche3",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "l'oracle attend « ok », le banc obtient « refus » (Fahrer ist Pflicht)",
+      "banc": {
+        "verdict": "FAIL",
+        "ergebnis": "refus",
+        "motif": "l'oracle attend « ok », le banc obtient « refus » : Fahrer ist Pflicht"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "Fahrt",
+            "wert": "2026-12-14 · VT2609-B08 Heidelberg · 05:00 · Fahrer Sarah Collins · KA-VT 2603 · 2 Plätze frei",
+            "orakel": null,
+            "soll": "2026-12-14 · VT2609-B08 Heidelberg · 05:00 · Fahrer Sarah Collins · KA-VT 2603 · 2 Plätze frei"
+          },
+          {
+            "was": "Verlauf",
+            "wert": "fahrgemeinschaft · fahrt_angelegt",
+            "orakel": null,
+            "soll": "fahrgemeinschaft · fahrt_angelegt"
+          },
+          {
+            "was": "Panne",
+            "wert": "ne bloque pas : fahrzeugEinsatzFehler ne lit que le statut werkstatt/stillgelegt et le TÜV (31.01.2027)",
+            "orakel": null,
+            "soll": "ne bloque pas : fahrzeugEinsatzFehler ne lit que le statut werkstatt/stillgelegt et le TÜV (31.01.2027)"
+          },
+          {
+            "was": "Second clic",
+            "wert": "refusé : « Für diese Baustelle fährt an dem Tag schon ein Fahrzeug »",
+            "orakel": null,
+            "soll": "refusé : « Für diese Baustelle fährt an dem Tag schon ein Fahrzeug »"
+          }
+        ]
+      }
+    },
+    {
+      "id": "2026-12-12|fahrgemeinschaft|einsteigen|B08-2026-12-14-M08#woche3",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "l'oracle attend « ok », le banc obtient « refus » (Fahrt nicht gefunden.)",
+      "banc": {
+        "verdict": "FAIL",
+        "ergebnis": "refus",
+        "motif": "l'oracle attend « ok », le banc obtient « refus » : Fahrt nicht gefunden."
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "Mitfahrer",
+            "wert": "Léa Martin",
+            "orakel": null,
+            "soll": "Léa Martin"
+          },
+          {
+            "was": "Plätze frei",
+            "wert": "1",
+            "orakel": null,
+            "soll": "1"
+          },
+          {
+            "was": "Verlauf",
+            "wert": "fahrgemeinschaft · eingestiegen · Léa Martin",
+            "orakel": null,
+            "soll": "fahrgemeinschaft · eingestiegen · Léa Martin"
+          },
+          {
+            "was": "Second clic",
+            "wert": "refusé : « Sitzt schon in diesem Auto. »",
+            "orakel": null,
+            "soll": "refusé : « Sitzt schon in diesem Auto. »"
+          }
+        ]
+      }
+    },
+    {
+      "id": "2026-12-12|fahrgemeinschaft|fahrt-anlegen|B08-2026-12-15#woche3",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "l'oracle attend « ok », le banc obtient « refus » (Fahrer ist Pflicht)",
+      "banc": {
+        "verdict": "FAIL",
+        "ergebnis": "refus",
+        "motif": "l'oracle attend « ok », le banc obtient « refus » : Fahrer ist Pflicht"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "Fahrt",
+            "wert": "2026-12-15 · VT2609-B08 Heidelberg · 05:00 · Fahrer Sarah Collins · KA-VT 2603 · 2 Plätze frei",
+            "orakel": null,
+            "soll": "2026-12-15 · VT2609-B08 Heidelberg · 05:00 · Fahrer Sarah Collins · KA-VT 2603 · 2 Plätze frei"
+          },
+          {
+            "was": "Verlauf",
+            "wert": "fahrgemeinschaft · fahrt_angelegt",
+            "orakel": null,
+            "soll": "fahrgemeinschaft · fahrt_angelegt"
+          },
+          {
+            "was": "Panne",
+            "wert": "ne bloque pas : fahrzeugEinsatzFehler ne lit que le statut werkstatt/stillgelegt et le TÜV (31.01.2027)",
+            "orakel": null,
+            "soll": "ne bloque pas : fahrzeugEinsatzFehler ne lit que le statut werkstatt/stillgelegt et le TÜV (31.01.2027)"
+          },
+          {
+            "was": "Second clic",
+            "wert": "refusé : « Für diese Baustelle fährt an dem Tag schon ein Fahrzeug »",
+            "orakel": null,
+            "soll": "refusé : « Für diese Baustelle fährt an dem Tag schon ein Fahrzeug »"
+          }
+        ]
+      }
+    },
+    {
+      "id": "2026-12-12|fahrgemeinschaft|einsteigen|B08-2026-12-15-M08#woche3",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "l'oracle attend « ok », le banc obtient « refus » (Fahrt nicht gefunden.)",
+      "banc": {
+        "verdict": "FAIL",
+        "ergebnis": "refus",
+        "motif": "l'oracle attend « ok », le banc obtient « refus » : Fahrt nicht gefunden."
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "Mitfahrer",
+            "wert": "Léa Martin",
+            "orakel": null,
+            "soll": "Léa Martin"
+          },
+          {
+            "was": "Plätze frei",
+            "wert": "1",
+            "orakel": null,
+            "soll": "1"
+          },
+          {
+            "was": "Verlauf",
+            "wert": "fahrgemeinschaft · eingestiegen · Léa Martin",
+            "orakel": null,
+            "soll": "fahrgemeinschaft · eingestiegen · Léa Martin"
+          },
+          {
+            "was": "Second clic",
+            "wert": "refusé : « Sitzt schon in diesem Auto. »",
+            "orakel": null,
+            "soll": "refusé : « Sitzt schon in diesem Auto. »"
+          }
+        ]
+      }
+    },
+    {
+      "id": "2026-12-12|fahrgemeinschaft|fahrt-anlegen|B08-2026-12-16#woche3",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "l'oracle attend « ok », le banc obtient « refus » (Fahrer ist Pflicht)",
+      "banc": {
+        "verdict": "FAIL",
+        "ergebnis": "refus",
+        "motif": "l'oracle attend « ok », le banc obtient « refus » : Fahrer ist Pflicht"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "Fahrt",
+            "wert": "2026-12-16 · VT2609-B08 Heidelberg · 05:00 · Fahrer Sarah Collins · KA-VT 2603 · 2 Plätze frei",
+            "orakel": null,
+            "soll": "2026-12-16 · VT2609-B08 Heidelberg · 05:00 · Fahrer Sarah Collins · KA-VT 2603 · 2 Plätze frei"
+          },
+          {
+            "was": "Verlauf",
+            "wert": "fahrgemeinschaft · fahrt_angelegt",
+            "orakel": null,
+            "soll": "fahrgemeinschaft · fahrt_angelegt"
+          },
+          {
+            "was": "Panne",
+            "wert": "ne bloque pas : fahrzeugEinsatzFehler ne lit que le statut werkstatt/stillgelegt et le TÜV (31.01.2027)",
+            "orakel": null,
+            "soll": "ne bloque pas : fahrzeugEinsatzFehler ne lit que le statut werkstatt/stillgelegt et le TÜV (31.01.2027)"
+          },
+          {
+            "was": "Second clic",
+            "wert": "refusé : « Für diese Baustelle fährt an dem Tag schon ein Fahrzeug »",
+            "orakel": null,
+            "soll": "refusé : « Für diese Baustelle fährt an dem Tag schon ein Fahrzeug »"
+          }
+        ]
+      }
+    },
+    {
+      "id": "2026-12-12|fahrgemeinschaft|einsteigen|B08-2026-12-16-M08#woche3",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "l'oracle attend « ok », le banc obtient « refus » (Fahrt nicht gefunden.)",
+      "banc": {
+        "verdict": "FAIL",
+        "ergebnis": "refus",
+        "motif": "l'oracle attend « ok », le banc obtient « refus » : Fahrt nicht gefunden."
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "Mitfahrer",
+            "wert": "Léa Martin",
+            "orakel": null,
+            "soll": "Léa Martin"
+          },
+          {
+            "was": "Plätze frei",
+            "wert": "1",
+            "orakel": null,
+            "soll": "1"
+          },
+          {
+            "was": "Verlauf",
+            "wert": "fahrgemeinschaft · eingestiegen · Léa Martin",
+            "orakel": null,
+            "soll": "fahrgemeinschaft · eingestiegen · Léa Martin"
+          },
+          {
+            "was": "Second clic",
+            "wert": "refusé : « Sitzt schon in diesem Auto. »",
+            "orakel": null,
+            "soll": "refusé : « Sitzt schon in diesem Auto. »"
+          }
+        ]
+      }
+    },
+    {
+      "id": "2026-12-12|fahrgemeinschaft|fahrt-anlegen|B08-2026-12-17#woche3",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "l'oracle attend « ok », le banc obtient « refus » (Fahrer ist Pflicht)",
+      "banc": {
+        "verdict": "FAIL",
+        "ergebnis": "refus",
+        "motif": "l'oracle attend « ok », le banc obtient « refus » : Fahrer ist Pflicht"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "Fahrt",
+            "wert": "2026-12-17 · VT2609-B08 Heidelberg · 05:00 · Fahrer Sarah Collins · KA-VT 2603 · 2 Plätze frei",
+            "orakel": null,
+            "soll": "2026-12-17 · VT2609-B08 Heidelberg · 05:00 · Fahrer Sarah Collins · KA-VT 2603 · 2 Plätze frei"
+          },
+          {
+            "was": "Verlauf",
+            "wert": "fahrgemeinschaft · fahrt_angelegt",
+            "orakel": null,
+            "soll": "fahrgemeinschaft · fahrt_angelegt"
+          },
+          {
+            "was": "Panne",
+            "wert": "ne bloque pas : fahrzeugEinsatzFehler ne lit que le statut werkstatt/stillgelegt et le TÜV (31.01.2027)",
+            "orakel": null,
+            "soll": "ne bloque pas : fahrzeugEinsatzFehler ne lit que le statut werkstatt/stillgelegt et le TÜV (31.01.2027)"
+          },
+          {
+            "was": "Second clic",
+            "wert": "refusé : « Für diese Baustelle fährt an dem Tag schon ein Fahrzeug »",
+            "orakel": null,
+            "soll": "refusé : « Für diese Baustelle fährt an dem Tag schon ein Fahrzeug »"
+          }
+        ]
+      }
+    },
+    {
+      "id": "2026-12-12|fahrgemeinschaft|einsteigen|B08-2026-12-17-M08#woche3",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "l'oracle attend « ok », le banc obtient « refus » (Fahrt nicht gefunden.)",
+      "banc": {
+        "verdict": "FAIL",
+        "ergebnis": "refus",
+        "motif": "l'oracle attend « ok », le banc obtient « refus » : Fahrt nicht gefunden."
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "Mitfahrer",
+            "wert": "Léa Martin",
+            "orakel": null,
+            "soll": "Léa Martin"
+          },
+          {
+            "was": "Plätze frei",
+            "wert": "1",
+            "orakel": null,
+            "soll": "1"
+          },
+          {
+            "was": "Verlauf",
+            "wert": "fahrgemeinschaft · eingestiegen · Léa Martin",
+            "orakel": null,
+            "soll": "fahrgemeinschaft · eingestiegen · Léa Martin"
+          },
+          {
+            "was": "Second clic",
+            "wert": "refusé : « Sitzt schon in diesem Auto. »",
+            "orakel": null,
+            "soll": "refusé : « Sitzt schon in diesem Auto. »"
+          }
+        ]
+      }
+    },
+    {
+      "id": "2026-12-12|fahrgemeinschaft|fahrt-anlegen|B08-2026-12-18#woche3",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "l'oracle attend « ok », le banc obtient « refus » (Fahrer ist Pflicht)",
+      "banc": {
+        "verdict": "FAIL",
+        "ergebnis": "refus",
+        "motif": "l'oracle attend « ok », le banc obtient « refus » : Fahrer ist Pflicht"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "Fahrt",
+            "wert": "2026-12-18 · VT2609-B08 Heidelberg · 05:00 · Fahrer Sarah Collins · KA-VT 2603 · 2 Plätze frei",
+            "orakel": null,
+            "soll": "2026-12-18 · VT2609-B08 Heidelberg · 05:00 · Fahrer Sarah Collins · KA-VT 2603 · 2 Plätze frei"
+          },
+          {
+            "was": "Verlauf",
+            "wert": "fahrgemeinschaft · fahrt_angelegt",
+            "orakel": null,
+            "soll": "fahrgemeinschaft · fahrt_angelegt"
+          },
+          {
+            "was": "Panne",
+            "wert": "ne bloque pas : fahrzeugEinsatzFehler ne lit que le statut werkstatt/stillgelegt et le TÜV (31.01.2027)",
+            "orakel": null,
+            "soll": "ne bloque pas : fahrzeugEinsatzFehler ne lit que le statut werkstatt/stillgelegt et le TÜV (31.01.2027)"
+          },
+          {
+            "was": "Second clic",
+            "wert": "refusé : « Für diese Baustelle fährt an dem Tag schon ein Fahrzeug »",
+            "orakel": null,
+            "soll": "refusé : « Für diese Baustelle fährt an dem Tag schon ein Fahrzeug »"
+          }
+        ]
+      }
+    },
+    {
+      "id": "2026-12-12|fahrgemeinschaft|einsteigen|B08-2026-12-18-M08#woche3",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "l'oracle attend « ok », le banc obtient « refus » (Fahrt nicht gefunden.)",
+      "banc": {
+        "verdict": "FAIL",
+        "ergebnis": "refus",
+        "motif": "l'oracle attend « ok », le banc obtient « refus » : Fahrt nicht gefunden."
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "Mitfahrer",
+            "wert": "Léa Martin",
+            "orakel": null,
+            "soll": "Léa Martin"
+          },
+          {
+            "was": "Plätze frei",
+            "wert": "1",
+            "orakel": null,
+            "soll": "1"
+          },
+          {
+            "was": "Verlauf",
+            "wert": "fahrgemeinschaft · eingestiegen · Léa Martin",
+            "orakel": null,
+            "soll": "fahrgemeinschaft · eingestiegen · Léa Martin"
+          },
+          {
+            "was": "Second clic",
+            "wert": "refusé : « Sitzt schon in diesem Auto. »",
+            "orakel": null,
+            "soll": "refusé : « Sitzt schon in diesem Auto. »"
+          }
+        ]
+      }
+    },
+    {
+      "id": "2026-12-12|k10-mitarbeiter-refus-antr-nichtkonformitaetenrepository-erklaerung#deckung",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "refus",
+        "werte": []
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-12|unterkunft|leerstand|U01-U04#woche3",
+      "klasse": "I",
+      "stand": "I",
+      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : aucun lecteur au banc pour l'écran « unterkunft › unterkunft-uebersicht » ; aucun lecteur au banc pour l'écran « unterkunft › unterkunft-uebersicht » ; aucun lecteur au banc pour l'écran « unterkunft › unterkunft-uebersicht » ; aucun lecteur au banc pour l'écran « unterkunft › unterkunft-uebersicht »",
+      "banc": {
+        "verdict": "FEHLER",
+        "ergebnis": null,
+        "motif": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « unterkunft › unterkunft-uebersicht » ; aucun lecteur au banc pour l'écran « unterkunft › unterkunft-uebersicht » ; aucun lecteur au banc pour l'écran « unterkunft › unterkunft-uebersicht » ; aucun lecteur au banc pour l'écran « unterkunft › unterkunft-uebersicht »"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "Belegung heute",
+            "wert": "0/32 (U01 8, U02 8, U03 6, U04 10)",
+            "orakel": null,
+            "soll": "0/32 (U01 8, U02 8, U03 6, U04 10)"
+          },
+          {
+            "was": "Miete gesamt / Monat (décembre)",
+            "wert": "3 250,00 € (800 + 750 + 700 + 1 000)",
+            "orakel": null,
+            "soll": "3 250,00 € (800 + 750 + 700 + 1 000)"
+          },
+          {
+            "was": "Zuordnungen ouvertes jusqu'au 31.12",
+            "wert": "U01 › B02 et B07, U02 › B07, U03 › B04, U04 › B06 et B04, chantiers finis le 09.12",
+            "orakel": null,
+            "soll": "U01 › B02 et B07, U02 › B07, U03 › B04, U04 › B06 et B04, chantiers finis le 09.12"
+          },
+          {
+            "was": "Réservation à venir",
+            "wert": "lit « M16 » à U01 du 14.12 au 18.12",
+            "orakel": null,
+            "soll": "lit « M16 » à U01 du 14.12 au 18.12"
+          }
+        ]
+      }
+    },
+    {
+      "id": "2026-12-12|unterkunft|vertrag-beenden|U03#woche3",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "Status",
+            "wert": "Beendet",
+            "orakel": null,
+            "soll": "Beendet"
+          },
+          {
+            "was": "bis",
+            "wert": "2026-12-31 (beendetVorherBis 2026-12-31)",
+            "orakel": null,
+            "soll": "2026-12-31 (beendetVorherBis 2026-12-31)"
+          },
+          {
+            "was": "Verlauf",
+            "wert": "unterkunft · vertrag_beendet · vorher 2026-12-31 · nachher 2026-12-31 · avec le motif",
+            "orakel": null,
+            "soll": "unterkunft · vertrag_beendet · vorher 2026-12-31 · nachher 2026-12-31 · avec le motif"
+          },
+          {
+            "was": "Cloche",
+            "wert": "« Unterkunft-Vertrag beendet » chez dispo:unterkunft et dispo:verwaltung : VT2609-U03 Saarbrücken · VT2609 LAUF 3 · Vermieter VT2609-U03 Saarbrücken: beendet zum 2026-12-31.",
+            "orakel": null,
+            "soll": "« Unterkunft-Vertrag beendet » chez dispo:unterkunft et dispo:verwaltung : VT2609-U03 Saarbrücken · VT2609 LAUF 3 · Vermieter VT2609-U03 Saarbrücken: beendet zum 2026-12-31."
+          },
+          {
+            "was": "Loyer",
+            "wert": "décembre dû en entier (700 €), aucun loyer après le 31.12",
+            "orakel": null,
+            "soll": "décembre dû en entier (700 €), aucun loyer après le 31.12"
+          }
+        ]
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-12|k10-unterkunft-abweichungen#deckung",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "banc": {
+        "verdict": "PASS",
+        "ergebnis": null,
+        "motif": "vert"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": []
+      },
+      "fehlt": "ecran"
+    },
+    {
+      "id": "2026-12-12|k10-projektmanager-refus-kosten#deckung",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "refus",
+        "werte": []
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-12|fuhrpark|zuordnung|KA-VT2603-B08#woche3",
+      "klasse": "I",
+      "stand": "I",
+      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : aucun lecteur au banc pour l'écran « fzzuord » ; aucun lecteur au banc pour l'écran « fzereignis » ; aucun lecteur au banc pour l'écran « fzzuord »",
+      "banc": {
+        "verdict": "FEHLER",
+        "ergebnis": null,
+        "motif": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « fzzuord » ; aucun lecteur au banc pour l'écran « fzereignis » ; aucun lecteur au banc pour l'écran « fzzuord »"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "Zuordnung",
+            "wert": "KA-VT 2603 · Sarah Collins · 14.12 au 18.12 (B08), inchangée par la panne",
+            "orakel": null,
+            "soll": "KA-VT 2603 · Sarah Collins · 14.12 au 18.12 (B08), inchangée par la panne"
+          },
+          {
+            "was": "Ereignis",
+            "wert": "Panne KA-VT 2603 (Bremsen) gemeldet le 12.12 à 09:00, panneStatus gemeldet, statut du véhicule inchangé, erledigt prévu le 14.12 à 05:30 (S17)",
+            "orakel": null,
+            "soll": "Panne KA-VT 2603 (Bremsen) gemeldet le 12.12 à 09:00, panneStatus gemeldet, statut du véhicule inchangé, erledigt prévu le 14.12 à 05:30 (S17)"
+          },
+          {
+            "was": "Fahrten",
+            "wert": "5 Fahrten B08 du 14.12 au 18.12 · Fahrer Sarah Collins · Mitfahrer Léa Martin",
+            "orakel": null,
+            "soll": "5 Fahrten B08 du 14.12 au 18.12 · Fahrer Sarah Collins · Mitfahrer Léa Martin"
+          }
+        ]
+      }
+    },
+    {
+      "id": "2026-12-12|k10-teamleiter-ln#deckung",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "banc": {
+        "verdict": "PASS",
+        "ergebnis": null,
+        "motif": "vert"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": []
+      },
+      "fehlt": "ecran"
+    },
+    {
+      "id": "2026-12-12|k10-statistiker-refus-lohn-abzuege#deckung",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "refus",
+        "werte": []
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-12|k10-lohn-tache-lohn-woche-wochenbilanz#deckung",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "banc": {
+        "verdict": "PASS",
+        "ergebnis": null,
+        "motif": "vert"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": []
+      },
+      "fehlt": "ecran"
+    },
+    {
+      "id": "2026-12-12|mitarbeiter|panne-melden|KA-VT2603-M11#stoerung",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "l'oracle attend « ok », le banc obtient « refus » (Fahrzeug wählen)",
+      "banc": {
+        "verdict": "FAIL",
+        "ergebnis": "refus",
+        "motif": "l'oracle attend « ok », le banc obtient « refus » : Fahrzeug wählen"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "Ereignis KA-VT 2603",
+            "wert": "panne · gemeldet · 12.12.2026 · Sarah Collins",
+            "orakel": null,
+            "soll": "panne · gemeldet · 12.12.2026 · Sarah Collins"
+          },
+          {
+            "was": "Cloches dispo:fuhrpark",
+            "wert": "Panne gemeldet",
+            "orakel": null,
+            "soll": "Panne gemeldet"
+          }
+        ]
+      }
+    },
+    {
+      "id": "2026-12-12|mitarbeiter|woche-lesen|M11-KW51#woche3",
+      "klasse": "I",
+      "stand": "I",
+      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : aucun lecteur au banc pour l'écran « ma:profil »",
+      "banc": {
+        "verdict": "FEHLER",
+        "ergebnis": null,
+        "motif": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « ma:profil »"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "Nächste Schicht",
+            "wert": "VT2609-B08 Heidelberg · 06:00-16:00 · 175 SA W (lundi 14.12)",
+            "orakel": null,
+            "soll": "VT2609-B08 Heidelberg · 06:00-16:00 · 175 SA W (lundi 14.12)"
+          },
+          {
+            "was": "Schichten 14.12 au 18.12",
+            "wert": "non confirmées",
+            "orakel": null,
+            "soll": "non confirmées"
+          },
+          {
+            "was": "Meine Fahrgemeinschaft",
+            "wert": "Fahrer · 14.12 · 05:00 · Treffpunkt Sammelplatz VT2609 Karlsruhe",
+            "orakel": null,
+            "soll": "Fahrer · 14.12 · 05:00 · Treffpunkt Sammelplatz VT2609 Karlsruhe"
+          }
+        ]
+      }
+    },
+    {
+      "id": "2026-12-12|fuhrpark|glocke-lesen|panne-KA-VT2603#stoerung",
+      "klasse": "I",
+      "stand": "I",
+      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : aucun lecteur au banc pour l'écran « fzereignis »",
+      "banc": {
+        "verdict": "FEHLER",
+        "ergebnis": null,
+        "motif": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « fzereignis »"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "Cloches dispo:fuhrpark",
+            "wert": "Panne gemeldet · KA-VT 2603 · Bremspedal weich (une seule attendue ; le code en émet deux, panne:<id> et fz-panne:<id>)",
+            "orakel": null,
+            "soll": "Panne gemeldet · KA-VT 2603 · Bremspedal weich (une seule attendue ; le code en émet deux, panne:<id> et fz-panne:<id>)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "2026-12-12|fuhrpark|panne-schaetzen-ohne-kosten|KA-VT2603#stoerung",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "le banc juge le geste FAIL : refus attendu pour « Kostenschätzung ist Pflicht », obtenu « Ereignis nicht gefunden »",
+      "banc": {
+        "verdict": "FAIL",
+        "ergebnis": "refus",
+        "motif": "refus attendu pour « Kostenschätzung ist Pflicht », obtenu « Ereignis nicht gefunden »"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "refus",
+        "werte": []
+      }
+    },
+    {
+      "id": "2026-12-12|mitarbeiter|chat|B08-M11#woche3",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "le banc ne sait pas jouer ce geste : Chat : le geste ne nomme pas la conversation",
+      "banc": {
+        "verdict": "NICHT_SPIELBAR",
+        "motif": "Chat : le geste ne nomme pas la conversation"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "Message",
+            "wert": "dans le fil de B08, auteur Sarah Collins, 11:40",
+            "orakel": null,
+            "soll": "dans le fil de B08, auteur Sarah Collins, 11:40"
+          },
+          {
+            "was": "Cloches",
+            "wert": "profils Dispo du fil (Einsatzleitung, Teamleiter, Geschäftsführung, Administrator), pas l'émettrice",
+            "orakel": null,
+            "soll": "profils Dispo du fil (Einsatzleitung, Teamleiter, Geschäftsführung, Administrator), pas l'émettrice"
+          },
+          {
+            "was": "Verlauf",
+            "wert": "nachricht_gesendet",
+            "orakel": null,
+            "soll": "nachricht_gesendet"
+          }
+        ]
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-12|fuhrpark|panne-schaetzen|KA-VT2603#stoerung",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "l'oracle attend « ok », le banc obtient « refus » (Ereignis nicht gefunden)",
+      "banc": {
+        "verdict": "FAIL",
+        "ergebnis": "refus",
+        "motif": "l'oracle attend « ok », le banc obtient « refus » : Ereignis nicht gefunden"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "Panne KA-VT 2603",
+            "wert": "geschätzt · 180,00 €",
+            "orakel": null,
+            "soll": "geschätzt · 180,00 €"
+          }
+        ]
+      }
+    },
+    {
+      "id": "2026-12-12|k10-master-medizinisch#deckung",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "banc": {
+        "verdict": "PASS",
+        "ergebnis": null,
+        "motif": "vert"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": []
+      },
+      "fehlt": "ecran"
+    },
+    {
+      "id": "2026-12-12|k10-unterkunft-refus-audit-mappe#deckung",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "refus",
+        "werte": []
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-12|fuhrpark|panne-an-leitung|KA-VT2603#stoerung",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "l'oracle attend « ok », le banc obtient « refus » (Ereignis nicht gefunden)",
+      "banc": {
+        "verdict": "FAIL",
+        "ergebnis": "refus",
+        "motif": "l'oracle attend « ok », le banc obtient « refus » : Ereignis nicht gefunden"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "Panne KA-VT 2603",
+            "wert": "an Leitung · 180,00 €",
+            "orakel": null,
+            "soll": "an Leitung · 180,00 €"
+          }
+        ]
+      }
+    },
+    {
+      "id": "2026-12-12|gf|glocke-lesen|panne-leitung#stoerung",
+      "klasse": "I",
+      "stand": "I",
+      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : aucun lecteur au banc pour l'écran « gfcockpit »",
+      "banc": {
+        "verdict": "FEHLER",
+        "ergebnis": null,
+        "motif": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « gfcockpit »"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "Cloche de la Geschäftsführung",
+            "wert": "Panne KA-VT 2603 an die Leitung · 180,00 €",
+            "orakel": null,
+            "soll": "Panne KA-VT 2603 an die Leitung · 180,00 €"
+          }
+        ]
+      }
+    },
+    {
+      "id": "2026-12-12|mitarbeiter|woche-lesen|M08-KW51#woche3",
+      "klasse": "I",
+      "stand": "I",
+      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : aucun lecteur au banc pour l'écran « ma:chat » ; aucun lecteur au banc pour l'écran « ma:chat » ; aucun lecteur au banc pour l'écran « ma:profil » ; aucun lecteur au banc pour l'écran « ma:profil »",
+      "banc": {
+        "verdict": "FEHLER",
+        "ergebnis": null,
+        "motif": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « ma:chat » ; aucun lecteur au banc pour l'écran « ma:chat » ; aucun lecteur au banc pour l'écran « ma:profil » ; aucun lecteur au banc pour l'écran « ma:profil »"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "Nächste Schicht",
+            "wert": "VT2609-B08 Heidelberg · 06:00-16:00 · 150 SA (lundi 14.12)",
+            "orakel": null,
+            "soll": "VT2609-B08 Heidelberg · 06:00-16:00 · 150 SA (lundi 14.12)"
+          },
+          {
+            "was": "Chat",
+            "wert": "Abfahrt 05:00 am Sammelplatz VT2609 Karlsruhe",
+            "orakel": null,
+            "soll": "Abfahrt 05:00 am Sammelplatz VT2609 Karlsruhe"
+          }
+        ]
+      }
+    },
+    {
+      "id": "2026-12-12|fahrgemeinschaft|fg-b08-lesen|B08#stoerung",
+      "klasse": "M",
+      "stand": "M",
+      "motif": "le monde ne porte pas l'objet du geste : 0 ligne(s) au tableau des Fahrgemeinschaften, aucune ne porte « B08 · Bestätigt » ; aucun maId dans le geste : le monde ne peut pas etre interroge",
+      "banc": {
+        "verdict": "MONDE",
+        "ergebnis": null,
+        "motif": "0 ligne(s) au tableau des Fahrgemeinschaften, aucune ne porte « B08 · Bestätigt » ; aucun maId dans le geste : le monde ne peut pas etre interroge"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "Fahrgemeinschaft B08 (créée à 10:00)",
+            "wert": "Bestätigt · Fahrer M11 (KA-VT 2603) · Mitfahrer M08 · Sammelplatz VT2609 Karlsruhe 05:00 ; la panne ne la casse pas (le véhicule n'est pas « werkstatt »)",
+            "orakel": null,
+            "soll": "Bestätigt · Fahrer M11 (KA-VT 2603) · Mitfahrer M08 · Sammelplatz VT2609 Karlsruhe 05:00 ; la panne ne la casse pas (le véhicule n'est pas « werkstatt »)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "2026-12-12|statistiker|fuhrpark-quelle-lesen|B08#stoerung",
+      "klasse": "I",
+      "stand": "I",
+      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : aucun lecteur au banc pour l'écran « rentab »",
+      "banc": {
+        "verdict": "FEHLER",
+        "ergebnis": null,
+        "motif": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « rentab »"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "Statistik source fuhrpark, B08",
+            "wert": "0 € : une estimation n'est pas un coût",
+            "orakel": null,
+            "soll": "0 € : une estimation n'est pas un coût"
+          }
+        ]
+      }
+    },
+    {
+      "id": "2026-12-12|mitarbeiter|woche-lesen|M10-KW51#woche3",
+      "klasse": "I",
+      "stand": "I",
+      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : aucun lecteur au banc pour l'écran « ma:chat » ; aucun lecteur au banc pour l'écran « ma:chat »",
+      "banc": {
+        "verdict": "FEHLER",
+        "ergebnis": null,
+        "motif": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « ma:chat » ; aucun lecteur au banc pour l'écran « ma:chat »"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "Nächste Schicht",
+            "wert": "VT2609-B08 Heidelberg · 06:00-16:00 · 150 SA (lundi 14.12)",
+            "orakel": null,
+            "soll": "VT2609-B08 Heidelberg · 06:00-16:00 · 150 SA (lundi 14.12)"
+          },
+          {
+            "was": "Fahrgemeinschaft",
+            "wert": "aucune",
+            "orakel": null,
+            "soll": "aucune"
+          }
+        ]
+      }
+    },
+    {
+      "id": "2026-12-12|mitarbeiter|kraftstoff-anfrage|M10-B08-vorab#woche3",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "l'oracle attend « refus », le banc obtient « ok »",
+      "banc": {
+        "verdict": "FAIL",
+        "ergebnis": "ok",
+        "motif": "l'oracle attend « refus », le banc obtient « ok »"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "refus",
+        "werte": [
+          {
+            "was": "Écran",
+            "wert": "la carte de la Schicht porte « nicht bestätigt » et l'étape 1 ne laisse pas passer",
+            "orakel": null,
+            "soll": "la carte de la Schicht porte « nicht bestätigt » et l'étape 1 ne laisse pas passer"
+          },
+          {
+            "was": "Anfrage écrite",
+            "wert": "aucune",
+            "orakel": null,
+            "soll": "aucune"
+          },
+          {
+            "was": "Cloche Kraftstoff",
+            "wert": "aucune",
+            "orakel": null,
+            "soll": "aucune"
+          }
+        ]
+      }
+    },
+    {
+      "id": "2026-12-12|k10-fahrgemeinschaft-showroom#deckung",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "banc": {
+        "verdict": "PASS",
+        "ergebnis": null,
+        "motif": "vert"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": []
+      },
+      "fehlt": "ecran"
+    },
+    {
+      "id": "2026-12-12|k10-qm-refus-lohn-abzuege#deckung",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "refus",
+        "werte": []
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-12|k10-material-refus-datencenter-datencenterrepository-bearbstatussetzen#deckung",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "refus",
+        "werte": []
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-12|k10-einsatzleiter-plan#deckung",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "banc": {
+        "verdict": "PASS",
+        "ergebnis": null,
+        "motif": "vert"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": []
+      },
+      "fehlt": "ecran"
+    },
+    {
+      "id": "2026-12-12|k10-statistiker-refus-zeitbefund#deckung",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "refus",
+        "werte": []
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-12|k10-material-tache-material-woche-wochenbericht#deckung",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "banc": {
+        "verdict": "PASS",
+        "ergebnis": null,
+        "motif": "vert"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": []
+      },
+      "fehlt": "ecran"
+    },
+    {
+      "id": "2026-12-12|k10-gf-quartal#deckung",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "banc": {
+        "verdict": "PASS",
+        "ergebnis": null,
+        "motif": "vert"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": []
+      },
+      "fehlt": "ecran"
+    },
+    {
+      "id": "2026-12-12|k10-unterkunft-refus-lohn#deckung",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "refus",
+        "werte": []
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-12|k10-teamleiter-refus-unterkunft#deckung",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "refus",
+        "werte": []
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-12|k10-lnb-monat#deckung",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "banc": {
+        "verdict": "PASS",
+        "ergebnis": null,
+        "motif": "vert"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": []
+      },
+      "fehlt": "ecran"
+    },
+    {
+      "id": "2026-12-12|k10-qm-refus-zeitbefund#deckung",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "refus",
+        "werte": []
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-12|mitarbeiter|urlaub-antrag|M04#woche3",
+      "klasse": "I",
+      "stand": "I",
+      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : aucun lecteur au banc pour l'écran « urlaubverw »",
+      "banc": {
+        "verdict": "FEHLER",
+        "ergebnis": "ok",
+        "motif": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « urlaubverw »"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "Status",
+            "wert": "eingereicht",
+            "orakel": null,
+            "soll": "eingereicht"
+          },
+          {
+            "was": "Jours ouvrés demandés",
+            "wert": "9 selon urlaubstage (verwaltung/logic.js:996 compte le 25.12) ; 8 jours ouvrés hors férié",
+            "orakel": null,
+            "soll": "9 selon urlaubstage (verwaltung/logic.js:996 compte le 25.12) ; 8 jours ouvrés hors férié"
+          },
+          {
+            "was": "Cloches",
+            "wert": "dispo:verwaltung, dispo:lohn, dispo:teamleiter, dispo:chefin",
+            "orakel": null,
+            "soll": "dispo:verwaltung, dispo:lohn, dispo:teamleiter, dispo:chefin"
+          },
+          {
+            "was": "Verlauf",
+            "wert": "antraege · antrag_eingereicht",
+            "orakel": null,
+            "soll": "antraege · antrag_eingereicht"
+          },
+          {
+            "was": "Urlaubskonto",
+            "wert": "inchangé jusqu'à la décision",
+            "orakel": null,
+            "soll": "inchangé jusqu'à la décision"
+          }
+        ]
+      }
+    },
+    {
+      "id": "2026-12-12|k10-kraftstoff-refus-fzzuord-fuhrparkrepository-zuordnen#deckung",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "refus",
+        "werte": []
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-12|k10-einsatzleiter-fzereignis#deckung",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "banc": {
+        "verdict": "PASS",
+        "ergebnis": null,
+        "motif": "vert"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": []
+      },
+      "fehlt": "ecran"
+    },
+    {
+      "id": "2026-12-12|k10-lnb-refus-buero#deckung",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "refus",
+        "werte": []
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-12|mitarbeiter|stunden-lesen|M03-2026-11#woche3",
+      "klasse": "I",
+      "stand": "I",
+      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : aucun lecteur au banc pour l'écran « ma:stunden » ; aucun lecteur au banc pour l'écran « ma:profil »",
+      "banc": {
+        "verdict": "FEHLER",
+        "ergebnis": null,
+        "motif": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « ma:stunden » ; aucun lecteur au banc pour l'écran « ma:profil »"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "Netto-Arbeitsstunden novembre",
+            "wert": "le total du Lohn-Monat de novembre, clos",
+            "orakel": null,
+            "soll": "le total du Lohn-Monat de novembre, clos"
+          },
+          {
+            "was": "Urlaubskonto 2026",
+            "wert": "Anspruch 28 · Übertrag 1",
+            "orakel": null,
+            "soll": "Anspruch 28 · Übertrag 1"
+          },
+          {
+            "was": "Taux",
+            "wert": "45,60 € en novembre, 48,00 € depuis le 01.12",
+            "orakel": null,
+            "soll": "45,60 € en novembre, 48,00 € depuis le 01.12"
+          }
+        ]
+      }
+    },
+    {
+      "id": "2026-12-12|k10-fuhrpark-tache-fuhrpark-tag-meine-aufgaben#deckung",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "banc": {
+        "verdict": "PASS",
+        "ergebnis": null,
+        "motif": "vert"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": []
+      },
+      "fehlt": "ecran"
+    },
+    {
+      "id": "2026-12-12|k10-gf-fzwartung#deckung",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "banc": {
+        "verdict": "PASS",
+        "ergebnis": null,
+        "motif": "vert"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": []
+      },
+      "fehlt": "ecran"
+    },
+    {
+      "id": "2026-12-12|k10-fahrgemeinschaft-refus-fuhrpark#deckung",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "refus",
+        "werte": []
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-12|gf|bilanz|2026-W50#woche3",
+      "klasse": "I",
+      "stand": "I",
+      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : aucun lecteur au banc pour l'écran « lage › lage » ; aucun lecteur au banc pour l'écran « lage › lage » ; aucun lecteur au banc pour l'écran « lage › lage » ; aucun lecteur au banc pour l'écran « lage › lage »",
+      "banc": {
+        "verdict": "FEHLER",
+        "ergebnis": null,
+        "motif": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « lage › lage » ; aucun lecteur au banc pour l'écran « lage › lage » ; aucun lecteur au banc pour l'écran « lage › lage » ; aucun lecteur au banc pour l'écran « lage › lage »"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "Semaine",
+            "wert": "2026-W50, photo prise à la première ouverture, pas de seconde",
+            "orakel": null,
+            "soll": "2026-W50, photo prise à la première ouverture, pas de seconde"
+          },
+          {
+            "was": "Listes",
+            "wert": "angenommen, verschwunden, vertagt, abgelehnt, geschlossen : chacune un nombre ou « nicht gelesen »",
+            "orakel": null,
+            "soll": "angenommen, verschwunden, vertagt, abgelehnt, geschlossen : chacune un nombre ou « nicht gelesen »"
+          }
+        ]
+      }
+    },
+    {
+      "id": "2026-12-12|k10-einsatzleiter-refus-qm-freigabe#deckung",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "refus",
+        "werte": []
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-12-12|k10-projektmanager-datencenter#deckung",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "banc": {
+        "verdict": "PASS",
+        "ergebnis": null,
+        "motif": "vert"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": []
+      },
+      "fehlt": "ecran"
+    },
+    {
+      "id": "2026-12-12|master|verlauf|2026-12-12#woche3",
+      "klasse": "M",
+      "stand": "M",
+      "motif": "le monde ne porte pas l'objet du geste : 500 ligne(s) au journal, aucune ne porte « 12.12.2026 » (états vus : anfrage_eingereicht, plan_kasten_uebernommen, backup_erstellt, bericht_erstellt, zugriff_verweigert, ausgangsdokument_erzeugt) ; 500 ligne(s) au journal, aucune ne porte « lignes du jour avec acteur et motif » (états vus : anfrage_eingereicht, plan_kasten_uebernommen, backup_erstellt, bericht_erstellt, zugriff_verweigert, ausgangsdokument_erzeugt) ; 500 ligne(s) au journal, aucune ne porte « même journal » (états vus : anfrage_eingereicht, plan_kasten_uebernommen, backup_erstellt, bericht_erstellt, zugriff_verweigert, ausgangsdokument_erzeugt)",
+      "banc": {
+        "verdict": "MONDE",
+        "ergebnis": null,
+        "motif": "500 ligne(s) au journal, aucune ne porte « 12.12.2026 » (états vus : anfrage_eingereicht, plan_kasten_uebernommen, backup_erstellt, bericht_erstellt, zugriff_verweigert, ausgangsdokument_erzeugt) ; 500 ligne(s) au journal, aucune ne porte « lignes du jour avec acteur et motif » (états vus : anfrage_eingereicht, plan_kasten_uebernommen, backup_erstellt, bericht_erstellt, zugriff_verweigert, ausgangsdokument_erzeugt) ; 500 ligne(s) au journal, aucune ne porte « même journal » (états vus : anfrage_eingereicht, plan_kasten_uebernommen, backup_erstellt, bericht_erstellt, zugriff_verweigert, ausgangsdokument_erzeugt)"
+      },
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "Lignes attendues",
+            "wert": "backup_erstellt, plan_kasten_uebernommen, 3 zahlung_erfasst, 5 fahrt_angelegt, 5 eingestiegen, vertrag_beendet, nachricht_gesendet, antrag_eingereicht, et la panne de KA-VT 2603 (S17)",
+            "orakel": null,
+            "soll": "backup_erstellt, plan_kasten_uebernommen, 3 zahlung_erfasst, 5 fahrt_angelegt, 5 eingestiegen, vertrag_beendet, nachricht_gesendet, antrag_eingereicht, et la panne de KA-VT 2603 (S17)"
+          },
+          {
+            "was": "Refus de M10",
+            "wert": "aucune ligne (la porte refuse avant d'écrire)",
+            "orakel": null,
+            "soll": "aucune ligne (la porte refuse avant d'écrire)"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,365 @@
+{
+  "tag": "2026-11-28",
+  "kopf": "77c7f4acf",
+  "gemessenAm": "2026-11-28T22:59:00.000Z",
+  "herkunft": "SCHNAPPSCHUSS-BANC-2026-11-27.json",
+  "joubar": {
+    "gesamt": 815,
+    "spielbar": 97,
+    "ausgeschlossen": 248,
+    "fehlerhaft": 470,
+    "ordnung": 0
+  },
+  "gespielt": 97,
+  "summe": {
+    "PASS": 55,
+    "MONDE": 38,
+    "FEHLER": 4
+  },
+  "dauer": {
+    "aufbau_ms": 17,
+    "gesten_ms": 1136,
+    "gesamt_ms": 1152
+  },
+  "klassen": {
+    "MONDE": 38,
+    "FEHLER": 4
+  },
+  "ecarts": [
+    {
+      "id": "2026-11-28|mitarbeiter|schicht-bestaetigen|M01-B05-0600#v3",
+      "tor": "bestaetigungRepository.antwort",
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "aucune Schicht de Jonas Weber à VT2609-B05 Darmstadt le 2026-11-28 (06:00-17:38) au plan"
+    },
+    {
+      "id": "2026-11-28|mitarbeiter|schicht-bestaetigen|M02-B05-0600#v3",
+      "tor": "bestaetigungRepository.antwort",
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "aucune Schicht de Emre Kaya à VT2609-B05 Darmstadt le 2026-11-28 (06:00-17:46) au plan"
+    },
+    {
+      "id": "2026-11-28|mitarbeiter|schicht-bestaetigen|M03-B01-0600#v3",
+      "tor": "bestaetigungRepository.antwort",
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "aucune Schicht de Camille Perrin à VT2609-B01 Frankfurt le 2026-11-28 (06:00-18:00) au plan"
+    },
+    {
+      "id": "2026-11-28|mitarbeiter|schicht-bestaetigen|M04-B01-0600#v3",
+      "tor": "bestaetigungRepository.antwort",
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "aucune Schicht de Oliver Grant à VT2609-B01 Frankfurt le 2026-11-28 (06:00-17:48) au plan"
+    },
+    {
+      "id": "2026-11-28|mitarbeiter|schicht-bestaetigen|M05-B01-0600#v3",
+      "tor": "bestaetigungRepository.antwort",
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "aucune Schicht de Lukas Brandt à VT2609-B01 Frankfurt le 2026-11-28 (06:00-18:08) au plan"
+    },
+    {
+      "id": "2026-11-28|mitarbeiter|schicht-bestaetigen|M06-B02-0600#v3",
+      "tor": "bestaetigungRepository.antwort",
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "aucune Schicht de Andrei Popescu à VT2609-B02 Mannheim le 2026-11-28 (06:00-18:14) au plan"
+    },
+    {
+      "id": "2026-11-28|mitarbeiter|schicht-bestaetigen|M07-B06-0600#v3",
+      "tor": "bestaetigungRepository.antwort",
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "aucune Schicht de Kamil Nowak à VT2609-B06 Nürnberg le 2026-11-28 (06:00-17:52) au plan"
+    },
+    {
+      "id": "2026-11-28|mitarbeiter|schicht-bestaetigen|M08-B03-0600#v3",
+      "tor": "bestaetigungRepository.antwort",
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "aucune Schicht de Léa Martin à VT2609-B03 Karlsruhe le 2026-11-28 (06:00-17:40) au plan"
+    },
+    {
+      "id": "2026-11-28|mitarbeiter|schicht-bestaetigen|M09-B02-0600#v3",
+      "tor": "bestaetigungRepository.antwort",
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "aucune Schicht de Mehmet Yıldız à VT2609-B02 Mannheim le 2026-11-28 (06:00-18:00) au plan"
+    },
+    {
+      "id": "2026-11-28|mitarbeiter|schicht-bestaetigen|M11-B03-0600#v3",
+      "tor": "bestaetigungRepository.antwort",
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "aucune Schicht de Sarah Collins à VT2609-B03 Karlsruhe le 2026-11-28 (06:00-17:57) au plan"
+    },
+    {
+      "id": "2026-11-28|mitarbeiter|schicht-bestaetigen|M12-B04-0600#v3",
+      "tor": "bestaetigungRepository.antwort",
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "aucune Schicht de Ioana Dumitru à VT2609-B04 Saarbrücken le 2026-11-28 (06:00-18:00) au plan"
+    },
+    {
+      "id": "2026-11-28|mitarbeiter|schicht-bestaetigen|M13-B04-0600#v3",
+      "tor": "bestaetigungRepository.antwort",
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "aucune Schicht de Piotr Zieliński à VT2609-B04 Saarbrücken le 2026-11-28 (06:00-18:00) au plan"
+    },
+    {
+      "id": "2026-11-28|mitarbeiter|schicht-bestaetigen|M14-B06-0600#v3",
+      "tor": "bestaetigungRepository.antwort",
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "aucune Schicht de Stefan Huber à VT2609-B06 Nürnberg le 2026-11-28 (06:00-17:38) au plan"
+    },
+    {
+      "id": "2026-11-28|mitarbeiter|schicht-bestaetigen|M15-B06-0600#v3",
+      "tor": "bestaetigungRepository.antwort",
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "aucune Schicht de Burak Şahin à VT2609-B06 Nürnberg le 2026-11-28 (06:00-18:00) au plan"
+    },
+    {
+      "id": "2026-11-28|einsatzleiter|nicht-durchgefuehrt-ohne-grund|B05-M01#stoerung",
+      "tor": "durchfuehrungRepository.setzen",
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "Durchführung : aucun Mitarbeiter désigné"
+    },
+    {
+      "id": "2026-11-28|einsatzleiter|nicht-durchgefuehrt|B05-M01#stoerung",
+      "tor": "durchfuehrungRepository.setzen",
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "Durchführung : aucun Mitarbeiter désigné"
+    },
+    {
+      "id": "2026-11-28|fahrgemeinschaft|fahrer-fehlt-lesen|B05#stoerung",
+      "tor": null,
+      "verdict": "FEHLER",
+      "klasse": null,
+      "zitat": "le banc ne sait pas relire : 17 ligne(s) au cloche, aucune ne porte « Fahrer fehlt - Schicht nicht durchgeführt » (états vus : ungelesen, gelesen)"
+    },
+    {
+      "id": "2026-11-28|mitarbeiter|glocke-lesen|nicht-durchgefuehrt-M01#stoerung",
+      "tor": null,
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "aucune Schicht de Jonas Weber le 2026-11-28 au plan"
+    },
+    {
+      "id": "2026-11-28|gf|notation-lesen|M01#stoerung",
+      "tor": null,
+      "verdict": "FEHLER",
+      "klasse": null,
+      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « notation » ; aucun lecteur au banc pour l'écran « notation »"
+    },
+    {
+      "id": "2026-11-28|lohn|lohnmonat-lesen|M01-2811#stoerung",
+      "tor": null,
+      "verdict": "FEHLER",
+      "klasse": null,
+      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « durchfuehrung › zeiterfassung »"
+    },
+    {
+      "id": "2026-11-28|einsatzleiter|feststellung-zuruecknehmen|B05-M01#stoerung",
+      "tor": "durchfuehrungRepository.setzen",
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "Durchführung : aucun Mitarbeiter désigné"
+    },
+    {
+      "id": "2026-11-28|fahrgemeinschaft|fahrer-zurueck-lesen|B05#stoerung",
+      "tor": null,
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "6 ligne(s) au tableau des Fahrgemeinschaften, aucune ne porte « Fahrer Jonas Weber » (états vus : Bestätigt) ; aucun maId dans le geste : le monde ne peut pas etre interroge"
+    },
+    {
+      "id": "2026-11-28|mitarbeiter|glocke-weg|nicht-durchgefuehrt-M01#stoerung",
+      "tor": null,
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "aucune Schicht de Jonas Weber le 2026-11-28 au plan"
+    },
+    {
+      "id": "2026-11-28|gf|notation-zurueck-lesen|M01#stoerung",
+      "tor": null,
+      "verdict": "FEHLER",
+      "klasse": null,
+      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « notation »"
+    },
+    {
+      "id": "2026-11-28|lohn|lohnmonat-zurueck-lesen|M01-2811#stoerung",
+      "tor": null,
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "undefined n'a pas de ligne au Lohn-Monat 2026-11"
+    },
+    {
+      "id": "2026-11-28|mitarbeiter|chat-bearbeiten-spaet|M03-B01#v3",
+      "tor": "chatRepository.nachrichtBearbeiten",
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "aucune Schicht de Camille Perrin le 2026-11-28 au plan"
+    },
+    {
+      "id": "2026-11-28|kraftstoff|pruefung-differenz-lesen|nr1#v3",
+      "tor": null,
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "0 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « 50 »"
+    },
+    {
+      "id": "2026-11-28|kraftstoff|konto-schuld-lesen|nr1#v3",
+      "tor": null,
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "0 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « 50 »"
+    },
+    {
+      "id": "2026-11-28|einsatzleiter|durchfuehrung-feststellen|M01-B05-0600#v3",
+      "tor": "durchfuehrungRepository.setzen",
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "aucune Schicht de Jonas Weber à VT2609-B05 Darmstadt le 2026-11-28 (06:00-17:38) au plan"
+    },
+    {
+      "id": "2026-11-28|einsatzleiter|durchfuehrung-feststellen|M14-B06-0600#v3",
+      "tor": "durchfuehrungRepository.setzen",
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "aucune Schicht de Stefan Huber à VT2609-B06 Nürnberg le 2026-11-28 (06:00-17:38) au plan"
+    },
+    {
+      "id": "2026-11-28|einsatzleiter|durchfuehrung-feststellen|M08-B03-0600#v3",
+      "tor": "durchfuehrungRepository.setzen",
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "aucune Schicht de Léa Martin à VT2609-B03 Karlsruhe le 2026-11-28 (06:00-17:40) au plan"
+    },
+    {
+      "id": "2026-11-28|einsatzleiter|durchfuehrung-feststellen|M02-B05-0600#v3",
+      "tor": "durchfuehrungRepository.setzen",
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "aucune Schicht de Emre Kaya à VT2609-B05 Darmstadt le 2026-11-28 (06:00-17:46) au plan"
+    },
+    {
+      "id": "2026-11-28|einsatzleiter|durchfuehrung-feststellen|M04-B01-0600#v3",
+      "tor": "durchfuehrungRepository.setzen",
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "aucune Schicht de Oliver Grant à VT2609-B01 Frankfurt le 2026-11-28 (06:00-17:48) au plan"
+    },
+    {
+      "id": "2026-11-28|einsatzleiter|durchfuehrung-feststellen|M07-B06-0600#v3",
+      "tor": "durchfuehrungRepository.setzen",
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "aucune Schicht de Kamil Nowak à VT2609-B06 Nürnberg le 2026-11-28 (06:00-17:52) au plan"
+    },
+    {
+      "id": "2026-11-28|einsatzleiter|durchfuehrung-feststellen|M11-B03-0600#v3",
+      "tor": "durchfuehrungRepository.setzen",
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "aucune Schicht de Sarah Collins à VT2609-B03 Karlsruhe le 2026-11-28 (06:00-17:57) au plan"
+    },
+    {
+      "id": "2026-11-28|einsatzleiter|durchfuehrung-feststellen|M03-B01-0600#v3",
+      "tor": "durchfuehrungRepository.setzen",
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "aucune Schicht de Camille Perrin à VT2609-B01 Frankfurt le 2026-11-28 (06:00-18:00) au plan"
+    },
+    {
+      "id": "2026-11-28|einsatzleiter|durchfuehrung-feststellen|M09-B02-0600#v3",
+      "tor": "durchfuehrungRepository.setzen",
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "aucune Schicht de Mehmet Yıldız à VT2609-B02 Mannheim le 2026-11-28 (06:00-18:00) au plan"
+    },
+    {
+      "id": "2026-11-28|einsatzleiter|durchfuehrung-feststellen|M12-B04-0600#v3",
+      "tor": "durchfuehrungRepository.setzen",
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "aucune Schicht de Ioana Dumitru à VT2609-B04 Saarbrücken le 2026-11-28 (06:00-18:00) au plan"
+    },
+    {
+      "id": "2026-11-28|einsatzleiter|durchfuehrung-feststellen|M13-B04-0600#v3",
+      "tor": "durchfuehrungRepository.setzen",
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "aucune Schicht de Piotr Zieliński à VT2609-B04 Saarbrücken le 2026-11-28 (06:00-18:00) au plan"
+    },
+    {
+      "id": "2026-11-28|einsatzleiter|durchfuehrung-feststellen|M15-B06-0600#v3",
+      "tor": "durchfuehrungRepository.setzen",
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "aucune Schicht de Burak Şahin à VT2609-B06 Nürnberg le 2026-11-28 (06:00-18:00) au plan"
+    },
+    {
+      "id": "2026-11-28|einsatzleiter|durchfuehrung-feststellen|M05-B01-0600#v3",
+      "tor": "durchfuehrungRepository.setzen",
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "aucune Schicht de Lukas Brandt à VT2609-B01 Frankfurt le 2026-11-28 (06:00-18:08) au plan"
+    },
+    {
+      "id": "2026-11-28|einsatzleiter|durchfuehrung-feststellen|M06-B02-0600#v3",
+      "tor": "durchfuehrungRepository.setzen",
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "aucune Schicht de Andrei Popescu à VT2609-B02 Mannheim le 2026-11-28 (06:00-18:14) au plan"
+    }
+  ],
+  "injouables": {
+    "ausgeschlossen": 248,
+    "fehlerhaft": {
+      "essai interdit sans ancre": 223,
+      "basis fautif": 116,
+      "WRONG ACTOR sans basis": 116,
+      "aucune recette": 247,
+      "schirm illisible": 37
+    },
+    "beispiele": [
+      {
+        "id": "2026-11-28|k10-verwaltung-refus-bestaetigung#deckung",
+        "erste": "essai interdit sans ancre d'action : ni rezept.schritte ni rezept.anker"
+      },
+      {
+        "id": "2026-11-28|k10-mitarbeiter-refus-plan-lohnklaerungrepository-anlegen#deckung",
+        "erste": "essai interdit sans ancre d'action : ni rezept.schritte ni rezept.anker"
+      },
+      {
+        "id": "2026-11-28|k10-projektmanager-refus-dokument-archivieren#deckung",
+        "erste": "essai interdit sans ancre d'action : ni rezept.schritte ni rezept.anker"
+      },
+      {
+        "id": "2026-11-28|k10-statistiker-refus-abschluss#deckung",
+        "erste": "essai interdit sans ancre d'action : ni rezept.schritte ni rezept.anker"
+      },
+      {
+        "id": "2026-11-28|k10-verwaltung-refus-lohn#deckung",
+        "erste": "essai interdit sans ancre d'action : ni rezept.schritte ni rezept.anker"
+      }
+    ]
+  },
+  "vergleich": {
+    "PASS": 0,
+    "A": 14,
+    "B": 0,
+    "C": 0,
+    "I": 4,
+    "M": 38,
+    "OFFEN": 759
+  }
+}

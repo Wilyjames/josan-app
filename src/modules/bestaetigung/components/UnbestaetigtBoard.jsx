@@ -34,7 +34,7 @@ import { akteurPerson, verlaufAkteur } from "../../../lib/verlauf.js";
 // et les quatre canaux par lesquels une réponse peut arriver.
 import { relanceStufe, BESTAETIGUNG_QUELLEN, QUELLE_WORT } from "../versionierung.js";
 import { rechteDienst } from "../../../lib/dienste.js";
-import { sKey, wKey, schichtEnde } from "../logic.js";
+import { sKey, wKey, schichtEnde, farbeFuer } from "../logic.js";
 import { neueRueckmeldung, vorZeit, zuruecknehmbar } from "../rueck.js";
 import { rueckRepository } from "../repository.js";
 // §14.1 — l'écran ne décide plus qui a le droit ni ce qu'il faut rafraîchir :
@@ -44,6 +44,10 @@ import { useUnbestaetigt } from "../hooks.js";
 
 const TAGE = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"];
 const schichtLabel = (e) => `${TAGE[e.tag] || "?"} ${e.uhrzeit || ""} · ${e.baustelle || "Einsatz"}`;
+// 12.10.2026 — l'état d'une Schicht dans le panneau de saisie, avec les mots
+// que les puces du board emploient déjà (aucun libellé neuf).
+const ST_WORT = { bestaetigt: "bestätigt", offen: "offen", pendeln: "unsicher",
+  geaendert: "neu zu bestätigen", abgelehnt: "abgelehnt" };
 
 // §3.4 (Konzept Optimierung 08.08) — L'ESCALADE SUIT LE TEMPS QUI RESTE,
 // pas le nombre de rappels déjà envoyés. À six heures du départ, un premier
@@ -294,7 +298,10 @@ export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, d
       await rueckmeldungErfassen({ week, drole, schreibRechte, rueckmeldung });
       const { ergebnis: res, auswirkungen } = await rueckmeldungValidieren({
         week, drole, schreibRechte, id: rueckmeldung.id, entschiedenVon: wer });
-      setErfassenFuer(null); setGrund("");
+      // 12.10.2026 — sur UNE Schicht, le panneau reste ouvert : la ligne passe
+      // au vert sous les yeux de celui qui vient de cliquer, et les suivantes
+      // attendent avec le même motif. Il se ferme sur « Ganze Woche ».
+      if (umfang === "woche") { setErfassenFuer(null); setGrund(""); }
       if (res) {
         projiziere(name, auswirkungen);
         const ueber = (res.uebersprungen || []).length;
@@ -591,14 +598,27 @@ export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, d
               {alleVon(z.name).map((e) => {
                 const nach = vergangen(e);
                 const sperre = busy || (nach && fehltGrund);
+                // 12.10.2026 — MESURÉ EN PRODUCTION (Wilfrid : « même l'écran
+                // ne montre rien ») : six confirmations de suite sur le
+                // mercredi d'un homme, mercredi DÉJÀ vert, pendant que jeudi,
+                // vendredi et samedi restaient « offen ». La liste offrait le
+                // même ✓ à toutes les Schichten sans dire laquelle attendait :
+                // le clic tombait sur la confirmée, et rien ne bougeait. Chaque
+                // ligne dit maintenant son état ; ✓ et ✕ ne restent que là où
+                // il y a encore quelque chose à décider (une décision prise se
+                // reprend par « Rückgängig », dans « Entschieden »).
+                const st = ((ub.statusMap && ub.statusMap.get(e.id)) || { st: "offen" }).st;
                 return (<div key={e.id} className="ub-erf-s">
                   <span>{schichtLabel(e)}{nach ? ` · ${tt("vorbei")}` : ""}</span>
-                  <button className="bst-ok mini" disabled={sperre}
-                    title={nach && fehltGrund ? tt("Grund angeben") : ""}
-                    onClick={() => erfasse(z.name, "schicht", "bestaetigt", sKey(e))}>✓</button>
-                  <button className="bst-nein mini" disabled={sperrtAblehnen}
-                    title={fehltGrund ? tt("Grund angeben") : ""}
-                    onClick={() => erfasse(z.name, "schicht", "abgelehnt", sKey(e))}>✕</button>
+                  <b className={"bst-pill " + farbeFuer(st)}>{tt(ST_WORT[st] || ST_WORT.offen)}</b>
+                  {st !== "bestaetigt" && <>
+                    <button className="bst-ok mini" disabled={sperre}
+                      title={nach && fehltGrund ? tt("Grund angeben") : ""}
+                      onClick={() => erfasse(z.name, "schicht", "bestaetigt", sKey(e))}>✓</button>
+                    {st !== "abgelehnt" && <button className="bst-nein mini" disabled={sperrtAblehnen}
+                      title={fehltGrund ? tt("Grund angeben") : ""}
+                      onClick={() => erfasse(z.name, "schicht", "abgelehnt", sKey(e))}>✕</button>}
+                  </>}
                 </div>);
               })}
             </div>);

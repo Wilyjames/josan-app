@@ -1,0 +1,474 @@
+{
+  "tag": "2026-11-29",
+  "kopf": "77c7f4acf",
+  "gemessenAm": "2026-11-29T22:59:00.000Z",
+  "herkunft": "SCHNAPPSCHUSS-BANC-2026-11-28.json",
+  "joubar": {
+    "gesamt": 813,
+    "spielbar": 120,
+    "ausgeschlossen": 282,
+    "fehlerhaft": 411,
+    "ordnung": 0
+  },
+  "gespielt": 120,
+  "summe": {
+    "PASS": 63,
+    "MONDE": 33,
+    "NICHT_SPIELBAR": 16,
+    "FAIL": 3,
+    "FEHLER": 5
+  },
+  "dauer": {
+    "aufbau_ms": 16,
+    "gesten_ms": 982,
+    "gesamt_ms": 998
+  },
+  "klassen": {
+    "MONDE": 33,
+    "NICHT_SPIELBAR": 16,
+    "FAIL": 3,
+    "FEHLER": 5
+  },
+  "ecarts": [
+    {
+      "id": "2026-11-29|mitarbeiter|schicht-bestaetigen|M01-B01-0600#v3",
+      "tor": "bestaetigungRepository.antwort",
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "aucune Schicht de Jonas Weber à VT2609-B01 Frankfurt le 2026-11-29 (06:00-18:00) au plan"
+    },
+    {
+      "id": "2026-11-29|mitarbeiter|schicht-bestaetigen|M02-B05-0600#v3",
+      "tor": "bestaetigungRepository.antwort",
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "aucune Schicht de Emre Kaya à VT2609-B05 Darmstadt le 2026-11-29 (06:00-18:00) au plan"
+    },
+    {
+      "id": "2026-11-29|mitarbeiter|schicht-bestaetigen|M03-B01-0600#v3",
+      "tor": "bestaetigungRepository.antwort",
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "aucune Schicht de Camille Perrin à VT2609-B01 Frankfurt le 2026-11-29 (06:00-18:00) au plan"
+    },
+    {
+      "id": "2026-11-29|mitarbeiter|schicht-bestaetigen|M04-B01-0600#v3",
+      "tor": "bestaetigungRepository.antwort",
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "aucune Schicht de Oliver Grant à VT2609-B01 Frankfurt le 2026-11-29 (06:00-18:00) au plan"
+    },
+    {
+      "id": "2026-11-29|mitarbeiter|schicht-bestaetigen|M05-B07-0600#v3",
+      "tor": "bestaetigungRepository.antwort",
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "aucune Schicht de Lukas Brandt à VT2609-B07 Kaiserslautern le 2026-11-29 (06:00-18:00) au plan"
+    },
+    {
+      "id": "2026-11-29|mitarbeiter|schicht-bestaetigen|M06-B02-0600#v3",
+      "tor": "bestaetigungRepository.antwort",
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "aucune Schicht de Andrei Popescu à VT2609-B02 Mannheim le 2026-11-29 (06:00-18:00) au plan"
+    },
+    {
+      "id": "2026-11-29|mitarbeiter|schicht-bestaetigen|M07-B06-0600#v3",
+      "tor": "bestaetigungRepository.antwort",
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "aucune Schicht de Kamil Nowak à VT2609-B06 Nürnberg le 2026-11-29 (06:00-18:00) au plan"
+    },
+    {
+      "id": "2026-11-29|mitarbeiter|schicht-bestaetigen|M08-B03-0600#v3",
+      "tor": "bestaetigungRepository.antwort",
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "aucune Schicht de Léa Martin à VT2609-B03 Karlsruhe le 2026-11-29 (06:00-18:00) au plan"
+    },
+    {
+      "id": "2026-11-29|mitarbeiter|schicht-bestaetigen|M09-B02-0600#v3",
+      "tor": "bestaetigungRepository.antwort",
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "aucune Schicht de Mehmet Yıldız à VT2609-B02 Mannheim le 2026-11-29 (06:00-18:00) au plan"
+    },
+    {
+      "id": "2026-11-29|mitarbeiter|schicht-bestaetigen|M10-B03-0600#v3",
+      "tor": "bestaetigungRepository.antwort",
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "aucune Schicht de Tobias Reim à VT2609-B03 Karlsruhe le 2026-11-29 (06:00-18:00) au plan"
+    },
+    {
+      "id": "2026-11-29|mitarbeiter|schicht-bestaetigen|M11-B03-0600#v3",
+      "tor": "bestaetigungRepository.antwort",
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "aucune Schicht de Sarah Collins à VT2609-B03 Karlsruhe le 2026-11-29 (06:00-18:00) au plan"
+    },
+    {
+      "id": "2026-11-29|mitarbeiter|schicht-bestaetigen|M12-B04-0600#v3",
+      "tor": "bestaetigungRepository.antwort",
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "aucune Schicht de Ioana Dumitru à VT2609-B04 Saarbrücken le 2026-11-29 (06:00-18:00) au plan"
+    },
+    {
+      "id": "2026-11-29|mitarbeiter|schicht-bestaetigen|M13-B04-0600#v3",
+      "tor": "bestaetigungRepository.antwort",
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "aucune Schicht de Piotr Zieliński à VT2609-B04 Saarbrücken le 2026-11-29 (06:00-18:00) au plan"
+    },
+    {
+      "id": "2026-11-29|mitarbeiter|schicht-bestaetigen|M14-B06-0600#v3",
+      "tor": "bestaetigungRepository.antwort",
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "aucune Schicht de Stefan Huber à VT2609-B06 Nürnberg le 2026-11-29 (06:00-18:00) au plan"
+    },
+    {
+      "id": "2026-11-29|mitarbeiter|schicht-bestaetigen|M15-B06-0600#v3",
+      "tor": "bestaetigungRepository.antwort",
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "aucune Schicht de Burak Şahin à VT2609-B06 Nürnberg le 2026-11-29 (06:00-18:00) au plan"
+    },
+    {
+      "id": "2026-11-29|master|tutorial-kapitel|adm-konten-rechte#v3",
+      "tor": null,
+      "verdict": "NICHT_SPIELBAR",
+      "klasse": null,
+      "zitat": "le lecteur du Tutorial vit dans le navigateur (rechargement en démonstration, halos posés sur le DOM) ; le banc tient le moteur et les chapitres (src/lib/tutorial/__tests__/tutorial-moteur-monde-chapitres.test.js)"
+    },
+    {
+      "id": "2026-11-29|gf|tutorial-kapitel|gf-stand-des-hauses#v3",
+      "tor": null,
+      "verdict": "NICHT_SPIELBAR",
+      "klasse": null,
+      "zitat": "le lecteur du Tutorial vit dans le navigateur (rechargement en démonstration, halos posés sur le DOM) ; le banc tient le moteur et les chapitres (src/lib/tutorial/__tests__/tutorial-moteur-monde-chapitres.test.js)"
+    },
+    {
+      "id": "2026-11-29|teamleiter|tutorial-kapitel|tl-durchfuehrung-pruefen#v3",
+      "tor": null,
+      "verdict": "NICHT_SPIELBAR",
+      "klasse": null,
+      "zitat": "le lecteur du Tutorial vit dans le navigateur (rechargement en démonstration, halos posés sur le DOM) ; le banc tient le moteur et les chapitres (src/lib/tutorial/__tests__/tutorial-moteur-monde-chapitres.test.js)"
+    },
+    {
+      "id": "2026-11-29|einsatzleiter|tutorial-kapitel|el-wochenplan#v3",
+      "tor": null,
+      "verdict": "NICHT_SPIELBAR",
+      "klasse": null,
+      "zitat": "le lecteur du Tutorial vit dans le navigateur (rechargement en démonstration, halos posés sur le DOM) ; le banc tient le moteur et les chapitres (src/lib/tutorial/__tests__/tutorial-moteur-monde-chapitres.test.js)"
+    },
+    {
+      "id": "2026-11-29|lohn|tutorial-kapitel|lohn-stunden-pruefen#v3",
+      "tor": null,
+      "verdict": "NICHT_SPIELBAR",
+      "klasse": null,
+      "zitat": "le lecteur du Tutorial vit dans le navigateur (rechargement en démonstration, halos posés sur le DOM) ; le banc tient le moteur et les chapitres (src/lib/tutorial/__tests__/tutorial-moteur-monde-chapitres.test.js)"
+    },
+    {
+      "id": "2026-11-29|verwaltung|tutorial-kapitel|vw-wer-ist-planbar#v3",
+      "tor": null,
+      "verdict": "NICHT_SPIELBAR",
+      "klasse": null,
+      "zitat": "le lecteur du Tutorial vit dans le navigateur (rechargement en démonstration, halos posés sur le DOM) ; le banc tient le moteur et les chapitres (src/lib/tutorial/__tests__/tutorial-moteur-monde-chapitres.test.js)"
+    },
+    {
+      "id": "2026-11-29|material|tutorial-kapitel|mat-woche#v3",
+      "tor": null,
+      "verdict": "NICHT_SPIELBAR",
+      "klasse": null,
+      "zitat": "le lecteur du Tutorial vit dans le navigateur (rechargement en démonstration, halos posés sur le DOM) ; le banc tient le moteur et les chapitres (src/lib/tutorial/__tests__/tutorial-moteur-monde-chapitres.test.js)"
+    },
+    {
+      "id": "2026-11-29|fuhrpark|tutorial-kapitel|fp-fahrzeuge#v3",
+      "tor": null,
+      "verdict": "NICHT_SPIELBAR",
+      "klasse": null,
+      "zitat": "le lecteur du Tutorial vit dans le navigateur (rechargement en démonstration, halos posés sur le DOM) ; le banc tient le moteur et les chapitres (src/lib/tutorial/__tests__/tutorial-moteur-monde-chapitres.test.js)"
+    },
+    {
+      "id": "2026-11-29|kraftstoff|tutorial-kapitel|kf-anfrage-entscheiden#v3",
+      "tor": null,
+      "verdict": "NICHT_SPIELBAR",
+      "klasse": null,
+      "zitat": "le lecteur du Tutorial vit dans le navigateur (rechargement en démonstration, halos posés sur le DOM) ; le banc tient le moteur et les chapitres (src/lib/tutorial/__tests__/tutorial-moteur-monde-chapitres.test.js)"
+    },
+    {
+      "id": "2026-11-29|mitarbeiter|checkin-spaet|B03-M10#stoerung",
+      "tor": "sonstigeAntraegeRepository.checkinBuchen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "contrôle(s) en échec : IDEMPOTENCE (le geste rejoué change le monde : state:sonstige_antraege.checkins : [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B03 Karlsruhe\",\"minuten\":0,\"mitarbeiterId\":n → [{\"am\":\"<zeit>\",\"baustelle\":\"VT2609-B03 Karlsruhe\",\"minuten\":0,\"mitarbeiterId\":n)"
+    },
+    {
+      "id": "2026-11-29|unterkunft|tutorial-kapitel|uk-wer-braucht-ein-bett#v3",
+      "tor": null,
+      "verdict": "NICHT_SPIELBAR",
+      "klasse": null,
+      "zitat": "le lecteur du Tutorial vit dans le navigateur (rechargement en démonstration, halos posés sur le DOM) ; le banc tient le moteur et les chapitres (src/lib/tutorial/__tests__/tutorial-moteur-monde-chapitres.test.js)"
+    },
+    {
+      "id": "2026-11-29|fahrgemeinschaft|tutorial-kapitel|fg-abfahrten#v3",
+      "tor": null,
+      "verdict": "NICHT_SPIELBAR",
+      "klasse": null,
+      "zitat": "le lecteur du Tutorial vit dans le navigateur (rechargement en démonstration, halos posés sur le DOM) ; le banc tient le moteur et les chapitres (src/lib/tutorial/__tests__/tutorial-moteur-monde-chapitres.test.js)"
+    },
+    {
+      "id": "2026-11-29|statistiker|tutorial-kapitel|st-wirtschaft#v3",
+      "tor": null,
+      "verdict": "NICHT_SPIELBAR",
+      "klasse": null,
+      "zitat": "le lecteur du Tutorial vit dans le navigateur (rechargement en démonstration, halos posés sur le DOM) ; le banc tient le moteur et les chapitres (src/lib/tutorial/__tests__/tutorial-moteur-monde-chapitres.test.js)"
+    },
+    {
+      "id": "2026-11-29|lnb|tutorial-kapitel|lnb-postfach-lesen#v3",
+      "tor": null,
+      "verdict": "NICHT_SPIELBAR",
+      "klasse": null,
+      "zitat": "le lecteur du Tutorial vit dans le navigateur (rechargement en démonstration, halos posés sur le DOM) ; le banc tient le moteur et les chapitres (src/lib/tutorial/__tests__/tutorial-moteur-monde-chapitres.test.js)"
+    },
+    {
+      "id": "2026-11-29|projektmanager|tutorial-kapitel|pm-projekt-lesen#v3",
+      "tor": null,
+      "verdict": "NICHT_SPIELBAR",
+      "klasse": null,
+      "zitat": "le lecteur du Tutorial vit dans le navigateur (rechargement en démonstration, halos posés sur le DOM) ; le banc tient le moteur et les chapitres (src/lib/tutorial/__tests__/tutorial-moteur-monde-chapitres.test.js)"
+    },
+    {
+      "id": "2026-11-29|einsatzleiter|praesenz-lesen|B03-M10#stoerung",
+      "tor": null,
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "aucun maId dans le geste : le monde ne peut pas etre interroge"
+    },
+    {
+      "id": "2026-11-29|qm|tutorial-kapitel|qm-abweichung#v3",
+      "tor": null,
+      "verdict": "NICHT_SPIELBAR",
+      "klasse": null,
+      "zitat": "le lecteur du Tutorial vit dans le navigateur (rechargement en démonstration, halos posés sur le DOM) ; le banc tient le moteur et les chapitres (src/lib/tutorial/__tests__/tutorial-moteur-monde-chapitres.test.js)"
+    },
+    {
+      "id": "2026-11-29|einsatzleiter|notation-vorschlag-lesen|M10#stoerung",
+      "tor": null,
+      "verdict": "FEHLER",
+      "klasse": null,
+      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « notation »"
+    },
+    {
+      "id": "2026-11-29|verwaltung|checkin-korrigieren-falscher-akteur|B03-M10#stoerung",
+      "tor": "sonstigeAntraegeRepository.checkinKorrigieren",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "relecture en échec : antr (4 ligne(s) au écran des Anträge, aucune ne porte « 07:40 (inchangé) » (états vus : beantragt))"
+    },
+    {
+      "id": "2026-11-29|einsatzleiter|checkin-korrigieren-ohne-grund|B03-M10#stoerung",
+      "tor": "sonstigeAntraegeRepository.checkinKorrigieren",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "refus attendu pour « Eine Korrektur braucht einen Grund - bitte die Notiz ausfüllen », obtenu « Eine Korrektur braucht einen Grund — bitte die Notiz ausfüllen »"
+    },
+    {
+      "id": "2026-11-29|mitarbeiter|glocke-lesen|checkin-korrektur-M10#stoerung",
+      "tor": null,
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "0 ligne(s) au écran des Anträge, aucune ne porte « Dein Check-in wurde korrigiert »"
+    },
+    {
+      "id": "2026-11-29|master|gate-sweep-lesen|diagnose#v3",
+      "tor": null,
+      "verdict": "FEHLER",
+      "klasse": null,
+      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « diagnose »"
+    },
+    {
+      "id": "2026-11-29|einsatzleiter|notation-lesen|M10#stoerung",
+      "tor": null,
+      "verdict": "FEHLER",
+      "klasse": null,
+      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « notation » ; aucun lecteur au banc pour l'écran « notation »"
+    },
+    {
+      "id": "2026-11-29|teamleiter|praesenz-lesen|B03-M10#stoerung",
+      "tor": null,
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "aucun maId dans le geste : le monde ne peut pas etre interroge"
+    },
+    {
+      "id": "2026-11-29|verwaltung|funktionen-katalog|M10#v3",
+      "tor": null,
+      "verdict": "FEHLER",
+      "klasse": null,
+      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « dokumente »"
+    },
+    {
+      "id": "2026-11-29|gf|eskalation-lesen|absperrmaterial-B06#v3",
+      "tor": null,
+      "verdict": "FEHLER",
+      "klasse": null,
+      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « ueberwachung »"
+    },
+    {
+      "id": "2026-11-29|einsatzleiter|durchfuehrung-feststellen|M01-B01-0600#v3",
+      "tor": "durchfuehrungRepository.setzen",
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "aucune Schicht de Jonas Weber à VT2609-B01 Frankfurt le 2026-11-29 (06:00-18:00) au plan"
+    },
+    {
+      "id": "2026-11-29|einsatzleiter|durchfuehrung-feststellen|M02-B05-0600#v3",
+      "tor": "durchfuehrungRepository.setzen",
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "aucune Schicht de Emre Kaya à VT2609-B05 Darmstadt le 2026-11-29 (06:00-18:00) au plan"
+    },
+    {
+      "id": "2026-11-29|einsatzleiter|durchfuehrung-feststellen|M03-B01-0600#v3",
+      "tor": "durchfuehrungRepository.setzen",
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "aucune Schicht de Camille Perrin à VT2609-B01 Frankfurt le 2026-11-29 (06:00-18:00) au plan"
+    },
+    {
+      "id": "2026-11-29|einsatzleiter|durchfuehrung-feststellen|M04-B01-0600#v3",
+      "tor": "durchfuehrungRepository.setzen",
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "aucune Schicht de Oliver Grant à VT2609-B01 Frankfurt le 2026-11-29 (06:00-18:00) au plan"
+    },
+    {
+      "id": "2026-11-29|einsatzleiter|durchfuehrung-feststellen|M05-B07-0600#v3",
+      "tor": "durchfuehrungRepository.setzen",
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "aucune Schicht de Lukas Brandt à VT2609-B07 Kaiserslautern le 2026-11-29 (06:00-18:00) au plan"
+    },
+    {
+      "id": "2026-11-29|einsatzleiter|durchfuehrung-feststellen|M06-B02-0600#v3",
+      "tor": "durchfuehrungRepository.setzen",
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "aucune Schicht de Andrei Popescu à VT2609-B02 Mannheim le 2026-11-29 (06:00-18:00) au plan"
+    },
+    {
+      "id": "2026-11-29|einsatzleiter|durchfuehrung-feststellen|M07-B06-0600#v3",
+      "tor": "durchfuehrungRepository.setzen",
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "aucune Schicht de Kamil Nowak à VT2609-B06 Nürnberg le 2026-11-29 (06:00-18:00) au plan"
+    },
+    {
+      "id": "2026-11-29|einsatzleiter|durchfuehrung-feststellen|M08-B03-0600#v3",
+      "tor": "durchfuehrungRepository.setzen",
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "aucune Schicht de Léa Martin à VT2609-B03 Karlsruhe le 2026-11-29 (06:00-18:00) au plan"
+    },
+    {
+      "id": "2026-11-29|einsatzleiter|durchfuehrung-feststellen|M09-B02-0600#v3",
+      "tor": "durchfuehrungRepository.setzen",
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "aucune Schicht de Mehmet Yıldız à VT2609-B02 Mannheim le 2026-11-29 (06:00-18:00) au plan"
+    },
+    {
+      "id": "2026-11-29|einsatzleiter|durchfuehrung-feststellen|M10-B03-0600#v3",
+      "tor": "durchfuehrungRepository.setzen",
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "aucune Schicht de Tobias Reim à VT2609-B03 Karlsruhe le 2026-11-29 (06:00-18:00) au plan"
+    },
+    {
+      "id": "2026-11-29|einsatzleiter|durchfuehrung-feststellen|M11-B03-0600#v3",
+      "tor": "durchfuehrungRepository.setzen",
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "aucune Schicht de Sarah Collins à VT2609-B03 Karlsruhe le 2026-11-29 (06:00-18:00) au plan"
+    },
+    {
+      "id": "2026-11-29|einsatzleiter|durchfuehrung-feststellen|M12-B04-0600#v3",
+      "tor": "durchfuehrungRepository.setzen",
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "aucune Schicht de Ioana Dumitru à VT2609-B04 Saarbrücken le 2026-11-29 (06:00-18:00) au plan"
+    },
+    {
+      "id": "2026-11-29|einsatzleiter|durchfuehrung-feststellen|M13-B04-0600#v3",
+      "tor": "durchfuehrungRepository.setzen",
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "aucune Schicht de Piotr Zieliński à VT2609-B04 Saarbrücken le 2026-11-29 (06:00-18:00) au plan"
+    },
+    {
+      "id": "2026-11-29|einsatzleiter|durchfuehrung-feststellen|M14-B06-0600#v3",
+      "tor": "durchfuehrungRepository.setzen",
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "aucune Schicht de Stefan Huber à VT2609-B06 Nürnberg le 2026-11-29 (06:00-18:00) au plan"
+    },
+    {
+      "id": "2026-11-29|einsatzleiter|durchfuehrung-feststellen|M15-B06-0600#v3",
+      "tor": "durchfuehrungRepository.setzen",
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "aucune Schicht de Burak Şahin à VT2609-B06 Nürnberg le 2026-11-29 (06:00-18:00) au plan"
+    },
+    {
+      "id": "2026-11-29|mitarbeiter|tutorial-kapitel|ma-heute#v3",
+      "tor": null,
+      "verdict": "NICHT_SPIELBAR",
+      "klasse": null,
+      "zitat": "le lecteur du Tutorial vit dans le navigateur (rechargement en démonstration, halos posés sur le DOM) ; le banc tient le moteur et les chapitres"
+    }
+  ],
+  "injouables": {
+    "ausgeschlossen": 282,
+    "fehlerhaft": {
+      "essai interdit sans ancre": 180,
+      "basis fautif": 104,
+      "WRONG ACTOR sans basis": 104,
+      "aucune recette": 231,
+      "schirm illisible": 76
+    },
+    "beispiele": [
+      {
+        "id": "2026-11-29|k10-verwaltung-refus-audit-mappe#deckung",
+        "erste": "essai interdit sans ancre d'action : ni rezept.schritte ni rezept.anker"
+      },
+      {
+        "id": "2026-11-29|k10-mitarbeiter-refus-chat-chatrepository-nachrichtbearbeiten#deckung",
+        "erste": "essai interdit sans ancre d'action : ni rezept.schritte ni rezept.anker"
+      },
+      {
+        "id": "2026-11-29|k10-projektmanager-refus-kette#deckung",
+        "erste": "essai interdit sans ancre d'action : ni rezept.schritte ni rezept.anker"
+      },
+      {
+        "id": "2026-11-29|k10-statistiker-refus-anschlaege#deckung",
+        "erste": "essai interdit sans ancre d'action : ni rezept.schritte ni rezept.anker"
+      },
+      {
+        "id": "2026-11-29|k10-verwaltung-refus-material#deckung",
+        "erste": "essai interdit sans ancre d'action : ni rezept.schritte ni rezept.anker"
+      }
+    ]
+  },
+  "vergleich": {
+    "PASS": 0,
+    "A": 19,
+    "B": 0,
+    "C": 0,
+    "I": 5,
+    "M": 33,
+    "OFFEN": 756
+  }
+}

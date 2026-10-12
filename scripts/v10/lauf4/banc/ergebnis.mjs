@@ -24,6 +24,27 @@
 
 const text = (x) => (x == null ? "" : typeof x === "string" ? x : x.text || x.message || x.code || JSON.stringify(x));
 
+// ------------------------------------------------------------
+//  UNE PORTE QUI LIT LE NAVIGATEUR NE SE JOUE PAS AU BANC (12.10.2026)
+// ------------------------------------------------------------
+//  `backendFlag.setzeReadFrom` et `backendFlag.setzeRollenV2` ecrivent le
+//  choix du lecteur dans `window.localStorage` : hors navigateur, elles levent
+//  « window is not defined ». Ce n'est NI un refus de la maison (aucune garde
+//  n'a parle) NI une faute de conversion : c'est la frontiere du banc. Le dire
+//  est plus utile que de compter un FAIL : le registre de couverture y lit ce
+//  que l'ecran reste seul a pouvoir jouer.
+//  La reconnaissance tient a la FORME de l'exception — une ReferenceError sur
+//  un global du navigateur — et non a un nom de porte recopie : toute porte
+//  qui en lira un demain sera rangee de meme.
+// ------------------------------------------------------------
+const BROWSER_GLOBAL = /^(window|document|localStorage|sessionStorage|navigator|location|indexedDB) is not defined$/;
+/** Le global du navigateur qu'une exception reclame, ou null. */
+export function browserGlobal(e) {
+  if (!e || e.name !== "ReferenceError") return null;
+  const m = BROWSER_GLOBAL.exec(String(e.message || ""));
+  return m ? m[1] : null;
+}
+
 /** Le motif d'une exception levée par une porte. */
 export function motifAusFehler(e) {
   if (!e) return "";
@@ -33,9 +54,20 @@ export function motifAusFehler(e) {
 
 /** Lit la valeur rendue par une porte (ou l'exception levée). */
 export function ergebnisLesen(wert, fehler) {
-  if (fehler) return { ergebnis: "refus", motif: motifAusFehler(fehler), wert: null, art: fehler.kollision ? "kollision" : "exception" };
+  if (fehler) {
+    const g = browserGlobal(fehler);
+    if (g) return { ergebnis: "refus", motif: `cette porte lit « ${g} » : elle ne vit que dans le navigateur`, wert: null, art: "kein-browser" };
+    return { ergebnis: "refus", motif: motifAusFehler(fehler), wert: null, art: fehler.kollision ? "kollision" : "exception" };
+  }
   if (wert && typeof wert === "object" && !Array.isArray(wert)) {
     if (wert.refus) return { ergebnis: "refus", motif: text(wert.refus), wert, art: "refus" };
+    // 12.10.2026 — `{ leer: true }` EST UN REFUS. La règle du vide
+    // (chat/repository.js:143, « A5 ») dit non à un message sans texte, et
+    // n'écrit rien. Lu comme un « ok », il faisait passer pour joué un geste
+    // dont RIEN n'était parti : c'est ainsi que trois envois de chat du 26.11
+    // ont compté PASS alors que le fil était resté muet (l'appel recevait un
+    // seul objet là où la porte prend `(konvId, msg)`).
+    if (wert.leer === true) return { ergebnis: "refus", motif: "message vide : la règle du vide refuse l'envoi", wert, art: "leer" };
     if (wert.verboten) return { ergebnis: "refus", motif: text(wert.verboten), wert, art: "verboten" };
     if (wert.verweigert === true) return { ergebnis: "refus", motif: text(wert.grund || wert.fehler || "verweigert"), wert, art: "verweigert" };
     if (wert.ok === false) {

@@ -251,7 +251,10 @@ describe("LAUF 4 · le joueur devant l'injouable", () => {
   it("③ une porte que personne ne porte est une faute de conversion (FEHLER)", async () => {
     const z = await spiel(geste({ nom: "nix", tor: "nirgendsRepository.schreiben", kontrollen: ["GOOD ACTOR"], torDatei: null }));
     expect(z.verdict).toBe("FEHLER");
-    expect(z.motif).toMatch(/porte inconnue du Gate Sweep et sans torDatei/);
+    // Le motif NOMME ce qui a été cherché : un rouge d'outil doit s'instruire
+    // sans relire le code du joueur.
+    expect(z.motif).toMatch(/porte inconnue du Gate Sweep, et introuvable/);
+    expect(z.motif).toMatch(/src\/modules\/nirgendsRepository\/repository\.js/);
   });
 
   it("④ un monde qui ne porte pas l'objet du geste est un M, pas un rouge de l'app", async () => {
