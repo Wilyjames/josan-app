@@ -21,6 +21,9 @@ import { maByName } from "./lohn.js";
 // Material via `keinMaterialAusgang`, Projekte, Unterkunft). Le message envoyé
 // au Mitarbeiter, lui, ne le consultait pas.
 import { sakraOf, niemandVorOrt } from "./woche.js";
+// 12.10.2026 — les mots du Zusatz (contacts, Einweisung) sont ceux de l'écran
+// du Kasten, importés et jamais recopiés : deux copies divergeraient.
+import { KONTAKT_LABEL, EINWEISUNG_LABEL } from "../modules/einsatzsteuerung/zusatz.js";
 // n°64 : un Treffpunkt peut être une adresse OU un lien de carte. Le message
 // ne doit porter le lien qu'UNE fois, sur sa propre ligne, et jamais encodé
 // dans une autre URL.
@@ -123,11 +126,21 @@ export function planModell(name, week, eins, wi, hinweise, sd, opts = {}) {
       if (!findetStatt(e))
         return { ...basis, ausfall: (e.wirk && e.wirk.label) || e.status || "Ausfall" };
       const sak = sakraOf(week, e.block, e.tag, sd, eins);
-      const team = [...new Set(eins.filter((x) => x.block === e.block && x.tag === d && !gleicherName(x.name, name)).map((x) => x.name))];
+      // 12.10.2026 — Wilfrid : « notifie également la fonction de chaque
+      // Mitarbeiter qui accompagnera celui qui travaille à son chantier ». La
+      // fonction est celle de SA cellule ce jour-là, la première vue par nom.
+      const teamFunktion = new Map();
+      for (const x of eins)
+        if (x.block === e.block && x.tag === d && !gleicherName(x.name, name) && !teamFunktion.has(x.name))
+          teamFunktion.set(x.name, x.funktion || "");
+      const team = [...teamFunktion.keys()];
       const drivers = [...new Set(eins.filter((x) => x.block === e.block && x.tag === d && x.auto).map((x) => x.name))];
+      // « toutes les infos autour de la Schicht » : le Zusatz du jour (contacts,
+      // Einweisung, Betra, SiPla, consignes), tel que le Kasten le garde.
+      const z = ((blk.days || [])[d] || {}).z || {};
       return {
         ...basis, ausfall: null,
-        funktion: e.funktion, uhrzeit: e.uhrzeit || "",
+        funktion: e.funktion, zweitfunktion: e.zweitfunktion || "", uhrzeit: e.uhrzeit || "",
         kunde: e.kunde || "", anr: e.anr || "",
         addr: blk.addr || "",
         // n°64 : le texte du Treffpunkt d'un côté, le lien de l'autre — et une
@@ -137,13 +150,23 @@ export function planModell(name, week, eins, wi, hinweise, sd, opts = {}) {
         route: treffpunktRoute(e.tp, blk.addr) || "",
         ap: e.ap || "",
         sakra: sak ? { du: gleicherName(sak.name, name), name: sak.name, tel: sak.tel || "", funktion: sak.funktion } : null,
-        team: team.map((n) => ({ name: n, tel: telVon(sd, n) })),
+        team: team.map((n) => ({ name: n, tel: telVon(sd, n), funktion: teamFunktion.get(n) || "" })),
         fahrzeug: e.auto ? { du: true, mit: [] }
           : drivers.length ? { du: false, mit: drivers.map((n) => ({ name: n, tel: telVon(sd, n) })) } : null,
         material: (blk.mat || []).filter((mm) => +mm.tag === d)
           .map((mm) => ({ name: mm.name, menge: mm.menge || "", standort: mm.standort || "" })),
         kritisch: !!e.kritisch,
         hinweis: (hinweise && hinweise[`${wi}_${e.block}`]) || "",
+        artDerArbeit: z.artDerArbeit || "", betra: z.betra || "", sipla: z.sipla || "",
+        unterlagen: z.unterlagen || "",
+        kontakte: (z.kontakte || []).map((k) => ({ art: KONTAKT_LABEL[k.art] || "Kontakt",
+          name: k.name || k.roh || "", tel: k.tel || "", ort: k.ort || "", zeit: k.zeit || "" })),
+        einweisung: z.einweisung && (z.einweisung.pflicht || z.einweisung.status || z.einweisung.zeit)
+          ? { pflicht: !!z.einweisung.pflicht, status: EINWEISUNG_LABEL[z.einweisung.status] || "",
+            zeit: z.einweisung.zeit || "" } : null,
+        zusatzHinweise: (z.hinweise || []).map((h) => ({ text: h.text || h.roh || "", kritisch: !!h.kritisch }))
+          .filter((h) => h.text),
+        bemerkungen: (z.bemerkungen || []).map((b) => b.text || b.roh || "").filter(Boolean),
         // 06.10.2026 — LE JOUR DIT S'IL ATTEND ENCORE UNE RÉPONSE.
         // Le pied du message demande une confirmation pour la semaine ENTIÈRE,
         // depuis toujours. Mais le Wortlaut du 24.07 veut que le Mitarbeiter
@@ -164,6 +187,15 @@ export function planModell(name, week, eins, wi, hinweise, sd, opts = {}) {
 }
 
 const mitTel = (p) => (p.tel ? `${p.name} (+${p.tel})` : p.name);
+/** Un coéquipier : son nom, SA fonction, son numéro. */
+export const teamText = (p) => {
+  const mehr = [p.funktion, p.tel ? `+${p.tel}` : ""].filter(Boolean).join(" · ");
+  return mehr ? `${p.name} (${mehr})` : p.name;
+};
+/** Un contact du Zusatz : sorte, nom, numéro, lieu, heure. */
+export const kontaktText = (k) => [k.name, k.tel, k.ort, k.zeit].filter(Boolean).join(" · ");
+/** L'Einweisung du jour : due ou non, son état, son heure. */
+export const einweisungText = (w) => [w.pflicht ? "Pflicht" : "", w.status, w.zeit].filter(Boolean).join(" · ");
 const materialText = (mm) => `${mm.name}${mm.menge ? ` ×${mm.menge}` : ""}${mm.standort ? ` (${mm.standort})` : ""}`;
 
 /** Message complet du plan hebdomadaire d'UN Mitarbeiter.
@@ -192,21 +224,29 @@ export function planNachricht(name, week, eins, wi, hinweise, sd, opts = {}) {
         `🏗 ${e.baustelle} — ${e.funktion}`,
         `🕒 Arbeitszeit: ${e.uhrzeit || "bitte prüfen"}`];
       if (e.kunde || e.anr) L.push(`🧾 ${e.kunde}${e.kunde && e.anr ? " · " : ""}${e.anr ? `A-Nr. ${e.anr}` : ""}`);
+      if (e.artDerArbeit) L.push(`🛠 Art der Arbeit: ${e.artDerArbeit}`);
       if (e.addr) L.push(`🗺 Adresse: ${e.addr}`);
       if (e.treffpunkt) L.push(`📍 Treffpunkt: ${e.treffpunkt}`);
       if (e.route) L.push(`➡️ Route: ${e.route}`);
       if (e.ap) L.push(`👤 Ansprechpartner: ${e.ap}`);
+      for (const k of e.kontakte) L.push(`📞 ${k.art}: ${kontaktText(k)}`);
       if (e.sakra) {
         L.push(e.sakra.du
           ? `⭐ Du bist Sakra dieser Schicht (${e.sakra.funktion})`
           : `⭐ Sakra: ${e.sakra.name}${e.sakra.tel ? ` (+${e.sakra.tel})` : ""}`);
       }
-      if (e.team.length) L.push(`👥 Team: ${e.team.map(mitTel).join(", ")}`);
+      if (e.team.length) L.push(`👥 Team: ${e.team.map(teamText).join(", ")}`);
       if (e.fahrzeug && e.fahrzeug.du) L.push("🚗 Fahrzeug: Du fährst (Auto) — bitte Fahrgemeinschaft koordinieren");
       else if (e.fahrzeug) L.push(`🚗 Fahrgemeinschaft: mit ${e.fahrzeug.mit.map(mitTel).join(", ")}`);
       if (e.material.length) L.push(`🧰 Material: ${e.material.map(materialText).join(" · ")}`);
+      if (e.einweisung) L.push(`🎓 Einweisung: ${einweisungText(e.einweisung)}`);
+      if (e.betra) L.push(`📑 Betra: ${e.betra}`);
+      if (e.sipla) L.push(`📐 SiPla: ${e.sipla}`);
+      if (e.unterlagen) L.push(`📎 Unterlagen: ${e.unterlagen}`);
       if (e.kritisch) L.push("⚠️ KRITISCHER EINSATZ — besondere Vorsicht!");
       if (e.hinweis) L.push(`⚑ Hinweis: ${e.hinweis}`);
+      for (const h of e.zusatzHinweise) L.push(`${h.kritisch ? "⚠️" : "⚑"} ${h.text}`);
+      for (const b of e.bemerkungen) L.push(`📝 ${b}`);
       if (e.unbestaetigt) L.push(`❗ ${T("Noch nicht bestätigt")}`);
       msg += L.join("\n") + "\n\n";
     }
@@ -223,7 +263,8 @@ export function planNachricht(name, week, eins, wi, hinweise, sd, opts = {}) {
 export function planBildBegleittext(name, week, eins, wi, hinweise, sd, opts = {}) {
   const T = macheT(opts.sprache);
   const P = planModell(name, week, eins, wi, hinweise, sd);
-  return `*JOSAN-BAHNBETRIEB · Einsatzplan KW ${P.kw}*\n${name}\n\n${T(PLAN_BITTE)}`;
+  // « le titre c'est plutôt Josan-Cockpit » (Wilfrid, 12.10) : celui de l'image
+  return `*Josan-Cockpit · Einsatzplan KW ${P.kw}*\n${name}\n\n${T(PLAN_BITTE)}`;
 }
 
 // ============================================================

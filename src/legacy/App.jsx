@@ -31,7 +31,7 @@ import { LOGO } from "../lib/logo.js";
 // 03.09 (renvoi de la vague 2) : un NOM de chantier n est pas une adresse. Seul
 // point de passage autorise vers le carnet — il rend "" au lieu de deviner.
 import { baustellenAdresse } from "../lib/baustellen-adresse.js";
-import { LANG, tt, ttFor, LANGS, setActiveLang, activeLocale } from "../i18n.js";
+import { LANG, tt, ttFor, LANGS, setActiveLang, activeLocale, uebersetzungenLaden } from "../i18n.js";
 import { supabase } from "../supabase.js";
 import { eigeneUnterweisungen } from "../lib/eigene-unterweisungen.js";
 import { DAYS, DAYS_S, isoWeek, dateLabel, isoDay, weekTagFor, montagVonWeekTag, weekLabel, dayDate, revDate, today0, tageBis, monthKey, monthLabel, heuteIso, zukunftAnker, zukunftsWochen, monatsLeiste, berlinDatum } from "../lib/dates.js";
@@ -12482,6 +12482,19 @@ function WhatsAppExport({data,week,wi,hinweise,conf,setConf,waState,setWaState,t
   // `namensSchluessel`, pour qu'une graphie divergente ne fasse pas deux
   // messages identiques vers le même téléphone.
   const names=useMemo(()=>planEmpfaenger(eins),[eins]);
+  // 12.10.2026 — LE PLAN PARTAIT À MOITIÉ TRADUIT. Mesuré sur l'aperçu de
+  // l'image : un Mitarbeiter de fiche turque lisait « Merhaba » mais
+  // « AUFTRAG » et « Noch nicht bestätigt ». Une Disposition qui travaille
+  // en allemand ne charge jamais le dictionnaire complet
+  // (`uebersetzungenLaden` ne part qu'avec la langue de l'écran) : `ttFor`
+  // ne trouvait que le noyau. Il se charge donc dès qu'un destinataire parle
+  // une autre langue, et l'écran se redessine quand il arrive (texte, image,
+  // envoi in-app).
+  const[woerterDa,setWoerterDa]=useState(0);
+  const fremdeSprache=names.map(n=>spracheVon(data.stammdaten,n)).find(s=>s&&s!=="de")||"";
+  useEffect(()=>{if(!fremdeSprache)return undefined;let weg=false;
+    uebersetzungenLaden(fremdeSprache).then(ok=>{if(ok&&!weg)setWoerterDa(x=>x+1);});
+    return()=>{weg=true;};},[fremdeSprache]);
   // n°322 : le TÉLÉPHONE se perdait sur une espace — le lien WhatsApp partait
   // vide et le plan de la semaine n'atteignait jamais l'homme.
   const telOf=(n)=>maByName(data.stammdaten,n)?.tel||"";
@@ -12653,12 +12666,14 @@ function WhatsAppExport({data,week,wi,hinweise,conf,setConf,waState,setWaState,t
   const curBegleit=cur?planBildBegleittext(cur,week,eins,wi,hinweise,data.stammdaten,{sprache:curSprache}):"";
   // le texte complet et l'état des réponses disent tout ce que l'image
   // dessine : si l'un change, l'image aussi
-  const bildFuer=cur?`${week.tag}|${cur}|${curMsg}|${eins.filter(e=>gleicherName(e.name,cur)).map(curStatus).join(",")}`:"";
+  const bildFuer=cur?`${week.tag}|${cur}|${curMsg}|${eins.filter(e=>gleicherName(e.name,cur)).map(curStatus).join(",")}|${woerterDa}`:"";
   useEffect(()=>{
     if(!curModell){setBild(null);return undefined;}
     let weg=false;
     const T=curSprache?(s)=>ttFor(curSprache,s):tt;
-    planBildBlob(curModell,T).then(blob=>{if(weg)return;
+    // le mois dans SA langue (« EKİ », « OCT ») : le dictionnaire n'a pas les mois
+    const monatsName=(i)=>{try{return new Intl.DateTimeFormat(curSprache||"de",{month:"short"}).format(new Date(2026,i,15));}catch{return "";}};
+    planBildBlob(curModell,T,document,{monatsName}).then(blob=>{if(weg)return;
       setBild(alt=>{if(alt&&alt.url)URL.revokeObjectURL(alt.url);return{fuer:bildFuer,blob,url:URL.createObjectURL(blob)};});})
       .catch(e=>console.warn("[wa] Plan-Bild",e));
     return()=>{weg=true;};
