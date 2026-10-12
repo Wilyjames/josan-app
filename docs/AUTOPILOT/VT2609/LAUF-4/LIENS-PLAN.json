@@ -1,12 +1,12 @@
 {
- "erzeugtAm": "2026-10-12T11:15:57.810Z",
+ "erzeugtAm": "2026-10-12T13:57:39.009Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "drehbuch": {
    "dossier": "docs/AUTOPILOT/VT2609/LAUF-4/drehbuch",
    "fichiers": 85,
    "jours": 28,
-   "gestes": 7275
+   "gestes": 7280
   },
   "regles": [
    "un geste OUVRE un lien (`deckt: \"lien:<id>\"`) quand sa porte est l'écrivain du lien dans le registre",
@@ -20,19 +20,19 @@
   ]
  },
  "summe": {
-  "liens": 1664,
+  "liens": 1667,
   "joursEcrits": 28,
   "joursAttendus": 21,
-  "gestes": 7275,
-  "gestesPorteurs": 5395,
-  "liensOuverts": 1664,
+  "gestes": 7280,
+  "gestesPorteurs": 5401,
+  "liensOuverts": 1667,
   "liensFermes": 0,
   "liensSansGeste": 0,
   "portesSansGeste": 0,
-  "portesEcriture": 511,
+  "portesEcriture": 512,
   "chaines": 17,
-  "portesCiteesInconnues": 43,
-  "lectures": 13663,
+  "portesCiteesInconnues": 42,
+  "lectures": 13671,
   "ancresIntrouvables": 781
  },
  "parJour": {
@@ -22616,6 +22616,16 @@
      ]
     },
     {
+     "id": "2026-11-29|einsatzleiter|passage|rueckRepository.zuruecknehmen#kontrolle",
+     "tor": "rueckRepository.zuruecknehmen",
+     "akteur": "einsatzleiter",
+     "deckt": [
+      "lien:rueckRepository.zuruecknehmen>kv:state:conf2",
+      "lien:rueckRepository.zuruecknehmen>kv:state:eventlog",
+      "lien:rueckRepository.zuruecknehmen>kv:state:warueck"
+     ]
+    },
+    {
      "id": "2026-11-29|einsatzleiter|passage|verwaltungRepository.einsatzFreigabeEntscheiden#kontrolle",
      "tor": "verwaltungRepository.einsatzFreigabeEntscheiden",
      "akteur": "einsatzleiter",
@@ -22832,6 +22842,16 @@
      "deckt": [
       "lien:rueckRepository.verwerfen>kv:state:eventlog",
       "lien:rueckRepository.verwerfen>kv:state:warueck"
+     ]
+    },
+    {
+     "id": "2026-11-29|einsatzleiter|recht-entzogen|rueckRepository.zuruecknehmen#kontrolle",
+     "tor": "rueckRepository.zuruecknehmen",
+     "akteur": "einsatzleiter",
+     "deckt": [
+      "lien:rueckRepository.zuruecknehmen>kv:state:conf2",
+      "lien:rueckRepository.zuruecknehmen>kv:state:eventlog",
+      "lien:rueckRepository.zuruecknehmen>kv:state:warueck"
      ]
     },
     {
@@ -23815,6 +23835,16 @@
      ]
     },
     {
+     "id": "2026-11-29|gf|veraltet|rueckRepository.zuruecknehmen#kontrolle",
+     "tor": "rueckRepository.zuruecknehmen",
+     "akteur": "gf",
+     "deckt": [
+      "lien:rueckRepository.zuruecknehmen>kv:state:conf2",
+      "lien:rueckRepository.zuruecknehmen>kv:state:eventlog",
+      "lien:rueckRepository.zuruecknehmen>kv:state:warueck"
+     ]
+    },
+    {
      "id": "2026-11-29|gf|veraltet|statistikRepository.kostenmodellSetzen#kontrolle",
      "tor": "statistikRepository.kostenmodellSetzen",
      "akteur": "gf",
@@ -24370,6 +24400,16 @@
      "deckt": [
       "lien:rueckRepository.verwerfen>kv:state:eventlog",
       "lien:rueckRepository.verwerfen>kv:state:warueck"
+     ]
+    },
+    {
+     "id": "2026-11-29|lohn|falscher-akteur|rueckRepository.zuruecknehmen#kontrolle",
+     "tor": "rueckRepository.zuruecknehmen",
+     "akteur": "lohn",
+     "deckt": [
+      "lien:rueckRepository.zuruecknehmen>kv:state:conf2",
+      "lien:rueckRepository.zuruecknehmen>kv:state:eventlog",
+      "lien:rueckRepository.zuruecknehmen>kv:state:warueck"
      ]
     },
     {
@@ -28405,6 +28445,9 @@
     "rueckRepository.validieren>kv:state:warueck",
     "rueckRepository.verwerfen>kv:state:eventlog",
     "rueckRepository.verwerfen>kv:state:warueck",
+    "rueckRepository.zuruecknehmen>kv:state:conf2",
+    "rueckRepository.zuruecknehmen>kv:state:eventlog",
+    "rueckRepository.zuruecknehmen>kv:state:warueck",
     "sonstigeAntraegeRepository.checkinBuchen>kv:state:eventlog",
     "sonstigeAntraegeRepository.checkinBuchen>kv:state:notation",
     "sonstigeAntraegeRepository.checkinBuchen>kv:state:notifv2",
@@ -44232,6 +44275,16 @@
      ]
     },
     {
+     "id": "2026-12-04|einsatzleiter|ohne-m2|rueckRepository.zuruecknehmen#kontrolle",
+     "tor": "rueckRepository.zuruecknehmen",
+     "akteur": "einsatzleiter",
+     "deckt": [
+      "lien:rueckRepository.zuruecknehmen>kv:state:conf2",
+      "lien:rueckRepository.zuruecknehmen>kv:state:eventlog",
+      "lien:rueckRepository.zuruecknehmen>kv:state:warueck"
+     ]
+    },
+    {
      "id": "2026-12-04|einsatzleiter|ohne-m2|sonstigeAntraegeRepository.tauschKollegeAntwortZuruecknehmen#kontrolle",
      "tor": "sonstigeAntraegeRepository.tauschKollegeAntwortZuruecknehmen",
      "akteur": "einsatzleiter",
@@ -49613,6 +49666,9 @@
     "rueckRepository.validieren>kv:state:warueck",
     "rueckRepository.verwerfen>kv:state:eventlog",
     "rueckRepository.verwerfen>kv:state:warueck",
+    "rueckRepository.zuruecknehmen>kv:state:conf2",
+    "rueckRepository.zuruecknehmen>kv:state:eventlog",
+    "rueckRepository.zuruecknehmen>kv:state:warueck",
     "sonstigeAntraegeRepository.antragBearbeiten>kv:state:eventlog",
     "sonstigeAntraegeRepository.antragBearbeiten>kv:state:notifv2",
     "sonstigeAntraegeRepository.antragBearbeiten>kv:state:sonstige_antraege",
@@ -64861,6 +64917,19 @@
      ]
     },
     {
+     "id": "2026-12-16|lnb|rechnung-zeitraum-tabellen|B05-RE-9005-klasse-c#woche3",
+     "tor": "rechnungRepository.zeitraumZuordnen",
+     "akteur": "lnb",
+     "kette": "T14",
+     "glied": 14,
+     "deckt": [
+      "lien:rechnungRepository.zeitraumZuordnen>kv:state:eventlog",
+      "lien:rechnungRepository.zeitraumZuordnen>kv:state:notifv2",
+      "lien:rechnungRepository.zeitraumZuordnen>kv:state:rechnungzuordnung",
+      "lien:rechnungRepository.zeitraumZuordnen>tabelle:notifications"
+     ]
+    },
+    {
      "id": "2026-12-16|lnb|rechnung-zeitraum-ueber-abschluss|B05-RE-9005#woche3",
      "tor": "rechnungRepository.bestaetigen",
      "akteur": "lnb",
@@ -65301,6 +65370,10 @@
     "rechnungRepository.bestaetigen>kv:state:notifv2",
     "rechnungRepository.bestaetigen>kv:state:rechnungzuordnung",
     "rechnungRepository.bestaetigen>tabelle:notifications",
+    "rechnungRepository.zeitraumZuordnen>kv:state:eventlog",
+    "rechnungRepository.zeitraumZuordnen>kv:state:notifv2",
+    "rechnungRepository.zeitraumZuordnen>kv:state:rechnungzuordnung",
+    "rechnungRepository.zeitraumZuordnen>tabelle:notifications",
     "sonstigeAntraegeRepository.antragStellen>kv:state:eventlog",
     "sonstigeAntraegeRepository.antragStellen>kv:state:notifv2",
     "sonstigeAntraegeRepository.antragStellen>kv:state:sonstige_antraege",
@@ -65578,7 +65651,11 @@
     "rechnungRepository.bestaetigen>kv:state:eventlog",
     "rechnungRepository.bestaetigen>kv:state:notifv2",
     "rechnungRepository.bestaetigen>kv:state:rechnungzuordnung",
-    "rechnungRepository.bestaetigen>tabelle:notifications"
+    "rechnungRepository.bestaetigen>tabelle:notifications",
+    "rechnungRepository.zeitraumZuordnen>kv:state:eventlog",
+    "rechnungRepository.zeitraumZuordnen>kv:state:notifv2",
+    "rechnungRepository.zeitraumZuordnen>kv:state:rechnungzuordnung",
+    "rechnungRepository.zeitraumZuordnen>tabelle:notifications"
    ],
    "jours": [
     "2026-11-29",
@@ -66410,6 +66487,8 @@
     "rueckRepository.validieren>kv:state:conf2",
     "rueckRepository.validieren>kv:state:warueck",
     "rueckRepository.verwerfen>kv:state:warueck",
+    "rueckRepository.zuruecknehmen>kv:state:conf2",
+    "rueckRepository.zuruecknehmen>kv:state:warueck",
     "sonstigeAntraegeRepository.abzugStornieren>kv:state:sonstige_antraege",
     "sonstigeAntraegeRepository.antragBearbeiten>kv:state:sonstige_antraege",
     "sonstigeAntraegeRepository.antragLoeschen>kv:state:sonstige_antraege",
@@ -66732,17 +66811,6 @@
    ],
    "gestesCompte": 1,
    "motif": "le nom cité n'existe ni comme porte d'écriture ni comme porte de lecture, et le code ne porte aucune définition unique de ce nom : à reprendre par le lot qui a converti ce geste"
-  },
-  "rechnung_zeitraum_zuordnen": {
-   "gestes": [
-    "2026-12-16|lnb|rechnung-zeitraum-tabellen|B05-RE-9005-klasse-c#woche3"
-   ],
-   "gestesCompte": 1,
-   "appelleRpc": [
-    "rechnung_zeitraum_zuordnen"
-   ],
-   "fonctionSql": "supabase/migrations/20260717360000_ln_rechnung_zeitraum.sql:416",
-   "motif": "le nom cité est une fonction SQL, définie en migration mais qu'aucun appel de src/ ne porte : le geste doit citer la porte qui en est le miroir, ou l'app ne joue pas ce chemin"
   },
   "rechte.schreibrechtSetzen": {
    "gestes": [
@@ -71055,9 +71123,11 @@
   ],
   "unbest": [
    "2026-11-27|k10-lohn-unbest#deckung",
+   "2026-11-29|einsatzleiter|passage|rueckRepository.zuruecknehmen#kontrolle",
+   "2026-11-29|einsatzleiter|recht-entzogen|rueckRepository.zuruecknehmen#kontrolle",
    "2026-11-29|k10-einsatzleiter-unbest#deckung",
    "2026-11-29|k10-gf-unbest#deckung",
-   "2026-12-15|k10-teamleiter-unbest#deckung"
+   "2026-11-29|lohn|falscher-akteur|rueckRepository.zuruecknehmen#kontrolle"
   ],
   "unterkunft-aendern": [
    "2026-11-28|gf|veraltet|unterkunftRepository.aendern#kontrolle",

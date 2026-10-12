@@ -901,7 +901,14 @@ describe("UNIT · ce que le bloc P2 n écrit pas, et les trois plafonds", () => 
     // dur. Le plafond vit a DEUX endroits, exactement comme le commentaire du
     // 08.10 juste au-dessus le dit, et c est moi qui viens de le repayer.
     // Mesure du jour sur la tete c043c2f85, formule de ce banc meme : 1752.
-    expect((corps.match(/#[0-9a-fA-F]{3,8}\b/g) || []).length, "couleurs en dur").toBe(1752);
+    // 12.10.2026, PLUS TARD · DE 1752 A 1749, phase D, lot des pastilles de
+    // statut et du lien dore. Trois litteraux partent : le fond bleu en dur
+    // de .kf-chip.blau (#E7EEF6) et les deux teintes de la reprise sombre de
+    // .kf-chip.orange (#2E2213, #D9A05B), devenue redondante mot pour mot le
+    // jour ou les cinq modifiers citent les jetons --st-*. Celle qui porte
+    // !important reste : elle traite un style pose EN LIGNE (K-1946), pas la
+    // feuille. Mesure du jour sur la tete cb9541f81 : 1749.
+    expect((corps.match(/#[0-9a-fA-F]{3,8}\b/g) || []).length, "couleurs en dur").toBe(1749);
     // 30.09.2026 · P5 — LE PLAFOND DES `!important` DESCEND DE 105 À 103 (P5), PUIS À 102 (311, 01.10), et
     // c'est la mesure qui le dit. P3 a mesuré 103 le 29.09 en écrivant la
     // loupe ; P2 écrivait encore 105, le compte d'avant. Un plafond qui
