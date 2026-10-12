@@ -214,6 +214,7 @@ import {
   warten, klick, feld, baustelleName, eur, hatBetrag, DATENSATZ, schreibungenAbwarten,
 } from "../_vt2609-kampagne.mjs";
 import { naviZu } from "../_a9-navi.mjs";
+import { waehlen } from "../_hauswahl.mjs";
 // 24.09.2026 — la Freigabe-Probe (semoirs SAAT en fin de fichier) : le moyeu
 // du lot einsatzleiter-2, son samedi, et la couleur de m01 sur sa carte.
 import { BE_HUB, arbeitsWoche, eigeneKarten, farbeAufKarte } from "./einsatzleiter-2.mjs";
@@ -526,6 +527,27 @@ async function frageBeantworten(page, text = null, { anker = null, sekunden = 10
 //  de be/unterkunft-2.mjs et be/mitarbeiter-4.mjs), et le refus se cite mot
 //  pour mot. Rend le RANG a partir duquel lire — jamais un booleen.
 // ------------------------------------------------------------
+
+/** AUDIT DU 08.10.2026 (lot 1) · LE TITRE SE POSE DANS SON FORMULAIRE.
+ *  `feld(page, "Titel", …)` cherchait « titel » en SOUS-CHAINE dans toute la
+ *  page (label, placeholder, aria-label) : sur ALLE AUFGABEN la recherche de
+ *  la barre de filtres porte le placeholder « Titel oder Beschreibung … »
+ *  (TeamleiterBereich.jsx l.1016) ; l ordre du DOM la plaçait apres le
+ *  formulaire, mais un ordre n est pas une garde. Le champ se vise dans SON
+ *  formulaire (`.taa-form`, `.koo-form`) : le `input.inp` du label
+ *  `.taa-breit` (« Titel * », l.544 et l.1303), le premier de ce label. */
+const titelSetzen = (page, wurzel, wert) => page.evaluate(({ wurzel, wert }) => {
+  const f = document.querySelector(wurzel);
+  if (!f) return { ok: false, grund: `formulaire ${wurzel} absent` };
+  const el = [...f.querySelectorAll("label.taa-breit > input.inp")].find((x) => !x.type || x.type === "text");
+  if (!el) return { ok: false, grund: `aucun champ Titel (label.taa-breit > input.inp) dans ${wurzel}` };
+  el.scrollIntoView({ block: "center", behavior: "instant" });
+  el.focus();
+  Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set.call(el, String(wert));
+  el.dispatchEvent(new Event("input", { bubbles: true }));
+  el.dispatchEvent(new Event("change", { bubbles: true }));
+  return { ok: el.value === String(wert) };
+}, { wurzel, wert });
 async function toastWache(page) {
   try {
     return await page.evaluate(() => {
@@ -920,19 +942,16 @@ export const GESTE = {
         return { statut: "BLOCKED", lu, grund: "le bouton « ＋ Aufgabe zuweisen » est absent de l'en-tete d'ALLE AUFGABEN : aucune tache ne peut etre fabriquee pour la Prüfung" };
       }
       await warten(900);
-      const abt = await page.evaluate(() => {
-        const f = document.querySelector(".taa-form");
-        const s = f && f.querySelector("select");
-        if (!s) return null;
-        const opt = [...s.options].find((x) => x.value);
-        if (!opt) return null;
-        const setter = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "value").set;
-        setter.call(s, opt.value);
-        s.dispatchEvent(new Event("change", { bubbles: true }));
-        return opt.text;
-      });
-      if (!abt) return { statut: "BLOCKED", lu, grund: "le formulaire « Aufgabe zuweisen » n'offre aucune Abteilung (select vide)" };
-      await feld(page, "Titel", titel);
+      // AUDIT DU 08.10.2026 (lot 1) : « An Abteilung » est une JosanWahl
+      // (TeamleiterBereich.jsx l.531) ; la premiere Abteilung offerte est la
+      // ligne de rang 1 (rang 0 = « — wählen — »), comme la premiere option a
+      // valeur d avant. Le titre se pose ensuite dans SON formulaire.
+      const abtWahl = await waehlen(page, null, { innerhalb: ".taa-form .fp-form", index: 0 }, 1, { marke: "taa-abteilung" });
+      const abt = abtWahl.ok ? abtWahl.text : null;
+      if (!abt) return { statut: "BLOCKED", lu, grund: `le formulaire « Aufgabe zuweisen » n'offre aucune Abteilung : ${abtWahl.grund}` };
+      await warten(300);
+      const tz = await titelSetzen(page, ".taa-form", titel);
+      if (!tz.ok) return { statut: "BLOCKED", lu, grund: `le titre de la tache ne se pose pas : ${tz.grund || "valeur non relue"}` };
       await warten(200);
       const w0 = await toastWache(page);
       if (!await klick(page, "Zuweisen", { tag: ".taa-form-akt button" })) {
@@ -1077,8 +1096,10 @@ export const GESTE = {
       }
       await warten(900);
       // Periode « Tag » et Datum du jour sont les valeurs de depart du
-      // formulaire (LEER_ZIEL) : on ne pose que le titre.
-      await feld(page, "Titel", titel);
+      // formulaire (LEER_ZIEL) : on ne pose que le titre (audit lot 1 : dans
+      // SON formulaire, plus par sous-chaine dans la page).
+      const tz = await titelSetzen(page, ".koo-form", titel);
+      if (!tz.ok) return { statut: "BLOCKED", lu, grund: `le titre du Ziel ne se pose pas : ${tz.grund || "valeur non relue"}` };
       await warten(200);
       const w0 = await toastWache(page);
       if (!await klick(page, "Speichern", { tag: ".koo-form button" })) {
@@ -1347,7 +1368,11 @@ export const GESTE = {
         const ta = form.querySelector(".fp-form textarea.inp");
         if (ta) setI(ta, "BE-Lauf 07.10 — Vorfall zur Prüfung der Schuldfrage.");
         const sel = form.querySelector(".st-verursacher select");
-        if (!sel) return { ok: false, grund: "le selecteur des Mitarbeiter nommes est absent" };
+        if (!sel) {
+          // Audit lot 1 : la liste est une JosanWahl, choisie hors de cet appel.
+          return form.querySelector(".st-verursacher .jw-knopf") ? { ok: true, hauswahl: true }
+            : { ok: false, grund: "le selecteur des Mitarbeiter nommes est absent" };
+        }
         const opt = [...sel.options].find((x) => x.value);
         if (!opt) return { ok: false, grund: "aucun Mitarbeiter a nommer dans le selecteur" };
         Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "value").set.call(sel, opt.value);
@@ -1356,6 +1381,21 @@ export const GESTE = {
       }, { betreff, baustelle: B01 });
       if (!f.ok) return { statut: "BLOCKED", lu, grund: `fabrication de l'affaire impossible : ${f.grund}` };
       await warten(400);
+      // AUDIT DU 08.10.2026 (lot 1) : les Betroffene sont une JosanWahl
+      // (StellungnahmeBereich.jsx l.86) dont la valeur reste « » : l option
+      // AJOUTE une pastille `.st-chips .team-pill`. Le premier homme est le
+      // rang 1 ; le choix se relit sur la PASTILLE.
+      if (f.hauswahl) {
+        const r = await waehlen(page, null, { innerhalb: ".st-formular .st-verursacher", index: 0 }, 1, { marke: "st-verursacher" });
+        const nom = r.gewollt || r.text || null;
+        await warten(400);
+        const pille = nom ? await page.evaluate((nm) => {
+          const n2 = (s) => String(s || "").replace(/\s+/g, " ").trim();
+          return [...document.querySelectorAll(".st-formular .st-chips .team-pill")].some((b) => n2(b.innerText).includes(n2(nm)));
+        }, nom) : false;
+        if (!pille) return { statut: "BLOCKED", lu, grund: `aucun Mitarbeiter ne se nomme dans l'affaire : ${r.grund || "la pastille ne parait pas"}` };
+        f.mitarbeiter = nom;
+      }
       const w0 = await toastWache(page);
       if (!await klick(page, "Speichern", { tag: ".st-formular button" })) {
         return { statut: "FAIL", lu: f, grund: "le bouton « Speichern » du formulaire de Stellungnahme est introuvable" };
@@ -1568,7 +1608,9 @@ export const GESTE = {
       return { statut: "BLOCKED", lu: { karte, ziel, rueckstand: "aucun : la fiche n'a rien pose" },
         grund: `la carte que la porte vient d'ouvrir (${ziel}) ne se lit pas dans NOTEN-ÜBERSICHT avec ses boutons de notation (${ueber.wartete_s} s) : la fiche ne se joue que sur elle, et ne seme rien sur un autre homme` };
     }
-    if (!karte.da && !(karte.saat && karte.saat.da && karte.saat.anzahl > 0)) {
+    // Audit lot 1 : sur la JosanWahl le compte est inconnu (null) ; la liste
+    // vide se constate alors au choix lui-meme (rang 1 absent de la feuille).
+    if (!karte.da && !(karte.saat && karte.saat.da && (karte.saat.anzahl > 0 || karte.saat.anzahl === null))) {
       return { statut: "BLOCKED", lu: karte,
         grund: "NOTEN-ÜBERSICHT ne porte NI carte notee NI la porte du premier point : la liste est vide (« Noch keine Bewertungen. ») et le bloc `.ma-ohne-note` (StellungnahmeBereich.jsx, chercher `ohneNote.length > 0` et `Mitarbeiter auswählen`) n'offre aucun Mitarbeiter a choisir. Precondition a fabriquer par le pupitre : au moins un Mitarbeiter dans les Stammdaten" };
     }
@@ -1625,17 +1667,14 @@ export const GESTE = {
         return { statut: "BLOCKED", lu: { karte, rueckstand: "aucun : rien n'a ete pose sur la note de personne" },
           grund: "la porte de retour n'est visible NULLE PART dans NOTEN-ÜBERSICHT : aucune carte ne porte « ✎ Bearbeiten » (NotenPosten, rendu sous `darfNoteKorrigieren(drole)`), et le bloc du premier point (.ma-ohne-note) s'ouvre pour tout le monde sans rien prouver. Semer le PREMIER point d'un Mitarbeiter de la campagne sans savoir le retirer laisserait un malus sur la note interne d'un homme reel. Precondition a fabriquer par le pupitre : au moins un Mitarbeiter DEJA note (sa carte rendra « ✎ Bearbeiten » et prouvera le droit), ou le droit de correction rendu a ce profil" };
       }
-      const gewaehlt = await page.evaluate(() => {
-        const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
-        const tor = document.querySelector(".ma-ohne-note");
-        const sel = tor && tor.querySelector("select");
-        const opt = sel && [...sel.options].find((o) => o.value);
-        if (!opt) return { ok: false, grund: "le selecteur « Mitarbeiter auswählen … » de la porte du premier point est vide" };
-        sel.scrollIntoView({ block: "center", behavior: "instant" });
-        Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "value").set.call(sel, opt.value);
-        sel.dispatchEvent(new Event("change", { bubbles: true }));
-        return { ok: true, name: n(opt.text) };
-      });
+      // AUDIT DU 08.10.2026 (lot 1) : le choix est une JosanWahl
+      // (StellungnahmeBereich.jsx l.879) : rang 0 « Mitarbeiter auswählen … »,
+      // le premier homme sans note au rang 1, relu sur le bouton.
+      const gewaehlt = await (async () => {
+        const r = await waehlen(page, null, { innerhalb: ".ma-ohne-note", index: 0 }, 1, { marke: "ma-ohne-note" });
+        return r.ok ? { ok: true, name: r.text, art: r.art }
+          : { ok: false, grund: `le selecteur « Mitarbeiter auswählen … » de la porte du premier point ne rend aucun homme : ${r.grund}` };
+      })();
       if (!gewaehlt.ok) {
         return { statut: "BLOCKED", lu: { karte, gewaehlt }, grund: `le point a reprendre ne peut pas etre seme : ${gewaehlt.grund}` };
       }
@@ -1644,7 +1683,9 @@ export const GESTE = {
       const saat = await page.evaluate(() => {
         const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
         const tor = document.querySelector(".ma-ohne-note");
-        const b = tor && [...tor.querySelectorAll(".kf-lt-akt.st-akt button")]
+        // Audit lot 1 : le bouton de la liste de la maison vit dans la meme
+        // rangee ; il n est pas un bouton de notation.
+        const b = tor && [...tor.querySelectorAll(".kf-lt-akt.st-akt button:not(.jw-knopf)")]
           .filter((x) => !x.disabled && x.getBoundingClientRect().width > 0)[0];
         if (!b) return { ok: false, grund: "les boutons de notation de la porte restent fermes alors qu'un Mitarbeiter est choisi (`disabled={!ersterMa}`)" };
         const wort = n(b.innerText);

@@ -179,6 +179,7 @@ import {
 } from "../_vt2609-kampagne.mjs";
 import { naviZu } from "../_a9-navi.mjs";
 import { toastsHorchen, toastsHolen } from "../_rz-el-gemeinsam.mjs";
+import { waehlen } from "../_hauswahl.mjs";
 
 // ------------------------------------------------------------
 //  LES CONSTANTES DU LOT
@@ -533,9 +534,47 @@ async function formularOeffnen(page) {
   return { ok: true, label: k.label, titel: nach.titel };
 }
 
+/** AUDIT DU 08.10.2026 (lot 1) : le Status du formulaire est une JosanWahl
+ *  (FuhrparkBereich.jsx l.324), seule liste de la maison du `.fp-form` ; ses
+ *  options suivent FAHRZEUG_STATUS (fuhrpark/logic.js l.19), libelles
+ *  traduits. `box.querySelector("select")` ne la trouvait plus, et tout
+ *  formulaire qui posait un Status rendait « fehlt: status ». Les champs
+ *  ordinaires se posent comme avant ; le Status se choisit ensuite par son
+ *  RANG, et se relit sur le bouton. */
+const FZ_STATUS = ["verfuegbar", "unterwegs", "werkstatt", "stillgelegt"];
+async function formularFuellen(page, d) {
+  const { status, ...rest } = d || {};
+  const r = await formularFuellenRoh(page, rest);
+  if (!status) return r;
+  if (r.felder && r.felder.select) {
+    // Un <select> natif : l ancien poseur le sert encore.
+    const r2 = await formularFuellenRoh(page, { status });
+    const getan = { ...(r.getan || {}), ...(r2.getan || {}) };
+    const fehlt = Object.entries(getan).filter(([, v]) => !v).map(([k]) => k);
+    return { ...r, ok: !fehlt.length, getan, fehlt };
+  }
+  const markiert = await page.evaluate(() => {
+    const nu = (s) => String(s || "").replace(/\s+/g, " ").trim();
+    const sek = [...document.querySelectorAll("section.sec")]
+      .find((x) => nu((x.querySelector(".sec-n") || {}).innerText) === "🚙");
+    const box = sek && sek.querySelector(".kf-item.blau .fp-form");
+    document.querySelectorAll("[data-be-ziel=\"fp-form\"]").forEach((x) => x.removeAttribute("data-be-ziel"));
+    if (!box) return false;
+    box.setAttribute("data-be-ziel", "fp-form");
+    return true;
+  });
+  const rang = FZ_STATUS.indexOf(String(status));
+  const w = !markiert ? { ok: false, grund: "formulaire vehicule introuvable" }
+    : rang < 0 ? { ok: false, grund: `« ${status} » n est pas un Status de FAHRZEUG_STATUS` }
+      : await waehlen(page, null, { innerhalb: "[data-be-ziel=\"fp-form\"]", index: 0 }, rang, { marke: "fp-status" });
+  const getan = { ...(r.getan || {}), status: !!w.ok };
+  const fehlt = Object.entries(getan).filter(([, v]) => !v).map(([k]) => k);
+  return { ...r, ok: !fehlt.length, getan, fehlt, status_wahl: { ok: w.ok, art: w.art || null, text: w.text || null, grund: w.ok ? null : w.grund } };
+}
+
 /** Remplit le formulaire ouvert. Les champs sont vises par leur POSITION dans
  *  `.kf-item.blau .fp-form` : un `<label>` se traduit, pas un ordre. */
-const formularFuellen = (page, d) => page.evaluate((d) => {
+const formularFuellenRoh = (page, d) => page.evaluate((d) => {
   const nu = (s) => String(s || "").replace(/\s+/g, " ").trim();
   const sek = [...document.querySelectorAll("section.sec")]
     .find((x) => nu((x.querySelector(".sec-n") || {}).innerText) === "🚙");
@@ -963,8 +1002,44 @@ const historieOeffnen = (page, kz) => page.evaluate((kz) => {
   return { ok: true, label: nu(b.innerText) };
 }, kz);
 
-/** Pose (ou retire) le Fahrer immediat par le select du PREMIER `.kf-lt-form`. */
-const fahrerSetzen = (page, kz, name) => page.evaluate(({ kz, name }) => {
+/** AUDIT DU 08.10.2026 (lot 1) · LES DEUX LISTES DE LA CARTE DE ZUORDNUNG
+ *  SONT DES JOSANWAHL (FuhrparkBereich.jsx l.819 « Aktueller Fahrer
+ *  (sofort) », dans le PREMIER `.kf-lt-form` ; l.831 « Fahrer für Periode »,
+ *  dans `.fp-periode-form`). Rang 0 de chacune = « — niemand … » /
+ *  « — Mitarbeiter wählen — » ; les hommes suivent, libelle
+ *  `fahrerOptionLabel(nom, …)`. `select` ne les trouvait plus : le Fahrer ne
+ *  se posait ni ne se retirait. La carte du vehicule `kz` recoit un repere,
+ *  la liste se choisit par le NOM (ou le rang 0 pour retirer), se relit sur
+ *  le bouton ; le FAIT reste la pastille 👤 (fahrerAbwarten). */
+const zuordKarteMarkieren = (page, kz) => page.evaluate((kz) => {
+  const nu = (s) => String(s || "").replace(/\s+/g, " ").trim();
+  const s = [...document.querySelectorAll("section.sec")]
+    .find((x) => nu((x.querySelector(".sec-n") || {}).innerText) === "🔗");
+  const k = s && [...s.querySelectorAll(".kf-item")].find((x) => nu((x.querySelector(".kf-item-t") || {}).innerText).includes(kz));
+  document.querySelectorAll("[data-be-ziel=\"fp-zuord\"]").forEach((x) => x.removeAttribute("data-be-ziel"));
+  if (!k) return { ok: false, grund: "carte du vehicule absente de la section 🔗" };
+  k.setAttribute("data-be-ziel", "fp-zuord");
+  const jw = k.querySelector(".kf-lt-form .jw-knopf");
+  return { ok: true, hauswahl: !!jw, nativ: !!k.querySelector(".kf-lt-form select"),
+    gesperrt: !!(jw && jw.disabled), vorher: jw ? nu((jw.querySelector(".jw-wert") || {}).innerText) : null };
+}, kz);
+
+async function fahrerSetzen(page, kz, name) {
+  const m = await zuordKarteMarkieren(page, kz);
+  if (!m.ok) return m;
+  if (!m.hauswahl) return fahrerSetzenRoh(page, kz, name);
+  if (m.gesperrt) return { ok: false, grund: "la liste du Fahrer est desactivee (droit d ecriture refuse, ou envoi en cours)" };
+  // Le choix ECRIT aussitot (`tuZuordnen`), et le bouton ne montre le nouveau
+  // Fahrer qu au retour du magasin : la relecture lui laisse 15 s.
+  const r = await waehlen(page, null, { innerhalb: "[data-be-ziel=\"fp-zuord\"] .kf-lt-form", index: 0 }, name ? name : 0, { marke: "fp-fahrer-sofort", ms: 15000 });
+  if (r.ok) return { ok: true, option: r.text, wert: null, vorher: m.vorher, art: r.art };
+  // Le clic est parti sur la bonne ligne mais le bouton ne la montre pas
+  // encore : le FAIT se juge sur la pastille 👤 (fahrerAbwarten), pas ici.
+  if (r.gewollt) return { ok: true, option: r.gewollt, wert: null, vorher: m.vorher, art: r.art, bouton_relu: r.text };
+  return { ok: false, grund: r.grund, optionen: r.optionen || null };
+}
+
+const fahrerSetzenRoh = (page, kz, name) => page.evaluate(({ kz, name }) => {
   const nu = (s) => String(s || "").replace(/\s+/g, " ").trim();
   const s = [...document.querySelectorAll("section.sec")]
     .find((x) => nu((x.querySelector(".sec-n") || {}).innerText) === "🔗");
@@ -1012,8 +1087,26 @@ async function fahrerAbwarten(page, kz, name, { da = true, sekunden = 45 } = {})
   }
 }
 
-/** Ouvre « ➕ Neue Periode (von–bis) » et pose ses trois champs. */
-const periodeFormular = (page, { kz, name, von, bis }) => page.evaluate(({ kz, name, von, bis }) => {
+/** Ouvre « ➕ Neue Periode (von–bis) » et pose ses trois champs. Audit lot 1 :
+ *  le Fahrer de la periode est une JosanWahl (l.831) ; les dates se posent
+ *  comme avant, le Fahrer ensuite par son NOM (etat local, aucune ecriture
+ *  avant « ✓ Periode speichern »). */
+async function periodeFormular(page, args) {
+  const r = await periodeFormularRoh(page, args);
+  if (!r.ok && r.getan && !r.getan.fahrer && args.name) {
+    const m = await zuordKarteMarkieren(page, args.kz);
+    const hat = m.ok && await page.evaluate(() => !!document.querySelector("[data-be-ziel=\"fp-zuord\"] .fp-periode-form .jw-knopf"));
+    if (hat) {
+      const w = await waehlen(page, null, { innerhalb: "[data-be-ziel=\"fp-zuord\"] .fp-periode-form", index: 0 }, args.name, { marke: "fp-periode-fahrer" });
+      const getan = { ...r.getan, fahrer: !!w.ok };
+      const fehlt = Object.entries(getan).filter(([, v]) => !v).map(([x]) => x);
+      return { ...r, ok: !fehlt.length, getan, fehlt, fahrer_wahl: { ok: w.ok, text: w.text || null, grund: w.ok ? null : w.grund } };
+    }
+  }
+  return r;
+}
+
+const periodeFormularRoh = (page, { kz, name, von, bis }) => page.evaluate(({ kz, name, von, bis }) => {
   const nu = (s) => String(s || "").replace(/\s+/g, " ").trim();
   const s = [...document.querySelectorAll("section.sec")]
     .find((x) => nu((x.querySelector(".sec-n") || {}).innerText) === "🔗");
@@ -1232,8 +1325,31 @@ const fuehrerscheinEditOeffnen = (page, name) => page.evaluate((name) => {
   return { ok: true };
 }, name);
 
-/** Remplit et enregistre le formulaire de permis (dans la section 🪪). */
-const fuehrerscheinFuellen = (page, { nummer, klasse, gueltigBis }) => page.evaluate(({ nummer, klasse, gueltigBis }) => {
+/** Remplit et enregistre le formulaire de permis (dans la section 🪪).
+ *  Audit lot 1 (08.10.2026) : la Klasse est une JosanWahl
+ *  (FuhrparkBereich.jsx l.912, options FS_KLASSEN dont le libelle EST la
+ *  valeur) ; elle se pose apres les champs texte, en egalite. */
+async function fuehrerscheinFuellen(page, d) {
+  const r = await fuehrerscheinFuellenRoh(page, d);
+  if (r.getan && r.getan.klasse) return r;
+  const hat = await page.evaluate(() => {
+    const nu = (s) => String(s || "").replace(/\s+/g, " ").trim();
+    const s = [...document.querySelectorAll("section.sec")]
+      .find((x) => nu((x.querySelector(".sec-n") || {}).innerText) === "🪪");
+    const box = s && s.querySelector(".kf-item.blau .fp-form");
+    document.querySelectorAll("[data-be-ziel=\"fs-form\"]").forEach((x) => x.removeAttribute("data-be-ziel"));
+    if (!box || !box.querySelector(".jw-knopf")) return false;
+    box.setAttribute("data-be-ziel", "fs-form");
+    return true;
+  });
+  if (!hat) return r;
+  const w = await waehlen(page, null, { innerhalb: "[data-be-ziel=\"fs-form\"]", index: 0 }, String(d.klasse), { genau: true, marke: "fs-klasse" });
+  const getan = { ...(r.getan || {}), klasse: !!w.ok };
+  const fehlt = Object.entries(getan).filter(([, v]) => !v).map(([k]) => k);
+  return { ...r, ok: !fehlt.length, getan, fehlt, klasse_wahl: { ok: w.ok, grund: w.ok ? null : w.grund } };
+}
+
+const fuehrerscheinFuellenRoh = (page, { nummer, klasse, gueltigBis }) => page.evaluate(({ nummer, klasse, gueltigBis }) => {
   const nu = (s) => String(s || "").replace(/\s+/g, " ").trim();
   const s = [...document.querySelectorAll("section.sec")]
     .find((x) => nu((x.querySelector(".sec-n") || {}).innerText) === "🪪");
@@ -1526,7 +1642,43 @@ async function kostenPlusOeffnen(page) {
  *  une plaque du monde : le radar ne parle que d un vehicule sans Zuordnung du
  *  mois. La date est celle du jour du lauf (le radar lit le mois courant, tel
  *  que la PAGE le croit : `--uhr` de be-lauf). */
-const kostenFormFuellen = (page, w) => page.evaluate((w) => {
+//
+//  AUDIT DU 08.10.2026 (lot 1) : Kostenart et Fahrzeug sont des JosanWahl
+//  (FuhrparkBereich.jsx l.1965 et l.1969) ; `.fp-form select` rendait « 0
+//  select(s) » et le formulaire n etait jamais rempli. La Kostenart se pose
+//  par son RANG dans KFZ_KOSTEN_ART (fuhrpark/logic.js l.569, libelles
+//  traduits), le Fahrzeug par SA PLAQUE (l option s ecrit
+//  `fahrzeugAuswahlLabel`, « <plaque> · <nom> »), et la relecture compare le
+//  DEBUT du libelle a la plaque : poser le cout sur une autre voiture rendrait
+//  un radar qui ne parle pas de notre objet. Les champs texte suivent.
+const KFZ_KOSTEN_ART = ["kfz_steuer", "versicherung", "leasing", "reparatur", "sonstiges"];
+async function kostenFormFuellen(page, w) {
+  const lage = await page.evaluate(() => {
+    const W = document.querySelector(".content") || document;
+    const box = W.querySelector(".kf-item.blau");
+    document.querySelectorAll("[data-be-ziel=\"kk-form\"]").forEach((x) => x.removeAttribute("data-be-ziel"));
+    if (!box) return { da: false };
+    box.setAttribute("data-be-ziel", "kk-form");
+    return { da: true, nativ: box.querySelectorAll(".fp-form select").length, hauswahl: box.querySelectorAll(".fp-form .jw-knopf").length };
+  });
+  if (!lage.da) return { ok: false, grund: "formulaire Kfz-Kosten introuvable (.kf-item.blau)" };
+  if (lage.nativ >= 2 || lage.hauswahl < 2) return kostenFormFuellenRoh(page, w);
+  const manque = [];
+  const W2 = "[data-be-ziel=\"kk-form\"] .fp-form";
+  const rang = KFZ_KOSTEN_ART.indexOf(String(w.art));
+  const a = rang < 0 ? { ok: false, grund: `« ${w.art} » n est pas une Kostenart` }
+    : await waehlen(page, null, { innerhalb: W2, index: 0 }, rang, { marke: "kk-art" });
+  if (!a.ok) manque.push("art");
+  const f = await waehlen(page, null, { innerhalb: W2, index: 1 }, w.kennzeichen, { marke: "kk-fahrzeug" });
+  const fz = f.ok && String(f.text || "").startsWith(w.kennzeichen) ? { wert: null, text: f.text } : null;
+  if (!fz) manque.push(`fahrzeug (aucune option « ${w.kennzeichen} … » dans la liste du formulaire${f.grund ? " : " + f.grund : ""})`);
+  const t = await kostenFormFuellenRoh(page, { ...w, ohneListen: true });
+  if (!t.ok && t.grund) manque.push(t.grund);
+  return { ok: !manque.length, fahrzeug: fz, art: a.ok ? a.text : null,
+    grund: manque.length ? `champ(s) manquant(s) : ${manque.join(", ")}` : undefined };
+}
+
+const kostenFormFuellenRoh = (page, w) => page.evaluate((w) => {
   const nu = (s) => String(s || "").replace(/\s+/g, " ").trim();
   const W = document.querySelector(".content") || document;
   const box = W.querySelector(".kf-item.blau");
@@ -1549,18 +1701,21 @@ const kostenFormFuellen = (page, w) => page.evaluate((w) => {
     return { wert: opt.value, text: nu(opt.textContent) };
   };
   const selects = [...box.querySelectorAll(".fp-form select")];
-  if (selects.length < 2) return { ok: false, grund: `${selects.length} select(s) dans le formulaire, 2 attendus (Kostenart, Fahrzeug)` };
+  if (!w.ohneListen && selects.length < 2) return { ok: false, grund: `${selects.length} select(s) dans le formulaire, 2 attendus (Kostenart, Fahrzeug)` };
   const inputs = [...box.querySelectorAll(".fp-form input")];
   const bezFeld = inputs.filter((i) => i.type === "text")[0] || null;
   const betragFeld = inputs.filter((i) => i.type === "number")[0] || null;
   const datumFeld = inputs.filter((i) => i.type === "date")[0] || null;
   const manque = [];
-  if (!setSel(selects[0], (o) => o.value === w.art)) manque.push("art");
-  // L option porte « <plaque> · <nom> » (fahrzeugAuswahlLabel) : on ouvre la
-  // NOTRE par sa plaque, et si elle n y est pas on le DIT — poser le cout sur
-  // une autre voiture rendrait un radar qui ne parle pas de notre objet.
-  const fz = setSel(selects[1], (o) => !!o.value && nu(o.textContent).startsWith(w.kennzeichen));
-  if (!fz) manque.push(`fahrzeug (aucune option « ${w.kennzeichen} … » dans le select du formulaire)`);
+  let fz = null;
+  if (!w.ohneListen) {
+    if (!setSel(selects[0], (o) => o.value === w.art)) manque.push("art");
+    // L option porte « <plaque> · <nom> » (fahrzeugAuswahlLabel) : on ouvre la
+    // NOTRE par sa plaque, et si elle n y est pas on le DIT — poser le cout sur
+    // une autre voiture rendrait un radar qui ne parle pas de notre objet.
+    fz = setSel(selects[1], (o) => !!o.value && nu(o.textContent).startsWith(w.kennzeichen));
+    if (!fz) manque.push(`fahrzeug (aucune option « ${w.kennzeichen} … » dans le select du formulaire)`);
+  }
   if (!setTxt(bezFeld, w.bezeichnung)) manque.push("bezeichnung");
   if (!setTxt(betragFeld, w.betrag)) manque.push("betrag");
   if (w.datum && !setTxt(datumFeld, w.datum)) manque.push("datum");

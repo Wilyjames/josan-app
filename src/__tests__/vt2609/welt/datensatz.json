@@ -2,8 +2,27 @@
   "_": "VT2609 · le SOL du cahier V10 complet sur 14 jours (docs/AUTOPILOT/VT2609/CAHIER-V10-14-TAGE.md), GÉNÉRÉ par generieren.mjs — ne pas éditer à la main : la spécification est dans le générateur, ce fichier est son dépliage. Les cibles sont celles du cahier ; les minutes des Ausgleich et les deltas des Schichten justierbar sont DÉRIVÉS par _orakel-ableiten.test.js.",
   "lauf": "VT2609",
   "runId": "VT2609-V10-360-14T",
-  "erzeugt": "2026-10-08",
+  "erzeugt": "2026-10-11",
   "periode": {
+    "von": "2026-11-26",
+    "bis": "2026-12-16",
+    "monate": [
+      "2026-11",
+      "2026-12"
+    ],
+    "tage": 21,
+    "sonntage": [
+      "2026-11-29",
+      "2026-12-06",
+      "2026-12-13"
+    ],
+    "samstage": [
+      "2026-11-28",
+      "2026-12-05",
+      "2026-12-12"
+    ]
+  },
+  "periodeLauf3": {
     "von": "2026-11-26",
     "bis": "2026-12-09",
     "monate": [
@@ -19,6 +38,1485 @@
       "2026-11-28",
       "2026-12-05"
     ]
+  },
+  "baustellenEnde": "2026-12-09",
+  "j0Plan": {
+    "bis": "2026-11-26",
+    "zeilenDrehbuch": 16,
+    "zeilenAmStaging": 20,
+    "kaestenAmStaging": 13,
+    "quelle": "LAUF-4/DIAGNOSE-D0-LAUF4.json (semaines, 23.11-29.11.26) ; RAPPORTS/M2-PHASE-E.md §2.4 et §4"
+  },
+  "stagingPersonen": {
+    "quelle": "LAUF-4/SCHNAPPSCHUSS-STAGING-2026-10-12.json (tabellen.fiches : bloc 120, 193 lignes avec clef, 73 sans fiche toutes inactives) et RAPPORTS/M2-PHASE-E.md §5 point 2",
+    "fichen": 120,
+    "essai": [
+      {
+        "id": "be-probe-verwaltung",
+        "name": "BE-Probe Verwaltung",
+        "personalnr": "P-BE-PROBE",
+        "funktionen": []
+      },
+      {
+        "id": "u310-a",
+        "name": "U310 Person A",
+        "personalnr": "P-U310-A",
+        "funktionen": [
+          "100 SI",
+          "150 SA"
+        ]
+      },
+      {
+        "id": "u310-b",
+        "name": "U310 Person B",
+        "personalnr": "P-U310-B",
+        "funktionen": [
+          "150 SA"
+        ]
+      }
+    ],
+    "fit": {
+      "anzahl": 102,
+      "mitElbaId": 84,
+      "aktiv": true,
+      "planbarAmStaging": true
+    },
+    "personen": [
+      {
+        "id": "be-probe-verwaltung",
+        "name": "BE-Probe Verwaltung",
+        "personalnr": "P-BE-PROBE",
+        "funktionen": [],
+        "quelle": "essai"
+      },
+      {
+        "id": "u310-a",
+        "name": "U310 Person A",
+        "personalnr": "P-U310-A",
+        "funktionen": [
+          "100 SI",
+          "150 SA"
+        ],
+        "quelle": "essai"
+      },
+      {
+        "id": "u310-b",
+        "name": "U310 Person B",
+        "personalnr": "P-U310-B",
+        "funktionen": [
+          "150 SA"
+        ],
+        "quelle": "essai"
+      },
+      {
+        "id": "fit-anon-001",
+        "name": "FIT Anonym 001",
+        "personalnr": "FIT-ANON-001",
+        "funktionen": [
+          "100 SI"
+        ],
+        "elbaId": "ELBA-ANON-001",
+        "quelle": "fit-elba"
+      },
+      {
+        "id": "fit-anon-002",
+        "name": "FIT Anonym 002",
+        "personalnr": "FIT-ANON-002",
+        "funktionen": [
+          "100 SI"
+        ],
+        "elbaId": "ELBA-ANON-002",
+        "quelle": "fit-elba"
+      },
+      {
+        "id": "fit-anon-003",
+        "name": "FIT Anonym 003",
+        "personalnr": "FIT-ANON-003",
+        "funktionen": [
+          "100 SI"
+        ],
+        "elbaId": "ELBA-ANON-003",
+        "quelle": "fit-elba"
+      },
+      {
+        "id": "fit-anon-004",
+        "name": "FIT Anonym 004",
+        "personalnr": "FIT-ANON-004",
+        "funktionen": [
+          "100 SI"
+        ],
+        "elbaId": "ELBA-ANON-004",
+        "quelle": "fit-elba"
+      },
+      {
+        "id": "fit-anon-005",
+        "name": "FIT Anonym 005",
+        "personalnr": "FIT-ANON-005",
+        "funktionen": [
+          "100 SI"
+        ],
+        "elbaId": "ELBA-ANON-005",
+        "quelle": "fit-elba"
+      },
+      {
+        "id": "fit-anon-006",
+        "name": "FIT Anonym 006",
+        "personalnr": "FIT-ANON-006",
+        "funktionen": [
+          "100 SI"
+        ],
+        "elbaId": "ELBA-ANON-006",
+        "quelle": "fit-elba"
+      },
+      {
+        "id": "fit-anon-007",
+        "name": "FIT Anonym 007",
+        "personalnr": "FIT-ANON-007",
+        "funktionen": [
+          "100 SI"
+        ],
+        "elbaId": "ELBA-ANON-007",
+        "quelle": "fit-elba"
+      },
+      {
+        "id": "fit-anon-008",
+        "name": "FIT Anonym 008",
+        "personalnr": "FIT-ANON-008",
+        "funktionen": [
+          "100 SI"
+        ],
+        "elbaId": "ELBA-ANON-008",
+        "quelle": "fit-elba"
+      },
+      {
+        "id": "fit-anon-009",
+        "name": "FIT Anonym 009",
+        "personalnr": "FIT-ANON-009",
+        "funktionen": [
+          "100 SI"
+        ],
+        "elbaId": "ELBA-ANON-009",
+        "quelle": "fit-elba"
+      },
+      {
+        "id": "fit-anon-010",
+        "name": "FIT Anonym 010",
+        "personalnr": "FIT-ANON-010",
+        "funktionen": [
+          "100 SI"
+        ],
+        "elbaId": "ELBA-ANON-010",
+        "quelle": "fit-elba"
+      },
+      {
+        "id": "fit-anon-011",
+        "name": "FIT Anonym 011",
+        "personalnr": "FIT-ANON-011",
+        "funktionen": [
+          "100 SI"
+        ],
+        "elbaId": "ELBA-ANON-011",
+        "quelle": "fit-elba"
+      },
+      {
+        "id": "fit-anon-012",
+        "name": "FIT Anonym 012",
+        "personalnr": "FIT-ANON-012",
+        "funktionen": [
+          "100 SI"
+        ],
+        "elbaId": "ELBA-ANON-012",
+        "quelle": "fit-elba"
+      },
+      {
+        "id": "fit-anon-013",
+        "name": "FIT Anonym 013",
+        "personalnr": "FIT-ANON-013",
+        "funktionen": [
+          "100 SI"
+        ],
+        "elbaId": "ELBA-ANON-013",
+        "quelle": "fit-elba"
+      },
+      {
+        "id": "fit-anon-014",
+        "name": "FIT Anonym 014",
+        "personalnr": "FIT-ANON-014",
+        "funktionen": [
+          "100 SI"
+        ],
+        "elbaId": "ELBA-ANON-014",
+        "quelle": "fit-elba"
+      },
+      {
+        "id": "fit-anon-015",
+        "name": "FIT Anonym 015",
+        "personalnr": "FIT-ANON-015",
+        "funktionen": [
+          "100 SI"
+        ],
+        "elbaId": "ELBA-ANON-015",
+        "quelle": "fit-elba"
+      },
+      {
+        "id": "fit-anon-016",
+        "name": "FIT Anonym 016",
+        "personalnr": "FIT-ANON-016",
+        "funktionen": [
+          "100 SI"
+        ],
+        "elbaId": "ELBA-ANON-016",
+        "quelle": "fit-elba"
+      },
+      {
+        "id": "fit-anon-017",
+        "name": "FIT Anonym 017",
+        "personalnr": "FIT-ANON-017",
+        "funktionen": [
+          "100 SI"
+        ],
+        "elbaId": "ELBA-ANON-017",
+        "quelle": "fit-elba"
+      },
+      {
+        "id": "fit-anon-018",
+        "name": "FIT Anonym 018",
+        "personalnr": "FIT-ANON-018",
+        "funktionen": [
+          "100 SI"
+        ],
+        "elbaId": "ELBA-ANON-018",
+        "quelle": "fit-elba"
+      },
+      {
+        "id": "fit-anon-019",
+        "name": "FIT Anonym 019",
+        "personalnr": "FIT-ANON-019",
+        "funktionen": [
+          "100 SI"
+        ],
+        "elbaId": "ELBA-ANON-019",
+        "quelle": "fit-elba"
+      },
+      {
+        "id": "fit-anon-020",
+        "name": "FIT Anonym 020",
+        "personalnr": "FIT-ANON-020",
+        "funktionen": [
+          "100 SI"
+        ],
+        "elbaId": "ELBA-ANON-020",
+        "quelle": "fit-elba"
+      },
+      {
+        "id": "fit-anon-021",
+        "name": "FIT Anonym 021",
+        "personalnr": "FIT-ANON-021",
+        "funktionen": [
+          "100 SI"
+        ],
+        "elbaId": "ELBA-ANON-021",
+        "quelle": "fit-elba"
+      },
+      {
+        "id": "fit-anon-022",
+        "name": "FIT Anonym 022",
+        "personalnr": "FIT-ANON-022",
+        "funktionen": [
+          "100 SI"
+        ],
+        "elbaId": "ELBA-ANON-022",
+        "quelle": "fit-elba"
+      },
+      {
+        "id": "fit-anon-023",
+        "name": "FIT Anonym 023",
+        "personalnr": "FIT-ANON-023",
+        "funktionen": [
+          "100 SI"
+        ],
+        "elbaId": "ELBA-ANON-023",
+        "quelle": "fit-elba"
+      },
+      {
+        "id": "fit-anon-024",
+        "name": "FIT Anonym 024",
+        "personalnr": "FIT-ANON-024",
+        "funktionen": [
+          "100 SI"
+        ],
+        "elbaId": "ELBA-ANON-024",
+        "quelle": "fit-elba"
+      },
+      {
+        "id": "fit-anon-025",
+        "name": "FIT Anonym 025",
+        "personalnr": "FIT-ANON-025",
+        "funktionen": [
+          "100 SI"
+        ],
+        "elbaId": "ELBA-ANON-025",
+        "quelle": "fit-elba"
+      },
+      {
+        "id": "fit-anon-026",
+        "name": "FIT Anonym 026",
+        "personalnr": "FIT-ANON-026",
+        "funktionen": [
+          "100 SI"
+        ],
+        "elbaId": "ELBA-ANON-026",
+        "quelle": "fit-elba"
+      },
+      {
+        "id": "fit-anon-027",
+        "name": "FIT Anonym 027",
+        "personalnr": "FIT-ANON-027",
+        "funktionen": [
+          "100 SI"
+        ],
+        "elbaId": "ELBA-ANON-027",
+        "quelle": "fit-elba"
+      },
+      {
+        "id": "fit-anon-028",
+        "name": "FIT Anonym 028",
+        "personalnr": "FIT-ANON-028",
+        "funktionen": [
+          "100 SI"
+        ],
+        "elbaId": "ELBA-ANON-028",
+        "quelle": "fit-elba"
+      },
+      {
+        "id": "fit-anon-029",
+        "name": "FIT Anonym 029",
+        "personalnr": "FIT-ANON-029",
+        "funktionen": [
+          "100 SI"
+        ],
+        "elbaId": "ELBA-ANON-029",
+        "quelle": "fit-elba"
+      },
+      {
+        "id": "fit-anon-030",
+        "name": "FIT Anonym 030",
+        "personalnr": "FIT-ANON-030",
+        "funktionen": [
+          "100 SI"
+        ],
+        "elbaId": "ELBA-ANON-030",
+        "quelle": "fit-elba"
+      },
+      {
+        "id": "fit-anon-031",
+        "name": "FIT Anonym 031",
+        "personalnr": "FIT-ANON-031",
+        "funktionen": [
+          "100 SI"
+        ],
+        "elbaId": "ELBA-ANON-031",
+        "quelle": "fit-elba"
+      },
+      {
+        "id": "fit-anon-032",
+        "name": "FIT Anonym 032",
+        "personalnr": "FIT-ANON-032",
+        "funktionen": [
+          "100 SI"
+        ],
+        "elbaId": "ELBA-ANON-032",
+        "quelle": "fit-elba"
+      },
+      {
+        "id": "fit-anon-033",
+        "name": "FIT Anonym 033",
+        "personalnr": "FIT-ANON-033",
+        "funktionen": [
+          "100 SI"
+        ],
+        "elbaId": "ELBA-ANON-033",
+        "quelle": "fit-elba"
+      },
+      {
+        "id": "fit-anon-034",
+        "name": "FIT Anonym 034",
+        "personalnr": "FIT-ANON-034",
+        "funktionen": [
+          "100 SI"
+        ],
+        "elbaId": "ELBA-ANON-034",
+        "quelle": "fit-elba"
+      },
+      {
+        "id": "fit-anon-035",
+        "name": "FIT Anonym 035",
+        "personalnr": "FIT-ANON-035",
+        "funktionen": [
+          "100 SI"
+        ],
+        "elbaId": "ELBA-ANON-035",
+        "quelle": "fit-elba"
+      },
+      {
+        "id": "fit-anon-036",
+        "name": "FIT Anonym 036",
+        "personalnr": "FIT-ANON-036",
+        "funktionen": [
+          "100 SI"
+        ],
+        "elbaId": "ELBA-ANON-036",
+        "quelle": "fit-elba"
+      },
+      {
+        "id": "fit-anon-037",
+        "name": "FIT Anonym 037",
+        "personalnr": "FIT-ANON-037",
+        "funktionen": [
+          "100 SI"
+        ],
+        "elbaId": "ELBA-ANON-037",
+        "quelle": "fit-elba"
+      },
+      {
+        "id": "fit-anon-038",
+        "name": "FIT Anonym 038",
+        "personalnr": "FIT-ANON-038",
+        "funktionen": [
+          "100 SI"
+        ],
+        "elbaId": "ELBA-ANON-038",
+        "quelle": "fit-elba"
+      },
+      {
+        "id": "fit-anon-039",
+        "name": "FIT Anonym 039",
+        "personalnr": "FIT-ANON-039",
+        "funktionen": [
+          "100 SI"
+        ],
+        "elbaId": "ELBA-ANON-039",
+        "quelle": "fit-elba"
+      },
+      {
+        "id": "fit-anon-040",
+        "name": "FIT Anonym 040",
+        "personalnr": "FIT-ANON-040",
+        "funktionen": [
+          "100 SI"
+        ],
+        "elbaId": "ELBA-ANON-040",
+        "quelle": "fit-elba"
+      },
+      {
+        "id": "fit-anon-041",
+        "name": "FIT Anonym 041",
+        "personalnr": "FIT-ANON-041",
+        "funktionen": [
+          "100 SI"
+        ],
+        "elbaId": "ELBA-ANON-041",
+        "quelle": "fit-elba"
+      },
+      {
+        "id": "fit-anon-042",
+        "name": "FIT Anonym 042",
+        "personalnr": "FIT-ANON-042",
+        "funktionen": [
+          "100 SI"
+        ],
+        "elbaId": "ELBA-ANON-042",
+        "quelle": "fit-elba"
+      },
+      {
+        "id": "fit-anon-043",
+        "name": "FIT Anonym 043",
+        "personalnr": "FIT-ANON-043",
+        "funktionen": [
+          "100 SI"
+        ],
+        "elbaId": "ELBA-ANON-043",
+        "quelle": "fit-elba"
+      },
+      {
+        "id": "fit-anon-044",
+        "name": "FIT Anonym 044",
+        "personalnr": "FIT-ANON-044",
+        "funktionen": [
+          "100 SI"
+        ],
+        "elbaId": "ELBA-ANON-044",
+        "quelle": "fit-elba"
+      },
+      {
+        "id": "fit-anon-045",
+        "name": "FIT Anonym 045",
+        "personalnr": "FIT-ANON-045",
+        "funktionen": [
+          "100 SI"
+        ],
+        "elbaId": "ELBA-ANON-045",
+        "quelle": "fit-elba"
+      },
+      {
+        "id": "fit-anon-046",
+        "name": "FIT Anonym 046",
+        "personalnr": "FIT-ANON-046",
+        "funktionen": [
+          "100 SI"
+        ],
+        "elbaId": "ELBA-ANON-046",
+        "quelle": "fit-elba"
+      },
+      {
+        "id": "fit-anon-047",
+        "name": "FIT Anonym 047",
+        "personalnr": "FIT-ANON-047",
+        "funktionen": [
+          "100 SI"
+        ],
+        "elbaId": "ELBA-ANON-047",
+        "quelle": "fit-elba"
+      },
+      {
+        "id": "fit-anon-048",
+        "name": "FIT Anonym 048",
+        "personalnr": "FIT-ANON-048",
+        "funktionen": [
+          "100 SI"
+        ],
+        "elbaId": "ELBA-ANON-048",
+        "quelle": "fit-elba"
+      },
+      {
+        "id": "fit-anon-049",
+        "name": "FIT Anonym 049",
+        "personalnr": "FIT-ANON-049",
+        "funktionen": [
+          "100 SI"
+        ],
+        "elbaId": "ELBA-ANON-049",
+        "quelle": "fit-elba"
+      },
+      {
+        "id": "fit-anon-050",
+        "name": "FIT Anonym 050",
+        "personalnr": "FIT-ANON-050",
+        "funktionen": [
+          "100 SI"
+        ],
+        "elbaId": "ELBA-ANON-050",
+        "quelle": "fit-elba"
+      },
+      {
+        "id": "fit-anon-051",
+        "name": "FIT Anonym 051",
+        "personalnr": "FIT-ANON-051",
+        "funktionen": [
+          "100 SI"
+        ],
+        "elbaId": "ELBA-ANON-051",
+        "quelle": "fit-elba"
+      },
+      {
+        "id": "fit-anon-052",
+        "name": "FIT Anonym 052",
+        "personalnr": "FIT-ANON-052",
+        "funktionen": [
+          "100 SI"
+        ],
+        "elbaId": "ELBA-ANON-052",
+        "quelle": "fit-elba"
+      },
+      {
+        "id": "fit-anon-053",
+        "name": "FIT Anonym 053",
+        "personalnr": "FIT-ANON-053",
+        "funktionen": [
+          "100 SI"
+        ],
+        "elbaId": "ELBA-ANON-053",
+        "quelle": "fit-elba"
+      },
+      {
+        "id": "fit-anon-054",
+        "name": "FIT Anonym 054",
+        "personalnr": "FIT-ANON-054",
+        "funktionen": [
+          "100 SI"
+        ],
+        "elbaId": "ELBA-ANON-054",
+        "quelle": "fit-elba"
+      },
+      {
+        "id": "fit-anon-055",
+        "name": "FIT Anonym 055",
+        "personalnr": "FIT-ANON-055",
+        "funktionen": [
+          "100 SI"
+        ],
+        "elbaId": "ELBA-ANON-055",
+        "quelle": "fit-elba"
+      },
+      {
+        "id": "fit-anon-056",
+        "name": "FIT Anonym 056",
+        "personalnr": "FIT-ANON-056",
+        "funktionen": [
+          "100 SI"
+        ],
+        "elbaId": "ELBA-ANON-056",
+        "quelle": "fit-elba"
+      },
+      {
+        "id": "fit-anon-057",
+        "name": "FIT Anonym 057",
+        "personalnr": "FIT-ANON-057",
+        "funktionen": [
+          "100 SI"
+        ],
+        "elbaId": "ELBA-ANON-057",
+        "quelle": "fit-elba"
+      },
+      {
+        "id": "fit-anon-058",
+        "name": "FIT Anonym 058",
+        "personalnr": "FIT-ANON-058",
+        "funktionen": [
+          "100 SI"
+        ],
+        "elbaId": "ELBA-ANON-058",
+        "quelle": "fit-elba"
+      },
+      {
+        "id": "fit-anon-059",
+        "name": "FIT Anonym 059",
+        "personalnr": "FIT-ANON-059",
+        "funktionen": [
+          "100 SI"
+        ],
+        "elbaId": "ELBA-ANON-059",
+        "quelle": "fit-elba"
+      },
+      {
+        "id": "fit-anon-060",
+        "name": "FIT Anonym 060",
+        "personalnr": "FIT-ANON-060",
+        "funktionen": [
+          "100 SI"
+        ],
+        "elbaId": "ELBA-ANON-060",
+        "quelle": "fit-elba"
+      },
+      {
+        "id": "fit-anon-061",
+        "name": "FIT Anonym 061",
+        "personalnr": "FIT-ANON-061",
+        "funktionen": [
+          "100 SI"
+        ],
+        "elbaId": "ELBA-ANON-061",
+        "quelle": "fit-elba"
+      },
+      {
+        "id": "fit-anon-062",
+        "name": "FIT Anonym 062",
+        "personalnr": "FIT-ANON-062",
+        "funktionen": [
+          "100 SI"
+        ],
+        "elbaId": "ELBA-ANON-062",
+        "quelle": "fit-elba"
+      },
+      {
+        "id": "fit-anon-063",
+        "name": "FIT Anonym 063",
+        "personalnr": "FIT-ANON-063",
+        "funktionen": [
+          "100 SI"
+        ],
+        "elbaId": "ELBA-ANON-063",
+        "quelle": "fit-elba"
+      },
+      {
+        "id": "fit-anon-064",
+        "name": "FIT Anonym 064",
+        "personalnr": "FIT-ANON-064",
+        "funktionen": [
+          "100 SI"
+        ],
+        "elbaId": "ELBA-ANON-064",
+        "quelle": "fit-elba"
+      },
+      {
+        "id": "fit-anon-065",
+        "name": "FIT Anonym 065",
+        "personalnr": "FIT-ANON-065",
+        "funktionen": [
+          "100 SI"
+        ],
+        "elbaId": "ELBA-ANON-065",
+        "quelle": "fit-elba"
+      },
+      {
+        "id": "fit-anon-066",
+        "name": "FIT Anonym 066",
+        "personalnr": "FIT-ANON-066",
+        "funktionen": [
+          "100 SI"
+        ],
+        "elbaId": "ELBA-ANON-066",
+        "quelle": "fit-elba"
+      },
+      {
+        "id": "fit-anon-067",
+        "name": "FIT Anonym 067",
+        "personalnr": "FIT-ANON-067",
+        "funktionen": [
+          "100 SI"
+        ],
+        "elbaId": "ELBA-ANON-067",
+        "quelle": "fit-elba"
+      },
+      {
+        "id": "fit-anon-068",
+        "name": "FIT Anonym 068",
+        "personalnr": "FIT-ANON-068",
+        "funktionen": [
+          "100 SI"
+        ],
+        "elbaId": "ELBA-ANON-068",
+        "quelle": "fit-elba"
+      },
+      {
+        "id": "fit-anon-069",
+        "name": "FIT Anonym 069",
+        "personalnr": "FIT-ANON-069",
+        "funktionen": [
+          "100 SI"
+        ],
+        "elbaId": "ELBA-ANON-069",
+        "quelle": "fit-elba"
+      },
+      {
+        "id": "fit-anon-070",
+        "name": "FIT Anonym 070",
+        "personalnr": "FIT-ANON-070",
+        "funktionen": [
+          "100 SI"
+        ],
+        "elbaId": "ELBA-ANON-070",
+        "quelle": "fit-elba"
+      },
+      {
+        "id": "fit-anon-071",
+        "name": "FIT Anonym 071",
+        "personalnr": "FIT-ANON-071",
+        "funktionen": [
+          "100 SI"
+        ],
+        "elbaId": "ELBA-ANON-071",
+        "quelle": "fit-elba"
+      },
+      {
+        "id": "fit-anon-072",
+        "name": "FIT Anonym 072",
+        "personalnr": "FIT-ANON-072",
+        "funktionen": [
+          "100 SI"
+        ],
+        "elbaId": "ELBA-ANON-072",
+        "quelle": "fit-elba"
+      },
+      {
+        "id": "fit-anon-073",
+        "name": "FIT Anonym 073",
+        "personalnr": "FIT-ANON-073",
+        "funktionen": [
+          "100 SI"
+        ],
+        "elbaId": "ELBA-ANON-073",
+        "quelle": "fit-elba"
+      },
+      {
+        "id": "fit-anon-074",
+        "name": "FIT Anonym 074",
+        "personalnr": "FIT-ANON-074",
+        "funktionen": [
+          "100 SI"
+        ],
+        "elbaId": "ELBA-ANON-074",
+        "quelle": "fit-elba"
+      },
+      {
+        "id": "fit-anon-075",
+        "name": "FIT Anonym 075",
+        "personalnr": "FIT-ANON-075",
+        "funktionen": [
+          "100 SI"
+        ],
+        "elbaId": "ELBA-ANON-075",
+        "quelle": "fit-elba"
+      },
+      {
+        "id": "fit-anon-076",
+        "name": "FIT Anonym 076",
+        "personalnr": "FIT-ANON-076",
+        "funktionen": [
+          "100 SI"
+        ],
+        "elbaId": "ELBA-ANON-076",
+        "quelle": "fit-elba"
+      },
+      {
+        "id": "fit-anon-077",
+        "name": "FIT Anonym 077",
+        "personalnr": "FIT-ANON-077",
+        "funktionen": [
+          "100 SI"
+        ],
+        "elbaId": "ELBA-ANON-077",
+        "quelle": "fit-elba"
+      },
+      {
+        "id": "fit-anon-078",
+        "name": "FIT Anonym 078",
+        "personalnr": "FIT-ANON-078",
+        "funktionen": [
+          "100 SI"
+        ],
+        "elbaId": "ELBA-ANON-078",
+        "quelle": "fit-elba"
+      },
+      {
+        "id": "fit-anon-079",
+        "name": "FIT Anonym 079",
+        "personalnr": "FIT-ANON-079",
+        "funktionen": [
+          "100 SI"
+        ],
+        "elbaId": "ELBA-ANON-079",
+        "quelle": "fit-elba"
+      },
+      {
+        "id": "fit-anon-080",
+        "name": "FIT Anonym 080",
+        "personalnr": "FIT-ANON-080",
+        "funktionen": [
+          "100 SI"
+        ],
+        "elbaId": "ELBA-ANON-080",
+        "quelle": "fit-elba"
+      },
+      {
+        "id": "fit-anon-081",
+        "name": "FIT Anonym 081",
+        "personalnr": "FIT-ANON-081",
+        "funktionen": [
+          "100 SI"
+        ],
+        "elbaId": "ELBA-ANON-081",
+        "quelle": "fit-elba"
+      },
+      {
+        "id": "fit-anon-082",
+        "name": "FIT Anonym 082",
+        "personalnr": "FIT-ANON-082",
+        "funktionen": [
+          "100 SI"
+        ],
+        "elbaId": "ELBA-ANON-082",
+        "quelle": "fit-elba"
+      },
+      {
+        "id": "fit-anon-083",
+        "name": "FIT Anonym 083",
+        "personalnr": "FIT-ANON-083",
+        "funktionen": [
+          "100 SI"
+        ],
+        "elbaId": "ELBA-ANON-083",
+        "quelle": "fit-elba"
+      },
+      {
+        "id": "fit-anon-084",
+        "name": "FIT Anonym 084",
+        "personalnr": "FIT-ANON-084",
+        "funktionen": [
+          "100 SI"
+        ],
+        "elbaId": "ELBA-ANON-084",
+        "quelle": "fit-elba"
+      },
+      {
+        "id": "fit-anon-085",
+        "name": "FIT Anonym 085",
+        "personalnr": "FIT-ANON-085",
+        "funktionen": [
+          "100 SI"
+        ],
+        "quelle": "fit-elba"
+      },
+      {
+        "id": "fit-anon-086",
+        "name": "FIT Anonym 086",
+        "personalnr": "FIT-ANON-086",
+        "funktionen": [
+          "100 SI"
+        ],
+        "quelle": "fit-elba"
+      },
+      {
+        "id": "fit-anon-087",
+        "name": "FIT Anonym 087",
+        "personalnr": "FIT-ANON-087",
+        "funktionen": [
+          "100 SI"
+        ],
+        "quelle": "fit-elba"
+      },
+      {
+        "id": "fit-anon-088",
+        "name": "FIT Anonym 088",
+        "personalnr": "FIT-ANON-088",
+        "funktionen": [
+          "100 SI"
+        ],
+        "quelle": "fit-elba"
+      },
+      {
+        "id": "fit-anon-089",
+        "name": "FIT Anonym 089",
+        "personalnr": "FIT-ANON-089",
+        "funktionen": [
+          "100 SI"
+        ],
+        "quelle": "fit-elba"
+      },
+      {
+        "id": "fit-anon-090",
+        "name": "FIT Anonym 090",
+        "personalnr": "FIT-ANON-090",
+        "funktionen": [
+          "100 SI"
+        ],
+        "quelle": "fit-elba"
+      },
+      {
+        "id": "fit-anon-091",
+        "name": "FIT Anonym 091",
+        "personalnr": "FIT-ANON-091",
+        "funktionen": [
+          "100 SI"
+        ],
+        "quelle": "fit-elba"
+      },
+      {
+        "id": "fit-anon-092",
+        "name": "FIT Anonym 092",
+        "personalnr": "FIT-ANON-092",
+        "funktionen": [
+          "100 SI"
+        ],
+        "quelle": "fit-elba"
+      },
+      {
+        "id": "fit-anon-093",
+        "name": "FIT Anonym 093",
+        "personalnr": "FIT-ANON-093",
+        "funktionen": [
+          "100 SI"
+        ],
+        "quelle": "fit-elba"
+      },
+      {
+        "id": "fit-anon-094",
+        "name": "FIT Anonym 094",
+        "personalnr": "FIT-ANON-094",
+        "funktionen": [
+          "100 SI"
+        ],
+        "quelle": "fit-elba"
+      },
+      {
+        "id": "fit-anon-095",
+        "name": "FIT Anonym 095",
+        "personalnr": "FIT-ANON-095",
+        "funktionen": [
+          "100 SI"
+        ],
+        "quelle": "fit-elba"
+      },
+      {
+        "id": "fit-anon-096",
+        "name": "FIT Anonym 096",
+        "personalnr": "FIT-ANON-096",
+        "funktionen": [
+          "100 SI"
+        ],
+        "quelle": "fit-elba"
+      },
+      {
+        "id": "fit-anon-097",
+        "name": "FIT Anonym 097",
+        "personalnr": "FIT-ANON-097",
+        "funktionen": [
+          "100 SI"
+        ],
+        "quelle": "fit-elba"
+      },
+      {
+        "id": "fit-anon-098",
+        "name": "FIT Anonym 098",
+        "personalnr": "FIT-ANON-098",
+        "funktionen": [
+          "100 SI"
+        ],
+        "quelle": "fit-elba"
+      },
+      {
+        "id": "fit-anon-099",
+        "name": "FIT Anonym 099",
+        "personalnr": "FIT-ANON-099",
+        "funktionen": [
+          "100 SI"
+        ],
+        "quelle": "fit-elba"
+      },
+      {
+        "id": "fit-anon-100",
+        "name": "FIT Anonym 100",
+        "personalnr": "FIT-ANON-100",
+        "funktionen": [
+          "100 SI"
+        ],
+        "quelle": "fit-elba"
+      },
+      {
+        "id": "fit-anon-101",
+        "name": "FIT Anonym 101",
+        "personalnr": "FIT-ANON-101",
+        "funktionen": [
+          "100 SI"
+        ],
+        "quelle": "fit-elba"
+      },
+      {
+        "id": "fit-anon-102",
+        "name": "FIT Anonym 102",
+        "personalnr": "FIT-ANON-102",
+        "funktionen": [
+          "100 SI"
+        ],
+        "quelle": "fit-elba"
+      }
+    ]
+  },
+  "woche3": {
+    "_": "La troisième semaine (acte A4, du 10.12 au 16.12.2026) : chaque objet une fois, avec sa date. `spielt: true` = joué par kalender.js, donc dans l'oracle ; `spielt: false` = décrit pour le Drehbuch, l'oracle dit son effet attendu.",
+    "unterweisung": "Baustelleneinweisung VT2609-B08 Ludwigshafen (UP)",
+    "abnahmen": {
+      "spielt": false,
+      "porte": "koordinationRepository.todoSpeichern puis todoStatus « geprueft » (l'Endabnahme d'une Aufgabe : l'app n'a pas d'Abnahme de chantier)",
+      "effet": "aucun euro",
+      "liste": [
+        {
+          "baustelle": "B01",
+          "datum": "2026-12-10"
+        },
+        {
+          "baustelle": "B02",
+          "datum": "2026-12-10"
+        },
+        {
+          "baustelle": "B03",
+          "datum": "2026-12-11"
+        },
+        {
+          "baustelle": "B04",
+          "datum": "2026-12-10"
+        },
+        {
+          "baustelle": "B05",
+          "datum": "2026-12-11"
+        },
+        {
+          "baustelle": "B06",
+          "datum": "2026-12-10"
+        },
+        {
+          "baustelle": "B07",
+          "datum": "2026-12-11"
+        }
+      ]
+    },
+    "schlussrechnung": {
+      "spielt": false,
+      "effet": "aucun euro : chacun des sept chantiers est facturé pour tout son Leistungszeitraum (26.11 au 09.12) par les huit Rechnungen du sol, la dernière le 08.12. Une Rechnung de plus sur B01 à B07 compterait le même euro deux fois.",
+      "porte": "statistikRepository.rechnungZeitraumSetzen (le Leistungszeitraum relu et accepté) ; l'app ne connaît ni Schluss- ni Abschlagsrechnung (grep : 0)"
+    },
+    "auszug": {
+      "spielt": true,
+      "datum": "2026-12-10",
+      "porte": "unterkunftRepository.freigeben",
+      "bis": "2026-12-09",
+      "effet": "aucun euro (les loyers se répartissent par les Zuordnungen, jamais par les Belegungen) ; aucune Belegung ouverte au-delà du 09.12"
+    },
+    "fahrzeugeFrei": {
+      "spielt": true,
+      "datum": "2026-12-11",
+      "porte": "fuhrparkRepository.zuordnen (mitarbeiterId null)",
+      "ausser": [
+        "vt2609-fz-02"
+      ],
+      "warum": "le Kombi Mannheim reste à M09, qui conduit l'équipe du nouvel Auftrag",
+      "effet": "aucun euro"
+    },
+    "monatsabschluss": {
+      "spielt": true,
+      "monat": "2026-11",
+      "datum": "2026-12-03",
+      "rolle": "lohn",
+      "porte": "abschlussRepository.schliessen et bueroRepository.monatSchliessen",
+      "effet": "aucun euro : le Lohn-Monat se recalcule, la clôture verrouille les écritures datées de novembre"
+    },
+    "auftrag": {
+      "spielt": true,
+      "key": "B08",
+      "name": "VT2609-B08 Ludwigshafen",
+      "kunde": "DB InfraGO · RB Südwest",
+      "anr": "A9001008",
+      "adresse": "Berliner Platz 1, 67059 Ludwigshafen am Rhein",
+      "warumKunde": "un des sept Kunden semés, et le seul qui porte déjà deux chantiers (B02, B07) : sa fiche dit « ein Kunde, zwei Baustellen »",
+      "machbarkeit": {
+        "spielt": false,
+        "datum": "2026-12-10",
+        "porte": "machbarkeit() (calcul pur) puis projekteRepository.varianteSpeichern sous le Projektmanager, varianteAnnehmen sous la GF"
+      },
+      "projekt": {
+        "datum": "2026-12-11",
+        "porte": "projekteRepository.anlegen",
+        "akteur": "projektmanager",
+        "budget": 14500
+      },
+      "planung": {
+        "datum": "2026-12-14",
+        "porte": "planungRepository.writeWeek",
+        "akteur": "einsatzleiter"
+      },
+      "leistungszeitraum": {
+        "von": "2027-01-04",
+        "bis": "2027-01-08"
+      },
+      "warumJanuar": "la semaine suivante de l'entreprise après la fin du test et la pause des fêtes (concept §12 décision 1 : elle s'arrête avant les fêtes, qui fausseraient le plan) ; et une Schicht planifiée en 2026 ouvrirait une ligne de chantier de 2026",
+      "team": [
+        "m04",
+        "m06",
+        "m09",
+        "m10"
+      ],
+      "fahrzeug": "vt2609-fz-02",
+      "unterkunft": {
+        "unterkunftId": "vt2609-uk-01",
+        "von": "2027-01-04",
+        "bis": "2027-01-08",
+        "geplant": 4,
+        "datum": "2026-12-14",
+        "porte": "unterkunftZuordnungRepository.anlegen"
+      },
+      "material": {
+        "spielt": false,
+        "regel": "réservé dans les lignes « mat » du Kasten (lib/woche.js:233), jamais par bewegungBuchen avec geplantFuer, qui coûte le jour même"
+      },
+      "schichten": [
+        {
+          "datum": "2027-01-04",
+          "maId": "m04",
+          "funktion": "250 BAE",
+          "von": "06:00",
+          "bis": "18:00"
+        },
+        {
+          "datum": "2027-01-04",
+          "maId": "m06",
+          "funktion": "250 BAE",
+          "von": "06:00",
+          "bis": "18:00"
+        },
+        {
+          "datum": "2027-01-04",
+          "maId": "m09",
+          "funktion": "250 BAE",
+          "von": "06:00",
+          "bis": "18:00"
+        },
+        {
+          "datum": "2027-01-04",
+          "maId": "m10",
+          "funktion": "200 ARB",
+          "von": "06:00",
+          "bis": "18:00"
+        },
+        {
+          "datum": "2027-01-05",
+          "maId": "m04",
+          "funktion": "250 BAE",
+          "von": "06:00",
+          "bis": "18:00"
+        },
+        {
+          "datum": "2027-01-05",
+          "maId": "m06",
+          "funktion": "250 BAE",
+          "von": "06:00",
+          "bis": "18:00"
+        },
+        {
+          "datum": "2027-01-05",
+          "maId": "m09",
+          "funktion": "250 BAE",
+          "von": "06:00",
+          "bis": "18:00"
+        },
+        {
+          "datum": "2027-01-05",
+          "maId": "m10",
+          "funktion": "200 ARB",
+          "von": "06:00",
+          "bis": "18:00"
+        },
+        {
+          "datum": "2027-01-06",
+          "maId": "m04",
+          "funktion": "250 BAE",
+          "von": "06:00",
+          "bis": "18:00"
+        },
+        {
+          "datum": "2027-01-06",
+          "maId": "m06",
+          "funktion": "250 BAE",
+          "von": "06:00",
+          "bis": "18:00"
+        },
+        {
+          "datum": "2027-01-06",
+          "maId": "m09",
+          "funktion": "250 BAE",
+          "von": "06:00",
+          "bis": "18:00"
+        },
+        {
+          "datum": "2027-01-06",
+          "maId": "m10",
+          "funktion": "200 ARB",
+          "von": "06:00",
+          "bis": "18:00"
+        },
+        {
+          "datum": "2027-01-07",
+          "maId": "m04",
+          "funktion": "250 BAE",
+          "von": "06:00",
+          "bis": "18:00"
+        },
+        {
+          "datum": "2027-01-07",
+          "maId": "m06",
+          "funktion": "250 BAE",
+          "von": "06:00",
+          "bis": "18:00"
+        },
+        {
+          "datum": "2027-01-07",
+          "maId": "m09",
+          "funktion": "250 BAE",
+          "von": "06:00",
+          "bis": "18:00"
+        },
+        {
+          "datum": "2027-01-07",
+          "maId": "m10",
+          "funktion": "200 ARB",
+          "von": "06:00",
+          "bis": "18:00"
+        },
+        {
+          "datum": "2027-01-08",
+          "maId": "m04",
+          "funktion": "250 BAE",
+          "von": "06:00",
+          "bis": "18:00"
+        },
+        {
+          "datum": "2027-01-08",
+          "maId": "m06",
+          "funktion": "250 BAE",
+          "von": "06:00",
+          "bis": "18:00"
+        },
+        {
+          "datum": "2027-01-08",
+          "maId": "m09",
+          "funktion": "250 BAE",
+          "von": "06:00",
+          "bis": "18:00"
+        },
+        {
+          "datum": "2027-01-08",
+          "maId": "m10",
+          "funktion": "200 ARB",
+          "von": "06:00",
+          "bis": "18:00"
+        }
+      ]
+    },
+    "einstellung": {
+      "spielt": false,
+      "datum": "2026-12-10",
+      "porte": "le geste « + Mitarbeiter » de l'écran (legacy/App.jsx:18051) ; aucune porte de repository",
+      "regel": "aucun euro en 2026 : sa première Schicht est sur B08 en 2027 ; son Unterweisung est une lecture (module Unterweisungen), jamais une Schulung payée en décembre, qui ajouterait un seizième homme payé au Lohnbuch de décembre"
+    },
+    "austritt": {
+      "spielt": false,
+      "person": "u310-b",
+      "name": "U310 Person B",
+      "personalnr": "P-U310-B",
+      "datum": "2026-12-15",
+      "grund": "Austritt",
+      "porte": "verwaltungRepository.mitarbeiterEntfernt (la cascade) et lib/stammdaten.js mitarbeiterEntfernen (le registre des sorties)",
+      "regel": "hors du monde de l'oracle (concept §12 décision 4) : M15 reste entier, aucun des quinze n'est touché"
+    },
+    "satzDatiert": {
+      "spielt": false,
+      "quelle": "docs/AUTOPILOT/VT2609/WELT-LAUF3-ERGAENZUNG.json, state:lohnkonditionen",
+      "regel": "variante dérivée par l'oracle (orakel.json#varianteSatzDatiert), sur les taux REBASÉS (`konditionen`) : même hausse (M03 +2,40 €) et même baisse (M08 −1,20 €) au 01.12 que le complément, à partir du Grundlohn du sol. Elle vaut dès que le staging porte ces taux, au J0 ou par un geste du Lohn en décembre (porte : lohnRepository.konditionenSetzen ; refusée pour un gueltigAb dans novembre clos)",
+      "konditionenErgaenzung": [
+        {
+          "mitarbeiterId": "m03",
+          "art": "grundlohn",
+          "schluessel": "",
+          "wert": 45.6,
+          "gueltigAb": "2026-11-26"
+        },
+        {
+          "mitarbeiterId": "m03",
+          "art": "grundlohn",
+          "schluessel": "",
+          "wert": 48,
+          "gueltigAb": "2026-12-01"
+        },
+        {
+          "mitarbeiterId": "m08",
+          "art": "grundlohn",
+          "schluessel": "",
+          "wert": 45.6,
+          "gueltigAb": "2026-11-26"
+        },
+        {
+          "mitarbeiterId": "m08",
+          "art": "grundlohn",
+          "schluessel": "",
+          "wert": 44.4,
+          "gueltigAb": "2026-12-01"
+        }
+      ],
+      "konditionen": [
+        {
+          "mitarbeiterId": "m03",
+          "art": "grundlohn",
+          "schluessel": "",
+          "wert": 51.6,
+          "gueltigAb": "2026-11-26"
+        },
+        {
+          "mitarbeiterId": "m03",
+          "art": "grundlohn",
+          "schluessel": "",
+          "wert": 54,
+          "gueltigAb": "2026-12-01"
+        },
+        {
+          "mitarbeiterId": "m08",
+          "art": "grundlohn",
+          "schluessel": "",
+          "wert": 51.6,
+          "gueltigAb": "2026-11-26"
+        },
+        {
+          "mitarbeiterId": "m08",
+          "art": "grundlohn",
+          "schluessel": "",
+          "wert": 50.4,
+          "gueltigAb": "2026-12-01"
+        }
+      ]
+    }
+  },
+  "stagingGrundloehne": {
+    "quelle": "docs/AUTOPILOT/VT2609/WELT-D0-DUMP.json (semis de septembre, stand « J0 · 2026-09-23 ») ; M03 et M08 confirmés au staging le 08.10 par WELT-LAUF3-ERGAENZUNG.json",
+    "je": {
+      "m01": {
+        "staging": 49.2,
+        "sol": 58.8
+      },
+      "m02": {
+        "staging": 46.8,
+        "sol": 52.8
+      },
+      "m03": {
+        "staging": 45.6,
+        "sol": 51.6
+      },
+      "m04": {
+        "staging": 51.6,
+        "sol": 60
+      },
+      "m05": {
+        "staging": 46.8,
+        "sol": 50.4
+      },
+      "m06": {
+        "staging": 44.4,
+        "sol": 49.2
+      },
+      "m07": {
+        "staging": 51.6,
+        "sol": 61.2
+      },
+      "m08": {
+        "staging": 45.6,
+        "sol": 51.6
+      },
+      "m09": {
+        "staging": 44.4,
+        "sol": 51.6
+      },
+      "m10": {
+        "staging": 50.4,
+        "sol": 60
+      },
+      "m11": {
+        "staging": 52.8,
+        "sol": 57.6
+      },
+      "m12": {
+        "staging": 43.2,
+        "sol": 49.2
+      },
+      "m13": {
+        "staging": 40.8,
+        "sol": 46.8
+      },
+      "m14": {
+        "staging": 60,
+        "sol": 68.4
+      },
+      "m15": {
+        "staging": 43.2,
+        "sol": 50.4
+      }
+    }
   },
   "phasen": [
     {
@@ -38,6 +1536,12 @@
       "name": "EXPLIQUER ET CLÔTURER",
       "von": "2026-12-06",
       "bis": "2026-12-09"
+    },
+    {
+      "id": "A4",
+      "name": "FINIR ET RECOMMENCER",
+      "von": "2026-12-10",
+      "bis": "2026-12-16"
     }
   ],
   "abschnitte": [
@@ -2786,7 +4290,7 @@
   "kalender": {
     "_": "Le jour par jour du cahier (BB bis), déplié par le générateur : pas de série, chaque Schicht est nommée. `justierbar` + `delta` et `ausgleich[].minuten` sont les deux inconnues par cellule que la dérivation résout.",
     "von": "2026-11-26",
-    "bis": "2026-12-09",
+    "bis": "2026-12-16",
     "mitarbeiter": {
       "m01": {
         "serie": null,
@@ -2882,6 +4386,12 @@
             "typ": "urlaub",
             "von": "2026-12-07",
             "bis": "2026-12-07",
+            "grund": "Urlaubsantrag"
+          },
+          {
+            "typ": "urlaub",
+            "von": "2026-12-14",
+            "bis": "2026-12-16",
             "grund": "Urlaubsantrag"
           }
         ],
@@ -3017,6 +4527,12 @@
             "von": "2026-12-07",
             "bis": "2026-12-07",
             "grund": "Urlaubsantrag"
+          },
+          {
+            "typ": "krank",
+            "von": "2026-12-14",
+            "bis": "2026-12-15",
+            "grund": "Krankmeldung mit AU"
           }
         ],
         "buero": [
@@ -3144,6 +4660,12 @@
             "von": "2026-12-08",
             "bis": "2026-12-08",
             "grund": "Urlaubsantrag"
+          },
+          {
+            "typ": "urlaub",
+            "von": "2026-12-14",
+            "bis": "2026-12-16",
+            "grund": "Urlaubsantrag"
           }
         ],
         "buero": [
@@ -3154,6 +4676,11 @@
           },
           {
             "datum": "2026-12-07",
+            "von": "08:00",
+            "bis": "12:00"
+          },
+          {
+            "datum": "2026-12-11",
             "von": "08:00",
             "bis": "12:00"
           }
@@ -3272,6 +4799,12 @@
             "von": "2026-12-08",
             "bis": "2026-12-08",
             "grund": "Urlaubsantrag"
+          },
+          {
+            "typ": "up",
+            "von": "2026-12-15",
+            "bis": "2026-12-15",
+            "grund": "Baustelleneinweisung VT2609-B08 Ludwigshafen (UP)"
           }
         ],
         "buero": [
@@ -3399,6 +4932,12 @@
             "typ": "urlaub",
             "von": "2026-12-08",
             "bis": "2026-12-08",
+            "grund": "Urlaubsantrag"
+          },
+          {
+            "typ": "urlaub",
+            "von": "2026-12-14",
+            "bis": "2026-12-16",
             "grund": "Urlaubsantrag"
           }
         ],
@@ -3533,6 +5072,12 @@
             "von": "2026-12-07",
             "bis": "2026-12-07",
             "grund": "Urlaubsantrag"
+          },
+          {
+            "typ": "up",
+            "von": "2026-12-15",
+            "bis": "2026-12-15",
+            "grund": "Baustelleneinweisung VT2609-B08 Ludwigshafen (UP)"
           }
         ],
         "buero": [
@@ -3652,6 +5197,12 @@
             "typ": "urlaub",
             "von": "2026-12-07",
             "bis": "2026-12-07",
+            "grund": "Urlaubsantrag"
+          },
+          {
+            "typ": "urlaub",
+            "von": "2026-12-14",
+            "bis": "2026-12-16",
             "grund": "Urlaubsantrag"
           }
         ],
@@ -3787,6 +5338,12 @@
             "von": "2026-12-07",
             "bis": "2026-12-07",
             "grund": "Urlaubsantrag"
+          },
+          {
+            "typ": "urlaub",
+            "von": "2026-12-14",
+            "bis": "2026-12-16",
+            "grund": "Urlaubsantrag"
           }
         ],
         "buero": [
@@ -3909,6 +5466,12 @@
             "von": "2026-12-07",
             "bis": "2026-12-07",
             "grund": "Urlaubsantrag"
+          },
+          {
+            "typ": "up",
+            "von": "2026-12-15",
+            "bis": "2026-12-15",
+            "grund": "Baustelleneinweisung VT2609-B08 Ludwigshafen (UP)"
           }
         ],
         "buero": [
@@ -3919,6 +5482,11 @@
           },
           {
             "datum": "2026-12-04",
+            "von": "08:00",
+            "bis": "12:00"
+          },
+          {
+            "datum": "2026-12-14",
             "von": "08:00",
             "bis": "12:00"
           }
@@ -4038,6 +5606,12 @@
             "von": "2026-12-07",
             "bis": "2026-12-07",
             "grund": "Urlaubsantrag"
+          },
+          {
+            "typ": "up",
+            "von": "2026-12-15",
+            "bis": "2026-12-15",
+            "grund": "Baustelleneinweisung VT2609-B08 Ludwigshafen (UP)"
           }
         ],
         "buero": [
@@ -4178,6 +5752,11 @@
             "datum": "2026-12-03",
             "von": "08:00",
             "bis": "12:00"
+          },
+          {
+            "datum": "2026-12-11",
+            "von": "08:00",
+            "bis": "12:00"
           }
         ],
         "ausgleich": [
@@ -4299,6 +5878,12 @@
             "von": "2026-12-07",
             "bis": "2026-12-07",
             "grund": "Urlaubsantrag"
+          },
+          {
+            "typ": "krank",
+            "von": "2026-12-14",
+            "bis": "2026-12-14",
+            "grund": "Krankmeldung mit AU"
           }
         ],
         "buero": [
@@ -4423,6 +6008,12 @@
             "typ": "urlaub",
             "von": "2026-12-07",
             "bis": "2026-12-07",
+            "grund": "Urlaubsantrag"
+          },
+          {
+            "typ": "urlaub",
+            "von": "2026-12-14",
+            "bis": "2026-12-16",
             "grund": "Urlaubsantrag"
           }
         ],
@@ -4555,6 +6146,11 @@
           },
           {
             "datum": "2026-12-08",
+            "von": "08:00",
+            "bis": "12:00"
+          },
+          {
+            "datum": "2026-12-10",
             "von": "08:00",
             "bis": "12:00"
           }

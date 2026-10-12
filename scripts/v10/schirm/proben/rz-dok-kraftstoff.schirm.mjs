@@ -52,6 +52,33 @@ import {
   KAMPAGNE_TAGE, KAMPAGNE_JAHR, dateinameFuer, enthaelt, ohneAnfuehrung, warten,
 } from "./_rz-dok-gemeinsam.mjs";
 
+// ============================================================
+//  AUDIT DU 08.10.2026 (lot 1) · L'ORACLE SUIT LE TANKBUCH.
+//
+//  08.10.2026, tranché par la fenêtre du lauf : Wortlaut 200/201 et décision
+//  ⑦ du 12.09 font foi. Les attentes ci-dessus (11.09) lisaient le collecteur
+//  d'avant le Buch : sept sections « Kraftstoff-Anfragen … Rückzahlungen »,
+//  la Kennzahl « Davon aus dem Archiv » et le KPI « Vorgänge im Verlauf ».
+//  Depuis le 12.09 le Kraftstoff a un Buch (repository.js BUECHER.kraftstoff,
+//  buecher/kraftstoff.js#tankbuch). Ce qui est lu chez le producteur :
+//   · les objets de la chronique : un par Mitarbeiter, puis « Nach Fahrzeug »
+//     et « Nach Baustelle » (l.165-166, nés dès qu'il y a un Vorgang), puis
+//     sur fait seulement « Direkte Tankbelege (ohne Anfrage) » et
+//     « Papierkorb der Tankbelege » ;
+//   · les Kennzahlen sont celles du métier (l.184 : Vorgänge, Beantragt, …) :
+//     AUCUN KPI de journal dans la pièce, ni « Vorgänge im Verlauf », ni
+//     « Davon aus dem Archiv » (rz-dok-luecke et rz-dok-senden-drei exigent la
+//     même absence) ;
+//   · l'archive se dit par une PHRASE de l'annexe, case Vorgangsprotokoll
+//     cochée (buch.js l.217) : « N der Vorgänge stammen aus dem
+//     Verlaufs-Archiv », sous la même condition que la pastille de l'écran
+//     (`ausArchiv > 0 && mitVerlauf`, DokumentationBereich.jsx l.352).
+//  L'invariant mesuré reste le même : l'écran et la pièce disent la même
+//  chose de l'archive, et le même nombre.
+// ============================================================
+const BUCH_ABSCHNITTE = ["Nach Fahrzeug", "Nach Baustelle"];
+const ARCHIV_SATZ = /(\d+)\s+der\s+Vorgänge\s+stammen\s+aus\s+dem\s+Verlaufs-\s*Archiv/i;
+
 const ROLLE = "Kraftstoff";
 const TAG = process.env.JOSAN_V10_DOK_TAG || KAMPAGNE_TAGE[0];
 const zahlAus = (s) => { const m = /(-?\d+)/.exec(String(s || "")); return m ? Number(m[1]) : null; };
@@ -59,7 +86,9 @@ const zahlAus = (s) => { const m = /(-?\d+)/.exec(String(s || "")); return m ? N
 export const probe = {
   nom: "rz-dok-kraftstoff",
   braucht: "sitzung",
-  origine: "Wortlaut n°189 (11.09.2026) · preuve 5 : « Jahr » va chercher dans les archives du journal, à l'écran et dans la pièce",
+  origine: "Wortlaut n°189 (11.09.2026) · preuve 5 : « Jahr » va chercher dans les archives du journal, à l'écran et dans la pièce"
+    + " · oracle aligné le 08.10.2026, tranché par la fenêtre du lauf : Wortlaut 200/201 et décision ⑦ du 12.09 font foi"
+    + " (Tankbuch, aucun KPI de journal, l'archive par la phrase de l'annexe)",
   joue: async (page, o) => {
     await page.setViewport({ width: 1280, height: 900 });
     const a = await anfangRolle(page, o, ROLLE);
@@ -103,8 +132,9 @@ export const probe = {
     const v = vor.vorschau;
     const titres = (v.abschnitte || []).map((s) => s.titel);
     o.mesure("abschnitte", v.abschnitte);
-    for (const attendu of WORTE.abschnitteKraftstoff) {
-      o.ok(titres.some((t) => enthaelt(t, attendu)), `la section « ${attendu} » est dans l'aperçu`);
+    // Audit lot 1 : les objets du Tankbuch, plus les sept sections d'avant.
+    for (const attendu of BUCH_ABSCHNITTE) {
+      o.ok(titres.some((t) => t === attendu), `l'objet « ${attendu} » du Tankbuch est dans l'aperçu (lu : ${JSON.stringify(titres)})`);
     }
 
     const chipArchiv = (v.kopfChips || []).find((c) => enthaelt(c.text, WORTE.ausArchiv));
@@ -140,23 +170,24 @@ export const probe = {
     o.ok(lu.kopf.slice(0, 4) === "%PDF", `le fichier est un vrai PDF (en-tête « ${lu.kopf} », ${datei.groesse} octets)`);
     if (lu.fehler) { o.ok(false, `le texte du PDF se lit (pdfjs) — ${lu.fehler}`); return; }
 
+    // Audit lot 1, 08.10.2026, tranché par la fenêtre du lauf : Wortlaut
+    // 200/201 et décision ⑦ du 12.09 font foi. L'archive se dit par la phrase
+    // de l'annexe, plus par une Kennzahl ; aucun KPI de journal dans la pièce.
     const texte = ohneAnfuehrung(lu.text);
-    const kpiDa = enthaelt(texte, WORTE.kpiArchiv);
-    o.mesure("kennzahl_davon_aus_dem_archiv", kpiDa);
-    o.ok(kpiDa === !!chipArchiv,
+    const satz = ARCHIV_SATZ.exec(texte);
+    const nSatz = satz ? Number(satz[1]) : null;
+    o.mesure("archiv_satz", { gefunden: !!satz, zahl: nSatz, erwartet: nArchiv });
+    o.ok(!!satz === !!chipArchiv,
       `l'aperçu et la pièce disent la MÊME chose de l'archive : pastille ${chipArchiv ? "présente" : "absente"},`
-      + ` Kennzahl « ${WORTE.kpiArchiv} » ${kpiDa ? "présente" : "absente"} (logic.js l.505 : une seule et même condition)`);
+      + ` phrase « … stammen aus dem Verlaufs-Archiv » ${satz ? "présente" : "absente"}`
+      + " (buch.js l.217 et DokumentationBereich.jsx l.352 : ausArchiv > 0, case cochée)");
     if (chipArchiv) {
-      o.ok(kpiDa, `la Kennzahl « ${WORTE.kpiArchiv} » est dans la pièce`);
-      // Le nombre de la pièce doit être celui de l'écran : on lit l'item qui suit la Kennzahl.
-      const items = (lu.seiten || []).flat().map((s) => String(s).replace(/\s+/g, " ").trim());
-      const i = items.findIndex((s) => enthaelt(s, WORTE.kpiArchiv));
-      const rund = i >= 0 ? items.slice(Math.max(0, i - 2), i + 3) : [];
-      const zahlen = rund.map(zahlAus).filter((x) => x !== null);
-      o.mesure("kennzahl_umgebung", { items: rund, zahlen, erwartet: nArchiv });
-      o.ok(zahlen.includes(nArchiv),
-        `le nombre de la pièce est celui de l'écran (${nArchiv}) — lu autour de la Kennzahl : ${JSON.stringify(rund)}`);
+      o.ok(nSatz === nArchiv,
+        `le nombre de la pièce est celui de l'écran (${nArchiv}) — lu dans la phrase de l'annexe : ${nSatz}`);
     }
-    o.ok(enthaelt(texte, WORTE.kpiVorgaenge), `la pièce porte aussi le KPI « ${WORTE.kpiVorgaenge} »`);
+    const journalKpis = [WORTE.kpiVorgaenge, WORTE.kpiArchiv].filter((w) => enthaelt(texte, w));
+    o.mesure("journal_kpis_in_der_piece", journalKpis);
+    o.ok(journalKpis.length === 0,
+      `la pièce ne porte aucun KPI de journal (trouvés : ${JSON.stringify(journalKpis)})`);
   },
 };

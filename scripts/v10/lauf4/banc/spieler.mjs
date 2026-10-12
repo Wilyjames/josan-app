@@ -1,0 +1,273 @@
+// ============================================================
+//  LAUF 4 · LE JOUEUR DU BANC (Wortlaut 540, concept §4.1).
+//
+//  Il joue un jour de la vie de l'entreprise par le CODE de l'app, sur le monde
+//  en mémoire (MEM, mode démo, aucun réseau), l'horloge pilotée :
+//    1. le monde de la veille : l'instantané SCHNAPPSCHUSS-BANC-<veille>.json
+//       s'il existe ; sinon, pour le premier jour, le monde du J0 (25.11)
+//       bâti par ce qui existe (welt.js `weltBauen`, kalender.js
+//       `kalenderSpielen` jusqu'au J0), rien de recopié ;
+//    2. les gestes du jour (geste-schema.mjs `liesDrehbuch`, un ou plusieurs
+//       dossiers), dans l'ordre de `uhr` puis de `nach` ;
+//    3. pour chaque geste : l'horloge posée à `uhr` (vi.setSystemTime), les
+//       essais du Gate Sweep sur l'état d'avant (pruefer.mjs), la porte `tor`
+//       appelée sous la session de l'acteur (akteure.mjs), son issue lue
+//       (ergebnis.mjs) et confrontée à `erwartet`, les essais sur l'état
+//       d'après, puis chaque lecteur de `lesen` et chaque valeur de
+//       `erwartet.werte` relus (leser.mjs), avec le balisage de l'écran
+//       quand le banc sait le rendre (schirme.mjs) ;
+//    4. une ligne par geste dans BEWEIS-BANC-<jour>.jsonl, et l'instantané
+//       SCHNAPPSCHUSS-BANC-<jour>.json des clefs du monde à la fin du jour.
+//
+//  LE CHEMIN. En MEM, l'app suit le chemin de l'objet KV : `planungBackend()`
+//  rend « kv » dès que DEMO est vrai (src/data/repositories/planung.js:63,
+//  annoncé ligne 21 : « En mode DÉMO : toujours 'kv' »), et la cloche suit le
+//  backend « demo ». Chaque ligne de preuve porte les deux noms MESURÉS au
+//  moment du geste (`pfad`) : le banc ne prouve rien du chemin des tables.
+//
+//  Ce module tourne sous vitest (il importe `vi` et des écrans .jsx) : c'est
+//  le banc src/__tests__/lauf4/banc-spielen.test.js qui l'appelle.
+// ============================================================
+import { vi } from "vitest";
+import { readFileSync, writeFileSync, existsSync, mkdirSync } from "node:fs";
+import { join } from "node:path";
+import { createHash } from "node:crypto";
+import { MEM } from "../../../../src/lib/storage.js";
+import { planungBackend } from "../../../../src/data/repositories/planung.js";
+import { notificationsBackend } from "../../../../src/modules/notifications/repository.js";
+import { weltBauen } from "../../../../src/__tests__/vt2609/welt/welt.js";
+import { kalenderSpielen } from "../../../../src/__tests__/vt2609/welt/kalender.js";
+import { liesDrehbuch, pruefeGeste, FENSTER, KONTROLLEN } from "../geste-schema.mjs";
+import { akteurAus, alsSitzung } from "./akteure.mjs";
+import { torAufloesen } from "./tore.mjs";
+import { motifPasst } from "./ergebnis.mjs";
+import { argumenteBauen } from "./aufrufer.mjs";
+import { zustandNehmen, zustandSetzen } from "./sandkasten.mjs";
+import { PRUEFER, VOR, NACH, rufen } from "./pruefer.mjs";
+import { lesenPruefen } from "./leser.mjs";
+import { wertGleich } from "../vergleich.mjs";
+
+const D = (iso) => new Date(`${iso}T00:00:00`);
+const plusTage = (iso, n) => { const d = D(iso); d.setDate(d.getDate() + n); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
+export const veilleVon = (tag) => plusTage(tag, -1);
+export const beweisDatei = (aus, tag) => join(aus, `BEWEIS-BANC-${tag}.jsonl`);
+export const schnappschussDatei = (aus, tag) => join(aus, `SCHNAPPSCHUSS-BANC-${tag}.json`);
+
+/** Berlin : `new Date("2026-11-26T12:30")` doit être 12 h 30 à Berlin, pas en UTC. */
+export function zeitzonePruefen() {
+  const d = new Date("2026-11-26T12:30");
+  if (d.getTimezoneOffset() !== -60) throw new Error(`TZ=Europe/Berlin attendu (décalage mesuré ${d.getTimezoneOffset()} min) : export TZ=Europe/Berlin`);
+}
+
+// ------------------------------------------------------------
+//  Les gestes
+// ------------------------------------------------------------
+/** Les gestes de plusieurs dossiers, vérifiés par le schéma ; les ids restent uniques entre dossiers. */
+export function gestenLaden(dirs) {
+  const gesten = []; const fehler = [];
+  for (const dir of [].concat(dirs)) {
+    const r = liesDrehbuch(dir);
+    fehler.push(...r.fehler.map((f) => `${dir} : ${f}`));
+    gesten.push(...r.gesten);
+  }
+  const ids = new Map();
+  for (const g of gesten) ids.set(g.id, (ids.get(g.id) || 0) + 1);
+  for (const [id, n] of ids) if (n > 1) fehler.push(`id en double entre dossiers (${n} fois) : ${id}`);
+  return { gesten, fehler };
+}
+
+/** L'ordre du jour : `uhr`, puis `nach` (un geste après ceux dont il dépend), puis l'ordre des fichiers. */
+export function ordnen(gesten) {
+  const liste = gesten.map((g, i) => ({ g, i })).sort((a, b) => (a.g.uhr < b.g.uhr ? -1 : a.g.uhr > b.g.uhr ? 1 : a.i - b.i)).map((x) => x.g);
+  const ids = new Set(liste.map((g) => g.id));
+  const fertig = new Set(); const out = [];
+  let rest = liste;
+  while (rest.length) {
+    const naechste = rest.findIndex((g) => (g.nach || []).every((n) => !ids.has(n) || fertig.has(n)));
+    const g = rest[naechste < 0 ? 0 : naechste];
+    out.push(g); fertig.add(g.id);
+    rest = rest.filter((x) => x !== g);
+  }
+  return out;
+}
+
+// ------------------------------------------------------------
+//  Le monde
+// ------------------------------------------------------------
+/** Le monde du J0 (25.11), bâti par welt.js et kalender.js, rien de recopié. */
+export async function weltJ0() {
+  vi.setSystemTime(new Date(`${FENSTER.j0}T06:00`));
+  await weltBauen();
+  await kalenderSpielen(FENSTER.j0);
+  return zustandNehmen();
+}
+
+const hash = (x) => createHash("sha256").update(JSON.stringify(x)).digest("hex").slice(0, 16);
+
+/** L'instantané d'un état : les clefs du monde, les avis, une empreinte par clef. */
+export function schnappschussBauen(tag, z, extra = {}) {
+  const mem = z.mem || {};
+  return {
+    tag, erzeugt: new Date().toISOString(), welt: "MEM", pfad: { planung: planungBackend(), meldungen: notificationsBackend() },
+    schluessel: Object.keys(mem).sort(),
+    fingerabdruck: Object.fromEntries(Object.keys(mem).sort().map((k) => [k, hash(mem[k])])),
+    meldungenAnzahl: (z.meldungen || []).length,
+    ...extra,
+    zustand: { mem, meldungen: z.meldungen || [] },
+  };
+}
+export function schnappschussLesen(datei) {
+  const s = JSON.parse(readFileSync(datei, "utf8"));
+  if (!s || !s.zustand || !s.zustand.mem) throw new Error(`${datei} : instantané sans zustand.mem`);
+  return s;
+}
+
+// ------------------------------------------------------------
+//  Un geste
+// ------------------------------------------------------------
+async function wertePruefen(geste, lesen, ctx) {
+  const out = [];
+  for (const w of (geste.erwartet && geste.erwartet.werte) || []) {
+    // La valeur se lit par son propre lecteur (`w.schirm`), sinon par le
+    // lecteur de `lesen` qui attend la même valeur.
+    let l = null;
+    if (w.schirm) l = await lesenPruefen({ profil: w.profil || geste.akteur.profil, schirm: w.schirm, anker: w.anker || "", wert: w.wert, ref: w.ref, feld: w.feld }, ctx);
+    else l = lesen.find((x) => x.soll && x.soll.wert != null && w.wert != null && wertGleich(x.soll.wert, w.wert)) || null;
+    if (!l || !l.gelesen) {
+      out.push({ was: w.was, soll: w.wert ?? null, orakel: w.orakel || null, wert: null, ok: false, quelle: null, motif: l ? l.motif : "aucun lecteur au banc pour cette valeur" });
+      continue;
+    }
+    const ok = w.wert == null || wertGleich(l.gelesen.wert, w.wert);
+    out.push({ was: w.was, soll: w.wert ?? null, orakel: w.orakel || null, wert: l.gelesen.wert, ok, quelle: `${l.schirm}`, motif: ok ? null : `lu ${JSON.stringify(l.gelesen.wert)}` });
+  }
+  return out;
+}
+
+/** Joue un geste sur le monde courant ; rend sa ligne de preuve. */
+export async function gesteSpielen(geste, { tag } = {}) {
+  const t0 = performance.now();
+  const zeile = {
+    id: geste.id, tag: geste.tag, uhr: geste.uhr, quelle: geste.quelle, tor: geste.tor,
+    akteur: { profil: geste.akteur.profil, konto: geste.akteur.konto }, kette: geste.kette || null, glied: geste.glied || null,
+    welt: "MEM", pfad: { planung: planungBackend(), meldungen: notificationsBackend() },
+  };
+  const fertig = (verdict, motif, rest = {}) => ({ ...zeile, verdict, motif, ...rest, dauer_ms: Math.round(performance.now() - t0) });
+  if (geste.banc && geste.banc.spielbar === false) return fertig("NICHT_SPIELBAR", geste.banc.motif);
+
+  vi.setSystemTime(new Date(geste.uhr));
+  let akteur;
+  try { akteur = akteurAus(geste.akteur); }
+  catch (e) { return fertig("FEHLER", e.message); }
+  zeile.akteur.drole = akteur.drole;
+  const ctx = { tag: tag || geste.tag, akteur, geste };
+  const soll = geste.erwartet.ergebnis;
+  const kontrollen = [];
+  let ergebnis = null; let aufruf = null;
+
+  if (geste.tor) {
+    let tor;
+    try { tor = await torAufloesen(geste.tor, { torDatei: geste.torDatei || null }); }
+    catch (e) { return fertig("FEHLER", e.message); }
+    const vor = await zustandNehmen();
+    let built;
+    try { built = await rufenBauen(geste, akteur, ctx); }
+    catch (e) { return fertig("FEHLER", `l'eingabe ne se construit pas : ${e.message}`); }
+    aufruf = { modus: built.modus, objekt: built.objekt || null, nachlauf: built.nachlauf ? built.nachlauf.tor : null };
+    if (built.monde) return fertig("MONDE", built.monde, { aufruf });
+    const k = {
+      geste, akteur, tag: ctx.tag, torName: geste.tor, tor, built, vor, ctx, erwartet: soll,
+      param: (name) => (geste.kontrollParameter && geste.kontrollParameter[name]) || {},
+    };
+    const gewollt = (geste.kontrollen || []).filter((x) => KONTROLLEN.includes(x));
+    // LE GESTE D'ABORD, sur le monde tel que l'histoire l'a laissé ; puis chaque
+    // essai, chacun sur une copie de l'état d'avant ou d'après, et l'état
+    // d'après rendu entre deux essais : aucun essai n'en voit un autre.
+    const haupt = await rufen(tor, akteur, built);
+    k.haupt = haupt;
+    k.nach = await zustandNehmen();
+    ergebnis = {
+      erwartet: soll, erhalten: haupt.ergebnis, motif: haupt.motif || null, art: haupt.art,
+      motifErwartet: geste.erwartet.motif || null, nachlauf: haupt.nachlauf || null,
+    };
+    for (const name of [...NACH, ...VOR].filter((x) => gewollt.includes(x))) {
+      kontrollen.push(await sicher(PRUEFER[name], k, name));
+      await zustandSetzen(k.nach);
+      vi.setSystemTime(new Date(geste.uhr));
+    }
+  }
+
+  const lesen = [];
+  for (const l of geste.lesen || []) lesen.push(await lesenPruefen(l, ctx));
+  const werte = await wertePruefen(geste, lesen, ctx);
+
+  // Le jugement du geste, dans l'ordre où il se lit.
+  const rest = { aufruf, ergebnis, kontrollen, lesen, werte };
+  if (ergebnis && ergebnis.erhalten !== soll)
+    return fertig("FAIL", `l'oracle attend « ${soll} », le banc obtient « ${ergebnis.erhalten} »${ergebnis.motif ? ` : ${ergebnis.motif}` : ""}`, rest);
+  if (ergebnis && soll === "refus" && !motifPasst(geste.erwartet.motif, ergebnis.motif))
+    return fertig("FAIL", `refus attendu pour « ${geste.erwartet.motif} », obtenu « ${ergebnis.motif} »`, rest);
+  const kFehler = kontrollen.filter((x) => x.verdict === "FAIL");
+  if (kFehler.length) return fertig("FAIL", `contrôle(s) en échec : ${kFehler.map((x) => `${x.kontrolle} (${x.motif})`).join(" ; ")}`, rest);
+  const ohneLeser = [...lesen.filter((x) => x.fehlt === "leser"), ...werte.filter((w) => !w.quelle && !w.ok)];
+  if (ohneLeser.length) return fertig("FEHLER", `le banc ne sait pas relire : ${ohneLeser.map((x) => x.motif).join(" ; ")}`, rest);
+  const welt = lesen.filter((x) => x.monde);
+  if (welt.length && !geste.tor) return fertig("MONDE", welt.map((x) => x.motif).join(" ; "), rest);
+  const lFehler = [...lesen.filter((x) => !x.ok), ...werte.filter((w) => !w.ok)];
+  if (lFehler.length) return fertig("FAIL", `relecture en échec : ${lFehler.map((x) => `${x.schirm || x.was} (${x.motif})`).join(" ; ")}`, rest);
+  const offen = kontrollen.filter((x) => x.verdict === "NICHT_SPIELBAR").map((x) => x.kontrolle);
+  return fertig("PASS", offen.length ? `vert ; contrôles non jouables au banc : ${offen.join(", ")}` : "vert", rest);
+}
+
+const rufenBauen = (geste, akteur, ctx) => alsSitzung(akteur, () => argumenteBauen(geste.tor, geste.eingabe, ctx));
+
+/** Un essai qui lève devient un FAIL nommé, jamais un banc qui s'arrête. */
+async function sicher(fn, k, name) {
+  try { return await fn(k); }
+  catch (e) {
+    try { await zustandSetzen(k.nach || k.vor); } catch { /* l'état se rend au geste suivant */ }
+    return { kontrolle: name, verdict: "FAIL", stand: null, motif: `l'essai a levé : ${e.message}`, mesure: null };
+  }
+}
+
+// ------------------------------------------------------------
+//  Un jour
+// ------------------------------------------------------------
+/**
+ * Joue un jour. `dirs` : dossier(s) de gestes (ou `gesten`, une liste déjà
+ * lue, vérifiée par le schéma) ; `aus` : dossier des preuves
+ * (BEWEIS-BANC-*, SCHNAPPSCHUSS-BANC-*). Le monde de départ : `start` (un
+ * état), sinon l'instantané de la veille dans `aus`, sinon le J0 si le jour
+ * est le premier de la fenêtre. Rend { tag, zeilen, summe, dauer_ms, ... }.
+ */
+export async function tagSpielen({ tag, dirs = [], gesten: liste = null, aus, start = null, schreiben = true }) {
+  zeitzonePruefen();
+  const t0 = performance.now();
+  const { gesten, fehler } = liste ? { gesten: liste, fehler: liste.flatMap((g, i) => pruefeGeste(g, `gesten#${i}`)) } : gestenLaden(dirs);
+  if (fehler.length) throw new Error(`gestes non conformes (${fehler.length}) : ${fehler.slice(0, 5).join(" ; ")}`);
+  const veille = veilleVon(tag);
+  let herkunft;
+  if (start) { await zustandSetzen(start); herkunft = "état fourni"; }
+  else if (existsSync(schnappschussDatei(aus, veille))) {
+    await zustandSetzen(schnappschussLesen(schnappschussDatei(aus, veille)).zustand);
+    herkunft = `SCHNAPPSCHUSS-BANC-${veille}.json`;
+  } else if (veille === FENSTER.j0) {
+    const z = await weltJ0();
+    if (schreiben) { mkdirSync(aus, { recursive: true }); writeFileSync(schnappschussDatei(aus, veille), JSON.stringify(schnappschussBauen(veille, z, { herkunft: "weltBauen + kalenderSpielen(J0)" })) + "\n"); }
+    herkunft = "J0 : weltBauen + kalenderSpielen(2026-11-25)";
+  } else throw new Error(`l'instantané de la veille manque : ${schnappschussDatei(aus, veille)}`);
+  const tStart = performance.now();
+
+  const zeilen = [];
+  for (const g of ordnen(gesten.filter((x) => x.tag === tag))) zeilen.push(await gesteSpielen(g, { tag }));
+  vi.setSystemTime(new Date(`${tag}T23:59`));
+  const ende = await zustandNehmen();
+  const summe = {};
+  for (const z of zeilen) summe[z.verdict] = (summe[z.verdict] || 0) + 1;
+  const dauer = { aufbau_ms: Math.round(tStart - t0), gesten_ms: Math.round(performance.now() - tStart), gesamt_ms: Math.round(performance.now() - t0) };
+  if (schreiben) {
+    mkdirSync(aus, { recursive: true });
+    writeFileSync(beweisDatei(aus, tag), zeilen.map((z) => JSON.stringify(z)).join("\n") + (zeilen.length ? "\n" : ""));
+    writeFileSync(schnappschussDatei(aus, tag), JSON.stringify(schnappschussBauen(tag, ende, { herkunft, gesten: zeilen.length, summe, dauer })) + "\n");
+  }
+  return { tag, herkunft, zeilen, summe, dauer, ende, memSchluessel: Object.keys(MEM).length };
+}

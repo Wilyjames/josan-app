@@ -6287,6 +6287,186 @@
       }
     },
     {
+      "id": "2026-12-06|lnb|rechnung-zuordnen|RE-VT2609-9005#v3",
+      "tag": "2026-12-06",
+      "uhr": "2026-12-06T09:52",
+      "akteur": {
+        "profil": "lnb",
+        "konto": "p-rolle-lnb"
+      },
+      "quelle": "v3",
+      "herkunft": "DREHBUCH-14-TAGE.json#2026-12-07/lnb/0",
+      "prosa": "Rechnung RE-VT2609-9005 (21000 €) rattachée à VT2609-B05 Darmstadt — Rechnung initialement absente : B05 est UNVOLLSTÄNDIG jusqu'au 07.12.",
+      "text": "La LNB rattache la Rechnung RE-VT2609-9005 (21000 €) à VT2609-B05 Darmstadt (rattachée dans la fenêtre de réouverture du 06.12, T8 ⑨ : novembre est rouvert avec motif, la Rechnung porte sa vraie période du 26.11 au 09.12, puis le mois se referme)",
+      "tor": "rechnungRepository.bestaetigen",
+      "torOrt": "src/modules/ln/rechnungRepository.js:102",
+      "knopf": "src/modules/ln/components/RechnungAbgleich.jsx:196 « 🏗 Manuell (eine Baustelle) » puis src/legacy/App.jsx:16554",
+      "eingabe": {
+        "nummer": "RE-VT2609-9005",
+        "betrag": 21000,
+        "baustelle": "B05",
+        "manuell": true,
+        "zrVon": "2026-11-26",
+        "zrBis": "2026-12-09"
+      },
+      "erwartet": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "Rechnung RE-VT2609-9005 B05",
+            "wert": "21000 €"
+          },
+          {
+            "was": "Erlös B05",
+            "wert": "selon l'oracle",
+            "orakel": "orakel.json#statistik.B05.erloes"
+          }
+        ]
+      },
+      "lesen": [
+        {
+          "profil": "lnb",
+          "schirm": "ln › Rechnungen",
+          "anker": "lnb-rechnung-abgleich",
+          "ankerArt": "be"
+        },
+        {
+          "profil": "statistiker",
+          "schirm": "defizit (Wirtschaft)",
+          "anker": "statistik.wirtschaft",
+          "ankerArt": "data-anker",
+          "was": "Erlös B05"
+        },
+        {
+          "profil": "gf",
+          "schirm": "rentab",
+          "anker": "chefin-rentab-defizit",
+          "ankerArt": "be"
+        },
+        {
+          "profil": "statistiker",
+          "schirm": "finanzen",
+          "anker": "statistiker-finanzen-rechnung",
+          "ankerArt": "be"
+        }
+      ],
+      "kontrollen": [
+        "GOOD ACTOR",
+        "WRONG ACTOR",
+        "DOUBLE CLICK",
+        "IDEMPOTENCE",
+        "AUDIT"
+      ],
+      "deckt": [
+        "tor:rechnungRepository.bestaetigen",
+        "funktion:BE|lnb|lnb-rechnung-abgleich · H2|lnb|lnb-rechnung-abgleich"
+      ],
+      "rezept": {
+        "familie": "rz-lnb-rechnung",
+        "anker": []
+      },
+      "banc": {
+        "spielbar": true
+      },
+      "ecran": {
+        "spielbar": true
+      },
+      "nach": [
+        "2026-12-06|master|t8-9-monat-oeffnen|2026-11#v3"
+      ],
+      "notiz": "Déplacée du jour de sa prose au 06.12 sur décision de la coordination (message du 11.10, relevé de K7, défaut n°465 insuffisant pour une première pose en mois clos) : la période réelle (26.11 au 09.12) n'est pas rognée, le mois se rouvre pour l'accueillir puis se referme le même jour."
+    },
+    {
+      "id": "2026-12-06|lnb|rechnung-zuordnen|RE-VT2609-9007#v3",
+      "tag": "2026-12-06",
+      "uhr": "2026-12-06T09:57",
+      "akteur": {
+        "profil": "lnb",
+        "konto": "p-rolle-lnb"
+      },
+      "quelle": "v3",
+      "herkunft": "DREHBUCH-14-TAGE.json#2026-12-08/lnb/1",
+      "prosa": "Rechnung RE-VT2609-9007 (18700 €) rattachée à VT2609-B07 Kaiserslautern — B07 : la Rechnung storniert RE-VT2609-9007-S est essayée le 07.12. et refusée (scénario d'écran) ; celle-ci est la bonne.",
+      "text": "La LNB rattache la Rechnung RE-VT2609-9007 (18700 €) à VT2609-B07 Kaiserslautern (rattachée dans la fenêtre de réouverture du 06.12, T8 ⑨ : novembre est rouvert avec motif, la Rechnung porte sa vraie période du 26.11 au 09.12, puis le mois se referme)",
+      "tor": "rechnungRepository.bestaetigen",
+      "torOrt": "src/modules/ln/rechnungRepository.js:102",
+      "knopf": "src/modules/ln/components/RechnungAbgleich.jsx:196 « 🏗 Manuell (eine Baustelle) » puis src/legacy/App.jsx:16554",
+      "eingabe": {
+        "nummer": "RE-VT2609-9007",
+        "betrag": 18700,
+        "baustelle": "B07",
+        "manuell": true,
+        "zrVon": "2026-11-26",
+        "zrBis": "2026-12-09"
+      },
+      "erwartet": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "Rechnung RE-VT2609-9007 B07",
+            "wert": "18700 €"
+          },
+          {
+            "was": "Erlös B07",
+            "wert": "selon l'oracle",
+            "orakel": "orakel.json#statistik.B07.erloes"
+          }
+        ]
+      },
+      "lesen": [
+        {
+          "profil": "lnb",
+          "schirm": "ln › Rechnungen",
+          "anker": "lnb-rechnung-abgleich",
+          "ankerArt": "be"
+        },
+        {
+          "profil": "statistiker",
+          "schirm": "defizit (Wirtschaft)",
+          "anker": "statistik.wirtschaft",
+          "ankerArt": "data-anker",
+          "was": "Erlös B07"
+        },
+        {
+          "profil": "gf",
+          "schirm": "rentab",
+          "anker": "chefin-rentab-defizit",
+          "ankerArt": "be"
+        },
+        {
+          "profil": "statistiker",
+          "schirm": "finanzen",
+          "anker": "statistiker-finanzen-rechnung",
+          "ankerArt": "be"
+        }
+      ],
+      "kontrollen": [
+        "GOOD ACTOR",
+        "WRONG ACTOR",
+        "DOUBLE CLICK",
+        "IDEMPOTENCE",
+        "AUDIT"
+      ],
+      "deckt": [
+        "tor:rechnungRepository.bestaetigen",
+        "funktion:BE|lnb|lnb-rechnung-abgleich · H2|lnb|lnb-rechnung-abgleich"
+      ],
+      "rezept": {
+        "familie": "rz-lnb-rechnung",
+        "anker": []
+      },
+      "banc": {
+        "spielbar": true
+      },
+      "ecran": {
+        "spielbar": true
+      },
+      "nach": [
+        "2026-12-06|master|t8-9-monat-oeffnen|2026-11#v3"
+      ],
+      "notiz": "Déplacée du jour de sa prose au 06.12 sur décision de la coordination (message du 11.10, relevé de K7, défaut n°465 insuffisant pour une première pose en mois clos) : la période réelle (26.11 au 09.12) n'est pas rognée, le mois se rouvre pour l'accueillir puis se referme le même jour."
+    },
+    {
       "id": "2026-12-06|gf|t11-5-notation|M13#v3",
       "tag": "2026-12-06",
       "uhr": "2026-12-06T10:00",
@@ -6930,7 +7110,7 @@
       "ecran": {
         "spielbar": true
       },
-      "notiz": "Écriture HORS Gate Sweep : mutiereAnwesen (src/legacy/App.jsx:2105) écrit state:anwesen sans porte (relevé S1) ; zeitbefund/adapter.js:183-186 lit l'état de trajet comme un statut de présence."
+      "notiz": "Écriture HORS Gate Sweep : mutiereAnwesen (src/legacy/App.jsx:2113) écrit state:anwesen sans porte (relevé S1) ; zeitbefund/adapter.js:183-186 lit l'état de trajet comme un statut de présence."
     },
     {
       "id": "2026-12-06|einsatzleiter|durchfuehrung|M04#v3",
@@ -8482,7 +8662,7 @@
       "ecran": {
         "spielbar": true
       },
-      "notiz": "Écriture HORS Gate Sweep : mutiereAnwesen (src/legacy/App.jsx:2105) écrit state:anwesen sans porte (relevé S1) ; zeitbefund/adapter.js:183-186 lit l'état de trajet comme un statut de présence."
+      "notiz": "Écriture HORS Gate Sweep : mutiereAnwesen (src/legacy/App.jsx:2113) écrit state:anwesen sans porte (relevé S1) ; zeitbefund/adapter.js:183-186 lit l'état de trajet comme un statut de présence."
     },
     {
       "id": "2026-12-06|mitarbeiter|feierabend|M02#v3",
@@ -8553,7 +8733,7 @@
       "ecran": {
         "spielbar": true
       },
-      "notiz": "Écriture HORS Gate Sweep : mutiereAnwesen (src/legacy/App.jsx:2105) écrit state:anwesen sans porte (relevé S1) ; zeitbefund/adapter.js:183-186 lit l'état de trajet comme un statut de présence."
+      "notiz": "Écriture HORS Gate Sweep : mutiereAnwesen (src/legacy/App.jsx:2113) écrit state:anwesen sans porte (relevé S1) ; zeitbefund/adapter.js:183-186 lit l'état de trajet comme un statut de présence."
     },
     {
       "id": "2026-12-06|mitarbeiter|feierabend|M03#v3",
@@ -8624,7 +8804,7 @@
       "ecran": {
         "spielbar": true
       },
-      "notiz": "Écriture HORS Gate Sweep : mutiereAnwesen (src/legacy/App.jsx:2105) écrit state:anwesen sans porte (relevé S1) ; zeitbefund/adapter.js:183-186 lit l'état de trajet comme un statut de présence."
+      "notiz": "Écriture HORS Gate Sweep : mutiereAnwesen (src/legacy/App.jsx:2113) écrit state:anwesen sans porte (relevé S1) ; zeitbefund/adapter.js:183-186 lit l'état de trajet comme un statut de présence."
     },
     {
       "id": "2026-12-06|mitarbeiter|feierabend|M05#v3",
@@ -8695,7 +8875,7 @@
       "ecran": {
         "spielbar": true
       },
-      "notiz": "Écriture HORS Gate Sweep : mutiereAnwesen (src/legacy/App.jsx:2105) écrit state:anwesen sans porte (relevé S1) ; zeitbefund/adapter.js:183-186 lit l'état de trajet comme un statut de présence."
+      "notiz": "Écriture HORS Gate Sweep : mutiereAnwesen (src/legacy/App.jsx:2113) écrit state:anwesen sans porte (relevé S1) ; zeitbefund/adapter.js:183-186 lit l'état de trajet comme un statut de présence."
     },
     {
       "id": "2026-12-06|mitarbeiter|feierabend|M06#v3",
@@ -8766,7 +8946,7 @@
       "ecran": {
         "spielbar": true
       },
-      "notiz": "Écriture HORS Gate Sweep : mutiereAnwesen (src/legacy/App.jsx:2105) écrit state:anwesen sans porte (relevé S1) ; zeitbefund/adapter.js:183-186 lit l'état de trajet comme un statut de présence."
+      "notiz": "Écriture HORS Gate Sweep : mutiereAnwesen (src/legacy/App.jsx:2113) écrit state:anwesen sans porte (relevé S1) ; zeitbefund/adapter.js:183-186 lit l'état de trajet comme un statut de présence."
     },
     {
       "id": "2026-12-06|mitarbeiter|feierabend|M07#v3",
@@ -8837,7 +9017,7 @@
       "ecran": {
         "spielbar": true
       },
-      "notiz": "Écriture HORS Gate Sweep : mutiereAnwesen (src/legacy/App.jsx:2105) écrit state:anwesen sans porte (relevé S1) ; zeitbefund/adapter.js:183-186 lit l'état de trajet comme un statut de présence."
+      "notiz": "Écriture HORS Gate Sweep : mutiereAnwesen (src/legacy/App.jsx:2113) écrit state:anwesen sans porte (relevé S1) ; zeitbefund/adapter.js:183-186 lit l'état de trajet comme un statut de présence."
     },
     {
       "id": "2026-12-06|mitarbeiter|feierabend|M08#v3",
@@ -8908,7 +9088,7 @@
       "ecran": {
         "spielbar": true
       },
-      "notiz": "Écriture HORS Gate Sweep : mutiereAnwesen (src/legacy/App.jsx:2105) écrit state:anwesen sans porte (relevé S1) ; zeitbefund/adapter.js:183-186 lit l'état de trajet comme un statut de présence."
+      "notiz": "Écriture HORS Gate Sweep : mutiereAnwesen (src/legacy/App.jsx:2113) écrit state:anwesen sans porte (relevé S1) ; zeitbefund/adapter.js:183-186 lit l'état de trajet comme un statut de présence."
     },
     {
       "id": "2026-12-06|mitarbeiter|feierabend|M09#v3",
@@ -8979,7 +9159,7 @@
       "ecran": {
         "spielbar": true
       },
-      "notiz": "Écriture HORS Gate Sweep : mutiereAnwesen (src/legacy/App.jsx:2105) écrit state:anwesen sans porte (relevé S1) ; zeitbefund/adapter.js:183-186 lit l'état de trajet comme un statut de présence."
+      "notiz": "Écriture HORS Gate Sweep : mutiereAnwesen (src/legacy/App.jsx:2113) écrit state:anwesen sans porte (relevé S1) ; zeitbefund/adapter.js:183-186 lit l'état de trajet comme un statut de présence."
     },
     {
       "id": "2026-12-06|mitarbeiter|feierabend|M10#v3",
@@ -9050,7 +9230,7 @@
       "ecran": {
         "spielbar": true
       },
-      "notiz": "Écriture HORS Gate Sweep : mutiereAnwesen (src/legacy/App.jsx:2105) écrit state:anwesen sans porte (relevé S1) ; zeitbefund/adapter.js:183-186 lit l'état de trajet comme un statut de présence."
+      "notiz": "Écriture HORS Gate Sweep : mutiereAnwesen (src/legacy/App.jsx:2113) écrit state:anwesen sans porte (relevé S1) ; zeitbefund/adapter.js:183-186 lit l'état de trajet comme un statut de présence."
     },
     {
       "id": "2026-12-06|mitarbeiter|feierabend|M11#v3",
@@ -9121,7 +9301,7 @@
       "ecran": {
         "spielbar": true
       },
-      "notiz": "Écriture HORS Gate Sweep : mutiereAnwesen (src/legacy/App.jsx:2105) écrit state:anwesen sans porte (relevé S1) ; zeitbefund/adapter.js:183-186 lit l'état de trajet comme un statut de présence."
+      "notiz": "Écriture HORS Gate Sweep : mutiereAnwesen (src/legacy/App.jsx:2113) écrit state:anwesen sans porte (relevé S1) ; zeitbefund/adapter.js:183-186 lit l'état de trajet comme un statut de présence."
     },
     {
       "id": "2026-12-06|mitarbeiter|feierabend|M12#v3",
@@ -9192,7 +9372,7 @@
       "ecran": {
         "spielbar": true
       },
-      "notiz": "Écriture HORS Gate Sweep : mutiereAnwesen (src/legacy/App.jsx:2105) écrit state:anwesen sans porte (relevé S1) ; zeitbefund/adapter.js:183-186 lit l'état de trajet comme un statut de présence."
+      "notiz": "Écriture HORS Gate Sweep : mutiereAnwesen (src/legacy/App.jsx:2113) écrit state:anwesen sans porte (relevé S1) ; zeitbefund/adapter.js:183-186 lit l'état de trajet comme un statut de présence."
     },
     {
       "id": "2026-12-06|mitarbeiter|feierabend|M13#v3",
@@ -9263,7 +9443,7 @@
       "ecran": {
         "spielbar": true
       },
-      "notiz": "Écriture HORS Gate Sweep : mutiereAnwesen (src/legacy/App.jsx:2105) écrit state:anwesen sans porte (relevé S1) ; zeitbefund/adapter.js:183-186 lit l'état de trajet comme un statut de présence."
+      "notiz": "Écriture HORS Gate Sweep : mutiereAnwesen (src/legacy/App.jsx:2113) écrit state:anwesen sans porte (relevé S1) ; zeitbefund/adapter.js:183-186 lit l'état de trajet comme un statut de présence."
     },
     {
       "id": "2026-12-06|mitarbeiter|feierabend|M14#v3",
@@ -9334,7 +9514,7 @@
       "ecran": {
         "spielbar": true
       },
-      "notiz": "Écriture HORS Gate Sweep : mutiereAnwesen (src/legacy/App.jsx:2105) écrit state:anwesen sans porte (relevé S1) ; zeitbefund/adapter.js:183-186 lit l'état de trajet comme un statut de présence."
+      "notiz": "Écriture HORS Gate Sweep : mutiereAnwesen (src/legacy/App.jsx:2113) écrit state:anwesen sans porte (relevé S1) ; zeitbefund/adapter.js:183-186 lit l'état de trajet comme un statut de présence."
     },
     {
       "id": "2026-12-06|mitarbeiter|feierabend|M15#v3",
@@ -9405,7 +9585,7 @@
       "ecran": {
         "spielbar": true
       },
-      "notiz": "Écriture HORS Gate Sweep : mutiereAnwesen (src/legacy/App.jsx:2105) écrit state:anwesen sans porte (relevé S1) ; zeitbefund/adapter.js:183-186 lit l'état de trajet comme un statut de présence."
+      "notiz": "Écriture HORS Gate Sweep : mutiereAnwesen (src/legacy/App.jsx:2113) écrit state:anwesen sans porte (relevé S1) ; zeitbefund/adapter.js:183-186 lit l'état de trajet comme un statut de présence."
     },
     {
       "id": "2026-12-06|einsatzleiter|durchfuehrung|M01#v3",

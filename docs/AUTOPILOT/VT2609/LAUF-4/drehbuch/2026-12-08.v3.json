@@ -79,7 +79,8 @@
       "ecran": {
         "spielbar": true
       },
-      "notiz": "La porte ne juge pas « darf eingeplant werden » : le refus d'une cellule n'existe qu'à l'écran (relevé S1)."
+      "notiz": "La porte ne juge pas « darf eingeplant werden » : le refus d'une cellule n'existe qu'à l'écran (relevé S1).",
+      "nach": []
     },
     {
       "id": "2026-12-08|einsatzleiter|schicht-planen|M06#v3",
@@ -157,7 +158,8 @@
       "ecran": {
         "spielbar": true
       },
-      "notiz": "La porte ne juge pas « darf eingeplant werden » : le refus d'une cellule n'existe qu'à l'écran (relevé S1)."
+      "notiz": "La porte ne juge pas « darf eingeplant werden » : le refus d'une cellule n'existe qu'à l'écran (relevé S1).",
+      "nach": []
     },
     {
       "id": "2026-12-08|einsatzleiter|schicht-planen|M08#v3",
@@ -235,7 +237,8 @@
       "ecran": {
         "spielbar": true
       },
-      "notiz": "La porte ne juge pas « darf eingeplant werden » : le refus d'une cellule n'existe qu'à l'écran (relevé S1)."
+      "notiz": "La porte ne juge pas « darf eingeplant werden » : le refus d'une cellule n'existe qu'à l'écran (relevé S1).",
+      "nach": []
     },
     {
       "id": "2026-12-08|einsatzleiter|schicht-planen|M11#v3",
@@ -314,7 +317,8 @@
       "ecran": {
         "spielbar": true
       },
-      "notiz": "La porte ne juge pas « darf eingeplant werden » : le refus d'une cellule n'existe qu'à l'écran (relevé S1)."
+      "notiz": "La porte ne juge pas « darf eingeplant werden » : le refus d'une cellule n'existe qu'à l'écran (relevé S1).",
+      "nach": []
     },
     {
       "id": "2026-12-08|einsatzleiter|schicht-planen|M12#v3",
@@ -392,7 +396,8 @@
       "ecran": {
         "spielbar": true
       },
-      "notiz": "La porte ne juge pas « darf eingeplant werden » : le refus d'une cellule n'existe qu'à l'écran (relevé S1)."
+      "notiz": "La porte ne juge pas « darf eingeplant werden » : le refus d'une cellule n'existe qu'à l'écran (relevé S1).",
+      "nach": []
     },
     {
       "id": "2026-12-08|einsatzleiter|schicht-planen|M13#v3",
@@ -470,7 +475,8 @@
       "ecran": {
         "spielbar": true
       },
-      "notiz": "La porte ne juge pas « darf eingeplant werden » : le refus d'une cellule n'existe qu'à l'écran (relevé S1)."
+      "notiz": "La porte ne juge pas « darf eingeplant werden » : le refus d'une cellule n'existe qu'à l'écran (relevé S1).",
+      "nach": []
     },
     {
       "id": "2026-12-08|mitarbeiter|schicht-bestaetigen|M02#v3",
@@ -1539,7 +1545,8 @@
       "ecran": {
         "spielbar": true
       },
-      "notiz": "La porte ne juge pas « darf eingeplant werden » : le refus d'une cellule n'existe qu'à l'écran (relevé S1)."
+      "notiz": "La porte ne juge pas « darf eingeplant werden » : le refus d'une cellule n'existe qu'à l'écran (relevé S1).",
+      "nach": []
     },
     {
       "id": "2026-12-08|einsatzleiter|schicht-planen|M07#v3",
@@ -1618,7 +1625,8 @@
       "ecran": {
         "spielbar": true
       },
-      "notiz": "La porte ne juge pas « darf eingeplant werden » : le refus d'une cellule n'existe qu'à l'écran (relevé S1)."
+      "notiz": "La porte ne juge pas « darf eingeplant werden » : le refus d'une cellule n'existe qu'à l'écran (relevé S1).",
+      "nach": []
     },
     {
       "id": "2026-12-08|einsatzleiter|schicht-planen|M09#v3",
@@ -1697,7 +1705,8 @@
       "ecran": {
         "spielbar": true
       },
-      "notiz": "La porte ne juge pas « darf eingeplant werden » : le refus d'une cellule n'existe qu'à l'écran (relevé S1)."
+      "notiz": "La porte ne juge pas « darf eingeplant werden » : le refus d'une cellule n'existe qu'à l'écran (relevé S1).",
+      "nach": []
     },
     {
       "id": "2026-12-08|einsatzleiter|schicht-planen|M10#v3",
@@ -1776,7 +1785,8 @@
       "ecran": {
         "spielbar": true
       },
-      "notiz": "La porte ne juge pas « darf eingeplant werden » : le refus d'une cellule n'existe qu'à l'écran (relevé S1)."
+      "notiz": "La porte ne juge pas « darf eingeplant werden » : le refus d'une cellule n'existe qu'à l'écran (relevé S1).",
+      "nach": []
     },
     {
       "id": "2026-12-08|mitarbeiter|antrag-urlaub|M03#v3",
@@ -1846,7 +1856,8 @@
       "ecran": {
         "spielbar": true
       },
-      "notiz": "abwesenheitTor.erfassen écrit mais le Gate Sweep la classe « Nur Lesen » (aucun contrôle vert) : constat du relevé S1."
+      "notiz": "abwesenheitTor.erfassen écrit mais le Gate Sweep la classe « Nur Lesen » (aucun contrôle vert) : constat du relevé S1.",
+      "nach": []
     },
     {
       "id": "2026-12-08|mitarbeiter|antrag-urlaub|M04#v3",
@@ -1916,7 +1927,8 @@
       "ecran": {
         "spielbar": true
       },
-      "notiz": "abwesenheitTor.erfassen écrit mais le Gate Sweep la classe « Nur Lesen » (aucun contrôle vert) : constat du relevé S1."
+      "notiz": "abwesenheitTor.erfassen écrit mais le Gate Sweep la classe « Nur Lesen » (aucun contrôle vert) : constat du relevé S1.",
+      "nach": []
     },
     {
       "id": "2026-12-08|mitarbeiter|chat-gruppe-schreiben|M12#v3",
@@ -1977,7 +1989,8 @@
       },
       "ecran": {
         "spielbar": true
-      }
+      },
+      "nach": []
     },
     {
       "id": "2026-12-08|mitarbeiter|antrag-urlaub|M05#v3",
@@ -2047,7 +2060,8 @@
       "ecran": {
         "spielbar": true
       },
-      "notiz": "abwesenheitTor.erfassen écrit mais le Gate Sweep la classe « Nur Lesen » (aucun contrôle vert) : constat du relevé S1."
+      "notiz": "abwesenheitTor.erfassen écrit mais le Gate Sweep la classe « Nur Lesen » (aucun contrôle vert) : constat du relevé S1.",
+      "nach": []
     },
     {
       "id": "2026-12-08|mitarbeiter|chat-antworten|M13#v3",
@@ -2611,7 +2625,8 @@
       "ecran": {
         "spielbar": true
       },
-      "notiz": "La porte ne juge pas « darf eingeplant werden » : le refus d'une cellule n'existe qu'à l'écran (relevé S1)."
+      "notiz": "La porte ne juge pas « darf eingeplant werden » : le refus d'une cellule n'existe qu'à l'écran (relevé S1).",
+      "nach": []
     },
     {
       "id": "2026-12-08|mitarbeiter|schicht-bestaetigen|M10#v3",
@@ -3194,7 +3209,8 @@
       },
       "ecran": {
         "spielbar": true
-      }
+      },
+      "nach": []
     },
     {
       "id": "2026-12-08|gf|antrag-entscheiden|M03-urlaub#v3",
@@ -3677,7 +3693,8 @@
       },
       "ecran": {
         "spielbar": true
-      }
+      },
+      "nach": []
     },
     {
       "id": "2026-12-08|lnb|rechnung-zuordnen|RE-VT2609-9003-N1#v3",
@@ -3761,7 +3778,8 @@
       },
       "ecran": {
         "spielbar": true
-      }
+      },
+      "nach": []
     },
     {
       "id": "2026-12-08|gf|nachtrag-genehmigen|B03#v3",
@@ -3825,90 +3843,6 @@
       "nach": [
         "2026-12-06|projektmanager|nachtrag-erfassen|B03#v3"
       ],
-      "banc": {
-        "spielbar": true
-      },
-      "ecran": {
-        "spielbar": true
-      }
-    },
-    {
-      "id": "2026-12-08|lnb|rechnung-zuordnen|RE-VT2609-9007#v3",
-      "tag": "2026-12-08",
-      "uhr": "2026-12-08T09:06",
-      "akteur": {
-        "profil": "lnb",
-        "konto": "p-rolle-lnb"
-      },
-      "quelle": "v3",
-      "herkunft": "DREHBUCH-14-TAGE.json#2026-12-08/lnb/1",
-      "prosa": "Rechnung RE-VT2609-9007 (18700 €) rattachée à VT2609-B07 Kaiserslautern — B07 : la Rechnung storniert RE-VT2609-9007-S est essayée le 07.12. et refusée (scénario d'écran) ; celle-ci est la bonne.",
-      "text": "La LNB rattache la Rechnung RE-VT2609-9007 (18700 €) à VT2609-B07 Kaiserslautern",
-      "tor": "rechnungRepository.bestaetigen",
-      "torOrt": "src/modules/ln/rechnungRepository.js:102",
-      "knopf": "src/modules/ln/components/RechnungAbgleich.jsx:196 « 🏗 Manuell (eine Baustelle) » puis src/legacy/App.jsx:16554",
-      "eingabe": {
-        "nummer": "RE-VT2609-9007",
-        "betrag": 18700,
-        "baustelle": "B07",
-        "manuell": true
-      },
-      "erwartet": {
-        "ergebnis": "ok",
-        "werte": [
-          {
-            "was": "Rechnung RE-VT2609-9007 B07",
-            "wert": "18700 €"
-          },
-          {
-            "was": "Erlös B07",
-            "wert": "selon l'oracle",
-            "orakel": "orakel.json#statistik.B07.erloes"
-          }
-        ]
-      },
-      "lesen": [
-        {
-          "profil": "lnb",
-          "schirm": "ln › Rechnungen",
-          "anker": "lnb-rechnung-abgleich",
-          "ankerArt": "be"
-        },
-        {
-          "profil": "statistiker",
-          "schirm": "defizit (Wirtschaft)",
-          "anker": "statistik.wirtschaft",
-          "ankerArt": "data-anker",
-          "was": "Erlös B07"
-        },
-        {
-          "profil": "gf",
-          "schirm": "rentab",
-          "anker": "chefin-rentab-defizit",
-          "ankerArt": "be"
-        },
-        {
-          "profil": "statistiker",
-          "schirm": "finanzen",
-          "anker": "statistiker-finanzen-rechnung",
-          "ankerArt": "be"
-        }
-      ],
-      "kontrollen": [
-        "GOOD ACTOR",
-        "WRONG ACTOR",
-        "DOUBLE CLICK",
-        "IDEMPOTENCE",
-        "AUDIT"
-      ],
-      "deckt": [
-        "tor:rechnungRepository.bestaetigen",
-        "funktion:BE|lnb|lnb-rechnung-abgleich · H2|lnb|lnb-rechnung-abgleich"
-      ],
-      "rezept": {
-        "familie": "rz-lnb-rechnung",
-        "anker": []
-      },
       "banc": {
         "spielbar": true
       },
@@ -4195,7 +4129,8 @@
       "ecran": {
         "spielbar": true
       },
-      "notiz": "Le sol porte « PSA & Kleidung B04 » à 200 € daté du 08.12 (datensatz.json, kosten) : la livraison suit ce montant."
+      "notiz": "Le sol porte « PSA & Kleidung B04 » à 200 € daté du 08.12 (datensatz.json, kosten) : la livraison suit ce montant.",
+      "nach": []
     },
     {
       "id": "2026-12-08|verwaltung|psa-lieferung-zuruecknehmen|bestellung#v3",
@@ -4503,7 +4438,7 @@
         "ansicht:rentab"
       ],
       "nach": [
-        "2026-12-08|lnb|rechnung-zuordnen|RE-VT2609-9007#v3",
+        "2026-12-06|lnb|rechnung-zuordnen|RE-VT2609-9007#v3",
         "2026-12-08|lnb|rechnung-zuordnen|RE-VT2609-9003-N1#v3"
       ],
       "banc": {
@@ -4568,6 +4503,9 @@
       "glied": 14,
       "ankerProsa": [
         "lnb-rechnung"
+      ],
+      "nach": [
+        "2026-12-06|lnb|rechnung-zuordnen|RE-VT2609-9007#v3"
       ]
     },
     {
@@ -4621,7 +4559,8 @@
       },
       "ecran": {
         "spielbar": true
-      }
+      },
+      "nach": []
     },
     {
       "id": "2026-12-08|mitarbeiter|feierabend|M01#v3",
@@ -4692,7 +4631,7 @@
       "ecran": {
         "spielbar": true
       },
-      "notiz": "Écriture HORS Gate Sweep : mutiereAnwesen (src/legacy/App.jsx:2105) écrit state:anwesen sans porte (relevé S1) ; zeitbefund/adapter.js:183-186 lit l'état de trajet comme un statut de présence."
+      "notiz": "Écriture HORS Gate Sweep : mutiereAnwesen (src/legacy/App.jsx:2113) écrit state:anwesen sans porte (relevé S1) ; zeitbefund/adapter.js:183-186 lit l'état de trajet comme un statut de présence."
     },
     {
       "id": "2026-12-08|teamleiter|bericht-archivieren|KW49#v3",
@@ -5017,7 +4956,8 @@
       "glied": 9,
       "ankerProsa": [
         "unterkunft-zahlung"
-      ]
+      ],
+      "nach": []
     },
     {
       "id": "2026-12-08|lohn|buero-erfassen|M14#v3",
@@ -5096,7 +5036,8 @@
       },
       "ecran": {
         "spielbar": true
-      }
+      },
+      "nach": []
     },
     {
       "id": "2026-12-08|unterkunft|t9-9-restbetrag|U02#v3",
@@ -5224,7 +5165,7 @@
       "ecran": {
         "spielbar": true
       },
-      "notiz": "Écriture HORS Gate Sweep : mutiereAnwesen (src/legacy/App.jsx:2105) écrit state:anwesen sans porte (relevé S1) ; zeitbefund/adapter.js:183-186 lit l'état de trajet comme un statut de présence."
+      "notiz": "Écriture HORS Gate Sweep : mutiereAnwesen (src/legacy/App.jsx:2113) écrit state:anwesen sans porte (relevé S1) ; zeitbefund/adapter.js:183-186 lit l'état de trajet comme un statut de présence."
     },
     {
       "id": "2026-12-08|unterkunft|t9-9-korrigieren|U02#v3",
@@ -5699,7 +5640,8 @@
       },
       "ecran": {
         "spielbar": true
-      }
+      },
+      "nach": []
     },
     {
       "id": "2026-12-08|unterkunft|leerstand|U01#v3",
@@ -5753,7 +5695,8 @@
       },
       "ecran": {
         "spielbar": true
-      }
+      },
+      "nach": []
     },
     {
       "id": "2026-12-08|unterkunft|monat-zu|U01#v3",
@@ -5876,7 +5819,7 @@
       "ecran": {
         "spielbar": true
       },
-      "notiz": "Écriture HORS Gate Sweep : mutiereAnwesen (src/legacy/App.jsx:2105) écrit state:anwesen sans porte (relevé S1) ; zeitbefund/adapter.js:183-186 lit l'état de trajet comme un statut de présence."
+      "notiz": "Écriture HORS Gate Sweep : mutiereAnwesen (src/legacy/App.jsx:2113) écrit state:anwesen sans porte (relevé S1) ; zeitbefund/adapter.js:183-186 lit l'état de trajet comme un statut de présence."
     },
     {
       "id": "2026-12-08|einsatzleiter|durchfuehrung|M09#v3",
@@ -6010,7 +5953,8 @@
       "ecran": {
         "spielbar": true
       },
-      "notiz": "Geste de couverture : la fonction se joue par son ancre de recette (Seitenabdeckung). Quand elle écrit, le joueur appelle la porte que la recette nomme."
+      "notiz": "Geste de couverture : la fonction se joue par son ancre de recette (Seitenabdeckung). Quand elle écrit, le joueur appelle la porte que la recette nomme.",
+      "nach": []
     },
     {
       "id": "2026-12-08|lnb|erfahrung-karte|erf-r2#v3",
@@ -6056,7 +6000,8 @@
       "ecran": {
         "spielbar": true
       },
-      "notiz": "Geste de couverture : la fonction se joue par son ancre de recette (Seitenabdeckung). Quand elle écrit, le joueur appelle la porte que la recette nomme."
+      "notiz": "Geste de couverture : la fonction se joue par son ancre de recette (Seitenabdeckung). Quand elle écrit, le joueur appelle la porte que la recette nomme.",
+      "nach": []
     },
     {
       "id": "2026-12-08|lnb|erfahrung-karte|erf-r3#v3",
@@ -6102,7 +6047,8 @@
       "ecran": {
         "spielbar": true
       },
-      "notiz": "Geste de couverture : la fonction se joue par son ancre de recette (Seitenabdeckung). Quand elle écrit, le joueur appelle la porte que la recette nomme."
+      "notiz": "Geste de couverture : la fonction se joue par son ancre de recette (Seitenabdeckung). Quand elle écrit, le joueur appelle la porte que la recette nomme.",
+      "nach": []
     },
     {
       "id": "2026-12-08|lnb|erfahrung-karte|erf-r4#v3",
@@ -6148,7 +6094,8 @@
       "ecran": {
         "spielbar": true
       },
-      "notiz": "Geste de couverture : la fonction se joue par son ancre de recette (Seitenabdeckung). Quand elle écrit, le joueur appelle la porte que la recette nomme."
+      "notiz": "Geste de couverture : la fonction se joue par son ancre de recette (Seitenabdeckung). Quand elle écrit, le joueur appelle la porte que la recette nomme.",
+      "nach": []
     },
     {
       "id": "2026-12-08|lnb|erfahrung-karte|erf-r5#v3",
@@ -6194,7 +6141,8 @@
       "ecran": {
         "spielbar": true
       },
-      "notiz": "Geste de couverture : la fonction se joue par son ancre de recette (Seitenabdeckung). Quand elle écrit, le joueur appelle la porte que la recette nomme."
+      "notiz": "Geste de couverture : la fonction se joue par son ancre de recette (Seitenabdeckung). Quand elle écrit, le joueur appelle la porte que la recette nomme.",
+      "nach": []
     },
     {
       "id": "2026-12-08|teamleiter|erfahrung-375|teamleiter#v3",
@@ -6277,7 +6225,8 @@
       },
       "ankerProsa": [
         "erfahrung-karte"
-      ]
+      ],
+      "nach": []
     },
     {
       "id": "2026-12-08|material|erfahrung-375|material#v3",
@@ -6342,7 +6291,8 @@
       },
       "ankerProsa": [
         "erfahrung-karte"
-      ]
+      ],
+      "nach": []
     },
     {
       "id": "2026-12-08|fahrgemeinschaft|erfahrung-375|fahrgemeinschaft#v3",
@@ -6398,7 +6348,8 @@
       },
       "ankerProsa": [
         "erfahrung-karte"
-      ]
+      ],
+      "nach": []
     },
     {
       "id": "2026-12-08|qm|erfahrung-375|qm#v3",
@@ -6472,7 +6423,8 @@
       },
       "ankerProsa": [
         "erfahrung-karte"
-      ]
+      ],
+      "nach": []
     },
     {
       "id": "2026-12-08|teamleiter|erfahrung-dunkel|teamleiter#v3",
@@ -6548,7 +6500,8 @@
       },
       "ecran": {
         "spielbar": true
-      }
+      },
+      "nach": []
     },
     {
       "id": "2026-12-08|material|erfahrung-dunkel|material#v3",
@@ -6608,7 +6561,8 @@
       },
       "ecran": {
         "spielbar": true
-      }
+      },
+      "nach": []
     },
     {
       "id": "2026-12-08|fahrgemeinschaft|erfahrung-dunkel|fahrgemeinschaft#v3",
@@ -6660,7 +6614,8 @@
       },
       "ecran": {
         "spielbar": true
-      }
+      },
+      "nach": []
     },
     {
       "id": "2026-12-08|qm|erfahrung-dunkel|qm#v3",
@@ -6728,7 +6683,8 @@
       },
       "ecran": {
         "spielbar": true
-      }
+      },
+      "nach": []
     },
     {
       "id": "2026-12-08|teamleiter|erfahrung-140|teamleiter#v3",
@@ -6804,7 +6760,8 @@
       },
       "ecran": {
         "spielbar": true
-      }
+      },
+      "nach": []
     },
     {
       "id": "2026-12-08|material|erfahrung-140|material#v3",
@@ -6864,7 +6821,8 @@
       },
       "ecran": {
         "spielbar": true
-      }
+      },
+      "nach": []
     },
     {
       "id": "2026-12-08|fahrgemeinschaft|erfahrung-140|fahrgemeinschaft#v3",
@@ -6916,7 +6874,8 @@
       },
       "ecran": {
         "spielbar": true
-      }
+      },
+      "nach": []
     },
     {
       "id": "2026-12-08|qm|erfahrung-140|qm#v3",
@@ -6984,7 +6943,8 @@
       },
       "ecran": {
         "spielbar": true
-      }
+      },
+      "nach": []
     },
     {
       "id": "2026-12-08|mitarbeiter|material-rueckgabe|M09-funkgeraet#v3",
@@ -7053,7 +7013,8 @@
       },
       "ecran": {
         "spielbar": true
-      }
+      },
+      "nach": []
     },
     {
       "id": "2026-12-08|mitarbeiter|material-rueckgabe|M14-warnmittel#v3",
@@ -7122,7 +7083,8 @@
       },
       "ecran": {
         "spielbar": true
-      }
+      },
+      "nach": []
     },
     {
       "id": "2026-12-08|mitarbeiter|feierabend|M10#v3",
@@ -7193,7 +7155,7 @@
       "ecran": {
         "spielbar": true
       },
-      "notiz": "Écriture HORS Gate Sweep : mutiereAnwesen (src/legacy/App.jsx:2105) écrit state:anwesen sans porte (relevé S1) ; zeitbefund/adapter.js:183-186 lit l'état de trajet comme un statut de présence."
+      "notiz": "Écriture HORS Gate Sweep : mutiereAnwesen (src/legacy/App.jsx:2113) écrit state:anwesen sans porte (relevé S1) ; zeitbefund/adapter.js:183-186 lit l'état de trajet comme un statut de présence."
     },
     {
       "id": "2026-12-08|material|rueckgabe-annehmen|M09-funkgeraet#v3",
@@ -7538,7 +7500,7 @@
       "ecran": {
         "spielbar": true
       },
-      "notiz": "Écriture HORS Gate Sweep : mutiereAnwesen (src/legacy/App.jsx:2105) écrit state:anwesen sans porte (relevé S1) ; zeitbefund/adapter.js:183-186 lit l'état de trajet comme un statut de présence."
+      "notiz": "Écriture HORS Gate Sweep : mutiereAnwesen (src/legacy/App.jsx:2113) écrit state:anwesen sans porte (relevé S1) ; zeitbefund/adapter.js:183-186 lit l'état de trajet comme un statut de présence."
     },
     {
       "id": "2026-12-08|mitarbeiter|feierabend|M02#v3",
@@ -7609,7 +7571,7 @@
       "ecran": {
         "spielbar": true
       },
-      "notiz": "Écriture HORS Gate Sweep : mutiereAnwesen (src/legacy/App.jsx:2105) écrit state:anwesen sans porte (relevé S1) ; zeitbefund/adapter.js:183-186 lit l'état de trajet comme un statut de présence."
+      "notiz": "Écriture HORS Gate Sweep : mutiereAnwesen (src/legacy/App.jsx:2113) écrit state:anwesen sans porte (relevé S1) ; zeitbefund/adapter.js:183-186 lit l'état de trajet comme un statut de présence."
     },
     {
       "id": "2026-12-08|mitarbeiter|feierabend|M06#v3",
@@ -7680,7 +7642,7 @@
       "ecran": {
         "spielbar": true
       },
-      "notiz": "Écriture HORS Gate Sweep : mutiereAnwesen (src/legacy/App.jsx:2105) écrit state:anwesen sans porte (relevé S1) ; zeitbefund/adapter.js:183-186 lit l'état de trajet comme un statut de présence."
+      "notiz": "Écriture HORS Gate Sweep : mutiereAnwesen (src/legacy/App.jsx:2113) écrit state:anwesen sans porte (relevé S1) ; zeitbefund/adapter.js:183-186 lit l'état de trajet comme un statut de présence."
     },
     {
       "id": "2026-12-08|mitarbeiter|feierabend|M08#v3",
@@ -7751,7 +7713,7 @@
       "ecran": {
         "spielbar": true
       },
-      "notiz": "Écriture HORS Gate Sweep : mutiereAnwesen (src/legacy/App.jsx:2105) écrit state:anwesen sans porte (relevé S1) ; zeitbefund/adapter.js:183-186 lit l'état de trajet comme un statut de présence."
+      "notiz": "Écriture HORS Gate Sweep : mutiereAnwesen (src/legacy/App.jsx:2113) écrit state:anwesen sans porte (relevé S1) ; zeitbefund/adapter.js:183-186 lit l'état de trajet comme un statut de présence."
     },
     {
       "id": "2026-12-08|mitarbeiter|feierabend|M12#v3",
@@ -7822,7 +7784,7 @@
       "ecran": {
         "spielbar": true
       },
-      "notiz": "Écriture HORS Gate Sweep : mutiereAnwesen (src/legacy/App.jsx:2105) écrit state:anwesen sans porte (relevé S1) ; zeitbefund/adapter.js:183-186 lit l'état de trajet comme un statut de présence."
+      "notiz": "Écriture HORS Gate Sweep : mutiereAnwesen (src/legacy/App.jsx:2113) écrit state:anwesen sans porte (relevé S1) ; zeitbefund/adapter.js:183-186 lit l'état de trajet comme un statut de présence."
     },
     {
       "id": "2026-12-08|mitarbeiter|feierabend|M13#v3",
@@ -7893,7 +7855,7 @@
       "ecran": {
         "spielbar": true
       },
-      "notiz": "Écriture HORS Gate Sweep : mutiereAnwesen (src/legacy/App.jsx:2105) écrit state:anwesen sans porte (relevé S1) ; zeitbefund/adapter.js:183-186 lit l'état de trajet comme un statut de présence."
+      "notiz": "Écriture HORS Gate Sweep : mutiereAnwesen (src/legacy/App.jsx:2113) écrit state:anwesen sans porte (relevé S1) ; zeitbefund/adapter.js:183-186 lit l'état de trajet comme un statut de présence."
     },
     {
       "id": "2026-12-08|einsatzleiter|durchfuehrung|M02#v3",
@@ -8492,7 +8454,7 @@
       "ecran": {
         "spielbar": true
       },
-      "notiz": "Écriture HORS Gate Sweep : mutiereAnwesen (src/legacy/App.jsx:2105) écrit state:anwesen sans porte (relevé S1) ; zeitbefund/adapter.js:183-186 lit l'état de trajet comme un statut de présence."
+      "notiz": "Écriture HORS Gate Sweep : mutiereAnwesen (src/legacy/App.jsx:2113) écrit state:anwesen sans porte (relevé S1) ; zeitbefund/adapter.js:183-186 lit l'état de trajet comme un statut de présence."
     },
     {
       "id": "2026-12-08|einsatzleiter|durchfuehrung|M14#v3",
@@ -8639,7 +8601,8 @@
       },
       "ecran": {
         "spielbar": true
-      }
+      },
+      "nach": []
     }
   ]
 }

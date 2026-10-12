@@ -48,7 +48,9 @@ const uhrQuelle = (offsetMs) => `(() => {
   __josanUhrDate.now = __josanUhrNow; __josanUhrDate.parse = RealDate.parse; __josanUhrDate.UTC = RealDate.UTC;
   Object.defineProperty(__josanUhrDate, "name", { value: "Date" });
   window.Date = __josanUhrDate;
-  window.__josanUhr = { setzen: (iso) => { offset = new RealDate(iso).getTime() - RealDate.now(); try { sessionStorage.setItem("__josanUhrZiel", iso); } catch (e) {} return offset; },
+  // 09.10.2026 (LAUF 3) : un saut d horloge n est pas une inactivite ; voir
+  // le meme bloc dans scripts/v10/schirm/schirm.mjs (SitzungsWache, 25 min).
+  window.__josanUhr = { setzen: (iso) => { offset = new RealDate(iso).getTime() - RealDate.now(); try { sessionStorage.setItem("__josanUhrZiel", iso); } catch (e) {} try { window.dispatchEvent(new Event("pointerdown")); } catch (e) {} return offset; },
     offset: () => offset, echt: () => RealDate.now(), ziel: () => new RealDate(RealDate.now() + offset).toISOString() };
 })();`;
 

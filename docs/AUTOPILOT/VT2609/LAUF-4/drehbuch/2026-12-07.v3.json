@@ -70,7 +70,8 @@
       "ecran": {
         "spielbar": true
       },
-      "notiz": "abwesenheitTor.erfassen écrit mais le Gate Sweep la classe « Nur Lesen » (aucun contrôle vert) : constat du relevé S1."
+      "notiz": "abwesenheitTor.erfassen écrit mais le Gate Sweep la classe « Nur Lesen » (aucun contrôle vert) : constat du relevé S1.",
+      "nach": []
     },
     {
       "id": "2026-12-07|einsatzleiter|schicht-planen|M05#v3",
@@ -149,7 +150,8 @@
       "ecran": {
         "spielbar": true
       },
-      "notiz": "La porte ne juge pas « darf eingeplant werden » : le refus d'une cellule n'existe qu'à l'écran (relevé S1)."
+      "notiz": "La porte ne juge pas « darf eingeplant werden » : le refus d'une cellule n'existe qu'à l'écran (relevé S1).",
+      "nach": []
     },
     {
       "id": "2026-12-07|mitarbeiter|antrag-urlaub|M01#v3",
@@ -219,7 +221,8 @@
       "ecran": {
         "spielbar": true
       },
-      "notiz": "abwesenheitTor.erfassen écrit mais le Gate Sweep la classe « Nur Lesen » (aucun contrôle vert) : constat du relevé S1."
+      "notiz": "abwesenheitTor.erfassen écrit mais le Gate Sweep la classe « Nur Lesen » (aucun contrôle vert) : constat du relevé S1.",
+      "nach": []
     },
     {
       "id": "2026-12-07|mitarbeiter|antrag-urlaub|M02#v3",
@@ -289,7 +292,8 @@
       "ecran": {
         "spielbar": true
       },
-      "notiz": "abwesenheitTor.erfassen écrit mais le Gate Sweep la classe « Nur Lesen » (aucun contrôle vert) : constat du relevé S1."
+      "notiz": "abwesenheitTor.erfassen écrit mais le Gate Sweep la classe « Nur Lesen » (aucun contrôle vert) : constat du relevé S1.",
+      "nach": []
     },
     {
       "id": "2026-12-07|mitarbeiter|antrag-urlaub|M06#v3",
@@ -359,7 +363,8 @@
       "ecran": {
         "spielbar": true
       },
-      "notiz": "abwesenheitTor.erfassen écrit mais le Gate Sweep la classe « Nur Lesen » (aucun contrôle vert) : constat du relevé S1."
+      "notiz": "abwesenheitTor.erfassen écrit mais le Gate Sweep la classe « Nur Lesen » (aucun contrôle vert) : constat du relevé S1.",
+      "nach": []
     },
     {
       "id": "2026-12-07|mitarbeiter|antrag-urlaub|M07#v3",
@@ -429,7 +434,8 @@
       "ecran": {
         "spielbar": true
       },
-      "notiz": "abwesenheitTor.erfassen écrit mais le Gate Sweep la classe « Nur Lesen » (aucun contrôle vert) : constat du relevé S1."
+      "notiz": "abwesenheitTor.erfassen écrit mais le Gate Sweep la classe « Nur Lesen » (aucun contrôle vert) : constat du relevé S1.",
+      "nach": []
     },
     {
       "id": "2026-12-07|mitarbeiter|schicht-bestaetigen|M05#v3",
@@ -587,7 +593,8 @@
       "ecran": {
         "spielbar": true
       },
-      "notiz": "abwesenheitTor.erfassen écrit mais le Gate Sweep la classe « Nur Lesen » (aucun contrôle vert) : constat du relevé S1."
+      "notiz": "abwesenheitTor.erfassen écrit mais le Gate Sweep la classe « Nur Lesen » (aucun contrôle vert) : constat du relevé S1.",
+      "nach": []
     },
     {
       "id": "2026-12-07|einsatzleiter|schicht-planen|M03#v3",
@@ -666,7 +673,8 @@
       "ecran": {
         "spielbar": true
       },
-      "notiz": "La porte ne juge pas « darf eingeplant werden » : le refus d'une cellule n'existe qu'à l'écran (relevé S1)."
+      "notiz": "La porte ne juge pas « darf eingeplant werden » : le refus d'une cellule n'existe qu'à l'écran (relevé S1).",
+      "nach": []
     },
     {
       "id": "2026-12-07|mitarbeiter|antrag-urlaub|M09#v3",
@@ -736,7 +744,8 @@
       "ecran": {
         "spielbar": true
       },
-      "notiz": "abwesenheitTor.erfassen écrit mais le Gate Sweep la classe « Nur Lesen » (aucun contrôle vert) : constat du relevé S1."
+      "notiz": "abwesenheitTor.erfassen écrit mais le Gate Sweep la classe « Nur Lesen » (aucun contrôle vert) : constat du relevé S1.",
+      "nach": []
     },
     {
       "id": "2026-12-07|mitarbeiter|antrag-urlaub|M10#v3",
@@ -806,7 +815,8 @@
       "ecran": {
         "spielbar": true
       },
-      "notiz": "abwesenheitTor.erfassen écrit mais le Gate Sweep la classe « Nur Lesen » (aucun contrôle vert) : constat du relevé S1."
+      "notiz": "abwesenheitTor.erfassen écrit mais le Gate Sweep la classe « Nur Lesen » (aucun contrôle vert) : constat du relevé S1.",
+      "nach": []
     },
     {
       "id": "2026-12-07|mitarbeiter|antrag-urlaub|M11#v3",
@@ -876,7 +886,8 @@
       "ecran": {
         "spielbar": true
       },
-      "notiz": "abwesenheitTor.erfassen écrit mais le Gate Sweep la classe « Nur Lesen » (aucun contrôle vert) : constat du relevé S1."
+      "notiz": "abwesenheitTor.erfassen écrit mais le Gate Sweep la classe « Nur Lesen » (aucun contrôle vert) : constat du relevé S1.",
+      "nach": []
     },
     {
       "id": "2026-12-07|mitarbeiter|antrag-urlaub|M12#v3",
@@ -946,7 +957,8 @@
       "ecran": {
         "spielbar": true
       },
-      "notiz": "abwesenheitTor.erfassen écrit mais le Gate Sweep la classe « Nur Lesen » (aucun contrôle vert) : constat du relevé S1."
+      "notiz": "abwesenheitTor.erfassen écrit mais le Gate Sweep la classe « Nur Lesen » (aucun contrôle vert) : constat du relevé S1.",
+      "nach": []
     },
     {
       "id": "2026-12-07|mitarbeiter|antrag-urlaub|M13#v3",
@@ -1016,7 +1028,8 @@
       "ecran": {
         "spielbar": true
       },
-      "notiz": "abwesenheitTor.erfassen écrit mais le Gate Sweep la classe « Nur Lesen » (aucun contrôle vert) : constat du relevé S1."
+      "notiz": "abwesenheitTor.erfassen écrit mais le Gate Sweep la classe « Nur Lesen » (aucun contrôle vert) : constat du relevé S1.",
+      "nach": []
     },
     {
       "id": "2026-12-07|mitarbeiter|antrag-urlaub|M14#v3",
@@ -1086,7 +1099,8 @@
       "ecran": {
         "spielbar": true
       },
-      "notiz": "abwesenheitTor.erfassen écrit mais le Gate Sweep la classe « Nur Lesen » (aucun contrôle vert) : constat du relevé S1."
+      "notiz": "abwesenheitTor.erfassen écrit mais le Gate Sweep la classe « Nur Lesen » (aucun contrôle vert) : constat du relevé S1.",
+      "nach": []
     },
     {
       "id": "2026-12-07|mitarbeiter|schicht-bestaetigen|M03#v3",
@@ -1239,7 +1253,8 @@
       "ecran": {
         "spielbar": true
       },
-      "notiz": "Kilomètres et niveau d'essence de démonstration : le sol ne les porte pas ; ils ne touchent aucun montant."
+      "notiz": "Kilomètres et niveau d'essence de démonstration : le sol ne les porte pas ; ils ne touchent aucun montant.",
+      "nach": []
     },
     {
       "id": "2026-12-07|mitarbeiter|check-in|M05#v3",
@@ -2148,7 +2163,8 @@
       },
       "ecran": {
         "spielbar": true
-      }
+      },
+      "nach": []
     },
     {
       "id": "2026-12-07|gf|antrag-entscheiden|M10-urlaub#v3",
@@ -2722,91 +2738,8 @@
       },
       "ecran": {
         "spielbar": true
-      }
-    },
-    {
-      "id": "2026-12-07|lnb|rechnung-zuordnen|RE-VT2609-9005#v3",
-      "tag": "2026-12-07",
-      "uhr": "2026-12-07T09:00",
-      "akteur": {
-        "profil": "lnb",
-        "konto": "p-rolle-lnb"
       },
-      "quelle": "v3",
-      "herkunft": "DREHBUCH-14-TAGE.json#2026-12-07/lnb/0",
-      "prosa": "Rechnung RE-VT2609-9005 (21000 €) rattachée à VT2609-B05 Darmstadt — Rechnung initialement absente : B05 est UNVOLLSTÄNDIG jusqu'au 07.12.",
-      "text": "La LNB rattache la Rechnung RE-VT2609-9005 (21000 €) à VT2609-B05 Darmstadt",
-      "tor": "rechnungRepository.bestaetigen",
-      "torOrt": "src/modules/ln/rechnungRepository.js:102",
-      "knopf": "src/modules/ln/components/RechnungAbgleich.jsx:196 « 🏗 Manuell (eine Baustelle) » puis src/legacy/App.jsx:16554",
-      "eingabe": {
-        "nummer": "RE-VT2609-9005",
-        "betrag": 21000,
-        "baustelle": "B05",
-        "manuell": true
-      },
-      "erwartet": {
-        "ergebnis": "ok",
-        "werte": [
-          {
-            "was": "Rechnung RE-VT2609-9005 B05",
-            "wert": "21000 €"
-          },
-          {
-            "was": "Erlös B05",
-            "wert": "selon l'oracle",
-            "orakel": "orakel.json#statistik.B05.erloes"
-          }
-        ]
-      },
-      "lesen": [
-        {
-          "profil": "lnb",
-          "schirm": "ln › Rechnungen",
-          "anker": "lnb-rechnung-abgleich",
-          "ankerArt": "be"
-        },
-        {
-          "profil": "statistiker",
-          "schirm": "defizit (Wirtschaft)",
-          "anker": "statistik.wirtschaft",
-          "ankerArt": "data-anker",
-          "was": "Erlös B05"
-        },
-        {
-          "profil": "gf",
-          "schirm": "rentab",
-          "anker": "chefin-rentab-defizit",
-          "ankerArt": "be"
-        },
-        {
-          "profil": "statistiker",
-          "schirm": "finanzen",
-          "anker": "statistiker-finanzen-rechnung",
-          "ankerArt": "be"
-        }
-      ],
-      "kontrollen": [
-        "GOOD ACTOR",
-        "WRONG ACTOR",
-        "DOUBLE CLICK",
-        "IDEMPOTENCE",
-        "AUDIT"
-      ],
-      "deckt": [
-        "tor:rechnungRepository.bestaetigen",
-        "funktion:BE|lnb|lnb-rechnung-abgleich · H2|lnb|lnb-rechnung-abgleich"
-      ],
-      "rezept": {
-        "familie": "rz-lnb-rechnung",
-        "anker": []
-      },
-      "banc": {
-        "spielbar": true
-      },
-      "ecran": {
-        "spielbar": true
-      }
+      "nach": []
     },
     {
       "id": "2026-12-07|verwaltung|austritt-vorschau|M15#v3",
@@ -2876,7 +2809,8 @@
       "ecran": {
         "spielbar": true
       },
-      "notiz": "Le sol porte encore m15.austritt = 2026-12-07 (datensatz.json, Belegung jusqu'au 07.12) alors que le concept du LAUF 4, §12 décision 4 : l'Austritt se joue sur une personne U310 en troisième semaine (chaîne T17, lot K7), M15 reste entier ; les données de test ne s'effacent pas : écart à trancher par le lot K3 (oracle re-dérivé) et la coordination."
+      "notiz": "Le sol porte encore m15.austritt = 2026-12-07 (datensatz.json, Belegung jusqu'au 07.12) alors que le concept du LAUF 4, §12 décision 4 : l'Austritt se joue sur une personne U310 en troisième semaine (chaîne T17, lot K7), M15 reste entier ; les données de test ne s'effacent pas : écart à trancher par le lot K3 (oracle re-dérivé) et la coordination.",
+      "nach": []
     },
     {
       "id": "2026-12-07|verwaltung|austritt-kaskade|M15#v3",
@@ -2928,7 +2862,8 @@
       "ecran": {
         "spielbar": false,
         "motif": "concept du LAUF 4, §12 décision 4 : l'Austritt se joue sur une personne U310 en troisième semaine (chaîne T17, lot K7), M15 reste entier ; les données de test ne s'effacent pas"
-      }
+      },
+      "nach": []
     },
     {
       "id": "2026-12-07|verwaltung|personalakte-medizinisch|M15#v3",
@@ -2985,7 +2920,8 @@
       },
       "ecran": {
         "spielbar": true
-      }
+      },
+      "nach": []
     },
     {
       "id": "2026-12-07|statistiker|kosten-zuordnen|bremsen-hinten#v3",
@@ -3121,7 +3057,8 @@
       "ecran": {
         "spielbar": false,
         "motif": "concept du LAUF 4, §12 décision 4 : l'Austritt se joue sur une personne U310 en troisième semaine (chaîne T17, lot K7), M15 reste entier ; les données de test ne s'effacent pas ; le Purge est irréversible"
-      }
+      },
+      "nach": []
     },
     {
       "id": "2026-12-07|lnb|rechnung-9007s-posee|RE-VT2609-9007-S#v3",
@@ -3175,7 +3112,8 @@
       },
       "ecran": {
         "spielbar": true
-      }
+      },
+      "nach": []
     },
     {
       "id": "2026-12-07|lnb|rechnung-9007s-storno|RE-VT2609-9007-S#v3",
@@ -3190,7 +3128,7 @@
       "prosa": "B07 : la Rechnung RE-VT2609-9007-S est POSÉE, puis STORNÉE avec son motif ; son rattachement à B07 est ensuite essayé et REFUSÉ (une pièce stornée ne porte pas un Erlös) ; B05 : la Rechnung absente est rattachée (B05 cesse d'être unvollständig)",
       "text": "La LNB storne RE-VT2609-9007-S avec son motif",
       "tor": "rechnungRepository.aufheben",
-      "torOrt": "src/modules/ln/rechnungRepository.js:230",
+      "torOrt": "src/modules/ln/rechnungRepository.js:249",
       "eingabe": {
         "nummer": "RE-VT2609-9007-S",
         "baustelle": "B07",
@@ -3382,7 +3320,7 @@
         "ansicht:rentab"
       ],
       "nach": [
-        "2026-12-07|lnb|rechnung-zuordnen|RE-VT2609-9005#v3"
+        "2026-12-06|lnb|rechnung-zuordnen|RE-VT2609-9005#v3"
       ],
       "banc": {
         "spielbar": true
@@ -3465,7 +3403,8 @@
       "glied": 8,
       "ankerProsa": [
         "unterkunft-auszug"
-      ]
+      ],
+      "nach": []
     },
     {
       "id": "2026-12-07|unterkunft|t9-8-auszug-zuruecknehmen|M14#v3",
@@ -3595,7 +3534,8 @@
       "glied": 8,
       "ankerProsa": [
         "fuhrpark-postfach"
-      ]
+      ],
+      "nach": []
     },
     {
       "id": "2026-12-07|lohn|buero-erfassen|M03#v3",
@@ -3674,7 +3614,8 @@
       },
       "ecran": {
         "spielbar": true
-      }
+      },
+      "nach": []
     },
     {
       "id": "2026-12-07|lohn|buero-pruefen|M03#v3",
@@ -3875,7 +3816,8 @@
       },
       "ecran": {
         "spielbar": true
-      }
+      },
+      "nach": []
     },
     {
       "id": "2026-12-07|statistiker|simulation|B04#v3",
@@ -4339,7 +4281,8 @@
       "glied": 9,
       "ankerProsa": [
         "qm-lohn-lesen"
-      ]
+      ],
+      "nach": []
     },
     {
       "id": "2026-12-07|qm|t7-9-lohn-freigeben-versuch|2026-12#v3",
@@ -4383,7 +4326,8 @@
       },
       "ecran": {
         "spielbar": true
-      }
+      },
+      "nach": []
     },
     {
       "id": "2026-12-07|gf|erfahrung-375|gf#v3",
@@ -4466,7 +4410,8 @@
       },
       "ankerProsa": [
         "erfahrung-karte"
-      ]
+      ],
+      "nach": []
     },
     {
       "id": "2026-12-07|verwaltung|erfahrung-375|verwaltung#v3",
@@ -4549,7 +4494,8 @@
       },
       "ankerProsa": [
         "erfahrung-karte"
-      ]
+      ],
+      "nach": []
     },
     {
       "id": "2026-12-07|unterkunft|erfahrung-375|unterkunft#v3",
@@ -4605,7 +4551,8 @@
       },
       "ankerProsa": [
         "erfahrung-karte"
-      ]
+      ],
+      "nach": []
     },
     {
       "id": "2026-12-07|projektmanager|erfahrung-375|projektmanager#v3",
@@ -4670,7 +4617,8 @@
       },
       "ankerProsa": [
         "erfahrung-karte"
-      ]
+      ],
+      "nach": []
     },
     {
       "id": "2026-12-07|gf|erfahrung-dunkel|gf#v3",
@@ -4746,7 +4694,8 @@
       },
       "ecran": {
         "spielbar": true
-      }
+      },
+      "nach": []
     },
     {
       "id": "2026-12-07|verwaltung|erfahrung-dunkel|verwaltung#v3",
@@ -4822,7 +4771,8 @@
       },
       "ecran": {
         "spielbar": true
-      }
+      },
+      "nach": []
     },
     {
       "id": "2026-12-07|unterkunft|erfahrung-dunkel|unterkunft#v3",
@@ -4874,7 +4824,8 @@
       },
       "ecran": {
         "spielbar": true
-      }
+      },
+      "nach": []
     },
     {
       "id": "2026-12-07|projektmanager|erfahrung-dunkel|projektmanager#v3",
@@ -4934,7 +4885,8 @@
       },
       "ecran": {
         "spielbar": true
-      }
+      },
+      "nach": []
     },
     {
       "id": "2026-12-07|gf|erfahrung-140|gf#v3",
@@ -5010,7 +4962,8 @@
       },
       "ecran": {
         "spielbar": true
-      }
+      },
+      "nach": []
     },
     {
       "id": "2026-12-07|verwaltung|erfahrung-140|verwaltung#v3",
@@ -5086,7 +5039,8 @@
       },
       "ecran": {
         "spielbar": true
-      }
+      },
+      "nach": []
     },
     {
       "id": "2026-12-07|unterkunft|erfahrung-140|unterkunft#v3",
@@ -5138,7 +5092,8 @@
       },
       "ecran": {
         "spielbar": true
-      }
+      },
+      "nach": []
     },
     {
       "id": "2026-12-07|projektmanager|erfahrung-140|projektmanager#v3",
@@ -5198,7 +5153,8 @@
       },
       "ecran": {
         "spielbar": true
-      }
+      },
+      "nach": []
     },
     {
       "id": "2026-12-07|mitarbeiter|material-rueckgabe|M03-funkgeraet#v3",
@@ -5267,7 +5223,8 @@
       },
       "ecran": {
         "spielbar": true
-      }
+      },
+      "nach": []
     },
     {
       "id": "2026-12-07|material|rueckgabe-annehmen|M03-funkgeraet#v3",
@@ -5431,7 +5388,7 @@
       "ecran": {
         "spielbar": true
       },
-      "notiz": "Écriture HORS Gate Sweep : mutiereAnwesen (src/legacy/App.jsx:2105) écrit state:anwesen sans porte (relevé S1) ; zeitbefund/adapter.js:183-186 lit l'état de trajet comme un statut de présence."
+      "notiz": "Écriture HORS Gate Sweep : mutiereAnwesen (src/legacy/App.jsx:2113) écrit state:anwesen sans porte (relevé S1) ; zeitbefund/adapter.js:183-186 lit l'état de trajet comme un statut de présence."
     },
     {
       "id": "2026-12-07|einsatzleiter|durchfuehrung|M05#v3",
@@ -5659,7 +5616,7 @@
       "ecran": {
         "spielbar": true
       },
-      "notiz": "Écriture HORS Gate Sweep : mutiereAnwesen (src/legacy/App.jsx:2105) écrit state:anwesen sans porte (relevé S1) ; zeitbefund/adapter.js:183-186 lit l'état de trajet comme un statut de présence."
+      "notiz": "Écriture HORS Gate Sweep : mutiereAnwesen (src/legacy/App.jsx:2113) écrit state:anwesen sans porte (relevé S1) ; zeitbefund/adapter.js:183-186 lit l'état de trajet comme un statut de présence."
     },
     {
       "id": "2026-12-07|einsatzleiter|durchfuehrung|M03#v3",

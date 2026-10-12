@@ -56,6 +56,32 @@ import {
   KAMPAGNE_TAGE, KAMPAGNE_MONAT, KAMPAGNE_JAHR, dateinameFuer, enthaelt, warten,
 } from "./_rz-dok-gemeinsam.mjs";
 
+// ============================================================
+//  AUDIT DU 08.10.2026 (lot 1) · L'ORACLE SUIT LE BESTANDSBUCH.
+//
+//  08.10.2026, tranché par la fenêtre du lauf : Wortlaut 200/201 et décision
+//  ⑦ du 12.09 font foi. Les attentes ci-dessus (11.09) lisaient le collecteur
+//  d'avant le Buch (repository.js#SAMMLER.material, trois sections) et une
+//  liste de trois périodes. Ce qui est lu chez le producteur aujourd'hui :
+//   · logic.js l.56 : PERIODEN = tag, woche, monat, jahr ; le sélecteur rend
+//     `tt(PERIODE_LABEL[p])` pour chacune (DokumentationBereich.jsx l.268) :
+//     QUATRE périodes, « Tag », « Woche », « Monat », « Jahr » ;
+//   · repository.js BUECHER.material : la pièce est le Bestandsbuch
+//     (buecher/material.js#bestandsbuch), et `zusammenstellen` ne passe plus
+//     par SAMMLER. Ses objets dépendent du monde : un par ARTIKEL bougé dans
+//     la période ou dehors au début ou à la fin (titre = le nom de l'article),
+//     puis, sur fait seulement, « Nach Baustelle: was am Ende noch draußen
+//     ist », « Bei Mitarbeitern: was noch nicht zurück ist » et « Geplant im
+//     Wochenplan, und was daraus wurde » (jamais sous « Jahr »). Aucun nombre
+//     fixe de sections ne se déduit donc du code : la recette exige qu'il y en
+//     ait au moins une, que chacune porte son compte, et qu'aucun titre de
+//     l'ancien collecteur ne paraisse.
+// ============================================================
+const PERIODEN_BUCH = ["Tag", "Woche", "Monat", "Jahr"];
+const SAMMEL_TITEL_ALT = ["Materialbewegungen", "Rückgaben", "Administrative Vorgänge (Audit des Moduls)"];
+const BUCH_GRUPPEN = ["Nach Baustelle: was am Ende noch draußen ist", "Bei Mitarbeitern: was noch nicht zurück ist",
+  "Geplant im Wochenplan, und was daraus wurde"];
+
 const ROLLE = "Materialwirtschaft";
 /** Le jour du monde sur lequel la période se pose : le premier du cahier
  *  (`DATENSATZ.periode.von`), jamais une date en dur. */
@@ -70,7 +96,9 @@ const zahlAus = (s) => {
 export const probe = {
   nom: "rz-dok-material",
   braucht: "sitzung",
-  origine: "Wortlaut n°189 (11.09.2026) · preuves 1 et 2 : une seule Abteilung au sélecteur, l'aperçu et ses comptes",
+  origine: "Wortlaut n°189 (11.09.2026) · preuves 1 et 2 : une seule Abteilung au sélecteur, l'aperçu et ses comptes"
+    + " · oracle aligné le 08.10.2026, tranché par la fenêtre du lauf : Wortlaut 200/201 et décision ⑦ du 12.09 font foi"
+    + " (quatre périodes, les objets du Bestandsbuch)",
   joue: async (page, o) => {
     await page.setViewport({ width: 1280, height: 900 });
     const a = await anfangRolle(page, o, ROLLE);
@@ -111,8 +139,11 @@ export const probe = {
       `aucune Abteilung d'un autre métier n'est offerte (intrus : ${JSON.stringify(fremde)})`);
     o.ok(schirm.abteilungGewaehlt === WORTE.abtMaterial,
       `l'Abteilung choisie d'emblée est la sienne (lu : « ${schirm.abteilungGewaehlt} »)`);
-    o.ok((schirm.zeitraeume || []).length === 3,
-      `les trois périodes du Wortlaut sont offertes (lu : ${JSON.stringify((schirm.zeitraeume || []).map((z) => z.text))})`);
+    // Audit lot 1, 08.10.2026, tranché par la fenêtre du lauf : la décision ⑦
+    // du 12.09 a ajouté la Woche (logic.js PERIODEN), quatre périodes.
+    const periodenLu = (schirm.zeitraeume || []).map((z) => String(z.text || "").trim());
+    o.ok(periodenLu.length === PERIODEN_BUCH.length && PERIODEN_BUCH.every((p, i) => periodenLu[i] === p),
+      `les quatre périodes de la décision ⑦ sont offertes, dans l'ordre ${JSON.stringify(PERIODEN_BUCH)} (lu : ${JSON.stringify(periodenLu)})`);
 
     // ---------- ② l'aperçu : les sections et leurs comptes ----------
     await abteilungWaehlen(page, WORTE.abtMaterial);
@@ -140,12 +171,14 @@ export const probe = {
     const titres = (v.abschnitte || []).map((s) => s.titel);
     o.mesure("abschnitte", v.abschnitte);
     o.mesure("kacheln_gesamt", 1 + (v.abschnitte || []).length);
-    o.ok(titres.length === WORTE.abschnitteMaterial.length,
-      `l'aperçu porte les ${WORTE.abschnitteMaterial.length} sections que le collecteur déclare, plus la tuile d'en-tête`
-      + ` (lu : ${titres.length} sections, ${1 + titres.length} tuiles — ${JSON.stringify(titres)})`);
-    for (const attendu of WORTE.abschnitteMaterial) {
-      o.ok(titres.some((t) => enthaelt(t, attendu)), `la section « ${attendu} » est là avec son compte`);
-    }
+    // Audit lot 1 : les objets du Bestandsbuch, dont le nombre suit le monde.
+    o.ok(titres.length >= 1,
+      `l'aperçu porte au moins un objet du Bestandsbuch, plus la tuile d'en-tête (lu : ${titres.length} — ${JSON.stringify(titres)})`);
+    const alteTitel = titres.filter((t) => SAMMEL_TITEL_ALT.some((alt) => t === alt));
+    o.ok(alteTitel.length === 0,
+      `aucune section de l'ancien collecteur ne paraît, la pièce est le Buch (trouvées : ${JSON.stringify(alteTitel)})`);
+    o.mesure("buch_objekte", { gruppen: titres.filter((t) => BUCH_GRUPPEN.includes(t)),
+      artikel: titres.filter((t) => !BUCH_GRUPPEN.includes(t)) });
     const comptes = (v.abschnitte || []).map((s) => ({ titel: s.titel, chip: s.chip, zahl: zahlAus(s.chip) }));
     o.mesure("abschnitt_zaehler", comptes);
     o.ok(comptes.every((c) => c.zahl !== null),
