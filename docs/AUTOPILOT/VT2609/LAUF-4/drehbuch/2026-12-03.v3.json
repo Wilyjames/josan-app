@@ -120,7 +120,8 @@
           "schirm": "ma-tab:plan",
           "anker": "ma-plan-naechste",
           "ankerArt": "data-anker",
-          "wert": "VT2609-B05 Darmstadt 13:00-19:00"
+          "wert": "VT2609-B05 Darmstadt 13:00-19:00",
+          "konto": "p-vt2609-m01"
         },
         {
           "profil": "lohn",
@@ -141,6 +142,19 @@
       ],
       "rezept": {
         "familie": "rz-el-schicht",
+        "schirm": "plan",
+        "schritte": [
+          {
+            "geh": "plan"
+          },
+          {
+            "klick": "wochenplan.karte",
+            "nav": true
+          },
+          {
+            "klick": ".btn-addp"
+          }
+        ],
         "anker": [
           "wochenplan.besetzung"
         ]
@@ -198,7 +212,8 @@
           "schirm": "ma-tab:plan",
           "anker": "ma-plan-naechste",
           "ankerArt": "data-anker",
-          "wert": "VT2609-B05 Darmstadt 13:00-19:00"
+          "wert": "VT2609-B05 Darmstadt 13:00-19:00",
+          "konto": "p-vt2609-m02"
         },
         {
           "profil": "lohn",
@@ -219,6 +234,19 @@
       ],
       "rezept": {
         "familie": "rz-el-schicht",
+        "schirm": "plan",
+        "schritte": [
+          {
+            "geh": "plan"
+          },
+          {
+            "klick": "wochenplan.karte",
+            "nav": true
+          },
+          {
+            "klick": ".btn-addp"
+          }
+        ],
         "anker": [
           "wochenplan.besetzung"
         ]
@@ -276,7 +304,8 @@
           "schirm": "ma-tab:plan",
           "anker": "ma-plan-naechste",
           "ankerArt": "data-anker",
-          "wert": "VT2609-B01 Frankfurt 13:00-19:00"
+          "wert": "VT2609-B01 Frankfurt 13:00-19:00",
+          "konto": "p-vt2609-m04"
         },
         {
           "profil": "lohn",
@@ -297,6 +326,19 @@
       ],
       "rezept": {
         "familie": "rz-el-schicht",
+        "schirm": "plan",
+        "schritte": [
+          {
+            "geh": "plan"
+          },
+          {
+            "klick": "wochenplan.karte",
+            "nav": true
+          },
+          {
+            "klick": ".btn-addp"
+          }
+        ],
         "anker": [
           "wochenplan.besetzung"
         ]
@@ -354,7 +396,8 @@
           "schirm": "ma-tab:plan",
           "anker": "ma-plan-naechste",
           "ankerArt": "data-anker",
-          "wert": "VT2609-B01 Frankfurt 13:00-19:00"
+          "wert": "VT2609-B01 Frankfurt 13:00-19:00",
+          "konto": "p-vt2609-m05"
         },
         {
           "profil": "lohn",
@@ -375,6 +418,19 @@
       ],
       "rezept": {
         "familie": "rz-el-schicht",
+        "schirm": "plan",
+        "schritte": [
+          {
+            "geh": "plan"
+          },
+          {
+            "klick": "wochenplan.karte",
+            "nav": true
+          },
+          {
+            "klick": ".btn-addp"
+          }
+        ],
         "anker": [
           "wochenplan.besetzung"
         ]
@@ -432,7 +488,8 @@
           "schirm": "ma-tab:plan",
           "anker": "ma-plan-naechste",
           "ankerArt": "data-anker",
-          "wert": "VT2609-B02 Mannheim 13:00-19:00"
+          "wert": "VT2609-B02 Mannheim 13:00-19:00",
+          "konto": "p-vt2609-m06"
         },
         {
           "profil": "lohn",
@@ -453,6 +510,19 @@
       ],
       "rezept": {
         "familie": "rz-el-schicht",
+        "schirm": "plan",
+        "schritte": [
+          {
+            "geh": "plan"
+          },
+          {
+            "klick": "wochenplan.karte",
+            "nav": true
+          },
+          {
+            "klick": ".btn-addp"
+          }
+        ],
         "anker": [
           "wochenplan.besetzung"
         ]
@@ -510,7 +580,8 @@
           "schirm": "ma-tab:plan",
           "anker": "ma-plan-naechste",
           "ankerArt": "data-anker",
-          "wert": "VT2609-B06 Nürnberg 13:00-19:00"
+          "wert": "VT2609-B06 Nürnberg 13:00-19:00",
+          "konto": "p-vt2609-m07"
         },
         {
           "profil": "lohn",
@@ -531,6 +602,19 @@
       ],
       "rezept": {
         "familie": "rz-el-schicht",
+        "schirm": "plan",
+        "schritte": [
+          {
+            "geh": "plan"
+          },
+          {
+            "klick": "wochenplan.karte",
+            "nav": true
+          },
+          {
+            "klick": ".btn-addp"
+          }
+        ],
         "anker": [
           "wochenplan.besetzung"
         ]
@@ -588,7 +672,8 @@
           "schirm": "ma-tab:plan",
           "anker": "ma-plan-naechste",
           "ankerArt": "data-anker",
-          "wert": "VT2609-B03 Karlsruhe 13:00-19:00"
+          "wert": "VT2609-B03 Karlsruhe 13:00-19:00",
+          "konto": "p-vt2609-m08"
         },
         {
           "profil": "lohn",
@@ -609,6 +694,19 @@
       ],
       "rezept": {
         "familie": "rz-el-schicht",
+        "schirm": "plan",
+        "schritte": [
+          {
+            "geh": "plan"
+          },
+          {
+            "klick": "wochenplan.karte",
+            "nav": true
+          },
+          {
+            "klick": ".btn-addp"
+          }
+        ],
         "anker": [
           "wochenplan.besetzung"
         ]
@@ -666,7 +764,8 @@
           "schirm": "ma-tab:plan",
           "anker": "ma-plan-naechste",
           "ankerArt": "data-anker",
-          "wert": "VT2609-B02 Mannheim 13:00-19:00"
+          "wert": "VT2609-B02 Mannheim 13:00-19:00",
+          "konto": "p-vt2609-m10"
         },
         {
           "profil": "lohn",
@@ -687,6 +786,19 @@
       ],
       "rezept": {
         "familie": "rz-el-schicht",
+        "schirm": "plan",
+        "schritte": [
+          {
+            "geh": "plan"
+          },
+          {
+            "klick": "wochenplan.karte",
+            "nav": true
+          },
+          {
+            "klick": ".btn-addp"
+          }
+        ],
         "anker": [
           "wochenplan.besetzung"
         ]
@@ -779,6 +891,19 @@
       ],
       "rezept": {
         "familie": "rz-mat-ausgabe-qr",
+        "schirm": "matverfolgung",
+        "schritte": [
+          {
+            "geh": "matverfolgung"
+          },
+          {
+            "klick": ".btn-prim",
+            "nav": true
+          },
+          {
+            "klick": ".mat-aktion-sheet .btn-prim"
+          }
+        ],
         "anker": [
           "material.journal.liste"
         ]
@@ -835,7 +960,8 @@
           "schirm": "ma-tab:plan",
           "anker": "ma-plan-naechste",
           "ankerArt": "data-anker",
-          "wert": "VT2609-B03 Karlsruhe 13:00-19:00"
+          "wert": "VT2609-B03 Karlsruhe 13:00-19:00",
+          "konto": "p-vt2609-m11"
         },
         {
           "profil": "lohn",
@@ -856,6 +982,19 @@
       ],
       "rezept": {
         "familie": "rz-el-schicht",
+        "schirm": "plan",
+        "schritte": [
+          {
+            "geh": "plan"
+          },
+          {
+            "klick": "wochenplan.karte",
+            "nav": true
+          },
+          {
+            "klick": ".btn-addp"
+          }
+        ],
         "anker": [
           "wochenplan.besetzung"
         ]
@@ -913,7 +1052,8 @@
           "schirm": "ma-tab:plan",
           "anker": "ma-plan-naechste",
           "ankerArt": "data-anker",
-          "wert": "VT2609-B04 Saarbrücken 13:00-19:00"
+          "wert": "VT2609-B04 Saarbrücken 13:00-19:00",
+          "konto": "p-vt2609-m12"
         },
         {
           "profil": "lohn",
@@ -934,6 +1074,19 @@
       ],
       "rezept": {
         "familie": "rz-el-schicht",
+        "schirm": "plan",
+        "schritte": [
+          {
+            "geh": "plan"
+          },
+          {
+            "klick": "wochenplan.karte",
+            "nav": true
+          },
+          {
+            "klick": ".btn-addp"
+          }
+        ],
         "anker": [
           "wochenplan.besetzung"
         ]
@@ -991,7 +1144,8 @@
           "schirm": "ma-tab:plan",
           "anker": "ma-plan-naechste",
           "ankerArt": "data-anker",
-          "wert": "VT2609-B04 Saarbrücken 13:00-19:00"
+          "wert": "VT2609-B04 Saarbrücken 13:00-19:00",
+          "konto": "p-vt2609-m13"
         },
         {
           "profil": "lohn",
@@ -1012,6 +1166,19 @@
       ],
       "rezept": {
         "familie": "rz-el-schicht",
+        "schirm": "plan",
+        "schritte": [
+          {
+            "geh": "plan"
+          },
+          {
+            "klick": "wochenplan.karte",
+            "nav": true
+          },
+          {
+            "klick": ".btn-addp"
+          }
+        ],
         "anker": [
           "wochenplan.besetzung"
         ]
@@ -1104,6 +1271,19 @@
       ],
       "rezept": {
         "familie": "rz-mat-ausgabe-qr",
+        "schirm": "matverfolgung",
+        "schritte": [
+          {
+            "geh": "matverfolgung"
+          },
+          {
+            "klick": ".btn-prim",
+            "nav": true
+          },
+          {
+            "klick": ".mat-aktion-sheet .btn-prim"
+          }
+        ],
         "anker": [
           "material.journal.liste"
         ]
@@ -1160,7 +1340,8 @@
           "schirm": "ma-tab:plan",
           "anker": "ma-plan-naechste",
           "ankerArt": "data-anker",
-          "wert": "VT2609-B06 Nürnberg 13:00-19:00"
+          "wert": "VT2609-B06 Nürnberg 13:00-19:00",
+          "konto": "p-vt2609-m15"
         },
         {
           "profil": "lohn",
@@ -1181,6 +1362,19 @@
       ],
       "rezept": {
         "familie": "rz-el-schicht",
+        "schirm": "plan",
+        "schritte": [
+          {
+            "geh": "plan"
+          },
+          {
+            "klick": "wochenplan.karte",
+            "nav": true
+          },
+          {
+            "klick": ".btn-addp"
+          }
+        ],
         "anker": [
           "wochenplan.besetzung"
         ]
@@ -1266,6 +1460,18 @@
       ],
       "rezept": {
         "familie": "rz-ma-schicht",
+        "schirm": "ma:plan",
+        "schritte": [
+          {
+            "geh": "ma:plan"
+          },
+          {
+            "warte": "bestaetigung.zeile"
+          },
+          {
+            "klick": "bestaetigung.ja"
+          }
+        ],
         "anker": [
           "bestaetigung.zeile"
         ]
@@ -1353,6 +1559,18 @@
       ],
       "rezept": {
         "familie": "rz-ma-schicht",
+        "schirm": "ma:plan",
+        "schritte": [
+          {
+            "geh": "ma:plan"
+          },
+          {
+            "warte": "bestaetigung.zeile"
+          },
+          {
+            "klick": "bestaetigung.ja"
+          }
+        ],
         "anker": [
           "bestaetigung.zeile"
         ]
@@ -1440,6 +1658,18 @@
       ],
       "rezept": {
         "familie": "rz-ma-schicht",
+        "schirm": "ma:plan",
+        "schritte": [
+          {
+            "geh": "ma:plan"
+          },
+          {
+            "warte": "bestaetigung.zeile"
+          },
+          {
+            "klick": "bestaetigung.ja"
+          }
+        ],
         "anker": [
           "bestaetigung.zeile"
         ]
@@ -1467,7 +1697,7 @@
       "prosa": "Kraftstoff-Anfrage nr 19 pour M01, VT2609-B05 Darmstadt, 200 € · illisible puis Beleg nachreichen",
       "text": "M01 demande 200 € de Kraftstoff (Anfrage nr 19) pour sa Schicht sur VT2609-B05 Darmstadt (illisible puis Beleg nachreichen)",
       "tor": "kraftstoffRepository.einreichen",
-      "torOrt": "src/modules/kraftstoff/repository.js:2349",
+      "torOrt": "src/modules/kraftstoff/repository.js:2325",
       "knopf": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:793 « ⛽ Anfrage senden » (étape ⑤ du stepper, onglet Anträge ⛽ Kraftstoff)",
       "eingabe": {
         "nr": 19,
@@ -1517,6 +1747,39 @@
       ],
       "rezept": {
         "familie": "rz-ma-kraftstoff-anfrage",
+        "schirm": "ma:antr",
+        "schritte": [
+          {
+            "geh": "ma:antr"
+          },
+          {
+            "klick": "ma-antrag-kraftstoff",
+            "nav": true
+          },
+          {
+            "klick": "kraftstoff.schicht-heute-uebernehmen",
+            "nav": true
+          },
+          {
+            "klick": ".kfs-weiter",
+            "nav": true
+          },
+          {
+            "klick": ".kfs-weiter",
+            "nav": true
+          },
+          {
+            "klick": ".kfs-weiter",
+            "nav": true
+          },
+          {
+            "klick": ".kfs-weiter",
+            "nav": true
+          },
+          {
+            "klick": ".kfs .btn-prim:not(.kfs-weiter)"
+          }
+        ],
         "anker": [
           "kraftstoff.meine-anfragen"
         ]
@@ -1604,6 +1867,18 @@
       ],
       "rezept": {
         "familie": "rz-ma-schicht",
+        "schirm": "ma:plan",
+        "schritte": [
+          {
+            "geh": "ma:plan"
+          },
+          {
+            "warte": "bestaetigung.zeile"
+          },
+          {
+            "klick": "bestaetigung.ja"
+          }
+        ],
         "anker": [
           "bestaetigung.zeile"
         ]
@@ -1691,6 +1966,18 @@
       ],
       "rezept": {
         "familie": "rz-ma-schicht",
+        "schirm": "ma:plan",
+        "schritte": [
+          {
+            "geh": "ma:plan"
+          },
+          {
+            "warte": "bestaetigung.zeile"
+          },
+          {
+            "klick": "bestaetigung.ja"
+          }
+        ],
         "anker": [
           "bestaetigung.zeile"
         ]
@@ -1778,6 +2065,18 @@
       ],
       "rezept": {
         "familie": "rz-ma-schicht",
+        "schirm": "ma:plan",
+        "schritte": [
+          {
+            "geh": "ma:plan"
+          },
+          {
+            "warte": "bestaetigung.zeile"
+          },
+          {
+            "klick": "bestaetigung.ja"
+          }
+        ],
         "anker": [
           "bestaetigung.zeile"
         ]
@@ -1917,6 +2216,18 @@
       ],
       "rezept": {
         "familie": "rz-ma-schicht",
+        "schirm": "ma:plan",
+        "schritte": [
+          {
+            "geh": "ma:plan"
+          },
+          {
+            "warte": "bestaetigung.zeile"
+          },
+          {
+            "klick": "bestaetigung.ja"
+          }
+        ],
         "anker": [
           "bestaetigung.zeile"
         ]
@@ -2004,6 +2315,18 @@
       ],
       "rezept": {
         "familie": "rz-ma-schicht",
+        "schirm": "ma:plan",
+        "schritte": [
+          {
+            "geh": "ma:plan"
+          },
+          {
+            "warte": "bestaetigung.zeile"
+          },
+          {
+            "klick": "bestaetigung.ja"
+          }
+        ],
         "anker": [
           "bestaetigung.zeile"
         ]
@@ -2031,7 +2354,7 @@
       "prosa": "Kraftstoff-Anfrage nr 22 pour M07, VT2609-B06 Nürnberg, 250 € · exact",
       "text": "M07 demande 250 € de Kraftstoff (Anfrage nr 22) pour sa Schicht sur VT2609-B06 Nürnberg (exact)",
       "tor": "kraftstoffRepository.einreichen",
-      "torOrt": "src/modules/kraftstoff/repository.js:2349",
+      "torOrt": "src/modules/kraftstoff/repository.js:2325",
       "knopf": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:793 « ⛽ Anfrage senden » (étape ⑤ du stepper, onglet Anträge ⛽ Kraftstoff)",
       "eingabe": {
         "nr": 22,
@@ -2081,6 +2404,39 @@
       ],
       "rezept": {
         "familie": "rz-ma-kraftstoff-anfrage",
+        "schirm": "ma:antr",
+        "schritte": [
+          {
+            "geh": "ma:antr"
+          },
+          {
+            "klick": "ma-antrag-kraftstoff",
+            "nav": true
+          },
+          {
+            "klick": "kraftstoff.schicht-heute-uebernehmen",
+            "nav": true
+          },
+          {
+            "klick": ".kfs-weiter",
+            "nav": true
+          },
+          {
+            "klick": ".kfs-weiter",
+            "nav": true
+          },
+          {
+            "klick": ".kfs-weiter",
+            "nav": true
+          },
+          {
+            "klick": ".kfs-weiter",
+            "nav": true
+          },
+          {
+            "klick": ".kfs .btn-prim:not(.kfs-weiter)"
+          }
+        ],
         "anker": [
           "kraftstoff.meine-anfragen"
         ]
@@ -2168,6 +2524,18 @@
       ],
       "rezept": {
         "familie": "rz-ma-schicht",
+        "schirm": "ma:plan",
+        "schritte": [
+          {
+            "geh": "ma:plan"
+          },
+          {
+            "warte": "bestaetigung.zeile"
+          },
+          {
+            "klick": "bestaetigung.ja"
+          }
+        ],
         "anker": [
           "bestaetigung.zeile"
         ]
@@ -2255,6 +2623,18 @@
       ],
       "rezept": {
         "familie": "rz-ma-schicht",
+        "schirm": "ma:plan",
+        "schritte": [
+          {
+            "geh": "ma:plan"
+          },
+          {
+            "warte": "bestaetigung.zeile"
+          },
+          {
+            "klick": "bestaetigung.ja"
+          }
+        ],
         "anker": [
           "bestaetigung.zeile"
         ]
@@ -2282,7 +2662,7 @@
       "prosa": "Kraftstoff-Anfrage nr 23 pour M07, VT2609-B06 Nürnberg, 250 € · Beleg multiple",
       "text": "M07 demande 250 € de Kraftstoff (Anfrage nr 23) pour sa Schicht sur VT2609-B06 Nürnberg (Beleg multiple)",
       "tor": "kraftstoffRepository.einreichen",
-      "torOrt": "src/modules/kraftstoff/repository.js:2349",
+      "torOrt": "src/modules/kraftstoff/repository.js:2325",
       "knopf": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:793 « ⛽ Anfrage senden » (étape ⑤ du stepper, onglet Anträge ⛽ Kraftstoff)",
       "eingabe": {
         "nr": 23,
@@ -2332,6 +2712,39 @@
       ],
       "rezept": {
         "familie": "rz-ma-kraftstoff-anfrage",
+        "schirm": "ma:antr",
+        "schritte": [
+          {
+            "geh": "ma:antr"
+          },
+          {
+            "klick": "ma-antrag-kraftstoff",
+            "nav": true
+          },
+          {
+            "klick": "kraftstoff.schicht-heute-uebernehmen",
+            "nav": true
+          },
+          {
+            "klick": ".kfs-weiter",
+            "nav": true
+          },
+          {
+            "klick": ".kfs-weiter",
+            "nav": true
+          },
+          {
+            "klick": ".kfs-weiter",
+            "nav": true
+          },
+          {
+            "klick": ".kfs-weiter",
+            "nav": true
+          },
+          {
+            "klick": ".kfs .btn-prim:not(.kfs-weiter)"
+          }
+        ],
         "anker": [
           "kraftstoff.meine-anfragen"
         ]
@@ -2419,6 +2832,18 @@
       ],
       "rezept": {
         "familie": "rz-ma-schicht",
+        "schirm": "ma:plan",
+        "schritte": [
+          {
+            "geh": "ma:plan"
+          },
+          {
+            "warte": "bestaetigung.zeile"
+          },
+          {
+            "klick": "bestaetigung.ja"
+          }
+        ],
         "anker": [
           "bestaetigung.zeile"
         ]
@@ -2562,6 +2987,18 @@
       ],
       "rezept": {
         "familie": "rz-ma-schicht",
+        "schirm": "ma:plan",
+        "schritte": [
+          {
+            "geh": "ma:plan"
+          },
+          {
+            "warte": "bestaetigung.zeile"
+          },
+          {
+            "klick": "bestaetigung.ja"
+          }
+        ],
         "anker": [
           "bestaetigung.zeile"
         ]
@@ -2589,7 +3026,7 @@
       "prosa": "Kraftstoff-Anfrage nr 29 pour M13, VT2609-B04 Saarbrücken · véhicule TÜV expiré → refus",
       "text": "M13 tente la Kraftstoff-Anfrage nr 29 pour VT2609-B04 Saarbrücken : le véhicule a son TÜV expiré, la porte refuse",
       "tor": "kraftstoffRepository.einreichen",
-      "torOrt": "src/modules/kraftstoff/repository.js:2349",
+      "torOrt": "src/modules/kraftstoff/repository.js:2325",
       "knopf": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:793 « ⛽ Anfrage senden » (étape ⑤ du stepper, onglet Anträge ⛽ Kraftstoff)",
       "eingabe": {
         "nr": 29,
@@ -2644,6 +3081,7 @@
       "rezept": {
         "familie": "rz-ma-kraftstoff-anfrage",
         "anker": [
+          ".kfs .btn-prim:not(.kfs-weiter)",
           "kraftstoff.meine-anfragen"
         ]
       },
@@ -2721,8 +3159,14 @@
         "spielbar": true
       },
       "rezept": {
-        "anker": [
-          "fp.fahrzeuge"
+        "schirm": "ma:heute",
+        "schritte": [
+          {
+            "geh": "ma:heute"
+          },
+          {
+            "klick": ".btn-prim"
+          }
         ]
       }
     },
@@ -2870,7 +3314,7 @@
       "prosa": "Beleg nr 7 contrôlé : 350 €",
       "text": "Le Kraftstoff contrôle le Tankbeleg de l'Anfrage nr 7 (M06) : 350 €",
       "tor": "kraftstoffRepository.belegPruefen",
-      "torOrt": "src/modules/kraftstoff/repository.js:2534",
+      "torOrt": "src/modules/kraftstoff/repository.js:2510",
       "knopf": "src/modules/kraftstoff/components/LeitstandBelege.jsx:161 « ✓ Eingabe behalten »",
       "eingabe": {
         "nr": 7,
@@ -2909,7 +3353,8 @@
           "schirm": "ma-tab:antr › Kraftstoff",
           "anker": "kraftstoff.meine-anfragen",
           "ankerArt": "data-anker",
-          "zustand": "geprüft"
+          "zustand": "geprüft",
+          "konto": "p-vt2609-m06"
         },
         {
           "profil": "statistiker",
@@ -2932,6 +3377,22 @@
       ],
       "rezept": {
         "familie": "rz-ks-beleg-pruefen",
+        "schirm": "fuel › Belege",
+        "schritte": [
+          {
+            "geh": "fuel"
+          },
+          {
+            "klick": "kraftstoff.leitstand",
+            "nav": true
+          },
+          {
+            "warte": "kraftstoff.beleg"
+          },
+          {
+            "klick": "kraftstoff.beleg-uebernehmen"
+          }
+        ],
         "anker": [
           "kraftstoff.reiter-belege"
         ]
@@ -3011,7 +3472,7 @@
       "prosa": "Beleg nr 11 contrôlé : 400 €",
       "text": "Le Kraftstoff contrôle le Tankbeleg de l'Anfrage nr 11 (M08) : 400 €",
       "tor": "kraftstoffRepository.belegPruefen",
-      "torOrt": "src/modules/kraftstoff/repository.js:2534",
+      "torOrt": "src/modules/kraftstoff/repository.js:2510",
       "knopf": "src/modules/kraftstoff/components/LeitstandBelege.jsx:161 « ✓ Eingabe behalten »",
       "eingabe": {
         "nr": 11,
@@ -3050,7 +3511,8 @@
           "schirm": "ma-tab:antr › Kraftstoff",
           "anker": "kraftstoff.meine-anfragen",
           "ankerArt": "data-anker",
-          "zustand": "geprüft"
+          "zustand": "geprüft",
+          "konto": "p-vt2609-m08"
         },
         {
           "profil": "statistiker",
@@ -3073,6 +3535,22 @@
       ],
       "rezept": {
         "familie": "rz-ks-beleg-pruefen",
+        "schirm": "fuel › Belege",
+        "schritte": [
+          {
+            "geh": "fuel"
+          },
+          {
+            "klick": "kraftstoff.leitstand",
+            "nav": true
+          },
+          {
+            "warte": "kraftstoff.beleg"
+          },
+          {
+            "klick": "kraftstoff.beleg-uebernehmen"
+          }
+        ],
         "anker": [
           "kraftstoff.reiter-belege"
         ]
@@ -3147,8 +3625,18 @@
         "spielbar": true
       },
       "rezept": {
-        "anker": [
-          "einsatzleiter-durch-klaerung-lohn"
+        "schirm": "lohnauto › Klärung",
+        "schritte": [
+          {
+            "geh": "lohnauto"
+          },
+          {
+            "klick": ".seg button:nth-of-type(6)",
+            "nav": true
+          },
+          {
+            "klick": ".btn-mini"
+          }
         ]
       }
     },
@@ -3165,7 +3653,7 @@
       "prosa": "Schulung de M09 enregistrée (8 h)",
       "text": "La Verwaltung enregistre la Schulung de M09 (Mehmet Yıldız), 8 h, le 03.12",
       "tor": "verwaltungRepository.schulungSpeichern",
-      "torOrt": "src/modules/verwaltung/repository.js:3119",
+      "torOrt": "src/modules/verwaltung/repository.js:3074",
       "knopf": "src/modules/verwaltung/components/VerwaltungBereich.jsx:1326 « ＋ Schulung »",
       "eingabe": {
         "maId": "m09",
@@ -3193,7 +3681,8 @@
           "profil": "mitarbeiter",
           "schirm": "ma-tab:profil › MEINE UNTERWEISUNGEN & SCHULUNGEN",
           "anker": "mitarbeiter-stunden",
-          "ankerArt": "be"
+          "ankerArt": "be",
+          "konto": "p-vt2609-m09"
         },
         {
           "profil": "einsatzleiter",
@@ -3221,11 +3710,18 @@
       ],
       "rezept": {
         "familie": "rz-vw-schulung",
-        "anker": [
-          "verwaltung-schulung-anlegen",
-          "mitarbeiter-stunden",
-          "wochenplan.besetzung",
-          "lohn-monat-ouvrir"
+        "schirm": "schulungen",
+        "schritte": [
+          {
+            "geh": "schulungen"
+          },
+          {
+            "klick": ".btn-ghost.sm.no-print",
+            "nav": true
+          },
+          {
+            "klick": ".fp-einst-btn"
+          }
         ]
       },
       "banc": {
@@ -3310,10 +3806,18 @@
         "spielbar": true
       },
       "rezept": {
-        "anker": [
-          "lohn-nachweis-pdf",
-          "mitarbeiter-stunden",
-          "verlauf.liste"
+        "schirm": "lohnauto › Nachweis",
+        "schritte": [
+          {
+            "geh": "lohnauto"
+          },
+          {
+            "klick": ".seg button:nth-of-type(3)",
+            "nav": true
+          },
+          {
+            "klick": ".btn-ghost.sm.no-print"
+          }
         ]
       }
     },
@@ -3385,7 +3889,7 @@
       "prosa": "Lohnabzug proposé pour M02 : 30 € ; le Lohn confirme",
       "text": "Le Kraftstoff propose de retenir 30 € sur le salaire de M02 (dette de carburant)",
       "tor": "kraftstoffRepository.lohnabzugVorschlagen",
-      "torOrt": "src/modules/kraftstoff/repository.js:2565",
+      "torOrt": "src/modules/kraftstoff/repository.js:2541",
       "knopf": "src/modules/kraftstoff/components/LeitstandBelege.jsx:530 « 💶 Vom Lohn abziehen »",
       "eingabe": {
         "maId": "m02",
@@ -3436,6 +3940,25 @@
       ],
       "rezept": {
         "familie": "rz-ks-lohnabzug",
+        "schirm": "fuel",
+        "schritte": [
+          {
+            "geh": "fuel"
+          },
+          {
+            "klick": "kraftstoff.leitstand",
+            "nav": true
+          },
+          {
+            "warte": "kraftstoff.saldo"
+          },
+          {
+            "klick": "[data-anker=\"kraftstoff.saldo\"] .btn-ghost"
+          },
+          {
+            "bestaetige": true
+          }
+        ],
         "anker": [
           "kraftstoff.saldo"
         ]
@@ -3506,7 +4029,7 @@
       "prosa": "Anfrage nr 19 libérée : 200 €",
       "text": "Le Kraftstoff libère l'Anfrage nr 19 de M01 : 200 €",
       "tor": "kraftstoffRepository.annehmen",
-      "torOrt": "src/modules/kraftstoff/repository.js:2504",
+      "torOrt": "src/modules/kraftstoff/repository.js:2480",
       "knopf": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx:421 « ✓ Annehmen » (Bearbeitungs-Notiz et montant)",
       "eingabe": {
         "nr": 19,
@@ -3530,13 +4053,15 @@
           "anker": "kraftstoff.meine-anfragen",
           "ankerArt": "data-anker",
           "zustand": "freigegeben",
-          "wert": "200 €"
+          "wert": "200 €",
+          "konto": "p-vt2609-m01"
         },
         {
           "profil": "mitarbeiter",
           "schirm": "ma-tab:heute",
           "anker": "schale-glocke",
-          "ankerArt": "data-anker"
+          "ankerArt": "data-anker",
+          "konto": "p-vt2609-m01"
         },
         {
           "profil": "statistiker",
@@ -3559,6 +4084,22 @@
       ],
       "rezept": {
         "familie": "rz-ks-freigabe",
+        "schirm": "fuel",
+        "schritte": [
+          {
+            "geh": "fuel"
+          },
+          {
+            "klick": "kraftstoff.leitstand",
+            "nav": true
+          },
+          {
+            "warte": "kraftstoff.anfrage"
+          },
+          {
+            "klick": "kraftstoff.anfrage.annehmen"
+          }
+        ],
         "anker": [
           "kraftstoff.reiter-anfragen"
         ]
@@ -3586,7 +4127,7 @@
       "prosa": "Anfrage nr 22 libérée : 250 €",
       "text": "Le Kraftstoff libère l'Anfrage nr 22 de M07 : 250 €",
       "tor": "kraftstoffRepository.annehmen",
-      "torOrt": "src/modules/kraftstoff/repository.js:2504",
+      "torOrt": "src/modules/kraftstoff/repository.js:2480",
       "knopf": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx:421 « ✓ Annehmen » (Bearbeitungs-Notiz et montant)",
       "eingabe": {
         "nr": 22,
@@ -3610,13 +4151,15 @@
           "anker": "kraftstoff.meine-anfragen",
           "ankerArt": "data-anker",
           "zustand": "freigegeben",
-          "wert": "250 €"
+          "wert": "250 €",
+          "konto": "p-vt2609-m07"
         },
         {
           "profil": "mitarbeiter",
           "schirm": "ma-tab:heute",
           "anker": "schale-glocke",
-          "ankerArt": "data-anker"
+          "ankerArt": "data-anker",
+          "konto": "p-vt2609-m07"
         },
         {
           "profil": "statistiker",
@@ -3639,6 +4182,22 @@
       ],
       "rezept": {
         "familie": "rz-ks-freigabe",
+        "schirm": "fuel",
+        "schritte": [
+          {
+            "geh": "fuel"
+          },
+          {
+            "klick": "kraftstoff.leitstand",
+            "nav": true
+          },
+          {
+            "warte": "kraftstoff.anfrage"
+          },
+          {
+            "klick": "kraftstoff.anfrage.annehmen"
+          }
+        ],
         "anker": [
           "kraftstoff.reiter-anfragen"
         ]
@@ -3666,7 +4225,7 @@
       "prosa": "Anfrage nr 23 libérée : 250 €",
       "text": "Le Kraftstoff libère l'Anfrage nr 23 de M07 : 250 €",
       "tor": "kraftstoffRepository.annehmen",
-      "torOrt": "src/modules/kraftstoff/repository.js:2504",
+      "torOrt": "src/modules/kraftstoff/repository.js:2480",
       "knopf": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx:421 « ✓ Annehmen » (Bearbeitungs-Notiz et montant)",
       "eingabe": {
         "nr": 23,
@@ -3690,13 +4249,15 @@
           "anker": "kraftstoff.meine-anfragen",
           "ankerArt": "data-anker",
           "zustand": "freigegeben",
-          "wert": "250 €"
+          "wert": "250 €",
+          "konto": "p-vt2609-m07"
         },
         {
           "profil": "mitarbeiter",
           "schirm": "ma-tab:heute",
           "anker": "schale-glocke",
-          "ankerArt": "data-anker"
+          "ankerArt": "data-anker",
+          "konto": "p-vt2609-m07"
         },
         {
           "profil": "statistiker",
@@ -3719,6 +4280,22 @@
       ],
       "rezept": {
         "familie": "rz-ks-freigabe",
+        "schirm": "fuel",
+        "schritte": [
+          {
+            "geh": "fuel"
+          },
+          {
+            "klick": "kraftstoff.leitstand",
+            "nav": true
+          },
+          {
+            "warte": "kraftstoff.anfrage"
+          },
+          {
+            "klick": "kraftstoff.anfrage.annehmen"
+          }
+        ],
         "anker": [
           "kraftstoff.reiter-anfragen"
         ]
@@ -3746,7 +4323,7 @@
       "prosa": "Lohnabzug proposé pour M02 : 30 € ; le Lohn confirme",
       "text": "Le Lohn confirme la retenue Kraftstoff de 30 € pour M02, au mois où le Kraftstoff l'a proposée",
       "tor": "kraftstoffRepository.lohnabzugBestaetigen",
-      "torOrt": "src/modules/kraftstoff/repository.js:2566",
+      "torOrt": "src/modules/kraftstoff/repository.js:2542",
       "knopf": "src/modules/lohn/components/LohnabzuegeTab.jsx:140 « 💶 Abzug bestätigen »",
       "eingabe": {
         "maId": "m02",
@@ -3781,7 +4358,8 @@
           "profil": "mitarbeiter",
           "schirm": "ma-tab:heute",
           "anker": "schale-glocke",
-          "ankerArt": "data-anker"
+          "ankerArt": "data-anker",
+          "konto": "p-vt2609-m02"
         }
       ],
       "kontrollen": [
@@ -3798,6 +4376,22 @@
       ],
       "rezept": {
         "familie": "rz-lohn-lohnabzug-bestaetigen",
+        "schirm": "lohnauto › Abzüge",
+        "schritte": [
+          {
+            "geh": "lohnauto"
+          },
+          {
+            "klick": ".seg button:nth-of-type(5)",
+            "nav": true
+          },
+          {
+            "klick": ".btn-prim.sm"
+          },
+          {
+            "bestaetige": true
+          }
+        ],
         "anker": [
           "lohn.export-gesamt"
         ]
@@ -3825,7 +4419,7 @@
       "prosa": "Beleg nr 26 contrôlé : 300 €",
       "text": "Le Kraftstoff contrôle le Tankbeleg de l'Anfrage nr 26 (M04) : 300 €",
       "tor": "kraftstoffRepository.belegPruefen",
-      "torOrt": "src/modules/kraftstoff/repository.js:2534",
+      "torOrt": "src/modules/kraftstoff/repository.js:2510",
       "knopf": "src/modules/kraftstoff/components/LeitstandBelege.jsx:161 « ✓ Eingabe behalten »",
       "eingabe": {
         "nr": 26,
@@ -3864,7 +4458,8 @@
           "schirm": "ma-tab:antr › Kraftstoff",
           "anker": "kraftstoff.meine-anfragen",
           "ankerArt": "data-anker",
-          "zustand": "geprüft"
+          "zustand": "geprüft",
+          "konto": "p-vt2609-m04"
         },
         {
           "profil": "statistiker",
@@ -3887,6 +4482,22 @@
       ],
       "rezept": {
         "familie": "rz-ks-beleg-pruefen",
+        "schirm": "fuel › Belege",
+        "schritte": [
+          {
+            "geh": "fuel"
+          },
+          {
+            "klick": "kraftstoff.leitstand",
+            "nav": true
+          },
+          {
+            "warte": "kraftstoff.beleg"
+          },
+          {
+            "klick": "kraftstoff.beleg-uebernehmen"
+          }
+        ],
         "anker": [
           "kraftstoff.reiter-belege"
         ]
@@ -3944,7 +4555,8 @@
           "profil": "mitarbeiter",
           "schirm": "ma-tab:antr › Kraftstoff",
           "anker": "kraftstoff.meine-anfragen",
-          "ankerArt": "data-anker"
+          "ankerArt": "data-anker",
+          "konto": "p-vt2609-m13"
         }
       ],
       "kontrollen": [],
@@ -4026,6 +4638,21 @@
       ],
       "rezept": {
         "familie": "rz-mat-verlust",
+        "schirm": "matverfolgung › Journal",
+        "schritte": [
+          {
+            "geh": "matverfolgung"
+          },
+          {
+            "warte": "material.journal.liste"
+          },
+          {
+            "klick": ".linkbtn.no-print"
+          },
+          {
+            "bestaetige": true
+          }
+        ],
         "anker": [
           "material.journal.liste"
         ]
@@ -4078,7 +4705,8 @@
           "profil": "mitarbeiter",
           "schirm": "ma-tab:stunden",
           "anker": "mitarbeiter-stunden",
-          "ankerArt": "be"
+          "ankerArt": "be",
+          "konto": "p-vt2609-m01"
         },
         {
           "profil": "gf",
@@ -4108,9 +4736,17 @@
         "spielbar": true
       },
       "rezept": {
-        "anker": [
-          "tr.lm-det",
-          "mitarbeiter-stunden"
+        "schirm": "lohnmonat",
+        "schritte": [
+          {
+            "geh": "lohnmonat"
+          },
+          {
+            "klick": ".lohn-zeile-freigeben"
+          },
+          {
+            "bestaetige": true
+          }
         ]
       }
     },
@@ -4134,8 +4770,8 @@
       },
       "erwartet": {
         "ergebnis": "refus",
-        "motif": "Lohn-Freigabe gesperrt: Andrei Popescu — <Dokumenttyp> (abgelaufen)",
-        "motifOrt": "src/modules/lohn/repository.js:319"
+        "motif": "Lohn-Freigabe gesperrt: Andrei Popescu",
+        "motifOrt": "src/modules/lohn/repository.js:318"
       },
       "lesen": [
         {
@@ -4171,8 +4807,7 @@
       },
       "rezept": {
         "anker": [
-          "tr.lm-det",
-          "verwaltung-dokument-pruefen"
+          ".lohn-zeile-freigeben"
         ]
       }
     },
@@ -4240,6 +4875,21 @@
       ],
       "rezept": {
         "familie": "rz-mat-verlust",
+        "schirm": "matverfolgung › Journal",
+        "schritte": [
+          {
+            "geh": "matverfolgung"
+          },
+          {
+            "warte": "material.journal.liste"
+          },
+          {
+            "klick": ".linkbtn.no-print"
+          },
+          {
+            "bestaetige": true
+          }
+        ],
         "anker": [
           "material.journal.liste"
         ]
@@ -4271,8 +4921,8 @@
       },
       "erwartet": {
         "ergebnis": "refus",
-        "motif": "Lohn-Freigabe wartet auf Klärung: K-2026-11-…",
-        "motifOrt": "src/modules/lohn/repository.js:253"
+        "motif": "Lohn-Freigabe wartet auf Klärung:",
+        "motifOrt": "src/modules/lohn/repository.js:252"
       },
       "lesen": [
         {
@@ -4308,8 +4958,7 @@
       },
       "rezept": {
         "anker": [
-          "tr.lm-det",
-          "lohn-klaerung-anlegen"
+          ".lohn-zeile-freigeben"
         ]
       }
     },
@@ -4389,6 +5038,18 @@
       ],
       "rezept": {
         "familie": "rz-fg-team",
+        "schirm": "fahrgemeinschaft",
+        "schritte": [
+          {
+            "geh": "fahrgemeinschaft"
+          },
+          {
+            "warte": "fg.vorschlag"
+          },
+          {
+            "klick": "fg.vorschlag-bestaetigen"
+          }
+        ],
         "anker": [
           "fg.vorschlaege",
           "fg.bestaetigen"
@@ -4477,6 +5138,18 @@
       ],
       "rezept": {
         "familie": "rz-fg-team",
+        "schirm": "fahrgemeinschaft",
+        "schritte": [
+          {
+            "geh": "fahrgemeinschaft"
+          },
+          {
+            "warte": "fg.vorschlag"
+          },
+          {
+            "klick": "fg.vorschlag-bestaetigen"
+          }
+        ],
         "anker": [
           "fg.vorschlaege",
           "fg.bestaetigen"
@@ -4545,9 +5218,14 @@
       ],
       "rezept": {
         "familie": "rz-ma-fahrgemeinschaft",
-        "anker": [
-          "fg.vorschlag",
-          "mitarbeiter-fahrgemeinschaft"
+        "schirm": "ma:heute",
+        "schritte": [
+          {
+            "geh": "ma:heute"
+          },
+          {
+            "klick": ".btn-ghost.sm"
+          }
         ]
       },
       "nach": [
@@ -4636,6 +5314,18 @@
       ],
       "rezept": {
         "familie": "rz-fg-team",
+        "schirm": "fahrgemeinschaft",
+        "schritte": [
+          {
+            "geh": "fahrgemeinschaft"
+          },
+          {
+            "warte": "fg.vorschlag"
+          },
+          {
+            "klick": "fg.vorschlag-bestaetigen"
+          }
+        ],
         "anker": [
           "fg.vorschlaege",
           "fg.bestaetigen"
@@ -4704,9 +5394,14 @@
       ],
       "rezept": {
         "familie": "rz-ma-fahrgemeinschaft",
-        "anker": [
-          "fg.vorschlag",
-          "mitarbeiter-fahrgemeinschaft"
+        "schirm": "ma:heute",
+        "schritte": [
+          {
+            "geh": "ma:heute"
+          },
+          {
+            "klick": ".btn-ghost.sm"
+          }
         ]
       },
       "nach": [
@@ -4775,9 +5470,14 @@
       ],
       "rezept": {
         "familie": "rz-ma-fahrgemeinschaft",
-        "anker": [
-          "fg.vorschlag",
-          "mitarbeiter-fahrgemeinschaft"
+        "schirm": "ma:heute",
+        "schritte": [
+          {
+            "geh": "ma:heute"
+          },
+          {
+            "klick": ".btn-ghost.sm"
+          }
         ]
       },
       "nach": [
@@ -4866,6 +5566,18 @@
       ],
       "rezept": {
         "familie": "rz-fg-team",
+        "schirm": "fahrgemeinschaft",
+        "schritte": [
+          {
+            "geh": "fahrgemeinschaft"
+          },
+          {
+            "warte": "fg.vorschlag"
+          },
+          {
+            "klick": "fg.vorschlag-bestaetigen"
+          }
+        ],
         "anker": [
           "fg.vorschlaege",
           "fg.bestaetigen"
@@ -4934,9 +5646,14 @@
       ],
       "rezept": {
         "familie": "rz-ma-fahrgemeinschaft",
-        "anker": [
-          "fg.vorschlag",
-          "mitarbeiter-fahrgemeinschaft"
+        "schirm": "ma:heute",
+        "schritte": [
+          {
+            "geh": "ma:heute"
+          },
+          {
+            "klick": ".btn-ghost.sm"
+          }
         ]
       },
       "nach": [
@@ -5005,9 +5722,14 @@
       ],
       "rezept": {
         "familie": "rz-ma-fahrgemeinschaft",
-        "anker": [
-          "fg.vorschlag",
-          "mitarbeiter-fahrgemeinschaft"
+        "schirm": "ma:heute",
+        "schritte": [
+          {
+            "geh": "ma:heute"
+          },
+          {
+            "klick": ".btn-ghost.sm"
+          }
         ]
       },
       "nach": [
@@ -5096,6 +5818,18 @@
       ],
       "rezept": {
         "familie": "rz-fg-team",
+        "schirm": "fahrgemeinschaft",
+        "schritte": [
+          {
+            "geh": "fahrgemeinschaft"
+          },
+          {
+            "warte": "fg.vorschlag"
+          },
+          {
+            "klick": "fg.vorschlag-bestaetigen"
+          }
+        ],
         "anker": [
           "fg.vorschlaege",
           "fg.bestaetigen"
@@ -5164,9 +5898,14 @@
       ],
       "rezept": {
         "familie": "rz-ma-fahrgemeinschaft",
-        "anker": [
-          "fg.vorschlag",
-          "mitarbeiter-fahrgemeinschaft"
+        "schirm": "ma:heute",
+        "schritte": [
+          {
+            "geh": "ma:heute"
+          },
+          {
+            "klick": ".btn-ghost.sm"
+          }
         ]
       },
       "nach": [
@@ -5235,9 +5974,14 @@
       ],
       "rezept": {
         "familie": "rz-ma-fahrgemeinschaft",
-        "anker": [
-          "fg.vorschlag",
-          "mitarbeiter-fahrgemeinschaft"
+        "schirm": "ma:heute",
+        "schritte": [
+          {
+            "geh": "ma:heute"
+          },
+          {
+            "klick": ".btn-ghost.sm"
+          }
         ]
       },
       "nach": [
@@ -5339,12 +6083,22 @@
       },
       "notiz": "Le sol du 08.10 ne porte aucune Kondition datée (orakel.json#lohnkonditionenDatiert : seme false) : l'oracle re-dérivé par le lot K3 doit la porter pour que le banc juge décembre.",
       "rezept": {
-        "anker": [
-          "lohn-stundenloehne",
-          "tr.lm-det",
-          "lohn-nachweis-pdf",
-          "lohn-export-datev",
-          "wirtschaft.kosten"
+        "schirm": "lohnauto › Konditionen",
+        "schritte": [
+          {
+            "geh": "lohnauto"
+          },
+          {
+            "klick": ".seg button:nth-of-type(7)",
+            "nav": true
+          },
+          {
+            "klick": "kondition.neu",
+            "nav": true
+          },
+          {
+            "klick": "kondition.speichern"
+          }
         ]
       }
     },
@@ -5404,9 +6158,14 @@
       ],
       "rezept": {
         "familie": "rz-ma-fahrgemeinschaft",
-        "anker": [
-          "fg.vorschlag",
-          "mitarbeiter-fahrgemeinschaft"
+        "schirm": "ma:heute",
+        "schritte": [
+          {
+            "geh": "ma:heute"
+          },
+          {
+            "klick": ".btn-ghost.sm"
+          }
         ]
       },
       "nach": [
@@ -5475,9 +6234,14 @@
       ],
       "rezept": {
         "familie": "rz-ma-fahrgemeinschaft",
-        "anker": [
-          "fg.vorschlag",
-          "mitarbeiter-fahrgemeinschaft"
+        "schirm": "ma:heute",
+        "schritte": [
+          {
+            "geh": "ma:heute"
+          },
+          {
+            "klick": ".btn-ghost.sm"
+          }
         ]
       },
       "nach": [
@@ -5555,9 +6319,17 @@
       ],
       "rezept": {
         "familie": "rz-ma-fahrgemeinschaft",
-        "anker": [
-          "fg.reiter-probleme",
-          "wochenplan.besetzung"
+        "schirm": "ma:heute",
+        "schritte": [
+          {
+            "geh": "ma:heute"
+          },
+          {
+            "klick": ".btn-ghost.sm"
+          },
+          {
+            "bestaetige": true
+          }
         ]
       },
       "nach": [
@@ -5659,12 +6431,22 @@
       },
       "notiz": "Le sol du 08.10 ne porte aucune Kondition datée (orakel.json#lohnkonditionenDatiert : seme false) : l'oracle re-dérivé par le lot K3 doit la porter pour que le banc juge décembre.",
       "rezept": {
-        "anker": [
-          "lohn-stundenloehne",
-          "tr.lm-det",
-          "lohn-nachweis-pdf",
-          "lohn-export-datev",
-          "wirtschaft.kosten"
+        "schirm": "lohnauto › Konditionen",
+        "schritte": [
+          {
+            "geh": "lohnauto"
+          },
+          {
+            "klick": ".seg button:nth-of-type(7)",
+            "nav": true
+          },
+          {
+            "klick": "kondition.neu",
+            "nav": true
+          },
+          {
+            "klick": "kondition.speichern"
+          }
         ]
       }
     },
@@ -5961,7 +6743,8 @@
           "profil": "mitarbeiter",
           "schirm": "ma-tab:stunden",
           "anker": "mitarbeiter-stunden",
-          "ankerArt": "be"
+          "ankerArt": "be",
+          "konto": "p-vt2609-m01"
         }
       ],
       "kontrollen": [
@@ -5979,6 +6762,23 @@
       ],
       "rezept": {
         "familie": "rz-lohn-buero",
+        "schirm": "lohnauto › Büro",
+        "schritte": [
+          {
+            "geh": "lohnauto"
+          },
+          {
+            "klick": ".seg button:nth-of-type(4)",
+            "nav": true
+          },
+          {
+            "fuelle": "buero-erfassung-tag",
+            "wert": "$eingabe.datum"
+          },
+          {
+            "klick": "section:has([data-anker=\"buero-erfassungsart\"]) .btn-prim"
+          }
+        ],
         "anker": [
           "buero-erfassung-tag"
         ]
@@ -6048,6 +6848,19 @@
       ],
       "rezept": {
         "familie": "rz-lohn-buero",
+        "schirm": "lohnauto › Büro",
+        "schritte": [
+          {
+            "geh": "lohnauto"
+          },
+          {
+            "klick": ".seg button:nth-of-type(4)",
+            "nav": true
+          },
+          {
+            "klick": "td .btn-mini"
+          }
+        ],
         "anker": [
           "buero-erfassung-tag"
         ]
@@ -6111,7 +6924,8 @@
           "profil": "mitarbeiter",
           "schirm": "ma-tab:stunden",
           "anker": "mitarbeiter-stunden",
-          "ankerArt": "be"
+          "ankerArt": "be",
+          "konto": "p-vt2609-m02"
         }
       ],
       "kontrollen": [
@@ -6129,6 +6943,23 @@
       ],
       "rezept": {
         "familie": "rz-lohn-buero",
+        "schirm": "lohnauto › Büro",
+        "schritte": [
+          {
+            "geh": "lohnauto"
+          },
+          {
+            "klick": ".seg button:nth-of-type(4)",
+            "nav": true
+          },
+          {
+            "fuelle": "buero-erfassung-tag",
+            "wert": "$eingabe.datum"
+          },
+          {
+            "klick": "section:has([data-anker=\"buero-erfassungsart\"]) .btn-prim"
+          }
+        ],
         "anker": [
           "buero-erfassung-tag"
         ]
@@ -6198,6 +7029,19 @@
       ],
       "rezept": {
         "familie": "rz-lohn-buero",
+        "schirm": "lohnauto › Büro",
+        "schritte": [
+          {
+            "geh": "lohnauto"
+          },
+          {
+            "klick": ".seg button:nth-of-type(4)",
+            "nav": true
+          },
+          {
+            "klick": "td .btn-mini"
+          }
+        ],
         "anker": [
           "buero-erfassung-tag"
         ]
@@ -6261,7 +7105,8 @@
           "profil": "mitarbeiter",
           "schirm": "ma-tab:stunden",
           "anker": "mitarbeiter-stunden",
-          "ankerArt": "be"
+          "ankerArt": "be",
+          "konto": "p-vt2609-m04"
         }
       ],
       "kontrollen": [
@@ -6279,6 +7124,23 @@
       ],
       "rezept": {
         "familie": "rz-lohn-buero",
+        "schirm": "lohnauto › Büro",
+        "schritte": [
+          {
+            "geh": "lohnauto"
+          },
+          {
+            "klick": ".seg button:nth-of-type(4)",
+            "nav": true
+          },
+          {
+            "fuelle": "buero-erfassung-tag",
+            "wert": "$eingabe.datum"
+          },
+          {
+            "klick": "section:has([data-anker=\"buero-erfassungsart\"]) .btn-prim"
+          }
+        ],
         "anker": [
           "buero-erfassung-tag"
         ]
@@ -6348,6 +7210,19 @@
       ],
       "rezept": {
         "familie": "rz-lohn-buero",
+        "schirm": "lohnauto › Büro",
+        "schritte": [
+          {
+            "geh": "lohnauto"
+          },
+          {
+            "klick": ".seg button:nth-of-type(4)",
+            "nav": true
+          },
+          {
+            "klick": "td .btn-mini"
+          }
+        ],
         "anker": [
           "buero-erfassung-tag"
         ]
@@ -6411,7 +7286,8 @@
           "profil": "mitarbeiter",
           "schirm": "ma-tab:stunden",
           "anker": "mitarbeiter-stunden",
-          "ankerArt": "be"
+          "ankerArt": "be",
+          "konto": "p-vt2609-m05"
         }
       ],
       "kontrollen": [
@@ -6429,6 +7305,23 @@
       ],
       "rezept": {
         "familie": "rz-lohn-buero",
+        "schirm": "lohnauto › Büro",
+        "schritte": [
+          {
+            "geh": "lohnauto"
+          },
+          {
+            "klick": ".seg button:nth-of-type(4)",
+            "nav": true
+          },
+          {
+            "fuelle": "buero-erfassung-tag",
+            "wert": "$eingabe.datum"
+          },
+          {
+            "klick": "section:has([data-anker=\"buero-erfassungsart\"]) .btn-prim"
+          }
+        ],
         "anker": [
           "buero-erfassung-tag"
         ]
@@ -6498,6 +7391,19 @@
       ],
       "rezept": {
         "familie": "rz-lohn-buero",
+        "schirm": "lohnauto › Büro",
+        "schritte": [
+          {
+            "geh": "lohnauto"
+          },
+          {
+            "klick": ".seg button:nth-of-type(4)",
+            "nav": true
+          },
+          {
+            "klick": "td .btn-mini"
+          }
+        ],
         "anker": [
           "buero-erfassung-tag"
         ]
@@ -6561,7 +7467,8 @@
           "profil": "mitarbeiter",
           "schirm": "ma-tab:stunden",
           "anker": "mitarbeiter-stunden",
-          "ankerArt": "be"
+          "ankerArt": "be",
+          "konto": "p-vt2609-m06"
         }
       ],
       "kontrollen": [
@@ -6579,6 +7486,23 @@
       ],
       "rezept": {
         "familie": "rz-lohn-buero",
+        "schirm": "lohnauto › Büro",
+        "schritte": [
+          {
+            "geh": "lohnauto"
+          },
+          {
+            "klick": ".seg button:nth-of-type(4)",
+            "nav": true
+          },
+          {
+            "fuelle": "buero-erfassung-tag",
+            "wert": "$eingabe.datum"
+          },
+          {
+            "klick": "section:has([data-anker=\"buero-erfassungsart\"]) .btn-prim"
+          }
+        ],
         "anker": [
           "buero-erfassung-tag"
         ]
@@ -6648,6 +7572,19 @@
       ],
       "rezept": {
         "familie": "rz-lohn-buero",
+        "schirm": "lohnauto › Büro",
+        "schritte": [
+          {
+            "geh": "lohnauto"
+          },
+          {
+            "klick": ".seg button:nth-of-type(4)",
+            "nav": true
+          },
+          {
+            "klick": "td .btn-mini"
+          }
+        ],
         "anker": [
           "buero-erfassung-tag"
         ]
@@ -6711,7 +7648,8 @@
           "profil": "mitarbeiter",
           "schirm": "ma-tab:stunden",
           "anker": "mitarbeiter-stunden",
-          "ankerArt": "be"
+          "ankerArt": "be",
+          "konto": "p-vt2609-m07"
         }
       ],
       "kontrollen": [
@@ -6729,6 +7667,23 @@
       ],
       "rezept": {
         "familie": "rz-lohn-buero",
+        "schirm": "lohnauto › Büro",
+        "schritte": [
+          {
+            "geh": "lohnauto"
+          },
+          {
+            "klick": ".seg button:nth-of-type(4)",
+            "nav": true
+          },
+          {
+            "fuelle": "buero-erfassung-tag",
+            "wert": "$eingabe.datum"
+          },
+          {
+            "klick": "section:has([data-anker=\"buero-erfassungsart\"]) .btn-prim"
+          }
+        ],
         "anker": [
           "buero-erfassung-tag"
         ]
@@ -6804,10 +7759,14 @@
       ],
       "rezept": {
         "familie": "rz-ma-schicht",
-        "anker": [
-          "mitarbeiter-checkin",
-          "ze-chip-praesenz",
-          "einsatzleiter-cockpit-accueil"
+        "schirm": "ma:antr",
+        "schritte": [
+          {
+            "geh": "ma:antr"
+          },
+          {
+            "klick": ".checkin-btn"
+          }
         ]
       },
       "nach": [
@@ -6884,10 +7843,14 @@
       ],
       "rezept": {
         "familie": "rz-ma-schicht",
-        "anker": [
-          "mitarbeiter-checkin",
-          "ze-chip-praesenz",
-          "einsatzleiter-cockpit-accueil"
+        "schirm": "ma:antr",
+        "schritte": [
+          {
+            "geh": "ma:antr"
+          },
+          {
+            "klick": ".checkin-btn"
+          }
         ]
       },
       "nach": [
@@ -6964,10 +7927,14 @@
       ],
       "rezept": {
         "familie": "rz-ma-schicht",
-        "anker": [
-          "mitarbeiter-checkin",
-          "ze-chip-praesenz",
-          "einsatzleiter-cockpit-accueil"
+        "schirm": "ma:antr",
+        "schritte": [
+          {
+            "geh": "ma:antr"
+          },
+          {
+            "klick": ".checkin-btn"
+          }
         ]
       },
       "nach": [
@@ -7044,10 +8011,14 @@
       ],
       "rezept": {
         "familie": "rz-ma-schicht",
-        "anker": [
-          "mitarbeiter-checkin",
-          "ze-chip-praesenz",
-          "einsatzleiter-cockpit-accueil"
+        "schirm": "ma:antr",
+        "schritte": [
+          {
+            "geh": "ma:antr"
+          },
+          {
+            "klick": ".checkin-btn"
+          }
         ]
       },
       "nach": [
@@ -7124,10 +8095,14 @@
       ],
       "rezept": {
         "familie": "rz-ma-schicht",
-        "anker": [
-          "mitarbeiter-checkin",
-          "ze-chip-praesenz",
-          "einsatzleiter-cockpit-accueil"
+        "schirm": "ma:antr",
+        "schritte": [
+          {
+            "geh": "ma:antr"
+          },
+          {
+            "klick": ".checkin-btn"
+          }
         ]
       },
       "nach": [
@@ -7204,10 +8179,14 @@
       ],
       "rezept": {
         "familie": "rz-ma-schicht",
-        "anker": [
-          "mitarbeiter-checkin",
-          "ze-chip-praesenz",
-          "einsatzleiter-cockpit-accueil"
+        "schirm": "ma:antr",
+        "schritte": [
+          {
+            "geh": "ma:antr"
+          },
+          {
+            "klick": ".checkin-btn"
+          }
         ]
       },
       "nach": [
@@ -7284,10 +8263,14 @@
       ],
       "rezept": {
         "familie": "rz-ma-schicht",
-        "anker": [
-          "mitarbeiter-checkin",
-          "ze-chip-praesenz",
-          "einsatzleiter-cockpit-accueil"
+        "schirm": "ma:antr",
+        "schritte": [
+          {
+            "geh": "ma:antr"
+          },
+          {
+            "klick": ".checkin-btn"
+          }
         ]
       },
       "nach": [
@@ -7364,10 +8347,14 @@
       ],
       "rezept": {
         "familie": "rz-ma-schicht",
-        "anker": [
-          "mitarbeiter-checkin",
-          "ze-chip-praesenz",
-          "einsatzleiter-cockpit-accueil"
+        "schirm": "ma:antr",
+        "schritte": [
+          {
+            "geh": "ma:antr"
+          },
+          {
+            "klick": ".checkin-btn"
+          }
         ]
       },
       "nach": [
@@ -7444,10 +8431,14 @@
       ],
       "rezept": {
         "familie": "rz-ma-schicht",
-        "anker": [
-          "mitarbeiter-checkin",
-          "ze-chip-praesenz",
-          "einsatzleiter-cockpit-accueil"
+        "schirm": "ma:antr",
+        "schritte": [
+          {
+            "geh": "ma:antr"
+          },
+          {
+            "klick": ".checkin-btn"
+          }
         ]
       },
       "nach": [
@@ -7524,10 +8515,14 @@
       ],
       "rezept": {
         "familie": "rz-ma-schicht",
-        "anker": [
-          "mitarbeiter-checkin",
-          "ze-chip-praesenz",
-          "einsatzleiter-cockpit-accueil"
+        "schirm": "ma:antr",
+        "schritte": [
+          {
+            "geh": "ma:antr"
+          },
+          {
+            "klick": ".checkin-btn"
+          }
         ]
       },
       "nach": [
@@ -7604,10 +8599,14 @@
       ],
       "rezept": {
         "familie": "rz-ma-schicht",
-        "anker": [
-          "mitarbeiter-checkin",
-          "ze-chip-praesenz",
-          "einsatzleiter-cockpit-accueil"
+        "schirm": "ma:antr",
+        "schritte": [
+          {
+            "geh": "ma:antr"
+          },
+          {
+            "klick": ".checkin-btn"
+          }
         ]
       },
       "nach": [
@@ -7684,10 +8683,14 @@
       ],
       "rezept": {
         "familie": "rz-ma-schicht",
-        "anker": [
-          "mitarbeiter-checkin",
-          "ze-chip-praesenz",
-          "einsatzleiter-cockpit-accueil"
+        "schirm": "ma:antr",
+        "schritte": [
+          {
+            "geh": "ma:antr"
+          },
+          {
+            "klick": ".checkin-btn"
+          }
         ]
       },
       "nach": [
@@ -7758,6 +8761,19 @@
       ],
       "rezept": {
         "familie": "rz-lohn-buero",
+        "schirm": "lohnauto › Büro",
+        "schritte": [
+          {
+            "geh": "lohnauto"
+          },
+          {
+            "klick": ".seg button:nth-of-type(4)",
+            "nav": true
+          },
+          {
+            "klick": "td .btn-mini"
+          }
+        ],
         "anker": [
           "buero-erfassung-tag"
         ]
@@ -7875,7 +8891,8 @@
           "profil": "mitarbeiter",
           "schirm": "ma-tab:stunden",
           "anker": "mitarbeiter-stunden",
-          "ankerArt": "be"
+          "ankerArt": "be",
+          "konto": "p-vt2609-m08"
         }
       ],
       "kontrollen": [
@@ -7893,6 +8910,23 @@
       ],
       "rezept": {
         "familie": "rz-lohn-buero",
+        "schirm": "lohnauto › Büro",
+        "schritte": [
+          {
+            "geh": "lohnauto"
+          },
+          {
+            "klick": ".seg button:nth-of-type(4)",
+            "nav": true
+          },
+          {
+            "fuelle": "buero-erfassung-tag",
+            "wert": "$eingabe.datum"
+          },
+          {
+            "klick": "section:has([data-anker=\"buero-erfassungsart\"]) .btn-prim"
+          }
+        ],
         "anker": [
           "buero-erfassung-tag"
         ]
@@ -7962,6 +8996,19 @@
       ],
       "rezept": {
         "familie": "rz-lohn-buero",
+        "schirm": "lohnauto › Büro",
+        "schritte": [
+          {
+            "geh": "lohnauto"
+          },
+          {
+            "klick": ".seg button:nth-of-type(4)",
+            "nav": true
+          },
+          {
+            "klick": "td .btn-mini"
+          }
+        ],
         "anker": [
           "buero-erfassung-tag"
         ]
@@ -8025,7 +9072,8 @@
           "profil": "mitarbeiter",
           "schirm": "ma-tab:stunden",
           "anker": "mitarbeiter-stunden",
-          "ankerArt": "be"
+          "ankerArt": "be",
+          "konto": "p-vt2609-m10"
         }
       ],
       "kontrollen": [
@@ -8043,6 +9091,23 @@
       ],
       "rezept": {
         "familie": "rz-lohn-buero",
+        "schirm": "lohnauto › Büro",
+        "schritte": [
+          {
+            "geh": "lohnauto"
+          },
+          {
+            "klick": ".seg button:nth-of-type(4)",
+            "nav": true
+          },
+          {
+            "fuelle": "buero-erfassung-tag",
+            "wert": "$eingabe.datum"
+          },
+          {
+            "klick": "section:has([data-anker=\"buero-erfassungsart\"]) .btn-prim"
+          }
+        ],
         "anker": [
           "buero-erfassung-tag"
         ]
@@ -8112,6 +9177,19 @@
       ],
       "rezept": {
         "familie": "rz-lohn-buero",
+        "schirm": "lohnauto › Büro",
+        "schritte": [
+          {
+            "geh": "lohnauto"
+          },
+          {
+            "klick": ".seg button:nth-of-type(4)",
+            "nav": true
+          },
+          {
+            "klick": "td .btn-mini"
+          }
+        ],
         "anker": [
           "buero-erfassung-tag"
         ]
@@ -8175,7 +9253,8 @@
           "profil": "mitarbeiter",
           "schirm": "ma-tab:stunden",
           "anker": "mitarbeiter-stunden",
-          "ankerArt": "be"
+          "ankerArt": "be",
+          "konto": "p-vt2609-m11"
         }
       ],
       "kontrollen": [
@@ -8193,6 +9272,23 @@
       ],
       "rezept": {
         "familie": "rz-lohn-buero",
+        "schirm": "lohnauto › Büro",
+        "schritte": [
+          {
+            "geh": "lohnauto"
+          },
+          {
+            "klick": ".seg button:nth-of-type(4)",
+            "nav": true
+          },
+          {
+            "fuelle": "buero-erfassung-tag",
+            "wert": "$eingabe.datum"
+          },
+          {
+            "klick": "section:has([data-anker=\"buero-erfassungsart\"]) .btn-prim"
+          }
+        ],
         "anker": [
           "buero-erfassung-tag"
         ]
@@ -8262,6 +9358,19 @@
       ],
       "rezept": {
         "familie": "rz-lohn-buero",
+        "schirm": "lohnauto › Büro",
+        "schritte": [
+          {
+            "geh": "lohnauto"
+          },
+          {
+            "klick": ".seg button:nth-of-type(4)",
+            "nav": true
+          },
+          {
+            "klick": "td .btn-mini"
+          }
+        ],
         "anker": [
           "buero-erfassung-tag"
         ]
@@ -8325,7 +9434,8 @@
           "profil": "mitarbeiter",
           "schirm": "ma-tab:stunden",
           "anker": "mitarbeiter-stunden",
-          "ankerArt": "be"
+          "ankerArt": "be",
+          "konto": "p-vt2609-m12"
         }
       ],
       "kontrollen": [
@@ -8343,6 +9453,23 @@
       ],
       "rezept": {
         "familie": "rz-lohn-buero",
+        "schirm": "lohnauto › Büro",
+        "schritte": [
+          {
+            "geh": "lohnauto"
+          },
+          {
+            "klick": ".seg button:nth-of-type(4)",
+            "nav": true
+          },
+          {
+            "fuelle": "buero-erfassung-tag",
+            "wert": "$eingabe.datum"
+          },
+          {
+            "klick": "section:has([data-anker=\"buero-erfassungsart\"]) .btn-prim"
+          }
+        ],
         "anker": [
           "buero-erfassung-tag"
         ]
@@ -8482,6 +9609,19 @@
       ],
       "rezept": {
         "familie": "rz-lohn-buero",
+        "schirm": "lohnauto › Büro",
+        "schritte": [
+          {
+            "geh": "lohnauto"
+          },
+          {
+            "klick": ".seg button:nth-of-type(4)",
+            "nav": true
+          },
+          {
+            "klick": "td .btn-mini"
+          }
+        ],
         "anker": [
           "buero-erfassung-tag"
         ]
@@ -8545,7 +9685,8 @@
           "profil": "mitarbeiter",
           "schirm": "ma-tab:stunden",
           "anker": "mitarbeiter-stunden",
-          "ankerArt": "be"
+          "ankerArt": "be",
+          "konto": "p-vt2609-m13"
         }
       ],
       "kontrollen": [
@@ -8563,6 +9704,23 @@
       ],
       "rezept": {
         "familie": "rz-lohn-buero",
+        "schirm": "lohnauto › Büro",
+        "schritte": [
+          {
+            "geh": "lohnauto"
+          },
+          {
+            "klick": ".seg button:nth-of-type(4)",
+            "nav": true
+          },
+          {
+            "fuelle": "buero-erfassung-tag",
+            "wert": "$eingabe.datum"
+          },
+          {
+            "klick": "section:has([data-anker=\"buero-erfassungsart\"]) .btn-prim"
+          }
+        ],
         "anker": [
           "buero-erfassung-tag"
         ]
@@ -8690,6 +9848,19 @@
       ],
       "rezept": {
         "familie": "rz-lohn-buero",
+        "schirm": "lohnauto › Büro",
+        "schritte": [
+          {
+            "geh": "lohnauto"
+          },
+          {
+            "klick": ".seg button:nth-of-type(4)",
+            "nav": true
+          },
+          {
+            "klick": "td .btn-mini"
+          }
+        ],
         "anker": [
           "buero-erfassung-tag"
         ]
@@ -8753,7 +9924,8 @@
           "profil": "mitarbeiter",
           "schirm": "ma-tab:stunden",
           "anker": "mitarbeiter-stunden",
-          "ankerArt": "be"
+          "ankerArt": "be",
+          "konto": "p-vt2609-m15"
         }
       ],
       "kontrollen": [
@@ -8771,6 +9943,23 @@
       ],
       "rezept": {
         "familie": "rz-lohn-buero",
+        "schirm": "lohnauto › Büro",
+        "schritte": [
+          {
+            "geh": "lohnauto"
+          },
+          {
+            "klick": ".seg button:nth-of-type(4)",
+            "nav": true
+          },
+          {
+            "fuelle": "buero-erfassung-tag",
+            "wert": "$eingabe.datum"
+          },
+          {
+            "klick": "section:has([data-anker=\"buero-erfassungsart\"]) .btn-prim"
+          }
+        ],
         "anker": [
           "buero-erfassung-tag"
         ]
@@ -8905,6 +10094,19 @@
       ],
       "rezept": {
         "familie": "rz-lohn-buero",
+        "schirm": "lohnauto › Büro",
+        "schritte": [
+          {
+            "geh": "lohnauto"
+          },
+          {
+            "klick": ".seg button:nth-of-type(4)",
+            "nav": true
+          },
+          {
+            "klick": "td .btn-mini"
+          }
+        ],
         "anker": [
           "buero-erfassung-tag"
         ]
@@ -9086,8 +10288,22 @@
       ],
       "rezept": {
         "familie": "rz-ma-chat-team",
-        "anker": [
-          "mitarbeiter-chat-schicht"
+        "schirm": "ma:chat",
+        "schritte": [
+          {
+            "geh": "ma:chat"
+          },
+          {
+            "klick": ".chat-schicht-karte",
+            "nav": true
+          },
+          {
+            "fuelle": ".chat-ta",
+            "wert": "$eingabe.text"
+          },
+          {
+            "taste": "Enter"
+          }
         ]
       },
       "banc": {
@@ -9140,8 +10356,22 @@
       ],
       "rezept": {
         "familie": "rz-ma-chat-team",
-        "anker": [
-          "mitarbeiter-chat-schicht"
+        "schirm": "ma:chat",
+        "schritte": [
+          {
+            "geh": "ma:chat"
+          },
+          {
+            "klick": ".chat-schicht-karte",
+            "nav": true
+          },
+          {
+            "fuelle": ".chat-ta",
+            "wert": "$eingabe.text"
+          },
+          {
+            "taste": "Enter"
+          }
         ]
       },
       "nach": [
@@ -9197,8 +10427,22 @@
       ],
       "rezept": {
         "familie": "rz-ma-chat-team",
-        "anker": [
-          "mitarbeiter-chat-schicht"
+        "schirm": "ma:chat",
+        "schritte": [
+          {
+            "geh": "ma:chat"
+          },
+          {
+            "klick": ".chat-schicht-karte",
+            "nav": true
+          },
+          {
+            "fuelle": ".chat-ta",
+            "wert": "$eingabe.text"
+          },
+          {
+            "taste": "Enter"
+          }
         ]
       },
       "nach": [
@@ -9253,8 +10497,25 @@
       ],
       "rezept": {
         "familie": "rz-ma-chat-team",
-        "anker": [
-          "mitarbeiter-chat-schicht"
+        "schirm": "ma:chat",
+        "schritte": [
+          {
+            "geh": "ma:chat"
+          },
+          {
+            "klick": ".chat-schicht-karte",
+            "nav": true
+          },
+          {
+            "klick": ".bub-akt .linkbtn"
+          },
+          {
+            "fuelle": ".bub-edit textarea",
+            "wert": "$eingabe.text"
+          },
+          {
+            "klick": ".bub-edit .btn-ghost.sm"
+          }
         ]
       },
       "nach": [
@@ -9308,8 +10569,21 @@
       ],
       "rezept": {
         "familie": "rz-ma-chat-team",
-        "anker": [
-          "mitarbeiter-chat-schicht"
+        "schirm": "ma:chat",
+        "schritte": [
+          {
+            "geh": "ma:chat"
+          },
+          {
+            "klick": ".chat-schicht-karte",
+            "nav": true
+          },
+          {
+            "klick": ".bub-akt .linkbtn"
+          },
+          {
+            "bestaetige": true
+          }
         ]
       },
       "nach": [
@@ -9367,7 +10641,8 @@
           "schirm": "ma-tab:plan",
           "anker": "ma-plan-naechste",
           "ankerArt": "data-anker",
-          "wert": "VT2609-B01 Frankfurt 22:00-06:00"
+          "wert": "VT2609-B01 Frankfurt 22:00-06:00",
+          "konto": "p-vt2609-m03"
         },
         {
           "profil": "lohn",
@@ -9395,6 +10670,19 @@
       ],
       "rezept": {
         "familie": "rz-el-schicht",
+        "schirm": "plan",
+        "schritte": [
+          {
+            "geh": "plan"
+          },
+          {
+            "klick": "wochenplan.karte",
+            "nav": true
+          },
+          {
+            "klick": ".btn-addp"
+          }
+        ],
         "anker": [
           "wochenplan.besetzung"
         ]
@@ -9480,10 +10768,17 @@
       ],
       "rezept": {
         "familie": "rz-lohn-monatsabschluss",
-        "anker": [
-          "tr.lm-det",
-          "verlauf.liste",
-          "wirtschaft.kosten"
+        "schirm": "monat",
+        "schritte": [
+          {
+            "geh": "monat"
+          },
+          {
+            "klick": ".kf-beleg-row .btn-prim"
+          },
+          {
+            "bestaetige": true
+          }
         ]
       },
       "banc": {
@@ -9544,7 +10839,8 @@
           "schirm": "ma-tab:plan",
           "anker": "ma-plan-naechste",
           "ankerArt": "data-anker",
-          "wert": "VT2609-B06 Nürnberg 22:00-06:00"
+          "wert": "VT2609-B06 Nürnberg 22:00-06:00",
+          "konto": "p-vt2609-m14"
         },
         {
           "profil": "lohn",
@@ -9572,6 +10868,19 @@
       ],
       "rezept": {
         "familie": "rz-el-schicht",
+        "schirm": "plan",
+        "schritte": [
+          {
+            "geh": "plan"
+          },
+          {
+            "klick": "wochenplan.karte",
+            "nav": true
+          },
+          {
+            "klick": ".btn-addp"
+          }
+        ],
         "anker": [
           "wochenplan.besetzung"
         ]
@@ -9653,9 +10962,21 @@
         "monatsabschluss.buero"
       ],
       "rezept": {
-        "anker": [
-          "buero-erfassung-tag",
-          "verlauf.liste"
+        "schirm": "lohnauto › Büro",
+        "schritte": [
+          {
+            "geh": "lohnauto"
+          },
+          {
+            "klick": ".seg button:nth-of-type(4)",
+            "nav": true
+          },
+          {
+            "klick": ".btn-mini"
+          },
+          {
+            "bestaetige": true
+          }
         ]
       }
     },
@@ -9732,6 +11053,18 @@
       ],
       "rezept": {
         "familie": "rz-ma-schicht",
+        "schirm": "ma:plan",
+        "schritte": [
+          {
+            "geh": "ma:plan"
+          },
+          {
+            "warte": "bestaetigung.zeile"
+          },
+          {
+            "klick": "bestaetigung.ja"
+          }
+        ],
         "anker": [
           "bestaetigung.zeile"
         ]
@@ -9819,6 +11152,18 @@
       ],
       "rezept": {
         "familie": "rz-ma-schicht",
+        "schirm": "ma:plan",
+        "schritte": [
+          {
+            "geh": "ma:plan"
+          },
+          {
+            "warte": "bestaetigung.zeile"
+          },
+          {
+            "klick": "bestaetigung.ja"
+          }
+        ],
         "anker": [
           "bestaetigung.zeile"
         ]
@@ -9897,8 +11242,7 @@
       ],
       "rezept": {
         "anker": [
-          "statistiker-leistungszeitraum",
-          "verlauf.liste"
+          "wirtschaft.simulator.rechnung"
         ]
       }
     },
@@ -9942,7 +11286,7 @@
       "rezept": {
         "familie": "rz-ma-chat-team",
         "anker": [
-          "mitarbeiter-chat-schicht"
+          ".bub-akt .linkbtn"
         ]
       },
       "nach": [
@@ -10016,8 +11360,7 @@
       "notiz": "monatsWache ne refuse qu'un coût de PAIE ou sans catégorie (relevé S4) : une Kfz-Kosten de novembre passerait encore après la clôture.",
       "rezept": {
         "anker": [
-          "statistiker-eigene-kosten-erfassen",
-          "verlauf.liste"
+          "wirtschaft.kosten"
         ]
       }
     },
@@ -10156,8 +11499,7 @@
       ],
       "rezept": {
         "anker": [
-          "unterkunft.seg-vertraege",
-          "verlauf.liste"
+          "unterkunft.haeuser.karte.zahlung"
         ]
       }
     },
@@ -10220,8 +11562,14 @@
       ],
       "rezept": {
         "familie": "rz-ma-rueckgabe",
-        "anker": [
-          "material.journal.liste"
+        "schirm": "ma:material",
+        "schritte": [
+          {
+            "geh": "ma:material"
+          },
+          {
+            "klick": ".ma-mat-return"
+          }
         ]
       },
       "banc": {
@@ -10290,8 +11638,14 @@
       ],
       "rezept": {
         "familie": "rz-ma-rueckgabe",
-        "anker": [
-          "material.journal.liste"
+        "schirm": "ma:material",
+        "schritte": [
+          {
+            "geh": "ma:material"
+          },
+          {
+            "klick": ".ma-mat-return"
+          }
         ]
       },
       "banc": {
@@ -10363,7 +11717,8 @@
           "profil": "mitarbeiter",
           "schirm": "ma-tab:heute",
           "anker": "schale-glocke",
-          "ankerArt": "data-anker"
+          "ankerArt": "data-anker",
+          "konto": "p-vt2609-m06"
         }
       ],
       "kontrollen": [
@@ -10378,6 +11733,15 @@
       ],
       "rezept": {
         "familie": "rz-mat-rueckgabe-annehmen",
+        "schirm": "matverfolgung",
+        "schritte": [
+          {
+            "geh": "matverfolgung"
+          },
+          {
+            "klick": ".btn-mini.green"
+          }
+        ],
         "anker": [
           "mat.inventar"
         ]
@@ -10454,7 +11818,8 @@
           "profil": "mitarbeiter",
           "schirm": "ma-tab:heute",
           "anker": "schale-glocke",
-          "ankerArt": "data-anker"
+          "ankerArt": "data-anker",
+          "konto": "p-vt2609-m11"
         }
       ],
       "kontrollen": [
@@ -10469,6 +11834,15 @@
       ],
       "rezept": {
         "familie": "rz-mat-rueckgabe-annehmen",
+        "schirm": "matverfolgung",
+        "schritte": [
+          {
+            "geh": "matverfolgung"
+          },
+          {
+            "klick": ".btn-mini.green"
+          }
+        ],
         "anker": [
           "mat.inventar"
         ]
@@ -11450,7 +12824,8 @@
           "profil": "mitarbeiter",
           "schirm": "ma-tab:heute",
           "anker": "schale-glocke",
-          "ankerArt": "data-anker"
+          "ankerArt": "data-anker",
+          "konto": "p-vt2609-m01"
         }
       ],
       "kontrollen": [
@@ -11466,6 +12841,22 @@
       ],
       "rezept": {
         "familie": "rz-el-durchfuehrung",
+        "schirm": "durchfuehrung",
+        "schritte": [
+          {
+            "geh": "durchfuehrung"
+          },
+          {
+            "klick": "df-volet-board",
+            "nav": true
+          },
+          {
+            "warte": "df.zeile"
+          },
+          {
+            "klick": "df.durchgefuehrt"
+          }
+        ],
         "anker": [
           "df.zeile"
         ]
@@ -11536,7 +12927,8 @@
           "profil": "mitarbeiter",
           "schirm": "ma-tab:heute",
           "anker": "schale-glocke",
-          "ankerArt": "data-anker"
+          "ankerArt": "data-anker",
+          "konto": "p-vt2609-m02"
         }
       ],
       "kontrollen": [
@@ -11552,6 +12944,22 @@
       ],
       "rezept": {
         "familie": "rz-el-durchfuehrung",
+        "schirm": "durchfuehrung",
+        "schritte": [
+          {
+            "geh": "durchfuehrung"
+          },
+          {
+            "klick": "df-volet-board",
+            "nav": true
+          },
+          {
+            "warte": "df.zeile"
+          },
+          {
+            "klick": "df.durchgefuehrt"
+          }
+        ],
         "anker": [
           "df.zeile"
         ]
@@ -11622,7 +13030,8 @@
           "profil": "mitarbeiter",
           "schirm": "ma-tab:heute",
           "anker": "schale-glocke",
-          "ankerArt": "data-anker"
+          "ankerArt": "data-anker",
+          "konto": "p-vt2609-m04"
         }
       ],
       "kontrollen": [
@@ -11638,6 +13047,22 @@
       ],
       "rezept": {
         "familie": "rz-el-durchfuehrung",
+        "schirm": "durchfuehrung",
+        "schritte": [
+          {
+            "geh": "durchfuehrung"
+          },
+          {
+            "klick": "df-volet-board",
+            "nav": true
+          },
+          {
+            "warte": "df.zeile"
+          },
+          {
+            "klick": "df.durchgefuehrt"
+          }
+        ],
         "anker": [
           "df.zeile"
         ]
@@ -11708,7 +13133,8 @@
           "profil": "mitarbeiter",
           "schirm": "ma-tab:heute",
           "anker": "schale-glocke",
-          "ankerArt": "data-anker"
+          "ankerArt": "data-anker",
+          "konto": "p-vt2609-m05"
         }
       ],
       "kontrollen": [
@@ -11724,6 +13150,22 @@
       ],
       "rezept": {
         "familie": "rz-el-durchfuehrung",
+        "schirm": "durchfuehrung",
+        "schritte": [
+          {
+            "geh": "durchfuehrung"
+          },
+          {
+            "klick": "df-volet-board",
+            "nav": true
+          },
+          {
+            "warte": "df.zeile"
+          },
+          {
+            "klick": "df.durchgefuehrt"
+          }
+        ],
         "anker": [
           "df.zeile"
         ]
@@ -11794,7 +13236,8 @@
           "profil": "mitarbeiter",
           "schirm": "ma-tab:heute",
           "anker": "schale-glocke",
-          "ankerArt": "data-anker"
+          "ankerArt": "data-anker",
+          "konto": "p-vt2609-m06"
         }
       ],
       "kontrollen": [
@@ -11810,6 +13253,22 @@
       ],
       "rezept": {
         "familie": "rz-el-durchfuehrung",
+        "schirm": "durchfuehrung",
+        "schritte": [
+          {
+            "geh": "durchfuehrung"
+          },
+          {
+            "klick": "df-volet-board",
+            "nav": true
+          },
+          {
+            "warte": "df.zeile"
+          },
+          {
+            "klick": "df.durchgefuehrt"
+          }
+        ],
         "anker": [
           "df.zeile"
         ]
@@ -11880,7 +13339,8 @@
           "profil": "mitarbeiter",
           "schirm": "ma-tab:heute",
           "anker": "schale-glocke",
-          "ankerArt": "data-anker"
+          "ankerArt": "data-anker",
+          "konto": "p-vt2609-m07"
         }
       ],
       "kontrollen": [
@@ -11896,6 +13356,22 @@
       ],
       "rezept": {
         "familie": "rz-el-durchfuehrung",
+        "schirm": "durchfuehrung",
+        "schritte": [
+          {
+            "geh": "durchfuehrung"
+          },
+          {
+            "klick": "df-volet-board",
+            "nav": true
+          },
+          {
+            "warte": "df.zeile"
+          },
+          {
+            "klick": "df.durchgefuehrt"
+          }
+        ],
         "anker": [
           "df.zeile"
         ]
@@ -11966,7 +13442,8 @@
           "profil": "mitarbeiter",
           "schirm": "ma-tab:heute",
           "anker": "schale-glocke",
-          "ankerArt": "data-anker"
+          "ankerArt": "data-anker",
+          "konto": "p-vt2609-m08"
         }
       ],
       "kontrollen": [
@@ -11982,6 +13459,22 @@
       ],
       "rezept": {
         "familie": "rz-el-durchfuehrung",
+        "schirm": "durchfuehrung",
+        "schritte": [
+          {
+            "geh": "durchfuehrung"
+          },
+          {
+            "klick": "df-volet-board",
+            "nav": true
+          },
+          {
+            "warte": "df.zeile"
+          },
+          {
+            "klick": "df.durchgefuehrt"
+          }
+        ],
         "anker": [
           "df.zeile"
         ]
@@ -12052,7 +13545,8 @@
           "profil": "mitarbeiter",
           "schirm": "ma-tab:heute",
           "anker": "schale-glocke",
-          "ankerArt": "data-anker"
+          "ankerArt": "data-anker",
+          "konto": "p-vt2609-m10"
         }
       ],
       "kontrollen": [
@@ -12068,6 +13562,22 @@
       ],
       "rezept": {
         "familie": "rz-el-durchfuehrung",
+        "schirm": "durchfuehrung",
+        "schritte": [
+          {
+            "geh": "durchfuehrung"
+          },
+          {
+            "klick": "df-volet-board",
+            "nav": true
+          },
+          {
+            "warte": "df.zeile"
+          },
+          {
+            "klick": "df.durchgefuehrt"
+          }
+        ],
         "anker": [
           "df.zeile"
         ]
@@ -12138,7 +13648,8 @@
           "profil": "mitarbeiter",
           "schirm": "ma-tab:heute",
           "anker": "schale-glocke",
-          "ankerArt": "data-anker"
+          "ankerArt": "data-anker",
+          "konto": "p-vt2609-m11"
         }
       ],
       "kontrollen": [
@@ -12154,6 +13665,22 @@
       ],
       "rezept": {
         "familie": "rz-el-durchfuehrung",
+        "schirm": "durchfuehrung",
+        "schritte": [
+          {
+            "geh": "durchfuehrung"
+          },
+          {
+            "klick": "df-volet-board",
+            "nav": true
+          },
+          {
+            "warte": "df.zeile"
+          },
+          {
+            "klick": "df.durchgefuehrt"
+          }
+        ],
         "anker": [
           "df.zeile"
         ]
@@ -12224,7 +13751,8 @@
           "profil": "mitarbeiter",
           "schirm": "ma-tab:heute",
           "anker": "schale-glocke",
-          "ankerArt": "data-anker"
+          "ankerArt": "data-anker",
+          "konto": "p-vt2609-m12"
         }
       ],
       "kontrollen": [
@@ -12240,6 +13768,22 @@
       ],
       "rezept": {
         "familie": "rz-el-durchfuehrung",
+        "schirm": "durchfuehrung",
+        "schritte": [
+          {
+            "geh": "durchfuehrung"
+          },
+          {
+            "klick": "df-volet-board",
+            "nav": true
+          },
+          {
+            "warte": "df.zeile"
+          },
+          {
+            "klick": "df.durchgefuehrt"
+          }
+        ],
         "anker": [
           "df.zeile"
         ]
@@ -12310,7 +13854,8 @@
           "profil": "mitarbeiter",
           "schirm": "ma-tab:heute",
           "anker": "schale-glocke",
-          "ankerArt": "data-anker"
+          "ankerArt": "data-anker",
+          "konto": "p-vt2609-m13"
         }
       ],
       "kontrollen": [
@@ -12326,6 +13871,22 @@
       ],
       "rezept": {
         "familie": "rz-el-durchfuehrung",
+        "schirm": "durchfuehrung",
+        "schritte": [
+          {
+            "geh": "durchfuehrung"
+          },
+          {
+            "klick": "df-volet-board",
+            "nav": true
+          },
+          {
+            "warte": "df.zeile"
+          },
+          {
+            "klick": "df.durchgefuehrt"
+          }
+        ],
         "anker": [
           "df.zeile"
         ]
@@ -12396,7 +13957,8 @@
           "profil": "mitarbeiter",
           "schirm": "ma-tab:heute",
           "anker": "schale-glocke",
-          "ankerArt": "data-anker"
+          "ankerArt": "data-anker",
+          "konto": "p-vt2609-m15"
         }
       ],
       "kontrollen": [
@@ -12412,6 +13974,22 @@
       ],
       "rezept": {
         "familie": "rz-el-durchfuehrung",
+        "schirm": "durchfuehrung",
+        "schritte": [
+          {
+            "geh": "durchfuehrung"
+          },
+          {
+            "klick": "df-volet-board",
+            "nav": true
+          },
+          {
+            "warte": "df.zeile"
+          },
+          {
+            "klick": "df.durchgefuehrt"
+          }
+        ],
         "anker": [
           "df.zeile"
         ]
@@ -12490,10 +14068,14 @@
       ],
       "rezept": {
         "familie": "rz-ma-schicht",
-        "anker": [
-          "mitarbeiter-checkin",
-          "ze-chip-praesenz",
-          "einsatzleiter-cockpit-accueil"
+        "schirm": "ma:antr",
+        "schritte": [
+          {
+            "geh": "ma:antr"
+          },
+          {
+            "klick": ".checkin-btn"
+          }
         ]
       },
       "nach": [
@@ -12570,10 +14152,14 @@
       ],
       "rezept": {
         "familie": "rz-ma-schicht",
-        "anker": [
-          "mitarbeiter-checkin",
-          "ze-chip-praesenz",
-          "einsatzleiter-cockpit-accueil"
+        "schirm": "ma:antr",
+        "schritte": [
+          {
+            "geh": "ma:antr"
+          },
+          {
+            "klick": ".checkin-btn"
+          }
         ]
       },
       "nach": [

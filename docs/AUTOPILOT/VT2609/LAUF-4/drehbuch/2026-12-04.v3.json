@@ -47,7 +47,8 @@
           "schirm": "ma-tab:plan",
           "anker": "ma-plan-naechste",
           "ankerArt": "data-anker",
-          "wert": "VT2609-B05 Darmstadt 06:00-18:00"
+          "wert": "VT2609-B05 Darmstadt 06:00-18:00",
+          "konto": "p-vt2609-m02"
         },
         {
           "profil": "lohn",
@@ -68,6 +69,19 @@
       ],
       "rezept": {
         "familie": "rz-el-schicht",
+        "schirm": "plan",
+        "schritte": [
+          {
+            "geh": "plan"
+          },
+          {
+            "klick": "wochenplan.karte",
+            "nav": true
+          },
+          {
+            "klick": ".btn-addp"
+          }
+        ],
         "anker": [
           "wochenplan.besetzung"
         ]
@@ -124,7 +138,8 @@
           "schirm": "ma-tab:plan",
           "anker": "ma-plan-naechste",
           "ankerArt": "data-anker",
-          "wert": "VT2609-B02 Mannheim 06:00-18:00"
+          "wert": "VT2609-B02 Mannheim 06:00-18:00",
+          "konto": "p-vt2609-m06"
         },
         {
           "profil": "lohn",
@@ -145,6 +160,19 @@
       ],
       "rezept": {
         "familie": "rz-el-schicht",
+        "schirm": "plan",
+        "schritte": [
+          {
+            "geh": "plan"
+          },
+          {
+            "klick": "wochenplan.karte",
+            "nav": true
+          },
+          {
+            "klick": ".btn-addp"
+          }
+        ],
         "anker": [
           "wochenplan.besetzung"
         ]
@@ -201,7 +229,8 @@
           "schirm": "ma-tab:plan",
           "anker": "ma-plan-naechste",
           "ankerArt": "data-anker",
-          "wert": "VT2609-B04 Saarbrücken 06:00-18:00"
+          "wert": "VT2609-B04 Saarbrücken 06:00-18:00",
+          "konto": "p-vt2609-m12"
         },
         {
           "profil": "lohn",
@@ -222,6 +251,19 @@
       ],
       "rezept": {
         "familie": "rz-el-schicht",
+        "schirm": "plan",
+        "schritte": [
+          {
+            "geh": "plan"
+          },
+          {
+            "klick": "wochenplan.karte",
+            "nav": true
+          },
+          {
+            "klick": ".btn-addp"
+          }
+        ],
         "anker": [
           "wochenplan.besetzung"
         ]
@@ -307,6 +349,18 @@
       ],
       "rezept": {
         "familie": "rz-ma-schicht",
+        "schirm": "ma:plan",
+        "schritte": [
+          {
+            "geh": "ma:plan"
+          },
+          {
+            "warte": "bestaetigung.zeile"
+          },
+          {
+            "klick": "bestaetigung.ja"
+          }
+        ],
         "anker": [
           "bestaetigung.zeile"
         ]
@@ -394,6 +448,18 @@
       ],
       "rezept": {
         "familie": "rz-ma-schicht",
+        "schirm": "ma:plan",
+        "schritte": [
+          {
+            "geh": "ma:plan"
+          },
+          {
+            "warte": "bestaetigung.zeile"
+          },
+          {
+            "klick": "bestaetigung.ja"
+          }
+        ],
         "anker": [
           "bestaetigung.zeile"
         ]
@@ -481,6 +547,18 @@
       ],
       "rezept": {
         "familie": "rz-ma-schicht",
+        "schirm": "ma:plan",
+        "schritte": [
+          {
+            "geh": "ma:plan"
+          },
+          {
+            "warte": "bestaetigung.zeile"
+          },
+          {
+            "klick": "bestaetigung.ja"
+          }
+        ],
         "anker": [
           "bestaetigung.zeile"
         ]
@@ -554,10 +632,18 @@
       ],
       "rezept": {
         "familie": "rz-ma-antrag",
-        "anker": [
-          "abw-volet-uebersicht",
-          "mitarbeiter-krank",
-          "wochenplan.besetzung"
+        "schirm": "ma:antr",
+        "schritte": [
+          {
+            "geh": "ma:antr"
+          },
+          {
+            "klick": "antrag-krank",
+            "nav": true
+          },
+          {
+            "klick": ".modal-bg .btn-prim"
+          }
         ]
       },
       "banc": {
@@ -631,9 +717,18 @@
         "spielbar": true
       },
       "rezept": {
-        "anker": [
-          "abw-volet-uebersicht",
-          "wochenplan.besetzung"
+        "schirm": "ma:antr",
+        "schritte": [
+          {
+            "geh": "ma:antr"
+          },
+          {
+            "klick": "antrag-krank",
+            "nav": true
+          },
+          {
+            "klick": ".modal-bg .btn-prim"
+          }
         ]
       }
     },
@@ -696,10 +791,18 @@
       ],
       "rezept": {
         "familie": "rz-ma-antrag",
-        "anker": [
-          "abw-volet-uebersicht",
-          "mitarbeiter-krank",
-          "wochenplan.besetzung"
+        "schirm": "ma:antr",
+        "schritte": [
+          {
+            "geh": "ma:antr"
+          },
+          {
+            "klick": "antrag-krank",
+            "nav": true
+          },
+          {
+            "klick": ".modal-bg .btn-prim"
+          }
         ]
       },
       "banc": {
@@ -723,7 +826,7 @@
       "prosa": "Kraftstoff-Anfrage nr 15 pour M12, VT2609-B04 Saarbrücken, 300 € · véhicule changé",
       "text": "M12 demande 300 € de Kraftstoff (Anfrage nr 15) pour sa Schicht sur VT2609-B04 Saarbrücken (véhicule changé)",
       "tor": "kraftstoffRepository.einreichen",
-      "torOrt": "src/modules/kraftstoff/repository.js:2349",
+      "torOrt": "src/modules/kraftstoff/repository.js:2325",
       "knopf": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:793 « ⛽ Anfrage senden » (étape ⑤ du stepper, onglet Anträge ⛽ Kraftstoff)",
       "eingabe": {
         "nr": 15,
@@ -773,6 +876,39 @@
       ],
       "rezept": {
         "familie": "rz-ma-kraftstoff-anfrage",
+        "schirm": "ma:antr",
+        "schritte": [
+          {
+            "geh": "ma:antr"
+          },
+          {
+            "klick": "ma-antrag-kraftstoff",
+            "nav": true
+          },
+          {
+            "klick": "kraftstoff.schicht-heute-uebernehmen",
+            "nav": true
+          },
+          {
+            "klick": ".kfs-weiter",
+            "nav": true
+          },
+          {
+            "klick": ".kfs-weiter",
+            "nav": true
+          },
+          {
+            "klick": ".kfs-weiter",
+            "nav": true
+          },
+          {
+            "klick": ".kfs-weiter",
+            "nav": true
+          },
+          {
+            "klick": ".kfs .btn-prim:not(.kfs-weiter)"
+          }
+        ],
         "anker": [
           "kraftstoff.meine-anfragen"
         ]
@@ -846,10 +982,18 @@
       ],
       "rezept": {
         "familie": "rz-ma-antrag",
-        "anker": [
-          "abw-volet-uebersicht",
-          "mitarbeiter-krank",
-          "wochenplan.besetzung"
+        "schirm": "ma:antr",
+        "schritte": [
+          {
+            "geh": "ma:antr"
+          },
+          {
+            "klick": "antrag-krank",
+            "nav": true
+          },
+          {
+            "klick": ".modal-bg .btn-prim"
+          }
         ]
       },
       "banc": {
@@ -873,7 +1017,7 @@
       "prosa": "Kraftstoff-Anfrage nr 16 pour M12, VT2609-B04 Saarbrücken, 300 € · Startpunkt changé",
       "text": "M12 demande 300 € de Kraftstoff (Anfrage nr 16) pour sa Schicht sur VT2609-B04 Saarbrücken (Startpunkt changé)",
       "tor": "kraftstoffRepository.einreichen",
-      "torOrt": "src/modules/kraftstoff/repository.js:2349",
+      "torOrt": "src/modules/kraftstoff/repository.js:2325",
       "knopf": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:793 « ⛽ Anfrage senden » (étape ⑤ du stepper, onglet Anträge ⛽ Kraftstoff)",
       "eingabe": {
         "nr": 16,
@@ -923,6 +1067,39 @@
       ],
       "rezept": {
         "familie": "rz-ma-kraftstoff-anfrage",
+        "schirm": "ma:antr",
+        "schritte": [
+          {
+            "geh": "ma:antr"
+          },
+          {
+            "klick": "ma-antrag-kraftstoff",
+            "nav": true
+          },
+          {
+            "klick": "kraftstoff.schicht-heute-uebernehmen",
+            "nav": true
+          },
+          {
+            "klick": ".kfs-weiter",
+            "nav": true
+          },
+          {
+            "klick": ".kfs-weiter",
+            "nav": true
+          },
+          {
+            "klick": ".kfs-weiter",
+            "nav": true
+          },
+          {
+            "klick": ".kfs-weiter",
+            "nav": true
+          },
+          {
+            "klick": ".kfs .btn-prim:not(.kfs-weiter)"
+          }
+        ],
         "anker": [
           "kraftstoff.meine-anfragen"
         ]
@@ -1055,10 +1232,14 @@
       ],
       "rezept": {
         "familie": "rz-ma-schicht",
-        "anker": [
-          "mitarbeiter-checkin",
-          "ze-chip-praesenz",
-          "einsatzleiter-cockpit-accueil"
+        "schirm": "ma:antr",
+        "schritte": [
+          {
+            "geh": "ma:antr"
+          },
+          {
+            "klick": ".checkin-btn"
+          }
         ]
       },
       "nach": [
@@ -1135,10 +1316,14 @@
       ],
       "rezept": {
         "familie": "rz-ma-schicht",
-        "anker": [
-          "mitarbeiter-checkin",
-          "ze-chip-praesenz",
-          "einsatzleiter-cockpit-accueil"
+        "schirm": "ma:antr",
+        "schritte": [
+          {
+            "geh": "ma:antr"
+          },
+          {
+            "klick": ".checkin-btn"
+          }
         ]
       },
       "nach": [
@@ -1215,10 +1400,14 @@
       ],
       "rezept": {
         "familie": "rz-ma-schicht",
-        "anker": [
-          "mitarbeiter-checkin",
-          "ze-chip-praesenz",
-          "einsatzleiter-cockpit-accueil"
+        "schirm": "ma:antr",
+        "schritte": [
+          {
+            "geh": "ma:antr"
+          },
+          {
+            "klick": ".checkin-btn"
+          }
         ]
       },
       "nach": [
@@ -1510,7 +1699,8 @@
           "profil": "mitarbeiter",
           "schirm": "ma-tab:heute",
           "anker": "schale-glocke",
-          "ankerArt": "data-anker"
+          "ankerArt": "data-anker",
+          "konto": "p-vt2609-m03"
         }
       ],
       "kontrollen": [
@@ -1526,6 +1716,22 @@
       ],
       "rezept": {
         "familie": "rz-el-durchfuehrung",
+        "schirm": "durchfuehrung",
+        "schritte": [
+          {
+            "geh": "durchfuehrung"
+          },
+          {
+            "klick": "df-volet-board",
+            "nav": true
+          },
+          {
+            "warte": "df.zeile"
+          },
+          {
+            "klick": "df.durchgefuehrt"
+          }
+        ],
         "anker": [
           "df.zeile"
         ]
@@ -1596,7 +1802,8 @@
           "profil": "mitarbeiter",
           "schirm": "ma-tab:heute",
           "anker": "schale-glocke",
-          "ankerArt": "data-anker"
+          "ankerArt": "data-anker",
+          "konto": "p-vt2609-m14"
         }
       ],
       "kontrollen": [
@@ -1612,6 +1819,22 @@
       ],
       "rezept": {
         "familie": "rz-el-durchfuehrung",
+        "schirm": "durchfuehrung",
+        "schritte": [
+          {
+            "geh": "durchfuehrung"
+          },
+          {
+            "klick": "df-volet-board",
+            "nav": true
+          },
+          {
+            "warte": "df.zeile"
+          },
+          {
+            "klick": "df.durchgefuehrt"
+          }
+        ],
         "anker": [
           "df.zeile"
         ]
@@ -1671,7 +1894,8 @@
           "schirm": "ma-tab:plan",
           "anker": "ma-plan-naechste",
           "ankerArt": "data-anker",
-          "wert": "VT2609-B07 Kaiserslautern 08:00-16:00"
+          "wert": "VT2609-B07 Kaiserslautern 08:00-16:00",
+          "konto": "p-vt2609-m11"
         },
         {
           "profil": "lohn",
@@ -1692,6 +1916,19 @@
       ],
       "rezept": {
         "familie": "rz-el-schicht",
+        "schirm": "plan",
+        "schritte": [
+          {
+            "geh": "plan"
+          },
+          {
+            "klick": "wochenplan.karte",
+            "nav": true
+          },
+          {
+            "klick": ".btn-addp"
+          }
+        ],
         "anker": [
           "wochenplan.besetzung"
         ]
@@ -1749,7 +1986,8 @@
           "schirm": "ma-tab:plan",
           "anker": "ma-plan-naechste",
           "ankerArt": "data-anker",
-          "wert": "VT2609-B06 Nürnberg 08:00-15:38"
+          "wert": "VT2609-B06 Nürnberg 08:00-15:38",
+          "konto": "p-vt2609-m15"
         },
         {
           "profil": "lohn",
@@ -1770,6 +2008,19 @@
       ],
       "rezept": {
         "familie": "rz-el-schicht",
+        "schirm": "plan",
+        "schritte": [
+          {
+            "geh": "plan"
+          },
+          {
+            "klick": "wochenplan.karte",
+            "nav": true
+          },
+          {
+            "klick": ".btn-addp"
+          }
+        ],
         "anker": [
           "wochenplan.besetzung"
         ]
@@ -1855,6 +2106,18 @@
       ],
       "rezept": {
         "familie": "rz-ma-schicht",
+        "schirm": "ma:plan",
+        "schritte": [
+          {
+            "geh": "ma:plan"
+          },
+          {
+            "warte": "bestaetigung.zeile"
+          },
+          {
+            "klick": "bestaetigung.ja"
+          }
+        ],
         "anker": [
           "bestaetigung.zeile"
         ]
@@ -1942,6 +2205,18 @@
       ],
       "rezept": {
         "familie": "rz-ma-schicht",
+        "schirm": "ma:plan",
+        "schritte": [
+          {
+            "geh": "ma:plan"
+          },
+          {
+            "warte": "bestaetigung.zeile"
+          },
+          {
+            "klick": "bestaetigung.ja"
+          }
+        ],
         "anker": [
           "bestaetigung.zeile"
         ]
@@ -2001,7 +2276,8 @@
           "schirm": "ma-tab:plan",
           "anker": "ma-plan-naechste",
           "ankerArt": "data-anker",
-          "wert": "VT2609-B02 Mannheim 13:00-19:00"
+          "wert": "VT2609-B02 Mannheim 13:00-19:00",
+          "konto": "p-vt2609-m09"
         },
         {
           "profil": "lohn",
@@ -2022,6 +2298,19 @@
       ],
       "rezept": {
         "familie": "rz-el-schicht",
+        "schirm": "plan",
+        "schritte": [
+          {
+            "geh": "plan"
+          },
+          {
+            "klick": "wochenplan.karte",
+            "nav": true
+          },
+          {
+            "klick": ".btn-addp"
+          }
+        ],
         "anker": [
           "wochenplan.besetzung"
         ]
@@ -2107,6 +2396,18 @@
       ],
       "rezept": {
         "familie": "rz-ma-schicht",
+        "schirm": "ma:plan",
+        "schritte": [
+          {
+            "geh": "ma:plan"
+          },
+          {
+            "warte": "bestaetigung.zeile"
+          },
+          {
+            "klick": "bestaetigung.ja"
+          }
+        ],
         "anker": [
           "bestaetigung.zeile"
         ]
@@ -2134,7 +2435,7 @@
       "prosa": "Anfrage nr 15 libérée : 300 €",
       "text": "Le Kraftstoff libère l'Anfrage nr 15 de M12 : 300 €",
       "tor": "kraftstoffRepository.annehmen",
-      "torOrt": "src/modules/kraftstoff/repository.js:2504",
+      "torOrt": "src/modules/kraftstoff/repository.js:2480",
       "knopf": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx:421 « ✓ Annehmen » (Bearbeitungs-Notiz et montant)",
       "eingabe": {
         "nr": 15,
@@ -2158,13 +2459,15 @@
           "anker": "kraftstoff.meine-anfragen",
           "ankerArt": "data-anker",
           "zustand": "freigegeben",
-          "wert": "300 €"
+          "wert": "300 €",
+          "konto": "p-vt2609-m12"
         },
         {
           "profil": "mitarbeiter",
           "schirm": "ma-tab:heute",
           "anker": "schale-glocke",
-          "ankerArt": "data-anker"
+          "ankerArt": "data-anker",
+          "konto": "p-vt2609-m12"
         },
         {
           "profil": "statistiker",
@@ -2187,6 +2490,22 @@
       ],
       "rezept": {
         "familie": "rz-ks-freigabe",
+        "schirm": "fuel",
+        "schritte": [
+          {
+            "geh": "fuel"
+          },
+          {
+            "klick": "kraftstoff.leitstand",
+            "nav": true
+          },
+          {
+            "warte": "kraftstoff.anfrage"
+          },
+          {
+            "klick": "kraftstoff.anfrage.annehmen"
+          }
+        ],
         "anker": [
           "kraftstoff.reiter-anfragen"
         ]
@@ -2214,7 +2533,7 @@
       "prosa": "Anfrage nr 16 libérée : 300 €",
       "text": "Le Kraftstoff libère l'Anfrage nr 16 de M12 : 300 €",
       "tor": "kraftstoffRepository.annehmen",
-      "torOrt": "src/modules/kraftstoff/repository.js:2504",
+      "torOrt": "src/modules/kraftstoff/repository.js:2480",
       "knopf": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx:421 « ✓ Annehmen » (Bearbeitungs-Notiz et montant)",
       "eingabe": {
         "nr": 16,
@@ -2238,13 +2557,15 @@
           "anker": "kraftstoff.meine-anfragen",
           "ankerArt": "data-anker",
           "zustand": "freigegeben",
-          "wert": "300 €"
+          "wert": "300 €",
+          "konto": "p-vt2609-m12"
         },
         {
           "profil": "mitarbeiter",
           "schirm": "ma-tab:heute",
           "anker": "schale-glocke",
-          "ankerArt": "data-anker"
+          "ankerArt": "data-anker",
+          "konto": "p-vt2609-m12"
         },
         {
           "profil": "statistiker",
@@ -2267,6 +2588,22 @@
       ],
       "rezept": {
         "familie": "rz-ks-freigabe",
+        "schirm": "fuel",
+        "schritte": [
+          {
+            "geh": "fuel"
+          },
+          {
+            "klick": "kraftstoff.leitstand",
+            "nav": true
+          },
+          {
+            "warte": "kraftstoff.anfrage"
+          },
+          {
+            "klick": "kraftstoff.anfrage.annehmen"
+          }
+        ],
         "anker": [
           "kraftstoff.reiter-anfragen"
         ]
@@ -2345,10 +2682,14 @@
       ],
       "rezept": {
         "familie": "rz-ma-schicht",
-        "anker": [
-          "mitarbeiter-checkin",
-          "ze-chip-praesenz",
-          "einsatzleiter-cockpit-accueil"
+        "schirm": "ma:antr",
+        "schritte": [
+          {
+            "geh": "ma:antr"
+          },
+          {
+            "klick": ".checkin-btn"
+          }
         ]
       },
       "nach": [
@@ -2425,10 +2766,14 @@
       ],
       "rezept": {
         "familie": "rz-ma-schicht",
-        "anker": [
-          "mitarbeiter-checkin",
-          "ze-chip-praesenz",
-          "einsatzleiter-cockpit-accueil"
+        "schirm": "ma:antr",
+        "schritte": [
+          {
+            "geh": "ma:antr"
+          },
+          {
+            "klick": ".checkin-btn"
+          }
         ]
       },
       "nach": [
@@ -2454,7 +2799,7 @@
       "prosa": "T6 ⑥ Le document de M06 est RENOUVELÉ : l'alerte de l'ancien se tait, la Deckung passe au vert le jour même, et M06 redevient planifiable",
       "text": "La Verwaltung renouvelle le Pflichtdokument de M06 expiré le 02.12 : l'alerte se tait, la Deckung passe au vert, M06 redevient planifiable",
       "tor": "verwaltungRepository.dokumentSpeichern",
-      "torOrt": "src/modules/verwaltung/repository.js:3098",
+      "torOrt": "src/modules/verwaltung/repository.js:3053",
       "knopf": "PERSONAL & KOSTEN › Dokumente & Scheine, « Dokument hinzufügen » (VerwaltungBereich.jsx)",
       "eingabe": {
         "maId": "m06",
@@ -2501,7 +2846,8 @@
           "profil": "mitarbeiter",
           "schirm": "ma-tab:heute",
           "anker": "schale-glocke",
-          "ankerArt": "data-anker"
+          "ankerArt": "data-anker",
+          "konto": "p-vt2609-m06"
         }
       ],
       "kontrollen": [
@@ -2517,10 +2863,18 @@
       ],
       "rezept": {
         "familie": "rz-vw-dokument-erneuern",
-        "anker": [
-          "verwaltung-dokument-hinzufuegen",
-          "planung.panel",
-          "lohn-pruef-ursache"
+        "schirm": "dokumente",
+        "schritte": [
+          {
+            "geh": "dokumente"
+          },
+          {
+            "klick": "verwaltung.dokument-neu",
+            "nav": true
+          },
+          {
+            "klick": "verwaltung.dokument-speichern"
+          }
         ]
       },
       "banc": {
@@ -2595,7 +2949,8 @@
           "profil": "mitarbeiter",
           "schirm": "ma-tab:antr",
           "anker": "mitarbeiter-krank",
-          "ankerArt": "be"
+          "ankerArt": "be",
+          "konto": "p-vt2609-m01"
         }
       ],
       "kontrollen": [],
@@ -2606,12 +2961,18 @@
       ],
       "rezept": {
         "familie": "rz-gf-antrag",
-        "anker": [
-          "kette.oeffnen",
-          "ze-chip-abwesenheit",
-          "abw-volet-uebersicht",
-          "lohn-monat-ouvrir",
-          "mitarbeiter-krank"
+        "schirm": "antr",
+        "schritte": [
+          {
+            "geh": "antr"
+          },
+          {
+            "klick": "abw-volet-uebersicht",
+            "nav": true
+          },
+          {
+            "klick": ".antrag-btns .ok"
+          }
         ]
       },
       "nach": [
@@ -2685,7 +3046,8 @@
           "profil": "mitarbeiter",
           "schirm": "ma-tab:antr",
           "anker": "mitarbeiter-krank",
-          "ankerArt": "be"
+          "ankerArt": "be",
+          "konto": "p-vt2609-m03"
         }
       ],
       "kontrollen": [],
@@ -2696,12 +3058,18 @@
       ],
       "rezept": {
         "familie": "rz-gf-antrag",
-        "anker": [
-          "kette.oeffnen",
-          "ze-chip-abwesenheit",
-          "abw-volet-uebersicht",
-          "lohn-monat-ouvrir",
-          "mitarbeiter-krank"
+        "schirm": "antr",
+        "schritte": [
+          {
+            "geh": "antr"
+          },
+          {
+            "klick": "abw-volet-uebersicht",
+            "nav": true
+          },
+          {
+            "klick": ".antrag-btns .ok"
+          }
         ]
       },
       "nach": [
@@ -2835,7 +3203,8 @@
           "profil": "mitarbeiter",
           "schirm": "ma-tab:antr",
           "anker": "mitarbeiter-krank",
-          "ankerArt": "be"
+          "ankerArt": "be",
+          "konto": "p-vt2609-m13"
         }
       ],
       "kontrollen": [],
@@ -2846,12 +3215,18 @@
       ],
       "rezept": {
         "familie": "rz-gf-antrag",
-        "anker": [
-          "kette.oeffnen",
-          "ze-chip-abwesenheit",
-          "abw-volet-uebersicht",
-          "lohn-monat-ouvrir",
-          "mitarbeiter-krank"
+        "schirm": "antr",
+        "schritte": [
+          {
+            "geh": "antr"
+          },
+          {
+            "klick": "abw-volet-uebersicht",
+            "nav": true
+          },
+          {
+            "klick": ".antrag-btns .ok"
+          }
         ]
       },
       "nach": [
@@ -2938,7 +3313,7 @@
       "prosa": "T6 ⑦ L'Akte de M06 porte la pièce neuve ; « Personalakte trennen » sépare le médical du reste (DSGVO)",
       "text": "« Personalakte trennen » sépare le médical du reste de l'Akte de M06 (DSGVO)",
       "tor": "verwaltungRepository.personalakteTrennen",
-      "torOrt": "src/modules/verwaltung/repository.js:3097",
+      "torOrt": "src/modules/verwaltung/repository.js:3052",
       "eingabe": {
         "maId": "m06"
       },
@@ -2985,9 +3360,14 @@
         "spielbar": true
       },
       "rezept": {
-        "anker": [
-          "akte.schirm",
-          "master-personalakte-trennen"
+        "schirm": "dokumente",
+        "schritte": [
+          {
+            "geh": "dokumente"
+          },
+          {
+            "warte": "verwaltung.uebersicht"
+          }
         ]
       }
     },
@@ -3004,7 +3384,7 @@
       "prosa": "M01 dépose le Tankbeleg de l'Anfrage nr 19 : 200 €",
       "text": "M01 dépose le Tankbeleg de l'Anfrage nr 19 : 200 €",
       "tor": "kraftstoffRepository.belegEinreichen",
-      "torOrt": "src/modules/kraftstoff/repository.js:2395",
+      "torOrt": "src/modules/kraftstoff/repository.js:2371",
       "knopf": "src/modules/kraftstoff/components/MeineAnfragen.jsx:156 « Beleg senden »",
       "eingabe": {
         "nr": 19,
@@ -3057,6 +3437,19 @@
       ],
       "rezept": {
         "familie": "rz-ma-tankbeleg",
+        "schirm": "ma:antr",
+        "schritte": [
+          {
+            "geh": "ma:antr"
+          },
+          {
+            "klick": "ma-antrag-kraftstoff",
+            "nav": true
+          },
+          {
+            "klick": ".kf-beleg-send"
+          }
+        ],
         "anker": [
           "kraftstoff.meine-anfragen"
         ]
@@ -3084,7 +3477,7 @@
       "prosa": "Schulung de M04 enregistrée (8 h)",
       "text": "La Verwaltung enregistre la Schulung de M04 (Oliver Grant), 8 h, le 04.12",
       "tor": "verwaltungRepository.schulungSpeichern",
-      "torOrt": "src/modules/verwaltung/repository.js:3119",
+      "torOrt": "src/modules/verwaltung/repository.js:3074",
       "knopf": "src/modules/verwaltung/components/VerwaltungBereich.jsx:1326 « ＋ Schulung »",
       "eingabe": {
         "maId": "m04",
@@ -3112,7 +3505,8 @@
           "profil": "mitarbeiter",
           "schirm": "ma-tab:profil › MEINE UNTERWEISUNGEN & SCHULUNGEN",
           "anker": "mitarbeiter-stunden",
-          "ankerArt": "be"
+          "ankerArt": "be",
+          "konto": "p-vt2609-m04"
         },
         {
           "profil": "einsatzleiter",
@@ -3140,11 +3534,18 @@
       ],
       "rezept": {
         "familie": "rz-vw-schulung",
-        "anker": [
-          "verwaltung-schulung-anlegen",
-          "mitarbeiter-stunden",
-          "wochenplan.besetzung",
-          "lohn-monat-ouvrir"
+        "schirm": "schulungen",
+        "schritte": [
+          {
+            "geh": "schulungen"
+          },
+          {
+            "klick": ".btn-ghost.sm.no-print",
+            "nav": true
+          },
+          {
+            "klick": ".fp-einst-btn"
+          }
         ]
       },
       "banc": {
@@ -3217,8 +3618,18 @@
         "spielbar": true
       },
       "rezept": {
-        "anker": [
-          "lohn-klaerung-geklaert"
+        "schirm": "lohnauto › Klärung",
+        "schritte": [
+          {
+            "geh": "lohnauto"
+          },
+          {
+            "klick": ".seg button:nth-of-type(6)",
+            "nav": true
+          },
+          {
+            "klick": ".btn-mini"
+          }
         ]
       }
     },
@@ -3235,7 +3646,7 @@
       "prosa": "Schulung de M05 enregistrée (8 h)",
       "text": "La Verwaltung enregistre la Schulung de M05 (Lukas Brandt), 8 h, le 04.12",
       "tor": "verwaltungRepository.schulungSpeichern",
-      "torOrt": "src/modules/verwaltung/repository.js:3119",
+      "torOrt": "src/modules/verwaltung/repository.js:3074",
       "knopf": "src/modules/verwaltung/components/VerwaltungBereich.jsx:1326 « ＋ Schulung »",
       "eingabe": {
         "maId": "m05",
@@ -3263,7 +3674,8 @@
           "profil": "mitarbeiter",
           "schirm": "ma-tab:profil › MEINE UNTERWEISUNGEN & SCHULUNGEN",
           "anker": "mitarbeiter-stunden",
-          "ankerArt": "be"
+          "ankerArt": "be",
+          "konto": "p-vt2609-m05"
         },
         {
           "profil": "einsatzleiter",
@@ -3291,11 +3703,18 @@
       ],
       "rezept": {
         "familie": "rz-vw-schulung",
-        "anker": [
-          "verwaltung-schulung-anlegen",
-          "mitarbeiter-stunden",
-          "wochenplan.besetzung",
-          "lohn-monat-ouvrir"
+        "schirm": "schulungen",
+        "schritte": [
+          {
+            "geh": "schulungen"
+          },
+          {
+            "klick": ".btn-ghost.sm.no-print",
+            "nav": true
+          },
+          {
+            "klick": ".fp-einst-btn"
+          }
         ]
       },
       "banc": {
@@ -3319,7 +3738,7 @@
       "prosa": "Schulung de M07 enregistrée (8 h)",
       "text": "La Verwaltung enregistre la Schulung de M07 (Kamil Nowak), 8 h, le 04.12",
       "tor": "verwaltungRepository.schulungSpeichern",
-      "torOrt": "src/modules/verwaltung/repository.js:3119",
+      "torOrt": "src/modules/verwaltung/repository.js:3074",
       "knopf": "src/modules/verwaltung/components/VerwaltungBereich.jsx:1326 « ＋ Schulung »",
       "eingabe": {
         "maId": "m07",
@@ -3347,7 +3766,8 @@
           "profil": "mitarbeiter",
           "schirm": "ma-tab:profil › MEINE UNTERWEISUNGEN & SCHULUNGEN",
           "anker": "mitarbeiter-stunden",
-          "ankerArt": "be"
+          "ankerArt": "be",
+          "konto": "p-vt2609-m07"
         },
         {
           "profil": "einsatzleiter",
@@ -3375,11 +3795,18 @@
       ],
       "rezept": {
         "familie": "rz-vw-schulung",
-        "anker": [
-          "verwaltung-schulung-anlegen",
-          "mitarbeiter-stunden",
-          "wochenplan.besetzung",
-          "lohn-monat-ouvrir"
+        "schirm": "schulungen",
+        "schritte": [
+          {
+            "geh": "schulungen"
+          },
+          {
+            "klick": ".btn-ghost.sm.no-print",
+            "nav": true
+          },
+          {
+            "klick": ".fp-einst-btn"
+          }
         ]
       },
       "banc": {
@@ -3458,7 +3885,7 @@
       "prosa": "Schulung de M08 enregistrée (8 h)",
       "text": "La Verwaltung enregistre la Schulung de M08 (Léa Martin), 8 h, le 04.12",
       "tor": "verwaltungRepository.schulungSpeichern",
-      "torOrt": "src/modules/verwaltung/repository.js:3119",
+      "torOrt": "src/modules/verwaltung/repository.js:3074",
       "knopf": "src/modules/verwaltung/components/VerwaltungBereich.jsx:1326 « ＋ Schulung »",
       "eingabe": {
         "maId": "m08",
@@ -3486,7 +3913,8 @@
           "profil": "mitarbeiter",
           "schirm": "ma-tab:profil › MEINE UNTERWEISUNGEN & SCHULUNGEN",
           "anker": "mitarbeiter-stunden",
-          "ankerArt": "be"
+          "ankerArt": "be",
+          "konto": "p-vt2609-m08"
         },
         {
           "profil": "einsatzleiter",
@@ -3514,11 +3942,18 @@
       ],
       "rezept": {
         "familie": "rz-vw-schulung",
-        "anker": [
-          "verwaltung-schulung-anlegen",
-          "mitarbeiter-stunden",
-          "wochenplan.besetzung",
-          "lohn-monat-ouvrir"
+        "schirm": "schulungen",
+        "schritte": [
+          {
+            "geh": "schulungen"
+          },
+          {
+            "klick": ".btn-ghost.sm.no-print",
+            "nav": true
+          },
+          {
+            "klick": ".fp-einst-btn"
+          }
         ]
       },
       "banc": {
@@ -3542,7 +3977,7 @@
       "prosa": "Schulung de M10 enregistrée (8 h)",
       "text": "La Verwaltung enregistre la Schulung de M10 (Tobias Reim), 8 h, le 04.12",
       "tor": "verwaltungRepository.schulungSpeichern",
-      "torOrt": "src/modules/verwaltung/repository.js:3119",
+      "torOrt": "src/modules/verwaltung/repository.js:3074",
       "knopf": "src/modules/verwaltung/components/VerwaltungBereich.jsx:1326 « ＋ Schulung »",
       "eingabe": {
         "maId": "m10",
@@ -3570,7 +4005,8 @@
           "profil": "mitarbeiter",
           "schirm": "ma-tab:profil › MEINE UNTERWEISUNGEN & SCHULUNGEN",
           "anker": "mitarbeiter-stunden",
-          "ankerArt": "be"
+          "ankerArt": "be",
+          "konto": "p-vt2609-m10"
         },
         {
           "profil": "einsatzleiter",
@@ -3598,11 +4034,18 @@
       ],
       "rezept": {
         "familie": "rz-vw-schulung",
-        "anker": [
-          "verwaltung-schulung-anlegen",
-          "mitarbeiter-stunden",
-          "wochenplan.besetzung",
-          "lohn-monat-ouvrir"
+        "schirm": "schulungen",
+        "schritte": [
+          {
+            "geh": "schulungen"
+          },
+          {
+            "klick": ".btn-ghost.sm.no-print",
+            "nav": true
+          },
+          {
+            "klick": ".fp-einst-btn"
+          }
         ]
       },
       "banc": {
@@ -3679,10 +4122,18 @@
       ],
       "rezept": {
         "familie": "rz-fp-kfzkosten",
-        "anker": [
-          "fuhrpark-kfzkosten-erfassen",
-          "statistiker-vorschlag-entscheiden",
-          "wirtschaft.kosten"
+        "schirm": "fzkosten",
+        "schritte": [
+          {
+            "geh": "fzkosten"
+          },
+          {
+            "klick": ".btn-ghost.sm.no-print",
+            "nav": true
+          },
+          {
+            "klick": ".fp-form .btn-prim"
+          }
         ]
       },
       "banc": {
@@ -3751,8 +4202,7 @@
       "notiz": "La prose suppose novembre encore ouvert ; il a été verrouillé le 03.12 (T8 ③) : le code refuse la Freigabe et son retrait sur un mois clos (relevé S4). Le geste se joue donc comme un essai CLOSED MONTH ; la contradiction est consignée au compte rendu.",
       "rezept": {
         "anker": [
-          "tr.lm-det",
-          "verlauf.liste"
+          ".lohn-zeile-freigeben"
         ]
       }
     },
@@ -3816,8 +4266,7 @@
       "notiz": "La prose suppose novembre encore ouvert ; il a été verrouillé le 03.12 (T8 ③) : le code refuse la Freigabe et son retrait sur un mois clos (relevé S4). Le geste se joue donc comme un essai CLOSED MONTH ; la contradiction est consignée au compte rendu.",
       "rezept": {
         "anker": [
-          "tr.lm-det",
-          "verlauf.liste"
+          ".btn-ghost.sm.no-print"
         ]
       }
     },
@@ -3873,7 +4322,7 @@
       "notiz": "La prose suppose novembre encore ouvert ; il a été verrouillé le 03.12 (T8 ③) : le code refuse la Freigabe et son retrait sur un mois clos (relevé S4). Le geste se joue donc comme un essai CLOSED MONTH ; la contradiction est consignée au compte rendu.",
       "rezept": {
         "anker": [
-          "tr.lm-det"
+          ".lohn-zeile-freigeben"
         ]
       }
     },
@@ -3936,8 +4385,14 @@
         "spielbar": true
       },
       "rezept": {
-        "anker": [
-          "lnb-klaerung-reponse-cloture"
+        "schirm": "ln › Klärung",
+        "schritte": [
+          {
+            "geh": "ln"
+          },
+          {
+            "klick": ".btn-mini"
+          }
         ]
       }
     },
@@ -4004,9 +4459,14 @@
         "spielbar": true
       },
       "rezept": {
-        "anker": [
-          "lnb-ln-anfordern",
-          "sakra-mappe-schicht"
+        "schirm": "ln",
+        "schritte": [
+          {
+            "geh": "ln"
+          },
+          {
+            "klick": ".btn-mini"
+          }
         ]
       }
     },
@@ -4085,11 +4545,14 @@
       ],
       "rezept": {
         "familie": "rz-stat-zuordnung",
-        "anker": [
-          "statistiker-vorschlag-entscheiden",
-          "wirtschaft.kosten",
-          "chefin-rentab-defizit",
-          "pm-rentabilitaet"
+        "schirm": "statzuord",
+        "schritte": [
+          {
+            "geh": "statzuord"
+          },
+          {
+            "warte": "wirtschaft.kosten"
+          }
         ]
       },
       "nach": [
@@ -4171,10 +4634,14 @@
         "spielbar": true
       },
       "rezept": {
-        "anker": [
-          "datencenter.fiche",
-          "verlauf.liste",
-          "lohn.export-gesamt"
+        "schirm": "lohnmonat",
+        "schritte": [
+          {
+            "geh": "lohnmonat"
+          },
+          {
+            "klick": "lohn.export-gesamt"
+          }
         ]
       }
     },
@@ -4243,7 +4710,7 @@
       "prosa": "OCR faux (nr 7), Beleg illisible puis nachgereicht (nr 19), Beleg multiple (nr 4, 23), Tankbeleg direct Postfach, detach Zuordnung, Papierkorb, recover ; wording « unwiderruflich » comparé",
       "text": "M01 ajoute le ticket lisible de l'Anfrage nr 19 (« ➕ Beleg nachreichen ») ; le premier était illisible",
       "tor": "kraftstoffRepository.belegErgaenzen",
-      "torOrt": "src/modules/kraftstoff/repository.js:2408",
+      "torOrt": "src/modules/kraftstoff/repository.js:2384",
       "knopf": "src/modules/kraftstoff/components/MeineAnfragen.jsx:259 « ➕ Beleg nachreichen »",
       "eingabe": {
         "nr": 19,
@@ -4293,9 +4760,22 @@
         "spielbar": true
       },
       "rezept": {
-        "anker": [
-          "kraftstoff.reiter-belege",
-          "kraftstoff.meine-anfragen"
+        "schirm": "ma:antr",
+        "schritte": [
+          {
+            "geh": "ma:antr"
+          },
+          {
+            "klick": "ma-antrag-kraftstoff",
+            "nav": true
+          },
+          {
+            "klick": ".linkbtn.no-print",
+            "nav": true
+          },
+          {
+            "klick": ".kf-beleg-send"
+          }
         ]
       }
     },
@@ -4363,7 +4843,7 @@
       "prosa": "OCR faux (nr 7), Beleg illisible puis nachgereicht (nr 19), Beleg multiple (nr 4, 23), Tankbeleg direct Postfach, detach Zuordnung, Papierkorb, recover ; wording « unwiderruflich » comparé",
       "text": "Le Kraftstoff dépose un Tankbeleg directement dans le Postfach de VT2609-B06 Nürnberg (second ticket de nr 23, aucun euro ajouté)",
       "tor": "kraftstoffRepository.tankbelegDirektAnlegen",
-      "torOrt": "src/modules/kraftstoff/repository.js:2416",
+      "torOrt": "src/modules/kraftstoff/repository.js:2392",
       "knopf": "src/modules/dateien/components/BaustellenPostfach.jsx:514 « 📎 Tankbeleg »",
       "eingabe": {
         "baustelle": "B06",
@@ -4415,9 +4895,14 @@
         "spielbar": true
       },
       "rezept": {
-        "anker": [
-          "kraftstoff.reiter-belege",
-          "wirtschaft.kosten"
+        "schirm": "postfach",
+        "schritte": [
+          {
+            "geh": "postfach"
+          },
+          {
+            "klick": ".btn-dark.sm"
+          }
         ]
       }
     },
@@ -4484,9 +4969,20 @@
         "spielbar": true
       },
       "rezept": {
-        "anker": [
-          "kraftstoff.reiter-belege",
-          "wirtschaft.kosten"
+        "schirm": "postfach",
+        "schritte": [
+          {
+            "geh": "postfach"
+          },
+          {
+            "warte": "bau-postfach-ln"
+          },
+          {
+            "klick": ".linkbtn"
+          },
+          {
+            "bestaetige": true
+          }
         ]
       }
     },
@@ -4503,7 +4999,7 @@
       "prosa": "OCR faux (nr 7), Beleg illisible puis nachgereicht (nr 19), Beleg multiple (nr 4, 23), Tankbeleg direct Postfach, detach Zuordnung, Papierkorb, recover ; wording « unwiderruflich » comparé",
       "text": "Le Kraftstoff restaure le Tankbeleg depuis le Papierkorb, avec son motif ; le dialogue dit « unwiderruflich » là où il l'est, et seulement là",
       "tor": "kraftstoffRepository.tankbelegWiederherstellen",
-      "torOrt": "src/modules/kraftstoff/repository.js:2422",
+      "torOrt": "src/modules/kraftstoff/repository.js:2398",
       "knopf": "src/modules/kraftstoff/components/LeitstandBelege.jsx:436 (Papierkorb, RevisionKnopf)",
       "eingabe": {
         "baustelle": "B06",
@@ -4557,9 +5053,24 @@
         "spielbar": true
       },
       "rezept": {
-        "anker": [
-          "kraftstoff.reiter-belege",
-          "verlauf.liste"
+        "schirm": "fuel › Belege",
+        "schritte": [
+          {
+            "geh": "fuel"
+          },
+          {
+            "klick": "kraftstoff.leitstand",
+            "nav": true
+          },
+          {
+            "warte": "kraftstoff.belege-phase"
+          },
+          {
+            "klick": ".kf-lt-akt button"
+          },
+          {
+            "bestaetige": true
+          }
         ]
       }
     },
@@ -4612,7 +5123,8 @@
           "profil": "mitarbeiter",
           "schirm": "ma-tab:stunden",
           "anker": "mitarbeiter-stunden",
-          "ankerArt": "be"
+          "ankerArt": "be",
+          "konto": "p-vt2609-m09"
         }
       ],
       "kontrollen": [
@@ -4630,6 +5142,23 @@
       ],
       "rezept": {
         "familie": "rz-lohn-buero",
+        "schirm": "lohnauto › Büro",
+        "schritte": [
+          {
+            "geh": "lohnauto"
+          },
+          {
+            "klick": ".seg button:nth-of-type(4)",
+            "nav": true
+          },
+          {
+            "fuelle": "buero-erfassung-tag",
+            "wert": "$eingabe.datum"
+          },
+          {
+            "klick": "section:has([data-anker=\"buero-erfassungsart\"]) .btn-prim"
+          }
+        ],
         "anker": [
           "buero-erfassung-tag"
         ]
@@ -4699,6 +5228,19 @@
       ],
       "rezept": {
         "familie": "rz-lohn-buero",
+        "schirm": "lohnauto › Büro",
+        "schritte": [
+          {
+            "geh": "lohnauto"
+          },
+          {
+            "klick": ".seg button:nth-of-type(4)",
+            "nav": true
+          },
+          {
+            "klick": "td .btn-mini"
+          }
+        ],
         "anker": [
           "buero-erfassung-tag"
         ]
@@ -4777,10 +5319,14 @@
       ],
       "rezept": {
         "familie": "rz-ma-schicht",
-        "anker": [
-          "mitarbeiter-checkin",
-          "ze-chip-praesenz",
-          "einsatzleiter-cockpit-accueil"
+        "schirm": "ma:antr",
+        "schritte": [
+          {
+            "geh": "ma:antr"
+          },
+          {
+            "klick": ".checkin-btn"
+          }
         ]
       },
       "nach": [
@@ -4822,7 +5368,7 @@
       "lesen": [
         {
           "profil": "master",
-          "schirm": "datencenter",
+          "schirm": "datencenter › blicke-suche",
           "anker": "dcb-r1",
           "ankerArt": "be"
         }
@@ -4869,7 +5415,7 @@
       "lesen": [
         {
           "profil": "master",
-          "schirm": "datencenter",
+          "schirm": "datencenter › blicke-suche",
           "anker": "dcb-r2",
           "ankerArt": "be"
         }
@@ -4915,7 +5461,7 @@
       "lesen": [
         {
           "profil": "master",
-          "schirm": "datencenter",
+          "schirm": "datencenter › dossiers",
           "anker": "dcd-r1",
           "ankerArt": "be"
         }
@@ -4962,7 +5508,7 @@
       "lesen": [
         {
           "profil": "master",
-          "schirm": "datencenter",
+          "schirm": "datencenter › dossiers",
           "anker": "dcd-r2",
           "ankerArt": "be"
         }
@@ -5008,7 +5554,7 @@
       "lesen": [
         {
           "profil": "master",
-          "schirm": "datencenter",
+          "schirm": "datencenter › fiche",
           "anker": "dcf-r1",
           "ankerArt": "be"
         }
@@ -5055,7 +5601,7 @@
       "lesen": [
         {
           "profil": "master",
-          "schirm": "datencenter",
+          "schirm": "datencenter › zu-klaeren",
           "anker": "dcz-r1",
           "ankerArt": "be"
         }
@@ -5102,7 +5648,7 @@
       "lesen": [
         {
           "profil": "master",
-          "schirm": "datencenter",
+          "schirm": "datencenter › zu-klaeren",
           "anker": "dcz-r2",
           "ankerArt": "be"
         }
@@ -5148,7 +5694,7 @@
       "lesen": [
         {
           "profil": "master",
-          "schirm": "datencenter",
+          "schirm": "datencenter › zu-klaeren",
           "anker": "dcz-r3",
           "ankerArt": "be"
         }
@@ -5292,7 +5838,8 @@
           "profil": "mitarbeiter",
           "schirm": "ma-tab:heute",
           "anker": "schale-glocke",
-          "ankerArt": "data-anker"
+          "ankerArt": "data-anker",
+          "konto": "p-vt2609-m15"
         }
       ],
       "kontrollen": [
@@ -5308,6 +5855,22 @@
       ],
       "rezept": {
         "familie": "rz-el-durchfuehrung",
+        "schirm": "durchfuehrung",
+        "schritte": [
+          {
+            "geh": "durchfuehrung"
+          },
+          {
+            "klick": "df-volet-board",
+            "nav": true
+          },
+          {
+            "warte": "df.zeile"
+          },
+          {
+            "klick": "df.durchgefuehrt"
+          }
+        ],
         "anker": [
           "df.zeile"
         ]
@@ -5449,7 +6012,8 @@
           "profil": "mitarbeiter",
           "schirm": "ma-tab:heute",
           "anker": "schale-glocke",
-          "ankerArt": "data-anker"
+          "ankerArt": "data-anker",
+          "konto": "p-vt2609-m11"
         }
       ],
       "kontrollen": [
@@ -5465,6 +6029,22 @@
       ],
       "rezept": {
         "familie": "rz-el-durchfuehrung",
+        "schirm": "durchfuehrung",
+        "schritte": [
+          {
+            "geh": "durchfuehrung"
+          },
+          {
+            "klick": "df-volet-board",
+            "nav": true
+          },
+          {
+            "warte": "df.zeile"
+          },
+          {
+            "klick": "df.durchgefuehrt"
+          }
+        ],
         "anker": [
           "df.zeile"
         ]
@@ -5787,7 +6367,7 @@
       "prosa": "M07 dépose le Tankbeleg de l'Anfrage nr 22 : 250 €",
       "text": "M07 dépose le Tankbeleg de l'Anfrage nr 22 : 250 €",
       "tor": "kraftstoffRepository.belegEinreichen",
-      "torOrt": "src/modules/kraftstoff/repository.js:2395",
+      "torOrt": "src/modules/kraftstoff/repository.js:2371",
       "knopf": "src/modules/kraftstoff/components/MeineAnfragen.jsx:156 « Beleg senden »",
       "eingabe": {
         "nr": 22,
@@ -5840,6 +6420,19 @@
       ],
       "rezept": {
         "familie": "rz-ma-tankbeleg",
+        "schirm": "ma:antr",
+        "schritte": [
+          {
+            "geh": "ma:antr"
+          },
+          {
+            "klick": "ma-antrag-kraftstoff",
+            "nav": true
+          },
+          {
+            "klick": ".kf-beleg-send"
+          }
+        ],
         "anker": [
           "kraftstoff.meine-anfragen"
         ]
@@ -5867,7 +6460,7 @@
       "prosa": "M07 dépose le Tankbeleg de l'Anfrage nr 23 : 250 €",
       "text": "M07 dépose le Tankbeleg de l'Anfrage nr 23 : 250 €",
       "tor": "kraftstoffRepository.belegEinreichen",
-      "torOrt": "src/modules/kraftstoff/repository.js:2395",
+      "torOrt": "src/modules/kraftstoff/repository.js:2371",
       "knopf": "src/modules/kraftstoff/components/MeineAnfragen.jsx:156 « Beleg senden »",
       "eingabe": {
         "nr": 23,
@@ -5920,6 +6513,19 @@
       ],
       "rezept": {
         "familie": "rz-ma-tankbeleg",
+        "schirm": "ma:antr",
+        "schritte": [
+          {
+            "geh": "ma:antr"
+          },
+          {
+            "klick": "ma-antrag-kraftstoff",
+            "nav": true
+          },
+          {
+            "klick": ".kf-beleg-send"
+          }
+        ],
         "anker": [
           "kraftstoff.meine-anfragen"
         ]
@@ -5963,13 +6569,13 @@
       "lesen": [
         {
           "profil": "mitarbeiter",
-          "schirm": "ma-tab:heute",
+          "schirm": "ma-tab:heute › Dokument",
           "anker": "ma-dokument",
           "ankerArt": "data-anker"
         },
         {
           "profil": "mitarbeiter",
-          "schirm": "ma-tab:heute",
+          "schirm": "ma-tab:heute › Einführung",
           "anker": "ma-tutorial",
           "ankerArt": "data-anker"
         }
@@ -6260,7 +6866,8 @@
           "profil": "mitarbeiter",
           "schirm": "ma-tab:heute",
           "anker": "schale-glocke",
-          "ankerArt": "data-anker"
+          "ankerArt": "data-anker",
+          "konto": "p-vt2609-m02"
         }
       ],
       "kontrollen": [
@@ -6276,6 +6883,22 @@
       ],
       "rezept": {
         "familie": "rz-el-durchfuehrung",
+        "schirm": "durchfuehrung",
+        "schritte": [
+          {
+            "geh": "durchfuehrung"
+          },
+          {
+            "klick": "df-volet-board",
+            "nav": true
+          },
+          {
+            "warte": "df.zeile"
+          },
+          {
+            "klick": "df.durchgefuehrt"
+          }
+        ],
         "anker": [
           "df.zeile"
         ]
@@ -6346,7 +6969,8 @@
           "profil": "mitarbeiter",
           "schirm": "ma-tab:heute",
           "anker": "schale-glocke",
-          "ankerArt": "data-anker"
+          "ankerArt": "data-anker",
+          "konto": "p-vt2609-m06"
         }
       ],
       "kontrollen": [
@@ -6362,6 +6986,22 @@
       ],
       "rezept": {
         "familie": "rz-el-durchfuehrung",
+        "schirm": "durchfuehrung",
+        "schritte": [
+          {
+            "geh": "durchfuehrung"
+          },
+          {
+            "klick": "df-volet-board",
+            "nav": true
+          },
+          {
+            "warte": "df.zeile"
+          },
+          {
+            "klick": "df.durchgefuehrt"
+          }
+        ],
         "anker": [
           "df.zeile"
         ]
@@ -6432,7 +7072,8 @@
           "profil": "mitarbeiter",
           "schirm": "ma-tab:heute",
           "anker": "schale-glocke",
-          "ankerArt": "data-anker"
+          "ankerArt": "data-anker",
+          "konto": "p-vt2609-m12"
         }
       ],
       "kontrollen": [
@@ -6448,6 +7089,22 @@
       ],
       "rezept": {
         "familie": "rz-el-durchfuehrung",
+        "schirm": "durchfuehrung",
+        "schritte": [
+          {
+            "geh": "durchfuehrung"
+          },
+          {
+            "klick": "df-volet-board",
+            "nav": true
+          },
+          {
+            "warte": "df.zeile"
+          },
+          {
+            "klick": "df.durchgefuehrt"
+          }
+        ],
         "anker": [
           "df.zeile"
         ]
@@ -6641,7 +7298,8 @@
           "profil": "mitarbeiter",
           "schirm": "ma-tab:heute",
           "anker": "schale-glocke",
-          "ankerArt": "data-anker"
+          "ankerArt": "data-anker",
+          "konto": "p-vt2609-m09"
         }
       ],
       "kontrollen": [
@@ -6657,6 +7315,22 @@
       ],
       "rezept": {
         "familie": "rz-el-durchfuehrung",
+        "schirm": "durchfuehrung",
+        "schritte": [
+          {
+            "geh": "durchfuehrung"
+          },
+          {
+            "klick": "df-volet-board",
+            "nav": true
+          },
+          {
+            "warte": "df.zeile"
+          },
+          {
+            "klick": "df.durchgefuehrt"
+          }
+        ],
         "anker": [
           "df.zeile"
         ]
