@@ -14,13 +14,15 @@ texte_tronque, 656 occurrences, idx0, MaViewSwitch (App.jsx:3602). J'avais d'abo
 
 couleur_en_dur_en_ligne, famille Kpi, 328 occurrences réparties sur douze lignes (idx190 à 203, 212, 213). Kpi (App.jsx:913) pose `style={{background:c}}` ou `{{color:c}}` avec c reçu en prop ; à l'appel, App.jsx passe souvent un C.xxx (styles.js) directement, qui a déjà son jeton CSS theme aware : C.prim→var(--akzent), C.ink→var(--tinte), C.green→var(--st-ok), C.amber→var(--st-warn), C.red→var(--st-gefahr), C.slate→var(--st-neutral). Les vues Cockpit, MonatView (fonctions App.jsx natives) et Bilanz (App.jsx native) sont intégralement miennes : idx193, 194 (cockpit/monat, 64+64), idx196, 197 (bilanz, 32+32), idx212, 213 (cockpit, 8+8). idx190 (120 occ, vues diagnose+finanzen+postfach) et idx191 (80 occ, vues diagnose+durchfuehrung+finanzen) sont PARTAGÉES : seule la part « finanzen » (FinanzenView, App.jsx) m'appartient, diagnose/postfach/durchfuehrung rendent depuis des modules qui dupliquent leur propre Kpi (DiagnoseView.jsx, BaustellenPostfach.jsx, DurchfuehrungBoard.jsx). Je ne corrige que mes appels.
 
-couleur_en_dur_en_ligne, famille geld-banner/fns (plan, DispoFalte), 76 occurrences (idx204, 206, 207, 208, 221, 222, 223, 224). DispoFalte est importé d'un module (einsatzsteuerung/DispoFalten.jsx), mais c'est un simple tiroir : le contenu geld-banner et ses span.fns sont écrits en JSX directement dans App.jsx (lignes 10931 à 11160), vérifié par grep, le module ne porte aucune de ces classes. C.slate→var(--st-neutral) pour l'essentiel ; une ligne (App.jsx:10933) pose un hex nu #8894A2 jamais tokenisé, déjà nommé bug par un commentaire du même fichier (App.jsx:3115) pour un autre endroit déjà corrigé en 05.09 (l'écran « Lädt … », passé depuis à la classe .laedt). Je propose le même remède, var(--tx-muted), plutôt qu'une nouvelle couleur de donnée : à confirmer si la coordination préfère que je laisse ce point précis à M6.
+couleur_en_dur_en_ligne, famille geld-banner/fns (plan, DispoFalte), 76 occurrences (idx204, 206, 207, 208, 221, 222, 223, 224). DispoFalte est importé d'un module (einsatzsteuerung/DispoFalten.jsx), mais c'est un simple tiroir : le contenu geld-banner et ses span.fns sont écrits en JSX directement dans App.jsx (lignes 10931 à 11160), vérifié par grep, le module ne porte aucune de ces classes. C.slate par référence déjà propre pour l'essentiel ; une ligne (App.jsx:10933) pose un hex nu #8894A2 jamais tokenisé, déjà nommé bug par un commentaire du même fichier (App.jsx:3115) pour un autre endroit déjà corrigé en 05.09 (l'écran « Lädt … », passé depuis à la classe .laedt). J'avais proposé var(--tx-muted) ; la coordination a d'abord accordé, puis tranché l'inverse une fois ma propre règle du témoin contraire rapprochée du cas (#8894A2 ne duplique AUCUN C.xxx nommé) : reste en l'état, non touché.
 
 couleur_en_dur_en_ligne, famille antrag (Antraege, App.jsx:12704), 40 occurrences (idx210, 215, 216). ANTRAG_META (App.jsx:12689) pose déjà c:C.blue/C.red/C.lilac/C.amber/C.green, pas des hex dupliqués mais des références au même C que styles.js : blue, red, amber, green ont un jeton (var(--st-info/--st-gefahr/--st-warn/--st-ok)), lilac n'en a aucun et reste une couleur de catégorie motivée (gespraech), non touchée.
 
-couleur_en_dur_en_ligne, SpeicherView/Stammdaten, bouton rouge d'effacement, 16 occurrences (idx211). App.jsx:14509 et App.jsx:17107, deux boutons `style={{color:C.red}}`, remplacés par var(--st-gefahr).
+couleur_en_dur_en_ligne, SpeicherView/Stammdaten, bouton rouge d'effacement, 16 occurrences (idx211). App.jsx:14509 et App.jsx:17107, deux boutons `style={{color:C.red}}`, référence déjà propre.
 
-couleur_en_dur_en_ligne, KontoView, 8 occurrences (idx217). À vérifier à la correction (vue native App.jsx, ligne précise non encore isolée).
+couleur_en_dur_en_ligne, KontoView, 8 occurrences (idx217). App.jsx:17529, `style={{color:C.slate,...}}`, référence déjà propre.
+
+couleur_en_dur_en_ligne, bst-days, 8 occurrences (idx218). Le `Neg` de FinanzenView (App.jsx:16761), `style={{color:v>=0?C.green:C.red}}`, référence déjà propre ; aucune classe existante ne couvre ce motif signe +/− comme .wchip le couvrait pour les pastilles (vérifié, pas supposé).
 
 Total ma part nette (hors idx0 retiré, hors parts partagées à recouper au fil des commits) : environ 452 occurrences sur onze groupes distincts.
 
@@ -38,4 +40,26 @@ M3-SOMBRE-RESPONSIVE.md le dit en toutes lettres : « 3 541 lignes brutes → 18
 
 Et le précédent du jour même tranche la question que je m'étais posée pour la famille Kpi : src/modules/einsatzsteuerung/__tests__/harmonie-m3-jeton-au-lieu-du-hex.test.jsx (déjà sur le socle) montre que le remède établi pour couleur_en_dur_en_ligne n'est pas de rendre la couleur theme aware (var(--jeton)), c'est de retirer un HEX LITTÉRAL DUPLIQUÉ au profit de la référence C.xxx déjà existante, en laissant le rendu inchangé à l'écran (« l'écran ne change pas, la source le dit autrement »). Vérifié ligne par ligne : tous mes appels confirmés (Kpi, ANTRAG_META, DispoFalte, SpeicherView/Stammdaten, KontoView) utilisent DÉJÀ C.prim/C.red/C.amber/C.green/C.blue/C.ink/C.slate par référence, jamais un hex retapé. Rien à retirer. Le seul hex littéral que j'ai trouvé, App.jsx:10933 (#8894A2), ne duplique AUCUN C.xxx nommé : par la règle du même banc (« témoin contraire : proches mais pas égales, restent en dur, ce n'est pas un oubli »), il reste aussi en l'état.
 
-Conclusion, et je préfère le dire maintenant plutôt que de committer des gestes non demandés sur un fichier très contendu : ma part réelle de ce chantier, sous la doctrine déjà posée aujourd'hui, est VIDE. Rien ne sera commité sur lauf4-harmonie-app sauf si la coordination me dit de traiter les constats INFO comme des défauts malgré leur classe, ou de pousser la théorisation plus loin que le précédent du jour (passer C.xxx en var(--jeton) pour l'adaptation sombre, ce qu'aucun banc actuel n'exige).
+Conclusion de cette relecture, avant l'exception trouvée ensuite : ma part, sous la doctrine déjà posée aujourd'hui, est quasi vide par simple référence C.xxx déjà propre.
+
+## L'exception trouvée en lisant le code, pas le relevé : la famille wchip
+
+Le relevé de M3 ne cite qu'une ligne (idx201, bst-card/bst-h/wchip, FinanzenView), mais sa VRAIE forme, lue directement dans App.jsx, n'est pas une référence C.xxx : `style={{background:"#E9F3EA",color:C.green}}`, un hex NU, jamais nommé dans C. Onze appels portent ce même hex nu (ou son jumeau bleu `"#E7EEF6"`) dans LNView.stChip, FinanzenView et MaPlan. Et le fichier porte déjà, depuis le 05.09.2026 (App.jsx:6322-6325), le remède nommé pour CE défaut exact au même endroit : « ce jeton portait son vert EN LIGNE... donc aucun pendant sombre... .wchip green est le jeton vert de la maison, et il a ses deux thèmes. » Deux endroits du fichier (MaPlan:20486/20488) portaient même déjà la moitié du geste. Corrigé (les onze appels passent à `className="wchip <couleur>"`, classes déjà theme aware dans styles.js), banc dédié à 5 cas, committé et poussé (cb3217afa) sur lauf4-harmonie-app.
+
+## Arbitrage reçu de la coordination, et motivations INFO closes
+
+① Famille Kpi (idx190, 191, 193, 194, 196, 197, 212, 213) : mes appels sont au jeton C.xxx par référence, pas un hex dupliqué. Même règle que celle déjà rendue à M4 sur les Kpi des modules : couleur de donnée motivée, classe INFO, zéro code. Je ne corrige que mes propres appels (FinanzenView pour idx190/191) et ils se motivent comme les autres.
+
+② Famille geld-banner/fns (idx204, 206, 207, 208, 221, 222, 223, 224), famille antrag/ANTRAG_META (idx210, 215, 216), SpeicherView/Stammdaten (idx211), KontoView (idx217), bst-days (idx218) : même motivation, référence C.xxx déjà propre, classe INFO, zéro code.
+
+③ App.jsx:10933 (#8894A2) : reste en l'état. Tranché en deux temps par la coordination, d'abord accordé sur ma première lecture, puis refusé une fois ma propre règle du témoin contraire (une couleur proche mais pas égale à un jeton nommé reste en dur, ce n'est pas un oubli) rapprochée du cas : #8894A2 ne duplique AUCUN C.xxx nommé. Non touché.
+
+④ idx209, 214 (TOPIC_C, src/lib/roles.js:1008) : couleur de DONNÉE par construction, une palette à six teintes par sujet de message, motivée en INFO ici, zéro code. Si un contraste de TOPIC_C ratait un jour en sombre, ce serait un défaut de palette à instruire chez roles.js, son producteur, jamais un patch inline chez moi.
+
+⑤ idx189 (bandeau STAGING, src/main.jsx, 628 occ) : attribué à M4, non touché.
+
+⑥ idx0 (MaViewSwitch, side-nav/mvs-grp, 656 occ) : entrée périmée du relevé, déjà fermée ailleurs (styles.js:3284), reste non touchée.
+
+## Clôture
+
+Ma part du chantier D est close à cb3217afa : un seul groupe corrigé (wchip), tout le reste motivé en classe INFO sans code, par la même règle qui a fermé le groupe wchip (hex nu dupliqué se retire, référence déjà propre se motive).
