@@ -136,7 +136,7 @@ input,select,textarea{font-family:inherit}
 .btn-prim-breit{width:100%}
 .btn-prim:hover{transform:translateY(-1px)}.btn-prim:disabled{opacity:.45;transform:none;box-shadow:none}
 .sm{padding:9px 13px;font-size:var(--fs-sm)}
-.linkbtn{background:none;border:none;color:${C.prim};font-weight:800;font-size:var(--fs-sm);padding:0}
+.linkbtn{background:none;border:none;font-weight:800;font-size:var(--fs-sm);padding:0}
 .linkbtn.mt{margin-top:10px}
 /* 05.09 : ✎ / 🗑 dans l'en-tête d'une fiche (Dokumente & Scheine) mesuraient
    15 × 51 px au pouce (a9-r07, loi L2 : 44 px). La cible grandit, la ligne non. */
@@ -1943,7 +1943,11 @@ img,svg,canvas,video{max-width:100%;height:auto}
 }
 
 /* — Contrastes (mode clair) : liens & libellés discrets remontés au niveau AA — */
-.linkbtn{color:${C.primDeep}}
+/* 12.10.2026 · phase D (M3 : .linkbtn 24 fois entre 3,75 et 3,78 en CLAIR,
+   sur les fonds pales #F4EBD6 et #F1ECE2). Un lien dore sur un fond dore
+   pale ne se lit pas : --akzent-tx est la MEME famille, en encre, et rend
+   5,65 a 5,69 la ou l ancien rendait 3,75 ; en sombre il vaut #D4BC85. */
+.linkbtn{color:var(--akzent-tx)}
 .tabbar button{color:var(--tx-muted)}
 .frei{color:var(--tx-muted)}
 .wm-more{color:var(--tx-muted)}
@@ -2703,11 +2707,22 @@ button.kf-item-z-klick:hover .kf-spring{opacity:.9}
 /* Meme regle, memes raisons : ce sont des jetons de STATUT, faits de mots. */
 .kf-chip,.bst-pill,.ub-chip,.tagfn,.nc-akt{max-width:100%;overflow-wrap:break-word;white-space:normal}
 .sec-h .wchip,.sec-h .conf-pill,.sec-h .kf-chip{flex:0 0 auto;margin:0 0 6px 14px} /* F4 : un badge dans un en-tete de section ne se comprime pas */
-.kf-chip.orange{background:${C.amberSoft};color:${C.amber}}
-.kf-chip.gruen{background:${C.greenSoft};color:${C.green}}
-.kf-chip.rot{background:${C.redSoft};color:${C.red}}
+/* 12.10.2026 · LAUF 4, phase D · LES PASTILLES DE STATUT NE SUIVAIENT PAS LE
+   THEME (M4 : 8 occurrences au Diagnose). Les cinq modifiers peignaient avec
+   des constantes de build, et seul l orange avait sa reprise sombre : une
+   pastille bleue restait donc un ilot CLAIR au milieu d une carte sombre.
+   Les jetons de statut existaient deja et valent EXACTEMENT ces constantes
+   en clair, avec leur valeur sombre : --st-info #3C6598 / #9CC0EA et son
+   fond --st-info-fl #E7EEF6 / #16212E, et de meme pour warn, ok et gefahr.
+   Les citer repare les cinq d un coup et rend la reprise sombre de l orange
+   redondante : elle part. Celle qui porte !important RESTE, elle traite une
+   autre cause, documentee (K-1946 : une encre claire posee en ligne).
+   Preuve : src/__tests__/lauf4/harmonie-sombre-statut.test.js */
+.kf-chip.orange{background:var(--st-warn-fl);color:var(--st-warn)}
+.kf-chip.gruen{background:var(--st-ok-fl);color:var(--st-ok)}
+.kf-chip.rot{background:var(--st-gefahr-fl);color:var(--st-gefahr)}
 .kf-tuev-weg{color:${C.red}}
-.kf-chip.blau{background:#E7EEF6;color:${C.blue}}
+.kf-chip.blau{background:var(--st-info-fl);color:var(--st-info)}
 .kf-chip.grau{background:${C.lineSoft};color:var(--tx-muted)}
 .kf-abl{background:${C.redSoft};border:1px solid #F0C9C9;border-radius:10px;padding:8px 11px;font-size:var(--fs-sm);color:${C.red};font-weight:700}
 .ln-ok{font-size:var(--fs-xs);font-weight:800;color:${C.green}}
@@ -4763,7 +4778,9 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
    !important : le module Lohn pose AMBER_LESBAR en ligne (banc R01 A9 ②) — le jeton sombre doit gagner sur cette encre claire. */
 [data-theme=dark] .wchip.amber{background:#2E2213;color:#D9A05B!important}
 [data-theme=dark] .wchip.green{background:#1E3524;color:#8FD19E!important}
-[data-theme=dark] .kf-chip.orange{background:#2E2213;color:#D9A05B}
+/* 12.10.2026 : cette reprise disait mot pour mot ce que --st-warn et
+   --st-warn-fl portent desormais. Elle part ; celle qui suit, avec son
+   !important, traite une AUTRE cause (K-1946) et reste. */
 /* K-1927 la croix du panneau de la cloche (26 px) ; K-1926 ✎ et × des Mitteilungen (41 / 25 px) ; K-1924 le « · » de la matrice Dokumente (32 px) : la HAUTEUR etait tenue par la loi globale, la LARGEUR non. */
 .ma-punkt.amber{color:${C.amber}}.ma-punkt.green{color:${C.green}}[data-theme=dark] .ma-punkt.amber{color:#D9A05B}[data-theme=dark] .ma-punkt.green{color:#8FD19E} /* K-1946 : les glyphes • ✓ du Monatsabschluss */
 [data-theme=dark] .kf-chip.orange{color:#D9A05B!important} /* K-1946 : ANSEHEN gardait l encre claire posee en ligne */
