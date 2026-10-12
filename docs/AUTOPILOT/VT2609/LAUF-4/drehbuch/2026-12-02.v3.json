@@ -1909,7 +1909,8 @@
     "motif": "la session et la file de l'appareil sont des gestes du navigateur ; le banc juge la règle de l'auteur de la file"
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "scénario de file/queue étrangère : aucune ancre d'action vérifiée"
    },
    "text": "Startpunkt change ; Krank offline (M12), logout ; M13 login : la queue de M12 ne part jamais comme M13 ; F5 ; double clic"
   },
@@ -4094,7 +4095,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "planungRepository.writeWeekZusammengefuehrt : même constat que la famille Schicht-setzen (grille sans ancre stable par champ/ligne)"
    },
    "text": "T6 ⑤ Le plan REFUSE une cellule pour M06 et DIT pourquoi, en nommant le document et sa date"
   },
@@ -5436,7 +5438,8 @@
     "motif": "le scan passe par la caméra du navigateur ; le banc juge la règle du code inconnu"
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "scénario de scan QR caméra : aucun pas de schritte.mjs ne sait jouer une capture caméra"
    },
    "text": "Verlust Werkzeugkoffer (B06), Funkgeräte (B04) ; Schaden ATWS-Set (B03) ; double scan < 10 s ; code inconnu ; caméra indisponible"
   },
@@ -5472,7 +5475,8 @@
     "motif": "la caméra est un service du navigateur"
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "scénario caméra absente/refusée : aucune ancre d'action à nommer sans deviner"
    },
    "text": "Verlust Werkzeugkoffer (B06), Funkgeräte (B04) ; Schaden ATWS-Set (B03) ; double scan < 10 s ; code inconnu ; caméra indisponible"
   },
