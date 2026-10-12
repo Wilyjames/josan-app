@@ -20,9 +20,9 @@
     "A": 19,
     "B": 0,
     "C": 0,
-    "I": 5,
-    "M": 33,
-    "OFFEN": 756
+    "I": 0,
+    "M": 38,
+    "OFFEN": 760
   },
   "offen": 57,
   "ohneGeste": [],
@@ -2117,13 +2117,13 @@
     },
     {
       "id": "2026-11-29|einsatzleiter|notation-vorschlag-lesen|M10#stoerung",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : aucun lecteur au banc pour l'écran « notation »",
+      "klasse": "M",
+      "stand": "M",
+      "motif": "le monde ne porte pas l'objet du geste : 0 ligne(s) au registre de la notation, aucune ne porte « Tobias Reim · Vorschlag »",
       "banc": {
-        "verdict": "FEHLER",
+        "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « notation »"
+        "motif": "0 ligne(s) au registre de la notation, aucune ne porte « Tobias Reim · Vorschlag »"
       },
       "ecran": null,
       "orakel": {
@@ -2296,13 +2296,13 @@
     },
     {
       "id": "2026-11-29|einsatzleiter|notation-lesen|M10#stoerung",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : aucun lecteur au banc pour l'écran « notation » ; aucun lecteur au banc pour l'écran « notation »",
+      "klasse": "M",
+      "stand": "M",
+      "motif": "le monde ne porte pas l'objet du geste : 0 ligne(s) au registre de la notation, aucune ne porte « Tobias Reim · pünktlich » ; 0 ligne(s) au registre de la notation, aucune ne porte « Tobias Reim »",
       "banc": {
-        "verdict": "FEHLER",
+        "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « notation » ; aucun lecteur au banc pour l'écran « notation »"
+        "motif": "0 ligne(s) au registre de la notation, aucune ne porte « Tobias Reim · pünktlich » ; 0 ligne(s) au registre de la notation, aucune ne porte « Tobias Reim »"
       },
       "ecran": null,
       "orakel": {
@@ -2319,13 +2319,13 @@
     },
     {
       "id": "2026-11-29|master|gate-sweep-lesen|diagnose#v3",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : aucun lecteur au banc pour l'écran « diagnose »",
+      "klasse": "M",
+      "stand": "M",
+      "motif": "le monde ne porte pas l'objet du geste : 0 ligne(s) au journal de la diagnose, aucune ne porte « 661 portes · 0 rouge »",
       "banc": {
-        "verdict": "FEHLER",
+        "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « diagnose »"
+        "motif": "0 ligne(s) au journal de la diagnose, aucune ne porte « 661 portes · 0 rouge »"
       },
       "ecran": null,
       "orakel": {
@@ -2867,13 +2867,13 @@
     },
     {
       "id": "2026-11-29|verwaltung|funktionen-katalog|M10#v3",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : aucun lecteur au banc pour l'écran « dokumente »",
+      "klasse": "M",
+      "stand": "M",
+      "motif": "le monde ne porte pas l'objet du geste : 0 ligne(s) au centre des documents, aucune ne porte « 6 Funktionen (inchangé) »",
       "banc": {
-        "verdict": "FEHLER",
+        "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « dokumente »"
+        "motif": "0 ligne(s) au centre des documents, aucune ne porte « 6 Funktionen (inchangé) »"
       },
       "ecran": null,
       "orakel": {
@@ -4767,13 +4767,13 @@
     },
     {
       "id": "2026-11-29|gf|eskalation-lesen|absperrmaterial-B06#v3",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : aucun lecteur au banc pour l'écran « ueberwachung »",
+      "klasse": "M",
+      "stand": "M",
+      "motif": "le monde ne porte pas l'objet du geste : 0 ligne(s) au tableau de surveillance, aucune ne porte « blockiert »",
       "banc": {
-        "verdict": "FEHLER",
+        "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « ueberwachung »"
+        "motif": "0 ligne(s) au tableau de surveillance, aucune ne porte « blockiert »"
       },
       "ecran": null,
       "orakel": {
@@ -10730,6 +10730,19 @@
       "fehlt": "banc"
     },
     {
+      "id": "2026-11-29|einsatzleiter|recht-entzogen|rueckRepository.zuruecknehmen#kontrolle",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "refus",
+        "werte": []
+      },
+      "fehlt": "banc"
+    },
+    {
       "id": "2026-11-29|master|rechte-rueckgabe|bestaetigung|einsatzleiter#kontrolle",
       "klasse": null,
       "stand": "OFFEN",
@@ -11322,6 +11335,71 @@
             "wert": "le retour est verworfen une seule fois, avec le motif du premier ; la seconde écriture, rejouée sur l'état frais, ne trouve plus de retour offen et rend null",
             "orakel": null,
             "soll": "le retour est verworfen une seule fois, avec le motif du premier ; la seconde écriture, rejouée sur l'état frais, ne trouve plus de retour offen et rend null"
+          }
+        ]
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-11-29|einsatzleiter|passage|rueckRepository.zuruecknehmen#kontrolle",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "écritures après deux appels en vol",
+            "wert": 1,
+            "orakel": null,
+            "soll": 1
+          },
+          {
+            "was": "écritures après la répétition du geste",
+            "wert": 1,
+            "orakel": null,
+            "soll": 1
+          }
+        ]
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-11-29|lohn|falscher-akteur|rueckRepository.zuruecknehmen#kontrolle",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "refus",
+        "werte": []
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-11-29|gf|veraltet|rueckRepository.zuruecknehmen#kontrolle",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": [
+          {
+            "was": "collision du magasin",
+            "wert": "Kollision: {key}",
+            "orakel": null,
+            "soll": "Kollision: {key}"
+          },
+          {
+            "was": "état final",
+            "wert": "la décision est reprise une seule fois ; la seconde écriture, rejouée sur l'état frais, ne trouve plus de retour validiert et rend null. Et une réponse posée ENTRE la validation et le retour (l'homme répond dans l'app) n'est pas écrasée : nimmRueckZurueck ne remet que les entrées qui portent encore le rueck_id de ce retour, les autres vont dans uebersprungen.",
+            "orakel": null,
+            "soll": "la décision est reprise une seule fois ; la seconde écriture, rejouée sur l'état frais, ne trouve plus de retour validiert et rend null. Et une réponse posée ENTRE la validation et le retour (l'homme répond dans l'app) n'est pas écrasée : nimmRueckZurueck ne remet que les entrées qui portent encore le rueck_id de ce retour, les autres vont dans uebersprungen."
           }
         ]
       },
@@ -12441,6 +12519,19 @@
       "fehlt": "banc"
     },
     {
+      "id": "2026-11-29|mitarbeiter|funktion|mitarbeiter-chat-schicht#v3",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
+        "werte": []
+      },
+      "fehlt": "banc"
+    },
+    {
       "id": "2026-11-29|lnb|passage|lnManagementRepository.tankbelegAufheben#kontrolle",
       "klasse": null,
       "stand": "OFFEN",
@@ -12475,6 +12566,19 @@
       "ecran": null,
       "orakel": {
         "ergebnis": "refus",
+        "werte": []
+      },
+      "fehlt": "banc"
+    },
+    {
+      "id": "2026-11-29|mitarbeiter|funktion|mitarbeiter-chat-dispo#v3",
+      "klasse": null,
+      "stand": "OFFEN",
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
+      "ecran": null,
+      "orakel": {
+        "ergebnis": "ok",
         "werte": []
       },
       "fehlt": "banc"
@@ -12519,7 +12623,7 @@
       "fehlt": "banc"
     },
     {
-      "id": "2026-11-29|mitarbeiter|funktion|mitarbeiter-chat-schicht#v3",
+      "id": "2026-11-29|mitarbeiter|funktion|mitarbeiter-schwarzes-brett#v3",
       "klasse": null,
       "stand": "OFFEN",
       "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
@@ -12571,7 +12675,7 @@
       "fehlt": "banc"
     },
     {
-      "id": "2026-11-29|mitarbeiter|funktion|mitarbeiter-chat-dispo#v3",
+      "id": "2026-11-29|mitarbeiter|funktion|mitarbeiter-hors-ligne#v3",
       "klasse": null,
       "stand": "OFFEN",
       "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
@@ -12610,7 +12714,7 @@
       "fehlt": "banc"
     },
     {
-      "id": "2026-11-29|mitarbeiter|funktion|mitarbeiter-schwarzes-brett#v3",
+      "id": "2026-11-29|mitarbeiter|funktion|mad-r1#v3",
       "klasse": null,
       "stand": "OFFEN",
       "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
@@ -12662,7 +12766,7 @@
       "fehlt": "banc"
     },
     {
-      "id": "2026-11-29|mitarbeiter|funktion|mitarbeiter-hors-ligne#v3",
+      "id": "2026-11-29|mitarbeiter|funktion|mad-r2#v3",
       "klasse": null,
       "stand": "OFFEN",
       "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
@@ -12714,7 +12818,7 @@
       "fehlt": "banc"
     },
     {
-      "id": "2026-11-29|mitarbeiter|funktion|mad-r1#v3",
+      "id": "2026-11-29|mitarbeiter|funktion|mad-r3#v3",
       "klasse": null,
       "stand": "OFFEN",
       "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
@@ -12766,7 +12870,7 @@
       "fehlt": "banc"
     },
     {
-      "id": "2026-11-29|mitarbeiter|funktion|mad-r2#v3",
+      "id": "2026-11-29|mitarbeiter|funktion|mad-r4#v3",
       "klasse": null,
       "stand": "OFFEN",
       "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
@@ -12818,7 +12922,7 @@
       "fehlt": "banc"
     },
     {
-      "id": "2026-11-29|mitarbeiter|funktion|mad-r3#v3",
+      "id": "2026-11-29|mitarbeiter|funktion|mitarbeiter-schicht-bestaetigen#v3",
       "klasse": null,
       "stand": "OFFEN",
       "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
@@ -12870,7 +12974,7 @@
       "fehlt": "banc"
     },
     {
-      "id": "2026-11-29|mitarbeiter|funktion|mad-r4#v3",
+      "id": "2026-11-29|mitarbeiter|funktion|mitarbeiter-ganze-woche#v3",
       "klasse": null,
       "stand": "OFFEN",
       "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
@@ -12922,7 +13026,7 @@
       "fehlt": "banc"
     },
     {
-      "id": "2026-11-29|mitarbeiter|funktion|mitarbeiter-schicht-bestaetigen#v3",
+      "id": "2026-11-29|mitarbeiter|funktion|mitarbeiter-ist-zeit#v3",
       "klasse": null,
       "stand": "OFFEN",
       "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
@@ -12987,7 +13091,7 @@
       "fehlt": "banc"
     },
     {
-      "id": "2026-11-29|mitarbeiter|funktion|mitarbeiter-ganze-woche#v3",
+      "id": "2026-11-29|mitarbeiter|funktion|mitarbeiter-ln#v3",
       "klasse": null,
       "stand": "OFFEN",
       "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
@@ -13026,7 +13130,7 @@
       "fehlt": "banc"
     },
     {
-      "id": "2026-11-29|mitarbeiter|funktion|mitarbeiter-ist-zeit#v3",
+      "id": "2026-11-29|mitarbeiter|funktion|mitarbeiter-anwesenheit#v3",
       "klasse": null,
       "stand": "OFFEN",
       "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
@@ -13072,7 +13176,7 @@
       "fehlt": "banc"
     },
     {
-      "id": "2026-11-29|mitarbeiter|funktion|mitarbeiter-ln#v3",
+      "id": "2026-11-29|mitarbeiter|funktion|mitarbeiter-sakra-team#v3",
       "klasse": null,
       "stand": "OFFEN",
       "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
@@ -13124,7 +13228,7 @@
       "fehlt": "banc"
     },
     {
-      "id": "2026-11-29|mitarbeiter|funktion|mitarbeiter-anwesenheit#v3",
+      "id": "2026-11-29|mitarbeiter|funktion|mitarbeiter-problem-melden#v3",
       "klasse": null,
       "stand": "OFFEN",
       "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
@@ -13163,7 +13267,7 @@
       "fehlt": "banc"
     },
     {
-      "id": "2026-11-29|mitarbeiter|funktion|mitarbeiter-sakra-team#v3",
+      "id": "2026-11-29|mitarbeiter|funktion|mitarbeiter-kann-nicht#v3",
       "klasse": null,
       "stand": "OFFEN",
       "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
@@ -13202,17 +13306,21 @@
       "fehlt": "banc"
     },
     {
-      "id": "2026-11-29|mitarbeiter|funktion|mitarbeiter-problem-melden#v3",
+      "id": "2026-11-29|mitarbeiter|funktion|mitarbeiter-stunden#v3",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
-      "banc": null,
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "banc": {
+        "verdict": "PASS",
+        "ergebnis": null,
+        "motif": "vert"
+      },
       "ecran": null,
       "orakel": {
         "ergebnis": "ok",
         "werte": []
       },
-      "fehlt": "banc"
+      "fehlt": "ecran"
     },
     {
       "id": "2026-11-29|qm|falscher-akteur|unterkunftRepository.zahlungLoeschen#kontrolle",
@@ -13254,7 +13362,7 @@
       "fehlt": "banc"
     },
     {
-      "id": "2026-11-29|mitarbeiter|funktion|mitarbeiter-kann-nicht#v3",
+      "id": "2026-11-29|mitarbeiter|funktion|hoch474-antr#v3",
       "klasse": null,
       "stand": "OFFEN",
       "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
@@ -13306,21 +13414,17 @@
       "fehlt": "banc"
     },
     {
-      "id": "2026-11-29|mitarbeiter|funktion|mitarbeiter-stunden#v3",
+      "id": "2026-11-29|mitarbeiter|funktion|hoch474-abwesenheiten#v3",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
-      "banc": {
-        "verdict": "PASS",
-        "ergebnis": null,
-        "motif": "vert"
-      },
+      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
+      "banc": null,
       "ecran": null,
       "orakel": {
         "ergebnis": "ok",
         "werte": []
       },
-      "fehlt": "ecran"
+      "fehlt": "banc"
     },
     {
       "id": "2026-11-29|einsatzleiter|passage|verwaltungRepository.einsatzFreigabeZurueckziehen#kontrolle",
@@ -13362,7 +13466,7 @@
       "fehlt": "banc"
     },
     {
-      "id": "2026-11-29|mitarbeiter|funktion|hoch474-antr#v3",
+      "id": "2026-11-29|mitarbeiter|funktion|hoch474-todos#v3",
       "klasse": null,
       "stand": "OFFEN",
       "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
@@ -13414,7 +13518,7 @@
       "fehlt": "banc"
     },
     {
-      "id": "2026-11-29|mitarbeiter|funktion|hoch474-abwesenheiten#v3",
+      "id": "2026-11-29|mitarbeiter|funktion|hoch474-unterkunft#v3",
       "klasse": null,
       "stand": "OFFEN",
       "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
@@ -13466,7 +13570,7 @@
       "fehlt": "banc"
     },
     {
-      "id": "2026-11-29|mitarbeiter|funktion|hoch474-todos#v3",
+      "id": "2026-11-29|mitarbeiter|funktion|hoch474-fahrgemeinschaft#v3",
       "klasse": null,
       "stand": "OFFEN",
       "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
@@ -13518,7 +13622,7 @@
       "fehlt": "banc"
     },
     {
-      "id": "2026-11-29|mitarbeiter|funktion|hoch474-unterkunft#v3",
+      "id": "2026-11-29|mitarbeiter|funktion|hoch474-fzliste#v3",
       "klasse": null,
       "stand": "OFFEN",
       "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
@@ -13570,7 +13674,7 @@
       "fehlt": "banc"
     },
     {
-      "id": "2026-11-29|mitarbeiter|funktion|hoch474-fahrgemeinschaft#v3",
+      "id": "2026-11-29|mitarbeiter|funktion|hoch474-fzzuord#v3",
       "klasse": null,
       "stand": "OFFEN",
       "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
@@ -13635,7 +13739,7 @@
       "fehlt": "banc"
     },
     {
-      "id": "2026-11-29|mitarbeiter|funktion|hoch474-fzliste#v3",
+      "id": "2026-11-29|mitarbeiter|funktion|hoch474-fzprotokoll#v3",
       "klasse": null,
       "stand": "OFFEN",
       "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
@@ -13687,17 +13791,21 @@
       "fehlt": "banc"
     },
     {
-      "id": "2026-11-29|mitarbeiter|funktion|hoch474-fzzuord#v3",
+      "id": "2026-11-29|mitarbeiter|funktion|hoch474-ma-stunden#v3",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
-      "banc": null,
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "banc": {
+        "verdict": "PASS",
+        "ergebnis": null,
+        "motif": "vert"
+      },
       "ecran": null,
       "orakel": {
         "ergebnis": "ok",
         "werte": []
       },
-      "fehlt": "banc"
+      "fehlt": "ecran"
     },
     {
       "id": "2026-11-29|qm|falscher-akteur|lohnKlaerungRepository.verwerfenZuruecknehmen#kontrolle",
@@ -13739,17 +13847,21 @@
       "fehlt": "banc"
     },
     {
-      "id": "2026-11-29|mitarbeiter|funktion|hoch474-fzprotokoll#v3",
+      "id": "2026-11-29|mitarbeiter|funktion|hoch474-ma-chat#v3",
       "klasse": null,
       "stand": "OFFEN",
-      "motif": "pas de ligne au banc : le geste n'a pas été joué au banc",
-      "banc": null,
+      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
+      "banc": {
+        "verdict": "PASS",
+        "ergebnis": null,
+        "motif": "vert"
+      },
       "ecran": null,
       "orakel": {
         "ergebnis": "ok",
         "werte": []
       },
-      "fehlt": "banc"
+      "fehlt": "ecran"
     },
     {
       "id": "2026-11-29|einsatzleiter|ohne-r2|rueckRepository.erfassen#kontrolle",
@@ -13778,7 +13890,7 @@
       "fehlt": "banc"
     },
     {
-      "id": "2026-11-29|mitarbeiter|funktion|hoch474-ma-stunden#v3",
+      "id": "2026-11-29|mitarbeiter|funktion|hoch474-ma-material#v3",
       "klasse": null,
       "stand": "OFFEN",
       "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
@@ -13821,7 +13933,7 @@
       "fehlt": "banc"
     },
     {
-      "id": "2026-11-29|mitarbeiter|funktion|hoch474-ma-chat#v3",
+      "id": "2026-11-29|mitarbeiter|funktion|hoch474-ma-antr#v3",
       "klasse": null,
       "stand": "OFFEN",
       "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
@@ -13864,7 +13976,7 @@
       "fehlt": "banc"
     },
     {
-      "id": "2026-11-29|mitarbeiter|funktion|hoch474-ma-material#v3",
+      "id": "2026-11-29|mitarbeiter|funktion|hoch474-ma-profil#v3",
       "klasse": null,
       "stand": "OFFEN",
       "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
@@ -13907,23 +14019,6 @@
       "fehlt": "banc"
     },
     {
-      "id": "2026-11-29|mitarbeiter|funktion|hoch474-ma-antr#v3",
-      "klasse": null,
-      "stand": "OFFEN",
-      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
-      "banc": {
-        "verdict": "PASS",
-        "ergebnis": null,
-        "motif": "vert"
-      },
-      "ecran": null,
-      "orakel": {
-        "ergebnis": "ok",
-        "werte": []
-      },
-      "fehlt": "ecran"
-    },
-    {
       "id": "2026-11-29|fahrgemeinschaft|ohne-r2|fahrgemeinschaftRepository.einsteigen#kontrolle",
       "klasse": null,
       "stand": "OFFEN",
@@ -13948,23 +14043,6 @@
         "werte": []
       },
       "fehlt": "banc"
-    },
-    {
-      "id": "2026-11-29|mitarbeiter|funktion|hoch474-ma-profil#v3",
-      "klasse": null,
-      "stand": "OFFEN",
-      "motif": "pas de ligne à l'écran : le geste n'a pas encore été joué à l'écran",
-      "banc": {
-        "verdict": "PASS",
-        "ergebnis": null,
-        "motif": "vert"
-      },
-      "ecran": null,
-      "orakel": {
-        "ergebnis": "ok",
-        "werte": []
-      },
-      "fehlt": "ecran"
     },
     {
       "id": "2026-11-29|fahrgemeinschaft|ohne-r2|fgRegelnRepository.setzen#kontrolle",

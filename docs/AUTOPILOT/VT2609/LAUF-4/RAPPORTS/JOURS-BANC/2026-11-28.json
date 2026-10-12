@@ -1,6 +1,6 @@
 {
   "tag": "2026-11-28",
-  "kopf": "77c7f4acf",
+  "kopf": "e3ae3658c",
   "gemessenAm": "2026-11-28T22:59:00.000Z",
   "herkunft": "SCHNAPPSCHUSS-BANC-2026-11-27.json",
   "joubar": {
@@ -13,17 +13,15 @@
   "gespielt": 97,
   "summe": {
     "PASS": 55,
-    "MONDE": 38,
-    "FEHLER": 4
+    "MONDE": 42
   },
   "dauer": {
-    "aufbau_ms": 17,
-    "gesten_ms": 1136,
-    "gesamt_ms": 1152
+    "aufbau_ms": 16,
+    "gesten_ms": 1175,
+    "gesamt_ms": 1192
   },
   "klassen": {
-    "MONDE": 38,
-    "FEHLER": 4
+    "MONDE": 42
   },
   "ecarts": [
     {
@@ -141,9 +139,9 @@
     {
       "id": "2026-11-28|fahrgemeinschaft|fahrer-fehlt-lesen|B05#stoerung",
       "tor": null,
-      "verdict": "FEHLER",
+      "verdict": "MONDE",
       "klasse": null,
-      "zitat": "le banc ne sait pas relire : 17 ligne(s) au cloche, aucune ne porte « Fahrer fehlt - Schicht nicht durchgeführt » (états vus : ungelesen, gelesen)"
+      "zitat": "6 ligne(s) au tableau des Fahrgemeinschaften, aucune ne porte « VT2609-B05 Darmstadt · Fahrer fehlt » (états vus : Bestätigt) ; 17 ligne(s) au cloche, aucune ne porte « Fahrer fehlt - Schicht nicht durchgeführt » (états vus : ungelesen, gelesen) ; 17 ligne(s) au cloche, aucune ne porte « Fahrer fehlt - Schicht nicht durchgeführt » (états vus : ungelesen, gelesen)"
     },
     {
       "id": "2026-11-28|mitarbeiter|glocke-lesen|nicht-durchgefuehrt-M01#stoerung",
@@ -155,16 +153,16 @@
     {
       "id": "2026-11-28|gf|notation-lesen|M01#stoerung",
       "tor": null,
-      "verdict": "FEHLER",
+      "verdict": "MONDE",
       "klasse": null,
-      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « notation » ; aucun lecteur au banc pour l'écran « notation »"
+      "zitat": "0 ligne(s) au registre de la notation, aucune ne porte « Jonas Weber -5 » ; 0 ligne(s) au registre de la notation, aucune ne porte « Jonas Weber -5 »"
     },
     {
       "id": "2026-11-28|lohn|lohnmonat-lesen|M01-2811#stoerung",
       "tor": null,
-      "verdict": "FEHLER",
+      "verdict": "MONDE",
       "klasse": null,
-      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « durchfuehrung › zeiterfassung »"
+      "zitat": "14 ligne(s) au Lohn-Monat 2026-11, aucune ne porte « M01 28.11 · 0 h » ; aucun maId dans le geste : le monde ne peut pas etre interroge"
     },
     {
       "id": "2026-11-28|einsatzleiter|feststellung-zuruecknehmen|B05-M01#stoerung",
@@ -178,7 +176,7 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "6 ligne(s) au tableau des Fahrgemeinschaften, aucune ne porte « Fahrer Jonas Weber » (états vus : Bestätigt) ; aucun maId dans le geste : le monde ne peut pas etre interroge"
+      "zitat": "6 ligne(s) au tableau des Fahrgemeinschaften, aucune ne porte « Fahrer Jonas Weber » (états vus : Bestätigt) ; 0 ligne(s) au plan de la semaine 23.11-29.11.26, aucune ne porte « Fahrer Jonas Weber »"
     },
     {
       "id": "2026-11-28|mitarbeiter|glocke-weg|nicht-durchgefuehrt-M01#stoerung",
@@ -190,16 +188,16 @@
     {
       "id": "2026-11-28|gf|notation-zurueck-lesen|M01#stoerung",
       "tor": null,
-      "verdict": "FEHLER",
+      "verdict": "MONDE",
       "klasse": null,
-      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « notation »"
+      "zitat": "0 ligne(s) au registre de la notation, aucune ne porte « Jonas Weber, aucune pénalité du 28.11 »"
     },
     {
       "id": "2026-11-28|lohn|lohnmonat-zurueck-lesen|M01-2811#stoerung",
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "undefined n'a pas de ligne au Lohn-Monat 2026-11"
+      "zitat": "14 ligne(s) au Lohn-Monat 2026-11, aucune ne porte « M01 28.11 »"
     },
     {
       "id": "2026-11-28|mitarbeiter|chat-bearbeiten-spaet|M03-B01#v3",
@@ -358,8 +356,8 @@
     "A": 14,
     "B": 0,
     "C": 0,
-    "I": 4,
-    "M": 38,
+    "I": 0,
+    "M": 42,
     "OFFEN": 759
   }
 }

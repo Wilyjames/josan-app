@@ -1,6 +1,6 @@
 {
   "tag": "2026-12-12",
-  "kopf": "77c7f4acf",
+  "kopf": "e3ae3658c",
   "gemessenAm": "2026-12-12T22:59:00.000Z",
   "herkunft": "SCHNAPPSCHUSS-BANC-2026-12-11.json",
   "joubar": {
@@ -12,72 +12,70 @@
   },
   "gespielt": 59,
   "summe": {
-    "FEHLER": 17,
-    "FAIL": 19,
+    "MONDE": 18,
+    "FAIL": 21,
     "PASS": 19,
-    "MONDE": 3,
     "NICHT_SPIELBAR": 1
   },
   "dauer": {
-    "aufbau_ms": 68,
-    "gesten_ms": 2494,
-    "gesamt_ms": 2562
+    "aufbau_ms": 170,
+    "gesten_ms": 7525,
+    "gesamt_ms": 7695
   },
   "klassen": {
-    "FEHLER": 17,
-    "FAIL": 19,
-    "MONDE": 3,
+    "MONDE": 18,
+    "FAIL": 21,
     "NICHT_SPIELBAR": 1
   },
   "ecarts": [
     {
       "id": "2026-12-12|master|diagnose|tagespruefung#woche3",
       "tor": null,
-      "verdict": "FEHLER",
+      "verdict": "MONDE",
       "klasse": null,
-      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « diagnose » ; aucun lecteur au banc pour l'écran « diagnose » ; aucun lecteur au banc pour l'écran « koord » ; aucun lecteur au banc pour l'écran « gfcockpit »"
+      "zitat": "0 ligne(s) au journal de la diagnose, aucune ne porte « onze contrôles exécutés sur les données chargées » ; 0 ligne(s) au journal de la diagnose, aucune ne porte « Bestätigungen offen : B08 KW51 (M08, M10, M11) » ; 4 ligne(s) au cockpit de la GF, aucune ne porte « Bestätigungen offen : B08 KW51 (M08, M10, M11) » (états vus : neu, offen) ; 4 ligne(s) au cockpit de la GF, aucune ne porte « Bestätigungen offen : B08 KW51 (M08, M10, M11) » (états vus : neu, offen)"
     },
     {
       "id": "2026-12-12|master|datensicherung|vollbackup#woche3",
       "tor": "backupHerunterladen",
-      "verdict": "FEHLER",
+      "verdict": "FAIL",
       "klasse": null,
-      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « diagnose » ; aucun lecteur au banc pour l'écran « diagnose »"
+      "zitat": "relecture en échec : diagnose (0 ligne(s) au journal de la diagnose, aucune ne porte « 12.12.2026 07:45 ») ; verlauf (500 ligne(s) au journal, aucune ne porte « ligne backup_erstellt, ouverte depuis la cloche « Vollbackup erstellt » » (états vus : backup_erstellt, bericht_erstellt, zugriff_verweigert, ausgangsdokument_erzeugt, kfz_kosten_erfasst, ln_zeitraum_akzeptiert)) ; verlauf (500 ligne(s) au journal, aucune ne porte « ligne backup_erstellt du 12.12 à 07:45 » (états vus : backup_erstellt, bericht_erstellt, zugriff_verweigert, ausgangsdokument_erzeugt, kfz_kosten_erfasst, ln_zeitraum_akzeptiert)) ; Dernière photo volontaire (Diagnose) (0 ligne(s) au journal de la diagnose, aucune ne porte « 12.12.2026 07:45 »)"
     },
     {
       "id": "2026-12-12|gf|digest|morgen#woche3",
       "tor": null,
-      "verdict": "FEHLER",
+      "verdict": "MONDE",
       "klasse": null,
-      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « gfcockpit » ; aucun lecteur au banc pour l'écran « gfcockpit » ; aucun lecteur au banc pour l'écran « diagnose »"
+      "zitat": "4 ligne(s) au cockpit de la GF, aucune ne porte « Bestätigungen offen : B08 KW51 » (états vus : neu, offen) ; 4 ligne(s) au cockpit de la GF, aucune ne porte « aucun chantier en cours ce samedi, B08 commence le 14.12 » (états vus : neu, offen) ; 0 ligne(s) au journal de la diagnose, aucune ne porte « Bestätigungen offen : B08 KW51 » ; 0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « M08, M10 et M11 non confirmés pour KW51 »"
     },
     {
       "id": "2026-12-12|einsatzleiter|praesenz|KW51-B08#woche3",
       "tor": "planungRepository.praesenzSetzen",
       "verdict": "FAIL",
       "klasse": null,
-      "zitat": "relecture en échec : plan (aucun maId dans le geste : le monde ne peut pas etre interroge) ; verlauf (500 ligne(s) au journal, aucune ne porte « plan_kasten_uebernommen · 14.12-20.12.26 » (états vus : plan_kasten_uebernommen, backup_erstellt, bericht_erstellt, zugriff_verweigert, ausgangsdokument_erzeugt, kfz_kosten_erfasst))"
+      "zitat": "relecture en échec : plan (0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « pastille « Marek Wolf · VT2609-B08 Heidelberg » tant que la session vit (90 s) ») ; verlauf (500 ligne(s) au journal, aucune ne porte « plan_kasten_uebernommen · 14.12-20.12.26 » (états vus : plan_kasten_uebernommen, backup_erstellt, bericht_erstellt, zugriff_verweigert, ausgangsdokument_erzeugt, kfz_kosten_erfasst))"
     },
     {
       "id": "2026-12-12|einsatzleiter|wochenplan|KW51-B08#woche3",
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "aucun maId dans le geste : le monde ne peut pas etre interroge ; aucun maId dans le geste : le monde ne peut pas etre interroge ; aucun maId dans le geste : le monde ne peut pas etre interroge ; aucun maId dans le geste : le monde ne peut pas etre interroge ; 0 ligne(s) au registre des Abzüge, aucune ne porte « aucune heure B08 avant le 14.12 »"
+      "zitat": "0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « M11 · 175 SA W · 06:00-16:00 » ; 0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « VT2609-B08 Heidelberg · 06:00-16:00 · 150 SA (M08) » ; 0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « VT2609-B08 Heidelberg · 06:00-16:00 · 150 SA (M08) » ; 0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « M08, M10, M11 non confirmés » ; 0 ligne(s) au registre des Abzüge, aucune ne porte « aucune heure B08 avant le 14.12 »"
     },
     {
       "id": "2026-12-12|fuhrpark|tuev-radar|flotte#woche3",
       "tor": null,
-      "verdict": "FEHLER",
+      "verdict": "MONDE",
       "klasse": null,
-      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « fzwartung » ; aucun lecteur au banc pour l'écran « fzwartung » ; aucun lecteur au banc pour l'écran « fzwartung »"
+      "zitat": "8 ligne(s) au registre de l'entretien, aucune ne porte « KA-VT 2603 bald · SB-VT 2604 abgelaufen » (états vus : verfuegbar) ; 8 ligne(s) au registre de l'entretien, aucune ne porte « KA-VT 2603 bald · SB-VT 2604 abgelaufen » (états vus : verfuegbar) ; 8 ligne(s) au registre de l'entretien, aucune ne porte « SB-VT 2604 abgelaufen » (états vus : verfuegbar)"
     },
     {
       "id": "2026-12-12|einsatzleiter|checkliste|B08#woche3",
       "tor": null,
-      "verdict": "FEHLER",
+      "verdict": "MONDE",
       "klasse": null,
-      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « plan › baustellen-checkliste » ; aucun lecteur au banc pour l'écran « plan › baustellen-checkliste » ; aucun lecteur au banc pour l'écran « plan › baustellen-checkliste » ; aucun lecteur au banc pour l'écran « plan › baustellen-checkliste »"
+      "zitat": "0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « M08, M11, M10 · 14.12 au 18.12 » ; 0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « A9001008 · VT2609 FSG GmbH Südwest » ; 0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « mêmes manques que l'Einsatzleitung » ; 0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « A9001008 »"
     },
     {
       "id": "2026-12-12|unterkunft|zahlung|U01-2026-12#woche3",
@@ -103,9 +101,9 @@
     {
       "id": "2026-12-12|kraftstoff|leitstand|belege-wochenende#woche3",
       "tor": null,
-      "verdict": "FEHLER",
+      "verdict": "MONDE",
       "klasse": null,
-      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « fzereignis » ; aucun lecteur au banc pour l'écran « gfcockpit »"
+      "zitat": "0 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « aucun Beleg en attente » ; 0 ligne(s) au Kraftstoff-Leitstand, aucune ne porte « KA-VT 2603 (M11) » ; 0 ligne(s) au journal des événements du parc, aucune ne porte « Panne KA-VT 2603 gemeldet, lecture seule » ; 4 ligne(s) au cockpit de la GF, aucune ne porte « Tankbelege fehlen : 0 » (états vus : neu, offen)"
     },
     {
       "id": "2026-12-12|fahrgemeinschaft|fg-anlegen|B08#woche3",
@@ -180,23 +178,23 @@
     {
       "id": "2026-12-12|unterkunft|leerstand|U01-U04#woche3",
       "tor": null,
-      "verdict": "FEHLER",
+      "verdict": "MONDE",
       "klasse": null,
-      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « unterkunft › unterkunft-uebersicht » ; aucun lecteur au banc pour l'écran « unterkunft › unterkunft-uebersicht » ; aucun lecteur au banc pour l'écran « unterkunft › unterkunft-uebersicht » ; aucun lecteur au banc pour l'écran « unterkunft › unterkunft-uebersicht »"
+      "zitat": "4 ligne(s) au registre des logements, aucune ne porte « 0/32 » (états vus : frei) ; 4 ligne(s) au registre des logements, aucune ne porte « 3 250,00 € » (états vus : frei) ; 4 ligne(s) au registre des logements, aucune ne porte « 0/32 · 3 250,00 € » (états vus : frei) ; 4 ligne(s) au registre des logements, aucune ne porte « Leerstand rouge, lu avec ses Zuordnungen » (états vus : frei)"
     },
     {
       "id": "2026-12-12|fuhrpark|zuordnung|KA-VT2603-B08#woche3",
       "tor": null,
-      "verdict": "FEHLER",
+      "verdict": "MONDE",
       "klasse": null,
-      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « fzzuord » ; aucun lecteur au banc pour l'écran « fzereignis » ; aucun lecteur au banc pour l'écran « fzzuord »"
+      "zitat": "8 ligne(s) au registre des affectations, aucune ne porte « KA-VT 2603 · M11 · 14.12 au 18.12 » (états vus : aktiv) ; 0 ligne(s) au journal des événements du parc, aucune ne porte « Panne gemeldet, Kosten pas encore estimés » ; 0 ligne(s) au tableau des Fahrgemeinschaften, aucune ne porte « 5 Fahrten B08 avec KA-VT 2603 » ; 8 ligne(s) au registre des affectations, aucune ne porte « KA-VT 2603 · M11 · 14.12 au 18.12 » (états vus : aktiv)"
     },
     {
       "id": "2026-12-12|mitarbeiter|woche-lesen|M11-KW51#woche3",
       "tor": null,
-      "verdict": "FEHLER",
+      "verdict": "MONDE",
       "klasse": null,
-      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « ma:profil »"
+      "zitat": "aucune Schicht de Sarah Collins le 2026-12-12 au plan ; 11 ligne(s) au profil de Sarah Collins, aucune ne porte « Fahrer de la Fahrt du 14.12 » (états vus : fahrzeug, fuehrerschein, fahrgemeinschaft, stamm) ; aucune Schicht de Sarah Collins le 2026-12-12 au plan"
     },
     {
       "id": "2026-12-12|mitarbeiter|panne-melden|KA-VT2603-M11#stoerung",
@@ -208,9 +206,9 @@
     {
       "id": "2026-12-12|fuhrpark|glocke-lesen|panne-KA-VT2603#stoerung",
       "tor": null,
-      "verdict": "FEHLER",
+      "verdict": "MONDE",
       "klasse": null,
-      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « fzereignis »"
+      "zitat": "0 ligne(s) au journal des événements du parc, aucune ne porte « Panne gemeldet · KA-VT 2603 »"
     },
     {
       "id": "2026-12-12|mitarbeiter|chat|B08-M11#woche3",
@@ -243,37 +241,37 @@
     {
       "id": "2026-12-12|mitarbeiter|woche-lesen|M08-KW51#woche3",
       "tor": null,
-      "verdict": "FEHLER",
+      "verdict": "MONDE",
       "klasse": null,
-      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « ma:chat » ; aucun lecteur au banc pour l'écran « ma:chat » ; aucun lecteur au banc pour l'écran « ma:profil » ; aucun lecteur au banc pour l'écran « ma:profil »"
+      "zitat": "aucune Schicht de Léa Martin le 2026-12-12 au plan ; aucune Schicht de Léa Martin le 2026-12-12 au plan ; 0 ligne(s) au fils de chat, aucune ne porte « message de Sarah Collins 11:40 » ; 0 ligne(s) au fils de chat, aucune ne porte « message de Sarah Collins 11:40 » ; 9 ligne(s) au profil de Léa Martin, aucune ne porte « Mitfahrerin de la Fahrt de M11 du 14.12 » (états vus : fahrgemeinschaft, stamm) ; 9 ligne(s) au profil de Léa Martin, aucune ne porte « Mitfahrerin de la Fahrt de M11 du 14.12 » (états vus : fahrgemeinschaft, stamm)"
     },
     {
       "id": "2026-12-12|gf|glocke-lesen|panne-leitung#stoerung",
       "tor": null,
-      "verdict": "FEHLER",
+      "verdict": "MONDE",
       "klasse": null,
-      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « gfcockpit »"
+      "zitat": "4 ligne(s) au cockpit de la GF, aucune ne porte « KA-VT 2603 · 180,00 € » (états vus : neu, offen)"
     },
     {
       "id": "2026-12-12|fahrgemeinschaft|fg-b08-lesen|B08#stoerung",
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "0 ligne(s) au tableau des Fahrgemeinschaften, aucune ne porte « B08 · Bestätigt » ; aucun maId dans le geste : le monde ne peut pas etre interroge"
+      "zitat": "0 ligne(s) au tableau des Fahrgemeinschaften, aucune ne porte « B08 · Bestätigt » ; 0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « Fahrer Sarah Collins »"
     },
     {
       "id": "2026-12-12|statistiker|fuhrpark-quelle-lesen|B08#stoerung",
       "tor": null,
-      "verdict": "FEHLER",
+      "verdict": "MONDE",
       "klasse": null,
-      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « rentab »"
+      "zitat": "7 ligne(s) au Rentabilität je Baustelle, aucune ne porte « B08 · Fuhrpark 0,00 € » (états vus : Gewinn)"
     },
     {
       "id": "2026-12-12|mitarbeiter|woche-lesen|M10-KW51#woche3",
       "tor": null,
-      "verdict": "FEHLER",
+      "verdict": "MONDE",
       "klasse": null,
-      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « ma:chat » ; aucun lecteur au banc pour l'écran « ma:chat »"
+      "zitat": "aucune Schicht de Tobias Reim le 2026-12-12 au plan ; aucune Schicht de Tobias Reim le 2026-12-12 au plan ; 0 ligne(s) au fils de chat, aucune ne porte « message de Sarah Collins 11:40 » ; 0 ligne(s) au fils de chat, aucune ne porte « message de Sarah Collins 11:40 »"
     },
     {
       "id": "2026-12-12|mitarbeiter|kraftstoff-anfrage|M10-B08-vorab#woche3",
@@ -285,23 +283,23 @@
     {
       "id": "2026-12-12|mitarbeiter|urlaub-antrag|M04#woche3",
       "tor": "abwesenheitTor.erfassen",
-      "verdict": "FEHLER",
+      "verdict": "FAIL",
       "klasse": null,
-      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « urlaubverw »"
+      "zitat": "relecture en échec : antr (4 ligne(s) au écran des Anträge, aucune ne porte « Urlaubsantrag M04 21.12 au 31.12 à décider » (états vus : beantragt)) ; antr (4 ligne(s) au écran des Anträge, aucune ne porte « Urlaubsantrag M04 eingereicht » (états vus : beantragt)) ; antr (4 ligne(s) au écran des Anträge, aucune ne porte « visible, sans décision possible » (états vus : beantragt)) ; urlaubverw (0 ligne(s) au comptes de congés, aucune ne porte « Konto de M04 inchangé »)"
     },
     {
       "id": "2026-12-12|mitarbeiter|stunden-lesen|M03-2026-11#woche3",
       "tor": null,
-      "verdict": "FEHLER",
+      "verdict": "MONDE",
       "klasse": null,
-      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « ma:stunden » ; aucun lecteur au banc pour l'écran « ma:profil »"
+      "zitat": "0 ligne(s) au heures du Mitarbeiter, aucune ne porte « NETTO-ARBEITSSTUNDEN · November 2026 » ; 9 ligne(s) au profil de Camille Perrin, aucune ne porte « bulletins déposés par la Lohnbuchhaltung » (états vus : fahrzeug, fuehrerschein, fahrgemeinschaft, stamm)"
     },
     {
       "id": "2026-12-12|gf|bilanz|2026-W50#woche3",
       "tor": null,
-      "verdict": "FEHLER",
+      "verdict": "MONDE",
       "klasse": null,
-      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « lage › lage » ; aucun lecteur au banc pour l'écran « lage › lage » ; aucun lecteur au banc pour l'écran « lage › lage » ; aucun lecteur au banc pour l'écran « lage › lage »"
+      "zitat": "11 ligne(s) au cloche, aucune ne porte « 2026-W50 » (états vus : ungelesen, gelesen) ; 11 ligne(s) au cloche, aucune ne porte « cinq listes » (états vus : ungelesen, gelesen) ; 8 ligne(s) au cloche, aucune ne porte « 2026-W50 » (états vus : ungelesen, gelesen) ; 2 ligne(s) au cloche, aucune ne porte « mêmes cinq listes » (états vus : ungelesen, gelesen)"
     },
     {
       "id": "2026-12-12|master|verlauf|2026-12-12#woche3",
@@ -343,11 +341,11 @@
   },
   "vergleich": {
     "PASS": 0,
-    "A": 19,
+    "A": 21,
     "B": 0,
     "C": 0,
-    "I": 17,
-    "M": 3,
+    "I": 0,
+    "M": 18,
     "OFFEN": 39
   }
 }

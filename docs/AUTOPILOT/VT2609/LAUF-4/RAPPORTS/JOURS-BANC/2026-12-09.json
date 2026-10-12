@@ -1,6 +1,6 @@
 {
   "tag": "2026-12-09",
-  "kopf": "77c7f4acf",
+  "kopf": "e3ae3658c",
   "gemessenAm": "2026-12-09T22:59:00.000Z",
   "herkunft": "SCHNAPPSCHUSS-BANC-2026-12-08.json",
   "joubar": {
@@ -13,29 +13,27 @@
   "gespielt": 75,
   "summe": {
     "PASS": 55,
-    "FEHLER": 4,
+    "MONDE": 6,
     "FAIL": 2,
-    "MONDE": 2,
     "NICHT_SPIELBAR": 12
   },
   "dauer": {
-    "aufbau_ms": 72,
-    "gesten_ms": 3898,
-    "gesamt_ms": 3969
+    "aufbau_ms": 159,
+    "gesten_ms": 7249,
+    "gesamt_ms": 7407
   },
   "klassen": {
-    "FEHLER": 4,
+    "MONDE": 6,
     "FAIL": 2,
-    "MONDE": 2,
     "NICHT_SPIELBAR": 12
   },
   "ecarts": [
     {
       "id": "2026-12-09|lnb|ln-postfach-lesen|B07-november#stoerung",
       "tor": null,
-      "verdict": "FEHLER",
+      "verdict": "MONDE",
       "klasse": null,
-      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « ln » ; aucun lecteur au banc pour l'écran « postfach »"
+      "zitat": "0 ligne(s) au registre des Leistungsnachweise, aucune ne porte « B07 novembre » ; 0 ligne(s) au boîte de l'Abteilung, aucune ne porte « B07 »"
     },
     {
       "id": "2026-12-09|lnb|ln-neu-zuordnen-refus|B07-november#stoerung",
@@ -56,35 +54,35 @@
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "undefined n'a pas de ligne au Lohn-Monat 2026-12 ; undefined n'a pas de ligne au Lohn-Monat 2026-12"
+      "zitat": "15 ligne(s) au Lohn-Monat 2026-12, aucune ne porte « 2026-11 geschlossen » ; 15 ligne(s) au Lohn-Monat 2026-12, aucune ne porte « 2026-11 »"
     },
     {
       "id": "2026-12-09|statistiker|erloes-lesen|B07-B01#stoerung",
       "tor": null,
-      "verdict": "FEHLER",
+      "verdict": "MONDE",
       "klasse": null,
-      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « rentab » ; aucun lecteur au banc pour l'écran « monat »"
+      "zitat": "1 ligne(s) au pilotage du Statistiker, aucune ne porte « novembre inchangé » (états vus : summe)"
     },
     {
       "id": "2026-12-09|master|nachweis-paket-lesen|B07#stoerung",
       "tor": null,
-      "verdict": "FEHLER",
+      "verdict": "MONDE",
       "klasse": null,
-      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « datencenter »"
+      "zitat": "0 ligne(s) au centre des documents, aucune ne porte « B07 vollständig »"
     },
     {
       "id": "2026-12-09|lohn|lohnmonat-lesen|B07-november#stoerung",
       "tor": null,
       "verdict": "MONDE",
       "klasse": null,
-      "zitat": "undefined n'a pas de ligne au Lohn-Monat 2026-12"
+      "zitat": "15 ligne(s) au Lohn-Monat 2026-12, aucune ne porte « B07 novembre »"
     },
     {
       "id": "2026-12-09|einsatzleiter|postfach-lesen|B07#stoerung",
       "tor": null,
-      "verdict": "FEHLER",
+      "verdict": "MONDE",
       "klasse": null,
-      "zitat": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « postfach »"
+      "zitat": "0 ligne(s) au boîte de l'Abteilung, aucune ne porte « B07 »"
     },
     {
       "id": "2026-12-09|einsatzleiter|erfahrung-375|einsatzleiter#v3",
@@ -208,8 +206,8 @@
     "A": 30,
     "B": 0,
     "C": 0,
-    "I": 4,
-    "M": 2,
+    "I": 0,
+    "M": 6,
     "OFFEN": 197
   }
 }

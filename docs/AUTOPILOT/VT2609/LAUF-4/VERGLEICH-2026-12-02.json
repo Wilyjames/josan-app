@@ -20,8 +20,8 @@
     "A": 6,
     "B": 0,
     "C": 0,
-    "I": 2,
-    "M": 24,
+    "I": 0,
+    "M": 26,
     "OFFEN": 173
   },
   "offen": 32,
@@ -838,13 +838,13 @@
     },
     {
       "id": "2026-12-02|material|materiallage-lesen|signalmittel#stoerung",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : aucun lecteur au banc pour l'écran « matverfolgung » ; aucun lecteur au banc pour l'écran « material »",
+      "klasse": "M",
+      "stand": "M",
+      "motif": "le monde ne porte pas l'objet du geste : 0 ligne(s) au journal du suivi QR, aucune ne porte « VT2609 Signalmittel · M04 »",
       "banc": {
-        "verdict": "FEHLER",
+        "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « matverfolgung » ; aucun lecteur au banc pour l'écran « material »"
+        "motif": "0 ligne(s) au journal du suivi QR, aucune ne porte « VT2609 Signalmittel · M04 »"
       },
       "ecran": null,
       "orakel": {
@@ -980,13 +980,13 @@
     },
     {
       "id": "2026-12-02|verwaltung|dokument-abgelaufen-lesen|M06#v3",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : aucun lecteur au banc pour l'écran « dokumente »",
+      "klasse": "M",
+      "stand": "M",
+      "motif": "le monde ne porte pas l'objet du geste : 0 ligne(s) au centre des documents, aucune ne porte « nicht planbar » ; 0 ligne(s) au registre des Abzüge, aucune ne porte « blockiert »",
       "banc": {
-        "verdict": "FEHLER",
+        "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « dokumente »"
+        "motif": "0 ligne(s) au centre des documents, aucune ne porte « nicht planbar » ; 0 ligne(s) au registre des Abzüge, aucune ne porte « blockiert »"
       },
       "ecran": null,
       "orakel": {
@@ -1098,11 +1098,11 @@
       "id": "2026-12-02|verwaltung|dokument-regel-lesen|M06#v3",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : aucun maId dans le geste : le monde ne peut pas etre interroge ; 0 ligne(s) au registre des Abzüge, aucune ne porte « blockiert »",
+      "motif": "le monde ne porte pas l'objet du geste : 0 ligne(s) au plan de la semaine 30.11-06.12.26, aucune ne porte « nicht planbar » ; 0 ligne(s) au registre des Abzüge, aucune ne porte « blockiert »",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "aucun maId dans le geste : le monde ne peut pas etre interroge ; 0 ligne(s) au registre des Abzüge, aucune ne porte « blockiert »"
+        "motif": "0 ligne(s) au plan de la semaine 30.11-06.12.26, aucune ne porte « nicht planbar » ; 0 ligne(s) au registre des Abzüge, aucune ne porte « blockiert »"
       },
       "ecran": null,
       "orakel": {

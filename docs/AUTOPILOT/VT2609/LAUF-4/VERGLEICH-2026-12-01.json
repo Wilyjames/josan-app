@@ -17,11 +17,11 @@
   },
   "summe": {
     "PASS": 0,
-    "A": 5,
+    "A": 7,
     "B": 0,
     "C": 0,
-    "I": 5,
-    "M": 22,
+    "I": 0,
+    "M": 25,
     "OFFEN": 180
   },
   "offen": 32,
@@ -872,13 +872,13 @@
     },
     {
       "id": "2026-12-01|lohn|konditionen-lesen|M03-M08#stoerung",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : aucun lecteur au banc pour l'écran « loehne » ; aucun lecteur au banc pour l'écran « loehne » ; aucun lecteur au banc pour l'écran « loehne »",
+      "klasse": "M",
+      "stand": "M",
+      "motif": "le monde ne porte pas l'objet du geste : 120 ligne(s) au données de base, aucune ne porte « M08 44,40 € ab 01.12.2026 » (états vus : vollzeit_168, stamm, teilzeit_100) ; 120 ligne(s) au données de base, aucune ne porte « M03 48,00 € ab 01.12.2026 » (états vus : vollzeit_168, stamm, teilzeit_100) ; 120 ligne(s) au données de base, aucune ne porte « 2 Versionen je Person » (états vus : vollzeit_168, stamm, teilzeit_100)",
       "banc": {
-        "verdict": "FEHLER",
+        "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « loehne » ; aucun lecteur au banc pour l'écran « loehne » ; aucun lecteur au banc pour l'écran « loehne »"
+        "motif": "120 ligne(s) au données de base, aucune ne porte « M08 44,40 € ab 01.12.2026 » (états vus : vollzeit_168, stamm, teilzeit_100) ; 120 ligne(s) au données de base, aucune ne porte « M03 48,00 € ab 01.12.2026 » (états vus : vollzeit_168, stamm, teilzeit_100) ; 120 ligne(s) au données de base, aucune ne porte « 2 Versionen je Person » (états vus : vollzeit_168, stamm, teilzeit_100)"
       },
       "ecran": null,
       "orakel": {
@@ -1154,13 +1154,13 @@
     },
     {
       "id": "2026-12-01|statistiker|kondition-november-falscher-akteur|M08#stoerung",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : aucun lecteur au banc pour l'écran « loehne »",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "« Taux de M08 en novembre » : oracle \"45,60 € (inchangé)\", banc null",
       "banc": {
-        "verdict": "FEHLER",
+        "verdict": "FAIL",
         "ergebnis": "refus",
-        "motif": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « loehne »"
+        "motif": "relecture en échec : loehne (120 ligne(s) au données de base, aucune ne porte « M08 45,60 € bis 30.11.2026 » (états vus : vollzeit_168, stamm, teilzeit_100))"
       },
       "ecran": null,
       "orakel": {
@@ -1406,13 +1406,13 @@
     },
     {
       "id": "2026-12-01|statistiker|rentabilitaet-lesen|B03-B01#stoerung",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : aucun lecteur au banc pour l'écran « rentab » ; aucun lecteur au banc pour l'écran « finanzen »",
+      "klasse": "M",
+      "stand": "M",
+      "motif": "le monde ne porte pas l'objet du geste : 1 ligne(s) au pilotage du Statistiker, aucune ne porte « B03 Lohn Dezember » (états vus : summe)",
       "banc": {
-        "verdict": "FEHLER",
+        "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « rentab » ; aucun lecteur au banc pour l'écran « finanzen »"
+        "motif": "1 ligne(s) au pilotage du Statistiker, aucune ne porte « B03 Lohn Dezember » (états vus : summe)"
       },
       "ecran": null,
       "orakel": {
@@ -1524,13 +1524,13 @@
     },
     {
       "id": "2026-12-01|einsatzleiter|zeiterfassung-lesen|B03-M08#stoerung",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : aucun lecteur au banc pour l'écran « durchfuehrung › zeiterfassung » ; aucun lecteur au banc pour l'écran « durchfuehrung › zeiterfassung »",
+      "klasse": "M",
+      "stand": "M",
+      "motif": "le monde ne porte pas l'objet du geste : aucun maId dans le geste : le monde ne peut pas etre interroge ; aucun maId dans le geste : le monde ne peut pas etre interroge",
       "banc": {
-        "verdict": "FEHLER",
+        "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « durchfuehrung › zeiterfassung » ; aucun lecteur au banc pour l'écran « durchfuehrung › zeiterfassung »"
+        "motif": "aucun maId dans le geste : le monde ne peut pas etre interroge ; aucun maId dans le geste : le monde ne peut pas etre interroge"
       },
       "ecran": null,
       "orakel": {
@@ -1573,13 +1573,13 @@
     },
     {
       "id": "2026-12-01|master|assistent-fragen|stundensatz#stoerung",
-      "klasse": "I",
-      "stand": "I",
-      "motif": "l'outil du banc n'a pas pu jouer le geste : le banc ne sait pas relire : aucun lecteur au banc pour l'écran « assistent » ; aucun lecteur au banc pour l'écran « assistent »",
+      "klasse": "A",
+      "stand": "A",
+      "motif": "« Réponse de l'Assistant » : oracle \"M03 48,00 €, M08 44,40 €, gültig ab 01.12.2026, source Konditionen\", banc null",
       "banc": {
-        "verdict": "FEHLER",
+        "verdict": "PASS",
         "ergebnis": null,
-        "motif": "le banc ne sait pas relire : aucun lecteur au banc pour l'écran « assistent » ; aucun lecteur au banc pour l'écran « assistent »"
+        "motif": "vert"
       },
       "ecran": null,
       "orakel": {
@@ -1764,11 +1764,11 @@
       "id": "2026-12-01|lohn|lohnmonat-november-lesen|M03-M08#stoerung",
       "klasse": "M",
       "stand": "M",
-      "motif": "le monde ne porte pas l'objet du geste : undefined n'a pas de ligne au Lohn-Monat 2026-12 ; 0 ligne(s) au registre des Abzüge, aucune ne porte « Léa Martin »",
+      "motif": "le monde ne porte pas l'objet du geste : 0 ligne(s) au Lohn-Monat 2026-12, aucune ne porte « 45,60 € (novembre) » ; 0 ligne(s) au registre des Abzüge, aucune ne porte « Léa Martin »",
       "banc": {
         "verdict": "MONDE",
         "ergebnis": null,
-        "motif": "undefined n'a pas de ligne au Lohn-Monat 2026-12 ; 0 ligne(s) au registre des Abzüge, aucune ne porte « Léa Martin »"
+        "motif": "0 ligne(s) au Lohn-Monat 2026-12, aucune ne porte « 45,60 € (novembre) » ; 0 ligne(s) au registre des Abzüge, aucune ne porte « Léa Martin »"
       },
       "ecran": null,
       "orakel": {
