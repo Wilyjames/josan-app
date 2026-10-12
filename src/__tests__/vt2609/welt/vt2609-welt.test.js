@@ -34,7 +34,7 @@ import { ct } from "../../../modules/statistik/logic.js";
 import { weltBauen, DATENSATZ, KALENDER, PHASEN, ABSCHNITTE, phaseBis, AKTEURE, baustelleName, maVon } from "./welt.js";
 import { kalenderEntfalten } from "./kalender.js";
 import { mondeJusqua, mondeMitLohn, basis, zeile, transportMatrix, KEYS, MONATE, E2, jalonMessen, woche3Messen,
-  winterTageMessen, verriegelungMessen, dokumentAblaufMessen, winterGesteMessen, k7KonfliktLesen, lohnZeilenMessen, verriegelungFamilieMessen } from "./messung.js";
+  winterTageMessen, verriegelungMessen, dokumentAblaufMessen, winterGesteMessen, k7KonfliktLesen, lohnZeilenMessen, verriegelungFamilieMessen, woche2027Messen } from "./messung.js";
 
 const ORAKEL = JSON.parse(readFileSync(new URL("./orakel.json", import.meta.url), "utf8"));
 const Z = ORAKEL.ziel;
@@ -549,6 +549,16 @@ describe("LAUF 4 · les sept jours d'hiver de K8 et le verrou du mois", () => {
     expect(w.tage["2026-12-24"].feiertagGesetzlich).toBe(false);
     for (const t of Object.values(w.tage)) expect(t.feiertagImSol).toBe(false);
   });
+
+  it("la semaine de 2027 porte ses vingt Schichten et pas un euro de 2026", async () => {
+    // 13.10.2026 · LAUF 4 — lecture pure : ce cas n'écrit rien et ne rebâtit pas le monde.
+    const w = await woche2027Messen(W);
+    expect(w).toEqual(ORAKEL.woche2027);
+    expect(w.inhalt.schichten, "vingt Schichten planifiées").toBe(20);
+    expect(w.inhalt.durchgefuehrt, "aucune constatée").toBe(0);
+    expect(w.nullEuro.ausDemZustand.brutto, "zéro euro, même en demandant janvier 2027").toBe(0);
+    expect(w.nullEuro.ausDemJahr.neueBaustelleHatZeile, "et aucune ligne de Rentabilität pour le nouveau chantier").toBe(false);
+  }, 300000);
 
   it("chaque porte qui écrit de l'argent rend, dans le mois clos, ce que l'oracle dit", async () => {
     // 13.10.2026 · LAUF 4 — ce cas ÉCRIT sur les portes qui n'ont pas de verrou : monde rebâti après.

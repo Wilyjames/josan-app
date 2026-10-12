@@ -6,7 +6,7 @@
 //  les répartitions d'Unterkunft par Baustelle.
 // ============================================================
 import { sGet, MEM } from "../../../lib/storage.js";
-import { allEinsaetze } from "../../../lib/woche.js";
+import { allEinsaetze, weekEinsaetze } from "../../../lib/woche.js";
 import { dayDate, weekTagFor } from "../../../lib/dates.js";
 import { normFin, buildGeld } from "../../../lib/geld.js";
 import { planungRepository } from "../../../data/repositories/planung.js";
@@ -497,6 +497,59 @@ function wochenBeginn(woche) {
  *  complète, pas porte par porte (il a déjà choisi de ne rien resserrer avant le test).
  *
  *  Le monde ÉCRIT : l'appelant lui donne un monde jetable et le rebâtit après. */
+/** 13.10.2026 · LAUF 4 — LA SEMAINE DE 2027, CE QU'ELLE CONTIENT ET LA PREUVE DE SON ZÉRO EURO
+ *  (étage 2 de l'ordre du 13.10). C'est la garde de la décision que Wilfrid a confirmée : le
+ *  nouvel Auftrag se PLANIFIE dans la fenêtre et se TRAVAILLE en 2027. L'oracle disait que le plan
+ *  existe ; il ne disait pas ce qu'il contient, ni pourquoi pas un euro de 2026 ne bouge.
+ *
+ *  Le zéro tient par TROIS causes indépendantes, et c'est ce qui le rend solide : la troisième ne
+ *  dépend même pas de la date. Si l'une tombe, les autres parlent encore, et la mesure dit laquelle.
+ *  Lecture pure : rien n'est joué, rien n'est écrit. */
+export async function woche2027Messen(W) {
+  const a = DATENSATZ.woche3.auftrag;
+  const tag = weekTagFor(new Date(...a.leistungszeitraum.von.split("-").map((x, i) => (i === 1 ? +x - 1 : +x))));
+  const w = await planungRepository.readWeek(tag);
+  const eins = w ? weekEinsaetze(w) : [];
+  const idVonName = new Map(W.sd.mitarbeiter.map((m) => [m.name, m.id]));
+  const je = {};
+  for (const e of eins) {
+    const k = `${idVonName.get(e.name) || e.name}|${e.funktion}`;
+    je[k] = (je[k] || 0) + 1;
+  }
+  // ① LE PLAN : ce que la semaine contient, lu par la fonction de l'écran (`weekEinsaetze`).
+  const inhalt = { woche: tag, existiert: !!w, kaesten: ((w || {}).blocks || []).length,
+    schichten: eins.length, jeMannUndFunktion: je,
+    maenner: [...new Set(eins.map((e) => idVonName.get(e.name) || e.name))].sort(),
+    zeiten: [...new Set(eins.map((e) => `${e.von}-${e.bis}`))],
+    nettoMinuten: eins.reduce((n, e) => n + (+e.net || 0), 0),
+    bestaetigt: eins.filter((e) => e.gm && e.gm !== e.name).length,
+    durchgefuehrt: eins.filter((e) => e.durchgefuehrt).length,
+    baustellen: [...new Set(eins.map((e) => e.baustelle))] };
+
+  // ② LE ZÉRO, par trois causes que l'on peut perdre séparément.
+  const janvier = await lohnMonat(W, `${a.leistungszeitraum.von.slice(0, 4)}-01`);
+  const nullEuro = {
+    // a) L'ÉTAT : ces Schichten sont PLANIFIÉES, pas constatées. Demandé au moteur de paie pour
+    //    janvier 2027 lui-même, il ne rend aucune ligne : le zéro ne vient donc pas de la date.
+    ausDemZustand: { monat: `${a.leistungszeitraum.von.slice(0, 4)}-01`,
+      zeilen: (janvier.rows || []).length, brutto: E2((janvier.summe || {}).brutto),
+      regel: "une ligne de paie naît d'un Einsatz CONSTATÉ : ces vingt Schichten ne sont ni confirmées ni constatées" },
+    // b) LE MOIS : le lauf n'a que deux mois de paie, et janvier 2027 n'en est pas.
+    ausDemMonat: { monateDesLaufs: MONATE,
+      januarImLauf: MONATE.includes(`${a.leistungszeitraum.von.slice(0, 4)}-01`) },
+    // c) L'ANNÉE : les vingt Einsätze SONT dans la matière de la Statistik, et la Rentabilität ne
+    //    les voit pas : son ancre est le dernier jour du lauf, donc l'année 2026.
+    ausDemJahr: { einsaetzeInDerMaterie: (W.geld.all || []).filter((e) => String(e.date || "").includes("2027")).length,
+      zeilenDerRentabilitaet: ((W.rent || {}).zeilen || []).length,
+      baustellenDerRentabilitaet: ((W.rent || {}).zeilen || []).map((z) => z.baustelle).sort(),
+      neueBaustelleHatZeile: ((W.rent || {}).zeilen || []).some((z) => z.baustelle === a.name) },
+  };
+  return { _: "La semaine de 2027 du nouvel Auftrag : son contenu lu dans la planification, et la preuve que pas un euro de 2026 n'en vient. Le zéro tient par l'ÉTAT des Schichten (planifiées, pas constatées), par le MOIS (janvier 2027 n'est pas un mois de paie du lauf) et par l'ANNÉE (l'ancre de la Rentabilität est le dernier jour du lauf). Lecture pure.",
+    auftrag: { key: a.key, name: a.name, anr: a.anr, budget: a.projekt.budget,
+      leistungszeitraum: a.leistungszeitraum, team: a.team },
+    inhalt, nullEuro };
+}
+
 export async function verriegelungFamilieMessen(W) {
   // Les semaines sont celles QUE LE MONDE PORTE (`planungRepository.listWeeks` en rend quatre) :
   // une semaine inventée ferait refuser la sonde avant la porte, et ce refus ne prouverait rien.

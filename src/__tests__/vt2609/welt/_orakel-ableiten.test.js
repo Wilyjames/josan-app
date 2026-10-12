@@ -28,7 +28,7 @@ import { sSet } from "../../../lib/storage.js";
 import { lohnRepository } from "../../../modules/lohn/repository.js";
 import { kalenderEntfalten } from "./kalender.js";
 import { mondeJusqua, mondeMitLohn, basis, zeile, transportMatrix, KEYS, MONATE, E2,
-  wirtschaftJeBaustelle, bueroMonatJeMitarbeiter, tankgeldSeuil, lohnkonditionenDatiert, jalonMessen, woche3Messen, winterTageMessen, verriegelungMessen, dokumentAblaufMessen, varianteK7Messen, winterGesteMessen, k7KonfliktLesen, lohnZeilenMessen, verriegelungFamilieMessen } from "./messung.js";
+  wirtschaftJeBaustelle, bueroMonatJeMitarbeiter, tankgeldSeuil, lohnkonditionenDatiert, jalonMessen, woche3Messen, winterTageMessen, verriegelungMessen, dokumentAblaufMessen, varianteK7Messen, winterGesteMessen, k7KonfliktLesen, lohnZeilenMessen, verriegelungFamilieMessen, woche2027Messen } from "./messung.js";
 
 const MODUS = process.env.ORAKEL_ABLEITEN || "";
 const ORAKEL_PFAD = fileURLToPath(new URL("./orakel.json", import.meta.url));
@@ -544,6 +544,29 @@ describe.skipIf(MODUS !== "orakel")("dérivation · orakel.json", () => {
     expect(wg["2027-01-06"].monate[MONATE[MONATE.length - 1]]).toBe(true);
     expect(wg["2027-01-07"].ergebnis, "le verrou du mois refuse la reprise de la Freigabe").toBe("refusé");
     expect(wg["2027-01-07"].motif).toMatch(/geschlossen/);
+
+    // 13.10.2026 · LAUF 4 — LA SEMAINE DE 2027 ET SON ZÉRO EURO (étage 2). Garde de la décision
+    // que Wilfrid a confirmée : le nouvel Auftrag se planifie dans la fenêtre, se travaille en 2027.
+    o.woche2027 = await woche2027Messen(W);
+    const w27 = o.woche2027;
+    expect(w27.inhalt.existiert, "la semaine du nouvel Auftrag est écrite dans la planification").toBe(true);
+    expect(w27.inhalt.woche, "et c'est la semaine du Leistungszeitraum").toBe("04.01-10.01.27");
+    expect(w27.inhalt.schichten, "vingt Schichten, comme l'erwartet de K7 l'annonce").toBe(20);
+    expect(w27.inhalt.kaesten, "un Kasten par homme").toBe(4);
+    expect(w27.inhalt.maenner, "les quatre hommes que le sol nomme, et eux seuls")
+      .toEqual([...DATENSATZ.woche3.auftrag.team].sort());
+    expect(w27.inhalt.zeiten, "une seule plage, de six heures à dix-huit heures").toEqual(["06:00-18:00"]);
+    expect(w27.inhalt.nettoMinuten, "vingt fois onze heures nettes : 13 200 minutes planifiées").toBe(13200);
+    expect(w27.inhalt.baustellen, "et rien que le nouveau chantier").toEqual([DATENSATZ.woche3.auftrag.name]);
+    expect(w27.inhalt.durchgefuehrt, "aucune n'est constatée : la semaine est PLANIFIÉE").toBe(0);
+    // Le zéro euro, par ses trois causes indépendantes.
+    expect(w27.nullEuro.ausDemZustand.zeilen, "① l'état : le moteur de paie ne rend aucune ligne pour janvier 2027").toBe(0);
+    expect(w27.nullEuro.ausDemZustand.brutto, "① et donc aucun euro, même en lui demandant 2027").toBe(0);
+    expect(w27.nullEuro.ausDemMonat.januarImLauf, "② le mois : janvier 2027 n'est pas un mois de paie du lauf").toBe(false);
+    expect(w27.nullEuro.ausDemJahr.einsaetzeInDerMaterie,
+      "③ l'année : les vingt Einsätze SONT dans la matière de la Statistik").toBe(20);
+    expect(w27.nullEuro.ausDemJahr.zeilenDerRentabilitaet, "③ et la Rentabilität garde ses sept lignes").toBe(7);
+    expect(w27.nullEuro.ausDemJahr.neueBaustelleHatZeile, "③ le nouveau chantier n'y a aucune ligne").toBe(false);
 
     // 13.10.2026 · LAUF 4 — LA FAMILLE ENTIÈRE DU VERROU DU MOIS, sur les portes qui écrivent de
     // l'argent (ordre de la coordination du 13.10). Monde JETABLE : chaque porte est appelée avec

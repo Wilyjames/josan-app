@@ -3847,6 +3847,81 @@
       "erwartet": "refusé, et le motif nomme le mois : c'est le verrou du mois sur la Freigabe (`lohn/repository.js` monatZu)."
     }
   },
+  "woche2027": {
+    "_": "La semaine de 2027 du nouvel Auftrag : son contenu lu dans la planification, et la preuve que pas un euro de 2026 n'en vient. Le zéro tient par l'ÉTAT des Schichten (planifiées, pas constatées), par le MOIS (janvier 2027 n'est pas un mois de paie du lauf) et par l'ANNÉE (l'ancre de la Rentabilität est le dernier jour du lauf). Lecture pure.",
+    "auftrag": {
+      "key": "B08",
+      "name": "VT2609-B08 Ludwigshafen",
+      "anr": "A9001008",
+      "budget": 14500,
+      "leistungszeitraum": {
+        "von": "2027-01-04",
+        "bis": "2027-01-08"
+      },
+      "team": [
+        "m04",
+        "m06",
+        "m09",
+        "m10"
+      ]
+    },
+    "inhalt": {
+      "woche": "04.01-10.01.27",
+      "existiert": true,
+      "kaesten": 4,
+      "schichten": 20,
+      "jeMannUndFunktion": {
+        "m04|250 BAE": 5,
+        "m06|250 BAE": 5,
+        "m09|250 BAE": 5,
+        "m10|200 ARB": 5
+      },
+      "maenner": [
+        "m04",
+        "m06",
+        "m09",
+        "m10"
+      ],
+      "zeiten": [
+        "06:00-18:00"
+      ],
+      "nettoMinuten": 13200,
+      "bestaetigt": 0,
+      "durchgefuehrt": 0,
+      "baustellen": [
+        "VT2609-B08 Ludwigshafen"
+      ]
+    },
+    "nullEuro": {
+      "ausDemZustand": {
+        "monat": "2027-01",
+        "zeilen": 0,
+        "brutto": 0,
+        "regel": "une ligne de paie naît d'un Einsatz CONSTATÉ : ces vingt Schichten ne sont ni confirmées ni constatées"
+      },
+      "ausDemMonat": {
+        "monateDesLaufs": [
+          "2026-11",
+          "2026-12"
+        ],
+        "januarImLauf": false
+      },
+      "ausDemJahr": {
+        "einsaetzeInDerMaterie": 20,
+        "zeilenDerRentabilitaet": 7,
+        "baustellenDerRentabilitaet": [
+          "VT2609-B01 Frankfurt",
+          "VT2609-B02 Mannheim",
+          "VT2609-B03 Karlsruhe",
+          "VT2609-B04 Saarbrücken",
+          "VT2609-B05 Darmstadt",
+          "VT2609-B06 Nürnberg",
+          "VT2609-B07 Kaiserslautern"
+        ],
+        "neueBaustelleHatZeile": false
+      }
+    }
+  },
   "verriegelungFamilie": {
     "_": "Chaque porte qui écrit de l'argent, jouée DEUX fois : le même geste daté dans le mois CLOS (novembre, clos depuis le 03.12) où la garde doit mordre, puis dans le mois OUVERT (décembre) où elle doit laisser passer. Chaque essai rend les clés du dépôt qui ont bougé : « accepté » sans écriture ne prouve pas que la porte a été vue, et ne compte donc pas pour un trou.",
     "geschlossen": {
