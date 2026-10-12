@@ -1,0 +1,41 @@
+# Chantier D, triage de ma part (K14, App.jsx)
+
+Ordre de Wilfrid du 12.10 relayé par la coordination : « corrige les tous, que rien ne reste ». Ma part exclusive : les groupes de BEFUNDE-M3-HARMONIE-GROUPES.jsonl (277 lignes) dont la cause vit dans src/legacy/App.jsx. Hors styles.js (M6) et src/modules/** (M4).
+
+## Filtre du fichier
+
+Sur 277 lignes, seuls deux art sont plausiblement miens : texte_tronque (3) et couleur_en_dur_en_ligne (36), soit 39 candidats. Exclus d'emblée : contraste_faible (184, annoté pour_m6 par M3 lui même, résolution de cascade), et les autres art qui touchent le harnais de test ou le back end, sans rapport avec App.jsx.
+
+## Correction sur ce rapport même : idx0 n'est pas à moi, déjà fermé
+
+texte_tronque, 656 occurrences, idx0, MaViewSwitch (App.jsx:3602). J'avais d'abord posé title={m.name} sur le span, en écho à korrektur_proposee de M3. Avant de committer, la lecture de src/__tests__/lauf4/harmonie-coque-menu.test.js (déjà sur le socle, fusionné chez moi avec origin/v2-socle) montre que CE défaut précis est déjà fermé, par une règle CSS plus spécifique posée dans styles.js:3284 (.side-nav .mvs-grp .side-grp-items button:not(.side-grp-h)>span), et documente EXPLICITEMENT avoir écarté la piste title={m.name} (pas de survol au doigt) au profit du recouvrement CSS. Le banc S37 (src/lib/__tests__/agenten-konf2-s37-die-tuer-des-mitarbeiter-portals.test.js:145) épingle même le <span>{m.name}</span> AU CARACTÈRE PRÈS : mon edit le faisait rougir. J'ai annulé mon edit, revérifié les deux bancs (32/32 verts). idx0 est donc une entrée PÉRIMÉE du relevé de M3 (capturé avant ce correctif) : rien à faire, et si ça l'était, ce serait styles.js, pas App.jsx. Retiré de ma part.
+
+## Ma part confirmée, par taille décroissante
+
+couleur_en_dur_en_ligne, famille Kpi, 328 occurrences réparties sur douze lignes (idx190 à 203, 212, 213). Kpi (App.jsx:913) pose `style={{background:c}}` ou `{{color:c}}` avec c reçu en prop ; à l'appel, App.jsx passe souvent un C.xxx (styles.js) directement, qui a déjà son jeton CSS theme aware : C.prim→var(--akzent), C.ink→var(--tinte), C.green→var(--st-ok), C.amber→var(--st-warn), C.red→var(--st-gefahr), C.slate→var(--st-neutral). Les vues Cockpit, MonatView (fonctions App.jsx natives) et Bilanz (App.jsx native) sont intégralement miennes : idx193, 194 (cockpit/monat, 64+64), idx196, 197 (bilanz, 32+32), idx212, 213 (cockpit, 8+8). idx190 (120 occ, vues diagnose+finanzen+postfach) et idx191 (80 occ, vues diagnose+durchfuehrung+finanzen) sont PARTAGÉES : seule la part « finanzen » (FinanzenView, App.jsx) m'appartient, diagnose/postfach/durchfuehrung rendent depuis des modules qui dupliquent leur propre Kpi (DiagnoseView.jsx, BaustellenPostfach.jsx, DurchfuehrungBoard.jsx). Je ne corrige que mes appels.
+
+couleur_en_dur_en_ligne, famille geld-banner/fns (plan, DispoFalte), 76 occurrences (idx204, 206, 207, 208, 221, 222, 223, 224). DispoFalte est importé d'un module (einsatzsteuerung/DispoFalten.jsx), mais c'est un simple tiroir : le contenu geld-banner et ses span.fns sont écrits en JSX directement dans App.jsx (lignes 10931 à 11160), vérifié par grep, le module ne porte aucune de ces classes. C.slate→var(--st-neutral) pour l'essentiel ; une ligne (App.jsx:10933) pose un hex nu #8894A2 jamais tokenisé, déjà nommé bug par un commentaire du même fichier (App.jsx:3115) pour un autre endroit déjà corrigé en 05.09 (l'écran « Lädt … », passé depuis à la classe .laedt). Je propose le même remède, var(--tx-muted), plutôt qu'une nouvelle couleur de donnée : à confirmer si la coordination préfère que je laisse ce point précis à M6.
+
+couleur_en_dur_en_ligne, famille antrag (Antraege, App.jsx:12704), 40 occurrences (idx210, 215, 216). ANTRAG_META (App.jsx:12689) pose déjà c:C.blue/C.red/C.lilac/C.amber/C.green, pas des hex dupliqués mais des références au même C que styles.js : blue, red, amber, green ont un jeton (var(--st-info/--st-gefahr/--st-warn/--st-ok)), lilac n'en a aucun et reste une couleur de catégorie motivée (gespraech), non touchée.
+
+couleur_en_dur_en_ligne, SpeicherView/Stammdaten, bouton rouge d'effacement, 16 occurrences (idx211). App.jsx:14509 et App.jsx:17107, deux boutons `style={{color:C.red}}`, remplacés par var(--st-gefahr).
+
+couleur_en_dur_en_ligne, KontoView, 8 occurrences (idx217). À vérifier à la correction (vue native App.jsx, ligne précise non encore isolée).
+
+Total ma part nette (hors idx0 retiré, hors parts partagées à recouper au fil des commits) : environ 452 occurrences sur onze groupes distincts.
+
+## Confirmé hors ma part
+
+idx192, 198, 199, 200, 202, 203 (Kpi, vues datencenter/matverfolgung/durchfuehrung/ln) : modules (DatencenterView.jsx, MaterialVerfolgung.jsx, DurchfuehrungBoard.jsx, LnManagementView.jsx), chacun avec sa propre copie de Kpi. idx195 (postfach) : BaustellenPostfach.jsx, module. idx219 (kf-chip, diagnose) : DiagnoseView.jsx, module, vérifié par le data-anker dg.pruefungen qui n'existe que là. idx205, 220 (#geo-lauf) : GeoLauf.jsx, module, aucune occurrence du sélecteur dans App.jsx. idx123, 126 (texte_tronque, datum-anzeige/datum-feld) : src/components/DatumFeld.jsx, composant partagé, ni App.jsx ni modules.
+
+idx209, 214 (msg-toolbar/tchip, mi-dot) : le marqueur est bien du JSX d'App.jsx, mais la couleur vient de TOPIC_C (src/lib/roles.js:1008), une palette à six teintes par sujet de message, sans rapport avec les jetons de styles.js (une seule coïncidence, material=lilac). Une vraie couleur de donnée, par sa source hors de mon fichier : je la laisse non corrigée, à moins que la coordination préfère que je la motive quand même puisque l'appel vit chez moi.
+
+idx189 (628 occ, le bandeau « ⚠ STAGING · TEST », position fixed bas droit) : ni App.jsx ni un module, ni styles.js. Construit en DOM brut dans src/main.jsx:28-44, hors React. Sa couleur rgba(138,81,25,.88) est exactement C.amber en rgba. Ni M4 ni M6 ni moi : à assigner.
+
+## Relecture décisive, avant de committer quoi que ce soit
+
+M3-SOMBRE-RESPONSIVE.md le dit en toutes lettres : « 3 541 lignes brutes → 188 défauts distincts + 37 constats INFO + 51 d'un autre ordre », et le tableau des 188 se lit contraste sous WCAG AA (184) plus texte tronqué (3) plus console (1). couleur_en_dur_en_ligne (36, klasse INFO partout dans mes douze groupes, vérifié champ par champ) correspond aux 37 constats INFO, PAS aux 188 défauts que l'ordre de Wilfrid vise. Et sur la famille texte_tronque (les 3 du tableau, idx0/123/126), aucune n'est à moi : idx0 est déjà fermée (styles.js), idx123 et idx126 sont DatumFeld.jsx, un composant partagé.
+
+Et le précédent du jour même tranche la question que je m'étais posée pour la famille Kpi : src/modules/einsatzsteuerung/__tests__/harmonie-m3-jeton-au-lieu-du-hex.test.jsx (déjà sur le socle) montre que le remède établi pour couleur_en_dur_en_ligne n'est pas de rendre la couleur theme aware (var(--jeton)), c'est de retirer un HEX LITTÉRAL DUPLIQUÉ au profit de la référence C.xxx déjà existante, en laissant le rendu inchangé à l'écran (« l'écran ne change pas, la source le dit autrement »). Vérifié ligne par ligne : tous mes appels confirmés (Kpi, ANTRAG_META, DispoFalte, SpeicherView/Stammdaten, KontoView) utilisent DÉJÀ C.prim/C.red/C.amber/C.green/C.blue/C.ink/C.slate par référence, jamais un hex retapé. Rien à retirer. Le seul hex littéral que j'ai trouvé, App.jsx:10933 (#8894A2), ne duplique AUCUN C.xxx nommé : par la règle du même banc (« témoin contraire : proches mais pas égales, restent en dur, ce n'est pas un oubli »), il reste aussi en l'état.
+
+Conclusion, et je préfère le dire maintenant plutôt que de committer des gestes non demandés sur un fichier très contendu : ma part réelle de ce chantier, sous la doctrine déjà posée aujourd'hui, est VIDE. Rien ne sera commité sur lauf4-harmonie-app sauf si la coordination me dit de traiter les constats INFO comme des défauts malgré leur classe, ou de pousser la théorisation plus loin que le précédent du jour (passer C.xxx en var(--jeton) pour l'adaptation sombre, ce qu'aucun banc actuel n'exige).
