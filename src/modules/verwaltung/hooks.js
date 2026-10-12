@@ -93,6 +93,9 @@ export function useVerwaltung() {
       // hook vaut `undefined`, et le clic ne rend qu'un toast d'erreur).
       dokumentWiederherstellen: aktion((a) => verwaltungRepository.dokumentWiederherstellen(a)),
       dokumentPruefen: aktion((a) => verwaltungRepository.dokumentPruefen(a)),
+      // n°483 : réclamer une pièce au porteur, depuis le radar ou depuis
+      // l'Unterlagenkasten — les deux écrans où la Verwaltung voit le trou.
+      dokumentAnfordern: aktion((a) => verwaltungRepository.dokumentAnfordern(a)),
       urlaubVorlageSetzen: aktion((a) => verwaltungRepository.urlaubVorlageSetzen(a)),
       // 24.09.2026 — le retour de la Vorlage : sans ce passe-plat la porte est
       // écrite et l'écran ne peut pas l'appeler (leçon dokumentTypPflichtUmschalten).

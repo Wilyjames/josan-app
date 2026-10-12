@@ -49,7 +49,13 @@
 import { useMemo, useState } from "react";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
-import { tsLabel } from "../../../lib/format.js";
+// n°474 (12.10.2026, constat VT2609 n°81) — PAS `tsLabel` ICI. Il omet la
+// date quand le dépôt est du jour même, et « Erzeugt am 10:29 » se lit
+// comme un 29 octobre (Wilfrid l'a lu ainsi, relevé du 13.09 que la
+// Statistik avait déjà noté dans son coin). `berlinZeit` est l'autorité de
+// la maison pour un horodatage ENTIER : jour, mois, année, heure, fuseau de
+// Berlin, et « — » quand il n'y a rien à lire.
+import { berlinZeit } from "../../../lib/dates.js";
 import GATE from "../../../diagnose/gate-sweep.json";
 import ABDECKUNG from "../../../diagnose/seiten-abdeckung.json";
 import {
@@ -58,7 +64,7 @@ import {
   zaehleFunktionen, beideGruen, beweisKurz, beweisLang, ohneGift,
 } from "../registerSpalten.js";
 
-const ts = (iso) => tsLabel(iso) || "—";
+const ts = (iso) => berlinZeit(iso);
 const CHIP = { gruen: "gruen", rot: "rot", ohne: "grau", offen: "grau" };
 // Les onze contrôles portent un numéro en tête de colonne : onze noms
 // entiers feraient une table illisible. La légende les nomme sous la table.

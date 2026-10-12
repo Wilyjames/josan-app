@@ -1316,6 +1316,55 @@ export function kraftstoffKonflikte(fahrgemeinschaften = [], anfragen = []) {
 //  §20 — L'INDICATEUR PAR MITARBEITER pour l'Einsatzplanung : six états,
 //  qui n'affectent JAMAIS les statuts de la Schicht.
 // ------------------------------------------------------------
+// ============================================================
+//  12.10.2026 · n°477 (constat VT2609 n°80) — L'ÉQUIPAGE NE DISAIT PAS
+//  QU'IL MANQUAIT QUELQU'UN.
+//
+//  La carte d'un équipage décidé écrivait « 2 👥 » sans dire que le plan en
+//  attend trois : l'Einsatzleitung voyait une voiture organisée, et le
+//  troisième homme restait sans transport sans que rien ne le nomme.
+//
+//  POURQUOI CE N'EST PAS UN MOTIF DE `fgAktualitaet`. Un motif de cette
+//  lecture fait basculer l'équipage en « Problem » (repository.js, la ronde
+//  d'actualité) et INTERDIT sa confirmation (« Nicht mehr aktuell »). Or un
+//  homme planifié qui ne monte pas dans la voiture n'est pas une panne : il
+//  vient par ses propres moyens, ou une seconde voiture l'emmène. Mettre ce
+//  fait là aurait cassé la confirmation de presque tous les équipages. C'est
+//  donc une LECTURE à part, qui ne décide rien et ne fait que nommer.
+//
+//  CETTE LECTURE EXISTAIT DÉJÀ, recopiée à la main dans `menue.js` (le compas
+//  de la Dispo, `ohnePlatz`), et elle n'y vivait que dans l'ombre d'un AUTRE
+//  fait : le compas ne regarde un équipage que si quelqu'un a QUITTÉ le plan.
+//  Un équipage auquel il manque simplement un homme ne produisait donc rien,
+//  nulle part. Elle sort ici, et le compas l'appelle au lieu de la refaire.
+// ============================================================
+/** Les hommes PLANIFIÉS sur la Baustelle de cet équipage, ce jour-là, qui n'en
+ *  sont pas et que personne d'autre n'emmène.
+ *
+ *  Un Einsatz sans Baustelle NE COMPTE PAS : on ne nomme pas un homme comme
+ *  manquant d'une voiture quand on ne sait pas sur quel chantier il va (c'est
+ *  la lecture stricte que `menue.js` s'était déjà donnée, et elle est plus
+ *  prudente que celle de `nochGeplantNamen`, qui cherche l'inverse).
+ *  Un homme que `maFgStatusAm` trouve conducteur, passager ou en panne
+ *  ailleurs n'est pas « sans place » : il est organisé. Un homme seulement
+ *  PROPOSÉ (`vorschlag`) l'est encore, puisque rien n'est décidé pour lui. */
+export function fgNichtDabei(fg, { eintraege = [], fahrgemeinschaften = [], vorschlaege = [] } = {}) {
+  if (!fg || !clean(fg.baustelle) || !fg.datum) return [];
+  const drin = new Set([fg.fahrer, ...(fg.mitfahrer || [])]
+    .filter((p) => p && clean(p.name)).map((p) => norm(p.name)));
+  const namen = [];
+  for (const e of eintraege || []) {
+    if (!e || !clean(e.name) || niemandVorOrt(e.status)) continue;
+    if (norm(e.baustelle) !== norm(fg.baustelle)) continue;
+    if (drin.has(norm(e.name))) continue;
+    const st = maFgStatusAm({ fahrgemeinschaften, vorschlaege,
+      maIdOderName: e.maId || e.name, datum: fg.datum, baustelle: fg.baustelle });
+    if (st.stufe !== "nicht_organisiert" && st.stufe !== "vorschlag") continue;
+    namen.push(clean(e.name));
+  }
+  return [...new Set(namen)];
+}
+
 export function maFgStatusAm({ fahrgemeinschaften = [], vorschlaege = [],
   maIdOderName, datum, baustelle = null } = {}) {
   const ich = (x) => x && ((x.maId && x.maId === maIdOderName) || norm(x.name) === norm(maIdOderName));

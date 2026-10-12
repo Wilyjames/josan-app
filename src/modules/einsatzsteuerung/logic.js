@@ -23,7 +23,8 @@
 //     rapprochement du tout.
 // ============================================================
 import { tagGeplant } from "../../lib/tagMarken.js";
-import { clean } from "../../lib/format.js";
+// n°482 : `rund2` est l'arrondi de la maison, écrit une seule fois.
+import { clean, rund2 } from "../../lib/format.js";
 // U0.2 : la regle des documents vit dans verwaltung et y RESTE. La porte
 // l'appelle — la dupliquer ici recreerait le probleme qu'elle ferme.
 import { maPlanbar, funktionenVon, PRUEF_LABEL } from "../verwaltung/logic.js";
@@ -3129,7 +3130,17 @@ export function fahrtKostenTeilen(kostenPosten, insassen = null) {
     return { jeKopf: null, anteile: [], lage: LAGE.UNBEKANNT,
       grund: "Insassen unbekannt — Kosten werden niemandem zugerechnet" };
   }
-  const teil = Math.round((p.betrag / liste.length) * 100) / 100;
+  // n°482 : huitième écriture du même arrondi, trouvée en rassemblant les
+  // autres. Le partage, lui, ne change pas d'un centime.
+  //
+  // 12.10.2026, mesuré : la somme des parts ARRONDIES peut manquer le coût
+  // d'un ou deux centimes (10,00 € à trois têtes donne 3,33 € × 3 = 9,99 €).
+  // Ce centime n'est PAS donné à quelqu'un ici, et c'est délibéré : le choisir
+  // serait « une imputation nominative déguisée en arrondi », ce que le garde
+  // juste au-dessus refuse pour la division par 1. Qui porte le reste est une
+  // décision de la maison, pas d'un algorithme ; elle est posée au compte
+  // rendu K8 (§9.8) et attend Wilfrid.
+  const teil = rund2(p.betrag / liste.length);
   return {
     jeKopf: teil,
     anteile: liste.map((maId) => ({ maId, betrag: teil, lage: p.lage })),

@@ -122,6 +122,86 @@ export function maSchichten(data, name, heute = todayMitternacht()) {
  *  d'une semaine partagent UN seul fil). */
 export const baustelleKonvId = (weekTag, block) => `b_${slug(weekTag)}_b${block}`;
 
+// ============================================================
+//  12.10.2026 · n°485 (constat VT2609 n°27) — UN FIL PAR (SEMAINE, BAUSTELLE),
+//  ET NON PAR KASTEN.
+//
+//  CE QUI SE LISAIT À L'ÉCRAN : un chantier de la même semaine apparaissait
+//  plusieurs fois côte à côte dans Mitteilungen dès que ses Kästen portaient
+//  des heures différentes (VT2609-B01 trois fois le 25.09 : 18:12 / 17:52 /
+//  13:00), et deux coéquipiers du même chantier, du même jour, ne se voyaient
+//  pas dans la liste d'équipe du fil — ils écrivaient dans deux conversations
+//  parallèles. Une minute d'écart d'heure de fin suffisait.
+//
+//  LE KASTEN RESTE LA BONNE UNITÉ POUR TOUT LE RESTE — la paie le compte, le
+//  plan le pose. Ce qui change ici est l'identité d'UNE CONVERSATION, et rien
+//  d'autre ; `baustelleKonvId` ne change pas d'un caractère.
+//
+//  LA FORME DU CORRECTIF, et pourquoi elle n'est pas une migration. Les
+//  Kästen d'un même chantier d'une même semaine se rangent par leur NOM, et
+//  le fil que les listes offrent est celui du PLUS PETIT index — un choix
+//  stable, qui ne bouge pas quand un Kasten s'ajoute après lui. Les messages
+//  déjà écrits sous les autres index ne sont ni déplacés ni réécrits : ils
+//  sont LUS avec les autres, et la lecture est SYMÉTRIQUE (quel que soit le
+//  fil du groupe qu'on ouvre, on voit la conversation entière). C'est ce qui
+//  rend le correctif sûr sans toucher une base : une cloche déjà posée, qui
+//  vise un ancien fil, ouvre la même conversation ; et un homme qui répond
+//  depuis ce fil-là écrit dans un endroit que le fil canonique lit aussi.
+//  Côté `tables`, les deux index résolvaient DÉJÀ la même ligne de
+//  `konversationen` (`konvUuid` cherche par TITRE, « <Baustelle> · <tag> » —
+//  repository.js) : rien à fusionner là, et la lecture dédoublonne par id.
+//
+//  UN KASTEN SANS NOM NE FUSIONNE AVEC PERSONNE. Deux Kästen anonymes ne sont
+//  pas « le même chantier » : sans nom, chacun garde son fil, comme avant.
+// ============================================================
+/** Le nom sous lequel deux Kästen sont LE MÊME chantier — `""` quand il n'y
+ *  en a pas (pas de fusion possible sans nom). */
+export const baustelleFadenName = (baustelle) => {
+  const s = clean(baustelle);
+  return !s || s === "—" ? "" : slug(s);
+};
+
+/** Pour une semaine : quel Kasten porte le fil de chaque Kasten (`kanon`), et
+ *  quels Kästen partagent ce fil (`gruppe`, index triés, le canonique inclus).
+ *  Un Kasten sans nom n'a d'entrée ni dans l'une ni dans l'autre. */
+export function baustelleFadenGruppen(week) {
+  const nameVonBlock = new Map();
+  for (const e of weekEinsaetze(week)) {
+    if (!e || !e.name) continue;
+    const n = baustelleFadenName(e.baustelle);
+    if (!n) continue;
+    if (!nameVonBlock.has(e.block)) nameVonBlock.set(e.block, n);
+  }
+  const nachName = new Map();
+  for (const [b, n] of nameVonBlock) {
+    if (!nachName.has(n)) nachName.set(n, []);
+    nachName.get(n).push(b);
+  }
+  const kanon = new Map(); const gruppe = new Map();
+  for (const blocks of nachName.values()) {
+    const sortiert = blocks.slice().sort((a, b) => a - b);
+    for (const b of sortiert) { kanon.set(b, sortiert[0]); gruppe.set(b, sortiert); }
+  }
+  return { kanon, gruppe };
+}
+
+/** Les AUTRES fils du même chantier que `konvId`, dans cette semaine — les
+ *  endroits où dorment des messages de la même conversation. Vide quand
+ *  `konvId` n'est pas un fil de chantier de cette semaine, ou qu'il est seul. */
+export function baustelleFragmentIds(week, konvId) {
+  const m = /^b_(.+)_b(\d+)$/.exec(String(konvId || ""));
+  if (!m || !week || !week.tag || slug(week.tag) !== m[1]) return [];
+  const bi = Number(m[2]);
+  const { gruppe } = baustelleFadenGruppen(week);
+  return (gruppe.get(bi) || []).filter((b) => b !== bi).map((b) => baustelleKonvId(week.tag, b));
+}
+
+/** Les heures d'un fil : celles de ses Kästen, distinctes, dans l'ordre de
+ *  lecture. Un fil qui réunit deux Kästen aux heures différentes le DIT —
+ *  afficher une seule des deux serait une petite contre-vérité à l'écran. */
+const uhrzeitLabel = (uhrzeiten) => [...new Set((uhrzeiten || []).filter(Boolean))]
+  .sort((a, b) => String(a).localeCompare(String(b))).join(" / ");
+
 // ------------------------------------------------------------
 //  06.09.2026 · S61 (confirmation KONF2) — LA CLOCHE DU CHANTIER MENAIT À
 //  L'ÉCRAN, PAS AU FIL, DÈS QUE LE CHANTIER N'ÉTAIT PAS DE LA SEMAINE
@@ -174,32 +254,59 @@ function zeitraumLabelVon(von, bis) {
  *  Zeitraum von→bis, archivée si TOUTES ses journées sont passées. */
 export function maBaustellen(data, name, heute = todayMitternacht()) {
   const schichten = maSchichten(data, name, heute);
+  // n°485 : un fil par (semaine, chantier) — le Kasten canonique de la semaine
+  // porte le fil, les autres Kästen du même nom le rejoignent.
+  const kanonVon = new Map();
+  for (const w of (data && data.weeks) || []) {
+    if (w && w.tag) kanonVon.set(w.tag, baustelleFadenGruppen(w));
+  }
+  const kanonBlock = (weekTag, block) => {
+    const g = kanonVon.get(weekTag);
+    return g && g.kanon.has(block) ? g.kanon.get(block) : block;
+  };
   const grp = new Map();
   for (const s of schichten) {
-    const key = `${s.weekTag}|${s.block}`;
+    const kb = kanonBlock(s.weekTag, s.block);
+    const key = `${s.weekTag}|${kb}`;
     let g = grp.get(key);
     if (!g) {
-      g = { id: baustelleKonvId(s.weekTag, s.block), weekTag: s.weekTag, wi: s.wi, block: s.block,
-        monday: s.monday, baustelle: s.baustelle, uhrzeit: s.uhrzeit || "",
-        teamMap: new Map(), tage: [], daten: [], archiviert: true };
+      g = { id: baustelleKonvId(s.weekTag, kb), weekTag: s.weekTag, wi: s.wi, block: kb,
+        monday: s.monday, baustelle: s.baustelle, uhrzeiten: [], blocks: new Set(),
+        // n°485 : les JOURS sont un ensemble depuis que le fil réunit plusieurs
+        // Kästen — le même jour peut venir de deux d'entre eux, et
+        // `anzahlTage` compterait deux fois la même journée de chantier.
+        teamMap: new Map(), tage: new Set(), daten: [], archiviert: true };
       grp.set(key, g);
     }
     for (const m of s.team) if (!g.teamMap.has(m.name)) g.teamMap.set(m.name, m);
-    g.tage.push(s.tag);
+    g.tage.add(s.tag);
+    g.blocks.add(s.block);
+    if (s.uhrzeit) g.uhrzeiten.push(s.uhrzeit);
     if (s.datum) g.daten.push(s.datum);
     if (!s.archiviert) g.archiviert = false;
-    if (!g.uhrzeit && s.uhrzeit) g.uhrzeit = s.uhrzeit;
+    // n°485 : l'ÉQUIPE DU FIL est l'union des Kästen qu'il réunit, pas celle
+    // du seul Kasten de cet homme — c'est le cœur du constat n°27 (« deux
+    // coéquipiers du même jour et du même chantier ne se voient pas »).
+    const gr = kanonVon.get(s.weekTag);
+    for (const b of (gr && gr.gruppe.get(s.block)) || []) {
+      if (b === s.block) continue;
+      for (const m of baustelleTeam(((data && data.weeks) || [])[s.wi], b)) {
+        if (!g.teamMap.has(m.name)) g.teamMap.set(m.name, m);
+      }
+    }
   }
   const out = [];
   for (const g of grp.values()) {
     const team = [...g.teamMap.values()].sort((a, b) => a.name.localeCompare(b.name));
     const daten = g.daten.slice().sort((a, b) => a - b);
     const von = daten[0] || null, bis = daten[daten.length - 1] || null;
+    const blocks = [...g.blocks].sort((a, b) => a - b);
     out.push({
       id: g.id, weekTag: g.weekTag, wi: g.wi, block: g.block, monday: g.monday,
-      baustelle: g.baustelle, uhrzeit: g.uhrzeit,
+      baustelle: g.baustelle, uhrzeit: uhrzeitLabel(g.uhrzeiten),
+      blocks, fragmente: blocks.filter((b) => b !== g.block).map((b) => baustelleKonvId(g.weekTag, b)),
       von, bis, vonISO: von ? isoDay(von) : "", bisISO: bis ? isoDay(bis) : "",
-      anzahlTage: g.tage.length, zeitraumLabel: zeitraumLabelVon(von, bis),
+      anzahlTage: g.tage.size, zeitraumLabel: zeitraumLabelVon(von, bis),
       team, teamOhneMich: team.filter((m) => !gleicherName(m.name, name)), archiviert: g.archiviert,
     });
   }
@@ -242,14 +349,18 @@ export function archivierteNachUnten(liste) {
 
 export function wochenFaeden(week, heute = todayMitternacht()) {
   if (!week || !week.tag) return [];
+  // n°485 : un fil par (semaine, chantier). Le Kasten canonique porte le fil ;
+  // ses homonymes y entrent avec leur équipe, leurs jours et leurs heures.
+  const { kanon, gruppe } = baustelleFadenGruppen(week);
   const grp = new Map();
   for (const e of weekEinsaetze(week)) {
     if (!e || !e.name) continue;
-    let g = grp.get(e.block);
+    const kb = kanon.has(e.block) ? kanon.get(e.block) : e.block;
+    let g = grp.get(kb);
     if (!g) {
-      g = { block: e.block, baustelle: e.baustelle || "—", uhrzeit: e.uhrzeit || "",
+      g = { block: kb, baustelle: e.baustelle || "—", uhrzeiten: [], blocks: new Set(),
         teamMap: new Map(), tage: new Set(), daten: [] };
-      grp.set(e.block, g);
+      grp.set(kb, g);
     }
     if (!g.teamMap.has(e.name)) g.teamMap.set(e.name, { name: e.name, funktion: e.funktion || "" });
     if (!g.tage.has(e.tag)) {
@@ -257,7 +368,8 @@ export function wochenFaeden(week, heute = todayMitternacht()) {
       const d = dayDate(week.monday, e.tag);
       if (d) g.daten.push(d);
     }
-    if (!g.uhrzeit && e.uhrzeit) g.uhrzeit = e.uhrzeit;
+    g.blocks.add(e.block);
+    if (e.uhrzeit) g.uhrzeiten.push(e.uhrzeit);
     if ((!g.baustelle || g.baustelle === "—") && e.baustelle) g.baustelle = e.baustelle;
   }
   const out = [];
@@ -265,10 +377,14 @@ export function wochenFaeden(week, heute = todayMitternacht()) {
     const daten = g.daten.slice().sort((a, b) => a - b);
     const von = daten[0] || null, bis = daten[daten.length - 1] || null;
     const tage = [...g.tage].sort((a, b) => a - b);
+    const blocks = [...g.blocks].sort((a, b) => a - b);
     out.push({
       id: baustelleKonvId(week.tag, g.block),
       weekTag: week.tag, block: g.block, monday: week.monday,
-      baustelle: g.baustelle, uhrzeit: g.uhrzeit,
+      baustelle: g.baustelle, uhrzeit: uhrzeitLabel(g.uhrzeiten),
+      blocks,
+      fragmente: (gruppe.get(g.block) || []).filter((b) => b !== g.block)
+        .map((b) => baustelleKonvId(week.tag, b)),
       von, bis, vonISO: von ? isoDay(von) : "", bisISO: bis ? isoDay(bis) : "",
       tage, wochentage: tage.map((t) => DAYS_S[t] || "").filter(Boolean),
       anzahlTage: tage.length, zeitraumLabel: zeitraumLabelVon(von, bis),

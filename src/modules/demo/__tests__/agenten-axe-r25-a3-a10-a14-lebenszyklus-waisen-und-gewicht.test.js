@@ -59,7 +59,7 @@ describe("R25 · A3 — allume, peuple, visite, eteint : ce que chaque etape lai
     // Les deux cles que ce territoire ecrit VOLONTAIREMENT dans le reel — la
     // trace (A13) et le drapeau (42) — sortent de la comparaison : ce qui est
     // mesure ici est ce que la VISITE laisse, pas ce que le branchement dit.
-    const ohneEigene = (k) => k !== "state:eventlog" && k !== GLOBAL_DEMO_KEY;
+    const ohneEigene = (k) => !k.startsWith("state:eventlog") && k !== GLOBAL_DEMO_KEY;
     const reelAmAnfang = abdruck(echtLebt().filter(ohneEigene));
 
     // ① ALLUME — le monde parallele nait de la photographie du reel.
@@ -108,8 +108,21 @@ describe("R25 · A3 — allume, peuple, visite, eteint : ce que chaque etape lai
     const neu = echtLebt().filter((k) => !vorher.has(k));
     // (`state:eventlog` existait deja — la trace du branchement s'y AJOUTE,
     // elle ne cree pas de magasin. La seule cle neuve est donc le drapeau.)
-    expect(neu, "la seule cle reelle neuve d'un cycle complet est le drapeau")
+    //
+    // 12.10.2026 · n°484 — et le COMPTEUR de la trace, pour la meme raison que
+    // la trace elle-meme : le titre de ce cas dit « hors la trace et le
+    // drapeau », et `state:eventlog_stand` est au journal vif ce que
+    // `state:eventlog_archiv_stand` est a l'archive depuis la clause 480 — le
+    // total de sa fenetre, ecrit par `logEreignis` et par personne d'autre
+    // (lib/verlauf.js). Ce que ce cas garde n'a pas bouge : AUCUN MAGASIN
+    // D'EXPLOITATION neuf. On nomme donc la famille du journal en entier, et
+    // la ligne suivante exige que rien d'autre ne se soit glisse avec elle.
+    expect(neu.filter((k) => !k.startsWith("state:eventlog")),
+      "la seule cle reelle neuve d'un cycle complet est le drapeau")
       .toEqual([GLOBAL_DEMO_KEY]);
+    expect(neu.filter((k) => k.startsWith("state:eventlog")),
+      "et de la famille du journal, le seul membre neuf est le compteur de la fenetre")
+      .toEqual(["state:eventlog_stand"]);
   });
 });
 
@@ -239,13 +252,13 @@ describe("R25 · A14 — le monde demo peuple, le reel non ralenti", () => {
     await echteWelt();
     await globalDemoAktivieren(ADMIN, "master");
     await globalDemoDeaktivieren(ADMIN, "master");
-    const nachEins = abdruck(echtLebt().filter((k) => k !== "state:eventlog" && k !== GLOBAL_DEMO_KEY));
+    const nachEins = abdruck(echtLebt().filter((k) => !k.startsWith("state:eventlog") && k !== GLOBAL_DEMO_KEY));
     for (let i = 0; i < 3; i++) {
       await globalDemoAktivieren(ADMIN, "master");
       await sSet("state:msgs", Array.from({ length: 50 }, (_, n) => ({ id: "gross-" + i + "-" + n })));
       await globalDemoDeaktivieren(ADMIN, "master");
     }
-    expect(abdruck(echtLebt().filter((k) => k !== "state:eventlog" && k !== GLOBAL_DEMO_KEY)),
+    expect(abdruck(echtLebt().filter((k) => !k.startsWith("state:eventlog") && k !== GLOBAL_DEMO_KEY)),
       "trois visites lourdes plus tard, le reel pese exactement pareil").toEqual(nachEins);
   });
 

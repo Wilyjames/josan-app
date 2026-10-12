@@ -2799,7 +2799,7 @@
       "prosa": "T6 ⑥ Le document de M06 est RENOUVELÉ : l'alerte de l'ancien se tait, la Deckung passe au vert le jour même, et M06 redevient planifiable",
       "text": "La Verwaltung renouvelle le Pflichtdokument de M06 expiré le 02.12 : l'alerte se tait, la Deckung passe au vert, M06 redevient planifiable",
       "tor": "verwaltungRepository.dokumentSpeichern",
-      "torOrt": "src/modules/verwaltung/repository.js:3098",
+      "torOrt": "src/modules/verwaltung/repository.js:3162",
       "knopf": "PERSONAL & KOSTEN › Dokumente & Scheine, « Dokument hinzufügen » (VerwaltungBereich.jsx)",
       "eingabe": {
         "maId": "m06",
@@ -3313,7 +3313,7 @@
       "prosa": "T6 ⑦ L'Akte de M06 porte la pièce neuve ; « Personalakte trennen » sépare le médical du reste (DSGVO)",
       "text": "« Personalakte trennen » sépare le médical du reste de l'Akte de M06 (DSGVO)",
       "tor": "verwaltungRepository.personalakteTrennen",
-      "torOrt": "src/modules/verwaltung/repository.js:3097",
+      "torOrt": "src/modules/verwaltung/repository.js:3161",
       "eingabe": {
         "maId": "m06"
       },
@@ -3477,7 +3477,7 @@
       "prosa": "Schulung de M04 enregistrée (8 h)",
       "text": "La Verwaltung enregistre la Schulung de M04 (Oliver Grant), 8 h, le 04.12",
       "tor": "verwaltungRepository.schulungSpeichern",
-      "torOrt": "src/modules/verwaltung/repository.js:3119",
+      "torOrt": "src/modules/verwaltung/repository.js:3187",
       "knopf": "src/modules/verwaltung/components/VerwaltungBereich.jsx:1326 « ＋ Schulung »",
       "eingabe": {
         "maId": "m04",
@@ -3646,7 +3646,7 @@
       "prosa": "Schulung de M05 enregistrée (8 h)",
       "text": "La Verwaltung enregistre la Schulung de M05 (Lukas Brandt), 8 h, le 04.12",
       "tor": "verwaltungRepository.schulungSpeichern",
-      "torOrt": "src/modules/verwaltung/repository.js:3119",
+      "torOrt": "src/modules/verwaltung/repository.js:3187",
       "knopf": "src/modules/verwaltung/components/VerwaltungBereich.jsx:1326 « ＋ Schulung »",
       "eingabe": {
         "maId": "m05",
@@ -3738,7 +3738,7 @@
       "prosa": "Schulung de M07 enregistrée (8 h)",
       "text": "La Verwaltung enregistre la Schulung de M07 (Kamil Nowak), 8 h, le 04.12",
       "tor": "verwaltungRepository.schulungSpeichern",
-      "torOrt": "src/modules/verwaltung/repository.js:3119",
+      "torOrt": "src/modules/verwaltung/repository.js:3187",
       "knopf": "src/modules/verwaltung/components/VerwaltungBereich.jsx:1326 « ＋ Schulung »",
       "eingabe": {
         "maId": "m07",
@@ -3885,7 +3885,7 @@
       "prosa": "Schulung de M08 enregistrée (8 h)",
       "text": "La Verwaltung enregistre la Schulung de M08 (Léa Martin), 8 h, le 04.12",
       "tor": "verwaltungRepository.schulungSpeichern",
-      "torOrt": "src/modules/verwaltung/repository.js:3119",
+      "torOrt": "src/modules/verwaltung/repository.js:3187",
       "knopf": "src/modules/verwaltung/components/VerwaltungBereich.jsx:1326 « ＋ Schulung »",
       "eingabe": {
         "maId": "m08",
@@ -3977,7 +3977,7 @@
       "prosa": "Schulung de M10 enregistrée (8 h)",
       "text": "La Verwaltung enregistre la Schulung de M10 (Tobias Reim), 8 h, le 04.12",
       "tor": "verwaltungRepository.schulungSpeichern",
-      "torOrt": "src/modules/verwaltung/repository.js:3119",
+      "torOrt": "src/modules/verwaltung/repository.js:3187",
       "knopf": "src/modules/verwaltung/components/VerwaltungBereich.jsx:1326 « ＋ Schulung »",
       "eingabe": {
         "maId": "m10",

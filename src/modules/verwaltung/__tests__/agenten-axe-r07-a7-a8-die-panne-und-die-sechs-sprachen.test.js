@@ -140,8 +140,14 @@ describe("R07 · A8 — les six langues", () => {
     // des fonctions qu'il ferme, vides pour un Pflicht qui les ferme toutes.
     // Ce sont des codes du catalogue (« 375 »), pas une phrase : la traduction
     // reste possible, et c'est ce que ce banc protege.
+    // 12.10.2026 · n°483 : une DONNEE de plus, et c'est un ID — `typId`, pour
+    // que le radar puisse RECLAMER la piece au porteur. Ce que ce cas garde est
+    // intact : la liste reste faite d'identifiants, de codes et d'etats nommes,
+    // aucune phrase toute faite n'y entre. Un id ne se traduit pas plus qu'un
+    // nom propre, et il ne se renomme pas, lui.
     expect(Object.keys(g).sort(), "le motif ne transporte aucune phrase toute faite")
-      .toEqual(["dokumentId", "funktionen", "pruef", "typName"]);
+      .toEqual(["dokumentId", "funktionen", "pruef", "typId", "typName"]);
+    expect(g.typId, "l'id du type, pas une phrase").toBe("P-A8-t");
     expect(g.funktionen, "un Pflicht ne nomme aucune fonction").toEqual([]);
   });
 

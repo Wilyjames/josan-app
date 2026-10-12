@@ -35,7 +35,7 @@
 import { clean } from "../../lib/format.js";
 import { isoDay, dayDate } from "../../lib/dates.js";
 import { niemandVorOrt } from "../../lib/woche.js";
-import { fgAktualitaet, maFgStatusAm } from "./logic.js";
+import { fgAktualitaet, fgNichtDabei } from "./logic.js";
 
 /** Les statuts d un covoiturage qui roule encore, ou qui devait rouler. */
 export const FG_LEBENDE_STATUS = Object.freeze(["Bestätigt", "Problem"]);
@@ -82,14 +82,12 @@ export function fahrtNachPlanaenderungListe({ week, einsaetze, fahrgemeinschafte
     const weg = [fg.fahrer, ...(fg.mitfahrer || [])]
       .filter((p) => p && clean(p.name) && !da.has(norm(p.name)))
       .map((p) => clean(p.name));
-    const ohnePlatz = eintraege
-      .filter((x) => !niemandVorOrt(x.status) && norm(x.baustelle) === norm(fg.baustelle))
-      .filter((x) => {
-        const st = maFgStatusAm({ fahrgemeinschaften, maIdOderName: x.maId || x.name,
-          datum: fg.datum, baustelle: fg.baustelle });
-        return st.stufe === "nicht_organisiert" || st.stufe === "vorschlag";
-      })
-      .map((x) => x.name);
+    // 12.10.2026 · n°477 — cette lecture était ÉCRITE ICI, et nulle part
+    // ailleurs : la carte de l'équipage ne pouvait donc pas dire qu'il manque
+    // quelqu'un. Elle vit maintenant dans `logic.js` (`fgNichtDabei`), qui est
+    // aussi l'autorité de la carte. Même semantique, à la lettre : la Baustelle
+    // doit correspondre, et un homme organisé ailleurs n'est pas sans place.
+    const ohnePlatz = fgNichtDabei(fg, { eintraege, fahrgemeinschaften });
     const baustelle = clean(fg.baustelle);
     faelle.push({
       id: `fahrt_nach_planaenderung_${clean(fg.id) || `${norm(baustelle)}|${fg.datum}`}`,

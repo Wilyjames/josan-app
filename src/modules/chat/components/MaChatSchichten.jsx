@@ -112,15 +112,43 @@ export default function MaChatSchichten({ data, name, me, tt = (s) => s, nurLese
   //  introuvable) ne se rattrape PAS en repliant sur `s.id` : écrire dans un
   //  fil fantôme est pire que ne pas l'ouvrir.
   // ============================================================
+  // ============================================================
+  //  12.10.2026 · n°479 (constat VT2609 n°30) — LA PASTILLE N'OUVRAIT PAS
+  //  TOUJOURS LE FIL, ET NE DISAIT RIEN.
+  //
+  //  Les deux gestes d'ouverture absorbent bien leur rejet (c'est la
+  //  réparation du 03.09, sans elle le fil restait fermé sur une promesse non
+  //  tenue), mais ils le confient au JOURNAL TECHNIQUE et rendent la main en
+  //  silence : `console.warn` puis `return`. Personne ne lit la console d'un
+  //  téléphone en chantier. L'homme appuie sur le nom de son collègue, rien
+  //  ne bouge, il appuie encore — et il finit par croire que son téléphone est
+  //  cassé, ou que le collègue l'a bloqué.
+  //
+  //  Le journal technique GARDE sa ligne (elle sert au dépannage) ; ce qui
+  //  s'ajoute est la phrase à l'écran, là où le doigt vient d'appuyer. Elle
+  //  s'effeace à l'essai suivant : un message d'erreur qui survit à sa cause
+  //  devient un mensonge.
+  // ============================================================
+  const [oeffnenFehler, setOeffnenFehler] = useState("");
   const oeffneGruppe = useCallback(async (s) => {
+    setOeffnenFehler("");
     let konvId;
     try { konvId = await chatRepository.schichtKonvId(s); }
-    catch (e) { console.warn("[chat] schichtKonvId", e); return; }
-    if (!konvId) { console.warn("[chat] keine Konversation für Schicht", s && s.id); return; }
+    catch (e) {
+      console.warn("[chat] schichtKonvId", e);
+      setOeffnenFehler((e && e.message) || "schichtKonvId");
+      return;
+    }
+    if (!konvId) {
+      console.warn("[chat] keine Konversation für Schicht", s && s.id);
+      setOeffnenFehler("Dieser Faden ist noch nicht angelegt");
+      return;
+    }
     setAktiv({ art: "gruppe", konvId, schicht: s, archiviert: s.archiviert });
   }, []);
   const oeffneDirekt = useCallback(async (s, partnerName) => {
     if (nurLesen) return;
+    setOeffnenFehler("");
     const partner = partnerAus(data, partnerName);
     // 03.09.2026 — R16 : en mode `tables`, `direktOeffnen` est un RPC serveur
     // qui LEVE (repository.js l.309-311). L'appel partait sans filet depuis un
@@ -133,8 +161,13 @@ export default function MaChatSchichten({ data, name, me, tt = (s) => s, nurLese
         schichtId: s.id, michName: name, partnerName,
         partnerProfilId: partner.id,
       });
-    } catch (e) { console.warn("[chat] direktOeffnen", e); return; }
-    if (!konvId) return;
+    } catch (e) {
+      console.warn("[chat] direktOeffnen", e);
+      // n°479 : la même phrase que le fil de groupe, au même endroit.
+      setOeffnenFehler((e && e.message) || "direktOeffnen");
+      return;
+    }
+    if (!konvId) { setOeffnenFehler("Dieser Faden ist noch nicht angelegt"); return; }
     setAktiv({ art: "direkt", konvId, schicht: s, partner, archiviert: s.archiviert });
   }, [data, name, nurLesen]);
 
@@ -160,6 +193,12 @@ export default function MaChatSchichten({ data, name, me, tt = (s) => s, nurLese
   const abtArchiv = abtFaeden.filter((f) => f.archiviert);
   return (
     <div className="chatwrap">
+      {/* n°479 : le geste qui n'a pas abouti le DIT, là où le doigt a appuyé.
+          Le motif technique voyage dans le `title` — il sert au dépannage, il
+          n'est pas une phrase pour un homme en chantier. */}
+      {!!oeffnenFehler &&
+        <div className="warnrow" data-anker="ma-chat-oeffnen-fehler" title={oeffnenFehler}>
+          ⚠ {tt("Der Faden konnte nicht geöffnet werden — bitte erneut versuchen.")}</div>}
       {/* ⬇ 12.09.2026 — le courrier aux Abteilungen, en tête : c'est la porte
           qu'un homme cherche quand sa question ne regarde pas son chantier. */}
       <div className="chat-abt">

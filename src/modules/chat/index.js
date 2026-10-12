@@ -13,6 +13,10 @@ export {
   // 04.09.2026 — ronde ABC : les fils d'une semaine et qui a le droit d'y
   // écrire depuis la Disposition.
   wochenFaeden, darfDispoChatSchreiben, DISPO_CHAT_BEREICHE, baustelleKonvId,
+  // 12.10.2026 · n°485 (constat VT2609 n°27) : un fil par (semaine, CHANTIER).
+  // Les Kästen d'un même nom partagent le fil du plus petit index, et les
+  // messages des autres index se lisent avec — rien n'est déplacé.
+  baustelleFadenName, baustelleFadenGruppen, baustelleFragmentIds,
   // 06.09.2026 — S61 : la semaine d'un fil de chantier, relue dans son id
   // (la cloche n'en porte pas — voir le bloc au-dessus de la fonction).
   wocheZuKonvId,

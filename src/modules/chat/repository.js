@@ -25,7 +25,10 @@ import { baueChatNachricht, sortNachrichten, chatBilanz, maBaustellen, direktKon
   darfBearbeiten, BEARBEITEN_FENSTER_MIN,
   // 04.09.2026 (20 h 05) — la cloche centrale du fil : QUI est prévenu, et
   // sur QUEL genre de fil (jamais le privé).
-  dispoChatRollen, istBaustellenFaden } from "./logic.js";
+  dispoChatRollen, istBaustellenFaden,
+  // 12.10.2026 · n°485 (constat VT2609 n°27) — les AUTRES fils du même
+  // chantier, là où dorment les messages écrits avant la fusion.
+  baustelleFragmentIds } from "./logic.js";
 import { istAbteilungFaden, abteilungEmpfaenger, abteilungAusKonvId, darfAbteilungChat, CHAT_ABTEILUNGEN, chatAbteilungenFuer, abteilungKonvId } from "./logic.js";
 // 07.10.2026 · Q5 — le fil attaché au fait délégué. Sa logique est PURE et
 // vit à part : la porte pose exactement la même question que l'écran.
@@ -133,9 +136,87 @@ export async function chatIndexEintragen(konvId) {
   }
 }
 
+// ============================================================
+//  12.10.2026 · n°485 (constat VT2609 n°27) — LA CONVERSATION D'UN CHANTIER SE
+//  LIT EN ENTIER, QUEL QUE SOIT LE FIL DU GROUPE QU'ON OUVRE.
+//
+//  Depuis le n°485, les Kästen d'un même chantier d'une même semaine partagent
+//  UN fil (`logic.js`, `baustelleFadenGruppen`) : celui du plus petit index.
+//  Les messages écrits AVANT cette fusion vivent encore sous les autres index,
+//  et on ne les déplace pas — déplacer, c'est réécrire, et réécrire une
+//  conversation sans pouvoir l'essayer contre une base, c'est risquer de
+//  perdre ce qu'on prétend réparer. On les LIT avec les autres, et dans les
+//  deux sens : une cloche déjà posée qui vise un ancien fil ouvre la même
+//  conversation, et une réponse écrite depuis là se lit depuis le fil
+//  canonique. Rien ne disparaît de l'écran, aucune base n'est touchée.
+//
+//  CÔTÉ `tables`, RIEN À FAIRE : `konvUuid` résout un `b_<semaine>_b<index>`
+//  par le TITRE de la conversation (« <Baustelle> · <tag> »), donc deux
+//  Kästen homonymes tombaient DÉJÀ sur la même ligne de `konversationen`.
+//  C'est pourquoi la lecture dédoublonne par id de message : si les deux fils
+//  rendent la même ligne, elle ne se montre qu'une fois.
+//
+//  LE COÛT, nommé : une lecture de plus par fil FUSIONNÉ (`plan:week:<tag>`,
+//  déjà en mémoire chez tout écran qui affiche un plan, et une seule valeur).
+//  Un fil seul — le cas de loin le plus fréquent — ne coûte rien de plus que
+//  cette lecture-là, et une panne de lecture ne fait pas tomber le fil : on
+//  rend ce qu'on sait, c'est-à-dire le fil demandé.
+// ============================================================
+async function fragmenteVon(konvId) {
+  if (!istBaustellenFaden(konvId)) return [];
+  const m = /^b_(.+)_b\d+$/.exec(String(konvId || ""));
+  if (!m) return [];
+  try {
+    const { slug } = await import("../../lib/format.js");
+    const idx = (await sGet("plan:index", [])) || [];
+    const tag = idx.find((t) => slug(t) === m[1]);
+    if (!tag) return [];
+    const roh = await sGet("plan:week:" + tag, null);
+    if (!roh) return [];
+    const { unpackWeek } = await import("../../lib/woche.js");
+    const w = { ...unpackWeek(roh), tag };
+    return baustelleFragmentIds(w, konvId);
+  } catch (e) {
+    console.warn("[chat] fils du même chantier non cherchés", e);
+    return [];
+  }
+}
+
+/** Les fils où dort la conversation, dans l'ordre : le fil demandé d'abord
+ *  (c'est lui qui fait foi quand un id de message existe deux fois).
+ *
+ *  CE HELPER REND DES NOMS DE FIL, PAS DES MAGASINS, et ce n'est pas un détail
+ *  de style : chaque porte relit ses magasins SUR SES PROPRES LIGNES, par
+ *  `sGet`. Une première écriture rendait les magasins tout faits, et le Gate
+ *  Sweep a dit non le soir même — quatre portes perdaient leur DOUBLE CLICK,
+ *  de « gruen » à « rot » : « entre la relecture de l'état et l'écriture, rien
+ *  n'est refusé ». Il avait raison de le dire : la relecture avait disparu du
+ *  corps de la porte, donc d'où un lecteur la cherche. */
+async function fadenIds(konvId) {
+  return [konvId, ...(await fragmenteVon(konvId))];
+}
+
+/** Les messages de plusieurs magasins de fil, dédoublonnés par id. */
+function zusammenLegen(speicher) {
+  const gesehen = new Set();
+  const messages = [];
+  for (const s of speicher) {
+    for (const m of (s.store && s.store.messages) || []) {
+      const k = m && m.id ? String(m.id) : null;
+      if (k) { if (gesehen.has(k)) continue; gesehen.add(k); }
+      messages.push(m);
+    }
+  }
+  return { messages };
+}
+
 const kv = {
   async nachrichten(konvId) {
-    return sortNachrichten(await sGet(CHAT_KONV_KEY(konvId), { messages: [] }));
+    const speicher = [];
+    for (const id of await fadenIds(konvId)) {
+      speicher.push({ id, store: await sGet(CHAT_KONV_KEY(id), { messages: [] }) });
+    }
+    return sortNachrichten(zusammenLegen(speicher));
   },
   async senden(konvId, msg) {
     // A5 — la règle du vide est PURE depuis le 02.09.2026 (les deux backends
@@ -186,20 +267,27 @@ const kv = {
   // tables dans `konversation_teilnehmer.letzte_lesung_am` ; la tracer ici
   // écrirait une entrée par message lu par chacun — un journal noyé n'est
   // plus un journal. Reste dans la liste BEKANNT du banc n°158.
+  // n°485 : la quittance se pose sur le fil ET sur ses fragments. Sans cela
+  // le badge compterait des messages que le lecteur a sous les yeux (le fil
+  // les lui montre) et ne redescendrait jamais.
   async alsGelesen(konvId, michId) {
     if (!michId) return;
-    const store = await sGet(CHAT_KONV_KEY(konvId), { messages: [] });
-    let geaendert = false;
-    const messages = ((store && store.messages) || []).map((m) => {
-      if (m.vonId === michId) return m;
-      const gel = m.gelesenVon || [];
-      if (gel.includes(michId)) return m;
-      geaendert = true;
-      return { ...m, gelesenVon: [...gel, michId] };
-    });
-    if (!geaendert) return;
-    await sSet(CHAT_KONV_KEY(konvId), { ...store, messages });
-    invalidate(konvId);
+    let irgendwas = false;
+    for (const id of await fadenIds(konvId)) {
+      const store = await sGet(CHAT_KONV_KEY(id), { messages: [] });
+      let geaendert = false;
+      const messages = ((store && store.messages) || []).map((m) => {
+        if (m.vonId === michId) return m;
+        const gel = m.gelesenVon || [];
+        if (gel.includes(michId)) return m;
+        geaendert = true;
+        return { ...m, gelesenVon: [...gel, michId] };
+      });
+      if (!geaendert) continue;
+      await sSet(CHAT_KONV_KEY(id), { ...store, messages });
+      irgendwas = true;
+    }
+    if (irgendwas) invalidate(konvId);
   },
   // ------------------------------------------------------------
   //  04.09.2026 — R6 · LA PROMESSE DES 30 MINUTES, TENUE.
@@ -215,7 +303,14 @@ const kv = {
   //  six mois sans lire par-dessus l'épaule de personne.
   // ------------------------------------------------------------
   async nachrichtBearbeiten(konvId, nachrichtId, { text, michId, jetzt, archiviert, nurLesen } = {}) {
-    const store = await sGet(CHAT_KONV_KEY(konvId), { messages: [] });
+    // n°485 : le message se corrige LÀ OÙ IL EST. Le fil montre aussi les
+    // messages de ses fragments ; les chercher dans le seul magasin du fil
+    // demandé ferait refuser une correction sur une bulle visible à l'écran.
+    let wo = konvId, store = { messages: [] };
+    for (const id of await fadenIds(konvId)) {
+      const s0 = await sGet(CHAT_KONV_KEY(id), { messages: [] });
+      if (((s0 && s0.messages) || []).some((m) => m && m.id === nachrichtId)) { wo = id; store = s0; break; }
+    }
     const liste = (store && store.messages) || [];
     const alt = liste.find((m) => m && m.id === nachrichtId) || null;
     const verdikt = darfBearbeiten(alt, { michId, jetzt: jetzt || Date.now(), archiviert, nurLesen });
@@ -228,7 +323,7 @@ const kv = {
     if (neuText === alt.text) return { msg: alt, unveraendert: true };
     const neu = { ...alt, text: neuText,
       bearbeitetAm: new Date(jetzt || Date.now()).toISOString() };
-    await sSet(CHAT_KONV_KEY(konvId), { ...store, messages: liste.map((m) => m.id === nachrichtId ? neu : m) });
+    await sSet(CHAT_KONV_KEY(wo), { ...store, messages: liste.map((m) => m.id === nachrichtId ? neu : m) });
     await logEreignis({
       domaene: "chat", aktion: "nachricht_bearbeitet",
       akteur: (alt.vonName && alt.vonName !== "—") ? alt.vonName : null,
@@ -250,7 +345,13 @@ const kv = {
   //  Le MOTIF est accepté et va au journal : la règle du 04.09 le demande
   //  pour toute décision qu'on défait.
   async nachrichtZuruecknehmen(konvId, nachrichtId, { michId, grund, jetzt, archiviert, nurLesen } = {}) {
-    const store = await sGet(CHAT_KONV_KEY(konvId), { messages: [] });
+    // n°485 : même raison qu'à la correction — on retire la bulle là où elle
+    // est écrite, pas là où on l'a ouverte.
+    let wo = konvId, store = { messages: [] };
+    for (const id of await fadenIds(konvId)) {
+      const s0 = await sGet(CHAT_KONV_KEY(id), { messages: [] });
+      if (((s0 && s0.messages) || []).some((m) => m && m.id === nachrichtId)) { wo = id; store = s0; break; }
+    }
     const liste = (store && store.messages) || [];
     const alt = liste.find((m) => m && m.id === nachrichtId) || null;
     const verdikt = darfBearbeiten(alt, { michId, jetzt: jetzt || Date.now(), archiviert, nurLesen });
@@ -263,7 +364,7 @@ const kv = {
     if (!clean(grund)) return { verboten: "grund" };
     const neu = { ...alt, text: "", dateiId: null, dateiName: null,
       zurueckgezogen: true, zurueckgezogenAm: new Date(jetzt || Date.now()).toISOString() };
-    await sSet(CHAT_KONV_KEY(konvId), { ...store, messages: liste.map((m) => m.id === nachrichtId ? neu : m) });
+    await sSet(CHAT_KONV_KEY(wo), { ...store, messages: liste.map((m) => m.id === nachrichtId ? neu : m) });
     await logEreignis({
       domaene: "chat", aktion: "nachricht_zurueckgenommen",
       akteur: (alt.vonName && alt.vonName !== "—") ? alt.vonName : null,
@@ -289,19 +390,26 @@ const kv = {
   //  RETRAIT est une décision (le badge d'une consigne repart), et une
   //  décision se dit. UNE ligne pour le fil, jamais une par message.
   // ------------------------------------------------------------
+  // n°485 : le retrait vaut pour la conversation ENTIÈRE — la quittance aussi
+  // a été posée sur ses fragments, et un badge qui repart à moitié ne veut
+  // rien dire pour celui qui le lit.
   async lesungZuruecknehmen(konvId, michId) {
     if (!michId) return { entfernt: 0 };
-    const store = await sGet(CHAT_KONV_KEY(konvId), { messages: [] });
-    const liste = (store && store.messages) || [];
     let entfernt = 0;
-    const messages = liste.map((m) => {
-      const gel = (m && m.gelesenVon) || [];
-      if (!gel.includes(michId)) return m;
-      entfernt++;
-      return { ...m, gelesenVon: gel.filter((x) => x !== michId) };
-    });
+    const schreiben = [];
+    for (const id of await fadenIds(konvId)) {
+      const store = await sGet(CHAT_KONV_KEY(id), { messages: [] });
+      let hier = 0;
+      const messages = ((store && store.messages) || []).map((m) => {
+        const gel = (m && m.gelesenVon) || [];
+        if (!gel.includes(michId)) return m;
+        hier++;
+        return { ...m, gelesenVon: gel.filter((x) => x !== michId) };
+      });
+      if (hier) { entfernt += hier; schreiben.push({ id, store, messages }); }
+    }
     if (!entfernt) return { entfernt: 0 };
-    await sSet(CHAT_KONV_KEY(konvId), { ...store, messages });
+    for (const w of schreiben) await sSet(CHAT_KONV_KEY(w.id), { ...w.store, messages: w.messages });
     await logEreignis({
       domaene: "chat", aktion: "lesung_zurueckgenommen", ref: konvId,
       vorher: String(entfernt), nachher: "0",
@@ -311,8 +419,13 @@ const kv = {
     return { entfernt };
   },
 
+  // n°485 : le badge compte la conversation entière, celle que le fil montre.
   async bilanz(konvId, michId) {
-    return chatBilanz(await sGet(CHAT_KONV_KEY(konvId), { messages: [] }), michId);
+    const speicher = [];
+    for (const id of await fadenIds(konvId)) {
+      speicher.push({ id, store: await sGet(CHAT_KONV_KEY(id), { messages: [] }) });
+    }
+    return chatBilanz(zusammenLegen(speicher), michId);
   },
   /** KV : le konvId d'un Schicht EST l'id logique (déjà calculé côté client). */
   async schichtKonvId(schicht) { return schicht.id; },

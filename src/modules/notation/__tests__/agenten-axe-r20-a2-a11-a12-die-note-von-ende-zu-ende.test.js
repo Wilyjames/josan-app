@@ -171,7 +171,7 @@ describe("R20 · A11 — LE BAREME PARLE D'ARGENT SANS EN BOUGER (Wortlaut 119)"
     // A11 : le bareme RACONTE de l'argent, il n'en DEPLACE pas. Aucune clef de
     // paie / de facturation ne nait de ce parcours. La preuve se lit sur le
     // magasin entier, pas sur une promesse.
-    const beruehrt = Object.keys(MEM).filter((k) => k !== NOTATION_KEY && k !== "state:eventlog");
+    const beruehrt = Object.keys(MEM).filter((k) => k !== NOTATION_KEY && !k.startsWith("state:eventlog"));
     for (const k of beruehrt)
       expect(/lohn|abrechn|rechnung|zahlung|gehalt/i.test(k),
         `la notation a ecrit dans ${k} — la frontiere R1 est percee`).toBe(false);

@@ -589,7 +589,7 @@ import { StellungnahmeBanner, seedeDemoNotation, useNotation, hinweiseFuerPerson
   // 05.09.2026 (ECART ABBILDUNG) : l ecran ou le Mitarbeiter repond lui-meme.
   MaStellungnahme } from "../modules/notation/index.js";
 import { installFehlerCapture, seedeDemoDiagnose, ladeDiagnose } from "../modules/diagnose/index.js";
-import { seedeDemoSonstigeAntraege, sonstigeAntraegeRepository, tauschImPlan, TAUSCH_REFUS, TAUSCH_REFUS_TEXT, ueberschneidungVerdikt, RUECKFRAGE_UEBERSCHNEIDUNG } from "../modules/antraege/index.js";
+import { seedeDemoSonstigeAntraege, sonstigeAntraegeRepository, tauschImPlan, TAUSCH_REFUS, TAUSCH_REFUS_TEXT, ueberschneidungVerdikt, RUECKFRAGE_UEBERSCHNEIDUNG, antragDetailTeile } from "../modules/antraege/index.js";
 // 05.09.2026 — S62 : `AushangWarnung` est le jeton du Kasten (« il n a pas
 // signe l avis »). Il AVERTIT, il ne bloque pas.
 import { seedeDemoAnschlaege, anschlaegeRepository, AushangWarnung } from "../modules/anschlaege/index.js";
@@ -5756,6 +5756,11 @@ function Dispo(props){
             la Disposition parlerait toute seule dans un fil parallèle, en
             croyant avoir répondu. Le droit est tenu deux fois : par le
             composant et par la porte.
+            12.10.2026 · n°485 (constat VT2609 n°27) — et cette clé est celle du
+            CHANTIER, plus celle du Kasten : deux Kästen du même nom dans la
+            même semaine partagent le fil du plus petit index, l'équipe est
+            l'union des deux, et les messages des anciens index se lisent avec
+            (`chat/logic.js`, `baustelleFadenGruppen`).
             05.09.2026, S61 — `me={null}` : le bureau écrivait SANS NOM. Le
             composant envoie `vonName: michName || drole`, donc c'était le SLUG
             DU RÔLE (« einsatzleiter ») qui signait la bulle, alors que l'écran
@@ -13139,7 +13144,10 @@ function Antraege({antraege,setAntraege,toast,drole,msgs,setMsgs,data}){
           return(<div key={a.id} className="antrag-row">
             <span className="antrag-ic" style={{background:M.c}}>{M.ic}</span>
             <div className="antrag-body"><div className="antrag-t"><b>{a.name}</b> · {tt(M.label)}</div>
-              <div className="antrag-d">{a.detail}</div>
+              {/* n°475 (constat VT2609 n°10) : le TYPE est une clef de
+                  dictionnaire, le texte de l'homme n'en est pas une. */}
+              <div className="antrag-d">{(()=>{const d=antragDetailTeile(a);
+                return <>{d.art?tt(d.art):""}{d.text}</>;})()}</div>
               <div className="antrag-m">{new Date(a.erstellt).toLocaleDateString(activeLocale())}{a.betrag?` · ${euro(a.betrag)}`:""}{a.von?` · ${a.von} → ${a.bis||a.von}`:""}</div>
               {/* Konzept Optimierung 08.08 §2.4/§3.3 — AVANT de décider, ce
                   que cette absence va toucher, et ce qu'on peut y faire.
@@ -19707,14 +19715,36 @@ function MaUnterkunftPanel({me,name,toast,nurLesen=false}){
   // n°303 : le signalement part sous SON nom (`${name}: …`) chez la Verwaltung
   // et l'Einsatzleitung. L'adresse et le contact, eux, restent affichés.
   const gesperrt=nurLesen?{disabled:true,title:tt(MA_ANSICHT_SPERRWORT)}:{};
+  // ============================================================
+  //  12.10.2026 · n°476 (constat VT2609 n°75) — L'ÉCRAN NE DISAIT RIEN
+  //  PENDANT L'ENVOI, ET LE BOUTON RESTAIT OUVERT.
+  //
+  //  Entre le clic sur « Melden » et le toast, l'écriture part chez la
+  //  Verwaltung et l'Einsatzleitung. Rien ne le disait : sur un téléphone en
+  //  chantier, le temps d'un aller-retour est celui d'un second appui — et le
+  //  second appui rouvrait le dialogue, donc envoyait un SECOND signalement
+  //  pour le même problème. Deux flambeaux pour un chauffage en panne, et la
+  //  Verwaltung ne sait pas lequel est le vrai.
+  //
+  //  Deux gardes, parce que ce sont deux instants : `sendetRef` tient le
+  //  GESTE ENTIER (le dialogue puis l'écriture), donc deux appuis n'ouvrent
+  //  qu'un dialogue ; `sendet` tient l'ÉCRITURE seule, et c'est elle que le
+  //  bouton dit, avec le mot que la maison emploie déjà ailleurs
+  //  (« Wird gesendet … », l'Anfrage du Kraftstoff et le dépôt d'un Antrag).
+  // ============================================================
+  const sendetRef=useRef(false);
+  const [sendet,setSendet]=useState(false);
   const problemMelden=async()=>{
     if(nurLesen)return toast&&toast(tt(MA_ANSICHT_SPERRWORT),"warn");
+    if(sendetRef.current)return;
+    sendetRef.current=true;
     const a=await frage({titel:tt("Problem in der Unterkunft melden"),gefahr:false,
       text:uh?uh.unterkunft.name:undefined,
       eingabe:{label:"Was ist das Problem? (Heizung, Schlüssel, Platz, Sauberkeit …)",pflicht:true,mehrzeilig:true},
       okLabel:tt("Melden")});
-    if(!a.ok)return;
+    if(!a.ok){sendetRef.current=false;return;}
     const text=a.text;
+    setSendet(true);
     try{await unterkunftProblemMelden({unterkunftId:uh?uh.unterkunft.id:null,
       text:`${name}: ${text}`},name);
       // n°53 (suite) : la liste des destinataires a changé — le message doit
@@ -19724,7 +19754,23 @@ function MaUnterkunftPanel({me,name,toast,nurLesen=false}){
       // mensonge silencieux.
       toast&&toast("✓ "+tt("Gemeldet — informiert:")+" "
         +UNTERKUNFT_PROBLEM_EMPFAENGER.map(d=>tt(DROLE_LABEL[d]||d)).join(", "));}
-    catch(e){toast&&toast(tt(e.message),"err");}};
+    catch(e){toast&&toast(tt(e.message),"err");}
+    // Le verrou se relâche dans les DEUX cas : sur un refus l'homme doit
+    // pouvoir corriger et renvoyer, et un verrou qui ne se rouvre jamais est
+    // une seconde panne (le mot du dépôt d'un Antrag, 05.09).
+    finally{sendetRef.current=false;setSendet(false);}};
+  /** Le bouton, écrit une fois pour les deux cas (avec et sans logement).
+   *
+   *  Son `title` couvre les DEUX refus, et c'est la garde S38 de la maison qui
+   *  l'exige (« un bouton qui refuse doit dire pourquoi ») : la vue empruntée
+   *  dit son mot (n°303, par `gesperrt`), et l'envoi en vol dit le sien. Un
+   *  bouton fermé sans motif est le défaut n°54, et il se mesure au banc
+   *  `audit-knopf-ohne-grund` — qui m'a pris la main dans le sac. */
+  const problemKnopf=()=>(
+    <button className="btn-ghost sm" {...gesperrt} disabled={sendet||!!gesperrt.disabled}
+      title={sendet?tt("Wird gesendet …"):(gesperrt.title||"")}
+      data-anker="ma-unterkunft-problem" onClick={problemMelden}>
+      {sendet?"⏳ "+tt("Wird gesendet …"):"⚠ "+tt("Problem melden")}</button>);
   return(<Sec n="🏠" t={tt("MEINE UNTERKUNFT")}
     sub={tt("Wo du untergebracht bist — Zeitraum und Kontakt. Fragen zur Unterkunft: an die Verwaltung.")}>
     {/* 05.09 · FORME — LE CHARGEMENT DISAIT UNE CHOSE FAUSSE. Tant que la
@@ -19745,15 +19791,11 @@ function MaUnterkunftPanel({me,name,toast,nurLesen=false}){
           {u.baustelle&&<span>🏗 {u.baustelle}</span>}
           {u.kontakt&&<span>☎ {u.kontakt}</span>}
         </div>
-        <div className="kf-lt-akt" style={{marginTop:8}}>
-          <button className="btn-ghost sm" {...gesperrt} onClick={problemMelden}>⚠ {tt("Problem melden")}</button>
-        </div>
+        <div className="kf-lt-akt" style={{marginTop:8}}>{problemKnopf()}</div>
       </div>);})()
       :<div>
         <div className="hint">{tt("Aktuell ist dir keine Unterkunft zugeordnet.")}</div>
-        <div className="kf-lt-akt" style={{marginTop:8}}>
-          <button className="btn-ghost sm" {...gesperrt} onClick={problemMelden}>⚠ {tt("Problem melden")}</button>
-        </div>
+        <div className="kf-lt-akt" style={{marginTop:8}}>{problemKnopf()}</div>
       </div>}
   </Sec>);
 }
@@ -19804,6 +19846,32 @@ function MaFahrgemeinschaftPanel({me,name,toast,nurLesen=false}){
       ?<div className="skel-karte" aria-hidden="true">
         <div className="skel skel-z lang"/><div className="skel skel-z mittel"/><div className="skel skel-z kurz"/></div>
       :meine.length?meine.map(f=>{const binFahrer=ich(f.fahrer);
+      // ============================================================
+      //  12.10.2026 · n°481 (constat VT2609 n°23) — UN ÉQUIPAGE « PROBLEM »
+      //  ROULE ENCORE : IL A SEULEMENT PERDU QUELQU'UN.
+      //
+      //  « ✓ Ich komme » et « ↩ Doch nicht mitfahren » ne se montaient que
+      //  pour `f.status === "Bestätigt"`. Dès qu'UN passager se décommandait,
+      //  la pièce passait en « Problem » — et le conducteur et l'AUTRE
+      //  passager perdaient du même coup le droit de dire qu'ils viennent, ou
+      //  de reprendre leur engagement. Le refus d'un homme retirait la parole
+      //  aux deux autres, alors que ce sont justement eux que la Planung doit
+      //  entendre pour savoir si la voiture part.
+      //
+      //  Les deux portes, elles, n'ont JAMAIS regardé le statut (elles ne
+      //  gardent que le mois clos et l'existence de la pièce) : le bouton ne
+      //  promet donc aucune écriture qui serait refusée. C'était l'écran, et
+      //  lui seul, qui fermait la porte.
+      //
+      //  Et la carte nomme enfin CELUI QUI S'EST DÉCOMMANDÉ, avec son motif :
+      //  la pastille rouge « Problem » disait qu'il se passait quelque chose
+      //  sans dire quoi, et c'est la moitié du constat qui restait ouverte.
+      // ============================================================
+      const lebt=f.status==="Bestätigt"||f.status==="Problem";
+      const abgesprungen=[
+        ...Object.values(f.absagen||{}).map(x=>({...x,art:"absage"})),
+        ...Object.values(f.empfangZurueckgezogen||{}).map(x=>({...x,art:"zurueck"})),
+      ].filter(x=>x&&(x.name||x.grund));
       return(<div key={f.id} className="kf-item blau">
         <div className="kf-item-h"><b className="kf-item-t">🚗 {f.baustelle} · {f.datum}</b>
           <span className="grow"/>
@@ -19820,9 +19888,16 @@ function MaFahrgemeinschaftPanel({me,name,toast,nurLesen=false}){
             ?<span>🧑‍🤝‍🧑 {tt("Mitfahrer")}: {(f.mitfahrer||[]).map(m=>m.name).join(", ")||"—"}</span>
             :<span>👤 {tt("Fahrer")}: {(f.fahrer||{}).name||"—"}</span>}
         </div>
+        {/* n°481 : la pastille rouge disait qu'il se passe quelque chose sans
+            dire quoi. Le nom et le motif viennent des portes qui les ont
+            écrits (`absagen`, `empfangZurueckgezogen`) — rien n'est deviné. */}
+        {!!abgesprungen.length&&
+          <div className="warnrow" data-anker="ma-fg-abgesprungen">
+            ↩ {tt("Abgesagt")}: {abgesprungen.map(x=>`${x.name||"—"}${x.grund?` (${x.grund})`:""}`).join(" · ")}
+            {" — "}{tt("Die Einsatzleitung organisiert neu; deine Zusage gilt weiter.")}</div>}
         <div className="kf-lt-akt" style={{marginTop:8,flexWrap:"wrap",gap:6}}>
           {/* §22 : confirmer la réception — « je sais, je viens ». */}
-          {!(f.empfangen||{})[me?.id||clean(name)]&&f.status==="Bestätigt"&&
+          {!(f.empfangen||{})[me?.id||clean(name)]&&lebt&&
             <button className="btn-ghost sm" {...gesperrt} onClick={async()=>{
               if(nurLesen)return toast&&toast(tt(MA_ANSICHT_SPERRWORT),"warn");
               try{await fahrgemeinschaftenRepository.empfangBestaetigen(f.id,{maId:me?.id,name},name);
@@ -19844,7 +19919,7 @@ function MaFahrgemeinschaftPanel({me,name,toast,nurLesen=false}){
               bouton ne se monte pas (le `typeof` ci-dessous) — un bouton qui
               promet une écriture qui n'aura pas lieu est pire que pas de
               bouton. ============================================================ */}
-          {!!(f.empfangen||{})[me?.id||clean(name)]&&f.status==="Bestätigt"&&
+          {!!(f.empfangen||{})[me?.id||clean(name)]&&lebt&&
             typeof fahrgemeinschaftenRepository.empfangZurueckziehen==="function"&&
             <button className="btn-ghost sm" {...gesperrt} onClick={async()=>{
               if(nurLesen)return toast&&toast(tt(MA_ANSICHT_SPERRWORT),"warn");
@@ -21047,7 +21122,11 @@ function MaAntraege({antraege,name,setModal,me,data,toast,setLnState,oeffne,zurS
     {meine.length?<div className="antr-list" data-testid="antr-meine">{meine.map(a=>{const M=ANTRAG_META[a.typ]||ANTRAG_META.urlaub;
       return(<div key={a.id} className="antr-item">
         <span className="antrag-ic sm" style={{background:M.c}}>{M.ic}</span>
-        <div className="grow"><b>{tt(M.label)}</b><span className="antr-detail">{a.detail}{a.betrag?` · ${euro(a.betrag)}`:""}{a.von?` · ${a.von}→${a.bis||a.von}`:""}{a.fileId?tt("· 📎 AU"):""}</span></div>
+        {/* n°475 (constat VT2609 n°10) : l'homme a choisi son type dans SA
+            langue ; il le relit dans SA langue. Le texte qu'il a écrit, lui,
+            ne passe par aucun dictionnaire. */}
+        <div className="grow"><b>{tt(M.label)}</b><span className="antr-detail">{(()=>{const d=antragDetailTeile(a);
+          return <>{d.art?tt(d.art):""}{d.text}</>;})()}{a.betrag?` · ${euro(a.betrag)}`:""}{a.von?` · ${a.von}→${a.bis||a.von}`:""}{a.fileId?tt("· 📎 AU"):""}</span></div>
         {/* 05.09.2026 · décision 15 — le seul état dont le nom-machine n'est
             pas un mot allemand. Les cinq autres (« eingereicht », « genehmigt »
             …) sont des clefs i18n depuis toujours ; « rueckfrage » ne l'est
