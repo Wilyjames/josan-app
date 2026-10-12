@@ -5058,7 +5058,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte materialRepository.bewegungBuchen : le seul appel réel vient de src/modules/material/components/MaterialAktionSheet.jsx:176 (confirmé par le champ `aufruf` du geste lui-même). Le formulaire « Ausgabe » qui y mène (MaterialAktionSheet.jsx:275-340 : Baustelle, Menge, Übergabeart, Empfänger, Zustand) et le bouton « ✓ Ausgabe verbindlich buchen » (ligne 339) ne portent AUCUN data-anker, data-testid ni id — rien à viser par klick/fuelle/waehle. De plus eingabe.uebergabeArt vaut « qr », une valeur qu'aucune option du JosanWahl « Übergabeart » (lignes 285-288 : seulement « direkt » et « depot », et src/modules/material/repository.js:778 ne connaît pas d'autre valeur par défaut) ne porte : même avec une ancre, ce choix ne pourrait pas être rejoué tel quel."
    },
    "id": "2026-11-29|material|ausgabe-qr|verbrauch-M15#v3",
    "uhr": "2026-11-29T07:00",
@@ -5134,7 +5135,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte materialRepository.bewegungBuchen : le seul appel réel vient de src/modules/material/components/MaterialAktionSheet.jsx:176 (confirmé par le champ `aufruf` du geste lui-même). Le formulaire « Ausgabe » qui y mène (MaterialAktionSheet.jsx:275-340 : Baustelle, Menge, Übergabeart, Empfänger, Zustand) et le bouton « ✓ Ausgabe verbindlich buchen » (ligne 339) ne portent AUCUN data-anker, data-testid ni id — rien à viser par klick/fuelle/waehle. De plus eingabe.uebergabeArt vaut « qr », une valeur qu'aucune option du JosanWahl « Übergabeart » (lignes 285-288 : seulement « direkt » et « depot », et src/modules/material/repository.js:778 ne connaît pas d'autre valeur par défaut) ne porte : même avec une ancre, ce choix ne pourrait pas être rejoué tel quel."
    },
    "id": "2026-11-29|material|ausgabe-qr|verbrauch-M05#v3",
    "uhr": "2026-11-29T07:01",
@@ -8767,7 +8769,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte fuhrparkRepository.speichern : ses deux formulaires réels — FahrzeugFormular (src/modules/fuhrpark/components/FuhrparkBereich.jsx:297-382, Kennzeichen/Bezeichnung/Verbrauch/TÜV/Status/ADAC/Notiz et le bouton « Fahrzeug speichern » ligne 375) et l'édition ADAC d'AdacTab (mêmes fichier, lignes 1324-1336, bouton « Speichern » ligne 1334) — ne portent aucun data-anker, data-testid ni id sur un seul de leurs champs ou boutons."
    },
    "id": "2026-11-29|fuhrpark|funktion|fuhrpark-adac-bearbeiten#v3",
    "uhr": "2026-11-29T13:00",
