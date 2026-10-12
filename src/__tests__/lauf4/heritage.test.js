@@ -44,6 +44,9 @@ const MOTIFS = ["perime", "doublon", "instrument", "monde", "question", "hors-ap
 // constats que l'exécution a confirmés et que Wilfrid a décidé de traiter
 // après le LAUF 4 : le test les JOUE, il ne les répare pas.
 const VERDICTS = ["corrige", "present", "partiel", "disparu", "pas-un-defaut-de-l-app", "indecis", "defaut-a-jouer"];
+// 12.10.2026 (cas ⑫) : le registre de la série n, lu pour que le numéro
+// annoncé par un `korrektur` ne soit pas un numéro inventé.
+const REGISTRE = readFileSync(join(RACINE, "docs", "TEST-ULTIME", "REGISTRE-DEFAUTS.md"), "utf8");
 
 function regressionGesten() {
   const out = [];
@@ -222,6 +225,41 @@ describe("LAUF 4 · héritage des tests passés (Wortlaut 543 et 546)", () => {
     }
     const kontrolliert = zeilen.filter((x) => x.kontrolle).length;
     expect(HERITAGE.kontrolle.geprueft, "le compte du contrôle suit les lignes contrôlées").toBeLessThanOrEqual(kontrolliert);
+  });
+
+  it("⑫ le champ korrektur : un défaut corrigé dans l'app nomme son numéro, son banc, et ce qui a été fait", () => {
+    // 12.10.2026 — Wilfrid a levé l'interdiction de toucher `src` pour les
+    // défauts encore présents. Le verdict du 11.10 n'est PAS réécrit : il
+    // reste le constat de ce jour-là. Ce champ-ci dit ce qui a été fait
+    // depuis, et il est gardé comme le verdict : un correctif annoncé sans
+    // banc, ou sur une ligne qui ne portait pas de défaut, est une faute.
+    const korrigiert = zeilen.filter((z) => z.korrektur);
+    expect(korrigiert.length, "au moins les quatorze du 12.10").toBeGreaterThanOrEqual(14);
+    for (const z of korrigiert) {
+      const k = z.korrektur;
+      expect(/^\d{4}-\d{2}-\d{2}$/.test(k.am || ""), `${z.id} : korrektur.am est une date`).toBe(true);
+      expect(/^n\d{3}$/.test(k.nummer || ""), `${z.id} : le numéro de la série n`).toBe(true);
+      expect((k.was || "").length > 40, `${z.id} : korrektur.was dit ce qui a été fait`).toBe(true);
+      // LE BANC EXISTE, et il porte bien ce numéro.
+      expect(existsSync(join(RACINE, k.banc || "")), `${z.id} : banc ${k.banc}`).toBe(true);
+      expect((k.banc || "").includes("/" + k.nummer + "-"), `${z.id} : le banc porte le numéro`).toBe(true);
+      // On ne corrige que ce qui était constaté comme un défaut.
+      expect(["present", "partiel", "defaut-a-jouer"],
+        `${z.id} : un correctif sur une ligne sans défaut`).toContain((z.kontrolle || {}).verdict);
+      // Le registre de la série n le connaît.
+      expect(REGISTRE, `${z.id} : ${k.nummer} absent du registre des défauts`)
+        .toContain("| " + k.nummer + " | ");
+    }
+    // Et le bloc de tête compte juste.
+    const bloc = HERITAGE.kontrolle.korrekturen || {};
+    expect(bloc.anzahl, "le compte écrit suit les lignes").toBe(korrigiert.length);
+    expect((bloc.offen || []).length, "ce qui reste ouvert est nommé").toBeGreaterThan(0);
+    for (const offen of bloc.offen || []) {
+      const id = String(offen).split(" ")[0];
+      const z = zeilen.find((x) => x.id === id);
+      expect(z, `${id} : une ligne ouverte qui n'existe pas`).toBeTruthy();
+      expect(z.korrektur, `${id} : annoncé ouvert ET corrigé`).toBeUndefined();
+    }
   });
 
   it("⑨ les invariants : chacun jouable chaque soir (formule, valeurs, lecteurs) ou périmé avec sa preuve", () => {
