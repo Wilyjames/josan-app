@@ -4402,7 +4402,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte materialRepository.inventarFeld : grep de `inventarFeld` sur src/ (hors tests) ne trouve que src/modules/material/repository.js:627/2264 (la porte elle-même) et src/modules/material/hooks.js:57 (le pont React Query) — AUCUN fichier .jsx ne l'appelle. C'est « la porte discrète de la table » (commentaire logic.js:661) : elle n'est exercée que par les tests, jamais par un clic réel de l'écran."
    },
    "notiz": "Un champ neutre : le geste ne change aucun nombre de l'oracle.",
    "text": "Session A écrit (material)",
@@ -4460,7 +4461,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte materialRepository.inventarFeld : grep de `inventarFeld` sur src/ (hors tests) ne trouve que src/modules/material/repository.js:627/2264 (la porte elle-même) et src/modules/material/hooks.js:57 (le pont React Query) — AUCUN fichier .jsx ne l'appelle. C'est « la porte discrète de la table » (commentaire logic.js:661) : elle n'est exercée que par les tests, jamais par un clic réel de l'écran."
    },
    "text": "Session B périmée refusée (material)",
    "rezept": {
