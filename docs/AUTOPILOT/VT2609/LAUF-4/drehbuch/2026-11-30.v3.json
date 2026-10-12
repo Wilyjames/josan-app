@@ -13158,9 +13158,9 @@
     "konto": "p-rolle-lohn"
    },
    "herkunft": "DREHBUCH-14-TAGE.json#2026-11-30/lohn/1",
-   "tor": "LohnBereich.setNachweisSatz",
+   "tor": "lohnKonfiguration.nachweisSatzSetzen",
    "torImSweep": false,
-   "torOrt": "src/modules/lohn/components/LohnBereich.jsx:1770",
+   "torOrt": "src/modules/lohn/components/LohnBereich.jsx:1770 — à vérifier",
    "aufruf": "src/modules/lohn/components/LohnBereich.jsx:1860",
    "eingabe": {
     "datum": "2026-11-30",
@@ -13199,7 +13199,8 @@
      "lohn-nachweis-saetze"
     ]
    },
-   "text": "Konditionen › Nachweis-Sätze (ÜZ/NZ/SZ/FZ imprimés)"
+   "text": "Konditionen › Nachweis-Sätze (ÜZ/NZ/SZ/FZ imprimés)",
+   "notiz": "Nom de domaine « lohnKonfiguration.nachweisSatzSetzen » repris par K5 (même champ sd.nachweisSaetze que NachweisTab.setVormonat, déjà signé) ; absent du registre signé pour ce schreiber précis, proposé à la coordination, pas encore confirmé."
   },
   {
    "quelle": "v3",
