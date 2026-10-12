@@ -1,12 +1,12 @@
 {
- "erzeugtAm": "2026-10-12T14:55:52.179Z",
+ "erzeugtAm": "2026-10-12T19:00:29.723Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "drehbuch": {
    "dossier": "docs/AUTOPILOT/VT2609/LAUF-4/drehbuch",
    "fichiers": 85,
    "jours": 28,
-   "gestes": 7230
+   "gestes": 7236
   },
   "regles": [
    "un geste OUVRE un lien (`deckt: \"lien:<id>\"`) quand sa porte est l'écrivain du lien dans le registre",
@@ -23,16 +23,16 @@
   "liens": 1670,
   "joursEcrits": 28,
   "joursAttendus": 21,
-  "gestes": 7230,
-  "gestesPorteurs": 5359,
-  "liensOuverts": 1667,
+  "gestes": 7236,
+  "gestesPorteurs": 5365,
+  "liensOuverts": 1670,
   "liensFermes": 0,
-  "liensSansGeste": 3,
-  "portesSansGeste": 1,
+  "liensSansGeste": 0,
+  "portesSansGeste": 0,
   "portesEcriture": 513,
   "chaines": 17,
   "portesCiteesInconnues": 40,
-  "lectures": 13508,
+  "lectures": 13516,
   "ancresIntrouvables": 780
  },
  "parJour": {
@@ -35488,6 +35488,16 @@
      ]
     },
     {
+     "id": "2026-12-01|statistiker|falscher-akteur|verwaltungRepository.dokumentAnfordern#kontrolle",
+     "tor": "verwaltungRepository.dokumentAnfordern",
+     "akteur": "statistiker",
+     "deckt": [
+      "lien:verwaltungRepository.dokumentAnfordern>kv:state:eventlog",
+      "lien:verwaltungRepository.dokumentAnfordern>kv:state:notifv2",
+      "lien:verwaltungRepository.dokumentAnfordern>tabelle:notifications"
+     ]
+    },
+    {
      "id": "2026-12-01|statistiker|falscher-akteur|zeitbefundRepository.abwesenheitEintragen#kontrolle",
      "tor": "zeitbefundRepository.abwesenheitEintragen",
      "akteur": "statistiker",
@@ -35558,6 +35568,36 @@
      "deckt": [
       "lien:unterkunftEntscheidungRepository.schrittSetzen>kv:state:eventlog",
       "lien:unterkunftEntscheidungRepository.schrittSetzen>kv:state:unterkunft_entscheidungen"
+     ]
+    },
+    {
+     "id": "2026-12-01|verwaltung|ohne-r2|verwaltungRepository.dokumentAnfordern#kontrolle",
+     "tor": "verwaltungRepository.dokumentAnfordern",
+     "akteur": "verwaltung",
+     "deckt": [
+      "lien:verwaltungRepository.dokumentAnfordern>kv:state:eventlog",
+      "lien:verwaltungRepository.dokumentAnfordern>kv:state:notifv2",
+      "lien:verwaltungRepository.dokumentAnfordern>tabelle:notifications"
+     ]
+    },
+    {
+     "id": "2026-12-01|verwaltung|ohne-s3|verwaltungRepository.dokumentAnfordern#kontrolle",
+     "tor": "verwaltungRepository.dokumentAnfordern",
+     "akteur": "verwaltung",
+     "deckt": [
+      "lien:verwaltungRepository.dokumentAnfordern>kv:state:eventlog",
+      "lien:verwaltungRepository.dokumentAnfordern>kv:state:notifv2",
+      "lien:verwaltungRepository.dokumentAnfordern>tabelle:notifications"
+     ]
+    },
+    {
+     "id": "2026-12-01|verwaltung|passage|verwaltungRepository.dokumentAnfordern#kontrolle",
+     "tor": "verwaltungRepository.dokumentAnfordern",
+     "akteur": "verwaltung",
+     "deckt": [
+      "lien:verwaltungRepository.dokumentAnfordern>kv:state:eventlog",
+      "lien:verwaltungRepository.dokumentAnfordern>kv:state:notifv2",
+      "lien:verwaltungRepository.dokumentAnfordern>tabelle:notifications"
      ]
     },
     {
@@ -36859,6 +36899,9 @@
     "verlaufRepository.richtigstellen>tabelle:notifications",
     "verwaltungRepository.dokumentAblaufMelden>kv:state:notifv2",
     "verwaltungRepository.dokumentAblaufMelden>tabelle:notifications",
+    "verwaltungRepository.dokumentAnfordern>kv:state:eventlog",
+    "verwaltungRepository.dokumentAnfordern>kv:state:notifv2",
+    "verwaltungRepository.dokumentAnfordern>tabelle:notifications",
     "verwaltungRepository.einsatzFreigabeEntscheiden>kv:state:eventlog",
     "verwaltungRepository.einsatzFreigabeEntscheiden>kv:state:notifv2",
     "verwaltungRepository.einsatzFreigabeEntscheiden>kv:state:verwaltung",
@@ -47870,6 +47913,16 @@
      ]
     },
     {
+     "id": "2026-12-04|verwaltung|ohne-m2|verwaltungRepository.dokumentAnfordern#kontrolle",
+     "tor": "verwaltungRepository.dokumentAnfordern",
+     "akteur": "verwaltung",
+     "deckt": [
+      "lien:verwaltungRepository.dokumentAnfordern>kv:state:eventlog",
+      "lien:verwaltungRepository.dokumentAnfordern>kv:state:notifv2",
+      "lien:verwaltungRepository.dokumentAnfordern>tabelle:notifications"
+     ]
+    },
+    {
      "id": "2026-12-04|verwaltung|ohne-m2|verwaltungRepository.dokumentLoeschen#kontrolle",
      "tor": "verwaltungRepository.dokumentLoeschen",
      "akteur": "verwaltung",
@@ -49780,6 +49833,9 @@
     "verwaltung.dokumentRegelSetzen>tabelle:notifications",
     "verwaltungRepository.dokumentAblaufMelden>kv:state:notifv2",
     "verwaltungRepository.dokumentAblaufMelden>tabelle:notifications",
+    "verwaltungRepository.dokumentAnfordern>kv:state:eventlog",
+    "verwaltungRepository.dokumentAnfordern>kv:state:notifv2",
+    "verwaltungRepository.dokumentAnfordern>tabelle:notifications",
     "verwaltungRepository.dokumentLoeschen>kv:state:eventlog",
     "verwaltungRepository.dokumentLoeschen>kv:state:notifv2",
     "verwaltungRepository.dokumentLoeschen>kv:state:verwaltung",
@@ -55112,6 +55168,16 @@
      ]
     },
     {
+     "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.dokumentAnfordern#kontrolle",
+     "tor": "verwaltungRepository.dokumentAnfordern",
+     "akteur": "verwaltung",
+     "deckt": [
+      "lien:verwaltungRepository.dokumentAnfordern>kv:state:eventlog",
+      "lien:verwaltungRepository.dokumentAnfordern>kv:state:notifv2",
+      "lien:verwaltungRepository.dokumentAnfordern>tabelle:notifications"
+     ]
+    },
+    {
      "id": "2026-12-07|verwaltung|recht-entzogen|verwaltungRepository.dokumentEndgueltigLoeschen#kontrolle",
      "tor": "verwaltungRepository.dokumentEndgueltigLoeschen",
      "akteur": "verwaltung",
@@ -56417,6 +56483,9 @@
     "verwaltung.dokumentRegelSetzen>kv:state:eventlog",
     "verwaltung.dokumentRegelSetzen>kv:state:notifv2",
     "verwaltung.dokumentRegelSetzen>tabelle:notifications",
+    "verwaltungRepository.dokumentAnfordern>kv:state:eventlog",
+    "verwaltungRepository.dokumentAnfordern>kv:state:notifv2",
+    "verwaltungRepository.dokumentAnfordern>tabelle:notifications",
     "verwaltungRepository.dokumentEndgueltigLoeschen>kv:file:*",
     "verwaltungRepository.dokumentEndgueltigLoeschen>kv:state:eventlog",
     "verwaltungRepository.dokumentEndgueltigLoeschen>kv:state:fileindex",
@@ -65394,90 +65463,7 @@
    ]
   }
  },
- "sansGeste": [
-  {
-   "porte": "verwaltungRepository.dokumentAnfordern",
-   "modul": "verwaltung",
-   "datei": "src/modules/verwaltung/repository.js",
-   "zeile": 3182,
-   "profile": [
-    "master",
-    "gf",
-    "verwaltung",
-    "mitarbeiter"
-   ],
-   "ecrans": [
-    {
-     "datei": "src/legacy/App.jsx",
-     "zeile": 3957,
-     "ecran": "Dispo",
-     "ansichten": [
-      "*dispo"
-     ],
-     "ancres": [
-      "abw-volet",
-      "abw-volet-uebersicht",
-      "abw-volet-zeit",
-      "abweichungen.tor",
-      "assistent.tor",
-      "auditmappe.tor"
-     ],
-     "durch": "src/modules/verwaltung/hooks.js#useVerwaltung"
-    },
-    {
-     "datei": "src/legacy/App.jsx",
-     "zeile": 4456,
-     "ecran": "Dispo",
-     "ansichten": [
-      "*dispo"
-     ],
-     "ancres": [
-      "abw-volet",
-      "abw-volet-uebersicht",
-      "abw-volet-zeit",
-      "abweichungen.tor",
-      "assistent.tor",
-      "auditmappe.tor"
-     ],
-     "durch": "src/modules/verwaltung/hooks.js#useVerwaltung"
-    },
-    {
-     "datei": "src/legacy/App.jsx",
-     "zeile": 7075,
-     "ecran": "PlanEdit",
-     "ansichten": [
-      "plan"
-     ],
-     "ancres": [
-      "barem.feinjustierung",
-      "barem.satz",
-      "k2-eigentum",
-      "kasten.baustelle-loeschen",
-      "kasten.luecken",
-      "kasten.nur-tag"
-     ],
-     "durch": "src/modules/verwaltung/hooks.js#useVerwaltung"
-    },
-    {
-     "datei": "src/legacy/App.jsx",
-     "zeile": 15845,
-     "ecran": "LohnMonatView",
-     "ansichten": [
-      "lohnmonat"
-     ],
-     "ancres": [
-      "lm-volet-zeit"
-     ],
-     "durch": "src/modules/verwaltung/hooks.js#useVerwaltung"
-    }
-   ],
-   "liens": [
-    "verwaltungRepository.dokumentAnfordern>kv:state:eventlog",
-    "verwaltungRepository.dokumentAnfordern>kv:state:notifv2",
-    "verwaltungRepository.dokumentAnfordern>tabelle:notifications"
-   ]
-  }
- ],
+ "sansGeste": [],
  "portesCiteesInconnues": {
   "App.cycVerf": {
    "gestes": [
@@ -65485,7 +65471,7 @@
    ],
    "gestesCompte": 1,
    "definiEn": [
-    "src/legacy/App.jsx:21157"
+    "src/legacy/App.jsx:21182"
    ],
    "parCeQuElleAppelle": [
     "setVerf",
@@ -66236,7 +66222,7 @@
    ],
    "gestesCompte": 2,
    "definiEn": [
-    "src/legacy/App.jsx:18173"
+    "src/legacy/App.jsx:18198"
    ],
    "parCeQuElleAppelle": [
     "akteurPerson",
@@ -66262,7 +66248,7 @@
     "rechte.schreibrechtSetzen"
    ],
    "definiEn": [
-    "src/legacy/App.jsx:18089"
+    "src/legacy/App.jsx:18114"
    ],
    "appellePortes": [
     "notificationsRepository.sende"
@@ -66290,7 +66276,7 @@
     "rechte.schreibrechtZuruecksetzen"
    ],
    "definiEn": [
-    "src/legacy/App.jsx:18092"
+    "src/legacy/App.jsx:18117"
    ],
    "appellePortes": [
     "notificationsRepository.sende"

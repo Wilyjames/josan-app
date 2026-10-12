@@ -2364,7 +2364,7 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:17973 (schreibrechtSetzen)",
+   "herkunft": "src/legacy/App.jsx:17998 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
    "eingabe": {
     "bereich": "kette",
@@ -2852,7 +2852,7 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/legacy/App.jsx:17973 (schreibrechtSetzen)",
+   "herkunft": "src/legacy/App.jsx:17998 (schreibrechtSetzen)",
    "tor": "rechte.schreibrechtSetzen",
    "eingabe": {
     "bereich": "kette",

@@ -433,7 +433,7 @@
           "modul": "legacy",
           "was": "PlanEdit — der Plan selbst",
           "datei": "src/legacy/App.jsx",
-          "zeile": 7508,
+          "zeile": 7514,
           "anker": "istGeschlossen"
         }
       ],
@@ -1089,7 +1089,7 @@
           "modul": "unterkunft",
           "was": "bettKonflikte — die Warnung am Schirm",
           "datei": "src/modules/unterkunft/logic.js",
-          "zeile": 88,
+          "zeile": 123,
           "anker": "export function bettKonflikte"
         },
         {

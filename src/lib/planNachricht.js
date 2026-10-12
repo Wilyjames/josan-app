@@ -216,21 +216,14 @@ export function planNachricht(name, week, eins, wi, hinweise, sd, opts = {}) {
   return msg;
 }
 
-/** 12.10.2026 — le texte qui ACCOMPAGNE l'image : une image ne porte pas de
- *  lien cliquable. Il dit ce qui part, garde les routes (une par jour qui en
- *  a une) et demande la confirmation, avec les mots du plan. */
+/** 12.10.2026 — la légende de l'image, quand le téléphone la partage : le
+ *  titre et la demande, rien d'autre. Wilfrid : « un texte lunaire qui n'a
+ *  rien à voir » — les routes en longues URL noyaient l'image ; l'image porte
+ *  tout le plan, la légende ne fait que la nommer. */
 export function planBildBegleittext(name, week, eins, wi, hinweise, sd, opts = {}) {
   const T = macheT(opts.sprache);
   const P = planModell(name, week, eins, wi, hinweise, sd);
-  let msg = `*JOSAN-BAHNBETRIEB · Einsatzplan KW ${P.kw}*\n_${week.tag}_\n*Mitarbeiter:* ${name}\n\n`;
-  msg += `*Deine Woche im Überblick:* ${P.anzahl} Einsätze · ${P.stunden} h netto`;
-  msg += P.ausfaelle ? ` · ${P.ausfaelle}× ${T("Ausfall")}\n\n` : "\n\n";
-  const routen = [];
-  for (const t of P.tage) for (const e of t.einsaetze)
-    if (!e.ausfall && e.route) routen.push(`➡️ ${T(DAYS[t.tag])}, ${t.datum}: ${e.route}`);
-  if (routen.length) msg += routen.join("\n") + "\n\n";
-  msg += `${T(PLAN_BITTE)}\n\nJosan-Bahnbetrieb · Disposition`;
-  return msg;
+  return `*JOSAN-BAHNBETRIEB · Einsatzplan KW ${P.kw}*\n${name}\n\n${T(PLAN_BITTE)}`;
 }
 
 // ============================================================

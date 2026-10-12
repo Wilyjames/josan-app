@@ -74,10 +74,10 @@ describe("LAUF 4 · les essais du Gate Sweep (Wortlaut 541)", () => {
   });
 
   it("③ chacun des 5 621 contrôles est couvert exactement une fois, aucun n'est inventé", () => {
-    expect(SCHREIB.length).toBe(512);
+    expect(SCHREIB.length).toBe(513); // 12.10 soir : 513, avec verwaltungRepository.dokumentAnfordern (n483)
     const soll = new Map();
     for (const t of SCHREIB) for (const k of KONTROLLEN) soll.set(`${t.porte}#${k}`, t.kontrollen[k]);
-    expect(soll.size).toBe(5632);
+    expect(soll.size).toBe(5643);
     const ist = new Map();
     for (const p of PRUEF) {
       const key = `${p.porte}#${p.kontrolle}`;
@@ -89,8 +89,8 @@ describe("LAUF 4 · les essais du Gate Sweep (Wortlaut 541)", () => {
       if (s.stand === "ohne") expect(p.grund, key).toBe(s.grund);
     }
     expect([...soll.keys()].filter((k) => !ist.has(k))).toEqual([]);
-    expect(PRUEF.filter((p) => p.stand === "gruen").length).toBe(4079);
-    expect(PRUEF.filter((p) => p.stand === "ohne").length).toBe(1542);
+    expect(PRUEF.filter((p) => p.stand === "gruen").length).toBe(4086);
+    expect(PRUEF.filter((p) => p.stand === "ohne").length).toBe(1546);
   });
 
   it("④ kontrollen et deckt disent les membres du passage, et rien d'autre", () => {
@@ -108,7 +108,7 @@ describe("LAUF 4 · les essais du Gate Sweep (Wortlaut 541)", () => {
 
   it("⑤ le mauvais acteur n'a pas le droit selon la matrice ; le droit retiré l'était à un profil qui l'avait", () => {
     const wa = nachKontrolle("WRONG ACTOR").filter((p) => p.stand === "gruen");
-    expect(wa.length).toBe(490);
+    expect(wa.length).toBe(491); // 12.10 soir : +1, dokumentAnfordern (matrice verwaltung, statistiker refusé)
     for (const p of wa) {
       const g = p.geste;
       expect(g.erwartet.ergebnis, g.id).toBe("refus");
@@ -119,7 +119,7 @@ describe("LAUF 4 · les essais du Gate Sweep (Wortlaut 541)", () => {
       if (g.akteur.profil === "mitarbeiter" && p.bereich) expect(g.banc.spielbar, g.id).toBe(false);
     }
     const lrr = nachKontrolle("LIVE RIGHT REMOVED").filter((p) => p.stand === "gruen");
-    expect(lrr.length).toBe(490);
+    expect(lrr.length).toBe(491); // 12.10 soir : +1, dokumentAnfordern (droit retirable par la matrice)
     const ids = new Map(GESTEN.map((g) => [g.id, g]));
     for (const p of lrr) {
       const g = p.geste;

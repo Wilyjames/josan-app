@@ -578,6 +578,7 @@ td.r,th.r{white-space:nowrap}
 /* 12.10.2026 : l'aperçu du plan en image (WhatsApp) et sa bascule Text / Bild. */
 .wax-vorschau{display:flex;gap:8px;padding:10px 20px 0}
 .wax-vorschau .btn-ghost.on{font-weight:var(--fw-stark)}
+.wax-kopiert{margin:10px 20px 0;font-weight:var(--fw-stark)}
 .wax-bild{display:block;width:100%;max-width:560px;height:auto;margin-left:auto;border-radius:10px}
 button.btn-wa:disabled{opacity:.55;cursor:default}
 .wax-bubble{background:#DCF8C6;border-radius:12px;border-top-right-radius:3px;padding:12px 14px 8px;max-width:560px;margin-left:auto;font-size:var(--fs-sm);line-height:1.55;color:#0b1e12;white-space:pre-wrap;word-break:break-word;box-shadow:0 1px 1px rgba(0,0,0,.13);position:relative}
@@ -11565,10 +11566,10 @@ input[type=month].inp{width:calc(15ch + 44px)}
    (presque-noir en clair, presque-blanc en sombre) ; c est le fond qui restait
    blanc des deux cotes. Trois declarations peignaient avec des CONSTANTES DE
    BUILD (C.card, C.line, C.ink), figees a la compilation, et aucune regle
-   [data-theme=dark] ne reprenait les .lnp-* (zero occurrence, mesure).
+   [data-theme=dark] ne reprenait ces classes lnp (zero occurrence, mesure).
    LA CORRECTION EST LE JETON, PAS UNE REPRISE SOMBRE : --card, --linie et
    --tx-body valent exactement ces constantes en clair et portent deja leur
-   valeur sombre (#1B222D, #28323F, #A4AFBE). Poser une reprise par-dessus la
+   valeur sombre (celle des jetons de styles.js:15). Poser une reprise par-dessus la
    constante aurait laisse DEUX peintures a tenir pour un seul fond. Une
    constante de build n est pas un theme : c est tout ce que le jeton apporte.
    .lnp-v-kopf n etait pas dans la mesure de M3 ; elle est dans la MEME
