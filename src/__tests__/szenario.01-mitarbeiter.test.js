@@ -317,7 +317,7 @@ describe("Szenario 1B — Mitarbeiter × Einsatzleitung, WhatsApp compris", () =
     expect(msgAnna, "l'itinéraire").toContain("google.com/maps/dir");
     expect(msgAnna, "le total d'heures").toMatch(/h netto/);
     expect(msgAnna, "elle est Sakra du lundi").toContain("Du bist Sakra");
-    expect(msgAnna, "son coéquipier avec son numéro").toContain("Bernd Klein (+4915199999)");
+    expect(msgAnna, "son coéquipier avec sa fonction et son numéro").toContain("Bernd Klein (200 ARB · +4915199999)");
     expect(msgAnna, "le matériel du jour").toContain("ATWS-Signalgeber");
     expect(msgAnna, "et son véhicule").toContain("Du fährst");
 
