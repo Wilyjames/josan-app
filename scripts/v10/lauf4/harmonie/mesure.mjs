@@ -1,0 +1,133 @@
+// La mesure d'harmonie, executee DANS la page. Un seul code, partage par
+// l'auditeur et son auto-controle : un defaut mesure par deux codes differents
+// ne prouverait rien.
+export function mesurerDansLaPage() {
+  const vp = { w: window.innerWidth, h: window.innerHeight };
+  // Le Tutorial est CONDAMNÉ (ordre du 12.10 : suppression totale, remplacé par
+  // un tutoriel intégré, lot K16). Son hôte est monté au-dessus de tous les
+  // écrans (TutorialHost, src/legacy/App.jsx:3203) et sa barre paraît dans
+  // chacun : un défaut qui vient de lui ferait dépenser M6 sur du code qui part.
+  // On ne le mesure donc pas, où qu'il se montre.
+  const CONDAMNE = '[data-anker^="tutorial."], [data-anker^="tut-"], .tutorial, #tutorial, [class*="tutorial"]';
+  const condamne = (e) => Boolean(e.closest && e.closest(CONDAMNE));
+  const vu = (e) => {
+    if (condamne(e)) return false;
+    const s = getComputedStyle(e);
+    return s.display !== "none" && s.visibility !== "hidden" && Number(s.opacity) > 0.01 && e.getClientRects().length > 0;
+  };
+  const nom = (e) =>
+    (e.getAttribute("data-anker") || e.getAttribute("data-testid") || e.id || "") +
+    (e.tagName ? "<" + e.tagName.toLowerCase() + ">" : "");
+
+  // 1. Défilement horizontal de la PAGE.
+  const de = document.documentElement;
+  const page_scroll_x = Math.max(de.scrollWidth - de.clientWidth, document.body.scrollWidth - document.body.clientWidth);
+
+  // 2. Éléments hors cadre. Trois choses ne sont PAS un défaut, et l'essai de
+  //    calibrage les a toutes trois produites :
+  //      · un tiroir RANGÉ : entièrement hors cadre, par transform ou position ;
+  //      · un contenu large DANS UN DÉFILEUR (overflow-x auto/scroll chez un
+  //        ancêtre) : une table de 3800 px sur mobile y est voulue ;
+  //      · ce que le navigateur cache déjà (aria-hidden).
+  //    Ce qui reste : un élément À MOITIÉ dehors, que rien ne contient.
+  const dansUnDefileur = (e) => {
+    for (let p = e.parentElement; p && p !== document.documentElement; p = p.parentElement) {
+      const s = getComputedStyle(p);
+      if (/(auto|scroll)/.test(s.overflowX + " " + s.overflow)) return true;
+    }
+    return false;
+  };
+  const hors = [];
+  for (const e of document.querySelectorAll("body *")) {
+    if (!vu(e)) continue;
+    if (e.closest('[aria-hidden="true"]')) continue;
+    const r = e.getBoundingClientRect();
+    if (r.width < 2 || r.height < 2) continue;
+    const s = getComputedStyle(e);
+    if (s.position === "fixed" && r.width >= vp.w - 2) continue; // un voile plein cadre
+    const depasseD = r.right > vp.w + 1;
+    const depasseG = r.left < -1;
+    if (!depasseD && !depasseG) continue;
+    if (r.left >= vp.w - 1 || r.right <= 1) continue;            // rangé dehors, pas coupé
+    if (dansUnDefileur(e)) continue;                             // débordement contenu
+    const parentDepasse = e.parentElement && e.parentElement !== document.body
+      ? (() => { const pr = e.parentElement.getBoundingClientRect(); return pr.right > vp.w + 1 || pr.left < -1; })()
+      : false;
+    if (parentDepasse) continue;                                 // le porteur suffit
+    hors.push({ el: nom(e), de: Math.round(depasseD ? r.right - vp.w : -r.left), largeur: Math.round(r.width), pos: s.position });
+    if (hors.length >= 12) break;
+  }
+
+  // 3. Textes tronqués : un porteur de texte qui déborde de lui-même, sans
+  //    title pour rendre le texte entier.
+  const tronques = [];
+  for (const e of document.querySelectorAll("body *")) {
+    if (!vu(e)) continue;
+    if (e.children.length > 0) continue; // seulement les feuilles de texte
+    const t = (e.textContent || "").trim();
+    if (t.length < 3) continue;
+    if (e.scrollWidth > e.clientWidth + 1 && e.clientWidth > 0) {
+      const s = getComputedStyle(e);
+      const coupe = s.textOverflow === "ellipsis" || s.overflow === "hidden" || s.overflowX === "hidden";
+      if (!coupe) continue; // un conteneur qui défile n'est pas une troncature
+      if (e.getAttribute("title") || e.getAttribute("aria-label")) continue; // le texte entier reste joignable
+      tronques.push({ el: nom(e), vu: t.slice(0, 48), manque: e.scrollWidth - e.clientWidth });
+    }
+    if (tronques.length >= 12) break;
+  }
+
+  // 4. Libellés vides sur un bouton ou une ancre.
+  const vides = [];
+  for (const e of document.querySelectorAll("button, a, [role=button], [role=tab]")) {
+    if (!vu(e)) continue;
+    const t = (e.innerText || e.textContent || "").trim();
+    const alt = e.getAttribute("aria-label") || e.getAttribute("title") || (e.querySelector("img,svg") ? "(picto)" : "");
+    if (!t && !alt) vides.push({ el: nom(e), classe: (e.className || "").toString().slice(0, 40) });
+    if (vides.length >= 12) break;
+  }
+
+  // 5. Les mots qui trahissent un trou : on lit le texte VISIBLE, et les
+  //    <details> ont été ouverts avant la mesure (innerText d'un details fermé
+  //    ne rend rien).
+  // Le texte de l'écran, SANS celui du Tutorial condamné : sa barre paraît dans
+  // chaque vue, et un « undefined » venu d'elle serait mis au compte de l'écran.
+  let txt = document.body.innerText || "";
+  const retires = [];
+  for (const c of document.querySelectorAll(CONDAMNE)) {
+    if (c.parentElement && c.parentElement.closest(CONDAMNE)) continue; // la racine suffit
+    const t = (c.innerText || "").trim();
+    if (t.length > 2) { txt = txt.split(t).join(" "); retires.push(t.length); }
+  }
+  const motifs = {
+    undefined: /\bundefined\b/,
+    NaN: /(^|[^A-Za-z])NaN([^A-Za-z]|$)/,
+    objectObject: /\[object Object\]/,
+    pointInterro: /\?\?/,
+    placeholder: /\{\{[^}]+\}\}/,
+  };
+  const mots = {};
+  for (const [k, re] of Object.entries(motifs)) {
+    const m = txt.match(re);
+    if (m) mots[k] = txt.slice(Math.max(0, m.index - 30), m.index + 50).replace(/\s+/g, " ");
+  }
+  // Une clé i18n brute : un mot à points, sans espace, qui n'est ni un nombre,
+  // ni un fichier, ni une adresse.
+  const cle = (txt.match(/(^|\s)([a-z][a-z0-9_]*(?:\.[a-z][a-z0-9_]*){1,4})(\s|$)/m) || [])[2] || null;
+  if (cle && !/\.(js|json|md|png|jpg|svg|de|com|org)$/.test(cle)) mots.cleI18n = cle;
+
+  // Le sol n'est pas vide mais « en cours de chargement » ?
+  const laedt = /wird geladen|lädt|loading/i.test(txt.slice(0, 400));
+
+  return {
+    vp,
+    page_scroll_x: page_scroll_x > 1 ? page_scroll_x : 0,
+    hors,
+    tronques,
+    vides,
+    mots,
+    laedt,
+    texte_len: txt.length,
+    tutorial_retire: retires.length,
+    ancres: document.querySelectorAll("[data-anker]").length,
+  };
+}
