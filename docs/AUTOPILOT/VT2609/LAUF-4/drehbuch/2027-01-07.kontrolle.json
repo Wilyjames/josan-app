@@ -6,7 +6,7 @@
   {
    "id": "2027-01-07|master|passage-ecran-final|backup.dashboardsZuruecksetzen#kontrolle",
    "tag": "2027-01-07",
-   "uhr": "2027-01-07T23:55",
+   "uhr": "2027-01-07T23:49",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -73,7 +73,7 @@
   {
    "id": "2027-01-07|master|passage-ecran-final|backup.adminProtokolleLoeschen#kontrolle",
    "tag": "2027-01-07",
-   "uhr": "2027-01-07T23:56",
+   "uhr": "2027-01-07T23:50",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -140,7 +140,7 @@
   {
    "id": "2027-01-07|master|passage-ecran-final|baustelleCascade.verwaisteBaustellendatenBereinigen#kontrolle",
    "tag": "2027-01-07",
-   "uhr": "2027-01-07T23:57",
+   "uhr": "2027-01-07T23:51",
    "akteur": {
     "profil": "master",
     "konto": "p-rolle-master"
@@ -207,7 +207,7 @@
   {
    "id": "2027-01-07|gf|passage-ecran-final|notationRepository.regelnZuruecksetzen#kontrolle",
    "tag": "2027-01-07",
-   "uhr": "2027-01-07T23:58",
+   "uhr": "2027-01-07T23:52",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -269,6 +269,395 @@
    "text": "Bettina Rau : le barème de notation, remis au standard (regeln repasse à null) (notationRepository.regelnZuruecksetzen), essai d'écran de la porte destructrice, rejoué en séance finale (le banc l'a déjà joué le 2026-11-28, monde jetable)",
    "nach": [
     "2026-11-28|gf|passage|notationRepository.regelnZuruecksetzen#kontrolle"
+   ]
+  },
+  {
+   "id": "2027-01-07|verwaltung|passage-ecran-final|fahrgemeinschaftenRepository.mitarbeiterEntfernt#kontrolle",
+   "tag": "2027-01-07",
+   "uhr": "2027-01-07T23:53",
+   "akteur": {
+    "profil": "verwaltung",
+    "konto": "p-rolle-verwaltung"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.mitarbeiterEntfernt (src/modules/fahrgemeinschaft/repository.js:961)",
+   "tor": "fahrgemeinschaftenRepository.mitarbeiterEntfernt",
+   "eingabe": {
+    "maId": "u310-a",
+    "akteur": "Petra Sommer"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "écritures après deux appels en vol",
+      "wert": 1
+     },
+     {
+      "was": "écritures après la répétition du geste",
+      "wert": 1
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "verwaltung",
+     "schirm": "aucun écran propre : cascade de Stammdaten › Mitarbeiter entfernen (Verwaltung)",
+     "anker": "objekt"
+    },
+    {
+     "profil": "master",
+     "schirm": "verlauf",
+     "anker": "verlauf-zeile",
+     "wert": "fahrer_entfallen"
+    },
+    {
+     "profil": "fahrgemeinschaft",
+     "schirm": "glocke",
+     "anker": "glocke",
+     "wert": "fahrgemeinschaft_fahrer_fehlt"
+    }
+   ],
+   "kontrollen": [],
+   "pruefungen": [],
+   "deckt": [
+    "tor:fahrgemeinschaftenRepository.mitarbeiterEntfernt"
+   ],
+   "banc": {
+    "spielbar": false,
+    "motif": "déjà joué au banc le 2026-11-26 (monde jetable) ; voir 2026-11-26|verwaltung|passage|fahrgemeinschaftenRepository.mitarbeiterEntfernt#kontrolle"
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Petra Sommer : la cascade de l'Austritt sur le registre des Fahrgemeinschaften traitées : la personne quitte ses trajets vivants (conducteur : fahrerFehlt, le nom reste ; passager : weg), une cloche pour fahrgemeinschaft (fahrgemeinschaftenRepository.mitarbeiterEntfernt), essai d'écran de la porte destructrice, rejoué en séance finale (le banc l'a déjà joué le 2026-11-26, monde jetable)",
+   "nach": [
+    "2026-11-26|verwaltung|passage|fahrgemeinschaftenRepository.mitarbeiterEntfernt#kontrolle"
+   ]
+  },
+  {
+   "id": "2027-01-07|verwaltung|passage-ecran-final|fahrgemeinschaftRepository.mitarbeiterEntfernt#kontrolle",
+   "tag": "2027-01-07",
+   "uhr": "2027-01-07T23:54",
+   "akteur": {
+    "profil": "verwaltung",
+    "konto": "p-rolle-verwaltung"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftRepository.mitarbeiterEntfernt (src/modules/fahrgemeinschaft/repository.js:386)",
+   "tor": "fahrgemeinschaftRepository.mitarbeiterEntfernt",
+   "eingabe": {
+    "maId": "u310-a",
+    "akteur": "Petra Sommer"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "écritures après deux appels en vol",
+      "wert": 1
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "verwaltung",
+     "schirm": "aucun écran propre : cascade de Stammdaten › Mitarbeiter entfernen (Verwaltung)",
+     "anker": "objekt"
+    },
+    {
+     "profil": "master",
+     "schirm": "verlauf",
+     "anker": "verlauf-zeile",
+     "wert": "fahrer_entfallen"
+    },
+    {
+     "profil": "verwaltung",
+     "schirm": "glocke",
+     "anker": "glocke",
+     "zustand": "aucun avis de ce geste"
+    }
+   ],
+   "kontrollen": [],
+   "pruefungen": [],
+   "deckt": [
+    "tor:fahrgemeinschaftRepository.mitarbeiterEntfernt"
+   ],
+   "banc": {
+    "spielbar": false,
+    "motif": "déjà joué au banc le 2026-11-29 (monde jetable) ; voir 2026-11-29|verwaltung|passage|fahrgemeinschaftRepository.mitarbeiterEntfernt#kontrolle"
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Petra Sommer : la cascade de l'Austritt sur les Fahrten manuelles : la personne quitte ses Fahrten (conducteur : fahrerFehlt, le nom reste ; passager : weg) (fahrgemeinschaftRepository.mitarbeiterEntfernt), essai d'écran de la porte destructrice, rejoué en séance finale (le banc l'a déjà joué le 2026-11-29, monde jetable)",
+   "nach": [
+    "2026-11-29|verwaltung|passage|fahrgemeinschaftRepository.mitarbeiterEntfernt#kontrolle"
+   ]
+  },
+  {
+   "id": "2027-01-07|verwaltung|passage-ecran-final|fuhrparkRepository.mitarbeiterEntfernt#kontrolle",
+   "tag": "2027-01-07",
+   "uhr": "2027-01-07T23:55",
+   "akteur": {
+    "profil": "verwaltung",
+    "konto": "p-rolle-verwaltung"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.mitarbeiterEntfernt (src/modules/fuhrpark/repository.js:1452)",
+   "tor": "fuhrparkRepository.mitarbeiterEntfernt",
+   "eingabe": {
+    "mitarbeiterId": "m15",
+    "akteur": "Petra Sommer"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "écritures après deux appels en vol",
+      "wert": 1
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "verwaltung",
+     "schirm": "Stammdaten › « × » — un départ (Austritt), cascade vers le Fuhrpark",
+     "anker": "verwaltung-stamm-mitarbeiter-entfernen"
+    },
+    {
+     "profil": "master",
+     "schirm": "verlauf",
+     "anker": "verlauf-zeile",
+     "wert": "fahrzeug_zuordnungen_beendet"
+    },
+    {
+     "profil": "verwaltung",
+     "schirm": "glocke",
+     "anker": "glocke",
+     "zustand": "aucun avis de ce geste"
+    }
+   ],
+   "kontrollen": [],
+   "pruefungen": [],
+   "deckt": [
+    "tor:fuhrparkRepository.mitarbeiterEntfernt"
+   ],
+   "banc": {
+    "spielbar": false,
+    "motif": "déjà joué au banc le 2026-11-26 (monde jetable) ; voir 2026-11-26|verwaltung|passage|fuhrparkRepository.mitarbeiterEntfernt#kontrolle"
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Petra Sommer : la cascade de l'Austritt vers le Fuhrpark : les périodes ouvertes du partant sont closes (motif « Mitarbeiter entfernt »), ses véhicules libérés (fuhrparkRepository.mitarbeiterEntfernt), essai d'écran de la porte destructrice, rejoué en séance finale (le banc l'a déjà joué le 2026-11-26, monde jetable)",
+   "funktion": [
+    "BE|verwaltung|verwaltung-stamm-mitarbeiter-entfernen"
+   ],
+   "nach": [
+    "2026-11-26|verwaltung|passage|fuhrparkRepository.mitarbeiterEntfernt#kontrolle"
+   ]
+  },
+  {
+   "id": "2027-01-07|verwaltung|passage-ecran-final|materialRepository.mitarbeiterEntfernt#kontrolle",
+   "tag": "2027-01-07",
+   "uhr": "2027-01-07T23:56",
+   "akteur": {
+    "profil": "verwaltung",
+    "konto": "p-rolle-verwaltung"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.mitarbeiterEntfernt (src/modules/material/repository.js:2323)",
+   "tor": "materialRepository.mitarbeiterEntfernt",
+   "eingabe": {
+    "mitarbeiterId": "m15",
+    "akteur": "Petra Sommer",
+    "mitarbeiterName": "Burak Şahin"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "écritures après deux appels en vol",
+      "wert": 1
+     },
+     {
+      "was": "écritures après la répétition du geste",
+      "wert": 1
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "verwaltung",
+     "schirm": "Cascade de l'Austritt (Mitarbeiter entfernen) › branche Material",
+     "anker": "material-mitarbeiter-entfernt"
+    },
+    {
+     "profil": "master",
+     "schirm": "verlauf",
+     "anker": "verlauf-zeile",
+     "wert": "ausgabe_offen_nach_austritt"
+    },
+    {
+     "profil": "material",
+     "schirm": "glocke",
+     "anker": "glocke",
+     "wert": "material_offen_nach_austritt"
+    }
+   ],
+   "kontrollen": [],
+   "pruefungen": [],
+   "deckt": [
+    "tor:materialRepository.mitarbeiterEntfernt"
+   ],
+   "banc": {
+    "spielbar": false,
+    "motif": "déjà joué au banc le 2026-11-26 (monde jetable) ; voir 2026-11-26|verwaltung|passage|materialRepository.mitarbeiterEntfernt#kontrolle"
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Petra Sommer : les Ausgaben encore sorties au nom du partant, marquées austrittOffen (le stock ne bouge pas), une ligne de Verlauf par position et une cloche à la Materialverwaltung (materialRepository.mitarbeiterEntfernt), essai d'écran de la porte destructrice, rejoué en séance finale (le banc l'a déjà joué le 2026-11-26, monde jetable)",
+   "funktion": [
+    "BE|material|material-mitarbeiter-entfernt · H2|material|material-mitarbeiter-entfernt"
+   ],
+   "nach": [
+    "2026-11-26|verwaltung|passage|materialRepository.mitarbeiterEntfernt#kontrolle"
+   ]
+  },
+  {
+   "id": "2027-01-07|verwaltung|passage-ecran-final|unterkunftRepository.mitarbeiterEntfernt#kontrolle",
+   "tag": "2027-01-07",
+   "uhr": "2027-01-07T23:57",
+   "akteur": {
+    "profil": "verwaltung",
+    "konto": "p-rolle-verwaltung"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftRepository.mitarbeiterEntfernt (src/modules/unterkunft/repository.js:684)",
+   "tor": "unterkunftRepository.mitarbeiterEntfernt",
+   "eingabe": {
+    "maId": "m15",
+    "akteur": "Petra Sommer",
+    "stichtag": "2026-12-07"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "écritures après deux appels en vol",
+      "wert": 1
+     },
+     {
+      "was": "écritures après la répétition du geste",
+      "wert": 1
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "verwaltung",
+     "schirm": "Stammdaten › × (un départ), cascade sans écran propre",
+     "anker": "verwaltung-stamm-mitarbeiter-entfernen"
+    },
+    {
+     "profil": "master",
+     "schirm": "verlauf",
+     "anker": "verlauf-zeile",
+     "wert": "belegung_beendet"
+    },
+    {
+     "profil": "unterkunft",
+     "schirm": "glocke",
+     "anker": "glocke",
+     "wert": "unterkunft_belegung_beendet"
+    }
+   ],
+   "kontrollen": [],
+   "pruefungen": [],
+   "deckt": [
+    "tor:unterkunftRepository.mitarbeiterEntfernt"
+   ],
+   "banc": {
+    "spielbar": false,
+    "motif": "déjà joué au banc le 2026-11-28 (monde jetable) ; voir 2026-11-28|verwaltung|passage|unterkunftRepository.mitarbeiterEntfernt#kontrolle"
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Petra Sommer : toute Belegung ouverte (sans bis) d'un homme retiré est fermée à la date du départ, motif « Mitarbeiter entfernt » ; le lit est libéré (unterkunftRepository.mitarbeiterEntfernt), essai d'écran de la porte destructrice, rejoué en séance finale (le banc l'a déjà joué le 2026-11-28, monde jetable)",
+   "funktion": [
+    "BE|verwaltung|verwaltung-stamm-mitarbeiter-entfernen",
+    "BE|verwaltung|verwaltung-unterkunft-vertrag"
+   ],
+   "nach": [
+    "2026-11-28|verwaltung|passage|unterkunftRepository.mitarbeiterEntfernt#kontrolle"
+   ]
+  },
+  {
+   "id": "2027-01-07|verwaltung|passage-ecran-final|verwaltungRepository.mitarbeiterEntfernt#kontrolle",
+   "tag": "2027-01-07",
+   "uhr": "2027-01-07T23:58",
+   "akteur": {
+    "profil": "verwaltung",
+    "konto": "p-rolle-verwaltung"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.mitarbeiterEntfernt (src/modules/verwaltung/repository.js:3157)",
+   "tor": "verwaltungRepository.mitarbeiterEntfernt",
+   "eingabe": {
+    "mitarbeiterId": "m15",
+    "akteur": "Petra Sommer",
+    "mitarbeiterName": "Burak Şahin",
+    "grund": "Austritt"
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "écritures après deux appels en vol",
+      "wert": 1
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "verwaltung",
+     "schirm": "Stammdaten › × (Austritt)",
+     "anker": "verwaltung-stamm-mitarbeiter-entfernen"
+    },
+    {
+     "profil": "master",
+     "schirm": "verlauf",
+     "anker": "verlauf-zeile",
+     "wert": "dokument_archiviert"
+    },
+    {
+     "profil": "verwaltung",
+     "schirm": "glocke",
+     "anker": "glocke",
+     "zustand": "aucun avis de ce geste"
+    }
+   ],
+   "kontrollen": [],
+   "pruefungen": [],
+   "deckt": [
+    "tor:verwaltungRepository.mitarbeiterEntfernt"
+   ],
+   "banc": {
+    "spielbar": false,
+    "motif": "déjà joué au banc le 2026-12-07 (monde jetable) ; voir 2026-12-07|verwaltung|passage|verwaltungRepository.mitarbeiterEntfernt#kontrolle"
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Petra Sommer : la cascade de départ (Austritt) d'un Mitarbeiter : ses documents archivés, ses Nachweise, Freigaben et Anträge fermés, véhicule, lit et matériel rendus par les portes voisines (verwaltungRepository.mitarbeiterEntfernt), essai d'écran de la porte destructrice, rejoué en séance finale (le banc l'a déjà joué le 2026-12-07, monde jetable)",
+   "funktion": [
+    "BE|verwaltung|verwaltung-stamm-mitarbeiter-entfernen"
+   ],
+   "nach": [
+    "2026-12-07|verwaltung|passage|verwaltungRepository.mitarbeiterEntfernt#kontrolle"
    ]
   },
   {

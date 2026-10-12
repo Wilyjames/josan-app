@@ -24488,7 +24488,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte destructrice : l'essai d'écran est retardé en séance finale (2027-01-07), pour ne pas détruire le monde partagé en mi-parcours ; voir 2027-01-07|verwaltung|passage-ecran-final|fahrgemeinschaftRepository.mitarbeiterEntfernt#kontrolle"
    },
    "text": "Petra Sommer : la cascade de l'Austritt sur les Fahrten manuelles : la personne quitte ses Fahrten (conducteur : fahrerFehlt, le nom reste ; passager : weg) (fahrgemeinschaftRepository.mitarbeiterEntfernt), passage du geste",
    "nach": [

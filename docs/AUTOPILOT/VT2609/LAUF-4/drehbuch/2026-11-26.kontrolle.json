@@ -36809,7 +36809,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte destructrice : l'essai d'écran est retardé en séance finale (2027-01-07), pour ne pas détruire le monde partagé en mi-parcours ; voir 2027-01-07|verwaltung|passage-ecran-final|fahrgemeinschaftenRepository.mitarbeiterEntfernt#kontrolle"
    },
    "text": "Petra Sommer : la cascade de l'Austritt sur le registre des Fahrgemeinschaften traitées : la personne quitte ses trajets vivants (conducteur : fahrerFehlt, le nom reste ; passager : weg), une cloche pour fahrgemeinschaft (fahrgemeinschaftenRepository.mitarbeiterEntfernt), passage du geste",
    "nach": [
@@ -37486,7 +37487,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte destructrice : l'essai d'écran est retardé en séance finale (2027-01-07), pour ne pas détruire le monde partagé en mi-parcours ; voir 2027-01-07|verwaltung|passage-ecran-final|fuhrparkRepository.mitarbeiterEntfernt#kontrolle"
    },
    "text": "Petra Sommer : la cascade de l'Austritt vers le Fuhrpark : les périodes ouvertes du partant sont closes (motif « Mitarbeiter entfernt »), ses véhicules libérés (fuhrparkRepository.mitarbeiterEntfernt), passage du geste",
    "funktion": [
@@ -44078,7 +44080,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte destructrice : l'essai d'écran est retardé en séance finale (2027-01-07), pour ne pas détruire le monde partagé en mi-parcours ; voir 2027-01-07|verwaltung|passage-ecran-final|materialRepository.mitarbeiterEntfernt#kontrolle"
    },
    "text": "Petra Sommer : les Ausgaben encore sorties au nom du partant, marquées austrittOffen (le stock ne bouge pas), une ligne de Verlauf par position et une cloche à la Materialverwaltung (materialRepository.mitarbeiterEntfernt), passage du geste",
    "funktion": [

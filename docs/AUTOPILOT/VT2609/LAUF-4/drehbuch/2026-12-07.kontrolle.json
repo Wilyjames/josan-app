@@ -527,7 +527,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte destructrice : l'essai d'écran est retardé en séance finale (2027-01-07), pour ne pas détruire le monde partagé en mi-parcours ; voir 2027-01-07|verwaltung|passage-ecran-final|verwaltungRepository.mitarbeiterEntfernt#kontrolle"
    },
    "text": "Petra Sommer : la cascade de départ (Austritt) d'un Mitarbeiter : ses documents archivés, ses Nachweise, Freigaben et Anträge fermés, véhicule, lit et matériel rendus par les portes voisines (verwaltungRepository.mitarbeiterEntfernt), passage du geste",
    "funktion": [
