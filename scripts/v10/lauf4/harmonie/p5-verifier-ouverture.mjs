@@ -34,7 +34,7 @@
 //        [--tag 2026-11-26] [--uhr 2026-11-26] [--seulement id1,id2] [--ecrire]
 // ============================================================
 import { chromium } from "@playwright/test";
-import { readFileSync, writeFileSync } from "node:fs";
+import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { resolve, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
@@ -58,6 +58,24 @@ const SEULEMENT = (arg("--seulement", "") || "").split(",").filter(Boolean);
 const ECRIRE = process.argv.includes("--ecrire");
 const FICHIER = join(W, "docs/AUTOPILOT/VT2609/LAUF-4/P5-A-OUVRIR.json");
 const ETATS = "C:/Users/wilfr/JosanV10/lauf4-state";
+/**
+ * L ÉTAT DE SESSION SE NOMME DE DEUX FAÇONS, et les écrans [mitarbeiter] en
+ * dépendent. Les quinze rôles du bureau sont `p-rolle-<x>.json`, les quinze
+ * salariés de la campagne `p-vt2609-m01.json` … `m15`. Trois P5 —
+ * `ln-unterwegs`, `ma-dokument`, `ma-abweichung` — vivent dans le portail du
+ * Mitarbeiter et ne se prouvent JAMAIS sous un rôle du bureau : leur hôte
+ * n'est pas au menu de la coque. On y va donc avec une VRAIE session de
+ * salarié (`--profil p-vt2609-m01`), ce qui vaut mieux que le commutateur
+ * `?dev=ma&mid=<id>` : le portail est alors celui d un salarié qui existe,
+ * avec ses données, et non une vue forcée.
+ */
+const etatDatei = (p) => {
+  for (const c of [`p-rolle-${p}.json`, `${p}.json`, p]) {
+    const f = join(ETATS, c);
+    if (existsSync(f)) return f;
+  }
+  throw new Error(`aucun etat de session pour « ${p} » dans ${ETATS} (essaye p-rolle-${p}.json et ${p}.json)`);
+};
 // Les trois P5 de la coque portent sicht « * » : ils sont sur CHAQUE écran, donc
 // n'importe quel hôte fait l'affaire. On en nomme un, et on le dit.
 const HOTE_POUR_ETOILE = "plan";
@@ -88,7 +106,7 @@ let nav = null;
 const compte = {};
 try {
   nav = await chromium.launch({ channel: "chrome", headless: true });
-  const ctx = await nav.newContext({ storageState: `${ETATS}/p-rolle-${PROFIL}.json`, viewport: { width: 1600, height: 1000 }, locale: "de-DE" });
+  const ctx = await nav.newContext({ storageState: etatDatei(PROFIL), viewport: { width: 1600, height: 1000 }, locale: "de-DE" });
   // JAMAIS page.clock : il fausse Date pour supabase-js aussi, et la session
   // part en boucle de rafraichissement (vecu le 10.09).
   await ctx.addInitScript(uhrQuelle(versatzFuer(UHR + "T05:40")));
@@ -128,6 +146,25 @@ try {
       const avant = await etatDeLHote(page);
       const avantSiennes = propres.length ? await siennes(page, propres) : [];
 
+      // FORME 3 — OUVERTE À L'ARRIVÉE. Le panneau est monté sans condition : ses
+      // ancres sont là AVANT tout pas. Ma version précédente appelait cela « rendu
+      // d'office, pas ouvert » et le comptait en échec ; c'était une faute de
+      // lecture. Un panneau déjà là EST ouvert, et il n'y a pas de geste à jouer.
+      // On ne clique donc pas : un clic pourrait le refermer ou nous emmener
+      // ailleurs, et détruirait la preuve qu'on vient d'obtenir.
+      if (avantSiennes.length) {
+        journal.push({
+          porte: i + 1, hote, chemin: porte.weg || null, pas: [],
+          hote_rendu: { elements: avant.elements, ancres: avant.ancres, texte: avant.texte, lignes_du_plan: avant.lignesDuPlan, wird_geladen: avant.wirdGeladen },
+          ancres_propres_avant: avantSiennes, ancres_propres_apres: avantSiennes, nouvelles: [],
+          critere: "ses ancres propres sont la A L ARRIVEE, avant tout pas",
+          forme: "OUVERTE_A_L_ARRIVEE",
+          verdict: `OUVERT a l arrivee : ${avantSiennes.join(", ")} present(s) des l arrivee sur « ${hote} », aucun pas a jouer`,
+        });
+        gagne = i + 1;
+        break;
+      }
+
       // LA CHAÎNE : les ancres de la porte, dans l ordre, chacune si elle est la.
       const pas = [];
       for (const a of porte.anker || []) {
@@ -141,17 +178,32 @@ try {
       const apres = await etatDeLHote(page);
       const apresSiennes = propres.length ? await siennes(page, propres) : [];
       const nouvelles = apresSiennes.filter((a) => !avantSiennes.includes(a));
-      const deja = avantSiennes.length > 0;
+      const aNavigue = apres.chemin !== avant.chemin;
       // Faute d ancres propres au registre, le critere faiblit et on le dit.
       const aGrandi = apres.ancres > avant.ancres + 1 || apres.elements > avant.elements + 3;
-      const ouvert = propres.length ? nouvelles.length > 0 : aGrandi;
+      const aLui = propres.length ? nouvelles.length > 0 : aGrandi;
+
+      // FORME 2 — LA NAVIGATION EST L'OUVERTURE. Une ancre `<vue>.tor` NAÎT avec
+      // la vue : quand l arrivee porte l ancre du panneau, le changement d adresse
+      // n est pas un echec, c est le geste d ouverture lui-meme. Ma version
+      // precedente classait cela « a NAVIGUE au lieu d ouvrir » et perdait trois
+      // preuves. Mais la condition se mesure : navigue SANS son ancre reste un
+      // echec, et il se nomme.
+      const forme = aLui ? (aNavigue ? "OUVERT_PAR_NAVIGATION" : "OUVERT_PAR_LE_PAS")
+        : aNavigue ? "A_NAVIGUE_SANS_LUI" : "RIEN";
+      const ouvert = aLui;
 
       journal.push({
         porte: i + 1, hote, chemin: porte.weg || null, pas,
         hote_rendu: { elements: avant.elements, ancres: avant.ancres, texte: avant.texte, lignes_du_plan: avant.lignesDuPlan, wird_geladen: avant.wirdGeladen },
         ancres_propres_avant: avantSiennes, ancres_propres_apres: apresSiennes, nouvelles,
+        adresse: aNavigue ? `${avant.chemin} → ${apres.chemin}` : avant.chemin,
         critere: propres.length ? "une ancre PROPRE du panneau (nommee par le registre) apparait" : "AUCUNE ancre propre au registre : critere faible, le DOM grandit",
-        verdict: ouvert ? "OUVERT" : deja ? "ses ancres etaient DEJA la avant le geste : le panneau est rendu d office, pas ouvert par ce pas" : "rien de lui n est apparu",
+        forme,
+        verdict: forme === "OUVERT_PAR_NAVIGATION" ? `OUVERT par NAVIGATION : ${avant.chemin} → ${apres.chemin}, et l arrivee porte ${nouvelles.join(", ")}`
+          : forme === "OUVERT_PAR_LE_PAS" ? `OUVERT par le pas : ${nouvelles.join(", ") || "le DOM a grandi"}`
+          : forme === "A_NAVIGUE_SANS_LUI" ? `a NAVIGUE (${avant.chemin} → ${apres.chemin}) mais l arrivee ne porte AUCUNE de ses ancres : ce n est pas lui`
+          : "rien de lui n est apparu",
       });
       if (ouvert) { gagne = i + 1; break; }
     }
@@ -166,9 +218,14 @@ try {
       : (dernier.hote_rendu && dernier.hote_rendu.lignes_du_plan === 0 && /plan/.test(String(dernier.hote))) ? "l hote « plan » n a rendu AUCUNE ligne de Wochenplan : la semaine est vide, donc le volet n a rien a ouvrir. La cause est le monde, pas l ancre (releve M7 : plan:index vide dans le monde du 26.11)."
       : (dernier.hote_rendu && dernier.hote_rendu.wird_geladen) ? "l hote disait encore « Wird geladen » : ce n est pas un sol vide, c est un sol pas encore pose"
       : dernier.verdict || "inconnu";
-    const cle = gagne != null ? "PROUVE" : journal.every((j) => j.echec) ? "hote_inaccessible" : "pas_ouvert";
+    // LA FORME DE L OUVERTURE EST UN RESULTAT, pas un detail : trois formes
+    // valent preuve (le pas qui deplie, la navigation vers une vue qui porte
+    // l ancre, le panneau monte a l arrivee), et le bilan les compte a part
+    // pour qu on sache de quoi les 42 sont faits.
+    s.ouverture.forme = gagne != null ? dernier.forme : null;
+    const cle = gagne != null ? dernier.forme : journal.every((j) => j.echec) ? "hote_inaccessible" : (dernier.forme || "pas_ouvert");
     compte[cle] = (compte[cle] || 0) + 1;
-    console.log(`  ${gagne != null ? "✔" : "✗"} ${s.id.padEnd(28)} ${gagne != null ? "porte " + gagne + " : " + (dernier.nouvelles || []).join(", ") : String(s.ouverture.cause_si_echec).slice(0, 84)}`);
+    console.log(`  ${gagne != null ? "✔" : "✗"} ${s.id.padEnd(28)} ${gagne != null ? String(dernier.forme).padEnd(22) + " porte " + gagne + " : " + (dernier.nouvelles.length ? dernier.nouvelles : dernier.ancres_propres_avant).join(", ") : String(s.ouverture.cause_si_echec).slice(0, 84)}`);
 
     await seite.navigieren(page, "/").catch(() => {});
     await page.waitForTimeout(800);

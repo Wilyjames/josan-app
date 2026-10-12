@@ -48,7 +48,13 @@
     "tuerenZahl": 1,
     "quelle": "src/diagnose/schirme-nach-abbildung.json · tueren[].sicht et tueren[].anker, la table que l app tient elle-meme et que K9 lit dans ecran/p5.mjs",
     "mesuree_a_l_ecran": false,
-    "a_confirmer": "une porte LUE dans un registre reste une porte DECLAREE : p5-verifier-ouverture.mjs va a l ecran, sur une semaine PEUPLEE, et c est lui qui ecrit mesuree_a_l_ecran"
+    "a_confirmer": "une porte LUE dans un registre reste une porte DECLAREE : p5-verifier-ouverture.mjs va a l ecran, sur une semaine PEUPLEE, et c est lui qui ecrit mesuree_a_l_ecran",
+    "profil_conseille": "master",
+    "profils_du_registre": [
+     "lohn",
+     "chefin",
+     "master"
+    ]
    },
    "mon_hypothese_12_10": {
     "hote": "loehne",
@@ -100,7 +106,15 @@
     "tuerenZahl": 1,
     "quelle": "src/diagnose/schirme-nach-abbildung.json · tueren[].sicht et tueren[].anker, la table que l app tient elle-meme et que K9 lit dans ecran/p5.mjs",
     "mesuree_a_l_ecran": false,
-    "a_confirmer": "une porte LUE dans un registre reste une porte DECLAREE : p5-verifier-ouverture.mjs va a l ecran, sur une semaine PEUPLEE, et c est lui qui ecrit mesuree_a_l_ecran"
+    "a_confirmer": "une porte LUE dans un registre reste une porte DECLAREE : p5-verifier-ouverture.mjs va a l ecran, sur une semaine PEUPLEE, et c est lui qui ecrit mesuree_a_l_ecran",
+    "profil_conseille": "einsatzleiter",
+    "profils_du_registre": [
+     "einsatzleiter",
+     "lnb",
+     "verwaltung",
+     "chefin",
+     "master"
+    ]
    },
    "mon_hypothese_12_10": {
     "hote": "dokumente",
@@ -152,7 +166,15 @@
     "tuerenZahl": 1,
     "quelle": "src/diagnose/schirme-nach-abbildung.json · tueren[].sicht et tueren[].anker, la table que l app tient elle-meme et que K9 lit dans ecran/p5.mjs",
     "mesuree_a_l_ecran": false,
-    "a_confirmer": "une porte LUE dans un registre reste une porte DECLAREE : p5-verifier-ouverture.mjs va a l ecran, sur une semaine PEUPLEE, et c est lui qui ecrit mesuree_a_l_ecran"
+    "a_confirmer": "une porte LUE dans un registre reste une porte DECLAREE : p5-verifier-ouverture.mjs va a l ecran, sur une semaine PEUPLEE, et c est lui qui ecrit mesuree_a_l_ecran",
+    "profil_conseille": "einsatzleiter",
+    "profils_du_registre": [
+     "einsatzleiter",
+     "teamleiter",
+     "lnb",
+     "chefin",
+     "master"
+    ]
    },
    "mon_hypothese_12_10": {
     "hote": "durchfuehrung",
@@ -214,7 +236,25 @@
     "tuerenZahl": 1,
     "quelle": "src/diagnose/schirme-nach-abbildung.json · tueren[].sicht et tueren[].anker, la table que l app tient elle-meme et que K9 lit dans ecran/p5.mjs",
     "mesuree_a_l_ecran": false,
-    "a_confirmer": "une porte LUE dans un registre reste une porte DECLAREE : p5-verifier-ouverture.mjs va a l ecran, sur une semaine PEUPLEE, et c est lui qui ecrit mesuree_a_l_ecran"
+    "a_confirmer": "une porte LUE dans un registre reste une porte DECLAREE : p5-verifier-ouverture.mjs va a l ecran, sur une semaine PEUPLEE, et c est lui qui ecrit mesuree_a_l_ecran",
+    "profil_conseille": "einsatzleiter",
+    "profils_du_registre": [
+     "mitarbeiter",
+     "einsatzleiter",
+     "teamleiter",
+     "lnb",
+     "verwaltung",
+     "lohn",
+     "material",
+     "fuhrpark",
+     "kraftstoff",
+     "unterkunft",
+     "fahrgemeinschaft",
+     "statistiker",
+     "projektmanager",
+     "chefin",
+     "master"
+    ]
    },
    "mon_hypothese_12_10": {
     "hote": "projekte",
@@ -262,7 +302,14 @@
     "tuerenZahl": 1,
     "quelle": "src/diagnose/schirme-nach-abbildung.json · tueren[].sicht et tueren[].anker, la table que l app tient elle-meme et que K9 lit dans ecran/p5.mjs",
     "mesuree_a_l_ecran": false,
-    "a_confirmer": "une porte LUE dans un registre reste une porte DECLAREE : p5-verifier-ouverture.mjs va a l ecran, sur une semaine PEUPLEE, et c est lui qui ecrit mesuree_a_l_ecran"
+    "a_confirmer": "une porte LUE dans un registre reste une porte DECLAREE : p5-verifier-ouverture.mjs va a l ecran, sur une semaine PEUPLEE, et c est lui qui ecrit mesuree_a_l_ecran",
+    "profil_conseille": "master",
+    "profils_du_registre": [
+     "lnb",
+     "verwaltung",
+     "chefin",
+     "master"
+    ]
    },
    "mon_hypothese_12_10": {
     "hote": "ln",
@@ -311,7 +358,14 @@
     "tuerenZahl": 1,
     "quelle": "src/diagnose/schirme-nach-abbildung.json · tueren[].sicht et tueren[].anker, la table que l app tient elle-meme et que K9 lit dans ecran/p5.mjs",
     "mesuree_a_l_ecran": false,
-    "a_confirmer": "une porte LUE dans un registre reste une porte DECLAREE : p5-verifier-ouverture.mjs va a l ecran, sur une semaine PEUPLEE, et c est lui qui ecrit mesuree_a_l_ecran"
+    "a_confirmer": "une porte LUE dans un registre reste une porte DECLAREE : p5-verifier-ouverture.mjs va a l ecran, sur une semaine PEUPLEE, et c est lui qui ecrit mesuree_a_l_ecran",
+    "profil_conseille": "einsatzleiter",
+    "profils_du_registre": [
+     "einsatzleiter",
+     "teamleiter",
+     "chefin",
+     "master"
+    ]
    },
    "mon_hypothese_12_10": {
     "hote": "datencenter",
@@ -363,7 +417,15 @@
     "tuerenZahl": 1,
     "quelle": "src/diagnose/schirme-nach-abbildung.json · tueren[].sicht et tueren[].anker, la table que l app tient elle-meme et que K9 lit dans ecran/p5.mjs",
     "mesuree_a_l_ecran": false,
-    "a_confirmer": "une porte LUE dans un registre reste une porte DECLAREE : p5-verifier-ouverture.mjs va a l ecran, sur une semaine PEUPLEE, et c est lui qui ecrit mesuree_a_l_ecran"
+    "a_confirmer": "une porte LUE dans un registre reste une porte DECLAREE : p5-verifier-ouverture.mjs va a l ecran, sur une semaine PEUPLEE, et c est lui qui ecrit mesuree_a_l_ecran",
+    "profil_conseille": "einsatzleiter",
+    "profils_du_registre": [
+     "einsatzleiter",
+     "teamleiter",
+     "lnb",
+     "chefin",
+     "master"
+    ]
    },
    "mon_hypothese_12_10": {
     "hote": "plan",
@@ -413,7 +475,15 @@
     "tuerenZahl": 1,
     "quelle": "src/diagnose/schirme-nach-abbildung.json · tueren[].sicht et tueren[].anker, la table que l app tient elle-meme et que K9 lit dans ecran/p5.mjs",
     "mesuree_a_l_ecran": false,
-    "a_confirmer": "une porte LUE dans un registre reste une porte DECLAREE : p5-verifier-ouverture.mjs va a l ecran, sur une semaine PEUPLEE, et c est lui qui ecrit mesuree_a_l_ecran"
+    "a_confirmer": "une porte LUE dans un registre reste une porte DECLAREE : p5-verifier-ouverture.mjs va a l ecran, sur une semaine PEUPLEE, et c est lui qui ecrit mesuree_a_l_ecran",
+    "profil_conseille": "einsatzleiter",
+    "profils_du_registre": [
+     "einsatzleiter",
+     "teamleiter",
+     "lnb",
+     "chefin",
+     "master"
+    ]
    },
    "mon_hypothese_12_10": {
     "hote": "lohnauto",
@@ -458,7 +528,15 @@
     "tuerenZahl": 1,
     "quelle": "src/diagnose/schirme-nach-abbildung.json · tueren[].sicht et tueren[].anker, la table que l app tient elle-meme et que K9 lit dans ecran/p5.mjs",
     "mesuree_a_l_ecran": false,
-    "a_confirmer": "une porte LUE dans un registre reste une porte DECLAREE : p5-verifier-ouverture.mjs va a l ecran, sur une semaine PEUPLEE, et c est lui qui ecrit mesuree_a_l_ecran"
+    "a_confirmer": "une porte LUE dans un registre reste une porte DECLAREE : p5-verifier-ouverture.mjs va a l ecran, sur une semaine PEUPLEE, et c est lui qui ecrit mesuree_a_l_ecran",
+    "profil_conseille": "einsatzleiter",
+    "profils_du_registre": [
+     "einsatzleiter",
+     "teamleiter",
+     "lnb",
+     "chefin",
+     "master"
+    ]
    },
    "mon_hypothese_12_10": {
     "hote": "plan",
@@ -508,7 +586,15 @@
     "tuerenZahl": 1,
     "quelle": "src/diagnose/schirme-nach-abbildung.json · tueren[].sicht et tueren[].anker, la table que l app tient elle-meme et que K9 lit dans ecran/p5.mjs",
     "mesuree_a_l_ecran": false,
-    "a_confirmer": "une porte LUE dans un registre reste une porte DECLAREE : p5-verifier-ouverture.mjs va a l ecran, sur une semaine PEUPLEE, et c est lui qui ecrit mesuree_a_l_ecran"
+    "a_confirmer": "une porte LUE dans un registre reste une porte DECLAREE : p5-verifier-ouverture.mjs va a l ecran, sur une semaine PEUPLEE, et c est lui qui ecrit mesuree_a_l_ecran",
+    "profil_conseille": "einsatzleiter",
+    "profils_du_registre": [
+     "einsatzleiter",
+     "teamleiter",
+     "material",
+     "chefin",
+     "master"
+    ]
    },
    "mon_hypothese_12_10": {
     "hote": "plan",
@@ -556,7 +642,13 @@
     "tuerenZahl": 1,
     "quelle": "src/diagnose/schirme-nach-abbildung.json · tueren[].sicht et tueren[].anker, la table que l app tient elle-meme et que K9 lit dans ecran/p5.mjs",
     "mesuree_a_l_ecran": false,
-    "a_confirmer": "une porte LUE dans un registre reste une porte DECLAREE : p5-verifier-ouverture.mjs va a l ecran, sur une semaine PEUPLEE, et c est lui qui ecrit mesuree_a_l_ecran"
+    "a_confirmer": "une porte LUE dans un registre reste une porte DECLAREE : p5-verifier-ouverture.mjs va a l ecran, sur une semaine PEUPLEE, et c est lui qui ecrit mesuree_a_l_ecran",
+    "profil_conseille": "master",
+    "profils_du_registre": [
+     "verwaltung",
+     "chefin",
+     "master"
+    ]
    },
    "mon_hypothese_12_10": {
     "hote": "stamm",
@@ -604,7 +696,13 @@
     "tuerenZahl": 1,
     "quelle": "src/diagnose/schirme-nach-abbildung.json · tueren[].sicht et tueren[].anker, la table que l app tient elle-meme et que K9 lit dans ecran/p5.mjs",
     "mesuree_a_l_ecran": false,
-    "a_confirmer": "une porte LUE dans un registre reste une porte DECLAREE : p5-verifier-ouverture.mjs va a l ecran, sur une semaine PEUPLEE, et c est lui qui ecrit mesuree_a_l_ecran"
+    "a_confirmer": "une porte LUE dans un registre reste une porte DECLAREE : p5-verifier-ouverture.mjs va a l ecran, sur une semaine PEUPLEE, et c est lui qui ecrit mesuree_a_l_ecran",
+    "profil_conseille": "master",
+    "profils_du_registre": [
+     "kraftstoff",
+     "chefin",
+     "master"
+    ]
    },
    "mon_hypothese_12_10": {
     "hote": "fuel",
@@ -645,7 +743,11 @@
     "tuerenZahl": 1,
     "quelle": "src/diagnose/schirme-nach-abbildung.json · tueren[].sicht et tueren[].anker, la table que l app tient elle-meme et que K9 lit dans ecran/p5.mjs",
     "mesuree_a_l_ecran": false,
-    "a_confirmer": "une porte LUE dans un registre reste une porte DECLAREE : p5-verifier-ouverture.mjs va a l ecran, sur une semaine PEUPLEE, et c est lui qui ecrit mesuree_a_l_ecran"
+    "a_confirmer": "une porte LUE dans un registre reste une porte DECLAREE : p5-verifier-ouverture.mjs va a l ecran, sur une semaine PEUPLEE, et c est lui qui ecrit mesuree_a_l_ecran",
+    "profil_conseille": "p-vt2609-m01",
+    "profils_du_registre": [
+     "mitarbeiter"
+    ]
    },
    "mon_hypothese_12_10": {
     "hote": "fuel",
@@ -688,7 +790,11 @@
     "tuerenZahl": 1,
     "quelle": "src/diagnose/schirme-nach-abbildung.json · tueren[].sicht et tueren[].anker, la table que l app tient elle-meme et que K9 lit dans ecran/p5.mjs",
     "mesuree_a_l_ecran": false,
-    "a_confirmer": "une porte LUE dans un registre reste une porte DECLAREE : p5-verifier-ouverture.mjs va a l ecran, sur une semaine PEUPLEE, et c est lui qui ecrit mesuree_a_l_ecran"
+    "a_confirmer": "une porte LUE dans un registre reste une porte DECLAREE : p5-verifier-ouverture.mjs va a l ecran, sur une semaine PEUPLEE, et c est lui qui ecrit mesuree_a_l_ecran",
+    "profil_conseille": "p-vt2609-m01",
+    "profils_du_registre": [
+     "mitarbeiter"
+    ]
    },
    "mon_hypothese_12_10": {
     "hote": "fuel",
@@ -742,7 +848,24 @@
     "tuerenZahl": 1,
     "quelle": "src/diagnose/schirme-nach-abbildung.json · tueren[].sicht et tueren[].anker, la table que l app tient elle-meme et que K9 lit dans ecran/p5.mjs",
     "mesuree_a_l_ecran": false,
-    "a_confirmer": "une porte LUE dans un registre reste une porte DECLAREE : p5-verifier-ouverture.mjs va a l ecran, sur une semaine PEUPLEE, et c est lui qui ecrit mesuree_a_l_ecran"
+    "a_confirmer": "une porte LUE dans un registre reste une porte DECLAREE : p5-verifier-ouverture.mjs va a l ecran, sur une semaine PEUPLEE, et c est lui qui ecrit mesuree_a_l_ecran",
+    "profil_conseille": "einsatzleiter",
+    "profils_du_registre": [
+     "einsatzleiter",
+     "teamleiter",
+     "lnb",
+     "verwaltung",
+     "lohn",
+     "material",
+     "fuhrpark",
+     "kraftstoff",
+     "unterkunft",
+     "fahrgemeinschaft",
+     "statistiker",
+     "projektmanager",
+     "chefin",
+     "master"
+    ]
    },
    "mon_hypothese_12_10": {
     "hote": "plan",
@@ -796,7 +919,24 @@
     "tuerenZahl": 1,
     "quelle": "src/diagnose/schirme-nach-abbildung.json · tueren[].sicht et tueren[].anker, la table que l app tient elle-meme et que K9 lit dans ecran/p5.mjs",
     "mesuree_a_l_ecran": false,
-    "a_confirmer": "une porte LUE dans un registre reste une porte DECLAREE : p5-verifier-ouverture.mjs va a l ecran, sur une semaine PEUPLEE, et c est lui qui ecrit mesuree_a_l_ecran"
+    "a_confirmer": "une porte LUE dans un registre reste une porte DECLAREE : p5-verifier-ouverture.mjs va a l ecran, sur une semaine PEUPLEE, et c est lui qui ecrit mesuree_a_l_ecran",
+    "profil_conseille": "einsatzleiter",
+    "profils_du_registre": [
+     "einsatzleiter",
+     "teamleiter",
+     "lnb",
+     "verwaltung",
+     "lohn",
+     "material",
+     "fuhrpark",
+     "kraftstoff",
+     "unterkunft",
+     "fahrgemeinschaft",
+     "statistiker",
+     "projektmanager",
+     "chefin",
+     "master"
+    ]
    },
    "mon_hypothese_12_10": {
     "hote": "plan",
@@ -851,7 +991,24 @@
     "tuerenZahl": 1,
     "quelle": "src/diagnose/schirme-nach-abbildung.json · tueren[].sicht et tueren[].anker, la table que l app tient elle-meme et que K9 lit dans ecran/p5.mjs",
     "mesuree_a_l_ecran": false,
-    "a_confirmer": "une porte LUE dans un registre reste une porte DECLAREE : p5-verifier-ouverture.mjs va a l ecran, sur une semaine PEUPLEE, et c est lui qui ecrit mesuree_a_l_ecran"
+    "a_confirmer": "une porte LUE dans un registre reste une porte DECLAREE : p5-verifier-ouverture.mjs va a l ecran, sur une semaine PEUPLEE, et c est lui qui ecrit mesuree_a_l_ecran",
+    "profil_conseille": "einsatzleiter",
+    "profils_du_registre": [
+     "einsatzleiter",
+     "teamleiter",
+     "lnb",
+     "verwaltung",
+     "lohn",
+     "material",
+     "fuhrpark",
+     "kraftstoff",
+     "unterkunft",
+     "fahrgemeinschaft",
+     "statistiker",
+     "projektmanager",
+     "chefin",
+     "master"
+    ]
    },
    "mon_hypothese_12_10": {
     "hote": "plan",
@@ -897,7 +1054,11 @@
     "tuerenZahl": 1,
     "quelle": "src/diagnose/schirme-nach-abbildung.json · tueren[].sicht et tueren[].anker, la table que l app tient elle-meme et que K9 lit dans ecran/p5.mjs",
     "mesuree_a_l_ecran": false,
-    "a_confirmer": "une porte LUE dans un registre reste une porte DECLAREE : p5-verifier-ouverture.mjs va a l ecran, sur une semaine PEUPLEE, et c est lui qui ecrit mesuree_a_l_ecran"
+    "a_confirmer": "une porte LUE dans un registre reste une porte DECLAREE : p5-verifier-ouverture.mjs va a l ecran, sur une semaine PEUPLEE, et c est lui qui ecrit mesuree_a_l_ecran",
+    "profil_conseille": "p-vt2609-m01",
+    "profils_du_registre": [
+     "mitarbeiter"
+    ]
    },
    "mon_hypothese_12_10": {
     "hote": "auditmappe",
@@ -945,7 +1106,13 @@
     "tuerenZahl": 1,
     "quelle": "src/diagnose/schirme-nach-abbildung.json · tueren[].sicht et tueren[].anker, la table que l app tient elle-meme et que K9 lit dans ecran/p5.mjs",
     "mesuree_a_l_ecran": false,
-    "a_confirmer": "une porte LUE dans un registre reste une porte DECLAREE : p5-verifier-ouverture.mjs va a l ecran, sur une semaine PEUPLEE, et c est lui qui ecrit mesuree_a_l_ecran"
+    "a_confirmer": "une porte LUE dans un registre reste une porte DECLAREE : p5-verifier-ouverture.mjs va a l ecran, sur une semaine PEUPLEE, et c est lui qui ecrit mesuree_a_l_ecran",
+    "profil_conseille": "master",
+    "profils_du_registre": [
+     "teamleiter",
+     "chefin",
+     "master"
+    ]
    },
    "mon_hypothese_12_10": {
     "hote": "berichte",
@@ -997,7 +1164,17 @@
     "tuerenZahl": 1,
     "quelle": "src/diagnose/schirme-nach-abbildung.json · tueren[].sicht et tueren[].anker, la table que l app tient elle-meme et que K9 lit dans ecran/p5.mjs",
     "mesuree_a_l_ecran": false,
-    "a_confirmer": "une porte LUE dans un registre reste une porte DECLAREE : p5-verifier-ouverture.mjs va a l ecran, sur une semaine PEUPLEE, et c est lui qui ecrit mesuree_a_l_ecran"
+    "a_confirmer": "une porte LUE dans un registre reste une porte DECLAREE : p5-verifier-ouverture.mjs va a l ecran, sur une semaine PEUPLEE, et c est lui qui ecrit mesuree_a_l_ecran",
+    "profil_conseille": "einsatzleiter",
+    "profils_du_registre": [
+     "unterkunft",
+     "einsatzleiter",
+     "teamleiter",
+     "fahrgemeinschaft",
+     "verwaltung",
+     "chefin",
+     "master"
+    ]
    },
    "mon_hypothese_12_10": {
     "hote": "unterkunft",
@@ -1048,7 +1225,16 @@
     "tuerenZahl": 1,
     "quelle": "src/diagnose/schirme-nach-abbildung.json · tueren[].sicht et tueren[].anker, la table que l app tient elle-meme et que K9 lit dans ecran/p5.mjs",
     "mesuree_a_l_ecran": false,
-    "a_confirmer": "une porte LUE dans un registre reste une porte DECLAREE : p5-verifier-ouverture.mjs va a l ecran, sur une semaine PEUPLEE, et c est lui qui ecrit mesuree_a_l_ecran"
+    "a_confirmer": "une porte LUE dans un registre reste une porte DECLAREE : p5-verifier-ouverture.mjs va a l ecran, sur une semaine PEUPLEE, et c est lui qui ecrit mesuree_a_l_ecran",
+    "profil_conseille": "einsatzleiter",
+    "profils_du_registre": [
+     "unterkunft",
+     "einsatzleiter",
+     "teamleiter",
+     "verwaltung",
+     "chefin",
+     "master"
+    ]
    },
    "mon_hypothese_12_10": {
     "hote": "unterkunft",
@@ -1097,7 +1283,14 @@
     "tuerenZahl": 1,
     "quelle": "src/diagnose/schirme-nach-abbildung.json · tueren[].sicht et tueren[].anker, la table que l app tient elle-meme et que K9 lit dans ecran/p5.mjs",
     "mesuree_a_l_ecran": false,
-    "a_confirmer": "une porte LUE dans un registre reste une porte DECLAREE : p5-verifier-ouverture.mjs va a l ecran, sur une semaine PEUPLEE, et c est lui qui ecrit mesuree_a_l_ecran"
+    "a_confirmer": "une porte LUE dans un registre reste une porte DECLAREE : p5-verifier-ouverture.mjs va a l ecran, sur une semaine PEUPLEE, et c est lui qui ecrit mesuree_a_l_ecran",
+    "profil_conseille": "master",
+    "profils_du_registre": [
+     "unterkunft",
+     "verwaltung",
+     "chefin",
+     "master"
+    ]
    },
    "mon_hypothese_12_10": {
     "hote": "unterkunft",
@@ -1146,7 +1339,14 @@
     "tuerenZahl": 1,
     "quelle": "src/diagnose/schirme-nach-abbildung.json · tueren[].sicht et tueren[].anker, la table que l app tient elle-meme et que K9 lit dans ecran/p5.mjs",
     "mesuree_a_l_ecran": false,
-    "a_confirmer": "une porte LUE dans un registre reste une porte DECLAREE : p5-verifier-ouverture.mjs va a l ecran, sur une semaine PEUPLEE, et c est lui qui ecrit mesuree_a_l_ecran"
+    "a_confirmer": "une porte LUE dans un registre reste une porte DECLAREE : p5-verifier-ouverture.mjs va a l ecran, sur une semaine PEUPLEE, et c est lui qui ecrit mesuree_a_l_ecran",
+    "profil_conseille": "master",
+    "profils_du_registre": [
+     "lnb",
+     "verwaltung",
+     "chefin",
+     "master"
+    ]
    },
    "mon_hypothese_12_10": {
     "hote": "lohnauto",
@@ -1204,7 +1404,16 @@
     "tuerenZahl": 2,
     "quelle": "src/diagnose/schirme-nach-abbildung.json · tueren[].sicht et tueren[].anker, la table que l app tient elle-meme et que K9 lit dans ecran/p5.mjs",
     "mesuree_a_l_ecran": false,
-    "a_confirmer": "une porte LUE dans un registre reste une porte DECLAREE : p5-verifier-ouverture.mjs va a l ecran, sur une semaine PEUPLEE, et c est lui qui ecrit mesuree_a_l_ecran"
+    "a_confirmer": "une porte LUE dans un registre reste une porte DECLAREE : p5-verifier-ouverture.mjs va a l ecran, sur une semaine PEUPLEE, et c est lui qui ecrit mesuree_a_l_ecran",
+    "profil_conseille": "einsatzleiter",
+    "profils_du_registre": [
+     "lnb",
+     "einsatzleiter",
+     "teamleiter",
+     "verwaltung",
+     "chefin",
+     "master"
+    ]
    },
    "mon_hypothese_12_10": {
     "hote": "lohnauto",
@@ -1254,7 +1463,15 @@
     "tuerenZahl": 1,
     "quelle": "src/diagnose/schirme-nach-abbildung.json · tueren[].sicht et tueren[].anker, la table que l app tient elle-meme et que K9 lit dans ecran/p5.mjs",
     "mesuree_a_l_ecran": false,
-    "a_confirmer": "une porte LUE dans un registre reste une porte DECLAREE : p5-verifier-ouverture.mjs va a l ecran, sur une semaine PEUPLEE, et c est lui qui ecrit mesuree_a_l_ecran"
+    "a_confirmer": "une porte LUE dans un registre reste une porte DECLAREE : p5-verifier-ouverture.mjs va a l ecran, sur une semaine PEUPLEE, et c est lui qui ecrit mesuree_a_l_ecran",
+    "profil_conseille": "master",
+    "profils_du_registre": [
+     "master",
+     "chefin",
+     "teamleiter",
+     "lnb",
+     "verwaltung"
+    ]
    },
    "mon_hypothese_12_10": {
     "hote": "datencenter",
@@ -1303,7 +1520,22 @@
     "tuerenZahl": 1,
     "quelle": "src/diagnose/schirme-nach-abbildung.json · tueren[].sicht et tueren[].anker, la table que l app tient elle-meme et que K9 lit dans ecran/p5.mjs",
     "mesuree_a_l_ecran": false,
-    "a_confirmer": "une porte LUE dans un registre reste une porte DECLAREE : p5-verifier-ouverture.mjs va a l ecran, sur une semaine PEUPLEE, et c est lui qui ecrit mesuree_a_l_ecran"
+    "a_confirmer": "une porte LUE dans un registre reste une porte DECLAREE : p5-verifier-ouverture.mjs va a l ecran, sur une semaine PEUPLEE, et c est lui qui ecrit mesuree_a_l_ecran",
+    "candidate_navigation": {
+     "trajet_du_12_10": "/datencenter → /unterkunft",
+     "ancre_essayee_le_12_10": "schale-suche",
+     "sous_le_nouveau_critere": "l arrivee etait un AUTRE ecran (/unterkunft) : la condition « l arrivee porte l ancre du panneau » est fausse ici, et l ancre essayee (schale-suche) etait generique. A refaire avec l ancre du registre.",
+     "promue": false,
+     "pourquoi_pas_promue": "une forme d ouverture elargie elargit ce qui COMPTE comme preuve, pas ce qui est PROUVE : la mesure reste a faire, avec l ancre du registre et non celle que je devinais."
+    },
+    "profil_conseille": "master",
+    "profils_du_registre": [
+     "master",
+     "chefin",
+     "teamleiter",
+     "lnb",
+     "verwaltung"
+    ]
    },
    "mon_hypothese_12_10": {
     "hote": "datencenter",
@@ -1353,7 +1585,22 @@
     "tuerenZahl": 1,
     "quelle": "src/diagnose/schirme-nach-abbildung.json · tueren[].sicht et tueren[].anker, la table que l app tient elle-meme et que K9 lit dans ecran/p5.mjs",
     "mesuree_a_l_ecran": false,
-    "a_confirmer": "une porte LUE dans un registre reste une porte DECLAREE : p5-verifier-ouverture.mjs va a l ecran, sur une semaine PEUPLEE, et c est lui qui ecrit mesuree_a_l_ecran"
+    "a_confirmer": "une porte LUE dans un registre reste une porte DECLAREE : p5-verifier-ouverture.mjs va a l ecran, sur une semaine PEUPLEE, et c est lui qui ecrit mesuree_a_l_ecran",
+    "candidate_navigation": {
+     "trajet_du_12_10": "/datencenter → /datencenter/dc-situationen",
+     "ancre_essayee_le_12_10": "datencenter.blick.situationen",
+     "sous_le_nouveau_critere": "candidate : le trajet mene a une adresse qui porte le nom de l objet, mais ma passe du 12.10 ne mesurait PAS les ancres propres du panneau a l arrivee. La condition de la decision n a donc jamais ete verifiee. A mesurer.",
+     "promue": false,
+     "pourquoi_pas_promue": "une forme d ouverture elargie elargit ce qui COMPTE comme preuve, pas ce qui est PROUVE : la mesure reste a faire, avec l ancre du registre et non celle que je devinais."
+    },
+    "profil_conseille": "master",
+    "profils_du_registre": [
+     "master",
+     "chefin",
+     "teamleiter",
+     "lnb",
+     "verwaltung"
+    ]
    },
    "mon_hypothese_12_10": {
     "hote": "datencenter",
@@ -1402,7 +1649,15 @@
     "tuerenZahl": 1,
     "quelle": "src/diagnose/schirme-nach-abbildung.json · tueren[].sicht et tueren[].anker, la table que l app tient elle-meme et que K9 lit dans ecran/p5.mjs",
     "mesuree_a_l_ecran": false,
-    "a_confirmer": "une porte LUE dans un registre reste une porte DECLAREE : p5-verifier-ouverture.mjs va a l ecran, sur une semaine PEUPLEE, et c est lui qui ecrit mesuree_a_l_ecran"
+    "a_confirmer": "une porte LUE dans un registre reste une porte DECLAREE : p5-verifier-ouverture.mjs va a l ecran, sur une semaine PEUPLEE, et c est lui qui ecrit mesuree_a_l_ecran",
+    "profil_conseille": "master",
+    "profils_du_registre": [
+     "master",
+     "chefin",
+     "teamleiter",
+     "lnb",
+     "verwaltung"
+    ]
    },
    "mon_hypothese_12_10": {
     "hote": "datencenter",
@@ -1452,7 +1707,22 @@
     "tuerenZahl": 1,
     "quelle": "src/diagnose/schirme-nach-abbildung.json · tueren[].sicht et tueren[].anker, la table que l app tient elle-meme et que K9 lit dans ecran/p5.mjs",
     "mesuree_a_l_ecran": false,
-    "a_confirmer": "une porte LUE dans un registre reste une porte DECLAREE : p5-verifier-ouverture.mjs va a l ecran, sur une semaine PEUPLEE, et c est lui qui ecrit mesuree_a_l_ecran"
+    "a_confirmer": "une porte LUE dans un registre reste une porte DECLAREE : p5-verifier-ouverture.mjs va a l ecran, sur une semaine PEUPLEE, et c est lui qui ecrit mesuree_a_l_ecran",
+    "candidate_navigation": {
+     "trajet_du_12_10": "/datencenter → /datencenter/dc-dok-1rnzs68",
+     "ancre_essayee_le_12_10": "datencenter.fiche.oeffnen",
+     "sous_le_nouveau_critere": "candidate : le trajet mene a une adresse qui porte le nom de l objet, mais ma passe du 12.10 ne mesurait PAS les ancres propres du panneau a l arrivee. La condition de la decision n a donc jamais ete verifiee. A mesurer.",
+     "promue": false,
+     "pourquoi_pas_promue": "une forme d ouverture elargie elargit ce qui COMPTE comme preuve, pas ce qui est PROUVE : la mesure reste a faire, avec l ancre du registre et non celle que je devinais."
+    },
+    "profil_conseille": "master",
+    "profils_du_registre": [
+     "master",
+     "chefin",
+     "teamleiter",
+     "lnb",
+     "verwaltung"
+    ]
    },
    "mon_hypothese_12_10": {
     "hote": "datencenter",
@@ -1512,7 +1782,25 @@
     "tuerenZahl": 1,
     "quelle": "src/diagnose/schirme-nach-abbildung.json · tueren[].sicht et tueren[].anker, la table que l app tient elle-meme et que K9 lit dans ecran/p5.mjs",
     "mesuree_a_l_ecran": false,
-    "a_confirmer": "une porte LUE dans un registre reste une porte DECLAREE : p5-verifier-ouverture.mjs va a l ecran, sur une semaine PEUPLEE, et c est lui qui ecrit mesuree_a_l_ecran"
+    "a_confirmer": "une porte LUE dans un registre reste une porte DECLAREE : p5-verifier-ouverture.mjs va a l ecran, sur une semaine PEUPLEE, et c est lui qui ecrit mesuree_a_l_ecran",
+    "profil_conseille": "einsatzleiter",
+    "profils_du_registre": [
+     "master",
+     "chefin",
+     "teamleiter",
+     "einsatzleiter",
+     "unterkunft",
+     "fahrgemeinschaft",
+     "statistiker",
+     "projektmanager",
+     "lohn",
+     "kraftstoff",
+     "fuhrpark",
+     "verwaltung",
+     "material",
+     "lnb",
+     "qm"
+    ]
    },
    "mon_hypothese_12_10": {
     "hote": "abweichungen",
@@ -1558,7 +1846,17 @@
     "tuerenZahl": 1,
     "quelle": "src/diagnose/schirme-nach-abbildung.json · tueren[].sicht et tueren[].anker, la table que l app tient elle-meme et que K9 lit dans ecran/p5.mjs",
     "mesuree_a_l_ecran": false,
-    "a_confirmer": "une porte LUE dans un registre reste une porte DECLAREE : p5-verifier-ouverture.mjs va a l ecran, sur une semaine PEUPLEE, et c est lui qui ecrit mesuree_a_l_ecran"
+    "a_confirmer": "une porte LUE dans un registre reste une porte DECLAREE : p5-verifier-ouverture.mjs va a l ecran, sur une semaine PEUPLEE, et c est lui qui ecrit mesuree_a_l_ecran",
+    "profil_exige": {
+     "quoi": "une session de SALARIE (p-vt2609-m01 … m15), jamais un role du bureau",
+     "pourquoi": "l hote de ces trois P5 (« ma », « heute ») est le portail du Mitarbeiter : il n est pas au menu de la coque du bureau, et sous master l essai du 12.10 rendait « l hote ma/plan n est pas au menu de master ».",
+     "comment": "node … --profil p-vt2609-m01 ; le commutateur ?dev=ma&mid=<id> est approuve en repli, mais une vraie session vaut mieux : le portail est celui d un salarie qui existe, avec ses donnees.",
+     "decide_par": "coordination, decision de protocole du 13.10"
+    },
+    "profil_conseille": "p-vt2609-m01",
+    "profils_du_registre": [
+     "mitarbeiter"
+    ]
    },
    "mon_hypothese_12_10": {
     "hote": "auditmappe",
@@ -1604,7 +1902,17 @@
     "tuerenZahl": 1,
     "quelle": "src/diagnose/schirme-nach-abbildung.json · tueren[].sicht et tueren[].anker, la table que l app tient elle-meme et que K9 lit dans ecran/p5.mjs",
     "mesuree_a_l_ecran": false,
-    "a_confirmer": "une porte LUE dans un registre reste une porte DECLAREE : p5-verifier-ouverture.mjs va a l ecran, sur une semaine PEUPLEE, et c est lui qui ecrit mesuree_a_l_ecran"
+    "a_confirmer": "une porte LUE dans un registre reste une porte DECLAREE : p5-verifier-ouverture.mjs va a l ecran, sur une semaine PEUPLEE, et c est lui qui ecrit mesuree_a_l_ecran",
+    "profil_exige": {
+     "quoi": "une session de SALARIE (p-vt2609-m01 … m15), jamais un role du bureau",
+     "pourquoi": "l hote de ces trois P5 (« ma », « heute ») est le portail du Mitarbeiter : il n est pas au menu de la coque du bureau, et sous master l essai du 12.10 rendait « l hote ma/plan n est pas au menu de master ».",
+     "comment": "node … --profil p-vt2609-m01 ; le commutateur ?dev=ma&mid=<id> est approuve en repli, mais une vraie session vaut mieux : le portail est celui d un salarie qui existe, avec ses donnees.",
+     "decide_par": "coordination, decision de protocole du 13.10"
+    },
+    "profil_conseille": "p-vt2609-m01",
+    "profils_du_registre": [
+     "mitarbeiter"
+    ]
    },
    "mon_hypothese_12_10": {
     "hote": "dokumente",
@@ -1652,7 +1960,13 @@
     "tuerenZahl": 1,
     "quelle": "src/diagnose/schirme-nach-abbildung.json · tueren[].sicht et tueren[].anker, la table que l app tient elle-meme et que K9 lit dans ecran/p5.mjs",
     "mesuree_a_l_ecran": false,
-    "a_confirmer": "une porte LUE dans un registre reste une porte DECLAREE : p5-verifier-ouverture.mjs va a l ecran, sur une semaine PEUPLEE, et c est lui qui ecrit mesuree_a_l_ecran"
+    "a_confirmer": "une porte LUE dans un registre reste une porte DECLAREE : p5-verifier-ouverture.mjs va a l ecran, sur une semaine PEUPLEE, et c est lui qui ecrit mesuree_a_l_ecran",
+    "profil_conseille": "master",
+    "profils_du_registre": [
+     "verwaltung",
+     "chefin",
+     "master"
+    ]
    },
    "mon_hypothese_12_10": {
     "hote": "dokumente",
@@ -1700,26 +2014,46 @@
       "anker": [
        "erfahrung.wirt"
       ]
-     },
-     {
-      "sicht": "unterkunft",
-      "weg": "UNTERKUNFT > « Unterkunft-Bedarf prüfen » > un dossier encore sans décision > sous les logements connus",
-      "anker": [
-       "erfahrung.wirt"
-      ]
-     },
-     {
-      "sicht": "matverfolgung",
-      "weg": "MATERIAL > Material-Verfolgung > « Vorschläge des Radars » > une proposition de sortie (ausgeben_geplant)",
-      "anker": [
-       "erfahrung.wirt"
-      ]
      }
     ],
-    "tuerenZahl": 3,
+    "tuerenZahl": 1,
     "quelle": "src/diagnose/schirme-nach-abbildung.json · tueren[].sicht et tueren[].anker, la table que l app tient elle-meme et que K9 lit dans ecran/p5.mjs",
     "mesuree_a_l_ecran": false,
-    "a_confirmer": "une porte LUE dans un registre reste une porte DECLAREE : p5-verifier-ouverture.mjs va a l ecran, sur une semaine PEUPLEE, et c est lui qui ecrit mesuree_a_l_ecran"
+    "a_confirmer": "une porte LUE dans un registre reste une porte DECLAREE : p5-verifier-ouverture.mjs va a l ecran, sur une semaine PEUPLEE, et c est lui qui ecrit mesuree_a_l_ecran",
+    "tranche": {
+     "quoi": "LN SEUL",
+     "pourquoi": "son titre le dit — « la lecon et la statistique avec son perimetre, A LA PREPARATION » : la preparation est l onglet LNW-Vorbereitung de Leistungsnachweise.",
+     "autres_montages": [
+      {
+       "sicht": "unterkunft",
+       "anker": [
+        "erfahrung.wirt"
+       ],
+       "weg": "UNTERKUNFT > « Unterkunft-Bedarf prüfen » > un dossier encore sans décision > sous les logements connus",
+       "note": "le MEME composant monte ailleurs avec la MEME ancre (erfahrung.wirt) : ce n est pas une autre porte du panneau, c est le meme panneau sur un autre hote. Note, pas prouve ici."
+      },
+      {
+       "sicht": "matverfolgung",
+       "anker": [
+        "erfahrung.wirt"
+       ],
+       "weg": "MATERIAL > Material-Verfolgung > « Vorschläge des Radars » > une proposition de sortie (ausgeben_geplant)",
+       "note": "le MEME composant monte ailleurs avec la MEME ancre (erfahrung.wirt) : ce n est pas une autre porte du panneau, c est le meme panneau sur un autre hote. Note, pas prouve ici."
+      }
+     ],
+     "decide_par": "coordination, decision de protocole du 13.10"
+    },
+    "profil_conseille": "einsatzleiter",
+    "profils_du_registre": [
+     "lnb",
+     "unterkunft",
+     "material",
+     "einsatzleiter",
+     "verwaltung",
+     "teamleiter",
+     "chefin",
+     "master"
+    ]
    },
    "mon_hypothese_12_10": {
     "hote": "stamm",
@@ -1767,7 +2101,13 @@
     "tuerenZahl": 1,
     "quelle": "src/diagnose/schirme-nach-abbildung.json · tueren[].sicht et tueren[].anker, la table que l app tient elle-meme et que K9 lit dans ecran/p5.mjs",
     "mesuree_a_l_ecran": false,
-    "a_confirmer": "une porte LUE dans un registre reste une porte DECLAREE : p5-verifier-ouverture.mjs va a l ecran, sur une semaine PEUPLEE, et c est lui qui ecrit mesuree_a_l_ecran"
+    "a_confirmer": "une porte LUE dans un registre reste une porte DECLAREE : p5-verifier-ouverture.mjs va a l ecran, sur une semaine PEUPLEE, et c est lui qui ecrit mesuree_a_l_ecran",
+    "profil_conseille": "master",
+    "profils_du_registre": [
+     "qm",
+     "chefin",
+     "master"
+    ]
    },
    "mon_hypothese_12_10": {
     "hote": "qmcockpit",
@@ -1815,7 +2155,13 @@
     "tuerenZahl": 1,
     "quelle": "src/diagnose/schirme-nach-abbildung.json · tueren[].sicht et tueren[].anker, la table que l app tient elle-meme et que K9 lit dans ecran/p5.mjs",
     "mesuree_a_l_ecran": false,
-    "a_confirmer": "une porte LUE dans un registre reste une porte DECLAREE : p5-verifier-ouverture.mjs va a l ecran, sur une semaine PEUPLEE, et c est lui qui ecrit mesuree_a_l_ecran"
+    "a_confirmer": "une porte LUE dans un registre reste une porte DECLAREE : p5-verifier-ouverture.mjs va a l ecran, sur une semaine PEUPLEE, et c est lui qui ecrit mesuree_a_l_ecran",
+    "profil_conseille": "master",
+    "profils_du_registre": [
+     "qm",
+     "chefin",
+     "master"
+    ]
    },
    "mon_hypothese_12_10": {
     "hote": "auditmappe",
@@ -1861,7 +2207,17 @@
     "tuerenZahl": 1,
     "quelle": "src/diagnose/schirme-nach-abbildung.json · tueren[].sicht et tueren[].anker, la table que l app tient elle-meme et que K9 lit dans ecran/p5.mjs",
     "mesuree_a_l_ecran": false,
-    "a_confirmer": "une porte LUE dans un registre reste une porte DECLAREE : p5-verifier-ouverture.mjs va a l ecran, sur une semaine PEUPLEE, et c est lui qui ecrit mesuree_a_l_ecran"
+    "a_confirmer": "une porte LUE dans un registre reste une porte DECLAREE : p5-verifier-ouverture.mjs va a l ecran, sur une semaine PEUPLEE, et c est lui qui ecrit mesuree_a_l_ecran",
+    "profil_exige": {
+     "quoi": "une session de SALARIE (p-vt2609-m01 … m15), jamais un role du bureau",
+     "pourquoi": "l hote de ces trois P5 (« ma », « heute ») est le portail du Mitarbeiter : il n est pas au menu de la coque du bureau, et sous master l essai du 12.10 rendait « l hote ma/plan n est pas au menu de master ».",
+     "comment": "node … --profil p-vt2609-m01 ; le commutateur ?dev=ma&mid=<id> est approuve en repli, mais une vraie session vaut mieux : le portail est celui d un salarie qui existe, avec ses donnees.",
+     "decide_par": "coordination, decision de protocole du 13.10"
+    },
+    "profil_conseille": "p-vt2609-m01",
+    "profils_du_registre": [
+     "mitarbeiter"
+    ]
    },
    "mon_hypothese_12_10": {
     "hote": "ma/plan",
@@ -1883,9 +2239,9 @@
    "quelle": "inconnu",
    "ouverture": {
     "hote": "lage",
-    "anker": "bilanz.tor",
+    "anker": "lage.bilanz-tor",
     "anker_alle": [
-     "bilanz.tor"
+     "lage.bilanz-tor"
     ],
     "chemin": "SMART > Lage > Was hat Josan verhindert ?",
     "wirt": "src/modules/smart/components/BilanzWoche.jsx",
@@ -1910,7 +2266,23 @@
     "tuerenZahl": 1,
     "quelle": "src/diagnose/schirme-nach-abbildung.json · tueren[].sicht et tueren[].anker, la table que l app tient elle-meme et que K9 lit dans ecran/p5.mjs",
     "mesuree_a_l_ecran": false,
-    "a_confirmer": "une porte LUE dans un registre reste une porte DECLAREE : p5-verifier-ouverture.mjs va a l ecran, sur une semaine PEUPLEE, et c est lui qui ecrit mesuree_a_l_ecran"
+    "a_confirmer": "une porte LUE dans un registre reste une porte DECLAREE : p5-verifier-ouverture.mjs va a l ecran, sur une semaine PEUPLEE, et c est lui qui ecrit mesuree_a_l_ecran",
+    "tranche": {
+     "quoi": "un EMPLACEMENT de la Lage derriere lage.bilanz-tor, pas une vue autonome",
+     "ou_je_l_ai_verifie": "src/legacy/App.jsx:5653 — bilanz={bilanzSichtbar ? <div data-anker=\"lage.bilanz-tor\"><BilanzWoche …",
+     "deux_ancres_a_ne_pas_confondre": "« lage.bilanz-tor » est l EMPLACEMENT dans la Lage (App.jsx:5653) ; « bilanz.tor » est la section du panneau lui-meme (src/modules/smart/components/BilanzWoche.jsx:38). Le registre donnait la seconde comme ancre de porte : elle est DANS ce qui apparait, donc elle ne peut pas etre le geste qui ouvre.",
+     "forme_attendue": "OUVERTE_A_L_ARRIVEE : bilanzSichtbar = aufLage && BILANZ_PROFILE.includes(drole) (App.jsx:4552) — aucun pas a jouer, le panneau est monte des l arrivee sur la Lage.",
+     "profil_exige": "BILANZ_PROFILE = master, chefin, teamleiter, qm (src/modules/smart/bilanzRepository.js:29). Sous einsatzleiter il ne se montera PAS, et l echec serait du au profil, pas a l ancre.",
+     "a_verifier_a_l_ecran": "le registre nomme BilanzSchirm.jsx et ses ancres (bilanz, bilanz-liste, bilanz-zahl …) alors que la Lage monte BilanzWoche : si aucune de ces ancres n apparait, c est ce desaccord du registre qu il faudra dire, pas une porte cassee.",
+     "decide_par": "coordination, decision de protocole du 13.10"
+    },
+    "profil_conseille": "master",
+    "profils_du_registre": [
+     "master",
+     "chefin",
+     "teamleiter",
+     "qm"
+    ]
    },
    "mon_hypothese_12_10": {
     "hote": "bilanz",
@@ -1970,7 +2342,25 @@
     "tuerenZahl": 1,
     "quelle": "src/diagnose/schirme-nach-abbildung.json · tueren[].sicht et tueren[].anker, la table que l app tient elle-meme et que K9 lit dans ecran/p5.mjs",
     "mesuree_a_l_ecran": false,
-    "a_confirmer": "une porte LUE dans un registre reste une porte DECLAREE : p5-verifier-ouverture.mjs va a l ecran, sur une semaine PEUPLEE, et c est lui qui ecrit mesuree_a_l_ecran"
+    "a_confirmer": "une porte LUE dans un registre reste une porte DECLAREE : p5-verifier-ouverture.mjs va a l ecran, sur une semaine PEUPLEE, et c est lui qui ecrit mesuree_a_l_ecran",
+    "profil_conseille": "einsatzleiter",
+    "profils_du_registre": [
+     "master",
+     "chefin",
+     "teamleiter",
+     "einsatzleiter",
+     "unterkunft",
+     "fahrgemeinschaft",
+     "statistiker",
+     "projektmanager",
+     "lohn",
+     "kraftstoff",
+     "fuhrpark",
+     "verwaltung",
+     "material",
+     "lnb",
+     "qm"
+    ]
    },
    "mon_hypothese_12_10": {
     "hote": "plan",
@@ -2030,7 +2420,25 @@
     "tuerenZahl": 1,
     "quelle": "src/diagnose/schirme-nach-abbildung.json · tueren[].sicht et tueren[].anker, la table que l app tient elle-meme et que K9 lit dans ecran/p5.mjs",
     "mesuree_a_l_ecran": false,
-    "a_confirmer": "une porte LUE dans un registre reste une porte DECLAREE : p5-verifier-ouverture.mjs va a l ecran, sur une semaine PEUPLEE, et c est lui qui ecrit mesuree_a_l_ecran"
+    "a_confirmer": "une porte LUE dans un registre reste une porte DECLAREE : p5-verifier-ouverture.mjs va a l ecran, sur une semaine PEUPLEE, et c est lui qui ecrit mesuree_a_l_ecran",
+    "profil_conseille": "einsatzleiter",
+    "profils_du_registre": [
+     "master",
+     "chefin",
+     "teamleiter",
+     "einsatzleiter",
+     "unterkunft",
+     "fahrgemeinschaft",
+     "statistiker",
+     "projektmanager",
+     "lohn",
+     "kraftstoff",
+     "fuhrpark",
+     "verwaltung",
+     "material",
+     "lnb",
+     "qm"
+    ]
    },
    "mon_hypothese_12_10": {
     "hote": "assistent",
@@ -2090,7 +2498,25 @@
     "tuerenZahl": 1,
     "quelle": "src/diagnose/schirme-nach-abbildung.json · tueren[].sicht et tueren[].anker, la table que l app tient elle-meme et que K9 lit dans ecran/p5.mjs",
     "mesuree_a_l_ecran": false,
-    "a_confirmer": "une porte LUE dans un registre reste une porte DECLAREE : p5-verifier-ouverture.mjs va a l ecran, sur une semaine PEUPLEE, et c est lui qui ecrit mesuree_a_l_ecran"
+    "a_confirmer": "une porte LUE dans un registre reste une porte DECLAREE : p5-verifier-ouverture.mjs va a l ecran, sur une semaine PEUPLEE, et c est lui qui ecrit mesuree_a_l_ecran",
+    "profil_conseille": "einsatzleiter",
+    "profils_du_registre": [
+     "master",
+     "chefin",
+     "teamleiter",
+     "einsatzleiter",
+     "unterkunft",
+     "fahrgemeinschaft",
+     "statistiker",
+     "projektmanager",
+     "lohn",
+     "kraftstoff",
+     "fuhrpark",
+     "verwaltung",
+     "material",
+     "lnb",
+     "qm"
+    ]
    },
    "mon_hypothese_12_10": {
     "hote": "assistent",
@@ -2164,7 +2590,27 @@
     "tuerenZahl": 3,
     "quelle": "src/diagnose/schirme-nach-abbildung.json · tueren[].sicht et tueren[].anker, la table que l app tient elle-meme et que K9 lit dans ecran/p5.mjs",
     "mesuree_a_l_ecran": false,
-    "a_confirmer": "une porte LUE dans un registre reste une porte DECLAREE : p5-verifier-ouverture.mjs va a l ecran, sur une semaine PEUPLEE, et c est lui qui ecrit mesuree_a_l_ecran"
+    "a_confirmer": "une porte LUE dans un registre reste une porte DECLAREE : p5-verifier-ouverture.mjs va a l ecran, sur une semaine PEUPLEE, et c est lui qui ecrit mesuree_a_l_ecran",
+    "profil_conseille": "einsatzleiter",
+    "profils_du_registre": [
+     "mitarbeiter",
+     "master",
+     "chefin",
+     "teamleiter",
+     "einsatzleiter",
+     "unterkunft",
+     "fahrgemeinschaft",
+     "statistiker",
+     "projektmanager",
+     "lohn",
+     "kraftstoff",
+     "fuhrpark",
+     "verwaltung",
+     "material",
+     "lnb",
+     "qm"
+    ],
+    "note_portail": "une de ses portes est au portail du salarie : si la premiere echoue sous einsatzleiter, refaire cette porte-la sous p-vt2609-m01."
    },
    "INATTEIGNABLE": {
     "motif": "CE N EST PAS UN ECRAN. « telefon-hochformat-474 » est une CONTRAINTE DE LARGEUR (le telephone en portrait, 474 px) : l inventaire la range en schirm-p5 mais elle ne designe aucun panneau, donc aucun geste ne l ouvre. Ses 70 lecteurs du Drehbuch attendent une vue ordinaire mesuree a cette largeur.",
@@ -2194,6 +2640,75 @@
   "total": 42,
   "methode": "lue dans src/diagnose/schirme-nach-abbildung.json : l app tient elle-meme, pour ses 52 ecrans P5, la vue hote (tueren[].sicht), les ancres du volet (tueren[].anker) et le chemin en clair (tueren[].weg). Les P5 a plusieurs portes gardent les trois.",
   "pourquoi_pas_la_devinette": "ma passe du 12.10 devinait l hote dans le titre de l inventaire : confrontee a ce registre, elle donne 10 accords complets, 12 bons hotes avec une autre ancre et 20 hotes faux sur 42. Chaque ligne garde mon hypothese et son verdict sous mon_hypothese_12_10.",
-  "limite": "une porte declaree n est pas une porte prouvee. mesuree_a_l_ecran reste faux jusqu a ce que le verificateur ouvre le volet pour de vrai."
+  "limite": "une porte declaree n est pas une porte prouvee. mesuree_a_l_ecran reste faux jusqu a ce que le verificateur ouvre le volet pour de vrai.",
+  "protocole_de_preuve": {
+   "decide_par": "coordination, decision du 13.10 sur delegation (constats de la fenetre Plugin)",
+   "trois_formes_valent_preuve": [
+    "OUVERT_PAR_LE_PAS — le clic deplie le volet et une ancre propre du panneau apparait",
+    "OUVERT_PAR_NAVIGATION — l adresse change ET l arrivee porte une ancre propre du panneau : une ancre <vue>.tor NAIT avec la vue, donc la navigation EST l ouverture",
+    "OUVERTE_A_L_ARRIVEE — le panneau est monte sans condition, aucun pas a jouer"
+   ],
+   "ce_que_cela_n_elargit_pas": "ce qui est PROUVE. Une forme elargie dit ce qui COMPTE comme preuve ; la mesure reste a faire, et « a navigue » sans ancre du panneau a l arrivee reste un echec nomme (A_NAVIGUE_SANS_LUI).",
+   "profils": "les trois P5 du portail Mitarbeiter (ln-unterwegs, ma-dokument, ma-abweichung) demandent une session de salarie ; bilanz-listen demande un profil de BILANZ_PROFILE."
+  },
+  "passes_a_faire": {
+   "master": {
+    "nombre": 16,
+    "ecrans": [
+     "buero-kalender",
+     "lnw-vorbereitung",
+     "stammdaten-kombinationen",
+     "kraftstoff-verbrauch-woche",
+     "bericht-leser",
+     "unterkunft-haeuser",
+     "lnw-bearbeiten",
+     "datencenter-nachweis-paket",
+     "datencenter-blicke-suche",
+     "datencenter-zu-klaeren",
+     "datencenter-dossiers",
+     "datencenter-fiche",
+     "pflichten-deckung",
+     "qm-uebersicht",
+     "audit-mappe",
+     "bilanz-listen"
+    ]
+   },
+   "einsatzleiter": {
+    "nombre": 20,
+    "ecrans": [
+     "dokument-ansicht",
+     "baustellen-checkliste",
+     "kontrolle-vorbereiten",
+     "import-vorschau",
+     "schicht-detail",
+     "nachweis-panel",
+     "wochenplan-zelle-zusatz",
+     "wochenplan-material",
+     "nav-lupe",
+     "nav-favoriten",
+     "nav-tasten",
+     "unterkunft-entscheidung",
+     "unterkunft-uebersicht",
+     "ln-postfach",
+     "nk-register",
+     "erfahrung-karte",
+     "josan-tiroir",
+     "assistent-heute",
+     "assistent-befehl",
+     "telefon-hochformat-474"
+    ]
+   },
+   "p-vt2609-m01": {
+    "nombre": 6,
+    "ecrans": [
+     "kraftstoff-meine-woche",
+     "kraftstoff-anfrage-motiv",
+     "sakra-mappe",
+     "ln-unterwegs",
+     "ma-dokument",
+     "ma-abweichung"
+    ]
+   }
+  }
  }
 }

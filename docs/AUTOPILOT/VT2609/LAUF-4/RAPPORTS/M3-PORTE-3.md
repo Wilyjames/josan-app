@@ -163,3 +163,94 @@ cd "C:/Users/wilfr/josan-app/.claude/worktrees/clever-gates-270b7a" && node scri
 4. **474 px n'est pas parmi les quatre largeurs mesurées** (375, 768, 1366,
    2560) : la contrainte de `telefon-hochformat-474` n'est donc pas encore
    couverte à l'écran. Une passe à 474 px la couvrirait.
+
+---
+
+## 8. Le protocole à trois formes (décision de la coordination, 13.10)
+
+Le critère de preuve s'élargit à **trois** formes d'ouverture, et je les ai
+posées dans le vérificateur :
+
+| forme | ce qui la prouve |
+|---|---|
+| `OUVERT_PAR_LE_PAS` | le clic déplie, et une ancre propre du panneau apparaît |
+| `OUVERT_PAR_NAVIGATION` | l'adresse change **et** l'arrivée porte une ancre propre du panneau — une ancre `<vue>.tor` **naît** avec la vue, donc la navigation **est** l'ouverture |
+| `OUVERTE_A_L_ARRIVEE` | le panneau est monté sans condition : ses ancres sont là **avant** tout pas |
+
+**La troisième corrige une faute de lecture de ma part.** Ma version précédente
+appelait un panneau déjà présent « rendu d'office, pas ouvert » et le comptait
+en **échec**. Un panneau déjà là **est** ouvert. Le vérificateur ne clique
+désormais même plus dans ce cas : un clic pourrait le refermer ou nous emmener
+ailleurs, et détruirait la preuve qu'on vient d'obtenir.
+
+**Ce que l'élargissement n'élargit pas : ce qui est prouvé.** Mes trois lignes
+classées « a navigué » le 12.10 deviennent des **candidates**, pas des preuves,
+et aucune n'est promue :
+
+- `datencenter-blicke-suche` : l'arrivée était `/unterkunft`, **un autre
+  écran**. La condition « l'arrivée porte l'ancre du panneau » y est
+  visiblement fausse, et l'ancre que j'essayais (`schale-suche`) était
+  générique. À refaire avec celle du registre (`datencenter.blick.dokumente`).
+- `datencenter-zu-klaeren` et `datencenter-fiche` : les trajets
+  (`/datencenter → /datencenter/dc-situationen`, `→ /datencenter/dc-dok-1rnzs68`)
+  mènent à des adresses qui portent le nom de l'objet, **mais ma passe du 12.10
+  ne mesurait pas les ancres propres du panneau à l'arrivée**. La condition n'a
+  donc jamais été vérifiée. À mesurer.
+
+Et `A_NAVIGUE_SANS_LUI` reste un échec **nommé** : naviguer sans que l'arrivée
+porte une de ses ancres ne prouve rien.
+
+## 9. Les profils, et les trois passes
+
+**Les écrans du portail Mitarbeiter ne se prouvent jamais sous un rôle du
+bureau** : leur hôte n'est pas au menu de la coque, et sous `master` l'essai du
+12.10 rendait « l'hôte ma/plan n'est pas au menu de master ». Il y a **quinze
+vraies sessions de salarié** (`p-vt2609-m01` … `m15`) à côté des quinze rôles,
+et le vérificateur accepte maintenant les deux formes de nom. Une vraie session
+vaut mieux que le commutateur `?dev=ma&mid=<id>` approuvé en repli : le portail
+est alors celui d'un salarié qui existe, avec ses données.
+
+Le plan des passes, calculé depuis les profils que le registre donne à chaque
+écran — **un navigateur par passe, fermé après** :
+
+| profil | écrans |
+|---|---|
+| `einsatzleiter` | **20** |
+| `master` | **16** |
+| `p-vt2609-m01` | **6** |
+
+`telefon-hochformat-474` a trois portes dont une au portail : sa première
+(`plan`) se joue sous `einsatzleiter`, et la porte `ma` reste en repli sous une
+session de salarié.
+
+## 10. Deux tranches de la coordination, vérifiées chez leur lecteur
+
+**`erfahrung-karte` : LN seul.** Son titre le dit — « la leçon et la statistique
+avec son périmètre, **à la préparation** ». Les deux autres montages
+(`unterkunft`, `matverfolgung`) portent la **même** ancre `erfahrung.wirt` : ce
+n'est pas une autre porte du panneau, c'est le même composant monté ailleurs.
+Notés, pas prouvés ici.
+
+**`bilanz-listen` : un emplacement de la Lage, pas une vue autonome** — et deux
+ancres qu'il ne faut pas confondre :
+
+- `lage.bilanz-tor` est l'**emplacement** dans la Lage (`App.jsx:5653`,
+  `bilanz={bilanzSichtbar ? <div data-anker="lage.bilanz-tor">`) ;
+- `bilanz.tor` est la **section du panneau lui-même**
+  (`BilanzWoche.jsx:38`). Le registre donnait la seconde comme ancre de porte :
+  elle est **dans** ce qui apparaît, donc elle ne peut pas être le geste qui
+  ouvre.
+
+La forme attendue est donc `OUVERTE_A_L_ARRIVEE` :
+`bilanzSichtbar = aufLage && BILANZ_PROFILE.includes(drole)` (`App.jsx:4552`),
+aucun pas à jouer. Et le **profil décide** : `BILANZ_PROFILE` vaut `master`,
+`chefin`, `teamleiter`, `qm` (`bilanzRepository.js:29`) — sous
+`einsatzleiter` il ne se monterait pas, et l'échec serait dû au profil, pas à
+l'ancre. Un désaccord à dire à l'écran s'il se confirme : le registre nomme
+`BilanzSchirm.jsx` et ses ancres (`bilanz`, `bilanz-liste`, `bilanz-zahl`)
+alors que la Lage monte `BilanzWoche`.
+
+**Toujours aucun navigateur lancé** : la RAM est sous le plancher, et la
+coordination place mes preuves d'écran après les cinq lectures de la fenêtre
+Plugin. Les 45 portes des 42 écrans construisent toutes leur adresse, éprouvées
+à sec.
