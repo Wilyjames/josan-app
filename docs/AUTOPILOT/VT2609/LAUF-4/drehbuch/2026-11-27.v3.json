@@ -2753,7 +2753,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte hors Sweep anwesenheit.fahrtStatusMelden (src/legacy/App.jsx:2113) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans en inventer un"
    },
    "id": "2026-11-27|mitarbeiter|anwesenheit-unterwegs|M01-B01-0600#v3",
    "uhr": "2026-11-27T05:45",
@@ -2812,7 +2813,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte hors Sweep anwesenheit.fahrtStatusMelden (src/legacy/App.jsx:2113) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans en inventer un"
    },
    "id": "2026-11-27|mitarbeiter|anwesenheit-unterwegs|M03-B01-0600#v3",
    "uhr": "2026-11-27T05:45",
@@ -2871,7 +2873,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte hors Sweep anwesenheit.fahrtStatusMelden (src/legacy/App.jsx:2113) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans en inventer un"
    },
    "id": "2026-11-27|mitarbeiter|anwesenheit-unterwegs|M05-B07-0600#v3",
    "uhr": "2026-11-27T05:45",
@@ -3042,7 +3045,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte hors Sweep anwesenheit.fahrtStatusMelden (src/legacy/App.jsx:2113) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans en inventer un"
    },
    "id": "2026-11-27|mitarbeiter|anwesenheit-vorort|M01-B01-0600#v3",
    "uhr": "2026-11-27T06:00",
@@ -3101,7 +3105,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte hors Sweep anwesenheit.fahrtStatusMelden (src/legacy/App.jsx:2113) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans en inventer un"
    },
    "id": "2026-11-27|mitarbeiter|anwesenheit-vorort|M03-B01-0600#v3",
    "uhr": "2026-11-27T06:00",
@@ -3160,7 +3165,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte hors Sweep anwesenheit.fahrtStatusMelden (src/legacy/App.jsx:2113) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans en inventer un"
    },
    "id": "2026-11-27|mitarbeiter|anwesenheit-vorort|M05-B07-0600#v3",
    "uhr": "2026-11-27T06:00",
@@ -6246,7 +6252,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte hors Sweep dispoNachricht.senden (src/legacy/App.jsx:1928) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans en inventer un"
    },
    "text": "M15 signale un problème sur sa Fahrgemeinschaft"
   },
@@ -6257,7 +6264,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte hors Sweep anwesenheit.fahrtStatusMelden (src/legacy/App.jsx:2113) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans en inventer un"
    },
    "id": "2026-11-27|mitarbeiter|anwesenheit-unterwegs|M02-B05-1300#v3",
    "uhr": "2026-11-27T12:45",
@@ -6316,7 +6324,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte hors Sweep anwesenheit.fahrtStatusMelden (src/legacy/App.jsx:2113) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans en inventer un"
    },
    "id": "2026-11-27|mitarbeiter|anwesenheit-unterwegs|M04-B01-1300#v3",
    "uhr": "2026-11-27T12:45",
@@ -6375,7 +6384,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte hors Sweep anwesenheit.fahrtStatusMelden (src/legacy/App.jsx:2113) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans en inventer un"
    },
    "id": "2026-11-27|mitarbeiter|anwesenheit-unterwegs|M06-B02-1300#v3",
    "uhr": "2026-11-27T12:45",
@@ -6434,7 +6444,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte hors Sweep anwesenheit.fahrtStatusMelden (src/legacy/App.jsx:2113) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans en inventer un"
    },
    "id": "2026-11-27|mitarbeiter|anwesenheit-unterwegs|M07-B06-1300#v3",
    "uhr": "2026-11-27T12:45",
@@ -6493,7 +6504,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte hors Sweep anwesenheit.fahrtStatusMelden (src/legacy/App.jsx:2113) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans en inventer un"
    },
    "id": "2026-11-27|mitarbeiter|anwesenheit-unterwegs|M08-B03-1300#v3",
    "uhr": "2026-11-27T12:45",
@@ -6552,7 +6564,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte hors Sweep anwesenheit.fahrtStatusMelden (src/legacy/App.jsx:2113) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans en inventer un"
    },
    "id": "2026-11-27|mitarbeiter|anwesenheit-unterwegs|M09-B02-1300#v3",
    "uhr": "2026-11-27T12:45",
@@ -6611,7 +6624,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte hors Sweep anwesenheit.fahrtStatusMelden (src/legacy/App.jsx:2113) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans en inventer un"
    },
    "id": "2026-11-27|mitarbeiter|anwesenheit-unterwegs|M11-B03-1300#v3",
    "uhr": "2026-11-27T12:45",
@@ -6670,7 +6684,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte hors Sweep anwesenheit.fahrtStatusMelden (src/legacy/App.jsx:2113) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans en inventer un"
    },
    "id": "2026-11-27|mitarbeiter|anwesenheit-unterwegs|M12-B04-1300#v3",
    "uhr": "2026-11-27T12:45",
@@ -6729,7 +6744,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte hors Sweep anwesenheit.fahrtStatusMelden (src/legacy/App.jsx:2113) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans en inventer un"
    },
    "id": "2026-11-27|mitarbeiter|anwesenheit-unterwegs|M13-B04-1300#v3",
    "uhr": "2026-11-27T12:45",
@@ -6788,7 +6804,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte hors Sweep anwesenheit.fahrtStatusMelden (src/legacy/App.jsx:2113) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans en inventer un"
    },
    "id": "2026-11-27|mitarbeiter|anwesenheit-unterwegs|M14-B06-1300#v3",
    "uhr": "2026-11-27T12:45",
@@ -6847,7 +6864,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte hors Sweep anwesenheit.fahrtStatusMelden (src/legacy/App.jsx:2113) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans en inventer un"
    },
    "id": "2026-11-27|mitarbeiter|anwesenheit-unterwegs|M15-B06-1300#v3",
    "uhr": "2026-11-27T12:45",
@@ -7296,7 +7314,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte hors Sweep anwesenheit.fahrtStatusMelden (src/legacy/App.jsx:2113) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans en inventer un"
    },
    "id": "2026-11-27|mitarbeiter|anwesenheit-vorort|M02-B05-1300#v3",
    "uhr": "2026-11-27T13:00",
@@ -7355,7 +7374,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte hors Sweep anwesenheit.fahrtStatusMelden (src/legacy/App.jsx:2113) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans en inventer un"
    },
    "id": "2026-11-27|mitarbeiter|anwesenheit-vorort|M04-B01-1300#v3",
    "uhr": "2026-11-27T13:00",
@@ -7414,7 +7434,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte hors Sweep anwesenheit.fahrtStatusMelden (src/legacy/App.jsx:2113) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans en inventer un"
    },
    "id": "2026-11-27|mitarbeiter|anwesenheit-vorort|M06-B02-1300#v3",
    "uhr": "2026-11-27T13:00",
@@ -7473,7 +7494,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte hors Sweep anwesenheit.fahrtStatusMelden (src/legacy/App.jsx:2113) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans en inventer un"
    },
    "id": "2026-11-27|mitarbeiter|anwesenheit-vorort|M07-B06-1300#v3",
    "uhr": "2026-11-27T13:00",
@@ -7532,7 +7554,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte hors Sweep anwesenheit.fahrtStatusMelden (src/legacy/App.jsx:2113) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans en inventer un"
    },
    "id": "2026-11-27|mitarbeiter|anwesenheit-vorort|M08-B03-1300#v3",
    "uhr": "2026-11-27T13:00",
@@ -7591,7 +7614,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte hors Sweep anwesenheit.fahrtStatusMelden (src/legacy/App.jsx:2113) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans en inventer un"
    },
    "id": "2026-11-27|mitarbeiter|anwesenheit-vorort|M09-B02-1300#v3",
    "uhr": "2026-11-27T13:00",
@@ -7650,7 +7674,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte hors Sweep anwesenheit.fahrtStatusMelden (src/legacy/App.jsx:2113) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans en inventer un"
    },
    "id": "2026-11-27|mitarbeiter|anwesenheit-vorort|M11-B03-1300#v3",
    "uhr": "2026-11-27T13:00",
@@ -7709,7 +7734,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte hors Sweep anwesenheit.fahrtStatusMelden (src/legacy/App.jsx:2113) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans en inventer un"
    },
    "id": "2026-11-27|mitarbeiter|anwesenheit-vorort|M12-B04-1300#v3",
    "uhr": "2026-11-27T13:00",
@@ -7768,7 +7794,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte hors Sweep anwesenheit.fahrtStatusMelden (src/legacy/App.jsx:2113) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans en inventer un"
    },
    "id": "2026-11-27|mitarbeiter|anwesenheit-vorort|M13-B04-1300#v3",
    "uhr": "2026-11-27T13:00",
@@ -7827,7 +7854,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte hors Sweep anwesenheit.fahrtStatusMelden (src/legacy/App.jsx:2113) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans en inventer un"
    },
    "id": "2026-11-27|mitarbeiter|anwesenheit-vorort|M14-B06-1300#v3",
    "uhr": "2026-11-27T13:00",
@@ -7886,7 +7914,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte hors Sweep anwesenheit.fahrtStatusMelden (src/legacy/App.jsx:2113) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans en inventer un"
    },
    "id": "2026-11-27|mitarbeiter|anwesenheit-vorort|M15-B06-1300#v3",
    "uhr": "2026-11-27T13:00",
@@ -8735,7 +8764,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte hors Sweep backup.backupWiederherstellen (src/lib/backup.js:1531) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans en inventer un"
    },
    "id": "2026-11-27|master|funktion|master-backup-mois-reouvert#v3",
    "uhr": "2026-11-27T13:03",
@@ -9160,7 +9190,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte hors Sweep backup.dashboardsZuruecksetzen (src/lib/backup.js:990) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans en inventer un"
    },
    "id": "2026-11-27|master|funktion|master-dashboards-zuruecksetzen#v3",
    "uhr": "2026-11-27T13:04",
@@ -9402,7 +9433,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte hors Sweep baustelleCascade.verwaisteBaustellendatenBereinigen (src/lib/baustelleCascade.js:1796) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans en inventer un"
    },
    "id": "2026-11-27|master|funktion|master-baustellen-waisen#v3",
    "uhr": "2026-11-27T13:05",
@@ -9580,7 +9612,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte hors Sweep backup.adminProtokolleLoeschen (src/lib/backup.js:1240) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans en inventer un"
    },
    "id": "2026-11-27|master|funktion|master-protokolle-leeren#v3",
    "uhr": "2026-11-27T13:06",
@@ -9695,7 +9728,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte hors Sweep rechte.schreibrechtSetzen (src/legacy/App.jsx:2396) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans en inventer un"
    },
    "id": "2026-11-27|master|funktion|master-schreibrecht-case#v3",
    "uhr": "2026-11-27T13:07",
@@ -9815,7 +9849,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte hors Sweep rechte.schreibrechtZuruecksetzen (src/legacy/App.jsx:2396) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans en inventer un"
    },
    "id": "2026-11-27|master|funktion|master-schreibrecht-standard#v3",
    "uhr": "2026-11-27T13:08",
@@ -9930,7 +9965,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte hors Sweep verwaltung.dokumentRegelSetzen (src/modules/verwaltung/repository.js:3304) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans en inventer un"
    },
    "id": "2026-11-27|master|funktion|master-sperrregel#v3",
    "uhr": "2026-11-27T13:09",
@@ -10054,7 +10090,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte hors Sweep stammdaten.mitarbeiterEntfernen (src/legacy/App.jsx:2404) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans en inventer un"
    },
    "id": "2026-11-27|master|funktion|master-mitarbeiter-crud#v3",
    "uhr": "2026-11-27T13:10",
@@ -11950,7 +11987,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte hors Sweep anwesenheit.fahrtStatusMelden (src/legacy/App.jsx:2113) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans en inventer un"
    },
    "id": "2026-11-27|mitarbeiter|anwesenheit-feierabend|M01-B01-0600#v3",
    "uhr": "2026-11-27T17:44",
@@ -12090,7 +12128,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte hors Sweep anwesenheit.fahrtStatusMelden (src/legacy/App.jsx:2113) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans en inventer un"
    },
    "id": "2026-11-27|mitarbeiter|anwesenheit-feierabend|M03-B01-0600#v3",
    "uhr": "2026-11-27T18:08",
@@ -12149,7 +12188,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte hors Sweep anwesenheit.fahrtStatusMelden (src/legacy/App.jsx:2113) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans en inventer un"
    },
    "id": "2026-11-27|mitarbeiter|anwesenheit-feierabend|M05-B07-0600#v3",
    "uhr": "2026-11-27T18:14",
@@ -12508,7 +12548,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte hors Sweep anwesenheit.fahrtStatusMelden (src/legacy/App.jsx:2113) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans en inventer un"
    },
    "id": "2026-11-27|mitarbeiter|anwesenheit-feierabend|M02-B05-1300#v3",
    "uhr": "2026-11-27T19:00",
@@ -12567,7 +12608,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte hors Sweep anwesenheit.fahrtStatusMelden (src/legacy/App.jsx:2113) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans en inventer un"
    },
    "id": "2026-11-27|mitarbeiter|anwesenheit-feierabend|M04-B01-1300#v3",
    "uhr": "2026-11-27T19:00",
@@ -12626,7 +12668,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte hors Sweep anwesenheit.fahrtStatusMelden (src/legacy/App.jsx:2113) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans en inventer un"
    },
    "id": "2026-11-27|mitarbeiter|anwesenheit-feierabend|M06-B02-1300#v3",
    "uhr": "2026-11-27T19:00",
@@ -12685,7 +12728,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte hors Sweep anwesenheit.fahrtStatusMelden (src/legacy/App.jsx:2113) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans en inventer un"
    },
    "id": "2026-11-27|mitarbeiter|anwesenheit-feierabend|M07-B06-1300#v3",
    "uhr": "2026-11-27T19:00",
@@ -12744,7 +12788,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte hors Sweep anwesenheit.fahrtStatusMelden (src/legacy/App.jsx:2113) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans en inventer un"
    },
    "id": "2026-11-27|mitarbeiter|anwesenheit-feierabend|M08-B03-1300#v3",
    "uhr": "2026-11-27T19:00",
@@ -12803,7 +12848,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte hors Sweep anwesenheit.fahrtStatusMelden (src/legacy/App.jsx:2113) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans en inventer un"
    },
    "id": "2026-11-27|mitarbeiter|anwesenheit-feierabend|M09-B02-1300#v3",
    "uhr": "2026-11-27T19:00",
@@ -12862,7 +12908,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte hors Sweep anwesenheit.fahrtStatusMelden (src/legacy/App.jsx:2113) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans en inventer un"
    },
    "id": "2026-11-27|mitarbeiter|anwesenheit-feierabend|M11-B03-1300#v3",
    "uhr": "2026-11-27T19:00",
@@ -12921,7 +12968,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte hors Sweep anwesenheit.fahrtStatusMelden (src/legacy/App.jsx:2113) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans en inventer un"
    },
    "id": "2026-11-27|mitarbeiter|anwesenheit-feierabend|M12-B04-1300#v3",
    "uhr": "2026-11-27T19:00",
@@ -12980,7 +13028,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte hors Sweep anwesenheit.fahrtStatusMelden (src/legacy/App.jsx:2113) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans en inventer un"
    },
    "id": "2026-11-27|mitarbeiter|anwesenheit-feierabend|M13-B04-1300#v3",
    "uhr": "2026-11-27T19:00",
@@ -13039,7 +13088,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte hors Sweep anwesenheit.fahrtStatusMelden (src/legacy/App.jsx:2113) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans en inventer un"
    },
    "id": "2026-11-27|mitarbeiter|anwesenheit-feierabend|M14-B06-1300#v3",
    "uhr": "2026-11-27T19:00",
@@ -13098,7 +13148,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte hors Sweep anwesenheit.fahrtStatusMelden (src/legacy/App.jsx:2113) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans en inventer un"
    },
    "id": "2026-11-27|mitarbeiter|anwesenheit-feierabend|M15-B06-1300#v3",
    "uhr": "2026-11-27T19:00",
@@ -15437,7 +15488,8 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "porte hors Sweep unterkunft.problemMelden (src/modules/unterkunft/repository.js:2043) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans en inventer un"
    },
    "id": "2026-11-27|mitarbeiter|funktion|mitarbeiter-unterkunft#v3",
    "uhr": "2026-11-27T20:44",
