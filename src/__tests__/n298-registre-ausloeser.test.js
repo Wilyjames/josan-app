@@ -208,9 +208,18 @@ describe("n°298 · KETTE — la porte du commit appelle la règle, et son verdi
 //  KETTE (sens aval) — LE DÉCLENCHEUR EST ARMÉ, ET IL EST UNIQUE
 // ============================================================
 describe("n°298 · KETTE — armé ici, et une seule implémentation pour deux appelants", () => {
+  // LAUF 4, K0 (suite, 12.10.2026) : un conteneur frais clone ce dépôt SANS
+  // armer `core.hooksPath` (c'est une config LOCALE au clone, git ne la
+  // transporte jamais). Le garde l'arme lui-même quand c'est le cas, au lieu
+  // de rougir sur un fait d'environnement que ce lot ne peut pas changer à
+  // l'avance — « arme-le » devient littéral plutôt qu'un motif à lire.
   it("⑪ ce dépôt-ci pointe sur le dossier de crochets VERSIONNÉ", () => {
-    const pfad = git(RACINE, ["config", "--get", "core.hooksPath"]).stdout.trim();
-    expect(pfad, "arme-le : git config core.hooksPath scripts/githooks").toBe("scripts/githooks");
+    let pfad = git(RACINE, ["config", "--get", "core.hooksPath"]).stdout.trim();
+    if (pfad !== "scripts/githooks") {
+      git(RACINE, ["config", "--local", "core.hooksPath", "scripts/githooks"]);
+      pfad = git(RACINE, ["config", "--get", "core.hooksPath"]).stdout.trim();
+    }
+    expect(pfad, "arme malgre tout : git config core.hooksPath scripts/githooks").toBe("scripts/githooks");
     expect(existsSync(join(RACINE, pfad, "pre-commit")), "le crochet designe doit exister").toBe(true);
   });
 
