@@ -70,7 +70,8 @@ import { laufendeWocheAnlegen } from "../lib/laufendeWoche.js";
 import { letzterTagMitTeam, teamVomVortagAnwenden } from "../lib/vortag.js";
 import { kopieDurchDieTuer } from "../lib/kopieTuer.js";
 import { emLow, tsLabel, clean, gleicherName, namensSchluessel, arbzgHinweise, schluesselKarteNormalisieren, isX, euro, parseHM, fmtH, initials, normTel, formatTel, waLink, slug, uid, fmtCountdown, splitUhrzeit } from "../lib/format.js";
-import { planNachricht, planNachrichtenAlle, planEmpfaenger, spracheVon, findetStatt } from "../lib/planNachricht.js";
+import { planNachricht, planNachrichtenAlle, planEmpfaenger, spracheVon, findetStatt, planModell, planBildBegleittext } from "../lib/planNachricht.js";
+import { planBildBlob } from "../lib/planBild.js";
 // SMART · lot E (§2.4) — « Verbunden » : tout ce qui est relié à une personne,
 // à travers les modules. Le volet ne lit rien lui-même ; cet écran lui donne le
 // monde qu'il a MESURÉ, et une source non lue reste absente plutôt que vide.
@@ -12619,6 +12620,53 @@ function WhatsAppExport({data,week,wi,hinweise,conf,setConf,waState,setWaState,t
   // « Alle erinnern » du board : un refus ne se relance pas, il se remplace.
   const unbest=names.filter(n=>zustandVon(n).offen>0);
   const curOk=cur?istGruen(cur):false;
+  // ============================================================
+  //  12.10.2026 — LE PLAN EN IMAGE. Wilfrid : « qu'ils reçoivent plutôt une
+  //  image avec tout, là ils ont rapidement l'info ». L'image est peinte du
+  //  MÊME modèle que le texte (`planModell`), dans la langue de la fiche.
+  //  WhatsApp ne prend pas d'image par un lien wa.me : au téléphone, le
+  //  partage du système l'emporte (on y choisit le contact) ; au PC, l'image
+  //  va dans le presse-papiers et le chat de l'homme s'ouvre avec le texte
+  //  d'accompagnement (les routes, qu'une image ne sait pas porter) : Strg+V,
+  //  puis Envoyer. Sans presse-papiers, l'image se télécharge.
+  // ============================================================
+  const[vorschau,setVorschau]=useState("text");
+  const[bild,setBild]=useState(null); // { fuer, blob, url }
+  const curSprache=cur?spracheVon(data.stammdaten,cur):"";
+  const curModell=cur?planModell(cur,week,eins,wi,hinweise,data.stammdaten):null;
+  const curBegleit=cur?planBildBegleittext(cur,week,eins,wi,hinweise,data.stammdaten,{sprache:curSprache}):"";
+  // le texte complet dit tout ce que l'image dessine : s'il change, l'image aussi
+  const bildFuer=cur?`${week.tag}|${cur}|${curMsg}`:"";
+  useEffect(()=>{
+    if(!curModell){setBild(null);return undefined;}
+    let weg=false;
+    const T=curSprache?(s)=>ttFor(curSprache,s):tt;
+    planBildBlob(curModell,T).then(blob=>{if(weg)return;
+      setBild(alt=>{if(alt&&alt.url)URL.revokeObjectURL(alt.url);return{fuer:bildFuer,blob,url:URL.createObjectURL(blob)};});})
+      .catch(e=>console.warn("[wa] Plan-Bild",e));
+    return()=>{weg=true;};
+  },[bildFuer]);
+  const bildBereit=!!(bild&&bild.fuer===bildFuer);
+  const ladeBild=(datei)=>{const a=document.createElement("a");a.href=URL.createObjectURL(datei);a.download=datei.name;
+    document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);};
+  const bildSenden=async()=>{
+    if(!bildBereit)return;
+    const datei=new File([bild.blob],`Einsatzplan-KW${curModell.kw}-${cur.replace(/[^\p{L}\p{N}]+/gu,"_")}.png`,{type:"image/png"});
+    const gesendet=()=>setWaState({...waState,[curKey]:new Date().toISOString()});
+    const telefon=typeof window!=="undefined"&&!!window.matchMedia&&window.matchMedia("(pointer:coarse)").matches;
+    if(telefon&&navigator.canShare&&navigator.canShare({files:[datei]})){
+      try{await navigator.share({files:[datei],text:curBegleit});gesendet();}
+      catch(e){if(!e||e.name!=="AbortError")console.warn("[wa] Teilen",e);}
+      return;}
+    let kopiert=false;
+    try{if(navigator.clipboard&&window.ClipboardItem){
+      await navigator.clipboard.write([new window.ClipboardItem({"image/png":bild.blob})]);kopiert=true;}}
+    catch{/* presse-papiers refusé : l'image se télécharge */}
+    if(!kopiert)ladeBild(datei);
+    window.open(waLink(curTel,curBegleit),"_blank","noopener");
+    gesendet();
+    toast(kopiert?tt("Bild kopiert — im WhatsApp-Chat mit Strg+V einfügen und senden.")
+      :tt("Bild heruntergeladen — im WhatsApp-Chat anhängen und senden."));};
   return(<div className="wax">
     <div className="wax-bar no-print">
       {darfConf&&<button className="btn-dark" onClick={sendAll}>📨 <span>{tt("Plan an alle senden")}</span></button>}
@@ -12663,7 +12711,10 @@ function WhatsAppExport({data,week,wi,hinweise,conf,setConf,waState,setWaState,t
               title={tt("Bestätigung kam per WhatsApp / Telefon? Hier manuell setzen.")}
               onClick={()=>go("unbest")}>💬 {tt("Rückmeldung erfassen")}</button>}
             <button className="btn-ghost sm" onClick={()=>copy(curMsg)}>{tt("Kopieren")}</button>
-            <a className="btn-wa" href={waLink(curTel,curMsg)} target="_blank" rel="noreferrer" onClick={()=>setWaState({...waState,[curKey]:new Date().toISOString()})}>{I.send}<span>WhatsApp</span></a></div>
+            <a className="btn-wa" href={waLink(curTel,curMsg)} target="_blank" rel="noreferrer" onClick={()=>setWaState({...waState,[curKey]:new Date().toISOString()})}>{I.send}<span>WhatsApp</span></a>
+            <button className="btn-wa" disabled={!bildBereit} onClick={bildSenden}
+              title={tt("Plan als Bild: am Handy über Teilen, am PC kopiert und im Chat einfügen.")}>
+              🖼 <span>{bildBereit?tt("Als Bild senden"):tt("Wird geladen …")}</span></button></div>
         </div>
         {/* S03 — le retrait JOUR PAR JOUR. Il n'apparaît que pour le rôle qui
             a le droit d'écrire dans « bestaetigung » ; les autres ne voient
@@ -12680,7 +12731,16 @@ function WhatsAppExport({data,week,wi,hinweise,conf,setConf,waState,setWaState,t
                 onClick={()=>tagRuecknahme(z)}>{tt("↩ Tag zurücknehmen")}</button>
             </div>))}
         </div>}
-        <div className="wax-phone"><div className="wax-bubble">{curMsg}<span className="wax-time">{curSent?"✓✓":""}</span></div></div>
+        {/* 12.10.2026 — l'aperçu montre ce qui part : le texte, ou l'image. */}
+        <div className="wax-vorschau no-print">
+          <button className={"btn-ghost sm"+(vorschau==="text"?" on":"")} onClick={()=>setVorschau("text")}>{tt("Text")}</button>
+          <button className={"btn-ghost sm"+(vorschau==="bild"?" on":"")} onClick={()=>setVorschau("bild")}>🖼 {tt("Bild")}</button>
+        </div>
+        {vorschau==="bild"
+          ?<div className="wax-phone">{bildBereit
+            ?<img className="wax-bild" src={bild.url} alt={`${tt("Vorschau")} · ${cur}`}/>
+            :<div className="hint">{tt("Wird geladen …")}</div>}</div>
+          :<div className="wax-phone"><div className="wax-bubble">{curMsg}<span className="wax-time">{curSent?"✓✓":""}</span></div></div>}
       </div>
     </div>:<Empty>{tt("Keine Einsätze in dieser Woche.")}</Empty>}</div>);
 }

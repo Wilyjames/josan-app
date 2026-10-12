@@ -570,6 +570,11 @@ td.r,th.r{white-space:nowrap}
 .wax-sentchip{font-size:var(--fs-xxs);font-weight:900;color:#0B6B39;background:#DCF8C6;padding:2px 8px;border-radius:20px}
 .wax-dbtns{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .wax-phone{background:#E7DED6;padding:22px 20px;max-height:60vh;overflow:auto}
+/* 12.10.2026 : l'aperçu du plan en image (WhatsApp) et sa bascule Text / Bild. */
+.wax-vorschau{display:flex;gap:8px;padding:10px 20px 0}
+.wax-vorschau .btn-ghost.on{font-weight:var(--fw-stark)}
+.wax-bild{display:block;width:100%;max-width:560px;height:auto;margin-left:auto;border-radius:10px}
+button.btn-wa:disabled{opacity:.55;cursor:default}
 .wax-bubble{background:#DCF8C6;border-radius:12px;border-top-right-radius:3px;padding:12px 14px 8px;max-width:560px;margin-left:auto;font-size:var(--fs-sm);line-height:1.55;color:#0b1e12;white-space:pre-wrap;word-break:break-word;box-shadow:0 1px 1px rgba(0,0,0,.13);position:relative}
 .wax-time{display:block;text-align:right;font-size:var(--fs-xxs);color:#4a9c6b;font-weight:800;margin-top:3px}
 @media(max-width:760px){.wax-grid{grid-template-columns:1fr}.wax-list{max-height:none}}
