@@ -1556,7 +1556,7 @@
    "herkunft": "K7 woche3",
    "modul": "chat",
    "tor": "chatRepository.senden",
-   "torOrt": "src/modules/chat/repository.js:592",
+   "torOrt": "src/modules/chat/repository.js:560",
    "eingabe": {
     "tab": "chat",
     "faden": "Abteilung Lohn",
@@ -1773,7 +1773,7 @@
    "herkunft": "K7 woche3",
    "modul": "chat",
    "tor": "chatRepository.senden",
-   "torOrt": "src/modules/chat/repository.js:592",
+   "torOrt": "src/modules/chat/repository.js:560",
    "eingabe": {
     "faden": "Abteilung Lohn · Camille Perrin",
     "text": "Ja: 48,00 € gilt ab 01.12. November bleibt bei 45,60 € und ist geschlossen."
@@ -3036,7 +3036,7 @@
    "herkunft": "K7 woche3",
    "modul": "verwaltung",
    "tor": "verwaltungRepository.urlaubSpeichern",
-   "torOrt": "src/modules/verwaltung/repository.js:3131",
+   "torOrt": "src/modules/verwaltung/repository.js:3199",
    "eingabe": {
     "mitarbeiter": "Nadia Schäfer",
     "konto": {
@@ -4436,7 +4436,7 @@
    "herkunft": "K7 woche3",
    "modul": "chat",
    "tor": "chatRepository.senden",
-   "torOrt": "src/modules/chat/repository.js:592",
+   "torOrt": "src/modules/chat/repository.js:560",
    "eingabe": {
     "faden": "Allgemein · Nadia Schäfer",
     "text": "Ihr Bett M16 in VT2609-U01 Mannheim (Käfertaler Str. 190) ist bis 18.12 reserviert. Bei Problemen bitte im Profil unter Meine Unterkunft melden."

@@ -3008,7 +3008,7 @@
    "herkunft": "K7 woche3",
    "modul": "stammdaten",
    "tor": "stammdaten.neuerMitarbeiterMitSpur",
-   "torOrt": "src/legacy/App.jsx:2412",
+   "torOrt": "src/legacy/App.jsx:2416",
    "eingabe": {
     "name": "Nadia Schäfer",
     "personalNr": "P-VT2609-M16",
@@ -4735,7 +4735,7 @@
    "herkunft": "K7 woche3",
    "modul": "chat",
    "tor": "chatRepository.senden",
-   "torOrt": "src/modules/chat/repository.js:592",
+   "torOrt": "src/modules/chat/repository.js:560",
    "eingabe": {
     "faden": "Lohnbuchhaltung · Andrei Popescu",
     "konvId": "a_lohn_m06",
@@ -5086,7 +5086,7 @@
    "herkunft": "K7 woche3",
    "modul": "chat",
    "tor": "chatRepository.senden",
-   "torOrt": "src/modules/chat/repository.js:592",
+   "torOrt": "src/modules/chat/repository.js:560",
    "eingabe": {
     "faden": "Lohnbuchhaltung · Andrei Popescu",
     "konvId": "a_lohn_m06",
